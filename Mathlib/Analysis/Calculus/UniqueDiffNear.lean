@@ -27,22 +27,22 @@ This assumption implies uniqueness of higher order derivatives within `s` at `x`
 structure UniqueDiffNear (s : Set E) (x : E) : Prop where of_eventually_insert ::
   eventually_insert : ∀ᶠ y in 𝓝[insert x s] x, UniqueDiffWithinAt 𝕜 s y
 
-theorem UniqueDiffNear.iff_uniqueDiffWithinAt_and_eventually :
+theorem uniqueDiffNear_iff_uniqueDiffWithinAt_and_eventually :
     UniqueDiffNear 𝕜 s x ↔
       UniqueDiffWithinAt 𝕜 s x ∧ ∀ᶠ y in 𝓝[s] x, UniqueDiffWithinAt 𝕜 s y := by
   simp [uniqueDiffNear_iff_eventually_insert]
 
 theorem UniqueDiffNear.uniqueDiffWithinAt (h : UniqueDiffNear 𝕜 s x) :
     UniqueDiffWithinAt 𝕜 s x :=
-  (iff_uniqueDiffWithinAt_and_eventually.mp h).1
+  (uniqueDiffNear_iff_uniqueDiffWithinAt_and_eventually.mp h).1
 
-theorem UniqueDiffNear.eventually (h : UniqueDiffNear 𝕜 s x) :
+theorem UniqueDiffNear.eventually_uniqueDiffWithinAt (h : UniqueDiffNear 𝕜 s x) :
     ∀ᶠ y in 𝓝[s] x, UniqueDiffWithinAt 𝕜 s y :=
-  (iff_uniqueDiffWithinAt_and_eventually.mp h).2
+  (uniqueDiffNear_iff_uniqueDiffWithinAt_and_eventually.mp h).2
 
 theorem UniqueDiffNear.of_uniqueDiffWithinAt_of_eventually (h₁ : UniqueDiffWithinAt 𝕜 s x)
     (h₂ : ∀ᶠ y in 𝓝[s] x, UniqueDiffWithinAt 𝕜 s y) : UniqueDiffNear 𝕜 s x :=
-    iff_uniqueDiffWithinAt_and_eventually.mpr ⟨h₁, h₂⟩
+    uniqueDiffNear_iff_uniqueDiffWithinAt_and_eventually.mpr ⟨h₁, h₂⟩
 
 theorem UniqueDiffOn.uniqueDiffNear (h : UniqueDiffOn 𝕜 s) (hx : x ∈ s) :
     UniqueDiffNear 𝕜 s x :=
@@ -54,14 +54,23 @@ theorem eventually_insert_uniqueDiffNear :
 
 alias ⟨_, UniqueDiffNear.eventually_insert'⟩ := eventually_insert_uniqueDiffNear
 
-theorem UniqueDiffNear.eventually' (h : UniqueDiffNear 𝕜 s x) :
+theorem UniqueDiffNear.eventually (h : UniqueDiffNear 𝕜 s x) :
     ∀ᶠ y in 𝓝[s] x, UniqueDiffNear 𝕜 s y :=
   h.eventually_insert'.filter_mono <| by gcongr; apply subset_insert
 
+@[simp]
+protected theorem UniqueDiffNear.univ : UniqueDiffNear 𝕜 univ x := by
+  simp [uniqueDiffNear_iff_eventually_insert, uniqueDiffWithinAt_univ]
+
+variable [ContinuousAdd E] [ContinuousSMul 𝕜 E]
+
 theorem UniqueDiffNear.exists_uniqueDiffOn_subset (h : UniqueDiffNear 𝕜 s x) (ht : t ∈ 𝓝[s] x) :
     ∃ u ∈ 𝓝[s] x, UniqueDiffOn 𝕜 (insert x u) ∧ u ⊆ t := by
-  rcases mem_nhdsWithin.mp (inter_mem h.eventually ht) with ⟨U, hUo, hxU, hU⟩
+  rcases mem_nhdsWithin.mp (inter_mem h.eventually_uniqueDiffWithinAt ht) with ⟨U, hUo, hxU, hU⟩
   rw [subset_inter_iff] at hU
   refine ⟨U ∩ s, mem_nhdsWithin.mpr ⟨U, hUo, hxU, Subset.rfl⟩, ?_, hU.2⟩
   rintro y (rfl | hy)
-  · have := h.uniqueDiffWithinAt.inter (hUo.mem_nhds hxU)
+  · refine (h.uniqueDiffWithinAt.inter (hUo.mem_nhds hxU)).mono ?_
+    grind
+  · refine ((hU.1 hy).inter (hUo.mem_nhds hy.1)).mono ?_
+    grind
