@@ -67,8 +67,8 @@ namespace TopCat
 1. An index type `J`
 2. An object `U i` for each `i : J`.
 3. An object `V i j` for each `i j : J`.
-  (Note that this is `J × J → TopCat` rather than `J → J → TopCat` to connect to the
-  limits library easier.)
+   (Note that this is `J × J → TopCat` rather than `J → J → TopCat` to connect to the
+   limits library easier.)
 4. An open embedding `f i j : V i j ⟶ U i` for each `i j : ι`.
 5. A transition map `t i j : V i j ⟶ V j i` for each `i j : ι`.
 

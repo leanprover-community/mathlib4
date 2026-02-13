@@ -21,7 +21,7 @@ These are defined earlier, but most of their API should be in this file.
 * `isLocallyClosedAt_tfae`:
   A set `s` is locally closed at a point `x` if one of the equivalent conditions below hold
   1. There is a neighborhood `U` of `x` such that `U ∩ s` can be written `U ∩ Z` for some closed set
-    `Z` (this is the definition).
+     `Z` (this is the definition).
   2. There is a neighborhood `U` of `x` such that `U ∩ s` is a closed subset of `U`.
   3. There is a neighborhood `U` of `x` such that `U ∩ closure s ⊆ s`.
   4. There is a neighborhood `U` of `x` such that `U ∩ s = U ∩ closure s`.
@@ -143,7 +143,7 @@ lemma IsLocallyClosedAt.preimage {x : X} {s : Set Y} {f : X → Y}
 
 /-- A set `s` is locally closed at a point `x` if one of the equivalent conditions below hold
 1. There is a neighborhood `U` of `x` such that `U ∩ s` can be written `U ∩ Z` for some closed set
-  `Z` (this is the definition).
+   `Z` (this is the definition).
 2. There is a neighborhood `U` of `x` such that `U ∩ s` is a closed subset of `U`.
 3. There is a neighborhood `U` of `x` such that `U ∩ closure s ⊆ s`.
 4. There is a neighborhood `U` of `x` such that `U ∩ s = U ∩ closure s`.

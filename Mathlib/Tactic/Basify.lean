@@ -34,16 +34,16 @@ example (a b : ℝ≥0∞) (h : a + b = 0) : a = 0 := by
 We proceed in three phases.
 
 1. We traverse the goal and the hypotheses and collect the *atoms*: the subexpressions of a
-  compound type, the type we are going to shift to its base type. A compound type is one
-  registered with `@[basify_elim]`. During the search we look through operations that can
-  themselves be translated to the base type, so in `a + b` with `a b : ℝ≥0∞` we collect `a` and
-  `b` rather than the sum; such operations are registered with `@[basify_op]`.
+   compound type, the type we are going to shift to its base type. A compound type is one
+   registered with `@[basify_elim]`. During the search we look through operations that can
+   themselves be translated to the base type, so in `a + b` with `a b : ℝ≥0∞` we collect `a` and
+   `b` rather than the sum; such operations are registered with `@[basify_op]`.
 2. We iterate through the atoms, applying `cases` to each with the eliminator tagged
-  `@[basify_elim]`. That sometimes leaves several goals, and often (for `ℕ∞` and `ℝ≥0∞`) the ones
-  mentioning an infinity are typically trivial, so we run the `basify_simp` simp set after every
-  split to discharge them early and keep the branching from blowing up.
+   `@[basify_elim]`. That sometimes leaves several goals, and often (for `ℕ∞` and `ℝ≥0∞`) the ones
+   mentioning an infinity are typically trivial, so we run the `basify_simp` simp set after every
+   split to discharge them early and keep the branching from blowing up.
 3. We finish the descent with a final `simp_all only [basify_simp]`, which uses the hypotheses to
-  discharge the side conditions of the conditional cast lemmas.
+   discharge the side conditions of the conditional cast lemmas.
 
 ## Relation to other tactics
 
