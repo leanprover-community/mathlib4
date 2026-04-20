@@ -100,10 +100,7 @@ private lemma deltaSystemProperty_aux (hκμ : κ ≤ μ) (hμθ : μ < θ) (hκ
         apply (hf i).trans_le
         simpa [← lift_cof, hi]
       · simp +contextual [← Subtype.coe_lt_coe]) with ⟨ξ, hξ⟩
-  have : ∃ ν : Iio θ.ord, ξ < ν := by
-    rcases (isSuccLimit_ord hθ.aleph0_le).lt_iff_exists_lt.1 ξ.2 with ⟨ν, hν, hν'⟩
-    exact ⟨⟨ν, hν⟩, hν'⟩
-  rcases this with ⟨ν, hν⟩
+  rcases exists_gt ξ with ⟨ν, hν⟩
   rcases exists_isStationary_preimage_singleton_of_cardinalMk_range_lt_cof
     (f := fun i => f i ∩ Iio ν) (by assumption)
     (hξ.inter_isClub (by assumption)
