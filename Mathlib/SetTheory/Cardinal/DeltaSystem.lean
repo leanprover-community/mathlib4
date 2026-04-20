@@ -92,8 +92,8 @@ private lemma deltaSystemProperty_aux (hκμ : κ ≤ μ) (hμθ : μ < θ) (hκ
   rcases exists_isStationary_preimage_singleton (f := fun i => sSup (Set.Iio i ∩ f i))
     (by assumption) (by assumption) (hθ.isStationary_setOf_cof_eq hμ hμθ)
     (by
-      intro ⟨i, hi⟩
-      simp only [mem_setOf_eq, gt_iff_lt] at hi ⊢
+      intro i hi
+      simp only [mem_setOf_eq] at hi ⊢
       rw [← Subtype.coe_lt_coe, Iio.coe_sSup (bddAbove_Iio.mono inter_subset_left)]
       apply Ordinal.sSup_lt_of_lt_cof
       · grw [mk_image_eq Subtype.val_injective, mk_le_mk_of_subset inter_subset_right]
@@ -121,20 +121,19 @@ private lemma deltaSystemProperty_aux (hκμ : κ ≤ μ) (hμθ : μ < θ) (hκ
   wlog hij' : i < j generalizing i j
   · rw [inter_comm]
     exact this hj hi hij.symm (lt_of_le_of_ne (le_of_not_gt hij') hij.symm)
-  simp only [mem_setOf_eq, coe_setOf, Function.comp_apply, mem_image, mem_preimage,
-    mem_singleton_iff, Subtype.exists, mem_inter_iff, exists_and_left, exists_prop,
-    exists_eq_right_right] at hi hj
-  rcases hi with ⟨hi₁, ⟨-, hi₃⟩, hi₄⟩
-  rcases hj with ⟨hj₁, ⟨hj₂, hj₃⟩, hj₄⟩
-  nth_rw 1 [← inter_self w, ← hi₁, ← hj₁, ← inter_inter_distrib_right,
+  simp only [mem_setOf_eq, Function.comp_apply, mem_preimage, mem_singleton_iff, mem_inter_iff]
+    at hi hj
+  rcases hi with ⟨-, hi⟩
+  rcases hj with ⟨⟨⟨-, hj'⟩, hj''⟩, hj⟩
+  nth_rw 1 [← inter_self w, ← hi, ← hj, ← inter_inter_distrib_right,
     inter_eq_self_of_subset_left (t := Iio ν)]
   intro x hx
   simp only [mem_inter_iff, mem_Iio] at hx ⊢
   apply hν.trans_le'
-  rw [← hj₂]
+  rw [← hj']
   apply le_csSup (bddAbove_Iio.mono inter_subset_left)
   simp only [mem_inter_iff, mem_Iio, hx.2, and_true]
-  apply (hj₄ _ hij').trans_le'
+  apply (hj'' _ hij').trans_le'
   refine le_csSup (bddAbove_Iio_of_lt_cof ?_) hx.1
   grw [hf]
   simpa [hθ.cof_ord] using hκμ.trans_lt hμθ
