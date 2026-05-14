@@ -260,6 +260,27 @@ lemma analyticOrderAt_smul {f : 𝕜 → 𝕜} (hf : AnalyticAt 𝕜 f z₀) (hg
     exact eventually_nhds_iff.2
       ⟨t ∩ s, fun y hy ↦ (by simp [h₁t y hy.1, h₁s y hy.2]; module), h₂t.inter h₂s, h₃t, h₃s⟩
 
+/-- If `f` is analytic on a neighborhood of a finite set `s`,
+and it has finite analyticity order at all of its points,
+then it can be represented as a product of a function `g` that has no zeros in `s`
+and the product of `(x - a) ^ analyticOrderNatAt f a` over all `a ∈ s`.
+The function `g` is analytic at every point where `f` is analytic.
+-/
+lemma exists_eq_smul_prod_sub_pow_analyticOrderNatAt {s : Finset 𝕜} (hf : AnalyticOnNhd 𝕜 f s)
+    (hf_top : ∀ x ∈ s, analyticOrderAt f x ≠ ⊤) :
+    ∃ g : 𝕜 → E, (∀ x ∈ s, g x ≠ 0) ∧ (∀ x, g x = 0 → f x = 0) ∧
+      (∀ x, AnalyticAt 𝕜 f x → AnalyticAt 𝕜 g x) ∧
+      f = fun x ↦ (∏ a ∈ s, (x - a) ^ analyticOrderNatAt f a) • g x := by
+  induction s using Finset.cons_induction_on with
+  | empty =>
+    use f
+    simp
+  | cons a s has ihs =>
+    simp only [Finset.coe_cons, Finset.prod_cons, Finset.forall_mem_cons, AnalyticOnNhd,
+      forall_mem_insert] at *
+    rcases ihs hf.2 hf_top.2 with ⟨g, hgs₀, hfg₀, hg, hfg⟩
+    use (Function.swap dslope a)^[analyticOrderNatAt g a] g
+
 theorem AnalyticAt.analyticOrderAt_deriv_add_one {x : 𝕜} (hf : AnalyticAt 𝕜 f x)
     [CompleteSpace E] [CharZero 𝕜] :
     analyticOrderAt (deriv f) x + 1 = analyticOrderAt (f · - f x) x := by
