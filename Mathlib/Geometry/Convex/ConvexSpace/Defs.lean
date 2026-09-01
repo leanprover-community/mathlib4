@@ -35,6 +35,7 @@ This file defines convex spaces as an algebraic structure supporting finite conv
   cancelled from convex combinations. The Stone-Kneser representation theorem says that a convex
   space over a field is cancellative if and only if it is isomorphic to a convex subset
   of a vector space over that field.
+  See `Convexity.EnvelopingModule.injective_of_iff`.
 
 ## Design
 
@@ -815,7 +816,10 @@ combination, namely if two convex combinations which agree except that one puts 
 
 Torsion-free modules over linearly ordered scalars are cancellative,
 and so are affine spaces over such modules.
-See `Convexity.IsCancelConvexSpace.of_module`, `Convexity.IsCancelConvexSpace.of_addTorsor`. -/
+See `Convexity.IsCancelConvexSpace.of_module`, `Convexity.IsCancelConvexSpace.of_addTorsor`.
+
+Conversely, a convex space over a linearly ordered field is cancellative iff it embeds affinely
+into a module, see `Convexity.EnvelopingModule.injective_of_iff`. -/
 class IsCancelConvexSpace : Prop where
   /-- A point of positive weight can be cancelled from a convex combination. -/
   eq_of_sConvexComb {a : R} (ha : 0 < a) {w : X →₀ R} {w₁ w₂ : StdSimplex R X} {x y : X}
