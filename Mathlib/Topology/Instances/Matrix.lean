@@ -133,6 +133,7 @@ lemma continuous_matrixCol [TopologicalSpace α] {f : α → Matrix m n R} :
 @[fun_prop]
 alias ⟨_, Continuous.matrixCol⟩ := continuous_matrixCol
 
+set_option backward.isDefEq.respectTransparency false in
 /-- `Matrix.of` bundled as a homeomorphism. -/
 @[expose] def Matrix.ofHomeomorph : (m → n → R) ≃ₜ Matrix m n R where
   toEquiv := Matrix.of
@@ -553,6 +554,7 @@ section tsum_possemidef
 variable [Ring R] [TopologicalSpace R] [StarRing R] [IsTopologicalRing R] [ContinuousStar R]
 variable [PartialOrder R] [OrderClosedTopology R]
 
+set_option fun_prop.reducibleApply false in
 lemma isClosed_setOfPred_posSemidef : IsClosed {A : Matrix n n R | PosSemidef A} := by
   simp only [PosSemidef, Set.ofPred_and, Set.ofPred_forall]
   refine isClosed_setOfPred_isHermitian.inter
