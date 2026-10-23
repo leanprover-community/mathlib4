@@ -9,6 +9,7 @@ public import Mathlib.MeasureTheory.Measure.Regular
 public import Mathlib.Topology.Metrizable.CompletelyMetrizable
 
 import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Topology.MetricSpace.Perfect
 
 /-!
 # Inner regularity of finite measures
@@ -22,6 +23,10 @@ words, a finite measure on such a space is a tight measure.
 Finite measures on Polish spaces are an important special case, which makes the result
 `MeasureTheory.PolishSpace.innerRegular_isCompact_isClosed_measurableSet` an important result in
 probability.
+
+We also show in `MeasureTheory.exists_not_nullMeasurableSet_preimage` that, if `μ` is inner
+regular for finite measure sets with respect to compact sets, then every real function with null
+fibres on a set of positive finite measure has a non-null-measurable preimage.
 -/
 
 public section
@@ -211,5 +216,36 @@ theorem innerRegular_isCompact_isClosed_measurableSet_of_finite [TopologicalSpac
     rw [sdiff_eq]
     exact ⟨hs_compact.inter_right ht_open.isClosed_compl,
       hs_closed.inter (isClosed_compl_iff.mpr ht_open)⟩
+
+/-- A real function with null fibres on a set of positive finite measure has a non-null-measurable
+preimage. -/
+theorem exists_not_nullMeasurableSet_preimage [TopologicalSpace X] [R1Space X] [BorelSpace X]
+    [μ.InnerRegularCompactLTTop] {E : Set X} (hE₀ : μ E ≠ 0)
+    (hE' : μ E ≠ ∞) (F : X → ℝ) (hF : ∀ r, μ (E ∩ F ⁻¹' {r}) = 0) :
+    ∃ T : Set ℝ, ¬ NullMeasurableSet (E ∩ F ⁻¹' T) μ := by
+  by_contra! hmeas
+  have key (T : Set ℝ) (hT : ∀ P, IsClosed P → ¬ P.Countable → (P \ T).Nonempty) :
+      μ (E ∩ F ⁻¹' T) = 0 := by
+    by_contra hT₀
+    obtain ⟨C, hCE, hC, -, hμC, hFC⟩ := exists_isCompact_isClosed_continuousOn (hmeas T)
+      (measure_ne_top_of_subset inter_subset_left hE') (F := F)
+      (fun O _ ↦ by simpa only [inter_assoc, ← preimage_inter] using hmeas (T ∩ O)) hT₀
+    have hC₀ : μ C ≠ 0 := by
+      intro h
+      rw [measure_sdiff_null h] at hμC
+      exact hμC.false
+    obtain ⟨_, ⟨x, hxC, rfl⟩, hxT⟩ := hT (F '' C) (hC.image_of_continuousOn hFC).isClosed <| by
+      intro hcount
+      refine hC₀ <| measure_mono_null (fun x hx ↦ ?_) <|
+        (measure_biUnion_null_iff hcount).2 fun r _ ↦ hF r
+      exact mem_biUnion (mem_image_of_mem F hx) ⟨(hCE hx).1, rfl⟩
+    exact hxT (hCE hxC).2
+  obtain ⟨T, hT⟩ := exists_bernstein_set ℝ
+  refine hE₀ <| measure_mono_null (fun x hx ↦ ?_) <| measure_union_null
+    (key T fun P hP hPc ↦ (hT P hP hPc).2)
+    (key Tᶜ fun P hP hPc ↦ by simpa [sdiff_eq] using (hT P hP hPc).1)
+  by_cases h : F x ∈ T
+  · exact .inl ⟨hx, h⟩
+  · exact .inr ⟨hx, h⟩
 
 end MeasureTheory

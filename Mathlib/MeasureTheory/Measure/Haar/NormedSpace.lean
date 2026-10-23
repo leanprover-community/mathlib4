@@ -6,6 +6,7 @@ Authors: Floris van Doorn, Sébastien Gouëzel
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Haar.AutomaticContinuity
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
 /-!
@@ -75,11 +76,12 @@ end SeminormedGroup
 
 /-- A Borel-measurable group hom from a locally compact normed group to a real normed space is
 continuous. -/
+@[deprecated _root_.AddMonoidHom.continuous_of_measurable +typeChanged (since := "2026-12-25")]
 lemma AddMonoidHom.continuous_of_measurable {G H : Type*}
     [SeminormedAddCommGroup G] [MeasurableSpace G] [BorelSpace G] [LocallyCompactSpace G]
     [SeminormedAddCommGroup H] [MeasurableSpace H] [OpensMeasurableSpace H] [NormedSpace ℝ H]
     (f : G →+ H) (hf : Measurable f) : Continuous f :=
-  let ⟨_s, hs, hbdd⟩ := f.exists_nhds_isBounded hf 0; f.continuous_of_isBounded_nhds_zero hs hbdd
+  _root_.AddMonoidHom.continuous_of_measurable f hf
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [FiniteDimensional ℝ E] (μ : Measure E) [IsAddHaarMeasure μ] {F : Type*} [NormedAddCommGroup F]
