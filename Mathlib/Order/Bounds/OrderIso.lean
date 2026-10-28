@@ -63,3 +63,8 @@ theorem isCofinal_preimage {s : Set β} : IsCofinal (f ⁻¹' s) ↔ IsCofinal s
 @[deprecated (since := "2026-12-21")] alias map_isCofinal_iff := isCofinal_image
 
 end OrderIso
+
+variable {F α β : Type*} [LE α] [LE β] [EquivLike F α β] [OrderIsoClass F α β] {a : α}
+
+@[to_dual]
+lemma IsBot.map (f : F) (ha : IsBot a) : IsBot (f a) := fun _ ↦ (le_map_inv_iff f).1 (ha _)
