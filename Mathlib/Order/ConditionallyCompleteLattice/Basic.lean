@@ -607,7 +607,9 @@ variable {α β : Type*} [Lattice α] [ConditionallyCompleteLattice β]
 -- See note [reducible non-instances]
 noncomputable abbrev conditionallyCompleteLattice (e : α ≃o β) : ConditionallyCompleteLattice α :=
   @conditionallyCompleteLatticeOfLatticeOfsSup α _ ⟨fun S ↦ e.symm (sSup (e '' S))⟩
-    fun S hb hn ↦ e.isLUB_image'.1 (by
-      simpa using isLUB_csSup (hn.image e) (e.monotone.map_bddAbove hb))
+    (fun S hb hn ↦ e.isLUB_image'.1 (by
+      simpa using isLUB_csSup (hn.image e) (e.monotone.map_bddAbove hb)))
+    fun ⟨a, ha⟩ ↦ (Set.image_empty e ▸ exists_isBot_iff_isBot_sSup_empty.1 ⟨e a, ha.map e⟩).map
+      e.symm
 
 end OrderIso

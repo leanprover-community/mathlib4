@@ -49,3 +49,8 @@ theorem isLUB_preimage' {s : Set β} {x : β} : IsLUB (f ⁻¹' s) (f.symm x) �
   rw [isLUB_preimage, f.apply_symm_apply]
 
 end OrderIso
+
+variable {F α β : Type*} [LE α] [LE β] [EquivLike F α β] [OrderIsoClass F α β] {a : α}
+
+@[to_dual]
+lemma IsBot.map (f : F) (ha : IsBot a) : IsBot (f a) := fun _ ↦ (le_map_inv_iff f).1 (ha _)
