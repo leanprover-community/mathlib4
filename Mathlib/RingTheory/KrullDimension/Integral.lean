@@ -27,18 +27,32 @@ preserves Krull dimension.
 
 variable {A B : Type*} [CommRing A] [CommRing B]
 
+#check Order.krullDim_le_of_strictComono_and_surj
+
 /-- Given an `A`-algebra `B` with the going up property, if the induced map `Spec B → Spec A`
 is surjective, then `ringKrullDim A ≤ ringKrullDim B`. -/
 theorem Algebra.HasGoingUp.ringKrullDim_le_of_comap_surjective
     [Algebra A B] [Algebra.HasGoingUp A B]
     (hsurj : Function.Surjective (PrimeSpectrum.comap (algebraMap A B))) :
     ringKrullDim A ≤ ringKrullDim B := by
-  apply iSup_le
-  intro l
+  refine iSup_le fun l ↦ ?_
   obtain ⟨P, hP⟩ := hsurj l.head
   have : P.asIdeal.LiesOver l.head.asIdeal := ⟨by simp [hP.symm]⟩
   obtain ⟨L, hlen, _, _⟩ := Ideal.exists_ltSeries_of_hasGoingUp l P.asIdeal
-  exact hlen ▸ le_iSup (fun L : LTSeries (PrimeSpectrum B) => (L.length : WithBot ℕ∞)) L
+  exact le_iSup_of_le L (by simp [hlen])
+
+-- /-- Given an `A`-algebra `B` with the going up property, if the induced map `Spec B → Spec A`
+-- is surjective, then `ringKrullDim A ≤ ringKrullDim B`. -/
+-- theorem Algebra.HasGoingUp.ringKrullDim_le_of_comap_surjective
+--     [Algebra A B] [Algebra.HasGoingUp A B]
+--     (hsurj : Function.Surjective (PrimeSpectrum.comap (algebraMap A B))) :
+--     ringKrullDim A ≤ ringKrullDim B := by
+--   apply iSup_le
+--   intro l
+--   obtain ⟨P, hP⟩ := hsurj l.head
+--   have : P.asIdeal.LiesOver l.head.asIdeal := ⟨by simp [hP.symm]⟩
+--   obtain ⟨L, hlen, _, _⟩ := Ideal.exists_ltSeries_of_hasGoingUp l P.asIdeal
+--   exact hlen ▸ le_iSup (fun L : LTSeries (PrimeSpectrum B) => (L.length : WithBot ℕ∞)) L
 
 namespace RingHom
 
