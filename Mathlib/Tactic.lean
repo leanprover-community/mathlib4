@@ -157,6 +157,7 @@ public import Mathlib.Tactic.GRewrite
 public import Mathlib.Tactic.GRewrite.Core
 public import Mathlib.Tactic.GRewrite.Elab
 public import Mathlib.Tactic.Gavrilovich
+public import Mathlib.Tactic.Gavrilovich.Cbv
 public import Mathlib.Tactic.Gavrilovich.Elab.Basic
 public import Mathlib.Tactic.Gavrilovich.Elab.Full
 public import Mathlib.Tactic.Gavrilovich.Grid
