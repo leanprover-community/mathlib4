@@ -417,7 +417,7 @@ namespace Complex
 
 theorem arg_mul_exp_ofReal_mul_I (hρ : 0 < ρ) (hϕ : ϕ ∈ Ioc (-π) π) :
     ((ρ : ℂ) * cexp (ϕ * I)).arg = ϕ := by
-  grind [arg_real_mul _ hρ, arg_exp_mul_I, toIocMod_eq_self]
+  grind [arg_ofReal_mul hρ, arg_exp_mul_I, toIocMod_eq_self]
 
 theorem LambertW.existsUnique_aux (hθ : 0 < θ) (hρ : 0 < ρ)
     (H : ∃! ϕ ∈ Ioo 0 (min θ π), (θ - ϕ) / Real.sin ϕ *
