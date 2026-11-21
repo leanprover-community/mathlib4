@@ -315,7 +315,7 @@ def stoppers : Std.HashSet Name :=
 
 /-- `SyntaxNodeKind`s that are allowed to follow a flexible tactic:
   `simp`, `simp_all`, `simpa`, `dsimp`, `grind`, `constructor`, `congr`, `done`, `rfl`, `ac_rfl`,
-  `omega` and `lia`, `grobner`, `cbv`,
+  `omega` and `lia`, `grobner`, `cbv`, `gav_decide`,
   `abel` and `abel!`, `group`, `ring` and `ring!`, `module`, `field_simp` and `field`, `norm_num`,
   `linarith`, `nlinarith` and `nlinarith!`, `norm_cast`, `tauto`,
   `aesop`, `cfc_tac` (and `cfc_zero_tac` and `cfc_cont_tac`),
@@ -335,6 +335,7 @@ def flexible : Std.HashSet Name :=
     ``Lean.Parser.Tactic.acRfl,
     ``Lean.Parser.Tactic.omega,
     ``Lean.Parser.Tactic.cbv,
+    `Mathlib.Tactic.Gavrilovich.gavDecide,
     `Mathlib.Tactic.Abel.abel,
     `Mathlib.Tactic.Abel.tacticAbel!,
     `Mathlib.Tactic.Group.group,
