@@ -9,6 +9,7 @@ public import Mathlib.Analysis.InnerProductSpace.Continuous
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import Mathlib.Order.Filter.Ring
 
+import Mathlib.Analysis.Convex.Cone.Dual
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp
@@ -123,11 +124,7 @@ variable {α E : Type*} {m m0 : MeasurableSpace α} {μ : Measure α}
 
 section AeEqOfForallSetIntegralEq
 
-section Real
-
-variable {f : α → ℝ}
-
-theorem ae_nonneg_of_forall_setIntegral_nonneg (hf : Integrable f μ)
+private theorem ae_nonneg_of_forall_setIntegral_nonneg_real {f : α → ℝ} (hf : Integrable f μ)
     (hf_zero : ∀ s, MeasurableSet s → μ s < ∞ → 0 ≤ ∫ x in s, f x ∂μ) : 0 ≤ᵐ[μ] f := by
   simp_rw [EventuallyLE, Pi.zero_apply]
   rw [ae_const_le_iff_forall_lt_measure_zero]
@@ -148,7 +145,39 @@ theorem ae_nonneg_of_forall_setIntegral_nonneg (hf : Integrable f μ)
       rw [← μ.restrict_toMeasurable mus.ne]
       exact hf_zero _ (measurableSet_toMeasurable ..) (by rwa [measure_toMeasurable])
 
-theorem ae_le_of_forall_setIntegral_le {f g : α → ℝ} (hf : Integrable f μ) (hg : Integrable g μ)
+private theorem ae_mem_of_forall_setIntegral_mem (C : ProperCone ℝ E) {f : α → E}
+    (hf : Integrable f μ) (hC : ∀ s, MeasurableSet s → μ s < ∞ → ∫ x in s, f x ∂μ ∈ C) :
+    ∀ᵐ x ∂μ, f x ∈ C := by
+  obtain ⟨ae_range, ae_range_separable, mem_ae_range⟩ :=
+    hf.aestronglyMeasurable.isSeparable_ae_range
+  let u := ae_range \ (C : Set E)
+  choose L L_C_nonneg L_u_neg using fun y : u ↦ C.hyperplane_separation_point y.property.2
+  have L_ae_nonneg (y : u) : ∀ᵐ a ∂μ, 0 ≤ L y (f a) := by
+    apply ae_nonneg_of_forall_setIntegral_nonneg_real ((L y).integrable_comp hf)
+    intro s hs hμs
+    rw [(L y).integral_comp_comm hf.integrableOn]
+    exact L_C_nonneg y _ (hC s hs hμs)
+  have u_Lindelof : IsLindelof u :=
+    letI := (ae_range_separable.mono (Set.sdiff_subset : u ⊆ ae_range)).secondCountableTopology
+    IsLindelof.of_coe (s := u)
+  obtain ⟨uc, uc_countable, uc_cover⟩ := u_Lindelof.elim_countable_subcover
+    (fun y : u ↦ {z | L y z < 0}) (fun y ↦ isOpen_lt (L y).continuous continuous_const)
+    (fun y hy ↦ Set.mem_iUnion.mpr ⟨⟨y, hy⟩, L_u_neg ⟨y, hy⟩⟩)
+  filter_upwards [mem_ae_range, (ae_ball_iff uc_countable).mpr fun y _ ↦ L_ae_nonneg y] with a ha h
+  by_contra hn
+  obtain ⟨y, hy, hay⟩ := Set.mem_iUnion₂.mp (uc_cover (show f a ∈ u from ⟨ha, hn⟩))
+  exact (h y hy).not_gt hay
+
+section Ordered
+
+variable [PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E] [OrderClosedTopology E]
+
+theorem ae_nonneg_of_forall_setIntegral_nonneg {f : α → E} (hf : Integrable f μ)
+    (hf_zero : ∀ s, MeasurableSet s → μ s < ∞ → 0 ≤ ∫ x in s, f x ∂μ) : 0 ≤ᵐ[μ] f :=
+  ae_mem_of_forall_setIntegral_mem
+    { PointedCone.positive ℝ E with isClosed' := isClosed_Ici } hf hf_zero
+
+theorem ae_le_of_forall_setIntegral_le {f g : α → E} (hf : Integrable f μ) (hg : Integrable g μ)
     (hf_le : ∀ s, MeasurableSet s → μ s < ∞ → (∫ x in s, f x ∂μ) ≤ ∫ x in s, g x ∂μ) :
     f ≤ᵐ[μ] g := by
   rw [← eventually_sub_nonneg]
@@ -156,7 +185,7 @@ theorem ae_le_of_forall_setIntegral_le {f g : α → ℝ} (hf : Integrable f μ)
   rw [integral_sub' hg.integrableOn hf.integrableOn, sub_nonneg]
   exact hf_le s hs
 
-theorem ae_nonneg_restrict_of_forall_setIntegral_nonneg_inter {f : α → ℝ} {t : Set α}
+theorem ae_nonneg_restrict_of_forall_setIntegral_nonneg_inter {f : α → E} {t : Set α}
     (hf : IntegrableOn f t μ)
     (hf_zero : ∀ s, MeasurableSet s → μ (s ∩ t) < ∞ → 0 ≤ ∫ x in s ∩ t, f x ∂μ) :
     0 ≤ᵐ[μ.restrict t] f := by
@@ -165,7 +194,7 @@ theorem ae_nonneg_restrict_of_forall_setIntegral_nonneg_inter {f : α → ℝ} {
   apply hf_zero s hs
   rwa [Measure.restrict_apply hs] at h's
 
-theorem ae_nonneg_of_forall_setIntegral_nonneg_of_sigmaFinite [SigmaFinite μ] {f : α → ℝ}
+theorem ae_nonneg_of_forall_setIntegral_nonneg_of_sigmaFinite [SigmaFinite μ] {f : α → E}
     (hf_int_finite : ∀ s, MeasurableSet s → μ s < ∞ → IntegrableOn f s μ)
     (hf_zero : ∀ s, MeasurableSet s → μ s < ∞ → 0 ≤ ∫ x in s, f x ∂μ) : 0 ≤ᵐ[μ] f := by
   apply ae_of_forall_measure_lt_top_ae_restrict
@@ -176,7 +205,7 @@ theorem ae_nonneg_of_forall_setIntegral_nonneg_of_sigmaFinite [SigmaFinite μ] {
     hf_zero _ (s_meas.inter t_meas)
       (lt_of_le_of_lt (measure_mono (Set.inter_subset_right)) t_lt_top)
 
-theorem AEFinStronglyMeasurable.ae_nonneg_of_forall_setIntegral_nonneg {f : α → ℝ}
+theorem AEFinStronglyMeasurable.ae_nonneg_of_forall_setIntegral_nonneg {f : α → E}
     (hf : AEFinStronglyMeasurable f μ)
     (hf_int_finite : ∀ s, MeasurableSet s → μ s < ∞ → IntegrableOn f s μ)
     (hf_zero : ∀ s, MeasurableSet s → μ s < ∞ → 0 ≤ ∫ x in s, f x ∂μ) : 0 ≤ᵐ[μ] f := by
@@ -193,7 +222,7 @@ theorem AEFinStronglyMeasurable.ae_nonneg_of_forall_setIntegral_nonneg {f : α �
     rw [Measure.restrict_apply hs] at hμts
     exact hf_zero (s ∩ t) (hs.inter hf.measurableSet) hμts
 
-theorem ae_nonneg_restrict_of_forall_setIntegral_nonneg {f : α → ℝ}
+theorem ae_nonneg_restrict_of_forall_setIntegral_nonneg {f : α → E}
     (hf_int_finite : ∀ s, MeasurableSet s → μ s < ∞ → IntegrableOn f s μ)
     (hf_zero : ∀ s, MeasurableSet s → μ s < ∞ → 0 ≤ ∫ x in s, f x ∂μ) {t : Set α}
     (ht : MeasurableSet t) (hμt : μ t ≠ ∞) : 0 ≤ᵐ[μ.restrict t] f := by
@@ -203,42 +232,23 @@ theorem ae_nonneg_restrict_of_forall_setIntegral_nonneg {f : α → ℝ}
   refine hf_zero (s ∩ t) (hs.inter ht) ?_
   exact (measure_mono Set.inter_subset_right).trans_lt (lt_top_iff_ne_top.mpr hμt)
 
-theorem ae_eq_zero_restrict_of_forall_setIntegral_eq_zero_real {f : α → ℝ}
-    (hf_int_finite : ∀ s, MeasurableSet s → μ s < ∞ → IntegrableOn f s μ)
-    (hf_zero : ∀ s, MeasurableSet s → μ s < ∞ → ∫ x in s, f x ∂μ = 0) {t : Set α}
-    (ht : MeasurableSet t) (hμt : μ t ≠ ∞) : f =ᵐ[μ.restrict t] 0 := by
-  suffices h_and : f ≤ᵐ[μ.restrict t] 0 ∧ 0 ≤ᵐ[μ.restrict t] f from
-    h_and.1.mp (h_and.2.mono fun x hx1 hx2 => le_antisymm hx2 hx1)
-  refine
-    ⟨?_,
-      ae_nonneg_restrict_of_forall_setIntegral_nonneg hf_int_finite
-        (fun s hs hμs => (hf_zero s hs hμs).symm.le) ht hμt⟩
-  suffices h_neg : 0 ≤ᵐ[μ.restrict t] -f by
-    refine h_neg.mono fun x hx => ?_
-    rw [Pi.neg_apply] at hx
-    simpa using hx
-  refine
-    ae_nonneg_restrict_of_forall_setIntegral_nonneg (fun s hs hμs => (hf_int_finite s hs hμs).neg)
-      (fun s hs hμs => ?_) ht hμt
-  simp_rw [Pi.neg_apply]
-  rw [integral_neg, neg_nonneg]
-  exact (hf_zero s hs hμs).le
-
-end Real
+end Ordered
 
 theorem ae_eq_zero_restrict_of_forall_setIntegral_eq_zero {f : α → E}
     (hf_int_finite : ∀ s, MeasurableSet s → μ s < ∞ → IntegrableOn f s μ)
     (hf_zero : ∀ s : Set α, MeasurableSet s → μ s < ∞ → ∫ x in s, f x ∂μ = 0) {t : Set α}
     (ht : MeasurableSet t) (hμt : μ t ≠ ∞) : f =ᵐ[μ.restrict t] 0 := by
-  rcases (hf_int_finite t ht hμt.lt_top).aestronglyMeasurable.isSeparable_ae_range with
-    ⟨u, u_sep, hu⟩
-  refine ae_eq_zero_of_forall_dual_of_isSeparable ℝ u_sep (fun c => ?_) hu
-  refine ae_eq_zero_restrict_of_forall_setIntegral_eq_zero_real ?_ ?_ ht hμt
-  · intro s hs hμs
-    exact ContinuousLinearMap.integrable_comp c (hf_int_finite s hs hμs)
-  · intro s hs hμs
-    rw [ContinuousLinearMap.integral_comp_comm c (hf_int_finite s hs hμs), hf_zero s hs hμs]
-    exact map_zero _
+  refine ae_mem_of_forall_setIntegral_mem (⊥ : ProperCone ℝ E) (hf_int_finite t ht hμt.lt_top)
+    fun s hs _ ↦ ?_
+  rw [Measure.restrict_restrict hs]
+  exact hf_zero _ (hs.inter ht) ((measure_mono Set.inter_subset_right).trans_lt hμt.lt_top)
+
+@[deprecated ae_eq_zero_restrict_of_forall_setIntegral_eq_zero +typeChanged (since := "2026-11-22")]
+theorem ae_eq_zero_restrict_of_forall_setIntegral_eq_zero_real {f : α → ℝ}
+    (hf_int_finite : ∀ s, MeasurableSet s → μ s < ∞ → IntegrableOn f s μ)
+    (hf_zero : ∀ s, MeasurableSet s → μ s < ∞ → ∫ x in s, f x ∂μ = 0) {t : Set α}
+    (ht : MeasurableSet t) (hμt : μ t ≠ ∞) : f =ᵐ[μ.restrict t] 0 :=
+  ae_eq_zero_restrict_of_forall_setIntegral_eq_zero hf_int_finite hf_zero ht hμt
 
 theorem ae_eq_restrict_of_forall_setIntegral_eq {f g : α → E}
     (hf_int_finite : ∀ s, MeasurableSet s → μ s < ∞ → IntegrableOn f s μ)
