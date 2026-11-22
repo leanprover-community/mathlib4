@@ -161,15 +161,10 @@ protected theorem measurableSet_u {p : X × Set X} (hp : p ∈ h.index) :
 Then the `ρ`-measure of `s` is at most the sum of the `ρ`-measures of the sets of the covering. -/
 theorem outerMeasure_le_tsum_of_null_imp_null [SecondCountableTopology X] {F : Type*}
     [FunLike F (Set X) ℝ≥0∞] [OuterMeasureClass F X] {ρ : F}
-    (hρ : ∀ ⦃t⦄, μ t = 0 → ρ t = 0) : ρ s ≤ ∑' p : h.index, ρ (h.covering p) :=
-  calc
-    ρ s ≤ ρ ((s \ ⋃ p ∈ h.index, h.covering p) ∪ ⋃ p ∈ h.index, h.covering p) :=
-      measure_mono (by simp only [subset_union_left, sdiff_union_self])
-    _ ≤ ρ (s \ ⋃ p ∈ h.index, h.covering p) + ρ (⋃ p ∈ h.index, h.covering p) :=
-      (measure_union_le _ _)
-    _ ≤ ∑' p : h.index, ρ (h.covering p) := by
-      rw [hρ h.measure_sdiff_biUnion, zero_add]
-      exact measure_biUnion_le _ h.index_countable _
+    (hρ : ∀ ⦃t⦄, μ t = 0 → ρ t = 0) : ρ s ≤ ∑' p : h.index, ρ (h.covering p) := by
+  grw [measure_le_inter_add_sdiff ρ s (⋃ p ∈ h.index, h.covering p),
+    hρ h.measure_sdiff_biUnion, inter_subset_right, add_zero]
+  exact measure_biUnion_le _ h.index_countable _
 
 theorem measure_le_tsum_of_absolutelyContinuous [SecondCountableTopology X] {ρ : Measure X}
     (hρ : ρ ≪ μ) : ρ s ≤ ∑' p : h.index, ρ (h.covering p) :=
