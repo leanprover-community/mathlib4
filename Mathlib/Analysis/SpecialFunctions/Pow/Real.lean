@@ -538,7 +538,7 @@ theorem rpow_lt_rpow_left (hx : 0 ≤ x) (hxy : x < y) (hz : 0 < z) : x ^ z < y 
   · rw [rpow_def_of_pos hx, rpow_def_of_pos (lt_trans hx hxy), exp_lt_exp]
     gcongr
 
-@[deprecated (since := "2026-11-22")] alias rpow_lt_rpow := rpow_lt_rpow_left
+@[deprecated (since := "2026-11-22")] alias rpow_lt_rpow_left := rpow_lt_rpow_left
 
 
 @[deprecated (since := "2026-11-22")] alias rpow_lt_rpow_left := rpow_lt_rpow_left
@@ -553,7 +553,7 @@ theorem rpow_le_rpow_left {x y z : ℝ} (h : 0 ≤ x) (h₁ : x ≤ y) (h₂ : 0
   rcases eq_or_lt_of_le h₂ with (rfl | h₂'); · simp
   exact le_of_lt (rpow_lt_rpow_left h h₁' h₂')
 
-@[deprecated (since := "2026-11-22")] alias rpow_le_rpow := rpow_le_rpow_left
+@[deprecated (since := "2026-11-22")] alias rpow_le_rpow_left := rpow_le_rpow_left
 
 
 @[deprecated (since := "2026-11-22")] alias rpow_le_rpow_left := rpow_le_rpow_left
@@ -568,7 +568,7 @@ lemma rpow_lt_rpow_left_of_neg (hx : 0 < x) (hxy : x < y) (hz : z < 0) : y ^ z <
   on_goal 1 => refine rpow_lt_rpow_left ?_ hxy (neg_pos.2 hz)
   all_goals positivity
 
-@[deprecated (since := "2026-11-22")] alias rpow_lt_rpow_of_neg := rpow_lt_rpow_left_of_neg
+@[deprecated (since := "2026-11-22")] alias rpow_lt_rpow_left_of_neg := rpow_lt_rpow_left_of_neg
 
 
 @[deprecated (since := "2026-11-22")] alias rpow_lt_rpow_left_of_neg := rpow_lt_rpow_left_of_neg
@@ -579,7 +579,7 @@ lemma rpow_le_rpow_left_of_nonpos (hx : 0 < x) (hxy : x ≤ y) (hz : z ≤ 0) : 
   on_goal 1 => refine rpow_le_rpow_left ?_ hxy (neg_nonneg.2 hz)
   all_goals positivity
 
-@[deprecated (since := "2026-11-22")] alias rpow_le_rpow_of_nonpos := rpow_le_rpow_left_of_nonpos
+@[deprecated (since := "2026-11-22")] alias rpow_le_rpow_left_of_nonpos := rpow_le_rpow_left_of_nonpos
 
 
 @[deprecated (since := "2026-11-22")] alias rpow_le_rpow_left_of_nonpos := rpow_le_rpow_left_of_nonpos
@@ -587,7 +587,7 @@ lemma rpow_le_rpow_left_of_nonpos (hx : 0 < x) (hxy : x ≤ y) (hz : z ≤ 0) : 
 theorem rpow_lt_rpow_iff_left (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 < z) : x ^ z < y ^ z ↔ x < y :=
   ⟨lt_imp_lt_of_le_imp_le fun h ↦ by gcongr, fun h ↦ by gcongr⟩
 
-@[deprecated (since := "2026-11-22")] alias rpow_lt_rpow_iff := rpow_lt_rpow_iff_left
+@[deprecated (since := "2026-11-22")] alias rpow_lt_rpow_iff_left := rpow_lt_rpow_iff_left
 
 
 @[deprecated (since := "2026-11-22")] alias rpow_lt_rpow_iff_left := rpow_lt_rpow_iff_left
@@ -595,7 +595,7 @@ theorem rpow_lt_rpow_iff_left (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 < z) : x ^ z
 theorem rpow_le_rpow_iff_left (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 < z) : x ^ z ≤ y ^ z ↔ x ≤ y :=
   le_iff_le_iff_lt_iff_lt.2 <| rpow_lt_rpow_iff_left hy hx hz
 
-@[deprecated (since := "2026-11-22")] alias rpow_le_rpow_iff := rpow_le_rpow_iff_left
+@[deprecated (since := "2026-11-22")] alias rpow_le_rpow_iff_left := rpow_le_rpow_iff_left
 
 
 @[deprecated (since := "2026-11-22")] alias rpow_le_rpow_iff_left := rpow_le_rpow_iff_left
@@ -604,7 +604,7 @@ lemma rpow_lt_rpow_iff_left_of_neg (hx : 0 < x) (hy : 0 < y) (hz : z < 0) : x ^ 
   ⟨lt_imp_lt_of_le_imp_le fun h ↦ rpow_le_rpow_left_of_nonpos hx h hz.le,
     fun h ↦ rpow_lt_rpow_left_of_neg hy h hz⟩
 
-@[deprecated (since := "2026-11-22")] alias rpow_lt_rpow_iff_of_neg := rpow_lt_rpow_iff_left_of_neg
+@[deprecated (since := "2026-11-22")] alias rpow_lt_rpow_iff_left_of_neg := rpow_lt_rpow_iff_left_of_neg
 
 
 @[deprecated (since := "2026-11-22")] alias rpow_lt_rpow_iff_left_of_neg := rpow_lt_rpow_iff_left_of_neg
@@ -612,7 +612,7 @@ lemma rpow_lt_rpow_iff_left_of_neg (hx : 0 < x) (hy : 0 < y) (hz : z < 0) : x ^ 
 lemma rpow_le_rpow_iff_left_of_neg (hx : 0 < x) (hy : 0 < y) (hz : z < 0) : x ^ z ≤ y ^ z ↔ y ≤ x :=
   le_iff_le_iff_lt_iff_lt.2 <| rpow_lt_rpow_iff_left_of_neg hy hx hz
 
-@[deprecated (since := "2026-11-22")] alias rpow_le_rpow_iff_of_neg := rpow_le_rpow_iff_left_of_neg
+@[deprecated (since := "2026-11-22")] alias rpow_le_rpow_iff_left_of_neg := rpow_le_rpow_iff_left_of_neg
 
 
 @[deprecated (since := "2026-11-22")] alias rpow_le_rpow_iff_left_of_neg := rpow_le_rpow_iff_left_of_neg
@@ -649,7 +649,7 @@ theorem rpow_lt_rpow_right (hx : 1 < x) (hyz : y < z) : x ^ y < x ^ z := by
   repeat' rw [rpow_def_of_pos (lt_trans zero_lt_one hx)]
   rw [exp_lt_exp]; exact mul_lt_mul_of_pos_left hyz (log_pos hx)
 
-@[deprecated (since := "2026-11-22")] alias rpow_lt_rpow_of_exponent_lt := rpow_lt_rpow_right
+@[deprecated (since := "2026-11-22")] alias rpow_lt_rpow_right := rpow_lt_rpow_right
 
 
 @[deprecated (since := "2026-11-22")] alias rpow_lt_rpow_right := rpow_lt_rpow_right
@@ -659,7 +659,7 @@ theorem rpow_le_rpow_right (hx : 1 ≤ x) (hyz : y ≤ z) : x ^ y ≤ x ^ z := b
   repeat' rw [rpow_def_of_pos (lt_of_lt_of_le zero_lt_one hx)]
   rw [exp_le_exp]; gcongr; exact log_nonneg hx
 
-@[deprecated (since := "2026-11-22")] alias rpow_le_rpow_of_exponent_le := rpow_le_rpow_right
+@[deprecated (since := "2026-11-22")] alias rpow_le_rpow_right := rpow_le_rpow_right
 
 
 @[deprecated (since := "2026-11-22")] alias rpow_le_rpow_right := rpow_le_rpow_right
@@ -678,7 +678,7 @@ theorem rpow_le_rpow_iff_right (hx : 1 < x) : x ^ y ≤ x ^ z ↔ y ≤ z := by
   rw [← log_le_log_iff (rpow_pos_of_pos x_pos y) (rpow_pos_of_pos x_pos z), log_rpow x_pos,
     log_rpow x_pos, mul_le_mul_iff_left₀ (log_pos hx)]
 
-@[deprecated (since := "2026-11-22")] alias rpow_le_rpow_left_iff := rpow_le_rpow_iff_right
+@[deprecated (since := "2026-11-22")] alias rpow_le_rpow_iff_right := rpow_le_rpow_iff_right
 
 
 @[deprecated (since := "2026-11-22")] alias rpow_le_rpow_iff_right := rpow_le_rpow_iff_right
@@ -687,7 +687,7 @@ theorem rpow_le_rpow_iff_right (hx : 1 < x) : x ^ y ≤ x ^ z ↔ y ≤ z := by
 theorem rpow_lt_rpow_iff_right (hx : 1 < x) : x ^ y < x ^ z ↔ y < z := by
   rw [lt_iff_not_ge, rpow_le_rpow_iff_right hx, lt_iff_not_ge]
 
-@[deprecated (since := "2026-11-22")] alias rpow_lt_rpow_left_iff := rpow_lt_rpow_iff_right
+@[deprecated (since := "2026-11-22")] alias rpow_lt_rpow_iff_right := rpow_lt_rpow_iff_right
 
 
 @[deprecated (since := "2026-11-22")] alias rpow_lt_rpow_iff_right := rpow_lt_rpow_iff_right
@@ -707,21 +707,21 @@ theorem rpow_le_rpow_right_of_le_one (hx0 : 0 < x) (hx1 : x ≤ 1) (hyz : z ≤ 
   rpow_le_rpow_of_exponent_ge := rpow_le_rpow_right_of_le_one
 
 @[simp]
-theorem rpow_le_rpow_iff_right_of_base_lt_one (hx0 : 0 < x) (hx1 : x < 1) :
+theorem rpow_le_rpow_iff_right_lt_one (hx0 : 0 < x) (hx1 : x < 1) :
     x ^ y ≤ x ^ z ↔ z ≤ y := by
   rw [← log_le_log_iff (rpow_pos_of_pos hx0 y) (rpow_pos_of_pos hx0 z), log_rpow hx0, log_rpow hx0,
     mul_le_mul_right_of_neg (log_neg hx0 hx1)]
 
-@[deprecated (since := "2026-11-22")] alias 
-  rpow_le_rpow_left_iff_of_base_lt_one := rpow_le_rpow_iff_right_of_base_lt_one
+@[deprecated (since := "2026-11-22")] alias
+  rpow_le_rpow_left_iff_of_base_lt_one := rpow_le_rpow_iff_right_lt_one
 
 @[simp]
-theorem rpow_lt_rpow_iff_right_of_base_lt_one (hx0 : 0 < x) (hx1 : x < 1) :
+theorem rpow_lt_rpow_iff_right_lt_one (hx0 : 0 < x) (hx1 : x < 1) :
     x ^ y < x ^ z ↔ z < y := by
-  rw [lt_iff_not_ge, rpow_le_rpow_iff_right_of_base_lt_one hx0 hx1, lt_iff_not_ge]
+  rw [lt_iff_not_ge, rpow_le_rpow_iff_right_lt_one hx0 hx1, lt_iff_not_ge]
 
-@[deprecated (since := "2026-11-22")] alias 
-  rpow_lt_rpow_left_iff_of_base_lt_one := rpow_lt_rpow_iff_right_of_base_lt_one
+@[deprecated (since := "2026-11-22")] alias
+  rpow_lt_rpow_left_iff_of_base_lt_one := rpow_lt_rpow_iff_right_lt_one
 
 theorem rpow_lt_one {x z : ℝ} (hx1 : 0 ≤ x) (hx2 : x < 1) (hz : 0 < z) : x ^ z < 1 := by
   rw [← one_rpow z]
