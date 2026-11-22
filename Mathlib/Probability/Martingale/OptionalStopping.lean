@@ -33,15 +33,19 @@ open scoped NNReal ENNReal MeasureTheory ProbabilityTheory
 
 namespace MeasureTheory
 
-variable {Ω : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω} {𝒢 : Filtration ℕ m0} {f : ℕ → Ω → ℝ}
+variable {Ω : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω} {𝒢 : Filtration ℕ m0}
   {τ π : Ω → WithTop ℕ}
+
+section Stopping
+
+variable {E : Type*} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [CompleteSpace E] [PartialOrder E] [IsOrderedAddMonoid E]
+  [IsOrderedModule ℝ E] [OrderClosedTopology E] [SigmaFiniteFiltration μ 𝒢] {f : ℕ → Ω → E}
 
 /-- Given a submartingale `f` and bounded stopping times `τ` and `π` such that `τ ≤ π`, the
 expectation of `stoppedValue f τ` is less than or equal to the expectation of `stoppedValue f π`.
 This is the forward direction of the optional stopping theorem. -/
-theorem Submartingale.expected_stoppedValue_mono {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [CompleteSpace E] [PartialOrder E] [IsOrderedAddMonoid E]
-    [IsOrderedModule ℝ E] [ClosedIciTopology E] [SigmaFiniteFiltration μ 𝒢] {f : ℕ → Ω → E}
+theorem Submartingale.expected_stoppedValue_mono
     (hf : Submartingale f 𝒢 μ) (hτ : IsStoppingTime 𝒢 τ) (hπ : IsStoppingTime 𝒢 π) (hle : τ ≤ π)
     {N : ℕ} (hbdd : ∀ ω, π ω ≤ N) : μ[stoppedValue f τ] ≤ μ[stoppedValue f π] := by
   rw [← sub_nonneg, ← integral_sub', stoppedValue_sub_eq_sum' hle hbdd]
@@ -64,7 +68,7 @@ theorem Submartingale.expected_stoppedValue_mono {E : Type*} [NormedAddCommGroup
 /-- The converse direction of the optional stopping theorem, i.e. a strongly adapted integrable
 process `f` is a submartingale if for all bounded stopping times `τ` and `π` such that `τ ≤ π`, the
 stopped value of `f` at `τ` has expectation smaller than its stopped value at `π`. -/
-theorem submartingale_of_expected_stoppedValue_mono [SigmaFiniteFiltration μ 𝒢]
+theorem submartingale_of_expected_stoppedValue_mono
     (hadp : StronglyAdapted 𝒢 f)
     (hint : ∀ i, Integrable (f i) μ)
     (hf : ∀ τ π : Ω → WithTop ℕ, IsStoppingTime 𝒢 τ → IsStoppingTime 𝒢 π →
@@ -83,7 +87,7 @@ theorem submartingale_of_expected_stoppedValue_mono [SigmaFiniteFiltration μ �
 /-- **The optional stopping theorem** (fair game theorem): a strongly adapted integrable process `f`
 is a submartingale if and only if for all bounded stopping times `τ` and `π` such that `τ ≤ π`, the
 stopped value of `f` at `τ` has expectation smaller than its stopped value at `π`. -/
-theorem submartingale_iff_expected_stoppedValue_mono [SigmaFiniteFiltration μ 𝒢]
+theorem submartingale_iff_expected_stoppedValue_mono
     (hadp : StronglyAdapted 𝒢 f) (hint : ∀ i, Integrable (f i) μ) :
     Submartingale f 𝒢 μ ↔ ∀ τ π : Ω → WithTop ℕ, IsStoppingTime 𝒢 τ → IsStoppingTime 𝒢 π →
       τ ≤ π → (∃ N : ℕ, ∀ x, π x ≤ N) → μ[stoppedValue f τ] ≤ μ[stoppedValue f π] :=
@@ -91,7 +95,7 @@ theorem submartingale_iff_expected_stoppedValue_mono [SigmaFiniteFiltration μ �
     submartingale_of_expected_stoppedValue_mono hadp hint⟩
 
 /-- The stopped process of a submartingale with respect to a stopping time is a submartingale. -/
-protected theorem Submartingale.stoppedProcess [SigmaFiniteFiltration μ 𝒢]
+protected theorem Submartingale.stoppedProcess
     (h : Submartingale f 𝒢 μ) (hτ : IsStoppingTime 𝒢 τ) :
     Submartingale (stoppedProcess f τ) 𝒢 μ := by
   rw [submartingale_iff_expected_stoppedValue_mono]
@@ -107,7 +111,11 @@ protected theorem Submartingale.stoppedProcess [SigmaFiniteFiltration μ 𝒢]
   · exact fun i =>
       h.integrable_stoppedValue ((isStoppingTime_const _ i).min hτ) fun ω => min_le_left _ _
 
+end Stopping
+
 section Maximal
+
+variable {f : ℕ → Ω → ℝ}
 
 open Finset
 
