@@ -1,19 +1,5 @@
 module -- shake: keep-all -- deprecated_module: ignore
 
-public import Mathlib.CategoryTheory.ChosenRepresentation
-public import Mathlib.Tactic.Gavrilovich
-public import Mathlib.Tactic.Gavrilovich.Cbv
-public import Mathlib.Tactic.Gavrilovich.Elab.Basic
-public import Mathlib.Tactic.Gavrilovich.Elab.Full
-public import Mathlib.Tactic.Gavrilovich.Grid
-public import Mathlib.Tactic.Gavrilovich.Parser
-public import Mathlib.Tactic.Gavrilovich.Relabel
-public import Mathlib.Tactic.Gavrilovich.Tactics
-public import Mathlib.Topology.Category.TopCat.Limits.AlexandrovDiscrete
-public import Mathlib.Topology.Gavrilovich.Model
-public import Mathlib.Topology.Gavrilovich.Relabel
-public import Mathlib.Topology.Gavrilovich.Sierpinski
-public import Mathlib.Topology.Gavrilovich.Space
 public import Std
 public import Batteries
 public import Mathlib.Algebra.AddConstMap.Basic
@@ -682,6 +668,7 @@ public import Mathlib.Algebra.Homology.HomotopyCategory.DegreewiseSplit
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplexCohomology
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplexInduction
+public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplexIsStrictlyGE
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplexShift
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplexSingle
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomologicalFunctor
@@ -704,6 +691,7 @@ public import Mathlib.Algebra.Homology.LeftResolution.Basic
 public import Mathlib.Algebra.Homology.LeftResolution.Reduced
 public import Mathlib.Algebra.Homology.LeftResolution.Transport
 public import Mathlib.Algebra.Homology.Linear
+public import Mathlib.Algebra.Homology.LinearYonedaObj
 public import Mathlib.Algebra.Homology.LocalCohomology
 public import Mathlib.Algebra.Homology.Localization
 public import Mathlib.Algebra.Homology.ModelCategory.Injective
@@ -2404,6 +2392,7 @@ public import Mathlib.Analysis.PSeries
 public import Mathlib.Analysis.PSeriesComplex
 public import Mathlib.Analysis.Polynomial.Basic
 public import Mathlib.Analysis.Polynomial.CauchyBound
+public import Mathlib.Analysis.Polynomial.CauchyIndex
 public import Mathlib.Analysis.Polynomial.Factorization
 public import Mathlib.Analysis.Polynomial.Fourier
 public import Mathlib.Analysis.Polynomial.MahlerMeasure
@@ -2768,6 +2757,7 @@ public import Mathlib.CategoryTheory.Center.Linear
 public import Mathlib.CategoryTheory.Center.Localization
 public import Mathlib.CategoryTheory.Center.NegOnePow
 public import Mathlib.CategoryTheory.Center.Preadditive
+public import Mathlib.CategoryTheory.ChosenRepresentation
 public import Mathlib.CategoryTheory.CodiscreteCategory
 public import Mathlib.CategoryTheory.CofilteredSystem
 public import Mathlib.CategoryTheory.CommSq
@@ -5675,6 +5665,7 @@ public import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
 public import Mathlib.MeasureTheory.Function.AEMeasurableOrder
 public import Mathlib.MeasureTheory.Function.AEMeasurableSequence
 public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
+public import Mathlib.MeasureTheory.Function.AlmostCompactRange
 public import Mathlib.MeasureTheory.Function.BorelGrowth
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.AEMeasurable
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
@@ -7310,6 +7301,7 @@ public import Mathlib.RingTheory.PowerSeries.Derivative
 public import Mathlib.RingTheory.PowerSeries.Evaluation
 public import Mathlib.RingTheory.PowerSeries.Exp
 public import Mathlib.RingTheory.PowerSeries.Expand
+public import Mathlib.RingTheory.PowerSeries.ExponentialModule
 public import Mathlib.RingTheory.PowerSeries.GaussNorm
 public import Mathlib.RingTheory.PowerSeries.Ideal
 public import Mathlib.RingTheory.PowerSeries.Inverse
@@ -7736,6 +7728,14 @@ public import Mathlib.Tactic.GCongr.ForwardAttr
 public import Mathlib.Tactic.GRewrite
 public import Mathlib.Tactic.GRewrite.Core
 public import Mathlib.Tactic.GRewrite.Elab
+public import Mathlib.Tactic.Gavrilovich
+public import Mathlib.Tactic.Gavrilovich.Cbv
+public import Mathlib.Tactic.Gavrilovich.Elab.Basic
+public import Mathlib.Tactic.Gavrilovich.Elab.Full
+public import Mathlib.Tactic.Gavrilovich.Grid
+public import Mathlib.Tactic.Gavrilovich.Parser
+public import Mathlib.Tactic.Gavrilovich.Relabel
+public import Mathlib.Tactic.Gavrilovich.Tactics
 public import Mathlib.Tactic.Generalize
 public import Mathlib.Tactic.GrindAttrs
 public import Mathlib.Tactic.Group
@@ -7918,6 +7918,7 @@ public import Mathlib.Tactic.Push
 public import Mathlib.Tactic.Push.Attr
 public import Mathlib.Tactic.Qify
 public import Mathlib.Tactic.RSuffices
+public import Mathlib.Tactic.RealRootCount.SturmCertificate
 public import Mathlib.Tactic.Recover
 public import Mathlib.Tactic.ReduceModChar
 public import Mathlib.Tactic.ReduceModChar.Ext
@@ -8264,6 +8265,7 @@ public import Mathlib.Topology.Category.TopCat.Basic
 public import Mathlib.Topology.Category.TopCat.EffectiveEpi
 public import Mathlib.Topology.Category.TopCat.EpiMono
 public import Mathlib.Topology.Category.TopCat.GrothendieckTopology
+public import Mathlib.Topology.Category.TopCat.Limits.AlexandrovDiscrete
 public import Mathlib.Topology.Category.TopCat.Limits.Basic
 public import Mathlib.Topology.Category.TopCat.Limits.Cofiltered
 public import Mathlib.Topology.Category.TopCat.Limits.Konig
@@ -8390,6 +8392,10 @@ public import Mathlib.Topology.FiberPartition
 public import Mathlib.Topology.Filter
 public import Mathlib.Topology.GDelta.Basic
 public import Mathlib.Topology.GDelta.MetrizableSpace
+public import Mathlib.Topology.Gavrilovich.Model
+public import Mathlib.Topology.Gavrilovich.Relabel
+public import Mathlib.Topology.Gavrilovich.Sierpinski
+public import Mathlib.Topology.Gavrilovich.Space
 public import Mathlib.Topology.Germ
 public import Mathlib.Topology.Gluing
 public import Mathlib.Topology.Hom.ContinuousEval
