@@ -655,6 +655,26 @@ theorem map_update_update [DecidableEq ι] {i j : ι} (hij : i ≠ j) (m : M) :
   f.map_eq_zero_of_eq _
     (by rw [Function.update_self, Function.update_of_ne hij, Function.update_self]) hij
 
+/-- If two arguments are scalar multiples, the alternating map vanishes. -/
+theorem map_eq_zero_of_eq_smul {i j : ι} (hij : i ≠ j) {a b : R} {x : M}
+    (hi : v i = a • x) (hj : v j = b • x) : f v = 0 := by
+  classical
+  rw [← update_eq_self i v, hi, map_update_smul, ← update_eq_self j (update v i x),
+    update_of_ne hij.symm, hj, map_update_smul, map_update_update _ _ hij, smul_zero, smul_zero]
+
+theorem map_add_smul [DecidableEq ι] [Fintype ι] (c : ι → R) (w : M) (m : ι → M) :
+    f (m + (fun i ↦ c i • w)) = f m + ∑ i, c i • f (update m i w) := by
+  rw [add_comm (a := m), f.map_add_univ, ← Finset.sum_subset <| 
+      Finset.subset_univ (insert ∅ (Finset.univ.map ⟨_, Finset.singleton_injective⟩))]
+  · simp [Finset.sum_insert, Finset.piecewise_singleton]
+  intro s _ hs
+  obtain rfl | hne := s.eq_empty_or_nonempty
+  · simp at hs
+  · obtain ⟨a, rfl⟩ | ⟨i, hi, j, hj, hij⟩ := hne.exists_eq_singleton_or_nontrivial
+    · simp at hs
+    exact f.map_eq_zero_of_eq_smul _ hij (Finset.piecewise_eq_of_mem _ _ _ hi)
+      (Finset.piecewise_eq_of_mem _ _ _ hj)
+
 theorem map_swap_add [DecidableEq ι] {i j : ι} (hij : i ≠ j) :
     f (v ∘ Equiv.swap i j) + f v = 0 := by
   rw [Equiv.comp_swap_eq_update]

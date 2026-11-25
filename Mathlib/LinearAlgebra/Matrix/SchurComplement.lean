@@ -417,11 +417,8 @@ theorem det_one_add_replicateCol_mul_replicateRow {ι : Type*} [Unique ι] (u v 
   rw [det_one_add_mul_comm, det_unique, Pi.add_apply, Pi.add_apply, Matrix.one_apply_eq,
     Matrix.replicateRow_mul_replicateCol_apply]
 
-/-- The **Matrix determinant lemma**
-
-TODO: show the more general version without `hA : IsUnit A.det` as
-`(A + replicateCol u * replicateRow v).det = A.det + v ⬝ᵥ (adjugate A) *ᵥ u`.
--/
+/-- The **Matrix determinant lemma**. See `Matrix.det_add_vecMulVec`
+for a version that does not assume `hA : IsUnit A.det`. -/
 theorem det_add_replicateCol_mul_replicateRow {ι : Type*} [Unique ι]
     {A : Matrix m m α} (hA : IsUnit A.det) (u v : m → α) :
     (A + replicateCol ι u * replicateRow ι v).det =
@@ -429,6 +426,15 @@ theorem det_add_replicateCol_mul_replicateRow {ι : Type*} [Unique ι]
   nth_rewrite 1 [← Matrix.mul_one A]
   rwa [← Matrix.mul_nonsing_inv_cancel_left A (replicateCol ι u * replicateRow ι v),
     ← Matrix.mul_add, det_mul, ← Matrix.mul_assoc, det_one_add_mul_comm, ← Matrix.mul_assoc]
+
+/-- The **Matrix determinant lemma**, stated to work for non-invertible matrices.
+See `Matrix.det_add_replicateCol_mul_replicateRow` for a version using A⁻¹. -/
+theorem det_add_vecMulVec (A : Matrix m m α) (u v : m → α) :
+    (A + vecMulVec u v).det = A.det + v ⬝ᵥ A.adjugate *ᵥ u := by
+  rw [show (A + vecMulVec u v).det = A.det + ∑ i, u i * (A.updateRow i v).det from
+      detRowAlternating.map_add_smul u v A, dotProduct_mulVec, dotProduct_comm,
+    ← mulVec_transpose, adjugate_transpose, ← cramer_eq_adjugate_mulVec]
+  simp [dotProduct, cramer_transpose_apply]
 
 /-- A generalization of the **Matrix determinant lemma** -/
 theorem det_add_mul {A : Matrix m m α} (U : Matrix m n α)
