@@ -224,25 +224,18 @@ lemma ae_tendsTo_birkhoffAverage_sub_condExp_nonneg (hf : MeasurePreserving f μ
 theorem ae_tendsTo_birkhoffAverage_condExp_real (hf : MeasurePreserving f μ μ)
     (hg : Integrable g μ) :
     ∀ᵐ x ∂μ, Tendsto (birkhoffAverage ℝ f g · x) atTop (𝓝 (μ[g|invariants f] x)) := by
-  have : ∀ᵐ x ∂μ, ∀ k : ℕ,
-      ∀ᶠ n in atTop, |birkhoffAverage ℝ f g n x - μ[g|invariants f] x| < (k + 1 : ℝ)⁻¹ := by
-    refine ae_all_iff.mpr fun k ↦ ?_
-    let δ := (k + 1 : ℝ)⁻¹ / 2
-    have hδ : 0 < δ := by positivity
-    have hδ' : (0 : EReal) < δ := by norm_cast
-    have p₁ := ae_tendsTo_birkhoffAverage_sub_condExp_nonneg μ hf hg hδ
-    have p₂ := ae_tendsTo_birkhoffAverage_sub_condExp_nonneg μ hf hg.neg hδ
-    filter_upwards [p₁, p₂, condExp_neg (μ := μ) g (invariants f)] with x hx₁ hx₂ hx₃
-    filter_upwards [eventually_lt_of_limsup_lt (hx₁.trans_lt hδ'),
-      eventually_lt_of_limsup_lt (hx₂.trans_lt hδ')] with m hm₁ hm₂
-    norm_cast at hm₁ hm₂
-    simp only [birkhoffAverage_neg, Pi.neg_apply, hx₃] at hm₂
-    grind
-  filter_upwards [this] with x hx
-  apply Metric.tendsto_atTop.mpr fun ε hε ↦ ?_
-  obtain ⟨k, hk⟩ := exists_nat_one_div_lt hε
-  obtain ⟨N, hN⟩ := eventually_atTop.mp (hx k)
-  exact ⟨N, fun n hn ↦ (hN n hn).trans (by rwa [one_div] at hk)⟩
+  simp_rw [Uniform.tendsto_nhds_left, Metric.uniformity_basis_dist.eventually_tendsto_right_iff,
+    Set.mem_ofPred_eq, Real.dist_eq]
+  intro ε hε
+  have hδ' : (0 : EReal) < (ε / 2 : ℝ) := by norm_cast; positivity
+  have p₁ := ae_tendsTo_birkhoffAverage_sub_condExp_nonneg μ hf hg (half_pos hε)
+  have p₂ := ae_tendsTo_birkhoffAverage_sub_condExp_nonneg μ hf hg.neg (half_pos hε)
+  filter_upwards [p₁, p₂, condExp_neg (μ := μ) g (invariants f)] with x hx₁ hx₂ hx₃
+  filter_upwards [eventually_lt_of_limsup_lt (hx₁.trans_lt hδ'),
+    eventually_lt_of_limsup_lt (hx₂.trans_lt hδ')] with m hm₁ hm₂
+  norm_cast at hm₁ hm₂
+  simp only [birkhoffAverage_neg, Pi.neg_apply, hx₃] at hm₂
+  grind
 
 end Real
 
