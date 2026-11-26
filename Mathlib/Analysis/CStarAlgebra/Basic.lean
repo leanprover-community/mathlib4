@@ -361,7 +361,7 @@ lemma IsSelfAdjoint.norm_iterate_mul_self {x : E} (hx : IsSelfAdjoint x) (n : �
   congr(($(hx.nnNorm_iterate_mul_self n) : ℝ))
 
 lemma NonUnitalStarAlgHom.nnNorm_apply_le_of_isSelfAdjoint {F E' : Type*} [NonUnitalNormedRing E']
-    [StarRing E'] [CStarRing E'] [FunLike F E E'] [MulHomClass F E E'] [StarHomClass F E E'] (φ : F)
+    [StarRing E'] [CStarRing E'] [FunLike F E E'] [MulHomClass F] [StarHomClass F E E'] (φ : F)
     (h : ∀ x : E, IsSelfAdjoint x → ‖φ x‖₊ ≤ ‖x‖₊) (a : E) : ‖φ a‖₊ ≤ ‖a‖₊ := by
   rw [← sq_le_sq₀ (by positivity) (by positivity)]
   simpa [CStarRing.nnNorm_sq, map_star] using h _ <| .star_mul_self a

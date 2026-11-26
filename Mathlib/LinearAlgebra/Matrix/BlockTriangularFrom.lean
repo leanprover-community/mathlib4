@@ -193,7 +193,7 @@ lemma BlockTriangularFrom.sub_iff_left [AddGroup R] (hN : N.BlockTriangularFrom 
   ⟨(by simpa using ·.add hN), (·.sub hN)⟩
 
 protected lemma BlockTriangularFrom.map {S F} [FunLike F R S] [Zero R] [Zero S]
-    [ZeroHomClass F R S] (f : F) (h : M.BlockTriangularFrom b k) :
+    [ZeroHomClass F] (f : F) (h : M.BlockTriangularFrom b k) :
     (M.map f).BlockTriangularFrom b k := fun _ _ hij => by simp [h hij]
 
 protected lemma BlockTriangularFrom.smul {S} [Zero R] [SMulZeroClass S R]

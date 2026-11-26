@@ -545,7 +545,7 @@ protected theorem IsPowMul.comp {R S T : Type*} [Pow R ℕ] [Pow S ℕ] [Pow T �
     IsPowMul (f ∘ g) :=
   fun x ↦ by simp +contextual [hf (g x), hg x]
 
-theorem IsPowMul.ofHom {R S F : Type*} [Monoid R] [Monoid S] [FunLike F R S] [MonoidHomClass F R S]
+theorem IsPowMul.ofHom {R S F : Type*} [Monoid R] [Monoid S] [FunLike F R S] [MonoidHomClass F]
     (f : F) : IsPowMul f :=
   fun a n _ ↦ map_pow f a n
 

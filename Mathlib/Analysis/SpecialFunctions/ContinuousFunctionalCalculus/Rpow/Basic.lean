@@ -306,7 +306,7 @@ variable {F B : Type*} [PartialOrder B] [NonUnitalRing B] [TopologicalSpace B] [
   [Module ℝ B] [SMulCommClass ℝ B B] [IsScalarTower ℝ B B] [StarOrderedRing B]
   [NonUnitalContinuousFunctionalCalculus ℝ B IsSelfAdjoint]
   [IsSemitopologicalRing B] [T2Space B] [FunLike F A B]
-  [MulHomClass F A B] [OrderHomClass F A B] [ZeroHomClass F A B]
+  [MulHomClass F] [OrderHomClass F A B] [ZeroHomClass F]
 
 lemma map_sqrt (f : F) (a : A) (ha : 0 ≤ a := by cfc_tac) :
     f (sqrt a) = sqrt (f a) := by
