@@ -78,7 +78,7 @@ instance MulChar.instFunLike : FunLike (MulChar R R') R R' :=
 
 /-- This is the corresponding extension of `MonoidHomClass`. -/
 class MulCharClass (F : Type*) (R R' : outParam Type*) [CommMonoid R]
-    [CommMonoidWithZero R'] [FunLike F R R'] : Prop extends MonoidHomClass F R R' where
+    [CommMonoidWithZero R'] [FunLike F R R'] : Prop extends MonoidHomClass F where
   map_nonunit : ∀ (χ : F) {a : R} (_ : ¬IsUnit a), χ a = 0
 
 initialize_simps_projections MulChar (toFun → apply, -toMonoidHom)
@@ -222,7 +222,7 @@ instance [Nontrivial R'] (χ : MulChar R R') : IsLocalHom χ where
 
 /-- Composing a `MulChar` with a local homomorphism gives another `MulChar`. -/
 @[simps]
-def compLocalHom {S F : Type*} [CommMonoid S] [FunLike F S R] [MonoidHomClass F S R]
+def compLocalHom {S F : Type*} [CommMonoid S] [FunLike F S R] [MonoidHomClass F]
     (χ : MulChar R R') (f : F) [IsLocalHom f] : MulChar S R' where
   toFun m' := χ (f m')
   map_one' := by simp
