@@ -88,6 +88,9 @@ lemma HasLaw.measurePreserving (h₁ : HasLaw X μ P) : MeasurePreserving X P μ
   aemeasurable := h₁.aemeasurable
   map_eq := h₁.map_eq
 
+lemma hasLaw_iff_measurePreserving : HasLaw X μ P ↔ MeasurePreserving X P μ :=
+  ⟨HasLaw.measurePreserving, MeasurePreserving.hasLaw⟩
+
 @[to_fun (attr := simp)]
 protected lemma HasLaw.id : HasLaw id μ μ where
   map_eq := map_id
