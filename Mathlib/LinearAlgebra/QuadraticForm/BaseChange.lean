@@ -57,7 +57,7 @@ in this file are computable. For a textbook account of the result, see for examp
 * `QuadraticForm.associated_baseChange`: the same for the associated bilinear form, when `2` is
   invertible.
 * `QuadraticForm.baseChange_eq_tmul`: when `2` is invertible, the base change is
-  `QuadraticForm.tmul QuadraticMap.sq Q`, its definition before this file.
+  `QuadraticForm.tmul QuadraticMap.sq Q`.
 
 ## References
 
@@ -293,8 +293,7 @@ theorem baseChange_tmul (Q : QuadraticForm R M) (a : A) (m : M) :
     Q.baseChange A (a ⊗ₜ m) = Q m • (a * a) := by
   simp [QuadraticForm.baseChange]
 
-/-- When `2` is invertible, the base change agrees with the tensor product `sq ⊗ Q`, which was
-its definition before `QuadraticForm.baseChange` was generalized to drop that hypothesis. -/
+/-- When `2` is invertible, the base change agrees with the tensor product `sq ⊗ Q`. -/
 theorem baseChange_eq_tmul [Invertible (2 : R)] (Q : QuadraticForm R M) :
     Q.baseChange A = QuadraticForm.tmul (QuadraticMap.sq (R := A)) Q :=
   baseChange_ext fun m ↦ by simp
@@ -315,14 +314,7 @@ theorem polarBilin_baseChange (Q : QuadraticForm R M) :
 theorem associated_baseChange [Invertible (2 : R)] [Invertible (2 : A)] (Q : QuadraticForm R M) :
     QuadraticMap.associated (R := A) (Q.baseChange A) =
       BilinForm.baseChange A (QuadraticMap.associated (R := R) Q) := by
-  ext m n
-  simp only [AlgebraTensorModule.curry_apply, curry_apply, LinearMap.coe_restrictScalars,
-    QuadraticMap.associated_apply, ← tmul_add, baseChange_tmul, BilinForm.baseChange_tmul, mul_one]
-  rw [← sub_smul, ← sub_smul, Algebra.smul_def, Algebra.smul_def, mul_one, mul_one]
-  simp only [Module.End.smul_def, QuadraticMap.half_moduleEnd_apply_eq_half_smul, smul_eq_mul,
-    map_mul]
-  congr 1
-  refine invOf_eq_right_inv ?_
-  rw [← map_ofNat (algebraMap R A) 2, ← map_mul, mul_invOf_self, map_one]
+  rw [QuadraticForm.baseChange_eq_tmul, QuadraticForm.associated_tmul, QuadraticMap.associated_sq]
+  rfl
 
 end QuadraticForm
