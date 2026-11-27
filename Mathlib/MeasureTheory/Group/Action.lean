@@ -196,11 +196,13 @@ theorem MeasurePreserving.smulInvariantMeasure_iterateMulAct
 
 @[to_additive]
 theorem smulInvariantMeasure_iterateMulAct
-    {f : α → α} {_ : MeasurableSpace α} {μ : Measure α} (hf : Measurable f) :
+    {f : α → α} {_ : MeasurableSpace α} {μ : Measure α} (hf : AEMeasurable f μ) :
     SMulInvariantMeasure (IterateMulAct f) α μ ↔ MeasurePreserving f μ μ :=
-  ⟨fun _ ↦
-    have := hf.measurableSMul₂_iterateMulAct
-    measurePreserving_smul (IterateMulAct.mk (f := f) 1) μ,
+  ⟨fun h ↦ by
+    refine ⟨hf, ?_⟩
+    ext _ hs
+    rw [map_apply_of_aemeasurable hf hs]
+    exact h.measure_preimage_smul (IterateMulAct.mk 1) hs,
     MeasurePreserving.smulInvariantMeasure_iterateMulAct⟩
 
 section SMulHomClass
