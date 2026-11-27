@@ -83,7 +83,7 @@ def toBaseChange (Q : QuadraticForm R V) :
     refine ⟨f, fun x ↦ ?_⟩
     -- Both sides are quadratic maps in `x`; by `baseChange_ext` it suffices to compare them on
     -- `1 ⊗ₜ v`, so no hypothesis on `2` is needed.
-    have : LinearMap.BilinMap.toQuadraticMap ((LinearMap.mul A _).compl₁₂ f f) =
+    have : (QuadraticMap.sq (R := A)).comp f =
         (Algebra.linearMap A (A ⊗[R] CliffordAlgebra Q)).compQuadraticMap (Q.baseChange A) := by
       ext v
       simp [f, Algebra.algebraMap_eq_smul_one, Algebra.TensorProduct.one_def]
