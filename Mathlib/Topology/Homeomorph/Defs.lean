@@ -523,7 +523,7 @@ theorem ofClass_injective [HomeomorphClass F X Y] :
 @[deprecated (since := "2026-10-16")]
 alias _root_.HomeomorphClass.toHomeomorph_injective := ofClass_injective
 
-instance [HomeomorphClass F X Y] : ContinuousMapClass F X Y where
+instance [HomeomorphClass F X Y] : ContinuousMapClass F where
   map_continuous f := HomeomorphClass.map_continuous f
 
 instance : HomeomorphClass (X ≃ₜ Y) X Y where
