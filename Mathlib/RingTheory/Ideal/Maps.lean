@@ -128,7 +128,7 @@ theorem eq_bot_of_comap_eq_bot' {f : R →+* S} (hf : Function.Surjective f)
   obtain ⟨y, hy⟩ := hf x
   aesop (add norm [Submodule.eq_bot_iff])
 
-variable [RingHomClass F R S]
+variable [RingHomClass F]
 
 instance (priority := low) [K.IsTwoSided] : (comap f K).IsTwoSided :=
   ⟨fun b ha ↦ by rw [mem_comap, map_mul]; exact mul_mem_right _ _ ha⟩
@@ -1084,7 +1084,7 @@ lemma map_pointwise_smul {R S : Type*} [CommSemiring R] [CommSemiring S]
 
 section Ring
 
-variable [Ring R] [Ring S] [FunLike F R S] [rc : RingHomClass F R S]
+variable [Ring R] [Ring S] [FunLike F R S] [rc : RingHomClass F]
 
 lemma comap_map_of_surjective' (f : R →+* S) (hf : Function.Surjective f) (I : Ideal R) :
     (I.map f).comap f = I ⊔ RingHom.ker f :=
