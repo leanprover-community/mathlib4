@@ -21,7 +21,7 @@ In this file we show the isomorphism
 
 This covers a more general case of the complexification of clifford algebras (as described in §2.2
 of https://empg.maths.ed.ac.uk/Activities/Spin/Lecture2.pdf), where ℂ and ℝ are replaced by an
-`R`-algebra `A` (where `2 : R` is invertible).
+arbitrary `R`-algebra `A`; no hypothesis on `2` is needed.
 
 We show the additional results:
 
@@ -74,31 +74,20 @@ def ofBaseChange (Q : QuadraticForm R V) :
   change algebraMap _ _ z * ofBaseChangeAux A Q 1 = _
   rw [map_one, mul_one]
 
-variable [Invertible (2 : R)]
-
-set_option backward.defeqAttrib.useBackward true in
 /-- Convert from the clifford algebra over a base-changed module to the base-changed clifford
 algebra. -/
 def toBaseChange (Q : QuadraticForm R V) :
     CliffordAlgebra (Q.baseChange A) →ₐ[A] A ⊗[R] CliffordAlgebra Q :=
   CliffordAlgebra.lift _ <| by
-    refine ⟨TensorProduct.AlgebraTensorModule.map (LinearMap.id : A →ₗ[A] A) (ι Q), ?_⟩
-    let : Invertible (2 : A) := (Invertible.map (algebraMap R A) 2).copy 2 (map_ofNat _ _).symm
-    let : Invertible (2 : A ⊗[R] CliffordAlgebra Q) :=
-      (Invertible.map (algebraMap R _) 2).copy 2 (map_ofNat _ _).symm
-    suffices hpure_tensor : ∀ v w, (1 * 1) ⊗ₜ[R] (ι Q v * ι Q w) + (1 * 1) ⊗ₜ[R] (ι Q w * ι Q v) =
-        QuadraticMap.polarBilin (Q.baseChange A) (1 ⊗ₜ[R] v) (1 ⊗ₜ[R] w) ⊗ₜ[R] 1 by
-      -- the crux is that by converting to a statement about linear maps instead of quadratic forms,
-      -- we then have access to all the partially-applied `ext` lemmas.
-      rw [CliffordAlgebra.forall_mul_self_eq_iff (isUnit_of_invertible _)]
-      refine TensorProduct.AlgebraTensorModule.curry_injective ?_
-      ext v w
-      dsimp
-      exact hpure_tensor v w
-    intro v w
-    rw [← TensorProduct.tmul_add, CliffordAlgebra.ι_mul_ι_add_swap,
-      QuadraticForm.polarBilin_baseChange, LinearMap.BilinForm.baseChange_tmul, one_mul,
-      TensorProduct.smul_tmul, Algebra.algebraMap_eq_smul_one, QuadraticMap.polarBilin_apply_apply]
+    let f := TensorProduct.AlgebraTensorModule.map (LinearMap.id : A →ₗ[A] A) (ι Q)
+    refine ⟨f, fun x ↦ ?_⟩
+    -- Both sides are quadratic maps in `x`; by `baseChange_ext` it suffices to compare them on
+    -- `1 ⊗ₜ v`, so no hypothesis on `2` is needed.
+    have : LinearMap.BilinMap.toQuadraticMap ((LinearMap.mul A _).compl₁₂ f f) =
+        (Algebra.linearMap A (A ⊗[R] CliffordAlgebra Q)).compQuadraticMap (Q.baseChange A) := by
+      ext v
+      simp [f, Algebra.algebraMap_eq_smul_one, Algebra.TensorProduct.one_def]
+    exact congr($this x)
 
 @[simp] theorem toBaseChange_ι (Q : QuadraticForm R V) (z : A) (v : V) :
     toBaseChange A Q (ι (Q.baseChange A) (z ⊗ₜ v)) = z ⊗ₜ ι Q v :=
