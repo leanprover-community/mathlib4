@@ -472,6 +472,24 @@ theorem cos_sub_pi_div_two (x : ℝ) : cos (x - π / 2) = sin x := by simp [sub_
 theorem cos_pi_div_two_sub (x : ℝ) : cos (π / 2 - x) = sin x := by
   rw [← cos_neg, neg_sub, cos_sub_pi_div_two]
 
+theorem abs_sub_sin_le_abs_sin_pow_three {x : ℝ} (hx : |x| ≤ 1) : |x - sin x| ≤ |sin x| ^ 3 := by
+  have h₁ : |x - sin x| ≤ |x| ^ 3 / 5 := by
+    have h5 : |x| ^ 5 ≤ |x| ^ 3 := pow_le_pow_of_le_one (abs_nonneg x) hx (by norm_num)
+    have h := abs_sub_le x (x - x ^ 3 / 6) (sin x)
+    rw [sub_sub_cancel, abs_div, abs_pow, Nat.abs_ofNat, abs_sub_comm (x - _) (sin x)] at h
+    linarith [sin_bound hx, pow_nonneg (abs_nonneg x) 3]
+  have h₂ : 4 / 5 * |x| ≤ |sin x| := by
+    linarith [abs_sub_abs_le_abs_sub x (sin x), pow_le_of_le_one (abs_nonneg x) hx three_ne_zero]
+  calc |x - sin x| ≤ |x| ^ 3 / 5 := h₁
+    _ ≤ (4 / 5 * |x|) ^ 3 := by linarith [mul_pow (4 / 5 : ℝ) |x| 3, pow_nonneg (abs_nonneg x) 3]
+    _ ≤ |sin x| ^ 3 := by gcongr
+
+theorem abs_pi_div_two_sub_add_cos_le {x : ℝ} (hx₁ : 1 ≤ x) (hx₂ : x ≤ 2) :
+    |π / 2 - (x + cos x)| ≤ |cos x| ^ 3 := by
+  have h := abs_sub_sin_le_abs_sin_pow_three (x := π / 2 - x)
+    (abs_le.mpr ⟨by linarith [two_le_pi], by linarith [pi_le_four]⟩)
+  rwa [sin_pi_div_two_sub, sub_sub] at h
+
 theorem cos_pos_of_mem_Ioo {x : ℝ} (hx : x ∈ Ioo (-(π / 2)) (π / 2)) : 0 < cos x :=
   sin_add_pi_div_two x ▸ sin_pos_of_mem_Ioo ⟨by linarith [hx.1], by linarith [hx.2]⟩
 
