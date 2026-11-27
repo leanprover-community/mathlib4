@@ -16,42 +16,56 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 /-!
-# Base change of quadratic maps without inverting `2`
+# Tensor products of quadratic and symmetric bilinear maps, and base change
 
-For a quadratic map `Q : M → N` over a commutative ring `R` and a commutative `R`-algebra `A`,
-there is a unique quadratic map `Q_A : A ⊗[R] M → A ⊗[R] N` with
-`Q_A (a ⊗ₜ m) = (a * a) ⊗ₜ Q m`. Uniqueness is the root-namespace lemma `baseChange_ext`; this
-file supplies existence with no hypothesis on `2` and no finiteness hypothesis on `M`.
+Let `R → A` be a map of commutative rings, `Q : M → N` a quadratic map over `R`, and
+`b : V × V → W` a symmetric bilinear map over `A`. There is a unique quadratic map
+`b ⊗ Q : V ⊗[R] M → W ⊗[R] N` over `A` with `(b ⊗ Q) (v ⊗ₜ m) = b v v ⊗ₜ Q m` whose polar form is
+`b ⊗ polar Q`. This holds with no hypothesis on `2` and no finiteness hypothesis on `M`.
+Taking `b` to be multiplication on `A` gives the base change `Q_A : A ⊗[R] M → A ⊗[R] N`, the
+unique quadratic map with `Q_A (a ⊗ₜ m) = (a * a) ⊗ₜ Q m`; uniqueness is the root-namespace lemma
+`baseChange_ext`.
+
+Unlike `QuadraticMap.tensorDistrib`, which tensors two quadratic maps and needs `2` to be
+invertible, one factor here is bilinear.
 
 ## Construction
 
-We follow the argument in, for example, {cite "garibaldi-petersson-racine-2024"}[GPR], 11.6.
-Present `M` as a quotient of the free module `F := M →₀ R` via
-`π := Finsupp.linearCombination R id`. On the free module, `Q ∘ π` has a bilinear representative
-`B` (`LinearMap.BilinMap.toQuadraticMap_surjective`); base change `B` and take the diagonal to get
-a quadratic map on `A ⊗[R] F`. Every generator `a ⊗ₜ k` of the kernel of `π_A`, with `k ∈ ker π`,
-lies in the radical of that map, so it descends to `(A ⊗[R] F) ⧸ ker π_A ≃ A ⊗[R] M`
-(`QuadraticMap.lift`, right exactness of `⊗`).
+We follow the argument in, for example, {cite "garibaldi-petersson-racine-2024"}[GPR],
+Proposition 11.4 and Corollary 11.5. Present `M` as a quotient of the free module `F := M →₀ R`
+via `π := Finsupp.linearCombination R id`. On the free module, `Q ∘ π` has a bilinear
+representative `B` (`LinearMap.BilinMap.toQuadraticMap_surjective`); take the diagonal of `b ⊗ B`
+to get a quadratic map on `V ⊗[R] F`. Every generator `v ⊗ₜ k` of the kernel of
+`id ⊗ π : V ⊗[R] F → V ⊗[R] M`, with `k ∈ ker π`, lies in the radical of that map because `b` is
+symmetric, so it descends to `(V ⊗[R] F) ⧸ ker (id ⊗ π) ≃ V ⊗[R] M` (`QuadraticMap.lift`, right
+exactness of `⊗`).
 
 ## Main definitions
 
+* `QuadraticMap.bilinTmul b hb Q : QuadraticMap A (V ⊗[R] M) (W ⊗[R] N)`, where
+  `hb : ∀ x y, b x y = b y x`.
 * `QuadraticMap.baseChange A Q : QuadraticMap A (A ⊗[R] M) (A ⊗[R] N)`.
 * `QuadraticForm.baseChange A Q : QuadraticForm A (A ⊗[R] M)`.
 
 ## Main results
 
-* `QuadraticMap.baseChange_tmul`, `QuadraticForm.baseChange_tmul`: the defining formula.
-* `QuadraticMap.polar_baseChange_tmul`, `QuadraticForm.polar_baseChange_tmul`: the polar form on
-  pure tensors.
-* `QuadraticForm.polarBilin_baseChange`: the polar form of the base change is the base change of
-  the polar form.
+* `QuadraticMap.bilinTmul_tmul`, `QuadraticMap.baseChange_tmul`, `QuadraticForm.baseChange_tmul`:
+  the defining formula.
+* `QuadraticMap.polar_bilinTmul_tmul`, `QuadraticMap.polarBilin_bilinTmul`: the polar form of
+  `b ⊗ Q` is `b ⊗ polar Q`.
+* `QuadraticMap.polar_baseChange_tmul`, `QuadraticForm.polar_baseChange_tmul`: the polar form of
+  the base change on pure tensors.
+* `QuadraticMap.polarBilin_baseChange`, `QuadraticForm.polarBilin_baseChange`: the polar form of
+  the base change is the base change of the polar form.
 * `QuadraticForm.associated_baseChange`: the same for the associated bilinear form, when `2` is
   invertible.
+* `QuadraticForm.baseChange_eq_tmul`: when `2` is invertible, the base change is
+  `QuadraticForm.tmul QuadraticMap.sq Q`, its definition before this file.
 
 ## References
 
 * {cite "garibaldi-petersson-racine-2024"}[S. Garibaldi, H. P. Petersson, M. L. Racine,
-  _Albert Algebras over Commutative Rings_], 11.6.
+  _Albert Algebras over Commutative Rings_], Proposition 11.4 and Corollary 11.5.
 -/
 
 public noncomputable section
@@ -61,13 +75,15 @@ open LinearMap (BilinMap)
 
 namespace QuadraticMap
 
-variable {R A M N : Type*} [CommRing R] [CommRing A] [Algebra R A]
+variable {R A M N V W : Type*} [CommRing R] [CommRing A] [Algebra R A]
   [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
+  [AddCommGroup V] [Module R V] [Module A V] [IsScalarTower R A V]
+  [AddCommGroup W] [Module R W] [Module A W] [IsScalarTower R A W]
 
 section Presentation
 
 variable (R M) in
-/-- The free presentation `R^(M) → M` used to build the base change. -/
+/-- The free presentation `R^(M) → M` used in the construction. -/
 private abbrev presentation : (M →₀ R) →ₗ[R] M := Finsupp.linearCombination R id
 
 private theorem presentation_surjective : Function.Surjective (presentation R M) :=
@@ -88,89 +104,134 @@ private theorem freeBilin_add_flip (Q : QuadraticMap R M N) (f g : M →₀ R) :
     (BilinMap.toQuadraticMap_surjective (Q.comp (presentation R M))).choose_spec]
   simp [polar]
 
+variable (A M V) in
+/-- The presentation tensored with `V`, as an `A`-linear map. -/
+private abbrev presentationTensor : V ⊗[R] (M →₀ R) →ₗ[A] V ⊗[R] M :=
+  AlgebraTensorModule.lTensor A V (presentation R M)
+
+private theorem presentationTensor_surjective :
+    Function.Surjective (presentationTensor (R := R) A M V) :=
+  LinearMap.lTensor_surjective V presentation_surjective
+
 end Presentation
 
-section FreeBaseChange
+section Free
 
-variable (A) in
-/-- The base change of `Q ∘ π` to `A ⊗[R] (M →₀ R)`, before descending along `π_A`. -/
-private def freeBaseChange (Q : QuadraticMap R M N) :
-    QuadraticMap A (A ⊗[R] (M →₀ R)) (A ⊗[R] N) :=
-  (Q.freeBilin.baseChange A).toQuadraticMap
+/-- The quadratic map `b ⊗ (Q ∘ π)` on `V ⊗[R] (M →₀ R)`, before descending along `id ⊗ π`. -/
+private def freeBilinTmul (b : BilinMap A V W) (Q : QuadraticMap R M N) :
+    QuadraticMap A (V ⊗[R] (M →₀ R)) (W ⊗[R] N) :=
+  (b.tmul Q.freeBilin).toQuadraticMap
 
-private theorem freeBaseChange_tmul (Q : QuadraticMap R M N) (a : A) (f : M →₀ R) :
-    Q.freeBaseChange A (a ⊗ₜ f) = (a * a) ⊗ₜ Q (presentation R M f) := by
-  rw [freeBaseChange, BilinMap.toQuadraticMap_apply, BilinMap.baseChange_tmul,
+private theorem freeBilinTmul_tmul (b : BilinMap A V W) (Q : QuadraticMap R M N) (v : V)
+    (f : M →₀ R) : freeBilinTmul b Q (v ⊗ₜ f) = b v v ⊗ₜ Q (presentation R M f) := by
+  rw [freeBilinTmul, BilinMap.toQuadraticMap_apply, BilinMap.tensorDistrib_tmul,
     freeBilin_apply_self]
 
-private theorem polar_freeBaseChange_tmul (Q : QuadraticMap R M N) (a b : A) (f g : M →₀ R) :
-    polar (Q.freeBaseChange A) (a ⊗ₜ f) (b ⊗ₜ g) =
-      (a * b) ⊗ₜ polar Q (presentation R M f) (presentation R M g) := by
-  rw [freeBaseChange, BilinMap.polar_toQuadraticMap, BilinMap.baseChange_tmul,
-    BilinMap.baseChange_tmul, mul_comm b a, ← tmul_add, freeBilin_add_flip]
+private theorem polar_freeBilinTmul_tmul {b : BilinMap A V W} (hb : ∀ x y, b x y = b y x)
+    (Q : QuadraticMap R M N) (v w : V) (f g : M →₀ R) :
+    polar (freeBilinTmul b Q) (v ⊗ₜ f) (w ⊗ₜ g) =
+      b v w ⊗ₜ polar Q (presentation R M f) (presentation R M g) := by
+  rw [freeBilinTmul, BilinMap.polar_toQuadraticMap, BilinMap.tensorDistrib_tmul,
+    BilinMap.tensorDistrib_tmul, hb w v, ← tmul_add, freeBilin_add_flip]
 
-/-- Every `a ⊗ₜ k` with `π k = 0` lies in the radical of `freeBaseChange`. -/
-private theorem tmul_mem_radical_freeBaseChange (Q : QuadraticMap R M N) (a : A) {k : M →₀ R}
-    (hk : presentation R M k = 0) : a ⊗ₜ k ∈ (Q.freeBaseChange A).radical := by
-  refine ⟨by simp [freeBaseChange_tmul, hk], ?_⟩
-  refine TensorProduct.AlgebraTensorModule.ext fun b g ↦ ?_
-  simp [polar_freeBaseChange_tmul, hk]
+/-- Every `v ⊗ₜ k` with `π k = 0` lies in the radical of `freeBilinTmul`. -/
+private theorem tmul_mem_radical_freeBilinTmul {b : BilinMap A V W} (hb : ∀ x y, b x y = b y x)
+    (Q : QuadraticMap R M N) (v : V) {k : M →₀ R} (hk : presentation R M k = 0) :
+    v ⊗ₜ k ∈ (freeBilinTmul b Q).radical := by
+  refine ⟨by simp [freeBilinTmul_tmul, hk], ?_⟩
+  refine TensorProduct.AlgebraTensorModule.ext fun w g ↦ ?_
+  simp [polar_freeBilinTmul_tmul hb, hk]
 
-/-- The kernel of `π_A` lies in the radical of `freeBaseChange`, by right exactness of `⊗`. -/
-private theorem ker_baseChange_presentation_le_radical (Q : QuadraticMap R M N) :
-    LinearMap.ker ((presentation R M).baseChange A) ≤ (Q.freeBaseChange A).radical := by
+/-- The kernel of `id ⊗ π` lies in the radical of `freeBilinTmul`, by right exactness of `⊗`. -/
+private theorem ker_presentationTensor_le_radical {b : BilinMap A V W}
+    (hb : ∀ x y, b x y = b y x) (Q : QuadraticMap R M N) :
+    LinearMap.ker (presentationTensor A M V) ≤ (freeBilinTmul b Q).radical := by
   intro x hx
-  have hexact : Function.Exact ((LinearMap.ker (presentation R M)).subtype.lTensor A)
-      ((presentation R M).lTensor A) :=
-    lTensor_exact A (LinearMap.exact_subtype_ker_map _) presentation_surjective
-  obtain ⟨y, rfl⟩ := (hexact x).mp (by simpa [← LinearMap.baseChange_eq_lTensor] using hx)
+  have hexact : Function.Exact ((LinearMap.ker (presentation R M)).subtype.lTensor V)
+      ((presentation R M).lTensor V) :=
+    lTensor_exact V (LinearMap.exact_subtype_ker_map _) presentation_surjective
+  obtain ⟨y, rfl⟩ := (hexact x).mp hx
   clear hx
   induction y using TensorProduct.inductionOn with
-  | tmul a k => exact tmul_mem_radical_freeBaseChange Q a k.prop
+  | tmul v k => exact tmul_mem_radical_freeBilinTmul hb Q v k.prop
   | add y z hy hz => simpa using add_mem hy hz
 
-end FreeBaseChange
+end Free
+
+section BilinTmul
+
+/-- **The tensor product of a symmetric bilinear map and a quadratic map**, with no hypothesis
+on `2` and no finiteness hypothesis on `M`. It is a quadratic map over `A` with
+`(b ⊗ Q) (v ⊗ₜ m) = b v v ⊗ₜ Q m` (`bilinTmul_tmul`) and polar form `b ⊗ polar Q`
+(`polarBilin_bilinTmul`). -/
+def bilinTmul (b : BilinMap A V W) (hb : ∀ x y, b x y = b y x) (Q : QuadraticMap R M N) :
+    QuadraticMap A (V ⊗[R] M) (W ⊗[R] N) :=
+  ((freeBilinTmul b Q).lift _ (ker_presentationTensor_le_radical hb Q)).comp
+    ((presentationTensor A M V).quotKerEquivOfSurjective
+      presentationTensor_surjective).symm.toLinearMap
+
+variable {b : BilinMap A V W} (hb : ∀ x y, b x y = b y x)
+
+/-- Pulled back along `id ⊗ π`, `b ⊗ Q` is the quadratic map built on the free module. -/
+private theorem bilinTmul_comp_presentationTensor (Q : QuadraticMap R M N) :
+    (bilinTmul b hb Q).comp (presentationTensor A M V) = freeBilinTmul b Q := by
+  refine QuadraticMap.ext fun x ↦ ?_
+  simp only [comp_apply, bilinTmul, LinearEquiv.coe_toLinearMap,
+    LinearMap.quotKerEquivOfSurjective_symm_apply, lift_mk]
+
+@[simp]
+theorem bilinTmul_tmul (Q : QuadraticMap R M N) (v : V) (m : M) :
+    bilinTmul b hb Q (v ⊗ₜ m) = b v v ⊗ₜ Q m := by
+  obtain ⟨f, rfl⟩ := presentation_surjective (R := R) m
+  rw [← AlgebraTensorModule.lTensor_tmul (A := A), ← comp_apply,
+    bilinTmul_comp_presentationTensor, freeBilinTmul_tmul]
+
+/-- The polar form of `b ⊗ Q` on pure tensors. -/
+theorem polar_bilinTmul_tmul (Q : QuadraticMap R M N) (v w : V) (m n : M) :
+    polar (bilinTmul b hb Q) (v ⊗ₜ m) (w ⊗ₜ n) = b v w ⊗ₜ polar Q m n := by
+  obtain ⟨f, rfl⟩ := presentation_surjective (R := R) m
+  obtain ⟨g, rfl⟩ := presentation_surjective (R := R) n
+  have h := congr($(bilinTmul_comp_presentationTensor hb Q) (v ⊗ₜ f + w ⊗ₜ g))
+  rw [← polar_freeBilinTmul_tmul hb, polar, polar, ← h,
+    ← bilinTmul_comp_presentationTensor hb Q]
+  simp only [comp_apply, map_add, AlgebraTensorModule.lTensor_tmul]
+
+/-- The polar form of `b ⊗ Q` is `b ⊗ polar Q`. -/
+theorem polarBilin_bilinTmul (Q : QuadraticMap R M N) :
+    polarBilin (bilinTmul b hb Q) = b.tmul (polarBilin Q) := by
+  refine TensorProduct.AlgebraTensorModule.ext fun v m ↦ ?_
+  refine TensorProduct.AlgebraTensorModule.ext fun w n ↦ ?_
+  simp [polar_bilinTmul_tmul hb]
+
+end BilinTmul
 
 section BaseChange
 
-private theorem baseChange_presentation_surjective :
-    Function.Surjective ((presentation R M).baseChange A) :=
-  LinearMap.baseChange_surjective A presentation_surjective
+variable (A) in
+private theorem mul_comm' (x y : A) : LinearMap.mul A A x y = LinearMap.mul A A y x :=
+  mul_comm x y
 
 variable (A) in
 /-- **Base change of a quadratic map** along `R → A`, with no hypothesis on `2` and no
 finiteness hypothesis on `M`. It is the unique quadratic map with
 `Q_A (a ⊗ₜ m) = (a * a) ⊗ₜ Q m` (`baseChange_tmul`, `baseChange_ext`). -/
 def baseChange (Q : QuadraticMap R M N) : QuadraticMap A (A ⊗[R] M) (A ⊗[R] N) :=
-  ((Q.freeBaseChange A).lift _ (ker_baseChange_presentation_le_radical Q)).comp
-    ((presentation R M).baseChange A |>.quotKerEquivOfSurjective
-      baseChange_presentation_surjective).symm.toLinearMap
-
-/-- Pulled back along `π_A`, the base change is the free base change. -/
-private theorem baseChange_comp_presentation (Q : QuadraticMap R M N) :
-    (Q.baseChange A).comp ((presentation R M).baseChange A) = Q.freeBaseChange A := by
-  refine QuadraticMap.ext fun x ↦ ?_
-  have : ((presentation R M).baseChange A |>.quotKerEquivOfSurjective
-      baseChange_presentation_surjective).symm ((presentation R M).baseChange A x) =
-      Submodule.Quotient.mk x := by
-    rw [LinearEquiv.symm_apply_eq, LinearMap.quotKerEquivOfSurjective_apply_mk]
-  rw [comp_apply, baseChange, comp_apply, LinearEquiv.coe_toLinearMap, this, lift_mk]
+  bilinTmul (LinearMap.mul A A) (mul_comm' A) Q
 
 @[simp]
 theorem baseChange_tmul (Q : QuadraticMap R M N) (a : A) (m : M) :
     Q.baseChange A (a ⊗ₜ m) = (a * a) ⊗ₜ Q m := by
-  obtain ⟨f, rfl⟩ := presentation_surjective (R := R) m
-  rw [← LinearMap.baseChange_tmul, ← comp_apply, baseChange_comp_presentation,
-    freeBaseChange_tmul]
+  rw [baseChange, bilinTmul_tmul, LinearMap.mul_apply']
 
 /-- The polar form of the base change on pure tensors. -/
 theorem polar_baseChange_tmul (Q : QuadraticMap R M N) (a b : A) (m n : M) :
     polar (Q.baseChange A) (a ⊗ₜ m) (b ⊗ₜ n) = (a * b) ⊗ₜ polar Q m n := by
-  obtain ⟨f, rfl⟩ := presentation_surjective (R := R) m
-  obtain ⟨g, rfl⟩ := presentation_surjective (R := R) n
-  have h := congr($(baseChange_comp_presentation (A := A) Q) (a ⊗ₜ f + b ⊗ₜ g))
-  rw [← polar_freeBaseChange_tmul, polar, polar, ← h, ← baseChange_comp_presentation (A := A) Q]
-  simp only [comp_apply, map_add, LinearMap.baseChange_tmul]
+  rw [baseChange, polar_bilinTmul_tmul, LinearMap.mul_apply']
+
+/-- The polar form of the base change is the base change of the polar form. -/
+theorem polarBilin_baseChange (Q : QuadraticMap R M N) :
+    polarBilin (Q.baseChange A) = (polarBilin Q).baseChange A :=
+  polarBilin_bilinTmul (mul_comm' A) Q
 
 end BaseChange
 
@@ -193,6 +254,12 @@ protected def baseChange (Q : QuadraticForm R M) : QuadraticForm A (A ⊗[R] M) 
 theorem baseChange_tmul (Q : QuadraticForm R M) (a : A) (m : M) :
     Q.baseChange A (a ⊗ₜ m) = Q m • (a * a) := by
   simp [QuadraticForm.baseChange]
+
+/-- When `2` is invertible, the base change agrees with the tensor product `sq ⊗ Q`, which was
+its definition before `QuadraticForm.baseChange` was generalized to drop that hypothesis. -/
+theorem baseChange_eq_tmul [Invertible (2 : R)] (Q : QuadraticForm R M) :
+    Q.baseChange A = QuadraticForm.tmul (QuadraticMap.sq (R := A)) Q :=
+  baseChange_ext fun m ↦ by simp
 
 theorem polar_baseChange_tmul (Q : QuadraticForm R M) (a b : A) (m n : M) :
     QuadraticMap.polar (Q.baseChange A) (a ⊗ₜ m) (b ⊗ₜ n) = QuadraticMap.polar Q m n • (a * b) := by
