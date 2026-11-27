@@ -31,7 +31,7 @@ We show the additional results:
 * `CliffordAlgebra.toBaseChange_reverse`: the effect of base-changing a reversal.
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 variable {R A V : Type*}
 variable [CommRing R] [CommRing A] [AddCommGroup V]
