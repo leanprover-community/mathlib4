@@ -5483,6 +5483,7 @@ public import Mathlib.LinearAlgebra.Projectivization.PSL.PSL2
 public import Mathlib.LinearAlgebra.Projectivization.PSL.Stabilizer
 public import Mathlib.LinearAlgebra.Projectivization.Subspace
 public import Mathlib.LinearAlgebra.QuadraticForm.AlgClosed
+public import Mathlib.LinearAlgebra.QuadraticForm.BaseChange
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 public import Mathlib.LinearAlgebra.QuadraticForm.Basis
 public import Mathlib.LinearAlgebra.QuadraticForm.Dual

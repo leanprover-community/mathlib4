@@ -6,7 +6,7 @@ Authors: Eric Wieser
 module
 
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation
-public import Mathlib.LinearAlgebra.QuadraticForm.TensorProduct
+public import Mathlib.LinearAlgebra.QuadraticForm.BaseChange
 public import Mathlib.LinearAlgebra.TensorProduct.Opposite
 
 /-!
@@ -31,12 +31,11 @@ We show the additional results:
 * `CliffordAlgebra.toBaseChange_reverse`: the effect of base-changing a reversal.
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 variable {R A V : Type*}
 variable [CommRing R] [CommRing A] [AddCommGroup V]
 variable [Algebra R A] [Module R V]
-variable [Invertible (2 : R)]
 
 open scoped TensorProduct
 
@@ -74,6 +73,8 @@ def ofBaseChange (Q : QuadraticForm R V) :
     ofBaseChange A Q (z ⊗ₜ 1) = algebraMap _ _ z := by
   change algebraMap _ _ z * ofBaseChangeAux A Q 1 = _
   rw [map_one, mul_one]
+
+variable [Invertible (2 : R)]
 
 set_option backward.defeqAttrib.useBackward true in
 /-- Convert from the clifford algebra over a base-changed module to the base-changed clifford
