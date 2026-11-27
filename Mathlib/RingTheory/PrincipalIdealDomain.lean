@@ -406,7 +406,7 @@ theorem Ideal.IsPrincipal.of_comap (f : R →+* S) (hf : Function.Surjective f) 
   exact hI.map_ringHom f
 
 /-- The surjective image of a principal ideal ring is again a principal ideal ring. -/
-theorem IsPrincipalIdealRing.of_surjective [FunLike F R S] [RingHomClass F R S]
+theorem IsPrincipalIdealRing.of_surjective [FunLike F R S] [RingHomClass F]
     [IsPrincipalIdealRing R] (f : F)
     (hf : Function.Surjective f) : IsPrincipalIdealRing S :=
   ⟨fun I => Ideal.IsPrincipal.of_comap (RingHomClass.toRingHom f) hf I⟩

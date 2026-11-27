@@ -136,7 +136,7 @@ namespace IsSymmetricStarRing
 variable {R S : Type*} [NonUnitalSemiring R] [NonUnitalSemiring S]
 
 theorem of_surjective {F : Type*} [Star R] [Star S] [IsSymmetricStarRing R] [FunLike F R S]
-    [NonUnitalRingHomClass F R S] [StarHomClass F R S] (f : F) (hf : Function.Surjective f) :
+    [NonUnitalRingHomClass F] [StarHomClass F R S] (f : F) (hf : Function.Surjective f) :
     IsSymmetricStarRing S where
   isQuasiregular_star_mul_self y := by
     obtain ⟨x, rfl⟩ := hf y

@@ -115,7 +115,7 @@ theorem permanent_updateRow_smul (M : Matrix n n R) (j : n) (c : R) (u : n → R
   rw [← permanent_transpose, ← updateCol_transpose, permanent_updateCol_smul,
     updateCol_transpose, permanent_transpose]
 
-theorem map_permanent {S F : Type*} [CommSemiring S] [FunLike F R S] [RingHomClass F R S]
+theorem map_permanent {S F : Type*} [CommSemiring S] [FunLike F R S] [RingHomClass F]
     (f : F) (M : Matrix n n R) : f M.permanent = (M.map f).permanent := by
   simp [permanent]
 
