@@ -40,7 +40,8 @@ def upperBounds (s : Set α) : Set α :=
 /-- A set is bounded above if there exists an upper bound.
 
 For the property of being unbounded, see also `IsCofinal`, which implies `¬BddAbove` on a linear
-order and is equivalent to it for a linear order with no maximum. -/
+order and is equivalent to it for a linear order with no maximum. See `IsCofinal.not_bddAbove`
+and `not_bddAbove_iff_isCofinal`. -/
 @[to_dual /-- A set is bounded below if there exists a lower bound.
 
 For the property of being unbounded, see also `IsInitial`, which implies `BddBelow` on a linear
