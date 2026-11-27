@@ -125,7 +125,7 @@ theorem cos_mem {x : ℝ} {I : Interval Dyadic} (hx : x ∈ I) (prec : ℕ) :
   · exact h1
   split <;> [skip; exact h1]
   next a b hJ =>
-    generalize hk : Nat.clog 2 ⌈b.toRat⌉₊ + Nat.sqrt prec = k
+    extract_lets k p taylor
     obtain ⟨h0a, hay, hyb, hb1⟩ : 0 ≤ (a >>> k).toReal ∧ (a >>> k).toReal ≤ |x| / 2 ^ k ∧
         |x| / 2 ^ k ≤ (b >>> k).toReal ∧ (b >>> k).toReal ≤ 1 := by
       rw [hJ] at habs h0
@@ -133,19 +133,20 @@ theorem cos_mem {x : ℝ} {I : Interval Dyadic} (hx : x ∈ I) (prec : ℕ) :
       have ha : 0 ≤ a.toReal := by simpa [Dyadic.toReal, WithBot.some_eq_coe] using h0
       have hb : b.toReal ≤ 2 ^ k := by
         rw [Dyadic.toReal]
-        exact_mod_cast Nat.ceil_le.mp ((Nat.clog_le_iff_le_pow one_lt_two).mp (by lia : _ ≤ k))
+        exact_mod_cast Nat.ceil_le.mp ((Nat.clog_le_iff_le_pow one_lt_two).mp le_self_add)
       have hs (d : Dyadic) : (d >>> k).toReal = d.toReal / 2 ^ k := by
         simp [Dyadic.toReal, Dyadic.toRat_shiftRight_nat]
       rw [hs, hs]
       exact ⟨by positivity, by gcongr, by gcongr, div_le_one_of_le₀ hb (by positivity)⟩
-    have hy (n p : ℕ) : Real.cos (|x| / 2 ^ k) ∈
-        (⟨(cosTaylor (b >>> k) n p).lb, (cosTaylor (a >>> k) n p).ub⟩ : Interval Dyadic) := by
-      refine Interval.mem_Icc_of_le (cosTaylor_mem (abs_le.2 ⟨?_, ?_⟩) n p)
-        (Real.cos_le_cos_of_nonneg_of_le_pi ?_ ?_ hyb)
-        (Real.cos_le_cos_of_nonneg_of_le_pi h0a ?_ hay)
-        (cosTaylor_mem (abs_le.2 ⟨?_, ?_⟩) n p) <;> linarith [Real.two_le_pi]
+    have htb : Real.cos (b >>> k).toReal ∈ taylor b :=
+      cosTaylor_mem (abs_le.2 ⟨by linarith, hb1⟩) _ _
+    have hta : Real.cos (a >>> k).toReal ∈ taylor a :=
+      cosTaylor_mem (abs_le.2 ⟨by linarith, by linarith⟩) _ _
+    have hy : Real.cos (|x| / 2 ^ k) ∈ (⟨(taylor b).lb, (taylor a).ub⟩ : Interval Dyadic) := by
+      refine Interval.mem_Icc_of_le htb ?_ ?_ hta <;>
+        apply Real.cos_le_cos_of_nonneg_of_le_pi <;> linarith [Real.two_le_pi]
     rw [← Real.cos_abs]
-    exact roundOut_mem (cosDoubling_mem (hy _ _) _) _
+    exact roundOut_mem (cosDoubling_mem hy _) _
 
 end IntervalDyadicReal
 
