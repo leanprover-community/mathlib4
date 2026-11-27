@@ -45,7 +45,7 @@ theorem cast_mul_eq_nnqsmul' (n m : ℚ≥0) : (↑(n * m : ℚ≥0) : R) = m �
   mul_comm m n ▸ NNRat.cast_mul_eq_nnqsmul m n
 
 /-- This cannot be an instance because the scalar ring is an out-param of `LinearMapClass`. -/
-lemma _root_.LinearMapClass.nnRat_of_ringHomClass [FunLike F R S] [RingHomClass F R S] :
+lemma _root_.LinearMapClass.nnRat_of_ringHomClass [FunLike F R S] [RingHomClass F] :
     LinearMapClass F ℚ≥0 R S where
   map_smulₛₗ f q a := by simp [smul_def, cast_id]
 
@@ -82,7 +82,7 @@ theorem cast_mul_eq_qsmul' (n m : ℚ) : (↑(n * m : ℚ) : R) = m • (n : R) 
   mul_comm m n ▸ Rat.cast_mul_eq_qsmul m n
 
 /-- This cannot be an instance because the scalar ring is an out-param of `LinearMapClass`. -/
-lemma _root_.LinearMapClass.rat_of_ringHomClass [FunLike F R S] [RingHomClass F R S] :
+lemma _root_.LinearMapClass.rat_of_ringHomClass [FunLike F R S] [RingHomClass F] :
     LinearMapClass F ℚ R S where
   map_smulₛₗ f q a := by simp [smul_def, cast_id]
 

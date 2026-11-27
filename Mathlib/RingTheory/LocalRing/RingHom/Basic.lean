@@ -28,7 +28,7 @@ theorem isLocalHom_id (R : Type*) [Semiring R] : IsLocalHom (RingHom.id R) where
 -- see note [lower instance priority]
 @[instance 100]
 theorem isLocalHom_ringHomOfClass {F : Type*} [FunLike F R S]
-    [RingHomClass F R S] (f : F) [IsLocalHom f] : IsLocalHom (RingHom.ofClass f) :=
+    [RingHomClass F] (f : F) [IsLocalHom f] : IsLocalHom (RingHom.ofClass f) :=
   ⟨IsLocalHom.map_nonunit (f := f)⟩
 
 -- see note [lower instance priority]

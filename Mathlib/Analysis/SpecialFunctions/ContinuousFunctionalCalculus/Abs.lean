@@ -62,7 +62,7 @@ variable {F B : Type*} [IsSemitopologicalRing A] [T2Space A] [PartialOrder B] [N
   [TopologicalSpace B] [StarRing B] [Module ℝ B] [SMulCommClass ℝ B B] [IsScalarTower ℝ B B]
   [StarOrderedRing B] [NonUnitalContinuousFunctionalCalculus ℝ B IsSelfAdjoint]
   [IsSemitopologicalRing B] [T2Space B] [FunLike F A B]
-  [NonUnitalRingHomClass F A B] [StarHomClass F A B]
+  [NonUnitalRingHomClass F] [StarHomClass F A B]
 
 lemma map_abs (f : F) (a : A) : f (abs a) = abs (f a) := by
   rw [abs, map_sqrt .., map_mul, map_star, abs]
