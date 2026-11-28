@@ -10,7 +10,9 @@ import Mathlib.Util.GetAllModules
 /-!
 # Script to create a file importing all files from a folder
 
-This file declares a command to gather all Lean files from a folder into a single Lean file.
+This file provides the `mk_all` `lean_exe`, which can generate "aggregator files" which
+import all Lean files from an adjacent directory of the same name. E.g., it can generate
+`Mathlib.Tactic` from the `Mathlib/Tactic/` directory.
 -/
 
 open Lean System.FilePath
