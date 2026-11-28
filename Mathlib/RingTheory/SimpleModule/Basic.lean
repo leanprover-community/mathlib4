@@ -57,7 +57,7 @@ set_option doc.verso.suggestions false
 * Unify with the work on Schur's Lemma in a category theory context
 -/
 
-public section
+@[expose] public section
 
 
 variable {ι : Type*} (R S : Type*) [Ring R] [Ring S] (M : Type*) [AddCommGroup M] [Module R M]
