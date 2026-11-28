@@ -90,10 +90,13 @@ lemma homOfElement_inj {x y : CC Z} : fcorep.homOfElement x = fcorep.homOfElemen
 @[simp] lemma homOfElement_couniv : fcorep.homOfElement fcorep.couniv = 𝟙 _ := by
   simp
 
-@[ext]
-lemma homOfElement_ext {f g : U ⟶ Z} (h : f fcorep.couniv = g fcorep.couniv) : f = g := by
-  replace h := congrArg fcorep.homOfElement h
-  simpa [← homOfElement_comp, homOfElement_couniv] using h
+lemma homOfElement_ext_iff {f g : U ⟶ Z} :  f = g ↔ f fcorep.couniv = g fcorep.couniv where
+  mp := by rintro rfl; rfl
+  mpr h := by
+    replace h := congrArg fcorep.homOfElement h
+    simpa [← homOfElement_comp, homOfElement_couniv] using h
+
+alias ⟨_, homOfElement_ext⟩ := homOfElement_ext_iff
 
 /-- When the forgetful functor of a concrete category is corepresentable, pointwise equality of
 morphisms can be tested by composition with `homOfElement`. -/
