@@ -47,7 +47,7 @@ inductive Bar : ℕ → Type
 
 example (x : Bar 0) : True := by
   cases' x with a b c d h
-  · guard_hyp d : ℕ; guard_hyp h : Bar (0 + 1); trivial
+  guard_hyp d : ℕ; guard_hyp h : Bar (0 + 1); trivial
 
 example (n : Nat) : n = n := by
   induction' n with n ih
@@ -117,8 +117,7 @@ example (a b : ℕ) (h : a + b = a) : b = 0 := by
     fail_if_success (guard_hyp h : a + b = a)
     intro h
     -- Sample proof
-    rw [Nat.zero_add] at h
-    assumption
+    rwa [Nat.zero_add] at h
   · -- Test the generalized vars have been removed
     revert h
     fail_if_success (guard_hyp a : Nat)

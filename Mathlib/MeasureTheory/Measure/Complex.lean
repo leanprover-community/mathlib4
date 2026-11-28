@@ -5,8 +5,11 @@ Authors: Kexing Ying
 -/
 module
 
-public import Mathlib.MeasureTheory.VectorMeasure.Basic
 public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.MeasureTheory.VectorMeasure.Relations
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Complex measure
@@ -53,12 +56,12 @@ namespace ComplexMeasure
 /-- The real part of a complex measure is a signed measure. -/
 @[simps! apply]
 def re : ComplexMeasure α →ₗ[ℝ] SignedMeasure α :=
-  mapRangeₗ Complex.reCLM Complex.continuous_re
+  mapRangeL Complex.reCLM
 
 /-- The imaginary part of a complex measure is a signed measure. -/
 @[simps! apply]
 def im : ComplexMeasure α →ₗ[ℝ] SignedMeasure α :=
-  mapRangeₗ Complex.imCLM Complex.continuous_im
+  mapRangeL Complex.imCLM
 
 /-- Given `s` and `t` signed measures, `s + it` is a complex measure -/
 @[simps!]
@@ -113,7 +116,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem absolutelyContinuous_ennreal_iff (c : ComplexMeasure α) (μ : VectorMeasure α ℝ≥0∞) :
     c ≪ᵥ μ ↔ ComplexMeasure.re c ≪ᵥ μ ∧ ComplexMeasure.im c ≪ᵥ μ := by
   constructor <;> intro h
-  · constructor <;> · intro i hi; simp [h hi]
+  · constructor <;> intro i hi <;> simp [h hi]
   · intro i hi
     rw [← Complex.re_add_im (c i), (_ : (c i).re = 0), (_ : (c i).im = 0)]
     exacts [by simp, h.2 hi, h.1 hi]

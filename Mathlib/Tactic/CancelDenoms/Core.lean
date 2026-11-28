@@ -5,9 +5,10 @@ Authors: Robert Y. Lewis
 -/
 module
 
+public meta import Mathlib.Algebra.Group.Nat.Defs
+public meta import Mathlib.Basic.Logic.Basic
 public meta import Mathlib.Data.Tree.Basic
 public import Mathlib.Algebra.Field.Basic
-public meta import Mathlib.Algebra.Group.Nat.Defs
 public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Data.Tree.Basic
 public import Mathlib.Tactic.NormNum.Core
@@ -104,7 +105,7 @@ be able to cancel all the numeric denominators in `e`. The returned `Tree` descr
 distribute the value `n` over products inside `e`.
 -/
 partial def findCancelFactor (e : Expr) : ℕ × BinaryTree ℕ :=
-  match e.getAppFnArgs with
+  match e.consumeMData.getAppFnArgs with
   | (``HAdd.hAdd, #[_, _, _, _, e1, e2]) | (``HSub.hSub, #[_, _, _, _, e1, e2]) =>
     let (v1, t1) := findCancelFactor e1
     let (v2, t2) := findCancelFactor e2
@@ -228,13 +229,14 @@ def derive (e : Expr) : MetaM (ℕ × Expr) := do
   trace[CancelDenoms] "e = {e}"
   let eSimp ← simpOnlyNames (config := Simp.neutralConfig) deriveThms e
   trace[CancelDenoms] "e simplified = {eSimp.expr}"
-  let eSimpNormNum ← Mathlib.Meta.NormNum.deriveSimp (← Simp.mkContext) false eSimp.expr
+  let eSimpNormNum ←
+    Mathlib.Meta.NormNum.deriveSimp (← Simp.mkContext) (useSimp := false) (e := eSimp.expr)
   trace[CancelDenoms] "e norm_num'd = {eSimpNormNum.expr}"
   let (n, t) := findCancelFactor eSimpNormNum.expr
   let ⟨u, tp, e⟩ ← inferTypeQ' eSimpNormNum.expr
   let stp : Q(Field $tp) ← synthInstanceQ q(Field $tp)
   try
-    have n' := (← mkOfNat tp q(inferInstance) <| mkRawNatLit <| n).1
+    have n' := (← mkOfNat tp q(inferInstance) <| mkRawNatLit n).1
     let r ← mkProdPrf tp stp n n' t e
     trace[CancelDenoms] "pf : {← inferType r.pf}"
     let pf' ←

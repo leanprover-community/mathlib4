@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.Category.HeytAlg
 public import Mathlib.Order.Hom.CompleteLattice
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of Boolean algebras
 
@@ -37,6 +40,11 @@ initialize_simps_projections BoolAlg (carrier → coe, -str)
 
 namespace BoolAlg
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `BoolAlg.of X` as `↧X`. -/
+@[app_delab BoolAlg.of]
+meta def delabOf : Delab := CategoryTheory.delabOf
+
 instance : CoeSort BoolAlg (Type _) :=
   ⟨BoolAlg.carrier⟩
 
@@ -45,22 +53,18 @@ attribute [coe] BoolAlg.carrier
 /-- The type of morphisms in `BoolAlg R`. -/
 @[ext]
 structure Hom (X Y : BoolAlg.{u}) where
-  private mk ::
+  _mkInternal ::
   /-- The underlying `BoundedLatticeHom`. -/
   hom' : BoundedLatticeHom X Y
 
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
 instance : Category BoolAlg.{u} where
   Hom X Y := Hom X Y
   id X := ⟨BoundedLatticeHom.id X⟩
   comp f g := ⟨g.hom'.comp f.hom'⟩
 
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
 instance : ConcreteCategory BoolAlg (BoundedLatticeHom · ·) where
   hom := Hom.hom'
-  ofHom := Hom.mk
+  ofHom := Hom._mkInternal
 
 /-- Turn a morphism in `BoolAlg` back into a `BoundedLatticeHom`. -/
 abbrev Hom.hom {X Y : BoolAlg.{u}} (f : Hom X Y) :=
@@ -82,13 +86,10 @@ initialize_simps_projections Hom (hom' → hom)
 The results below duplicate the `ConcreteCategory` simp lemmas, but we can keep them for `dsimp`.
 -/
 
-@[simp]
 lemma coe_id {X : BoolAlg} : (𝟙 X : X → X) = id := rfl
 
-@[simp]
 lemma coe_comp {X Y Z : BoolAlg} {f : X ⟶ Y} {g : Y ⟶ Z} : (f ≫ g : X → Z) = g ∘ f := rfl
 
-@[simp]
 lemma forget_map {X Y : BoolAlg} (f : X ⟶ Y) :
     (forget BoolAlg).map f = (f : _ → _) := rfl
 
@@ -151,14 +152,14 @@ instance : Inhabited BoolAlg :=
 
 /-- Turn a `BoolAlg` into a `BddDistLat` by forgetting its complement operation. -/
 def toBddDistLat (X : BoolAlg) : BddDistLat :=
-  .of X
+  ↧X
 
 @[simp]
 theorem coe_toBddDistLat (X : BoolAlg) : ↥X.toBddDistLat = ↥X :=
   rfl
 
 instance hasForgetToBddDistLat : HasForget₂ BoolAlg BddDistLat where
-  forget₂.obj X := .of X
+  forget₂.obj X := ↧X
   forget₂.map f := BddDistLat.ofHom f.hom
 
 section
@@ -167,7 +168,7 @@ attribute [local instance] BoundedLatticeHomClass.toBiheytingHomClass
 
 @[simps]
 instance hasForgetToHeytAlg : HasForget₂ BoolAlg HeytAlg where
-  forget₂.obj X := .of X
+  forget₂.obj X := ↧X
   forget₂.map {X Y} f := HeytAlg.ofHom f.hom
 
 end
@@ -202,5 +203,5 @@ theorem boolAlg_dual_comp_forget_to_bddDistLat :
 /-- The powerset functor. `Set` as a contravariant functor. -/
 @[simps]
 def typeToBoolAlgOp : Type u ⥤ BoolAlgᵒᵖ where
-  obj X := op <| .of (Set X)
+  obj X := op ↧(Set X)
   map {X Y} f := Quiver.Hom.op (BoolAlg.ofHom (CompleteLatticeHom.setPreimage f))
