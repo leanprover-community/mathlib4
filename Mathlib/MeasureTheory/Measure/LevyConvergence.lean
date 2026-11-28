@@ -177,7 +177,9 @@ variable {ι : Type*} {𝓕 : Filter ι} {μ₀ : ProbabilityMeasure E}
 
 set_option backward.isDefEq.respectTransparency.types false in
 omit [FiniteDimensional ℝ E] in
-lemma ProbabilityMeasure.tendsto_charPoly_of_tendsto_charFun {μ : ι → ProbabilityMeasure E}
+omit [BorelSpace E] in
+lemma ProbabilityMeasure.tendsto_charPoly_of_tendsto_charFun [OpensMeasurableSpace E]
+    {μ : ι → ProbabilityMeasure E}
     (h : ∀ t : E, Tendsto (fun n ↦ charFun (μ n) t) 𝓕 (𝓝 (charFun μ₀ t)))
     {g : E →ᵇ ℂ} (hg : g ∈ charPoly continuous_probChar (L := innerₗ E) continuous_inner) :
     Tendsto (fun n ↦ ∫ x, g x ∂(μ n)) 𝓕 (𝓝 (∫ x, g x ∂μ₀)) := by

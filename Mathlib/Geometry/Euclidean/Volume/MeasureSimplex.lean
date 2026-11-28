@@ -35,7 +35,9 @@ variable [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 variable [MetricSpace P] [NormedAddTorsor V P] [MeasurableSpace P] [BorelSpace P]
 variable {n : ℕ}
 
-theorem measurableSet_closedInterior (s : Simplex ℝ P n) : MeasurableSet s.closedInterior :=
+omit [BorelSpace P] in
+theorem measurableSet_closedInterior [OpensMeasurableSpace P]
+    (s : Simplex ℝ P n) : MeasurableSet s.closedInterior :=
   s.isClosed_closedInterior.measurableSet
 
 /-- The volume of the cross section of a simplex is scaled from the base. This is an intermediate

@@ -639,7 +639,8 @@ open scoped ENNReal
 
 section Monotone
 
-variable [BorelSpace X] [ConditionallyCompleteLinearOrder X] [ConditionallyCompleteLinearOrder E]
+variable [OpensMeasurableSpace X] [ConditionallyCompleteLinearOrder X]
+  [ConditionallyCompleteLinearOrder E]
   [OrderTopology X] [OrderTopology E] [SecondCountableTopology E] {p : ℝ≥0∞}
   {f : X → E}
 

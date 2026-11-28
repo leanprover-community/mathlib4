@@ -52,7 +52,7 @@ lemma IsCompact.measure_eq_biInf_integral_hasCompactSupport
 /-- Given an inner regular finite measure, the measure of an open set is the supremum of the
 integrals of nonnegative continuous functions supported in this set and bounded by `1`. -/
 lemma IsOpen.measure_eq_biSup_integral_continuous
-    {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] [T2Space X]
+    {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X] [T2Space X]
     {U : Set X} (hU : IsOpen U)
     (μ : Measure X) [IsFiniteMeasure μ] [InnerRegularCompactLTTop μ] [NormalSpace X] :
     μ U = ⨆ (f : X → ℝ) (_ : Continuous f) (_ : EqOn f 0 Uᶜ) (_ : 0 ≤ f) (_ : f ≤ 1),

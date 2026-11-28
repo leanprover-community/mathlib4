@@ -105,9 +105,11 @@ lemma rieszMeasure_le_of_eq_one {f : C_c(X, ℝ)} (hf : ∀ x, 0 ≤ f x) {K : S
   rw [toNNRealLinear_apply, show f.nnrealPart.toReal = f by ext z; simp [hf z], hp]
 
 omit [T2Space X] [LocallyCompactSpace X] in
+omit [BorelSpace X] in
 /-- Given `f : C_c(X, ℝ)` such that `range f ⊆ [a, b]` we obtain a partition of the support of `f`
 determined by partitioning `[a, b]` into `N` pieces. -/
-lemma range_cut_partition (f : C_c(X, ℝ)) (a : ℝ) {ε : ℝ} (hε : 0 < ε) (N : ℕ)
+lemma range_cut_partition [OpensMeasurableSpace X] (f : C_c(X, ℝ)) (a : ℝ) {ε : ℝ} (hε : 0 < ε)
+    (N : ℕ)
     (hf : range f ⊆ Ioo a (a + N * ε)) : ∃ (E : Fin N → Set X), tsupport f = ⋃ j, E j ∧
     univ.PairwiseDisjoint E ∧ (∀ n : Fin N, ∀ x ∈ E n, a + ε * n < f x ∧ f x ≤ a + ε * (n + 1)) ∧
     ∀ n : Fin N, MeasurableSet (E n) := by
@@ -364,9 +366,10 @@ variable {μ ν : Measure X} [LocallyCompactSpace X]
 /-! We show that `RealRMK.rieszMeasure` is a bijection between positive linear functionals on
 `C_c(X, ℝ)` and regular measures with inverse `RealRMK.integralPositiveLinearMap`. -/
 
+omit [BorelSpace X] in
 /-- Note: the assumption `IsFiniteMeasureOnCompacts μ` cannot be removed. For example, if
 `μ` is infinite on any nonempty set and `ν = 0`, then the hypotheses are satisfied. -/
-lemma measure_le_of_isCompact_of_integral [ν.OuterRegular]
+lemma measure_le_of_isCompact_of_integral [OpensMeasurableSpace X] [ν.OuterRegular]
     [IsFiniteMeasureOnCompacts ν] [IsFiniteMeasureOnCompacts μ]
     (hμν : ∀ f : C_c(X, ℝ), ∫ x, f x ∂μ ≤ ∫ x, f x ∂ν)
     ⦃K : Set X⦄ (hK : IsCompact K) : μ K ≤ ν K := by
@@ -405,11 +408,12 @@ lemma measure_le_of_isCompact_of_integral [ν.OuterRegular]
         ← ENNReal.coe_toReal, ← ENNReal.toReal_add, ENNReal.toReal_le_toReal]
       all_goals finiteness
 
+omit [BorelSpace X] in
 /-- If two regular measures give the same integral for every function in `C_c(X, ℝ)`,
 then they are equal. -/
 theorem _root_.MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported
-    [μ.Regular] [ν.Regular] (hμν : ∀ f : C_c(X, ℝ), ∫ x, f x ∂μ = ∫ x, f x ∂ν) :
-    μ = ν := by
+    [OpensMeasurableSpace X] [μ.Regular] [ν.Regular]
+    (hμν : ∀ f : C_c(X, ℝ), ∫ x, f x ∂μ = ∫ x, f x ∂ν) : μ = ν := by
   apply Measure.OuterRegular.ext_isOpen
   apply Measure.InnerRegularWRT.eq_of_innerRegularWRT_of_forall_eq Measure.Regular.innerRegular
     Measure.Regular.innerRegular
@@ -418,9 +422,10 @@ theorem _root_.MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported
   · exact measure_le_of_isCompact_of_integral (fun f ↦ (hμν f).le) hK
   · exact measure_le_of_isCompact_of_integral (fun f ↦ (hμν f).ge) hK
 
+omit [BorelSpace X] in
 /-- Two regular measures are equal iff they induce the same positive linear functional
 on `C_c(X, ℝ)`. -/
-theorem integralPositiveLinearMap_inj [μ.Regular] [ν.Regular] :
+theorem integralPositiveLinearMap_inj [OpensMeasurableSpace X] [μ.Regular] [ν.Regular] :
     integralPositiveLinearMap μ = integralPositiveLinearMap ν ↔ μ = ν where
   mp hμν := Measure.ext_of_integral_eq_on_compactlySupported fun f ↦ congr($hμν f)
   mpr _ := by congr

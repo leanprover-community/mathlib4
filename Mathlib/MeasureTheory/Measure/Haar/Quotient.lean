@@ -55,7 +55,7 @@ section
 @[to_additive /-- Measurability of the action of the additive topological group `G` on the
   left-coset space `G / Γ`. -/]
 instance QuotientGroup.measurableSMul {G : Type*} [Group G] {Γ : Subgroup G} [MeasurableSpace G]
-    [TopologicalSpace G] [IsTopologicalGroup G] [BorelSpace G] [BorelSpace (G ⧸ Γ)] :
+    [TopologicalSpace G] [IsTopologicalGroup G] [OpensMeasurableSpace G] [BorelSpace (G ⧸ Γ)] :
     MeasurableSMul G (G ⧸ Γ) where
 
 end

@@ -251,10 +251,12 @@ variable [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [IsAddHaarMeasure �
 
 open scoped Function -- required for scoped `on` notation
 
+omit [BorelSpace E] in
 /-- Assume that a function `f` has a derivative at every point of a set `s`. Then one may
 partition `s` into countably many disjoint relatively measurable sets (i.e., intersections
 of `s` with measurable sets `t n`) on which `f` is well approximated by linear maps `A n`. -/
-theorem exists_partition_approximatesLinearOn_of_hasFDerivWithinAt [SecondCountableTopology F]
+theorem exists_partition_approximatesLinearOn_of_hasFDerivWithinAt [OpensMeasurableSpace E]
+    [SecondCountableTopology F]
     (f : E → F) (s : Set E) (f' : E → E →L[ℝ] F) (hf' : ∀ x ∈ s, HasFDerivWithinAt f (f' x) s x)
     (r : (E →L[ℝ] F) → ℝ≥0) (rpos : ∀ A, r A ≠ 0) :
     ∃ (t : ℕ → Set E) (A : ℕ → E →L[ℝ] F),

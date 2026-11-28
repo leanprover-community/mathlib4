@@ -915,7 +915,7 @@ theorem integrableOn_iUnion_of_summable_integral_norm {f : X → E} {s : ι → 
   simp_rw [ENNReal.coe_nnreal_eq, NNReal.coe_mk, coe_nnNorm] at S''
   convert! ENNReal.ofReal_lt_top
 
-variable [TopologicalSpace X] [BorelSpace X] [T2Space X] [IsLocallyFiniteMeasure μ]
+variable [TopologicalSpace X] [OpensMeasurableSpace X] [T2Space X] [IsLocallyFiniteMeasure μ]
 
 /-- If `s` is a countable family of compact sets, `f` is a continuous function, and the sequence
 `‖f.restrict (s i)‖ * μ (s i)` is summable, then `f` is integrable on the union of the `s i`. -/

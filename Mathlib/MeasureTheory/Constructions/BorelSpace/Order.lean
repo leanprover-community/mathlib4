@@ -895,7 +895,9 @@ theorem aemeasurable_restrict_of_antitoneOn {μ : Measure β}
 
 end Monotone
 
-lemma measurableSet_bddAbove_range {ι} [Countable ι] {f : ι → δ → α} (hf : ∀ i, Measurable (f i)) :
+omit [BorelSpace α] in
+lemma measurableSet_bddAbove_range [OpensMeasurableSpace α] {ι} [Countable ι] {f : ι → δ → α}
+    (hf : ∀ i, Measurable (f i)) :
     MeasurableSet {b | BddAbove (range (fun i ↦ f i b))} := by
   rcases isEmpty_or_nonempty α with hα | hα
   · have : ∀ b, range (fun i ↦ f i b) = ∅ := fun b ↦ eq_empty_of_isEmpty _
