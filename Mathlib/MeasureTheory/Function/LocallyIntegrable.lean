@@ -640,9 +640,8 @@ open scoped ENNReal
 section Monotone
 
 variable [OpensMeasurableSpace X] [ConditionallyCompleteLinearOrder X]
-  [ConditionallyCompleteLinearOrder E]
-  [OrderTopology X] [OrderTopology E] [SecondCountableTopology E] {p : ℝ≥0∞}
-  {f : X → E}
+  [ConditionallyCompleteLinearOrder E] [OrderTopology X] [OrderTopology E]
+  [SecondCountableTopology E] {p : ℝ≥0∞} {f : X → E}
 
 theorem MonotoneOn.memLp_top (hmono : MonotoneOn f s) {a b : X}
     (ha : IsLeast s a) (hb : IsGreatest s b) (h's : MeasurableSet s) :

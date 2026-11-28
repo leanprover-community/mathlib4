@@ -256,9 +256,8 @@ omit [BorelSpace E] in
 partition `s` into countably many disjoint relatively measurable sets (i.e., intersections
 of `s` with measurable sets `t n`) on which `f` is well approximated by linear maps `A n`. -/
 theorem exists_partition_approximatesLinearOn_of_hasFDerivWithinAt [OpensMeasurableSpace E]
-    [SecondCountableTopology F]
-    (f : E → F) (s : Set E) (f' : E → E →L[ℝ] F) (hf' : ∀ x ∈ s, HasFDerivWithinAt f (f' x) s x)
-    (r : (E →L[ℝ] F) → ℝ≥0) (rpos : ∀ A, r A ≠ 0) :
+    [SecondCountableTopology F] (f : E → F) (s : Set E) (f' : E → E →L[ℝ] F)
+    (hf' : ∀ x ∈ s, HasFDerivWithinAt f (f' x) s x) (r : (E →L[ℝ] F) → ℝ≥0) (rpos : ∀ A, r A ≠ 0) :
     ∃ (t : ℕ → Set E) (A : ℕ → E →L[ℝ] F),
       Pairwise (Disjoint on t) ∧
         (∀ n, MeasurableSet (t n)) ∧

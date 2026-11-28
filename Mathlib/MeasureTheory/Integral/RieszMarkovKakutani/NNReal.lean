@@ -86,8 +86,7 @@ omit [BorelSpace X] in
 /-- If two regular measures induce the same linear functional on `C_c(X, ℝ≥0)`, then they are
 equal. -/
 @[simp]
-theorem integralLinearMap_inj [OpensMeasurableSpace X] {μ ν : Measure X} [μ.Regular]
-    [ν.Regular] :
+theorem integralLinearMap_inj [OpensMeasurableSpace X] {μ ν : Measure X} [μ.Regular] [ν.Regular] :
     integralLinearMap μ = integralLinearMap ν ↔ μ = ν :=
   ⟨fun hμν ↦ Measure.ext_of_integral_eq_on_compactlySupported_nnreal fun f ↦
       by simpa using congr(($hμν f).toReal), fun _ ↦ by congr⟩

@@ -113,8 +113,7 @@ theorem stronglyAdapted_predictablePart :
     stronglyMeasurable_condExp.mono (ℱ.mono (Finset.mem_range_succ_iff.mp hin))
 
 lemma isPredictable_predictablePart [SecondCountableTopology E] [MeasurableSpace E]
-    [OpensMeasurableSpace E] :
-    IsStronglyPredictable ℱ (predictablePart f ℱ μ) :=
+    [OpensMeasurableSpace E] : IsStronglyPredictable ℱ (predictablePart f ℱ μ) :=
   IsStronglyPredictable.of_measurable_add_one (by measurability)
     fun n ↦ (stronglyAdapted_predictablePart n)
 

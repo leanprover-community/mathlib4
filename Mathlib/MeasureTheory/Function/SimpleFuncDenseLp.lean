@@ -190,9 +190,8 @@ theorem memLp_approxOn_range [OpensMeasurableSpace E] {f : β → E} {μ : Measu
   memLp_approxOn fmeas hf (y₀ := 0) (by simp) MemLp.zero n
 
 theorem tendsto_approxOn_range_Lp [OpensMeasurableSpace E] {f : β → E} [hp : Fact (1 ≤ p)]
-    (hp_ne_top : p ≠ ∞)
-    {μ : Measure β} (fmeas : Measurable f) [SeparableSpace (range f ∪ {0} : Set E)]
-    (hf : MemLp f p μ) :
+    (hp_ne_top : p ≠ ∞) {μ : Measure β} (fmeas : Measurable f)
+    [SeparableSpace (range f ∪ {0} : Set E)] (hf : MemLp f p μ) :
     Tendsto
       (fun n =>
         (memLp_approxOn_range fmeas hf n).toLp (approxOn f fmeas (range f ∪ {0}) 0 (by simp) n))
@@ -245,8 +244,8 @@ theorem tendsto_approxOn_L1_eNorm [OpensMeasurableSpace E] {f : β → E} (hf : 
 @[deprecated (since := "2026-11-06")] alias tendsto_approxOn_L1_enorm := tendsto_approxOn_L1_eNorm
 
 theorem integrable_approxOn [OpensMeasurableSpace E] {f : β → E} {μ : Measure β}
-    (fmeas : Measurable f)
-    (hf : Integrable f μ) {s : Set E} {y₀ : E} (h₀ : y₀ ∈ s) [SeparableSpace s]
+    (fmeas : Measurable f) (hf : Integrable f μ) {s : Set E} {y₀ : E} (h₀ : y₀ ∈ s)
+    [SeparableSpace s]
     (hi₀ : Integrable (fun _ => y₀) μ) (n : ℕ) : Integrable (approxOn f fmeas s y₀ h₀ n) μ := by
   rw [← memLp_one_iff_integrable] at hf hi₀ ⊢
   exact memLp_approxOn fmeas hf h₀ hi₀ n

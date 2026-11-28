@@ -735,8 +735,7 @@ theorem _root_.MeasurableSet.exists_lt_isCompact [InnerRegular μ] ⦃A : Set α
   InnerRegular.innerRegular hA _ hr
 
 protected theorem map_of_continuous [OpensMeasurableSpace α] [MeasurableSpace β]
-    [TopologicalSpace β]
-    [BorelSpace β] [h : InnerRegular μ] {f : α → β} (hf : Continuous f) :
+    [TopologicalSpace β] [BorelSpace β] [h : InnerRegular μ] {f : α → β} (hf : Continuous f) :
     InnerRegular (Measure.map f μ) :=
   ⟨InnerRegularWRT.map h.innerRegular hf.aemeasurable (fun _s hs ↦ hf.measurable hs)
     (fun _K hK ↦ hK.image hf) (fun _s hs ↦ hs)⟩
@@ -993,8 +992,8 @@ instance (priority := 80) [InnerRegularCompactLTTop μ] [SigmaFinite μ] : Inner
   ⟨InnerRegularCompactLTTop.innerRegular.trans InnerRegularWRT.of_sigmaFinite⟩
 
 protected theorem map_of_continuous [OpensMeasurableSpace α] [MeasurableSpace β]
-    [TopologicalSpace β]
-    [BorelSpace β] [h : InnerRegularCompactLTTop μ] {f : α → β} (hf : Continuous f) :
+    [TopologicalSpace β] [BorelSpace β] [h : InnerRegularCompactLTTop μ] {f : α → β}
+    (hf : Continuous f) :
     InnerRegularCompactLTTop (Measure.map f μ) := by
   constructor
   refine InnerRegularWRT.map h.innerRegular hf.aemeasurable ?_ (fun K hK ↦ hK.image hf) ?_

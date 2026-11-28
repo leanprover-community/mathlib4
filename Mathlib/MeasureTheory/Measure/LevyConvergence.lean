@@ -180,8 +180,8 @@ omit [FiniteDimensional ℝ E] in
 omit [BorelSpace E] in
 lemma ProbabilityMeasure.tendsto_charPoly_of_tendsto_charFun [OpensMeasurableSpace E]
     {μ : ι → ProbabilityMeasure E}
-    (h : ∀ t : E, Tendsto (fun n ↦ charFun (μ n) t) 𝓕 (𝓝 (charFun μ₀ t)))
-    {g : E →ᵇ ℂ} (hg : g ∈ charPoly continuous_probChar (L := innerₗ E) continuous_inner) :
+    (h : ∀ t : E, Tendsto (fun n ↦ charFun (μ n) t) 𝓕 (𝓝 (charFun μ₀ t))) {g : E →ᵇ ℂ}
+    (hg : g ∈ charPoly continuous_probChar (L := innerₗ E) continuous_inner) :
     Tendsto (fun n ↦ ∫ x, g x ∂(μ n)) 𝓕 (𝓝 (∫ x, g x ∂μ₀)) := by
   rw [mem_charPoly] at hg
   obtain ⟨w, hw⟩ := hg
