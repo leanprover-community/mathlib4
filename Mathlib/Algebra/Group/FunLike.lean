@@ -94,7 +94,7 @@ variable (F) in
 /-- Evaluation as a monoid homomorphism. -/
 @[to_additive (attr := simps!)
 /-- Evaluation as an additive monoid homomorphism. -/]
-def evalMonoidHom (x : α) : F →* β := (Pi.evalMonoidHom _ x).comp (coeMonoidHom F α β)
+def evalMonoidHom (x : α) : F →* β x := (Pi.evalMonoidHom _ x).comp (coeMonoidHom F α β)
 
 @[to_additive (attr := simp)]
 theorem toMulHom_evalMonoidHom (x : α) : (evalMonoidHom F x : F →ₙ* β x) = evalMulHom F x := rfl

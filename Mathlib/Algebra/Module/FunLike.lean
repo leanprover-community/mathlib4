@@ -53,7 +53,7 @@ theorem toAddHom_coeLinearMap : (coeLinearMap R F : F →ₙ+ (a : α) → β a)
 variable (R F) in
 /-- Evaluation as a linear map. -/
 @[expose, simps!]
-def evalLinearMap (x : α) : F →ₗ[R] β := (LinearMap.proj x).comp (coeLinearMap R F)
+def evalLinearMap (x : α) : F →ₗ[R] β x := (LinearMap.proj x).comp (coeLinearMap R F)
 
 @[simp, norm_cast]
 theorem toAddMonoidHom_evalLinearMap [IsZeroApply F] (x : α) :
