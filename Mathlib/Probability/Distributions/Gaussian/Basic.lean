@@ -216,7 +216,6 @@ lemma isGaussian_map_equiv_iff {μ : Measure E} (L : E ≃L[ℝ] F) :
   rw [Measure.map_map (by fun_prop) (by fun_prop)]
   simp
 
-
 instance isGaussian_conv [SecondCountableTopology E]
     {μ ν : Measure E} [IsGaussian μ] [IsGaussian ν] :
     IsGaussian (μ ∗ ν) where
