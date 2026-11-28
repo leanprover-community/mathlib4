@@ -247,11 +247,10 @@ theorem exists_closed_cover_approximatesLinearOn_of_hasFDerivWithinAt [SecondCou
   simp -zeta only [K, hq, mem_inter_iff, hp, and_true]
   exact subset_closure hnz
 
-variable [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [IsAddHaarMeasure μ]
+variable [MeasurableSpace E] (μ : Measure E) [IsAddHaarMeasure μ]
 
 open scoped Function -- required for scoped `on` notation
 
-omit [BorelSpace E] in
 /-- Assume that a function `f` has a derivative at every point of a set `s`. Then one may
 partition `s` into countably many disjoint relatively measurable sets (i.e., intersections
 of `s` with measurable sets `t n`) on which `f` is well approximated by linear maps `A n`. -/
@@ -271,6 +270,8 @@ theorem exists_partition_approximatesLinearOn_of_hasFDerivWithinAt [OpensMeasura
       MeasurableSet.disjointed fun n => (t_closed n).measurableSet, ?_, ?_, ht⟩
   · rw [iUnion_disjointed]; exact st
   · intro n; exact (t_approx n).mono_set (inter_subset_inter_right _ (disjointed_subset _ _))
+
+variable [BorelSpace E]
 
 namespace MeasureTheory
 

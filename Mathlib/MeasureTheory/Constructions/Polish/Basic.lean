@@ -920,9 +920,8 @@ section LinearOrder
 variable {α β : Type*} {t : Set α} {g : α → β}
   [TopologicalSpace α] [MeasurableSpace α] [BorelSpace α] [LinearOrder α] [OrderTopology α]
   [PolishSpace α]
-  [TopologicalSpace β] [MeasurableSpace β] [BorelSpace β] [LinearOrder β] [OrderTopology β]
+  [TopologicalSpace β] [MeasurableSpace β] [LinearOrder β] [OrderTopology β]
 
-omit [BorelSpace β] in
 theorem MeasurableSet.image_of_monotoneOn_of_continuousOn [OpensMeasurableSpace β]
     (ht : MeasurableSet t) (hg : MonotoneOn g t) (h'g : ContinuousOn g t) :
     MeasurableSet (g '' t) := by
@@ -952,7 +951,6 @@ theorem MeasurableSet.image_of_monotoneOn_of_continuousOn [OpensMeasurableSpace 
     exact hx.2 ⟨hx.1, x, y, hx.1, hy.1, H, rfl, h.symm⟩
   · exact hu.mono (by simp [t']) |>.measurableSet
 
-omit [BorelSpace β] in
 /-- The image of a measurable set under a monotone map is measurable. -/
 theorem MeasurableSet.image_of_monotoneOn [OpensMeasurableSpace β] [SecondCountableTopology β]
     (ht : MeasurableSet t) (hg : MonotoneOn g t) : MeasurableSet (g '' t) := by
@@ -973,6 +971,8 @@ theorem MeasurableSet.image_of_monotoneOn [OpensMeasurableSpace β] [SecondCount
   intro x hx
   simp only [sdiff_sep_self, not_not, mem_ofPred_eq, t'] at hx
   exact hx.2.mono sdiff_subset
+
+variable [BorelSpace β]
 
 /-- The image of a measurable set under an antitone map is measurable. -/
 theorem MeasurableSet.image_of_antitoneOn [SecondCountableTopology β]

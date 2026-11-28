@@ -49,8 +49,7 @@ open Filter MeasureTheory Measure Module Metric Set Asymptotics
 
 open scoped NNReal ENNReal Topology
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [MeasurableSpace E] [BorelSpace E]
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {C D : ℝ≥0} {f g : E → ℝ} {s : Set E}
   {μ : Measure E}
 
@@ -64,13 +63,12 @@ variation, and is therefore ae differentiable, together with a Fubini argument.
 -/
 
 
-omit [BorelSpace E] in
 theorem memLp_lineDeriv [OpensMeasurableSpace E] (hf : LipschitzWith C f) (v : E) :
     MemLp (fun x ↦ lineDeriv ℝ f x v) ∞ μ :=
   memLp_top_of_bound (aestronglyMeasurable_lineDeriv hf.continuous μ)
     (C * ‖v‖) (.of_forall fun _x ↦ norm_lineDeriv_le_of_lipschitz ℝ hf)
 
-variable [FiniteDimensional ℝ E] [IsAddHaarMeasure μ]
+variable [BorelSpace E] [FiniteDimensional ℝ E] [IsAddHaarMeasure μ]
 
 theorem ae_lineDifferentiableAt
     (hf : LipschitzWith C f) (v : E) :
@@ -331,7 +329,7 @@ theorem ae_differentiableAt_of_real (hf : LipschitzWith C f) :
 
 end LipschitzWith
 
-variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsAddHaarMeasure μ]
+variable [BorelSpace E] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsAddHaarMeasure μ]
 
 namespace LipschitzOnWith
 
