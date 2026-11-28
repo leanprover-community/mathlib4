@@ -203,7 +203,7 @@ lemma iff_exists_left_right {a b : S} :
   constructor
   · rintro ⟨u, v, h⟩
     induction u using WithOne.cases_on <;> induction v using WithOne.cases_on <;>
-      simp only [one_mul, mul_one, WithOne.coe_inj] at h
+      simp only [one_mul, mul_one, ← WithOne.coe_mul, WithOne.coe_inj] at h
     · exact ⟨b, .inl h, .inl rfl⟩
     · exact ⟨a, .inl rfl, .inr ⟨_, h⟩⟩
     · exact ⟨b, .inr ⟨_, h⟩, .inl rfl⟩
