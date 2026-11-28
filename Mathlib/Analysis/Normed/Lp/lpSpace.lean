@@ -1017,6 +1017,13 @@ instance : IsIntCastApply (lp B ∞) where
 
 instance inftyRing : Ring (lp B ∞) := fast_instance% FunLike.ring
 
+variable (B) in
+/-- The `𝕜`-subring of elements of `∀ i : α, B i` whose `lp` norm is finite. This is `lp E ∞`,
+with extra structure. -/
+@[deprecated "use `(FunLike.coeRingHom (lp B ∞)).range`" (since := "2026-11-27")]
+def _root_.lpInftySubring : Subring (Π i, B i) :=
+  (FunLike.coeRingHom (lp B ∞)).range
+
 @[deprecated (since := "2026-11-27")] alias infty_coeFn_one := FunLike.coe_one
 @[deprecated (since := "2026-11-27")] alias infty_coeFn_pow := FunLike.coe_pow
 @[deprecated (since := "2026-11-27")] alias infty_coeFn_natCast := FunLike.coe_natCast
@@ -1063,6 +1070,14 @@ instance : Algebra 𝕜 (lp B ∞) where
 @[simp]
 lemma coe_algebraMap (k : 𝕜) : ⇑(algebraMap 𝕜 (lp B ∞) k) = algebraMap 𝕜 (Π i, B i) k :=
   rfl
+
+variable (𝕜 B) in
+/-- The `𝕜`-subalgebra of elements of `∀ i : α, B i` whose `lp` norm is finite. This is `lp E ∞`,
+with extra structure. -/
+@[deprecated "use `lp B ∞` directly" (since := "2026-11-27")]
+def _root_.lpInftySubalgebra : Subalgebra 𝕜 (Π i, B i) where
+  __ := (FunLike.coeRingHom (lp B ∞)).range
+  algebraMap_mem' k := ⟨algebraMap 𝕜 (lp B ∞) k, rfl⟩
 
 instance inftyNormedAlgebra : NormedAlgebra 𝕜 (lp B ∞) where
   norm_smul_le := norm_smul_le
