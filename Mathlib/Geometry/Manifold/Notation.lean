@@ -366,7 +366,7 @@ where findFromLocalInstance (e : Expr) : TermElabM <| Option Expr := do
         trace[Elab.DiffGeo.MDiff] "`{e}` is a normed field over `{K}`"; return some K
       else return none
     | _ => pure none
-    
+
 /-- Attempt to interpret `e` as a normed space and return its trivial model with corners. -/
 private def fromNormedSpace (e : Expr) :
     TermElabM FindModelResult := do
