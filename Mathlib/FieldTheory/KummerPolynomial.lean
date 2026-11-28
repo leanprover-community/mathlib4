@@ -92,6 +92,26 @@ theorem pow_ne_of_irreducible_X_pow_sub_C {n : ℕ} {a : K}
     Nat.cast_injective.eq_iff] at hq
   exact hm' ((mul_eq_right₀ (mul_ne_zero_iff.mp hn).2).mp hq)
 
+theorem neg_four_mul_pow_four_ne_of_irreducible_X_pow_sub_C {n : ℕ} {a : K}
+    (irred : Irreducible (X ^ n - C a)) (hm : 4 ∣ n) (b : K) : -4 * b ^ 4 ≠ a := by
+  intro rfl
+  obtain ⟨n, rfl⟩ := hm
+  by_cases hn : n = 0
+  · cases hn
+    rw [Nat.mul_zero, pow_zero, ← map_one C, ← map_sub] at irred
+    exact not_irreducible_C _ irred
+  rw [neg_mul, map_neg, map_mul, map_pow, sub_neg_eq_add, map_ofNat, pow_mul'] at irred
+  obtain hu | hu := @irred.isUnit_or_isUnit
+    ((X ^ n) ^ 2 + 2 * C b * X ^ n + 2 * C b ^ 2)
+    ((X ^ n) ^ 2 - 2 * C b * X ^ n + 2 * C b ^ 2)
+    (by ring) <;>
+    · rw [← map_pow, ← map_ofNat C (nat_lit 2), ← map_mul,
+        ← map_mul, ← pow_mul, mul_two, isUnit_iff] at hu
+      obtain ⟨r, -, hr⟩ := hu
+      apply_fun (·.coeff (n + n)) at hr
+      simp only [coeff_add, coeff_sub, coeff_X_pow_self, coeff_C_mul_X_pow, coeff_C] at hr
+      simp [hn] at hr
+
 /-- Let `p` be a prime number. Let `K` be a field.
 Let `t ∈ K` be an element which does not have a `p`th root in `K`.
 Then the polynomial `x ^ p - t` is irreducible over `K`. -/

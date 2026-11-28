@@ -255,25 +255,27 @@ theorem irreducible_X_pow_sub_C_of_isSquare_neg_one
         _ = _ := congr(-$hi.symm * $hb)
         _ = _ := by ring
 
+theorem irreducible_X_pow_sub_C_iff {n : ℕ} (hn : n ≠ 0) {a : K} :
+    Irreducible (X ^ n - C a) ↔
+      (∀ d : ℕ, d ∣ n → d ≠ 1 → ∀ b : K, b ^ d ≠ a) ∧
+      (4 ∣ n → ∀ b : K, -4 * b ^ 4 ≠ a) := by
+  constructor
+  · contrapose! +distrib
+    rintro (⟨d, hdn, hd1, b, hb⟩ | ⟨hn4, b, hb⟩) irred
+    · exact pow_ne_of_irreducible_X_pow_sub_C irred hdn hd1 b hb
+    · exact neg_four_mul_pow_four_ne_of_irreducible_X_pow_sub_C irred hn4 b hb
+  · intro h
+    exact irreducible_X_pow_sub_C hn (fun p hp hpn => h.1 p hpn hp.ne_one) h.2
+
 theorem irreducible_X_pow_sub_C_iff_forall_prime {n : ℕ} (hn : n ≠ 0) {a : K} :
     Irreducible (X ^ n - C a) ↔
       (∀ p : ℕ, p.Prime → p ∣ n → ∀ b : K, b ^ p ≠ a) ∧
       (4 ∣ n → ∀ b : K, -4 * b ^ 4 ≠ a) := by
   constructor
   · contrapose! +distrib
-    rintro (⟨p, hp, hpn, b, hb⟩ | ⟨⟨n, rfl⟩, b, rfl⟩) irred
+    rintro (⟨p, hp, hpn, b, hb⟩ | ⟨hn4, b, hb⟩) irred
     · exact pow_ne_of_irreducible_X_pow_sub_C irred hpn hp.ne_one b hb
-    · rw [neg_mul, map_neg, map_mul, map_pow, sub_neg_eq_add, map_ofNat, pow_mul'] at irred
-      obtain hu | hu := @irred.isUnit_or_isUnit
-        ((X ^ n) ^ 2 + 2 * C b * X ^ n + 2 * C b ^ 2)
-        ((X ^ n) ^ 2 - 2 * C b * X ^ n + 2 * C b ^ 2)
-        (by ring) <;>
-        · rw [← map_pow, ← map_ofNat C (nat_lit 2), ← map_mul,
-            ← map_mul, ← pow_mul, mul_two, isUnit_iff] at hu
-          obtain ⟨r, -, hr⟩ := hu
-          apply_fun (·.coeff (n + n)) at hr
-          simp only [coeff_add, coeff_sub, coeff_X_pow_self, coeff_C_mul_X_pow, coeff_C] at hr
-          simp [(Nat.mul_ne_zero_iff.1 hn).2] at hr
+    · exact neg_four_mul_pow_four_ne_of_irreducible_X_pow_sub_C irred hn4 b hb
   · intro h
     exact irreducible_X_pow_sub_C hn h.1 h.2
 
@@ -313,6 +315,13 @@ theorem irreducible_X_pow_sub_C_of_prime_pow_of_ne_two
   intro q hq hq'
   simpa [(Nat.prime_dvd_prime_iff_eq hq hp).mp (hq.dvd_of_dvd_pow hq')] using ha
 
+theorem irreducible_X_pow_sub_C_of_prime_pow_of_isSquare_neg_one
+    {p : ℕ} (hp : p.Prime) (hi : IsSquare (-1 : K)) (n : ℕ) {a : K} (ha : ∀ b : K, b ^ p ≠ a) :
+    Irreducible (X ^ (p ^ n) - C a) := by
+  apply irreducible_X_pow_sub_C_of_isSquare_neg_one (pow_ne_zero n hp.ne_zero) hi
+  intro q hq hq'
+  simpa [(Nat.prime_dvd_prime_iff_eq hq hp).mp (hq.dvd_of_dvd_pow hq')] using ha
+
 @[deprecated (since := "2026-10-29")]
 alias X_pow_sub_C_irreducible_of_prime_pow_of_ne_two :=
   irreducible_X_pow_sub_C_of_prime_pow_of_ne_two
@@ -322,10 +331,16 @@ alias X_pow_sub_C_irreducible_of_prime_pow :=
   irreducible_X_pow_sub_C_of_prime_pow_of_ne_two
 
 theorem irreducible_X_pow_sub_C_iff_of_prime_pow_of_ne_two
-    {p : ℕ} (hp : p.Prime) (hp' : p ≠ 2) {n} (hn : n ≠ 0) {a : K} :
+    {p : ℕ} (hp : p.Prime) (hp' : p ≠ 2) {n : ℕ} (hn : n ≠ 0) {a : K} :
     Irreducible (X ^ p ^ n - C a) ↔ ∀ b, b ^ p ≠ a :=
   ⟨(pow_ne_of_irreducible_X_pow_sub_C · (dvd_pow dvd_rfl hn) hp.ne_one),
     irreducible_X_pow_sub_C_of_prime_pow_of_ne_two hp hp' n⟩
+
+theorem irreducible_X_pow_sub_C_iff_of_prime_pow_of_isSquare_neg_one
+    {p : ℕ} (hp : p.Prime) (hi : IsSquare (-1 : K)) {n : ℕ} (hn : n ≠ 0) {a : K} :
+    Irreducible (X ^ (p ^ n) - C a) ↔ ∀ b : K, b ^ p ≠ a :=
+  ⟨(pow_ne_of_irreducible_X_pow_sub_C · (dvd_pow dvd_rfl hn) hp.ne_one),
+    irreducible_X_pow_sub_C_of_prime_pow_of_isSquare_neg_one hp hi n⟩
 
 @[deprecated (since := "2026-10-29")]
 alias X_pow_sub_C_irreducible_iff_of_prime_pow_of_ne_two :=
