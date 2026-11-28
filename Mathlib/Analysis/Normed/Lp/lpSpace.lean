@@ -396,7 +396,7 @@ theorem mem_range_coe {f : Π i, E i} :
   ⟨by rintro ⟨f, rfl⟩; exact f.memℓp, fun hf ↦ ⟨⟨f, hf⟩, rfl⟩⟩
 
 theorem range_coe_mono {p q : ℝ≥0∞} (hpq : q ≤ p) :
-    (Set.range ((⇑) : lp E q → Π i, E i)) ≤ (Set.range ((⇑) : lp E p → Π i, E i)) :=
+    (Set.range ((⇑) : lp E q → Π i, E i)) ⊆ (Set.range ((⇑) : lp E p → Π i, E i)) :=
   fun _ hf ↦ by simpa using Memℓp.of_exponent_ge (by simpa using hf) hpq
 
 theorem monotone_range_coe : Monotone fun p ↦ (Set.range ((⇑) : lp E p → Π i, E i)) :=
