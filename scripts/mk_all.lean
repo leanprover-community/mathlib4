@@ -164,11 +164,11 @@ def Config.getAggregators (cfg : Config) (pkg : Lake.Package)
       pure aggs
   return aggs.qsort (·.lt ·)
 
-/-- Handles an `Aggregator` and updates the associated file, printing logs to stdout. Returns
-`true` if it performed an update and `false` if the resulting file was unchanged. -/
-def handleAggregator (cfg : Config) (agg : Aggregator)
-    (git : Bool) (check : Bool) (forceModule : Bool) (clobber : Bool) :
-    IO Bool := do
+/-- Writes an `Aggregator`, printing logs to stdout. Returns `true` if it performed an update and
+`false` if the resulting file was unchanged. -/
+def Aggregator.write (cfg : Config)
+    (git : Bool) (check : Bool) (forceModule : Bool) (clobber : Bool)
+    (agg : Aggregator) : IO Bool := do
   let fileName := agg.fileName
   -- The existing state of parsing the header. This is `none` if the file does not exist.
   let existing? ← if !(← pathExists fileName) then pure none else do
@@ -255,7 +255,7 @@ def mkAllCLI (args : Parsed) : IO UInt32 := do
   let aggs ← cfg.getAggregators pkg (only? := onlyLibs?)
   let mut numUpdates : UInt32 := 0
   for agg in aggs do
-    if ← handleAggregator cfg agg git check forceModule clobber then
+    if ← agg.write cfg git check forceModule clobber then
       numUpdates := numUpdates + 1
   if numUpdates == 0 then
     IO.println "No update necessary"
