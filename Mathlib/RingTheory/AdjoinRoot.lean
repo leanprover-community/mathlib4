@@ -21,6 +21,8 @@ We suggest stating results on `IsAdjoinRoot` instead of `AdjoinRoot` to achieve 
 generality, since `IsAdjoinRoot` works for all different constructions of `R[α]`
 including `AdjoinRoot f = R[X]/(f)` itself.
 
+TODO : transfer as much as possible from `AdjoinRoot` to `IsAdjoinRoot`.
+
 ## Main definitions and results
 
 The main definitions are in the `AdjoinRoot` namespace.
