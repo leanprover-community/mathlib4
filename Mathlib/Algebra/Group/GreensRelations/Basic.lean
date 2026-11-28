@@ -10,6 +10,7 @@ public import Mathlib.Algebra.Group.WithOne.Defs
 public import Mathlib.Basic.Finite.Defs
 public import Mathlib.Data.Set.Basic
 public import Mathlib.Order.Antisymmetrization
+
 import Mathlib.Data.Fintype.EquivFin
 
 /-!
@@ -207,7 +208,7 @@ lemma iff_exists_left_right {a b : S} :
     · exact ⟨b, .inl h, .inl rfl⟩
     · exact ⟨a, .inl rfl, .inr ⟨_, h⟩⟩
     · exact ⟨b, .inr ⟨_, h⟩, .inl rfl⟩
-    · exact ⟨_, .inr ⟨_, h⟩, .inr ⟨_, rfl⟩⟩
+    · exact ⟨_, .inr ⟨_, h.trans (mul_assoc _ _ _)⟩, .inr ⟨_, rfl⟩⟩
   · rintro ⟨c, hL, hR⟩
     exact (of_isGreenLeftDvd hL).trans (of_isGreenRightDvd hR)
 
