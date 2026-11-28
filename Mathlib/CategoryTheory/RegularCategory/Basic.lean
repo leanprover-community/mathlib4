@@ -26,11 +26,13 @@ semantics for regular logic.
   internal language, we have `∃ x, (P(x) ⊓ Q)` iff `(∃ x, P(x)) ⊓ Q`, for a proposition `Q` not
   depending on `x`.
 
-## Future work
+## TODO
+
 * Show that every topos is regular
 * Show that regular logic has an interpretation in regular categories
 
 ## References
+
 * [Marino Gran, An Introduction to Regular Categories][Gran2021]
 * <https://ncatlab.org/nlab/show/regular+category>
 -/
@@ -128,7 +130,7 @@ instance : Mono (coequalizer.desc f pullback.condition) := by
     infer_instance
   -- We precompose with the epimorphism `g₁ ≫ pullback.snd e k₁`, and finish
   rw [← cancel_epi (g₁ ≫ pullback.snd e k₁)]
-  convert! coequalizer.condition (pullback.fst f f) (pullback.snd f f) using 1
+  convert coequalizer.condition (pullback.fst f f) (pullback.snd f f) using 1
   all_goals cat_disch
 
 /--
