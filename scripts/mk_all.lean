@@ -7,8 +7,6 @@ import Cli.Basic
 import Lake.CLI.Main
 import Mathlib.Util.GetAllModules
 
--- The `style.header` linter flags `import Lake.CLI.Main` as a potential performance issue.
-set_option linter.style.header false
 /-!
 # Script to create a file importing all files from a folder
 
@@ -22,27 +20,28 @@ namespace Mathlib.Scripts.MkAll
 /-- The (persistent) config for a given package. (Not to be confused with the flag values provided
 to `mk_all`, which are handled elsewhere.) We may read this from JSON in the future. -/
 structure Config where
-  /-- Associates `root : Name`s to any extra imports which are not in the
-  corresponding directory but which should nonetheless be imported in that root.
+  /-- Associates `aggregator : Name`s to any extra imports which are not in the
+  corresponding directory but which should nonetheless be imported in that directory's aggregator.
 
   For example, `Mathlib.lean` should also import `Std` and `Batteries`, so we have
   ``{ `Mathlib ↦ #[`Std, `Batteries] }``.
 
-  Note that this uses roots and not libraries, and may refer to "roots" from `extraRootModules`. -/
-  extraRootImports : NameMap (Array Name) := {}
+  Note that this may refer to aggregators in `extraAggregatorModules` in addition to roots of
+  `lean_libs` (which gain an aggregator by default, unless mentioned in `excludedLibs`). -/
+  extraAggregatorImports : NameMap (Array Name) := {}
   /-- Which libraries of the current package should always be excluded from `mk_all`. -/
   excludedLibs : Array Name := #[]
-  /-- Modules (like `Mathlib.Tactic`) which are not roots of any `lean_lib`, but should be treated
-  like one. Assumes that (as with `lean_lib` roots) the folder from which the given module should
-  import is adjacent to the module, e.g. `mathlib4/Mathlib/Tactic.lean` imports the modules in
-  `mathlib4/Mathlib/Tactic/`. -/
-  extraRootModules : Array Name := #[]
+  /-- Modules (like `Mathlib.Tactic`) which are not roots of any `lean_lib`, but should have a
+  corresponding aggregator file. Assumes that (as with `lean_lib` roots) the folder from which the
+  given module should import is adjacent to the module, e.g. `mathlib4/Mathlib/Tactic.lean` imports
+  the modules in `mathlib4/Mathlib/Tactic/`. -/
+  extraAggregatorModules : Array Name := #[]
 
 /-- The config used when in mathlib. -/
 def mathlibConfig : Config where
-  extraRootImports := .ofArray #[(`Mathlib, #[`Std, `Batteries])] Name.quickCmp
+  extraAggregatorImports := .ofArray #[(`Mathlib, #[`Std, `Batteries])] Name.quickCmp
   excludedLibs := #[`Cache, `MathlibTest]
-  extraRootModules := #[`Mathlib.Tactic]
+  extraAggregatorModules := #[`Mathlib.Tactic]
 
 open Lake in
 /-- Small wrapper for getting the lake workspace. -/
@@ -66,105 +65,109 @@ def Config.mkAllLibs (cfg : Config) (pkg : Lake.Package) : IO (Array Lake.LeanLi
       {String.join <| pkg.leanLibs.toList.map (s!"\n  {·.name.toString (escape := false)}")}"
   return pkg.leanLibs.filter (!cfg.excludedLibs.contains ·.name)
 
-/-- The data necessary for updating or creating a root module. -/
-structure Root where mkRaw ::
-  /-- The name of the (putative) "root" module, e.g. `Mathlib` or `Mathlib.Tactic`. -/
+/-- The data necessary for updating or creating an aggregator module. -/
+structure Aggregator where mkRaw ::
+  /-- The name of the (putative) aggregator module, e.g. `Mathlib` or `Mathlib.Tactic`. -/
   name : Name
   /-- The `lean_lib` this appears in. We assume `lib.isLocalModule name`. -/
   lib : Lake.LeanLib
   /-- `← IO.FS.realPath lib.srcDir`. We cache this to avoid `IO` and allow comparing the source
-  directory of different roots to check for overlaps, after reducing `"."` filename components. -/
+  directory of different aggregators to check for overlaps, after reducing `"."` filename
+  components. -/
   realLibSrcDir : System.FilePath
 
-namespace Root
+namespace Aggregator
 
-variable (r : Root)
+variable (a : Aggregator)
 
-/-- The directory of modules associated with a root, e.g. `{path}/mathlib4/Mathlib`. -/
-def dir : System.FilePath := modToFilePath r.lib.srcDir r.name ""
+/-- The directory of modules associated with an aggregator, e.g. `{path}/mathlib4/Mathlib`. -/
+def dir : System.FilePath := modToFilePath a.lib.srcDir a.name ""
 
-/-- The module filename associated with a root, e.g. `{path}/mathlib4/Mathlib.lean`. -/
-def fileName : System.FilePath := modToFilePath r.lib.srcDir r.name "lean"
+/-- The module filename associated with an aggregator, e.g. `{path}/mathlib4/Mathlib.lean`. -/
+def fileName : System.FilePath := modToFilePath a.lib.srcDir a.name "lean"
 
-/-- We have `r₁.lt r₂` if the root module designated by `r₁` might be included in `r₂`. -/
-def lt (r₁ r₂ : Root) : Bool :=
-  r₁.realLibSrcDir == r₂.realLibSrcDir && r₁.name != r₂.name && r₂.name.isPrefixOf r₁.name
+/-- We have `a₁.lt a₂` if the aggregator module designated by `a₁` might be included in `a₂`. -/
+def lt (a₁ a₂ : Aggregator) : Bool :=
+  a₁.realLibSrcDir == a₂.realLibSrcDir && a₁.name != a₂.name && a₂.name.isPrefixOf a₁.name
 
-/-- Construct a `Root`. Also checks that the root is a path. `rootOrigin : String` is used in the
-parenthetical `(from {rootOrigin})` to provide better error messages. -/
-protected def mk (name : Name) (lib : Lake.LeanLib) (rootOrigin : String) :
-    IO Root := do
-  let root := { name, lib, realLibSrcDir := ← IO.FS.realPath lib.srcDir : Root }
-  unless ← root.dir.isDir do
-    throw <| IO.userError s!"Expected the root `{root.name}` (from {rootOrigin}) to be a \
-      directory at path:\n  {root.dir}"
-  return root
+/-- Construct an `Aggregator`. Also checks that the aggregator is a path. `aggOrigin : String` is
+used in the parenthetical `(from {aggOrigin})` to provide better error messages. -/
+protected def mkM (name : Name) (lib : Lake.LeanLib) (aggOrigin : String) :
+    IO Aggregator := do
+  let agg := { name, lib, realLibSrcDir := ← IO.FS.realPath lib.srcDir : Aggregator }
+  unless ← agg.dir.isDir do
+    throw <| IO.userError s!"Expected the aggregator `{agg.name}` (from {aggOrigin}) to be a \
+      directory at path:\n  {agg.dir}"
+  return agg
 
-/-- Makes an array of `Root`s for the roots of the given `LeanLib` which have directories. Skips those for which no directory exists. -/
-def ofLeanLib (lib : Lake.LeanLib) : IO (Array Root) :=
+/-- Makes an array of `Aggregator`s for the roots of the given `LeanLib` which have directories.
+Skips those for which no directory exists. -/
+def ofLeanLib (lib : Lake.LeanLib) : IO (Array Aggregator) :=
   lib.roots.filterMapM fun name => do
-    let root := { name, lib, realLibSrcDir := ← IO.FS.realPath lib.srcDir : Root }
-    if ← root.dir.isDir then return root else return none
+    let agg := { name, lib, realLibSrcDir := ← IO.FS.realPath lib.srcDir : Aggregator }
+    if ← agg.dir.isDir then return agg else return none
 
-/-- Whether the `root` must be a `module`. -/
-def needsModule : Bool := r.lib.requiresModuleSystem && !r.lib.allowNonModules
+/-- Whether the `Aggregator` must be a `module`. -/
+def needsModule : Bool := a.lib.requiresModuleSystem && !a.lib.allowNonModules
 
-end Root
+end Aggregator
 
-/-- Given a putative (pseudo)root `name`, finds the `Root` associated with it. Errors if it is not
-already a directory (but allows it to not be a module). `rootOrigin : String` is used in the
-parenthetical `(from {rootOrigin})` to provide better error messages. -/
-def findRoot (pkg : Lake.Package) (name : Name) (rootOrigin : String) : IO Root := do
+/-- Given a putative aggregator `name`, finds the `Aggregator` associated with it. Errors if it does
+not already have a corresponding directory (but allows the aggregator module itself to not exist).
+`aggOrigin : String` is used in the parenthetical `(from {aggOrigin})` to provide better error
+messages. -/
+def findAggregator (pkg : Lake.Package) (name : Name) (aggOrigin : String) : IO Aggregator := do
   -- Note that `isLocalModule` doesn't actually check that a module exists, just that the name
-  -- *could* be a module built by this library. This includes modules not imported in the root.
+  -- *could* be a module built by this library. This includes modules not imported in the
+  -- aggregator.
   let some lib := pkg.leanLibs.findRev? (·.isLocalModule name)
     | throw <| IO.userError s!"Could not find a `lean_lib` in the package {pkg.prettyName} \
-      in which the root `{name}` (from {rootOrigin}) could live.\n\
+      in which the aggregator `{name}` (from {aggOrigin}) could live.\n\
       This package contains the libraries:\
       {String.join <| pkg.leanLibs.toList.map (s!"\n  {·.name.toString (escape := false)}")}"
-  Root.mk name lib (rootOrigin := rootOrigin)
+  Aggregator.mkM name lib (aggOrigin := aggOrigin)
 
-/-- Make the array of roots from the `--lib` flag. -/
-def mkOnlyRoots (pkg : Lake.Package) (only : Array String) : IO (Array Root) := do
-  let mut roots := #[]
-  for root in only do
-    if let some lib := pkg.leanLibs.findRev? (root == ·.name.toString (escape := false)) then
-      let libRoots ← Root.ofLeanLib lib
+/-- Make the array of aggregators from the `--lib` flag. -/
+def mkOnlyAggregators (pkg : Lake.Package) (only : Array String) : IO (Array Aggregator) := do
+  let mut aggs := #[]
+  for agg in only do
+    if let some lib := pkg.leanLibs.findRev? (agg == ·.name.toString (escape := false)) then
+      let libRoots ← Aggregator.ofLeanLib lib
       unless libRoots.isEmpty do
-        roots := roots ++ (← Root.ofLeanLib lib)
+        aggs := aggs ++ (← Aggregator.ofLeanLib lib)
         continue
-    -- Fall through to see if this is a module-style root, not a `lean_lib`
-    let name := root.toName
+    -- Fall through to see if this is a module-style aggregator, not a `lean_lib`
+    let name := agg.toName
     if name.isAnonymous then
-      throw <| IO.userError s!"`{root}` (from `--lib`) is neither a valid `lean_lib` nor a \
+      throw <| IO.userError s!"`{agg}` (from `--lib`) is neither a valid `lean_lib` nor a \
         valid module name."
     -- Add `only`s that are in libs but are not libs
-    roots := roots.push <|← findRoot pkg root.toName (rootOrigin := "`--lib`")
-  return roots
+    aggs := aggs.push <|← findAggregator pkg agg.toName (aggOrigin := "`--lib`")
+  return aggs
 
-/-- Returns the `Root`s to process, with the roots that may be included as imports in future roots
-first (e.g. `Mathlib.Tactic` precedes `Mathlib`). -/
-def Config.mkAllRoots (cfg : Config) (pkg : Lake.Package)
+/-- Returns the `Aggregator`s to process, with the aggregators that may be included as imports in
+future aggregators first (e.g. `Mathlib.Tactic` precedes `Mathlib`). -/
+def Config.getAggregators (cfg : Config) (pkg : Lake.Package)
     (only? : Option (Array String) := none) :
-    IO (Array Root) := do
-  let roots ← do
+    IO (Array Aggregator) := do
+  let aggs ← do
     if let some only := only? then
-      mkOnlyRoots pkg only
+      mkOnlyAggregators pkg only
     else
       let libs ← cfg.mkAllLibs pkg
-      let mut roots ← libs.flatMapM Root.ofLeanLib
-      for name in cfg.extraRootModules do
-        roots := roots.push <|← findRoot pkg name
-          (rootOrigin := "the `mk_all` config's `extraRootModules")
-      pure roots
-  return roots.qsort (·.lt ·)
+      let mut aggs ← libs.flatMapM Aggregator.ofLeanLib
+      for name in cfg.extraAggregatorModules do
+        aggs := aggs.push <|← findAggregator pkg name
+          (aggOrigin := "the `mk_all` config's `extraAggregatorModules")
+      pure aggs
+  return aggs.qsort (·.lt ·)
 
-/-- Handles a `Root` and updates the associated file, printing logs to stdout. Returns `true` if it
-performed an update and `false` if the resulting file was unchanged. -/
-def handleRoot (cfg : Config) (root : Root)
+/-- Handles an `Aggregator` and updates the associated file, printing logs to stdout. Returns
+`true` if it performed an update and `false` if the resulting file was unchanged. -/
+def handleAggregator (cfg : Config) (agg : Aggregator)
     (git : Bool) (check : Bool) (forceModule : Bool) (clobber : Bool) :
     IO Bool := do
-  let fileName := root.fileName
+  let fileName := agg.fileName
   -- The existing state of parsing the header. This is `none` if the file does not exist.
   let existing? ← if !(← pathExists fileName) then pure none else do
     let existingContent ← IO.FS.readFile fileName
@@ -174,19 +177,19 @@ def handleRoot (cfg : Config) (root : Root)
       let pos := fileMap.toPosition s.pos
       let err := s!"{fileName}:{pos.line}:{pos.column}: {err}"
       throw <| IO.userError s!"\
-        Could not parse the header of `{root.name}`:\n  {err}\n\
+        Could not parse the header of `{agg.name}`:\n  {err}\n\
         Fix or delete the file, then re-run `mk_all`\
-        {if root.needsModule then "" else
+        {if agg.needsModule then "" else
           " (with `--module` if you want a module-style aggregator)"}."
     else
       pure <| some (existingContent, s)
   -- If `--module` was passed explicitly, honor it. If the library requires the module system,
   -- use `module`. Otherwise, if the aggregator file already exists, infer whether it uses the
   -- module system; if not, default to plain.
-  let useModule := forceModule || root.needsModule || existing?.any (·.2.isModule)
-  let mut allMods ← getAllModulesSorted git root.dir (srcDir := root.realLibSrcDir)
-  -- Prepend extra mods for this root
-  if let some extraMods := cfg.extraRootImports.get? root.name then
+  let useModule := forceModule || agg.needsModule || existing?.any (·.2.isModule)
+  let mut allMods ← getAllModulesSorted git agg.dir (srcDir := agg.realLibSrcDir)
+  -- Prepend extra mods for this aggregator
+  if let some extraMods := cfg.extraAggregatorImports.get? agg.name then
     allMods := extraMods ++ allMods
   -- Preserve the runtime/elaboration boundary when regenerating an aggregator.
   let metaImports := existing?.map (·.2.imports.filter (·.isMeta) |>.map (·.module)) |>.getD #[]
@@ -201,11 +204,11 @@ def handleRoot (cfg : Config) (root : Root)
     if existingContent != newFileContent then
       let wouldBeClobbered := existingContent.rawEndPos != s.pos
       if !clobber && wouldBeClobbered then
-        IO.eprintln s!"The root file `{root.name}` at '{fileName}' contains more than \
+        IO.eprintln s!"The aggregator file `{agg.name}` at '{fileName}' contains more than \
           just imports. Are you sure you want to replace it with a generated file? If so, run \
           `lake exe mk_all{if git then " --git" else ""} --clobber` to update it."
       else if check then
-        IO.println s!"The root file `{root.name}` at '{fileName}' \
+        IO.println s!"The aggregator file `{agg.name}` at '{fileName}' \
           {if wouldBeClobbered then "would be successfully clobbered" else "is out of date"}: \
           run `lake exe mk_all\
             {if git then " --git" else ""}\
@@ -214,15 +217,15 @@ def handleRoot (cfg : Config) (root : Root)
       -- TODO: should we also have an `extend` option which only overwrites the header?
       else
         IO.println s!"{if wouldBeClobbered then "Clobbering" else "Updating"} \
-          `{root.name}` at '{fileName}'"
+          `{agg.name}` at '{fileName}'"
         IO.FS.writeFile fileName newFileContent
     else
       return false -- This is the one case in which we do not need to update
   else
     if check then
-      IO.println s!"Root file `{root.name}` does not exist at '{fileName}'"
+      IO.println s!"Aggregator file `{agg.name}` does not exist at '{fileName}'"
     else
-      IO.println s!"Creating root file `{root.name}` at '{fileName}'"
+      IO.println s!"Creating aggregator file `{agg.name}` at '{fileName}'"
       IO.FS.writeFile fileName newFileContent
   return true -- All paths here involve updating the file
 
@@ -241,16 +244,16 @@ def mkAllCLI (args : Parsed) : IO UInt32 := do
   let forceModule := (args.flag? "module").isSome
   -- Whether to overwrite files that are not just headers.
   let clobber := (args.flag? "clobber").isSome
-  -- Check whether the `--lib` flag was set. If so, process the root files specified.
-  -- Else process all the libraries of the package.
+  -- Check whether the `--lib` flag was set. If so, process the aggregator files specified.
+  -- Else process all the libraries of the current (`root`) package.
   let onlyLibs? := args.flag? "lib" |>.map fun lib => lib.as! (Array String)
   let pkg := (← getWorkspace).root
   -- TODO: read config from json
   let cfg := if pkg.origName == `mathlib then mathlibConfig else {}
-  let roots ← cfg.mkAllRoots pkg (only? := onlyLibs?)
+  let aggs ← cfg.getAggregators pkg (only? := onlyLibs?)
   let mut numUpdates : UInt32 := 0
-  for root in roots do
-    if ← handleRoot cfg root git check forceModule clobber then
+  for agg in aggs do
+    if ← handleAggregator cfg agg git check forceModule clobber then
       numUpdates := numUpdates + 1
   if numUpdates == 0 then
     IO.println "No update necessary"
@@ -266,8 +269,8 @@ def mkAll : Cmd := `[Cli|
    from `Mathlib/`, including nested subdirectories). \
    By default, `mk_all` generates the root files of the current package's Lean libraries \
    (as long as a folder is adjacent). \
-   Arbitrary files that are not the root of a Lean library may also be generated via `--lib`, e.g. \
-   `lake exe mk_all --lib Mathlib.Tactic,Mathlib.Foo.Bar,Mathlib.Baz`."
+   Arbitrary aggregator files that are not the root of a Lean library may also be generated via
+   `--lib`, e.g. `lake exe mk_all --lib Mathlib.Tactic,Mathlib.Foo.Bar,Mathlib.Baz`."
 
   FLAGS:
     lib : Array String;
