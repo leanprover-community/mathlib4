@@ -255,8 +255,8 @@ lemma isIso_quotientFunctor_comp_map [Abelian C]
     IsIso ((quotientFunctor fg).map φ) := by
   let ψ : F.filtration.shortComplex f g fg hfg ⟶ G.filtration.shortComplex f g fg hfg :=
     (quotientShortComplexFunctor f g fg hfg).map φ
-  have : IsIso ψ.τ₁ := by assumption
-  have : IsIso ψ.τ₃ := by assumption
+  have : IsIso ψ.τ₁ := hf
+  have : IsIso ψ.τ₃ := hg
   exact ShortComplex.isIso₂_of_shortExact_of_isIso₁₃ ψ
     (F.filtration.shortExact_shortComplex f g fg hfg)
     (G.filtration.shortExact_shortComplex f g fg hfg)
