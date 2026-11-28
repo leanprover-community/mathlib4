@@ -152,7 +152,7 @@ future aggregators first (e.g. `Mathlib.Tactic` precedes `Mathlib`). -/
 def Config.getAggregators (cfg : Config) (pkg : Lake.Package)
     (only? : Option (Array String) := none) :
     IO (Array Aggregator) := do
-  let aggs ← do
+  let aggs ←
     if let some only := only? then
       mkOnlyAggregators pkg only
     else
