@@ -254,14 +254,14 @@ theorem AntitoneOn.strictAntiOn_of_injOn (hanti : AntitoneOn f s) (hinj : s.InjO
     StrictAntiOn f s :=
   fun _ hx _ hy h ↦ hanti hx hy h.le |>.lt_of_ne' <| mt (hinj hx hy) h.ne
 
-/-- If a monotone function is equal at two points, it is equal between all of them -/
+/-- If a monotone function is equal at two points, it is equal between all of them. -/
 theorem Monotone.eq_of_ge_of_le {a₁ a₂ : α} (h_mon : Monotone f) (h_fa : f a₁ = f a₂) {i : α}
     (h₁ : a₁ ≤ i) (h₂ : i ≤ a₂) : f i = f a₁ := by
   apply le_antisymm
   · rw [h_fa]; exact h_mon h₂
   · exact h_mon h₁
 
-/-- If an antitone function is equal at two points, it is equal between all of them -/
+/-- If an antitone function is equal at two points, it is equal between all of them. -/
 theorem Antitone.eq_of_ge_of_le {a₁ a₂ : α} (h_anti : Antitone f) (h_fa : f a₁ = f a₂) {i : α}
     (h₁ : a₁ ≤ i) (h₂ : i ≤ a₂) : f i = f a₁ := by
   apply le_antisymm
