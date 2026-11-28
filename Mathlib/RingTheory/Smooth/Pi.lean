@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Smooth.Basic
 
+import Mathlib.RingTheory.Idempotents
+
 /-!
 # Formal-smoothness of finite products of rings
 

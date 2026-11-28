@@ -6,12 +6,12 @@ Authors: Andrew Yang, Scott Carnahan
 module
 
 public import Mathlib.Algebra.GradedMonoid
+public import Mathlib.RingTheory.FiniteStability
 public import Mathlib.RingTheory.FiniteType
-public import Mathlib.RingTheory.TensorProduct.Basic
+public import Mathlib.RingTheory.Ideal.BigOperators
+public import Mathlib.RingTheory.TensorProduct.Quotient
 
 import Mathlib.Algebra.DirectSum.Internal
-import Mathlib.RingTheory.FiniteStability
-import Mathlib.RingTheory.TensorProduct.Quotient
 
 /-!
 # Rees algebra

@@ -5,11 +5,11 @@ Authors: Bingyu Xia
 -/
 module
 
+public import Mathlib.RingTheory.AdicCompletion.Exactness
 public import Mathlib.RingTheory.AdicCompletion.Functoriality
 public import Mathlib.RingTheory.MvPowerSeries.Equiv
 
 import Mathlib.Algebra.DirectSum.Finsupp
-import Mathlib.RingTheory.AdicCompletion.Exactness
 import Mathlib.RingTheory.AdicCompletion.Topology
 import Mathlib.RingTheory.Finiteness.Ideal
 
