@@ -7,6 +7,7 @@ module
 
 public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
+public import Mathlib.RingTheory.Flat.TorsionFree
 
 /-!
 # The Product Formula for number fields
@@ -28,6 +29,7 @@ values of `K`. The `|⬝|ᵥ` are normalized as follows:
   `∏ |x|ᵥ=1`, where the product runs over the equivalence classes of absolute values of `K`.
 
 ## Tags
+
 number field, embeddings, places, infinite places, finite places, product formula
 -/
 

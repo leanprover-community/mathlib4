@@ -5,12 +5,15 @@ Authors: Mario Carneiro, Johan Commelin
 -/
 module
 
+public import Mathlib.Algebra.Divisibility.Hom
 public import Mathlib.Algebra.Group.TypeTags.Basic
 public import Mathlib.Algebra.Group.WithOne.Defs
+public import Mathlib.Algebra.GroupWithZero.Associated
 public import Mathlib.Algebra.GroupWithZero.Equiv
 public import Mathlib.Algebra.GroupWithZero.Units.Basic
 public import Mathlib.Data.Nat.Cast.Defs
 public import Mathlib.Data.Option.NAry
+public import Mathlib.Util.CompileInductive
 
 /-!
 # Adjoining a zero to a group
@@ -42,7 +45,7 @@ open Function
 assert_not_exists DenselyOrdered Ring
 
 namespace WithZero
-variable {α β γ : Type*}
+variable {M α β γ : Type*}
 
 section One
 variable [One α]
@@ -75,10 +78,35 @@ lemma unzero_mul {x y : WithZero α} (hxy : x * y ≠ 0) :
 
 instance instNoZeroDivisors : NoZeroDivisors (WithZero α) := ⟨Option.map₂_eq_none_iff.1⟩
 
+/-- `WithZero.coe` as a mul hom. -/
+@[simps apply]
+def coeMulHom : α →ₙ* WithZero α where
+  toFun := (↑)
+  map_mul' _ _ := rfl
+
 end Mul
 
-instance instSemigroupWithZero [Semigroup α] : SemigroupWithZero (WithZero α) where
+section Semigroup
+variable [Semigroup M] {a b : M}
+
+instance instSemigroupWithZero : SemigroupWithZero (WithZero M) where
   mul_assoc _ _ _ := Option.map₂_assoc mul_assoc
+
+@[simp]
+lemma coe_dvd_coe_iff : (a : WithZero M) ∣ b ↔ a ∣ b := by
+  refine ⟨fun ⟨c, hc⟩ ↦ ?_, map_dvd coeMulHom⟩
+  induction c using recZeroCoe with
+  | zero => simp at hc
+  | coe c => exact ⟨c, mod_cast hc⟩
+
+@[simp]
+lemma coe_rightDvd_coe_iff : (a : WithZero M) ∣ᵣ b ↔ a ∣ᵣ b := by
+  refine ⟨fun ⟨c, hc⟩ ↦ ?_, map_rightDvd coeMulHom⟩
+  induction c using recZeroCoe with
+  | zero => simp at hc
+  | coe c => exact ⟨c, mod_cast hc⟩
+
+end Semigroup
 
 instance instCommSemigroup [CommSemigroup α] : CommSemigroup (WithZero α) where
   mul_comm _ _ := Option.map₂_comm mul_comm
@@ -91,13 +119,11 @@ instance instMulZeroOneClass [MulOneClass α] : MulZeroOneClass (WithZero α) wh
 
 variable [MulOneClass α]
 
-set_option linter.style.whitespace false in -- manual alignment is not recognised
-/-- Coercion as a monoid hom. -/
-@[simps apply]
+/-- `WithZero.coe` as a monoid hom. -/
+@[simps! apply]
 def coeMonoidHom : α →* WithZero α where
-  toFun        := (↑)
-  map_one'     := rfl
-  map_mul' _ _ := rfl
+  toMulHom := coeMulHom
+  map_one' := rfl
 
 section lift
 variable [MulZeroOneClass β]
@@ -109,7 +135,7 @@ theorem monoidWithZeroHom_ext ⦃f g : WithZero α →*₀ β⦄
     f = g :=
   DFunLike.ext _ _ fun
     | 0 => (map_zero f).trans (map_zero g).symm
-    | (g : α) => DFunLike.congr_fun h g
+    | (g : α) => congr($h g)
 
 /-- The (multiplicative) universal property of `WithZero`. -/
 @[simps! symm_apply_apply]
@@ -193,14 +219,32 @@ instance pow : Pow (WithZero α) ℕ where
 
 end Pow
 
-instance instMonoidWithZero [Monoid α] : MonoidWithZero (WithZero α) where
+section Monoid
+variable [Monoid M] {a b : M}
+
+instance instMonoidWithZero : MonoidWithZero (WithZero M) where
   npow n a := a ^ n
   npow_zero
     | 0 => rfl
-    | some _ => congr_arg some (pow_zero _)
+    | some _ => congr(some $(pow_zero _))
   npow_succ
     | n, 0 => by simp only [mul_zero]; rfl
-    | n, some _ => congr_arg some <| pow_succ _ _
+    | n, some _ => congr(some $(pow_succ ..))
+
+/-- Adjoining `0` to a monoid doesn't change its units. -/
+@[simps]
+def unitsWithZeroEquivUnits : (WithZero M)ˣ ≃* Mˣ where
+  toFun a := ⟨unzero a.ne_zero, unzero a⁻¹.ne_zero, by simp [← coe_inj], by simp [← coe_inj]⟩
+  invFun := Units.map coeMonoidHom
+  left_inv _ := by ext; simp
+  right_inv _ := by ext; simp
+  map_mul' _ _ := by ext; simp [← coe_inj]
+
+@[simp]
+lemma coe_associated_coe_iff : Associated (a : WithZero M) b ↔ Associated a b :=
+  unitsWithZeroEquivUnits.exists_congr <| by simp [← coe_inj (α := M)]
+
+end Monoid
 
 instance instCommMonoidWithZero [CommMonoid α] : CommMonoidWithZero (WithZero α) :=
   { WithZero.instMonoidWithZero, WithZero.instCommSemigroup with }
@@ -247,17 +291,17 @@ instance instDivInvMonoid [DivInvMonoid α] : DivInvMonoid (WithZero α) where
   div_eq_mul_inv
     | none, _ => rfl
     | some _, none => rfl
-    | some a, some b => congr_arg some (div_eq_mul_inv a b)
+    | some a, some b => congr(some $(div_eq_mul_inv a b))
   zpow n a := a ^ n
   zpow_zero'
     | none => rfl
-    | some _ => congr_arg some (zpow_zero _)
+    | some _ => congr(some $(zpow_zero _))
   zpow_succ'
     | n, none => by change 0 ^ _ = 0 ^ _ * 0; simp only [mul_zero]; rfl
-    | n, some _ => congr_arg some (DivInvMonoid.zpow_succ' _ _)
+    | n, some _ => congr(some $(DivInvMonoid.zpow_succ' ..))
   zpow_neg'
     | n, none => rfl
-    | n, some _ => congr_arg some (DivInvMonoid.zpow_neg' _ _)
+    | n, some _ => congr(some $(DivInvMonoid.zpow_neg' ..))
 
 instance instDivInvOneMonoid [DivInvOneMonoid α] : DivInvOneMonoid (WithZero α) where
 
@@ -270,11 +314,11 @@ instance instDivisionMonoid [DivisionMonoid α] : DivisionMonoid (WithZero α) w
     | none, none => rfl
     | none, some _ => rfl
     | some _, none => rfl
-    | some _, some _ => congr_arg some (mul_inv_rev _ _)
+    | some _, some _ => congr(some $(mul_inv_rev ..))
   inv_eq_of_mul
     | none, none, _ => rfl
     | some _, some _, h =>
-      congr_arg some <| inv_eq_of_mul_eq_one_right <| Option.some_injective _ h
+      congr(some $(inv_eq_of_mul_eq_one_right <| Option.some_injective _ h))
 
 instance instDivisionCommMonoid [DivisionCommMonoid α] : DivisionCommMonoid (WithZero α) where
 
@@ -290,20 +334,15 @@ instance instGroupWithZero : GroupWithZero (WithZero α) where
     apply mul_inv_cancel
 
 /-- Any group is isomorphic to the units of itself adjoined with `0`. -/
-@[simps]
-def unitsWithZeroEquiv : (WithZero α)ˣ ≃* α where
-  toFun a := unzero a.ne_zero
-  invFun a := Units.mk0 a coe_ne_zero
-  left_inv _ := Units.ext <| by simp only [coe_unzero, Units.mk0_val]
-  map_mul' _ _ := coe_inj.mp <| by simp only [Units.val_mul, coe_unzero, coe_mul]
+@[simps! apply symm_apply]
+def unitsWithZeroEquiv : (WithZero α)ˣ ≃* α := unitsWithZeroEquivUnits.trans toUnits.symm
 
 instance [Nontrivial α] : Nontrivial (WithZero α)ˣ :=
   unitsWithZeroEquiv.toEquiv.surjective.nontrivial
 
-set_option backward.isDefEq.respectTransparency false in
 theorem coe_unitsWithZeroEquiv_eq_units_val (γ : (WithZero α)ˣ) :
     ↑(unitsWithZeroEquiv γ) = γ.val := by
-  simp only [WithZero.unitsWithZeroEquiv, MulEquiv.coe_mk, Equiv.coe_fn_mk, WithZero.coe_unzero]
+  simp [unitsWithZeroEquiv]
 
 /-- Any group with zero is isomorphic to adjoining `0` to the units of itself. -/
 @[simps]
@@ -321,7 +360,6 @@ lemma withZeroUnitsEquiv_symm_apply_coe {G : Type*} [GroupWithZero G]
     WithZero.withZeroUnitsEquiv.symm (a : G) = a := by
   simp
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A version of `Equiv.optionCongr` for `WithZero`. -/
 @[simps!]
 def _root_.MulEquiv.withZero [Group β] :
@@ -413,7 +451,7 @@ def log (x : Mᵐ⁰) : M := x.recZeroCoe 0 Multiplicative.toAdd
 lemma log_mul {x y : Mᵐ⁰} (hx : x ≠ 0) (hy : y ≠ 0) : log (x * y) = log x + log y := by
   lift x to Multiplicative M using hx; lift y to Multiplicative M using hy; rfl
 
-@[simp← ] lemma exp_nsmul (n : ℕ) (a : M) : exp (n • a) = exp a ^ n := rfl
+@[simp ←] lemma exp_nsmul (n : ℕ) (a : M) : exp (n • a) = exp a ^ n := rfl
 
 @[simp]
 lemma log_pow : ∀ (x : Mᵐ⁰) (n : ℕ), log (x ^ n) = n • log x
@@ -451,14 +489,19 @@ lemma logEquiv_unitsMk0 (x : Gᵐ⁰) (hx) : logEquiv (.mk0 x hx) = log x := log
 lemma log_div {x y : Gᵐ⁰} (hx : x ≠ 0) (hy : y ≠ 0) : log (x / y) = log x - log y := by
   lift x to Multiplicative G using hx; lift y to Multiplicative G using hy; rfl
 
-@[simp] lemma exp_neg (a : G) : exp (-a) = (exp a)⁻¹ := rfl
+-- This is deliberately not a `simp` lemma: the group structure on `Gᵐ⁰` interacts much worse with
+-- the order relation than the one on `G`, so `exp (-a)` is a better normal form than `(exp a)⁻¹`.
+-- The `simp` lemma pushing `⁻¹` inside `exp` is `WithZero.inv_exp` below.
+lemma exp_neg (a : G) : exp (-a) = (exp a)⁻¹ := rfl
+
+@[simp] lemma inv_exp (a : G) : (exp a)⁻¹ = exp (-a) := rfl
 
 @[simp]
 lemma log_inv : ∀ x : Gᵐ⁰, log x⁻¹ = -log x
   | 0 => by simp
   | (x : Multiplicative G) => rfl
 
-@[simp← ] lemma exp_zsmul (n : ℤ) (a : G) : exp (n • a) = exp a ^ n := rfl
+@[simp ←] lemma exp_zsmul (n : ℤ) (a : G) : exp (n • a) = exp a ^ n := rfl
 
 @[simp]
 lemma log_zpow (x : Gᵐ⁰) (n : ℤ) : log (x ^ n) = n • log x := by cases n <;> simp [log_pow, log_inv]

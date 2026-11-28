@@ -5,9 +5,11 @@ Authors: Johannes Hölzl, Patrick Massot, Casper Putz, Anne Baanen
 -/
 module
 
-public import Mathlib.LinearAlgebra.DFinsupp
 public import Mathlib.LinearAlgebra.Dual.Basis
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Dual space, linear maps and matrices.
@@ -45,7 +47,6 @@ theorem Matrix.toLin_transpose (M : Matrix ι₁ ι₂ K) : Matrix.toLin B₁.du
 
 end Transpose
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The dot product as a linear equivalence to the dual. -/
 @[simps] def dotProductEquiv (R n : Type*) [CommSemiring R] [Fintype n] [DecidableEq n] :
     (n → R) ≃ₗ[R] Module.Dual R (n → R) where

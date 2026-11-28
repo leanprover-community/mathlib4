@@ -7,9 +7,12 @@ module
 
 public import Mathlib.Control.Traversable.Lemmas
 public import Mathlib.Logic.Equiv.Defs
-public import Batteries.Tactic.SeqFocus
 
-import Mathlib.Tactic.Attr.Register
+import Batteries.Tactic.SeqFocus
+
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Transferring `Traversable` instances along isomorphisms
