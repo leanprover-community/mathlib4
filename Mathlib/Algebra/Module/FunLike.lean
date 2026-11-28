@@ -5,72 +5,67 @@ Authors: Moritz Doll
 -/
 module
 
-public import Mathlib.Algebra.Group.FunLike
 public import Mathlib.Algebra.Module.Torsion.Pi
+
+import Mathlib.Algebra.Group.FunLike
 
 /-! # Module instances for `FunLike` types
 In this file we define various instances related to modules for `FunLike` types.
 
 Note that currently, these are not registered as instances, but only `abbrev`s to avoid long
 typeclass searches.
-
-## TODO:
-Add definitions and API for the coercion being a linear map, similar to `FunLike.coeMonoidHom`,
-and related definitions.
-
 -/
 
 public section
 
-variable {M M' F α β : Type*} [i : FunLike F α β]
+variable {R M M' F α : Type*} {β : α → Type*} [i : DFunLike F α β]
 
 namespace FunLike
 
-section SMulInstances
+section LinearMap
 
-variable [SMul M β] [SMul M' β] [SMul M F] [SMul M' F] [IsSMulApply M F] [IsSMulApply M' F]
+variable [Semiring R] [AddCommMonoid F] [∀ a, AddCommMonoid (β a)] [IsAddApply F] [Module R F]
+  [∀ a, Module R (β a)] [IsSMulApply R F]
 
-include i in
-protected theorem isScalarTower [SMul M M'] [IsScalarTower M M' β] : IsScalarTower M M' F where
-  smul_assoc _ _ _ := by apply DFunLike.ext; simp
+variable (R F) in
+/-- Coercion as a linear map. -/
+@[expose]
+def coeLinearMap : F →ₗ[R] (a : α) → β a where
+  toFun f := f
+  map_add' := by simp
+  map_smul' := by simp
 
-include i in
-protected theorem smulCommClass [SMulCommClass M M' β] : SMulCommClass M M' F where
-  smul_comm _ _ _ := by apply DFunLike.ext; simp [smul_comm]
+@[simp]
+theorem coeLinearMap_apply (f : F) : coeLinearMap R F f = f := rfl
 
-end SMulInstances
+@[norm_cast]
+theorem coe_coeLinearMap : (coeLinearMap R F : F → (a : α) → β a) = DFunLike.coe := rfl
 
-section ModuleInstance
+@[simp, norm_cast]
+theorem toAddMonoidHom_coeLinearMap [IsZeroApply F] :
+    (coeLinearMap R F : F →+ (a : α) → β a) = coeAddMonoidHom F α β :=
+  rfl
 
-include i in
-protected theorem isCentralScalar [SMul M F] [SMul Mᵐᵒᵖ F] [SMul M β] [SMul Mᵐᵒᵖ β]
-    [IsCentralScalar M β] [IsSMulApply M F] [IsSMulApply Mᵐᵒᵖ F] :
-    IsCentralScalar M F where
-  op_smul_eq_smul a b := by apply DFunLike.ext; simp [op_smul_eq_smul]
+@[simp, norm_cast]
+theorem toAddHom_coeLinearMap : (coeLinearMap R F : F →ₙ+ (a : α) → β a) = coeAddHom F α β :=
+  rfl
 
-/-- A `FunLike` type with scalar multiplication that satisfies `(m • f) x = m • f x` and
-`0 x = 0`, `(f + g) x = f x + g x` is a `DistribSMul` if `β` is a `DistribSMul`. -/
-protected abbrev distribSMul [AddZeroClass β] [AddZeroClass F] [DistribSMul M β]
-    [SMul M F] [IsZeroApply F] [IsAddApply F] [IsSMulApply M F] :
-    DistribSMul M F :=
-  DFunLike.coe_injective.distribSMul (coeAddMonoidHom F α β) FunLike.coe_smul
+variable (R F) in
+/-- Evaluation as a linear map. -/
+@[expose, simps!]
+def evalLinearMap (x : α) : F →ₗ[R] β x := (LinearMap.proj x).comp (coeLinearMap R F)
 
-/-- A `FunLike` type with scalar multiplication that satisfies `(m • f) x = m • f x`
-is a `MulAction` if `β` is a `MulAction`. -/
-@[to_additive /-- A `FunLike` type with scalar multiplication that satisfies `(m • f) x = m • f x`
-is an `AddAction` if `β` is an `AddAction`. -/]
-protected abbrev mulAction [SMul M F] [Monoid M] [MulAction M β] [IsSMulApply M F] :
-    MulAction M F :=
-  DFunLike.coe_injective.mulAction _ FunLike.coe_smul
+@[simp, norm_cast]
+theorem toAddMonoidHom_evalLinearMap [IsZeroApply F] (x : α) :
+    (evalLinearMap R F x : F →+ β x) = evalAddMonoidHom F x := rfl
 
-/-- A `FunLike` type with scalar multiplication that satisfies `(m • f) x = m • f x`, `0 x = 0`,
-`(f + g) x = f x + g x` is a `DistribMulAction` if `β` is a `DistribMulAction`. -/
-protected abbrev distribMulAction [Monoid M] [AddMonoid β] [AddMonoid F] [DistribMulAction M β]
-    [SMul M F] [IsZeroApply F] [IsAddApply F] [IsSMulApply M F] :
-    DistribMulAction M F :=
-  DFunLike.coe_injective.distribMulAction (coeAddMonoidHom F α β) FunLike.coe_smul
+@[simp, norm_cast]
+theorem toAddHom_evalLinearMap (x : α) : (evalLinearMap R F x : F →ₙ+ β x) = evalAddHom F x :=
+  rfl
 
-variable [Semiring M] [AddCommMonoid β] [Module M β] [AddCommMonoid F]
+end LinearMap
+
+variable [Semiring M] [∀ a, AddCommMonoid (β a)] [∀ a, Module M (β a)] [AddCommMonoid F]
 
 /-- A `FunLike` type is a `Module` if `β` is a `Module`. -/
 protected abbrev module [IsZeroApply F] [IsAddApply F] [SMul M F] [IsSMulApply M F] :
@@ -78,9 +73,7 @@ protected abbrev module [IsZeroApply F] [IsAddApply F] [SMul M F] [IsSMulApply M
   coeAddHom_injective.module M (coeAddMonoidHom F α β) coe_smul
 
 protected theorem moduleIsTorsionFree [Module M F] [IsSMulApply M F]
-    [Module.IsTorsionFree M β] : Module.IsTorsionFree M F :=
+    [∀ a, Module.IsTorsionFree M (β a)] : Module.IsTorsionFree M F :=
   DFunLike.coe_injective.moduleIsTorsionFree _ FunLike.coe_smul
-
-end ModuleInstance
 
 end FunLike
