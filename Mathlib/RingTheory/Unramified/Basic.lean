@@ -10,9 +10,9 @@ public import Mathlib.RingTheory.Idempotents
 public import Mathlib.RingTheory.Kaehler.Basic
 public import Mathlib.RingTheory.Localization.Away.AdjoinRoot
 
-import Mathlib.RingTheory.FiniteStability
 import Mathlib.RingTheory.Ideal.IdempotentFG
 import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
+
 /-!
 # Unramified morphisms
 

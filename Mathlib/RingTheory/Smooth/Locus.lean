@@ -6,11 +6,7 @@ Authors: Andrew Yang
 module
 
 public import Mathlib.RingTheory.Etale.Kaehler
-public import Mathlib.RingTheory.Smooth.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
-
-import Mathlib.RingTheory.Localization.Away.AdjoinRoot
-
 
 /-!
 # Smooth locus of an algebra

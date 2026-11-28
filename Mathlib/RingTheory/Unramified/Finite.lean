@@ -10,7 +10,6 @@ public import Mathlib.RingTheory.Unramified.Basic
 
 import Mathlib.LinearAlgebra.TensorProduct.Projective
 import Mathlib.RingTheory.Ideal.IdempotentFG
-import Mathlib.Tactic.LinearCombination
 
 /-!
 # Various results about unramified algebras

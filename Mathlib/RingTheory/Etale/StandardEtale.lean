@@ -10,7 +10,6 @@ public import Mathlib.RingTheory.Etale.Basic
 public import Mathlib.RingTheory.Extension.Presentation.Submersive
 
 import Mathlib.RingTheory.Ideal.IdempotentFG
-import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
 
 /-!
 # Standard etale maps

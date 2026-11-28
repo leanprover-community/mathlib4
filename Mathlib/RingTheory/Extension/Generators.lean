@@ -8,9 +8,9 @@ module
 public import Mathlib.RingTheory.Extension.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.RingTheory.MvPolynomial.Tower
-public import Mathlib.RingTheory.TensorProduct.MvPolynomial
 
 import Mathlib.RingTheory.FinitePresentation
+import Mathlib.RingTheory.TensorProduct.MvPolynomial
 
 /-!
 # Generators of algebras
