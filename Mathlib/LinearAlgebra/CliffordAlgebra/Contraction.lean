@@ -159,7 +159,7 @@ theorem contractLeft_ι (x : M) : d⌋ι Q x = algebraMap R _ (d x) := by
 
 @[simp]
 theorem contractRight_ι (x : M) : ι Q x⌊d = algebraMap R _ (d x) := by
-  rw [contractRight_eq, reverse_ι, contractLeft_ι, reverse_algebraMap]
+  rw [contractRight_eq, reverse_ι, contractLeft_ι, CliffordAlgebra.reverse_algebraMap]
 
 @[simp]
 theorem contractLeft_algebraMap (r : R) : d⌋algebraMap R (CliffordAlgebra Q) r = 0 := by
@@ -169,7 +169,7 @@ theorem contractLeft_algebraMap (r : R) : d⌋algebraMap R (CliffordAlgebra Q) r
 
 @[simp]
 theorem contractRight_algebraMap (r : R) : algebraMap R (CliffordAlgebra Q) r⌊d = 0 := by
-  rw [contractRight_eq, reverse_algebraMap, contractLeft_algebraMap, map_zero]
+  rw [contractRight_eq, CliffordAlgebra.reverse_algebraMap, contractLeft_algebraMap, map_zero]
 
 @[simp]
 theorem contractLeft_one : d⌋(1 : CliffordAlgebra Q) = 0 := by
