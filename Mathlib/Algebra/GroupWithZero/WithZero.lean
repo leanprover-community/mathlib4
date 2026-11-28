@@ -241,7 +241,7 @@ def unitsWithZeroEquivUnits : (WithZero M)ˣ ≃* Mˣ where
   map_mul' _ _ := by ext; simp [← coe_inj]
 
 @[simp]
-lemma associated_coe_iff : Associated (a : WithZero M) b ↔ Associated a b :=
+lemma coe_associated_coe_iff : Associated (a : WithZero M) b ↔ Associated a b :=
   unitsWithZeroEquivUnits.exists_congr <| by simp [← coe_inj (α := M)]
 
 end Monoid
