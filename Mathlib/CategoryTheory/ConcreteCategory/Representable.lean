@@ -75,7 +75,7 @@ abbrev homOfElement (z : CC Z) : U ⟶ Z := fcorep.homOfElement z
     (z : CC Z) (u : CC U) : fcorep.homOfElement z u = z :=
   fcorep.map_homOfElement_apply' z u
 
-@[simp, reassoc, elementwise nosimp (attr := simp)]
+@[reassoc, elementwise nosimp]
 lemma homOfElement_comp (x : CC Z) (g : Z ⟶ Y) :
     fcorep.homOfElement x ≫ g = fcorep.homOfElement (g x) :=
   fcorep.homEquiv_symm_comp ..
@@ -87,14 +87,11 @@ lemma homOfElement_injective :
 lemma homOfElement_inj {x y : CC Z} : fcorep.homOfElement x = fcorep.homOfElement y ↔ x = y := by
   rw [← fcorep.homEquiv.symm.injective.eq_iff]; rfl
 
-@[simp] lemma homOfElement_couniv : fcorep.homOfElement fcorep.couniv = 𝟙 _ := by
-  simp
-
 lemma homOfElement_ext_iff {f g : U ⟶ Z} :  f = g ↔ f fcorep.couniv = g fcorep.couniv where
   mp := by rintro rfl; rfl
   mpr h := by
     replace h := congrArg fcorep.homOfElement h
-    simpa [← homOfElement_comp, homOfElement_couniv] using h
+    simpa [← homOfElement_comp] using h
 
 alias ⟨_, homOfElement_ext⟩ := homOfElement_ext_iff
 

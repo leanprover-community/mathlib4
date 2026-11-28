@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joël Riou
 -/
 module
+
 public import Mathlib.CategoryTheory.ConcreteCategory.Representable
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 public import Mathlib.Topology.Category.TopCat.Limits.Products
@@ -196,7 +197,7 @@ namespace TopCat
 open CategoryTheory MonoidalCategory SemiCartesianMonoidalCategory Limits Topology
 
 /-- The carrier of `X ⊗ Y` unifies with the product of the carriers. -/
-unif_hint tensorObj_carrier (X₁ X₂ Y₁ Y₂ : TopCat.{u}) where
+unif_hint tensorObjCarrier (X₁ X₂ Y₁ Y₂ : TopCat.{u}) where
 X₁ ≟ X₂
 Y₁ ≟ Y₂ ⊢ ↥(X₁ ⊗ Y₁) ≟ (↥X₂ × ↥Y₂)
 
@@ -222,8 +223,8 @@ def forgetCorepr : ConcreteCategory.ForgetCorepresentableBy (𝟙_ TopCat.{u}) :
 
 instance : (forget TopCat).IsCorepresentable := forgetCorepr.isCorepresentable
 
-@[simp]
-def homOfElement {X : TopCat.{u}} (x : X) : (𝟙_ TopCat.{u}) ⟶ X := forgetCorepr.homOfElement x
+/-- The continuous map `fun ⟨⟩ ↦ x` for some `x : X` in `TopCat`. -/
+abbrev homOfElement {X : TopCat.{u}} (x : X) : (𝟙_ TopCat.{u}) ⟶ X := forgetCorepr.homOfElement x
 
 noncomputable instance instUniqueTensorUnit : Unique (𝟙_ TopCat.{u}) :=
   Equiv.unique
