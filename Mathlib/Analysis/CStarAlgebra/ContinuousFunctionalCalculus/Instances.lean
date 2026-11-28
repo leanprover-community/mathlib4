@@ -11,6 +11,7 @@ public import Mathlib.Analysis.CStarAlgebra.Unitization
 public import Mathlib.Analysis.Complex.Spectrum
 public import Mathlib.Analysis.Normed.Algebra.Spectrum
 public import Mathlib.Analysis.RCLike.Lemmas
+public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Basic
 public import Mathlib.Topology.ContinuousMap.ContinuousMapZero.Unitization
 
 /-! # Instances of the continuous functional calculus
@@ -35,7 +36,7 @@ public import Mathlib.Topology.ContinuousMap.ContinuousMapZero.Unitization
 continuous functional calculus, normal, selfadjoint
 -/
 
-@[expose] public section
+public section
 
 open Topology
 
@@ -77,7 +78,7 @@ This range of this map is contained in the range of `(↑) : A → A⁺¹` (see 
 and so we may restrict it to `A` to get the necessary homomorphism for the non-unital continuous
 functional calculus.
 -/
-noncomputable def cfcₙAux : C(σₙ 𝕜 a, 𝕜)₀ →⋆ₙₐ[𝕜] A⁺¹ :=
+@[expose] def cfcₙAux : C(σₙ 𝕜 a, 𝕜)₀ →⋆ₙₐ[𝕜] A⁺¹ :=
   (cfcHom (R := 𝕜) (hp₁.mpr ha)).toNonUnitalStarAlgHom |>.comp
       (Homeomorph.compStarAlgEquiv' 𝕜 𝕜 <| .setCongr
         (quasispectrum_eq_spectrum_inr' 𝕜 𝕜 a).symm).toNonUnitalStarAlgHom
@@ -192,29 +193,29 @@ namespace Unitization
 
 variable (x : Unitization R A)
 
-/-- For `x : Unitization R A`, the map `fun r : R ↦ x.fst + r` is a homemorphism between the
+/-- For `x : Unitization R A`, the map `fun r : R ↦ r + x.fst` is a homemorphism between the
 sets `quasispectrum R x.snd` and `spectrum R x`. -/
-def quasispectrumHomeoSpectrum : σₙ R x.snd ≃ₜ σ R x :=
+@[expose] def quasispectrumHomeomorphSpectrum : σₙ R x.snd ≃ₜ σ R x :=
   (Homeomorph.addRight x.fst).subtype fun _ ↦ by simp [Unitization.mem_spectrum_iff]
 
 @[simp]
-lemma coe_quasispectrumHomeoSpectrum_apply (y : σₙ R x.snd) :
-    (quasispectrumHomeoSpectrum x y : R) = y + x.fst :=
+lemma coe_quasispectrumHomeomorphSpectrum_apply (y : σₙ R x.snd) :
+    (quasispectrumHomeomorphSpectrum x y : R) = y + x.fst :=
   rfl
 
 @[simp]
-lemma coe_quasispectrumHomeoSpectrum_symm_apply (z : σ R x) :
-    ((quasispectrumHomeoSpectrum x).symm z : R) = z - x.fst :=
+lemma coe_symm_quasispectrumHomeomorphSpectrum_apply (z : σ R x) :
+    ((quasispectrumHomeomorphSpectrum x).symm z : R) = z - x.fst :=
   (sub_eq_add_neg _ _).symm
 
 lemma compactSpace_spectrum [CompactSpace (σₙ R x.snd)] : CompactSpace (σ R x) :=
-  (quasispectrumHomeoSpectrum x).compactSpace
+  (quasispectrumHomeomorphSpectrum x).compactSpace
 
 variable [Nontrivial R]
 
 @[simp]
-lemma quasispectrumHomeoSpectrum_zero :
-    quasispectrumHomeoSpectrum x 0 = ⟨x.fst, fst_mem_spectrum x⟩ :=
+lemma quasispectrumHomeomorphSpectrum_zero :
+    quasispectrumHomeomorphSpectrum x 0 = ⟨x.fst, fst_mem_spectrum x⟩ :=
   Subtype.ext (by simp)
 
 end Unitization
@@ -241,7 +242,7 @@ a non-unital continuous functional calculus on the base algebra, using `starMap`
 precomposition by this homeomorphism; see `Unitization.coe_cfcAux`. -/
 noncomputable def continuousMapSpectrumHomeomorph :
     C(σ 𝕜 x, 𝕜) ≃ₜ Unitization 𝕜 C(σₙ 𝕜 x.snd, 𝕜)₀ where
-  toEquiv := (Homeomorph.compStarAlgEquiv' 𝕜 𝕜 (quasispectrumHomeoSpectrum x)).trans
+  toEquiv := (Homeomorph.compStarAlgEquiv' 𝕜 𝕜 (quasispectrumHomeomorphSpectrum x)).trans
     (unitizationStarAlgEquiv (σₙ 𝕜 x.snd) 𝕜).symm
   continuous_toFun :=
     continuous_symm_unitizationStarAlgEquiv.comp (ContinuousMap.continuous_precomp _)
@@ -273,58 +274,64 @@ calc
 Concretely, it sends `f` to `algebraMap 𝕜 _ (f x.fst) + ↑(cfcₙHom hx g)`, where
 `g : C(σₙ 𝕜 x.snd, 𝕜)₀` is the function `y ↦ f (y + x.fst) - f x.fst`.
 -/
-noncomputable def cfcAux : C(σ 𝕜 x, 𝕜) →⋆ₐ[𝕜] Unitization 𝕜 A :=
+private def cfcAux : C(σ 𝕜 x, 𝕜) →⋆ₐ[𝕜] Unitization 𝕜 A :=
   (starMap (cfcₙHom hx)).comp <|
     (unitizationStarAlgEquiv (σₙ 𝕜 x.snd) 𝕜).symm.toStarAlgHom.comp
-      (Homeomorph.compStarAlgEquiv' 𝕜 𝕜 (quasispectrumHomeoSpectrum x)).toStarAlgHom
+      (Homeomorph.compStarAlgEquiv' 𝕜 𝕜 (quasispectrumHomeomorphSpectrum x)).toStarAlgHom
 
 open scoped NonUnitalContinuousFunctionalCalculus in
-lemma coe_cfcAux :
+private lemma coe_cfcAux :
     ⇑(cfcAux x hx) = starMap (cfcₙHom hx) ∘ continuousMapSpectrumHomeomorph x :=
   rfl
 
-lemma fst_cfcAux (f : C(σ 𝕜 x, 𝕜)) :
-    (cfcAux x hx f).fst = f ⟨x.fst, fst_mem_spectrum x⟩ := by
-  simp [cfcAux]
+private lemma toProd_cfcAux (f : C(σ 𝕜 x, 𝕜)) :
+    (cfcAux x hx f).toProd =
+      (f ⟨x.fst, fst_mem_spectrum x⟩,
+        cfcₙHom hx
+          (f.comp (quasispectrumHomeomorphSpectrum x).toContinuousMap).toContinuousMapZero) :=
+  Prod.ext (by simp [cfcAux]) (by simp [cfcAux])
 
-lemma snd_cfcAux (f : C(σ 𝕜 x, 𝕜)) :
-    (cfcAux x hx f).snd =
-      cfcₙHom hx ((f.comp (quasispectrumHomeoSpectrum x)).toContinuousMapZero) := by
-  simp [cfcAux]
-
-lemma continuous_cfcAux : Continuous (cfcAux x hx) := by
-  simp only [Unitization.continuous_iff, fst_cfcAux, snd_cfcAux]
+private lemma continuous_cfcAux : Continuous (cfcAux x hx) := by
+  simp only [Unitization.continuous_iff, toProd_cfcAux]
   exact ⟨by fun_prop, (cfcₙHom_continuous hx).comp (by fun_prop)⟩
 
-lemma cfcAux_injective : Function.Injective (cfcAux x hx) :=
+private lemma cfcAux_injective : Function.Injective (cfcAux x hx) :=
   starMap_injective (cfcₙHom_injective hx) |>.comp <|
     (unitizationStarAlgEquiv _ 𝕜).symm.injective.comp (Homeomorph.compStarAlgEquiv' 𝕜 𝕜 _).injective
 
-lemma cfcAux_id : cfcAux x hx ((ContinuousMap.id 𝕜).restrict (σ 𝕜 x)) = x := by
-  refine Unitization.ext (by simp [fst_cfcAux]) ?_
-  rw [snd_cfcAux]
+private lemma cfcAux_id : cfcAux x hx ((ContinuousMap.id 𝕜).restrict (σ 𝕜 x)) = x := by
+  refine Unitization.ext (by simp [toProd_cfcAux]) ?_
+  rw [toProd_cfcAux]
   convert cfcₙHom_id hx using 2
   ext
   simp
 
-lemma spectrum_cfcAux (f : C(σ 𝕜 x, 𝕜)) : σ 𝕜 (cfcAux x hx f) = Set.range f := by
-  rw [Unitization.spectrum_eq_vadd_quasispectrum, snd_cfcAux, fst_cfcAux,
-    cfcₙHom_map_quasispectrum, Set.vadd_set_range]
-  convert (quasispectrumHomeoSpectrum x).surjective.range_comp f using 3
+private lemma spectrum_cfcAux (f : C(σ 𝕜 x, 𝕜)) : σ 𝕜 (cfcAux x hx f) = Set.range f := by
+  rw [Unitization.spectrum_eq_vadd_quasispectrum, toProd_cfcAux, cfcₙHom_map_quasispectrum,
+    Set.vadd_set_range]
+  convert (quasispectrumHomeomorphSpectrum x).surjective.range_comp f using 3
   simp
 
 open scoped NonUnitalContinuousFunctionalCalculus in
 theorem continuousFunctionalCalculus (hp₁ : ∀ y : Unitization 𝕜 A, p₁ y ↔ p y.snd) :
     ContinuousFunctionalCalculus 𝕜 (Unitization 𝕜 A) p₁ where
-  predicate_zero := (hp₁ 0).mpr <| by
-    simpa using NonUnitalContinuousFunctionalCalculus.predicate_zero (R := 𝕜) (p := p)
+  predicate_zero := (hp₁ 0).mpr <| by simpa using cfcₙ_predicate_zero 𝕜
   compactSpace_spectrum y := Unitization.compactSpace_spectrum y
   spectrum_nonempty y _ := ⟨y.fst, fst_mem_spectrum y⟩
   exists_cfc_of_predicate y hy := by
     refine ⟨cfcAux y ((hp₁ y).mp hy), continuous_cfcAux .., cfcAux_injective .., cfcAux_id ..,
       fun f ↦ spectrum_cfcAux .., fun f ↦ (hp₁ _).mpr ?_⟩
-    rw [snd_cfcAux]
+    rw [toProd_cfcAux]
     exact cfcₙHom_predicate _ _
+
+lemma toProd_cfcHom [ContinuousFunctionalCalculus 𝕜 (Unitization 𝕜 A) p₁]
+    (hx' : p₁ x) (f : C(σ 𝕜 x, 𝕜)) :
+    (cfcHom hx' f).toProd =
+      (f ⟨x.fst, fst_mem_spectrum x⟩,
+        cfcₙHom hx
+          (f.comp (quasispectrumHomeomorphSpectrum x).toContinuousMap).toContinuousMapZero) := by
+  rw [cfcHom_eq_of_continuous_of_map_id _ _ (continuous_cfcAux x hx) (cfcAux_id x hx),
+    toProd_cfcAux]
 
 end Unitization
 
@@ -357,7 +364,7 @@ namespace Unitization
 variable (x : Unitization 𝕜 A) (hx : p x.snd)
 
 open scoped NonUnitalContinuousFunctionalCalculus in
-lemma isClosedEmbedding_cfcAux : IsClosedEmbedding (cfcAux x hx) := by
+private lemma isClosedEmbedding_cfcAux : IsClosedEmbedding (cfcAux x hx) := by
   /- Under the identification `Unitization 𝕜 B ≃ₜ 𝕜 × B`, `starMap (cfcₙHom hx)` is
   `Prod.map id (cfcₙHom hx)`. -/
   rw [coe_cfcAux]
@@ -441,7 +448,7 @@ lemma QuasispectrumRestricts.isSelfAdjoint (a : A) (ha : QuasispectrumRestricts 
 
 instance IsSelfAdjoint.instNonUnitalContinuousFunctionalCalculus :
     NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint :=
-  QuasispectrumRestricts.cfc (q := IsStarNormal) (p := IsSelfAdjoint) Complex.reCLM
+  QuasispectrumRestricts.cfc (q := IsStarNormal) (p := IsSelfAdjoint) Complex.reCLM.toContinuousMap
     Complex.isometry_ofReal.isClosedEmbedding (.zero _)
     (fun _ ↦ isSelfAdjoint_iff_isStarNormal_and_quasispectrumRestricts)
 
@@ -459,7 +466,7 @@ lemma IsSelfAdjoint.spectrumRestricts {a : A} (ha : IsSelfAdjoint a) :
 
 instance IsSelfAdjoint.instContinuousFunctionalCalculus :
     ContinuousFunctionalCalculus ℝ A IsSelfAdjoint :=
-  SpectrumRestricts.cfc (q := IsStarNormal) (p := IsSelfAdjoint) Complex.reCLM
+  SpectrumRestricts.cfc (q := IsStarNormal) (p := IsSelfAdjoint) Complex.reCLM.toContinuousMap
     Complex.isometry_ofReal.isClosedEmbedding (.zero _)
     (fun _ ↦ isSelfAdjoint_iff_isStarNormal_and_quasispectrumRestricts)
 
@@ -491,7 +498,6 @@ lemma CFC.exists_sqrt_of_isSelfAdjoint_of_quasispectrumRestricts {A : Type*} [No
 variable {A : Type*} [NonUnitalRing A] [PartialOrder A] [StarRing A] [StarOrderedRing A]
 variable [TopologicalSpace A] [Module ℝ A] [IsScalarTower ℝ A A] [SMulCommClass ℝ A A]
 variable [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
-variable [NonnegSpectrumClass ℝ A]
 
 lemma nonneg_iff_isSelfAdjoint_and_quasispectrumRestricts {a : A} :
     0 ≤ a ↔ IsSelfAdjoint a ∧ QuasispectrumRestricts a ContinuousMap.realToNNReal := by
@@ -530,7 +536,6 @@ section Nonneg
 
 variable {A : Type*} [Ring A] [PartialOrder A] [StarRing A] [StarOrderedRing A] [TopologicalSpace A]
 variable [Algebra ℝ A] [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
-variable [NonnegSpectrumClass ℝ A]
 
 open NNReal in
 instance Nonneg.instContinuousFunctionalCalculus :
@@ -557,12 +562,12 @@ variable {A : Type*} [TopologicalSpace A] [Ring A] [StarRing A] [Algebra ℂ A]
 lemma cfcHom_real_eq_restrict {a : A} (ha : IsSelfAdjoint a) :
     cfcHom ha =
       ha.spectrumRestricts.starAlgHom (R := ℝ) (S := ℂ)
-        (cfcHom ha.isStarNormal) (f := Complex.reCLM) :=
+        (cfcHom ha.isStarNormal) (f := Complex.reCLM.toContinuousMap) :=
   ha.spectrumRestricts.cfcHom_eq_restrict _ ha ha.isStarNormal
 
 lemma cfc_real_eq_complex {a : A} (f : ℝ → ℝ) (ha : IsSelfAdjoint a := by cfc_tac) :
-    cfc f a = cfc (fun x ↦ f x.re : ℂ → ℂ) a := by
-  exact ha.spectrumRestricts.cfc_eq_restrict (f := Complex.reCLM)
+    cfc f a = cfc (fun x ↦ f x.re : ℂ → ℂ) a :=
+  ha.spectrumRestricts.cfc_eq_restrict (f := Complex.reCLM.toContinuousMap)
     Complex.isometry_ofReal.isClosedEmbedding ha ha.isStarNormal f
 
 lemma cfc_complex_eq_real {f : ℂ → ℂ} (a : A) (hf_real : ∀ x ∈ spectrum ℂ a, star (f x) = f x)
@@ -584,12 +589,12 @@ variable {A : Type*} [TopologicalSpace A] [NonUnitalRing A] [StarRing A] [Module
 
 lemma cfcₙHom_real_eq_restrict {a : A} (ha : IsSelfAdjoint a) :
     cfcₙHom ha = ha.quasispectrumRestricts.nonUnitalStarAlgHom (cfcₙHom ha.isStarNormal)
-      (R := ℝ) (S := ℂ) (f := Complex.reCLM) :=
+      (R := ℝ) (S := ℂ) (f := Complex.reCLM.toContinuousMap) :=
   ha.quasispectrumRestricts.cfcₙHom_eq_restrict _ ha ha.isStarNormal
 
 lemma cfcₙ_real_eq_complex {a : A} (f : ℝ → ℝ) (ha : IsSelfAdjoint a := by cfc_tac) :
-    cfcₙ f a = cfcₙ (fun x ↦ f x.re : ℂ → ℂ) a := by
-  exact ha.quasispectrumRestricts.cfcₙ_eq_restrict (f := Complex.reCLM)
+    cfcₙ f a = cfcₙ (fun x ↦ f x.re : ℂ → ℂ) a :=
+  ha.quasispectrumRestricts.cfcₙ_eq_restrict (f := Complex.reCLM.toContinuousMap)
     Complex.isometry_ofReal.isClosedEmbedding ha ha.isStarNormal f
 
 lemma cfcₙ_complex_eq_real {f : ℂ → ℂ} (a : A) (hf_real : ∀ x ∈ σₙ ℂ a, star (f x) = f x)
@@ -610,7 +615,6 @@ open NNReal
 variable {A : Type*} [TopologicalSpace A] [Ring A] [PartialOrder A] [StarRing A]
   [StarOrderedRing A] [Algebra ℝ A] [IsSemitopologicalRing A] [T2Space A]
   [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
-  [NonnegSpectrumClass ℝ A]
 
 lemma cfcHom_nnreal_eq_restrict {a : A} (ha : 0 ≤ a) :
     cfcHom ha = (SpectrumRestricts.nnreal_of_nonneg ha).starAlgHom
@@ -637,7 +641,6 @@ open NNReal
 variable {A : Type*} [TopologicalSpace A] [NonUnitalRing A] [PartialOrder A] [StarRing A]
   [StarOrderedRing A] [Module ℝ A] [IsSemitopologicalRing A] [IsScalarTower ℝ A A]
   [SMulCommClass ℝ A A] [T2Space A] [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
-  [NonnegSpectrumClass ℝ A]
 
 lemma cfcₙHom_nnreal_eq_restrict {a : A} (ha : 0 ≤ a) :
     cfcₙHom ha = (QuasispectrumRestricts.nnreal_of_nonneg ha).nonUnitalStarAlgHom
