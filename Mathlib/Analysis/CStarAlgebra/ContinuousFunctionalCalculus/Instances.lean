@@ -229,30 +229,6 @@ open ContinuousMapZero Unitization
 variable {𝕜 A : Type*} [RCLike 𝕜] [NonUnitalNormedRing A] [StarRing A]
 variable [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A]
 variable [StarModule 𝕜 A] {p : A → Prop} {p₁ : Unitization 𝕜 A → Prop}
-
-namespace Unitization
-
-variable (x : Unitization 𝕜 A) [CompactSpace (σₙ 𝕜 x.snd)]
-
-/-- The homeomorphism `C(σ 𝕜 x, 𝕜) ≃ₜ Unitization 𝕜 C(σₙ 𝕜 x.snd, 𝕜)₀` which sends `f` to
-`(f x.fst, y ↦ f (y + x.fst) - f x.fst)`.
-
-The continuous functional calculus on `Unitization 𝕜 A` obtained from a non-unital one on `A`
-(see `Unitization.continuousFunctionalCalculus`) is the composition of this homeomorphism with
-`starMap (cfcₙHom hx)`; see `Unitization.toProd_cfcHom`. -/
-noncomputable def continuousMapSpectrumHomeomorph :
-    C(σ 𝕜 x, 𝕜) ≃ₜ Unitization 𝕜 C(σₙ 𝕜 x.snd, 𝕜)₀ where
-  toEquiv := (Homeomorph.compStarAlgEquiv' 𝕜 𝕜 (quasispectrumHomeomorphSpectrum x)).trans
-    (unitizationStarAlgEquiv (σₙ 𝕜 x.snd) 𝕜).symm
-  continuous_toFun :=
-    continuous_symm_unitizationStarAlgEquiv.comp (ContinuousMap.continuous_precomp _)
-  continuous_invFun :=
-    (ContinuousMap.continuous_precomp _).comp continuous_unitizationStarAlgEquiv
-
-end Unitization
-
-section Basic
-
 variable [NonUnitalContinuousFunctionalCalculus 𝕜 A p]
 
 namespace Unitization
@@ -278,11 +254,6 @@ private def cfcAux : C(σ 𝕜 x, 𝕜) →⋆ₐ[𝕜] Unitization 𝕜 A :=
   (starMap (cfcₙHom hx)).comp <|
     (unitizationStarAlgEquiv (σₙ 𝕜 x.snd) 𝕜).symm.toStarAlgHom.comp
       (Homeomorph.compStarAlgEquiv' 𝕜 𝕜 (quasispectrumHomeomorphSpectrum x)).toStarAlgHom
-
-open scoped NonUnitalContinuousFunctionalCalculus in
-private lemma coe_cfcAux :
-    ⇑(cfcAux x hx) = starMap (cfcₙHom hx) ∘ continuousMapSpectrumHomeomorph x :=
-  rfl
 
 private lemma toProd_cfcAux (f : C(σ 𝕜 x, 𝕜)) :
     (cfcAux x hx f).toProd =
@@ -352,62 +323,6 @@ instance Unitization.instContinuousFunctionalCalculusIsSelfAdjoint [NormedSpace 
   continuousFunctionalCalculus fun _ ↦ isSelfAdjoint_iff_snd
 
 end StandardInstances
-
-end Basic
-
-section ClosedEmbedding
-
-variable [NonUnitalClosedEmbeddingContinuousFunctionalCalculus 𝕜 A p]
-
-namespace Unitization
-
-variable (x : Unitization 𝕜 A) (hx : p x.snd)
-
-open scoped NonUnitalContinuousFunctionalCalculus in
-private lemma isClosedEmbedding_cfcAux : IsClosedEmbedding (cfcAux x hx) := by
-  /- Under the identification `Unitization 𝕜 B ≃ₜ 𝕜 × B`, `starMap (cfcₙHom hx)` is
-  `Prod.map id (cfcₙHom hx)`. -/
-  rw [coe_cfcAux]
-  refine .comp ?_ (continuousMapSpectrumHomeomorph x).isClosedEmbedding
-  rw [← uniformEquivProd.toHomeomorph.comp_isClosedEmbedding_iff]
-  convert (IsClosedEmbedding.id.prodMap (cfcₙHom_isClosedEmbedding hx (R := 𝕜))).comp
-    uniformEquivProd.toHomeomorph.isClosedEmbedding using 1
-  ext
-  · exact fst_starMap ..
-  · exact snd_starMap ..
-
-open scoped NonUnitalContinuousFunctionalCalculus in
-theorem closedEmbeddingContinuousFunctionalCalculus
-    (hp₁ : ∀ y : Unitization 𝕜 A, p₁ y ↔ p y.snd) :
-    ClosedEmbeddingContinuousFunctionalCalculus 𝕜 (Unitization 𝕜 A) p₁ where
-  toContinuousFunctionalCalculus := continuousFunctionalCalculus hp₁
-  isClosedEmbedding y hy := by
-    have := continuousFunctionalCalculus hp₁
-    rw [cfcHom_eq_of_continuous_of_map_id hy (cfcAux y ((hp₁ y).mp hy)) (continuous_cfcAux ..)
-      (cfcAux_id ..)]
-    exact isClosedEmbedding_cfcAux ..
-
-end Unitization
-
-section StandardInstances
-
-variable {A : Type*} [NonUnitalNormedRing A] [StarRing A]
-
-instance Unitization.instClosedEmbeddingContinuousFunctionalCalculusIsStarNormal
-    [NormedSpace ℂ A] [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [StarModule ℂ A]
-    [NonUnitalClosedEmbeddingContinuousFunctionalCalculus ℂ A IsStarNormal] :
-    ClosedEmbeddingContinuousFunctionalCalculus ℂ (Unitization ℂ A) IsStarNormal :=
-  closedEmbeddingContinuousFunctionalCalculus fun _ ↦ isStarNormal_iff_snd
-
-instance Unitization.instClosedEmbeddingContinuousFunctionalCalculusIsSelfAdjoint
-    [NormedSpace ℝ A] [IsScalarTower ℝ A A] [SMulCommClass ℝ A A] [StarModule ℝ A]
-    [NonUnitalClosedEmbeddingContinuousFunctionalCalculus ℝ A IsSelfAdjoint] :
-    ClosedEmbeddingContinuousFunctionalCalculus ℝ (Unitization ℝ A) IsSelfAdjoint :=
-  closedEmbeddingContinuousFunctionalCalculus fun _ ↦ isSelfAdjoint_iff_snd
-
-end StandardInstances
-
-end ClosedEmbedding
 
 end RCLikeUnitization
 
