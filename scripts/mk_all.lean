@@ -13,6 +13,9 @@ import Mathlib.Util.GetAllModules
 This file provides the `mk_all` `lean_exe`, which can generate "aggregator files" which
 import all Lean files from an adjacent directory of the same name. E.g., it can generate
 `Mathlib.Tactic` from the `Mathlib/Tactic/` directory.
+
+By default, aggregator files are generated for the root of each `lean_lib` that has an adjacent
+folder of the same name, but extra aggregator files may be requested via the `--lib` flag.
 -/
 
 open Lean System.FilePath
