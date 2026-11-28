@@ -1177,3 +1177,15 @@ theorem AddSubgroup.int_mul_mem {G : AddSubgroup R} (k : ℤ) {g : R} (h : g ∈
     (k : R) * g ∈ G := by
   convert AddSubgroup.zsmul_mem G h k
   rw [zsmul_eq_mul]
+
+namespace FunLike
+
+variable {F α : Type*} {β : α → Type*} [DFunLike F α β] {f : (a : α) → β a}
+
+@[simp high]
+theorem mem_range_coeRingHom [Ring F] [∀ a, Ring (β a)] [IsZeroApply F] [IsOneApply F]
+    [IsAddApply F] [IsMulApply F] :
+    f ∈ (coeRingHom F).range ↔ f ∈ Set.range ((⇑) : F → (a : α) → β a) :=
+  Iff.rfl
+
+end FunLike

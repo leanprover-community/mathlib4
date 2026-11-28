@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.Group.Submonoid.BigOperators
 public import Mathlib.Algebra.Module.Defs
 public import Mathlib.Algebra.Ring.Action.Subobjects
+public import Mathlib.Algebra.Ring.FunLike
 public import Mathlib.Algebra.Ring.Subsemiring.Defs
 public import Mathlib.GroupTheory.Submonoid.Centralizer
 public import Mathlib.RingTheory.NonUnitalSubsemiring.Basic
@@ -1067,3 +1068,15 @@ theorem comap_map_eq_self_of_injective
   SetLike.coe_injective (Set.preimage_image_eq _ hf)
 
 end Subsemiring
+
+namespace FunLike
+
+variable {F α : Type*} {β : α → Type*} [DFunLike F α β] {f : (a : α) → β a}
+
+@[simp high]
+theorem mem_rangeS_coeRingHom [NonAssocSemiring F] [∀ a, NonAssocSemiring (β a)] [IsZeroApply F]
+    [IsOneApply F] [IsAddApply F] [IsMulApply F] :
+    f ∈ (coeRingHom F).rangeS ↔ f ∈ Set.range ((⇑) : F → (a : α) → β a) :=
+  Iff.rfl
+
+end FunLike
