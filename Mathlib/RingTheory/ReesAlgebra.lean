@@ -39,11 +39,11 @@ variable {ι R A N}
 
 section
 
-variable [CommSemiring R] [Semiring A] [Algebra R A] (F : ι → Submodule R A)
+variable [CommSemiring R] [Semiring A] [Algebra R A] (F : ι → Submodule R A) [AddMonoid ι]
+  [SetLike.GradedMonoid F]
 
 /-- The Rees Algebra of a filtration on a ring. -/
-def reesAlgebra [AddMonoid ι] [SetLike.GradedMonoid F] :
-    Subalgebra R (AddMonoidAlgebra A ι) where
+def reesAlgebra : Subalgebra R (AddMonoidAlgebra A ι) where
   carrier := {f : AddMonoidAlgebra A ι | ∀ i, f.coeff i ∈ F i}
   mul_mem' {a b} ha hb i := by
     classical
@@ -65,11 +65,10 @@ def reesAlgebra [AddMonoid ι] [SetLike.GradedMonoid F] :
       exact SetLike.algebraMap_mem_graded F r
     · simp [h]
 
-lemma mem_reesAlgebra_iff [AddMonoid ι] [SetLike.GradedMonoid F] (a : AddMonoidAlgebra A ι) :
+lemma mem_reesAlgebra_iff (a : AddMonoidAlgebra A ι) :
     a ∈ reesAlgebra F ↔ ∀ i, a.coeff i ∈ F i := Iff.of_eq rfl
 
-lemma mem_reesAlgebra_iff_support [AddMonoid ι] [SetLike.GradedMonoid F]
-    (a : AddMonoidAlgebra A ι) :
+lemma mem_reesAlgebra_iff_support (a : AddMonoidAlgebra A ι) :
     a ∈ reesAlgebra F ↔ ∀ i ∈ a.coeff.support, a.coeff i ∈ F i := by
   rw [mem_reesAlgebra_iff]
   refine ⟨fun h i hi ↦ h i, fun h i ↦ ?_⟩
@@ -77,7 +76,7 @@ lemma mem_reesAlgebra_iff_support [AddMonoid ι] [SetLike.GradedMonoid F]
   rw [Finsupp.notMem_support_iff.mp hi]
   exact Submodule.zero_mem (F i)
 
-lemma reesAlgebra.single_mem [AddMonoid ι] [SetLike.GradedMonoid F] (i : ι) (r : A) :
+lemma reesAlgebra.single_mem (i : ι) (r : A) :
     AddMonoidAlgebra.single i r ∈ reesAlgebra F ↔ r ∈ F i := by
   rw [mem_reesAlgebra_iff]
   constructor
