@@ -71,7 +71,6 @@ theorem contractLeftAux_contractLeftAux (v : M) (x : CliffordAlgebra Q) (fx : Cl
 
 variable {Q}
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Contract an element of the Clifford algebra with an element `d : Module.Dual R M` from the left.
 
 Note that $v ⌋ x$ is spelt `contractLeft (Q.associated v) x`.
@@ -87,8 +86,7 @@ def contractLeft : Module.Dual R M →ₗ[R] CliffordAlgebra Q →ₗ[R] Cliffor
       | add _ _ hx hy => rw [map_add, map_add, map_add, add_add_add_comm, hx, hy]
       | ι_mul _ _ hx =>
         rw [foldr'_ι_mul, foldr'_ι_mul, foldr'_ι_mul, hx]
-        dsimp only [contractLeftAux_apply_apply]
-        rw [sub_add_sub_comm, mul_add, LinearMap.add_apply, add_smul]
+        simp [sub_add_sub_comm, mul_add, LinearMap.add_apply, add_smul]
   map_smul' c d :=
     LinearMap.ext fun x => by
       rw [LinearMap.smul_apply, RingHom.id_apply]
@@ -96,9 +94,7 @@ def contractLeft : Module.Dual R M →ₗ[R] CliffordAlgebra Q →ₗ[R] Cliffor
       | algebraMap => simp_rw [foldr'_algebraMap, smul_zero]
       | add _ _ hx hy => rw [map_add, map_add, smul_add, hx, hy]
       | ι_mul _ _ hx =>
-        rw [foldr'_ι_mul, foldr'_ι_mul, hx]
-        dsimp only [contractLeftAux_apply_apply]
-        rw [LinearMap.smul_apply, smul_assoc, mul_smul_comm, smul_sub]
+        simp [foldr'_ι_mul, foldr'_ι_mul, hx, smul_sub, mul_smul]
 
 /-- Contract an element of the Clifford algebra with an element `d : Module.Dual R M` from the
 right.
