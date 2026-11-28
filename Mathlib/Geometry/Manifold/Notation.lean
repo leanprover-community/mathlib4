@@ -91,7 +91,6 @@ These elaborators can be combined: `CMDiffAt[u] n (T% s) x`
 
 If you would like to work on any of these, please coordinate with Michael Rothgang (@grunweg)
 to avoid duplicating or conflicting work.
-
 -/
 
 public meta section
@@ -367,7 +366,7 @@ where findFromLocalInstance (e : Expr) : TermElabM <| Option Expr := do
         trace[Elab.DiffGeo.MDiff] "`{e}` is a normed field over `{K}`"; return some K
       else return none
     | _ => pure none
-
+    
 /-- Attempt to interpret `e` as a normed space and return its trivial model with corners. -/
 private def fromNormedSpace (e : Expr) :
     TermElabM FindModelResult := do
