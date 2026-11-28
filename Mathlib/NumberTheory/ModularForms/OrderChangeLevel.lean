@@ -181,7 +181,7 @@ private lemma translationCycleCusp_mk {K H : Subgroup (GL (Fin 2) ℝ)}
 
 private lemma translationCycleCusp_surjective_fiber {K H : Subgroup (GL (Fin 2) ℝ)}
     [K.IsArithmetic] [H.IsArithmetic] (hKH : K ≤ H) {c : CuspOrbits K}
-    (hc : CuspOrbits.map hKH c = ⟦⟨∞, (Fact.out : IsCusp ∞ H)⟩⟧) :
+    (hc : CuspOrbits.map hKH c = ⟦⟨∞, mem_cuspsSubMulAction.mpr Fact.out⟩⟧) :
     ∃ d : TranslationCycles K H, translationCycleCusp K H d = c := by
   induction c using Quotient.inductionOn with | h c =>
   obtain ⟨r, hr⟩ := Quotient.eq.mp hc
@@ -236,7 +236,7 @@ private lemma quotientFunc_translation_order {G H : Subgroup (GL (Fin 2) ℝ)}
 private lemma translationCycleCusp_map {K H : Subgroup (GL (Fin 2) ℝ)}
     [K.IsArithmetic] [H.IsArithmetic] (hKH : K ≤ H) (c : TranslationCycles K H) :
     CuspOrbits.map hKH (translationCycleCusp K H c) =
-      ⟦⟨∞, (Fact.out : IsCusp ∞ H)⟩⟧ := by
+      ⟦⟨∞, mem_cuspsSubMulAction.mpr Fact.out⟩⟧ := by
   refine Quotient.eq.mpr ⟨c.out.out⁻¹, ?_⟩
   exact Subtype.ext rfl
 
@@ -248,24 +248,24 @@ lemma relIndex_mul_orderAtCusp_infty_eq_sum_fiber_restrict
     {k : ℤ} (f : ModularForm H k) :
     let := Fintype.ofFinite (CuspOrbits K)
     (K.relIndex H : EReal) * orderAtCusp H k ∞ f =
-      ∑ c with CuspOrbits.map hKH c = ⟦⟨∞, (Fact.out : IsCusp ∞ H)⟩⟧,
+      ∑ c with CuspOrbits.map hKH c = ⟦⟨∞, mem_cuspsSubMulAction.mpr Fact.out⟩⟧,
         orderAtCuspOrbit K k c (ModularForm.restrict hKH f) := by
   let := Fintype.ofFinite (CuspOrbits K)
   let := Fintype.ofFinite (TranslationCycles K H)
   let e : TranslationCycles K H ↪ CuspOrbits K :=
     ⟨translationCycleCusp K H, translationCycleCusp_injective hKH hnegK⟩
   have hsubset : Finset.univ.map e ⊆ Finset.univ.filter
-      (fun c ↦ CuspOrbits.map hKH c = ⟦⟨∞, (Fact.out : IsCusp ∞ H)⟩⟧) := by
+      (fun c ↦ CuspOrbits.map hKH c = ⟦⟨∞, mem_cuspsSubMulAction.mpr Fact.out⟩⟧) := by
     intro c hc
     obtain ⟨d, _, rfl⟩ := Finset.mem_map.mp hc
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, translationCycleCusp_map hKH d⟩
   have hsets : Finset.univ.map e = Finset.univ.filter
-      (fun c ↦ CuspOrbits.map hKH c = ⟦⟨∞, (Fact.out : IsCusp ∞ H)⟩⟧) := by
+      (fun c ↦ CuspOrbits.map hKH c = ⟦⟨∞, mem_cuspsSubMulAction.mpr Fact.out⟩⟧) := by
     refine hsubset.antisymm fun c hc ↦ ?_
     obtain ⟨d, hd⟩ := translationCycleCusp_surjective_fiber hKH (Finset.mem_filter.mp hc).2
     exact Finset.mem_map.mpr ⟨d, Finset.mem_univ _, hd⟩
   have hsum : ∑ c ∈ Finset.univ.map e, orderAtCuspOrbit K k c (ModularForm.restrict hKH f) =
-      ∑ c with CuspOrbits.map hKH c = ⟦⟨∞, (Fact.out : IsCusp ∞ H)⟩⟧,
+      ∑ c with CuspOrbits.map hKH c = ⟦⟨∞, mem_cuspsSubMulAction.mpr Fact.out⟩⟧,
         orderAtCuspOrbit K k c (ModularForm.restrict hKH f) := by
     rw [hsets]
   have horder (c : TranslationCycles K H) :
@@ -278,7 +278,7 @@ lemma relIndex_mul_orderAtCusp_infty_eq_sum_fiber_restrict
       ((show IsCusp ∞ H from Fact.out).smul_of_mem
         (H.inv_mem c.out.out.property)).of_isFiniteRelIndex⟩⟧ from rfl,
       orderAtCuspOrbit_mk,
-      orderAtCusp_eq hc (g := (c.out.out : GL (Fin 2) ℝ)⁻¹) rfl k _]
+      orderAtCusp_eq (g := (c.out.out : GL (Fin 2) ℝ)⁻¹) rfl K k _]
     simp only [inv_inv, ModularForm.coe_restrict,
       SlashInvariantFormClass.slash_action_eq f _ (H.inv_mem c.out.out.property)]
   rw [Finset.sum_map] at hsum
@@ -290,8 +290,8 @@ lemma relIndex_mul_orderAtCusp_infty_eq_sum_fiber_restrict
         K.relIndex H * H.widthInfty := by
     simpa only [widthInfty, adjoinNegOne_conj, adjoinNegOne_eq_self_iff.mpr hnegK,
       adjoinNegOne_eq_self_iff.mpr (hKH hnegK)] using sum_strictWidthInfty_translationCycles hKH
-  simpa only [hwidth, EReal.coe_mul, EReal.coe_natCast, mul_assoc,
-    orderAtCusp_infty (Fact.out : IsCusp ∞ H) k f] using hsum
+  simpa only [hwidth, EReal.coe_mul, EReal.coe_natCast, mul_assoc, orderAtCusp_infty H k f]
+    using hsum
 
 private lemma sum_translationCycles {G H : Subgroup (GL (Fin 2) ℝ)}
     [G.IsArithmetic] [H.IsArithmetic] {b : (H ⧸ G.subgroupOf H) → EReal}
@@ -365,7 +365,7 @@ lemma cuspOrderFiber_translate {G H : Subgroup (GL (Fin 2) ℝ)}
   exact (Finset.sum_bijective _ (CuspOrbits.conj_bijective G g⁻¹)
     (by simp only [Finset.mem_filter, Finset.mem_univ, true_and, CuspOrbits.map_conj hGH g⁻¹,
       (CuspOrbits.conj_bijective H g⁻¹).injective.eq_iff, implies_true])
-    fun d _ ↦ (orderAtCuspOrbit_translate k d g f).symm).symm
+    fun d _ ↦ (orderAtCuspOrbit_translate d g f).symm).symm
 
 /-- Restriction contributes the full relative index in each cusp fiber, when the smaller
 level contains `-1`. -/
@@ -390,19 +390,19 @@ lemma relIndex_mul_orderAtCuspOrbit_eq_cuspOrderFiber_restrict
     simpa only [G', mem_pointwise_smul_iff_inv_smul_mem, ConjAct.smul_def,
       ConjAct.ofConjAct_inv, ConjAct.ofConjAct_toConjAct, inv_inv,
       mul_neg, mul_one, neg_mul, mul_inv_cancel] using hneg
-  have hc : CuspOrbits.conj H s⁻¹ c = ⟦⟨∞, (Fact.out : IsCusp ∞ H')⟩⟧ := by
+  have hc : CuspOrbits.conj H s⁻¹ c = ⟦⟨∞, mem_cuspsSubMulAction.mpr Fact.out⟩⟧ := by
     rw [← Quotient.out_eq c, CuspOrbits.conj_mk]
     have heq : s⁻¹ • (c.out : OnePoint ℝ) = ∞ := inv_smul_eq_iff.mpr hs.symm
     simp only [heq]
   have hcoord : orderAtCusp H' k ∞ (ModularForm.translate f s) =
       orderAtCuspOrbit H k c f := by
-    simpa only [hc, orderAtCuspOrbit_mk] using orderAtCuspOrbit_translate k c s f
+    simpa only [hc, orderAtCuspOrbit_mk] using orderAtCuspOrbit_translate c s f
   have hre : ModularForm.restrict hle (ModularForm.translate f s) =
       ModularForm.translate (ModularForm.restrict hGH f) s := by simp [hGH]
   have hlocal : (G'.relIndex H' : EReal) *
       orderAtCusp H' k ∞ (ModularForm.translate f s) =
         cuspOrderFiber hle (ModularForm.restrict hle (ModularForm.translate f s))
-          ⟦⟨∞, (Fact.out : IsCusp ∞ H')⟩⟧ :=
+          ⟦⟨∞, mem_cuspsSubMulAction.mpr Fact.out⟩⟧ :=
     relIndex_mul_orderAtCusp_infty_eq_sum_fiber_restrict hle hneg' (ModularForm.translate f s)
   rw [hre, ← hc, cuspOrderFiber_translate hGH (ModularForm.restrict hGH f) c s] at hlocal
   simpa only [G', H', relIndex_pointwise_smul, hcoord] using hlocal
@@ -427,7 +427,7 @@ lemma cuspOrderFiber_infty_eq_sum_quotientFunc
     [H.HasDetOne] (hGH : G ≤ H) (hneg : -1 ∈ G)
     {k : ℤ} (f : ModularForm G k) :
     let := Fintype.ofFinite (H ⧸ G.subgroupOf H)
-    cuspOrderFiber hGH f ⟦⟨∞, (Fact.out : IsCusp ∞ H)⟩⟧ = H.widthInfty *
+    cuspOrderFiber hGH f ⟦⟨∞, mem_cuspsSubMulAction.mpr Fact.out⟩⟧ = H.widthInfty *
       ∑ q : H ⧸ G.subgroupOf H, orderAtInfty (SlashInvariantForm.quotientFunc f q) := by
   intro
   classical
@@ -436,10 +436,11 @@ lemma cuspOrderFiber_infty_eq_sum_quotientFunc
   let e : TranslationCycles G H ↪ CuspOrbits G :=
     ⟨translationCycleCusp G H, translationCycleCusp_injective hGH hneg⟩
   have hsets : Finset.univ.map e = Finset.univ.filter
-      (fun c ↦ CuspOrbits.map hGH c = ⟦⟨∞, (Fact.out : IsCusp ∞ H)⟩⟧) := Finset.ext fun c ↦ by
-    simp only [Finset.mem_map, Finset.mem_univ, true_and, Finset.mem_filter]
-    exact ⟨fun ⟨d, hd⟩ ↦ hd ▸ translationCycleCusp_map hGH d,
-      translationCycleCusp_surjective_fiber hGH⟩
+      (fun c ↦ CuspOrbits.map hGH c = ⟦⟨∞, mem_cuspsSubMulAction.mpr Fact.out⟩⟧) :=
+    Finset.ext fun c ↦ by
+      simp only [Finset.mem_map, Finset.mem_univ, true_and, Finset.mem_filter]
+      exact ⟨fun ⟨d, hd⟩ ↦ hd ▸ translationCycleCusp_map hGH d,
+        translationCycleCusp_surjective_fiber hGH⟩
   have horder (c : TranslationCycles G H) : orderAtCuspOrbit G k (e c) f = (H.widthInfty : EReal) *
       ((Function.minimalPeriod (fun q : H ⧸ G.subgroupOf H ↦ translation H 1 • q) c.out : EReal) *
         orderAtInfty (SlashInvariantForm.quotientFunc f c.out)) := by
@@ -456,11 +457,12 @@ lemma cuspOrderFiber_infty_eq_sum_quotientFunc
         adjoinNegOne_eq_self_iff.mpr (hGH hneg), mul_comm] using hw
     have hc : IsCusp ((r : GL (Fin 2) ℝ)⁻¹ • ∞) G :=
       ((show IsCusp ∞ H from Fact.out).smul_of_mem (H.inv_mem r.property)).of_isFiniteRelIndex
-    rw [orderAtCuspOrbit_eq (e c) ⟨_, hc⟩ rfl f,
-      orderAtCusp_eq hc (g := (r : GL (Fin 2) ℝ)⁻¹) rfl k f,
+    rw [orderAtCuspOrbit_eq (c := e c) (d := ⟨_, mem_cuspsSubMulAction.mpr hc⟩) rfl f,
+      orderAtCusp_eq (g := (r : GL (Fin 2) ℝ)⁻¹) rfl G k f,
       inv_inv, hw', hp, congr(SlashInvariantForm.quotientFunc f $(Quotient.out_eq c.out)).symm,
       SlashInvariantForm.quotientFunc_mk, EReal.coe_mul, EReal.coe_natCast, mul_assoc]
-  rw [cuspOrderFiber, ← hsets, Finset.sum_map, Finset.sum_congr rfl fun c _ ↦ horder c,
+  dsimp only [cuspOrderFiber]
+  rw [← hsets, Finset.sum_map, Finset.sum_congr rfl fun c _ ↦ horder c,
     ← EReal.mul_sum_of_nonneg_of_ne_top (EReal.coe_nonneg.mpr H.widthInfty_nonneg) (by simp),
     sum_translationCycles (G := G) (H := H)
       (b := fun q ↦ orderAtInfty (SlashInvariantForm.quotientFunc f q))
@@ -565,14 +567,14 @@ lemma cuspOrderFiber_eq_orderAtCuspOrbit_norm {G H : Subgroup (GL (Fin 2) ℝ)} 
   have hle : G' ≤ H' := pointwise_smul_le_pointwise_smul_iff.mpr hGH
   have hneg' : -1 ∈ G' := by
     simpa [G', mem_pointwise_smul_iff_inv_smul_mem, ConjAct.smul_def] using hneg
-  have hc : CuspOrbits.conj H s⁻¹ ⟦d⟧ = ⟦⟨∞, (Fact.out : IsCusp ∞ H')⟩⟧ := by
+  have hc : CuspOrbits.conj H s⁻¹ ⟦d⟧ = ⟦⟨∞, mem_cuspsSubMulAction.mpr Fact.out⟩⟧ := by
     simp only [CuspOrbits.conj_mk, show s⁻¹ • (d : OnePoint ℝ) = ∞ from inv_smul_eq_iff.mpr hg]
   let := Fintype.ofFinite (H ⧸ G.subgroupOf H)
   let := Fintype.ofFinite (H' ⧸ G'.subgroupOf H')
   rw [← cuspOrderFiber_translate hGH f ⟦d⟧ s, hc,
     cuspOrderFiber_infty_eq_sum_quotientFunc hle hneg' (ModularForm.translate f s),
     ← (conjugateCosets G H s).sum_comp _, orderAtCuspOrbit_mk,
-    orderAtCusp_eq d.property (g := s) hg.symm _ _]
+    orderAtCusp_eq (g := s) hg.symm H _ _]
   simp only [quotientFunc_conjugateCosets f s]
   exact congrArg _ (sum_orderAtInfty_slash_quotientFunc_eq_norm f g)
 
@@ -615,8 +617,8 @@ lemma relIndex_mul_totalCuspOrder_le_norm_adjoinNegOne
   simp only [hq, Finset.sum_const, Finset.card_univ, EReal.nsmul_eq_mul,
     ← Nat.card_eq_fintype_card] at hnorm
   rw [orderAtCuspOrbit_mk, CuspOrbits.map_mk, orderAtCuspOrbit_mk,
-    orderAtCusp_eq d.property (g := mapGL ℝ g) hg.symm k f,
-    orderAtCusp_eq (d.property.mono G.le_adjoinNegOne) (g := mapGL ℝ g) hg.symm _ _,
+    orderAtCusp_eq (g := mapGL ℝ g) hg.symm G k f,
+    orderAtCusp_eq (g := mapGL ℝ g) hg.symm G.adjoinNegOne _ _,
     mul_left_comm]
   simp only [widthInfty, adjoinNegOne_conj, adjoinNegOne_eq_self_iff.mpr G.neg_one_mem_adjoinNegOne]
   exact mul_le_mul_of_nonneg_left hnorm.le (EReal.coe_nonneg.mpr (strictWidthInfty_nonneg _))

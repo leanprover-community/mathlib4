@@ -168,10 +168,10 @@ lemma eq_zero_of_sturmBound_lt_orderAtInfty
     {f : ModularForm G k} (hf : (G.sturmBound k : EReal) < G.widthInfty * orderAtInfty f) :
     f = 0 := by
   apply eq_zero_of_totalCuspOrder_gt_sturmBound
-  have h : orderAtCuspOrbit G k ⟦⟨∞, (Fact.out : IsCusp ∞ G)⟩⟧ f ≤
+  have h : orderAtCuspOrbit G k ⟦⟨∞, mem_cuspsSubMulAction.mpr Fact.out⟩⟧ f ≤
       totalCuspOrder G k f :=
-    orderAtCuspOrbit_le_totalCuspOrder k ⟦⟨∞, (Fact.out : IsCusp ∞ G)⟩⟧ f
-  rw [orderAtCuspOrbit_mk, orderAtCusp_infty Fact.out k f] at h
+    orderAtCuspOrbit_le_totalCuspOrder ⟦⟨∞, mem_cuspsSubMulAction.mpr Fact.out⟩⟧ f
+  rw [orderAtCuspOrbit_mk, orderAtCusp_infty G k f] at h
   exact hf.trans_le h
 
 private noncomputable def qExpansionCoeffMap {G : Subgroup (GL (Fin 2) ℝ)} [G.IsArithmetic]
@@ -194,7 +194,7 @@ private lemma qExpansionCoeffMap_injective {G : Subgroup (GL (Fin 2) ℝ)} [G.Is
       NNReal.coe_natCast, EReal.coe_natCast] using EReal.coe_ennreal_le_coe_ennreal_iff.mpr
       (ENat.toENNReal_le.mpr (PowerSeries.nat_le_order_iff.mpr fun i hi ↦ congrFun hf ⟨i, hi⟩))
   have hN' : (G.regularityFactorInfty : EReal) * (G.sturmBound k : EReal) < N := mod_cast hN
-  exact hN'.not_ge (horder.trans ((qExpansion_order_le_totalCuspOrder k f).trans
+  exact hN'.not_ge (horder.trans ((qExpansion_order_le_totalCuspOrder f).trans
     (mul_le_mul_of_nonneg_left (totalCuspOrder_le_sturmBound hne) (by positivity))))
 
 open scoped Classical in
@@ -226,7 +226,7 @@ private lemma sturmCoeffMap_injective {G : Subgroup (GL (Fin 2) ℝ)} [G.IsArith
       simp only [sturmCoeffIndex, ite_eq_right hreg, Int.even_iff] at hi ⊢
       split_ifs with hk <;> omega
     simpa [sturmCoeffMap, hidx] using congrFun hf ⟨i.val / 2, by omega⟩
-  exact qExpansion_coeff_eq_zero_of_not_isRegularAtInfty f hreg i.val (Int.not_even_iff_odd.mp hi)
+  exact qExpansion_coeff_eq_zero_of_not_isRegularAtInfty f hreg (Int.not_even_iff_odd.mp hi)
 
 /-- Finitely many Fourier coefficients determine a modular form. -/
 instance finiteDimensional_complex (G : Subgroup (GL (Fin 2) ℝ))
