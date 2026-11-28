@@ -37,6 +37,9 @@ variable (H' : Type*) [NormedAddCommGroup H'] [InnerProductSpace 𝕜 H'] [Compl
 variable (K K' : Matrix X X (V →L[𝕜] V))
 variable [Fact K.PosSemidef] [Fact K'.PosSemidef]
 
+local instance : Fact (K + K').PosSemidef :=
+  ⟨Matrix.PosSemidef.add (Fact.out : K.PosSemidef) (Fact.out : K'.PosSemidef)⟩
+
 /-- The submodule of `X→V` by embedding `OfKernel K` into `X→V`. -/
 def toSubmodule : Submodule 𝕜 (X → V) := (coeCLM 𝕜 (H := OfKernel K)).range
 
@@ -48,17 +51,17 @@ lemma toSubmodule_add : toSubmodule (K + K') = toSubmodule K + toSubmodule K' :=
   unfold toSubmodule
   calc
     (coeCLM 𝕜 (H := OfKernel (K + K'))).range
-        = (coeCLM 𝕜 (H := Add.sumSpace (OfKernel K) (OfKernel K'))).range := by
+        = (coeCLM 𝕜 (H := Add'.sumSpace (OfKernel K) (OfKernel K'))).range := by
       apply le_antisymm
       · rintro _ ⟨f, rfl⟩
-        exact ⟨Add.OfKernelAddEquiv K K' f, by simp⟩
+        exact ⟨Add'.OfKernelAddEquiv K K' f, by simp⟩
       · rintro _ ⟨g, rfl⟩
-        obtain ⟨f, rfl⟩ := (Add.OfKernelAddEquiv K K').surjective g
+        obtain ⟨f, rfl⟩ := (Add'.OfKernelAddEquiv K K').surjective g
         exact ⟨f, by simp⟩
-    _ = (Add.generator (OfKernel K) (OfKernel K')).range := by
-      change ((Add.generator (OfKernel K) (OfKernel K')).ker.liftQL _ (le_refl _)).range = _
+    _ = (Add'.generator (OfKernel K) (OfKernel K')).range := by
+      change ((Add'.generator (OfKernel K) (OfKernel K')).ker.liftQL _ (le_refl _)).range = _
       exact Submodule.range_liftQ _ _ _
-    _ = ((coeCLM 𝕜)).range + ((coeCLM 𝕜)).range := Add.range_generator (OfKernel K) (OfKernel K')
+    _ = ((coeCLM 𝕜)).range + ((coeCLM 𝕜)).range := Add'.range_generator (OfKernel K) (OfKernel K')
 
 lemma toSubmodule_smul (c : ℝ) (hc : c ≠ 0) : toSubmodule ((c : 𝕜) ^ 2 • K) = toSubmodule K := by
   have h : (‖(c : 𝕜)‖ : 𝕜) ^ 2 • K = (c : 𝕜) ^ 2 • K := by
@@ -96,10 +99,12 @@ lemma Matrix.PosSemidef.eq_zero_of_neg {M : Matrix X X (V →L[𝕜] V)}
   ext i j
   have hdiag i : M i i = 0 :=
     le_antisymm (by simpa using hM'.diag_nonneg) (by simpa using hM.diag_nonneg)
-  have h1 := hM.2 (.single i 1 + .single j (M j i))
-  have h2 := hM'.2 (.single i 1 + .single j (M j i))
-  simp [Finsupp.sum_add_index, mul_add, add_mul,
-    -neg_add_rev, hdiag, ← hM.1.apply j i, -RCLike.star_def] at h1 h2
+  have h1 : 0 ≤ M i j * star (M i j) + M i j * star (M i j) := by
+    simpa [Finsupp.sum_add_index, mul_add, add_mul, -neg_add_rev, hdiag, ← hM.1.apply j i,
+      -RCLike.star_def] using hM.2 (.single i 1 + .single j (M j i))
+  have h2 : M i j * star (M i j) + M i j * star (M i j) ≤ 0 := by
+    simpa [Finsupp.sum_add_index, mul_add, add_mul, -neg_add_rev, hdiag, ← hM.1.apply j i,
+      -RCLike.star_def] using hM'.2 (.single i 1 + .single j (M j i))
   have h3 : M i j * star (M i j) + M i j * star (M i j) = 0 := le_antisymm h2 h1
   simp_rw +singlePass [ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.mul_def,
     ← two_smul 𝕜, ← ContinuousLinearMap.opNorm_zero_iff, norm_smul, mul_eq_zero,
