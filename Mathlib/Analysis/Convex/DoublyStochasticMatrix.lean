@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Stochastic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Doubly stochastic matrices
 
@@ -28,7 +31,7 @@ Doubly stochastic, Birkhoff's theorem, Birkhoff-von Neumann theorem
 
 @[expose] public section
 
-open Finset Function Matrix
+open Finset Matrix
 
 variable {R n : Type*} [Fintype n] [DecidableEq n]
 

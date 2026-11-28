@@ -5,7 +5,11 @@ Authors: Monica Omar
 -/
 module
 
+public import Mathlib.LinearAlgebra.Projection
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Idempotent continuous linear maps
@@ -29,7 +33,7 @@ we show that idempotent elements of `M →L[R] M` are precisely the projections 
 topological complement submodules.
 -/
 
-@[expose] public section
+public section
 
 namespace ContinuousLinearMap
 
