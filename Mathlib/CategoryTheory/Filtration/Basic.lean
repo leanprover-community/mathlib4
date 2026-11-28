@@ -83,6 +83,11 @@ instance (F : Filtration X I) (i : I) : Mono (F.ι.app i) := by
   dsimp [ι_app]
   infer_instance
 
+lemma isZero_obj_of_isZero [HasZeroMorphisms C] (F : Filtration X I) (hX : IsZero X) (i : I) :
+    IsZero (F.obj i) := by
+  rw [IsZero.iff_id_eq_zero, ← cancel_mono (F.ι.app i)]
+  apply hX.eq_of_tgt
+
 end Filtration
 
 /-- A filtered object: an object equipped with a filtration. -/

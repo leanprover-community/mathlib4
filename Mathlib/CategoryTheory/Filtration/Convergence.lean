@@ -11,6 +11,7 @@ public import Mathlib.CategoryTheory.Filtered.Final
 public import Mathlib.CategoryTheory.Filtration.Quotients
 public import Mathlib.CategoryTheory.Limits.Constructions.EventuallyConstant
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Kernels
+public import Mathlib.Order.SuccPred.Archimedean
 
 /-!
 # ...
@@ -67,7 +68,7 @@ end Limits.KernelFork
 
 open Limits ZeroObject
 
-variable {C I : Type*} [Category* C] [Category* I]
+variable {C I J : Type*} [Category* C] [Category* I] [PartialOrder J]
 
 namespace Filtration
 
@@ -81,6 +82,14 @@ def coconeDiagram (F : Filtration X I) : Cocone F.diagram where
 class IsWeaklyConvergent (F : Filtration X I) : Prop where
   nonempty_isColimit : Nonempty (IsColimit F.coconeDiagram)
 
+lemma IsWeaklyConvergent.of_isZero [HasZeroMorphisms C] {F : Filtration X I} (hX : IsZero X) :
+    F.IsWeaklyConvergent where
+  nonempty_isColimit := ⟨{
+    desc _ := hX.to_ _
+    fac _ _ := (F.isZero_obj_of_isZero hX _).eq_of_src ..
+    uniq _ _ _ := hX.eq_of_src ..
+  }⟩
+
 noncomputable def isColimitCoconeDiagram (F : Filtration X I) [F.IsWeaklyConvergent] :
     IsColimit F.coconeDiagram :=
   IsWeaklyConvergent.nonempty_isColimit.some
@@ -90,6 +99,11 @@ class IsConvergent [HasZeroMorphisms C] (F : Filtration X I) : Prop
   π_eq_zero (F) (c : Cone F.diagram) : c.π = 0
 
 attribute [simp] IsConvergent.π_eq_zero
+
+lemma IsConvergent.of_isZero [HasZeroMorphisms C] {F : Filtration X I} (hX : IsZero X) :
+    F.IsConvergent where
+  toIsWeaklyConvergent := .of_isZero hX
+  π_eq_zero c := by ext; exact (F.isZero_obj_of_isZero hX _).eq_of_tgt ..
 
 section
 
@@ -113,6 +127,15 @@ variable [HasZeroMorphisms C] [HasCokernels C] (F : Filtration X I)
 class IsStronglyConvergent (F : Filtration X I) : Prop
     extends F.IsWeaklyConvergent where
   nonempty_isLimit : Nonempty (IsLimit F.coneCokernelιAppFunctor)
+
+lemma IsStronglyConvergent.of_isZero {F : Filtration X I} (hX : IsZero X) :
+    F.IsStronglyConvergent where
+  toIsWeaklyConvergent := .of_isZero hX
+  nonempty_isLimit := ⟨{
+    lift _ := 0
+    fac _ _ := (hX.of_epi (cokernel.π _)).eq_of_tgt ..
+    uniq _ _ _ := hX.eq_of_tgt ..
+  }⟩
 
 noncomputable def isLimitConeCokernelιAppFunctor [F.IsStronglyConvergent] :
     IsLimit F.coneCokernelιAppFunctor :=
@@ -183,6 +206,13 @@ class IsBounded (F : Filtration X I) : Prop where
 
 export IsBounded (exists_isZero_obj exists_isIso_ι_app)
 
+lemma IsBounded.of_isZero [HasZeroMorphisms C] [Nonempty I] {F : Filtration X I} (hX : IsZero X) :
+    F.IsBounded where
+  exists_isZero_obj :=
+    ⟨Classical.arbitrary _, F.isZero_obj_of_isZero hX _⟩
+  exists_isIso_ι_app :=
+    ⟨Classical.arbitrary _, IsZero.isIso (F.isZero_obj_of_isZero hX _) hX _⟩
+
 instance [IsFiltered I] (F : Filtration X I) [F.IsBounded] : F.IsWeaklyConvergent where
   nonempty_isColimit := by
     obtain ⟨i, hi⟩ := F.exists_isIso_ι_app
@@ -215,6 +245,8 @@ abbrev IsBounded (F : FilteredObject C I) : Prop :=
   F.filtration.IsBounded
 
 namespace Hom
+
+section
 
 variable {F G : FilteredObject C I} (φ : F ⟶ G)
 
@@ -260,6 +292,55 @@ lemma isIso_quotientFunctor_comp_map [Abelian C]
   exact ShortComplex.isIso₂_of_shortExact_of_isIso₁₃ ψ
     (F.filtration.shortExact_shortComplex f g fg hfg)
     (G.filtration.shortExact_shortComplex f g fg hfg)
+
+end
+
+section
+
+variable {F G : FilteredObject C J} (φ : F ⟶ G)
+
+lemma isIso_natTrans_of_isIso_quotientFunctor_pred_le
+    [IsCodirectedOrder J] [PredOrder J] [IsPredArchimedean J] [Abelian C] [F.IsStronglyConvergent]
+    [G.IsStronglyConvergent]
+    (h : ∀ (i : J) (_ : ¬ IsBot i),
+      IsIso ((quotientFunctor (homOfLE (Order.pred_le i))).map φ)) :
+    IsIso φ.natTrans := by
+  replace h (i : J) :
+      IsIso ((quotientFunctor (homOfLE (Order.pred_le i))).map φ) := by
+    by_cases hi : IsBot i
+    · let f := homOfLE (Order.pred_le i)
+      have : IsIso f := isIso_homOfLE (le_antisymm (Order.pred_le i) (hi _))
+      exact IsZero.isIso (F.isZero_quotientFunctor_obj f)
+        (G.isZero_quotientFunctor_obj f) _
+    · exact h _ hi
+  wlog hJ : Nonempty J
+  · simp only [not_nonempty_iff] at hJ
+    rw [NatTrans.isIso_iff_isIso_app]
+    intro j
+    exact (IsEmpty.false j).elim
+  suffices ∀ (i j : J) (hij : i ≤ j), IsIso (((quotientFunctor (homOfLE hij))).map φ) by
+    rw [NatTrans.isIso_iff_isIso_app]
+    intro i
+    refine isIso_natTrans_app_of_isIso_mapCokernelDiagramMapFunctor _ _ ?_
+    rw [NatTrans.isIso_iff_isIso_app]
+    exact fun _ ↦ this _ _ _
+  intro i j hij
+  induction hij using Pred.rec with
+  | rfl =>
+    exact IsZero.isIso (F.isZero_quotientFunctor_obj (𝟙 j))
+      (G.isZero_quotientFunctor_obj (𝟙 j)) _
+  | pred k hkj _ =>
+    exact φ.isIso_quotientFunctor_comp_map _ (homOfLE hkj) _ rfl (h _)
+
+lemma isIso_of_isIso_quotientFunctor_pred_le
+    [IsCodirectedOrder J] [PredOrder J] [IsPredArchimedean J] [Abelian C] [F.IsStronglyConvergent]
+    [G.IsStronglyConvergent]
+    (h : ∀ (i : J) (_ : ¬ IsBot i),
+      IsIso ((quotientFunctor (homOfLE (Order.pred_le i))).map φ)) :
+    IsIso φ :=
+  isIso_of_isIso_natTrans _ (isIso_natTrans_of_isIso_quotientFunctor_pred_le _ h)
+
+end
 
 end Hom
 

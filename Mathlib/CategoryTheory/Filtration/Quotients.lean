@@ -234,6 +234,11 @@ noncomputable def quotientFunctor {i j : I} (f : i ⟶ j) : FilteredObject C I �
   map φ := cokernel.map _ _ (φ.natTrans.app _) (φ.natTrans.app _)
     (φ.natTrans.naturality f).symm
 
+lemma isZero_quotientFunctor_obj (F : FilteredObject C I) {i j : I} (f : i ⟶ j) [IsIso f] :
+    IsZero ((quotientFunctor f).obj F) :=
+  isZero_cokernel_of_epi _
+
+
 @[expose, simps]
 noncomputable def quotientNatTrans {i i' j j' : I} (f : i ⟶ j) (f' : i' ⟶ j')
     (τ : Arrow.mk f ⟶ Arrow.mk f') :
