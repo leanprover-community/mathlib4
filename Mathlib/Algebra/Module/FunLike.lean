@@ -41,9 +41,6 @@ theorem coeLinearMap_apply (f : F) : coeLinearMap R F f = f := rfl
 @[norm_cast]
 theorem coe_coeLinearMap : (coeLinearMap R F : F → (a : α) → β a) = DFunLike.coe := rfl
 
-theorem coeLinearMap_injective : Function.Injective (coeLinearMap R F : F → (a : α) → β a) :=
-  DFunLike.coe_injective
-
 @[simp, norm_cast]
 theorem toAddMonoidHom_coeLinearMap [IsZeroApply F] :
     (coeLinearMap R F : F →+ (a : α) → β a) = coeAddMonoidHom F α β :=
