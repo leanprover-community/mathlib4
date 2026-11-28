@@ -9,6 +9,9 @@ public import Mathlib.Data.Fintype.Order
 public import Mathlib.Order.Category.BddDistLat
 public import Mathlib.Order.Category.FinPartOrd
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of finite bounded distributive lattices
 
@@ -92,13 +95,10 @@ initialize_simps_projections Hom (hom' → hom)
 The results below duplicate the `ConcreteCategory` simp lemmas, but we can keep them for `dsimp`.
 -/
 
-@[simp]
 lemma coe_id {X : FinBddDistLat} : (𝟙 X : X → X) = id := rfl
 
-@[simp]
 lemma coe_comp {X Y Z : FinBddDistLat} {f : X ⟶ Y} {g : Y ⟶ Z} : (f ≫ g : X → Z) = g ∘ f := rfl
 
-@[simp]
 lemma forget_map {X Y : FinBddDistLat} (f : X ⟶ Y) :
     (forget FinBddDistLat).map f = (f : _ → _) := rfl
 
@@ -164,7 +164,7 @@ instance hasForgetToBddDistLat : HasForget₂ FinBddDistLat BddDistLat where
 
 instance hasForgetToFinPartOrd : HasForget₂ FinBddDistLat FinPartOrd where
   forget₂.obj X := ↧X
-  forget₂.map f := ConcreteCategory.ofHom (OrderHomClass.toOrderHom f.hom)
+  forget₂.map f := ConcreteCategory.ofHom (.ofClass f.hom)
 
 /-- Constructs an equivalence between finite distributive lattices from an order isomorphism
 between them. -/
