@@ -6,7 +6,8 @@ Authors: Joël Riou
 
 module
 
-public import Mathlib.CategoryTheory.Abelian.Basic
+public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
+public import Mathlib.CategoryTheory.Abelian.Refinements
 public import Mathlib.CategoryTheory.Filtration.Basic
 
 /-!
@@ -19,9 +20,104 @@ public section
 
 namespace CategoryTheory
 
+-- to be moved
+namespace Limits.CokernelCofork
+
+variable {C : Type*} [Category* C]
+
+section
+
+variable [HasZeroMorphisms C] {X Y Z : C}
+    {f : X ⟶ Y} {g : Y ⟶ Z} {fg : X ⟶ Z}
+    {cf : CokernelCofork f} (hcf : IsColimit cf)
+    {cg : CokernelCofork g} (hcg : IsColimit cg)
+    {cfg : CokernelCofork fg} (hcfg : IsColimit cfg)
+    (a : cf.pt ⟶ cfg.pt) (b : cfg.pt ⟶ cg.pt)
+
+variable (cg cfg) in
+@[expose, simps, implicit_reducible]
+def shortComplexOfComp (ha : cf.π ≫ a = g ≫ cfg.π := by cat_disch)
+    (hb : cfg.π ≫ b = cg.π := by cat_disch) :
+    ShortComplex C :=
+  ShortComplex.mk a b (Cofork.IsColimit.hom_ext hcf (by simp [reassoc_of% ha, hb]))
+
+def shortComplexOfComp.isColimitCokernelCofork
+    (ha : cf.π ≫ a = g ≫ cfg.π := by cat_disch)
+    (hb : cfg.π ≫ b = cg.π := by cat_disch) :
+    IsColimit (CokernelCofork.ofπ _ (shortComplexOfComp hcf cg cfg a b ha hb).zero) :=
+  have := Cofork.IsColimit.epi hcfg
+  have := Cofork.IsColimit.epi hcg
+  have := epi_of_epi_fac hb
+  let l {W : C} (t : cfg.pt ⟶ W) (ht : a ≫ t = 0) :=
+    IsColimit.desc' hcg (cfg.π ≫ t) (by simp [← reassoc_of% ha, ht])
+  CokernelCofork.IsColimit.ofπ _ _
+    (fun t ht ↦ (l t ht).val)
+    (fun t ht ↦ by simp [← cancel_epi cfg.π, reassoc_of% hb, (l t ht).prop])
+    (fun t ht m hm ↦ by
+      simp [← cancel_epi b, ← cancel_epi cfg.π, dsimp% hm, reassoc_of% hb, (l t ht).prop])
+
+include hcg hcfg in
+lemma epi_shortComplexOfComp_g
+    (ha : cf.π ≫ a = g ≫ cfg.π := by cat_disch)
+    (hb : cfg.π ≫ b = cg.π := by cat_disch) :
+    Epi (shortComplexOfComp hcf cg cfg a b ha hb).g :=
+  Cofork.IsColimit.epi (shortComplexOfComp.isColimitCokernelCofork hcf hcg hcfg a b)
+
+end
+
+section
+
+variable [Abelian C] {X Y Z : C}
+    {f : X ⟶ Y} {g : Y ⟶ Z} {fg : X ⟶ Z}
+    {cf : CokernelCofork f} (hcf : IsColimit cf)
+    {cg : CokernelCofork g} (hcg : IsColimit cg)
+    {cfg : CokernelCofork fg} (hcfg : IsColimit cfg)
+    (a : cf.pt ⟶ cfg.pt) (b : cfg.pt ⟶ cg.pt)
+
+include hcg hcfg in
+lemma exact_shortComplexOfComp
+    (ha : cf.π ≫ a = g ≫ cfg.π := by cat_disch)
+    (hb : cfg.π ≫ b = cg.π := by cat_disch) :
+    (shortComplexOfComp hcf cg cfg a b ha hb).Exact :=
+  ShortComplex.exact_of_g_is_cokernel _
+    (shortComplexOfComp.isColimitCokernelCofork hcf hcg hcfg a b)
+
+variable (cg) in
+include hcfg in
+lemma mono_shortComplexOfComp_f [Mono g]
+    (ha : cf.π ≫ a = g ≫ cfg.π := by cat_disch)
+    (hb : cfg.π ≫ b = cg.π := by cat_disch)
+    (fac : f ≫ g = fg := by cat_disch) :
+    Mono (shortComplexOfComp hcf cg cfg a b ha hb).f := by
+  have := Cofork.IsColimit.epi hcf
+  rw [Preadditive.mono_iff_cancel_zero]
+  intro A₀ x₁ hx₁
+  dsimp at x₁ hx₁
+  obtain ⟨A₁, π₁, _, y₁, hy₁⟩ := surjective_up_to_refinements_of_epi cf.π x₁
+  obtain ⟨A₂, π₂, _, y₂, hy₂⟩ :=
+    (IsColimit.comp_π_eq_zero_iff_up_to_refinements hcfg (y₁ ≫ g)).1
+      (by simp [← ha, ← reassoc_of% hy₁, hx₁])
+  replace hy₂ : π₂ ≫ y₁ = y₂ ≫ f := by simp [← cancel_mono g, hy₂, fac]
+  simp [← cancel_epi π₁, ← cancel_epi π₂, hy₁, reassoc_of% hy₂]
+
+include hcg hcfg in
+lemma shortExact_shortComplexOfComp
+    [Mono g]
+    (ha : cf.π ≫ a = g ≫ cfg.π := by cat_disch)
+    (hb : cfg.π ≫ b = cg.π := by cat_disch)
+    (fac : f ≫ g = fg := by cat_disch) :
+    (shortComplexOfComp hcf cg cfg a b ha hb).ShortExact where
+  mono_f := mono_shortComplexOfComp_f hcf cg hcfg a b
+  epi_g := epi_shortComplexOfComp_g hcf hcg hcfg a b
+  exact := exact_shortComplexOfComp hcf hcg hcfg a b
+
+end
+
+end Limits.CokernelCofork
+
 open Limits ZeroObject
 
-variable {C I : Type*} [Category* C] [Category* I]
+variable {A C I : Type*} [Category* A] [Abelian A] [Category* C] [Category* I]
 
 namespace Filtration
 
@@ -33,6 +129,13 @@ noncomputable def cokernelιAppFunctor : I ⥤ C where
   obj i := cokernel (F.ι.app i)
   map f := cokernel.map _ _ (F.diagram.map f) (𝟙 X) (by simp)
 
+@[expose, simps, implicit_reducible]
+noncomputable def cokernelDiagramMapArrowFunctor : Arrow I ⥤ C where
+  obj j := cokernel (F.diagram.map j.hom)
+  map f := cokernel.map _ _ (F.diagram.map f.left) (F.diagram.map f.right)
+    (by simp only [← Functor.map_comp, f.w])
+
+-- special case of `cokernelDiagramMapArrowFunctor`
 @[expose, simps, implicit_reducible]
 noncomputable def cokernelDiagramMapFunctor (i : I) : Over i ⥤ C where
   obj j := cokernel (F.diagram.map j.hom)
@@ -70,15 +173,42 @@ noncomputable abbrev kernelForkCokernelιAppFunctorToConstObjCokernel (i : I) :
   KernelFork.ofι _
     (F.cokernelDiagramMapFunctorToCokernelιAppFunctor_cokernelιAppFunctorToConstObjCokernel i)
 
-def isLimitKernelForkCokernelιAppFunctorToConstObjCokernelMapEvaluationObj {i : I} (j : Over i) :
-    IsLimit ((F.kernelForkCokernelιAppFunctorToConstObjCokernel i).map ((evaluation _ _).obj j)) :=
-  sorry
+noncomputable def isLimitKernelForkCokernelιAppFunctorToConstObjCokernelMapEvaluationObj
+    {X : A} (F : Filtration X I) {i : I} (j : Over i) :
+    IsLimit ((F.kernelForkCokernelιAppFunctorToConstObjCokernel i).map
+      ((evaluation _ _).obj j)) :=
+  (CokernelCofork.shortExact_shortComplexOfComp
+    (cokernelIsCokernel (F.diagram.map j.hom)) (cokernelIsCokernel (F.ι.app i))
+    (cokernelIsCokernel (F.ι.app j.left))
+    ((F.cokernelDiagramMapFunctorToCokernelιAppFunctor i).app j)
+    ((F.cokernelιAppFunctorToConstObjCokernel i).app j)).fIsKernel
 
-noncomputable def isLimitKernelForkCokernelιAppFunctorToConstObjCokernel (i : I) :
+noncomputable def isLimitKernelForkCokernelιAppFunctorToConstObjCokernel
+    {X : A} (F : Filtration X I) (i : I) :
     IsLimit (F.kernelForkCokernelιAppFunctorToConstObjCokernel i) :=
   evaluationJointlyReflectsLimits _
     (fun j ↦ (KernelFork.isLimitMapConeEquiv _ _).symm
       (F.isLimitKernelForkCokernelιAppFunctorToConstObjCokernelMapEvaluationObj j))
+
+section
+
+variable {Y : A} (G : Filtration Y I) {i j k : I} (f : i ⟶ j) (g : j ⟶ k) (fg : i ⟶ k)
+
+@[expose, simps, implicit_reducible]
+noncomputable def shortComplex (hfg : f ≫ g = fg := by cat_disch) :
+    ShortComplex C where
+  X₁ := F.cokernelDiagramMapArrowFunctor.obj (Arrow.mk f)
+  X₂ := F.cokernelDiagramMapArrowFunctor.obj (Arrow.mk fg)
+  X₃ := F.cokernelDiagramMapArrowFunctor.obj (Arrow.mk g)
+  f := F.cokernelDiagramMapArrowFunctor.map (Arrow.homMk (𝟙 i) g)
+  g := F.cokernelDiagramMapArrowFunctor.map (Arrow.homMk f (𝟙 k))
+
+lemma shortExact_shortComplex (hfg : f ≫ g = fg := by cat_disch) :
+    (G.shortComplex f g fg hfg).ShortExact :=
+  CokernelCofork.shortExact_shortComplexOfComp
+    (cokernelIsCokernel _) (cokernelIsCokernel _) (cokernelIsCokernel _) _ _
+
+end
 
 end Filtration
 
@@ -89,16 +219,40 @@ variable [HasZeroMorphisms C] [HasCokernels C]
 
 namespace Hom
 
-variable (φ : F ⟶ G) (i : I)
-
 @[expose, simps]
-noncomputable def mapCokernelDiagramMapFunctor :
+noncomputable def mapCokernelDiagramMapFunctor (φ : F ⟶ G) (i : I) :
     F.filtration.cokernelDiagramMapFunctor i ⟶
     G.filtration.cokernelDiagramMapFunctor i where
   app f := cokernel.map _ _ (φ.natTrans.app _) (φ.natTrans.app _)
     (φ.natTrans.naturality f.hom).symm
 
 end Hom
+
+@[expose, simps, implicit_reducible]
+noncomputable def quotientFunctor {i j : I} (f : i ⟶ j) : FilteredObject C I ⥤ C where
+  obj F := cokernel (F.filtration.diagram.map f)
+  map φ := cokernel.map _ _ (φ.natTrans.app _) (φ.natTrans.app _)
+    (φ.natTrans.naturality f).symm
+
+@[expose, simps]
+noncomputable def quotientNatTrans {i i' j j' : I} (f : i ⟶ j) (f' : i' ⟶ j')
+    (τ : Arrow.mk f ⟶ Arrow.mk f') :
+    quotientFunctor (C := C) f ⟶ quotientFunctor f' where
+  app F := F.filtration.cokernelDiagramMapArrowFunctor.map τ
+  naturality F G φ := by
+    simp [← cancel_epi (cokernel.π _), dsimp% φ.natTrans.naturality_assoc τ.right]
+
+@[expose, simps, implicit_reducible]
+noncomputable def quotientShortComplexFunctor
+    {i j k : I} (f : i ⟶ j) (g : j ⟶ k) (fg : i ⟶ k) (hfg : f ≫ g = fg := by cat_disch) :
+    FilteredObject C I ⥤ ShortComplex C where
+  obj F := F.filtration.shortComplex f g fg hfg
+  map φ :=
+    { τ₁ := (quotientFunctor f).map φ
+      τ₂ := (quotientFunctor fg).map φ
+      τ₃ := (quotientFunctor g).map φ
+      comm₁₂ := (quotientNatTrans f fg (Arrow.homMk (𝟙 i) g)).naturality φ
+      comm₂₃ := (quotientNatTrans fg g (Arrow.homMk f (𝟙 k))).naturality φ }
 
 end FilteredObject
 

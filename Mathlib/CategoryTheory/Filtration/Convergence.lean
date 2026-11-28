@@ -23,9 +23,21 @@ public section
 namespace CategoryTheory
 
 -- to be moved
+namespace Abelian
+
+open Limits
+
+variable {C : Type*} [Category* C] [Abelian C] {X Y : C} (f : X ⟶ Y)
+
+noncomputable def isLimitKernelForkOfιCokernelCondition [Mono f] :
+    IsLimit (KernelFork.ofι _ (cokernel.condition f)) :=
+  monoIsKernelOfCokernel _ (colimit.isColimit _)
+
+end Abelian
 
 namespace Limits.KernelFork
 
+-- to be moved
 def isLimitConeOfIsLimit {J C : Type*} [Category* J] [Category* C] [HasZeroMorphisms C]
     {F₁ F₂ : J ⥤ C} {φ : F₁ ⟶ F₂} (kf : KernelFork φ)
     (c₁ : Cone F₁) (c₂ : Cone F₂) (c : Cone kf.pt)
@@ -127,12 +139,12 @@ noncomputable def isLimitConeCokernelDiagramMapFunctor
     IsLimit (F.coneCokernelDiagramMapFunctor i) := by
   have hc₁ := (Functor.Initial.isLimitWhiskerEquiv (Over.forget i) _).symm
       F.isLimitConeCokernelιAppFunctor
-  refine KernelFork.isLimitConeOfIsLimit
+  exact KernelFork.isLimitConeOfIsLimit
     (F.kernelForkCokernelιAppFunctorToConstObjCokernel i)
     _ _ (F.coneCokernelDiagramMapFunctor i) hc₁ (isLimitConstCone _ _)
     F.isLimitKernelForkCokernelιAppFunctorToConstObjCokernelMapEvaluationObj
-    (F.ι.app i) (cokernel.π _) (by simp) ?_
-  sorry
+    (F.ι.app i) (cokernel.π _) (by simp)
+    (Abelian.isLimitKernelForkOfιCokernelCondition (F.ι.app i))
 
 end
 
@@ -204,36 +216,50 @@ abbrev IsBounded (F : FilteredObject C I) : Prop :=
 
 namespace Hom
 
-variable {F G : FilteredObject C I} (f : F ⟶ G)
+variable {F G : FilteredObject C I} (φ : F ⟶ G)
 
 lemma isIso_hom_of_isIso_natTrans [F.IsWeaklyConvergent] [G.IsWeaklyConvergent]
-    (hf : IsIso f.natTrans := by infer_instance) :
-    IsIso f.hom := by
+    (hφ : IsIso φ.natTrans := by infer_instance) :
+    IsIso φ.hom := by
   have :
       (IsColimit.coconePointUniqueUpToIso F.filtration.isColimitCoconeDiagram
-        (((IsColimit.precomposeHomEquiv (asIso f.natTrans) _).symm
-          (G.filtration.isColimitCoconeDiagram)))).hom = f.hom :=
+        (((IsColimit.precomposeHomEquiv (asIso φ.natTrans) _).symm
+          (G.filtration.isColimitCoconeDiagram)))).hom = φ.hom :=
     F.filtration.isColimitCoconeDiagram.hom_ext (fun i ↦ by
       simp [dsimp% F.filtration.isColimitCoconeDiagram.comp_coconePointUniqueUpToIso_hom])
   rw [← this]
   infer_instance
 
 lemma isIso_of_isIso_natTrans [F.IsWeaklyConvergent] [G.IsWeaklyConvergent]
-    (hf : IsIso f.natTrans := by infer_instance) : IsIso f := by
+    (hφ : IsIso φ.natTrans := by infer_instance) : IsIso φ := by
   rw [isIso_iff]
-  exact ⟨f.isIso_hom_of_isIso_natTrans, hf⟩
+  exact ⟨φ.isIso_hom_of_isIso_natTrans, hφ⟩
 
 lemma isIso_natTrans_app_of_isIso_mapCokernelDiagramMapFunctor
     [IsCofiltered I] [Abelian C] [F.IsStronglyConvergent] [G.IsStronglyConvergent] (i : I)
-    (h : IsIso (f.mapCokernelDiagramMapFunctor i) := by infer_instance) :
-    IsIso (f.natTrans.app i) := by
-  let hF := (IsLimit.postcomposeHomEquiv (asIso ((f.mapCokernelDiagramMapFunctor i))) _).symm
-          (F.filtration.isLimitConeCokernelDiagramMapFunctor i)
+    (h : IsIso (φ.mapCokernelDiagramMapFunctor i) := by infer_instance) :
+    IsIso (φ.natTrans.app i) := by
+  let hF :=
+    (IsLimit.postcomposeHomEquiv (asIso ((φ.mapCokernelDiagramMapFunctor i))) _).symm
+      (F.filtration.isLimitConeCokernelDiagramMapFunctor i)
   let hG := G.filtration.isLimitConeCokernelDiagramMapFunctor i
-  have : (IsLimit.conePointUniqueUpToIso hF hG).hom = f.natTrans.app i :=
+  have : (IsLimit.conePointUniqueUpToIso hF hG).hom = φ.natTrans.app i :=
     hG.hom_ext (fun g ↦ by simp [dsimp% IsLimit.conePointUniqueUpToIso_hom_comp hF hG])
   rw [← this]
   infer_instance
+
+lemma isIso_quotientFunctor_comp_map [Abelian C]
+    {i j k : I} (f : i ⟶ j) (g : j ⟶ k) (fg : i ⟶ k) (hfg : f ≫ g = fg := by cat_disch)
+    (hf : IsIso ((quotientFunctor f).map φ) := by cat_disch)
+    (hg : IsIso ((quotientFunctor g).map φ) := by cat_disch) :
+    IsIso ((quotientFunctor fg).map φ) := by
+  let ψ : F.filtration.shortComplex f g fg hfg ⟶ G.filtration.shortComplex f g fg hfg :=
+    (quotientShortComplexFunctor f g fg hfg).map φ
+  have : IsIso ψ.τ₁ := by assumption
+  have : IsIso ψ.τ₃ := by assumption
+  exact ShortComplex.isIso₂_of_shortExact_of_isIso₁₃ ψ
+    (F.filtration.shortExact_shortComplex f g fg hfg)
+    (G.filtration.shortExact_shortComplex f g fg hfg)
 
 end Hom
 
