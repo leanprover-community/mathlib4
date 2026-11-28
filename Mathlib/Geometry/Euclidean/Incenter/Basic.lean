@@ -54,7 +54,6 @@ duplicated.
 
 * https://en.wikipedia.org/wiki/Incircle_and_excircles
 * https://en.wikipedia.org/wiki/Incenter
-
 -/
 
 @[expose] public section
@@ -929,18 +928,21 @@ lemma affineSpan_faceOpposite_eq_orthRadius_insphere [Fact (Module.finrank ℝ V
   s.excenterExists_empty.affineSpan_faceOpposite_eq_orthRadius i
 
 variable {s} in
+/-- The affine span of a face lies in the tangent set of an exsphere. -/
 lemma ExcenterExists.affineSpan_faceOpposite_mem_tangentSet [Fact (Module.finrank ℝ V = n)]
     {signs : Finset (Fin (n + 1))} (h : s.ExcenterExists signs) (i : Fin (n + 1)) :
     affineSpan ℝ (Set.range (s.faceOpposite i).points) ∈ (s.exsphere signs).tangentSet := by
   rw [h.affineSpan_faceOpposite_eq_orthRadius]
   exact Set.mem_image_of_mem _ (h.touchpoint_mem_exsphere _)
 
+/-- The affine span of a face lies in the tangent set of the insphere. -/
 lemma affineSpan_faceOpposite_mem_tangentSet_insphere [Fact (Module.finrank ℝ V = n)]
     (i : Fin (n + 1)) :
     affineSpan ℝ (Set.range (s.faceOpposite i).points) ∈ s.insphere.tangentSet :=
   s.excenterExists_empty.affineSpan_faceOpposite_mem_tangentSet _
 
 variable {s} in
+/-- The affine span of a face is a tangent to an exsphere from a vertex. -/
 lemma ExcenterExists.affineSpan_faceOpposite_mem_tangentsFrom [Fact (Module.finrank ℝ V = n)]
     {signs : Finset (Fin (n + 1))} (h : s.ExcenterExists signs) {i j : Fin (n + 1)} (hij : i ≠ j) :
     affineSpan ℝ (Set.range (s.faceOpposite i).points) ∈
@@ -949,6 +951,7 @@ lemma ExcenterExists.affineSpan_faceOpposite_mem_tangentsFrom [Fact (Module.finr
   simp only [range_faceOpposite_points, Set.mem_image, Set.mem_compl_iff, Set.mem_singleton_iff]
   exact ⟨j, hij.symm, rfl⟩
 
+/-- The affine span of a face is a tangent to the insphere from a vertex. -/
 lemma affineSpan_faceOpposite_mem_tangentsFrom_insphere [Fact (Module.finrank ℝ V = n)]
     {i j : Fin (n + 1)} (hij : i ≠ j) :
     affineSpan ℝ (Set.range (s.faceOpposite i).points) ∈ s.insphere.tangentsFrom (s.points j) :=
@@ -1374,6 +1377,7 @@ lemma affineSpan_pair_eq_orthRadius_insphere [Fact (Module.finrank ℝ V = 2)]
     line[ℝ, t.points i₂, t.points i₃] = t.insphere.orthRadius (t.touchpoint ∅ i₁) :=
   t.affineSpan_pair_eq_orthRadius ∅ h₁₂ h₁₃ h₂₃
 
+/-- A side line of a triangle lies in the tangent set of an excircle. -/
 lemma affineSpan_pair_mem_tangentSet [Fact (Module.finrank ℝ V = 2)] (signs : Finset (Fin 3))
     {i j : Fin 3} (hij : i ≠ j) :
     line[ℝ, t.points i, t.points j] ∈ (t.exsphere signs).tangentSet := by
@@ -1382,11 +1386,13 @@ lemma affineSpan_pair_mem_tangentSet [Fact (Module.finrank ℝ V = 2)] (signs : 
   convert (t.excenterExists signs).affineSpan_faceOpposite_mem_tangentSet i'
   simp [Simplex.range_faceOpposite_points, hc, Set.image_insert_eq]
 
+/-- A side line of a triangle lies in the tangent set of the incircle. -/
 lemma affineSpan_pair_mem_tangentSet_insphere [Fact (Module.finrank ℝ V = 2)]
     {i j : Fin 3} (hij : i ≠ j) :
     line[ℝ, t.points i, t.points j] ∈ t.insphere.tangentSet :=
   t.affineSpan_pair_mem_tangentSet ∅ hij
 
+/-- A side line of a triangle is a tangent to an excircle from a vertex. -/
 lemma affineSpan_pair_mem_tangentsFrom [Fact (Module.finrank ℝ V = 2)] (signs : Finset (Fin 3))
     {i j : Fin 3} (hij : i ≠ j) :
     line[ℝ, t.points i, t.points j] ∈ (t.exsphere signs).tangentsFrom (t.points i) := by
@@ -1396,21 +1402,25 @@ lemma affineSpan_pair_mem_tangentsFrom [Fact (Module.finrank ℝ V = 2)] (signs 
   convert (t.excenterExists signs).affineSpan_faceOpposite_mem_tangentsFrom hi'i
   simp [Simplex.range_faceOpposite_points, hc, Set.image_insert_eq]
 
+/-- A side line of a triangle is a tangent to the incircle from a vertex. -/
 lemma affineSpan_pair_mem_tangentsFrom_insphere [Fact (Module.finrank ℝ V = 2)]
     {i j : Fin 3} (hij : i ≠ j) :
     line[ℝ, t.points i, t.points j] ∈ t.insphere.tangentsFrom (t.points i) :=
   t.affineSpan_pair_mem_tangentsFrom ∅ hij
 
+/-- There are exactly two tangents from a vertex to an excircle. -/
 @[simp] lemma ncard_tangentsFrom [Fact (Module.finrank ℝ V = 2)] (signs : Finset (Fin 3))
     (i : Fin 3) : ((t.exsphere signs).tangentsFrom (t.points i)).ncard = 2 :=
   (t.exsphere signs).ncard_tangentsFrom_eq_two_of_radius_lt_dist
     (t.excenterExists signs).exradius_pos
     ((t.excenterExists signs).exradius_lt_dist_point_excenter _)
 
+/-- There are exactly two tangents from a vertex to the incircle. -/
 @[simp] lemma ncard_tangentsFrom_insphere [Fact (Module.finrank ℝ V = 2)] (i : Fin 3) :
     (t.insphere.tangentsFrom (t.points i)).ncard = 2 :=
   t.ncard_tangentsFrom ∅ _
 
+/-- The tangents from a vertex to an excircle are the side lines through that vertex. -/
 lemma tangentsFrom_eq_pair_affineSpan_pair [Fact (Module.finrank ℝ V = 2)]
     (signs : Finset (Fin 3)) {i₁ i₂ i₃ : Fin 3} (h₁₂ : i₁ ≠ i₂) (h₁₃ : i₁ ≠ i₃) (h₂₃ : i₂ ≠ i₃) :
     (t.exsphere signs).tangentsFrom (t.points i₁) =
@@ -1425,6 +1435,7 @@ lemma tangentsFrom_eq_pair_affineSpan_pair [Fact (Module.finrank ℝ V = 2)]
     apply t.independent.injective_affineSpan_image.ne
     grind
 
+/-- The tangents from a vertex to the incircle are the side lines through that vertex. -/
 lemma tangentsFrom_insphere_eq_pair_affineSpan_pair [Fact (Module.finrank ℝ V = 2)]
     {i₁ i₂ i₃ : Fin 3} (h₁₂ : i₁ ≠ i₂) (h₁₃ : i₁ ≠ i₃) (h₂₃ : i₂ ≠ i₃) :
     t.insphere.tangentsFrom (t.points i₁) =
