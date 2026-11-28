@@ -8,6 +8,7 @@ module
 public import Mathlib.Analysis.Convex.StrictCombination
 public import Mathlib.Analysis.Normed.Affine.Convex
 public import Mathlib.Geometry.Euclidean.Angle.Incenter
+public import Mathlib.Geometry.Euclidean.Angle.Sphere
 
 /-!
 # IMO 2024 Q4
@@ -437,8 +438,7 @@ lemma A'X_eq_mk' :
     have hpar : AffineSubspace.mk' cfg.X line[ℝ, cfg.A, cfg.C].direction ∥
         cfg.triangleABC.insphere.orthRadius (cfg.triangleABC.touchpoint ∅ 1) := by
       rw [← hAC, AffineSubspace.parallel_iff_direction_eq_and_eq_bot_iff_eq_bot]
-      simp [← AffineSubspace.coe_eq_bot_iff, ← Set.not_nonempty_iff_eq_empty,
-        AffineSubspace.mk'_nonempty, affineSpan_nonempty]
+      simp [← AffineSubspace.coe_eq_bot_iff, AffineSubspace.mk'_nonempty, affineSpan_nonempty]
     have ht' := cfg.ω_eq_insphere ▸ cfg.isTangent_mk'_X_parallel_AC
     have ht := ht'.eq_orthRadius_or_eq_orthRadius_pointReflection_of_parallel_orthRadius hpar
       (cfg.triangleABC.touchpoint_mem_insphere _)
@@ -468,8 +468,7 @@ lemma A'X_eq_mk' :
 
 lemma AC_parallel_A'X : line[ℝ, cfg.A, cfg.C] ∥ line[ℝ, cfg.A', cfg.X] := by
   rw [A'X_eq_mk', AffineSubspace.parallel_iff_direction_eq_and_eq_bot_iff_eq_bot]
-  simp [← AffineSubspace.coe_eq_bot_iff, ← Set.not_nonempty_iff_eq_empty,
-    AffineSubspace.mk'_nonempty, affineSpan_nonempty]
+  simp [← AffineSubspace.coe_eq_bot_iff, AffineSubspace.mk'_nonempty, affineSpan_nonempty]
 
 lemma AB_parallel_A'Y : line[ℝ, cfg.A, cfg.B] ∥ line[ℝ, cfg.A', cfg.Y] :=
   cfg.symm.AC_parallel_A'X
