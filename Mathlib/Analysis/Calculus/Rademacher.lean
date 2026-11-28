@@ -68,6 +68,11 @@ theorem memLp_lineDeriv [OpensMeasurableSpace E] (hf : LipschitzWith C f) (v : E
   memLp_top_of_bound (aestronglyMeasurable_lineDeriv hf.continuous μ)
     (C * ‖v‖) (.of_forall fun _x ↦ norm_lineDeriv_le_of_lipschitz ℝ hf)
 
+theorem locallyIntegrable_lineDeriv [OpensMeasurableSpace E] [FiniteDimensional ℝ E]
+    [IsAddHaarMeasure μ] (hf : LipschitzWith C f) (v : E) :
+    LocallyIntegrable (fun x ↦ lineDeriv ℝ f x v) μ :=
+  (hf.memLp_lineDeriv v).locallyIntegrable le_top
+
 variable [BorelSpace E] [FiniteDimensional ℝ E] [IsAddHaarMeasure μ]
 
 theorem ae_lineDifferentiableAt
@@ -86,11 +91,6 @@ theorem ae_lineDifferentiableAt
   simp only [LineDifferentiableAt]
   convert! h's.comp 0 this with _ t
   simp only [add_assoc, Function.comp_apply, add_smul]
-
-omit [BorelSpace E] in
-theorem locallyIntegrable_lineDeriv [OpensMeasurableSpace E] (hf : LipschitzWith C f) (v : E) :
-    LocallyIntegrable (fun x ↦ lineDeriv ℝ f x v) μ :=
-  (hf.memLp_lineDeriv v).locallyIntegrable le_top
 
 /-!
 ### Step 2: the ae line derivative is linear
