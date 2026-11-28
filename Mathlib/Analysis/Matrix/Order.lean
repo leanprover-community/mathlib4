@@ -41,8 +41,10 @@ namespace Matrix
 
 section PartialOrder
 
+variable {R : Type*} [Ring R] [PartialOrder R] [StarRing R] [StarOrderedRing R]
+
 /-- The preorder on matrices given by `A ≤ B := (B - A).PosSemidef`. -/
-abbrev instPreOrder : Preorder (Matrix n n 𝕜) where
+abbrev instPreOrder : Preorder (Matrix n n R) where
   le A B := (B - A).PosSemidef
   le_refl A := sub_self A ▸ PosSemidef.zero
   le_trans A B C h₁ h₂ := sub_add_sub_cancel C B A ▸ h₂.add h₁
@@ -51,15 +53,17 @@ scoped[MatrixOrder] attribute [instance] Matrix.instPreOrder
 
 open MatrixOrder
 
-lemma le_iff {A B : Matrix n n 𝕜} : A ≤ B ↔ (B - A).PosSemidef := Iff.rfl
+lemma le_iff {A B : Matrix n n R} : A ≤ B ↔ (B - A).PosSemidef := Iff.rfl
 
-lemma nonneg_iff_posSemidef {A : Matrix n n 𝕜} : 0 ≤ A ↔ A.PosSemidef := by rw [le_iff, sub_zero]
+lemma nonneg_iff_posSemidef {A : Matrix n n R} : 0 ≤ A ↔ A.PosSemidef := by rw [le_iff, sub_zero]
 
 protected alias ⟨LE.le.posSemidef, PosSemidef.nonneg⟩ := nonneg_iff_posSemidef
 
 attribute [aesop safe forward (rule_sets := [CStarAlgebra])] PosSemidef.nonneg
 
-private lemma le_antisymm_aux {A : Matrix n n 𝕜} (h₁ : A.PosSemidef) (h₂ : (-A).PosSemidef) :
+variable [IsProperStar R]
+
+private lemma le_antisymm_aux {A : Matrix n n R} (h₁ : A.PosSemidef) (h₂ : (-A).PosSemidef) :
     A = 0 := by
   classical
   ext i j
@@ -69,17 +73,18 @@ private lemma le_antisymm_aux {A : Matrix n n 𝕜} (h₁ : A.PosSemidef) (h₂ 
   have h2 := h₂.2 (.single i 1 + .single j (A j i))
   simp [Finsupp.sum_add_index, mul_add, add_mul,
       -neg_add_rev, hdiag, ← h₁.1.apply j i, -RCLike.star_def] at *
-  simpa using le_antisymm h2 h1
+  simpa [add_eq_zero_iff_of_nonneg, mul_star_self_nonneg] using le_antisymm h2 h1
 
 /-- The partial order on matrices given by `A ≤ B := (B - A).PosSemidef`. -/
-abbrev instPartialOrder : PartialOrder (Matrix n n 𝕜) where
+abbrev instPartialOrder : PartialOrder (Matrix n n R) where
   le_antisymm A B h₁ h₂ := by
     simpa [sub_eq_zero, eq_comm] using le_antisymm_aux h₁
      (by simpa only [← neg_sub B, le_iff] using h₂)
 
 scoped[MatrixOrder] attribute [instance] Matrix.instPartialOrder
 
-lemma instIsOrderedAddMonoid : IsOrderedAddMonoid (Matrix n n 𝕜) where
+omit [IsProperStar R] in
+lemma instIsOrderedAddMonoid : IsOrderedAddMonoid (Matrix n n R) where
   add_le_add_left _ _ _ _ := by rwa [le_iff, add_sub_add_right_eq_sub]
 
 scoped[MatrixOrder] attribute [instance] Matrix.instIsOrderedAddMonoid
@@ -88,7 +93,8 @@ scoped[MatrixOrder] attribute [instance] Matrix.instIsOrderedAddMonoid
 lemma posSemidef_is_closed : IsClosed {A : Matrix n n 𝕜 | A.PosSemidef} :=
   isClosed_setOfPred_posSemidef
 
-lemma instOrderClosedTopology : OrderClosedTopology (Matrix n n 𝕜) where
+lemma instOrderClosedTopology [TopologicalSpace R] [IsTopologicalRing R] [ContinuousStar R]
+    [OrderClosedTopology R] : OrderClosedTopology (Matrix n n R) where
   isClosed_le' := isClosed_le_of_isClosed_nonneg <| by
     simpa [nonneg_iff_posSemidef] using isClosed_setOfPred_posSemidef
 
