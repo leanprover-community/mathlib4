@@ -61,6 +61,6 @@ theorem star_smul (r : R) (x : CliffordAlgebra Q) : star (r • x) = r • star 
 @[simp]
 theorem star_algebraMap (r : R) :
     star (algebraMap R (CliffordAlgebra Q) r) = algebraMap R (CliffordAlgebra Q) r := by
-  rw [star_def, involute.commutes, reverse_algebraMap]
+  rw [star_def, involute.commutes, CliffordAlgebra.reverse_algebraMap]
 
 end CliffordAlgebra

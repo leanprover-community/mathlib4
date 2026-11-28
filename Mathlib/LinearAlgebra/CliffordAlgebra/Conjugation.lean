@@ -104,17 +104,17 @@ def reverse : CliffordAlgebra Q →ₗ[R] CliffordAlgebra Q :=
 theorem reverse_ι (m : M) : reverse (ι Q m) = ι Q m := by simp [reverse]
 
 @[simp]
-theorem reverse_algebraMap (r : R) :
+protected theorem reverse_algebraMap (r : R) :
     reverse (algebraMap R (CliffordAlgebra Q) r) = algebraMap R _ r :=
   op_injective <| reverseOp.commutes r
 
-@[deprecated (since := "2026-11-27")] alias reverse.commutes := reverse_algebraMap
+@[deprecated (since := "2026-11-27")] alias reverse.commutes := CliffordAlgebra.reverse_algebraMap
 
 @[simp]
-theorem reverse_one : reverse (1 : CliffordAlgebra Q) = 1 :=
+protected theorem reverse_one : reverse (1 : CliffordAlgebra Q) = 1 :=
   op_injective (map_one reverseOp)
 
-@[deprecated (since := "2026-11-27")] protected alias reverse.map_one := reverse_one
+@[deprecated (since := "2026-11-27")] protected alias reverse.map_one := CliffordAlgebra.reverse_one
 
 @[simp]
 theorem reverse_mul (a b : CliffordAlgebra Q) :
