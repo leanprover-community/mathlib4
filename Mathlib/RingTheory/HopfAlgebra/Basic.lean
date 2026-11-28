@@ -141,13 +141,13 @@ def hopfAlgebra (e : A ≃ₐc[R] B) : HopfAlgebra R A where
   mul_antipode_rTensor_comul := by
     ext a
     refine EquivLike.injective e ?_
-    simpa [← (ℛ R a).eq, map_sum, AlgHomClass.commutes, CoalgHomClass.counit_comp_apply] using
-      sum_antipode_mul_eq_algebraMap_counit ((ℛ R a).induced e)
+    simpa [← (ℛ R a).eq, AlgHomClass.commutes] using
+      sum_antipode_mul_eq_algebraMap_counit <| (ℛ R a).induced e.toCoalgHom
   mul_antipode_lTensor_comul := by
     ext a
     refine EquivLike.injective e ?_
-    simpa [← (ℛ R a).eq, map_sum, AlgHomClass.commutes, CoalgHomClass.counit_comp_apply] using
-      sum_mul_antipode_eq_algebraMap_counit ((ℛ R a).induced e)
+    simpa [← (ℛ R a).eq, AlgHomClass.commutes] using
+      sum_mul_antipode_eq_algebraMap_counit <| (ℛ R a).induced e.toCoalgHom
 
 end BialgEquiv
 
