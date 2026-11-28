@@ -164,8 +164,8 @@ def Config.getAggregators (cfg : Config) (pkg : Lake.Package)
       pure aggs
   return aggs.qsort (·.lt ·)
 
-/-- Writes an `Aggregator`, printing logs to stdout. Returns `true` if it performed an update and
-`false` if the resulting file was unchanged. -/
+/-- Generates and writes an `Aggregator` file to disk, printing logs to stdout. Returns `true` if
+it performed an update and `false` if the resulting file was unchanged. -/
 def Aggregator.write (cfg : Config)
     (git : Bool) (check : Bool) (forceModule : Bool) (clobber : Bool)
     (agg : Aggregator) : IO Bool := do
