@@ -51,6 +51,8 @@ The space `lp E p` is the subtype of elements of `Î  i, E i` which satisfy `Memâ
   three exponents satisfying `1 / r = 1 / p + 1 / q`)
 -/
 
+set_option linter.style.longFile 1700
+
 @[expose] public section
 
 noncomputable section
