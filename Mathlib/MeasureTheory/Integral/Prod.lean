@@ -557,22 +557,21 @@ section ContinuousLinearMap
 variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {mE : MeasurableSpace E}
   [NormedAddCommGroup F] [NormedSpace ℝ F] {mF : MeasurableSpace F}
   [NormedAddCommGroup G] [NormedSpace ℝ G]
-  {μ : Measure E} [IsProbabilityMeasure μ] {ν : Measure F} [IsProbabilityMeasure ν]
-  {L : E × F →L[ℝ] G}
+  {μ : Measure E} {ν : Measure F} {L : E × F →L[ℝ] G}
 
-lemma integrable_continuousLinearMap_prod'
+lemma integrable_continuousLinearMap_prod' [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (hLμ : Integrable (L.comp (.inl ℝ E F)) μ) (hLν : Integrable (L.comp (.inr ℝ E F)) ν) :
     Integrable L (μ.prod ν) := by
   change Integrable (fun v ↦ L v) (μ.prod ν)
   simp_rw [← L.comp_inl_add_comp_inr]
   exact (hLμ.comp_fst ν).add (hLν.comp_snd μ)
 
-lemma integrable_continuousLinearMap_prod (hμ : Integrable id μ) (hν : Integrable id ν) :
-    Integrable L (μ.prod ν) :=
+lemma integrable_continuousLinearMap_prod [IsFiniteMeasure μ] [IsFiniteMeasure ν]
+    (hμ : Integrable id μ) (hν : Integrable id ν) : Integrable L (μ.prod ν) :=
   integrable_continuousLinearMap_prod' (ContinuousLinearMap.integrable_comp _ hμ)
     (ContinuousLinearMap.integrable_comp _ hν)
 
-variable [CompleteSpace G]
+variable [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] [CompleteSpace G]
 
 lemma integral_continuousLinearMap_prod'
     (hLμ : Integrable (L.comp (.inl ℝ E F)) μ) (hLν : Integrable (L.comp (.inr ℝ E F)) ν) :
