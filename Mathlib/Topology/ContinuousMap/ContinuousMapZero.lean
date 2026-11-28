@@ -415,64 +415,28 @@ end Ring
 section OfFun
 
 variable [DiscreteTopology X] [DecidableEq X]
+variable [CommSemiring R] [IsTopologicalSemiring R] [StarRing R] [ContinuousStar R]
 
+variable (R) in
 /-- A function `f : X → R` on a discrete space `X`, as an element of `C(X, R)₀` by setting its
-value at `0` to `0`. -/
-noncomputable def ofFun [Zero R] (f : X → R) : C(X, R)₀ where
-  toFun := Function.update f 0 0
-  map_zero' := by simp
-
-@[simp]
-lemma ofFun_apply [Zero R] (f : X → R) (x : X) :
-    ofFun f x = Function.update f 0 0 x :=
-  rfl
-
-lemma ofFun_zero [Zero R] : ofFun (0 : X → R) = 0 := by
-  ext x
-  by_cases hx : x = 0 <;> simp [hx]
-
-lemma ofFun_add [AddZeroClass R] [ContinuousAdd R] (f g : X → R) :
-    ofFun (f + g) = ofFun f + ofFun g := by
-  ext x
-  by_cases hx : x = 0 <;> simp [hx]
-
-lemma ofFun_neg [NegZeroClass R] [ContinuousNeg R] (f : X → R) : ofFun (-f) = -ofFun f := by
-  ext x
-  by_cases hx : x = 0 <;> simp [hx]
-
-lemma ofFun_sub [SubNegZeroMonoid R] [ContinuousSub R] (f g : X → R) :
-    ofFun (f - g) = ofFun f - ofFun g := by
-  ext x
-  by_cases hx : x = 0 <;> simp [hx]
-
-lemma ofFun_mul [MulZeroClass R] [ContinuousMul R] (f g : X → R) :
-    ofFun (f * g) = ofFun f * ofFun g := by
-  ext x
-  by_cases hx : x = 0 <;> simp [hx]
-
-lemma ofFun_smul {M : Type*} [Zero R] [SMulZeroClass M R] [ContinuousConstSMul M R]
-    (c : M) (f : X → R) : ofFun (c • f) = c • ofFun f := by
-  ext x
-  by_cases hx : x = 0 <;> simp [hx]
-
-lemma ofFun_star [CommSemiring R] [IsTopologicalSemiring R] [StarRing R] [ContinuousStar R]
-    (f : X → R) : ofFun (star f) = star (ofFun f) := by
-  ext x
-  by_cases hx : x = 0 <;> simp [hx]
-
-/-- `ContinuousMapZero.ofFun` as a non-unital star algebra homomorphism.
+value at `0` to `0`, bundled as a non-unital star algebra homomorphism.
 
 Since `C(X, R)₀` is designed to be used only with the non-unital continuous functional calculus,
 we only provide the bundling as a `NonUnitalStarAlgHom`. -/
-@[simps]
-noncomputable def ofFunNonUnitalStarAlgHom [CommSemiring R] [IsTopologicalSemiring R] [StarRing R]
-    [ContinuousStar R] : (X → R) →⋆ₙₐ[R] C(X, R)₀ where
-  toFun := ofFun
-  map_smul' := ofFun_smul
-  map_zero' := ofFun_zero
-  map_add' := ofFun_add
-  map_mul' := ofFun_mul
-  map_star' := ofFun_star
+noncomputable def ofFun : (X → R) →⋆ₙₐ[R] C(X, R)₀ where
+  toFun f :=
+    { toFun := Function.update f 0 0
+      map_zero' := by simp }
+  map_smul' c f := by ext x; by_cases hx : x = 0 <;> simp [hx]
+  map_zero' := by ext x; by_cases hx : x = 0 <;> simp [hx]
+  map_add' f g := by ext x; by_cases hx : x = 0 <;> simp [hx]
+  map_mul' f g := by ext x; by_cases hx : x = 0 <;> simp [hx]
+  map_star' f := by ext x; by_cases hx : x = 0 <;> simp [hx]
+
+@[simp]
+lemma ofFun_apply (f : X → R) (x : X) :
+    ofFun R f x = Function.update f 0 0 x :=
+  rfl
 
 end OfFun
 
