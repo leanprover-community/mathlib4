@@ -460,6 +460,20 @@ lemma ofFun_star [CommSemiring R] [IsTopologicalSemiring R] [StarRing R] [Contin
   ext x
   by_cases hx : x = 0 <;> simp [hx]
 
+/-- `ContinuousMapZero.ofFun` as a non-unital star algebra homomorphism.
+
+Since `C(X, R)₀` is designed to be used only with the non-unital continuous functional calculus,
+we only provide the bundling as a `NonUnitalStarAlgHom`. -/
+@[simps]
+noncomputable def ofFunNonUnitalStarAlgHom [CommSemiring R] [IsTopologicalSemiring R] [StarRing R]
+    [ContinuousStar R] : (X → R) →⋆ₙₐ[R] C(X, R)₀ where
+  toFun := ofFun
+  map_smul' := ofFun_smul
+  map_zero' := ofFun_zero
+  map_add' := ofFun_add
+  map_mul' := ofFun_mul
+  map_star' := ofFun_star
+
 end OfFun
 
 end Algebra
