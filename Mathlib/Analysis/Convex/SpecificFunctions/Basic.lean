@@ -208,7 +208,7 @@ theorem convexOn_rpow {p : ℝ} (hp : 1 ≤ p) : ConvexOn ℝ (Ici 0) fun x : �
   exact (strictConvexOn_rpow hp).convexOn
 
 theorem StrictConvexOn.rpow_of_neg {p : ℝ} (hp : p < 0) :
-    StrictConvexOn ℝ (Set.Ioi 0) fun x : ℝ ↦ x ^ p := by
+    StrictConvexOn ℝ (Ioi 0) fun x : ℝ ↦ x ^ p := by
   apply strictConvexOn_of_slope_strict_mono_adjacent (convex_Ioi 0)
   intro x y z (hx : 0 < x) (hz : 0 < z) hxy hyz
   have hy := hx.trans hxy
@@ -229,7 +229,7 @@ theorem StrictConvexOn.rpow_of_neg {p : ℝ} (hp : p < 0) :
     field_simp at this
     grind
 
-theorem ConvexOn.rpow_of_neg {p : ℝ} (hp : p ≤ 0) : ConvexOn ℝ (Set.Ioi 0) fun x : ℝ ↦ x ^ p := by
+theorem ConvexOn.rpow_of_neg {p : ℝ} (hp : p ≤ 0) : ConvexOn ℝ (Ioi 0) fun x : ℝ ↦ x ^ p := by
   rcases hp.eq_or_lt with rfl | hp
   · simpa using convexOn_const 1 (convex_Ioi 0)
   exact (StrictConvexOn.rpow_of_neg hp).convexOn
