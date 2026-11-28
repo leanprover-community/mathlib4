@@ -303,34 +303,34 @@ instance instIsScalarTower {M N : Type*} [SMulZeroClass M R] [ContinuousConstSMu
 
 end AddCommMonoid
 
-section Single
+section OfFun
 
 variable [DiscreteTopology X] [DecidableEq X]
 
-/-- The analogue of `Pi.single i x` in `C(X, R)₀` for a discrete space `X`: the function which is
-`x` at `i` and `0` elsewhere, except that it is always `0` at `0` (so `single 0 x = 0`). -/
-noncomputable def single [Zero R] (i : X) (x : R) : C(X, R)₀ where
-  toFun j := if j = 0 then 0 else (Pi.single i x : X → R) j
+/-- A function `f : X → R` on a discrete space `X`, as an element of `C(X, R)₀` by setting its
+value at `0` to `0`. -/
+noncomputable def ofFun [Zero R] (f : X → R) : C(X, R)₀ where
+  toFun := Function.update f 0 0
   map_zero' := by simp
 
 @[simp]
-lemma single_apply [Zero R] (i : X) (x : R) (j : X) :
-    single i x j = if j = 0 then 0 else (Pi.single i x : X → R) j :=
+lemma ofFun_apply [Zero R] (f : X → R) (x : X) :
+    ofFun f x = Function.update f 0 0 x :=
   rfl
 
-lemma smul_single {M : Type*} [Zero R] [SMulZeroClass M R] [ContinuousConstSMul M R]
-    (c : M) (i : X) (x : R) : c • single i x = single i (c • x) := by
-  ext j
-  by_cases hj : j = 0 <;> by_cases hi : j = i <;> simp [hj, hi]
+lemma ofFun_smul {M : Type*} [Zero R] [SMulZeroClass M R] [ContinuousConstSMul M R]
+    (c : M) (f : X → R) : ofFun (c • f) = c • ofFun f := by
+  ext x
+  by_cases hx : x = 0 <;> simp [hx]
 
 /-- A function in `C(X, R)₀` on a finite discrete space is the sum of its values placed at each
 point. -/
-lemma univ_sum_single [Fintype X] [AddCommMonoid R] [ContinuousAdd R] (f : C(X, R)₀) :
-    ∑ i, single i (f i) = f := by
-  ext j
-  by_cases hj : j = 0 <;> simp [hj, Pi.single_apply]
+lemma univ_sum_ofFun_single [Fintype X] [AddCommMonoid R] [ContinuousAdd R] (f : C(X, R)₀) :
+    ∑ i, ofFun (Pi.single i (f i)) = f := by
+  ext x
+  by_cases hx : x = 0 <;> simp [hx, Pi.single_apply]
 
-end Single
+end OfFun
 
 section AddCommGroup
 
