@@ -17,6 +17,8 @@ open Lean System.FilePath
 
 namespace Mathlib.Scripts.MkAll
 
+open MkAll
+
 /-- The (persistent) config for a given package. (Not to be confused with the flag values provided
 to `mk_all`, which are handled elsewhere.) We may read this from JSON in the future. -/
 structure Config where
@@ -100,23 +102,14 @@ protected def mkM (name : Name) (lib : Lake.LeanLib) (aggOrigin : String) :
       directory at path:\n  {agg.dir}"
   return agg
 
-/-- Makes an array of `Aggregator`s for the roots of the given `LeanLib` which have directories.
-Skips those for which no directory exists. -/
-def ofLeanLib (lib : Lake.LeanLib) : IO (Array Aggregator) :=
-  lib.roots.filterMapM fun name => do
-    let agg := { name, lib, realLibSrcDir := ← IO.FS.realPath lib.srcDir : Aggregator }
-    if ← agg.dir.isDir then return agg else return none
-
 /-- Whether the `Aggregator` must be a `module`. -/
 def needsModule : Bool := a.lib.requiresModuleSystem && !a.lib.allowNonModules
-
-end Aggregator
 
 /-- Given a putative aggregator `name`, finds the `Aggregator` associated with it. Errors if it does
 not already have a corresponding directory (but allows the aggregator module itself to not exist).
 `aggOrigin : String` is used in the parenthetical `(from {aggOrigin})` to provide better error
 messages. -/
-def findAggregator (pkg : Lake.Package) (name : Name) (aggOrigin : String) : IO Aggregator := do
+def ofModuleName (pkg : Lake.Package) (name : Name) (aggOrigin : String) : IO Aggregator := do
   -- Note that `isLocalModule` doesn't actually check that a module exists, just that the name
   -- *could* be a module built by this library. This includes modules not imported in the
   -- aggregator.
@@ -127,14 +120,23 @@ def findAggregator (pkg : Lake.Package) (name : Name) (aggOrigin : String) : IO 
       {String.join <| pkg.leanLibs.toList.map (s!"\n  {·.name.toString (escape := false)}")}"
   Aggregator.mkM name lib (aggOrigin := aggOrigin)
 
+end Aggregator
+
+/-- Makes an array of `Aggregator`s for the roots of the given `LeanLib` which have directories.
+Skips those for which no directory exists. -/
+def Lake.LeanLib.toAggregators (lib : Lake.LeanLib) : IO (Array Aggregator) :=
+  lib.roots.filterMapM fun name => do
+    let agg := { name, lib, realLibSrcDir := ← IO.FS.realPath lib.srcDir : Aggregator }
+    if ← agg.dir.isDir then return agg else return none
+
 /-- Make the array of aggregators from the `--lib` flag. -/
 def mkOnlyAggregators (pkg : Lake.Package) (only : Array String) : IO (Array Aggregator) := do
   let mut aggs := #[]
   for agg in only do
     if let some lib := pkg.leanLibs.findRev? (agg == ·.name.toString (escape := false)) then
-      let libRoots ← Aggregator.ofLeanLib lib
+      let libRoots ← lib.toAggregators
       unless libRoots.isEmpty do
-        aggs := aggs ++ (← Aggregator.ofLeanLib lib)
+        aggs := aggs ++ (← lib.toAggregators)
         continue
     -- Fall through to see if this is a module-style aggregator, not a `lean_lib`
     let name := agg.toName
@@ -142,7 +144,7 @@ def mkOnlyAggregators (pkg : Lake.Package) (only : Array String) : IO (Array Agg
       throw <| IO.userError s!"`{agg}` (from `--lib`) is neither a valid `lean_lib` nor a \
         valid module name."
     -- Add `only`s that are in libs but are not libs
-    aggs := aggs.push <|← findAggregator pkg agg.toName (aggOrigin := "`--lib`")
+    aggs := aggs.push <|← Aggregator.ofModuleName pkg agg.toName (aggOrigin := "`--lib`")
   return aggs
 
 /-- Returns the `Aggregator`s to process, with the aggregators that may be included as imports in
@@ -155,9 +157,9 @@ def Config.getAggregators (cfg : Config) (pkg : Lake.Package)
       mkOnlyAggregators pkg only
     else
       let libs ← cfg.mkAllLibs pkg
-      let mut aggs ← libs.flatMapM Aggregator.ofLeanLib
+      let mut aggs ← libs.flatMapM (·.toAggregators)
       for name in cfg.extraAggregatorModules do
-        aggs := aggs.push <|← findAggregator pkg name
+        aggs := aggs.push <|← Aggregator.ofModuleName pkg name
           (aggOrigin := "the `mk_all` config's `extraAggregatorModules")
       pure aggs
   return aggs.qsort (·.lt ·)
