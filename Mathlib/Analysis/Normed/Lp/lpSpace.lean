@@ -766,11 +766,11 @@ instance [∀ i, Module 𝕜ᵐᵒᵖ (E i)] [∀ i, IsBoundedSMul 𝕜ᵐᵒᵖ
   FunLike.isCentralScalar
 
 theorem range_coeLinearMap_mono {p q : ℝ≥0∞} (hpq : q ≤ p) :
-    (FunLike.coeLinearMap 𝕜 (lp E q) α E).range ≤ (FunLike.coeLinearMap 𝕜 (lp E p) α E).range :=
+    (FunLike.coeLinearMap 𝕜 (lp E q)).range ≤ (FunLike.coeLinearMap 𝕜 (lp E p)).range :=
   lp.range_coeAddMonoidHom_mono hpq
 
 theorem monotone_range_coeLinearMap :
-    Monotone fun p ↦ (FunLike.coeLinearMap 𝕜 (lp E p) α E).range :=
+    Monotone fun p ↦ (FunLike.coeLinearMap 𝕜 (lp E p)).range :=
   fun _ _ ↦ range_coeLinearMap_mono
 
 @[deprecated Memℓp.const_smul +typeChanged (since := "2026-11-27")]
@@ -779,12 +779,12 @@ theorem mem_lp_const_smul (c : 𝕜) (f : lp E p) : Memℓp (c • ⇑f) p :=
 
 variable (𝕜 E p) in
 /-- The `𝕜`-submodule of elements of `Π i, E i` whose `lp` norm is finite. -/
-@[deprecated "use `LinearMap.range (FunLike.coeLinearMap 𝕜 (lp E p) α E)`"
+@[deprecated "use `LinearMap.range (FunLike.coeLinearMap 𝕜 (lp E p))`"
   (since := "2026-11-27")]
 def _root_.lpSubmodule : Submodule 𝕜 (Π i, E i) :=
-  LinearMap.range (FunLike.coeLinearMap 𝕜 (lp E p) α E)
+  LinearMap.range (FunLike.coeLinearMap 𝕜 (lp E p))
 
-@[deprecated "use `LinearMap.range (FunLike.coeLinearMap 𝕜 (lp E p) α E)`"
+@[deprecated "use `LinearMap.range (FunLike.coeLinearMap 𝕜 (lp E p))`"
   (since := "2026-11-27")]
 theorem coe_lpSubmodule :
     (lpSubmodule 𝕜 E p).toAddSubgroup = (FunLike.coeAddMonoidHom (lp E p) α E).range :=

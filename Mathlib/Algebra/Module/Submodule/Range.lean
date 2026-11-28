@@ -512,7 +512,7 @@ variable {R F α : Type*} {β : α → Type*} [DFunLike F α β] {f : (a : α) �
 @[simp high]
 theorem mem_range_coeLinearMap [Semiring R] [AddCommMonoid F] [∀ a, AddCommMonoid (β a)]
     [Module R F] [∀ a, Module R (β a)] [IsAddApply F] [IsSMulApply R F] :
-    f ∈ (coeLinearMap R F α β).range ↔ f ∈ Set.range ((⇑) : F → (a : α) → β a) :=
+    f ∈ (coeLinearMap R F).range ↔ f ∈ Set.range ((⇑) : F → (a : α) → β a) :=
   Iff.rfl
 
 end FunLike
