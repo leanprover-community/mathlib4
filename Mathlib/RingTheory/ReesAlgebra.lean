@@ -77,7 +77,7 @@ lemma mem_reesAlgebra_iff_support [AddMonoid ι] [SetLike.GradedMonoid F]
   rw [Finsupp.notMem_support_iff.mp hi]
   exact Submodule.zero_mem (F i)
 
-theorem reesAlgebra.single_mem [AddMonoid ι] [SetLike.GradedMonoid F] (i : ι) (r : A) :
+lemma reesAlgebra.single_mem [AddMonoid ι] [SetLike.GradedMonoid F] (i : ι) (r : A) :
     AddMonoidAlgebra.single i r ∈ reesAlgebra F ↔ r ∈ F i := by
   rw [mem_reesAlgebra_iff]
   constructor
@@ -116,7 +116,7 @@ variable [CommRing R] (I : Ideal R)
 
 open Polynomial
 
-theorem reesAlgebra.monomial_mem {I : Ideal R} {i : ℕ} {r : R} :
+lemma reesAlgebra.monomial_mem {I : Ideal R} {i : ℕ} {r : R} :
     monomial i r ∈ reesAlgebra I.toGradedMonoid ↔ r ∈ I ^ i := by
   simp [monomial, reesAlgebra.single_mem, Ideal.toGradedMonoid]
 
@@ -131,7 +131,7 @@ lemma reesAlgebra.as_sum_support {I : Ideal R} (f : reesAlgebra I.toGradedMonoid
   have : f.val.coeff.support = support f.val := Finset.eq_of_veq rfl
   simpa [this] using Polynomial.as_sum_support f.val
 
-theorem monomial_mem_adjoin_monomial {I : Ideal R} {n : ℕ} {r : R} (hr : r ∈ I ^ n) :
+lemma monomial_mem_adjoin_monomial {I : Ideal R} {n : ℕ} {r : R} (hr : r ∈ I ^ n) :
     monomial n r ∈ Algebra.adjoin R (Submodule.map (monomial 1 : R →ₗ[R] R[X]) I : Set R[X]) := by
   induction n generalizing r with
   | zero => exact Subalgebra.algebraMap_mem _ _
@@ -145,7 +145,7 @@ theorem monomial_mem_adjoin_monomial {I : Ideal R} {n : ℕ} {r : R} (hr : r ∈
       rw [map_add]
       exact Subalgebra.add_mem _ hx hy
 
-theorem adjoin_monomial_eq_reesAlgebra :
+lemma adjoin_monomial_eq_reesAlgebra :
     Algebra.adjoin R (Submodule.map (monomial 1 : R →ₗ[R] R[X]) I : Set R[X]) =
       reesAlgebra I.toGradedMonoid := by
   apply le_antisymm
@@ -160,7 +160,7 @@ theorem adjoin_monomial_eq_reesAlgebra :
 
 variable {I}
 
-theorem reesAlgebra.fg (hI : I.FG) : (reesAlgebra I.toGradedMonoid).FG := by
+lemma reesAlgebra.fg (hI : I.FG) : (reesAlgebra I.toGradedMonoid).FG := by
   classical
     obtain ⟨s, hs⟩ := hI
     rw [← adjoin_monomial_eq_reesAlgebra, ← hs]
