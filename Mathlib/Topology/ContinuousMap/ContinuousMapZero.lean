@@ -303,35 +303,6 @@ instance instIsScalarTower {M N : Type*} [SMulZeroClass M R] [ContinuousConstSMu
 
 end AddCommMonoid
 
-section OfFun
-
-variable [DiscreteTopology X] [DecidableEq X]
-
-/-- A function `f : X → R` on a discrete space `X`, as an element of `C(X, R)₀` by setting its
-value at `0` to `0`. -/
-noncomputable def ofFun [Zero R] (f : X → R) : C(X, R)₀ where
-  toFun := Function.update f 0 0
-  map_zero' := by simp
-
-@[simp]
-lemma ofFun_apply [Zero R] (f : X → R) (x : X) :
-    ofFun f x = Function.update f 0 0 x :=
-  rfl
-
-lemma ofFun_smul {M : Type*} [Zero R] [SMulZeroClass M R] [ContinuousConstSMul M R]
-    (c : M) (f : X → R) : ofFun (c • f) = c • ofFun f := by
-  ext x
-  by_cases hx : x = 0 <;> simp [hx]
-
-/-- A function in `C(X, R)₀` on a finite discrete space is the sum of its values placed at each
-point. -/
-lemma univ_sum_ofFun_single [Fintype X] [AddCommMonoid R] [ContinuousAdd R] (f : C(X, R)₀) :
-    ∑ i, ofFun (Pi.single i (f i)) = f := by
-  ext x
-  by_cases hx : x = 0 <;> simp [hx, Pi.single_apply]
-
-end OfFun
-
 section AddCommGroup
 
 variable [AddCommGroup R] [IsTopologicalAddGroup R]
@@ -440,6 +411,56 @@ instance : ContinuousNeg C(X, R)₀ where
     exact continuous_neg.comp continuous_induced_dom
 
 end Ring
+
+section OfFun
+
+variable [DiscreteTopology X] [DecidableEq X]
+
+/-- A function `f : X → R` on a discrete space `X`, as an element of `C(X, R)₀` by setting its
+value at `0` to `0`. -/
+noncomputable def ofFun [Zero R] (f : X → R) : C(X, R)₀ where
+  toFun := Function.update f 0 0
+  map_zero' := by simp
+
+@[simp]
+lemma ofFun_apply [Zero R] (f : X → R) (x : X) :
+    ofFun f x = Function.update f 0 0 x :=
+  rfl
+
+lemma ofFun_zero [Zero R] : ofFun (0 : X → R) = 0 := by
+  ext x
+  by_cases hx : x = 0 <;> simp [hx]
+
+lemma ofFun_add [AddZeroClass R] [ContinuousAdd R] (f g : X → R) :
+    ofFun (f + g) = ofFun f + ofFun g := by
+  ext x
+  by_cases hx : x = 0 <;> simp [hx]
+
+lemma ofFun_neg [NegZeroClass R] [ContinuousNeg R] (f : X → R) : ofFun (-f) = -ofFun f := by
+  ext x
+  by_cases hx : x = 0 <;> simp [hx]
+
+lemma ofFun_sub [SubNegZeroMonoid R] [ContinuousSub R] (f g : X → R) :
+    ofFun (f - g) = ofFun f - ofFun g := by
+  ext x
+  by_cases hx : x = 0 <;> simp [hx]
+
+lemma ofFun_mul [MulZeroClass R] [ContinuousMul R] (f g : X → R) :
+    ofFun (f * g) = ofFun f * ofFun g := by
+  ext x
+  by_cases hx : x = 0 <;> simp [hx]
+
+lemma ofFun_smul {M : Type*} [Zero R] [SMulZeroClass M R] [ContinuousConstSMul M R]
+    (c : M) (f : X → R) : ofFun (c • f) = c • ofFun f := by
+  ext x
+  by_cases hx : x = 0 <;> simp [hx]
+
+lemma ofFun_star [CommSemiring R] [IsTopologicalSemiring R] [StarRing R] [ContinuousStar R]
+    (f : X → R) : ofFun (star f) = star (ofFun f) := by
+  ext x
+  by_cases hx : x = 0 <;> simp [hx]
+
+end OfFun
 
 end Algebra
 
