@@ -446,10 +446,27 @@ instance : IsScott Prop univ :=
 
 end CompleteLinearOrder
 
+theorem isOpen_iff_scottContinuousOn_mem [Preorder α] [TopologicalSpace α] {D : Set (Set α)}
+    [IsScott α D] (h : ∀ a b, a ≤ b → {a, b} ∈ D) {s : Set α} :
+    IsOpen s ↔ ScottContinuousOn D (· ∈ s) := by
+  rw [scottContinuousOn_iff_continuous h, isOpen_iff_continuous_mem]
+
 lemma isOpen_iff_scottContinuous_mem [Preorder α] {s : Set α} [TopologicalSpace α]
-    [IsScott α univ] : IsOpen s ↔ ScottContinuous fun x ↦ x ∈ s := by
-  rw [← scottContinuousOn_univ, scottContinuousOn_iff_continuous (fun _ _ _ ↦ by trivial)]
-  exact isOpen_iff_continuous_mem
+    [IsScott α univ] : IsOpen s ↔ ScottContinuous (· ∈ s) := by
+  rw [scottContinuous_iff_continuous, isOpen_iff_continuous_mem]
+
+-- TODO: reprove without topology and move to `Mathlib.Order.DirSupClosed`
+theorem scottContinuousOn_mem_right_iff [Preorder α] {D : Set (Set α)}
+    (h : ∀ a b, a ≤ b → {a, b} ∈ D) {s : Set α} :
+    ScottContinuousOn D (· ∈ s) ↔ IsUpperSet s ∧ DirSupInaccOn D s :=
+  let := scott α D
+  have : IsScott α D := ⟨rfl⟩
+  isOpen_iff_scottContinuousOn_mem h |>.symm.trans isOpen_iff_isUpperSet_and_dirSupInaccOn
+
+-- TODO: reprove without topology and move to `Mathlib.Order.DirSupClosed`
+theorem scottContinuous_mem_right_iff [Preorder α] {s : Set α} :
+    ScottContinuous (· ∈ s) ↔ IsUpperSet s ∧ DirSupInacc s := by
+  simp [← scottContinuousOn_univ, scottContinuousOn_mem_right_iff]
 
 end IsScott
 
