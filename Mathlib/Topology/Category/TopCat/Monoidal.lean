@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joël Riou
 -/
 module
-
+public import Mathlib.CategoryTheory.ConcreteCategory.Representable
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 public import Mathlib.Topology.Category.TopCat.Limits.Products
 public import Mathlib.Topology.UnitInterval
@@ -183,5 +183,55 @@ lemma ι₁_snd (X : TopCat.{u}) : ι₁ ≫ snd X _ = const 1 := rfl
 
 @[simp]
 lemma ι₁_apply {X : TopCat.{u}} (x : X) : ι₁ x = ⟨x, 1⟩ := rfl
+
+end TopCat
+
+/-!
+Unfortunately, `↥(X ⊗ Y)` is not reducibly def-eq to `↥X × ↥Y`. In some cases the unification hint
+below helps, but most often we need to duplicate API over from `Prod`.  Similar statements hold
+for `𝟙_ TopCat` as well.
+-/
+namespace TopCat
+
+open CategoryTheory MonoidalCategory SemiCartesianMonoidalCategory Limits Topology
+
+/-- The carrier of `X ⊗ Y` unifies with the product of the carriers. -/
+unif_hint tensorObj_carrier (X₁ X₂ Y₁ Y₂ : TopCat.{u}) where
+X₁ ≟ X₂
+Y₁ ≟ Y₂ ⊢ ↥(X₁ ⊗ Y₁) ≟ (↥X₂ × ↥Y₂)
+
+@[ext]
+lemma tensorObj_ext {X Y : TopCat} (x y : ↥(X ⊗ Y)) (h : x.fst = y.fst) (h' : x.snd = y.snd) :
+    x = y := by
+  fapply Prod.ext
+  exacts [h, h']
+
+@[simp]
+lemma specializes_tensorObj {X Y : TopCat} (x₁ x₂ : ↥X) (y₁ y₂ : ↥Y) :
+    @Specializes ↥(X ⊗ Y) _ (x₁, y₁) (x₂, y₂) ↔ (x₁ ⤳ x₂ ∧ y₁ ⤳ y₂) :=
+  specializes_prod
+
+instance {X Y : TopCat} [Finite X] [Finite Y] : Finite ↥(X ⊗ Y) :=
+  inferInstanceAs <| Finite (↥X × ↥Y)
+
+/-- We choose `of PUnit` as the canonical corepresenting object of the forgetful functor in
+`TopCat`. -/
+@[simps -isSimp]
+def forgetCorepr : ConcreteCategory.ForgetCorepresentableBy (𝟙_ TopCat.{u}) :=
+  { homEquiv := { toFun f := f ⟨⟩, invFun y := TopCat.ofHom <| .const _ y } }
+
+instance : (forget TopCat).IsCorepresentable := forgetCorepr.isCorepresentable
+
+@[simp]
+def homOfElement {X : TopCat.{u}} (x : X) : (𝟙_ TopCat.{u}) ⟶ X := forgetCorepr.homOfElement x
+
+noncomputable instance instUniqueTensorUnit : Unique (𝟙_ TopCat.{u}) :=
+  Equiv.unique
+    (homeoOfIso (IsTerminal.uniqueUpToIso isTerminalTensorUnit TopCat.isTerminalPUnit)).toEquiv
+
+@[reassoc (attr := simp)]
+lemma comp_homOfElement {X Y : TopCat.{u}} (f : X ⟶ 𝟙_ TopCat.{u}) (y : Y) :
+    f ≫ TopCat.homOfElement y = ConcreteCategory.ofHom (.const X y) := by
+  ext; simp [Hom.hom]
 
 end TopCat

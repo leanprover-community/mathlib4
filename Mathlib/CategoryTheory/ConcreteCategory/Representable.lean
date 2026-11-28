@@ -5,8 +5,8 @@ Authors: Dagur Asgeirsson, Robert Maxton
 -/
 module
 
-public import Mathlib.CategoryTheory.ChosenRepresentation
 public import Mathlib.CategoryTheory.ConcreteCategory.Forget
+public import Mathlib.CategoryTheory.HomOfElement
 public import Mathlib.CategoryTheory.Yoneda
 
 set_option doc.verso true
@@ -37,54 +37,68 @@ lemma homEquiv'_comp {X X' : C} (f : X ⟶ X') (g : X' ⟶ Y) :
 
 end CategoryTheory.Functor.RepresentableBy
 
--- For now, we just repeat everything derived from `ChosenCorepresentation` for the special case
--- when the functor is the forgetful functor, because `CC` and `FC` are not always reducibly def-eq
--- to `(forget C).obj`, `.map`.
+/-!
+For now, we just repeat everything derived from `CorepresentableBy` for the special case
+when the functor is the forgetful functor, because the `simp` discrimination tree will generally
+not recognize `CC` and `FC` as the same as `(forget C).obj` and `.map`.
+
+In particular, that includes `CorepresentableBy` itself, of which we make a specialized `abbrev`
+so that we can have both dot-projection notation and directly specify the types of its API lemmata.
+-/
+
+
 universe w v u
 
 namespace CategoryTheory.ConcreteCategory
 
 variable {C : Type u} [Category.{v} C] {FC : C → C → Type*} {CC : C → Type w}
-  [∀ X Y : C, FunLike (FC X Y) (CC X) (CC Y)] [ConcreteCategory C FC]
-  [c : (forget C).ChosenCorepresentation] {Z Y : C}
+  [∀ X Y : C, FunLike (FC X Y) (CC X) (CC Y)] [ConcreteCategory C FC] (U : C)
+  (fcorep : (forget C).CorepresentableBy U)
+  -- [c : (forget C).ChosenCorepresentation]
+  {Z Y : C}
+
+
+/-- A specialized abbrev for `(forget C).CorepresentableBy U`.  -/
+abbrev ForgetCorepresentableBy := (forget C).CorepresentableBy U
 
 /-- The chosen universal element, that co-represents `𝟙 (forget C).coreprObj`. -/
-def couniv : CC (forget C).coreprObj := c.coreprBy.homEquiv (𝟙 _)
+abbrev couniv : CC U := fcorep.couniv
 
 /-- The unique morphism `(forget C).coreprObj ⟶ Z` corresponding to an element `z : ↥Z`. This
-generalizes the function `fun ⟨⟩ ↦ z` for the case of `PUnit` in `TypeCat`. -/
-def homOfElement (x : CC Z) : (forget C).coreprObj ⟶ Z := c.coreprBy.homEquiv.symm x
+generalizes the function `fun ⟨⟩ ↦ z` from `PUnit` in `TypeCat`. -/
+abbrev homOfElement (z : CC Z) : U ⟶ Z := fcorep.homOfElement z
 
-@[simp] lemma homOfElement_apply (x : CC Z) : homOfElement x couniv = x :=
-  (forget C).map_homOfElement_apply ..
+@[simp] lemma homOfElement_apply (z : CC Z) : fcorep.homOfElement z fcorep.couniv = z :=
+  fcorep.map_homOfElement_apply ..
 
-@[simp] lemma homOfElement_apply' [Unique (CC (forget C).coreprObj)]
-    (x : CC Z) (u : CC (forget C).coreprObj) : homOfElement x u = x :=
-  (forget C).map_homOfElement_apply' x u
+@[simp] lemma homOfElement_apply' [Unique (CC U)]
+    (z : CC Z) (u : CC U) : fcorep.homOfElement z u = z :=
+  fcorep.map_homOfElement_apply' z u
 
-@[simp, reassoc, elementwise (attr := simp)]
-lemma homOfElement_comp (x : CC Z) (g : Z ⟶ Y) : homOfElement x ≫ g = homOfElement (g x) :=
-  c.coreprBy.homEquiv_symm_comp ..
+@[simp, reassoc, elementwise nosimp (attr := simp)]
+lemma homOfElement_comp (x : CC Z) (g : Z ⟶ Y) :
+    fcorep.homOfElement x ≫ g = fcorep.homOfElement (g x) :=
+  fcorep.homEquiv_symm_comp ..
 
 lemma homOfElement_injective :
-    Function.Injective (homOfElement : CC Z → ((forget C).coreprObj ⟶ Z)) :=
-  c.coreprBy.homEquiv.symm.injective
+    Function.Injective (fcorep.homOfElement : CC Z → (U ⟶ Z)) :=
+  fcorep.homEquiv.symm.injective
 
-lemma homOfElement_inj {x y : CC Z} : homOfElement x = homOfElement y ↔ x = y := by
-  rw [← c.coreprBy.homEquiv.symm.injective.eq_iff]; rfl
+lemma homOfElement_inj {x y : CC Z} : fcorep.homOfElement x = fcorep.homOfElement y ↔ x = y := by
+  rw [← fcorep.homEquiv.symm.injective.eq_iff]; rfl
 
-@[simp] lemma homOfElement_couniv : homOfElement (couniv : CC (forget C).coreprObj) = 𝟙 _ := by
-  simp [homOfElement, couniv]
+@[simp] lemma homOfElement_couniv : fcorep.homOfElement fcorep.couniv = 𝟙 _ := by
+  simp
 
 @[ext]
-lemma homOfElement_ext {f g : (forget C).coreprObj ⟶ Z} (h : f couniv = g couniv) : f = g := by
-  replace h := congrArg homOfElement h
+lemma homOfElement_ext {f g : U ⟶ Z} (h : f fcorep.couniv = g fcorep.couniv) : f = g := by
+  replace h := congrArg fcorep.homOfElement h
   simpa [← homOfElement_comp, homOfElement_couniv] using h
 
 /-- When the forgetful functor of a concrete category is corepresentable, pointwise equality of
 morphisms can be tested by composition with `homOfElement`. -/
 lemma hom_ext_iff' {X Y : C} (f g : X ⟶ Y) :
-    f = g ↔ ∀ x : CC X, homOfElement x ≫ f = homOfElement x ≫ g where
+    f = g ↔ ∀ x : CC X, fcorep.homOfElement x ≫ f = fcorep.homOfElement x ≫ g where
   mp h := by simp [h]
   mpr h := by
     simp_rw [homOfElement_comp, homOfElement_inj] at h
@@ -93,7 +107,7 @@ lemma hom_ext_iff' {X Y : C} (f g : X ⟶ Y) :
 /-- When the forgetful functor of a concrete category is corepresentable, equality of morphisms at
 a point can be tested via `homOfElement`. -/
 lemma hom_apply_eq_iff {X Y : C} (f g : X ⟶ Y) (x : CC X) :
-    f x = g x ↔ homOfElement x ≫ f = homOfElement x ≫ g where
+    f x = g x ↔ fcorep.homOfElement x ≫ f = fcorep.homOfElement x ≫ g where
   mp h := by simp [h]
   mpr h := by simp_rw [homOfElement_comp, homOfElement_inj] at h; exact h
 
@@ -101,7 +115,7 @@ alias ⟨_, hom_ext'⟩ := hom_ext_iff'
 
 lemma apply_eq_iff_homOfElement_comp {X Z : C} (f : X ⟶ Z) (g : Y ⟶ Z)
     (x : CC X) (y : CC Y) : f x = g y ↔
-      ConcreteCategory.homOfElement x ≫ f = ConcreteCategory.homOfElement y ≫ g := by
-  simp_rw [ConcreteCategory.homOfElement_comp, ConcreteCategory.homOfElement_inj]
+      fcorep.homOfElement x ≫ f = fcorep.homOfElement y ≫ g := by
+  simp [fcorep.homOfElement_comp, fcorep.homOfElement_inj]
 
 end CategoryTheory.ConcreteCategory
