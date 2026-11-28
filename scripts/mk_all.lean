@@ -92,8 +92,8 @@ def fileName : System.FilePath := modToFilePath a.lib.srcDir a.name "lean"
 def lt (a₁ a₂ : Aggregator) : Bool :=
   a₁.realLibSrcDir == a₂.realLibSrcDir && a₁.name != a₂.name && a₂.name.isPrefixOf a₁.name
 
-/-- Construct an `Aggregator`. Also checks that the aggregator is a path. `aggOrigin : String` is
-used in the parenthetical `(from {aggOrigin})` to provide better error messages. -/
+/-- Construct an `Aggregator`. Also checks that the aggregator is a directory. `aggOrigin : String`
+is used in the parenthetical `(from {aggOrigin})` to provide better error messages. -/
 protected def mkM (name : Name) (lib : Lake.LeanLib) (aggOrigin : String) :
     IO Aggregator := do
   let agg := { name, lib, realLibSrcDir := ← IO.FS.realPath lib.srcDir : Aggregator }
