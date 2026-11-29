@@ -302,14 +302,13 @@ variable {F G : FilteredObject C J} (φ : F ⟶ G)
 lemma isIso_natTrans_of_isIso_quotientFunctor_pred_le
     [IsCodirectedOrder J] [PredOrder J] [IsPredArchimedean J] [Abelian C] [F.IsStronglyConvergent]
     [G.IsStronglyConvergent]
-    (h : ∀ (i : J) (_ : ¬ IsBot i),
-      IsIso ((quotientFunctor (homOfLE (Order.pred_le i))).map φ)) :
+    (h : ∀ (i : J) (_ : ¬ IsMin i), IsIso (φ.mapGr i)) :
     IsIso φ.natTrans := by
   replace h (i : J) :
       IsIso ((quotientFunctor (homOfLE (Order.pred_le i))).map φ) := by
-    by_cases hi : IsBot i
+    by_cases hi : IsMin i
     · let f := homOfLE (Order.pred_le i)
-      have : IsIso f := isIso_homOfLE (le_antisymm (Order.pred_le i) (hi _))
+      have : IsIso f := isIso_homOfLE (Order.pred_eq_iff_isMin.mpr hi)
       exact IsZero.isIso (F.isZero_quotientFunctor_obj f)
         (G.isZero_quotientFunctor_obj f) _
     · exact h _ hi
@@ -335,8 +334,7 @@ lemma isIso_natTrans_of_isIso_quotientFunctor_pred_le
 lemma isIso_of_isIso_quotientFunctor_pred_le
     [IsCodirectedOrder J] [PredOrder J] [IsPredArchimedean J] [Abelian C] [F.IsStronglyConvergent]
     [G.IsStronglyConvergent]
-    (h : ∀ (i : J) (_ : ¬ IsBot i),
-      IsIso ((quotientFunctor (homOfLE (Order.pred_le i))).map φ)) :
+    (h : ∀ (i : J) (_ : ¬ IsMin i), IsIso (φ.mapGr i)) :
     IsIso φ :=
   isIso_of_isIso_natTrans _ (isIso_natTrans_of_isIso_quotientFunctor_pred_le _ h)
 
@@ -347,8 +345,7 @@ end Hom
 lemma isZero_of_isZero_quotientFunctor_pred_le
     [IsCodirectedOrder J] [PredOrder J] [IsPredArchimedean J] [Abelian C]
     (F : FilteredObject C J) [F.IsStronglyConvergent]
-    (h : ∀ (j : J) (_ : ¬ IsBot j),
-      IsZero ((quotientFunctor (homOfLE (Order.pred_le j))).obj F)) :
+    (h : ∀ (j : J) (_ : ¬ IsMin j), IsZero (F.gr j)) :
     IsZero F := by
   let Z : FilteredObject C J := FilteredObject.const.obj 0
   have : Z.IsStronglyConvergent := .of_isZero (isZero_zero C)

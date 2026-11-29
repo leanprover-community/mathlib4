@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.Algebra.Homology.SpectralSequence.PageInfinity
-public import Mathlib.CategoryTheory.Filtration.Basic
+public import Mathlib.CategoryTheory.Filtration.Convergence
 public import Mathlib.Order.Preorder.Finite
 public import Mathlib.Order.SuccPred.Fin
 public import Mathlib.Order.SuccPred.Int
@@ -29,13 +29,13 @@ variable {C : Type*} [Category* C] [Abelian C]
 namespace SpectralSequence
 
 variable {σ : Type*} {α : σ → Type*}
-  [∀ n, LinearOrder (α n)] [∀ n, PredOrder (α n)] [∀ n, IsPredArchimedean (α n)]
+  [∀ n, LinearOrder (α n)]
 
 variable (ι α) in
 structure ConvergenceStripes where
   stripe : ι → σ
-  position (n : σ) (i : α n) (hi : ¬ IsBot i) : ι
-  stripe_position (n : σ) (i : α n) (hi : ¬ IsBot i) : stripe (position n i hi) = n := by grind
+  position (n : σ) (i : α n) (hi : ¬ IsMin i) : ι
+  stripe_position (n : σ) (i : α n) (hi : ¬ IsMin i) : stripe (position n i hi) = n := by grind
 
 @[simps, implicit_reducible]
 def cohomologicalStripes :
@@ -58,36 +58,70 @@ def cohomologicalStripesNat :
 
 section
 
-variable (E : SpectralSequence C c r₀) (s : ConvergenceStripes ι α)
+variable (E : SpectralSequence C c r₀) (s : ConvergenceStripes ι α) [∀ n, PredOrder (α n)]
 
--- better design: replace `X` by a filtered object, and set up suitable
--- typeclasses for the "convergence" of this filtered object
-structure VeryWeaklyConvergesToInDegree (n : σ) (X : C) where
+-- how strongly it converges is a property of the filtered object `F`
+structure VeryWeaklyConvergesToInDegree (n : σ) (F : FilteredObject C (α n)) where
   hasPageInfinityAt (pq : ι) (_ : s.stripe pq = n) : E.HasPageInfinityAt pq
-  filtration : Filtration X (α n)
-  π (i : α n) (pq : ι) (hi : ¬ IsBot i) (hpq : s.position n i hi = pq) :
-      filtration.obj i ⟶ E.pageInfinity pq
-  epi_π (i : α n) (pq : ι) (hi : ¬ IsBot i) (hpq : s.position n i hi = pq) : Epi (π i pq hi hpq)
-  comp_π (i j : α n) (hij : Order.pred j = i) (hj : ¬ IsBot j) (pq : ι)
+  grIso (i : α n) (pq : ι) (hi : ¬ IsMin i) (hpq : s.position n i hi = pq) :
+    F.gr i ≅ E.pageInfinity pq
+
+namespace VeryWeaklyConvergesToInDegree
+
+variable {E s} {n : σ} {F : FilteredObject C (α n)} (h : E.VeryWeaklyConvergesToInDegree s n F)
+
+noncomputable def π (i : α n) (pq : ι) (hi : ¬ IsMin i) (hpq : s.position n i hi = pq) :
+    F.filtration.obj i ⟶ E.pageInfinity pq :=
+  F.πGr i ≫ (h.grIso i pq hi hpq).hom
+
+instance (i : α n) (pq : ι) (hi : ¬ IsMin i) (hpq : s.position n i hi = pq) :
+    Epi (h.π i pq hi hpq) := by
+  dsimp [π]
+  infer_instance
+
+@[reassoc]
+lemma map_π_eq_zero (i j : α n) (pq : ι) (hij : i < j)
+    (hpq : s.position n j (not_isMin_of_lt hij) = pq) :
+    F.filtration.diagram.map (homOfLE hij.le) ≫
+      h.π j pq (not_isMin_of_lt hij) hpq = 0 := by
+  simp [π, dsimp% F.map_πGr_eq_zero_assoc i j (Order.le_pred_of_lt hij)]
+
+@[simps, implicit_reducible]
+noncomputable def shortComplex (i j : α n) (pq : ι) (hij : i < j)
+    (hpq : s.position n j (not_isMin_of_lt hij) = pq) :
+    ShortComplex C :=
+  ShortComplex.mk _ _ (h.map_π_eq_zero i j pq hij hpq)
+
+noncomputable def shortComplexIso (i j : α n) (pq : ι) (hij : i < j)
+    (hpq : s.position n j (not_isMin_of_lt hij) = pq) :
+    h.shortComplex i j pq hij hpq ≅ F.shortComplexGr i j (Order.le_pred_of_lt hij) :=
+  ShortComplex.isoMk (Iso.refl _) (Iso.refl _) (h.grIso j pq (not_isMin_of_lt hij) hpq).symm
+    (by simp) (by simp [π])
+
+instance (i j : α n) (pq : ι) (hij : i < j)
+    (hpq : s.position n j (not_isMin_of_lt hij) = pq) :
+    Mono (h.shortComplex i j pq hij hpq).f := by
+  dsimp
+  infer_instance
+
+instance (i j : α n) (pq : ι) (hij : i < j)
+    (hpq : s.position n j (not_isMin_of_lt hij) = pq) :
+    Epi (h.shortComplex i j pq hij hpq).g := by
+  dsimp
+  infer_instance
+
+lemma shortExact_shortComplex (i j : α n) (pq : ι) (hj : ¬ IsMin j) (hij : Order.pred j = i)
     (hpq : s.position n j hj = pq) :
-    filtration.diagram.map (homOfLE (show i ≤ j by simpa [← hij] using Order.pred_le j)) ≫
-      π j pq hj hpq = 0
-  exact_π (i j : α n) (hij : Order.pred j = i) (hj : ¬ IsBot j) (pq : ι)
-    (hpq : s.position n j hj = pq) :
-    (ShortComplex.mk _ _ (comp_π i j hij hj pq hpq)).Exact
+  (h.shortComplex i j pq
+    (by simpa only [hij] using Order.pred_lt_iff_not_isMin.mpr hj) hpq).ShortExact := by
+  subst hij
+  rw [ShortComplex.shortExact_iff_of_iso (h.shortComplexIso (Order.pred j) j pq
+    (Order.pred_lt_iff_not_isMin.mpr hj) hpq)]
+  exact FilteredObject.shortExact_shortComplexGr F _ j rfl
 
-structure WeaklyConvergesToInDegree (n : σ) (X : C)
-    extends E.VeryWeaklyConvergesToInDegree s n X where
-  nonempty_isColimit : Nonempty (IsColimit (Cocone.mk _ filtration.ι))
+end VeryWeaklyConvergesToInDegree
 
-structure ConvergesToInDegree (n : σ) (X : C)
-    extends E.WeaklyConvergesToInDegree s n X where
-  nonempty_isLimit : Nonempty (IsLimit (Cone.mk (F := filtration.diagram) (pt := 0) 0))
-
-structure VeryStronglyConvergesToInDegree (n : σ) (X : C)
-    extends E.WeaklyConvergesToInDegree s n X where
-  exists_isZero : ∃ (j : α n), IsZero (filtration.obj j)
-  exists_isIso : ∃ (j : α n), IsIso (filtration.ι.app j)
+end
 
 /-structure ConvergenceStripes where
   pred (n : σ) (i : α n) : WithBot (α n)

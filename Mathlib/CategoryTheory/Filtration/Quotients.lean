@@ -9,6 +9,7 @@ module
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.CategoryTheory.Abelian.Refinements
 public import Mathlib.CategoryTheory.Filtration.Basic
+public import Mathlib.Order.SuccPred.Basic
 
 /-!
 # ...
@@ -117,7 +118,7 @@ end Limits.CokernelCofork
 
 open Limits ZeroObject
 
-variable {A C I : Type*} [Category* A] [Abelian A] [Category* C] [Category* I]
+variable {A C I J : Type*} [Category* A] [Abelian A] [Category* C] [Category* I]
 
 namespace Filtration
 
@@ -260,6 +261,59 @@ noncomputable def quotientShortComplexFunctor
       τ₃ := (quotientFunctor g).map φ
       comm₁₂ := (quotientNatTrans f fg (Arrow.homMk (𝟙 i) g)).naturality φ
       comm₂₃ := (quotientNatTrans fg g (Arrow.homMk f (𝟙 k))).naturality φ }
+
+section
+
+variable [Preorder J] [PredOrder J] (j : J)
+
+noncomputable abbrev grFunctor : FilteredObject C J ⥤ C :=
+  quotientFunctor (homOfLE (Order.pred_le j))
+
+noncomputable abbrev gr (F : FilteredObject C J) (j : J) : C :=
+  (grFunctor j).obj F
+
+noncomputable abbrev Hom.mapGr
+    {F G : FilteredObject C J} (f : F ⟶ G) (j : J) :
+    F.gr j ⟶ G.gr j :=
+  (grFunctor j).map f
+
+noncomputable abbrev πGr (F : FilteredObject C J) (j : J) : F.filtration.obj j ⟶ F.gr j :=
+  cokernel.π _
+
+@[reassoc]
+lemma map_πGr_eq_zero (F : FilteredObject C J) (i j : J) (hij : i ≤ Order.pred j := by grind) :
+    F.filtration.diagram.map (homOfLE (hij.trans (Order.pred_le j))) ≫ F.πGr j = 0 := by
+  rw [← homOfLE_comp hij (Order.pred_le j), Functor.map_comp]
+  simp
+
+@[expose, simps, implicit_reducible]
+noncomputable def shortComplexGr
+    (F : FilteredObject C J) (i j : J) (hij : i ≤ Order.pred j := by grind) :
+    ShortComplex C where
+  X₁ := F.filtration.obj i
+  X₂ := F.filtration.obj j
+  X₃ := F.gr j
+  f := F.filtration.diagram.map (homOfLE (hij.trans (Order.pred_le j)))
+  g := F.πGr j
+  zero := F.map_πGr_eq_zero i j hij
+
+instance (F : FilteredObject C J) (i j : J) (hij : i ≤ Order.pred j) :
+    Mono (F.shortComplexGr i j hij).f := by
+  dsimp
+  infer_instance
+
+instance (F : FilteredObject C J) (i j : J) (hij : i ≤ Order.pred j) :
+    Epi (F.shortComplexGr i j hij).g := by
+  dsimp
+  infer_instance
+
+lemma shortExact_shortComplexGr (F : FilteredObject A J) (i j : J) (hij : Order.pred j = i) :
+    (F.shortComplexGr i j (by rw [hij])).ShortExact where
+  exact := by
+    subst hij
+    exact ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel _)
+
+end
 
 end FilteredObject
 
