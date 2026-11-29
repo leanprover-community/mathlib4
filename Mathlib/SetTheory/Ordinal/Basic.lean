@@ -693,10 +693,9 @@ theorem typein_lt_self {o : Ordinal} (i : o.ToType) : typein (α := o.ToType) (�
   simp_rw [← type_toType o]
   apply typein_lt_type
 
--- TODO: generalize to other well-orders
 @[simp]
-theorem enum_le_enum' (a : Ordinal) {o₁ o₂ : Iio (type (· < ·))} :
-    enum (· < ·) o₁ ≤ enum (α := a.ToType) (· < ·) o₂ ↔ o₁ ≤ o₂ := by
+theorem enum_le_enum' [LinearOrder α] [WellFoundedLT α] {o₁ o₂ : Iio (typeLT α)} :
+    enum (· < ·) o₁ ≤ enum (α := α) (· < ·) o₂ ↔ o₁ ≤ o₂ := by
   rw [← enum_le_enum, not_lt]
 
 theorem enum_zero_le' {o : Ordinal} (h0 : 0 < o) (a : o.ToType) :
