@@ -5,32 +5,32 @@ Authors: Moritz Doll
 -/
 module
 
-public import Mathlib.Algebra.Group.FunLike
 public import Mathlib.Algebra.Module.Torsion.Pi
+
+import Mathlib.Algebra.Group.FunLike
 
 /-! # Module instances for `FunLike` types
 In this file we define various instances related to modules for `FunLike` types.
 
 Note that currently, these are not registered as instances, but only `abbrev`s to avoid long
 typeclass searches.
-
 -/
 
 public section
 
-variable {R M M' F α β : Type*} [i : FunLike F α β]
+variable {R M M' F α : Type*} {β : α → Type*} [i : DFunLike F α β]
 
 namespace FunLike
 
 section LinearMap
 
-variable [Semiring R] [AddCommMonoid F] [AddCommMonoid β] [IsAddApply F] [Module R F] [Module R β]
-  [IsSMulApply R F]
+variable [Semiring R] [AddCommMonoid F] [∀ a, AddCommMonoid (β a)] [IsAddApply F] [Module R F]
+  [∀ a, Module R (β a)] [IsSMulApply R F]
 
 variable (R F) in
 /-- Coercion as a linear map. -/
 @[expose]
-def coeLinearMap : F →ₗ[R] α → β where
+def coeLinearMap : F →ₗ[R] (a : α) → β a where
   toFun f := f
   map_add' := by simp
   map_smul' := by simp
@@ -39,30 +39,33 @@ def coeLinearMap : F →ₗ[R] α → β where
 theorem coeLinearMap_apply (f : F) : coeLinearMap R F f = f := rfl
 
 @[norm_cast]
-theorem coe_coeLinearMap : (coeLinearMap R F : F → α → β) = DFunLike.coe := rfl
+theorem coe_coeLinearMap : (coeLinearMap R F : F → (a : α) → β a) = DFunLike.coe := rfl
 
-@[simp]
+@[simp, norm_cast]
 theorem toAddMonoidHom_coeLinearMap [IsZeroApply F] :
-    (coeLinearMap R F).toAddMonoidHom = coeAddMonoidHom F α β :=
+    (coeLinearMap R F : F →+ (a : α) → β a) = coeAddMonoidHom F α β :=
+  rfl
+
+@[simp, norm_cast]
+theorem toAddHom_coeLinearMap : (coeLinearMap R F : F →ₙ+ (a : α) → β a) = coeAddHom F α β :=
   rfl
 
 variable (R F) in
 /-- Evaluation as a linear map. -/
-@[expose]
-def evalLinearMap (x : α) : F →ₗ[R] β := (LinearMap.proj x).comp (coeLinearMap R F)
+@[expose, simps!]
+def evalLinearMap (x : α) : F →ₗ[R] β x := (LinearMap.proj x).comp (coeLinearMap R F)
 
-@[simp]
-theorem evalLinearMap_apply (x : α) (f : F) : evalLinearMap R F x f = f x := rfl
-
-@[simp]
+@[simp, norm_cast]
 theorem toAddMonoidHom_evalLinearMap [IsZeroApply F] (x : α) :
-    (evalLinearMap R F x).toAddMonoidHom = evalAddMonoidHom F x := rfl
+    (evalLinearMap R F x : F →+ β x) = evalAddMonoidHom F x := rfl
+
+@[simp, norm_cast]
+theorem toAddHom_evalLinearMap (x : α) : (evalLinearMap R F x : F →ₙ+ β x) = evalAddHom F x :=
+  rfl
 
 end LinearMap
 
-section ModuleInstance
-
-variable [Semiring M] [AddCommMonoid β] [Module M β] [AddCommMonoid F]
+variable [Semiring M] [∀ a, AddCommMonoid (β a)] [∀ a, Module M (β a)] [AddCommMonoid F]
 
 /-- A `FunLike` type is a `Module` if `β` is a `Module`. -/
 protected abbrev module [IsZeroApply F] [IsAddApply F] [SMul M F] [IsSMulApply M F] :
@@ -70,9 +73,7 @@ protected abbrev module [IsZeroApply F] [IsAddApply F] [SMul M F] [IsSMulApply M
   coeAddHom_injective.module M (coeAddMonoidHom F α β) coe_smul
 
 protected theorem moduleIsTorsionFree [Module M F] [IsSMulApply M F]
-    [Module.IsTorsionFree M β] : Module.IsTorsionFree M F :=
+    [∀ a, Module.IsTorsionFree M (β a)] : Module.IsTorsionFree M F :=
   DFunLike.coe_injective.moduleIsTorsionFree _ FunLike.coe_smul
-
-end ModuleInstance
 
 end FunLike

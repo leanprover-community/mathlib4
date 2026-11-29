@@ -30,7 +30,6 @@ which provides the element as a continuous linear map. (Even though `WeakDual �
 ## Tags
 
 character space, Gelfand transform, functional calculus
-
 -/
 
 @[expose] public section
@@ -126,7 +125,7 @@ theorem union_zero_isClosed [T2Space 𝕜] [ContinuousMul 𝕜] :
   exact
     isClosed_iInter fun x =>
       isClosed_iInter fun y =>
-        isClosed_eq (eval_continuous _) <| (eval_continuous _).mul (eval_continuous _)
+        isClosed_eq (by fun_prop) (by fun_prop)
 
 end NonUnitalNonAssocSemiring
 
@@ -173,7 +172,7 @@ theorem eq_set_map_one_map_mul [Nontrivial 𝕜] :
 protected theorem isClosed [Nontrivial 𝕜] [T2Space 𝕜] [ContinuousMul 𝕜] :
     IsClosed (characterSpace 𝕜 A) := by
   rw [eq_set_map_one_map_mul, Set.ofPred_and]
-  refine IsClosed.inter (isClosed_eq (eval_continuous _) continuous_const) ?_
+  refine IsClosed.inter (isClosed_eq (by fun_prop) continuous_const) ?_
   simpa only [(union_zero 𝕜 A).symm] using union_zero_isClosed _ _
 
 end Unital
