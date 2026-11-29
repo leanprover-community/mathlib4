@@ -81,6 +81,11 @@ alias ⟨pairwise_eDist_eq, _⟩ := congruent_iff_pairwise_eDist_eq
 `congruent_iff_pairwise_eDist_eq`. -/
 alias ⟨_, of_pairwise_eDist_eq⟩ := congruent_iff_pairwise_eDist_eq
 
+@[deprecated (since := "2026-11-29")] alias edist_eq := eDist_eq
+@[deprecated (since := "2026-11-29")] alias of_edist_eq := of_eDist_eq
+@[deprecated (since := "2026-11-29")] alias pairwise_edist_eq := pairwise_eDist_eq
+@[deprecated (since := "2026-11-29")] alias of_pairwise_edist_eq := of_pairwise_eDist_eq
+
 @[refl] protected lemma refl (v₁ : ι → P₁) : v₁ ≅ v₁ := fun _ _ ↦ rfl
 
 @[symm] protected lemma symm (h : v₁ ≅ v₂) : v₂ ≅ v₁ := fun i₁ i₂ ↦ (h i₁ i₂).symm

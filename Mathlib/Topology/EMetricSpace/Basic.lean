@@ -163,6 +163,9 @@ theorem inseparable_iff {x y : γ} : Inseparable x y ↔ eDist x y = 0 := by
 
 alias ⟨_root_.Inseparable.eDist_eq_zero, _⟩ := EMetric.inseparable_iff
 
+@[deprecated (since := "2026-11-29")]
+alias _root_.Inseparable.edist_eq_zero := _root_.Inseparable.eDist_eq_zero
+
 @[deprecated (since := "2026-07-31")]
 alias nontrivial_iff_nontrivialTopology := nontrivial_iff_nontrivialTopology
 

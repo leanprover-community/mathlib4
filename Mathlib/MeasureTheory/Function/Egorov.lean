@@ -269,7 +269,7 @@ theorem tendstoUniformlyOn_of_ae_tendsto_of_aemeasurable_eDist' [IsFiniteMeasure
 alias tendstoUniformlyOn_of_ae_tendsto_of_aemeasurable_edist' :=
   tendstoUniformlyOn_of_ae_tendsto_of_aemeasurable_eDist'
 
-@[deprecated (since := "2026-10-12")] alias tendstoUniformlyOn_of_ae_tendsto_of_measurable_eDist'
+@[deprecated (since := "2026-10-12")] alias tendstoUniformlyOn_of_ae_tendsto_of_measurable_edist'
   := tendstoUniformlyOn_of_ae_tendsto_of_aemeasurable_eDist'
 
 /-- Egorov's theorem for finite measure spaces. -/

@@ -90,6 +90,12 @@ alias ⟨exists_pairwise_eDist_eq, _⟩ := similar_iff_exists_pairwise_eDist_eq
 `similar_iff_exists_pairwise_eDist_eq`. -/
 alias ⟨_, of_exists_pairwise_eDist_eq⟩ := similar_iff_exists_pairwise_eDist_eq
 
+@[deprecated (since := "2026-11-29")] alias exists_edist_eq := exists_eDist_eq
+@[deprecated (since := "2026-11-29")] alias of_exists_edist_eq := of_exists_eDist_eq
+@[deprecated (since := "2026-11-29")] alias exists_pairwise_edist_eq := exists_pairwise_eDist_eq
+@[deprecated (since := "2026-11-29")]
+alias of_exists_pairwise_edist_eq := of_exists_pairwise_eDist_eq
+
 @[refl] protected lemma refl (v₁ : ι → P₁) : v₁ ∼ v₁ :=
   ⟨1, one_ne_zero, fun _ _ => by {norm_cast; rw [one_mul]}⟩
 
