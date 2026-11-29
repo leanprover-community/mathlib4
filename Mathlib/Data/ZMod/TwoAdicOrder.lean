@@ -3,8 +3,10 @@ Copyright (c) 2026 Ezzeldin Ashraf Mohamed Shafey Wahba. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ezzeldin Ashraf Mohamed Shafey Wahba
 -/
-import Mathlib.Data.ZMod.Units
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Data.ZMod.Units
+public import Mathlib.Tactic.Ring
 
 /-!
 # Two-Adic Order Bounds on Unit Groups `(ZMod (2 ^ n))ˣ`
@@ -15,8 +17,10 @@ of modular rings with power-of-two characteristic `ZMod (2 ^ n)`.
 ## Main Results
 
 * `odd_sq_mod_eight`: Every odd natural number squared is congruent to `1` modulo `8`.
-* `pow_two_succ_sub_one`: The algebraic factorization `a^(2^(k+1)) - 1 = (a^(2^k) - 1) * (a^(2^k) + 1)`.
-* `sq_mod_two_pow_succ`: The quadratic Hensel lifting step `(1 + c * 2^m)^2 ≡ 1 [MOD 2^(m+1)]` for `m ≥ 3`.
+* `pow_two_succ_sub_one`: The algebraic factorization
+  `a^(2^(k+1)) - 1 = (a^(2^k) - 1) * (a^(2^k) + 1)`.
+* `sq_mod_two_pow_succ`: The quadratic Hensel lifting step
+  `(1 + c * 2^m)^2 ≡ 1 [MOD 2^(m+1)]` for `m ≥ 3`.
 * `unit_mod_two_pow_order_bound`: For any odd natural number `a` and `n ≥ 3`,
   `a^(2^(n-2)) ≡ 1 [MOD 2^n]`.
 * `ZMod.unit_order_mod_two_pow_dvd`: For `n ≥ 3`, any unit `u ∈ (ZMod (2 ^ n))ˣ` satisfies
@@ -122,7 +126,7 @@ Consequently, the exponent of the group `(ZMod (2^n))ˣ` divides `2^(n-2)`,
 proving that `(ZMod (2^n))ˣ` is not cyclic for any `n ≥ 3`. -/
 theorem unit_order_mod_two_pow_dvd {n : ℕ} (hn : 3 ≤ n) (u : (ZMod (2 ^ n))ˣ) :
     u ^ (2 ^ (n - 2)) = 1 := by
-  have : NeZero (2 ^ n) := ⟨by positivity⟩
+  have : NeZero (2 ^ n) := ⟨ne_of_gt (Nat.two_pow_pos n)⟩
   haveI : Fact (1 < 2 ^ n) := ⟨Nat.one_lt_two_pow (by omega)⟩
   have h_coprime := val_coe_unit_coprime u
   have h_odd : u.val.val % 2 = 1 := by
