@@ -62,8 +62,7 @@ jobs:
         with:
           ref: ${{ steps.meta.outputs.new-sha }}
           fetch-depth: 0
-          # Every step writes its files outside the PR tree, so a symlink in the
-          # tree cannot redirect a write.
+          # Keep the untrusted PR tree apart from the files that this job writes.
           path: pr-branch
           # `new-sha` is fork PR code already built by build_fork.yml; allow the
           # fork checkout under this workflow_run.
