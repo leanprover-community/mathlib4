@@ -190,18 +190,22 @@ def topEquiv : (⊤ : Sublattice α) ≃o α where
 @[simp] lemma mem_iInf {f : ι → Sublattice α} : a ∈ ⨅ i, f i ↔ ∀ i, a ∈ f i := by
   rw [← SetLike.mem_coe]; simp
 
-/-- Sublattices of a lattice form a complete lattice. -/
-instance instCompleteLattice : CompleteLattice (Sublattice α) where
-  bot := ⊥
+instance : OrderBot (Sublattice α) where
   bot_le := fun _S _a ↦ False.elim
-  top := ⊤
+
+instance : OrderTop (Sublattice α) where
   le_top := fun _S a _ha ↦ mem_top a
-  inf := (· ⊓ ·)
+
+instance : SemilatticeInf (Sublattice α) where
+  inf := min
   le_inf := fun _L _M _N hM hN _a ha ↦ ⟨hM ha, hN ha⟩
   inf_le_left := fun _L _M _a ↦ And.left
   inf_le_right := fun _L _M _a ↦ And.right
-  __ := completeLatticeOfInf (Sublattice α)
-      fun _s ↦ IsGLB.of_image SetLike.coe_subset_coe isGLB_biInf
+
+/-- Sublattices of a lattice form a complete lattice. -/
+instance instCompleteLattice : CompleteLattice (Sublattice α) :=
+  completeLatticeOfInf (Sublattice α)
+    fun _s ↦ IsGLB.of_image SetLike.coe_subset_coe isGLB_biInf
 
 lemma subsingleton_iff : Subsingleton (Sublattice α) ↔ IsEmpty α :=
   ⟨fun _ ↦ univ_eq_empty_iff.1 <| coe_inj.2 <| Subsingleton.elim ⊤ ⊥,

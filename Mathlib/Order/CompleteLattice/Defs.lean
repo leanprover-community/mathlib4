@@ -155,99 +155,144 @@ attribute [to_dual self (reorder := toSupSet toInfSet, isLUB_sSup isGLB_sInf)] C
 instance (priority := 100) CompleteLattice.toPartialOrder' [CompleteLattice α] : PartialOrder α :=
   inferInstance
 
+/-- This is an auxiliary structure containing the data needed by `completeLatticeOfInf`. -/
+structure CompleteLatticeOfInfArgs (α : Type*) [LE α] [InfSet α]
+    (isGLB_sInf : ∀ s : Set α, IsGLB s (sInf s))
+    extends Bot α, Top α, Min α, Max α, SupSet α where
+  bot := sInf univ
+  isGLB_bot : have := isGLB_sInf univ; IsGLB univ (⊥ : α) := by
+    first
+    | intro h; exact h
+    | exact _root_.isGLB_univ
+    | fail "A `Bot` instance already exists; please provide an `OrderBot` instance."
+  top := sInf ∅
+  isGLB_top : have := isGLB_sInf ∅; IsGLB ∅ (⊤ : α) := by
+    first
+    | intro h; exact h
+    | exact _root_.isGLB_empty
+    | fail "A `Top` instance already exists; please provide an `OrderTop` instance."
+  min a b := sInf {a, b}
+  isGLB_inf : ∀ a b, have := isGLB_sInf {a, b}; IsGLB {a, b} (a ⊓ b) := by
+    first
+    | intro _ _ h; exact h
+    | exact fun _ _ => _root_.isGLB_pair
+    | fail "A `Min` instance already exists; please provide a `SemilatticeInf` instance."
+  max a b := sInf (upperBounds {a, b})
+  isLUB_sup : ∀ a b, have := isGLB_sInf (upperBounds {a, b}); IsLUB {a, b} (a ⊔ b) := by
+    first
+    | intro _ _ h; exact _root_.isGLB_upperBounds.mp h
+    | exact fun _ _ => _root_.isLUB_pair
+    | fail "A `Max` instance already exists; please provide a `SemilatticeSup` instance."
+  sSup s := sInf (upperBounds s)
+  isLUB_sSup : ∀ s, have := isGLB_sInf (upperBounds s); IsLUB s (sSup s) := by
+    first
+    | intro _ h; exact _root_.isGLB_upperBounds.mp h
+    | fail "A `SupSet` instance already exists; please provide `{isLUB_sSup := …}` explicitly."
+
+/-- This is an auxiliary structure containing the data needed by `completeLatticeOfSup`. -/
+@[to_dual existing]
+structure CompleteLatticeOfSupArgs (α : Type*) [LE α] [SupSet α]
+    (isLUB_sSup : ∀ s : Set α, IsLUB s (sSup s))
+    extends Top α, Bot α, Max α, Min α, InfSet α where
+  top := sSup univ
+  isLUB_top : have := isLUB_sSup univ; IsLUB univ (⊤ : α) := by
+    first
+    | intro h; exact h
+    | exact _root_.isLUB_univ
+    | fail "A `Top` instance already exists; please provide an `OrderTop` instance."
+  bot := sSup ∅
+  isLUB_bot : have := isLUB_sSup ∅; IsLUB ∅ (⊥ : α) := by
+    first
+    | intro h; exact h
+    | exact _root_.isLUB_empty
+    | fail "A `Bot` instance already exists; please provide an `OrderBot` instance."
+  max a b := sSup {a, b}
+  isLUB_sup : ∀ a b, have := isLUB_sSup {a, b}; IsLUB {a, b} (a ⊔ b) := by
+    first
+    | intro _ _ h; exact h
+    | exact fun _ _ => _root_.isLUB_pair
+    | fail "A `Max` instance already exists; please provide a `SemilatticeSup` instance."
+  min a b := sSup (lowerBounds {a, b})
+  isGLB_inf : ∀ a b, have := isLUB_sSup (lowerBounds {a, b}); IsGLB {a, b} (a ⊓ b) := by
+    first
+    | intro _ _ h; exact _root_.isLUB_lowerBounds.mp h
+    | exact fun _ _ => _root_.isGLB_pair
+    | fail "A `Min` instance already exists; please provide a `SemilatticeInf` instance."
+  sInf s := sSup (lowerBounds s)
+  isGLB_sInf : ∀ s, have := isLUB_sSup (lowerBounds s); IsGLB s (sInf s) := by
+    first
+    | intro _ h; exact _root_.isLUB_lowerBounds.mp h
+    | fail "An `InfSet` instance already exists; please provide `{isGLB_sInf := …}` explicitly."
+
 /-- Create a `CompleteLattice` from a `PartialOrder` and `InfSet`
-that returns the greatest lower bound of a set. Usually this constructor provides
-poor definitional equalities.  If other fields are known explicitly, they should be
-provided; for example, if `inf` is known explicitly, construct the `CompleteLattice`
-instance as
+that returns the greatest lower bound of a set.
+
+This constructor can reuse the exising `Bot`, `Top`, `Min`, `Max` and `SupSet` instances; this
+requires that the corresponding `OrderBot`, `OrderTop`, `SemilatticeInf` and `SemilatticeSup`
+instances can also be synthesized. If a `SupSet` instance exists, then `isLUB_sSup` must be
+provided manually as in this example:
 ```
-instance : CompleteLattice my_T where
-  inf := better_inf
-  le_inf := ...
-  inf_le_right := ...
-  inf_le_left := ...
-  -- don't care to fix sup, sSup, bot, top
-  __ := completeLatticeOfInf my_T _
+instance : SupSet my_T where
+  sSup := ...
+
+instance : CompleteLattice my_T :=
+  completeLatticeOfInf my_T _ { isLUB_sSup := ... }
 ```
 -/
-@[instance_reducible]
+@[to_dual (attr := instance_reducible)
+/-- Create a `CompleteLattice` from a `PartialOrder` and `SupSet`
+that returns the least upper bound of a set.
+
+This constructor can reuse the exising `Bot`, `Top`, `Min`, `Max` and `InfSet` instances; this
+requires that the corresponding `OrderBot`, `OrderTop`, `SemilatticeInf` and `SemilatticeSup`
+instances can also be synthesized. If an `InfSet` instance exists, then `isGLB_sInf` must be
+provided manually as in this example:
+```
+instance : InfSet my_T where
+  sInf := ...
+
+instance : CompleteLattice my_T :=
+  completeLatticeOfSup my_T _ { isGLB_sInf := ... }
+```
+-/]
 def completeLatticeOfInf (α : Type*) [H1 : PartialOrder α] [H2 : InfSet α]
-    (isGLB_sInf : ∀ s : Set α, IsGLB s (sInf s)) : CompleteLattice α where
-  __ := H1; __ := H2
-  bot := sInf univ
-  bot_le _ := (isGLB_sInf univ).1 trivial
-  top := sInf ∅
-  le_top a := (isGLB_sInf ∅).2 <| by simp
-  sup a b := sInf { x : α | a ≤ x ∧ b ≤ x }
-  inf a b := sInf {a, b}
+    (isGLB_sInf : ∀ s : Set α, IsGLB s (sInf s))
+    (args : CompleteLatticeOfInfArgs α isGLB_sInf := by exact {})
+    : CompleteLattice α where
+  __ := args
+  inf := args.min
+  sup := args.max
+  bot_le _ := args.isGLB_bot.1 trivial
+  le_top a := args.isGLB_top.2 <| by simp
   le_inf a b c hab hac := by
-    apply (isGLB_sInf _).2
+    apply (args.isGLB_inf _ _).2
     simp [*]
-  inf_le_right _ _ := (isGLB_sInf _).1 <| mem_insert_of_mem _ <| mem_singleton _
-  inf_le_left _ _ := (isGLB_sInf _).1 <| mem_insert _ _
-  sup_le a b c hac hbc := (isGLB_sInf _).1 <| by simp [*]
-  le_sup_left _ _ := (isGLB_sInf _).2 fun _ => And.left
-  le_sup_right _ _ := (isGLB_sInf _).2 fun _ => And.right
-  sSup s := sInf (upperBounds s)
-  isGLB_sInf := isGLB_sInf
-  isLUB_sSup s := isGLB_upperBounds.mp (isGLB_sInf _)
+  inf_le_left _ _ := (args.isGLB_inf _ _).1 <| mem_insert _ _
+  inf_le_right _ _ := (args.isGLB_inf _ _).1 <| mem_insert_of_mem _ <| mem_singleton _
+  sup_le a b c hac hbc := by
+    apply (args.isLUB_sup _ _).2
+    simp [*]
+  le_sup_left _ _ := (args.isLUB_sup _ _).1 <| mem_insert _ _
+  le_sup_right _ _ := (args.isLUB_sup _ _).1 <| mem_insert_of_mem _ <| mem_singleton _
+  isGLB_sInf
 
 /--
 Any `CompleteSemilatticeInf` is in fact a `CompleteLattice`.
 
-Note that this construction has bad definitional properties:
+This constructor tries to resuse existing instances:
 see the doc-string on `completeLatticeOfInf`.
 -/
-@[instance_reducible]
-def completeLatticeOfCompleteSemilatticeInf (α : Type*) [CompleteSemilatticeInf α] :
-    CompleteLattice α :=
-  completeLatticeOfInf α fun s => isGLB_sInf s
-
-/-- Create a `CompleteLattice` from a `PartialOrder` and `SupSet`
-that returns the least upper bound of a set. Usually this constructor provides
-poor definitional equalities.  If other fields are known explicitly, they should be
-provided; for example, if `inf` is known explicitly, construct the `CompleteLattice`
-instance as
-```
-instance : CompleteLattice my_T where
-  inf := better_inf
-  le_inf := ...
-  inf_le_right := ...
-  inf_le_left := ...
-  -- don't care to fix sup, sInf, bot, top
-  __ := completeLatticeOfSup my_T _
-```
--/
-@[instance_reducible]
-def completeLatticeOfSup (α : Type*) [H1 : PartialOrder α] [H2 : SupSet α]
-    (isLUB_sSup : ∀ s : Set α, IsLUB s (sSup s)) : CompleteLattice α where
-  __ := H1; __ := H2
-  top := sSup univ
-  le_top _ := (isLUB_sSup univ).1 trivial
-  bot := sSup ∅
-  bot_le x := (isLUB_sSup ∅).2 <| by simp
-  sup a b := sSup {a, b}
-  sup_le a b c hac hbc := (isLUB_sSup _).2 (by simp [*])
-  le_sup_left _ _ := (isLUB_sSup _).1 <| mem_insert _ _
-  le_sup_right _ _ := (isLUB_sSup _).1 <| mem_insert_of_mem _ <| mem_singleton _
-  inf a b := sSup { x | x ≤ a ∧ x ≤ b }
-  le_inf a b c hab hac := (isLUB_sSup _).1 <| by simp [*]
-  inf_le_left _ _ := (isLUB_sSup _).2 fun _ => And.left
-  inf_le_right _ _ := (isLUB_sSup _).2 fun _ => And.right
-  sInf s := sSup (lowerBounds s)
-  isLUB_sSup := isLUB_sSup
-  isGLB_sInf s := isLUB_lowerBounds.mp (isLUB_sSup _)
-
+@[to_dual (attr := instance_reducible)
 /--
 Any `CompleteSemilatticeSup` is in fact a `CompleteLattice`.
 
-Note that this construction has bad definitional properties:
+This constructor tries to resuse existing instances:
 see the doc-string on `completeLatticeOfSup`.
--/
-@[instance_reducible]
-def completeLatticeOfCompleteSemilatticeSup (α : Type*) [CompleteSemilatticeSup α] :
+-/]
+def completeLatticeOfCompleteSemilatticeInf (α : Type*) [CompleteSemilatticeInf α]
+    (args : CompleteLatticeOfInfArgs α (fun s => isGLB_sInf s) := by exact {}) :
     CompleteLattice α :=
-  completeLatticeOfSup α fun s => isLUB_sSup s
+  completeLatticeOfInf α _ args
 
 /-- A complete linear order is a linear order whose lattice structure is complete. -/
 -- Note that we do not use `extends LinearOrder α`,
