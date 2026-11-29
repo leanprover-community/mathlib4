@@ -41,7 +41,7 @@ namespace Matrix
 
 section PartialOrder
 
-variable {R : Type*} [Ring R] [PartialOrder R] [StarRing R] [StarOrderedRing R]
+variable {R : Type*} [Ring R] [PartialOrder R] [StarRing R] [AddLeftMono R]
 
 /-- The preorder on matrices given by `A ≤ B := (B - A).PosSemidef`. -/
 abbrev instPreOrder : Preorder (Matrix n n R) where
@@ -61,7 +61,7 @@ protected alias ⟨LE.le.posSemidef, PosSemidef.nonneg⟩ := nonneg_iff_posSemid
 
 attribute [aesop safe forward (rule_sets := [CStarAlgebra])] PosSemidef.nonneg
 
-variable [IsProperStar R]
+variable [IsProperStar R] [IsAddTorsionFree R]
 
 private lemma le_antisymm_aux {A : Matrix n n R} (h₁ : A.PosSemidef) (h₂ : (-A).PosSemidef) :
     A = 0 := by
@@ -72,7 +72,7 @@ private lemma le_antisymm_aux {A : Matrix n n R} (h₁ : A.PosSemidef) (h₂ : (
   have h1 := h₁.2 (.single i 1 + .single j (A j i))
   have h2 := h₂.2 (.single i 1 + .single j (A j i))
   simp [Finsupp.sum_add_index, mul_add, add_mul, -neg_add_rev, hdiag, ← h₁.1.apply j i] at *
-  simpa [add_eq_zero_iff_of_nonneg, mul_star_self_nonneg] using le_antisymm h2 h1
+  simpa [← two_nsmul, -nsmul_eq_mul] using le_antisymm h2 h1
 
 /-- The partial order on matrices given by `A ≤ B := (B - A).PosSemidef`. -/
 abbrev instPartialOrder : PartialOrder (Matrix n n R) where
@@ -82,7 +82,7 @@ abbrev instPartialOrder : PartialOrder (Matrix n n R) where
 
 scoped[MatrixOrder] attribute [instance] Matrix.instPartialOrder
 
-omit [IsProperStar R] in
+omit [IsProperStar R] [IsAddTorsionFree R] in
 lemma instIsOrderedAddMonoid : IsOrderedAddMonoid (Matrix n n R) where
   add_le_add_left _ _ _ _ := by rwa [le_iff, add_sub_add_right_eq_sub]
 
