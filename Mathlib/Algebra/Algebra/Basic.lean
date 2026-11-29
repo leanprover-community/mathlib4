@@ -313,7 +313,7 @@ lemma algebraMap_comp_intCast (R A : Type*) [CommRing R] [Ring A] [Algebra R A] 
     algebraMap R A ∘ Int.cast = Int.cast := by
   ext; simp
 
-/-- If no prime number is a unit in `R`, then the only natural number that is a unit in `R`
+/-- If all prime numbers are not units in `R`, then the only natural number that is a unit in `R`
 is `1`. -/
 @[simp]
 theorem isUnit_natCast_iff_eq_one [IsLocalHom (algebraMap ℤ R)] {n : ℕ} :

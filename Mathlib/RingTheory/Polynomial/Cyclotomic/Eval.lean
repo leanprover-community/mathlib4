@@ -359,8 +359,8 @@ theorem isUnit_sub_one_iff_of_prime_pow {p k : ℕ} [Fact p.Prime] (hζ : IsPrim
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero hk
   simp [hζ.isUnit_sub_one_iff_isUnit_eval_one_cyclotomic]
 
-/-- If no prime number is a unit in `R`, then `ζ - 1` is a unit precisely when the order of `ζ` is
-not a prime power. -/
+/-- If all prime numbers are not units in `R`, then `ζ - 1` is a unit precisely when the order of
+`ζ` is not a prime power. -/
 theorem isUnit_sub_one_iff [IsLocalHom (algebraMap ℤ R)] (hζ : IsPrimitiveRoot ζ n)
     (hn : 1 < n) : IsUnit (ζ - 1) ↔ ¬ IsPrimePow n := by
   refine ⟨fun h hpp ↦ ?_, hζ.isUnit_sub_one_of_not_isPrimePow hn⟩
