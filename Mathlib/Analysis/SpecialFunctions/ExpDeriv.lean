@@ -28,6 +28,43 @@ assert_not_exists IsConformalMap Conformal
 open Filter Asymptotics Set Function
 open scoped Topology
 
+/-! ## `NormedSpace.exp` -/
+
+section
+
+open NormedSpace
+
+variable {𝕜 : Type*} [RCLike 𝕜] {f : 𝕜 → 𝕜}
+
+theorem forall_hasDerivAt_const_mul_iff_smul_exp (c : 𝕜) :
+    (∀ z, HasDerivAt f (c * f z) z) ↔ f = f 0 • fun z ↦ exp (c * z) := by
+  have h_exp (a z : 𝕜) : HasDerivAt (fun z ↦ exp (a * z)) (a * exp (a * z)) z := by
+    simpa [mul_comm] using hasDerivAt_exp_smul_const a z
+  refine ⟨fun h ↦ ?_, fun h z ↦ h ▸ ?_⟩
+  · have hF (y : 𝕜) : HasDerivAt (fun z ↦ f z * exp (-c * z)) 0 y :=
+      ((h y).mul (h_exp (-c) y)).congr_deriv (by ring)
+    ext z
+    have hz := is_const_of_deriv_eq_zero (hF · |>.differentiableAt) (hF · |>.deriv) z 0
+    simpa [mul_assoc, ← exp_add] using congr($hz * exp (c * z))
+  · convert (h_exp c z).const_smul (f 0) using 1
+    simp [mul_left_comm]
+
+theorem forall_hasDerivAt_self_iff_smul_exp :
+    (∀ z, HasDerivAt f (f z) z) ↔ f = f 0 • exp := by
+  simpa using forall_hasDerivAt_const_mul_iff_smul_exp (f := f) 1
+
+theorem deriv_eq_smul_iff_smul_exp (c : 𝕜) (hf : Differentiable 𝕜 f) :
+    deriv f = c • f ↔ f = f 0 • fun z ↦ exp (c * z) := by
+  rw [← forall_hasDerivAt_const_mul_iff_smul_exp, funext_iff]
+  simp only [Pi.smul_apply, smul_eq_mul]
+  exact forall_congr' fun z ↦ ⟨fun h ↦ h ▸ (hf z).hasDerivAt, HasDerivAt.deriv⟩
+
+theorem deriv_eq_self_iff_smul_exp (hf : Differentiable 𝕜 f) :
+    deriv f = f ↔ f = f 0 • exp := by
+  simpa using deriv_eq_smul_iff_smul_exp 1 hf
+
+end
+
 /-! ## `Complex.exp` -/
 
 section
@@ -208,6 +245,30 @@ open Complex in
 theorem iteratedDeriv_cexp_const_mul (n : ℕ) (c : ℂ) :
     (iteratedDeriv n fun s : ℂ => exp (c * s)) = fun s => c ^ n * exp (c * s) := by
   rw [iteratedDeriv_comp_const_mul contDiff_exp, iteratedDeriv_eq_iterate, iter_deriv_exp]
+
+section
+
+open Complex
+
+variable {f : ℂ → ℂ}
+
+theorem forall_hasDerivAt_const_mul_iff_smul_cexp (c : ℂ) :
+    (∀ z, HasDerivAt f (c * f z) z) ↔ f = f 0 • fun z ↦ exp (c * z) := by
+  simpa [← exp_eq_exp_ℂ] using forall_hasDerivAt_const_mul_iff_smul_exp c
+
+theorem forall_hasDerivAt_self_iff_smul_cexp :
+    (∀ z, HasDerivAt f (f z) z) ↔ f = f 0 • exp := by
+  simpa [← exp_eq_exp_ℂ] using forall_hasDerivAt_self_iff_smul_exp (f := f)
+
+theorem deriv_eq_smul_iff_smul_cexp (c : ℂ) (hf : Differentiable ℂ f) :
+    deriv f = c • f ↔ f = f 0 • fun z ↦ exp (c * z) := by
+  simpa [← exp_eq_exp_ℂ] using deriv_eq_smul_iff_smul_exp c hf
+
+theorem deriv_eq_self_iff_smul_cexp (hf : Differentiable ℂ f) :
+    deriv f = f ↔ f = f 0 • exp := by
+  simpa [← exp_eq_exp_ℂ] using deriv_eq_self_iff_smul_exp hf
+
+end
 
 /-! ## `Real.exp` -/
 
@@ -391,3 +452,27 @@ open Real in
 theorem iteratedDeriv_exp_const_mul (n : ℕ) (c : ℝ) :
     (iteratedDeriv n fun s => exp (c * s)) = fun s => c ^ n * exp (c * s) := by
   rw [iteratedDeriv_comp_const_mul contDiff_exp, iteratedDeriv_eq_iterate, iter_deriv_exp]
+
+section
+
+open Real
+
+variable {f : ℝ → ℝ}
+
+theorem forall_hasDerivAt_const_mul_iff_smul_rexp (c : ℝ) :
+    (∀ x, HasDerivAt f (c * f x) x) ↔ f = f 0 • fun x ↦ exp (c * x) := by
+  simpa [← exp_eq_exp_ℝ] using forall_hasDerivAt_const_mul_iff_smul_exp c
+
+theorem forall_hasDerivAt_self_iff_smul_rexp :
+    (∀ x, HasDerivAt f (f x) x) ↔ f = f 0 • exp := by
+  simpa [← exp_eq_exp_ℝ] using forall_hasDerivAt_self_iff_smul_exp (f := f)
+
+theorem deriv_eq_smul_iff_smul_rexp (c : ℝ) (hf : Differentiable ℝ f) :
+    deriv f = c • f ↔ f = f 0 • fun x ↦ exp (c * x) := by
+  simpa [← exp_eq_exp_ℝ] using deriv_eq_smul_iff_smul_exp c hf
+
+theorem deriv_eq_self_iff_smul_rexp (hf : Differentiable ℝ f) :
+    deriv f = f ↔ f = f 0 • exp := by
+  simpa [← exp_eq_exp_ℝ] using deriv_eq_self_iff_smul_exp hf
+
+end
