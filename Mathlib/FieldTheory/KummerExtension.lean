@@ -133,7 +133,7 @@ theorem irreducible_X_pow_two_pow_sub_C_of_isSquare_neg_one
     intro b hb
     apply ha (i ^ (2 ^ k + 1) * Algebra.norm K b)
     rw [mul_pow, ← map_pow, hb, norm_root_X_pow_sub_C (Nat.two_pow_pos k).ne',
-      pow_right_comm, pow_two, ← hi, pow_succ, mul_mul_mul_comm, ← pow_two, pow_right_comm]
+      pow_right_comm, pow_two, ← hi, pow_succ, mul_mul_mul_comm, ← mul_pow]
     ring
 
 theorem irreducible_X_pow_two_pow_sub_C
@@ -232,7 +232,7 @@ theorem irreducible_X_pow_sub_C
     have h0 : 2 ^ k * m ≠ 0 := Nat.mul_ne_zero (Nat.two_pow_pos k).ne'
       fun h => Nat.not_odd_zero (h ▸ (Nat.odd_mul.1 hm).2)
     rw [mul_pow, pow_right_comm, (Nat.odd_mul.mp hm).1.neg_pow, one_pow, pow_succ,
-      ← map_pow, hb, norm_root_X_pow_sub_C h0, mul_mul_mul_comm, ← pow_two, pow_right_comm]
+      ← map_pow, hb, norm_root_X_pow_sub_C h0, mul_mul_mul_comm, ← mul_pow]
     ring
 
 theorem irreducible_X_pow_sub_C_of_odd
