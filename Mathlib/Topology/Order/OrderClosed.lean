@@ -405,11 +405,8 @@ section Preorder
 variable [TopologicalSpace α] [Preorder α] [t : OrderClosedTopology α]
 
 theorem OrderEmbedding.orderClosedTopology [TopologicalSpace β] [Preorder β]
-    (e : β ↪o α) (he : Continuous e) : OrderClosedTopology β := by
-  constructor
-  have hprod : Continuous (Prod.map e e) := he.prodMap he
-  have hpreimage := t.isClosed_le'.preimage hprod
-  simpa [Set.preimage, e.le_iff_le] using hpreimage
+    (e : β ↪o α) (he : Continuous e) : OrderClosedTopology β :=
+  ⟨by simpa using t.isClosed_le'.preimage (he.prodMap he)⟩
 
 namespace Subtype
 
