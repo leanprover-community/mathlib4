@@ -288,7 +288,7 @@ theorem exists_seq_tendsto_limsup [NeBot f] [IsCountablyGenerated f] {u : β →
 
 variable [CountableInterFilter f] {u : β → α}
 
-@[to_dual]
+@[to_dual eventually_liminf_le]
 theorem eventually_le_limsup (hf : IsBoundedUnder (· ≤ ·) f u := by isBoundedDefault) :
     ∀ᶠ b in f, u b ≤ f.limsup u := by
   rw [eventually_le_const_iff_forall_gt_eventually_lt_const]
