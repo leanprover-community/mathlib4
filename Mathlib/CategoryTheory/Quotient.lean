@@ -131,6 +131,7 @@ instance [Inhabited C] : Inhabited (Quotient r) :=
 namespace Quotient
 
 /-- Hom-sets of the quotient category. -/
+@[implicit_reducible]
 def Hom (s t : Quotient r) : Type _ :=
   Quot <| @HomRel.CompClosure C _ r s.as t.as
 
@@ -162,7 +163,7 @@ instance category : Category (Quotient r) where
 /-- An equivalence between the type synonym for a quotient category and the type alias
 for the original category. -/
 def equiv {C : Type _} [Category* C] (r : HomRel C) : Quotient r ≃ C where
-  toFun x := x.1
+  toFun x := x.as
   invFun x := ⟨x⟩
 
 noncomputable section
