@@ -11,7 +11,7 @@ public import Mathlib.CategoryTheory.Presentable.LocallyPresentable
 /-!
 # `κ`-ind objects
 
-Let `C` be a locally small `w`-small category and `κ : Cardinal.{w}` be a regular cardinal`.
+Let `C` be a locally small `w`-small category and `κ : Cardinal.{w}` be a regular cardinal.
 For a presheaf `P : Cᵒᵖ ⥤ Type w`, we introduce a typeclass `P.IsCardinalIndObject κ`
 saying that `P` is a `κ`-ind object in `C`. The lemma `Functor.isCardinalIndObject_iff`
 characterizes `κ`-ind objects as (small) `κ`-filtered colimits of representable presheaves.
