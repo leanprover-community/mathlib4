@@ -735,7 +735,7 @@ lemma isCofilteredOrEmpty_of_isFilteredOrEmpty_op [IsFilteredOrEmpty Cᵒᵖ] : 
   IsCofilteredOrEmpty.of_equivalence (opOpEquivalence _)
 
 /-- If `Cᵒᵖ` is filtered, then `C` is cofiltered. -/
-@[to_dual/-- If `Cᵒᵖ` is cofiltered, then `C` is filtered. -/]
+@[to_dual /-- If `Cᵒᵖ` is cofiltered, then `C` is filtered. -/]
 lemma isCofiltered_of_isFiltered_op [IsFiltered Cᵒᵖ] : IsCofiltered C :=
   IsCofiltered.of_equivalence (opOpEquivalence _)
 

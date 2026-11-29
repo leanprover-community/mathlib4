@@ -107,7 +107,7 @@ lemma preservesFilteredColimitsOfSize_of_univLE (F : C ⥤ D) [UnivLE.{w, w'}]
 -/
 @[to_dual
 /--
-`PreservesCofilteredLimitsOfSizeShrink.{w, w'} F` tries to obtain
+`preservesCofilteredLimitsOfSize_shrink.{w, w'} F` tries to obtain
 `PreservesCofilteredLimitsOfSize.{w, w'} F` from some other `PreservesCofilteredLimitsOfSize F`.
 -/]
 lemma preservesFilteredColimitsOfSize_shrink (F : C ⥤ D)
@@ -186,12 +186,12 @@ lemma reflectsFilteredColimitsOfSize_of_univLE (F : C ⥤ D) [UnivLE.{w, w'}]
     exact reflectsColimitsOfShape_of_equiv e F
 
 /--
-`ReflectsFilteredColimitsOfSize_shrink.{w, w'} F` tries to obtain
+`reflectsFilteredColimitsOfSize_shrink.{w, w'} F` tries to obtain
 `ReflectsFilteredColimitsOfSize.{w, w'} F` from some other `ReflectsFilteredColimitsOfSize F`.
 -/
 @[to_dual
 /--
-`ReflectsCofilteredLimitsOfSize_shrink.{w, w'} F` tries to obtain
+`reflectsCofilteredLimitsOfSize_shrink.{w, w'} F` tries to obtain
 `ReflectsCofilteredLimitsOfSize.{w, w'} F` from some other `ReflectsCofilteredLimitsOfSize F`.
 -/]
 lemma reflectsFilteredColimitsOfSize_shrink (F : C ⥤ D)
