@@ -32,6 +32,11 @@ def FixedPoints.addSubmonoid : AddSubmonoid α where
 lemma FixedPoints.mem_addSubmonoid (a : α) : a ∈ addSubmonoid M α ↔ ∀ m : M, m • a = a :=
   Iff.rfl
 
+variable {M α} in
+lemma FixedPoints.mem_fixedPoints_of_mem_addSubmonoid {a : α} (ha : a ∈ addSubmonoid M α) :
+    a ∈ MulAction.fixedPoints M α :=
+  MulAction.mem_fixedPoints.mpr ((mem_addSubmonoid M α a).mp ha)
+
 end AddMonoid
 
 section AddGroup

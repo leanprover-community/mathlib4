@@ -189,6 +189,11 @@ def FixedPoints.submonoid : Submonoid α where
 lemma FixedPoints.mem_submonoid (a : α) : a ∈ submonoid M α ↔ ∀ m : M, m • a = a :=
   Iff.rfl
 
+variable {M α} in
+lemma FixedPoints.mem_fixedPoints_of_mem_submonoid {a : α} (ha : a ∈ submonoid M α) :
+    a ∈ MulAction.fixedPoints M α :=
+  MulAction.mem_fixedPoints.mpr ((mem_submonoid M α a).mp ha)
+
 instance : SMulCommClass M (FixedPoints.submonoid M α) α where
   smul_comm g x y := by simp_rw [Submonoid.smul_def, smul_eq_mul, smul_mul', x.property g]
 
