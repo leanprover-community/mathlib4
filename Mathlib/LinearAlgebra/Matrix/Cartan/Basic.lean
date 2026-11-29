@@ -748,7 +748,6 @@ lemma mul_lt_four {i j : ι} (hij : i ≠ j) : M i j * M j i < 4 := by
   simp [hM.diag] at h
   linarith
 
-/-- Two distinct indices are either not joined, or joined by a simple, double or triple bond. -/
 lemma pair_apply_apply_mem_set {i j : ι} (hij : i ≠ j) :
     (M i j, M j i) ∈ ({(0, 0), (-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set _) := by
   have h₁ := hM.offDiag_nonpos i j hij
