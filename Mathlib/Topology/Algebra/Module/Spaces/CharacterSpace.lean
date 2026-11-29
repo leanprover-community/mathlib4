@@ -220,7 +220,7 @@ The character space itself consists of all algebra homomorphisms from `A` to `�
 noncomputable def gelfandTransform : A →ₐ[𝕜] C(characterSpace 𝕜 A, 𝕜) where
   toFun a :=
     { toFun := fun φ => φ a
-      continuous_toFun := (eval_continuous a).comp continuous_induced_dom }
+      continuous_toFun := continuous_eval continuous_induced_dom a }
   map_one' := by ext a; simp
   map_mul' a b := by ext; simp
   map_zero' := by ext; simp

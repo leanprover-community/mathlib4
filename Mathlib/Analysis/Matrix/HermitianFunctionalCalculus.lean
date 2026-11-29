@@ -60,7 +60,8 @@ noncomputable def cfcAux : C(spectrum ℝ A, ℝ) →⋆ₐ[ℝ] (Matrix n n �
     simp only [FunLike.coe_add, ← map_add, diagonal_add, Function.comp_apply]
     rfl
   commutes' r := by
-    simp only [Function.comp_def, ContinuousMap.algebraMap_apply, smul_eq_mul, mul_one]
+    simp only [Function.comp_def, algebraMap_apply, Algebra.algebraMap_eq_smul_one (A := ℝ),
+      smul_eq_mul, mul_one]
     rw [← mul_one (algebraMap _ _ _), ← coe_mul_star_self hA.eigenvectorUnitary,
       ← Algebra.left_comm, coe_star, ← mul_assoc, conjStarAlgAut_apply]
     rfl
@@ -71,7 +72,8 @@ noncomputable def cfcAux : C(spectrum ℝ A, ℝ) →⋆ₐ[ℝ] (Matrix n n �
 
 lemma isClosedEmbedding_cfcAux : IsClosedEmbedding hA.cfcAux := by
   have h0 : FiniteDimensional ℝ C(spectrum ℝ A, ℝ) :=
-    FiniteDimensional.of_injective (ContinuousMap.coeFnLinearMap ℝ (M := ℝ)) DFunLike.coe_injective
+    FiniteDimensional.of_injective (FunLike.coeLinearMap ℝ C(spectrum ℝ A, ℝ))
+    DFunLike.coe_injective
   refine LinearMap.isClosedEmbedding_of_injective (𝕜 := ℝ) (E := C(spectrum ℝ A, ℝ))
     (F := Matrix n n 𝕜) (f := hA.cfcAux) <| LinearMap.ker_eq_bot'.mpr fun f hf ↦ ?_
   have h2 :

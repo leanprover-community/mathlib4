@@ -58,11 +58,9 @@ instance instMul [Mul β] [ContinuousMul β] : Mul C(α, β) :=
 @[to_additive]
 instance [Mul β] [ContinuousMul β] : IsMulApply C(α, β) where
 
-@[deprecated (since := "2026-10-20")] alias coe_add := FunLike.coe_add
-@[to_additive existing, deprecated (since := "2026-10-20")] alias coe_mul := FunLike.coe_mul
+@[to_additive (attr := deprecated (since := "2026-11-29"))] alias coe_mul := FunLike.coe_mul
 
-@[deprecated (since := "2026-10-20")] protected alias add_apply := add_apply
-@[to_additive existing, deprecated (since := "2026-10-20")] protected alias mul_apply := mul_apply
+@[to_additive (attr := deprecated (since := "2026-11-29"))] protected alias mul_apply := mul_apply
 
 @[to_additive (attr := simp)]
 theorem mul_comp [Mul γ] [ContinuousMul γ] (f₁ f₂ : C(β, γ)) (g : C(α, β)) :
@@ -78,11 +76,9 @@ instance [One β] : One C(α, β) :=
 @[to_additive]
 instance [One β] : IsOneApply C(α, β) where
 
-@[deprecated (since := "2026-10-20")] alias coe_zero := FunLike.coe_zero
-@[to_additive existing, deprecated (since := "2026-10-20")] alias coe_one := FunLike.coe_one
+@[to_additive (attr := deprecated (since := "2026-11-29"))] alias coe_one := FunLike.coe_one
 
-@[deprecated (since := "2026-10-20")] protected alias zero_apply := zero_apply
-@[to_additive existing, deprecated (since := "2026-10-20")] protected alias one_apply := one_apply
+@[to_additive (attr := deprecated (since := "2026-11-29"))] protected alias one_apply := one_apply
 
 @[to_additive (attr := simp)]
 theorem one_comp [One γ] (g : C(α, β)) : (1 : C(β, γ)).comp g = 1 :=
@@ -101,9 +97,9 @@ instance [NatCast β] : NatCast C(α, β) :=
 
 instance [NatCast β] : IsNatCastApply C(α, β) where
 
-@[deprecated (since := "2026-10-20")] alias coe_natCast := FunLike.coe_natCast
+@[deprecated (since := "2026-11-29")] alias coe_natCast := FunLike.coe_natCast
 
-@[deprecated (since := "2026-10-20")] alias natCast_apply := natCast_apply_eq_const
+@[deprecated (since := "2026-11-29")] alias natCast_apply := natCast_apply_eq_const
 
 /-! ### `Int.cast` -/
 
@@ -112,9 +108,9 @@ instance [IntCast β] : IntCast C(α, β) :=
 
 instance [IntCast β] : IsIntCastApply C(α, β) where
 
-@[deprecated (since := "2026-10-20")] alias coe_intCast := FunLike.coe_intCast
+@[deprecated (since := "2026-11-29")] alias coe_intCast := FunLike.coe_intCast
 
-@[deprecated (since := "2026-10-20")] alias intCast_apply := intCast_apply_eq_const
+@[deprecated (since := "2026-11-29")] alias intCast_apply := intCast_apply_eq_const
 
 /-! ### `nsmul` and `pow` -/
 
@@ -125,11 +121,10 @@ instance instPow [Monoid β] [ContinuousMul β] : Pow C(α, β) ℕ :=
 @[to_additive]
 instance [Monoid β] [ContinuousMul β] : IsPowApply ℕ C(α, β) where
 
-@[deprecated (since := "2026-10-20")] alias coe_nsmul := FunLike.coe_smul
-@[to_additive existing, deprecated (since := "2026-10-20")] alias coe_pow := FunLike.coe_pow
+@[to_additive (attr := deprecated (since := "2026-11-29")) (reorder := f n)] alias coe_pow :=
+  FunLike.coe_pow
 
-@[deprecated (since := "2026-10-20")] protected alias nsmul_apply := smul_apply
-@[to_additive existing, deprecated (since := "2026-10-20")] protected alias pow_apply := pow_apply
+@[to_additive (attr := deprecated (since := "2026-11-29"))] protected alias pow_apply := pow_apply
 
 @[to_additive]
 theorem pow_comp [Monoid γ] [ContinuousMul γ] (f : C(β, γ)) (n : ℕ) (g : C(α, β)) :
@@ -147,11 +142,9 @@ instance [Inv β] [ContinuousInv β] : Inv C(α, β) where inv f := ⟨f⁻¹, f
 @[to_additive]
 instance [Inv β] [ContinuousInv β] : IsInvApply C(α, β) where
 
-@[deprecated (since := "2026-10-20")] alias coe_neg := FunLike.coe_neg
-@[to_additive existing, deprecated (since := "2026-10-20")] alias coe_inv := FunLike.coe_inv
+@[to_additive (attr := deprecated (since := "2026-11-29"))] alias coe_inv := FunLike.coe_inv
 
-@[deprecated (since := "2026-10-20")] protected alias neg_apply := neg_apply
-@[to_additive existing, deprecated (since := "2026-10-20")] protected alias inv_apply := inv_apply
+@[to_additive (attr := deprecated (since := "2026-11-29"))] protected alias inv_apply := inv_apply
 
 @[to_additive (attr := simp)]
 theorem inv_comp [Inv γ] [ContinuousInv γ] (f : C(β, γ)) (g : C(α, β)) :
@@ -167,11 +160,9 @@ instance [Div β] [ContinuousDiv β] : Div C(α, β) where
 @[to_additive]
 instance [Div β] [ContinuousDiv β] : IsDivApply C(α, β) where
 
-@[deprecated (since := "2026-10-20")] alias coe_sub := FunLike.coe_sub
-@[to_additive existing, deprecated (since := "2026-10-20")] alias coe_div := FunLike.coe_div
+@[to_additive (attr := deprecated (since := "2026-11-29"))] alias coe_div := FunLike.coe_div
 
-@[deprecated (since := "2026-10-20")] protected alias sub_apply := sub_apply
-@[to_additive existing, deprecated (since := "2026-10-20")] protected alias div_apply := div_apply
+@[to_additive (attr := deprecated (since := "2026-11-29"))] protected alias div_apply := div_apply
 
 @[to_additive (attr := simp)]
 theorem div_comp [Div γ] [ContinuousDiv γ] (f g : C(β, γ)) (h : C(α, β)) :
@@ -187,11 +178,10 @@ instance instZPow [Group β] [IsTopologicalGroup β] : Pow C(α, β) ℤ where
 @[to_additive]
 instance [Group β] [IsTopologicalGroup β] : IsPowApply ℤ C(α, β) where
 
-@[deprecated (since := "2026-10-20")] alias coe_zsmul := FunLike.coe_smul
-@[to_additive existing, deprecated (since := "2026-10-20")] alias coe_zpow := FunLike.coe_pow
+@[to_additive (attr := deprecated (since := "2026-11-29")) (reorder := f n)] alias coe_zpow :=
+  FunLike.coe_pow
 
-@[deprecated (since := "2026-10-20")] alias zsmul_apply := smul_apply
-@[to_additive existing, deprecated (since := "2026-10-20")] alias zpow_apply := pow_apply
+@[to_additive (attr := deprecated (since := "2026-11-29"))] alias zpow_apply := pow_apply
 
 @[to_additive]
 theorem zpow_comp [Group γ] [IsTopologicalGroup γ] (f : C(β, γ)) (z : ℤ) (g : C(α, β)) :
@@ -274,8 +264,7 @@ instance [LocallyCompactSpace α] [Mul β] [ContinuousMul β] : ContinuousMul C(
       continuous_eval.comp (continuous_snd.prodMap continuous_id)
     exact h1.mul h2⟩
 
-@[deprecated (since := "2026-10-20")] alias coeFnAddMonoidHom := FunLike.coeAddMonoidHom
-@[to_additive existing, deprecated (since := "2026-10-20")] alias coeFnMonoidHom :=
+@[to_additive (attr := deprecated (since := "2026-11-29"))] alias coeFnMonoidHom :=
   FunLike.coeMonoidHom
 
 variable (α) in
@@ -300,11 +289,9 @@ def compMonoidHom' {γ : Type*} [TopologicalSpace γ] [MulOneClass γ] [Continuo
   map_one' := one_comp g
   map_mul' f₁ f₂ := mul_comp f₁ f₂ g
 
-@[deprecated (since := "2026-10-20")] alias coe_sum := FunLike.coe_sum
-@[to_additive existing, deprecated (since := "2026-10-20")] alias coe_prod := FunLike.coe_prod
+@[to_additive (attr := deprecated (since := "2026-11-29"))] alias coe_prod := FunLike.coe_prod
 
-@[deprecated (since := "2026-10-20")] protected alias sum_apply := sum_apply
-@[to_additive existing, deprecated (since := "2026-10-20")] protected alias prod_apply := prod_apply
+@[to_additive (attr := deprecated (since := "2026-11-29"))] protected alias prod_apply := prod_apply
 
 @[to_additive]
 instance [Group β] [IsTopologicalGroup β] : Group C(α, β) := fast_instance% FunLike.group
@@ -342,9 +329,8 @@ instance [CommGroup β] [IsTopologicalGroup β] : IsTopologicalGroup C(α, β) w
 then the pointwise sum converges to `g x` for all `x ∈ α`. -/]
 theorem hasProd_apply {γ : Type*} [CommMonoid β] [ContinuousMul β]
     {f : γ → C(α, β)} {g : C(α, β)} {L : SummationFilter γ} (hf : HasProd f g L) (x : α) :
-    HasProd (fun i : γ => f i x) (g x) L := by
-  let ev : C(α, β) →* β := (Pi.evalMonoidHom _ x).comp (FunLike.coeMonoidHom _ _ _)
-  exact hf.map ev (continuous_eval_const x)
+    HasProd (fun i : γ => f i x) (g x) L :=
+  hf.map (FunLike.evalMonoidHom C(α, β) x) (continuous_eval_const x)
 
 @[to_additive]
 theorem multipliable_apply [CommMonoid β] [ContinuousMul β] {γ : Type*} {f : γ → C(α, β)}
@@ -446,11 +432,16 @@ protected def _root_.RingHom.compLeftContinuous (α : Type*) {β : Type*} {γ : 
   { g.toMonoidHom.compLeftContinuous α hg, g.toAddMonoidHom.compLeftContinuous α hg with }
 
 /-- Coercion to a function as a `RingHom`. -/
-@[simps!]
+@[deprecated FunLike.coeRingHom +typeChanged (since := "2026-11-29")]
 def coeFnRingHom {α : Type*} {β : Type*} [TopologicalSpace α] [TopologicalSpace β] [Semiring β]
     [IsTopologicalSemiring β] : C(α, β) →+* α → β :=
   { (FunLike.coeMonoidHom _ _ _ : C(α, β) →* _),
     (FunLike.coeAddMonoidHom _ _ _ : C(α, β) →+ _) with }
+
+@[deprecated FunLike.coeRingHom_apply +typeChanged (since := "2026-11-29")]
+lemma coeFnRingHom_apply {α : Type*} {β : Type*} [TopologicalSpace α] [TopologicalSpace β]
+    [Semiring β] [IsTopologicalSemiring β] (f : C(α, β)) (a : α) :
+  coeFnRingHom f a = f a := rfl
 
 end ContinuousMap
 
@@ -493,11 +484,9 @@ instance instSMul [SMul R M] [ContinuousConstSMul R M] : SMul R C(α, M) :=
 @[to_additive]
 instance [SMul R M] [ContinuousConstSMul R M] : IsSMulApply R C(α, M) where
 
-@[deprecated (since := "2026-10-20")] alias coe_vadd := FunLike.coe_vadd
-@[to_additive existing, deprecated (since := "2026-10-20")] alias coe_smul := FunLike.coe_smul
+@[to_additive (attr := deprecated (since := "2026-11-29"))] alias coe_smul := FunLike.coe_smul
 
-@[deprecated (since := "2026-10-20")] protected alias vadd_apply := vadd_apply
-@[to_additive existing, deprecated (since := "2026-10-20")] protected alias smul_apply := smul_apply
+@[to_additive (attr := deprecated (since := "2026-11-29"))] protected alias smul_apply := smul_apply
 
 @[to_additive]
 instance [SMul R M] [ContinuousConstSMul R M] : ContinuousConstSMul R C(α, M) where
@@ -515,15 +504,13 @@ theorem smul_comp [SMul R M] [ContinuousConstSMul R M] (r : R) (f : C(β, M)) (g
 
 @[to_additive]
 instance [SMul R M] [ContinuousConstSMul R M] [SMul R₁ M] [ContinuousConstSMul R₁ M]
-    [SMulCommClass R R₁ M] : SMulCommClass R R₁ C(α, M) where
-  smul_comm _ _ _ := ext fun _ => smul_comm _ _ _
+    [SMulCommClass R R₁ M] : SMulCommClass R R₁ C(α, M) := FunLike.smulCommClass
 
 instance [SMul R M] [ContinuousConstSMul R M] [SMul R₁ M] [ContinuousConstSMul R₁ M] [SMul R R₁]
-    [IsScalarTower R R₁ M] : IsScalarTower R R₁ C(α, M) where
-  smul_assoc _ _ _ := ext fun _ => smul_assoc _ _ _
+    [IsScalarTower R R₁ M] : IsScalarTower R R₁ C(α, M) := FunLike.isScalarTower
 
 instance [SMul R M] [SMul Rᵐᵒᵖ M] [ContinuousConstSMul R M] [IsCentralScalar R M] :
-    IsCentralScalar R C(α, M) where op_smul_eq_smul _ _ := ext fun _ => op_smul_eq_smul _ _
+    IsCentralScalar R C(α, M) := FunLike.isCentralScalar
 
 instance [SMul R M] [ContinuousConstSMul R M] [Mul M] [ContinuousMul M] [IsScalarTower R M M] :
     IsScalarTower R C(α, M) C(α, M) where
@@ -569,19 +556,23 @@ def _root_.ContinuousLinearMap.const (α : Type*) [TopologicalSpace α] : M →L
   map_smul' _ _ := rfl
 
 /-- Coercion to a function as a `LinearMap`. -/
-@[simps]
+@[deprecated FunLike.coeLinearMap +typeChanged (since := "2026-11-29")]
 def coeFnLinearMap : C(α, M) →ₗ[R] α → M :=
   { (FunLike.coeAddMonoidHom _ _ _ : C(α, M) →+ _) with
     map_smul' := FunLike.coe_smul }
 
+@[deprecated FunLike.coeLinearMap_apply +typeChanged (since := "2026-11-29")]
+lemma coeFnLinearMap_apply (f : C(α, M)) (a : α) : coeFnLinearMap R f a = f a := rfl
+
 /-- Coercion to a function as a `ContinuousLinearMap`. -/
 @[simps! apply]
 def coeFnCLM : C(α, M) →L[R] α → M where
-  __ := coeFnLinearMap R
+  __ := FunLike.coeLinearMap R C(α, M)
   cont := continuous_coeFun
 
 @[simp]
-lemma toLinearMap_coeFnCLM : (coeFnCLM R (α := α) (M := M)).toLinearMap = coeFnLinearMap R := rfl
+lemma toLinearMap_coeFnCLM :
+    (coeFnCLM R (α := α) (M := M)).toLinearMap = FunLike.coeLinearMap R C(α, M) := rfl
 
 variable (M) in
 /-- Composition on the right by a continuous map, as a `ContinuousLinearMap`. -/
@@ -679,10 +670,13 @@ theorem ContinuousMap.compRightAlgHom_continuous {α β : Type*} [TopologicalSpa
 variable {A}
 
 /-- Coercion to a function as an `AlgHom`. -/
-@[simps!]
+@[deprecated FunLike.coeAlgHom +typeChanged (since := "2026-11-29")]
 def ContinuousMap.coeFnAlgHom : C(α, A) →ₐ[R] α → A :=
   { (ContinuousMap.coeFnRingHom : C(α, A) →+* _) with
     commutes' := fun _ => rfl }
+
+@[deprecated FunLike.coeAlgHom +typeChanged (since := "2026-11-29")]
+lemma ContinuousMap.coeFnAlgHom_apply (f : C(α, A)) (a : α) : coeFnAlgHom R f a = f a := rfl
 
 variable {R}
 
@@ -698,7 +692,7 @@ theorem Subalgebra.separatesPoints_monotone :
   rcases m with ⟨f, ⟨m, rfl⟩⟩
   exact ⟨_, ⟨f, ⟨r m, rfl⟩⟩, w⟩
 
-@[simp]
+@[deprecated algebraMap_apply +typeChanged (since := "2026-11-29")]
 protected theorem ContinuousMap.algebraMap_apply (k : R) (a : α) :
     algebraMap R C(α, A) k a = k • (1 : A) := by
   rw [Algebra.algebraMap_eq_smul_one]
@@ -758,7 +752,7 @@ instance ContinuousMap.subsingleton_subalgebra (α : Type*) [TopologicalSpace α
       ext f
       have h : f = algebraMap R C(α, R) (f default) := by
         ext x'
-        simp only [mul_one, smul_eq_mul, ContinuousMap.algebraMap_apply]
+        simp only [algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply]
         congr
         simp [eq_iff_true_of_subsingleton]
       rw [h]
