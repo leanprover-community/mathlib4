@@ -845,6 +845,10 @@ lemma eqvGen_le {r r' : α → α → Prop} [IsEquiv α r'] (h : r ≤ r') : Eqv
   | _, _, .trans _ _ _ hxy hyz => _root_.trans (eqvGen_le h _ _ hxy) (eqvGen_le h _ _ hyz)
   | _, _, .rel _ _ hab => h _ _ hab
 
+lemma eqvGen_le_iff {r r' : α → α → Prop} [IsEquiv α r'] : EqvGen r ≤ r' ↔ r ≤ r' where
+  mpr := eqvGen_le
+  mp h _ _ h' := h _ _ (.rel _ _ h')
+
 @[deprecated (since := "2026-10-15")]
 protected alias EqvGen.eqvGen_le := eqvGen_le
 
