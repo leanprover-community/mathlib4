@@ -569,16 +569,16 @@ end MemLp
 variable {ε : Type*} [TopologicalSpace ε] [ContinuousENorm ε]
 
 theorem MemLp.eNorm_rpow_div {f : α → ε} (hf : MemLp f p μ)
-    {q : ℝ≥0∞} (hp : p = 0 → q ≠ 0) (hq : q ≠ ∞) :
+    {q : ℝ≥0∞} (hpq : p ≠ 0 ∨ q ≠ 0) (hq : q ≠ ∞) :
     MemLp (‖f ·‖ₑ ^ q.toReal) (p / q) μ := by
   have hfrpow : AEStronglyMeasurable (‖f ·‖ₑ ^ q.toReal) μ :=
     (hf.aestronglyMeasurable.eNorm.pow_const q.toReal).aestronglyMeasurable
   rcases eq_or_ne p 0 with rfl | h'p
   · rw [ENNReal.zero_div, memLp_iff]
-    refine (memLp_iff.1 hf).trans_le' (my_lemma_about_inhmgELpNorm_zero_le hfrpow ?_)
+    refine (memLp_iff.1 hf).trans_le' (inhmgELpNorm_zero_mono_eNorm_ae hfrpow ?_)
     filter_upwards with x hx
-    simp only [forall_const] at hp
-    simp [hx, q.toReal_pos hp hq]
+    simp only [ne_eq, not_true_eq_false, false_or] at hpq
+    simp [hx, q.toReal_pos hpq hq]
   rw [memLp_iff_eLpNorm_of_ne_zero (by simp [h'p, hq])]
   by_cases q_zero : q = 0
   · subst q
@@ -601,16 +601,16 @@ theorem MemLp.eNorm_rpow_div {f : α → ε} (hf : MemLp f p μ)
 @[deprecated (since := "2026-11-06")] alias MemLp.enorm_rpow_div := MemLp.eNorm_rpow_div
 
 theorem MemLp.norm_rpow_div {f : α → E} (hf : MemLp f p μ)
-    {q : ℝ≥0∞} (hp : p = 0 → q ≠ 0) (hq : q ≠ ∞) :
+    {q : ℝ≥0∞} (hpq : p ≠ 0 ∨ q ≠ 0) (hq : q ≠ ∞) :
     MemLp (fun x : α => ‖f x‖ ^ q.toReal) (p / q) μ := by
   have hfrpow : AEStronglyMeasurable (fun x : α => ‖f x‖ ^ q.toReal) μ :=
     (hf.aestronglyMeasurable.norm.aemeasurable.pow_const q.toReal).aestronglyMeasurable
   rcases eq_or_ne p 0 with rfl | h'p
   · rw [ENNReal.zero_div, memLp_iff]
-    refine (memLp_iff.1 hf).trans_le' (my_lemma_about_inhmgELpNorm_zero_le hfrpow ?_)
+    refine (memLp_iff.1 hf).trans_le' (inhmgELpNorm_zero_mono_eNorm_ae hfrpow ?_)
     filter_upwards with x hx
-    simp only [eNorm_eq_zero, forall_const] at hx hp
-    simp [hx, Real.zero_rpow (q.toReal_pos hp hq).ne']
+    simp only [eNorm_eq_zero, ne_eq, not_true_eq_false, false_or] at hx hpq
+    simp [hx, Real.zero_rpow (q.toReal_pos hpq hq).ne']
   rw [memLp_iff_eLpNorm_of_ne_zero (by simp [h'p, hq])]
   by_cases q_zero : q = 0
   · subst q

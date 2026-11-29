@@ -477,7 +477,7 @@ theorem eLpNorm_mono_real {f : α → F} {g : α → ℝ} (hf : AEStronglyMeasur
     eLpNorm f p μ ≤ eLpNorm g p μ :=
   eLpNorm_mono_ae_real hf (Eventually.of_forall h)
 
-theorem my_lemma_about_inhmgELpNorm_zero_le [TopologicalSpace ε'] {f : α → ε} {g : α → ε'}
+theorem inhmgELpNorm_zero_mono_eNorm_ae [TopologicalSpace ε'] {f : α → ε} {g : α → ε'}
     (hf : AEStronglyMeasurable f μ) (h : ∀ᵐ x ∂μ, ‖g x‖ₑ = 0 → ‖f x‖ₑ = 0) :
     inhmgELpNorm f 0 μ ≤ inhmgELpNorm g 0 μ := by
   by_cases hg : AEStronglyMeasurable g μ; swap
@@ -492,7 +492,7 @@ theorem inhmgELpNorm_mono_eNorm_ae [TopologicalSpace ε']
     (h : ∀ᵐ x ∂μ, ‖f x‖ₑ ≤ ‖g x‖ₑ) :
     inhmgELpNorm f p μ ≤ inhmgELpNorm g p μ := by
   rcases eq_or_ne p 0 with rfl | hp
-  · apply my_lemma_about_inhmgELpNorm_zero_le hf
+  · apply inhmgELpNorm_zero_mono_eNorm_ae hf
     filter_upwards [h] with x hx hgx
     simp_all
   · simpa [inhmgELpNorm_le_iff_eLpNorm_le hp] using eLpNorm_mono_eNorm_ae hf h
@@ -836,14 +836,14 @@ theorem memLp_congr_norm {f : α → E} {g : α → F} (hf : AEStronglyMeasurabl
 
 theorem memLp_top_of_bound_eNorm {f : α → ε} (hf : AEStronglyMeasurable f μ) (C : ℝ≥0)
     (hfC : ∀ᵐ x ∂μ, ‖f x‖ₑ ≤ C) : MemLp f ∞ μ := by
-  rw [memLp_iff_eLpNorm_of_ne_zero (by simp), eLpNorm_exponent_top hf]
+  rw [memLp_exponent_top hf]
   exact eLpNormEssSup_lt_top_of_ae_eNorm_bound hfC
 
 @[deprecated (since := "2026-11-06")] alias memLp_top_of_bound_enorm := memLp_top_of_bound_eNorm
 
 theorem memLp_top_of_bound {f : α → E} (hf : AEStronglyMeasurable f μ) (C : ℝ)
     (hfC : ∀ᵐ x ∂μ, ‖f x‖ ≤ C) : MemLp f ∞ μ := by
-  rw [memLp_iff_eLpNorm_of_ne_zero (by simp), eLpNorm_exponent_top hf]
+  rw [memLp_exponent_top hf]
   exact eLpNormEssSup_lt_top_of_ae_bound hfC
 
 theorem MemLp.of_eNorm_bound [IsFiniteMeasure μ] {f : α → ε} (hf : AEStronglyMeasurable f μ)

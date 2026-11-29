@@ -218,7 +218,7 @@ theorem eLpNorm_le_mul_eLpNorm_of_ae_le_mul'' {f : α → ε} {c : ℝ≥0∞} {
 theorem inhmgELpNorm_zero_le_of_ae_le_mul {f : α → ε} {c : ℝ≥0∞} {g : α → ε'}
     (hf : AEStronglyMeasurable f μ) (h : ∀ᵐ x ∂μ, ‖f x‖ₑ ≤ c * ‖g x‖ₑ) :
     inhmgELpNorm f 0 μ ≤ inhmgELpNorm g 0 μ := by
-  apply my_lemma_about_inhmgELpNorm_zero_le hf
+  apply inhmgELpNorm_zero_mono_eNorm_ae hf
   filter_upwards [h] with x hx hgx
   simp_all
 

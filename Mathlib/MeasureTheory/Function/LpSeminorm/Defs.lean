@@ -50,7 +50,7 @@ variable {α ε E : Type*} {m0 : MeasurableSpace α} {p : ℝ≥0∞} {q : ℝ} 
 
 namespace MeasureTheory
 
-section Lp
+section Homogeneous
 
 /-!
 ### ℒp seminorm
@@ -59,16 +59,10 @@ We define the ℒp seminorm, denoted by `eLpNorm f p μ`. For real `p`, it is gi
 formula (for which we use the notation `eLpNorm' f p μ`), and for `p = ∞` it is the essential
 supremum (for which we use the notation `eLpNormEssSup f μ`).
 
-We also define the inhomogeneous version `inhmgELpNorm f p μ`
-
-We also define a predicate `MemLp f p μ`, requesting that a function is almost everywhere
-measurable and has finite `inhmgELpNorm f p μ`.
-
 This paragraph is devoted to the basic properties of these definitions. It is constructed as
 follows: for a given property, we prove it for `eLpNorm'` and `eLpNormEssSup` when it makes sense,
-deduce it for `eLpNorm`, then `inhmgELpNorm`, and translate it in terms of `MemLp`.
+deduce it for `eLpNorm`.
 -/
-
 
 /-- `(∫⁻ ‖f a‖ₑ^q ∂μ) ^ (1/q)`, which is a seminorm on the space of measurable functions for which
 this quantity is finite.
@@ -198,9 +192,21 @@ This is well-defined only if `MemLp f p μ`. Otherwise, it equals `0`. -/
 noncomputable def lpNorm (f : α → E) (p : ℝ≥0∞) (μ : Measure α) : ℝ :=
   (eLpNorm f p μ).toReal
 
-end Lp
+end Homogeneous
 
 section Inhomogeneous
+
+
+/-!
+### Inhomogeneous ℒp seminorm
+
+We define an inhomogeneous version of the ℒp seminorm, denoted by `inhmgELpNorm f p μ`, which
+differs from `eLpNorm f p μ` when `p < 1`: the inhomogeneous version is not homogeneous in this
+case, but it satisfies the triangular inequality in all situations.
+
+We also define a predicate `MemLp f p μ`, requesting that a function has
+finite `inhmgELpNorm f p μ`.
+-/
 
 variable [TopologicalSpace ε] {f : α → ε}
 
