@@ -71,7 +71,10 @@ structure VeryWeaklyConvergesToInDegree (n : σ) (F : FilteredObject C (α n)) w
 
 namespace VeryWeaklyConvergesToInDegree
 
-variable {E s} {n : σ} {F : FilteredObject C (α n)} (h : E.VeryWeaklyConvergesToInDegree s n F)
+variable {E E' E'' s} {n : σ} {F F' F'' : FilteredObject C (α n)}
+    (h : E.VeryWeaklyConvergesToInDegree s n F)
+    (h' : E'.VeryWeaklyConvergesToInDegree s n F')
+    (h'' : E''.VeryWeaklyConvergesToInDegree s n F'')
 
 noncomputable def π (i : α n) (pq : ι) (hi : ¬ IsMin i) (hpq : s.position n i hi = pq) :
     F.filtration.obj i ⟶ E.pageInfinity pq :=
@@ -122,14 +125,15 @@ lemma shortExact_shortComplex (i j : α n) (pq : ι) (hj : ¬ IsMin j) (hij : Or
     (Order.pred_lt_iff_not_isMin.mpr hj) hpq)]
   exact FilteredObject.shortExact_shortComplexGr F _ j rfl
 
+include h in
+lemma isZero_of_isZero_pageInfinity [IsPredArchimedean (α n)] [F.IsStronglyConvergent]
+    (hφ : ∀ (pq : ι), s.stripe pq = n → IsZero (E.pageInfinity pq)) :
+    IsZero F :=
+  F.isZero_of_isZero_gr
+    (fun j hj ↦ (hφ _ (by simp)).of_iso (h.grIso j _ hj rfl))
+
 section
 
-variable {E' E''} {F F' F'' : FilteredObject C (α n)}
-  {h : E.VeryWeaklyConvergesToInDegree s n F}
-  {h' : E'.VeryWeaklyConvergesToInDegree s n F'}
-  {h'' : E''.VeryWeaklyConvergesToInDegree s n F''}
-
-variable (h h') in
 structure IsHom (f : E ⟶ E') (g : F ⟶ F') : Prop where
   comm_grIso_hom (i : α n) (pq : ι) (hi : ¬ IsMin i) (hpq : s.position n i hi = pq) :
     g.mapGr i ≫ (h'.grIso i pq hi hpq).hom =
@@ -152,9 +156,8 @@ lemma comp {f : E ⟶ E'} {g : F ⟶ F'} (φ : IsHom h h' f g)
 
 section
 
-variable {f : E ⟶ E'} {g : F ⟶ F'} (φ : IsHom h h' f g)
+variable {h h'} {f : E ⟶ E'} {g : F ⟶ F'} (φ : IsHom h h' f g)
   [IsPredArchimedean (α n)] [F.IsStronglyConvergent] [F'.IsStronglyConvergent]
-  (hφ : ∀ (pq : ι), s.stripe pq = n → IsIso (f.mapPageInfinity pq))
 
 @[simps!, implicit_reducible]
 noncomputable def mapGrArrowIso
@@ -163,10 +166,12 @@ noncomputable def mapGrArrowIso
   Arrow.isoMk (h.grIso i pq hi hpq) (h'.grIso i pq hi hpq)
     (φ.comm_grIso_hom i pq hi hpq).symm
 
+variable (hφ : ∀ (pq : ι), s.stripe pq = n → IsIso (f.mapPageInfinity pq))
+
 include φ hφ in
 lemma isIso_mapGr (i : α n) : IsIso (g.mapGr i) := by
   wlog hi : ¬ IsMin i
-  · exact FilteredObject.Hom.isIso_mapGr_of_isMin g i (by simpa only [not_not] using hi)
+  · exact g.isIso_mapGr_of_isMin i (by simpa only [not_not] using hi)
   exact ((MorphismProperty.isomorphisms _).arrow_mk_iso_iff
     (φ.mapGrArrowIso i _ hi rfl)).2 (hφ _ (by simp))
 
@@ -183,6 +188,7 @@ end
 end VeryWeaklyConvergesToInDegree
 
 end
+
 #exit
 
 namespace Hom
