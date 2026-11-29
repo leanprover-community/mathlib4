@@ -296,15 +296,14 @@ by the image of `N`. -/
 @[to_additive
 /-- An additive abelianization of `G` induces an additive abelianization of `G ⧸ N`, given by the
 quotient of `A` by the image of `N`. -/]
-theorem quotient (hf : IsAbelianization f) {N : Subgroup G} [N.Normal] :
+theorem quotient (hf : IsAbelianization f) (N : Subgroup G) [N.Normal] :
     letI : (N.map f).Normal := Subgroup.Normal.map inferInstance f hf.surjective
     IsAbelianization (QuotientGroup.map N (N.map f) f (Subgroup.le_comap_map f N)) := by
   have : (N.map f).Normal := Subgroup.Normal.map inferInstance f hf.surjective
   refine ⟨QuotientGroup.map_surjective_of_surjective _ _ _
     (QuotientGroup.mk_surjective.comp hf.surjective) _, ?_⟩
-  rw [QuotientGroup.ker_map, Subgroup.comap_map_eq, hf.ker_eq, Subgroup.map_sup,
-    QuotientGroup.map_mk'_self, map_commutator_of_surjective (QuotientGroup.mk'_surjective N),
-    bot_sup_eq]
+  rw [QuotientGroup.ker_map, Subgroup.comap_map_eq, Subgroup.map_sup, QuotientGroup.map_mk'_self,
+    bot_sup_eq, hf.ker_eq, map_commutator_of_surjective (QuotientGroup.mk'_surjective N)]
 
 @[to_additive]
 theorem hom_ext (hf : IsAbelianization f) {M : Type*} [Monoid M] {φ ψ : A →* M}
@@ -321,7 +320,7 @@ correspond to homomorphisms from `A` to `B`. -/
 /-- If `f : G →+ A` is an additive abelianization, homomorphisms from `G` to an additive abelian
 group `B` correspond to homomorphisms from `A` to `B`. -/]
 noncomputable def lift (hf : IsAbelianization f) : (G →* B) ≃ (A →* B) :=
-  (Abelianization.lift (G := G) (A := B)).trans hf.mulEquiv.monoidHomCongrLeftEquiv
+  Abelianization.lift.trans hf.mulEquiv.monoidHomCongrLeftEquiv
 
 @[to_additive (attr := simp)]
 theorem lift_apply_apply (hf : IsAbelianization f) (φ : G →* B) (x : G) :
