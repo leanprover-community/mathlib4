@@ -33,10 +33,18 @@ variable {R R' S S' T : Type*}
 
 namespace Prod
 
+instance instLeftDistribClass
+    [Mul R] [Mul S] [Add R] [Add S] [LeftDistribClass R] [LeftDistribClass S] :
+    LeftDistribClass (R × S) where
+  left_distrib _ _ _ := by ext <;> exact left_distrib ..
+
+instance instRightDistribClass
+    [Mul R] [Mul S] [Add R] [Add S] [RightDistribClass R] [RightDistribClass S] :
+    RightDistribClass (R × S) where
+  right_distrib _ _ _ := by ext <;> exact right_distrib ..
+
 /-- Product of two distributive types is distributive. -/
 instance instDistrib [Distrib R] [Distrib S] : Distrib (R × S) where
-  left_distrib _ _ _ := by ext <;> exact left_distrib ..
-  right_distrib _ _ _ := by ext <;> exact right_distrib ..
 
 /-- Product of two `NonUnitalNonAssocSemiring`s is a `NonUnitalNonAssocSemiring`. -/
 instance instNonUnitalNonAssocSemiring [NonUnitalNonAssocSemiring R] [NonUnitalNonAssocSemiring S] :
