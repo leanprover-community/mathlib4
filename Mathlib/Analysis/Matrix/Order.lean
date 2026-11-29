@@ -61,6 +61,11 @@ protected alias ⟨LE.le.posSemidef, PosSemidef.nonneg⟩ := nonneg_iff_posSemid
 
 attribute [aesop safe forward (rule_sets := [CStarAlgebra])] PosSemidef.nonneg
 
+lemma instIsOrderedAddMonoid : IsOrderedAddMonoid (Matrix n n R) where
+  add_le_add_left _ _ _ _ := by rwa [le_iff, add_sub_add_right_eq_sub]
+
+scoped[MatrixOrder] attribute [instance] Matrix.instIsOrderedAddMonoid
+
 variable [IsProperStar R] [IsAddTorsionFree R]
 
 private lemma le_antisymm_aux {A : Matrix n n R} (h₁ : A.PosSemidef) (h₂ : (-A).PosSemidef) :
@@ -81,12 +86,6 @@ abbrev instPartialOrder : PartialOrder (Matrix n n R) where
      (by simpa only [← neg_sub B, le_iff] using h₂)
 
 scoped[MatrixOrder] attribute [instance] Matrix.instPartialOrder
-
-omit [IsProperStar R] [IsAddTorsionFree R] in
-lemma instIsOrderedAddMonoid : IsOrderedAddMonoid (Matrix n n R) where
-  add_le_add_left _ _ _ _ := by rwa [le_iff, add_sub_add_right_eq_sub]
-
-scoped[MatrixOrder] attribute [instance] Matrix.instIsOrderedAddMonoid
 
 @[deprecated isClosed_setOfPred_posSemidef +typeChanged (since := "2026-10-28")]
 lemma posSemidef_is_closed : IsClosed {A : Matrix n n 𝕜 | A.PosSemidef} :=
