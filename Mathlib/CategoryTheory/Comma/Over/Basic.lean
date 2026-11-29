@@ -102,10 +102,14 @@ theorem comp_left {a b c : Over X} (f : a ⟶ b) (g : b ⟶ c) : (f ≫ g).left 
   rfl
 
 /-- To give an object in the over category, it suffices to give a morphism with codomain `X`. -/
-@[to_dual (attr := simps! left right hom, implicit_reducible)
-/-- To give an object in the under category, it suffices to give an arrow with domain `X`. -/]
+@[to_dual (attr := simps! hom, implicit_reducible)
+/-- To give an object in the under category, it suffices to give an arrow with domain `X`.
+-/, simps! left]
 def mk {X Y : T} (f : Y ⟶ X) : Over X :=
   CostructuredArrow.mk f
+
+attribute [simps! right] Under.mk
+attribute [to_dual existing] mk_left
 
 /-- We can set up a coercion from arrows with codomain `X` to `over X`. This most likely should not
 be a global instance, but it is sometimes useful. -/
@@ -124,11 +128,15 @@ end
 
 /-- To give a morphism in the over category, it suffices to give an arrow fitting in a commutative
 triangle. -/
-@[to_dual (attr := simps!, implicit_reducible) (rename := U ↔ V)
+@[to_dual (attr := implicit_reducible) (rename := U ↔ V)
 /-- To give a morphism in the under category, it suffices to give a morphism fitting in a
-commutative triangle. -/]
+commutative triangle.
+-/, simps! left]
 def homMk {U V : Over X} (f : U.left ⟶ V.left) (w : f ≫ V.hom = U.hom := by cat_disch) : U ⟶ V :=
   CostructuredArrow.homMk f w
+
+attribute [simps! right] Under.homMk
+attribute [to_dual existing] homMk_left
 
 @[to_dual (attr := simp)]
 lemma homMk_eta {U V : Over X} (f : U ⟶ V) (h) :
@@ -661,11 +669,15 @@ namespace CostructuredArrow
 
 /-- Reinterpreting an `F`-costructured arrow `F.obj d ⟶ X` as an arrow over `X` induces a functor
     `CostructuredArrow F X ⥤ Over X`. -/
-@[to_dual (attr := simps!) (reorder := F X)
+@[to_dual (attr := simps! obj_hom) (reorder := F X)
 /-- Reinterpreting an `F`-structured arrow `X ⟶ F.obj d` as an arrow under `X` induces a functor
-    `StructuredArrow X F ⥤ Under X`. -/]
+    `StructuredArrow X F ⥤ Under X`.
+-/, simps! obj_left map_left]
 def toOver (F : D ⥤ T) (X : T) : CostructuredArrow F X ⥤ Over X :=
   CostructuredArrow.pre F (𝟭 T) X
+
+attribute [simps! obj_right map_right] StructuredArrow.toUnder
+attribute [to_dual existing] toOver_obj_left toOver_map_left
 
 @[to_dual]
 instance (F : D ⥤ T) (X : T) [F.Faithful] : (toOver F X).Faithful :=
