@@ -44,8 +44,7 @@ theorem of_innerRegularCompactLTTop [OpensMeasurableSpace α] [NullSingletonClas
     [μ.InnerRegularCompactLTTop] [SigmaFinite μ] : NoAtoms μ := by
   refine ⟨fun s hs ↦ ?_⟩
   -- a point all of whose neighborhoods meet `s` in positive measure
-  obtain ⟨x, -, hx⟩ :=
-    hs.measurableSet.exists_forall_nhds_measure_pos_of_ne_top hs.measure_ne_top hs.pos
+  obtain ⟨x, -, hx⟩ := hs.measurableSet.exists_forall_nhds_measure_pos hs.measure_ne_top hs.pos
   -- a compact subset of `s \ {x}` of positive measure
   have hsx : μ (s \ {x}) = μ s := measure_sdiff_null (measure_singleton x)
   obtain ⟨L, hLs, hL, hL_pos⟩ := (hs.measurableSet.diff (measurableSet_singleton x))

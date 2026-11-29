@@ -234,11 +234,6 @@ end Lindelof
 
 section Restrict
 
-lemma mem_support_restrict_iff_forall {s : Set X} (hs : MeasurableSet s) (x : X) :
-    x ∈ (μ.restrict s).support ↔ ∀ U ∈ 𝓝 x, 0 < μ (U ∩ s) := by
-  rw [mem_support_iff_forall]
-  exact forall₂_congr fun U _ ↦ by rw [restrict_apply' hs]
-
 variable [OpensMeasurableSpace X]
 
 lemma mem_support_restrict {s : Set X} {x : X} :
@@ -264,16 +259,6 @@ lemma support_restrict_subset {s : Set X} :
   rw [mem_ae_iff, μ.restrict_apply isClosed_closure.isOpen_compl.measurableSet]
   convert! μ.empty
   exact subset_closure.disjoint_compl_left.eq_bot
-
-/-- If the restriction of `μ` to a measurable set `A` of positive measure is inner regular, then
-`A` contains a point `x` such that `A ∩ U` has positive measure for every neighborhood `U` of
-`x`. -/
-theorem _root_.MeasurableSet.exists_forall_nhds_measure_pos {A : Set X}
-    [(μ.restrict A).InnerRegular] (hA : MeasurableSet A) (hμA : 0 < μ A) :
-    ∃ x ∈ A, ∀ U ∈ 𝓝 x, 0 < μ (U ∩ A) := by
-  simp_rw [← mem_support_restrict_iff_forall hA]
-  apply nonempty_of_measure_ne_zero (s := A ∩ _) (μ := μ.restrict A)
-  simp [measure_inter_conull, hμA.ne']
 
 end Restrict
 
