@@ -22,8 +22,8 @@ This file defines Cartan matrices for simple Lie algebras, both the exceptional 
 generalized Eₙ family obtained by continuing the E-type Dynkin diagram.
 
 It also defines the predicate that a matrix is a finite-type Cartan matrix `Matrix.IsFiniteCartan`,
-and `CartanMatrix.bonds`, the five possible pairs `(Mᵢⱼ, Mⱼᵢ)` of non-zero entries
-(`Matrix.IsFiniteCartan.apply_cases`), with the predicate `CartanMatrix.IsBond`.
+and shows that two distinct indices of such a matrix are joined by at most a triple bond
+(`Matrix.IsFiniteCartan.pair_apply_apply_mem_set`).
 
 ## Main definitions
 
@@ -518,6 +518,9 @@ structure Matrix.IsFiniteCartan {ι : Type*} [Fintype ι] [DecidableEq ι] (M : 
     extends IsGeneralizedCartan M where
   exists_posDef' : ∃ d : ι → ℤ, (∀ i, 0 < d i) ∧ ∀ x ≠ 0, 0 < x ⬝ᵥ ((diagonal d * M) *ᵥ x)
 
+lemma Matrix.IsGeneralizedCartan.mul_nonneg_of_ne {ι : Type*} {M : Matrix ι ι ℤ}
+    (hM : M.IsGeneralizedCartan) {i j : ι} (hij : i ≠ j) : 0 ≤ M i j * M j i :=
+  mul_nonneg_of_nonpos_of_nonpos (hM.offDiag_nonpos i j hij) (hM.offDiag_nonpos j i hij.symm)
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℤ}
 
@@ -577,6 +580,22 @@ protected theorem submatrix {κ : Type*} [Fintype κ] [DecidableEq κ] {f : κ �
     convert h y (fun h0 ↦ hx <| by simp [← hy, h0]) using 1
     simp only [dotProduct_diagonal_mul_mulVec, hmul]
     exact Fintype.sum_of_injective f hf _ _ (by aesop) (by aesop)
+
+section Submatrix
+
+variable {κ : Type*} [Fintype κ] [DecidableEq κ]
+
+/-- A relabelling of a finite Cartan matrix is a finite Cartan matrix. -/
+protected lemma reindex (e : ι ≃ κ) : (M.reindex e e).IsFiniteCartan :=
+  hM.submatrix e.symm.injective
+
+omit hM in
+@[simp] lemma submatrix_equiv_iff {σ : κ ≃ ι} :
+    (M.submatrix σ σ).IsFiniteCartan ↔ M.IsFiniteCartan := by
+  refine ⟨fun h ↦ ?_, fun h ↦ h.submatrix σ.injective⟩
+  simpa using h.submatrix σ.symm.injective
+
+end Submatrix
 
 lemma exists_apply_ne_zero_and [Nonempty ι] :
     ∃ i j, M i j ≠ 0 ∧ ∀ k ≠ i, M i k ≠ 0 → k = j := by
@@ -721,22 +740,6 @@ omit hM in
     Mᵀ.IsFiniteCartan ↔ M.IsFiniteCartan :=
   ⟨fun h ↦ by simpa using h.transpose, IsFiniteCartan.transpose⟩
 
-section Submatrix
-
-variable {κ : Type*} [Fintype κ] [DecidableEq κ]
-
-/-- A relabelling of a finite Cartan matrix is a finite Cartan matrix. -/
-protected lemma reindex (e : ι ≃ κ) : (M.reindex e e).IsFiniteCartan :=
-  hM.submatrix e.symm.injective
-
-omit hM in
-@[simp] lemma submatrix_equiv_iff {σ : κ ≃ ι} :
-    (M.submatrix σ σ).IsFiniteCartan ↔ M.IsFiniteCartan := by
-  refine ⟨fun h ↦ ?_, fun h ↦ h.submatrix σ.injective⟩
-  simpa using h.submatrix σ.symm.injective
-
-end Submatrix
-
 /-- Two distinct indices are joined by at most three bonds: the `2 × 2` principal minor
 `4 - Mᵢⱼ Mⱼᵢ` is positive. -/
 lemma mul_lt_four {i j : ι} (hij : i ≠ j) : M i j * M j i < 4 := by
@@ -745,9 +748,7 @@ lemma mul_lt_four {i j : ι} (hij : i ≠ j) : M i j * M j i < 4 := by
   simp [hM.diag] at h
   linarith
 
-lemma mul_nonneg_of_ne {i j : ι} (hij : i ≠ j) : 0 ≤ M i j * M j i :=
-  mul_nonneg_of_nonpos_of_nonpos (hM.offDiag_nonpos i j hij) (hM.offDiag_nonpos j i hij.symm)
-
+/-- Two distinct indices are either not joined, or joined by a simple, double or triple bond. -/
 lemma pair_apply_apply_mem_set {i j : ι} (hij : i ≠ j) :
     (M i j, M j i) ∈ ({(0, 0), (-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set _) := by
   have h₁ := hM.offDiag_nonpos i j hij
