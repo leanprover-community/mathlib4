@@ -141,9 +141,12 @@ theorem DivInvMonoid.ext {M : Type*} ⦃m₁ m₂ : DivInvMonoid M⦄
   rcases m₁ with @⟨_, ⟨_⟩, ⟨_⟩, ⟨_⟩⟩
   congr
 
-@[to_additive]
+@[to_additive toSubNegMonoid_injective]
 lemma Group.toDivInvMonoid_injective {G : Type*} : Injective (@Group.toDivInvMonoid G) := by
   rintro ⟨⟩ ⟨⟩ ⟨⟩; rfl
+
+@[deprecated (since := "2026-11-29")]
+alias AddGroup.toSubNegAddMonoid_injective := AddGroup.toSubNegMonoid_injective
 
 @[to_additive (attr := ext)]
 theorem Group.ext {G : Type*} ⦃g₁ g₂ : Group G⦄
