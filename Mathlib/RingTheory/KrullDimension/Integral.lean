@@ -32,8 +32,7 @@ theorem Algebra.HasGoingUp.ringKrullDim_le_of_comap_surjective
     [Algebra A B] [Algebra.HasGoingUp A B]
     (hsurj : Function.Surjective (PrimeSpectrum.comap (algebraMap A B))) :
     ringKrullDim A ≤ ringKrullDim B := by
-  apply iSup_le
-  intro l
+  refine iSup_le fun l ↦ ?_
   obtain ⟨P, hP⟩ := hsurj l.head
   have : P.asIdeal.LiesOver l.head.asIdeal := ⟨by simp [hP.symm]⟩
   obtain ⟨L, hlen, _, _⟩ := Ideal.exists_ltSeries_of_hasGoingUp l P.asIdeal
