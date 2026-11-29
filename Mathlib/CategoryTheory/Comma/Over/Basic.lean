@@ -100,9 +100,9 @@ theorem comp_left (a b c : Over X) (f : a ⟶ b) (g : b ⟶ c) : (f ≫ g).left 
   rfl
 
 /-- To give an object in the over category, it suffices to give a morphism with codomain `X`. -/
-@[to_dual
+@[to_dual (attr := simps! left right hom, implicit_reducible)
 /-- To give an object in the under category, it suffices to give an arrow with domain `X`. -/]
-abbrev mk {X Y : T} (f : Y ⟶ X) : Over X :=
+def mk {X Y : T} (f : Y ⟶ X) : Over X :=
   CostructuredArrow.mk f
 
 /-- We can set up a coercion from arrows with codomain `X` to `over X`. This most likely should not
@@ -122,10 +122,10 @@ end
 
 /-- To give a morphism in the over category, it suffices to give an arrow fitting in a commutative
 triangle. -/
-@[to_dual
+@[to_dual (attr := simps!, implicit_reducible) (rename := U ↔ V)
 /-- To give a morphism in the under category, it suffices to give a morphism fitting in a
 commutative triangle. -/]
-abbrev homMk {U V : Over X} (f : U.left ⟶ V.left) (w : f ≫ V.hom = U.hom := by cat_disch) : U ⟶ V :=
+def homMk {U V : Over X} (f : U.left ⟶ V.left) (w : f ≫ V.hom = U.hom := by cat_disch) : U ⟶ V :=
   CostructuredArrow.homMk f w
 
 @[to_dual (attr := simp)]
