@@ -25,9 +25,9 @@ This file defines the circle map $θ ↦ c + R e^{θi}$, a parametrization of a 
 @[expose] public section
 noncomputable section circleMap
 
-open Complex Function Metric Real
+open Complex Function Metric Real Set Filter
 
-open scoped ComplexConjugate
+open scoped ComplexConjugate Pointwise
 
 /-- The exponential map $θ ↦ c + R e^{θi}$. The range of this map is the circle in `ℂ` with center
 `c` and radius `|R|`. -/
@@ -225,14 +225,6 @@ theorem injOn_circleMap_of_abs_sub_le' {a b R : ℝ} {c : ℂ} (h_R : R ≠ 0) (
 
 section
 
-open scoped Real NNReal Interval Pointwise Topology
-
-open Complex MeasureTheory TopologicalSpace Metric Function Set Filter Asymptotics
-
-/-!
-### Facts about `circleMap`
--/
-
 /-- The range of `circleMap c R` is the circle with center `c` and radius `|R|`. -/
 @[simp]
 theorem range_circleMap (c : ℂ) (R : ℝ) : range (circleMap c R) = sphere c |R| :=
@@ -291,7 +283,7 @@ theorem deriv_circleMap_eq_zero_iff {c : ℂ} {R : ℝ} {θ : ℝ} :
 
 theorem deriv_circleMap_ne_zero {c : ℂ} {R : ℝ} {θ : ℝ} (hR : R ≠ 0) :
     deriv (circleMap c R) θ ≠ 0 :=
-  mt deriv_circleMap_eq_zero_iff.1 hR
+  mt deriv_circleMap_eq_zero_iff.mp hR
 
 theorem lipschitzWith_circleMap (c : ℂ) (R : ℝ) : LipschitzWith (Real.nnabs R) (circleMap c R) :=
   lipschitzWith_of_nnNorm_deriv_le (differentiable_circleMap _ _) fun θ =>
@@ -301,9 +293,8 @@ theorem continuous_circleMap_inv {R : ℝ} {z w : ℂ} (hw : w ∈ ball z R) :
     Continuous fun θ => (circleMap z R θ - w)⁻¹ := by
   have : ∀ θ, circleMap z R θ - w ≠ 0 := by
     simp_rw [sub_ne_zero]
-    exact fun θ => circleMap_ne_mem_ball hw θ
-  -- Porting note: was `continuity`
-  exact Continuous.inv₀ (by fun_prop) this
+    exact circleMap_ne_mem_ball hw
+  fun_prop
 
 theorem circleMap_preimage_codiscrete {c : ℂ} {R : ℝ} (hR : R ≠ 0) :
     map (circleMap c R) (codiscrete ℝ) ≤ codiscreteWithin (sphere c |R|) := by
@@ -311,7 +302,7 @@ theorem circleMap_preimage_codiscrete {c : ℂ} {R : ℝ} (hR : R ≠ 0) :
   apply (analyticOnNhd_circleMap c R).preimage_mem_codiscreteWithin
   · intro x hx
     by_contra hCon
-    obtain ⟨a, ha⟩ := eventuallyConst_iff_exists_eventuallyEq.1 hCon
+    obtain ⟨a, ha⟩ := eventuallyConst_iff_exists_eventuallyEq.mp hCon
     have := ha.deriv.eq_of_nhds
     simp [hR] at this
   · rwa [Set.image_univ, range_circleMap]
@@ -321,14 +312,3 @@ theorem circleMap_neg_radius {r x : ℝ} {c : ℂ} :
   simp [circleMap, add_mul, Complex.exp_add]
 
 end
-section Path
-
-def circePath (c : ℂ) (R : ℝ) : Path (c + R) (c + R) where
-  toFun i := circleMap c R (2 * π * i.val)
-  source' := by simp
-  target' := by simp
-  continuous_toFun := by fun_prop
-
-end Path
-
-end circleMap
