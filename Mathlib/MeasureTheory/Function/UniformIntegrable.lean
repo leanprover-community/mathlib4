@@ -98,10 +98,8 @@ protected theorem memLp (hf : UniformIntegrable f p μ) (hp : p ≠ 0) (i : ι) 
   exact hf.eLpNorm_lt_top i
 
 protected theorem aestronglyMeasurable (hf : UniformIntegrable f p μ) (i : ι) :
-    AEStronglyMeasurable (f i) μ := by
-  have := hf.eLpNorm_lt_top i
-  contrapose this
-  simp [eLpNorm, this]
+    AEStronglyMeasurable (f i) μ :=
+  aestronglyMeasurable_of_eLpNorm_lt_top (hf.eLpNorm_lt_top i)
 
 end UniformIntegrable
 

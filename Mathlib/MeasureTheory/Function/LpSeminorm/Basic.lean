@@ -477,18 +477,24 @@ theorem eLpNorm_mono_real {f : α → F} {g : α → ℝ} (hf : AEStronglyMeasur
     eLpNorm f p μ ≤ eLpNorm g p μ :=
   eLpNorm_mono_ae_real hf (Eventually.of_forall h)
 
+theorem my_lemma_about_inhmgELpNorm_zero_le [TopologicalSpace ε'] {f : α → ε} {g : α → ε'}
+    (hf : AEStronglyMeasurable f μ) (h : ∀ᵐ x ∂μ, ‖g x‖ₑ = 0 → ‖f x‖ₑ = 0) :
+    inhmgELpNorm f 0 μ ≤ inhmgELpNorm g 0 μ := by
+  by_cases hg : AEStronglyMeasurable g μ; swap
+  · simp [inhmgELpNorm_of_not_aestronglyMeasurable hg]
+  simp only [inhmgELpNorm_exponent_zero, hf, hg]
+  apply measure_mono_ae
+  filter_upwards [h] with x hx
+  simpa only [Function.mem_support, not_imp_not]
+
 theorem inhmgELpNorm_mono_eNorm_ae [TopologicalSpace ε']
     {f : α → ε} {g : α → ε'} (hf : AEStronglyMeasurable f μ)
     (h : ∀ᵐ x ∂μ, ‖f x‖ₑ ≤ ‖g x‖ₑ) :
     inhmgELpNorm f p μ ≤ inhmgELpNorm g p μ := by
   rcases eq_or_ne p 0 with rfl | hp
-  · by_cases hg : AEStronglyMeasurable g μ; swap
-    · simp [inhmgELpNorm, hf, hg]
-    · simp only [inhmgELpNorm, hf, ↓reduceIte, hg]
-      apply measure_mono_ae
-      filter_upwards [h] with x hx
-      simp only [Function.mem_support, ne_eq, not_imp_not]
-      exact fun hg ↦ eq_zero_of_le_of_eq_zero hx hg
+  · apply my_lemma_about_inhmgELpNorm_zero_le hf
+    filter_upwards [h] with x hx hgx
+    simp_all
   · simpa [inhmgELpNorm_le_iff_eLpNorm_le hp] using eLpNorm_mono_eNorm_ae hf h
 
 theorem inhmgELpNorm_mono_nnNorm_ae {f : α → F} {g : α → G} (hf : AEStronglyMeasurable f μ)
@@ -1301,7 +1307,7 @@ theorem eLpNorm_comp_measurePreserving {ν : MeasureTheory.Measure β} (hg : AES
   Eq.symm <| hf.map_eq ▸ eLpNorm_map_measure (hf.map_eq ▸ hg) hf.aemeasurable
 
 theorem inhmgELpNorm_comp_measurePreserving
-    {ν : MeasureTheory.Measure β} (hg : AEStronglyMeasurable g ν) (hf : MeasurePreserving f μ ν) :
+    {ν : Measure β} (hg : AEStronglyMeasurable g ν) (hf : MeasurePreserving f μ ν) :
     inhmgELpNorm (g ∘ f) p μ = inhmgELpNorm g p ν :=
   Eq.symm <| hf.map_eq ▸ inhmgELpNorm_map_measure (hf.map_eq ▸ hg) hf.aemeasurable
 
@@ -1311,7 +1317,7 @@ theorem AEEqFun.eLpNorm_compMeasurePreserving {ν : MeasureTheory.Measure β} (g
   rw [eLpNorm_congr_ae (g.coeFn_compMeasurePreserving _)]
   exact eLpNorm_comp_measurePreserving g.aestronglyMeasurable hf
 
-theorem AEEqFun.inhmgELpNorm_compMeasurePreserving {ν : MeasureTheory.Measure β} (g : β →ₘ[ν] E)
+theorem AEEqFun.inhmgELpNorm_compMeasurePreserving {ν : Measure β} (g : β →ₘ[ν] E)
     (hf : MeasurePreserving f μ ν) :
     inhmgELpNorm (g.compMeasurePreserving f hf) p μ = inhmgELpNorm g p ν := by
   rw [inhmgELpNorm_congr_ae (g.coeFn_compMeasurePreserving _)]

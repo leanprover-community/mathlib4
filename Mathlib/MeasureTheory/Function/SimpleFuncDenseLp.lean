@@ -287,7 +287,7 @@ variable {μ : Measure α} {p : ℝ≥0∞}
 ### Properties of simple functions in `Lp` spaces
 
 A simple function `f : α →ₛ E` into a normed group `E` verifies, for a measure `μ`:
-- `MemLp f 0 μ` and `MemLp f ∞ μ`, since `f` is a.e.-measurable and bounded,
+- `MemLp f ∞ μ`, since `f` is a.e.-measurable and bounded,
 - for `0 < p < ∞`,
   `MemLp f p μ ↔ Integrable f μ ↔ f.FinMeasSupp μ ↔ ∀ y, y ≠ 0 → μ (f ⁻¹' {y}) < ∞`.
 -/

@@ -661,9 +661,8 @@ protected lemma MemLp.prod (hf : ∀ i ∈ s, MemLp (f i) (p i) μ) :
     MemLp (∏ i ∈ s, f i) (∑ i ∈ s, (p i)⁻¹)⁻¹ μ := by
   induction s using cons_induction with
   | empty =>
-    simp only [prod_empty, sum_empty, ENNReal.inv_zero, ne_eq, top_ne_zero, not_false_eq_true,
-      memLp_iff_eLpNorm_of_ne_zero, eLpNorm, aestronglyMeasurable_one, ↓reduceIte]
-    by_cases hμ : μ = 0 <;> simp [eLpNormEssSup_const, hμ, Pi.one_def]
+    simp only [prod_empty, sum_empty, ENNReal.inv_zero]
+    exact memLp_top_const 1
   | cons i s hi ih =>
     rw [prod_cons]
     exact (hf i <| mem_cons_self ..).mul (ih <| forall_of_forall_cons hf) (hpqr := ⟨by simp⟩)

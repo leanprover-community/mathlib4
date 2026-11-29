@@ -307,6 +307,9 @@ lemma memLp_iff_eLpNorm_of_pos {f : α → ε} (hp : 0 < p) :
     MemLp f p μ ↔ eLpNorm f p μ < ∞ :=
   memLp_iff_eLpNorm_of_ne_zero hp.ne'
 
+theorem memLp_exponent_top {f : α → ε} (hf : AEStronglyMeasurable f μ) :
+    MemLp f ∞ μ ↔ eLpNormEssSup f μ < ∞ := by simp [MemLp, inhmgELpNorm, hf]
+
 lemma memLp_iff_eLpNorm_of_isFiniteMeasure [IsFiniteMeasure μ] {f : α → ε} :
     MemLp f p μ ↔ eLpNorm f p μ < ∞ := by
   rcases eq_or_ne p 0 with rfl | hp

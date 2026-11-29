@@ -172,9 +172,8 @@ theorem eLpNorm_sum_le [ContinuousAdd ε'] {ι} {f : ι → α → ε'} {s : Fin
 
 -- TODO: We can prove `eLpNorm_expect_le` once we have `Module ℚ≥0 ℝ≥0∞`
 
-theorem MemLp.add (hf : MemLp f p μ) (hg : MemLp g p μ) : MemLp (f + g) p μ := by
-  simp only [MemLp] at hf hg ⊢
-  exact inhmgELpNorm_add_le.trans_lt (by finiteness)
+theorem MemLp.add (hf : MemLp f p μ) (hg : MemLp g p μ) : MemLp (f + g) p μ :=
+  inhmgELpNorm_add_le.trans_lt (by finiteness)
 
 theorem MemLp.sub {f g : α → E} (hf : MemLp f p μ) (hg : MemLp g p μ) : MemLp (f - g) p μ := by
   rw [sub_eq_add_neg]

@@ -182,10 +182,9 @@ lemma ae_forall_memLp_exp_mul (h : HasSubgaussianMGF X c κ ν) (p : ℝ≥0) :
     ∀ᵐ ω' ∂ν, ∀ t, MemLp (fun ω ↦ exp (t * X ω)) p (κ ω') := by
   filter_upwards [h.ae_forall_integrable_exp_mul, h.ae_isFiniteMeasure] with ω' hi hfin t
   rcases eq_or_ne p 0 with rfl | hp
-  · simp [(hi t).1]
-  rw [memLp_iff_eLpNorm_of_ne_zero (by simpa using hp),
-    eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (mod_cast hp) (by simp) (hi t).1,
-    ENNReal.coe_toReal]
+  · simp [(hi t).aestronglyMeasurable]
+  rw [memLp_iff_lintegral_rpow_eNorm_lt_top (mod_cast hp) (by simp) (hi t).aestronglyMeasurable,
+   ENNReal.coe_toReal]
   have hf := (hi (p * t)).lintegral_lt_top
   convert! hf using 3 with ω
   rw [eNorm_eq_ofReal (by positivity), ENNReal.ofReal_rpow_of_nonneg (by positivity),
@@ -196,9 +195,7 @@ lemma memLp_exp_mul (h : HasSubgaussianMGF X c κ ν) (t : ℝ) (p : ℝ≥0) :
     MemLp (fun ω ↦ exp (t * X ω)) p (κ ∘ₘ ν) := by
   rcases eq_or_ne p 0 with rfl | hp0
   · simpa [h.isFiniteMeasure] using (h.integrable_exp_mul t).1
-  rw [memLp_iff_eLpNorm_of_ne_zero (mod_cast hp0),
-    eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (mod_cast hp0) (by simp)
-    (h.integrable_exp_mul t).1]
+  rw [memLp_iff_lintegral_rpow_eNorm_lt_top (mod_cast hp0) (by simp) (h.integrable_exp_mul t).aestronglyMeasurable]
   simp only [ENNReal.coe_toReal]
   have h' := (h.integrable_exp_mul (p * t)).2
   rw [hasFiniteIntegral_def] at h'

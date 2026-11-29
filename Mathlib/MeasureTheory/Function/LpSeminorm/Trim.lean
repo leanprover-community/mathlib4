@@ -82,7 +82,7 @@ theorem inhmgELpNorm_trim_ae
   · rw [inhmgELpNorm_eq_iff_eLpNorm_eq hp]
     exact eLpNorm_trim_ae hm hf
   have hfμ := aestronglyMeasurable_of_aestronglyMeasurable_trim hm hf
-  simp only [inhmgELpNorm, hf, ↓reduceIte, hfμ]
+  simp only [inhmgELpNorm_exponent_zero, hf, hfμ]
   exact trim_nullMeasurableSet_eq hm hf.eNorm.aestronglyMeasurable.nullMeasurableSet_support
 
 theorem inhmgELpNorm_trim (hm : m ≤ m0) {f : α → ε} (hf : StronglyMeasurable[m] f) :
@@ -90,6 +90,6 @@ theorem inhmgELpNorm_trim (hm : m ≤ m0) {f : α → ε} (hf : StronglyMeasurab
   inhmgELpNorm_trim_ae hm hf.aestronglyMeasurable
 
 theorem memLp_of_memLp_trim (hm : m ≤ m0) {f : α → ε} (hf : MemLp f p (μ.trim hm)) : MemLp f p μ :=
-  (le_of_eq (inhmgELpNorm_trim_ae hm hf.aestronglyMeasurable).symm).trans_lt hf
+  lt_of_eq_of_lt (inhmgELpNorm_trim_ae hm hf.aestronglyMeasurable).symm hf
 
 end MeasureTheory

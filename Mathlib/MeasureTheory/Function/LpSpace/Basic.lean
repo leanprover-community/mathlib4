@@ -574,12 +574,11 @@ theorem MemLp.eNorm_rpow_div {f : α → ε} (hf : MemLp f p μ)
   have hfrpow : AEStronglyMeasurable (‖f ·‖ₑ ^ q.toReal) μ :=
     (hf.aestronglyMeasurable.eNorm.pow_const q.toReal).aestronglyMeasurable
   rcases eq_or_ne p 0 with rfl | h'p
-  · simp only [ENNReal.zero_div, memLp_zero_iff, hfrpow, eNorm_eq_self, true_and, gt_iff_lt]
-    apply (measure_mono ?_).trans_lt hf.measure_support_lt_top
-    have : ¬ q.toReal ≤ 0 := by
-      simp only [not_le]
-      apply ENNReal.toReal_pos (by simpa using hp) hq
-    simp [this]
+  · rw [ENNReal.zero_div, memLp_iff]
+    refine (memLp_iff.1 hf).trans_le' (my_lemma_about_inhmgELpNorm_zero_le hfrpow ?_)
+    filter_upwards with x hx
+    simp only [forall_const] at hp
+    simp [hx, q.toReal_pos hp hq]
   rw [memLp_iff_eLpNorm_of_ne_zero (by simp [h'p, hq])]
   by_cases q_zero : q = 0
   · subst q
@@ -607,14 +606,11 @@ theorem MemLp.norm_rpow_div {f : α → E} (hf : MemLp f p μ)
   have hfrpow : AEStronglyMeasurable (fun x : α => ‖f x‖ ^ q.toReal) μ :=
     (hf.aestronglyMeasurable.norm.aemeasurable.pow_const q.toReal).aestronglyMeasurable
   rcases eq_or_ne p 0 with rfl | h'p
-  · simp only [ENNReal.zero_div, memLp_zero_iff, hfrpow, true_and, gt_iff_lt]
-    apply (measure_mono ?_).trans_lt hf.measure_support_lt_top
-    simp only [Function.support_subset_iff, ne_eq, eNorm_eq_zero, Function.mem_support, not_imp_not]
-    intro x hx
-    simp only [hx, norm_zero]
-    apply Real.zero_rpow
-    simp at hp
-    simp [ENNReal.toReal_eq_zero_iff, hp, hq]
+  · rw [ENNReal.zero_div, memLp_iff]
+    refine (memLp_iff.1 hf).trans_le' (my_lemma_about_inhmgELpNorm_zero_le hfrpow ?_)
+    filter_upwards with x hx
+    simp only [eNorm_eq_zero, forall_const] at hx hp
+    simp [hx, Real.zero_rpow (q.toReal_pos hp hq).ne']
   rw [memLp_iff_eLpNorm_of_ne_zero (by simp [h'p, hq])]
   by_cases q_zero : q = 0
   · subst q

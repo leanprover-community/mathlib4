@@ -115,10 +115,8 @@ theorem evariance_eq_top [IsFiniteMeasure μ] (hXm : AEStronglyMeasurable X μ) 
   have : MemLp (fun ω => X ω - μ[X]) 2 μ := by
     have hm : AEStronglyMeasurable (fun ω => X ω - μ[X]) μ :=
       (hXm.sub aestronglyMeasurable_const).congr <| by filter_upwards with x using rfl
-    rw [memLp_iff_eLpNorm_of_pos zero_lt_two,
-      eLpNorm_eq_lintegral_rpow_eNorm_toReal two_ne_zero ENNReal.ofNat_ne_top hm]
-    simp only [ENNReal.toReal_ofNat, ENNReal.rpow_two]
-    exact ENNReal.rpow_lt_top_of_nonneg (by linarith) h.ne
+    rw [memLp_iff_lintegral_rpow_eNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top hm]
+    simpa only [ENNReal.toReal_ofNat, ENNReal.rpow_two]
   refine hX ?_
   convert this.add (memLp_const μ[X])
   ext ω
@@ -391,7 +389,9 @@ theorem evariance_def' [IsProbabilityMeasure μ] {X : Ω → ℝ} (hX : AEStrong
     refine ⟨?_, ENNReal.ofReal_ne_top⟩
     simp only [eLpNorm_eq_lintegral_rpow_eNorm_toReal two_ne_zero ENNReal.ofNat_ne_top hX, not_lt,
       top_le_iff, ENNReal.toReal_ofNat, one_div, ENNReal.rpow_eq_top_iff, inv_lt_zero, inv_pos,
-      and_true, or_iff_not_imp_left, not_and_or, zero_lt_two, memLp_iff_eLpNorm_of_pos] at hℒ
+    refine ⟨not_lt_top_iff.1 fun hX2 ↦ hℒ ?_, ENNReal.ofReal_ne_top⟩
+    apply (memLp_iff_lintegral_rpow_eNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top hX).2
+    simpa
     exact mod_cast hℒ fun _ => zero_le_two
 
 /-- **Chebyshev's inequality** for `ℝ≥0∞`-valued variance. -/

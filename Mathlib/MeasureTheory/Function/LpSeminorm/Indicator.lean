@@ -226,6 +226,13 @@ protected lemma MemLp.piecewise {f g : α → ε} [DecidablePred (· ∈ s)] (hs
     apply le_trans (measure_mono ?_) (measure_union_le _ _)
     intro x hx
     simp [Set.piecewise] at hx
+  have hm := AEStronglyMeasurable.piecewise hs hf.aestronglyMeasurable hg.aestronglyMeasurable
+  rcases eq_or_ne p 0 with rfl | hp_zero
+  · refine memLp_zero_iff.2 ⟨hm, ?_⟩
+    apply (ENNReal.add_lt_add hf.measure_support_lt_top hg.measure_support_lt_top).trans_le'
+    rw [μ.restrict_apply₀' hs, μ.restrict_apply₀' hs.compl]
+    refine (measure_mono fun x hx ↦ ?_).trans (measure_union_le _ _)
+    simp only [Set.piecewise, Function.mem_support] at hx
     split_ifs at hx with hxs <;> simp [hx, hxs]
   rw [memLp_iff_eLpNorm_of_ne_zero hp_zero]
   have h'f := (memLp_iff_eLpNorm_of_ne_zero hp_zero).1 hf

@@ -1399,14 +1399,14 @@ def toLpCLM (p : ℝ≥0∞) [Fact (1 ≤ p)] (μ : Measure E := by volume_tac)
     [hμ : μ.HasTemperateGrowth] : 𝓢(E, F) →L[𝕜] Lp F p μ :=
   mkCLMtoNormedSpace (fun f ↦ f.toLp p μ) (fun f g ↦ ?_) (fun c f ↦ ?_) ?_
 where finally
-  · rcases eq_or_ne p 0 with rfl | hp
-    · simp
-    · simp only [toLp_of_ne_zero _ hp]
-      rfl
-  · rcases eq_or_ne p 0 with rfl | hp
-    · simp
-    · simp only [toLp_of_ne_zero _ hp]
-      rfl
+  have hp : p ≠ 0 := (zero_lt_one.trans_le Fact.out).ne'
+  refine mkCLMtoNormedSpace (fun f ↦ f.toLp p μ) (fun f g ↦ ?_) (fun c f ↦ ?_) ?_
+  · simp only [toLp_of_ne_zero _ hp]
+    rfl
+  · simp only [toLp_of_ne_zero _ hp]
+    rfl
+  · rcases norm_toLp_le_seminorm 𝕜 F p μ with ⟨k, C, hC_pos, hC⟩
+    exact ⟨Finset.Iic (k, 0), C, hC_pos, hC⟩
   · rcases norm_toLp_le_seminorm 𝕜 F p μ with ⟨k, C, hC_pos, hC⟩
     exact ⟨Finset.Iic (k, 0), C, hC_pos, hC⟩
 

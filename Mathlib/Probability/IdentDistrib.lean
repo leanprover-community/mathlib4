@@ -225,15 +225,11 @@ theorem inhmgELpNorm_eq [NormedAddCommGroup γ] [BorelSpace γ] (h : IdentDistri
   by_cases hf : AEStronglyMeasurable f μ; swap
   · have hg : ¬ AEStronglyMeasurable g ν := by simpa [h.aestronglyMeasurable_iff] using hf
     simp [inhmgELpNorm, hf, hg]
-  simp only [inhmgELpNorm, hf, ↓reduceIte, h.aestronglyMeasurable_iff.1 hf]
-  have A : (fun x ↦ ‖f x‖ₑ) = (‖·‖ₑ) ∘ f := rfl
-  have B : (fun x ↦ ‖g x‖ₑ) = (‖·‖ₑ) ∘ g := rfl
-  rw [A, Function.support_comp_eq_preimage, ← Measure.map_apply₀ h.aemeasurable_fst,
-    B, Function.support_comp_eq_preimage, ← Measure.map_apply₀ h.aemeasurable_snd, h.map_eq]
-  · apply AEStronglyMeasurable.nullMeasurableSet_support
-    exact Measurable.aestronglyMeasurable (by fun_prop)
-  · apply AEStronglyMeasurable.nullMeasurableSet_support
-    exact Measurable.aestronglyMeasurable (by fun_prop)
+  simp only [inhmgELpNorm_exponent_zero, hf, h.aestronglyMeasurable_iff.1 hf, Function.support]
+  have A : { x | ‖f x‖ₑ ≠ 0 } = (fun x ↦ ‖f x‖ₑ)⁻¹' { x | x ≠ 0 } := by simp
+  have B : { x | ‖g x‖ₑ ≠ 0 } = (fun x ↦ ‖g x‖ₑ)⁻¹' { x | x ≠ 0 } := by simp
+  rw [A, B]
+  exact measure_mem_eq (h.comp measurable_eNorm) (by measurability)
 
 theorem memLp_snd [NormedAddCommGroup γ] [BorelSpace γ] {p : ℝ≥0∞} (h : IdentDistrib f g μ ν)
     (hf : MemLp f p μ) : MemLp g p ν := by
