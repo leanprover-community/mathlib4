@@ -31,6 +31,8 @@ jobs:
     - name: Reject symlinks in untrusted PR checkout and prepare scratch dir
       run: |
         cd pr-branch
+        # The mathlib-ci scripts write files into this checkout by relative path,
+        # so the checkout must contain no symlinks.
         if git ls-files --stage | grep -q '^120000 '; then
           echo "::error::Symlinks are not permitted in untrusted PR checkouts."
           exit 1
