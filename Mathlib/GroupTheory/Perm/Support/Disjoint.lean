@@ -6,7 +6,7 @@ Authors: Chris Hughes, Aaron Anderson, Yakov Pechersky
 module
 
 public import Mathlib.Algebra.BigOperators.Group.List.Lemmas
-public import Mathlib.GroupTheory.Perm.Support.Basic
+public import Mathlib.Algebra.Group.End
 
 /-!
 # Disjoint permutations
@@ -137,6 +137,10 @@ theorem Disjoint.zpow_disjoint_zpow {σ τ : Perm α} (hστ : Disjoint σ τ) (
 theorem Disjoint.pow_disjoint_pow {σ τ : Perm α} (hστ : Disjoint σ τ) (m n : ℕ) :
     Disjoint (σ ^ m) (τ ^ n) :=
   hστ.zpow_disjoint_zpow m n
+
+theorem disjoint_swap_swap [DecidableEq α] {x y z t : α} (h : [x, y, z, t].Nodup) :
+    Disjoint (swap x y) (swap z t) := by
+  intro; grind
 
 end Disjoint
 

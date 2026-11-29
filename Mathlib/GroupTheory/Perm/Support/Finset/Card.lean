@@ -5,6 +5,7 @@ Authors: Chris Hughes, Aaron Anderson, Yakov Pechersky
 -/
 module
 
+public import Mathlib.Data.Fintype.Card
 public import Mathlib.GroupTheory.Perm.Support.Finset.Basic
 
 /-!
