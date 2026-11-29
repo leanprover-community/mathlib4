@@ -159,7 +159,7 @@ theorem isClique_map_iff {f : α ↪ β} {t : Set β} :
 
 @[simp] theorem isClique_map_image_iff {f : α ↪ β} :
     (G.map f).IsClique (f '' s) ↔ G.IsClique s := by
-  rw [isClique_map_iff, f.injective.subsingleton_image_iff]
+  rw [isClique_map_iff, f.injective.injOn.subsingleton_image_iff]
   obtain (hs | hs) := s.subsingleton_or_nontrivial
   · simp [hs, IsClique.of_subsingleton]
   simp [or_iff_right hs.not_subsingleton, Set.image_eq_image f.injective]
