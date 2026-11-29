@@ -31,7 +31,6 @@ an `Sq`-module.
 * `ramificationIdx'_eq_ramificationIdx`: The ramification index agrees with the usual definition in
   the case of Dedekind domains.
 * `ramificationIdx_tower`: Ramification index is multiplicative in towers.
-
 -/
 
 @[expose] public section
@@ -94,8 +93,10 @@ theorem ramificationIdx_bot_eq_one [IsDomain S] : (⊥ : Ideal S).ramificationId
     ← Localization.AtPrime.map_eq_maximalIdeal, Ideal.map_bot]
 
 variable {q R} in
-theorem ramificationIdx_eq_one_iff [q.IsPrime] [Algebra.EssFiniteType R S]
-    [Algebra.HasSeparableResidueFieldsAt R S (q.under R)] :
+theorem ramificationIdx_eq_one_iff_of_isSeparable [q.IsPrime] [Algebra.EssFiniteType R S]
+    [Algebra (Localization.AtPrime (q.under R)) (Localization.AtPrime q)]
+    [IsScalarTower R (Localization.AtPrime (q.under R)) (Localization.AtPrime q)]
+    [Algebra.IsSeparable (q.under R).ResidueField q.ResidueField] :
     q.ramificationIdx R = 1 ↔ Algebra.IsUnramifiedAt R q := by
   refine ⟨fun h ↦ ?_, fun _ ↦ ramificationIdx_eq_one q R⟩
   rw [ramificationIdx_def, ENat.toNat_eq_iff_eq_natCast, Nat.cast_one, Module.length_eq_one_iff,
@@ -103,12 +104,18 @@ theorem ramificationIdx_eq_one_iff [q.IsPrime] [Algebra.EssFiniteType R S]
   let p := q.under R
   let Rp := Localization.AtPrime p
   let Sq := Localization.AtPrime q
-  let := Localization.AtPrime.algebraOfLiesOver p q
   have := Algebra.EssFiniteType.of_comp R Rp Sq
   suffices Algebra.FormallyUnramified Rp Sq from Algebra.FormallyUnramified.comp R Rp Sq
   rw [Algebra.FormallyUnramified.iff_map_maximalIdeal_eq,
     ← Localization.AtPrime.map_eq_maximalIdeal, map_map, ← IsScalarTower.algebraMap_eq]
-  exact ⟨Algebra.HasSeparableResidueFieldsAt.isSeparable q, h⟩
+  exact ⟨‹_›, h⟩
+
+variable {q R} in
+theorem ramificationIdx_eq_one_iff [q.IsPrime] [Algebra.EssFiniteType R S]
+    [Algebra.HasSeparableResidueFieldsAt R S (q.under R)] :
+    q.ramificationIdx R = 1 ↔ Algebra.IsUnramifiedAt R q := by
+  let := Localization.AtPrime.algebraOfLiesOver (q.under R) q
+  exact ramificationIdx_eq_one_iff_of_isSeparable
 
 @[deprecated (since := "2026-07-01")] alias ramificationIdx'_eq_one_iff :=
   ramificationIdx_eq_one_iff
@@ -237,6 +244,30 @@ theorem ramificationIdx_eq_multiplicity [IsDedekindDomain S]
   rw [ramificationIdx_eq_normalizedFactors_count p q hp,
     multiplicity_eq_of_emultiplicity_eq_some (emultiplicity_eq_count_normalizedFactors
       (prime_of_isPrime hq inferInstance).irreducible hp), normalize_eq]
+
+theorem multiplicity_map_eq_ramificationIdx_mul [IsDedekindDomain S] [IsDedekindDomain R]
+    [q.LiesOver p] [q.IsPrime] (hq : q ≠ ⊥) (I : Ideal R) :
+    multiplicity q (I.map (algebraMap R S)) = q.ramificationIdx R * multiplicity p I := by
+  by_cases hI : I = ⊥
+  · simp [hI]
+  have hpq : FiniteMultiplicity p I := finiteMultiplicity (isPrime_of_liesOver q p).ne_top hI
+  have hqp : q.comap (algebraMap R S) = p := (Ideal.over_def q p).symm
+  by_cases hp : p.map (algebraMap R S) = ⊥
+  · have hq1 : multiplicity q (I.map (algebraMap R S)) = 0 := by
+      by_cases hI : I.map (algebraMap R S) = ⊥
+      · rw [hI, bot_eq_zero, multiplicity_zero_right]
+      · apply multiplicity_eq_zero_of_not_dvd
+        contrapose hI
+        rw [dvd_iff_le, map_le_iff_le_comap, hqp] at hI
+        grw [eq_bot_iff, hI, hp]
+    have hq2 : q.ramificationIdx R = 0 := by
+      have := isDiscreteValuationRing_of_dedekind_domain S hq (Localization.AtPrime q)
+      rw [ramificationIdx_eq p q, IsScalarTower.algebraMap_eq R S, ← map_map, hp, map_bot,
+        Module.length_quotient, IsDiscreteValuationRing.coheight_bot, ENat.toNat_top]
+    rw [hq1, hq2, zero_mul]
+  · rw [ramificationIdx_eq_multiplicity p q hp]
+    refine multiplicity_map_eq_mul (prime_of_isPrime hq ‹_›) hpq (mapHom (algebraMap R S)) ?_
+    simp [dvd_iff_le, map_le_iff_le_comap, hqp]
 
 end IsDedekindDomain
 
