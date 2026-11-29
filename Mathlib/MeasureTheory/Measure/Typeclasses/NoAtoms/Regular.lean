@@ -44,20 +44,21 @@ theorem of_innerRegularCompactLTTop [OpensMeasurableSpace α] [NullSingletonClas
     [μ.InnerRegularCompactLTTop] [SigmaFinite μ] : NoAtoms μ := by
   refine ⟨fun s hs ↦ ?_⟩
   -- a point all of whose neighborhoods meet `s` in positive measure
-  obtain ⟨x, -, hx⟩ := hs.measurableSet.exists_forall_nhds_measure_pos hs.measure_ne_top hs.pos
+  obtain ⟨x, -, hx⟩ :=
+    hs.measurableSet.exists_forall_nhds_measure_pos_of_ne_top hs.measure_ne_top hs.pos
   -- a compact subset of `s \ {x}` of positive measure
   have hsx : μ (s \ {x}) = μ s := measure_sdiff_null (measure_singleton x)
   obtain ⟨L, hLs, hL, hL_pos⟩ := (hs.measurableSet.diff (measurableSet_singleton x))
     |>.exists_lt_isCompact_of_ne_top (hsx ▸ hs.measure_ne_top) (hsx ▸ hs.pos)
   obtain ⟨U, V, hU, hV, hLU, hxV, hUV⟩ := hL.separation_of_notMem fun h ↦ (hLs h).2 rfl
-  -- `s ∩ U` has positive, hence full measure, so `s ∩ V ⊆ s \ (s ∩ U)` is a null set
+  -- `s ∩ U` has positive, hence full measure, so `V ∩ s ⊆ s \ (s ∩ U)` is a null set
   have hsU : μ (s ∩ U) = μ s := (hs.measure_eq_zero_or_eq inter_subset_left).resolve_left
     (hL_pos.trans_le (measure_mono (subset_inter (hLs.trans sdiff_subset) hLU))).ne'
   have h := measure_sdiff inter_subset_left
     (hs.measurableSet.inter hU.measurableSet).nullMeasurableSet (hsU ▸ hs.measure_ne_top)
   rw [hsU, tsub_self] at h
   refine (hx V (hV.mem_nhds hxV)).ne' (measure_mono_null ?_ h)
-  exact fun y hy ↦ ⟨hy.1, fun hyU ↦ disjoint_left.1 hUV hyU.2 hy.2⟩
+  exact fun y hy ↦ ⟨hy.2, fun hyU ↦ disjoint_left.1 hUV hyU.2 hy.1⟩
 
 end NoAtoms
 
