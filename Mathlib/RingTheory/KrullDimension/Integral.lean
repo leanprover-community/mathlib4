@@ -54,8 +54,7 @@ theorem IsIntegral.ringKrullDim_le : ringKrullDim B ≤ ringKrullDim A :=
 /-- An injective integral ring homomorphism preserves Krull dimension. -/
 theorem IsIntegral.ringKrullDim_eq_of_injective
     (hinj : Function.Injective f) : ringKrullDim A = ringKrullDim B :=
-  let := f.toAlgebra
-  have : Algebra.IsIntegral A B := ⟨hf⟩
+  algebraize [f] 
   le_antisymm (Algebra.HasGoingUp.ringKrullDim_le_of_comap_surjective
     (hf.comap_surjective hinj)) hf.ringKrullDim_le
 
