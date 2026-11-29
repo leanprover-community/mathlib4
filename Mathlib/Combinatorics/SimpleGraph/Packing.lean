@@ -13,8 +13,8 @@ public import Mathlib.Combinatorics.SimpleGraph.Copy
 
 Two simple graphs `G` and `H` *pack* if there is an injection from the vertices of `G` to the
 vertices of `H` sending edges of `G` to non-edges of `H`, that is, if `G` and `H` can be placed
-edge-disjointly in the complete graph on the vertices of `H`. In terms of `SimpleGraph.Copy`, this
-is the statement `G ⊑ Hᶜ`.
+edge-disjointly on the vertices of `H`. We do not introduce a new definition for this: in terms of
+`SimpleGraph.IsContained` (notation `⊑`), packing is the statement `G ⊑ Hᶜ`.
 
 ## Main statements
 
@@ -30,10 +30,16 @@ then by the degree condition there would be a vertex `w` such that composing `f`
 transposition of `f u` and `w` removes `uv` from this subgraph without adding any new edge,
 contradicting minimality.
 
+The counting is done with `Finset.card_biUnion_le_card_mul`.
+
 ## References
 
 * N. Sauer and J. Spencer, *Edge disjoint placement of graphs*,
   J. Combin. Theory Ser. B 25 (1978), 295–302.
+
+## Tags
+
+graph packing, edge-disjoint embedding, Sauer–Spencer
 -/
 
 public section
@@ -65,26 +71,26 @@ variable [Fintype V] [Fintype W] [DecidableRel G.Adj] [DecidableRel H.Adj]
 
 /-- If `2 * G.maxDegree * H.maxDegree < Fintype.card W` and `f` sends some edge of `G` to an edge
 of `H`, then some embedding `g` satisfies `G ⊓ H.comap g < G ⊓ H.comap f`. -/
-private lemma exists_inf_comap_lt (h : 2 * G.maxDegree * H.maxDegree < Fintype.card W)
+private lemma exists_inf_comap_lt (hdeg : 2 * G.maxDegree * H.maxDegree < Fintype.card W)
     {f : V ↪ W} {u v : V} (huv : G.Adj u v) (hf : H.Adj (f u) (f v)) :
     ∃ g : V ↪ W, G ⊓ H.comap g < G ⊓ H.comap f := by
   classical
   -- Apart from `f v`, these are the vertices with which `f u` cannot be swapped.
   let B₁ := (G.neighborFinset u).biUnion fun y ↦ H.neighborFinset (f y)
   let B₂ := ((H.comap f).neighborFinset u).biUnion fun y ↦ (G.neighborFinset y).map f
-  have h₁ : #B₁ ≤ G.maxDegree * H.maxDegree :=
+  have hB₁ : #B₁ ≤ G.maxDegree * H.maxDegree :=
     (card_biUnion_le_card_mul _ _ _ fun y _ ↦ H.degree_le_maxDegree (f y)).trans <|
       Nat.mul_le_mul_right _ (G.degree_le_maxDegree u)
-  have h₂ : #B₂ ≤ H.maxDegree * G.maxDegree := by
+  have hB₂ : #B₂ ≤ H.maxDegree * G.maxDegree := by
     refine (card_biUnion_le_card_mul _ _ _ fun y _ ↦ ?_).trans (Nat.mul_le_mul_right _ ?_)
     · exact (card_map f).trans_le (G.degree_le_maxDegree y)
     · exact ((Embedding.comap f H).toCopy.degree_le u).trans (H.degree_le_maxDegree _)
-  have hu : f u ∈ B₁ ∩ B₂ := by
+  have hfu : f u ∈ B₁ ∩ B₂ := by
     simp only [B₁, B₂, mem_inter, mem_biUnion, mem_map, mem_neighborFinset, comap_adj]
     exact ⟨⟨v, huv, hf.symm⟩, v, hf, u, huv.symm, rfl⟩
-  have hB : #(insert (f v) (B₁ ∪ B₂)) < #(univ : Finset W) := by
+  have hlt : #(insert (f v) (B₁ ∪ B₂)) < #(univ : Finset W) := by
     grind [card_univ, card_insert_le, card_union_add_card_inter, card_pos]
-  obtain ⟨w, -, hw⟩ := exists_mem_notMem_of_card_lt_card hB
+  obtain ⟨w, -, hw⟩ := exists_mem_notMem_of_card_lt_card hlt
   simp only [B₁, B₂, mem_insert, mem_union, mem_biUnion, mem_map, mem_neighborFinset, comap_adj,
     not_or, not_exists, not_and] at hw
   obtain ⟨hwv, hw₁, hw₂⟩ := hw
@@ -95,12 +101,13 @@ private lemma exists_inf_comap_lt (h : 2 * G.maxDegree * H.maxDegree < Fintype.c
 that is, `G` is contained in the complement of `H`. -/
 theorem isContained_compl_of_two_mul_maxDegree_mul_lt
     (hcard : Fintype.card V ≤ Fintype.card W)
-    (h : 2 * G.maxDegree * H.maxDegree < Fintype.card W) : G ⊑ Hᶜ := by
+    (hdeg : 2 * G.maxDegree * H.maxDegree < Fintype.card W) : G ⊑ Hᶜ := by
   have := Embedding.nonempty_of_card_le hcard
   -- Pick an embedding sending a minimal set of edges of `G` to edges of `H`.
   obtain ⟨f, hmin⟩ : ∃ f : V ↪ W, ∀ g : V ↪ W, ¬G ⊓ H.comap g < G ⊓ H.comap f :=
     ⟨_, not_lt_argmin fun f : V ↪ W ↦ G ⊓ H.comap f⟩
-  refine ⟨⟨⟨f, fun huv ↦ ⟨f.injective.ne huv.ne, fun hH ↦ ?_⟩⟩, f.injective⟩⟩
-  exact (exists_inf_comap_lt h huv hH).elim hmin
+  rw [isContained_iff_exists_le_comap]
+  refine ⟨f, fun u v huv ↦ ⟨f.injective.ne huv.ne, fun hH ↦ ?_⟩⟩
+  exact (exists_inf_comap_lt hdeg huv hH).elim hmin
 
 end SimpleGraph
