@@ -33,7 +33,7 @@ that the opposite category `P.Elementsᵒᵖ` of the category of elements of `P`
 is both `κ`-filtered and finally `w`-small (i.e. `P.Elements` is initially `w`-small).
 Using this definition, it is relatively easy to show that `κ`-ind objects are
 closed under `κ`-filtered colimits. We do this in two steps, by showing first
-that the stability under `κ`-filtered colimits of the property
+the stability under `κ`-filtered colimits of the property
 `Presheaf.isCardinalFilteredElementsOp` satisfied by functors `P` such that
 `P.Elementsᵒᵖ` is `κ`-filtered, and secondly that when we restrict to presheaves
 satisfying this property, the initially `w`-small condition is closed under
