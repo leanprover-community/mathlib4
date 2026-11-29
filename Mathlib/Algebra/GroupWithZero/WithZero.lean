@@ -5,13 +5,11 @@ Authors: Mario Carneiro, Johan Commelin
 -/
 module
 
-public import Mathlib.Algebra.Divisibility.Hom
-public import Mathlib.Algebra.Group.TypeTags.Basic
 public import Mathlib.Algebra.Group.WithOne.Map
-public import Mathlib.Algebra.GroupWithZero.Equiv
-public import Mathlib.Algebra.GroupWithZero.Units.Basic
+public import Mathlib.Algebra.GroupWithZero.Associated
 public import Mathlib.Data.Nat.Cast.Defs
-public import Mathlib.Util.CompileInductive
+
+import Mathlib.Algebra.Divisibility.Hom
 
 /-!
 # Adjoining a zero to a group
