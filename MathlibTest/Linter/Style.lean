@@ -700,11 +700,11 @@ open Mathlib.Linter.Style.nameCheck
 
 -- Tests for theorem names starting in uppercase.
 -- The first *component* being capitalized is fine,
-public theorem Foo.my_lemma_name : True := sorry
+public theorem Foo.my_lemma_name : True := trivial
 -- we only care about the last component.
-public theorem Foo.My_lemma_name : True := sorry
-public theorem MyConcept_some_lemma : True := sorry
-public theorem Nat.Ioc_something : True := sorry
+public theorem Foo.My_lemma_name : True := trivial
+public theorem MyConcept_some_lemma : True := trivial
+public theorem Nat.Ioc_something : True := trivial
 /--
 error: -- Found 2 errors in 4 declarations (plus 12 automatically generated ones) in the current file with 1 linters
 /- The `badNamingUppercaseComponent` linter reports:
