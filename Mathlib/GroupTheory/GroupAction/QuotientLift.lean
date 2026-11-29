@@ -12,13 +12,12 @@ public import Mathlib.GroupTheory.GroupAction.FixedPoints
 public import Mathlib.GroupTheory.GroupAction.Quotient
 
 /-!
-Let `G` act on `X` and let `H ≤ G` be a subgroup. If `x : X` is fixed by `H`
-(i.e. `x ∈ fixedPoints H X`), then `g ↦ g • x` descends to a `G`-equivariant map `G ⧸ H → X`.
+Let `G` act on `X` and let `H ≤ G` be a subgroup. If `x : X` is fixed by `H`,
+then `g ↦ g • x` descends to a `G`-equivariant map `G ⧸ H → X`.
 
 ## Main definitions
 
 * `MulAction.ofQuotient H x hx : G ⧸ H → X`: the map `⟦g⟧ ↦ g • x`.
-  This generalizes `MulAction.ofQuotientStabilizer`, which is the case `H = stabilizer G x`.
 * `MulAction.ofQuotientHom H x hx : G ⧸ H →[G] X`: the same map, bundled as a `G`-equivariant map.
 * `MulAction.ofQuotientEquiv H : fixedPoints H X ≃ (G ⧸ H →[G] X)`: `G`-equivariant maps out of
   `G ⧸ H` are the same as `H`-fixed points.
@@ -28,17 +27,11 @@ Let `G` act on `X` and let `H ≤ G` be a subgroup. If `x : X` is fixed by `H`
   `FixedPoints.relNormHom H : FixedPoints.submonoid H M →* FixedPoints.submonoid G M`:
   the same, bundled as maps from `H`-fixed points to `G`-fixed points.
 * `MulAction.liftQuotient`: if `H` is normal and acts trivially on `X`, then `G ⧸ H` acts on `X`.
-  Variants `DistribMulAction.liftQuotient`, `MulDistribMulAction.liftQuotient` and
-  `MulSemiringAction.liftQuotient` are also provided.
 
 ## Main statements
 
 * `MulAction.smul_relTrace`, `MulAction.smul_relNorm`: the relative trace and norm are
   `G`-invariant.
-* `MulAction.relTrace_of_forall_smul_eq`, `MulAction.relNorm_of_forall_smul_eq`: on a `G`-fixed
-  element they are multiplication by, resp. the power by, the index `[G : H]`.
-* `MulAction.smul_finsum_ofQuotient`, `MulAction.smul_finprod_ofQuotient`: the same, only
-  assuming `Finite (G ⧸ H)`.
 * `MulAction.map_ofQuotient`: `ofQuotient` is natural with respect to `G`-equivariant maps.
 * For an action of `G ⧸ H` compatible with the action of `G` (i.e. `IsScalarTower G (G ⧸ H) X`):
   `MulAction.mem_fixedPoints_of_isScalarTower` (`H` acts trivially),
@@ -160,14 +153,12 @@ theorem relTrace_eq_sum {M : Type*} [AddCommMonoid M] [DistribMulAction G M]
     (x : M) (hx : x ∈ fixedPoints H M) : relTrace H x hx = ∑ q : G ⧸ H, ofQuotient H x hx q :=
   rfl
 
-/-- The relative trace of an `H`-fixed element is `G`-fixed. -/
 theorem smul_relTrace {M : Type*} [AddCommMonoid M] [DistribMulAction G M]
     (x : M) (hx : x ∈ fixedPoints H M) (g : G) :
     g • relTrace H x hx = relTrace H x hx := by
   rw [relTrace_eq_sum, Finset.smul_sum]
   exact Fintype.sum_equiv (toPerm g) _ _ fun _ ↦ (ofQuotient_smul ..).symm
 
-/-- On a `G`-fixed element, the relative trace is multiplication by the index. -/
 theorem relTrace_of_forall_smul_eq {M : Type*} [AddCommMonoid M] [DistribMulAction G M]
     (x : M) (hG : ∀ g : G, g • x = x) :
     relTrace H x (mem_fixedPoints.mpr fun h ↦ hG h) = Fintype.card (G ⧸ H) • x := by
@@ -188,34 +179,18 @@ theorem relNorm_eq_prod {M : Type*} [CommMonoid M] [MulDistribMulAction G M]
     (x : M) (hx : x ∈ fixedPoints H M) : relNorm H x hx = ∏ q : G ⧸ H, ofQuotient H x hx q :=
   rfl
 
-/-- The relative norm of an `H`-fixed element is `G`-fixed. -/
 theorem smul_relNorm {M : Type*} [CommMonoid M] [MulDistribMulAction G M]
     (x : M) (hx : x ∈ fixedPoints H M) (g : G) :
     g • relNorm H x hx = relNorm H x hx := by
   rw [relNorm_eq_prod, Finset.smul_prod']
   exact Fintype.prod_equiv (toPerm g) _ _ fun q ↦ (ofQuotient_smul H x hx g q).symm
 
-/-- On a `G`-fixed element, the relative norm is the power by the index. -/
 theorem relNorm_of_forall_smul_eq {M : Type*} [CommMonoid M] [MulDistribMulAction G M]
     (x : M) (hG : ∀ g : G, g • x = x) :
     relNorm H x (mem_fixedPoints.mpr fun h ↦ hG h) = x ^ Fintype.card (G ⧸ H) := by
   simp [relNorm_eq_prod, ofQuotient_of_forall_smul_eq, hG]
 
 end Norm
-
-/-- Version of `smul_relTrace` with `finsum`, only assuming `G ⧸ H` finite. -/
-theorem smul_finsum_ofQuotient [Finite (G ⧸ H)] {M : Type*} [AddCommMonoid M]
-    [DistribMulAction G M] (x : M) (hx : x ∈ fixedPoints H M) (g : G) :
-    g • ∑ᶠ q : G ⧸ H, ofQuotient H x hx q = ∑ᶠ q : G ⧸ H, ofQuotient H x hx q := by
-  have := Fintype.ofFinite (G ⧸ H)
-  simpa only [relTrace_eq_sum, finsum_eq_sum_of_fintype] using smul_relTrace H x hx g
-
-/-- Version of `smul_relNorm` with `finprod`, only assuming `G ⧸ H` finite. -/
-theorem smul_finprod_ofQuotient [Finite (G ⧸ H)] {M : Type*} [CommMonoid M]
-    [MulDistribMulAction G M] (x : M) (hx : x ∈ fixedPoints H M) (g : G) :
-    g • ∏ᶠ q : G ⧸ H, ofQuotient H x hx q = ∏ᶠ q : G ⧸ H, ofQuotient H x hx q := by
-  have := Fintype.ofFinite (G ⧸ H)
-  simpa only [relNorm_eq_prod, finprod_eq_prod_of_fintype] using smul_relNorm H x hx g
 
 end MulAction
 
@@ -359,7 +334,7 @@ theorem faithfulSMul_quotient_iff :
   · obtain ⟨g₁, rfl⟩ := QuotientGroup.mk_surjective q₁
     obtain ⟨g₂, rfl⟩ := QuotientGroup.mk_surjective q₂
     refine QuotientGroup.eq.mpr (h _ fun x ↦ ?_)
-    rw [mul_smul, ← coe_quotient_smul (H := H) g₂, ← hq, coe_quotient_smul, inv_smul_smul]
+    simp [mul_smul, ← coe_quotient_smul (H := H) g₂, ← hq]
 
 end IsScalarTower
 
@@ -427,8 +402,8 @@ variable {G M : Type*} [Group G] [AddMonoid M] [DistribMulAction G M] (H : Subgr
 @[implicit_reducible]
 def liftQuotient : DistribMulAction (G ⧸ H) M where
   __ := MulAction.liftQuotient H hH
-  smul_zero q := Quotient.inductionOn q fun g ↦ smul_zero g
-  smul_add q x y := Quotient.inductionOn q fun g ↦ smul_add g x y
+  smul_zero q := Quotient.inductionOn q fun _ ↦ smul_zero _
+  smul_add q _ _ := Quotient.inductionOn q fun _ ↦ smul_add ..
 
 end DistribMulAction
 
@@ -441,8 +416,8 @@ variable {G M : Type*} [Group G] [Monoid M] [MulDistribMulAction G M] (H : Subgr
 @[implicit_reducible]
 def liftQuotient : MulDistribMulAction (G ⧸ H) M where
   __ := MulAction.liftQuotient H hH
-  smul_one q := Quotient.inductionOn q fun g ↦ smul_one g
-  smul_mul q x y := Quotient.inductionOn q fun g ↦ smul_mul' g x y
+  smul_one q := Quotient.inductionOn q fun _ ↦ smul_one _
+  smul_mul q _ _ := Quotient.inductionOn q fun _ ↦ smul_mul' ..
 end MulDistribMulAction
 
 namespace MulSemiringAction
