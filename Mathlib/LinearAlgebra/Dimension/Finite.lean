@@ -232,9 +232,8 @@ lemma exists_linearIndependent_of_le_finrank {n : ℕ} (hn : n ≤ finrank R M) 
 
 /-- A module of positive rank over an infinite ring is infinite. -/
 theorem Module.infinite_of_rank_pos [Infinite R] (h : 0 < Module.rank R M) : Infinite M := by
-  obtain ⟨v, hv⟩ := exists_linearIndependent_of_le_rank (Cardinal.one_le_iff_pos.mpr h)
-  apply Infinite.of_injective (fun r : R ↦ r • (v 0))
-  exact LinearIndependent.smul_left_injective hv 0
+  have ⟨f, hf⟩ := one_le_rank_iff.mp (Cardinal.one_le_iff_pos.mpr h)
+  exact .of_injective f hf
 
 /-- A module of positive `finrank` over an infinite ring is infinite. -/
 theorem Module.infinite_of_finrank_pos [Infinite R] (h : 0 < finrank R M) : Infinite M :=
