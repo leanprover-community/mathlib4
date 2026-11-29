@@ -129,9 +129,11 @@ private lemma not_isFiniteCartan_addLeaf_D_one_simple {n : ℕ} (hn : 8 ≤ n) :
 /-- Leaf at `1`: a multiple bond is excluded; a simple bond gives `D₅`, `E₆`, `E₇`, `E₈` for
 `n = 4, 5, 6, 7` and contains affine `E₈` for `n ≥ 8`. -/
 private lemma hasDynkinType_addLeaf_D_one {n : ℕ} (hn : 4 ≤ n) {u : Fin n} (hu : (u : ℕ) = 1)
-    {a b : ℤ} (hab : IsBond a b) (h : (addLeaf (D n) u a b).IsFiniteCartan) :
+    {a b : ℤ}
+    (hab : (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ)))
+    (h : (addLeaf (D n) u a b).IsFiniteCartan) :
     (addLeaf (D n) u a b).HasDynkinType := by
-  obtain ⟨rfl, rfl⟩ | hm := hab.eq_neg_one_or_two_le_mul
+  obtain ⟨rfl, rfl⟩ | hm := eq_neg_one_or_two_le_mul_of_mem hab
   swap
   · obtain rfl : u = ⟨1, by lia⟩ := Fin.ext hu
     exact (not_isFiniteCartan_addLeaf_D_one_multiple hn hm h).elim
@@ -155,7 +157,9 @@ private lemma hasDynkinType_addLeaf_D_one {n : ℕ} (hn : 4 ≤ n) {u : Fin n} (
 finite Cartan matrix. The hypothesis `hD` only serves to exclude `D₂`, which is two isolated
 nodes. -/
 theorem IsFiniteCartan.hasDynkinType_addLeaf_D {n : ℕ} {u : Fin n} {a b : ℤ}
-    (h : (addLeaf (D n) u a b).IsFiniteCartan) (hab : IsBond a b) (hD : (D n).IsIndecomposable) :
+    (h : (addLeaf (D n) u a b).IsFiniteCartan)
+    (hab : (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ)))
+    (hD : (D n).IsIndecomposable) :
     (addLeaf (D n) u a b).HasDynkinType := by
   obtain rfl | rfl | rfl | rfl | hn : n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 3 ∨ 4 ≤ n := by lia
   -- `D₀` has no node to attach to
@@ -189,9 +193,9 @@ theorem IsFiniteCartan.hasDynkinType_addLeaf_D {n : ℕ} {u : Fin n} {a b : ℤ}
     · exact hasDynkinType_addLeaf_D_one hn rfl hab h
   obtain hmid | rfl : u + 2 ≤ n ∨ u = n - 1 := by lia
   -- leaf at `2 ≤ u ≤ n-2`: excluded
-  · exact (not_isFiniteCartan_addLeaf_D_mid hu2 hmid hab.one_le_mul h).elim
+  · exact (not_isFiniteCartan_addLeaf_D_mid hu2 hmid (one_le_mul_of_mem hab) h).elim
   -- leaf at the long end `n-1`: `Dₙ₊₁` for a simple bond, excluded for a multiple bond
-  · obtain ⟨rfl, rfl⟩ | hm := hab.eq_neg_one_or_two_le_mul
+  · obtain ⟨rfl, rfl⟩ | hm := eq_neg_one_or_two_le_mul_of_mem hab
     · rw [addLeaf_D_last_eq (by lia)]
       exact hasDynkinType_D _
     · exact (not_isFiniteCartan_addLeaf_D_last hn hm h).elim
