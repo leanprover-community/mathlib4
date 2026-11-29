@@ -95,8 +95,8 @@ theorem over_right (U : Over X) : U.right = ⟨⟨⟩⟩ := by simp only
 theorem id_left (U : Over X) : Hom.left (𝟙 U) = 𝟙 U.left :=
   rfl
 
-@[to_dual (attr := simp, reassoc)]
-theorem comp_left (a b c : Over X) (f : a ⟶ b) (g : b ⟶ c) : (f ≫ g).left = f.left ≫ g.left :=
+@[to_dual (attr := simp, reassoc) (reorder := f g)]
+theorem comp_left {a b c : Over X} (f : a ⟶ b) (g : b ⟶ c) : (f ≫ g).left = f.left ≫ g.left :=
   rfl
 
 /-- To give an object in the over category, it suffices to give a morphism with codomain `X`. -/
@@ -659,7 +659,7 @@ namespace CostructuredArrow
 
 /-- Reinterpreting an `F`-costructured arrow `F.obj d ⟶ X` as an arrow over `X` induces a functor
     `CostructuredArrow F X ⥤ Over X`. -/
-@[to_dual (attr := simps!)
+@[to_dual (attr := simps!) (reorder := F X)
 /-- Reinterpreting an `F`-structured arrow `X ⟶ F.obj d` as an arrow under `X` induces a functor
     `StructuredArrow X F ⥤ Under X`. -/]
 def toOver (F : D ⥤ T) (X : T) : CostructuredArrow F X ⥤ Over X :=
@@ -678,7 +678,8 @@ instance (F : D ⥤ T) (X : T) [F.EssSurj] : (toOver F X).EssSurj :=
   show (CostructuredArrow.pre _ _ _).EssSurj from inferInstance
 
 /-- An equivalence `F` induces an equivalence `CostructuredArrow F X ≌ Over X`. -/
-@[to_dual /-- An equivalence `F` induces an equivalence `StructuredArrow X F ≌ Under X`. -/]
+@[to_dual (reorder := F X)
+/-- An equivalence `F` induces an equivalence `StructuredArrow X F ≌ Under X`. -/]
 instance isEquivalence_toOver (F : D ⥤ T) (X : T) [F.IsEquivalence] :
     (toOver F X).IsEquivalence :=
   CostructuredArrow.isEquivalence_pre _ _ _
