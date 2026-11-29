@@ -9,6 +9,8 @@ module
 public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.Algebra.Homology.ShortComplex.Ab
 public import Mathlib.Topology.Sheaves.Abelian
+public import Mathlib.CategoryTheory.Limits.Shapes.Countable
+public import Mathlib.Topology.Sheaves.Limits
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

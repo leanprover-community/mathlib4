@@ -5,10 +5,12 @@ Authors: Yaël Dillies
 -/
 module
 
-public meta import Aesop.Frontend
 
 meta import Aesop.Frontend.Basic
 import Mathlib.Init
+public import Aesop.Frontend
+public import Aesop.Frontend.Basic
+public import Mathlib.Init
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -10,7 +10,6 @@ public import Mathlib.Algebra.Order.Ring.Nat
 public import Mathlib.Algebra.Order.Sub.Basic
 public import Mathlib.Data.PNat.Equiv
 
-import Mathlib.Algebra.GroupWithZero.Divisibility
 import Mathlib.Tactic.Basify.Attr
 
 set_option doc.verso true

@@ -9,6 +9,7 @@ public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.RingTheory.Algebraic.Defs
 
 import Mathlib.Algebra.Polynomial.Cardinal
+import Mathlib.SetTheory.Cardinal.Arithmetic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

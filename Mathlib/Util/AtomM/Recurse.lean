@@ -6,6 +6,8 @@ Authors: Mario Carneiro, Heather Macbeth
 module
 
 public import Mathlib.Util.AtomM
+public import Batteries.Linter.Basic
+public import Batteries.Linter.Misc
 
 /-!
 # Running `AtomM` metaprograms recursively

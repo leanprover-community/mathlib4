@@ -9,7 +9,7 @@ public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.Topology.LocallyConstant.Basic
 
 import Mathlib.Algebra.GroupWithZero.Indicator
-import Mathlib.LinearAlgebra.Pi
+import Mathlib.Tactic.Bound.Init
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.Module.LocalizedModule.AtPrime
 public import Mathlib.RingTheory.Ideal.AssociatedPrime.Basic
 public import Mathlib.RingTheory.Support
+public import Mathlib.RingTheory.Localization.Submodule
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

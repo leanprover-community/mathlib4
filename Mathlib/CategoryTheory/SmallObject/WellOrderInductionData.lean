@@ -13,6 +13,7 @@ import Mathlib.CategoryTheory.Limits.Final.Type
 import Mathlib.Order.Interval.Set.Final
 import Mathlib.Order.Interval.Set.Limit
 import Mathlib.Order.LatticeIntervals
+public import Mathlib.CategoryTheory.Limits.Final.Type
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -8,7 +8,6 @@ module
 
 public import Mathlib.Algebra.Module.Torsion.Pi
 
-import Mathlib.Algebra.Module.LinearMap.Defs
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

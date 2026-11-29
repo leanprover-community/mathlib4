@@ -8,6 +8,7 @@ module
 public import Mathlib.Tactic.ToAdditive
 
 import Batteries.Tactic.Init
+public import Mathlib.Tactic.Lemma
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

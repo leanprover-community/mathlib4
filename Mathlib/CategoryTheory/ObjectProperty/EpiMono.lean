@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 
-import Mathlib.CategoryTheory.ObjectProperty.Opposite
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

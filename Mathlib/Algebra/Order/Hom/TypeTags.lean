@@ -9,7 +9,6 @@ public import Mathlib.Algebra.Group.Equiv.TypeTags
 public import Mathlib.Algebra.Order.Hom.Monoid
 public import Mathlib.Algebra.Order.Monoid.Unbundled.TypeTags
 
-import Mathlib.Order.Hom.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
