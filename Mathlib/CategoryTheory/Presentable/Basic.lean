@@ -250,7 +250,6 @@ instance (X : C) [LocallySmall.{w} C] :
     NatIso.ofComponents (fun P ↦ (shrinkYonedaEquiv.trans Equiv.ulift.symm).toIso)
   preservesColimits_of_natIso e.symm
 
-
 instance (X : Cᵒᵖ) [LocallySmall.{w} C] :
     PreservesColimitsOfSize.{w, w} (coyoneda.obj (op (shrinkCoyoneda.{w}.obj X))) :=
   have e : coyoneda.obj (op (shrinkCoyoneda.{w}.obj X)) ≅
