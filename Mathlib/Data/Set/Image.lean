@@ -1047,12 +1047,14 @@ theorem subsingleton_of_preimage {s : Set β} (hf : f.Surjective)
   rcases hf fx, hf fy with ⟨⟨x, rfl⟩, ⟨y, rfl⟩⟩
   exact congr_arg f (hs hx hy)
 
+@[simp]
 theorem subsingleton_image_iff (hf : s.InjOn f) : (f '' s).Subsingleton ↔ s.Subsingleton :=
   ⟨subsingleton_of_image hf, fun h ↦ h.image f⟩
 
 @[deprecated (since := "2026-11-29")]
 alias _root_.Function.Injective.subsingleton_image_iff := subsingleton_image_iff
 
+@[simp]
 theorem subsingleton_preimage_iff (hf : f.Bijective) {s : Set β} :
     (f ⁻¹' s).Subsingleton ↔ s.Subsingleton :=
   ⟨subsingleton_of_preimage hf.surjective, fun h ↦ h.preimage hf.injective⟩
@@ -1088,7 +1090,7 @@ theorem nontrivial_image_iff (hf : s.InjOn f) : (f '' s).Nontrivial ↔ s.Nontri
 @[deprecated (since := "2026-11-29")] alias InjOn.image_nontrivial_iff := nontrivial_image_iff
 
 @[simp]
-theorem nontrivial_preimage_iff (hf : f.Bijective) {s : Set β} :
+theorem nontrivial_preimage_iff {s : Set β} (hf : f.Bijective) :
     (f ⁻¹' s).Nontrivial ↔ s.Nontrivial :=
   ⟨nontrivial_of_preimage hf.injective, fun h ↦ h.preimage hf.surjective⟩
 
