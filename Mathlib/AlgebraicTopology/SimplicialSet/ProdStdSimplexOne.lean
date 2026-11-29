@@ -362,7 +362,7 @@ noncomputable def ι (i : Fin (p + 1)) : (Δ[p + 1] : SSet.{u}) ⟶ Δ[p] ⊗ Δ
 
 @[simp]
 lemma yonedaEquiv_ι (i : Fin (p + 1)) :
-    yonedaEquiv (ι.{u} i) = nonDegenerateEquiv i := rfl
+    dsimp% yonedaEquiv (ι.{u} i) = nonDegenerateEquiv i := rfl
 
 instance (i : Fin (p + 1)) : Mono (ι.{u} i) := Nonsingular.mono _
 
