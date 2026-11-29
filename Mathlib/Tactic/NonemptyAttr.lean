@@ -5,9 +5,11 @@ Authors: Robin Carlier
 -/
 module
 
+public meta import Lean.Elab.ConfigEval
 public meta import Mathlib.Util.AddRelatedDecl
 
-/-! The `nonempty` attribute
+/-!
+# The `nonempty` attribute
 
 When adding the `[nonempty]` attribute to a definition of type `α`,
 a declaration of type `Nonempty α` is automatically generated and is
@@ -35,10 +37,13 @@ instance {C D : Type*} [Category* C] [Category* D] (F : C ⥤ D) [Nonempty F.Ful
 ```
 instances can be synthesized for `F.Full` and `F.Faithful`.
 
+Options may be given in any order:
 - `@[nonempty (name := foo)]` names the resulting instance `foo`.
-- `@[nonempty (priority := 123)]` gives the resulting instance a priority of `123`.
+- `@[nonempty (priority := 123)]` gives the resulting instance a priority of `123`
+  (named priorities such as `low`, `mid`, `high` are also supported).
 - `@[nonempty -inst]` does not register the instance.
-- If the attribute is made local or scoped, the same modifier is applied to the resulting instance.
+- If the attribute is made `local` or `scoped`, the same modifier is applied to the resulting
+  instance.
 -/
 
 public meta section
@@ -47,27 +52,46 @@ open Lean Meta Elab Tactic
 
 namespace Mathlib.Tactic.NonemptyAttr
 
-/-- Given an expression assumed of type `α`, returns an expression for of type `Nonempty α`. -/
-def toNonempty (e : Expr) : MetaM Expr := do
-  mapForallTelescope
-    (fun e' => do
-      let e ← instantiateMVars e'
-      let e2 ← mkAppM ``Nonempty.intro #[e]
-      return e2) e
-
 /-- The configuration options for the `nonempty` attribute. -/
 structure Config where
   /-- If true, register the generated `Nonempty _` declaration as an instance. -/
   inst : Bool := true
+  /-- Priority of the generated instance. -/
+  priority : Nat := eval_prio default
+  /-- Optional manual name for the generated declaration. -/
+  name : Option Name := none
+
+/-- Syntax for `(priority := ...)` inside `@[nonempty ...]`. -/
+syntax nonemptyConfigPrioItem := atomic(" (" &"priority" " := ") prio ")"
+
+/-- Syntax for `(name := ...)` inside `@[nonempty ...]`. -/
+syntax nonemptyConfigNameItem := atomic(" (" &"name" " := ") ident ")"
+
+/-- Configuration items for the `nonempty` attribute. -/
+syntax nonemptyConfigItem :=
+  nonemptyConfigPrioItem <|> nonemptyConfigNameItem <|> Parser.Term.configItem
+
+/-- Configuration options for the `nonempty` attribute. -/
+syntax nonemptyConfig := many(nonemptyConfigItem)
 
 /-- Function elaborating `NonemptyAttr.Config`. -/
-declare_command_config_elab elabNonemptyConfig Config
-
-/-- Syntax for optional instance priority argument in the `nonempty` attribute -/
-syntax optPrio := atomic("(" &"priority" ":=" prio ")")?
-
-/-- Syntax for optional instance name argument in the `nonempty` attribute -/
-syntax optName := atomic("(" &"name" ":=" ident ")")?
+declare_core_config_elab elabNonemptyConfig Config where
+  option priority := fun cfg item => do
+    item.addConstInfo ``Config.priority
+    match item.ref with
+    | `(nonemptyConfigPrioItem| (priority := $p:prio)) =>
+      return { cfg with priority := ← liftMacroM <| evalPrio p }
+    | _ =>
+      let prio ← ConfigEval.evalTermOrExprWithElab ⟨item.value⟩
+      return { cfg with priority := prio }
+  option name := fun cfg item => do
+    item.addConstInfo ``Config.name
+    match item.ref with
+    | `(nonemptyConfigNameItem| (name := $q:ident)) =>
+      return { cfg with name := some q.getId }
+    | _ =>
+      let name ← ConfigEval.evalTermOrExprWithElab ⟨item.value⟩
+      return { cfg with name := name }
 
 /-- When adding the `[nonempty]` attribute to a definition of type `α`,
 a declaration of type `Nonempty α` is automatically generated and is
@@ -95,29 +119,35 @@ instance {C D : Type*} [Category* C] [Category* D] (F : C ⥤ D) [Nonempty F.Ful
 ```
 instances can be synthesized for `F.Full` and `F.Faithful`.
 
+Options may be given in any order:
 - `@[nonempty (name := foo)]` names the resulting instance `foo`.
-- `@[nonempty (priority := 123)]` gives the resulting instance a priority of `123`.
+- `@[nonempty (priority := 123)]` gives the resulting instance a priority of `123`
+  (named priorities such as `low`, `mid`, `high` are also supported).
 - `@[nonempty -inst]` does not register the instance.
-- If the attribute is made local or scoped, the same modifier is applied to the resulting instance.
+- If the attribute is made `local` or `scoped`, the same modifier is applied to the resulting
+  instance.
 -/
-syntax (name := nonempty) "nonempty" optPrio optName Parser.Tactic.optConfig : attr
+syntax (name := nonempty) "nonempty" nonemptyConfig : attr
 
 initialize registerBuiltinAttribute {
   name := `nonempty
   descr := "Add an instance of type `Nonempty α` when tagging a declaration of type `α`"
   applicationTime := .afterCompilation
   add := fun src ref kind => match ref with
-  | `(attr| nonempty $[(priority := $n:num)]? $[(name := $q:ident)]? $c:optConfig) => do
-    let prio : Option Nat := n.map (·.getNat)
-    let name : Option Name := q.map (·.getId)
-    let cfg ← liftCommandElabM <| elabNonemptyConfig c
+  | `(attr| nonempty $c:nonemptyConfig) => do
+    let cfg ← elabNonemptyConfig c
+    let tgt? : Option Name ← cfg.name.mapM fun name => do
+      let currNs ← getCurrNamespace
+      let fullName :=
+        if rootNamespace.isPrefixOf name then removeRoot name else currNs ++ name
+      let env ← getEnv
+      return if isPrivateName src then mkPrivateName env fullName else fullName
     MetaM.run' do
-    addRelatedInst src ref (prio := prio.getD (eval_prio default))
-      (name? := name) (inst := cfg.inst)
-      (kind := kind) (hoverInfo := true)
-      fun value levels => do
-        let newValue ← (toNonempty value)
-        pure (newValue, levels)
+      addRelatedDecl src tgt? ref (inst := cfg.inst) (prio := cfg.priority)
+        (kind := kind) (hoverInfo := true)
+        (construct := fun value levels => do
+          let newValue ← mapForallTelescope (mkAppM ``Nonempty.intro #[·]) value
+          pure (newValue, levels))
   | _ => throwUnsupportedSyntax }
 
 end Mathlib.Tactic.NonemptyAttr
