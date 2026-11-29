@@ -28,11 +28,10 @@ theorem le_def {p q : PartialOrder α} : p ≤ q ↔ ∀ x y, p.le x y → q.le 
 
 /-- The bottom partial order is the discrete order. -/
 instance : OrderBot (PartialOrder α) where
-  bot :=
-    { le := Eq
-      le_refl := Eq.refl
-      le_trans _ _ _ := Eq.trans
-      le_antisymm _ _ h _ := h }
+  bot.le:= Eq
+  bot.le_refl := Eq.refl
+  bot.le_trans _ _ _ := Eq.trans
+  bot.le_antisymm _ _ h _ := h
   bot_le p := by
     rw [le_def]
     intro x y h
