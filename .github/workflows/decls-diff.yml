@@ -60,6 +60,9 @@ jobs:
         with:
           ref: ${{ steps.meta.outputs.new-sha }}
           fetch-depth: 0
+          # Every step writes its files outside the PR tree, so a symlink in the
+          # tree cannot redirect a write.
+          path: pr-branch
           # `new-sha` is fork PR code already built by build_fork.yml; allow the
           # fork checkout under this workflow_run.
           allow-unsafe-pr-checkout: true
@@ -67,6 +70,7 @@ jobs:
 
       - name: Resolve merge-base against master
         id: resolve
+        working-directory: pr-branch
         env:
           NEW_SHA: ${{ steps.meta.outputs.new-sha }}
         run: |
