@@ -6,6 +6,7 @@ Authors: Moritz Doll
 module
 
 public import Mathlib.Algebra.Algebra.Pi
+public import Mathlib.Algebra.Module.FunLike
 public import Mathlib.Algebra.Ring.FunLike
 
 /-! # `FunLike` classes between algebras
@@ -19,8 +20,6 @@ public section
 
 variable {R F α β : Type*}
 
-namespace FunLike
-
 variable [FunLike F α β] [CommSemiring R] [Semiring F] [Semiring β] [Algebra R F] [Algebra R β]
 
 section IsApply
@@ -28,14 +27,16 @@ section IsApply
 variable [IsOneApply F] [IsSMulApply R F]
 
 @[simp]
-theorem algebraMap_apply (r : R) (x : α) : algebraMap R F r x = r • 1 := by
+theorem algebraMap_apply (r : R) (x : α) : algebraMap R F r x = algebraMap R β r := by
   grind [Algebra.algebraMap_eq_smul_one]
 
 @[simp, norm_cast]
-theorem coe_algebraMap (r : R) : algebraMap R F r = algebraMap R (α → β) r := by
+theorem FunLike.coe_algebraMap (r : R) : algebraMap R F r = algebraMap R (α → β) r := by
   ext; simp [Algebra.algebraMap_eq_smul_one]
 
 end IsApply
+
+namespace FunLike
 
 section AlgHom
 
@@ -58,19 +59,22 @@ theorem coeAlgHom_apply (f : F) : coeAlgHom R F f = f := rfl
 @[norm_cast]
 theorem coe_coeAlgHom : (coeAlgHom R F : F → α → β) = DFunLike.coe := rfl
 
-@[simp]
+@[simp, norm_cast]
 theorem toRingHom_coeAlgHom : (coeAlgHom R F : F →+* α → β) = coeRingHom F := rfl
+
+@[simp, norm_cast]
+theorem toLinearMap_coeAlgHom : (coeAlgHom R F : F →ₗ[R] α → β) = coeLinearMap R F := rfl
 
 variable (R F) in
 /-- Evaluation as an algebra homomorphism. -/
-@[expose]
+@[expose, simps!]
 def evalAlgHom (x : α) : F →ₐ[R] β := (Pi.evalAlgHom R _ x).comp (coeAlgHom R F)
 
-@[simp]
-theorem evalAlgHom_apply (x : α) (f : F) : evalAlgHom R F x f = f x := rfl
+@[simp, norm_cast]
+theorem toRingHom_evalAlgHom (x : α) : (evalAlgHom R F x : F →+* β) = evalRingHom F x := rfl
 
-@[simp]
-theorem coe_evalAlgHom (x : α) : (evalAlgHom R F x : F →+* β) = evalRingHom F x := rfl
+@[simp, norm_cast]
+theorem toLinearMap_evalAlgHom (x : α) : (evalAlgHom R F x : F →ₗ[R] β) = evalLinearMap R F x := rfl
 
 end AlgHom
 
