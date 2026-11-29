@@ -189,7 +189,7 @@ end VeryWeaklyConvergesToInDegree
 
 end
 
-#exit
+/-
 
 namespace Hom
 
@@ -391,6 +391,7 @@ lemma isIso_natTrans_of_isIso_mapPageInfinity :
 end Hom
 
 end VeryStronglyConvergesToInDegree-/
+-/
 
 end SpectralSequence
 
