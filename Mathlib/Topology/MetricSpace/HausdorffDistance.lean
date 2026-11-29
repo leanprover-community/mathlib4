@@ -6,6 +6,7 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.EMetricSpace.Weak
 public import Mathlib.Topology.MetricSpace.IsometricSMul
 
 /-!
@@ -443,6 +444,30 @@ theorem hausdorffEDist_prod_le {s₁ t₁ : Set α} {s₂ t₂ : Set β} :
   refine le_of_forall_ge fun _ _ => ?_
   simp_all only [hausdorffEDist, infEDist_prod, max_le_iff, iSup_le_iff, mem_prod, true_and,
     implies_true]
+
+theorem eDiam_le_eDiam_add_two_mul_hausdorffEDist : ediam s ≤ ediam t + 2 * hausdorffEDist s t := by
+  by_cases! hst : hausdorffEDist s t = ∞
+  · simp [hst]
+  simp_rw [ediam, iSup_le_iff]
+  refine fun x hxs y hys => ENNReal.le_of_forall_pos_le_add  fun ε hε _ =>
+    ENNReal.le_of_forall_pos_le_add fun δ hδ _ => ?_
+  have hx' : infEDist x t < hausdorffEDist s t + ε := by
+    grw [infEDist_le_hausdorffEDist_of_mem hxs, ← ENNReal.lt_add_right hst (by positivity)]
+  have hy' : infEDist y t < hausdorffEDist s t + δ := by
+    grw [infEDist_le_hausdorffEDist_of_mem hys, ← ENNReal.lt_add_right hst (by positivity)]
+  rw [infEDist_lt_iff] at hx' hy'
+  obtain ⟨x', hx't, hx'⟩ := hx'
+  obtain ⟨y', hy't, hy'⟩ := hy'
+  grw [edist_triangle4 x x' y' y, hx', edist_comm y' y, hy', ← le_iSup₂ x' hx't, ← le_iSup₂ y' hy't]
+  apply le_of_eq
+  ring
+
+theorem eDist_eDiam_le_two_mul_hausdorffEDist :
+    edist (ediam s) (ediam t) ≤ 2 * hausdorffEDist s t := by
+  rw [ENNReal.edist_le_iff_le_add_right]
+  refine ⟨eDiam_le_eDiam_add_two_mul_hausdorffEDist, ?_⟩
+  rw [hausdorffEDist_comm]
+  exact eDiam_le_eDiam_add_two_mul_hausdorffEDist
 
 end HausdorffEDist -- section
 

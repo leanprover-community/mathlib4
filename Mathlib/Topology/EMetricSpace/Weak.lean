@@ -295,11 +295,11 @@ theorem le_add_edist (a b : ℝ≥0∞) : a ≤ b + edist a b := by
   grw [← sub_le_dist, ← le_add_tsub]
 
 @[simp]
-theorem edist_zero_left (a : ℝ≥0∞) : edist 0 a = a := by
+protected theorem edist_zero_left (a : ℝ≥0∞) : edist 0 a = a := by
   simp [edist_eq_max]
 
 @[simp]
-theorem edist_zero_right (a : ℝ≥0∞) : edist a 0 = a := by
+protected theorem edist_zero_right (a : ℝ≥0∞) : edist a 0 = a := by
   simp [edist_eq_max]
 
 @[simp]
