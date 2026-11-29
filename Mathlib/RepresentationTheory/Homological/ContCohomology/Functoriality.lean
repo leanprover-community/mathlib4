@@ -262,7 +262,6 @@ lemma resNatTrans_app (φ : H →ₜ* G) (n : ℕ) (X : TopRep k G) :
 
 set_option allowUnsafeReducibility true in
 attribute [local irreducible] continuousCohomologyFunctor in
-@[simp]
 lemma resNatTrans_id_app (X : TopRep k G) (n : ℕ) :
     (resNatTrans k (.id G) n).app X = 𝟙 ((HₜFunct k G n).obj X) := by
   rw [resNatTrans_app, homogeneousCochainsResNatTrans_id_app]
