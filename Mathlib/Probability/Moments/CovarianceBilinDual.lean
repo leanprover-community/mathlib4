@@ -250,14 +250,16 @@ lemma _root_.MeasureTheory.memLp_id_of_self_sub_integral {p : ℝ≥0∞}
   rw [this]
   apply h_Lp.add
   set c := ∫ x, x ∂μ
-  /- We need to check that the constant `c = ∫ x, x ∂μ` is in `L^p`. Note that we don't assume
+  /- It suffices to check that the constant `c = ∫ x, x ∂μ` is in `L^p`. Note that we don't assume
   that `μ` is finite, so this requires an argument. If the constant is zero, it's obvious.
   If it's nonzero, this means that `x` is integrable for `μ` (as otherwise the integral would be
   `0` by our choice of junk value), so `‖x‖ ^ (1/p)` is in `L^p`.
   The constant `c` is controlled by `2 ‖x - c‖` close to `0` (say when `‖x‖ ≤ ‖c‖ / 2`)
   and by a multiple of `‖x‖ ^ (1/p)` away from `0`. Those two functions
   are in `L^p` by assumptions, so the constant `c` also is.
-  The case `p = 0` is handled separately by a similar argument. -/
+  The case `p = 0` is handled separately: by `h_Lp`, the function `x - c` has finite measure
+  support, so `μ` is finite on the complement of `c`. As `id` is integrable and `c` is nonzero,
+  the measure of `{c}` is also finite, so `μ` is a finite measure. -/
   by_cases hc : c = 0
   · simp [hc]
   have I : Integrable (fun (x : E) ↦ ‖x‖) μ := by
