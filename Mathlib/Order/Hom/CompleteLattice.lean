@@ -117,6 +117,12 @@ export sInfHomClass (map_sInf)
 
 attribute [simp] map_sSup map_sInf
 
+/-- Turn a bundled morphism with a `CompleteLatticeHomClass` instance into a
+`CompleteLatticeHom`. -/
+def CompleteLatticeHom.ofClass [CompleteLattice α] [CompleteLattice β] [FunLike F α β]
+    [CompleteLatticeHomClass F α β] (f : F) : CompleteLatticeHom α β :=
+  ⟨⟨f, map_sInf f⟩, map_sSup f⟩
+
 section Hom
 
 variable [FunLike F α β]
@@ -188,10 +194,6 @@ instance [SupSet α] [SupSet β] [sSupHomClass F α β] : CoeTC F (sSupHom α β
   ⟨fun f => ⟨f, map_sSup f⟩⟩
 
 instance [CompleteLattice α] [CompleteLattice β] [FrameHomClass F α β] : CoeTC F (FrameHom α β) :=
-  ⟨fun f => ⟨f, map_sSup f⟩⟩
-
-instance [CompleteLattice α] [CompleteLattice β] [CompleteLatticeHomClass F α β] :
-    CoeTC F (CompleteLatticeHom α β) :=
   ⟨fun f => ⟨f, map_sSup f⟩⟩
 
 /-! ### Supremum and infimum homomorphisms -/
@@ -448,6 +450,9 @@ instance : FunLike (CompleteLatticeHom α β) α β where
 instance : CompleteLatticeHomClass (CompleteLatticeHom α β) α β where
   map_sSup f := f.map_sSup'
   map_sInf f := f.map_sInf'
+
+@[simp]
+protected lemma coe_ofClass [CompleteLatticeHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
 
 /-- Reinterpret an order isomorphism as a morphism of complete lattices. -/
 @[simps] def OrderIso.toCompleteLatticeHom (f : OrderIso α β) : CompleteLatticeHom α β where
