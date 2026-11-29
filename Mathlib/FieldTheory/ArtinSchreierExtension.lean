@@ -65,21 +65,18 @@ lemma artinSchreier_isMonicOfDegree (p : ℕ) [ExpChar F p] [hp : Fact p.Prime]
   · compute_degree <;> grind [one_ne_zero, hp.elim.one_lt]
   · monicity <;> grind [hp.elim.one_lt]
 
+lemma artinSchreier_splits (p : ℕ) [ExpChar F p] {a c : F} (hr : (artinSchreier a).IsRoot c) :
+    Splits (artinSchreier a) := by
+  rw [← splits_taylor_iff c, artinSchreier_taylor p, hr, artinSchreier_def p]
+  simpa using splits_X_pow_char_sub_X F p
+
 end CommRing
 
 section Field
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [Field F] (p : ℕ) [ExpChar F p]
 
-open AdjoinRoot Multiset IntermediateField Polynomial
-
-lemma artinSchreier_splits {a c : F} (hr : (artinSchreier a).IsRoot c) :
-    Splits (artinSchreier a) := by
-  let p := ringExpChar F
-  rw [← splits_taylor_iff c, artinSchreier_taylor p, hr, artinSchreier_def p]
-  simpa using splits_X_pow_char_sub_X F p
-
-variable (p : ℕ) [ExpChar F p]
+open AdjoinRoot Multiset Polynomial
 
 lemma artinSchreier_irreducible [hp : Fact p.Prime]
     {a : F} (hr : (artinSchreier a).roots = 0) : Irreducible (artinSchreier a) := by
@@ -100,18 +97,16 @@ lemma artinSchreier_irreducible [hp : Fact p.Prime]
     have hm0 : (artinSchreier a).map (of c) ≠ 0 := map_ne_zero h0
     have hdiv : b.map (of c) ∣ (artinSchreier a).map (of c) := map_dvd _ hb3
     have hc := IsRoot.dvd (isRoot_root c) (map_dvd (of c) hc1)
-    have h : (artinSchreier a).map (of c) = artinSchreier (of c a) := by
-      simp [artinSchreier_def p]
-    rw [h] at hm0 hdiv hc
-    exact hb2.natDegree_dvd_finrank ((artinSchreier_splits hc).of_dvd hm0 hdiv)
+    rw [artinSchreier_map p] at hm0 hdiv hc
+    exact hb2.natDegree_dvd_finrank ((artinSchreier_splits p hc).of_dvd hm0 hdiv)
   have h3 := (((Nat.dvd_prime hp.elim).mp (h2.trans hmon.1.dvd)).resolve_left h1).symm
   exact (associated_of_dvd_of_natDegree_le hb3 h0 (hmon.1.trans h3).le).irreducible hb2
 
 lemma artinSchreier_irreducible_or_splits (a : F) :
     Irreducible (artinSchreier a) ∨ Splits (artinSchreier a) := by
-  rcases Multiset.empty_or_exists_mem (artinSchreier a).roots with h | ⟨c, hc⟩; swap
-  · exact Or.inr (artinSchreier_splits (isRoot_of_mem_roots hc))
   let p := ringExpChar F
+  rcases empty_or_exists_mem (artinSchreier a).roots with h | ⟨c, hc⟩; swap
+  · exact Or.inr (artinSchreier_splits p (isRoot_of_mem_roots hc))
   rcases expChar_is_prime_or_one F p with hp | hp1
   · have := Fact.mk hp
     exact Or.inl (artinSchreier_irreducible p h)
