@@ -50,7 +50,7 @@ lemma isCardinalFilteredElementsOp_shrinkCoyoneda_obj [LocallySmall.{w} C]
 
 lemma isCardinalFilteredElementsOp_shrinkYoneda_obj [LocallySmall.{w} C]
     (X : C) (κ : Cardinal.{w}) [Fact κ.IsRegular] :
-    isCardinalFilteredElementsOp Cᵒᵖ κ (CategoryTheory.shrinkYoneda.{w}.obj X) := by
+    isCardinalFilteredElementsOp Cᵒᵖ κ (shrinkYoneda.{w}.obj X) := by
   have := (Functor.Elements.isInitialShrinkYonedaObj X).hasInitial
   apply isCardinalFiltered_of_hasTerminal
 
