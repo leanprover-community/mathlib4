@@ -68,7 +68,7 @@ end Limits.KernelFork
 
 open Limits ZeroObject
 
-variable {C I J : Type*} [Category* C] [Category* I] [PartialOrder J]
+variable {C I J : Type*} [Category* C] [Category* I] [LinearOrder J]
 
 namespace Filtration
 
@@ -180,6 +180,12 @@ lemma isIso_ι_app_of_hom (F : Filtration X I) {i j : I} (f : i ⟶ j)
     (hi : IsIso (F.ι.app i) := by infer_instance) : IsIso (F.ι.app j) :=
   ⟨inv (F.ι.app i) ≫ F.diagram.map f, by simp [← cancel_mono (F.ι.app j)], by simp⟩
 
+lemma isIso_map_of_hom
+    (F : Filtration X I) {i j k : I} (f : i ⟶ j) (g : j ⟶ k)
+    (hi : IsIso (F.ι.app i) := by infer_instance) :
+    IsIso (F.diagram.map g) := by
+  sorry
+
 lemma isEventuallyConstantFrom_diagram_of_isIso
     (F : Filtration X I) (i : I) (hi : IsIso (F.ι.app i) := by infer_instance) :
     F.diagram.IsEventuallyConstantFrom i := by
@@ -227,6 +233,37 @@ instance [IsFiltered I] [IsCofiltered I] [HasZeroMorphisms C] [HasCokernels C]
     have : IsIso (F.coneCokernelιAppFunctor.π.app i) :=
       cokernel.π_of_zero (hi.eq_of_src ..)
     exact ⟨(F.isEventuallyConstantTo_cokernelιAppFunctor_of_isZero i hi).isLimitOfIsIso _⟩
+
+class CollapsesAt [PredOrder J] (F : Filtration X J) (j : J) : Prop where
+  not_isMin (F j) : ¬ IsMin j
+  isZero_obj_pred (F j) : IsZero (F.obj (Order.pred j))
+  isIso_ι_app (F j) : IsIso (F.ι.app j)
+
+attribute [instance] CollapsesAt.isIso_ι_app
+
+lemma isZero_obj_of_collapsesAt
+    [HasZeroMorphisms C] [HasCokernels C] [PredOrder J] (F : Filtration X J) (i j : J)
+    (hij : i < j := by lia)
+    [F.CollapsesAt j] :
+    IsZero (F.diagram.obj i) :=
+  F.isZero_obj_of_hom (homOfLE (Order.le_pred_of_lt hij)) (CollapsesAt.isZero_obj_pred F j)
+
+lemma isZero_gr_of_collapsesAt
+    [HasZeroMorphisms C] [HasCokernels C] [PredOrder J] (F : Filtration X J) (i j : J)
+    (hij : i ≠ j := by lia)
+    [F.CollapsesAt j] :
+    IsZero (F.gr i) := by
+  obtain hij | rfl | hij := lt_trichotomy i j
+  · exact (F.isZero_obj_of_collapsesAt i j).of_epi (F.πGr i)
+  · simp at hij
+  · have := F.isIso_map_of_hom (homOfLE (Order.le_pred_of_lt hij)) (homOfLE (Order.pred_le i))
+    exact isZero_cokernel_of_epi _
+
+lemma IsBounded.of_collapsesAt [PredOrder J] (F : Filtration X J) (j : J)
+    [F.CollapsesAt j] :
+    F.IsBounded where
+  exists_isZero_obj := ⟨_, CollapsesAt.isZero_obj_pred F j⟩
+  exists_isIso_ι_app := ⟨j, inferInstance⟩
 
 end Filtration
 

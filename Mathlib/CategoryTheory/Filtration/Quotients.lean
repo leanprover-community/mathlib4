@@ -191,6 +191,14 @@ noncomputable def isLimitKernelForkCokernelιAppFunctorToConstObjCokernel
     (fun j ↦ (KernelFork.isLimitMapConeEquiv _ _).symm
       (F.isLimitKernelForkCokernelιAppFunctorToConstObjCokernelMapEvaluationObj j))
 
+noncomputable abbrev gr [LinearOrder J] [PredOrder J]
+    (F : Filtration X J) (j : J) : C :=
+  cokernel (F.diagram.map (homOfLE (Order.pred_le j)))
+
+noncomputable abbrev πGr [LinearOrder J] [PredOrder J]
+    (F : Filtration X J) (j : J) : F.obj j ⟶ F.gr j :=
+  cokernel.π _
+
 section
 
 variable {Y : A} (G : Filtration Y I) {i j k : I} (f : i ⟶ j) (g : j ⟶ k) (fg : i ⟶ k)
