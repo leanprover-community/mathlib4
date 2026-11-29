@@ -33,6 +33,9 @@ open scoped ComplexConjugate Pointwise
 `c` and radius `|R|`. -/
 def circleMap (c : ℂ) (R : ℝ) : ℝ → ℂ := fun θ => c + R * exp (θ * I)
 
+theorem circleMap_def (c : ℂ) (R : ℝ) : circleMap c R = fun (θ : ℝ) => c + R * exp (θ * I) :=
+  rfl
+
 @[simp]
 theorem circleMap_sub_center (c : ℂ) (R : ℝ) (θ : ℝ) : circleMap c R θ - c = circleMap 0 R θ := by
   simp [circleMap]
@@ -172,6 +175,14 @@ lemma circleMap_neg_pi_div_two (c : ℂ) (R : ℝ) : circleMap c R (-π / 2) = c
   simp [circleMap, sub_eq_add_neg]
 
 @[simp]
+lemma circleMap_pi (c : ℂ) (R : ℝ) : circleMap c R π = c - R := by
+  simp [circleMap, sub_eq_add_neg]
+
+@[simp]
+lemma circleMap_neg_pi (c : ℂ) (R : ℝ) : circleMap c R (-π) = c - R := by
+  simp [circleMap, sub_eq_add_neg]
+
+@[simp]
 lemma circleMap_two_pi (c : ℂ) (R : ℝ) : circleMap c R (2 * π) = c + R := by
   simp [circleMap]
 
@@ -220,21 +231,15 @@ theorem injOn_circleMap_of_abs_sub_le' {a b R : ℝ} {c : ℂ} (h_R : R ≠ 0) (
     (Set.Ico a b).InjOn (circleMap c R) := by
   rintro _ ⟨_, _⟩ _ ⟨_, _⟩ h
   apply eq_of_circleMap_eq h_R _ h
-  rw [abs_lt]
-  constructor <;> linarith
+  grind
 
 section
 
 /-- The range of `circleMap c R` is the circle with center `c` and radius `|R|`. -/
 @[simp]
-theorem range_circleMap (c : ℂ) (R : ℝ) : range (circleMap c R) = sphere c |R| :=
-  calc
-    range (circleMap c R) = c +ᵥ R • range fun θ : ℝ => exp (θ * I) := by
-      simp +unfoldPartialApp only [← image_vadd, ← image_smul, ← range_comp,
-        vadd_eq_add, circleMap, comp_def, real_smul]
-    _ = sphere c |R| := by
-      rw [range_exp_mul_I, smul_sphere R 0 zero_le_one]
-      simp
+theorem range_circleMap (c : ℂ) (R : ℝ) : range (circleMap c R) = sphere c |R| := by
+  rw [circleMap_def, range_add, range_mul, range_exp_mul_I, smul_sphere _ 0 zero_le_one]
+  simp
 
 /-- The image of `(0, 2π]` under `circleMap c R` is the circle with center `c` and radius `|R|`. -/
 @[simp]
@@ -254,11 +259,8 @@ theorem differentiable_circleMap (c : ℂ) (R : ℝ) : Differentiable ℝ (circl
 @[fun_prop]
 theorem analyticOnNhd_circleMap (c : ℂ) (R : ℝ) {u : Set ℝ} :
     AnalyticOnNhd ℝ (circleMap c R) u := by
-  intro z hz
-  apply analyticAt_const.add
-  apply analyticAt_const.mul
-  rw [← Function.comp_def]
-  apply analyticAt_cexp.restrictScalars.comp ((ofRealCLM.analyticAt z).mul (by fun_prop))
+  intro
+  fun_prop [circleMap]
 
 /-- The circleMap is continuously differentiable. -/
 @[fun_prop]
@@ -278,8 +280,10 @@ theorem measurable_circleMap (c : ℂ) (R : ℝ) : Measurable (circleMap c R) :=
 theorem deriv_circleMap (c : ℂ) (R : ℝ) (θ : ℝ) : deriv (circleMap c R) θ = circleMap 0 R θ * I :=
   (hasDerivAt_circleMap _ _ _).deriv
 
+@[simp]
 theorem deriv_circleMap_eq_zero_iff {c : ℂ} {R : ℝ} {θ : ℝ} :
-    deriv (circleMap c R) θ = 0 ↔ R = 0 := by simp [I_ne_zero]
+    deriv (circleMap c R) θ = 0 ↔ R = 0 := by
+  simp [I_ne_zero]
 
 theorem deriv_circleMap_ne_zero {c : ℂ} {R : ℝ} {θ : ℝ} (hR : R ≠ 0) :
     deriv (circleMap c R) θ ≠ 0 :=
@@ -292,8 +296,7 @@ theorem lipschitzWith_circleMap (c : ℂ) (R : ℝ) : LipschitzWith (Real.nnabs 
 theorem continuous_circleMap_inv {R : ℝ} {z w : ℂ} (hw : w ∈ ball z R) :
     Continuous fun θ => (circleMap z R θ - w)⁻¹ := by
   have : ∀ θ, circleMap z R θ - w ≠ 0 := by
-    simp_rw [sub_ne_zero]
-    exact circleMap_ne_mem_ball hw
+    simp [sub_ne_zero, circleMap_ne_mem_ball hw]
   fun_prop
 
 theorem circleMap_preimage_codiscrete {c : ℂ} {R : ℝ} (hR : R ≠ 0) :

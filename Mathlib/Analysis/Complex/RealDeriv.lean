@@ -119,6 +119,14 @@ lemma Complex.differentiable_im : Differentiable ℝ Complex.im := imCLM.differe
 @[fun_prop]
 lemma Complex.differentiable_ofReal : Differentiable ℝ Complex.ofReal := ofRealCLM.differentiable
 
+@[fun_prop]
+lemma Complex.analyticAt_ofReal {x : ℝ} : AnalyticAt ℝ Complex.ofReal x :=
+  ofRealCLM.analyticAt x
+
+@[fun_prop]
+lemma Complex.analyticOnNhd_ofReal {s : Set ℝ} : AnalyticOnNhd ℝ Complex.ofReal s :=
+  ofRealCLM.analyticOnNhd s
+
 open ComplexConjugate in
 @[fun_prop]
 lemma Complex.differentiable_conj : Differentiable ℝ (conj : ℂ → ℂ) := conjCLE.differentiable
