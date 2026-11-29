@@ -10,6 +10,9 @@ public import Mathlib.GroupTheory.Perm.Support.Finset.Basic
 
 /-!
 # Support of a non-commutative product of permutations
+
+This file computes the support of a `Finset.noncommProd` of permutations, and shows that a
+permutation disjoint from every factor is disjoint from the product.
 -/
 
 public section

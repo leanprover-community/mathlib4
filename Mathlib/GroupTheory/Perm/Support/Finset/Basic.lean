@@ -5,7 +5,7 @@ Authors: Chris Hughes, Aaron Anderson, Yakov Pechersky
 -/
 module
 
-public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.Sets
 public import Mathlib.GroupTheory.Perm.Support.Disjoint
 
 /-!
@@ -333,11 +333,6 @@ theorem mem_supportFinset_swap_mul_imp_mem_supportFinset_ne {x y : α}
 
 @[deprecated (since := "2026-11-16")] alias mem_support_swap_mul_imp_mem_support_ne :=
     mem_supportFinset_swap_mul_imp_mem_supportFinset_ne
-
-omit [Fintype α] in
-theorem disjoint_swap_swap {x y z t : α} (h : [x, y, z, t].Nodup) :
-    Disjoint (swap x y) (swap z t) := by
-  intro; grind
 
 theorem Disjoint.mem_imp (h : Disjoint f g) {x : α}
     (hx : x ∈ f.supportFinset) : x ∉ g.supportFinset :=
