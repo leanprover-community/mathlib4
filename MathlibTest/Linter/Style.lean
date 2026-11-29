@@ -1,10 +1,10 @@
 module
 
 import Mathlib.Data.Nat.Basic
-import Mathlib.Tactic.Linter.Style
 import Mathlib.Order.SetNotation
 import Mathlib.Tactic.Basic
 import Mathlib.Tactic.Contrapose
+import all Mathlib.Tactic.Linter.Style
 -- This import line is longer than a 100 characters, and used to trigger the longLine linter.
 import all MathlibTest.AModuleWithAVeryLongModuleNameToTestTheLineLengthLinterXXXXXXXXXXXXXXXXXXXXXXXX
 
@@ -706,7 +706,8 @@ public theorem Foo.My_lemma_name : True := trivial
 public theorem MyConcept_some_lemma : True := trivial
 public theorem Nat.Ioc_something : True := trivial
 /--
-error: -- Found 2 errors in 4 declarations (plus 12 automatically generated ones) in the current file with 1 linters
+error: -- Found 2 errors in 16 declarations (plus 0 automatically generated ones) in the current file with 1 linters
+
 /- The `badNamingUppercaseComponent` linter reports:
 FOUND declaration(s) with underscores with an uppercase middle component. These names violate rule 5 of mathlib's naming convention.
 This linter can be disabled with `@[nolint badNamingUppercaseComponent]`. -/
