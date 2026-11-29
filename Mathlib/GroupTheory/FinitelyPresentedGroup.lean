@@ -6,15 +6,8 @@ Authors: Riccardo Brasca, Fabrizio Barroero, Stefano Francaviglia,
 -/
 module
 
-public import Mathlib.Algebra.Group.Subgroup.Basic
-public import Mathlib.GroupTheory.Schreier
-public import Mathlib.Data.Set.Finite.Basic
-public import Mathlib.Data.Finite.Sum
-public import Mathlib.GroupTheory.FreeGroup.Basic
-public import Mathlib.GroupTheory.Coprod.Basic
 public import Mathlib.GroupTheory.PresentedGroup
-public import Mathlib.GroupTheory.QuotientGroup.Basic
-public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.GroupTheory.Schreier
 
 /-!
 # Finitely Presented Groups
@@ -22,22 +15,25 @@ public import Mathlib.Logic.Equiv.Fin.Basic
 This file defines finitely presented groups.
 
 ## Main definitions
+
 * `Subgroup.IsFinitelyNormallyGenerated N`: says that the subgroup `N` is the normal closure of a
   finite set.
 * `IsFinitelyPresented`: defines when a group is finitely presented.
 
 ## Main results
+
 * `Subgroup.IsFinitelyNormallyGenerated.map`: Being the normal closure of a finite set is preserved
 under surjective homomorphism.
 * `IsFinitelyPresented.equiv`: finitely presented groups are closed under isomorphism.
 
 ## Tags
+
 finitely presented group, finitely generated normal closure
 -/
 
 @[expose] public section
 
-variable {G H α β : Type*} [Group G] [Group H]
+variable {G H α : Type*} [Group G] [Group H]
 
 /-- `N.IsFinitelyNormallyGenerated` says that the subgroup `N` is the normal closure
  of a finite set. -/
@@ -146,8 +142,8 @@ theorem exists_mulEquiv_presentedGroup [hg : IsFinitelyPresented G] :
 instance [Finite α] : IsFinitelyPresented (FreeGroup α) := by
   have ⟨n, _, f, hf_surj, hf_inj⟩ := Finite.exists_equiv_fin α
   refine ⟨n, FreeGroup.map f, FreeGroup.map_surjective hf_surj.surjective, ?_⟩
-  · rw [(FreeGroup.map f).ker_eq_bot (FreeGroup.map_injective hf_inj.injective)]
-    exact .bot
+  rw [(FreeGroup.map f).ker_eq_bot (FreeGroup.map_injective hf_inj.injective)]
+  exact .bot
 
 instance [Finite α] (s : Set (FreeGroup α)) [Finite s] :
     IsFinitelyPresented (PresentedGroup s) :=
@@ -172,7 +168,7 @@ instance [IsFinitelyPresented G] [IsFinitelyPresented H] :
 variable (G)
 
 /-- Any finite group is finitely presented. -/
-@[to_additive]
+@[to_additive /-- Any finite additive group is finitely presented. -/]
 instance [Finite G] : IsFinitelyPresented G :=
   of_surjective FreeGroup.prod FreeGroup.prod_surjective (.of_FG FreeGroup.prod.ker)
 

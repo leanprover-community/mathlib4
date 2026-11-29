@@ -5,9 +5,7 @@ Authors: Aaron Anderson, Jesse Michael Han, Floris van Doorn
 -/
 module
 
-public import Mathlib.Data.Finset.Basic
 public import Mathlib.ModelTheory.Syntax
-public import Mathlib.Data.List.ProdSigma
 
 /-!
 # Basics on First-Order Semantics
@@ -34,7 +32,7 @@ in a style inspired by the [Flypitch project](https://flypitch.github.io/).
   `liftAt`, `subst`, and the actions of language maps commute with realization of terms, formulas,
   sentences, and theories.
 
-## Implementation Notes
+## Implementation notes
 
 - `BoundedFormula` uses a locally nameless representation with bound variables as well-scoped de
   Bruijn levels. See the implementation note in `Syntax.lean` for details.
@@ -425,7 +423,7 @@ theorem realize_liftAt_one_self {n : ℕ} {φ : L.BoundedFormula α n} {v : α �
     {xs : Fin (n + 1) → M} : (φ.liftAt 1 n).Realize v xs ↔ φ.Realize v (xs ∘ castSucc) := by
   rw [realize_liftAt_one (refl n), iff_eq_eq]
   refine congr rfl (congr rfl (funext fun i => ?_))
-  rw [if_pos i.is_lt]
+  rw [ite_eq_left i.is_lt]
 
 @[simp]
 theorem realize_subst {φ : L.BoundedFormula α n} {tf : α → L.Term β} {v : β → M} {xs : Fin n → M} :

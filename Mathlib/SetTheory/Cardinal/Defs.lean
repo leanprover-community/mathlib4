@@ -10,6 +10,8 @@ public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Tactic.PPWithUniv
 public import Mathlib.Util.Delaborators
 
+import Mathlib.Basic.IsEmpty.Basic
+
 /-!
 # Cardinal Numbers
 
@@ -54,7 +56,7 @@ Cantor's theorem, König's theorem, Konig's theorem
 
 assert_not_exists Monoid
 
-open List Function Set
+open List
 
 noncomputable section
 
@@ -166,9 +168,13 @@ theorem lift_id' (a : Cardinal.{max u v}) : lift.{u} a = a :=
   inductionOn a fun _ => mk_congr Equiv.ulift
 
 /-- A cardinal lifted to the same universe equals itself. -/
-@[simp]
 theorem lift_id (a : Cardinal) : lift.{u, u} a = a :=
   lift_id'.{u, u} a
+
+/-- The map lifting a cardinal to the same universe is equal to the identity. -/
+@[simp]
+theorem lift_eq_id : lift.{u, u} = id := by
+  funext; exact lift_id _
 
 /-- A cardinal lifted to the zero universe equals itself. -/
 @[simp]
@@ -224,7 +230,7 @@ theorem lift_eq_iff {a : Cardinal.{u}} {b : Cardinal.{max u v}} : lift.{v} a = b
 theorem eq_lift_iff {a : Cardinal.{max u v}} {b : Cardinal.{v}} : a = lift.{u} b ↔ a =ₗ b := by
   simp [← liftEq_iff_eq]
 
-theorem lift_injective : Injective lift.{u, v} :=
+theorem lift_injective : Function.Injective lift.{u, v} :=
   fun _ ↦ by simp
 
 theorem lift_inj {a b : Cardinal.{u}} : lift.{v, u} a = lift.{v, u} b ↔ a = b := by
@@ -549,6 +555,7 @@ recommended_spelling "aleph0" for "ℵ₀" in [aleph0, «termℵ₀»]
 theorem mk_nat : #ℕ = ℵ₀ :=
   (lift_id _).symm
 
+@[simp]
 theorem aleph0_ne_zero : ℵ₀ ≠ 0 :=
   mk_ne_zero _
 
