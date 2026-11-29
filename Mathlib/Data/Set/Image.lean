@@ -1033,65 +1033,64 @@ section Subsingleton
 
 variable {s : Set α} {f : α → β}
 
-/-- The image of a subsingleton is a subsingleton. -/
-theorem Subsingleton.image (hs : s.Subsingleton) (f : α → β) : (f '' s).Subsingleton :=
+theorem Subsingleton.image (f : α → β) (hs : s.Subsingleton) : (f '' s).Subsingleton :=
   fun _ ⟨_, hx, Hx⟩ _ ⟨_, hy, Hy⟩ => Hx ▸ Hy ▸ congr_arg f (hs hx hy)
 
-/-- The preimage of a subsingleton under an injective map is a subsingleton. -/
-theorem Subsingleton.preimage {s : Set β} (hs : s.Subsingleton)
-    (hf : Function.Injective f) : (f ⁻¹' s).Subsingleton := fun _ ha _ hb => hf <| hs ha hb
+theorem Subsingleton.preimage {s : Set β} (hf : Function.Injective f) (hs : s.Subsingleton) :
+    (f ⁻¹' s).Subsingleton := fun _ ha _ hb => hf <| hs ha hb
 
-/-- If the image of a set under an injective map is a subsingleton, the set is a subsingleton. -/
-theorem subsingleton_of_image (hf : Function.Injective f) (s : Set α)
-    (hs : (f '' s).Subsingleton) : s.Subsingleton :=
-  (hs.preimage hf).anti <| subset_preimage_image _ _
+theorem subsingleton_of_image (hf : s.InjOn f) (hs : (f '' s).Subsingleton) : s.Subsingleton :=
+  fun _x hx _y hy ↦ hf hx hy <| hs (mem_image_of_mem _ hx) (mem_image_of_mem _ hy)
 
-/-- If the preimage of a set under a surjective map is a subsingleton,
-the set is a subsingleton. -/
-theorem subsingleton_of_preimage (hf : Function.Surjective f) (s : Set β)
+theorem subsingleton_of_preimage {s : Set β} (hf : f.Surjective)
     (hs : (f ⁻¹' s).Subsingleton) : s.Subsingleton := fun fx hx fy hy => by
   rcases hf fx, hf fy with ⟨⟨x, rfl⟩, ⟨y, rfl⟩⟩
   exact congr_arg f (hs hx hy)
 
+theorem subsingleton_image_iff (hf : s.InjOn f) : (f '' s).Subsingleton ↔ s.Subsingleton :=
+  ⟨subsingleton_of_image hf, fun h ↦ h.image f⟩
+
+@[deprecated (since := "2026-11-29")]
+alias _root_.Function.Injective.subsingleton_image_iff := subsingleton_image_iff
+
+theorem subsingleton_preimage_iff (hf : f.Bijective) {s : Set β} :
+    (f ⁻¹' s).Subsingleton ↔ s.Subsingleton :=
+  ⟨subsingleton_of_preimage hf.surjective, fun h ↦ h.preimage hf.injective⟩
+
 theorem subsingleton_range {α : Sort*} [Subsingleton α] (f : α → β) : (range f).Subsingleton :=
   forall_mem_range.2 fun x => forall_mem_range.2 fun y => congr_arg f (Subsingleton.elim x y)
 
-/-- The preimage of a nontrivial set under a surjective map is nontrivial. -/
-theorem Nontrivial.preimage {s : Set β} (hs : s.Nontrivial)
-    (hf : Function.Surjective f) : (f ⁻¹' s).Nontrivial := by
-  rcases hs with ⟨fx, hx, fy, hy, hxy⟩
-  rcases hf fx, hf fy with ⟨⟨x, rfl⟩, ⟨y, rfl⟩⟩
-  exact ⟨x, hx, y, hy, mt (congr_arg f) hxy⟩
+theorem Nontrivial.image (hf : s.InjOn f) (hs : s.Nontrivial) : (f '' s).Nontrivial := by
+  contrapose! hs
+  exact subsingleton_of_image hf hs
 
-/-- The image of a nontrivial set under an injective map is nontrivial. -/
-theorem Nontrivial.image (hs : s.Nontrivial) (hf : Function.Injective f) :
-    (f '' s).Nontrivial :=
-  let ⟨x, hx, y, hy, hxy⟩ := hs
-  ⟨f x, mem_image_of_mem f hx, f y, mem_image_of_mem f hy, hf.ne hxy⟩
+@[deprecated (since := "2026-11-29")] alias Nontrivial.image_of_injOn := Nontrivial.image
 
-theorem Nontrivial.image_of_injOn (hs : s.Nontrivial) (hf : s.InjOn f) :
-    (f '' s).Nontrivial := by
-  obtain ⟨x, hx, y, hy, hxy⟩ := hs
-  exact ⟨f x, mem_image_of_mem _ hx, f y, mem_image_of_mem _ hy, (hxy <| hf hx hy ·)⟩
+theorem Nontrivial.preimage {s : Set β} (hf : Function.Surjective f) (hs : s.Nontrivial) :
+    (f ⁻¹' s).Nontrivial := by
+  contrapose! hs
+  exact subsingleton_of_preimage hf hs
 
-/-- If the image of a set is nontrivial, the set is nontrivial. -/
-theorem nontrivial_of_image (f : α → β) (s : Set α) (hs : (f '' s).Nontrivial) : s.Nontrivial :=
-  let ⟨_, ⟨x, hx, rfl⟩, _, ⟨y, hy, rfl⟩, hxy⟩ := hs
-  ⟨x, hx, y, hy, mt (congr_arg f) hxy⟩
+theorem nontrivial_of_image (hs : (f '' s).Nontrivial) : s.Nontrivial := by
+  contrapose! hs
+  exact hs.image _
+
+theorem nontrivial_of_preimage {s : Set β} (hf : f.Injective) (hs : (f ⁻¹' s).Nontrivial) :
+    s.Nontrivial := by
+  contrapose! hs
+  exact Subsingleton.preimage hf hs
 
 @[simp]
-theorem image_nontrivial (hf : f.Injective) : (f '' s).Nontrivial ↔ s.Nontrivial :=
-  ⟨nontrivial_of_image f s, fun h ↦ h.image hf⟩
+theorem nontrivial_image_iff (hf : s.InjOn f) : (f '' s).Nontrivial ↔ s.Nontrivial :=
+  ⟨nontrivial_of_image, fun h ↦ h.image hf⟩
+
+@[deprecated (since := "2026-11-29")] alias image_nontrivial := nontrivial_image_iff
+@[deprecated (since := "2026-11-29")] alias InjOn.image_nontrivial_iff := nontrivial_image_iff
 
 @[simp]
-theorem InjOn.image_nontrivial_iff (hf : s.InjOn f) :
-    (f '' s).Nontrivial ↔ s.Nontrivial :=
-  ⟨nontrivial_of_image f s, fun h ↦ h.image_of_injOn hf⟩
-
-/-- If the preimage of a set under an injective map is nontrivial, the set is nontrivial. -/
-theorem nontrivial_of_preimage (hf : Function.Injective f) (s : Set β)
-    (hs : (f ⁻¹' s).Nontrivial) : s.Nontrivial :=
-  (hs.image hf).mono <| image_preimage_subset _ _
+theorem nontrivial_preimage_iff (hf : f.Bijective) {s : Set β} :
+    (f ⁻¹' s).Nontrivial ↔ s.Nontrivial :=
+  ⟨nontrivial_of_preimage hf.injective, fun h ↦ h.preimage hf.surjective⟩
 
 end Subsingleton
 
@@ -1111,10 +1110,6 @@ theorem Injective.preimage_image (hf : Injective f) (s : Set α) : f ⁻¹' f ''
 
 theorem Injective.preimage_surjective (hf : Injective f) : Surjective (preimage f) :=
   Set.preimage_surjective.mpr hf
-
-theorem Injective.subsingleton_image_iff (hf : Injective f) {s : Set α} :
-    (f '' s).Subsingleton ↔ s.Subsingleton :=
-  ⟨subsingleton_of_image hf s, fun h => h.image f⟩
 
 theorem Surjective.image_preimage (hf : Surjective f) (s : Set β) : f '' f ⁻¹' s = s :=
   image_preimage_eq s hf

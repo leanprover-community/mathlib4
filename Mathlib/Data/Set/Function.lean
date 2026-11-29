@@ -292,10 +292,6 @@ theorem injOn_insert {f : α → β} {s : Set α} {a : α} (has : a ∉ s) :
 
 @[simp] lemma injOn_univ : InjOn f univ ↔ Injective f := by simp [InjOn, Injective]
 
-theorem injOn_of_injective (h : Injective f) {s : Set α} : InjOn f s := fun _ _ _ _ hxy => h hxy
-
-alias _root_.Function.Injective.injOn := injOn_of_injective
-
 -- A specialization of `injOn_of_injective` for `Subtype.val`.
 theorem injOn_subtypeVal {p : α → Prop} {s : Set {x // p x}} : Set.InjOn Subtype.val s :=
   Subtype.coe_injective.injOn

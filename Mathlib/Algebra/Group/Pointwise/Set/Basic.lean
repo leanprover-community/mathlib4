@@ -229,6 +229,13 @@ theorem subsingleton_inv : s⁻¹.Subsingleton ↔ s.Subsingleton := by
 
 @[to_additive] alias ⟨_, Subsingleton.inv⟩ := subsingleton_inv
 
+@[to_additive (attr := simp)]
+theorem nontrivial_inv : s⁻¹.Nontrivial ↔ s.Nontrivial := by
+  rw [← not_iff_not]
+  simp
+
+@[to_additive] alias ⟨_, Nontrivial.inv⟩ := nontrivial_inv
+
 /-- Pointwise inversion of sets is involutive in scope `Pointwise`. -/
 @[to_additive (attr := simp, instance_reducible)
   /-- Pointwise negation of sets is involutive in scope `Pointwise`. -/]
