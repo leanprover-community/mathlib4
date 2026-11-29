@@ -29,6 +29,8 @@ file defines the operation and the tests used to decide the outcome.
 * `Matrix.IsFiniteCartan.bonds_lt_four`: fewer than four bonds meet at an index.
 * `Matrix.IsFiniteCartan.path_bonds_lt_four`: fewer than four bonds leave a path.
 * `Matrix.IsFiniteCartan.mulVec_ne_zero`: no principal submatrix has a non-zero null vector.
+* `CartanMatrix.one_le_mul_of_mem`, `CartanMatrix.eq_neg_one_or_two_le_mul_of_mem`: the bond of
+  a new leaf.
 -/
 
 @[expose] public section
@@ -221,3 +223,26 @@ lemma mulVec_ne_zero {k : ℕ} {f : Fin k → ι} (hf : Function.Injective f) {x
 end IsFiniteCartan
 
 end Matrix
+
+namespace CartanMatrix
+
+/-! ### The bond of a new leaf -/
+
+variable {a b : ℤ}
+
+/-- A leaf joined by a simple, double or triple bond carries at least one bond. -/
+lemma one_le_mul_of_mem
+    (h : (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ))) :
+    1 ≤ a * b := by
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Prod.mk.injEq] at h
+  rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide
+
+/-- A leaf joined by a simple, double or triple bond is joined by a simple bond or carries at
+least two bonds. -/
+lemma eq_neg_one_or_two_le_mul_of_mem
+    (h : (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ))) :
+    a = -1 ∧ b = -1 ∨ 2 ≤ a * b := by
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Prod.mk.injEq] at h
+  rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide
+
+end CartanMatrix

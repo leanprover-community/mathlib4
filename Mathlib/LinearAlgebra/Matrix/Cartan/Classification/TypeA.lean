@@ -84,9 +84,10 @@ private lemma not_isFiniteCartan_addLeaf_A_end_triple {u : Fin n} {a b : ℤ} (h
 
 /-- A leaf at an end of the path: `Aₙ₊₁`, `Bₙ₊₁`, `Cₙ₊₁` or `G₂`. -/
 private lemma hasDynkinType_addLeaf_A_end {u : Fin n} {a b : ℤ} (hu : u.val + 1 = n)
-    (hab : IsBond a b) (h : (addLeaf (A n) u a b).IsFiniteCartan) :
+    (hab : (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ)))
+    (h : (addLeaf (A n) u a b).IsFiniteCartan) :
     (addLeaf (A n) u a b).HasDynkinType := by
-  simp only [IsBond, bonds, Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq] at hab
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Prod.mk.injEq] at hab
   rcases hab with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
   -- single bond: `Aₙ₊₁`
   · exact addLeaf_A_end_eq_A u hu ▸ hasDynkinType_A _
@@ -176,7 +177,8 @@ private lemma not_isFiniteCartan_addLeaf_A_affine_E7 {u : Fin n} (hu0 : 3 ≤ u.
 /-- Attaching a leaf to `Aₙ` gives a matrix of Dynkin type whenever it gives a finite Cartan
 matrix. -/
 theorem IsFiniteCartan.hasDynkinType_addLeaf_A {u : Fin n} {a b : ℤ}
-    (h : (addLeaf (A n) u a b).IsFiniteCartan) (hab : IsBond a b) :
+    (h : (addLeaf (A n) u a b).IsFiniteCartan)
+    (hab : (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ))) :
     (addLeaf (A n) u a b).HasDynkinType := by
   -- by symmetry, the arm `n - 1 - u` beyond `u` is at most the arm `u` before it
   wlog hu : n ≤ 2 * u.val + 1 generalizing u with H
@@ -187,7 +189,7 @@ theorem IsFiniteCartan.hasDynkinType_addLeaf_A {u : Fin n} {a b : ℤ}
   -- `u` is the end of the path
   obtain hend | hint : u.val + 1 = n ∨ u.val + 1 < n := by lia
   · exact hasDynkinType_addLeaf_A_end hend hab h
-  obtain ⟨rfl, rfl⟩ | hm := hab.eq_neg_one_or_two_le_mul
+  obtain ⟨rfl, rfl⟩ | hm := eq_neg_one_or_two_le_mul_of_mem hab
   swap
   -- `u` is interior with a multiple bond to the leaf: four bonds at `u`
   · exact absurd h (not_isFiniteCartan_addLeaf_A_interior_multiple (by lia) hint hm)
