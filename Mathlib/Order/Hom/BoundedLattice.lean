@@ -571,3 +571,25 @@ theorem symm_dual_comp (g : BoundedLatticeHom βᵒᵈ γᵒᵈ) (f : BoundedLat
   rfl
 
 end BoundedLatticeHom
+
+namespace OrderIso
+
+set_option linter.translate.warnInvalid false in
+@[to_dual]
+def toSupBotHom [SemilatticeSup α] [OrderBot α] [SemilatticeSup β] [OrderBot β] (f : α ≃o β) :
+    SupBotHom α β :=
+  .ofClass f
+
+@[to_dual (attr := simp)]
+lemma coe_toSupBotHom [SemilatticeSup α] [OrderBot α] [SemilatticeSup β] [OrderBot β] (f : α ≃o β) :
+    ⇑f.toSupBotHom = f := rfl
+
+def toBoundedLatticeHom [Lattice α] [BoundedOrder α] [Lattice β] [BoundedOrder β] (f : α ≃o β) :
+    BoundedLatticeHom α β :=
+  .ofClass f
+
+@[simp]
+lemma coe_toBoundedLatticeHom [Lattice α] [BoundedOrder α] [Lattice β] [BoundedOrder β]
+    (f : α ≃o β) : ⇑f.toBoundedLatticeHom = f := rfl
+
+end OrderIso
