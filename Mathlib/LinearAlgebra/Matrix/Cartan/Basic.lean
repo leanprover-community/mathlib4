@@ -21,7 +21,9 @@ This file defines Cartan matrices for simple Lie algebras, both the exceptional 
 (E₆, E₇, E₈, F₄, G₂) and the classical infinite families (A, B, C, D), as well as the
 generalized Eₙ family obtained by continuing the E-type Dynkin diagram.
 
-It also defines the predicate that a matrix is a finite-type Cartan matrix `Matrix.IsFiniteCartan`.
+It also defines the predicate that a matrix is a finite-type Cartan matrix `Matrix.IsFiniteCartan`,
+and shows that two distinct indices of such a matrix are joined by at most a triple bond
+(`Matrix.IsFiniteCartan.pair_apply_apply_mem_set`).
 
 ## Main definitions
 
@@ -202,6 +204,31 @@ theorem A_isSymm : (A n).IsSymm := A_transpose n
   ext; simp only [D, transpose_apply, of_apply]; grind
 
 theorem D_isSymm : (D n).IsSymm := D_transpose n
+
+/-! ### Symmetries -/
+
+/-- Reversing the order of the indices is a symmetry of the path `Aₙ`. -/
+theorem A_submatrix_revPerm :
+    (A n).submatrix Fin.revPerm Fin.revPerm = A n := by
+  ext i j
+  simp [A, Fin.ext_iff]
+  lia
+
+theorem D_submatrix_swap [n.AtLeastTwo] (e : Equiv.Perm (Fin n)) (he₀ : e 0 = 1) (he₁ : e 1 = 0)
+    (he : ∀ i, 2 ≤ i.val → e i = i) :
+    (D n).submatrix e e = D n := by
+  have h1 : 1 % n = 1 := Nat.mod_eq_of_lt Nat.AtLeastTwo.one_lt
+  ext i j
+  simp only [D, submatrix_apply, of_apply, Fin.ext_iff]
+  grind
+
+theorem D_submatrix_swap_zero_one [n.AtLeastTwo] :
+    (D n).submatrix (Equiv.swap 0 1) (Equiv.swap 0 1) = D n :=
+  D_submatrix_swap n _ (by simp) (by simp) fun i hi ↦ by
+    apply Equiv.swap_apply_of_ne_of_ne
+    · lia
+    · rintro rfl
+      simp [Nat.mod_eq_of_lt Nat.AtLeastTwo.one_lt] at hi
 
 /-! ### Small cases -/
 
@@ -491,6 +518,12 @@ structure Matrix.IsFiniteCartan {ι : Type*} [Fintype ι] [DecidableEq ι] (M : 
     extends IsGeneralizedCartan M where
   exists_posDef' : ∃ d : ι → ℤ, (∀ i, 0 < d i) ∧ ∀ x ≠ 0, 0 < x ⬝ᵥ ((diagonal d * M) *ᵥ x)
 
+lemma Matrix.IsGeneralizedCartan.mul_nonneg_of_ne {ι : Type*} {M : Matrix ι ι ℤ}
+    (hM : M.IsGeneralizedCartan) (i j : ι) : 0 ≤ M i j * M j i := by
+  rcases eq_or_ne i j with rfl | h
+  · simp [hM.diag]
+  · exact mul_nonneg_of_nonpos_of_nonpos (hM.offDiag_nonpos i j h) (hM.offDiag_nonpos j i h.symm)
+
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℤ}
 
 namespace Matrix.IsFiniteCartan
@@ -533,7 +566,11 @@ lemma det_ne_zero : M.det ≠ 0 := by
   obtain ⟨v, hv, hMv⟩ := exists_mulVec_eq_zero_iff.mpr h
   simpa [hMv] using hM.exists_mul_mulVec_pos hv
 
-protected theorem submatrix {κ : Type*} [Fintype κ] [DecidableEq κ] {f : κ → ι} (hf : Injective f) :
+section Submatrix
+
+variable {κ : Type*} [Fintype κ] [DecidableEq κ]
+
+protected theorem submatrix {f : κ → ι} (hf : Injective f) :
     (M.submatrix f f).IsFiniteCartan where
   diag i := hM.diag (f i)
   offDiag_nonpos i j h := hM.offDiag_nonpos (f i) (f j) (hf.ne h)
@@ -549,6 +586,18 @@ protected theorem submatrix {κ : Type*} [Fintype κ] [DecidableEq κ] {f : κ �
     convert h y (fun h0 ↦ hx <| by simp [← hy, h0]) using 1
     simp only [dotProduct_diagonal_mul_mulVec, hmul]
     exact Fintype.sum_of_injective f hf _ _ (by aesop) (by aesop)
+
+/-- A relabelling of a finite Cartan matrix is a finite Cartan matrix. -/
+protected lemma reindex (e : ι ≃ κ) : (M.reindex e e).IsFiniteCartan :=
+  hM.submatrix e.symm.injective
+
+omit hM in
+@[simp] lemma submatrix_equiv_iff {σ : κ ≃ ι} :
+    (M.submatrix σ σ).IsFiniteCartan ↔ M.IsFiniteCartan := by
+  refine ⟨fun h ↦ ?_, fun h ↦ h.submatrix σ.injective⟩
+  simpa using h.submatrix σ.symm.injective
+
+end Submatrix
 
 lemma exists_apply_ne_zero_and [Nonempty ι] :
     ∃ i j, M i j ≠ 0 ∧ ∀ k ≠ i, M i k ≠ 0 → k = j := by
@@ -692,6 +741,26 @@ omit hM in
 @[simp] protected lemma transpose_iff :
     Mᵀ.IsFiniteCartan ↔ M.IsFiniteCartan :=
   ⟨fun h ↦ by simpa using h.transpose, IsFiniteCartan.transpose⟩
+
+/-- Two distinct indices are joined by at most three bonds: the `2 × 2` principal minor
+`4 - Mᵢⱼ Mⱼᵢ` is positive. -/
+lemma mul_lt_four {i j : ι} (hij : i ≠ j) : M i j * M j i < 4 := by
+  have h := (hM.submatrix (injective_pair_iff_ne.mpr hij)).det_pos
+  rw [det_fin_two] at h
+  simp [hM.diag] at h
+  linarith
+
+lemma pair_apply_apply_mem_set {i j : ι} (hij : i ≠ j) :
+    (M i j, M j i) ∈ ({(0, 0), (-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set _) := by
+  have h₁ := hM.offDiag_nonpos i j hij
+  have h₂ := hM.offDiag_nonpos j i hij.symm
+  have h₃ := hM.mul_lt_four hij
+  obtain h | h := eq_or_ne (M i j) 0
+  · simp [h, (hM.zero_comm i j).mp h]
+  have h' : M j i ≠ 0 := by simpa [hM.zero_comm] using h
+  have : -3 ≤ M i j := by nlinarith [show M j i ≤ -1 by lia]
+  have : -3 ≤ M j i := by nlinarith [show M i j ≤ -1 by lia]
+  interval_cases M i j <;> interval_cases M j i <;> first | decide | lia
 
 end Matrix.IsFiniteCartan
 
