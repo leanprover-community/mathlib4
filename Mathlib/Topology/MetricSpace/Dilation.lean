@@ -69,6 +69,8 @@ structure Dilation where
   toFun : α → β
   eDist_eq' : ∃ r : ℝ≥0, r ≠ 0 ∧ ∀ x y : α, eDist (toFun x) (toFun y) = r * eDist x y
 
+@[deprecated (since := "2026-11-29")] alias Dilation.edist_eq' := eDist_eq'
+
 @[inherit_doc] infixl:25 " →ᵈ " => Dilation
 
 /-- `DilationClass F α β r` states that `F` is a type of `r`-dilations.
@@ -76,6 +78,8 @@ You should extend this typeclass when you extend `Dilation`. -/
 class DilationClass (F : Type*) (α β : outParam Type*) [PseudoEMetricSpace α] [PseudoEMetricSpace β]
     [FunLike F α β] : Prop where
   eDist_eq' : ∀ f : F, ∃ r : ℝ≥0, r ≠ 0 ∧ ∀ x y : α, eDist (f x) (f y) = r * eDist x y
+
+@[deprecated (since := "2026-11-29")] alias DilationClass.edist_eq' := eDist_eq'
 
 end Defs
 

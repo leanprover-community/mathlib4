@@ -151,6 +151,9 @@ class PseudoMetricSpace (α : Type u) : Type u extends Dist α where
   cobounded_sets : (Bornology.cobounded α).sets =
     { s | ∃ C : ℝ, ∀ x ∈ sᶜ, ∀ y ∈ sᶜ, dist x y ≤ C } := by intros; rfl
 
+@[deprecated (since := "2026-11-29")] alias PseudoMetricSpace.edist := eDist
+@[deprecated (since := "2026-11-29")] alias PseudoMetricSpace.edist_dist := eDist_dist
+
 /-- Two pseudometric space structures with the same distance function coincide. -/
 @[ext]
 theorem PseudoMetricSpace.ext {α : Type*} {m m' : PseudoMetricSpace α}

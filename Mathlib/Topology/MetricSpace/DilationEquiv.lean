@@ -36,6 +36,8 @@ dilations. -/
 class DilationEquivClass [EquivLike F X Y] : Prop where
   eDist_eq' : ∀ f : F, ∃ r : ℝ≥0, r ≠ 0 ∧ ∀ x y : X, eDist (f x) (f y) = r * eDist x y
 
+@[deprecated (since := "2026-11-29")] alias DilationEquivClass.edist_eq' := eDist_eq'
+
 instance (priority := 100) [EquivLike F X Y] [DilationEquivClass F X Y] : DilationClass F X Y :=
   { (inferInstance : FunLike F X Y), ‹DilationEquivClass F X Y› with }
 
@@ -45,6 +47,8 @@ end Class
 `r : ℝ≥0`, `r ≠ 0`. -/
 structure DilationEquiv (X Y : Type*) [PseudoEMetricSpace X] [PseudoEMetricSpace Y]
     extends X ≃ Y, Dilation X Y
+
+@[deprecated (since := "2026-11-29")] alias DilationEquiv.edist_eq' := eDist_eq'
 
 @[inherit_doc] infixl:25 " ≃ᵈ " => DilationEquiv
 
