@@ -35,6 +35,8 @@ setoid, equivalence, iseqv, relation, equivalence relation
 
 @[expose] public section
 
+open Relation
+
 attribute [refl, simp] Setoid.refl
 attribute [symm] Setoid.symm
 attribute [trans] Setoid.trans
@@ -181,19 +183,36 @@ instance : PartialOrder (Setoid α) where
   lt_iff_le_not_ge _ _ := Iff.rfl
   le_antisymm _ _ h1 h2 := Setoid.ext fun _ _ => ⟨fun h => h1 h, fun h => h2 h⟩
 
+theorem eqvGen_le_iff {r : α → α → Prop} {s : Setoid α} :
+    EqvGen.setoid r ≤ s ↔ ∀ x y, r x y → s x y :=
+  Relation.eqvGen_le_iff
+
+/-- The equivalence closure of a binary relation r is contained in any equivalence
+relation containing r. -/
+alias ⟨_, eqvGen_le⟩ := eqvGen_le_iff
+
 /-- The complete lattice of equivalence relations on a type, with bottom element `=`
 and top element the trivial equivalence relation. -/
 instance completeLattice : CompleteLattice (Setoid α) :=
-  { (completeLatticeOfInf (Setoid α)) fun _ =>
-      ⟨fun _ hr _ _ h => h _ hr, fun _ hr _ _ h _ hr' => hr hr' h⟩ with
-    inf := Min.min
+  { inf := Min.min
     inf_le_left := fun _ _ _ _ h => h.1
     inf_le_right := fun _ _ _ _ h => h.2
     le_inf := fun _ _ _ h1 h2 _ _ h => ⟨h1 h, h2 h⟩
+    sup r s := EqvGen.setoid (⇑r ⊔ ⇑s)
+    le_sup_left _ _ _ _ h := .rel _ _ (.inl h)
+    le_sup_right _ _ _ _ h := .rel _ _ (.inr h)
+    sup_le _ _ _ h₁ h₂ := Relation.eqvGen_le (sup_le h₁ h₂)
     top := ⟨fun _ _ => True, ⟨fun _ => trivial, fun h => h, fun h1 _ => h1⟩⟩
     le_top := fun _ _ _ _ => trivial
     bot := ⟨(· = ·), ⟨fun _ => rfl, fun h => h.symm, fun h1 h2 => h1.trans h2⟩⟩
-    bot_le := fun r x _ h => h ▸ r.iseqv.refl x }
+    bot_le := fun r x _ h => h ▸ r.iseqv.refl x
+    isGLB_sInf _ :=
+      ⟨fun _ hr _ _ h => h _ hr, fun _ hr _ _ h _ hr' => hr hr' h⟩
+    sSup s := EqvGen.setoid (sSup ((⇑) '' s))
+    isLUB_sSup _ := by
+      simp_rw [isLUB_iff_le_iff, eqvGen_le_iff, sSup_image, iSup_apply, iSup_Prop_eq,
+        mem_upperBounds, le_def]
+      grind only }
 
 @[simp, grind =]
 theorem top_def : ⇑(⊤ : Setoid α) = ⊤ :=
@@ -265,8 +284,6 @@ lemma coe_symm_quotientBotEquiv : ⇑(quotientBotEquiv (α := α)).symm = Quotie
 
 section EqvGen
 
-open Relation
-
 /-- The inductively defined equivalence closure of a binary relation r is the infimum
 of the set of all equivalence relations containing r. -/
 theorem eqvGen_eq (r : α → α → Prop) :
@@ -280,30 +297,24 @@ theorem eqvGen_eq (r : α → α → Prop) :
 /-- The supremum of two equivalence relations r and s is the equivalence closure of the binary
 relation `x is related to y by r or s`. -/
 theorem sup_eq_eqvGen (r s : Setoid α) :
-    r ⊔ s = EqvGen.setoid fun x y => r x y ∨ s x y := by
-  rw [eqvGen_eq]
-  apply congr_arg sInf
-  simp only [le_def, or_imp, ← forall_and]
+    r ⊔ s = EqvGen.setoid fun x y => r x y ∨ s x y :=
+  rfl
 
 /-- The supremum of 2 equivalence relations r and s is the equivalence closure of the
 supremum of the underlying binary operations. -/
-theorem sup_def {r s : Setoid α} : r ⊔ s = EqvGen.setoid (⇑r ⊔ ⇑s) := by
-  rw [sup_eq_eqvGen]; rfl
+theorem sup_def {r s : Setoid α} : r ⊔ s = EqvGen.setoid (⇑r ⊔ ⇑s) :=
+  rfl
+
+/-- The supremum of a set of equivalence relations is the equivalence closure of the
+supremum of the set's image under the map to the underlying binary operation. -/
+theorem sSup_def {s : Set (Setoid α)} : sSup s = EqvGen.setoid (sSup ((⇑) '' s)) :=
+  rfl
 
 /-- The supremum of a set S of equivalence relations is the equivalence closure of the binary
 relation `there exists r ∈ S relating x and y`. -/
 theorem sSup_eq_eqvGen (S : Set (Setoid α)) :
     sSup S = EqvGen.setoid fun x y => ∃ r : Setoid α, r ∈ S ∧ r x y := by
-  rw [eqvGen_eq]
-  apply congr_arg sInf
-  simp only [upperBounds, le_def, and_imp, exists_imp]
-  ext
-  exact ⟨fun H x y r hr => H hr, fun H r hr x y => H r hr⟩
-
-/-- The supremum of a set of equivalence relations is the equivalence closure of the
-supremum of the set's image under the map to the underlying binary operation. -/
-theorem sSup_def {s : Set (Setoid α)} : sSup s = EqvGen.setoid (sSup ((⇑) '' s)) := by
-  rw [sSup_eq_eqvGen, sSup_image]
+  rw [sSup_def, sSup_image]
   congr with (x y)
   simp only [iSup_apply, iSup_Prop_eq, exists_prop]
 
@@ -315,11 +326,6 @@ theorem eqvGen_of_setoid (r : Setoid α) : EqvGen.setoid r.r = r :=
 /-- Equivalence closure is idempotent. -/
 theorem eqvGen_idem (r : α → α → Prop) : EqvGen.setoid (EqvGen.setoid r) = EqvGen.setoid r :=
   eqvGen_of_setoid _
-
-/-- The equivalence closure of a binary relation r is contained in any equivalence
-relation containing r. -/
-theorem eqvGen_le {r : α → α → Prop} {s : Setoid α} (h : ∀ x y, r x y → s x y) :
-    EqvGen.setoid r ≤ s := by rw [eqvGen_eq]; exact sInf_le h
 
 /-- Equivalence closure of binary relations is monotone. -/
 theorem eqvGen_mono {r s : α → α → Prop} (h : ∀ x y, r x y → s x y) :
