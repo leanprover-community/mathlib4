@@ -46,8 +46,7 @@ include hf
 
 /-- An integral ring homomorphism cannot increase Krull dimension. -/
 theorem IsIntegral.ringKrullDim_le : ringKrullDim B ≤ ringKrullDim A :=
-  let := f.toAlgebra
-  have : Algebra.IsIntegral A B := ⟨hf⟩
+  algebraize [f] 
   Order.krullDim_le_of_strictMono (PrimeSpectrum.comap f)
     (fun _ _ hPQ => Ideal.IsIntegral.comap_lt_comap hPQ)
 
