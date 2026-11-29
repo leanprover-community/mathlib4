@@ -184,7 +184,9 @@ lemma isIso_map_of_hom
     (F : Filtration X I) {i j k : I} (f : i ⟶ j) (g : j ⟶ k)
     (hi : IsIso (F.ι.app i) := by infer_instance) :
     IsIso (F.diagram.map g) := by
-  sorry
+  have := F.isIso_ι_app_of_hom f
+  have := F.isIso_ι_app_of_hom (f ≫ g)
+  exact IsIso.of_isIso_fac_right (F.w g)
 
 lemma isEventuallyConstantFrom_diagram_of_isIso
     (F : Filtration X I) (i : I) (hi : IsIso (F.ι.app i) := by infer_instance) :
