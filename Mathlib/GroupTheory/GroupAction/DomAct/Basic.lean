@@ -9,7 +9,6 @@ public meta import Mathlib.Tactic.ToDual
 public import Mathlib.Algebra.Group.Action.Basic
 public import Mathlib.Algebra.Group.Pi.Lemmas
 public import Mathlib.Algebra.GroupWithZero.Action.Hom
-public import Mathlib.Algebra.Ring.Defs
 
 /-!
 # Type tags for right action on the domain of a function

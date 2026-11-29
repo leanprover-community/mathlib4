@@ -9,6 +9,7 @@ public import Mathlib.Algebra.Ring.Parity
 public import Mathlib.Data.Nat.Prime.Defs
 
 import Mathlib.Algebra.GroupWithZero.Associated
+public import Batteries.Tactic.SeqFocus
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -9,7 +9,6 @@ public import Mathlib.Algebra.Squarefree.Basic
 public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.RingTheory.Localization.Integer
 
-import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

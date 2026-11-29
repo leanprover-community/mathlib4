@@ -5,8 +5,12 @@ Authors: David Ledvinka
 -/
 module
 
-public meta import Mathlib.Tactic.Inclusion.Core.Expr
 public meta import Mathlib.Tactic.Inclusion.Core.Extensions
+public meta import Mathlib.Tactic.Basic
+public import Mathlib.Tactic.Inclusion.Core.Expr
+public import Mathlib.Tactic.Inclusion.Core.Extensions
+public meta import Mathlib.Tactic.Simps
+public meta import Mathlib.Tactic.ToDual
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

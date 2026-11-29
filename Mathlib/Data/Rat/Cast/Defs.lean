@@ -12,7 +12,6 @@ public import Mathlib.Data.Int.Cast.Lemmas
 public import Mathlib.Data.Rat.Lemmas
 public import Mathlib.Order.Nat
 
-import Mathlib.Algebra.Group.Commute.Basic
 
 /-!
 # Casts for Rational Numbers

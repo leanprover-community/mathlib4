@@ -6,6 +6,9 @@ Authors: Jovan Gerbscheid
 module
 
 public import Mathlib.Init
+public import Batteries.Linter.Basic
+public import Batteries.Linter.Misc
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # Reordering arguments in a translation

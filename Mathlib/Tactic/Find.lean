@@ -9,6 +9,8 @@ public meta import Batteries.Util.Cache
 public meta import Lean.Elab.Command
 public meta import Lean.HeadIndex
 public import Mathlib.Init
+public import Batteries.Util.Cache
+public import Lean.HeadIndex
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
