@@ -95,31 +95,19 @@ attribute [local instance] Pseudoelement.setoid
 
 open scoped Pseudoelement
 
-/-- `biprod.fst ⟦x⟧ = biprod.fst ⟦y⟧`. -/
-theorem fst_mk'_x_eq_fst_mk'_y :
-    pseudoApply biprod.fst ⟦x⟧ = pseudoApply biprod.fst ⟦y⟧ :=
-  Quotient.eq.2 fst_x_pseudo_eq_fst_y
-
-/-- `biprod.snd ⟦x⟧ = biprod.snd ⟦y⟧`. -/
-theorem snd_mk'_x_eq_snd_mk'_y :
-    pseudoApply biprod.snd ⟦x⟧ = pseudoApply biprod.snd ⟦y⟧ :=
-  Quotient.eq.2 snd_x_pseudo_eq_snd_y
-
--- Porting note: needs explicit type ascription `: Quotient <| Pseudoelement.setoid _`
--- for some reason the setoid instance isn't picked up automatically,
--- despite the local instance ~20 lines up
-/-- `⟦x⟧ ≠ ⟦y⟧`. -/
-theorem mk'_x_ne_mk'_y : (⟦x⟧ : Quotient <| Pseudoelement.setoid _) ≠ ⟦y⟧ :=
-  fun h => x_not_pseudo_eq <| Quotient.eq'.1 h
-
 /-- There are two pseudoelements `x y : ℚ ⊞ ℚ` such that `x ≠ y`, `biprod.fst x = biprod.fst y` and
 `biprod.snd x = biprod.snd y`. -/
 theorem exist_ne_and_fst_eq_fst_and_snd_eq_snd :
-    ∃ x y, -- Porting note: removed type ascription `: of ℤ ℚ ⊞ of ℤ ℚ`, it gave an error about
-           -- `Type` not having zero morphisms. jmc: I don't understand where the error came from
-      x ≠ y ∧
-        pseudoApply (biprod.fst : of ℤ ℚ ⊞ of ℤ ℚ ⟶ _) x = pseudoApply biprod.fst y ∧
-          pseudoApply biprod.snd x = pseudoApply biprod.snd y :=
-  ⟨⟦x⟧, ⟦y⟧, mk'_x_ne_mk'_y, fst_mk'_x_eq_fst_mk'_y, snd_mk'_x_eq_snd_mk'_y⟩
+    ∃ a b: Pseudoelement (of ℤ ℚ ⊞ of ℤ ℚ),
+      a ≠ b ∧
+        pseudoApply biprod.fst a = pseudoApply biprod.fst b ∧
+          pseudoApply biprod.snd a = pseudoApply biprod.snd b := by
+  refine ⟨⟦x⟧, ⟦y⟧, ?_, ?_, ?_⟩
+  -- `⟦x⟧ ≠ ⟦y⟧`
+  · exact fun h => x_not_pseudo_eq <| Quotient.eq'.1 h
+  -- `biprod.fst ⟦x⟧ = biprod.fst ⟦y⟧`
+  · exact Quotient.eq.2 fst_x_pseudo_eq_fst_y
+  -- `biprod.snd ⟦x⟧ = biprod.snd ⟦y⟧`
+  · exact Quotient.eq.2 snd_x_pseudo_eq_snd_y
 
 end Counterexample
