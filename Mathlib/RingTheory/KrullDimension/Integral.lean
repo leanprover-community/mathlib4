@@ -64,6 +64,6 @@ For an integral extension `f : A →+* B`, the Krull dimension of `B`
 is equal to the Krull dimension of `A ⧸ RingHom.ker f`. -/
 theorem IsIntegral.ringKrullDim_quotient_ker_eq :
     ringKrullDim (A ⧸ RingHom.ker f) = ringKrullDim B :=
-  RingHom.IsIntegral.ringKrullDim_eq_of_injective hf.kerLift f.kerLift_injective
+  hf.kerLift.ringKrullDim_eq_of_injective f.kerLift_injective
 
 end RingHom
