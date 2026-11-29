@@ -73,7 +73,7 @@ lemma Algebra.weaklyQuasiFiniteAt_iff :
 
 namespace Algebra.WeaklyQuasiFiniteAt
 
-instance (priority := low) [QuasiFiniteAt R q] : WeaklyQuasiFiniteAt R q := by
+instance [QuasiFiniteAt R q] : WeaklyQuasiFiniteAt R q := by
   rw [weaklyQuasiFiniteAt_iff]
   exact .of_surjective_algHom (Ideal.Quotient.mkₐ _ _) Ideal.Quotient.mk_surjective
 
