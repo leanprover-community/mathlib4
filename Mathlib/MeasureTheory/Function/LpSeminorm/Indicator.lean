@@ -215,17 +215,6 @@ lemma eLpNorm_top_piecewise (f g : α → ε) [DecidablePred (· ∈ s)] (hs : N
 protected lemma MemLp.piecewise {f g : α → ε} [DecidablePred (· ∈ s)] (hs : NullMeasurableSet s μ)
     (hf : MemLp f p (μ.restrict s)) (hg : MemLp g p (μ.restrict sᶜ)) :
     MemLp (s.piecewise f g) p μ := by
-  rcases eq_or_ne p 0 with rfl | hp_zero
-  · simp only [memLp_zero_iff]
-    refine ⟨AEStronglyMeasurable.piecewise hs hf.aestronglyMeasurable hg.aestronglyMeasurable, ?_⟩
-    apply lt_of_le_of_lt ?_ (ENNReal.add_lt_add hf.measure_support_lt_top hg.measure_support_lt_top)
-    rw [Measure.restrict_apply₀
-      hf.aestronglyMeasurable.eNorm.aestronglyMeasurable.nullMeasurableSet_support,
-      Measure.restrict_apply₀
-      hg.aestronglyMeasurable.eNorm.aestronglyMeasurable.nullMeasurableSet_support]
-    apply le_trans (measure_mono ?_) (measure_union_le _ _)
-    intro x hx
-    simp [Set.piecewise] at hx
   have hm := AEStronglyMeasurable.piecewise hs hf.aestronglyMeasurable hg.aestronglyMeasurable
   rcases eq_or_ne p 0 with rfl | hp_zero
   · refine memLp_zero_iff.2 ⟨hm, ?_⟩
@@ -240,8 +229,7 @@ protected lemma MemLp.piecewise {f g : α → ε} [DecidablePred (· ∈ s)] (hs
   obtain rfl | hp_top := eq_or_ne p ∞
   · rw [eLpNorm_top_piecewise f g hs]
     exact max_lt h'f h'g
-  rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp_zero hp_top
-    (AEStronglyMeasurable.piecewise hs hf.aestronglyMeasurable hg.aestronglyMeasurable),
+  rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp_zero hp_top hm,
     ← lintegral_add_compl₀ _ hs, ENNReal.add_lt_top]
   constructor
   · have h (x) (hx : x ∈ s) : ‖Set.piecewise s f g x‖ₑ ^ p.toReal = ‖f x‖ₑ ^ p.toReal := by

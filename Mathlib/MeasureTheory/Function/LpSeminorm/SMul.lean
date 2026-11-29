@@ -99,7 +99,6 @@ theorem eLpNorm_const_smul_le' [ContinuousConstSMul 𝕜 ε] :
 
 theorem MemLp.const_smul' [ContinuousConstSMul 𝕜 ε] (hf : MemLp f p μ) (c : 𝕜) :
     MemLp (c • f) p μ := by
-  rcases ne_or_eq p 0 with hp | rfl
   apply hf.of_eNorm_le_mul (c := ‖c‖₊) (hf.aestronglyMeasurable.const_smul c)
   exact .of_forall fun _ ↦ (eNorm_smul ..).le
 
