@@ -6,7 +6,7 @@ Authors: Yaël Dillies
 module
 
 public import Mathlib.MeasureTheory.Constructions.SimpleGraph
-public import Mathlib.Probability.Distributions.SetBernoulli
+public import Mathlib.Probability.Distributions.Binomial
 
 import Mathlib.Data.Sym.Card
 
@@ -85,6 +85,13 @@ variable (V) in
 variable (V) in
 @[simp] lemma binomialRandom_one : G(V, 1) = dirac ⊤ := by simp [binomialRandom_eq_map]
 
+variable (V p) in
+lemma map_edgeSet_binomialRandom : G(V, p).map edgeSet = setBer(Sym2.diagSetᶜ, p) := by
+  rw [binomialRandom_eq_map, map_map measurable_edgeSet measurable_fromEdgeSet]
+  refine (map_congr ?_).trans map_id
+  filter_upwards [setBernoulli_ae_subset] with s hs
+  simpa [Set.subset_compl_iff_disjoint_right] using hs
+
 end Countable
 
 variable (p) in
@@ -99,5 +106,27 @@ variable (p) in
   congr!
   rw [Nat.card_eq_fintype_card, ← Sym2.card_diagSet_compl, Fintype.card_eq_nat_card,
     ← Nat.card_coe_set_eq]
+
+variable (V p) in
+/-- The number of edges of a binomial random graph on `V` with parameter `p` is binomially
+distributed with parameters `(Nat.card V).choose 2` and `p`. -/
+lemma map_ncard_edgeSet_binomialRandom [Finite V] :
+    G(V, p).map (fun G ↦ G.edgeSet.ncard) = Bin((Nat.card V).choose 2, p) := by
+  classical
+  cases nonempty_fintype V
+  refine ext_of_singleton fun k ↦ ?_
+  rw [show (fun G : SimpleGraph V ↦ G.edgeSet.ncard) = Set.ncard ∘ edgeSet from rfl,
+    ← map_map (by fun_prop) measurable_edgeSet, map_edgeSet_binomialRandom,
+    map_ncard_setBernoulli_singleton (Set.toFinite _), binomial_singleton,
+    Set.ncard_eq_toFinset_card', Set.toFinset_card, Sym2.card_diagSet_compl,
+    Nat.card_eq_fintype_card]
+
+lemma binomialRandom_map_ncard_edgeSet_singleton [Finite V] (n : ℕ) :
+    G(V, p).map (fun G ↦ G.edgeSet.ncard) {n} = ((Nat.card V).choose 2).choose n * toNNReal p ^ n *
+      toNNReal (σ p) ^ ((Nat.card V).choose 2 - n) := by
+  rw [map_ncard_edgeSet_binomialRandom, binomial_singleton]
+  norm_cast
+  rw [← ENNReal.ofReal_coe_nnreal]
+  simp
 
 end SimpleGraph
