@@ -68,11 +68,11 @@ def compareWithSynthesized (e : Expr) : MetaM (Option MessageData) := do
     return none
   if ← withDefault <| isDefEq e inst then
     return m!"This equality does not hold at implicit transparency:\n\
-      `({e} : {← inferType e}) = {inst}`"
+      ({e} : {← inferType e}) = {inst}"
   else
     -- TODO: Also warn about proper diamonds:
     -- return m!"This equality does not hold definitionally, causing an instance diamond:\n\
-    --   `({e} : {← inferType e}) = {inst}`"
+    --   ({e} : {← inferType e}) = {inst}"
     return none
 
 /--

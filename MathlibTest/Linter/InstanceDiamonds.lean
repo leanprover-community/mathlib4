@@ -76,18 +76,18 @@ error: /- The `instanceDiamonds` linter reports:
 FOUND BAD INSTANCE DIAMONDS
 This linter can be disabled with `@[nolint instanceDiamonds]`. -/
 #check instANat₁ /- This equality does not hold at implicit transparency:
-`(instANat₁ : A Nat) = instANat₂` -/
+(instANat₁ : A Nat) = instANat₂ -/
 #check instANat₂ /- This equality does not hold at implicit transparency:
-`(instANat₂ : A Nat) = instANat₁` -/
+(instANat₂ : A Nat) = instANat₁ -/
 #check instBMyNat₁ /- This equality does not hold at implicit transparency:
-`(instBMyNat₁ : B MyNat) = instBMyNat₂` -/
+(instBMyNat₁ : B MyNat) = instBMyNat₂ -/
 #check instBMyNat₂ /- This equality does not hold at implicit transparency:
-`(instBMyNat₂ : B MyNat) = instBMyNat₁` -/
+(instBMyNat₂ : B MyNat) = instBMyNat₁ -/
 #check @instGroupGroupWrapper /- This equality does not hold at implicit transparency:
-`(instGroupGroupWrapper.toMul : Mul (GroupWrapper α)) = instMulGroupWrapper`
+(instGroupGroupWrapper.toMul : Mul (GroupWrapper α)) = instMulGroupWrapper
 Similarly for [instGroupGroupWrapper.toOne] -/
 #check instMulBarMyNat /- This equality does not hold at implicit transparency:
-`(instMulBarMyNat.toMul : Mul MyNat) = instMulFooMyNat.toMul` -/
+(instMulBarMyNat.toMul : Mul MyNat) = instMulFooMyNat.toMul -/
 -/
 #guard_msgs in
 #lint- only instanceDiamonds
