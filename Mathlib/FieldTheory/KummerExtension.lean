@@ -258,26 +258,20 @@ theorem irreducible_X_pow_sub_C_of_isSquare_neg_one
 theorem irreducible_X_pow_sub_C_iff {n : ℕ} (hn : n ≠ 0) {a : K} :
     Irreducible (X ^ n - C a) ↔
       (∀ d : ℕ, d ∣ n → d ≠ 1 → ∀ b : K, b ^ d ≠ a) ∧
-      (4 ∣ n → ∀ b : K, -4 * b ^ 4 ≠ a) := by
-  constructor
-  · contrapose! +distrib
-    rintro (⟨d, hdn, hd1, b, hb⟩ | ⟨hn4, b, hb⟩) irred
-    · exact pow_ne_of_irreducible_X_pow_sub_C irred hdn hd1 b hb
-    · exact neg_four_mul_pow_four_ne_of_irreducible_X_pow_sub_C irred hn4 b hb
-  · intro h
-    exact irreducible_X_pow_sub_C hn (fun p hp hpn => h.1 p hpn hp.ne_one) h.2
+      (4 ∣ n → ∀ b : K, -4 * b ^ 4 ≠ a) :=
+  ⟨fun irred =>
+    ⟨fun _ => pow_ne_of_irreducible_X_pow_sub_C irred,
+      neg_four_mul_pow_four_ne_of_irreducible_X_pow_sub_C irred⟩,
+    fun h => irreducible_X_pow_sub_C hn (fun p hp hpn => h.1 p hpn hp.ne_one) h.2⟩
 
 theorem irreducible_X_pow_sub_C_iff_forall_prime {n : ℕ} (hn : n ≠ 0) {a : K} :
     Irreducible (X ^ n - C a) ↔
       (∀ p : ℕ, p.Prime → p ∣ n → ∀ b : K, b ^ p ≠ a) ∧
-      (4 ∣ n → ∀ b : K, -4 * b ^ 4 ≠ a) := by
-  constructor
-  · contrapose! +distrib
-    rintro (⟨p, hp, hpn, b, hb⟩ | ⟨hn4, b, hb⟩) irred
-    · exact pow_ne_of_irreducible_X_pow_sub_C irred hpn hp.ne_one b hb
-    · exact neg_four_mul_pow_four_ne_of_irreducible_X_pow_sub_C irred hn4 b hb
-  · intro h
-    exact irreducible_X_pow_sub_C hn h.1 h.2
+      (4 ∣ n → ∀ b : K, -4 * b ^ 4 ≠ a) :=
+  ⟨fun irred =>
+    ⟨fun _ hp hpn => pow_ne_of_irreducible_X_pow_sub_C irred hpn hp.ne_one,
+      neg_four_mul_pow_four_ne_of_irreducible_X_pow_sub_C irred⟩,
+    fun h => irreducible_X_pow_sub_C hn h.1 h.2⟩
 
 theorem irreducible_X_pow_sub_C_iff_forall_prime_of_odd {n : ℕ} (hn : Odd n) {a : K} :
     Irreducible (X ^ n - C a) ↔ (∀ p : ℕ, p.Prime → p ∣ n → ∀ b : K, b ^ p ≠ a) :=
