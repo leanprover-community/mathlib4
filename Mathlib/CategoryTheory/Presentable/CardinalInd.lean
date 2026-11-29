@@ -64,7 +64,7 @@ instance (κ : Cardinal.{w}) [Fact κ.IsRegular]
     have := isFiltered_of_isCardinalFiltered J κ
     simp only [isCardinalFiltered_iff]
     refine ⟨fun ι e hι ↦ ?_, fun ι ⟨e₁⟩ ⟨e₂⟩ f hι ↦ ?_⟩
-    · /- In order to construct an "upper bound" for the elements `e i` of the colimit `P`,
+    · /- In order to construct an "upper bound" for a family `e i` of objects in `P.Elementsᵒᵖ`,
       we represent them using elements of `p.diag.obj (j₁ i)` for an index `j₁ i : J`
       which depends on `i`, and we use an upper bound of these `j₁ i`. -/
       choose j₁ s₁ hs₁ using fun i ↦ Types.jointly_surjective_of_isColimit
