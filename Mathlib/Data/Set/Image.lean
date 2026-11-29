@@ -1048,14 +1048,14 @@ theorem subsingleton_of_preimage {s : Set β} (hf : f.Surjective)
   exact congr_arg f (hs hx hy)
 
 @[simp]
-theorem subsingleton_image_iff (hf : s.InjOn f) : (f '' s).Subsingleton ↔ s.Subsingleton :=
+theorem InjOn.subsingleton_image_iff (hf : s.InjOn f) : (f '' s).Subsingleton ↔ s.Subsingleton :=
   ⟨subsingleton_of_image hf, fun h ↦ h.image f⟩
 
 @[deprecated (since := "2026-11-29")]
-alias _root_.Function.Injective.subsingleton_image_iff := subsingleton_image_iff
+alias _root_.Function.Injective.subsingleton_image_iff := InjOn.subsingleton_image_iff
 
 @[simp]
-theorem subsingleton_preimage_iff (hf : f.Bijective) {s : Set β} :
+theorem _root_.Function.Bijective.subsingleton_preimage_iff (hf : f.Bijective) {s : Set β} :
     (f ⁻¹' s).Subsingleton ↔ s.Subsingleton :=
   ⟨subsingleton_of_preimage hf.surjective, fun h ↦ h.preimage hf.injective⟩
 
@@ -1083,14 +1083,14 @@ theorem nontrivial_of_preimage {s : Set β} (hf : f.Injective) (hs : (f ⁻¹' s
   exact Subsingleton.preimage hf hs
 
 @[simp]
-theorem nontrivial_image_iff (hf : s.InjOn f) : (f '' s).Nontrivial ↔ s.Nontrivial :=
+theorem InjOn.nontrivial_image_iff (hf : s.InjOn f) : (f '' s).Nontrivial ↔ s.Nontrivial :=
   ⟨nontrivial_of_image, fun h ↦ h.image hf⟩
 
-@[deprecated (since := "2026-11-29")] alias image_nontrivial := nontrivial_image_iff
 @[deprecated (since := "2026-11-29")] alias InjOn.image_nontrivial_iff := nontrivial_image_iff
+@[deprecated (since := "2026-11-29")] alias image_nontrivial := InjOn.nontrivial_image_iff
 
 @[simp]
-theorem nontrivial_preimage_iff {s : Set β} (hf : f.Bijective) :
+theorem _root_.Bijective.nontrivial_preimage_iff {s : Set β} (hf : f.Bijective) :
     (f ⁻¹' s).Nontrivial ↔ s.Nontrivial :=
   ⟨nontrivial_of_preimage hf.injective, fun h ↦ h.preimage hf.surjective⟩
 
