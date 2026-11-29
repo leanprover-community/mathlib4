@@ -9,16 +9,13 @@ public import Mathlib.RingTheory.Flat.Stability
 public import Mathlib.RingTheory.LocalProperties.Projective
 public import Mathlib.RingTheory.LocalRing.Module
 public import Mathlib.RingTheory.LocalRing.ResidueField.Fiber
-public import Mathlib.RingTheory.Localization.Free
-public import Mathlib.RingTheory.Localization.LocalizationLocalization
-public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.Topology.LocallyConstant.Basic
-public import Mathlib.RingTheory.TensorProduct.Free
-public import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
-public import Mathlib.RingTheory.Support
+
+import Mathlib.RingTheory.Localization.Free
+import Mathlib.RingTheory.TensorProduct.Free
+import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 
 /-!
-
 # The free locus of a module
 
 ## Main definitions and results
@@ -32,7 +29,6 @@ Let `M` be a finitely presented `R`-module.
 - `Module.rankAtStalk`: The function `Spec R → ℕ` sending `x` to `rank_{Rₓ} Mₓ`.
 - `Module.isLocallyConstant_rankAtStalk`:
   If `M` is flat over `R`, then `rankAtStalk` is locally constant.
-
 -/
 
 @[expose] public section
@@ -73,8 +69,8 @@ lemma mem_freeLocus_of_isLocalization (p : PrimeSpectrum R)
 attribute [local instance] RingHomInvPair.of_ringEquiv in
 lemma mem_freeLocus_iff_tensor (p : PrimeSpectrum R)
     (Rₚ) [CommRing Rₚ] [Algebra R Rₚ] [IsLocalization.AtPrime Rₚ p.asIdeal] :
-    p ∈ freeLocus R M ↔ Module.Free Rₚ (Rₚ ⊗[R] M) := by
-  exact mem_freeLocus_of_isLocalization p Rₚ (f := TensorProduct.mk R Rₚ M 1)
+    p ∈ freeLocus R M ↔ Module.Free Rₚ (Rₚ ⊗[R] M) :=
+  mem_freeLocus_of_isLocalization p Rₚ (f := TensorProduct.mk R Rₚ M 1)
 
 lemma freeLocus_congr {M'} [AddCommGroup M'] [Module R M'] (e : M ≃ₗ[R] M') :
     freeLocus R M = freeLocus R M' := by
@@ -91,7 +87,7 @@ lemma comap_freeLocus_le {A} [CommRing A] [Algebra R A] :
   let Aₚ := Localization.AtPrime p.asIdeal
   rw [Set.mem_preimage, mem_freeLocus_iff_tensor _ Rₚ] at hp
   rw [mem_freeLocus_iff_tensor _ Aₚ]
-  letI algebra : Algebra Rₚ Aₚ := (Localization.localRingHom
+  let algebra : Algebra Rₚ Aₚ := (Localization.localRingHom
     (comap (algebraMap R A) p).asIdeal p.asIdeal (algebraMap R A) rfl).toAlgebra
   have : IsScalarTower R Rₚ Aₚ := IsScalarTower.of_algebraMap_eq'
     (by simp [Rₚ, Aₚ, algebra, RingHom.algebraMap_toAlgebra, Localization.localRingHom,
@@ -110,7 +106,7 @@ lemma freeLocus_localization (S : Submonoid R) :
     p.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ H (IsLocalization.map_units _ ⟨x, hx⟩))
   let Rₚ := Localization.AtPrime p'
   let Mₚ := LocalizedModule p'.primeCompl M
-  letI : Algebra (Localization S) Rₚ :=
+  let : Algebra (Localization S) Rₚ :=
     IsLocalization.localizationAlgebraOfSubmonoidLe _ _ S p'.primeCompl hp'
   have : IsScalarTower R (Localization S) Rₚ :=
     IsLocalization.localization_isScalarTower_of_submonoid_le ..
@@ -121,10 +117,10 @@ lemma freeLocus_localization (S : Submonoid R) :
     · rintro _ ⟨x, hx, rfl⟩; exact hx
     · rintro ⟨x, hx⟩
       obtain ⟨x, s, rfl⟩ := IsLocalization.exists_mk'_eq S x
-      refine ⟨algebraMap _ _ s.1, x, fun H ↦ hx ?_, by simp⟩
+      refine ⟨algebraMap _ _ s.val, x, fun H ↦ hx ?_, by simp⟩
       rw [IsLocalization.mk'_eq_mul_mk'_one]
       exact Ideal.mul_mem_right _ _ H
-  letI : Module (Localization S) Mₚ := Module.compHom Mₚ (algebraMap _ Rₚ)
+  let : Module (Localization S) Mₚ := Module.compHom Mₚ (algebraMap _ Rₚ)
   have : IsScalarTower R (Localization S) Mₚ :=
     ⟨fun r r' m ↦ show algebraMap _ Rₚ (r • r') • m = _ by
       simp [p', Rₚ, Mₚ, Algebra.smul_def, ← IsScalarTower.algebraMap_apply, mul_smul]; rfl⟩
@@ -145,7 +141,7 @@ lemma freeLocus_localization (S : Submonoid R) :
     · rintro _ ⟨x, hx, rfl⟩; exact hx
     · rintro ⟨x, hx⟩
       obtain ⟨x, s, rfl⟩ := IsLocalization.exists_mk'_eq S x
-      refine ⟨algebraMap _ _ s.1, x, fun H ↦ hx ?_, by simp⟩
+      refine ⟨algebraMap _ _ s.val, x, fun H ↦ hx ?_, by simp⟩
       rw [IsLocalization.mk'_eq_mul_mk'_one]
       exact Ideal.mul_mem_right _ _ H
   rw [mem_freeLocus_of_isLocalization (R := Localization S) p Rₚ Mₚ l]
@@ -175,7 +171,7 @@ lemma isOpen_freeLocus [Module.FinitePresentation R M] :
   obtain ⟨r, hr, hr', _⟩ := Module.FinitePresentation.exists_free_localizedModule_powers
     x.asIdeal.primeCompl (LocalizedModule.mkLinearMap x.asIdeal.primeCompl M)
     (Localization.AtPrime x.asIdeal)
-  exact ⟨basicOpen r, basicOpen_subset_freeLocus_iff.mpr inferInstance, (basicOpen r).2, hr⟩
+  exact ⟨basicOpen r, basicOpen_subset_freeLocus_iff.mpr inferInstance, (basicOpen r).is_open', hr⟩
 
 variable (M) in
 /-- The rank of `M` at the stalk of `p` is the rank of `Mₚ` as a `Rₚ`-module. -/
@@ -184,24 +180,25 @@ def rankAtStalk (p : PrimeSpectrum R) : ℕ :=
   Module.finrank (Localization.AtPrime p.asIdeal) (LocalizedModule p.asIdeal.primeCompl M)
 
 lemma isLocallyConstant_rankAtStalk_freeLocus [Module.FinitePresentation R M] :
-    IsLocallyConstant (fun x : freeLocus R M ↦ rankAtStalk M x.1) := by
+    IsLocallyConstant (fun x : freeLocus R M ↦ rankAtStalk M x.val) := by
   refine (IsLocallyConstant.iff_exists_open _).mpr fun ⟨x, hx⟩ ↦ ?_
   have : Module.Free _ _ := hx
   obtain ⟨f, hf, hf', hf''⟩ := Module.FinitePresentation.exists_free_localizedModule_powers
     x.asIdeal.primeCompl (LocalizedModule.mkLinearMap x.asIdeal.primeCompl M)
     (Localization.AtPrime x.asIdeal)
-  refine ⟨Subtype.val ⁻¹' basicOpen f, (basicOpen f).2.preimage continuous_subtype_val, hf, ?_⟩
+  refine ⟨Subtype.val ⁻¹' basicOpen f, (basicOpen f).is_open'.preimage continuous_subtypeVal,
+    hf, ?_⟩
   rintro ⟨p, hp''⟩ hp
   let p' := Algebra.algebraMapSubmonoid (Localization (.powers f)) p.asIdeal.primeCompl
   have hp' : Submonoid.powers f ≤ p.asIdeal.primeCompl := by
     simpa [Submonoid.powers_le, Ideal.primeCompl]
   let Rₚ := Localization.AtPrime p.asIdeal
   let Mₚ := LocalizedModule p.asIdeal.primeCompl M
-  letI : Algebra (Localization.Away f) Rₚ :=
+  let : Algebra (Localization.Away f) Rₚ :=
     IsLocalization.localizationAlgebraOfSubmonoidLe _ _ (.powers f) p.asIdeal.primeCompl hp'
   have : IsScalarTower R (Localization.Away f) Rₚ :=
     IsLocalization.localization_isScalarTower_of_submonoid_le ..
-  letI : Module (Localization.Away f) Mₚ := Module.compHom Mₚ (algebraMap _ Rₚ)
+  let : Module (Localization.Away f) Mₚ := Module.compHom Mₚ (algebraMap _ Rₚ)
   have : IsScalarTower R (Localization.Away f) Mₚ :=
     ⟨fun r r' m ↦ show algebraMap _ Rₚ (r • r') • m = _ by
       simp [Rₚ, Mₚ, Algebra.smul_def, ← IsScalarTower.algebraMap_apply, mul_smul]; rfl⟩

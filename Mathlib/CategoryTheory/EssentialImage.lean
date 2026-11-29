@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.ObjectProperty.ClosedUnderIsomorphisms
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.Order.BooleanAlgebra.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Essential image of a functor
 
@@ -89,7 +92,7 @@ lemma essImage_ext (F : C ⥤ D) {X Y : F.EssImageSubcategory} (f g : X ⟶ Y)
 Given a functor `F : C ⥤ D`, we have an (essentially surjective) functor from `C` to the essential
 image of `F`.
 -/
-@[simps!]
+@[implicit_reducible, simps!]
 def toEssImage (F : C ⥤ D) : C ⥤ F.EssImageSubcategory :=
   F.essImage.lift F (obj_mem_essImage _)
 
@@ -173,11 +176,10 @@ section
 variable {J C D : Type*} [Category* J] [Category* C] [Category* D]
   (G : J ⥤ D) (F : C ⥤ D) [F.Full] [F.Faithful] (hG : ∀ j, F.essImage (G.obj j))
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- Lift a functor `G : J ⥤ D` to the essential image of a fully faithful functor `F : C ⥤ D` to a
 functor `G' : J ⥤ C` such that `G' ⋙ F ≅ G`. See `essImage.liftFunctorCompIso`. -/
-@[simps] def essImage.liftFunctor : J ⥤ C where
+@[implicit_reducible, simps]
+def essImage.liftFunctor : J ⥤ C where
   obj j := F.toEssImage.objPreimage ⟨G.obj j, hG j⟩
   map {i j} f :=
     F.preimage <|
@@ -186,7 +188,6 @@ functor `G' : J ⥤ C` such that `G' ⋙ F ≅ G`. See `essImage.liftFunctorComp
   map_id _ := F.map_injective (by simp)
   map_comp _ _ := F.map_injective (by simp)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A functor `G : J ⥤ D` to the essential image of a fully faithful functor `F : C ⥤ D` does
 factor through `essImage.liftFunctor G F hG`. -/
 @[simps!] def essImage.liftFunctorCompIso : essImage.liftFunctor G F hG ⋙ F ≅ G :=
@@ -200,7 +201,7 @@ lemma essImage_ι_comp (F : C ⥤ D) (P : ObjectProperty C) :
   ext Y
   constructor
   · rintro ⟨X, ⟨e⟩⟩
-    exact ⟨X.1, X.2, ⟨e⟩⟩
+    exact ⟨X.obj, X.property, ⟨e⟩⟩
   · rintro ⟨X, hX, ⟨e⟩⟩
     exact ⟨⟨X, hX⟩, ⟨e⟩⟩
 
@@ -220,6 +221,13 @@ lemma faithful_of_comp_essSurj (F : D ⥤ E) (L : C ⥤ D) [EssSurj L]
     rw [← cancel_mono (L.objObjPreimageIso _).inv, ← cancel_epi (L.objObjPreimageIso _).hom]
     exact h _ _ (by simp [hfg])
 
+lemma essSurj_iff_essImage_eq_top (F : C ⥤ D) :
+    F.EssSurj ↔ F.essImage = ⊤ := by
+  refine ⟨fun _ ↦ ?_, fun h ↦ ⟨fun Y ↦ h.symm.le _ (by tauto)⟩⟩
+  rw [eq_top_iff]
+  intro X _
+  exact ⟨_, ⟨F.objObjPreimageIso X⟩⟩
+
 end Functor
 
 lemma ObjectProperty.map_top (F : C ⥤ D) :
@@ -230,5 +238,26 @@ lemma ObjectProperty.map_top (F : C ⥤ D) :
     exact ⟨X, ⟨e⟩⟩
   · rintro ⟨X, ⟨e⟩⟩
     exact ⟨X, by simp, ⟨e⟩⟩
+
+lemma ObjectProperty.map_inverseImage
+    (P : ObjectProperty D) [P.IsClosedUnderIsomorphisms] (F : C ⥤ D) :
+    (P.inverseImage F).map F = P ⊓ F.essImage := by
+  refine le_antisymm (fun Y hY ↦ ?_) (fun Y ⟨hY, X, ⟨e⟩⟩ ↦ ?_)
+  · obtain ⟨X, hX, ⟨e⟩⟩ := hY
+    exact ⟨P.prop_of_iso e hX, ⟨_, ⟨e⟩⟩⟩
+  · exact ⟨X, P.prop_of_iso e.symm hY, ⟨e⟩⟩
+
+lemma ObjectProperty.essImage_ι (P : ObjectProperty C) :
+    P.ι.essImage = P.isoClosure := by
+  ext X
+  exact ⟨fun ⟨⟨Y, hY⟩, ⟨e⟩⟩ ↦ ⟨Y, hY, ⟨e.symm⟩⟩,
+    fun ⟨Y, hY, ⟨e⟩⟩ ↦ ⟨⟨Y, hY⟩, ⟨e.symm⟩⟩⟩
+
+lemma ObjectProperty.essImage_lift
+    (P : ObjectProperty D) (F : C ⥤ D) (hF : ∀ (X : C), P (F.obj X)) :
+    (P.lift F hF).essImage = F.essImage.inverseImage P.ι := by
+  ext X
+  exact ⟨fun ⟨Y, ⟨e⟩⟩ ↦ ⟨_, ⟨P.ι.mapIso e⟩⟩,
+    fun ⟨Y, ⟨e⟩⟩ ↦ ⟨Y, ⟨P.isoMk e⟩⟩⟩
 
 end CategoryTheory

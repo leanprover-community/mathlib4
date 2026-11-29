@@ -5,10 +5,11 @@ Authors: Julian Kuelshammer
 -/
 module
 
-public import Mathlib.Algebra.PEmptyInstances
 public import Mathlib.Algebra.Group.Equiv.Defs
 public import Mathlib.CategoryTheory.ConcreteCategory.Forget
-public import Mathlib.CategoryTheory.Functor.ReflectsIso.Basic
+public import Mathlib.CategoryTheory.ConcreteCategory.Notation
+
+import Mathlib.Algebra.Group.Semigroup
 
 /-!
 # Category instances for `Mul`, `Add`, `Semigroup` and `AddSemigroup`
@@ -68,37 +69,46 @@ abbrev of (M : Type u) [Mul M] : MagmaCat := ⟨M⟩
 
 end MagmaCat
 
+section Notation
+
+open Lean.PrettyPrinter.Delaborator
+
+/-- This prints `AddMagmaCat.of X` as `↧X`. -/
+@[app_delab AddMagmaCat.of]
+meta def AddMagmaCat.delabOf : Delab := CategoryTheory.delabOf
+
+/-- This prints `MagmaCat.of X` as `↧X`. -/
+@[app_delab MagmaCat.of]
+meta def MagmaCat.delabOf : Delab := CategoryTheory.delabOf
+
+end Notation
+
 /-- The type of morphisms in `AddMagmaCat R`. -/
 @[ext]
 structure AddMagmaCat.Hom (A B : AddMagmaCat.{u}) where
-  private mk ::
+  _mkInternal ::
   /-- The underlying `AddHom`. -/
   hom' : A →ₙ+ B
 
-set_option backward.privateInPublic true in
 /-- The type of morphisms in `MagmaCat R`. -/
 @[to_additive, ext]
 structure MagmaCat.Hom (A B : MagmaCat.{u}) where
-  private mk ::
+  _mkInternal ::
   /-- The underlying `MulHom`. -/
   hom' : A →ₙ* B
 
 namespace MagmaCat
 
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
 @[to_additive]
 instance : Category MagmaCat.{u} where
   Hom X Y := Hom X Y
   id X := ⟨MulHom.id X⟩
   comp f g := ⟨g.hom'.comp f.hom'⟩
 
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
 @[to_additive]
 instance : ConcreteCategory MagmaCat (· →ₙ* ·) where
   hom := Hom.hom'
-  ofHom := Hom.mk
+  ofHom := Hom._mkInternal
 
 /-- Turn a morphism in `MagmaCat` back into a `MulHom`. -/
 @[to_additive /-- Turn a morphism in `AddMagmaCat` back into an `AddHom`. -/]
@@ -122,13 +132,11 @@ initialize_simps_projections AddMagmaCat.Hom (hom' → hom)
 The results below duplicate the `ConcreteCategory` simp lemmas, but we can keep them for `dsimp`.
 -/
 
-@[to_additive (attr := simp)]
+@[to_additive]
 lemma coe_id {X : MagmaCat} : (𝟙 X : X → X) = id := rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 lemma coe_comp {X Y Z : MagmaCat} {f : X ⟶ Y} {g : Y ⟶ Z} : (f ≫ g : X → Z) = g ∘ f := rfl
-
-@[deprecated (since := "2026-02-10")] alias forget_map := ConcreteCategory.forget_map_eq_ofHom
 
 @[to_additive (attr := ext)]
 lemma ext {X Y : MagmaCat} {f g : X ⟶ Y} (w : ∀ x : X, f x = g x) : f = g :=
@@ -187,14 +195,14 @@ lemma inv_hom_apply {M N : MagmaCat} (e : M ≅ N) (x : M) : e.inv (e.hom x) = x
 lemma hom_inv_apply {M N : MagmaCat} (e : M ≅ N) (s : N) : e.hom (e.inv s) = s := by
   simp
 
-@[to_additive (attr := simp)]
+@[to_additive]
 lemma mulEquiv_coe_eq {X Y : Type _} [Mul X] [Mul Y] (e : X ≃* Y) :
     (ofHom (e : X →ₙ* Y)).hom = ↑e :=
   rfl
 
 @[to_additive]
 instance : Inhabited MagmaCat :=
-  ⟨MagmaCat.of PEmpty⟩
+  ⟨↧PEmpty⟩
 
 end MagmaCat
 
@@ -230,37 +238,46 @@ abbrev of (M : Type u) [Semigroup M] : Semigrp := ⟨M⟩
 
 end Semigrp
 
+section Notation
+
+open Lean.PrettyPrinter.Delaborator
+
+/-- This prints `AddSemigrp.of X` as `↧X`. -/
+@[app_delab AddSemigrp.of]
+meta def AddSemigrp.delabOf : Delab := CategoryTheory.delabOf
+
+/-- This prints `Semigrp.of X` as `↧X`. -/
+@[app_delab Semigrp.of]
+meta def Semigrp.delabOf : Delab := CategoryTheory.delabOf
+
+end Notation
+
 /-- The type of morphisms in `AddSemigrp R`. -/
 @[ext]
 structure AddSemigrp.Hom (A B : AddSemigrp.{u}) where
-  private mk ::
+  _mkInternal ::
   /-- The underlying `AddHom`. -/
   hom' : A →ₙ+ B
 
-set_option backward.privateInPublic true in
 /-- The type of morphisms in `Semigrp R`. -/
 @[to_additive, ext]
 structure Semigrp.Hom (A B : Semigrp.{u}) where
-  private mk ::
+  _mkInternal ::
   /-- The underlying `MulHom`. -/
   hom' : A →ₙ* B
 
 namespace Semigrp
 
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
 @[to_additive]
 instance : Category Semigrp.{u} where
   Hom X Y := Hom X Y
   id X := ⟨MulHom.id X⟩
   comp f g := ⟨g.hom'.comp f.hom'⟩
 
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
 @[to_additive]
 instance : ConcreteCategory Semigrp (· →ₙ* ·) where
   hom := Hom.hom'
-  ofHom := Hom.mk
+  ofHom := Hom._mkInternal
 
 /-- Turn a morphism in `Semigrp` back into a `MulHom`. -/
 @[to_additive /-- Turn a morphism in `AddSemigrp` back into an `AddHom`. -/]
@@ -284,13 +301,11 @@ initialize_simps_projections AddSemigrp.Hom (hom' → hom)
 The results below duplicate the `ConcreteCategory` simp lemmas, but we can keep them for `dsimp`.
 -/
 
-@[to_additive (attr := simp)]
+@[to_additive]
 lemma coe_id {X : Semigrp} : (𝟙 X : X → X) = id := rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 lemma coe_comp {X Y Z : Semigrp} {f : X ⟶ Y} {g : Y ⟶ Z} : (f ≫ g : X → Z) = g ∘ f := rfl
-
-@[deprecated (since := "2026-02-10")] alias forget_map := ConcreteCategory.forget_map_eq_ofHom
 
 @[to_additive (attr := ext)]
 lemma ext {X Y : Semigrp} {f g : X ⟶ Y} (w : ∀ x : X, f x = g x) : f = g :=
@@ -350,19 +365,19 @@ lemma inv_hom_apply {X Y : Semigrp} (e : X ≅ Y) (x : X) : e.inv (e.hom x) = x 
 lemma hom_inv_apply {X Y : Semigrp} (e : X ≅ Y) (s : Y) : e.hom (e.inv s) = s := by
   simp
 
-@[to_additive (attr := simp)]
+@[to_additive]
 lemma mulEquiv_coe_eq {X Y : Type _} [Semigroup X] [Semigroup Y] (e : X ≃* Y) :
     (ofHom (e : X →ₙ* Y)).hom = ↑e :=
   rfl
 
 @[to_additive]
 instance : Inhabited Semigrp :=
-  ⟨Semigrp.of PEmpty⟩
+  ⟨↧PEmpty⟩
 
 @[to_additive]
 instance hasForgetToMagmaCat : HasForget₂ Semigrp MagmaCat where
   forget₂ :=
-    { obj R := MagmaCat.of R
+    { obj R := ↧R
       map f := MagmaCat.ofHom f.hom }
 
 end Semigrp
