@@ -33,8 +33,10 @@ jobs:
         cd pr-branch
         # The mathlib-ci scripts write files into this checkout by relative path,
         # so the checkout must contain no symlinks.
-        if git ls-files --stage | grep -q '^120000 '; then
+        symlinks="$(git ls-files --stage | awk '$1 == "120000"')"
+        if [ -n "${symlinks}" ]; then
           echo "::error::Symlinks are not permitted in untrusted PR checkouts."
+          printf '%s\n' "${symlinks}"
           exit 1
         fi
         work_dir="$(mktemp -d "${RUNNER_TEMP}/pr-summary-XXXXXX")"
