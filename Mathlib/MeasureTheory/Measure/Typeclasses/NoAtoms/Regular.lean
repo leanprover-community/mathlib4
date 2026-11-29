@@ -38,13 +38,8 @@ namespace NoAtoms
 
 /-- A σ-finite measure on a Hausdorff space which is inner regular with respect to compact sets
 and vanishes on singletons has no atoms.
-See https://math.stackexchange.com/questions/3881683/does-mu-x-0-imply-non-atomic-for-radon-measure
-
-Proof sketch: an atom `s` has finite measure by `Measure.IsAtom.measure_ne_top`, and thus by
-`MeasurableSet.exists_forall_nhds_measure_pos` contains some `x ∈ s` such that `s ∩ U` has
-positive measure for every neighborhood `U` of `x`. Now `s \ {x}` contains a compact `L` of
-positive measure. Separate `L` and `x` by disjoint open sets `U ⊇ L` and `V ∋ x`. Then `s ∩ U` has
-positive, hence full measure, so `s ∩ V` is a null set, a contradiction. -/
+-/
+-- See https://math.stackexchange.com/questions/3881683/does-mu-x-0-imply-non-atomic-for-radon-measure
 theorem of_innerRegularCompactLTTop [OpensMeasurableSpace α] [NullSingletonClass μ]
     [μ.InnerRegularCompactLTTop] [SigmaFinite μ] : NoAtoms μ := by
   refine ⟨fun s hs ↦ ?_⟩
