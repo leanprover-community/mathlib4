@@ -195,7 +195,8 @@ lemma memLp_exp_mul (h : HasSubgaussianMGF X c κ ν) (t : ℝ) (p : ℝ≥0) :
     MemLp (fun ω ↦ exp (t * X ω)) p (κ ∘ₘ ν) := by
   rcases eq_or_ne p 0 with rfl | hp0
   · simpa [h.isFiniteMeasure] using (h.integrable_exp_mul t).1
-  rw [memLp_iff_lintegral_rpow_eNorm_lt_top (mod_cast hp0) (by simp) (h.integrable_exp_mul t).aestronglyMeasurable]
+  rw [memLp_iff_lintegral_rpow_eNorm_lt_top (mod_cast hp0) (by simp)
+    (h.integrable_exp_mul t).aestronglyMeasurable]
   simp only [ENNReal.coe_toReal]
   have h' := (h.integrable_exp_mul (p * t)).2
   rw [hasFiniteIntegral_def] at h'
