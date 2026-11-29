@@ -9,7 +9,6 @@ public import Mathlib.Algebra.Group.IsCommutative
 public import Mathlib.Algebra.GroupWithZero.Defs
 public import Mathlib.Algebra.Notation.Defs
 public import Mathlib.Data.Int.Cast.Defs
-public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Tactic.Spread
 
 /-!
@@ -57,15 +56,6 @@ variable {α : Type u} {R : Type v}
 ### `Distrib` class
 -/
 
-
-/-- A typeclass stating that multiplication is left and right distributive
-over addition. -/
-class Distrib (R : Type*) extends Mul R, Add R where
-  /-- Multiplication is left distributive over addition -/
-  protected left_distrib : ∀ a b c : R, a * (b + c) = a * b + a * c
-  /-- Multiplication is right distributive over addition -/
-  protected right_distrib : ∀ a b c : R, (a + b) * c = a * c + b * c
-
 /-- A typeclass stating that multiplication is left distributive over addition. -/
 class LeftDistribClass (R : Type*) [Mul R] [Add R] : Prop where
   /-- Multiplication is left distributive over addition -/
@@ -76,14 +66,12 @@ class RightDistribClass (R : Type*) [Mul R] [Add R] : Prop where
   /-- Multiplication is right distributive over addition -/
   protected right_distrib : ∀ a b c : R, (a + b) * c = a * c + b * c
 
--- see Note [lower instance priority]
-instance (priority := 100) Distrib.leftDistribClass (R : Type*) [Distrib R] : LeftDistribClass R :=
-  ⟨Distrib.left_distrib⟩
+/-- A typeclass stating that multiplication is left and right distributive
+over addition. -/
+class Distrib (R : Type*) extends Mul R, Add R, LeftDistribClass R, RightDistribClass R where
 
 -- see Note [lower instance priority]
-instance (priority := 100) Distrib.rightDistribClass (R : Type*) [Distrib R] :
-    RightDistribClass R :=
-  ⟨Distrib.right_distrib⟩
+attribute [instance 100] Distrib.toLeftDistribClass Distrib.toRightDistribClass
 
 theorem left_distrib [Mul R] [Add R] [LeftDistribClass R] (a b c : R) :
     a * (b + c) = a * b + a * c :=

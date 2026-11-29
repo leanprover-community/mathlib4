@@ -7,12 +7,16 @@ module
 
 public import Mathlib.CategoryTheory.Quotient
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category paths on a quiver.
 
 When `C` is a quiver, `paths C` is the category of paths.
 
 ## When the quiver is itself a category
+
 We provide `path_composition : paths C ⥤ C`.
 
 We check that the quotient of the path category of a category by the canonical relation
@@ -27,8 +31,10 @@ namespace CategoryTheory
 
 section
 
+-- TODO: Make `Paths` a one-field structure
 /-- A type synonym for the category of paths in a quiver.
 -/
+@[implicit_reducible]
 def Paths (V : Type u₁) : Type u₁ := V
 
 instance (V : Type u₁) [Inhabited V] : Inhabited (Paths V) := ⟨(default : V)⟩
@@ -47,7 +53,7 @@ instance categoryPaths : Category.{max u₁ v₁} (Paths V) where
 
 /-- The inclusion of a quiver `V` into its path category, as a prefunctor.
 -/
-@[simps]
+@[simps, implicit_reducible]
 def of : V ⥤q Paths V where
   obj X := X
   map f := f.toPath
@@ -176,7 +182,7 @@ theorem lift_unique {C} [Category* C] (φ : V ⥤q C) (Φ : Paths V ⥤ C)
 @[ext (iff := false)]
 theorem ext_functor {C} [Category* C] {F G : Paths V ⥤ C} (h_obj : F.obj = G.obj)
     (h : ∀ (a b : V) (e : a ⟶ b), F.map e.toPath =
-        eqToHom (congr_fun h_obj a) ≫ G.map e.toPath ≫ eqToHom (congr_fun h_obj.symm b)) :
+        eqToHom congr($h_obj a) ≫ G.map e.toPath ≫ eqToHom congr($h_obj.symm b)) :
     F = G := by
   fapply Functor.ext
   · intro X

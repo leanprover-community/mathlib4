@@ -7,7 +7,6 @@ Authors: Robert Shlyakhtenko
 module
 
 public import Mathlib.RingTheory.Ideal.HasGoingUp
-public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 
 /-!
 # Integral extensions
@@ -62,24 +61,22 @@ include hf
 
 /-- An integral ring homomorphism cannot increase Krull dimension. -/
 theorem IsIntegral.ringKrullDim_le : ringKrullDim B ≤ ringKrullDim A :=
-  let := f.toAlgebra
-  have : Algebra.IsIntegral A B := ⟨hf⟩
+  algebraize [f]
   Order.krullDim_le_of_strictMono (PrimeSpectrum.comap f)
     (fun _ _ hPQ => Ideal.IsIntegral.comap_lt_comap hPQ)
 
 /-- An injective integral ring homomorphism preserves Krull dimension. -/
 theorem IsIntegral.ringKrullDim_eq_of_injective
     (hinj : Function.Injective f) : ringKrullDim A = ringKrullDim B :=
-  let := f.toAlgebra
-  have : Algebra.IsIntegral A B := ⟨hf⟩
+  algebraize [f]
   le_antisymm (Algebra.HasGoingUp.ringKrullDim_le_of_comap_surjective
-    (hf.comap_surjective hinj)) (RingHom.IsIntegral.ringKrullDim_le hf)
+    (hf.comap_surjective hinj)) hf.ringKrullDim_le
 
 /-- A generalized version of `RingHom.IsIntegral.ringKrullDim_eq_of_injective`.
 For an integral extension `f : A →+* B`, the Krull dimension of `B`
 is equal to the Krull dimension of `A ⧸ RingHom.ker f`. -/
 theorem IsIntegral.ringKrullDim_quotient_ker_eq :
     ringKrullDim (A ⧸ RingHom.ker f) = ringKrullDim B :=
-  RingHom.IsIntegral.ringKrullDim_eq_of_injective hf.kerLift f.kerLift_injective
+  hf.kerLift.ringKrullDim_eq_of_injective f.kerLift_injective
 
 end RingHom
