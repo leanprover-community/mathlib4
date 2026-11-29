@@ -222,6 +222,14 @@ theorem D_submatrix_swap [n.AtLeastTwo] (e : Equiv.Perm (Fin n)) (he₀ : e 0 = 
   simp only [D, submatrix_apply, of_apply, Fin.ext_iff]
   grind
 
+theorem D_submatrix_swap_zero_one [n.AtLeastTwo] :
+    (D n).submatrix (Equiv.swap 0 1) (Equiv.swap 0 1) = D n :=
+  D_submatrix_swap n _ (by simp) (by simp) fun i hi ↦ by
+    apply Equiv.swap_apply_of_ne_of_ne
+    · lia
+    · rintro rfl
+      simp [Nat.mod_eq_of_lt Nat.AtLeastTwo.one_lt] at hi
+
 /-! ### Small cases -/
 
 theorem A_one : A 1 = !![2] := by decide
