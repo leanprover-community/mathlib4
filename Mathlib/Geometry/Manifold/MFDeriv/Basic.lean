@@ -6,8 +6,9 @@ Authors: Sébastien Gouëzel, Floris van Doorn
 module
 
 public import Mathlib.Analysis.Calculus.TangentCone.Prod
-public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+
 import Mathlib.Geometry.Manifold.Notation
 
 /-!
@@ -21,19 +22,14 @@ mimicking the API for Fréchet derivatives.
 - deriving continuity from differentiability on manifolds,
 - congruence lemmas for derivatives on manifolds
 - composition lemmas and the chain rule
-
 -/
 
 public section
-
-noncomputable section
 
 assert_not_exists tangentBundleCore
 
 open scoped Topology Manifold
 open Function Set Bundle ChartedSpace
-
-section DerivativesProperties
 
 /-! ### Unique differentiability sets in manifolds -/
 
@@ -112,7 +108,7 @@ theorem UniqueMDiffOn.prod {s : Set M} {t : Set M'} (hs : UniqueMDiff[s])
   (hs x.1 h.1).prod (ht x.2 h.2)
 
 theorem MDifferentiableWithinAt.mono (hst : s ⊆ t) (h : MDiffAt[t] f x) : MDiffAt[s] f x :=
-  ⟨ContinuousWithinAt.mono h.1 hst, DifferentiableWithinAt.mono
+  ⟨ContinuousWithinAt.mono h.continuousWithinAt hst, DifferentiableWithinAt.mono
     h.differentiableWithinAt_writtenInExtChartAt
     (inter_subset_inter_left _ (preimage_mono hst))⟩
 
@@ -199,7 +195,7 @@ theorem mdifferentiableWithinAt_iff_target_inter' :
             (extChartAt I x).symm ⁻¹' (s ∩ f ⁻¹' (extChartAt I' (f x)).source))
           (extChartAt I x x) := by
   simp only [MDifferentiableWithinAt, liftPropWithinAt_iff']
-  exact and_congr_right fun hc => differentiableWithinAt_congr_nhds <|
+  exact and_congr_right fun hc => differentiableWithinAt_congr_nhds
     hc.nhdsWithin_extChartAt_symm_preimage_inter_range
 
 /-- One can reformulate smoothness within a set at a point as continuity within this set at this
@@ -210,7 +206,7 @@ theorem mdifferentiableWithinAt_iff_target :
   have cont :
     ContinuousWithinAt f s x ∧ ContinuousWithinAt (extChartAt I' (f x) ∘ f) s x ↔
         ContinuousWithinAt f s x :=
-      and_iff_left_of_imp <| (continuousAt_extChartAt _).comp_continuousWithinAt
+      and_iff_left_of_imp (continuousAt_extChartAt _).comp_continuousWithinAt
   simp_rw [cont, DifferentiableWithinAtProp, extChartAt, OpenPartialHomeomorph.extend,
     PartialEquiv.coe_trans, ModelWithCorners.toPartialEquiv_coe,
     OpenPartialHomeomorph.coe_toPartialEquiv, modelWithCornersSelf_coe, chartAt_self_eq,
@@ -291,7 +287,8 @@ theorem mdifferentiableWithinAt_iff_image {x : M} (he : e ∈ maximalAtlas I 1 M
           (e.extend I x) := by
   rw [mdifferentiableWithinAt_iff_of_mem_maximalAtlas he he' hx hy, and_congr_right_iff]
   refine fun _ => differentiableWithinAt_congr_nhds ?_
-  simp_rw [nhdsWithin_eq_iff_eventuallyEq, e.extend_symm_preimage_inter_range_eventuallyEq hs hx]
+  simp_rw [nhdsWithin_eq_iff_eventuallyEqSet,
+    e.extend_symm_preimage_inter_range_eventuallyEqSet hs hx]
 
 /-- One can reformulate smoothness within a set at a point as continuity within this set at this
 point, and smoothness in any chart containing that point. -/
@@ -389,14 +386,14 @@ theorem mdifferentiableOn_iff :
               (extChartAt I x).symm ⁻¹' (s ∩ f ⁻¹' (extChartAt I' y).source)) := by
   constructor
   · intro h
-    refine ⟨fun x hx => (h x hx).1, fun x y z hz => ?_⟩
+    refine ⟨fun x hx => (h x hx).continuousWithinAt, fun x y z hz => ?_⟩
     simp only [mfld_simps] at hz
     let w := (extChartAt I x).symm z
     have : w ∈ s := by simp only [w, hz, mfld_simps]
     specialize h w this
     have w1 : w ∈ (chartAt H x).source := by simp only [w, hz, mfld_simps]
     have w2 : f w ∈ (chartAt H' y).source := by simp only [w, hz, mfld_simps]
-    convert! ((mdifferentiableWithinAt_iff_of_mem_source w1 w2).mp h).2.mono _
+    convert ((mdifferentiableWithinAt_iff_of_mem_source w1 w2).mp h).2.mono _
     · simp only [w, hz, mfld_simps]
     · mfld_set_tac
   · rintro ⟨hcont, hdiff⟩ x hx
@@ -452,10 +449,11 @@ theorem ContMDiffWithinAt.mdifferentiableWithinAt (hf : CMDiffAt[s] n f x) (hn :
     MDiffAt[s] f x := by
   suffices h : MDiffAt[s ∩ f ⁻¹' (extChartAt I' (f x)).source] f x by
     rwa [mdifferentiableWithinAt_inter'] at h
-    apply hf.1.preimage_mem_nhdsWithin
+    apply hf.continuousWithinAt.preimage_mem_nhdsWithin
     exact extChartAt_source_mem_nhds (f x)
   rw [mdifferentiableWithinAt_iff]
-  exact ⟨hf.1.mono inter_subset_left, (hf.2.differentiableWithinAt hn).mono (by mfld_set_tac)⟩
+  exact ⟨hf.continuousWithinAt.mono inter_subset_left,
+    (hf.prop.differentiableWithinAt hn).mono (by mfld_set_tac)⟩
 
 theorem ContMDiffAt.mdifferentiableAt (hf : CMDiffAt n f x) (hn : n ≠ 0) : MDiffAt f x :=
   mdifferentiableWithinAt_univ.1 <| ContMDiffWithinAt.mdifferentiableWithinAt hf hn
@@ -472,13 +470,15 @@ theorem ContMDiffOn.mdifferentiableOn (hf : CMDiff[s] n f) (hn : n ≠ 0) : MDif
 theorem ContMDiff.mdifferentiable (hf : CMDiff n f) (hn : n ≠ 0) : MDiff f :=
   fun x => (hf x).mdifferentiableAt hn
 
+/-! ### Deriving continuity from differentiability on manifolds -/
+
+@[fun_prop]
 theorem MDifferentiableOn.continuousOn (h : MDiff[s] f) : ContinuousOn f s :=
   fun x hx => (h x hx).continuousWithinAt
 
+@[fun_prop]
 theorem MDifferentiable.continuous (h : MDiff f) : Continuous f :=
   continuous_iff_continuousAt.2 fun x => (h x).continuousAt
-
-/-! ### Deriving continuity from differentiability on manifolds -/
 
 theorem writtenInExtChartAt_comp (h : ContinuousWithinAt f s x) :
     writtenInExtChartAt I I'' x (g ∘ f)
@@ -597,7 +597,7 @@ theorem HasMFDerivWithinAt.union (hs : HasMFDerivAt[s] f x f') (ht : HasMFDerivA
     HasMFDerivAt[s ∪ t] f x f' := by
   constructor
   · exact ContinuousWithinAt.union hs.1 ht.1
-  · convert! HasFDerivWithinAt.union hs.2 ht.2 using 1
+  · convert HasFDerivWithinAt.union hs.2 ht.2 using 1
     simp only [union_inter_distrib_right, preimage_union]
 
 theorem HasMFDerivWithinAt.mono_of_mem_nhdsWithin (h : HasMFDerivAt[s] f x f') (ht : s ∈ 𝓝[t] x) :
@@ -610,9 +610,9 @@ theorem HasMFDerivWithinAt.hasMFDerivAt (h : HasMFDerivAt[s] f x f') (hs : s ∈
 
 theorem MDifferentiableWithinAt.hasMFDerivWithinAt (h : MDiffAt[s] f x) :
     HasMFDerivAt[s] f x (mfderiv[s] f x) := by
-  refine ⟨h.1, ?_⟩
+  refine ⟨h.continuousWithinAt, ?_⟩
   simp only [mfderivWithin, h, mfld_simps]
-  exact DifferentiableWithinAt.hasFDerivWithinAt h.2
+  exact DifferentiableWithinAt.hasFDerivWithinAt h.prop
 
 theorem mdifferentiableWithinAt_iff_exists_hasMFDerivWithinAt :
     MDiffAt[s] f x ↔ ∃ f', HasMFDerivWithinAt I I' f s x f' := by
@@ -680,10 +680,10 @@ theorem HasMFDerivWithinAt.mfderivWithin_eq_zero (h : HasMFDerivWithinAt I I' f 
     mfderiv[s] f x = 0 := by
   simp only [mfld_simps, mfderivWithin, h.mdifferentiableWithinAt, ↓reduceIte]
   simp only [HasMFDerivWithinAt, mfld_simps] at h
-  rw [fderivWithin, ite_eq_left (by exact h.2)]
+  rw [fderivWithin_def, ite_eq_left (by exact h.2)]
   simp
 
-theorem MDifferentiable.mfderivWithin (h : MDiffAt f x) (hxs : UniqueMDiffAt[s] x) :
+protected theorem MDifferentiable.mfderivWithin (h : MDiffAt f x) (hxs : UniqueMDiffAt[s] x) :
     mfderiv[s] f x = mfderiv% f x := by
   apply HasMFDerivWithinAt.mfderivWithin _ hxs
   exact h.hasMFDerivAt.hasMFDerivWithinAt
@@ -802,6 +802,19 @@ lemma mdifferentiable_of_mdifferentiableOn_iUnion_of_isOpen {ι : Type*} {s : ι
 
 end mdifferentiableOn_union
 
+lemma injective_fderivWithin_writtenInExtChartAt {f : M → M'} {s : Set M} {p : M}
+    (hf : Injective (mfderiv[s] f p)) :
+    Injective (fderivWithin 𝕜 (writtenInExtChartAt I I' p f)
+      ((extChartAt I p).symm ⁻¹' s ∩ range I) (extChartAt I p p)) := by
+  rw [mfderivWithin, ite_eq_left (mdifferentiableWithinAt_of_mfderivWithin_injective hf)] at hf
+  exact hf
+
+lemma isInvertible_fderivWithin_writtenInExtChartAt {f : M → M'} {p : M}
+    (hf : (mfderiv% f p).IsInvertible) :
+    (fderivWithin 𝕜 (writtenInExtChartAt I I' p f) (range I) (extChartAt I p p)).IsInvertible := by
+  rw [mfderiv, ite_eq_left (mdifferentiableAt_of_mfderiv_injective hf.injective)] at hf
+  exact hf
+
 /-! ### Deriving continuity from differentiability on manifolds -/
 
 theorem HasMFDerivWithinAt.continuousWithinAt (h : HasMFDerivAt[s] f x f') :
@@ -812,7 +825,7 @@ theorem HasMFDerivAt.continuousAt (h : HasMFDerivAt% f x f') : ContinuousAt f x 
   h.1
 
 theorem tangentMapWithin_subset
-    {p : TangentBundle I M} (st : s ⊆ t) (hs : UniqueMDiffAt[s] p.1) (h : MDiffAt[t] f p.1) :
+    {p : TangentBundle I M} (st : s ⊆ t) (hs : UniqueMDiffAt[s] p.proj) (h : MDiffAt[t] f p.proj) :
     tangentMap[s] f p = tangentMap[t] f p := by
   simp only [tangentMapWithin, mfld_simps]
   rw [mfderivWithin_subset st hs h]
@@ -821,8 +834,8 @@ theorem tangentMapWithin_univ : tangentMap[(univ : Set M)] f = tangentMap% f := 
   ext p : 1
   simp only [tangentMapWithin, tangentMap, mfld_simps]
 
-theorem tangentMapWithin_eq_tangentMap {p : TangentBundle I M} (hs : UniqueMDiffAt[s] p.1)
-    (h : MDiffAt f p.1) : tangentMap[s] f p = tangentMap% f p := by
+theorem tangentMapWithin_eq_tangentMap {p : TangentBundle I M} (hs : UniqueMDiffAt[s] p.proj)
+    (h : MDiffAt f p.proj) : tangentMap[s] f p = tangentMap% f p := by
   rw [← mdifferentiableWithinAt_univ] at h
   rw [← tangentMapWithin_univ]
   exact tangentMapWithin_subset (subset_univ _) hs h
@@ -831,21 +844,22 @@ theorem tangentMapWithin_eq_tangentMap {p : TangentBundle I M} (hs : UniqueMDiff
 theorem tangentMapWithin_proj {p : TangentBundle I M} : (tangentMap[s] f p).proj = f p.proj := rfl
 
 @[simp, mfld_simps]
-lemma tangentMapWithin_snd {X : TangentSpace% x} : (tangentMap[s] f X).2 = (mfderiv[s] f x) X := rfl
+lemma tangentMapWithin_snd {X : TangentSpace% x} :
+    (tangentMap[s] f X).snd = (mfderiv[s] f x) X := rfl
 
 @[simp, mfld_simps]
 theorem tangentMap_proj {p : TangentBundle I M} : (tangentMap% f p).proj = f p.proj := rfl
 
 @[simp, mfld_simps]
-lemma tangentMap_snd {X : TangentSpace% x} : (tangentMap% f X).2 = (mfderiv% f x) X := rfl
+lemma tangentMap_snd {X : TangentSpace% x} : (tangentMap% f X).snd = (mfderiv% f x) X := rfl
 
 /-- If two sets coincide locally around `x`, except maybe at a point `y`, then their
 preimage under `extChartAt x` coincide locally, except maybe at `extChartAt I x x`. -/
-theorem preimage_extChartAt_eventuallyEq_compl_singleton (y : M) (h : s =ᶠ[𝓝[{y}ᶜ] x] t) :
-    ((extChartAt I x).symm ⁻¹' s ∩ range I : Set E) =ᶠ[𝓝[{extChartAt I x x}ᶜ] (extChartAt I x x)]
+theorem preimage_extChartAt_eventuallyEqSet_compl_singleton (y : M) (h : s =ᶠ[𝓝[{y}ᶜ] x] t) :
+    (extChartAt I x).symm ⁻¹' s ∩ range I =ᶠ[𝓝[{extChartAt I x x}ᶜ] (extChartAt I x x)]
     ((extChartAt I x).symm ⁻¹' t ∩ range I : Set E) := by
   have : T1Space M := I.t1Space M
-  obtain ⟨u, u_mem, hu⟩ : ∃ u ∈ 𝓝 x, u ∩ {x}ᶜ ⊆ {y | (y ∈ s) = (y ∈ t)} :=
+  obtain ⟨u, u_mem, hu⟩ : ∃ u ∈ 𝓝 x, u ∩ {x}ᶜ ⊆ {y | y ∈ s ↔ y ∈ t} :=
     mem_nhdsWithin_iff_exists_mem_nhds_inter.1 (nhdsWithin_compl_singleton_le x y h)
   rw [← extChartAt_to_inv (I := I) x] at u_mem
   have B : (extChartAt I x).target ∪ (range I)ᶜ ∈ 𝓝 (extChartAt I x x) := by
@@ -854,17 +868,19 @@ theorem preimage_extChartAt_eventuallyEq_compl_singleton (y : M) (h : s =ᶠ[�
   apply mem_nhdsWithin_iff_exists_mem_nhds_inter.2
     ⟨_, Filter.inter_mem ((continuousAt_extChartAt_symm x).preimage_mem_nhds u_mem) B, ?_⟩
   rintro z ⟨hz, h'z⟩
-  simp only [eq_iff_iff, mem_ofPred_eq]
-  change z ∈ (extChartAt I x).symm ⁻¹' s ∩ range I ↔ z ∈ (extChartAt I x).symm ⁻¹' t ∩ range I
+  simp only [mem_ofPred_eq]
   by_cases hIz : z ∈ range I
   · simp only [mem_inter_iff, mem_preimage, mem_union, mem_compl_iff, hIz, not_true_eq_false,
       or_false, and_true] at hz ⊢
-    rw [← eq_iff_iff]
     apply hu ⟨hz.1, ?_⟩
     push _ ∈ _ at h'z ⊢
     rw [eq_comm, (extChartAt I x).eq_symm_apply (by simp) hz.2]
     exact Ne.symm h'z
   · simp [hIz]
+
+@[deprecated (since := "2026-08-14")]
+alias preimage_extChartAt_eventuallyEq_compl_singleton :=
+  preimage_extChartAt_eventuallyEqSet_compl_singleton
 
 /-! ### Congruence lemmas for derivatives on manifolds -/
 
@@ -877,7 +893,7 @@ theorem hasMFDerivWithinAt_congr_set' (y : M) (h : s =ᶠ[𝓝[{y}ᶜ] x] t) :
   refine and_congr ?_ ?_
   · exact continuousWithinAt_congr_set' _ h
   · apply hasFDerivWithinAt_congr_set' (extChartAt I x x)
-    exact preimage_extChartAt_eventuallyEq_compl_singleton y h
+    exact preimage_extChartAt_eventuallyEqSet_compl_singleton y h
 
 theorem hasMFDerivWithinAt_congr_set (h : s =ᶠ[𝓝 x] t) :
     HasMFDerivAt[s] f x f' ↔ HasMFDerivAt[t] f x f' :=
@@ -901,7 +917,7 @@ theorem mfderivWithin_congr_set' (y : M) (h : s =ᶠ[𝓝[{y}ᶜ] x] t) :
   by_cases hx : MDiffAt[s] f x
   · simp only [mfderivWithin, hx, (mdifferentiableWithinAt_congr_set' y h).1 hx, ↓reduceIte]
     apply fderivWithin_congr_set' (extChartAt I x x)
-    exact preimage_extChartAt_eventuallyEq_compl_singleton y h
+    exact preimage_extChartAt_eventuallyEqSet_compl_singleton y h
   · simp [mfderivWithin, hx, ← mdifferentiableWithinAt_congr_set' y h]
 
 /-- If two sets coincide locally, then derivatives within these sets
@@ -1082,10 +1098,10 @@ theorem mfderivWithin_congr_of_mem (hL : ∀ x ∈ s, f₁ x = f x) (hx : x ∈ 
         ∘L mfderiv[s] f x :=
   Filter.EventuallyEq.mfderivWithin_eq_of_mem (Filter.eventuallyEq_of_mem self_mem_nhdsWithin hL) hx
 
-theorem tangentMapWithin_congr (h : ∀ x ∈ s, f x = f₁ x) (p : TangentBundle I M) (hp : p.1 ∈ s) :
+theorem tangentMapWithin_congr (h : ∀ x ∈ s, f x = f₁ x) (p : TangentBundle I M) (hp : p.proj ∈ s) :
     tangentMap[s] f p = tangentMap[s] f₁ p := by
-  refine TotalSpace.ext (h p.1 hp) ?_
-  rw [tangentMapWithin, h p.1 hp, tangentMapWithin, mfderivWithin_congr h (h _ hp)]
+  refine TotalSpace.ext (h p.proj hp) ?_
+  rw [tangentMapWithin, h p.proj hp, tangentMapWithin, mfderivWithin_congr h (h _ hp)]
   rfl
 
 theorem Filter.EventuallyEq.mfderiv_eq (hL : f₁ =ᶠ[𝓝 x] f) :
@@ -1126,9 +1142,7 @@ theorem HasMFDerivWithinAt.comp (hg : HasMFDerivAt[u] g (f x) g')
         (hf.1.preimage_mem_nhdsWithin (extChartAt_source_mem_nhds _))
     unfold HasMFDerivWithinAt at *
     rw [← hasFDerivWithinAt_inter' this, ← extChartAt_preimage_inter_eq] at hf ⊢
-    have : writtenInExtChartAt I I' x f ((extChartAt I x) x) = (extChartAt I' (f x)) (f x) := by
-      simp only [mfld_simps]
-    rw [← this] at hg
+    rw [← writtenInExtChartAt_apply_extChartAt (I := I) (mem_extChartAt_source x)] at hg
     apply HasFDerivWithinAt.comp ((extChartAt I x) x) hg.2 hf.2 _
     intro y hy
     simp only [mfld_simps] at hy
@@ -1150,10 +1164,10 @@ theorem HasMFDerivAt.comp_hasMFDerivWithinAt (hg : HasMFDerivAt% g (f x) g')
 
 theorem MDifferentiableWithinAt.comp (hg : MDiffAt[u] g (f x)) (hf : MDiffAt[s] f x)
     (h : s ⊆ f ⁻¹' u) : MDifferentiableWithinAt I I'' (g ∘ f) s x := by
-  rcases hf.2 with ⟨f', hf'⟩
-  have F : HasMFDerivAt[s] f x f' := ⟨hf.1, hf'⟩
-  rcases hg.2 with ⟨g', hg'⟩
-  have G : HasMFDerivAt[u] g (f x) g' := ⟨hg.1, hg'⟩
+  rcases hf.prop with ⟨f', hf'⟩
+  have F : HasMFDerivAt[s] f x f' := ⟨hf.continuousWithinAt, hf'⟩
+  rcases hg.prop with ⟨g', hg'⟩
+  have G : HasMFDerivAt[u] g (f x) g' := ⟨hg.continuousWithinAt, hg'⟩
   exact (HasMFDerivWithinAt.comp x G F h).mdifferentiableWithinAt
 
 theorem MDifferentiableWithinAt.comp_of_eq
@@ -1257,21 +1271,20 @@ theorem MDifferentiable.comp_mdifferentiableOn (hg : MDiff g) (hf : MDiff[s] f) 
 theorem MDifferentiable.comp (hg : MDiff g) (hf : MDiff f) : MDiff (g ∘ f) :=
   fun x => MDifferentiableAt.comp x (hg (f x)) (hf x)
 
-theorem tangentMapWithin_comp_at (p : TangentBundle I M) (hg : MDiffAt[u] g (f p.1))
-    (hf : MDiffAt[s] f p.1) (h : s ⊆ f ⁻¹' u) (hps : UniqueMDiffAt[s] p.1) :
+theorem tangentMapWithin_comp_at (p : TangentBundle I M) (hg : MDiffAt[u] g (f p.proj))
+    (hf : MDiffAt[s] f p.proj) (h : s ⊆ f ⁻¹' u) (hps : UniqueMDiffAt[s] p.proj) :
     tangentMap[s] (g ∘ f) p = tangentMap[u] g (tangentMap[s] f p) := by
   simp only [tangentMapWithin, mfld_simps]
-  rw [mfderivWithin_comp p.1 hg hf h hps]
+  rw [mfderivWithin_comp p.proj hg hf h hps]
   rfl
 
-theorem tangentMap_comp_at (p : TangentBundle I M) (hg : MDiffAt g (f p.1)) (hf : MDiffAt f p.1) :
+theorem tangentMap_comp_at (p : TangentBundle I M) (hg : MDiffAt g (f p.proj))
+    (hf : MDiffAt f p.proj) :
     tangentMap% (g ∘ f) p = tangentMap% g (tangentMap% f p) := by
   simp only [tangentMap, mfld_simps]
-  rw [mfderiv_comp p.1 hg hf]
+  rw [mfderiv_comp p.proj hg hf]
   rfl
 
 theorem tangentMap_comp (hg : MDiff g) (hf : MDiff f) :
     tangentMap% (g ∘ f) = tangentMap% g ∘ tangentMap% f := by
   ext p : 1; exact tangentMap_comp_at _ (hg _) (hf _)
-
-end DerivativesProperties

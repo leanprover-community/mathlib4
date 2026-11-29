@@ -6,8 +6,8 @@ Authors: Leonardo de Moura, Johannes Hölzl, Mario Carneiro
 module
 
 public import Mathlib.Data.Nat.Basic
-public import Mathlib.Tactic.Push
-public import Batteries.Tactic.Init
+
+import Mathlib.Tactic.Push
 
 /-!
 # `Nat.find` and `Nat.findGreatest`
@@ -26,7 +26,6 @@ section Find
 private def lbp (m n : ℕ) : Prop :=
   m = n + 1 ∧ ∀ k ≤ n, ¬p k
 
-set_option backward.privateInPublic true in
 private theorem wf_lbp (H : ∃ n, p n) : WellFounded (@lbp p) :=
   ⟨let ⟨n, pn⟩ := H
     suffices ∀ m k, n ≤ k + m → Acc lbp k from fun _ => this _ _ (Nat.le_add_left _ _)
@@ -43,8 +42,6 @@ private theorem wf_lbp (H : ∃ n, p n) : WellFounded (@lbp p) :=
 
 variable [DecidablePred p] (H : ∃ n, p n)
 
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
 /-- Find the smallest `n` satisfying `p n`. Returns a subtype. -/
 protected def findX : { n // p n ∧ ∀ m < n, ¬p m } :=
   @WellFounded.fix _ (fun k => (∀ n < k, ¬p n) → { n // p n ∧ ∀ m < n, ¬p m }) lbp (wf_lbp H)
@@ -68,15 +65,15 @@ The API for `Nat.find` is:
 * `Nat.find_min'` is the proof that if `m` does satisfy `p` then `Nat.find hp ≤ m`.
 -/
 protected def find : ℕ :=
-  (Nat.findX H).1
+  (Nat.findX H).val
 
 protected theorem find_spec : p (Nat.find H) :=
-  (Nat.findX H).2.left
+  (Nat.findX H).property.left
 
 grind_pattern Nat.find_spec => Nat.find H
 
 protected theorem find_min : ∀ {m : ℕ}, m < Nat.find H → ¬p m :=
-  @(Nat.findX H).2.right
+  @(Nat.findX H).property.right
 
 protected theorem find_min' {m : ℕ} (h : p m) : Nat.find H ≤ m :=
   Nat.le_of_not_gt fun l => Nat.find_min H l h

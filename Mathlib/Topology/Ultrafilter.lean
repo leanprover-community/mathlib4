@@ -8,11 +8,16 @@ module
 public import Mathlib.Order.Filter.Ultrafilter.Basic
 public import Mathlib.Topology.Continuous
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Characterization of basic topological properties in terms of ultrafilters -/
 
 public section
 
-open Set Filter Topology
+open Set Filter
+
+open scoped Topology
 
 universe u v w x
 
