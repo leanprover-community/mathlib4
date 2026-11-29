@@ -820,11 +820,11 @@ lemma SetRel.IsWellFounded.of_finiteDimensional [r.FiniteDimensional] : r.IsWell
 abbrev FiniteDimensionalOrder (γ : Type*) [Preorder γ] :=
   SetRel.FiniteDimensional {(a, b) : γ × γ | a < b}
 
-instance FiniteDimensionalOrder.ofUnique (γ : Type*) [Preorder γ] [Unique γ] :
-    FiniteDimensionalOrder γ where
-  exists_relSeries_length_le := ⟨1, fun x ↦ by
-    by_contra! r
-    exact (x.step ⟨0, by lia⟩).ne <| Subsingleton.elim _ _⟩
+instance (γ : Type*) [Preorder γ] [Subsingleton γ] : FiniteDimensionalOrder γ where
+  exists_relSeries_length_le := by
+    refine ⟨1, fun x ↦ ?_⟩
+    by_contra r
+    exact (x.step ⟨0, by lia⟩).ne <| Subsingleton.elim ..
 
 /-- A type is infinite dimensional if it has `LTSeries` of at least arbitrary length -/
 abbrev InfiniteDimensionalOrder (γ : Type*) [Preorder γ] :=
