@@ -598,8 +598,13 @@ theorem coe_trans_mulEquiv (f : α ≃*o β) (g : β ≃*o γ) :
   rfl
 
 @[to_additive]
-theorem coe_trans_orderIso (f : α ≃*o β) (g : β ≃*o γ) :
+theorem toOrderIso_trans (f : α ≃*o β) (g : β ≃*o γ) :
     (f.trans g).toOrderIso = f.toOrderIso.trans g.toOrderIso :=
+  rfl
+
+@[to_additive (attr := deprecated toOrderIso_trans +typeChanged (since := "2026-11-29"))]
+theorem coe_trans_orderIso (f : α ≃*o β) (g : β ≃*o γ) :
+    OrderIso.ofClass (f.trans g) = (OrderIso.ofClass f).trans (.ofClass g) :=
   rfl
 
 @[to_additive (attr := simp)]
