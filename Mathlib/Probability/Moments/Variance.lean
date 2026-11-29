@@ -386,13 +386,8 @@ theorem evariance_def' [IsProbabilityMeasure μ] {X : Ω → ℝ} (hX : AEStrong
     · simpa using hℒ.abs.integrable_sq
   · symm
     rw [evariance_eq_top hX hℒ, ENNReal.sub_eq_top_iff]
-    refine ⟨?_, ENNReal.ofReal_ne_top⟩
-    simp only [eLpNorm_eq_lintegral_rpow_eNorm_toReal two_ne_zero ENNReal.ofNat_ne_top hX, not_lt,
-      top_le_iff, ENNReal.toReal_ofNat, one_div, ENNReal.rpow_eq_top_iff, inv_lt_zero, inv_pos,
     refine ⟨not_lt_top_iff.1 fun hX2 ↦ hℒ ?_, ENNReal.ofReal_ne_top⟩
-    apply (memLp_iff_lintegral_rpow_eNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top hX).2
-    simpa
-    exact mod_cast hℒ fun _ => zero_le_two
+    exact (memLp_iff_lintegral_rpow_eNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top hX).2 (by simpa)
 
 /-- **Chebyshev's inequality** for `ℝ≥0∞`-valued variance. -/
 theorem meas_ge_le_evariance_div_sq {X : Ω → ℝ} (hX : AEStronglyMeasurable X μ) {c : ℝ≥0}

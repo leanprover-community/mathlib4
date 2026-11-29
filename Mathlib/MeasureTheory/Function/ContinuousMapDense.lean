@@ -130,11 +130,6 @@ theorem exists_continuous_eLpNorm_sub_le_of_closed [μ.OuterRegular] (hp : p ≠
       by_cases hx : x ∈ v
       · simp [abs_of_nonneg (hg_range x).1, hx, (hg_range x).2]
       · simp [hgv hx, Set.indicator_nonneg]
-    refine (eLpNorm_mono g.continuous.aestronglyMeasurable fun x => ?_).trans_lt this
-    by_cases hx : x ∈ v
-    · simp only [hx, abs_of_nonneg (hg_range x).1, (hg_range x).2, Real.norm_eq_abs,
-        indicator_of_mem, CStarRing.norm_one]
-    · simp only [hgv hx, Pi.zero_apply, Real.norm_eq_abs, abs_zero, abs_nonneg]
   refine ⟨fun x ↦ g x • c, by fun_prop,
     (eLpNorm_mono (gc_mem.aestronglyMeasurable.sub
       (aestronglyMeasurable_const.indicator s_closed.measurableSet)) gc_bd).trans ?_, gc_bd0,
