@@ -59,7 +59,7 @@ theorem IsIntegral.ringKrullDim_eq_of_injective
   let := f.toAlgebra
   have : Algebra.IsIntegral A B := ⟨hf⟩
   le_antisymm (Algebra.HasGoingUp.ringKrullDim_le_of_comap_surjective
-    (hf.comap_surjective hinj)) (RingHom.IsIntegral.ringKrullDim_le hf)
+    (hf.comap_surjective hinj)) hf.ringKrullDim_le
 
 /-- A generalized version of `RingHom.IsIntegral.ringKrullDim_eq_of_injective`.
 For an integral extension `f : A →+* B`, the Krull dimension of `B`
