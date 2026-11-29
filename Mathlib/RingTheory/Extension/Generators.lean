@@ -730,7 +730,7 @@ def kerCompPreimage (Q : Generators S T ι') (P : Generators R S ι) (x : Q.ker)
     exacts [Sum.inr, n.mapDomain Sum.inl]
   · simp only [ker_eq_ker_aeval_val, RingHom.mem_ker]
     conv_rhs => rw [← aeval_val_eq_zero x.property, ← x.val.support_sum_monomial_coeff]
-    simp only[Finsupp.sum, map_sum, map_mul, RingHom.coe_coe, aeval_rename, Function.comp_def,
+    simp only [Finsupp.sum, map_sum, map_mul, RingHom.coe_coe, aeval_rename, Function.comp_def,
       comp_val, Sum.elim_inr, aeval_monomial, map_one,
       Finsupp.prod_mapDomain_index_inj Sum.inl_injective, Sum.elim_inl, one_mul]
     congr! with v i

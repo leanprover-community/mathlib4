@@ -227,8 +227,7 @@ lemma map_ideal {U V : X.affineOpens} (h : U ≤ V) :
   rw [← I.map_ideal_basicOpen] at this
   apply_fun Ideal.map (X.presheaf.germ (X.basicOpen g) x (hfg ▸ hxf)).hom at this
   simp only [Ideal.map_map, ← CommRingCat.hom_comp, affineBasicOpen_coe, X.presheaf.germ_res,
-    ← RingHom.coe_comp]
-    at this ⊢
+    ← RingHom.coe_comp] at this ⊢
   simp only [TopCat.Presheaf.germ_res', this]
 
 /-- A form of `map_ideal` that is easier to rewrite with. -/
