@@ -131,19 +131,13 @@ instance Colex.isStrictOrder [LinearOrder ι] [∀ a, PartialOrder (β a)] :
     IsStrictOrder (Colex (∀ i, β i)) (· < ·) :=
   Lex.isStrictOrder (ι := ιᵒᵈ)
 
-@[nolint instanceDiamonds]
 instance [LinearOrder ι] [∀ a, PartialOrder (β a)] : PartialOrder (Lex (∀ i, β i)) :=
   partialOrderOfSO (· < ·)
 
 instance [LinearOrder ι] [∀ a, PartialOrder (β a)] : PartialOrder (Colex (∀ i, β i)) :=
   partialOrderOfSO (· < ·)
 
-example [LinearOrder ι] [∀ a, PartialOrder (β a)] : (Pi.instPartialOrderColexForallOfLinearOrder.toLT : LT (Colex ((i : ι) → β i))) = Pi.instLTColexForall := by
-  set_option trace.Meta.isDefEq true in
-  with_implicit rfl
-
 /-- `Lex (∀ i, α i)` is a linear order if the original order has well-founded `<`. -/
-@[nolint instanceDiamonds]
 noncomputable instance Lex.linearOrder [LinearOrder ι] [WellFoundedLT ι]
     [∀ a, LinearOrder (β a)] : LinearOrder (Lex (∀ i, β i)) :=
   @linearOrderOfSTO (Πₗ i, β i) (· < ·)
@@ -151,7 +145,6 @@ noncomputable instance Lex.linearOrder [LinearOrder ι] [WellFoundedLT ι]
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- `Colex (∀ i, α i)` is a linear order if the original order has well-founded `>`. -/
-@[nolint instanceDiamonds]
 noncomputable instance Colex.linearOrder [LinearOrder ι] [WellFoundedGT ι]
     [∀ a, LinearOrder (β a)] : LinearOrder (Colex (∀ i, β i)) :=
   Lex.linearOrder (ι := ιᵒᵈ)
