@@ -518,41 +518,6 @@ structure Matrix.IsFiniteCartan {ι : Type*} [Fintype ι] [DecidableEq ι] (M : 
     extends IsGeneralizedCartan M where
   exists_posDef' : ∃ d : ι → ℤ, (∀ i, 0 < d i) ∧ ∀ x ≠ 0, 0 < x ⬝ᵥ ((diagonal d * M) *ᵥ x)
 
-namespace CartanMatrix
-
-/-- The five pairs `(Mᵢⱼ, Mⱼᵢ)` that can occur between two distinct joined indices of a finite
-Cartan matrix (see `Matrix.IsFiniteCartan.apply_cases`): a simple bond, a double bond in either
-direction, or a triple bond in either direction. -/
-def bonds : Finset (ℤ × ℤ) := {(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)}
-
-/-- `IsBond a b` says that `(a, b)` is one of the five `CartanMatrix.bonds`. -/
-def IsBond (a b : ℤ) : Prop := (a, b) ∈ bonds
-
-instance : DecidableRel IsBond := fun a b ↦ inferInstanceAs (Decidable ((a, b) ∈ bonds))
-
-/-- A bond is a pair of entries one of which is `-1` and the other `-1`, `-2` or `-3`. -/
-lemma isBond_iff {a b : ℤ} :
-    IsBond a b ↔ a = -1 ∧ b ∈ Set.Icc (-3) (-1) ∨ b = -1 ∧ a ∈ Set.Icc (-3) (-1) := by
-  simp only [IsBond, bonds, Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq, Set.mem_Icc]
-  lia
-
-namespace IsBond
-
-variable {a b : ℤ}
-
-lemma swap (h : IsBond a b) : IsBond b a := by
-  rw [isBond_iff] at *; tauto
-
-lemma one_le_mul (h : IsBond a b) : 1 ≤ a * b :=
-  (by decide : ∀ p ∈ bonds, 1 ≤ p.1 * p.2) _ h
-
-/-- A bond is either simple or has at least two bonds. -/
-lemma eq_neg_one_or_two_le_mul (h : IsBond a b) : a = -1 ∧ b = -1 ∨ 2 ≤ a * b := by
-  simpa using (by decide : ∀ p ∈ bonds, p = (-1, -1) ∨ 2 ≤ p.1 * p.2) _ h
-
-end IsBond
-
-end CartanMatrix
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℤ}
 
