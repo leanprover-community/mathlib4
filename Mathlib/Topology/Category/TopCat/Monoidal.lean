@@ -230,7 +230,7 @@ noncomputable instance instUniqueTensorUnit : Unique (𝟙_ TopCat.{u}) :=
   Equiv.unique
     (homeoOfIso (IsTerminal.uniqueUpToIso isTerminalTensorUnit TopCat.isTerminalPUnit)).toEquiv
 
-@[reassoc (attr := simp)]
+@[simp, reassoc]
 lemma comp_homOfElement {X Y : TopCat.{u}} (f : X ⟶ 𝟙_ TopCat.{u}) (y : Y) :
     f ≫ TopCat.homOfElement y = ConcreteCategory.ofHom (.const X y) := by
   ext; simp [Hom.hom]
