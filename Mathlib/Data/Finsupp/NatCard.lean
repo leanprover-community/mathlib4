@@ -33,11 +33,11 @@ def Finsupp.optionSubtypeSumEquiv (α β : Type*)
     [AddCommMonoid β] [LinearOrder β] [Sub β] [OrderedSub β] [CanonicallyOrderedAdd β]
     [AddLeftReflectLE β] (n : β) :
     {g : Option α →₀ β // g.sum (fun _ d ↦ d) = n} ≃ {f : α →₀ β // f.sum (fun _ d ↦ d) ≤ n} where
-  toFun g := ⟨g.1.some, by grind [Finsupp.sum_option_index, le_add_left]⟩
+  toFun g := ⟨g.val.some, by grind [Finsupp.sum_option_index, le_add_left]⟩
   invFun f :=
-    ⟨f.1.optionElim (n - f.1.sum (fun _ d ↦ d)), by
+    ⟨f.val.optionElim (n - f.val.sum (fun _ d ↦ d)), by
       grind [Finsupp.sum_option_index, Finsupp.optionElim_apply_none,Finsupp.some_optionElim,
-      tsub_add_cancel_of_le f.2]⟩
+      tsub_add_cancel_of_le f.property]⟩
   left_inv f := by
     grind [Finsupp.optionElim_some, Finsupp.sum_option_index, tsub_eq_of_eq_add]
   right_inv g := Subtype.ext (Finsupp.some_optionElim _ _)
