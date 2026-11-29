@@ -117,6 +117,11 @@ export sInfHomClass (map_sInf)
 
 attribute [simp] map_sSup map_sInf
 
+/-- Turn a bundled morphism with a `FrameHomClass` instance into a `FrameHom`. -/
+def FrameHom.ofClass [CompleteLattice α] [CompleteLattice β] [FunLike F α β] [FrameHomClass F α β]
+    (f : F) : FrameHom α β :=
+  ⟨f, FrameHomClass.map_sSup f⟩
+
 /-- Turn a bundled morphism with a `CompleteLatticeHomClass` instance into a
 `CompleteLatticeHom`. -/
 def CompleteLatticeHom.ofClass [CompleteLattice α] [CompleteLattice β] [FunLike F α β]
@@ -191,9 +196,6 @@ variable [FunLike F α β]
 
 @[to_dual]
 instance [SupSet α] [SupSet β] [sSupHomClass F α β] : CoeTC F (sSupHom α β) :=
-  ⟨fun f => ⟨f, map_sSup f⟩⟩
-
-instance [CompleteLattice α] [CompleteLattice β] [FrameHomClass F α β] : CoeTC F (FrameHom α β) :=
   ⟨fun f => ⟨f, map_sSup f⟩⟩
 
 /-! ### Supremum and infimum homomorphisms -/
@@ -349,6 +351,9 @@ instance : FrameHomClass (FrameHom α β) α β where
   map_sSup f := f.map_sSup'
   map_inf f := f.map_inf'
   map_top f := f.map_top'
+
+@[simp]
+protected lemma coe_ofClass [FrameHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
 
 /-- Reinterpret a `FrameHom` as a `LatticeHom`. -/
 def toLatticeHom (f : FrameHom α β) : LatticeHom α β :=
