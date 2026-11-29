@@ -7,7 +7,6 @@ Authors: Robert Shlyakhtenko
 module
 
 public import Mathlib.RingTheory.Ideal.HasGoingUp
-public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 
 /-!
 # Integral extensions
