@@ -62,9 +62,7 @@ structure sInfHom (α β : Type*) [InfSet α] [InfSet β] where
 /-- The type of frame homomorphisms from `α` to `β`. They preserve finite meets and arbitrary joins.
 -/
 structure FrameHom (α β : Type*) [CompleteLattice α] [CompleteLattice β] extends
-  InfTopHom α β where
-  /-- The proposition that frame homomorphisms commute with arbitrary suprema/joins. -/
-  map_sSup' (s : Set α) : toFun (sSup s) = sSup (toFun '' s)
+  InfTopHom α β, sSupHom α β where
 
 
 /-- The type of complete lattice homomorphisms from `α` to `β`. -/
@@ -116,6 +114,12 @@ export sSupHomClass (map_sSup)
 export sInfHomClass (map_sInf)
 
 attribute [simp] map_sSup map_sInf
+
+/-- Turn a bundled morphism with a `sSupHomClass` instance into a `sSupHom`. -/
+@[to_dual /-- Turn a bundled morphism with a `sInfHomClass` instance into a `sInfHom`. -/]
+def sSupHom.ofClass [SupSet α] [SupSet β] [FunLike F α β] [sSupHomClass F α β] (f : F) :
+    sSupHom α β :=
+  ⟨f, map_sSup f⟩
 
 /-- Turn a bundled morphism with a `FrameHomClass` instance into a `FrameHom`. -/
 def FrameHom.ofClass [CompleteLattice α] [CompleteLattice β] [FunLike F α β] [FrameHomClass F α β]
@@ -194,10 +198,6 @@ end Equiv
 
 variable [FunLike F α β]
 
-@[to_dual]
-instance [SupSet α] [SupSet β] [sSupHomClass F α β] : CoeTC F (sSupHom α β) :=
-  ⟨fun f => ⟨f, map_sSup f⟩⟩
-
 /-! ### Supremum and infimum homomorphisms -/
 
 
@@ -217,6 +217,9 @@ instance : FunLike (sSupHom α β) α β where
 @[to_dual]
 instance : sSupHomClass (sSupHom α β) α β where
   map_sSup := sSupHom.map_sSup'
+
+@[to_dual (attr := simp)]
+protected lemma coe_ofClass [sSupHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
 
 @[to_dual (attr := simp)]
 lemma toFun_eq_coe (f : sSupHom α β) : f.toFun = f := rfl
@@ -372,7 +375,7 @@ theorem ext {f g : FrameHom α β} (h : ∀ a, f a = g a) : f = g :=
 /-- Copy of a `FrameHom` with a new `toFun` equal to the old one. Useful to fix definitional
 equalities. -/
 protected def copy (f : FrameHom α β) (f' : α → β) (h : f' = f) : FrameHom α β :=
-  { (f : sSupHom α β).copy f' h with toInfTopHom := f.toInfTopHom.copy f' h }
+  { f.tosSupHom.copy f' h with toInfTopHom := f.toInfTopHom.copy f' h }
 
 @[simp]
 theorem coe_copy (f : FrameHom α β) (f' : α → β) (h : f' = f) : ⇑(f.copy f' h) = f' :=
@@ -402,7 +405,7 @@ theorem id_apply (a : α) : FrameHom.id α a = a :=
 
 /-- Composition of `FrameHom`s as a `FrameHom`. -/
 def comp (f : FrameHom β γ) (g : FrameHom α β) : FrameHom α γ :=
-  { (f : sSupHom β γ).comp (g : sSupHom α β) with
+  { f.tosSupHom.comp g.tosSupHom with
     toInfTopHom := f.toInfTopHom.comp g.toInfTopHom }
 
 @[simp]
