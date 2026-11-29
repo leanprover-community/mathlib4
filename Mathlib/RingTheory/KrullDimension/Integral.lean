@@ -46,14 +46,14 @@ include hf
 
 /-- An integral ring homomorphism cannot increase Krull dimension. -/
 theorem IsIntegral.ringKrullDim_le : ringKrullDim B ≤ ringKrullDim A :=
-  algebraize [f] 
+  algebraize [f]
   Order.krullDim_le_of_strictMono (PrimeSpectrum.comap f)
     (fun _ _ hPQ => Ideal.IsIntegral.comap_lt_comap hPQ)
 
 /-- An injective integral ring homomorphism preserves Krull dimension. -/
 theorem IsIntegral.ringKrullDim_eq_of_injective
     (hinj : Function.Injective f) : ringKrullDim A = ringKrullDim B :=
-  algebraize [f] 
+  algebraize [f]
   le_antisymm (Algebra.HasGoingUp.ringKrullDim_le_of_comap_surjective
     (hf.comap_surjective hinj)) hf.ringKrullDim_le
 
