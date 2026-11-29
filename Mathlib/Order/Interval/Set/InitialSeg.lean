@@ -67,6 +67,18 @@ def principalSegIioIicOfLE (h : i ≤ j) : Iio i <i Iic j where
 lemma principalSegIioIicOfLE_apply (h : i ≤ j) (k : Iio i) :
     principalSegIioIicOfLE h k = ⟨k, k.property.le.trans h⟩ := rfl
 
+/-- If `i ≤ j`, then `Iio i` is an initial segment of `Iio j`. -/
+@[implicit_reducible, simps]
+def initialSegIioIioOfLE (h : i ≤ j) : Iio i ≤i Iio j where
+  toFun k := ⟨k, k.property.trans_le h⟩
+  inj' _ _ _ := by aesop
+  map_rel_iff' := by aesop
+  mem_range_of_rel' x k h := ⟨⟨k.val, (Subtype.coe_lt_coe.2 h).trans x.property⟩, rfl⟩
+
+@[simp]
+lemma initialSegIioIioOfLE_apply (h : i ≤ j) (k : Iio i) :
+    initialSegIioIioOfLE h k = ⟨k, k.property.trans_le h⟩ := rfl
+
 end Set
 
 /-- If `f : α <i β` is a principal segment, this is the induced order
