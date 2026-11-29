@@ -68,7 +68,7 @@ instance (κ : Cardinal.{w}) [Fact κ.IsRegular]
         (isColimitOfPreserves ((evaluation ..).obj _) p.isColimit) (e i).unop.val
       dsimp at s₁ hs₁
       let t (i : ι) : (p.diag.obj (max j₁ hι)).Elementsᵒᵖ :=
-        (op (Functor.elementsMk _ _ ((p.diag.map (toMax j₁ hι i)).app _ (s₁ i))))
+        op (Functor.elementsMk _ _ ((p.diag.map (toMax j₁ hι i)).app _ (s₁ i)))
       refine ⟨(p.ι.app _).mapElements.op.obj (max t hι),
         fun i ↦ ⟨(Elements.homMk ?_ ?_).op⟩⟩
       · exact (toMax t hι i).unop.hom
