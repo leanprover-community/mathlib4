@@ -179,10 +179,7 @@ theorem IsFiniteCartan.hasDynkinType_addLeaf_D {n : ℕ} {u : Fin n} {a b : ℤ}
   -- leaf at a short arm: by the symmetry swapping `0` and `1`, as for a leaf at `1`
   · have : n.AtLeastTwo := ⟨by lia⟩
     have h1 : ((1 : Fin n) : ℕ) = 1 := by rw [Fin.val_one', Nat.mod_eq_of_lt (by lia)]
-    have hσ : (D n).submatrix (Equiv.swap 0 1) (Equiv.swap 0 1) = D n :=
-      D_submatrix_swap n _ (Equiv.swap_apply_left _ _) (Equiv.swap_apply_right _ _)
-        fun i hi ↦ Equiv.swap_apply_of_ne_of_ne (by rintro rfl; simp at hi)
-          (by rintro rfl; rw [h1] at hi; lia)
+    have hσ := D_submatrix_swap_zero_one n
     obtain rfl | rfl : u = 0 ∨ u = 1 := by lia
     · have h01 : (⟨0, hu⟩ : Fin n) = Equiv.swap 0 1 ⟨1, by lia⟩ := by
         rw [show (⟨1, by lia⟩ : Fin n) = 1 from Fin.ext h1.symm, Equiv.swap_apply_right]
