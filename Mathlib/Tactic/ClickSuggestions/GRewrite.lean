@@ -73,9 +73,9 @@ private def gcongrBackward (relName : Name) (relation : Expr) (symm : Bool) :
 It doesn't try to prove the goal, but instead observes what the goal is,
 to help determine which lemmas could work with `grw`.
 
-If the selected grewrite position is valid, then `ref` is set, and a dummy error is thrown.
-Note that this function will be called at most once,
-so we don't lose information by throwing an error. -/
+If the selected grewrite position is valid, then `ref` is set.
+Note that this function will be called at most once.
+-/
 private def dummyDischarger (ref : IO.Ref (Array GrwRel)) (hyp? : Bool) (fvar : Expr)
     (goal : MVarId) : MetaM Bool := do
   let e ← instantiateMVars (← goal.getType)
