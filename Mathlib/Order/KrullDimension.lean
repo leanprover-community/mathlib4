@@ -729,6 +729,9 @@ lemma krullDim_eq_top_iff : krullDim α = ⊤ ↔ InfiniteDimensionalOrder α :=
     cases h
   · infer_instance
 
+theorem krullDim_ne_top_iff : krullDim α ≠ ⊤ ↔ FiniteDimensionalOrder α := by
+  rw [ne_eq, krullDim_eq_top_iff, not_infiniteDimensionalOrder_iff]
+
 lemma le_krullDim_iff {n : ℕ} : n ≤ krullDim α ↔ ∃ l : LTSeries α, l.length = n := by
   cases isEmpty_or_nonempty α
   · simp [krullDim_eq_bot]
@@ -905,10 +908,7 @@ variable {α : Type*} [Preorder α]
 
 lemma finiteDimensionalOrder_iff_krullDim_ne_bot_and_top :
     Nonempty α ∧ FiniteDimensionalOrder α ↔ krullDim α ≠ ⊥ ∧ krullDim α ≠ ⊤ := by
-  by_cases h : Nonempty α
-  · simp_rw [krullDim_ne_bot_iff, ne_eq, krullDim_eq_top_iff, not_infiniteDimensionalOrder_iff]
-  · refine ⟨fun ⟨hne, _⟩ ↦ absurd hne h, ?_⟩
-    exact (fun h1 ↦ False.elim (h1.1 (krullDim_eq_bot_iff.mpr (not_nonempty_iff.mp h))))
+  rw [krullDim_ne_bot_iff, krullDim_ne_top_iff]
 
 lemma krullDim_ne_bot_of_nonempty [Nonempty α] : krullDim α ≠ ⊥ :=
   krullDim_ne_bot_iff.mpr ‹_›
@@ -916,8 +916,8 @@ lemma krullDim_ne_bot_of_nonempty [Nonempty α] : krullDim α ≠ ⊥ :=
 @[deprecated (since := "2026-08-21")]
 alias krullDim_ne_bot_of_finiteDimensionalOrder := krullDim_ne_bot_of_nonempty
 
-lemma krullDim_ne_top_of_finiteDimensionalOrder [FiniteDimensionalOrder α] : krullDim α ≠ ⊤ := by
-  rwa [ne_eq, krullDim_eq_top_iff, not_infiniteDimensionalOrder_iff]
+lemma krullDim_ne_top_of_finiteDimensionalOrder [FiniteDimensionalOrder α] : krullDim α ≠ ⊤ :=
+  krullDim_ne_top_iff.mpr ‹_›
 
 lemma coheight_lt_top [FiniteDimensionalOrder α] (x : α) : coheight x < ⊤ := by
   rw [← WithBot.coe_lt_coe]
