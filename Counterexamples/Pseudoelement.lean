@@ -50,13 +50,12 @@ def x : Over (of ℤ ℚ ⊞ of ℤ ℚ) :=
 def y : Over (of ℤ ℚ ⊞ of ℤ ℚ) :=
   Over.mk (biprod.lift (𝟙 _) (𝟙 _))
 
-set_option backward.isDefEq.respectTransparency false in
 /-- `biprod.fst ≫ x` is pseudoequal to `biprod.fst y`. -/
 theorem fst_x_pseudo_eq_fst_y : PseudoEqual _ (app biprod.fst x) (app biprod.fst y) := by
-  refine ⟨of ℤ ℚ, 𝟙 _, 𝟙 _, inferInstance, ?_, ?_⟩
-  · exact (ModuleCat.epi_iff_surjective _).2 fun a => ⟨(a : ℚ), rfl⟩
+  refine ⟨of ℤ ℚ, 𝟙 _, 𝟙 _, ?_, ?_, ?_⟩
+  on_goal 1 2 => exact (ModuleCat.epi_iff_surjective _).2 fun a => ⟨(a : ℚ), rfl⟩
   · dsimp [x, y]
-    simp
+    simp; rfl
 
 set_option backward.isDefEq.respectTransparency false in
 /-- `biprod.snd ≫ x` is pseudoequal to `biprod.snd y`. -/
