@@ -75,7 +75,7 @@ instance AlgebraicClosure.instSeparableSpace : SeparableSpace (AlgebraicClosure 
   have hδ : 0 < δ := by positivity
   obtain ⟨g, hg_monic, hdegree, hcoeff⟩ :=
     exists_monic_and_natDegree_eq_and_norm_map_algebraMap_coeff_sub_lt
-      hK_dense.denseRange_val (minpoly.monic hα) hδ
+      hK_dense.denseRange_subtypeVal (minpoly.monic hα) hδ
   obtain ⟨β, hβ_root, hβ_dist⟩ := exists_aroots_norm_sub_lt_of_norm_coeff_sub_lt
     hδ (minpoly.aeval L α) (minpoly.monic hα) (hg_monic.map _)
     (by simpa using hdegree.symm) hcoeff (IsAlgClosed.splits _)
