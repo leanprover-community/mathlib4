@@ -344,6 +344,18 @@ end
 
 end Hom
 
+lemma isZero_of_isZero_quotientFunctor_pred_le
+    [IsCodirectedOrder J] [PredOrder J] [IsPredArchimedean J] [Abelian C]
+    (F : FilteredObject C J) [F.IsStronglyConvergent]
+    (h : ∀ (j : J) (_ : ¬ IsBot j),
+      IsZero ((quotientFunctor (homOfLE (Order.pred_le j))).obj F)) :
+    IsZero F := by
+  let Z : FilteredObject C J := FilteredObject.const.obj 0
+  have : Z.IsStronglyConvergent := .of_isZero (isZero_zero C)
+  have := Hom.isIso_of_isIso_quotientFunctor_pred_le (0 : F ⟶ Z)
+    (fun j hj ↦ IsZero.isIso (h j hj) (Functor.map_isZero _ (isZero_const_obj_zero C J)) _)
+  exact IsZero.of_mono (0 : F ⟶ Z) (isZero_const_obj_zero C J)
+
 end FilteredObject
 
 end CategoryTheory
