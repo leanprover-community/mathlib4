@@ -519,8 +519,10 @@ structure Matrix.IsFiniteCartan {ι : Type*} [Fintype ι] [DecidableEq ι] (M : 
   exists_posDef' : ∃ d : ι → ℤ, (∀ i, 0 < d i) ∧ ∀ x ≠ 0, 0 < x ⬝ᵥ ((diagonal d * M) *ᵥ x)
 
 lemma Matrix.IsGeneralizedCartan.mul_nonneg_of_ne {ι : Type*} {M : Matrix ι ι ℤ}
-    (hM : M.IsGeneralizedCartan) {i j : ι} (hij : i ≠ j) : 0 ≤ M i j * M j i :=
-  mul_nonneg_of_nonpos_of_nonpos (hM.offDiag_nonpos i j hij) (hM.offDiag_nonpos j i hij.symm)
+    (hM : M.IsGeneralizedCartan) (i j : ι) : 0 ≤ M i j * M j i := by
+  rcases eq_or_ne i j with rfl | h
+  · simp [hM.diag]
+  · exact mul_nonneg_of_nonpos_of_nonpos (hM.offDiag_nonpos i j h) (hM.offDiag_nonpos j i h.symm)
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℤ}
 
@@ -564,7 +566,11 @@ lemma det_ne_zero : M.det ≠ 0 := by
   obtain ⟨v, hv, hMv⟩ := exists_mulVec_eq_zero_iff.mpr h
   simpa [hMv] using hM.exists_mul_mulVec_pos hv
 
-protected theorem submatrix {κ : Type*} [Fintype κ] [DecidableEq κ] {f : κ → ι} (hf : Injective f) :
+section Submatrix
+
+variable {κ : Type*} [Fintype κ] [DecidableEq κ]
+
+protected theorem submatrix {f : κ → ι} (hf : Injective f) :
     (M.submatrix f f).IsFiniteCartan where
   diag i := hM.diag (f i)
   offDiag_nonpos i j h := hM.offDiag_nonpos (f i) (f j) (hf.ne h)
@@ -580,10 +586,6 @@ protected theorem submatrix {κ : Type*} [Fintype κ] [DecidableEq κ] {f : κ �
     convert h y (fun h0 ↦ hx <| by simp [← hy, h0]) using 1
     simp only [dotProduct_diagonal_mul_mulVec, hmul]
     exact Fintype.sum_of_injective f hf _ _ (by aesop) (by aesop)
-
-section Submatrix
-
-variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 
 /-- A relabelling of a finite Cartan matrix is a finite Cartan matrix. -/
 protected lemma reindex (e : ι ≃ κ) : (M.reindex e e).IsFiniteCartan :=
