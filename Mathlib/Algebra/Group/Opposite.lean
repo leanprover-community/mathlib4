@@ -136,7 +136,7 @@ instance instCancelCommMonoid [CancelCommMonoid α] : CancelCommMonoid αᵐᵒ�
   toCommMonoid := instCommMonoid
   __ := instLeftCancelMonoid
 
-@[to_additive AddOpposite.instSubNegMonoid]
+@[to_additive]
 instance instDivInvMonoid [DivInvMonoid α] : DivInvMonoid αᵐᵒᵖ where
   toMonoid := instMonoid
   toInv := instInv
