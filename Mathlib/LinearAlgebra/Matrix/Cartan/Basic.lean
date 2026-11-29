@@ -218,16 +218,9 @@ theorem D_submatrix_swap [n.AtLeastTwo] (e : Equiv.Perm (Fin n)) (he₀ : e 0 = 
     (he : ∀ i, 2 ≤ i.val → e i = i) :
     (D n).submatrix e e = D n := by
   have h1 : 1 % n = 1 := Nat.mod_eq_of_lt Nat.AtLeastTwo.one_lt
-  have key (i : Fin n) : (i : ℕ) < 2 ∧ (e i : ℕ) = 1 - i ∨ 2 ≤ (i : ℕ) ∧ e i = i := by
-    obtain rfl | rfl | h : i = 0 ∨ i = 1 ∨ 2 ≤ i.val := by grind
-    · simp [he₀, h1]
-    · simp [he₁, h1]
-    · exact .inr ⟨h, he i h⟩
   ext i j
-  have := key i
-  have := key j
   simp only [D, submatrix_apply, of_apply, Fin.ext_iff]
-  split_ifs <;> lia
+  grind
 
 /-! ### Small cases -/
 
