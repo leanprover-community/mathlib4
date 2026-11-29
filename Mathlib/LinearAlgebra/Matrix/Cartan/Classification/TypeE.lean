@@ -31,15 +31,19 @@ namespace Matrix
 
 /-- `u = 3`, the center: four bonds at the center. -/
 private lemma not_isFiniteCartan_addLeaf_E_three {n : ℕ} {u : Fin n} {a b : ℤ} (hn : 6 ≤ n)
-    (hu : u.val = 3) (hab : IsBond a b) : ¬ (addLeaf (E n) u a b).IsFiniteCartan := fun h ↦ by
+    (hu : u.val = 3)
+    (hab : (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ))) :
+    ¬ (addLeaf (E n) u a b).IsFiniteCartan := fun h ↦ by
   have := h.bonds_lt_four u.castSucc [Fin.castSucc ⟨1, by lia⟩, Fin.castSucc ⟨2, by lia⟩,
     Fin.castSucc ⟨4, by lia⟩, Fin.last n] (by simp [Fin.ext_iff, List.nodup_cons]; lia)
   simp [-Fin.castSucc_mk, E, Fin.ext_iff, hu] at this
-  linarith [hab.one_le_mul]
+  linarith [one_le_mul_of_mem hab]
 
 /-- `u = 2`: the path `2, 3` has four outgoing bonds (to `0`, the leaf, `1` and `4`). -/
 private lemma not_isFiniteCartan_addLeaf_E_two {n : ℕ} {u : Fin n} {a b : ℤ} (hn : 6 ≤ n)
-    (hu : u.val = 2) (hab : IsBond a b) : ¬ (addLeaf (E n) u a b).IsFiniteCartan := fun h ↦ by
+    (hu : u.val = 2)
+    (hab : (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ))) :
+    ¬ (addLeaf (E n) u a b).IsFiniteCartan := fun h ↦ by
   have := h.path_bonds_lt_four ![Fin.castSucc ⟨2, by lia⟩, Fin.castSucc ⟨3, by lia⟩]
     (injective_pair_iff_ne.mpr (by simp [Fin.ext_iff]))
     (by simp [-Fin.castSucc_mk, E])
@@ -48,12 +52,13 @@ private lemma not_isFiniteCartan_addLeaf_E_two {n : ℕ} {u : Fin n} {a b : ℤ}
     (by simp [Fin.ext_iff, List.nodup_cons]; lia)
     (by rintro ⟨t, _⟩ hp ⟨i, rfl⟩; fin_cases i <;> simp [-Fin.castSucc_mk] at hp)
   simp [-Fin.castSucc_mk, E, Fin.ext_iff, hu] at this
-  linarith [hab.one_le_mul]
+  linarith [one_le_mul_of_mem hab]
 
 /-- `4 ≤ u ≤ n - 2`: the path `3, …, u` has four outgoing bonds (to `1`, `2`, `u + 1` and the
 leaf). -/
 private lemma not_isFiniteCartan_addLeaf_E_long_arm {n : ℕ} {u : Fin n} {a b : ℤ}
-    (hu₁ : 4 ≤ u.val) (hu₂ : u.val + 2 ≤ n) (hab : IsBond a b) :
+    (hu₁ : 4 ≤ u.val) (hu₂ : u.val + 2 ≤ n)
+    (hab : (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ))) :
     ¬ (addLeaf (E n) u a b).IsFiniteCartan := fun h ↦ by
   have := h.path_bonds_lt_four (k := u - 3) (fun t ↦ Fin.castSucc ⟨3 + t, by lia⟩)
     (fun s t hst ↦ by simpa [Fin.ext_iff] using hst)
@@ -64,7 +69,7 @@ private lemma not_isFiniteCartan_addLeaf_E_long_arm {n : ℕ} {u : Fin n} {a b :
     (by rintro ⟨t, _⟩ hp ⟨i, rfl⟩; simp [-Fin.castSucc_mk] at hp; lia)
   simp [-Fin.castSucc_mk, E, Fin.ext_iff, show 3 + (u.val - 3) = u by lia,
     show 2 ≤ u.val by lia] at this
-  linarith [hab.one_le_mul]
+  linarith [one_le_mul_of_mem hab]
 
 /-- `u = 0`, multiple bond: the path `0, 2, 3` has four outgoing bonds (to the leaf, `1` and
 `4`). -/
@@ -158,21 +163,23 @@ private lemma not_isFiniteCartan_addLeaf_E_eight_last :
 /-- Attaching a leaf to `E₆`, `E₇` or `E₈` gives a matrix of Dynkin type (`E₇` or `E₈`) whenever
 it gives a finite Cartan matrix. -/
 theorem IsFiniteCartan.hasDynkinType_addLeaf_E {n : ℕ} {u : Fin n} {a b : ℤ}
-    (h : (addLeaf (E n) u a b).IsFiniteCartan) (hab : IsBond a b) (hn : n = 6 ∨ n = 7 ∨ n = 8) :
+    (h : (addLeaf (E n) u a b).IsFiniteCartan)
+    (hab : (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ)))
+    (hn : n = 6 ∨ n = 7 ∨ n = 8) :
     (addLeaf (E n) u a b).HasDynkinType := by
   have hn6 : 6 ≤ n := by lia
   have := u.isLt
   obtain hu | hu | hu | hu | hu | hu : u.val = 0 ∨ u.val = 1 ∨ u.val = 2 ∨ u.val = 3 ∨
       4 ≤ u.val ∧ u.val + 2 ≤ n ∨ u.val + 1 = n := by lia
   -- `u = 0`: `E₇` for `n = 6`, affine `E₇` for `n = 7, 8`, four bonds on `0, 2, 3` if multiple
-  · obtain ⟨rfl, rfl⟩ | hm := hab.eq_neg_one_or_two_le_mul
+  · obtain ⟨rfl, rfl⟩ | hm := eq_neg_one_or_two_le_mul_of_mem hab
     · obtain rfl | hn := hn
       · obtain rfl : u = 0 := Fin.ext hu
         exact .of_eq_submatrix _ addLeaf_E_six_zero_eq hasDynkinType_E_seven
       · exact (not_isFiniteCartan_addLeaf_E_zero hn hu h).elim
     · exact (not_isFiniteCartan_addLeaf_E_zero_of_two_le_mul hn6 hu hm h).elim
   -- `u = 1`: affine `E₆`, or four bonds on `1, 3` if multiple
-  · obtain ⟨rfl, rfl⟩ | hm := hab.eq_neg_one_or_two_le_mul
+  · obtain ⟨rfl, rfl⟩ | hm := eq_neg_one_or_two_le_mul_of_mem hab
     · exact (not_isFiniteCartan_addLeaf_E_one hn hu h).elim
     · exact (not_isFiniteCartan_addLeaf_E_one_of_two_le_mul hn6 hu hm h).elim
   -- `u = 2`: four bonds on `2, 3`
@@ -182,7 +189,7 @@ theorem IsFiniteCartan.hasDynkinType_addLeaf_E {n : ℕ} {u : Fin n} {a b : ℤ}
   -- `4 ≤ u ≤ n - 2`: four bonds on `3, …, u`
   · exact (not_isFiniteCartan_addLeaf_E_long_arm hu.1 hu.2 hab h).elim
   -- `u = n - 1`: `E₇`, `E₈`, affine `E₈`, or four bonds on `3, …, n - 1` if multiple
-  · obtain ⟨rfl, rfl⟩ | hm := hab.eq_neg_one_or_two_le_mul
+  · obtain ⟨rfl, rfl⟩ | hm := eq_neg_one_or_two_le_mul_of_mem hab
     · obtain rfl | rfl | rfl := hn
       · obtain rfl : u = 5 := Fin.ext (by simp; lia)
         exact .of_eq_submatrix _ addLeaf_E_six_last_eq hasDynkinType_E_seven

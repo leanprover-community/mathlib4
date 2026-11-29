@@ -107,8 +107,9 @@ lemma hasDynkinType_of_leaf {u v : ι} (huv : u ≠ v) (hu : M u v ≠ 0)
     (honly : ∀ w, w ≠ v → w ≠ u → M w v = 0) {k : ℕ} {K : Matrix (Fin k) (Fin k) ℤ}
     (e : ({v}ᶜ : Set ι) ≃ Fin k)
     (he : (M.submatrix ((↑) : ({v}ᶜ : Set ι) → ι) (↑)).reindex e e = K)
-    (hstep : ∀ u' a b, IsBond a b → (addLeaf K u' a b).IsFiniteCartan →
-      (addLeaf K u' a b).HasDynkinType) :
+    (hstep : ∀ u' a b,
+      (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ)) →
+      (addLeaf K u' a b).IsFiniteCartan → (addLeaf K u' a b).HasDynkinType) :
     M.HasDynkinType := by
   have hne (j : Fin k) : (e.symm j : ι) ≠ v := (e.symm j).property
   let E : ι ≃ Fin (k + 1) :=
@@ -139,7 +140,7 @@ lemma hasDynkinType_of_leaf {u v : ι} (huv : u ≠ v) (hu : M u v ≠ 0)
       · rw [honly _ (hne i) (mt (hiff i).mp h)]
     · simp [hE, hKe]
   exact HasDynkinType.of_reindex E (hME ▸ hstep _ _ _
-    ((hM.apply_cases huv).resolve_left fun h ↦ hu h.1) (hME ▸ hM.reindex E))
+    (by simpa [hu] using hM.pair_apply_apply_mem_set huv) (hME ▸ hM.reindex E))
 
 /-- An index `v` is joined to at most one other index, provided the rest has `‖∑ εᵢ‖ ≤ 1`: two
 neighbours `u, w` would give `‖∑ εᵢ‖² ≤ 1 + 1 + 2 (εᵤ + ε_w, ε_v) ≤ 0`. -/
