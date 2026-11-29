@@ -202,6 +202,16 @@ lemma leftMulResidual_inf {α : Type*} [Mul α] [SemilatticeInf α] [HasMulResid
 lemma rightMulResidual_inf {α : Type*} [Mul α] [SemilatticeInf α] [HasMulResidual α] {a b c : α} :
   a ⇨ᵣ b ⊓ c = (a ⇨ᵣ b) ⊓ (a ⇨ᵣ c) := (mul_right_gc a).u_inf
 
+@[to_additive]
+lemma sup_leftMulResidual {α : Type*} [Mul α] [Lattice α] [HasMulResidual α] {a b c : α} :
+    a ⊔ b ⇨ₗ c = (a ⇨ₗ c) ⊓ (b ⇨ₗ c) :=
+  eq_of_forall_le_iff <| by simp [le_leftMulResidual_iff, mul_sup]
+
+@[to_additive]
+lemma sup_rightMulResidual {α : Type*} [Mul α] [Lattice α] [HasMulResidual α] {a b c : α} :
+    a ⊔ b ⇨ᵣ c = (a ⇨ᵣ c) ⊓ (b ⇨ᵣ c) :=
+  eq_of_forall_le_iff <| by simp [le_rightMulResidual_iff, sup_mul]
+
 variable {ι α : Type*} [Mul α] [CompleteLattice α] [HasMulResidual α]
 
 @[to_additive]
@@ -231,6 +241,22 @@ lemma leftMulResidual_iInf {a : α} {f : ι → α} : a ⇨ₗ ⨅ i, f i = ⨅ 
 @[to_additive]
 lemma rightMulResidual_iInf {a : α} {f : ι → α} : a ⇨ᵣ ⨅ i, f i = ⨅ i, a ⇨ᵣ f i :=
   (mul_right_gc a).u_iInf
+
+@[to_additive]
+lemma sSup_leftMulResidual {a : α} {s : Set α} : sSup s ⇨ₗ a = ⨅ b ∈ s, b ⇨ₗ a :=
+  eq_of_forall_le_iff <| by simp [le_leftMulResidual_iff, mul_sSup]
+
+@[to_additive]
+lemma sSup_rightMulResidual {a : α} {s : Set α} : sSup s ⇨ᵣ a = ⨅ b ∈ s, b ⇨ᵣ a :=
+  eq_of_forall_le_iff <| by simp [le_rightMulResidual_iff, sSup_mul]
+
+@[to_additive]
+lemma iSup_leftMulResidual {a : α} {f : ι → α} : (⨆ i, f i) ⇨ₗ a = ⨅ i, f i ⇨ₗ a :=
+  eq_of_forall_le_iff <| by simp [le_leftMulResidual_iff, mul_iSup]
+
+@[to_additive]
+lemma iSup_rightMulResidual {a : α} {f : ι → α} : (⨆ i, f i) ⇨ᵣ a = ⨅ i, f i ⇨ᵣ a :=
+  eq_of_forall_le_iff <| by simp [le_rightMulResidual_iff, iSup_mul]
 
 omit [HasMulResidual α] in
 @[to_additive]
