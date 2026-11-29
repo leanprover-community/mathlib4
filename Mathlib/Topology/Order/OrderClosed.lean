@@ -404,13 +404,17 @@ section Preorder
 
 variable [TopologicalSpace α] [Preorder α] [t : OrderClosedTopology α]
 
+theorem OrderEmbedding.orderClosedTopology [TopologicalSpace β] [Preorder β]
+    (e : β ↪o α) (he : Continuous e) : OrderClosedTopology β := by
+  constructor
+  have hprod : Continuous (Prod.map e e) := he.prodMap he
+  have hpreimage := t.isClosed_le'.preimage hprod
+  simpa [Set.preimage, e.le_iff_le] using hpreimage
+
 namespace Subtype
 
--- todo: add `OrderEmbedding.orderClosedTopology`
 instance {p : α → Prop} : OrderClosedTopology (Subtype p) :=
-  have : Continuous fun p : Subtype p × Subtype p => ((p.fst : α), (p.snd : α)) :=
-    continuous_subtypeVal.prodMap continuous_subtypeVal
-  OrderClosedTopology.mk (t.isClosed_le'.preimage this)
+  (OrderEmbedding.subtype p).orderClosedTopology continuous_subtypeVal
 
 end Subtype
 
