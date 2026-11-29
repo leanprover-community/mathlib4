@@ -126,9 +126,10 @@ variable {F E} in
 /-- If a finite Galois extension `E/F` embeds into `L`, then there are exactly `finrank F E`
 embeddings of `E` into `L`. -/
 theorem card_algHom_eq_finrank {L : Type*} [Field L] [Algebra F L] [FiniteDimensional F E]
-    [IsGalois F E] (φ : E →ₐ[F] L) :
+    [IsGalois F E] [Nonempty (E →ₐ[F] L)] :
     Nat.card (E →ₐ[F] L) = finrank F E :=
-  AlgHom.natCard_of_splits _ _ _ fun x ↦ Polynomial.Splits.of_algHom (splits F x) φ
+  AlgHom.natCard_of_splits _ _ _ fun x ↦
+    Polynomial.Splits.of_algHom (splits F x) (Classical.arbitrary (E →ₐ[F] L))
 
 /-- A galois extension with finite galois group is finite dimensional.
 The dimension is then equal to the order of the galois group via `IsGalois.card_aut_eq_finrank`. -/
