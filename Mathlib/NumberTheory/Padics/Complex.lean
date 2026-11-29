@@ -14,6 +14,9 @@ public import Mathlib.Topology.Algebra.Valued.ValuedField
 import Mathlib.Analysis.Normed.Field.Baire
 import Mathlib.Analysis.Normed.Field.Dense
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The field `ℂ_[p]` of `p`-adic complex numbers.
 
@@ -22,6 +25,7 @@ an algebraic closure of `ℚ_[p]`. We endow `ℂ_[p]` with both a normed field a
 structure, induced by the unique extension of the `p`-adic norm to `ℂ_[p]`.
 
 ## Main Definitions
+
 * `PadicAlgCl p` : the algebraic closure of `ℚ_[p]`.
 * `PadicComplex p` : the type of `p`-adic complex numbers, denoted by `ℂ_[p]`.
 * `PadicComplexInt p` : the ring of integers of `ℂ_[p]`.
@@ -115,7 +119,7 @@ instance : RankOne (PadicAlgCl.valued p).v where
   strictMono' := embedding_strictMono
   exists_val_nontrivial := by
     use p
-    have hp : Nat.Prime p := hp.1
+    have hp : Nat.Prime p := hp.out
     simp only [valuation_p, one_div, ne_eq, inv_eq_zero, Nat.cast_eq_zero, inv_eq_one,
       Nat.cast_eq_one]
     exact ⟨hp.ne_zero, hp.ne_one⟩
@@ -173,7 +177,7 @@ theorem valuation_extends (x : PadicAlgCl p) : Valued.v (x : ℂ_[p]) = Valued.v
 
 theorem coe_eq (x : PadicAlgCl p) : (x : ℂ_[p]) = algebraMap (PadicAlgCl p) ℂ_[p] x := rfl
 
-@[simp] theorem coe_zero : ((0 : PadicAlgCl p) : ℂ_[p]) = 0 := rfl
+theorem coe_zero : ((0 : PadicAlgCl p) : ℂ_[p]) = 0 := rfl
 
 instance : IsScalarTower ℚ_[p] (PadicAlgCl p) ℂ_[p] := IsScalarTower.of_algebraMap_eq (congrFun rfl)
 
@@ -195,7 +199,7 @@ instance : RankOne (PadicComplex.valued p).v where
   strictMono' := embedding_strictMono
   exists_val_nontrivial := by
     use p
-    have hp : Nat.Prime p := hp.1
+    have hp : Nat.Prime p := hp.out
     simp only [valuation_p, one_div, ne_eq, inv_eq_zero, Nat.cast_eq_zero, inv_eq_one,
       Nat.cast_eq_one]
     exact ⟨hp.ne_zero, hp.ne_one⟩
