@@ -199,7 +199,7 @@ variable {r} {s : RelSeries r} {x : α}
 lemma nonempty_of_infiniteDimensional [r.InfiniteDimensional] : Nonempty α :=
   ⟨RelSeries.withLength r 0 0⟩
 
-@[deprecated inferInstance (since := "2026-08-21")]
+@[deprecated inferInstance +typeChanged (since := "2026-11-28")]
 lemma nonempty_of_finiteDimensional [r.FiniteDimensional] [Nonempty α] : Nonempty α :=
   inferInstance
 
@@ -856,7 +856,7 @@ protected noncomputable def withLength [InfiniteDimensionalOrder α] (n : ℕ) :
 lemma nonempty_of_infiniteDimensionalOrder [InfiniteDimensionalOrder α] : Nonempty α :=
   ⟨LTSeries.withLength α 0 0⟩
 
-@[deprecated inferInstance (since := "2026-08-21")]
+@[deprecated inferInstance +typeChanged (since := "2026-11-28")]
 lemma nonempty_of_finiteDimensionalOrder [FiniteDimensionalOrder α] [Nonempty α] : Nonempty α :=
   inferInstance
 

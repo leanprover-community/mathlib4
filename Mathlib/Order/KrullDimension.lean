@@ -913,7 +913,7 @@ lemma finiteDimensionalOrder_iff_krullDim_ne_bot_and_top :
 lemma krullDim_ne_bot_of_nonempty [Nonempty α] : krullDim α ≠ ⊥ :=
   krullDim_ne_bot_iff.mpr ‹_›
 
-@[deprecated (since := "2026-08-21")]
+@[deprecated (since := "2026-11-28")]
 alias krullDim_ne_bot_of_finiteDimensionalOrder := krullDim_ne_bot_of_nonempty
 
 lemma krullDim_ne_top_of_finiteDimensionalOrder [FiniteDimensionalOrder α] : krullDim α ≠ ⊤ :=

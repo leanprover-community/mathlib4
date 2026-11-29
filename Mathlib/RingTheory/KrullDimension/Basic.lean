@@ -96,7 +96,7 @@ lemma finiteRingKrullDim_iff_ne_bot_and_top :
 lemma Nontrivial.of_nonempty_primeSpectrum [Nonempty (PrimeSpectrum R)] : Nontrivial R :=
   PrimeSpectrum.nonempty_iff_nontrivial.mp ‹_›
 
-@[deprecated (since := "2026-08-21")]
+@[deprecated (since := "2026-11-28")]
 alias Nontrivial.of_finiteRingKrullDim := Nontrivial.of_nonempty_primeSpectrum
 
 section Zero
