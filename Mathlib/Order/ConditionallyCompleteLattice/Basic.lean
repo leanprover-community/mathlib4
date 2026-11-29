@@ -61,8 +61,8 @@ attribute [instance 100] ConditionallyCompleteLinearOrderBot.toOrderBot
 on the properties of sInf and sSup in a complete lattice. -/
 instance (priority := 100) CompleteLattice.toConditionallyCompleteLattice [CompleteLattice α] :
     ConditionallyCompleteLattice α where
-  exists_isLUB_cond _ _ _ := ⟨_, isLUB_sSup _⟩
-  exists_isGLB_cond _ _ _ := ⟨_, isGLB_sInf _⟩
+  exists_isLUB_of_nonempty_bddAbove _ _ _ := ⟨_, isLUB_sSup _⟩
+  exists_isGLB_of_nonempty_bddBelow _ _ _ := ⟨_, isGLB_sInf _⟩
 
 -- see Note [lower instance priority]
 instance (priority := 100) CompleteLinearOrder.toConditionallyCompleteLinearOrderBot {α : Type*}
@@ -76,8 +76,10 @@ namespace OrderDual
 
 instance instConditionallyCompleteLattice (α : Type*) [ConditionallyCompleteLattice α] :
     ConditionallyCompleteLattice αᵒᵈ where
-  exists_isLUB_cond := ConditionallyCompleteLattice.exists_isGLB_cond (α := α)
-  exists_isGLB_cond := ConditionallyCompleteLattice.exists_isLUB_cond (α := α)
+  exists_isLUB_of_nonempty_bddAbove :=
+    ConditionallyCompleteLattice.exists_isGLB_of_nonempty_bddBelow (α := α)
+  exists_isGLB_of_nonempty_bddBelow :=
+    ConditionallyCompleteLattice.exists_isLUB_of_nonempty_bddAbove (α := α)
 
 instance (α : Type*) [ConditionallyCompleteLinearOrder α] :
     ConditionallyCompleteLinearOrder αᵒᵈ where
@@ -94,7 +96,8 @@ variable [ConditionallyCompleteLattice α] {s t : Set α} {a b : α}
 
 @[to_dual]
 theorem isLUB_csSup (hn : s.Nonempty) (hb : BddAbove s := by bddDefault) : IsLUB s (sSup s) :=
-  exists_isLUB_iff_isLUB_sSup.mp (ConditionallyCompleteLattice.exists_isLUB_cond _ hn hb)
+  exists_isLUB_iff_isLUB_sSup.mp <|
+    ConditionallyCompleteLattice.exists_isLUB_of_nonempty_bddAbove _ hn hb
 
 @[to_dual csInf_le]
 theorem le_csSup (h₁ : BddAbove s) (h₂ : a ∈ s) : a ≤ sSup s :=
@@ -243,9 +246,9 @@ end ConditionallyCompleteLattice
 
 instance Pi.conditionallyCompleteLattice {ι : Type*} {α : ι → Type*}
     [∀ i, ConditionallyCompleteLattice (α i)] : ConditionallyCompleteLattice (∀ i, α i) where
-  exists_isLUB_cond _ hn hb :=
+  exists_isLUB_of_nonempty_bddAbove _ hn hb :=
     ⟨_, isLUB_pi.mpr fun _ ↦ isLUB_csSup (hn.image _) ((monotone_eval _).map_bddAbove hb)⟩
-  exists_isGLB_cond _ hn hb :=
+  exists_isGLB_of_nonempty_bddBelow _ hn hb :=
     ⟨_, isGLB_pi.mpr fun _ ↦ isGLB_csInf (hn.image _) ((monotone_eval _).map_bddBelow hb)⟩
 
 section ConditionallyCompleteLinearOrder

@@ -45,9 +45,9 @@ instance : ConditionallyCompleteLinearOrder ℤ where
   isGLB_sInf_of_isGLB s _ h := by
     rw [dite_eq_left ⟨h.nonempty, h.bddBelow⟩]
     exact (isLeast_coe_leastOfBdd _ _ h.nonempty).isGLB
-  exists_isLUB_cond _ hn hb :=
+  exists_isLUB_of_nonempty_bddAbove _ hn hb :=
     ⟨greatestOfBdd hb.choose hb.choose_spec hn, (isGreatest_coe_greatestOfBdd _ _ hn).isLUB⟩
-  exists_isGLB_cond _ hn hb :=
+  exists_isGLB_of_nonempty_bddBelow _ hn hb :=
     ⟨leastOfBdd hb.choose hb.choose_spec hn, (isLeast_coe_leastOfBdd _ _ hn).isGLB⟩
   csSup_of_not_bddAbove := fun s hs ↦ by simp [hs]
   csInf_of_not_bddBelow := fun s hs ↦ by simp [hs]

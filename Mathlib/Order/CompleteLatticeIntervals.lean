@@ -139,8 +139,10 @@ noncomputable abbrev subsetConditionallyCompleteLinearOrder [Inhabited s]
     ConditionallyCompleteLinearOrder s :=
   { DistribLattice.toLattice, (inferInstance : LinearOrder s),
       OrderSupSet.chooseBot (default : s), OrderInfSet.chooseTop (default : s) with
-    exists_isLUB_cond _ ht h_bdd := ⟨_, Subtype.isLUB_of_csSup_image_mem ht h_bdd (h_Sup ht h_bdd)⟩
-    exists_isGLB_cond _ ht h_bdd := ⟨_, Subtype.isGLB_of_csInf_image_mem ht h_bdd (h_Inf ht h_bdd)⟩
+    exists_isLUB_of_nonempty_bddAbove _ ht h_bdd :=
+      ⟨_, Subtype.isLUB_of_csSup_image_mem ht h_bdd (h_Sup ht h_bdd)⟩
+    exists_isGLB_of_nonempty_bddBelow _ ht h_bdd :=
+      ⟨_, Subtype.isGLB_of_csInf_image_mem ht h_bdd (h_Inf ht h_bdd)⟩
     csSup_of_not_bddAbove _ ht :=
       OrderSupSet.chooseBot_sSup_of_not_exists (ht ·.choose_spec.bddAbove)
     csInf_of_not_bddBelow _ ht :=

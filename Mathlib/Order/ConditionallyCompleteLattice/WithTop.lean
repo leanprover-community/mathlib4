@@ -284,8 +284,8 @@ gives a conditionally complete lattice -/
 gives a conditionally complete lattice -/]
 instance WithTop.conditionallyCompleteLattice {α : Type*}
     [ConditionallyCompleteLattice α] : ConditionallyCompleteLattice (WithTop α) where
-  exists_isLUB_cond _ hS _ := ⟨_, WithTop.isLUB_sSup' hS⟩
-  exists_isGLB_cond _ _ hS := ⟨_, WithTop.isGLB_sInf' hS⟩
+  exists_isLUB_of_nonempty_bddAbove _ hS _ := ⟨_, WithTop.isLUB_sSup' hS⟩
+  exists_isGLB_of_nonempty_bddBelow _ _ hS := ⟨_, WithTop.isGLB_sInf' hS⟩
 
 @[to_dual]
 instance [CompleteLattice α] : CompleteLattice (WithTop α) where

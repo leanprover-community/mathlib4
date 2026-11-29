@@ -74,9 +74,9 @@ instance [Preorder R] [OrderInfSet R] : OrderInfSet (MinTropical R) where
 
 @[to_dual]
 instance [ConditionallyCompleteLattice R] : ConditionallyCompleteLattice (MinTropical R) where
-  exists_isLUB_cond s hn hb := ⟨sSup s,
+  exists_isLUB_of_nonempty_bddAbove s hn hb := ⟨sSup s,
     .of_image untrop_le_iff <| isLUB_csSup (hn.image _) (untrop_monotone.map_bddAbove hb)⟩
-  exists_isGLB_cond s hn hb := ⟨sInf s,
+  exists_isGLB_of_nonempty_bddBelow s hn hb := ⟨sInf s,
     .of_image untrop_le_iff <| isGLB_csInf (hn.image _) (untrop_monotone.map_bddBelow hb)⟩
 
 instance [ConditionallyCompleteLinearOrder R] : ConditionallyCompleteLinearOrder (MinTropical R) :=

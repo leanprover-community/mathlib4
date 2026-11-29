@@ -49,13 +49,13 @@ hold in both worlds, sometimes with additional assumptions of nonemptiness or
 boundedness. -/
 class ConditionallyCompleteLattice (α : Type*) extends Lattice α, OrderSupSet α, OrderInfSet α where
   /-- Every nonempty subset which is bounded above has a least upper bound. -/
-  exists_isLUB_cond : ∀ s : Set α, s.Nonempty → BddAbove s → ∃ a, IsLUB s a
+  exists_isLUB_of_nonempty_bddAbove : ∀ s : Set α, s.Nonempty → BddAbove s → ∃ a, IsLUB s a
   /-- Every nonempty subset which is bounded below has a greatest lower bound. -/
-  exists_isGLB_cond : ∀ s : Set α, s.Nonempty → BddBelow s → ∃ a, IsGLB s a
+  exists_isGLB_of_nonempty_bddBelow : ∀ s : Set α, s.Nonempty → BddBelow s → ∃ a, IsGLB s a
 
 attribute [to_dual self (reorder := 3 4, 5 6)] ConditionallyCompleteLattice.mk
 attribute [to_dual existing] ConditionallyCompleteLattice.toOrderSupSet
-attribute [to_dual existing] ConditionallyCompleteLattice.exists_isLUB_cond
+attribute [to_dual existing] ConditionallyCompleteLattice.exists_isLUB_of_nonempty_bddAbove
 
 /-- A conditionally complete linear order is a linear order in which
 every nonempty subset which is bounded above has a supremum, and
@@ -152,8 +152,8 @@ def conditionallyCompleteLatticeOfsSup (α : Type*) [H1 : PartialOrder α] [H2 :
         (insert_nonempty _ _).bddAbove_lowerBounds (bddBelow_pair a b))
     toOrderSupSet := inferInstance
     toOrderInfSet := .ofOrderSupSet
-    exists_isLUB_cond _ hn hb := ⟨_, isLUB_sSup _ hb hn⟩
-    exists_isGLB_cond _ hn hb :=
+    exists_isLUB_of_nonempty_bddAbove _ hn hb := ⟨_, isLUB_sSup _ hb hn⟩
+    exists_isGLB_of_nonempty_bddBelow _ hn hb :=
       ⟨_, isLUB_lowerBounds.mp (isLUB_sSup _ hn.bddAbove_lowerBounds hb)⟩ }
 
 /-- A version of `conditionallyCompleteLatticeOfsSup` when we already know that `α` is a lattice.
