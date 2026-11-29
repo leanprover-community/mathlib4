@@ -151,4 +151,8 @@ theorem irreducible_X_pow_sub_C_iff_of_prime {p : ℕ} (hp : p.Prime) {a : K} :
 @[deprecated (since := "2026-10-29")]
 alias X_pow_sub_C_irreducible_iff_of_prime := irreducible_X_pow_sub_C_iff_of_prime
 
+theorem irreducible_X_sq_sub_C_iff_not_isSquare {a : K} :
+    Irreducible (X ^ 2 - C a) ↔ ¬IsSquare a := by
+  rw [irreducible_X_pow_sub_C_iff_of_prime Nat.prime_two, not_isSquare_iff_forall_sq_ne]
+
 end Irreducible
