@@ -748,20 +748,17 @@ lemma mul_lt_four {i j : ι} (hij : i ≠ j) : M i j * M j i < 4 := by
 lemma mul_nonneg_of_ne {i j : ι} (hij : i ≠ j) : 0 ≤ M i j * M j i :=
   mul_nonneg_of_nonpos_of_nonpos (hM.offDiag_nonpos i j hij) (hM.offDiag_nonpos j i hij.symm)
 
-/-- Two distinct indices are either not joined, or joined by one of the five bonds. -/
-lemma apply_cases {i j : ι} (hij : i ≠ j) :
-    M i j = 0 ∧ M j i = 0 ∨ CartanMatrix.IsBond (M i j) (M j i) := by
+lemma pair_apply_apply_mem_set {i j : ι} (hij : i ≠ j) :
+    (M i j, M j i) ∈ ({(0, 0), (-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set _) := by
   have h₁ := hM.offDiag_nonpos i j hij
   have h₂ := hM.offDiag_nonpos j i hij.symm
   have h₃ := hM.mul_lt_four hij
   obtain h | h := eq_or_ne (M i j) 0
-  · exact .inl ⟨h, (hM.zero_comm i j).mp h⟩
+  · simp [h, (hM.zero_comm i j).mp h]
   have h' : M j i ≠ 0 := by simpa [hM.zero_comm] using h
   have : -3 ≤ M i j := by nlinarith [show M j i ≤ -1 by lia]
   have : -3 ≤ M j i := by nlinarith [show M i j ≤ -1 by lia]
-  right
-  rw [CartanMatrix.isBond_iff, Set.mem_Icc, Set.mem_Icc]
-  interval_cases M i j <;> interval_cases M j i <;> lia
+  interval_cases M i j <;> interval_cases M j i <;> first | decide | lia
 
 end Matrix.IsFiniteCartan
 
