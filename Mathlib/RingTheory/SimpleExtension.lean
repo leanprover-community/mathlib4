@@ -3,11 +3,13 @@ Copyright (c) 2026 Artie Khovanov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Artie Khovanov
 -/
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.FieldTheory.Minpoly.Finite
-import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-import Mathlib.Tactic.DepRewrite
+module
+
+public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.FieldTheory.Minpoly.Finite
+public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+public import Mathlib.Tactic.DepRewrite
 
 /-!
 # Integral generators for an algebra
