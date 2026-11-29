@@ -20,14 +20,7 @@ public meta section
 namespace Mathlib.Tactic.ByCases
 open Lean.Parser.Tactic
 
-/--
-`by_cases! h : p` runs the `by_cases h : p` tactic, followed by
-`push Not at h` in the second subgoal. For example,
-- `by_cases! h : a < b` creates one goal with hypothesis `h : a < b` and
-  another with `h : b ≤ a`.
-- `by_cases! h : a ≠ b` creates one goal with hypothesis `h : a ≠ b` and
-  another with `h : a = b`.
--/
+@[tactic_alt «tacticBy_cases_:_»]
 syntax (name := byCases!) "by_cases! " optConfig (atomic(ident " : "))? term : tactic
 
 local elab "try_push_not_at" cfg:optConfig ppSpace h:ident : tactic => do
