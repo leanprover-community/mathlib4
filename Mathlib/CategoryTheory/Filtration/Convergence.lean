@@ -331,7 +331,7 @@ lemma isIso_natTrans_of_isIso_quotientFunctor_pred_le
   | pred k hkj _ =>
     exact φ.isIso_quotientFunctor_comp_map _ (homOfLE hkj) _ rfl (h _)
 
-lemma isIso_of_isIso_quotientFunctor_pred_le
+lemma isIso_of_isIso_mapGr
     [IsCodirectedOrder J] [PredOrder J] [IsPredArchimedean J] [Abelian C] [F.IsStronglyConvergent]
     [G.IsStronglyConvergent]
     (h : ∀ (i : J) (_ : ¬ IsMin i), IsIso (φ.mapGr i)) :
@@ -342,14 +342,14 @@ end
 
 end Hom
 
-lemma isZero_of_isZero_quotientFunctor_pred_le
+lemma isZero_of_isZero_gr
     [IsCodirectedOrder J] [PredOrder J] [IsPredArchimedean J] [Abelian C]
     (F : FilteredObject C J) [F.IsStronglyConvergent]
     (h : ∀ (j : J) (_ : ¬ IsMin j), IsZero (F.gr j)) :
     IsZero F := by
   let Z : FilteredObject C J := FilteredObject.const.obj 0
   have : Z.IsStronglyConvergent := .of_isZero (isZero_zero C)
-  have := Hom.isIso_of_isIso_quotientFunctor_pred_le (0 : F ⟶ Z)
+  have := Hom.isIso_of_isIso_mapGr (0 : F ⟶ Z)
     (fun j hj ↦ IsZero.isIso (h j hj) (Functor.map_isZero _ (isZero_const_obj_zero C J)) _)
   exact IsZero.of_mono (0 : F ⟶ Z) (isZero_const_obj_zero C J)
 

@@ -272,10 +272,21 @@ noncomputable abbrev grFunctor : FilteredObject C J ⥤ C :=
 noncomputable abbrev gr (F : FilteredObject C J) (j : J) : C :=
   (grFunctor j).obj F
 
+lemma isZero_gr_of_isMin (F : FilteredObject C J) (j : J) (hj : IsMin j) :
+    IsZero (F.gr j) := by
+  have : IsIso (homOfLE (Order.pred_le j)) :=
+    ⟨homOfLE (Order.le_pred_iff_isMin.mpr hj), by simp⟩
+  exact isZero_quotientFunctor_obj ..
+
 noncomputable abbrev Hom.mapGr
     {F G : FilteredObject C J} (f : F ⟶ G) (j : J) :
     F.gr j ⟶ G.gr j :=
   (grFunctor j).map f
+
+lemma Hom.isIso_mapGr_of_isMin
+    {F G : FilteredObject C J} (f : F ⟶ G) (j : J) (hj : IsMin j) :
+    IsIso (f.mapGr j) :=
+  IsZero.isIso (F.isZero_gr_of_isMin j hj) (G.isZero_gr_of_isMin j hj) _
 
 noncomputable abbrev πGr (F : FilteredObject C J) (j : J) : F.filtration.obj j ⟶ F.gr j :=
   cokernel.π _

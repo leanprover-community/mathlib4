@@ -37,6 +37,8 @@ structure ConvergenceStripes where
   position (n : σ) (i : α n) (hi : ¬ IsMin i) : ι
   stripe_position (n : σ) (i : α n) (hi : ¬ IsMin i) : stripe (position n i hi) = n := by grind
 
+attribute [simp] ConvergenceStripes.stripe_position
+
 @[simps, implicit_reducible]
 def cohomologicalStripes :
     ConvergenceStripes (ℤ × ℤ) (fun (_ : ℤ) ↦ ℤ) where
@@ -58,7 +60,8 @@ def cohomologicalStripesNat :
 
 section
 
-variable (E : SpectralSequence C c r₀) (s : ConvergenceStripes ι α) [∀ n, PredOrder (α n)]
+variable (E E' E'' : SpectralSequence C c r₀) (s : ConvergenceStripes ι α)
+  [∀ n, PredOrder (α n)]
 
 -- how strongly it converges is a property of the filtered object `F`
 structure VeryWeaklyConvergesToInDegree (n : σ) (F : FilteredObject C (α n)) where
@@ -119,7 +122,88 @@ lemma shortExact_shortComplex (i j : α n) (pq : ι) (hj : ¬ IsMin j) (hij : Or
     (Order.pred_lt_iff_not_isMin.mpr hj) hpq)]
   exact FilteredObject.shortExact_shortComplexGr F _ j rfl
 
+section
+
+variable {E' E''} {F F' F'' : FilteredObject C (α n)}
+  {h : E.VeryWeaklyConvergesToInDegree s n F}
+  {h' : E'.VeryWeaklyConvergesToInDegree s n F'}
+  {h'' : E''.VeryWeaklyConvergesToInDegree s n F''}
+
+variable (h h') in
+structure IsHom (f : E ⟶ E') (g : F ⟶ F') : Prop where
+  comm_grIso_hom (i : α n) (pq : ι) (hi : ¬ IsMin i) (hpq : s.position n i hi = pq) :
+    g.mapGr i ≫ (h'.grIso i pq hi hpq).hom =
+      (h.grIso i pq hi hpq).hom ≫ f.mapPageInfinity pq := by cat_disch
+
+namespace IsHom
+
+attribute [reassoc] comm_grIso_hom
+
+lemma id : IsHom h h (𝟙 _) (𝟙 _) where
+
+lemma comp {f : E ⟶ E'} {g : F ⟶ F'} (φ : IsHom h h' f g)
+    {f' : E' ⟶ E''} {g' : F' ⟶ F''} (ψ : IsHom h' h'' f' g') :
+    IsHom h h'' (f ≫ f') (g ≫ g') where
+  comm_grIso_hom i pq hi hpq := by
+    have := h'.hasPageInfinityAt pq (by aesop)
+    simp only [Functor.map_comp, Category.assoc,
+      ψ.comm_grIso_hom, φ.comm_grIso_hom_assoc,
+      Hom.mapPageInfinity_comp]
+
+section
+
+variable {f : E ⟶ E'} {g : F ⟶ F'} (φ : IsHom h h' f g)
+  [IsPredArchimedean (α n)] [F.IsStronglyConvergent] [F'.IsStronglyConvergent]
+  (hφ : ∀ (pq : ι), s.stripe pq = n → IsIso (f.mapPageInfinity pq))
+
+@[simps!, implicit_reducible]
+noncomputable def mapGrArrowIso
+    (i : α n) (pq : ι) (hi : ¬ IsMin i) (hpq : s.position n i hi = pq) :
+    Arrow.mk (g.mapGr i) ≅ Arrow.mk (f.mapPageInfinity pq) :=
+  Arrow.isoMk (h.grIso i pq hi hpq) (h'.grIso i pq hi hpq)
+    (φ.comm_grIso_hom i pq hi hpq).symm
+
+include φ hφ in
+lemma isIso_mapGr (i : α n) : IsIso (g.mapGr i) := by
+  wlog hi : ¬ IsMin i
+  · exact FilteredObject.Hom.isIso_mapGr_of_isMin g i (by simpa only [not_not] using hi)
+  exact ((MorphismProperty.isomorphisms _).arrow_mk_iso_iff
+    (φ.mapGrArrowIso i _ hi rfl)).2 (hφ _ (by simp))
+
+include φ hφ in
+lemma isIso_of_isIso_mapPageInfinity : IsIso g :=
+  g.isIso_of_isIso_mapGr (fun _ _ ↦ φ.isIso_mapGr hφ _)
+
+end
+
+end IsHom
+
+end
+
 end VeryWeaklyConvergesToInDegree
+
+end
+#exit
+
+namespace Hom
+
+variable (φ : Hom h h' f)
+
+lemma isIso_hom_hom_of_isIso_natTrans (hφ : IsIso φ.hom.natTrans := by infer_instance) :
+    IsIso φ.hom.hom := by
+  obtain ⟨j, _⟩ := h.exists_isIso
+  obtain ⟨j', _⟩ := h'.exists_isIso
+  have : Mono φ.hom.hom := by
+    rw [← mono_comp_iff_of_isIso (h.filtration.ι.app j), ← φ.hom.comm j]
+    infer_instance
+  have := epi_of_epi_fac (φ.hom.comm j').symm
+  apply Balanced.isIso_of_mono_of_epi
+
+variable (hφ : ∀ (pq : ι), s.stripe pq = n → IsIso (f.mapPageInfinity pq))
+
+lemma isIso_natTrans_of_isIso_mapPageInfinity :
+    IsIso φ.hom := by
+  sorry
 
 end
 
