@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.Category.Lat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of distributive lattices
 
@@ -44,25 +47,26 @@ attribute [coe] DistLat.carrier
 /-- Construct a bundled `DistLat` from the underlying type and typeclass. -/
 abbrev of (X : Type*) [DistribLattice X] : DistLat := ⟨X⟩
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `DistLat.of X` as `↧X`. -/
+@[app_delab DistLat.of]
+meta def delabOf : Delab := CategoryTheory.delabOf
+
 /-- The type of morphisms in `DistLat R`. -/
 @[ext]
 structure Hom (X Y : DistLat.{u}) where
-  private mk ::
+  _mkInternal ::
   /-- The underlying `LatticeHom`. -/
   hom' : LatticeHom X Y
 
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
 instance : Category DistLat.{u} where
   Hom X Y := Hom X Y
   id X := ⟨LatticeHom.id X⟩
   comp f g := ⟨g.hom'.comp f.hom'⟩
 
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
 instance : ConcreteCategory DistLat (LatticeHom · ·) where
   hom := Hom.hom'
-  ofHom := Hom.mk
+  ofHom := Hom._mkInternal
 
 /-- Turn a morphism in `DistLat` back into a `LatticeHom`. -/
 abbrev Hom.hom {X Y : DistLat.{u}} (f : Hom X Y) :=
@@ -84,13 +88,10 @@ initialize_simps_projections Hom (hom' → hom)
 The results below duplicate the `ConcreteCategory` simp lemmas, but we can keep them for `dsimp`.
 -/
 
-@[simp]
 lemma coe_id {X : DistLat} : (𝟙 X : X → X) = id := rfl
 
-@[simp]
 lemma coe_comp {X Y Z : DistLat} {f : X ⟶ Y} {g : Y ⟶ Z} : (f ≫ g : X → Z) = g ∘ f := rfl
 
-@[simp]
 lemma forget_map {X Y : DistLat} (f : X ⟶ Y) :
     (forget DistLat).map f = (f : _ → _) := rfl
 
@@ -149,7 +150,7 @@ lemma hom_inv_apply {X Y : DistLat} (e : X ≅ Y) (s : Y) : e.hom (e.inv s) = s 
   simp
 
 instance hasForgetToLat : HasForget₂ DistLat Lat where
-  forget₂.obj X := .of X
+  forget₂.obj X := ↧X
   forget₂.map f := Lat.ofHom f.hom
 
 /-- Constructs an equivalence between distributive lattices from an order isomorphism between them.
