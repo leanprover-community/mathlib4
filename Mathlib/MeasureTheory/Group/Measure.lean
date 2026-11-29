@@ -169,10 +169,7 @@ theorem isMulLeftInvariant_map {H : Type*} [MeasurableSpace H] [Mul H] [Measurab
   ext y
   simp only [comp_apply, map_mul]
 
-/-- The pushforward of a right-invariant measure by a surjective measurable multiplicative
-homomorphism is right-invariant. -/
-@[to_additive /-- The pushforward of a right-invariant measure by a surjective measurable additive
-homomorphism is right-invariant. -/]
+@[to_additive]
 theorem isMulRightInvariant_map {H : Type*} [MeasurableSpace H] [Mul H] [MeasurableMul H]
     [IsMulRightInvariant μ] (f : G →ₙ* H) (hf : Measurable f) (h_surj : Surjective f) :
     IsMulRightInvariant (Measure.map f μ) := by
