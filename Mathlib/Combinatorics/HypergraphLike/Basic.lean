@@ -18,13 +18,11 @@ as `SimpleGraph`, `Graph`, and `Digraph`.
 
 * `HypergraphLike`: records the vertices, edges, and incidences of a graph-like
   structure, with supplied edge and endpoint maps and source and target relations.
-* `HypergraphLike.Link G e u v`: a specified source-to-target traversal of `e` from `u` to `v`,
-  retaining its two distinct incidences.
-* `HypergraphLike.IsLink G e u v`: the existence of such a link, defined as
-  `Nonempty (Link G e u v)`.
-* `HypergraphLike.Adj G u v`: the existence of an edge linking `u` to `v`.
-* `HypergraphLike.edgeFiber` and `HypergraphLike.vertexFiber`: the incidences belonging
-  to an edge or vertex.
+* `HypergraphLike.Link G e u v`: a link/walk of length one from `u` to `v` through `e`.
+* `HypergraphLike.IsLink G e u v`: the existence of such a link.
+* `HypergraphLike.Adj G u v`: the existence of a link from `u` to `v` through some edge.
+* `HypergraphLike.edgeFiber` and `HypergraphLike.vertexFiber`: the incidences belonging to an edge
+  or vertex.
 * `HypergraphLike.incVerts` and `HypergraphLike.incEdges`: the vertices of an edge and the edges at
   a vertex, forgetting incidence multiplicity and orientation.
 
@@ -49,11 +47,13 @@ is either a source or a target or both. Incidences that are sources but not targ
 not sources, are used to model directed edges. Incidences that are both sources and targets are
 used to model undirected edges.
 
-Links require two *distinct* incidences of an edge, one source and one target. This separates loops
-(an edge with two incidences to the same vertex) and a dangling edge (an edge with one incidence
-with a vertex). `Link G e u v` retains the chosen incidence data, while `IsLink G e u v` only
-remembers the existence of a link. Adjacency is then the existence of an edge linking two vertices.
-Both relations are derived from the incidence data and cannot be overridden by instances.
+A link traverses an edge by entering at a source incidence and leaving at a distinct target
+incidence of the same edge.
+Requiring two *distinct* incidences separates a loop (an edge with two incidences at the same
+vertex), which has links from that vertex to itself, from a dangling edge (an edge with a single
+incidence), which has no links.
+The relation `IsLink G e u v` forgets the incidence data. `Adj G u v` then additionally forgets the
+edge data.
 
 `HypergraphLike` uses ambient types for vertex, edge, and incidence labels. For `G : Gr`, the sets
 `V(G)`, `E(G)`, and `I(G)` specify which labels are vertices, edges, and incidences of `G`.
@@ -115,7 +115,13 @@ lemma IsSource.mem_incs (h : IsSource G i) : i ∈ I(G) := mem_incs_iff.mpr (Or.
 
 lemma IsTarget.mem_incs (h : IsTarget G i) : i ∈ I(G) := mem_incs_iff.mpr (Or.inr h)
 
-/-- A link from `u` to `v` through `e`, retaining its ordered pair of distinct incidences. -/
+/-- A link of `e` from `u` to `v` is a single traversal of the edge `e` from the vertex `u` to the
+vertex `v`, that is, a walk of length one. It consists of a source incidence of `e` attached to `u`
+and a distinct target incidence of `e` attached to `v`. The vertices `u` and `v` may coincide.
+
+For example, an undirected edge joining distinct vertices `u` and `v` has a link from `u` to `v`
+and a link from `v` to `u`, while an edge directed from `u` to `v` has only the first. A loop at
+`u` has links from `u` to itself, and an edge with a single incidence has no links. -/
 @[ext]
 structure Link (G : Gr) [HypergraphLike V I E G] (e : E) (u v : V) where
   /-- The source incidence of the link. -/
@@ -137,10 +143,10 @@ structure Link (G : Gr) [HypergraphLike V I E G] (e : E) (u v : V) where
   /-- The target incidence is attached to the second vertex. -/
   attach'_target : attach' ⟨target, isTarget_target.mem_incs⟩ = v
 
-/-- `IsLink G e u v` means that a link from `u` to `v` through `e` exists. -/
+/-- `IsLink G e u v` means that the edge `e` can be traversed from `u` to `v`. -/
 def IsLink (G : Gr) [HypergraphLike V I E G] (e : E) (u v : V) : Prop := Nonempty (Link G e u v)
 
-/-- Two vertices are adjacent if some edge links the first to the second. -/
+/-- `Adj G u v` means that there exists some edge that can be traversed from `u` to `v`. -/
 def Adj (G : Gr) [HypergraphLike V I E G] (u v : V) : Prop := ∃ e, IsLink G e u v
 
 @[inherit_doc Adj]
