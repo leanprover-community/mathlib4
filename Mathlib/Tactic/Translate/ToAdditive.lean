@@ -371,7 +371,9 @@ def abbreviationDict : Std.HashMap String String := .ofList [
   ("yonedaMon", "YonedaAddMon"),
   ("conGen", "AddConGen"),
   ("unoneD", "unzeroD"),
-  ("unone", "unzero")]
+  ("unone", "unzero"),
+  ("subNegAddMonoid", "SubNegMonoid"),
+  ("addAddMonoid", "AddMonoid")]
 
 @[inherit_doc GuessName.GuessNameExt]
 initialize guessNameExt : GuessName.GuessNameExt ←
