@@ -400,16 +400,15 @@ def doubleUnderscore : Linter where run := withSetOptionIn fun stx => do
 
 -- Sadly, we cannot disable this environment linter by default while enabling it in mathlib.
 -- Rewriting this as a syntax linter will fix it!
-open Batteries.Tactic.Lint in
 /-- Linter that checks for theorems starting with an uppercase name, and for declarations with
 uppercase middle components: such naming violates rules 1 and 5 of mathlib's naming convention,
 respectively. -/
-@[env_linter] public def badNamingUppercaseComponent : Batteries.Tactic.Lint.Linter where
+@[env_linter] public def badNamingUppercaseComponent : Batteries.Linter where
   noErrorsFound := "no declarations with uppercase middle components found."
   errorsFound := "FOUND declaration(s) with underscores with an uppercase middle component. \
     These names violate rule 5 of mathlib's naming convention."
   test declName := do
-    if (← isAutoDecl declName) then return none
+    if (← Batteries.Linter.isAutoDecl declName) then return none
     -- If a theorem name is uppercased, this is an error (unless it the name starts with an acronym).
     if ((← getEnv).find? declName).get!.isTheorem then
       -- Get the last component of the theorem name (i.e., without any namespaces).
