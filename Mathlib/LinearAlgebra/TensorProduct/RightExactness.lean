@@ -498,12 +498,8 @@ lemma Ideal.map_includeLeft_eq (I : Ideal A) :
     | tmul a b =>
         simp only [LinearMap.rTensor_tmul, Submodule.coe_subtype]
         suffices (a : A) ⊗ₜ[R] b = ((1 : A) ⊗ₜ[R] b) * ((a : A) ⊗ₜ[R] (1 : B)) by
-          simp only [Submodule.coe_restrictScalars, SetLike.mem_coe]
           rw [this]
-          apply Ideal.mul_mem_left
-          -- Note: adding `includeLeft` as a hint fixes a timeout https://github.com/leanprover-community/mathlib4/pull/8386
-          apply Ideal.mem_map_of_mem ((includeLeft : A →ₐ[R] A ⊗[R] B) : A →+* A ⊗[R] B)
-          exact Submodule.coe_mem a
+          exact Ideal.mul_mem_left _ _ <| Ideal.mem_map_of_mem _ <| Submodule.coe_mem a
         simp only [Algebra.TensorProduct.tmul_mul_tmul,
           mul_one, one_mul]
     | add x y hx hy =>
@@ -554,11 +550,7 @@ lemma Ideal.map_includeRight_eq (I : Ideal B) :
         simp only [LinearMap.lTensor_tmul, Submodule.coe_subtype]
         suffices a ⊗ₜ[R] (b : B) = (a ⊗ₜ[R] (1 : B)) * ((1 : A) ⊗ₜ[R] (b : B)) by
           rw [this]
-          simp only [Submodule.coe_restrictScalars, SetLike.mem_coe]
-          apply Ideal.mul_mem_left
-          -- Note: adding `includeRight` as a hint fixes a timeout https://github.com/leanprover-community/mathlib4/pull/8386
-          apply Ideal.mem_map_of_mem ((includeRight : B →ₐ[R] A ⊗[R] B) : B →+* A ⊗[R] B)
-          exact Submodule.coe_mem b
+          exact Ideal.mul_mem_left _ _ <| Ideal.mem_map_of_mem _ <| Submodule.coe_mem b
         simp only [Algebra.TensorProduct.tmul_mul_tmul,
           mul_one, one_mul]
     | add x y hx hy =>

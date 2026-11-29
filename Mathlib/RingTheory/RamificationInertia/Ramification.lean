@@ -266,8 +266,9 @@ theorem multiplicity_map_eq_ramificationIdx_mul [IsDedekindDomain S] [IsDedekind
         grw [eq_bot_iff, hI, hp]
     have hq2 : q.ramificationIdx R = 0 := by
       have := isDiscreteValuationRing_of_dedekind_domain S hq (Localization.AtPrime q)
-      rw [ramificationIdx_eq p q, IsScalarTower.algebraMap_eq R S, ← map_map, hp, map_bot,
-        Module.length_quotient, IsDiscreteValuationRing.coheight_bot, ENat.toNat_top]
+      rw [ramificationIdx_eq p q, IsScalarTower.algebraMap_eq R S, Module.length_quotient,
+        RingHom.coe_comp, ← map_map, hp, map_bot, IsDiscreteValuationRing.coheight_bot,
+        ENat.toNat_top]
     rw [hq1, hq2, zero_mul]
   · rw [ramificationIdx_eq_multiplicity p q hp]
     refine multiplicity_map_eq_mul (prime_of_isPrime hq ‹_›) hpq (mapHom (algebraMap R S)) ?_

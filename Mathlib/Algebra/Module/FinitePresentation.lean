@@ -332,9 +332,7 @@ lemma Module.FinitePresentation.trans (S : Type*) [CommRing S] [Algebra R S]
   let f : (Fin n → S) →ₗ[R] M := (e.symm ∘ₗ K.mkQ).restrictScalars R
   refine Module.finitePresentation_of_surjective f (fun m ↦ ?_) ?_
   · obtain ⟨a, ha⟩ := K.mkQ_surjective (e m)
-    use a
-    simp at ha
-    simp [f, ha]
+    exact ⟨a, by simp [f, ha]⟩
   · have : Module.Finite S
         (Submodule.restrictScalars R (LinearMap.ker (e.symm.toLinearMap ∘ₗ K.mkQ))) :=
       .of_fg <| show (LinearMap.ker (e.symm.toLinearMap ∘ₗ K.mkQ)).FG by simpa
