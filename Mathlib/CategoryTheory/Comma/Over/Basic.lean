@@ -37,7 +37,9 @@ variable {D : Type u₂} [Category.{v₂} D]
 
 /-- The over category has as objects arrows in `T` with codomain `X` and as morphisms commutative
 triangles. -/
-@[stacks 001G, to_dual (attr := implicit_reducible)]
+@[stacks 001G, to_dual (attr := implicit_reducible)
+/-- The under category has as objects arrows with domain `X` and as morphisms commutative
+triangles. -/]
 def Over (X : T) :=
   CostructuredArrow (𝟭 T) X
 
@@ -107,7 +109,7 @@ def mk {X Y : T} (f : Y ⟶ X) : Over X :=
 
 /-- We can set up a coercion from arrows with codomain `X` to `over X`. This most likely should not
 be a global instance, but it is sometimes useful. -/
-@[to_dual (attr := instance_reducible)]
+@[instance_reducible]
 def coeFromHom {X Y : T} : CoeOut (Y ⟶ X) (Over X) where coe := mk
 
 section
@@ -238,7 +240,7 @@ theorem map_map_left : ((map f).map g).left = g.left :=
   rfl
 
 /-- If `f` is an isomorphism, `map f` is an equivalence of categories. -/
-@[to_dual]
+@[to_dual /-- If `f` is an isomorphism, `map f` is an equivalence of categories. -/]
 def mapIso (f : X ≅ Y) : Over X ≌ Over Y :=
   Comma.mapRightIso _ <| Discrete.natIso fun _ ↦ f
 
@@ -691,14 +693,14 @@ variable (F : D ⥤ T) {X : T} (Y : Over X)
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 /-- Auxiliary definition for `costructuredArrowToOverEquivalence`. -/
-@[to_dual (attr := simps)]
+@[simps]
 def functor : CostructuredArrow (toOver F X) Y ⥤ CostructuredArrow F Y.left where
   obj Z := CostructuredArrow.mk Z.hom.left
   map f :=
     CostructuredArrow.homMk f.left.left (by rw [← CostructuredArrow.w f]; dsimp)
 
 /-- Auxiliary definition for `costructuredArrowToOverEquivalence`. -/
-@[to_dual (attr := simps)]
+@[simps]
 def inverse : CostructuredArrow F Y.left ⥤ CostructuredArrow (toOver F X) Y where
   obj Z :=
     CostructuredArrow.mk (Y := CostructuredArrow.mk (Z.hom ≫ Y.hom))
