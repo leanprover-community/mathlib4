@@ -24,7 +24,7 @@ mathematically correct generalisation to semimodules.
 
 public section
 
-assert_not_exists RelIso Multiset Set.indicator Pi.single_smul₀
+assert_not_exists RelIso Multiset Set.indicator
 
 variable {R M G : Type*}
 

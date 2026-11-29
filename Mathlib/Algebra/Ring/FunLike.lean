@@ -162,6 +162,14 @@ protected abbrev nonUnitalNonAssocSemiring [∀ a, NonUnitalNonAssocSemiring (β
   DFunLike.coe_injective.nonUnitalNonAssocSemiring (fun (f : F) ↦ (f : (a : α) → β a)) coe_zero
     coe_add coe_mul coe_smul
 
+/-- A `FunLike` type with `(f * g) x = f x * g x` is a `NonUnitalNonAssocCommSemiring` if `β` is a
+`NonUnitalNonAssocCommSemiring`. -/
+protected abbrev nonUnitalNonAssocCommSemiring [∀ a, NonUnitalNonAssocCommSemiring (β a)]
+    [IsZeroApply F] [IsAddApply F] [IsMulApply F] [IsSMulApply ℕ F] :
+    NonUnitalNonAssocCommSemiring F :=
+  DFunLike.coe_injective.nonUnitalNonAssocCommSemiring (fun (f : F) ↦ (f : (a : α) → β a))
+    coe_zero coe_add coe_mul coe_smul
+
 /-- A `FunLike` type with `(f * g) x = f x * g x` is a `NonUnitalSemiring` if `β` is a
 `NonUnitalSemiring`. -/
 protected abbrev nonUnitalSemiring [∀ a, NonUnitalSemiring (β a)] [IsZeroApply F]
@@ -209,6 +217,15 @@ protected abbrev nonUnitalNonAssocRing [∀ a, NonUnitalNonAssocRing (β a)] [Is
     NonUnitalNonAssocRing F :=
   DFunLike.coe_injective.nonUnitalNonAssocRing (fun (f : F) ↦ (f : (a : α) → β a)) coe_zero coe_add
     coe_mul coe_neg coe_sub coe_smul coe_smul
+
+/-- A `FunLike` type with `(f * g) x = f x * g x` is a `NonUnitalNonAssocCommRing` if `β` is a
+`NonUnitalNonAssocCommRing`. -/
+protected abbrev nonUnitalNonAssocCommRing [∀ a, NonUnitalNonAssocCommRing (β a)] [IsZeroApply F]
+    [IsAddApply F] [IsMulApply F] [IsNegApply F] [IsSubApply F]
+    [IsSMulApply ℕ F] [IsSMulApply ℤ F] :
+    NonUnitalNonAssocCommRing F :=
+  DFunLike.coe_injective.nonUnitalNonAssocCommRing (fun (f : F) ↦ (f : (a : α) → β a)) coe_zero
+    coe_add coe_mul coe_neg coe_sub coe_smul coe_smul
 
 /-- A `FunLike` type with `(f * g) x = f x * g x` is a `NonUnitalRing` if `β` is a
 `NonUnitalRing`. -/

@@ -64,6 +64,10 @@ instance nonUnitalNonAssocSemiring [∀ i, NonUnitalNonAssocSemiring <| f i] :
     NonUnitalNonAssocSemiring (∀ i : I, f i) :=
   { Pi.distrib, Pi.addCommMonoid, Pi.mulZeroClass with }
 
+instance nonUnitalNonAssocCommSemiring [∀ i, NonUnitalNonAssocCommSemiring <| f i] :
+    NonUnitalNonAssocCommSemiring (∀ i : I, f i) :=
+  { Pi.nonUnitalNonAssocSemiring, Pi.commMagma with }
+
 instance nonUnitalSemiring [∀ i, NonUnitalSemiring <| f i] : NonUnitalSemiring (∀ i : I, f i) :=
   { Pi.nonUnitalNonAssocSemiring, Pi.semigroupWithZero with }
 
@@ -83,6 +87,10 @@ instance commSemiring [∀ i, CommSemiring <| f i] : CommSemiring (∀ i : I, f 
 instance nonUnitalNonAssocRing [∀ i, NonUnitalNonAssocRing <| f i] :
     NonUnitalNonAssocRing (∀ i : I, f i) :=
   { Pi.addCommGroup, Pi.nonUnitalNonAssocSemiring with }
+
+instance nonUnitalNonAssocCommRing [∀ i, NonUnitalNonAssocCommRing <| f i] :
+    NonUnitalNonAssocCommRing (∀ i : I, f i) :=
+  { Pi.nonUnitalNonAssocRing, Pi.commMagma with }
 
 instance nonUnitalRing [∀ i, NonUnitalRing <| f i] : NonUnitalRing (∀ i : I, f i) :=
   { Pi.nonUnitalNonAssocRing, Pi.nonUnitalSemiring with }

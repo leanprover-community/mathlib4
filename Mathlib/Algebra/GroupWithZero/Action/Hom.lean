@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Group.Hom.Instances
 public import Mathlib.Algebra.GroupWithZero.Action.Defs
+public import Mathlib.Algebra.GroupWithZero.Action.FunLike
+public import Mathlib.Algebra.GroupWithZero.Hom.Instances
+public import Mathlib.Tactic.FastInstance
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -27,6 +30,8 @@ instance [SMulZeroClass M B] : SMulZeroClass M (ZeroHom A B) where
     { toFun a := r • f a
       map_zero' := by simp only [map_zero, smul_zero] }
   smul_zero _ := ext fun _ => smul_zero _
+
+instance [SMulZeroClass M B] : IsSMulApply M (ZeroHom A B) where
 
 @[norm_cast] theorem coe_smul [SMulZeroClass M B] (m : M) (f : ZeroHom A B) : ⇑(m • f) = m • f :=
   rfl
@@ -49,15 +54,37 @@ instance [SMulZeroClass M B] [SMulZeroClass Mᵐᵒᵖ B] [IsCentralScalar M B] 
     IsCentralScalar M (ZeroHom A B) where
   op_smul_eq_smul _ _ := ext fun _ => op_smul_eq_smul _ _
 
-instance [Zero M] [SMulWithZero M B] : SMulWithZero M (ZeroHom A B) where
-  zero_smul _ := ext fun _ => zero_smul _ _
+instance [Zero M] [SMulWithZero M B] : SMulWithZero M (ZeroHom A B) :=
+  fast_instance% FunLike.smulWithZero
 
-instance [MonoidWithZero M] [MulActionWithZero M B] : MulActionWithZero M (ZeroHom A B) where
-  __ : SMulWithZero _ _ := inferInstance
-  one_smul _ := ext fun _ => one_smul _ _
-  mul_smul _ _ _ := ext fun _ => mul_smul _ _ _
+instance [MonoidWithZero M] [MulActionWithZero M B] : MulActionWithZero M (ZeroHom A B) :=
+  fast_instance% FunLike.mulActionWithZero
 
 end Zero
+
+section MulZeroClass
+variable [Zero A] [MulZeroClass B]
+
+instance [SMulZeroClass M B] [IsScalarTower M B B] :
+    IsScalarTower M (ZeroHom A B) (ZeroHom A B) where
+  smul_assoc _ _ _ := ext fun _ => by simp only [smul_eq_mul, mul_apply, smul_apply, smul_mul_assoc]
+
+instance [SMulZeroClass M B] [SMulCommClass M B B] :
+    SMulCommClass M (ZeroHom A B) (ZeroHom A B) where
+  smul_comm _ _ _ := ext fun _ => by simp only [smul_eq_mul, mul_apply, smul_apply, mul_smul_comm]
+
+end MulZeroClass
+
+section AddMonoid
+variable [Zero A] [AddMonoid B]
+
+instance [DistribSMul M B] : DistribSMul M (ZeroHom A B) :=
+  fast_instance% FunLike.distribSMul
+
+instance [Monoid M] [DistribMulAction M B] : DistribMulAction M (ZeroHom A B) :=
+  fast_instance% FunLike.distribMulAction
+
+end AddMonoid
 
 end ZeroHom
 
