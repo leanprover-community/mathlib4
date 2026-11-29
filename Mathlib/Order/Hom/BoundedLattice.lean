@@ -119,6 +119,15 @@ instance (priority := 100) BoundedLatticeHomClass.toBoundedOrderHomClass [Lattic
     BoundedOrderHomClass F α β :=
 { show OrderHomClass F α β from inferInstance, ‹BoundedLatticeHomClass F α β› with }
 
+/-- Turn a bundled morphism with a `BoundedLatticeHomClass` instance into a `BoundedLatticeHom`. -/
+def BoundedLatticeHom.ofClass [Lattice α] [Lattice β] [BoundedOrder α] [BoundedOrder β]
+    [BoundedLatticeHomClass F α β] (f : F) :
+    BoundedLatticeHom α β :=
+  { (f : LatticeHom α β) with
+    toFun := f
+    map_top' := map_top f
+    map_bot' := map_bot f }
+
 end Hom
 
 section Equiv
@@ -179,14 +188,6 @@ variable [FunLike F α β]
 @[to_dual]
 instance [Max α] [Max β] [Bot α] [Bot β] [SupBotHomClass F α β] : CoeTC F (SupBotHom α β) :=
   ⟨fun f => ⟨f, map_bot f⟩⟩
-
-instance [Lattice α] [Lattice β] [BoundedOrder α] [BoundedOrder β] [BoundedLatticeHomClass F α β] :
-    CoeTC F (BoundedLatticeHom α β) :=
-  ⟨fun f =>
-    { (f : LatticeHom α β) with
-      toFun := f
-      map_top' := map_top f
-      map_bot' := map_bot f }⟩
 
 /-! ### Finitary supremum homomorphisms -/
 
@@ -372,6 +373,9 @@ instance instBoundedLatticeHomClass : BoundedLatticeHomClass (BoundedLatticeHom 
   map_inf f := f.map_inf'
   map_top f := f.map_top'
   map_bot f := f.map_bot'
+
+@[simp]
+protected lemma coe_ofClass [BoundedLatticeHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
 
 lemma toFun_eq_coe (f : BoundedLatticeHom α β) : f.toFun = f := rfl
 
@@ -563,3 +567,15 @@ theorem symm_dual_comp (g : BoundedLatticeHom βᵒᵈ γᵒᵈ) (f : BoundedLat
   rfl
 
 end BoundedLatticeHom
+
+namespace OrderIso
+
+def toBoundedLatticeHom [Lattice α] [BoundedOrder α] [Lattice β] [BoundedOrder β] (f : α ≃o β) :
+    BoundedLatticeHom α β :=
+  .ofClass f
+
+@[simp]
+lemma coe_toBoundedLatticeHom [Lattice α] [BoundedOrder α] [Lattice β] [BoundedOrder β]
+    (f : α ≃o β) : ⇑f.toBoundedLatticeHom = f := rfl
+
+end OrderIso

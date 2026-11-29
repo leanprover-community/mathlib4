@@ -283,19 +283,21 @@ lemma map_mono : Monotone (map f) := fun _ _ ↦ image_mono
 @[simp] lemma map_map (g : BoundedLatticeHom β γ) (f : BoundedLatticeHom α β) :
     (L.map f).map g = L.map (g.comp f) := SetLike.coe_injective <| image_image _ _ _
 
-lemma mem_map_equiv {f : α ≃o β} {a : β} : a ∈ L.map f ↔ f.symm a ∈ L := Set.mem_image_equiv
+lemma mem_map_equiv {f : α ≃o β} {a : β} :
+    a ∈ L.map f.toBoundedLatticeHom ↔ f.symm.toBoundedLatticeHom a ∈ L := Set.mem_image_equiv
 
 lemma apply_mem_map_iff (hf : Injective f) : f a ∈ L.map f ↔ a ∈ L := hf.mem_set_image
 
 lemma map_equiv_eq_comap_symm (f : α ≃o β) (L : BooleanSubalgebra α) :
-    L.map f = L.comap (f.symm : BoundedLatticeHom β α) :=
+    L.map f.toBoundedLatticeHom = L.comap f.symm.toBoundedLatticeHom :=
   SetLike.coe_injective <| f.toEquiv.image_eq_preimage_symm L
 
 lemma comap_equiv_eq_map_symm (f : β ≃o α) (L : BooleanSubalgebra α) :
-    L.comap f = L.map (f.symm : BoundedLatticeHom α β) := (map_equiv_eq_comap_symm f.symm L).symm
+    L.comap f.toBoundedLatticeHom = L.map f.symm.toBoundedLatticeHom :=
+  (map_equiv_eq_comap_symm f.symm L).symm
 
 lemma map_symm_eq_iff_eq_map {M : BooleanSubalgebra β} {e : β ≃o α} :
-    L.map ↑e.symm = M ↔ L = M.map ↑e := by
+    L.map e.symm.toBoundedLatticeHom = M ↔ L = M.map e.toBoundedLatticeHom := by
   simp_rw [← coe_inj]; exact (Equiv.eq_image_iff_symm_image_eq _ _ _).symm
 
 lemma map_le_iff_le_comap {f : BoundedLatticeHom α β} {M : BooleanSubalgebra β} :
