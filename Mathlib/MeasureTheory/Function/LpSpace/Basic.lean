@@ -20,7 +20,7 @@ For `1 ≤ p`, `eLpNorm` defines a norm and `Lp` is a complete metric space
 
 ## Main definitions
 
-* `Lp E p μ` : elements of `α →ₘ[μ] E` such that `eLpNorm f p μ` is finite.
+* `Lp E p μ` : elements of `α →ₘ[μ] E` such that `inhmgELpNorm f p μ` is finite.
   Defined as an `AddSubgroup` of `α →ₘ[μ] E`.
 
 Lipschitz functions vanishing at zero act by composition on `Lp`. We define this action, and prove
@@ -71,7 +71,7 @@ namespace MeasureTheory
 /-!
 ### Lp space
 
-The space of equivalence classes of measurable functions for which `eLpNorm f p μ < ∞`.
+The space of equivalence classes of measurable functions for which `inhmgELpNorm f p μ < ∞`.
 -/
 
 @[simp]

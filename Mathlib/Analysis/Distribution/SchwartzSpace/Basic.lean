@@ -1345,7 +1345,7 @@ theorem coeFn_toLp (f : 𝓢(E, F)) {p : ℝ≥0∞} (hp : p ≠ 0) (μ : Measur
     [hμ : μ.HasTemperateGrowth] : f.toLp p μ =ᵐ[μ] f := by
   simpa [hp, toLp] using (f.memLp p hp μ).coeFn_toLp
 
-@[simp] lemma toLp_of_zero (f : 𝓢(E, F)) {μ : Measure E} [hμ : μ.HasTemperateGrowth] :
+@[simp] lemma toLp_zero (f : 𝓢(E, F)) {μ : Measure E} [hμ : μ.HasTemperateGrowth] :
     f.toLp 0 μ = 0 := by simp [toLp]
 
 lemma toLp_of_ne_zero (f : 𝓢(E, F)) {p : ℝ≥0∞} (hp : p ≠ 0)
