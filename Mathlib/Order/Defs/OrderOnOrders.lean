@@ -42,15 +42,15 @@ instance : OrderBot (PartialOrder α) where
 
 /-- This typeclass allows automatic deduction of order properties
 for types equipped with the discrete order. -/
-class DiscreteOrder (α : Type*) [p : PartialOrder α] : Prop where
+class IsDiscreteOrder (α : Type*) [p : PartialOrder α] : Prop where
   eq_bot : p = ⊥
 
-instance (α : Type*) : @DiscreteOrder α ⊥ :=
-  @DiscreteOrder.mk α (⊥ : PartialOrder α) rfl
+instance (α : Type*) : @IsDiscreteOrder α ⊥ :=
+  @IsDiscreteOrder.mk α (⊥ : PartialOrder α) rfl
 
 namespace DiscreteOrder
 
-variable [PartialOrder α] [d : DiscreteOrder α]
+variable [PartialOrder α] [d : IsDiscreteOrder α]
 
 theorem le_iff_eq (a b : α) : a ≤ b ↔ a = b := by
   rw [d.eq_bot]

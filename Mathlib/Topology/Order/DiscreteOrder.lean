@@ -16,7 +16,7 @@ public section
 
 namespace PartialOrder.DiscreteOrder
 
-variable {α : Type*} [PartialOrder α] [hd : PartialOrder.DiscreteOrder α]
+variable {α : Type*} [PartialOrder α] [hd : PartialOrder.IsDiscreteOrder α]
 
 /-- Principal upper sets in the discrete order are singletons. -/
 theorem Ici_eq_singleton (a : α) : Set.Ici a = {a} := by

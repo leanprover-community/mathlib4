@@ -16,7 +16,7 @@ public section
 
 namespace PartialOrder.DiscreteOrder
 
-variable {α : Type*} [PartialOrder α] [hd : PartialOrder.DiscreteOrder α]
+variable {α : Type*} [PartialOrder α] [hd : PartialOrder.IsDiscreteOrder α]
 
 /-- Addition preserves the discrete order. -/
 instance isOrderedAddMonoid [AddCommMonoid α] : IsOrderedAddMonoid α where

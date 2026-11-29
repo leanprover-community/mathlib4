@@ -16,7 +16,7 @@ public section
 
 namespace PartialOrder.DiscreteOrder
 
-variable {α : Type*} [PartialOrder α] [hd : PartialOrder.DiscreteOrder α]
+variable {α : Type*} [PartialOrder α] [hd : PartialOrder.IsDiscreteOrder α]
 
 /-- Scalar multiplication preserves the discrete order. -/
 instance posSMulMono (R : Type*) [Zero R] [Preorder R] [SMul R α] : PosSMulMono R α := by
