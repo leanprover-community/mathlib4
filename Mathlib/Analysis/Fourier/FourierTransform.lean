@@ -472,7 +472,7 @@ theorem fourier_comp_linearEquiv (A : V ≃ₗ[ℝ] V) (f : V → E) (w : V) :
   have hcomp (x : V) : Complex.exp ((-2 * π * ⟪x, w⟫ : ℝ) * Complex.I) • (f ∘ A) x = g (A x) := by
     simp [hg, LinearMap.adjoint_inner_right]
   simp only [hcomp]
-  rw [← hemb.integral_map g, ← LinearEquiv.coe_coe,
+  rw [← hemb.integral_map g, ← LinearEquiv.coe_toLinearMap,
     Measure.map_linearMap_addHaar_eq_smul_addHaar volume A.isUnit_det'.ne_zero,
     integral_smul_measure, ENNReal.toReal_ofReal (abs_nonneg _), abs_inv]
 
