@@ -214,8 +214,6 @@ theorem A_submatrix_revPerm :
   simp [A, Fin.ext_iff]
   lia
 
-/-- Swapping the two short arms `0` and `1` is a symmetry of `Dₙ`: a permutation that exchanges
-`0` and `1` and fixes every other index preserves `D n`. -/
 theorem D_submatrix_swap [n.AtLeastTwo] (e : Equiv.Perm (Fin n)) (he₀ : e 0 = 1) (he₁ : e 1 = 0)
     (he : ∀ i, 2 ≤ i.val → e i = i) :
     (D n).submatrix e e = D n := by
