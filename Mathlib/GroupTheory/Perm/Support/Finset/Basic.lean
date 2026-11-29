@@ -5,7 +5,7 @@ Authors: Chris Hughes, Aaron Anderson, Yakov Pechersky
 -/
 module
 
-public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Data.Fintype.Sets
 public import Mathlib.GroupTheory.Perm.Support.Disjoint
 
 /-!
