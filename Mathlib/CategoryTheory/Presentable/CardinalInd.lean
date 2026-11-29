@@ -64,7 +64,10 @@ instance (κ : Cardinal.{w}) [Fact κ.IsRegular]
     have := isFiltered_of_isCardinalFiltered J κ
     simp only [isCardinalFiltered_iff]
     refine ⟨fun ι e hι ↦ ?_, fun ι ⟨e₁⟩ ⟨e₂⟩ f hι ↦ ?_⟩
-    · choose j₁ s₁ hs₁ using fun i ↦ Types.jointly_surjective_of_isColimit
+    · /- In order to construct an "upper bound" for the elements `e i` of the colimit `P`,
+      we represent them using elements of `p.diag.obj (j₁ i)` for an index `j₁ i : J`
+      which depends on `i`, and we use an upper bound of these `j₁ i`. -/
+      choose j₁ s₁ hs₁ using fun i ↦ Types.jointly_surjective_of_isColimit
         (isColimitOfPreserves ((evaluation ..).obj _) p.isColimit) (e i).unop.val
       dsimp at s₁ hs₁
       let t (i : ι) : (p.diag.obj (max j₁ hι)).Elementsᵒᵖ :=
@@ -75,11 +78,15 @@ instance (κ : Cardinal.{w}) [Fact κ.IsRegular]
       · dsimp
         rw [← NatTrans.naturality_apply, (toMax t hι i).unop.map_val,
           ← hs₁, ← NatTrans.comp_app_apply, p.w]
-    · have (e : P.Elements) :
+    · /- Given two elements `e₁` and `e₂` of `P`, and a family `f i` of morphisms `op e₁ ⟶ op e₂`,
+      we need to coequalize all these morphisms. -/
+      have (e : P.Elements) :
           ∃ j e', (p.ι.app j).mapElements.obj e' = e := by
         obtain ⟨j, x, hx⟩ := Types.jointly_surjective_of_isColimit
           (isColimitOfPreserves ((evaluation ..).obj _) p.isColimit) e.val
         exact ⟨j, elementsMk _ _ x, Elements.ext _ _ rfl (by simpa)⟩
+      /- We may assyme that the two given elements of `P` are images
+      of two elements `e₁` and `e₂` of `p.diag.obj j` for some `j`. -/
       obtain ⟨j, e₁, e₂, rfl, rfl⟩ :
           ∃ (j : J) (e₁' e₂' : (p.diag.obj j).Elements),
             (p.ι.app j).mapElements.obj e₁' = e₁ ∧
@@ -90,6 +97,8 @@ instance (κ : Cardinal.{w}) [Fact κ.IsRegular]
           (p.diag.map (IsFiltered.leftToMax j₁ j₂)).mapElements.obj e₁,
           (p.diag.map (IsFiltered.rightToMax j₁ j₂)).mapElements.obj e₂, ?_, ?_⟩
         all_goals simp [← NatTrans.mapElements_comp_obj]
+      /- For each `i : ι`, there exists an object `j'` and a morphism `g : j ⟶ j'` such that
+      the morphism `f i` is induced by a morphism between elements of `p.diag.obj j'`. -/
       have (i : ι) : ∃ (j' : J) (g : j ⟶ j')
           (φ : (p.diag.map g).mapElements.obj e₂ ⟶ (p.diag.map g).mapElements.obj e₁),
             (f i).unop.hom = φ.hom := by
@@ -99,6 +108,7 @@ instance (κ : Cardinal.{w}) [Fact κ.IsRegular]
         obtain ⟨j', g, h⟩ := (Types.FilteredColimit.isColimit_eq_iff'
           ((isColimitOfPreserves ((evaluation ..).obj e₁.obj) p.isColimit)) _ _).mp this
         exact ⟨j', g, Elements.homMk _ (by simp [← dsimp% h]), rfl⟩
+      /- Such `j'` and `g` can be chosen independently of `i`. -/
       obtain ⟨j', g, φ, hφ⟩ :
           ∃ (j' : J) (g : j ⟶ j')
             (φ : ∀ (i : ι), (p.diag.map g).mapElements.obj e₂ ⟶ (p.diag.map g).mapElements.obj e₁),
@@ -110,6 +120,8 @@ instance (κ : Cardinal.{w}) [Fact κ.IsRegular]
         exact ⟨j'', g', fun i ↦ (NatTrans.congrMapElements (hg'' i)).hom.app _ ≫
           (p.diag.map (a i)).mapElements.map (φ i) ≫
           (NatTrans.congrMapElements (hg'' i)).inv.app _, fun i ↦ by simp [hφ]⟩
+      /- We may conclude because it is possible to coequalize a `κ`-small family of
+      morphisms between two objects in `(p.diag.obj j').Elementsᵒᵖ`. -/
       let φ' (i : ι) := (φ i).op
       refine ⟨op ((p.ι.app j').mapElements.obj (coeq φ' hι).unop),
         ((NatTrans.mapElements (p.ι.app j')).map (coeqHom φ' hι).unop ≫
