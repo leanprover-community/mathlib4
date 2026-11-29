@@ -37,7 +37,7 @@ def totient : ArithmeticFunction ℕ :=
   ⟨Nat.totient, Nat.totient_zero⟩
 
 @[simp]
-theorem totient_apply {n : ℕ} : totient n = n.totient := rfl
+theorem totient_apply (n : ℕ) : totient n = n.totient := rfl
 
 @[arith_mult]
 theorem isMultiplicative_totient : IsMultiplicative totient :=
