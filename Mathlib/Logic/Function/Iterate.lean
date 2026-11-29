@@ -27,6 +27,8 @@ In this file we prove simple properties of `Nat.iterate f n` a.k.a. `f^[n]`:
 
 * `iterate_fixed`, `Function.Semiconj.iterate_*`, `Function.Semiconj₂.iterate`:
   if `f` fixes a point (resp., semiconjugates unary/binary operations), then so does `f^[n]`.
+
+* `Nat.repeat_eq_iterate` : the core function `Nat.repeat f n` is `f^[n]`.
 -/
 
 @[expose] public section
@@ -224,6 +226,22 @@ theorem involutive_iff_iter_2_eq_id {α} {f : α → α} : Involutive f ↔ f^[2
   funext_iff.symm
 
 end Function
+
+namespace Nat
+
+/-- `Nat.repeat f n`, the iterate defined in core, is `f^[n]`. -/
+@[simp]
+theorem repeat_eq_iterate (f : α → α) (n : ℕ) : Nat.repeat f n = f^[n] := by
+  funext a
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [Function.iterate_succ_apply', ← ih]; rfl
+
+theorem repeat_succ_apply (f : α → α) (n : ℕ) (a : α) :
+    Nat.repeat f (n + 1) a = Nat.repeat f n (f a) := by
+  rw [repeat_eq_iterate, repeat_eq_iterate, Function.iterate_succ_apply]
+
+end Nat
 
 namespace List
 
