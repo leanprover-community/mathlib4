@@ -468,6 +468,12 @@ protected lemma coe_ofClass [CompleteLatticeHomClass F α β] (f : F) : ⇑(ofCl
 @[deprecated (since := "2026-11-29")] alias OrderIso.toCompleteLatticeHom :=
   OrderIso.toCompleteLatticeHom
 
+/-- Reinterpret an order isomorphism as a frame homomorphism. -/
+def _root_.OrderIso.toFrameHom (f : α ≃o β) : FrameHom α β := .ofClass f
+
+@[simp]
+lemma _root_.OrderIso.coe_toFrameHom (f : α ≃o β) : ⇑f.toFrameHom = f := rfl
+
 /-- Reinterpret a `CompleteLatticeHom` as a `BoundedLatticeHom`. -/
 def toBoundedLatticeHom (f : CompleteLatticeHom α β) : BoundedLatticeHom α β :=
   f
