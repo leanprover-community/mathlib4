@@ -692,6 +692,11 @@ open Mathlib.Linter.Style.nameCheck
 #guard !isWronglyCasedName "Ioi₀_bar"
 #guard !isWronglyCasedName "Ioi₁_bar"
 #guard !isWronglyCasedName "Ioi₁₂_bar₀"
+#guard !isWronglyCasedName "foo_mul_C_eq_X"
+#guard !isWronglyCasedName "«term∫_In_.._,_»"
+
+-- Exceptions which could be discussed: let's document the current behaviour.
+#guard !isWronglyCasedName "IccLeftChart"
 
 -- False negatives: the acronym heuristics allows some undesirable behaviour.
 #guard !isWronglyCasedName "myDef_LE"

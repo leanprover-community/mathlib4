@@ -353,7 +353,12 @@ def isAcronymLike (s : String.Slice) : Bool :=
 def allowed : Array String.Slice := #[
   "Icc", "Ico", "Ici", "Ioc", "Ioo", "Ioi", "Iic", "Iio", "Iotop",
   "IicProdIoc", "IocProdIoc", -- all components (Iic, Prod, Ioc etc.) are allowed
+  "IccLeftChart", "IccRightChart", -- TODO: should these be exceptions?
   "Lp", "Lq", -- TODO: should Lp and Lq be used in names?
+  -- These may refer to explicit one-letter constants (such as `Polynomial.C`, `Polynomial.X`,
+  -- `Complex.I` or `Action.V`): always allow for now to avoid false positives.
+  -- A more thorough check would verify if these constants are actually used.
+  "C", "X", "I", "V",
 ]
 
 /-- Whether a string `s` is uppercased and not an exception to mathlib's naming rules ---
@@ -366,7 +371,7 @@ def isWronglyCased (s : String.Slice) : Bool :=
 
 /-- Whether a string `s` is uppercased and not an exception to mathlib's naming rules. -/
 def isWronglyCasedName (s : String) : Bool :=
-  (s.split "_").toList.any (fun t ↦ isWronglyCased t)
+  (s.split "_").toList.any (fun t ↦ isWronglyCased t) && !s.startsWith "«term"
 
 @[inherit_doc linter.style.nameCheck]
 def doubleUnderscore : Linter where run := withSetOptionIn fun stx => do
