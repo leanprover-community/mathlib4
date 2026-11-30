@@ -34,7 +34,7 @@ given by `t ↦ (t, 2 * t)` and `y : ℚ ⟶ ℚ ⊞ ℚ` given by `t ↦ (t, t)
 * [F. Borceux, *Handbook of Categorical Algebra 2*][borceux-vol2]
 -/
 
-@[expose] public noncomputable section
+@[expose] noncomputable section
 
 open CategoryTheory.Abelian CategoryTheory CategoryTheory.Limits ModuleCat LinearMap
 
@@ -99,11 +99,11 @@ open scoped Pseudoelement
 
 /-- There are two pseudoelements `x y : ℚ ⊞ ℚ` such that `x ≠ y`, `biprod.fst x = biprod.fst y` and
 `biprod.snd x = biprod.snd y`. -/
-theorem exist_ne_and_fst_eq_fst_and_snd_eq_snd :
-    ∃ a b: Pseudoelement (of ℤ ℚ ⊞ of ℤ ℚ),
-      a ≠ b ∧
-        pseudoApply biprod.fst a = pseudoApply biprod.fst b ∧
-          pseudoApply biprod.snd a = pseudoApply biprod.snd b := by
+public theorem exist_ne_and_fst_eq_fst_and_snd_eq_snd :
+    ∃ x y : Pseudoelement (of ℤ ℚ ⊞ of ℤ ℚ),
+      x ≠ y ∧
+        pseudoApply biprod.fst x = pseudoApply biprod.fst y ∧
+          pseudoApply biprod.snd x = pseudoApply biprod.snd y := by
   refine ⟨⟦x⟧, ⟦y⟧, ?_, ?_, ?_⟩
   -- `⟦x⟧ ≠ ⟦y⟧`
   · exact fun h => x_not_pseudo_eq <| Quotient.eq'.1 h
