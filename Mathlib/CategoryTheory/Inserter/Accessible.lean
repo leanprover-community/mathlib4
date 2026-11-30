@@ -966,20 +966,22 @@ open PartialChainUpTo Order Limits in
 /-- The key technical ingredient in the proof that inserters are accessible: given a diagram
 ```
      F(u)      F(v)
-F(S) --> F(T) ---> F(E)
+F(S) --> F(T) ---> F(K)
  |                  | Φ
  v                  v
-G(T) ------------> G(E)
+G(T) ------------> G(K)
         G(v)
 ```
-where u : S → T and v : T ⟶ E are maps of κ-presentable objects, one can find a factorization
+where S and T are κ-presentable objects and u : S → T and v : T ⟶ K are morphisms,
+one can find a factorization
 ```
-F(S) --> F(T) ---> F(U) --> F(E)
+F(S) --> F(T) ---> F(U) --> F(K)
  |          F(v')   | σ      | Φ
  v                  v        v
-G(T) ------------> G(U) --> F(E)
+G(T) ------------> G(U) --> F(K)
          G(v')
 ```
+where U is κ-presentable.
 -/
 lemma exists_Δ_of_pentagon
     [IsCardinalAccessibleCategory K κ]
