@@ -9,7 +9,6 @@ public import Mathlib.Algebra.Algebra.FunLike
 public import Mathlib.Algebra.Group.Action.FunLike
 public import Mathlib.Algebra.GroupWithZero.Action.FunLike
 public import Mathlib.Algebra.Module.FunLike
-public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.Topology.LocallyConstant.Basic
 
 import Mathlib.Algebra.GroupWithZero.Indicator
