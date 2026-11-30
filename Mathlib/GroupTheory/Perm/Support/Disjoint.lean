@@ -75,10 +75,10 @@ theorem Disjoint.mem_right_imp (h : f.Disjoint g) {x : α}
     (hx : x ∈ g.support) : x ∉ f.support := Set.disjoint_right.mp h.disjoint_support hx
 
 theorem Disjoint.of_apply_left_ne (hfg : f.Disjoint g) {x} (h : f x ≠ x) : g x = x :=
-  notMem_support_iff.mp (hfg.mem_left_imp (mem_support_iff.mpr h))
+  apply_eq_of_notMem_support (hfg.mem_left_imp (mem_support_of_apply_ne h))
 
 theorem Disjoint.of_apply_right_ne (hfg : f.Disjoint g) {x} (h : g x ≠ x) : f x = x :=
-  notMem_support_iff.mp (hfg.mem_right_imp (mem_support_iff.mpr h))
+  apply_eq_of_notMem_support (hfg.mem_right_imp (mem_support_of_apply_ne h))
 
 theorem Disjoint.commute (h : f.Disjoint g) : Commute f g := Equiv.ext fun x => by
   rcases h.apply_eq_or_apply_eq x with hf | hg
@@ -193,7 +193,7 @@ theorem eq_on_support_mem_disjoint {l : List (Perm α)} (h : f ∈ l)
     intro x hx
     rcases List.eq_or_mem_of_mem_cons h with (rfl | h)
     · rw [List.prod_cons, mul_apply,
-        (disjoint_prod_right _ ha).of_apply_left_ne (mem_support_iff.mp hx)]
+        (disjoint_prod_right _ ha).of_apply_left_ne (apply_ne_of_mem_support hx)]
     · rw [List.prod_cons, mul_apply, ← IH h _ hx, eq_comm, ← notMem_support_iff]
       exact (ha _ h).symm.mem_left_imp <| by simpa using hx
 

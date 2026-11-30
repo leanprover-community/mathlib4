@@ -369,8 +369,8 @@ theorem form_perm_zpow_apply_mem_imp_mem (l : List α) (x : α) (hx : x ∈ l) (
     (formPerm l ^ n) x ∈ l := by
   by_cases h : (l.formPerm ^ n) x = x
   · simpa [h] using hx
-  · have h' := support_zpow_subset n (apply_mem_support.mpr (mem_support_iff.mpr h))
-    simpa using support_formPerm_le' _ (mem_support_iff.mp h')
+  · have h' := support_zpow_subset n (apply_mem_support.mpr (mem_support_of_apply_ne h))
+    simpa using support_formPerm_le' _ (apply_ne_of_mem_support h')
 
 theorem formPerm_pow_length_eq_one_of_nodup (hl : Nodup l) : formPerm l ^ length l = 1 := by
   ext x
@@ -380,8 +380,8 @@ theorem formPerm_pow_length_eq_one_of_nodup (hl : Nodup l) : formPerm l ^ length
   · have : x ∉ { x | (l.formPerm ^ l.length) x ≠ x } := by
       intro H
       refine hx ?_
-      replace H := support_pow_subset (f := l.formPerm) l.length (mem_support_iff.mpr H)
-      simpa using support_formPerm_le' _ (mem_support_iff.mp H)
+      replace H := support_pow_subset (f := l.formPerm) l.length (mem_support_of_apply_ne H)
+      simpa using support_formPerm_le' _ (apply_ne_of_mem_support H)
     simpa using this
 
 end FormPerm
