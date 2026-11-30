@@ -224,7 +224,7 @@ def aevalAevalEquiv : A × A ≃ (R[X][Y] →ₐ[R] A) where
     let := Polynomial.algebra; aeval (R := R[X]) (C xy.snd) |>.restrictScalars R
   invFun f := ⟨f <| C X, f Y⟩
   left_inv f := by simp
-  right_inv f := by aesop
+  right_inv f := algHom_ext' (by ext; simp) (by simp)
 
 /-- Given valuations `x` and `y` of the variables in an `R`-algebra `A`, `aevalAeval x y` is
 the unique `R`-algebra homomorphism from `R[X][Y]` to `A` sending `X` to `x` and `Y` to `y`. -/
