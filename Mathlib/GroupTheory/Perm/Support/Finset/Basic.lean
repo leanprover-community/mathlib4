@@ -75,8 +75,7 @@ theorem supportFinset_inv (σ : Perm α) : supportFinset σ⁻¹ = σ.supportFin
 theorem apply_mem_supportFinset {x : α} : f x ∈ f.supportFinset ↔ x ∈ f.supportFinset := by simp
 
 theorem apply_inv_mem_supportFinset {x : α} :
-    f⁻¹ x ∈ f.supportFinset ↔ x ∈ f.supportFinset := by
-  simpa using f.apply_inv_mem_support
+    f⁻¹ x ∈ f.supportFinset ↔ x ∈ f.supportFinset := by simpa using f.apply_inv_mem_support
 
 @[simp]
 theorem supportFinset_eq_empty_iff : f.supportFinset = ∅ ↔ f = 1 := coe_inj.symm.trans <| by simp

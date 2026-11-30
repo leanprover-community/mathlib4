@@ -39,7 +39,7 @@ variable {α : Type*}
 
 section Support
 
-variable {f g : Perm α}
+variable {f g : Perm α} {s : Set α}
 
 unseal support in @[grind =, simp]
 theorem mem_support_iff {x : α} : x ∈ f.support ↔ f x ≠ x := Set.mem_ofPred
@@ -49,6 +49,14 @@ theorem mem_support_of_apply_ne {x} (h : f x ≠ x) : x ∈ f.support := by grin
 
 theorem mem_support_iff_not_isFixedPt {x : α} : x ∈ f.support ↔ ¬ (⇑f).IsFixedPt x :=
   mem_support_iff.trans Iff.rfl
+
+theorem support_subset_iff : f.support ⊆ s ↔ ∀ x, f x ≠ x → x ∈ s := by grind
+theorem support_subset_of_forall_apply_ne_mem (h : ∀ x, f x ≠ x → x ∈ s) : f.support ⊆ s :=
+  support_subset_iff.mpr h
+
+theorem subset_support_iff : s ⊆ f.support ↔ ∀ x ∈ s, f x ≠ x := by grind
+theorem subset_support_of_forall_mem_apply_ne (h : ∀ x ∈ s, f x ≠ x) : s ⊆ f.support :=
+  subset_support_iff.mpr h
 
 theorem support_def : f.support = {x | f x ≠ x} := by grind
 
@@ -168,12 +176,14 @@ theorem ofSubtype_subtypePerm_eq_iff_support_subset {g c : Equiv.Perm α} {s : S
     [DecidablePred (· ∈ s)] (hg : ∀ x, g x ∈ s ↔ x ∈ s) :
     ofSubtype (g.subtypePerm hg) = c ↔ c.support ⊆ s ∧
       ∀ (hc' : ∀ x, c x ∈ s ↔ x ∈ s), c.subtypePerm hc' = g.subtypePerm hg := by
-  simp only [Equiv.ext_iff, subtypePerm_apply, Subtype.mk.injEq, Subtype.forall, Set.subset_def]
+  simp only [Equiv.ext_iff, subtypePerm_apply, Subtype.mk.injEq, Subtype.forall,
+    support_subset_iff]
   refine ⟨fun h => ⟨fun a ha => ?_, fun _ a ha => ?_⟩, fun ⟨hc, h⟩ a => ?_⟩
   · by_contra ha'; simp [← h a, ofSubtype_apply_of_not_mem _ ha'] at ha
   · simp [← h a, ofSubtype_apply_of_mem _ ha]
   · by_cases ha : a ∈ s
-    · simp [h (isInvariant_of_support_subset hc) a ha, ofSubtype_apply_of_mem _ ha]
+    · simp [h (isInvariant_of_support_subset (support_subset_of_forall_apply_ne_mem hc)) a ha,
+        ofSubtype_apply_of_mem _ ha]
     · grind [ofSubtype_apply_of_not_mem]
 
 theorem support_ofSubtype {p : α → Prop} [DecidablePred p] (u : Perm (Subtype p)) :
@@ -193,10 +203,7 @@ theorem pow_eq_on_of_mem_support (h : ∀ x ∈ f.support ∩ g.support, f x = g
     (k : ℕ) : ∀ x ∈ f.support ∩ g.support, (f ^ k) x = (g ^ k) x := by
   induction k with
   | zero => simp
-  | succ k hk =>
-    intro x hx
-    rw [pow_succ, mul_apply, pow_succ, mul_apply, h _ hx, hk]
-    rwa [Set.mem_inter_iff, apply_mem_support, ← h _ hx, apply_mem_support, ← Set.mem_inter_iff]
+  | succ k hk => grind [pow_succ, mul_apply, apply_mem_support]
 
 theorem support_prod_subset (l : List (Perm α)) : l.prod.support ⊆
     (l.map support).foldr (· ∪ ·) ⊥ := by
@@ -213,15 +220,12 @@ theorem support_sdiff_subset_support_swap_mul [DecidableEq α] (f : Perm α) (x 
     f.support \ {x, y} ⊆ (swap x y * f).support := by grind [mul_apply]
 
 theorem support_swap_mul_subset [DecidableEq α] (f : Perm α) (x : α) :
-    (swap x (f x) * f).support ⊆ f.support \ {x} := fun y => by
-  simp only [mem_support_iff, swap_apply_def, mul_apply, f.injective.eq_iff]
-  grind
+    (swap x (f x) * f).support ⊆ f.support \ {x} :=
+  support_subset_of_forall_apply_ne_mem <| by grind [mul_apply, f.injective.eq_iff]
 
 theorem support_swap_mul_eq [DecidableEq α] (f : Perm α) (x : α) (h : f (f x) ≠ x) :
     (swap x (f x) * f).support = f.support \ {x} := by
-  refine (support_swap_mul_subset f x).antisymm fun z hz => ?_
-  simp only [mem_support_iff, swap_apply_def, mul_apply, f.injective.eq_iff]
-  grind
+  refine (support_swap_mul_subset f x).antisymm <| by grind [mul_apply, f.injective.eq_iff]
 
 theorem mem_support_swap_mul_imp_mem_support_ne [DecidableEq α] {x y : α}
     (hy : y ∈ support (swap x (f x) * f)) :

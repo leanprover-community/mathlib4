@@ -358,8 +358,8 @@ theorem SameCycle.exists_pow_eq [DecidableEq α] [Fintype α] (f : Perm α) (h :
     · refine ⟨#(f.cycleOf x).supportFinset, hk, self_le_add_right _ _, ?_⟩
       simp only [pow_zero, coe_one, id_eq] at hk'
       subst hk'
-      rw [← (isCycle_cycleOf _ <| mem_supportFinset_iff.1 hx).orderOf, ← cycleOf_pow_apply_self,
-        pow_orderOf_eq_one, one_apply]
+      rw [← (isCycle_cycleOf _ <| Perm.mem_supportFinset_iff.1 hx).orderOf,
+        ← cycleOf_pow_apply_self, pow_orderOf_eq_one, one_apply]
     · exact ⟨k + 1, by simp, Nat.le_succ_of_le hk.le, hk'⟩
   · refine ⟨1, zero_lt_one, by simp, ?_⟩
     obtain ⟨k, rfl⟩ := h

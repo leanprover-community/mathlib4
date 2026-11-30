@@ -111,8 +111,8 @@ section Finitary
 
 theorem encard_support_swap_mul [DecidableEq α] {x : α} (hf : f.support.Finite := by toFinite_tac)
     (hx : f x ≠ x) : Set.encard (swap x (f x) * f).support < Set.encard f.support :=
-  have h : (swap x (f x) * f).support ⊆ f.support := fun _ hz =>
-    (mem_support_swap_mul_imp_mem_support_ne hz).left
+  have h : (swap x (f x) * f).support ⊆ f.support :=
+    (support_swap_mul_subset f x).trans Set.sdiff_subset
   (hf.subset h).encard_lt_encard
     ⟨h, fun h => absurd (h (mem_support_of_apply_ne hx)) (mt apply_ne_of_mem_support (by simp))⟩
 
