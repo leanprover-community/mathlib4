@@ -870,7 +870,7 @@ theorem prop_kw_2_power {m : ℕ} {K : IntermediateField ℚ A} [NumberField K] 
     K ≤ Qζ (2 ^ (m + 2)) := by
   by_cases hreal : IsTotallyReal K
   · exact prop_kw_2_power' Qζ hK hKram
-  have : IsTotallyComplex K := isTotallyComplex_iff_not_isTotallyReal.mpr hreal
+  have : IsTotallyComplex K := isTotallyReal_or_isTotallyComplex.resolve_left hreal
   let F := K ⊔ (Qζ 4)
   suffices F ≤ Qζ (2 ^ (m + 2)) from le_trans le_sup_left this
   have : IsTotallyComplex F := by
@@ -884,11 +884,13 @@ theorem prop_kw_2_power {m : ℕ} {K : IntermediateField ℚ A} [NumberField K] 
         rw [hF'₂, mul_comm, mul_left_inj' finrank_pos.ne'] at this
         exact this ▸ Nat.prime_two
       refine (eq_or_eq_of_relfinrank_prime (M := F' ⊔ Qζ 4) le_sup_left
-          (sup_le hF'₁ le_sup_right) this).resolve_left fun h ↦
-            isTotallyReal_iff_not_isTotallyComplex.mp hF'₀ ?_
+          (sup_le hF'₁ le_sup_right) this).resolve_left fun h ↦ ?_
       let : Algebra (Qζ 4) ↑(F' ⊔ Qζ 4) := (inclusion le_sup_right).toRingHom.toAlgebra
       have : IsTotallyComplex (Qζ 4) := Rat.isTotallyComplex _ (by norm_num : 2 < 4)
-      exact h ▸ isTotallyComplex_of_algebra (Qζ 4) _
+      have : IsTotallyComplex F' := h ▸ isTotallyComplex_of_algebra (Qζ 4) _
+      obtain ⟨w⟩ : Nonempty (InfinitePlace F') := inferInstance
+      exact InfinitePlace.not_isReal_iff_isComplex.mpr (IsTotallyComplex.isComplex w)
+        (IsTotallyReal.isReal w)
     rw [← hFF', sup_le_iff]
     refine ⟨this, isCyclotomicExtension_le_of_dvd ℚ A 4 (2 ^ (m + 2)) _ _ (by lia)⟩
   obtain ⟨k, hk₁, hk₂⟩ : ∃ k ≤ m, finrank ℚ F' = 2 ^ k := by
