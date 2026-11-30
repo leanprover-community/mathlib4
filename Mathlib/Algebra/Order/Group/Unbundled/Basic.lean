@@ -515,12 +515,12 @@ section Left
 
 variable [MulLeftMono α] [MulRightMono α] {a b c : α}
 
-@[to_additive]
+@[to_additive (attr := to_dual self)]
 theorem div_le_div_iff_left (a : α) : a / b ≤ a / c ↔ c ≤ b := by
   rw [div_eq_mul_inv, div_eq_mul_inv, ← mul_le_mul_iff_left a⁻¹, inv_mul_cancel_left,
     inv_mul_cancel_left, inv_le_inv_iff]
 
-@[to_additive (attr := gcongr) sub_le_sub_left]
+@[to_additive (attr := gcongr, to_dual self) sub_le_sub_left]
 theorem div_le_div_left' (h : a ≤ b) (c : α) : c / b ≤ c / a :=
   (div_le_div_iff_left c).2 h
 

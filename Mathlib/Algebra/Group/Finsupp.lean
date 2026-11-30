@@ -293,6 +293,10 @@ variable [LinearOrder ι] {motive : (ι →₀ M) → Prop}
 /-- A finitely supported function can be built by adding up `single a b` for increasing `a`.
 
 The lemma `induction_on_max₂` swaps the argument order in the sum. -/
+@[to_dual
+/-- A finitely supported function can be built by adding up `single a b` for decreasing `a`.
+
+The lemma `induction_on_min₂` swaps the argument order in the sum. -/]
 lemma induction_on_max (f : ι →₀ M) (zero : motive 0)
     (single_add : ∀ a b (f : ι →₀ M), (∀ c ∈ f.support, c < a) → b ≠ 0 →
       motive f → motive (single a b + f)) : motive f := by
@@ -306,17 +310,13 @@ lemma induction_on_max (f : ι →₀ M) (zero : motive 0)
     rw [← mem_support_iff, hs]
     exact mem_insert_self a s
 
-/-- A finitely supported function can be built by adding up `single a b` for decreasing `a`.
-
-The lemma `induction_on_min₂` swaps the argument order in the sum. -/
-lemma induction_on_min (f : ι →₀ M) (zero : motive 0)
-    (single_add : ∀ a b (f : ι →₀ M), (∀ c ∈ f.support, a < c) → b ≠ 0 →
-      motive f → motive (single a b + f)) : motive f :=
-  induction_on_max (ι := ιᵒᵈ) f zero single_add
-
 /-- A finitely supported function can be built by adding up `single a b` for increasing `a`.
 
 The lemma `induction_on_max` swaps the argument order in the sum. -/
+@[to_dual induction_on_min₂
+/-- A finitely supported function can be built by adding up `single a b` for decreasing `a`.
+
+The lemma `induction_on_min` swaps the argument order in the sum. -/]
 lemma induction_on_max₂ (f : ι →₀ M) (zero : motive 0)
     (add_single : ∀ a b (f : ι →₀ M), (∀ c ∈ f.support, c < a) → b ≠ 0 →
       motive f → motive (f + single a b)) : motive f := by
@@ -325,14 +325,6 @@ lemma induction_on_max₂ (f : ι →₀ M) (zero : motive 0)
   have := fun c hc ↦ (H c hc).ne
   apply (addCommute_of_disjoint _).eq
   simp_all [not_imp_not]
-
-/-- A finitely supported function can be built by adding up `single a b` for decreasing `a`.
-
-The lemma `induction_on_min` swaps the argument order in the sum. -/
-lemma induction_on_min₂ (f : ι →₀ M) (zero : motive 0)
-    (add_single : ∀ a b (f : ι →₀ M), (∀ c ∈ f.support, a < c) → b ≠ 0 →
-      motive f → motive (f + single a b)) : motive f :=
-  induction_on_max₂ (ι := ιᵒᵈ) f zero add_single
 
 end LinearOrder
 
