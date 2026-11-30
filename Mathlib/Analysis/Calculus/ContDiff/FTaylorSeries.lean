@@ -6,7 +6,6 @@ Authors: Sébastien Gouëzel
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import Mathlib.Analysis.Calculus.FormalMultilinearSeries
-import Mathlib.Analysis.Calculus.UniqueDiffNear
 import Mathlib.Data.ENat.Lattice
 
 /-!
@@ -627,19 +626,6 @@ theorem HasFTaylorSeriesUpToOn.eq_iteratedFDerivWithin_of_uniqueDiffOn
         (IH (le_of_lt A) hx).symm
     rw [iteratedFDerivWithin_succ_eq_comp_left, Function.comp_apply, this.fderivWithin (hs x hx)]
     exact (ContinuousMultilinearMap.uncurry_curryLeft _).symm
-
-/-- If a set has the unique differentiability property near its element `x`,
-then any choice of iterated differential has to coincide
-with the one we have chosen in `iteratedFDerivWithin 𝕜 m f s`. -/
-theorem HasFTaylorSeriesUpToOn.iteratedFDerivWithin_eq
-    (h : HasFTaylorSeriesUpToOn n f p s) {m : ℕ} (hmn : m ≤ n) (hs : UniqueDiffNear 𝕜 s x)
-    (hx : x ∈ s) : iteratedFDerivWithin 𝕜 m f s x = p x m := by
-  rcases hs.exists_uniqueDiffOn_subset self_mem_nhdsWithin with ⟨t, hts, ht, ht_sub⟩
-  have hxt : x ∈ t := mem_of_mem_nhdsWithin hx hts
-  rw [insert_eq_of_mem hxt] at ht
-  rw [iteratedFDerivWithin_congr_set,
-    (h.mono ht_sub).eq_iteratedFDerivWithin_of_uniqueDiffOn hmn ht hxt]
-  rwa [mem_nhdsWithin_iff_eventuallyEq, inter_eq_self_of_subset_right ht_sub] at hts
 
 /-- The iterated derivative commutes with shifting the function by a constant on the left. -/
 lemma iteratedFDerivWithin_comp_add_left' (n : ℕ) (a : E) :
