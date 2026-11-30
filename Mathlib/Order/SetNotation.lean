@@ -143,79 +143,23 @@ theorem mem_sInter {x : α} {S : Set (Set α)} : x ∈ ⋂₀ S ↔ ∀ t ∈ S,
 theorem mem_sUnion {x : α} {S : Set (Set α)} : x ∈ ⋃₀ S ↔ ∃ t ∈ S, x ∈ t :=
   Iff.rfl
 
-/-- Indexed union of a family of sets -/
+@[deprecated iSup +typeChanged (since := "2026-11-29")]
 def iUnion (s : ι → Set α) : Set α :=
   iSup s
 
-/-- Indexed intersection of a family of sets -/
+@[deprecated iInf +typeChanged (since := "2026-11-29")]
 def iInter (s : ι → Set α) : Set α :=
   iInf s
 
-/-- Notation for `Set.iUnion`. Indexed union of a family of sets -/
-notation3 "⋃ " (...)", " r:60:(scoped f => iUnion f) => r
+/-- Indexed union of a family of sets -/
+notation3 "⋃ " (...)", " r:60:(scoped f => iSup (α := Set _) f) => r
 
-/-- Notation for `Set.iInter`. Indexed intersection of a family of sets -/
-notation3 "⋂ " (...)", " r:60:(scoped f => iInter f) => r
+/-- Indexed intersection of a family of sets -/
+notation3 "⋂ " (...)", " r:60:(scoped f => iInf (α := Set _) f) => r
 
 section delaborators
 
 open Lean Lean.PrettyPrinter.Delaborator
-
-/-- Delaborator for indexed unions. -/
-@[app_delab Set.iUnion]
-meta def iUnion_delab : Delab := whenPPOption Lean.getPPNotation do
-  let #[_, ι, f] := (← SubExpr.getExpr).getAppArgs | failure
-  unless f.isLambda do failure
-  let prop ← Meta.isProp ι
-  let dep := f.bindingBody!.hasLooseBVar 0
-  let ppTypes ← getPPOption getPPFunBinderTypes
-  let stx ← SubExpr.withAppArg do
-    let dom ← SubExpr.withBindingDomain delab
-    withBindingBodyUnusedName fun x => do
-      let x : TSyntax `ident := .mk x
-      let body ← delab
-      if prop && !dep then
-        `(⋃ (_ : $dom), $body)
-      else if prop || ppTypes then
-        `(⋃ ($x:ident : $dom), $body)
-      else
-        `(⋃ $x:ident, $body)
-  -- Cute binders
-  let stx : Term ←
-    match stx with
-    | `(⋃ $x:ident, ⋃ (_ : $y:ident ∈ $s), $body)
-    | `(⋃ ($x:ident : $_), ⋃ (_ : $y:ident ∈ $s), $body) =>
-      if x == y then `(⋃ $x:ident ∈ $s, $body) else pure stx
-    | _ => pure stx
-  return stx
-
-/-- Delaborator for indexed intersections. -/
-@[app_delab Set.iInter]
-meta def sInter_delab : Delab := whenPPOption Lean.getPPNotation do
-  let #[_, ι, f] := (← SubExpr.getExpr).getAppArgs | failure
-  unless f.isLambda do failure
-  let prop ← Meta.isProp ι
-  let dep := f.bindingBody!.hasLooseBVar 0
-  let ppTypes ← getPPOption getPPFunBinderTypes
-  let stx ← SubExpr.withAppArg do
-    let dom ← SubExpr.withBindingDomain delab
-    withBindingBodyUnusedName fun x => do
-      let x : TSyntax `ident := .mk x
-      let body ← delab
-      if prop && !dep then
-        `(⋂ (_ : $dom), $body)
-      else if prop || ppTypes then
-        `(⋂ ($x:ident : $dom), $body)
-      else
-        `(⋂ $x:ident, $body)
-  -- Cute binders
-  let stx : Term ←
-    match stx with
-    | `(⋂ $x:ident, ⋂ (_ : $y:ident ∈ $s), $body)
-    | `(⋂ ($x:ident : $_), ⋂ (_ : $y:ident ∈ $s), $body) =>
-      if x == y then `(⋂ $x:ident ∈ $s, $body) else pure stx
-    | _ => pure stx
-  return stx
 
 end delaborators
 
@@ -237,11 +181,11 @@ theorem sSup_eq_sUnion (S : Set (Set α)) : sSup S = ⋃₀ S :=
 theorem sInf_eq_sInter (S : Set (Set α)) : sInf S = ⋂₀ S :=
   rfl
 
-@[simp]
+@[deprecated "This is now a syntactic equality" (since := "2026-11-30")]
 theorem iSup_eq_iUnion (s : ι → Set α) : iSup s = iUnion s :=
   rfl
 
-@[simp]
+@[deprecated "This is now a syntactic equality" (since := "2026-11-30")]
 theorem iInf_eq_iInter (s : ι → Set α) : iInf s = iInter s :=
   rfl
 
