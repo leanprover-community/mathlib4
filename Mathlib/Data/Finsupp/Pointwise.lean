@@ -114,8 +114,8 @@ theorem coe_pointwise_smul [Semiring β] (f : α → β) (g : α →₀ β) : �
   rfl
 
 /-- The pointwise multiplicative action of functions on finitely supported functions -/
-instance pointwiseModule [Semiring β] : Module (α → β) (α →₀ β) :=
-  Function.Injective.module _ (FunLike.coeAddMonoidHom (α →₀ β) α β)
+instance pointwiseModule [Semiring β] : Module (α → β) (α →₀ β) := fast_instance%
+  Function.Injective.module _ (FunLike.coeAddMonoidHom (α →₀ β) α (fun _ ↦ β))
     DFunLike.coe_injective coe_pointwise_smul
 
 instance [Semiring β] : IsScalarTower β (α → β) (α →₀ β) where

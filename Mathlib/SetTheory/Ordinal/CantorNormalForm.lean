@@ -230,7 +230,7 @@ theorem coeff_opow_mul_add {b e x y : Ordinal}
     (hb : 1 < b) (hx : x ≠ 0) (hxb : x < b) (hy : y < b ^ e) :
     coeff b (b ^ e * x + y) = single e x + coeff b y := by
   ext e'
-  rw [Finsupp.add_apply]
+  rw [add_apply]
   obtain rfl | he := eq_or_ne e e'
   · rw [single_eq_same, coeff_eq_zero_of_lt hy, add_zero]
     apply coeff_of_mem_CNF
@@ -320,12 +320,12 @@ theorem eval_lt {b e : Ordinal} {f : Ordinal →₀ Ordinal}
     · apply he e' _
       simp [hx]
     · apply (hb e').trans_eq'
-      rw [Finsupp.add_apply, single_eq_same, notMem_support_iff.1, add_zero]
+      rw [add_apply, single_eq_same, notMem_support_iff.1, add_zero]
       exact fun h ↦ (hf _ h).false
     · intro a
       by_cases ha : a ∈ f.support
       · apply (hb a).trans_eq'
-        rw [Finsupp.add_apply, single_eq_of_ne, zero_add]
+        rw [add_apply, single_eq_of_ne, zero_add]
         rintro rfl
         contradiction
       · rw [notMem_support_iff.1 ha]
@@ -349,13 +349,13 @@ theorem coeff_eval {b : Ordinal} (hb : 1 < b) {f : Ordinal →₀ Ordinal} (hf :
     have IH' (e') : f e' < b := by
       by_cases he' : e' ∈ f.support
       · apply (hf e').trans_eq'
-        rw [Finsupp.add_apply, single_eq_of_ne, zero_add]
+        rw [add_apply, single_eq_of_ne, zero_add]
         exact (hf' _ he').ne
       · rw [notMem_support_iff.1 he']
         exact hb.pos
     rw [eval_single_add' _ hf', coeff_opow_mul_add hb hx, IH IH']
     · apply (hf e).trans_eq'
-      rw [Finsupp.add_apply, single_eq_same, notMem_support_iff.1, add_zero]
+      rw [add_apply, single_eq_same, notMem_support_iff.1, add_zero]
       exact fun h ↦ (hf' _ h).false
     · exact eval_lt IH' hf'
 

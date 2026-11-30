@@ -76,6 +76,4 @@ protected theorem moduleIsTorsionFree [Module M F] [IsSMulApply M F]
     [∀ a, Module.IsTorsionFree M (β a)] : Module.IsTorsionFree M F :=
   DFunLike.coe_injective.moduleIsTorsionFree _ FunLike.coe_smul
 
-end ModuleInstance
-
 end FunLike
