@@ -157,8 +157,8 @@ instance hasForgetToLat : HasForget₂ HeytAlg BddDistLat where
 /-- Constructs an isomorphism of Heyting algebras from an order isomorphism between them. -/
 @[simps]
 def Iso.mk {α β : HeytAlg.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toHeytingHom
+  inv := ofHom e.symm.toHeytingHom
   hom_inv_id := by ext; exact e.symm_apply_apply _
   inv_hom_id := by ext; exact e.apply_symm_apply _
 
