@@ -273,11 +273,11 @@ def prod (f : IntertwiningMap ρ σ) (g : IntertwiningMap ρ τ) : IntertwiningM
 
 @[simp]
 lemma fst_prod (f : IntertwiningMap ρ σ) (g : IntertwiningMap ρ τ) :
-    (fst A σ τ).comp (prod f g) = f := IntertwiningMap.ext <| LinearMap.fst_prod _ _
+    (fst A σ τ).comp (prod f g) = f := IntertwiningMap.ext <| LinearMap.fst_comp_prod _ _
 
 @[simp]
 lemma snd_prod (f : IntertwiningMap ρ σ) (g : IntertwiningMap ρ τ) :
-    (snd A σ τ).comp (prod f g) = g := IntertwiningMap.ext <| LinearMap.snd_prod _ _
+    (snd A σ τ).comp (prod f g) = g := IntertwiningMap.ext <| LinearMap.snd_comp_prod _ _
 
 lemma prod_comp (X : Type*) [AddCommMonoid X] [Module A X] {π : Representation A G X}
     (f : IntertwiningMap ρ σ) (g₁ : IntertwiningMap σ τ) (g₂ : IntertwiningMap σ π) :

@@ -50,7 +50,6 @@ ones for lower semicontinuous functions using `OrderDual`.
 * <https://en.wikipedia.org/wiki/Closed_convex_function>
 * <https://en.wikipedia.org/wiki/Semi-continuity>
 
-
 + lower and upper semicontinuity correspond to `r := (f · > ·)` and `r := (f · < ·)`;
 + lower and upper hemicontinuity correspond to `r := (fun x s ↦ IsOpen s ∧ ((f x) ∩ s).Nonempty)`
   and `r := (fun x s ↦ s ∈ 𝓝ˢ (f x))`, respectively.
@@ -118,7 +117,6 @@ theorem LowerSemicontinuousOn.bddBelow_of_isCompact [Nonempty β] {s : Set α} (
 end
 
 /-! #### Indicators -/
-
 
 section
 
@@ -456,7 +454,6 @@ theorem Continuous.comp_lowerSemicontinuous_antitone {g : γ → δ} {f : α →
 end
 
 /-! #### Addition -/
-
 
 section
 
@@ -842,7 +839,6 @@ theorem lowerSemicontinuous_biSup {p : ι → Prop} {f : ∀ i, p i → α → �
 end
 
 /-! #### Infinite sums -/
-
 
 section
 
