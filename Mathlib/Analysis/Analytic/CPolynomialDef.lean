@@ -172,10 +172,10 @@ protected theorem CPolynomialAt.congr (hf : CPolynomialAt 𝕜 f x) (hg : f =ᶠ
   let ⟨_, _, hpf⟩ := hf
   (hpf.congr hg).cpolynomialAt
 
-theorem cpolynomialAt_congr (h : f =ᶠ[𝓝 x] g) : CPolynomialAt 𝕜 f x ↔ CPolynomialAt 𝕜 g x :=
+theorem cPolynomialAt_congr (h : f =ᶠ[𝓝 x] g) : CPolynomialAt 𝕜 f x ↔ CPolynomialAt 𝕜 g x :=
   ⟨fun hf ↦ hf.congr h, fun hg ↦ hg.congr h.symm⟩
 
-@[deprecated (since := "2026-11-30")] alias CPolynomialAt_congr := cpolynomialAt_congr
+@[deprecated (since := "2026-11-30")] alias CPolynomialAt_congr := cPolynomialAt_congr
 
 protected theorem CPolynomialOn.mono {s t : Set E} (hf : CPolynomialOn 𝕜 f t) (hst : s ⊆ t) :
     CPolynomialOn 𝕜 f s :=
@@ -185,22 +185,22 @@ protected theorem CPolynomialOn.congr' {s : Set E} (hf : CPolynomialOn 𝕜 f s)
     CPolynomialOn 𝕜 g s :=
   fun z hz => (hf z hz).congr (mem_nhdsSet_iff_forall.mp hg z hz)
 
-theorem cpolynomialOn_congr' {s : Set E} (h : f =ᶠ[𝓝ˢ s] g) :
+theorem cPolynomialOn_congr' {s : Set E} (h : f =ᶠ[𝓝ˢ s] g) :
     CPolynomialOn 𝕜 f s ↔ CPolynomialOn 𝕜 g s :=
   ⟨fun hf => hf.congr' h, fun hg => hg.congr' h.symm⟩
 
-@[deprecated (since := "2026-11-30")] alias CPolynomialOn_congr' := cpolynomialOn_congr'
+@[deprecated (since := "2026-11-30")] alias CPolynomialOn_congr' := cPolynomialOn_congr'
 
 protected theorem CPolynomialOn.congr {s : Set E} (hs : IsOpen s) (hf : CPolynomialOn 𝕜 f s)
     (hg : s.EqOn f g) : CPolynomialOn 𝕜 g s :=
   hf.congr' <| mem_nhdsSet_iff_forall.mpr
     (fun _ hz => eventuallyEq_iff_exists_mem.mpr ⟨s, hs.mem_nhds hz, hg⟩)
 
-theorem cpolynomialOn_congr {s : Set E} (hs : IsOpen s) (h : s.EqOn f g) :
+theorem cPolynomialOn_congr {s : Set E} (hs : IsOpen s) (h : s.EqOn f g) :
     CPolynomialOn 𝕜 f s ↔ CPolynomialOn 𝕜 g s :=
   ⟨fun hf => hf.congr hs h, fun hg => hg.congr hs h.symm⟩
 
-@[deprecated (since := "2026-11-30")] alias CPolynomialOn_congr := cpolynomialOn_congr
+@[deprecated (since := "2026-11-30")] alias CPolynomialOn_congr := cPolynomialOn_congr
 
 /-- If a function `f` has a finite power series `p` on a ball and `g` is a continuous linear map,
 then `g ∘ f` has the finite power series `g ∘ p` on the same ball. -/
