@@ -63,8 +63,7 @@ theorem comap_comp {C : Type*} [Semiring C] (φ : A →+* B) (ψ : B →+* C) (v
   ext a₁ a₂; rfl
 
 /-- If `f` is a unit, then `¬ f ≤ᵥ 0`. -/
-theorem not_vle_zero_of_isUnit {A : Type*} [Semiring A] [ValuativeRel A] {f : A} (hf : IsUnit f) :
-    ¬ f ≤ᵥ (0 : A) := by
+theorem not_vle_zero_of_isUnit [ValuativeRel A] {f : A} (hf : IsUnit f) : ¬ f ≤ᵥ (0 : A) := by
   obtain ⟨u, rfl⟩ := hf
   intro h
   simpa [Units.inv_mul, not_vle.mpr zero_vlt_one] using mul_vle_mul_right h ↑u⁻¹

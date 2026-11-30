@@ -121,11 +121,11 @@ def comap (φ : A →+* B) (v : Spv B) : Spv A :=
 
 @[simp]
 lemma comap_vle (φ : A →+* B) (v : Spv B) {a₁ a₂ : A} :
-    (comap φ v).toValuativeRel.vle a₁ a₂ = v.toValuativeRel.vle (φ a₁) (φ a₂) := rfl
+    (comap φ v).toValuativeRel.vle a₁ a₂ ↔ v.toValuativeRel.vle (φ a₁) (φ a₂) := Iff.rfl
 
 @[simp]
 lemma comap_vlt (φ : A →+* B) (v : Spv B) {a₁ a₂ : A} :
-    (comap φ v).toValuativeRel.vlt a₁ a₂ = v.toValuativeRel.vlt (φ a₁) (φ a₂) := rfl
+    (comap φ v).toValuativeRel.vlt a₁ a₂ ↔ v.toValuativeRel.vlt (φ a₁) (φ a₂) := Iff.rfl
 
 /-- `comap` is compatible with `ofValuation`. -/
 @[simp]
