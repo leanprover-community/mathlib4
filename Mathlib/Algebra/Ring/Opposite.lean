@@ -10,6 +10,9 @@ public import Mathlib.Algebra.GroupWithZero.Opposite
 public import Mathlib.Algebra.Ring.Hom.Defs
 public import Mathlib.Data.Int.Cast.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ring structures on the multiplicative opposite
 -/
@@ -20,9 +23,13 @@ variable {R : Type*}
 
 namespace MulOpposite
 
-instance instDistrib [Distrib R] : Distrib Rᵐᵒᵖ where
-  left_distrib _ _ _ := unop_injective <| add_mul _ _ _
+instance instRightDistribClass [Mul R] [Add R] [LeftDistribClass R] : RightDistribClass Rᵐᵒᵖ where
   right_distrib _ _ _ := unop_injective <| mul_add _ _ _
+
+instance instLeftDistribClass [Mul R] [Add R] [RightDistribClass R] : LeftDistribClass Rᵐᵒᵖ where
+  left_distrib _ _ _ := unop_injective <| add_mul _ _ _
+
+instance instDistrib [Distrib R] : Distrib Rᵐᵒᵖ where
 
 @[to_additive] instance instNatCast [NatCast R] : NatCast Rᵐᵒᵖ where natCast n := op n
 @[to_additive] instance instIntCast [IntCast R] : IntCast Rᵐᵒᵖ where intCast n := op n

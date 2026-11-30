@@ -48,9 +48,11 @@ is obtained by removing `x (l.pred _)` from the walk.
 
 
 ## References
-* [Sean Moss, *Another approach to the Kan-Quillen model structure*][moss-2020]
 
+* [Sean Moss, *Another approach to the Kan-Quillen model structure*][moss-2020]
 -/
+
+open scoped Finset
 
 @[expose] public section
 
@@ -206,7 +208,6 @@ variable {x} {hd : x.dim = d + 1} {l : Fin (d + 1)} (hl : IsIndex x hd l.succ)
 
 include hl
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The type (II) simplex obtained as a face of a type (I) simplex. -/
 @[simps -isSimp]
 noncomputable abbrev δ :
@@ -323,13 +324,11 @@ lemma φ_of_gt (i : Fin (d + 2)) (hi : (min x hd).castSucc < i) :
     φ x hd i = objEquiv (x.cast hd).simplex (i.pred (by aesop)) := by
   rw [φ_of_ne _ _ _ hi.ne', Fin.predAbove_of_castSucc_lt _ _ hi]
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 lemma φ_succ_snd : (φ x hd (min x hd).succ).2 = (φ x hd (min x hd).castSucc).2 := by
   have := φ_succAbove x hd (min x hd)
   simp_all [φ_castSucc]
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma φ_succ_fst : (φ x hd (min x hd).succ).1 = k.succ := by
   have := φ_succAbove x hd (min x hd)
@@ -338,7 +337,6 @@ lemma φ_succ_fst : (φ x hd (min x hd).succ).1 = k.succ := by
 variable {x}
 
 include hx in
-set_option backward.isDefEq.respectTransparency false in
 lemma strictMono_φ : StrictMono (φ x hd) := by
   have hx' := (prodStdSimplex.nonDegenerate_iff_strictMono_objEquiv _).1
     (x.cast hd).nonDegenerate
@@ -438,7 +436,6 @@ lemma min_δ : min (d := d) hl.δ rfl = l := by
     rw [Fin.succAbove_of_castSucc_lt _ _ (by grind)] at hy
     grind [(hl.succ_le_simplex_fst_iff y.castSucc).1 hy.symm.le]
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma isType₂_δ : IsType₂ hl.δ := by
   intro _ rfl t ht
   dsimp at t ht
@@ -455,7 +452,7 @@ lemma eq_of_isType₂_δ {u : (Subcomplex.unionProd.{u} Λ[m + 1, k.castSucc] �
     (hu : IsType₂ u) (i : Fin (d + 2))
     (hu' : S.mk u.simplex = S.mk (((Δ[m + 1] ⊗ Δ[n])).δ i (x.cast hd).simplex)) :
     i = l.castSucc ∨ i = l.succ := by
-  obtain rfl : u.dim = d := congr_arg S.dim hu'
+  obtain rfl : u.dim = d := congr(S.dim $hu')
   rw [S.ext_iff] at hu'
   obtain hi | rfl | hi := lt_trichotomy i l.castSucc
   · obtain ⟨l, rfl⟩ := Fin.eq_succ_of_ne_zero (i := l) (by grind)
@@ -494,7 +491,6 @@ lemma IsType₂.type₁_eq_of_δ_eq
     rw [φ_castSucc]
     ext : 1
     · simp [← s.isIndex.simplex_fst_castSucc]
-      rfl
     · change (s.x.cast s.hd).simplex.2
         (s.index.castSucc.succAbove (min s.δ rfl)) = _
       rw [s.isIndex.min_δ, Fin.succAbove_castSucc_self]
@@ -519,7 +515,7 @@ lemma IsIndex.δ_injective
     x = y := by
   have h₁ := hl.isType₂_δ.type₁_eq_of_δ_eq hl'.type₁ h.symm rfl
   have h₂ := hl.isType₂_δ.type₁_eq_of_δ_eq hl.type₁ rfl rfl
-  exact congr_arg Type₁.x (h₂.symm.trans h₁)
+  congrm Type₁.x $(h₂.symm.trans h₁)
 
 end pairingCore
 
@@ -581,7 +577,7 @@ set_option backward.defeqAttrib.useBackward true in
 /-- A weak rank function for `pairingCore k n`. -/
 noncomputable def weakRankFunction {m : ℕ} (k : Fin (m + 1)) (n : ℕ) :
     (pairingCore.{u} k n).WeakRankFunction ℕ where
-  rank s := (finset s.x rfl).card
+  rank s := #(finset s.x rfl)
   lt := by
     intro ⟨s, d, hds, is, hs⟩ ⟨t, d', hdt, it, ht⟩ ⟨h₁, h₂⟩ h₃
     obtain ⟨ds, s, hs₁, hs₂, rfl⟩ := Subcomplex.N.mk_surjective s
@@ -604,12 +600,12 @@ noncomputable def weakRankFunction {m : ℕ} (k : Fin (m + 1)) (n : ℕ) :
       let Sδ := finset hs.δ rfl
       replace hδ (i : Fin (d + 1)) :
           s.1 (is.castSucc.succAbove i) = t.1 (it.succ.succAbove i) :=
-        DFunLike.congr_fun (congr_arg Prod.fst hδ.symm) i
+        congr($(hδ.symm).fst i)
       have hSs (i : Fin (d + 1)) : i ∈ Sδ ↔ is.castSucc.succAbove i ∈ Ss := by
         simp [Sδ, Ss, stdSimplex.δ_apply]
       have hSt (i : Fin (d + 1)) : i ∈ Sδ ↔ it.succ.succAbove i ∈ St := by
         simp [Sδ, St, stdSimplex.δ_apply, hδ]
-      suffices Ss.card = Sδ.card ∧ St.card = Sδ.card + 1 by grind
+      suffices #Ss = #Sδ ∧ #St = #Sδ + 1 by grind
       constructor
       · suffices Ss = Finset.image is.castSucc.succAbove Sδ by
           rw [this]

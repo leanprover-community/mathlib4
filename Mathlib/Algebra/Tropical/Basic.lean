@@ -8,13 +8,10 @@ module
 public import Mathlib.Algebra.Order.AddGroupWithTop
 public import Mathlib.Algebra.Order.Monoid.Unbundled.MinMax
 public import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
-public import Mathlib.Algebra.Order.Monoid.Unbundled.WithTop
 public import Mathlib.Algebra.Ring.Equiv
 public import Mathlib.Order.Hom.Basic
-public import Mathlib.Algebra.NeZero
 
 /-!
-
 # Tropical algebraic structures
 
 This file defines algebraic structures of the min/max-tropical numbers, up to the tropical semiring.
@@ -42,7 +39,6 @@ most references rely on `Semiring (MinTropical R)` for building up the whole the
 
 * https://arxiv.org/pdf/math/0408099.pdf
 * https://www.mathenjeans.fr/sites/default/files/sujets/tropical_geometry_-_casagrande.pdf
-
 -/
 
 @[expose] public section
@@ -184,7 +180,7 @@ theorem untrop_le_iff [LE R] {x y : MinTropical R} : untrop x ≤ untrop y ↔ x
 
 @[to_dual]
 instance [LE R] [DecidableLE R] : DecidableLE (MinTropical R) :=
-  inferInstanceAs <| DecidableLE R
+  inferInstance
 
 @[to_dual]
 instance [LT R] : LT (MinTropical R) where lt x y := untrop x < untrop y
@@ -195,7 +191,7 @@ theorem untrop_lt_iff [LT R] {x y : MinTropical R} : untrop x < untrop y ↔ x <
 
 @[to_dual]
 instance [LT R] [DecidableLT R] : DecidableLT (MinTropical R) :=
-  inferInstanceAs <| DecidableLT R
+  inferInstance
 
 @[to_dual]
 instance [Preorder R] : Preorder (MinTropical R) where
@@ -279,7 +275,7 @@ theorem untrop_add (x y : MinTropical R) : untrop (x + y) = min (untrop x) (untr
 theorem trop_min (x y : R) : trop (min x y) = trop x + trop y :=
   rfl
 
-@[to_dual (attr := simp)]
+@[to_dual (attr := deprecated trop_min (since := "2026-11-16"))]
 theorem trop_inf (x y : R) : trop (x ⊓ y) = trop x + trop y :=
   rfl
 
@@ -313,18 +309,18 @@ instance _root_.MaxTropical.instLinearOrder : LinearOrder (MaxTropical R) where
     simp only [MaxTropical.untrop_add, max_def, MaxTropical.untrop_le_iff]; split_ifs <;> simp)
 
 @[to_dual (attr := simp)]
-theorem untrop_sup (x y : MinTropical R) : untrop (x ⊔ y) = untrop x ⊔ untrop y :=
+theorem untrop_max (x y : MinTropical R) : untrop (max x y) = max (untrop x) (untrop y) :=
   rfl
 
-@[to_dual (attr := simp)]
-theorem untrop_max (x y : MinTropical R) : untrop (max x y) = max (untrop x) (untrop y) :=
+@[to_dual (attr := deprecated untrop_max (since := "2026-11-16"))]
+theorem untrop_sup (x y : MinTropical R) : untrop (x ⊔ y) = untrop x ⊔ untrop y :=
   rfl
 
 @[to_dual (attr := simp)]
 theorem min_eq_add : (min : MinTropical R → MinTropical R → MinTropical R) = (· + ·) :=
   rfl
 
-@[to_dual (attr := simp)]
+@[to_dual (attr := deprecated min_eq_add (since := "2026-11-16"))]
 theorem inf_eq_add : ((· ⊓ ·) : MinTropical R → MinTropical R → MinTropical R) = (· + ·) :=
   rfl
 
@@ -332,7 +328,7 @@ theorem inf_eq_add : ((· ⊓ ·) : MinTropical R → MinTropical R → MinTropi
 theorem trop_max_def (x y : MinTropical R) : max x y = trop (max (untrop x) (untrop y)) :=
   rfl
 
-@[to_dual]
+@[to_dual (attr := deprecated trop_max_def (since := "2026-11-16"))]
 theorem trop_sup_def (x y : MinTropical R) : x ⊔ y = trop (untrop x ⊔ untrop y) :=
   rfl
 
@@ -475,7 +471,7 @@ instance [AddMonoid R] : Monoid (MinTropical R) where
   npow_zero := fun _ => untrop_injective <| by simp
   npow_succ := fun _ _ => untrop_injective <| succ_nsmul _ _
 
-@[to_dual (attr := simp)]
+@[to_dual]
 theorem trop_nsmul [AddMonoid R] (x : R) (n : ℕ) : trop (n • x) = trop x ^ n :=
   rfl
 
@@ -495,11 +491,11 @@ instance [AddGroup R] : Group (MinTropical R) where
 instance [AddCommGroup R] : CommGroup (MinTropical R) where
   mul_comm := fun _ _ => untrop_injective (add_comm _ _)
 
-@[to_dual (attr := simp)]
+@[to_dual]
 theorem untrop_zpow [AddGroup R] (x : MinTropical R) (n : ℤ) : untrop (x ^ n) = n • untrop x :=
   rfl
 
-@[to_dual (attr := simp)]
+@[to_dual]
 theorem trop_zsmul [AddGroup R] (x : R) (n : ℤ) : trop (n • x) = trop x ^ n :=
   rfl
 

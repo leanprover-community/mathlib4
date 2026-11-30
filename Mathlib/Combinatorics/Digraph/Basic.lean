@@ -5,10 +5,10 @@ Authors: Kyle Miller, Jack Cheverton, Jeremy Tan, Shreyas Srinivas
 -/
 module
 
-public import Mathlib.Order.CompleteBooleanAlgebra
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Fintype.Powerset
 public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Order.CompleteBooleanAlgebra
 
 /-!
 # Digraphs
