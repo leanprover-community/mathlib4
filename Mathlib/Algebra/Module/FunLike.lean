@@ -6,7 +6,6 @@ Authors: Moritz Doll
 module
 
 public import Mathlib.Algebra.Module.Torsion.Pi
-public import Mathlib.Algebra.Module.LinearMap.Basic
 
 import Mathlib.Algebra.Group.FunLike
 

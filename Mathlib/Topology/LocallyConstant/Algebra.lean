@@ -6,6 +6,8 @@ Authors: Johan Commelin
 module
 
 public import Mathlib.Algebra.Algebra.FunLike
+public import Mathlib.Algebra.Group.Action.FunLike
+public import Mathlib.Algebra.GroupWithZero.Action.FunLike
 public import Mathlib.Algebra.Module.FunLike
 public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.Topology.LocallyConstant.Basic
@@ -35,11 +37,11 @@ instance [One Y] : One (LocallyConstant X Y) where one := const X 1
 @[to_additive]
 instance [One Y] : IsOneApply (LocallyConstant X Y) where
 
-@[to_additive (attr := deprecated FunLike.coe_one +typeChanged (since := "2026-10-26"))]
+@[to_additive (attr := deprecated FunLike.coe_one +typeChanged (since := "2026-11-30"))]
 theorem coe_one [One Y] : ⇑(1 : LocallyConstant X Y) = (1 : X → Y) :=
   rfl
 
-@[to_additive (attr := deprecated one_apply +typeChanged (since := "2026-10-26"))]
+@[to_additive (attr := deprecated one_apply +typeChanged (since := "2026-11-30"))]
 protected theorem one_apply [One Y] (x : X) : (1 : LocallyConstant X Y) x = 1 :=
   rfl
 
@@ -49,11 +51,11 @@ instance [Inv Y] : Inv (LocallyConstant X Y) where inv f := ⟨f⁻¹, f.isLocal
 @[to_additive]
 instance [Inv Y] : IsInvApply (LocallyConstant X Y) where
 
-@[to_additive (attr := deprecated FunLike.coe_inv +typeChanged (since := "2026-10-26"))]
+@[to_additive (attr := deprecated FunLike.coe_inv +typeChanged (since := "2026-11-30"))]
 theorem coe_inv [Inv Y] (f : LocallyConstant X Y) : ⇑(f⁻¹ : LocallyConstant X Y) = (f : X → Y)⁻¹ :=
   rfl
 
-@[to_additive (attr := deprecated inv_apply +typeChanged (since := "2026-10-26"))]
+@[to_additive (attr := deprecated inv_apply +typeChanged (since := "2026-11-30"))]
 protected theorem inv_apply [Inv Y] (f : LocallyConstant X Y) (x : X) : f⁻¹ x = (f x)⁻¹ :=
   rfl
 
@@ -64,21 +66,21 @@ instance [Mul Y] : Mul (LocallyConstant X Y) where
 @[to_additive]
 instance [Mul Y] : IsMulApply (LocallyConstant X Y) where
 
-@[to_additive (attr := deprecated FunLike.coe_mul +typeChanged (since := "2026-10-26"))]
+@[to_additive (attr := deprecated FunLike.coe_mul +typeChanged (since := "2026-11-30"))]
 theorem coe_mul [Mul Y] (f g : LocallyConstant X Y) : ⇑(f * g) = f * g :=
   rfl
 
-@[to_additive (attr := deprecated mul_apply +typeChanged (since := "2026-10-26"))]
+@[to_additive (attr := deprecated mul_apply +typeChanged (since := "2026-11-30"))]
 protected theorem mul_apply [Mul Y] (f g : LocallyConstant X Y) (x : X) : (f * g) x = f x * g x :=
   rfl
 
 @[to_additive]
 instance [MulOneClass Y] : MulOneClass (LocallyConstant X Y) := fast_instance% FunLike.mulOneClass
 
-@[to_additive (attr := deprecated (since := "2026-10-26"))]
+@[to_additive (attr := deprecated (since := "2026-11-30"))]
 alias coeFnMonoidHom := FunLike.coeMonoidHom
 
-@[to_additive (attr := deprecated (since := "2026-10-26"))]
+@[to_additive (attr := deprecated (since := "2026-11-30"))]
 alias coeFnMonoidHom_apply := FunLike.coeMonoidHom_apply
 
 /-- The constant-function embedding, as a multiplicative monoid hom. -/
@@ -125,11 +127,11 @@ instance [Div Y] : Div (LocallyConstant X Y) where
 @[to_additive]
 instance [Div Y] : IsDivApply (LocallyConstant X Y) where
 
-@[to_additive (attr := deprecated FunLike.coe_mul +typeChanged (since := "2026-10-26"))]
+@[to_additive (attr := deprecated FunLike.coe_mul +typeChanged (since := "2026-11-30"))]
 theorem coe_div [Div Y] (f g : LocallyConstant X Y) : ⇑(f / g) = f / g :=
   rfl
 
-@[to_additive (attr := deprecated inv_apply +typeChanged (since := "2026-10-26"))]
+@[to_additive (attr := deprecated inv_apply +typeChanged (since := "2026-11-30"))]
 protected theorem div_apply [Div Y] (f g : LocallyConstant X Y) (x : X) : (f / g) x = f x / g x :=
   rfl
 
@@ -152,10 +154,10 @@ instance [Pow Y α] : Pow (LocallyConstant X Y) α where
 @[to_additive]
 instance [Pow Y α] : IsPowApply α (LocallyConstant X Y) where
 
-@[to_additive (attr := deprecated FunLike.coe_mul +typeChanged (since := "2026-10-26"))]
+@[to_additive (attr := deprecated FunLike.coe_mul +typeChanged (since := "2026-11-30"))]
 theorem coe_pow [Pow Y R] (r : R) (f : LocallyConstant X Y) : ⇑(f ^ r) = (f : X → Y) ^ r := rfl
 
-@[to_additive (attr := deprecated inv_apply +typeChanged (since := "2026-10-26"))]
+@[to_additive (attr := deprecated inv_apply +typeChanged (since := "2026-11-30"))]
 protected theorem pow_apply [Pow Y R] (r : R) (f : LocallyConstant X Y) (x : X) :
     (f ^ r) x = f x ^ r := rfl
 
@@ -250,9 +252,7 @@ instance : Algebra R (LocallyConstant X Y) where
     ext
     exact Algebra.smul_def' _ _
 
-instance : IsAlgebraApply R (LocallyConstant X Y) where
-
-@[deprecated FunLike.coe_algebraMap +typeChanged (since := "2026-10-26")]
+@[deprecated FunLike.coe_algebraMap +typeChanged (since := "2026-11-30")]
 theorem coe_algebraMap (r : R) : ⇑(algebraMap R (LocallyConstant X Y) r) = algebraMap R (X → Y) r :=
   rfl
 
@@ -260,30 +260,30 @@ end Algebra
 
 section coeFn
 
-@[deprecated (since := "2026-10-26")] alias coeFnRingHom := FunLike.coeRingHom
-@[deprecated (since := "2026-10-26")] alias coeFnRingHom_apply := FunLike.coeRingHom_apply
+@[deprecated (since := "2026-11-30")] alias coeFnRingHom := FunLike.coeRingHom
+@[deprecated (since := "2026-11-30")] alias coeFnRingHom_apply := FunLike.coeRingHom_apply
 
-@[deprecated (since := "2026-10-26")] alias coeFnₗ := FunLike.coeₗ
-@[deprecated (since := "2026-10-26")] alias coeFnₗ_apply := FunLike.coeₗ_apply
+@[deprecated (since := "2026-11-30")] alias coeFnₗ := FunLike.coeLinearMap
+@[deprecated (since := "2026-11-30")] alias coeFnₗ_apply := FunLike.coeLinearMap_apply
 
-@[deprecated (since := "2026-10-26")] alias coeFnAlgHom := FunLike.coeAlgHom
-@[deprecated (since := "2026-10-26")] alias coeFnAlgHom_apply := FunLike.coeAlgHom_apply
+@[deprecated (since := "2026-11-30")] alias coeFnAlgHom := FunLike.coeAlgHom
+@[deprecated (since := "2026-11-30")] alias coeFnAlgHom_apply := FunLike.coeAlgHom_apply
 
 end coeFn
 
 section Eval
 
-@[deprecated (since := "2026-10-26")] alias evalMonoidHom := FunLike.evalMonoidHom
-@[deprecated (since := "2026-10-26")] alias evalMonoidHom_apply := FunLike.evalMonoidHom_apply
+@[deprecated (since := "2026-11-30")] alias evalMonoidHom := FunLike.evalMonoidHom
+@[deprecated (since := "2026-11-30")] alias evalMonoidHom_apply := FunLike.evalMonoidHom_apply
 
-@[deprecated (since := "2026-10-26")] alias evalₗ := FunLike.evalₗ
-@[deprecated (since := "2026-10-26")] alias evalₗ_apply := FunLike.evalₗ_apply
+@[deprecated (since := "2026-11-30")] alias evalₗ := FunLike.evalLinearMap
+@[deprecated (since := "2026-11-30")] alias evalₗ_apply := FunLike.evalLinearMap_apply
 
-@[deprecated (since := "2026-10-26")] alias evalRingHom := FunLike.evalRingHom
-@[deprecated (since := "2026-10-26")] alias evalRingHom_apply := FunLike.evalRingHom_apply
+@[deprecated (since := "2026-11-30")] alias evalRingHom := FunLike.evalRingHom
+@[deprecated (since := "2026-11-30")] alias evalRingHom_apply := FunLike.evalRingHom_apply
 
-@[deprecated (since := "2026-10-26")] alias evalAlgHom := FunLike.evalRingHom
-@[deprecated (since := "2026-10-26")] alias evalAlgHom_apply := FunLike.evalRingHom_apply
+@[deprecated (since := "2026-11-30")] alias evalAlgHom := FunLike.evalRingHom
+@[deprecated (since := "2026-11-30")] alias evalAlgHom_apply := FunLike.evalRingHom_apply
 
 end Eval
 
