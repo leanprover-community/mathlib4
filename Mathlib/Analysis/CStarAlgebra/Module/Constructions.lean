@@ -80,7 +80,7 @@ instance : CStarModule A A where
   inner_add_right := add_mul ..
   inner_self_nonneg := mul_star_self_nonneg _
   inner_self := mul_star_self_eq_zero
-  inner_op_smul_right := mul_assoc ..
+  inner_smul_right := mul_assoc ..
   inner_smul_right_complex := smul_mul_assoc ..
   star_inner x y := by simp
   norm_eq_sqrt_norm_inner_self {x} := by
@@ -132,7 +132,7 @@ noncomputable instance : CStarModule A C⋆ᵐᵒᵈ(A, E × F) where
       exact le_add_of_nonneg_right CStarModule.inner_self_nonneg |>.trans_eq h
     · refine inner_self.mp <| le_antisymm ?_ (inner_self_nonneg (A := A))
       exact le_add_of_nonneg_left CStarModule.inner_self_nonneg |>.trans_eq h
-  inner_op_smul_right := by simp [mul_add]
+  inner_smul_right := by simp [mul_add]
   inner_smul_right_complex := by simp [smul_add]
   star_inner x y := by simp
   norm_eq_sqrt_norm_inner_self {x} := by with_reducible_and_instances rfl
@@ -242,7 +242,7 @@ noncomputable instance : CStarModule A C⋆ᵐᵒᵈ(A, Π i, E i) where
     ext i
     refine inner_self.mp <| le_antisymm (le_of_le_of_eq ?_ h) inner_self_nonneg
     exact single_le_sum (fun i _ ↦ CStarModule.inner_self_nonneg (A := A) (x := x i)) (mem_univ _)
-  inner_op_smul_right := by simp [mul_sum]
+  inner_smul_right := by simp [mul_sum]
   inner_smul_right_complex := by simp [smul_sum]
   star_inner x y := by simp
   norm_eq_sqrt_norm_inner_self {x} := by with_reducible_and_instances rfl
@@ -356,8 +356,8 @@ noncomputable instance instCStarModuleComplex : CStarModule ℂ E where
     rw [← inner_self_ofReal_re, RCLike.ofReal_nonneg]
     exact inner_self_nonneg
   inner_self := by simp
-  inner_op_smul_right := by simp [inner_smul_right]
-  inner_smul_right_complex := by simp [inner_smul_right, smul_eq_mul]
+  inner_smul_right := by simp [_root_.inner_smul_right]
+  inner_smul_right_complex := by simp [_root_.inner_smul_right, smul_eq_mul]
   star_inner _ _ := by simp
   norm_eq_sqrt_norm_inner_self {x} := by
     simpa only [← inner_self_re_eq_norm] using norm_eq_sqrt_re_inner x

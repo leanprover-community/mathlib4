@@ -213,7 +213,7 @@ lemma inner_mul_inner_swap_le {x y : E} : ⟪x, y⟫ * ⟪y, x⟫ ≤ ‖x‖ ^ 
                       exact inner_self_nonneg
             _ = a * ⟪x, x⟫ * star a - ‖x‖ ^ 2 • (a * ⟪y, x⟫)
                   - ‖x‖ ^ 2 • (⟪x, y⟫ * star a) + ‖x‖ ^ 2 • (‖x‖ ^ 2 • ⟪y, y⟫) := by
-                      simp only [inner_sub_right, inner_op_smul_right, inner_sub_left,
+                      simp only [inner_sub_right, inner_smul_right, inner_sub_left,
                         inner_smul_left, inner_smul_left_real, mul_sub, mul_smul_comm,
                         inner_smul_right_real, smul_sub, mul_assoc]
                       abel
