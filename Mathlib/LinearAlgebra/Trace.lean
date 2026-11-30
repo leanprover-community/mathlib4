@@ -222,8 +222,7 @@ variable {R M N P}
 
 theorem trace_prodMap' (f : M →ₗ[R] M) (g : N →ₗ[R] N) :
     trace R (M × N) (prodMap f g) = trace R M f + trace R N g := by
-  have h := LinearMap.ext_iff.1 (trace_prodMap R M N) (f, g)
-  simpa only [coe_comp, Function.comp_apply, coprod_apply, prodMapLinear_apply]
+  simpa using congr($(trace_prodMap R M N) (f, g))
 
 variable (R M N P)
 
