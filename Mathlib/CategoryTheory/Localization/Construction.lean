@@ -36,7 +36,6 @@ uniqueness is expressed by `uniq`.
 
 public section
 
-
 noncomputable section
 
 open CategoryTheory.Category CategoryTheory.Functor
