@@ -354,7 +354,8 @@ def abbreviationDict : Std.HashMap String String := .ofList [
   ("isCentralScalar", "IsCentralVAdd"),
   ("function_addSemiconj", "Function_semiconj"),
   ("function_addCommute", "Function_commute"),
-  ("divisionAddMonoid", "SubtractionMonoid"),
+  ("divisionAddMonoid", "SubtractionMonoid"),,
+  ("subNegAddMonoid", "SubNegMonoid"),
   ("subNegZeroAddMonoid", "SubNegZeroMonoid"),
   ("modularCharacter", "AddModularCharacter"),
   ("addShift", "Shift"),
@@ -371,8 +372,7 @@ def abbreviationDict : Std.HashMap String String := .ofList [
   ("yonedaMon", "YonedaAddMon"),
   ("conGen", "AddConGen"),
   ("unoneD", "unzeroD"),
-  ("unone", "unzero"),
-  ("subNegAddMonoid", "SubNegMonoid")]
+  ("unone", "unzero")]
 
 @[inherit_doc GuessName.GuessNameExt]
 initialize guessNameExt : GuessName.GuessNameExt ←
