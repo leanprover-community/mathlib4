@@ -718,7 +718,10 @@ theorem Hom.induceIso_symm (s : Set V) (t : Set W) (f : G →g G') (g : G' →g 
     (induceIso t s g f hg hf hfg.symm).symm = induceIso s t f g hf hg hfg := by
   ext u
   apply congrArg
-  simp [induceIso, Equiv.symm_apply_eq, Set.BijOn.equiv_apply, hfg.left u.property]
+  change (Set.BijOn.equiv g (Set.InvOn.bijOn hfg.symm hg hf)).symm u =
+    Set.BijOn.equiv f (Set.InvOn.bijOn hfg hf hg) u
+  rw [Equiv.symm_apply_eq, Subtype.ext_iff]
+  simpa only [Set.BijOn.equiv_apply] using (hfg.left u.property).symm
 
 /-- A graph embedding maps an induced subgraph of the domain to an isomorphic induced subgraph of
 the codomain. -/
