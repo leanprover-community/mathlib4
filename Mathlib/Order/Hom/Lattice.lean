@@ -521,17 +521,44 @@ instance (priority := 100) toLatticeHomClass : LatticeHomClass F α β :=
       · rw [inf_eq_right.2 h, inf_eq_right.2 (OrderHomClass.mono f h : f b ≤ f a)] }
 
 /-- Reinterpret an order homomorphism to a linear order as a `LatticeHom`. -/
+@[deprecated LatticeHom.ofClass +typeChanged (since := "2026-11-30")]
 def toLatticeHom (f : F) : LatticeHom α β := .ofClass f
 
-@[simp]
+@[deprecated LatticeHom.coe_ofClass +typeChanged (since := "2026-11-30")]
 theorem coe_to_lattice_hom (f : F) : ⇑(toLatticeHom α β f) = f :=
   rfl
 
-@[simp]
+@[deprecated LatticeHom.coe_ofClass +typeChanged (since := "2026-11-30")]
 theorem to_lattice_hom_apply (f : F) (a : α) : toLatticeHom α β f a = f a :=
   rfl
 
 end OrderHomClass
+
+namespace OrderHom
+
+variable [LinearOrder α] [Lattice β]
+
+/-- Reinterpret an order homomorphism from a linear order as a `LatticeHom`. -/
+def toLatticeHom (f : α →o β) : LatticeHom α β := .ofClass f
+
+@[simp]
+theorem coe_toLatticeHom (f : α →o β) : ⇑f.toLatticeHom = f :=
+  rfl
+
+end OrderHom
+
+namespace OrderIso
+
+variable [Lattice α] [Lattice β]
+
+/-- Reinterpret an order isomorphism as a `LatticeHom`. -/
+def toLatticeHom (f : α ≃o β) : LatticeHom α β := .ofClass f
+
+@[simp]
+theorem coe_toLatticeHom (f : α ≃o β) : ⇑f.toLatticeHom = f :=
+  rfl
+
+end OrderIso
 
 /-! ### Dual homs -/
 
