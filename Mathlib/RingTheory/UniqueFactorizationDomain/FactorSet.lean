@@ -125,6 +125,11 @@ theorem count_some (hp : Irreducible p) (s : Multiset _) :
 theorem count_zero (hp : Irreducible p) : count p (0 : FactorSet α) = 0 := by
   simp only [count, dite_eq_left hp, bcount, Multiset.count_zero]
 
+@[simp]
+theorem count_top : count p (⊤ : FactorSet α) = 0 := by
+  rw [count]
+  split_ifs <;> simp [bcount]
+
 theorem count_reducible (hp : ¬Irreducible p) : count p = 0 := dite_eq_right hp
 
 end count
@@ -180,10 +185,11 @@ theorem FactorSet.unique [Nontrivial α] {p q : FactorSet α} (h : p.prod = q.pr
   · rw [← FactorSet.prod_eq_zero_iff, h, Associates.prod_top]
   · congr 1
     rw [← Multiset.map_eq_map Subtype.coe_injective]
-    apply unique' _ _ h <;>
-      · intro a ha
-        obtain ⟨⟨a', irred⟩, -, rfl⟩ := Multiset.mem_map.mp ha
-        rwa [Subtype.coe_mk]
+    apply unique' _ _ h
+    all_goals
+      intro a ha
+      obtain ⟨⟨a', irred⟩, -, rfl⟩ := Multiset.mem_map.mp ha
+      rwa [Subtype.coe_mk]
 
 /-- This returns the multiset of irreducible factors as a `FactorSet`,
   a multiset of irreducible associates `WithTop`. -/
@@ -536,7 +542,7 @@ theorem dvd_count_of_dvd_count_mul {a b : Associates α} (hb : b ≠ 0)
     {p : Associates α} (hp : Irreducible p) (hab : ∀ d, d ∣ a → d ∣ b → ¬Prime d) {k : ℕ}
     (habk : k ∣ count p (a * b).factors) : k ∣ count p a.factors := by
   by_cases ha : a = 0
-  · simpa [*] using habk
+  · simp [ha]
   rcases count_of_coprime hab hp with hz | h
   · rw [hz]
     exact dvd_zero k
