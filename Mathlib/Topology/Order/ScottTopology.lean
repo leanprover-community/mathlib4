@@ -30,7 +30,6 @@ This file introduces the Scott topology on a preorder.
   monotone.
 - `Topology.IsScott.scottContinuousOn_iff_continuous` - a function is Scott continuous (preserves
   least upper bounds of directed sets) if and only if it is continuous w.r.t. the Scott topology.
-- `Topology.IsScott.instT0Space` - the Scott topology on a partial order is T₀.
 
 ## Implementation notes
 
@@ -376,22 +375,6 @@ theorem scottContinuous_iff_continuous [Topology.IsScott α univ] {f : α → β
   simp [← scottContinuousOn_univ, Topology.IsScott.scottContinuousOn_iff_continuous]
 
 end Preorder
-
-section PartialOrder
-variable [PartialOrder α] [TopologicalSpace α] (D : Set (Set α))
-
-/--
-The Scott topology on a partial order is T₀.
--/
-theorem t0Space [IsScott α D] : T0Space α := by
-  refine (t0Space_iff_inseparable α).2 fun x y h ↦ Iic_injective ?_
-  simpa [inseparable_iff_closure_eq, IsScott.closure_singleton D] using h
-
--- see Note [lower instance priority]
-instance (priority := 90) [IsScott α univ] : T0Space α :=
-  t0Space univ
-
-end PartialOrder
 
 section CompleteLinearOrder
 
