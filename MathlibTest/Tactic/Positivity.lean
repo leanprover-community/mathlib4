@@ -215,6 +215,7 @@ variable {k} [GroupWithZero k]
 
 example {a b : k} (ha : a ≠ 0) (hb : b ≠ 0) : a / b ≠ 0 := by positivity
 example {a : k} (ha : a ≠ 0) : a⁻¹ ≠ 0 := by positivity
+example (a : k) : a ^ (0 : ℤ) ≠ 0 := by positivity
 
 variable [PartialOrder k] [PosMulReflectLT k]
 
@@ -226,6 +227,10 @@ example {a : k} (ha : 0 < a) : 0 < a / a := by positivity
 
 example {a : k} (ha : 0 < a) : 0 < a⁻¹ := by positivity
 example {a : k} (ha : 0 ≤ a) : 0 ≤ a⁻¹ := by positivity
+
+variable [ZeroLEOneClass k]
+
+example (a : k) : 0 < a ^ (0 : ℤ) := by positivity
 
 end GroupWithZero
 

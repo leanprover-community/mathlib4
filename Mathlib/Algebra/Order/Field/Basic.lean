@@ -713,7 +713,13 @@ open Lean Meta Qq
 
 section PositivityExt
 
-variable {α : Type*} [GroupWithZero α] [PartialOrder α]
+section
+
+variable {α : Type*} [GroupWithZero α]
+
+lemma zpow_zero_ne_zero (x : α) : x ^ (0 : ℤ) ≠ 0 := by simp
+
+variable [PartialOrder α]
 variable {a b : α}
 
 lemma div_nonneg_of_pos_of_nonneg [PosMulReflectLT α] (ha : 0 < a) (hb : 0 ≤ b) :
@@ -730,9 +736,11 @@ lemma div_ne_zero_of_pos_of_ne_zero (ha : 0 < a) (hb : b ≠ 0) : a / b ≠ 0 :=
 lemma div_ne_zero_of_ne_zero_of_pos (ha : a ≠ 0) (hb : 0 < b) : a / b ≠ 0 :=
   div_ne_zero ha hb.ne'
 
-lemma zpow_zero_pos {α : Type*} [DivisionSemiring α] [PartialOrder α] [IsStrictOrderedRing α]
+lemma zpow_zero_pos {α : Type*} [GroupWithZero α] [PartialOrder α] [ZeroLEOneClass α]
     (a : α) : 0 < a ^ (0 : ℤ) :=
   zero_lt_one.trans_eq (zpow_zero a).symm
+
+end
 
 /-- The `positivity` extension which identifies expressions of the form `a / b`,
 such that `positivity` successfully recognises both `a` and `b`. -/
@@ -796,15 +804,23 @@ meta def evalInv : PositivityExt where eval {u α} zα pα? e := do
 
 /-- The `positivity` extension which identifies expressions of the form `a ^ (0:ℤ)`. -/
 @[positivity _ ^ (0 : ℤ), Pow.pow _ (0 : ℤ)]
-meta def evalPowZeroInt : PositivityExt where eval {u α} _zα pα? e :=
-  match pα? with | none => pure .none | some _ => do
+meta def evalPowZeroInt : PositivityExt where eval {u α} _zα pα? e := do
   let .app (.app _ (a : Q($α))) _ ← whnf e | throwError "not ^"
-  let _a ← synthInstanceQ q(DivisionSemiring $α)
-  let _a ← synthInstanceQ q(LinearOrder $α)
-  let _a ← synthInstanceQ q(IsStrictOrderedRing $α)
-  assumeInstancesCommute
+  let _a ← synthInstanceQ q(GroupWithZero $α)
   let ⟨_a⟩ ← Qq.assertDefEqQ q($e) q($a ^ (0 : ℤ))
-  pure (.positive q(zpow_zero_pos $a))
+  match (dependent := true) pα? with
+  | none =>
+    assumeInstancesCommute
+    pure (.nonzero q(zpow_zero_ne_zero $a))
+  | some _ => do
+    match ← trySynthInstanceQ q(ZeroLEOneClass $α) with
+    | .some _ => do
+      let _a ← synthInstanceQ q(PartialOrder $α)
+      assumeInstancesCommute
+      pure (.positive q(zpow_zero_pos $a))
+    | _ =>
+      assumeInstancesCommute
+      pure (.nonzero q(zpow_zero_ne_zero $a))
 
 end PositivityExt
 
