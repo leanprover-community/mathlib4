@@ -266,4 +266,61 @@ run_cmd liftTermElabM do
 
 end
 
+/-! ### Asking for specific lemmas -/
+
+section
+variable [HasPullback f g] [HasPullback g f]
+
+-- an intermediate lemma: as with `simps!`, the body is unfolded to a constructor application
+@[simps!! hom]
+noncomputable def expHom : pullback f g ≅ pullback g f := myIso f g
+#guard_msgs (drop error) in #check expHom_hom_fst
+
+-- one lemma, without its siblings
+@[simps!! hom_fst]
+noncomputable def expFst : pullback f g ≅ pullback g f := myIso f g
+example : expFst.hom ≫ pullback.fst g f = pullback.snd f g := expFst_hom_fst
+#guard_msgs (drop error) in #check expFst_hom_snd
+#guard_msgs (drop error) in #check expFst_hom
+
+-- `precomp` lemmas can be asked for in the order of the name or in that of application; the
+-- lemmas about `hom ≫ fst` and `hom ≫ snd` that the right-hand side is computed with are not
+-- generated
+@[simps!! lift_hom]
+noncomputable def expLift : pullback f g ≅ pullback g f := myIso f g
+@[simps!! hom_lift]
+noncomputable def expLift' : pullback f g ≅ pullback g f := myIso f g
+
+variable {W : C} (a : W ⟶ X) (b : W ⟶ Y) (w : a ≫ f = b ≫ g)
+
+example : pullback.lift a b w ≫ expLift.hom = pullback.lift b a w.symm := expLift_lift_hom a b w
+example : pullback.lift a b w ≫ expLift'.hom = pullback.lift b a w.symm := expLift'_lift_hom a b w
+#guard_msgs (drop error) in #check expLift_hom_fst
+
+-- projections replaced by generalized projections can still be asked for
+@[simps!! π_app]
+def expCone : PullbackCone f g := PullbackCone.mk a b w
+#guard_msgs (drop error) in #check expCone_fst
+
+/--
+error: Invalid simp lemma SimpsGenTest.expTypo_hom_fts.
+There is no projection or generalized projection of
+  pullback f g ⟶ pullback g f
+leading to it. The known ones are:
+  [fst, snd, lift]
+-/
+#guard_msgs in
+@[simps!! hom_fts]
+noncomputable def expTypo : pullback f g ≅ pullback g f := myIso f g
+
+end
+
 end SimpsGenTest
+
+/-! Custom projections whose names contain the names of others -/
+
+def expEquiv : Nat ≃ Nat := Equiv.refl _
+@[simps!! symm_apply]
+def expSymm : Nat ≃ Nat := expEquiv
+example (n : Nat) : expSymm.symm n = n := expSymm_symm_apply n
+#guard_msgs (drop error) in #check expSymm_apply

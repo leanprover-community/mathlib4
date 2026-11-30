@@ -2,6 +2,7 @@ import Mathlib.Tactic.Simps.Generalized
 import Mathlib.Topology.CWComplex.Classical.Subcomplex
 import Mathlib.Topology.Category.TopCat.Basic
 import Mathlib.CategoryTheory.Yoneda
+import Mathlib.Algebra.Group.InjSurj
 
 /-! # Tests for `simps!!`: CW complexes and chosen corepresentations -/
 
@@ -81,3 +82,22 @@ example : ↑(coreprObj (forget TopCat.{0})) = PUnit := coreprObj_carrier
 example : coreprElem (forget TopCat.{0}) = PUnit.unit := coreprElem_def
 
 end SimpsGenCorepr
+
+/-! ### Composite custom projections
+
+`add` is the composite projection `toAdd.add` of `AddSemigroup`. -/
+
+namespace SimpsGenComposite
+
+def Foo := ℕ
+def Foo.n : Foo → ℕ := id
+@[instance_reducible]
+instance : Add Foo := ⟨fun a b => (a.n + b.n : ℕ)⟩
+
+@[simps!!, instance_reducible]
+def tr : AddSemigroup Foo :=
+  Function.Injective.addSemigroup Foo.n (fun _ _ h => h) (fun _ _ => rfl)
+
+example (a b : Foo) : @HAdd.hAdd _ _ _ (@instHAdd _ tr.toAdd) a b = a + b := tr_add a b
+
+end SimpsGenComposite
