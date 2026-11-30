@@ -35,8 +35,7 @@ open Polynomial algebraMap
 namespace AlgHom
 
 variable {R A B C : Type*} [CommRing R] [Ring A] [Ring B] [Ring C]
-variable [Algebra R A] [Algebra R B] [Algebra R C]
-variable (f : A →ₐ[R] B) (f_inv : B → A)
+  [Algebra R A] [Algebra R B] [Algebra R C] (f : A →ₐ[R] B) (f_inv : B → A)
 
 /-- Auxiliary definition used to define `liftOfRightInverse` -/
 def liftOfRightInverseAux (hf : Function.RightInverse f_inv f) (g : A →ₐ[R] C)
@@ -199,11 +198,9 @@ theorem _root_.Submodule.span_range_natDegree_minpoly_eq_adjoin
       Subalgebra.toSubmodule (Algebra.adjoin R {x}) :=
   Submodule.span_range_natDegree_eq_adjoin (minpoly.monic hx) (minpoly.aeval R x)
 
-variable {R : Type*} {S : Type*} [CommRing R] [Ring S] [Algebra R S]
+variable {R : Type*} {S : Type*} [CommRing R] [Ring S] [Algebra R S] {x : S} {f g : R[X]}
 
 section element
-
-variable {x : S}
 
 /-
 ## Lemmas about principal generators for an algebra
@@ -244,7 +241,6 @@ theorem adjoin_algebraMap_mul_eq_top {F : Type*} [Field F] [Algebra F S]
       rw [← mul_assoc, ← map_mul]; simp [hr]]
     exact Subalgebra.mul_mem (adjoin F {algebraMap _ _ r * x}) (by membership) (by membership)
 
-
 -- TODO : general universal property for generators?
 section liftEquiv
 
@@ -283,8 +279,6 @@ theorem liftEquiv_root : (liftEquiv hx ⟨_, hy⟩) x = y := by
 
 end liftEquiv
 
-variable {g : R[X]}
-
 theorem isUnit_iff_subsingleton_of_ker_aeval (h : RingHom.ker (aeval x) = Ideal.span {g}) :
     IsUnit g ↔ Subsingleton S := by
   rw [← Ideal.span_singleton_eq_top, ← h, ← RingHom.ker_coe_toRingHom, RingHom.ker_eq_top_iff]
@@ -308,16 +302,13 @@ theorem aeval_eq_zero_iff_of_ker_aeval_eq_span_singleton
     (h : RingHom.ker (aeval x) = Ideal.span {g}) {f} : f.aeval x = 0 ↔ g ∣ f := by
   rw [← RingHom.mem_ker, h, Ideal.mem_span_singleton]
 
-variable (x g)
-
+variable (x g) in
 @[mk_iff IsSimpleGenerator.def]
 structure IsSimpleGenerator : Prop where
   adjoin_eq_top : R[x] = ⊤
   ker_aeval : RingHom.ker (aeval x) = Ideal.span {g}
 
 namespace IsSimpleGenerator
-
-variable {x g}
 
 theorem aeval_eq_zero_iff (h : IsSimpleGenerator x g) {f : R[X]} : f.aeval x = 0 ↔ g ∣ f :=
   aeval_eq_zero_iff_of_ker_aeval_eq_span_singleton h.ker_aeval
@@ -437,8 +428,6 @@ open Algebra Polynomial
 /-
 ## Lemmas about *integral* principal generators for an algebra
 -/
-
-variable {g : R[X]}
 
 variable (x g) in
 structure IsIntegralUnique : Prop where
@@ -936,16 +925,15 @@ theorem Algebra.isIntegralUniqueGen_minpoly_iff_finite_and_free (hx : R[x] = ⊤
 
 end element
 
-section IsAdjoinRoot'
+section extension
 
-variable (S) (f : R[X])
-
+variable (S f) in
 structure IsAdjoinRoot' : Prop where
   exists_root : ∃ x : S, Algebra.IsSimpleGenerator x f
 
 namespace IsAdjoinRoot'
 
-variable {S f} (h : IsAdjoinRoot' S f)
+variable (h : IsAdjoinRoot' S f)
 
 noncomputable def root := h.exists_root.choose
 
@@ -967,12 +955,13 @@ theorem map (h : IsAdjoinRoot' S f) {T : Type*} [Ring T] [Algebra R T] (φ : S �
 
 end IsAdjoinRoot'
 
+variable (S f) in
 structure IsAdjoinRootMonic' : Prop extends IsAdjoinRoot' S f where
   f_monic : f.Monic
 
 namespace IsAdjoinRootMonic'
 
-variable {S f} (h : IsAdjoinRootMonic' S f)
+variable (h : IsAdjoinRootMonic' S f)
 
 theorem ofIsIntegralUniqueGen {x : S} (hx : IsIntegralUniqueGen x f) : IsAdjoinRootMonic' S f :=
   ⟨⟨x, hx.toIsSimpleGenerator⟩, hx.monic⟩
@@ -1021,4 +1010,4 @@ theorem finrank_eq_degree [Nontrivial R] : Module.finrank R S = f.degree :=
 
 end IsAdjoinRootMonic'
 
-end IsAdjoinRoot'
+end extension
