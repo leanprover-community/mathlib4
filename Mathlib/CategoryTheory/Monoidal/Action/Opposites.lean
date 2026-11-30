@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Action.Basic
 public import Mathlib.CategoryTheory.Monoidal.Opposite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Actions from the monoidal opposite of a category.
 
@@ -22,7 +25,6 @@ on `Dᵒᵖ` from left/right-actions of `C` on `D`, and vice-versa.
 
 These constructions are not made instances in order to avoid instance loops,
 you should bring them as local instances if you intend to use them.
-
 -/
 
 @[expose] public section
@@ -36,7 +38,6 @@ variable [Category* C] [MonoidalCategory C] [Category* D]
 namespace MonoidalLeftAction
 open scoped MonoidalLeftAction MonoidalRightAction
 open MonoidalOpposite
-
 
 /-- Define a left action of `C` on `D` from a right action of `Cᴹᵒᵖ` on `D` via
 the formula `c ⊙ₗ d := d ⊙ᵣ (mop c)`. -/

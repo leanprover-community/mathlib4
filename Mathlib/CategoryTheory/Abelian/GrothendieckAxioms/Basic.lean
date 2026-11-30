@@ -43,8 +43,8 @@ individual axioms. An `AB4` category is an _abelian_ category satisfying `AB4`, 
 `AB5`.
 
 ## References
-* [Stacks: Grothendieck's AB conditions](https://stacks.math.columbia.edu/tag/079A)
 
+* [Stacks: Grothendieck's AB conditions](https://stacks.math.columbia.edu/tag/079A)
 -/
 
 public section
@@ -359,7 +359,6 @@ lemma CountableAB4Star.of_hasExactLimitsOfShape_nat_and_finite [HasCountableProd
       exact hasExactLimitsOfShape_of_initial C (Discrete.equivalence (Denumerable.eqv J)).inverse
 
 section EpiMono
-
 
 section
 

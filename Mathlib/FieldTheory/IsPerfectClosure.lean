@@ -58,7 +58,6 @@ ring homomorphism `i : K →+* L`, as well as its basic properties.
 ## Tags
 
 perfect ring, perfect closure, purely inseparable
-
 -/
 
 @[expose] public section
@@ -249,7 +248,6 @@ section CommRing
 variable [CommRing K] [CommRing L] [CommRing M] [CommRing N]
   (i : K →+* L) (j : K →+* M) (k : K →+* N) (f : L →+* M) (g : L →+* N)
   (p : ℕ) [ExpChar M p]
-
 
 namespace IsPRadical
 

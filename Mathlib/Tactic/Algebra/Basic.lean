@@ -20,6 +20,7 @@ Based largely on the implementation of `ring`. The `algebra` normal form mirrors
 except that the constants are expressions in the base ring that are kept in ring normal form.
 
 ## Organization
+
 This tactic is implemented using the machinery of `Ring.Common`
 
 * Normalized expressions are stored as an `Common.ExSum`, with a custom type for
@@ -31,13 +32,13 @@ coefficients as expressions in the base ring `R`, normalized by `ring`.
 This tactic is used internally to implement the `polynomial` tactic.
 
 ## Limitations
+
 The main limitation of the current implementation is that it does not handle rational constants
 when the algebra `A` is a field but the base ring `R` is not. This is never an issue when working
 with polynomials, but would be an issue when working with a number field over its ring of integers.
 
 When inferring the base ring, we assume that any two rings `R` and `S` that appear are comparable,
 in the sense that either `R` is an `S`-algebra or `S` is an `R`-algebra.
-
 -/
 
 open Lean hiding Module
@@ -137,7 +138,6 @@ def pushCast (e : Expr) : MetaM Simp.Result := do
   let ctx ← Simp.mkContext { failIfUnchanged := false } (simpTheorems := #[thms])
   let (r, _) ← simp e ctx (simprocs := #[])
   return r
-
 
 /-- Handle scalar multiplication when the scalar ring `R'` doesn't match the base ring `R`.
 Assumes `R` is an `R'`-algebra (i.e., `R'` is smaller), and casts the scalar using `algebraMap`. -/
@@ -289,7 +289,6 @@ def ringCompute (cR : Algebra.Cache sR) (cA : Algebra.Cache sA) :
   toRingCompare := ringCompare sAlg
 
 end BaseType
-
 
 open Lean Parser.Tactic Elab Command Elab.Tactic Meta Qq
 

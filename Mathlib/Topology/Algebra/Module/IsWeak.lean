@@ -8,6 +8,10 @@ module
 public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
+set_option doc.verso true
+set_option doc.verso.module false
+set_option doc.verso.suggestions false
+
 /-! # Weak topologies on modules
 
 Given a bilinear form `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜`, the weak topology on `E` is the coarsest topology
@@ -59,7 +63,6 @@ We prove the following results characterizing the weak topology:
   it suffices that its compositions with pairing with `B` at all points `y : F` is continuous.
 * `LinearMap.IsWeak.tendsto_iff_forall_eval_tendsto`: Convergence in `WeakBilin B` can be
   characterized in terms of convergence of the evaluations at all points `y : F`.
-
 -/
 
 @[expose] public section

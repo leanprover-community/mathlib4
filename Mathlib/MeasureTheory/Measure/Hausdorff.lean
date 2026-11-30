@@ -112,7 +112,6 @@ Hausdorff measure, measure, metric measure
 
 @[expose] public section
 
-
 open scoped NNReal ENNReal Topology
 
 open Metric Set Function Filter Encodable Module TopologicalSpace CompleteLattice
@@ -131,7 +130,6 @@ namespace OuterMeasure
 In this section we define metric outer measures and prove Carathéodory's theorem: a metric outer
 measure has the Carathéodory property.
 -/
-
 
 /-- We say that an outer measure `μ` in an (e)metric space is *metric* if `μ (s ∪ t) = μ s + μ t`
 for any two metric separated sets `s`, `t`. -/
@@ -240,7 +238,6 @@ In this section we provide constructors `MeasureTheory.OuterMeasure.mkMetric'` a
 `MeasureTheory.OuterMeasure.mkMetric` and prove that these outer measures are metric outer
 measures. We also prove basic lemmas about `map`/`comap` of these measures.
 -/
-
 
 /-- Auxiliary definition for `OuterMeasure.mkMetric'`: given a function on sets
 `m : Set X → ℝ≥0∞`, returns the maximal outer measure `μ` such that `μ s ≤ m s`
@@ -405,7 +402,6 @@ In this section we use `MeasureTheory.OuterMeasure.toMeasure` and theorems about
 about metric outer measures for metric measures.
 -/
 
-
 namespace Measure
 
 variable [MeasurableSpace X] [BorelSpace X]
@@ -530,7 +526,6 @@ theorem mkMetric_le_liminf_sum {β : Type*} {ι : β → Type*} [hι : ∀ n, Fi
 ### Hausdorff measure and Hausdorff dimension
 -/
 
-
 /-- Hausdorff measure on an (e)metric space. -/
 def hausdorffMeasure (d : ℝ) : Measure X :=
   mkMetric fun r => r ^ d
@@ -605,7 +600,7 @@ theorem isSeparable_of_hausdorffMeasure_ne_top {d : ℝ} {s : Set X} (h : μH[d]
   rw [hausdorffMeasure_apply] at h
   obtain ⟨c, -, hcc, hsc⟩ := EMetric.subset_countable_closure_of_almost_dense_set s fun ε hε ↦ by
     obtain ⟨t, htd, hst, -⟩ := by simpa [iInf_lt_iff] using (le_iSup₂ ε hε).trans_lt h.lt_top
-    refine ⟨range fun m : {n // (t n).Nonempty} ↦ m.2.some, countable_range _, fun x hx ↦ ?_⟩
+    refine ⟨range fun m : {n // (t n).Nonempty} ↦ m.property.some, countable_range _, fun x hx ↦ ?_⟩
     obtain ⟨n, hn⟩ := mem_iUnion.1 (hst hx)
     exact mem_biUnion (mem_range_self ⟨n, x, hn⟩)
       (mem_closedEBall.2 ((edist_le_ediam_of_mem hn (Nonempty.some_mem _)).trans (htd n)))
@@ -671,7 +666,6 @@ end MeasureTheory
 /-!
 ### Hausdorff measure, Hausdorff dimension, and Hölder or Lipschitz continuous maps
 -/
-
 
 open scoped MeasureTheory
 
@@ -816,7 +810,6 @@ end AntilipschitzWith
 ### Isometries preserve the Hausdorff measure and Hausdorff dimension
 -/
 
-
 namespace Isometry
 
 variable {f : X → Y} {d : ℝ}
@@ -881,7 +874,6 @@ instance {d : ℝ} [Group X] [IsIsometricSMul Xᵐᵒᵖ X] : IsMulRightInvarian
 /-!
 ### Hausdorff measure and Lebesgue measure
 -/
-
 
 /-- In the space `ι → ℝ`, the Hausdorff measure coincides exactly with the Lebesgue measure. -/
 @[simp]
@@ -985,7 +977,7 @@ instance isAddHaarMeasure_hausdorffMeasure {E : Type*}
       rw [← e.symm_image_image K]
       apply lt_of_le_of_lt <| e.symm.lipschitzWith.hausdorffMeasure_image_le (by simp) (e '' K)
       rw [ENNReal.rpow_natCast]
-      exact ENNReal.mul_lt_top (ENNReal.pow_lt_top ENNReal.coe_lt_top) this
+      finiteness
     conv_lhs => congr; congr; rw [← Fintype.card_fin (finrank ℝ E)]
     rw [hausdorffMeasure_pi_real]
     exact (hK.image e.continuous).measure_lt_top
@@ -1091,8 +1083,8 @@ variable [MetricSpace P] [NormedAddTorsor E P] [BorelSpace P]
 
 This is an auxiliary result used to prove `hausdorffMeasure_affineSegment`. -/
 theorem hausdorffMeasure_lineMap_image (x y : P) (s : Set ℝ) :
-    μH[1] (AffineMap.lineMap x y '' s) = nndist x y • μH[1] s := by
-  suffices μH[1] (IsometryEquiv.vaddConst x '' (· • (y -ᵥ x)) '' s) = nndist x y • μH[1] s by
+    μH[1] (AffineMap.lineMap x y '' s) = nnDist x y • μH[1] s := by
+  suffices μH[1] (IsometryEquiv.vaddConst x '' (· • (y -ᵥ x)) '' s) = nnDist x y • μH[1] s by
     simpa only [Set.image_image]
   borelize E
   rw [IsometryEquiv.hausdorffMeasure_image, hausdorffMeasure_smul_right_image,
@@ -1103,7 +1095,7 @@ theorem hausdorffMeasure_lineMap_image (x y : P) (s : Set ℝ) :
 theorem hausdorffMeasure_affineSegment (x y : P) : μH[1] (affineSegment ℝ x y) = edist x y := by
   rw [affineSegment, hausdorffMeasure_lineMap_image, hausdorffMeasure_real, Real.volume_Icc,
     sub_zero, ENNReal.ofReal_one, ← Algebra.algebraMap_eq_smul_one]
-  exact (edist_nndist _ _).symm
+  exact (eDist_nnDist _ _).symm
 
 end RealAffine
 

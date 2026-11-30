@@ -35,11 +35,9 @@ functoriality of these constructions with respect to functors on the base catego
 
 We define corresponding pseudofunctors `WithTerminal.pseudofunctor` and `WithInitial.pseudofunctor`
 from `Cat` to `Cat`.
-
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory
 
@@ -61,6 +59,8 @@ inductive WithInitial : Type u
   | of : C → WithInitial
   | star : WithInitial
   deriving Inhabited
+
+attribute [to_dual existing] instInhabitedWithTerminal
 
 namespace WithTerminal
 
@@ -187,7 +187,6 @@ def prelaxfunctor : PrelaxFunctor Cat Cat where
     ext X
     cases X <;> rfl
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- The pseudofunctor from `Cat` to `Cat` defined with `WithTerminal`. -/
 @[to_dual (attr := simps)

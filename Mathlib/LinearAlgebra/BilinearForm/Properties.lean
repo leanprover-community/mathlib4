@@ -36,7 +36,6 @@ Bilinear form,
 
 @[expose] public section
 
-
 open LinearMap (BilinForm)
 open Module
 
@@ -53,7 +52,6 @@ namespace LinearMap
 namespace BilinForm
 
 /-! ### Reflexivity, symmetry, and alternativity -/
-
 
 /-- The proposition that a bilinear form is reflexive -/
 def IsRefl (B : BilinForm R M) : Prop := LinearMap.IsRefl B
@@ -272,7 +270,6 @@ end BilinForm
 
 namespace BilinForm
 
-
 -- Note: This originally involved only left-separating, and was changed (January 2026, PR #34110)
 -- to be symmetric to match `LinearMap.Nondegenerate`. See discussion at this Zulip thread:
 -- https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Nondegenerate.20bilinear.20.2F.20quadratic.20forms/with/568863325
@@ -444,7 +441,7 @@ theorem comp_symmCompOfNondegenerate_apply (B₁ : BilinForm K V) {B₂ : BilinF
     (b₂ : B₂.Nondegenerate) (v : V) :
     B₂ (B₁.symmCompOfNondegenerate B₂ b₂ v) = B₁ v := by
   rw [symmCompOfNondegenerate]
-  simp only [coe_comp, LinearEquiv.coe_coe, Function.comp_apply]
+  simp only [coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply]
   erw [LinearEquiv.apply_symm_apply (B₂.toDual b₂)]
 
 @[simp]

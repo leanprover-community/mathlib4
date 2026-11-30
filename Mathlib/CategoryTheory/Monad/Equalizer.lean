@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Reflexive
 public import Mathlib.CategoryTheory.Limits.Shapes.SplitEqualizer
 public import Mathlib.CategoryTheory.Monad.Algebra
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Special equalizers associated to a comonad
 
@@ -21,11 +24,9 @@ comonadicity theorem).
 
 This file is adapted from `Mathlib/CategoryTheory/Monad/Coequalizer.lean`.
 Please try to keep them in sync.
-
 -/
 
 @[expose] public section
-
 
 universe v₁ u₁
 
@@ -42,7 +43,6 @@ variable {T : Comonad C} (X : Coalgebra T)
 /-!
 Show that any coalgebra is an equalizer of cofree coalgebras.
 -/
-
 
 /-- The top map in the equalizer diagram we will construct. -/
 @[simps!]

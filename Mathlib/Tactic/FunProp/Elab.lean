@@ -57,7 +57,6 @@ example (y : ℝ) (hy : y ≠ 0) : ContinuousAt (fun x : ℝ ↦ 1/x) y := by
 example (y : ℝ) (hy : y ≠ 0) : ContinuousAt (fun x => x * (Real.log x) ^ 2 - Real.exp x / x) y := by
   fun_prop (disch := aesop)
 ```
-
 -/
 syntax (name := funPropTacStx)
   "fun_prop" optConfig (discharger)? (" [" withoutPosition(ident,*,?) "]")? : tactic
@@ -125,8 +124,6 @@ def funPropTac : Tactic
 
   | _ => throwUnsupportedSyntax
 
-
-
 /-- Command that prints all function properties attached to a function.
 
 For example
@@ -169,14 +166,12 @@ elab "#print_fun_prop_theorems " funIdent:ident funProp:(ident)? : command => do
       pure ()
     logInfo msg
 
-
   match funProp? with
   | none =>
     for (funProp,thms) in theorems do
       logTheorems funProp thms
   | some funProp =>
     logTheorems funProp (theorems.getD funProp #[])
-
 
 end Meta.FunProp
 

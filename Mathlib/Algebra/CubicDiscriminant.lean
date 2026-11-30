@@ -37,7 +37,6 @@ open scoped Finset
 
 @[expose] public section
 
-
 noncomputable section
 
 /-- The structure representing a cubic polynomial. -/
@@ -84,7 +83,6 @@ theorem prod_X_sub_C_eq [CommRing S] {x y z : S} :
   rw [← one_mul <| X - C x, ← C_1, C_mul_prod_X_sub_C_eq, one_mul, one_mul, one_mul]
 
 /-! ### Coefficients -/
-
 
 section Coeff
 
@@ -235,20 +233,19 @@ end Coeff
 
 /-! ### Degrees -/
 
-
 section Degree
 
 /-- The equivalence between cubic polynomials and polynomials of degree at most three. -/
 @[simps]
 def equiv : Cubic R ≃ { p : R[X] // p.degree ≤ 3 } where
   toFun P := ⟨P.toPoly, degree_cubic_le⟩
-  invFun f := ⟨f.1.coeff 3, f.1.coeff 2, f.1.coeff 1, f.1.coeff 0⟩
+  invFun f := ⟨f.val.coeff 3, f.val.coeff 2, f.val.coeff 1, f.val.coeff 0⟩
   left_inv P := by ext <;> simp only [coeffs]
   right_inv f := by
     ext n
     obtain hn | hn := le_or_gt n 3
     · interval_cases n <;> simp only <;> ring_nf <;> simp only [coeffs]
-    · rw [coeff_eq_zero hn, (degree_le_iff_coeff_zero (f : R[X]) 3).mp f.2]
+    · rw [coeff_eq_zero hn, (degree_le_iff_coeff_zero (f : R[X]) 3).mp f.property]
       simpa using hn
 
 @[simp]
@@ -360,7 +357,6 @@ end Degree
 
 /-! ### Map across a homomorphism -/
 
-
 section Map
 
 variable [Semiring S] {φ : R →+* S}
@@ -381,7 +377,6 @@ section Roots
 open Multiset
 
 /-! ### Roots over an extension -/
-
 
 section Extension
 
@@ -410,7 +405,6 @@ end Extension
 variable {P : Cubic F} [Field F] [Field K] {φ : F →+* K} {x y z : K}
 
 /-! ### Roots over a splitting field -/
-
 
 section Split
 
@@ -455,7 +449,6 @@ theorem d_eq_three_roots (ha : P.a ≠ 0) (h3 : (map φ P).roots = {x, y, z}) :
 end Split
 
 /-! ### Discriminant over a splitting field -/
-
 
 section Discriminant
 

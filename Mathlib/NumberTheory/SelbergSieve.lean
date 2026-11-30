@@ -21,7 +21,8 @@ term of the Λ² sieve.
 We mostly follow the treatment outlined by Heath-Brown in the notes to an old graduate course. One
 minor notational difference is that we write $\nu(n)$ in place of $\frac{\omega(n)}{n}$.
 
-## Results
+## Main statements
+
 * `siftedSum_le_mainSum_errSum_of_UpperBoundSieve` - Every upper bound sieve gives an upper bound
   on the size of the sifted set in terms of `mainSum` and `errSum`
 * `upperMoebius_of_lambda_sq` - Lambda squared weights produce upper bound sieves
@@ -31,7 +32,6 @@ minor notational difference is that we write $\nu(n)$ in place of $\frac{\omega(
 
 * [Heath-Brown, *Lectures on sieves*][heathbrown2002lecturessieves]
 * [Koukoulopoulos, *The Distribution of Prime Numbers*][MR3971232]
-
 -/
 
 @[expose] public section
@@ -161,7 +161,6 @@ theorem nu_lt_one_of_dvd_prodPrimes {d : ℕ} (hdP : d ∣ s.prodPrimes) (hd_ne_
 /-- The weight of all the elements that are a multiple of `d`. -/
 @[simp]
 def multSum (d : ℕ) : ℝ := ∑ n ∈ s.support, if d ∣ n then s.weights n else 0
-
 
 /-- The remainder term in the approximation A_d = ν (d) X + R_d. This is the degree to which `nu`
   fails to approximate the proportion of the weight that is a multiple of `d`. -/

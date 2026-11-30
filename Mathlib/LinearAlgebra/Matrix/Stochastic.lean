@@ -23,7 +23,6 @@ are defined in `Mathlib/Analysis/Convex/DoublyStochasticMatrix.lean`.
   of `Matrix n n R`.
 * `colStochastic R n`: column-stochastic matrices indexed by `n` with entries in `R`, as a
   submonoid of `Matrix n n R`.
-
 -/
 
 @[expose] public section
@@ -117,7 +116,6 @@ lemma permMatrix_mem_rowStochastic {σ : Equiv.Perm n} :
   refine ⟨fun i j => ?g1, ?g2⟩
   case g1 => aesop
   case g2 => simp [Equiv.toPEquiv_apply]
-
 
 /- ## Column-stochastic matrices -/
 

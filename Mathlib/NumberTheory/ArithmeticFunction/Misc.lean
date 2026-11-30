@@ -33,7 +33,6 @@ access.
 ## Tags
 
 arithmetic functions, dirichlet convolution, divisors
-
 -/
 
 @[expose] public section
@@ -475,6 +474,5 @@ meta def evalArithmeticFunctionSigma : PositivityExt where eval {u α} z p? e :=
     | .positive pn => return .positive q(Iff.mpr ArithmeticFunction.sigma_pos_iff $pn)
     | _ => return .nonnegative q(Nat.zero_le _)
   | _, _, _ => throwError "not ArithmeticFunction.sigma"
-
 
 end Mathlib.Meta.Positivity

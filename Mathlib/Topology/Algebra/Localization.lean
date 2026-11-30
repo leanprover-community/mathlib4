@@ -20,11 +20,9 @@ to the equivalence class of `(x, 1)` in the localization of `R` at an `M`.
 
 - `Localization.ringTopology`: The localization of a topological commutative ring at a submonoid
   is a topological ring.
-
 -/
 
 @[expose] public section
-
 
 variable {R : Type*} [CommRing R] [TopologicalSpace R] {M : Submonoid R}
 

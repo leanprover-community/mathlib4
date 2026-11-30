@@ -15,7 +15,6 @@ public import Mathlib.Topology.Algebra.Star
 
 Lemmas on the interaction of `tprod`, `tsum`, `HasProd`, `HasSum` etc. with products, Sigma and Pi
 types, `MulOpposite`, etc.
-
 -/
 
 public section
@@ -25,7 +24,6 @@ open Filter Finset Function
 open scoped Topology
 
 variable {α β γ : Type*} {L : SummationFilter β}
-
 
 /-! ## Product, Sigma and Pi types -/
 
@@ -290,7 +288,6 @@ theorem Pi.tprod_apply [L.NeBot] [∀ x, T2Space (X x)] {f : ι → ∀ x, X x} 
   (Pi.hasProd.mp hf.hasProd x).tprod_eq.symm
 
 end Pi
-
 
 /-! ## Multiplicative opposite -/
 

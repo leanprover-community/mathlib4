@@ -31,7 +31,6 @@ an `Sq`-module.
 * `ramificationIdx'_eq_ramificationIdx`: The ramification index agrees with the usual definition in
   the case of Dedekind domains.
 * `ramificationIdx_tower`: Ramification index is multiplicative in towers.
-
 -/
 
 @[expose] public section
@@ -246,8 +245,33 @@ theorem ramificationIdx_eq_multiplicity [IsDedekindDomain S]
     multiplicity_eq_of_emultiplicity_eq_some (emultiplicity_eq_count_normalizedFactors
       (prime_of_isPrime hq inferInstance).irreducible hp), normalize_eq]
 
+theorem multiplicity_map_eq_ramificationIdx_mul [IsDedekindDomain S] [IsDedekindDomain R]
+    [q.LiesOver p] [q.IsPrime] (hq : q ≠ ⊥) (I : Ideal R) :
+    multiplicity q (I.map (algebraMap R S)) = q.ramificationIdx R * multiplicity p I := by
+  by_cases hI : I = ⊥
+  · simp [hI]
+  have hpq : FiniteMultiplicity p I := finiteMultiplicity (isPrime_of_liesOver q p).ne_top hI
+  have hqp : q.comap (algebraMap R S) = p := (Ideal.over_def q p).symm
+  by_cases hp : p.map (algebraMap R S) = ⊥
+  · have hq1 : multiplicity q (I.map (algebraMap R S)) = 0 := by
+      by_cases hI : I.map (algebraMap R S) = ⊥
+      · rw [hI, bot_eq_zero, multiplicity_zero_right]
+      · apply multiplicity_eq_zero_of_not_dvd
+        contrapose hI
+        rw [dvd_iff_le, map_le_iff_le_comap, hqp] at hI
+        grw [eq_bot_iff, hI, hp]
+    have hq2 : q.ramificationIdx R = 0 := by
+      have := isDiscreteValuationRing_of_dedekind_domain S hq (Localization.AtPrime q)
+      rw [ramificationIdx_eq p q, IsScalarTower.algebraMap_eq R S, ← map_map, hp, map_bot,
+        Module.length_quotient, IsDiscreteValuationRing.coheight_bot, ENat.toNat_top]
+    rw [hq1, hq2, zero_mul]
+  · rw [ramificationIdx_eq_multiplicity p q hp]
+    refine multiplicity_map_eq_mul (prime_of_isPrime hq ‹_›) hpq (mapHom (algebraMap R S)) ?_
+    simp [dvd_iff_le, map_le_iff_le_comap, hqp]
+
 end IsDedekindDomain
 
+@[deprecated "Use `Ideal.ramificationIdx` instead." (since := "2026-11-30")]
 theorem ramificationIdx'_eq_ramificationIdx' [IsDedekindDomain S]
     [q.LiesOver p] [hq : q.IsPrime] (hpS : p.map (algebraMap R S) ≠ ⊥) :
     p.ramificationIdx' q = q.ramificationIdx R := by
@@ -255,15 +279,18 @@ theorem ramificationIdx'_eq_ramificationIdx' [IsDedekindDomain S]
   rw [IsDedekindDomain.ramificationIdx'_eq_normalizedFactors_count hpS hq hq',
     IsDedekindDomain.ramificationIdx_eq_normalizedFactors_count p q hpS]
 
+set_option linter.deprecated.deprecatedTarget false in
 @[deprecated (since := "2026-07-01")] alias ramificationIdx_eq_ramificationIdx'' :=
   ramificationIdx'_eq_ramificationIdx'
 
+@[deprecated "Use `Ideal.ramificationIdx` instead." (since := "2026-11-30")]
 theorem ramificationIdx'_eq_ramificationIdx [IsDomain R] [IsDedekindDomain S]
     [Module.IsTorsionFree R S] [q.LiesOver p] [hq : q.IsPrime] (hp : p ≠ ⊥) :
     p.ramificationIdx' q = q.ramificationIdx R := by
   have hpS : p.map (algebraMap R S) ≠ ⊥ := map_ne_bot_of_ne_bot hp
   exact ramificationIdx'_eq_ramificationIdx' p q hpS
 
+set_option linter.deprecated.deprecatedTarget false in
 @[deprecated (since := "2026-07-01")] alias ramificationIdx_eq_ramificationIdx' :=
   ramificationIdx'_eq_ramificationIdx
 

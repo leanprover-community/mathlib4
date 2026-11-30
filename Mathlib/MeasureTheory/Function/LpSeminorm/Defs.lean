@@ -29,7 +29,6 @@ and is almost everywhere strongly measurable.
 * `MemLp f p μ` : property that the function `f` is almost everywhere strongly measurable and has
   finite `p`-seminorm for the measure `μ` (`eLpNorm f p μ < ∞`)
 * `inhmgELpNorm`: An inhomogeneous version of `eLpNorm`, defined differently for `p < 1`.
-
 -/
 
 @[expose] public section
@@ -59,7 +58,6 @@ This paragraph is devoted to the basic properties of these definitions. It is co
 follows: for a given property, we prove it for `eLpNorm'` and `eLpNormEssSup` when it makes sense,
 deduce it for `eLpNorm`, and translate it in terms of `MemLp`.
 -/
-
 
 /-- `(∫ ‖f a‖^q ∂μ) ^ (1/q)`, which is a seminorm on the space of measurable functions for which
 this quantity is finite.

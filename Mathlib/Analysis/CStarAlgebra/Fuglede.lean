@@ -12,7 +12,6 @@ import Mathlib.Analysis.CStarAlgebra.Exponential
 import Mathlib.Analysis.CStarAlgebra.Unitization
 import Mathlib.Analysis.Complex.Liouville
 
-
 /-! # The Fuglede–Putnam–Rosenblum theorem
 
 Let `A` be a C⋆-algebra, and let `a b x : A`. The Fuglede–Putnam–Rosenblum theorem states that
@@ -52,9 +51,7 @@ but the proof is independent of the Fuglede–Putnam–Rosenblum theorem.
 + [putnam1951] C. R. Putnam, "On normal operators in Hilbert space"
 + [rosenblum1958] M. Rosenblum, "On a theorem of Fuglede and Putnam"
 + [cater1961] S. Cater, "Observations on a paper by Rosenblum"
-
 -/
-
 
 open NormedSpace selfAdjoint Bornology Complex
 open scoped ComplexStarModule
@@ -111,7 +108,7 @@ public lemma isStarNormal_iff_forall_exp_mul_exp_mem_unitary {a : A} :
   refine ⟨fun ha x ↦ ?_, fun ha ↦ ?_⟩
   /- If `a` is normal, then clearly `exp (x • a) * exp (- x • star a) = exp (I • x • 2 • ℑ a)`
   and the latter is clearly an exponential unitary. -/
-  · convert (selfAdjoint.expUnitary (x • (2 : ℝ) • ℑ a)).2
+  · convert (selfAdjoint.expUnitary (x • (2 : ℝ) • ℑ a)).property
     have hcomm := star_comm_self (x := a) |>.symm.smul_left x |>.smul_right (-x)
     rw [← exp_add_of_commute hcomm]
     simp [imaginaryPart_apply_coe, smul_comm (2 : ℝ) I, smul_comm x I, smul_smul I I, smul_add x,
@@ -195,6 +192,7 @@ public lemma Set.Pairwise.commute_star_left {s : Set A}
     s.Pairwise (fun x y ↦ Commute (star x) y) :=
   fun _ hx _ hy hxy ↦ (hs' _ hx).commute_star_left (hs hx hy hxy)
 
+open scoped Pointwise in
 public lemma Set.Pairwise.commute_union_star_self_iff_of_isStarNormal {s : Set A}
     (hs : ∀ x ∈ s, IsStarNormal x) :
     (s ∪ star s).Pairwise Commute ↔ s.Pairwise Commute := by

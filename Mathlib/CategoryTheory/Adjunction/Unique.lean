@@ -19,7 +19,6 @@ This file shows that adjoints are unique up to natural isomorphism.
 
 * `Adjunction.rightAdjointUniq` : If `G` and `G'` are both right adjoint to `F`, then they are
   naturally isomorphic.
-
 -/
 
 @[expose] public section
@@ -149,7 +148,6 @@ theorem rightAdjointUniq_trans_app {F : C ⥤ D} {G G' G'' : D ⥤ C} (adj1 : F 
       (rightAdjointUniq adj1 adj3).hom.app x := by
   rw [← rightAdjointUniq_trans adj1 adj2 adj3]
   rfl
-
 
 @[simp]
 theorem rightAdjointUniq_refl {F : C ⥤ D} {G : D ⥤ C} (adj1 : F ⊣ G) :

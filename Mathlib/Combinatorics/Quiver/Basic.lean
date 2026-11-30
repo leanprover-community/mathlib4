@@ -13,7 +13,6 @@ public import Mathlib.Basic.Opposite
 This module defines quivers. A quiver on a type `V` of vertices assigns to every
 pair `a b : V` of vertices a type `a ⟶ b` of arrows from `a` to `b`. This
 is a generalization of `Digraph V`, which can be thought of as "a proposition `a ⟶ b` of arrows".
-
 -/
 
 @[expose] public section
@@ -86,7 +85,6 @@ abbrev IsThin (V : Type u) [Quiver V] : Prop := ∀ a b : V, Subsingleton (a ⟶
 
 to_dual_insert_cast_fun IsThin := fun inst a b ↦ inst b a, fun inst a b ↦ inst b a
 
-
 section
 
 variable {V : Type*} [Quiver V] {X Y X' Y' : V}
@@ -144,7 +142,6 @@ lemma homOfEq_heq_left_iff (f : X ⟶ Y) (g : X' ⟶ Y') (hX : X = X') (hY : Y =
 lemma homOfEq_heq_right_iff (f : X ⟶ Y) (g : X' ⟶ Y') (hX : X' = X) (hY : Y' = Y) :
     f ≍ homOfEq g hX hY ↔ f ≍ g := by
   cases hX; cases hY; rfl
-
 
 end
 

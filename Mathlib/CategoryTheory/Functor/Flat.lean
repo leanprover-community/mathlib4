@@ -43,11 +43,9 @@ This definition is equivalent to left exact functors (functors that preserves fi
 * `preservesFiniteLimits_iff_lanPreservesFiniteLimits`: If `C`, `D` are small and `C` has all
   finite limits, then `F` preserves finite limits iff `Lan F.op : (Cᵒᵖ ⥤ Type*) ⥤ (Dᵒᵖ ⥤ Type*)`
   does.
-
 -/
 
 @[expose] public section
-
 
 universe w v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -285,7 +283,6 @@ end HasLimit
 section SmallCategory
 
 variable {C D : Type u₁} [SmallCategory C] [SmallCategory D] (E : Type u₂) [Category.{u₁} E]
-
 
 set_option backward.isDefEq.respectTransparency false in
 /-- (Implementation)

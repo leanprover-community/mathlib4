@@ -19,9 +19,7 @@ The integers form a conditionally complete linear order.
 
 public section
 
-
 open Int
-
 
 noncomputable section
 
@@ -77,11 +75,11 @@ theorem csInf_of_not_bddBelow {s : Set ℤ} (h : ¬BddBelow s) : sInf s = 0 :=
   dite_eq_right (by simp [h])
 
 theorem csSup_mem {s : Set ℤ} (h1 : s.Nonempty) (h2 : BddAbove s) : sSup s ∈ s := by
-  convert (greatestOfBdd _ (Classical.choose_spec h2) h1).2.1
+  convert (greatestOfBdd _ (Classical.choose_spec h2) h1).property.1
   exact dite_eq_left ⟨h1, h2⟩
 
 theorem csInf_mem {s : Set ℤ} (h1 : s.Nonempty) (h2 : BddBelow s) : sInf s ∈ s := by
-  convert (leastOfBdd _ (Classical.choose_spec h2) h1).2.1
+  convert (leastOfBdd _ (Classical.choose_spec h2) h1).property.1
   exact dite_eq_left ⟨h1, h2⟩
 
 end Int

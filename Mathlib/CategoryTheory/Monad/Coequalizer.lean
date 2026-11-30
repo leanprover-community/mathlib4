@@ -6,8 +6,11 @@ Authors: Bhavik Mehta
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Reflexive
-public import Mathlib.CategoryTheory.Limits.Shapes.SplitCoequalizer
+public import Mathlib.CategoryTheory.Limits.Shapes.SplitEqualizer
 public import Mathlib.CategoryTheory.Monad.Algebra
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Special coequalizers associated to a monad
@@ -21,11 +24,9 @@ monadicity theorem).
 
 This file has been adapted to `Mathlib/CategoryTheory/Monad/Equalizer.lean`.
 Please try to keep them in sync.
-
 -/
 
 @[expose] public section
-
 
 universe v₁ u₁
 
@@ -42,7 +43,6 @@ variable {T : Monad C} (X : Algebra T)
 /-!
 Show that any algebra is a coequalizer of free algebras.
 -/
-
 
 /-- The top map in the coequalizer diagram we will construct. -/
 @[simps!]

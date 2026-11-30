@@ -28,16 +28,13 @@ public import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
 Many of the lemmas in this file could be generalized into results about sums of positive and
 non-negative elements, and would generalize to any map `Q` where `Q 0 = 0`, not just quadratic
 forms specifically.
-
 -/
 
 @[expose] public section
 
-
 universe u v w
 
 variable {ι : Type*} {R : Type*} {M₁ M₂ N₁ N₂ P : Type*} {Mᵢ Nᵢ : ι → Type*}
-
 
 namespace QuadraticMap
 

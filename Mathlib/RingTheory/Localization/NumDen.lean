@@ -8,7 +8,11 @@ module
 public import Mathlib.Algebra.Squarefree.Basic
 public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.RingTheory.Localization.Integer
-public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
+
+import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Numerator and denominator in a localization
@@ -18,12 +22,12 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 See `Mathlib/RingTheory/Localization/Basic.lean` for a design overview.
 
 ## Tags
+
 localization, ring localization, commutative ring localization, characteristic predicate,
 commutative ring, field of fractions
 -/
 
 @[expose] public section
-
 
 namespace IsFractionRing
 
@@ -98,7 +102,7 @@ lemma num_eq_zero (x : K) : IsFractionRing.num A x = 0 ↔ x = 0 :=
 theorem isInteger_of_isUnit_den {x : K} (h : IsUnit (den A x : A)) : IsInteger A x := by
   obtain ⟨d, hd⟩ := h
   have d_ne_zero : algebraMap A K (den A x) ≠ 0 :=
-    IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors (den A x).2
+    IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors (den A x).property
   use ↑d⁻¹ * num A x
   refine _root_.trans ?_ (mk'_num_den A x)
   rw [map_mul, map_units_inv, hd]
@@ -150,7 +154,6 @@ theorem num_den_unique (x : K) (n : A) (d : nonZeroDivisors A) (pr : IsRelPrime 
     associated_of_dvd_dvd
       ((num_den_reduced A x).symm.dvd_of_dvd_mul_left <| h ▸ dvd_mul_left _ _)
       (pr.symm.dvd_of_dvd_mul_left <| h ▸ dvd_mul_left _ _)⟩
-
 
 variable (A) in
 /-- Every element of the fraction field of a unique factorization domain is a square times a

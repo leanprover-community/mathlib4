@@ -22,7 +22,6 @@ or rational number coerced into that ring.
 We then define `Result e`, which contains a proof that a typed expression `e : Q($α)`
 is equal to the coercion of an explicit natural number, integer, or rational number,
 or is either `true` or `false`.
-
 -/
 
 public section
@@ -390,7 +389,6 @@ def Result.isRat {α : Q(Type u)} {x : Q($α)} (inst : Q(DivisionRing $α) := by
     .isNNRat q(DivisionRing.toDivisionSemiring) q lit d q(IsRat.to_isNNRat $proof)
   else
     .isNegNNRat inst q lit d proof
-
 
 instance {α : Q(Type u)} {x : Q($α)} : ToMessageData (Result x) where
   toMessageData

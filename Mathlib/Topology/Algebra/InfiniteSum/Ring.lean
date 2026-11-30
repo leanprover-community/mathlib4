@@ -162,7 +162,6 @@ We first establish results about arbitrary index types, `ι` and `κ`, and then 
 #### Arbitrary index types
 -/
 
-
 section tsum_mul_tsum
 
 variable [TopologicalSpace α] [T3Space α] [NonUnitalNonAssocSemiring α] [IsTopologicalSemiring α]
@@ -202,7 +201,6 @@ where the `n`-th term is a sum over all pairs `(k, l)` such that `k+l=n`, which 
 This in fact allows us to generalize to any type satisfying `[Finset.HasAntidiagonal A]`
 -/
 
-
 section CauchyProduct
 
 section HasAntidiagonal
@@ -222,7 +220,7 @@ theorem summable_sum_mul_antidiagonal_of_summable_mul
     (h : Summable fun x : A × A ↦ f x.1 * g x.2) :
     Summable fun n ↦ ∑ kl ∈ antidiagonal n, f kl.1 * g kl.2 := by
   rw [summable_mul_prod_iff_summable_mul_sigma_antidiagonal] at h
-  conv => congr; ext; rw [← Finset.sum_finset_coe, ← tsum_fintype (L := .unconditional _)]
+  conv => enter [1, _]; rw [← Finset.sum_finset_coe, ← tsum_fintype (L := .unconditional _)]
   exact h.sigma' fun n ↦ (hasSum_fintype _).summable
 
 /-- The **Cauchy product formula** for the product of two infinite sums indexed by `ℕ`, expressed
@@ -233,7 +231,7 @@ summable. -/
 protected theorem Summable.tsum_mul_tsum_eq_tsum_sum_antidiagonal (hf : Summable f)
     (hg : Summable g) (hfg : Summable fun x : A × A ↦ f x.1 * g x.2) :
     ((∑' n, f n) * ∑' n, g n) = ∑' n, ∑ kl ∈ antidiagonal n, f kl.1 * g kl.2 := by
-  conv_rhs => congr; ext; rw [← Finset.sum_finset_coe, ← tsum_fintype (L := .unconditional _)]
+  conv_rhs => enter [1, _]; rw [← Finset.sum_finset_coe, ← tsum_fintype (L := .unconditional _)]
   rw [hf.tsum_mul_tsum hg hfg, ← HasAntidiagonal.sigmaAntidiagonalEquivProd.tsum_eq (_ : A × A → α)]
   exact (summable_mul_prod_iff_summable_mul_sigma_antidiagonal.mp hfg).tsum_sigma'
     (fun n ↦ (hasSum_fintype _).summable)

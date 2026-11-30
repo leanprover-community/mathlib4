@@ -11,7 +11,6 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalar
 public import Mathlib.Topology.Algebra.Order.Module
 public import Mathlib.Topology.Order.DenselyOrdered
 
-
 /-!
 # Proper cones
 
@@ -40,7 +39,6 @@ The next steps are:
 ## References
 
 - [B. Gartner and J. Matousek, Cone Programming][gartnerMatousek]
-
 -/
 
 @[expose] public section
@@ -100,8 +98,8 @@ variable [T1Space E]
 
 lemma mem_bot : x ∈ (⊥ : ProperCone R E) ↔ x = 0 := .rfl
 
-@[simp, norm_cast] lemma coe_bot : (⊥ : ProperCone R E) = ({0} : Set E) := rfl
-@[simp, norm_cast] lemma toPointedCone_bot : (⊥ : ProperCone R E).toPointedCone = ⊥ := rfl
+lemma coe_bot : (⊥ : ProperCone R E) = ({0} : Set E) := rfl
+lemma toPointedCone_bot : (⊥ : ProperCone R E).toPointedCone = ⊥ := rfl
 
 end T1Space
 

@@ -11,7 +11,6 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 # Conditions for rank to be finite
 
 Also contains characterization for when rank equals zero or rank equals one.
-
 -/
 
 @[expose] public section
@@ -118,6 +117,14 @@ theorem Module.finite_of_rank_eq_nat [Module.Free R M] {n : ℕ} (h : Module.ran
     b.linearIndependent.cardinal_le_rank |>.trans_eq h |>.trans_lt natCast_lt_aleph0
   exact Module.Finite.of_basis b
 
+theorem Module.finite_of_rank_le_nat [Module.Free R M] {n : ℕ} (h : Module.rank R M ≤ n) :
+    Module.Finite R M := by
+  obtain ⟨n, h⟩ := Cardinal.lt_aleph0.mp (h.trans_lt natCast_lt_aleph0)
+  exact finite_of_rank_eq_nat h
+
+theorem Module.finite_of_rank_lt_nat [Module.Free R M] {n : ℕ} (h : Module.rank R M < n) :
+    Module.Finite R M := finite_of_rank_le_nat h.le
+
 theorem Module.finite_of_rank_eq_one [Module.Free R M] (h : Module.rank R M = 1) :
     Module.Finite R M :=
   Module.finite_of_rank_eq_nat <| h.trans Nat.cast_one.symm
@@ -221,7 +228,7 @@ lemma natCast_le_rank_iff_finset [Nontrivial R] {n : ℕ} :
 lemma exists_finset_linearIndependent_of_le_finrank {n : ℕ} (hn : n ≤ finrank R M) :
     ∃ s : Finset M, s.card = n ∧ LinearIndependent R ((↑) : s → M) := by
   by_cases h : finrank R M = 0
-  · rw [le_zero_iff.mp (hn.trans_eq h)]
+  · rw [(hn.trans_eq h).eq_zero]
     exact ⟨∅, rfl, by convert! linearIndependent_empty R M using 2 <;> aesop⟩
   exact exists_finset_linearIndependent_of_le_rank
     ((Nat.cast_le.mpr hn).trans_eq (cast_toNat_of_lt_aleph0 (toNat_ne_zero.mp h).2))
@@ -230,6 +237,15 @@ lemma exists_linearIndependent_of_le_finrank {n : ℕ} (hn : n ≤ finrank R M) 
     ∃ f : Fin n → M, LinearIndependent R f :=
   have ⟨_, hs, hs'⟩ := exists_finset_linearIndependent_of_le_finrank hn
   ⟨_, (linearIndependent_equiv (Finset.equivFinOfCardEq hs).symm).mpr hs'⟩
+
+/-- A module of positive rank over an infinite ring is infinite. -/
+theorem Module.infinite_of_rank_pos [Infinite R] (h : 0 < Module.rank R M) : Infinite M := by
+  have ⟨f, hf⟩ := one_le_rank_iff.mp (Cardinal.one_le_iff_pos.mpr h)
+  exact .of_injective f hf
+
+/-- A module of positive `finrank` over an infinite ring is infinite. -/
+theorem Module.infinite_of_finrank_pos [Infinite R] (h : 0 < finrank R M) : Infinite M :=
+  infinite_of_rank_pos (by simpa using lt_rank_of_lt_finrank h)
 
 variable [Module.Finite R M] [StrongRankCondition R] in
 theorem Module.Finite.not_linearIndependent_of_infinite {ι : Type*} [Infinite ι]
@@ -299,7 +315,7 @@ theorem Module.exists_nontrivial_relation_of_finrank_lt_card {t : Finset M}
     (h : finrank R M < t.card) : ∃ f : M → R, ∑ e ∈ t, f e • e = 0 ∧ ∃ x ∈ t, f x ≠ 0 := by
   obtain ⟨g, sum, z, nonzero⟩ := Fintype.not_linearIndependent_iff.mp
     (mt LinearIndependent.finset_card_le_finrank h.not_ge)
-  refine ⟨Subtype.val.extend g 0, ?_, z, z.2, by rwa [Subtype.val_injective.extend_apply]⟩
+  refine ⟨Subtype.val.extend g 0, ?_, z, z.property, by rwa [Subtype.val_injective.extend_apply]⟩
   rw [← Finset.sum_finset_coe]; convert! sum; apply Subtype.val_injective.extend_apply
 
 /-- If a finset has cardinality larger than `finrank + 1`,
