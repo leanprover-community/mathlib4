@@ -38,6 +38,7 @@ variable {ι A B C D σ τ ψ ω : Type*}
   [SetLike σ A] [SetLike τ B] [SetLike ψ C] [SetLike ω D]
 
 open Graded
+open scoped SetLike.GradeZero
 
 section SetLike
 

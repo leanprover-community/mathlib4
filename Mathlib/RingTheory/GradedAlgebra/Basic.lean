@@ -283,6 +283,8 @@ def GradedRing.projZeroRingHom : A →+* A where
 
 section GradeZero
 
+open scoped SetLike.GradeZero
+
 /-- The ring homomorphism from `A` to `𝒜 0` sending every `a : A` to `a₀`. -/
 def GradedRing.projZeroRingHom' : A →+* 𝒜 0 :=
   ((GradedRing.projZeroRingHom 𝒜).codRestrict _ fun _x => SetLike.coe_mem _ :

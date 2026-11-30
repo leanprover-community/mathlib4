@@ -37,6 +37,7 @@ In this file we provide basic properties of the scheme.
 namespace AlgebraicGeometry.Proj
 
 open HomogeneousLocalization CategoryTheory
+open scoped SetLike.GradeZero
 
 universe u
 

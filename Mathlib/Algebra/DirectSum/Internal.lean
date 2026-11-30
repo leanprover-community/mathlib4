@@ -322,7 +322,13 @@ theorem DirectSum.coeAlgHom_of [AddMonoid ι] [CommSemiring S] [Semiring R] [Alg
 
 end DirectSum
 
-/-! ### Facts about grade zero -/
+/-! ### Facts about grade zero
+
+Implementation detail: as in `Mathlib/Algebra/GradedMonoid.lean`, the instances on `A 0` below have
+very general discrimination tree keys (for example `SetLike.GradeZero.instSemiring` is tried on
+every goal `Semiring ↥s` with `s` a term of a `SetLike` type), so we scope them to the
+`SetLike.GradeZero` namespace.
+-/
 
 namespace SetLike.GradeZero
 
@@ -336,9 +342,8 @@ def subsemiring : Subsemiring R where
   add_mem' := add_mem
   zero_mem' := zero_mem (A 0)
 
--- TODO: it might be expensive to unify `A` in this instance in practice
 /-- The semiring `A 0` inherited from `R` in the presence of `SetLike.GradedMonoid A`. -/
-instance instSemiring : Semiring (A 0) := inferInstanceAs <| Semiring (subsemiring A)
+scoped instance instSemiring : Semiring (A 0) := inferInstanceAs <| Semiring (subsemiring A)
 
 @[simp, norm_cast] theorem coe_natCast (n : ℕ) : (n : A 0) = (n : R) := rfl
 
@@ -351,12 +356,13 @@ section CommSemiring
 variable [CommSemiring R] [AddMonoid ι] [SetLike σ R] [AddSubmonoidClass σ R]
 variable (A : ι → σ) [SetLike.GradedMonoid A]
 
--- TODO: it might be expensive to unify `A` in this instance in practice
 /-- The commutative semiring `A 0` inherited from `R` in the presence of
 `SetLike.GradedMonoid A`. -/
-instance instCommSemiring : CommSemiring (A 0) := inferInstanceAs <| CommSemiring (subsemiring A)
+scoped instance instCommSemiring : CommSemiring (A 0) :=
+  inferInstanceAs <| CommSemiring (subsemiring A)
 
-instance : Algebra (A 0) R :=
+/-- The `A 0`-algebra structure on `R` in the presence of `SetLike.GradedMonoid A`. -/
+scoped instance : Algebra (A 0) R :=
   inferInstanceAs <| Algebra (SetLike.GradeZero.subsemiring A) R
 
 @[simp] lemma algebraMap_apply (x : A 0) : algebraMap (A 0) R x = x := rfl
@@ -372,9 +378,8 @@ def subring : Subring R where
   __ := subsemiring A
   neg_mem' := neg_mem
 
--- TODO: it might be expensive to unify `A` in this instance in practice
 /-- The ring `A 0` inherited from `R` in the presence of `SetLike.GradedMonoid A`. -/
-instance instRing : Ring (A 0) := inferInstanceAs <| Ring (subring A)
+scoped instance instRing : Ring (A 0) := inferInstanceAs <| Ring (subring A)
 
 theorem coe_intCast (z : ℤ) : (z : A 0) = (z : R) := rfl
 
@@ -384,9 +389,8 @@ section CommRing
 variable [CommRing R] [AddCommMonoid ι] [SetLike σ R] [AddSubgroupClass σ R]
 variable (A : ι → σ) [SetLike.GradedMonoid A]
 
--- TODO: it might be expensive to unify `A` in this instance in practice
 /-- The commutative ring `A 0` inherited from `R` in the presence of `SetLike.GradedMonoid A`. -/
-instance instCommRing : CommRing (A 0) := inferInstanceAs <| CommRing (subring A)
+scoped instance instCommRing : CommRing (A 0) := inferInstanceAs <| CommRing (subring A)
 
 end CommRing
 
@@ -399,9 +403,8 @@ def subalgebra : Subalgebra S R where
   __ := subsemiring A
   algebraMap_mem' := algebraMap_mem_graded A
 
--- TODO: it might be expensive to unify `A` in this instance in practice
 /-- The `S`-algebra `A 0` inherited from `R` in the presence of `SetLike.GradedMonoid A`. -/
-instance instAlgebra : Algebra S (A 0) := inferInstanceAs <| Algebra S (subalgebra A)
+scoped instance instAlgebra : Algebra S (A 0) := inferInstanceAs <| Algebra S (subalgebra A)
 
 @[simp, norm_cast] theorem coe_algebraMap (s : S) :
     ↑(algebraMap _ (A 0) s) = algebraMap _ R s := rfl

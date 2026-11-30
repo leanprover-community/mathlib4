@@ -20,6 +20,8 @@ also a Noetherian ring.
 
 public section
 
+open scoped SetLike.GradeZero
+
 variable {ι A σ : Type*}
 variable [Ring A] [IsNoetherianRing A]
 variable [DecidableEq ι] [AddCommMonoid ι] [PartialOrder ι] [CanonicallyOrderedAdd ι]

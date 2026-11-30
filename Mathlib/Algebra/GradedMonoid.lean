@@ -535,14 +535,17 @@ def submonoid : Submonoid R where
   mul_mem' ha hb := add_zero (0 : ι) ▸ SetLike.mul_mem_graded ha hb
   one_mem' := SetLike.one_mem_graded A
 
--- TODO: it might be expensive to unify `A` in this instance in practice
+/- Implementation detail: the instances on `A 0` have very general discrimination tree keys (for
+example `SetLike.GradeZero.instMonoid` is tried on every goal `Monoid ↥s` with `s` a term of a
+`SetLike` type, and has to unify `s` with `?A 0`), so we scope them to the `SetLike.GradeZero`
+namespace. -/
+
 /-- The monoid `A 0` inherited from `R` in the presence of `SetLike.GradedMonoid A`. -/
-instance instMonoid : Monoid (A 0) :=
+scoped instance instMonoid : Monoid (A 0) :=
   inferInstanceAs <| Monoid (GradeZero.submonoid A)
 
--- TODO: it might be expensive to unify `A` in this instance in practice
 /-- The commutative monoid `A 0` inherited from `R` in the presence of `SetLike.GradedMonoid A`. -/
-instance instCommMonoid
+scoped instance instCommMonoid
     {R S : Type*} [SetLike S R] [CommMonoid R]
     {A : ι → S} [SetLike.GradedMonoid A] :
     CommMonoid (A 0) :=
