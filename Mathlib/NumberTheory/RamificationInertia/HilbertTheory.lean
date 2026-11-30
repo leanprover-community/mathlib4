@@ -131,14 +131,14 @@ ramification index and the inertia degree of `p` in `B`. -/
 theorem IsDecompositionRing.finrank_top [P.IsDecompositionRing G R] :
     Module.finrank R B = p.ramificationIdxIn B * p.inertiaDegIn B := by
   have := IsGaloisGroup.finite G A B
-  rw [← IsGaloisGroup.card_eq_finrank' (stabilizer G P) R B, card_stabilizer_eq p]
+  rw [← IsGaloisGroup.card_eq_finrank' (stabilizer G P) R B, card_stabilizer_eq G p]
 
 /-- The degree `[B : R]` of `B` over the inertia ring `R` equals the ramification index of `p`
 in `B`. -/
 theorem IsInertiaRing.finrank_top [P.IsInertiaRing G R] :
     Module.finrank R B = p.ramificationIdxIn B := by
   have := IsGaloisGroup.finite G A B
-  rw [← IsGaloisGroup.card_eq_finrank' (inertia G P) R B, card_inertia_eq_ramificationIdxIn p]
+  rw [← IsGaloisGroup.card_eq_finrank' (inertia G P) R B, card_inertia_eq_ramificationIdxIn G p]
 
 variable [Algebra A R] [IsScalarTower A R B]
 
@@ -410,7 +410,7 @@ ramification index and the inertia degree of `p` in `B`.
 -/
 theorem IsDecompositionField.rank_left :
     Module.finrank D L = p.ramificationIdxIn B * p.inertiaDegIn B := by
-  rw [← IsGaloisGroup.card_eq_finrank (stabilizer Gal(L/K) P) D L, card_stabilizer_eq p]
+  rw [← IsGaloisGroup.card_eq_finrank (stabilizer Gal(L/K) P) D L, card_stabilizer_eq Gal(L/K) p]
 
 /--
 The degree `[D : K]` of the decomposition field `D` over `K` equals the number of prime ideals
@@ -432,7 +432,8 @@ The degree `[L : E]` of `L` over the inertia field `E` equals the ramification i
 -/
 theorem IsInertiaField.rank_left :
     Module.finrank E L = p.ramificationIdxIn B := by
-  rw [← IsGaloisGroup.card_eq_finrank (inertia Gal(L/K) P) E L, card_inertia_eq_ramificationIdxIn p]
+  rw [← IsGaloisGroup.card_eq_finrank (inertia Gal(L/K) P) E L,
+    card_inertia_eq_ramificationIdxIn Gal(L/K) p]
 
 /--
 The degree `[E : K]` of the inertia field `E` over `K` equals the product of the number of
