@@ -36,14 +36,15 @@ open Inclusion.IntervalDyadicReal
 many correct bits as `x`. The approximation `x` is clamped into `[1, 2]`, so the enclosure is valid
 whatever `x` is. The constants are chosen as follows.
 - `x` is the lower endpoint of the enclosure at precision `prec / 3 + 2`, so that `|cos x| ^ 3` is
-  below `2 ^ (-prec - 7)`. Up to `prec = 174` it is `π / 2` rounded down to `62` bits.
+  below `2 ^ (-prec - 7)`. That endpoint has `prec / 3 + 3` correct bits. Up to `prec = 179` this
+  is at most `62`, and `x` is `π / 2` rounded down to `62` bits.
 - The cosine has width at most `2 ^ (-prec - 3)`, so the enclosure before the final rounding is
   narrower than `2 ^ (-prec - 2)`.
 -/
 @[expose]
 def piDivTwo (prec : ℕ) : Interval Dyadic :=
   let x : Dyadic := max 1 <| min 2 <|
-    if 174 < prec then (piDivTwo (prec / 3 + 2)).lb.unbotD 1
+    if 179 < prec then (piDivTwo (prec / 3 + 2)).lb.unbotD 1
     else .ofIntWithPrec 7244019458077122842 62
   let C := cos (.singleton x) (prec + 3)
   let E := C.abs.pow 3
@@ -60,7 +61,8 @@ theorem piDivTwo_mem (prec : ℕ) : Real.pi / 2 ∈ piDivTwo prec := by
       simpa [Dyadic.toReal] using Dyadic.toReal_le_toReal.mpr (le_max_left 1 _ : 1 ≤ x)
     have hx₂ : x.toReal ≤ 2 := by
       simpa using Dyadic.toReal_le_toReal.mpr (max_le one_le_two (min_le_left 2 _) : x ≤ 2)
-    exact Real.abs_pi_div_two_sub_add_cos_le hx₁ hx₂
+    exact Real.abs_pi_div_two_sub_add_cos_le
+      (abs_le.mpr ⟨by linarith [Real.two_le_pi], by linarith [Real.pi_le_four]⟩)
   rw [← add_sub_cancel (x.toReal + Real.cos x.toReal) (Real.pi / 2)]
   exact roundOut_mem (add_mem (add_mem hx hC)
     (Interval.mem_Icc_of_le (neg_mem hE) (abs_le.mp hπ).1 (abs_le.mp hπ).2 hE)) _
