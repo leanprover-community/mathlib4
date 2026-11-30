@@ -26,7 +26,6 @@ characteristic, cardinality, ring
 
 public section
 
-
 /-- A prime `p` is a unit in a commutative ring `R` of nonzero characteristic iff it does not divide
 the characteristic. -/
 theorem isUnit_iff_not_dvd_char_of_ringChar_ne_zero (R : Type*) [CommRing R] (p : ℕ) [Fact p.Prime]
@@ -83,11 +82,14 @@ theorem not_isUnit_prime_of_dvd_card {R : Type*} [CommRing R] [Fintype R] {p : �
   mt (isUnit_iff_not_dvd_char R p).mp
     (Classical.not_not.mpr ((prime_dvd_char_iff_dvd_card p).mpr hp))
 
+/-- The characteristic of a finite commutative domain `R` of cardinality `p` is `p`. -/
 lemma charP_of_card_eq_prime {R : Type*} [NonAssocRing R] [Fintype R] {p : ℕ} [hp : Fact p.Prime]
     (hR : Fintype.card R = p) : CharP R p :=
   have := Fintype.one_lt_card_iff_nontrivial.1 (hR ▸ hp.out.one_lt)
   (CharP.charP_iff_prime_eq_zero hp.out).2 (hR ▸ Nat.cast_card_eq_zero R)
 
+/-- The characteristic of a finite commutative domain `R` whose cardinality is `p`-power order
+is `p`. -/
 lemma charP_of_card_eq_prime_pow {R : Type*} [CommRing R] [IsDomain R] [Fintype R] {p f : ℕ}
     [hp : Fact p.Prime] (hR : Fintype.card R = p ^ f) : CharP R p :=
   have hf : f ≠ 0 := fun h0 ↦ not_subsingleton R <|

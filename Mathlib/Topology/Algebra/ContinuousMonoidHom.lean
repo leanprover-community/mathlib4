@@ -97,7 +97,10 @@ instance instContinuousMapClass : ContinuousMapClass (A →ₜ* B) A B where
 lemma coe_toMonoidHom (f : A →ₜ* B) : f.toMonoidHom = f := rfl
 
 @[to_additive (attr := simp)]
-lemma coe_toContinuousMap (f : A →ₜ* B) : f.toContinuousMap = f := rfl
+lemma coe_toContinuousMap (f : A →ₜ* B) : ⇑f.toContinuousMap = f := rfl
+
+@[to_additive]
+lemma toContinuousMap_eq_ofClass (f : A →ₜ* B) : f.toContinuousMap = .ofClass f := rfl
 
 section
 
@@ -129,7 +132,7 @@ lemma toMonoidHom_ofClass [MonoidHomClass F A B] [ContinuousMapClass F A B] (f :
 
 @[to_additive (attr := simp)]
 lemma toContinuousMap_ofClass [MonoidHomClass F A B] [ContinuousMapClass F A B]
-    (f : F) : (ofClass f : C(A, B)) = f := rfl
+    (f : F) : (ofClass f).toContinuousMap = .ofClass f := rfl
 
 @[to_additive (attr := deprecated (since := "2026-11-24"))] alias
     toContinuousMap_toContinuousMonoidHom := toContinuousMap_ofClass
@@ -214,7 +217,6 @@ def inl : A →ₜ* (A × B) :=
   /-- The continuous homomorphism given by inclusion of the second factor. -/]
 def inr : B →ₜ* (A × B) :=
   prod 1 (id B)
-
 
 /-- The continuous homomorphism given by the diagonal embedding. -/
 @[to_additive (attr := simps!) /-- The continuous homomorphism given by the diagonal embedding. -/]
@@ -362,8 +364,14 @@ theorem toMulEquiv_eq_coe (f : M ≃ₜ* N) : f.toMulEquiv = f :=
   rfl
 
 @[to_additive]
-theorem toHomeomorph_eq_coe (f : M ≃ₜ* N) : f.toHomeomorph = f :=
+theorem toHomeomorph_eq_ofClass (f : M ≃ₜ* N) : f.toHomeomorph = .ofClass f :=
   rfl
+
+@[deprecated (since := "2026-11-24")] alias _root_.ContinuousAddEquiv.toHomeomorph_eq_coe :=
+  ContinuousAddEquiv.toHomeomorph_eq_ofClass
+
+@[to_additive existing, deprecated (since := "2026-11-24")] alias toHomeomorph_eq_coe :=
+  toHomeomorph_eq_ofClass
 
 /-- Makes a continuous multiplicative isomorphism from
 a homeomorphism which preserves multiplication. -/
@@ -466,7 +474,13 @@ initialize_simps_projections ContinuousAddEquiv (toFun → apply, invFun → sym
 theorem invFun_eq_symm {f : M ≃ₜ* N} : f.invFun = f.symm := rfl
 
 @[to_additive (attr := simp)]
-theorem coe_toHomeomorph_symm (f : M ≃ₜ* N) : (f : M ≃ₜ N).symm = (f.symm : N ≃ₜ M) := rfl
+theorem symm_toHomeomorph (f : M ≃ₜ* N) : f.toHomeomorph.symm = f.symm.toHomeomorph := rfl
+
+@[deprecated (since := "2026-11-24")] alias _root_.ContinuousAddEquiv.coe_toHomeomorph_symm :=
+  ContinuousAddEquiv.symm_toHomeomorph
+
+@[to_additive existing, deprecated (since := "2026-11-24")] alias coe_toHomeomorph_symm :=
+  symm_toHomeomorph
 
 @[to_additive (attr := simp)]
 theorem equivLike_inv_eq_symm (f : M ≃ₜ* N) : EquivLike.inv f = f.symm := rfl
@@ -604,7 +618,7 @@ lemma toMulEquiv_toContinuousMulEquiv : (e.toContinuousMulEquiv he : G ≃* H) =
   rfl
 
 @[to_additive, simp] lemma toHomeomorph_toContinuousMulEquiv :
-    (e.toContinuousMulEquiv he : G ≃ₜ H) = e.toHomeomorph he :=
+    (e.toContinuousMulEquiv he).toHomeomorph = e.toHomeomorph he :=
   rfl
 
 @[to_additive]

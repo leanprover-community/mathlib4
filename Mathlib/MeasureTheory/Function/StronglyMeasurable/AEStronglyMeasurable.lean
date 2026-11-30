@@ -243,6 +243,11 @@ theorem _root_.Continuous.aestronglyMeasurable [TopologicalSpace α] [OpensMeasu
     AEStronglyMeasurable f μ :=
   hf.stronglyMeasurable.aestronglyMeasurable
 
+protected theorem eval {δ : Type*} {π : δ → Type*} [∀ i, TopologicalSpace (π i)]
+    {i : δ} {f : α → ∀ i, π i} (hf : AEStronglyMeasurable[m] f μ) :
+    AEStronglyMeasurable[m] (fun x ↦ f x i) μ :=
+  (continuous_apply i).comp_aestronglyMeasurable hf
+
 @[fun_prop]
 protected theorem fst {f : α → β × γ} (hf : AEStronglyMeasurable[m] f μ) :
     AEStronglyMeasurable[m] (fun x ↦ (f x).1) μ :=
@@ -421,7 +426,6 @@ end Order
 /-!
 ### Big operators: `∏` and `∑`
 -/
-
 
 section Monoid
 
@@ -891,7 +895,6 @@ end AEStronglyMeasurable
 end AEStronglyMeasurable
 
 /-! ## Almost everywhere finitely strongly measurable functions -/
-
 
 namespace AEFinStronglyMeasurable
 

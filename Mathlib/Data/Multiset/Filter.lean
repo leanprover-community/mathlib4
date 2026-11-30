@@ -34,7 +34,6 @@ namespace Multiset
 
 /-! ### `Multiset.filter` -/
 
-
 section
 
 variable (p : α → Prop) [DecidablePred p]
@@ -180,7 +179,6 @@ lemma card_filter_le_iff (s : Multiset α) (P : α → Prop) [DecidablePred P] (
 
 /-! ### Simultaneously filter and map elements of a multiset -/
 
-
 /-- `filterMap f s` is a combination filter/map operation on `s`.
   The function `f : α → Option β` is applied to each element of `s`;
   if `f a` is `some b` then `b` is added to the result, otherwise
@@ -302,7 +300,6 @@ end
 
 /-! ### Multiplicity of an element -/
 
-
 section
 
 variable [DecidableEq α] {s : Multiset α}
@@ -311,7 +308,7 @@ variable [DecidableEq α] {s : Multiset α}
 theorem count_filter_of_pos {p} [DecidablePred p] {a} {s : Multiset α} (h : p a) :
     count a (filter p s) = count a s :=
   Quot.inductionOn s fun _l => by
-    simp only [quot_mk_to_coe'', filter_coe, coe_count]
+    simp only [quot_mk_to_coe', filter_coe, coe_count]
     apply count_filter
     simpa using h
 

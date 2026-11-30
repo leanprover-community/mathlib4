@@ -40,7 +40,6 @@ We also register the fact that `ℂ` is an `RCLike` field.
 
 @[expose] public section
 
-
 assert_not_exists Absorbs
 
 namespace Complex
@@ -275,7 +274,7 @@ theorem conjCAE_apply (z : ℂ) : conjCAE z = conj z :=
 theorem conjCLE_apply (z : ℂ) : conjCLE z = conj z :=
   rfl
 
-@[simp] lemma conjCAE_toLinearMap : conjCAE.toLinearMap = conjAe.toLinearMap := rfl
+lemma conjCAE_toLinearMap : conjCAE.toLinearMap = conjAe.toLinearMap := rfl
 
 /-- Linear isometry version of the canonical embedding of `ℝ` in `ℂ`. -/
 def ofRealLI : ℝ →ₗᵢ[ℝ] ℂ :=
@@ -568,7 +567,6 @@ matches for `Complex.re` and `Complex.im`.
 We do not have this problem with `ofReal` and `conj`, although we repeat them anyway for
 discoverability and to avoid the need to unify `𝕜`.
 -/
-
 
 section tsum
 
