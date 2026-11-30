@@ -8,8 +8,10 @@ module
 public import Mathlib.Algebra.Group.Hom.Instances
 public import Mathlib.Algebra.GroupWithZero.Action.Defs
 public import Mathlib.Algebra.GroupWithZero.Action.FunLike
-public import Mathlib.Algebra.GroupWithZero.Hom.Instances
-public import Mathlib.Tactic.FastInstance
+public import Mathlib.Algebra.GroupWithZero.FunLike
+
+import Mathlib.Algebra.Group.Action.FunLike
+import Mathlib.Tactic.FastInstance
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -25,13 +27,15 @@ namespace ZeroHom
 section Zero
 variable [Zero A] [Zero B] [Zero C]
 
-instance [SMulZeroClass M B] : SMulZeroClass M (ZeroHom A B) where
+instance [SMulZeroClass M B] : SMul M (ZeroHom A B) where
   smul r f :=
     { toFun a := r • f a
       map_zero' := by simp only [map_zero, smul_zero] }
-  smul_zero _ := ext fun _ => smul_zero _
 
 instance [SMulZeroClass M B] : IsSMulApply M (ZeroHom A B) where
+
+instance [SMulZeroClass M B] : SMulZeroClass M (ZeroHom A B) :=
+  fast_instance% FunLike.smulZeroClass
 
 @[norm_cast] theorem coe_smul [SMulZeroClass M B] (m : M) (f : ZeroHom A B) : ⇑(m • f) = m • f :=
   rfl
@@ -43,16 +47,16 @@ theorem smul_comp [SMulZeroClass M C] (m : M) (g : ZeroHom B C) (f : ZeroHom A B
     (m • g).comp f = m • g.comp f := rfl
 
 instance [SMulZeroClass M B] [SMulZeroClass N B] [SMulCommClass M N B] :
-    SMulCommClass M N (ZeroHom A B) where
-  smul_comm _ _ _ := ext fun _ => smul_comm _ _ _
+    SMulCommClass M N (ZeroHom A B) :=
+  FunLike.smulCommClass
 
 instance [SMul M N] [SMulZeroClass M B] [SMulZeroClass N B] [IsScalarTower M N B] :
-    IsScalarTower M N (ZeroHom A B) where
-  smul_assoc _ _ _ := ext fun _ => smul_assoc _ _ _
+    IsScalarTower M N (ZeroHom A B) :=
+  FunLike.isScalarTower
 
 instance [SMulZeroClass M B] [SMulZeroClass Mᵐᵒᵖ B] [IsCentralScalar M B] :
-    IsCentralScalar M (ZeroHom A B) where
-  op_smul_eq_smul _ _ := ext fun _ => op_smul_eq_smul _ _
+    IsCentralScalar M (ZeroHom A B) :=
+  FunLike.isCentralScalar
 
 instance [Zero M] [SMulWithZero M B] : SMulWithZero M (ZeroHom A B) :=
   fast_instance% FunLike.smulWithZero
@@ -66,12 +70,12 @@ section MulZeroClass
 variable [Zero A] [MulZeroClass B]
 
 instance [SMulZeroClass M B] [IsScalarTower M B B] :
-    IsScalarTower M (ZeroHom A B) (ZeroHom A B) where
-  smul_assoc _ _ _ := ext fun _ => by simp only [smul_eq_mul, mul_apply, smul_apply, smul_mul_assoc]
+    IsScalarTower M (ZeroHom A B) (ZeroHom A B) :=
+  FunLike.isScalarTowerSelf
 
 instance [SMulZeroClass M B] [SMulCommClass M B B] :
-    SMulCommClass M (ZeroHom A B) (ZeroHom A B) where
-  smul_comm _ _ _ := ext fun _ => by simp only [smul_eq_mul, mul_apply, smul_apply, mul_smul_comm]
+    SMulCommClass M (ZeroHom A B) (ZeroHom A B) :=
+  FunLike.smulCommClassSelf
 
 end MulZeroClass
 
