@@ -104,27 +104,21 @@ lemma ext {f g : H} (h : ∀ x, f x = g x) : f = g := DFunLike.ext _ _ h
 lemma coeCLM_apply (f : H) : coeCLM 𝕜 f = f := rfl
 
 /-! The algebraic operations on `H` are pointwise, so the generic lemmas `FunLike.coe_add`,
-`add_apply` and their siblings apply to `H`. As for the `FunLike` instance, the only instance
-argument of these instances is `RKHS 𝕜 H X V`. -/
+`add_apply` and their siblings apply to `H`. -/
 
-instance {𝕜 H X V : Type*} {_ : RCLike 𝕜} {_ : NormedAddCommGroup V} {_ : InnerProductSpace 𝕜 V}
-    {_ : NormedAddCommGroup H} {_ : InnerProductSpace 𝕜 H} [RKHS 𝕜 H X V] : IsZeroApply H where
+instance : IsZeroApply H where
   zero_apply := congrFun (coeCLM 𝕜 (H := H)).map_zero
 
-instance {𝕜 H X V : Type*} {_ : RCLike 𝕜} {_ : NormedAddCommGroup V} {_ : InnerProductSpace 𝕜 V}
-    {_ : NormedAddCommGroup H} {_ : InnerProductSpace 𝕜 H} [RKHS 𝕜 H X V] : IsAddApply H where
+instance : IsAddApply H where
   add_apply f g := congrFun ((coeCLM 𝕜).map_add f g)
 
-instance {𝕜 H X V : Type*} {_ : RCLike 𝕜} {_ : NormedAddCommGroup V} {_ : InnerProductSpace 𝕜 V}
-    {_ : NormedAddCommGroup H} {_ : InnerProductSpace 𝕜 H} [RKHS 𝕜 H X V] : IsSubApply H where
+instance : IsSubApply H where
   sub_apply f g := congrFun ((coeCLM 𝕜).map_sub (M₂ := X → V) f g)
 
-instance {𝕜 H X V : Type*} {_ : RCLike 𝕜} {_ : NormedAddCommGroup V} {_ : InnerProductSpace 𝕜 V}
-    {_ : NormedAddCommGroup H} {_ : InnerProductSpace 𝕜 H} [RKHS 𝕜 H X V] : IsNegApply H where
+instance : IsNegApply H where
   neg_apply f := congrFun ((coeCLM 𝕜).map_neg (M₂ := X → V) f)
 
-instance {𝕜 H X V : Type*} {_ : RCLike 𝕜} {_ : NormedAddCommGroup V} {_ : InnerProductSpace 𝕜 V}
-    {_ : NormedAddCommGroup H} {_ : InnerProductSpace 𝕜 H} [RKHS 𝕜 H X V] : IsSMulApply 𝕜 H where
+instance : IsSMulApply 𝕜 H where
   smul_apply f c := congrFun ((coeCLM 𝕜).map_smul c f)
 
 @[deprecated (since := "2026-11-30")] alias coe_zero := FunLike.coe_zero
