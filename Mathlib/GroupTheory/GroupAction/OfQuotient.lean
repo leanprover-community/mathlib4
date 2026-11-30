@@ -6,6 +6,7 @@ Authors: Bryan Wang
 module
 
 public import Mathlib.Algebra.Group.Action.End
+public import Mathlib.GroupTheory.GroupAction.Quotient
 public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 
@@ -41,6 +42,12 @@ lemma quotient_out_smul_fixedPoints (g : G ⧸ H) (a : fixedPoints H A) :
     g.out • a = g • a := by
   conv_rhs => rw [← g.out_eq]
   rfl
+
+instance : IsScalarTower G (G ⧸ H) (fixedPoints H A) where
+  smul_assoc x y z := by
+    rw [← coe_quotient_smul_fixedPoints, smul_smul]
+    -- todo: find a lemma for this
+    rfl
 
 end MulAction
 

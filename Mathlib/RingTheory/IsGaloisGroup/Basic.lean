@@ -247,12 +247,6 @@ instance : IsGaloisGroup N (FixedPoints.subalgebra R S N) S where
 instance [Finite N] : Algebra.IsIntegral (FixedPoints.subalgebra R S N) S :=
   Algebra.IsInvariant.isIntegral (FixedPoints.subalgebra R S N) S N
 
-noncomputable instance [N.Normal] : MulSemiringAction G (FixedPoints.subalgebra R S N) :=
-  mulSemiringActionOfNormal G (FixedPoints.subalgebra R S N) S N
-
-noncomputable instance [N.Normal] : IsScalarTower G (G ⧸ N) (FixedPoints.subalgebra R S N) := by
-  sorry
-
 end FixedPoints
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] [MulSemiringAction G L]
