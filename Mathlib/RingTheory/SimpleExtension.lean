@@ -577,7 +577,7 @@ theorem isIntegralUniqueGen_minpoly (h : IsIntegralUniqueGen x g) :
   __ := h.toIsSimpleGenerator
 
 -- TODO : improve proof
-theorem of_basis [Module.Finite R S] {n} (B : Module.Basis (Fin n) R S)
+theorem of_basis {n} (B : Module.Basis (Fin n) R S)
     (hB : ∀ i, B i = x ^ (i : ℕ)) :
     IsIntegralUniqueGen x (X ^ n - ∑ i : Fin n, C (B.repr (x ^ n) i) * X ^ (i : ℕ)) where
   __ : IsIntegralUnique x _ := by
