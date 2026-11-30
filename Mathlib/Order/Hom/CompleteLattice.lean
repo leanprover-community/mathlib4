@@ -64,6 +64,7 @@ structure sInfHom (α β : Type*) [InfSet α] [InfSet β] where
 structure FrameHom (α β : Type*) [CompleteLattice α] [CompleteLattice β] extends
   InfTopHom α β, sSupHom α β where
 
+attribute [nolint docBlame] FrameHom.tosSupHom
 
 /-- The type of complete lattice homomorphisms from `α` to `β`. -/
 structure CompleteLatticeHom (α β : Type*) [CompleteLattice α] [CompleteLattice β] extends
