@@ -95,7 +95,6 @@ def freeMap {V W : Type*} [Quiver V] [Quiver W] (F : V ⥤q W) : Paths V ⥤ Pat
   map := F.mapPath
   map_comp f g := F.mapPath_comp f g
 
-set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 /-- The functor `free : Quiv ⥤ Cat` preserves identities up to natural isomorphism and in fact up
 to equality. -/
@@ -107,7 +106,6 @@ theorem freeMap_id (V : Type*) [Quiver V] :
     freeMap (𝟭q V) = 𝟭 _ :=
   Functor.ext_of_iso (freeMapIdIso V) (fun _ ↦ rfl)
 
-set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 /-- The functor `free : Quiv ⥤ Cat` preserves composition up to natural isomorphism and in fact up
 to equality. -/
@@ -205,13 +203,12 @@ def isoOfEquiv : Quiv.of V ≅ Quiv.of W where
 end
 
 /-- Any prefunctor into a category lifts to a functor from the path category. -/
-@[simps]
+@[simps, implicit_reducible]
 def lift {V : Type u} [Quiver.{v} V] {C : Type u₁} [Category.{v₁} C]
     (F : Prefunctor V C) : Paths V ⥤ C where
   obj X := F.obj X
   map f := composePath (F.mapPath f)
 
-set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 /-- Naturality of `pathComposition`. -/
 def pathCompositionNaturality {C : Type u} {D : Type u₁}
@@ -234,7 +231,6 @@ lemma pathsOf_freeMap_toPrefunctor
     {V : Type u} {W : Type u₁} [Quiver.{v} V] [Quiver.{v₁} W] (F : V ⥤q W) :
     Paths.of V ⋙q (Cat.freeMap F).toPrefunctor = F ⋙q Paths.of W := rfl
 
-set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 /-- The left triangle identity of `Cat.free ⊣ Quiv.forget` as a natural isomorphism -/
 def freeMapPathsOfCompPathCompositionIso (V : Type u) [Quiver.{v} V] :
