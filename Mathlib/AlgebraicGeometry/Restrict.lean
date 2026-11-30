@@ -24,7 +24,6 @@ public import Mathlib.AlgebraicGeometry.Over
 
 -- Explicit universe annotations were used in this file to improve performance https://github.com/leanprover-community/mathlib4/issues/12737
 
-
 noncomputable section
 
 open TopologicalSpace CategoryTheory Opposite CategoryTheory.Limits
@@ -82,7 +81,6 @@ lemma ι_app (V) : U.ι.app V = X.presheaf.map
     (homOfLE (x := U.ι ''ᵁ U.ι ⁻¹ᵁ V) (Set.image_preimage_subset _ _)).op :=
   rfl
 
-@[simp]
 lemma ι_appTop :
     U.ι.appTop = X.presheaf.map (homOfLE (x := U.ι ''ᵁ ⊤) le_top).op :=
   rfl

@@ -35,7 +35,6 @@ saying that `R` is endowed with an equivalence class of valuations.
   `[ValuativeExtension A B]` ensures that the algebra map `A → B` is compatible with the valuations
   on `A` and `B`. For example, this can be used to talk about extensions of valued fields.
 
-
 ## Remark
 
 The last two axioms in `ValuativeRel`, namely `vle_mul_cancel` and `not_vle_one_zero`, are
@@ -488,8 +487,9 @@ instance : CommMonoidWithZero (ValueGroupWithZero R) where
   mul_comm a b := by
     induction a using ValueGroupWithZero.ind
     induction b using ValueGroupWithZero.ind
-    apply ValuativeRel.ValueGroupWithZero.sound <;>
-    · simp only [Submonoid.coe_mul]
+    apply ValuativeRel.ValueGroupWithZero.sound
+    all_goals
+      simp only [Submonoid.coe_mul]
       nth_grw 2 [veq_mul_comm]
       nth_grw 6 [veq_mul_comm]
   npow n := ValueGroupWithZero.lift (fun a b => ValueGroupWithZero.mk (a ^ n) (b ^ n)) <| by
