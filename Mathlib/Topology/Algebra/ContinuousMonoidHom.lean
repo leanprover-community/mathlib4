@@ -177,7 +177,7 @@ def prodMap (f : A →ₜ* C) (g : B →ₜ* D) :
 variable (A B C D E)
 
 /-- The trivial continuous homomorphism. -/
-@[to_additive (attr := simps!) /-- The trivial continuous homomorphism. -/]
+@[to_additive /-- The trivial continuous homomorphism. -/]
 instance : One (A →ₜ* B) where
   one := ⟨1, continuous_const⟩
 
@@ -259,14 +259,11 @@ protected theorem mul_apply (f g : A →ₜ* E) (a : A) : (f * g) a = f a * g a 
 instance : IsPowApply ℕ (A →ₜ* E) where
   pow_apply f n x := by
     induction n
-    case zero => rw [pow_zero, pow_zero, one_toFun]
+    case zero => simp
     case succ n ih => rw [pow_succ, pow_succ, mul_apply, ih]
 
 @[to_additive (attr := deprecated pow_apply +typeChanged (since := "2026-10-26"))]
-protected theorem pow_apply (f : A →ₜ* E) (n : ℕ) (a : A) : (f ^ n) a = (f a) ^ n := by
-  induction n
-  case zero => rw [pow_zero, pow_zero, one_toFun]
-  case succ n ih => rw [pow_succ, pow_succ, mul_apply, ih]
+protected theorem pow_apply (f : A →ₜ* E) (n : ℕ) (a : A) : (f ^ n) a = (f a) ^ n := by simp
 
 /-- Coproduct of two continuous homomorphisms to the same space. -/
 @[to_additive (attr := simps!) /-- Coproduct of two continuous homomorphisms to the same space. -/]
