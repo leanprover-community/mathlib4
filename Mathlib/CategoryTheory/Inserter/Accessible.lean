@@ -493,7 +493,7 @@ variable {κ Λ} {E : Inserter F G} {j : Λ}
 nonrec def val (S : ISeg κ Λ E j) (t : Λ) (ht : t < j := by valid) : PartialChainUpTo κ Λ E t :=
   S.val (op <| iio% t j)
 
-nonrec lemma prop (S : ISeg κ Λ E j) (t t' : Λ)
+lemma prop (S : ISeg κ Λ E j) (t t' : Λ)
     (ht : t ≤ t' := by valid) (ht' : t' < j := by valid) :
     PartialChainUpTo.trunc κ Λ E ht (S.val t') = S.val t :=
   S.property (homOfLE ht : (iio% t j) ⟶ (iio% t' j)).op
