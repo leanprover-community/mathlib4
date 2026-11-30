@@ -65,8 +65,7 @@ theorem snd_x_pseudo_eq_snd_y : PseudoEqual _ (app biprod.snd x) (app biprod.snd
   · exact (ModuleCat.epi_iff_surjective _).2 fun a ↦ ⟨(a : ℚ), rfl⟩
   · refine (ModuleCat.epi_iff_surjective _).2 fun a ↦ ⟨(show ℚ from a) / 2, ?_⟩
     let h := add_halves (show ℚ from a)
-    rw [← two_smul ℚ] at h
-    exact h
+    rwa [← two_smul ℚ] at h
   · dsimp [x, y]
     refine ConcreteCategory.hom_ext _ _ fun a ↦ ?_
     simp_rw [biprod.lift_snd]; rfl
