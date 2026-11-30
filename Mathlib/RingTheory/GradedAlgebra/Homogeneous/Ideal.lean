@@ -164,7 +164,7 @@ theorem Ideal.homogeneous_span (s : Set A) (h : ∀ x ∈ s, SetLike.IsHomogeneo
   refine Ideal.mul_homogeneous_element_mem_of_mem 𝒜 (s z) z ?_ ?_ i
   · rcases z with ⟨z, hz2⟩
     apply h _ hz2
-  · exact Ideal.subset_span z.2
+  · exact Ideal.subset_span z.property
 
 /-- For any `I : Ideal A`, not necessarily homogeneous, `I.homogeneousCore' 𝒜`
 is the largest homogeneous ideal of `A` contained in `I`. -/
@@ -217,7 +217,6 @@ end IsHomogeneousIdealDefs
 
 In this section, we show that `Ideal.IsHomogeneous` is preserved by various notations, then use
 these results to provide these notation typeclasses for `HomogeneousIdeal`. -/
-
 
 section Operations
 
@@ -420,7 +419,6 @@ end Operations
 Note that many results about the homogeneous core came earlier in this file, as they are helpful
 for building the lattice structure. -/
 
-
 section homogeneousCore
 
 open HomogeneousIdeal
@@ -461,7 +459,6 @@ theorem Ideal.homogeneousCore'_eq_sSup :
 end homogeneousCore
 
 /-! ### Homogeneous hulls -/
-
 
 section HomogeneousHull
 

@@ -5,9 +5,10 @@ Authors: Eric Wieser
 -/
 module
 
-public import Mathlib.Algebra.Star.Basic
 public import Mathlib.Algebra.Star.Pi
 public import Mathlib.Topology.Algebra.Constructions
+
+import Mathlib.Algebra.Star.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -33,7 +34,6 @@ class ContinuousStar (R : Type*) [TopologicalSpace R] [Star R] : Prop where
 export ContinuousStar (continuous_star)
 
 section Continuity
-
 
 variable {α R : Type*} [TopologicalSpace R]
 

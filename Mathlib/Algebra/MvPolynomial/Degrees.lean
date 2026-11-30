@@ -50,7 +50,6 @@ As in other polynomial files, we typically use the notation:
 
 @[expose] public section
 
-
 noncomputable section
 
 open Set Function Finsupp AddMonoidAlgebra
@@ -70,7 +69,6 @@ variable [CommSemiring R] {p q : MvPolynomial σ R}
 section Degrees
 
 /-! ### `degrees` -/
-
 
 /-- The maximal degrees of each variable in a multi-variable polynomial, expressed as a multiset.
 
@@ -210,7 +208,6 @@ end Degrees
 section DegreeOf
 
 /-! ### `degreeOf` -/
-
 
 /-- `degreeOf n p` gives the highest power of $X_n$ that appears in `p` -/
 def degreeOf (n : σ) (p : MvPolynomial σ R) : ℕ :=
@@ -427,7 +424,6 @@ section TotalDegree
 
 /-! ### `totalDegree` -/
 
-
 /-- `totalDegree p` gives the maximum |s| over the monomials X^s in `p` -/
 def totalDegree (p : MvPolynomial σ R) : ℕ :=
   p.support.sup fun s => s.sum fun _ e => e
@@ -641,7 +637,7 @@ lemma degreesLE_add : degreesLE R σ (s + t) = degreesLE R σ s * degreesLE R σ
   simp only [mem_degreesLE, nonpos_iff_eq_zero] at hx
   have := (totalDegree_eq_zero_iff_eq_C (p := x)).mp
     (Nat.eq_zero_of_le_zero (x.totalDegree_le_degrees_card.trans (by simp [hx])))
-  exact ⟨x.coeff 0, by simp [Algebra.smul_def, ← this]⟩
+  exact ⟨x.coeff 0, by simp [← this]⟩
 
 variable (s) in
 lemma degreesLE_nsmul : ∀ n, degreesLE R σ (n • s) = degreesLE R σ s ^ n

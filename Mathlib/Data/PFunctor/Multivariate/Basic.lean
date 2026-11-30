@@ -22,7 +22,6 @@ they guarantee that occurrences of `α` are positive.
 
 @[expose] public section
 
-
 universe u v uA uB uA₁ uB₁ uA₂ uB₂ v₁ v₂ v₃
 
 open MvFunctor

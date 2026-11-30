@@ -17,6 +17,7 @@ are prime and do not contain the irrelevant ideal.
 It is naturally endowed with a topology: the Zariski topology.
 
 ## Notation
+
 - `A` is a commutative ring
 - `σ` is a class of additive submonoids of `A`
 - `𝒜 : ℕ → σ` is the grading of `A`;
@@ -37,7 +38,6 @@ It is naturally endowed with a topology: the Zariski topology.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -284,12 +284,12 @@ instance zariskiTopology : TopologicalSpace (ProjectiveSpectrum 𝒜) :=
     (by
       intro Zs h
       rw [Set.sInter_eq_iInter]
-      let f : Zs → Set _ := fun i => Classical.choose (h i.2)
+      let f : Zs → Set _ := fun i => Classical.choose (h i.property)
       have H : (Set.iInter fun i ↦ zeroLocus 𝒜 (f i)) ∈ Set.range (zeroLocus 𝒜) :=
         ⟨_, zeroLocus_iUnion 𝒜 _⟩
       convert H using 2
       funext i
-      exact (Classical.choose_spec (h i.2)).symm)
+      exact (Classical.choose_spec (h i.property)).symm)
     (by
       rintro _ ⟨s, rfl⟩ _ ⟨t, rfl⟩
       exact ⟨_, (union_zeroLocus 𝒜 s t).symm⟩)
@@ -410,7 +410,6 @@ section Order
 We endow `ProjectiveSpectrum 𝒜` with a partial order,
 where `x ≤ y` if and only if `y ∈ closure {x}`.
 -/
-
 
 instance : PartialOrder (ProjectiveSpectrum 𝒜) :=
   PartialOrder.lift asHomogeneousIdeal fun ⟨_, _, _⟩ ⟨_, _, _⟩ => by simp only [mk.injEq, imp_self]

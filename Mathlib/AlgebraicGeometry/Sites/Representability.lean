@@ -17,6 +17,7 @@ In this file we prove that a sheaf of types `F` on `Sch` is representable if it 
 locally representable.
 
 ## Main result
+
 - `AlgebraicGeometry.Scheme.LocalRepresentability.isRepresentable`:
   Suppose
   * F is a `Type u`-valued sheaf on `Sch` with respect to the Zariski topology
@@ -27,6 +28,7 @@ locally representable.
   Then `F` is representable.
 
 ## References
+
 * https://stacks.math.columbia.edu/tag/01JJ
 -/
 
@@ -186,7 +188,6 @@ Then `F` is representable, and the representing object is glued from the `X i`s
 noncomputable
 def representableBy : F.obj.RepresentableBy (glueData hf).glued :=
   Functor.representableByEquiv.symm ((sheafToPresheaf _ _).mapIso (yonedaIsoSheaf hf))
-
 
 include hf in
 /--

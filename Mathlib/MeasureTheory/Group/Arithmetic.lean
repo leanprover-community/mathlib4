@@ -56,7 +56,6 @@ variable {α : Type*}
 ### Binary operations: `(· + ·)`, `(· * ·)`, `(· - ·)`, `(· / ·)`
 -/
 
-
 /-- We say that a type has `MeasurableAdd` if `(c + ·)` and `(· + c)` are measurable functions.
 For a typeclass assuming measurability of `uncurry (· + ·)` see `MeasurableAdd₂`. -/
 class MeasurableAdd (M : Type*) [MeasurableSpace M] [Add M] : Prop where
@@ -488,7 +487,7 @@ instance Submonoid.instMeasurableConstSMul {M α} [MeasurableSpace α] [Monoid M
 @[to_additive]
 instance Submonoid.instMeasurableSMul {M α} [MeasurableSpace M] [MeasurableSpace α] [Monoid M]
     [MulAction M α] [MeasurableSMul M α] (s : Submonoid M) : MeasurableSMul s α where
-  measurable_smul_const x := (measurable_smul_const (M := M) x).comp measurable_subtype_coe
+  measurable_smul_const x := (measurable_smul_const (M := M) x).comp measurable_subtypeVal
 
 @[to_additive]
 instance Subgroup.instMeasurableConstSMul {G α} [MeasurableSpace α] [Group G] [MulAction G α]
@@ -693,7 +692,6 @@ end MulAction
 ### Opposite monoid
 -/
 
-
 section Opposite
 
 open MulOpposite
@@ -754,7 +752,6 @@ end Opposite
 /-!
 ### Big operators: `∏` and `∑`
 -/
-
 
 section Monoid
 

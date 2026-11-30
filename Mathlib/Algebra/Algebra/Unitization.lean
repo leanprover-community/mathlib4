@@ -58,7 +58,6 @@ extension to a (unital) algebra homomorphism from `Unitization R A` to `B`.
 
 @[expose] public section
 
-
 /-- The minimal unitization of a non-unital `R`-algebra `A`. This is just a structure wrapper for
 `R × A`. -/
 @[ext]
@@ -180,7 +179,6 @@ end Basic
 
 Additive operators and scalar multiplication operate elementwise. -/
 
-
 section Additive
 
 variable {T : Type*} {S : Type*} {R : Type*} {A : Type*}
@@ -298,35 +296,27 @@ lemma toAddEquiv_linearEquiv [Semiring S] [AddCommMonoid R] [AddCommMonoid A]
     [Module S R] [Module S A] : (linearEquiv S R A).toAddEquiv = addEquiv R A :=
   rfl
 
-@[simp]
 theorem fst_zero [Zero R] [Zero A] : (0 : Unitization R A).fst = 0 :=
   rfl
 
-@[simp]
 theorem snd_zero [Zero R] [Zero A] : (0 : Unitization R A).snd = 0 :=
   rfl
 
-@[simp]
 theorem fst_add [Add R] [Add A] (x₁ x₂ : Unitization R A) : (x₁ + x₂).fst = x₁.fst + x₂.fst :=
   rfl
 
-@[simp]
 theorem snd_add [Add R] [Add A] (x₁ x₂ : Unitization R A) : (x₁ + x₂).snd = x₁.snd + x₂.snd :=
   rfl
 
-@[simp]
 theorem fst_neg [Neg R] [Neg A] (x : Unitization R A) : (-x).fst = -x.fst :=
   rfl
 
-@[simp]
 theorem snd_neg [Neg R] [Neg A] (x : Unitization R A) : (-x).snd = -x.snd :=
   rfl
 
-@[simp]
 theorem fst_smul [SMul S R] [SMul S A] (s : S) (x : Unitization R A) : (s • x).fst = s • x.fst :=
   rfl
 
-@[simp]
 theorem snd_smul [SMul S R] [SMul S A] (s : S) (x : Unitization R A) : (s • x).snd = s • x.snd :=
   rfl
 
@@ -430,7 +420,6 @@ def sndHom : Unitization R A →ₗ[S] A where
 end Additive
 
 /-! ### Multiplicative structure -/
-
 
 section Mul
 
@@ -576,7 +565,6 @@ end Mul
 
 /-! ### Star structure -/
 
-
 section Star
 
 variable {R A : Type*}
@@ -619,10 +607,17 @@ instance instStarRing [CommSemiring R] [StarRing R] [NonUnitalNonAssocSemiring A
     star_mul x y := Unitization.ext
       (by simp [-star_mul']) (by simp [-star_mul', add_comm (star x.fst • star y.snd)]) }
 
+instance instIsProperStar [Semiring R] [StarAddMonoid R] [IsProperStar R]
+    [NonUnitalNonAssocSemiring A] [Star A] [IsProperStar A] [Module R A] :
+    IsProperStar (Unitization R A) where
+  eq_zero_of_star_mul_self_eq_zero {x} h := by
+    have hx : x.fst = 0 := by simpa using congr($(h).fst)
+    apply Unitization.ext hx
+    simpa [hx] using congr($(h).snd)
+
 end Star
 
 /-! ### Algebra structure -/
-
 
 section Algebra
 
@@ -773,7 +768,6 @@ def _root_.NonUnitalAlgHom.toAlgHom (φ : A →ₙₐ[R] C) : Unitization R A �
   commutes' := fun r => by
     simp only [algebraMap_eq_inl, fst_inl, snd_inl, φ.map_zero, add_zero]
 
-
 set_option backward.isDefEq.respectTransparency false in
 /-- Non-unital algebra homomorphisms from `A` into a unital `R`-algebra `C` lift uniquely to
 `Unitization R A →ₐ[R] C`. This is the universal property of the unitization. -/
@@ -814,7 +808,7 @@ variable [StarModule R C]
 
 /-- Non-unital star algebra homomorphisms from `A` into a unital star `R`-algebra `C` lift uniquely
 to `Unitization R A →⋆ₐ[R] C`. This is the universal property of the unitization. -/
-@[simps! apply symm_apply]
+@[simps! apply_apply symm_apply]
 def starLift : (A →⋆ₙₐ[R] C) ≃ (Unitization R A →⋆ₐ[R] C) :=
 { toFun := fun φ ↦
   { toAlgHom := Unitization.lift φ.toNonUnitalAlgHom
@@ -823,6 +817,16 @@ def starLift : (A →⋆ₙₐ[R] C) ≃ (Unitization R A →⋆ₐ[R] C) :=
   invFun φ := φ.toNonUnitalStarAlgHom.comp (inrNonUnitalStarAlgHom R A),
   left_inv _ := by ext; simp,
   right_inv _ := by ext; simp }
+
+@[simp]
+theorem toAlgHom_starLift (φ : A →⋆ₙₐ[R] C) :
+    (starLift φ).toAlgHom = lift φ.toNonUnitalAlgHom :=
+  rfl
+
+@[deprecated toAlgHom_starLift +typeChanged (since := "2026-11-15")]
+theorem starLift_apply (φ : A →⋆ₙₐ[R] C) :
+    starLift φ = { toAlgHom := lift φ.toNonUnitalAlgHom, map_star' := (starLift φ).map_star' } :=
+  rfl
 
 @[simp] theorem starLift_symm_apply_apply (φ : Unitization R A →⋆ₐ[R] C) (a : A) :
     Unitization.starLift.symm φ a = φ a :=
@@ -916,7 +920,6 @@ section StarNormal
 
 variable {R A : Type*} [Semiring R]
 variable [StarAddMonoid R] [Star A] {a : A}
-
 
 @[simp]
 lemma isSelfAdjoint_inr : IsSelfAdjoint (a : Unitization R A) ↔ IsSelfAdjoint a := by

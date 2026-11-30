@@ -40,6 +40,7 @@ public import Mathlib.LinearAlgebra.TensorProduct.Tower
   `f : R ⟶ S` then `coextendScalars f` is the right adjoint of `restrictScalars f`.
 
 ## Notation
+
 Let `R, S` be rings and `f : R →+* S`
 * if `M` is an `R`-module, `s : S` and `m : M`, then `s ⊗ₜ[R, f] m` is the pure tensor
   `s ⊗ m : S ⊗[R, f] M`.
@@ -48,7 +49,6 @@ Let `R, S` be rings and `f : R →+* S`
 @[expose] public section
 
 suppress_compilation
-
 
 open CategoryTheory Limits
 
@@ -136,7 +136,6 @@ theorem restrictScalars.smul_def' {R : Type u₁} {S : Type u₂} [Ring R] [Ring
     {M : ModuleCat.{v} S} (r : R) (m : M) :
     r • (show (restrictScalars f).obj M from m) = f r • m :=
   rfl
-
 
 instance (priority := 100) sMulCommClass_mk {R : Type u₁} {S : Type u₂} [Ring R] [CommRing S]
     (f : R →+* S) (M : Type v) [I : AddCommGroup M] [Module S M] :

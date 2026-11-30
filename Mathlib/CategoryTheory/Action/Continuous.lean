@@ -10,6 +10,9 @@ public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.Topology.Category.TopCat.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topological subcategories of `Action V G`
 
@@ -132,8 +135,8 @@ set_option backward.defeqAttrib.useBackward true in
 categories. -/
 @[simps! functor inverse]
 def resEquiv (f : G ≃ₜ* H) : ContAction V H ≌ ContAction V G where
-  functor := res _ f
-  inverse := res _ f.symm
+  functor := res _ f.toContinuousMonoidHom
+  inverse := res _ f.symm.toContinuousMonoidHom
   unitIso := resCongr V (ContinuousMonoidHom.id H) _ (by ext; simp) ≪≫
     ContAction.resComp _ _ _
   counitIso := (ContAction.resComp _ _ _).symm ≪≫
@@ -149,7 +152,6 @@ def DiscreteContAction : Type _ := ObjectProperty.FullSubcategory (IsDiscrete (V
 deriving Category, ConcreteCategory
 
 namespace DiscreteContAction
-
 
 set_option backward.isDefEq.respectTransparency.types false in
 instance : HasForget₂ (DiscreteContAction V G) (ContAction V G) :=

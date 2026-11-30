@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Group.Finsupp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Locus of unequal values of finitely supported functions
 
@@ -22,7 +25,6 @@ In the case in which `N` is an additive group, `Finsupp.neLocus f g` coincides w
 -/
 
 @[expose] public section
-
 
 variable {α M N P : Type*}
 

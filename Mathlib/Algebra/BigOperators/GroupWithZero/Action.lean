@@ -10,6 +10,9 @@ public import Mathlib.Algebra.BigOperators.Finprod
 import Mathlib.Algebra.Group.Action.Basic
 import Mathlib.Algebra.Group.Units.Equiv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas about group actions on big operators
 
@@ -24,7 +27,6 @@ Note that analogous lemmas for `Module`s like `Finset.sum_smul` appear in other 
 -/
 
 public section
-
 
 variable {M N γ : Type*}
 
