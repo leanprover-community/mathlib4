@@ -125,32 +125,32 @@ class ContravariantClass : Prop where
 /-- Typeclass for monotonicity of multiplication on the left,
 namely `b₁ ≤ b₂ → a * b₁ ≤ a * b₂`.
 
-You should usually not use this very granular typeclass directly, but rather a typeclass like
-`IsOrderedMonoid`. -/
+When dealing with a `CommMonoid`, you should use `IsOrderedMonoid` instead.
+-/
 abbrev MulLeftMono [Mul M] [LE M] : Prop :=
   CovariantClass M M (· * ·) (· ≤ ·)
 
 /-- Typeclass for monotonicity of multiplication on the right,
 namely `a₁ ≤ a₂ → a₁ * b ≤ a₂ * b`.
 
-You should usually not use this very granular typeclass directly, but rather a typeclass like
-`IsOrderedMonoid`. -/
+When dealing with a `CommMonoid`, you should use `IsOrderedMonoid` instead.
+-/
 abbrev MulRightMono [Mul M] [LE M] : Prop :=
   CovariantClass M M (swap (· * ·)) (· ≤ ·)
 
 /-- Typeclass for monotonicity of addition on the left,
 namely `b₁ ≤ b₂ → a + b₁ ≤ a + b₂`.
 
-You should usually not use this very granular typeclass directly, but rather a typeclass like
-`IsOrderedAddMonoid`. -/
+When dealing with an `AddCommMonoid`, you should use `IsOrderedAddMonoid` instead.
+-/
 abbrev AddLeftMono [Add M] [LE M] : Prop :=
   CovariantClass M M (· + ·) (· ≤ ·)
 
 /-- Typeclass for monotonicity of addition on the right,
 namely `a₁ ≤ a₂ → a₁ + b ≤ a₂ + b`.
 
-You should usually not use this very granular typeclass directly, but rather a typeclass like
-`IsOrderedAddMonoid`. -/
+When dealing with an `AddCommMonoid`, you should use `IsOrderedAddMonoid` instead.
+-/
 abbrev AddRightMono [Add M] [LE M] : Prop :=
   CovariantClass M M (swap (· + ·)) (· ≤ ·)
 

@@ -100,7 +100,7 @@ protected theorem add_le (x y : R) : abv (x + y) ≤ abv x + abv y :=
   abv.add_le' x y
 
 /-- The triangle inequality for an `AbsoluteValue` applied to a list. -/
-lemma listSum_le [AddLeftMono S] (l : List R) : abv l.sum ≤ (l.map abv).sum := by
+lemma listSum_le [IsOrderedAddMonoid S] (l : List R) : abv l.sum ≤ (l.map abv).sum := by
   induction l with
   | nil => simp
   | cons head tail ih => exact (abv.add_le ..).trans <| add_le_add_right ih (abv head)
