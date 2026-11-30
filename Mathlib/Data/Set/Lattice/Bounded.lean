@@ -326,11 +326,9 @@ lemma sUnion_image2 (f : α → β → Set γ) (s : Set α) (t : Set β) :
 lemma sInter_image2 (f : α → β → Set γ) (s : Set α) (t : Set β) :
     ⋂₀ (image2 f s t) = ⋂ (a ∈ s) (b ∈ t), f a b := sInf_image2
 
-@[simp]
 theorem sUnion_range (f : ι → Set β) : ⋃₀ range f = ⋃ x, f x :=
   rfl
 
-@[simp]
 theorem sInter_range (f : ι → Set β) : ⋂₀ range f = ⋂ x, f x :=
   rfl
 
