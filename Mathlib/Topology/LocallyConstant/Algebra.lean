@@ -281,8 +281,8 @@ section Eval
 @[deprecated (since := "2026-11-30")] alias evalRingHom := FunLike.evalRingHom
 @[deprecated (since := "2026-11-30")] alias evalRingHom_apply := FunLike.evalRingHom_apply
 
-@[deprecated (since := "2026-11-30")] alias evalAlgHom := FunLike.evalRingHom
-@[deprecated (since := "2026-11-30")] alias evalAlgHom_apply := FunLike.evalRingHom_apply
+@[deprecated (since := "2026-11-30")] alias evalAlgHom := FunLike.evalAlgHom
+@[deprecated (since := "2026-11-30")] alias evalAlgHom_apply := FunLike.evalAlgHom_apply
 
 end Eval
 
