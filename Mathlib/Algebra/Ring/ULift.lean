@@ -30,11 +30,13 @@ universe u u₁ u₂
 variable {R : Type u}
 namespace ULift
 
-instance leftDistribClass [Mul R] [Add R] [LeftDistribClass R] : LeftDistribClass (ULift R) where
-  left_distrib _ _ _ := Equiv.ulift.injective (by simp [left_distrib])
+instance instLeftDistribClass
+    [Mul R] [Add R] [LeftDistribClass R] : LeftDistribClass (ULift R) where
+  left_distrib _ _ _ := (Equiv.ulift).injective (by simp [left_distrib])
 
-instance rightDistribClass [Mul R] [Add R] [RightDistribClass R] : RightDistribClass (ULift R) where
-  right_distrib _ _ _ := Equiv.ulift.injective (by simp [right_distrib])
+instance instRightDistribClass
+    [Mul R] [Add R] [RightDistribClass R] : RightDistribClass (ULift R) where
+  right_distrib _ _ _ := (Equiv.ulift).injective (by simp [right_distrib])
 
 instance distrib [Distrib R] : Distrib (ULift R) where
 
