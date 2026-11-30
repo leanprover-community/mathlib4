@@ -424,7 +424,6 @@ instance [Algebra.IsQuadraticExtension ℚ K] : Algebra.IsQuadraticExtension ℤ
 
 end NumberField
 
-
 namespace Rat
 
 open NumberField
