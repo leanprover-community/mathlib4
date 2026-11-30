@@ -103,6 +103,7 @@ theorem valuationOfNeZero_eq_iff {x : Kˣ} {m : Multiplicative ℤ} :
     v.valuationOfNeZero x = m ↔ v.valuation K x = m := by
   rw [← WithZero.coe_inj, valuationOfNeZero_eq]
 
+@[simp]
 theorem toAdd_valuationOfNeZero_eq_log (x : Kˣ) :
     (v.valuationOfNeZero x).toAdd = log (v.valuation K x) :=
   congr(log $(v.valuationOfNeZero_eq x))
@@ -139,7 +140,7 @@ theorem valuationOfNeZeroMod_mk (n : ℕ) (x : Kˣ) :
   rfl
 
 theorem valuationOfNeZeroMod_mk_eq_one_iff {n : ℕ} {x : Kˣ} :
-    v.valuationOfNeZeroMod n (x : K/n) = 1 ↔ (n : ℤ) ∣ (v.valuationOfNeZero x).toAdd := by
+    v.valuationOfNeZeroMod n (x : K/n) = 1 ↔ (n : ℤ) ∣ log (v.valuation K x) := by
   simp [ZMod.intCast_zmod_eq_zero_iff_dvd]
 
 theorem valuation_of_unit_mod_eq (n : ℕ) (x : Rˣ) :
@@ -167,7 +168,7 @@ theorem mem_selmerGroup_iff {x : K/n} : x ∈ K⟮S,n⟯ ↔ ∀ v ∉ S, v.valu
   .rfl
 
 theorem mk_mem_selmerGroup_iff {x : Kˣ} :
-    (x : K/n) ∈ K⟮S,n⟯ ↔ ∀ v ∉ S, (n : ℤ) ∣ (v.valuationOfNeZero x).toAdd :=
+    (x : K/n) ∈ K⟮S,n⟯ ↔ ∀ v ∉ S, (n : ℤ) ∣ log (v.valuation K x) :=
   mem_selmerGroup_iff.trans <| forall₂_congr fun v _ ↦ v.valuationOfNeZeroMod_mk_eq_one_iff
 
 namespace selmerGroup
