@@ -70,7 +70,7 @@ lemma smul_def (m : R) (g : SpecialLinearGroup n R) (A : (FixedDetMatrix n R m))
   rfl
 
 instance (m : R) : MulAction (SpecialLinearGroup n R) (FixedDetMatrix n R m) where
-  one_smul b := by simp [smul_def, mk_coe]
+  one_smul b := by simp [smul_def]
   mul_smul x y b := by simp [smul_def, ← mul_assoc]
 
 lemma smul_coe (m : R) (g : SpecialLinearGroup n R) (A : FixedDetMatrix n R m) :
@@ -218,10 +218,7 @@ lemma reduce_mem_reps {m : ℤ} (hm : m ≠ 0) (A : Δ m) : reduce A ∈ reps m 
 variable {C : Δ m → Prop}
 
 private lemma prop_red_S (hS : ∀ B, C B → C (S • B)) (B) : C (S • B) ↔ C B := by
-  refine ⟨?_, hS _⟩
-  intro ih
-  rw [← S_smul_four B]
-  solve_by_elim
+  grind [S_smul_four]
 
 private lemma prop_red_T (hS : ∀ B, C B → C (S • B)) (hT : ∀ B, C B → C (T • B)) (B) :
     C (T • B) ↔ C B := by
