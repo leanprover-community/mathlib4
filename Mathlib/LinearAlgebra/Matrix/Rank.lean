@@ -305,15 +305,33 @@ lemma rank_mul_eq_right_of_isUnit_det {R : Type*} [CommRing R] [Fintype m] [Fini
 
 lemma rank_mul_eq_right_of_isLowerTriangular {R : Type*} [CommRing R] [IsDomain R] [Fintype m]
     [Finite n] [LinearOrder m] (A : Matrix m m R) (B : Matrix m n R)
-    (hA : A.IsLowerTriangular) (hd : ∀ i, A.diag i ≠ 0) : (A * B).rank = B.rank := by
-  have hdet : A.det ≠ 0 := by simpa [det_of_isLowerTriangular A hA, Finset.prod_ne_zero_iff]
-  exact rank_mul_eq_right_of_det_ne_zero A B hdet
+    (hA : A.IsLowerTriangular) (hd : ∀ i, A.diag i ≠ 0) : (A * B).rank = B.rank :=
+  rank_mul_eq_right_of_det_ne_zero _ _ (hA.det_ne_zero_iff.mpr hd)
 
 lemma rank_mul_eq_right_of_isUpperTriangular {R : Type*} [CommRing R] [IsDomain R] [Fintype m]
     [LinearOrder m] [Finite n] (A : Matrix m m R) (B : Matrix m n R)
     (hA : A.IsUpperTriangular) (hd : ∀ i, A.diag i ≠ 0) : (A * B).rank = B.rank :=
-  have hdet : A.det ≠ 0 := by simpa [det_of_isUpperTriangular hA, Finset.prod_ne_zero_iff]
-  rank_mul_eq_right_of_det_ne_zero A B hdet
+  rank_mul_eq_right_of_det_ne_zero _ _ (hA.det_ne_zero_iff.mpr hd)
+
+lemma rank_mul_eq_left_of_isLowerTriangular {R : Type*} [CommRing R] [IsDomain R] [Fintype n]
+    [LinearOrder n] (A : Matrix n n R) (B : Matrix m n R)
+    (hA : A.IsLowerTriangular) (hd : ∀ i, A.diag i ≠ 0) : (B * A).rank = B.rank :=
+  rank_mul_eq_left_of_det_ne_zero _ _ (hA.det_ne_zero_iff.2 hd)
+
+lemma rank_mul_eq_left_of_isUpperTriangular {R : Type*} [CommRing R] [IsDomain R] [Fintype n]
+    [LinearOrder n] (A : Matrix n n R) (B : Matrix m n R)
+    (hA : A.IsUpperTriangular) (hd : ∀ i, A.diag i ≠ 0) : (B * A).rank = B.rank :=
+  rank_mul_eq_left_of_det_ne_zero _ _ (hA.det_ne_zero_iff.mpr hd)
+
+theorem rank_of_isLowerTriangular {R : Type*} [CommRing R] [IsDomain R] [Fintype m]
+    [LinearOrder m] {A : Matrix m m R} (hA : A.IsLowerTriangular) (hd : ∀ i, A.diag i ≠ 0) :
+    A.rank = Fintype.card m :=
+  rank_of_det_ne_zero (hA.det_ne_zero_iff.mpr hd)
+
+theorem rank_of_isUpperTriangular {R : Type*} [CommRing R] [IsDomain R] [Fintype m]
+    [LinearOrder m] {A : Matrix m m R} (hA : A.IsUpperTriangular) (hd : ∀ i, A.diag i ≠ 0) :
+    A.rank = Fintype.card m :=
+  rank_of_det_ne_zero (hA.det_ne_zero_iff.mpr hd)
 
 /-- Taking a subset of the rows and columns reduces the rank. -/
 theorem rank_submatrix_le [CommSemiring R] [StrongRankCondition R] [Finite n] [Finite n₀]
@@ -336,6 +354,28 @@ theorem rank_submatrix_le [CommSemiring R] [StrongRankCondition R] [Finite n] [F
     show LinearMap.funLeft R R (Equiv.refl n).symm = LinearEquiv.funCongrLeft R R
       (Equiv.refl n).symm from rfl, LinearEquiv.range, Submodule.map_top]
   exact Submodule.finrank_map_le _ _
+
+theorem card_le_rank_of_det_submatrix_mem_nonZeroDivisors [CommRing R] [Nontrivial R]
+    [Finite n] [Fintype l] [DecidableEq l] (A : Matrix m n R) {r : l → m} {c : l → n}
+    (h : (A.submatrix r c).det ∈ nonZeroDivisors R) : Fintype.card l ≤ A.rank :=
+  (rank_of_det_mem_nonZeroDivisors h).ge.trans (rank_submatrix_le ..)
+
+theorem card_le_rank_of_det_submatrix_ne_zero [CommRing R] [IsDomain R]
+    [Finite n] [Fintype l] [DecidableEq l] (A : Matrix m n R) {r : l → m} {c : l → n}
+    (h : (A.submatrix r c).det ≠ 0) : Fintype.card l ≤ A.rank :=
+  (rank_of_det_ne_zero h).ge.trans (rank_submatrix_le ..)
+
+theorem card_le_rank_of_isLowerTriangular [CommRing R] [IsDomain R] [Finite n]
+    [Fintype l] [LinearOrder l] (A : Matrix m n R) {r : l → m} {c : l → n}
+    (htri : (A.submatrix r c).IsLowerTriangular) (hdiag : ∀ k, A (r k) (c k) ≠ 0) :
+    Fintype.card l ≤ A.rank :=
+  (rank_of_isLowerTriangular htri hdiag).ge.trans (rank_submatrix_le ..)
+
+theorem card_le_rank_of_isUpperTriangular [CommRing R] [IsDomain R] [Finite n]
+    [Fintype l] [LinearOrder l] (A : Matrix m n R) {r : l → m} {c : l → n}
+    (htri : (A.submatrix r c).IsUpperTriangular) (hdiag : ∀ k, A (r k) (c k) ≠ 0) :
+    Fintype.card l ≤ A.rank :=
+  (rank_of_isUpperTriangular htri hdiag).ge.trans (rank_submatrix_le ..)
 
 @[simp]
 theorem lift_cRank_submatrix {n : Type un} [Semiring R] (A : Matrix m n R) (em : m₀ ≃ m)
