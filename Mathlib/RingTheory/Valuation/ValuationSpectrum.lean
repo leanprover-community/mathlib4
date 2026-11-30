@@ -22,7 +22,7 @@ We define the valuation spectrum `Spv A` following [Wedhorn][wedhorn_adic], Defi
 * `ValuationSpectrum.basicOpen f s` : The basic open set `{v ∈ Spv A | f ≤ᵥ s ∧ ¬ s =ᵥ 0}`.
 * `ValuationSpectrum.comap φ` : The continuous map `Spv B → Spv A` induced by `φ : A →+* B`.
 * `ValuationSpectrum.supp v` : The support ideal `{a ∈ A | v(a) = 0}`.
-* `ValuationSpectrum.quotientLift 𝔞 v h` : Lift `v` with `𝔞 ≤ supp v` to `Spv (A ⧸ 𝔞)`.
+* `ValuationSpectrum.quotientLift 𝔞 h` : Lift `v` with `h : 𝔞 ≤ supp v` to `Spv (A ⧸ 𝔞)`.
 * `ValuationSpectrum.localizationComapSection S B v hS` : Send `v` to the localization `Spv B`.
 * `ValuationSpectrum.suppFun` : The continuous support map `Spv A → Spec A`.
 
@@ -183,7 +183,7 @@ instance (v : Spv A) : v.supp.IsPrime :=
   let := v.toValuativeRel
   inferInstanceAs (ValuativeRel.supp A).IsPrime
 
-/-- `(ofValuation v).vle x y ↔ v x ≤ v y`. -/
+/-- For the point `ofValuation v`, `x ≤ᵥ y` holds if and only if `v x ≤ v y`. -/
 @[simp]
 lemma vle_ofValuation {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
     (v : Valuation A Γ₀) (x y : A) :
@@ -215,17 +215,18 @@ section Quotient
 
 variable (𝔞 : Ideal A)
 
-/-- `𝔞 ≤ supp(comap(mk 𝔞, w))` for all `w : Spv (A ⧸ 𝔞)`. -/
+/-- For every `w : Spv (A ⧸ 𝔞)`, the support of its pullback along `Ideal.Quotient.mk 𝔞`
+contains `𝔞`. -/
 lemma le_supp_comap_quotientMk (w : Spv (A ⧸ 𝔞)) :
     𝔞 ≤ (comap (Ideal.Quotient.mk 𝔞) w).supp :=
   fun a ha ↦ by simp [Ideal.Quotient.eq_zero_iff_mem.mpr ha]
 
-/-- Lift a point `v ∈ Spv A` with `𝔞 ≤ supp v` to `Spv (A ⧸ 𝔞)`. -/
+/-- Lift a point `v : Spv A` with `𝔞 ≤ supp v` to `Spv (A ⧸ 𝔞)`. -/
 @[expose]
 noncomputable def quotientLift ⦃v : Spv A⦄ (h : 𝔞 ≤ v.supp) : Spv (A ⧸ 𝔞) :=
   ofValuation (v.valuation.onQuot (v.supp_eq_valuation_supp ▸ h))
 
-/-- `comap (mk 𝔞) (quotientLift 𝔞 h) = v`. -/
+/-- Pulling `quotientLift 𝔞 h` back along `Ideal.Quotient.mk 𝔞` gives back `v`. -/
 @[simp]
 lemma comap_quotientLift ⦃v : Spv A⦄ (h : 𝔞 ≤ v.supp) :
     comap (Ideal.Quotient.mk 𝔞) (quotientLift 𝔞 h) = v := by
@@ -233,7 +234,7 @@ lemma comap_quotientLift ⦃v : Spv A⦄ (h : 𝔞 ≤ v.supp) :
     Valuation.onQuot_comap_eq v.valuation (v.supp_eq_valuation_supp ▸ h)]
   exact ofValuation_valuation v
 
-/-- `quotientLift 𝔞 (le_supp_comap_quotientMk 𝔞 w) = w`. -/
+/-- Lifting the pullback of `w : Spv (A ⧸ 𝔞)` along `Ideal.Quotient.mk 𝔞` gives back `w`. -/
 @[simp]
 lemma quotientLift_comap (w : Spv (A ⧸ 𝔞)) :
     quotientLift 𝔞 (le_supp_comap_quotientMk 𝔞 w) = w := by
@@ -271,15 +272,15 @@ section Localization
 
 variable (S : Submonoid A) (B : Type*) [CommRing B] [Algebra A B] [IsLocalization S B]
 
-/-- Send `v ∈ Spv A` with `S ≤ (supp v).primeCompl` to the localization `Spv B`, where `B` is a
-localization of `A` at the submonoid `S`. -/
+/-- Send a point `v : Spv A` with `S ≤ (supp v).primeCompl` to the localization `Spv B`, where
+`B` is a localization of `A` at the submonoid `S`. -/
 noncomputable def localizationComapSection (v : Spv A) (hS : S ≤ v.supp.primeCompl) : Spv B :=
   have hS' : S ≤ v.valuation.supp.primeCompl := by
     intro s hs; change s ∉ _
     rw [← v.supp_eq_valuation_supp]; exact hS hs
   ofValuation (v.valuation.extendToLocalization hS' B)
 
-/-- `comap (algebraMap A B) (localizationComapSection S B v hS) = v`. -/
+/-- Pulling `localizationComapSection S B v hS` back along `algebraMap A B` gives back `v`. -/
 @[simp]
 lemma comap_localizationComapSection (v : Spv A) (hS : S ≤ v.supp.primeCompl) :
     comap (algebraMap A B) (localizationComapSection S B v hS) = v := by
@@ -320,7 +321,7 @@ def suppFun : Spv A → PrimeSpectrum A := fun v ↦ ⟨v.supp, inferInstance⟩
 @[simp]
 lemma suppFun_asIdeal (v : Spv A) : (suppFun v).asIdeal = v.supp := rfl
 
-/-- `suppFun ⁻¹' D(f) = Spv(A)(f/f)`. -/
+/-- The preimage under `suppFun` of the basic open set `D(f)` of `Spec A` is `Spv(A)(f/f)`. -/
 lemma suppFun_preimage_basicOpen (f : A) :
     suppFun ⁻¹' (PrimeSpectrum.basicOpen f : Set (PrimeSpectrum A)) = basicOpen f f := by
   ext v
@@ -331,7 +332,8 @@ theorem continuous_suppFun : Continuous (suppFun : Spv A → PrimeSpectrum A) :=
   PrimeSpectrum.isTopologicalBasis_basic_opens.continuous_iff.mpr fun _ ⟨f, hf⟩ ↦
     hf ▸ suppFun_preimage_basicOpen f ▸ isOpen_basicOpen f f
 
-/-- `supp ∘ Spv(φ) = Spec(φ) ∘ supp`. -/
+/-- `suppFun` commutes with `comap`: the support of `comap φ v` is the preimage under `φ` of the
+support of `v`. -/
 theorem suppFun_comap {B : Type*} [CommRing B] (φ : A →+* B) (v : Spv B) :
     suppFun (comap φ v) = PrimeSpectrum.comap φ (suppFun v) := by
   ext; simp [mem_supp_iff, comap_vle]
