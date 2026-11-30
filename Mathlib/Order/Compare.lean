@@ -25,7 +25,6 @@ This file provides basic results about orderings and comparison in linear orders
 
 @[expose] public section
 
-
 variable {α β : Type*}
 
 /-- Like `cmp`, but uses a `≤` on the type instead of `<`. Given two elements `x` and `y`, returns a

@@ -269,6 +269,8 @@ def nameDict : Std.HashMap String (List String) := .ofList [
   ("functorι", ["Functorπ"]),
   ("structured", ["Costructured"]),
   ("costructured", ["Structured"]),
+  ("filtered", ["Cofiltered"]),
+  ("cofiltered", ["Filtered"]),
 ]
 
 @[inherit_doc GuessName.GuessNameData.abbreviationDict]
@@ -311,7 +313,6 @@ def abbreviationDict : Std.HashMap String String := .ofList [
 @[inherit_doc GuessName.GuessNameExt]
 initialize guessNameExt : GuessName.GuessNameExt ←
   GuessName.registerGuessNameExt { nameDict, abbreviationDict }
-
 
 /-- The bundle of environment extensions for `to_dual` -/
 def data : TranslateData where

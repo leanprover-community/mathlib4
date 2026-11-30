@@ -26,8 +26,10 @@ Basic API for `orthogonalProjectionOnto` and `starProjection` is developed.
 ## References
 
 The orthogonal projection construction is adapted from
-* [Clément & Martin, *The Lax-Milgram Theorem. A detailed proof to be formalized in Coq*]
-* [Clément & Martin, *A Coq formal proof of the Lax–Milgram theorem*]
+* [F. Clément, V. Martin, *The Lax-Milgram Theorem. A detailed proof to be formalized in
+  Coq*][clementmartin2016]
+* [S. Boldo, F. Clément, F. Faissole, V. Martin, M. Mayero, *A Coq formal proof of the
+  Lax–Milgram theorem*][boldoetal2017]
 
 The Coq code is available at the following address: <http://www.lri.fr/~sboldo/elfic/index.html>
 -/
@@ -238,10 +240,13 @@ theorem dist_starProjection_eq_infDist
 
 /-- The nonnegative distance from `y` to its orthogonal projection onto `U` equals the
 nonnegative distance to that subspace as given by `Metric.infNndist`. -/
-theorem nndist_starProjection_eq_infNndist
+theorem nnDist_starProjection_eq_infNndist
     (U : Submodule 𝕜 E) [U.HasOrthogonalProjection] (y : E) :
-    nndist y (U.starProjection y) = Metric.infNndist y U := by
+    nnDist y (U.starProjection y) = Metric.infNndist y U := by
   ext; simp [dist_starProjection_eq_infDist, ← Metric.coe_infNndist]
+
+@[deprecated (since := "2026-11-07")]
+alias nndist_starProjection_eq_infNndist := nnDist_starProjection_eq_infNndist
 
 /-- The extended distance from `y` to its orthogonal projection onto `U` equals the extended
 distance to that subspace as given by `Metric.infEDist`. -/
@@ -263,7 +268,7 @@ distance to the orthogonal complement of `U` as given by `Metric.infNndist`. -/
 theorem nnNorm_starProjection_eq_infNNDist
     (U : Submodule 𝕜 E) [U.HasOrthogonalProjection] (y : E) :
     ‖U.starProjection y‖₊ = Metric.infNndist y Uᗮ := by
-  simp [← nndist_starProjection_eq_infNndist, nnDist_eq_nnNorm]
+  simp [← nnDist_starProjection_eq_infNndist, nnDist_eq_nnNorm]
 
 @[deprecated (since := "2026-10-31")]
 alias nnnorm_starProjection_eq_infNndist := nnNorm_starProjection_eq_infNNDist

@@ -41,9 +41,7 @@ refined properties of the Gamma function using these relations.
 
 @[expose] public section
 
-
 noncomputable section
-
 
 open Filter intervalIntegral Set Real MeasureTheory
 
@@ -52,7 +50,6 @@ open scoped Nat Topology Real
 section BetaIntegral
 
 /-! ## The Beta function -/
-
 
 namespace Complex
 
@@ -83,7 +80,7 @@ theorem betaIntegral_convergent {u v : ℂ} (hu : 0 < re u) (hv : 0 < re v) :
   convert ((betaIntegral_convergent_left hv u).comp_add_right 1).symm using 1
   · ext1 x
     conv_lhs => rw [mul_comm]
-    congr 2 <;> · push_cast; ring
+    congr 2 <;> push_cast <;> ring
   · norm_num
   · simp
 
@@ -221,7 +218,6 @@ end BetaIntegral
 section LimitFormula
 
 /-! ## The Euler limit formula -/
-
 
 namespace Complex
 
@@ -364,7 +360,6 @@ end LimitFormula
 section GammaReflection
 
 /-! ## The reflection formula -/
-
 
 namespace Complex
 
@@ -527,7 +522,6 @@ We show that the reciprocal Gamma function `1 / Γ(s)` is entire. These lemmas s
 case at least) mathlib's conventions for division by zero do actually give a mathematically useful
 answer! (These results are useful in the theory of zeta and L-functions.) -/
 
-
 /-- A reformulation of the Gamma recurrence relation which is true for `s = 0` as well. -/
 theorem one_div_Gamma_eq_self_mul_one_div_Gamma_add_one (s : ℂ) :
     (Gamma s)⁻¹ = s * (Gamma (s + 1))⁻¹ := by
@@ -570,7 +564,6 @@ We prove the doubling formula for arbitrary real or complex arguments, by analyt
 the positive real case. (Knowing that `Γ⁻¹` is analytic everywhere makes this much simpler, since we
 do not have to do any special-case handling for the poles of `Γ`.)
 -/
-
 
 namespace Complex
 

@@ -32,7 +32,6 @@ set_option doc.verso.suggestions false
 
 @[expose] public section
 
-
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 noncomputable section

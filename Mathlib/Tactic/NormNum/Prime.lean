@@ -203,7 +203,6 @@ theorem isNat_not_prime {n n' : ℕ} (h : IsNat n n') : ¬n'.Prime → ¬n.Prime
       return .isTrue q(isNat_prime_2 $pn $r $p2n)
   core
 
-
 end NormNum
 
 end Meta

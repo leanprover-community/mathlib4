@@ -32,7 +32,6 @@ which shall be an equivalence for any additive category `C`.
 
 @[expose] public section
 
-
 noncomputable section
 
 open CategoryTheory CategoryTheory.Category CategoryTheory.Limits SimplexCategory
