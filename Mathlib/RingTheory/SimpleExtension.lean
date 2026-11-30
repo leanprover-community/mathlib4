@@ -706,11 +706,13 @@ theorem repr_ofNat [Nontrivial S] (n : ℕ) [Nat.AtLeastTwo n] :
 theorem repr_root_pow_algebraMap :
     h.repr (x ^ g.natDegree) = X ^ g.natDegree - g := by
   nontriviality R
-  rw [show x ^ g.natDegree = (X ^ g.natDegree : R[X]).aeval x by simp, repr_aeval,
-      show X ^ g.natDegree %ₘ g = (X ^ g.natDegree - g) %ₘ g by simp [sub_modByMonic, h.monic],
-      modByMonic_eq_self_iff h.monic]
-  exact Polynomial.degree_sub_lt_right (by simp [degree_eq_natDegree h.monic.ne_zero])
-    h.monic.ne_zero (by simp [h.monic.leadingCoeff])
+  calc
+    _ = h.repr ((X ^ g.natDegree).aeval x) := by simp
+    _ = (X ^ g.natDegree - g) %ₘ g := by rw [repr_aeval]; simp [sub_modByMonic, h.monic]
+    _ = X ^ g.natDegree - g := by
+      rw [modByMonic_eq_self_iff h.monic]
+      exact Polynomial.degree_sub_lt_right (by simp [degree_eq_natDegree h.monic.ne_zero])
+        h.monic.ne_zero (by simp [h.monic.leadingCoeff])
 
 theorem degree_repr_le [Nontrivial R] (y : S) :
     (h.repr y).degree < g.degree :=
@@ -723,8 +725,7 @@ theorem natDegree_repr_le [Nontrivial S] (y : S) :
 theorem repr_coeff_of_natDegree_le (y : S) {i : ℕ} (hi : g.natDegree ≤ i) :
     (h.repr y).coeff i = 0 := by
   nontriviality R
-  exact coeff_eq_zero_of_degree_lt <|
-    by order [h.degree_repr_le y, degree_le_of_natDegree_le hi]
+  grind [coeff_eq_zero_of_degree_lt, h.degree_repr_le y, degree_le_of_natDegree_le hi]
 
 end repr
 
@@ -807,8 +808,7 @@ theorem coeff_apply_of_natDegree_le (z : S) {i : ℕ} (hi : g.natDegree ≤ i) :
 theorem coeff_root_pow {n} (hn : n < g.natDegree) :
     h.coeff (x ^ n) = Finsupp.single n 1 := by
   ext i
-  simp [coeff_apply, hn, Finsupp.single_apply]
-  grind -- TODO : fix properly
+  simp [coeff_apply, hn, Finsupp.single_apply, Eq.comm] -- TODO : fix properly (avoid Eq.comm)
 
 theorem coeff_root_pow_natDegree {i : ℕ} (hi : i < g.natDegree) :
     h.coeff (x ^ g.natDegree) i = - g.coeff i := by
@@ -825,8 +825,7 @@ theorem coeff_one [Nontrivial S] : h.coeff 1 = Finsupp.single 0 1 := by
 theorem coeff_algebraMap [Nontrivial S] (r : R) :
     h.coeff (algebraMap R S r) = Finsupp.single 0 r := by
   ext i
-  simp [coeff_apply, Polynomial.coeff_C, Finsupp.single_apply]
-  grind -- TODO : fix properly
+  simp [coeff_apply, coeff_C, Finsupp.single_apply, Eq.comm] -- TODO : fix properly (avoid Eq.comm)
 
 @[simp]
 theorem coeff_ofNat [Nontrivial S] (n : ℕ) [Nat.AtLeastTwo n] :
