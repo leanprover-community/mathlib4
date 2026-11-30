@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicTopology.DoldKan.PInfty
 public import Mathlib.AlgebraicTopology.SimplicialObject.Split
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Construction of the inverse functor of the Dold-Kan equivalence
 

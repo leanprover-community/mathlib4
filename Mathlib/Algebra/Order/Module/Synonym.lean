@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Module.Defs
 public import Mathlib.Algebra.Order.GroupWithZero.Action.Synonym
 public import Mathlib.Algebra.Order.Ring.Synonym
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Action instances for `OrderDual`
 

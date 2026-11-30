@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialObject.Op
 public import Mathlib.AlgebraicTopology.SimplicialSet.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The covariant involution of the category of simplicial sets
 
