@@ -38,10 +38,10 @@ prove some of its properties. If `I = 0`, we define `val_v(I) = 0`.
 - `FractionalIdeal.finprod_heightOneSpectrum_zpow_multiplicity_sub` : If `I` is a nonzero
   fractional ideal, `a ∈ R`, and `J` is an ideal of `R` such that `I = a⁻¹J`, then `I` is equal to
   the product `∏_v v^(val_v(J) - val_v(a))`.
-- `FractionalIdeal.finprod_heightOneSpectrum_factorization'` : If `I` is a nonzero fractional
+- `FractionalIdeal.finprod_heightOneSpectrum_zpow_count` : If `I` is a nonzero fractional
   ideal, then `I` is equal to the product `∏_v v^(val_v(I))`.
-- `FractionalIdeal.finprod_heightOneSpectrum_zpow_mk'` : For a nonzero `k = r/s ∈ K`,
-  the fractional ideal `(k)` is equal to the product `∏_v v^(val_v(r) - val_v(s))`.
+- `FractionalIdeal.finprod_heightOneSpectrum_zpow_mk'` : For a nonzero `n ∈ R` and `d ∈ R⁰`,
+  the fractional ideal `(n / d)` is equal to the product `∏_v v^(val_v(n) - val_v(d))`.
 - `FractionalIdeal.finite_factors` : If `I ≠ 0`, then `val_v(I) = 0` for all but finitely many
   maximal ideals of `R`.
 - `IsDedekindDomain.exists_sup_span_eq`: For all ideals `0 < I ≤ J`,
@@ -370,8 +370,7 @@ theorem finprod_heightOneSpectrum_zpow_multiplicity_sub {I : FractionalIdeal R�
 open Ideal in
 /-- If `I` is a nonzero fractional ideal, `a ∈ R`, and `J` is an ideal of `R` such that
 `I = a⁻¹J`, then `I` is equal to the product `∏_v v^(val_v(J) - val_v(a))`. -/
-@[deprecated "Use `FractionalIdeal.finprod_heightOneSpectrum_zpow_multiplicity_sub`."
-  (since := "2026-11-12")]
+@[deprecated finprod_heightOneSpectrum_zpow_multiplicity_sub +typeChanged (since := "2026-11-12")]
 theorem finprod_heightOneSpectrum_factorization {I : FractionalIdeal R⁰ K} (hI : I ≠ 0) {a : R}
     {J : Ideal R} (haJ : I = spanSingleton R⁰ ((algebraMap R K) a)⁻¹ * ↑J) :
     ∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^
@@ -380,19 +379,14 @@ theorem finprod_heightOneSpectrum_factorization {I : FractionalIdeal R⁰ K} (hI
   simp_rw [Ideal.count_associates_factors_eq_multiplicity]
   exact finprod_heightOneSpectrum_zpow_multiplicity_sub hI haJ
 
-/-- For a nonzero `k = r/s ∈ K`, the fractional ideal `(k)` is equal to the product
-`∏_v v ^ (multiplicity v (r) - multiplicity v (s))`. -/
-theorem finprod_heightOneSpectrum_zpow_mk' {n : R} (hn : n ≠ 0)
-    (d : ↥R⁰) :
+/-- For a nonzero `n ∈ R` and `d ∈ R⁰`, the fractional ideal `(n / d)` is equal to the product
+`∏_v v ^ (multiplicity v (n) - multiplicity v (d))`. -/
+theorem finprod_heightOneSpectrum_zpow_mk' {n : R} (hn : n ≠ 0) (d : R⁰) :
     ∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^
       ((multiplicity v.asIdeal (Ideal.span {n}) : ℤ) -
         multiplicity v.asIdeal (Ideal.span {(d : R)})) = spanSingleton R⁰ (mk' K n d) := by
-  have hd_ne_zero : (algebraMap R K) (d : R) ≠ 0 :=
-    map_ne_zero_of_mem_nonZeroDivisors _ (IsFractionRing.injective R K) d.property
-  have h0 : spanSingleton R⁰ (mk' K n d) ≠ 0 := by
-    rw [spanSingleton_ne_zero_iff, IsFractionRing.mk'_eq_div, ne_eq, div_eq_zero_iff, not_or]
-    exact ⟨(map_ne_zero_iff (algebraMap R K) (IsFractionRing.injective R K)).mpr hn, hd_ne_zero⟩
-  refine finprod_heightOneSpectrum_zpow_multiplicity_sub h0 ?_
+  refine finprod_heightOneSpectrum_zpow_multiplicity_sub
+    (by simp [IsFractionRing.mk'_eq_div, hn]) ?_
   rw [coeIdeal_span_singleton, ← map_mul, IsFractionRing.mk'_eq_div, div_eq_mul_inv, mul_comm]
 
 /-- For a nonzero `k = r/s ∈ K`, the fractional ideal `(k)` is equal to the product
@@ -403,17 +397,8 @@ theorem finprod_heightOneSpectrum_factorization_principal_fraction {n : R} (hn :
       ((Associates.mk v.asIdeal).count (Associates.mk (Ideal.span {n} : Ideal R)).factors -
         (Associates.mk v.asIdeal).count (Associates.mk ((Ideal.span {(↑d : R)}) :
         Ideal R)).factors : ℤ) = spanSingleton R⁰ (mk' K n d) := by
-  have hd_ne_zero : (algebraMap R K) (d : R) ≠ 0 :=
-    map_ne_zero_of_mem_nonZeroDivisors _ (IsFractionRing.injective R K) d.property
-  have h0 : spanSingleton R⁰ (mk' K n d) ≠ 0 := by
-    rw [spanSingleton_ne_zero_iff, IsFractionRing.mk'_eq_div, ne_eq, div_eq_zero_iff, not_or]
-    exact ⟨(map_ne_zero_iff (algebraMap R K) (IsFractionRing.injective R K)).mpr hn, hd_ne_zero⟩
-  have hI : spanSingleton R⁰ (mk' K n d) =
-      spanSingleton R⁰ ((algebraMap R K) d)⁻¹ * ↑(Ideal.span {n} : Ideal R) := by
-    rw [coeIdeal_span_singleton, ← map_mul]
-    apply congr_arg
-    rw [IsFractionRing.mk'_eq_div, div_eq_mul_inv, mul_comm]
-  exact finprod_heightOneSpectrum_factorization h0 hI
+  simp_rw [Ideal.count_associates_factors_eq_multiplicity]
+  exact finprod_heightOneSpectrum_zpow_mk' hn d
 
 open Classical in
 /-- For a nonzero `k = r/s ∈ K`, the fractional ideal `(k)` is equal to the product
@@ -440,7 +425,7 @@ variable (K)
 open Classical in
 /-- The `v`-adic valuation of a fractional ideal `I`, that is the multiplicity of `v` in `I.num`
 minus the multiplicity of `v` in the ideal spanned by `I.den`. If `I = 0`, it is `0`. -/
-noncomputable def count (I : FractionalIdeal R⁰ K) : ℤ :=
+def count (I : FractionalIdeal R⁰ K) : ℤ :=
   if I = 0 then 0 else
     multiplicity v.asIdeal I.num - multiplicity v.asIdeal (Ideal.span {(I.den : R)})
 
@@ -463,13 +448,10 @@ theorem count_eq_multiplicity_sub {I : FractionalIdeal R⁰ K} (hI : I ≠ 0) {a
     count K v I = multiplicity v.asIdeal J - multiplicity v.asIdeal (Ideal.span {a}) := by
   have ha : Ideal.span {a} ≠ 0 := constant_factor_ne_zero hI h_aJ
   have haI : spanSingleton R⁰ (algebraMap R K a) * I = J := by
-    rw [h_aJ, ← mul_assoc, ← map_mul, mul_inv_cancel₀ ((map_ne_zero_iff _
-      (IsFractionRing.injective R K)).mpr (by simpa using ha)), map_one, one_mul]
+    rw [h_aJ, ← mul_assoc, ← map_mul, mul_inv_cancel₀ (by simpa using ha), map_one, one_mul]
   have key : Ideal.span {a} * I.num = Ideal.span {(I.den : R)} * J := by
-    apply coeIdeal_injective (K := K)
-    dsimp only
-    rw [coeIdeal_mul, coeIdeal_mul, ← den_mul_self_eq_num', coeIdeal_span_singleton,
-      coeIdeal_span_singleton, ← haI]
+    rw [← coeIdeal_inj (K := K), coeIdeal_mul, coeIdeal_mul, ← den_mul_self_eq_num',
+      coeIdeal_span_singleton, coeIdeal_span_singleton, ← haI]
     ring
   have hmul {A B : Ideal R} (hA : A ≠ 0) (hB : B ≠ 0) :
       multiplicity v.asIdeal (A * B) = multiplicity v.asIdeal A + multiplicity v.asIdeal B :=
@@ -536,8 +518,7 @@ alias count_coe := count_coeIdeal
 /-- The valuation `val_v(1)` is zero. -/
 @[simp]
 theorem count_one : count K v (1 : FractionalIdeal R⁰ K) = 0 := by
-  rw [← coeIdeal_top, count_coeIdeal_eq_multiplicity, ← Ideal.one_eq_top, multiplicity_one_right,
-    Nat.cast_zero]
+  simpa using count_coeIdeal_eq_multiplicity K v ⊤
 
 /-- The valuation `val_v(v)` is one. -/
 theorem count_self : count K v (v.asIdeal : FractionalIdeal R⁰ K) = 1 := by
@@ -672,17 +653,29 @@ theorem count_mono {I J} (hI : I ≠ 0) (h : I ≤ J) : count K v J ≤ count K 
 
 /-- If `I` is a nonzero fractional ideal, then `I` is equal to the product
 `∏_v v^(count K v I)`. -/
-theorem finprod_heightOneSpectrum_factorization' {I : FractionalIdeal R⁰ K} (hI : I ≠ 0) :
+theorem finprod_heightOneSpectrum_zpow_count {I : FractionalIdeal R⁰ K} (hI : I ≠ 0) :
     ∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^ (count K v I) = I := by
-  conv_rhs => rw [← finprod_heightOneSpectrum_zpow_multiplicity_sub hI
-    (eq_spanSingleton_inv_den_mul_num I)]
-  refine finprod_congr fun w ↦ ?_
-  rw [count_of_ne_zero K w hI]
+  simp_rw [count_of_ne_zero K _ hI]
+  exact finprod_heightOneSpectrum_zpow_multiplicity_sub hI (eq_spanSingleton_inv_den_mul_num I)
+
+@[deprecated (since := "2026-11-30")]
+alias finprod_heightOneSpectrum_factorization' := finprod_heightOneSpectrum_zpow_count
 
 variable {K}
 
+omit [IsFractionRing R K] in
+/-- The valuation `val_v(I)` is zero for all but finitely many maximal ideals `v` of `R`. -/
+theorem finite_factors (I : FractionalIdeal R⁰ K) :
+    ∀ᶠ v : HeightOneSpectrum R in Filter.cofinite, count K v I = 0 := by
+  by_cases hI : I = 0
+  · simp [hI]
+  filter_upwards [Filter.eventually_cofinite.mpr (Ideal.hasFiniteSupport_multiplicity I.num),
+    Filter.eventually_cofinite.mpr
+      (Ideal.hasFiniteSupport_multiplicity (Ideal.span {(I.den : R)}))] with v h₁ h₂
+  simp [count_of_ne_zero K v hI, h₁, h₂]
+
 /-- If `I ≠ 0`, then `val_v(I) = 0` for all but finitely many maximal ideals of `R`. -/
-@[deprecated "Use `FractionalIdeal.finite_factors`." (since := "2026-11-12")]
+@[deprecated finite_factors +typeChanged (since := "2026-11-12")]
 theorem finite_factors' {I : FractionalIdeal R⁰ K} (hI : I ≠ 0) {a : R}
     {J : Ideal R} (haJ : I = spanSingleton R⁰ ((algebraMap R K) a)⁻¹ * ↑J) :
     ∀ᶠ v : HeightOneSpectrum R in Filter.cofinite,
@@ -706,18 +699,6 @@ theorem finite_factors' {I : FractionalIdeal R⁰ K} (hI : I ≠ 0) {a : R}
     exact hv (Eq.refl 0)
   exact Finite.subset (Finite.union (Ideal.finite_factors (ideal_factor_ne_zero hI haJ))
     (Ideal.finite_factors (constant_factor_ne_zero hI haJ))) h_subset
-
-omit [IsFractionRing R K] in
-/-- The valuation `val_v(I)` is zero for all but finitely many maximal ideals `v` of `R`. -/
-theorem finite_factors (I : FractionalIdeal R⁰ K) :
-    ∀ᶠ v : HeightOneSpectrum R in Filter.cofinite, count K v I = 0 := by
-  by_cases hI : I = 0
-  · simp only [hI, count_zero, Filter.eventually_cofinite, not_true_eq_false, ofPred_false,
-      finite_empty]
-  filter_upwards [Filter.eventually_cofinite.mpr (Ideal.hasFiniteSupport_multiplicity I.num),
-    Filter.eventually_cofinite.mpr
-      (Ideal.hasFiniteSupport_multiplicity (Ideal.span {(I.den : R)}))] with v h₁ h₂
-  simp [count_of_ne_zero K v hI, h₁, h₂]
 
 end FractionalIdeal
 
