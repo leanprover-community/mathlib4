@@ -80,10 +80,11 @@ of `simps!` unfolding the body only until it finds a constructor application.
 * The option `notUnfold` of `simps` (`@[simps!! (notUnfold := [``foo])]`) prevents unfolding
   `foo` altogether.
 * A lemma whose right-hand side is its left-hand side is not generated, with a warning. More
-  generally, neither is a lemma whose right-hand side still contains its left-hand side (outside
-  of proofs, and up to associativity of `≫`), like the η-expansion `x = R.lift (x ≫ p₁) …` that
-  an η-rule (see below) gives when the lemmas about the `x ≫ pᵢ` are tautologies: as a `simp`
-  lemma, it would loop.
+  generally, neither is a lemma whose right-hand side still contains its left-hand side, outside
+  of proofs, and up to associativity and commutativity: of the operations `ac_rfl` knows about
+  (with `Std.Associative` and `Std.Commutative` instances), and of `≫`. An example is the
+  η-expansion `x = R.lift (x ≫ p₁) …` that an η-rule (see below) gives when the lemmas about the
+  `x ≫ pᵢ` are tautologies: as a `simp` lemma, it would loop.
 
 `simps!!` then recurses into the result, as `simps` does with the fields of a structure: both
 into the genuine projections of its type, if it is a structure, and into the generalized
@@ -1093,32 +1094,82 @@ where
       | some a => go a (c :: acc)
       | none => return acc
 
-/-- The factors of `e` as a composition `a₁ ≫ … ≫ aₙ`, up to associativity. -/
-partial def compFactors (e : Expr) : Array Expr :=
-  if isComp e then compFactors e.appFn!.appArg! ++ compFactors e.appArg! else #[e]
+/-- If `e` is an application `op ps a b` of a binary operation, its head constant and its
+parameters `ps`: the arguments up to the last instance argument, so that the objects aren't
+parameters in `@CategoryStruct.comp C inst X Y Z f g`, and compositions with different objects are
+applications of the same operation. -/
+def binOp? (e : Expr) : MetaM (Option (Name × Array Expr)) := do
+  let .const c _ := e.getAppFn | return none
+  let n := e.getAppNumArgs
+  if n < 2 then return none
+  let info ← getFunInfoNArgs e.getAppFn n
+  unless info.paramInfo.size == n &&
+      (info.paramInfo.extract (n - 2) n).all (·.binderInfo.isExplicit) do
+    return none
+  let mut k := 0
+  for i in [0:n - 2] do
+    if info.paramInfo[i]!.binderInfo.isInstImplicit then k := i + 1
+  return some (c, e.getAppArgs.extract 0 k)
+
+/-- If `e` is an application `op ps a b` of an associative binary operation, `binOp? e`, and
+whether it is commutative. These are the operations that `ac_rfl` knows about (with
+`Std.Associative` and `Std.Commutative` instances), and compositions `≫` (which can't have such
+instances, as they are dependently typed). -/
+def assocOp? (e : Expr) : MetaM (Option (Name × Array Expr × Bool)) := do
+  let some (c, ps) ← binOp? e | return none
+  if c == `CategoryTheory.CategoryStruct.comp then return some (c, ps, false)
+  let op := mkAppN e.getAppFn (e.getAppArgs.extract 0 (e.getAppNumArgs - 2))
+  let hasInst (cls : Name) : MetaM Bool := do
+    try return (← synthInstance? (← mkAppOptM cls #[none, op])).isSome
+    catch _ => return false
+  unless ← hasInst ``Std.Associative do return none
+  return some (c, ps, ← hasInst ``Std.Commutative)
+
+/-- The factors `a₁, …, aₙ` of `e = a₁ * … * aₙ` (up to associativity), where `*` is the binary
+operation with head `c` and parameters `ps` (see `binOp?`). -/
+partial def factors (c : Name) (ps : Array Expr) (e : Expr) : MetaM (Array Expr) := do
+  if let some (c', ps') ← binOp? e then
+    if c' == c && ps' == ps then
+      let args := e.getAppArgs
+      return (← factors c ps args[args.size - 2]!) ++ (← factors c ps args[args.size - 1]!)
+  return #[e]
 
 /-- Whether `xs` occurs in `ys` as a contiguous subarray. -/
 def isInfix (xs ys : Array Expr) : Bool :=
   (List.range (ys.size + 1 - xs.size)).any fun i => xs == ys.extract i (i + xs.size)
 
-/-- Whether `x` occurs in `e` outside of proofs, up to associativity of compositions: either as a
-subterm, or as consecutive factors `aᵢ ≫ … ≫ aⱼ` of a composition. -/
-partial def occursOutsideProofs (x e : Expr) : MetaM Bool :=
-  let xs := compFactors x
-  let p (e : Expr) := e == x || (xs.size > 1 && isComp e && isInfix xs (compFactors e))
-  go p e
+/-- Whether `xs` is a sub-multiset of `ys`. -/
+def isSubMultiset (xs ys : Array Expr) : Bool :=
+  xs.toList.foldl (init := some ys.toList) (fun ys? x => ys?.bind fun ys =>
+    if ys.contains x then some (ys.erase x) else none) |>.isSome
+
+/-- Whether `x` occurs in `e` outside of proofs, up to associativity (and commutativity) of
+associative operations (see `assocOp?`): either as a subterm, or, if `x = a₁ * … * aₙ`, as some of
+the factors of a product (consecutive ones, if `*` isn't commutative). -/
+partial def occursOutsideProofs (x e : Expr) : MetaM Bool := do
+  let (xs, p) ← match ← assocOp? x with
+    | some (c, ps, comm) =>
+      let xs ← factors c ps x
+      pure (xs, fun s : Expr => do
+        if s == x then return true
+        let some (c', ps') ← binOp? s | return false
+        unless c' == c && ps' == ps do return false
+        let ys ← factors c ps s
+        return if comm then isSubMultiset xs ys else isInfix xs ys)
+    | none => pure (#[x], fun s : Expr => pure (s == x))
+  go xs p e
 where
-  /-- `occursOutsideProofs`, with the test `p` for an occurrence. -/
-  go (p : Expr → Bool) (e : Expr) : MetaM Bool := do
-    if p e then return true
-    if (e.find? p).isNone || (← isProof e) then return false
+  /-- `occursOutsideProofs`, with the factors `xs` of `x`, and the test `p` for an occurrence. -/
+  go (xs : Array Expr) (p : Expr → MetaM Bool) (e : Expr) : MetaM Bool := do
+    if !xs.all (fun x => (e.find? (· == x)).isSome) || (← isProof e) then return false
+    if ← p e then return true
     match e with
-    | .app f a => go p f <||> go p a
-    | .mdata _ b | .proj _ _ b => go p b
+    | .app f a => go xs p f <||> go xs p a
+    | .mdata _ b | .proj _ _ b => go xs p b
     | .lam n t b bi | .forallE n t b bi =>
-      go p t <||> withLocalDecl n bi t fun y => go p (b.instantiate1 y)
+      go xs p t <||> withLocalDecl n bi t fun y => go xs p (b.instantiate1 y)
     | .letE n t v b _ =>
-      go p t <||> go p v <||> withLetDecl n t v fun y => go p (b.instantiate1 y)
+      go xs p t <||> go xs p v <||> withLetDecl n t v fun y => go xs p (b.instantiate1 y)
     | _ => return false
 
 /-- Records the equation `lhs = rhs` (with proof `prf?`, or `rfl`), universally quantified over
@@ -1184,8 +1235,9 @@ partial def addLemmas (c : Ctx) (n : Node) : MetaM (Array Name) := do
         { key := n.key, name := nm.toName, added, warning?, attrs := n.attrs,
           reqs := here.map (·.name) })
     -- generalized tautologies: the right-hand side still contains the left-hand side (up to
-    -- associativity), like the η-expansion `x ≫ y = R.lift (x ≫ y ≫ p₁) …` when the lemmas about
-    -- `y ≫ pᵢ` are tautologies. As `simp` lemmas, they would loop (with their `reassoc` versions).
+    -- associativity and commutativity), like the η-expansion `x ≫ y = R.lift (x ≫ y ≫ p₁) …`
+    -- when the lemmas about `y ≫ pᵢ` are tautologies. As `simp` lemmas, they would loop (with
+    -- their `reassoc` versions).
     let rhs ← instantiateMVars rhs
     let lhs ← instantiateMVars lhsAp
     let why? ← if rhs == lhs then
