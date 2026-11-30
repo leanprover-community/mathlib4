@@ -732,32 +732,38 @@ instance [SMul X Y] [SMul K X] [SMul K Y] [IsScalarTower K X Y] (F : Subfield K)
 instance [SMul K X] [FaithfulSMul K X] (F : Subfield K) : FaithfulSMul F X :=
   inferInstanceAs (FaithfulSMul F.toSubsemiring X)
 
+-- note: the remaining instances of this section have low priority, for the reason given at the
+-- corresponding instances of `IntermediateField`.
 /-- The action by a subfield is the action by the underlying field. -/
-instance [MulAction K X] (F : Subfield K) : MulAction F X :=
+instance (priority := 100) [MulAction K X] (F : Subfield K) : MulAction F X :=
   inferInstanceAs (MulAction F.toSubsemiring X)
 
 /-- The action by a subfield is the action by the underlying field. -/
-instance [AddMonoid X] [DistribMulAction K X] (F : Subfield K) : DistribMulAction F X :=
+instance (priority := 100) [AddMonoid X] [DistribMulAction K X] (F : Subfield K) :
+    DistribMulAction F X :=
   inferInstanceAs (DistribMulAction F.toSubsemiring X)
 
 /-- The action by a subfield is the action by the underlying field. -/
-instance [Monoid X] [MulDistribMulAction K X] (F : Subfield K) : MulDistribMulAction F X :=
+instance (priority := 100) [Monoid X] [MulDistribMulAction K X] (F : Subfield K) :
+    MulDistribMulAction F X :=
   inferInstanceAs (MulDistribMulAction F.toSubsemiring X)
 
 /-- The action by a subfield is the action by the underlying field. -/
-instance [Zero X] [SMulWithZero K X] (F : Subfield K) : SMulWithZero F X :=
+instance (priority := 100) [Zero X] [SMulWithZero K X] (F : Subfield K) : SMulWithZero F X :=
   inferInstanceAs (SMulWithZero F.toSubsemiring X)
 
 /-- The action by a subfield is the action by the underlying field. -/
-instance [Zero X] [MulActionWithZero K X] (F : Subfield K) : MulActionWithZero F X :=
+instance (priority := 100) [Zero X] [MulActionWithZero K X] (F : Subfield K) :
+    MulActionWithZero F X :=
   inferInstanceAs (MulActionWithZero F.toSubsemiring X)
 
 /-- The action by a subfield is the action by the underlying field. -/
-instance [AddCommMonoid X] [Module K X] (F : Subfield K) : Module F X :=
+instance (priority := 100) [AddCommMonoid X] [Module K X] (F : Subfield K) : Module F X :=
   inferInstanceAs (Module F.toSubsemiring X)
 
 /-- The action by a subfield is the action by the underlying field. -/
-instance [Semiring X] [MulSemiringAction K X] (F : Subfield K) : MulSemiringAction F X :=
+instance (priority := 100) [Semiring X] [MulSemiringAction K X] (F : Subfield K) :
+    MulSemiringAction F X :=
   inferInstanceAs (MulSemiringAction F.toSubsemiring X)
 
 end Subfield

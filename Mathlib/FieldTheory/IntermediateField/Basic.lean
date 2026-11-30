@@ -363,33 +363,42 @@ instance (priority := 900) [SMul X Y] [SMul L X] [SMul L Y] [IsScalarTower L X Y
 instance [SMul L X] [FaithfulSMul L X] (F : IntermediateField K L) : FaithfulSMul F X :=
   inferInstanceAs (FaithfulSMul F.toSubfield X)
 
+-- note: the remaining instances of this block have low priority. With the default priority, a
+-- search for e.g. `Module F M`, where `M` is an `F`-module but not an `L`-module, tries them before
+-- the instance that applies, and first has to refute `Module L M`. That can take a long time to
+-- fail, for example when `L` is a normed field and `M` is a submodule.
 /-- The action by an intermediate field is the action by the underlying field. -/
-instance [MulAction L X] (F : IntermediateField K L) : MulAction F X :=
+instance (priority := 100) [MulAction L X] (F : IntermediateField K L) : MulAction F X :=
   inferInstanceAs (MulAction F.toSubfield X)
 
 /-- The action by an intermediate field is the action by the underlying field. -/
-instance [AddMonoid X] [DistribMulAction L X] (F : IntermediateField K L) : DistribMulAction F X :=
+instance (priority := 100) [AddMonoid X] [DistribMulAction L X] (F : IntermediateField K L) :
+    DistribMulAction F X :=
   inferInstanceAs (DistribMulAction F.toSubfield X)
 
 /-- The action by an intermediate field is the action by the underlying field. -/
-instance [Monoid X] [MulDistribMulAction L X] (F : IntermediateField K L) :
+instance (priority := 100) [Monoid X] [MulDistribMulAction L X] (F : IntermediateField K L) :
     MulDistribMulAction F X :=
   inferInstanceAs (MulDistribMulAction F.toSubfield X)
 
 /-- The action by an intermediate field is the action by the underlying field. -/
-instance [Zero X] [SMulWithZero L X] (F : IntermediateField K L) : SMulWithZero F X :=
+instance (priority := 100) [Zero X] [SMulWithZero L X] (F : IntermediateField K L) :
+    SMulWithZero F X :=
   inferInstanceAs (SMulWithZero F.toSubfield X)
 
 /-- The action by an intermediate field is the action by the underlying field. -/
-instance [Zero X] [MulActionWithZero L X] (F : IntermediateField K L) : MulActionWithZero F X :=
+instance (priority := 100) [Zero X] [MulActionWithZero L X] (F : IntermediateField K L) :
+    MulActionWithZero F X :=
   inferInstanceAs (MulActionWithZero F.toSubfield X)
 
 /-- The action by an intermediate field is the action by the underlying field. -/
-instance [AddCommMonoid X] [Module L X] (F : IntermediateField K L) : Module F X :=
+instance (priority := 100) [AddCommMonoid X] [Module L X] (F : IntermediateField K L) :
+    Module F X :=
   inferInstanceAs (Module F.toSubfield X)
 
 /-- The action by an intermediate field is the action by the underlying field. -/
-instance [Semiring X] [MulSemiringAction L X] (F : IntermediateField K L) : MulSemiringAction F X :=
+instance (priority := 100) [Semiring X] [MulSemiringAction L X] (F : IntermediateField K L) :
+    MulSemiringAction F X :=
   inferInstanceAs (MulSemiringAction F.toSubfield X)
 
 /-! `IntermediateField`s inherit structure from their `Subalgebra` coercions. -/

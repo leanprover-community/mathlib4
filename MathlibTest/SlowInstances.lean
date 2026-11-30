@@ -39,3 +39,67 @@ Hint: Additional diagnostic information may be available using the `set_option d
 -/
 #guard_msgs in
 #synth Lean.Grind.OrderedAdd (Submodule ℂ (WithLp 2 (d → ℂ)))
+
+/-!
+The instances that let a subobject act through the ambient ring (`IntermediateField.instModuleSubtypeMem`,
+`Subfield.instModuleSubtypeMem`, `Subalgebra.moduleLeft` and their `MulAction`-style siblings) have
+low priority. At the default priority, `Module F N` below first tries the ambient path and has to
+refute `Module ℂ N`, a failing search through the normed-space instances that runs over the
+default `synthInstance.maxHeartbeats`, before it finds `Submodule.module`.
+-/
+
+section AmbientAction
+
+variable (F : IntermediateField ℚ ℂ) (R : Type) [CommRing R] [Algebra F R]
+    (B : Subalgebra F R) (N : Submodule F B)
+
+set_option maxSynthPendingDepth 3 in
+set_option maxHeartbeats 50000 in -- uses about 11500 as of 2026-11-30
+noncomputable example : Module F N := inferInstance
+
+set_option maxSynthPendingDepth 3 in
+/-- info: N.module -/
+#guard_msgs in
+#synth Module F N
+
+-- The search tries `Submodule.module` right after `Semiring.toModule`, without the ambient path.
+set_option maxSynthPendingDepth 3 in
+/--
+trace: [Meta.synthInstance] ✅️ Module ↥F ↥N
+  [Meta.synthInstance] ✅️ new goal Module ↥F ↥N
+  [Meta.synthInstance.apply] ❌️ apply @Semiring.toModule to Module ↥F ↥N
+    [Meta.synthInstance.tryResolve] ❌️ Module ↥F ↥N ≟ Module ?_ ?_
+  [Meta.synthInstance.apply] ✅️ apply @Submodule.module to Module ↥F ↥N
+    [Meta.synthInstance.tryResolve] ✅️ Module ↥F ↥N ≟ Module ↥F ↥N
+    [Meta.synthInstance.answer] ✅️ Module ↥F ↥N
+  [Meta.synthInstance] result N.module
+-/
+#guard_msgs in
+noncomputable example : Module F N := by
+  set_option trace.Meta.synthInstance true in
+  set_option trace.Meta.synthInstance.instances false in
+  exact inferInstance
+
+end AmbientAction
+
+section AmbientAction
+
+variable (F : Subfield ℂ) (R : Type) [CommRing R] [Algebra F R]
+    (B : Subalgebra F R) (N : Submodule F B)
+
+set_option maxSynthPendingDepth 3 in
+set_option maxHeartbeats 6000 in -- uses about 1400 as of 2026-11-30
+noncomputable example : Module F N := inferInstance
+
+end AmbientAction
+
+section AmbientAction
+
+variable (p : ℕ) [Fact p.Prime] (O : Subalgebra ℚ_[p] (PadicAlgCl p))
+    (R : Type) [CommRing R] [Algebra O R] (A : Subalgebra O R)
+
+set_option maxSynthPendingDepth 3 in
+set_option maxHeartbeats 60000 in -- uses about 12100 as of 2026-11-30
+noncomputable example : Module O A := inferInstance
+
+end AmbientAction

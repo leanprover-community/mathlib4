@@ -825,24 +825,29 @@ instance (priority := low) isScalarTower_right [SMul α R] [SMul α A] [IsScalar
 instance [SMul A α] [FaithfulSMul A α] (S : Subalgebra R A) : FaithfulSMul S α :=
   inferInstanceAs (FaithfulSMul S.toSubsemiring α)
 
+-- note: the next five instances have low priority, for the reason given at the corresponding
+-- instances of `IntermediateField`.
 /-- The action by a subalgebra is the action by the underlying algebra. -/
-instance [MulAction A α] (S : Subalgebra R A) : MulAction S α :=
+instance (priority := 100) [MulAction A α] (S : Subalgebra R A) : MulAction S α :=
   inferInstanceAs (MulAction S.toSubsemiring α)
 
 /-- The action by a subalgebra is the action by the underlying algebra. -/
-instance [AddMonoid α] [DistribMulAction A α] (S : Subalgebra R A) : DistribMulAction S α :=
+instance (priority := 100) [AddMonoid α] [DistribMulAction A α] (S : Subalgebra R A) :
+    DistribMulAction S α :=
   inferInstanceAs (DistribMulAction S.toSubsemiring α)
 
 /-- The action by a subalgebra is the action by the underlying algebra. -/
-instance [Zero α] [SMulWithZero A α] (S : Subalgebra R A) : SMulWithZero S α :=
+instance (priority := 100) [Zero α] [SMulWithZero A α] (S : Subalgebra R A) : SMulWithZero S α :=
   inferInstanceAs (SMulWithZero S.toSubsemiring α)
 
 /-- The action by a subalgebra is the action by the underlying algebra. -/
-instance [Zero α] [MulActionWithZero A α] (S : Subalgebra R A) : MulActionWithZero S α :=
+instance (priority := 100) [Zero α] [MulActionWithZero A α] (S : Subalgebra R A) :
+    MulActionWithZero S α :=
   inferInstanceAs (MulActionWithZero S.toSubsemiring α)
 
 /-- The action by a subalgebra is the action by the underlying algebra. -/
-instance moduleLeft [AddCommMonoid α] [Module A α] (S : Subalgebra R A) : Module S α :=
+instance (priority := 100) moduleLeft [AddCommMonoid α] [Module A α] (S : Subalgebra R A) :
+    Module S α :=
   inferInstanceAs (Module S.toSubsemiring α)
 
 /-- The action by a subalgebra is the action by the underlying algebra. -/
