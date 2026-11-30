@@ -326,6 +326,12 @@ theorem cancel_right (hf : Surjective f) : g₁.comp f = g₂.comp f ↔ g₁ = 
 theorem cancel_left (hg : Injective g) : g.comp f₁ = g.comp f₂ ↔ f₁ = f₂ :=
   ⟨fun h => HeytingHom.ext fun a => hg <| by rw [← comp_apply, h, comp_apply], congr_arg _⟩
 
+/-- Reinterpret a Heyting algebra homomorphism as a bounded lattice homomorphism. -/
+def toBoundedLatticeHom (f : HeytingHom α β) : BoundedLatticeHom α β := .ofClass f
+
+@[simp]
+lemma coe_toBoundedLatticeHom (f : HeytingHom α β) : ⇑f.toBoundedLatticeHom = f := rfl
+
 end HeytingHom
 
 namespace CoheytingHom
@@ -435,6 +441,12 @@ theorem cancel_right (hf : Surjective f) : g₁.comp f = g₂.comp f ↔ g₁ = 
 theorem cancel_left (hg : Injective g) : g.comp f₁ = g.comp f₂ ↔ f₁ = f₂ :=
   ⟨fun h => CoheytingHom.ext fun a => hg <| by rw [← comp_apply, h, comp_apply], congr_arg _⟩
 
+/-- Reinterpret a Heyting algebra homomorphism as a bounded lattice homomorphism. -/
+def toBoundedLatticeHom (f : CoheytingHom α β) : BoundedLatticeHom α β := .ofClass f
+
+@[simp]
+lemma coe_toBoundedLatticeHom (f : CoheytingHom α β) : ⇑f.toBoundedLatticeHom = f := rfl
+
 end CoheytingHom
 
 namespace BiheytingHom
@@ -541,6 +553,12 @@ theorem cancel_right (hf : Surjective f) : g₁.comp f = g₂.comp f ↔ g₁ = 
 @[simp]
 theorem cancel_left (hg : Injective g) : g.comp f₁ = g.comp f₂ ↔ f₁ = f₂ :=
   ⟨fun h => BiheytingHom.ext fun a => hg <| by rw [← comp_apply, h, comp_apply], congr_arg _⟩
+
+/-- Reinterpret a Heyting algebra homomorphism as a bounded lattice homomorphism. -/
+def toBoundedLatticeHom (f : BiheytingHom α β) : BoundedLatticeHom α β := .ofClass f
+
+@[simp]
+lemma coe_toBoundedLatticeHom (f : BiheytingHom α β) : ⇑f.toBoundedLatticeHom = f := rfl
 
 end BiheytingHom
 
