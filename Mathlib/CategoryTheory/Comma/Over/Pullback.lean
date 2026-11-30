@@ -28,6 +28,7 @@ In a category with binary products, for any object `X` the functor
 - `forgetAdjStar` is the adjunction  `forget X ⊣ star X`.
 
 ## TODO
+
 Show `star X` itself has a right adjoint provided `C` is Cartesian closed and has pullbacks.
 -/
 
@@ -45,7 +46,6 @@ open Category Limits Comonad
 
 variable {C : Type u} [Category.{v} C] (X Y : C)
 variable {D : Type u₂} [Category.{v₂} D]
-
 
 namespace Over
 

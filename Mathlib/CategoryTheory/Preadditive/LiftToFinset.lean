@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Preadditive.Basic
 
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Additional results about the `liftToFinset` construction
 
@@ -22,7 +25,6 @@ by inclusions.
 public section
 
 universe w v u
-
 
 namespace CategoryTheory.Limits
 

@@ -5,8 +5,9 @@ Authors: Andrew Yang, Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.Sites.CompatibleSheafification
 public import Mathlib.CategoryTheory.Sites.LocallyInjective
+
+import Mathlib.CategoryTheory.Sites.CompatibleSheafification
 
 /-!
 # Locally surjective morphisms
@@ -25,7 +26,6 @@ public import Mathlib.CategoryTheory.Sites.LocallyInjective
 -/
 
 @[expose] public section
-
 
 universe w v u v' u' w'
 

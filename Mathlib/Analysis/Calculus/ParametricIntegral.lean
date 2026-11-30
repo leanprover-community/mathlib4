@@ -7,8 +7,9 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.MeanValue
-public import Mathlib.Analysis.Calculus.TangentCone.Prod
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 
 /-!
 # Derivatives of integrals depending on parameters
@@ -21,7 +22,6 @@ in `Mathlib/MeasureTheory/Integral/Bochner/Basic.lean` how
 to guarantee that `f` is continuous using the dominated convergence theorem. In this file,
 we want to express the derivative of `f` as the integral of the derivative of `F` with respect
 to `x`.
-
 
 ## Main results
 
@@ -63,11 +63,11 @@ assume `H = ℝ` or `H = ℂ` and use the high-school derivative `deriv` instead
 `fderiv`.
 
 ## Tags
+
 integral, derivative
 -/
 
 public section
-
 
 open TopologicalSpace MeasureTheory Filter Metric Set
 

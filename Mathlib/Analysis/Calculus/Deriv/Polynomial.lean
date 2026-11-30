@@ -26,13 +26,12 @@ For a more detailed overview of one-dimensional derivatives in mathlib, see the 
 * Add results about multivariable polynomials.
 * Generalize some (most?) results to an algebra over the base field.
 
-## Keywords
+## Tags
 
 derivative, polynomial
 -/
 
 public section
-
 
 universe u
 
@@ -45,7 +44,6 @@ variable {𝕜 : Type u} [NontriviallyNormedField 𝕜] {x : 𝕜} {s : Set 𝕜
 namespace Polynomial
 
 /-! ### Derivative of a polynomial -/
-
 
 variable {R : Type*} [CommSemiring R] [Algebra R 𝕜]
 variable (p : 𝕜[X]) (q : R[X])

@@ -17,7 +17,6 @@ public import Mathlib.Tactic.FinCases
 
 Definition of the integers mod n, and the field structure on the integers mod p.
 
-
 ## Definitions
 
 * `ZMod n`, which is for integers modulo a nat `n : ℕ`
@@ -170,7 +169,6 @@ def cast : ∀ {n : ℕ}, ZMod n → R
   | 0 => Int.cast
   | _ + 1 => fun i => i.val
 
-
 @[simp]
 theorem cast_zero : (cast (0 : ZMod n) : R) = 0 := by
   delta ZMod.cast
@@ -285,7 +283,6 @@ section CharDvd
 
 /-! If the characteristic of `R` divides `n`, then `cast` is a homomorphism. -/
 
-
 variable {m : ℕ} [CharP R m]
 
 @[simp]
@@ -366,7 +363,6 @@ end CharDvd
 section CharEq
 
 /-! Some specialised simp lemmas which apply when `R` has characteristic `n`. -/
-
 
 variable [CharP R n]
 
@@ -1177,7 +1173,7 @@ theorem lift_comp_castAddHom : (ZMod.lift n f).comp (Int.castAddHom (ZMod n)) = 
 
 lemma lift_injective {f : {f : ℤ →+ A // f n = 0}} :
     Injective (lift n f) ↔ ∀ m, f.val m = 0 → (m : ZMod n) = 0 := by
-  simp only [← AddMonoidHom.ker_eq_bot_iff, eq_bot_iff, IsConcreteLE.le_iff,
+  simp only [← AddMonoidHom.ker_eq_bot_iff, eq_bot_iff, le_iff_mem_imp_mem,
     ZMod.intCast_surjective.forall, ZMod.lift_coe, AddMonoidHom.mem_ker, AddSubgroup.mem_bot]
 
 end lift

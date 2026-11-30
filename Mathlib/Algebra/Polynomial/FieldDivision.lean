@@ -8,12 +8,12 @@ module
 public import Mathlib.Algebra.Polynomial.Derivative
 public import Mathlib.Algebra.Polynomial.Eval.SMul
 public import Mathlib.Algebra.Polynomial.Roots
-public import Mathlib.Data.Multiset.Fintype
 public import Mathlib.RingTheory.EuclideanDomain
 public import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 
 import Mathlib.Algebra.NoZeroSMulDivisors.Basic
 import Mathlib.Algebra.Order.Group.Finset
+import Mathlib.Data.Multiset.Fintype
 
 /-!
 # Theory of univariate polynomials
@@ -22,7 +22,6 @@ This file starts looking like the ring theory of $R[X]$
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -197,7 +196,6 @@ theorem isRoot_of_isRoot_of_dvd_derivative_mul [CharZero R] {f g : R[X]} (hf0 : 
     rootMultiplicity_eq_zero hg, add_zero, rootMultiplicity_mul (hr ▸ hdfg0), add_comm,
     Nat.sub_eq_iff_eq_add (Nat.succ_le_iff.2 ((rootMultiplicity_pos hf0).2 haf))] at hr'
   lia
-
 
 instance instNormalizationMonoid [NormalizationMonoid R] : NormalizationMonoid R[X] where
   normUnit p :=
@@ -447,6 +445,17 @@ theorem sub_mod (p₁ p₂ q : R[X]) : (p₁ - p₂) % q = p₁ % q - p₂ % q :
 theorem mul_mod (p₁ p₂ q : R[X]) : (p₁ * p₂) % q = (p₁ % q) * (p₂ % q) % q := by
   simp_rw [Polynomial.mod_def]
   apply Polynomial.mul_modByMonic
+
+protected theorem add_div (p₁ p₂ q : R[X]) : (p₁ + p₂) / q = p₁ / q + p₂ / q := by
+  simp only [div_def, add_divByMonic, mul_add]
+
+theorem mul_add_mod_of_degree_lt {d q r : R[X]} (h : r.degree < q.degree) :
+    (d * q + r) % q = r := by
+  simp [add_mod, mul_mod, mod_eq_self_iff (ne_zero_of_degree_gt h), h]
+
+theorem mul_add_div_of_degree_lt {d q r : R[X]} (h : r.degree < q.degree) :
+    (d * q + r) / q = d := by
+  simp [Polynomial.add_div, Polynomial.div_eq_zero_iff, ne_zero_of_degree_gt h, h]
 
 lemma eval_mod_eq_self_of_root {p q : R[X]} {x : R} (hx : eval x q = 0) :
     (p % q).eval x = p.eval x :=

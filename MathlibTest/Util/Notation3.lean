@@ -65,7 +65,6 @@ set_option pp.tagAppFns true
 #guard_msgs in #eval testTagAppFns ``Filter.eventually
 end
 
-
 -- Testing lambda expressions:
 notation3 "∀ᶠ' " f ", " p => Filter.eventually (fun x => (p : _ → _) x) f
 /-- info: ∀ᶠ' Filter.atTop, fun x ↦ x < 3 : Prop -/
@@ -113,9 +112,10 @@ notation3 "MyUnit'0" => (0 : MyUnit')
 /-- info: 0 : ℕ -/
 #guard_msgs in #check 0
 
-notation3 "%[" (x", "* => foldr (a b => a :: b) []) "]" => x
-/-- info: %[1, 2, 3] : List ℕ -/
-#guard_msgs in #check %[1, 2, 3]
+-- `%[...]` is core's auxiliary syntax for long list literals, so pick a free token here.
+notation3 "%%[" (x", "* => foldr (a b => a :: b) []) "]" => x
+/-- info: %%[1, 2, 3] : List ℕ -/
+#guard_msgs in #check %%[1, 2, 3]
 
 def foo (a : Nat) (f : Nat → Nat) := a + f a
 def bar (a b : Nat) := a * b
@@ -246,7 +246,6 @@ notation3 "δNat" => (default : Nat)
 #guard_msgs in #check (default : Nat)
 /-- info: δNat : ℕ -/
 #guard_msgs in #check @default Nat (Inhabited.mk 5)
-
 
 notation3 "(" "ignorez " "SVP" ")" => Sort _
 notation3 "Objet " "mathématique " "supérieur" => Type _

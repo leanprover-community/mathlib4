@@ -24,7 +24,6 @@ This file defines operations on two-sided ideals of a ring `R`.
   element  `x` is in the two-sided ideal spanned by `s` if and only if `x` is in the closure of
   `{a*y*b | a, b ∈ R, y ∈ s}` as an additive subgroup.
 
-
 - `TwoSidedIdeal.comap`: pullback of a two-sided ideal; defined as the preimage of a
   two-sided ideal.
 - `TwoSidedIdeal.map`: pushforward of a two-sided ideal; defined as the span of the image of a
@@ -270,13 +269,13 @@ instance leftModule : Module R I :=
   Function.Injective.module _ (coeAddMonoidHom I) Subtype.coe_injective fun _ _ ↦ rfl
 
 @[simp]
-lemma coe_smul {r : R} {x : I} : (r • x : R) = r * (x : R) := rfl
+lemma coe_smul {r : R} {x : I} : (r • x : I) = r * (x : R) := rfl
 
 instance rightModule : Module Rᵐᵒᵖ I :=
   Function.Injective.module _ (coeAddMonoidHom I) Subtype.coe_injective fun _ _ ↦ rfl
 
 @[simp]
-lemma coe_mop_smul {r : Rᵐᵒᵖ} {x : I} : (r • x : R) = (x : R) * r.unop := rfl
+lemma coe_mop_smul {r : Rᵐᵒᵖ} {x : I} : (r • x : I) = (x : R) * r.unop := rfl
 
 instance : SMulCommClass R Rᵐᵒᵖ I where
   smul_comm r s x := Subtype.ext <| smul_comm r s x.val
@@ -421,4 +420,4 @@ end Ideal
   invFun I := have := I.property; I.val.toTwoSided
   left_inv _ := by simp
   right_inv I := by simp
-  map_rel_iff' {I I'} := by simp [IsConcreteLE.le_iff]
+  map_rel_iff' {I I'} := by simp [le_iff_mem_imp_mem]

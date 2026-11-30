@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Module.Submodule.Defs
 public import Mathlib.Tactic.Abel
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ideals over a ring
 
@@ -24,7 +27,6 @@ Support right ideals, and two-sided ideals over non-commutative rings.
 -/
 
 @[expose] public section
-
 
 universe u v w
 

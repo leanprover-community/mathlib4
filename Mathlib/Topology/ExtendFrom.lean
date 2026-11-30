@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Separation.Regular
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Extending a function from a subset
 
@@ -24,7 +27,6 @@ it suffices that `f` converges within `A` at any point of `B`, provided that
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

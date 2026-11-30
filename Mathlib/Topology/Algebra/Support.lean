@@ -33,7 +33,6 @@ worth reconsidering namespacing the definitions here.
 
 @[expose] public section
 
-
 open Function Set Filter Topology
 
 variable {X α α' β γ δ M R : Type*}
@@ -245,6 +244,11 @@ theorem intro' (hK : IsCompact K) (h'K : IsClosed K) (hfK : ∀ x, x ∉ K → f
 theorem of_mulSupport_subset_isCompact [R1Space α] (hK : IsCompact K) (h : mulSupport f ⊆ K) :
     HasCompactMulSupport f :=
   hK.closure_of_subset h
+
+@[to_additive]
+theorem _root_.hasCompactMulSupport_mulIndicator {s : Set α} (hs : IsCompact (closure s)) :
+    HasCompactMulSupport (s.mulIndicator f) :=
+  hs.of_isClosed_subset isClosed_closure (closure_mono mulSupport_mulIndicator_subset)
 
 @[to_additive]
 theorem isCompact (hf : HasCompactMulSupport f) : IsCompact (mulTSupport f) := hf

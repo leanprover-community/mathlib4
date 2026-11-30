@@ -5,13 +5,16 @@ Authors: Oliver Nash
 -/
 module
 
-public import Mathlib.LinearAlgebra.Matrix.Block
-public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
 public import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
-public import Mathlib.LinearAlgebra.RootSystem.Irreducible
-public import Mathlib.LinearAlgebra.RootSystem.Reduced
 
+import Mathlib.LinearAlgebra.Matrix.Block
+import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
 import Mathlib.LinearAlgebra.Matrix.Dual
+import Mathlib.LinearAlgebra.RootSystem.Irreducible
+import Mathlib.LinearAlgebra.RootSystem.Reduced
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Realisations of Cartan Matrices
@@ -19,6 +22,7 @@ import Mathlib.LinearAlgebra.Matrix.Dual
 Let `R` be an integral domain of characteristic zero, and let `M` and `N` be `R`-modules in perfect
 pairing. Then, given vectors `r₁, r₂, …, rₗ` in `M` and `c₁, c₂, …, cₗ` in `N`, the following two
 propositions are equivalent:
+
 1. The vectors `rᵢ`, `cᵢ` are the simple roots and coroots of a finite, reduced, crystallographic
    root pairing (i.e., a reduced root datum except we do not require `R = ℤ`).
 2. The matrix `Aᵢⱼ = ⟨cⱼ, rᵢ⟩` is a finite-type Cartan matrix.
@@ -26,13 +30,14 @@ propositions are equivalent:
 The definition `RootPairing` formalises item 1 above. Here we introduce `CartanMatrix.Realisation`
 to formalise item 2.
 
-## Main definitions / results:
- * `CartanMatrix.Realisation`: the definition of a realisation of a Cartan matrix.
- * `CartanMatrix.Realisation.toRootPairing`: the root pairing defined by a realisation of a Cartan
-   matrix.
- * `Matrix.IsFiniteCartan.toRealisation`: a realisation associated to an invertible Cartan matrix.
- * `Matrix.IsFiniteCartan.toRootPairing`: a reduced, irreducible, crystallographic root system
-   associated to a Cartan matrix, with coefficients in any field of characteristic zero.
+## Main definitions and statements
+
+* `CartanMatrix.Realisation`: the definition of a realisation of a Cartan matrix.
+* `CartanMatrix.Realisation.toRootPairing`: the root pairing defined by a realisation of a Cartan
+  matrix.
+* `Matrix.IsFiniteCartan.toRealisation`: a realisation associated to an invertible Cartan matrix.
+* `Matrix.IsFiniteCartan.toRootPairing`: a reduced, irreducible, crystallographic root system
+  associated to a Cartan matrix, with coefficients in any field of characteristic zero.
 -/
 
 public noncomputable section

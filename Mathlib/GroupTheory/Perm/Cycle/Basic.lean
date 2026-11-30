@@ -5,11 +5,12 @@ Authors: Chris Hughes, Yaël Dillies
 -/
 module
 
-public import Mathlib.Algebra.Module.BigOperators
-public import Mathlib.GroupTheory.Perm.Basic
 public import Mathlib.GroupTheory.Perm.Finite
 public import Mathlib.GroupTheory.Perm.List
 public import Mathlib.GroupTheory.Perm.Sign
+
+import Mathlib.Algebra.Module.BigOperators
+import Mathlib.GroupTheory.Perm.Basic
 
 /-!
 # Cycles of a permutation
@@ -35,7 +36,6 @@ In the following, `f : Equiv.Perm β`.
 -/
 
 @[expose] public section
-
 
 open Equiv Function Finset
 
@@ -821,7 +821,6 @@ protected theorem IsCycleOn.countable (hs : f.IsCycleOn s) : s.Countable := by
   obtain rfl | ⟨a, ha⟩ := s.eq_empty_or_nonempty
   · exact Set.countable_empty
   · exact (Set.countable_range fun n : ℤ => (⇑(f ^ n) : α → α) a).mono fun y hy ↦ hs.2 ha hy
-
 
 end IsCycleOn
 

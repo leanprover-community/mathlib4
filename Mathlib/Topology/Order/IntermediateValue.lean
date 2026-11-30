@@ -49,7 +49,6 @@ intermediate value theorem, connected space, connected set
 
 public section
 
-
 open Filter OrderDual TopologicalSpace Function Set
 open scoped Topology Filter Interval
 
@@ -196,7 +195,6 @@ In this section we prove the following results:
   `Set.Ioi`, `Set.Iio`; note that this is false for non-complete orders: e.g., in `ℝ \ {0}`, the set
   of positive numbers cannot be represented as `Set.Ioi _`.
 -/
-
 
 /-- If a preconnected set contains endpoints of an interval, then it includes the whole interval. -/
 theorem IsPreconnected.Icc_subset {s : Set α} (hs : IsPreconnected s) {a b : α} (ha : a ∈ s)
@@ -577,7 +575,6 @@ In this section we prove several versions of the Intermediate Value Theorem for 
 continuous on an interval.
 -/
 
-
 variable {δ : Type*} [LinearOrder δ] [TopologicalSpace δ] [OrderClosedTopology δ]
 
 /-- **Intermediate Value Theorem** for continuous functions on closed intervals, case
@@ -871,11 +868,9 @@ theorem Continuous.strictMono_of_inj {f : α → δ}
     (hf_c.continuousOn.strictMonoOn_of_injOn_Icc' hcd.le hf_i.injOn).imp
       (hf_c.strictMonoOn_of_inj_rigidity hf_i hcd)
       (hf_c.strictMonoOn_of_inj_rigidity (δ := δᵒᵈ) hf_i hcd)
-  cases subsingleton_or_nontrivial α with
-  | inl h => exact Or.inl <| Subsingleton.strictMono f
-  | inr h =>
-    obtain ⟨a, b, hab⟩ := exists_pair_lt α
-    exact H hab
+  nontriviality α
+  obtain ⟨a, b, hab⟩ := exists_pair_lt α
+  exact H hab
 
 /-- Every continuous injective `f : (a, b) → δ` is strictly monotone
 or antitone (increasing or decreasing). -/

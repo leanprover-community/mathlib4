@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bundled affine maps between convex spaces
 
@@ -77,7 +80,6 @@ def const (y : Y) : ConvexSpace.AffineMap R X Y where
   toFun _ := y
 
 end ConvexSpace.AffineMap
-
 
 namespace StdSimplex
 

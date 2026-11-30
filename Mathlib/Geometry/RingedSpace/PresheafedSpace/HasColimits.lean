@@ -10,6 +10,9 @@ public import Mathlib.Topology.Sheaves.Limits
 
 import Mathlib.Topology.Category.TopCat.Limits.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `PresheafedSpace C` has colimits.
 
@@ -34,7 +37,6 @@ The limit of this diagram then constitutes the colimit presheaf.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

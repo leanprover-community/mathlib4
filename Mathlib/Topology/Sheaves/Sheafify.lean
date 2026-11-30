@@ -22,7 +22,8 @@ via `stalkToFiber` which evaluates a germ of a dependent function at a point.
 We construct a morphism `toSheafify` from a presheaf to (the underlying presheaf of)
 its sheafification, given by sending a section to its collection of germs.
 
-## Future work
+## TODO
+
 Show that the map induced on stalks by `toSheafify` is the inverse of `stalkToFiber`.
 
 Show sheafification is a functor from presheaves to sheaves,
@@ -33,7 +34,6 @@ following <https://stacks.math.columbia.edu/tag/007X>.
 @[expose] public section
 
 assert_not_exists CommRingCat
-
 
 universe v u
 

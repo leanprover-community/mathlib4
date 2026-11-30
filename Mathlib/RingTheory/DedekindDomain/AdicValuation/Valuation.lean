@@ -21,12 +21,14 @@ Given a Dedekind domain `R` of Krull dimension 1 and a maximal ideal `v` of `R`,
 We prove several properties of this valuation, including the existence of uniformizers.
 
 ## Main definitions
+
 - `IsDedekindDomain.HeightOneSpectrum.intValuation v` is the `v`-adic valuation on `R`.
 - `IsDedekindDomain.HeightOneSpectrum.valuation v` is the `v`-adic valuation on `K`.
 - `IsDedekindDomain.HeightOneSpectrum.adicAbv v` is the `v`-adic absolute value on `K` defined as
   `b` raised to negative `v`-adic valuation, for some `b` in `ℝ≥0`.
 
 ## Main results
+
 - `IsDedekindDomain.HeightOneSpectrum.intValuation_le_one` : The `v`-adic valuation on `R` is
   bounded above by 1.
 - `IsDedekindDomain.HeightOneSpectrum.intValuation_lt_one_iff_dvd` : The `v`-adic valuation of
@@ -44,14 +46,17 @@ We prove several properties of this valuation, including the existence of unifor
   `v`-adic valuation `WithZero.exp (-1)`.
 
 ## Implementation notes
+
 We are only interested in Dedekind domains with Krull dimension 1.
 
 ## References
+
 * [G. J. Janusz, *Algebraic Number Fields*][janusz1996]
 * [J.W.S. Cassels, A. Fröhlich, *Algebraic Number Theory*][cassels1967algebraic]
 * [J. Neukirch, *Algebraic Number Theory*][Neukirch1992]
 
 ## Tags
+
 dedekind domain, dedekind ring, adic valuation
 -/
 
@@ -266,7 +271,7 @@ theorem intValuation_exists_uniformizer :
   have hlt : v.asIdeal ^ 2 < v.asIdeal := by
     rw [← Ideal.dvdNotUnit_iff_lt]
     exact ⟨v.ne_bot, v.asIdeal, Ideal.isUnit_iff.not.mpr v.isPrime.ne_top, sq v.asIdeal⟩
-  obtain ⟨π, mem, notMem⟩ := IsConcreteLE.exists_of_lt hlt
+  obtain ⟨π, mem, notMem⟩ := exists_mem_notMem_of_lt hlt
   have hπ : Associates.mk (Ideal.span {π}) ≠ 0 := by
     rw [Associates.mk_ne_zero']
     intro h
@@ -649,6 +654,11 @@ def adicAbv : AbsoluteValue K ℝ where
 theorem isNonarchimedean_adicAbv : IsNonarchimedean (α := K) (v.adicAbv hb) :=
   isNonarchimedean_adicAbvDef v hb
 
+theorem adicAbv_apply : v.adicAbv hb x = toNNReal (ne_zero_of_lt hb) (v.valuation K x) := rfl
+
+theorem adicAbv_lt_one_iff : v.adicAbv hb x < 1 ↔ v.valuation K x < 1 := by
+  simpa [adicAbv_apply] using toNNReal_lt_one_iff hb
+
 /-- The `v`-adic absolute value of `r / s : K` is the absolute value of `r` divided by the absolute
 value of `s`. -/
 theorem adicAbv_of_mk' {s : nonZeroDivisors R} :
@@ -670,6 +680,23 @@ theorem adicAbv_coe_lt_one_iff : v.adicAbv hb (algebraMap R K r) < 1 ↔ r ∈ v
 theorem adicAbv_coe_eq_one_iff : v.adicAbv hb (algebraMap R K r) = 1 ↔ r ∉ v.asIdeal := by
   rw [adicAbv_of_algebraMap]
   exact intAdicAbv_eq_one_iff v hb r
+
+/-- An absolute value that is `1` on the `v`-adic units and takes the value `b⁻¹` at a uniformizer
+of `v` is the `v`-adic absolute value with base `b`. -/
+theorem eq_adicAbv_of_apply_uniformizer {f : AbsoluteValue K ℝ}
+    (h : ∀ x, v.adicAbv hb x = 1 → f x = 1) {π : R} (hπ : v.intValuation π = exp (-1))
+    (hfπ : f (algebraMap R K π) = (b : ℝ)⁻¹) :
+    f = v.adicAbv hb := by
+  ext x
+  rcases eq_or_ne x 0 with rfl | hx
+  · simp
+  have hxv : v.valuation K x ≠ 0 := (v.valuation K).ne_zero_iff.mpr hx
+  have hb₀ : (0 : ℝ) < b := zero_lt_one.trans (mod_cast hb)
+  have := h (x * algebraMap R K π ^ log (v.valuation K x)) <| by
+    simp [adicAbv_apply, valuation_of_algebraMap, hπ, toNNReal_neg_apply, hxv,
+      mul_inv_cancel₀ (zpow_pos hb₀ _).ne']
+  rw [map_mul, map_zpow₀, hfπ, inv_zpow', zpow_neg, mul_inv_eq_one₀ (zpow_pos hb₀ _).ne'] at this
+  simp [this, adicAbv_apply, toNNReal_neg_apply _ hxv]
 
 end AbsoluteValue
 
