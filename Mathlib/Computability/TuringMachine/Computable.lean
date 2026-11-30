@@ -1091,11 +1091,12 @@ theorem TM2ComputableInPolyTime.comp
   rcases Classical.em (IsEmpty βΓ) with hE | hNE
   · exact compEmpty_machine h1 h2
   · have hNE' : Nonempty βΓ := not_isEmpty_iff.mp hNE
-    have : Finite βΓ :=
-      Finite.of_fintype βΓ
-        (Fintype.ofEquiv (h2.toTM2ComputableAux.tm.Γ h2.toTM2ComputableAux.tm.k₀)
-          h2.toTM2ComputableAux.inputAlphabet)
-    exact PolyTimeGen.tm2CompPolyGen hNE' ⟨h1⟩ ⟨h2⟩
+    have : Fintype βΓ :=
+      Fintype.ofEquiv (h2.toTM2ComputableAux.tm.Γ h2.toTM2ComputableAux.tm.k₀)
+        h2.toTM2ComputableAux.inputAlphabet
+    exact @PolyTimeGen.tm2CompPolyGen (α := α) (β := β) (γ := γ) (Γα := αΓ)
+      (Γ := βΓ) (Γγ := γΓ) (ea := eα) (eb := eβ) (ec := eγ) (f := f) (g := g)
+      _ hNE' ⟨h1⟩ ⟨h2⟩
 
 end CompPolyTime
 
