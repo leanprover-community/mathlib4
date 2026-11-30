@@ -646,6 +646,7 @@ protected theorem ext' {f₁ f₂ : Filter α}
     (h : ∀ p : α → Prop, (∀ᶠ x in f₁, p x) ↔ ∀ᶠ x in f₂, p x) : f₁ = f₂ :=
   Filter.ext <| Set.ofPred_bijective.surjective.forall.mpr h
 
+@[gcongr]
 theorem Eventually.filter_mono {f₁ f₂ : Filter α} (h : f₁ ≤ f₂) {p : α → Prop}
     (hp : ∀ᶠ x in f₂, p x) : ∀ᶠ x in f₁, p x :=
   h hp
@@ -981,6 +982,7 @@ theorem eventuallyEq_iff_exists_mem {l : Filter α} {f g : α → β} :
     f =ᶠ[l] g ↔ ∃ s ∈ l, EqOn f g s :=
   eventually_iff_exists_mem
 
+@[gcongr]
 theorem EventuallyEq.filter_mono {l l' : Filter α} {f g : α → β} (h₁ : f =ᶠ[l] g) (h₂ : l' ≤ l) :
     f =ᶠ[l'] g :=
   h₂ h₁
@@ -1190,6 +1192,10 @@ theorem eventuallyEq_iff_all_subsets {f g : α → β} {l : Filter α} :
 section LE
 
 variable [LE β] {l : Filter α}
+
+@[to_dual self, gcongr]
+theorem EventuallyLE.filter_mono {l' : Filter α} (hl : l' ≤ l) (h : f ≤ᶠ[l] g) : f ≤ᶠ[l'] g :=
+  Eventually.filter_mono hl h
 
 @[to_dual self (reorder := f g, f' g', hf hg)]
 theorem EventuallyLE.congr {f f' g g' : α → β} (H : f ≤ᶠ[l] g) (hf : f =ᶠ[l] f') (hg : g =ᶠ[l] g') :
