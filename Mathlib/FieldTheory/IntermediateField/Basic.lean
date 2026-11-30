@@ -251,7 +251,7 @@ end InheritedLemmas
 
 theorem natCast_mem (n : ℕ) : (n : L) ∈ S := by simp
 
-instance instSMulMemClass : SMulMemClass (IntermediateField K L) K L where
+instance instSMulMemClass : SMulMemClass (IntermediateField K L) K where
   smul_mem := fun _ _ hx ↦ IntermediateField.smul_mem _ hx
 
 end IntermediateField

@@ -62,7 +62,7 @@ theorem mem_mk (s : Subsemiring A) (h) (x) : x ∈ Subalgebra.mk (R := R) s h �
 `SMulMemClass`. -/
 @[simps]
 protected def ofClass {S R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
-    [SetLike S A] [SubsemiringClass S A] [SMulMemClass S R A] (s : S) :
+    [SetLike S A] [SubsemiringClass S A] [SMulMemClass S R] (s : S) :
     Subalgebra R A where
   carrier := s
   add_mem' := add_mem
@@ -125,12 +125,12 @@ theorem copy_eq (S : Subalgebra R A) (s : Set A) (hs : s = ↑S) : S.copy s hs =
 
 variable (S : Subalgebra R A)
 
-instance instSMulMemClass : SMulMemClass (Subalgebra R A) R A where
+instance instSMulMemClass : SMulMemClass (Subalgebra R A) R where
   smul_mem {S} r x hx := (Algebra.smul_def r x).symm ▸ mul_mem (S.algebraMap_mem' r) hx
 
 @[simp, aesop safe (rule_sets := [SetLike]), membership .]
 theorem _root_.algebraMap_mem {S R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
-    [SetLike S A] [OneMemClass S A] [SMulMemClass S R A] (s : S) (r : R) :
+    [SetLike S A] [OneMemClass S A] [SMulMemClass S R] (s : S) (r : R) :
     algebraMap R A r ∈ s :=
   Algebra.algebraMap_eq_smul_one (A := A) r ▸ SMulMemClass.smul_mem r (one_mem s)
 
@@ -471,7 +471,7 @@ end Subalgebra
 namespace SubalgebraClass
 
 variable {S R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
-variable [SetLike S A] [SubsemiringClass S A] [hSR : SMulMemClass S R A] (s : S)
+variable [SetLike S A] [SubsemiringClass S A] [hSR : SMulMemClass S R] (s : S)
 
 instance (priority := 75) toAlgebra : Algebra R s where
   algebraMap := {

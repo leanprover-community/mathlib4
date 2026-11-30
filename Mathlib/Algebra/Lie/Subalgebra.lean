@@ -76,7 +76,7 @@ instance : AddSubgroupClass (LieSubalgebra R L) L where
   zero_mem L' := L'.zero_mem'
   neg_mem {L'} x hx := show -x ∈ (L' : Submodule R L) from neg_mem hx
 
-instance : SMulMemClass (LieSubalgebra R L) R L where
+instance : SMulMemClass (LieSubalgebra R L) R where
   smul_mem {s} := SMulMemClass.smul_mem (s := s.toSubmodule)
 
 /-- A Lie subalgebra forms a new Lie ring. -/
