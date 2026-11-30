@@ -93,6 +93,9 @@ theorem of_ringEquiv (e : K ≃+* L) [NumberField K] : NumberField L :=
     to_finiteDimensional := (.ofClass e : K ≃ₗ[ℚ] L).finiteDimensional
   }
 
+instance of_isQuadraticExtension [CharZero K] [Algebra.IsQuadraticExtension ℚ K] :
+    NumberField K where
+
 /-- The ring of integers (or number ring) corresponding to a number field
 is the integral closure of ℤ in the number field.
 
@@ -121,7 +124,6 @@ instance : Algebra (𝓞 K) K := inferInstanceAs _
 
 instance : IsTorsionFree (𝓞 K) K :=
   inferInstanceAs (IsTorsionFree (integralClosure _ _) _)
-
 
 instance {L : Type*} [Ring L] [Algebra K L] : IsScalarTower (𝓞 K) K L :=
   inferInstanceAs (IsScalarTower (integralClosure _ _) K L)
@@ -442,6 +444,9 @@ theorem mem_span_integralBasis {x : K} :
 
 theorem RingOfIntegers.rank : Module.finrank ℤ (𝓞 K) = Module.finrank ℚ K :=
   IsIntegralClosure.rank ℤ ℚ K (𝓞 K)
+
+instance [Algebra.IsQuadraticExtension ℚ K] : Algebra.IsQuadraticExtension ℤ (𝓞 K) where
+  finrank_eq_two' := by rw [RingOfIntegers.rank, Algebra.IsQuadraticExtension.finrank_eq_two]
 
 end NumberField
 

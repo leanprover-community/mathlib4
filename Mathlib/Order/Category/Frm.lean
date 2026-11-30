@@ -20,7 +20,6 @@ This file defines `Frm`, the category of frames.
 
 @[expose] public section
 
-
 universe u
 
 open CategoryTheory Order
@@ -152,7 +151,7 @@ instance hasForgetToLat : HasForget₂ Frm Lat where
 /-- Constructs an isomorphism of frames from an order isomorphism between them. -/
 @[simps]
 def Iso.mk {α β : Frm.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toFrameHom
+  inv := ofHom e.symm.toFrameHom
 
 end Frm

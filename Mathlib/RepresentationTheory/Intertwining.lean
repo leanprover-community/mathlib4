@@ -273,14 +273,14 @@ def prod (f : IntertwiningMap ρ σ) (g : IntertwiningMap ρ τ) : IntertwiningM
 
 @[simp]
 protected lemma fst_comp_prod (f : IntertwiningMap ρ σ) (g : IntertwiningMap ρ τ) :
-    (fst A σ τ).comp (prod f g) = f := IntertwiningMap.ext <| LinearMap.fst_prod _ _
+    (fst A σ τ).comp (prod f g) = f := IntertwiningMap.ext <| LinearMap.fst_comp_prod _ _
 
 @[deprecated (since := "2026-11-30")]
 alias fst_prod := Representation.IntertwiningMap.fst_comp_prod
 
 @[simp]
 protected lemma snd_comp_prod (f : IntertwiningMap ρ σ) (g : IntertwiningMap ρ τ) :
-    (snd A σ τ).comp (prod f g) = g := IntertwiningMap.ext <| LinearMap.snd_prod _ _
+    (snd A σ τ).comp (prod f g) = g := IntertwiningMap.ext <| LinearMap.snd_comp_prod _ _
 
 @[deprecated (since := "2026-11-30")]
 alias snd_prod := Representation.IntertwiningMap.snd_comp_prod
