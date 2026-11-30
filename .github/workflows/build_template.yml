@@ -729,15 +729,16 @@ jobs:
           mapfile -d '' -t files < ../weekly-lints/changed-files
           for file in "${files[@]}"; do
             echo "Checking ${file}"
-            # Keep only the messages of the linters in `linter.weeklyLintSet`.
+            # `linter.style.docStringVerso` is turned off, as it is too noisy for now.
+            # Keep only the messages of the other linters in `linter.weeklyLintSet`.
             # Some of these log plain warnings without a linter kind (e.g. `verifyGrindOnly`), so keep
             # all warnings too: the build passed with `--wfail`, so these come from the weekly linters.
             # A file that takes too long is reported as a failure, so that it does not hold up the
             # other files (and the `final` job, which needs this job).
-            timeout 5m lake lean "${file}" -- --json -Dweak.linter.weeklyLintSet=true |
+            timeout 5m lake lean "${file}" -- --json -Dweak.linter.weeklyLintSet=true \
+                -Dweak.linter.style.docStringVerso=false |
               jq -cR --arg file "${file}" 'fromjson?
                 | select((.kind | IN("linter.tacticAnalysis.mergeWithGrind",
-                                     "linter.style.docStringVerso",
                                      "linter.tacticAnalysis.verifyGrindOnly"))
                          or .severity == "warning")
                 | (.kind // "[anonymous]") as $kind
