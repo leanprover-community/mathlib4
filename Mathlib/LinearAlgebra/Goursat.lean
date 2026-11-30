@@ -109,11 +109,11 @@ lemma goursat : ∃ (M' : Submodule R M) (N' : Submodule R N) (M'' : Submodule R
   let L' : Submodule R (M' × N') := LinearMap.range (P.prod Q)
   have hL₁' : Surjective (Prod.fst ∘ L'.subtype) := by
     simp only [← coe_fst (R := R), ← coe_comp, ← range_eq_top, LinearMap.range_comp, range_subtype]
-    simpa only [L', ← LinearMap.range_comp, fst_prod, range_eq_top] using
+    simpa only [L', ← LinearMap.range_comp, LinearMap.fst_comp_prod, range_eq_top] using
       (LinearMap.fst ..).submoduleMap_surjective L
   have hL₂' : Surjective (Prod.snd ∘ L'.subtype) := by
     simp only [← coe_snd (R := R), ← coe_comp, ← range_eq_top, LinearMap.range_comp, range_subtype]
-    simpa only [L', ← LinearMap.range_comp, snd_prod, range_eq_top] using
+    simpa only [L', ← LinearMap.range_comp, LinearMap.snd_comp_prod, range_eq_top] using
       (LinearMap.snd ..).submoduleMap_surjective L
   obtain ⟨e, he⟩ := goursat_surjective hL₁' hL₂'
   use M', N', L'.goursatFst, L'.goursatSnd, e
