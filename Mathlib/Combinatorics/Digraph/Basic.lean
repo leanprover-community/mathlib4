@@ -91,8 +91,9 @@ instance {V : Type*} (adj : V → V → Bool) : DecidableRel (Digraph.mk' adj).A
 instance {V : Type*} [Fintype V] [DecidableEq V] : Fintype (Digraph V) := by
   refine Fintype.ofBijective (fun p : {p : (V → Bool) × (V → V → Bool) //
     ∀ v w, p.2 v w → p.1 v ∧ p.1 w} =>
-      (⟨{v | p.1.1 v}, fun v w => p.1.2 v w,
-        fun {v w} h => (p.2 v w h).1, fun {v w} h => (p.2 v w h).2⟩ : Digraph V)) ⟨?_, ?_⟩
+      (⟨{v | p.val.1 v}, fun v w => p.val.2 v w,
+        fun {v w} h => (p.property v w h).1, fun {v w} h => (p.property v w h).2⟩ : Digraph V))
+      ⟨?_, ?_⟩
   · rintro ⟨⟨_, _⟩, _⟩ ⟨⟨_, _⟩, _⟩ _
     simp_all [Digraph.mk.injEq, funext_iff, Set.ext_iff, Bool.coe_iff_coe]
   · classical
@@ -311,7 +312,8 @@ instance : SDiff G.SpanningSubgraph where
 
 instance : CompleteAtomicBooleanAlgebra G.SpanningSubgraph := fast_instance% by
   apply Function.Injective.completeAtomicBooleanAlgebra
-    (fun (H : G.SpanningSubgraph) (e : {e : V × V // G.Adj e.1 e.2}) ↦ H.val.Adj e.1.1 e.1.2) <;>
+    (fun (H : G.SpanningSubgraph) (e : {e : V × V // G.Adj e.1 e.2}) ↦
+      H.val.Adj e.val.1 e.val.2) <;>
     simp [SpanningSubgraph, Function.Injective, funext_iff, Subtype.ext_iff, Digraph.ext_iff,
       Pi.le_def, le_Prop_eq, lt_iff_le_not_ge, Subtype.forall, Prod.forall, SupSet.sSup,
       InfSet.sInf, Top.top, Bot.bot, Compl.compl, HImp.himp, HNot.hnot, SDiff.sdiff, Max.max,
