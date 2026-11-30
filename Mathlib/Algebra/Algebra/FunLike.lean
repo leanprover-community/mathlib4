@@ -5,12 +5,13 @@ Authors: Moritz Doll
 -/
 module
 
-public import Mathlib.Algebra.Ring.FunLike
 public import Mathlib.Algebra.Algebra.Pi
+public import Mathlib.Algebra.Module.FunLike
+public import Mathlib.Algebra.Ring.FunLike
 
-/-! # Algebra map `FunLike` class
-In this file we define the type class `IsAlgebraApply` that states that the `algebraMap` on a
-`FunLike` type class is inherited from the `algebraMap` of the function type.
+/-! # `FunLike` classes between algebras
+In this file we prove that for `FunLike F α β`, `r : R`, and `x : α`, the `algebraMap R F r x`
+is given by `algebraMap R β r`.
 
 We also define the coercion and evaluation as algebra homomorphisms.
 -/
@@ -19,28 +20,27 @@ public section
 
 variable {R F α β : Type*}
 
-section Def
+variable [FunLike F α β] [CommSemiring R] [Semiring F] [Semiring β] [Algebra R F] [Algebra R β]
 
-class IsAlgebraApply (R F : Type*) {α β : Type*} [FunLike F α β] [CommSemiring R] [Semiring F]
-    [Semiring β] [Algebra R F] [Algebra R β] where
-  algebraMap_apply (r : R) (x : α) : algebraMap R F r x = algebraMap R (α → β) r x := by intros; rfl
+section IsApply
 
-@[simp, grind =]
-alias algebraMap_apply := IsAlgebraApply.algebraMap_apply
+variable [IsOneApply F] [IsSMulApply R F]
 
-end Def
+@[simp]
+theorem algebraMap_apply (r : R) (x : α) : algebraMap R F r x = algebraMap R β r := by
+  grind [Algebra.algebraMap_eq_smul_one]
+
+@[simp, norm_cast]
+theorem FunLike.coe_algebraMap (r : R) : algebraMap R F r = algebraMap R (α → β) r := by
+  ext; simp [Algebra.algebraMap_eq_smul_one]
+
+end IsApply
 
 namespace FunLike
 
-variable [FunLike F α β] [CommSemiring R] [Semiring F] [Semiring β] [Algebra R F] [Algebra R β]
-
-@[simp, norm_cast]
-theorem coe_algebraMap [IsAlgebraApply R F] (r : R) :
-    algebraMap R F r = algebraMap R (α → β) r := by ext; simp
-
 section AlgHom
 
-variable [IsZeroApply F] [IsOneApply F] [IsAddApply F] [IsMulApply F] [IsAlgebraApply R F]
+variable [IsZeroApply F] [IsOneApply F] [IsAddApply F] [IsMulApply F] [IsSMulApply R F]
 
 variable (R F) in
 /-- Coercion as an algebra homomorphism. -/
@@ -59,23 +59,22 @@ theorem coeAlgHom_apply (f : F) : coeAlgHom R F f = f := rfl
 @[norm_cast]
 theorem coe_coeAlgHom : (coeAlgHom R F : F → α → β) = DFunLike.coe := rfl
 
-theorem coeAlgHom_injective : Function.Injective (coeAlgHom R F) := by
-  rw [coe_coeAlgHom]
-  exact DFunLike.coe_injective
+@[simp, norm_cast]
+theorem toRingHom_coeAlgHom : (coeAlgHom R F : F →+* α → β) = coeRingHom F := rfl
+
+@[simp, norm_cast]
+theorem toLinearMap_coeAlgHom : (coeAlgHom R F : F →ₗ[R] α → β) = coeLinearMap R F := rfl
 
 variable (R F) in
 /-- Evaluation as an algebra homomorphism. -/
-@[expose]
-def evalAlgHom (x : α) : F →ₐ[R] β where
-  toFun f := f x
-  map_zero' := by simp
-  map_one' := by simp
-  map_add' := by simp
-  map_mul' := by simp
-  commutes' := by simp
+@[expose, simps!]
+def evalAlgHom (x : α) : F →ₐ[R] β := (Pi.evalAlgHom R _ x).comp (coeAlgHom R F)
 
-@[simp]
-theorem evalAlgHom_apply (x : α) (f : F) : evalAlgHom R F x f = f x := rfl
+@[simp, norm_cast]
+theorem toRingHom_evalAlgHom (x : α) : (evalAlgHom R F x : F →+* β) = evalRingHom F x := rfl
+
+@[simp, norm_cast]
+theorem toLinearMap_evalAlgHom (x : α) : (evalAlgHom R F x : F →ₗ[R] β) = evalLinearMap R F x := rfl
 
 end AlgHom
 
