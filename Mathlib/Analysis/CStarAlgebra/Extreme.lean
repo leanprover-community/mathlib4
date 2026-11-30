@@ -63,9 +63,9 @@ theorem star_self_conjugate_eq_self_of_mem_extremePoints_unitClosedBall {a : A}
     are bounded between `0` and `1`). -/
     calc
       _ = ‖(2 : ℝ) • abs a - abs a * abs a‖ := by
-        simp_rw [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _), sq, ← CStarRing.norm_star_mul_self]
-        simp only [star_sub, star_smul, star_mul, mul_sub, mul_smul_comm, sub_mul, smul_mul_assoc]
-        simp [abs_nonneg a |>.star_eq, mul_assoc, ← mul_assoc _ a, ← abs_mul_abs]
+        simp [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _), sq, ← CStarRing.norm_star_mul_self,
+          star_sub, star_smul, star_trivial, star_mul, abs_nonneg a |>.star_eq, mul_sub,
+          mul_smul_comm, sub_mul, smul_mul_assoc, ← abs_mul_abs, mul_assoc, ← mul_assoc _ a]
       _ = ‖cfcₙ (fun x : ℝ ↦ 2 * x - x * x) (abs a)‖ := by
         rw [cfcₙ_sub _ _, cfcₙ_const_mul _ _, cfcₙ_mul _ _, cfcₙ_id' ℝ (abs a)]
       _ ≤ 1 := norm_cfcₙ_le fun x hx ↦ by
