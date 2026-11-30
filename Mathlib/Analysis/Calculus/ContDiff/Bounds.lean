@@ -75,7 +75,7 @@ theorem ContinuousLinearMap.norm_iteratedFDerivWithin_le_of_bilinear_aux {Du Eu 
           congr 1
           apply Finset.sum_congr rfl fun i hi => ?_
           rw [Nat.succ_sub (Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)),
-            ← norm_iteratedFDerivWithin_fderivWithin hs hx]
+            ← norm_iteratedFDerivWithin_fderivWithin (hs.uniqueDiffNear hx)]
     have I2 :
         ‖iteratedFDerivWithin 𝕜 n (fun y : Du => B.precompL Du (fderivWithin 𝕜 f s y) (g y)) s x‖ ≤
         ‖B‖ * ∑ i ∈ Finset.range (n + 1), n.choose i * ‖iteratedFDerivWithin 𝕜 (i + 1) f s x‖ *
@@ -93,7 +93,7 @@ theorem ContinuousLinearMap.norm_iteratedFDerivWithin_le_of_bilinear_aux {Du Eu 
         _ = _ := by
           congr 1
           apply Finset.sum_congr rfl fun i _ => ?_
-          rw [← norm_iteratedFDerivWithin_fderivWithin hs hx]
+          rw [← norm_iteratedFDerivWithin_fderivWithin (hs.uniqueDiffNear hx)]
     have J : iteratedFDerivWithin 𝕜 n
         (fun y : Du => fderivWithin 𝕜 (fun y : Du => B (f y) (g y)) s y) s x =
           iteratedFDerivWithin 𝕜 n (fun y => B.precompR Du (f y)
@@ -101,14 +101,15 @@ theorem ContinuousLinearMap.norm_iteratedFDerivWithin_le_of_bilinear_aux {Du Eu 
       apply iteratedFDerivWithin_congr (fun y hy => ?_) hx
       exact B.fderivWithin_of_bilinear (hf.differentiableOn (by positivity) y hy)
         (hg.differentiableOn (by positivity) y hy) (hs y hy)
-    rw [← norm_iteratedFDerivWithin_fderivWithin hs hx, J]
+    rw [← norm_iteratedFDerivWithin_fderivWithin (hs.uniqueDiffNear hx), J]
     have A : ContDiffOn 𝕜 n (fun y => B.precompR Du (f y) (fderivWithin 𝕜 g s y)) s :=
       (B.precompR Du).isBoundedBilinearMap.contDiff.comp₂_contDiffOn
         (hf.of_le (Nat.cast_le.2 (Nat.le_succ n))) (hg.fderivWithin hs In)
     have A' : ContDiffOn 𝕜 n (fun y => B.precompL Du (fderivWithin 𝕜 f s y) (g y)) s :=
       (B.precompL Du).isBoundedBilinearMap.contDiff.comp₂_contDiffOn (hf.fderivWithin hs In)
         (hg.of_le (Nat.cast_le.2 (Nat.le_succ n)))
-    rw [fun_iteratedFDerivWithin_add_apply (A.contDiffWithinAt hx) (A'.contDiffWithinAt hx) hs hx]
+    rw [fun_iteratedFDerivWithin_add_apply (A.contDiffWithinAt hx) (A'.contDiffWithinAt hx)
+      (hs.uniqueDiffNear hx)]
     apply (norm_add_le _ _).trans ((add_le_add I1 I2).trans (le_of_eq ?_))
     simp_rw [← mul_add, mul_assoc]
     congr 1
@@ -172,19 +173,19 @@ theorem ContinuousLinearMap.norm_iteratedFDerivWithin_le_of_bilinear (B : E →L
       ((hg.of_le hn).comp_continuousLinearMap (isoD : Du →L[𝕜] D))
   have Nfu : ∀ i, ‖iteratedFDerivWithin 𝕜 i fu su xu‖ = ‖iteratedFDerivWithin 𝕜 i f s x‖ := by
     intro i
-    rw [LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_left _ _ hsu hxu]
+    rw [LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_left _ _ (hsu.uniqueDiffNear hxu)]
     rw [LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_right _ _ hs, xu_x]
     rwa [← xu_x] at hx
   have Ngu : ∀ i, ‖iteratedFDerivWithin 𝕜 i gu su xu‖ = ‖iteratedFDerivWithin 𝕜 i g s x‖ := by
     intro i
-    rw [LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_left _ _ hsu hxu]
+    rw [LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_left _ _ (hsu.uniqueDiffNear hxu)]
     rw [LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_right _ _ hs, xu_x]
     rwa [← xu_x] at hx
   have NBu :
     ‖iteratedFDerivWithin 𝕜 n (fun y => Bu (fu y) (gu y)) su xu‖ =
       ‖iteratedFDerivWithin 𝕜 n (fun y => B (f y) (g y)) s x‖ := by
     rw [Bu_eq]
-    rw [LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_left _ _ hsu hxu]
+    rw [LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_left _ _ (hsu.uniqueDiffNear hxu)]
     rw [LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_right _ _ hs, xu_x]
     rwa [← xu_x] at hx
   -- state the bound for the lifted objects, and deduce the original bound from it.
@@ -377,7 +378,7 @@ theorem norm_iteratedFDerivWithin_comp_le_aux {Fu Gu : Type u} [NormedAddCommGro
     · intro j hj
       have : ‖iteratedFDerivWithin 𝕜 j (fderivWithin 𝕜 g t) t (f x)‖ =
           ‖iteratedFDerivWithin 𝕜 (j + 1) g t (f x)‖ := by
-        rw [iteratedFDerivWithin_succ_eq_comp_right ht (hst hx), comp_apply,
+        rw [iteratedFDerivWithin_succ_eq_comp_right (ht.uniqueDiffNear (hst hx)), comp_apply,
           LinearIsometryEquiv.norm_map]
       rw [this]
       exact hC (j + 1) (add_le_add (hj.trans hi) le_rfl)
@@ -388,12 +389,12 @@ theorem norm_iteratedFDerivWithin_comp_le_aux {Fu Gu : Type u} [NormedAddCommGro
     intro i
     have : ‖iteratedFDerivWithin 𝕜 (n - i + 1) f s x‖ ≤ D ^ (n - i + 1) :=
       hD (n - i + 1) (by simp) (Nat.succ_le_succ tsub_le_self)
-    simpa [iteratedFDerivWithin_succ_eq_comp_right hs hx]
+    simpa [iteratedFDerivWithin_succ_eq_comp_right (hs.uniqueDiffNear hx)]
   -- Now put these together: first, notice that we have to bound `D^n (g' ∘ f ⬝ f')`.
   calc
     ‖iteratedFDerivWithin 𝕜 (n + 1) (g ∘ f) s x‖ =
         ‖iteratedFDerivWithin 𝕜 n (fun y : E => fderivWithin 𝕜 (g ∘ f) s y) s x‖ := by
-      rw [iteratedFDerivWithin_succ_eq_comp_right hs hx, comp_apply,
+      rw [iteratedFDerivWithin_succ_eq_comp_right (hs.uniqueDiffNear hx), comp_apply,
         LinearIsometryEquiv.norm_map]
     _ = ‖iteratedFDerivWithin 𝕜 n (fun y : E => ContinuousLinearMap.compL 𝕜 E Fu Gu
         (fderivWithin 𝕜 g t (f y)) (fderivWithin 𝕜 f s y)) s x‖ := by
@@ -469,11 +470,11 @@ theorem norm_iteratedFDerivWithin_comp_le {g : F → G} {f : E → F} {n : ℕ} 
     isoG.symm.contDiff.comp_contDiffOn
       ((hg.of_le hn).comp_continuousLinearMap (isoF : Fu →L[𝕜] F))
   have Nfu : ∀ i, ‖iteratedFDerivWithin 𝕜 i fu s x‖ = ‖iteratedFDerivWithin 𝕜 i f s x‖ := fun i ↦ by
-    rw [LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_left _ _ hs hx]
+    rw [LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_left _ _ (hs.uniqueDiffNear hx)]
   simp_rw [← Nfu] at hD
   have Ngu : ∀ i,
       ‖iteratedFDerivWithin 𝕜 i gu tu (fu x)‖ = ‖iteratedFDerivWithin 𝕜 i g t (f x)‖ := fun i ↦ by
-    rw [LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_left _ _ htu (hstu hx)]
+    rw [LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_left _ _ (htu.uniqueDiffNear (hstu hx))]
     rw [LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_right _ _ ht, Ffu]
     rw [Ffu]
     exact hst hx
@@ -484,7 +485,7 @@ theorem norm_iteratedFDerivWithin_comp_le {g : F → G} {f : E → F} {n : ℕ} 
       ext x
       simp only [fu, gu, comp_apply,
         LinearIsometryEquiv.apply_symm_apply]
-    rw [this, LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_left _ _ hs hx]
+    rw [this, LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_left _ _ (hs.uniqueDiffNear hx)]
   -- deduce the required bound from the one for `gu ∘ fu`.
   rw [Nfgu]
   exact norm_iteratedFDerivWithin_comp_le_aux hgu hfu htu hs hstu hx hC hD
@@ -544,7 +545,7 @@ theorem ContinuousLinearMap.norm_iteratedFDerivWithin_comp_left (L : F →L[𝕜
     (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) (hn : n ≤ N) :
     ‖iteratedFDerivWithin 𝕜 n (L ∘ f) s x‖ ≤ ‖L‖ * ‖iteratedFDerivWithin 𝕜 n f s x‖ := by
   have h := L.norm_compContinuousMultilinearMap_le (iteratedFDerivWithin 𝕜 n f s x)
-  rwa [← L.iteratedFDerivWithin_comp_left hf hs hx hn] at h
+  rwa [← L.iteratedFDerivWithin_comp_left hf (hs.uniqueDiffNear hx) hn] at h
 
 theorem ContinuousLinearMap.norm_iteratedFDeriv_comp_left (L : F →L[𝕜] G) {f : E → F} {x : E}
     {N : ℕ∞ω} {n : ℕ} (hf : ContDiffAt 𝕜 N f x) (hn : n ≤ N) :

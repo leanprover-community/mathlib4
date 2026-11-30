@@ -223,7 +223,7 @@ lemma fderivWithin_apply_lieBracket_of_isSymmSndFDerivWithinAt {f : E → F}
       fderivWithin 𝕜 (fun x ↦ fderivWithin 𝕜 f s x (W x)) s x (V x) -
         fderivWithin 𝕜 (fun x ↦ fderivWithin 𝕜 f s x (V x)) s x (W x) := by
   have H₀ : DifferentiableWithinAt 𝕜 (fderivWithin 𝕜 f s) s x :=
-    (hf.fderivWithin_right hs (by decide) hxs).differentiableWithinAt one_ne_zero
+    (hf.fderivWithin_right (hs.uniqueDiffNear hxs) (by decide)).differentiableWithinAt one_ne_zero
   have H₁ : UniqueDiffWithinAt 𝕜 s x := hs x hxs
   rw [fderivWithin_clm_apply, fderivWithin_clm_apply] <;> try assumption
   simp [lieBracketWithin, hsymm (V _) (W _)]
@@ -268,9 +268,9 @@ lemma _root_.ContDiffWithinAt.lieBracketWithin_vectorField
     (hW : ContDiffWithinAt 𝕜 n W s x) (hs : UniqueDiffOn 𝕜 s) (hmn : m + 1 ≤ n) (hx : x ∈ s) :
     ContDiffWithinAt 𝕜 m (lieBracketWithin 𝕜 V W s) s x := by
   apply ContDiffWithinAt.sub
-  · exact ContDiffWithinAt.clm_apply (hW.fderivWithin_right hs hmn hx)
+  · exact ContDiffWithinAt.clm_apply (hW.fderivWithin_right (hs.uniqueDiffNear hx) hmn)
       (hV.of_le (le_trans le_self_add hmn))
-  · exact ContDiffWithinAt.clm_apply (hV.fderivWithin_right hs hmn hx)
+  · exact ContDiffWithinAt.clm_apply (hV.fderivWithin_right (hs.uniqueDiffNear hx) hmn)
       (hW.of_le (le_trans le_self_add hmn))
 
 lemma _root_.ContDiffAt.lieBracket_vectorField {m n : ℕ∞ω} (hV : ContDiffAt 𝕜 n V x)
@@ -420,14 +420,14 @@ lemma leibniz_identity_lieBracketWithin_of_isSymmSndFDerivWithinAt
   simp only [lieBracketWithin_eq, map_sub]
   have aux₁ {U V : E → E} (hU : ContDiffWithinAt 𝕜 2 U s x) (hV : ContDiffWithinAt 𝕜 2 V s x) :
       DifferentiableWithinAt 𝕜 (fun x ↦ (fderivWithin 𝕜 V s x) (U x)) s x :=
-    have := hV.fderivWithin_right_apply (hU.of_le one_le_two) hs le_rfl hx
+    have := hV.fderivWithin_right_apply (hU.of_le one_le_two) (hs.uniqueDiffNear hx) le_rfl
     this.differentiableWithinAt one_ne_zero
   have aux₂ {U V : E → E} (hU : ContDiffWithinAt 𝕜 2 U s x) (hV : ContDiffWithinAt 𝕜 2 V s x) :
       fderivWithin 𝕜 (fun y ↦ (fderivWithin 𝕜 U s y) (V y)) s x =
         (fderivWithin 𝕜 U s x).comp (fderivWithin 𝕜 V s x) +
         (fderivWithin 𝕜 (fderivWithin 𝕜 U s) s x).flip (V x) := by
     refine fderivWithin_clm_apply (hs x hx) ?_ (hV.differentiableWithinAt two_ne_zero)
-    exact (hU.fderivWithin_right hs le_rfl hx).differentiableWithinAt one_ne_zero
+    exact (hU.fderivWithin_right (hs.uniqueDiffNear hx) le_rfl).differentiableWithinAt one_ne_zero
   rw [fderivWithin_fun_sub (hs x hx) (aux₁ hV hW) (aux₁ hW hV)]
   rw [fderivWithin_fun_sub (hs x hx) (aux₁ hU hV) (aux₁ hV hU)]
   rw [fderivWithin_fun_sub (hs x hx) (aux₁ hU hW) (aux₁ hW hU)]
@@ -545,7 +545,7 @@ lemma _root_.exists_continuousLinearEquiv_fderivWithin_symm_eq
       rw [← hM]
       exact M.nhds
     have : ContinuousWithinAt (fderivWithin 𝕜 f s) s x :=
-      (h'f.fderivWithin_right (m := 1) hs le_rfl hx).continuousWithinAt
+      (h'f.fderivWithin_right (m := 1) (hs.uniqueDiffNear hx) le_rfl).continuousWithinAt
     exact this I
   let N : E → (E ≃L[𝕜] F) := fun x ↦ if h : x ∈ U then h.choose else M
   have eN : (fun y ↦ (N y : E →L[𝕜] F)) =ᶠ[𝓝[s] x] fun y ↦ fderivWithin 𝕜 f s y := by
@@ -554,7 +554,7 @@ lemma _root_.exists_continuousLinearEquiv_fderivWithin_symm_eq
   have e'N : N x = fderivWithin 𝕜 f s x := by apply mem_of_mem_nhdsWithin hx eN
   have hN : ContDiffWithinAt 𝕜 1 (fun y ↦ (N y : E →L[𝕜] F)) s x := by
     have : ContDiffWithinAt 𝕜 1 (fun y ↦ fderivWithin 𝕜 f s y) s x :=
-      h'f.fderivWithin_right (m := 1) hs le_rfl hx
+      h'f.fderivWithin_right (m := 1) (hs.uniqueDiffNear hx) le_rfl
     apply this.congr_of_eventuallyEq eN e'N
   have hN' : ContDiffWithinAt 𝕜 1 (fun y ↦ ((N y).symm : F →L[𝕜] E)) s x := by
     have : ContDiffWithinAt 𝕜 1 (ContinuousLinearMap.inverse ∘ (fun y ↦ (N y : E →L[𝕜] F))) s x :=

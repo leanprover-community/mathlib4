@@ -74,8 +74,7 @@ theorem ContDiffWithinAt.restrictScalars_iteratedFDerivWithin_eventuallyEq
     · apply h₃a.differentiableWithinAt_iteratedFDerivWithin
       · rw [Nat.cast_lt]
         simp
-      · have : UniqueDiffOn 𝕜' s := hs.mono_field
-        simpa [s.insert_eq_of_mem h₄a]
+      · exact (hs.mono_field (𝕜 := 𝕜)).uniqueDiffNear h₄a
     apply hs a h₄a
 
 /--

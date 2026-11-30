@@ -210,26 +210,21 @@ variable {i : ℕ}
 The iterated derivative of the sum of two functions is the sum of the iterated derivatives.
 -/
 @[to_fun] theorem iteratedFDerivWithin_add_apply {f g : E → F} (hf : ContDiffWithinAt 𝕜 i f s x)
-    (hg : ContDiffWithinAt 𝕜 i g s x) (hu : UniqueDiffOn 𝕜 s) (hx : x ∈ s) :
+    (hg : ContDiffWithinAt 𝕜 i g s x) (hu : UniqueDiffNear 𝕜 s x) :
     iteratedFDerivWithin 𝕜 i (f + g) s x =
       iteratedFDerivWithin 𝕜 i f s x + iteratedFDerivWithin 𝕜 i g s x := by
-  have := (hf.eventually (by simp)).and (hg.eventually (by simp))
-  obtain ⟨t, ht, hxt, h⟩ := mem_nhdsWithin.mp this
-  have hft : ContDiffOn 𝕜 i f (s ∩ t) := fun a ha ↦ (h (by simp_all)).1.mono inter_subset_left
-  have hgt : ContDiffOn 𝕜 i g (s ∩ t) := fun a ha ↦ (h (by simp_all)).2.mono inter_subset_left
-  have hut : UniqueDiffOn 𝕜 (s ∩ t) := hu.inter ht
-  have H : s ∩ t =ᶠ[𝓝 x] s :=
-    inter_eventuallyEqSet_left.mpr (eventually_of_mem (ht.mem_nhds hxt) (fun _ h _ ↦ h))
-  rw [← iteratedFDerivWithin_congr_set H, ← iteratedFDerivWithin_congr_set H,
-    ← iteratedFDerivWithin_congr_set H]
-  exact .symm (((hft.ftaylorSeriesWithin hut).add
-      (hgt.ftaylorSeriesWithin hut)).eq_iteratedFDerivWithin_of_uniqueDiffOn le_rfl hut ⟨hx, hxt⟩)
+  rcases hf.exists_isOpen_hasFTaylorSeriesUpToOn hu le_rfl with ⟨U, hU, hxU, hsU, hfU⟩
+  rcases hg.exists_isOpen_hasFTaylorSeriesUpToOn hu le_rfl with ⟨V, hV, hxV, -, hgV⟩
+  rw [← iteratedFDerivWithin_insert_inter_open (hU.inter hV) ⟨hxU, hxV⟩ (y := x) (f := f + g),
+    ← inter_assoc]
+  exact .symm <| ((hfU.mono inter_subset_left).add (hgV.mono fun y hy ↦ ⟨hy.1.1, hy.2⟩))
+    |>.eq_iteratedFDerivWithin_of_uniqueDiffOn le_rfl (hsU.inter hV) ⟨⟨mem_insert _ _, hxU⟩, hxV⟩
 
 @[to_fun] theorem iteratedFDeriv_add_apply {i : ℕ} {f g : E → F}
     (hf : ContDiffAt 𝕜 i f x) (hg : ContDiffAt 𝕜 i g x) :
     iteratedFDeriv 𝕜 i (f + g) x = iteratedFDeriv 𝕜 i f x + iteratedFDeriv 𝕜 i g x := by
   simp_rw [← iteratedFDerivWithin_univ]
-  exact iteratedFDerivWithin_add_apply hf hg uniqueDiffOn_univ (Set.mem_univ _)
+  exact iteratedFDerivWithin_add_apply hf hg .univ
 
 @[to_fun] theorem iteratedFDeriv_add {i : ℕ} {f g : E → F} (hf : ContDiff 𝕜 i f)
     (hg : ContDiff 𝕜 i g) :
@@ -273,7 +268,7 @@ variable {i : ℕ}
 
 -- TODO: define `Neg` instance on `ContinuousLinearEquiv`,
 -- prove it from `ContinuousLinearEquiv.iteratedFDerivWithin_comp_left`
-theorem iteratedFDerivWithin_neg_apply {f : E → F} (hu : UniqueDiffOn 𝕜 s) (hx : x ∈ s) :
+theorem iteratedFDerivWithin_neg_apply {f : E → F} (hu : UniqueDiffNear 𝕜 s x) :
     iteratedFDerivWithin 𝕜 i (-f) s x = -iteratedFDerivWithin 𝕜 i f s x := by
   induction i generalizing x with ext h
   | zero => simp
@@ -283,16 +278,17 @@ theorem iteratedFDerivWithin_neg_apply {f : E → F} (hu : UniqueDiffOn 𝕜 s) 
           fderivWithin 𝕜 (iteratedFDerivWithin 𝕜 i (-f) s) s x (h 0) (Fin.tail h) :=
         iteratedFDerivWithin_succ_apply_left _
       _ = fderivWithin 𝕜 (-iteratedFDerivWithin 𝕜 i f s) s x (h 0) (Fin.tail h) := by
-        rw [fderivWithin_congr' (@hi) hx, Pi.neg_def]
+        rw [Filter.EventuallyEq.fderivWithin_eq_of_insert (hu.eventually_insert'.mono fun _ ↦ hi),
+          Pi.neg_def]
       _ = -(fderivWithin 𝕜 (iteratedFDerivWithin 𝕜 i f s) s) x (h 0) (Fin.tail h) := by
-        rw [fderivWithin_neg (hu x hx), neg_apply, neg_apply]
+        rw [fderivWithin_neg hu.uniqueDiffWithinAt, neg_apply, neg_apply]
       _ = -(iteratedFDerivWithin 𝕜 (i + 1) f s) x h := by
         rw [iteratedFDerivWithin_succ_apply_left]
 
 theorem iteratedFDeriv_neg_apply {i : ℕ} {f : E → F} :
     iteratedFDeriv 𝕜 i (-f) x = -iteratedFDeriv 𝕜 i f x := by
   simp_rw [← iteratedFDerivWithin_univ]
-  exact iteratedFDerivWithin_neg_apply uniqueDiffOn_univ (Set.mem_univ _)
+  exact iteratedFDerivWithin_neg_apply .univ
 
 theorem iteratedFDeriv_neg {i : ℕ} {f : E → F} :
     iteratedFDeriv 𝕜 i (-f) = -iteratedFDeriv 𝕜 i f :=
@@ -332,11 +328,11 @@ The iterated derivative of the difference of two functions is the difference of 
 derivatives.
 -/
 @[to_fun] theorem iteratedFDerivWithin_sub_apply {f g : E → F} (hf : ContDiffWithinAt 𝕜 i f s x)
-    (hg : ContDiffWithinAt 𝕜 i g s x) (hu : UniqueDiffOn 𝕜 s) (hx : x ∈ s) :
+    (hg : ContDiffWithinAt 𝕜 i g s x) (hu : UniqueDiffNear 𝕜 s x) :
     iteratedFDerivWithin 𝕜 i (f - g) s x =
       iteratedFDerivWithin 𝕜 i f s x - iteratedFDerivWithin 𝕜 i g s x := by
-  rw [sub_eq_add_neg, iteratedFDerivWithin_add_apply hf _ hu hx,
-    iteratedFDerivWithin_neg_apply hu hx, sub_eq_add_neg]
+  rw [sub_eq_add_neg, iteratedFDerivWithin_add_apply hf _ hu,
+    iteratedFDerivWithin_neg_apply hu, sub_eq_add_neg]
   exact hg.neg
 
 /--
@@ -347,7 +343,7 @@ derivatives.
     (hf : ContDiffAt 𝕜 i f x) (hg : ContDiffAt 𝕜 i g x) :
     iteratedFDeriv 𝕜 i (f - g) x = iteratedFDeriv 𝕜 i f x - iteratedFDeriv 𝕜 i g x := by
   simp_rw [← iteratedFDerivWithin_univ]
-  exact iteratedFDerivWithin_sub_apply hf hg uniqueDiffOn_univ (Set.mem_univ _)
+  exact iteratedFDerivWithin_sub_apply hf hg .univ
 
 /--
 The iterated derivative of the difference of two functions is the difference of the iterated
@@ -390,7 +386,7 @@ theorem ContDiff.sum {ι : Type*} {f : ι → E → F} {s : Finset ι}
   simp only [← contDiffOn_univ] at *; exact ContDiffOn.sum h
 
 theorem iteratedFDerivWithin_sum_apply {ι : Type*} {f : ι → E → F} {u : Finset ι} {i : ℕ} {x : E}
-    (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) (h : ∀ j ∈ u, ContDiffWithinAt 𝕜 i (f j) s x) :
+    (hs : UniqueDiffNear 𝕜 s x) (h : ∀ j ∈ u, ContDiffWithinAt 𝕜 i (f j) s x) :
     iteratedFDerivWithin 𝕜 i (∑ j ∈ u, f j) s x =
       ∑ j ∈ u, iteratedFDerivWithin 𝕜 i (f j) s x := by
   rw [(by aesop : (∑ j ∈ u, f j) = (fun x ↦ ∑ j ∈ u, f j x))]
@@ -399,21 +395,20 @@ theorem iteratedFDerivWithin_sum_apply {ι : Type*} {f : ι → E → F} {u : Fi
   | cons a u ha IH =>
     simp only [Finset.mem_cons, forall_eq_or_imp] at h
     simp only [Finset.sum_cons]
-    rw [fun_iteratedFDerivWithin_add_apply h.1 (ContDiffWithinAt.sum h.2) hs hx, IH h.2]
+    rw [fun_iteratedFDerivWithin_add_apply h.1 (ContDiffWithinAt.sum h.2) hs, IH h.2]
 
 theorem iteratedFDerivWithin_fun_sum_apply {ι : Type*} {f : ι → E → F} {u : Finset ι} {i : ℕ}
-    {x : E} (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) (h : ∀ j ∈ u, ContDiffWithinAt 𝕜 i (f j) s x) :
+    {x : E} (hs : UniqueDiffNear 𝕜 s x) (h : ∀ j ∈ u, ContDiffWithinAt 𝕜 i (f j) s x) :
     iteratedFDerivWithin 𝕜 i (fun z ↦ ∑ j ∈ u, f j z) s x =
       ∑ j ∈ u, iteratedFDerivWithin 𝕜 i (f j) s x := by
-  convert! iteratedFDerivWithin_sum_apply hs hx h
+  convert! iteratedFDerivWithin_sum_apply hs h
   rw [Finset.sum_apply]
 
 theorem iteratedFDeriv_sum_apply {ι : Type*} {f : ι → E → F} {u : Finset ι} {n : ℕ} {x : E}
     (h : ∀ j ∈ u, ContDiffAt 𝕜 n (f j) x) :
     iteratedFDeriv 𝕜 n (∑ j ∈ u, f j) x = ∑ j ∈ u, iteratedFDeriv 𝕜 n (f j) x := by
   simp only [← iteratedFDerivWithin_univ]
-  apply iteratedFDerivWithin_sum_apply uniqueDiffOn_univ (Set.mem_univ x)
-    (h · · |>.contDiffWithinAt)
+  apply iteratedFDerivWithin_sum_apply .univ (h · · |>.contDiffWithinAt)
 
 theorem iteratedFDeriv_fun_sum_apply {ι : Type*} {f : ι → E → F} {u : Finset ι} {n : ℕ} {x : E}
     (h : ∀ j ∈ u, ContDiffAt 𝕜 n (f j) x) :
@@ -425,7 +420,7 @@ theorem iteratedFDeriv_sum {ι : Type*} {f : ι → E → F} {u : Finset ι} {i 
     (h : ∀ j ∈ u, ContDiff 𝕜 i (f j)) :
     iteratedFDeriv 𝕜 i (∑ j ∈ u, f j ·) = ∑ j ∈ u, iteratedFDeriv 𝕜 i (f j) :=
   funext fun x ↦ by simpa [iteratedFDerivWithin_univ] using
-    iteratedFDerivWithin_fun_sum_apply uniqueDiffOn_univ (mem_univ x) (h · · |>.contDiffWithinAt)
+    iteratedFDerivWithin_fun_sum_apply .univ (h · · |>.contDiffWithinAt)
 
 /-! ### Product of two functions -/
 
@@ -657,16 +652,16 @@ theorem ContDiffOn.smul_const {s : Set E} {f : E → A} (hf : ContDiffOn 𝕜 n 
 variable {i : ℕ} {a : R} {v : F}
 
 theorem iteratedFDerivWithin_const_smul_apply (hf : ContDiffWithinAt 𝕜 i f s x)
-    (hu : UniqueDiffOn 𝕜 s) (hx : x ∈ s) :
+    (hu : UniqueDiffNear 𝕜 s x) :
     iteratedFDerivWithin 𝕜 i (a • f) s x = a • iteratedFDerivWithin 𝕜 i f s x :=
-  (a • (1 : F →L[𝕜] F)).iteratedFDerivWithin_comp_left hf hu hx le_rfl
+  (a • (1 : F →L[𝕜] F)).iteratedFDerivWithin_comp_left hf hu le_rfl
 
 theorem iteratedFDerivWithin_smul_const_apply {f : E → A} (hf : ContDiffWithinAt 𝕜 i f s x)
-    (hu : UniqueDiffOn 𝕜 s) (hx : x ∈ s) :
+    (hu : UniqueDiffNear 𝕜 s x) :
     iteratedFDerivWithin 𝕜 i (fun y ↦ f y • v) s x =
       ((ContinuousLinearMap.id 𝕜 A).smulRight v).compContinuousMultilinearMap
         (iteratedFDerivWithin 𝕜 i f s x) :=
-  (ContinuousLinearMap.id 𝕜 A).smulRight v |>.iteratedFDerivWithin_comp_left hf hu hx le_rfl
+  (ContinuousLinearMap.id 𝕜 A).smulRight v |>.iteratedFDerivWithin_comp_left hf hu le_rfl
 
 theorem iteratedFDeriv_const_smul_apply (hf : ContDiffAt 𝕜 i f x) :
     iteratedFDeriv 𝕜 i (a • f) x = a • iteratedFDeriv 𝕜 i f x :=

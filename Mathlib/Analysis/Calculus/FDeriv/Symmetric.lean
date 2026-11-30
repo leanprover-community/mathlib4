@@ -117,8 +117,8 @@ lemma fderivWithin_fderivWithin_eq_of_mem_nhdsWithin (h : t ∈ 𝓝[s] x)
     exact fderivWithin_of_mem_nhdsWithin h (hs x hx) (hf.differentiableWithinAt two_ne_zero)
   rw [this]
   apply fderivWithin_of_mem_nhdsWithin h (hs x hx)
-  exact (hf.fderivWithin_right (m := 1) ht le_rfl
-    (mem_of_mem_nhdsWithin hx h)).differentiableWithinAt one_ne_zero
+  exact (hf.fderivWithin_right (m := 1) (ht.uniqueDiffNear (mem_of_mem_nhdsWithin hx h))
+    le_rfl).differentiableWithinAt one_ne_zero
 
 lemma fderivWithin_fderivWithin_eq_of_eventuallyEqSet (h : s =ᶠ[𝓝 x] t) :
     fderivWithin 𝕜 (fderivWithin 𝕜 f s) s x = fderivWithin 𝕜 (fderivWithin 𝕜 f t) t x := calc
@@ -172,7 +172,7 @@ theorem isSymmSndFDerivWithinAt_iff_iteratedFDerivWithin (hs : UniqueDiffOn 𝕜
         iteratedFDerivWithin 𝕜 2 f s x := by
   simp_rw [IsSymmSndFDerivWithinAt, ContinuousMultilinearMap.ext_iff, Fin.forall_fin_succ_pi,
     Fin.forall_fin_zero_pi]
-  simp [iteratedFDerivWithin_two_apply f hs hx, eq_comm]
+  simp [iteratedFDerivWithin_two_apply f (hs.uniqueDiffNear hx), eq_comm]
 
 theorem isSymmSndFDerivAt_iff_iteratedFDeriv :
     IsSymmSndFDerivAt 𝕜 f x ↔

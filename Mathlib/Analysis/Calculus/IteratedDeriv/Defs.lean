@@ -67,9 +67,9 @@ theorem iteratedDerivWithin_univ : iteratedDerivWithin n f univ = iteratedDeriv 
   ext x
   rw [iteratedDerivWithin, iteratedDeriv, iteratedFDerivWithin_univ]
 
-theorem iteratedDerivWithin_eq_iteratedDeriv (hs : UniqueDiffOn 𝕜 s) (h : ContDiffAt 𝕜 n f x)
-    (hx : x ∈ s) : iteratedDerivWithin n f s x = iteratedDeriv n f x := by
-  rw [iteratedDerivWithin, iteratedDeriv, iteratedFDerivWithin_eq_iteratedFDeriv hs h hx]
+theorem iteratedDerivWithin_eq_iteratedDeriv (hs : UniqueDiffNear 𝕜 s x) (h : ContDiffAt 𝕜 n f x) :
+    iteratedDerivWithin n f s x = iteratedDeriv n f x := by
+  rw [iteratedDerivWithin, iteratedDeriv, iteratedFDerivWithin_eq_iteratedFDeriv hs h]
 
 /-! ### Properties of the iterated derivative within a set -/
 
@@ -151,7 +151,7 @@ theorem ContDiffOn.continuousOn_iteratedDerivWithin
     h.continuousOn_iteratedFDerivWithin hmn hs
 
 theorem ContDiffWithinAt.differentiableWithinAt_iteratedDerivWithin {n : ℕ∞ω} {m : ℕ}
-    (h : ContDiffWithinAt 𝕜 n f s x) (hmn : m < n) (hs : UniqueDiffOn 𝕜 (insert x s)) :
+    (h : ContDiffWithinAt 𝕜 n f s x) (hmn : m < n) (hs : UniqueDiffNear 𝕜 s x) :
     DifferentiableWithinAt 𝕜 (iteratedDerivWithin m f s) s x := by
   simpa only [iteratedDerivWithin_eq_equiv_comp,
     LinearIsometryEquiv.comp_differentiableWithinAt_iff] using
@@ -162,7 +162,7 @@ differentiable. -/
 theorem ContDiffOn.differentiableOn_iteratedDerivWithin {n : ℕ∞ω} {m : ℕ}
     (h : ContDiffOn 𝕜 n f s) (hmn : m < n) (hs : UniqueDiffOn 𝕜 s) :
     DifferentiableOn 𝕜 (iteratedDerivWithin m f s) s := fun x hx =>
-  (h x hx).differentiableWithinAt_iteratedDerivWithin hmn <| by rwa [insert_eq_of_mem hx]
+  (h x hx).differentiableWithinAt_iteratedDerivWithin hmn <| hs.uniqueDiffNear hx
 
 /-- The property of being `C^n`, initially defined in terms of the Fréchet derivative, can be
 reformulated in terms of the one-dimensional derivative on sets with unique derivatives. -/

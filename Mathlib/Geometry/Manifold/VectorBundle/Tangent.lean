@@ -64,8 +64,8 @@ theorem contDiffOn_fderiv_coord_change [IsManifold I (n + 1) M]
   have h : ((i.val.extend I).symm ≫ j.val.extend I).source ⊆ range I := by
     refine I.extendCoordChange_source.trans_subset ?_; apply image_subset_range
   intro x hx
-  refine (ContDiffWithinAt.fderivWithin_right ?_ I.uniqueDiffOn le_rfl
-    <| h hx).mono h
+  refine (ContDiffWithinAt.fderivWithin_right ?_ (I.uniqueDiffOn.uniqueDiffNear <| h hx)
+    le_rfl).mono h
   refine (I.contDiffOn_extendCoordChange (subset_maximalAtlas i.property)
     (subset_maximalAtlas j.property) x hx).mono_of_mem_nhdsWithin ?_
   exact I.extendCoordChange_source_mem_nhdsWithin hx

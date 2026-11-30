@@ -20,7 +20,7 @@ We use
 
 ## TODO
 
-- What `UniqueDiffOn` assumptions can be discarded?
+- What `UniqueDiffNear` assumptions can be discarded?
 - In case of dimension 1 (and, more generally, in case of symmetric iterated derivatives),
   some terms are equal.
   Add versions of Faà di Bruno's formula that take the symmetries into account.
@@ -44,7 +44,8 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
 
 theorem iteratedDerivWithin_vcomp_eq_sum_orderedFinpartition
     (hg : ContDiffWithinAt 𝕜 n g t (f x)) (hf : ContDiffWithinAt 𝕜 n f s x)
-    (ht : UniqueDiffOn 𝕜 t) (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) (hst : MapsTo f s t) (hi : i ≤ n) :
+    (ht : UniqueDiffNear 𝕜 t (f x)) (hs : UniqueDiffNear 𝕜 s x) (hx : x ∈ s) (hst : MapsTo f s t)
+    (hi : i ≤ n) :
     iteratedDerivWithin i (g ∘ f) s x =
       ∑ c : OrderedFinpartition i, iteratedFDerivWithin 𝕜 c.length g t (f x) fun j ↦
         iteratedDerivWithin (c.partSize j) f s x := by
@@ -58,13 +59,13 @@ theorem iteratedDeriv_vcomp_eq_sum_orderedFinpartition
       ∑ c : OrderedFinpartition i, iteratedFDeriv 𝕜 c.length g (f x) fun j ↦
         iteratedDeriv (c.partSize j) f x := by
   simp only [← iteratedDerivWithin_univ, ← iteratedFDerivWithin_univ]
-  exact iteratedDerivWithin_vcomp_eq_sum_orderedFinpartition hg hf uniqueDiffOn_univ
-    uniqueDiffOn_univ (mem_univ x) (mapsTo_univ f _) hi
+  exact iteratedDerivWithin_vcomp_eq_sum_orderedFinpartition hg hf .univ
+    .univ (mem_univ x) (mapsTo_univ f _) hi
 
 set_option backward.isDefEq.respectTransparency false in
 theorem iteratedDerivWithin_vcomp_two
     (hg : ContDiffWithinAt 𝕜 2 g t (f x)) (hf : ContDiffWithinAt 𝕜 2 f s x)
-    (ht : UniqueDiffOn 𝕜 t) (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) (hst : MapsTo f s t) :
+    (ht : UniqueDiffNear 𝕜 t (f x)) (hs : UniqueDiffNear 𝕜 s x) (hx : x ∈ s) (hst : MapsTo f s t) :
     iteratedDerivWithin 2 (g ∘ f) s x =
       iteratedFDerivWithin 𝕜 2 g t (f x) (fun _ ↦ derivWithin f s x) +
       fderivWithin 𝕜 g t (f x) (iteratedDerivWithin 2 f s x) := by
@@ -74,7 +75,7 @@ theorem iteratedDerivWithin_vcomp_two
   have : (Fin.cons 1 (fun _ ↦ 1) : Fin 2 → ℕ) = fun _ ↦ 1 :=
     funext <| Fin.forall_fin_two.mpr ⟨rfl, rfl⟩
   simp [OrderedFinpartition.extendEquiv, OrderedFinpartition.extend,
-    OrderedFinpartition.extendLeft, OrderedFinpartition.extendMiddle, ht _ (hst hx),
+    OrderedFinpartition.extendLeft, OrderedFinpartition.extendMiddle, ht.uniqueDiffWithinAt,
     OrderedFinpartition.atomic, this]
 
 theorem iteratedDeriv_vcomp_two (hg : ContDiffAt 𝕜 2 g (f x)) (hf : ContDiffAt 𝕜 2 f x) :
@@ -82,14 +83,14 @@ theorem iteratedDeriv_vcomp_two (hg : ContDiffAt 𝕜 2 g (f x)) (hf : ContDiffA
       iteratedFDeriv 𝕜 2 g (f x) (fun _ ↦ deriv f x) + fderiv 𝕜 g (f x) (iteratedDeriv 2 f x) := by
   simp only [← iteratedDerivWithin_univ, ← iteratedFDerivWithin_univ,
     ← derivWithin_univ, ← fderivWithin_univ]
-  exact iteratedDerivWithin_vcomp_two hg hf uniqueDiffOn_univ
-    uniqueDiffOn_univ (mem_univ x) (mapsTo_univ f _)
+  exact iteratedDerivWithin_vcomp_two hg hf .univ
+    .univ (mem_univ x) (mapsTo_univ f _)
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 theorem iteratedDerivWithin_vcomp_three
     (hg : ContDiffWithinAt 𝕜 3 g t (f x)) (hf : ContDiffWithinAt 𝕜 3 f s x)
-    (ht : UniqueDiffOn 𝕜 t) (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) (hst : MapsTo f s t) :
+    (ht : UniqueDiffNear 𝕜 t (f x)) (hs : UniqueDiffNear 𝕜 s x) (hx : x ∈ s) (hst : MapsTo f s t) :
     iteratedDerivWithin 3 (g ∘ f) s x =
       iteratedFDerivWithin 𝕜 3 g t (f x) (fun _ ↦ derivWithin f s x) +
       iteratedFDerivWithin 𝕜 2 g t (f x) ![iteratedDerivWithin 2 f s x, derivWithin f s x] +
@@ -102,13 +103,13 @@ theorem iteratedDerivWithin_vcomp_three
     OrderedFinpartition.extend_none, OrderedFinpartition.extend_some,
     OrderedFinpartition.extendMiddle_length, OrderedFinpartition.default_eq, Fintype.sum_unique,
     OrderedFinpartition.atomic_length, OrderedFinpartition.extendLeft_length, Fin.sum_univ_two]
-  simp? [add_assoc, two_smul, iteratedFDerivWithin_one_apply (ht _ <| hst hx)] says
+  simp? [add_assoc, two_smul, iteratedFDerivWithin_one_apply (ht.uniqueDiffWithinAt)] says
     simp only [OrderedFinpartition.extendLeft_partSize, OrderedFinpartition.extendLeft_length,
       OrderedFinpartition.atomic_length, Nat.reduceAdd, OrderedFinpartition.atomic_partSize,
       Fin.isValue, OrderedFinpartition.extendMiddle_partSize, Fin.cons_zero, Fin.update_cons_zero,
       Fin.cons_one, Fin.default_eq_zero, OrderedFinpartition.extendMiddle_length, Fin.cons_update,
       Fin.succ_zero_eq_one, update_self, update_idem,
-      iteratedFDerivWithin_one_apply (ht _ <| hst hx), add_assoc, two_smul]
+      iteratedFDerivWithin_one_apply (ht.uniqueDiffWithinAt), add_assoc, two_smul]
   have (j : _) : (Fin.cons 1 (Fin.cons 1 fun _ ↦ 1) : Fin 3 → ℕ) j = 1 := by
     fin_cases j <;> rfl
   congr <;> ext x <;> fin_cases x <;> simp [this]
@@ -121,8 +122,8 @@ theorem iteratedDeriv_vcomp_three (hg : ContDiffAt 𝕜 3 g (f x)) (hf : ContDif
       fderiv 𝕜 g (f x) (iteratedDeriv 3 f x) := by
   simp only [← iteratedDerivWithin_univ, ← iteratedFDerivWithin_univ,
     ← derivWithin_univ, ← fderivWithin_univ]
-  exact iteratedDerivWithin_vcomp_three hg hf uniqueDiffOn_univ
-    uniqueDiffOn_univ (mem_univ x) (mapsTo_univ f _)
+  exact iteratedDerivWithin_vcomp_three hg hf .univ
+    .univ (mem_univ x) (mapsTo_univ f _)
 
 end vcomp
 
@@ -133,7 +134,8 @@ variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] 
 
 theorem iteratedDerivWithin_scomp_eq_sum_orderedFinpartition
     (hg : ContDiffWithinAt 𝕜 n g t (f x)) (hf : ContDiffWithinAt 𝕜 n f s x)
-    (ht : UniqueDiffOn 𝕜 t) (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) (hst : MapsTo f s t) (hi : i ≤ n) :
+    (ht : UniqueDiffNear 𝕜 t (f x)) (hs : UniqueDiffNear 𝕜 s x) (hx : x ∈ s) (hst : MapsTo f s t)
+    (hi : i ≤ n) :
     iteratedDerivWithin i (g ∘ f) s x =
       ∑ c : OrderedFinpartition i,
         (∏ j, iteratedDerivWithin (c.partSize j) f s x) •
@@ -151,7 +153,7 @@ theorem iteratedDeriv_scomp_eq_sum_orderedFinpartition
 
 theorem iteratedDerivWithin_scomp_two
     (hg : ContDiffWithinAt 𝕜 2 g t (f x)) (hf : ContDiffWithinAt 𝕜 2 f s x)
-    (ht : UniqueDiffOn 𝕜 t) (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) (hst : MapsTo f s t) :
+    (ht : UniqueDiffNear 𝕜 t (f x)) (hs : UniqueDiffNear 𝕜 s x) (hx : x ∈ s) (hst : MapsTo f s t) :
     iteratedDerivWithin 2 (g ∘ f) s x =
       derivWithin f s x ^ 2 • iteratedDerivWithin 2 g t (f x) +
       iteratedDerivWithin 2 f s x • derivWithin g t (f x) := by
@@ -162,12 +164,12 @@ theorem iteratedDeriv_scomp_two (hg : ContDiffAt 𝕜 2 g (f x)) (hf : ContDiffA
     iteratedDeriv 2 (g ∘ f) x
       = deriv f x ^ 2 • iteratedDeriv 2 g (f x) + iteratedDeriv 2 f x • deriv g (f x) := by
   simp only [← iteratedDerivWithin_univ, ← derivWithin_univ]
-  exact iteratedDerivWithin_scomp_two hg hf uniqueDiffOn_univ uniqueDiffOn_univ (mem_univ _)
+  exact iteratedDerivWithin_scomp_two hg hf .univ .univ (mem_univ _)
     (mapsTo_univ _ _)
 
 theorem iteratedDerivWithin_scomp_three
     (hg : ContDiffWithinAt 𝕜 3 g t (f x)) (hf : ContDiffWithinAt 𝕜 3 f s x)
-    (ht : UniqueDiffOn 𝕜 t) (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) (hst : MapsTo f s t) :
+    (ht : UniqueDiffNear 𝕜 t (f x)) (hs : UniqueDiffNear 𝕜 s x) (hx : x ∈ s) (hst : MapsTo f s t) :
     iteratedDerivWithin 3 (g ∘ f) s x =
       derivWithin f s x ^ 3 • iteratedDerivWithin 3 g t (f x) +
       3 • iteratedDerivWithin 2 f s x • derivWithin f s x • iteratedDerivWithin 2 g t (f x) +
@@ -183,7 +185,7 @@ theorem iteratedDeriv_scomp_three (hg : ContDiffAt 𝕜 3 g (f x)) (hf : ContDif
       3 • iteratedDeriv 2 f x • deriv f x • iteratedDeriv 2 g (f x) +
       iteratedDeriv 3 f x • deriv g (f x) := by
   simp only [← iteratedDerivWithin_univ, ← derivWithin_univ]
-  exact iteratedDerivWithin_scomp_three hg hf uniqueDiffOn_univ uniqueDiffOn_univ (mem_univ _)
+  exact iteratedDerivWithin_scomp_three hg hf .univ .univ (mem_univ _)
     (mapsTo_univ _ _)
 
 end scomp
@@ -195,7 +197,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 theorem iteratedDerivWithin_comp_eq_sum_orderedFinpartition
     (hg : ContDiffWithinAt 𝕜 n g t (f x)) (hf : ContDiffWithinAt 𝕜 n f s x)
-    (ht : UniqueDiffOn 𝕜 t) (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) (hst : MapsTo f s t) (hi : i ≤ n) :
+    (ht : UniqueDiffNear 𝕜 t (f x)) (hs : UniqueDiffNear 𝕜 s x) (hx : x ∈ s) (hst : MapsTo f s t)
+    (hi : i ≤ n) :
     iteratedDerivWithin i (g ∘ f) s x =
       ∑ c : OrderedFinpartition i,
         iteratedDerivWithin c.length g t (f x) * ∏ j, iteratedDerivWithin (c.partSize j) f s x := by
@@ -212,7 +215,7 @@ theorem iteratedDeriv_comp_eq_sum_orderedFinpartition
 
 theorem iteratedDerivWithin_comp_two
     (hg : ContDiffWithinAt 𝕜 2 g t (f x)) (hf : ContDiffWithinAt 𝕜 2 f s x)
-    (ht : UniqueDiffOn 𝕜 t) (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) (hst : MapsTo f s t) :
+    (ht : UniqueDiffNear 𝕜 t (f x)) (hs : UniqueDiffNear 𝕜 s x) (hx : x ∈ s) (hst : MapsTo f s t) :
     iteratedDerivWithin 2 (g ∘ f) s x =
       iteratedDerivWithin 2 g t (f x) * derivWithin f s x ^ 2 +
       derivWithin g t (f x) * iteratedDerivWithin 2 f s x := by
@@ -223,12 +226,12 @@ theorem iteratedDeriv_comp_two (hg : ContDiffAt 𝕜 2 g (f x)) (hf : ContDiffAt
     iteratedDeriv 2 (g ∘ f) x =
       iteratedDeriv 2 g (f x) * deriv f x ^ 2 + deriv g (f x) * iteratedDeriv 2 f x := by
   simp only [← iteratedDerivWithin_univ, ← derivWithin_univ]
-  exact iteratedDerivWithin_comp_two hg hf uniqueDiffOn_univ uniqueDiffOn_univ (mem_univ _)
+  exact iteratedDerivWithin_comp_two hg hf .univ .univ (mem_univ _)
     (mapsTo_univ _ _)
 
 theorem iteratedDerivWithin_comp_three
     (hg : ContDiffWithinAt 𝕜 3 g t (f x)) (hf : ContDiffWithinAt 𝕜 3 f s x)
-    (ht : UniqueDiffOn 𝕜 t) (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) (hst : MapsTo f s t) :
+    (ht : UniqueDiffNear 𝕜 t (f x)) (hs : UniqueDiffNear 𝕜 s x) (hx : x ∈ s) (hst : MapsTo f s t) :
     iteratedDerivWithin 3 (g ∘ f) s x =
       iteratedDerivWithin 3 g t (f x) * derivWithin f s x ^ 3 +
       3 * iteratedDerivWithin 2 g t (f x) * iteratedDerivWithin 2 f s x * derivWithin f s x +
@@ -243,7 +246,7 @@ theorem iteratedDeriv_comp_three (hg : ContDiffAt 𝕜 3 g (f x)) (hf : ContDiff
       3 * iteratedDeriv 2 g (f x) * iteratedDeriv 2 f x * deriv f x +
       deriv g (f x) * iteratedDeriv 3 f x := by
   simp only [← iteratedDerivWithin_univ, ← derivWithin_univ]
-  exact iteratedDerivWithin_comp_three hg hf uniqueDiffOn_univ uniqueDiffOn_univ (mem_univ _)
+  exact iteratedDerivWithin_comp_three hg hf .univ .univ (mem_univ _)
     (mapsTo_univ _ _)
 
 end comp

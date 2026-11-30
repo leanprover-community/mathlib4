@@ -683,22 +683,42 @@ protected theorem ContDiffOn.ftaylorSeriesWithin
       exact (Hp.mono ho).eq_iteratedFDerivWithin_of_uniqueDiffOn le_rfl (hs.inter o_open) ⟨hy, yo⟩
     exact ((Hp.mono ho).cont m le_rfl).congr fun y hy => (A y hy).symm
 
-theorem iteratedFDerivWithin_subset {n : ℕ} (st : s ⊆ t) (hs : UniqueDiffOn 𝕜 s)
-    (ht : UniqueDiffOn 𝕜 t) (h : ContDiffOn 𝕜 n f t) (hx : x ∈ s) :
-    iteratedFDerivWithin 𝕜 n f s x = iteratedFDerivWithin 𝕜 n f t x :=
-  (((h.ftaylorSeriesWithin ht).mono st).eq_iteratedFDerivWithin_of_uniqueDiffOn le_rfl hs hx).symm
+/-- If `f` is `C^n` within `s` at `x` and `s` has the unique differentiability property near `x`,
+then for any natural `i ≤ n` there exists an open set `U ∋ x`
+such that `insert x s ∩ U` has the unique differentiability property
+and `ftaylorSeriesWithin 𝕜 f s` is a Taylor series of `f` up to order `i` on this set. -/
+theorem ContDiffWithinAt.exists_isOpen_hasFTaylorSeriesUpToOn {i : ℕ}
+    (hf : ContDiffWithinAt 𝕜 n f s x) (hs : UniqueDiffNear 𝕜 s x) (hi : i ≤ n) :
+    ∃ U, IsOpen U ∧ x ∈ U ∧ UniqueDiffOn 𝕜 (insert x s ∩ U) ∧
+      HasFTaylorSeriesUpToOn i f (ftaylorSeriesWithin 𝕜 f s) (insert x s ∩ U) := by
+  rcases hs.exists_isOpen_uniqueDiffOn with ⟨U, hU, hxU, hsU⟩
+  rcases hf.contDiffOn' hi (by simp) with ⟨V, hV, hxV, hfV⟩
+  have hsUV : UniqueDiffOn 𝕜 (insert x s ∩ (U ∩ V)) := by
+    rw [← inter_assoc]
+    exact hsU.inter hV
+  refine ⟨U ∩ V, hU.inter hV, ⟨hxU, hxV⟩, hsUV, ?_⟩
+  refine ((hfV.mono ?_).ftaylorSeriesWithin hsUV).congr_series fun k _ y hy ↦ ?_
+  · exact inter_subset_inter_right _ inter_subset_right
+  · exact iteratedFDerivWithin_insert_inter_open (hU.inter hV) hy.2
+
+theorem iteratedFDerivWithin_subset {n : ℕ} (st : s ⊆ t) (hs : UniqueDiffNear 𝕜 s x)
+    (ht : UniqueDiffNear 𝕜 t x) (h : ContDiffWithinAt 𝕜 n f t x) :
+    iteratedFDerivWithin 𝕜 n f s x = iteratedFDerivWithin 𝕜 n f t x := by
+  obtain ⟨U, hU, hxU, hsU⟩ := hs.exists_isOpen_uniqueDiffOn
+  obtain ⟨V, hV, hxV, -, hfV⟩ := h.exists_isOpen_hasFTaylorSeriesUpToOn ht le_rfl
+  rw [← iteratedFDerivWithin_insert_inter_open (hU.inter hV) ⟨hxU, hxV⟩ (y := x), ← inter_assoc]
+  refine ((hfV.mono ?_).eq_iteratedFDerivWithin_of_uniqueDiffOn le_rfl (hsU.inter hV)
+    ⟨⟨mem_insert _ _, hxU⟩, hxV⟩).symm
+  exact fun y hy ↦ ⟨insert_subset_insert st hy.1.1, hy.2⟩
 
 theorem ContDiffWithinAt.eventually_hasFTaylorSeriesUpToOn {f : E → F} {s : Set E} {a : E}
-    (h : ContDiffWithinAt 𝕜 n f s a) (hs : UniqueDiffOn 𝕜 s) (ha : a ∈ s) {m : ℕ} (hm : m ≤ n) :
+    (h : ContDiffWithinAt 𝕜 n f s a) (hs : UniqueDiffNear 𝕜 s a) {m : ℕ} (hm : m ≤ n) :
     ∀ᶠ t in (𝓝[s] a).smallSets, HasFTaylorSeriesUpToOn m f (ftaylorSeriesWithin 𝕜 f s) t := by
-  rcases h.contDiffOn' hm (by simp) with ⟨U, hUo, haU, hfU⟩
+  rcases h.exists_isOpen_hasFTaylorSeriesUpToOn hs hm with ⟨U, hUo, haU, -, hfU⟩
   have : ∀ᶠ t in (𝓝[s] a).smallSets, t ⊆ s ∩ U := by
     rw [eventually_smallSets_subset]
     exact inter_mem_nhdsWithin _ <| hUo.mem_nhds haU
-  refine this.mono fun t ht ↦ .mono ?_ ht
-  rw [insert_eq_of_mem ha] at hfU
-  refine (hfU.ftaylorSeriesWithin (hs.inter hUo)).congr_series fun k hk x hx ↦ ?_
-  exact iteratedFDerivWithin_inter_open hUo hx.2
+  exact this.mono fun t ht ↦ hfU.mono <| ht.trans <| inter_subset_inter_left _ <| subset_insert _ _
 
 /-- On a set with unique differentiability, an analytic function is automatically `C^ω`, as its
 successive derivatives are also analytic. This does not require completeness of the space. See
@@ -787,24 +807,13 @@ theorem ContDiffOn.differentiableOn_iteratedFDerivWithin {m : ℕ} (h : ContDiff
   exact mod_cast lt_add_one m
 
 theorem ContDiffWithinAt.differentiableWithinAt_iteratedFDerivWithin {m : ℕ}
-    (h : ContDiffWithinAt 𝕜 n f s x) (hmn : m < n) (hs : UniqueDiffOn 𝕜 (insert x s)) :
+    (h : ContDiffWithinAt 𝕜 n f s x) (hmn : m < n) (hs : UniqueDiffNear 𝕜 s x) :
     DifferentiableWithinAt 𝕜 (iteratedFDerivWithin 𝕜 m f s) s x := by
-  have : (m + 1 : ℕ∞ω) ≠ ∞ := Ne.symm (ne_of_beq_false rfl)
-  rcases h.contDiffOn' (ENat.add_one_natCast_le_withTop_of_lt hmn) (by simp [this])
-    with ⟨u, uo, xu, hu⟩
-  set t := insert x s ∩ u
-  have A : t =ᶠ[𝓝[≠] x] s := by
-    simp only [eventuallyEqSet_iff_inf_principal, ← nhdsWithin_inter']
-    rw [← inter_assoc, nhdsWithin_inter_of_mem', ← sdiff_eq_compl_inter, insert_sdiff_of_mem,
-      sdiff_eq_compl_inter]
-    exacts [rfl, mem_nhdsWithin_of_mem_nhds (uo.mem_nhds xu)]
-  have B : iteratedFDerivWithin 𝕜 m f s =ᶠ[𝓝 x] iteratedFDerivWithin 𝕜 m f t :=
-    iteratedFDerivWithin_eventually_congr_set' _ A.symm _
-  have C : DifferentiableWithinAt 𝕜 (iteratedFDerivWithin 𝕜 m f t) t x :=
-    hu.differentiableOn_iteratedFDerivWithin (Nat.cast_lt.2 m.lt_succ_self) (hs.inter uo) x
-      ⟨mem_insert _ _, xu⟩
-  rw [differentiableWithinAt_congr_set' _ A] at C
-  exact C.congr_of_eventuallyEq (B.filter_mono inf_le_left) B.self_of_nhds
+  rcases h.exists_isOpen_hasFTaylorSeriesUpToOn hs (ENat.add_one_natCast_le_withTop_of_lt hmn)
+    with ⟨U, hU, hxU, -, hfU⟩
+  have := (hfU.fderivWithin m (mod_cast lt_add_one m) x
+    ⟨mem_insert _ _, hxU⟩).differentiableWithinAt
+  exact ((differentiableWithinAt_inter (hU.mem_nhds hxU)).1 this).of_insert
 
 theorem contDiffOn_iff_continuousOn_differentiableOn {n : ℕ∞} (hs : UniqueDiffOn 𝕜 s) :
     ContDiffOn 𝕜 n f s ↔
@@ -1003,7 +1012,7 @@ theorem ContDiffAt.differentiableAt_iteratedFDeriv
     {f : E → F} {n : ℕ∞ω} {m : ℕ} {x : E} (h : ContDiffAt 𝕜 n f x) (hmn : ↑m < n) :
     DifferentiableAt 𝕜 (iteratedFDeriv 𝕜 m f) x := by
   rw [← differentiableWithinAt_univ]
-  convert (h.differentiableWithinAt_iteratedFDerivWithin hmn (by simp [uniqueDiffOn_univ]))
+  convert (h.differentiableWithinAt_iteratedFDerivWithin hmn .univ)
   exact iteratedFDerivWithin_univ.symm
 
 @[fun_prop]
@@ -1038,18 +1047,10 @@ protected theorem ContDiffAt.eventually (h : ContDiffAt 𝕜 n f x) (h' : n ≠ 
   simpa [nhdsWithin_univ] using! ContDiffWithinAt.eventually h h'
 
 theorem iteratedFDerivWithin_eq_iteratedFDeriv {n : ℕ}
-    (hs : UniqueDiffOn 𝕜 s) (h : ContDiffAt 𝕜 n f x) (hx : x ∈ s) :
+    (hs : UniqueDiffNear 𝕜 s x) (h : ContDiffAt 𝕜 n f x) :
     iteratedFDerivWithin 𝕜 n f s x = iteratedFDeriv 𝕜 n f x := by
   rw [← iteratedFDerivWithin_univ]
-  rcases h.contDiffOn' le_rfl (by simp) with ⟨u, u_open, xu, hu⟩
-  rw [← iteratedFDerivWithin_inter_open u_open xu,
-    ← iteratedFDerivWithin_inter_open u_open xu (s := univ)]
-  apply iteratedFDerivWithin_subset
-  · exact inter_subset_inter_left _ (subset_univ _)
-  · exact hs.inter u_open
-  · apply uniqueDiffOn_univ.inter u_open
-  · simpa using hu
-  · exact ⟨hx, xu⟩
+  exact iteratedFDerivWithin_subset (subset_univ _) hs .univ h.contDiffWithinAt
 
 /-! ### Smooth functions -/
 

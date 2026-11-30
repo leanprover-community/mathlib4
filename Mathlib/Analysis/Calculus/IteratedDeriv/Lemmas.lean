@@ -6,6 +6,7 @@ Authors: Chris Birkbeck, Ruben Van de Velde
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.Deriv.Inverse
 public import Mathlib.Analysis.Calculus.Deriv.Shift
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 
@@ -21,7 +22,7 @@ public section
 variable
   {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
-  {n : ℕ} {x : 𝕜} {s : Set 𝕜} (hx : x ∈ s) (h : UniqueDiffOn 𝕜 s) {f g : 𝕜 → F}
+  {n : ℕ} {x : 𝕜} {s : Set 𝕜} {f g : 𝕜 → F}
   -- For maximum generality, results about `smul` involve a second type besides `𝕜`,
   -- with varying hypotheses.
   -- * `R`: general type.
@@ -68,20 +69,53 @@ theorem iteratedDerivWithin_congr (hfg : Set.EqOn f g s) :
     Set.EqOn (iteratedDerivWithin n f s) (iteratedDerivWithin n g s) s :=
   fun _ hx ↦ hfg.eventuallyEq_nhdsWithin.iteratedDerivWithin_eq (hfg hx)
 
-include h hx in
+/-- If `s` does not have the unique differentiability property near `x`,
+then all iterated derivatives of order at least two of any function within `s` vanish at `x`.
+
+Indeed, either `x` is an isolated point of `s`, hence all derivatives within `s` at `x` vanish,
+or there are isolated points of `s` arbitrarily close to `x`.
+In the latter case, all derivatives of order at least one vanish at these points,
+hence derivatives of order at least two vanish at `x`. -/
+theorem iteratedDerivWithin_eq_zero_of_not_uniqueDiffNear (hs : ¬UniqueDiffNear 𝕜 s x)
+    (hn : 1 < n) : iteratedDerivWithin n f s x = 0 := by
+  obtain ⟨n, rfl⟩ : ∃ m, n = m + 1 + 1 := ⟨n - 2, by lia⟩
+  rw [iteratedDerivWithin_succ]
+  by_cases hx : AccPt x (Filter.principal s)
+  swap
+  · exact derivWithin_zero_of_not_accPt hx
+  apply derivWithin_zero_of_frequently_const (c := 0)
+  rw [uniqueDiffNear_iff_uniqueDiffWithinAt_and_eventually, not_and,
+    Filter.not_eventually] at hs
+  rw [Set.sdiff_eq, nhdsWithin_inter', Filter.frequently_inf_principal]
+  refine (hs hx.uniqueDiffWithinAt).mono fun y hy ↦ ⟨?_, ?_⟩
+  · rintro rfl
+    exact hy hx.uniqueDiffWithinAt
+  · rw [iteratedDerivWithin_succ]
+    exact derivWithin_zero_of_not_accPt (mt AccPt.uniqueDiffWithinAt hy)
+
+/-- If `s` does not have the unique differentiability property near `x`,
+then all iterated derivatives of order at least two of any function within `s` vanish at `x`. -/
+theorem iteratedDerivWithin_add_two_eq_zero_of_not_uniqueDiffNear (hs : ¬UniqueDiffNear 𝕜 s x) :
+    iteratedDerivWithin (n + 2) f s x = 0 :=
+  iteratedDerivWithin_eq_zero_of_not_uniqueDiffNear hs (by lia)
+
 theorem iteratedDerivWithin_add
     (hf : ContDiffWithinAt 𝕜 n f s x) (hg : ContDiffWithinAt 𝕜 n g s x) :
     iteratedDerivWithin n (f + g) s x =
       iteratedDerivWithin n f s x + iteratedDerivWithin n g s x := by
-  simp_rw [iteratedDerivWithin, iteratedFDerivWithin_add_apply hf hg h hx, add_apply]
+  rcases n with _ | _ | n
+  · simp
+  · simp [iteratedDerivWithin_one, derivWithin_add (hf.differentiableWithinAt (by simp))
+      (hg.differentiableWithinAt (by simp))]
+  · by_cases hs : UniqueDiffNear 𝕜 s x
+    · simp_rw [iteratedDerivWithin, iteratedFDerivWithin_add_apply hf hg hs, add_apply]
+    · simp [iteratedDerivWithin_add_two_eq_zero_of_not_uniqueDiffNear hs]
 
-include h hx in
 theorem iteratedDerivWithin_fun_add
     (hf : ContDiffWithinAt 𝕜 n f s x) (hg : ContDiffWithinAt 𝕜 n g s x) :
     iteratedDerivWithin n (fun z ↦ f z + g z) s x =
       iteratedDerivWithin n f s x + iteratedDerivWithin n g s x := by
-  simpa using! iteratedDerivWithin_add hx h hf hg
-
+  simpa using! iteratedDerivWithin_add hf hg
 theorem iteratedDerivWithin_const_add (hn : 0 < n) (c : F) :
     iteratedDerivWithin n (fun z => c + f z) s x = iteratedDerivWithin n f s x := by
   obtain ⟨n, rfl⟩ := n.exists_eq_succ_of_ne_zero hn.ne'
@@ -97,15 +131,22 @@ theorem iteratedDerivWithin_const_sub (hn : 0 < n) (c : F) :
   rw [derivWithin.fun_neg]
   exact derivWithin_const_sub _
 
-include h hx in
 theorem iteratedDerivWithin_const_smul (c : R) (hf : ContDiffWithinAt 𝕜 n f s x) :
     iteratedDerivWithin n (c • f) s x = c • iteratedDerivWithin n f s x := by
-  simp [iteratedDerivWithin, iteratedFDerivWithin_const_smul_apply hf h hx]
+  rcases n with _ | _ | n
+  · simp
+  · have := fderivWithin_comp_derivWithin x (t := Set.univ) (l := ⇑(c • (1 : F →L[𝕜] F)))
+      (ContinuousLinearMap.differentiableAt _).differentiableWithinAt
+      (hf.differentiableWithinAt (by simp)) (Set.mapsTo_univ _ _)
+    rw [fderivWithin_univ, ContinuousLinearMap.fderiv] at this
+    simpa [iteratedDerivWithin_one, Function.comp_def, Pi.smul_def] using this
+  · by_cases hs : UniqueDiffNear 𝕜 s x
+    · simp [iteratedDerivWithin, iteratedFDerivWithin_const_smul_apply hf hs]
+    · simp [iteratedDerivWithin_add_two_eq_zero_of_not_uniqueDiffNear hs]
 
-include h hx in
 theorem iteratedDerivWithin_fun_const_smul (c : R) (hf : ContDiffWithinAt 𝕜 n f s x) :
     iteratedDerivWithin n (fun w ↦ c • f w) s x = c • iteratedDerivWithin n f s x :=
-  iteratedDerivWithin_const_smul hx h c hf
+  iteratedDerivWithin_const_smul c hf
 
 /-- A variant of `iteratedDerivWithin_const_smul` without differentiability assumption when
 the scalar multiplication is by division ring elements. -/
@@ -118,10 +159,9 @@ theorem iteratedDerivWithin_const_smul_field (c : 𝕝) (f : 𝕜 → F) :
     simp_rw [iteratedDerivWithin_succ, funext (@IH · f), ← Pi.smul_def,
       derivWithin_const_smul_field]
 
-include h hx in
 theorem iteratedDerivWithin_const_mul (c : 𝔸) {f : 𝕜 → 𝔸} (hf : ContDiffWithinAt 𝕜 n f s x) :
     iteratedDerivWithin n (fun z => c * f z) s x = c * iteratedDerivWithin n f s x :=
-  iteratedDerivWithin_fun_const_smul hx h c hf
+  iteratedDerivWithin_fun_const_smul c hf
 
 /-- A variant of `iteratedDerivWithin_fun_const_smul` without differentiability assumption when
 the scalar multiplication is by division ring elements. -/
@@ -135,16 +175,19 @@ theorem iteratedDerivWithin_const_mul_field (c : 𝕜') (f : 𝕜 → 𝕜') :
     iteratedDerivWithin n (fun z => c * f z) s x = c * iteratedDerivWithin n f s x :=
   iteratedDerivWithin_fun_const_smul_field c f
 
-include h hx in
 theorem iteratedDerivWithin_smul_const {f : 𝕜 → 𝔸} (hf : ContDiffWithinAt 𝕜 n f s x) (v : F) :
     iteratedDerivWithin n (fun y ↦ f y • v) s x = iteratedDerivWithin n f s x • v := by
-  simp [iteratedDerivWithin, iteratedFDerivWithin_smul_const_apply hf h hx]
+  rcases n with _ | _ | n
+  · simp
+  · simp [iteratedDerivWithin_one, derivWithin_smul_const (hf.differentiableWithinAt (by simp))]
+  · by_cases hs : UniqueDiffNear 𝕜 s x
+    · simp [iteratedDerivWithin, iteratedFDerivWithin_smul_const_apply hf hs]
+    · simp [iteratedDerivWithin_add_two_eq_zero_of_not_uniqueDiffNear hs]
 
-include h hx in
 @[simp]
 theorem iteratedDerivWithin_mul_const {f : 𝕜 → 𝔸} (hf : ContDiffWithinAt 𝕜 n f s x) (d : 𝔸) :
     iteratedDerivWithin n (fun z ↦ f z * d) s x = iteratedDerivWithin n f s x * d :=
-  iteratedDerivWithin_smul_const hx h hf d
+  iteratedDerivWithin_smul_const hf d
 
 /-- A variant of `iteratedDerivWithin_mul_const` without differentiability assumption when
 the scalar multiplication is by division ring elements. -/
@@ -157,7 +200,6 @@ theorem iteratedDerivWithin_mul_const_field (f : 𝕜 → 𝕜') (d : 𝕜') :
     simp_rw [iteratedDerivWithin_succ, funext (@IH · f), derivWithin_mul_const_field]
 
 variable (f) in
-omit h hx in
 @[simp]
 theorem iteratedDerivWithin_neg :
     iteratedDerivWithin n (-f) s x = -iteratedDerivWithin n f s x := by
@@ -174,17 +216,15 @@ theorem iteratedDerivWithin_fun_neg :
     iteratedDerivWithin n (fun z => -f z) s x = -iteratedDerivWithin n f s x :=
   iteratedDerivWithin_neg f
 
-include h hx
-
 theorem iteratedDerivWithin_sub
     (hf : ContDiffWithinAt 𝕜 n f s x) (hg : ContDiffWithinAt 𝕜 n g s x) :
     iteratedDerivWithin n (f - g) s x =
       iteratedDerivWithin n f s x - iteratedDerivWithin n g s x := by
-  rw [sub_eq_add_neg, sub_eq_add_neg, Pi.neg_def, iteratedDerivWithin_add hx h hf hg.neg,
+  rw [sub_eq_add_neg, sub_eq_add_neg, Pi.neg_def, iteratedDerivWithin_add hf hg.neg,
     iteratedDerivWithin_fun_neg]
 
-theorem iteratedDerivWithin_comp_const_smul (hf : ContDiffOn 𝕜 n f s) (c : 𝕜)
-    (hs : Set.MapsTo (c * ·) s s) :
+theorem iteratedDerivWithin_comp_const_smul (hx : x ∈ s) (h : UniqueDiffOn 𝕜 s)
+    (hf : ContDiffOn 𝕜 n f s) (c : 𝕜) (hs : Set.MapsTo (c * ·) s s) :
     iteratedDerivWithin n (fun x => f (c * x)) s x = c ^ n • iteratedDerivWithin n f s (c * x) := by
   induction n generalizing x with
   | zero => simp
@@ -208,32 +248,27 @@ theorem iteratedDerivWithin_comp_const_smul (hf : ContDiffOn 𝕜 n f s) (c : �
 
 open scoped Pointwise
 
-omit hx h in
 lemma iteratedDerivWithin_comp_neg (a : 𝕜) : iteratedDerivWithin n (fun x ↦ f (-x)) s a
     = (-1 : 𝕜) ^ n • iteratedDerivWithin n f (-s) (-a) := by
   simp [iteratedDerivWithin, iteratedFDerivWithin_comp_neg n a]
 
-omit hx h in
 theorem iteratedDerivWithin_comp_const_add (c : 𝕜) :
     iteratedDerivWithin n (fun z => f (c + z)) s =
       fun x ↦ iteratedDerivWithin n f (c +ᵥ s) (c + x) := by
   ext x
   simp [iteratedDerivWithin, ← iteratedFDerivWithin_comp_add_left n c x]
 
-omit hx h in
 theorem iteratedDerivWithin_comp_add_const (c : 𝕜) :
     iteratedDerivWithin n (fun z => f (z + c)) s =
       fun x ↦ iteratedDerivWithin n f (c +ᵥ s) (x + c) := by
   ext x
   simp [iteratedDerivWithin, ← iteratedFDerivWithin_comp_add_right n c x]
 
-omit hx h in
 theorem iteratedDerivWithin_comp_sub_const (c : 𝕜) :
     iteratedDerivWithin n (fun z => f (z - c)) s =
       fun x ↦ iteratedDerivWithin n f (-c +ᵥ s) (x - c) := by
   simpa only [sub_eq_add_neg] using iteratedDerivWithin_comp_add_const (-c)
 
-omit hx h in
 theorem iteratedDerivWithin_comp_const_sub (c : 𝕜) :
     iteratedDerivWithin n (fun z => f (c - z)) s =
       fun x ↦ (-1 : 𝕜) ^ n • iteratedDerivWithin n f (c +ᵥ -s) (c - x) := by
@@ -241,15 +276,19 @@ theorem iteratedDerivWithin_comp_const_sub (c : 𝕜) :
   simp [iteratedDerivWithin, iteratedFDerivWithin_comp_const_sub]
 
 @[to_fun iteratedDerivWithin_fun_id]
-lemma iteratedDerivWithin_id :
+lemma iteratedDerivWithin_id (h : UniqueDiffWithinAt 𝕜 s x) :
     iteratedDerivWithin n id s x = if n = 0 then x else if n = 1 then 1 else 0 := by
-  obtain (_ | n) := n
+  rcases n with _ | _ | n
   · simp
-  · rw [iteratedDerivWithin_succ', iteratedDerivWithin_congr (g := fun _ ↦ 1) _ hx]
-    · simp [iteratedDerivWithin_const]
-    · exact fun y hy ↦ derivWithin_id _ _ (h.uniqueDiffWithinAt hy)
+  · simp [iteratedDerivWithin_one, derivWithin_id _ _ h]
+  · by_cases hs : UniqueDiffNear 𝕜 s x
+    · rw [iteratedDerivWithin_succ',
+        Filter.EventuallyEq.iteratedDerivWithin_eq_of_nhds_insert (g := fun _ ↦ 1)]
+      · simp [iteratedDerivWithin_const]
+      · exact hs.eventually_insert.mono fun y hy ↦ derivWithin_id _ _ hy
+    · simp [iteratedDerivWithin_add_two_eq_zero_of_not_uniqueDiffNear hs]
 
-lemma iteratedDerivWithin_smul {f : 𝕜 → 𝔸} {g : 𝕜 → F}
+lemma iteratedDerivWithin_smul {f : 𝕜 → 𝔸} {g : 𝕜 → F} (hs : UniqueDiffNear 𝕜 s x)
     (hf : ContDiffWithinAt 𝕜 (↑n) f s x) (hg : ContDiffWithinAt 𝕜 (↑n) g s x) :
     iteratedDerivWithin n (f • g) s x = ∑ i ∈ .range (n + 1),
       n.choose i • iteratedDerivWithin i f s x • iteratedDerivWithin (n - i) g s x := by
@@ -259,7 +298,7 @@ lemma iteratedDerivWithin_smul {f : 𝕜 → 𝔸} {g : 𝕜 → F}
     obtain ⟨U, hU, H⟩ := ((hf.eventually (by simp)).and (hg.eventually (by simp))).exists_mem
     rw [iteratedDerivWithin_succ', Filter.EventuallyEq.iteratedDerivWithin_eq_of_nhds_insert
         (g := f • derivWithin g s + derivWithin f s • g)]
-    · rw [Finset.sum_range_succ', iteratedDerivWithin_add hx h, IH, Finset.sum_range_succ', IH]
+    · rw [Finset.sum_range_succ', iteratedDerivWithin_add, IH, Finset.sum_range_succ', IH]
       · simp only [Nat.choose_succ_succ', add_smul, Finset.sum_add_distrib]
         nth_rw 3 [Finset.sum_range_succ]
         have : ∀ i ∈ Finset.range n, 1 ≤ n - i := by simp; lia
@@ -270,13 +309,13 @@ lemma iteratedDerivWithin_smul {f : 𝕜 → 𝔸} {g : 𝕜 → F}
       rw [derivWithin_smul (hfy.differentiableWithinAt _) (hgy.differentiableWithinAt _)]
       all_goals simp
 
-lemma iteratedDerivWithin_mul {f g : 𝕜 → 𝔸}
+lemma iteratedDerivWithin_mul {f g : 𝕜 → 𝔸} (hs : UniqueDiffNear 𝕜 s x)
     (hf : ContDiffWithinAt 𝕜 n f s x) (hg : ContDiffWithinAt 𝕜 n g s x) :
     iteratedDerivWithin n (f * g) s x = ∑ i ∈ .range (n + 1),
       n.choose i * iteratedDerivWithin i f s x * iteratedDerivWithin (n - i) g s x := by
-  simp [← smul_eq_mul, iteratedDerivWithin_smul hx h hf hg]
+  simp [← smul_eq_mul, iteratedDerivWithin_smul hs hf hg]
 
-theorem iteratedDerivWithin_pow (m : ℕ) (k : ℕ) :
+theorem iteratedDerivWithin_pow (hs : UniqueDiffNear 𝕜 s x) (m : ℕ) (k : ℕ) :
     iteratedDerivWithin k (· ^ m) s x = m.descFactorial k * x ^ (m - k) := by
   induction m generalizing k with
   | zero => cases k <;> simp [iteratedDerivWithin_const]
@@ -284,13 +323,14 @@ theorem iteratedDerivWithin_pow (m : ℕ) (k : ℕ) :
     obtain (_ | k) := k
     · simp
     simp only [pow_succ]
-    refine (iteratedDerivWithin_mul hx h (by fun_prop) (by fun_prop)).trans ?_
+    refine (iteratedDerivWithin_mul hs (by fun_prop) (by fun_prop)).trans ?_
     have : ((i + 1).descFactorial (k + 1)) =
         (k + 1) * (i.descFactorial k) + (i.descFactorial (k + 1)) := by
       rw [Nat.succ_descFactorial_succ]
       cases le_or_gt k i <;> simp [Nat.descFactorial, ← add_mul, *]; lia
     obtain hik | hik := le_or_gt i k <;>
-      simp +contextual [IH, iteratedDerivWithin_fun_id, h, hx, Finset.sum_range_succ,
+      simp +contextual [IH, iteratedDerivWithin_fun_id, hs.uniqueDiffWithinAt,
+        Finset.sum_range_succ,
         show ∀ x ∈ Finset.range k, k + 1 - x ≠ 0 by simp; lia, -Nat.descFactorial_succ,
         show ∀ x ∈ Finset.range k, k + 1 - x ≠ 1 by simp; lia, this,
         Nat.descFactorial_eq_zero_iff_lt.mpr, hik,
@@ -309,7 +349,7 @@ protected lemma Filter.EventuallyEq.iteratedDeriv
 lemma iteratedDeriv_add (hf : ContDiffAt 𝕜 n f x) (hg : ContDiffAt 𝕜 n g x) :
     iteratedDeriv n (f + g) x = iteratedDeriv n f x + iteratedDeriv n g x := by
   simpa only [iteratedDerivWithin_univ] using
-    iteratedDerivWithin_add (Set.mem_univ _) uniqueDiffOn_univ hf hg
+    iteratedDerivWithin_add hf hg
 
 theorem iteratedDeriv_const_add (hn : 0 < n) (c : F) :
     iteratedDeriv n (fun z => c + f z) x = iteratedDeriv n f x := by
@@ -334,13 +374,13 @@ attribute [simp] iteratedDeriv_fun_neg
 lemma iteratedDeriv_sub (hf : ContDiffAt 𝕜 n f x) (hg : ContDiffAt 𝕜 n g x) :
     iteratedDeriv n (f - g) x = iteratedDeriv n f x - iteratedDeriv n g x := by
   simpa only [iteratedDerivWithin_univ] using
-    iteratedDerivWithin_sub (Set.mem_univ _) uniqueDiffOn_univ hf hg
+    iteratedDerivWithin_sub hf hg
 
 @[to_fun iteratedDeriv_fun_const_smul]
 theorem iteratedDeriv_const_smul {n : ℕ} {f : 𝕜 → F} (h : ContDiffAt 𝕜 n f x) (c : R) :
     iteratedDeriv n (c • f) x = c • iteratedDeriv n f x := by
   simpa only [iteratedDerivWithin_univ] using
-    iteratedDerivWithin_const_smul (Set.mem_univ x) uniqueDiffOn_univ
+    iteratedDerivWithin_const_smul
       c (contDiffWithinAt_univ.mpr h)
 
 /-- A variant of `iteratedDeriv_const_smul` without differentiability assumption when
@@ -366,7 +406,7 @@ theorem iteratedDeriv_smul_const {f : 𝕜 → 𝔸} (hf : ContDiffAt 𝕜 n f x
 theorem iteratedDeriv_const_mul {n : ℕ} {f : 𝕜 → 𝔸} (c : 𝔸) (hf : ContDiffAt 𝕜 n f x) :
     iteratedDeriv n (c * f ·) x = c * iteratedDeriv n f x := by
   simpa only [iteratedDerivWithin_univ] using
-    iteratedDerivWithin_const_mul (Set.mem_univ x) uniqueDiffOn_univ c hf
+    iteratedDerivWithin_const_mul c hf
 
 /-- A variant of `iteratedDeriv_const_mul` without differentiability assumption when
 the multiplication is in a division ring. -/
@@ -418,13 +458,12 @@ lemma iteratedDeriv_fun_id_zero :
 lemma iteratedDeriv_mul {f g : 𝕜 → 𝔸} (hf : ContDiffAt 𝕜 n f x) (hg : ContDiffAt 𝕜 n g x) :
     iteratedDeriv n (f * g) x = ∑ i ∈ .range (n + 1),
       n.choose i * iteratedDeriv i f x * iteratedDeriv (n - i) g x := by
-  simpa using iteratedDerivWithin_mul
-    (Set.mem_univ x) uniqueDiffOn_univ hf.contDiffWithinAt hg.contDiffWithinAt
+  simpa using iteratedDerivWithin_mul .univ hf.contDiffWithinAt hg.contDiffWithinAt
 
 @[simp]
 theorem iteratedDeriv_pow (m : ℕ) (k : ℕ) :
     iteratedDeriv k (· ^ m) x = m.descFactorial k * x ^ (m - k) := by
-  simpa using iteratedDerivWithin_pow (Set.mem_univ x) uniqueDiffOn_univ m k
+  simpa using iteratedDerivWithin_pow (𝕜 := 𝕜) (x := x) .univ m k
 
 lemma iteratedDeriv_fun_pow_zero {n m : ℕ} :
     iteratedDeriv n (· ^ m) (0 : 𝕜) = if n = m then m.factorial else 0 := by
@@ -487,7 +526,7 @@ section sums
 open Finset
 variable {ι : Type*} {n : ℕ} {x : 𝕜} {f : ι → 𝕜 → F} {I : Finset ι}
 
-lemma iteratedDerivWithin_sum {s : Set 𝕜} (hx : x ∈ s) (hs : UniqueDiffOn 𝕜 s)
+lemma iteratedDerivWithin_sum {s : Set 𝕜}
     (hf : ∀ i ∈ I, ContDiffWithinAt 𝕜 n (f i) s x) :
     iteratedDerivWithin n (∑ i ∈ I, f i) s x =
       ∑ i ∈ I, iteratedDerivWithin n (f i) s x := by
@@ -497,16 +536,16 @@ lemma iteratedDerivWithin_sum {s : Set 𝕜} (hx : x ∈ s) (hs : UniqueDiffOn �
   | insert i t hi IH =>
     rw [forall_mem_insert] at hf
     simp only [sum_insert hi, sum_fn] at IH ⊢
-    rw [iteratedDerivWithin_add hx hs hf.1 (.sum hf.2), IH hf.2]
+    rw [iteratedDerivWithin_add hf.1 (.sum hf.2), IH hf.2]
 
-lemma iteratedDerivWithin_fun_sum {s : Set 𝕜} (hx : x ∈ s) (hs : UniqueDiffOn 𝕜 s)
+lemma iteratedDerivWithin_fun_sum {s : Set 𝕜}
     (hf : ∀ i ∈ I, ContDiffWithinAt 𝕜 n (f i) s x) :
     iteratedDerivWithin n (∑ i ∈ I, f i ·) s x = ∑ i ∈ I, iteratedDerivWithin n (f i) s x := by
-  simpa [sum_fn] using iteratedDerivWithin_sum hx hs hf
+  simpa [sum_fn] using iteratedDerivWithin_sum hf
 
 lemma iteratedDeriv_sum (hf : ∀ i ∈ I, ContDiffAt 𝕜 n (f i) x) :
     iteratedDeriv n (∑ i ∈ I, f i) x = ∑ i ∈ I, iteratedDeriv n (f i) x := by
-  simpa using iteratedDerivWithin_sum (Set.mem_univ x) uniqueDiffOn_univ hf
+  simpa using iteratedDerivWithin_sum hf
 
 lemma iteratedDeriv_fun_sum (hf : ∀ i ∈ I, ContDiffAt 𝕜 n (f i) x) :
     iteratedDeriv n (fun z ↦ ∑ i ∈ I, f i z) x = ∑ i ∈ I, iteratedDeriv n (f i) x := by

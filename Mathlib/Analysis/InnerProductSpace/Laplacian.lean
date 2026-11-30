@@ -65,7 +65,8 @@ Expression of `bilinearIteratedFDerivWithinTwo` in terms of `iteratedFDerivWithi
 lemma bilinearIteratedFDerivWithinTwo_eq_iteratedFDeriv {e : E} {s : Set E} (f : E → F)
     (hs : UniqueDiffOn 𝕜 s) (he : e ∈ s) (e₁ e₂ : E) :
     bilinearIteratedFDerivWithinTwo 𝕜 f s e e₁ e₂ = iteratedFDerivWithin 𝕜 2 f s e ![e₁, e₂] := by
-  simp [iteratedFDerivWithin_two_apply f hs he ![e₁, e₂], bilinearIteratedFDerivWithinTwo]
+  simp [iteratedFDerivWithin_two_apply f (hs.uniqueDiffNear he) ![e₁, e₂],
+    bilinearIteratedFDerivWithinTwo]
 
 /--
 Expression of `bilinearIteratedFDerivTwo` in terms of `iteratedFDeriv`.
@@ -271,7 +272,7 @@ theorem _root_.ContDiffWithinAt.laplacianWithin_add (h₁ : ContDiffWithinAt ℝ
     (h₂ : ContDiffWithinAt ℝ 2 f₂ s x) (hs : UniqueDiffOn ℝ s) (hx : x ∈ s) :
     (Δ[s] (f₁ + f₂)) x = (Δ[s] f₁) x + (Δ[s] f₂) x := by
   simp [laplacianWithin_eq_iteratedFDerivWithin_stdOrthonormalBasis _ hs hx,
-    ← Finset.sum_add_distrib, iteratedFDerivWithin_add_apply h₁ h₂ hs hx]
+    ← Finset.sum_add_distrib, iteratedFDerivWithin_add_apply h₁ h₂ (hs.uniqueDiffNear hx)]
 
 /-- The Laplacian commutes with addition. -/
 theorem _root_.ContDiffAt.laplacian_add (h₁ : ContDiffAt ℝ 2 f₁ x) (h₂ : ContDiffAt ℝ 2 f₂ x) :
@@ -299,7 +300,7 @@ theorem _root_.ContDiffAt.laplacian_add_nhds (h₁ : ContDiffAt ℝ 2 f₁ x) (h
 theorem laplacianWithin_neg (hs : UniqueDiffOn ℝ s) (hx : x ∈ s) :
     (Δ[s] (-f)) x = -(Δ[s] f) x := by
   simp only [laplacianWithin_eq_iteratedFDerivWithin_stdOrthonormalBasis _ hs hx]
-  rw [iteratedFDerivWithin_neg_apply hs hx]
+  rw [iteratedFDerivWithin_neg_apply (hs.uniqueDiffNear hx)]
   aesop
 
 /-- The Laplacian commutes with negation. -/
@@ -313,7 +314,7 @@ theorem _root_.ContDiffWithinAt.laplacianWithin_sub (h₁ : ContDiffWithinAt ℝ
     (h₂ : ContDiffWithinAt ℝ 2 f₂ s x) (hs : UniqueDiffOn ℝ s) (hx : x ∈ s) :
     (Δ[s] (f₁ - f₂)) x = (Δ[s] f₁) x - (Δ[s] f₂) x := by
   simp [laplacianWithin_eq_iteratedFDerivWithin_stdOrthonormalBasis _ hs hx,
-    ← Finset.sum_sub_distrib, iteratedFDerivWithin_sub_apply h₁ h₂ hs hx]
+    ← Finset.sum_sub_distrib, iteratedFDerivWithin_sub_apply h₁ h₂ (hs.uniqueDiffNear hx)]
 
 /-- The Laplacian commutes with subtraction. -/
 theorem _root_.ContDiffAt.laplacian_sub (h₁ : ContDiffAt ℝ 2 f₁ x) (h₂ : ContDiffAt ℝ 2 f₂ x) :
@@ -342,7 +343,7 @@ theorem laplacianWithin_smul (v : 𝕜) (hf : ContDiffWithinAt ℝ 2 f s x) (hs 
     (hx : x ∈ s) :
     (Δ[s] (v • f)) x = v • (Δ[s] f) x := by
   simp [laplacianWithin_eq_iteratedFDerivWithin_stdOrthonormalBasis _ hs hx,
-    iteratedFDerivWithin_const_smul_apply hf hs hx,
+    iteratedFDerivWithin_const_smul_apply hf (hs.uniqueDiffNear hx),
     Finset.smul_sum]
 
 /-- The Laplacian commutes with scalar multiplication. -/
@@ -375,7 +376,7 @@ theorem _root_.ContDiffWithinAt.laplacianWithin_CLM_comp_left {l : F →L[ℝ] G
     (h : ContDiffWithinAt ℝ 2 f s x) (hs : UniqueDiffOn ℝ s) (hx : x ∈ s) :
     (Δ[s] (l ∘ f)) x = (l ∘ (Δ[s] f)) x := by
   simp [laplacianWithin_eq_iteratedFDerivWithin_stdOrthonormalBasis _ hs hx,
-    l.iteratedFDerivWithin_comp_left h hs hx]
+    l.iteratedFDerivWithin_comp_left h (hs.uniqueDiffNear hx)]
 
 /-- The Laplacian commutes with left composition by continuous linear maps. -/
 theorem _root_.ContDiffAt.laplacian_CLM_comp_left {l : F →L[ℝ] G} (h : ContDiffAt ℝ 2 f x) :
@@ -399,7 +400,7 @@ theorem _root_.ContDiffAt.laplacian_CLM_comp_left_nhds {l : F →L[ℝ] G} (h : 
 theorem laplacianWithin_CLE_comp_left {l : F ≃L[ℝ] G} (hs : UniqueDiffOn ℝ s) (hx : x ∈ s) :
     (Δ[s] (l ∘ f)) x = (l ∘ (Δ[s] f)) x := by
   simp [laplacianWithin_eq_iteratedFDerivWithin_stdOrthonormalBasis _ hs hx,
-    l.iteratedFDerivWithin_comp_left _ hs hx]
+    l.iteratedFDerivWithin_comp_left _ (hs.uniqueDiffNear hx)]
 
 /-- The Laplacian commutes with left composition by continuous linear equivalences. -/
 theorem laplacian_CLE_comp_left {l : F ≃L[ℝ] G} :

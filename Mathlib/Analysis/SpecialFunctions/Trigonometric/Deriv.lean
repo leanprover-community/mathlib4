@@ -552,22 +552,26 @@ theorem abs_iteratedDeriv_cos_le_one (n : ℕ) (x : ℝ) :
 @[simp]
 theorem iteratedDerivWithin_sin_Icc (n : ℕ) {a b : ℝ} (h : a < b) {x : ℝ} (hx : x ∈ Icc a b) :
     iteratedDerivWithin n sin (Icc a b) x = iteratedDeriv n sin x :=
-  iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Icc h) contDiff_sin.contDiffAt hx
+  iteratedDerivWithin_eq_iteratedDeriv ((uniqueDiffOn_Icc h).uniqueDiffNear hx)
+    contDiff_sin.contDiffAt
 
 @[simp]
 theorem iteratedDerivWithin_cos_Icc (n : ℕ) {a b : ℝ} (h : a < b) {x : ℝ} (hx : x ∈ Icc a b) :
     iteratedDerivWithin n cos (Icc a b) x = iteratedDeriv n cos x :=
-  iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Icc h) contDiff_cos.contDiffAt hx
+  iteratedDerivWithin_eq_iteratedDeriv ((uniqueDiffOn_Icc h).uniqueDiffNear hx)
+    contDiff_cos.contDiffAt
 
 @[simp]
 theorem iteratedDerivWithin_sin_Ioo (n : ℕ) {a b x : ℝ} (hx : x ∈ Ioo a b) :
     iteratedDerivWithin n sin (Ioo a b) x = iteratedDeriv n sin x :=
-  iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Ioo a b) contDiff_sin.contDiffAt hx
+  iteratedDerivWithin_eq_iteratedDeriv ((uniqueDiffOn_Ioo a b).uniqueDiffNear hx)
+    contDiff_sin.contDiffAt
 
 @[simp]
 theorem iteratedDerivWithin_cos_Ioo (n : ℕ) {a b x : ℝ} (hx : x ∈ Ioo a b) :
     iteratedDerivWithin n cos (Ioo a b) x = iteratedDeriv n cos x :=
-  iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Ioo a b) contDiff_cos.contDiffAt hx
+  iteratedDerivWithin_eq_iteratedDeriv ((uniqueDiffOn_Ioo a b).uniqueDiffNear hx)
+    contDiff_cos.contDiffAt
 
 end Real
 

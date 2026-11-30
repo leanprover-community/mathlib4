@@ -166,13 +166,13 @@ private lemma HasFPowerSeriesWithinOnBall.iteratedFDerivWithin_eq_sum_of_subset
     have : f = g + (f - g) := by abel
     nth_rewrite 1 [this]
     rw [iteratedFDerivWithin_add_apply (gcont.of_le le_top).contDiffWithinAt
-      (by exact (fcont _ hx).sub (gcont.of_le le_top).contDiffWithinAt) hs hx]
+      (by exact (fcont _ hx).sub (gcont.of_le le_top).contDiffWithinAt) (hs.uniqueDiffNear hx)]
   have J2 : iteratedFDerivWithin 𝕜 n (f - g) s x = 0 := by
     apply (h.sub B).iteratedFDerivWithin_eq_zero (h'.sub ?_) hs hx
     · simp [q]
     · apply gcont.contDiffOn.analyticOn
   have J3 : iteratedFDerivWithin 𝕜 n g s x = iteratedFDeriv 𝕜 n g x :=
-    iteratedFDerivWithin_eq_iteratedFDeriv hs (gcont.of_le le_top).contDiffAt hx
+    iteratedFDerivWithin_eq_iteratedFDeriv (hs.uniqueDiffNear hx) (gcont.of_le le_top).contDiffAt
   simp only [J1, J3, J2, add_zero]
   let g' : E → F := fun z ↦ p n (fun _ ↦ z)
   have : g = fun z ↦ g' (z - x) := rfl
