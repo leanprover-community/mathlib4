@@ -42,15 +42,15 @@ theorem hasFiniteFPowerSeriesAt_const {c : F} {e : E} :
     HasFiniteFPowerSeriesAt (fun _ => c) (constFormalMultilinearSeries 𝕜 E c) e 1 :=
   ⟨⊤, hasFiniteFPowerSeriesOnBall_const⟩
 
-theorem cPolynomialAt_const {v : F} : CPolynomialAt 𝕜 (fun _ => v) x :=
+protected theorem CPolynomialAt.const {v : F} : CPolynomialAt 𝕜 (fun _ ↦ v) x :=
   ⟨constFormalMultilinearSeries 𝕜 E v, 1, hasFiniteFPowerSeriesAt_const⟩
 
-@[deprecated (since := "2026-11-30")] alias CPolynomialAt_const := cPolynomialAt_const
+@[deprecated (since := "2026-11-30")] alias CPolynomialAt_const := CPolynomialAt.const
 
-theorem cPolynomialOn_const {v : F} : CPolynomialOn 𝕜 (fun _ => v) s :=
-  fun _ _ => cPolynomialAt_const
+protected theorem CPolynomialOn.const {v : F} : CPolynomialOn 𝕜 (fun _ ↦ v) s :=
+  fun _ _ ↦ .const
 
-@[deprecated (since := "2026-11-30")] alias CPolynomialOn_const := cPolynomialOn_const
+@[deprecated (since := "2026-11-30")] alias CPolynomialOn_const := CPolynomialOn.const
 
 set_option backward.isDefEq.respectTransparency false in
 theorem HasFiniteFPowerSeriesOnBall.add (hf : HasFiniteFPowerSeriesOnBall f pf x n r)
