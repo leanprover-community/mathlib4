@@ -211,6 +211,8 @@ variable {x : S}
 
 namespace Algebra
 
+-- TODO : decide which of the adjoin_eq_top bits should be upstreamed, and where
+
 theorem adjoin_eq_top_iff_aeval_surjective :
     R[x] = ⊤ ↔ Function.Surjective (aeval x : R[X] →ₐ[R] S) := by
   rw [adjoin_singleton_eq_range_aeval, AlgHom.range_eq_top]
