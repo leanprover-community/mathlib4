@@ -91,9 +91,9 @@ theorem map_toAlgHom (f : A →ₐc[S] C) (g : B →ₐc[R] D) :
 
 /-- Isomorphic bialgebras have isomorphic tensor products. -/
 @[expose] def congr (e₁ : A ≃ₐc[S] C) (e₂ : B ≃ₐc[R] D) : A ⊗[R] B ≃ₐc[S] C ⊗[R] D :=
-  .ofBialgHom (map e₁ e₂) (map e₁.symm e₂.symm)
-    (by ext x; induction x using TensorProduct.induction_on <;> simp_all)
-    (by ext x; induction x using TensorProduct.induction_on <;> simp_all)
+  .ofBialgHom (map e₁.toBialgHom e₂.toBialgHom) (map e₁.symm.toBialgHom e₂.symm.toBialgHom)
+    (by ext x; induction x using TensorProduct.inductionOn <;> simp_all)
+    (by ext x; induction x using TensorProduct.inductionOn <;> simp_all)
 
 @[simp]
 lemma congr_tmul (e₁ : A ≃ₐc[S] C) (e₂ : B ≃ₐc[R] D) (a : A) (b : B) :
@@ -105,7 +105,7 @@ lemma congr_symm (e₁ : A ≃ₐc[S] C) (e₂ : B ≃ₐc[R] D) :
 
 @[simp]
 lemma congr_toBialgHom (e₁ : A ≃ₐc[S] C) (e₂ : B ≃ₐc[R] D) :
-    (congr e₁ e₂ : A ⊗[R] B →ₐc[S] C ⊗[R] D) = map e₁ e₂ := rfl
+    (congr e₁ e₂).toBialgHom = map e₁.toBialgHom e₂.toBialgHom := rfl
 
 variable (R S A C D) in
 /-- The associator for tensor products of R-bialgebras, as a bialgebra equivalence. -/

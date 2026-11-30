@@ -188,9 +188,8 @@ variable (R) in
 /-- The tensor product of two monoid algebras is the monoid algebra of their product,
 as algebras. -/
 noncomputable def tensorAlgEquiv : R[M] ⊗[R] R[N] ≃ₐ[R] R[M × N] :=
-  .ofLinearEquiv (tensorEquiv R)
-    (by simp [Algebra.TensorProduct.one_def, one_def, Prod.mk_one_one])
-    fun x y ↦ (tensorEquiv R).symm.injective <| by simp [tensorEquiv_symm_mul]
+  .ofLinearEquiv (tensorEquiv R) fun x y ↦
+    (tensorEquiv R).symm.injective <| by simp [tensorEquiv_symm_mul]
 
 @[simp]
 lemma tensorAlgEquiv_apply (x : R[M] ⊗[R] R[N]) : tensorAlgEquiv R x = tensorEquiv R x := rfl
