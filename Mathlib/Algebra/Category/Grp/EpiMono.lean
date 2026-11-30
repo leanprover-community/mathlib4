@@ -12,6 +12,9 @@ public import Mathlib.GroupTheory.QuotientGroup.Defs
 
 import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monomorphisms and epimorphisms in `Group`
 
@@ -108,8 +111,8 @@ instance : SMul B X' where
   smul b x :=
     match x with
     | fromCoset y => fromCoset ⟨b • y, by
-          rw [← y.2.choose_spec, leftCoset_assoc]
-          let b' : B := y.2.choose
+          rw [← y.property.choose_spec, leftCoset_assoc]
+          let b' : B := y.property.choose
           use b * b'⟩
     | ∞ => ∞
 
@@ -210,6 +213,7 @@ local notation "h" => h f
 
 /-!
 The strategy is the following: assuming `epi f`
+
 * prove that `f.hom.range = {x | h x = g x}`;
 * thus `f ≫ h = f ≫ g` so that `h = g`;
 * but if `f` is not surjective, then some `x ∉ f.hom.range`, then `h x ≠ g x` at the coset
@@ -219,7 +223,7 @@ The strategy is the following: assuming `epi f`
 
 theorem g_apply_fromCoset (x : B) (y : X) :
     g x (fromCoset y) = fromCoset ⟨x • ↑y,
-      by obtain ⟨z, hz⟩ := y.2; exact ⟨x * z, by simp [← hz, smul_smul]⟩⟩ := rfl
+      by obtain ⟨z, hz⟩ := y.property; exact ⟨x * z, by simp [← hz, smul_smul]⟩⟩ := rfl
 
 theorem g_apply_infinity (x : B) : (g x) ∞ = ∞ := rfl
 

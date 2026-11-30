@@ -28,14 +28,13 @@ We define the multiset of roots of a polynomial, and prove basic results about i
 * `Polynomial.C_leadingCoeff_mul_prod_multiset_X_sub_C`: If a polynomial has as many roots as its
   degree, it can be written as the product of its leading coefficient with `∏ (X - a)` where `a`
   ranges through its roots.
-
 -/
 
 @[expose] public section
 
 assert_not_exists Ideal
 
-open Multiset Finset
+open AddMonoidAlgebra Multiset Finset
 
 noncomputable section
 
@@ -184,8 +183,8 @@ theorem eq_of_infinite_eval_eq (p q : R[X]) (h : Set.Infinite { x | eval x p = e
   simpa only [IsRoot, eval_sub, sub_eq_zero]
 
 /-- Non-constant polynomials have finite fibres, provided the coefficients are a domain. -/
-lemma tendstoCofinite_of_natDegree_ne_zero {R : Type} [CommRing R] [IsDomain R] (p : R[X])
-    (hp : p.natDegree ≠ 0) : Filter.TendstoCofinite p.eval := by
+lemma tendstoCofinite_of_natDegree_ne_zero (p : R[X]) (hp : p.natDegree ≠ 0) :
+    Filter.TendstoCofinite p.eval := by
   rw [Filter.tendstoCofinite_iff_finite_preimage_singleton]
   intro x
   by_contra! hx
@@ -244,12 +243,14 @@ theorem _root_.Associated.roots_eq {p q : R[X]} (h : Associated p q) : p.roots =
     roots_C_mul _ <| coeff_coe_units_zero_ne_zero u]
 
 @[simp]
-theorem roots_smul_nonzero (p : R[X]) (ha : a ≠ 0) : (a • p).roots = p.roots := by
+theorem roots_smul_of_ne_zero (p : R[X]) (ha : a ≠ 0) : (a • p).roots = p.roots := by
   rw [smul_eq_C_mul, roots_C_mul _ ha]
+
+@[deprecated (since := "2026-10-13")] alias roots_smul_nonzero := roots_smul_of_ne_zero
 
 @[simp]
 lemma roots_neg (p : R[X]) : (-p).roots = p.roots := by
-  rw [← neg_one_smul R p, roots_smul_nonzero p (neg_ne_zero.mpr one_ne_zero)]
+  rw [← neg_one_smul R p, roots_smul_of_ne_zero p (neg_ne_zero.mpr one_ne_zero)]
 
 @[simp]
 theorem map_roots_comp_C_mul_X_add_C (p : R[X]) (a b : R) (ha : IsUnit a) :
@@ -295,7 +296,7 @@ theorem roots_list_prod (L : List R[X]) :
 
 theorem roots_multiset_prod (m : Multiset R[X]) : (0 : R[X]) ∉ m → m.prod.roots = m.bind roots := by
   rcases m with ⟨L⟩
-  simpa only [Multiset.prod_coe, quot_mk_to_coe''] using! roots_list_prod L
+  simpa only [Multiset.prod_coe, quot_mk_to_coe'] using! roots_list_prod L
 
 theorem roots_prod {ι : Type*} (f : ι → R[X]) (s : Finset ι) :
     s.prod f ≠ 0 → (s.prod f).roots = s.val.bind fun i => roots (f i) := by
@@ -553,10 +554,12 @@ theorem aroots_C_mul [IsDomain T] [CommRing S] [IsDomain S] [Algebra T S]
   exact FaithfulSMul.algebraMap_injective T S
 
 @[simp]
-theorem aroots_smul_nonzero [IsDomain T] [CommRing S] [IsDomain S] [Algebra T S]
+theorem aroots_smul_of_ne_zero [IsDomain T] [CommRing S] [IsDomain S] [Algebra T S]
     [Module.IsTorsionFree T S] {a : T} (p : T[X]) (ha : a ≠ 0) :
     (a • p).aroots S = p.aroots S := by
   rw [smul_eq_C_mul, aroots_C_mul _ ha]
+
+@[deprecated (since := "2026-10-13")] alias aroots_smul_nonzero := aroots_smul_of_ne_zero
 
 @[simp]
 theorem aroots_pow [CommRing S] [IsDomain S] [Algebra T S] (p : T[X]) (n : ℕ) :
@@ -727,9 +730,9 @@ theorem smul_mem_rootSet_iff [CommRing S] [Algebra S R] {G : Type*}
 instance [CommRing S] [Algebra S R] (G : Type*)
     [Monoid G] [MulSemiringAction G R] [SMulCommClass G S R] (f : S[X]) :
     MulAction G (f.rootSet R) where
-  smul g x := ⟨g • x.1, smul_mem_rootSet g x.2⟩
-  one_smul x := Subtype.ext (one_smul G x.1)
-  mul_smul g h x := Subtype.ext (mul_smul g h x.1)
+  smul g x := ⟨g • x.val, smul_mem_rootSet g x.property⟩
+  one_smul x := Subtype.ext (one_smul G x.val)
+  mul_smul g h x := Subtype.ext (mul_smul g h x.val)
 
 @[simp]
 theorem rootSet.coe_smul [CommRing S] [Algebra S R] {G : Type*}
@@ -1030,5 +1033,19 @@ theorem Monic.roots_map_of_card_eq_natDegree [IsDomain A] [IsDomain B] {p : A[X]
   roots_map_of_map_ne_zero_of_card_eq_natDegree f (map_monic_ne_zero hm) hroots
 
 end
+
+section Order
+
+open Filter
+
+variable [CommRing R] [IsDomain R] [Preorder R] {p : R[X]}
+
+theorem eventually_atTop_not_isRoot [NoTopOrder R] (hp : p ≠ 0) : ∀ᶠ x in atTop, ¬p.IsRoot x :=
+  atTop_le_cofinite (finite_setOfPred_isRoot hp).compl_mem_cofinite
+
+theorem eventually_atBot_not_isRoot [NoBotOrder R] (hp : p ≠ 0) : ∀ᶠ x in atBot, ¬p.IsRoot x :=
+  atBot_le_cofinite (finite_setOfPred_isRoot hp).compl_mem_cofinite
+
+end Order
 
 end Polynomial

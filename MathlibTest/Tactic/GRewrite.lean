@@ -106,12 +106,12 @@ example (h₁ : X ⊆ Y) (h₂ : Y ⊆ Z) (h₃ : a ∈ X) : False := by
 
 example (h₁ : Y ⊇ W) : X ⊂ (Y ∪ Z) := by
   grw [h₁]
-  guard_target =ₛ X ⊂ (W ∪ Z)
+  guard_target = X ⊂ (W ∪ Z)
   exact test_sorry
 
 example (h₁ : W ⊂ Y) (h₂ : X ⊂ (W ∪ Z)) : X ⊂ (Y ∪ Z) := by
   grw [← h₁]
-  guard_target =ₛ X ⊂ (W ∪ Z)
+  guard_target = X ⊂ (W ∪ Z)
   exact h₂
 
 -- Binder names are preserved:
@@ -224,7 +224,7 @@ example {s s' : Set ℕ} (h : s' ⊆ s) (h2 : BddAbove s) : BddAbove s' := by
 
 example {s s' t : Set α} (h : s ⊆ s') : (s' ∩ t).Nonempty := by
   grw [← h]
-  guard_target =ₛ (s ∩ t).Nonempty
+  guard_target = (s ∩ t).Nonempty
   exact test_sorry
 
 end nontransitive_grw_lemmas
@@ -561,3 +561,46 @@ example (h : liftEq b a) (h' : liftLE b c) : liftLE a c := by
   grw [← h, ← h']
 
 end universePolymorphic
+
+example (a : ℕ) (h : a ≤ 0) : a = 0 := by grw [h]
+example (a : ℕ) (h : a ≤ 0) : 0 = a := by grw [h]
+example (a : ℕ) (h : a ≤ ⊥) : a = ⊥ := by grw [h]
+example (a : ℕ) (h : a ≤ ⊥) : ⊥ = a := by grw [h]
+example (a : WithTop ℕ) (h : ⊤ ≤ a) : a = ⊤ := by grw [← h]
+example (a : WithTop ℕ) (h : ⊤ ≤ a) : ⊤ = a := by grw [← h]
+
+example (a : Set ℕ) (h : a ≤ ∅) : a = ∅ := by grw [h]
+example (a : Set ℕ) (h : a ≤ ∅) : ∅ = a := by grw [h]
+example (a : Set ℕ) (h : .univ ≤ a) : a = .univ := by grw [← h]
+example (a : Set ℕ) (h : .univ ≤ a) : .univ = a := by grw [← h]
+
+section badGCongrLemma
+
+def myId : Nat → Nat := id
+
+/-
+This lemma has a type class that can't be synthesized.
+This test shows that the lemma can still be used by `grw`,
+leaving extra goals in the tactic state.
+-/
+@[gcongr]
+axiom myId_le_myId (a b : Nat) {α : Type} [LE α] : a ≤ b → myId a ≤ myId b
+
+/--
+error: unsolved goals
+case α
+a b : ℕ
+h : a ≤ b
+⊢ Type
+
+case inst
+a b : ℕ
+h : a ≤ b
+⊢ LE ?α✝
+-/
+#guard_msgs in
+example (a b : Nat) : a ≤ b → myId a ≤ myId b := by
+  intro h
+  grw [h]
+
+end badGCongrLemma

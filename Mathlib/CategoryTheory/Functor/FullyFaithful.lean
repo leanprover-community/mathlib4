@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.NatIso
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Full and faithful functors
 
@@ -16,6 +19,7 @@ contains the data of the inverse map `(F.obj X ⟶ F.obj Y) ⟶ (X ⟶ Y)` of th
 map induced on morphisms by a functor `F`.
 
 ## Main definitions and results
+
 * Use `F.map_injective` to retrieve the fact that `F.map` is injective when `[Faithful F]`.
 * Similarly, `F.map_surjective` states that `F.map` is surjective when `[Full F]`.
 * Use `F.preimage` to obtain preimages of morphisms when `[Full F]`.
@@ -24,7 +28,6 @@ map induced on morphisms by a functor `F`.
 
 See `CategoryTheory.Equivalence.of_fullyFaithful_ess_surj` for the fact that a functor is an
 equivalence if and only if it is fully faithful and essentially surjective.
-
 -/
 
 @[expose] public section
@@ -70,6 +73,7 @@ theorem mapIso_injective (F : C ⥤ D) [Faithful F] :
     Function.Injective (F.mapIso : (X ≅ Y) → (F.obj X ≅ F.obj Y)) := fun _ _ h =>
   Iso.ext (map_injective F congr($(h).hom))
 
+@[to_dual self]
 theorem map_surjective (F : C ⥤ D) [Full F] :
     Function.Surjective (F.map : (X ⟶ Y) → (F.obj X ⟶ F.obj Y)) :=
   Full.map_surjective
@@ -135,6 +139,7 @@ structure FullyFaithful where
 namespace FullyFaithful
 
 attribute [to_dual self] preimage map_preimage preimage_map
+attribute [to_dual self (reorder := preimage (X Y), map_preimage (X Y), preimage_map (X Y))] mk
 attribute [simp] map_preimage preimage_map
 
 variable (F) in
@@ -335,7 +340,7 @@ protected def Faithful.div (F : C ⥤ E) (G : D ⥤ E) [G.Faithful] (obj : C →
 -- but importing `CategoryTheory.EqToHom` causes an import loop:
 -- CategoryTheory.EqToHom → CategoryTheory.Opposites →
 -- CategoryTheory.Equivalence → CategoryTheory.FullyFaithful
-theorem Faithful.div_comp (F : C ⥤ E) [F.Faithful] (G : D ⥤ E) [G.Faithful] (obj : C → D)
+theorem Faithful.div_comp (F : C ⥤ E) (G : D ⥤ E) [G.Faithful] (obj : C → D)
     (h_obj : ∀ X, G.obj (obj X) = F.obj X) (map : ∀ {X Y}, (X ⟶ Y) → (obj X ⟶ obj Y))
     (h_map : ∀ {X Y} {f : X ⟶ Y}, G.map (map f) ≍ F.map f) :
     Faithful.div F G obj @h_obj @map @h_map ⋙ G = F := by

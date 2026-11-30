@@ -7,6 +7,10 @@ module
 
 public import Mathlib.Algebra.Lie.OfAssociative
 
+set_option doc.verso true
+set_option doc.verso.module false
+set_option doc.verso.suggestions false
+
 /-!
 # Jordan rings
 
@@ -66,11 +70,10 @@ Non-commutative Jordan algebras have connections to the Vidav-Palmer theorem
 
 ## References
 
-* [Cabrera García and Rodríguez Palacios, Non-associative normed algebras. Volume 1]
-  [cabreragarciarodriguezpalacios2014]
+* [Cabrera García and Rodríguez Palacios, Non-associative normed algebras.
+  Volume 1][cabreragarciarodriguezpalacios2014]
 * [Hanche-Olsen and Størmer, Jordan Operator Algebras][hancheolsenstormer1984]
 * [McCrimmon, A taste of Jordan algebras][mccrimmon2004]
-
 -/
 
 public section

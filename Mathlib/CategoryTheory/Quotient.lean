@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Groupoid
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Quotient category
 
@@ -128,6 +131,7 @@ instance [Inhabited C] : Inhabited (Quotient r) :=
 namespace Quotient
 
 /-- Hom-sets of the quotient category. -/
+@[implicit_reducible]
 def Hom (s t : Quotient r) : Type _ :=
   Quot <| @HomRel.CompClosure C _ r s.as t.as
 
@@ -147,7 +151,6 @@ theorem comp_mk {a b c : Quotient r} (f : a.as ⟶ b.as) (g : b.as ⟶ c.as) :
     comp r (Quot.mk _ f) (Quot.mk _ g) = Quot.mk _ (f ≫ g) :=
   rfl
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance category : Category (Quotient r) where
   Hom := Hom r
   id a := Quot.mk _ (𝟙 a.as)
@@ -159,7 +162,7 @@ instance category : Category (Quotient r) where
 /-- An equivalence between the type synonym for a quotient category and the type alias
 for the original category. -/
 def equiv {C : Type _} [Category* C] (r : HomRel C) : Quotient r ≃ C where
-  toFun x := x.1
+  toFun x := x.as
   invFun x := ⟨x⟩
 
 noncomputable section
@@ -178,7 +181,6 @@ theorem inv_mk {X Y : Quotient r} (f : X.as ⟶ Y.as) :
     Quotient.inv r (Quot.mk _ f) = Quot.mk _ (Groupoid.inv f) :=
   rfl
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The quotient of a groupoid is a groupoid. -/
 instance groupoid : Groupoid (Quotient r) where
   inv f := Quotient.inv r f
@@ -193,7 +195,6 @@ def functor : C ⥤ Quotient r where
   obj a := { as := a }
   map f := Quot.mk _ f
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance full_functor : (functor r).Full where
   map_surjective f := ⟨Quot.out f, by simp [functor]⟩
 
@@ -216,7 +217,6 @@ protected theorem sound {a b : C} {f₁ f₂ : a ⟶ b} (h : r f₁ f₂) :
     (functor r).map f₁ = (functor r).map f₂ := by
   simpa using! Quot.sound (HomRel.CompClosure.intro _ _ (𝟙 a) f₁ f₂ (𝟙 b) h)
 
-set_option backward.isDefEq.respectTransparency false in
 theorem functor_map_eq_iff [h : Congruence r] {X Y : C} (f f' : X ⟶ Y) :
     (functor r).map f = (functor r).map f' ↔ r f f' := by
   dsimp [functor]

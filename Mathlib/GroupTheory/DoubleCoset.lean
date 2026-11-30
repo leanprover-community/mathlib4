@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Group.Subgroup.Pointwise
 public import Mathlib.GroupTheory.Coset.Basic
 public import Mathlib.GroupTheory.GroupAction.Quotient
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Double cosets
 
@@ -177,7 +180,7 @@ lemma doubleCoset_union_rightCoset (H K : Subgroup G) (a : G) :
     SetLike.mem_coe]
   constructor
   · rintro ⟨y, h_h⟩
-    refine ⟨x * (y⁻¹ * a⁻¹), h_h, y, y.2, ?_⟩
+    refine ⟨x * (y⁻¹ * a⁻¹), h_h, y, y.property, ?_⟩
     simp only [← mul_assoc, inv_mul_cancel_right, InvMemClass.coe_inv]
   · rintro ⟨x, hx, y, hy, hxy⟩
     refine ⟨⟨y, hy⟩, ?_⟩
@@ -189,7 +192,7 @@ lemma doubleCoset_union_leftCoset (H K : Subgroup G) (a : G) :
   simp only [mem_leftCoset_iff, mul_inv_rev, Set.mem_iUnion, mem_doubleCoset]
   constructor
   · rintro ⟨y, h_h⟩
-    refine ⟨y, y.2, a⁻¹ * y⁻¹ * x, h_h, ?_⟩
+    refine ⟨y, y.property, a⁻¹ * y⁻¹ * x, h_h, ?_⟩
     simp only [← mul_assoc, one_mul, mul_inv_cancel, mul_inv_cancel_right, InvMemClass.coe_inv]
   · rintro ⟨x, hx, y, hy, hxy⟩
     refine ⟨⟨x, hx⟩, ?_⟩
@@ -281,7 +284,7 @@ lemma iUnion_finset_rightRel_eq_univ_of_rightRel {H K : Subgroup G} {t : Finset 
   obtain ⟨a, ha⟩ : ∃ a : H, x = a * q := by
     obtain ⟨a, ha⟩ : ∃ a : H, a * x = q := Quotient.eq.mp hx
     exact ⟨⟨a⁻¹, by simp⟩, eq_inv_mul_of_mul_eq ha⟩
-  exact ⟨a.1, a.2, ⟨1, Subgroup.one_mem K, by simpa using ha⟩⟩
+  exact ⟨a.val, a.property, ⟨1, Subgroup.one_mem K, by simpa using ha⟩⟩
 
 
 section relPosition
