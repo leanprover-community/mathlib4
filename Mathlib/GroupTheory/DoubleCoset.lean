@@ -290,7 +290,7 @@ variable {H₁ H₂ : Subgroup G}
 
 /-- The map sending `(gH₁, g'H₂)` to `H₁g⁻¹g'H₂`. -/
 def relPosition : G ⧸ H₁ → G ⧸ H₂ → DoubleCoset.Quotient (H₁ : Set G) (H₂ : Set G) :=
-  Quotient.lift₂ (fun g g' : G => mk H₁ H₂ (g⁻¹ * g')) fun _ _ _ _ ha hb => by
+  Quotient.lift₂ (fun g g' : G ↦ mk H₁ H₂ (g⁻¹ * g')) fun _ _ _ _ ha hb ↦ by
     rw [eq]
     exact ⟨_, H₁.inv_mem (QuotientGroup.leftRel_apply.mp ha), _,
       QuotientGroup.leftRel_apply.mp hb, by simp [mul_assoc]⟩
