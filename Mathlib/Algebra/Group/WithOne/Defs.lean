@@ -131,7 +131,10 @@ def toOption (α : Type*) : WithOne α ≃ Option α where
 
 @[to_additive (attr := simp)] lemma toOption_apply_coe (x : α) : toOption α x = x := rfl
 
-@[to_additive (attr := simp)] lemma toOption_apply_bot : toOption α 1 = none := rfl
+@[to_additive (attr := simp)] lemma toOption_apply_one : toOption α 1 = none := rfl
+
+@[to_additive (attr := deprecated (since := "2026-11-30"))] alias toOption_apply_bot :=
+  toOption_apply_one
 
 @[to_additive (attr := simp)]
 lemma toOption_comp_coe : (toOption α) ∘ (↑) = Option.some := rfl
