@@ -11,6 +11,7 @@ public import Mathlib.GroupTheory.Perm.ConjAct
 public import Mathlib.GroupTheory.Perm.Cycle.PossibleTypes
 
 import Mathlib.GroupTheory.Perm.DomMulAct
+import Mathlib.GroupTheory.Perm.Support.NoncommProd
 import Mathlib.GroupTheory.Rank
 
 /-!
