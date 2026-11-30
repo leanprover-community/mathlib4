@@ -355,6 +355,7 @@ def abbreviationDict : Std.HashMap String String := .ofList [
   ("function_addSemiconj", "Function_semiconj"),
   ("function_addCommute", "Function_commute"),
   ("divisionAddMonoid", "SubtractionMonoid"),
+  ("subNegAddMonoid", "SubNegMonoid"),
   ("subNegZeroAddMonoid", "SubNegZeroMonoid"),
   ("modularCharacter", "AddModularCharacter"),
   ("addShift", "Shift"),
