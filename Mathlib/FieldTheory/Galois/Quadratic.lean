@@ -28,6 +28,9 @@ of the Galois group of `K/F`.
   the conjugation.
 * `Algebra.IsQuadraticExtension.eq_or_eq_comp_conj`: if `φ` is an embedding of `K` into a
   field `L`, then the embeddings of `K` into `L` are `φ` and `φ ∘ conj F K`.
+* `Algebra.IsQuadraticExtension.map_conj_eq_star`: if `φ` is an embedding of `K` into a field
+  with a star such that `star` fixes the image of `F` but not `φ` itself, then `φ` turns the
+  conjugation of `K/F` into `star`.
 -/
 
 public section
@@ -173,6 +176,8 @@ theorem comp_conj_ne_self {S : Type*} [Semiring S] [Nontrivial S] [Algebra F S]
     (φ : K →ₐ[F] S) : φ.comp (conj F K : K →ₐ[F] K) ≠ φ :=
   fun h ↦ conj_ne_one F K <| AlgEquiv.ext fun x ↦ φ.injective (AlgHom.congr_fun h x)
 
+section embedding
+
 variable {L : Type*} [Field L] [Algebra F L]
 
 /-- If there is an embedding of `K` into `L`, then there are exactly two. -/
@@ -183,5 +188,25 @@ theorem card_algHom_eq_two (φ : K →ₐ[F] L) : Nat.card (K →ₐ[F] L) = 2 :
 theorem eq_or_eq_comp_conj (φ ψ : K →ₐ[F] L) : ψ = φ ∨ ψ = φ.comp (conj F K : K →ₐ[F] K) :=
   or_iff_not_imp_left.mpr fun h ↦
     (Nat.card_eq_two_iff' φ |>.mp (card_algHom_eq_two φ)).unique h (comp_conj_ne_self φ)
+
+end embedding
+
+section star
+
+variable {L : Type*} [Field L] [StarRing L]
+
+/-- Let `φ` be an embedding of `K` into a field `L` with a star. If the image by `φ` of `F` is
+fixed by `star`, but not `φ` itself, then `φ` turns the conjugation of `K/F` into `star`. -/
+theorem map_conj_eq_star {φ : K →+* L} (h₁ : ∀ x : F, IsSelfAdjoint (φ (algebraMap F K x)))
+    (h₂ : ¬ IsSelfAdjoint φ) (x : K) :
+    φ (conj F K x) = star (φ x) := by
+  let : Algebra F L := (φ.comp (algebraMap F K)).toAlgebra
+  let ψ : K →ₐ[F] L := { φ with commutes' _ := rfl }
+  let ψ' : K →ₐ[F] L := { star φ with commutes' x := (h₁ x).star_eq }
+  obtain h | h := eq_or_eq_comp_conj ψ ψ'
+  · exact (h₂ <| RingHom.ext <| AlgHom.congr_fun h).elim
+  · exact (AlgHom.congr_fun h x).symm
+
+end star
 
 end Algebra.IsQuadraticExtension
