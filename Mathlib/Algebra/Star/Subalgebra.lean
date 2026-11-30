@@ -49,7 +49,7 @@ instance : PartialOrder (StarSubalgebra R A) := .ofSetLike (StarSubalgebra R A)
 `SMulMemClass` and `StarMemClass`. -/
 @[simps]
 def ofClass {S R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [StarRing R] [StarRing A]
-    [StarModule R A] [SetLike S A] [SubsemiringClass S A] [SMulMemClass S R A] [StarMemClass S A]
+    [StarModule R A] [SetLike S A] [SubsemiringClass S] [SMulMemClass S R A] [StarMemClass S A]
     (s : S) : StarSubalgebra R A where
   carrier := s
   add_mem' := add_mem
@@ -75,7 +75,7 @@ instance (priority := 100) : CanLift (Set A) (StarSubalgebra R A) (↑)
 instance starMemClass : StarMemClass (StarSubalgebra R A) A where
   star_mem {s} := s.star_mem'
 
-instance subsemiringClass : SubsemiringClass (StarSubalgebra R A) A where
+instance subsemiringClass : SubsemiringClass (StarSubalgebra R A) where
   add_mem {s} := s.add_mem'
   mul_mem {s} := s.mul_mem'
   one_mem {s} := s.one_mem'
@@ -86,7 +86,7 @@ instance smulMemClass : SMulMemClass (StarSubalgebra R A) R A where
     (SMulMemClass.smul_mem r ha : r • a ∈ s.toSubalgebra)
 
 instance subringClass {R A} [CommRing R] [StarRing R] [Ring A] [StarRing A] [Algebra R A]
-    [StarModule R A] : SubringClass (StarSubalgebra R A) A where
+    [StarModule R A] : SubringClass (StarSubalgebra R A) where
   neg_mem {s a} ha := show -a ∈ s.toSubalgebra from neg_mem ha
 
 -- this uses the `Star` instance `s` inherits from `StarMemClass (StarSubalgebra R A) A`

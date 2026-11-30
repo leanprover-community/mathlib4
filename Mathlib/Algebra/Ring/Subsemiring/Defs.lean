@@ -25,19 +25,19 @@ universe u v w
 
 section AddSubmonoidWithOneClass
 
-/-- `AddSubmonoidWithOneClass S R` says `S` is a type of subsets `s ≤ R` that contain `0`, `1`,
+/-- `AddSubmonoidWithOneClass S` says `S` is a type of subsets `s ≤ R` that contain `0`, `1`,
 and are closed under `(+)` -/
-class AddSubmonoidWithOneClass (S : Type*) (R : outParam Type*) [AddMonoidWithOne R]
+class AddSubmonoidWithOneClass (S : Type*) {R : outParam Type*} [AddMonoidWithOne R]
   [SetLike S R] : Prop extends AddSubmonoidClass S R, OneMemClass S R
 
 variable {S R : Type*} [AddMonoidWithOne R] [SetLike S R] (s : S)
 
 @[simp, aesop safe (rule_sets := [SetLike]), membership .]
-theorem natCast_mem [AddSubmonoidWithOneClass S R] (n : ℕ) : (n : R) ∈ s := by
+theorem natCast_mem [AddSubmonoidWithOneClass S] (n : ℕ) : (n : R) ∈ s := by
   induction n <;> simp [zero_mem, add_mem, one_mem, *]
 
 @[simp, aesop safe (rule_sets := [SetLike])]
-lemma ofNat_mem [AddSubmonoidWithOneClass S R] (s : S) (n : ℕ) [n.AtLeastTwo] :
+lemma ofNat_mem [AddSubmonoidWithOneClass S] (s : S) (n : ℕ) [n.AtLeastTwo] :
     ofNat(n) ∈ s := by
   rw [← Nat.cast_ofNat]; exact natCast_mem s n
 
@@ -45,7 +45,7 @@ lemma ofNat_mem [AddSubmonoidWithOneClass S R] (s : S) (n : ℕ) [n.AtLeastTwo] 
 grind_pattern [membership] ofNat_mem => OfNat.ofNat n ∈ s
 
 instance (priority := 74) AddSubmonoidWithOneClass.toAddMonoidWithOne
-    [AddSubmonoidWithOneClass S R] : AddMonoidWithOne s :=
+    [AddSubmonoidWithOneClass S] : AddMonoidWithOne s :=
   { AddSubmonoidClass.toAddMonoid s with
     one := ⟨_, one_mem s⟩
     natCast := fun n => ⟨n, natCast_mem s n⟩
@@ -58,23 +58,23 @@ variable {R : Type u} {S : Type v} [NonAssocSemiring R]
 
 section SubsemiringClass
 
-/-- `SubsemiringClass S R` states that `S` is a type of subsets `s ⊆ R` that
+/-- `SubsemiringClass S` states that `S` is a type of subsets `s ⊆ R` that
 are both a multiplicative and an additive submonoid. -/
-class SubsemiringClass (S : Type*) (R : outParam (Type u)) [NonAssocSemiring R]
+class SubsemiringClass (S : Type*) {R : outParam (Type u)} [NonAssocSemiring R]
   [SetLike S R] : Prop extends SubmonoidClass S R, AddSubmonoidClass S R
 
 -- See note [lower instance priority]
 instance (priority := 100) SubsemiringClass.addSubmonoidWithOneClass (S : Type*)
-    (R : Type u) {_ : NonAssocSemiring R} [SetLike S R] [h : SubsemiringClass S R] :
-    AddSubmonoidWithOneClass S R :=
+    (R : Type u) {_ : NonAssocSemiring R} [SetLike S R] [h : SubsemiringClass S] :
+    AddSubmonoidWithOneClass S :=
   { h with }
 
 instance (priority := 100) SubsemiringClass.nonUnitalSubsemiringClass (S : Type*)
-    (R : Type u) [NonAssocSemiring R] [SetLike S R] [SubsemiringClass S R] :
-    NonUnitalSubsemiringClass S R where
+    (R : Type u) [NonAssocSemiring R] [SetLike S R] [SubsemiringClass S] :
+    NonUnitalSubsemiringClass S where
   mul_mem := mul_mem
 
-variable [SetLike S R] [hSR : SubsemiringClass S R] (s : S)
+variable [SetLike S R] [hSR : SubsemiringClass S] (s : S)
 
 namespace SubsemiringClass
 
@@ -86,7 +86,7 @@ instance (priority := 75) toNonAssocSemiring : NonAssocSemiring s := fast_instan
 
 /-- A subsemiring of a `NonAssocCommSemiring` inherits a `NonAssocCommSemiring` structure -/
 instance (priority := 75) toNonAssocCommSemiring {R} [NonAssocCommSemiring R] [SetLike S R]
-    [SubsemiringClass S R] : NonAssocCommSemiring s := fast_instance%
+    [SubsemiringClass S] : NonAssocCommSemiring s := fast_instance%
   Subtype.coe_injective.nonAssocCommSemiring Subtype.val rfl rfl (fun _ _ => rfl) (fun _ _ => rfl)
     (fun _ _ => rfl) fun _ => rfl
 
@@ -115,13 +115,13 @@ lemma subtype_injective :
 
 -- Prefer subclasses of `Semiring` over subclasses of `SubsemiringClass`.
 /-- A subsemiring of a `Semiring` is a `Semiring`. -/
-instance (priority := 75) toSemiring {R} [Semiring R] [SetLike S R] [SubsemiringClass S R] :
+instance (priority := 75) toSemiring {R} [Semiring R] [SetLike S R] [SubsemiringClass S] :
     Semiring s := fast_instance%
   Subtype.coe_injective.semiring Subtype.val rfl rfl (fun _ _ => rfl) (fun _ _ => rfl)
     (fun _ _ => rfl) (fun _ _ => rfl) fun _ => rfl
 
 /-- A subsemiring of a `CommSemiring` is a `CommSemiring`. -/
-instance toCommSemiring {R} [CommSemiring R] [SetLike S R] [SubsemiringClass S R] :
+instance toCommSemiring {R} [CommSemiring R] [SetLike S R] [SubsemiringClass S] :
     CommSemiring s := fast_instance%
   Subtype.coe_injective.commSemiring Subtype.val rfl rfl (fun _ _ => rfl) (fun _ _ => rfl)
     (fun _ _ => rfl) (fun _ _ => rfl) fun _ => rfl
@@ -154,7 +154,7 @@ initialize_simps_projections Subsemiring (carrier → coe, as_prefix coe)
 
 /-- The actual `Subsemiring` obtained from an element of a `SubsemiringClass`. -/
 @[simps]
-def ofClass {S R : Type*} [NonAssocSemiring R] [SetLike S R] [SubsemiringClass S R]
+def ofClass {S R : Type*} [NonAssocSemiring R] [SetLike S R] [SubsemiringClass S]
     (s : S) : Subsemiring R where
   carrier := s
   add_mem' := add_mem
@@ -173,7 +173,7 @@ instance (priority := 100) : CanLift (Set R) (Subsemiring R) (↑)
         mul_mem' := h.2.2.2 },
       rfl ⟩
 
-instance : SubsemiringClass (Subsemiring R) R where
+instance : SubsemiringClass (Subsemiring R) where
   zero_mem := zero_mem'
   add_mem {s} := AddSubsemigroup.add_mem' s.toAddSubmonoid.toAddSubsemigroup
   one_mem {s} := Submonoid.one_mem' s.toSubmonoid
@@ -397,7 +397,7 @@ end Subsemiring
 
 namespace RingHom
 
-variable {s : Subsemiring R} {σR : Type*} [SetLike σR R] [SubsemiringClass σR R]
+variable {s : Subsemiring R} {σR : Type*} [SetLike σR R] [SubsemiringClass σR]
 
 open Subsemiring
 

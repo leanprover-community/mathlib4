@@ -818,7 +818,7 @@ end AevalTower
 
 section EvalMem
 
-variable {S subS : Type*} [CommSemiring S] [SetLike subS S] [SubsemiringClass subS S]
+variable {S subS : Type*} [CommSemiring S] [SetLike subS S] [SubsemiringClass subS]
 
 theorem eval₂_mem {f : R →+* S} {p : MvPolynomial σ R} {s : subS}
     (hs : ∀ i ∈ p.support, f (p.coeff i) ∈ s) {v : σ → S} (hv : ∀ i, v i ∈ s) :

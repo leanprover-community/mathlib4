@@ -1008,22 +1008,22 @@ namespace NonUnitalSubringClass
 variable {S R : Type*} [SetLike S R]
 
 instance (priority := 75) toNonUnitalSeminormedRing [NonUnitalSeminormedRing R]
-    [NonUnitalSubringClass S R] (s : S) :
+    [NonUnitalSubringClass S] (s : S) :
     NonUnitalSeminormedRing s :=
   fast_instance% NonUnitalSeminormedRing.induced s R (subtype s)
 
 instance (priority := 75) toNonUnitalNormedRing [NonUnitalNormedRing R]
-    [NonUnitalSubringClass S R] (s : S) :
+    [NonUnitalSubringClass S] (s : S) :
     NonUnitalNormedRing s :=
   fast_instance% NonUnitalNormedRing.induced s R (subtype s) Subtype.val_injective
 
 instance (priority := 75) toNonUnitalSeminormedCommRing [NonUnitalSeminormedCommRing R]
-    [NonUnitalSubringClass S R] (s : S) :
+    [NonUnitalSubringClass S] (s : S) :
     NonUnitalSeminormedCommRing s :=
   fast_instance% NonUnitalSeminormedCommRing.induced s R (subtype s)
 
 instance (priority := 75) toNonUnitalNormedCommRing [NonUnitalNormedCommRing R]
-    [NonUnitalSubringClass S R] (s : S) :
+    [NonUnitalSubringClass S] (s : S) :
     NonUnitalNormedCommRing s :=
   fast_instance% NonUnitalNormedCommRing.induced s R (subtype s) Subtype.val_injective
 
@@ -1033,28 +1033,28 @@ namespace SubringClass
 
 variable {S R : Type*} [SetLike S R]
 
-instance (priority := 75) toSeminormedRing [SeminormedRing R] [SubringClass S R] (s : S) :
+instance (priority := 75) toSeminormedRing [SeminormedRing R] [SubringClass S] (s : S) :
     SeminormedRing s :=
   fast_instance% SeminormedRing.induced s R (subtype s)
 
-instance (priority := 75) toNormedRing [NormedRing R] [SubringClass S R] (s : S) : NormedRing s :=
+instance (priority := 75) toNormedRing [NormedRing R] [SubringClass S] (s : S) : NormedRing s :=
   fast_instance% NormedRing.induced s R (subtype s) Subtype.val_injective
 
-instance (priority := 75) toSeminormedCommRing [SeminormedCommRing R] [SubringClass S R] (s : S) :
+instance (priority := 75) toSeminormedCommRing [SeminormedCommRing R] [SubringClass S] (s : S) :
     SeminormedCommRing s :=
   fast_instance% SeminormedCommRing.induced s R (subtype s)
 
-instance (priority := 75) toNormedCommRing [NormedCommRing R] [SubringClass S R] (s : S) :
+instance (priority := 75) toNormedCommRing [NormedCommRing R] [SubringClass S] (s : S) :
     NormedCommRing s :=
   fast_instance% NormedCommRing.induced s R (subtype s) Subtype.val_injective
 
 instance (priority := 75) toNormOneClass [SeminormedRing R] [NormOneClass R]
-    [SubringClass S R] (s : S) :
+    [SubringClass S] (s : S) :
     NormOneClass s :=
   .induced s R <| subtype _
 
 instance (priority := 75) toNormMulClass [SeminormedRing R] [NormMulClass R]
-    [SubringClass S R] (s : S) :
+    [SubringClass S] (s : S) :
     NormMulClass s :=
   .induced s R <| subtype _
 

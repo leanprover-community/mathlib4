@@ -63,7 +63,7 @@ variable {R : Type v} [NonUnitalNonAssocSemiring R] [StarRing R]
 `NonUnitalSubsemiringClass` and `StarMemClass`. -/
 @[simps]
 def ofClass {S R : Type*} [NonUnitalNonAssocSemiring R] [StarRing R] [SetLike S R]
-    [NonUnitalSubsemiringClass S R] [StarMemClass S R] (s : S) : NonUnitalStarSubsemiring R where
+    [NonUnitalSubsemiringClass S] [StarMemClass S R] (s : S) : NonUnitalStarSubsemiring R where
   carrier := s
   add_mem' := add_mem
   zero_mem' := zero_mem _
@@ -83,7 +83,7 @@ instance (priority := 100) : CanLift (Set R) (NonUnitalStarSubsemiring R) (↑)
       rfl ⟩
 
 instance instNonUnitalSubsemiringClass :
-    NonUnitalSubsemiringClass (NonUnitalStarSubsemiring R) R where
+    NonUnitalSubsemiringClass (NonUnitalStarSubsemiring R) where
   add_mem {s} := s.add_mem'
   mul_mem {s} := s.mul_mem'
   zero_mem {s} := s.zero_mem'

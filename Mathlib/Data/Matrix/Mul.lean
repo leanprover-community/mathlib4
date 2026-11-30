@@ -627,7 +627,7 @@ theorem RingEquiv.isStablyFiniteRing_iff [EquivLike F R S] [RingEquivClass F R S
   mp _ := .of_injective _ (ofClass f).symm.injective
   mpr _ := .of_injective f (EquivLike.injective f)
 
-instance (priority := low) [SetLike F R] [SubsemiringClass F R] (S : F) [IsStablyFiniteRing R] :
+instance (priority := low) [SetLike F R] [SubsemiringClass F] (S : F) [IsStablyFiniteRing R] :
     IsStablyFiniteRing S :=
   .of_injective _ (Subsemiring.subtype_injective <| .ofClass S)
 
