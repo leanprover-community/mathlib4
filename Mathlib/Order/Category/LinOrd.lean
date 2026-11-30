@@ -128,7 +128,7 @@ instance : Inhabited LinOrd :=
 
 instance hasForgetToLat : HasForget₂ LinOrd Lat where
   forget₂.obj X := ↧X
-  forget₂.map f := Lat.ofHom (OrderHomClass.toLatticeHom _ _ f.hom)
+  forget₂.map f := Lat.ofHom f.hom.toLatticeHom
 
 /-- Constructs an equivalence between linear orders from an order isomorphism between them. -/
 @[simps]
