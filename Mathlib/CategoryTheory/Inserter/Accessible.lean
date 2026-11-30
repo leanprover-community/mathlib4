@@ -475,9 +475,15 @@ section limit
 /- This section sets up the limit case of the transfinite induction extending a partial
 chain to a section of `PartialChainUpTo.functor`. -/
 
-/-- A wrapper around restricted sections of `PartialChainUpTo.functor`.
-This is needed as directly using sections yields very poor typing at
-implicit_reducible transparency. -/
+/-- A wrapper type around sections of the restriction of `PartialChainUpTo.functor` to
+`Set.Iio j`.
+
+Terms of this types are (strictly) compatible systems `i ↦ Sᵢ : PartialChainUpTo κ Λ E i`
+for `i < j`. For `S : ISeg κ Λ E j`, and `i < j`, we’ll write `Sᵢ` in docstrings
+to denote the value of `S` at `i`.
+
+Wrapping this type in a `def` is useful as directly using sections yields very poor typing at
+`implicit_reducible` transparency. -/
 @[implicit_reducible]
 def ISeg (E : Inserter F G) (j : Λ) : Type _ :=
   ((OrderHom.Subtype.val (· ∈ Set.Iio j)).monotone.functor.op ⋙
@@ -489,7 +495,9 @@ open Opposite
 
 variable {κ Λ} {E : Inserter F G} {j : Λ}
 
-/-- Wrapper around the first projection of an `ISeg`, with better typing. -/
+/-- Wrapper around the first projection of an `ISeg`, with better typing.
+For `S : ISeg κ Λ E j`, and `i < j`, we’ll write `Sᵢ` in docstrings instead of
+`S.val i`. -/
 nonrec def val (S : ISeg κ Λ E j) (t : Λ) (ht : t < j := by valid) : PartialChainUpTo κ Λ E t :=
   S.val (op <| iio% t j)
 
@@ -498,20 +506,25 @@ lemma prop (S : ISeg κ Λ E j) (t t' : Λ)
     PartialChainUpTo.trunc κ Λ E ht (S.val t') = S.val t :=
   S.property (homOfLE ht : (iio% t j) ⟶ (iio% t' j)).op
 
-/-- Extract the indices of the `PartialChainUpTo` constituting an `ISeg`,
-to get indices for all `i < j`. -/
+/-- Auxiliary definition for `ISeg.ξ`. -/
 abbrev ξ' (S : ISeg κ Λ E j) (t : Set.Iio j) :
     CostructuredArrow (isCardinalPresentable K κ).ι E.obj :=
   (S.val t).ξ.obj (iic% t.val t.val)
 
-/-- Isomorphism (in fact equality) between `ξ` and the `ξ` field of any component
+/-- Isomorphism (in fact equality) between `ξ'` and the `ξ` field of any component
 of the `ISeg` (provided the indices make sense). -/
 abbrev ξ'ObjIso (S : ISeg κ Λ E j) (i k : Λ) (hi : i ≤ k) (hij : k < j) :
     S.ξ' (iio% i j) ≅ (S.val k).ξ.obj (iic% i k) :=
   eqToIso <| congr($(S.prop i k hi hij).ξ.obj _).symm
 
-/-- Repackage the `ξ` fields of all the `PartialChainUpTo` constituting an `ISeg κ Λ E j`
-into a functor out of `Set.Iio j`. -/
+/-- Repackage the `ξ` fields of all the `PartialChainUpTo`s constituting an `ISeg κ Λ E j`
+into a functor out of `Set.Iio j`.
+
+More precisely, `S : ISeg κ Λ E j` encodes a strictly compatible system (for indices `< j`) of
+`PartialChainUpTo κ Λ E`s. Given `k < j`, each component `Sₖ` of `S` bundles a compatible
+system of κ-presentable objects over `E.obj` (via `Sₖ.ξ : Set.Iic k ⥤ …`), so the
+construction `k ↦ Sₖ.ξ k` extracts a functor
+`Set.Iio j ⥤ CostructuredArrow (isCardinalPresentable K κ).ι E.obj`. -/
 @[implicit_reducible]
 def ξ (S : ISeg κ Λ E j) :
     Set.Iio j ⥤ CostructuredArrow (isCardinalPresentable K κ).ι E.obj where
@@ -533,7 +546,8 @@ lemma ξ_obj_eq (S : ISeg κ Λ E j) (i k : Λ)
     S.ξ.obj (iio% i j) = (S.val k).ξ.obj (iic% i k) :=
   congr($(S.property (homOfLE hi : iio% i j ⟶ iio% k j).op).ξ.obj (iic% i i)).symm
 
-/-- Characterizing isomorphism of the extracted functor out of `Set.Iio j`. -/
+/-- Characterizing isomorphism of the extracted functor out of `Set.Iio j`:
+`S.ξ i` is isomorphic to `Sₖ.ξ i` for all `i ≤ k < j`. -/
 def ξObjIso (S : ISeg κ Λ E j) (i k : Λ) (hi : i ≤ k := by valid) (hij : k < j := by valid) :
     S.ξ.obj (iio% i j) ≅ (S.val k).ξ.obj (iic% i k) :=
   eqToIso <| S.ξ_obj_eq i k hi hij
@@ -555,12 +569,13 @@ open Opposite
 
 variable (S : ISeg κ Λ E j)
 
-/-- Repackage the `ψ` fields of all the `PartialChainUpTo`s in an `ISeg κ Λ E j`
-into a (natural) map defined for all pairs of indices `u < v`. -/
+/-- Given, `S : ISeg κ Λ E j` and `u < v`,
+this is the map `F (S.ξ u) ⟶ G (S.ξ v)` corresponding to `Sᵥ.ψᵤᵥ`
+(recall that `S.ξ u is `Sᵥ.ξ u` for all `u ≤ v < i`). -/
 def ψ (u v : Λ) (huv : u < v := by valid) (hv : v < j := by valid) :
     F.obj (S.ξ.obj ⟨u, huv.trans hv⟩).left.obj ⟶ G.obj (S.ξ.obj ⟨v, hv⟩).left.obj :=
   F.map (S.ξObjIso u v huv.le hv).hom.left.hom ≫
-    (S.val _).ψ u v huv le_rfl ≫
+    (S.val v).ψ u v huv le_rfl ≫
     G.map (S.ξObjIso v v le_rfl hv).inv.left.hom
 
 lemma sq₁ (k k' : Λ) (hk₁ : k < k' := by valid) (hk₂ : k' < j := by valid) :
@@ -594,15 +609,15 @@ lemma sq₂ (j' k l m : Λ)
 namespace extend
 variable [IsCardinalAccessibleCategory K κ]
 
-/-- An arbitrary cocone over `S.ξ`, which exists as the diagram is small enough with
-value in a κ-filtered category. -/
+/-- An arbitrary cocone over `S.ξ`, which exists as the diagram shape `Set.Iio j` is small enough
+and takes value in a κ-filtered category. -/
 @[irreducible] noncomputable def c (hΛ : HasCardinalLT Λ κ) : Limits.Cocone S.ξ :=
   IsCardinalFiltered.cocone (κ := κ) S.ξ <| by
     rw [hasCardinalLT_arrow_iff_of_isThin]
     exacts [hΛ.of_injective _ Subtype.val_injective,
       Cardinal.IsRegular.aleph0_le <| Fact.out]
 
-/-- Extend `S.ξ : Set.Iio j ⥤  CostructuredArrow (isCardinalPresentable K κ).ι E.obj` to
+/-- Extend `S.ξ : Set.Iio j ⥤ CostructuredArrow (isCardinalPresentable K κ).ι E.obj` to
 a functor out of `Set.Iic j` by using an arbitrary cocone. -/
 @[irreducible] noncomputable def ξ (hΛ : HasCardinalLT Λ κ) :
     Set.Iic j ⥤ CostructuredArrow (isCardinalPresentable K κ).ι E.obj :=
@@ -757,6 +772,10 @@ lemma exists_extension_isSuccLimit [NoMaxOrder Λ] [IsCardinalAccessibleCategory
 end ISeg
 
 /-- A wrapper around sections of `PartialChainUpTo.functor`.
+
+Terms of this types are (strictly) compatible systems `i ↦ Sᵢ : PartialChainUpTo κ Λ E i`.
+For `S : Seg κ Λ E j`, we’ll write `Sᵢ` in docstrings to denote the value of `S` at `i`.
+
 Again, this is mostly needed to provide good typing where direct use of `Sections.val` would
 lead to transparency issues. -/
 @[implicit_reducible]
@@ -772,8 +791,7 @@ open Opposite
 
 variable (S : Seg κ Λ E)
 
-/-- Extract the `ξ` fields of all the `PartialChainUpTo` making up a section of
-`PartialChainUpTo.functor`. -/
+/-- Auxiliary definiton for `S.functor`. Given `i : Λ`, `S.ξ i` is `Sᵢ.ξ i`. -/
 @[implicit_reducible]
 def ξ (i : Λ) : CostructuredArrow (isCardinalPresentable K κ).ι E.obj :=
   (S.val (op i)).ξ.obj <| iic% i i
@@ -787,9 +805,12 @@ def ξObjIso (i k : Λ) (hi : i ≤ k) :
     S.ξ i ≅ (S.val (op k)).ξ.obj (iic% i k) :=
   eqToIso <| S.ξ_obj_eq i k hi
 
-/-- Extract the `ξ` fields of all the `PartialChainUpTo`s in a `PartialChainUpTo.Seg`
-into a functor out of Λ.
-This is eventually going to be the chains that we use for the proof of [positselski2014], 4.5. -/
+/-- Given `S : Seg κ Λ E`, extract the `ξ` fields of the components of `S` and packages them into a
+a functor out of Λ. This is similar to the construction `ISeg.ξ`: the value at `i : Λ` is `Sᵢ.ξ i`
+(recall that `Sᵢ` is a `PartialChainUpTo κ Λ E i`).
+
+Functors constructed this way are going to be the chains that we use for the proof of
+[positselski2014], 4.5. -/
 @[implicit_reducible]
 def functor :
     Λ ⥤ CostructuredArrow (isCardinalPresentable K κ).ι E.obj where
@@ -810,8 +831,9 @@ def functor :
         (⟨v, by simpa using (leOfHom g)⟩ : Set.Iic w) ⟶ iic% w w).op).ξ).symm
     simp [ξObjIso, ξ, e, Functor.congr_hom this, trunc]
 
-/-- Extract the `ψ` fields of all the `PartialChainUpTo` making up a section of
-`PartialChainUpTo.functor` into something defined for all indices. -/
+/-- Given, `S : Seg κ Λ E` and `u < v`,
+this is the map `F (S.ξ u) ⟶ G (S.ξ v)` corresponding to `Sᵥ.ψᵤᵥ`
+(recall that `S.ξ u is `Sᵥ.ξ u` for all `u ≤ v`). -/
 def ψ (u v : Λ) (huv : u < v) :
     F.obj (S.functor.obj u).left.obj ⟶ G.obj (S.functor.obj v).left.obj :=
   F.map (S.ξObjIso u v huv.le).hom.left.hom ≫
@@ -843,8 +865,8 @@ lemma t₂ (k₁ k₂ k₃ : Λ) (h₁₂ : k₁ < k₂) (h₂₃ : k₂ ≤ k�
     trunc, ← Functor.map_comp,
     ← Functor.map_comp_assoc, ξObjIso, functor]
 
-/-- Repackage the `ψ` fields of all the `PartialChainUpTo`s in a `Seg` as a
-natural transformation. -/
+/-- Given `S : Seg κ Λ E`, bundle `i ↦ (F (S.ξ i) ⟶ G (S.ξ (succ i)))` as
+a natural transformation. -/
 @[simps]
 def ψNatTrans [NoMaxOrder Λ] :
     S.functor ⋙ CostructuredArrow.proj _ _ ⋙ ObjectProperty.ι _ ⋙ F ⟶
