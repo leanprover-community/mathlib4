@@ -4670,7 +4670,6 @@ public import Mathlib.Data.ZMod.Factorial
 public import Mathlib.Data.ZMod.IntUnitsPower
 public import Mathlib.Data.ZMod.QuotientGroup
 public import Mathlib.Data.ZMod.QuotientRing
-public import Mathlib.Data.ZMod.TwoAdicOrder
 public import Mathlib.Data.ZMod.Units
 public import Mathlib.Data.ZMod.ValMinAbs
 public import Mathlib.Deprecated.Aliases
