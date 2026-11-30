@@ -141,13 +141,13 @@ lemma homOfElement_injective :
 lemma homOfElement_inj : F.homOfElement z₁ = F.homOfElement z₂ ↔ z₁ = z₂ :=
   c.coreprBy.homEquiv.symm.injective.eq_iff
 
-@[simp] lemma homOfElement_univ : F.homOfElement F.couniv = 𝟙 _ := by
+@[simp] lemma homOfElement_couniv : F.homOfElement F.couniv = 𝟙 _ := by
   simp [homOfElement, couniv]
 
 @[simp]
 lemma map_homOfElement_apply : F.map (F.homOfElement z) F.couniv = z := by
   apply homOfElement_injective
-  rw [← homOfElement_comp, homOfElement_univ, Category.id_comp]
+  rw [← homOfElement_comp, homOfElement_couniv, Category.id_comp]
 
 /-- Convenience version of `map_homOfElement_apply` in the common case when `F.coreprObj` is
 a unique type. In particular, this is true of `forget C` for many concrete categories `C`,
