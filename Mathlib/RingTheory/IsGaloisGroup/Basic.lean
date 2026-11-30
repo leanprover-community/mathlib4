@@ -150,15 +150,6 @@ attribute [local instance] FractionRing.liftAlgebra in
 
 end IsDomain
 
-variable (H : Subgroup G)
-
-instance (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
-    [MulSemiringAction G S] [hGKL : IsGaloisGroup G R S] :
-    IsGaloisGroup H (FixedPoints.subalgebra R S H) S where
-  faithful := have := hGKL.faithful; inferInstance
-  commutes := inferInstance
-  isInvariant := inferInstance
-
 section Quotient
 
 section Semiring
@@ -242,6 +233,27 @@ theorem smulCommClassQuotient [N.Normal] [Algebra A B] [IsScalarTower A B C] [SM
       simp [algebraMap.smul, algebraMap.smul', smul_comm])⟩
 
 end Semiring
+
+section FixedPoints
+
+variable (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
+  [MulSemiringAction G S] [IsGaloisGroup G R S] (N : Subgroup G)
+
+instance : IsGaloisGroup N (FixedPoints.subalgebra R S N) S where
+  faithful := have := ‹IsGaloisGroup G R S›.faithful; inferInstance
+  commutes := inferInstance
+  isInvariant := inferInstance
+
+instance [Finite N] : Algebra.IsIntegral (FixedPoints.subalgebra R S N) S :=
+  Algebra.IsInvariant.isIntegral (FixedPoints.subalgebra R S N) S N
+
+noncomputable instance [N.Normal] : MulSemiringAction G (FixedPoints.subalgebra R S N) :=
+  mulSemiringActionOfNormal G (FixedPoints.subalgebra R S N) S N
+
+noncomputable instance [N.Normal] : IsScalarTower G (G ⧸ N) (FixedPoints.subalgebra R S N) := by
+  sorry
+
+end FixedPoints
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] [MulSemiringAction G L]
 
