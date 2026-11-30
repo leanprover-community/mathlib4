@@ -33,7 +33,7 @@ open MeasureTheory ENNReal
 
 namespace HasCompactSupport
 
-variable [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [BorelSpace E]
+variable [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [OpensMeasurableSpace E]
   [NormedSpace ℝ F]
 
 /-- For every continuous compactly supported function `f` there exists a smooth compactly supported

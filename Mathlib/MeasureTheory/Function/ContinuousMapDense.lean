@@ -67,13 +67,16 @@ open scoped ENNReal NNReal Topology BoundedContinuousFunction
 
 open MeasureTheory TopologicalSpace ContinuousMap Set Bornology
 
-variable {α : Type*} [TopologicalSpace α] [NormalSpace α]
-  [MeasurableSpace α] [BorelSpace α]
+variable {α : Type*} [TopologicalSpace α] [NormalSpace α] [MeasurableSpace α]
 variable {E : Type*} [NormedAddCommGroup E] {μ : Measure α} {p : ℝ≥0∞}
 
 namespace MeasureTheory
 
 variable [NormedSpace ℝ E]
+
+section OpensMeasurableSpace
+
+variable [OpensMeasurableSpace α]
 
 /-- A variant of Urysohn's lemma, `ℒ^p` version, for an outer regular measure `μ`:
 consider two sets `s ⊆ u` which are respectively closed and open with `μ s < ∞`, and a vector `c`.
@@ -139,6 +142,93 @@ theorem exists_continuous_eLpNorm_sub_le_of_closed [μ.OuterRegular] (hp : p ≠
   exact hη _ ((measure_mono (sdiff_subset_sdiff inter_subset_right Subset.rfl)).trans hV.le)
     ((u_open.measurableSet.inter V_open.measurableSet).diff
       s_closed.measurableSet).nullMeasurableSet
+
+/-- Any function in `ℒp` can be approximated by bounded continuous functions when `p < ∞`,
+version in terms of `eLpNorm`. -/
+theorem MemLp.exists_boundedContinuous_eLpNorm_sub_le [μ.WeaklyRegular] (hp : p ≠ ∞) {f : α → E}
+    (hf : MemLp f p μ) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
+    ∃ g : α →ᵇ E, eLpNorm (f - (g : α → E)) p μ ≤ ε ∧ MemLp g p μ := by
+  suffices H :
+      ∃ g : α → E, eLpNorm (f - g) p μ ≤ ε ∧ Continuous g ∧ MemLp g p μ ∧ IsBounded (range g) by
+    rcases H with ⟨g, hg, g_cont, g_mem, g_bd⟩
+    exact ⟨⟨⟨g, g_cont⟩, Metric.isBounded_range_iff.1 g_bd⟩, hg, g_mem⟩
+  -- It suffices to check that the set of functions we consider approximates characteristic
+  -- functions, is stable under addition and made of ae strongly measurable functions.
+  -- First check the latter easy facts.
+  apply hf.induction_dense hp _ _ _ hε
+  rotate_left
+  -- stability under addition
+  · rintro f g ⟨f_cont, f_mem, f_bd⟩ ⟨g_cont, g_mem, g_bd⟩
+    refine ⟨f_cont.add g_cont, f_mem.add g_mem, ?_⟩
+    let f' : α →ᵇ E := ⟨⟨f, f_cont⟩, Metric.isBounded_range_iff.1 f_bd⟩
+    let g' : α →ᵇ E := ⟨⟨g, g_cont⟩, Metric.isBounded_range_iff.1 g_bd⟩
+    exact (f' + g').isBounded_range
+  -- We are left with approximating characteristic functions.
+  -- This follows from `exists_continuous_eLpNorm_sub_le_of_closed`.
+  intro c t ht htμ ε hε
+  rcases exists_Lp_half E μ p hε with ⟨δ, δpos, hδ⟩
+  obtain ⟨η, ηpos, hη⟩ :
+      ∃ η : ℝ≥0, 0 < η ∧ ∀ s : Set α, μ s ≤ η → NullMeasurableSet s μ →
+          eLpNorm (s.indicator fun _x => c) p μ ≤ δ :=
+    exists_eLpNorm_indicator_le hp c δpos.ne'
+  have hη_pos' : (0 : ℝ≥0∞) < η := ENNReal.coe_pos.2 ηpos
+  obtain ⟨s, st, s_closed, μs⟩ : ∃ s, s ⊆ t ∧ IsClosed s ∧ μ (t \ s) < η :=
+    ht.exists_isClosed_sdiff_lt htμ.ne hη_pos'.ne'
+  have hsμ : μ s < ∞ := (measure_mono st).trans_lt htμ
+  have I1 : eLpNorm ((s.indicator fun _y => c) - t.indicator fun _y => c) p μ ≤ δ := by
+    rw [← eLpNorm_neg, neg_sub, ← indicator_sdiff st]
+    exact hη _ μs.le (ht.diff s_closed.measurableSet).nullMeasurableSet
+  rcases exists_continuous_eLpNorm_sub_le_of_closed hp s_closed isOpen_univ (subset_univ _) hsμ.ne c
+      δpos.ne' with
+    ⟨f, f_cont, I2, f_bound, -, f_mem⟩
+  have I3 : eLpNorm (f - t.indicator fun _y => c) p μ ≤ ε := by
+    convert (hδ _ _ I2 I1).le using 2
+    ext x
+    simp
+  refine ⟨f, I3, f_cont, f_mem, ?_⟩
+  exact (BoundedContinuousFunction.ofNormedAddCommGroup f f_cont _ f_bound).isBounded_range
+
+/-- Any function in `ℒp` can be approximated by bounded continuous functions when `0 < p < ∞`,
+version in terms of `∫`. -/
+theorem MemLp.exists_boundedContinuous_integral_rpow_sub_le [μ.WeaklyRegular] {p : ℝ} (hp : 0 < p)
+    {f : α → E} (hf : MemLp f (ENNReal.ofReal p) μ) {ε : ℝ} (hε : 0 < ε) :
+    ∃ g : α →ᵇ E, (∫ x, ‖f x - g x‖ ^ p ∂μ) ≤ ε ∧ MemLp g (ENNReal.ofReal p) μ := by
+  have I : 0 < ε ^ (1 / p) := Real.rpow_pos_of_pos hε _
+  have A : ENNReal.ofReal (ε ^ (1 / p)) ≠ 0 := by
+    simp only [Ne, ENNReal.ofReal_eq_zero, not_le, I]
+  have B : ENNReal.ofReal p ≠ 0 := by simpa only [Ne, ENNReal.ofReal_eq_zero, not_le] using hp
+  rcases hf.exists_boundedContinuous_eLpNorm_sub_le ENNReal.coe_ne_top A with ⟨g, hg, g_mem⟩
+  change eLpNorm _ (ENNReal.ofReal p) _ ≤ _ at hg
+  refine ⟨g, ?_, g_mem⟩
+  rwa [(hf.sub g_mem).eLpNorm_eq_integral_rpow_norm B ENNReal.coe_ne_top,
+    ENNReal.ofReal_le_ofReal_iff I.le, one_div, ENNReal.toReal_ofReal hp.le,
+    Real.rpow_le_rpow_iff _ hε.le (inv_pos.2 hp)] at hg
+  positivity
+
+/-- Any integrable function can be approximated by bounded continuous functions,
+version in terms of `∫⁻`. -/
+theorem Integrable.exists_boundedContinuous_lintegral_sub_le [μ.WeaklyRegular] {f : α → E}
+    (hf : Integrable f μ) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
+    ∃ g : α →ᵇ E, ∫⁻ x, ‖f x - g x‖ₑ ∂μ ≤ ε ∧ Integrable g μ := by
+  obtain ⟨g, hg, hg_mem⟩ := (memLp_one_iff_integrable.2 hf).exists_boundedContinuous_eLpNorm_sub_le
+    ENNReal.one_ne_top hε
+  exact ⟨g, by
+    rwa [eLpNorm_one_eq_lintegral_eNorm
+      ((memLp_one_iff_integrable.2 hf).sub hg_mem).aestronglyMeasurable] at hg,
+    memLp_one_iff_integrable.1 hg_mem⟩
+
+/-- Any integrable function can be approximated by bounded continuous functions,
+version in terms of `∫`. -/
+theorem Integrable.exists_boundedContinuous_integral_sub_le [μ.WeaklyRegular] {f : α → E}
+    (hf : Integrable f μ) {ε : ℝ} (hε : 0 < ε) :
+    ∃ g : α →ᵇ E, (∫ x, ‖f x - g x‖ ∂μ) ≤ ε ∧ Integrable g μ := by
+  simp only [← memLp_one_iff_integrable, ← ENNReal.ofReal_one]
+    at hf ⊢
+  simpa using hf.exists_boundedContinuous_integral_rpow_sub_le zero_lt_one hε
+
+end OpensMeasurableSpace
+
+variable [BorelSpace α]
 
 /-- In a locally compact space, any function in `ℒp` can be approximated by compactly supported
 continuous functions when `p < ∞`, version in terms of `eLpNorm`. -/
@@ -236,89 +326,6 @@ theorem Integrable.exists_hasCompactSupport_integral_sub_le
     at hf ⊢
   simpa using hf.exists_hasCompactSupport_integral_rpow_sub_le zero_lt_one hε
 
-/-- Any function in `ℒp` can be approximated by bounded continuous functions when `p < ∞`,
-version in terms of `eLpNorm`. -/
-theorem MemLp.exists_boundedContinuous_eLpNorm_sub_le [μ.WeaklyRegular] (hp : p ≠ ∞) {f : α → E}
-    (hf : MemLp f p μ) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
-    ∃ g : α →ᵇ E, eLpNorm (f - (g : α → E)) p μ ≤ ε ∧ MemLp g p μ := by
-  suffices H :
-      ∃ g : α → E, eLpNorm (f - g) p μ ≤ ε ∧ Continuous g ∧ MemLp g p μ ∧ IsBounded (range g) by
-    rcases H with ⟨g, hg, g_cont, g_mem, g_bd⟩
-    exact ⟨⟨⟨g, g_cont⟩, Metric.isBounded_range_iff.1 g_bd⟩, hg, g_mem⟩
-  -- It suffices to check that the set of functions we consider approximates characteristic
-  -- functions, is stable under addition and made of ae strongly measurable functions.
-  -- First check the latter easy facts.
-  apply hf.induction_dense hp _ _ _ hε
-  rotate_left
-  -- stability under addition
-  · rintro f g ⟨f_cont, f_mem, f_bd⟩ ⟨g_cont, g_mem, g_bd⟩
-    refine ⟨f_cont.add g_cont, f_mem.add g_mem, ?_⟩
-    let f' : α →ᵇ E := ⟨⟨f, f_cont⟩, Metric.isBounded_range_iff.1 f_bd⟩
-    let g' : α →ᵇ E := ⟨⟨g, g_cont⟩, Metric.isBounded_range_iff.1 g_bd⟩
-    exact (f' + g').isBounded_range
-  -- We are left with approximating characteristic functions.
-  -- This follows from `exists_continuous_eLpNorm_sub_le_of_closed`.
-  intro c t ht htμ ε hε
-  rcases exists_Lp_half E μ p hε with ⟨δ, δpos, hδ⟩
-  obtain ⟨η, ηpos, hη⟩ :
-      ∃ η : ℝ≥0, 0 < η ∧ ∀ s : Set α, μ s ≤ η → NullMeasurableSet s μ →
-          eLpNorm (s.indicator fun _x => c) p μ ≤ δ :=
-    exists_eLpNorm_indicator_le hp c δpos.ne'
-  have hη_pos' : (0 : ℝ≥0∞) < η := ENNReal.coe_pos.2 ηpos
-  obtain ⟨s, st, s_closed, μs⟩ : ∃ s, s ⊆ t ∧ IsClosed s ∧ μ (t \ s) < η :=
-    ht.exists_isClosed_sdiff_lt htμ.ne hη_pos'.ne'
-  have hsμ : μ s < ∞ := (measure_mono st).trans_lt htμ
-  have I1 : eLpNorm ((s.indicator fun _y => c) - t.indicator fun _y => c) p μ ≤ δ := by
-    rw [← eLpNorm_neg, neg_sub, ← indicator_sdiff st]
-    exact hη _ μs.le (ht.diff s_closed.measurableSet).nullMeasurableSet
-  rcases exists_continuous_eLpNorm_sub_le_of_closed hp s_closed isOpen_univ (subset_univ _) hsμ.ne c
-      δpos.ne' with
-    ⟨f, f_cont, I2, f_bound, -, f_mem⟩
-  have I3 : eLpNorm (f - t.indicator fun _y => c) p μ ≤ ε := by
-    convert (hδ _ _ I2 I1).le using 2
-    ext x
-    simp
-  refine ⟨f, I3, f_cont, f_mem, ?_⟩
-  exact (BoundedContinuousFunction.ofNormedAddCommGroup f f_cont _ f_bound).isBounded_range
-
-/-- Any function in `ℒp` can be approximated by bounded continuous functions when `0 < p < ∞`,
-version in terms of `∫`. -/
-theorem MemLp.exists_boundedContinuous_integral_rpow_sub_le [μ.WeaklyRegular] {p : ℝ} (hp : 0 < p)
-    {f : α → E} (hf : MemLp f (ENNReal.ofReal p) μ) {ε : ℝ} (hε : 0 < ε) :
-    ∃ g : α →ᵇ E, (∫ x, ‖f x - g x‖ ^ p ∂μ) ≤ ε ∧ MemLp g (ENNReal.ofReal p) μ := by
-  have I : 0 < ε ^ (1 / p) := Real.rpow_pos_of_pos hε _
-  have A : ENNReal.ofReal (ε ^ (1 / p)) ≠ 0 := by
-    simp only [Ne, ENNReal.ofReal_eq_zero, not_le, I]
-  have B : ENNReal.ofReal p ≠ 0 := by simpa only [Ne, ENNReal.ofReal_eq_zero, not_le] using hp
-  rcases hf.exists_boundedContinuous_eLpNorm_sub_le ENNReal.coe_ne_top A with ⟨g, hg, g_mem⟩
-  change eLpNorm _ (ENNReal.ofReal p) _ ≤ _ at hg
-  refine ⟨g, ?_, g_mem⟩
-  rwa [(hf.sub g_mem).eLpNorm_eq_integral_rpow_norm B ENNReal.coe_ne_top,
-    ENNReal.ofReal_le_ofReal_iff I.le, one_div, ENNReal.toReal_ofReal hp.le,
-    Real.rpow_le_rpow_iff _ hε.le (inv_pos.2 hp)] at hg
-  positivity
-
-/-- Any integrable function can be approximated by bounded continuous functions,
-version in terms of `∫⁻`. -/
-theorem Integrable.exists_boundedContinuous_lintegral_sub_le [μ.WeaklyRegular] {f : α → E}
-    (hf : Integrable f μ) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
-    ∃ g : α →ᵇ E, ∫⁻ x, ‖f x - g x‖ₑ ∂μ ≤ ε ∧ Integrable g μ := by
-  obtain ⟨g, hg, hg_mem⟩ := (memLp_one_iff_integrable.2 hf).exists_boundedContinuous_eLpNorm_sub_le
-    ENNReal.one_ne_top hε
-  exact ⟨g, by
-    rwa [eLpNorm_one_eq_lintegral_eNorm
-      ((memLp_one_iff_integrable.2 hf).sub hg_mem).aestronglyMeasurable] at hg,
-    memLp_one_iff_integrable.1 hg_mem⟩
-
-/-- Any integrable function can be approximated by bounded continuous functions,
-version in terms of `∫`. -/
-theorem Integrable.exists_boundedContinuous_integral_sub_le [μ.WeaklyRegular] {f : α → E}
-    (hf : Integrable f μ) {ε : ℝ} (hε : 0 < ε) :
-    ∃ g : α →ᵇ E, (∫ x, ‖f x - g x‖ ∂μ) ≤ ε ∧ Integrable g μ := by
-  simp only [← memLp_one_iff_integrable, ← ENNReal.ofReal_one]
-    at hf ⊢
-  simpa using hf.exists_boundedContinuous_integral_rpow_sub_le zero_lt_one hε
-
 namespace Lp
 
 variable (E μ)
@@ -345,7 +352,7 @@ end Lp
 
 end MeasureTheory
 
-variable [SecondCountableTopologyEither α E] [_i : Fact (1 ≤ p)]
+variable [BorelSpace α] [SecondCountableTopologyEither α E] [_i : Fact (1 ≤ p)]
 variable (𝕜 : Type*) [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] [NormedSpace ℝ E]
 
 variable (E) (μ)

@@ -49,8 +49,7 @@ open Filter MeasureTheory Measure Module Metric Set Asymptotics
 
 open scoped NNReal ENNReal Topology
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [MeasurableSpace E] [BorelSpace E]
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {C D : ℝ≥0} {f g : E → ℝ} {s : Set E}
   {μ : Measure E}
 
@@ -64,12 +63,17 @@ variation, and is therefore ae differentiable, together with a Fubini argument.
 -/
 
 
-theorem memLp_lineDeriv (hf : LipschitzWith C f) (v : E) :
+theorem memLp_lineDeriv [OpensMeasurableSpace E] (hf : LipschitzWith C f) (v : E) :
     MemLp (fun x ↦ lineDeriv ℝ f x v) ∞ μ :=
   memLp_top_of_bound (aestronglyMeasurable_lineDeriv hf.continuous μ)
     (C * ‖v‖) (.of_forall fun _x ↦ norm_lineDeriv_le_of_lipschitz ℝ hf)
 
-variable [FiniteDimensional ℝ E] [IsAddHaarMeasure μ]
+theorem locallyIntegrable_lineDeriv [OpensMeasurableSpace E] [FiniteDimensional ℝ E]
+    [IsAddHaarMeasure μ] (hf : LipschitzWith C f) (v : E) :
+    LocallyIntegrable (fun x ↦ lineDeriv ℝ f x v) μ :=
+  (hf.memLp_lineDeriv v).locallyIntegrable le_top
+
+variable [BorelSpace E] [FiniteDimensional ℝ E] [IsAddHaarMeasure μ]
 
 theorem ae_lineDifferentiableAt
     (hf : LipschitzWith C f) (v : E) :
@@ -87,10 +91,6 @@ theorem ae_lineDifferentiableAt
   simp only [LineDifferentiableAt]
   convert! h's.comp 0 this with _ t
   simp only [add_assoc, Function.comp_apply, add_smul]
-
-theorem locallyIntegrable_lineDeriv (hf : LipschitzWith C f) (v : E) :
-    LocallyIntegrable (fun x ↦ lineDeriv ℝ f x v) μ :=
-  (hf.memLp_lineDeriv v).locallyIntegrable le_top
 
 /-!
 ### Step 2: the ae line derivative is linear
@@ -329,7 +329,7 @@ theorem ae_differentiableAt_of_real (hf : LipschitzWith C f) :
 
 end LipschitzWith
 
-variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsAddHaarMeasure μ]
+variable [BorelSpace E] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsAddHaarMeasure μ]
 
 namespace LipschitzOnWith
 

@@ -209,7 +209,7 @@ lemma isTightMeasureSet_iff_inner_tendsto :
   refine iSup₂_le_iff.mpr fun μ hμS ↦ ?_
   exact le_iSup_of_le (i := μ) <| by simp [hμS, h_le]
 
-variable [BorelSpace E] {μ : ℕ → Measure E} [∀ i, IsFiniteMeasure (μ i)]
+variable [OpensMeasurableSpace E] {μ : ℕ → Measure E} [∀ i, IsFiniteMeasure (μ i)]
 
 lemma isTightMeasureSet_range_of_tendsto_limsup_inner
     (h : ∀ y, Tendsto (fun r : ℝ ↦ limsup (fun n ↦ μ n {x | r < ‖⟪y, x⟫_𝕜‖}) atTop) atTop (𝓝 0)) :

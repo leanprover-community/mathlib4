@@ -692,6 +692,32 @@ instance (priority := 100) ContinuousInf.measurableInf₂ [SecondCountableTopolo
 
 end Lattice
 
+lemma measurableSet_bddAbove_range [LinearOrder α] [OrderTopology α] [SecondCountableTopology α]
+    {ι} [Countable ι] {f : ι → δ → α} (hf : ∀ i, Measurable (f i)) :
+    MeasurableSet {b | BddAbove (range (fun i ↦ f i b))} := by
+  rcases isEmpty_or_nonempty α with hα | hα
+  · have : ∀ b, range (fun i ↦ f i b) = ∅ := fun b ↦ eq_empty_of_isEmpty _
+    simp [this]
+  have A : ∀ (i : ι) (c : α), MeasurableSet {x | f i x ≤ c} := by
+    intro i c
+    exact measurableSet_le (hf i) measurable_const
+  have B : ∀ (c : α), MeasurableSet {x | ∀ i, f i x ≤ c} := by
+    intro c
+    rw [ofPred_forall]
+    exact MeasurableSet.iInter (fun i ↦ A i c)
+  obtain ⟨u, hu⟩ : ∃ (u : ℕ → α), Tendsto u atTop atTop := exists_seq_tendsto (atTop : Filter α)
+  have : {b | BddAbove (range (fun i ↦ f i b))} = {x | ∃ n, ∀ i, f i x ≤ u n} := by
+    apply Subset.antisymm
+    · rintro x ⟨c, hc⟩
+      obtain ⟨n, hn⟩ : ∃ n, c ≤ u n := (tendsto_atTop.1 hu c).exists
+      exact ⟨n, fun i ↦ (hc ((mem_range_self i))).trans hn⟩
+    · rintro x ⟨n, hn⟩
+      refine ⟨u n, ?_⟩
+      rintro - ⟨i, rfl⟩
+      exact hn i
+  rw [this, ofPred_exists]
+  exact MeasurableSet.iUnion (fun n ↦ B (u n))
+
 end Orders
 
 section BorelSpace
@@ -894,31 +920,6 @@ theorem aemeasurable_restrict_of_antitoneOn {μ : Measure β}
   aemeasurable_restrict_of_monotoneOn (α := αᵒᵈ) hs hf
 
 end Monotone
-
-lemma measurableSet_bddAbove_range {ι} [Countable ι] {f : ι → δ → α} (hf : ∀ i, Measurable (f i)) :
-    MeasurableSet {b | BddAbove (range (fun i ↦ f i b))} := by
-  rcases isEmpty_or_nonempty α with hα | hα
-  · have : ∀ b, range (fun i ↦ f i b) = ∅ := fun b ↦ eq_empty_of_isEmpty _
-    simp [this]
-  have A : ∀ (i : ι) (c : α), MeasurableSet {x | f i x ≤ c} := by
-    intro i c
-    exact measurableSet_le (hf i) measurable_const
-  have B : ∀ (c : α), MeasurableSet {x | ∀ i, f i x ≤ c} := by
-    intro c
-    rw [ofPred_forall]
-    exact MeasurableSet.iInter (fun i ↦ A i c)
-  obtain ⟨u, hu⟩ : ∃ (u : ℕ → α), Tendsto u atTop atTop := exists_seq_tendsto (atTop : Filter α)
-  have : {b | BddAbove (range (fun i ↦ f i b))} = {x | ∃ n, ∀ i, f i x ≤ u n} := by
-    apply Subset.antisymm
-    · rintro x ⟨c, hc⟩
-      obtain ⟨n, hn⟩ : ∃ n, c ≤ u n := (tendsto_atTop.1 hu c).exists
-      exact ⟨n, fun i ↦ (hc ((mem_range_self i))).trans hn⟩
-    · rintro x ⟨n, hn⟩
-      refine ⟨u n, ?_⟩
-      rintro - ⟨i, rfl⟩
-      exact hn i
-  rw [this, ofPred_exists]
-  exact MeasurableSet.iUnion (fun n ↦ B (u n))
 
 lemma measurableSet_bddBelow_range {ι} [Countable ι] {f : ι → δ → α} (hf : ∀ i, Measurable (f i)) :
     MeasurableSet {b | BddBelow (range (fun i ↦ f i b))} :=

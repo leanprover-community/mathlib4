@@ -80,7 +80,7 @@ when `g` is a compactly supported continuous function on a topological additive 
 is finite on compact sets. -/]
 lemma continuous_integral_apply_inv_mul
     {G : Type*} [TopologicalSpace G] [LocallyCompactSpace G] [Group G] [IsTopologicalGroup G]
-    [MeasurableSpace G] [BorelSpace G]
+    [MeasurableSpace G] [OpensMeasurableSpace G]
     {μ : Measure G} [IsFiniteMeasureOnCompacts μ] {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {g : G → E}
     (hg : Continuous g) (h'g : HasCompactSupport g) :

@@ -132,7 +132,7 @@ end Definition
 section Deriv
 
 variable [NontriviallyNormedField 𝕜] [HereditarilyLindelofSpace 𝕜] [CompleteSpace 𝕜]
-  [MeasurableSpace 𝕜] [BorelSpace 𝕜]
+  [MeasurableSpace 𝕜] [OpensMeasurableSpace 𝕜]
 
 theorem hasDerivAt_resolventTransform [RCLike A] [NormedAlgebra 𝕜 A] {μ : Measure 𝕜}
     [IsFiniteMeasure μ] (a : A) (ha : a ∉ algebraMap 𝕜 A '' μ.support) :

@@ -32,11 +32,14 @@ public section
 namespace Affine.Simplex
 variable {V P : Type*}
 variable [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-variable [MetricSpace P] [NormedAddTorsor V P] [MeasurableSpace P] [BorelSpace P]
+variable [MetricSpace P] [NormedAddTorsor V P] [MeasurableSpace P]
 variable {n : ℕ}
 
-theorem measurableSet_closedInterior (s : Simplex ℝ P n) : MeasurableSet s.closedInterior :=
+theorem measurableSet_closedInterior [OpensMeasurableSpace P]
+    (s : Simplex ℝ P n) : MeasurableSet s.closedInterior :=
   s.isClosed_closedInterior.measurableSet
+
+variable [BorelSpace P]
 
 /-- The volume of the cross section of a simplex is scaled from the base. This is an intermediate
 result for volume calculation and is expressed as a.e.-equal to take care of the exception at zero.
