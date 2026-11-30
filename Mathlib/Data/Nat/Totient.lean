@@ -34,7 +34,8 @@ open Finset
 namespace Nat
 
 /-- Euler's totient function. This counts the number of naturals strictly less than `n` which are
-coprime with `n`. -/
+coprime with `n`. See `ArithmeticFunction.totient` for the bundled version, as an arithmetic
+function. -/
 @[oeis A000010 "the sequence skips `n = 0`"]
 def totient (n : ℕ) : ℕ := #{a ∈ range n | n.Coprime a}
 
@@ -281,7 +282,6 @@ theorem totient_coprime_totient_iff (m n : ℕ) :
 /-! ### Euler's product formula for the totient function
 
 We prove several different statements of this formula. -/
-
 
 /-- Euler's product formula for the totient function. -/
 theorem totient_eq_prod_factorization {n : ℕ} (hn : n ≠ 0) :
