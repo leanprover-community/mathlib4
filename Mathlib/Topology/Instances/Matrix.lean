@@ -146,11 +146,12 @@ theorem Continuous.matrix_diagonal [Zero R] [DecidableEq n] {A : X → n → R} 
 
 variable (R) in
 @[fun_prop]
-theorem continuous_matrix_single [DecidableEq m] [DecidableEq n] [Zero R] (i : m) (j : n) :
-    Continuous (Matrix.single i j (α := R)) := by
+theorem Continuous.matrix_single [DecidableEq m] [DecidableEq n] [Zero R] {A : X → R}
+    (hA : Continuous A) (i : m) (j : n) :
+    Continuous (fun x ↦ Matrix.single i j (A x)) := by
   refine continuous_matrix (fun i' j' ↦ ?_)
   by_cases h : i = i' ∧ j = j'
-  · simpa [h] using continuous_id'
+  · simpa [h] using hA
   · simpa [h] using continuous_const
 
 @[continuity, fun_prop]

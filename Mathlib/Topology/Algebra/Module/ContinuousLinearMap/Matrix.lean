@@ -95,7 +95,7 @@ variable (R) in
 def singleContinuousLinearMap (i : m) (j : n) :
     M →L[R] Matrix m n M where
   __ := singleLinearMap R i j
-  cont := continuous_matrix_single M i j
+  cont := continuous_id.matrix_single M i j
 
 @[norm_cast, simp]
 theorem coe_singleContinuousLinearMap (i : m) (j : n) :
