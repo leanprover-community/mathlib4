@@ -5,10 +5,12 @@ Authors: Kyle Miller
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Data.Set.Card
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
-
 # Cardinality of finite types
 
 The cardinality of a finite type `α` is given by `Nat.card α`. This function has
@@ -24,7 +26,6 @@ complicated dependent type that easily leads to "motive not type correct" errors
 Theorems about `Nat.card` are sometimes incidentally true for both finite and infinite
 types. If removing a finiteness constraint results in no loss in legibility, we remove
 it. We generally put such theorems into the `SetTheory.Cardinal.Finite` module.
-
 -/
 
 @[expose] public section
@@ -33,7 +34,7 @@ assert_not_exists Field
 
 noncomputable section
 
-variable {α β γ : Type*}
+variable {α β : Type*}
 
 /-- There is (noncomputably) an equivalence between a finite type `α` and `Fin (Nat.card α)`. -/
 def Finite.equivFin (α : Type*) [Finite α] : α ≃ Fin (Nat.card α) := by
@@ -101,7 +102,7 @@ theorem card_le_of_injective' {f : α → β} (hf : Function.Injective f)
   `Nat.card β = 0 → Nat.card α = 0` since `Nat.card` is defined to be `0` for infinite types. -/
 theorem card_le_of_embedding' (f : α ↪ β) (h : Nat.card β = 0 → Nat.card α = 0) :
     Nat.card α ≤ Nat.card β :=
-  card_le_of_injective' f.2 h
+  card_le_of_injective' f.inj' h
 
 /-- If `f` is surjective, then `Nat.card β ≤ Nat.card α`. We must also assume
   `Nat.card α = 0 → Nat.card β = 0` since `Nat.card` is defined to be `0` for infinite types. -/
@@ -127,7 +128,7 @@ theorem card_eq_zero_of_injective [Nonempty α] {f : α → β} (hf : Function.I
 
 /-- NB: `Nat.card` is defined to be `0` for infinite types. -/
 theorem card_eq_zero_of_embedding [Nonempty α] (f : α ↪ β) (h : Nat.card α = 0) : Nat.card β = 0 :=
-  card_eq_zero_of_injective f.2 h
+  card_eq_zero_of_injective f.inj' h
 
 theorem card_image_le {s : Set α} [Finite s] (f : α → β) : Nat.card (f '' s) ≤ Nat.card s :=
   Nat.card_le_card_of_surjective _ Set.imageFactorization_surjective
@@ -242,19 +243,85 @@ theorem eq_top_of_card_le_of_finite [Finite α] {s : Set α} (h : Nat.card α �
 
 end Set
 
-namespace List.Nodup
+namespace Finset
 
-variable {l : List α} (h : l.Nodup)
-include h
+variable {s : Finset α} {s' : Set α}
 
-theorem length_le_natCard [Finite α] : l.length ≤ Nat.card α := by
-  have := Fintype.ofFinite α
-  grw [h.length_le_card, Fintype.card_eq_nat_card]
+theorem card_le_encard (h : ∀ a ∈ s, a ∈ s') : s.card ≤ s'.encard := by
+  grw [← Set.encard_coe_eq_coe_finsetCard, Set.encard_le_encard (h · <| by simpa using ·)]
+
+theorem card_le_ncard (hs : s'.Finite) (h : ∀ a ∈ s, a ∈ s') : s.card ≤ s'.ncard := by
+  grw [← ENat.natCast_le_natCast, hs.cast_ncard_eq, s.card_le_encard h]
+
+variable (s) in
+theorem card_le_enatCard : s.card ≤ ENat.card α := by
+  simp [← Set.encard_univ, card_le_encard]
+
+variable (s) in
+theorem card_le_natCard [Finite α] : s.card ≤ Nat.card α := by
+  simp [← Set.ncard_univ, card_le_ncard]
+
+end Finset
+
+namespace Multiset
+
+variable {m : Multiset α} {s : Set α}
+
+theorem ncard_ofPred_mem [DecidableEq α] : {a | a ∈ m}.ncard = m.dedup.card := by
+  rw [← coe_toFinset, Set.ncard_coe_finset, card_toFinset]
+
+theorem encard_ofPred_mem [DecidableEq α] : {a | a ∈ m}.encard = m.dedup.card := by
+  rw [← m.finite_toSet.cast_ncard_eq, ncard_ofPred_mem]
+
+namespace Nodup
+
+variable (hm : m.Nodup)
+include hm
+
+theorem card_le_encard (h : ∀ a ∈ m, a ∈ s) : m.card ≤ s.encard := by
+  classical
+  grw [← toFinset_card_of_nodup hm, Finset.card_le_encard (h · <| by simpa using ·)]
+
+theorem card_le_ncard (hs : s.Finite) (h : ∀ a ∈ m, a ∈ s) : m.card ≤ s.ncard := by
+  grw [← ENat.natCast_le_natCast, hs.cast_ncard_eq, hm.card_le_encard h]
+
+theorem card_le_enatCard : m.card ≤ ENat.card α := by
+  simp [← Set.encard_univ, hm.card_le_encard]
+
+theorem card_le_natCard [Finite α] : m.card ≤ Nat.card α := by
+  simp [← Set.ncard_univ, hm.card_le_ncard]
+
+end Nodup
+
+end Multiset
+
+namespace List
+
+variable {l : List α} {s : Set α}
+
+theorem ncard_ofPred_mem [DecidableEq α] : {a | a ∈ l}.ncard = l.dedup.length := by
+  rw [← coe_toFinset, Set.ncard_coe_finset, card_toFinset]
+
+theorem encard_ofPred_mem [DecidableEq α] : {a | a ∈ l}.encard = l.dedup.length := by
+  rw [← l.finite_toSet.cast_ncard_eq, ncard_ofPred_mem]
+
+namespace Nodup
+
+variable (hl : l.Nodup)
+include hl
+
+theorem length_le_encard (h : ∀ a ∈ l, a ∈ s) : l.length ≤ s.encard := by
+  grw [← Multiset.coe_card, Multiset.coe_nodup.mpr hl |>.card_le_encard h]
+
+theorem length_le_ncard (hs : s.Finite) (h : ∀ a ∈ l, a ∈ s) : l.length ≤ s.ncard := by
+  grw [← ENat.natCast_le_natCast, hs.cast_ncard_eq, hl.length_le_encard h]
 
 theorem length_le_enatCard : l.length ≤ ENat.card α := by
-  cases finite_or_infinite α
-  · grw [h.length_le_natCard, ENat.card_eq_coe_natCard]
-  · grw [ENat.card_eq_top_of_infinite]
-    exact le_top
+  simp [← Set.encard_univ, hl.length_le_encard]
 
-end List.Nodup
+theorem length_le_natCard [Finite α] : l.length ≤ Nat.card α := by
+  simp [← Set.ncard_univ, hl.length_le_ncard]
+
+end Nodup
+
+end List
