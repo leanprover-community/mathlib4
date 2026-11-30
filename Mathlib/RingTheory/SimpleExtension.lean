@@ -18,6 +18,8 @@ We develop in fullest generality the theory of simple integral extensions of rin
 
 -/
 
+@[expose] public section
+
 -- TODO : check out `Mathlib.LinearAlgebra.AnnihilatingPolynomial`: can we generalise it?
 -- TODO : remove `aesop` use
 
@@ -441,14 +443,19 @@ theorem of_ker_aeval_eq_span' [IsDomain R] (hx : IsIntegral R x)
     simpa [h, Ideal.span_singleton_eq_span_singleton] using
       associated_unit_mul_right _ _ (by simp)
 
+-- TODO : upstream
+-- TODO : make an `IsUnit.normalize` lemma also from the existing one
+@[simp]
+theorem IsUnit.normUnit {α : Type*} [MonoidWithZero α] [NormalizationMonoid α]
+    {u : α} : (hu : IsUnit u) → normUnit u = hu.unit⁻¹ := fun ⟨u, hu⟩ ↦ by simp [← hu]
+
 -- TODO : fix proof
 theorem of_ker_aeval_eq_span [IsDomain R] [NormalizationMonoid R] (hx : IsIntegral R x)
     (h : RingHom.ker (aeval x) = Ideal.span {g}) :
     IsIntegralUnique x (normalize g) := by
-  have iu := of_ker_aeval_eq_span' hx h
-  generalize_proofs pf at iu
-  rcases pf with ⟨u, hu⟩
-  simpa [normalize, ← hu, mul_comm] using iu
+  convert of_ker_aeval_eq_span' hx h
+  generalize_proofs _ pf
+  simp [normalize, pf, mul_comm]
 
 theorem of_aeval_eq_zero_imp_minpoly_dvd (hx : IsIntegral R x)
     (h : ∀ {f}, f.aeval x = 0 → minpoly R x ∣ f) : IsIntegralUnique x (minpoly R x) where
