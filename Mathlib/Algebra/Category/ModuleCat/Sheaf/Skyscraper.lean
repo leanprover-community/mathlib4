@@ -38,111 +38,29 @@ section Presheaf
 variable (R : Cᵒᵖ ⥤ RingCat.{w}) (M : ModuleCat.{w} (Φ.presheafFiber.obj R).carrier)
 
 /--
-The action of a section `r : R.obj X` on the component at `x : Φ.fiber.obj X.unop` of the
-skyscraper presheaf: the action of the germ of `r` at `x` on `M`.
--/
-noncomputable def skyscraperSMulComponent (X : Cᵒᵖ) (r : R.obj X) (x : Φ.fiber.obj X.unop) :
-    AddCommGrpCat.of M ⟶ AddCommGrpCat.of M :=
-  AddCommGrpCat.ofHom
-    (AddMonoidHom.mk' (fun m => (Φ.toPresheafFiber X.unop x R).hom r • m)
-      (fun m n => smul_add _ m n))
-
-@[simp]
-lemma skyscraperSMulComponent_apply (X : Cᵒᵖ) (r : R.obj X) (x : Φ.fiber.obj X.unop)
-    (m : AddCommGrpCat.of M) :
-    (skyscraperSMulComponent Φ R M X r x).hom m =
-      (Φ.toPresheafFiber X.unop x R).hom r • m := by
-  simp [skyscraperSMulComponent]
-
-lemma skyscraperSMulComponent_one (X : Cᵒᵖ) (x : Φ.fiber.obj X.unop) :
-    skyscraperSMulComponent Φ R M X (1 : R.obj X) x = 𝟙 _ := by
-  refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun m => ?_)
-  rw [skyscraperSMulComponent_apply]
-  simp [map_one, one_smul]
-
-lemma skyscraperSMulComponent_mul (X : Cᵒᵖ) (r s : R.obj X) (x : Φ.fiber.obj X.unop) :
-    skyscraperSMulComponent Φ R M X (r * s) x =
-      skyscraperSMulComponent Φ R M X s x ≫ skyscraperSMulComponent Φ R M X r x := by
-  refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun m => ?_)
-  rw [AddCommGrpCat.hom_comp, AddMonoidHom.comp_apply, skyscraperSMulComponent_apply,
-    skyscraperSMulComponent_apply, skyscraperSMulComponent_apply, map_mul, mul_smul]
-
-lemma skyscraperSMulComponent_add (X : Cᵒᵖ) (r s : R.obj X) (x : Φ.fiber.obj X.unop) :
-    skyscraperSMulComponent Φ R M X (r + s) x =
-      skyscraperSMulComponent Φ R M X r x + skyscraperSMulComponent Φ R M X s x := by
-  refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun m => ?_)
-  rw [skyscraperSMulComponent_apply, AddCommGrpCat.hom_add, AddMonoidHom.add_apply,
-    skyscraperSMulComponent_apply, skyscraperSMulComponent_apply, map_add, add_smul]
-
-lemma skyscraperSMulComponent_zero (X : Cᵒᵖ) (x : Φ.fiber.obj X.unop) :
-    skyscraperSMulComponent Φ R M X (0 : R.obj X) x = 0 := by
-  refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun m => ?_)
-  rw [skyscraperSMulComponent_apply, map_zero, zero_smul, AddCommGrpCat.hom_zero,
-    AddMonoidHom.zero_apply]
-
-lemma skyscraperSMulComponent_naturality {X Y : Cᵒᵖ} (f : X ⟶ Y) (r : R.obj X)
-    (y : Φ.fiber.obj Y.unop) :
-    skyscraperSMulComponent Φ R M X r (Φ.fiber.map f.unop y) =
-      skyscraperSMulComponent Φ R M Y ((R.map f).hom r) y := by
-  have h0 := congrArg RingCat.Hom.hom (toPresheafFiber_w Φ f.unop y R)
-  rw [RingCat.hom_comp] at h0
-  have h : (Φ.toPresheafFiber X.unop (Φ.fiber.map f.unop y) R).hom r =
-      (Φ.toPresheafFiber Y.unop y R).hom ((R.map f).hom r) :=
-    (DFunLike.congr_fun h0 r).symm
-  refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun m => ?_)
-  rw [skyscraperSMulComponent_apply, skyscraperSMulComponent_apply, h]
-
-/--
-Underlying function of the `R.obj X` scalar multiplication on
-`(Φ.skyscraperPresheaf (AddCommGrpCat.of M)).obj X`.
+The action of a section `r : R.obj X` on the value at `X` of the skyscraper presheaf
+`Φ.skyscraperPresheaf (AddCommGrpCat.of M)`: on the component at `x : Φ.fiber.obj X.unop`, it is
+the action of the germ of `r` at `x` on `M`.
 -/
 noncomputable def skyscraperSMul (X : Cᵒᵖ) (r : R.obj X) :
     (Φ.skyscraperPresheaf (AddCommGrpCat.of M)).obj X ⟶
       (Φ.skyscraperPresheaf (AddCommGrpCat.of M)).obj X :=
-  Limits.Pi.map fun x => skyscraperSMulComponent Φ R M X r x
+  Limits.Pi.map fun x => AddCommGrpCat.ofHom
+    (DistribSMul.toAddMonoidHom M ((Φ.toPresheafFiber X.unop x R).hom r))
 
-@[reassoc, simp]
+@[reassoc (attr := simp)]
 lemma skyscraperSMul_π (X : Cᵒᵖ) (r : R.obj X) (x : Φ.fiber.obj X.unop) :
     skyscraperSMul Φ R M X r ≫
         Limits.Pi.π (fun (_ : Φ.fiber.obj X.unop) => AddCommGrpCat.of M) x =
       Limits.Pi.π (fun (_ : Φ.fiber.obj X.unop) => AddCommGrpCat.of M) x ≫
-        skyscraperSMulComponent Φ R M X r x :=
+        AddCommGrpCat.ofHom
+          (DistribSMul.toAddMonoidHom M ((Φ.toPresheafFiber X.unop x R).hom r)) :=
   Limits.Pi.map_π _ x
-
-lemma skyscraperSMul_one (X : Cᵒᵖ) :
-    skyscraperSMul Φ R M X (1 : R.obj X) = 𝟙 _ := by
-  dsimp only [skyscraperSMul]
-  simp only [skyscraperSMulComponent_one]
-  exact Limits.Pi.map_id
-
-lemma skyscraperSMul_mul (X : Cᵒᵖ) (r s : R.obj X) :
-    skyscraperSMul Φ R M X (r * s) =
-      skyscraperSMul Φ R M X s ≫ skyscraperSMul Φ R M X r := by
-  dsimp only [skyscraperSMul]
-  rw [Limits.Pi.map_comp_map]
-  simp only [skyscraperSMulComponent_mul]
-
-lemma skyscraperSMul_add (X : Cᵒᵖ) (r s : R.obj X) :
-    skyscraperSMul Φ R M X (r + s) =
-      skyscraperSMul Φ R M X r + skyscraperSMul Φ R M X s := by
-  refine Limits.Pi.hom_ext _ _ fun x => ?_
-  simp only [skyscraperSMul, Limits.Pi.map_π, skyscraperSMulComponent_add,
-    Preadditive.add_comp, Preadditive.comp_add]
-
-lemma skyscraperSMul_zero (X : Cᵒᵖ) :
-    skyscraperSMul Φ R M X (0 : R.obj X) = 0 := by
-  refine Limits.Pi.hom_ext _ _ fun x => ?_
-  simp only [skyscraperSMul, Limits.Pi.map_π, skyscraperSMulComponent_zero,
-    Limits.comp_zero, Limits.zero_comp]
 
 noncomputable instance skyscraperPresheafObjSMul (X : Cᵒᵖ) :
     SMul (R.obj X)
       ((Φ.skyscraperPresheaf (AddCommGrpCat.of M)).obj X) where
   smul r m := (skyscraperSMul Φ R M X r).hom m
-
-lemma skyscraperPresheafObjSMul_def (X : Cᵒᵖ) (r : R.obj X)
-      (m : (Φ.skyscraperPresheaf (AddCommGrpCat.of M)).obj X) :
-      r • m = (skyscraperSMul Φ R M X r).hom m := rfl
 
 /--
 The module structure on the value at `X` of the skyscraper presheaf associated to a module `M`
@@ -152,22 +70,22 @@ no case distinction on whether the fiber at `X` is empty (where the empty produc
 noncomputable instance skyscraperPresheafObjModule (X : Cᵒᵖ) :
     Module (R.obj X)
       ((Φ.skyscraperPresheaf (AddCommGrpCat.of M)).obj X) where
-  one_smul m := by
-    rw [skyscraperPresheafObjSMul_def, skyscraperSMul_one, AddCommGrpCat.hom_id,
-      AddMonoidHom.id_apply]
-  mul_smul r s m := by
-    rw [skyscraperPresheafObjSMul_def, skyscraperPresheafObjSMul_def,
-      skyscraperPresheafObjSMul_def, skyscraperSMul_mul, AddCommGrpCat.hom_comp,
-      AddMonoidHom.comp_apply]
+  one_smul m :=
+    ConcreteCategory.congr_hom (f := skyscraperSMul Φ R M X 1) (g := 𝟙 _)
+      (Limits.Pi.hom_ext _ _ fun x => by ext; simp) m
+  mul_smul r s m :=
+    ConcreteCategory.congr_hom (f := skyscraperSMul Φ R M X (r * s))
+      (g := skyscraperSMul Φ R M X s ≫ skyscraperSMul Φ R M X r)
+      (Limits.Pi.hom_ext _ _ fun x => by ext; simp [mul_smul]) m
   smul_zero r := map_zero (skyscraperSMul Φ R M X r).hom
   smul_add r m n := map_add (skyscraperSMul Φ R M X r).hom m n
-  add_smul r s m := by
-    rw [skyscraperPresheafObjSMul_def, skyscraperPresheafObjSMul_def,
-      skyscraperPresheafObjSMul_def, skyscraperSMul_add, AddCommGrpCat.hom_add,
-      AddMonoidHom.add_apply]
-  zero_smul m := by
-    rw [skyscraperPresheafObjSMul_def, skyscraperSMul_zero, AddCommGrpCat.hom_zero,
-      AddMonoidHom.zero_apply]
+  add_smul r s m :=
+    ConcreteCategory.congr_hom (f := skyscraperSMul Φ R M X (r + s))
+      (g := skyscraperSMul Φ R M X r + skyscraperSMul Φ R M X s)
+      (Limits.Pi.hom_ext _ _ fun x => by ext; simp [add_smul]) m
+  zero_smul m :=
+    ConcreteCategory.congr_hom (f := skyscraperSMul Φ R M X 0) (g := 0)
+      (Limits.Pi.hom_ext _ _ fun x => by ext; simp) m
 
 /-- The defining property of the scalar action on the values of the skyscraper presheaf,
 componentwise: on the component at `x`, a section acts through its germ at `x`. This is the
@@ -176,10 +94,8 @@ lemma π_smul (X : Cᵒᵖ) (r : R.obj X) (x : Φ.fiber.obj X.unop)
     (m : ((Φ.skyscraperPresheaf (AddCommGrpCat.of M)).obj X)) :
     (Limits.Pi.π (fun _ => AddCommGrpCat.of M) x).hom (r • m) =
       (Φ.toPresheafFiber X.unop x R).hom r •
-        (Limits.Pi.π (fun _ => AddCommGrpCat.of M) x).hom m := by
-  rw [skyscraperPresheafObjSMul_def]
-  exact (ConcreteCategory.congr_hom (skyscraperSMul_π Φ R M X r x) m).trans
-    (skyscraperSMulComponent_apply Φ R M X r x _)
+        (Limits.Pi.π (fun _ => AddCommGrpCat.of M) x).hom m :=
+  ConcreteCategory.congr_hom (skyscraperSMul_π Φ R M X r x) m
 
 /-- The scalar action on the skyscraper presheaf is semilinear with respect to restriction. -/
 lemma skyscraperSMul_naturality {X Y : Cᵒᵖ} (f : X ⟶ Y) (r : R.obj X) :
@@ -187,10 +103,9 @@ lemma skyscraperSMul_naturality {X Y : Cᵒᵖ} (f : X ⟶ Y) (r : R.obj X) :
         (Φ.skyscraperPresheaf (AddCommGrpCat.of M)).map f =
       (Φ.skyscraperPresheaf (AddCommGrpCat.of M)).map f ≫
         skyscraperSMul Φ R M Y ((R.map f).hom r) := by
-  rw [skyscraperPresheafFunctor_obj_map]
-  dsimp only [skyscraperSMul]
-  rw [Limits.Pi.map_comp_map', Limits.Pi.map'_comp_map]
-  simp only [Category.comp_id, Category.id_comp, skyscraperSMulComponent_naturality]
+  refine Limits.Pi.hom_ext _ _ fun y => ?_
+  ext m
+  simp [← toPresheafFiber_w_apply]
 
 /--
 The skyscraper presheaf of modules at a point `Φ` of a site, valued in a module `M` over the
@@ -208,17 +123,6 @@ lemma skyscraperPresheafOfModules_presheaf :
       Φ.skyscraperPresheaf (AddCommGrpCat.of M) := rfl
 
 variable {M} in
-lemma skyscraperSMulComponent_comm {N : ModuleCat.{w} (Φ.presheafFiber.obj R).carrier} (φ : M ⟶ N)
-    (X : Cᵒᵖ) (r : R.obj X) (x : Φ.fiber.obj X.unop) :
-    skyscraperSMulComponent Φ R M X r x ≫
-        (forget₂ (ModuleCat.{w} (Φ.presheafFiber.obj R).carrier) AddCommGrpCat).map φ =
-      (forget₂ (ModuleCat.{w} (Φ.presheafFiber.obj R).carrier) AddCommGrpCat).map φ ≫
-        skyscraperSMulComponent Φ R N X r x := by
-  refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun m => ?_)
-  exact ((congrArg φ.hom (skyscraperSMulComponent_apply Φ R M X r x m)).trans
-    (map_smul φ.hom _ m)).trans (skyscraperSMulComponent_apply Φ R N X r x _).symm
-
-variable {M} in
 /-- Morphisms of modules over the fiber induce componentwise `R`-linear morphisms of
 skyscraper presheaves. -/
 lemma skyscraperSMul_naturality₂ {N : ModuleCat.{w} (Φ.presheafFiber.obj R).carrier} (φ : M ⟶ N)
@@ -229,16 +133,9 @@ lemma skyscraperSMul_naturality₂ {N : ModuleCat.{w} (Φ.presheafFiber.obj R).c
       (Φ.skyscraperPresheafFunctor.map
           ((forget₂ (ModuleCat.{w} (Φ.presheafFiber.obj R).carrier) AddCommGrpCat).map φ)).app X ≫
         skyscraperSMul Φ R N X r := by
-  dsimp only [skyscraperSMul]
-  rw [skyscraperPresheafFunctor_map_app, Limits.Pi.map_comp_map, Limits.Pi.map_comp_map]
-  exact congrArg _ (funext fun a => skyscraperSMulComponent_comm Φ R φ X r a)
-
-/-- The underlying morphism of abelian presheaves of `PresheafOfModules.homMk φ hφ` is `φ`. -/
-@[simp]
-lemma _root_.PresheafOfModules.toPresheaf_map_homMk {M₁ M₂ : PresheafOfModules.{w} R}
-    (φ : M₁.presheaf ⟶ M₂.presheaf)
-    (hφ : ∀ (X : Cᵒᵖ) (r : R.obj X) (m : M₁.obj X), φ.app X (r • m) = r • φ.app X m) :
-    (PresheafOfModules.toPresheaf R).map (PresheafOfModules.homMk φ hφ) = φ := rfl
+  refine Limits.Pi.hom_ext _ _ fun x => ?_
+  ext m
+  simp
 
 /--
 The skyscraper presheaf-of-modules functor at a point `Φ` of a site: it sends a module over
