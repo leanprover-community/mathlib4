@@ -82,7 +82,7 @@ class CStarModule (A E : Type*) [NonUnitalSemiring A] [StarRing A]
   norm_eq_sqrt_norm_inner_self x : ‖x‖ = √‖inner x x‖
 
 attribute [simp] CStarModule.inner_add_right CStarModule.star_inner
-  CStarModule.inner_op_smul_right CStarModule.inner_smul_right_complex
+  CStarModule.inner_smul_right CStarModule.inner_smul_right_complex
 
 namespace CStarModule
 
