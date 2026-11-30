@@ -62,15 +62,24 @@ Before that, `simps!!` tries the same with `v` replaced by the body of the defin
 written*, not unfolded to a constructor application, so that `simp` can use the lemmas about the
 definitions it is made of: for `e := pullbackSymmetry f g`, `e.hom ≫ pullback.fst g f` is computed
 from `(pullbackSymmetry f g).hom ≫ pullback.fst g f`, which simplifies to `pullback.snd f g` by a
-lemma about `pullbackSymmetry`. If `simp` doesn't get rid of the head of the value that the
-generalized projection is applied to, that head is unfolded by one step and `simp` tries again,
-and so on. The value here is `(pullbackSymmetry f g).hom`, and since it is a projection, the
-head that gets unfolded is that of `pullbackSymmetry f g`, recursively. Compositions and other
-class projections are not unfolded. So for `m := myMap`, where `myMap := pullback.lift a b w`,
-the right-hand side of the lemma about `m ≫ pullback.fst _ _` is computed from
-`pullback.lift a b w ≫ pullback.fst _ _`, and for `m := h ≫ myMap` it is
-`h ≫ myMap ≫ pullback.fst _ _`. This is the analogue of `simps!` unfolding the body only until it
-finds a constructor application.
+lemma about `pullbackSymmetry`. If the generalized projection is still applied to something in
+the result, that is unfolded by one step and `simp` tries again, and so on: this is the analogue
+of `simps!` unfolding the body only until it finds a constructor application.
+* What gets unfolded is the head of the value that the generalized projection is stuck on, or, if
+  that is a projection (like `(pullbackSymmetry f g).hom`), the head of what it projects from,
+  recursively.
+* For `comp` projections, `(a ≫ b) ≫ p = a ≫ (b ≫ p)`, so the projection is stuck on the factor
+  `b` next to it (dually for `precomp`). So for `m := h ≫ myMap`, where
+  `myMap := pullback.lift a b w`, the lemma about `m ≫ pullback.fst _ _` is computed from
+  `h ≫ pullback.lift a b w ≫ pullback.fst _ _`. Compositions themselves, and other class
+  projections, are not unfolded.
+* Reducible definitions are not unfolded (`simp` sees through them anyway), so the lemma for
+  `m := pullback.fst p q` is about `pullback.fst p q ≫ pullback.fst f g`. Neither are
+  definitions whose unfolding is stuck on a `match` or a recursor, like recursive definitions
+  applied to variables.
+* The option `notUnfold` of `simps` (`@[simps!! (notUnfold := [``foo])]`) prevents unfolding
+  `foo` altogether.
+* A lemma whose right-hand side is its left-hand side is not generated, with a warning.
 
 `simps!!` then recurses into the result, as `simps` does with the fields of a structure: both
 into the genuine projections of its type, if it is a structure, and into the generalized
@@ -818,9 +827,10 @@ structure Node where
   depth : Nat := 0
   /-- The extra attributes for the lemma (those of the last generalized projection). -/
   attrs : Array Syntax := #[]
-  /-- If we got here through a generalized projection `f`, the value `v` it was applied to, so
-  that `folded` is `f v`: `unfoldingRhs?` unfolds `v` to compute the right-hand side. -/
-  self? : Option (Expr × Expr) := none
+  /-- If we got here through a generalized projection `f` of kind `k`, `(v, f, k)`, where `v` is
+  the value `f` was applied to, so that `folded` is `f v`: `unfoldingRhs?` unfolds `v` as needed
+  to compute the right-hand side. -/
+  self? : Option (Expr × Expr × ProjKind) := none
 
 /-- The maximal number of unfolding steps in `unfoldingRhs?`. -/
 def maxUnfold : Nat := 8
@@ -845,37 +855,94 @@ def projArg? (v : Expr) : MetaM (Option (Nat × Expr)) := do
   let some idx := idx | return none
   return (idx, ·) <$> args[idx]?
 
-/-- One step of unfolding of a value `v` that a projection is applied to: unfolds the head of `v`
+/-- Whether `e` is a composition `a ≫ b`. -/
+def isComp (e : Expr) : Bool := e.isAppOfArity `CategoryTheory.CategoryStruct.comp 7
+
+/-- Replaces the `i`-th argument of the application `e`. -/
+def setArg (e : Expr) (i : Nat) (a : Expr) : Expr := mkAppN e.getAppFn (e.getAppArgs.set! i a)
+
+/-- One step of unfolding of a value `v` that a projection is stuck on: unfolds the head of `v`,
 or, if `v` is itself a projection (genuine, or a direct generalized one) of some `s`, recursively
-the head of `s`. Projections of structure instances on the way are reduced. Returns the result and
-the unfolded constant. -/
-partial def unfoldVal? (v : Expr) : MetaM (Option (Expr × Name)) := do
+the head of `s`. If `v` is a composition, the factor next to the projection is unfolded instead:
+the right one if `right` (for `comp` projections), and the left one otherwise (for `precomp`
+projections). Projections of structure instances on the way are reduced.
+
+Reducible definitions are not unfolded (`simp` sees through them anyway), and neither are
+definitions whose unfolding is stuck on a `match` or a recursor (like a recursive definition
+applied to a variable). -/
+partial def unfoldVal? (v : Expr) (right : Bool) : MetaM (Option Expr) := do
   let v := v.headBeta
+  if isComp v then
+    let i := if right then 6 else 5
+    return (← unfoldVal? v.getAppArgs[i]! right).map (setArg v i ·)
   if let .proj n i s := v then
-    return (← unfoldVal? s).map fun (s', c) => (.proj n i s', c)
-  if let some v' ← reduceProjOfCtor? v then return ← unfoldVal? v'
+    return (← unfoldVal? s right).map (.proj n i ·)
+  if let some v' ← reduceProjOfCtor? v then return ← unfoldVal? v' right
   if let some (i, s) ← projArg? v then
-    if let some (s', c) ← unfoldVal? s then
-      return some (mkAppN v.getAppFn (v.getAppArgs.set! i s'), c)
+    if let some s' ← unfoldVal? s right then return some (setArg v i s')
   let .const c _ := v.getAppFn | return none
   let some (.defnInfo _) := (← getEnv).find? c | return none
   if (← isProjectionFn c) || (← isMatcher c) then return none
+  if (← getReducibilityStatus c) == .reducible then return none
   let some v' ← unfoldDefinition? v | return none
-  return some (v'.headBeta, c)
+  let v' := v'.headBeta
+  -- a `match` or a recursor that doesn't reduce
+  let w ← whnfCore v'
+  if let .const h _ := w.getAppFn then
+    if (← isMatcher h) || isRecCore (← getEnv) h || isAuxRecursor (← getEnv) h then
+      return none
+  trace[simps.gen] "unfolding {c}"
+  return some v'
 
-/-- The right-hand side computed by unfolding the value `v` that the last projection `f` was
-applied to, one step at a time (`unfoldVal?`), until `simp` gets rid of the constant that would
-be unfolded next. `foldedOf v'` is the left-hand side with `v` replaced by `v'`. Returns `none` if
-this doesn't happen within `maxUnfold` steps. -/
-def unfoldingRhs? (rules : Array Name) (foldedOf : Expr → MetaM Expr) (v : Expr) :
-    MetaM (Option (Expr × Option Expr)) := do
-  let mut v := v
+/-- Where the generalized projection `f`, of kind `kind`, is still applied in `r`, if it is: the
+value `x` it is applied to, and a function `ctx` with `ctx x = r`. `pat x` is `f` applied to `x`.
+
+For `comp` and `precomp` projections `· ≫ p` and `p ≫ ·`, the composition `p` is looked for along
+the composites `a₁ ≫ a₂ ≫ …` of `r`: in `a ≫ (b ≫ p)`, the projection is applied to `b`. -/
+partial def findProj? (kind : ProjKind) (pat : Expr → Expr) (v r : Expr) :
+    MetaM (Option (Expr × (Expr → Expr))) := do
+  match kind with
+  | .direct =>
+    let m ← mkFreshExprMVar (← inferType v)
+    unless ← withReducible <| isDefEq r (pat m) do return none
+    let x ← instantiateMVars m
+    if x.hasMVar then return none
+    return some (x, pat)
+  | _ =>
+    let p0 := pat v
+    unless isComp p0 do return none
+    let p := p0.getAppArgs[if kind == .comp then 6 else 5]!
+    let rec go (r : Expr) : MetaM (Option (Expr × (Expr → Expr))) := do
+      unless isComp r do return none
+      let a := r.getAppArgs[5]!
+      let b := r.getAppArgs[6]!
+      if kind == .comp then
+        if ← withReducible <| isDefEq b p then return some (a, (setArg r 5 ·))
+      else
+        if ← withReducible <| isDefEq a p then return some (b, (setArg r 6 ·))
+      return (← go b).map fun (x, ctx) => (x, fun y => setArg r 6 (ctx y))
+    go r
+
+/-- The right-hand side after the generalized projection `f` of kind `kind`, applied to the value
+`v`: the simp normal form of `f v`, where, for as long as `f` is still applied to something
+(see `findProj?`), that is unfolded by one step (see `unfoldVal?`) and the result simplified again.
+Returns `none` if this doesn't stop within `maxUnfold` steps. -/
+def unfoldingRhs? (rules : Array Name) (kind : ProjKind) (f : Expr) (typeArgs : Array Expr)
+    (v : Expr) : MetaM (Option (Expr × Option Expr)) := do
+  let pat (x : Expr) := (f.beta #[x]).instantiateLambdasOrApps typeArgs
+  let mut t ← normalize (pat v)
+  let mut prf? : Option Expr := none
   for _ in [:maxUnfold] do
-    let (r, prf?) ← simpRhs (← foldedOf v) rules
-    let some (v', h) ← unfoldVal? v | return some (r, prf?)
-    if !r.containsConst (· == h) then return some (r, prf?)
-    trace[simps.gen] "the right-hand side{indentExpr r}\ncontains {h}, unfolding it"
-    v := v'
+    let (r, p?) ← simpRhs t rules
+    -- `t` is definitionally equal to the previous right-hand side
+    prf? ← match prf?, p? with
+      | some a, some b => some <$> mkEqTrans a b
+      | a, none => pure a
+      | none, b => pure b
+    let some (x, ctx) ← findProj? kind pat v r | return some (r, prf?)
+    let some x' ← unfoldVal? x (kind != .precomp) | return some (r, prf?)
+    trace[simps.gen] "the right-hand side{indentExpr r}\nis stuck on{indentExpr x}"
+    t ← normalize (ctx x')
   return none
 
 /-- The right-hand side of a lemma, with its proof (`none` for `rfl`): the simp normal form of
@@ -912,9 +979,8 @@ partial def addLemmas (c : Ctx) (n : Node) : MetaM (Array Name) := do
     -- after a generalized projection, unfold the value it is applied to as needed (after a
     -- genuine projection, `rhs` is already unfolded to a constructor application, as in `simps!`)
     if cfg.simpRhs && n.pending then
-      if let some (v, f) := n.self? then
-        let foldedOf (v : Expr) := normalize ((f.beta #[v]).instantiateLambdasOrApps typeArgs)
-        if let some r ← unfoldingRhs? n.rules foldedOf v then return r
+      if let some (v, f, kind) := n.self? then
+        if let some r ← unfoldingRhs? n.rules kind f typeArgs v then return r
     finalRhs c n.rules rhsAp foldedAp
   let leaf (rhsAp : Expr) : MetaM (Array Name) := do
     let (rhs, prf?) ← do
@@ -926,6 +992,10 @@ partial def addLemmas (c : Ctx) (n : Node) : MetaM (Array Name) := do
             | none => pure pe)
         else rhsOf rhsAp
       else rhsOf rhsAp
+    if (← instantiateMVars rhs) == (← instantiateMVars lhsAp) then
+      logWarningAt stxProj m!"`simps!!` did not generate {nm.toName}: the right-hand side is \
+        the left-hand side{indentExpr lhsAp}"
+      return #[]
     addLemma c stxProj nm.toName lhsAp rhs prf? newArgs n.attrs
     return #[nm.toName]
   -- the generalized projections
@@ -1004,7 +1074,7 @@ partial def addLemmas (c : Ctx) (n : Node) : MetaM (Array Name) := do
       nm := nm.update g.name g.pos, type := newType, lhs := newLhs,
       rhs := f.beta #[rhsWhnf?.getD rhsAp], folded := f.beta #[foldedAp], args := newArgs,
       todo := newTodo g.name, rules := n.rules ++ g.rules, pending := true, eta := !g.recurse,
-      viaGen := true, depth := n.depth + 1, attrs := g.attrs, self? := some (foldedAp, f) })
+      viaGen := true, depth := n.depth + 1, attrs := g.attrs, self? := some (foldedAp, f, g.kind) })
   return nms
 
 /-- `simps!!` applied to the declaration `declName`. -/
@@ -1027,8 +1097,9 @@ def simpsGenTac (ref : Syntax) (declName : Name) (cfg : Simps.Config)
   let rootHead? := match body.getLambdaBody.getAppFn with
     | .const h _ => if (env.find? h matches some (.ctorInfo _)) then none else some h
     | _ => none
-  withoutExporting <| MetaM.run' <| addLemmas { ref, univs := d.levelParams, cfg, rootHead? }
-    { nm, type := d.type, lhs, rhs := body, folded := body, args := #[], mustBeStr := true, todo }
+  withoutExporting <| MetaM.run' <| Simps.withoutUnfolding cfg.notUnfold <|
+    addLemmas { ref, univs := d.levelParams, cfg, rootHead? }
+      { nm, type := d.type, lhs, rhs := body, folded := body, args := #[], mustBeStr := true, todo }
 
 /-- The implementation of the `simps!!` attribute: returns the generated lemmas. -/
 def simpsGenImpl (decl : Name) (stx : Syntax) : AttrM (Array Name) := do

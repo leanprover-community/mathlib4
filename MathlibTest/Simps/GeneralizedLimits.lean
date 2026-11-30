@@ -144,7 +144,7 @@ end
 
 /-! ### Unfolding definitions
 
-The value that a generalized projection is applied to is unfolded, one step at a time, until the
+The value that a generalized projection is stuck on is unfolded, one step at a time, until the
 generalized projection computes: `myMap ≫ pullback.fst` is computed from
 `pullback.lift … ≫ pullback.fst`, and `(myIso).inv ≫ pullback.fst` from
 `(pullbackSymmetry f g).inv ≫ pullback.fst` (not from the unfolding of `pullbackSymmetry`). -/
@@ -176,10 +176,13 @@ noncomputable def unfIsoMk : pullback f g ≅ pullback g f where
 noncomputable def unfIsoProj : pullback f g ≅ pullback g f where
   hom := (myIso f g).hom
   inv := (myIso f g).inv
--- compositions are not unfolded
+-- in `h ≫ myMap f g ≫ pullback.fst g f`, the projection is stuck on `myMap f g`
 @[simps!!]
 noncomputable def unfComp (h : pullback f g ⟶ pullback f g) : pullback f g ⟶ pullback g f :=
   h ≫ myMap f g
+-- `notUnfold` prevents unfolding
+@[simps!! (notUnfold := [``myMap])]
+noncomputable def unfNot : pullback f g ⟶ pullback g f := myMap f g
 
 variable {W : C} (a : W ⟶ X) (b : W ⟶ Y) (w : a ≫ f = b ≫ g)
 
@@ -191,14 +194,76 @@ example (a : W ⟶ Y) (b : W ⟶ X) (w : a ≫ g = b ≫ f) :
 example : unfIsoMk.hom ≫ pullback.fst g f = pullback.snd f g := unfIsoMk_hom_fst
 example : unfIsoMk.inv ≫ pullback.snd f g = pullback.fst g f := unfIsoMk_inv_snd
 example : unfIsoProj.inv ≫ pullback.fst f g = pullback.snd g f := unfIsoProj_inv_fst
+example (h : pullback f g ⟶ pullback f g) : unfComp h ≫ pullback.fst g f = h ≫ pullback.snd f g :=
+  unfComp_fst h
+example : unfNot ≫ pullback.fst g f = myMap f g ≫ pullback.fst g f := unfNot_fst
+
+/-! A lemma whose right-hand side is its left-hand side is not generated. -/
+
+noncomputable def unfTaut : pullback f g ⟶ pullback g f := myMap f g
+@[simp] lemma myMap_eq_unfTaut : myMap f g = unfTaut := rfl
+
+/--
+warning: `simps!!` did not generate SimpsGenTest.unfTaut_fst: the right-hand side is the left-hand side
+  unfTaut ≫ pullback.fst g f
+---
+warning: `simps!!` did not generate SimpsGenTest.unfTaut_snd: the right-hand side is the left-hand side
+  unfTaut ≫ pullback.snd g f
+-/
+#guard_msgs in
+attribute [simps!!] unfTaut
+
+
+/-! Recursive definitions are unfolded only as far as they reduce. -/
+
+noncomputable def shift : ℕ → (W ⟶ pullback f g)
+  | 0 => pullback.lift a b w
+  | n + 1 => shift n
+@[simps!!]
+noncomputable def unfShift : W ⟶ pullback f g := shift a b w 3
+
+example : unfShift a b w ≫ pullback.fst f g = a := unfShift_fst a b w
+
+variable [HasPullback f f]
+
+noncomputable def sw : pullback f f ⟶ pullback f f :=
+  pullback.lift (pullback.snd _ _) (pullback.fst _ _) pullback.condition.symm
+noncomputable def iterL : ℕ → (pullback f f ⟶ pullback f f)
+  | 0 => 𝟙 _
+  | n + 1 => sw ≫ iterL n
+noncomputable def iterR : ℕ → (pullback f f ⟶ pullback f f)
+  | 0 => sw
+  | n + 1 => iterR n ≫ sw
+@[simps!!]
+noncomputable def unfIterL (n : ℕ) : pullback f f ⟶ pullback f f := iterL n
+@[simps!!]
+noncomputable def unfIterL' (n : ℕ) : pullback f f ⟶ pullback f f := iterL (n + 1)
+@[simps!!]
+noncomputable def unfIterR' (n : ℕ) : pullback f f ⟶ pullback f f := iterR (n + 1)
+
+example (n : ℕ) : unfIterL n ≫ pullback.fst f f = iterL n ≫ pullback.fst f f := unfIterL_fst n
+example (n : ℕ) : unfIterL' n ≫ pullback.fst f f = sw ≫ iterL n ≫ pullback.fst f f :=
+  unfIterL'_fst n
+example (n : ℕ) : unfIterR' n ≫ pullback.fst f f = iterR n ≫ pullback.snd f f := unfIterR'_fst n
+
+/-! Reducible definitions are not unfolded: here the right-hand side is
+`pullback.fst p q ≫ pullback.fst f g`, not its unfolding with `limit.π`. -/
+
+@[simps!!]
+noncomputable def unfIter {S : C} (p : pullback f g ⟶ S) (q : Y ⟶ S) [HasPullback p q] :
+    pullback p q ⟶ pullback f g :=
+  pullback.fst p q
 
 open Lean Elab Command in
--- the right-hand side of `unfComp_fst` is `h ≫ myMap f g ≫ pullback.fst g f`, syntactically
+-- check the right-hand sides syntactically, not up to unfolding
 run_cmd liftTermElabM do
-  let some (_, _, rhs) := (← Meta.forallTelescope (← getConstInfo ``unfComp_fst).type
-    fun _ b => pure b).eq? | throwError "not an equation"
-  unless rhs.getAppArgs.back!.getAppArgs[5]!.isAppOf ``myMap do
-    throwError "unexpected right-hand side{indentExpr rhs}"
+  -- `unfComp_fst : _ = h ≫ pullback.snd f g`, `unfIter_fst : _ = pullback.fst p q ≫ _`
+  for (n, i, c) in [(``unfComp_fst, 6, ``pullback.snd), (``unfIter_fst, 5, ``pullback.fst)] do
+    let some (_, _, rhs) := (← Meta.forallTelescope (← getConstInfo n).type
+      fun _ b => pure b).eq? | throwError "not an equation"
+    unless rhs.getAppArgs[i]!.isAppOf c do
+      throwError "unexpected right-hand side of {n}:{indentExpr rhs}"
+
 end
 
 end SimpsGenTest
