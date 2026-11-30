@@ -54,10 +54,10 @@ theorem modifyLast_concat (f : α → α) (a : α) (l : List α) :
   match l with
   | [] | [_] => simp
   | _ :: _ :: _ =>
-    rw[cons_append, cons_append, modifyLast_cons_cons]
-    rw[cons_append, cons_eq_cons]
+    rw [cons_append, cons_append, modifyLast_cons_cons]
+    rw [cons_append, cons_eq_cons]
     apply And.intro rfl
-    rw[← cons_append, modifyLast_concat]
+    rw [← cons_append, modifyLast_concat]
 
 theorem modifyLast_append_of_right_ne_nil (f : α → α) (l₁ l₂ : List α) (_ : l₂ ≠ []) :
     modifyLast f (l₁ ++ l₂) = l₁ ++ modifyLast f l₂ := by
