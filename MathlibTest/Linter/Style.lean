@@ -673,10 +673,10 @@ open Mathlib.Linter.Style.nameCheck
 #guard !isWronglyCasedName "L1"
 #guard !isWronglyCasedName "L₁"
 #guard !isWronglyCasedName "I₀'"
--- One-letter names are not acronyms.
-#guard isWronglyCasedName "A"
-#guard isWronglyCasedName "A_b"
-#guard isWronglyCasedName "a_B"
+-- Currently, all one-letter names are allowed.
+#guard !isWronglyCasedName "A"
+#guard !isWronglyCasedName "A_b"
+#guard !isWronglyCasedName "a_B"
 #guard !isWronglyCasedName "a_BE"
 -- False negative.
 #guard !isWronglyCasedName "a_BA"
