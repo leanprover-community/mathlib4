@@ -277,6 +277,19 @@ theorem surjective_mapsTo_image_restrict (f : α → β) (s : Set α) :
     Surjective ((mapsTo_image f s).restrict f s (f '' s)) := fun ⟨_, x, hs, hxy⟩ =>
   ⟨⟨x, hs⟩, Subtype.ext hxy⟩
 
+@[simp]
+theorem MapsTo.restrict_restrict_of_InvOn {g : β → α} (hf : MapsTo f s t) (hg : MapsTo g t s)
+    (hfg : InvOn g f s t) : hg.restrict g t s ∘ hf.restrict f s t = id := by
+  ext v
+  simp [hfg.left v.property]
+
+@[simp]
+theorem MapsTo.restrict_restrict_app_of_InvOn {g : β → α} (hf : MapsTo f s t) (hg : MapsTo g t s)
+    (hfg : InvOn g f s t) (v : s) :
+    hg.restrict g t s (hf.restrict f s t v) = v := by
+  rw [← (hg.restrict g t s).comp_apply, hf.restrict_restrict_of_InvOn hg hfg]
+  rfl
+
 end MapsTo
 
 /-! ### Restriction onto preimage -/

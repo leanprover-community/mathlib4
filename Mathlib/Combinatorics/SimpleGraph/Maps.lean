@@ -689,8 +689,7 @@ def induceEmb {s : Set V} {t : Set W} (f : G ↪g G') (hfst : s.MapsTo f t) :
   inj' := by
     intro ⟨u, hu⟩ ⟨v, hv⟩
     simp [Set.MapsTo.restrict, Subtype.map]
-  map_rel_iff' {u v} := by
-    simp [Set.MapsTo.restrict, Subtype.map]
+  map_rel_iff' {u v} := by simp [Set.MapsTo.restrict, Subtype.map]
 
 
 end Embedding
@@ -704,9 +703,12 @@ variable {G G'}
 noncomputable def Hom.induceIso (s : Set V) (t : Set W) (f : G →g G') (g : G' →g G)
     (hf : Set.MapsTo f s t) (hg : Set.MapsTo g t s) (hfg : Set.InvOn g f s t) :
     G.induce s ≃g G'.induce t where
-  __ : s ≃ t := Set.BijOn.equiv f (Set.InvOn.bijOn hfg hf hg)
+  toFun := hf.restrict
+  invFun := hg.restrict
+  left_inv v := hf.restrict_restrict_app_of_InvOn hg hfg v
+  right_inv w := hg.restrict_restrict_app_of_InvOn hf hfg.symm w
   map_rel_iff' {u v} := by
-    simp only [comap_adj, Embedding.subtype_apply, Set.BijOn.equiv_apply]
+    simp only [Equiv.coe_fn_mk, comap_adj, Embedding.subtype_apply, Set.MapsTo.val_restrict_apply]
     constructor
     · intro hadj
       exact hfg.left u.prop ▸ hfg.left v.prop ▸ g.map_rel hadj
@@ -715,13 +717,7 @@ noncomputable def Hom.induceIso (s : Set V) (t : Set W) (f : G →g G') (g : G' 
 @[simp]
 theorem Hom.induceIso_symm (s : Set V) (t : Set W) (f : G →g G') (g : G' →g G)
     (hf : Set.MapsTo f s t) (hg : Set.MapsTo g t s) (hfg : Set.InvOn g f s t) :
-    (induceIso t s g f hg hf hfg.symm).symm = induceIso s t f g hf hg hfg := by
-  ext u
-  apply congrArg
-  change (Set.BijOn.equiv g (Set.InvOn.bijOn hfg.symm hg hf)).symm u =
-    Set.BijOn.equiv f (Set.InvOn.bijOn hfg hf hg) u
-  rw [Equiv.symm_apply_eq, Subtype.ext_iff]
-  simpa only [Set.BijOn.equiv_apply] using (hfg.left u.property).symm
+    (induceIso t s g f hg hf hfg.symm).symm = induceIso s t f g hf hg hfg := rfl
 
 /-- A graph embedding maps an induced subgraph of the domain to an isomorphic induced subgraph of
 the codomain. -/
@@ -730,7 +726,7 @@ noncomputable def Embedding.induceIso (s : Set V) (t : Set W) (f : G ↪g G') (h
   __ := Set.BijOn.equiv f hfst
   map_rel_iff' := by
     intro u v
-    simp only [induce_adj, Set.BijOn.equiv_apply]
+    simp only [induce_adj, Set.BijOn.val_equiv_apply]
     exact f.map_adj_iff
 
 end induceIso

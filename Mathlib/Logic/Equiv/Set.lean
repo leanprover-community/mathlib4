@@ -619,7 +619,7 @@ noncomputable def Set.BijOn.equiv {α : Type*} {β : Type*} {s : Set α} {t : Se
     (h : BijOn f s t) : s ≃ t :=
   Equiv.ofBijective _ h.bijective
 
-theorem Set.BijOn.equiv_apply {α : Type*} {β : Type*} {s : Set α} {t : Set β} (f : α → β)
+theorem Set.BijOn.val_equiv_apply {α : Type*} {β : Type*} {s : Set α} {t : Set β} (f : α → β)
     (h : BijOn f s t) (x : s) : (h.equiv f x).val = f x.val :=
   rfl
 
