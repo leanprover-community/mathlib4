@@ -189,21 +189,20 @@ theorem ofSubtype_subtypePerm_eq_iff_support_subset {g c : Equiv.Perm α} {s : S
 theorem support_ofSubtype {p : α → Prop} [DecidablePred p] (u : Perm (Subtype p)) :
     (ofSubtype u).support = Subtype.val '' u.support := by
   ext x
-  simp only [mem_support_iff, ne_eq, Set.mem_image,
-    Subtype.exists, exists_and_right, exists_eq_right, not_iff_comm, not_exists, not_not]
+  simp only [mem_support_iff, ne_eq, Set.mem_image, Subtype.exists, exists_and_right,
+    exists_eq_right, not_iff_comm, not_exists, not_not, Subtype.ext_iff]
   by_cases hx : p x
-  · simp only [forall_prop_of_true hx, ofSubtype_apply_of_mem u hx, ← Subtype.coe_inj]
+  · simp only [forall_prop_of_true hx, ofSubtype_apply_of_mem u hx]
   · simp only [forall_prop_of_false hx, ofSubtype_apply_of_not_mem u hx]
 
-theorem mem_support_ofSubtype {p : α → Prop} [DecidablePred p] (x : α)
-    (u : Perm (Subtype p)) :
+theorem mem_support_ofSubtype {p : α → Prop} [DecidablePred p] (x : α) (u : Perm (Subtype p)) :
     x ∈ (ofSubtype u).support ↔ ∃ (hx : p x), ⟨x, hx⟩ ∈ u.support := by simp [support_ofSubtype]
 
 theorem pow_eq_on_of_mem_support (h : ∀ x ∈ f.support ∩ g.support, f x = g x)
     (k : ℕ) : ∀ x ∈ f.support ∩ g.support, (f ^ k) x = (g ^ k) x := by
   induction k with
   | zero => simp
-  | succ k hk => grind [pow_succ, mul_apply, apply_mem_support]
+  | succ k hk => grind [apply_mem_support, pow_succ, mul_apply]
 
 theorem support_prod_subset (l : List (Perm α)) : l.prod.support ⊆
     (l.map support).foldr (· ∪ ·) ⊥ := by
