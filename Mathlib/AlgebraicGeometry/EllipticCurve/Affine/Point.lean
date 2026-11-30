@@ -502,9 +502,12 @@ lemma nonsingularPointEquivSubtype_some {x y : R} {h : W'.Nonsingular x y} {p : 
   rfl
 
 @[simp]
-lemma nonsingularPointEquivSubtype_symm_none {p : W'.Point → Prop} (p0 : p .zero) :
+lemma nonsingularPointEquivSubtype_symm_zero {p : W'.Point → Prop} (p0 : p .zero) :
     (nonsingularPointEquivSubtype p0).symm 0 = ⟨.zero, p0⟩ :=
   rfl
+
+@[deprecated (since := "2026-11-30")] alias nonsingularPointEquivSubtype_symm_none :=
+  nonsingularPointEquivSubtype_symm_zero
 
 @[simp]
 lemma nonsingularPointEquivSubtype_symm_some {x y : R} {h : W'.Nonsingular x y}
@@ -529,8 +532,11 @@ lemma nonsingularPointEquiv_some {x y : R} (h : W'.Nonsingular x y) :
   rfl
 
 @[simp]
-lemma nonsingularPointEquiv_symm_none : W'.nonsingularPointEquiv.symm 0 = .zero :=
+lemma nonsingularPointEquiv_symm_zero : W'.nonsingularPointEquiv.symm 0 = .zero :=
   rfl
+
+@[deprecated (since := "2026-11-30")] alias nonsingularPointEquiv_symm_none :=
+  nonsingularPointEquiv_symm_zero
 
 @[simp]
 lemma nonsingularPointEquiv_symm_some {x y : R} (h : W'.Nonsingular x y) :
@@ -563,9 +569,12 @@ lemma pointEquivSubtype_some {x y : R} {h : W'.Equation x y} {p : W'.Point → P
   rfl
 
 @[simp]
-lemma pointEquivSubtype_symm_none {p : W'.Point → Prop} (p0 : p .zero) :
+lemma pointEquivSubtype_symm_zero {p : W'.Point → Prop} (p0 : p .zero) :
     (pointEquivSubtype p0).symm 0 = ⟨.zero, p0⟩ :=
   rfl
+
+@[deprecated (since := "2026-11-30")] alias pointEquivSubtype_symm_none :=
+  pointEquivSubtype_symm_zero
 
 @[simp]
 lemma pointEquivSubtype_symm_some {x y : R} {h : W'.Equation x y} {p : W'.Point → Prop}
@@ -590,8 +599,10 @@ lemma pointEquiv_some {x y : R} (h : W'.Equation x y) :
   rfl
 
 @[simp]
-lemma pointEquiv_symm_none : (pointEquiv W').symm 0 = .zero :=
+lemma pointEquiv_symm_zero : (pointEquiv W').symm 0 = .zero :=
   rfl
+
+@[deprecated (since := "2026-11-30")] alias pointEquiv_symm_none := pointEquiv_symm_zero
 
 @[simp]
 lemma pointEquiv_symm_some {x y : R} (h : W'.Equation x y) :
