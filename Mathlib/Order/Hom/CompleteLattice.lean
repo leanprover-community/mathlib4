@@ -66,7 +66,6 @@ structure FrameHom (α β : Type*) [CompleteLattice α] [CompleteLattice β] ext
   /-- The proposition that frame homomorphisms commute with arbitrary suprema/joins. -/
   map_sSup' (s : Set α) : toFun (sSup s) = sSup (toFun '' s)
 
-
 /-- The type of complete lattice homomorphisms from `α` to `β`. -/
 structure CompleteLatticeHom (α β : Type*) [CompleteLattice α] [CompleteLattice β] extends
   sInfHom α β, sSupHom α β where
@@ -116,6 +115,12 @@ export sSupHomClass (map_sSup)
 export sInfHomClass (map_sInf)
 
 attribute [simp] map_sSup map_sInf
+
+/-- Turn a bundled morphism with a `CompleteLatticeHomClass` instance into a
+`CompleteLatticeHom`. -/
+def CompleteLatticeHom.ofClass [CompleteLattice α] [CompleteLattice β] [FunLike F α β]
+    [CompleteLatticeHomClass F α β] (f : F) : CompleteLatticeHom α β :=
+  ⟨⟨f, map_sInf f⟩, map_sSup f⟩
 
 section Hom
 
@@ -190,12 +195,7 @@ instance [SupSet α] [SupSet β] [sSupHomClass F α β] : CoeTC F (sSupHom α β
 instance [CompleteLattice α] [CompleteLattice β] [FrameHomClass F α β] : CoeTC F (FrameHom α β) :=
   ⟨fun f => ⟨f, map_sSup f⟩⟩
 
-instance [CompleteLattice α] [CompleteLattice β] [CompleteLatticeHomClass F α β] :
-    CoeTC F (CompleteLatticeHom α β) :=
-  ⟨fun f => ⟨f, map_sSup f⟩⟩
-
 /-! ### Supremum and infimum homomorphisms -/
-
 
 namespace sSupHom
 
@@ -330,7 +330,6 @@ end sSupHom
 
 /-! ### Frame homomorphisms -/
 
-
 namespace FrameHom
 
 variable [CompleteLattice α] [CompleteLattice β] [CompleteLattice γ] [CompleteLattice δ]
@@ -449,11 +448,21 @@ instance : CompleteLatticeHomClass (CompleteLatticeHom α β) α β where
   map_sSup f := f.map_sSup'
   map_sInf f := f.map_sInf'
 
+@[simp]
+protected lemma coe_ofClass [CompleteLatticeHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+
 /-- Reinterpret an order isomorphism as a morphism of complete lattices. -/
-@[simps] def OrderIso.toCompleteLatticeHom (f : OrderIso α β) : CompleteLatticeHom α β where
+@[simps] def _root_.OrderIso.toCompleteLatticeHom (f : α ≃o β) : CompleteLatticeHom α β where
   toFun := f
   map_sInf' := sInfHomClass.map_sInf f
   map_sSup' := sSupHomClass.map_sSup f
+
+@[deprecated (since := "2026-11-29")] protected alias OrderIso.toCompleteLatticeHom :=
+  OrderIso.toCompleteLatticeHom
+
+@[deprecated _root_.OrderIso.toCompleteLatticeHom_toFun +typeChanged (since := "2026-11-30")]
+protected theorem OrderIso.toCompleteLatticeHom_toFun (f : α ≃o β) (a : α) :
+    CompleteLatticeHom.OrderIso.toCompleteLatticeHom f a = f a := rfl
 
 /-- Reinterpret a `CompleteLatticeHom` as a `BoundedLatticeHom`. -/
 def toBoundedLatticeHom (f : CompleteLatticeHom α β) : BoundedLatticeHom α β :=
@@ -544,7 +553,6 @@ end CompleteLatticeHom
 
 /-! ### Dual homs -/
 
-
 namespace sSupHom
 
 variable [SupSet α] [SupSet β] [SupSet γ]
@@ -611,7 +619,6 @@ theorem symm_dual_comp (g : CompleteLatticeHom βᵒᵈ γᵒᵈ) (f : CompleteL
 end CompleteLatticeHom
 
 /-! ### Concrete homs -/
-
 
 namespace CompleteLatticeHom
 
