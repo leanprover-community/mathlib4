@@ -15,14 +15,14 @@ We prove that for infinite sums `(∑' a, p a) m = ∑' a, p a m` provided that 
 
 public section
 
-variable {ι α β F : Type*} [FunLike F α β] {p : ι → F} {q : F}
+variable {ι α β F : Type*}
   [CommMonoid β] [TopologicalSpace β]
   [CommMonoid F] [TopologicalSpace F]
-  [IsOneApply F] [IsMulApply F] [ContinuousEvalConst F α β]
+  [FunLike F α β] [IsOneApply F] [IsMulApply F] [ContinuousEvalConst F α β]
+  {p : ι → F} {q : F}
 
 @[to_additive]
-theorem hasProd_eval (h : HasProd p q) (m : α) :
-    HasProd (fun a => p a m) (q m) :=
+theorem hasProd_eval (h : HasProd p q) (m : α) : HasProd (p · m) (q m) :=
   h.map (FunLike.evalMonoidHom _ m) (continuous_eval_const m)
 
 @[to_additive]
