@@ -462,7 +462,7 @@ theorem IsCycle.existsUnique_cycle {f : Perm α} (hf : IsCycle f) :
       rw [formPerm_eq_one_iff _ hn]
       exact Nat.le_of_lt_succ hx
     · rw [← mem_toFinset]
-      refine supportFinset_formPerm_le l ?_
+      refine supportFinset_formPerm_subset l ?_
       simpa using hx
 
 theorem IsCycle.existsUnique_cycle_subtype {f : Perm α} (hf : IsCycle f) :
