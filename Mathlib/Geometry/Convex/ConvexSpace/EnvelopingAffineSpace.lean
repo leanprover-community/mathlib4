@@ -29,11 +29,14 @@ out of `EnvelopingAffineSpace K X`.
 * `Convexity.ConvexSpace.Direction K X`: The direction of `X`, namely the elements of the enveloping
   module of weight `0`.
 * `Convexity.ConvexSpace.vsub`: The difference of two points of `X`, as an element of its direction.
+  It has the notation `x -ᵥ[K] y`.
 * `Convexity.envelopingAffineSubspace K X`: The affine subspace of `EnvelopingModule K X` of
   elements of weight `1`.
 * `Convexity.EnvelopingAffineSpace K X`: The enveloping affine space of `X`, as a type.
 * `Convexity.EnvelopingAffineSpace.instAddTorsor`: The enveloping affine space is an affine space
   over the direction.
+* `Convexity.EnvelopingAffineSpace.instHVAdd`: A vector in the direction of `X` can be added to a
+  point of `X`, resulting in a point of the enveloping affine space.
 * `Convexity.EnvelopingAffineSpace.instConvexSpace`: The enveloping affine space is a convex space,
   as a convex subset of the enveloping module. This agrees with its convex space structure as an
   affine space, see `Convexity.EnvelopingAffineSpace.instIsAffineConvexSpace`.
@@ -125,11 +128,14 @@ abbrev Direction : Type _ := LinearMap.ker (weight K X)
 variable (K) in
 /-- The difference of two points of a convex space, as an element of its direction.
 
-This is not an instance of `VSub (Direction K X) X`, since `K` cannot be inferred from `X`. -/
+This is not an instance of `VSub (Direction K X) X`, since `K` cannot be inferred from `X`.
+Instead, it has the notation `x -ᵥ[K] y`. -/
 def vsub (x y : X) : Direction K X :=
   ⟨of K x - of K y, by rw [LinearMap.mem_ker, map_sub, weight_of, weight_of, sub_self]⟩
 
-@[simp] lemma coe_vsub (x y : X) : (vsub K x y : EnvelopingModule K X) = of K x - of K y := rfl
+@[inherit_doc] notation:65 x:65 " -ᵥ[" K "] " y:66 => vsub K x y
+
+@[simp] lemma coe_vsub (x y : X) : (x -ᵥ[K] y : EnvelopingModule K X) = of K x - of K y := rfl
 
 end ConvexSpace
 
@@ -257,8 +263,18 @@ instance instAddTorsor [Nonempty X] : AddTorsor (Direction K X) (EnvelopingAffin
   vsub_vadd' _ _ := Subtype.ext <| sub_add_cancel _ _
   vadd_vsub' _ _ := Subtype.ext <| add_sub_cancel_right _ _
 
-@[simp] lemma of_vsub_of (x y : X) : (of K x -ᵥ of K y : Direction K X) = ConvexSpace.vsub K x y :=
-    rfl
+@[simp] lemma of_vsub_of (x y : X) : (of K x -ᵥ of K y : Direction K X) = x -ᵥ[K] y := rfl
+
+/-- A vector in the direction of a convex space `X` can be added to a point of `X`, resulting in a
+point of the enveloping affine space. -/
+instance instHVAdd : HVAdd (Direction K X) X (EnvelopingAffineSpace K X) where
+  hVAdd v x := v +ᵥ of K x
+
+@[simp] lemma vadd_of (v : Direction K X) (x : X) : v +ᵥ of K x = v +ᵥ x := rfl
+
+@[simp] lemma _root_.Convexity.ConvexSpace.coe_vadd (v : Direction K X) (x : X) :
+    ((v +ᵥ x : EnvelopingAffineSpace K X) : EnvelopingModule K X) = v + EnvelopingModule.of K x :=
+  rfl
 
 variable [Nonempty X] [AddCommGroup M] [Module K M]
 
