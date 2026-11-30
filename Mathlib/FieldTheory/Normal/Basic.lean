@@ -10,6 +10,9 @@ public import Mathlib.FieldTheory.Minpoly.Finite
 public import Mathlib.FieldTheory.SplittingField.Construction
 public import Mathlib.GroupTheory.Solvable
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Normal field extensions
 
@@ -24,7 +27,6 @@ is the same as being a splitting field (`Normal.of_isSplittingField` and
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

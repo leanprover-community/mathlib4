@@ -70,6 +70,7 @@ As a prerequisite, we formalize the proof of [S. Bosch, U. Güntzer, R. Remmert,
   with respect to topology induced by the spectral norm.
 
 ## References
+
 * [S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert]
 
 ## Tags
@@ -82,7 +83,6 @@ spectral, spectral norm, spectral value, seminorm, norm, nonarchimedean
 open Polynomial
 
 open scoped Polynomial
-
 
 noncomputable section
 
@@ -356,7 +356,6 @@ theorem max_norm_root_eq_spectralValue [DecidableEq L] {f : AlgebraNorm K L} (hf
     · simp only [spectralValueTerms, ite_eq_right hm, h_le]
 
 end BddBySpectralValue
-
 
 section spectralNorm
 

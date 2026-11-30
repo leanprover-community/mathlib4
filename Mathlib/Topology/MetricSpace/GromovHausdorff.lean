@@ -12,6 +12,9 @@ public import Mathlib.Topology.MetricSpace.Kuratowski
 import Mathlib.Logic.Encodable.Pi
 import Mathlib.Topology.MetricSpace.Completion
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Gromov-Hausdorff distance
 
@@ -482,7 +485,6 @@ instance : MetricSpace GHSpace where
       _ = dist (toGHSpace X) (toGHSpace Y) + dist (toGHSpace Y) (toGHSpace Z) := by
         rw [hausdorffDist_optimal, hausdorffDist_optimal, ghDist, ghDist]
       _ = dist x y + dist y z := by rw [x.toGHSpace_rep, y.toGHSpace_rep, z.toGHSpace_rep]
-
 
 end GHSpace --section
 

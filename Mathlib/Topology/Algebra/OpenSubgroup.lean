@@ -29,12 +29,12 @@ Note that this notion is especially relevant in a non-archimedean context, for i
 * `OpenSubgroup.comap`: Open subgroups can be pulled back by a continuous group morphism.
 
 ## TODO
+
 * Prove that the identity component of a locally path connected group is an open subgroup.
   Up to now this file is really geared towards non-archimedean algebra, not Lie groups.
 -/
 
 @[expose] public section
-
 
 open TopologicalSpace Function
 

@@ -80,7 +80,6 @@ noncomputable instance [RingHomInvPair σ' σ] (f : E ≃SL[σ] F) :
 
 /-! ### Proof of the Banach open mapping theorem -/
 
-
 variable [CompleteSpace F]
 
 namespace ContinuousLinearMap
@@ -321,7 +320,7 @@ theorem continuous_symm (e : E ≃ₛₗ[σ] F) (h : Continuous e) : Continuous 
   rw [continuous_def]
   intro s hs
   rw [← e.image_eq_preimage_symm]
-  rw [← e.coe_coe] at h ⊢
+  rw [← e.coe_toLinearMap] at h ⊢
   exact ContinuousLinearMap.isOpenMap (σ := σ) ⟨_, h⟩ e.surjective s hs
 
 /-- Associating to a linear equivalence between Banach spaces a continuous linear equivalence when

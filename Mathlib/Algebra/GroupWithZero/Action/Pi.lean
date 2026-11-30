@@ -8,7 +8,9 @@ module
 public import Mathlib.Algebra.Group.Action.Pi
 public import Mathlib.Algebra.GroupWithZero.Action.Defs
 public import Mathlib.Algebra.GroupWithZero.Pi
-public import Mathlib.Tactic.Common
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Pi instances for multiplicative actions with zero
@@ -41,7 +43,7 @@ instance smulZeroClass (α) {n : ∀ i, Zero <| f i} [∀ i, SMulZeroClass α <|
 
 instance smulZeroClass' {g : I → Type*} {n : ∀ i, Zero <| g i} [∀ i, SMulZeroClass (f i) (g i)] :
     @SMulZeroClass (∀ i, f i) (∀ i : I, g i) (@Pi.instZero I g n) where
-  smul_zero := by intros; ext x; exact smul_zero _
+  smul_zero _ := funext fun _ => smul_zero _
 
 instance distribSMul (α) {n : ∀ i, AddZeroClass <| f i} [∀ i, DistribSMul α <| f i] :
     @DistribSMul α (∀ i : I, f i) (@Pi.addZeroClass I f n) where
@@ -51,8 +53,8 @@ instance distribSMul (α) {n : ∀ i, AddZeroClass <| f i} [∀ i, DistribSMul �
 instance distribSMul' {g : I → Type*} {n : ∀ i, AddZeroClass <| g i}
     [∀ i, DistribSMul (f i) (g i)] :
     @DistribSMul (∀ i, f i) (∀ i : I, g i) (@Pi.addZeroClass I g n) where
-  smul_zero := by intros; ext x; exact smul_zero _
-  smul_add := by intros; ext x; exact smul_add _ _ _
+  smul_zero _ := funext fun _ => smul_zero _
+  smul_add _ _ _ := funext fun _ => smul_add _ _ _
 
 instance distribMulAction (α) {m : Monoid α} {n : ∀ i, AddMonoid <| f i}
     [∀ i, DistribMulAction α <| f i] : @DistribMulAction α (∀ i : I, f i) m (@Pi.addMonoid I f n) :=
@@ -108,13 +110,7 @@ instance mulDistribMulAction (α) {m : Monoid α} {n : ∀ i, Monoid <| f i}
 instance mulDistribMulAction' {g : I → Type*} {m : ∀ i, Monoid (f i)} {n : ∀ i, Monoid <| g i}
     [∀ i, MulDistribMulAction (f i) (g i)] :
     @MulDistribMulAction (∀ i, f i) (∀ i : I, g i) (@Pi.monoid I f m) (@Pi.monoid I g n) where
-  smul_mul := by
-    intros
-    ext x
-    apply smul_mul'
-  smul_one := by
-    intros
-    ext x
-    apply smul_one
+  smul_mul _ _ _ := funext fun _ => smul_mul' _ _ _
+  smul_one _ := funext fun _ => smul_one _
 
 end Pi

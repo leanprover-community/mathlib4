@@ -26,6 +26,7 @@ public import Mathlib.RingTheory.TensorProduct.Maps
   asserting that is a pushout diagram (i.e. `S' = S ⊗[R] R'`)
 
 ## Main results
+
 - `TensorProduct.isBaseChange`: `S ⊗[R] M` is the base change of `M` along `R → S`.
 -/
 
@@ -159,7 +160,6 @@ protected theorem map_pow (i : M₁ →ₗ[R] M₁) (j : M₂ →ₗ[R] M₂) (n
   | succ n ih => simp only [pow_succ, ih, hf.map_mul]
 
 end map
-
 
 section
 

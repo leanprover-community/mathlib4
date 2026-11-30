@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Variables
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monad operations on `MvPolynomial`
 
@@ -17,7 +20,6 @@ TODO: move these results to other places, and deprecate this file.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

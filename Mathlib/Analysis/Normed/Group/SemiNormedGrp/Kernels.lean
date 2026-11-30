@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Normed.Group.Quotient
 public import Mathlib.Analysis.Normed.Group.SemiNormedGrp
 public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Kernels and cokernels in SemiNormedGrp₁ and SemiNormedGrp
 
@@ -25,7 +28,6 @@ and in `SemiNormedGrp` one can always take a cokernel and rescale its norm
 -/
 
 @[expose] public section
-
 
 open CategoryTheory CategoryTheory.Limits
 

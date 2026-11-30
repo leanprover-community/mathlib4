@@ -17,6 +17,7 @@ import Mathlib.Tactic.Field
 # More operations on fractional ideals
 
 ## Main definitions
+
 * `map` is the pushforward of a fractional ideal along an algebra morphism
 
 Let `K` be the localization of `R` at `R⁰ = R \ {0}` (i.e. the field of fractions).
@@ -38,7 +39,6 @@ fractional ideal, fractional ideals, invertible ideal
 -/
 
 @[expose] public section
-
 
 open IsLocalization Pointwise nonZeroDivisors
 
@@ -281,7 +281,6 @@ section IsFractionRing
 This section concerns fractional ideals in the field of fractions,
 i.e. the type `FractionalIdeal R⁰ K` where `IsFractionRing R K`.
 -/
-
 
 variable {K K' : Type*} [Field K] [Field K']
 variable [Algebra R K] [IsFractionRing R K] [Algebra R K'] [IsFractionRing R K']
@@ -592,7 +591,6 @@ theorem coeToSubmodule_spanSingleton (x : P) : (spanSingleton S x : Submodule R 
 
 @[deprecated (since := "2026-11-09")] alias coe_spanSingleton := coeToSubmodule_spanSingleton
 
-
 @[deprecated "use `coe_spanSingleton`" (since := "2026-10-07")]
 theorem spanSingleton_def (x : P) :
     spanSingleton S x = ⟨span R {x}, isFractional_span_singleton x⟩ :=
@@ -787,7 +785,6 @@ theorem exists_eq_spanSingleton_mul (I : FractionalIdeal R₁⁰ K) :
     obtain ⟨y', hy', hx'⟩ := mem_singleton_mul.mp hx'
     rw [Algebra.linearMap_apply] at hx'
     rwa [hx', ← mul_assoc, inv_mul_cancel₀ map_a_nonzero, one_mul]
-
 
 /-- If `I` is a nonzero fractional ideal, `a ∈ R`, and `J` is an ideal of `R` such that
 `I = a⁻¹J`, then `J` is nonzero. -/
@@ -996,7 +993,7 @@ noncomputable def ringEquivOfRingEquiv :
       apply le_antisymm <;>
         simp only [map_le_iff_le_comap, Submodule.mul_le, mem_coeToSubmodule, mem_comap,
           semilinearEquivOfRingEquiv_apply, map_mul, mem_map_equiv,
-          semilinearEquivOfRingEquiv_symm_apply, LinearEquiv.coe_coe]
+          semilinearEquivOfRingEquiv_symm_apply, LinearEquiv.coe_toLinearMap]
       · exact fun m hm n hn ↦ Submodule.mul_mem_mul (mem_map_of_mem hm) (mem_map_of_mem hn)
       · exact fun m hm n hn ↦ Submodule.mul_mem_mul hm hn
     left_inv I := by

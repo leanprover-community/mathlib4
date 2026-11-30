@@ -24,7 +24,8 @@ zero which is a quadratic extension of `ℚ` in the sense of `Algebra.IsQuadrati
 * `NumberField.QuadraticField.isFundamentalDiscr_discr`: the discriminant of a quadratic field
   is a fundamental discriminant;
 * `NumberField.QuadraticField.nonempty_algEquiv_quadraticAlgebra_int`: the ring of integers of a
-  quadratic field is the quadratic algebra over `ℤ` of discriminant `discr K`;
+  quadratic field is the quadratic algebra over `ℤ` of discriminant `d = discr K`, that is
+  `ℤ[√d / 2]` if `d ≡ 0 mod 4` and `ℤ[(1 + √d) / 2]` if `d ≡ 1 mod 4`;
 * `NumberField.QuadraticField.nonempty_algEquiv_quadraticAlgebra_discr`: every quadratic field
   is `ℚ(√(discr K))`;
 * `NumberField.QuadraticField.nonempty_algEquiv_iff_discr_eq`: the discriminant is a complete
@@ -44,30 +45,18 @@ public section
 
 open NumberField
 
-open scoped QuadraticAlgebra
-
-instance NumberField.of_isQuadraticExtension (K : Type*) [Field K] [CharZero K]
-    [Algebra.IsQuadraticExtension ℚ K] : NumberField K where
-
 namespace NumberField.QuadraticField
 
-variable (K : Type*) [Field K] [CharZero K] [Algebra.IsQuadraticExtension ℚ K]
-
-instance : Algebra.IsQuadraticExtension ℤ (𝓞 K) where
-  finrank_eq_two' := by rw [RingOfIntegers.rank, Algebra.IsQuadraticExtension.finrank_eq_two]
-
-variable {K}
-
-/-- If the ring of integers of `K` is `QuadraticAlgebra ℤ a b`, the discriminant of `K` is the
-discriminant of that quadratic algebra. -/
-theorem discr_eq_quadraticAlgebra_discr {a b : ℤ}
+/-- If the ring of integers of `K` is `QuadraticAlgebra ℤ a b`, then the discriminant
+of `K` is the discriminant of that quadratic algebra. -/
+theorem discr_eq_quadraticAlgebra_discr {K : Type*} [Field K] [NumberField K] {a b : ℤ}
     (f : 𝓞 K ≃+* QuadraticAlgebra ℤ a b) :
     discr K = QuadraticAlgebra.discr a b := by
   rw [← discr_eq_discr K ((QuadraticAlgebra.basis a b).map f.toIntAlgEquiv.symm),
     Module.Basis.coe_map, RingEquiv.symm_toIntAlgEquiv, AlgEquiv.coe_toLinearEquiv,
     ← Algebra.discr_eq_discr_of_algEquiv, ← Algebra.discr_quadraticAlgebra]
 
-variable (K)
+variable (K : Type*) [Field K] [CharZero K] [Algebra.IsQuadraticExtension ℚ K]
 
 /-- The discriminant of a quadratic field is a fundamental discriminant. -/
 theorem isFundamentalDiscr_discr : Int.IsFundamentalDiscr (discr K) := by
@@ -77,7 +66,9 @@ theorem isFundamentalDiscr_discr : Int.IsFundamentalDiscr (discr K) := by
   exact QuadraticAlgebra.Int.isIntegrallyClosed_iff.mp <| IsIntegrallyClosed.of_equiv f.toRingEquiv
 
 /-- The ring of integers of a quadratic field `K` is the quadratic algebra of discriminant
-`discr K`, see `QuadraticAlgebra.algEquivEdivEmod`. -/
+`discr K`, see `QuadraticAlgebra.algEquivEdivEmod`.
+Writing `d = discr K`, it is `ℤ[√d / 2]` if `d ≡ 0 mod 4` and `ℤ[(1 + √d) / 2]` if
+`d ≡ 1 mod 4`. -/
 theorem nonempty_algEquiv_quadraticAlgebra_int :
     Nonempty (𝓞 K ≃ₐ[ℤ] QuadraticAlgebra ℤ (discr K / 4) (discr K % 4)) := by
   obtain ⟨a, b, ⟨f⟩⟩ :=
@@ -97,7 +88,8 @@ theorem nonempty_algEquiv_quadraticAlgebra_discr :
 /-- The square root of `discr K` lies in `K`. -/
 theorem exists_sq_eq_discr : ∃ x : K, x ^ 2 = discr K := by
   obtain ⟨e⟩ := nonempty_algEquiv_quadraticAlgebra_discr K
-  exact ⟨e.symm ω, by simp [← map_pow, QuadraticAlgebra.omega_pow_two_eq_add]⟩
+  exact ⟨e.symm QuadraticAlgebra.omega,
+    by simp [← map_pow, QuadraticAlgebra.omega_pow_two_eq_add]⟩
 
 /-- The discriminant of a quadratic field is not a square. -/
 theorem not_isSquare_discr : ¬ IsSquare (discr K) := by

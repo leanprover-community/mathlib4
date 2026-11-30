@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.NatIso
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Full and faithful functors
 
@@ -16,6 +19,7 @@ contains the data of the inverse map `(F.obj X ⟶ F.obj Y) ⟶ (X ⟶ Y)` of th
 map induced on morphisms by a functor `F`.
 
 ## Main definitions and results
+
 * Use `F.map_injective` to retrieve the fact that `F.map` is injective when `[Faithful F]`.
 * Similarly, `F.map_surjective` states that `F.map` is surjective when `[Full F]`.
 * Use `F.preimage` to obtain preimages of morphisms when `[Full F]`.
@@ -27,7 +31,6 @@ equivalence if and only if it is fully faithful and essentially surjective.
 -/
 
 @[expose] public section
-
 
 -- declare the `v`'s first; see `CategoryTheory.Category` for an explanation
 universe v₁ v₂ v₃ u₁ u₂ u₃
@@ -69,6 +72,7 @@ theorem mapIso_injective (F : C ⥤ D) [Faithful F] :
     Function.Injective (F.mapIso : (X ≅ Y) → (F.obj X ≅ F.obj Y)) := fun _ _ h =>
   Iso.ext (map_injective F congr($(h).hom))
 
+@[to_dual self]
 theorem map_surjective (F : C ⥤ D) [Full F] :
     Function.Surjective (F.map : (X ⟶ Y) → (F.obj X ⟶ F.obj Y)) :=
   Full.map_surjective
@@ -134,6 +138,7 @@ structure FullyFaithful where
 namespace FullyFaithful
 
 attribute [to_dual self] preimage map_preimage preimage_map
+attribute [to_dual self (reorder := preimage (X Y), map_preimage (X Y), preimage_map (X Y))] mk
 attribute [simp] map_preimage preimage_map
 
 variable (F) in
@@ -251,7 +256,6 @@ end FullyFaithful
 
 end Functor
 
-
 section
 
 variable (F : C ⥤ D) [F.Full] [F.Faithful] {X Y : C}
@@ -261,7 +265,6 @@ then the original morphisms is also an isomorphism.
 -/
 theorem isIso_of_fully_faithful (f : X ⟶ Y) [IsIso (F.map f)] : IsIso f :=
   ⟨⟨F.preimage (inv (F.map f)), ⟨F.map_injective (by simp), F.map_injective (by simp)⟩⟩⟩
-
 
 end
 

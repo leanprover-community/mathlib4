@@ -19,6 +19,7 @@ In this file, we show that standard operations on `C^n` maps between manifolds a
   embedding `e : M → H`, then `e` is `C^n`.
 
 ## Tags
+
 chain rule, manifolds, higher derivative
 -/
 
@@ -351,7 +352,6 @@ lemma contMDiff_of_contMDiffOn_iUnion_of_isOpen {ι : Type*} {s : ι → Set M}
   exact ContMDiffOn.iUnion_of_isOpen hf hs
 
 end contMDiff_union
-
 
 /-! ### The inclusion map from one open set to another is `C^n` -/
 

@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.ComposableArrows.Basic
 public import Mathlib.CategoryTheory.Shift.CommShift
 public import Mathlib.CategoryTheory.Triangulated.Triangulated
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Triangulated functors
 
@@ -126,7 +129,6 @@ noncomputable def mapTriangleInvRotateIso :
   NatIso.ofComponents
     (fun T => Triangle.isoMk _ _ ((F.commShiftIso (-1)).symm.app _) (Iso.refl _) (Iso.refl _)
       (by simp) (by simp) (by simp)) (by cat_disch)
-
 
 variable (C) in
 /-- The canonical isomorphism `(𝟭 C).mapTriangle ≅ 𝟭 (Triangle C)`. -/

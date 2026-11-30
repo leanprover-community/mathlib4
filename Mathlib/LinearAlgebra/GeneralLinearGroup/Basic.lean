@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Module.Equiv.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The general linear group of linear maps
 
@@ -20,7 +23,6 @@ See also `Matrix.GeneralLinearGroup`
 -/
 
 @[expose] public section
-
 
 variable (R M : Type*)
 

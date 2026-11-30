@@ -301,7 +301,7 @@ theorem RingEquivClass.isDiscreteValuationRing {A B E : Type*} [CommRing A] [IsD
     (e : E) : IsDiscreteValuationRing B where
   principal := (isPrincipalIdealRing_iff _).1 <|
     .of_surjective _ (EquivLike.surjective e)
-  __ : IsLocalRing B := (RingEquivClass.toRingEquiv e).isLocalRing
+  __ : IsLocalRing B := (RingEquiv.ofClass e).isLocalRing
   not_a_field' := by
     obtain ⟨a, ha⟩ := Submodule.nonzero_mem_of_bot_lt (bot_lt_iff_ne_bot.mpr
       <| IsDiscreteValuationRing.not_a_field A)
@@ -547,6 +547,10 @@ theorem coheight_pow_maximalIdeal (n : ℕ) : Order.coheight (maximalIdeal R ^ n
   simpa only [Order.coheight_toDual, Order.height_enat] using!
     Order.coheight_orderIso (idealOrderIsoENat R).symm (.toDual n)
 
+theorem coheight_bot : Order.coheight (⊥ : Ideal R) = ⊤ := by
+  simpa only [Order.coheight_toDual, Order.height_enat] using!
+    Order.coheight_orderIso (idealOrderIsoENat R).symm (.toDual ⊤)
+
 theorem length_quotient_pow_maximalIdeal (n : ℕ) :
     Module.length R (R ⧸ maximalIdeal R ^ n) = n := by
   rw [Module.length_quotient, coheight_pow_maximalIdeal]
@@ -642,7 +646,6 @@ def toEuclideanDomain : EuclideanDomain R where
 end toEuclideanDomain
 
 end IsDiscreteValuationRing
-
 
 section
 

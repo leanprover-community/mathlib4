@@ -9,6 +9,9 @@ public import Mathlib.Geometry.Convex.Cone.Pointed
 public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.Algebra.Monoid.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Closure of cones
 
@@ -45,8 +48,6 @@ theorem closure_eq {K L : ConvexCone 𝕜 E} : K.closure = L ↔ closure (K : Se
   SetLike.ext'_iff
 
 end ConvexCone
-
-
 
 namespace PointedCone
 
