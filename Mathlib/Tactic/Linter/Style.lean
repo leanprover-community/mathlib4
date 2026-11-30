@@ -371,8 +371,6 @@ def isWronglyCased (s : String.Slice) : Bool :=
 
 /-- Whether a string `s` is uppercased and not an exception to mathlib's naming rules. -/
 def isWronglyCasedName (s : String) : Bool :=
-  -- TODO: fix `notation3` so generated names are picked up by `isAutoDecl`, and we can
-  -- remove the exception for `«term` names.
   (s.split "_").toList.any (fun t ↦ isWronglyCased t) && !s.startsWith "«term"
 
 @[inherit_doc linter.style.nameCheck]
