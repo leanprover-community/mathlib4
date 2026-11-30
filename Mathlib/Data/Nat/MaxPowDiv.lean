@@ -10,13 +10,13 @@ import Mathlib.Data.Nat.Notation
 /-!
 # The maximal power of one natural number dividing another
 
-Here we introduce `p.maxPowDvd n` which returns the maximal `k : ℕ` for
-which `p ^ k ∣ n` with the convention that `maxPowDvd 1 n = 0` for all `n`.
+Here we introduce `p.maxPowDvdDiv n` which returns the maximal `k : ℕ` for
+which `p ^ k ∣ n` with the convention that `maxPowDvdDiv 1 n = 0` for all `n`.
 
-We prove enough about `maxPowDvd` in this file to show equality with `multiplicity` in
+We prove enough about `maxPowDvdDiv` in this file to show equality with `multiplicity` in
 `Nat.fst_maxPowDvdDiv`.
 
-The implementation of `maxPowDvd` improves on the speed of `multiplicity`.
+The implementation of `maxPowDvdDiv` is a computable alternative to `multiplicity`.
 -/
 
 @[expose] public section
