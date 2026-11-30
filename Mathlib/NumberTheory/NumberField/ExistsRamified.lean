@@ -107,12 +107,11 @@ open Ideal IsGaloisGroup in
 theorem iSup_inertia_primeSpectrum_eq_top :
     ⨆ m : PrimeSpectrum S, m.asIdeal.inertia G = ⊤ := by
   have := IsGaloisGroup.finite G ℤ S
-  let f : PrimeSpectrum S → Subgroup G := fun m ↦ m.asIdeal.inertia G
+  let f (m : PrimeSpectrum S) : Subgroup G := m.asIdeal.inertia G
   let H : Subgroup G := ⨆ m : PrimeSpectrum S, f m
   have : H.Normal := by
-    refine Subgroup.normal_iff_map_conj_eq.mpr fun g ↦ ?_
-    rw [Subgroup.map_iSup]
-    exact (MulAction.toPerm g).iSup_congr fun P ↦ P.asIdeal.inertia_smul g
+    simp_rw [Subgroup.normal_iff_map_conj_eq, H, Subgroup.map_iSup]
+    exact fun g ↦ (MulAction.toPerm g).iSup_congr fun P ↦ P.asIdeal.inertia_smul g
   let R : Subalgebra ℤ S := FixedPoints.subalgebra ℤ S H
   let := mulSemiringActionQuotient G R S H
   let := mulSemiringActionOfNormal G R S H
