@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Algebra.Algebra.FunLike
 public import Mathlib.Algebra.Algebra.Subalgebra.Basic
-public import Mathlib.Topology.Algebra.InfiniteSum.Basic
+public import Mathlib.Topology.Algebra.InfiniteSum.ContinuousEval
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.Topology.UniformSpace.CompactConvergence
 
@@ -321,24 +321,20 @@ instance [CommGroup β] [IsTopologicalGroup β] : IsTopologicalGroup C(α, β) w
       uniformContinuous_inv.comp_tendstoUniformlyOn
         (tendsto_iff_forall_isCompact_tendstoUniformlyOn.mp Filter.tendsto_id K hK)
 
-/-- If an infinite product of functions in `C(α, β)` converges to `g`
-(for the compact-open topology), then the pointwise product converges to `g x` for all `x ∈ α`. -/
-@[to_additive
-  /-- If an infinite sum of functions in `C(α, β)` converges to `g` (for the compact-open topology),
-then the pointwise sum converges to `g x` for all `x ∈ α`. -/]
-theorem hasProd_apply {γ : Type*} [CommMonoid β] [ContinuousMul β]
+@[to_additive (attr := deprecated hasProd_apply +typeChanged (since := "2026-11-30"))]
+protected theorem hasProd_apply {γ : Type*} [CommMonoid β] [ContinuousMul β]
     {f : γ → C(α, β)} {g : C(α, β)} {L : SummationFilter γ} (hf : HasProd f g L) (x : α) :
     HasProd (fun i : γ => f i x) (g x) L :=
   hf.map (FunLike.evalMonoidHom C(α, β) x) (continuous_eval_const x)
 
-@[to_additive]
-theorem multipliable_apply [CommMonoid β] [ContinuousMul β] {γ : Type*} {f : γ → C(α, β)}
+@[to_additive (attr := deprecated multipliable_apply +typeChanged (since := "2026-11-30"))]
+protected theorem multipliable_apply [CommMonoid β] [ContinuousMul β] {γ : Type*} {f : γ → C(α, β)}
     {L : SummationFilter γ} (hf : Multipliable f L) (x : α) : Multipliable (fun i : γ ↦ f i x) L :=
   (hasProd_apply hf.hasProd x).multipliable
 
-@[to_additive]
-theorem tprod_apply [T2Space β] [CommMonoid β] [ContinuousMul β] {γ : Type*} {f : γ → C(α, β)}
-    {L : SummationFilter γ} (hf : Multipliable f L) [L.NeBot] (x : α) :
+@[to_additive (attr := deprecated tprod_apply +typeChanged (since := "2026-11-30"))]
+protected theorem tprod_apply [T2Space β] [CommMonoid β] [ContinuousMul β] {γ : Type*}
+    {f : γ → C(α, β)} {L : SummationFilter γ} (hf : Multipliable f L) [L.NeBot] (x : α) :
     ∏'[L] i : γ, f i x = (∏'[L] i : γ, f i) x :=
   (hasProd_apply hf.hasProd x).tprod_eq
 
