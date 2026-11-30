@@ -5,7 +5,7 @@ Authors: Jovan Gerbscheid
 -/
 module
 
-public import Batteries.Tactic.Lint.Basic
+public import Batteries.Linter.Basic
 -- Import this linter explicitly to ensure that
 -- this file has a valid copyright header and module docstring.
 public import Mathlib.Tactic.Linter.Header  -- shake: keep
@@ -108,7 +108,7 @@ def findDiamonds (declName : Name) : MetaM (Option MessageData) := do
 /-- The instance diamonds linter tries to find bad instance diamonds that don't unify at
 implicit transparency. -/
 @[env_linter]
-public def instanceDiamonds : Batteries.Tactic.Lint.Linter where
+public def instanceDiamonds : Batteries.Linter where
   noErrorsFound := "No bad instance diamonds"
   errorsFound := "FOUND BAD INSTANCE DIAMONDS"
   test declName := do
