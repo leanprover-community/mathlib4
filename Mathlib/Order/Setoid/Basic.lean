@@ -184,7 +184,7 @@ instance : PartialOrder (Setoid α) where
   le_antisymm _ _ h1 h2 := Setoid.ext fun _ _ => ⟨fun h => h1 h, fun h => h2 h⟩
 
 theorem eqvGen_le_iff {r : α → α → Prop} {s : Setoid α} :
-    EqvGen.setoid r ≤ s ↔ ∀ x y, r x y → s x y :=
+    EqvGen.setoid r ≤ s ↔ r ≤ s :=
   Relation.eqvGen_le_iff
 
 /-- The equivalence closure of a binary relation r is contained in any equivalence
@@ -209,10 +209,8 @@ instance completeLattice : CompleteLattice (Setoid α) :=
     isGLB_sInf _ :=
       ⟨fun _ hr _ _ h => h _ hr, fun _ hr _ _ h _ hr' => hr hr' h⟩
     sSup s := EqvGen.setoid (sSup ((⇑) '' s))
-    isLUB_sSup _ := by
-      simp_rw [isLUB_iff_le_iff, eqvGen_le_iff, sSup_image, iSup_apply, iSup_Prop_eq,
-        mem_upperBounds, le_def]
-      grind only }
+    isLUB_sSup _ := isLUB_iff_le_iff.mpr fun _ => by
+      simp_rw [eqvGen_le_iff, sSup_image, iSup_le_iff, ← le_iff_rel_le, mem_upperBounds] }
 
 @[simp, grind =]
 theorem top_def : ⇑(⊤ : Setoid α) = ⊤ :=
