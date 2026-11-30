@@ -34,9 +34,15 @@ instance mulZeroClass {M₀ : Type*} [MulZeroClass M₀] : MulZeroClass (ULift M
   zero_mul _ := (Equiv.ulift).injective (by simp)
   mul_zero _ := (Equiv.ulift).injective (by simp)
 
-instance distrib [Distrib R] : Distrib (ULift R) where
+instance instLeftDistribClass
+    [Mul R] [Add R] [LeftDistribClass R] : LeftDistribClass (ULift R) where
   left_distrib _ _ _ := (Equiv.ulift).injective (by simp [left_distrib])
+
+instance instRightDistribClass
+    [Mul R] [Add R] [RightDistribClass R] : RightDistribClass (ULift R) where
   right_distrib _ _ _ := (Equiv.ulift).injective (by simp [right_distrib])
+
+instance distrib [Distrib R] : Distrib (ULift R) where
 
 instance instNatCast [NatCast R] : NatCast (ULift R) := ⟨(up ·)⟩
 instance instIntCast [IntCast R] : IntCast (ULift R) := ⟨(up ·)⟩

@@ -15,6 +15,7 @@ import Mathlib.RingTheory.Localization.Integer
 This file defines fractional ideals of an integral domain and proves basic facts about them.
 
 ## Main definitions
+
 Let `S` be a submonoid of an integral domain `R` and `P` the localization of `R` at `S`.
 * `IsFractional` defines which `R`-submodules of `P` are fractional ideals
 * `FractionalIdeal S P` is the type of fractional ideals in `P`
@@ -390,6 +391,10 @@ variable (S)
 @[simp, norm_cast]
 theorem coeIdeal_top : ((⊤ : Ideal R) : FractionalIdeal S P) = 1 :=
   rfl
+
+@[norm_cast]
+theorem coeIdeal_one : ((1 : Ideal R) : FractionalIdeal S P) = 1 := by
+  rw [Ideal.one_eq_top, coeIdeal_top]
 
 @[simp]
 theorem mem_one_iff {x : P} : x ∈ (1 : FractionalIdeal S P) ↔ ∃ x' : R, algebraMap R P x' = x :=

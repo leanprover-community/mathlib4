@@ -22,7 +22,8 @@ The intended application is that as `Ring ≌ Mon Ab` (not yet constructed!),
 we have `presheaf Ring X ≌ presheaf (Mon Ab) X ≌ Mon (presheaf Ab X)`,
 and we can model a module over a presheaf of rings as a module object in `presheaf Ab X`.
 
-## Future work
+## TODO
+
 Presumably this statement is not specific to monoids,
 and could be generalised to any internal algebraic objects,
 if the appropriate framework was available.
@@ -56,7 +57,6 @@ def functorObjObj (A : C ⥤ D) [MonObj A] (X : C) : Mon D where
     mul_assoc := congr_app (mul_assoc A) X }
 
 set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- A monoid object in a functor category induces a functor to the category of monoid objects. -/
 @[simps]
 def functorObj (A : C ⥤ D) [MonObj A] : C ⥤ Mon D where
@@ -156,7 +156,6 @@ def functorObjObj (A : C ⥤ D) [ComonObj A] (X : C) : Comon D where
     comul_assoc := congr_app (comul_assoc A) X }
 
 set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /--
 A comonoid object in a functor category induces a functor to the category of comonoid objects.
 -/

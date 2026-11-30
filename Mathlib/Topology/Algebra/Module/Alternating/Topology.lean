@@ -252,8 +252,7 @@ noncomputable def _root_.ContinuousMultilinearMap.alternatizationL [Fintype ι] 
   map_add' g h := map_add _ g h
   map_smul' c g := by
     ext v
-    simp only [ContinuousMultilinearMap.alternatization_apply_apply,
-      ContinuousAlternatingMap.smul_apply, Finset.smul_sum]
+    simp only [ContinuousMultilinearMap.alternatization_apply_apply, smul_apply, Finset.smul_sum]
     exact Finset.sum_congr rfl fun σ _ ↦ (smul_comm _ _ _).symm
   cont := by
     refine continuous_induced_rng.mpr ?_
@@ -307,7 +306,7 @@ variable [ContinuousSMul 𝕜 E] {α : Type*} {p : α → E [⋀^ι]→L[𝕜] F
 
 theorem hasSum_eval {q : E [⋀^ι]→L[𝕜] F} (h : HasSum p q) (m : ι → E) :
     HasSum (fun a => p a m) (q m) :=
-  h.map (applyAddHom m) (continuous_eval_const m)
+  h.map (FunLike.evalAddMonoidHom _ m) (continuous_eval_const m)
 
 theorem tsum_eval [T2Space F] (hp : Summable p) (m : ι → E) : (∑' a, p a) m = ∑' a, p a m :=
   (hasSum_eval hp.hasSum m).tsum_eq.symm
