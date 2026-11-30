@@ -3,9 +3,10 @@ Copyright (c) 2021 Oliver Nash. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Oliver Nash
 -/
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.LinearAlgebra.Matrix.Reindex
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+module
+
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 
 /-!
 # Lie algebras of matrices
@@ -25,6 +26,8 @@ primary value stems from their utility when constructing the classical Lie algeb
 lie algebra, matrix
 -/
 
+@[expose] public section
+
 
 universe u v w w₁ w₂
 
@@ -34,6 +37,8 @@ open scoped Matrix
 
 variable {R : Type u} [CommRing R]
 variable {n : Type w} [DecidableEq n] [Fintype n]
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 
 /-- The natural equivalence between linear endomorphisms of finite free modules and square matrices
 is compatible with the Lie algebra structures. -/
@@ -52,7 +57,7 @@ theorem lieEquivMatrix'_apply (f : Module.End R (n → R)) :
 
 @[simp]
 theorem lieEquivMatrix'_symm_apply (A : Matrix n n R) :
-    (@lieEquivMatrix' R _ n _ _).symm A = Matrix.toLin' A :=
+    (@lieEquivMatrix' R _ n _ _).symm A = A.mulVecLin :=
   rfl
 
 namespace Matrix
@@ -64,14 +69,12 @@ def lieConj (P : Matrix n n R) (h : Invertible P) : Matrix n n R ≃ₗ⁅R⁆ M
 @[simp]
 theorem lieConj_apply (P A : Matrix n n R) (h : Invertible P) :
     P.lieConj h A = P * A * P⁻¹ := by
-  simp [LinearEquiv.conj_apply, Matrix.lieConj, LinearMap.toMatrix'_comp,
-    LinearMap.toMatrix'_toLin']
+  simp [LinearEquiv.conj_apply, Matrix.lieConj, LinearMap.toMatrix'_comp]
 
 @[simp]
 theorem lieConj_symm_apply (P A : Matrix n n R) (h : Invertible P) :
     (P.lieConj h).symm A = P⁻¹ * A * P := by
-  simp [LinearEquiv.symm_conj_apply, Matrix.lieConj, LinearMap.toMatrix'_comp,
-    LinearMap.toMatrix'_toLin']
+  simp [LinearEquiv.symm_conj_apply, Matrix.lieConj, LinearMap.toMatrix'_comp]
 
 variable {m : Type w₁} [DecidableEq m] [Fintype m] (e : n ≃ m)
 

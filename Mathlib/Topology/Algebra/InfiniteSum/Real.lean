@@ -3,9 +3,12 @@ Copyright (c) 2019 Sébastien Gouëzel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sébastien Gouëzel, Yury Kudryashov
 -/
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Topology.Algebra.InfiniteSum.Order
-import Mathlib.Topology.Instances.ENNReal.Lemmas
+module
+
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Infinite sum in the reals
@@ -14,7 +17,11 @@ This file provides lemmas about Cauchy sequences in terms of infinite sums and i
 in the reals.
 -/
 
-open Filter Finset NNReal Topology
+public section
+
+open Filter Finset NNReal
+
+open scoped Topology
 
 variable {α β : Type*} [PseudoMetricSpace α] {f : ℕ → α} {a : α}
 
@@ -24,8 +31,8 @@ theorem cauchySeq_of_dist_le_of_summable (d : ℕ → ℝ) (hf : ∀ n, dist (f 
     (hd : Summable d) : CauchySeq f := by
   lift d to ℕ → ℝ≥0 using fun n ↦ dist_nonneg.trans (hf n)
   apply cauchySeq_of_edist_le_of_summable d (α := α) (f := f)
-  · exact_mod_cast hf
-  · exact_mod_cast hd
+  · exact mod_cast hf
+  · exact mod_cast hd
 
 theorem cauchySeq_of_summable_dist (h : Summable fun n ↦ dist (f n) (f n.succ)) : CauchySeq f :=
   cauchySeq_of_dist_le_of_summable _ (fun _ ↦ le_rfl) h
@@ -71,7 +78,7 @@ theorem summable_sigma_of_nonneg {α} {β : α → Type*} {f : (Σ x, β x) → 
 lemma summable_partition {α β : Type*} {f : β → ℝ} (hf : 0 ≤ f) {s : α → Set β}
     (hs : ∀ i, ∃! j, i ∈ s j) : Summable f ↔
       (∀ j, Summable fun i : s j ↦ f i) ∧ Summable fun j ↦ ∑' i : s j, f i := by
-  simpa only [← (Set.sigmaEquiv s hs).summable_iff] using summable_sigma_of_nonneg (fun _ ↦ hf _)
+  simpa only [← (Set.sigmaEquiv s hs).summable_iff] using! summable_sigma_of_nonneg (fun _ ↦ hf _)
 
 theorem summable_prod_of_nonneg {α β} {f : (α × β) → ℝ} (hf : 0 ≤ f) :
     Summable f ↔ (∀ x, Summable fun y ↦ f (x, y)) ∧ Summable fun x ↦ ∑' y, f (x, y) :=
@@ -88,6 +95,10 @@ theorem summable_of_sum_range_le {f : ℕ → ℝ} {c : ℝ} (hf : ∀ n, 0 ≤ 
   rcases exists_lt_of_tendsto_atTop H 0 c with ⟨n, -, hn⟩
   exact lt_irrefl _ (hn.trans_le (h n))
 
+theorem Real.tsum_le_of_sum_le {ι : Type*} {f : ι → ℝ} {c : ℝ} (hf : 0 ≤ f)
+    (h : ∀ u : Finset ι, ∑ x ∈ u, f x ≤ c) : ∑' x, f x ≤ c :=
+  (summable_of_sum_le hf h).tsum_le_of_sum_le h
+
 theorem Real.tsum_le_of_sum_range_le {f : ℕ → ℝ} {c : ℝ} (hf : ∀ n, 0 ≤ f n)
     (h : ∀ n, ∑ i ∈ Finset.range n, f i ≤ c) : ∑' n, f n ≤ c :=
   (summable_of_sum_range_le hf h).tsum_le_of_sum_range_le h
@@ -99,7 +110,26 @@ protected theorem Summable.tsum_lt_tsum_of_nonneg {i : ℕ} {f g : ℕ → ℝ} 
     (h : ∀ b : ℕ, f b ≤ g b) (hi : f i < g i) (hg : Summable g) : ∑' n, f n < ∑' n, g n :=
   Summable.tsum_lt_tsum h hi (.of_nonneg_of_le h0 h hg) hg
 
-@[deprecated (since := "2025-04-12")] alias tsum_lt_tsum_of_nonneg :=
-  Summable.tsum_lt_tsum_of_nonneg
+variable {R : Type*} [TopologicalSpace R] {g : ℝ → R} (u v : ℝ) (f : ℕ → R) {x : ℝ}
+
+/-- If `g : ℝ → R` has compact support and `x ≠ 0`, then `n ↦ f n * g (n / x)` vanishes for all
+but finitely many `n : ℕ`, hence is summable. -/
+theorem HasCompactSupport.summable_mul_natCast_div [NonUnitalNonAssocSemiring R]
+    (hg : HasCompactSupport g) (hx : x ≠ 0) : Summable fun n : ℕ ↦ f n * g (n / x) := by
+  obtain ⟨M, hM⟩ := hg.isCompact.isBounded.subset_closedBall 0
+  refine summable_of_hasFiniteSupport <| (Set.finite_Iic ⌈M * |x|⌉₊).subset fun n hn ↦ ?_
+  have := hM (subset_tsupport _ (right_ne_zero_of_mul hn))
+  rw [Metric.mem_closedBall, Real.dist_0_eq_abs, abs_div, Nat.abs_cast,
+    div_le_iff₀ (abs_pos.mpr hx)] at this
+  exact Nat.cast_le.mp (this.trans (Nat.le_ceil _))
+
+/-- For `0 < c`, the sum of `f n` over the natural numbers `n` with `n / c ∈ [u, v)`, written as
+a `tsum` against an indicator function. -/
+theorem tsum_mul_indicator_Ico_natCast_div [NonAssocSemiring R] (hx : 0 < x) :
+    ∑' n : ℕ, f n * (Set.Ico u v).indicator 1 (n / x) = ∑ n ∈ Ico ⌈u * x⌉₊ ⌈v * x⌉₊, f n := by
+  rw [tsum_eq_sum (s := Ico ⌈u * x⌉₊ ⌈v * x⌉₊)]
+  · refine sum_congr rfl fun n hn ↦ ?_
+    simp_all [Nat.ceil_le, Nat.lt_ceil, le_div_iff₀, div_lt_iff₀]
+  · simp +contextual [Nat.ceil_le, Nat.lt_ceil, le_div_iff₀, div_lt_iff₀, hx]
 
 end summable

@@ -3,8 +3,13 @@ Copyright (c) 2025 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.CategoryTheory.Filtered.Basic
-import Mathlib.CategoryTheory.WithTerminal.Basic
+module
+
+public import Mathlib.CategoryTheory.Filtered.Basic
+public import Mathlib.CategoryTheory.WithTerminal.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Further lemmas on `WithTerminal`
@@ -12,13 +17,14 @@ import Mathlib.CategoryTheory.WithTerminal.Basic
 These lemmas and instances need more imports.
 -/
 
-namespace CategoryTheory
+public section
 
-variable {C : Type*} [Category C]
+namespace CategoryTheory.WithTerminal
 
-namespace WithTerminal
+variable {C : Type*} [Category* C]
 
 open IsCofiltered in
+@[to_dual]
 instance [IsCofilteredOrEmpty C] : IsCofiltered (WithTerminal C) where
   cone_objs x y :=
     match x, y with
@@ -31,14 +37,4 @@ instance [IsCofilteredOrEmpty C] : IsCofiltered (WithTerminal C) where
     | x, star => ⟨x, 𝟙 _, Subsingleton.elim _ _⟩
     | of _, of _ => ⟨.of <| eq f g, eqHom _ _, eq_condition _ _⟩
 
-end WithTerminal
-
-namespace WithInitial
-
-instance [IsFilteredOrEmpty C] : IsFiltered (WithInitial C) :=
-  have := IsCofiltered.of_equivalence (opEquiv C).symm
-  isFiltered_of_isCofiltered_op _
-
-end WithInitial
-
-end CategoryTheory
+end CategoryTheory.WithTerminal

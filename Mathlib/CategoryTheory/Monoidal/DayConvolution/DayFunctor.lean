@@ -3,7 +3,9 @@ Copyright (c) 2025 Robin Carlier. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Robin Carlier
 -/
-import Mathlib.CategoryTheory.Monoidal.DayConvolution
+module
+
+public import Mathlib.CategoryTheory.Monoidal.DayConvolution
 
 /-!
 # Day functors
@@ -15,14 +17,17 @@ from Day convolution. Such a setup is necessary as by default,
 the `MonoidalCategory` instance on `C ⥤ V` is the "pointwise" one,
 where the tensor product of `F` and `G` is the functor `x ↦ F.obj x ⊗ G.obj x`.
 
-## TODOs
+## TODO
+
 - Given a `LawfulDayConvolutionMonoidalCategoryStruct C V D`, show that
-ι induce a monoidal functor `D ⥤ (C ⊛⥤ V)`.
+  ι induces a monoidal functor `D ⥤ (C ⊛⥤ V)`.
 - Specialize to the case `V := Type _`, and prove a universal property stating
-that for every monoidal category `W` with suitable colimits,
-colimit-preserving monoidal functors `(Cᵒᵖ ⊛⥤ Type u) ⥤ W` are equivalent to
-to monoidal functors `C ⥤ W`. Show that the Yoneda embedding is monoidal.
+  that for every monoidal category `W` with suitable colimits,
+  colimit-preserving monoidal functors `(Cᵒᵖ ⊛⥤ Type u) ⥤ W` are equivalent to
+  monoidal functors `C ⥤ W`. Show that the Yoneda embedding is monoidal.
 -/
+
+@[expose] public section
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -154,16 +159,15 @@ def tensorDesc {F G H : C ⊛⥤ V}
 
 lemma η_comp_tensorDec {F G H : C ⊛⥤ V}
     (α : F.functor ⊠ G.functor ⟶ tensor C ⋙ H.functor) :
-   η F G ≫ Functor.whiskerLeft _ (tensorDesc α).natTrans = α :=
+    η F G ≫ Functor.whiskerLeft _ (tensorDesc α).natTrans = α :=
   Functor.descOfIsLeftKanExtension_fac _ _ _ _
 
 @[reassoc (attr := simp)]
 lemma η_comp_tensorDesc_app {F G H : C ⊛⥤ V}
     (α : F.functor ⊠ G.functor ⟶ tensor C ⋙ H.functor) (x y : C) :
-   (η F G).app (x , y) ≫ (tensorDesc α).natTrans.app (x ⊗ y) = α.app (x, y) :=
+    (η F G).app (x, y) ≫ (tensorDesc α).natTrans.app (x ⊗ y) = α.app (x, y) :=
   Functor.descOfIsLeftKanExtension_fac_app _ _ _ _ _
 
-open LawfulDayConvolutionMonoidalCategoryStruct
 /-- An abstract isomorphism between `(F ⊗ G).functor` and the generic pointwise
 left Kan extension of `F.functor ⊠ G.functor` along the -/
 def isoPointwiseLeftKanExtension (F G : C ⊛⥤ V) :
@@ -173,17 +177,19 @@ def isoPointwiseLeftKanExtension (F G : C ⊛⥤ V) :
     (F ⊗ G).functor (η F G) _
     ((tensor C).pointwiseLeftKanExtensionUnit (F.functor ⊠ G.functor))
 
+set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 lemma η_comp_isoPointwiseLeftKanExtension_hom (F G : C ⊛⥤ V) (x y : C) :
     (η F G).app (x, y) ≫ (isoPointwiseLeftKanExtension F G).hom.app (x ⊗ y) =
     Limits.colimit.ι
       (CostructuredArrow.proj (tensor C) (x ⊗ y) ⋙ F.functor ⊠ G.functor)
       (.mk (Y := (x, y)) <| 𝟙 (x ⊗ y)) := by
-  simpa [η, isoPointwiseLeftKanExtension] using
+  simpa [η, isoPointwiseLeftKanExtension] using!
     Functor.descOfIsLeftKanExtension_fac_app
       (F ⊗ G).functor (η F G) _
       ((tensor C).pointwiseLeftKanExtensionUnit (F.functor ⊠ G.functor)) (x, y)
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma ι_comp_isoPointwiseLeftKanExtension_inv (F G : C ⊛⥤ V) (x y : C) :
     Limits.colimit.ι
@@ -209,7 +215,7 @@ def νNatTrans :
 
 open LawfulDayConvolutionMonoidalCategoryStruct in
 instance : (𝟙_ (C ⊛⥤ V)).functor.IsLeftKanExtension (νNatTrans C V) :=
-  isPointwiseLeftKanExtensionUnitUnit C V (C ⊛⥤ V)|>.isLeftKanExtension
+  isPointwiseLeftKanExtensionUnitUnit C V (C ⊛⥤ V) |>.isLeftKanExtension
 
 lemma unit_hom_ext {F : C ⊛⥤ V} {α β : 𝟙_ (C ⊛⥤ V) ⟶ F}
     (h : ν C V ≫ α.natTrans.app (𝟙_ C) = ν C V ≫ β.natTrans.app (𝟙_ C)) :

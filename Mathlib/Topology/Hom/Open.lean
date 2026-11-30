@@ -3,7 +3,9 @@ Copyright (c) 2022 Yaël Dillies. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yaël Dillies
 -/
-import Mathlib.Topology.ContinuousMap.Basic
+module
+
+public import Mathlib.Topology.ContinuousMap.Basic
 
 /-!
 # Continuous open maps
@@ -21,6 +23,8 @@ be satisfied by itself and all stricter types.
 
 * `ContinuousOpenMapClass`
 -/
+
+@[expose] public section
 
 
 open Function
@@ -43,14 +47,16 @@ class ContinuousOpenMapClass (F : Type*) (α β : outParam Type*) [TopologicalSp
   [TopologicalSpace β] [FunLike F α β] : Prop extends ContinuousMapClass F α β where
   map_open (f : F) : IsOpenMap f
 
-end
-
 export ContinuousOpenMapClass (map_open)
 
-instance [TopologicalSpace α] [TopologicalSpace β] [FunLike F α β]
-    [ContinuousOpenMapClass F α β] :
-    CoeTC F (α →CO β) :=
-  ⟨fun f => ⟨f, map_open f⟩⟩
+/-- Turn a bundled morphism with a `ContinuousOpenMapClass` instance
+into a `ContinuousOpenMap`. -/
+def ContinuousOpenMap.ofClass [TopologicalSpace α] [TopologicalSpace β] [FunLike F α β]
+    [ContinuousOpenMapClass F α β] (f : F) : α →CO β :=
+  { ContinuousMap.ofClass f with
+    map_open' := map_open f }
+
+end
 
 /-! ### Continuous open maps -/
 
@@ -59,9 +65,10 @@ namespace ContinuousOpenMap
 
 variable [TopologicalSpace α] [TopologicalSpace β] [TopologicalSpace γ] [TopologicalSpace δ]
 
+@[macro_inline]
 instance instFunLike : FunLike (α →CO β) α β where
   coe f := f.toFun
-  coe_injective' f g h := by
+  coe_injective f g h := by
     obtain ⟨⟨_, _⟩, _⟩ := f
     obtain ⟨⟨_, _⟩, _⟩ := g
     congr
@@ -69,6 +76,10 @@ instance instFunLike : FunLike (α →CO β) α β where
 instance : ContinuousOpenMapClass (α →CO β) α β where
   map_continuous f := f.continuous_toFun
   map_open f := f.map_open'
+
+@[simp]
+protected theorem coe_ofClass [FunLike F α β] [ContinuousOpenMapClass F α β] (f : F) :
+    ⇑(ofClass f) = f := rfl
 
 theorem toFun_eq_coe {f : α →CO β} : f.toFun = (f : α → β) :=
   rfl
@@ -84,7 +95,7 @@ theorem ext {f g : α →CO β} (h : ∀ a, f a = g a) : f = g :=
 /-- Copy of a `ContinuousOpenMap` with a new `ContinuousMap` equal to the old one. Useful to fix
 definitional equalities. -/
 protected def copy (f : α →CO β) (f' : α → β) (h : f' = f) : α →CO β :=
-  ⟨f.toContinuousMap.copy f' <| h, h.symm.subst f.map_open'⟩
+  ⟨f.toContinuousMap.copy f' h, h.symm.subst f.map_open'⟩
 
 @[simp]
 theorem coe_copy (f : α →CO β) (f' : α → β) (h : f' = f) : ⇑(f.copy f' h) = f' :=

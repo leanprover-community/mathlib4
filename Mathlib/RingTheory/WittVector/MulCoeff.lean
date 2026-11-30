@@ -3,8 +3,14 @@ Copyright (c) 2022 Robert Y. Lewis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Robert Y. Lewis, Heather Macbeth
 -/
+module
+
+public import Mathlib.RingTheory.WittVector.Truncated
+
 import Mathlib.Algebra.MvPolynomial.Supported
-import Mathlib.RingTheory.WittVector.Truncated
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Leading terms of Witt vector multiplication
@@ -22,8 +28,9 @@ that needs to happen in characteristic 0.
 
 * `WittVector.nth_mul_coeff`: expresses the coefficient of a product of Witt vectors
   in terms of the previous coefficients of the multiplicands.
-
 -/
+
+@[expose] public section
 
 
 noncomputable section
@@ -52,8 +59,9 @@ def wittPolyProd (n : ℕ) : 𝕄 :=
 theorem wittPolyProd_vars (n : ℕ) : (wittPolyProd p n).vars ⊆ univ ×ˢ range (n + 1) := by
   rw [wittPolyProd]
   apply Subset.trans (vars_mul _ _)
-  refine union_subset ?_ ?_ <;>
-  · refine Subset.trans (vars_rename _ _) ?_
+  refine union_subset ?_ ?_
+  all_goals
+    refine Subset.trans (vars_rename _ _) ?_
     simp [wittPolynomial_vars, image_subset_iff]
 
 /-- The "remainder term" of `WittVector.wittPolyProd`. See `mul_polyOfInterest_aux2`. -/
@@ -90,8 +98,9 @@ def remainder (n : ℕ) : 𝕄 :=
 theorem remainder_vars (n : ℕ) : (remainder p n).vars ⊆ univ ×ˢ range (n + 1) := by
   rw [remainder]
   apply Subset.trans (vars_mul _ _)
-  refine union_subset ?_ ?_ <;>
-  · refine Subset.trans (vars_sum_subset _ _) ?_
+  refine union_subset ?_ ?_
+  all_goals
+    refine Subset.trans (vars_sum_subset _ _) ?_
     rw [biUnion_subset]
     intro x hx
     rw [rename_monomial, vars_monomial, Finsupp.mapDomain_single]
@@ -118,9 +127,8 @@ theorem mul_polyOfInterest_aux1 (n : ℕ) :
       rw [Finsupp.support_eq_singleton]
       simp only [and_true, Finsupp.single_eq_same, Ne]
       exact pow_ne_zero _ hp.out.ne_zero
-    simp only [bind₁_monomial, hsupp, Int.cast_natCast, prod_singleton, eq_intCast,
-      Finsupp.single_eq_same, Int.cast_pow]
-  · simp only [map_mul, bind₁_X_right]
+    rw [aeval_monomial, Finsupp.prod_single_index (by simp), map_pow, map_natCast]
+  · simp only [map_mul, aeval_X]
 
 theorem mul_polyOfInterest_aux2 (n : ℕ) :
     (p : 𝕄) ^ n * wittMul p n + wittPolyProdRemainder p n = wittPolyProd p n := by
@@ -230,22 +238,17 @@ theorem nth_mul_coeff' (n : ℕ) :
       (x * y).coeff (n + 1) - y.coeff (n + 1) * x.coeff 0 ^ p ^ (n + 1) -
         x.coeff (n + 1) * y.coeff 0 ^ p ^ (n + 1) := by
   simp only [← peval_polyOfInterest']
-  obtain ⟨f₀, hf₀⟩ := exists_restrict_to_vars k (polyOfInterest_vars p n)
-  have : ∀ (a : Multiset (Fin 2)) (b : Multiset ℕ), a ×ˢ b = a.product b := fun a b => rfl
+  obtain ⟨f₀, hf₀⟩ := exists_restrict_to_vars (s := SetLike.coe (univ ×ˢ range (n + 1))) k
+    (polyOfInterest_vars p n)
   let f : TruncatedWittVector p (n + 1) k → TruncatedWittVector p (n + 1) k → k := by
     intro x y
     apply f₀
     rintro ⟨a, ha⟩
     apply Function.uncurry ![x, y]
-    simp_rw [product_val, this, range_val, Multiset.range_succ] at ha
-    let S : Set (Fin 2 × ℕ) := (fun a => a.2 = n ∨ a.2 < n)
-    have ha' : a ∈ S := by
-      convert ha
-      dsimp [S]
-      congr!
-      simp
+    let S : Set (Fin 2 × ℕ) := { a | a.2 = n ∨ a.2 < n }
+    have ha' : a ∈ S := by grind
     refine ⟨a.fst, ⟨a.snd, ?_⟩⟩
-    obtain ⟨ha, ha⟩ := ha' <;> omega
+    obtain ⟨ha, ha⟩ := ha' <;> lia
   use f
   intro x y
   dsimp [f, peval]

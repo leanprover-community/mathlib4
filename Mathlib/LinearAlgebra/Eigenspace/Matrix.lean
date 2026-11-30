@@ -3,26 +3,31 @@ Copyright (c) 2024 Jon Bannon. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jon Bannon, Jireh Loreaux
 -/
+module
 
-import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
-
 # Eigenvalues, Eigenvectors and Spectrum for Matrices
 
 This file collects results about eigenvectors, eigenvalues and spectrum specific to matrices
 over a nontrivial commutative ring, nontrivial commutative ring without zero divisors, or field.
 
 ## Tags
-eigenspace, eigenvector, eigenvalue, spectrum, matrix
 
+eigenspace, eigenvector, eigenvalue, spectrum, matrix
 -/
 
-section SpectrumDiagonal
+public section
+
+open Matrix Module End
 
 variable {R n M : Type*} [DecidableEq n] [Fintype n]
 
-open Matrix Module End
+section SpectrumDiagonal
 
 section NontrivialCommRing
 
@@ -34,13 +39,24 @@ lemma hasEigenvector_toLin_diagonal (d : n → R) (i : n) (b : Basis n R M) :
   ⟨mem_eigenspace_iff.mpr <| by simp [diagonal], Basis.ne_zero b i⟩
 
 /-- Standard basis vectors are eigenvectors of any associated diagonal linear operator. -/
+lemma hasEigenvector_mulVecLin_diagonal (d : n → R) (i : n) :
+    HasEigenvector (diagonal d).mulVecLin (d i) (Pi.single i 1) := by
+  simpa [toLin_eq_toLin'] using hasEigenvector_toLin_diagonal d i (Pi.basisFun R n)
+
+@[deprecated hasEigenvector_mulVecLin_diagonal +typeChanged (since := "2026-11-25")]
 lemma hasEigenvector_toLin'_diagonal (d : n → R) (i : n) :
-    HasEigenvector (toLin' (diagonal d)) (d i) (Pi.basisFun R n i)  :=
-  hasEigenvector_toLin_diagonal _ _ (Pi.basisFun R n)
+    HasEigenvector (toLin' (diagonal d)) (d i) (Pi.basisFun R n i) := by
+  simpa using hasEigenvector_mulVecLin_diagonal d i
+
+end NontrivialCommRing
+
+section Domain
+
+variable [CommRing R] [IsDomain R] [AddCommGroup M] [Module R M]
 
 /-- Eigenvalues of a diagonal linear operator are the diagonal entries. -/
-lemma hasEigenvalue_toLin_diagonal_iff (d : n → R) {μ : R} [NoZeroSMulDivisors R M]
-    (b : Basis n R M) : HasEigenvalue (toLin b b (diagonal d)) μ ↔ ∃ i, d i = μ := by
+lemma hasEigenvalue_toLin_diagonal_iff [IsTorsionFree R M] (d : n → R) {μ : R} (b : Basis n R M) :
+    HasEigenvalue (toLin b b (diagonal d)) μ ↔ ∃ i, d i = μ := by
   have (i : n) : HasEigenvalue (toLin b b (diagonal d)) (d i) :=
     hasEigenvalue_of_hasEigenvector <| hasEigenvector_toLin_diagonal d i b
   constructor
@@ -63,15 +79,28 @@ lemma hasEigenvalue_toLin_diagonal_iff (d : n → R) {μ : R} [NoZeroSMulDivisor
 
 /-- Eigenvalues of a diagonal linear operator with respect to standard basis
 are the diagonal entries. -/
-lemma hasEigenvalue_toLin'_diagonal_iff [NoZeroDivisors R] (d : n → R) {μ : R} :
-    HasEigenvalue (toLin' (diagonal d)) μ ↔ (∃ i, d i = μ) :=
+lemma hasEigenvalue_mulVecLin_diagonal_iff (d : n → R) {μ : R} :
+    HasEigenvalue (diagonal d).mulVecLin μ ↔ (∃ i, d i = μ) :=
   hasEigenvalue_toLin_diagonal_iff _ <| Pi.basisFun R n
 
-end NontrivialCommRing
+@[deprecated hasEigenvalue_mulVecLin_diagonal_iff +typeChanged (since := "2026-11-25")]
+lemma hasEigenvalue_toLin'_diagonal_iff (d : n → R) {μ : R} :
+    HasEigenvalue (toLin' (diagonal d)) μ ↔ (∃ i, d i = μ) :=
+  hasEigenvalue_mulVecLin_diagonal_iff d
+
+end Domain
 
 namespace Matrix
 
 variable [CommRing R] [AddCommGroup M] [Module R M] (d : n → R) {μ : R} (b : Basis n R M)
+
+omit [DecidableEq n] in
+lemma _root_.Module.End.HasEigenvalue.nonempty
+    {A : Matrix n n R} {μ : R} (hμ : HasEigenvalue A.mulVecLin μ) :
+    Nonempty n := by
+  rw [hasEigenvalue_iff] at hμ
+  contrapose! hμ
+  exact Submodule.eq_bot_of_subsingleton
 
 @[simp]
 lemma iSup_eigenspace_toLin_diagonal_eq_top :
@@ -80,14 +109,17 @@ lemma iSup_eigenspace_toLin_diagonal_eq_top :
   exact Submodule.mem_iSup_of_mem (d j) <| by simp [diagonal_apply]
 
 @[simp]
-lemma iSup_eigenspace_toLin'_diagonal_eq_top :
-    ⨆ μ, eigenspace (diagonal d).toLin' μ = ⊤ :=
+lemma iSup_eigenspace_mulVecLin_diagonal_eq_top :
+    ⨆ μ, eigenspace (diagonal d).mulVecLin μ = ⊤ :=
   iSup_eigenspace_toLin_diagonal_eq_top d <| Pi.basisFun R n
 
-variable [IsDomain R]
+@[deprecated iSup_eigenspace_mulVecLin_diagonal_eq_top +typeChanged (since := "2026-11-25")]
+lemma iSup_eigenspace_toLin'_diagonal_eq_top :
+    ⨆ μ, eigenspace (diagonal d).toLin' μ = ⊤ :=
+  iSup_eigenspace_mulVecLin_diagonal_eq_top d
 
 @[simp]
-lemma maxGenEigenspace_toLin_diagonal_eq_eigenspace :
+lemma maxGenEigenspace_toLin_diagonal_eq_eigenspace [IsDomain R] :
     maxGenEigenspace ((diagonal d).toLin b b) μ = eigenspace ((diagonal d).toLin b b) μ := by
   refine le_antisymm (fun x hx ↦ ?_) eigenspace_le_maxGenEigenspace
   obtain ⟨k, hk⟩ := (mem_maxGenEigenspace _ _ _).mp hx
@@ -99,13 +131,42 @@ lemma maxGenEigenspace_toLin_diagonal_eq_eigenspace :
   have aux (j : n) : (b.repr x j * d j) • b j = μ • (b.repr x j • b j) := by
     rcases hk j with hj | hj
     · simp [hj]
-    · rw [← hj.1, mul_comm, MulAction.mul_smul]
+    · rw [← hj.1, mul_comm, mul_smul]
   simp [toLin_apply, mulVec_eq_sum, diagonal_apply, aux, ← Finset.smul_sum]
 
 @[simp]
-lemma maxGenEigenspace_toLin'_diagonal_eq_eigenspace :
-    maxGenEigenspace (diagonal d).toLin' μ = eigenspace (diagonal d).toLin' μ :=
+lemma maxGenEigenspace_mulVecLin_diagonal_eq_eigenspace [IsDomain R] :
+    maxGenEigenspace (diagonal d).mulVecLin μ = eigenspace (diagonal d).mulVecLin μ :=
   maxGenEigenspace_toLin_diagonal_eq_eigenspace d <| Pi.basisFun R n
+
+@[deprecated maxGenEigenspace_mulVecLin_diagonal_eq_eigenspace +typeChanged
+  (since := "2026-11-25")]
+lemma maxGenEigenspace_toLin'_diagonal_eq_eigenspace [IsDomain R] :
+    maxGenEigenspace (diagonal d).toLin' μ = eigenspace (diagonal d).toLin' μ :=
+  maxGenEigenspace_mulVecLin_diagonal_eq_eigenspace d
+
+@[simp]
+theorem _root_.LinearMap.spectrum_toMatrix (f : M →ₗ[R] M) (b : Basis n R M) :
+    spectrum R (f.toMatrix b b) = spectrum R f :=
+  AlgEquiv.spectrum_eq (LinearMap.toMatrixAlgEquiv b) f
+
+@[simp]
+theorem _root_.LinearMap.spectrum_toMatrix' (f : (n → R) →ₗ[R] (n → R)) :
+    spectrum R f.toMatrix' = spectrum R f :=
+  AlgEquiv.spectrum_eq LinearMap.toMatrixAlgEquiv' f
+
+@[simp]
+theorem spectrum_toLin (A : Matrix n n R) (b : Basis n R M) :
+    spectrum R (A.toLin b b) = spectrum R A :=
+  AlgEquiv.spectrum_eq (Matrix.toLinAlgEquiv b) A
+
+@[simp]
+theorem spectrum_mulVecLin (A : Matrix n n R) : spectrum R A.mulVecLin = spectrum R A :=
+  AlgEquiv.spectrum_eq Matrix.toLinAlgEquiv' A
+
+@[deprecated spectrum_mulVecLin +typeChanged (since := "2026-11-25")]
+theorem spectrum_toLin' (A : Matrix n n R) : spectrum R A.toLin' = spectrum R A :=
+  spectrum_mulVecLin A
 
 end Matrix
 
@@ -114,6 +175,6 @@ end Matrix
     spectrum R (diagonal d) = Set.range d := by
   ext μ
   rw [← AlgEquiv.spectrum_eq (toLinAlgEquiv <| Pi.basisFun R n), ← hasEigenvalue_iff_mem_spectrum]
-  exact hasEigenvalue_toLin'_diagonal_iff d
+  exact hasEigenvalue_mulVecLin_diagonal_iff d
 
 end SpectrumDiagonal

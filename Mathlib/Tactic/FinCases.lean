@@ -3,9 +3,14 @@ Copyright (c) 2022 Hanting Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kim Morrison, Hanting Zhang
 -/
-import Mathlib.Tactic.Core
-import Mathlib.Lean.Expr.Basic
-import Mathlib.Data.Fintype.Basic
+module
+
+public meta import Mathlib.Lean.Expr.Basic
+public meta import Mathlib.Tactic.Core
+public meta import Mathlib.Tactic.ToDual
+public import Mathlib.Data.Fintype.Defs
+
+import Mathlib.Data.Finset.Attr
 
 /-!
 # The `fin_cases` tactic.
@@ -17,6 +22,8 @@ or a hypothesis of the form `h : A`, where `[Fintype A]` is available,
 separate cases for each possible value.
 -/
 
+public meta section
+
 open Lean.Meta
 
 namespace Lean.Elab.Tactic
@@ -26,7 +33,7 @@ return `some α`, otherwise `none`. -/
 def getMemType {m : Type → Type} [Monad m] [MonadError m] (e : Expr) : m (Option Expr) := do
   match e.getAppFnArgs with
   | (``Membership.mem, #[_, type, _, _, _]) =>
-    match type.getAppFnArgs with
+    match type.cleanupAnnotations.getAppFnArgs with
     | (``List, #[α])     => return α
     | (``Multiset, #[α]) => return α
     | (``Finset, #[α])   => return α

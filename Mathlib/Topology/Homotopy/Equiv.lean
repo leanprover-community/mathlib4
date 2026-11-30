@@ -3,10 +3,11 @@ Copyright (c) 2021 Shing Tak Lam. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shing Tak Lam
 -/
-import Mathlib.Topology.Homotopy.Basic
+module
+
+public import Mathlib.Topology.Homotopy.Basic
 
 /-!
-
 # Homotopy equivalences between topological spaces
 
 In this file, we define homotopy equivalences between topological spaces `X` and `Y` as a pair of
@@ -21,8 +22,9 @@ to `ContinuousMap.id`.
 
 We introduce the notation `X ≃ₕ Y` for `ContinuousMap.HomotopyEquiv X Y` in the `ContinuousMap`
 locale.
-
 -/
+
+@[expose] public section
 
 universe u v w x
 
@@ -37,11 +39,11 @@ are both homotopic to corresponding identity maps.
 -/
 @[ext]
 structure HomotopyEquiv (X : Type u) (Y : Type v) [TopologicalSpace X] [TopologicalSpace Y] where
-  /-- The forward map of an homotopy.
+  /-- The forward map of a homotopy.
 
   Do NOT use directly. Use the coercion instead. -/
   toFun : C(X, Y)
-  /-- The backward map of an homotopy.
+  /-- The backward map of a homotopy.
 
   Do NOT use `e.invFun` directly. Use the coercion of `e.symm` instead. -/
   invFun : C(Y, X)
@@ -69,8 +71,8 @@ namespace Homeomorph
 /-- Any homeomorphism is a homotopy equivalence.
 -/
 def toHomotopyEquiv (h : X ≃ₜ Y) : X ≃ₕ Y where
-  toFun := h
-  invFun := h.symm
+  toFun := h.toContinuousMap
+  invFun := h.symm.toContinuousMap
   left_inv := by rw [symm_comp_toContinuousMap]
   right_inv := by rw [toContinuousMap_comp_symm]
 

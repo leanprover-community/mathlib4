@@ -3,7 +3,9 @@ Copyright (c) 2022 Jireh Loreaux. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jireh Loreaux
 -/
-import Mathlib.Topology.ContinuousMap.Basic
+module
+
+public import Mathlib.Topology.ContinuousMap.Basic
 
 /-!
 # Cocompact continuous maps
@@ -11,6 +13,8 @@ import Mathlib.Topology.ContinuousMap.Basic
 The type of *cocompact continuous maps* are those which tend to the cocompact filter on the
 codomain along the cocompact filter on the domain. When the domain and codomain are Hausdorff, this
 is equivalent to many other conditions, including that preimages of compact sets are compact. -/
+
+@[expose] public section
 
 
 universe u v w
@@ -44,26 +48,19 @@ class CocompactMapClass (F : Type*) (α β : outParam Type*) [TopologicalSpace �
   /-- The cocompact filter on `α` tends to the cocompact filter on `β` under the function -/
   cocompact_tendsto (f : F) : Tendsto f (cocompact α) (cocompact β)
 
-end
+export CocompactMapClass (cocompact_tendsto)
 
-namespace CocompactMapClass
-
-variable {F α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
-variable [FunLike F α β] [CocompactMapClass F α β]
-
-/-- Turn an element of a type `F` satisfying `CocompactMapClass F α β` into an actual
-`CocompactMap`. This is declared as the default coercion from `F` to `CocompactMap α β`. -/
-@[coe]
-def toCocompactMap (f : F) : CocompactMap α β :=
-  { (f : C(α, β)) with
+/-- Turn a bundled morphism with a `CocompactMapClass` instance into a `CocompactMap`. -/
+def CocompactMap.ofClass {F α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
+    [FunLike F α β] [CocompactMapClass F α β] (f : F) :
+    CocompactMap α β :=
+  { ContinuousMap.ofClass f with
     cocompact_tendsto' := cocompact_tendsto f }
 
-instance : CoeTC F (CocompactMap α β) :=
-  ⟨toCocompactMap⟩
+@[deprecated (since := "2026-11-25")] alias CocompactMapClass.toCocompactMap :=
+  CocompactMap.ofClass
 
-end CocompactMapClass
-
-export CocompactMapClass (cocompact_tendsto)
+end
 
 namespace CocompactMap
 
@@ -72,9 +69,10 @@ section Basics
 variable {α β γ δ : Type*} [TopologicalSpace α] [TopologicalSpace β] [TopologicalSpace γ]
   [TopologicalSpace δ]
 
+@[macro_inline]
 instance : FunLike (CocompactMap α β) α β where
   coe f := f.toFun
-  coe_injective' f g h := by
+  coe_injective f g h := by
     obtain ⟨⟨_, _⟩, _⟩ := f
     obtain ⟨⟨_, _⟩, _⟩ := g
     congr
@@ -82,6 +80,10 @@ instance : FunLike (CocompactMap α β) α β where
 instance : CocompactMapClass (CocompactMap α β) α β where
   map_continuous f := f.continuous_toFun
   cocompact_tendsto f := f.cocompact_tendsto'
+
+@[simp]
+protected theorem coe_ofClass {F : Type*} [FunLike F α β] [CocompactMapClass F α β] (f : F) :
+    ⇑(ofClass f) = f := rfl
 
 @[simp]
 theorem coe_toContinuousMap {f : CocompactMap α β} : (f.toContinuousMap : α → β) = f :=
@@ -133,7 +135,7 @@ instance : Inhabited (CocompactMap α α) :=
 
 /-- The composition of cocompact continuous maps, as a cocompact continuous map. -/
 def comp (f : CocompactMap β γ) (g : CocompactMap α β) : CocompactMap α γ :=
-  ⟨f.toContinuousMap.comp g, (cocompact_tendsto f).comp (cocompact_tendsto g)⟩
+  ⟨f.toContinuousMap.comp g.toContinuousMap, (cocompact_tendsto f).comp (cocompact_tendsto g)⟩
 
 @[simp]
 theorem coe_comp (f : CocompactMap β γ) (g : CocompactMap α β) : ⇑(comp f g) = f ∘ g :=
@@ -194,7 +196,7 @@ def Homeomorph.toCocompactMap {α β : Type*} [TopologicalSpace α] [Topological
   continuous_toFun := f.continuous
   cocompact_tendsto' := by
     refine CocompactMap.tendsto_of_forall_preimage fun K hK => ?_
-    have := K.preimage_equiv_eq_image_symm f.toEquiv
+    have := f.toEquiv.image_symm_eq_preimage K
     simp only [coe_toEquiv] at this
-    rw [this]
+    rw [← this]
     exact hK.image f.symm.continuous

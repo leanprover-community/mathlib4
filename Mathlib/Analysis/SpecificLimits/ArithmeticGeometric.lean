@@ -3,7 +3,12 @@ Copyright (c) 2025 Rémy Degenne. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rémy Degenne
 -/
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Arithmetic-geometric sequences
@@ -25,10 +30,13 @@ An arithmetic-geometric sequence is a sequence defined by the recurrence relatio
   `b / (1 - a)` as `n` tends to `+∞`.
 * `arithGeom_strictMono`: if `1 < a` and `b / (1 - a) < u₀`, then `arithGeom a b u₀` is strictly
   monotone.
-
 -/
 
-open Filter Topology
+@[expose] public section
+
+open Filter
+
+open scoped Topology
 
 variable {R : Type*} {a b u₀ : R}
 
@@ -79,9 +87,7 @@ lemma arithGeom_eq' (ha : a ≠ 1) :
 lemma arithGeom_same_eq_mul_div' (ha : a ≠ 1) (n : ℕ) :
     arithGeom a b b n = b * (1 - a ^ (n + 1)) / (1 - a) := by
   rw [arithGeom_eq ha n]
-  have : 1 - a ≠ 0 := sub_ne_zero.mpr ha.symm
-  field_simp
-  ring
+  field [sub_ne_zero.mpr ha.symm]
 
 lemma arithGeom_same_eq_mul_div (ha : a ≠ 1) (n : ℕ) :
     arithGeom a b b n = b * (a ^ (n + 1) - 1) / (a - 1) := by
@@ -91,7 +97,6 @@ lemma arithGeom_same_eq_mul_div (ha : a ≠ 1) (n : ℕ) :
 lemma arithGeom_zero_eq_mul_div' (ha : a ≠ 1) (n : ℕ) :
     arithGeom a b 0 n = b * (1 - a ^ n) / (1 - a) := by
   rw [arithGeom_eq ha n]
-  field_simp
   ring
 
 lemma arithGeom_zero_eq_mul_div (ha : a ≠ 1) (n : ℕ) :

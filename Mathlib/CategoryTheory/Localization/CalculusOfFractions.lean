@@ -3,7 +3,9 @@ Copyright (c) 2023 Joël Riou. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joël Riou
 -/
-import Mathlib.CategoryTheory.Localization.Opposite
+module
+
+public import Mathlib.CategoryTheory.Localization.Opposite
 
 /-!
 # Calculus of fractions
@@ -23,12 +25,13 @@ Similar results are obtained when `W` has a right calculus of fractions.
 ## References
 
 * [P. Gabriel, M. Zisman, *Calculus of fractions and homotopy theory*][gabriel-zisman-1967]
-
 -/
+
+@[expose] public section
 
 namespace CategoryTheory
 
-variable {C D : Type*} [Category C] [Category D]
+variable {C D : Type*} [Category* C] [Category* D]
 
 open Category
 
@@ -51,16 +54,20 @@ namespace LeftFraction
 variable (W : MorphismProperty C) {X Y : C}
 
 /-- The left fraction from `X` to `Y` given by a morphism `f : X ⟶ Y`. -/
-@[simps]
+@[simps, implicit_reducible]
 def ofHom (f : X ⟶ Y) [W.ContainsIdentities] :
     W.LeftFraction X Y := mk f (𝟙 Y) (W.id_mem Y)
 
 variable {W}
 
 /-- The left fraction from `X` to `Y` given by a morphism `s : Y ⟶ X` such that `W s`. -/
-@[simps]
+@[simps, implicit_reducible]
 def ofInv (s : Y ⟶ X) (hs : W s) :
     W.LeftFraction X Y := mk (𝟙 X) s hs
+
+instance {L : C ⥤ D} [L.IsLocalization W] (z : W.LeftFraction X Y) :
+    IsIso (L.map z.s) :=
+  Localization.inverts L W _ z.hs
 
 /-- If `φ : W.LeftFraction X Y` and `L` is a functor which inverts `W`, this is the
 induced morphism `L.obj X ⟶ L.obj Y` -/
@@ -72,7 +79,7 @@ noncomputable def map (φ : W.LeftFraction X Y) (L : C ⥤ D) (hL : W.IsInverted
 @[reassoc (attr := simp)]
 lemma map_comp_map_s (φ : W.LeftFraction X Y) (L : C ⥤ D) (hL : W.IsInvertedBy L) :
     φ.map L hL ≫ L.map φ.s = L.map φ.f := by
-  letI := hL _ φ.hs
+  let := hL _ φ.hs
   simp [map]
 
 variable (W)
@@ -84,13 +91,13 @@ lemma map_ofHom (f : X ⟶ Y) (L : C ⥤ D) (hL : W.IsInvertedBy L) [W.ContainsI
 @[reassoc (attr := simp)]
 lemma map_ofInv_hom_id (s : Y ⟶ X) (hs : W s) (L : C ⥤ D) (hL : W.IsInvertedBy L) :
     (ofInv s hs).map L hL ≫ L.map s = 𝟙 _ := by
-  letI := hL _ hs
+  let := hL _ hs
   simp [map]
 
 @[reassoc (attr := simp)]
 lemma map_hom_ofInv_id (s : Y ⟶ X) (hs : W s) (L : C ⥤ D) (hL : W.IsInvertedBy L) :
     L.map s ≫ (ofInv s hs).map L hL = 𝟙 _ := by
-  letI := hL _ hs
+  let := hL _ hs
   simp [map]
 
 variable {W}
@@ -119,16 +126,20 @@ variable (W : MorphismProperty C)
 variable {X Y : C}
 
 /-- The right fraction from `X` to `Y` given by a morphism `f : X ⟶ Y`. -/
-@[simps]
+@[simps, implicit_reducible]
 def ofHom (f : X ⟶ Y) [W.ContainsIdentities] :
     W.RightFraction X Y := mk (𝟙 X) (W.id_mem X) f
 
 variable {W}
 
 /-- The right fraction from `X` to `Y` given by a morphism `s : Y ⟶ X` such that `W s`. -/
-@[simps]
+@[simps, implicit_reducible]
 def ofInv (s : Y ⟶ X) (hs : W s) :
     W.RightFraction X Y := mk s hs (𝟙 Y)
+
+instance {L : C ⥤ D} [L.IsLocalization W] (z : W.RightFraction X Y) :
+    IsIso (L.map z.s) :=
+  Localization.inverts L W _ z.hs
 
 /-- If `φ : W.RightFraction X Y` and `L` is a functor which inverts `W`, this is the
 induced morphism `L.obj X ⟶ L.obj Y` -/
@@ -140,7 +151,7 @@ noncomputable def map (φ : W.RightFraction X Y) (L : C ⥤ D) (hL : W.IsInverte
 @[reassoc (attr := simp)]
 lemma map_s_comp_map (φ : W.RightFraction X Y) (L : C ⥤ D) (hL : W.IsInvertedBy L) :
     L.map φ.s ≫ φ.map L hL = L.map φ.f := by
-  letI := hL _ φ.hs
+  let := hL _ φ.hs
   simp [map]
 
 variable (W)
@@ -153,13 +164,13 @@ lemma map_ofHom (f : X ⟶ Y) (L : C ⥤ D) (hL : W.IsInvertedBy L) [W.ContainsI
 @[reassoc (attr := simp)]
 lemma map_ofInv_hom_id (s : Y ⟶ X) (hs : W s) (L : C ⥤ D) (hL : W.IsInvertedBy L) :
     (ofInv s hs).map L hL ≫ L.map s = 𝟙 _ := by
-  letI := hL _ hs
+  let := hL _ hs
   simp [map]
 
 @[reassoc (attr := simp)]
 lemma map_hom_ofInv_id (s : Y ⟶ X) (hs : W s) (L : C ⥤ D) (hL : W.IsInvertedBy L) :
     L.map s ≫ (ofInv s hs).map L hL = 𝟙 _ := by
-  letI := hL _ hs
+  let := hL _ hs
   simp [map]
 
 variable {W}
@@ -248,7 +259,7 @@ lemma trans {X Y : C} {z₁ z₂ z₃ : W.LeftFraction X Y}
   obtain ⟨⟨v₄, v₅, hv₅⟩, fac⟩ := HasLeftCalculusOfFractions.exists_leftFraction
     (RightFraction.mk (z₁.s ≫ t₁) ht (z₃.s ≫ u₃))
   simp only [Category.assoc] at fac
-  have eq : z₂.s ≫ u₂ ≫ v₅  = z₂.s ≫ t₂ ≫ v₄ := by
+  have eq : z₂.s ≫ u₂ ≫ v₅ = z₂.s ≫ t₂ ≫ v₄ := by
     simpa only [← reassoc_of% hsu, reassoc_of% hst] using fac
   obtain ⟨Z₇, w, hw, fac'⟩ := HasLeftCalculusOfFractions.ext _ _ _ z₂.hs eq
   simp only [Category.assoc] at fac'
@@ -305,6 +316,7 @@ lemma comp₀_rel [W.HasLeftCalculusOfFractions]
 variable (W) in
 /-- The morphisms in the constructed localized category for a morphism property `W`
 that has left calculus of fractions are equivalence classes of left fractions. -/
+@[implicit_reducible]
 def Localization.Hom (X Y : C) :=
   Quot (LeftFractionRel : W.LeftFraction X Y → W.LeftFraction X Y → Prop)
 
@@ -435,14 +447,12 @@ noncomputable instance : Category (Localization W) where
   comp_id := by
     rintro (X Y : C) f
     obtain ⟨z, rfl⟩ := Hom.mk_surjective f
-    change (Hom.mk z).comp (Hom.mk (ofHom W (𝟙 Y))) = Hom.mk z
     rw [Hom.comp_eq, comp_eq z (ofHom W (𝟙 Y)) (ofInv z.s z.hs) (by simp)]
     dsimp [comp₀]
     simp only [comp_id, id_comp]
   id_comp := by
     rintro (X Y : C) f
     obtain ⟨z, rfl⟩ := Hom.mk_surjective f
-    change (Hom.mk (ofHom W (𝟙 X))).comp (Hom.mk z) = Hom.mk z
     rw [Hom.comp_eq, comp_eq (ofHom W (𝟙 X)) z (ofHom W z.f) (by simp)]
     dsimp
     simp only [id_comp, comp_id]
@@ -451,8 +461,6 @@ noncomputable instance : Category (Localization W) where
     obtain ⟨z₁, rfl⟩ := Hom.mk_surjective f₁
     obtain ⟨z₂, rfl⟩ := Hom.mk_surjective f₂
     obtain ⟨z₃, rfl⟩ := Hom.mk_surjective f₃
-    change ((Hom.mk z₁).comp (Hom.mk z₂)).comp (Hom.mk z₃) =
-      (Hom.mk z₁).comp ((Hom.mk z₂).comp (Hom.mk z₃))
     rw [Hom.comp_eq z₁ z₂, Hom.comp_eq z₂ z₃]
     obtain ⟨z₁₂, fac₁₂⟩ := exists_leftFraction (RightFraction.mk z₁.s z₁.hs z₂.f)
     obtain ⟨z₂₃, fac₂₃⟩ := exists_leftFraction (RightFraction.mk z₂.s z₂.hs z₃.f)
@@ -469,7 +477,7 @@ noncomputable instance : Category (Localization W) where
 variable (W) in
 /-- The localization functor to the constructed localized category for a morphism property
 that has left calculus of fractions. -/
-@[simps obj]
+@[simps obj, implicit_reducible]
 noncomputable def Q : C ⥤ Localization W where
   obj X := X
   map f := Hom.mk (ofHom W f)
@@ -538,21 +546,20 @@ lemma Qiso_hom_inv_id {X Y : C} (s : X ⟶ Y) (hs : W s) :
 
 @[reassoc (attr := simp)]
 lemma Qiso_inv_hom_id {X Y : C} (s : X ⟶ Y) (hs : W s) :
-    Qinv s hs  ≫ (Q W).map s = 𝟙 _ := (Qiso s hs).inv_hom_id
+    Qinv s hs ≫ (Q W).map s = 𝟙 _ := (Qiso s hs).inv_hom_id
 
 instance {X Y : C} (s : X ⟶ Y) (hs : W s) : IsIso (Qinv s hs) :=
-  (inferInstance : IsIso (Qiso s hs).inv)
+  inferInstanceAs <| IsIso (Qiso s hs).inv
 
 section
 
-variable {E : Type*} [Category E]
+variable {E : Type*} [Category* E]
 
 /-- The image by a functor which inverts `W` of an equivalence class of left fractions. -/
 noncomputable def Hom.map {X Y : C} (f : Hom W X Y) (F : C ⥤ E) (hF : W.IsInvertedBy F) :
     F.obj X ⟶ F.obj Y :=
   Quot.lift (fun f => f.map F hF) (by
     intro a₁ a₂ ⟨Z, t₁, t₂, hst, hft, h⟩
-    dsimp
     have := hF _ h
     rw [← cancel_mono (F.map (a₁.s ≫ t₁)), F.map_comp, map_comp_map_s_assoc,
       ← F.map_comp, ← F.map_comp, hst, hft, F.map_comp,
@@ -567,12 +574,13 @@ namespace StrictUniversalPropertyFixedTarget
 variable (W)
 
 lemma inverts : W.IsInvertedBy (Q W) := fun _ _ s hs =>
-  (inferInstance : IsIso (Qiso s hs).hom)
+  inferInstanceAs <| IsIso (Qiso s hs).hom
 
 variable {W}
 
 /-- The functor `Localization W ⥤ E` that is induced by a functor `C ⥤ E` which inverts `W`,
 when `W` has a left calculus of fractions. -/
+@[implicit_reducible]
 noncomputable def lift (F : C ⥤ E) (hF : W.IsInvertedBy F) :
     Localization W ⥤ E where
   obj X := F.obj X
@@ -608,19 +616,20 @@ lemma uniq (F₁ F₂ : Localization W ⥤ E) (h : Q W ⋙ F₁ = Q W ⋙ F₂) 
     rintro (X Y : C) f
     obtain ⟨f, rfl⟩ := Hom.mk_surjective f
     rw [show Hom.mk f = homMk (mk f.f f.s f.hs) by rfl,
-      ← Q_map_comp_Qinv f.f f.s f.hs, F₁.map_comp, F₂.map_comp, assoc]
-    erw [Functor.congr_hom h f.f]
-    rw [assoc, assoc]
+      ← Q_map_comp_Qinv f.f f.s f.hs,
+      F₁.map_comp ((Q W).map f.f) (Qinv f.s f.hs),
+      F₂.map_comp_assoc ((Q W).map f.f) (Qinv f.s f.hs),
+      dsimp% Functor.congr_hom h f.f, assoc, assoc]
     congr 2
     have := inverts W _ f.hs
     rw [← cancel_epi (F₂.map ((Q W).map f.s)), ← F₂.map_comp_assoc,
-      Qiso_hom_inv_id, Functor.map_id, id_comp]
-    erw [Functor.congr_hom h.symm f.s]
-    dsimp
-    rw [assoc, assoc, eqToHom_trans_assoc, eqToHom_refl, id_comp, ← F₁.map_comp,
+      Qiso_hom_inv_id, Functor.map_id, id_comp,
+      dsimp% Functor.congr_hom h.symm f.s,
+      assoc, assoc, eqToHom_trans_assoc, eqToHom_refl, id_comp,
+      ← F₁.map_comp ((Q W).map f.s) (Qinv f.s f.hs),
       Qiso_hom_inv_id]
     dsimp
-    rw [F₁.map_id, comp_id])
+    rw [F₁.map_id Y, comp_id])
 
 end StrictUniversalPropertyFixedTarget
 
@@ -629,7 +638,7 @@ variable (W)
 open StrictUniversalPropertyFixedTarget in
 /-- The universal property of the localization for the constructed localized category
 when there is a left calculus of fractions. -/
-noncomputable def strictUniversalPropertyFixedTarget (E : Type*) [Category E] :
+noncomputable def strictUniversalPropertyFixedTarget (E : Type*) [Category* E] :
     Localization.StrictUniversalPropertyFixedTarget (Q W) W E where
   inverts := inverts W
   lift := lift
@@ -645,7 +654,6 @@ end
 
 lemma homMk_eq {X Y : C} (f : LeftFraction W X Y) :
     homMk f = f.map (Q W) (Localization.inverts _ W) := by
-  have := Localization.inverts (Q W) W f.s f.hs
   rw [← Q_map_comp_Qinv f.f f.s f.hs, ← cancel_mono ((Q W).map f.s),
     assoc, Qiso_inv_hom_id, comp_id, map_comp_map_s]
 
@@ -671,20 +679,19 @@ lemma map_eq {W} {X Y : C} (φ : W.LeftFraction X Y) (L : C ⥤ D) [L.IsLocaliza
       L.map φ.f ≫ (Localization.isoOfHom L W φ.s φ.hs).inv := rfl
 
 lemma map_compatibility {W} {X Y : C}
-    (φ : W.LeftFraction X Y) {E : Type*} [Category E]
+    (φ : W.LeftFraction X Y) {E : Type*} [Category* E]
     (L₁ : C ⥤ D) (L₂ : C ⥤ E) [L₁.IsLocalization W] [L₂.IsLocalization W] :
     (Localization.uniq L₁ L₂ W).functor.map (φ.map L₁ (Localization.inverts L₁ W)) =
       (Localization.compUniqFunctor L₁ L₂ W).hom.app X ≫
         φ.map L₂ (Localization.inverts L₂ W) ≫
         (Localization.compUniqFunctor L₁ L₂ W).inv.app Y := by
   let e := Localization.compUniqFunctor L₁ L₂ W
-  have := Localization.inverts L₂ W φ.s φ.hs
   rw [← cancel_mono (e.hom.app Y), assoc, assoc, e.inv_hom_id_app, comp_id,
     ← cancel_mono (L₂.map φ.s), assoc, assoc, map_comp_map_s, ← e.hom.naturality]
   simpa [← Functor.map_comp_assoc, map_comp_map_s] using e.hom.naturality φ.f
 
 lemma map_eq_of_map_eq {W} {X Y : C}
-    (φ₁ φ₂ : W.LeftFraction X Y) {E : Type*} [Category E]
+    (φ₁ φ₂ : W.LeftFraction X Y) {E : Type*} [Category* E]
     (L₁ : C ⥤ D) (L₂ : C ⥤ E) [L₁.IsLocalization W] [L₂.IsLocalization W]
     (h : φ₁.map L₁ (Localization.inverts L₁ W) = φ₂.map L₁ (Localization.inverts L₁ W)) :
     φ₁.map L₂ (Localization.inverts L₂ W) = φ₂.map L₂ (Localization.inverts L₂ W) := by
@@ -696,8 +703,6 @@ lemma map_comp_map_eq_map {X Y Z : C} (z₁ : W.LeftFraction X Y) (z₂ : W.Left
     (L : C ⥤ D) [L.IsLocalization W] :
     z₁.map L (Localization.inverts L W) ≫ z₂.map L (Localization.inverts L W) =
       (z₁.comp₀ z₂ z₃).map L (Localization.inverts L W) := by
-  have := Localization.inverts L W _ z₂.hs
-  have := Localization.inverts L W _ z₃.hs
   have : IsIso (L.map (z₂.s ≫ z₃.s)) := by
     rw [L.map_comp]
     infer_instance
@@ -773,9 +778,7 @@ lemma Localization.essSurj_mapArrow :
     obtain ⟨φ, hφ⟩ := Localization.exists_leftFraction L W (eX.hom ≫ f.hom ≫ eY.inv)
     refine ⟨Arrow.mk φ.f, ⟨Iso.symm ?_⟩⟩
     refine Arrow.isoMk eX.symm (eY.symm ≪≫ Localization.isoOfHom L W φ.s φ.hs) ?_
-    dsimp
-    simp only [← cancel_epi eX.hom, Iso.hom_inv_id_assoc, reassoc_of% hφ,
-      MorphismProperty.LeftFraction.map_comp_map_s]
+    simp [← cancel_epi eX.hom, reassoc_of% hφ]
 
 end
 
@@ -785,7 +788,7 @@ namespace MorphismProperty
 variable {W}
 
 /-- The right fraction in the opposite category corresponding to a left fraction. -/
-@[simps]
+@[simps, implicit_reducible]
 def LeftFraction.op {X Y : C} (φ : W.LeftFraction X Y) :
     W.op.RightFraction (Opposite.op Y) (Opposite.op X) where
   X' := Opposite.op φ.Y'
@@ -794,7 +797,7 @@ def LeftFraction.op {X Y : C} (φ : W.LeftFraction X Y) :
   f := φ.f.op
 
 /-- The left fraction in the opposite category corresponding to a right fraction. -/
-@[simps]
+@[simps, implicit_reducible]
 def RightFraction.op {X Y : C} (φ : W.RightFraction X Y) :
     W.op.LeftFraction (Opposite.op Y) (Opposite.op X) where
   Y' := Opposite.op φ.X'
@@ -803,7 +806,7 @@ def RightFraction.op {X Y : C} (φ : W.RightFraction X Y) :
   f := φ.f.op
 
 /-- The right fraction corresponding to a left fraction in the opposite category. -/
-@[simps]
+@[simps, implicit_reducible]
 def LeftFraction.unop {W : MorphismProperty Cᵒᵖ}
     {X Y : Cᵒᵖ} (φ : W.LeftFraction X Y) :
     W.unop.RightFraction (Opposite.unop Y) (Opposite.unop X) where
@@ -813,7 +816,7 @@ def LeftFraction.unop {W : MorphismProperty Cᵒᵖ}
   f := φ.f.unop
 
 /-- The left fraction corresponding to a right fraction in the opposite category. -/
-@[simps]
+@[simps, implicit_reducible]
 def RightFraction.unop {W : MorphismProperty Cᵒᵖ}
     {X Y : Cᵒᵖ} (φ : W.RightFraction X Y) :
     W.unop.LeftFraction (Opposite.unop Y) (Opposite.unop X) where

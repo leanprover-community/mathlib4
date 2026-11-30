@@ -3,9 +3,13 @@ Copyright (c) 2022 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck, David Loeffler
 -/
-import Mathlib.Algebra.Module.Submodule.Basic
-import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
-import Mathlib.Order.Filter.ZeroAndBoundedAtFilter
+module
+
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
+public import Mathlib.Order.Filter.ZeroAndBoundedAtFilter
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Bounded at infinity
@@ -15,6 +19,8 @@ For complex-valued functions on the upper half plane, this file defines the filt
 infinity. Both of which are relevant for defining modular forms.
 -/
 
+@[expose] public section
+
 open Complex Filter
 
 open scoped Topology UpperHalfPlane
@@ -23,9 +29,16 @@ noncomputable section
 
 namespace UpperHalfPlane
 
+variable {α : Type*}
+
 /-- Filter for approaching `i∞`. -/
 def atImInfty :=
   Filter.atTop.comap UpperHalfPlane.im
+
+instance : atImInfty.NeBot := by
+  refine comap_neBot_iff_frequently.mpr (Eventually.frequently ?_)
+  filter_upwards [eventually_gt_atTop 0] with t ht
+    using ⟨⟨I * t, by simp [ht]⟩, by simp⟩
 
 theorem atImInfty_basis : atImInfty.HasBasis (fun _ => True) fun i : ℝ => im ⁻¹' Set.Ici i :=
   Filter.HasBasis.comap UpperHalfPlane.im Filter.atTop_basis
@@ -34,14 +47,14 @@ theorem atImInfty_mem (S : Set ℍ) : S ∈ atImInfty ↔ ∃ A : ℝ, ∀ z : �
   simp only [atImInfty_basis.mem_iff, true_and]; rfl
 
 /-- A function `f : ℍ → α` is bounded at infinity if it is bounded along `atImInfty`. -/
-def IsBoundedAtImInfty {α : Type*} [Norm α] (f : ℍ → α) : Prop :=
+def IsBoundedAtImInfty [Norm α] (f : ℍ → α) : Prop :=
   BoundedAtFilter atImInfty f
 
 /-- A function `f : ℍ → α` is zero at infinity it is zero along `atImInfty`. -/
-def IsZeroAtImInfty {α : Type*} [Zero α] [TopologicalSpace α] (f : ℍ → α) : Prop :=
+def IsZeroAtImInfty [Zero α] [TopologicalSpace α] (f : ℍ → α) : Prop :=
   ZeroAtFilter atImInfty f
 
-theorem zero_form_isBoundedAtImInfty {α : Type*} [NormedField α] :
+theorem zero_form_isBoundedAtImInfty [NormedField α] :
     IsBoundedAtImInfty (0 : ℍ → α) :=
   const_boundedAtFilter atImInfty (0 : α)
 
@@ -53,25 +66,37 @@ def zeroAtImInftySubmodule (α : Type*) [NormedField α] : Submodule α (ℍ →
 def boundedAtImInftySubalgebra (α : Type*) [NormedField α] : Subalgebra α (ℍ → α) :=
   boundedFilterSubalgebra _ atImInfty
 
-theorem isBoundedAtImInfty_iff {α : Type*} [Norm α] {f : ℍ → α} :
+theorem isBoundedAtImInfty_iff [Norm α] {f : ℍ → α} :
     IsBoundedAtImInfty f ↔ ∃ M A : ℝ, ∀ z : ℍ, A ≤ im z → ‖f z‖ ≤ M := by
   simp [IsBoundedAtImInfty, BoundedAtFilter, Asymptotics.isBigO_iff, Filter.Eventually,
     atImInfty_mem]
 
-theorem isZeroAtImInfty_iff {α : Type*} [SeminormedAddGroup α] {f : ℍ → α} :
+theorem isZeroAtImInfty_iff [SeminormedAddGroup α] {f : ℍ → α} :
     IsZeroAtImInfty f ↔ ∀ ε : ℝ, 0 < ε → ∃ A : ℝ, ∀ z : ℍ, A ≤ im z → ‖f z‖ ≤ ε :=
   (atImInfty_basis.tendsto_iff Metric.nhds_basis_closedBall).trans <| by simp
 
-theorem IsZeroAtImInfty.isBoundedAtImInfty {α : Type*} [SeminormedAddGroup α] {f : ℍ → α}
+theorem IsZeroAtImInfty.isBoundedAtImInfty [SeminormedAddGroup α] {f : ℍ → α}
     (hf : IsZeroAtImInfty f) : IsBoundedAtImInfty f :=
   hf.boundedAtFilter
+
+@[simp] theorem isBoundedAtImInfty_neg_iff [SeminormedAddGroup α] {f : ℍ → α} :
+    IsBoundedAtImInfty (-f) ↔ IsBoundedAtImInfty f := by
+  simp [isBoundedAtImInfty_iff]
+
+alias ⟨_, IsBoundedAtImInfty.neg⟩ := isBoundedAtImInfty_neg_iff
+
+@[simp] theorem isZeroAtImInfty_neg_iff [TopologicalSpace α] [SubtractionMonoid α]
+    [ContinuousNeg α] {f : ℍ → α} : IsZeroAtImInfty (-f) ↔ IsZeroAtImInfty f :=
+  zeroAtFilter_neg_iff
+
+alias ⟨_, IsZeroAtImInfty.neg⟩ := isZeroAtImInfty_neg_iff
 
 lemma tendsto_comap_im_ofComplex :
     Tendsto ofComplex (comap Complex.im atTop) atImInfty := by
   simp only [atImInfty, tendsto_comap_iff, Function.comp_def]
   refine tendsto_comap.congr' ?_
   filter_upwards [preimage_mem_comap (Ioi_mem_atTop 0)] with z hz
-  simp only [ofComplex_apply_of_im_pos hz, ← UpperHalfPlane.coe_im, coe_mk_subtype]
+  simp [ofComplex_apply_of_im_pos hz]
 
 lemma tendsto_coe_atImInfty :
     Tendsto UpperHalfPlane.coe atImInfty (comap Complex.im atTop) := by

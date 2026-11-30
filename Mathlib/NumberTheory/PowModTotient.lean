@@ -3,7 +3,9 @@ Copyright (c) 2025 Bolton Bailey. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bolton Bailey
 -/
-import Mathlib.FieldTheory.Finite.Basic
+module
+
+public import Mathlib.FieldTheory.Finite.Basic
 
 /-!
 # Modular exponentiation with the totient function
@@ -17,19 +19,20 @@ function when the base is coprime to the modulus.
 * `pow_totient_mod`: If `x` is coprime to `n`, then the modular exponentiation
   `x ^ k % n` can be reduced to `x ^ (k % φ n) % n`.
 
-## TODOs
+## TODO
 
 - Extend to results in cases where the base is not coprime to the modulus.
 - Write a tactic or simproc that can automatically reduce exponents
   or towers of exponents using these results.
-
 -/
+
+public section
 
 namespace Nat
 
 lemma pow_totient_mod_eq_one {x n : ℕ} (hn : 1 < n) (h : x.Coprime n) :
-    (x ^ φ n) % n = 1 := by
-  exact mod_eq_of_modEq (ModEq.pow_totient h) hn
+    (x ^ φ n) % n = 1 :=
+  mod_eq_of_modEq (ModEq.pow_totient h) hn
 
 lemma pow_add_totient_mod_eq {x k n : ℕ} (hn : 1 < n) (h : x.Coprime n) :
     (x ^ (k + φ n)) % n = (x ^ k) % n := by
