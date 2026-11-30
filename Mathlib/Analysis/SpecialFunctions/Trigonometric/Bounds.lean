@@ -177,14 +177,11 @@ theorem abs_sub_sin_le_abs_sin_pow_three {x : ℝ} (hx : |x| ≤ 1) : |x - sin x
   have h₁ : |x - sin x| ≤ |x| ^ 3 / 6 := abs_sub_sin_le x
   have h₂ : 5 / 6 * |x| ≤ |sin x| := by
     linarith [abs_sub_abs_le_abs_sub x (sin x), pow_le_of_le_one (abs_nonneg x) hx three_ne_zero]
-  calc |x - sin x| ≤ |x| ^ 3 / 6 := h₁
-    _ ≤ (5 / 6 * |x|) ^ 3 := by linarith [pow_nonneg (abs_nonneg x) 3]
-    _ ≤ |sin x| ^ 3 := by gcongr
+  linarith [pow_le_pow_left₀ (by positivity) h₂ 3, pow_nonneg (abs_nonneg x) 3]
 
 theorem abs_pi_div_two_sub_add_cos_le {x : ℝ} (hx : |π / 2 - x| ≤ 1) :
     |π / 2 - (x + cos x)| ≤ |cos x| ^ 3 := by
-  have h := abs_sub_sin_le_abs_sin_pow_three hx
-  rwa [sin_pi_div_two_sub, sub_sub] at h
+  simpa only [sin_pi_div_two_sub, sub_sub] using abs_sub_sin_le_abs_sin_pow_three hx
 
 /-- The derivative of `tan x - x` is `1/(cos x)^2 - 1` away from the zeroes of cos. -/
 theorem deriv_tan_sub_id (x : ℝ) (h : cos x ≠ 0) :

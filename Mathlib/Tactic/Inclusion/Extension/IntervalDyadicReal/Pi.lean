@@ -57,23 +57,22 @@ def piDivTwo (prec : ℕ) : Interval Dyadic :=
     else .ofIntWithPrec 534514292032483373929840186580935391650 128
   let C := cos (.singleton x) (prec + 2)
   let E := C.abs.pow 3
-  roundOut (((Interval.singleton x).add C).add ⟨E.neg.lb, E.ub⟩) (prec + 1)
+  roundOut (((Interval.singleton x).add C).add (.Icc E.neg.lb E.ub)) (prec + 1)
 
 theorem piDivTwo_mem (prec : ℕ) : Real.pi / 2 ∈ piDivTwo prec := by
   rw [piDivTwo]
   extract_lets x C E
   have hx : x.toReal ∈ Interval.singleton x := Interval.mem_map_singleton x Dyadic.toReal
   have hC : Real.cos x.toReal ∈ C := cos_mem hx (prec + 2)
-  have hd : Real.pi / 2 - (x.toReal + Real.cos x.toReal) ∈
-      (⟨E.neg.lb, E.ub⟩ : Interval Dyadic) := by
+  have hd : Real.pi / 2 - (x.toReal + Real.cos x.toReal) ∈ Interval.Icc E.neg.lb E.ub := by
     have hE : |Real.cos x.toReal| ^ 3 ∈ E := pow_mem 3 (abs_mem hC)
     have hπ : |Real.pi / 2 - (x.toReal + Real.cos x.toReal)| ≤ |Real.cos x.toReal| ^ 3 := by
       have hx₁ : 1 ≤ x.toReal := by
         simpa [Dyadic.toReal] using Dyadic.toReal_le_toReal.mpr (le_max_left 1 _ : 1 ≤ x)
       have hx₂ : x.toReal ≤ 2 := by
         simpa using Dyadic.toReal_le_toReal.mpr (max_le one_le_two (min_le_left 2 _) : x ≤ 2)
-      exact Real.abs_pi_div_two_sub_add_cos_le
-        (abs_le.mpr ⟨by linarith [Real.two_le_pi], by linarith [Real.pi_le_four]⟩)
+      refine Real.abs_pi_div_two_sub_add_cos_le ?_
+      linarith [abs_sub_le_of_le_of_le Real.one_le_pi_div_two Real.pi_div_two_le_two hx₁ hx₂]
     exact Interval.mem_Icc_of_mem_Icc (abs_le.mp hπ) (neg_mem hE) hE
   rw [← add_sub_cancel (x.toReal + Real.cos x.toReal) (Real.pi / 2)]
   exact roundOut_mem (add_mem (add_mem hx hC) hd) _
