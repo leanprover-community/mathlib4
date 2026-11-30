@@ -142,4 +142,192 @@ example {W : C} (a : W ⟶ X) (b : W ⟶ Y) :
 #guard_msgs (drop error) in #check fanIsLimit_lift_1
 end
 
+/-! ### Unfolding definitions
+
+The value that a generalized projection is stuck on is unfolded, one step at a time, until the
+generalized projection computes: `myMap ≫ pullback.fst` is computed from
+`pullback.lift … ≫ pullback.fst`, and `(myIso).inv ≫ pullback.fst` from
+`(pullbackSymmetry f g).inv ≫ pullback.fst` (not from the unfolding of `pullbackSymmetry`). -/
+
+section
+variable [HasPullback f g] [HasPullback g f]
+
+noncomputable def myMap (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g] [HasPullback g f] :
+    pullback f g ⟶ pullback g f :=
+  pullback.lift (pullback.snd _ _) (pullback.fst _ _) pullback.condition.symm
+noncomputable def myIso (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g] [HasPullback g f] :
+    pullback f g ≅ pullback g f :=
+  pullbackSymmetry f g
+noncomputable def myIso' (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g] [HasPullback g f] :
+    pullback f g ≅ pullback g f :=
+  myIso f g
+
+@[simps!!]
+noncomputable def unfMap : pullback f g ⟶ pullback g f := myMap f g
+@[simps!!]
+noncomputable def unfIso : pullback f g ≅ pullback g f := myIso' f g
+@[simps!!]
+noncomputable def unfIsoMk : pullback f g ≅ pullback g f where
+  hom := myMap f g
+  inv := myMap g f
+  hom_inv_id := by ext <;> simp [myMap]
+  inv_hom_id := by ext <;> simp [myMap]
+@[simps!!]
+noncomputable def unfIsoProj : pullback f g ≅ pullback g f where
+  hom := (myIso f g).hom
+  inv := (myIso f g).inv
+-- in `h ≫ myMap f g ≫ pullback.fst g f`, the projection is stuck on `myMap f g`
+@[simps!!]
+noncomputable def unfComp (h : pullback f g ⟶ pullback f g) : pullback f g ⟶ pullback g f :=
+  h ≫ myMap f g
+-- `notUnfold` prevents unfolding
+@[simps!! (notUnfold := [``myMap])]
+noncomputable def unfNot : pullback f g ⟶ pullback g f := myMap f g
+
+variable {W : C} (a : W ⟶ X) (b : W ⟶ Y) (w : a ≫ f = b ≫ g)
+
+example : unfMap ≫ pullback.fst g f = pullback.snd f g := unfMap_fst
+example : pullback.lift a b w ≫ unfMap = pullback.lift b a w.symm := lift_unfMap a b w
+example : unfIso.inv ≫ pullback.fst f g = pullback.snd g f := unfIso_inv_fst
+example (a : W ⟶ Y) (b : W ⟶ X) (w : a ≫ g = b ≫ f) :
+    pullback.lift a b w ≫ unfIso.inv = pullback.lift b a w.symm := unfIso_lift_inv a b w
+example : unfIsoMk.hom ≫ pullback.fst g f = pullback.snd f g := unfIsoMk_hom_fst
+example : unfIsoMk.inv ≫ pullback.snd f g = pullback.fst g f := unfIsoMk_inv_snd
+example : unfIsoProj.inv ≫ pullback.fst f g = pullback.snd g f := unfIsoProj_inv_fst
+example (h : pullback f g ⟶ pullback f g) : unfComp h ≫ pullback.fst g f = h ≫ pullback.snd f g :=
+  unfComp_fst h
+example : unfNot ≫ pullback.fst g f = myMap f g ≫ pullback.fst g f := unfNot_fst
+
+/-! A lemma whose right-hand side is its left-hand side is not generated, and neither is one
+whose right-hand side contains its left-hand side up to associativity, like the η-expansion that
+the η-rule then gives (as a `simp` lemma, it would loop). -/
+
+noncomputable def unfTaut : pullback f g ⟶ pullback g f := myMap f g
+@[simp] lemma myMap_eq_unfTaut : myMap f g = unfTaut := rfl
+
+/--
+warning: `simps!!` did not generate SimpsGenTest.unfTaut_fst: the right-hand side is the left-hand side
+  unfTaut ≫ pullback.fst g f
+---
+warning: `simps!!` did not generate SimpsGenTest.unfTaut_snd: the right-hand side is the left-hand side
+  unfTaut ≫ pullback.snd g f
+---
+warning: `simps!!` did not generate SimpsGenTest.lift_unfTaut: the right-hand side
+  pullback.lift (pullback.lift h k w ≫ unfTaut ≫ pullback.fst g f) (pullback.lift h k w ≫ unfTaut ≫ pullback.snd g f) ⋯
+contains the left-hand side
+  pullback.lift h k w ≫ unfTaut
+-/
+#guard_msgs in
+attribute [simps!!] unfTaut
+
+
+/-! Recursive definitions are unfolded only as far as they reduce. -/
+
+noncomputable def shift : ℕ → (W ⟶ pullback f g)
+  | 0 => pullback.lift a b w
+  | n + 1 => shift n
+@[simps!!]
+noncomputable def unfShift : W ⟶ pullback f g := shift a b w 3
+
+example : unfShift a b w ≫ pullback.fst f g = a := unfShift_fst a b w
+
+variable [HasPullback f f]
+
+noncomputable def sw : pullback f f ⟶ pullback f f :=
+  pullback.lift (pullback.snd _ _) (pullback.fst _ _) pullback.condition.symm
+noncomputable def iterL : ℕ → (pullback f f ⟶ pullback f f)
+  | 0 => 𝟙 _
+  | n + 1 => sw ≫ iterL n
+noncomputable def iterR : ℕ → (pullback f f ⟶ pullback f f)
+  | 0 => sw
+  | n + 1 => iterR n ≫ sw
+@[simps!!]
+noncomputable def unfIterL (n : ℕ) : pullback f f ⟶ pullback f f := iterL n
+@[simps!!]
+noncomputable def unfIterL' (n : ℕ) : pullback f f ⟶ pullback f f := iterL (n + 1)
+@[simps!!]
+noncomputable def unfIterR' (n : ℕ) : pullback f f ⟶ pullback f f := iterR (n + 1)
+
+example (n : ℕ) : unfIterL n ≫ pullback.fst f f = iterL n ≫ pullback.fst f f := unfIterL_fst n
+example (n : ℕ) : unfIterL' n ≫ pullback.fst f f = sw ≫ iterL n ≫ pullback.fst f f :=
+  unfIterL'_fst n
+example (n : ℕ) : unfIterR' n ≫ pullback.fst f f = iterR n ≫ pullback.snd f f := unfIterR'_fst n
+
+/-! Reducible definitions are not unfolded: here the right-hand side is
+`pullback.fst p q ≫ pullback.fst f g`, not its unfolding with `limit.π`. -/
+
+@[simps!!]
+noncomputable def unfIter {S : C} (p : pullback f g ⟶ S) (q : Y ⟶ S) [HasPullback p q] :
+    pullback p q ⟶ pullback f g :=
+  pullback.fst p q
+
+open Lean Elab Command in
+-- check the right-hand sides syntactically, not up to unfolding
+run_cmd liftTermElabM do
+  -- `unfComp_fst : _ = h ≫ pullback.snd f g`, `unfIter_fst : _ = pullback.fst p q ≫ _`
+  for (n, i, c) in [(``unfComp_fst, 6, ``pullback.snd), (``unfIter_fst, 5, ``pullback.fst)] do
+    let some (_, _, rhs) := (← Meta.forallTelescope (← getConstInfo n).type
+      fun _ b => pure b).eq? | throwError "not an equation"
+    unless rhs.getAppArgs[i]!.isAppOf c do
+      throwError "unexpected right-hand side of {n}:{indentExpr rhs}"
+
+end
+
+/-! ### Asking for specific lemmas -/
+
+section
+variable [HasPullback f g] [HasPullback g f]
+
+-- an intermediate lemma: as with `simps!`, the body is unfolded to a constructor application
+@[simps!! hom]
+noncomputable def expHom : pullback f g ≅ pullback g f := myIso f g
+#guard_msgs (drop error) in #check expHom_hom_fst
+
+-- one lemma, without its siblings
+@[simps!! hom_fst]
+noncomputable def expFst : pullback f g ≅ pullback g f := myIso f g
+example : expFst.hom ≫ pullback.fst g f = pullback.snd f g := expFst_hom_fst
+#guard_msgs (drop error) in #check expFst_hom_snd
+#guard_msgs (drop error) in #check expFst_hom
+
+-- `precomp` lemmas can be asked for in the order of the name or in that of application; the
+-- lemmas about `hom ≫ fst` and `hom ≫ snd` that the right-hand side is computed with are not
+-- generated
+@[simps!! lift_hom]
+noncomputable def expLift : pullback f g ≅ pullback g f := myIso f g
+@[simps!! hom_lift]
+noncomputable def expLift' : pullback f g ≅ pullback g f := myIso f g
+
+variable {W : C} (a : W ⟶ X) (b : W ⟶ Y) (w : a ≫ f = b ≫ g)
+
+example : pullback.lift a b w ≫ expLift.hom = pullback.lift b a w.symm := expLift_lift_hom a b w
+example : pullback.lift a b w ≫ expLift'.hom = pullback.lift b a w.symm := expLift'_lift_hom a b w
+#guard_msgs (drop error) in #check expLift_hom_fst
+
+-- projections replaced by generalized projections can still be asked for
+@[simps!! π_app]
+def expCone : PullbackCone f g := PullbackCone.mk a b w
+#guard_msgs (drop error) in #check expCone_fst
+
+/--
+error: Invalid simp lemma SimpsGenTest.expTypo_hom_fts.
+There is no projection or generalized projection of
+  pullback f g ⟶ pullback g f
+leading to it. The known ones are:
+  [fst, snd, lift]
+-/
+#guard_msgs in
+@[simps!! hom_fts]
+noncomputable def expTypo : pullback f g ≅ pullback g f := myIso f g
+
+end
+
 end SimpsGenTest
+
+/-! Custom projections whose names contain the names of others -/
+
+def expEquiv : Nat ≃ Nat := Equiv.refl _
+@[simps!! symm_apply]
+def expSymm : Nat ≃ Nat := expEquiv
+example (n : Nat) : expSymm.symm n = n := expSymm_symm_apply n
+#guard_msgs (drop error) in #check expSymm_apply

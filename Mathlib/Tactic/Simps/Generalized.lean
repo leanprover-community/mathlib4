@@ -62,8 +62,29 @@ Before that, `simps!!` tries the same with `v` replaced by the body of the defin
 written*, not unfolded to a constructor application, so that `simp` can use the lemmas about the
 definitions it is made of: for `e := pullbackSymmetry f g`, `e.hom ≫ pullback.fst g f` is computed
 from `(pullbackSymmetry f g).hom ≫ pullback.fst g f`, which simplifies to `pullback.snd f g` by a
-lemma about `pullbackSymmetry`. This result is used if it no longer contains the head of the body
-(`pullbackSymmetry`).
+lemma about `pullbackSymmetry`. If the generalized projection is still applied to something in
+the result, that is unfolded by one step and `simp` tries again, and so on: this is the analogue
+of `simps!` unfolding the body only until it finds a constructor application.
+* What gets unfolded is the head of the value that the generalized projection is stuck on, or, if
+  that is a projection (like `(pullbackSymmetry f g).hom`), the head of what it projects from,
+  recursively.
+* For `comp` projections, `(a ≫ b) ≫ p = a ≫ (b ≫ p)`, so the projection is stuck on the factor
+  `b` next to it (dually for `precomp`). So for `m := h ≫ myMap`, where
+  `myMap := pullback.lift a b w`, the lemma about `m ≫ pullback.fst _ _` is computed from
+  `h ≫ pullback.lift a b w ≫ pullback.fst _ _`. Compositions themselves, and other class
+  projections, are not unfolded.
+* Reducible definitions are not unfolded (`simp` sees through them anyway), so the lemma for
+  `m := pullback.fst p q` is about `pullback.fst p q ≫ pullback.fst f g`. Neither are
+  definitions whose unfolding is stuck on a `match` or a recursor, like recursive definitions
+  applied to variables.
+* The option `notUnfold` of `simps` (`@[simps!! (notUnfold := [``foo])]`) prevents unfolding
+  `foo` altogether.
+* A lemma whose right-hand side is its left-hand side is not generated, with a warning. More
+  generally, neither is a lemma whose right-hand side still contains its left-hand side, outside
+  of proofs, and up to associativity and commutativity: of the operations `ac_rfl` knows about
+  (with `Std.Associative` and `Std.Commutative` instances), and of `≫`. An example is the
+  η-expansion `x = R.lift (x ≫ p₁) …` that an η-rule (see below) gives when the lemmas about the
+  `x ≫ pᵢ` are tautologies: as a `simp` lemma, it would loop.
 
 `simps!!` then recurses into the result, as `simps` does with the fields of a structure: both
 into the genuine projections of its type, if it is a structure, and into the generalized
@@ -86,6 +107,18 @@ Options of `@[simps_proj]`:
   `pullback.lift a b w ≫ (e.hom ≫ pullback.fst _ _)` would follow from the lemma for
   `e.hom ≫ pullback.fst _ _`.
 * `nonDefault`: only generate lemmas for this projection if it is asked for explicitly.
+
+## Asking for specific lemmas
+
+As with `simps`, `@[simps!! x₁ … xₙ]` generates only the lemmas `decl_x₁`, …, `decl_xₙ`, where
+the `xᵢ` may also be the names of generalized projections: `@[simps!! hom_fst]` on an isomorphism
+`e` generates only `e_hom_fst`, and `@[simps!! hom]` generates `e_hom`, computed as by `simps!`.
+* The names of `precomp` and `as_prefix` projections aren't in the order of application: the lemma
+  `e_lift_hom` about `pullback.lift … ≫ e.hom` can be asked for as `lift_hom` (the order of the
+  name) or as `hom_lift` (the order of application).
+* Projections replaced by generalized projections (see below) can be asked for.
+* The lemmas that the right-hand sides of η-rules are computed with (see below), like `e_hom_fst`
+  and `e_hom_snd` for `e_lift_hom`, are computed even if they aren't generated.
 
 ## Replacing genuine projections
 
@@ -122,6 +155,17 @@ isomorphism `e : L ≅ R`:
 * `@[to_dual (attr := simps!!)]` generates the lemmas of the declaration and of its dual, and
   adds the translations between them. Their `reassoc` versions get `to_dual none`, as with
   `@[to_dual (attr := reassoc)]`.
+  * The lemmas are paired by the (translated) projections they are about, so the lemmas asked for
+    with `@[to_dual (attr := simps!! x₁ … xₙ)]` are those of the declaration, and the dual gets
+    their translations: `simps!! hom_fst` on an isomorphism of pullbacks gives `e_hom_fst` and
+    `e'_inl_inv`. The declarations in the options `notUnfold` and `notRecursive` are translated
+    too.
+  * When a lemma is only generated for one of the two declarations (typically because it is a
+    tautology for the other, as a `simp` lemma without a dual folds it back), the `to_dual`
+    translation of that lemma is added as the other lemma.
+  * When two lemmas aren't translations of each other, typically because the translation of
+    `a ≫ b ≫ c` is `(c' ≫ b') ≫ a'`, which isn't in `simp` normal form, both get `to_dual none`,
+    as `reassoc` lemmas do.
 
 ## Overlapping registrations
 
@@ -621,23 +665,24 @@ def normalize (e : Expr) : MetaM Expr := do
 
 /-- The simp context of `simps!!`: the default simp set, together with `rules` and their `_assoc`
 versions (if they exist). -/
-def simpCtx (rules : Array Name) : MetaM Simp.Context := do
+def simpCtx (rules : Array Name) (extra : SimpTheorems := {}) : MetaM Simp.Context := do
   let mut thms ← getSimpTheorems
   let env ← getEnv
   for r in rules do
     thms ← thms.addConst r
     let r' := r.appendAfter "_assoc"
     if env.contains r' then thms ← thms.addConst r'
-  Simp.mkContext {} (simpTheorems := #[thms]) (congrTheorems := ← getSimpCongrTheorems)
+  Simp.mkContext {} (simpTheorems := #[thms, extra]) (congrTheorems := ← getSimpCongrTheorems)
 
-/-- Simplifies `e` with `simpCtx rules`. Returns the result and a proof that `e` equals it, or
+/-- Simplifies `e` with `simpCtx rules extra`. Returns the result and a proof that `e` equals it, or
 `none` if it is definitionally equal to `e`.
 
 Unlike `simps!`, this doesn't call `dsimp` first: `dsimp` rewrites implicit arguments, but not
 instance arguments, which can leave terms like `@DFunLike.coe (α ≃ β') (EquivLike.toFunLike …β…)`
 on which `simp` lemmas no longer unify. -/
-def simpRhs (e : Expr) (rules : Array Name) : MetaM (Expr × Option Expr) := do
-  let ctx ← simpCtx rules
+def simpRhs (e : Expr) (rules : Array Name) (extra : SimpTheorems := {}) :
+    MetaM (Expr × Option Expr) := do
+  let ctx ← simpCtx rules extra
   let simprocs := #[← Simp.getSimprocs]
   let (r, _) ← Meta.simp e ctx simprocs
   return (r.expr, r.proof?)
@@ -725,10 +770,53 @@ def LemmaName.update (n : LemmaName) (s : String) (pos : NamePos) : LemmaName :=
     | .prefix, _ => s :: n.components
     | .precomp, some l => n.components.dropLast ++ [s, l] }
 
+/-- Whether the name components `cs` occur in this order in the name `x`, as `_`-separated parts.
+The components of the name of a lemma also occur in the names of the lemmas derived from it. -/
+partial def occursIn (cs : List String) (x : String) : Bool :=
+  go cs (x.splitOn "_")
+where
+  /-- `occursIn` on the parts `ts` of `x`. -/
+  go : List String → List String → Bool
+    | [], _ => true
+    | c :: cs, ts =>
+      let c := c.splitOn "_"
+      let rec find : List String → Bool
+        | [] => false
+        | ts@(_ :: ts') => (ts.take c.length == c && go cs (ts.drop c.length)) || find ts'
+      find ts
+
 /-- A variant of `String.dropPrefix?` that doesn't consider `toFoo` to be a prefix of `toFoo_1`. -/
 def dropPrefixIfNotNumber? (s pre : String) : Option String := do
   let ret ← s.dropPrefix? pre
   if ret.toString.toList.head?.elim false Char.isDigit then none else some ret.toString
+
+/-- A lemma asked for in `@[simps!! x₁ … xₙ]`. -/
+structure Req where
+  /-- The lemma, as asked for: the suffix of its name after the name of the declaration. -/
+  name : String
+  /-- The syntax it was asked for with. -/
+  stx : Syntax
+  /-- For the dual declaration of `to_dual (attr := simps!! …)`, the projections of the lemma
+  (see `LemmaRec.key`), translated from those of the lemma generated for the original
+  declaration: the names asked for are those of the original declaration's lemmas. -/
+  key? : Option (List Name) := none
+
+/-- A lemma that `simps!!` generated, or didn't generate because its right-hand side is its
+left-hand side. Used to pair the lemmas of `to_dual (attr := simps!!)`. -/
+structure LemmaRec where
+  /-- The projections applied, in the order of application: the projection functions of genuine
+  projections (several for a composite one), and the declarations of generalized projections. -/
+  key : List Name
+  /-- The name of the lemma. -/
+  name : Name
+  /-- Whether the lemma was generated. -/
+  added : Bool
+  /-- If the lemma wasn't generated, the warning saying so, where to log it. -/
+  warning? : Option (Syntax × MessageData) := none
+  /-- The extra attributes for the lemma (those of the last generalized projection). -/
+  attrs : Array Syntax
+  /-- The names of the lemmas asked for that this is the lemma for. -/
+  reqs : List String
 
 /-- The state shared by the recursive calls of `addLemmas`. -/
 structure Ctx where
@@ -741,6 +829,19 @@ structure Ctx where
   /-- The head constant of the body of the declaration, if it is a definition (not a
   constructor). -/
   rootHead? : Option Name
+  /-- The equations computed so far, as simp lemmas: the generated lemmas, and the equations
+  computed but not generated (see `Node.add`). The right-hand sides of η-rules are simplified with
+  them, so that they don't depend on which lemmas are asked for or are `simp` lemmas. -/
+  eqns : IO.Ref SimpTheorems
+  /-- The projections asked for that a lemma was generated (or deliberately not generated) for. -/
+  done : IO.Ref (Array String)
+  /-- For projections asked for, why they can't be derived from some lemma (reported if no lemma
+  is generated for them). -/
+  fails : IO.Ref (Array (String × MessageData))
+  /-- The lemmas generated, or not generated because they are tautologies. -/
+  recs : IO.Ref (Array LemmaRec)
+  /-- Whether to record the warnings about tautologies in `recs` rather than logging them. -/
+  deferWarnings : Bool := false
 
 /-- Adds the lemma `lhs = rhs` (with proof `prf`, or `rfl` if `none`), universally quantified
 over `args`, under the name `nm`. -/
@@ -794,8 +895,19 @@ structure Node where
   args : Array Expr
   /-- Whether this is the declaration itself, for which (generalized) projections must exist. -/
   mustBeStr : Bool := false
-  /-- The projections asked for, as in `Simps.addProjections`. -/
-  todo : List (String × Syntax)
+  /-- The lemmas asked for that may be this one or derived from it, by the suffixes of their names
+  after the name of the declaration (see `rel` and `app`), with their syntax. Empty if all default
+  lemmas are asked for. -/
+  todo : List Req
+  /-- The projections applied so far (see `LemmaRec.key`). -/
+  key : List Name := []
+  /-- The suffix of the name of the lemma for this node after the name of the declaration, in the
+  order of the name (with `precomp` and `as_prefix` projections out of order). -/
+  rel : LemmaName := ⟨.anonymous, []⟩
+  /-- The projections applied, in the order of application. -/
+  app : List String := []
+  /-- Whether to add the lemmas to the environment, or only compute them (see `Ctx.eqns`). -/
+  add : Bool := true
   /-- The remaining indices of a custom composite projection. -/
   toApply : List Nat := []
   /-- The extra lemmas to simplify the right-hand side with. -/
@@ -811,17 +923,267 @@ structure Node where
   depth : Nat := 0
   /-- The extra attributes for the lemma (those of the last generalized projection). -/
   attrs : Array Syntax := #[]
+  /-- If we got here through a generalized projection `f` of kind `k`, `(v, f, k)`, where `v` is
+  the value `f` was applied to, so that `folded` is `f v`: `unfoldingRhs?` unfolds `v` as needed
+  to compute the right-hand side. -/
+  self? : Option (Expr × Expr × ProjKind) := none
+
+/-- The maximal number of unfolding steps in `unfoldingRhs?`. -/
+def maxUnfold : Nat := 8
+
+/-- If `v` is an application of a projection, genuine or generalized, the index of the argument
+it projects from, and that argument. Class projections are not included (they would include
+`CategoryStruct.comp` and `HAdd.hAdd`), except for the coercion `DFunLike.coe`. -/
+def projArg? (v : Expr) : MetaM (Option (Nat × Expr)) := do
+  let .const c _ := v.getAppFn | return none
+  let args := v.getAppArgs
+  if c == `DFunLike.coe then return (4, ·) <$> args[4]?
+  if let some info ← getProjectionFnInfo? c then
+    if info.fromClass then return none
+    return (info.numParams, ·) <$> args[info.numParams]?
+  let some g := (projExt.getState (← getEnv)).2.find? c | return none
+  unless g.kind == .direct do return none
+  -- the position of the self argument among the arguments of `g.declName`
+  let idx ← if g.value.isConst then pure (some g.selfIdx) else
+    lambdaTelescope g.value fun xs body => do
+      let some self := xs[g.selfIdx]? | return none
+      return body.getAppArgs.idxOf? self
+  let some idx := idx | return none
+  return (idx, ·) <$> args[idx]?
+
+/-- Whether `e` is a composition `a ≫ b`. -/
+def isComp (e : Expr) : Bool := e.isAppOfArity `CategoryTheory.CategoryStruct.comp 7
+
+/-- Replaces the `i`-th argument of the application `e`. -/
+def setArg (e : Expr) (i : Nat) (a : Expr) : Expr := mkAppN e.getAppFn (e.getAppArgs.set! i a)
+
+/-- One step of unfolding of a value `v` that a projection is stuck on: unfolds the head of `v`,
+or, if `v` is itself a projection (genuine, or a direct generalized one) of some `s`, recursively
+the head of `s`. If `v` is a composition, the factor next to the projection is unfolded instead:
+the right one if `right` (for `comp` projections), and the left one otherwise (for `precomp`
+projections). Projections of structure instances on the way are reduced.
+
+Reducible definitions are not unfolded (`simp` sees through them anyway), and neither are
+definitions whose unfolding is stuck on a `match` or a recursor (like a recursive definition
+applied to a variable). -/
+partial def unfoldVal? (v : Expr) (right : Bool) : MetaM (Option Expr) := do
+  let v := v.headBeta
+  if isComp v then
+    let i := if right then 6 else 5
+    return (← unfoldVal? v.getAppArgs[i]! right).map (setArg v i ·)
+  if let .proj n i s := v then
+    return (← unfoldVal? s right).map (.proj n i ·)
+  if let some v' ← reduceProjOfCtor? v then return ← unfoldVal? v' right
+  if let some (i, s) ← projArg? v then
+    if let some s' ← unfoldVal? s right then return some (setArg v i s')
+  let .const c _ := v.getAppFn | return none
+  let some (.defnInfo _) := (← getEnv).find? c | return none
+  if (← isProjectionFn c) || (← isMatcher c) then return none
+  if (← getReducibilityStatus c) == .reducible then return none
+  let some v' ← unfoldDefinition? v | return none
+  let v' := v'.headBeta
+  -- a `match` or a recursor that doesn't reduce
+  let w ← whnfCore v'
+  if let .const h _ := w.getAppFn then
+    if (← isMatcher h) || isRecCore (← getEnv) h || isAuxRecursor (← getEnv) h then
+      return none
+  trace[simps.gen] "unfolding {c}"
+  return some v'
+
+/-- Where the generalized projection `f`, of kind `kind`, is still applied in `r`, if it is: the
+value `x` it is applied to, and a function `ctx` with `ctx x = r`. `pat x` is `f` applied to `x`.
+
+For `comp` and `precomp` projections `· ≫ p` and `p ≫ ·`, the composition `p` is looked for along
+the composites `a₁ ≫ a₂ ≫ …` of `r`: in `a ≫ (b ≫ p)`, the projection is applied to `b`. -/
+partial def findProj? (kind : ProjKind) (pat : Expr → Expr) (v r : Expr) :
+    MetaM (Option (Expr × (Expr → Expr))) := do
+  match kind with
+  | .direct =>
+    let m ← mkFreshExprMVar (← inferType v)
+    unless ← withReducible <| isDefEq r (pat m) do return none
+    let x ← instantiateMVars m
+    if x.hasMVar then return none
+    return some (x, pat)
+  | _ =>
+    let p0 := pat v
+    unless isComp p0 do return none
+    let p := p0.getAppArgs[if kind == .comp then 6 else 5]!
+    let rec go (r : Expr) : MetaM (Option (Expr × (Expr → Expr))) := do
+      unless isComp r do return none
+      let a := r.getAppArgs[5]!
+      let b := r.getAppArgs[6]!
+      if kind == .comp then
+        if ← withReducible <| isDefEq b p then return some (a, (setArg r 5 ·))
+      else
+        if ← withReducible <| isDefEq a p then return some (b, (setArg r 6 ·))
+      return (← go b).map fun (x, ctx) => (x, fun y => setArg r 6 (ctx y))
+    go r
+
+/-- The right-hand side after the generalized projection `f` of kind `kind`, applied to the value
+`v`: the simp normal form of `f v`, where, for as long as `f` is still applied to something
+(see `findProj?`), that is unfolded by one step (see `unfoldVal?`) and the result simplified again.
+Returns `none` if this doesn't stop within `maxUnfold` steps. -/
+def unfoldingRhs? (rules : Array Name) (extra : SimpTheorems) (kind : ProjKind) (f : Expr)
+    (typeArgs : Array Expr) (v : Expr) : MetaM (Option (Expr × Option Expr)) := do
+  let pat (x : Expr) := (f.beta #[x]).instantiateLambdasOrApps typeArgs
+  let mut t ← normalize (pat v)
+  let mut prf? : Option Expr := none
+  for _ in [:maxUnfold] do
+    let (r, p?) ← simpRhs t rules extra
+    -- `t` is definitionally equal to the previous right-hand side
+    prf? ← match prf?, p? with
+      | some a, some b => some <$> mkEqTrans a b
+      | a, none => pure a
+      | none, b => pure b
+    let some (x, ctx) ← findProj? kind pat v r | return some (r, prf?)
+    let some x' ← unfoldVal? x (kind != .precomp) | return some (r, prf?)
+    trace[simps.gen] "the right-hand side{indentExpr r}\nis stuck on{indentExpr x}"
+    t ← normalize (ctx x')
+  return none
 
 /-- The right-hand side of a lemma, with its proof (`none` for `rfl`): the simp normal form of
 `folded`, if it no longer contains the head of the body of the declaration, and that of `rhs`
 otherwise. -/
 def finalRhs (c : Ctx) (rules : Array Name) (rhs folded : Expr) : MetaM (Expr × Option Expr) := do
   if !c.cfg.simpRhs then return (rhs, none)
+  let extra ← c.eqns.get
   if let some h := c.rootHead? then
-    let (r, prf?) ← simpRhs folded rules
+    let (r, prf?) ← simpRhs folded rules extra
     if !r.containsConst (· == h) then return (r, prf?)
     trace[simps.gen] "the folded right-hand side simplifies to{indentExpr r}\nwhich contains {h}"
-  simpRhs rhs rules
+  simpRhs rhs rules extra
+
+/-- The suffix `cs` of the name of a lemma, as the lemma is asked for in `@[simps!! …]`. -/
+def joinName (cs : List String) : String := "_".intercalate cs
+
+/-- Whether the lemma asked for as `x` may be derived from (or be) the lemma whose name has the
+suffix `rel`, and whose projections are `app` in the order of application. Lemmas may be asked for
+both ways: `lift_hom` and `hom_lift` both ask for the lemma `e_lift_hom` about
+`pullback.lift … ≫ e.hom`. -/
+def mayLeadTo (rel app : List String) (x : String) : Bool :=
+  x == joinName app || (dropPrefixIfNotNumber? x (joinName app ++ "_")).isSome || occursIn rel x
+
+/-- Whether `r` asks for the lemma whose name has the suffix `rel`, whose projections are `app` in
+the order of application, and whose key is `key`. -/
+def Req.isAt (r : Req) (rel app : List String) (key : List Name) : Bool :=
+  match r.key? with
+  | some k => k == key
+  | none => r.name == joinName rel || r.name == joinName app
+
+/-- `mayLeadTo`, for the lemma asked for by `r`. -/
+def Req.mayLeadTo (r : Req) (rel app : List String) (key : List Name) : Bool :=
+  match r.key? with
+  | some k => key.isPrefixOf k
+  | none => Gen.mayLeadTo rel app r.name
+
+/-- The projection functions applied to `x` in `e`, from the innermost: `[Cone.π, NatTrans.app]`
+for `(x.π).app j`. -/
+partial def projChain (x e : Expr) : MetaM (List Name) :=
+  go e []
+where
+  /-- `projChain`, with the projection functions found so far `acc`. -/
+  go (e : Expr) (acc : List Name) : MetaM (List Name) := do
+    if e == x then return acc
+    match e.consumeMData with
+    | .proj s i b =>
+      let some f := (getStructureFields (← getEnv) s)[i]? | return acc
+      go b ((s ++ f) :: acc)
+    | e =>
+      let .const c _ := e.getAppFn | return acc
+      match e.getAppArgs.findRev? (·.find? (· == x) |>.isSome) with
+      | some a => go a (c :: acc)
+      | none => return acc
+
+/-- If `e` is an application `op ps a b` of a binary operation, its head constant and its
+parameters `ps`: the arguments up to the last instance argument, so that the objects aren't
+parameters in `@CategoryStruct.comp C inst X Y Z f g`, and compositions with different objects are
+applications of the same operation. -/
+def binOp? (e : Expr) : MetaM (Option (Name × Array Expr)) := do
+  let .const c _ := e.getAppFn | return none
+  let n := e.getAppNumArgs
+  if n < 2 then return none
+  let info ← getFunInfoNArgs e.getAppFn n
+  unless info.paramInfo.size == n &&
+      (info.paramInfo.extract (n - 2) n).all (·.binderInfo.isExplicit) do
+    return none
+  let mut k := 0
+  for i in [0:n - 2] do
+    if info.paramInfo[i]!.binderInfo.isInstImplicit then k := i + 1
+  return some (c, e.getAppArgs.extract 0 k)
+
+/-- If `e` is an application `op ps a b` of an associative binary operation, `binOp? e`, and
+whether it is commutative. These are the operations that `ac_rfl` knows about (with
+`Std.Associative` and `Std.Commutative` instances), and compositions `≫` (which can't have such
+instances, as they are dependently typed). -/
+def assocOp? (e : Expr) : MetaM (Option (Name × Array Expr × Bool)) := do
+  let some (c, ps) ← binOp? e | return none
+  if c == `CategoryTheory.CategoryStruct.comp then return some (c, ps, false)
+  let op := mkAppN e.getAppFn (e.getAppArgs.extract 0 (e.getAppNumArgs - 2))
+  let hasInst (cls : Name) : MetaM Bool := do
+    try return (← synthInstance? (← mkAppOptM cls #[none, op])).isSome
+    catch _ => return false
+  unless ← hasInst ``Std.Associative do return none
+  return some (c, ps, ← hasInst ``Std.Commutative)
+
+/-- The factors `a₁, …, aₙ` of `e = a₁ * … * aₙ` (up to associativity), where `*` is the binary
+operation with head `c` and parameters `ps` (see `binOp?`). -/
+partial def factors (c : Name) (ps : Array Expr) (e : Expr) : MetaM (Array Expr) := do
+  if let some (c', ps') ← binOp? e then
+    if c' == c && ps' == ps then
+      let args := e.getAppArgs
+      return (← factors c ps args[args.size - 2]!) ++ (← factors c ps args[args.size - 1]!)
+  return #[e]
+
+/-- Whether `xs` occurs in `ys` as a contiguous subarray. -/
+def isInfix (xs ys : Array Expr) : Bool :=
+  (List.range (ys.size + 1 - xs.size)).any fun i => xs == ys.extract i (i + xs.size)
+
+/-- Whether `xs` is a sub-multiset of `ys`. -/
+def isSubMultiset (xs ys : Array Expr) : Bool :=
+  xs.toList.foldl (init := some ys.toList) (fun ys? x => ys?.bind fun ys =>
+    if ys.contains x then some (ys.erase x) else none) |>.isSome
+
+/-- Whether `x` occurs in `e` outside of proofs, up to associativity (and commutativity) of
+associative operations (see `assocOp?`): either as a subterm, or, if `x = a₁ * … * aₙ`, as some of
+the factors of a product (consecutive ones, if `*` isn't commutative). -/
+partial def occursOutsideProofs (x e : Expr) : MetaM Bool := do
+  let (xs, p) ← match ← assocOp? x with
+    | some (c, ps, comm) =>
+      let xs ← factors c ps x
+      pure (xs, fun s : Expr => do
+        if s == x then return true
+        let some (c', ps') ← binOp? s | return false
+        unless c' == c && ps' == ps do return false
+        let ys ← factors c ps s
+        return if comm then isSubMultiset xs ys else isInfix xs ys)
+    | none => pure (#[x], fun s : Expr => pure (s == x))
+  go xs p e
+where
+  /-- `occursOutsideProofs`, with the factors `xs` of `x`, and the test `p` for an occurrence. -/
+  go (xs : Array Expr) (p : Expr → MetaM Bool) (e : Expr) : MetaM Bool := do
+    if !xs.all (fun x => (e.find? (· == x)).isSome) || (← isProof e) then return false
+    if ← p e then return true
+    match e with
+    | .app f a => go xs p f <||> go xs p a
+    | .mdata _ b | .proj _ _ b => go xs p b
+    | .lam n t b bi | .forallE n t b bi =>
+      go xs p t <||> withLocalDecl n bi t fun y => go xs p (b.instantiate1 y)
+    | .letE n t v b _ =>
+      go xs p t <||> go xs p v <||> withLetDecl n t v fun y => go xs p (b.instantiate1 y)
+    | _ => return false
+
+/-- Records the equation `lhs = rhs` (with proof `prf?`, or `rfl`), universally quantified over
+`args`, in `c.eqns`, without adding it to the environment. -/
+def recordEqn (c : Ctx) (nm : Name) (lhs rhs : Expr) (prf? : Option Expr) (args : Array Expr) :
+    MetaM Unit := do
+  let type ← inferType lhs
+  let lvl ← getLevel type
+  let eq := mkApp3 (.const ``Eq [lvl]) type lhs rhs
+  let prf := prf?.getD (mkApp2 (.const ``Eq.refl [lvl]) type lhs)
+  let val ← instantiateMVars <| ← mkExpectedTypeHint (← mkLambdaFVars args prf)
+    (← mkForallFVars args eq)
+  if val.hasMVar then return
+  c.eqns.set (← (← c.eqns.get).add (.other nm) c.univs.toArray val)
 
 /-- Derives the lemmas for the node `n`, by applying projections and generalized projections to
 both sides, recursively. This follows `Simps.addProjections`. -/
@@ -838,37 +1200,86 @@ partial def addLemmas (c : Ctx) (n : Node) : MetaM (Array Name) := do
     rhsAp ← normalize rhsAp
     foldedAp ← normalize foldedAp
   trace[simps.gen] "{nm.toName}, before simplification: {lhsAp} = {rhsAp}"
-  let todo := n.todo
-  let todoNext := todo.filter (·.1 ≠ "")
-  let stx? := todo.find? (·.1 == "") |>.map (·.2)
-  let stxProj := stx?.getD c.ref[0]
+  -- the lemmas asked for: this one, and the others
+  let restricted := !n.todo.isEmpty
+  let here := n.todo.filter (·.isAt n.rel.components n.app n.key)
+  let below := n.todo.filter fun r => !here.any (·.name == r.name)
+  let stxProj := (here.head?.map (·.stx)).getD c.ref[0]
+  -- the lemmas asked for below the child with name suffix `rel`, projections `app` and key `key`,
+  -- and whether to visit it
+  let wanted (rel : LemmaName) (app : List String) (key : List Name) (isDefault : Bool) :
+      List Req × Bool :=
+    if !restricted then ([], isDefault) else
+      let t := below.filter (·.mayLeadTo rel.components app key)
+      (t, !t.isEmpty)
+  let rhsOf (rhsAp : Expr) : MetaM (Expr × Option Expr) := do
+    -- after a generalized projection, unfold the value it is applied to as needed (after a
+    -- genuine projection, `rhs` is already unfolded to a constructor application, as in `simps!`)
+    if cfg.simpRhs && n.pending then
+      if let some (v, f, kind) := n.self? then
+        if let some r ← unfoldingRhs? n.rules (← c.eqns.get) kind f typeArgs v then return r
+    finalRhs c n.rules rhsAp foldedAp
   let leaf (rhsAp : Expr) : MetaM (Array Name) := do
     let (rhs, prf?) ← do
       if n.eta then
         if let some (e, pe) ← applyEta? lhsAp then
-          let (r, pr?) ← simpRhs e n.rules
+          let (r, pr?) ← simpRhs e n.rules (← c.eqns.get)
           pure (r, some <| ← match pr? with
             | some pr => mkEqTrans pe pr
             | none => pure pe)
-        else finalRhs c n.rules rhsAp foldedAp
-      else finalRhs c n.rules rhsAp foldedAp
+        else rhsOf rhsAp
+      else rhsOf rhsAp
+    c.done.modify (· ++ here.map (·.name))
+    let record (added : Bool) (warning? : Option (Syntax × MessageData) := none) :=
+      c.recs.modify (·.push
+        { key := n.key, name := nm.toName, added, warning?, attrs := n.attrs,
+          reqs := here.map (·.name) })
+    -- generalized tautologies: the right-hand side still contains the left-hand side (up to
+    -- associativity and commutativity), like the η-expansion `x ≫ y = R.lift (x ≫ y ≫ p₁) …`
+    -- when the lemmas about `y ≫ pᵢ` are tautologies. As `simp` lemmas, they would loop (with
+    -- their `reassoc` versions).
+    let rhs ← instantiateMVars rhs
+    let lhs ← instantiateMVars lhsAp
+    let why? ← if rhs == lhs then
+        pure <| some m!"the right-hand side is the left-hand side{indentExpr lhs}"
+      else if ← occursOutsideProofs lhs rhs then
+        pure <| some m!"the right-hand side{indentExpr rhs}\ncontains the left-hand side\
+          {indentExpr lhs}"
+      else pure none
+    if let some why := why? then
+      if n.add then
+        let msg ← addMessageContext m!"`simps!!` did not generate {nm.toName}: {why}"
+        if c.deferWarnings then record false (stxProj, msg) else
+          logWarningAt stxProj msg
+          record false
+      return #[]
+    unless n.add do
+      recordEqn c nm.toName lhsAp rhs prf? newArgs
+      return #[]
     addLemma c stxProj nm.toName lhsAp rhs prf? newArgs n.attrs
+    c.eqns.set (← (← c.eqns.get).addConst nm.toName)
+    record true
     return #[nm.toName]
   -- the generalized projections
-  let gens ← if n.toApply.isEmpty && !n.eta && n.depth < maxDepth then genProjsFor tgt
+  let gensAll ← if n.toApply.isEmpty && !n.eta && n.depth < maxDepth then genProjsFor tgt
     else pure #[]
-  let gens := gens.filter fun (g, _) => !(todo.isEmpty && !g.isDefault) &&
-    -- projections that don't recurse state a universal property of the object itself, which
-    -- after a generalized projection would be redundant
-    (g.recurse || !n.viaGen) &&
-    (todo.isEmpty || todoNext.any fun (x, _) => (dropPrefixIfNotNumber? x (g.name ++ "_")).isSome)
+  -- projections that don't recurse state a universal property of the object itself, which after
+  -- a generalized projection would be redundant
+  let gensAll := gensAll.filter fun (g, _) => g.recurse || !n.viaGen
+  let gens := gensAll.filter fun (g, _) =>
+    (wanted (n.rel.update g.name g.pos) (n.app ++ [g.name]) (n.key ++ [g.declName]) g.isDefault).2
+  -- the lemmas for projections that don't recurse are computed with the lemmas for those that do,
+  -- so these are computed (but not generated) if they aren't asked for
+  let dryGens := if restricted && gens.any (!·.1.recurse) then
+      gensAll.filter fun (g, _) => g.recurse && g.isDefault && !gens.any (·.1 == g)
+    else #[]
   let hideMap := hideExt.getState (← getEnv)
   let hides := gens.flatMap fun (g, _) => hideMap.getD g.declName #[]
   -- the genuine projections
   let str := tgtWhnf.getAppFn.constName?.getD .anonymous
   let env ← getEnv
   let isStr := (getStructureInfo? env str).isSome && !n.eta &&
-    !(todo.isEmpty && str ∈ cfg.notRecursive && !n.mustBeStr && n.toApply.isEmpty)
+    !(!restricted && str ∈ cfg.notRecursive && !n.mustBeStr && n.toApply.isEmpty)
   let rhsEta ← Simps.headStructureEtaReduce rhsAp
   let rhsWhnf? ← if isStr then do
       let rhsWhnf ← withTransparency cfg.rhsMd <| whnf rhsEta
@@ -878,69 +1289,94 @@ partial def addLemmas (c : Ctx) (n : Node) : MetaM (Array Name) := do
   let projInfo ← match rhsWhnf? with
     | some rhsWhnf => Simps.getProjectionExprs c.ref tgtWhnf rhsWhnf cfg
     | none => pure #[]
+  -- with the keys of the children
+  let projInfo ← projInfo.mapM fun (newRhs, p) => do
+    return (newRhs, p, n.key ++ (← projChain lhsAp (p.expr.instantiateLambdasOrApps #[lhsAp])))
   -- in the middle of a custom composite projection
   if let idx :: rest := n.toApply then
-    let some ⟨newRhs, _⟩ := projInfo[idx]? |
+    let some (newRhs, _) := projInfo[idx]? |
       throwError "Invalid simp lemma {nm.toName}.\nThe given definition is not a constructor \
         application:{indentExpr rhsAp}"
     return ← addLemmas c { n with
       type := ← inferType newRhs, lhs := lhsAp, rhs := newRhs, folded := foldedAp, args := newArgs,
-      mustBeStr := false, toApply := rest, pending := false }
-  let projInfo := projInfo.filter fun (_, p) => !hides.contains p.name
+      mustBeStr := false, toApply := rest, pending := false, self? := none }
+  let projRel (p : String) (isPrefix : Bool) :=
+    n.rel.update p (if isPrefix then .prefix else .suffix)
+  -- projections replaced by generalized projections are skipped, unless they are asked for
+  let projInfo := projInfo.filter fun (_, p, key) => !hides.contains p.name ||
+    (restricted && (wanted (projRel p.name.lastComponentAsString p.isPrefix)
+      (n.app ++ [p.name.lastComponentAsString]) key true).2)
+  -- check that the lemmas asked for can be derived from a projection
+  let children := projInfo.map (fun (_, p, key) => (projRel p.name.lastComponentAsString p.isPrefix,
+      n.app ++ [p.name.lastComponentAsString], key)) ++
+    gensAll.map fun (g, _) => (n.rel.update g.name g.pos, n.app ++ [g.name], n.key ++ [g.declName])
+  -- (if not, this is reported only if no lemma is generated for them: `mayLeadTo` may lead us
+  -- here by mistake, and then the lemma is generated from another node)
+  for r in below do
+    let x := r.name
+    unless children.any fun (rel, app, key) => r.mayLeadTo rel.components app key do
+      let names := projInfo.map (·.2.1.name.lastComponentAsString) ++ gensAll.map (·.1.name)
+      -- formatted now, as `tgt` contains local variables
+      let msg := m!"There is no projection or generalized projection of{indentD (← ppExpr tgt)}\n\
+        leading to it. {if names.isEmpty then m!"There are none." else
+          m!"The known ones are:{indentD <| toMessageData names}"}"
+      -- the most precise reasons: those from nodes whose projections start `x`
+      let precise := r.key?.isSome || (dropPrefixIfNotNumber? x (joinName n.app ++ "_")).isSome
+      c.fails.modify fun fs =>
+        if precise || !fs.any (·.1 == x) then fs.push (x, msg) else fs
   if projInfo.isEmpty && gens.isEmpty then
     if n.mustBeStr then
       throwError "Invalid `simps!!` attribute: neither projections nor generalized projections \
         apply to{indentExpr tgt}"
-    if let some (x, _) := todoNext.head? then
-      throwError "Invalid simp lemma {nm.toName}_{x.dropEnd 1}.\nNo projection or generalized \
-        projection applies to{indentExpr tgt}"
+    if restricted && here.isEmpty then return #[]
     return ← leaf rhsEta
-  let addThis := stx?.isSome
   let mut nms := #[]
-  if addThis then nms := nms ++ (← leaf rhsEta)
-  if todo.length == 1 && addThis then return nms
-  -- check that every element of `todo` starts with a projection
-  let names := projInfo.map (·.2.name.lastComponentAsString) ++ gens.map (·.1.name)
-  if let some (x, _) := todoNext.find? fun (x, _) => names.all
-      fun n => (dropPrefixIfNotNumber? x (n ++ "_")).isNone then
-    throwError "Invalid simp lemma {nm.toName}_{x.dropEnd 1}. There is no projection or \
-      generalized projection {x.dropEnd 1} for{indentExpr tgt}\nThe known ones are:\
-      {indentD <| toMessageData names}"
-  let newTodo (n : String) := todoNext.filterMap fun (x, stx) =>
-    (dropPrefixIfNotNumber? x (n ++ "_")).map (·, stx)
-  for ⟨newRhs, proj, projExpr, projNrs, isDefault, isPrefix⟩ in projInfo do
+  if !here.isEmpty then nms := nms ++ (← leaf rhsEta)
+  if restricted && below.isEmpty then return nms
+  for (newRhs, ⟨proj, projExpr, projNrs, isDefault, isPrefix⟩, key) in projInfo do
     let p := proj.lastComponentAsString
-    if !(isDefault && todoNext.isEmpty) && (newTodo p).isEmpty then continue
+    let rel := projRel p isPrefix
+    let (todo, visit) := wanted rel (n.app ++ [p]) key isDefault
+    unless visit do continue
     let newLhs := projExpr.instantiateLambdasOrApps #[lhsAp]
     -- the type of the left-hand side is the one written by the user, which is the one that
-    -- generalized projections are keyed on (unlike the type of the value)
+    -- generalized projections are keyed on (unlike the type of the value); in the middle of a
+    -- composite projection, it is that of the value, the intermediate structure
+    let type ← if projNrs.isEmpty then inferType newLhs else inferType newRhs
     nms := nms ++ (← addLemmas c { n with
-      nm := nm.update p (if isPrefix then .prefix else .suffix), type := ← inferType newLhs,
+      nm := nm.update p (if isPrefix then .prefix else .suffix), rel, app := n.app ++ [p], type,
       lhs := newLhs, rhs := newRhs, folded := projExpr.instantiateLambdasOrApps #[foldedAp],
-      args := newArgs, mustBeStr := false, todo := newTodo p, toApply := projNrs,
-      pending := false, eta := false, attrs := #[] })
+      args := newArgs, mustBeStr := false, todo, key, toApply := projNrs,
+      pending := false, eta := false, attrs := #[], self? := none })
   -- recursive generalized projections first, so that the lemmas they generate can be used by
   -- the others
-  let gens := gens.filter (·.1.recurse) ++ gens.filter (!·.1.recurse)
-  for (g, f) in gens do
+  let visits := dryGens.map (·, false) ++ (gens.filter (·.1.recurse)).map (·, true) ++
+    (gens.filter (!·.1.recurse)).map (·, true)
+  for ((g, f), live) in visits do
     let newLhs := f.beta #[lhsAp]
     let newType ← inferType newLhs
     if ← isProp newType then continue
+    let rel := n.rel.update g.name g.pos
+    let app := n.app ++ [g.name]
+    let key := n.key ++ [g.declName]
     nms := nms ++ (← addLemmas c {
-      nm := nm.update g.name g.pos, type := newType, lhs := newLhs,
+      nm := nm.update g.name g.pos, rel, app, type := newType, lhs := newLhs,
       rhs := f.beta #[rhsWhnf?.getD rhsAp], folded := f.beta #[foldedAp], args := newArgs,
-      todo := newTodo g.name, rules := n.rules ++ g.rules, pending := true, eta := !g.recurse,
-      viaGen := true, depth := n.depth + 1, attrs := g.attrs })
+      todo := if live then (wanted rel app key g.isDefault).1 else [], key, add := n.add && live,
+      rules := n.rules ++ g.rules, pending := true, eta := !g.recurse, viaGen := true,
+      depth := n.depth + 1, attrs := g.attrs, self? := some (foldedAp, f, g.kind) })
   return nms
 
-/-- `simps!!` applied to the declaration `declName`. -/
+/-- `simps!!` applied to the declaration `declName`: returns the generated lemmas, and the records
+of the lemmas generated or not generated as tautologies. If `deferWarnings`, the warnings about
+those aren't logged, but recorded. -/
 def simpsGenTac (ref : Syntax) (declName : Name) (cfg : Simps.Config)
-    (todo : List (String × Syntax)) (trc : Bool) : AttrM (Array Name) :=
+    (todo : List Req) (trc : Bool) (deferWarnings := false) :
+    AttrM (Array Name × Array LemmaRec) :=
   withOptions (fun o => if trc then o.set `trace.simps true else o) do
   let env ← withoutExporting getEnv
   let some d := env.find? declName | throwError "Declaration {declName} doesn't exist."
   let lhs : Expr := .const d.name <| d.levelParams.map .param
-  let todo := todo.eraseDups.map fun (proj, stx) => (proj ++ "_", stx)
   let nm : LemmaName :=
     { parent := declName.getPrefix
       components :=
@@ -953,17 +1389,54 @@ def simpsGenTac (ref : Syntax) (declName : Name) (cfg : Simps.Config)
   let rootHead? := match body.getLambdaBody.getAppFn with
     | .const h _ => if (env.find? h matches some (.ctorInfo _)) then none else some h
     | _ => none
-  withoutExporting <| MetaM.run' <| addLemmas { ref, univs := d.levelParams, cfg, rootHead? }
-    { nm, type := d.type, lhs, rhs := body, folded := body, args := #[], mustBeStr := true, todo }
+  let eqns ← IO.mkRef {}
+  let done ← IO.mkRef #[]
+  let fails ← IO.mkRef #[]
+  let recs ← IO.mkRef #[]
+  let lemmas ← withoutExporting <| MetaM.run' <| Simps.withoutUnfolding cfg.notUnfold <|
+    addLemmas
+      { ref, univs := d.levelParams, cfg, rootHead?, eqns, done, fails, recs, deferWarnings }
+      { nm, type := d.type, lhs, rhs := body, folded := body, args := #[], mustBeStr := true, todo }
+  -- every lemma asked for was generated
+  let done ← done.get
+  let fails ← fails.get
+  for r in todo do
+    unless done.contains r.name do
+      let why := match fails.findRev? (·.1 == r.name) with
+        | some (_, msg) => m!"\n{msg}"
+        | none => m!""
+      let x := { nm with components := nm.components ++ [r.name] }.toName
+      if r.key?.isSome then
+        throwErrorAt r.stx "Invalid simp lemma: `simps!!` can't generate the `to_dual` translation \
+          of the lemma {x} asked for.{why}"
+      throwErrorAt r.stx "Invalid simp lemma {x}.{why}"
+  return (lemmas, ← recs.get)
 
-/-- The implementation of the `simps!!` attribute: returns the generated lemmas. -/
-def simpsGenImpl (decl : Name) (stx : Syntax) : AttrM (Array Name) := do
+/-- The implementation of the `simps!!` attribute: returns the generated lemmas, the records of
+the lemmas (see `simpsGenTac`), and the configuration.
+
+If `src?` is the records of the lemmas generated for the `to_dual` translation of `decl`, the
+lemmas asked for are their translations, and the declarations in the options `notUnfold` and
+`notRecursive` are translated. -/
+def simpsGenImpl (decl : Name) (stx : Syntax) (src? : Option (Array LemmaRec) := none)
+    (deferWarnings := false) : AttrM (Array Name × Array LemmaRec × Simps.Config) := do
   match stx with
   | `(attr| simps!! $[?%$trc]? $c:simpsConfig $[$ids]*) =>
     let cfg ← Simps.elabSimpsConfig c
-    let cfg := { cfg with rhsMd := .default, simpRhs := true }
-    let ids := ids.map fun x => (x.getId.eraseMacroScopes.lastComponentAsString, x.raw)
-    simpsGenTac stx decl cfg ids.toList trc.isSome
+    let mut cfg := { cfg with rhsMd := .default, simpRhs := true }
+    let mut todo : List Req := []
+    for x in ids do
+      let name := x.getId.eraseMacroScopes.lastComponentAsString
+      unless todo.any (·.name == name) do todo := todo ++ [{ name, stx := x.raw }]
+    if let some recs := src? then
+      let tr (n : Name) : CoreM Name := return (← dualName? n).getD n
+      cfg := { cfg with
+        notUnfold := ← cfg.notUnfold.mapM tr, notRecursive := ← cfg.notRecursive.mapM tr }
+      todo ← todo.mapM fun r => do
+        let some rec := recs.find? (r.name ∈ ·.reqs) | return r
+        return { r with key? := some (← rec.key.mapM tr) }
+    let (lemmas, recs) ← simpsGenTac stx decl cfg todo trc.isSome deferWarnings
+    return (lemmas, recs, cfg)
   | _ => throwUnsupportedSyntax
 
 initialize registerBuiltinAttribute {
@@ -972,30 +1445,128 @@ initialize registerBuiltinAttribute {
   applicationTime := .afterCompilation
   add := fun decl stx _ => discard <| simpsGenImpl decl stx }
 
-/-- The lemmas generated by `to_dual (attr := simps!!)` for the declarations it was applied to
-first (`simps!!` is applied to a declaration first, and then to its dual). -/
-initialize toDualLemmasRef : IO.Ref (NameMap (Array Name)) ← IO.mkRef {}
+/-- The records of the lemmas generated by `to_dual (attr := simps!!)` for the declarations it was
+applied to first (`simps!!` is applied to a declaration first, and then to its dual), with the
+syntax of the attribute. -/
+initialize toDualRecsRef : IO.Ref (NameMap (Syntax × Array LemmaRec)) ← IO.mkRef {}
+
+/-- Adds the `to_dual` translation of the lemma `src`, named `tgt` (or the name `to_dual` guesses,
+if `tgt` is anonymous), with the attributes of the lemmas generated by `simps!!` with the
+configuration `cfg`, and the extra attributes `attrs`. Returns the error if `to_dual` fails.
+
+If `none`, the translation is an auxiliary declaration (`to_dual none`), without attributes. -/
+def translateLemma (ref : Syntax) (cfg : Simps.Config) (src tgt : Name) (attrs : Array Syntax)
+    (none := false) : AttrM (Except MessageData Name) := do
+  let env ← getEnv
+  let tgt ← try
+      -- `src` is a `simp` lemma: `to_dual` would suggest `to_dual (attr := simp)`
+      withOptions (Translate.linter.existingAttributeWarning.set · false) do
+        let tgts ← Translate.addTranslationAttr ToDual.data src
+          { ref, none, target := if tgt.isAnonymous then tgt else rootNamespace ++ tgt }
+        pure tgts.back!
+    catch e =>
+      -- `to_dual` may fail after adding the declaration
+      setEnv env
+      return .error e.toMessageData
+  trace[simps] "Adding `{.ofConstName tgt}`, the `to_dual` translation of `{.ofConstName src}`"
+  if none then return .ok tgt
+  MetaM.run' <| TermElabM.run' do
+    if cfg.isSimp then
+      addSimpTheorem simpExtension tgt true false .global <| eval_prio default
+    Term.applyAttributes tgt cfg.attrs
+    Term.applyAttributes tgt (← elabAttrs attrs)
+  return .ok tgt
 
 /- With `@[to_dual (attr := simps!!)]`, the lemmas generated for the declaration and for its dual
 are translations of each other.
 
-Their `reassoc` versions (added by the attributes of generalized projections) aren't: as `reassoc`
-does for lemmas with a `to_dual` translation, we tag them `to_dual none`. This needs the
-translations of the lemmas themselves, so we add those here, when `simps!!` is applied to the
-dual declaration, rather than leaving them to `to_dual`. -/
+The lemmas are paired by their keys (see `LemmaRec.key`), translated. When a lemma is generated for
+one of the declarations only, its `to_dual` translation is added instead. This happens when a
+lemma is a tautology for one declaration only (for instance because a `simp` lemma folds a
+definition back for one of them, but has no dual): the translation of the other lemma is not a
+tautology. The returned lemmas are the translations of the lemmas generated for the original
+declaration, in the same number, as `to_dual` expects.
+
+The `reassoc` versions of the lemmas (added by the attributes of generalized projections) aren't
+translations of each other: as `reassoc` does for lemmas with a `to_dual` translation, we tag them
+`to_dual none`. This needs the translations of the lemmas themselves, so we add those here, when
+`simps!!` is applied to the dual declaration, rather than leaving them to `to_dual`. -/
 initialize registerGeneratingAttr `simpsGen fun decl stx _ => do
-  let lemmas ← simpsGenImpl decl stx
-  let some src ← dualName? decl | return lemmas
-  let some srcLemmas := (← toDualLemmasRef.get).find? src |
-    toDualLemmasRef.modify (·.insert decl lemmas)
+  let some src ← dualName? decl | return (← simpsGenImpl decl stx).1
+  let some (srcStx, srcRecs) := (← toDualRecsRef.get).find? src |
+    let (lemmas, recs, _) ← simpsGenImpl decl stx (deferWarnings := true)
+    toDualRecsRef.modify (·.insert decl (stx, recs))
     return lemmas
-  toDualLemmasRef.modify (·.erase src)
-  Translate.insertTranslationsChecked ToDual.data srcLemmas lemmas { ref := stx }
-  for nm in srcLemmas ++ lemmas do
-    let nmAssoc := nm.appendAfter "_assoc"
-    if (← getEnv).contains nmAssoc then
-      liftCommandElabM <| Command.elabCommand <| ←
-        `(command| attribute [to_dual none] $(mkIdent nmAssoc))
-  return lemmas
+  toDualRecsRef.modify (·.erase src)
+  unless srcStx.getPos? == stx.getPos? do return (← simpsGenImpl decl stx).1
+  let (_, recs, cfg) ← simpsGenImpl decl stx srcRecs (deferWarnings := true)
+  let srcRecs ← srcRecs.mapM fun r => return { r with key := ← r.key.mapM fun n =>
+    return (← dualName? n).getD n }
+  let logSkipped (r : LemmaRec) : AttrM Unit := do
+    if let some (ref, msg) := r.warning? then logWarningAt ref msg
+  -- translates the lemma `r` (to `tgt`, or a guessed name if `tgt` is anonymous); if `to_dual`
+  -- fails, logs the warning about `skipped`, and returns `none`
+  let translate (r : LemmaRec) (tgt : Name) (attrs : Array Syntax) (skipped? : Option LemmaRec) :
+      AttrM (Option Name) := do
+    match ← translateLemma stx cfg r.name tgt attrs with
+    | .ok tgt => return some tgt
+    | .error err =>
+      let msg := m!"`to_dual` failed to translate {.ofConstName r.name}:{indentD err}"
+      match skipped?.bind (·.warning?) with
+      | some (ref, w) => logWarningAt ref m!"{w}\nand {msg}"
+      | none => logWarningAt stx m!"`simps!!` generated no lemma for the same projections as \
+          {.ofConstName r.name}, and {msg}"
+      return none
+  -- the `reassoc` versions of the lemmas `s` and `d`, which are translations of each other, get
+  -- `to_dual none` (as soon as possible: translating the next lemmas may need it)
+  let tagAssoc (s d : Name) : AttrM Unit := do
+    for nm in [s, d] do
+      let nmAssoc := nm.appendAfter "_assoc"
+      if (← getEnv).contains nmAssoc &&
+          (Translate.findTranslation? (← getEnv) ToDual.data nmAssoc).isNone then
+        liftCommandElabM <| Command.elabCommand <| ←
+          `(command| attribute [to_dual none] $(mkIdent nmAssoc))
+  -- for each lemma generated for `src`, its translation
+  let mut ret := #[]
+  for s in srcRecs do
+    match recs.find? (·.key == s.key) with
+    | some d =>
+      match s.added, d.added with
+      | true, true =>
+        try
+          Translate.insertTranslationChecked ToDual.data s.name d.name { ref := stx }
+            (isMainTranslation := false)
+          tagAssoc s.name d.name
+          ret := ret.push d.name
+        catch e =>
+          -- typically, the translation of a composition `a ≫ b ≫ c` is `(c' ≫ b') ≫ a'`, not in
+          -- `simp` normal form: as for `reassoc` lemmas, both get auxiliary translations
+          trace[simps] "{.ofConstName d.name} is not the `to_dual` translation of \
+            {.ofConstName s.name}:{indentD e.toMessageData}"
+          let .ok s' ← translateLemma stx cfg s.name .anonymous #[] (none := true) |
+            -- `to_dual` warns about it, as `d.name` is returned
+            ret := ret.push d.name
+          if let .ok d' ← translateLemma stx cfg d.name .anonymous #[] (none := true) then
+            tagAssoc d' d.name
+          tagAssoc s.name s'
+          ret := ret.push s'
+      | true, false =>
+        if (← translate s d.name d.attrs d).isSome then tagAssoc s.name d.name
+        ret := ret.push d.name
+      | false, true =>
+        if (← translate d s.name s.attrs s).isSome then tagAssoc s.name d.name
+      | false, false => logSkipped s; logSkipped d
+    | none =>
+      if s.added then
+        let t ← translate s .anonymous s.attrs none
+        if let some t := t then tagAssoc s.name t
+        ret := ret.push (t.getD s.name)
+      else logSkipped s
+  for d in recs do
+    unless srcRecs.any (·.key == d.key) do
+      if d.added then
+        if let some t ← translate d .anonymous d.attrs none then tagAssoc t d.name
+      else logSkipped d
+  return ret
 
 end Simps.Gen

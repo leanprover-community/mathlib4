@@ -2,6 +2,7 @@ import Mathlib.Tactic.Simps.Generalized
 import Mathlib.Topology.CWComplex.Classical.Subcomplex
 import Mathlib.Topology.Category.TopCat.Basic
 import Mathlib.CategoryTheory.Yoneda
+import Mathlib.Algebra.Group.InjSurj
 
 /-! # Tests for `simps!!`: CW complexes and chosen corepresentations -/
 
@@ -81,3 +82,56 @@ example : ↑(coreprObj (forget TopCat.{0})) = PUnit := coreprObj_carrier
 example : coreprElem (forget TopCat.{0}) = PUnit.unit := coreprElem_def
 
 end SimpsGenCorepr
+
+/-! ### Composite custom projections
+
+`add` is the composite projection `toAdd.add` of `AddSemigroup`. -/
+
+namespace SimpsGenComposite
+
+def Foo := ℕ
+def Foo.n : Foo → ℕ := id
+@[instance_reducible]
+instance : Add Foo := ⟨fun a b => (a.n + b.n : ℕ)⟩
+
+@[simps!!, instance_reducible]
+def tr : AddSemigroup Foo :=
+  Function.Injective.addSemigroup Foo.n (fun _ _ h => h) (fun _ _ => rfl)
+
+example (a b : Foo) : @HAdd.hAdd _ _ _ (@instHAdd _ tr.toAdd) a b = a + b := tr_add a b
+
+end SimpsGenComposite
+
+/-! ### Right-hand sides containing the left-hand side
+
+Lemmas whose right-hand side contains the left-hand side up to associativity and commutativity
+(of the operations `ac_rfl` knows about, and of `≫`) aren't generated. -/
+
+namespace SimpsGenContains
+
+open Lean Elab Tactic CategoryTheory
+
+/-- Checks whether `Simps.Gen.occursOutsideProofs x e` is `expect`. -/
+def check (x e : Term) (expect : Bool) : TacticM Unit := do
+  let x ← instantiateMVars (← elabTerm x none)
+  let e ← instantiateMVars (← elabTerm e none)
+  unless (← Simps.Gen.occursOutsideProofs x e) == expect do
+    throwError "expected {x} {if expect then "" else "not "}to occur in {e}"
+
+set_option hygiene false in
+set_option linter.unusedVariables false in
+set_option linter.unusedTactic false in
+example (a b c : ℕ) (u v w : List ℕ) {C : Type} [Category C] {X Y Z W : C}
+    (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ W) : True := by
+  run_tac do
+    check (← `(b + c)) (← `(a + b + c)) true
+    check (← `(c + a)) (← `(a + b + c)) true
+    check (← `(c + c)) (← `(a + b + c)) false
+    check (← `(b - c)) (← `(a - b - c)) false
+    check (← `(v ++ w)) (← `(u ++ v ++ w)) true
+    check (← `(w ++ u)) (← `(u ++ v ++ w)) false
+    check (← `(g ≫ h)) (← `((f ≫ g) ≫ h)) true
+    check (← `(f ≫ g)) (← `(f ≫ g ≫ h)) true
+  trivial
+
+end SimpsGenContains
