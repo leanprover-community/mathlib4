@@ -21,7 +21,6 @@ The initial intended application is tensor product of presheaves.
 
 @[expose] public section
 
-
 universe v₁ v₂ u₁ u₂
 
 open CategoryTheory
@@ -50,7 +49,6 @@ def tensorObj : C ⥤ D where
 variable {F G F' G'}
 variable (α : F ⟶ G) (β : F' ⟶ G')
 
-set_option backward.defeqAttrib.useBackward true in
 /-- (An auxiliary definition for `functorCategoryMonoidal`.)
 Tensor product of natural transformations into `D`, when `D` is monoidal.
 -/
@@ -80,7 +78,6 @@ end FunctorCategory
 
 open CategoryTheory.Monoidal.FunctorCategory
 
-set_option backward.defeqAttrib.useBackward true in
 /-- When `C` is any category, and `D` is a monoidal category,
 the functor category `C ⥤ D` has a natural pointwise monoidal structure,
 where `(F ⊗ G).obj X = F.obj X ⊗ G.obj X`.
@@ -170,7 +167,6 @@ open CategoryTheory.BraidedCategory
 
 variable [BraidedCategory.{v₂} D]
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- When `C` is any category, and `D` is a braided monoidal category,
 the natural pointwise monoidal structure on the functor category `C ⥤ D`
 is also braided.
@@ -224,7 +220,6 @@ instance {C D E : Type*} [Category* C] [Category* D] [Category* E] [MonoidalCate
     [MonoidalCategory E] (L : D ⥤ E) [L.Monoidal] :
     ((Functor.whiskeringRight C D E).obj L).Monoidal where
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[simps!]
 instance Functor.Monoidal.whiskeringLeft
     (E : Type*) [Category* E] [MonoidalCategory E] (F : C ⥤ D) :
