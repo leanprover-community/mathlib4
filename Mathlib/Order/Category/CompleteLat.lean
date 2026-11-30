@@ -70,8 +70,8 @@ instance hasForgetToBddLat : HasForget₂ CompleteLat BddLat where
 /-- Constructs an isomorphism of complete lattices from an order isomorphism between them. -/
 @[simps]
 def Iso.mk {α β : CompleteLat.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ConcreteCategory.ofHom e
-  inv := ConcreteCategory.ofHom e.symm
+  hom := ConcreteCategory.ofHom e.toCompleteLatticeHom
+  inv := ConcreteCategory.ofHom e.symm.toCompleteLatticeHom
   hom_inv_id := by ext; exact e.symm_apply_apply _
   inv_hom_id := by ext; exact e.apply_symm_apply _
 
