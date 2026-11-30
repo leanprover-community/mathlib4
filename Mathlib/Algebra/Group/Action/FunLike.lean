@@ -53,4 +53,33 @@ protected abbrev mulAction [SMul M F] [Monoid M] [∀ a, MulAction M (β a)] [Is
     MulAction M F :=
   DFunLike.coe_injective.mulAction _ FunLike.coe_smul
 
+section SMulSelf
+
+variable {R : Type*} [SMul R F] [Mul F] [∀ a, Mul (β a)] [∀ a, SMul R (β a)]
+  [IsMulApply F] [IsSMulApply R F]
+
+include i in
+/-- A `FunLike` type with `(f * g) x = f x * g x` is an `R`-scalar tower if `β` is an `R`-scalar
+tower. -/
+protected theorem isScalarTowerSelf [∀ a, IsScalarTower R (β a) (β a)] :
+    IsScalarTower R F F where
+  smul_assoc r f g := by
+    apply DFunLike.ext
+    intro x
+    simp only [smul_eq_mul, mul_apply, smul_apply]
+    rw [← smul_eq_mul, ← smul_eq_mul, smul_assoc]
+
+include i in
+/-- A `FunLike` type with `(f * g) x = f x * g x` has commutative `R`-scalar multiplication if `β`
+has commutative `R`-scalar multiplication. -/
+protected theorem smulCommClassSelf [∀ a, SMulCommClass R (β a) (β a)] :
+    SMulCommClass R F F where
+  smul_comm r f g := by
+    apply DFunLike.ext
+    intro x
+    simp only [smul_eq_mul, mul_apply, smul_apply]
+    rw [← smul_eq_mul, ← smul_eq_mul, smul_comm]
+
+end SMulSelf
+
 end FunLike
