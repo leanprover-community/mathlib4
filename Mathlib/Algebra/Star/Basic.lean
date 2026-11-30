@@ -623,7 +623,7 @@ end MulOpposite
 
 /-- A commutative star magma is a star module over its opposite via
 `Mul.toOppositeSMul`. -/
-instance StarSemigroup.toOpposite_starModule [CommMagma R] [StarMul R] :
+instance StarMul.toOppositeStarModule [CommMagma R] [StarMul R] :
     StarModule Rᵐᵒᵖ R :=
   ⟨fun r s => star_mul' s r.unop⟩
 
