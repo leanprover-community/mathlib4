@@ -102,9 +102,11 @@ variable [AddGroup A]
 
 end AddGroup
 
-@[simp] lemma ofConv_smul [Monoid R] [MulAction R A] (c : R) (x : WithConv A) :
+@[to_additive (attr := simp)]
+lemma ofConv_smul [Monoid R] [MulAction R A] (c : R) (x : WithConv A) :
     ofConv (c • x) = c • ofConv x := rfl
-@[simp] lemma toConv_smul [Monoid R] [MulAction R A] (c : R) (x : A) :
+@[to_additive (attr := simp)]
+lemma toConv_smul [Monoid R] [MulAction R A] (c : R) (x : A) :
     toConv (c • x) = c • toConv x := rfl
 
 section
