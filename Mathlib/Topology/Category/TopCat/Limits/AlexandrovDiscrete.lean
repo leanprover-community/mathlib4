@@ -41,8 +41,7 @@ The direction `x ⤳ y → e x ⤳ e y` is free from continuity, so we drop it f
 convenience.
 
 This version checks the bijection pointwise, at the level of sets; see the unprimed version that
-instead asks for a type-level `Equiv`.
- -/
+instead asks for a type-level `Equiv`. -/
 noncomputable def isEqualizer_of_alexandrovDiscrete' {E Y Z : TopCat}
     [AlexandrovDiscrete E] [AlexandrovDiscrete Y] [AlexandrovDiscrete Z]
     (e : E ⟶ Y) [Mono e] {f g : Y ⟶ Z} (w : e ≫ f = e ≫ g)
