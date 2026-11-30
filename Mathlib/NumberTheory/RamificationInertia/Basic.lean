@@ -272,6 +272,7 @@ end FinrankQuotientMap
 
 section FactLeComap
 
+@[deprecated "Use results of RingTheory.RamificationInertia.Basic" (since := "2026-07-01")]
 local notation "e" => ramificationIdx' p P
 
 /-- `R / p` has a canonical map to `S / (P ^ e)`, where `e` is the ramification index
@@ -339,12 +340,11 @@ theorem quotientToQuotientRangePowQuotSuccAux_mk {i : ℕ} {a : S} (a_mem : a �
   apply Quotient.map'_mk''
 
 section
-variable [hfp : NeZero (ramificationIdx' p P)]
 
 attribute [local instance] Ideal.Quotient.algebraQuotientOfRamificationIdxNeZero in
 /-- `S ⧸ P` embeds into the quotient by `P^(i+1) ⧸ P^e` as a subspace of `P^i ⧸ P^e`. -/
 @[deprecated "Use results of RingTheory.RamificationInertia.Basic" (since := "2026-07-01")]
-noncomputable def quotientToQuotientRangePowQuotSucc
+noncomputable def quotientToQuotientRangePowQuotSucc [NeZero (ramificationIdx' p P)]
     {i : ℕ} {a : S} (a_mem : a ∈ P ^ i) :
     S ⧸ P →ₗ[R ⧸ p]
       (P ^ i).map (Ideal.Quotient.mk (P ^ e)) ⧸ LinearMap.range (powQuotSuccInclusion p P i) where
@@ -364,14 +364,16 @@ noncomputable def quotientToQuotientRangePowQuotSucc
     ring
 
 @[deprecated "Use results of RingTheory.RamificationInertia.Basic" (since := "2026-07-01")]
-theorem quotientToQuotientRangePowQuotSucc_mk {i : ℕ} {a : S} (a_mem : a ∈ P ^ i) (x : S) :
+theorem quotientToQuotientRangePowQuotSucc_mk [NeZero (ramificationIdx' p P)]
+    {i : ℕ} {a : S} (a_mem : a ∈ P ^ i) (x : S) :
     quotientToQuotientRangePowQuotSucc p P a_mem (Submodule.Quotient.mk x) =
       Submodule.Quotient.mk ⟨_, Ideal.mem_map_of_mem _ (Ideal.mul_mem_right x _ a_mem)⟩ :=
   quotientToQuotientRangePowQuotSuccAux_mk p P a_mem x
 
 set_option backward.isDefEq.respectTransparency.types false in
 @[deprecated "Use results of RingTheory.RamificationInertia.Basic" (since := "2026-07-01")]
-theorem quotientToQuotientRangePowQuotSucc_injective [IsDedekindDomain S] [P.IsPrime]
+theorem quotientToQuotientRangePowQuotSucc_injective [NeZero (ramificationIdx' p P)]
+    [IsDedekindDomain S] [P.IsPrime]
     {i : ℕ} (hi : i < e) {a : S} (a_mem : a ∈ P ^ i) (a_notMem : a ∉ P ^ (i + 1)) :
     Function.Injective (quotientToQuotientRangePowQuotSucc p P a_mem) := fun x =>
   Quotient.inductionOn x fun x y =>
@@ -391,7 +393,8 @@ theorem quotientToQuotientRangePowQuotSucc_injective [IsDedekindDomain S] [P.IsP
           a_notMem
 
 @[deprecated "Use results of RingTheory.RamificationInertia.Basic" (since := "2026-07-01")]
-theorem quotientToQuotientRangePowQuotSucc_surjective [IsDedekindDomain S]
+theorem quotientToQuotientRangePowQuotSucc_surjective [NeZero (ramificationIdx' p P)]
+    [IsDedekindDomain S]
     (hP0 : P ≠ ⊥) [hP : P.IsPrime] {i : ℕ} (hi : i < e) {a : S} (a_mem : a ∈ P ^ i)
     (a_notMem : a ∉ P ^ (i + 1)) :
     Function.Surjective (quotientToQuotientRangePowQuotSucc p P a_mem) := by
@@ -418,7 +421,8 @@ attribute [local instance] Ideal.Quotient.algebraQuotientOfRamificationIdxNeZero
 /-- Quotienting `P^i / P^e` by its subspace `P^(i+1) ⧸ P^e` is
 `R ⧸ p`-linearly isomorphic to `S ⧸ P`. -/
 @[deprecated "Use results of RingTheory.RamificationInertia.Basic" (since := "2026-07-01")]
-noncomputable def quotientRangePowQuotSuccInclusionEquiv [IsDedekindDomain S]
+noncomputable def quotientRangePowQuotSuccInclusionEquiv [NeZero (ramificationIdx' p P)]
+    [IsDedekindDomain S]
     [P.IsPrime] (hP : P ≠ ⊥) {i : ℕ} (hi : i < e) :
     ((P ^ i).map (Ideal.Quotient.mk (P ^ e)) ⧸ LinearMap.range (powQuotSuccInclusion p P i))
       ≃ₗ[R ⧸ p] S ⧸ P := by
@@ -434,7 +438,8 @@ attribute [local instance] Ideal.Quotient.algebraQuotientOfRamificationIdxNeZero
 /-- Since the inclusion `(P^(i + 1) / P^e) ⊂ (P^i / P^e)` has a kernel isomorphic to `P / S`,
 `[P^i / P^e : R / p] = [P^(i+1) / P^e : R / p] + [P / S : R / p]` -/
 @[deprecated "Use results of RingTheory.RamificationInertia.Basic" (since := "2026-07-01")]
-theorem rank_pow_quot_aux [IsDedekindDomain S] [p.IsMaximal] [P.IsPrime] (hP0 : P ≠ ⊥)
+theorem rank_pow_quot_aux [NeZero (ramificationIdx' p P)]
+    [IsDedekindDomain S] [p.IsMaximal] [P.IsPrime] (hP0 : P ≠ ⊥)
     {i : ℕ} (hi : i < e) :
     Module.rank (R ⧸ p) (Ideal.map (Ideal.Quotient.mk (P ^ e)) (P ^ i)) =
       Module.rank (R ⧸ p) (S ⧸ P) +
@@ -445,7 +450,8 @@ theorem rank_pow_quot_aux [IsDedekindDomain S] [p.IsMaximal] [P.IsPrime] (hP0 : 
 
 attribute [local instance] Ideal.Quotient.algebraQuotientOfRamificationIdxNeZero in
 @[deprecated "Use results of RingTheory.RamificationInertia.Basic" (since := "2026-07-01")]
-theorem rank_pow_quot [IsDedekindDomain S] [p.IsMaximal] [P.IsPrime] (hP0 : P ≠ ⊥)
+theorem rank_pow_quot [NeZero (ramificationIdx' p P)]
+    [IsDedekindDomain S] [p.IsMaximal] [P.IsPrime] (hP0 : P ≠ ⊥)
     (i : ℕ) (hi : i ≤ e) :
     Module.rank (R ⧸ p) (Ideal.map (Ideal.Quotient.mk (P ^ e)) (P ^ i)) =
       (e - i) • Module.rank (R ⧸ p) (S ⧸ P) := by
@@ -643,7 +649,7 @@ theorem ramificationIdx_le_finrank [NoZeroSMulDivisors R S] {p : Ideal R} [p.IsM
     (P : Ideal S) [hP₁ : P.IsPrime] [hP₂ : P.LiesOver p] :
     p.ramificationIdx' P ≤ Module.finrank K L := by
   by_cases hp0 : p = ⊥
-  · simp [hp0]
+  · simp [hp0, ramificationIdx'_bot]
   have hP : P ∈ IsDedekindDomain.primesOverFinset p S :=
     (IsDedekindDomain.mem_primesOverFinset_iff hp0 _).mpr ⟨hP₁, hP₂⟩
   rw [← sum_ramification_inertia S K L hp0, ← Finset.add_sum_erase _ _ hP]
