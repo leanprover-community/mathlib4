@@ -362,7 +362,6 @@ open ContinuousMap
 state and prove the Stone-Weierstrass theorem, in favor of using `StarSubalgebra`s,
 which didn't exist at the time Stone-Weierstrass was written. -/
 
-
 set_option backward.isDefEq.respectTransparency false in
 /-- If a star subalgebra of `C(X, 𝕜)` separates points, then the real subalgebra
 of its purely real-valued elements also separates points. -/
@@ -635,7 +634,7 @@ lemma ContinuousMapZero.adjoin_id_dense (s : Set 𝕜) [Fact (0 ∈ s)]
     ← ContinuousMap.ker_evalStarAlgHom_eq_closure_adjoin_id s h0']
   apply Set.eq_univ_of_forall fun f ↦ ?_
   simp only [Set.mem_preimage, SetLike.mem_coe, RingHom.mem_ker,
-    ContinuousMap.evalStarAlgHom_apply, ContinuousMap.coe_ofClass]
+    ContinuousMap.evalStarAlgHom_apply]
   exact map_zero f
 
 open NonUnitalStarAlgebra in

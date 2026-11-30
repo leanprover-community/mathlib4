@@ -18,15 +18,20 @@ and proves the modular transformation properties `θ (τ + 2) = θ τ` and
 `θ (-1 / τ) = (-I * τ) ^ (1 / 2) * θ τ`, using Poisson's summation formula for the latter. We also
 show that `θ` is differentiable on `ℍ`, and `θ(τ) - 1` has exponential decay as `im τ → ∞`.
 
-We also define the Jacobi theta functions `θ₂ = jacobiTheta₁₀` and `θ₄ = jacobiTheta₀₁` (with
-`θ₃ = jacobiTheta`), and prove the transformation laws of `θ₂`, `θ₃` and `θ₄` under `τ ↦ 1 + τ`
-and `τ ↦ -1 / τ`. Finally, we show that `θ₂` and `θ₄` are differentiable on `ℍ`, and that
-`θ₂(τ)` and `θ₄(τ) - 1` have exponential decay as `im τ → ∞`.
+We also define the theta constants `jacobiThetaNull₂` and `jacobiThetaNull₄`,
+
+$$\theta_2(\tau) = \sum_{n \in \mathbb{Z}} \exp (i \pi (n + 1/2) ^ 2 \tau), \qquad
+\theta_4(\tau) = \sum_{n \in \mathbb{Z}} (-1) ^ n \exp (i \pi n ^ 2 \tau),$$
+
+and prove the transformation laws of `jacobiThetaNull₂`, `θ₃ = jacobiTheta` and `jacobiThetaNull₄`
+under `τ ↦ 1 + τ` and `τ ↦ -1 / τ`. Finally, we show that `jacobiThetaNull₂` and
+`jacobiThetaNull₄` are differentiable on `ℍ`, and that `θ₂(τ)` and `θ₄(τ) - 1` have exponential
+decay as `im τ → ∞`.
 
 ## Notation
 
-With `open scoped JacobiTheta`, we write `θ₂`, `θ₃` and `θ₄` for `jacobiTheta₁₀`, `jacobiTheta`
-and `jacobiTheta₀₁` respectively.
+With `open scoped JacobiTheta`, we write `θ₂`, `θ₃` and `θ₄` for `jacobiThetaNull₂`,
+`jacobiTheta` and `jacobiThetaNull₄` respectively.
 -/
 
 @[expose] public section
@@ -63,44 +68,41 @@ theorem jacobiTheta_S_smul (τ : ℍ) :
     inv_neg, neg_div, one_div]
 
 /-!
-## The theta functions `θ₂` and `θ₄`
+## The theta constants `θ₂` and `θ₄`
 
-In the characteristic notation, `θ₂`, `θ₃` and `θ₄` are `θ₁₀`, `θ₀₀` and `θ₀₁` respectively, which
-explains the names `jacobiTheta₁₀` and `jacobiTheta₀₁`.
+See the module docstring for the naming conventions.
 -/
 
-/-- The Jacobi theta function `θ₄(τ) = ∑' (n : ℤ), (-1) ^ n * exp (π * I * n ^ 2 * τ)`, also
-denoted `θ₀₁`. -/
-noncomputable def jacobiTheta₀₁ (τ : ℂ) : ℂ :=
-  ∑' n : ℤ, (-1 : ℂ) ^ n * cexp (π * I * (n : ℂ) ^ 2 * τ)
-
-lemma jacobiTheta₀₁_apply (τ : ℂ) :
-    jacobiTheta₀₁ τ = ∑' n : ℤ, (-1 : ℂ) ^ n * cexp (π * I * (n : ℂ) ^ 2 * τ) := rfl
-
-/-- The Jacobi theta function `θ₂(τ) = ∑' (n : ℤ), exp (π * I * (n + 1 / 2) ^ 2 * τ)`, also
-denoted `θ₁₀`. -/
-noncomputable def jacobiTheta₁₀ (τ : ℂ) : ℂ :=
+/-- The theta constant `θ₂(τ) = ∑' (n : ℤ), exp (π * I * (n + 1 / 2) ^ 2 * τ)`. -/
+noncomputable def jacobiThetaNull₂ (τ : ℂ) : ℂ :=
   ∑' n : ℤ, cexp (π * I * ((n : ℂ) + 1 / 2) ^ 2 * τ)
 
-lemma jacobiTheta₁₀_apply (τ : ℂ) :
-    jacobiTheta₁₀ τ = ∑' n : ℤ, cexp (π * I * ((n : ℂ) + 1 / 2) ^ 2 * τ) := rfl
+lemma jacobiThetaNull₂_apply (τ : ℂ) :
+    jacobiThetaNull₂ τ = ∑' n : ℤ, cexp (π * I * ((n : ℂ) + 1 / 2) ^ 2 * τ) := rfl
+
+/-- The theta constant `θ₄(τ) = ∑' (n : ℤ), (-1) ^ n * exp (π * I * n ^ 2 * τ)`. -/
+noncomputable def jacobiThetaNull₄ (τ : ℂ) : ℂ :=
+  ∑' n : ℤ, (-1 : ℂ) ^ n * cexp (π * I * (n : ℂ) ^ 2 * τ)
+
+lemma jacobiThetaNull₄_apply (τ : ℂ) :
+    jacobiThetaNull₄ τ = ∑' n : ℤ, (-1 : ℂ) ^ n * cexp (π * I * (n : ℂ) ^ 2 * τ) := rfl
 
 namespace JacobiTheta
 
-@[inherit_doc] scoped notation "θ₂" => jacobiTheta₁₀
+@[inherit_doc] scoped notation "θ₂" => jacobiThetaNull₂
 @[inherit_doc] scoped notation "θ₃" => jacobiTheta
-@[inherit_doc] scoped notation "θ₄" => jacobiTheta₀₁
+@[inherit_doc] scoped notation "θ₄" => jacobiThetaNull₄
 
 end JacobiTheta
 
 open scoped JacobiTheta
 
-lemma jacobiTheta₀₁_eq_jacobiTheta₂ (τ : ℂ) : θ₄ τ = jacobiTheta₂ (1 / 2) τ := by
+lemma jacobiThetaNull₄_eq_jacobiTheta₂ (τ : ℂ) : θ₄ τ = jacobiTheta₂ (1 / 2) τ := by
   refine tsum_congr fun n ↦ ?_
   rw [jacobiTheta₂_term, ← exp_pi_mul_I, ← Complex.exp_intCast_mul, ← Complex.exp_add]
   ring_nf
 
-lemma jacobiTheta₁₀_eq_jacobiTheta₂ (τ : ℂ) :
+lemma jacobiThetaNull₂_eq_jacobiTheta₂ (τ : ℂ) :
     θ₂ τ = cexp (π * I * τ / 4) * jacobiTheta₂ (τ / 2) τ := by
   rw [jacobiTheta₂, ← tsum_mul_left]
   refine tsum_congr fun n ↦ ?_
@@ -109,34 +111,34 @@ lemma jacobiTheta₁₀_eq_jacobiTheta₂ (τ : ℂ) :
 
 theorem jacobiTheta_one_add (τ : ℂ) : θ₃ (1 + τ) = θ₄ τ := by
   rw [jacobiTheta_eq_jacobiTheta₂, add_comm, jacobiTheta₂_add_one_right, zero_add,
-    jacobiTheta₀₁_eq_jacobiTheta₂]
+    jacobiThetaNull₄_eq_jacobiTheta₂]
 
-theorem jacobiTheta₀₁_one_add (τ : ℂ) : θ₄ (1 + τ) = θ₃ τ := by
-  rw [jacobiTheta₀₁_eq_jacobiTheta₂, add_comm, jacobiTheta₂_add_one_right, add_halves,
+theorem jacobiThetaNull₄_one_add (τ : ℂ) : θ₄ (1 + τ) = θ₃ τ := by
+  rw [jacobiThetaNull₄_eq_jacobiTheta₂, add_comm, jacobiTheta₂_add_one_right, add_halves,
     jacobiTheta_eq_jacobiTheta₂, ← jacobiTheta₂_add_left 0, zero_add]
 
-theorem jacobiTheta₁₀_one_add (τ : ℂ) : θ₂ (1 + τ) = cexp (π * I / 4) * θ₂ τ := by
+theorem jacobiThetaNull₂_one_add (τ : ℂ) : θ₂ (1 + τ) = cexp (π * I / 4) * θ₂ τ := by
   have : (τ + 1) / 2 + 1 / 2 = τ / 2 + 1 := by ring
-  rw [jacobiTheta₁₀_eq_jacobiTheta₂, add_comm, jacobiTheta₂_add_one_right, this,
-    jacobiTheta₂_add_left, jacobiTheta₁₀_eq_jacobiTheta₂, ← mul_assoc, ← Complex.exp_add]
+  rw [jacobiThetaNull₂_eq_jacobiTheta₂, add_comm, jacobiTheta₂_add_one_right, this,
+    jacobiTheta₂_add_left, jacobiThetaNull₂_eq_jacobiTheta₂, ← mul_assoc, ← Complex.exp_add]
   ring_nf
 
-theorem jacobiTheta₀₁_S_smul (τ : ℍ) :
+theorem jacobiThetaNull₄_S_smul (τ : ℍ) :
     θ₄ ↑(ModularGroup.S • τ) = (-I * τ) ^ (1 / 2 : ℂ) * θ₂ τ := by
   have h : (-I * τ) ^ (1 / 2 : ℂ) ≠ 0 := by simp [cpow_eq_zero_iff, τ.ne_zero]
   have h0 : (τ : ℂ) ≠ 0 := τ.ne_zero
-  rw [UpperHalfPlane.modular_S_smul, UpperHalfPlane.coe_mk, jacobiTheta₀₁_eq_jacobiTheta₂,
-    jacobiTheta₁₀_eq_jacobiTheta₂, jacobiTheta₂_functional_equation _ τ,
+  rw [UpperHalfPlane.modular_S_smul, UpperHalfPlane.coe_mk, jacobiThetaNull₄_eq_jacobiTheta₂,
+    jacobiThetaNull₂_eq_jacobiTheta₂, jacobiTheta₂_functional_equation _ τ,
     (by field : (τ : ℂ) / 2 / τ = 1 / 2), (by field : -1 / (τ : ℂ) = (-(τ : ℂ))⁻¹),
     (by field : -π * I * ((τ : ℂ) / 2) ^ 2 / τ = -(π * I * τ / 4)), Complex.exp_neg]
   field
 
-theorem jacobiTheta₁₀_S_smul (τ : ℍ) :
+theorem jacobiThetaNull₂_S_smul (τ : ℍ) :
     θ₂ ↑(ModularGroup.S • τ) = (-I * τ) ^ (1 / 2 : ℂ) * θ₄ τ := by
   have h : (-I * τ) ^ (1 / 2 : ℂ) ≠ 0 := by simp [cpow_eq_zero_iff, τ.ne_zero]
-  rw [UpperHalfPlane.modular_S_smul, jacobiTheta₀₁_eq_jacobiTheta₂,jacobiTheta₁₀_eq_jacobiTheta₂,
-    jacobiTheta₂_functional_equation _ τ, ← mul_assoc, ← jacobiTheta₂_neg_left, ← mul_assoc,
-      mul_one_div_cancel h]
+  rw [UpperHalfPlane.modular_S_smul, jacobiThetaNull₄_eq_jacobiTheta₂,
+    jacobiThetaNull₂_eq_jacobiTheta₂, jacobiTheta₂_functional_equation _ τ, ← mul_assoc,
+    ← jacobiTheta₂_neg_left, ← mul_assoc, mul_one_div_cancel h]
   ring_nf
 
 /-!
@@ -212,20 +214,20 @@ theorem differentiableAt_jacobiTheta :
 theorem continuousAt_jacobiTheta : ContinuousAt jacobiTheta τ :=
   (differentiableAt_jacobiTheta hτ).continuousAt
 
-theorem differentiableAt_jacobiTheta₀₁ : DifferentiableAt ℂ jacobiTheta₀₁ τ := by
-  rw [funext jacobiTheta₀₁_eq_jacobiTheta₂]
+theorem differentiableAt_jacobiThetaNull₄ : DifferentiableAt ℂ jacobiThetaNull₄ τ := by
+  rw [funext jacobiThetaNull₄_eq_jacobiTheta₂]
   exact differentiableAt_jacobiTheta₂_snd _ hτ
 
-theorem continuousAt_jacobiTheta₀₁ : ContinuousAt jacobiTheta₀₁ τ :=
-  (differentiableAt_jacobiTheta₀₁ hτ).continuousAt
+theorem continuousAt_jacobiThetaNull₄ : ContinuousAt jacobiThetaNull₄ τ :=
+  (differentiableAt_jacobiThetaNull₄ hτ).continuousAt
 
-theorem differentiableAt_jacobiTheta₁₀ :
-    DifferentiableAt ℂ jacobiTheta₁₀ τ := by
-  rw [funext jacobiTheta₁₀_eq_jacobiTheta₂]
+theorem differentiableAt_jacobiThetaNull₂ :
+    DifferentiableAt ℂ jacobiThetaNull₂ τ := by
+  rw [funext jacobiThetaNull₂_eq_jacobiTheta₂]
   fun_prop
 
-theorem continuousAt_jacobiTheta₁₀ : ContinuousAt jacobiTheta₁₀ τ :=
-  (differentiableAt_jacobiTheta₁₀ hτ).continuousAt
+theorem continuousAt_jacobiThetaNull₂ : ContinuousAt jacobiThetaNull₂ τ :=
+  (differentiableAt_jacobiThetaNull₂ hτ).continuousAt
 
 end
 
@@ -253,7 +255,7 @@ theorem tendsto_jacobiTheta_at_im_infty : Tendsto jacobiTheta (comap im atTop) (
     isBigO_at_im_infty_jacobiTheta_sub_one.trans_tendsto (tendsto_rexp_neg_mul_im pi_pos)
 
 /-- The norm of `θ₄ τ - 1` decays exponentially as `im τ → ∞`. -/
-theorem isBigO_at_im_infty_jacobiTheta₀₁_sub_one :
+theorem isBigO_at_im_infty_jacobiThetaNull₄_sub_one :
     (θ₄ · - 1) =O[comap im atTop] fun τ ↦ rexp (-π * τ.im) := by
   have h : Tendsto (1 + ·) (comap im atTop) (comap im atTop) :=
     tendsto_comap_iff.mpr <| by simp [Function.comp_def, tendsto_comap]
@@ -261,12 +263,12 @@ theorem isBigO_at_im_infty_jacobiTheta₀₁_sub_one :
     isBigO_at_im_infty_jacobiTheta_sub_one.comp_tendsto h
 
 /-- `θ₄ τ` tends to `1` as `im τ → ∞`. -/
-theorem tendsto_jacobiTheta₀₁_at_im_infty : Tendsto jacobiTheta₀₁ (comap im atTop) (𝓝 1) :=
+theorem tendsto_jacobiThetaNull₄_at_im_infty : Tendsto jacobiThetaNull₄ (comap im atTop) (𝓝 1) :=
   tendsto_sub_nhds_zero_iff.mp <|
-    isBigO_at_im_infty_jacobiTheta₀₁_sub_one.trans_tendsto (tendsto_rexp_neg_mul_im pi_pos)
+    isBigO_at_im_infty_jacobiThetaNull₄_sub_one.trans_tendsto (tendsto_rexp_neg_mul_im pi_pos)
 
 /-- The norm of `θ₂ τ` decays exponentially as `im τ → ∞`. -/
-theorem isBigO_at_im_infty_jacobiTheta₁₀ :
+theorem isBigO_at_im_infty_jacobiThetaNull₂ :
     θ₂ =O[comap im atTop] fun τ ↦ rexp (-π * τ.im / 4) := by
   have hs : Summable fun n : ℤ ↦ ‖jacobiTheta₂_term n (I / 2) I‖ :=
     summable_norm_iff.mpr <| (summable_jacobiTheta₂_term_iff _ _).mpr (by simp)
@@ -279,10 +281,10 @@ theorem isBigO_at_im_infty_jacobiTheta₁₀ :
       div_ofNat_im, I_im]
     have hn : (0 : ℝ) ≤ n ^ 2 + n := by norm_cast; nlinarith
     nlinarith [mul_nonneg (mul_nonneg pi_pos.le hn) (sub_nonneg.mpr (hτ ▸ hy))]
-  grw [jacobiTheta₁₀_eq_jacobiTheta₂, norm_mul, mul_comm, h₁]
+  grw [jacobiThetaNull₂_eq_jacobiTheta₂, norm_mul, mul_comm, h₁]
   simp [Complex.norm_exp, Real.norm_eq_abs, Real.abs_exp]
 
 /-- `θ₂ τ` tends to `0` as `im τ → ∞`. -/
-theorem tendsto_jacobiTheta₁₀_at_im_infty : Tendsto jacobiTheta₁₀ (comap im atTop) (𝓝 0) :=
-  isBigO_at_im_infty_jacobiTheta₁₀.trans_tendsto <|
+theorem tendsto_jacobiThetaNull₂_at_im_infty : Tendsto jacobiThetaNull₂ (comap im atTop) (𝓝 0) :=
+  isBigO_at_im_infty_jacobiThetaNull₂.trans_tendsto <|
     (tendsto_rexp_neg_mul_im (c := π / 4) (by positivity)).congr fun τ ↦ by ring_nf
