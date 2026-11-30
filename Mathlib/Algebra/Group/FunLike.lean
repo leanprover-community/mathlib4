@@ -107,6 +107,13 @@ section GroupInstances
 
 variable [Mul F]
 
+/-- A `FunLike` type that satisfies `(f * g) x = f x * g x` is a commutative magma if `β` is a
+commutative magma. -/
+@[to_additive /-- A `FunLike` type that satisfies `(f + g) x = f x + g x` is a commutative additive
+magma if `β` is a commutative additive magma. -/]
+protected abbrev commMagma [∀ a, CommMagma (β a)] [IsMulApply F] : CommMagma F :=
+  DFunLike.coe_injective.commMagma (fun (f : F) ↦ (f : (a : α) → β a)) coe_mul
+
 /-- A `FunLike` type that satisfies `(f * g) x = f x * g x` is a semigroup if `β` is a semigroup. -/
 @[to_additive /-- A `FunLike` type that satisfies `(f + g) x = f x + g x` is an additive semigroup
 if `β` is an additive semigroup. -/]

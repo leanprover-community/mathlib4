@@ -269,6 +269,8 @@ def nameDict : Std.HashMap String (List String) := .ofList [
   ("functorι", ["Functorπ"]),
   ("structured", ["Costructured"]),
   ("costructured", ["Structured"]),
+  ("filtered", ["Cofiltered"]),
+  ("cofiltered", ["Filtered"]),
 ]
 
 @[inherit_doc GuessName.GuessNameData.abbreviationDict]
