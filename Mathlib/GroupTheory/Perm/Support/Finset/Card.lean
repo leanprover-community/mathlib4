@@ -52,7 +52,7 @@ theorem card_supportFinset_eq_zero {f : Perm α} : #f.supportFinset = 0 ↔ f = 
 @[deprecated (since := "2026-11-16")] alias card_support_eq_zero := card_supportFinset_eq_zero
 
 theorem one_lt_card_supportFinset_of_ne_one {f : Perm α} (h : f ≠ 1) : 1 < #f.supportFinset := by
-  simp_rw [one_lt_card_iff, mem_supportFinset, ← not_or]
+  simp_rw [one_lt_card_iff, mem_supportFinset_iff, ← not_or]
   contrapose! h
   ext a
   specialize h (f a) a
@@ -85,7 +85,7 @@ theorem card_supportFinset_swap_mul {f : Perm α} {x : α} (hx : f x ≠ x) :
     #(swap x (f x) * f).supportFinset < #f.supportFinset :=
   Finset.card_lt_card
     ⟨fun _ hz => (mem_supportFinset_swap_mul_imp_mem_supportFinset_ne hz).left, fun h =>
-      absurd (h (mem_supportFinset.2 hx)) (mt mem_supportFinset.1 (by simp))⟩
+      absurd (h (mem_supportFinset_iff.2 hx)) (mt mem_supportFinset_iff.1 (by simp))⟩
 
 @[deprecated (since := "2026-11-16")] alias card_support_swap_mul := card_supportFinset_swap_mul
 
@@ -104,7 +104,7 @@ theorem card_supportFinset_eq_two {f : Perm α} : #f.supportFinset = 2 ↔ IsSwa
     refine ⟨x, y, hmem, ?_⟩
     ext a
     have key : ∀ b, f b ≠ b ↔ _ := fun b => by
-      rw [← mem_supportFinset, ← hins, mem_insert, mem_singleton]
+      rw [← mem_supportFinset_iff, ← hins, mem_insert, mem_singleton]
     by_cases ha : f a = a
     · have ha' := not_or.mp (mt (key a).mpr (not_not.mpr ha))
       rw [ha, swap_apply_of_ne_of_ne ha'.1 ha'.2]

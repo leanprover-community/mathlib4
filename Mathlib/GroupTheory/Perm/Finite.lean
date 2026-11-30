@@ -52,8 +52,9 @@ theorem isConj_of_supportFinset_equiv
   by_cases hx : x ∈ σ.supportFinset
   · rw [Equiv.extendSubtype_apply_of_mem, Equiv.extendSubtype_apply_of_mem]
     · exact hf x (Finset.mem_coe.2 hx)
-  · rwa [Classical.not_not.1 ((not_congr mem_supportFinset).1 (Equiv.extendSubtype_not_mem f _ _)),
-      Classical.not_not.1 ((not_congr mem_supportFinset).mp hx)]
+  · rwa [Classical.not_not.1
+        ((not_congr mem_supportFinset_iff).1 (Equiv.extendSubtype_not_mem f _ _)),
+      Classical.not_not.1 ((not_congr mem_supportFinset_iff).mp hx)]
 
 @[deprecated (since := "2026-11-16")] alias isConj_of_support_equiv := isConj_of_supportFinset_equiv
 
@@ -185,7 +186,7 @@ theorem Disjoint.isConj_mul [Finite α] {σ τ π ρ : Perm α} (hc1 : IsConj σ
     Equiv.sumCongr_apply]
   rw [hd1', Set.mem_union] at hx
   rcases hx with hxσ | hxτ
-  · rw [mem_coe, mem_supportFinset] at hxσ
+  · rw [mem_coe, mem_supportFinset_iff] at hxσ
     rw [Set.union_apply_left, Set.union_apply_left]
     · simp only [subtypeEquiv_apply, Perm.coe_mul, Sum.map_inl, comp_apply,
         Set.union_symm_apply_left, Subtype.coe_mk, apply_eq_iff_eq, coe_inv]
@@ -193,10 +194,10 @@ theorem Disjoint.isConj_mul [Finite α] {σ τ π ρ : Perm α} (hc1 : IsConj σ
       · rw [mul_apply, mul_apply, coe_inv] at h
         rw [h, symm_apply_apply, (hd1 x).resolve_left hxσ]
       · rwa [mul_apply, mul_apply, coe_inv, symm_apply_apply, apply_eq_iff_eq]
-    · rwa [Subtype.coe_mk, mem_coe, mem_supportFinset]
+    · rwa [Subtype.coe_mk, mem_coe, mem_supportFinset_iff]
     · rwa [Subtype.coe_mk, Perm.mul_apply, (hd1 x).resolve_left hxσ, mem_coe,
-        apply_mem_supportFinset, mem_supportFinset]
-  · rw [mem_coe, ← apply_mem_supportFinset, mem_supportFinset] at hxτ
+        apply_mem_supportFinset, mem_supportFinset_iff]
+  · rw [mem_coe, ← apply_mem_supportFinset, mem_supportFinset_iff] at hxτ
     rw [Set.union_apply_right, Set.union_apply_right]
     · simp only [subtypeEquiv_apply, Perm.coe_mul, Sum.map_inr, comp_apply,
         Set.union_symm_apply_right, Subtype.coe_mk]
@@ -204,9 +205,9 @@ theorem Disjoint.isConj_mul [Finite α] {σ τ π ρ : Perm α} (hc1 : IsConj σ
       · rw [mul_apply, mul_apply, coe_inv] at h
         rw [coe_inv, coe_inv, symm_apply_apply, h, (hd1 (τ x)).resolve_right hxτ]
       · rwa [mul_apply, mul_apply, coe_inv, symm_apply_apply, apply_eq_iff_eq]
-    · rwa [Subtype.coe_mk, mem_coe, ← apply_mem_supportFinset, mem_supportFinset]
+    · rwa [Subtype.coe_mk, mem_coe, ← apply_mem_supportFinset, mem_supportFinset_iff]
     · rwa [Subtype.coe_mk, Perm.mul_apply, (hd1 (τ x)).resolve_right hxτ,
-        mem_coe, mem_supportFinset]
+        mem_coe, mem_supportFinset_iff]
 
 theorem apply_mem_fixedPoints_iff_mem_of_mem_centralizer {g p : Perm α}
     (hp : p ∈ Subgroup.centralizer {g}) {x : α} :
@@ -243,7 +244,7 @@ lemma ofSubtype_supportFinset_disjoint {σ : Perm α} (x : Perm (Function.fixedP
     _root_.Disjoint x.ofSubtype.supportFinset σ.supportFinset := by
   rw [Finset.disjoint_iff_ne]
   rintro a ha b hb rfl
-  rw [mem_supportFinset] at ha hb
+  rw [mem_supportFinset_iff] at ha hb
   exact ha (ofSubtype_apply_of_not_mem x (mt Function.mem_fixedPoints_iff.mp hb))
 
 @[deprecated (since := "2026-11-16")] alias ofSubtype_support_disjoint :=
@@ -308,7 +309,7 @@ theorem mem_range_ofSubtype_iff {p : α → Prop} [DecidablePred p] {g : Perm α
     exact fun ⟨hx, _⟩ ↦ hx
   · intro hg
     refine ⟨g.subtypePerm fun x ↦ ?_, ofSubtype_subtypePerm _ fun x hx ↦
-        hg (mem_supportFinset.mpr hx)⟩
+        hg (mem_supportFinset_iff.mpr hx)⟩
     by_cases hx : g x = x
     · rw [hx]
     · refine iff_of_true (hg ?_) (hg ?_) <;> simpa

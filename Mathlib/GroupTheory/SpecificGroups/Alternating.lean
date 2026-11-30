@@ -325,7 +325,7 @@ theorem center_eq_bot (hα4 : 4 ≤ Nat.card α) :
   simp only [← Subtype.coe_inj, Subgroup.coe_one, ← supportFinset_eq_empty_iff,
     Finset.eq_empty_iff_forall_notMem]
   intro a ha
-  have hab : g a ≠ a := by rw [← mem_supportFinset]; exact ha
+  have hab : g a ≠ a := by rw [← mem_supportFinset_iff]; exact ha
   have : 2 ≤ (({a, g a} : Finset α)ᶜ).card := by
     rw [← Nat.add_le_add_iff_left, Finset.card_add_card_compl]
     rw [← Nat.card_eq_fintype_card]
