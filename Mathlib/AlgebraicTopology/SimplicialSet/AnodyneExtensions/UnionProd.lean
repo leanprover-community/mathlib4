@@ -208,7 +208,6 @@ variable {x} {hd : x.dim = d + 1} {l : Fin (d + 1)} (hl : IsIndex x hd l.succ)
 
 include hl
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The type (II) simplex obtained as a face of a type (I) simplex. -/
 @[simps -isSimp]
 noncomputable abbrev δ :
@@ -325,13 +324,11 @@ lemma φ_of_gt (i : Fin (d + 2)) (hi : (min x hd).castSucc < i) :
     φ x hd i = objEquiv (x.cast hd).simplex (i.pred (by aesop)) := by
   rw [φ_of_ne _ _ _ hi.ne', Fin.predAbove_of_castSucc_lt _ _ hi]
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 lemma φ_succ_snd : (φ x hd (min x hd).succ).2 = (φ x hd (min x hd).castSucc).2 := by
   have := φ_succAbove x hd (min x hd)
   simp_all [φ_castSucc]
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma φ_succ_fst : (φ x hd (min x hd).succ).1 = k.succ := by
   have := φ_succAbove x hd (min x hd)
@@ -340,7 +337,6 @@ lemma φ_succ_fst : (φ x hd (min x hd).succ).1 = k.succ := by
 variable {x}
 
 include hx in
-set_option backward.isDefEq.respectTransparency false in
 lemma strictMono_φ : StrictMono (φ x hd) := by
   have hx' := (prodStdSimplex.nonDegenerate_iff_strictMono_objEquiv _).1
     (x.cast hd).nonDegenerate
@@ -440,7 +436,6 @@ lemma min_δ : min (d := d) hl.δ rfl = l := by
     rw [Fin.succAbove_of_castSucc_lt _ _ (by grind)] at hy
     grind [(hl.succ_le_simplex_fst_iff y.castSucc).1 hy.symm.le]
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma isType₂_δ : IsType₂ hl.δ := by
   intro _ rfl t ht
   dsimp at t ht
@@ -496,7 +491,6 @@ lemma IsType₂.type₁_eq_of_δ_eq
     rw [φ_castSucc]
     ext : 1
     · simp [← s.isIndex.simplex_fst_castSucc]
-      rfl
     · change (s.x.cast s.hd).simplex.2
         (s.index.castSucc.succAbove (min s.δ rfl)) = _
       rw [s.isIndex.min_δ, Fin.succAbove_castSucc_self]
