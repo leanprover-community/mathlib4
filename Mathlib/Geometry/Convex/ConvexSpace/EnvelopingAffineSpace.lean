@@ -16,7 +16,7 @@ public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
 The enveloping module `Convexity.EnvelopingModule K X` of a convex space `X` is one dimension too
 big: the canonical map `Convexity.EnvelopingModule.of` lands in the affine hyperplane of elements
-of mass `1`, which does not contain `0`. This file defines that hyperplane, the
+of weight `1`, which does not contain `0`. This file defines that hyperplane, the
 *enveloping affine space* `Convexity.EnvelopingAffineSpace K X`, and shows that the enveloping
 module is its homogenisation: linear maps out of `EnvelopingModule K X` are the same as affine maps
 out of `EnvelopingAffineSpace K X`.
@@ -25,10 +25,15 @@ out of `EnvelopingAffineSpace K X`.
 
 * `Convexity.EnvelopingModule.lift`: The universal property of the enveloping module: an affine map
   from `X` to a module extends to a linear map from `EnvelopingModule K X`.
-* `Convexity.EnvelopingModule.mass`: The total mass of an element of the enveloping module.
+* `Convexity.EnvelopingModule.weight`: The total weight of an element of the enveloping module.
+* `Convexity.ConvexSpace.Direction K X`: The direction of `X`, namely the elements of the enveloping
+  module of weight `0`.
+* `Convexity.ConvexSpace.vsub`: The difference of two points of `X`, as an element of its direction.
 * `Convexity.envelopingAffineSubspace K X`: The affine subspace of `EnvelopingModule K X` of
-  elements of mass `1`.
+  elements of weight `1`.
 * `Convexity.EnvelopingAffineSpace K X`: The enveloping affine space of `X`, as a type.
+* `Convexity.EnvelopingAffineSpace.instAddTorsor`: The enveloping affine space is an affine space
+  over the direction.
 * `Convexity.EnvelopingAffineSpace.instConvexSpace`: The enveloping affine space is a convex space,
   as a convex subset of the enveloping module. This agrees with its convex space structure as an
   affine space, see `Convexity.EnvelopingAffineSpace.instIsAffineConvexSpace`.
@@ -36,7 +41,7 @@ out of `EnvelopingAffineSpace K X`.
   affine space is affine.
 * `Convexity.affineSpan_range_of`: The enveloping affine space is the affine span of `X`.
 * `Convexity.direction_envelopingAffineSubspace`: The direction of the enveloping affine space is
-  the kernel of the mass.
+  the kernel of the weight.
 * `Convexity.EnvelopingAffineSpace.linearMapEquiv`: The enveloping module is the homogenisation of
   the enveloping affine space.
 -/
@@ -96,38 +101,62 @@ def lift (f : X → M) (hf : IsAffineMap K f) : EnvelopingModule K X →ₗ[K] M
 end lift
 
 variable (K X) in
-/-- The total mass of an element of the enveloping module. -/
-def mass : EnvelopingModule K X →ₗ[K] K := lift (fun _ ↦ 1) (.const _)
+/-- The total weight of an element of the enveloping module. -/
+def weight : EnvelopingModule K X →ₗ[K] K := lift (fun _ ↦ 1) (.const _)
 
-@[simp] lemma mass_of (x : X) : mass K X (of K x) = 1 := lift_of ..
+@[simp] lemma weight_of (x : X) : weight K X (of K x) = 1 := lift_of ..
 
-lemma mass_mkQ (f : X →₀ K) : mass K X (mkQ K X f) = f.sum fun _ r ↦ r := by
-  simp [mass, linearCombination_apply]
+lemma weight_mkQ (f : X →₀ K) : weight K X (mkQ K X f) = f.sum fun _ r ↦ r := by
+  simp [weight, linearCombination_apply]
 
 end EnvelopingModule
 
 open EnvelopingModule
 
+namespace ConvexSpace
+
+variable (K X) in
+/-- The direction of a convex space `X`: the submodule of its enveloping module consisting of
+elements of weight `0`. Differences of points of `X` live there, see `Convexity.ConvexSpace.vsub`.
+
+It is the underlying module of the enveloping affine space of `X`. -/
+abbrev Direction : Type _ := LinearMap.ker (weight K X)
+
+variable (K) in
+/-- The difference of two points of a convex space, as an element of its direction.
+
+This is not an instance of `VSub (Direction K X) X`, since `K` cannot be inferred from `X`. -/
+def vsub (x y : X) : Direction K X :=
+  ⟨of K x - of K y, by rw [LinearMap.mem_ker, map_sub, weight_of, weight_of, sub_self]⟩
+
+@[simp] lemma coe_vsub (x y : X) : (vsub K x y : EnvelopingModule K X) = of K x - of K y := rfl
+
+end ConvexSpace
+
+open ConvexSpace (Direction)
+
 variable (K X) in
 /-- The affine subspace of the enveloping module of a convex space `X` consisting of elements of
-mass `1`. It is the affine span of `X`, see `Convexity.affineSpan_range_of`. -/
-def envelopingAffineSubspace : AffineSubspace K (EnvelopingModule K X) where
-  carrier := {v | mass K X v = 1}
-  smul_vsub_vadd_mem' c p₁ p₂ p₃ hp₁ hp₂ hp₃ := by
-    simp_all [vsub_eq_sub, vadd_eq_add]
+weight `1`. It is the affine span of `X`, see `Convexity.affineSpan_range_of`. -/
+def envelopingAffineSubspace : AffineSubspace K (EnvelopingModule K X) :=
+  .comap (weight K X).toAffineMap {1}
 
 variable (K X) in
-/-- The enveloping affine space of a convex space `X`: the affine subspace of the enveloping module
-consisting of elements of mass `1`.
+/-- The enveloping affine space of a convex space `X`: the elements of the enveloping module of
+weight `1`. It is an affine space over `Convexity.ConvexSpace.Direction K X`.
 
 Its homogenisation is `Convexity.EnvelopingModule K X`, see
-`Convexity.EnvelopingAffineSpace.linearMapEquiv`. -/
-abbrev EnvelopingAffineSpace : Type _ := envelopingAffineSubspace K X
+`Convexity.EnvelopingAffineSpace.linearMapEquiv`.
+
+This is not defined as the coercion of `Convexity.envelopingAffineSubspace K X` to a type, since
+that would come with an affine space structure over `(envelopingAffineSubspace K X).direction`,
+which is only propositionally equal to `Direction K X`. -/
+abbrev EnvelopingAffineSpace : Type _ := {v : EnvelopingModule K X // weight K X v = 1}
 
 @[simp] lemma mem_envelopingAffineSubspace {v : EnvelopingModule K X} :
-    v ∈ envelopingAffineSubspace K X ↔ mass K X v = 1 := .rfl
+    v ∈ envelopingAffineSubspace K X ↔ weight K X v = 1 := .rfl
 
-lemma of_mem_envelopingAffineSubspace (x : X) : of K x ∈ envelopingAffineSubspace K X := mass_of x
+lemma of_mem_envelopingAffineSubspace (x : X) : of K x ∈ envelopingAffineSubspace K X := weight_of x
 
 /-- The enveloping affine space is the affine span of the image of `X`. -/
 lemma affineSpan_range_of :
@@ -135,7 +164,7 @@ lemma affineSpan_range_of :
   refine le_antisymm (affineSpan_le.2 <| Set.range_subset_iff.2 of_mem_envelopingAffineSubspace)
     fun v hv ↦ ?_
   obtain ⟨f, rfl⟩ := mkQ_surjective v
-  rw [mem_envelopingAffineSubspace, mass_mkQ] at hv
+  rw [mem_envelopingAffineSubspace, weight_mkQ] at hv
   obtain _ | ⟨⟨x₀⟩⟩ := isEmpty_or_nonempty X
   · simp [Subsingleton.elim f 0] at hv
   have : mkQ K X f = (f.sum fun x r ↦ r • (of K x -ᵥ of K x₀)) +ᵥ of K x₀ := by
@@ -149,23 +178,19 @@ lemma affineSpan_range_of :
   exact Submodule.finsuppSum_mem K _ _ _ fun x _ ↦ Submodule.smul_mem _ _ <|
     vsub_mem_vectorSpan K (Set.mem_range_self x) (Set.mem_range_self x₀)
 
-/-- The direction of the enveloping affine space is the kernel of the mass. -/
+/-- The direction of the enveloping affine space is the kernel of the weight. -/
 lemma direction_envelopingAffineSubspace [Nonempty X] :
-    (envelopingAffineSubspace K X).direction = LinearMap.ker (mass K X) := by
-  obtain ⟨x₀⟩ := ‹Nonempty X›
-  ext v
-  rw [AffineSubspace.mem_direction_iff_eq_vsub_right (of_mem_envelopingAffineSubspace (K := K) x₀),
-    LinearMap.mem_ker]
-  constructor
-  · rintro ⟨w, hw, rfl⟩
-    simp_all [vsub_eq_sub]
-  · exact fun hv ↦ ⟨v + of K x₀, by simp [hv], (add_sub_cancel_right _ _).symm⟩
+    (envelopingAffineSubspace K X).direction = LinearMap.ker (weight K X) := by
+  rw [envelopingAffineSubspace, AffineSubspace.direction_comap, AffineSubspace.direction_singleton]
+  · rfl
+  · exact (AffineSubspace.nonempty_iff_ne_bot _).1
+      ⟨_, of_mem_envelopingAffineSubspace (K := K) (Classical.arbitrary X)⟩
 
 /-- The enveloping affine space is a convex subset of the enveloping module. -/
 lemma isConvexSet_envelopingAffineSubspace :
     IsConvexSet K (envelopingAffineSubspace K X : Set (EnvelopingModule K X)) := by
   refine .of_sConvexComb_mem fun w hw ↦ ?_
-  have (v) (hv : v ∈ w.weights.support) : mass K X v = 1 := hw hv
+  have (v) (hv : v ∈ w.weights.support) : weight K X v = 1 := hw hv
   simp only [SetLike.mem_coe, mem_envelopingAffineSubspace, sConvexComb_eq_sum, map_finsuppSum,
     map_smul, smul_eq_mul]
   exact (Finsupp.sum_congr (g2 := fun _ r ↦ r) fun v hv ↦ by rw [this v hv, mul_one]).trans w.total
@@ -177,7 +202,8 @@ namespace EnvelopingAffineSpace
 When `X` is nonempty, this agrees with the convex space structure coming from the affine space
 structure, see `Convexity.EnvelopingAffineSpace.instIsAffineConvexSpace`. -/
 instance instConvexSpace : ConvexSpace K (EnvelopingAffineSpace K X) :=
-  .subtype _ isConvexSet_envelopingAffineSubspace
+  .subtype (envelopingAffineSubspace K X : Set (EnvelopingModule K X))
+    isConvexSet_envelopingAffineSubspace
 
 @[simp] lemma coe_sConvexComb (w : StdSimplex K (EnvelopingAffineSpace K X)) :
     (w.sConvexComb : EnvelopingModule K X) = w.iConvexComb (↑) := rfl
@@ -190,11 +216,11 @@ instance : IsCancelConvexSpace K (EnvelopingAffineSpace K X) :=
   .of_injective isAffineMap_subtypeVal Subtype.val_injective
 
 instance [Nonempty X] : Nonempty (EnvelopingAffineSpace K X) :=
-  ⟨⟨of K (Classical.arbitrary X), of_mem_envelopingAffineSubspace _⟩⟩
+  ⟨⟨of K (Classical.arbitrary X), weight_of _⟩⟩
 
 variable (K) in
 /-- The canonical map from a convex space to its enveloping affine space. -/
-def of (x : X) : EnvelopingAffineSpace K X := ⟨EnvelopingModule.of K x, mass_of x⟩
+def of (x : X) : EnvelopingAffineSpace K X := ⟨EnvelopingModule.of K x, weight_of x⟩
 
 @[simp] lemma coe_of (x : X) : (of K x : EnvelopingModule K X) = EnvelopingModule.of K x := rfl
 
@@ -209,26 +235,60 @@ injective. -/
 lemma of_injective [IsCancelConvexSpace K X] : Injective (of K : X → EnvelopingAffineSpace K X) :=
   fun _ _ h ↦ EnvelopingModule.of_injective congr(Subtype.val $h)
 
+/-! ### The enveloping affine space as an affine space -/
+
+instance : VAdd (Direction K X) (EnvelopingAffineSpace K X) where
+  vadd v a := ⟨v + a, by rw [map_add, LinearMap.mem_ker.1 v.property, a.property, zero_add]⟩
+
+instance : VSub (Direction K X) (EnvelopingAffineSpace K X) where
+  vsub a b := ⟨a - b, by rw [LinearMap.mem_ker, map_sub, a.property, b.property, sub_self]⟩
+
+@[simp] lemma coe_vadd (v : Direction K X) (a : EnvelopingAffineSpace K X) :
+    ((v +ᵥ a : EnvelopingAffineSpace K X) : EnvelopingModule K X) = v + a := rfl
+
+@[simp] lemma coe_vsub (a b : EnvelopingAffineSpace K X) :
+    ((a -ᵥ b : Direction K X) : EnvelopingModule K X) = a - b := rfl
+
+/-- The enveloping affine space of a nonempty convex space `X` is an affine space over the
+direction of `X`. -/
+instance instAddTorsor [Nonempty X] : AddTorsor (Direction K X) (EnvelopingAffineSpace K X) where
+  zero_vadd _ := Subtype.ext <| zero_add _
+  add_vadd _ _ _ := Subtype.ext <| add_assoc _ _ _
+  vsub_vadd' _ _ := Subtype.ext <| sub_add_cancel _ _
+  vadd_vsub' _ _ := Subtype.ext <| add_sub_cancel_right _ _
+
+@[simp] lemma of_vsub_of (x y : X) : (of K x -ᵥ of K y : Direction K X) = ConvexSpace.vsub K x y :=
+    rfl
+
 variable [Nonempty X] [AddCommGroup M] [Module K M]
 
-/-- Projection of the enveloping module onto the direction of the enveloping affine space, using
-an arbitrary basepoint. -/
-def directionProj : EnvelopingModule K X →ₗ[K] (envelopingAffineSubspace K X).direction :=
+variable (K X) in
+/-- The inclusion of the enveloping affine space into the enveloping module, as an affine map. -/
+def subtype : EnvelopingAffineSpace K X →ᵃ[K] EnvelopingModule K X where
+  toFun := Subtype.val
+  linear := (LinearMap.ker (weight K X)).subtype
+  map_vadd' _ _ := rfl
+
+@[simp] lemma coe_subtype : ⇑(subtype K X) = Subtype.val := rfl
+
+@[simp] lemma subtype_linear : (subtype K X).linear = (LinearMap.ker (weight K X)).subtype := rfl
+
+/-- Projection of the enveloping module onto the direction, using an arbitrary basepoint. -/
+def directionProj : EnvelopingModule K X →ₗ[K] Direction K X :=
   .codRestrict _
-    (.id - (mass K X).smulRight (EnvelopingModule.of K (Classical.arbitrary X))) fun v ↦ by
-      rw [direction_envelopingAffineSubspace, LinearMap.mem_ker]; simp
+    (.id - (weight K X).smulRight (EnvelopingModule.of K (Classical.arbitrary X))) fun v ↦ by simp
 
 /-- The linear extension of an affine map out of the enveloping affine space to the enveloping
 module. -/
 def linearExtend (φ : EnvelopingAffineSpace K X →ᵃ[K] M) :
     EnvelopingModule K X →ₗ[K] M :=
-  φ.linear ∘ₗ directionProj + (mass K X).smulRight (φ (of K (Classical.arbitrary X)))
+  φ.linear ∘ₗ directionProj + (weight K X).smulRight (φ (of K (Classical.arbitrary X)))
 
 lemma linearExtend_coe (φ : EnvelopingAffineSpace K X →ᵃ[K] M)
     (a : EnvelopingAffineSpace K X) : linearExtend φ a = φ a := by
-  have ha : mass K X a = 1 := a.property
+  have ha : weight K X a = 1 := a.property
   have : directionProj (a : EnvelopingModule K X) = a -ᵥ of K (Classical.arbitrary X) := by
-    ext; simp [directionProj, ha, AffineSubspace.coe_vsub, vsub_eq_sub]
+    ext; simp [directionProj, ha]
   simp [linearExtend, this, ha]
 
 variable (K X M) in
@@ -237,7 +297,7 @@ out of `EnvelopingModule K X` are in bijection with affine maps out of
 `EnvelopingAffineSpace K X`, by restriction. -/
 def linearMapEquiv :
     (EnvelopingModule K X →ₗ[K] M) ≃ₗ[K] (EnvelopingAffineSpace K X →ᵃ[K] M) where
-  toFun L := L.toAffineMap.comp (envelopingAffineSubspace K X).subtype
+  toFun L := L.toAffineMap.comp (subtype K X)
   invFun := linearExtend
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
@@ -253,12 +313,11 @@ def linearMapEquiv :
 
 /-- The convex space structure on the enveloping affine space coming from the enveloping module
 agrees with the one coming from its affine space structure. -/
-instance instIsAffineConvexSpace : IsAffineConvexSpace K (envelopingAffineSubspace K X).direction
-    (EnvelopingAffineSpace K X) where
+instance instIsAffineConvexSpace :
+    IsAffineConvexSpace K (Direction K X) (EnvelopingAffineSpace K X) where
   sConvexComb_eq_convexComb w := Subtype.ext <| by
-    have := Finset.map_affineCombination w.weights.support id w.weights w.total
-      (envelopingAffineSubspace K X).subtype
-    rw [AffineSubspace.subtype_apply] at this
+    have := Finset.map_affineCombination w.weights.support id w.weights w.total (subtype K X)
+    rw [coe_subtype] at this
     rw [AddTorsor.convexCombination, this,
       Finset.affineCombination_eq_linear_combination _ _ _ w.total, coe_sConvexComb,
       iConvexComb_eq_sum]
