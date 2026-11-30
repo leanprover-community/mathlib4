@@ -74,20 +74,20 @@ variable {R : Type u} {S : Type v} {T : Type w} [NonAssocRing R]
 
 section SubringClass
 
-/-- `SubringClass S R` states that `S` is a type of subsets `s ⊆ R` that
+/-- `SubringClass S` states that `S` is a type of subsets `s ⊆ R` that
 are both a multiplicative submonoid and an additive subgroup. -/
-class SubringClass (S : Type*) (R : outParam (Type u)) [NonAssocRing R] [SetLike S R] : Prop
-    extends SubsemiringClass S R, NegMemClass S R
+class SubringClass (S : Type*) {R : outParam (Type u)} [NonAssocRing R] [SetLike S R] : Prop
+    extends SubsemiringClass S, NegMemClass S R
 
 -- See note [lower instance priority]
 instance (priority := 100) SubringClass.addSubgroupClass (S : Type*) (R : Type u)
-    [SetLike S R] [NonAssocRing R] [h : SubringClass S R] : AddSubgroupClass S R :=
+    [SetLike S R] [NonAssocRing R] [h : SubringClass S] : AddSubgroupClass S R :=
   { h with }
 
 instance (priority := 100) SubringClass.nonUnitalSubringClass (S : Type*) (R : Type u)
-    [SetLike S R] [NonAssocRing R] [SubringClass S R] : NonUnitalSubringClass S R where
+    [SetLike S R] [NonAssocRing R] [SubringClass S] : NonUnitalSubringClass S where
 
-variable [SetLike S R] [hSR : SubringClass S R] (s : S)
+variable [SetLike S R] [hSR : SubringClass S] (s : S)
 
 @[simp, aesop safe (rule_sets := [SetLike]), membership .]
 theorem intCast_mem (n : ℤ) : (n : R) ∈ s := by simp only [← zsmul_one, zsmul_mem, one_mem]
@@ -105,7 +105,7 @@ instance (priority := 75) toNonAssocRing (s : S) : NonAssocRing s := fast_instan
 
 -- Prefer subclasses of `Ring` over subclasses of `SubringClass`.
 /-- A subring of a ring inherits a ring structure -/
-instance (priority := 75) toRing {R} [Ring R] [SetLike S R] [SubringClass S R] :
+instance (priority := 75) toRing {R} [Ring R] [SetLike S R] [SubringClass S] :
     Ring s := fast_instance%
   Subtype.coe_injective.ring Subtype.val rfl rfl (fun _ _ => rfl) (fun _ _ => rfl) (fun _ => rfl)
     (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ => rfl) fun _ => rfl
@@ -113,14 +113,14 @@ instance (priority := 75) toRing {R} [Ring R] [SetLike S R] [SubringClass S R] :
 -- Prefer subclasses of `Ring` over subclasses of `SubringClass`.
 /-- A subring of a `NonAssocCommRing` is a `NonAssocCommRing`. -/
 instance (priority := 75) toNonAssocCommRing {R} [NonAssocCommRing R] [SetLike S R]
-    [SubringClass S R] : NonAssocCommRing s := fast_instance%
+    [SubringClass S] : NonAssocCommRing s := fast_instance%
   Subtype.coe_injective.nonAssocCommRing Subtype.val rfl rfl (fun _ _ => rfl) (fun _ _ => rfl)
     (fun _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ => rfl)
     fun _ => rfl
 
 -- Prefer subclasses of `Ring` over subclasses of `SubringClass`.
 /-- A subring of a `CommRing` is a `CommRing`. -/
-instance (priority := 75) toCommRing {R} [CommRing R] [SetLike S R] [SubringClass S R] :
+instance (priority := 75) toCommRing {R} [CommRing R] [SetLike S R] [SubringClass S] :
     CommRing s := fast_instance%
   Subtype.coe_injective.commRing Subtype.val rfl rfl (fun _ _ => rfl) (fun _ _ => rfl)
     (fun _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
@@ -128,7 +128,7 @@ instance (priority := 75) toCommRing {R} [CommRing R] [SetLike S R] [SubringClas
 
 -- Prefer subclasses of `Ring` over subclasses of `SubringClass`.
 /-- A subring of a domain is a domain. -/
-instance (priority := 75) {R} [Ring R] [IsDomain R] [SetLike S R] [SubringClass S R] : IsDomain s :=
+instance (priority := 75) {R} [Ring R] [IsDomain R] [SetLike S R] [SubringClass S] : IsDomain s :=
   NoZeroDivisors.to_isDomain _
 
 /-- The natural ring hom from a subring of ring `R` to `R`. -/
@@ -202,7 +202,7 @@ initialize_simps_projections Subring (carrier → coe, as_prefix coe)
 
 /-- The actual `Subring` obtained from an element of a `SubringClass`. -/
 @[simps]
-protected def ofClass {S R : Type*} [NonAssocRing R] [SetLike S R] [SubringClass S R]
+protected def ofClass {S R : Type*} [NonAssocRing R] [SetLike S R] [SubringClass S]
     (s : S) : Subring R where
   carrier := s
   add_mem' := add_mem
@@ -223,7 +223,7 @@ instance (priority := 100) : CanLift (Set R) (Subring R) (↑)
         neg_mem' := h.2.2.2.2 },
       rfl ⟩
 
-instance : SubringClass (Subring R) R where
+instance : SubringClass (Subring R) where
   zero_mem s := s.zero_mem'
   add_mem {s} := s.add_mem'
   one_mem s := s.one_mem'

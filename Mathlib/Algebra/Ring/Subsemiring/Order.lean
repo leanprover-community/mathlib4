@@ -22,13 +22,13 @@ namespace SubsemiringClass
 variable {R S : Type*} [SetLike S R] (s : S)
 
 /-- A subsemiring of an ordered semiring is an ordered semiring. -/
-instance toIsOrderedRing [Semiring R] [PartialOrder R] [IsOrderedRing R] [SubsemiringClass S R] :
+instance toIsOrderedRing [Semiring R] [PartialOrder R] [IsOrderedRing R] [SubsemiringClass S] :
     IsOrderedRing s :=
   Function.Injective.isOrderedRing Subtype.val rfl rfl (fun _ _ => rfl) (fun _ _ => rfl) .rfl
 
 /-- A subsemiring of a strict ordered semiring is a strict ordered semiring. -/
 instance toIsStrictOrderedRing [Semiring R] [PartialOrder R] [IsStrictOrderedRing R]
-    [SubsemiringClass S R] : IsStrictOrderedRing s :=
+    [SubsemiringClass S] : IsStrictOrderedRing s :=
   Function.Injective.isStrictOrderedRing Subtype.val
     rfl rfl (fun _ _ => rfl) (fun _ _ => rfl) .rfl .rfl
 

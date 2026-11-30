@@ -1364,9 +1364,9 @@ lemma comap_smul_top_of_surjective [AddCommGroup M] [AddCommGroup N] [Module R M
 
 end Submodule
 
-instance {R} [Semiring R] : NonUnitalSubsemiringClass (Ideal R) R where
+instance {R} [Semiring R] : NonUnitalSubsemiringClass (Ideal R) where
   mul_mem _ hb := Ideal.mul_mem_left _ _ hb
-instance {R} [Ring R] : NonUnitalSubringClass (Ideal R) R where
+instance {R} [Ring R] : NonUnitalSubringClass (Ideal R) where
 
 lemma Ideal.exists_subset_radical_span_sup_of_subset_radical_sup {R : Type*} [CommSemiring R]
     (s : Set R) (I J : Ideal R) (hs : s ⊆ (I ⊔ J).radical) :

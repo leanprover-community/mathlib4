@@ -27,7 +27,7 @@ universe u u' v v' w w'
 section NonUnitalSubalgebraClass
 
 variable {S R A : Type*} [CommSemiring R] [NonUnitalNonAssocSemiring A] [Module R A]
-variable [SetLike S A] [NonUnitalSubsemiringClass S A] [hSR : SMulMemClass S R A] (s : S)
+variable [SetLike S A] [NonUnitalSubsemiringClass S] [hSR : SMulMemClass S R A] (s : S)
 
 namespace NonUnitalSubalgebraClass
 
@@ -95,7 +95,7 @@ instance : PartialOrder (NonUnitalSubalgebra R A) := .ofSetLike (NonUnitalSubalg
 `NonUnitalSubsemiringClass` and `SMulMemClass`. -/
 @[simps]
 protected def ofClass {S R A : Type*} [CommSemiring R] [NonUnitalNonAssocSemiring A] [Module R A]
-    [SetLike S A] [NonUnitalSubsemiringClass S A] [SMulMemClass S R A]
+    [SetLike S A] [NonUnitalSubsemiringClass S] [SMulMemClass S R A]
     (s : S) : NonUnitalSubalgebra R A where
   carrier := s
   add_mem' := add_mem
@@ -115,7 +115,7 @@ instance (priority := 100) : CanLift (Set A) (NonUnitalSubalgebra R A) (↑)
       rfl ⟩
 
 instance instNonUnitalSubsemiringClass :
-    NonUnitalSubsemiringClass (NonUnitalSubalgebra R A) A where
+    NonUnitalSubsemiringClass (NonUnitalSubalgebra R A) where
   add_mem {s} := s.add_mem'
   mul_mem {s} := s.mul_mem'
   zero_mem {s} := s.zero_mem'
@@ -171,7 +171,7 @@ variable [CommRing R]
 variable [NonUnitalNonAssocRing A] [NonUnitalNonAssocRing B] [NonUnitalNonAssocRing C]
 variable [Module R A] [Module R B] [Module R C]
 
-instance instNonUnitalSubringClass : NonUnitalSubringClass (NonUnitalSubalgebra R A) A :=
+instance instNonUnitalSubringClass : NonUnitalSubringClass (NonUnitalSubalgebra R A) :=
   { NonUnitalSubalgebra.instNonUnitalSubsemiringClass with
     neg_mem {_ x} hx := neg_one_smul R x ▸ SMulMemClass.smul_mem _ hx }
 

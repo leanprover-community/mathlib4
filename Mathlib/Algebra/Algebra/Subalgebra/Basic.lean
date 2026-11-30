@@ -62,7 +62,7 @@ theorem mem_mk (s : Subsemiring A) (h) (x) : x ∈ Subalgebra.mk (R := R) s h �
 `SMulMemClass`. -/
 @[simps]
 protected def ofClass {S R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
-    [SetLike S A] [SubsemiringClass S A] [SMulMemClass S R A] (s : S) :
+    [SetLike S A] [SubsemiringClass S] [SMulMemClass S R A] (s : S) :
     Subalgebra R A where
   carrier := s
   add_mem' := add_mem
@@ -84,7 +84,7 @@ instance (priority := 100) : CanLift (Set A) (Subalgebra R A) (↑)
         algebraMap_mem' := h.2.2 },
       rfl ⟩
 
-instance : SubsemiringClass (Subalgebra R A) A where
+instance : SubsemiringClass (Subalgebra R A) where
   add_mem {s} := add_mem (s := s.toSubsemiring)
   mul_mem {s} := mul_mem (s := s.toSubsemiring)
   one_mem {s} := one_mem s.toSubsemiring
@@ -213,7 +213,7 @@ lemma toNonUnitalSubalgebra_inj {S U : Subalgebra R A} :
     S.toNonUnitalSubalgebra = U.toNonUnitalSubalgebra ↔ S = U :=
   toNonUnitalSubalgebra_injective.eq_iff
 
-instance {R A : Type*} [CommRing R] [Ring A] [Algebra R A] : SubringClass (Subalgebra R A) A :=
+instance {R A : Type*} [CommRing R] [Ring A] [Algebra R A] : SubringClass (Subalgebra R A) :=
   { Subalgebra.instSubsemiringClass with
     neg_mem := fun {S x} hx => neg_one_smul R x ▸ S.smul_mem hx _ }
 
@@ -470,7 +470,7 @@ end Subalgebra
 namespace SubalgebraClass
 
 variable {S R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
-variable [SetLike S A] [SubsemiringClass S A] [hSR : SMulMemClass S R A] (s : S)
+variable [SetLike S A] [SubsemiringClass S] [hSR : SMulMemClass S R A] (s : S)
 
 instance (priority := 75) toAlgebra : Algebra R s where
   algebraMap := {

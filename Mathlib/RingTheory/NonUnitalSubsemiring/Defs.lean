@@ -49,22 +49,22 @@ end neg_mul
 
 variable {R : Type u} {S : Type v} {T : Type w} [NonUnitalNonAssocSemiring R]
 
-/-- `NonUnitalSubsemiringClass S R` states that `S` is a type of subsets `s ⊆ R` that
+/-- `NonUnitalSubsemiringClass S` states that `S` is a type of subsets `s ⊆ R` that
 are both an additive submonoid and also a multiplicative subsemigroup. -/
-class NonUnitalSubsemiringClass (S : Type*) (R : outParam (Type u)) [NonUnitalNonAssocSemiring R]
+class NonUnitalSubsemiringClass (S : Type*) {R : outParam (Type u)} [NonUnitalNonAssocSemiring R]
     [SetLike S R] : Prop
   extends AddSubmonoidClass S R where
   mul_mem : ∀ {s : S} {a b : R}, a ∈ s → b ∈ s → a * b ∈ s
 
 -- See note [lower instance priority]
 instance (priority := 100) NonUnitalSubsemiringClass.mulMemClass (S : Type*) (R : Type u)
-    [NonUnitalNonAssocSemiring R] [SetLike S R] [h : NonUnitalSubsemiringClass S R] :
+    [NonUnitalNonAssocSemiring R] [SetLike S R] [h : NonUnitalSubsemiringClass S] :
     MulMemClass S R :=
   { h with }
 
 namespace NonUnitalSubsemiringClass
 
-variable [SetLike S R] [NonUnitalSubsemiringClass S R] (s : S)
+variable [SetLike S R] [NonUnitalSubsemiringClass S] (s : S)
 
 open AddSubmonoidClass
 
@@ -82,7 +82,7 @@ instance (priority := 75) toNonUnitalNonAssocSemiring :
 /-- A non-unital subsemiring of a `NonUnitalNonAssocCommSemiring` inherits a
 `NonUnitalNonAssocCommSemiring` structure -/
 instance (priority := 75) toNonUnitalNonAssocCommSemiring {R} [NonUnitalNonAssocCommSemiring R]
-    [SetLike S R] [NonUnitalSubsemiringClass S R] :
+    [SetLike S R] [NonUnitalSubsemiringClass S] :
     NonUnitalNonAssocCommSemiring s := fast_instance%
   Subtype.coe_injective.nonUnitalNonAssocCommSemiring Subtype.val rfl (by simp) (fun _ _ => rfl)
     fun _ _ => rfl
@@ -109,12 +109,12 @@ theorem coe_subtype : (subtype s : s → R) = ((↑) : s → R) :=
 
 /-- A non-unital subsemiring of a `NonUnitalSemiring` is a `NonUnitalSemiring`. -/
 instance toNonUnitalSemiring {R} [NonUnitalSemiring R] [SetLike S R]
-    [NonUnitalSubsemiringClass S R] : NonUnitalSemiring s := fast_instance%
+    [NonUnitalSubsemiringClass S] : NonUnitalSemiring s := fast_instance%
   Subtype.coe_injective.nonUnitalSemiring Subtype.val rfl (by simp) (fun _ _ => rfl) fun _ _ => rfl
 
 /-- A non-unital subsemiring of a `NonUnitalCommSemiring` is a `NonUnitalCommSemiring`. -/
 instance toNonUnitalCommSemiring {R} [NonUnitalCommSemiring R] [SetLike S R]
-    [NonUnitalSubsemiringClass S R] : NonUnitalCommSemiring s := fast_instance%
+    [NonUnitalSubsemiringClass S] : NonUnitalCommSemiring s := fast_instance%
   Subtype.coe_injective.nonUnitalCommSemiring Subtype.val rfl (by simp) (fun _ _ => rfl)
     fun _ _ => rfl
 
@@ -161,7 +161,7 @@ instance : PartialOrder (NonUnitalSubsemiring R) := .ofSetLike (NonUnitalSubsemi
 /-- The actual `NonUnitalSubsemiring` obtained from an element of a `NonUnitalSubsemiringClass`. -/
 @[simps]
 protected def ofClass {S R : Type*} [NonUnitalNonAssocSemiring R] [SetLike S R]
-    [NonUnitalSubsemiringClass S R] (s : S) : NonUnitalSubsemiring R where
+    [NonUnitalSubsemiringClass S] (s : S) : NonUnitalSubsemiring R where
   carrier := s
   add_mem' := add_mem
   zero_mem' := zero_mem _
@@ -177,7 +177,7 @@ instance (priority := 100) : CanLift (Set R) (NonUnitalSubsemiring R) (↑)
         mul_mem' := h.2.2 },
       rfl ⟩
 
-instance : NonUnitalSubsemiringClass (NonUnitalSubsemiring R) R where
+instance : NonUnitalSubsemiringClass (NonUnitalSubsemiring R) where
   zero_mem {s} := AddSubmonoid.zero_mem' s.toAddSubmonoid
   add_mem {s} := AddSubsemigroup.add_mem' s.toAddSubmonoid.toAddSubsemigroup
   mul_mem {s} := mul_mem' s
@@ -330,7 +330,7 @@ variable {F : Type*} [FunLike F R S]
 
 variable [NonUnitalNonAssocSemiring S]
   [NonUnitalRingHomClass F R S]
-  {S' : Type*} [SetLike S' S] [NonUnitalSubsemiringClass S' S]
+  {S' : Type*} [SetLike S' S] [NonUnitalSubsemiringClass S']
   {s : NonUnitalSubsemiring R}
 
 open NonUnitalSubsemiringClass NonUnitalSubsemiring

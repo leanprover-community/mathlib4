@@ -566,7 +566,7 @@ Consequently, if the complement of the spectrum of `↑x : A` is connected, then
 section BoundarySpectrum
 
 variable {𝕜 A SA : Type*}
-  [NormedRing A] [HasSummableGeomSeries A] [SetLike SA A] [SubringClass SA A]
+  [NormedRing A] [HasSummableGeomSeries A] [SetLike SA A] [SubringClass SA]
 
 open Filter Set
 
