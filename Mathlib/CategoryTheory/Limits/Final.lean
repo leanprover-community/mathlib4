@@ -46,18 +46,22 @@ In the end of the file, we characterize the finality of some important induced f
 Grothendieck construction (`Grothendieck.pre` and `Grothendieck.map`).
 
 ## Naming
+
 There is some discrepancy in the literature about naming; some say 'cofinal' instead of 'final'.
 The explanation for this is that the 'co' prefix here is *not* the usual category-theoretic one
 indicating duality, but rather indicating the sense of "along with".
 
 ## See also
+
 In `CategoryTheory.Filtered.Final` we give additional equivalent conditions in the case that
 `C` is filtered.
 
-## Future work
+## TODO
+
 Dualise condition 3 above and the implications 2 ⇒ 3 and 3 ⇒ 1 to initial functors.
 
 ## References
+
 * https://stacks.math.columbia.edu/tag/09WN
 * https://ncatlab.org/nlab/show/final+functor
 * [F. Borceux, *Handbook of Categorical Algebra 1*][borceux-vol1], Section 2.11.
@@ -1235,5 +1239,33 @@ instance {C₀ C : Type*} [Category* C₀] [Category* C]
     rw [isConnected_iff_of_equivalence
       (CostructuredArrow.costructuredArrowToOverEquivalence F Y)]
     infer_instance
+
+namespace ObjectProperty
+
+variable {C : Type*} [Category* C]
+
+@[simp]
+lemma final_ι_op_iff (P : ObjectProperty C) : P.op.ι.Final ↔ P.ι.Initial :=
+  ⟨fun _ ↦ Functor.initial_of_natIso
+    (show P.opEquivalence.inverse.rightOp ⋙ P.op.ι.leftOp ≅ P.ι from Iso.refl _),
+  fun _ ↦ Functor.final_of_natIso
+    (show P.opEquivalence.functor ⋙ P.ι.op ≅ P.op.ι from Iso.refl _)⟩
+
+@[simp]
+lemma initial_ι_op_iff (P : ObjectProperty C) : P.op.ι.Initial ↔ P.ι.Final :=
+  ⟨fun _ ↦ Functor.final_of_natIso
+    (show P.opEquivalence.inverse.rightOp ⋙ P.op.ι.leftOp ≅ P.ι from Iso.refl _),
+  fun _ ↦ Functor.initial_of_natIso
+    (show P.opEquivalence.functor ⋙ P.ι.op ≅ P.op.ι from Iso.refl _)⟩
+
+@[simp]
+lemma final_ι_unop_iff (P : ObjectProperty Cᵒᵖ) : P.unop.ι.Final ↔ P.ι.Initial :=
+  P.unop.initial_ι_op_iff.symm
+
+@[simp]
+lemma initial_ι_unop_iff (P : ObjectProperty Cᵒᵖ) : P.unop.ι.Initial ↔ P.ι.Final :=
+  P.unop.final_ι_op_iff.symm
+
+end ObjectProperty
 
 end CategoryTheory
