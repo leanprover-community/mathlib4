@@ -82,9 +82,7 @@ instance (H : Subgroup G) [H.Normal] : IsScalarTower G (G ⧸ H) (FixedPoints.su
   inferInstanceAs (IsScalarTower G (G ⧸ H) (MulAction.fixedPoints H B))
 
 instance (H : Subgroup G) [H.Normal] : SMulDistribClass G (FixedPoints.subring B H) B where
-  smul_distrib_smul g x y := by
-    rw [Algebra.smul_def, smul_mul', Algebra.smul_def]
-    rfl
+  smul_distrib_smul g x y := smul_mul' g ↑x y
 
 instance (H : Subgroup G) [H.Normal] :
     MulSemiringAction (G ⧸ H) (FixedPoints.subalgebra A B H) :=
