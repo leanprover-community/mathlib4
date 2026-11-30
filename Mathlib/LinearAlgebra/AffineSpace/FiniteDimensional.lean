@@ -285,6 +285,32 @@ scoped instance fact_finrank_direction_affineSpan_eq {n : ℕ} {s : Simplex k P 
 
 end Affine.Simplex
 
+lemma AffineIndependent.card_le_finrank_succ [Fintype ι] {p : ι → P} (hp : AffineIndependent k p) :
+    Fintype.card ι ≤ Module.finrank k (vectorSpan k (Set.range p)) + 1 := by
+  cases isEmpty_or_nonempty ι
+  · simp [Fintype.card_eq_zero]
+  exact hp.finrank_vectorSpan_add_one.ge
+
+open Finset in
+/-- If an affine independent finset is contained in the affine span of another finset, then its
+cardinality is at most the cardinality of that finset. -/
+lemma AffineIndependent.card_le_card_of_subset_affineSpan {s t : Finset V}
+    (hs : AffineIndependent k ((↑) : s → V)) (hst : (s : Set V) ⊆ affineSpan k (t : Set V)) :
+    #s ≤ #t := by
+  obtain rfl | hs' := s.eq_empty_or_nonempty
+  · simp
+  obtain rfl | ht' := t.eq_empty_or_nonempty
+  · simpa [Set.subset_empty_iff] using hst
+  have := hs'.to_subtype
+  have := ht'.to_set.to_subtype
+  have direction_le := AffineSubspace.direction_le (affineSpan_mono k hst)
+  rw [AffineSubspace.affineSpan_coe, direction_affineSpan, direction_affineSpan,
+    ← @Subtype.range_coe _ (s : Set V), ← @Subtype.range_coe _ (t : Set V)] at direction_le
+  have finrank_le := add_le_add_left (Submodule.finrank_mono direction_le) 1
+  -- We use `erw` to elide the difference between `↥s` and `↥(s : Set V)}`
+  erw [hs.finrank_vectorSpan_add_one] at finrank_le
+  simpa using finrank_le.trans <| finrank_vectorSpan_range_add_one_le _ _
+
 end StrongRankCondition
 
 section OrzechProperty
@@ -331,41 +357,10 @@ theorem finrank_vectorSpan_le_iff_not_affineIndependent [Fintype ι] (p : ι →
     finrank k (vectorSpan k (Set.range p)) ≤ n ↔ ¬AffineIndependent k p :=
   (not_iff_comm.1 (affineIndependent_iff_not_finrank_vectorSpan_le k p hc).symm).symm
 
-variable {k}
-
-lemma AffineIndependent.card_le_finrank_succ [Fintype ι] {p : ι → P} (hp : AffineIndependent k p) :
-    Fintype.card ι ≤ Module.finrank k (vectorSpan k (Set.range p)) + 1 := by
-  cases isEmpty_or_nonempty ι
-  · simp [Fintype.card_eq_zero]
-  rw [← tsub_le_iff_right]
-  exact (affineIndependent_iff_le_finrank_vectorSpan _ _
-    (tsub_add_cancel_of_le <| Nat.one_le_iff_ne_zero.2 Fintype.card_ne_zero).symm).1 hp
-
-open Finset in
-/-- If an affine independent finset is contained in the affine span of another finset, then its
-cardinality is at most the cardinality of that finset. -/
-lemma AffineIndependent.card_le_card_of_subset_affineSpan {s t : Finset V}
-    (hs : AffineIndependent k ((↑) : s → V)) (hst : (s : Set V) ⊆ affineSpan k (t : Set V)) :
-    #s ≤ #t := by
-  obtain rfl | hs' := s.eq_empty_or_nonempty
-  · simp
-  obtain rfl | ht' := t.eq_empty_or_nonempty
-  · simpa [Set.subset_empty_iff] using hst
-  have := hs'.to_subtype
-  have := ht'.to_set.to_subtype
-  have direction_le := AffineSubspace.direction_le (affineSpan_mono k hst)
-  rw [AffineSubspace.affineSpan_coe, direction_affineSpan, direction_affineSpan,
-    ← @Subtype.range_coe _ (s : Set V), ← @Subtype.range_coe _ (t : Set V)] at direction_le
-  have finrank_le := add_le_add_left (Submodule.finrank_mono direction_le) 1
-  -- We use `erw` to elide the difference between `↥s` and `↥(s : Set V)}`
-  erw [hs.finrank_vectorSpan_add_one] at finrank_le
-  simpa using finrank_le.trans <| finrank_vectorSpan_range_add_one_le _ _
-
 end OrzechProperty
 
 end Ring
 
-variable {k}
 variable [DivisionRing k] [AddCommGroup V] [Module k V] [AffineSpace V P]
 
 variable (V) in
@@ -383,7 +378,9 @@ theorem exists_affineIndepOn_of_finiteDimensional (s : Set P)
     [F : FiniteDimensional k (vectorSpan k s)] :
     ∃ t ⊆ s, affineSpan k t = affineSpan k s ∧ AffineIndepOn k id t ∧
       t.ncard = (affineSpan k s).finDim.succ :=
-  exists_affineIndependent_of_finiteDimensional V s
+  exists_affineIndependent_of_finiteDimensional k V s
+
+variable {k}
 
 /-- The `vectorSpan` of a finite affinely independent family whose
 cardinality is one more than that of the finite-dimensional space is
