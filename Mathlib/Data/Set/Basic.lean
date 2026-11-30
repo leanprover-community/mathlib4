@@ -575,14 +575,13 @@ In Lean `@univ α` (or `univ : Set α`) is the set that contains all elements of
 Mathematically it is the same as `α` but it has a different type.
 -/
 
-
 @[simp, grind =]
 theorem ofPred_true : { _x : α | True } = univ :=
   rfl
 
 @[deprecated (since := "2026-07-09")] alias setOf_true := ofPred_true
 
-@[simp] theorem ofPred_top : { _x : α | ⊤ } = univ := rfl
+theorem ofPred_top : { _x : α | ⊤ } = univ := rfl
 
 @[deprecated (since := "2026-07-09")]
 alias setOf_top := ofPred_top

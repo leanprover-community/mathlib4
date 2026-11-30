@@ -102,11 +102,11 @@ lemma iInf_iff {ι : Type*} (W : ι → MorphismProperty C) {X Y : C} (f : X ⟶
   simp [← sInf_range]
 
 /-- The morphism property in `Cᵒᵖ` associated to a morphism property in `C` -/
-@[simp]
+@[simp, implicit_reducible]
 def op (P : MorphismProperty C) : MorphismProperty Cᵒᵖ := fun _ _ f => P f.unop
 
 /-- The morphism property in `C` associated to a morphism property in `Cᵒᵖ` -/
-@[simp]
+@[simp, implicit_reducible]
 def unop (P : MorphismProperty Cᵒᵖ) : MorphismProperty C := fun _ _ f => P f.op
 
 theorem unop_op (P : MorphismProperty C) : P.op.unop = P :=
@@ -695,25 +695,28 @@ theorem epimorphisms.infer_property [hf : Epi f] : (epimorphisms C) f :=
 end
 
 instance RespectsIso.monomorphisms : RespectsIso (monomorphisms C) := by
-  apply RespectsIso.mk <;>
-    · intro X Y Z e f
-      simp only [monomorphisms.iff]
-      intro
-      apply mono_comp
+  apply RespectsIso.mk
+  all_goals
+    intro X Y Z e f
+    simp only [monomorphisms.iff]
+    intro
+    apply mono_comp
 
 instance RespectsIso.epimorphisms : RespectsIso (epimorphisms C) := by
-  apply RespectsIso.mk <;>
-    · intro X Y Z e f
-      simp only [epimorphisms.iff]
-      intro
-      apply epi_comp
+  apply RespectsIso.mk
+  all_goals
+    intro X Y Z e f
+    simp only [epimorphisms.iff]
+    intro
+    apply epi_comp
 
 instance RespectsIso.isomorphisms : RespectsIso (isomorphisms C) := by
-  apply RespectsIso.mk <;>
-    · intro X Y Z e f
-      simp only [isomorphisms.iff]
-      intro
-      exact IsIso.comp_isIso
+  apply RespectsIso.mk
+  all_goals
+    intro X Y Z e f
+    simp only [isomorphisms.iff]
+    intro
+    exact IsIso.comp_isIso
 
 end
 
