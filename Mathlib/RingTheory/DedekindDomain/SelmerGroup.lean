@@ -40,7 +40,7 @@ This file defines the Selmer group $K(S, n)$ and some basic facts.
 
 ## Notation
 
-* `K⟮S, n⟯`: the Selmer group with parameters `K`, `S`, and `n` (with `open IsDedkindDomain`).
+* `K⟮S, n⟯`: the Selmer group with parameters `K`, `S`, and `n` (with `open IsDedekindDomain`).
 
 ## Implementation notes
 
@@ -161,6 +161,7 @@ def selmerGroup : Subgroup <| K/n where
   mul_mem' hx hy v hv := by rw [map_mul, hx v hv, hy v hv, one_mul]
   inv_mem' hx v hv := by rw [map_inv, hx v hv, inv_one]
 
+-- TODO: add a delaborator.
 @[inherit_doc selmerGroup]
 scoped notation:max K "⟮" S ", " n "⟯" => @selmerGroup _ _ _ K _ _ _ S n
 
