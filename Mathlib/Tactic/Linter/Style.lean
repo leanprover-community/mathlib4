@@ -416,7 +416,7 @@ respectively. -/
   errorsFound := "FOUND declaration(s) with underscores with an uppercase middle component. \
     These names violate rule 5 of mathlib's naming convention."
   test declName := do
-    if (← Batteries.Linter.isAutoDecl declName) then return none
+    if (← Batteries.Linter.isPrivateOrAutoDecl declName) then return none
     -- If a theorem name is uppercased, this is an error (unless it the name starts with an acronym).
     if ((← getEnv).find? declName).get!.isTheorem then
       -- Get the last component of the theorem name (i.e., without any namespaces).
