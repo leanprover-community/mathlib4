@@ -71,28 +71,29 @@ theorem support_mul [DecidableEq α] {g₁ g₂ : α →₀ β} :
     (g₁ * g₂).support ⊆ g₁.support ∩ g₂.support :=
   subset_inter support_mul_subset_left support_mul_subset_right
 
-instance : MulZeroClass (α →₀ β) := FunLike.mulZeroClass
+instance : MulZeroClass (α →₀ β) := fast_instance% FunLike.mulZeroClass
 
 end
 
-instance [SemigroupWithZero β] : SemigroupWithZero (α →₀ β) := FunLike.semigroupWithZero
+instance [SemigroupWithZero β] : SemigroupWithZero (α →₀ β) := fast_instance%
+  FunLike.semigroupWithZero
 
-instance [NonUnitalNonAssocSemiring β] : NonUnitalNonAssocSemiring (α →₀ β) :=
+instance [NonUnitalNonAssocSemiring β] : NonUnitalNonAssocSemiring (α →₀ β) := fast_instance%
   FunLike.nonUnitalNonAssocSemiring
 
-instance [NonUnitalSemiring β] : NonUnitalSemiring (α →₀ β) :=
+instance [NonUnitalSemiring β] : NonUnitalSemiring (α →₀ β) := fast_instance%
   FunLike.nonUnitalSemiring
 
-instance [NonUnitalCommSemiring β] : NonUnitalCommSemiring (α →₀ β) :=
+instance [NonUnitalCommSemiring β] : NonUnitalCommSemiring (α →₀ β) := fast_instance%
   FunLike.nonUnitalCommSemiring
 
-instance [NonUnitalNonAssocRing β] : NonUnitalNonAssocRing (α →₀ β) :=
+instance [NonUnitalNonAssocRing β] : NonUnitalNonAssocRing (α →₀ β) := fast_instance%
   FunLike.nonUnitalNonAssocRing
 
-instance [NonUnitalRing β] : NonUnitalRing (α →₀ β) :=
+instance [NonUnitalRing β] : NonUnitalRing (α →₀ β) := fast_instance%
   FunLike.nonUnitalRing
 
-instance [NonUnitalCommRing β] : NonUnitalCommRing (α →₀ β) :=
+instance [NonUnitalCommRing β] : NonUnitalCommRing (α →₀ β) := fast_instance%
   FunLike.nonUnitalCommRing
 
 lemma pointwise_smul_support_finite [Zero γ] [SMulZeroClass β γ] (f : α → β)
@@ -107,7 +108,8 @@ lemma pointwise_smul_support_finite [Zero γ] [SMulZeroClass β γ] (f : α → 
 abbrev pointwiseScalar [Zero γ] [SMulZeroClass β γ] : SMul (α → β) (α →₀ γ) where
   smul f g := Finsupp.ofSupportFinite (fun a ↦ f a • g a) (pointwise_smul_support_finite ..)
 
-instance pointwiseScalarSemiring [Semiring β] : SMul (α → β) (α →₀ β) := pointwiseScalar
+instance pointwiseScalarSemiring [Semiring β] : SMul (α → β) (α →₀ β) := fast_instance%
+  pointwiseScalar
 
 @[simp]
 theorem coe_pointwise_smul [Semiring β] (f : α → β) (g : α →₀ β) : ⇑(f • g) = f • ⇑g :=
