@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Adjunction.Basic
 public import Mathlib.CategoryTheory.Category.Cat
 public import Mathlib.CategoryTheory.PathCategory.MorphismProperty
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of quivers
 
@@ -202,7 +205,7 @@ def isoOfEquiv : Quiv.of V ≅ Quiv.of W where
 end
 
 /-- Any prefunctor into a category lifts to a functor from the path category. -/
-@[simps]
+@[simps, implicit_reducible]
 def lift {V : Type u} [Quiver.{v} V] {C : Type u₁} [Category.{v₁} C]
     (F : Prefunctor V C) : Paths V ⥤ C where
   obj X := F.obj X
