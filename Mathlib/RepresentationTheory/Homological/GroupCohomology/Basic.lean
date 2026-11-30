@@ -97,8 +97,6 @@ def d [Monoid G] (A : Rep k G) (n : ℕ) :
 
 variable [Group G] (A : Rep k G) (n : ℕ)
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 theorem d_eq :
     d A n =
       (freeLiftLEquiv k G (Fin n → G) A).toModuleIso.inv ≫
@@ -115,7 +113,6 @@ variable [Group G] (n) (A : Rep.{u} k G)
 
 open inhomogeneousCochains Rep
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Given a `k`-linear `G`-representation `A`, this is the complex of inhomogeneous cochains
 $$0 \to \mathrm{Fun}(G^0, A) \to \mathrm{Fun}(G^1, A) \to \mathrm{Fun}(G^2, A) \to \dots$$
 which calculates the group cohomology of `A`. -/
@@ -140,7 +137,6 @@ theorem inhomogeneousCochains.d_comp_d :
     d A n ≫ d A (n + 1) = 0 := by
   simpa [CochainComplex.of.d] using (inhomogeneousCochains A).d_comp_d n (n + 1) (n + 2)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Given a `k`-linear `G`-representation `A`, the complex of inhomogeneous cochains is isomorphic
 to `Hom(P, A)`, where `P` is the bar resolution of `k` as a trivial `G`-representation. -/
 def inhomogeneousCochainsIso :
