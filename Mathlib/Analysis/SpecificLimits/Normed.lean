@@ -308,7 +308,7 @@ lemma summable_iterate_mul_of_norm_lt_one [HasSummableGeomSeries R] {x : R} (h :
   HasSummableGeomSeries.summable_geometric_of_norm_lt_one x h
 
 /-- A closed subring has summable geometric series when the ambient ring does. -/
-instance {S : Type*} [SetLike S R] [NonUnitalSubringClass S R] [HasSummableGeomSeries R]
+instance {S : Type*} [SetLike S R] [NonUnitalSubringClass S] [HasSummableGeomSeries R]
     (s : S) [hs : IsClosed (s : Set R)] : HasSummableGeomSeries s where
   summable_geometric_of_norm_lt_one x hx := by
     obtain ⟨L, hL⟩ := summable_iterate_mul_of_norm_lt_one (x := (x : R)) hx

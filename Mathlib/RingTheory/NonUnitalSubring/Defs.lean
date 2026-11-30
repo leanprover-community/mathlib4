@@ -49,18 +49,18 @@ variable {R : Type u} {S : Type v} [NonUnitalNonAssocRing R]
 
 section NonUnitalSubringClass
 
-/-- `NonUnitalSubringClass S R` states that `S` is a type of subsets `s ⊆ R` that
+/-- `NonUnitalSubringClass S` states that `S` is a type of subsets `s ⊆ R` that
 are both a multiplicative submonoid and an additive subgroup. -/
-class NonUnitalSubringClass (S : Type*) (R : Type u) [NonUnitalNonAssocRing R] [SetLike S R] : Prop
-  extends NonUnitalSubsemiringClass S R, NegMemClass S R where
+class NonUnitalSubringClass (S : Type*) {R : Type u} [NonUnitalNonAssocRing R] [SetLike S R] : Prop
+  extends NonUnitalSubsemiringClass S, NegMemClass S R where
 
 -- See note [lower instance priority]
 instance (priority := 100) NonUnitalSubringClass.addSubgroupClass (S : Type*) (R : Type u)
-    [SetLike S R] [NonUnitalNonAssocRing R] [h : NonUnitalSubringClass S R] :
+    [SetLike S R] [NonUnitalNonAssocRing R] [h : NonUnitalSubringClass S] :
     AddSubgroupClass S R :=
   { h with }
 
-variable [SetLike S R] [hSR : NonUnitalSubringClass S R] (s : S)
+variable [SetLike S R] [hSR : NonUnitalSubringClass S] (s : S)
 
 namespace NonUnitalSubringClass
 
@@ -73,14 +73,14 @@ instance (priority := 75) toNonUnitalNonAssocRing : NonUnitalNonAssocRing s := f
 -- Prefer subclasses of `NonUnitalRing` over subclasses of `NonUnitalSubringClass`.
 /-- A non-unital subring of a non-unital ring inherits a non-unital ring structure -/
 instance (priority := 75) toNonUnitalRing {R : Type*} [NonUnitalRing R] [SetLike S R]
-    [NonUnitalSubringClass S R] (s : S) : NonUnitalRing s := fast_instance%
+    [NonUnitalSubringClass S] (s : S) : NonUnitalRing s := fast_instance%
   Subtype.val_injective.nonUnitalRing _ rfl (fun _ _ => rfl) (fun _ _ => rfl) (fun _ => rfl)
     (fun _ _ => rfl) (fun _ _ => rfl) fun _ _ => rfl
 
 -- Prefer subclasses of `NonUnitalRing` over subclasses of `NonUnitalSubringClass`.
 /-- A non-unital subring of a `NonUnitalNonAssocCommRing` is a `NonUnitalNonAssocCommRing`. -/
 instance (priority := 75) toNonUnitalNonAssocCommRing {R} [NonUnitalNonAssocCommRing R]
-    [SetLike S R] [NonUnitalSubringClass S R] (s : S) :
+    [SetLike S R] [NonUnitalSubringClass S] (s : S) :
     NonUnitalNonAssocCommRing s := fast_instance%
   Subtype.val_injective.nonUnitalNonAssocCommRing _ rfl (fun _ _ => rfl) (fun _ _ => rfl)
     (fun _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) fun _ _ => rfl
@@ -88,7 +88,7 @@ instance (priority := 75) toNonUnitalNonAssocCommRing {R} [NonUnitalNonAssocComm
 -- Prefer subclasses of `NonUnitalRing` over subclasses of `NonUnitalSubringClass`.
 /-- A non-unital subring of a `NonUnitalCommRing` is a `NonUnitalCommRing`. -/
 instance (priority := 75) toNonUnitalCommRing {R} [NonUnitalCommRing R] [SetLike S R]
-    [NonUnitalSubringClass S R] : NonUnitalCommRing s := fast_instance%
+    [NonUnitalSubringClass S] : NonUnitalCommRing s := fast_instance%
   Subtype.val_injective.nonUnitalCommRing _ rfl (fun _ _ => rfl) (fun _ _ => rfl) (fun _ => rfl)
     (fun _ _ => rfl) (fun _ _ => rfl) fun _ _ => rfl
 
@@ -142,7 +142,7 @@ instance : PartialOrder (NonUnitalSubring R) := .ofSetLike (NonUnitalSubring R)
 /-- The actual `NonUnitalSubring` obtained from an element of a `NonUnitalSubringClass`. -/
 @[simps]
 protected def ofClass {S R : Type*} [NonUnitalNonAssocRing R] [SetLike S R]
-    [NonUnitalSubringClass S R] (s : S) : NonUnitalSubring R where
+    [NonUnitalSubringClass S] (s : S) : NonUnitalSubring R where
   carrier := s
   add_mem' := add_mem
   zero_mem' := zero_mem _
@@ -160,7 +160,7 @@ instance (priority := 100) : CanLift (Set R) (NonUnitalSubring R) (↑)
         neg_mem' := h.2.2.2 },
       rfl ⟩
 
-instance : NonUnitalSubringClass (NonUnitalSubring R) R where
+instance : NonUnitalSubringClass (NonUnitalSubring R) where
   zero_mem s := s.zero_mem'
   add_mem {s} := s.add_mem'
   mul_mem {s} := s.mul_mem'
