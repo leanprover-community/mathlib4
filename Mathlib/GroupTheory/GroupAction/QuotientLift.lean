@@ -6,9 +6,11 @@ Authors: Nicola Falciola
 module
 
 public import Mathlib.Algebra.BigOperators.GroupWithZero.Action
+public import Mathlib.Algebra.Group.Action.TransferInstance
 public import Mathlib.Algebra.Ring.Action.Basic
 public import Mathlib.Algebra.Ring.Action.Submonoid
 public import Mathlib.GroupTheory.GroupAction.FixedPoints
+public import Mathlib.GroupTheory.GroupAction.OfQuotient
 public import Mathlib.GroupTheory.GroupAction.Quotient
 
 /-!
@@ -17,22 +19,25 @@ then `g ↦ g • x` descends to a `G`-equivariant map `G ⧸ H → X`.
 
 ## Main definitions
 
-* `MulAction.ofQuotient H x hx : G ⧸ H → X`: the map `⟦g⟧ ↦ g • x`.
-* `MulAction.ofQuotientHom H x hx : G ⧸ H →[G] X`: the same map, bundled as a `G`-equivariant map.
+* `MulAction.ofQuotient H x : G ⧸ H → X`: for `x : fixedPoints H X`, the map `⟦g⟧ ↦ g • x`.
+* `MulAction.ofQuotientHom H x : G ⧸ H →[G] X`: the same map, bundled as a `G`-equivariant map.
 * `MulAction.ofQuotientEquiv H : fixedPoints H X ≃ (G ⧸ H →[G] X)`: `G`-equivariant maps out of
   `G ⧸ H` are the same as `H`-fixed points.
-* `MulAction.relTrace H x hx`, `MulAction.relNorm H x hx`: for `G ⧸ H` finite, the relative
+* `MulAction.relTrace H x`, `MulAction.relNorm H x`: for `G ⧸ H` finite, the relative
   trace `∑_{gH ∈ G ⧸ H} g • x` and relative norm `∏_{gH ∈ G ⧸ H} g • x` of an `H`-fixed `x`.
 * `FixedPoints.relTraceHom H : FixedPoints.addSubmonoid H M →+ FixedPoints.addSubmonoid G M` and
   `FixedPoints.relNormHom H : FixedPoints.submonoid H M →* FixedPoints.submonoid G M`:
   the same, bundled as maps from `H`-fixed points to `G`-fixed points.
 * `MulAction.liftQuotient`: if `H` is normal and acts trivially on `X`, then `G ⧸ H` acts on `X`.
+  This is the action of `G ⧸ H` on `fixedPoints H X`, transported along `fixedPoints H X ≃ X`.
 
 ## Main statements
 
 * `MulAction.smul_relTrace`, `MulAction.smul_relNorm`: the relative trace and norm are
   `G`-invariant.
 * `MulAction.map_ofQuotient`: `ofQuotient` is natural with respect to `G`-equivariant maps.
+* `MulAction.ofQuotient_eq_coe_smul`: for `H` normal, `ofQuotient H x q` is `q • x` for the action
+  of `G ⧸ H` on `fixedPoints H X`.
 * For an action of `G ⧸ H` compatible with the action of `G` (i.e. `IsScalarTower G (G ⧸ H) X`):
   `MulAction.mem_fixedPoints_of_isScalarTower` (`H` acts trivially),
   `MulAction.fixedPoints_quotient`, `MulAction.orbit_quotient`,
@@ -51,43 +56,44 @@ variable {G X : Type*} [Group G] [MulAction G X] (H : Subgroup G)
 
 section ofQuotient
 
-variable (x : X) (hx : x ∈ fixedPoints H X)
+variable (x : fixedPoints H X)
 
 /-- If `x` is fixed by `H`, this is the map `G ⧸ H → X` sending `⟦g⟧` to `g • x`. -/
 @[to_additive /-- If `x` is fixed by `H`, this is the map `G ⧸ H → X` sending `⟦g⟧` to
 `g +ᵥ x`. -/]
 def ofQuotient (q : G ⧸ H) : X :=
-  q.liftOn' (· • x) fun a b h ↦ by
-    simpa [smul_smul] using congr(a • $(mem_fixedPoints.mp hx ⟨a⁻¹ * b, leftRel_apply.mp h⟩)).symm
+  q.liftOn' (· • (x : X)) fun a b h ↦ by
+    simpa [smul_smul] using
+      congr(a • $(mem_fixedPoints.mp x.property ⟨a⁻¹ * b, leftRel_apply.mp h⟩)).symm
 
 @[to_additive (attr := simp)]
-theorem ofQuotient_mk (g : G) : ofQuotient H x hx g = g • x :=
+theorem ofQuotient_mk (g : G) : ofQuotient H x g = g • (x : X) :=
   rfl
 
 @[to_additive]
 theorem ofQuotient_smul (g : G) (q : G ⧸ H) :
-    ofQuotient H x hx (g • q) = g • ofQuotient H x hx q :=
+    ofQuotient H x (g • q) = g • ofQuotient H x q :=
   Quotient.inductionOn q fun _ ↦ mul_smul ..
 
 @[to_additive]
-theorem ofQuotient_mem_orbit (q : G ⧸ H) : ofQuotient H x hx q ∈ orbit G x :=
+theorem ofQuotient_mem_orbit (q : G ⧸ H) : ofQuotient H x q ∈ orbit G (x : X) :=
   Quotient.inductionOn q fun _ ↦ ⟨_, rfl⟩
 
 @[to_additive (attr := simp)]
-theorem range_ofQuotient : Set.range (ofQuotient H x hx) = orbit G x :=
+theorem range_ofQuotient : Set.range (ofQuotient H x) = orbit G (x : X) :=
   Set.ext fun _ ↦ ⟨by rintro ⟨_, rfl⟩; exact ofQuotient_mem_orbit ..,
     by rintro ⟨g, rfl⟩; exact ⟨g, rfl⟩⟩
 
 @[to_additive]
-theorem ofQuotient_stabilizer :
-    ofQuotient (stabilizer G x) x (mem_fixedPoints_stabilizer x) = ofQuotientStabilizer G x :=
+theorem ofQuotient_stabilizer (a : X) :
+    ofQuotient (stabilizer G a) ⟨a, mem_fixedPoints_stabilizer a⟩ = ofQuotientStabilizer G a :=
   rfl
 
 /-- `ofQuotient` factors through `ofQuotientStabilizer`. -/
 @[to_additive /-- `ofQuotient` factors through `ofQuotientStabilizer`. -/]
 theorem ofQuotient_eq_comp :
-    ofQuotient H x hx = ofQuotientStabilizer G x ∘
-      Subgroup.quotientMapOfLE (le_stabilizer_of_mem_fixedPoints H hx) := by
+    ofQuotient H x = ofQuotientStabilizer G (x : X) ∘
+      Subgroup.quotientMapOfLE (le_stabilizer_of_mem_fixedPoints H x.property) := by
   ext q
   induction q using QuotientGroup.induction_on
   rfl
@@ -95,24 +101,31 @@ theorem ofQuotient_eq_comp :
 /-- `ofQuotient` as a `G`-equivariant map. -/
 @[to_additive (attr := simps) /-- `ofQuotient` as a `G`-equivariant map. -/]
 def ofQuotientHom : G ⧸ H →[G] X where
-  toFun := ofQuotient H x hx
-  map_smul' := ofQuotient_smul H x hx
+  toFun := ofQuotient H x
+  map_smul' := ofQuotient_smul H x
 
 /-- `ofQuotient` is natural with respect to `G`-equivariant maps. -/
 @[to_additive /-- `ofQuotient` is natural with respect to `G`-equivariant maps. -/]
 theorem map_ofQuotient {Y : Type*} [MulAction G Y] (f : X →[G] Y) (q : G ⧸ H) :
-    f (ofQuotient H x hx q) =
-      ofQuotient H (f x) (mem_fixedPoints.mpr fun h ↦ by
-        simpa [Subgroup.smul_def] using congrArg f (mem_fixedPoints.mp hx h)) q := by
+    f (ofQuotient H x q) =
+      ofQuotient H ⟨f x, mem_fixedPoints.mpr fun h ↦ by
+        simpa [Subgroup.smul_def] using congrArg f (mem_fixedPoints.mp x.property h)⟩ q := by
   induction q using QuotientGroup.induction_on
   simp
 
 /-- If `x` is fixed by all of `G`, then `ofQuotient` is constant. -/
 @[to_additive /-- If `x` is fixed by all of `G`, then `ofQuotient` is constant. -/]
-theorem ofQuotient_of_forall_smul_eq (hG : ∀ g : G, g • x = x) (q : G ⧸ H) :
-    ofQuotient H x (mem_fixedPoints.mpr fun _ ↦ hG _) q = x := by
+theorem ofQuotient_of_forall_smul_eq (hG : ∀ g : G, g • (x : X) = x) (q : G ⧸ H) :
+    ofQuotient H x q = x := by
   induction q using QuotientGroup.induction_on
   exact hG _
+
+/-- For `H` normal, `ofQuotient H x q` is `q • x` for the action of `G ⧸ H` on the
+`H`-fixed points. -/
+theorem ofQuotient_eq_coe_smul [H.Normal] (q : G ⧸ H) :
+    ofQuotient H x q = ((q • x : fixedPoints H X) : X) := by
+  induction q using QuotientGroup.induction_on
+  rfl
 
 end ofQuotient
 
@@ -121,7 +134,7 @@ a fixed point `x` gives `⟦g⟧ ↦ g • x`, and a map `f` gives `f ⟦1⟧`. 
 @[to_additive /-- `G`-equivariant maps out of `G ⧸ H` correspond to `H`-fixed points of `X`:
 a fixed point `x` gives `⟦g⟧ ↦ g +ᵥ x`, and a map `f` gives `f ⟦0⟧`. -/]
 def ofQuotientEquiv : fixedPoints H X ≃ (G ⧸ H →[G] X) where
-  toFun x := ofQuotientHom H x.val x.property
+  toFun x := ofQuotientHom H x
   invFun f := ⟨f (1 : G), fun h ↦ by
     simpa [Subgroup.smul_def, ← map_smul] using congrArg f (QuotientGroup.eq.mpr (by simp))⟩
   left_inv x := Subtype.ext (one_smul G x.val)
@@ -132,7 +145,7 @@ def ofQuotientEquiv : fixedPoints H X ≃ (G ⧸ H →[G] X) where
 
 @[to_additive (attr := simp)]
 theorem ofQuotientEquiv_apply (x : fixedPoints H X) (q : G ⧸ H) :
-    ofQuotientEquiv H x q = ofQuotient H x.val x.property q :=
+    ofQuotientEquiv H x q = ofQuotient H x q :=
   rfl
 
 @[to_additive (attr := simp)]
@@ -145,23 +158,21 @@ section Trace
 variable [Fintype (G ⧸ H)]
 
 /-- The relative trace `∑_{gH ∈ G ⧸ H} g • x` of an `H`-fixed element `x`. -/
-def relTrace {M : Type*} [AddCommMonoid M] [DistribMulAction G M]
-    (x : M) (hx : x ∈ fixedPoints H M) : M :=
-  ∑ q : G ⧸ H, ofQuotient H x hx q
+def relTrace {M : Type*} [AddCommMonoid M] [DistribMulAction G M] (x : fixedPoints H M) : M :=
+  ∑ q : G ⧸ H, ofQuotient H x q
 
-theorem relTrace_eq_sum {M : Type*} [AddCommMonoid M] [DistribMulAction G M]
-    (x : M) (hx : x ∈ fixedPoints H M) : relTrace H x hx = ∑ q : G ⧸ H, ofQuotient H x hx q :=
+theorem relTrace_eq_sum {M : Type*} [AddCommMonoid M] [DistribMulAction G M] (x : fixedPoints H M) :
+    relTrace H x = ∑ q : G ⧸ H, ofQuotient H x q :=
   rfl
 
-theorem smul_relTrace {M : Type*} [AddCommMonoid M] [DistribMulAction G M]
-    (x : M) (hx : x ∈ fixedPoints H M) (g : G) :
-    g • relTrace H x hx = relTrace H x hx := by
+theorem smul_relTrace {M : Type*} [AddCommMonoid M] [DistribMulAction G M] (x : fixedPoints H M)
+    (g : G) : g • relTrace H x = relTrace H x := by
   rw [relTrace_eq_sum, Finset.smul_sum]
   exact Fintype.sum_equiv (toPerm g) _ _ fun _ ↦ (ofQuotient_smul ..).symm
 
 theorem relTrace_of_forall_smul_eq {M : Type*} [AddCommMonoid M] [DistribMulAction G M]
-    (x : M) (hG : ∀ g : G, g • x = x) :
-    relTrace H x (mem_fixedPoints.mpr fun h ↦ hG h) = Fintype.card (G ⧸ H) • x := by
+    (x : fixedPoints H M) (hG : ∀ g : G, g • (x : M) = x) :
+    relTrace H x = Fintype.card (G ⧸ H) • x := by
   simp [relTrace_eq_sum, ofQuotient_of_forall_smul_eq, hG]
 
 end Trace
@@ -171,23 +182,21 @@ section Norm
 variable [Fintype (G ⧸ H)]
 
 /-- The relative norm `∏_{gH ∈ G ⧸ H} g • x` of an `H`-fixed element `x`. -/
-def relNorm {M : Type*} [CommMonoid M] [MulDistribMulAction G M]
-    (x : M) (hx : x ∈ fixedPoints H M) : M :=
-  ∏ q : G ⧸ H, ofQuotient H x hx q
+def relNorm {M : Type*} [CommMonoid M] [MulDistribMulAction G M] (x : fixedPoints H M) : M :=
+  ∏ q : G ⧸ H, ofQuotient H x q
 
-theorem relNorm_eq_prod {M : Type*} [CommMonoid M] [MulDistribMulAction G M]
-    (x : M) (hx : x ∈ fixedPoints H M) : relNorm H x hx = ∏ q : G ⧸ H, ofQuotient H x hx q :=
+theorem relNorm_eq_prod {M : Type*} [CommMonoid M] [MulDistribMulAction G M] (x : fixedPoints H M) :
+    relNorm H x = ∏ q : G ⧸ H, ofQuotient H x q :=
   rfl
 
-theorem smul_relNorm {M : Type*} [CommMonoid M] [MulDistribMulAction G M]
-    (x : M) (hx : x ∈ fixedPoints H M) (g : G) :
-    g • relNorm H x hx = relNorm H x hx := by
+theorem smul_relNorm {M : Type*} [CommMonoid M] [MulDistribMulAction G M] (x : fixedPoints H M)
+    (g : G) : g • relNorm H x = relNorm H x := by
   rw [relNorm_eq_prod, Finset.smul_prod']
-  exact Fintype.prod_equiv (toPerm g) _ _ fun q ↦ (ofQuotient_smul H x hx g q).symm
+  exact Fintype.prod_equiv (toPerm g) _ _ fun q ↦ (ofQuotient_smul H x g q).symm
 
 theorem relNorm_of_forall_smul_eq {M : Type*} [CommMonoid M] [MulDistribMulAction G M]
-    (x : M) (hG : ∀ g : G, g • x = x) :
-    relNorm H x (mem_fixedPoints.mpr fun h ↦ hG h) = x ^ Fintype.card (G ⧸ H) := by
+    (x : fixedPoints H M) (hG : ∀ g : G, g • (x : M) = x) :
+    relNorm H x = x ^ Fintype.card (G ⧸ H) := by
   simp [relNorm_eq_prod, ofQuotient_of_forall_smul_eq, hG]
 
 end Norm
@@ -206,8 +215,8 @@ variable [Fintype (G ⧸ H)]
 /-- The relative trace from `H`-fixed points to `G`-fixed points,
 `x ↦ ∑_{gH ∈ G ⧸ H} g • x`. -/
 def relTraceHom : addSubmonoid H M →+ addSubmonoid G M where
-  toFun x := ⟨MulAction.relTrace H x.val (mem_fixedPoints_of_mem_addSubmonoid x.property),
-    smul_relTrace H _ _⟩
+  toFun x := ⟨MulAction.relTrace H ⟨x.val, mem_fixedPoints_of_mem_addSubmonoid x.property⟩,
+    smul_relTrace H _⟩
   map_zero' := by
     ext
     simp only [AddSubmonoid.coe_zero, MulAction.relTrace_eq_sum]
@@ -223,12 +232,12 @@ def relTraceHom : addSubmonoid H M →+ addSubmonoid G M where
 
 theorem coe_relTraceHom_apply (x : addSubmonoid H M) :
     (relTraceHom H x : M) =
-      MulAction.relTrace H x.val (mem_fixedPoints_of_mem_addSubmonoid x.property) :=
+      MulAction.relTrace H ⟨x.val, mem_fixedPoints_of_mem_addSubmonoid x.property⟩ :=
   rfl
 
 theorem relTraceHom_of_forall_smul_eq (x : addSubmonoid H M) (hG : ∀ g : G, g • (x : M) = x) :
     (relTraceHom H x : M) = Fintype.card (G ⧸ H) • (x : M) :=
-  MulAction.relTrace_of_forall_smul_eq H _ hG
+  MulAction.relTrace_of_forall_smul_eq H ⟨x.val, _⟩ hG
 
 end FixedPoints
 
@@ -244,8 +253,8 @@ variable [Fintype (G ⧸ H)]
 /-- The relative norm from `H`-fixed points to `G`-fixed points,
 `x ↦ ∏_{gH ∈ G ⧸ H} g • x`. -/
 def relNormHom : submonoid H M →* submonoid G M where
-  toFun x := ⟨MulAction.relNorm H x.val (mem_fixedPoints_of_mem_submonoid x.property),
-    smul_relNorm H _ _⟩
+  toFun x := ⟨MulAction.relNorm H ⟨x.val, mem_fixedPoints_of_mem_submonoid x.property⟩,
+    smul_relNorm H _⟩
   map_one' := by
     ext
     simp only [Submonoid.coe_one, MulAction.relNorm_eq_prod]
@@ -261,12 +270,12 @@ def relNormHom : submonoid H M →* submonoid G M where
 
 theorem coe_relNormHom_apply (x : submonoid H M) :
     (relNormHom H x : M) =
-      MulAction.relNorm H x.val (mem_fixedPoints_of_mem_submonoid x.property) :=
+      MulAction.relNorm H ⟨x.val, mem_fixedPoints_of_mem_submonoid x.property⟩ :=
   rfl
 
 theorem relNormHom_of_forall_smul_eq (x : submonoid H M) (hG : ∀ g : G, g • (x : M) = x) :
     (relNormHom H x : M) = (x : M) ^ Fintype.card (G ⧸ H) :=
-  MulAction.relNorm_of_forall_smul_eq H _ hG
+  MulAction.relNorm_of_forall_smul_eq H ⟨x.val, _⟩ hG
 
 end FixedPoints
 
@@ -348,34 +357,29 @@ variable {G X : Type*} [Group G] [MulAction G X] (H : Subgroup G) [H.Normal]
   (hH : ∀ x : X, x ∈ fixedPoints H X)
 
 /-- If the normal subgroup `H` acts trivially on `X`, then `G ⧸ H` acts on `X` via
-`⟦g⟧ • x = g • x`. -/
-@[to_additive (attr := implicit_reducible) /-- If the normal subgroup `H` acts trivially on `X`,
-then `G ⧸ H` acts on `X` via `⟦g⟧ +ᵥ x = g +ᵥ x`. -/]
-def liftQuotient : MulAction (G ⧸ H) X where
-  smul q x := ofQuotient H x (hH x) q
-  one_smul := one_smul G
-  mul_smul q₁ q₂ x := Quotient.inductionOn₂ q₁ q₂ fun g₁ g₂ ↦ mul_smul g₁ g₂ x
+`⟦g⟧ • x = g • x`. This is the action of `G ⧸ H` on `fixedPoints H X`, transported along
+`fixedPoints H X ≃ X`. -/
+@[implicit_reducible]
+def liftQuotient : MulAction (G ⧸ H) X :=
+  (Equiv.subtypeUnivEquiv hH).symm.mulAction (G ⧸ H)
 
-@[to_additive]
-theorem liftQuotient_smul_def (q : G ⧸ H) (x : X) :
-    letI := liftQuotient H hH
-    q • x = ofQuotient H x (hH x) q :=
-  rfl
-
-@[to_additive]
 theorem liftQuotient_mk_smul (g : G) (x : X) :
     letI := liftQuotient H hH
     (g : G ⧸ H) • x = g • x :=
   rfl
 
-@[to_additive]
+theorem liftQuotient_smul_def (q : G ⧸ H) (x : X) :
+    letI := liftQuotient H hH
+    q • x = ofQuotient H ⟨x, hH x⟩ q := by
+  induction q using QuotientGroup.induction_on
+  rfl
+
 theorem isScalarTower_liftQuotient :
     letI := liftQuotient H hH
     IsScalarTower G (G ⧸ H) X :=
   letI := liftQuotient H hH
   ⟨fun g q x ↦ Quotient.inductionOn q fun g' ↦ mul_smul g g' x⟩
 
-@[to_additive]
 theorem smulCommClass_liftQuotient {R : Type*} [SMul R X] [SMulCommClass G R X] :
     letI := liftQuotient H hH
     SMulCommClass (G ⧸ H) R X :=
@@ -383,8 +387,6 @@ theorem smulCommClass_liftQuotient {R : Type*} [SMul R X] [SMulCommClass G R X] 
   ⟨fun q r x ↦ Quotient.inductionOn q fun g ↦ smul_comm g r x⟩
 
 /-- `liftQuotient` is the only action of `G ⧸ H` compatible with the action of `G`. -/
-@[to_additive /-- `liftQuotient` is the only action of `G ⧸ H` compatible with the action of
-`G`. -/]
 theorem eq_liftQuotient [inst : MulAction (G ⧸ H) X] [IsScalarTower G (G ⧸ H) X] :
     inst = liftQuotient H hH :=
   MulAction.ext <| funext₂ fun q x ↦ by
