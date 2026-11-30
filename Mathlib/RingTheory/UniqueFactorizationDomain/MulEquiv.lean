@@ -42,7 +42,7 @@ variable (α) in
 /-- The monoid homomorphism sending a unit and a multiset of irreducible associates to the unit
 times the product of chosen representatives of the irreducible associates. -/
 noncomputable def ofFactors : αˣ × Multiplicative (Multiset (Irreducibles α)) →* α where
-  toFun x := x.1 * (x.2.toAdd.map fun p ↦ p.1.out).prod
+  toFun x := x.1 * (x.2.toAdd.map fun p ↦ p.val.out).prod
   map_one' := by simp
   map_mul' x y := by simp [Multiset.prod_add, mul_mul_mul_comm]
 
@@ -66,7 +66,7 @@ lemma ofFactors_injective : Function.Injective (ofFactors α) := by
     have := congrArg Associates.mk h
     rw [mk_ofFactors, mk_ofFactors] at this
     exact Multiplicative.toAdd.injective (WithTop.coe_injective (FactorSet.unique this))
-  have hP : (m.toAdd.map fun p ↦ p.1.out).prod ≠ 0 := by
+  have hP : (m.toAdd.map fun p ↦ p.val.out).prod ≠ 0 := by
     simpa [ofFactors] using ofFactors_ne_zero (α := α) (1, m)
   have : (u : α) = v := mul_right_cancel₀ hP (by simpa [ofFactors] using h)
   rw [Units.ext this]
