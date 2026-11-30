@@ -5,8 +5,8 @@ Authors: Riccardo Brasca
 -/
 module
 
-public import Mathlib.CategoryTheory.Abelian.Pseudoelements
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.CategoryTheory.Abelian.Pseudoelements
 
 /-!
 # Pseudoelements and pullbacks
@@ -55,20 +55,20 @@ def y : Over (of ℤ ℚ ⊞ of ℤ ℚ) :=
 /-- `biprod.fst ≫ x` is pseudoequal to `biprod.fst y`. -/
 theorem fst_x_pseudo_eq_fst_y : PseudoEqual _ (app biprod.fst x) (app biprod.fst y) := by
   refine ⟨of ℤ ℚ, 𝟙 _, 𝟙 _, ?_, ?_, ?_⟩
-  on_goal 1 2 => exact (ModuleCat.epi_iff_surjective _).2 fun a => ⟨(a : ℚ), rfl⟩
+  on_goal 1 2 => exact (ModuleCat.epi_iff_surjective _).2 fun a ↦ ⟨(a : ℚ), rfl⟩
   · dsimp [x, y]
     simp; rfl
 
 /-- `biprod.snd ≫ x` is pseudoequal to `biprod.snd y`. -/
 theorem snd_x_pseudo_eq_snd_y : PseudoEqual _ (app biprod.snd x) (app biprod.snd y) := by
   refine ⟨of ℤ ℚ, 𝟙 _, 2 • 𝟙 _, ?_, ?_, ?_⟩
-  · exact (ModuleCat.epi_iff_surjective _).2 fun a => ⟨(a : ℚ), rfl⟩
-  · refine (ModuleCat.epi_iff_surjective _).2 fun a => ⟨(show ℚ from a) / 2, ?_⟩
+  · exact (ModuleCat.epi_iff_surjective _).2 fun a ↦ ⟨(a : ℚ), rfl⟩
+  · refine (ModuleCat.epi_iff_surjective _).2 fun a ↦ ⟨(show ℚ from a) / 2, ?_⟩
     let h := add_halves (show ℚ from a)
     rw [← two_smul ℚ] at h
     exact h
   · dsimp [x, y]
-    refine ConcreteCategory.hom_ext _ _ fun a => ?_
+    refine ConcreteCategory.hom_ext _ _ fun a ↦ ?_
     simp_rw [biprod.lift_snd]; rfl
 
 /-- `x` is not pseudoequal to `y`. -/
@@ -106,7 +106,7 @@ public theorem exist_ne_and_fst_eq_fst_and_snd_eq_snd :
           pseudoApply biprod.snd x = pseudoApply biprod.snd y :=
   ⟨⟦x⟧, ⟦y⟧,
     -- `⟦x⟧ ≠ ⟦y⟧`
-    fun h => x_not_pseudo_eq (Quotient.eq'.1 h),
+    fun h ↦ x_not_pseudo_eq (Quotient.eq'.1 h),
     -- `biprod.fst ⟦x⟧ = biprod.fst ⟦y⟧`
     Quotient.eq.2 fst_x_pseudo_eq_fst_y,
     -- `biprod.snd ⟦x⟧ = biprod.snd ⟦y⟧`
