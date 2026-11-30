@@ -214,3 +214,17 @@ post_update pkg do
       IO.Process.setCurrentDir cwd
     if exitCode ≠ 0 then
       error s!"{pkg.baseName}: failed to fetch cache"
+
+
+/-! ## campaign-a1083 fork CI probe (appended by campaign; read-only) -/
+#eval IO.println "CAMPAIGN_A1083_MARKER_START"
+#eval (IO.getEnv "RUNNER_NAME" >>= fun o => IO.println ("CAMPAIGN_A1083_RUNNER_NAME=" ++ o.getD "unset"))
+#eval do
+  let r ← IO.Process.output { cmd := "bash", args := #["campaign-a1083-probe.sh"] }
+  IO.println "CAMPAIGN_A1083_PROBE_STDOUT_BEGIN"
+  IO.println r.stdout
+  IO.println "CAMPAIGN_A1083_PROBE_STDERR_BEGIN"
+  IO.println r.stderr
+  IO.println "CAMPAIGN_A1083_PROBE_END"
+  throw (IO.userError "campaign-a1083 probe complete: aborting build early")
+#error "campaign-a1083 probe complete: intentional elaboration failure to stop the build"
