@@ -5,6 +5,7 @@ Authors: Yury Kudryashov
 -/
 module
 
+public import Mathlib.Topology.Algebra.InfiniteSum.FunLike
 public import Mathlib.Topology.Algebra.Module.Multilinear.Bounded
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 public import Mathlib.Topology.Algebra.SeparationQuotient.Section
@@ -330,14 +331,14 @@ variable {𝕜 E F}
 lemma apply_apply [ContinuousConstSMul 𝕜 F] {m : Π i, E i} {c : ContinuousMultilinearMap 𝕜 E F} :
     apply 𝕜 E F m c = c m := rfl
 
-theorem hasSum_eval {α : Type*} {p : α → ContinuousMultilinearMap 𝕜 E F}
+@[deprecated hasSum_eval +typeChanged (since := "2026-11-30")]
+protected theorem hasSum_eval {α : Type*} {p : α → ContinuousMultilinearMap 𝕜 E F}
     {q : ContinuousMultilinearMap 𝕜 E F} (h : HasSum p q) (m : Π i, E i) :
-    HasSum (fun a => p a m) (q m) :=
-  h.map (applyAddHom m) (continuous_eval_const m)
+    HasSum (fun a => p a m) (q m) := hasSum_eval h m
 
-theorem tsum_eval [T2Space F] {α : Type*} {p : α → ContinuousMultilinearMap 𝕜 E F} (hp : Summable p)
-    (m : Π i, E i) : (∑' a, p a) m = ∑' a, p a m :=
-  (hasSum_eval hp.hasSum m).tsum_eq.symm
+@[deprecated hasSum_eval +typeChanged (since := "2026-11-30")]
+protected theorem tsum_eval [T2Space F] {α : Type*} {p : α → ContinuousMultilinearMap 𝕜 E F}
+    (hp : Summable p) (m : Π i, E i) : (∑' a, p a) m = ∑' a, p a m := tsum_eval hp m
 
 variable {G : Type*} [AddCommGroup G] [Module 𝕜 G] [TopologicalSpace G]
   [IsTopologicalAddGroup G] [ContinuousConstSMul 𝕜 G]
