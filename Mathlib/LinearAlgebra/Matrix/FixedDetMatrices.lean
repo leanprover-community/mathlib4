@@ -48,7 +48,7 @@ theorem mk_inj {m : R} {A B : Matrix n n R} (hA : det A = m) (hB : det B = m) :
     FixedDetMatrix.mk A hA = .mk B hB ↔ A = B :=
   Subtype.mk_eq_mk
 
-lemma mk_coe {m : R} (A : FixedDetMatrix n R m) : .mk A.val A.property = A := rfl
+@[simp] lemma mk_coe {m : R} (A : FixedDetMatrix n R m) : .mk A.val A.property = A := rfl
 
 /-- Extensionality theorem for `FixedDetMatrix` with respect to the underlying matrix, not
 entrywise. -/
