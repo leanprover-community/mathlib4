@@ -18,8 +18,15 @@ encloses `Real.pi`.
 
 ## Implementation notes
 
-`π / 2` is computed as the zero of `cos` in `[1, 2]`. For `x` in `[1, 2]`, `π / 2` is within
-`|cos x| ^ 3` of `x + cos x`, so one step triples the number of correct bits.
+`π / 2` is computed as the zero of `cos` in `[1, 2]`.
+
+The computation starts from a hard-coded starting point which equals `π / 2` up to 128 bits, and
+iterates `x → x + cos x`. For `x` in `[1, 2]`,
+`π / 2` is within `|cos x| ^ 3` of `x + cos x`, so one step triples the number of correct bits.
+
+## TODO
+`arctan`-based formula of `π` could be faster up to medium precision, but requires a fast
+computation of `arctan` first.
 
 This file is opt-in so that `dyadic_interval` doesn't import unnecessary theories.
 -/
@@ -31,21 +38,20 @@ namespace Inclusion
 namespace IntervalDyadicReal
 open Inclusion.IntervalDyadicReal
 
-/-- An enclosure of `π / 2` of width at most `2 ^ (-prec - 1)`, from the zero of `cos`. For `x` in
-`[1, 2]`, `π / 2` is within `|cos x| ^ 3` of `x + cos x`, so the result has about three times as
-many correct bits as `x`. The approximation `x` is clamped into `[1, 2]`, so the enclosure is valid
+/-- An enclosure of `π / 2` of width at most `2 ^ (-prec - 1)`, from the zero of `cos`.
+The approximation `x` is clamped into `[1, 2]`, so the enclosure is valid
 whatever `x` is. The constants are chosen as follows.
 - `x` is the lower endpoint of the enclosure at precision `prec / 3 + 2`, so that `|cos x| ^ 3` is
-  below `2 ^ (-prec - 7)`. That endpoint has `prec / 3 + 3` correct bits. Up to `prec = 179` this
-  is at most `62`, and `x` is `π / 2` rounded down to `62` bits.
+  below `2 ^ (-prec - 7)`. That endpoint has `prec / 3 + 3` correct bits. Up to `prec = 377` this
+  is at most `128`, and `x` is `π / 2` rounded down to `128` bits.
 - The cosine has width at most `2 ^ (-prec - 3)`, so the enclosure before the final rounding is
   narrower than `2 ^ (-prec - 2)`.
 -/
 @[expose]
 def piDivTwo (prec : ℕ) : Interval Dyadic :=
   let x : Dyadic := max 1 <| min 2 <|
-    if 179 < prec then (piDivTwo (prec / 3 + 2)).lb.unbotD 1
-    else .ofIntWithPrec 7244019458077122842 62
+    if 377 < prec then (piDivTwo (prec / 3 + 2)).lb.unbotD 1
+    else .ofIntWithPrec 534514292032483373929840186580935391650 128
   let C := cos (.singleton x) (prec + 3)
   let E := C.abs.pow 3
   roundOut (((Interval.singleton x).add C).add ⟨E.neg.lb, E.ub⟩) (prec + 2)
