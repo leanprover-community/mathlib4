@@ -19,6 +19,9 @@ import Mathlib.LinearAlgebra.Isomorphisms
 import Mathlib.Order.CompactlyGenerated.Intervals
 import Mathlib.SetTheory.Cardinal.NatCard
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Simple Modules
 
@@ -55,7 +58,6 @@ import Mathlib.SetTheory.Cardinal.NatCard
 -/
 
 @[expose] public section
-
 
 variable {ι : Type*} (R S : Type*) [Ring R] [Ring S] (M : Type*) [AddCommGroup M] [Module R M]
 

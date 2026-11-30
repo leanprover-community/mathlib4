@@ -39,7 +39,6 @@ It contains theorems relating these to each other, as well as to `Submodule.prod
 
 @[expose] public section
 
-
 universe u v w x y z u' v' w' y'
 
 variable {R : Type u} {M : Type v} {M₂ : Type w}
@@ -102,13 +101,24 @@ theorem coe_prod (f : M →ₗ[R] M₂) (g : M →ₗ[R] M₃) : ⇑(f.prod g) =
   rfl
 
 @[simp]
-theorem fst_prod (f : M →ₗ[R] M₂) (g : M →ₗ[R] M₃) : (fst R M₂ M₃).comp (prod f g) = f := rfl
+protected theorem fst_comp_prod (f : M →ₗ[R] M₂) (g : M →ₗ[R] M₃) :
+    (fst R M₂ M₃).comp (prod f g) = f := rfl
+
+@[deprecated (since := "2026-11-30")]
+alias fst_prod := LinearMap.fst_comp_prod
 
 @[simp]
-theorem snd_prod (f : M →ₗ[R] M₂) (g : M →ₗ[R] M₃) : (snd R M₂ M₃).comp (prod f g) = g := rfl
+protected theorem snd_comp_prod (f : M →ₗ[R] M₂) (g : M →ₗ[R] M₃) :
+    (snd R M₂ M₃).comp (prod f g) = g := rfl
+
+@[deprecated (since := "2026-11-30")]
+alias snd_prod := LinearMap.snd_comp_prod
 
 @[simp]
-theorem pair_fst_snd : prod (fst R M M₂) (snd R M M₂) = LinearMap.id := rfl
+theorem prod_fst_snd : prod (fst R M M₂) (snd R M M₂) = LinearMap.id := rfl
+
+@[deprecated (since := "2026-11-30")]
+alias pair_fst_snd := prod_fst_snd
 
 theorem prod_comp (f : M₂ →ₗ[R] M₃) (g : M₂ →ₗ[R] M₄)
     (h : M →ₗ[R] M₂) : (f.prod g).comp h = (f.comp h).prod (g.comp h) :=

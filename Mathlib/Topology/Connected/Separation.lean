@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Connected.TotallyDisconnected
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Separation and (dis)connectedness properties of topological spaces.
 
@@ -18,7 +21,6 @@ This file provides an instance `T2Space X` given `TotallySeparatedSpace X`.
 -/
 
 public section
-
 
 variable {X : Type*} [TopologicalSpace X]
 

@@ -470,20 +470,17 @@ theorem coe_smul [∀ i, SMul M' (G i)] (n : M') (f : (x : α) → G x) :
     ↑(n • f) = n • (f : Product l G) :=
   rfl
 
-@[to_additive (attr := simp, norm_cast)]
-theorem _root_.Filter.Germ.const_smul [SMul M' G'] (n : M') (a : G') :
-    (↑(n • a) : Germ l G') = n • (↑a : Germ l G') :=
-  rfl
-
 @[to_additive existing coe_smul]
 theorem coe_pow [∀ i, Pow (G i) M'] (f : (x : α) → G x) (n : M') :
     ↑(f ^ n) = (f : Product l G) ^ n :=
   rfl
 
-@[to_additive existing const_smul]
+@[to_additive (attr := simp, norm_cast, to_additive) const_smul]
 theorem _root_.Filter.Germ.const_pow [Pow G' M'] (a : G') (n : M') :
     (↑(a ^ n) : Germ l G') = (↑a : Germ l G') ^ n :=
   rfl
+
+@[deprecated (since := "2026-11-16")] alias _root_.Filter.Germ.const_nsmul := Germ.const_smul
 
 @[to_additive]
 instance instMonoid [∀ i, Monoid (M i)] : Monoid (Product l M) where

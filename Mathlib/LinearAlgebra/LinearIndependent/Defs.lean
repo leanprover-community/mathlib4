@@ -88,7 +88,6 @@ variable {M : Type*} {M' : Type*} {V : Type u}
 
 section Semiring
 
-
 variable {v : ι → M}
 variable [Semiring R] [AddCommMonoid M] [AddCommMonoid M']
 variable [Module R M] [Module R M']
@@ -138,6 +137,10 @@ theorem linearIndependent_iff_injective_fintypeLinearCombination [Fintype ι] :
 
 alias ⟨LinearIndependent.fintypeLinearCombination_injective, _⟩ :=
   linearIndependent_iff_injective_fintypeLinearCombination
+
+lemma LinearIndependent.eq_zero_of_finsuppLinearCombination (hv : LinearIndependent R v)
+    {w : ι →₀ R} (hw : Finsupp.linearCombination R v w = 0) : w = 0 :=
+  hv (a₂ := 0) (by simpa using hw)
 
 theorem LinearIndependent.injective [Nontrivial R] (hv : LinearIndependent R v) : Injective v := by
   simpa [comp_def]
@@ -903,7 +906,6 @@ end Module
 
 These can be considered generalizations of properties of linear independence in vector spaces.
 -/
-
 
 section Module
 

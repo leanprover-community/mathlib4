@@ -35,7 +35,6 @@ This file is a `noncomputable theory` and uses classical logic throughout.
 
 @[expose] public section
 
-
 noncomputable section
 
 open Finset Function
@@ -45,7 +44,6 @@ variable {α β γ ι M N P G H R S : Type*}
 namespace Finsupp
 
 /-! ### Declarations about `graph` -/
-
 
 section Graph
 
@@ -109,7 +107,6 @@ end Finsupp
 
 /-! ### Declarations about `mapRange` -/
 
-
 section MapRange
 
 namespace Finsupp
@@ -129,7 +126,6 @@ end Finsupp
 end MapRange
 
 /-! ### Declarations about `equivCongrLeft` -/
-
 
 section EquivCongrLeft
 
@@ -251,7 +247,6 @@ end Rat
 end CastFinsupp
 
 /-! ### Declarations about `mapDomain` -/
-
 
 namespace Finsupp
 
@@ -483,9 +478,10 @@ theorem mapDomain_injOn (S : Set α) {f : α → β} (hf : Set.InjOn f S) :
   ext a
   classical
     by_cases h : a ∈ v₁.support ∪ v₂.support
-    · rw [← mapDomain_apply' S _ hv₁ hf _, ← mapDomain_apply' S _ hv₂ hf _, eq] <;>
-        · apply Set.union_subset hv₁ hv₂
-          exact mod_cast h
+    · rw [← mapDomain_apply' S _ hv₁ hf _, ← mapDomain_apply' S _ hv₂ hf _, eq]
+      all_goals
+        apply Set.union_subset hv₁ hv₂
+        exact mod_cast h
     · simp_all
 
 theorem equivMapDomain_eq_mapDomain {M} [AddCommMonoid M] (f : α ≃ β) (l : α →₀ M) :
@@ -494,7 +490,6 @@ theorem equivMapDomain_eq_mapDomain {M} [AddCommMonoid M] (f : α ≃ β) (l : �
 end MapDomain
 
 /-! ### Declarations about `comapDomain` -/
-
 
 section ComapDomain
 
@@ -644,9 +639,7 @@ end FInjective
 
 end ComapDomain
 
-
 /-! ### Declarations about `Finsupp.filter` -/
-
 
 section Filter
 
@@ -661,9 +654,10 @@ def filter (p : α → Prop) [DecidablePred p] (f : α →₀ M) : α →₀ M w
   toFun a := if p a then f a else 0
   support := f.support.filter p
   mem_support_toFun a := by
-    split_ifs with h <;>
-      · simp only [h, mem_filter, mem_support_iff]
-        tauto
+    split_ifs with h
+    all_goals
+      simp only [h, mem_filter, mem_support_iff]
+      tauto
 
 theorem filter_apply (a : α) : f.filter p a = if p a then f a else 0 := rfl
 
@@ -738,7 +732,6 @@ end Filter
 
 /-! ### Declarations about `frange` -/
 
-
 section Frange
 
 variable [Zero M]
@@ -771,7 +764,6 @@ theorem finite_range (f : α →₀ M) : (Set.range f).Finite :=
 end Frange
 
 /-! ### Declarations about `Finsupp.subtypeDomain` -/
-
 
 section SubtypeDomain
 
@@ -925,7 +917,6 @@ theorem mem_support_finsetSum [AddCommMonoid M] {s : Finset ι} {h : ι → α �
 
 /-! ### Declarations about `curry` and `uncurry` -/
 
-
 section Uncurry
 
 variable [Zero M]
@@ -974,7 +965,7 @@ finitely supported functions from `β` to `γ`. -/
 protected def curry (f : α × β →₀ M) : α →₀ β →₀ M where
   toFun a :=
     { toFun b := f (a, b)
-      support := f.support.filterMap (fun x ↦ if x.1 = a then x.2 else none) <| by simp +contextual
+      support := f.support.filterMap (fun x ↦ if x.1 = a then x.2 else none) <| by simp
       mem_support_toFun := by simp }
   support := f.support.image Prod.fst
   mem_support_toFun := by simp [DFunLike.ext_iff]
@@ -1035,7 +1026,6 @@ noncomputable def curryAddEquiv : (α × β →₀ M) ≃+ (α →₀ β →₀ 
 end
 
 /-! ### Declarations about finitely supported functions whose support is a `Sum` type -/
-
 
 section Sum
 variable [Zero γ]
@@ -1315,7 +1305,6 @@ end Finsupp
 namespace Finsupp
 
 /-! ### Declarations about sigma types -/
-
 
 section Sigma
 
