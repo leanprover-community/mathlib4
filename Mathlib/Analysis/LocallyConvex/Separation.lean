@@ -164,11 +164,10 @@ theorem geometric_hahn_banach_of_nonempty_interior' (hs : Convex ℝ s) (ht : Co
   exact closure_minimal (fun x hx ↦ (hfA x hx).le) (isClosed_Iic.preimage f.continuous) <|
     (hs.closure_interior_eq_closure_of_nonempty_interior hsint).superset (subset_closure ha)
 
-/-- **Eidelheit's separation theorem**: if `s` and `t` are convex, `interior s` is nonempty and
-disjoint from `t`, and `t` is nonempty, then there are a nonzero continuous linear functional `f`
-and a real number `u` such that `f ≤ u` on `s` and `u ≤ f` on `t`. See
-`geometric_hahn_banach_of_nonempty_interior'` for a version that does not assume `t` nonempty and
-has `f < u` on `interior s` in place of `f ≠ 0`. -/
+/-- If `s` and `t` are convex, `interior s` is nonempty and disjoint from `t`, and `t` is
+nonempty, then there are a nonzero continuous linear functional `f` and a real number `u` such
+that `f ≤ u` on `s` and `u ≤ f` on `t`. See `geometric_hahn_banach_of_nonempty_interior'` for a
+version that does not assume `t` nonempty and has `f < u` on `interior s` in place of `f ≠ 0`. -/
 theorem geometric_hahn_banach_of_nonempty_interior (hs : Convex ℝ s) (ht : Convex ℝ t)
     (hst : Disjoint (interior s) t) (hsint : (interior s).Nonempty) (htne : t.Nonempty) :
     ∃ (f : StrongDual ℝ E) (u : ℝ), f ≠ 0 ∧ (∀ a ∈ s, f a ≤ u) ∧ ∀ b ∈ t, u ≤ f b := by
