@@ -291,7 +291,7 @@ theorem algEquivDualNumberOfDiscrZero_symm_apply (h : discr a b = 0) (d : DualNu
     (algEquivDualNumberOfDiscrZero h).symm d = ⟨d.fst - b * d.snd, 2 * d.snd⟩ := by
   ext <;> simp [algEquivDualNumberOfDiscrZero]
 
-/-- If the discriminant is a nonzero square, `QuadraticAlgebra K a b` splits as `K × K`,
+/-- If the discriminant is a nonzero square `s ^ 2`, `QuadraticAlgebra K a b` splits as `K × K`,
 via the two distinct roots `(b ± s) / 2` of `X ^ 2 - b * X - a`. -/
 def algEquivProdOfDiscrSq (hd : discr a b = s ^ 2) (hs : s ≠ 0) :
     QuadraticAlgebra K a b ≃ₐ[K] K × K :=
@@ -306,13 +306,13 @@ def algEquivProdOfDiscrSq (hd : discr a b = s ^ 2) (hs : s ≠ 0) :
 @[simp]
 theorem algEquivProdOfDiscrSq_apply (hd : discr a b = s ^ 2) (hs : s ≠ 0)
     (z : QuadraticAlgebra K a b) :
-    algEquivProdOfDiscrSq hd hs z = (z.re + 2⁻¹ * (b + s) * z.im, z.re + 2⁻¹ * (b - s) * z.im) := by
+    algEquivProdOfDiscrSq hd hs z = (z.re + (b + s) / 2 * z.im, z.re + (b - s) / 2 * z.im) := by
   ext <;> simp [algEquivProdOfDiscrSq, lift_apply_apply] <;> ring
 
 @[simp]
 theorem algEquivProdOfDiscrSq_symm_apply (hd : discr a b = s ^ 2) (hs : s ≠ 0) (p : K × K) :
     (algEquivProdOfDiscrSq hd hs).symm p =
-      ⟨2⁻¹ * (p.1 + p.2) - b * (p.1 - p.2) / (2 * s), (p.1 - p.2) / s⟩ := by
+      ⟨(p.1 + p.2) / 2 - b * (p.1 - p.2) / (2 * s), (p.1 - p.2) / s⟩ := by
   ext <;> simp [algEquivProdOfDiscrSq] <;> field_simp
 
 end degenerate
