@@ -27,7 +27,6 @@ where `n` is the exponent of `M`. Then the main results of this file are as foll
 
 * `MulChar.subgroupOrderIsoSubgroupMulChar`: The order reversing bijection that sends a
   subgroup of `Mˣ` to its dual subgroup in `MulChar M R`.
-
 -/
 
 @[expose] public section
@@ -73,7 +72,6 @@ monoid `M` is the same as that of its unit group `Mˣ` when `R` is a ring that h
 of unity. -/
 lemma card_eq_card_units_of_hasEnoughRootsOfUnity : Nat.card (MulChar M R) = Nat.card Mˣ :=
   Nat.card_congr (mulEquiv_units M R).some.toEquiv
-
 
 /--
 Let `N` be a submonoid of `M` group and let `R` be a ring with enough roots of unity.

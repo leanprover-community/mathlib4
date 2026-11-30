@@ -20,7 +20,6 @@ An important result about `withDensity` is the Radon-Nikodym theorem. It states 
 `ν` if and only if there exists a measurable function `f : α → ℝ≥0∞` such that
 `μ = ν.withDensity f`.
 See `MeasureTheory.Measure.absolutelyContinuous_iff_withDensity_rnDeriv_eq`.
-
 -/
 
 @[expose] public section
@@ -58,7 +57,6 @@ theorem withDensity_apply_le (f : α → ℝ≥0∞) (s : Set α) :
   _ = μ.withDensity f t :=
     (withDensity_apply f (measurableSet_toMeasurable (withDensity μ f) s)).symm
   _ = μ.withDensity f s := measure_toMeasurable s
-
 
 /-! In the next theorem, the s-finiteness assumption is necessary. Here is a counterexample
 without this assumption. Let `α` be an uncountable space, let `x₀` be some fixed point, and consider
@@ -293,9 +291,7 @@ theorem withDensity_apply_eq_zero' {f : α → ℝ≥0∞} {s : Set α} (hf : AE
     have t : {x | f x = 0} =ᵐ[μ.withDensity f] {x | g x = 0} := by
       apply withDensity_absolutelyContinuous
       filter_upwards [hfg] with a ha
-      rw [eq_iff_iff]
-      exact ⟨fun h ↦ by rw [h] at ha; exact ha.symm,
-             fun h ↦ by rw [h] at ha; exact ha⟩
+      rw [ha]
     rw [measure_congr t, withDensity_congr_ae hfg]
     have M : MeasurableSet { x : α | g x = 0 } := hg (measurableSet_singleton _)
     rw [withDensity_apply _ M, lintegral_eq_zero_iff hg]
@@ -325,9 +321,7 @@ theorem ae_withDensity_iff_ae_restrict' {p : α → Prop} {f : α → ℝ≥0∞
   · rcases hf with ⟨g, hg, hfg⟩
     have nonneg_eq_ae : {x | g x ≠ 0} =ᵐ[μ] {x | f x ≠ 0} := by
       filter_upwards [hfg] with a ha
-      simp only [eq_iff_iff]
-      exact ⟨fun (h : g a ≠ 0) ↦ by rwa [← ha] at h,
-             fun (h : f a ≠ 0) ↦ by rwa [ha] at h⟩
+      rw [ha]
     exact NullMeasurableSet.congr
       (MeasurableSet.nullMeasurableSet
         <| hg (measurableSet_singleton _)).compl

@@ -8,8 +8,10 @@ module
 public import Mathlib.Data.Set.NAry
 public import Mathlib.Order.Bounds.Basic
 
-/-!
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
+/-!
 # Images of upper/lower bounds under monotone functions
 
 In this file we prove various results about the behaviour of bounds under monotone/antitone maps.
@@ -373,7 +375,6 @@ lemma Monotone.upperBounds_image_of_directedOn_prod {γ : Type*} [Preorder γ] {
   (upperBounds_mono_set (image_mono subset_fst_image_prod_snd_image))
 
 end Prod
-
 
 section Pi
 

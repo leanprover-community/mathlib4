@@ -29,7 +29,6 @@ We provide several constructors for pseudofunctors:
 * `CategoryTheory.Pseudofunctor B C` : a pseudofunctor between bicategories `B` and `C`, which we
   denote by `B ⥤ᵖ C`.
 * `CategoryTheory.Pseudofunctor.comp F G` : the composition of pseudofunctors
-
 -/
 
 @[expose] public section
@@ -101,7 +100,6 @@ open Iso
 
 /-- The underlying prelax functor. -/
 add_decl_doc Pseudofunctor.toPrelaxFunctor
-
 
 attribute [nolint docBlame] CategoryTheory.Pseudofunctor.mapId
   CategoryTheory.Pseudofunctor.mapComp

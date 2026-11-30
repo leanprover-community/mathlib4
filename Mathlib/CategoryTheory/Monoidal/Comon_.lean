@@ -21,6 +21,7 @@ An oplax monoidal functor takes comonoid objects to comonoid objects.
 That is, an oplax monoidal functor `F : C ⥤ D` induces a functor `Comon C ⥤ Comon D`.
 
 ## TODO
+
 * Comonoid objects in `C` are "just"
   oplax monoidal functors from the trivial monoidal category to `C`.
 -/
@@ -422,7 +423,7 @@ attribute [local instance] obj.instComonObj
     Δ[F.obj X] = F.map Δ ≫ δ F _ _ :=
   rfl
 
-instance map.instIsComon_Hom
+instance map.instIsComonHom
     (F : C ⥤ D) [F.OplaxMonoidal]
     {X Y : C} [ComonObj X] [ComonObj Y] (f : X ⟶ Y) [IsComonHom f] :
     IsComonHom (F.map f) where

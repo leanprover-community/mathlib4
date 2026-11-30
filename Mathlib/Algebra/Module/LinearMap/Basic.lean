@@ -6,16 +6,19 @@ Authors: Nathaniel Thomas, Jeremy Avigad, Johannes Hölzl, Mario Carneiro, Anne 
 -/
 module
 
-public import Mathlib.Algebra.Module.LinearMap.Defs
 public import Mathlib.Algebra.Module.Torsion.Pi
 public import Mathlib.GroupTheory.GroupAction.DomAct.Basic
+
+import Mathlib.Algebra.Module.LinearMap.Defs
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Further results on (semi)linear maps
 -/
 
 @[expose] public section
-
 
 assert_not_exists Submonoid Finset TrivialStar
 
@@ -78,7 +81,6 @@ instance [SMulCommClass S' T' M] : SMulCommClass S'ᵈᵐᵃ T'ᵈᵐᵃ (M →�
   ⟨fun s t f ↦ ext fun m ↦ by simp_rw [DomMulAct.smul_linearMap_apply, smul_comm]⟩
 
 end SMul
-
 
 section Actions
 

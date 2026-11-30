@@ -13,7 +13,6 @@ public import Mathlib.Basic.Nontrivial.Defs
 public import Mathlib.Logic.Function.Defs
 public import Mathlib.Order.Defs.Unbundled
 
-
 /-!
 # Miscellaneous function constructions and lemmas
 -/
@@ -634,7 +633,6 @@ section Update
 variable {α : Sort u} {β : α → Sort v} {α' : Sort w} [DecidableEq α]
   {f : (a : α) → β a} {a : α} {b : β a}
 
-
 /-- Replacing the value of a function at a given point by a given value. -/
 @[grind]
 def update (f : ∀ a, β a) (a' : α) (v : β a') (a : α) : β a :=
@@ -746,7 +744,7 @@ In future, we should build some automation to generate applications like `Option
 inductive types. -/
 @[nolint unusedArguments]
 lemma rec_update {ι κ : Sort*} {α : κ → Sort*} [DecidableEq ι] [DecidableEq κ]
-    {ctor : ι → κ} (_ : Function.Injective ctor)
+    {ctor : ι → κ}
     (recursor : ((i : ι) → α (ctor i)) → ((i : κ) → α i))
     (h : ∀ f i, recursor f (ctor i) = f i)
     (h2 : ∀ f₁ f₂ k, (∀ i, ctor i ≠ k) → recursor f₁ k = recursor f₂ k)
@@ -758,7 +756,7 @@ lemma rec_update {ι κ : Sort*} {α : κ → Sort*} [DecidableEq ι] [Decidable
 lemma _root_.Option.rec_update {α : Type*} {β : Option α → Sort*} [DecidableEq α]
     (f : β none) (g : ∀ a, β (.some a)) (a : α) (x : β (.some a)) :
     Option.rec f (update g a x) = update (Option.rec f g) (.some a) x :=
-  Function.rec_update (@Option.some.inj _) (Option.rec f) (fun _ _ => rfl) (fun
+  Function.rec_update (Option.rec f) (fun _ _ => rfl) (fun
     | _, _, some _, h => (h _ rfl).elim
     | _, _, none, _ => rfl) _ _ _
 
@@ -1185,7 +1183,6 @@ def Set.piecewise {α : Type u} {β : α → Sort v} (s : Set α) (f g : ∀ i, 
     [∀ j, Decidable (j ∈ s)] : ∀ i, β i :=
   fun i ↦ if i ∈ s then f i else g i
 
-
 /-! ### Bijectivity of `Eq.rec`, `Eq.mp`, `Eq.mpr`, and `cast` -/
 
 theorem eq_rec_on_bijective {C : α → Sort*} :
@@ -1248,7 +1245,7 @@ theorem Set.separatesPoints_mono {α β : Type*} {A B : Set (α → β)} (hAB : 
 
 theorem InvImage.equivalence {α : Sort u} {β : Sort v} (r : β → β → Prop) (f : α → β)
     (h : Equivalence r) : Equivalence (InvImage r f) :=
-  ⟨fun _ ↦ h.1 _, h.symm, h.trans⟩
+  ⟨fun _ ↦ h.refl _, h.symm, h.trans⟩
 
 instance {α β : Type*} {r : α → β → Prop} {x : α × β} [Decidable (r x.1 x.2)] :
     Decidable (uncurry r x) :=

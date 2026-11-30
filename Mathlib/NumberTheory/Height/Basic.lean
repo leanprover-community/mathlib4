@@ -59,7 +59,6 @@ We define the following variants.
 ## Tags
 
 Height, absolute value
-
 -/
 
 @[expose] public noncomputable section
@@ -216,7 +215,6 @@ which allows to avoid the condition `x ≠ 0` in most of the results.
 For a finitely supported function `x : ι →₀ K`, we define the height as the height of `x`
 restricted to its support.
 -/
-
 
 namespace Height
 

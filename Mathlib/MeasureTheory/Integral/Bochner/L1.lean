@@ -49,11 +49,9 @@ Note: `ₛ` is typed using `\_s`. Sometimes it shows as a box if the font is mis
 ## Tags
 
 Bochner integral, simple function, function space, Lebesgue dominated convergence theorem
-
 -/
 
 @[expose] public section
-
 
 assert_not_exists Differentiable
 
@@ -182,7 +180,6 @@ section Integral
 Define the Bochner integral of simple functions of the type `α →ₛ β` where `β` is a normed group,
 and prove basic properties of this integral.
 -/
-
 
 open Finset
 
@@ -593,8 +590,10 @@ theorem integral_smul (c : 𝕜) (f : α →₁[μ] E) : integral (c • f) = c 
 theorem norm_Integral_le_one : ‖integralCLM (α := α) (E := E) (μ := μ)‖ ≤ 1 :=
   norm_setToL1_le (dominatedFinMeasAdditive_weightedSMul μ) zero_le_one
 
-theorem nnnorm_Integral_le_one : ‖integralCLM (α := α) (E := E) (μ := μ)‖₊ ≤ 1 :=
+theorem nnNorm_Integral_le_one : ‖integralCLM (α := α) (E := E) (μ := μ)‖₊ ≤ 1 :=
   norm_Integral_le_one
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_Integral_le_one := nnNorm_Integral_le_one
 
 theorem norm_integral_le (f : α →₁[μ] E) : ‖integral f‖ ≤ ‖f‖ :=
   calc
@@ -603,8 +602,10 @@ theorem norm_integral_le (f : α →₁[μ] E) : ‖integral f‖ ≤ ‖f‖ :=
     _ ≤ 1 * ‖f‖ := mul_le_mul_of_nonneg_right norm_Integral_le_one <| norm_nonneg _
     _ = ‖f‖ := one_mul _
 
-theorem nnnorm_integral_le (f : α →₁[μ] E) : ‖integral f‖₊ ≤ ‖f‖₊ :=
+theorem nnNorm_integral_le (f : α →₁[μ] E) : ‖integral f‖₊ ≤ ‖f‖₊ :=
   norm_integral_le f
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_integral_le := nnNorm_integral_le
 
 @[continuity]
 theorem continuous_integral : Continuous fun f : α →₁[μ] E => integral f := by

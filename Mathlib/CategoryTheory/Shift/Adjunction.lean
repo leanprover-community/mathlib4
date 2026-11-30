@@ -43,7 +43,6 @@ the compatibility condition on `adj.unit` for a fixed `a` in `A` and for isomorp
 Once we have established all this, the compatibility of the commutation isomorphism for
 `F` expressed in `CommShift.zero` and `CommShift.add` immediately implies the similar
 statements for the commutation isomorphisms for `G`.
-
 -/
 
 @[expose] public section
@@ -228,7 +227,6 @@ lemma commShiftIso_inv_app_counit_app [adj.CommShift A] (a : A) (Y : D) :
   simp [← cancel_epi (((G ⋙ F).commShiftIso _).hom.app _)]
 
 namespace CommShift
-
 
 /-- Constructor for `Adjunction.CommShift`. -/
 lemma mk' (_ : NatTrans.CommShift adj.unit A) :
@@ -526,7 +524,6 @@ The inverse functor of the identity equivalence is compatible with shifts.
 -/
 instance : (Equivalence.refl (C := C)).inverse.CommShift A :=
   inferInstanceAs <| (𝟭 C).CommShift A
-
 
 /--
 The identity equivalence is compatible with shifts.

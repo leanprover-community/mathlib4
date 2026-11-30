@@ -9,7 +9,6 @@ public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.RingTheory.TensorProduct.MonoidAlgebra
 
 /-!
-
 # Tensor Product of (multivariate) polynomial rings
 
 Let `Semiring R`, `Algebra R S` and `Module R N`.
@@ -38,7 +37,6 @@ Let `Semiring R`, `Algebra R S` and `Module R N`.
 -/
 
 @[expose] public section
-
 
 universe u v
 

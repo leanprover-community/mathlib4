@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Zariski topology on the maximal spectrum of a commutative (semi)ring
 
@@ -17,7 +20,6 @@ natural inclusion into the prime spectrum to avoid API duplication for zero loci
 -/
 
 public section
-
 
 noncomputable section
 

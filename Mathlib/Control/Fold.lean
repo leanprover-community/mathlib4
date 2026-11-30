@@ -15,7 +15,6 @@ import Mathlib.Control.Traversable.Instances
 import Mathlib.Tactic.AdaptationNote
 
 /-!
-
 # List folds generalized to `Traversable`
 
 Informally, we can think of `foldl` as a special case of `traverse` where we do not care about the
@@ -55,7 +54,6 @@ but the author cannot think of instances of `foldable` that are not also
 -/
 
 @[expose] public section
-
 
 universe u v
 

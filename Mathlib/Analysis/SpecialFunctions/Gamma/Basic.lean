@@ -40,9 +40,7 @@ Gamma
 
 public section
 
-
 noncomputable section
-
 
 open Filter intervalIntegral Set Real MeasureTheory Asymptotics
 
@@ -136,7 +134,6 @@ theorem GammaIntegral_one : GammaIntegral 1 = 1 := by
 end Complex
 
 /-! Now we establish the recurrence relation `Γ(s + 1) = s * Γ(s)` using integration by parts. -/
-
 
 namespace Complex
 
@@ -240,7 +237,6 @@ theorem GammaIntegral_add_one {s : ℂ} (hs : 0 < s.re) :
 end GammaRecurrence
 
 /-! Now we define `Γ(s)` on the whole complex plane, by recursion. -/
-
 
 section GammaDef
 
@@ -378,8 +374,8 @@ lemma integral_cpow_mul_exp_neg_mul_Ioi {a : ℂ} {r : ℝ} (ha : 0 < a.re) (hr 
     _ = ∫ (t : ℝ) in Ioi 0, (1 / r) ^ (a - 1) * (r * t) ^ (a - 1) * exp (-(r * t)) := by
       refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioi (fun x hx ↦ ?_)
       rw [mem_Ioi] at hx
-      rw [mul_cpow_ofReal_nonneg hr.le hx.le, ← mul_assoc, one_div, ← ofReal_inv,
-        ← mul_cpow_ofReal_nonneg (inv_pos.mpr hr).le hr.le, ← ofReal_mul r⁻¹,
+      rw [ofReal_mul_cpow hr.le, ← mul_assoc, one_div, ← ofReal_inv,
+        ← ofReal_mul_cpow (inv_pos.mpr hr).le, ← ofReal_mul r⁻¹,
         inv_mul_cancel₀ hr.ne', ofReal_one, one_cpow, one_mul]
     _ = 1 / r * ∫ (t : ℝ) in Ioi 0, (1 / r) ^ (a - 1) * t ^ (a - 1) * exp (-t) := by
       simp_rw [← ofReal_mul]

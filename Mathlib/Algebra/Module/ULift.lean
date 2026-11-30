@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Ring.ULift
 
 import Mathlib.Data.ULift
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `ULift` instances for module and multiplicative actions
 
@@ -22,7 +25,6 @@ We also provide `ULift.moduleEquiv : ULift M ≃ₗ[R] M`.
 -/
 
 @[expose] public section
-
 
 namespace ULift
 

@@ -14,7 +14,6 @@ import Mathlib.Algebra.Polynomial.DenomsClearable
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
 /-!
-
 # Liouville's theorem
 
 This file contains a proof of Liouville's theorem stating that all Liouville numbers are
@@ -28,7 +27,6 @@ Liouville numbers.
 -/
 
 @[expose] public section
-
 
 /-- A Liouville number is a real number `x` such that for every natural number `n`, there exist
 `a, b ∈ ℤ` with `1 < b` such that `0 < |x - a/b| < 1/bⁿ`.

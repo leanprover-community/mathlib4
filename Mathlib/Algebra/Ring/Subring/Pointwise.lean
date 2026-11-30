@@ -20,11 +20,9 @@ This actions is available in the `Pointwise` locale.
 
 This file is almost identical to the file `Mathlib/Algebra/Ring/Subsemiring/Pointwise.lean`. Where
 possible, try to keep them in sync.
-
 -/
 
 @[expose] public section
-
 
 open Set
 
@@ -132,7 +130,6 @@ theorem subset_pointwise_smul_iff {a : M} {S T : Subring R} : S ≤ a • T ↔ 
   subset_smul_set_iff
 
 /-! TODO: add `equivSMul` like we have for subgroup. -/
-
 
 end Group
 

@@ -197,14 +197,9 @@ theorem iSup_Iio_add_one {a : Ordinal.{u}} {f : Iio a → Ordinal.{u}}
   have := ha.noMaxOrder_Iio
   exact iSup_add_one hf
 
-section bsup
-
-end bsup
-
 end Ordinal
 
 /-! ### Results about injectivity and surjectivity -/
-
 
 theorem not_surjective_of_ordinal {α : Type*} [Small.{u} α] (f : α → Ordinal.{u}) :
     ¬ Surjective f := by

@@ -18,11 +18,9 @@ import Mathlib.Data.Nat.Factorization.Basic
 
 - `charP_zero_or_prime_power`: In a commutative local ring the characteristic is either
   zero or a prime power.
-
 -/
 
 public section
-
 
 /-- In a local ring the characteristic is either zero or a prime power. -/
 theorem charP_zero_or_prime_power (R : Type*) [CommRing R] [IsLocalRing R] (q : ℕ)

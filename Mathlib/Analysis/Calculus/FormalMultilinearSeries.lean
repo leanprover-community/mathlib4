@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Formal multilinear series
 
@@ -25,7 +28,6 @@ multilinear, formal series
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

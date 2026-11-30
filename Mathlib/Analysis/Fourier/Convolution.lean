@@ -13,10 +13,12 @@ public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 In this file we calculate the Fourier transform of a convolution.
 
 ## Main definitions
+
 * `SchwartzMap.convolution`: The convolution on Schwartz functions is defined via the Fourier
   transform.
 
 ## Main statements
+
 * `Real.fourier_bilin_convolution_eq`: The Fourier transform of a convolution is the bilinear map
   applied to the Fourier transform of the functions.
 * `Real.fourier_smul_convolution_eq`: Variant for scalar multiplication.
@@ -25,7 +27,6 @@ In this file we calculate the Fourier transform of a convolution.
   the pairing of the Fourier transformed Schwartz functions.
 * `SchwartzMap.convolution_apply`: The Schwartz function convolution coincides with the convolution
   for functions.
-
 -/
 
 @[expose] public section
@@ -190,6 +191,5 @@ theorem convolution_apply (B : F₁ →L[ℂ] F₂ →L[ℂ] F₃) (f : 𝓢(E, 
     · have : Integrable (fun ξ ↦ B (𝓕 f ξ) (𝓕 g ξ)) volume := (pairing B (𝓕 f) (𝓕 g)).integrable
       convert! this
       rw [← fourier_convolution_apply B f g, fourier_convolution, pairing_apply_apply]
-
 
 end SchwartzMap

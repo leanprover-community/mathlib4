@@ -10,7 +10,6 @@ public meta import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Determinant.Bird.Meta
 
 /-!
-
 # Certificate-chain evaluator for `BirdDet.birdDet`
 
 This file contains an evaluator that computes the ring tactic normal form of
@@ -328,7 +327,6 @@ partial def certIterStepEntry (t i j : ℕ) : CertM rα (Cert rα) := do
   modify fun s =>
     {s with iterStepEntryCache := s.iterStepEntryCache.insert (t, i, j) cert}
   return cert
-
 
 /-- Certify the diagonal tail sum in one `BirdDet.stepEntry` application:
 

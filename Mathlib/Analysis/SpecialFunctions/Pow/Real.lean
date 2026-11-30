@@ -16,7 +16,6 @@ We construct the power functions `x ^ y`, where `x` and `y` are real numbers.
 
 @[expose] public section
 
-
 noncomputable section
 
 open Real Finset Set
@@ -276,7 +275,6 @@ end Real
 ## Comparing real and complex powers
 -/
 
-
 namespace Complex
 
 theorem ofReal_cpow {x : ℝ} (hx : 0 ≤ x) (y : ℝ) : ((x ^ y : ℝ) : ℂ) = (x : ℂ) ^ (y : ℂ) := by
@@ -406,7 +404,6 @@ end Mathlib.Meta.Positivity
 ## Further algebraic properties of `rpow`
 -/
 
-
 namespace Real
 
 variable {x y z : ℝ} {n : ℕ}
@@ -532,7 +529,6 @@ in `Mathlib/Analysis/SpecialFunctions/Pow/NNReal.lean` instead. -/
 /-!
 ## Order and monotonicity
 -/
-
 
 @[gcongr, bound]
 theorem rpow_lt_rpow (hx : 0 ≤ x) (hxy : x < y) (hz : 0 < z) : x ^ z < y ^ z := by
@@ -831,14 +827,17 @@ lemma le_log_of_pow_le (hx : 0 < x) (h : x ^ n ≤ y) : n * log x ≤ log y :=
 lemma le_log_of_zpow_le {n : ℤ} (hx : 0 < x) (h : x ^ n ≤ y) : n * log x ≤ log y :=
   le_log_of_rpow_le hx (rpow_intCast _ _ ▸ h)
 
+@[deprecated le_rpow_of_log_le (since := "2026-11-16")]
 lemma rpow_le_of_le_log (hy : 0 < y) (h : log x ≤ z * log y) : x ≤ y ^ z := by
   obtain hx | hx := le_or_gt x 0
   · exact hx.trans (rpow_pos_of_pos hy _).le
   · exact (le_rpow_iff_log_le hx hy).2 h
 
+@[deprecated le_pow_of_log_le (since := "2026-11-16")]
 lemma pow_le_of_le_log (hy : 0 < y) (h : log x ≤ n * log y) : x ≤ y ^ n :=
   rpow_natCast _ _ ▸ rpow_le_of_le_log hy h
 
+@[deprecated le_zpow_of_log_le (since := "2026-11-16")]
 lemma zpow_le_of_le_log {n : ℤ} (hy : 0 < y) (h : log x ≤ n * log y) : x ≤ y ^ n :=
   rpow_intCast _ _ ▸ rpow_le_of_le_log hy h
 
@@ -860,14 +859,17 @@ lemma lt_log_of_pow_lt (hx : 0 < x) (h : x ^ n < y) : n * log x < log y :=
 lemma lt_log_of_zpow_lt {n : ℤ} (hx : 0 < x) (h : x ^ n < y) : n * log x < log y :=
   lt_log_of_rpow_lt hx (rpow_intCast _ _ ▸ h)
 
+@[deprecated lt_rpow_of_log_lt (since := "2026-11-16")]
 lemma rpow_lt_of_lt_log (hy : 0 < y) (h : log x < z * log y) : x < y ^ z := by
   obtain hx | hx := le_or_gt x 0
   · exact hx.trans_lt (rpow_pos_of_pos hy _)
   · exact (lt_rpow_iff_log_lt hx hy).2 h
 
+@[deprecated lt_pow_of_log_lt (since := "2026-11-16")]
 lemma pow_lt_of_lt_log (hy : 0 < y) (h : log x < n * log y) : x < y ^ n :=
   rpow_natCast _ _ ▸ rpow_lt_of_lt_log hy h
 
+@[deprecated lt_zpow_of_log_lt (since := "2026-11-16")]
 lemma zpow_lt_of_lt_log {n : ℤ} (hy : 0 < y) (h : log x < n * log y) : x < y ^ n :=
   rpow_intCast _ _ ▸ rpow_lt_of_lt_log hy h
 
@@ -975,11 +977,9 @@ lemma norm_log_natCast_le_rpow_div (n : ℕ) {ε : ℝ} (hε : 0 < ε) : ‖log 
 
 end Complex
 
-
 /-!
 ## Square roots of reals
 -/
-
 
 namespace Real
 
@@ -1051,11 +1051,11 @@ namespace Mathlib.Meta.NormNum
 open Lean.Meta Qq
 
 theorem IsNat.rpow_eq_pow {b : ℝ} {n : ℕ} (h : IsNat b n) (a : ℝ) : a ^ b = a ^ n := by
-  rw [h.1, Real.rpow_natCast]
+  rw [h.out, Real.rpow_natCast]
 
 theorem IsInt.rpow_eq_inv_pow {b : ℝ} {n : ℕ} (h : IsInt b (.negOfNat n)) (a : ℝ) :
     a ^ b = (a ^ n)⁻¹ := by
-  rw [h.1, Real.rpow_intCast, Int.negOfNat_eq, zpow_neg, Int.ofNat_eq_natCast, zpow_natCast]
+  rw [h.out, Real.rpow_intCast, Int.negOfNat_eq, zpow_neg, Int.ofNat_eq_natCast, zpow_natCast]
 
 /-- Given proofs
 - that `a` is a natural number `m`
@@ -1076,9 +1076,9 @@ theorem IsNNRat.rpow_isNNRat (a b : ℝ) (na da : ℕ) (ha : IsNNRat a na da)
     (nr dr : ℕ) (hnum : IsNat ((na : ℝ) ^ b) nr) (hden : IsNat ((da : ℝ) ^ b) dr) :
     IsNNRat (a ^ b) nr dr := by
   suffices IsNNRat (nr / dr : ℝ) nr dr by
-    simpa [ha.to_eq, Real.div_rpow, hnum.1, hden.1]
+    simpa [ha.to_eq, Real.div_rpow, hnum.out, hden.out]
   apply IsNNRat.of_raw
-  rw [← hden.1]
+  rw [← hden.out]
   apply (Real.rpow_pos_of_pos _ _).ne'
   exact lt_of_le_of_ne' da.cast_nonneg ha.den_nz
 
