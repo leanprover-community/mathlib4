@@ -37,8 +37,6 @@ instance rightDistribClass [Mul R] [Add R] [RightDistribClass R] : RightDistribC
   right_distrib _ _ _ := Equiv.ulift.injective (by simp [right_distrib])
 
 instance distrib [Distrib R] : Distrib (ULift R) where
-  left_distrib _ _ _ := (Equiv.ulift).injective (by simp [left_distrib])
-  right_distrib _ _ _ := (Equiv.ulift).injective (by simp [right_distrib])
 
 instance hasDistribNeg [Mul R] [HasDistribNeg R] : HasDistribNeg (ULift R) where
   neg_mul _ _ := Equiv.ulift.injective (by simp)
