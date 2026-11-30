@@ -271,6 +271,8 @@ section CompPolyTime
 
 open StateTransition
 
+attribute [local instance] Fintype.ofFinite
+
 /-- A `FinTM2` bundles a `Fintype` instance for its stack index type. -/
 local instance instKFinL (M : FinTM2) : Fintype M.K := M.kFin
 /-- A `FinTM2` bundles a `Fintype` instance for its function label type. -/
@@ -280,7 +282,7 @@ local instance instσFinL (M : FinTM2) : Fintype M.σ := M.σFin
 /-- A `FinTM2` bundles a `Fintype` instance for its input stack elements. -/
 local instance instΓk₀FinL (M : FinTM2) : Fintype (M.Γ M.k₀) := M.Γk₀Fin
 
-/-! The support lemmas (stack growth bounds and iterate algebra for the composed-machine construction). -/
+/-! Support lemmas: stack growth bounds and iterate algebra for the composed machine. -/
 private lemma iterate_bind_none {σ : Type*} (step : σ → Option σ) (t : ℕ) :
     (flip bind step)^[t] none = none := by
   induction t with
@@ -408,9 +410,12 @@ private structure CompDataG (Γ : Type) [Fintype Γ] where
   outF : tmF.Γ tmF.k₁ ≃ Γ
   inG : tmG.Γ tmG.k₀ ≃ Γ
   dflt : Γ
-private abbrev CompDataG.CK {Γ : Type} [Fintype Γ] (C : CompDataG Γ) : Type := Unit ⊕ C.tmF.K ⊕ C.tmG.K
-private abbrev CompDataG.CΛ {Γ : Type} [Fintype Γ] (C : CompDataG Γ) : Type := Fin 2 ⊕ C.tmF.Λ ⊕ C.tmG.Λ
-private abbrev CompDataG.Cσ {Γ : Type} [Fintype Γ] (C : CompDataG Γ) : Type := Option Γ × C.tmF.σ × C.tmG.σ
+private abbrev CompDataG.CK {Γ : Type} [Fintype Γ] (C : CompDataG Γ) : Type :=
+  Unit ⊕ C.tmF.K ⊕ C.tmG.K
+private abbrev CompDataG.CΛ {Γ : Type} [Fintype Γ] (C : CompDataG Γ) : Type :=
+  Fin 2 ⊕ C.tmF.Λ ⊕ C.tmG.Λ
+private abbrev CompDataG.Cσ {Γ : Type} [Fintype Γ] (C : CompDataG Γ) : Type :=
+  Option Γ × C.tmF.σ × C.tmG.σ
 private abbrev CompDataG.cΓ {Γ : Type} [Fintype Γ] (C : CompDataG Γ) : C.CK → Type
   | Sum.inl _ => Γ
   | Sum.inr (Sum.inl kf) => C.tmF.Γ kf
@@ -433,7 +438,8 @@ private def CompDataG.liftG {Γ : Type} [Fintype Γ] (C : CompDataG Γ) :
   | .branch p q₁ q₂ => .branch (fun v => p v.2.2) (C.liftG q₁) (C.liftG q₂)
   | .goto l => .goto (fun v => Sum.inr (Sum.inr (l v.2.2)))
   | .halt => .halt
-private def CompDataG.cStmt {Γ : Type} [Fintype Γ] (C : CompDataG Γ) : C.CΛ → TM2.Stmt C.cΓ C.CΛ C.Cσ
+private def CompDataG.cStmt {Γ : Type} [Fintype Γ] (C : CompDataG Γ) :
+    C.CΛ → TM2.Stmt C.cΓ C.CΛ C.Cσ
   | Sum.inl 0 =>
     .pop (Sum.inr (Sum.inl C.tmF.k₁)) (fun v o => (o.map C.outF.toFun, v.2.1, v.2.2))
       (.branch (fun v => v.1.isSome)
@@ -461,8 +467,8 @@ private abbrev CompDataG.cTM {Γ : Type} [Fintype Γ] (C : CompDataG Γ) : FinTM
   initialState := (none, C.tmF.initialState, C.tmG.initialState)
   Γk₀Fin := C.tmF.Γk₀Fin
   m := C.cStmt
-private abbrev CompDataG.mkCfg {Γ : Type} [Fintype Γ] (C : CompDataG Γ) (l : Option C.CΛ) (v : C.Cσ)
-    (S : ∀ k : C.CK, List (C.cΓ k)) : C.cTM.Cfg :=
+private abbrev CompDataG.mkCfg {Γ : Type} [Fintype Γ] (C : CompDataG Γ) (l : Option C.CΛ)
+    (v : C.Cσ) (S : ∀ k : C.CK, List (C.cΓ k)) : C.cTM.Cfg :=
   ⟨l, v, S⟩
 private abbrev CompDataG.initVar {Γ : Type} [Fintype Γ] (C : CompDataG Γ) : C.Cσ :=
   (none, C.tmF.initialState, C.tmG.initialState)
@@ -471,7 +477,8 @@ private def CompDataG.mergeF {Γ : Type} [Fintype Γ] (C : CompDataG Γ)
     (Sf : ∀ kf, List (C.tmF.Γ kf)) : ∀ k : C.CK, List (C.cΓ k)
   | Sum.inr (Sum.inl kf) => Sf kf
   | _ => []
-private def CompDataG.embedF {Γ : Type} [Fintype Γ] (C : CompDataG Γ) (next : C.CΛ) (v1 : Option Γ) (v3 : C.tmG.σ)
+private def CompDataG.embedF {Γ : Type} [Fintype Γ] (C : CompDataG Γ) (next : C.CΛ)
+    (v1 : Option Γ) (v3 : C.tmG.σ)
     (c : C.tmF.Cfg) : C.cTM.Cfg :=
   C.mkCfg
     (match c.l with
@@ -479,7 +486,8 @@ private def CompDataG.embedF {Γ : Type} [Fintype Γ] (C : CompDataG Γ) (next :
       | none => some next)
     (v1, c.var, v3)
     (C.mergeF c.stk)
-private lemma compG_stepAux_liftF {Γ : Type} [Fintype Γ] (C : CompDataG Γ) (next : C.CΛ) (v1 : Option Γ) (v3 : C.tmG.σ)
+private lemma compG_stepAux_liftF {Γ : Type} [Fintype Γ] (C : CompDataG Γ) (next : C.CΛ)
+    (v1 : Option Γ) (v3 : C.tmG.σ)
     (q : TM2.Stmt C.tmF.Γ C.tmF.Λ C.tmF.σ) (vf : C.tmF.σ) (Sf : ∀ kf, List (C.tmF.Γ kf)) :
     TM2.stepAux (C.liftF next q) (v1, vf, v3) (C.mergeF Sf) =
       C.embedF next v1 v3 (TM2.stepAux q vf Sf) := by
@@ -517,7 +525,8 @@ private lemma compG_stepAux_liftF {Γ : Type} [Fintype Γ] (C : CompDataG Γ) (n
     · simp only [Bool.cond_true]; exact ih₁ vf Sf
   | goto _ => rfl
   | halt => rfl
-private lemma compG_sim_tmF {Γ : Type} [Fintype Γ] (C : CompDataG Γ) (v1 : Option Γ) (v3 : C.tmG.σ)
+private lemma compG_sim_tmF {Γ : Type} [Fintype Γ] (C : CompDataG Γ) (v1 : Option Γ)
+    (v3 : C.tmG.σ)
     (s : ℕ) (c c' : C.tmF.Cfg)
     (heval : (flip bind C.tmF.step)^[s] (some c) = some c') :
     (flip bind C.cTM.step)^[s] (some (C.embedF (Sum.inl 0) v1 v3 c)) =
@@ -541,10 +550,12 @@ private def CompDataG.mergeG {Γ : Type} [Fintype Γ] (C : CompDataG Γ)
     (Sg : ∀ kg, List (C.tmG.Γ kg)) : ∀ k : C.CK, List (C.cΓ k)
   | Sum.inr (Sum.inr kg) => Sg kg
   | _ => []
-private def CompDataG.embedG {Γ : Type} [Fintype Γ] (C : CompDataG Γ) (v1 : Option Γ) (v2 : C.tmF.σ)
+private def CompDataG.embedG {Γ : Type} [Fintype Γ] (C : CompDataG Γ) (v1 : Option Γ)
+    (v2 : C.tmF.σ)
     (c : C.tmG.Cfg) : C.cTM.Cfg :=
   C.mkCfg (c.l.map fun lg => Sum.inr (Sum.inr lg)) (v1, v2, c.var) (C.mergeG c.stk)
-private lemma compG_stepAux_liftG {Γ : Type} [Fintype Γ] (C : CompDataG Γ) (v1 : Option Γ) (v2 : C.tmF.σ)
+private lemma compG_stepAux_liftG {Γ : Type} [Fintype Γ] (C : CompDataG Γ) (v1 : Option Γ)
+    (v2 : C.tmF.σ)
     (q : TM2.Stmt C.tmG.Γ C.tmG.Λ C.tmG.σ) (vg : C.tmG.σ) (Sg : ∀ kg, List (C.tmG.Γ kg)) :
     TM2.stepAux (C.liftG q) (v1, v2, vg) (C.mergeG Sg) =
       C.embedG v1 v2 (TM2.stepAux q vg Sg) := by
@@ -582,7 +593,8 @@ private lemma compG_stepAux_liftG {Γ : Type} [Fintype Γ] (C : CompDataG Γ) (v
     · simp only [Bool.cond_true]; exact ih₁ vg Sg
   | goto _ => rfl
   | halt => rfl
-private lemma compG_sim_tmG {Γ : Type} [Fintype Γ] (C : CompDataG Γ) (v1 : Option Γ) (v2 : C.tmF.σ)
+private lemma compG_sim_tmG {Γ : Type} [Fintype Γ] (C : CompDataG Γ) (v1 : Option Γ)
+    (v2 : C.tmF.σ)
     (s : ℕ) (c c' : C.tmG.Cfg)
     (heval : (flip bind C.tmG.step)^[s] (some c) = some c') :
     (flip bind C.cTM.step)^[s] (some (C.embedG v1 v2 c)) =
@@ -677,20 +689,11 @@ private lemma compG_phase1 {Γ : Type} [Fintype Γ] (C : CompDataG Γ) (zs : Lis
     · intro k hk0 hkg0
       rw [h2other k hk0 hkg0]
       simp [S', Function.update_of_ne hkg0, Function.update_of_ne hk0]
-private noncomputable def midBound {α β Γα Γ : Type} {ea : α → List Γα} {eb : β → List Γ} {f : α → β}
-    (Mf : TM2ComputableInPolyTime ea eb f) : Polynomial ℕ :=
-  Polynomial.X + Mf.time * Polynomial.C (maxPushes Mf.tm)
-private noncomputable def compPolyTime {α β γ Γα Γ Γγ : Type} {ea : α → List Γα} {eb : β → List Γ}
-    {ec : γ → List Γγ} {f : α → β} {g : β → γ}
-    (Mf : TM2ComputableInPolyTime ea eb f) (Mg : TM2ComputableInPolyTime eb ec g) :
-    Polynomial ℕ :=
-  Mf.time + Polynomial.C 2 * midBound Mf + Polynomial.C 2 + Mg.time.comp (midBound Mf)
-theorem tm2CompPolyGen_time {α β γ Γα Γ Γγ : Type} [Fintype Γ]
+theorem tm2CompPolyGen_time {α β γ Γα Γ Γγ : Type} [Finite Γ]
     {ea : α → List Γα} {eb : β → List Γ} {ec : γ → List Γγ}
     {f : α → β} {g : β → γ} (hΓ : Nonempty Γ)
     (Mf : TM2ComputableInPolyTime ea eb f) (Mg : TM2ComputableInPolyTime eb ec g) :
-    ∃ Mc : TM2ComputableInPolyTime ea ec (fun x => g (f x)),
-      True := by
+    Nonempty (TM2ComputableInPolyTime ea ec (fun x => g (f x))) := by
   obtain ⟨d⟩ := hΓ
   let C : CompDataG Γ := {
     tmF := Mf.tm
@@ -806,8 +809,8 @@ theorem tm2CompPolyGen_time {α β γ Γα Γ Γγ : Type} [Fintype Γ]
     outputAlphabet := Mg.outputAlphabet
     time := totalTime
     outputsFun := fun x => Classical.choice (hout x)
-  }, trivial⟩
-theorem tm2CompPolyGen {α β γ Γα Γ Γγ : Type} [Fintype Γ]
+  }⟩
+theorem tm2CompPolyGen {α β γ Γα Γ Γγ : Type} [Finite Γ]
     {ea : α → List Γα} {eb : β → List Γ} {ec : γ → List Γγ}
     {f : α → β} {g : β → γ} (hΓ : Nonempty Γ)
     (hf : Nonempty (TM2ComputableInPolyTime ea eb f))
@@ -815,8 +818,7 @@ theorem tm2CompPolyGen {α β γ Γα Γ Γγ : Type} [Fintype Γ]
     Nonempty (TM2ComputableInPolyTime ea ec (fun x => g (f x))) := by
   rcases hf with ⟨Mf⟩
   rcases hg with ⟨Mg⟩
-  rcases tm2CompPolyGen_time hΓ Mf Mg with ⟨Mc, _⟩
-  exact ⟨Mc⟩
+  exact tm2CompPolyGen_time hΓ Mf Mg
 
 end PolyTimeGen
 
@@ -839,7 +841,7 @@ private lemma halt_unique (tm : FinTM2) (X : Option tm.Cfg) (s t : ℕ)
       hs] at ht
     have hstep : tm.step (haltList tm w) = none := rfl
     have hgo : flip bind tm.step (some (haltList tm w)) = none := by
-      show tm.step (haltList tm w) = none
+      change tm.step (haltList tm w) = none
       rfl
     rw [show t - s = (t - s - 1) + 1 from by omega, Function.iterate_add_apply,
       Function.iterate_one] at ht
@@ -870,7 +872,8 @@ private lemma mapEquiv_injective {α β : Type} (f : α ≃ β) :
 /-- When the middle alphabet is empty, every encoding into it is the
 empty list, so the second machine always reads the same (empty) input
 and its output encoding is the same for every intermediate value. -/
-private lemma compEmpty_const {β γ βΓ γΓ : Type} {eβ : β → List βΓ} {eγ : γ → List γΓ}
+private lemma compEmpty_const {β γ βΓ γΓ : Type} {eβ : β → List βΓ}
+    {eγ : γ → List γΓ}
     {g : β → γ} [IsEmpty βΓ] (h2 : TM2ComputableInPolyTime eβ eγ g) :
     ∃ L : List γΓ, ∀ b : β, eγ (g b) = L := by
   have hnil : ∀ b : β, List.map h2.inputAlphabet.invFun (eβ b) = [] := by
@@ -900,7 +903,7 @@ private lemma compEmpty_machine {α β γ αΓ βΓ γΓ : Type} {eα : α → L
     (h2 : TM2ComputableInPolyTime eβ eγ g) :
     Nonempty (TM2ComputableInPolyTime eα eγ (g ∘ f)) := by
   obtain ⟨L, hL⟩ := compEmpty_const (β := β) (γ := γ) (βΓ := βΓ) (γΓ := γΓ) h2
-  haveI : Fintype αΓ :=
+  have : Fintype αΓ :=
     Fintype.ofEquiv (h1.toTM2ComputableAux.tm.Γ h1.toTM2ComputableAux.tm.k₀)
       h1.toTM2ComputableAux.inputAlphabet
   -- the machine: drain the input stack, then print L and halt
@@ -1006,7 +1009,7 @@ private lemma compEmpty_machine {α β γ αΓ βΓ γΓ : Type} {eα : α → L
         Function.iterate_one]
       rw [show flip bind tm.step (some ⟨some false, none, mkStk (a :: l) acc⟩)
           = some ⟨some false, some a, mkStk l acc⟩ from by
-        show tm.step ⟨some false, none, mkStk (a :: l) acc⟩ = _
+        change tm.step ⟨some false, none, mkStk (a :: l) acc⟩ = _
         exact hstepCons a l none acc]
       exact ih acc
   -- initList / haltList transports
@@ -1019,7 +1022,8 @@ private lemma compEmpty_machine {α β γ αΓ βΓ γΓ : Type} {eα : α → L
       funext k
       cases k <;> rfl
     rw [show Turing.initList tm s
-          = ⟨(Turing.initList tm s).l, (Turing.initList tm s).var, (Turing.initList tm s).stk⟩ from rfl,
+          = ⟨(Turing.initList tm s).l, (Turing.initList tm s).var,
+            (Turing.initList tm s).stk⟩ from rfl,
       hl, hv, hs]
   have hhalt : ∀ w : List γΓ,
       Turing.haltList tm w = ⟨none, none, mkStk [] w⟩ := by
@@ -1030,7 +1034,8 @@ private lemma compEmpty_machine {α β γ αΓ βΓ γΓ : Type} {eα : α → L
       funext k
       cases k <;> rfl
     rw [show Turing.haltList tm w
-          = ⟨(Turing.haltList tm w).l, (Turing.haltList tm w).var, (Turing.haltList tm w).stk⟩ from rfl,
+          = ⟨(Turing.haltList tm w).l, (Turing.haltList tm w).var,
+            (Turing.haltList tm w).stk⟩ from rfl,
       hl, hv, hs]
   -- the print step
   have hprint : ∀ (v : Option αΓ),
@@ -1051,7 +1056,7 @@ private lemma compEmpty_machine {α β γ αΓ βΓ γΓ : Type} {eα : α → L
             outputAlphabet := Equiv.refl γΓ
             time := Polynomial.X + Polynomial.C 2
             outputsFun := fun a => ?_ }⟩
-  show Turing.TM2OutputsInTime tm
+  change Turing.TM2OutputsInTime tm
       (List.map (Equiv.refl αΓ).invFun (eα a))
       (Option.some (List.map (Equiv.refl γΓ).invFun (eγ ((g ∘ f) a))))
       ((Polynomial.X + Polynomial.C 2).eval (eα a).length)
@@ -1079,20 +1084,18 @@ private lemma compEmpty_machine {α β γ αΓ βΓ γΓ : Type} {eα : α → L
 
 theorem TM2ComputableInPolyTime.comp
     {α β γ αΓ βΓ γΓ : Type} {eα : α → List αΓ} {eβ : β → List βΓ}
-    {eγ : γ → List γΓ} {f : α → β} {g : β → γ} (h1 : TM2ComputableInPolyTime eα eβ f)
+    {eγ : γ → List γΓ} {f : α → β} {g : β → γ}
+    (h1 : TM2ComputableInPolyTime eα eβ f)
     (h2 : TM2ComputableInPolyTime eβ eγ g) :
     Nonempty (TM2ComputableInPolyTime eα eγ (g ∘ f)) := by
   rcases Classical.em (IsEmpty βΓ) with hE | hNE
   · exact compEmpty_machine h1 h2
   · have hNE' : Nonempty βΓ := not_isEmpty_iff.mp hNE
-    have hFT : Fintype βΓ :=
-      Fintype.ofEquiv (h2.toTM2ComputableAux.tm.Γ h2.toTM2ComputableAux.tm.k₀)
-        h2.toTM2ComputableAux.inputAlphabet
-    have hn1 : Nonempty (TM2ComputableInPolyTime eα eβ f) := ⟨h1⟩
-    have hn2 : Nonempty (TM2ComputableInPolyTime eβ eγ g) := ⟨h2⟩
-    exact @PolyTimeGen.tm2CompPolyGen (α := α) (β := β) (γ := γ) (Γα := αΓ)
-      (Γ := βΓ) (Γγ := γΓ) (ea := eα) (eb := eβ) (ec := eγ) (f := f) (g := g)
-      hFT hNE' hn1 hn2
+    have : Finite βΓ :=
+      Finite.of_fintype βΓ
+        (Fintype.ofEquiv (h2.toTM2ComputableAux.tm.Γ h2.toTM2ComputableAux.tm.k₀)
+          h2.toTM2ComputableAux.inputAlphabet)
+    exact PolyTimeGen.tm2CompPolyGen hNE' ⟨h1⟩ ⟨h2⟩
 
 end CompPolyTime
 
