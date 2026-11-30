@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.RightDerivedFunctorPlus
 public import Mathlib.Algebra.Homology.DerivedCategory.SingleTriangle
 public import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
+public import Mathlib.CategoryTheory.Abelian.Injective.Resolution
 
 /-!
 # ...
@@ -95,7 +96,7 @@ instance (X : C) (n : ℤ) [Injective X] :
   isIso_rightDerivedFunctorPlusUnit_app_of_injective _ _ n (by dsimp;infer_instance)
     (by dsimp; infer_instance)
 
-noncomputable def toRightDerived₀ : F ⟶ F.rightDerived 0 :=
+noncomputable def toRightDerivedZero : F ⟶ F.rightDerived 0 :=
   F.rightUnitor.inv ≫
   whiskerLeft _ ((DerivedCategory.Plus.singleFunctorCompHomologyFunctorIso D 0).inv ≫
     whiskerRight (DerivedCategory.Plus.singleFunctorIso D 0).inv _ ≫ (associator _ _ _).hom) ≫
@@ -106,8 +107,8 @@ noncomputable def toRightDerived₀ : F ⟶ F.rightDerived 0 :=
   whiskerLeft _ (associator _ _ _).hom ≫ (associator _ _ _).inv ≫
   whiskerRight (DerivedCategory.Plus.singleFunctorIso C 0).hom _
 
-instance (X : C) [Injective X] : IsIso (F.toRightDerived₀.app X) := by
-  dsimp [toRightDerived₀]
+instance (X : C) [Injective X] : IsIso (F.toRightDerivedZero.app X) := by
+  dsimp [toRightDerivedZero]
   infer_instance
 
 section
@@ -184,14 +185,14 @@ instance : (F.rightDerived 0).PreservesMonomorphisms where
 
 variable [PreservesFiniteLimits F]
 
-instance (X : C) : Mono (F.toRightDerived₀.app X) :=
-  mono_of_mono_fac (F.toRightDerived₀.naturality (Injective.ι X)).symm
+instance (X : C) : Mono (F.toRightDerivedZero.app X) :=
+  mono_of_mono_fac (F.toRightDerivedZero.naturality (Injective.ι X)).symm
 
-instance (X : C) : IsIso (F.toRightDerived₀.app X) := by
+instance (X : C) : IsIso (F.toRightDerivedZero.app X) := by
   let S := ShortComplex.mk _ _ (cokernel.condition (Injective.ι X))
   have hS : S.ShortExact :=
       { exact := ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel _) }
-  let φ := S.mapNatTrans F.toRightDerived₀
+  let φ := S.mapNatTrans F.toRightDerivedZero
   have : Mono φ.τ₁ := by
     simp only [φ, S, ShortComplex.mapNatTrans_τ₁]
     infer_instance
@@ -203,31 +204,31 @@ instance (X : C) : IsIso (F.toRightDerived₀.app X) := by
       (by simp only [ShortComplex.mapNatTrans_τ₃, φ]; infer_instance)
   exact isIso_of_mono_of_epi φ.τ₁
 
-instance : IsIso F.toRightDerived₀ := NatIso.isIso_of_isIso_app _
+instance : IsIso F.toRightDerivedZero := NatIso.isIso_of_isIso_app _
 
 @[simps! hom]
-noncomputable def isoRightDerived₀ : F ≅ F.rightDerived 0 :=
-  asIso F.toRightDerived₀
+noncomputable def isoRightDerivedZero : F ≅ F.rightDerived 0 :=
+  asIso F.toRightDerivedZero
 
 @[reassoc (attr := simp)]
-lemma isoRightDerived₀_hom_inv_id :
-    F.toRightDerived₀ ≫ F.isoRightDerived₀.inv = 𝟙 _ :=
-  F.isoRightDerived₀.hom_inv_id
+lemma isoRightDerivedZero_hom_inv_id :
+    F.toRightDerivedZero ≫ F.isoRightDerivedZero.inv = 𝟙 _ :=
+  F.isoRightDerivedZero.hom_inv_id
 
 @[reassoc (attr := simp)]
-lemma isoRightDerived₀_inv_hom_id :
-    F.isoRightDerived₀.inv ≫ F.toRightDerived₀ = 𝟙 _ :=
-  F.isoRightDerived₀.inv_hom_id
+lemma isoRightDerivedZero_inv_hom_id :
+    F.isoRightDerivedZero.inv ≫ F.toRightDerivedZero = 𝟙 _ :=
+  F.isoRightDerivedZero.inv_hom_id
 
 @[reassoc (attr := simp)]
-lemma isoRightDerived₀_hom_inv_id_app (X : C) :
-    F.toRightDerived₀.app X ≫ F.isoRightDerived₀.inv.app X = 𝟙 _ :=
-  F.isoRightDerived₀.hom_inv_id_app X
+lemma isoRightDerivedZero_hom_inv_id_app (X : C) :
+    F.toRightDerivedZero.app X ≫ F.isoRightDerivedZero.inv.app X = 𝟙 _ :=
+  F.isoRightDerivedZero.hom_inv_id_app X
 
 @[reassoc (attr := simp)]
-lemma isoRightDerived₀_inv_hom_id_app (X : C) :
-    F.isoRightDerived₀.inv.app X ≫ F.toRightDerived₀.app X = 𝟙 _ :=
-  F.isoRightDerived₀.inv_hom_id_app X
+lemma isoRightDerivedZero_inv_hom_id_app (X : C) :
+    F.isoRightDerivedZero.inv.app X ≫ F.toRightDerivedZero.app X = 𝟙 _ :=
+  F.isoRightDerivedZero.inv_hom_id_app X
 
 end Functor
 
@@ -253,10 +254,10 @@ lemma rightDerived_comp (τ : F₁ ⟶ F₂) (τ' : F₂ ⟶ F₃) (n : ℕ) :
   cat_disch
 
 @[reassoc (attr := simp)]
-lemma toRightDerived₀_app_rightDerived_app (τ : F₁ ⟶ F₂) (X : C) :
-    F₁.toRightDerived₀.app X ≫ (τ.rightDerived 0).app X =
-      τ.app X ≫ F₂.toRightDerived₀.app X := by
-  dsimp [Functor.toRightDerived₀]
+lemma toRightDerivedZero_app_rightDerived_app (τ : F₁ ⟶ F₂) (X : C) :
+    F₁.toRightDerivedZero.app X ≫ (τ.rightDerived 0).app X =
+      τ.app X ≫ F₂.toRightDerivedZero.app X := by
+  dsimp [Functor.toRightDerivedZero]
   simp only [DerivedCategory.Plus.singleFunctorIso_inv_app, Category.comp_id, Functor.map_id,
     DerivedCategory.Plus.singleFunctorIso_hom_app, Category.id_comp, ← Functor.map_comp,
     ← Functor.map_comp_assoc, Category.assoc, rightDerived_app, Int.cast_ofNat_Int,
@@ -266,9 +267,9 @@ lemma toRightDerived₀_app_rightDerived_app (τ : F₁ ⟶ F₂) (X : C) :
     τ.mapCochainComplexPlus_app_singleFunctor_obj, Iso.inv_hom_id_app_assoc]
 
 @[reassoc (attr := simp)]
-lemma toRightDerived₀_rightDerived (τ : F₁ ⟶ F₂) :
-    F₁.toRightDerived₀ ≫ τ.rightDerived 0 =
-      τ ≫ F₂.toRightDerived₀ := by
+lemma toRightDerivedZero_rightDerived (τ : F₁ ⟶ F₂) :
+    F₁.toRightDerivedZero ≫ τ.rightDerived 0 =
+      τ ≫ F₂.toRightDerivedZero := by
   cat_disch
 
 lemma rightDerivedδ_naturality
@@ -279,5 +280,28 @@ lemma rightDerivedδ_naturality
     (τ.rightDerivedFunctorPlus.mapTriangle.app hS.singleTrianglePlus) n₀ n₁ (by lia)
 
 end NatTrans
+
+namespace InjectiveResolution
+
+variable {X : C} (I : InjectiveResolution X) (F : C ⥤ D) [F.Additive]
+
+-- to be moved
+noncomputable abbrev cocomplexPlus : CochainComplex.Plus C :=
+  ⟨I.cocomplex.extend ComplexShape.embeddingUpNat, ⟨0, inferInstance⟩⟩
+
+/-- We can compute a right derived functor using a chosen injective resolution. -/
+noncomputable def isoRightDerivedObj {X : C} (I : InjectiveResolution X) (n : ℕ) :
+    (F.rightDerived n).obj X ≅
+      (HomologicalComplex.homologyFunctor D _ n).obj
+        ((F.mapHomologicalComplex _).obj I.cocomplex) :=
+  calc _ ≅ (DerivedCategory.Plus.homologyFunctor D n).obj
+          (F.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Q.obj I.cocomplexPlus)) := by
+          dsimp [Functor.rightDerived]
+          sorry
+    _ ≅ _ := by
+      dsimp
+      sorry
+
+end InjectiveResolution
 
 end CategoryTheory
