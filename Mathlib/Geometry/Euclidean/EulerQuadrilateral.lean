@@ -31,7 +31,6 @@ parallelogram law in point form, together with its converse.
 ## References
 
 * https://en.wikipedia.org/wiki/Euler%27s_quadrilateral_theorem
-
 -/
 
 public section

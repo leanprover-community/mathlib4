@@ -20,7 +20,6 @@ In an R-convex space, we define the following objects:
 
 We don't provide the left-open equivalent to `Set.Ioc` since `Ico x y = Ioc y x`. This is in
 contrast to `Set.Ico` and `Set.Ioc`. See also `Ioo_insert_left` and `Ioo_insert_right`.
-
 -/
 
 namespace Convexity

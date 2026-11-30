@@ -31,7 +31,6 @@ modulus. The name `ContinuousLinearMap.abs` has been chosen to be consistent wit
 ## TODO
 
 - generalize from `T : E →L[ℂ] F` to `T : E →L[𝕜] F` once CFC becomes available for the latter.
-
 -/
 
 public section

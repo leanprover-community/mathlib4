@@ -19,7 +19,6 @@ set_option doc.verso.suggestions false
 # The Projective Dimension Equal to Supremum over Localizations
 
 We prove that projective dimension equal to the supremum over localizations.
-
 -/
 
 public section

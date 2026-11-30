@@ -28,7 +28,6 @@ be calculated using exradius.
   the dimension.
 * `Affine.Simplex.volume_eq_inradius_mul`: the volume of the simplex is the product of
   `Affine.Simplex.inradius` and the surface area, divided by the dimension.
-
 -/
 
 @[expose] public section

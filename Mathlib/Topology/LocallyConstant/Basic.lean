@@ -25,7 +25,6 @@ This file sets up the theory of locally constant function from a topological spa
 ## TODO
 
 Link `IsLocallyConstant` to `Function.IsConst(On)`.
-
 -/
 
 @[expose] public section

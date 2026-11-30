@@ -35,7 +35,6 @@ We follow the proof from this reference.
 ## TODOs
 
 This file is still in active WIP
-
 -/
 
 namespace CategoryTheory.Inserter
