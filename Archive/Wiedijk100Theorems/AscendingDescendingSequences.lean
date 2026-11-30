@@ -9,6 +9,7 @@ public import Mathlib.Algebra.Order.Group.Nat
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Fintype.Powerset
 public import Mathlib.Data.Set.Monotone
+public import Mathlib.Data.Prod.Lex
 public import Mathlib.Order.Interval.Finset.Nat
 
 /-!
@@ -17,14 +18,15 @@ public import Mathlib.Order.Interval.Finset.Nat
 This file proves Theorem 73 from the [100 Theorems List](https://www.cs.ru.nl/~freek/100/), also
 known as the Erdős–Szekeres theorem: given a sequence of more than `r * s` distinct
 values, there is an increasing sequence of length longer than `r` or a decreasing sequence of length
-longer than `s`.
+longer than `s`. It also gives a generalization to sequences with repeated values, producing
+nondecreasing or nonincreasing subsequences.
 
 We use the proof outlined at
 https://en.wikipedia.org/wiki/Erdos-Szekeres_theorem#Pigeonhole_principle.
 
 ## Tags
 
-sequences, increasing, decreasing, Ramsey, Erdos-Szekeres, Erdős–Szekeres, Erdős-Szekeres
+sequences, increasing, decreasing, nondecreasing, nonincreasing, repetitions, Ramsey, Erdos-Szekeres, Erdős–Szekeres, Erdős-Szekeres
 -/
 
 @[expose] public section
@@ -164,5 +166,55 @@ theorem erdos_szekeres {r s : ℕ} {f : α → β} (hn : r * s < Fintype.card α
     simp [paired, one_le_maxIncSequencesTo, one_le_maxDecSequencesTo, Set.MapsTo, *]
   refine hn.not_ge ?_
   simpa using card_le_card_of_injOn (paired f) this (paired_injective hf).injOn
+
+
+/-- **Erdős–Szekeres theorem with repetitions**: Given a sequence of more than `r * s` values,
+there is a nondecreasing subsequence of length longer than `r` or a nonincreasing subsequence of
+length longer than `s`.
+
+We break ties by the index, applying `erdos_szekeres` to the lexicographically ordered pairs
+`(f i, i)`.
+-/
+theorem erdos_szekeres_weak {r s : ℕ} (hn : r * s < Fintype.card α) :
+    (∃ t : Finset α, r < #t ∧ MonotoneOn f t) ∨
+      ∃ t : Finset α, s < #t ∧ AntitoneOn f t := by
+  let g : α → β ×ₗ α := fun i => toLex (f i, i)
+  have hg : Injective g := by
+    intro i j hij
+    have h := congrArg (fun x : β ×ₗ α => (ofLex x).2) hij
+    simpa [g] using h
+  cases Theorems100.erdos_szekeres hn hg with
+  | inl h =>
+    cases h with
+    | intro t h =>
+      cases h with
+      | intro ht hmono =>
+        left
+        refine ⟨t, ht, ?_⟩
+        intro i hi j hj hij
+        cases eq_or_lt_of_le hij with
+        | inl hEq =>
+          subst j
+          exact le_rfl
+        | inr hlt =>
+          have hlt' : g i < g j := hmono hi hj hlt
+          have hfst := Prod.Lex.monotone_fst (g i) (g j) hlt'.le
+          simpa [g] using hfst
+  | inr h =>
+    cases h with
+    | intro t h =>
+      cases h with
+      | intro ht hanti =>
+        right
+        refine ⟨t, ht, ?_⟩
+        intro i hi j hj hij
+        cases eq_or_lt_of_le hij with
+        | inl hEq =>
+          subst j
+          exact le_rfl
+        | inr hlt =>
+          have hlt' : g j < g i := hanti hi hj hlt
+          have hfst := Prod.Lex.monotone_fst (g j) (g i) hlt'.le
+          simpa [g] using hfst
 
 end Theorems100
