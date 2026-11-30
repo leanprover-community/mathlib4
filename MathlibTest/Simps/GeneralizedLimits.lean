@@ -142,4 +142,63 @@ example {W : C} (a : W ⟶ X) (b : W ⟶ Y) :
 #guard_msgs (drop error) in #check fanIsLimit_lift_1
 end
 
+/-! ### Unfolding definitions
+
+The value that a generalized projection is applied to is unfolded, one step at a time, until the
+generalized projection computes: `myMap ≫ pullback.fst` is computed from
+`pullback.lift … ≫ pullback.fst`, and `(myIso).inv ≫ pullback.fst` from
+`(pullbackSymmetry f g).inv ≫ pullback.fst` (not from the unfolding of `pullbackSymmetry`). -/
+
+section
+variable [HasPullback f g] [HasPullback g f]
+
+noncomputable def myMap (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g] [HasPullback g f] :
+    pullback f g ⟶ pullback g f :=
+  pullback.lift (pullback.snd _ _) (pullback.fst _ _) pullback.condition.symm
+noncomputable def myIso (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g] [HasPullback g f] :
+    pullback f g ≅ pullback g f :=
+  pullbackSymmetry f g
+noncomputable def myIso' (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g] [HasPullback g f] :
+    pullback f g ≅ pullback g f :=
+  myIso f g
+
+@[simps!!]
+noncomputable def unfMap : pullback f g ⟶ pullback g f := myMap f g
+@[simps!!]
+noncomputable def unfIso : pullback f g ≅ pullback g f := myIso' f g
+@[simps!!]
+noncomputable def unfIsoMk : pullback f g ≅ pullback g f where
+  hom := myMap f g
+  inv := myMap g f
+  hom_inv_id := by ext <;> simp [myMap]
+  inv_hom_id := by ext <;> simp [myMap]
+@[simps!!]
+noncomputable def unfIsoProj : pullback f g ≅ pullback g f where
+  hom := (myIso f g).hom
+  inv := (myIso f g).inv
+-- compositions are not unfolded
+@[simps!!]
+noncomputable def unfComp (h : pullback f g ⟶ pullback f g) : pullback f g ⟶ pullback g f :=
+  h ≫ myMap f g
+
+variable {W : C} (a : W ⟶ X) (b : W ⟶ Y) (w : a ≫ f = b ≫ g)
+
+example : unfMap ≫ pullback.fst g f = pullback.snd f g := unfMap_fst
+example : pullback.lift a b w ≫ unfMap = pullback.lift b a w.symm := lift_unfMap a b w
+example : unfIso.inv ≫ pullback.fst f g = pullback.snd g f := unfIso_inv_fst
+example (a : W ⟶ Y) (b : W ⟶ X) (w : a ≫ g = b ≫ f) :
+    pullback.lift a b w ≫ unfIso.inv = pullback.lift b a w.symm := unfIso_lift_inv a b w
+example : unfIsoMk.hom ≫ pullback.fst g f = pullback.snd f g := unfIsoMk_hom_fst
+example : unfIsoMk.inv ≫ pullback.snd f g = pullback.fst g f := unfIsoMk_inv_snd
+example : unfIsoProj.inv ≫ pullback.fst f g = pullback.snd g f := unfIsoProj_inv_fst
+
+open Lean Elab Command in
+-- the right-hand side of `unfComp_fst` is `h ≫ myMap f g ≫ pullback.fst g f`, syntactically
+run_cmd liftTermElabM do
+  let some (_, _, rhs) := (← Meta.forallTelescope (← getConstInfo ``unfComp_fst).type
+    fun _ b => pure b).eq? | throwError "not an equation"
+  unless rhs.getAppArgs.back!.getAppArgs[5]!.isAppOf ``myMap do
+    throwError "unexpected right-hand side{indentExpr rhs}"
+end
+
 end SimpsGenTest
