@@ -100,7 +100,7 @@ theorem extends_norm (hf1 : f 1 = 1) (a : R) : f (algebraMap R S a) = ‖a‖ :=
 
 variable (f) in
 /-- The composition of an algebra norm with an injective algebra homomorphism. -/
-def compInjective {T : Type*} [Ring T] [Algebra R T] (σ : T →ₐ[R] S) (hσ : Function.Injective σ) :
+def comp {T : Type*} [Ring T] [Algebra R T] (σ : T →ₐ[R] S) (hσ : Function.Injective σ) :
     AlgebraNorm R T where
   __ := f.toSeminorm.comp σ.toLinearMap
   toFun x := f (σ x)
@@ -109,13 +109,13 @@ def compInjective {T : Type*} [Ring T] [Algebra R T] (σ : T →ₐ[R] S) (hσ :
 
 /-- The restriction of an algebra norm to a subalgebra. -/
 def restriction (A : Subalgebra R S) (f : AlgebraNorm R S) : AlgebraNorm R A :=
-  f.compInjective A.val A.subtype_injective
+  f.comp A.val A.subtype_injective
 
 /-- The restriction of an algebra norm in a scalar tower. -/
 def isScalarTower_restriction {A : Type*} [CommRing A] [Algebra R A] [Algebra A S]
     [IsScalarTower R A S] (hinj : Function.Injective (algebraMap A S)) (f : AlgebraNorm R S) :
     AlgebraNorm R A :=
-  f.compInjective (IsScalarTower.toAlgHom R A S) hinj
+  f.comp (IsScalarTower.toAlgHom R A S) hinj
 
 end AlgebraNorm
 
@@ -222,9 +222,8 @@ def toRingNorm (f : MulRingNorm R) : RingNorm R where
   mul_le' x y := le_of_eq (f.map_mul' x y)
 
 /-- A multiplicative ring norm is power-multiplicative. -/
-theorem isPowMul {A : Type*} [Ring A] (f : MulRingNorm A) : IsPowMul f := fun x n hn => by
-  cases n
-  · lia
-  · rw [map_pow]
+@[deprecated IsPowMul.ofHom +typeChanged (since := "2026-11-30")]
+theorem isPowMul {A : Type*} [Ring A] (f : MulRingNorm A) : IsPowMul f :=
+  .ofHom f
 
 end MulRingNorm
