@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Group.Equiv.Opposite
 public import Mathlib.Algebra.Group.TypeTags.Basic
 public import Mathlib.Data.Set.Operations
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Squares and even elements
 
@@ -116,6 +119,11 @@ variable [MulOneClass α] [MulOneClass β] [FunLike F α β] [MonoidHomClass F �
 @[to_additive (attr := aesop unsafe 90%, grind .)]
 lemma IsSquare.map {a : α} (f : F) : IsSquare a → IsSquare (f a) :=
   fun ⟨r, _⟩ => ⟨f r, by simp [*]⟩
+
+@[simp]
+theorem IsSquare.map_iff {F : Type*} [EquivLike F α β] [MulEquivClass F α β] {a : α} (f : F) :
+    IsSquare (f a) ↔ IsSquare a :=
+  ⟨fun h ↦ by simpa using h.map (f : α ≃* β).symm, .map f⟩
 
 @[to_additive]
 lemma isSquare_subset_image_isSquare {f : F} (hf : Function.Surjective f) :

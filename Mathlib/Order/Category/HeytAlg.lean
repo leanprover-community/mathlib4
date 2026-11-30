@@ -19,7 +19,6 @@ This file defines `HeytAlg`, the category of Heyting algebras.
 
 @[expose] public section
 
-
 universe u
 
 open CategoryTheory Order
@@ -85,13 +84,10 @@ initialize_simps_projections Hom (hom' → hom)
 The results below duplicate the `ConcreteCategory` simp lemmas, but we can keep them for `dsimp`.
 -/
 
-@[simp]
 lemma coe_id {X : HeytAlg} : (𝟙 X : X → X) = id := rfl
 
-@[simp]
 lemma coe_comp {X Y Z : HeytAlg} {f : X ⟶ Y} {g : Y ⟶ Z} : (f ≫ g : X → Z) = g ∘ f := rfl
 
-@[simp]
 lemma forget_map {X Y : HeytAlg} (f : X ⟶ Y) :
     (forget HeytAlg).map f = (f : _ → _) := rfl
 

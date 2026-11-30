@@ -61,11 +61,11 @@ class InfConvergenceClass (α : Type*) [Preorder α] [TopologicalSpace α] : Pro
 
 instance OrderDual.supConvergenceClass [Preorder α] [TopologicalSpace α] [InfConvergenceClass α] :
     SupConvergenceClass αᵒᵈ :=
-  ⟨‹InfConvergenceClass α›.1⟩
+  ⟨‹InfConvergenceClass α›.tendsto_coe_atBot_isGLB⟩
 
 instance OrderDual.infConvergenceClass [Preorder α] [TopologicalSpace α] [SupConvergenceClass α] :
     InfConvergenceClass αᵒᵈ :=
-  ⟨‹SupConvergenceClass α›.1⟩
+  ⟨‹SupConvergenceClass α›.tendsto_coe_atTop_isLUB⟩
 
 -- see Note [lower instance priority]
 instance (priority := 100) LinearOrder.supConvergenceClass [TopologicalSpace α] [LinearOrder α]
@@ -74,7 +74,7 @@ instance (priority := 100) LinearOrder.supConvergenceClass [TopologicalSpace α]
   · rcases ha.exists_between hb with ⟨c, hcs, bc, bca⟩
     lift c to s using hcs
     exact (eventually_ge_atTop c).mono fun x hx => bc.trans_le hx
-  · exact Eventually.of_forall fun x => (ha.1 x.2).trans_lt hb
+  · exact Eventually.of_forall fun x => (ha.1 x.property).trans_lt hb
 
 -- see Note [lower instance priority]
 instance (priority := 100) LinearOrder.infConvergenceClass [TopologicalSpace α] [LinearOrder α]
@@ -93,7 +93,7 @@ theorem tendsto_atTop_isLUB (h_mono : Monotone f) (ha : IsLUB (Set.range f) a) :
     Tendsto f atTop (𝓝 a) := by
   suffices Tendsto (rangeFactorization f) atTop atTop from
     (SupConvergenceClass.tendsto_coe_atTop_isLUB _ _ ha).comp this
-  exact h_mono.rangeFactorization.tendsto_atTop_atTop fun b => b.2.imp fun a ha => ha.ge
+  exact h_mono.rangeFactorization.tendsto_atTop_atTop fun b => b.property.imp fun a ha => ha.ge
 
 theorem tendsto_atBot_isLUB (h_anti : Antitone f) (ha : IsLUB (Set.range f) a) :
     Tendsto f atBot (𝓝 a) := by convert! tendsto_atTop_isLUB h_anti.dual_left ha using 1
@@ -309,6 +309,64 @@ theorem Antitone.ge_of_tendsto [TopologicalSpace α] [Preorder α] [OrderClosedT
     (ha : Tendsto f atBot (𝓝 a)) (b : β) :
     f b ≤ a :=
   hf.dual_right.le_of_tendsto ha b
+
+/- Strict versions of the above theorems. These require `b` not to be a maximal (resp. minimal)
+element of `β`, which holds for every `b` when `β` has no maximal (resp. minimal) element. -/
+theorem StrictMono.gt_of_tendsto_of_not_isMax [TopologicalSpace α] [Preorder α]
+    [OrderClosedTopology α] [Preorder β] [IsDirectedOrder β] {f : β → α} {a : α}
+    (hf : StrictMono f) (ha : Tendsto f atTop (𝓝 a)) {b : β} (hb : ¬IsMax b) :
+    f b < a := by
+  have : Nonempty β := ⟨b⟩
+  obtain ⟨c, hbc⟩ := not_isMax_iff.mp hb
+  refine (hf hbc).trans_le ?_
+  by_cases hc : IsMax c
+  · -- `c` is a top element, so `f c` lies in every neighbourhood of `a`
+    have : pure c ≤ (atTop : Filter β) := by simp [hc.isTop.atTop_eq]
+    exact ge_of_tendsto (ha.mono_left this) (eventually_pure.2 le_rfl)
+  · obtain ⟨d, hcd⟩ := not_isMax_iff.mp hc
+    exact ge_of_tendsto ha <| (eventually_ge_atTop d).mono fun _ hx ↦ (hf (hcd.trans_le hx)).le
+
+theorem StrictMono.lt_of_tendsto_of_not_isMin [TopologicalSpace α] [Preorder α]
+    [OrderClosedTopology α] [Preorder β] [IsCodirectedOrder β] {f : β → α} {a : α}
+    (hf : StrictMono f) (ha : Tendsto f atBot (𝓝 a)) {b : β} (hb : ¬IsMin b) :
+    a < f b :=
+  hf.dual.gt_of_tendsto_of_not_isMax ha hb
+
+theorem StrictAnti.lt_of_tendsto_of_not_isMax [TopologicalSpace α] [Preorder α]
+    [OrderClosedTopology α] [Preorder β] [IsDirectedOrder β] {f : β → α} {a : α}
+    (hf : StrictAnti f) (ha : Tendsto f atTop (𝓝 a)) {b : β} (hb : ¬IsMax b) :
+    a < f b :=
+  hf.dual_right.gt_of_tendsto_of_not_isMax ha hb
+
+theorem StrictAnti.gt_of_tendsto_of_not_isMin [TopologicalSpace α] [Preorder α]
+    [OrderClosedTopology α] [Preorder β] [IsCodirectedOrder β] {f : β → α} {a : α}
+    (hf : StrictAnti f) (ha : Tendsto f atBot (𝓝 a)) {b : β} (hb : ¬IsMin b) :
+    f b < a :=
+  hf.dual_right.lt_of_tendsto_of_not_isMin ha hb
+
+theorem StrictMono.gt_of_tendsto [TopologicalSpace α] [Preorder α] [OrderClosedTopology α]
+    [Preorder β] [IsDirectedOrder β] [NoMaxOrder β] {f : β → α} {a : α} (hf : StrictMono f)
+    (ha : Tendsto f atTop (𝓝 a)) (b : β) :
+    f b < a :=
+  hf.gt_of_tendsto_of_not_isMax ha (not_isMax b)
+
+theorem StrictMono.lt_of_tendsto [TopologicalSpace α] [Preorder α] [OrderClosedTopology α]
+    [Preorder β] [IsCodirectedOrder β] [NoMinOrder β] {f : β → α} {a : α} (hf : StrictMono f)
+    (ha : Tendsto f atBot (𝓝 a)) (b : β) :
+    a < f b :=
+  hf.lt_of_tendsto_of_not_isMin ha (not_isMin b)
+
+theorem StrictAnti.lt_of_tendsto [TopologicalSpace α] [Preorder α] [OrderClosedTopology α]
+    [Preorder β] [IsDirectedOrder β] [NoMaxOrder β] {f : β → α} {a : α} (hf : StrictAnti f)
+    (ha : Tendsto f atTop (𝓝 a)) (b : β) :
+    a < f b :=
+  hf.lt_of_tendsto_of_not_isMax ha (not_isMax b)
+
+theorem StrictAnti.gt_of_tendsto [TopologicalSpace α] [Preorder α] [OrderClosedTopology α]
+    [Preorder β] [IsCodirectedOrder β] [NoMinOrder β] {f : β → α} {a : α} (hf : StrictAnti f)
+    (ha : Tendsto f atBot (𝓝 a)) (b : β) :
+    f b < a :=
+  hf.gt_of_tendsto_of_not_isMin ha (not_isMin b)
 
 theorem isLUB_of_tendsto_atTop [TopologicalSpace α] [Preorder α] [OrderClosedTopology α]
     [Preorder β] [IsDirectedOrder β] [Nonempty β] {f : β → α} {a : α} (hf : Monotone f)
