@@ -33,6 +33,13 @@ on:
         type: boolean
         required: false
         default: false
+      weekly_lints:
+        # Run the linters in `linter.weeklyLintSet` on the Mathlib files that the PR changes,
+        # and report their suggestions in the optional `weekly_lints` job.
+        # Set by callers only for PR branches of the canonical repository.
+        type: boolean
+        required: false
+        default: false
 
 env:
   # Disable Lake's automatic fetching of cloud builds.
@@ -450,6 +457,15 @@ jobs:
       lint-outcome: ${{ steps.lint.outcome }}
       test-outcome: ${{ steps.test.outcome }}
       test-cache-staging-has-files: ${{ steps.test_cache_staging.outputs.has_files }}
+      # The outcome of the first of the three weekly-lints steps that did not succeed, or of the
+      # last one if they all succeeded. It is `skipped` when the linters were not run.
+      weekly-lints-outcome: >-
+        ${{
+             steps.weekly_lints_files.outcome != 'success' && steps.weekly_lints_files.outcome
+          || steps.weekly_lints.outcome != 'success' && steps.weekly_lints.outcome
+          || steps.weekly_lints_findings.outcome
+        }}
+      weekly-lints-findings: ${{ steps.weekly_lints_findings.outputs.findings }}
     # `RUN_TESTS` is true on a clean build: `build` itself, the `mk_all` check, and
     # the archive, counterexamples, and Wanted builds all succeeded. It reads these
     # from the outputs of `build`. It gates `test`, the problem-matcher wrap of
@@ -657,6 +673,127 @@ jobs:
         with:
           action: remove
           linters: gcc
+
+      # The next three steps run the linters in `linter.weeklyLintSet` (see `Mathlib/Init.lean`)
+      # on the Mathlib files that the PR changes. They only collect suggestions and must never
+      # fail the job: the `weekly_lints` job reports them, so that they do not need another
+      # build. They need the oleans of all of Mathlib, so they only run on a clean build.
+      #
+      # The checkout has no history, so ask the GitHub API for the files that changed since
+      # the merge base with master. This step runs outside landrun, as it needs the network,
+      # but it does not run any PR code.
+      - name: list the files changed by the PR for the weekly linters
+        id: weekly_lints_files
+        if: ${{ !cancelled() && inputs.weekly_lints && needs.build.outputs.build-outcome == 'success' }}
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ inputs.pr_branch_ref }}
+          # Each changed file is elaborated again, so skip the linters on PRs that change many files.
+          MAX_FILES: 20
+        run: |
+          set -euo pipefail
+          rm -rf weekly-lints
+          mkdir weekly-lints
+          # The compare API lists at most 300 files, which is enough to compare with `MAX_FILES`.
+          gh api "repos/${REPO}/compare/master...${SHA}" --jq '[(.files // [])[]
+            | select(.status != "removed") | .filename
+            | select(test("^Mathlib/.*\\.lean$"))]' > weekly-lints/changed-files.json
+          count=$(jq length weekly-lints/changed-files.json)
+          if [ "${count}" -gt "${MAX_FILES}" ]; then
+            echo "::notice::Skipping the weekly linters, this PR changes ${count} files in Mathlib (the limit is ${MAX_FILES})"
+            echo "skipped=true" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+          jq -j '.[] + "\u0000"' weekly-lints/changed-files.json > weekly-lints/changed-files
+
+      - name: weekly linters on changed files
+        id: weekly_lints
+        if: ${{ !cancelled() && steps.weekly_lints_files.outcome == 'success' && steps.weekly_lints_files.outputs.skipped != 'true' }}
+        continue-on-error: true
+        timeout-minutes: 30
+        run: |
+          cd pr-branch
+          # We use .lake/ for the output file because landrun restricts /tmp access
+          findings=.lake/weekly-lints-findings.jsonl
+          : > "${findings}"
+          mapfile -d '' -t files < ../weekly-lints/changed-files
+          for file in "${files[@]}"; do
+            echo "Checking ${file}"
+            # Keep only the messages of the linters in `linter.weeklyLintSet`.
+            # Some of these log plain warnings without a linter kind (e.g. `verifyGrindOnly`), so keep
+            # all warnings too: the build passed with `--wfail`, so these come from the weekly linters.
+            lake lean "${file}" -- --json -Dweak.linter.weeklyLintSet=true |
+              jq -cR --arg file "${file}" 'fromjson?
+                | select((.kind | IN("linter.tacticAnalysis.mergeWithGrind",
+                                     "linter.style.docStringVerso",
+                                     "linter.tacticAnalysis.verifyGrindOnly"))
+                         or .severity == "warning")
+                | {path: $file, line: .pos.line, col: (.pos.column + 1),
+                   message: (.data + (if .kind == "[anonymous]" then "" else " (\(.kind))" end))}' \
+                >> "${findings}" ||
+              jq -nc --arg file "${file}" \
+                '{path: $file, message: "Could not run the weekly linters on this file"}' >> "${findings}"
+          done
+
+      # PR code could write to the findings file, so only pass on well-formed findings.
+      - name: collect the weekly linter findings
+        id: weekly_lints_findings
+        if: ${{ !cancelled() && steps.weekly_lints.outcome == 'success' }}
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          findings=$(jq -cs 'map({path: (.path | tostring),
+                                  line: (.line | if type == "number" then . else null end),
+                                  col: (.col | if type == "number" then . else null end),
+                                  message: (.message | tostring)})' \
+            pr-branch/.lake/weekly-lints-findings.jsonl)
+          echo "findings=${findings}" >> "${GITHUB_OUTPUT}"
+
+  # Optional suggestions from the weekly linters. This job fails when there are any, so that they
+  # are visible on the PR, but it is not a required check (nor needed by the `final` job), so it
+  # does not block merging. It is skipped when the linters were not run, e.g. because the PR
+  # changes too many files.
+  weekly_lints:
+    name: Weekly linter suggestions (optional)
+    needs: [test_lint]
+    if: ${{ !cancelled() && inputs.weekly_lints && needs.test_lint.outputs.weekly-lints-outcome != '' && needs.test_lint.outputs.weekly-lints-outcome != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Report weekly linter suggestions
+        env:
+          OUTCOME: ${{ needs.test_lint.outputs.weekly-lints-outcome }}
+          FINDINGS: ${{ needs.test_lint.outputs.weekly-lints-findings }}
+        run: |
+          set -euo pipefail
+          if [ "${OUTCOME}" != "success" ]; then
+            echo "::error::The weekly linters did not succeed (${OUTCOME}), see the 'Test and lint' job"
+            exit 1
+          fi
+          # Print the location and message of each finding. The messages come from PR code, so
+          # stop processing workflow commands while printing them.
+          token=$(head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n')
+          echo "::stop-commands::${token}"
+          jq -r '.[] | (if .line then "\(.path):\(.line):\(.col)" else .path end) + ": " + .message + "\n"' \
+            <<< "${FINDINGS}"
+          echo "::${token}::"
+          # Then the annotations. Workflow commands need `%`, `\r` and `\n` to be escaped in
+          # messages, and also `:` and `,` in properties.
+          jq -r 'def esc: gsub("%"; "%25") | gsub("\r"; "%0D") | gsub("\n"; "%0A");
+            .[]
+            | (if .line then ",line=\(.line),col=\(.col)" else "" end) as $position
+            | "::warning file=\(.path | esc | gsub(":"; "%3A") | gsub(","; "%2C"))\($position)::\(.message | esc)"' \
+            <<< "${FINDINGS}"
+          count=$(jq length <<< "${FINDINGS}")
+          if [ "${count}" -gt 0 ]; then
+            echo "::error::The weekly linters have ${count} suggestion(s), see the annotations. This check is optional and does not block merging."
+            exit 1
+          fi
 
   # Report from a fresh runner so the Batteries write token never reaches PR code.
   batteries_adaptation_comment:
