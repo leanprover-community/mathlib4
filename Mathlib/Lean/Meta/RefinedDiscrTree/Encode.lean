@@ -10,6 +10,9 @@ public import Mathlib.Lean.Meta.RefinedDiscrTree.Basic
 
 import Lean.Meta.DiscrTree
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Encoding an `Expr` as a sequence of `Key`s
 
@@ -25,6 +28,7 @@ The first step, which is used when initializing the tree,
 is computed by `initializeLazyEntryWithEta`.
 
 To compute all the keys at once, we have
+
 * `encodeExprWithEta`, which computes all possible key sequences.
 * `encodeExpr`, which computes the canonical key sequence.
   This will be used for expressions that are looked up in a `RefinedDiscrTree` using `getMatch`.
@@ -174,7 +178,6 @@ private def encodingStep (e : Expr) (root : Bool) : LazyM Key := do
     MetaM (List (Key × LazyEntry)) := do
   (encodingStepWithEta e true (← mkInitLazyEntry labelledStars)).run { bvars := [] }
 
-
 /-- Encode `e` as a sequence of keys, computing only the first `Key`. -/
 def initializeLazyEntryWithEta (e : Expr) (labelledStars : Bool := true) :
     MetaM (List (Key × LazyEntry)) := do
@@ -183,7 +186,6 @@ def initializeLazyEntryWithEta (e : Expr) (labelledStars : Bool := true) :
 /-- Encode `e` as a sequence of keys, computing only the first `Key`. -/
 private def initializeLazyEntry (e : Expr) (labelledStars : Bool) : MetaM (Key × LazyEntry) := do
   ((encodingStep e true).run { bvars := [] }).run (← mkInitLazyEntry labelledStars)
-
 
 /-- Auxiliary function for `evalLazyEntry` -/
 private partial def evalLazyEntryAux (entry : LazyEntry) (eta : Bool) :
