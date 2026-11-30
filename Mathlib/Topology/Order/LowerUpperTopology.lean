@@ -363,7 +363,6 @@ end CompleteLinearOrder
 
 end IsLower
 
-
 namespace IsUpper
 
 /-- The complements of the lower closures of finite sets are a collection of upper sets
