@@ -30,9 +30,7 @@ import Mathlib.RingTheory.Valuation.IsTrivialOn
 
 noncomputable section
 
-universe u
-
-variable {K : Type u}
+variable {K L : Type*}
 
 namespace RatFunc
 
@@ -135,7 +133,7 @@ theorem eq_C_iff (f : K⟮X⟯) :
   use a / b
   rw [← num_div_denom f, ← ha, ← hb, algebraMap_C, algebraMap_C, map_div₀]
 
-variable {L : Type u} [Field L]
+variable [Field L]
 
 /-- Evaluate a rational function `p` given a ring hom `f` from the scalar field
 to the target and a value `x` for the variable in the target.
