@@ -570,6 +570,7 @@ end BoundedLatticeHom
 
 namespace OrderIso
 
+/-- Reinterpret an order isomorphism as a bounded lattice homomorphism. -/
 def toBoundedLatticeHom [Lattice α] [BoundedOrder α] [Lattice β] [BoundedOrder β] (f : α ≃o β) :
     BoundedLatticeHom α β :=
   .ofClass f
