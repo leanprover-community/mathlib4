@@ -43,12 +43,16 @@ structure HeytingHom (α β : Type*) [HeytingAlgebra α] [HeytingAlgebra β] ext
   /-- The proposition that a Heyting homomorphism preserves the Heyting implication. -/
   protected map_himp' : ∀ a b, toFun (a ⇨ b) = toFun a ⇨ toFun b
 
+attribute [nolint docBlame] HeytingHom.toBotHom
+
 /-- The type of co-Heyting homomorphisms from `α` to `β`. Bounded lattice homomorphisms that
 preserve difference. -/
 structure CoheytingHom (α β : Type*) [CoheytingAlgebra α] [CoheytingAlgebra β] extends
   LatticeHom α β, TopHom α β where
   /-- The proposition that a co-Heyting homomorphism preserves the difference operation. -/
   protected map_sdiff' : ∀ a b, toFun (a \ b) = toFun a \ toFun b
+
+attribute [nolint docBlame] CoheytingHom.toTopHom
 
 /-- The type of bi-Heyting homomorphisms from `α` to `β`. Bounded lattice homomorphisms that
 preserve Heyting implication and difference. -/
