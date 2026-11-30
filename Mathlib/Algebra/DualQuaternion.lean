@@ -26,7 +26,6 @@ rigid motions in 3D space can be represented by dual quaternions of unit length.
 
 @[expose] public section
 
-
 variable {R : Type*} [CommRing R]
 
 namespace Quaternion
@@ -43,12 +42,11 @@ def dualNumberEquiv : Quaternion (DualNumber R) ≃ₐ[R] DualNumber (Quaternion
   map_mul' _ _ := by
     ext1; · rfl
     refine .trans ?_ (DualNumber.snd_mul _ _).symm
-    dsimp [-TrivSqZeroExt.snd_mul]; ext <;> ring
+    dsimp; ext <;> ring
   map_add' _ _ := rfl
-  commutes' _ := rfl
+  map_smul' _ _ := rfl
 
 /-! Lemmas characterizing `Quaternion.dualNumberEquiv`. -/
-
 
 -- `simps` can't work on `DualNumber` because it's not a structure
 @[simp]

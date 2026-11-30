@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Functions differentiable on a domain and continuous on its closure
 
@@ -16,7 +19,6 @@ this property and prove basic facts about this predicate.
 -/
 
 public section
-
 
 open Set Filter Metric
 

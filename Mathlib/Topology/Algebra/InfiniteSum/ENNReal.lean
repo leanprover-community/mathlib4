@@ -8,8 +8,9 @@ module
 public import Mathlib.Basic.Real.ENatENNReal
 public import Mathlib.Data.Set.Card
 public import Mathlib.Tactic.Bound
-public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
+
+import Mathlib.Topology.Algebra.InfiniteSum.Order
 
 /-!
 # Infinite sums in extended nonnegative reals
@@ -369,7 +370,6 @@ end ENNReal
 
 namespace NNReal
 
-
 theorem tsum_eq_toNNReal_tsum {f : β → ℝ≥0} : ∑' b, f b = (∑' b, (f b : ℝ≥0∞)).toNNReal := by
   by_cases h : Summable f
   · rw [← ENNReal.coe_tsum h, ENNReal.toNNReal_coe]
@@ -613,7 +613,7 @@ theorem cauchySeq_of_edist_le_of_summable {f : ℕ → α} (d : ℕ → ℝ≥0)
   refine (Metric.cauchySeq_iff'.1 hd ε (NNReal.coe_pos.2 εpos)).imp fun N hN n hn ↦ ?_
   specialize hN n hn
   -- We simplify the known inequality.
-  rw [dist_nndist, NNReal.nndist_eq, ← Finset.sum_range_add_sum_Ico _ hn, add_tsub_cancel_left,
+  rw [dist_nnDist, NNReal.nnDist_eq, ← Finset.sum_range_add_sum_Ico _ hn, add_tsub_cancel_left,
     NNReal.coe_lt_coe, max_lt_iff] at hN
   rw [edist_comm]
   -- Then use `hf` to simplify the goal to the same form.
@@ -642,7 +642,6 @@ then the distance from `f 0` to the limit is bounded by `∑'_{k=0}^∞ d k`. -/
 theorem edist_le_tsum_of_edist_le_of_tendsto₀ {f : ℕ → α} (d : ℕ → ℝ≥0∞)
     (hf : ∀ n, edist (f n) (f n.succ) ≤ d n) {a : α} (ha : Tendsto f atTop (𝓝 a)) :
     edist (f 0) a ≤ ∑' m, d m := by simpa using edist_le_tsum_of_edist_le_of_tendsto d hf ha 0
-
 
 namespace ENNReal
 

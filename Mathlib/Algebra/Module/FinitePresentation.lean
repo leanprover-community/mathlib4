@@ -5,13 +5,13 @@ Authors: Andrew Yang
 -/
 module
 
-public import Mathlib.LinearAlgebra.LeftExact
 public import Mathlib.LinearAlgebra.TensorProduct.Projective
-public import Mathlib.RingTheory.Finiteness.Projective
 public import Mathlib.RingTheory.Flat.IsBaseChange
 public import Mathlib.RingTheory.Localization.BaseChange
 
+import Mathlib.LinearAlgebra.LeftExact
 import Mathlib.LinearAlgebra.TensorProduct.Pi
+import Mathlib.RingTheory.Finiteness.Projective
 
 /-!
 # Finitely Presented Modules
@@ -36,10 +36,10 @@ Suppose `0 → K → M → N → 0` is an exact sequence of `R`-modules.
 - `Module.FinitePresentation.isLocalizedModule_map`: If `M` and `N` are `R`-modules and `M` is f.p.,
   and `S` is a submonoid of `R`, then `Hom(Mₛ, Nₛ)` is the localization of `Hom(M, N)`.
 
-
 Also the instances finite + free => f.p. => finite are also provided
 
 ## TODO
+
 Suppose `S` is an `R`-algebra, `M` is an `S`-module. Then
 1. If `S` is f.p., then `M` is `R`-f.p. implies `M` is `S`-f.p.
 2. If `S` is both f.p. (as an algebra) and finite (as a module),
@@ -48,7 +48,6 @@ Suppose `S` is an `R`-algebra, `M` is an `S`-module. Then
 
 In particular,
 4. `S` is f.p. as an `R`-module iff it is f.p. as an algebra and is finite as a module.
-
 
 For finitely presented algebras, see `Algebra.FinitePresentation`
 in file `Mathlib/RingTheory/FinitePresentation.lean`.
@@ -561,7 +560,7 @@ lemma Module.FinitePresentation.exists_lift_equiv_of_isLocalizedModule
   ext x
   apply ((Module.End.isUnit_iff _).mp (IsLocalizedModule.map_units g s)).1
   have : ∀ x, g (l' x) = s.val • (l (f x)) := LinearMap.congr_fun H
-  simp only [rs, LinearMap.coe_comp, LinearMap.coe_restrictScalars, LinearEquiv.coe_coe,
+  simp only [rs, LinearMap.coe_comp, LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap,
     Function.comp_apply, LocalizedModule.mkLinearMap_apply, LinearEquiv.ofBijective_apply,
     LinearMap.smul_apply, LocalizedModule.map_mk, algebraMap_end_apply]
   rw [← map_smul, ← smul_assoc, Algebra.smul_def s.val, hsu.mul_val_inv, one_smul]

@@ -39,7 +39,7 @@ tactic so that finiteness goals are discharged automatically in `Set.ncard` theo
 * `toFinite_tac` is a tactic that tries to synthesize a `Set.Finite s` argument with
   `Set.toFinite`. This will work for `s : Set α` where there is a `Finite α` instance.
 
-## Implementation Notes
+## Implementation notes
 
 The theorems in this file are very similar to those in `Mathlib/Data/Finset/Card.lean`, but with
 `Set` operations instead of `Finset`. We first prove all the theorems for `Set.encard`, and then
@@ -639,7 +639,6 @@ syntax "to_encard_tac" : tactic
 macro_rules
   | `(tactic| to_encard_tac) => `(tactic|
       simp only [← Nat.cast_le (α := ℕ∞), ← Nat.cast_inj (R := ℕ∞), Nat.cast_add, Nat.cast_one])
-
 
 /-- The cardinality of `s : Set α` . Has the junk value `0` if `s` is infinite -/
 noncomputable def ncard (s : Set α) : ℕ := ENat.toNat s.encard

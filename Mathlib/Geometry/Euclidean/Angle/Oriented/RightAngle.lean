@@ -8,6 +8,9 @@ module
 public import Mathlib.Geometry.Euclidean.Angle.Oriented.Affine
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.RightAngle
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Oriented angles in right-angled triangles.
 
@@ -16,7 +19,6 @@ degenerate) right-angled triangles in real inner product spaces and Euclidean af
 -/
 
 public section
-
 
 open scoped EuclideanGeometry
 

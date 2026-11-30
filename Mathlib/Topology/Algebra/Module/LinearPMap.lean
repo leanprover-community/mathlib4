@@ -136,7 +136,6 @@ theorem isClosable_iff_exists_closed_extension {f : E →ₗ.[R] F} :
 
 /-! ### The core of a linear operator -/
 
-
 /-- A submodule `S` is a core of `f` if the closure of the restriction of `f` to `S` is `f`. -/
 structure HasCore (f : E →ₗ.[R] F) (S : Submodule R E) : Prop where
   le_domain : S ≤ f.domain
@@ -183,7 +182,7 @@ theorem closure_inverse_graph (hf : f.ker = ⊥) (hf' : f.IsClosable) (hcf : f.c
     f.closure.inverse.graph = f.inverse.graph.topologicalClosure := by
   rw [inverse_graph hf, inverse_graph hcf, ← hf'.graph_closure_eq_closure_graph]
   apply SetLike.ext'
-  simp only [Submodule.topologicalClosure_coe, Submodule.map_coe, LinearEquiv.coe_coe,
+  simp only [Submodule.topologicalClosure_coe, Submodule.map_coe, LinearEquiv.coe_toLinearMap,
     LinearEquiv.prodComm_apply]
   apply (image_closure_subset_closure_image continuous_swap).antisymm
   have h1 := (LinearEquiv.prodComm R E F).toEquiv.image_eq_preimage_symm f.graph

@@ -62,8 +62,11 @@ def coindV : Submodule k (H → A) where
   zero_mem' := by simp
   smul_mem' _ _ _ := by simp_all
 
+instance : CoeFun (coindV φ σ) (fun _ => H → A) := ⟨Subtype.val⟩
+
+variable {φ σ} in
 @[simp]
-lemma mem_coindV (f : H → A) : f ∈ coindV φ σ ↔ ∀ (g : G) (h : H), f (φ g * h) = σ g (f h) :=
+lemma mem_coindV {f : H → A} : f ∈ coindV φ σ ↔ ∀ (g : G) (h : H), f (φ g * h) = σ g (f h) :=
   Iff.rfl
 
 /--
@@ -76,14 +79,14 @@ See also `Rep.coind` and `Representation.coind'` for variants involving the cate
 -/
 @[simps -isSimp]
 def coind : Representation k H (coindV φ ρ) where
-  toFun h := (LinearMap.funLeft _ _ (· * h)).restrict fun x hx => (mem_coindV φ ρ _).mpr <| by
-      simp [(mem_coindV φ ρ _).mp hx, mul_assoc]
+  toFun h := (LinearMap.funLeft _ _ (· * h)).restrict fun x hx => mem_coindV.mpr <| by
+    simp [mem_coindV.mp hx, mul_assoc]
   map_one' := by ext; simp
   map_mul' _ _ := by ext; simp [mul_assoc]
 
 @[simp]
-lemma coind_apply_apply (h x : H) (f : coindV φ ρ) :
-    (coind φ ρ h f).val x = f.val (x * h) := rfl
+lemma coe_coind_apply (h x : H) (f : coindV φ ρ) :
+    (coind φ ρ h f) x = f (x * h) := rfl
 
 variable {σ ρ} in
 /-- Given a monoid homomorphism `φ : G →* H` and an intertwining map `f : σ ⟶ ρ`, there is a
@@ -96,12 +99,16 @@ def coindMap (f : σ.IntertwiningMap ρ) : (coind φ σ).IntertwiningMap (coind 
     simpa [h] using LinearMap.ext_iff.1 (f.isIntertwining' g) (x h0)
   isIntertwining' h := by ext; simp
 
-lemma coindMap_coe_apply (f : σ.IntertwiningMap ρ) (x : coindV φ σ) :
+lemma coe_coindMap_apply (f : σ.IntertwiningMap ρ) (x : coindV φ σ) :
     (coindMap φ f) x = (f.toLinearMap.compLeft H) x := rfl
 
+@[deprecated (since := "2026-09-20")] alias coindMap_coe_apply := coe_coindMap_apply
+
 @[simp]
-lemma coindMap_coe_apply_apply (f : σ.IntertwiningMap ρ) (x : coindV φ σ) (h : H) :
-    ((coindMap φ f) x).val h = f (x.val h) := rfl
+lemma coe_coindMap_apply_apply (f : σ.IntertwiningMap ρ) (x : coindV φ σ) (h : H) :
+    ((coindMap φ f) x) h = f (x h) := rfl
+
+@[deprecated (since := "2026-09-20")] alias coindMap_coe_apply_apply := coe_coindMap_apply_apply
 
 end Representation
 
@@ -149,7 +156,7 @@ instance {G : Type v'} [Group G] (S : Subgroup G) :
     refine ⟨⟨x, fun _ _ => ?_⟩, Subtype.ext <| funext fun g => ?_⟩
     · simp [x, ← mul_apply_eq_comp, ← map_mul, hmk, hγ]
     · simp only [coindFunctor_obj, coindFunctor_map, hom_ofHom,
-        Representation.coindMap_coe_apply_apply, hom_comm_apply, x]
+        Representation.coe_coindMap_apply_apply, hom_comm_apply, x]
       simp_all [← y.property (γ g), γ]
 
 end Coind
@@ -246,8 +253,7 @@ noncomputable section Adjunction
   `b : B.V` to the function sending `h : H` to `f ((B.ρ h) b)`. -/
 def resCoindToHom (B : Rep k H) (A : Rep k G) (f : res φ B ⟶ A) : B ⟶ (coind φ A) :=
   Rep.ofHom ⟨(LinearMap.pi fun h => f.hom.toLinearMap ∘ₗ Rep.ρ B h).codRestrict _ fun b =>
-    (Representation.mem_coindV φ A.ρ _).mpr <| fun g h => by
-      simpa using hom_comm_apply f g ((B.ρ h) b), fun _ ↦ by ext; simp⟩
+    A.ρ.mem_coindV.mpr <| fun g h => by simpa using hom_comm_apply f g _, fun _ ↦ by ext; simp⟩
 
 @[simp]
 lemma resCoindToHom_hom_apply_coe (B : Rep k H) (A : Rep k G) (f : res φ B ⟶ A) (c : ↑B.V)

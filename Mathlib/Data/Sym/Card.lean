@@ -46,14 +46,12 @@ multisets of size `k` over `α`. Thus the statement that these are counted by `m
 while the "stars and bars" technique gives
 `Sym.card_sym_eq_choose : card (Sym α k) = choose (card α + k - 1) k`
 
-
 ## Tags
 
 stars and bars, multichoose
 -/
 
 @[expose] public section
-
 
 open Finset Fintype Function Sum Nat
 
@@ -85,7 +83,7 @@ protected def e2 {n k : ℕ} : { s : Sym (Fin n.succ.succ) k // ↑0 ∉ s } ≃
   left_inv s := by
     ext1
     simp only [map_map]
-    refine (Sym.map_congr fun v hv ↦ ?_).trans (map_id' _)
+    refine (Sym.map_congr rfl fun v hv ↦ ?_).trans (map_id' _)
     exact Fin.succAbove_predAbove (ne_of_mem_of_not_mem hv s.property)
   right_inv s := by
     simp only [map_map, comp_apply, ← Fin.castSucc_zero, Fin.predAbove_succAbove, map_id']

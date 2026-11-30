@@ -5,9 +5,10 @@ Authors: Johannes Hölzl, Mario Carneiro
 -/
 module
 
-public import Mathlib.Basic.ENNReal.Action
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import Mathlib.MeasureTheory.OuterMeasure.Caratheodory
+
+import Mathlib.Basic.ENNReal.Action
 
 /-!
 # Induced Outer Measure
@@ -36,7 +37,6 @@ open scoped NNReal Topology ENNReal
 namespace MeasureTheory
 
 open OuterMeasure
-
 
 section Extend
 
@@ -261,7 +261,6 @@ end ExtendSet
 
 /-! If `P` is `MeasurableSet` for some measurable space, then we can remove some hypotheses of the
   above lemmas. -/
-
 
 section MeasurableSpace
 

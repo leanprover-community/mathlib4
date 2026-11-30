@@ -7,7 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
-public import Mathlib.Topology.Order.LeftRightLim
+
+import Mathlib.Topology.Order.LeftRightLim
 
 /-!
 # Stieltjes measures on the real line
@@ -260,7 +261,6 @@ theorem countable_leftLim_ne [OrderTopology R] (f : StieltjesFunction R) :
   exact (Monotone.continuousWithinAt_Iio_iff_leftLim_eq f.mono).1 h'x.continuousWithinAt
 
 /-! ### The outer measure associated to a Stieltjes function -/
-
 
 open scoped Classical in
 /-- Length of an interval. This is the largest monotone function which correctly measures all

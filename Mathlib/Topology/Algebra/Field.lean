@@ -12,6 +12,9 @@ public import Mathlib.Topology.Algebra.GroupWithZero
 public import Mathlib.Topology.Algebra.Ring.Basic
 public import Mathlib.Topology.Order.LocalExtr
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topological fields
 
@@ -108,7 +111,6 @@ This section is about affine homeomorphisms from a topological field `𝕜` to i
 Technically it does not require `𝕜` to be a topological field, a topological ring that
 happens to be a field is enough.
 -/
-
 
 variable {𝕜 : Type*} [Field 𝕜] [TopologicalSpace 𝕜] [IsTopologicalRing 𝕜]
 

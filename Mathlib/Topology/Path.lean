@@ -114,9 +114,12 @@ theorem coe_toContinuousMap : ⇑γ.toContinuousMap = γ :=
   rfl
 
 @[simp]
-theorem range_coe : range ((↑) : Path x y → C(I, X)) = {f | f 0 = x ∧ f 1 = y} :=
+theorem range_toContinuousMap :
+    range (toContinuousMap : Path x y → C(I, X)) = {f | f 0 = x ∧ f 1 = y} :=
   Subset.antisymm (range_subset_iff.mpr fun γ ↦ ⟨γ.source, γ.target⟩) fun f ⟨hf₀, hf₁⟩ ↦
     ⟨⟨f, hf₀, hf₁⟩, rfl⟩
+
+@[deprecated (since := "2026-11-27")] alias range_coe := range_toContinuousMap
 
 /-- Any function `φ : Π (a : α), Path (x a) (y a)` can be seen as a function `α × I → X`. -/
 instance instHasUncurryPath {α : Type*} {x y : α → X} :
@@ -171,14 +174,13 @@ theorem symm_range {a b : X} (γ : Path a b) : range γ.symm = range γ :=
 
 /-! #### Space of paths -/
 
-
 open ContinuousMap
 
 /-- The following instance defines the topology on the path space to be induced from the
 compact-open topology on the space `C(I,X)` of continuous maps from `I` to `X`.
 -/
 instance instTopologicalSpace : TopologicalSpace (Path x y) :=
-  TopologicalSpace.induced ((↑) : _ → C(I, X)) ContinuousMap.compactOpen
+  TopologicalSpace.induced (toContinuousMap : _ → C(I, X)) ContinuousMap.compactOpen
 
 instance : ContinuousEval (Path x y) I X := .of_continuous_forget continuous_induced_dom
 
@@ -458,7 +460,6 @@ theorem _root_.Continuous.path_trans {f : Y → Path x y} {g : Y → Path y z} :
 theorem continuous_trans {x y z : X} : Continuous fun ρ : Path x y × Path y z => ρ.1.trans ρ.2 := by
   fun_prop
 
-
 /-! #### Product of paths -/
 section Prod
 
@@ -512,7 +513,6 @@ end Pi
 
 /-! #### Pointwise operations on paths in a topological (additive) group -/
 
-
 /-- Pointwise multiplication of paths in a topological group. -/
 @[to_additive /-- Pointwise addition of paths in a topological additive group. -/]
 protected def mul [Mul X] [ContinuousMul X] {a₁ b₁ a₂ b₂ : X} (γ₁ : Path a₁ b₁) (γ₂ : Path a₂ b₂) :
@@ -537,7 +537,6 @@ protected theorem inv_apply {a b : X} [Inv X] [ContinuousInv X] (γ : Path a b) 
     γ.inv t = (γ t)⁻¹ := rfl
 
 /-! #### Truncating a path -/
-
 
 /-- `γ.truncate t₀ t₁` is the path which follows the path `γ` on the time interval `[t₀, t₁]`
 and stays still otherwise. -/
@@ -614,7 +613,6 @@ theorem truncate_zero_one {a b : X} (γ : Path a b) :
   rw [truncate, coe_mk_mk, max_eq_left this.1, min_eq_left this.2, extend_extends']
 
 /-! #### Reparametrising a path -/
-
 
 /-- Given a path `γ` and a function `f : I → I` where `f 0 = 0` and `f 1 = 1`, `γ.reparam f` is the
 path defined by `γ ∘ f`.

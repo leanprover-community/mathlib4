@@ -20,6 +20,7 @@ In this file we construct the transfer homomorphism.
 - `transferCenterPow`: The transfer homomorphism `G →* center G`.
 
 ## Main results
+
 - `transferCenterPow_apply`:
   The transfer homomorphism `G →* center G` is given by `g ↦ g ^ (center G).index`.
 - `ker_transferSylow_isComplement'`: Burnside's transfer (or normal `p`-complement) theorem:
@@ -27,7 +28,6 @@ In this file we construct the transfer homomorphism.
 -/
 
 @[expose] public noncomputable section
-
 
 variable {G : Type*} [Group G] {H : Subgroup G} {A : Type*} [CommGroup A] (ϕ : H →* A)
 

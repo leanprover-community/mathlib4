@@ -8,10 +8,14 @@ module
 public import Mathlib.AlgebraicTopology.SimplexCategory.Truncated
 public import Mathlib.AlgebraicTopology.SimplicialSet.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Edges and "triangles" in truncated simplicial sets
 
 Given a `2`-truncated simplicial set `X`, we introduce two types:
+
 * Given `0`-simplices `x₀` and `x₁`, we define `Edge x₀ x₁`
   which is the type of `1`-simplices with faces `x₁` and `x₀` respectively;
 * Given `0`-simplices `x₀`, `x₁`, `x₂`, edges `e₀₁ : Edge x₀ x₁`, `e₁₂ : Edge x₁ x₂`,
@@ -107,7 +111,7 @@ lemma exists_of_simplex (s : X _⦋2⦌₂) :
     X.map (Hom.tr (SimplexCategory.const _ _ 2)).op s,
     .mk _ ?_ ?_, .mk _ ?_ ?_, .mk _ ?_ ?_, .mk s rfl rfl rfl, rfl⟩
   all_goals
-  · rw [← Functor.map_comp_apply, ← op_comp]
+    rw [← Functor.map_comp_apply, ← op_comp]
     apply congr_fun; congr
     decide
 

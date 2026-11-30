@@ -273,11 +273,11 @@ def prod (f : IntertwiningMap ρ σ) (g : IntertwiningMap ρ τ) : IntertwiningM
 
 @[simp]
 lemma fst_prod (f : IntertwiningMap ρ σ) (g : IntertwiningMap ρ τ) :
-    (fst A σ τ).comp (prod f g) = f := IntertwiningMap.ext <| LinearMap.fst_prod _ _
+    (fst A σ τ).comp (prod f g) = f := IntertwiningMap.ext <| LinearMap.fst_comp_prod _ _
 
 @[simp]
 lemma snd_prod (f : IntertwiningMap ρ σ) (g : IntertwiningMap ρ τ) :
-    (snd A σ τ).comp (prod f g) = g := IntertwiningMap.ext <| LinearMap.snd_prod _ _
+    (snd A σ τ).comp (prod f g) = g := IntertwiningMap.ext <| LinearMap.snd_comp_prod _ _
 
 lemma prod_comp (X : Type*) [AddCommMonoid X] [Module A X] {π : Representation A G X}
     (f : IntertwiningMap ρ σ) (g₁ : IntertwiningMap σ τ) (g₂ : IntertwiningMap σ π) :
@@ -386,13 +386,13 @@ def refl : Equiv ρ ρ where
 
 @[simp] lemma toIntertwiningMap_refl : (refl ρ).toIntertwiningMap = .id ρ := rfl
 
-@[simp] lemma toLinearMap_refl : (refl ρ).toLinearMap = LinearMap.id := rfl
+lemma toLinearMap_refl : (refl ρ).toLinearMap = LinearMap.id := rfl
 
 @[simp] lemma refl_apply (v : V) : refl ρ v = v := rfl
 
 @[simp] lemma coe_toIntertwiningMap : ⇑φ.toIntertwiningMap = φ := rfl
 
-@[simp] lemma coe_toLinearMap : ⇑φ.toLinearMap = φ := rfl
+lemma coe_toLinearMap : ⇑φ.toLinearMap = φ := rfl
 
 theorem toLinearEquiv_toLinearMap :
   φ.toLinearEquiv.toLinearMap = φ.toIntertwiningMap.toLinearMap := rfl
@@ -441,7 +441,6 @@ def trans (φ : Equiv ρ σ) (ψ : Equiv σ τ) : Equiv ρ τ where
 lemma toIntertwiningMap_trans (φ : Equiv ρ σ) (ψ : Equiv σ τ) :
     (φ.trans ψ).toIntertwiningMap = ψ.toIntertwiningMap.comp φ.toIntertwiningMap := rfl
 
-@[simp]
 lemma toLinearMap_trans (φ : Equiv ρ σ) (ψ : Equiv σ τ) :
     (trans φ ψ).toLinearMap = ψ.toLinearMap ∘ₗ φ.toLinearMap := rfl
 
@@ -622,7 +621,6 @@ noncomputable def equivAlgEnd :
     IntertwiningMap ρ ρ ≃ₐ[A] Module.End A[G] ρ.asModule :=
   AlgEquiv.ofLinearEquiv
     (equivLinearMapAsModule ρ ρ)
-    rfl
     (by intro f g; rfl)
 
 theorem isIntertwiningMap_of_mem_center (g : G) (hg : g ∈ Submonoid.center G) :
