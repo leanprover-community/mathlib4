@@ -43,10 +43,12 @@ namespace Counterexample
 open CategoryTheory.Abelian.Pseudoelement
 
 /-- `x` is given by `t ↦ (t, 2 * t)`. -/
+@[implicit_reducible]
 def x : Over (of ℤ ℚ ⊞ of ℤ ℚ) :=
   Over.mk (biprod.lift (𝟙 _) (2 • 𝟙 _))
 
 /-- `y` is given by `t ↦ (t, t)`. -/
+@[implicit_reducible]
 def y : Over (of ℤ ℚ ⊞ of ℤ ℚ) :=
   Over.mk (biprod.lift (𝟙 _) (𝟙 _))
 
@@ -69,7 +71,6 @@ theorem snd_x_pseudo_eq_snd_y : PseudoEqual _ (app biprod.snd x) (app biprod.snd
     refine ConcreteCategory.hom_ext _ _ fun a => ?_
     simp_rw [biprod.lift_snd]; rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- `x` is not pseudoequal to `y`. -/
 theorem x_not_pseudo_eq : ¬PseudoEqual _ x y := by
   intro h
