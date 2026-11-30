@@ -626,7 +626,7 @@ a functor out of `Set.Iic j` by using an arbitrary cocone. -/
 section
 unseal ξ
 
-/- To avoid running into transparency issue we have to provide a thin wrapper around the
+/- To avoid running into transparency issues we have to provide a thin wrapper around the
 `SmallObject.SuccStruct.ofCocone API`, with the correct prescribed types -/
 variable (hΛ : HasCardinalLT Λ κ)
 
@@ -812,14 +812,12 @@ a functor out of Λ. This is similar to the construction `ISeg.ξ`: the value at
 Functors constructed this way are going to be the chains that we use for the proof of
 [positselski2014], 4.5. -/
 @[implicit_reducible]
-def functor :
-    Λ ⥤ CostructuredArrow (isCardinalPresentable K κ).ι E.obj where
+def functor : Λ ⥤ CostructuredArrow (isCardinalPresentable K κ).ι E.obj where
   obj := S.ξ
   map {s t} f :=
     (S.ξObjIso s t (leOfHom f)).hom ≫
       (S.val (op t)).ξ.map (homOfLE (leOfHom f)) ≫
       (S.ξObjIso t t le_rfl).inv
-  map_id x := by simp
   map_comp {u v w} f g := by
     have e := (S.val (Opposite.op w)).ξ.map_comp
       (homOfLE (leOfHom f : ⟨u, by simpa using (leOfHom (f ≫ g))⟩ ≤ ⟨v, by simpa using leOfHom g⟩))
