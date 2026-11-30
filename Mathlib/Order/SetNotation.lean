@@ -144,11 +144,11 @@ theorem mem_sUnion {x : α} {S : Set (Set α)} : x ∈ ⋃₀ S ↔ ∃ t ∈ S,
   Iff.rfl
 
 @[deprecated iSup +typeChanged (since := "2026-11-29")]
-def iUnion (s : ι → Set α) : Set α :=
+abbrev iUnion (s : ι → Set α) : Set α :=
   iSup s
 
 @[deprecated iInf +typeChanged (since := "2026-11-29")]
-def iInter (s : ι → Set α) : Set α :=
+abbrev iInter (s : ι → Set α) : Set α :=
   iInf s
 
 /-- Indexed union of a family of sets -/
