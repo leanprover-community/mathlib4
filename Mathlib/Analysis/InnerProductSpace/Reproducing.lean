@@ -103,19 +103,17 @@ lemma ext {f g : H} (h : ∀ x, f x = g x) : f = g := DFunLike.ext _ _ h
 @[simp]
 lemma coeCLM_apply (f : H) : coeCLM 𝕜 f = f := rfl
 
-@[simp]
+-- Keep the next five lemmas out of `simp`: `H` is a variable, so their discrimination-tree keys
+-- `⇑0`, `⇑(f + g)`, `⇑(f - g)`, `⇑(-f)` and `⇑(c • f)` match such terms in every function-like
+-- type, and an attempt outside an RKHS fails only after an instance search.
 lemma coe_zero : ⇑(0 : H) = 0 := (coeCLM 𝕜).map_zero ..
 
-@[simp]
 lemma coe_add (f g : H) : ⇑(f + g) = f + g := (coeCLM 𝕜).map_add ..
 
-@[simp]
 lemma coe_sub (f g : H) : ⇑(f - g) = f - g := (coeCLM 𝕜).map_sub (M₂ := X → V) ..
 
-@[simp]
 lemma coe_neg (f : H) : ⇑(-f) = -f := (coeCLM 𝕜).map_neg (M₂ := X → V) ..
 
-@[simp]
 lemma coe_smul (f : H) (c : 𝕜) : ⇑(c • f) = c • f := (coeCLM 𝕜).map_smul ..
 
 variable (H) in
@@ -298,7 +296,7 @@ theorem mem_topologicalClosure_span_kerFun {ι : Type*} (x : ι → X) (L : (ι 
   -- `f` and its star-projection onto `K` agree on the points `x i`.
   have heval : (fun i ↦ f (x i)) = fun i ↦ K.starProjection f (x i) := by
     rw [funext_iff]
-    simpa [sub_eq_zero] using apply_eq_zero_of_mem_orthogonal_span_kerFun <|
+    simpa [sub_eq_zero, coe_sub] using apply_eq_zero_of_mem_orthogonal_span_kerFun <|
       orthogonal_le (le_topologicalClosure _) (K.sub_starProjection_mem_orthogonal f)
   -- by minimality `‖f‖ ≤ ‖K.starProjection f‖` and hence `f ∈ K`
   rw [K.mem_iff_norm_starProjection f]
@@ -581,7 +579,7 @@ lemma kernel_submodule (x y : X) :
 
 lemma kernel_orthogonal : kernel H₀ᗮ = kernel H - kernel H₀ := by
   ext
-  simp [kernel_submodule]
+  simp [kernel_submodule, coe_sub]
 
 end RKHSSubmodule
 
@@ -639,7 +637,7 @@ open ComplexOrder in
 theorem posSemidef_norm_sq_smul_kernel_sub_outerKernel (f : OfKernel K) :
     ((‖f‖ : 𝕜) ^ 2 • K - outerKernel 𝕜 f).PosSemidef := by
   by_cases hf : f = 0
-  · simp [hf, Matrix.PosSemidef.zero]
+  · simp [hf, Matrix.PosSemidef.zero, coe_zero]
   have hp : (‖f‖ ^ 2 : 𝕜) ≠ 0 := by simpa
   rw [← smul_inv_smul₀ hp (outerKernel 𝕜 f), ← smul_sub]
   refine Matrix.PosSemidef.smul ?_ (by simp)
