@@ -5,6 +5,7 @@ Authors: Xavier Roblot
 -/
 module
 
+public import Mathlib.FieldTheory.Galois.Quadratic
 public import Mathlib.NumberTheory.NumberField.Cyclotomic.Embeddings
 public import Mathlib.NumberTheory.NumberField.Units.Regulator
 
@@ -116,38 +117,19 @@ theorem units_rank_eq_units_rank [NumberField K] :
 
 section complexConj
 
-theorem exists_isConj [Algebra.IsAlgebraic ℚ K] (φ : K →+* ℂ) :
-    ∃ σ : K ≃ₐ[K⁺] K, IsConj φ σ :=
-  exists_isConj_of_isRamified <|
-    isRamified_iff.mpr ⟨IsTotallyComplex.isComplex _, IsTotallyReal.isReal _⟩
-
-/--
-All the conjugations of a CM-field over its maximal real subfield are the same.
--/
-theorem isConj_eq_isConj {φ ψ : K →+* ℂ} {σ τ : K ≃ₐ[K⁺] K}
-    (hφ : IsConj φ σ) (hψ : IsConj ψ τ) : σ = τ := by
-  have : Nat.card (K ≃ₐ[K⁺] K) = 2 :=
-    (IsQuadraticExtension.finrank_eq_two K⁺ K) ▸ IsGalois.card_aut_eq_finrank K⁺ K
-  rw [Nat.card_eq_two_iff' 1] at this
-  exact ExistsUnique.unique this
-    ((isConj_ne_one_iff hφ).mpr <| IsTotallyComplex.complexEmbedding_not_isReal φ)
-    ((isConj_ne_one_iff hψ).mpr <| IsTotallyComplex.complexEmbedding_not_isReal ψ)
-
-variable [Algebra.IsIntegral ℚ K]
-
 /--
 The complex conjugation of the CM-field `K`.
 -/
 noncomputable def complexConj : K ≃ₐ[K⁺] K :=
-  (exists_isConj K (Classical.choice (inferInstance : Nonempty _))).choose
+  IsQuadraticExtension.conj K⁺ K
 
 /--
 The complex conjugation is the conjugation of any complex embedding of a CM-field.
 -/
 theorem isConj_complexConj (φ : K →+* ℂ) : IsConj φ (complexConj K) := by
-  obtain ⟨σ, hσ⟩ := exists_isConj _ φ
-  have := (exists_isConj K (Classical.choice (inferInstance : Nonempty (K →+* ℂ)))).choose_spec
-  rwa [isConj_eq_isConj K hσ this] at hσ
+  ext x
+  refine (IsQuadraticExtension.map_conj_eq_star (fun x ↦ x.prop _) ?_ _).symm
+  exact isComplex_mk_iff.mp <| IsTotallyComplex.isComplex _
 
 @[simp]
 theorem complexEmbedding_complexConj (φ : K →+* ℂ) (x : K) :
@@ -161,15 +143,12 @@ theorem infinitePlace_complexConj (w : InfinitePlace K) (x : K) :
 
 @[simp]
 theorem complexConj_apply_apply (x : K) :
-    complexConj K (complexConj K x) = x := by
-  let φ : K →+* ℂ := Classical.choice (inferInstance : Nonempty _)
-  exact isConj_apply_apply (isConj_complexConj K φ) x
+    complexConj K (complexConj K x) = x :=
+  IsQuadraticExtension.conj_conj x
 
 theorem complexConj_ne_one :
     complexConj K ≠ (1 : K ≃ₐ[K⁺] K) :=
-  (isConj_ne_one_iff
-    (exists_isConj K (Classical.choice (inferInstance : Nonempty _))).choose_spec).mpr <|
-      IsTotallyComplex.complexEmbedding_not_isReal _
+  IsQuadraticExtension.conj_ne_one K⁺ K
 
 @[simp]
 theorem complexConj_apply_eq_self (x : K⁺) : complexConj K x = x := AlgEquiv.commutes _ x
@@ -179,16 +158,14 @@ The complex conjugation is an automorphism of degree `2`.
 -/
 theorem orderOf_complexConj :
     orderOf (complexConj K) = 2 :=
-  orderOf_eq_prime_iff.mpr ⟨by ext; simp, complexConj_ne_one K⟩
+  IsQuadraticExtension.orderOf_conj K⁺ K
 
 /--
 The complex conjugation generates the Galois group of `K/K⁺`.
 -/
 theorem zpowers_complexConj_eq_top :
-    Subgroup.zpowers (complexConj K) = ⊤ := by
-  refine Subgroup.eq_top_of_card_eq _ ?_
-  rw [Nat.card_zpowers, orderOf_complexConj, IsGalois.card_aut_eq_finrank,
-    IsQuadraticExtension.finrank_eq_two]
+    Subgroup.zpowers (complexConj K) = ⊤ :=
+  IsQuadraticExtension.zpowers_conj_eq_top K⁺ K
 
 /--
 An element of `K` is fixed by the complex conjugation iff it lies in `K⁺`.
@@ -196,21 +173,14 @@ An element of `K` is fixed by the complex conjugation iff it lies in `K⁺`.
 @[simp]
 theorem complexConj_eq_self_iff (x : K) :
     complexConj K x = x ↔ x ∈ K⁺ := by
-  convert (IntermediateField.mem_fixedField_iff (⊤ : Subgroup (K ≃ₐ[K⁺] K)) x).symm using 1
-  · rw [← zpowers_complexConj_eq_top, Subgroup.forall_mem_zpowers]
-    exact (MulAction.mem_fixedBy_zpowers_iff_mem_fixedBy (g := (complexConj K))).symm
-  · rw [IsGalois.fixedField_top, IntermediateField.mem_bot]
-    aesop
+  rw [complexConj, IsQuadraticExtension.conj_eq_self_iff, coe_algebraMap_ofSubsemiring,
+    Subtype.range_coe, SetLike.mem_coe]
 
-set_option backward.isDefEq.respectTransparency.types false in
 protected theorem RingOfIntegers.complexConj_eq_self_iff (x : 𝓞 K) :
     complexConj K x = x ↔ ∃ y : 𝓞 K⁺, algebraMap (𝓞 K⁺) K y = x := by
   rw [complexConj_eq_self_iff]
   refine ⟨fun h ↦ ?_, fun ⟨y, hy⟩ ↦ ?_⟩
-  · have : IsIntegral ℤ (⟨x, h⟩ : K⁺) := isIntegral_algebraMap_iff.mp x.isIntegral_coe
-    refine ⟨⟨⟨x, h⟩, this⟩, ?_⟩
-    rw [IsScalarTower.algebraMap_apply (𝓞 K⁺) K⁺, RingOfIntegers.map_mk]
-    rfl
+  · exact ⟨⟨⟨x, h⟩, isIntegral_algebraMap_iff.mp x.isIntegral_coe⟩, rfl⟩
   · rw [← hy, IsScalarTower.algebraMap_apply (𝓞 K⁺) K⁺]
     exact SetLike.coe_mem _
 
@@ -250,6 +220,24 @@ theorem ringOfIntegersComplexConj_eq_self_iff (x : 𝓞 K) :
   · rintro ⟨y, rfl⟩
     simp
 
+@[deprecated "This lemma was used to construct `complexConj` and is not needed anymore. \
+  Use `isConj_complexConj` instead." (since := "2026-11-30")]
+theorem exists_isConj [Algebra.IsAlgebraic ℚ K] (φ : K →+* ℂ) :
+    ∃ σ : K ≃ₐ[K⁺] K, IsConj φ σ :=
+  exists_isConj_of_isRamified <|
+    isRamified_iff.mpr ⟨IsTotallyComplex.isComplex _, IsTotallyReal.isReal _⟩
+
+@[deprecated "This lemma was used to construct `complexConj` and is not needed anymore. \
+  Use `isConj_complexConj` instead." (since := "2026-11-30")]
+theorem isConj_eq_isConj {φ ψ : K →+* ℂ} {σ τ : K ≃ₐ[K⁺] K}
+    (hφ : IsConj φ σ) (hψ : IsConj ψ τ) : σ = τ := by
+  have : Nat.card (K ≃ₐ[K⁺] K) = 2 :=
+    (IsQuadraticExtension.finrank_eq_two K⁺ K) ▸ IsGalois.card_aut_eq_finrank K⁺ K
+  rw [Nat.card_eq_two_iff' 1] at this
+  exact ExistsUnique.unique this
+    ((isConj_ne_one_iff hφ).mpr <| IsTotallyComplex.complexEmbedding_not_isReal φ)
+    ((isConj_ne_one_iff hψ).mpr <| IsTotallyComplex.complexEmbedding_not_isReal ψ)
+
 end complexConj
 
 section units
@@ -258,7 +246,7 @@ open NumberField.Units
 
 /--
 The complex conjugation as an isomorphism of the units of `K`. -/
-noncomputable abbrev unitsComplexConj [Algebra.IsIntegral ℚ K] : (𝓞 K)ˣ ≃* (𝓞 K)ˣ :=
+noncomputable abbrev unitsComplexConj : (𝓞 K)ˣ ≃* (𝓞 K)ˣ :=
   Units.mapEquiv <| RingOfIntegers.mapRingEquiv (complexConj K).toRingEquiv
 
 /--
@@ -272,7 +260,7 @@ theorem mem_realUnits_iff (u : (𝓞 K)ˣ) :
     u ∈ realUnits K ↔ ∃ v : (𝓞 K⁺)ˣ, algebraMap (𝓞 K⁺) (𝓞 K) v = u := by
   simp [realUnits, MonoidHom.mem_range, RingHom.toMonoidHom_eq_coe, Units.ext_iff]
 
-theorem unitsComplexConj_eq_self_iff [Algebra.IsIntegral ℚ K] (u : (𝓞 K)ˣ) :
+theorem unitsComplexConj_eq_self_iff (u : (𝓞 K)ˣ) :
     unitsComplexConj K u = u ↔ u ∈ realUnits K := by
   simp_rw [Units.ext_iff, mem_realUnits_iff, RingOfIntegers.ext_iff, Units.coe_mapEquiv,
     RingEquiv.coe_toMulEquiv, RingOfIntegers.mapRingEquiv_apply,
@@ -466,8 +454,6 @@ theorem eq_maximalRealSubfield (E : Subfield K) [IsTotallyReal E] [IsQuadraticEx
       rw [← SetLike.coe_set_eq, Subfield.coe_toIntermediateField] at h
       rw [← sup_eq_left, ← SetLike.coe_set_eq, h, IntermediateField.coe_bot]
       aesop
-  have : Algebra.IsAlgebraic (maximalRealSubfield K) K :=
-    Algebra.IsAlgebraic.tower_top (K := ℚ) (maximalRealSubfield K)
   have : IsTotallyReal K := (h' ▸ isTotallyReal_sup).ofRingEquiv Subring.topEquiv
   obtain w : InfinitePlace K := Classical.choice (inferInstance : Nonempty _)
   exact (not_isReal_iff_isComplex.mpr (IsTotallyComplex.isComplex w)) (IsTotallyReal.isReal w)
