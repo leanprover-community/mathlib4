@@ -11,10 +11,10 @@ public import Mathlib.Algebra.Module.Submodule.Ker
 public import Mathlib.Algebra.Module.ULift
 public import Mathlib.Algebra.Ring.CharZero
 public import Mathlib.Algebra.Ring.Subring.Basic
-public import Mathlib.Data.Int.CharZero
-public import Mathlib.Data.Nat.Cast.Order.Basic
 
 import Mathlib.Algebra.Ring.Hom.InjSurj
+import Mathlib.Data.Int.CharZero
+import Mathlib.Data.Nat.Cast.Order.Basic
 
 /-!
 # Further basic results about `Algebra`.
@@ -312,6 +312,13 @@ instance int_algebra_subsingleton : Subsingleton (Algebra ℤ R) :=
 lemma algebraMap_comp_intCast (R A : Type*) [CommRing R] [Ring A] [Algebra R A] :
     algebraMap R A ∘ Int.cast = Int.cast := by
   ext; simp
+
+/-- If all prime numbers are not units in `R`, then the only natural number that is a unit in `R`
+is `1`. -/
+@[simp]
+theorem isUnit_natCast_iff_eq_one [IsLocalHom (algebraMap ℤ R)] {n : ℕ} :
+    IsUnit (n : R) ↔ n = 1 := by
+  rw [← map_natCast (algebraMap ℤ R), isUnit_map_iff, Int.ofNat_isUnit, Nat.isUnit_iff]
 
 end Int
 
