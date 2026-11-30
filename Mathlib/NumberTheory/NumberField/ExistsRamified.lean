@@ -113,7 +113,6 @@ theorem iSup_inertia_primeSpectrum_eq_top :
     simp_rw [Subgroup.normal_iff_map_conj_eq, H, Subgroup.map_iSup]
     exact fun g ↦ (MulAction.toPerm g).iSup_congr fun P ↦ P.asIdeal.inertia_smul g
   let R : Subalgebra ℤ S := FixedPoints.subalgebra ℤ S H
-  have : Module.Finite ℤ R := inferInstanceAs (Module.Finite ℤ R.toSubmodule)
   suffices Algebra.Unramified ℤ R by
     rw [← fixingSubgroup_range_algebraMap G ℤ ℤ S ⊤, IsScalarTower.algebraMap_eq ℤ R S,
       RingHom.coe_comp, bijective_algebraMap_int_of_finite_of_unramified.surjective.range_comp,
