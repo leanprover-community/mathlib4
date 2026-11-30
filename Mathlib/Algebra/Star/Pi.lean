@@ -43,7 +43,7 @@ instance [∀ i, Mul (f i)] [∀ i, StarMul (f i)] : StarMul (∀ i, f i) where
 instance [∀ i, AddMonoid (f i)] [∀ i, StarAddMonoid (f i)] : StarAddMonoid (∀ i, f i) where
   star_add _ _ := funext fun _ => star_add _ _
 
-instance [∀ i, NonUnitalSemiring (f i)] [∀ i, StarRing (f i)] : StarRing (∀ i, f i)
+instance [∀ i, NonUnitalNonAssocSemiring (f i)] [∀ i, StarRing (f i)] : StarRing (∀ i, f i)
   where star_add _ _ := funext fun _ => star_add _ _
 
 instance {R : Type w} [∀ i, SMul R (f i)] [Star R] [∀ i, Star (f i)]
