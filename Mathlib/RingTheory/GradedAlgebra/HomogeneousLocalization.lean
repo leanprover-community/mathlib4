@@ -133,7 +133,7 @@ end Neg
 
 section SMul
 
-variable {𝒜 : ι → σ} (x : Submonoid A) {α : Type*} [SMul α A] [SMulMemClass σ α A]
+variable {𝒜 : ι → σ} (x : Submonoid A) {α : Type*} [SMul α A] [SMulMemClass σ α]
 
 instance : SMul α (NumDenSameDeg 𝒜 x) where
   smul m c := ⟨c.deg, m • c.num, c.den, c.den_mem⟩
@@ -318,7 +318,7 @@ end
 
 section SMul
 variable {𝒜 : ι → σ} (x : Submonoid A)
-variable {α : Type*} [SMul α A] [IsScalarTower α A A] [SMulMemClass σ α A]
+variable {α : Type*} [SMul α A] [IsScalarTower α A A] [SMulMemClass σ α]
 
 instance : SMul α (HomogeneousLocalization 𝒜 x) where
   smul m := Quotient.map' (m • ·) fun c1 c2 (h : Localization.mk _ _ = Localization.mk _ _) => by

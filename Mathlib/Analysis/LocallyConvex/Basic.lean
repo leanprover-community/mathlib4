@@ -288,7 +288,7 @@ protected theorem Balanced.convexHull (hs : Balanced 𝕜 s) : Balanced 𝕜 (co
   rw [smul_add, ← smul_comm u, ← smul_comm v]
   exact convex_convexHull 𝕜 s (hx a ha) (hy a ha) hu hv huv
 
-variable {S : Type*} [SetLike S E] [SMulMemClass S 𝕜 E]
+variable {S : Type*} [SetLike S E] [SMulMemClass S 𝕜]
 
 theorem Absorbent.eq_univ_of_smulMemClass {V : S} (hV : Absorbent 𝕜 (V : Set E)) :
     (V : Set E) = univ := by

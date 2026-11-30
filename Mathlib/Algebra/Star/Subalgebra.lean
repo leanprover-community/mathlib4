@@ -49,7 +49,7 @@ instance : PartialOrder (StarSubalgebra R A) := .ofSetLike (StarSubalgebra R A)
 `SMulMemClass` and `StarMemClass`. -/
 @[simps]
 def ofClass {S R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [StarRing R] [StarRing A]
-    [StarModule R A] [SetLike S A] [SubsemiringClass S A] [SMulMemClass S R A] [StarMemClass S A]
+    [StarModule R A] [SetLike S A] [SubsemiringClass S A] [SMulMemClass S R] [StarMemClass S A]
     (s : S) : StarSubalgebra R A where
   carrier := s
   add_mem' := add_mem
@@ -81,7 +81,7 @@ instance subsemiringClass : SubsemiringClass (StarSubalgebra R A) A where
   one_mem {s} := s.one_mem'
   zero_mem {s} := s.zero_mem'
 
-instance smulMemClass : SMulMemClass (StarSubalgebra R A) R A where
+instance smulMemClass : SMulMemClass (StarSubalgebra R A) R where
   smul_mem {s} r a (ha : a ∈ s.toSubalgebra) :=
     (SMulMemClass.smul_mem r ha : r • a ∈ s.toSubalgebra)
 

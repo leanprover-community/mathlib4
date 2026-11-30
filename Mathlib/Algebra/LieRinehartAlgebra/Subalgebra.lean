@@ -78,7 +78,7 @@ instance : AddSubgroupClass (LieRinehartSubalgebra A L) L where
   zero_mem L' := L'.zero_mem'
   neg_mem {L'} x hx := show -x ∈ L'.toSubmodule from neg_mem hx
 
-instance : SMulMemClass (LieRinehartSubalgebra A L) A L where
+instance : SMulMemClass (LieRinehartSubalgebra A L) A where
   smul_mem {s} := SMulMemClass.smul_mem (s := s.toSubmodule)
 
 variable {A L}
