@@ -11,6 +11,7 @@ public import Mathlib.RingTheory.RamificationInertia.Ramification
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Finsupp
 
 import Mathlib.Algebra.FiniteSupport.Basic
+import Mathlib.Algebra.GroupWithZero.Torsion
 
 /-!
 # Factorization of ideals and fractional ideals of Dedekind domains
@@ -24,10 +25,12 @@ Similarly, every nonzero fractional ideal `I` of a Dedekind domain `R` can be fa
 prove some of its properties. If `I = 0`, we define `val_v(I) = 0`.
 
 ## Main definitions
+
 - `FractionalIdeal.count` : The integer `val_v(I)` is the multiplicity of `v` in `I.num` minus the
   multiplicity of `v` in the ideal spanned by `I.den`. If `I = 0`, we set `val_v(I) = 0`.
 
 ## Main results
+
 - `Ideal.finite_factors` : Only finitely many maximal ideals of `R` divide a given nonzero ideal.
 - `Ideal.finprod_heightOneSpectrum_factorization` : The ideal `I` equals the finprod
   `∏_v v^(val_v(I))`, where `val_v(I)` denotes the multiplicity of `v` in the factorization of `I`
@@ -49,10 +52,12 @@ prove some of its properties. If `I = 0`, we define `val_v(I) = 0`.
   in an extension is the product of the primes over `p` to the power the ramification index.
 
 ## Implementation notes
+
 Since we are only interested in the factorization of nonzero fractional ideals, we define
 `val_v(0) = 0` so that every `val_v` is in `ℤ` and we can avoid having to use `WithTop ℤ`.
 
 ## Tags
+
 dedekind domain, fractional ideal, ideal, factorization
 -/
 
@@ -79,9 +84,9 @@ variable (P : Ideal R) [P.IsPrime] (I : Ideal R)
 @[simp]
 lemma count_normalizedFactors_eq_multiplicity :
     Multiset.count P (normalizedFactors I) = multiplicity P I := by
-  obtain rfl | hP := eq_or_ne P ⊥
-  · rw [← Submodule.zero_eq_bot, Multiset.count_eq_zero.mpr (zero_notMem_normalizedFactors _),
-      multiplicity_zero_left]
+  obtain rfl | hP := eq_or_ne P 0
+  · rw [multiplicity_zero_left, Multiset.count_eq_zero]
+    exact zero_notMem_normalizedFactors I
   rw [multiplicity_eq_count_normalizedFactors (prime_of_isPrime hP inferInstance).irreducible,
     normalize_eq]
 
@@ -93,13 +98,11 @@ lemma factorization_eq_multiplicity : factorization I P = multiplicity P I := by
 /-- The count of a prime ideal `P` in the factors of `Associates.mk I` is `multiplicity P I`. -/
 lemma count_associates_factors_eq_multiplicity :
     (Associates.mk P).count (Associates.mk I).factors = multiplicity P I := by
-  obtain rfl | hP := eq_or_ne P ⊥
-  · rw [← Submodule.zero_eq_bot, Associates.mk_zero, multiplicity_zero_left, Associates.count,
-      dite_eq_right fun h ↦ absurd h not_irreducible_zero, Pi.zero_apply]
+  obtain rfl | hP := eq_or_ne P 0
+  · rw [Associates.mk_zero, multiplicity_zero_left, Associates.count,
+      dite_eq_right not_irreducible_zero, Pi.zero_apply]
   obtain rfl | hI := eq_or_ne I 0
-  · rw [Associates.mk_zero, Associates.factors_zero, multiplicity_zero_right, Associates.count,
-      dite_eq_left (Associates.irreducible_mk.mpr (prime_of_isPrime hP inferInstance).irreducible)]
-    rfl
+  · rw [Associates.mk_zero, Associates.factors_zero, multiplicity_zero_right, Associates.count_top]
   rw [count_associates_factors_eq hI inferInstance hP, count_normalizedFactors_eq_multiplicity]
 
 end Ideal
@@ -132,6 +135,11 @@ theorem maxPowDividing_eq_pow_multiset_count (I : Ideal R) :
     maxPowDividing v I = v.asIdeal ^ Multiset.count v.asIdeal (normalizedFactors I) := by
   rw [maxPowDividing, Ideal.count_normalizedFactors_eq_multiplicity]
 
+theorem maxPowDividing_ne_one_iff {I : Ideal R} :
+    v.maxPowDividing I ≠ 1 ↔ v.asIdeal ∈ normalizedFactors I := by
+  rw [maxPowDividing_eq_pow_multiset_count, ne_eq, pow_eq_one_iff, Multiset.count_eq_zero,
+    not_or, not_not, and_iff_right_of_imp fun h ↦ (irreducible_of_normalized_factor _ h).ne_one]
+
 end IsDedekindDomain.HeightOneSpectrum
 
 /-- Only finitely many maximal ideals of `R` divide a given nonzero ideal. -/
@@ -139,8 +147,8 @@ theorem Ideal.finite_factors {I : Ideal R} (hI : I ≠ 0) :
     {v : HeightOneSpectrum R | v.asIdeal ∣ I}.Finite := by
   rw [← Set.finite_coe_iff, Set.coe_ofPred]
   have h_fin := fintypeSubtypeDvd I hI
-  refine
-    Finite.of_injective (fun v => (⟨(v : HeightOneSpectrum R).asIdeal, v.2⟩ : { x // x ∣ I })) ?_
+  refine Finite.of_injective
+    (fun v => (⟨(v : HeightOneSpectrum R).asIdeal, v.property⟩ : { x // x ∣ I })) ?_
   intro v w hvw
   exact Subtype.coe_injective (HeightOneSpectrum.ext (by simpa using hvw))
 
@@ -173,8 +181,7 @@ namespace Ideal
 @[fun_prop]
 theorem hasFiniteMulSupport (I : Ideal R) :
     HasFiniteMulSupport fun v : HeightOneSpectrum R ↦ v.maxPowDividing I :=
-  (hasFiniteSupport_multiplicity I).subset fun v hv h ↦ by
-    simp_all [mem_mulSupport, IsDedekindDomain.HeightOneSpectrum.maxPowDividing]
+  (hasFiniteSupport_multiplicity I).hasFiniteMulSupport_fun_pow asIdeal
 
 /-- For every ideal `I` of `R`, there are finitely many maximal ideals `v` such that
 `v ^ multiplicity v I`, regarded as a fractional ideal, is not `(1)`. -/
@@ -182,9 +189,8 @@ theorem hasFiniteMulSupport (I : Ideal R) :
 theorem hasFiniteMulSupport_zpow_multiplicity (I : Ideal R) :
     HasFiniteMulSupport fun v : HeightOneSpectrum R ↦ (v.asIdeal : FractionalIdeal R⁰ K) ^
       (multiplicity v.asIdeal I : ℤ) := by
-  rw [HasFiniteMulSupport, mulSupport]
-  simp_rw [Ne, zpow_natCast, ← FractionalIdeal.coeIdeal_pow, FractionalIdeal.coeIdeal_eq_one]
-  exact hasFiniteMulSupport I
+  simp_rw [zpow_natCast, ← FractionalIdeal.coeIdeal_pow]
+  exact (hasFiniteMulSupport I).comp (FractionalIdeal.coeIdeal_one _)
 
 /-- For every ideal `I` of `R`, there are finitely many maximal ideals `v` such that
 `v ^ (-multiplicity v I)` is not the unit ideal. -/
@@ -192,9 +198,7 @@ theorem hasFiniteMulSupport_zpow_multiplicity (I : Ideal R) :
 theorem hasFiniteMulSupport_zpow_neg_multiplicity (I : Ideal R) :
     HasFiniteMulSupport fun v : HeightOneSpectrum R ↦ (v.asIdeal : FractionalIdeal R⁰ K) ^
       (-(multiplicity v.asIdeal I : ℤ)) := by
-  rw [HasFiniteMulSupport, mulSupport]
-  simp_rw [zpow_neg, Ne, inv_eq_one]
-  exact hasFiniteMulSupport_zpow_multiplicity I
+  simpa [HasFiniteMulSupport] using hasFiniteMulSupport_zpow_multiplicity I
 
 /-- For every nonzero ideal `I` of `v`, there are finitely many maximal ideals `v` such that
 `v^(val_v(I))`, regarded as a fractional ideal, is not `(1)`. -/
@@ -219,6 +223,7 @@ theorem hasFiniteMulSupport_inv {I : Ideal R} (_hI : I ≠ 0) :
   simp_rw [count_associates_factors_eq_multiplicity]
   exact hasFiniteMulSupport_zpow_neg_multiplicity I
 
+@[deprecated "Only used by deprecated lemmas." (since := "2026-11-20")]
 private theorem pow_multiplicity_add_one_not_dvd_finprod (I : Ideal R) :
     ¬v.asIdeal ^ (multiplicity v.asIdeal I + 1) ∣
         ∏ᶠ v : HeightOneSpectrum R, v.maxPowDividing I := by
@@ -235,6 +240,7 @@ private theorem pow_multiplicity_add_one_not_dvd_finprod (I : Ideal R) :
 
 end Ideal
 
+@[deprecated "Only used by deprecated lemmas." (since := "2026-11-20")]
 theorem Associates.finprod_ne_zero (I : Ideal R) :
     Associates.mk (∏ᶠ v : HeightOneSpectrum R, v.maxPowDividing I) ≠ 0 := by
   classical
@@ -247,6 +253,7 @@ theorem Associates.finprod_ne_zero (I : Ideal R) :
 
 namespace Ideal
 
+@[deprecated "Only used by deprecated lemmas." (since := "2026-11-20")]
 private theorem multiplicity_finprod_maxPowDividing (I : Ideal R) :
     multiplicity v.asIdeal (∏ᶠ v : HeightOneSpectrum R, v.maxPowDividing I) =
       multiplicity v.asIdeal I := by
@@ -261,17 +268,16 @@ private theorem multiplicity_finprod_maxPowDividing (I : Ideal R) :
 /-- The ideal `I` equals the finprod `∏_v v^(val_v(I))`. -/
 theorem finprod_heightOneSpectrum_factorization {I : Ideal R} (hI : I ≠ 0) :
     ∏ᶠ v : HeightOneSpectrum R, v.maxPowDividing I = I := by
-  rw [← associated_iff_eq, ← Associates.mk_eq_mk_iff_associated]
-  apply Associates.eq_of_eq_counts
-  · apply Associates.finprod_ne_zero I
-  · apply Associates.mk_ne_zero.mpr hI
-  intro v hv
-  obtain ⟨J, hJv⟩ := Associates.exists_rep v
-  rw [← hJv, Associates.irreducible_mk] at hv
-  rw [← hJv]
-  have : J.IsPrime := Ideal.isPrime_of_prime (irreducible_iff_prime.mp hv)
-  rw [count_associates_factors_eq_multiplicity, count_associates_factors_eq_multiplicity]
-  exact multiplicity_finprod_maxPowDividing ⟨J, this, hv.ne_zero⟩ I
+  rw [finprod_eq_prod _ (hasFiniteMulSupport I),
+    Finset.prod_congr rfl fun v _ ↦ maxPowDividing_eq_pow_multiset_count v I,
+    ← Finset.prod_image (f := fun J ↦ J ^ Multiset.count J (normalizedFactors I))
+      asIdeal_injective.injOn, Finset.prod_congr _ fun _ _ ↦ rfl,
+    ← Finset.prod_multiset_count, prod_normalizedFactors_eq_self hI]
+  ext
+  simp only [Finset.mem_image, (hasFiniteMulSupport I).mem_toFinset, mem_mulSupport,
+    maxPowDividing_ne_one_iff, Multiset.mem_toFinset]
+  refine ⟨fun ⟨v, hv, h⟩ ↦ h ▸ hv, fun h ↦ ⟨⟨_, isPrime_of_prime (prime_of_normalized_factor _ h),
+    ne_zero_of_mem_normalizedFactors h⟩, h, rfl⟩⟩
 
 /-- For every nonzero ideal `I` of `v`, `v^(val_v(I) + 1)` does not divide `∏_v v^(val_v(I))`. -/
 @[deprecated finprod_heightOneSpectrum_factorization +typeChanged (since := "2026-11-12")]
@@ -736,11 +742,11 @@ lemma IsDedekindDomain.exists_sup_span_eq {I J : Ideal R} (hIJ : I ≤ J) (hI : 
       mul_right_comm _ p.asIdeal]
     refine mul_lt_mul_of_pos_left ?_ ?_
     · rw [Ideal.one_eq_top, lt_top_iff_ne_top]
-      exact p.2.ne_top
+      exact p.isPrime.ne_top
     · rw [Ideal.zero_eq_bot, bot_lt_iff_ne_bot, ← Ideal.zero_eq_bot,
         mul_ne_zero_iff, Finset.prod_ne_zero_iff]
-      exact ⟨hJ, fun x _ ↦ x.3⟩
-  choose! a ha ha' using fun p hps ↦ IsConcreteLE.exists_of_lt (this p hps)
+      exact ⟨hJ, fun x _ ↦ x.ne_bot⟩
+  choose! a ha ha' using fun p hps ↦ exists_mem_notMem_of_lt (this p hps)
   obtain ⟨K, hK⟩ : J ∣ Ideal.span {∑ p ∈ s, a p} := by
     rw [Ideal.dvd_iff_le, Ideal.span_singleton_le_iff_mem]
     exact sum_mem fun p hp ↦ Ideal.mul_le_left (ha p hp)
@@ -787,7 +793,7 @@ lemma IsDedekindDomain.exists_add_spanSingleton_mul_eq
     use x
     simpa [hb, ← mul_assoc, mul_add, mul_comm b (.spanSingleton _ _)] using congr(b * $e)
   subst hb'
-  have H : Ideal.span {c.den.1} * a.num ≤ c.num * Ideal.span {a.den.1} := by
+  have H : Ideal.span {c.den.val} * a.num ≤ c.num * Ideal.span {a.den.val} := by
     rw [← FractionalIdeal.coeIdeal_le_coeIdeal K]
     simp only [FractionalIdeal.coeIdeal_mul, FractionalIdeal.coeIdeal_span_singleton, ←
       FractionalIdeal.den_mul_self_eq_num']
@@ -795,9 +801,9 @@ lemma IsDedekindDomain.exists_add_spanSingleton_mul_eq
     gcongr
   obtain ⟨x, hx⟩ := exists_sup_span_eq H
     (by simpa using FractionalIdeal.num_eq_zero_iff.not.mpr ha)
-  refine ⟨algebraMap R K x / algebraMap R K (a.den.1 * c.den.1), ?_⟩
+  refine ⟨algebraMap R K x / algebraMap R K (a.den.val * c.den.val), ?_⟩
   refine mul_left_injective₀ (b := .spanSingleton _
-    (algebraMap R K (a.den.1 * c.den.1))) ?_ ?_
+    (algebraMap R K (a.den.val * c.den.val))) ?_ ?_
   · simp
   · simp only [map_mul (algebraMap R K), mul_one, add_mul,
       ← map_mul (FractionalIdeal.spanSingleton R⁰),
@@ -819,7 +825,7 @@ theorem ClassGroup.exists_mk0_eq_and_isCoprime (C : ClassGroup R) {J : Ideal R} 
     exact ⟨I, rfl, by simp⟩
   obtain ⟨I₀, hI₀⟩ := mk0_surjective C⁻¹
   have hI₀_nz := nonZeroDivisors.coe_ne_zero I₀
-  obtain ⟨a, ha⟩ := exists_sup_span_eq (Ideal.mul_le_left : I₀.1 * J ≤ I₀) (mul_ne_zero hI₀_nz hJ)
+  obtain ⟨a, ha⟩ := exists_sup_span_eq (Ideal.mul_le_left : I₀.val * J ≤ I₀) (mul_ne_zero hI₀_nz hJ)
   have ha₀ : a ≠ 0 := by
     intro rfl
     exact hJ_ne (mul_left_cancel₀ hI₀_nz (by simpa using ha))
@@ -952,7 +958,7 @@ theorem Ideal.map_algebraMap_eq_finsetProd_pow {p : Ideal S} [p.IsMaximal] (hp :
     ← Finset.prod_set_coe]
   · let _ : Fintype {v : HeightOneSpectrum R // v.asIdeal ∣ map (algebraMap S R) p} := hF
     refine Fintype.prod_equiv (equivPrimesOver _ hp) _ _ fun ⟨v, _⟩ ↦ ?_
-    have : v.asIdeal.LiesOver p := by rwa [Ideal.liesOver_iff_dvd_map v.2.ne_top]
+    have : v.asIdeal.LiesOver p := by rwa [Ideal.liesOver_iff_dvd_map v.isPrime.ne_top]
     simp [maxPowDividing_eq_pow_multiset_count, ramificationIdx_eq_factors_count p v h]
   · intro v hv
     simpa [maxPowDividing, Function.mem_mulSupport, IsPrime.ne_top _,
