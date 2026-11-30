@@ -67,18 +67,14 @@ section
 
 You should extend this class when you extend `SupBotHom`. -/
 class SupBotHomClass (F α β : Type*) [Max α] [Max β] [Bot α] [Bot β] [FunLike F α β] : Prop
-  extends SupHomClass F α β where
-  /-- A `SupBotHomClass` morphism preserves the bottom element. -/
-  map_bot (f : F) : f ⊥ = ⊥
+  extends SupHomClass F α β, BotHomClass F α β where
 
 /-- `InfTopHomClass F α β` states that `F` is a type of finitary infimum-preserving morphisms.
 
 You should extend this class when you extend `SupBotHom`. -/
 @[to_dual]
 class InfTopHomClass (F α β : Type*) [Min α] [Min β] [Top α] [Top β] [FunLike F α β] : Prop
-  extends InfHomClass F α β where
-  /-- An `InfTopHomClass` morphism preserves the top element. -/
-  map_top (f : F) : f ⊤ = ⊤
+  extends InfHomClass F α β, TopHomClass F α β where
 
 /-- `BoundedLatticeHomClass F α β` states that `F` is a type of bounded lattice morphisms.
 
@@ -102,12 +98,6 @@ variable [FunLike F α β]
 
 -- See note [lower instance priority]
 @[to_dual]
-instance (priority := 100) SupBotHomClass.toBotHomClass [Max α] [Max β] [Bot α]
-    [Bot β] [SupBotHomClass F α β] : BotHomClass F α β :=
-  { ‹SupBotHomClass F α β› with }
-
--- See note [lower instance priority]
-@[to_dual]
 instance (priority := 100) BoundedLatticeHomClass.toSupBotHomClass [Lattice α] [Lattice β]
     [BoundedOrder α] [BoundedOrder β] [BoundedLatticeHomClass F α β] :
     SupBotHomClass F α β :=
@@ -118,6 +108,11 @@ instance (priority := 100) BoundedLatticeHomClass.toBoundedOrderHomClass [Lattic
     [Lattice β] [BoundedOrder α] [BoundedOrder β] [BoundedLatticeHomClass F α β] :
     BoundedOrderHomClass F α β :=
 { show OrderHomClass F α β from inferInstance, ‹BoundedLatticeHomClass F α β› with }
+
+/-- Turn a bundled morphism with a `SupBotHomClass` instance into a `SupBotHom`. -/
+@[to_dual /-- Turn a bundled morphism with an `InfTopHomClass` instance into n `InfTopHom`. -/]
+def SupBotHom.ofClass [Max α] [Max β] [Bot α] [Bot β] [SupBotHomClass F α β] (f : F) :
+    SupBotHom α β := ⟨f, map_bot f⟩
 
 /-- Turn a bundled morphism with a `BoundedLatticeHomClass` instance into a `BoundedLatticeHom`. -/
 def BoundedLatticeHom.ofClass [Lattice α] [Lattice β] [BoundedOrder α] [BoundedOrder β]
@@ -185,10 +180,6 @@ end BooleanAlgebra
 
 variable [FunLike F α β]
 
-@[to_dual]
-instance [Max α] [Max β] [Bot α] [Bot β] [SupBotHomClass F α β] : CoeTC F (SupBotHom α β) :=
-  ⟨fun f => ⟨f, map_bot f⟩⟩
-
 /-! ### Finitary supremum homomorphisms -/
 
 namespace SupBotHom
@@ -222,6 +213,9 @@ lemma toFun_eq_coe (f : SupBotHom α β) : f.toFun = f := rfl
 @[to_dual (attr := ext)]
 theorem ext {f g : SupBotHom α β} (h : ∀ a, f a = g a) : f = g :=
   DFunLike.ext f g h
+
+@[to_dual (attr := simp)]
+protected lemma coe_ofClass [SupBotHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
 
 /-- Copy of a `SupBotHom` with a new `toFun` equal to the old one. Useful to fix definitional
 equalities. -/
@@ -569,6 +563,17 @@ theorem symm_dual_comp (g : BoundedLatticeHom βᵒᵈ γᵒᵈ) (f : BoundedLat
 end BoundedLatticeHom
 
 namespace OrderIso
+
+set_option linter.translate.warnInvalid false in
+/-- Reinterpret an order isomorphism as a finitary supremum-preserving homomorphismm. -/
+@[to_dual /-- Reinterpret an order isomorphism as a finitary infimum-preserving homomorphismm. -/]
+def toSupBotHom [SemilatticeSup α] [OrderBot α] [SemilatticeSup β] [OrderBot β] (f : α ≃o β) :
+    SupBotHom α β :=
+  .ofClass f
+
+@[to_dual (attr := simp)]
+lemma coe_toSupBotHom [SemilatticeSup α] [OrderBot α] [SemilatticeSup β] [OrderBot β] (f : α ≃o β) :
+    ⇑f.toSupBotHom = f := rfl
 
 /-- Reinterpret an order isomorphism as a bounded lattice homomorphism. -/
 def toBoundedLatticeHom [Lattice α] [BoundedOrder α] [Lattice β] [BoundedOrder β] (f : α ≃o β) :
