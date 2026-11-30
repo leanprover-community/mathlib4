@@ -573,6 +573,10 @@ example {r : ℝ≥0∞} (hr : 0 < r) : (0 : EReal) < r := by positivity
 example {r : ℝ≥0} : 0 ≤ ((r : ℝ) : EReal) := by positivity
 example {r : ℝ≥0} : 0 < ((r + 1 : ℝ) : EReal) := by positivity
 
+example {x : ℝ} (hx : x ≠ 0) : (x : ℂ) ≠ 0 := by positivity
+example : (Real.pi : ℂ) ≠ 0 := by positivity
+example (z : UpperHalfPlane) : (z : ℂ) ≠ 0 := by positivity
+
 end Coercions
 
 /- ## Integrals -/
