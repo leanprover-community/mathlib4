@@ -1,6 +1,5 @@
 module -- shake: keep-all -- deprecated_module: ignore
 
-public import Mathlib.Tactic.SimpWhy
 public import Std
 public import Batteries
 public import Mathlib.Algebra.AddConstMap.Basic
@@ -7949,11 +7948,13 @@ public import Mathlib.Tactic.Setm
 public import Mathlib.Tactic.SimpIntro
 public import Mathlib.Tactic.SimpLibraryNote
 public import Mathlib.Tactic.SimpRw
+public import Mathlib.Tactic.SimpWhy
 public import Mathlib.Tactic.Simproc.Divisors
 public import Mathlib.Tactic.Simproc.ExistsAndEq
 public import Mathlib.Tactic.Simproc.Factors
 public import Mathlib.Tactic.Simproc.FinsetInterval
 public import Mathlib.Tactic.Simproc.IsIndecomposable
+public import Mathlib.Tactic.Simproc.LiteralUniv
 public import Mathlib.Tactic.Simproc.VecPerm
 public import Mathlib.Tactic.Simps
 public import Mathlib.Tactic.Simps.Basic
