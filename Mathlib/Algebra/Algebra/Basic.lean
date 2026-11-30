@@ -11,10 +11,10 @@ public import Mathlib.Algebra.Module.Submodule.Ker
 public import Mathlib.Algebra.Module.ULift
 public import Mathlib.Algebra.Ring.CharZero
 public import Mathlib.Algebra.Ring.Subring.Basic
-public import Mathlib.Data.Int.CharZero
-public import Mathlib.Data.Nat.Cast.Order.Basic
 
 import Mathlib.Algebra.Ring.Hom.InjSurj
+import Mathlib.Data.Int.CharZero
+import Mathlib.Data.Nat.Cast.Order.Basic
 
 /-!
 # Further basic results about `Algebra`.
@@ -127,7 +127,7 @@ variable {S : Type*} [Semiring S] [Algebra R S]
 
 theorem mem_algebraMapSubmonoid_of_mem {M : Submonoid R}
     (x : M) : algebraMap R S x ∈ algebraMapSubmonoid S M :=
-  Set.mem_image_of_mem (algebraMap R S) x.2
+  Set.mem_image_of_mem (algebraMap R S) x.property
 
 @[simp]
 lemma algebraMapSubmonoid_self (M : Submonoid R) : Algebra.algebraMapSubmonoid R M = M :=
@@ -186,7 +186,7 @@ instance {R : Type*} [Ring R] : Algebra (Subring.center R) R where
     map_mul' _ _ := rfl
     map_zero' := rfl
     map_add' _ _ := rfl }
-  commutes' r x := (Subring.mem_center_iff.1 r.2 x).symm
+  commutes' r x := (Subring.mem_center_iff.1 r.property x).symm
   smul_def' _ _ := rfl
 
 end Ring
@@ -312,6 +312,13 @@ instance int_algebra_subsingleton : Subsingleton (Algebra ℤ R) :=
 lemma algebraMap_comp_intCast (R A : Type*) [CommRing R] [Ring A] [Algebra R A] :
     algebraMap R A ∘ Int.cast = Int.cast := by
   ext; simp
+
+/-- If all prime numbers are not units in `R`, then the only natural number that is a unit in `R`
+is `1`. -/
+@[simp]
+theorem isUnit_natCast_iff_eq_one [IsLocalHom (algebraMap ℤ R)] {n : ℕ} :
+    IsUnit (n : R) ↔ n = 1 := by
+  rw [← map_natCast (algebraMap ℤ R), isUnit_map_iff, Int.ofNat_isUnit, Nat.isUnit_iff]
 
 end Int
 

@@ -20,7 +20,7 @@ $$ G = ⋃_{i = 1}^n C_i g_i. $$
 * `Subgroup.exists_finiteIndex_of_leftCoset_cover`
   at least one subgroup $C_i$ has finite index in $G$.
 
-* `Subgroup.leftCoset_cover_filter_FiniteIndex`
+* `Subgroup.leftCoset_cover_filter_finiteIndex`
   the cosets of subgroups of infinite index may be omitted from the covering.
 
 * `Subgroup.exists_index_le_card_of_leftCoset_cover` :
@@ -44,7 +44,6 @@ set of all minimal polynomials (not proved here).
 [1] [Neumann-1954], *Groups Covered By Permutable Subsets*, Lemma 4.1
 [2] <https://mathoverflow.net/a/17398/3332>
 [3] <http://alpha.math.uga.edu/~pete/Neumann54.pdf>
-
 -/
 
 public section
@@ -58,7 +57,7 @@ variable {G : Type*} [Group G]
 section leftCoset_cover_const
 
 @[to_additive]
-theorem exists_leftTransversal_of_FiniteIndex
+theorem exists_leftTransversal_of_finiteIndex
     {D H : Subgroup G} [D.FiniteIndex] (hD_le_H : D ≤ H) :
     ∃ t : Finset H,
       IsComplement (t : Set H) (D.subgroupOf H) ∧
@@ -72,8 +71,11 @@ theorem exists_leftTransversal_of_FiniteIndex
   · rintro ⟨⟨y, hy⟩, -, d, h, rfl⟩
     exact H.mul_mem hy (hD_le_H h)
   · intro hx
-    exact ⟨_, (ht.1.toLeftFun ⟨x, hx⟩).2, _,
+    exact ⟨_, (ht.1.toLeftFun ⟨x, hx⟩).property, _,
       ht.1.inv_toLeftFun_mul_mem ⟨x, hx⟩, mul_inv_cancel_left _ _⟩
+
+@[to_additive (attr := deprecated (since := "2026-10-27"))]
+alias exists_leftTransversal_of_FiniteIndex := exists_leftTransversal_of_finiteIndex
 
 variable {ι : Type*} {s : Finset ι} {H : Subgroup G} {g : ι → G}
 
@@ -184,7 +186,7 @@ theorem exists_finiteIndex_of_leftCoset_cover_aux [DecidableEq (Subgroup G)]
     -- If `G` is the union of the cosets of `H k` in the new covering, we are done.
     by_cases hcovers' : ⋃ i ∈ Finset.filter (K · = K k) Finset.univ, f i • (K i : Set G) = Set.univ
     · rw [Set.iUnion₂_congr fun i hi => by rw [(Finset.mem_filter.mp hi).right]] at hcovers'
-      exact ⟨k.1, Finset.mem_of_mem_filter k.1.1 k.1.2, hK k,
+      exact ⟨k.1, Finset.mem_of_mem_filter k.1.val k.1.property, hK k,
         finiteIndex_of_leftCoset_cover_const hcovers'⟩
     -- Otherwise, by the induction hypothesis, one of the subgroups `H k ≠ H j` has finite index.
     have hn' : (Finset.univ.image K).card < n := hn ▸ by
@@ -193,7 +195,7 @@ theorem exists_finiteIndex_of_leftCoset_cover_aux [DecidableEq (Subgroup G)]
       rw [mem_image_univ_iff_mem_range, Set.mem_range]
       exact fun ⟨k, hk⟩ => hk ▸ hK' k
     have ⟨k', hk'⟩ := ih _ hn' hcovers k (Finset.mem_univ k) hcovers' rfl
-    exact ⟨k'.1.1, Finset.mem_of_mem_filter k'.1.1 k'.1.2, hK k', hk'.2.2⟩
+    exact ⟨k'.1.val, Finset.mem_of_mem_filter k'.1.val k'.1.property, hK k', hk'.2.2⟩
 
 /-- Let the group `G` be the union of finitely many left cosets `g i • H i`.
 Then at least one subgroup `H i` has finite index in `G`. -/
@@ -212,9 +214,9 @@ theorem exists_finiteIndex_of_leftCoset_cover : ∃ k ∈ s, (H k).FiniteIndex :
       exists_finiteIndex_of_leftCoset_cover_aux hcovers j hj hcovers'
     exact ⟨i, hi, hfi⟩
 
--- Auxiliary to `leftCoset_cover_filter_FiniteIndex` and `one_le_sum_inv_index_of_leftCoset_cover`.
+-- Auxiliary to `leftCoset_cover_filter_finiteIndex` and `one_le_sum_inv_index_of_leftCoset_cover`.
 @[to_additive]
-theorem leftCoset_cover_filter_FiniteIndex_aux
+theorem leftCoset_cover_filter_finiteIndex_aux
     [DecidablePred (FiniteIndex : Subgroup G → Prop)] :
     (⋃ k ∈ s.filter (fun i => (H i).FiniteIndex), g k • (H k : Set G) = Set.univ) ∧
       (1 ≤ ∑ i ∈ s, ((H i).index : ℚ)⁻¹) ∧
@@ -228,9 +230,9 @@ theorem leftCoset_cover_filter_FiniteIndex_aux
     iInf₂_le i (Finset.mem_filter.mpr ⟨hi, hfi⟩)
   -- Each subgroup of finite index in the covering is the union of finitely many cosets of `D`.
   choose t ht using fun i hi hfi =>
-    exists_leftTransversal_of_FiniteIndex (H := H i) (hD_le hi hfi)
+    exists_leftTransversal_of_finiteIndex (H := H i) (hD_le hi hfi)
   -- We construct a cover of `G` by the cosets of subgroups of infinite index and of `D`.
-  let κ := (i : s) × { x // x ∈ if h : (H i.1).FiniteIndex then t i.1 i.2 h else {1} }
+  let κ := (i : s) × { x // x ∈ if h : (H i.val).FiniteIndex then t i.val i.property h else {1} }
   let f (k : κ) : G := g k.1 * k.2.val
   let K (k : κ) : Subgroup G := if (H k.1).FiniteIndex then D else H k.1
   have hcovers' : ⋃ k ∈ Finset.univ, f k • (K k : Set G) = Set.univ := by
@@ -245,7 +247,7 @@ theorem leftCoset_cover_filter_FiniteIndex_aux
         simp [Set.iUnion_subtype, f, K, hfi]
   -- There is at least one coset of a subgroup of finite index in the original covering.
   -- Therefore a coset of `D` occurs in the new covering.
-  have ⟨k, hkfi, hk⟩ : ∃ k, (H k.1.1).FiniteIndex ∧ K k = D :=
+  have ⟨k, hkfi, hk⟩ : ∃ k, (H k.1.val).FiniteIndex ∧ K k = D :=
     have ⟨j, hj, hjfi⟩ := exists_finiteIndex_of_leftCoset_cover hcovers
     have ⟨x, hx⟩ : (t j hj hjfi).Nonempty := Finset.nonempty_coe_sort.mp
       (ht j hj hjfi).1.leftQuotientEquiv.symm.nonempty
@@ -257,7 +259,7 @@ theorem leftCoset_cover_filter_FiniteIndex_aux
     by_contra! h
     obtain ⟨i, -, hi⟩ :=
       exists_finiteIndex_of_leftCoset_cover_aux hcovers' k (Finset.mem_univ k) h
-    by_cases hfi : (H i.1.1).FiniteIndex <;> simp [K, hfi, hkfi] at hi
+    by_cases hfi : (H i.1.val).FiniteIndex <;> simp [K, hfi, hkfi] at hi
   -- The result follows by restoring the original cosets of subgroups of finite index
   -- from the cosets of `D` into which they have been decomposed.
   have hHD (i) : ¬(H i).FiniteIndex → H i ≠ D := fun hfi hD' => (hD' ▸ hfi) hD
@@ -268,9 +270,9 @@ theorem leftCoset_cover_filter_FiniteIndex_aux
       Finset.sum_sigma, Finset.sum_coe_sort_eq_attach]
     refine Finset.sum_congr rfl fun i _ => ?_
     by_cases hfi : (H i).FiniteIndex
-    · rw [← relIndex_mul_index (hD_le i.2 hfi), Nat.cast_mul, mul_comm,
+    · rw [← relIndex_mul_index (hD_le i.property hfi), Nat.cast_mul, mul_comm,
         mul_inv_cancel_right₀ (Nat.cast_ne_zero.mpr hfi.index_ne_zero)]
-      simpa [K, hfi] using! (ht i.1 i.2 hfi).1.card_left
+      simpa [K, hfi] using! (ht i.val i.property hfi).1.card_left
     · rw [of_not_not (FiniteIndex.mk.mt hfi), Nat.cast_zero, inv_zero, zero_mul]
       simpa [K, hfi] using! hHD i hfi
   refine ⟨?_, ?_, ?_⟩
@@ -293,7 +295,7 @@ theorem leftCoset_cover_filter_FiniteIndex_aux
     -- We know the `f k • K k` are pairwise disjoint and need to prove that the `g i • H i` are.
     rw [Set.mem_ofPred_eq] at hi hj
     have hk' (i) (hi : i ∈ s ∧ (H i).FiniteIndex) (hi' : c ≤ g i • (H i : Set G)) :
-        ∃ (k : κ), k.1.1 = i ∧ K k = D ∧ x ∈ f k • (D : Set G) := by
+        ∃ (k : κ), k.1.val = i ∧ K k = D ∧ x ∈ f k • (D : Set G) := by
       rw [← (ht i hi.1 hi.2).2] at hi'
       suffices ∃ r : H i, r ∈ t i hi.1 hi.2 ∧ x ∈ (g i * r) • (D : Set G) by
         have ⟨r, hr, hxr⟩ := this
@@ -309,14 +311,20 @@ theorem leftCoset_cover_filter_FiniteIndex_aux
       (ne_of_apply_ne Sigma.fst (ne_of_apply_ne Subtype.val (hik₁ ▸ hjk₂ ▸ hij)))
       hxk₁ hxk₂
 
+@[to_additive (attr := deprecated (since := "2026-10-27"))]
+alias leftCoset_cover_filter_FiniteIndex_aux := leftCoset_cover_filter_finiteIndex_aux
+
 /-- Let the group `G` be the union of finitely many left cosets `g i • H i`.
 Then the cosets of subgroups of infinite index may be omitted from the covering. -/
 @[to_additive /-- Let the additive group `G` be the union of finitely many left cosets `g i +ᵥ H i`.
 Then the cosets of additive subgroups of infinite index may be omitted from the covering. -/]
-theorem leftCoset_cover_filter_FiniteIndex
+theorem leftCoset_cover_filter_finiteIndex
     [DecidablePred (FiniteIndex : Subgroup G → Prop)] :
     ⋃ k ∈ s.filter (fun i => (H i).FiniteIndex), g k • (H k : Set G) = Set.univ :=
-  (leftCoset_cover_filter_FiniteIndex_aux hcovers).1
+  (leftCoset_cover_filter_finiteIndex_aux hcovers).1
+
+@[to_additive (attr := deprecated (since := "2026-10-27"))]
+alias leftCoset_cover_filter_FiniteIndex := leftCoset_cover_filter_finiteIndex
 
 /-- Let the group `G` be the union of finitely many left cosets `g i • H i`. Then the
 sum of the inverses of the indexes of the subgroups `H i` is greater than or equal to 1. -/
@@ -326,7 +334,7 @@ additive subgroups `H i` is greater than or equal to 1. -/]
 theorem one_le_sum_inv_index_of_leftCoset_cover :
     1 ≤ ∑ i ∈ s, ((H i).index : ℚ)⁻¹ :=
   have := Classical.decPred (FiniteIndex : Subgroup G → Prop)
-  (leftCoset_cover_filter_FiniteIndex_aux hcovers).2.1
+  (leftCoset_cover_filter_finiteIndex_aux hcovers).2.1
 
 /-- Let the group `G` be the union of finitely many left cosets `g i • H i`.
 If the sum of the inverses of the indexes of the subgroups `H i` is equal to 1,
@@ -339,7 +347,7 @@ theorem pairwiseDisjoint_leftCoset_cover_of_sum_inv_index_eq_one
     ∑ i ∈ s, ((H i).index : ℚ)⁻¹ = 1 →
       Set.PairwiseDisjoint (s.filter (fun i => (H i).FiniteIndex))
         (fun i ↦ g i • (H i : Set G)) :=
-  (leftCoset_cover_filter_FiniteIndex_aux hcovers).2.2
+  (leftCoset_cover_filter_finiteIndex_aux hcovers).2.2
 
 /-- B. H. Neumann Lemma :
 If a finite family of cosets of subgroups covers the group, then at least one

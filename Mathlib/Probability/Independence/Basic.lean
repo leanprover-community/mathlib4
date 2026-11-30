@@ -70,8 +70,7 @@ when defining `μ` in the example above, the measurable space used is the last o
 
 ## References
 
-* Williams, David. Probability with martingales. Cambridge university press, 1991.
-  Part A, Chapter 4.
+* [D. Williams, *Probability with martingales*][williams1991], Part A, Chapter 4.
 -/
 
 @[expose] public section
@@ -634,7 +633,6 @@ end IndepSet
 section IndepFun
 
 /-! ### Independence of random variables
-
 -/
 
 
@@ -840,7 +838,7 @@ lemma iIndepFun_iff_finset : iIndepFun f μ ↔ ∀ s : Finset ι, iIndepFun (s.
     intro s f hs
     have : ⋂ i ∈ s, f i = ⋂ i : s, f i := by ext; simp
     rw [← Finset.prod_coe_sort, this]
-    exact (h s).meas_iInter fun i ↦ hs i i.2
+    exact (h s).meas_iInter fun i ↦ hs i i.property
 
 alias ⟨iIndepFun.restrict, _⟩ := iIndepFun_iff_finset
 

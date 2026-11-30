@@ -424,8 +424,8 @@ protected lemma zero (h : IsEllipticSequence W) (two : W 2 ∈ R⁰) : W 0 = 0 :
 
 /-- An elliptic sequence is an odd function. -/
 protected lemma neg (h : IsEllipticSequence W) (one : W 1 ∈ R⁰) (two : W 2 ∈ R⁰) : W.Odd := by
-  refine fun m ↦ eq_neg_of_add_eq_zero_left ?_
-  rcases m.even_or_odd' with ⟨m, rfl | rfl⟩ <;> apply pow_mem (mul_mem one two) 3 |>.right <;>
+  refine fun n ↦ eq_neg_of_add_eq_zero_left ?_
+  rcases n.even_or_odd' with ⟨m, rfl | rfl⟩ <;> apply pow_mem (mul_mem one two) 3 |>.right <;>
   grind only [rel, h (1 - m) (1 + m) 2, h (1 + m) (1 - m) 2, h (-m) (m + 1) 1, h (1 + m) (-m) 1]
 
 lemma isEllipticNet (h : IsEllipticSequence W) (one : W 1 ∈ R⁰) (two : W 2 ∈ R⁰) :
@@ -614,8 +614,8 @@ lemma preComplEDS₂_four : preComplEDS₂ b c d 4 = c ^ 2 * preNormEDS (b ^ 4) 
   simp [preComplEDS₂, Int.odd_iff]
 
 @[simp]
-lemma preComplEDS₂_neg (k : ℤ) : preComplEDS₂ b c d (-k) = -(preNormEDS (b ^ 4) c d (k + 1) ^ 2 *
-    preNormEDS (b ^ 4) c d (k - 2) * if Even k then 1 else b) := by
+lemma preComplEDS₂_neg (k : ℤ) : preComplEDS₂ b c d (-k) = -preNormEDS (b ^ 4) c d (k - 2) *
+    preNormEDS (b ^ 4) c d (k + 1) ^ 2 * if Even k then 1 else b := by
   grind [preComplEDS₂, preNormEDS_neg (b ^ 4) c d <| k + 1, preNormEDS_neg (b ^ 4) c d <| k - 2]
 
 /-- The 2-complement sequence `Wᶜ₂ : ℤ → R` for a normalised EDS `W : ℤ → R` that witnesses
@@ -784,8 +784,8 @@ def complEDS' : ℕ → R
   | (n + 2) => let m := n / 2 + 1
     if hn : Even n then complEDS' m * complEDS₂ b c d (m * k) else
       have : m + 1 < n + 2 := by grind
-      complEDS' m ^ 2 * normEDS b c d ((m + 1) * k + 1) * normEDS b c d ((m + 1) * k - 1) -
-        complEDS' (m + 1) ^ 2 * normEDS b c d (m * k + 1) * normEDS b c d (m * k - 1)
+      complEDS' m ^ 2 * normEDS b c d ((m + 1) * k - 1) * normEDS b c d ((m + 1) * k + 1) -
+        complEDS' (m + 1) ^ 2 * normEDS b c d (m * k - 1) * normEDS b c d (m * k + 1)
 
 @[simp]
 lemma complEDS'_zero : complEDS' b c d k 0 = 0 := by
@@ -801,10 +801,10 @@ lemma complEDS'_even (m : ℕ) : complEDS' b c d k (2 * (m + 1)) =
     m.mul_div_cancel_left two_pos, Nat.cast_succ]
 
 lemma complEDS'_odd (m : ℕ) : complEDS' b c d k (2 * (m + 1) + 1) =
-    complEDS' b c d k (m + 1) ^ 2
-        * normEDS b c d ((m + 2) * k + 1) * normEDS b c d ((m + 2) * k - 1) -
-      complEDS' b c d k (m + 2) ^ 2
-          * normEDS b c d ((m + 1) * k + 1) * normEDS b c d ((m + 1) * k - 1) := by
+    complEDS' b c d k (m + 1) ^ 2 *
+        normEDS b c d ((m + 2) * k - 1) * normEDS b c d ((m + 2) * k + 1) -
+      complEDS' b c d k (m + 2) ^ 2 *
+        normEDS b c d ((m + 1) * k - 1) * normEDS b c d ((m + 1) * k + 1) := by
   rw [show 2 * (m + 1) + 1 = 2 * m + 3 by rfl, complEDS', dite_eq_right m.not_even_two_mul_add_one]
   simp [Nat.mul_add_div two_pos, add_assoc]
 
@@ -844,8 +844,8 @@ lemma complEDS_even (m : ℤ) :
   | neg ih => simp_rw [mul_neg, complEDS_neg, ih, neg_mul, complEDS₂_neg]
 
 lemma complEDS_odd (m : ℤ) : complEDS b c d k (2 * m + 1) =
-    complEDS b c d k m ^ 2 * normEDS b c d ((m + 1) * k + 1) * normEDS b c d ((m + 1) * k - 1) -
-      complEDS b c d k (m + 1) ^ 2 * normEDS b c d (m * k + 1) * normEDS b c d (m * k - 1) := by
+    complEDS b c d k m ^ 2 * normEDS b c d ((m + 1) * k - 1) * normEDS b c d ((m + 1) * k + 1) -
+      complEDS b c d k (m + 1) ^ 2 * normEDS b c d (m * k - 1) * normEDS b c d (m * k + 1) := by
   induction m using Int.negInduction with
   | nat m =>
     rcases m with _ | _
@@ -909,11 +909,11 @@ lemma map_preNormEDS (n : ℤ) : f (preNormEDS b c d n) = preNormEDS (f b) (f c)
   simp [preNormEDS]
 
 @[simp]
-lemma map_preComplEDS₂ (n : ℤ) : f (preComplEDS₂ b c d n) = preComplEDS₂ (f b) (f c) (f d) n := by
+lemma map_preComplEDS₂ (k : ℤ) : f (preComplEDS₂ b c d k) = preComplEDS₂ (f b) (f c) (f d) k := by
   simp [preComplEDS₂, apply_ite f]
 
 @[simp]
-lemma map_complEDS₂ (n : ℤ) : f (complEDS₂ b c d n) = complEDS₂ (f b) (f c) (f d) n := by
+lemma map_complEDS₂ (k : ℤ) : f (complEDS₂ b c d k) = complEDS₂ (f b) (f c) (f d) k := by
   simp [complEDS₂, apply_ite f]
 
 @[simp]
@@ -977,8 +977,8 @@ lemma normEDS_two_three_two (n : ℤ) : normEDS 2 3 2 n = n :=
     simp [IsEllipticSequence.normEDS, IsEllipticSequence.id]) n
 
 @[simp]
-lemma complEDS₂_two_three_two (n : ℤ) : complEDS₂ (2 : ℤ) 3 2 n = 2 := by
-  grind only [complEDS₂_mul_b (2 : ℤ) 3 2 n, normEDS_two_three_two]
+lemma complEDS₂_two_three_two (k : ℤ) : complEDS₂ (2 : ℤ) 3 2 k = 2 := by
+  grind only [complEDS₂_mul_b (2 : ℤ) 3 2 k, normEDS_two_three_two]
 
 @[simp]
 lemma complEDS'_two_three_two (k : ℤ) (n : ℕ) : complEDS' (2 : ℤ) 3 2 k n = n := by
@@ -990,21 +990,21 @@ lemma complEDS_two_three_two (k n : ℤ) : complEDS 2 3 2 k n = n := by
   simpa [complEDS] using n.sign_mul_natAbs
 
 open MvPolynomial in
-lemma normEDS_mul_complEDS (m n : ℤ) :
-    normEDS b c d m * complEDS b c d m n = normEDS b c d (n * m) := by
-  let N (m : ℤ) : MvPolynomial (Fin 3) ℤ := normEDS (X 0) (X 1) (X 2) m
-  suffices hN : N m * complEDS (X 0) (X 1) (X 2) m n = N (n * m) by
+lemma normEDS_mul_complEDS (k n : ℤ) :
+    normEDS b c d k * complEDS b c d k n = normEDS b c d (n * k) := by
+  let N (n : ℤ) : MvPolynomial (Fin 3) ℤ := normEDS (X 0) (X 1) (X 2) n
+  suffices hN : N k * complEDS (X 0) (X 1) (X 2) k n = N (n * k) by
     simpa [N] using congr(aeval ![b, c, d] $hN)
-  by_cases hm : m = 0
-  · simp [N, hm]
+  by_cases hk : k = 0
+  · simp [N, hk]
   induction n using Int.negInduction with
   | nat n => induction n using complEDSRec with
     | zero | one => simp [N]
     | even => rw [Nat.cast_mul, Nat.cast_ofNat, complEDS_even]; grind only [normEDS_mul_complEDS₂]
-    | odd k ih₁ ih₂ =>
-      apply mul_left_cancel₀ (a := N m) fun h ↦ hm <| by simpa [N] using congr(eval ![2, 3, 2] $h)
-      grind [complEDS_odd _ _ _ m <| k + 1, normEDS_one, IsEllipticNet.rel,
-        IsEllipticSequence.normEDS (@X ℤ _ _ (0 : Fin 3)) (X 1) (X 2) ((k + 2) * m) ((k + 1) * m) 1]
+    | odd m ih₁ ih₂ =>
+      apply mul_left_cancel₀ (a := N k) fun h ↦ hk <| by simpa [N] using congr(eval ![2, 3, 2] $h)
+      grind [complEDS_odd _ _ _ k <| m + 1, normEDS_one, IsEllipticNet.rel,
+        IsEllipticSequence.normEDS (@X ℤ _ _ (0 : Fin 3)) (X 1) (X 2) ((m + 2) * k) ((m + 1) * k) 1]
   | neg h n => simpa [N] using h n
 
 /-- The canonical normalised EDS is a divisibility sequence. -/

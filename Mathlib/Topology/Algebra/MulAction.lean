@@ -256,14 +256,14 @@ theorem MulAction.continuousSMul_compHom
 
 @[to_additive]
 instance Submonoid.continuousSMul {S : Submonoid M} : ContinuousSMul S X :=
-  IsInducing.id.continuousSMul continuous_subtype_val rfl
+  IsInducing.id.continuousSMul continuous_subtypeVal rfl
 
 /-- A `SubMulAction` inherits the continuity of the action of each element. -/
 @[to_additive /-- A `SubAddAction` inherits the continuity of the action of each element. -/]
 instance SubMulAction.continuousConstSMul {M X : Type*} [TopologicalSpace X] [Monoid M]
     [MulAction M X] [ContinuousConstSMul M X] (p : SubMulAction M X) :
     ContinuousConstSMul M p :=
-  ⟨fun c ↦ ((continuous_const_smul c).comp continuous_subtype_val).subtype_mk _⟩
+  ⟨fun c ↦ ((continuous_const_smul c).comp continuous_subtypeVal).subtype_mk _⟩
 
 /-- The units of `R` act continuously on the nonzero elements of `M` when they act continuously
 on `M`. -/
@@ -305,11 +305,10 @@ theorem continuousSMul_iff_stabilizer_isOpen [DiscreteTopology X] :
   intro x
   let U := {m' : M | m' • y = x}
   have hU : IsOpen U := by
-    by_cases hU' : U ≠ ∅
-    · obtain ⟨m, (hm : m • y = x)⟩ := Set.nonempty_iff_empty_ne.mpr hU'.symm
-      convert (h x).preimage (by fun_prop : Continuous fun m' : M ↦ m' * m⁻¹)
-      ext; simp [← smul_smul, U, eq_inv_smul_iff.mpr hm]
-    simp_all
+    obtain hU | ⟨m, (hm : m • y = x)⟩ := U.eq_empty_or_nonempty
+    · simp [hU]
+    convert (h x).preimage (by fun_prop : Continuous fun m' : M ↦ m' * m⁻¹)
+    ext; simp [← smul_smul, U, eq_inv_smul_iff.mpr hm]
   simpa using! hU
 
 end IsTopologicalGroup
@@ -380,7 +379,6 @@ theorem continuousSMul_iInf {ts' : ι → TopologicalSpace X}
     (h : ∀ i, @ContinuousSMul M X _ _ (ts' i)) : @ContinuousSMul M X _ _ (⨅ i, ts' i) :=
   continuousSMul_sInf <| Set.forall_mem_range.mpr h
 
-set_option linter.overlappingInstances false in
 @[to_additive]
 theorem continuousSMul_inf {t₁ t₂ : TopologicalSpace X} [@ContinuousSMul M X _ _ t₁]
     [@ContinuousSMul M X _ _ t₂] : @ContinuousSMul M X _ _ (t₁ ⊓ t₂) := by
