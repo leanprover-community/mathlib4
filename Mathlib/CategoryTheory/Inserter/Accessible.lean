@@ -571,7 +571,7 @@ variable (S : ISeg κ Λ E j)
 
 /-- Given, `S : ISeg κ Λ E j` and `u < v`,
 this is the map `F (S.ξ u) ⟶ G (S.ξ v)` corresponding to `Sᵥ.ψᵤᵥ`
-(recall that `S.ξ u is `Sᵥ.ξ u` for all `u ≤ v < i`). -/
+(recall that `S.ξ u` is `Sᵥ.ξ u` for all `u ≤ v < i`). -/
 def ψ (u v : Λ) (huv : u < v := by valid) (hv : v < j := by valid) :
     F.obj (S.ξ.obj ⟨u, huv.trans hv⟩).left.obj ⟶ G.obj (S.ξ.obj ⟨v, hv⟩).left.obj :=
   F.map (S.ξObjIso u v huv.le hv).hom.left.hom ≫
@@ -627,7 +627,7 @@ section
 unseal ξ
 
 /- To avoid running into transparency issue we have to provide a thin wrapper around the
-SmallObject.SuccStruct.ofCocone API, with the correct prescribed types -/
+`SmallObject.SuccStruct.ofCocone API`, with the correct prescribed types -/
 variable (hΛ : HasCardinalLT Λ κ)
 
 lemma ξ_obj_of_lt (i : Λ) (hi : i < j := by valid) :
@@ -638,12 +638,12 @@ lemma ξ_obj_top :
     (extend.ξ S hΛ).obj (iic% j j) = (c S hΛ).pt :=
   SmallObject.SuccStruct.ofCocone_obj_eq_pt ..
 
-/-- Isomorphism characterizing extend.ξ on values less than the limit element. -/
+/-- Isomorphism characterizing `extend.ξ` on values less than the limit element. -/
 noncomputable def ξObjIso (i : Λ) (hi : i < j := by valid) :
    (extend.ξ S hΛ).obj (iic% i j) ≅ S.ξ.obj (iio% i j) :=
   eqToIso <| extend.ξ_obj_of_lt S hΛ i hi
 
-/-- Isomorphism characterizing extend.ξ on the limit element. -/
+/-- Isomorphism characterizing `extend.ξ` on the limit element. -/
 noncomputable def ξObjTopIso :
    (extend.ξ S hΛ).obj (iic% j j) ≅ (c S hΛ).pt :=
   eqToIso <| extend.ξ_obj_top S hΛ
