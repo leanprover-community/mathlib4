@@ -103,6 +103,7 @@ lemma inner_smul_left {a : A} {x y : E} : ⟪a • x, y⟫ = ⟪x, y⟫ * star a
   rw [← star_inner]; simp
 
 @[deprecated (since := "2026-11-30")] alias inner_op_smul_left := inner_smul_left
+@[deprecated (since := "2026-11-30")] alias inner_op_smul_right := inner_smul_right
 
 section StarModule
 
