@@ -102,15 +102,21 @@ theorem coe_prod (f : M →ₗ[R] M₂) (g : M →ₗ[R] M₃) : ⇑(f.prod g) =
   rfl
 
 @[simp]
-theorem fst_prod (f : M →ₗ[R] M₂) (g : M →ₗ[R] M₃) : (fst R M₂ M₃).comp (prod f g) = f := rfl
+theorem fst_comp_prod (f : M →ₗ[R] M₂) (g : M →ₗ[R] M₃) : (fst R M₂ M₃).comp (prod f g) = f := rfl
+
+@[deprecated (since := "2026-11-30")]
+alias fst_prod := fst_comp_prod
 
 @[simp]
-theorem snd_prod (f : M →ₗ[R] M₂) (g : M →ₗ[R] M₃) : (snd R M₂ M₃).comp (prod f g) = g := rfl
+theorem snd_comp_prod (f : M →ₗ[R] M₂) (g : M →ₗ[R] M₃) : (snd R M₂ M₃).comp (prod f g) = g := rfl
+
+@[deprecated (since := "2026-11-30")]
+alias snd_prod := snd_comp_prod
 
 @[simp]
 theorem prod_fst_snd : prod (fst R M M₂) (snd R M M₂) = LinearMap.id := rfl
 
-@[deprecated (since := "2026-11-28")]
+@[deprecated (since := "2026-11-30")]
 alias pair_fst_snd := prod_fst_snd
 
 theorem prod_comp (f : M₂ →ₗ[R] M₃) (g : M₂ →ₗ[R] M₄)
