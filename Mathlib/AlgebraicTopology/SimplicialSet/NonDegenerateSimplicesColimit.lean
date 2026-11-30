@@ -59,7 +59,6 @@ lemma multicoequalizerDiagram :
 variable {X}
 
 set_option backward.isDefEq.respectTransparency false in
-set_option backward.defeqAttrib.useBackward true in
 /-- Auxiliary definition for `SSet.isColimitCoconeN`. -/
 noncomputable abbrev desc (s : Cocone X.functorN) : X ⟶ s.pt :=
   (Subcomplex.topIso X).inv ≫

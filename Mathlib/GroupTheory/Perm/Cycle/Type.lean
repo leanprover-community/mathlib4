@@ -11,6 +11,7 @@ public import Mathlib.GroupTheory.Perm.Cycle.Factors
 public import Mathlib.Tactic.NormNum.GCD
 
 import Mathlib.GroupTheory.Perm.Closure
+import Mathlib.GroupTheory.Perm.Support.NoncommProd
 
 /-!
 # Cycle Types
