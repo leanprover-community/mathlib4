@@ -98,6 +98,7 @@ public import Mathlib.Tactic.DSimpPercent
 public import Mathlib.Tactic.DeclarationNames
 public import Mathlib.Tactic.DefEqAbuse
 public import Mathlib.Tactic.DefEqTransformations
+public import Mathlib.Tactic.DeferredDef
 public import Mathlib.Tactic.DepRewrite
 public import Mathlib.Tactic.DeprecateTo
 public import Mathlib.Tactic.DeriveCountable
