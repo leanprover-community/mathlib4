@@ -6,7 +6,6 @@ Authors: Kim Morrison, Nicolò Cavalleri
 module
 
 public import Mathlib.Algebra.Algebra.FunLike
-public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
