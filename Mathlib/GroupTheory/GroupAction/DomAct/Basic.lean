@@ -9,7 +9,7 @@ public meta import Mathlib.Tactic.ToDual
 public import Mathlib.Algebra.Group.Action.Basic
 public import Mathlib.Algebra.Group.Pi.Lemmas
 public import Mathlib.Algebra.GroupWithZero.Action.Hom
-public import Mathlib.Algebra.Ring.Defs
+public import Mathlib.Algebra.Ring.Opposite
 
 /-!
 # Type tags for right action on the domain of a function
@@ -98,9 +98,9 @@ def DomMulAct (M : Type*) := MulOpposite M
 @[inherit_doc] postfix:max "ᵈᵐᵃ" => DomMulAct
 @[inherit_doc] postfix:max "ᵈᵃᵃ" => DomAddAct
 
-namespace DomMulAct
-
 variable {M : Type*}
+
+namespace DomMulAct
 
 /-- Equivalence between `M` and `Mᵈᵐᵃ`. -/
 @[to_additive /-- Equivalence between `M` and `Mᵈᵐᵃ`. -/]
@@ -123,6 +123,24 @@ run_cmd
   inferInstanceAs <| IsRightCancelMul Mᵐᵒᵖ
 @[to_additive] instance [Mul M] [IsCancelMul M] : IsCancelMul Mᵈᵐᵃ :=
   inferInstanceAs <| IsCancelMul Mᵐᵒᵖ
+
+run_cmd
+  for n in [``NonAssocSemiring, ``NonUnitalSemiring, ``Semiring, ``Ring, ``CommRing
+      ].map Lean.mkIdent do
+    Lean.Elab.Command.elabCommand (← `(instance [$n M] : $n Mᵈᵐᵃ := inferInstanceAs <| $n Mᵐᵒᵖ))
+
+end DomMulAct
+
+namespace DomAddAct
+
+run_cmd
+  for n in [``NonAssocSemiring, ``NonUnitalSemiring, ``Semiring, ``Ring, ``CommRing
+      ].map Lean.mkIdent do
+    Lean.Elab.Command.elabCommand (← `(instance [$n M] : $n Mᵈᵃᵃ := inferInstanceAs <| $n Mᵃᵒᵖ))
+
+end DomAddAct
+
+namespace DomMulAct
 
 @[to_additive (attr := simp)]
 lemma mk_one [One M] : mk (1 : M) = 1 := rfl

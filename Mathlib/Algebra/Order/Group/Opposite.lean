@@ -64,7 +64,8 @@ variable [CommMonoid α] [Preorder α]
   mul_le_mul_left a b hab c := mul_le_mul_right (by simpa) c.unop
 
 @[to_additive] instance [IsOrderedCancelMonoid α] : IsOrderedCancelMonoid αᵐᵒᵖ where
-  le_of_mul_le_mul_left _a _b _c h := le_of_mul_le_mul_right' (α := α) h
+  le_of_mul_le_mul_left a b c h :=
+    IsOrderedCancelMonoid.le_of_mul_le_mul_right a.unop b.unop c.unop h
 
 @[to_additive (attr := simp)] lemma unop_le_one {a : αᵐᵒᵖ} : unop a ≤ 1 ↔ a ≤ 1 := .rfl
 @[to_additive (attr := simp)] lemma one_le_unop {a : αᵐᵒᵖ} : 1 ≤ unop a ↔ 1 ≤ a := .rfl
@@ -85,7 +86,8 @@ instance [IsOrderedAddMonoid α] : IsOrderedAddMonoid αᵐᵒᵖ where
   add_le_add_left a b hab c := add_le_add_left (by simpa) c.unop
 
 instance [IsOrderedCancelAddMonoid α] : IsOrderedCancelAddMonoid αᵐᵒᵖ where
-  le_of_add_le_add_left _a _b _c h := le_of_add_le_add_left (α := α) h
+  le_of_add_le_add_left a b c h :=
+    IsOrderedCancelAddMonoid.le_of_add_le_add_left a.unop b.unop c.unop h
 
 @[simp] lemma unop_nonpos {a : αᵐᵒᵖ} : unop a ≤ 0 ↔ a ≤ 0 := .rfl
 @[simp] lemma unop_nonneg {a : αᵐᵒᵖ} : 0 ≤ unop a ↔ 0 ≤ a := .rfl
@@ -108,7 +110,8 @@ instance [IsOrderedMonoid α] : IsOrderedMonoid αᵃᵒᵖ where
   mul_le_mul_left a b hab c := mul_le_mul_left (by simpa) c.unop
 
 instance [IsOrderedCancelMonoid α] : IsOrderedCancelMonoid αᵃᵒᵖ where
-  le_of_mul_le_mul_left _a _b _c h := le_of_mul_le_mul_left' (α := α) h
+  le_of_mul_le_mul_left a b c h :=
+    IsOrderedCancelMonoid.le_of_mul_le_mul_left a.unop b.unop c.unop h
 
 @[simp] lemma unop_le_one {a : αᵃᵒᵖ} : unop a ≤ 1 ↔ a ≤ 1 := .rfl
 @[simp] lemma one_le_unop {a : αᵃᵒᵖ} : 1 ≤ unop a ↔ 1 ≤ a := .rfl
