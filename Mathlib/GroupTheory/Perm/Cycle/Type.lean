@@ -191,7 +191,7 @@ theorem orderOf_cycleOf_dvd_orderOf (f : Perm α) (x : α) : orderOf (cycleOf f 
   · refine dvd_of_mem_cycleType ?_
     rw [cycleType, Multiset.mem_map]
     refine ⟨f.cycleOf x, ?_, ?_⟩
-    · rwa [← Finset.mem_def, cycleOf_mem_cycleFactorsFinset_iff, mem_supportFinset]
+    · rwa [← Finset.mem_def, cycleOf_mem_cycleFactorsFinset_iff, mem_supportFinset_iff]
     · simp [(isCycle_cycleOf _ hx).orderOf]
 
 theorem two_dvd_card_supportFinset {σ : Perm α} (hσ : σ ^ 2 = 1) : 2 ∣ #σ.supportFinset :=
@@ -397,7 +397,7 @@ theorem exists_fixed_point_of_prime {p n : ℕ} [hp : Fact p.Prime] (hα : ¬p �
     {σ : Perm α} (hσ : σ ^ p ^ n = 1) : ∃ a : α, σ a = a := by
   classical
     contrapose! hα
-    simp_rw [← mem_supportFinset, ← Finset.eq_univ_iff_forall] at hα
+    simp_rw [← mem_supportFinset_iff, ← Finset.eq_univ_iff_forall] at hα
     exact Nat.modEq_zero_iff_dvd.1 ((congr_arg _ (Finset.card_eq_zero.2 (compl_eq_bot.2 hα))).mp
       (card_compl_supportFinset_modEq hσ).symm)
 
@@ -405,7 +405,7 @@ theorem exists_fixed_point_of_prime' {p n : ℕ} [hp : Fact p.Prime] (hα : p �
     {σ : Perm α} (hσ : σ ^ p ^ n = 1) {a : α} (ha : σ a = a) : ∃ b : α, σ b = b ∧ b ≠ a := by
   classical
     have h : ∀ b : α, b ∈ σ.supportFinsetᶜ ↔ σ b = b := fun b => by
-      rw [Finset.mem_compl, mem_supportFinset, Classical.not_not]
+      rw [Finset.mem_compl, mem_supportFinset_iff, Classical.not_not]
     obtain ⟨b, hb1, hb2⟩ := Finset.exists_mem_ne (hp.out.one_lt.trans_le
       (Nat.le_of_dvd (Finset.card_pos.mpr ⟨a, (h a).mpr ha⟩) (Nat.modEq_zero_iff_dvd.mp
         ((card_compl_supportFinset_modEq hσ).trans (Nat.modEq_zero_iff_dvd.mpr hα))))) a
@@ -701,7 +701,7 @@ theorem isThreeCycle_swap_mul_swap_same {a b c : α} (ab : a ≠ b) (ac : a ≠ 
     simp [ab, ac, bc]
   apply le_antisymm ((supportFinset_mul_subset _ _).trans fun x => _) fun x hx => ?_
   · simp [ab, ac]
-  · simp only [mem_supportFinset, coe_mul]
+  · simp only [mem_supportFinset_iff, coe_mul]
     grind
 
 theorem IsThreeCycle.supportFinset_eq_iff_mem_supportFinset
@@ -717,7 +717,7 @@ theorem IsThreeCycle.supportFinset_eq_iff_mem_supportFinset
       · rwa [Perm.apply_mem_supportFinset]
       simpa only [Finset.singleton_subset_iff, Perm.apply_mem_supportFinset]
     · rw [hg3.card_supportFinset]
-      simp only [mem_supportFinset, ne_eq] at ha
+      simp only [mem_supportFinset_iff, ne_eq] at ha
       rw [Finset.card_insert_eq_ite, ite_eq_right]
       · rw [Finset.card_insert_eq_ite, ite_eq_right]
         · simp
@@ -736,7 +736,7 @@ theorem IsThreeCycle.nodup_iff_mem_supportFinset {g : Perm α} {a : α} (hg3 : g
     [a, g a, g (g a)].Nodup ↔ a ∈ g.supportFinset := by
   constructor
   · intro ha
-    rw [mem_supportFinset]
+    rw [mem_supportFinset_iff]
     grind
   rw [← supportFinset_eq_iff_mem_supportFinset hg3]
   intro ha
@@ -751,7 +751,7 @@ theorem IsThreeCycle.eq_swap_mul_swap_iff_mem_supportFinset
     g = (swap a (g a)) * (swap (g a) (g (g a))) ↔ a ∈ g.supportFinset := by
   constructor
   · intro hg
-    rw [mem_supportFinset]
+    rw [mem_supportFinset_iff]
     intro hx
     apply hg3.isCycle.ne_one
     simpa [hx] using! hg
@@ -771,7 +771,7 @@ theorem IsThreeCycle.eq_swap_mul_swap_iff_mem_supportFinset
       simp [← hg3.orderOf]
   · rw [swap_apply_of_ne_of_ne (x := x) (by grind) (by grind)]
     rw [swap_apply_of_ne_of_ne (x := x) (by grind) (by grind)]
-    simpa [notMem_supportFinset] using! h
+    simpa [notMem_supportFinset_iff] using! h
 
 @[deprecated (since := "2026-11-16")] alias IsThreeCycle.eq_swap_mul_swap_iff_mem_support :=
     IsThreeCycle.eq_swap_mul_swap_iff_mem_supportFinset

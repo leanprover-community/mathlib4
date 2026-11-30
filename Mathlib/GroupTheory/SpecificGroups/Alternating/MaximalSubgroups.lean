@@ -90,7 +90,7 @@ theorem stabilizer.surjective_toPerm {s : Set α} (hs : sᶜ.Nontrivial) :
     simp only [mem_smul_set]
     rintro ⟨x, hx, rfl⟩
     convert hx
-    rw [Perm.smul_def, ← Perm.notMem_supportFinset]
+    rw [Perm.smul_def, ← Perm.notMem_supportFinset_iff]
     exact (Set.disjoint_left.mp hk_support) hx
   intro g
   rcases Int.units_eq_one_or (sign g) with hsg | hsg
@@ -105,7 +105,7 @@ theorem stabilizer.surjective_toPerm {s : Set α} (hs : sᶜ.Nontrivial) :
     · ext x
       suffices k x = x by simp [this]
       rw [Set.disjoint_left] at hk_support
-      rw [← notMem_supportFinset]
+      rw [← notMem_supportFinset_iff]
       exact hk_support x.prop
 
 /-- In the alternating group, the stabilizer of a set acts

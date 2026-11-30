@@ -245,22 +245,22 @@ theorem mem_toList_iff {y : α} : y ∈ toList p x ↔ SameCycle p x y ∧ x ∈
 
 theorem nodup_toList (p : Perm α) (x : α) : Nodup (toList p x) := by
   by_cases hx : p x = x
-  · rw [← notMem_supportFinset, ← toList_eq_nil_iff] at hx
+  · rw [← notMem_supportFinset_iff, ← toList_eq_nil_iff] at hx
     simp [hx]
   have hc : IsCycle (cycleOf p x) := isCycle_cycleOf p hx
   rw [nodup_iff_injective_getElem]
   intro ⟨n, hn⟩ ⟨m, hm⟩
   rw [length_toList, ← hc.orderOf] at hm hn
-  rw [← cycleOf_apply_self, ← Ne, ← mem_supportFinset] at hx
+  rw [← cycleOf_apply_self, ← Ne, ← mem_supportFinset_iff] at hx
   simp only [Fin.mk.injEq]
   rw [getElem_toList, getElem_toList, ← cycleOf_pow_apply_self p x n, ←
     cycleOf_pow_apply_self p x m]
   rcases n with - | n <;> rcases m with - | m
   · simp
-  · rw [← hc.supportFinset_pow_of_pos_of_lt_orderOf m.zero_lt_succ hm, mem_supportFinset,
+  · rw [← hc.supportFinset_pow_of_pos_of_lt_orderOf m.zero_lt_succ hm, mem_supportFinset_iff,
       cycleOf_pow_apply_self] at hx
     simp [hx.symm]
-  · rw [← hc.supportFinset_pow_of_pos_of_lt_orderOf n.zero_lt_succ hn, mem_supportFinset,
+  · rw [← hc.supportFinset_pow_of_pos_of_lt_orderOf n.zero_lt_succ hn, mem_supportFinset_iff,
       cycleOf_pow_apply_self] at hx
     simp [hx]
   intro h
@@ -272,7 +272,8 @@ theorem nodup_toList (p : Perm α) (x : α) : Nodup (toList p x) := by
   · rw [hm', hn']
   · rw [hm']
     intro y hy
-    obtain ⟨k, rfl⟩ := hc.exists_pow_eq (mem_supportFinset.mp hx) (mem_supportFinset.mp hy)
+    obtain ⟨k, rfl⟩ :=
+      hc.exists_pow_eq (mem_supportFinset_iff.mp hx) (mem_supportFinset_iff.mp hy)
     rw [← mul_apply, (Commute.pow_pow_self _ _ _).eq, mul_apply, h, ← mul_apply, ← mul_apply,
       (Commute.pow_pow_self _ _ _).eq]
 
@@ -285,7 +286,7 @@ theorem next_toList_eq_apply (p : Perm α) (x y : α) (hy : y ∈ toList p x) :
   rw [next_getElem _ (nodup_toList _ _), getElem_toList, getElem_toList, ← mul_apply, ← pow_succ']
   simp_rw [length_toList]
   rw [← pow_mod_orderOf_cycleOf_apply p (k + 1), IsCycle.orderOf]
-  exact isCycle_cycleOf _ (mem_supportFinset.mp hy.right)
+  exact isCycle_cycleOf _ (mem_supportFinset_iff.mp hy.right)
 
 theorem toList_pow_apply_eq_rotate (p : Perm α) (x : α) (k : ℕ) :
     p.toList ((p ^ k) x) = (p.toList x).rotate k := by
@@ -327,7 +328,7 @@ theorem toList_formPerm_nontrivial (l : List α) (hl : 2 ≤ l.length) (hn : Nod
     refine supportFinset_formPerm_of_nodup _ hn ?_
     rintro _ rfl
     simp at hl
-  rw [toList, hc.cycleOf_eq (mem_supportFinset.mp _), hs, card_toFinset, dedup_eq_self.mpr hn]
+  rw [toList, hc.cycleOf_eq (mem_supportFinset_iff.mp _), hs, card_toFinset, dedup_eq_self.mpr hn]
   · refine ext_getElem (by simp) fun k hk hk' => ?_
     simp only [get_eq_getElem, getElem_iterate, iterate_eq_pow, formPerm_pow_apply_getElem _ hn,
       zero_add, Nat.mod_eq_of_lt hk']
@@ -347,15 +348,15 @@ theorem toList_formPerm_isRotated_self (l : List α) (hl : 2 ≤ l.length) (hn :
 
 theorem formPerm_toList (f : Perm α) (x : α) : formPerm (toList f x) = f.cycleOf x := by
   by_cases hx : f x = x
-  · rw [(cycleOf_eq_one_iff f).mpr hx, toList_eq_nil_iff.mpr (notMem_supportFinset.mpr hx),
+  · rw [(cycleOf_eq_one_iff f).mpr hx, toList_eq_nil_iff.mpr (notMem_supportFinset_iff.mpr hx),
       formPerm_nil]
   ext y
   by_cases hy : SameCycle f x y
-  · obtain ⟨k, _, rfl⟩ := hy.exists_pow_eq_of_mem_supportFinset (mem_supportFinset.mpr hx)
+  · obtain ⟨k, _, rfl⟩ := hy.exists_pow_eq_of_mem_supportFinset (mem_supportFinset_iff.mpr hx)
     rw [cycleOf_apply_apply_pow_self, List.formPerm_apply_mem_eq_next (nodup_toList f x),
       next_toList_eq_apply, pow_succ', mul_apply]
     rw [mem_toList_iff]
-    exact ⟨⟨k, rfl⟩, mem_supportFinset.mpr hx⟩
+    exact ⟨⟨k, rfl⟩, mem_supportFinset_iff.mpr hx⟩
   · rw [cycleOf_apply_of_not_sameCycle hy, formPerm_apply_of_notMem]
     simp [mem_toList_iff, hy]
 
@@ -398,7 +399,7 @@ theorem mem_toCycle_iff_support (f : Perm α) (hf : f.IsCycle) : x ∈ f.toCycle
     simp only [hl, Cycle.mem_coe_iff, ne_eq]
     intro h
     have ⟨h1, h2⟩ := mem_toList_iff.mp h
-    exact ((isCycle_iff_sameCycle (mem_supportFinset.mp h2)).mp (y := x) hf).mp h1
+    exact ((isCycle_iff_sameCycle (mem_supportFinset_iff.mp h2)).mp (y := x) hf).mp h1
   · intro h
     simp only [toCycle_eq_toList f hf x h, Cycle.mem_coe_iff, toList, mem_iterate, iterate_eq_pow]
     use 0
@@ -435,7 +436,7 @@ def isoCycle : { f : Perm α // IsCycle f } ≃ { s : Cycle α // s.Nodup ∧ s.
     rw [toCycle_eq_toList _ _ x]
     · refine Quotient.sound' ?_
       exact toList_formPerm_isRotated_self _ hl hn _ hx
-    · rw [← mem_supportFinset, supportFinset_formPerm_of_nodup _ hn]
+    · rw [← mem_supportFinset_iff, supportFinset_formPerm_of_nodup _ hn]
       · simpa using hx
       · rintro _ rfl
         simp at hl

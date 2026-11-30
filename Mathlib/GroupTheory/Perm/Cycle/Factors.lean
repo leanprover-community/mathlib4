@@ -196,18 +196,18 @@ private theorem mem_supportFinset_cycleOf_iff_aux [DecidableRel f.SameCycle] [De
   by_cases hx : f x = x
   · rw [(cycleOf_eq_one_iff _).mpr hx]
     simp [hx]
-  · rw [mem_supportFinset, cycleOf_apply]
+  · rw [mem_supportFinset_iff, cycleOf_apply]
     split_ifs with hy
-    · simp only [hx, hy, Ne, not_false_iff, and_self_iff, mem_supportFinset]
+    · simp only [hx, hy, Ne, not_false_iff, and_self_iff, mem_supportFinset_iff]
       rcases hy with ⟨k, rfl⟩
-      rw [← notMem_supportFinset]
+      rw [← notMem_supportFinset_iff]
       simpa using hx
     · simpa [hx] using hy
 
 private theorem mem_supportFinset_cycleOf_iff'_aux (hx : f x ≠ x)
     [DecidableRel f.SameCycle] [DecidableEq α] [Fintype α] :
     y ∈ supportFinset (f.cycleOf x) ↔ SameCycle f x y := by
-  rw [mem_supportFinset_cycleOf_iff_aux, and_iff_left (mem_supportFinset.2 hx)]
+  rw [mem_supportFinset_cycleOf_iff_aux, and_iff_left (mem_supportFinset_iff.2 hx)]
 
 /-- `x` is in the support of `f` iff `Equiv.Perm.cycle_of f x` is a cycle. -/
 theorem isCycle_cycleOf_iff (f : Perm α) [DecidableRel f.SameCycle] :
@@ -233,7 +233,7 @@ private theorem isCycleOn_supportFinset_cycleOf_aux [DecidableEq α] [Fintype α
 private theorem SameCycle.exists_pow_eq_of_mem_supportFinset_aux {f} [DecidableEq α] [Fintype α]
     [DecidableRel f.SameCycle] (h : SameCycle f x y) (hx : x ∈ f.supportFinset) :
     ∃ i < #(f.cycleOf x).supportFinset, (f ^ i) x = y := by
-  rw [mem_supportFinset] at hx
+  rw [mem_supportFinset_iff] at hx
   exact Equiv.Perm.IsCycleOn.exists_pow_eq (b := y) (f.isCycleOn_supportFinset_cycleOf_aux x)
     (by rw [mem_supportFinset_cycleOf_iff'_aux hx]) (by rwa [mem_supportFinset_cycleOf_iff'_aux hx])
 
@@ -255,7 +255,7 @@ instance instDecidableRelSameCycle [DecidableEq α] [Fintype α] (f : Perm α) :
         refine ⟨i, lt_of_lt_of_le hixy (card_le_univ _), hi⟩
       case neg =>
         have : Nonempty α := ⟨x⟩
-        rw [notMem_supportFinset] at hx
+        rw [notMem_supportFinset_iff] at hx
         exact ⟨0, Fintype.card_pos, hxy.eq_of_left hx⟩
 
 @[simp]
@@ -295,8 +295,8 @@ theorem sameCycle_iff_cycleOf_eq_of_mem_supportFinset [DecidableEq α] [Fintype 
     {g : Perm α} {x y : α} (hx : x ∈ g.supportFinset) (hy : y ∈ g.supportFinset) :
     g.SameCycle x y ↔ g.cycleOf x = g.cycleOf y := by
   refine ⟨SameCycle.cycleOf_eq, fun h ↦ ?_⟩
-  rw [← mem_supportFinset_cycleOf_iff' (mem_supportFinset.mp hx), h,
-    mem_supportFinset_cycleOf_iff' (mem_supportFinset.mp hy)]
+  rw [← mem_supportFinset_cycleOf_iff' (mem_supportFinset_iff.mp hx), h,
+    mem_supportFinset_cycleOf_iff' (mem_supportFinset_iff.mp hy)]
 
 @[deprecated (since := "2026-11-16")] alias sameCycle_iff_cycleOf_eq_of_mem_support :=
     sameCycle_iff_cycleOf_eq_of_mem_supportFinset
@@ -325,9 +325,9 @@ theorem SameCycle.exists_pow_eq_of_mem_supportFinset {f} [DecidableEq α] [Finty
 theorem supportFinset_cycleOf_le [DecidableEq α] [Fintype α] (f : Perm α) (x : α) :
     supportFinset (f.cycleOf x) ≤ supportFinset f := by
   intro y hy
-  rw [mem_supportFinset, cycleOf_apply] at hy
+  rw [mem_supportFinset_iff, cycleOf_apply] at hy
   split_ifs at hy
-  · exact mem_supportFinset.mpr hy
+  · exact mem_supportFinset_iff.mpr hy
   · exact absurd rfl hy
 
 @[deprecated (since := "2026-11-16")] alias support_cycleOf_le := supportFinset_cycleOf_le
@@ -358,12 +358,12 @@ theorem SameCycle.exists_pow_eq [DecidableEq α] [Fintype α] (f : Perm α) (h :
     · refine ⟨#(f.cycleOf x).supportFinset, hk, self_le_add_right _ _, ?_⟩
       simp only [pow_zero, coe_one, id_eq] at hk'
       subst hk'
-      rw [← (isCycle_cycleOf _ <| mem_supportFinset.1 hx).orderOf, ← cycleOf_pow_apply_self,
+      rw [← (isCycle_cycleOf _ <| mem_supportFinset_iff.1 hx).orderOf, ← cycleOf_pow_apply_self,
         pow_orderOf_eq_one, one_apply]
     · exact ⟨k + 1, by simp, Nat.le_succ_of_le hk.le, hk'⟩
   · refine ⟨1, zero_lt_one, by simp, ?_⟩
     obtain ⟨k, rfl⟩ := h
-    rw [notMem_supportFinset] at hx
+    rw [notMem_supportFinset_iff] at hx
     rw [pow_apply_eq_self_of_apply_eq_self hx, zpow_apply_eq_self_of_apply_eq_self hx]
 
 theorem zpow_eq_zpow_on_iff [DecidableEq α] [Fintype α]
@@ -462,19 +462,19 @@ theorem mem_list_cycles_iff {α : Type*} [Finite α] {l : List (Perm α)}
     cases nonempty_fintype α
     constructor
     · intro h a ha
-      exact eq_on_supportFinset_mem_disjoint h h2 _ (mem_supportFinset.mpr ha)
+      exact eq_on_supportFinset_mem_disjoint h h2 _ (mem_supportFinset_iff.mpr ha)
     · intro h
       have hσl : σ.supportFinset ⊆ l.prod.supportFinset := by
         intro x hx
-        rw [mem_supportFinset] at hx
-        rwa [mem_supportFinset, ← h _ hx]
+        rw [mem_supportFinset_iff] at hx
+        rwa [mem_supportFinset_iff, ← h _ hx]
       obtain ⟨a, ha, -⟩ := id h3
-      rw [← mem_supportFinset] at ha
+      rw [← mem_supportFinset_iff] at ha
       obtain ⟨τ, hτ, hτa⟩ := exists_mem_supportFinset_of_mem_supportFinset_prod (hσl ha)
       have hτl : ∀ x ∈ τ.supportFinset, τ x = l.prod x := eq_on_supportFinset_mem_disjoint hτ h2
       have key : ∀ x ∈ σ.supportFinset ∩ τ.supportFinset, σ x = τ x := by
         intro x hx
-        rw [h x (mem_supportFinset.mp (mem_of_mem_inter_left hx)),
+        rw [h x (mem_supportFinset_iff.mp (mem_of_mem_inter_left hx)),
           hτl x (mem_of_mem_inter_right hx)]
       convert hτ
       refine h3.eq_on_supportFinset_inter_nonempty_congr (h1 _ hτ) key ?_ ha
@@ -591,12 +591,12 @@ theorem cycleOf_mem_cycleFactorsFinset_iff {f : Perm α} {x : α} :
   constructor
   · rintro ⟨hc, _⟩
     contrapose hc
-    rw [notMem_supportFinset, ← cycleOf_eq_one_iff] at hc
+    rw [notMem_supportFinset_iff, ← cycleOf_eq_one_iff] at hc
     simp [hc]
   · intro hx
-    refine ⟨isCycle_cycleOf _ (mem_supportFinset.mp hx), ?_⟩
+    refine ⟨isCycle_cycleOf _ (mem_supportFinset_iff.mp hx), ?_⟩
     intro y hy
-    rw [mem_supportFinset] at hy
+    rw [mem_supportFinset_iff] at hy
     rw [cycleOf_apply]
     split_ifs with H
     · rfl
@@ -605,13 +605,13 @@ theorem cycleOf_mem_cycleFactorsFinset_iff {f : Perm α} {x : α} :
 
 lemma cycleOf_ne_one_iff_mem_cycleFactorsFinset {g : Equiv.Perm α} {x : α} :
     g.cycleOf x ≠ 1 ↔ g.cycleOf x ∈ g.cycleFactorsFinset := by
-  rw [cycleOf_mem_cycleFactorsFinset_iff, mem_supportFinset, ne_eq, cycleOf_eq_one_iff]
+  rw [cycleOf_mem_cycleFactorsFinset_iff, mem_supportFinset_iff, ne_eq, cycleOf_eq_one_iff]
 
 theorem mem_cycleFactorsFinset_supportFinset_le {p f : Perm α} (h : p ∈ cycleFactorsFinset f) :
     p.supportFinset ≤ f.supportFinset := by
   rw [mem_cycleFactorsFinset_iff] at h
   intro x hx
-  rwa [mem_supportFinset, ← h.right x hx, ← mem_supportFinset]
+  rwa [mem_supportFinset_iff, ← h.right x hx, ← mem_supportFinset_iff]
 
 @[deprecated (since := "2026-11-16")] alias mem_cycleFactorsFinset_support_le :=
     mem_cycleFactorsFinset_supportFinset_le
@@ -710,7 +710,7 @@ theorem Disjoint.disjoint_cycleFactorsFinset {f g : Perm α} (h : Perm.Disjoint 
   rw [disjoint_iff_disjoint_supportFinset] at h
   rw [Finset.disjoint_left]
   intro x hx hy
-  simp only [mem_cycleFactorsFinset_iff, mem_supportFinset] at hx hy
+  simp only [mem_cycleFactorsFinset_iff, mem_supportFinset_iff] at hx hy
   obtain ⟨⟨⟨a, ha, -⟩, hf⟩, -, hg⟩ := hx, hy
   have := h.le_bot (by simp [ha, ← hf a ha, ← hg a ha] : a ∈ f.supportFinset ∩ g.supportFinset)
   tauto
@@ -747,14 +747,14 @@ theorem cycle_is_cycleOf {f c : Equiv.Perm α} {a : α} (ha : a ∈ c.supportFin
     apply symm
     exact
       Equiv.Perm.IsCycle.cycleOf_eq (Equiv.Perm.mem_cycleFactorsFinset_iff.mp hc).left
-        (Equiv.Perm.mem_supportFinset.mp ha)
+        (Equiv.Perm.mem_supportFinset_iff.mp ha)
   let hfc := (Equiv.Perm.disjoint_mul_inv_of_mem_cycleFactorsFinset hc).symm
   let hfc2 := Perm.Disjoint.commute hfc
   rw [← Equiv.Perm.cycleOf_mul_of_apply_right_eq_self hfc2]
   · simp only [hfc2.eq, inv_mul_cancel_right]
   -- `a` is in the support of `c`, hence it is not in the support of `g c⁻¹`
   exact
-    Equiv.Perm.notMem_supportFinset.mp
+    Equiv.Perm.notMem_supportFinset_iff.mp
       (Finset.disjoint_left.mp (Equiv.Perm.Disjoint.disjoint_supportFinset hfc) ha)
 
 theorem isCycleOn_supportFinset_of_mem_cycleFactorsFinset {g c : Equiv.Perm α}
@@ -772,7 +772,7 @@ theorem eq_cycleOf_of_mem_cycleFactorsFinset_iff
     c = g.cycleOf x ↔ x ∈ c.supportFinset := by
   refine ⟨?_, (cycle_is_cycleOf · hc)⟩
   rintro rfl
-  rw [mem_supportFinset, cycleOf_apply_self, ne_eq, ← cycleOf_eq_one_iff]
+  rw [mem_supportFinset_iff, cycleOf_apply_self, ne_eq, ← cycleOf_eq_one_iff]
   exact (mem_cycleFactorsFinset_iff.mp hc).left.ne_one
 
 theorem zpow_apply_mem_supportFinset_of_mem_cycleFactorsFinset_iff {g : Perm α}
@@ -826,7 +826,7 @@ theorem mem_supportFinset_cycle_of_cycle {g d c : Perm α}
     (hc : c ∈ g.cycleFactorsFinset) (hd : d ∈ g.cycleFactorsFinset) :
     ∀ x : α, d x ∈ c.supportFinset ↔ x ∈ c.supportFinset := by
   intro x
-  simp only [mem_supportFinset, not_iff_not]
+  simp only [mem_supportFinset_iff, not_iff_not]
   by_cases h : c = d
   · rw [← h, EmbeddingLike.apply_eq_iff_eq]
   · rw [← Perm.mul_apply,
@@ -895,7 +895,7 @@ theorem cycleFactorsFinset_mul_inv_mem_eq_sdiff [DecidableEq α] [Fintype α] {f
           · rw [← hfx]
             simpa [hx] using hfx.symm
           · rw [mul_apply]
-            rw [← hf.right _ (mem_supportFinset.mpr hfx)] at hx
+            rw [← hf.right _ (mem_supportFinset_iff.mpr hfx)] at hx
             contradiction
       · exact fun H =>
         notMem_empty _ (hd.disjoint_cycleFactorsFinset.le_bot (mem_inter_of_mem hf H))
@@ -910,7 +910,7 @@ theorem cycleFactorsFinset_mul_inv_mem_eq_sdiff [DecidableEq α] [Fintype α] {f
           · rw [← hfx]
             simpa [hx] using hfx.symm
           · rw [mul_apply]
-            rw [← hf.right _ (mem_supportFinset.mpr hfx)] at hx
+            rw [← hf.right _ (mem_supportFinset_iff.mpr hfx)] at hx
             contradiction
       · exact fun H =>
         notMem_empty _ (hd.disjoint_cycleFactorsFinset.le_bot (mem_inter_of_mem H hf))

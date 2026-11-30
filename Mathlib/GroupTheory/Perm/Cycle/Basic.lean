@@ -332,7 +332,7 @@ noncomputable def IsCycle.zpowersEquivSupportFinset {σ : Perm α} (hσ : IsCycl
     (fun (τ : ↥((Subgroup.zpowers σ) : Set (Perm α))) =>
       ⟨(τ : Perm α) (Classical.choose hσ), by
         obtain ⟨τ, n, rfl⟩ := τ
-        rw [Subtype.coe_mk, zpow_apply_mem_supportFinset, mem_supportFinset]
+        rw [Subtype.coe_mk, zpow_apply_mem_supportFinset, mem_supportFinset_iff]
         exact (Classical.choose_spec hσ).1⟩)
     (by
       constructor
@@ -344,7 +344,7 @@ noncomputable def IsCycle.zpowersEquivSupportFinset {σ : Perm α} (hσ : IsCycl
           rw [Subtype.coe_mk, Subtype.coe_mk, zpow_apply_comm σ m i, zpow_apply_comm σ n i]
           exact congr_arg _ (Subtype.ext_iff.mp h)
       · rintro ⟨y, hy⟩
-        rw [mem_supportFinset] at hy
+        rw [mem_supportFinset_iff] at hy
         obtain ⟨n, rfl⟩ := (Classical.choose_spec hσ).2 hy
         exact ⟨⟨σ ^ n, n, rfl⟩, rfl⟩)
 
@@ -355,7 +355,7 @@ noncomputable def IsCycle.zpowersEquivSupportFinset {σ : Perm α} (hσ : IsCycl
 theorem IsCycle.zpowersEquivSupportFinset_apply {σ : Perm α} (hσ : IsCycle σ) {n : ℕ} :
     hσ.zpowersEquivSupportFinset ⟨σ ^ n, n, rfl⟩ =
       ⟨(σ ^ n) (Classical.choose hσ),
-        pow_apply_mem_supportFinset.2 (mem_supportFinset.2 (Classical.choose_spec hσ).1)⟩ :=
+        pow_apply_mem_supportFinset.2 (mem_supportFinset_iff.2 (Classical.choose_spec hσ).1)⟩ :=
   rfl
 
 @[deprecated (since := "2026-11-16")] alias IsCycle.zpowersEquivSupport_apply :=
@@ -365,7 +365,7 @@ theorem IsCycle.zpowersEquivSupportFinset_apply {σ : Perm α} (hσ : IsCycle σ
 theorem IsCycle.zpowersEquivSupportFinset_symm_apply {σ : Perm α} (hσ : IsCycle σ) (n : ℕ) :
     hσ.zpowersEquivSupportFinset.symm
         ⟨(σ ^ n) (Classical.choose hσ),
-          pow_apply_mem_supportFinset.2 (mem_supportFinset.2 (Classical.choose_spec hσ).1)⟩ =
+          pow_apply_mem_supportFinset.2 (mem_supportFinset_iff.2 (Classical.choose_spec hσ).1)⟩ =
       ⟨σ ^ n, n, rfl⟩ :=
   (Equiv.symm_apply_eq _).2 hσ.zpowersEquivSupportFinset_apply
 
@@ -457,7 +457,7 @@ theorem IsCycle.sign {f : Perm α} (hf : IsCycle f) : sign f = -(-1) ^ #f.suppor
         rfl
       else by
         have h : #(swap x (f x) * f).supportFinset + 1 = #f.supportFinset := by
-          rw [← insert_erase (mem_supportFinset.2 hx.1), supportFinset_swap_mul_eq _ _ h1,
+          rw [← insert_erase (mem_supportFinset_iff.2 hx.1), supportFinset_swap_mul_eq _ _ h1,
             card_insert_of_notMem (notMem_erase _ _), sdiff_singleton_eq_erase]
         rw [sign_mul, sign_swap hx.1.symm, (hf.swap_mul hx.1 h1).sign, ← h]
         simp only [mul_neg, neg_mul, one_mul, neg_neg, pow_add, pow_one, mul_one]
@@ -467,7 +467,7 @@ theorem IsCycle.of_pow {n : ℕ} (h1 : IsCycle (f ^ n))
     (h2 : f.supportFinset ⊆ (f ^ n).supportFinset) :
     IsCycle f := by
   have key : ∀ x : α, (f ^ n) x ≠ x ↔ f x ≠ x := by
-    simp_rw [← mem_supportFinset, ← Finset.ext_iff]
+    simp_rw [← mem_supportFinset_iff, ← Finset.ext_iff]
     exact (supportFinset_pow_subset _ n).antisymm h2
   obtain ⟨x, hx1, hx2⟩ := h1
   refine ⟨x, (key x).mp hx1, fun y hy => ?_⟩
@@ -498,15 +498,15 @@ theorem IsCycle.supportFinset_congr (hf : IsCycle f) (hg : IsCycle g)
     refine le_antisymm h ?_
     intro z hz
     obtain ⟨x, hx, _⟩ := id hf
-    have hx' : g x ≠ x := by rwa [← h' x (mem_supportFinset.mpr hx)]
-    obtain ⟨m, hm⟩ := hg.exists_pow_eq hx' (mem_supportFinset.mp hz)
+    have hx' : g x ≠ x := by rwa [← h' x (mem_supportFinset_iff.mpr hx)]
+    obtain ⟨m, hm⟩ := hg.exists_pow_eq hx' (mem_supportFinset_iff.mp hz)
     have h'' : ∀ x ∈ f.supportFinset ∩ g.supportFinset, f x = g x := by
       intro x hx
       exact h' x (mem_of_mem_inter_left hx)
     rwa [← hm, ←
       pow_eq_on_of_mem_supportFinset h'' _ x
-        (mem_inter_of_mem (mem_supportFinset.mpr hx) (mem_supportFinset.mpr hx')),
-      pow_apply_mem_supportFinset, mem_supportFinset]
+        (mem_inter_of_mem (mem_supportFinset_iff.mpr hx) (mem_supportFinset_iff.mpr hx')),
+      pow_apply_mem_supportFinset, mem_supportFinset_iff]
   refine Equiv.Perm.supportFinset_congr h ?_
   simpa [← this] using h'
 
@@ -517,10 +517,12 @@ and that intersection is not empty, then the two cyclic permutations must be equ
 theorem IsCycle.eq_on_supportFinset_inter_nonempty_congr (hf : IsCycle f) (hg : IsCycle g)
     (h : ∀ x ∈ f.supportFinset ∩ g.supportFinset, f x = g x)
     (hx : f x = g x) (hx' : x ∈ f.supportFinset) : f = g := by
-  have hx'' : x ∈ g.supportFinset := by rwa [mem_supportFinset, ← hx, ← mem_supportFinset]
+  have hx'' : x ∈ g.supportFinset := by
+    rwa [mem_supportFinset_iff, ← hx, ← mem_supportFinset_iff]
   have : f.supportFinset ⊆ g.supportFinset := by
     intro y hy
-    obtain ⟨k, rfl⟩ := hf.exists_pow_eq (mem_supportFinset.mp hx') (mem_supportFinset.mp hy)
+    obtain ⟨k, rfl⟩ :=
+      hf.exists_pow_eq (mem_supportFinset_iff.mp hx') (mem_supportFinset_iff.mp hy)
     rwa [pow_eq_on_of_mem_supportFinset h _ _ (mem_inter_of_mem hx' hx''),
       pow_apply_mem_supportFinset]
   rw [inter_eq_left.mpr this] at h
@@ -543,7 +545,7 @@ theorem IsCycle.supportFinset_pow_eq_iff (hf : IsCycle f) {n : ℕ} :
     ext z
     by_cases hz : f z = z
     · rw [pow_apply_eq_self_of_apply_eq_self hz, one_apply]
-    · obtain ⟨k, rfl⟩ := hf.exists_pow_eq hz (mem_supportFinset.mp hx)
+    · obtain ⟨k, rfl⟩ := hf.exists_pow_eq hz (mem_supportFinset_iff.mp hx)
       apply (f ^ k).injective
       rw [← mul_apply, (Commute.pow_pow_self _ _ _).eq, mul_apply]
       simpa using H
@@ -592,7 +594,7 @@ theorem IsCycle.pow_eq_one_iff [Finite β] {f : Perm β} (hf : IsCycle f) {n : �
       exact ⟨x, hx, by simp [h]⟩
     · rintro ⟨x, hx, hx'⟩
       by_cases h : supportFinset (f ^ n) = supportFinset f
-      · rw [← mem_supportFinset, ← h, mem_supportFinset] at hx
+      · rw [← mem_supportFinset_iff, ← h, mem_supportFinset_iff] at hx
         contradiction
       · rw [hf.supportFinset_pow_eq_iff, Classical.not_not] at h
         obtain ⟨k, rfl⟩ := h
@@ -627,11 +629,11 @@ theorem IsCycle.pow_eq_pow_iff [Finite β] {f : Perm β} (hf : IsCycle f) {a b :
         rw [this]
       rw [hf.pow_eq_one_iff]
       by_cases hfa : (f ^ a) x ∈ f.supportFinset
-      · refine ⟨(f ^ a) x, mem_supportFinset.mp hfa, ?_⟩
+      · refine ⟨(f ^ a) x, mem_supportFinset_iff.mp hfa, ?_⟩
         simp [pow_sub _ hab, ← hx']
       · have h := @Equiv.Perm.zpow_apply_comm _ f 1 a x
         simp only [zpow_one, zpow_natCast] at h
-        rw [notMem_supportFinset, h, Function.Injective.eq_iff (f ^ a).injective] at hfa
+        rw [notMem_supportFinset_iff, h, Function.Injective.eq_iff (f ^ a).injective] at hfa
         contradiction
 
 theorem IsCycle.isCycle_pow_pos_of_lt_prime_order [Finite β] {f : Perm β} (hf : IsCycle f)
@@ -667,7 +669,8 @@ theorem IsCycle.isConj (hσ : IsCycle σ) (hτ : IsCycle τ) (h : #σ.supportFin
       ?_
   intro x hx
   simp only [Equiv.trans_apply]
-  obtain ⟨n, rfl⟩ := hσ.exists_pow_eq (Classical.choose_spec hσ).1 (mem_supportFinset.1 hx)
+  obtain ⟨n, rfl⟩ :=
+    hσ.exists_pow_eq (Classical.choose_spec hσ).1 (mem_supportFinset_iff.1 hx)
   simp [← Perm.mul_apply, ← pow_succ']
 
 theorem IsCycle.isConj_iff (hσ : IsCycle σ) (hτ : IsCycle τ) :
@@ -885,7 +888,7 @@ variable [DecidableEq α] [Fintype α]
 theorem exists_cycleOn (s : Finset α) :
     ∃ f : Perm α, f.IsCycleOn s ∧ f.supportFinset ⊆ s := by
   refine ⟨s.toList.formPerm, ?_, fun x hx => by
-    simpa using List.mem_of_formPerm_apply_ne (Perm.mem_supportFinset.1 hx)⟩
+    simpa using List.mem_of_formPerm_apply_ne (Perm.mem_supportFinset_iff.1 hx)⟩
   simpa using s.nodup_toList.isCycleOn_formPerm
 
 end Finset
@@ -1018,7 +1021,7 @@ def subtypePermOfSupportFinsetLE (c : Perm α) {s : Finset α}
 /-- Support of a cycle is nonempty -/
 theorem IsCycle.nonempty_supportFinset {g : Perm α} (hg : g.IsCycle) :
     g.supportFinset.Nonempty :=
-  let ⟨x, hx, _⟩ := hg; ⟨x, mem_supportFinset.2 hx⟩
+  let ⟨x, hx, _⟩ := hg; ⟨x, mem_supportFinset_iff.2 hx⟩
 
 @[deprecated (since := "2026-11-16")] alias IsCycle.nonempty_support :=
     IsCycle.nonempty_supportFinset
@@ -1034,12 +1037,12 @@ theorem IsCycle.commute_iff' {g c : Perm α} (hc : c.IsCycle) :
     use hgc'
     obtain ⟨a, ha⟩ := IsCycle.nonempty_supportFinset hc
     obtain ⟨i, hi⟩ :=
-        hc.sameCycle (mem_supportFinset.mp ha) (mem_supportFinset.mp ((hgc' a).mpr ha))
+        hc.sameCycle (mem_supportFinset_iff.mp ha) (mem_supportFinset_iff.mp ((hgc' a).mpr ha))
     use i
     ext ⟨x, hx⟩
     simp only [subtypePermOfSupportFinset, Subtype.coe_mk, subtypePerm_apply]
     rw [subtypePerm_apply_zpow_of_mem]
-    obtain ⟨j, rfl⟩ := hc.sameCycle (mem_supportFinset.mp ha) (mem_supportFinset.mp hx)
+    obtain ⟨j, rfl⟩ := hc.sameCycle (mem_supportFinset_iff.mp ha) (mem_supportFinset_iff.mp hx)
     simp only [← mul_apply, Commute.eq (Commute.zpow_right hgc j)]
     rw [← zpow_add, add_comm i j, zpow_add]
     simp only [mul_apply, EmbeddingLike.apply_eq_iff_eq]
@@ -1056,7 +1059,7 @@ theorem IsCycle.commute_iff' {g c : Perm α} (hc : c.IsCycle) :
       simp only [← Subtype.coe_inj, subtypePermOfSupportFinset, subtypePerm_apply,
         subtypePerm_apply_zpow_of_mem] at hix
       exact hix.symm
-    · rw [notMem_supportFinset.mp hx, eq_comm, ← notMem_supportFinset]
+    · rw [notMem_supportFinset_iff.mp hx, eq_comm, ← notMem_supportFinset_iff]
       contrapose hx
       exact (hc' x).mp hx
 
@@ -1074,7 +1077,8 @@ theorem IsCycle.commute_iff {g c : Perm α} (hc : c.IsCycle) :
   intro a
   by_cases ha : a ∈ c.supportFinset
   · rw [imp_iff_right ha, ofSubtype_subtypePerm_of_mem hc' ha]
-  · rw [iff_true_left (fun b ↦ (ha b).elim), ofSubtype_apply_of_not_mem, ← notMem_supportFinset]
+  · rw [iff_true_left (fun b ↦ (ha b).elim), ofSubtype_apply_of_not_mem,
+      ← notMem_supportFinset_iff]
     · exact Finset.notMem_mono (supportFinset_zpow_subset c k) ha
     · exact ha
 
@@ -1093,7 +1097,7 @@ theorem zpow_eq_ofSubtype_subtypePerm_iff
     · rw [ofSubtype_apply_of_mem (subtypePerm c _ ^ n) hx,
         subtypePerm_zpow, subtypePerm_apply]
     · rw [ofSubtype_apply_of_not_mem (subtypePerm c _ ^ n) hx,
-        ← notMem_supportFinset]
+        ← notMem_supportFinset_iff]
       exact fun hx' ↦ hx (hc (supportFinset_zpow_subset _ _ hx'))
 
 theorem cycle_zpow_mem_supportFinset_iff {g : Perm α}

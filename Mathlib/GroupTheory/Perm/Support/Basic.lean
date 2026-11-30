@@ -42,22 +42,22 @@ section Support
 variable {f g : Perm α}
 
 unseal support in @[grind =, simp]
-theorem mem_support {x : α} : x ∈ f.support ↔ f x ≠ x := Set.mem_ofPred
+theorem mem_support_iff {x : α} : x ∈ f.support ↔ f x ≠ x := Set.mem_ofPred
 
 theorem apply_ne_of_mem_support {x} (h : x ∈ f.support) : f x ≠ x := by grind
 theorem mem_support_of_apply_ne {x} (h : f x ≠ x) : x ∈ f.support := by grind
 
 theorem mem_support_iff_not_isFixedPt {x : α} : x ∈ f.support ↔ ¬ (⇑f).IsFixedPt x :=
-  mem_support.trans Iff.rfl
+  mem_support_iff.trans Iff.rfl
 
 theorem support_def : f.support = {x | f x ≠ x} := by grind
 
 theorem support_compl_def : f.supportᶜ = {x | f x = x} := by grind
 
 instance [DecidableEq α] : DecidablePred (· ∈ f.support) := fun _ =>
-  decidable_of_decidable_of_iff mem_support.symm
+  decidable_of_decidable_of_iff mem_support_iff.symm
 
-theorem notMem_support {x : α} : x ∉ f.support ↔ f x = x := mem_support.not_left
+theorem notMem_support_iff {x : α} : x ∉ f.support ↔ f x = x := mem_support_iff.not_left
 
 theorem apply_eq_of_notMem_support {x} (h : x ∉ f.support) : f x = x := by grind
 theorem notMem_support_of_apply_eq {x} (h : f x = x) : x ∉ f.support := by grind
@@ -111,7 +111,7 @@ theorem support_eq_pair_iff_eq_swap {x y} [DecidableEq α] : f.support = {x, y} 
 /-- If `g` and `c` commute, then `g` stabilizes the support of `c`. -/
 theorem mem_support_iff_of_commute {g c : Perm α} (hgc : Commute g c) (x : α) :
     g x ∈ c.support ↔ x ∈ c.support := by
-  simp only [mem_support, ne_eq, hgc.symm.apply_apply, g.apply_eq_iff_eq]
+  simp only [mem_support_iff, ne_eq, hgc.symm.apply_apply, g.apply_eq_iff_eq]
 
 theorem support_congr (h : f.support ⊆ g.support) (h' : ∀ x ∈ g.support, f x = g x) : f = g := by
   grind
@@ -179,7 +179,7 @@ theorem ofSubtype_subtypePerm_eq_iff_support_subset {g c : Equiv.Perm α} {s : S
 theorem support_ofSubtype {p : α → Prop} [DecidablePred p] (u : Perm (Subtype p)) :
     (ofSubtype u).support = Subtype.val '' u.support := by
   ext x
-  simp only [mem_support, ne_eq, Set.mem_image,
+  simp only [mem_support_iff, ne_eq, Set.mem_image,
     Subtype.exists, exists_and_right, exists_eq_right, not_iff_comm, not_exists, not_not]
   by_cases hx : p x
   · simp only [forall_prop_of_true hx, ofSubtype_apply_of_mem u hx, ← Subtype.coe_inj]
@@ -214,13 +214,13 @@ theorem support_sdiff_subset_support_swap_mul [DecidableEq α] (f : Perm α) (x 
 
 theorem support_swap_mul_subset [DecidableEq α] (f : Perm α) (x : α) :
     (swap x (f x) * f).support ⊆ f.support \ {x} := fun y => by
-  simp only [mem_support, swap_apply_def, mul_apply, f.injective.eq_iff]
+  simp only [mem_support_iff, swap_apply_def, mul_apply, f.injective.eq_iff]
   grind
 
 theorem support_swap_mul_eq [DecidableEq α] (f : Perm α) (x : α) (h : f (f x) ≠ x) :
     (swap x (f x) * f).support = f.support \ {x} := by
   refine (support_swap_mul_subset f x).antisymm fun z hz => ?_
-  simp only [mem_support, swap_apply_def, mul_apply, f.injective.eq_iff]
+  simp only [mem_support_iff, swap_apply_def, mul_apply, f.injective.eq_iff]
   grind
 
 theorem mem_support_swap_mul_imp_mem_support_ne [DecidableEq α] {x y : α}
@@ -237,9 +237,9 @@ variable {β} {p : β → Prop} [DecidablePred p]
 theorem support_extend_domain (f : α ≃ Subtype p) {g : Perm α} :
     support (g.extendDomain f) = Subtype.val ∘ f '' g.support := Set.ext fun b => by
   by_cases pb : p b
-  · simp only [mem_support, extendDomain_apply_subtype _ _ pb, ne_eq, Set.mem_image,
+  · simp only [mem_support_iff, extendDomain_apply_subtype _ _ pb, ne_eq, Set.mem_image,
     Function.comp_apply]; grind
-  · simp only [mem_support, extendDomain_apply_not_subtype _ _ pb, ne_eq, not_true_eq_false,
+  · simp only [mem_support_iff, extendDomain_apply_not_subtype _ _ pb, ne_eq, not_true_eq_false,
     Set.mem_image, Function.comp_apply, false_iff, not_exists, not_and]; grind
 
 end ExtendDomain

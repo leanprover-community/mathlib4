@@ -187,7 +187,7 @@ theorem MonovaryOn.sum_smul_comp_perm_eq_sum_smul_iff (hfg : MonovaryOn f g s)
     rw [← Perm.support_def]
     refine (Perm.support_mul_subset σ <| swap x y).trans
       (Set.union_subset (by rwa [Perm.support_def]) fun z hz ↦ ?_)
-    obtain ⟨_, rfl | rfl⟩ := swap_apply_ne_self_iff.1 (Perm.mem_support.mp hz) <;> assumption
+    obtain ⟨_, rfl | rfl⟩ := swap_apply_ne_self_iff.1 (Perm.mem_support_iff.mp hz) <;> assumption
   refine ((hfg.sum_smul_comp_perm_le_sum_smul hτs).trans_lt' ?_).ne
   obtain rfl | hxy := eq_or_ne x y
   · cases lt_irrefl _ hfxy

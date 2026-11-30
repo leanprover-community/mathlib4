@@ -123,13 +123,13 @@ theorem card_supportFinset_swap_mul {x : α} (hx : f x ≠ x) :
   have h : (swap x (f x) * f).supportFinset ⊆ f.supportFinset := fun _ hz =>
     (mem_supportFinset_swap_mul_imp_mem_supportFinset_ne hz).left
   card_lt_card ⟨h, fun h =>
-    absurd (h (mem_supportFinset.2 hx)) (mt mem_supportFinset.1 (by simp))⟩
+    absurd (h (mem_supportFinset_iff.2 hx)) (mt mem_supportFinset_iff.1 (by simp))⟩
 
 @[deprecated (since := "2026-11-16")] alias card_support_swap_mul := card_supportFinset_swap_mul
 
 theorem fixed_point_card_add_two_le_of_ne_one (h : f ≠ 1) :
     #{x | f x = x} + 2 ≤ Fintype.card α := by
-  have hc : #{x | f x = x} = #f.supportFinsetᶜ := by congr 1; ext; simp [mem_supportFinset]
+  have hc : #{x | f x = x} = #f.supportFinsetᶜ := by congr 1; ext; simp [mem_supportFinset_iff]
   rw [hc, Nat.add_comm, ← card_add_card_compl f.supportFinset]
   exact Nat.add_le_add_right (two_le_card_supportFinset_of_ne_one h) _
 

@@ -103,7 +103,7 @@ theorem encard_support_extend_domain {β : Type*} {p : β → Prop} [DecidablePr
 
 theorem fixed_point_encard_add_two_le_of_ne_one (h : f ≠ 1) :
     Set.encard {x | f x = x} + 2 ≤ ENat.card α := by
-  have hc : {x | f x = x} = f.supportᶜ := by ext; simp [mem_support]
+  have hc : {x | f x = x} = f.supportᶜ := by ext; simp [mem_support_iff]
   rw [hc, add_comm, ← Set.encard_add_encard_compl f.support]
   exact add_le_add_left (two_le_encard_support_of_ne_one h) _
 
@@ -114,7 +114,7 @@ theorem encard_support_swap_mul [DecidableEq α] {x : α} (hf : f.support.Finite
   have h : (swap x (f x) * f).support ⊆ f.support := fun _ hz =>
     (mem_support_swap_mul_imp_mem_support_ne hz).left
   (hf.subset h).encard_lt_encard
-    ⟨h, fun h => absurd (h (mem_support.2 hx)) (mt mem_support.1 (by simp))⟩
+    ⟨h, fun h => absurd (h (mem_support_iff.2 hx)) (mt mem_support_iff.1 (by simp))⟩
 
 end Finitary
 

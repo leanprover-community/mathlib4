@@ -241,7 +241,7 @@ theorem injective : Function.Injective a := by
   simp only [Perm.disjoint_iff_forall_apply_eq_or_apply_eq, not_forall, not_or]
   use a c
   conv_rhs => rw [h]
-  simp only [← Perm.mem_supportFinset, a.mem_supportFinset_self c, a.mem_supportFinset_self d,
+  simp only [← Perm.mem_supportFinset_iff, a.mem_supportFinset_self c, a.mem_supportFinset_self d,
     and_self]
 
 theorem cycleOf_eq : g.cycleOf (a c) = c :=
@@ -266,7 +266,7 @@ theorem mem_fixedPoints_or_exists_zpow_eq (x : α) :
       ∃ (c : g.cycleFactorsFinset) (_ : x ∈ c.val.supportFinset) (m : ℤ), (g ^ m) (a c) = x := by
   rw [Classical.or_iff_not_imp_left]
   intro hx
-  rw [Function.mem_fixedPoints_iff, ← ne_eq, ← mem_supportFinset,
+  rw [Function.mem_fixedPoints_iff, ← ne_eq, ← mem_supportFinset_iff,
     ← cycleOf_mem_cycleFactorsFinset_iff] at hx
   refine ⟨⟨g.cycleOf x, hx⟩, ?_, (a.sameCycle hx)⟩
   rw [mem_supportFinset_cycleOf_iff, ← cycleOf_mem_cycleFactorsFinset_iff]
@@ -297,7 +297,7 @@ theorem ofPermHomFun_apply_of_cycleOf_mem {x : α} {c : g.cycleFactorsFinset}
 theorem ofPermHomFun_apply_of_mem_fixedPoints {x : α} (hx : x ∈ Function.fixedPoints g) :
     ofPermHomFun a τ x = x := by
   rw [ofPermHomFun, dite_eq_right]
-  rw [cycleOf_mem_cycleFactorsFinset_iff, notMem_supportFinset]
+  rw [cycleOf_mem_cycleFactorsFinset_iff, notMem_supportFinset_iff]
   exact hx
 
 theorem ofPermHomFun_apply_mem_supportFinset_cycle_iff {x : α} {c : g.cycleFactorsFinset} :
@@ -308,7 +308,7 @@ theorem ofPermHomFun_apply_mem_supportFinset_cycle_iff {x : α} {c : g.cycleFact
     suffices ∀ (d : g.cycleFactorsFinset), x ∉ (d : Perm α).supportFinset by
       simp only [this]
     intro d hx'
-    rw [Function.mem_fixedPoints_iff, ← notMem_supportFinset] at hx
+    rw [Function.mem_fixedPoints_iff, ← notMem_supportFinset_iff] at hx
     apply hx
     exact mem_cycleFactorsFinset_supportFinset_le d.prop hx'
   · rw [ofPermHomFun_apply_of_cycleOf_mem a τ hd hm] --
@@ -375,13 +375,13 @@ theorem ofPermHom_supportFinset :
     (ofPermHom a τ).supportFinset =
       (τ : Perm g.cycleFactorsFinset).supportFinset.biUnion (fun c ↦ c.val.supportFinset) := by
   ext x
-  simp only [mem_supportFinset, Finset.mem_biUnion, ofPermHom_apply]
+  simp only [mem_supportFinset_iff, Finset.mem_biUnion, ofPermHom_apply]
   rcases mem_fixedPoints_or_exists_zpow_eq a x with (hx | ⟨c, hc, m, hm⟩)
   · simp only [ofPermHomFun_apply_of_mem_fixedPoints a τ hx, ne_eq, not_true_eq_false, false_iff,
-      ← mem_supportFinset]
+      ← mem_supportFinset_iff]
     rintro ⟨c, -, hc⟩
     rw [Function.mem_fixedPoints_iff] at hx
-    exact mem_supportFinset.mp ((mem_cycleFactorsFinset_supportFinset_le c.prop) hc) hx
+    exact mem_supportFinset_iff.mp ((mem_cycleFactorsFinset_supportFinset_le c.prop) hc) hx
   · rw [ofPermHomFun_apply_of_cycleOf_mem a τ hc hm]
     conv_lhs => rw [← hm]
     rw [(g ^ m).injective.ne_iff, a.injective.ne_iff, not_iff_comm]
@@ -389,11 +389,11 @@ theorem ofPermHom_supportFinset :
     · simp only [H, iff_true]
       push Not
       intro d hd
-      rw [← notMem_supportFinset]
+      rw [← notMem_supportFinset_iff]
       have := g.cycleFactorsFinset_pairwise_disjoint c.prop d.prop
       rw [disjoint_iff_disjoint_supportFinset, Finset.disjoint_left] at this
       exact this (by lia) hc
-    · simpa only [H, iff_false, not_not] using ⟨c, H, mem_supportFinset.mp hc⟩
+    · simpa only [H, iff_false, not_not] using ⟨c, H, mem_supportFinset_iff.mp hc⟩
 
 @[deprecated (since := "2026-11-16")] alias ofPermHom_support := ofPermHom_supportFinset
 
@@ -437,7 +437,7 @@ theorem toCentralizer_equivariant :
     rw [this, ← (mem_cycleFactorsFinset_iff.mp ((τ : Perm g.cycleFactorsFinset) c).prop).2]
     rw [ofPermHomFun_apply_mem_supportFinset_cycle_iff]
     exact hx
-  · rw [notMem_supportFinset.mp hx, eq_comm, ← notMem_supportFinset,
+  · rw [notMem_supportFinset_iff.mp hx, eq_comm, ← notMem_supportFinset_iff,
       ofPermHomFun_apply_mem_supportFinset_cycle_iff]
     exact hx
 
@@ -514,11 +514,11 @@ theorem kerParam_apply {u : Perm (Function.fixedPoints g)}
     else ofSubtype u x := by
   split_ifs with hx
   · have hx' := hx
-    rw [cycleOf_mem_cycleFactorsFinset_iff, mem_supportFinset, Ne,
+    rw [cycleOf_mem_cycleFactorsFinset_iff, mem_supportFinset_iff, Ne,
       ← Function.mem_fixedPoints_iff] at hx'
     rw [kerParam, MonoidHom.noncommCoprod_apply', mul_apply, ofSubtype_apply_of_not_mem u hx',
       noncommPiCoprod_apply, ← Finset.noncommProd_erase_mul _ (Finset.mem_univ ⟨g.cycleOf x, hx⟩),
-      mul_apply, ← notMem_supportFinset]
+      mul_apply, ← notMem_supportFinset_iff]
     contrapose hx'
     obtain ⟨a, ha1, ha2⟩ := mem_supportFinset_of_mem_noncommProd_supportFinset hx'
     simp only [Finset.mem_erase, Finset.mem_univ, and_true, Ne, Subtype.ext_iff] at ha1
@@ -527,10 +527,10 @@ theorem kerParam_apply {u : Perm (Function.fixedPoints g)}
     obtain ⟨k, hk⟩ := mem_zpowers_iff.mp (v a).property
     replace ha2 := key (supportFinset_zpow_subset a.val k (hk ▸ ha2))
     obtain ⟨k, hk⟩ := mem_zpowers_iff.mp (v ⟨g.cycleOf x, hx⟩).property
-    rwa [← hk, zpow_apply_mem_supportFinset, notMem_supportFinset, cycleOf_apply_self] at ha2
+    rwa [← hk, zpow_apply_mem_supportFinset, notMem_supportFinset_iff, cycleOf_apply_self] at ha2
   · rw [cycleOf_mem_cycleFactorsFinset_iff] at hx
     rw [kerParam, MonoidHom.noncommCoprod_apply, mul_apply, Equiv.apply_eq_iff_eq,
-      ← notMem_supportFinset]
+      ← notMem_supportFinset_iff]
     contrapose hx
     obtain ⟨a, -, ha⟩ := mem_supportFinset_of_mem_noncommProd_supportFinset
       (comm := fun a ha b hb h ↦
@@ -590,10 +590,10 @@ theorem kerParam_range_eq :
     ext x
     rw [kerParam_apply]
     split_ifs with hx
-    · rw [cycleOf_mem_cycleFactorsFinset_iff, mem_supportFinset] at hx
+    · rw [cycleOf_mem_cycleFactorsFinset_iff, mem_supportFinset_iff] at hx
       rw [ofSubtype_apply_of_mem, subtypePerm_apply]
-      rwa [mem_supportFinset, cycleOf_apply_self, ne_eq]
-    · rw [cycleOf_mem_cycleFactorsFinset_iff, notMem_supportFinset] at hx
+      rwa [mem_supportFinset_iff, cycleOf_apply_self, ne_eq]
+    · rw [cycleOf_mem_cycleFactorsFinset_iff, notMem_supportFinset_iff] at hx
       rwa [ofSubtype_apply_of_mem, subtypePerm_apply]
 
 theorem kerParam_range_le_centralizer :

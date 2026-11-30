@@ -45,10 +45,14 @@ variable [DecidableEq α] [Fintype α] {f g : Perm α}
 @[expose] def supportFinset (f : Perm α) : Finset α := {x | f x ≠ x}
 
 @[simp]
-theorem mem_supportFinset {x : α} : x ∈ f.supportFinset ↔ f x ≠ x := by
+theorem mem_supportFinset_iff {x : α} : x ∈ f.supportFinset ↔ f x ≠ x := by
   rw [supportFinset, mem_filter, and_iff_right (mem_univ x)]
 
-theorem notMem_supportFinset {x : α} : x ∉ f.supportFinset ↔ f x = x := by simp
+@[deprecated (since := "2026-11-16")] alias mem_support := mem_supportFinset_iff
+
+theorem notMem_supportFinset_iff {x : α} : x ∉ f.supportFinset ↔ f x = x := by simp
+
+@[deprecated (since := "2026-11-16")] alias notMem_support := notMem_supportFinset_iff
 
 @[norm_cast]
 theorem coe_supportFinset_eq_support (f : Perm α) :

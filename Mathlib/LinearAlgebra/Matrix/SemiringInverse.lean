@@ -360,7 +360,7 @@ theorem isAddUnit_detp_smul_mul_adjp {d : n → R} (hAB : A * B = diagonal d) :
   replace h := ne_of_apply_ne sign h
   rw [ne_eq, eq_comm, eq_inv_iff_mul_eq_one] at h
   obtain ⟨l, hl1, hl2⟩ := exists_mem_support_ne h (τ⁻¹ j)
-  rw [mem_support, ne_comm] at hl1
+  rw [mem_support_iff, ne_comm] at hl1
   rw [ne_comm, ne_eq, ← mem_singleton, ← mem_compl] at hl2
   rw [← prod_mul_prod_compl {τ⁻¹ j}, mul_mul_mul_comm, mul_comm, ← smul_eq_mul]
   apply IsAddUnit.smul_right
