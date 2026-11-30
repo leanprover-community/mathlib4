@@ -18,8 +18,8 @@ If `F` is a type of functions from `α` onto itself equipped with a monoid struc
 `1` is the identity and multiplication is given by composition, then natural exponentiation
 corresponds to iteration of composition.
 
-This is separated from the `Mathlib.Algebra.Group.IsApply` file to avoid importing `Monoid` there.
-See note [IsApply classes].
+This is separated from {module}`Mathlib.Algebra.Group.IsApply` to avoid importing `Monoid` there.
+See {library_note}`IsApply classes`.
 -/
 
 public section
