@@ -194,11 +194,20 @@ theorem mem_quotient_iff_mem {I J : Ideal R} [I.IsTwoSided] (hIJ : I ≤ J) {x :
 
 /-- The bijection between ring homomorphisms `φ : R →+* S` with two-sided ideal `I ≤ ker(φ)` and
 ring homomorphisms `R/I →+* S`. -/
-@[simps]
 def Quotient.liftEquiv (I : Ideal R) [I.IsTwoSided] :
     {φ : R →+* S // I ≤ RingHom.ker φ} ≃ (R ⧸ I →+* S) where
   toFun f := lift _ _ f.prop
   invFun f := ⟨f.comp <| mk I, fun _ h ↦ by simp [eq_zero_iff_mem.mpr h]⟩
+
+@[simp]
+lemma Quotient.liftEquiv_apply_mk {I : Ideal R} [I.IsTwoSided]
+    (f : {φ : R →+* S // I ≤ RingHom.ker φ}) (r : R) : liftEquiv I f (mk I r) = f.val r :=
+  rfl
+
+@[simp]
+lemma Quotient.liftEquiv_symm_apply {I : Ideal R} [I.IsTwoSided] (f : R ⧸ I →+* S) (r : R) :
+    ((liftEquiv I).symm f).val r = f (mk I r) :=
+  rfl
 
 section ChineseRemainder
 open Function Ideal.Quotient Finset
@@ -517,12 +526,21 @@ theorem Quotient.liftₐ_comp (I : Ideal A) [I.IsTwoSided]
 
 /-- The bijection between algebra homomorphisms `φ : A →ₐ[R₁] B` with two-sided ideal `I ≤ ker(φ)`
 and algebra homomorphisms `A/I →ₐ[R₁] B`. -/
-@[simps]
 def Quotient.liftₐEquiv (I : Ideal A) [I.IsTwoSided] :
     {φ : A →ₐ[R₁] B // I ≤ RingHom.ker φ} ≃ (A ⧸ I →ₐ[R₁] B) where
   toFun f := liftₐ _ _ f.prop
   invFun f := ⟨f.comp _, fun _ h ↦ by simp [eq_zero_iff_mem.mpr h]⟩
   right_inv _ := algHom_ext _ <| liftₐ_comp ..
+
+@[simp]
+lemma Quotient.liftₐEquiv_apply_mk {I : Ideal A} [I.IsTwoSided]
+    (f : {φ : A →ₐ[R₁] B // I ≤ RingHom.ker φ}) (a : A) : liftₐEquiv I f (mk I a) = f.val a :=
+  rfl
+
+@[simp]
+lemma Quotient.liftₐEquiv_symm_apply {I : Ideal A} [I.IsTwoSided] (f : A ⧸ I →ₐ[R₁] B) (a : A) :
+    ((liftₐEquiv I).symm f).val a = f (mk I a) :=
+  rfl
 
 theorem Quotient.span_singleton_one (I : Ideal A) [I.IsTwoSided] :
     Submodule.span A {(1 : A ⧸ I)} = ⊤ := by
