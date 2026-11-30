@@ -291,8 +291,7 @@ def normNumPositivity (pα : Q(PartialOrder $α)) (e : Q($α))
         pure (.nonnegative q(nonneg_of_isNat' $p))
   | .isNegNat _ lit p =>
     let _a ← synthInstanceQ q(Ring $α)
-    let _a ← synthInstanceQ q(PartialOrder $α)
-    let _a ← synthInstanceQ q(IsStrictOrderedRing $α)
+    let _a ← synthInstanceQ q(CharZero $α)
     assumeInstancesCommute
     have p : Q(NormNum.IsInt $e (Int.negOfNat $lit)) := p
     haveI' p' : Nat.ble 1 $lit =Q true := ⟨⟩
@@ -311,14 +310,15 @@ def normNumPositivity (pα : Q(PartialOrder $α)) (e : Q($α))
       pure (.nonnegative q(nonneg_of_isNNRat $p $w))
   | .isNegNNRat _i q n d p =>
     let _a ← synthInstanceQ q(Ring $α)
-    let _a ← synthInstanceQ q(LinearOrder $α)
-    let _a ← synthInstanceQ q(IsStrictOrderedRing $α)
-    assumeInstancesCommute
     have p : Q(NormNum.IsRat $e (.negOfNat $n) $d) := p
     if q < 0 then
+      let _a ← synthInstanceQ q(CharZero $α)
+      assumeInstancesCommute
       haveI' w : decide (Int.negOfNat $n < 0) =Q true := ⟨⟩
       pure (.nonzero q(nz_of_isRat $p $w))
     else -- should not be reachable, but just in case
+      let _a ← synthInstanceQ q(LinearOrder $α)
+      assumeInstancesCommute
       haveI' w : decide (Int.negOfNat $n = 0) =Q true := ⟨⟩
       pure (.nonnegative q(nonneg_of_isRat $p $w))
 
