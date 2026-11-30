@@ -9,7 +9,7 @@ public meta import Mathlib.Tactic.ToDual
 public import Mathlib.Algebra.Group.Action.Basic
 public import Mathlib.Algebra.Group.Pi.Lemmas
 public import Mathlib.Algebra.GroupWithZero.Action.Hom
-public import Mathlib.Algebra.Ring.Defs
+public import Mathlib.Algebra.Ring.Opposite
 
 /-!
 # Type tags for right action on the domain of a function
@@ -78,7 +78,7 @@ The left action can be written in terms of `DomMulAct` as `(DomMulAct.mk c)⁻¹
 level dynamics objects (orbits, invariant functions etc), they coincide for the left and for the
 right action, so lemmas can be formulated in terms of `DomMulAct`.
 
-## Keywords
+## Tags
 
 group action, function, domain
 -/
@@ -98,9 +98,9 @@ def DomMulAct (M : Type*) := MulOpposite M
 @[inherit_doc] postfix:max "ᵈᵐᵃ" => DomMulAct
 @[inherit_doc] postfix:max "ᵈᵃᵃ" => DomAddAct
 
-namespace DomMulAct
-
 variable {M : Type*}
+
+namespace DomMulAct
 
 /-- Equivalence between `M` and `Mᵈᵐᵃ`. -/
 @[to_additive /-- Equivalence between `M` and `Mᵈᵐᵃ`. -/]
@@ -110,21 +110,37 @@ def mk : M ≃ Mᵈᵐᵃ := MulOpposite.opEquiv
 ### Copy instances from `Mᵐᵒᵖ`
 -/
 
-set_option hygiene false in
 run_cmd
-  for n in [`Mul, `One, `Inv, `Semigroup, `CommSemigroup, `LeftCancelSemigroup,
-    `RightCancelSemigroup, `MulOneClass, `Monoid, `CommMonoid, `LeftCancelMonoid,
-    `RightCancelMonoid, `CancelMonoid, `CancelCommMonoid, `InvolutiveInv, `DivInvMonoid,
-    `InvOneClass, `DivInvOneMonoid, `DivisionMonoid, `DivisionCommMonoid, `Group,
-    `CommGroup, `NonAssocSemiring, `NonUnitalSemiring, `Semiring,
-    `Ring, `CommRing].map Lean.mkIdent do
-  Lean.Elab.Command.elabCommand (← `(
-    @[to_additive] instance [$n Mᵐᵒᵖ] : $n Mᵈᵐᵃ := ‹_›
-  ))
+  for n in [``Mul, ``One, ``Inv, ``Semigroup, ``CommSemigroup, ``MulOneClass, ``Monoid,
+      ``CommMonoid, ``CancelMonoid, ``CancelCommMonoid, ``InvolutiveInv, ``DivInvMonoid,
+      ``DivisionMonoid, ``DivisionCommMonoid, ``Group, ``CommGroup].map Lean.mkIdent do
+    Lean.Elab.Command.elabCommand (← `(
+      @[to_additive] instance [$n M] : $n Mᵈᵐᵃ := inferInstanceAs <| $n Mᵐᵒᵖ))
 
-@[to_additive] instance [Mul Mᵐᵒᵖ] [IsLeftCancelMul Mᵐᵒᵖ] : IsLeftCancelMul Mᵈᵐᵃ := ‹_›
-@[to_additive] instance [Mul Mᵐᵒᵖ] [IsRightCancelMul Mᵐᵒᵖ] : IsRightCancelMul Mᵈᵐᵃ := ‹_›
-@[to_additive] instance [Mul Mᵐᵒᵖ] [IsCancelMul Mᵐᵒᵖ] : IsCancelMul Mᵈᵐᵃ := ‹_›
+@[to_additive] instance [Mul M] [IsRightCancelMul M] : IsLeftCancelMul Mᵈᵐᵃ :=
+  inferInstanceAs <| IsLeftCancelMul Mᵐᵒᵖ
+@[to_additive] instance [Mul M] [IsLeftCancelMul M] : IsRightCancelMul Mᵈᵐᵃ :=
+  inferInstanceAs <| IsRightCancelMul Mᵐᵒᵖ
+@[to_additive] instance [Mul M] [IsCancelMul M] : IsCancelMul Mᵈᵐᵃ :=
+  inferInstanceAs <| IsCancelMul Mᵐᵒᵖ
+
+run_cmd
+  for n in [``NonAssocSemiring, ``NonUnitalSemiring, ``Semiring, ``Ring, ``CommRing
+      ].map Lean.mkIdent do
+    Lean.Elab.Command.elabCommand (← `(instance [$n M] : $n Mᵈᵐᵃ := inferInstanceAs <| $n Mᵐᵒᵖ))
+
+end DomMulAct
+
+namespace DomAddAct
+
+run_cmd
+  for n in [``NonAssocSemiring, ``NonUnitalSemiring, ``Semiring, ``Ring, ``CommRing
+      ].map Lean.mkIdent do
+    Lean.Elab.Command.elabCommand (← `(instance [$n M] : $n Mᵈᵃᵃ := inferInstanceAs <| $n Mᵃᵒᵖ))
+
+end DomAddAct
+
+namespace DomMulAct
 
 @[to_additive (attr := simp)]
 lemma mk_one [One M] : mk (1 : M) = 1 := rfl
