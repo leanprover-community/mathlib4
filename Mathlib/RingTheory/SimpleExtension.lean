@@ -29,7 +29,7 @@ We develop in fullest generality the theory of simple integral extensions of rin
 open Polynomial algebraMap
 
 /-
-## Preliminaries
+## TODO : upstream
 -/
 
 -- begin #37817
@@ -168,6 +168,37 @@ noncomputable def MvPolynomial.AlgHomEquiv
   right_inv f := by ext; simp
 
 end AlgHomEquiv
+
+-- TODO : make an `IsUnit.normalize` lemma also from the existing `normalize_eq_one`
+@[simp]
+theorem IsUnit.normUnit {α : Type*} [MonoidWithZero α] [NormalizationMonoid α]
+    {u : α} : (hu : IsUnit u) → normUnit u = hu.unit⁻¹ := fun ⟨u, hu⟩ ↦ by simp [← hu]
+
+noncomputable def _root_.Module.Basis.mkOfSpanning
+    {ι R M : Type*} [Fintype ι] [CommRing R] [AddCommMonoid M] [Module R M]
+    [Module.Finite R M] [Module.Free R M]
+    {v : ι → M} (hι : Fintype.card ι = Module.finrank R M)
+    (hsp : ⊤ ≤ Submodule.span R (Set.range v)) : Module.Basis ι R M :=
+  .ofEquivFun <| LinearEquiv.symm <| LinearEquiv.ofBijective (Module.piEquiv _ R _ v) <| by
+    exact OrzechProperty.bijective_of_surjective_of_finrank_le (Module.piEquiv _ _ _ _)
+      (by simp_all) (by nontriviality R; simp [hι])
+
+@[simp]
+theorem _root_.Module.Basis.coe_mkOfSpanning
+    {ι R M : Type*} [Fintype ι] [CommRing R] [AddCommMonoid M] [Module R M]
+    [Module.Finite R M] [Module.Free R M]
+    {v : ι → M} (hι : Fintype.card ι = Module.finrank R M)
+    (hsp : ⊤ ≤ Submodule.span R (Set.range v)) :
+    ⇑(Module.Basis.mkOfSpanning hι hsp) = v := by
+  classical
+  simp [Module.Basis.mkOfSpanning, Module.piEquiv_apply_apply]
+
+open scoped Classical in
+theorem _root_.Submodule.span_range_natDegree_minpoly_eq_adjoin
+    {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {x : A} (hx : IsIntegral R x) :
+    Submodule.span R (Finset.image (x ^ ·) (Finset.range (natDegree (minpoly R x)))) =
+      Subalgebra.toSubmodule (Algebra.adjoin R {x}) :=
+  Submodule.span_range_natDegree_eq_adjoin (minpoly.monic hx) (minpoly.aeval R x)
 
 variable {R : Type*} {S : Type*} [CommRing R] [Ring S] [Algebra R S]
 
@@ -445,13 +476,7 @@ theorem of_ker_aeval_eq_span' [IsDomain R] (hx : IsIntegral R x)
     simpa [h, Ideal.span_singleton_eq_span_singleton] using
       associated_unit_mul_right _ _ (by simp)
 
--- TODO : upstream
--- TODO : make an `IsUnit.normalize` lemma also from the existing one
-@[simp]
-theorem IsUnit.normUnit {α : Type*} [MonoidWithZero α] [NormalizationMonoid α]
-    {u : α} : (hu : IsUnit u) → normUnit u = hu.unit⁻¹ := fun ⟨u, hu⟩ ↦ by simp [← hu]
-
--- TODO : fix proof
+-- TODO : avoid `generalize_proofs`?
 theorem of_ker_aeval_eq_span [IsDomain R] [NormalizationMonoid R] (hx : IsIntegral R x)
     (h : RingHom.ker (aeval x) = Ideal.span {g}) :
     IsIntegralUnique x (normalize g) := by
@@ -561,7 +586,7 @@ theorem isIntegralUniqueGen_minpoly (h : IsIntegralUniqueGen x g) :
   __ := h.isIntegralUnique_minpoly
   __ := h.toIsSimpleGenerator
 
--- TODO : make this proof nice
+-- TODO : improve proof
 theorem of_basis [Module.Finite R S] {n} (B : Module.Basis (Fin n) R S)
     (hB : ∀ i, B i = x ^ (i : ℕ)) :
     IsIntegralUniqueGen x (X ^ n - ∑ i : Fin n, C (B.repr (x ^ n) i) * X ^ (i : ℕ)) where
@@ -604,35 +629,6 @@ theorem of_basis [Module.Finite R S] {n} (B : Module.Basis (Fin n) R S)
     rw [← toSubmodule_eq_top, _root_.eq_top_iff, ← B.span_eq, Submodule.span_le]
     rintro x ⟨i, rfl⟩
     aesop
-
--- TODO : upstream
-noncomputable def _root_.Module.Basis.mkOfSpanning
-    {ι R M : Type*} [Fintype ι] [CommRing R] [AddCommMonoid M] [Module R M]
-    [Module.Finite R M] [Module.Free R M]
-    {v : ι → M} (hι : Fintype.card ι = Module.finrank R M)
-    (hsp : ⊤ ≤ Submodule.span R (Set.range v)) : Module.Basis ι R M :=
-  .ofEquivFun <| LinearEquiv.symm <| LinearEquiv.ofBijective (Module.piEquiv _ R _ v) <| by
-    exact OrzechProperty.bijective_of_surjective_of_finrank_le (Module.piEquiv _ _ _ _)
-      (by simp_all) (by nontriviality R; simp [hι])
-
--- TODO : upstream
-@[simp]
-theorem _root_.Module.Basis.coe_mkOfSpanning
-    {ι R M : Type*} [Fintype ι] [CommRing R] [AddCommMonoid M] [Module R M]
-    [Module.Finite R M] [Module.Free R M]
-    {v : ι → M} (hι : Fintype.card ι = Module.finrank R M)
-    (hsp : ⊤ ≤ Submodule.span R (Set.range v)) :
-    ⇑(Module.Basis.mkOfSpanning hι hsp) = v := by
-  classical
-  simp [Module.Basis.mkOfSpanning, Module.piEquiv_apply_apply]
-
--- TODO : upstream
-open scoped Classical in
-theorem _root_.Submodule.span_range_natDegree_minpoly_eq_adjoin
-    {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {x : A} (hx : IsIntegral R x) :
-    Submodule.span R (Finset.image (x ^ ·) (Finset.range (natDegree (minpoly R x)))) =
-      Subalgebra.toSubmodule (Algebra.adjoin R {x}) :=
-  Submodule.span_range_natDegree_eq_adjoin (minpoly.monic hx) (minpoly.aeval R x)
 
 theorem of_adjoin_eq_top [Module.Finite R S] [Module.Free R S] (hx : R[x] = ⊤) :
     IsIntegralUniqueGen x (minpoly R x) := by
@@ -832,7 +828,7 @@ theorem coeff_ofNat [Nontrivial S] (n : ℕ) [Nat.AtLeastTwo n] :
     h.coeff ofNat(n) = Finsupp.single 0 (n : R) := by
   simpa [OfNat.ofNat] using h.coeff_algebraMap n
 
--- TODO : can we make this better?
+-- TODO : improve proof
 noncomputable def basis : Basis (Fin g.natDegree) R S := .ofRepr
   { toFun y := (h.coeff y).comapDomain _ Fin.val_injective.injOn
     invFun f := Polynomial.aeval x ⟨f.mapDomain Fin.val⟩
@@ -888,7 +884,7 @@ include h in
 theorem finrank_eq_degree [Nontrivial R] : finrank R S = g.degree := by
   rw [h.finrank_eq_natDegree, degree_eq_natDegree h.monic.ne_zero]
 
--- TODO : can we make this better?
+-- TODO : improve proof
 protected theorem leftMulMatrix : Algebra.leftMulMatrix h.basis x =
     @Matrix.of (Fin g.natDegree) (Fin g.natDegree) _ fun i j ↦
       if ↑j + 1 = g.natDegree then -g.coeff i
