@@ -370,6 +370,17 @@ instance : (v.extension L).LiesOver v where
     simp [extension_def, IsScalarTower.algebraMap_apply K (WithAbs v) L,
       WithAbs.algebraMap_right_apply, WithAbs.norm_toAbs_eq]
 
+theorem eq_extension (w : AbsoluteValue L ℝ) [w.LiesOver v] : w = v.extension L := by
+  let g : AlgebraNorm (WithAbs v) L :=
+  { __ := MulRingNorm.ofAbsoluteValue w
+    mul_le' x y := by simp
+    smul' k x := by
+      simp [WithAbs.smul_left_def, LiesOver.apply_smul w v k.ofAbs x, WithAbs.norm_eq_apply_ofAbs] }
+  have hg : IsPowMul g := (MulRingNorm.ofAbsoluteValue w).isPowMul
+  replace hg := hg.unique (isPowMul_gelfandRadiusAlgNorm (WithAbs v) L)
+  rw [DFunLike.ext_iff] at hg ⊢
+  exact hg
+
 end AbsoluteValue
 
 end
