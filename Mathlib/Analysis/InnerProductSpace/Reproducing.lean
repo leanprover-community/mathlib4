@@ -103,18 +103,36 @@ lemma ext {f g : H} (h : ∀ x, f x = g x) : f = g := DFunLike.ext _ _ h
 @[simp]
 lemma coeCLM_apply (f : H) : coeCLM 𝕜 f = f := rfl
 
--- Keep the next five lemmas out of `simp`: `H` is a variable, so their discrimination-tree keys
--- `⇑0`, `⇑(f + g)`, `⇑(f - g)`, `⇑(-f)` and `⇑(c • f)` match such terms in every function-like
--- type, and an attempt outside an RKHS fails only after an instance search.
-lemma coe_zero : ⇑(0 : H) = 0 := (coeCLM 𝕜).map_zero ..
+/-! The algebraic operations on `H` are pointwise, so the generic lemmas `FunLike.coe_add`,
+`add_apply` and their siblings apply to `H`. As for the `FunLike` instance, the only instance
+argument of these instances is `RKHS 𝕜 H X V`. -/
 
-lemma coe_add (f g : H) : ⇑(f + g) = f + g := (coeCLM 𝕜).map_add ..
+instance {𝕜 H X V : Type*} {_ : RCLike 𝕜} {_ : NormedAddCommGroup V} {_ : InnerProductSpace 𝕜 V}
+    {_ : NormedAddCommGroup H} {_ : InnerProductSpace 𝕜 H} [RKHS 𝕜 H X V] : IsZeroApply H where
+  zero_apply := congrFun (coeCLM 𝕜 (H := H)).map_zero
 
-lemma coe_sub (f g : H) : ⇑(f - g) = f - g := (coeCLM 𝕜).map_sub (M₂ := X → V) ..
+instance {𝕜 H X V : Type*} {_ : RCLike 𝕜} {_ : NormedAddCommGroup V} {_ : InnerProductSpace 𝕜 V}
+    {_ : NormedAddCommGroup H} {_ : InnerProductSpace 𝕜 H} [RKHS 𝕜 H X V] : IsAddApply H where
+  add_apply f g := congrFun ((coeCLM 𝕜).map_add f g)
 
-lemma coe_neg (f : H) : ⇑(-f) = -f := (coeCLM 𝕜).map_neg (M₂ := X → V) ..
+instance {𝕜 H X V : Type*} {_ : RCLike 𝕜} {_ : NormedAddCommGroup V} {_ : InnerProductSpace 𝕜 V}
+    {_ : NormedAddCommGroup H} {_ : InnerProductSpace 𝕜 H} [RKHS 𝕜 H X V] : IsSubApply H where
+  sub_apply f g := congrFun ((coeCLM 𝕜).map_sub (M₂ := X → V) f g)
 
-lemma coe_smul (f : H) (c : 𝕜) : ⇑(c • f) = c • f := (coeCLM 𝕜).map_smul ..
+instance {𝕜 H X V : Type*} {_ : RCLike 𝕜} {_ : NormedAddCommGroup V} {_ : InnerProductSpace 𝕜 V}
+    {_ : NormedAddCommGroup H} {_ : InnerProductSpace 𝕜 H} [RKHS 𝕜 H X V] : IsNegApply H where
+  neg_apply f := congrFun ((coeCLM 𝕜).map_neg (M₂ := X → V) f)
+
+instance {𝕜 H X V : Type*} {_ : RCLike 𝕜} {_ : NormedAddCommGroup V} {_ : InnerProductSpace 𝕜 V}
+    {_ : NormedAddCommGroup H} {_ : InnerProductSpace 𝕜 H} [RKHS 𝕜 H X V] : IsSMulApply 𝕜 H where
+  smul_apply f c := congrFun ((coeCLM 𝕜).map_smul c f)
+
+@[deprecated (since := "2026-11-30")] alias coe_zero := FunLike.coe_zero
+@[deprecated (since := "2026-11-30")] alias coe_add := FunLike.coe_add
+@[deprecated (since := "2026-11-30")] alias coe_sub := FunLike.coe_sub
+@[deprecated (since := "2026-11-30")] alias coe_neg := FunLike.coe_neg
+@[deprecated FunLike.coe_smul +typeChanged (since := "2026-11-30")]
+lemma coe_smul (f : H) (c : 𝕜) : ⇑(c • f) = c • ⇑f := FunLike.coe_smul c f
 
 variable (H) in
 /-- Point evaluation `fun f ↦ f x`. -/
@@ -252,7 +270,7 @@ theorem tendstoUniformlyOn_of_norm_kerFun_le {C : ℝ} {s : Set X}
   have hnorm := (tendsto_iff_norm_sub_tendsto_zero.mp h).mul_const C
   rw [zero_mul] at hnorm
   filter_upwards [hnorm.eventually (gt_mem_nhds hε)] with n hn x hx
-  rw [dist_eq_norm', ← Pi.sub_apply, ← coe_sub]
+  rw [dist_eq_norm', ← Pi.sub_apply, ← FunLike.coe_sub]
   grw [norm_apply_le, ← norm_kerFun_eq_sqrt_norm_kernel, hC x hx, hn]
 
 variable {H} in
@@ -268,7 +286,7 @@ theorem tendstoUniformly_of_norm_kerFun_le {C : ℝ} (hC : ∀ x, ‖kerFun H x�
 theorem kerFun_dense : topologicalClosure (span 𝕜 {kerFun H x v | (x) (v)}) = ⊤ := by
   refine (orthogonal_eq_bot_iff.mp ((Submodule.eq_bot_iff _).mpr fun f fin ↦ DFunLike.ext f 0 ?_))
   refine fun x ↦ ext_inner_left 𝕜 fun v ↦ ?_
-  simp only [← kerFun_inner, coe_zero, Pi.zero_apply, inner_zero_right]
+  simp only [← kerFun_inner, FunLike.coe_zero, Pi.zero_apply, inner_zero_right]
   refine inner_right_of_mem_orthogonal (subset_closure ?_) fin
   simp [mem_span_of_mem]
 
@@ -296,7 +314,7 @@ theorem mem_topologicalClosure_span_kerFun {ι : Type*} (x : ι → X) (L : (ι 
   -- `f` and its star-projection onto `K` agree on the points `x i`.
   have heval : (fun i ↦ f (x i)) = fun i ↦ K.starProjection f (x i) := by
     rw [funext_iff]
-    simpa [sub_eq_zero, coe_sub] using apply_eq_zero_of_mem_orthogonal_span_kerFun <|
+    simpa [sub_eq_zero] using apply_eq_zero_of_mem_orthogonal_span_kerFun <|
       orthogonal_le (le_topologicalClosure _) (K.sub_starProjection_mem_orthogonal f)
   -- by minimality `‖f‖ ≤ ‖K.starProjection f‖` and hence `f ∈ K`
   rw [K.mem_iff_norm_starProjection f]
@@ -579,7 +597,7 @@ lemma kernel_submodule (x y : X) :
 
 lemma kernel_orthogonal : kernel H₀ᗮ = kernel H - kernel H₀ := by
   ext
-  simp [kernel_submodule, coe_sub]
+  simp [kernel_submodule]
 
 end RKHSSubmodule
 
@@ -637,7 +655,7 @@ open ComplexOrder in
 theorem posSemidef_norm_sq_smul_kernel_sub_outerKernel (f : OfKernel K) :
     ((‖f‖ : 𝕜) ^ 2 • K - outerKernel 𝕜 f).PosSemidef := by
   by_cases hf : f = 0
-  · simp [hf, Matrix.PosSemidef.zero, coe_zero]
+  · simp [hf, Matrix.PosSemidef.zero]
   have hp : (‖f‖ ^ 2 : 𝕜) ≠ 0 := by simpa
   rw [← smul_inv_smul₀ hp (outerKernel 𝕜 f), ← smul_sub]
   refine Matrix.PosSemidef.smul ?_ (by simp)
