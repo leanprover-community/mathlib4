@@ -18,12 +18,12 @@ public section
 
 /-- `(x + y) ^ n` can be expressed as `x ^ n + n * x ^ (n - 1) * y + k * y ^ 2` for some `k` in the
 ring. -/
-theorem powAddExpansion {R : Type*} [CommSemiring R] (x y : R) :
+theorem add_pow_expansion {R : Type*} [CommSemiring R] (x y : R) :
     ∀ n : ℕ, ∃ k, (x + y) ^ n = x ^ n + n * x ^ (n - 1) * y + k * y ^ 2
   | 0 => ⟨0, by simp⟩
   | 1 => ⟨0, by simp⟩
   | n + 2 => by
-    obtain ⟨z, hz⟩ := powAddExpansion x y (n + 1)
+    obtain ⟨z, hz⟩ := add_pow_expansion x y (n + 1)
     refine ⟨x * z + (n + 1) * x ^ n + z * y, ?_⟩
     calc
       (x + y) ^ (n + 2) = (x + y) * (x + y) ^ (n + 1) := by ring

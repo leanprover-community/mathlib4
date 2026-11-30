@@ -45,7 +45,7 @@ open scoped Topology
 theorem padic_polynomial_dist {p : ℕ} [Fact p.Prime] {R : Type*} [CommSemiring R] [Algebra R ℤ_[p]]
     (F : Polynomial R) (x y : ℤ_[p]) :
     ‖F.aeval x - F.aeval y‖ ≤ ‖x - y‖ := by
-  obtain ⟨z, hz⟩ := (F.map (algebraMap R ℤ_[p])).evalSubFactor x y
+  obtain ⟨z, hz⟩ := (F.map (algebraMap R ℤ_[p])).eval_sub_factor x y
   simp only [Polynomial.eval_map_algebraMap] at hz
   calc
     ‖F.aeval x - F.aeval y‖ = ‖z‖ * ‖x - y‖ := by simp [hz]
@@ -106,7 +106,7 @@ private theorem a_soln_is_unique {p : ℕ} [Fact p.Prime] {R : Type*} [CommSemir
     [Algebra R ℤ_[p]] {F : Polynomial R} {a : ℤ_[p]} (ha : F.aeval a = 0) (z' : ℤ_[p])
     (hz' : F.aeval z' = 0) (hnormz' : ‖z' - a‖ < ‖F.derivative.aeval a‖) : z' = a := by
   let h := z' - a
-  obtain ⟨q, hq⟩ := (F.map (algebraMap R ℤ_[p])).binomExpansion a h
+  obtain ⟨q, hq⟩ := (F.map (algebraMap R ℤ_[p])).binom_expansion a h
   simp only [Polynomial.eval_map_algebraMap, Polynomial.derivative_map] at hq
   have : (F.derivative.aeval a + q * h) * h = 0 := by calc
     _ = F.aeval (a + h) := by rw [hq, ha, zero_add, sq, right_distrib, mul_assoc]
@@ -213,7 +213,7 @@ private theorem calc_eval_z' {z z' z1 : ℤ_[p]} (hz' : z' = z - z1) {n} (hz : i
   have hdzne : F.derivative.aeval z ≠ 0 :=
     mt norm_eq_zero.2 (by rw [hz.1]; apply deriv_norm_ne_zero; assumption)
   have hdzne' : (↑(F.derivative.aeval z) : ℚ_[p]) ≠ 0 := fun h => hdzne (Subtype.ext_iff.2 h)
-  obtain ⟨q, hq⟩ := (F.map (algebraMap R ℤ_[p])).binomExpansion z (-z1)
+  obtain ⟨q, hq⟩ := (F.map (algebraMap R ℤ_[p])).binom_expansion z (-z1)
   have : ‖(↑(F.derivative.aeval z) * (↑(F.aeval z) / ↑(F.derivative.aeval z)) : ℚ_[p])‖ ≤ 1 := by
     rw [norm_mul, PadicInt.norm_coe]; bound
   have : F.derivative.aeval z * -z1 = -F.aeval z := by
