@@ -103,13 +103,13 @@ public theorem exist_ne_and_fst_eq_fst_and_snd_eq_snd :
     ∃ x y : Pseudoelement (of ℤ ℚ ⊞ of ℤ ℚ),
       x ≠ y ∧
         pseudoApply biprod.fst x = pseudoApply biprod.fst y ∧
-          pseudoApply biprod.snd x = pseudoApply biprod.snd y := by
-  refine ⟨⟦x⟧, ⟦y⟧, ?_, ?_, ?_⟩
-  -- `⟦x⟧ ≠ ⟦y⟧`
-  · exact fun h => x_not_pseudo_eq <| Quotient.eq'.1 h
-  -- `biprod.fst ⟦x⟧ = biprod.fst ⟦y⟧`
-  · exact Quotient.eq.2 fst_x_pseudo_eq_fst_y
-  -- `biprod.snd ⟦x⟧ = biprod.snd ⟦y⟧`
-  · exact Quotient.eq.2 snd_x_pseudo_eq_snd_y
+          pseudoApply biprod.snd x = pseudoApply biprod.snd y :=
+  ⟨⟦x⟧, ⟦y⟧,
+    -- `⟦x⟧ ≠ ⟦y⟧`
+    fun h => x_not_pseudo_eq (Quotient.eq'.1 h),
+    -- `biprod.fst ⟦x⟧ = biprod.fst ⟦y⟧`
+    Quotient.eq.2 fst_x_pseudo_eq_fst_y,
+    -- `biprod.snd ⟦x⟧ = biprod.snd ⟦y⟧`
+    Quotient.eq.2 snd_x_pseudo_eq_snd_y⟩
 
 end Counterexample
