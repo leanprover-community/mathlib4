@@ -6,10 +6,13 @@ Authors: Artie Khovanov
 module
 
 public import Mathlib.Algebra.Polynomial.FieldDivision
-public import Mathlib.FieldTheory.Minpoly.Finite
-public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
-public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-public import Mathlib.Tactic.DepRewrite
+public import Mathlib.FieldTheory.Minpoly.Basic
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+import Mathlib.FieldTheory.Minpoly.Finite
+import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 
 /-!
 # Integral generators for an algebra
@@ -22,8 +25,6 @@ We develop in fullest generality the theory of simple integral extensions of rin
 
 -- TODO : check out `Mathlib.LinearAlgebra.AnnihilatingPolynomial`: can we generalise it?
 -- TODO : remove `aesop` use
-
-#min_imports
 
 open Polynomial algebraMap
 
@@ -610,8 +611,8 @@ noncomputable def _root_.Module.Basis.mkOfSpanning
     [Module.Finite R M] [Module.Free R M]
     {v : ι → M} (hι : Fintype.card ι = Module.finrank R M)
     (hsp : ⊤ ≤ Submodule.span R (Set.range v)) : Module.Basis ι R M :=
-  .ofEquivFun <| LinearEquiv.symm <| LinearEquiv.ofBijective (Module.piEquiv _ R _ v) <|
-    OrzechProperty.bijective_of_surjective_of_finrank_le _
+  .ofEquivFun <| LinearEquiv.symm <| LinearEquiv.ofBijective (Module.piEquiv _ R _ v) <| by
+    exact OrzechProperty.bijective_of_surjective_of_finrank_le (Module.piEquiv _ _ _ _)
       (by simp_all) (by nontriviality R; simp [hι])
 
 -- TODO : upstream
