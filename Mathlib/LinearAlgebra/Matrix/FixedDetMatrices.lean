@@ -37,7 +37,7 @@ variable {n R} in
 
 Use this definition instead of `(⟨A, h⟩ : FixedDetMatrix n R m)`. -/
 def _root_.FixedDetMatrix.mk {m : R} (A : Matrix n n R) (h : det A = m) : FixedDetMatrix n R m :=
-    ⟨A, h⟩
+  ⟨A, h⟩
 
 @[simp]
 lemma coe_mk {m : R} (A : Matrix n n R) (h : det A = m) :
