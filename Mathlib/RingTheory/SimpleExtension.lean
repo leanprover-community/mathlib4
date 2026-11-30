@@ -23,8 +23,7 @@ We develop in fullest generality the theory of simple integral extensions of rin
 
 @[expose] public section
 
--- TODO : check out `Mathlib.LinearAlgebra.AnnihilatingPolynomial`: can we generalise it?
--- TODO : remove `aesop` use
+-- TODO : deduplicate relative to `Mathlib.LinearAlgebra.AnnihilatingPolynomial`
 
 open Polynomial algebraMap
 
@@ -234,14 +233,14 @@ theorem adjoin_eq_top_of_mem_adjoin
 theorem adjoin_add_algebraMap_eq_top (hx : R[x] = ⊤) (r : R) :
     R[x + (algebraMap _ _ r)] = ⊤ := adjoin_eq_top_of_mem_adjoin hx <| by
   nth_rw 2 [show x = x + (algebraMap _ _ r) - (algebraMap _ _ r) by simp]
-  exact Subalgebra.sub_mem (adjoin R {x + (algebraMap _ _ r)}) (by aesop) (by aesop)
+  exact Subalgebra.sub_mem (adjoin R {x + (algebraMap _ _ r)}) (by membership) (by membership)
 
 theorem adjoin_algebraMap_mul_eq_top {F : Type*} [Field F] [Algebra F S]
     {x : S} (hx : F[x] = ⊤) {r : F} (hr : r ≠ 0) :
     F[(algebraMap _ _ r) * x] = ⊤ := adjoin_eq_top_of_mem_adjoin hx <| by
     nth_rw 2 [show x = (algebraMap _ _ r⁻¹) * ((algebraMap _ _ r) * x) by
       rw [← mul_assoc, ← map_mul]; simp [hr]]
-    exact Subalgebra.mul_mem (adjoin F {algebraMap _ _ r * x}) (by aesop) (by aesop)
+    exact Subalgebra.mul_mem (adjoin F {algebraMap _ _ r * x}) (by membership) (by membership)
 
 
 -- TODO : general universal property for generators?
@@ -627,8 +626,7 @@ theorem of_basis [Module.Finite R S] {n} (B : Module.Basis (Fin n) R S)
     simpa [Finsupp.single_eq_pi_single, ← Nat.le_pred_iff_lt n_pos] using hg
   adjoin_eq_top := by
     rw [← toSubmodule_eq_top, _root_.eq_top_iff, ← B.span_eq, Submodule.span_le]
-    rintro x ⟨i, rfl⟩
-    aesop
+    grind [membership, Subalgebra.coe_toSubmodule, SetLike.mem_coe] -- TODO : tag `SetLike.mem_coe`
 
 theorem of_adjoin_eq_top [Module.Finite R S] [Module.Free R S] (hx : R[x] = ⊤) :
     IsIntegralUniqueGen x (minpoly R x) := by
