@@ -29,7 +29,7 @@ private theorem modifyLast.go_cons_acc (f : α → α) (a : α) (l : List α) (a
     rw [go_cons_acc, go_cons_acc, ← append_assoc, Array.push_eq_append, Array.toList_append]
 
 @[simp]
-theorem modifyLast_nil {f : α → α} :
+theorem modifyLast_nil (f : α → α) :
     modifyLast f [] = [] :=
   rfl
 
