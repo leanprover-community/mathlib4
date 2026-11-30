@@ -59,8 +59,7 @@ theorem cosTaylor_mem {x : Dyadic} (hx : |x.toReal| ≤ 1) (n prec : ℕ) :
   obtain ⟨hterm, hsum⟩ := hypergeomPartialSum_spec (Int.castRingHom ℝ) (fun _ ↦ -x.toRat.num ^ 2)
     (fun j ↦ x.toRat.den ^ 2 * ((2 * j + 1) * (2 * j + 2))) (fun j ↦ by positivity) 0
     (fun m ↦ (-1) ^ m * x.toReal ^ (2 * m) / (2 * m)!) (fun j ↦ by
-      rw [Dyadic.toReal, Rat.cast_def]
-      push_cast [eq_intCast, mul_add_one, Nat.factorial_succ, pow_add]
+      push_cast [Dyadic.toReal, Rat.cast_def, eq_intCast, mul_add_one, Nat.factorial_succ, pow_add]
       field) n
   refine ratBall_mem ?_ prec
   convert Real.abs_cos_sub_sum_range_le hx n using 1
@@ -82,14 +81,14 @@ theorem cosDoubling_mem {x : ℝ} {I : Interval Dyadic} {k : ℕ} (hx : Real.cos
   induction k generalizing I with
   | zero => simpa [cosDoubling] using hx
   | succ k ih =>
-    have hk : 2 * (x / 2 ^ (k + 1)) = x / 2 ^ k := by field
-    have h := roundOut_mem (sub_mem (mul_mem (ofNat_mem 2) (pow_mem 2 hx)) (ofNat_mem 1)) prec
-    rw [← Real.cos_two_mul, hk] at h
-    exact ih h
+    have h : Real.cos (x / 2 ^ k) = 2 * Real.cos (x / 2 ^ (k + 1)) ^ 2 - 1 := by
+      rw [← Real.cos_two_mul]
+      ring_nf
+    exact ih (h ▸ roundOut_mem (sub_mem (mul_mem (ofNat_mem 2) (pow_mem 2 hx)) (ofNat_mem 1)) prec)
 
-/-- The cosine of an interval `I = [a, b]`, which is `[-1, 1]` when `I` is wider than `2π` (tested
+/-- The cosine of an interval `I`, which is `[-1, 1]` when `I` is wider than `2π` (tested
 as wider than `7`, so that no enclosure of `π` is needed). Otherwise, `cos I` is computed by halving
-the `I.abs` `k` times to a small enough interval so that `cos` is antitone on it.
+`I.abs = [a, b]` `k` times to a small enough interval so that `cos` is antitone on it.
 The constants are chosen as follows:
 - `k` is chosen so that `b / 2 ^ k ≤ 2 ^ (-⌊√prec⌋)`. Each term of the series is then smaller than
   the previous one by at least `2 * ⌊√prec⌋ + 1` bits (`2 * ⌊√prec⌋` from the square of the
@@ -117,8 +116,6 @@ theorem cos_mem {x : ℝ} {I : Interval Dyadic} (hx : x ∈ I) (prec : ℕ) :
     Real.cos x ∈ cos I prec := by
   have h1 : Real.cos x ∈ (⟨(-1 : Dyadic), (1 : Dyadic)⟩ : Interval Dyadic) :=
     (mem_mk_coe _ (-1) 1).2 (by simpa [Dyadic.toReal] using Real.cos_mem_Icc x)
-  have habs := abs_mem hx
-  have h0 := I.abs_lb_nonneg
   unfold cos
   split <;> [skip; exact h1]
   split
@@ -128,21 +125,17 @@ theorem cos_mem {x : ℝ} {I : Interval Dyadic} (hx : x ∈ I) (prec : ℕ) :
     extract_lets k p taylor
     obtain ⟨h0a, hay, hyb, hb1⟩ : 0 ≤ (a >>> k).toReal ∧ (a >>> k).toReal ≤ |x| / 2 ^ k ∧
         |x| / 2 ^ k ≤ (b >>> k).toReal ∧ (b >>> k).toReal ≤ 1 := by
-      rw [hJ] at habs h0
-      obtain ⟨hax, hxb⟩ := (mem_mk_coe |x| a b).mp habs
-      have ha : 0 ≤ a.toReal := by simpa [Dyadic.toReal, WithBot.some_eq_coe] using h0
+      obtain ⟨hax, hxb⟩ := (mem_mk_coe |x| a b).mp (hJ ▸ abs_mem hx)
+      have ha : 0 ≤ a.toReal := by simpa [Dyadic.toReal, WithBot.some_eq_coe] using
+        (Interval.abs_lb_nonneg _).trans_eq (congrArg Interval.lb hJ)
       have hb : b.toReal ≤ 2 ^ k := by
         rw [Dyadic.toReal]
         exact_mod_cast Nat.ceil_le.mp ((Nat.clog_le_iff_le_pow one_lt_two).mp le_self_add)
-      have hs (d : Dyadic) : (d >>> k).toReal = d.toReal / 2 ^ k := by
-        simp [Dyadic.toReal, Dyadic.toRat_shiftRight_nat]
-      rw [hs, hs]
+      rw [Dyadic.toReal_shiftRight_nat, Dyadic.toReal_shiftRight_nat]
       exact ⟨by positivity, by gcongr, by gcongr, div_le_one_of_le₀ hb (by positivity)⟩
-    have htb : Real.cos (b >>> k).toReal ∈ taylor b :=
-      cosTaylor_mem (abs_le.2 ⟨by linarith, hb1⟩) _ _
-    have hta : Real.cos (a >>> k).toReal ∈ taylor a :=
-      cosTaylor_mem (abs_le.2 ⟨by linarith, by linarith⟩) _ _
     have hy : Real.cos (|x| / 2 ^ k) ∈ (⟨(taylor b).lb, (taylor a).ub⟩ : Interval Dyadic) := by
+      have htb : Real.cos (b >>> k).toReal ∈ taylor b := cosTaylor_mem (by grind) _ _
+      have hta : Real.cos (a >>> k).toReal ∈ taylor a := cosTaylor_mem (by grind) _ _
       refine Interval.mem_Icc_of_le htb ?_ ?_ hta <;>
         apply Real.cos_le_cos_of_nonneg_of_le_pi <;> linarith [Real.two_le_pi]
     rw [← Real.cos_abs]
