@@ -23,6 +23,7 @@ We develop in fullest generality the theory of simple integral extensions of rin
 -- TODO : check out `Mathlib.LinearAlgebra.AnnihilatingPolynomial`: can we generalise it?
 -- TODO : remove `aesop` use
 
+#min_imports
 
 open Polynomial algebraMap
 
@@ -959,7 +960,7 @@ noncomputable def liftEquiv {T : Type*} [Ring T] [Algebra R T] :
   ((Equiv.refl _).subtypeEquiv (by simp)).trans h.pe.liftEquiv
 
 noncomputable def lift {T : Type*} [Ring T] [Algebra R T] {y : T} (hy : f.aeval y = 0) :
-    S →ₐ[R] T := h.pe.lift (by simpa using hy)
+    S →ₐ[R] T := h.pe.lift hy
 
 noncomputable def equiv {T : Type*} [Ring T] [Algebra R T] (h' : IsAdjoinRoot' T f) :
     S ≃ₐ[R] T := h.pe.equiv h'.pe
