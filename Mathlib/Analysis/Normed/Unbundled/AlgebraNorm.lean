@@ -100,7 +100,7 @@ theorem extends_norm (hf1 : f 1 = 1) (a : R) : f (algebraMap R S a) = ‖a‖ :=
 
 variable (f) in
 /-- The composition of an algebra norm with an injective algebra homomorphism. -/
-def comp {T : Type*} [Ring T] [Algebra R T] (σ : T →ₐ[R] S) (hσ : Function.Injective σ) :
+protected def comp {T : Type*} [Ring T] [Algebra R T] (σ : T →ₐ[R] S) (hσ : Function.Injective σ) :
     AlgebraNorm R T where
   __ := f.toSeminorm.comp σ.toLinearMap
   toFun x := f (σ x)
