@@ -49,16 +49,9 @@ variable {C}
 
 namespace Presheaf
 
-@[deprecated " with an abbrev definition there is no need of this" (since := "2026-26-11")]
-theorem comp_app {X : TopCat.{w}} {U : (Opens X)ᵒᵖ} {P Q R : Presheaf C X}
-    (f : P ⟶ Q) (g : Q ⟶ R) :
-    (f ≫ g).app U = f.app U ≫ g.app U := rfl
-
-@[deprecated " with an abbrev definition there is no need of this" (since := "2026-26-11")]
-lemma ext {X : TopCat.{w}} {P Q : Presheaf C X} {f g : P ⟶ Q}
-    (w : ∀ U : Opens X, f.app (op U) = g.app (op U)) :
-    f = g := by
-  aesop
+@[deprecated (since := "2026-11-28")] alias comp_app := NatTrans.comp_app
+@[deprecated (since := "2026-11-28")] alias ext := NatTrans.ext
+@[deprecated (since := "2026-11-28")] alias ext_iff := NatTrans.ext_iff
 
 /-- attribute `sheaf_restrict` to mark lemmas related to restricting sheaves -/
 macro "sheaf_restrict" : attr =>
