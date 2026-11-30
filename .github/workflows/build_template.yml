@@ -466,6 +466,7 @@ jobs:
           || steps.weekly_lints_findings.outcome
         }}
       weekly-lints-findings: ${{ steps.weekly_lints_findings.outputs.findings }}
+      weekly-lints-count: ${{ steps.weekly_lints_findings.outputs.count }}
     # `RUN_TESTS` is true on a clean build: `build` itself, the `mk_all` check, and
     # the archive, counterexamples, and Wanted builds all succeeded. It reads these
     # from the outputs of `build`. It gates `test`, the problem-matcher wrap of
@@ -697,10 +698,16 @@ jobs:
           set -euo pipefail
           rm -rf weekly-lints
           mkdir weekly-lints
-          # The compare API lists at most 300 files, which is enough to compare with `MAX_FILES`.
-          gh api "repos/${REPO}/compare/master...${SHA}" --jq '[(.files // [])[]
-            | select(.status != "removed") | .filename
-            | select(test("^Mathlib/.*\\.lean$"))]' > weekly-lints/changed-files.json
+          gh api "repos/${REPO}/compare/master...${SHA}" --jq '.files // []' > weekly-lints/compare.json
+          # The compare API lists at most 300 files. If it hits that cap, the list of Mathlib files
+          # may be incomplete, so treat the PR as changing too many files.
+          if [ "$(jq length weekly-lints/compare.json)" -ge 300 ]; then
+            echo "::notice::Skipping the weekly linters, this PR changes at least 300 files"
+            echo "skipped=true" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+          jq '[.[] | select(.status != "removed") | .filename
+            | select(test("^Mathlib/.*\\.lean$"))]' weekly-lints/compare.json > weekly-lints/changed-files.json
           count=$(jq length weekly-lints/changed-files.json)
           if [ "${count}" -gt "${MAX_FILES}" ]; then
             echo "::notice::Skipping the weekly linters, this PR changes ${count} files in Mathlib (the limit is ${MAX_FILES})"
@@ -725,33 +732,60 @@ jobs:
             # Keep only the messages of the linters in `linter.weeklyLintSet`.
             # Some of these log plain warnings without a linter kind (e.g. `verifyGrindOnly`), so keep
             # all warnings too: the build passed with `--wfail`, so these come from the weekly linters.
-            lake lean "${file}" -- --json -Dweak.linter.weeklyLintSet=true |
+            # A file that takes too long is reported as a failure, so that it does not hold up the
+            # other files (and the `final` job, which needs this job).
+            timeout 5m lake lean "${file}" -- --json -Dweak.linter.weeklyLintSet=true |
               jq -cR --arg file "${file}" 'fromjson?
                 | select((.kind | IN("linter.tacticAnalysis.mergeWithGrind",
                                      "linter.style.docStringVerso",
                                      "linter.tacticAnalysis.verifyGrindOnly"))
                          or .severity == "warning")
+                | (.kind // "[anonymous]") as $kind
                 | {path: $file, line: .pos.line, col: (.pos.column + 1),
-                   message: (.data + (if .kind == "[anonymous]" then "" else " (\(.kind))" end))}' \
+                   message: (.data + (if $kind == "[anonymous]" then "" else " (\($kind))" end))}' \
                 >> "${findings}" ||
               jq -nc --arg file "${file}" \
-                '{path: $file, message: "Could not run the weekly linters on this file"}' >> "${findings}"
+                '{path: $file, message: "Could not run the weekly linters on this file (or it took more than 5 minutes)"}' \
+                >> "${findings}"
           done
 
-      # PR code could write to the findings file, so only pass on well-formed findings.
+      # PR code can write to the findings file, and this step runs outside landrun. So only read
+      # (the first MB of) a regular file, under a timeout, and only pass on well-formed findings.
+      # The findings reach the `weekly_lints` job through a job output and then an environment
+      # variable, which are limited in size, so pass on at most 100 of them, with short messages.
       - name: collect the weekly linter findings
         id: weekly_lints_findings
         if: ${{ !cancelled() && steps.weekly_lints.outcome == 'success' }}
         continue-on-error: true
+        timeout-minutes: 2
         shell: bash
         run: |
           set -euo pipefail
-          findings=$(jq -cs 'map({path: (.path | tostring),
-                                  line: (.line | if type == "number" then . else null end),
-                                  col: (.col | if type == "number" then . else null end),
-                                  message: (.message | tostring)})' \
-            pr-branch/.lake/weekly-lints-findings.jsonl)
-          echo "findings=${findings}" >> "${GITHUB_OUTPUT}"
+          file=pr-branch/.lake/weekly-lints-findings.jsonl
+          if [ ! -f "${file}" ] || [ -L "${file}" ]; then
+            echo "::error::${file} is not a regular file"
+            exit 1
+          fi
+          if [ "$(stat -c %s "${file}")" -gt 1000000 ]; then
+            echo "::warning::${file} is larger than 1MB, only its first MB is read"
+          fi
+          # `fromjson?` skips the last line, if it is cut off.
+          timeout 60 head -c 1000000 "${file}" |
+            jq -cR 'fromjson? | objects
+              | {path: (.path | tostring),
+                 line: (.line | if type == "number" then . else null end),
+                 col: (.col | if type == "number" then . else null end),
+                 message: (.message | tostring | if length > 500 then .[:500] + "…" else . end)}' \
+            > weekly-lints/findings.jsonl
+          # Print all findings here, since the `weekly_lints` job only gets the first 100. The
+          # messages come from PR code, so stop processing workflow commands while printing them.
+          token=$(head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n')
+          echo "::stop-commands::${token}"
+          jq -r '(if .line then "\(.path):\(.line):\(.col)" else .path end) + ": " + .message + "\n"' \
+            weekly-lints/findings.jsonl
+          echo "::${token}::"
+          echo "count=$(wc -l < weekly-lints/findings.jsonl)" >> "${GITHUB_OUTPUT}"
+          echo "findings=$(head -n 100 weekly-lints/findings.jsonl | jq -cs .)" >> "${GITHUB_OUTPUT}"
 
   # Optional suggestions from the weekly linters. This job fails when there are any, so that they
   # are visible on the PR, but it is not a required check (nor needed by the `final` job), so it
@@ -761,6 +795,9 @@ jobs:
     name: Weekly linter suggestions (optional)
     needs: [test_lint]
     if: ${{ !cancelled() && inputs.weekly_lints && needs.test_lint.outputs.weekly-lints-outcome != '' && needs.test_lint.outputs.weekly-lints-outcome != 'skipped' }}
+    # Otherwise a failure of this job would make the whole workflow run fail, and the workflows
+    # that only run after a successful build (e.g. `decls-diff.yml`) would not run.
+    continue-on-error: true
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: {}
@@ -769,6 +806,7 @@ jobs:
         env:
           OUTCOME: ${{ needs.test_lint.outputs.weekly-lints-outcome }}
           FINDINGS: ${{ needs.test_lint.outputs.weekly-lints-findings }}
+          COUNT: ${{ needs.test_lint.outputs.weekly-lints-count }}
         run: |
           set -euo pipefail
           if [ "${OUTCOME}" != "success" ]; then
@@ -789,9 +827,12 @@ jobs:
             | (if .line then ",line=\(.line),col=\(.col)" else "" end) as $position
             | "::warning file=\(.path | esc | gsub(":"; "%3A") | gsub(","; "%2C"))\($position)::\(.message | esc)"' \
             <<< "${FINDINGS}"
-          count=$(jq length <<< "${FINDINGS}")
-          if [ "${count}" -gt 0 ]; then
-            echo "::error::The weekly linters have ${count} suggestion(s), see the annotations. This check is optional and does not block merging."
+          shown=$(jq length <<< "${FINDINGS}")
+          if [ "${COUNT}" -gt "${shown}" ]; then
+            echo "... and $((COUNT - shown)) more suggestion(s), see the log of the 'Test and lint' job"
+          fi
+          if [ "${COUNT}" -gt 0 ]; then
+            echo "::error::The weekly linters have ${COUNT} suggestion(s), see the log of this job. This check is optional and does not block merging."
             exit 1
           fi
 

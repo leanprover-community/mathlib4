@@ -125,6 +125,6 @@ jobs:
       concurrency_group: ${{ github.workflow }}-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
       pr_branch_ref: ${{ github.event.pull_request.head.sha }}
       cache_environment: cache-upload-forks
-      weekly_lints: ${{ github.repository == 'leanprover-community/mathlib4' }}
+      weekly_lints: true
       runs_on: pr
     secrets: inherit

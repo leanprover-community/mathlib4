@@ -42,6 +42,6 @@ jobs:
       # the single producer: the master `push` build
       publish_cache: ${{ github.repository == 'leanprover-community/mathlib4' && github.event_name == 'push' && github.ref == 'refs/heads/master' }}
       # PR branches only: report suggestions of the weekly linters on the changed files
-      weekly_lints: ${{ github.repository == 'leanprover-community/mathlib4' && github.ref != 'refs/heads/master' }}
+      weekly_lints: ${{ github.ref != 'refs/heads/master' }}
       runs_on: pr
     secrets: inherit
