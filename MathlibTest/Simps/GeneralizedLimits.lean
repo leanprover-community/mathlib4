@@ -198,7 +198,9 @@ example (h : pullback f g ⟶ pullback f g) : unfComp h ≫ pullback.fst g f = h
   unfComp_fst h
 example : unfNot ≫ pullback.fst g f = myMap f g ≫ pullback.fst g f := unfNot_fst
 
-/-! A lemma whose right-hand side is its left-hand side is not generated. -/
+/-! A lemma whose right-hand side is its left-hand side is not generated, and neither is the
+η-expansion of the left-hand side that the η-rule then gives (as a `simp` lemma, it would
+loop). -/
 
 noncomputable def unfTaut : pullback f g ⟶ pullback g f := myMap f g
 @[simp] lemma myMap_eq_unfTaut : myMap f g = unfTaut := rfl
@@ -209,6 +211,11 @@ warning: `simps!!` did not generate SimpsGenTest.unfTaut_fst: the right-hand sid
 ---
 warning: `simps!!` did not generate SimpsGenTest.unfTaut_snd: the right-hand side is the left-hand side
   unfTaut ≫ pullback.snd g f
+---
+warning: `simps!!` did not generate SimpsGenTest.lift_unfTaut: the right-hand side
+  pullback.lift (pullback.lift h k w ≫ unfTaut ≫ pullback.fst g f) (pullback.lift h k w ≫ unfTaut ≫ pullback.snd g f) ⋯
+is an η-expansion of the left-hand side
+  pullback.lift h k w ≫ unfTaut
 -/
 #guard_msgs in
 attribute [simps!!] unfTaut

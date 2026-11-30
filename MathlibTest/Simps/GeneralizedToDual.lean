@@ -95,4 +95,128 @@ run_meta do
       Mathlib.Tactic.ToDual.data src | throwError "{src} has no translation"
     unless tgt' == tgt do throwError "{src} is translated to {tgt'}, not {tgt}"
 
+/-! ### Asking for specific lemmas
+
+The lemmas asked for are those of the original declaration: the dual declaration gets their
+translations. -/
+
+/-- See `swap`. -/
+@[to_dual (attr := simps!! hom_fst) pushoutSwap' /-- See `pushoutSwap`. -/]
+noncomputable def swap' {f : X ⟶ Z} {g : Y ⟶ Z} [HasPullback f g] [HasPullback g f] :
+    pullback f g ≅ pullback g f :=
+  pullbackSymmetry f g
+
+/-- See `swap`. -/
+@[to_dual (attr := simps!! hom) pushoutSwap'' /-- See `pushoutSwap`. -/]
+noncomputable def swap'' {f : X ⟶ Z} {g : Y ⟶ Z} [HasPullback f g] [HasPullback g f] :
+    pullback f g ≅ pullback g f :=
+  pullbackSymmetry f g
+
+/-- See `cone`. -/
+@[to_dual (attr := simps!! π_app pt) /-- See `cocone`. -/]
+def cone' {f : X ⟶ Z} {g : Y ⟶ Z} {W : C} (a : W ⟶ X) (b : W ⟶ Y) (w : a ≫ f = b ≫ g) :
+    PullbackCone f g :=
+  PullbackCone.mk a b w
+
+-- only these
+#guard_msgs (drop error) in #check pushoutSwap'_inl_hom
+#guard_msgs (drop error) in #check pushoutSwap''_hom
+#guard_msgs (drop error) in #check cocone'_inl
+
+/-! ### Translated options
+
+The declarations in `notUnfold` are translated. -/
+
+/-- A map between pullbacks. -/
+@[to_dual poMap /-- A map between pushouts. -/]
+noncomputable def pbMap (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g] [HasPullback g f] :
+    pullback f g ⟶ pullback g f :=
+  pullback.lift (pullback.snd _ _) (pullback.fst _ _) (pullback.condition).symm
+
+/-- See `pbMap`. -/
+@[to_dual (attr := simps!! (notUnfold := [``pbMap])) poMap' /-- See `poMap`. -/]
+noncomputable def pbMap' {f : X ⟶ Z} {g : Y ⟶ Z} [HasPullback f g] [HasPullback g f] :
+    pullback f g ⟶ pullback g f :=
+  pbMap f g
+
+section
+variable {f : Z ⟶ X} {g : Z ⟶ Y} [HasPushout f g] [HasPushout g f]
+example : pushout.inl g f ≫ poMap' = pushout.inl g f ≫ poMap f g := inl_poMap'
+end
+
+/-! ### Tautologies for one of the declarations
+
+When a lemma is a tautology for one declaration only, the translation of the lemma for the other
+one is generated instead. Here, a `simp` lemma without a dual folds `pushoutMap f g` (resp.
+`pbMap f g`) back. -/
+
+/-- See `pbTaut`. -/
+noncomputable def poTaut {f : Z ⟶ X} {g : Z ⟶ Y} [HasPushout f g] [HasPushout g f] :
+    pushout g f ⟶ pushout f g :=
+  poMap f g
+
+@[simp] lemma poMap_eq_poTaut {f : Z ⟶ X} {g : Z ⟶ Y} [HasPushout f g] [HasPushout g f] :
+    poMap f g = poTaut := rfl
+
+/-- `pbMap`. -/
+@[to_dual existing (attr := simps!!) poTaut]
+noncomputable def pbTaut {f : X ⟶ Z} {g : Y ⟶ Z} [HasPullback f g] [HasPullback g f] :
+    pullback f g ⟶ pullback g f :=
+  pbMap f g
+
+/-- `pbMap`. -/
+noncomputable def pbTaut' {f : X ⟶ Z} {g : Y ⟶ Z} [HasPullback f g] [HasPullback g f] :
+    pullback f g ⟶ pullback g f :=
+  pbMap f g
+
+@[simp] lemma pbMap_eq_pbTaut' {f : X ⟶ Z} {g : Y ⟶ Z} [HasPullback f g] [HasPullback g f] :
+    pbMap f g = pbTaut' := rfl
+
+/-- See `pbTaut'`. -/
+noncomputable def poTaut' {f : Z ⟶ X} {g : Z ⟶ Y} [HasPushout f g] [HasPushout g f] :
+    pushout g f ⟶ pushout f g :=
+  poMap f g
+
+#guard_msgs in
+attribute [to_dual existing (attr := simps!!) poTaut'] pbTaut'
+
+section
+variable {f : Z ⟶ X} {g : Z ⟶ Y} [HasPushout f g] [HasPushout g f]
+example : pushout.inl g f ≫ poTaut = pushout.inr f g := inl_poTaut
+example {W : C} (h : X ⟶ W) (k : Y ⟶ W) (w : f ≫ h = g ≫ k) :
+    poTaut ≫ pushout.desc h k w = pushout.desc k h w.symm :=
+  poTaut_desc h k w
+-- the translations get the attributes of the lemmas
+example {W : C} (h : X ⟶ W) (k : Y ⟶ W) (w : f ≫ h = g ≫ k) :
+    pushout.inl g f ≫ poTaut ≫ pushout.desc h k w = k := by simp
+end
+
+section
+variable {f : X ⟶ Z} {g : Y ⟶ Z} [HasPullback f g] [HasPullback g f]
+example : pbTaut' ≫ pullback.fst g f = pullback.snd f g := pbTaut'_fst
+example {W : C} (h : W ⟶ X) (k : W ⟶ Y) (w : h ≫ f = k ≫ g) :
+    pullback.lift h k w ≫ pbTaut' = pullback.lift k h w.symm :=
+  lift_pbTaut' h k w
+example {W : C} (h : W ⟶ X) (k : W ⟶ Y) (w : h ≫ f = k ≫ g) :
+    pullback.lift h k w ≫ pbTaut' ≫ pullback.fst g f = k := by simp
+end
+
+/-! ### The translations -/
+
+open Lean in
+run_meta do
+  for (src, tgt) in [(``swap'_hom_fst, ``pushoutSwap'_inl_inv), (``swap''_hom, ``pushoutSwap''_inv),
+      (``cone'_π_app, ``cocone'_ι_app), (``cone'_pt, ``cocone'_pt),
+      (``pbMap'_fst, ``inl_poMap'), (``pbTaut_fst, ``inl_poTaut), (``lift_pbTaut, ``poTaut_desc),
+      (``pbTaut'_fst, ``inl_poTaut'), (``lift_pbTaut', ``poTaut'_desc)] do
+    let some tgt' := Mathlib.Tactic.Translate.findTranslationName? (← getEnv)
+      Mathlib.Tactic.ToDual.data src | throwError "{src} has no translation"
+    unless tgt' == tgt do throwError "{src} is translated to {tgt'}, not {tgt}"
+  -- not a translation, because of associativity: as for `reassoc` lemmas, both get auxiliary
+  -- translations
+  for n in [``lift_pbMap', ``poMap'_desc] do
+    let some tgt := Mathlib.Tactic.Translate.findTranslationName? (← getEnv)
+      Mathlib.Tactic.ToDual.data n | throwError "{n} has no translation"
+    unless tgt.isInternalDetail do throwError "{n} is translated to {tgt}"
+
 end SimpsGenToDualTest
