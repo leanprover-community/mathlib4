@@ -338,6 +338,16 @@ theorem prodMap_comp (f₁₂ : M →ₗ[R] M₂) (f₂₃ : M₂ →ₗ[R] M₃
     f₂₃.prodMap g₂₃ ∘ₗ f₁₂.prodMap g₁₂ = (f₂₃ ∘ₗ f₁₂).prodMap (g₂₃ ∘ₗ g₁₂) :=
   rfl
 
+@[simp]
+theorem coprod_comp_prodMap (f₁₂ : M →ₗ[R] M₂) (f₂₃ : M₂ →ₗ[R] M₃) (g₁₂ : M₄ →ₗ[R] M₅)
+    (g₂₃ : M₅ →ₗ[R] M₃) : f₂₃.coprod g₂₃ ∘ₗ f₁₂.prodMap g₁₂ = (f₂₃ ∘ₗ f₁₂).coprod (g₂₃ ∘ₗ g₁₂) :=
+  rfl
+
+@[simp]
+theorem prodMap_comp_prod (f₁₂ : M →ₗ[R] M₂) (f₂₃ : M₂ →ₗ[R] M₃) (g₁₂ : M →ₗ[R] M₄)
+    (g₂₃ : M₄ →ₗ[R] M₅) : f₂₃.prodMap g₂₃ ∘ₗ f₁₂.prod g₁₂ = (f₂₃ ∘ₗ f₁₂).prod (g₂₃ ∘ₗ g₁₂) :=
+  rfl
+
 theorem prodMap_mul (f₁₂ : M →ₗ[R] M) (f₂₃ : M →ₗ[R] M) (g₁₂ : M₂ →ₗ[R] M₂) (g₂₃ : M₂ →ₗ[R] M₂) :
     f₂₃.prodMap g₂₃ * f₁₂.prodMap g₁₂ = (f₂₃ * f₁₂).prodMap (g₂₃ * g₁₂) :=
   rfl
