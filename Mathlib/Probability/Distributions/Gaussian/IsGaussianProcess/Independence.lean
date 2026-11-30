@@ -31,6 +31,13 @@ then they are independent if their marginals are uncorrelated.
   that are jointly Gaussian are independent if for all $`s \in S` and $`t \in T`,
   $`\mathrm{Cov}(X_s, Y_t) = 0`.
 
+<<<<<<< HEAD
+=======
+* `indepFun_of_covariance_eq_zero`: Two Gaussian processes $(X_s)_{s \in S}$ and $(Y_t)_{t \in T}$
+  that are jointly Gaussian are independent if for all $s \in S$ and $t \in T$,
+  $\mathrm{Cov}(X_s, Y_t) = 0$.
+
+>>>>>>> upstream/master
 ## Implementation notes
 
 To talk about the joint process of two processes `X : S → Ω → E` and `Y : T → Ω → E`,

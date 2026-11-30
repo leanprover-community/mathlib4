@@ -62,8 +62,8 @@ then an `InnerProductSpace` over `ℂ`.
 
 ## References
 
-* Erin Wittlich. _Formalizing Hilbert Modules in C⋆-algebras with the Lean Proof Assistant_,
-  December 2022. Master's thesis, Southern Illinois University Edwardsville.
+* [E. Wittlich, _Formalizing Hilbert Modules in C⋆-algebras with the Lean Proof
+  Assistant_][wittlich2022]
 -/
 
 @[expose] public section
