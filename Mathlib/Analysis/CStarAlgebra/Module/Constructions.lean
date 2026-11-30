@@ -356,7 +356,7 @@ open scoped InnerProductSpace in
 product of `E` as its `ℂ`-valued inner product.
 
 This is a scoped instance (use `open scoped WithCStarModule`): as a global instance it would apply
-to every complex inner product space, see the module docstring. -/
+to every complex inner product space. -/
 noncomputable scoped instance instCStarModuleComplex : CStarModule ℂ E where
   inner x y := ⟪x, y⟫_ℂ
   inner_add_right := by simp [_root_.inner_add_right]
