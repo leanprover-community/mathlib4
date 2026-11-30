@@ -460,13 +460,17 @@ instance : CompleteLatticeHomClass (CompleteLatticeHom α β) α β where
 protected lemma coe_ofClass [CompleteLatticeHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
 
 /-- Reinterpret an order isomorphism as a morphism of complete lattices. -/
-@[simps] def _root_.OrderIso.toCompleteLatticeHom (f : OrderIso α β) : CompleteLatticeHom α β where
+@[simps] def _root_.OrderIso.toCompleteLatticeHom (f : α ≃o β) : CompleteLatticeHom α β where
   toFun := f
   map_sInf' := sInfHomClass.map_sInf f
   map_sSup' := sSupHomClass.map_sSup f
 
-@[deprecated (since := "2026-11-29")] alias OrderIso.toCompleteLatticeHom :=
+@[deprecated (since := "2026-11-29")] protected alias OrderIso.toCompleteLatticeHom :=
   OrderIso.toCompleteLatticeHom
+
+@[deprecated _root_.OrderIso.toCompleteLatticeHom_toFun +typeChanged (since := "2026-11-30")]
+protected theorem OrderIso.toCompleteLatticeHom_toFun (f : α ≃o β) (a : α) :
+    CompleteLatticeHom.OrderIso.toCompleteLatticeHom f a = f a := rfl
 
 /-- Reinterpret an order isomorphism as a frame homomorphism. -/
 def _root_.OrderIso.toFrameHom (f : α ≃o β) : FrameHom α β := .ofClass f
