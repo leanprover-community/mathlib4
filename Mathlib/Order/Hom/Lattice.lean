@@ -101,6 +101,13 @@ export InfHomClass (map_inf)
 
 attribute [simp] map_sup map_inf
 
+/-- Turn a bundled morphism with a `LatticeHomClass` instance into a `LatticeHom`. -/
+def LatticeHom.ofClass [Lattice α] [Lattice β] [FunLike F α β] [LatticeHomClass F α β] (f : F) :
+    LatticeHom α β where
+  toFun := f
+  map_sup' := map_sup f
+  map_inf' := map_inf f
+
 section Hom
 
 variable [FunLike F α β]
@@ -149,12 +156,6 @@ variable [FunLike F α β]
 @[to_dual]
 instance [Max α] [Max β] [SupHomClass F α β] : CoeTC F (SupHom α β) :=
   ⟨fun f => ⟨f, map_sup f⟩⟩
-
-instance [Lattice α] [Lattice β] [LatticeHomClass F α β] : CoeTC F (LatticeHom α β) :=
-  ⟨fun f =>
-    { toFun := f
-      map_sup' := map_sup f
-      map_inf' := map_inf f }⟩
 
 /-! ### Supremum homomorphisms -/
 
@@ -375,6 +376,9 @@ instance : LatticeHomClass (LatticeHom α β) α β where
   map_sup f := f.map_sup'
   map_inf f := f.map_inf'
 
+@[simp]
+protected lemma coe_ofClass [LatticeHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+
 lemma toFun_eq_coe (f : LatticeHom α β) : f.toFun = f := rfl
 
 @[to_dual (attr := simp)] lemma coe_toSupHom (f : LatticeHom α β) : ⇑f.toSupHom = f := rfl
@@ -504,7 +508,7 @@ instance (priority := 100) toLatticeHomClass : LatticeHomClass F α β :=
       · rw [inf_eq_right.2 h, inf_eq_right.2 (OrderHomClass.mono f h : f b ≤ f a)] }
 
 /-- Reinterpret an order homomorphism to a linear order as a `LatticeHom`. -/
-def toLatticeHom (f : F) : LatticeHom α β := f
+def toLatticeHom (f : F) : LatticeHom α β := .ofClass f
 
 @[simp]
 theorem coe_to_lattice_hom (f : F) : ⇑(toLatticeHom α β f) = f :=
