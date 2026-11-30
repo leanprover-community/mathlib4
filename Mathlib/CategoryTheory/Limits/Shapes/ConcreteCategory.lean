@@ -15,6 +15,9 @@ public import Mathlib.CategoryTheory.Limits.Types.Coproducts
 public import Mathlib.CategoryTheory.Limits.Types.Products
 public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Limits in concrete categories
 
@@ -266,7 +269,6 @@ section Multiequalizer
 variable {FC : C → C → Type*} {CC : C → Type s} [∀ X Y, FunLike (FC X Y) (CC X) (CC Y)]
 variable [ConcreteCategory.{s} C FC]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem multiequalizer_ext {J : MulticospanShape.{w, w'}}
     {I : MulticospanIndex J C} [HasMultiequalizer I]
     [PreservesLimit I.multicospan (forget C)] (x y : ToType (multiequalizer I))
@@ -283,27 +285,27 @@ def multiequalizerEquivAux {J : MulticospanShape.{w, w'}} (I : MulticospanIndex 
     (I.multicospan ⋙ forget C).sections ≃
     { x : ∀ i : J.L, ToType (I.left i) // ∀ i : J.R, I.fst i (x _) = I.snd i (x _) } where
   toFun x :=
-    ⟨fun _ => x.1 (WalkingMulticospan.left _), fun i => by
-      have a := x.2 (WalkingMulticospan.Hom.fst i)
-      have b := x.2 (WalkingMulticospan.Hom.snd i)
+    ⟨fun _ => x.val (WalkingMulticospan.left _), fun i => by
+      have a := x.property (WalkingMulticospan.Hom.fst i)
+      have b := x.property (WalkingMulticospan.Hom.snd i)
       rw [← b] at a
       exact a⟩
   invFun x :=
     { val := fun j =>
         match j with
-        | WalkingMulticospan.left _ => x.1 _
-        | WalkingMulticospan.right b => I.fst b (x.1 _)
+        | WalkingMulticospan.left _ => x.val _
+        | WalkingMulticospan.right b => I.fst b (x.val _)
       property := by
         rintro (a | b) (a' | b') (f | f | f)
         · simp only [WalkingMulticospan.Hom.id_eq_id, Functor.map_id]; rfl
         · rfl
         · dsimp
-          exact (x.2 b').symm
+          exact (x.property b').symm
         · simp only [WalkingMulticospan.Hom.id_eq_id, Functor.map_id]; rfl }
   left_inv := by
     intro x; ext (a | b)
     · rfl
-    · rw [← x.2 (WalkingMulticospan.Hom.fst b)]
+    · rw [← x.property (WalkingMulticospan.Hom.fst b)]
       rfl
   right_inv := by
     intro x
