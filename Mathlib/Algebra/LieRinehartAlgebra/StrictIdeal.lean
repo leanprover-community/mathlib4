@@ -77,7 +77,7 @@ instance : AddSubgroupClass (StrictLieRinehartIdeal A L) L where
   zero_mem {s} := s.zero_mem
   neg_mem {s} := s.neg_mem
 
-instance : SMulMemClass (StrictLieRinehartIdeal A L) A L where
+instance : SMulMemClass (StrictLieRinehartIdeal A L) A where
   smul_mem {s} := s.smul_mem'
 
 @[membership .]
