@@ -111,7 +111,6 @@ def getGrwInfo? (rootExpr subExpr : Expr) (pos : SubExpr.Pos) (hyp? : Bool) :
       return none
   return (result, state.newGoals)
 
-
 /-- The structure for rewrite lemmas stored in the `RefinedDiscrTree`. -/
 structure GrwLemma where
   /-- The lemma -/

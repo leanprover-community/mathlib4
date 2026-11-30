@@ -201,7 +201,6 @@ variable [FunLike F α β]
 
 /-! ### Supremum and infimum homomorphisms -/
 
-
 namespace sSupHom
 
 variable [SupSet α]
@@ -337,7 +336,6 @@ theorem bot_apply (a : α) : (⊥ : sSupHom α β) a = ⊥ :=
 end sSupHom
 
 /-! ### Frame homomorphisms -/
-
 
 namespace FrameHom
 
@@ -570,7 +568,6 @@ end CompleteLatticeHom
 
 /-! ### Dual homs -/
 
-
 namespace sSupHom
 
 variable [SupSet α] [SupSet β] [SupSet γ]
@@ -637,7 +634,6 @@ theorem symm_dual_comp (g : CompleteLatticeHom βᵒᵈ γᵒᵈ) (f : CompleteL
 end CompleteLatticeHom
 
 /-! ### Concrete homs -/
-
 
 namespace CompleteLatticeHom
 
