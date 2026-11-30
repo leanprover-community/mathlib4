@@ -151,6 +151,9 @@ instance {π₁ : ContRepresentation R G V} {π₂ : ContRepresentation R G W} :
 
 lemma id_apply (v : V) : (.id : π₁ →ⁱL π₁) v = v := rfl
 
+@[simp]
+lemma coe_toContinuousLinearMap (f : π₁ →ⁱL π₂) : ⇑f.toContinuousLinearMap = f := rfl
+
 lemma toContinuousLinearMap_apply (f : π₁ →ⁱL π₂) (v : V) :
   f.toContinuousLinearMap v = f v := rfl
 
@@ -187,11 +190,14 @@ instance : Add (π₁ →ⁱL π₂) where
   add f g := ⟨f.toContinuousLinearMap + g.toContinuousLinearMap, by
     simp [g.isIntertwining', f.isIntertwining']⟩
 
+instance : IsAddApply (π₁ →ⁱL π₂) where
+
 @[simp]
 lemma toContinuousLinearMap_add (f g : π₁ →ⁱL π₂) :
     (f + g).toContinuousLinearMap = f.toContinuousLinearMap + g.toContinuousLinearMap := rfl
 
-lemma add_apply (f g : π₁ →ⁱL π₂) (v : V) : (f + g) v = f v + g v := rfl
+@[deprecated add_apply +typeChanged (since := "2026-11-30")]
+protected lemma add_apply (f g : π₁ →ⁱL π₂) (v : V) : (f + g) v = f v + g v := rfl
 
 lemma comp_add (f : π₂ →ⁱL π₃) (g h : π₁ →ⁱL π₂) :
     f.comp (g + h) = f.comp g + f.comp h := by ext; simp
@@ -201,64 +207,74 @@ lemma add_comp (f g : π₂ →ⁱL π₃) (h : π₁ →ⁱL π₂) :
 
 instance : One (π₁ →ⁱL π₁) where one := .id
 
+instance : IsOneApplyEqSelf (π₁ →ⁱL π₁) where
+
 lemma one_def : (1 : π₁ →ⁱL π₁) = .id := rfl
 
 @[simp]
 lemma toContinuousLinearMap_one : (1 : π₁ →ⁱL π₁).toContinuousLinearMap = 1 := rfl
 
+@[deprecated one_apply_eq_self +typeChanged (since := "2026-11-30")]
 lemma one_apply (v : V) : (1 : π₁ →ⁱL π₁) v = v := rfl
 
 instance : Zero (π₁ →ⁱL π₂) where zero := ⟨0, by simp⟩
 
+instance : IsZeroApply (π₁ →ⁱL π₂) where
+
 @[simp]
 lemma toContinuousLinearMap_zero : (0 : π₁ →ⁱL π₂).toContinuousLinearMap = 0 := rfl
 
-lemma zero_apply (v : V) : (0 : π₁ →ⁱL π₂) v = 0 := rfl
+@[deprecated zero_apply +typeChanged (since := "2026-11-30")]
+protected lemma zero_apply (v : V) : (0 : π₁ →ⁱL π₂) v = 0 := rfl
 
-instance : AddZeroClass (π₁ →ⁱL π₂) :=
-  fast_instance% toContinuousLinearMap_injective.addZeroClass _
-    toContinuousLinearMap_zero toContinuousLinearMap_add
+instance : AddZeroClass (π₁ →ⁱL π₂) := fast_instance% FunLike.addZeroClass
 
 section SMul
 
 variable {S : Type*} [DistribSMul S W] [SMulCommClass R S W]
   [ContinuousConstSMul S W] [LinearMap.CompatibleSMul W W S R]
 
-instance instSMul :
-    SMul S (π₁ →ⁱL π₂) where
+instance instSMul : SMul S (π₁ →ⁱL π₂) where
   smul s f := ⟨s • f.toContinuousLinearMap, fun g ↦ by
     rw [ContinuousLinearMap.smul_comp, f.isIntertwining', ContinuousLinearMap.comp_smul]⟩
+
+instance : IsSMulApply S (π₁ →ⁱL π₂) where
 
 @[simp]
 lemma toContinuousLinearMap_smul (s : S) (f : π₁ →ⁱL π₂) :
     (s • f).toContinuousLinearMap = s • f.toContinuousLinearMap := rfl
 
-lemma smul_apply (s : S) (f : π₁ →ⁱL π₂) (v : V) : (s • f) v = s • f v := rfl
+@[deprecated smul_apply +typeChanged (since := "2026-11-30")]
+protected lemma smul_apply (s : S) (f : π₁ →ⁱL π₂) (v : V) : (s • f) v = s • f v := rfl
 
 end SMul
 
-instance : AddCommSemigroup (π₁ →ⁱL π₂) :=
-  fast_instance% toContinuousLinearMap_injective.addCommSemigroup _
-    toContinuousLinearMap_add
+instance : AddCommSemigroup (π₁ →ⁱL π₂) := fast_instance% FunLike.addCommSemigroup
 
 instance : Neg (π₁ →ⁱL π₂) where
   neg f := ⟨-f.toContinuousLinearMap, by simp [f.isIntertwining']⟩
+
+instance : IsNegApply (π₁ →ⁱL π₂) where
 
 @[simp]
 lemma toContinuousLinearMap_neg (f : π₁ →ⁱL π₂) :
     (-f).toContinuousLinearMap = -f.toContinuousLinearMap := rfl
 
-lemma neg_apply (f : π₁ →ⁱL π₂) (v : V) : (-f) v = -f v := rfl
+@[deprecated neg_apply +typeChanged (since := "2026-11-30")]
+protected lemma neg_apply (f : π₁ →ⁱL π₂) (v : V) : (-f) v = -f v := rfl
 
 instance : Sub (π₁ →ⁱL π₂) where
   sub f g := ⟨f.toContinuousLinearMap - g.toContinuousLinearMap, by
     simp [g.isIntertwining', f.isIntertwining']⟩
 
+instance : IsSubApply (π₁ →ⁱL π₂) where
+
 @[simp]
 lemma toContinuousLinearMap_sub (f g : π₁ →ⁱL π₂) :
     (f - g).toContinuousLinearMap = f.toContinuousLinearMap - g.toContinuousLinearMap := rfl
 
-lemma sub_apply (f g : π₁ →ⁱL π₂) (v : V) : (f - g) v = f v - g v := rfl
+@[deprecated sub_apply +typeChanged (since := "2026-11-30")]
+protected lemma sub_apply (f g : π₁ →ⁱL π₂) (v : V) : (f - g) v = f v - g v := rfl
 
 lemma sub_comp (f g : π₂ →ⁱL π₃) (h : π₁ →ⁱL π₂) :
     (f - g).comp h = f.comp h - g.comp h := by
@@ -286,22 +302,13 @@ lemma comp_smul {S : Type*} [Monoid S] [DistribMulAction S U] [SMulCommClass R S
     (s : S) (f : π₂ →ⁱL π₃) (g : π₁ →ⁱL π₂) : f.comp (s • g) = s • (f.comp g) := by
   ext; simp
 
-instance : AddCommGroup (π₁ →ⁱL π₂) :=
-  fast_instance% toContinuousLinearMap_injective.addCommGroup _ toContinuousLinearMap_zero
-    toContinuousLinearMap_add toContinuousLinearMap_neg toContinuousLinearMap_sub
-    (fun _ _ ↦ toContinuousLinearMap_smul _ _) (fun _ _ ↦ toContinuousLinearMap_smul _ _)
+instance : AddCommGroup (π₁ →ⁱL π₂) := fast_instance% FunLike.addCommGroup
 
-instance : DistribMulAction S (π₁ →ⁱL π₂) where
-  one_smul _ := by ext; simp
-  mul_smul _ _ _ := by ext; simp [mul_smul]
-  smul_zero _ := by ext; simp
-  smul_add _ _ _ := by ext; simp [smul_add]
+instance : DistribMulAction S (π₁ →ⁱL π₂) := FunLike.distribMulAction
 
 instance instModule {S : Type*} [Ring S] [Module S W] [SMulCommClass R S W]
     [ContinuousConstSMul S W] [LinearMap.CompatibleSMul W W S R] :
-    Module S (π₁ →ⁱL π₂) where
-  add_smul _ _ _ := by ext; simp [add_smul]
-  zero_smul _ := by ext; simp
+    Module S (π₁ →ⁱL π₂) := fast_instance% FunLike.module
 
 end addcommgroup
 
@@ -611,7 +618,7 @@ is an intertwining map. -/
 def coind₁ (π : ContRepresentation R G V) :
     ContRepresentation R G C(G, V) where
   toMonoidHom.toFun g := {
-    toFun f := .comp (π g) (f.comp (ContinuousMap.mulLeft g⁻¹))
+    toFun f := .comp (π g).toContinuousMap (f.comp (ContinuousMap.mulLeft g⁻¹))
     map_add' _ _ := by ext; simp
     map_smul' _ _ := by ext; simp
     cont := (continuous_postcomp _).comp (continuous_precomp _)
@@ -627,7 +634,7 @@ lemma coind₁_apply_apply (π : ContRepresentation R G V) (g : G) (f : C(G, V))
 @[simps]
 def coind₁Map {π₁ : ContRepresentation R G V} {π₂ : ContRepresentation R G W} (f : π₁ →ⁱL π₂) :
     coind₁ π₁ →ⁱL coind₁ π₂ where
-  toFun := (f : ContinuousMap _ _).comp
+  toFun := f.toContinuousMap.comp
   map_add' _ _ := by ext; simp
   map_smul' _ _ := by ext; simp
   isIntertwining' g := by ext; simp [f.isIntertwining]
