@@ -6,13 +6,14 @@ Authors: Chris Hughes
 module
 
 public import Mathlib.Algebra.Order.AbsoluteValue.Basic
-public import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
-public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 public import Mathlib.Data.Nat.Cast.Field
 public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.Data.Nat.Factorization.Induction
 public import Mathlib.Data.Nat.Periodic
 public import Mathlib.Tactic.Ring
+
+import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 
 /-!
 # Euler's totient function
@@ -33,7 +34,8 @@ open Finset
 namespace Nat
 
 /-- Euler's totient function. This counts the number of naturals strictly less than `n` which are
-coprime with `n`. -/
+coprime with `n`. See `ArithmeticFunction.totient` for the bundled version, as an arithmetic
+function. -/
 @[oeis A000010 "the sequence skips `n = 0`"]
 def totient (n : ℕ) : ℕ := #{a ∈ range n | n.Coprime a}
 
@@ -281,15 +283,13 @@ theorem totient_coprime_totient_iff (m n : ℕ) :
 
 We prove several different statements of this formula. -/
 
-
 /-- Euler's product formula for the totient function. -/
 theorem totient_eq_prod_factorization {n : ℕ} (hn : n ≠ 0) :
     φ n = n.factorization.prod fun p k => p ^ (k - 1) * (p - 1) := by
   rw [multiplicative_factorization φ (@totient_mul) totient_one hn]
   apply Finsupp.prod_congr _
   intro p hp
-  have h := zero_lt_iff.mpr (Finsupp.mem_support_iff.mp hp)
-  rw [totient_prime_pow (prime_of_mem_primeFactors hp) h]
+  rw [totient_prime_pow (prime_of_mem_primeFactors hp) (Finsupp.mem_support_iff.mp hp).pos]
 
 /-- Euler's product formula for the totient function. -/
 theorem totient_mul_prod_primeFactors (n : ℕ) :
@@ -299,7 +299,7 @@ theorem totient_mul_prod_primeFactors (n : ℕ) :
   nth_rw 3 [← prod_factorization_pow_eq_self hn]
   simp only [prod_primeFactors_prod_factorization, ← Finsupp.prod_mul]
   refine Finsupp.prod_congr (M := ℕ) (N := ℕ) fun p hp => ?_
-  rw [Finsupp.mem_support_iff, ← zero_lt_iff] at hp
+  rw [Finsupp.mem_support_iff, ← pos_iff_ne_zero] at hp
   rw [mul_comm, ← mul_assoc, ← pow_succ', Nat.sub_one, Nat.succ_pred_eq_of_pos hp]
 
 /-- Euler's product formula for the totient function. -/
@@ -316,7 +316,7 @@ theorem totient_eq_mul_prod_factors (n : ℕ) :
   · simp [hn]
   have hn' : (n : ℚ) ≠ 0 := by simp [hn]
   have hpQ : (∏ p ∈ n.primeFactors, (p : ℚ)) ≠ 0 := by
-    rw [← cast_prod, cast_ne_zero, ← zero_lt_iff, prod_primeFactors_prod_factorization]
+    rw [← cast_prod, cast_ne_zero, ← pos_iff_ne_zero, prod_primeFactors_prod_factorization]
     exact prod_pos fun p hp => pos_of_mem_primeFactors hp
   simp only [totient_eq_div_primeFactors_mul n, prod_primeFactors_dvd n, cast_mul, cast_prod,
     cast_div_charZero, mul_comm_div, mul_right_inj' hn', div_eq_iff hpQ, ← prod_mul_distrib]
@@ -451,14 +451,13 @@ open Lean Meta Qq
 
 /-- Extension for `Nat.totient`. -/
 @[positivity Nat.totient _]
-meta def evalNatTotient : PositivityExt where eval {u α} z p e :=
-  match p with | none => pure .none | some p => do
+meta def evalNatTotient : PositivityExt where eval {u α} z _ e := do
   match u, α, e with
   | 0, ~q(ℕ), ~q(Nat.totient $n) =>
-    match ← core z p n with
-    | .positive pa =>
-      assumeInstancesCommute
-      return .positive q(Nat.totient_pos.mpr $pa)
+    let p ← synthInstanceQ q(PartialOrder ℕ)
+    assumeInstancesCommute
+    match (← core z (some p) n).toNonzero z with
+    | some nn => return .nonzero q((Nat.totient_pos.mpr (Nat.pos_of_ne_zero $nn)).ne')
     | _ => failure
   | _, _, _ => throwError "not Nat.totient"
 

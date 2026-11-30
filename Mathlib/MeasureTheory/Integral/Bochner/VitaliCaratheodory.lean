@@ -69,7 +69,6 @@ See result `MeasureTheory.Lp.boundedContinuousFunction_dense`, in the file
 
 public section
 
-
 open scoped ENNReal NNReal
 
 open MeasureTheory MeasureTheory.Measure
@@ -82,7 +81,6 @@ namespace MeasureTheory
 local infixr:25 " →ₛ " => SimpleFunc
 
 /-! ### Lower semicontinuous upper bound for nonnegative functions -/
-
 
 /-- Given a simple function `f` with values in `ℝ≥0`, there exists a lower semicontinuous
 function `g ≥ f` with integral arbitrarily close to that of `f`. Formulation in terms of
@@ -107,7 +105,7 @@ theorem SimpleFunc.exists_le_lowerSemicontinuous_lintegral_ge (f : α →ₛ ℝ
       · classical
         simp only [hc, Set.indicator_zero', Pi.zero_apply, SimpleFunc.const_zero, imp_true_iff,
           FunLike.coe_zero, Set.piecewise_eq_indicator,
-          SimpleFunc.coe_piecewise, le_zero_iff]
+          SimpleFunc.coe_piecewise, nonpos_iff_eq_zero]
       · simp only [lintegral_const, zero_mul, zero_le, ENNReal.coe_zero]
     have ne_top : μ s ≠ ⊤ := by
       simpa [f, hs, hc, lt_top_iff_ne_top, SimpleFunc.coe_const,
@@ -299,7 +297,6 @@ theorem exists_lt_lowerSemicontinuous_integral_gt_nnreal [SigmaFinite μ] (f : �
 
 /-! ### Upper semicontinuous lower bound for nonnegative functions -/
 
-
 /-- Given a simple function `f` with values in `ℝ≥0`, there exists an upper semicontinuous
 function `g ≤ f` with integral arbitrarily close to that of `f`. Formulation in terms of
 `lintegral`.
@@ -414,7 +411,6 @@ theorem exists_upperSemicontinuous_le_integral_le (f : α → ℝ≥0)
     · exact fint.aestronglyMeasurable
 
 /-! ### Vitali-Carathéodory theorem -/
-
 
 /-- **Vitali-Carathéodory Theorem**: given an integrable real function `f`, there exists an
 integrable function `g > f` which is lower semicontinuous, with integral arbitrarily close

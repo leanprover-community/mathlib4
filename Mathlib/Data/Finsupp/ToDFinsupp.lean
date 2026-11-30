@@ -61,11 +61,9 @@ these arguments are also present on the `noncomputable` equivs.
 
 @[expose] public section
 
-
 variable {ι : Type*} {R : Type*} {M : Type*}
 
 /-! ### Basic definitions and lemmas -/
-
 
 section Defs
 
@@ -74,7 +72,7 @@ def Finsupp.toDFinsupp [Zero M] (f : ι →₀ M) : Π₀ _ : ι, M where
   toFun := f
   support' :=
     Trunc.mk
-      ⟨f.support.1, fun i => (Classical.em (f i = 0)).symm.imp_left Finsupp.mem_support_iff.mpr⟩
+      ⟨f.support.val, fun i => (Classical.em (f i = 0)).symm.imp_left Finsupp.mem_support_iff.mpr⟩
 
 @[simp]
 theorem Finsupp.toDFinsupp_coe [Zero M] (f : ι →₀ M) : ⇑f.toDFinsupp = f :=
@@ -133,7 +131,6 @@ end
 end Defs
 
 /-! ### Lemmas about arithmetic operations -/
-
 
 section Lemmas
 
@@ -197,7 +194,6 @@ end DFinsupp
 end Lemmas
 
 /-! ### Bundled `Equiv`s -/
-
 
 section Equivs
 

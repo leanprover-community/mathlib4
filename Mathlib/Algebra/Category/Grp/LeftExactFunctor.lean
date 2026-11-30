@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.CategoryTheory.Preadditive.CommGrp_
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The forgetful functor `(C ⥤ₗ AddCommGroup) ⥤ (C ⥤ₗ Type v)` is an equivalence
 
@@ -31,7 +34,6 @@ can be shown that this construction gives a quasi-inverse to the whiskering oper
 @[expose] public section
 
 open CategoryTheory MonoidalCategory Limits
-
 
 universe v v' u u'
 

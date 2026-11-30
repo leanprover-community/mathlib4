@@ -88,13 +88,13 @@ open scoped Quaternion
 /-- The equivalence between a quaternion algebra over `R` and `R × R × R × R`. -/
 @[simps]
 def equivProd {R : Type*} (c₁ c₂ c₃ : R) : ℍ[R,c₁,c₂,c₃] ≃ R × R × R × R where
-  toFun a := ⟨a.1, a.2, a.3, a.4⟩
+  toFun a := ⟨a.re, a.imI, a.imJ, a.imK⟩
   invFun a := ⟨a.1, a.2.1, a.2.2.1, a.2.2.2⟩
 
 /-- The equivalence between a quaternion algebra over `R` and `Fin 4 → R`. -/
 @[simps symm_apply]
 def equivTuple {R : Type*} (c₁ c₂ c₃ : R) : ℍ[R,c₁,c₂,c₃] ≃ (Fin 4 → R) where
-  toFun a := ![a.1, a.2, a.3, a.4]
+  toFun a := ![a.re, a.imI, a.imJ, a.imK]
   invFun a := ⟨a 0, a 1, a 2, a 3⟩
   right_inv _ := by ext ⟨_, _ | _ | _ | _ | _ | ⟨⟩⟩ <;> rfl
 
@@ -104,7 +104,7 @@ theorem equivTuple_apply {R : Type*} (c₁ c₂ c₃ : R) (x : ℍ[R,c₁,c₂,c
   rfl
 
 @[simp]
-theorem mk.eta {R : Type*} {c₁ c₂ c₃} (a : ℍ[R,c₁,c₂,c₃]) : mk a.1 a.2 a.3 a.4 = a := rfl
+theorem mk.eta {R : Type*} {c₁ c₂ c₃} (a : ℍ[R,c₁,c₂,c₃]) : mk a.re a.imI a.imJ a.imK = a := rfl
 
 variable {S T R : Type*} {c₁ c₂ c₃ : R} (r x y : R) (a b : ℍ[R,c₁,c₂,c₃])
 
@@ -168,10 +168,12 @@ theorem coe_inj {x y : R} : (x : ℍ[R,c₁,c₂,c₃]) = y ↔ x = y :=
 @[simps]
 instance : Zero ℍ[R,c₁,c₂,c₃] := ⟨⟨0, 0, 0, 0⟩⟩
 
-@[scoped simp] theorem im_zero : (0 : ℍ[R,c₁,c₂,c₃]).im = 0 := rfl
+@[simp] theorem im_zero : (0 : ℍ[R,c₁,c₂,c₃]).im = 0 := rfl
 
 @[simp, norm_cast]
 theorem coe_zero : ((0 : R) : ℍ[R,c₁,c₂,c₃]) = 0 := rfl
+
+@[simp] lemma mk_zero : ⟨0, 0, 0, 0⟩ = (0 : ℍ[R,c₁,c₂,c₃]) := rfl
 
 instance : Inhabited ℍ[R,c₁,c₂,c₃] := ⟨0⟩
 
@@ -181,10 +183,12 @@ variable [One R]
 @[simps]
 instance : One ℍ[R,c₁,c₂,c₃] := ⟨⟨1, 0, 0, 0⟩⟩
 
-@[scoped simp] theorem im_one : (1 : ℍ[R,c₁,c₂,c₃]).im = 0 := rfl
+@[simp] theorem im_one : (1 : ℍ[R,c₁,c₂,c₃]).im = 0 := rfl
 
 @[simp, norm_cast]
 theorem coe_one : ((1 : R) : ℍ[R,c₁,c₂,c₃]) = 1 := rfl
+
+@[simp] lemma mk_one : ⟨1, 0, 0, 0⟩ = (1 : ℍ[R,c₁,c₂,c₃]) := rfl
 
 end One
 end Zero
@@ -192,7 +196,8 @@ section Add
 variable [Add R]
 
 @[simps]
-instance : Add ℍ[R,c₁,c₂,c₃] where add a b := ⟨a.1 + b.1, a.2 + b.2, a.3 + b.3, a.4 + b.4⟩
+instance : Add ℍ[R,c₁,c₂,c₃] where add a b :=
+  ⟨a.re + b.re, a.imI + b.imI, a.imJ + b.imJ, a.imK + b.imK⟩
 
 @[simp]
 theorem mk_add_mk (a₁ a₂ a₃ a₄ b₁ b₂ b₃ b₄ : R) :
@@ -235,7 +240,7 @@ section Neg
 variable [Neg R]
 
 @[simps]
-instance : Neg ℍ[R,c₁,c₂,c₃] where neg a := ⟨-a.1, -a.2, -a.3, -a.4⟩
+instance : Neg ℍ[R,c₁,c₂,c₃] where neg a := ⟨-a.re, -a.imI, -a.imJ, -a.imK⟩
 
 @[simp]
 theorem neg_mk (a₁ a₂ a₃ a₄ : R) : -(mk a₁ a₂ a₃ a₄ : ℍ[R,c₁,c₂,c₃]) = ⟨-a₁, -a₂, -a₃, -a₄⟩ :=
@@ -253,7 +258,8 @@ variable [AddGroup R]
 theorem coe_neg : ((-x : R) : ℍ[R,c₁,c₂,c₃]) = -x := by ext <;> simp
 
 @[simps]
-instance : Sub ℍ[R,c₁,c₂,c₃] where sub a b := ⟨a.1 - b.1, a.2 - b.2, a.3 - b.3, a.4 - b.4⟩
+instance : Sub ℍ[R,c₁,c₂,c₃] where sub a b :=
+  ⟨a.re - b.re, a.imI - b.imI, a.imJ - b.imJ, a.imK - b.imK⟩
 
 @[simp] theorem im_sub : (a - b).im = a.im - b.im :=
   QuaternionAlgebra.ext (sub_zero _).symm rfl rfl rfl
@@ -296,11 +302,12 @@ variable [Ring R]
 * `j * k = c₂ * c₃ - c₃ * i`, `k * j = c₃ * i`. -/
 @[simps]
 instance : Mul ℍ[R,c₁,c₂,c₃] where
-  mul a b :=
-    ⟨a.1 * b.1 + c₁ * a.2 * b.2 + c₃ * a.3 * b.3 + c₂ * c₃ * a.3 * b.4 - c₁ * c₃ * a.4 * b.4,
-      a.1 * b.2 + a.2 * b.1 + c₂ * a.2 * b.2 - c₃ * a.3 * b.4 + c₃ * a.4 * b.3,
-      a.1 * b.3 + c₁ * a.2 * b.4 + a.3 * b.1 + c₂ * a.3 * b.2 - c₁ * a.4 * b.2,
-      a.1 * b.4 + a.2 * b.3 + c₂ * a.2 * b.4 - a.3 * b.2 + a.4 * b.1⟩
+  mul a b := ⟨
+    a.re * b.re + c₁ * a.imI * b.imI + c₃ * a.imJ * b.imJ + c₂ * c₃ * a.imJ * b.imK -
+      c₁ * c₃ * a.imK * b.imK,
+    a.re * b.imI + a.imI * b.re + c₂ * a.imI * b.imI - c₃ * a.imJ * b.imK + c₃ * a.imK * b.imJ,
+    a.re * b.imJ + c₁ * a.imI * b.imK + a.imJ * b.re + c₂ * a.imJ * b.imI - c₁ * a.imK * b.imI,
+    a.re * b.imK + a.imI * b.imJ + c₂ * a.imI * b.imK - a.imJ * b.imI + a.imK * b.re⟩
 
 @[simp]
 theorem mk_mul_mk (a₁ a₂ a₃ a₄ b₁ b₂ b₃ b₄ : R) :
@@ -318,7 +325,7 @@ section SMul
 variable [SMul S R] [SMul T R] (s : S)
 
 @[simps]
-instance : SMul S ℍ[R,c₁,c₂,c₃] where smul s a := ⟨s • a.1, s • a.2, s • a.3, s • a.4⟩
+instance : SMul S ℍ[R,c₁,c₂,c₃] where smul s a := ⟨s • a.re, s • a.imI, s • a.imJ, s • a.imK⟩
 
 instance [SMul S T] [IsScalarTower S T R] : IsScalarTower S T ℍ[R,c₁,c₂,c₃] where
   smul_assoc s t x := by ext <;> exact smul_assoc _ _ _
@@ -390,23 +397,25 @@ theorem im_natCast (n : ℕ) : (n : ℍ[R,c₁,c₂,c₃]).im = 0 :=
 theorem coe_natCast (n : ℕ) : ↑(n : R) = (n : ℍ[R,c₁,c₂,c₃]) :=
   rfl
 
+@[simp, norm_cast] lemma mk_natCast (n : ℕ) : ⟨n, 0, 0, 0⟩ = (n : ℍ[R,c₁,c₂,c₃]) := rfl
+
 @[simp, norm_cast]
 theorem re_intCast (z : ℤ) : (z : ℍ[R,c₁,c₂,c₃]).re = z :=
   rfl
 
-@[scoped simp]
+@[simp]
 theorem re_ofNat (n : ℕ) [n.AtLeastTwo] : (ofNat(n) : ℍ[R,c₁,c₂,c₃]).re = ofNat(n) := rfl
 
-@[scoped simp]
+@[simp]
 theorem imI_ofNat (n : ℕ) [n.AtLeastTwo] : (ofNat(n) : ℍ[R,c₁,c₂,c₃]).imI = 0 := rfl
 
-@[scoped simp]
+@[simp]
 theorem imJ_ofNat (n : ℕ) [n.AtLeastTwo] : (ofNat(n) : ℍ[R,c₁,c₂,c₃]).imJ = 0 := rfl
 
-@[scoped simp]
+@[simp]
 theorem imK_ofNat (n : ℕ) [n.AtLeastTwo] : (ofNat(n) : ℍ[R,c₁,c₂,c₃]).imK = 0 := rfl
 
-@[scoped simp]
+@[simp]
 theorem im_ofNat (n : ℕ) [n.AtLeastTwo] : (ofNat(n) : ℍ[R,c₁,c₂,c₃]).im = 0 := rfl
 
 @[simp, norm_cast]
@@ -428,6 +437,8 @@ theorem im_intCast (z : ℤ) : (z : ℍ[R,c₁,c₂,c₃]).im = 0 :=
 @[norm_cast]
 theorem coe_intCast (z : ℤ) : ↑(z : R) = (z : ℍ[R,c₁,c₂,c₃]) :=
   rfl
+
+@[simp, norm_cast] lemma mk_intCast (z : ℤ) : ⟨z, 0, 0, 0⟩ = (z : ℍ[R,c₁,c₂,c₃]) := rfl
 
 end AddCommGroupWithOne
 
@@ -537,13 +548,13 @@ theorem finrank_eq_four [StrongRankCondition R] : Module.finrank R ℍ[R,c₁,c�
   quaternion algebra if `c₂` is 0. -/
 @[simps]
 def swapEquiv : ℍ[R,c₁,0,c₃] ≃ₐ[R] ℍ[R,c₃,0,c₁] where
-  toFun t := ⟨t.1, t.3, t.2, -t.4⟩
-  invFun t := ⟨t.1, t.3, t.2, -t.4⟩
+  toFun t := ⟨t.re, t.imJ, t.imI, -t.imK⟩
+  invFun t := ⟨t.re, t.imJ, t.imI, -t.imK⟩
   left_inv _ := by simp
   right_inv _ := by simp
   map_mul' _ _ := by ext <;> simp <;> ring
   map_add' _ _ := by ext <;> simp [add_comm]
-  commutes' _ := by simp [algebraMap_eq]
+  map_smul' _ := by simp
 
 end
 
@@ -574,7 +585,7 @@ theorem smul_coe : x • (y : ℍ[R,c₁,c₂,c₃]) = ↑(x * y) := by rw [coe_
 
 /-- Quaternion conjugate. -/
 instance instStarQuaternionAlgebra : Star ℍ[R,c₁,c₂,c₃] where
-  star a := ⟨a.1 + c₂ * a.2, -a.2, -a.3, -a.4⟩
+  star a := ⟨a.re + c₂ * a.imI, -a.imI, -a.imJ, -a.imK⟩
 
 @[simp] theorem re_star : (star a).re = a.re + c₂ * a.imI := rfl
 
@@ -651,6 +662,7 @@ variable [NoZeroDivisors R] [CharZero R]
 theorem star_eq_self {c₁ c₂ : R} {a : ℍ[R,c₁,c₂,c₃]} : star a = a ↔ a = a.re := by
   simp_all [QuaternionAlgebra.ext_iff, neg_eq_iff_add_eq_zero, add_self_eq_zero]
 
+@[simp]
 theorem star_eq_neg {c₁ : R} {a : ℍ[R,c₁,0,c₃]} : star a = -a ↔ a.re = 0 := by
   simp [QuaternionAlgebra.ext_iff, eq_neg_iff_add_eq_zero]
 
@@ -671,7 +683,7 @@ def starAe : ℍ[R,c₁,c₂,c₃] ≃ₐ[R] ℍ[R,c₁,c₂,c₃]ᵐᵒᵖ wher
   toFun := op ∘ star
   invFun := star ∘ unop
   map_mul' x y := by simp
-  commutes' r := by simp
+  map_smul' r := by simp
 
 @[simp]
 theorem coe_starAe : ⇑(starAe : ℍ[R,c₁,c₂,c₃] ≃ₐ[R] _) = op ∘ star :=
@@ -709,113 +721,103 @@ namespace Quaternion
 variable {S T R : Type*} [CommRing R] (r x y : R) (a b : ℍ[R])
 
 /-- Coercion `R → ℍ[R]`. -/
-@[coe] def coe : R → ℍ[R] := QuaternionAlgebra.coe
-
-instance : CoeTC R ℍ[R] := ⟨coe⟩
+@[deprecated "use the automatic coercion `↑` instead" (since := "2026-11-24")]
+def coe : R → ℍ[R] := QuaternionAlgebra.coe
 
 @[ext]
 theorem ext : a.re = b.re → a.imI = b.imI → a.imJ = b.imJ → a.imK = b.imK → a = b :=
   QuaternionAlgebra.ext
 
 /-- The imaginary part of a quaternion. -/
-def im (x : ℍ[R]) : ℍ[R] := QuaternionAlgebra.im x
+abbrev im (x : ℍ[R]) : ℍ[R] := QuaternionAlgebra.im x
 
-@[simp] theorem re_im : a.im.re = 0 := rfl
+theorem re_im : a.im.re = 0 := rfl
 
-@[simp] theorem imI_im : a.im.imI = a.imI := rfl
+theorem imI_im : a.im.imI = a.imI := rfl
 
-@[simp] theorem imJ_im : a.im.imJ = a.imJ := rfl
+theorem imJ_im : a.im.imJ = a.imJ := rfl
 
-@[simp] theorem imK_im : a.im.imK = a.imK := rfl
+theorem imK_im : a.im.imK = a.imK := rfl
 
-@[simp] theorem im_idem : a.im.im = a.im := rfl
+theorem im_idem : a.im.im = a.im := rfl
 
-@[simp] theorem re_add_im : ↑a.re + a.im = a := QuaternionAlgebra.re_add_im a
+theorem re_add_im : ↑a.re + a.im = a := QuaternionAlgebra.re_add_im a
 
-@[simp] theorem sub_im_self : a - a.im = a.re := QuaternionAlgebra.sub_im_self a
+theorem sub_im_self : a - a.im = a.re := QuaternionAlgebra.sub_im_self a
 
-@[simp] theorem sub_re_self : a - ↑a.re = a.im := QuaternionAlgebra.sub_re_self a
+theorem sub_re_self : a - ↑a.re = a.im := QuaternionAlgebra.sub_re_self a
 
-@[simp, norm_cast]
 theorem re_coe : (x : ℍ[R]).re = x := rfl
 
-@[simp, norm_cast]
 theorem imI_coe : (x : ℍ[R]).imI = 0 := rfl
 
-@[simp, norm_cast]
 theorem imJ_coe : (x : ℍ[R]).imJ = 0 := rfl
 
-@[simp, norm_cast]
 theorem imK_coe : (x : ℍ[R]).imK = 0 := rfl
 
-@[simp, norm_cast]
 theorem im_coe : (x : ℍ[R]).im = 0 := rfl
 
-@[scoped simp] theorem re_zero : (0 : ℍ[R]).re = 0 := rfl
+theorem re_zero : (0 : ℍ[R]).re = 0 := rfl
 
-@[scoped simp] theorem imI_zero : (0 : ℍ[R]).imI = 0 := rfl
+theorem imI_zero : (0 : ℍ[R]).imI = 0 := rfl
 
-@[scoped simp] theorem imJ_zero : (0 : ℍ[R]).imJ = 0 := rfl
+theorem imJ_zero : (0 : ℍ[R]).imJ = 0 := rfl
 
-@[scoped simp] theorem imK_zero : (0 : ℍ[R]).imK = 0 := rfl
+theorem imK_zero : (0 : ℍ[R]).imK = 0 := rfl
 
-@[scoped simp] theorem im_zero : (0 : ℍ[R]).im = 0 := rfl
+theorem im_zero : (0 : ℍ[R]).im = 0 := rfl
 
 @[simp, norm_cast]
 theorem coe_zero : ((0 : R) : ℍ[R]) = 0 := rfl
 
-@[scoped simp] theorem re_one : (1 : ℍ[R]).re = 1 := rfl
+theorem re_one : (1 : ℍ[R]).re = 1 := rfl
 
-@[scoped simp] theorem imI_one : (1 : ℍ[R]).imI = 0 := rfl
+theorem imI_one : (1 : ℍ[R]).imI = 0 := rfl
 
-@[scoped simp] theorem imJ_one : (1 : ℍ[R]).imJ = 0 := rfl
+theorem imJ_one : (1 : ℍ[R]).imJ = 0 := rfl
 
-@[scoped simp] theorem imK_one : (1 : ℍ[R]).imK = 0 := rfl
+theorem imK_one : (1 : ℍ[R]).imK = 0 := rfl
 
-@[scoped simp] theorem im_one : (1 : ℍ[R]).im = 0 := rfl
+theorem im_one : (1 : ℍ[R]).im = 0 := rfl
 
-@[simp, norm_cast]
 theorem coe_one : ((1 : R) : ℍ[R]) = 1 := rfl
 
-@[simp] theorem re_add : (a + b).re = a.re + b.re := rfl
+theorem re_add : (a + b).re = a.re + b.re := rfl
 
-@[simp] theorem imI_add : (a + b).imI = a.imI + b.imI := rfl
+theorem imI_add : (a + b).imI = a.imI + b.imI := rfl
 
-@[simp] theorem imJ_add : (a + b).imJ = a.imJ + b.imJ := rfl
+theorem imJ_add : (a + b).imJ = a.imJ + b.imJ := rfl
 
-@[simp] theorem imK_add : (a + b).imK = a.imK + b.imK := rfl
+theorem imK_add : (a + b).imK = a.imK + b.imK := rfl
 
-@[simp] theorem im_add : (a + b).im = a.im + b.im := QuaternionAlgebra.im_add a b
+theorem im_add : (a + b).im = a.im + b.im := QuaternionAlgebra.im_add a b
 
-@[simp, norm_cast]
 theorem coe_add : ((x + y : R) : ℍ[R]) = x + y :=
   QuaternionAlgebra.coe_add x y
 
-@[simp] theorem re_neg : (-a).re = -a.re := rfl
+theorem re_neg : (-a).re = -a.re := rfl
 
-@[simp] theorem imI_neg : (-a).imI = -a.imI := rfl
+theorem imI_neg : (-a).imI = -a.imI := rfl
 
-@[simp] theorem imJ_neg : (-a).imJ = -a.imJ := rfl
+theorem imJ_neg : (-a).imJ = -a.imJ := rfl
 
-@[simp] theorem imK_neg : (-a).imK = -a.imK := rfl
+theorem imK_neg : (-a).imK = -a.imK := rfl
 
-@[simp] theorem im_neg : (-a).im = -a.im := QuaternionAlgebra.im_neg a
+theorem im_neg : (-a).im = -a.im := QuaternionAlgebra.im_neg a
 
-@[simp, norm_cast]
 theorem coe_neg : ((-x : R) : ℍ[R]) = -x :=
   QuaternionAlgebra.coe_neg x
 
-@[simp] theorem re_sub : (a - b).re = a.re - b.re := rfl
+theorem re_sub : (a - b).re = a.re - b.re := rfl
 
-@[simp] theorem imI_sub : (a - b).imI = a.imI - b.imI := rfl
+theorem imI_sub : (a - b).imI = a.imI - b.imI := rfl
 
-@[simp] theorem imJ_sub : (a - b).imJ = a.imJ - b.imJ := rfl
+theorem imJ_sub : (a - b).imJ = a.imJ - b.imJ := rfl
 
-@[simp] theorem imK_sub : (a - b).imK = a.imK - b.imK := rfl
+theorem imK_sub : (a - b).imK = a.imK - b.imK := rfl
 
-@[simp] theorem im_sub : (a - b).im = a.im - b.im := QuaternionAlgebra.im_sub a b
+theorem im_sub : (a - b).im = a.im - b.im := QuaternionAlgebra.im_sub a b
 
-@[simp, norm_cast]
 theorem coe_sub : ((x - y : R) : ℍ[R]) = x - y :=
   QuaternionAlgebra.coe_sub x y
 
@@ -835,71 +837,60 @@ theorem imJ_mul : (a * b).imJ = a.re * b.imJ - a.imI * b.imK + a.imJ * b.re + a.
 theorem imK_mul : (a * b).imK = a.re * b.imK + a.imI * b.imJ - a.imJ * b.imI + a.imK * b.re :=
   (QuaternionAlgebra.imK_mul a b).trans <| by ring
 
-@[simp, norm_cast]
 theorem coe_mul : ((x * y : R) : ℍ[R]) = x * y := QuaternionAlgebra.coe_mul x y
 
-@[norm_cast, simp]
+lemma mk_mul_mk (a₁ a₂ a₃ a₄ b₁ b₂ b₃ b₄ : R) :
+    (⟨a₁, a₂, a₃, a₄⟩ : ℍ[R]) * ⟨b₁, b₂, b₃, b₄⟩ =
+    ⟨a₁ * b₁ - a₂ * b₂ - a₃ * b₃ - a₄ * b₄,
+     a₁ * b₂ + a₂ * b₁ + a₃ * b₄ - a₄ * b₃,
+     a₁ * b₃ - a₂ * b₄ + a₃ * b₁ + a₄ * b₂,
+     a₁ * b₄ + a₂ * b₃ - a₃ * b₂ + a₄ * b₁⟩ := by
+  ext; exacts [re_mul .., imI_mul .., imJ_mul .., imK_mul ..]
+
 theorem coe_pow (n : ℕ) : (↑(x ^ n) : ℍ[R]) = (x : ℍ[R]) ^ n :=
   QuaternionAlgebra.coe_pow x n
 
-@[simp, norm_cast]
 theorem re_natCast (n : ℕ) : (n : ℍ[R]).re = n := rfl
 
-@[simp, norm_cast]
 theorem imI_natCast (n : ℕ) : (n : ℍ[R]).imI = 0 := rfl
 
-@[simp, norm_cast]
 theorem imJ_natCast (n : ℕ) : (n : ℍ[R]).imJ = 0 := rfl
 
-@[simp, norm_cast]
 theorem imK_natCast (n : ℕ) : (n : ℍ[R]).imK = 0 := rfl
 
-@[simp, norm_cast]
 theorem im_natCast (n : ℕ) : (n : ℍ[R]).im = 0 := rfl
 
-@[norm_cast]
 theorem coe_natCast (n : ℕ) : ↑(n : R) = (n : ℍ[R]) := rfl
 
-@[simp, norm_cast]
 theorem re_intCast (z : ℤ) : (z : ℍ[R]).re = z := rfl
 
-@[simp, norm_cast]
 theorem imI_intCast (z : ℤ) : (z : ℍ[R]).imI = 0 := rfl
 
-@[simp, norm_cast]
 theorem imJ_intCast (z : ℤ) : (z : ℍ[R]).imJ = 0 := rfl
 
-@[simp, norm_cast]
 theorem imK_intCast (z : ℤ) : (z : ℍ[R]).imK = 0 := rfl
 
-@[simp, norm_cast]
 theorem im_intCast (z : ℤ) : (z : ℍ[R]).im = 0 := rfl
 
-@[norm_cast]
 theorem coe_intCast (z : ℤ) : ↑(z : R) = (z : ℍ[R]) := rfl
 
-theorem coe_injective : Function.Injective (coe : R → ℍ[R]) :=
+theorem coe_injective : Function.Injective ((↑) : R → ℍ[R]) :=
   QuaternionAlgebra.coe_injective
 
-@[simp]
-theorem coe_inj {x y : R} : (x : ℍ[R]) = y ↔ x = y :=
-  coe_injective.eq_iff
+theorem coe_inj {x y : R} : (x : ℍ[R]) = y ↔ x = y := by simp
 
-@[simp]
 theorem re_smul [SMul S R] (s : S) : (s • a).re = s • a.re :=
   rfl
 
-@[simp] theorem imI_smul [SMul S R] (s : S) : (s • a).imI = s • a.imI := rfl
+theorem imI_smul [SMul S R] (s : S) : (s • a).imI = s • a.imI := rfl
 
-@[simp] theorem imJ_smul [SMul S R] (s : S) : (s • a).imJ = s • a.imJ := rfl
+theorem imJ_smul [SMul S R] (s : S) : (s • a).imJ = s • a.imJ := rfl
 
-@[simp] theorem imK_smul [SMul S R] (s : S) : (s • a).imK = s • a.imK := rfl
+theorem imK_smul [SMul S R] (s : S) : (s • a).imK = s • a.imK := rfl
 
-@[simp]
 theorem im_smul [SMulZeroClass S R] (s : S) : (s • a).im = s • a.im :=
   QuaternionAlgebra.im_smul a s
 
-@[simp, norm_cast]
 theorem coe_smul [SMulZeroClass S R] (s : S) (r : R) : (↑(s • r) : ℍ[R]) = s • (r : ℍ[R]) :=
   QuaternionAlgebra.coe_smul _ _
 
@@ -915,8 +906,7 @@ theorem coe_mul_eq_smul : ↑r * a = r • a :=
 theorem mul_coe_eq_smul : a * r = r • a :=
   QuaternionAlgebra.mul_coe_eq_smul r a
 
-@[simp high]
-theorem algebraMap_def : ⇑(algebraMap R ℍ[R]) = coe :=
+theorem algebraMap_def : ⇑(algebraMap R ℍ[R]) = (↑) :=
   rfl
 
 theorem algebraMap_injective : (algebraMap R ℍ[R] : _ → _).Injective :=
@@ -931,37 +921,36 @@ theorem rank_eq_four [StrongRankCondition R] : Module.rank R ℍ[R] = 4 :=
 theorem finrank_eq_four [StrongRankCondition R] : Module.finrank R ℍ[R] = 4 :=
   QuaternionAlgebra.finrank_eq_four _ _ _
 
-@[simp high] theorem re_star : (star a).re = a.re := by
-  rw [QuaternionAlgebra.re_star, zero_mul, add_zero]
+@[simp high] theorem re_star : (star a).re = a.re := by simp
 
-@[simp] theorem imI_star : (star a).imI = -a.imI := rfl
+theorem imI_star : (star a).imI = -a.imI := rfl
 
-@[simp] theorem imJ_star : (star a).imJ = -a.imJ := rfl
+theorem imJ_star : (star a).imJ = -a.imJ := rfl
 
-@[simp] theorem imK_star : (star a).imK = -a.imK := rfl
+theorem imK_star : (star a).imK = -a.imK := rfl
 
-@[simp] theorem im_star : (star a).im = -a.im := QuaternionAlgebra.im_star a
+theorem im_star : (star a).im = -a.im := QuaternionAlgebra.im_star a
 
 theorem self_add_star' : a + star a = ↑(2 * a.re) := by
-  simpa using! QuaternionAlgebra.self_add_star' a
+  simpa using QuaternionAlgebra.self_add_star' a
 
 theorem self_add_star : a + star a = 2 * a.re := by
-  simpa using! QuaternionAlgebra.self_add_star a
+  simpa using QuaternionAlgebra.self_add_star a
 
 theorem star_add_self' : star a + a = ↑(2 * a.re) := by
-  simpa using! QuaternionAlgebra.star_add_self' a
+  simpa using QuaternionAlgebra.star_add_self' a
 
 theorem star_add_self : star a + a = 2 * a.re := by
-  simpa using! QuaternionAlgebra.star_add_self a
+  simpa using QuaternionAlgebra.star_add_self a
 
 theorem star_eq_two_re_sub : star a = ↑(2 * a.re) - a := by
-  simpa using! QuaternionAlgebra.star_eq_two_re_sub a
+  simpa using QuaternionAlgebra.star_eq_two_re_sub a
 
-@[simp, norm_cast]
 theorem star_coe : star (x : ℍ[R]) = x :=
   QuaternionAlgebra.star_coe x
 
-@[simp]
+lemma star_mk (a₁ a₂ a₃ a₄ : R) : star (⟨a₁, a₂, a₃, a₄⟩ : ℍ[R]) = ⟨a₁, -a₂, -a₃, -a₄⟩ := by simp
+
 theorem star_im : star a.im = -a.im := by ext <;> simp
 
 @[simp]
@@ -971,18 +960,16 @@ theorem star_smul [Monoid S] [DistribMulAction S R] (s : S) (a : ℍ[R]) :
 theorem eq_re_of_eq_coe {a : ℍ[R]} {x : R} (h : a = x) : a = a.re :=
   QuaternionAlgebra.eq_re_of_eq_coe h
 
-theorem eq_re_iff_mem_range_coe {a : ℍ[R]} : a = a.re ↔ a ∈ Set.range (coe : R → ℍ[R]) :=
+theorem eq_re_iff_mem_range_coe {a : ℍ[R]} : a = a.re ↔ a ∈ Set.range ((↑) : R → ℍ[R]) :=
   QuaternionAlgebra.eq_re_iff_mem_range_coe
 
 section CharZero
 
 variable [NoZeroDivisors R] [CharZero R]
 
-@[simp high]
 theorem star_eq_self {a : ℍ[R]} : star a = a ↔ a = a.re :=
   QuaternionAlgebra.star_eq_self
 
-@[simp]
 theorem star_eq_neg {a : ℍ[R]} : star a = -a ↔ a.re = 0 :=
   QuaternionAlgebra.star_eq_neg
 
@@ -997,10 +984,9 @@ theorem mul_star_eq_coe : a * star a = (a * star a).re :=
 open MulOpposite
 
 /-- Quaternion conjugate as an `AlgEquiv` to the opposite ring. -/
-def starAe : ℍ[R] ≃ₐ[R] ℍ[R]ᵐᵒᵖ :=
+abbrev starAe : ℍ[R] ≃ₐ[R] ℍ[R]ᵐᵒᵖ :=
   QuaternionAlgebra.starAe
 
-@[simp]
 theorem coe_starAe : ⇑(starAe : ℍ[R] ≃ₐ[R] ℍ[R]ᵐᵒᵖ) = op ∘ star :=
   rfl
 
@@ -1015,7 +1001,7 @@ def normSq : ℍ[R] →*₀ R where
 
 theorem normSq_def : normSq a = (a * star a).re := rfl
 
-theorem normSq_def' : normSq a = a.1 ^ 2 + a.2 ^ 2 + a.3 ^ 2 + a.4 ^ 2 := by
+theorem normSq_def' : normSq a = a.re ^ 2 + a.imI ^ 2 + a.imJ ^ 2 + a.imK ^ 2 := by
   simp only [normSq_def, sq, mul_neg, sub_neg_eq_add, re_mul, re_star, imI_star, imJ_star,
     imK_star]
 

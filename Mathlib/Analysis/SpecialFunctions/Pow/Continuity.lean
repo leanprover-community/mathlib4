@@ -26,7 +26,6 @@ section CpowLimits
 ## Continuity for complex powers
 -/
 
-
 open Complex
 
 variable {α : Type*}
@@ -289,7 +288,6 @@ end RpowLimits
 These results involve relating real and complex powers, so cannot be done higher up.
 -/
 
-
 section CpowLimits2
 
 namespace Complex
@@ -374,14 +372,13 @@ end CpowLimits2
 
 /-! ## Limits and continuity for `ℝ≥0` powers -/
 
-
 namespace NNReal
 
 theorem continuousAt_rpow {x : ℝ≥0} {y : ℝ} (h : x ≠ 0 ∨ 0 < y) :
     ContinuousAt (fun p : ℝ≥0 × ℝ => p.1 ^ p.2) (x, y) := by
   have :
     (fun p : ℝ≥0 × ℝ => p.1 ^ p.2) =
-      Real.toNNReal ∘ (fun p : ℝ × ℝ => p.1 ^ p.2) ∘ fun p : ℝ≥0 × ℝ => (p.1.1, p.2) := by
+      Real.toNNReal ∘ (fun p : ℝ × ℝ => p.1 ^ p.2) ∘ fun p : ℝ≥0 × ℝ => (p.1.val, p.2) := by
     ext p
     simp only [coe_rpow, val_eq_coe, Function.comp_apply, coe_toNNReal', left_eq_sup]
     positivity
@@ -438,7 +435,6 @@ theorem continuousOn_rpow_const {r : ℝ} {s : Set ℝ≥0}
 end NNReal
 
 /-! ## Continuity for `ℝ≥0∞` powers -/
-
 
 namespace ENNReal
 

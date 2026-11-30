@@ -101,7 +101,6 @@ namespace Finsupp
 
 /-! ### Basic declarations about `Finsupp` -/
 
-
 section Basic
 
 variable [Zero M]
@@ -221,7 +220,6 @@ end Basic
 
 /-! ### Declarations about `onFinset` -/
 
-
 section OnFinset
 
 variable [Zero M]
@@ -290,7 +288,6 @@ instance instCanLift : CanLift (α → M) (α →₀ M) (⇑) fun f => (Function
 end OfSupportFinite
 
 /-! ### Declarations about `mapRange` -/
-
 
 section MapRange
 
@@ -406,7 +403,6 @@ end Equiv
 
 /-! ### Declarations about `embDomain` -/
 
-
 section EmbDomain
 
 variable [Zero M] [Zero N]
@@ -418,7 +414,7 @@ def embDomain (f : α ↪ β) (v : α →₀ M) : β →₀ M where
   support := v.support.map f
   toFun b :=
     haveI := Classical.decEq β
-    match v.support.1.find? (fun a => f a = b) (by intro x; grind) with
+    match v.support.val.find? (fun a => f a = b) (by intro x; grind) with
     | some a => v a
     | none => 0
   mem_support_toFun a₂ := by grind
@@ -471,7 +467,6 @@ lemma embDomain_refl : embDomain (M := M) (Function.Embedding.refl α) = id := b
 end EmbDomain
 
 /-! ### Declarations about `zipWith` -/
-
 
 section ZipWith
 

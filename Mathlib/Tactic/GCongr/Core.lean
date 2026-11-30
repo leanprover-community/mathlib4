@@ -154,7 +154,8 @@ structure GCongrKey where
 deriving Inhabited, BEq
 
 instance : Ord GCongrKey where
-  compare a b := a.1.quickCmp b.1 |>.then (a.2.quickCmp b.2) |>.then (compare a.3 b.3)
+  compare a b :=
+    a.relName.quickCmp b.relName |>.then (a.head.quickCmp b.head) |>.then (compare a.arity b.arity)
 
 /-- The data for a "main" hypothesis of a `gcongr` lemma.
 That is a hypothesis of the form `∀ xs, a xs' ~ b xs'` where `xs'` is a subset of `xs`,
@@ -352,7 +353,6 @@ def makeGCongrLemma (hyps : Array Expr) (target : Expr) (declName : Name) (prio 
   if strict then
     keys := { relName, head := lhsHead, arity := lhsArgs.size } :: keys
   return { keys, declName, mainSubgoals, numHyps := hyps.size, prio, numVarying, forGrw }
-
 
 /-- Attribute marking "generalized congruence" (`gcongr`) lemmas.  Such lemmas must have a
 conclusion of a form such as `f x₁ y z₁ ∼ f x₂ y z₂`; that is, a relation between the application of
@@ -702,7 +702,7 @@ def applyGCongrLemma (g : MVarId) (lem : GCongr.GCongrLemma) :
     -- there may be unassigned metavariables in the type.
     if bis[i]!.isInstImplicit then
       match ← trySynthInstance (← mvarId.getType) with
-      | .some inst => mvarId.assign inst; continue
+      | .some inst => mvarId.assign inst
       | .none => failure
       | .undef => sideGoals := sideGoals.push mvarId
     else

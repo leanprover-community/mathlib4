@@ -39,7 +39,6 @@ We use notation `𝕎 R`, entered `\bbW`, for the Witt vectors over `R`.
 
 @[expose] public section
 
-
 noncomputable section
 
 /-- `WittVector p R` is the ring of `p`-typical Witt vectors over the commutative ring `R`,
@@ -155,7 +154,6 @@ def wittPow (n : ℕ) : ℕ → MvPolynomial (Fin 1 × ℕ) ℤ :=
 
 variable {p}
 
-
 /-- An auxiliary definition used in `WittVector.eval`.
 Evaluates a polynomial whose variables come from the disjoint union of `k` copies of `ℕ`,
 with a curried evaluation `x`.
@@ -239,7 +237,7 @@ theorem wittOne_pos_eq_zero (n : ℕ) (hn : 0 < n) : wittOne p n = 0 := by
   · simp
   · intro i hin hi0
     rw [Finset.mem_range] at hin
-    rw [IH _ hin (Nat.pos_of_ne_zero hi0), zero_pow (pow_ne_zero _ hp.1.ne_zero), mul_zero]
+    rw [IH _ hin (Nat.pos_of_ne_zero hi0), zero_pow (pow_ne_zero _ hp.out.ne_zero), mul_zero]
   · grind
 
 @[simp]
