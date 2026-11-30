@@ -117,10 +117,7 @@ def SupBotHom.ofClass [Max α] [Max β] [Bot α] [Bot β] [SupBotHomClass F α �
 def BoundedLatticeHom.ofClass [Lattice α] [Lattice β] [BoundedOrder α] [BoundedOrder β]
     [BoundedLatticeHomClass F α β] (f : F) :
     BoundedLatticeHom α β :=
-  { (f : LatticeHom α β) with
-    toFun := f
-    map_top' := map_top f
-    map_bot' := map_bot f }
+  { LatticeHom.ofClass f, SupBotHom.ofClass f, InfTopHom.ofClass f with }
 
 end Hom
 
@@ -428,14 +425,23 @@ theorem comp_apply (f : BoundedLatticeHom β γ) (g : BoundedLatticeHom α β) (
   rfl
 
 @[simp]
--- `simp`-normal form of `coe_comp_lattice_hom`
-theorem coe_comp_lattice_hom' (f : BoundedLatticeHom β γ) (g : BoundedLatticeHom α β) :
-    (⟨(f : SupHom β γ).comp g, map_inf (f.comp g)⟩ : LatticeHom α γ) =
-      (f : LatticeHom β γ).comp g :=
+theorem mk_comp_latticeHom (f : BoundedLatticeHom β γ) (g : BoundedLatticeHom α β) :
+    ⟨(f : SupHom β γ).comp g, map_inf (f.comp g)⟩ = f.toLatticeHom.comp g.toLatticeHom :=
   rfl
 
+@[deprecated mk_comp_latticeHom +typeChanged (since := "2026-11-30")]
+theorem coe_comp_lattice_hom' (f : BoundedLatticeHom β γ) (g : BoundedLatticeHom α β) :
+    (⟨(f : SupHom β γ).comp g, map_inf (f.comp g)⟩ : LatticeHom α γ) =
+      (LatticeHom.ofClass f).comp (.ofClass g) :=
+  rfl
+
+theorem toLatticeHom_comp (f : BoundedLatticeHom β γ) (g : BoundedLatticeHom α β) :
+    (f.comp g).toLatticeHom = f.toLatticeHom.comp g.toLatticeHom :=
+  rfl
+
+@[deprecated toLatticeHom_comp +typeChanged (since := "2026-11-30")]
 theorem coe_comp_lattice_hom (f : BoundedLatticeHom β γ) (g : BoundedLatticeHom α β) :
-    (f.comp g : LatticeHom α γ) = (f : LatticeHom β γ).comp g :=
+    LatticeHom.ofClass (f.comp g) = (LatticeHom.ofClass f).comp (.ofClass g) :=
   rfl
 
 @[to_dual (attr := simp)]
