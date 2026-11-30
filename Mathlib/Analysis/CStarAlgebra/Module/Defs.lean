@@ -76,7 +76,7 @@ class CStarModule (A E : Type*) [NonUnitalSemiring A] [StarRing A]
   inner_add_right {x} {y} {z} : inner x (y + z) = inner x y + inner x z
   inner_self_nonneg {x} : 0 ≤ inner x x
   inner_self {x} : inner x x = 0 ↔ x = 0
-  inner_op_smul_right {a : A} {x y : E} : inner x (a • y) = a * inner x y
+  inner_smul_right {a : A} {x y : E} : inner x (a • y) = a * inner x y
   inner_smul_right_complex {z : ℂ} {x} {y} : inner x (z • y) = z • inner x y
   star_inner x y : star (inner x y) = inner y x
   norm_eq_sqrt_norm_inner_self x : ‖x‖ = √‖inner x x‖
