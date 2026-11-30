@@ -271,9 +271,13 @@ section CompPolyTime
 
 open StateTransition
 
+/-- A `FinTM2` bundles a `Fintype` instance for its stack index type. -/
 local instance instKFinL (M : FinTM2) : Fintype M.K := M.kFin
+/-- A `FinTM2` bundles a `Fintype` instance for its function label type. -/
 local instance instΛFinL (M : FinTM2) : Fintype M.Λ := M.ΛFin
+/-- A `FinTM2` bundles a `Fintype` instance for its internal state type. -/
 local instance instσFinL (M : FinTM2) : Fintype M.σ := M.σFin
+/-- A `FinTM2` bundles a `Fintype` instance for its input stack elements. -/
 local instance instΓk₀FinL (M : FinTM2) : Fintype (M.Γ M.k₀) := M.Γk₀Fin
 
 /-! The support lemmas (stack growth bounds and iterate algebra for the composed-machine construction). -/
@@ -390,9 +394,13 @@ private lemma poly_eval_mono (P : Polynomial ℕ) {a b : ℕ} (hab : a ≤ b) :
 
 namespace PolyTimeGen
 open Computability Turing StateTransition BigOperators
+/-- A `FinTM2` bundles a `Fintype` instance for its stack index type. -/
 local instance instKFinG (M : FinTM2) : Fintype M.K := M.kFin
+/-- A `FinTM2` bundles a `Fintype` instance for its function label type. -/
 local instance instΛFinG (M : FinTM2) : Fintype M.Λ := M.ΛFin
+/-- A `FinTM2` bundles a `Fintype` instance for its internal state type. -/
 local instance instσFinG (M : FinTM2) : Fintype M.σ := M.σFin
+/-- A `FinTM2` bundles a `Fintype` instance for its input stack elements. -/
 local instance instΓk₀FinG (M : FinTM2) : Fintype (M.Γ M.k₀) := M.Γk₀Fin
 private structure CompDataG (Γ : Type) [Fintype Γ] where
   tmF : FinTM2
