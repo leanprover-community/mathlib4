@@ -9,7 +9,6 @@ public import Mathlib.Algebra.Group.Equiv.Opposite
 public import Mathlib.Algebra.GroupWithZero.Opposite
 public import Mathlib.Algebra.Ring.Hom.Defs
 public import Mathlib.Data.Int.Cast.Basic
-public import Mathlib.GroupTheory.GroupAction.DomAct.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -24,9 +23,13 @@ variable {R : Type*}
 
 namespace MulOpposite
 
-instance instDistrib [Distrib R] : Distrib Rᵐᵒᵖ where
-  left_distrib _ _ _ := unop_injective <| add_mul _ _ _
+instance instRightDistribClass [Mul R] [Add R] [LeftDistribClass R] : RightDistribClass Rᵐᵒᵖ where
   right_distrib _ _ _ := unop_injective <| mul_add _ _ _
+
+instance instLeftDistribClass [Mul R] [Add R] [RightDistribClass R] : LeftDistribClass Rᵐᵒᵖ where
+  left_distrib _ _ _ := unop_injective <| add_mul _ _ _
+
+instance instDistrib [Distrib R] : Distrib Rᵐᵒᵖ where
 
 @[to_additive] instance instNatCast [NatCast R] : NatCast Rᵐᵒᵖ where natCast n := op n
 @[to_additive] instance instIntCast [IntCast R] : IntCast Rᵐᵒᵖ where intCast n := op n
@@ -215,12 +218,6 @@ instance instIsDomain [Ring R] [IsDomain R] : IsDomain Rᵃᵒᵖ :=
   NoZeroDivisors.to_isDomain _
 
 end AddOpposite
-
-run_cmd
-  for n in [``NonAssocSemiring, ``NonUnitalSemiring, ``Semiring, ``Ring, ``CommRing
-      ].map Lean.mkIdent do
-    Lean.Elab.Command.elabCommand (← `(instance [$n R] : $n Rᵈᵐᵃ := inferInstanceAs <| $n Rᵐᵒᵖ))
-    Lean.Elab.Command.elabCommand (← `(instance [$n R] : $n Rᵈᵃᵃ := inferInstanceAs <| $n Rᵃᵒᵖ))
 
 open MulOpposite
 
