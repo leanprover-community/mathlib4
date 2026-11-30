@@ -39,8 +39,7 @@ Possible reason for whitelisting are
   If there are no goals, then these could in principle not be redundant,
   but we lint against such cases as well.
   We also warn if `any_goals` can be replaced with `all_goals`, or with `on_goal n =>`.
-- `t <;> [t1; t2; ...]`: each subtactic is linted individually.
-  A padding `skip` (to match the number of goals) is never reported as unused.
+- `t <;> [t1; t2; ...]`: padding `skip`s (to match the number of goals) are considered used.
 
 ## Notable exclusions
 
@@ -308,7 +307,7 @@ def eraseUsedTactics (exceptions : Std.HashSet SyntaxNodeKind)
         if getNames i.mctxBefore == getNames i.mctxAfter then
           return withMsg m!"`swap_var` does not change the variable names in the goal"
       | `Batteries.Tactic.seq_focus =>
-        -- In `t <;> [t1; t2; ...]`, lint each subtactic individually, except padding `skip`s.
+        -- In `t <;> [t1; t2; ...]`, padding `skip`s are used.
         -- A padding `skip` is always a direct element of the bracketed list,
         -- which is the fourth child of the `seq_focus` node.
         let ranges := ranges.erase r
