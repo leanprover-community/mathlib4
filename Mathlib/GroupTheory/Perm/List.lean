@@ -99,12 +99,12 @@ theorem support_formPerm_le' : { x | formPerm l x ≠ x } ≤ l.toFinset := by
   refine (zipWith_swap_prod_support' l l.tail).trans ?_
   simpa [Finset.subset_iff] using! tail_subset l
 
-theorem supportFinset_formPerm_le [Fintype α] : supportFinset (formPerm l) ≤ l.toFinset := by
+theorem supportFinset_formPerm_subset [Fintype α] : supportFinset (formPerm l) ⊆ l.toFinset := by
   intro x hx
   have hx' : x ∈ { x | formPerm l x ≠ x } := by simpa using hx
   simpa using support_formPerm_le' _ hx'
 
-@[deprecated (since := "2026-11-16")] alias support_formPerm_le := supportFinset_formPerm_le
+@[deprecated (since := "2026-11-16")] alias support_formPerm_le := supportFinset_formPerm_subset
 
 variable {l} {x : α}
 
