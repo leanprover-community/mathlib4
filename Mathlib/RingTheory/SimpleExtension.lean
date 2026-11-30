@@ -247,7 +247,7 @@ theorem liftEquiv_comp_aeval : (liftEquiv hx ⟨_, hy⟩).comp (aeval x) = aeval
 theorem liftEquiv_root : (liftEquiv hx ⟨_, hy⟩) x = y := by
   simpa using liftEquiv_aeval_apply hx hy X
 
--- TODO : liftEquiv_eq without unneccesary assumption
+-- TODO : liftEquiv_eq without unnecessary assumption
 
 end liftEquiv
 
@@ -323,7 +323,7 @@ theorem lift_aeval (f : R[X]) : h.lift hy (f.aeval x) = f.aeval y := by
 @[simp]
 theorem lift_root : h.lift hy x = y := by simpa using h.lift_aeval hy X
 
--- TODO : liftEquiv_eq without unneccesary assumption
+-- TODO : liftEquiv_eq without unnecessary assumption
 
 @[simp]
 /- Make `lift` the preferred spelling -/
