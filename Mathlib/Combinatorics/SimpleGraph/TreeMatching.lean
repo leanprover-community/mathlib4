@@ -5,13 +5,13 @@ Authors: Yenalda
 -/
 module
 
-public import Mathlib.Data.Finset.Card
 public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Logic.Relation
-public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
-public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Logic.Relation
 public import Mathlib.Tactic.Tauto
 
 /-!
@@ -180,21 +180,21 @@ private theorem swapBonds (l r : ℕ) (sizes : ι → ℕ) (M : Bonds ι)
 /-- A sequence of color counts with total one fewer than the number of vertices
 is realized by a connected graph with each color a matching. -/
 private theorem realizeTree
-    (choose : ∀ l r : ℕ, ∀ e : ι → ℕ, r ≤ l → 1 < l+r →
-      (∀ i, e i ≤ l ∧ e i ≤ r) → (∑ i, e i) + 1 = l+r →
+    (choose : ∀ l r : ℕ, ∀ e : ι → ℕ, r ≤ l → 1 < l + r →
+      (∀ i, e i ≤ l ∧ e i ≤ r) → (∑ i, e i) + 1 = l + r →
       ∃ c : ι, 0 < e c ∧ ∀ i, e i - (if i = c then 1 else 0) ≤ l-1)
-    (l r : ℕ) (sizes : ι → ℕ) (nonempty : 0 < l+r)
-    (cap : ∀ i, sizes i ≤ l ∧ sizes i ≤ r) (count : (∑ i, sizes i) + 1 = l+r) :
+    (l r : ℕ) (sizes : ι → ℕ) (nonempty : 0 < l + r)
+    (cap : ∀ i, sizes i ≤ l ∧ sizes i ≤ r) (count : (∑ i, sizes i) + 1 = l + r) :
     ∃ M, bondsFit l r sizes M ∧ bondsConnect l r M := by
   classical
-  have main (n : ℕ) : ∀ l r : ℕ, ∀ e : ι → ℕ, l+r < n → 0 < l+r →
-      (∀ i, e i ≤ l ∧ e i ≤ r) → (∑ i, e i) + 1 = l+r →
+  have main (n : ℕ) : ∀ l r : ℕ, ∀ e : ι → ℕ, l + r < n → 0 < l + r →
+      (∀ i, e i ≤ l ∧ e i ≤ r) → (∑ i, e i) + 1 = l + r →
       ∃ M, bondsFit l r e M ∧ bondsConnect l r M := by
     induction n with
     | zero => simp
     | succ n ih =>
       intro l r e hn hp caps total
-      by_cases one : l+r = 1
+      by_cases one : l + r = 1
       · have countsZero (i : ι) : e i = 0 := by
           have g := caps i
           omega
@@ -206,7 +206,7 @@ private theorem realizeTree
             cases x <;> cases y <;> simp [orderedVertex] at hx hy ⊢ <;> omega
           subst y
           exact Relation.ReflTransGen.refl
-      have step (a b : ℕ) (same : a+b = l+r) (ordered : b ≤ a)
+      have step (a b : ℕ) (same : a+b = l + r) (ordered : b ≤ a)
           (fit : ∀ i, e i ≤ a ∧ e i ≤ b) : ∃ M, bondsFit a b e M ∧ bondsConnect a b M := by
         obtain ⟨c, hc, reduced⟩ := choose a b e ordered (by omega) fit (by omega)
         let sub (i : ι) := e i - (if i = c then 1 else 0)
@@ -232,7 +232,7 @@ private theorem realizeTree
       · obtain ⟨M, hM, conn⟩ := step r l (Nat.add_comm _ _) (by omega)
           (fun i => And.comm.mp (caps i))
         exact swapBonds r l e M hM conn
-  exact main (l+r+1) l r sizes (by omega) nonempty cap count
+  exact main (l + r+1) l r sizes (by omega) nonempty cap count
 
 private theorem chooseLeafColor (l r : ℕ) (e : ι → ℕ)
     (ordered : r ≤ l) (nontrivial : 1 < l + r)
@@ -262,12 +262,14 @@ private theorem chooseLeafColor (l r : ℕ) (e : ι → ℕ)
     have sub := Nat.sub_le (e i) (if i = c then 1 else 0)
     omega
 
+omit [DecidableEq ι] in
 /-- On bipartition sizes `l` and `r`, a connected family of matchings with prescribed
 sizes exists when each fits both sides and the total is one less than the vertex count. -/
-private theorem exists_connected_matchings (l r : ℕ) (sizes : ι → ℕ) (nonempty : 0 < l+r)
-    (cap : ∀ i, sizes i ≤ l ∧ sizes i ≤ r) (count : (∑ i, sizes i) + 1 = l+r) :
-    ∃ M, bondsFit l r sizes M ∧ bondsConnect l r M :=
-  realizeTree chooseLeafColor l r sizes nonempty cap count
+private theorem exists_connected_matchings (l r : ℕ) (sizes : ι → ℕ) (nonempty : 0 < l + r)
+    (cap : ∀ i, sizes i ≤ l ∧ sizes i ≤ r) (count : (∑ i, sizes i) + 1 = l + r) :
+    ∃ M, bondsFit l r sizes M ∧ bondsConnect l r M := by
+  classical
+  exact realizeTree chooseLeafColor l r sizes nonempty cap count
 
 private def eraseBounds {l r : ℕ} : Fin l ⊕ Fin r → ℕ ⊕ ℕ :=
   Sum.map Fin.val Fin.val
@@ -275,7 +277,19 @@ private def eraseBounds {l r : ℕ} : Fin l ⊕ Fin r → ℕ ⊕ ℕ :=
 private theorem eraseBounds_injective {l r : ℕ} :
     Function.Injective (@eraseBounds l r) := by
   intro a b h
-  cases a <;> cases b <;> simp [eraseBounds, Fin.ext_iff] at h ⊢ <;> exact h
+  cases a with
+  | inl a =>
+    cases b with
+    | inl b => exact congrArg Sum.inl (Fin.ext (Sum.inl.inj h))
+    | inr b =>
+      change (Sum.inl a.val : ℕ ⊕ ℕ) = Sum.inr b.val at h
+      cases h
+  | inr a =>
+    cases b with
+    | inl b =>
+      change (Sum.inr a.val : ℕ ⊕ ℕ) = Sum.inl b.val at h
+      cases h
+    | inr b => exact congrArg Sum.inr (Fin.ext (Sum.inr.inj h))
 
 private theorem vertexOfOrdered {l r : ℕ} {v : ℕ ⊕ ℕ} (h : orderedVertex l r v) :
     ∃ w : Fin l ⊕ Fin r, eraseBounds w = v := by
@@ -290,7 +304,7 @@ private def graphOf (l r : ℕ) (M : Bonds ι) : SimpleGraph (Fin l ⊕ Fin r) w
 
 omit [DecidableEq ι] [Fintype ι] in
 private theorem graphOf_connected {l r : ℕ} {e : ι → ℕ} {M : Bonds ι}
-    (h₀ : 0 < l+r) (hM : bondsFit l r e M) (hconn : bondsConnect l r M) :
+    (h₀ : 0 < l + r) (hM : bondsFit l r e M) (hconn : bondsConnect l r M) :
     (graphOf l r M).Connected := by
   have nonempty : Nonempty (Fin l ⊕ Fin r) := by
     by_cases h : 0 < l
@@ -328,8 +342,8 @@ private theorem graphOf_connected {l r : ℕ} {e : ι → ℕ} {M : Bonds ι}
 
 omit [DecidableEq ι] in
 private theorem graphOf_isTree {l r : ℕ} {e : ι → ℕ} {M : Bonds ι}
-    (h₀ : 0 < l+r) (hM : bondsFit l r e M) (hconn : bondsConnect l r M)
-    (ht : (∑ i, e i) + 1 = l+r) : (graphOf l r M).IsTree := by
+    (h₀ : 0 < l + r) (hM : bondsFit l r e M) (hconn : bondsConnect l r M)
+    (ht : (∑ i, e i) + 1 = l + r) : (graphOf l r M).IsTree := by
   classical
   let G := graphOf l r M
   let W := Finset.univ.biUnion M
@@ -370,11 +384,11 @@ private theorem graphOf_isTree {l r : ℕ} {e : ι → ℕ} {M : Bonds ι}
       _ = ∑ i, e i := Finset.sum_congr rfl (fun i _ => (hM i).1)
   have conn : G.Connected := graphOf_connected h₀ hM hconn
   have lower := conn.card_vert_le_card_edgeSet_add_one
-  have vertices : Nat.card (Fin l ⊕ Fin r) = l+r := by
+  have vertices : Nat.card (Fin l ⊕ Fin r) = l + r := by
     rw [Nat.card_eq_fintype_card]
     simp
   rw [vertices, Nat.card_eq_fintype_card, ← SimpleGraph.edgeFinset_card] at lower
-  have cardEq : G.edgeFinset.card + 1 = l+r := by omega
+  have cardEq : G.edgeFinset.card + 1 = l + r := by omega
   change G.IsTree
   refine SimpleGraph.isTree_iff_connected_and_card.mpr ⟨conn, ?_⟩
   rw [vertices, Nat.card_eq_fintype_card, ← SimpleGraph.edgeFinset_card]
@@ -383,8 +397,8 @@ private theorem graphOf_isTree {l r : ℕ} {e : ι → ℕ} {M : Bonds ι}
 omit [DecidableEq ι] in
 /-- A bipartite tree whose edges are the union of matchings of prescribed sizes exists
 whenever each size fits both sides and their sum is one less than the vertex count. -/
-theorem exists_isTree_with_matching_sizes (l r : ℕ) (sizes : ι → ℕ) (h₀ : 0 < l+r)
-    (cap : ∀ i, sizes i ≤ l ∧ sizes i ≤ r) (count : (∑ i, sizes i) + 1 = l+r) :
+theorem exists_isTree_with_matching_sizes (l r : ℕ) (sizes : ι → ℕ) (h₀ : 0 < l + r)
+    (cap : ∀ i, sizes i ≤ l ∧ sizes i ≤ r) (count : (∑ i, sizes i) + 1 = l + r) :
     ∃ G : SimpleGraph (Fin l ⊕ Fin r), G.IsTree ∧
       G ≤ completeBipartiteGraph (Fin l) (Fin r) ∧
       ∃ M : ι → Finset (Fin l × Fin r),
