@@ -355,10 +355,13 @@ def allowed : Array String.Slice := #[
   "IicProdIoc", "IocProdIoc", -- all components (Iic, Prod, Ioc etc.) are allowed
   "IccLeftChart", "IccRightChart", -- TODO: should these be exceptions?
   "Lp", "Lq", -- TODO: should Lp and Lq be used in names?
-  -- These may refer to explicit one-letter constants (such as `Polynomial.C`, `Polynomial.X`,
-  -- `Complex.I` or `Action.V`): always allow for now to avoid false positives.
+  -- These may refer to explicit one-letter constants (such as `CartanMatrix.A`, `Polynomial.C`,
+  -- `Polynomial.X`, `Complex.I`, `CliffordAlgebra.Q`, `ModularGroup.T` or `Action.V`):
+  -- always allow for now to avoid false positives.
   -- A more thorough check would verify if these constants are actually used.
-  "C", "X", "I", "V",
+  "A", "B", "C", "D", "E", "C", "X", "I", "V", "Q", "T",
+  -- For now: just allow any one-letter word.
+  "F", "G", "H", "J", "K", "L", "M", "N", "O", "P", "R", "S", "U", "W", "Y", "Z",
 ]
 
 /-- Whether a string `s` is uppercased and not an exception to mathlib's naming rules ---
