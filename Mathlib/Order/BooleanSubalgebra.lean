@@ -283,8 +283,8 @@ lemma map_mono : Monotone (map f) := fun _ _ ↦ image_mono
 @[simp] lemma map_map (g : BoundedLatticeHom β γ) (f : BoundedLatticeHom α β) :
     (L.map f).map g = L.map (g.comp f) := SetLike.coe_injective <| image_image _ _ _
 
-lemma mem_map_equiv {f : α ≃o β} {a : β} : a ∈ L.map f.toBoundedLatticeHom ↔ f.symm a ∈ L :=
-  Set.mem_image_equiv
+lemma mem_map_equiv {f : α ≃o β} {a : β} :
+    a ∈ L.map f.toBoundedLatticeHom ↔ f.symm.toBoundedLatticeHom a ∈ L := Set.mem_image_equiv
 
 lemma apply_mem_map_iff (hf : Injective f) : f a ∈ L.map f ↔ a ∈ L := hf.mem_set_image
 

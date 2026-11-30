@@ -575,7 +575,8 @@ end BoundedLatticeHom
 namespace OrderIso
 
 set_option linter.translate.warnInvalid false in
-@[to_dual]
+/-- Reinterpret an order isomorphism as a finitary supremum-preserving homomorphismm. -/
+@[to_dual /-- Reinterpret an order isomorphism as a finitary infimum-preserving homomorphismm. -/]
 def toSupBotHom [SemilatticeSup α] [OrderBot α] [SemilatticeSup β] [OrderBot β] (f : α ≃o β) :
     SupBotHom α β :=
   .ofClass f
@@ -584,6 +585,7 @@ def toSupBotHom [SemilatticeSup α] [OrderBot α] [SemilatticeSup β] [OrderBot 
 lemma coe_toSupBotHom [SemilatticeSup α] [OrderBot α] [SemilatticeSup β] [OrderBot β] (f : α ≃o β) :
     ⇑f.toSupBotHom = f := rfl
 
+/-- Reinterpret an order isomorphism as a bounded lattice homomorphism. -/
 def toBoundedLatticeHom [Lattice α] [BoundedOrder α] [Lattice β] [BoundedOrder β] (f : α ≃o β) :
     BoundedLatticeHom α β :=
   .ofClass f

@@ -164,20 +164,18 @@ instance hasForgetToBddDistLat : HasForget₂ BoolAlg BddDistLat where
 
 section
 
-attribute [local instance] BoundedLatticeHomClass.toBiheytingHomClass
-
 @[simps]
 instance hasForgetToHeytAlg : HasForget₂ BoolAlg HeytAlg where
   forget₂.obj X := ↧X
-  forget₂.map {X Y} f := HeytAlg.ofHom f.hom
+  forget₂.map {X Y} f := HeytAlg.ofHom f.hom.toHeytingHom
 
 end
 
 /-- Constructs an equivalence between Boolean algebras from an order isomorphism between them. -/
 @[simps]
 def Iso.mk {α β : BoolAlg.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toBoundedLatticeHom
+  inv := ofHom e.symm.toBoundedLatticeHom
 
 /-- `OrderDual` as a functor. -/
 @[simps map]
@@ -204,4 +202,5 @@ theorem boolAlg_dual_comp_forget_to_bddDistLat :
 @[simps]
 def typeToBoolAlgOp : Type u ⥤ BoolAlgᵒᵖ where
   obj X := op ↧(Set X)
-  map {X Y} f := Quiver.Hom.op (BoolAlg.ofHom (CompleteLatticeHom.setPreimage f))
+  map {X Y} f := Quiver.Hom.op
+    (BoolAlg.ofHom (CompleteLatticeHom.setPreimage f).toBoundedLatticeHom)

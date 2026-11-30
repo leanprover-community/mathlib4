@@ -37,11 +37,10 @@ lemma cocycles₀IsoAux (σ : (homogeneousCochains X).X 0)
     Subtype.ext_iff, homogeneousCochains.d_apply _] at hσ
   simp only [mem_invariants]
   intro g
-  rw [d_succ, hom_sub, hom_ofHom, ContIntertwiningMap.sub_apply, d_zero,
-    ZeroMemClass.coe_zero, sub_eq_zero] at hσ
+  rw [d_succ, hom_sub, hom_ofHom, sub_apply, d_zero, ZeroMemClass.coe_zero, sub_eq_zero] at hσ
   replace hσ := DFunLike.ext_iff.1 (DFunLike.ext_iff.1 hσ 1) g⁻¹
   simp only [Nat.reduceAdd, coind₁ι_toFun, ContinuousMap.const_apply, ConcreteCategory.hom_ofHom,
-    coind₁Map_toFun, ContinuousMap.comp_apply, ContinuousMap.coe_mk] at hσ
+    coind₁Map_toFun, ContinuousMap.comp_apply] at hσ
   simpa [hσ] using DFunLike.ext_iff.1 (σ.property g) 1
 
 lemma mem_const_resol₀ (x : X) (hx : x ∈ X.ρ.invariants) :
@@ -52,7 +51,7 @@ lemma cocycles₀IsoAux' (x : X) (h : ContinuousMap.const G x ∈ ((resolution' 
     ⟨ContinuousMap.const G x, h⟩ ∈ ((homogeneousCochains X).d 0 1).hom.ker := by
   rw [LinearMap.mem_ker, Subtype.ext_iff, ContinuousLinearMap.coe_coe,
     homogeneousCochains.d_apply]
-  simp [d_succ, hom_sub, ContIntertwiningMap.sub_apply, d_zero]
+  simp [d_succ, hom_sub, sub_apply, d_zero]
 
 /-- The isomorphism between the zeroth cocycles and the kernel of the zeroth differential. -/
 noncomputable abbrev cocycles₀Iso : cocycles X 0 ≅
@@ -72,9 +71,9 @@ def d₀kerIso : ((homogeneousCochains X).d 0 1).hom.ker ≃L[k] X.ρ.invariants
     ext g
     rw [LinearMap.mem_ker, Subtype.ext_iff, ContinuousLinearMap.coe_coe,
       homogeneousCochains.d_apply] at hx
-    simp only [Nat.reduceAdd, d_succ, d_zero, ConcreteCategory.hom_ofHom, hom_sub,
-      ContIntertwiningMap.sub_apply, coind₁ι_toFun, coind₁Map_toFun, ZeroMemClass.coe_zero,
-      sub_eq_zero, ContinuousMap.const_apply] at hx ⊢
+    simp only [Nat.reduceAdd, d_succ, d_zero, ConcreteCategory.hom_ofHom, hom_sub, sub_apply,
+      coind₁ι_toFun, coind₁Map_toFun, ZeroMemClass.coe_zero, sub_eq_zero,
+      ContinuousMap.const_apply] at hx ⊢
     simpa using DFunLike.ext_iff.1 (DFunLike.ext_iff.1 hx g) 1
   right_inv _ := rfl
   continuous_toFun := continuous_induced_rng.2 <| (continuous_eval_const 1).comp
