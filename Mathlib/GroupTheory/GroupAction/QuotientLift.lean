@@ -28,8 +28,6 @@ then `g ↦ g • x` descends to a `G`-equivariant map `G ⧸ H → X`.
 * `FixedPoints.relTraceHom H : FixedPoints.addSubmonoid H M →+ FixedPoints.addSubmonoid G M` and
   `FixedPoints.relNormHom H : FixedPoints.submonoid H M →* FixedPoints.submonoid G M`:
   the same, bundled as maps from `H`-fixed points to `G`-fixed points.
-* `MulAction.liftQuotient`: if `H` is normal and acts trivially on `X`, then `G ⧸ H` acts on `X`.
-  This is the action of `G ⧸ H` on `fixedPoints H X`, transported along `fixedPoints H X ≃ X`.
 
 ## Main statements
 
@@ -43,7 +41,6 @@ then `g ↦ g • x` descends to a `G`-equivariant map `G ⧸ H → X`.
   `MulAction.fixedPoints_quotient`, `MulAction.orbit_quotient`,
   `MulAction.isPretransitive_quotient_iff`, `MulAction.stabilizer_quotient_eq_map` and
   `MulAction.faithfulSMul_quotient_iff`.
-* `MulAction.eq_liftQuotient`: `liftQuotient` is the unique such action.
 -/
 
 @[expose] public section
@@ -153,53 +150,41 @@ theorem coe_ofQuotientEquiv_symm_apply (f : G ⧸ H →[G] X) :
     ((ofQuotientEquiv H).symm f : X) = f (1 : G) :=
   rfl
 
-section Trace
-
-variable [Fintype (G ⧸ H)]
-
-/-- The relative trace `∑_{gH ∈ G ⧸ H} g • x` of an `H`-fixed element `x`. -/
-def relTrace {M : Type*} [AddCommMonoid M] [DistribMulAction G M] (x : fixedPoints H M) : M :=
-  ∑ q : G ⧸ H, ofQuotient H x q
-
-theorem relTrace_eq_sum {M : Type*} [AddCommMonoid M] [DistribMulAction G M] (x : fixedPoints H M) :
-    relTrace H x = ∑ q : G ⧸ H, ofQuotient H x q :=
-  rfl
-
-theorem smul_relTrace {M : Type*} [AddCommMonoid M] [DistribMulAction G M] (x : fixedPoints H M)
-    (g : G) : g • relTrace H x = relTrace H x := by
-  rw [relTrace_eq_sum, Finset.smul_sum]
-  exact Fintype.sum_equiv (toPerm g) _ _ fun _ ↦ (ofQuotient_smul ..).symm
-
-theorem relTrace_of_forall_smul_eq {M : Type*} [AddCommMonoid M] [DistribMulAction G M]
-    (x : fixedPoints H M) (hG : ∀ g : G, g • (x : M) = x) :
-    relTrace H x = Fintype.card (G ⧸ H) • x := by
-  simp [relTrace_eq_sum, ofQuotient_of_forall_smul_eq, hG]
-
-end Trace
-
-section Norm
+section RelNorm
 
 variable [Fintype (G ⧸ H)]
 
 /-- The relative norm `∏_{gH ∈ G ⧸ H} g • x` of an `H`-fixed element `x`. -/
-def relNorm {M : Type*} [CommMonoid M] [MulDistribMulAction G M] (x : fixedPoints H M) : M :=
+@[to_additive (dont_translate := G) _root_.MulAction.relTrace
+/-- The relative trace `∑_{gH ∈ G ⧸ H} g • x` of an `H`-fixed element `x`. -/]
+def relNorm {M : Type*} [CommMonoid M] [MulAction G M] (x : fixedPoints H M) : M :=
   ∏ q : G ⧸ H, ofQuotient H x q
 
-theorem relNorm_eq_prod {M : Type*} [CommMonoid M] [MulDistribMulAction G M] (x : fixedPoints H M) :
+@[to_additive (dont_translate := G) _root_.MulAction.relTrace_eq_sum]
+theorem relNorm_eq_prod {M : Type*} [CommMonoid M] [MulAction G M] (x : fixedPoints H M) :
     relNorm H x = ∏ q : G ⧸ H, ofQuotient H x q :=
   rfl
+
+@[to_additive (dont_translate := G) _root_.MulAction.relTrace_of_forall_smul_eq]
+theorem relNorm_of_forall_smul_eq {M : Type*} [CommMonoid M] [MulAction G M]
+    (x : fixedPoints H M) (hG : ∀ g : G, g • (x : M) = x) :
+    relNorm H x = x ^ Fintype.card (G ⧸ H) := by
+  simp [relNorm_eq_prod, ofQuotient_of_forall_smul_eq, hG]
+
+/- `to_additive` would translate `MulDistribMulAction` to `AddDistribAddAction` rather than
+`DistribMulAction`, so the invariance lemmas are stated separately. -/
 
 theorem smul_relNorm {M : Type*} [CommMonoid M] [MulDistribMulAction G M] (x : fixedPoints H M)
     (g : G) : g • relNorm H x = relNorm H x := by
   rw [relNorm_eq_prod, Finset.smul_prod']
   exact Fintype.prod_equiv (toPerm g) _ _ fun q ↦ (ofQuotient_smul H x g q).symm
 
-theorem relNorm_of_forall_smul_eq {M : Type*} [CommMonoid M] [MulDistribMulAction G M]
-    (x : fixedPoints H M) (hG : ∀ g : G, g • (x : M) = x) :
-    relNorm H x = x ^ Fintype.card (G ⧸ H) := by
-  simp [relNorm_eq_prod, ofQuotient_of_forall_smul_eq, hG]
+theorem smul_relTrace {M : Type*} [AddCommMonoid M] [DistribMulAction G M] (x : fixedPoints H M)
+    (g : G) : g • relTrace H x = relTrace H x := by
+  rw [relTrace_eq_sum, Finset.smul_sum]
+  exact Fintype.sum_equiv (toPerm g) _ _ fun q ↦ (ofQuotient_smul H x g q).symm
 
-end Norm
+end RelNorm
 
 end MulAction
 
@@ -348,89 +333,3 @@ theorem faithfulSMul_quotient_iff :
 end IsScalarTower
 
 end MulAction
-
-/-! ### Actions of `G ⧸ H` when `H` acts trivially -/
-
-namespace MulAction
-
-variable {G X : Type*} [Group G] [MulAction G X] (H : Subgroup G) [H.Normal]
-  (hH : ∀ x : X, x ∈ fixedPoints H X)
-
-/-- If the normal subgroup `H` acts trivially on `X`, then `G ⧸ H` acts on `X` via
-`⟦g⟧ • x = g • x`. This is the action of `G ⧸ H` on `fixedPoints H X`, transported along
-`fixedPoints H X ≃ X`. -/
-@[implicit_reducible]
-def liftQuotient : MulAction (G ⧸ H) X :=
-  (Equiv.subtypeUnivEquiv hH).symm.mulAction (G ⧸ H)
-
-theorem liftQuotient_mk_smul (g : G) (x : X) :
-    letI := liftQuotient H hH
-    (g : G ⧸ H) • x = g • x :=
-  rfl
-
-theorem liftQuotient_smul_def (q : G ⧸ H) (x : X) :
-    letI := liftQuotient H hH
-    q • x = ofQuotient H ⟨x, hH x⟩ q := by
-  induction q using QuotientGroup.induction_on
-  rfl
-
-theorem isScalarTower_liftQuotient :
-    letI := liftQuotient H hH
-    IsScalarTower G (G ⧸ H) X :=
-  letI := liftQuotient H hH
-  ⟨fun g q x ↦ Quotient.inductionOn q fun g' ↦ mul_smul g g' x⟩
-
-theorem smulCommClass_liftQuotient {R : Type*} [SMul R X] [SMulCommClass G R X] :
-    letI := liftQuotient H hH
-    SMulCommClass (G ⧸ H) R X :=
-  letI := liftQuotient H hH
-  ⟨fun q r x ↦ Quotient.inductionOn q fun g ↦ smul_comm g r x⟩
-
-/-- `liftQuotient` is the only action of `G ⧸ H` compatible with the action of `G`. -/
-theorem eq_liftQuotient [inst : MulAction (G ⧸ H) X] [IsScalarTower G (G ⧸ H) X] :
-    inst = liftQuotient H hH :=
-  MulAction.ext <| funext₂ fun q x ↦ by
-    obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective q
-    exact coe_quotient_smul g x
-
-end MulAction
-
-namespace DistribMulAction
-
-variable {G M : Type*} [Group G] [AddMonoid M] [DistribMulAction G M] (H : Subgroup G) [H.Normal]
-  (hH : ∀ x : M, x ∈ MulAction.fixedPoints H M)
-
-/-- If the normal subgroup `H` acts trivially on `M`, then `G ⧸ H` acts on `M`. -/
-@[implicit_reducible]
-def liftQuotient : DistribMulAction (G ⧸ H) M where
-  __ := MulAction.liftQuotient H hH
-  smul_zero q := Quotient.inductionOn q fun _ ↦ smul_zero _
-  smul_add q _ _ := Quotient.inductionOn q fun _ ↦ smul_add ..
-
-end DistribMulAction
-
-namespace MulDistribMulAction
-
-variable {G M : Type*} [Group G] [Monoid M] [MulDistribMulAction G M] (H : Subgroup G) [H.Normal]
-  (hH : ∀ x : M, x ∈ MulAction.fixedPoints H M)
-
-/-- If the normal subgroup `H` acts trivially on `M`, then `G ⧸ H` acts on `M`. -/
-@[implicit_reducible]
-def liftQuotient : MulDistribMulAction (G ⧸ H) M where
-  __ := MulAction.liftQuotient H hH
-  smul_one q := Quotient.inductionOn q fun _ ↦ smul_one _
-  smul_mul q _ _ := Quotient.inductionOn q fun _ ↦ smul_mul' ..
-end MulDistribMulAction
-
-namespace MulSemiringAction
-
-variable {G R : Type*} [Group G] [Semiring R] [MulSemiringAction G R] (H : Subgroup G) [H.Normal]
-  (hH : ∀ x : R, x ∈ MulAction.fixedPoints H R)
-
-/-- If the normal subgroup `H` acts trivially on `R`, then `G ⧸ H` acts on `R`. -/
-@[implicit_reducible]
-def liftQuotient : MulSemiringAction (G ⧸ H) R where
-  __ := DistribMulAction.liftQuotient H hH
-  __ := MulDistribMulAction.liftQuotient H hH
-
-end MulSemiringAction
