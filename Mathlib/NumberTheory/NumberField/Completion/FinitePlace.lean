@@ -25,7 +25,8 @@ Many of the results in this file are expressed in the generality of: `R` is a De
 with field of fractions `K` such that `Ring.HasFiniteQuotients R`, as holds for `𝓞 K` when `K` is
 a number field. This is so that `ℤ` and `𝓞 ℚ` can be used interchangeably.
 
-## Main Definitions and Results
+## Main definitions and statements
+
 * `NumberField.adicAbv`: a `v`-adic absolute value on `K`.
 * `NumberField.FinitePlace`: the type of finite places of a number field `K`.
 * `NumberField.FinitePlace.embedding`: the canonical embedding of a number field `K` to the
@@ -40,6 +41,7 @@ a number field. This is so that `ℤ` and `𝓞 ℚ` can be used interchangeably
    discrete valuation rings.
 
 ## Tags
+
 number field, places, finite places
 -/
 
@@ -241,7 +243,7 @@ lemma HeightOneSpectrum.embedding_mul_absNorm {x : R} (h_x_nezero : x ≠ 0) :
   rw [← zpow_natCast, ← zpow_add₀ <| mod_cast (zero_lt_one.trans (one_lt_absNorm_nnreal v)).ne']
   norm_cast
   rw [zpow_eq_one_iff_right₀ (Nat.cast_nonneg' _) (mod_cast (one_lt_absNorm_nnreal v).ne')]
-  simp [valuation_of_algebraMap, intValuation_if_neg, h_x_nezero]
+  simp [valuation_of_algebraMap, intValuation_eq_exp_neg_multiplicity, h_x_nezero]
 
 end HasFiniteQuotients
 
@@ -416,8 +418,7 @@ lemma finprod_finitePlace_pow_multiplicity {I : Ideal (𝓞 K)} (hI : I ≠ ⊥)
 
 lemma apply_mul_absNorm_pow_eq_one (v : FinitePlace K) {x : 𝓞 K} (hx : x ≠ 0) :
     v x * v.maximalIdeal.asIdeal.absNorm ^ multiplicity v.maximalIdeal.asIdeal (span {x}) = 1 := by
-  have hnz : span {x} ≠ ⊥ := mt Submodule.span_singleton_eq_bot.mp hx
-  rw [← norm_embedding_eq v x, ← Nat.cast_pow, ← map_pow, ← maxPowDividing_eq_pow_multiplicity hnz]
+  rw [← norm_embedding_eq v x, ← Nat.cast_pow, ← map_pow, ← maxPowDividing_eq_pow_multiplicity]
   exact HeightOneSpectrum.embedding_mul_absNorm K v.maximalIdeal hx
 
 end FinitePlace
