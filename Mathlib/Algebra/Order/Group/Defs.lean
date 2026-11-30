@@ -133,14 +133,14 @@ section NormNumLemmas
 expected signatures. -/
 variable [CommGroup α] [PartialOrder α] [IsOrderedMonoid α] {a b : α}
 
-@[to_additive (attr := gcongr)]
+@[to_additive (attr := gcongr, to_dual self)]
 theorem inv_le_inv : a ≤ b → b⁻¹ ≤ a⁻¹ :=
   inv_le_inv_iff.mpr
 
 @[deprecated (since := "2026-11-22"), to_additive existing _root_.neg_le_neg]
 alias inv_le_inv' := inv_le_inv
 
-@[to_additive (attr := gcongr)]
+@[to_additive (attr := gcongr, to_dual self)]
 theorem inv_lt_inv : a < b → b⁻¹ < a⁻¹ :=
   inv_lt_inv_iff.mpr
 
