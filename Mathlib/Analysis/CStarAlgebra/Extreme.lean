@@ -9,6 +9,7 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 public import Mathlib.Analysis.CStarAlgebra.Unitary.Maps
 public import Mathlib.Analysis.Convex.Strict.Extreme
 
+import Mathlib.Algebra.Star.Orthogonal
 import Mathlib.Analysis.CStarAlgebra.ApproximateUnit
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Projection
 import Mathlib.Analysis.CStarAlgebra.GelfandDuality
@@ -27,9 +28,9 @@ This file contains results on the extreme points of the closed unit ball in (uni
 
 ## TODO
 
-+ Prove that the conclusion of `eq_zero_of_mem_extremePoints_unitClosedBall` is in fact also
-  sufficient to conclude that `x` is an extreme point of the closed unit ball. Consequently,
-  this characterizes the extreme points of the closed unit ball in unital C⋆-algebra.
++ Prove that the conclusion of `eq_zero_of_mem_extremePoints_unitClosedBall` (private lemma) is
+  in fact also sufficient to conclude that `x` is an extreme point of the closed unit ball.
+  Consequently, this characterizes the extreme points of the closed unit ball in unital C⋆-algebra.
 
 ## References
 
@@ -48,7 +49,7 @@ theorem star_self_conjugate_eq_self_of_mem_extremePoints_unitClosedBall {a : A}
   `a * star a * a = a`. It suffices to show `a * |a| = a`. -/
   let := spectralOrder A
   let := spectralOrderedRing A
-  suffices a * abs a = a by rw [mul_assoc, ← abs_mul_abs, ← mul_assoc, this, this]
+  suffices a * abs a = a by grind [abs_mul_abs]
   obtain ⟨ha, h⟩ := mem_extremePoints_iff_left.mp ha
   simp only [mem_closedBall, dist_zero_right] at ha h
   /- Using the extremality of `a`, it suffices to show that `2 • a - a * |a|` is in the
@@ -73,6 +74,7 @@ theorem star_self_conjugate_eq_self_of_mem_extremePoints_unitClosedBall {a : A}
         rw [Real.norm_of_nonneg] <;> nlinarith [quasispectrum_nonneg_of_nonneg _ (by simp) _ hx]
 
 attribute [local grind .] IsSelfAdjoint.star_mul_self IsIdempotentElem IsSelfAdjoint.mul_star_self
+  star_self_conjugate_eq_self_of_mem_extremePoints_unitClosedBall
 attribute [local grind] IsStarProjection
 
 -- TODO: remove once we have general API for partial isometries
@@ -80,14 +82,14 @@ attribute [local grind] IsStarProjection
 partial isometry (in other words, `star a * a` is a projection). -/
 theorem isStarProjection_star_mul_self_of_mem_extremePoints_unitClosedBall
     {a : A} (ha : a ∈ extremePoints ℝ (closedBall 0 1)) : IsStarProjection (star a * a) := by
-  grind [star_self_conjugate_eq_self_of_mem_extremePoints_unitClosedBall ha]
+  grind
 
 -- TODO: remove once we have general API for partial isometries
 /-- Every extreme point in the closed unit ball of a `NonUnitalCStarAlgebra` is a
 partial isometry (in other words, `a * star a` is a projection). -/
 theorem isStarProjection_self_mul_star_of_mem_extremePoints_unitClosedBall
     {a : A} (ha : a ∈ extremePoints ℝ (closedBall 0 1)) : IsStarProjection (a * star a) := by
-  grind [star_self_conjugate_eq_self_of_mem_extremePoints_unitClosedBall ha]
+  grind
 
 /-- If `x` is an extreme point in the closed unit ball of a C⋆-algebra `A`,
 with initial projection `p = star x * x` and final projection `q = x * star x`,
@@ -95,7 +97,7 @@ with initial projection `p = star x * x` and final projection `q = x * star x`,
 shorthand used in paper proofs to make them more transparent, but it is
 nonsense to refer to `1`, and the notation means that everything should be
 considered as fully expanded. This is reflected in the statement below. -/
-theorem eq_zero_of_mem_extremePoints_unitClosedBall ⦃x : A⦄
+private theorem eq_zero_of_mem_extremePoints_unitClosedBall ⦃x : A⦄
     (hx : x ∈ extremePoints ℝ (closedBall 0 1)) (b : A) :
     b - b * (star x * x) - (x * star x) * b + (x * star x) * b * (star x * x) = 0 := by
   -- First reduce to the case where the left-hand side lies in the closed unit ball.
