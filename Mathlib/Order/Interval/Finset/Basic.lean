@@ -699,12 +699,14 @@ theorem Ico_subset_Ico_iff {a₁ b₁ a₂ b₂ : α} (h : a₁ < b₁) :
     Ico a₁ b₁ ⊆ Ico a₂ b₂ ↔ a₂ ≤ a₁ ∧ b₁ ≤ b₂ := by
   rw [← coe_subset, coe_Ico, coe_Ico, Set.Ico_subset_Ico_iff h]
 
+@[to_dual none]
 theorem Ico_subset_Ioo_iff {a₁ b₁ a₂ b₂ : α} (h : a₁ < b₁) :
     Ico a₁ b₁ ⊆ Ioo a₂ b₂ ↔ a₂ < a₁ ∧ b₁ ≤ b₂ := by
   rw [← coe_subset, coe_Ico, coe_Ioo, Set.Ico_subset_Ioo_iff h]
 
+@[to_dual none]
 theorem Ioc_subset_Ioo_iff {a₁ b₁ a₂ b₂ : α} (h : a₁ < b₁) :
-    Ioc a₁ b₁ ⊆ Ioo a₂ b₂ ↔ b₁ < b₂ ∧ a₂ ≤ a₁ := by
+    Ioc a₁ b₁ ⊆ Ioo a₂ b₂ ↔ a₂ ≤ a₁ ∧ b₁ < b₂ := by
   rw [← coe_subset, coe_Ioc, coe_Ioo, Set.Ioc_subset_Ioo_iff h]
 
 theorem Ico_union_Ico_eq_Ico {a b c : α} (hab : a ≤ b) (hbc : b ≤ c) :
