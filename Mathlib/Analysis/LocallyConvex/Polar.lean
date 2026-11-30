@@ -170,7 +170,7 @@ theorem polar_univ (h : SeparatingRight B) : B.polar Set.univ = {(0 : F)} := by
     _ ≤ ε * 1 := by gcongr; exact hy _ trivial
     _ = ε := mul_one _
 
-theorem polar_subMulAction {S : Type*} [SetLike S E] [SMulMemClass S 𝕜 E] (m : S) :
+theorem polar_subMulAction {S : Type*} [SetLike S E] [SMulMemClass S 𝕜] (m : S) :
     B.polar m = { y | ∀ x ∈ m, B x y = 0 } := by
   ext y
   constructor
@@ -186,20 +186,20 @@ theorem _root_.Submodule.coe_orthogonalBilin_eq_polar (S : Submodule 𝕜 E) :
     (S.orthogonalBilin B : Set F) = B.polar S :=
   (B.polar_subMulAction S).symm
 
-@[simp] lemma polar_span {S : Type*} [SetLike S E] [SMulMemClass S 𝕜 E] (m : S) :
+@[simp] lemma polar_span {S : Type*} [SetLike S E] [SMulMemClass S 𝕜] (m : S) :
     B.polar (Submodule.span 𝕜 (m : Set E)) = B.polar m := by
   rw [← Submodule.coe_orthogonalBilin_eq_polar]
   ext; simp [polar_subMulAction]
 
 lemma _root_.Submodule.coe_orthogonalBilin_span_eq_polar {S : Type*} [SetLike S E]
-    [SMulMemClass S 𝕜 E] (m : S) :
+    [SMulMemClass S 𝕜] (m : S) :
     ((Submodule.span 𝕜 (m : Set E)).orthogonalBilin B : Set F) = B.polar m := by
   simp [Submodule.coe_orthogonalBilin_eq_polar]
 
 /-- The polar of a set closed under scalar multiplication as a submodule -/
 @[deprecated Submodule.orthogonalBilin "use `(Submodule.span 𝕜 m).orthogonalBilin B`" +typeChanged
   (since := "2026-12-03")]
-def polarSubmodule {S : Type*} [SetLike S E] [SMulMemClass S 𝕜 E] (m : S) : Submodule 𝕜 F :=
+def polarSubmodule {S : Type*} [SetLike S E] [SMulMemClass S 𝕜] (m : S) : Submodule 𝕜 F :=
   .copy (⨅ x ∈ m, LinearMap.ker (B x)) (B.polar m) <| by ext; simp [polar_subMulAction]
 
 end NontriviallyNormedField
@@ -234,7 +234,7 @@ which evaluate to zero at all points `z ∈ s`. -/
   "use `(Submodule.span 𝕜 m).orthogonalBilin (topDualPairing 𝕜 M).flip`" +typeChanged
   (since := "2026-12-03")]
 def polarSubmodule (𝕜 : Type*) [NontriviallyNormedField 𝕜] {M : Type*} [AddCommMonoid M]
-    [TopologicalSpace M] [Module 𝕜 M] {S : Type*} [SetLike S M] [SMulMemClass S 𝕜 M] (m : S) :
+    [TopologicalSpace M] [Module 𝕜 M] {S : Type*} [SetLike S M] [SMulMemClass S 𝕜] (m : S) :
     Submodule 𝕜 (StrongDual 𝕜 M) := (topDualPairing 𝕜 M).flip.polarSubmodule m
 
 variable (𝕜 : Type*) [NontriviallyNormedField 𝕜]
@@ -248,7 +248,7 @@ theorem mem_polar_iff {x' : StrongDual 𝕜 E} (s : Set E) : x' ∈ polar 𝕜 s
   Iff.rfl
 
 @[deprecated Submodule.mem_orthogonalBilin +typeChanged (since := "2026-12-03")]
-lemma polarSubmodule_eq_setOfPred {S : Type*} [SetLike S E] [SMulMemClass S 𝕜 E] (m : S) :
+lemma polarSubmodule_eq_setOfPred {S : Type*} [SetLike S E] [SMulMemClass S 𝕜] (m : S) :
     polarSubmodule 𝕜 m = { y : StrongDual 𝕜 E | ∀ x ∈ m, y x = 0 } :=
   (topDualPairing 𝕜 E).flip.polar_subMulAction _
 
@@ -256,7 +256,7 @@ lemma polarSubmodule_eq_setOfPred {S : Type*} [SetLike S E] [SMulMemClass S 𝕜
 alias polarSubmodule_eq_setOf := polarSubmodule_eq_setOfPred
 
 @[deprecated Submodule.mem_orthogonalBilin +typeChanged (since := "2026-12-03")]
-lemma mem_polarSubmodule {S : Type*} [SetLike S E] [SMulMemClass S 𝕜 E] (m : S)
+lemma mem_polarSubmodule {S : Type*} [SetLike S E] [SMulMemClass S 𝕜] (m : S)
     (y : StrongDual 𝕜 E) : y ∈ polarSubmodule 𝕜 m ↔ ∀ x ∈ m, y x = 0 :=
   Set.ext_iff.mp (polarSubmodule_eq_setOfPred 𝕜 m) y
 

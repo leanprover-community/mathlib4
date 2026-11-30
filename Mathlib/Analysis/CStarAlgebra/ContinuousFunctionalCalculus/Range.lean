@@ -91,7 +91,7 @@ theorem cfc_mem_elemental (f : 𝕜 → 𝕜) (a : A) :
     cfcHom_mem_elemental ha ⟨_, hf.domRestrict⟩
 
 lemma cfc_mem {𝕜' S : Type*} [Monoid 𝕜'] [MulAction 𝕜' A] [SetLike S A] [SubringClass S A]
-    [SMul 𝕜 𝕜'] [IsScalarTower 𝕜 𝕜' A] [SMulMemClass S 𝕜' A] [StarMemClass S A] {s : S}
+    [SMul 𝕜 𝕜'] [IsScalarTower 𝕜 𝕜' A] [SMulMemClass S 𝕜'] [StarMemClass S A] {s : S}
     [hs : IsClosed (s : Set A)] (f : 𝕜 → 𝕜) {a : A} (has : a ∈ s) :
     cfc f a ∈ s :=
   have := SMulMemClass.ofIsScalarTower S 𝕜 𝕜' A
@@ -139,7 +139,7 @@ lemma range_cfc_nnreal
 theorem cfc_nnreal_mem {𝕜 : Type*} [RCLike 𝕜] [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
     {S : Type*} [MulAction 𝕜 A] [SetLike S A]
     [SubringClass S A] [IsScalarTower ℝ 𝕜 A]
-    [SMulMemClass S 𝕜 A] [StarMemClass S A] {s : S} [hs : IsClosed (s : Set A)]
+    [SMulMemClass S 𝕜] [StarMemClass S A] {s : S} [hs : IsClosed (s : Set A)]
     (f : ℝ≥0 → ℝ≥0) {a : A} (has : a ∈ s) :
     cfc f a ∈ s := by
   by_cases ha : 0 ≤ a
@@ -207,7 +207,7 @@ theorem cfcₙ_mem_elemental (f : 𝕜 → 𝕜) (a : A) :
     cfcₙHom_mem_elemental ha ⟨⟨_, hf.domRestrict⟩, hf₀⟩
 
 lemma cfcₙ_mem {𝕜' S : Type*} [Monoid 𝕜'] [MulAction 𝕜' A] [SetLike S A] [NonUnitalSubringClass S A]
-    [SMul 𝕜 𝕜'] [IsScalarTower 𝕜 𝕜' A] [SMulMemClass S 𝕜' A] [StarMemClass S A] {s : S}
+    [SMul 𝕜 𝕜'] [IsScalarTower 𝕜 𝕜' A] [SMulMemClass S 𝕜'] [StarMemClass S A] {s : S}
     [hs : IsClosed (s : Set A)] (f : 𝕜 → 𝕜) {a : A} (has : a ∈ s) :
     cfcₙ f a ∈ s :=
   have := SMulMemClass.ofIsScalarTower S 𝕜 𝕜' A
@@ -262,7 +262,7 @@ theorem cfcₙ_nnreal_mem {𝕜 : Type*} [RCLike 𝕜]
     [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
     {S : Type*} [MulAction 𝕜 A] [SetLike S A]
     [NonUnitalSubringClass S A] [IsScalarTower ℝ 𝕜 A]
-    [SMulMemClass S 𝕜 A] [StarMemClass S A] {s : S} [hs : IsClosed (s : Set A)]
+    [SMulMemClass S 𝕜] [StarMemClass S A] {s : S} [hs : IsClosed (s : Set A)]
     (f : ℝ≥0 → ℝ≥0) {a : A} (has : a ∈ s) :
     cfcₙ f a ∈ s := by
   by_cases ha : 0 ≤ a
@@ -279,7 +279,7 @@ variable {𝕜 S A : Type*} [NonUnitalRing A] [StarRing A] [TopologicalSpace A]
     [IsTopologicalRing A] [PartialOrder A] [StarOrderedRing A]
     [RCLike 𝕜] [Module 𝕜 A] [IsScalarTower ℝ 𝕜 A] [ContinuousConstSMul ℝ A]
     [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [StarModule ℝ A]
-    [SetLike S A] [NonUnitalSubringClass S A] [SMulMemClass S 𝕜 A] [StarMemClass S A]
+    [SetLike S A] [NonUnitalSubringClass S A] [SMulMemClass S 𝕜] [StarMemClass S A]
 
 instance Subtype.starOrderedRing (s : S) [hs : IsClosed (s : Set A)] : StarOrderedRing s :=
   .of_nonneg_iff' add_le_add_right fun x ↦ by

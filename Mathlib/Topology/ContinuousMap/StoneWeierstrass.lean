@@ -592,7 +592,7 @@ open RingHom Filter Topology in
 theorem AlgHom.closure_ker_inter {S K A : Type*} [CommRing K] [Ring A] [Algebra K A]
     [TopologicalSpace K] [T1Space K] [TopologicalSpace A] [ContinuousSub A] [ContinuousSMul K A]
     [SetLike S A] [OneMemClass S A] [AddSubgroupClass S A]
-    [SMulMemClass S K A] (φ : A →ₐ[K] K) (hφ : Continuous φ) (s : S) :
+    [SMulMemClass S K] (φ : A →ₐ[K] K) (hφ : Continuous φ) (s : S) :
     closure (s ∩ φ.toRingHom.ker) = closure s ∩ (φ.toRingHom.ker : Set A) := by
   refine subset_antisymm ?_ ?_
   · simpa [ker_eq, (isClosed_singleton.preimage hφ).closure_eq]

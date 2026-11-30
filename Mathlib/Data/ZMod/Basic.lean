@@ -1208,7 +1208,7 @@ lemma zmod_smul_mem (hx : x ∈ K) : ∀ a : ZMod n, a • x ∈ K := by
 
 /-- This cannot be made an instance because of the `[Module (ZMod n) G]` argument and the fact that
 `n` only appears in the second argument of `SMulMemClass`, which is an `OutParam`. -/
-lemma smulMemClass : SMulMemClass S (ZMod n) G where smul_mem _ _ {_x} hx := zmod_smul_mem hx _
+lemma smulMemClass : SMulMemClass S (ZMod n) where smul_mem _ _ {_x} hx := zmod_smul_mem hx _
 
 namespace AddSubgroupClass
 
