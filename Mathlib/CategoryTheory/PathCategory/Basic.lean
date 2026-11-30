@@ -31,8 +31,10 @@ namespace CategoryTheory
 
 section
 
+-- TODO: Make `Paths` a one-field structure
 /-- A type synonym for the category of paths in a quiver.
 -/
+@[implicit_reducible]
 def Paths (V : Type u₁) : Type u₁ := V
 
 instance (V : Type u₁) [Inhabited V] : Inhabited (Paths V) := ⟨(default : V)⟩
@@ -43,7 +45,6 @@ variable (V : Type u₁) [Quiver.{v₁} V]
 
 namespace Paths
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance categoryPaths : Category.{max u₁ v₁} (Paths V) where
   Hom := fun X Y : V => Quiver.Path X Y
   id _ := Quiver.Path.nil
@@ -51,7 +52,7 @@ instance categoryPaths : Category.{max u₁ v₁} (Paths V) where
 
 /-- The inclusion of a quiver `V` into its path category, as a prefunctor.
 -/
-@[simps]
+@[simps, implicit_reducible]
 def of : V ⥤q Paths V where
   obj X := X
   map f := f.toPath
@@ -70,7 +71,6 @@ lemma induction_fixed_source {a : Paths V} (P : ∀ {b : Paths V}, (a ⟶ b) →
   | nil => exact id
   | cons _ w h => exact comp _ w h
 
-set_option backward.isDefEq.respectTransparency false in
 /-- To prove a property on morphisms of a path category with given target `b`, it suffices to prove
 it for the identity and prove that the property is preserved under composition on the left
 with length 1 paths. -/
@@ -110,7 +110,6 @@ lemma induction' (P : ∀ {a b : Paths V}, (a ⟶ b) → Prop)
 
 attribute [local ext (iff := false)] Functor.ext
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Any prefunctor from `V` lifts to a functor from `paths V` -/
 def lift {C} [Category* C] (φ : V ⥤q C) : Paths V ⥤ C where
   obj := φ.obj
@@ -143,7 +142,6 @@ theorem lift_toPath {C} [Category* C] (φ : V ⥤q C) {X Y : V} (f : X ⟶ Y) :
   dsimp [Quiver.Hom.toPath, lift]
   simp
 
-set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 theorem lift_spec {C} [Category* C] (φ : V ⥤q C) : of V ⋙q (lift φ).toPrefunctor = φ := by
   fapply Prefunctor.ext

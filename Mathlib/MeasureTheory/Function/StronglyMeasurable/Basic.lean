@@ -340,6 +340,11 @@ protected theorem mono {m m' : MeasurableSpace α} [TopologicalSpace β]
       (SimpleFunc.finite_range (hf.approx n))
   exact ⟨f_approx, hf.tendsto_approx⟩
 
+protected theorem eval {δ : Type*} {π : δ → Type*} {m : MeasurableSpace α}
+    [∀ i, TopologicalSpace (π i)] {i : δ} {f : α → ∀ i, π i}
+    (hf : StronglyMeasurable f) : StronglyMeasurable fun x ↦ f x i :=
+  (continuous_apply i).comp_stronglyMeasurable hf
+
 @[fun_prop]
 protected theorem fst {m : MeasurableSpace α} [TopologicalSpace β] [TopologicalSpace γ]
     {f : α → β × γ} (hf : StronglyMeasurable f) : StronglyMeasurable fun x ↦ (f x).1 :=
@@ -602,7 +607,6 @@ end Order
 ### Big operators: `∏` and `∑`
 -/
 
-
 section Monoid
 
 variable {M : Type*} [Monoid M] [TopologicalSpace M] [ContinuousMul M] {m : MeasurableSpace α}
@@ -629,7 +633,6 @@ end Monoid
 section CommMonoid
 
 variable {M : Type*} [CommMonoid M] [TopologicalSpace M] [ContinuousMul M] {m : MeasurableSpace α}
-
 
 @[to_additive (attr := fun_prop)]
 theorem _root_.Multiset.stronglyMeasurable_prod (l : Multiset (α → M))
@@ -1105,7 +1108,6 @@ theorem exists_spanning_measurableSet_norm_le [SeminormedAddCommGroup β] {m m0 
 end StronglyMeasurable
 
 /-! ## Finitely strongly measurable functions -/
-
 
 theorem finStronglyMeasurable_zero {α β} {m : MeasurableSpace α} {μ : Measure α} [Zero β]
     [TopologicalSpace β] : FinStronglyMeasurable (0 : α → β) μ :=

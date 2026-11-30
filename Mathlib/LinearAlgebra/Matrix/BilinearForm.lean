@@ -81,7 +81,6 @@ section ToMatrix'
 This section deals with the conversion between matrices and bilinear forms on `n → R₂`.
 -/
 
-
 variable [DecidableEq n] [DecidableEq o]
 
 /-- The linear equivalence between bilinear forms on `n → R` and `n × n` matrices -/
@@ -150,23 +149,23 @@ theorem BilinForm.toMatrix'_compRight (B : BilinForm R₁ (n → R₁)) (f : (n 
   B.toMatrix₂'_compl₂ _
 
 theorem BilinForm.mul_toMatrix'_mul (B : BilinForm R₁ (n → R₁)) (M : Matrix o n R₁)
-    (N : Matrix n o R₁) : M * B.toMatrix' * N = (B.comp (Mᵀ).toLin' N.toLin').toMatrix' :=
+    (N : Matrix n o R₁) : M * B.toMatrix' * N = (B.comp (Mᵀ).mulVecLin N.mulVecLin).toMatrix' :=
   B.mul_toMatrix₂'_mul _ _
 
 theorem BilinForm.mul_toMatrix' (B : BilinForm R₁ (n → R₁)) (M : Matrix n n R₁) :
-    M * B.toMatrix' = (B.compLeft (Mᵀ).toLin').toMatrix' :=
+    M * B.toMatrix' = (B.compLeft (Mᵀ).mulVecLin).toMatrix' :=
   LinearMap.mul_toMatrix' B _
 
 theorem BilinForm.toMatrix'_mul (B : BilinForm R₁ (n → R₁)) (M : Matrix n n R₁) :
-    BilinForm.toMatrix' B * M = BilinForm.toMatrix' (B.compRight (Matrix.toLin' M)) :=
+    BilinForm.toMatrix' B * M = BilinForm.toMatrix' (B.compRight M.mulVecLin) :=
   B.toMatrix₂'_mul _
 
 end LinearMap
 
 theorem Matrix.toBilin'_comp (M : Matrix n n R₁) (P Q : Matrix n o R₁) :
-    M.toBilin'.comp P.toLin' Q.toLin' = (Pᵀ * M * Q).toBilin' :=
-  BilinForm.toMatrix'.injective
-    (by simp only [BilinForm.toMatrix'_comp, BilinForm.toMatrix'_toBilin', toMatrix'_toLin'])
+    M.toBilin'.comp P.mulVecLin Q.mulVecLin = (Pᵀ * M * Q).toBilin' :=
+  BilinForm.toMatrix'.injective <| by
+    simp only [BilinForm.toMatrix'_comp, BilinForm.toMatrix'_toBilin', toMatrix'_mulVecLin]
 
 end ToMatrix'
 
@@ -177,7 +176,6 @@ section ToMatrix
 This section deals with the conversion between matrices and bilinear forms on
 a module with a fixed basis.
 -/
-
 
 variable [DecidableEq n] (b : Basis n R₁ M₁)
 
@@ -392,7 +390,6 @@ theorem _root_.Matrix.nondegenerate_toBilin_iff {M : Matrix ι ι R₂} (b : Bas
     (Matrix.toBilin b M).Nondegenerate ↔ M.Nondegenerate :=
   Matrix.nondegenerate_toLinearMap₂_iff b b
 
-
 theorem _root_.Matrix.SeparatingLeft.toBilin' {M : Matrix ι ι R₂} (h : M.SeparatingLeft) :
     M.toBilin'.SeparatingLeft :=
   h.toLinearMap₂'
@@ -410,7 +407,6 @@ theorem _root_.Matrix.SeparatingLeft.toBilin {M : Matrix ι ι R₂} (h : M.Sepa
 theorem _root_.Matrix.separatingLeft_toBilin_iff {M : Matrix ι ι R₂} (b : Basis ι R₂ M₂) :
     (Matrix.toBilin b M).SeparatingLeft ↔ M.SeparatingLeft :=
   Matrix.separatingLeft_toLinearMap₂_iff b b
-
 
 theorem _root_.Matrix.SeparatingRight.toBilin' {M : Matrix ι ι R₂} (h : M.SeparatingRight) :
     M.toBilin'.SeparatingRight :=
@@ -489,7 +485,6 @@ theorem separatingRight_toMatrix_iff {B : BilinForm R₂ M₂} (b : Basis ι R�
 theorem SeparatingRight.toMatrix {B : BilinForm R₂ M₂} (h : B.SeparatingRight) (b : Basis ι R₂ M₂) :
     (BilinForm.toMatrix b B).SeparatingRight :=
   (separatingRight_toMatrix_iff b).mpr h
-
 
 /-! Some shorthands for combining the above with `Matrix.Nondegenerate.of_det_ne_zero` -/
 

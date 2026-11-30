@@ -332,7 +332,6 @@ theorem ContinuousLinearMap.quasiMeasurePreserving (f : E →L[ℝ] E) (hf : f.d
 ### Basic properties of Haar measures on real vector spaces
 -/
 
-
 theorem map_addHaar_smul {r : ℝ} (hr : r ≠ 0) :
     Measure.map (r • ·) μ = ENNReal.ofReal (abs (r ^ finrank ℝ E)⁻¹) • μ := by
   let f : E →ₗ[ℝ] E := r • (1 : E →ₗ[ℝ] E)
@@ -387,7 +386,7 @@ variable {μ} {s : Set E}
 
 -- Note: We might want to rename this once we acquire the lemma corresponding to
 -- `MeasurableSet.const_smul`
-theorem NullMeasurableSet.const_smul (hs : NullMeasurableSet s μ) (r : ℝ) :
+theorem _root_.MeasureTheory.NullMeasurableSet.const_smul (hs : NullMeasurableSet s μ) (r : ℝ) :
     NullMeasurableSet (r • s) μ := by
   obtain rfl | hs' := s.eq_empty_or_nonempty
   · simp
@@ -397,6 +396,10 @@ theorem NullMeasurableSet.const_smul (hs : NullMeasurableSet s μ) (r : ℝ) :
   refine ⟨_, ht.const_smul_of_ne_zero hr, ?_⟩
   rw [← measure_symmDiff_eq_zero_iff] at hst ⊢
   rw [← smul_set_symmDiff₀ hr, addHaar_smul μ, hst, mul_zero]
+
+@[deprecated (since := "2026-11-13")]
+alias _root_.MeasureTheory.Measure.NullMeasurableSet.const_smul :=
+  _root_.MeasureTheory.NullMeasurableSet.const_smul
 
 variable (μ)
 
@@ -411,7 +414,6 @@ theorem addHaar_image_homothety (x : E) (r : ℝ) (s : Set E) :
 
 /-! We don't need to state `map_addHaar_neg` here, because it has already been proved for
 general Haar measures on general commutative groups. -/
-
 
 /-! ### Measure of balls -/
 

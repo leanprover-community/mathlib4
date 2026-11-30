@@ -42,7 +42,6 @@ basis, det, determinant
 
 @[expose] public section
 
-
 noncomputable section
 
 open Matrix Module LinearMap Submodule Set Function
@@ -105,7 +104,6 @@ namespace LinearMap
 
 /-! ### Determinant of a linear map -/
 
-
 variable {A : Type*} [CommRing A] [Module A M]
 variable {κ : Type*} [Fintype κ]
 
@@ -115,7 +113,6 @@ theorem det_toMatrix_eq_det_toMatrix [DecidableEq κ] (b : Basis ι A M) (c : Ba
   rw [← linearMap_toMatrix_mul_basis_toMatrix c b c, ← basis_toMatrix_mul_linearMap_toMatrix b c b,
       Matrix.det_conj_of_mul_eq_one] <;>
     rw [Basis.toMatrix_mul_toMatrix, Basis.toMatrix_self]
-
 
 /-- The determinant of an endomorphism given a basis.
 
@@ -216,8 +213,12 @@ theorem det_toLin (b : Basis ι R M) (f : Matrix ι ι R) :
   rw [← LinearMap.det_toMatrix b, LinearMap.toMatrix_toLin]
 
 @[simp]
+theorem _root_.Matrix.det_mulVecLin (f : Matrix ι ι R) : f.mulVecLin.det = Matrix.det f := by
+  simp only [← f.toLin'_apply', ← toLin_eq_toLin', det_toLin]
+
+@[deprecated Matrix.det_mulVecLin +typeChanged (since := "2026-11-25")]
 theorem det_toLin' (f : Matrix ι ι R) : LinearMap.det (Matrix.toLin' f) = Matrix.det f := by
-  simp only [← toLin_eq_toLin', det_toLin]
+  simp
 
 /-- To show `P (LinearMap.det f)` it suffices to consider `P (Matrix.det (toMatrix _ _ f))` and
 `P 1`. -/

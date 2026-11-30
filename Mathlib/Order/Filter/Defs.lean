@@ -247,7 +247,7 @@ whose union with any set in `g` lies in `f`. -/
 instance instSDiff : SDiff (Filter α) where
   sdiff f g := {
     sets := {s | ∀ ⦃t⦄, t ∈ g → s ⊆ t → t ∈ f}
-    univ_sets := by simp +contextual
+    univ_sets := by simp
     sets_of_superset hx hxy t ht hyt := hx ht (hxy.trans hyt)
     inter_sets hx hy t htg ht := by
       rw [← union_eq_right.2 ht, inter_union_distrib_right]
@@ -263,7 +263,6 @@ instance instHNot : HNot (Filter α) where
 theorem mem_sdiff : s ∈ f \ g ↔ ∀ t ∈ g, s ⊆ t → t ∈ f := .rfl
 
 protected theorem hnot_def : ￢f = 𝓟 f.kerᶜ := rfl
-
 
 /-- A filter is `NeBot` if it is not equal to `⊥`, or equivalently the empty set does not belong to
 the filter. Bourbaki include this assumption in the definition of a filter but we prefer to have a
