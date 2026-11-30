@@ -84,7 +84,6 @@ instance (H : Subgroup G) [H.Normal] : IsScalarTower G (G ⧸ H) (FixedPoints.su
 instance (H : Subgroup G) [H.Normal] : SMulDistribClass G (FixedPoints.subring B H) B where
   smul_distrib_smul g x y := by
     rw [Algebra.smul_def, smul_mul', Algebra.smul_def]
-    -- todo: find a lemma for this
     rfl
 
 instance (H : Subgroup G) [H.Normal] :

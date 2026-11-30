@@ -98,6 +98,11 @@ theorem Quotient.smul_coe [QuotientAction X H] (b : X) (g : G) :
     b • (g : G ⧸ H) = (↑(b • g) : G ⧸ H) :=
   rfl
 
+@[to_additive]
+protected theorem _root_.QuotientGroup.smul_eq_mul [H.Normal] (b : G) (g : G ⧸ H) :
+    b • g = b * g :=
+  rfl
+
 @[to_additive (attr := simp)]
 theorem Quotient.mk_smul_out [QuotientAction X H] (b : X) (q : G ⧸ H) :
     QuotientGroup.mk (b • q.out) = b • q := by rw [← Quotient.smul_mk, QuotientGroup.out_eq']

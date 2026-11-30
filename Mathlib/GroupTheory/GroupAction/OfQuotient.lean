@@ -44,10 +44,7 @@ lemma quotient_out_smul_fixedPoints (g : G ⧸ H) (a : fixedPoints H A) :
   rfl
 
 instance : IsScalarTower G (G ⧸ H) (fixedPoints H A) where
-  smul_assoc x y z := by
-    rw [← coe_quotient_smul_fixedPoints, smul_smul]
-    -- todo: find a lemma for this
-    rfl
+  smul_assoc x y z := by rw [QuotientGroup.smul_eq_mul, mul_smul, coe_quotient_smul_fixedPoints]
 
 end MulAction
 
