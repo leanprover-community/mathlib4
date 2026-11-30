@@ -103,7 +103,7 @@ theorem comp_left {a b c : Over X} (f : a ⟶ b) (g : b ⟶ c) : (f ≫ g).left 
 
 /-- To give an object in the over category, it suffices to give a morphism with codomain `X`. -/
 @[to_dual (attr := simps! hom, implicit_reducible)
-/-- To give an object in the under category, it suffices to give an arrow with domain `X`.
+/-- To give an object in the under category, it suffices to give a morphism with domain `X`.
 -/, simps! left]
 def mk {X Y : T} (f : Y ⟶ X) : Over X :=
   CostructuredArrow.mk f
@@ -129,7 +129,7 @@ end
 /-- To give a morphism in the over category, it suffices to give an arrow fitting in a commutative
 triangle. -/
 @[to_dual (attr := implicit_reducible) (rename := U ↔ V)
-/-- To give a morphism in the under category, it suffices to give a morphism fitting in a
+/-- To give a morphism in the under category, it suffices to give an arrow fitting in a
 commutative triangle.
 -/, simps! left]
 def homMk {U V : Over X} (f : U.left ⟶ V.left) (w : f ≫ V.hom = U.hom := by cat_disch) : U ⟶ V :=
@@ -366,7 +366,7 @@ The converse does not hold without additional assumptions on the underlying cate
 -/
 @[to_dual
 /-- If `k.right` is a monomorphism, then `k` is a monomorphism. In other words, `Under.forget X`
-reflects epimorphisms.
+reflects monomorphisms.
 The converse does not hold without additional assumptions on the underlying category, see
 `CategoryTheory.Under.mono_right_of_mono`.
 -/]
@@ -832,7 +832,7 @@ set_option backward.defeqAttrib.useBackward true in
 `T ⥤ T × T` to the structured arrow category on `Under.forget`. -/
 @[to_dual (attr := simps!)
 /-- The canonical functor from the costructured arrow category on the diagonal functor
-`T ⥤ T × T` to the costructured arrow category on `Under.forget`. -/]
+`T ⥤ T × T` to the costructured arrow category on `Over.forget`. -/]
 def ofDiagEquivalence.functor (X : T × T) :
     StructuredArrow X (Functor.diag _) ⥤ StructuredArrow X.2 (Under.forget X.1) :=
   Functor.toStructuredArrow
