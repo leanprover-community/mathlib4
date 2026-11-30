@@ -79,10 +79,11 @@ of `simps!` unfolding the body only until it finds a constructor application.
   applied to variables.
 * The option `notUnfold` of `simps` (`@[simps!! (notUnfold := [``foo])]`) prevents unfolding
   `foo` altogether.
-* A lemma whose right-hand side is its left-hand side is not generated, with a warning. Neither
-  is a lemma given by an η-rule (see below) whose right-hand side is the η-expansion of its
-  left-hand side, `x = R.lift (x ≫ p₁) …` (because the lemmas about the `x ≫ pᵢ` are themselves
-  tautologies): as a `simp` lemma, it would loop.
+* A lemma whose right-hand side is its left-hand side is not generated, with a warning. More
+  generally, neither is a lemma whose right-hand side still contains its left-hand side (outside
+  of proofs, and up to associativity of `≫`), like the η-expansion `x = R.lift (x ≫ p₁) …` that
+  an η-rule (see below) gives when the lemmas about the `x ≫ pᵢ` are tautologies: as a `simp`
+  lemma, it would loop.
 
 `simps!!` then recurses into the result, as `simps` does with the fields of a structure: both
 into the genuine projections of its type, if it is a structure, and into the generalized
@@ -925,8 +926,6 @@ structure Node where
   the value `f` was applied to, so that `folded` is `f v`: `unfoldingRhs?` unfolds `v` as needed
   to compute the right-hand side. -/
   self? : Option (Expr × Expr × ProjKind) := none
-  /-- If we got here through a generalized projection, the left-hand side it was applied to. -/
-  lhsSelf? : Option Expr := none
 
 /-- The maximal number of unfolding steps in `unfoldingRhs?`. -/
 def maxUnfold : Nat := 8
@@ -1094,20 +1093,33 @@ where
       | some a => go a (c :: acc)
       | none => return acc
 
-/-- Whether `x` occurs in `e` outside of proofs. -/
-partial def occursOutsideProofs (x e : Expr) : MetaM Bool := do
-  if e == x then return true
-  if (e.find? (· == x)).isNone || (← isProof e) then return false
-  match e with
-  | .app f a => occursOutsideProofs x f <||> occursOutsideProofs x a
-  | .mdata _ b | .proj _ _ b => occursOutsideProofs x b
-  | .lam n t b bi | .forallE n t b bi =>
-    occursOutsideProofs x t <||>
-      withLocalDecl n bi t fun y => occursOutsideProofs x (b.instantiate1 y)
-  | .letE n t v b _ =>
-    occursOutsideProofs x t <||> occursOutsideProofs x v <||>
-      withLetDecl n t v fun y => occursOutsideProofs x (b.instantiate1 y)
-  | _ => return false
+/-- The factors of `e` as a composition `a₁ ≫ … ≫ aₙ`, up to associativity. -/
+partial def compFactors (e : Expr) : Array Expr :=
+  if isComp e then compFactors e.appFn!.appArg! ++ compFactors e.appArg! else #[e]
+
+/-- Whether `xs` occurs in `ys` as a contiguous subarray. -/
+def isInfix (xs ys : Array Expr) : Bool :=
+  (List.range (ys.size + 1 - xs.size)).any fun i => xs == ys.extract i (i + xs.size)
+
+/-- Whether `x` occurs in `e` outside of proofs, up to associativity of compositions: either as a
+subterm, or as consecutive factors `aᵢ ≫ … ≫ aⱼ` of a composition. -/
+partial def occursOutsideProofs (x e : Expr) : MetaM Bool :=
+  let xs := compFactors x
+  let p (e : Expr) := e == x || (xs.size > 1 && isComp e && isInfix xs (compFactors e))
+  go p e
+where
+  /-- `occursOutsideProofs`, with the test `p` for an occurrence. -/
+  go (p : Expr → Bool) (e : Expr) : MetaM Bool := do
+    if p e then return true
+    if (e.find? p).isNone || (← isProof e) then return false
+    match e with
+    | .app f a => go p f <||> go p a
+    | .mdata _ b | .proj _ _ b => go p b
+    | .lam n t b bi | .forallE n t b bi =>
+      go p t <||> withLocalDecl n bi t fun y => go p (b.instantiate1 y)
+    | .letE n t v b _ =>
+      go p t <||> go p v <||> withLetDecl n t v fun y => go p (b.instantiate1 y)
+    | _ => return false
 
 /-- Records the equation `lhs = rhs` (with proof `prf?`, or `rfl`), universally quantified over
 `args`, in `c.eqns`, without adding it to the environment. -/
@@ -1171,16 +1183,16 @@ partial def addLemmas (c : Ctx) (n : Node) : MetaM (Array Name) := do
       c.recs.modify (·.push
         { key := n.key, name := nm.toName, added, warning?, attrs := n.attrs,
           reqs := here.map (·.name) })
-    -- tautologies: `lhs = lhs`, and the η-expansion `x ≫ y = R.lift (x ≫ y ≫ p₁) …` (which would
-    -- also make `simp` loop), when the lemmas about `y ≫ pᵢ` are tautologies
+    -- generalized tautologies: the right-hand side still contains the left-hand side (up to
+    -- associativity), like the η-expansion `x ≫ y = R.lift (x ≫ y ≫ p₁) …` when the lemmas about
+    -- `y ≫ pᵢ` are tautologies. As `simp` lemmas, they would loop (with their `reassoc` versions).
     let rhs ← instantiateMVars rhs
-    let why? ← if rhs == (← instantiateMVars lhsAp) then
-        pure <| some m!"the right-hand side is the left-hand side{indentExpr lhsAp}"
-      else if let (true, some x) := (n.eta, n.lhsSelf?) then
-        if ← occursOutsideProofs x rhs then
-          pure <| some m!"the right-hand side{indentExpr rhs}\nis an η-expansion of the left-hand \
-            side{indentExpr lhsAp}"
-        else pure none
+    let lhs ← instantiateMVars lhsAp
+    let why? ← if rhs == lhs then
+        pure <| some m!"the right-hand side is the left-hand side{indentExpr lhs}"
+      else if ← occursOutsideProofs lhs rhs then
+        pure <| some m!"the right-hand side{indentExpr rhs}\ncontains the left-hand side\
+          {indentExpr lhs}"
       else pure none
     if let some why := why? then
       if n.add then
@@ -1300,8 +1312,7 @@ partial def addLemmas (c : Ctx) (n : Node) : MetaM (Array Name) := do
       rhs := f.beta #[rhsWhnf?.getD rhsAp], folded := f.beta #[foldedAp], args := newArgs,
       todo := if live then (wanted rel app key g.isDefault).1 else [], key, add := n.add && live,
       rules := n.rules ++ g.rules, pending := true, eta := !g.recurse, viaGen := true,
-      depth := n.depth + 1, attrs := g.attrs, self? := some (foldedAp, f, g.kind),
-      lhsSelf? := some lhsAp })
+      depth := n.depth + 1, attrs := g.attrs, self? := some (foldedAp, f, g.kind) })
   return nms
 
 /-- `simps!!` applied to the declaration `declName`: returns the generated lemmas, and the records
