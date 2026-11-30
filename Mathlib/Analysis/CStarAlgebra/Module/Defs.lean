@@ -17,7 +17,7 @@ import Mathlib.Tactic.NormNum.GCD
 /-!
 # Hilbert C⋆-modules
 
-A Hilbert C⋆-module is a complex module `E` together with a right `A`-module structure, where `A`
+A Hilbert C⋆-module is a complex module `E` together with a left `A`-module structure, where `A`
 is a C⋆-algebra, and with an `A`-valued inner product. This inner product satisfies the
 Cauchy-Schwarz inequality, and induces a norm that makes `E` a normed vector space over `ℂ`.
 
@@ -67,7 +67,7 @@ then an `InnerProductSpace` over `ℂ`.
 
 open scoped ComplexOrder RightActions
 
-/-- A *Hilbert C⋆-module* is a complex module `E` endowed with a right `A`-module structure
+/-- A *Hilbert C⋆-module* is a complex module `E` endowed with a left `A`-module structure
 (where `A` is typically a C⋆-algebra) and an inner product `⟪x, y⟫_A` which satisfies the
 following properties. -/
 class CStarModule (A E : Type*) [NonUnitalSemiring A] [StarRing A]
@@ -99,8 +99,10 @@ lemma inner_add_left {x y z : E} : ⟪x + y, z⟫ = ⟪x, z⟫ + ⟪y, z⟫ := b
   simp only [inner_add_right, star_add, star_inner]
 
 @[simp]
-lemma inner_op_smul_left {a : A} {x y : E} : ⟪a • x, y⟫ = ⟪x, y⟫ * star a := by
+lemma inner_smul_left {a : A} {x y : E} : ⟪a • x, y⟫ = ⟪x, y⟫ * star a := by
   rw [← star_inner]; simp
+
+@[deprecated (since := "2026-11-30")] alias inner_op_smul_left := inner_smul_left
 
 section StarModule
 
@@ -211,7 +213,7 @@ lemma inner_mul_inner_swap_le {x y : E} : ⟪x, y⟫ * ⟪y, x⟫ ≤ ‖x‖ ^ 
             _ = a * ⟪x, x⟫ * star a - ‖x‖ ^ 2 • (a * ⟪y, x⟫)
                   - ‖x‖ ^ 2 • (⟪x, y⟫ * star a) + ‖x‖ ^ 2 • (‖x‖ ^ 2 • ⟪y, y⟫) := by
                       simp only [inner_sub_right, inner_op_smul_right, inner_sub_left,
-                        inner_op_smul_left, inner_smul_left_real, mul_sub, mul_smul_comm,
+                        inner_smul_left, inner_smul_left_real, mul_sub, mul_smul_comm,
                         inner_smul_right_real, smul_sub, mul_assoc]
                       abel
             _ ≤ ‖x‖ ^ 2 • (a * star a) - ‖x‖ ^ 2 • (a * ⟪y, x⟫)
