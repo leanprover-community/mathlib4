@@ -306,7 +306,7 @@ theorem coe_nnDist (x y : α) : ↑(nnDist x y) = dist x y := rfl
 theorem eDist_nnDist (x y : α) : eDist x y = nnDist x y := by
   rw [eDist_dist, dist_nnDist, ENNReal.ofReal_coe_nnreal]
 
-@[deprecated (since := "2026-11-07")] alias eDist_nndist := eDist_nnDist
+@[deprecated (since := "2026-11-07")] alias edist_nndist := eDist_nnDist
 
 /-- Express `nnDist` in terms of `eDist` -/
 theorem nnDist_eDist (x y : α) : nnDist x y = (eDist x y).toNNReal := by

@@ -79,8 +79,10 @@ protected alias Connected.exists_walk_length_eq_edist := Connected.exists_walk_l
 theorem eDist_le (p : G.Walk u v) :
     G.eDist u v ≤ p.length :=
   sInf_le ⟨p, rfl⟩
+
 protected alias Walk.eDist_le := eDist_le
 
+@[deprecated (since := "2026-11-27")] alias edist_le := eDist_le
 @[deprecated (since := "2026-11-27")] protected alias Walk.edist_le := Walk.eDist_le
 
 @[simp]
