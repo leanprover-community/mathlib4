@@ -86,7 +86,7 @@ namespace Complex
 theorem linearIndependent_exp (u : ι → ℂ) (hu : ∀ i, IsAlgebraic ℚ (u i)) (u_inj : u.Injective) :
     LinearIndependent (integralClosure ℚ ℂ) fun i ↦ exp (u i) := by
   -- Start of proof of theorem 4.22 (Jacobson, p. 281).
-  refine linearIndependent_iff_finset_linearIndependent.mpr fun s ↦
+  refine linearIndependent_iff_linearIndepOn_finset.mpr fun s ↦
     Fintype.linearIndependent_iff.mpr fun v h ↦ ?_
   -- Assume v is not identically zero.
   by_contra v0
