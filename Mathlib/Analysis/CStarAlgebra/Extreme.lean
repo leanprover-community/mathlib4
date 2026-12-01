@@ -233,8 +233,9 @@ lemma CStarAlgebra.one_mem_extremePoints_unitClosedBall (A : Type*) [CStarAlgebr
   rw [← norm_eq_zero, ← sq_eq_zero_iff, ← IsSelfAdjoint.norm_mul_self (ℑ x).2, ← sq, norm_eq_zero]
   exact le_antisymm (by simpa using hx) (ℑ x).2.sq_nonneg
 
-lemma unitary_mem_extremePoints_unitClosedBall {A : Type*} [CStarAlgebra A] {u : A}
-    (hu : u ∈ unitary A) : u ∈ extremePoints ℝ (closedBall 0 1) := by
+lemma unitary_subset_extremePoints_unitClosedBall (A : Type*) [CStarAlgebra A] :
+    (unitary A : Set A) ⊆ extremePoints ℝ (closedBall 0 1) := by
+  intro u hu
   rw [← map_zero (Unitary.mulLeft ℝ A ⟨u, hu⟩), ← LinearIsometryEquiv.image_closedBall,
     ← image_extremePoints]
   exact ⟨1 , ⟨one_mem_extremePoints_unitClosedBall A, by simp⟩⟩
