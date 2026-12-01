@@ -29,7 +29,5 @@ noncomputable def commMonAlg : CommMonCat ⥤ CommBialgCat R where
   obj M := ↧R[M]
   map f := CommBialgCat.ofHom <| MonoidAlgebra.mapDomainBialgHom R f.hom
 
-set_option backward.isDefEq.respectTransparency false in
 instance commMonAlg.instFaithful [Nontrivial R] : (commMonAlg R).Faithful where
-  map_injective {G H} f g hfg := by
-    ext a; simpa [MonoidAlgebra.single_left_inj one_ne_zero] using congr($hfg <| .single a 1)
+  map_injective {G H} f g hfg := by ext a; simpa using congr($hfg <| .single a 1)
