@@ -864,13 +864,6 @@ lemma t₂ (k₁ k₂ k₃ : Λ) (h₁₂ : k₁ < k₂) (h₂₃ : k₂ ≤ k�
     trunc, ← Functor.map_comp,
     ← Functor.map_comp_assoc, ξObjIso, functor]
 
-lemma sq₂ (j' k l m : Λ)
-    (hjk : j' < k := by valid) (hkm : k ≤ m := by valid)
-    (hjl : j' ≤ l := by valid) (hlm : l < m := by valid) :
-    F.map (S.functor.map (homOfLE hjl)).left.hom ≫ S.ψ l m =
-    S.ψ j' k ≫ G.map (S.functor.map (homOfLE hkm)).left.hom := by
-  rw [← S.t₂, ← S.t₁]
-
 /-- Given `S : Seg κ Λ E`, bundle `i ↦ (F (S.ξ i) ⟶ G (S.ξ (succ i)))` as
 a natural transformation. -/
 @[simps]
