@@ -48,7 +48,7 @@ expected LHS and RHS to fill in arguments before solving for instance arguments.
 
 public meta section
 
-universe u
+universe u v
 
 namespace Mathlib.Tactic.TermCongr
 open Lean Elab Meta
@@ -467,6 +467,13 @@ private def getJointAppFns (e e' : Expr) : Expr × Expr :=
     | .app f _, .app f' _ => getJointAppFns f f'
     | _,        _         => (e, e')
 
+/-- Congruence lemma for dependent pi types with equal (not necessarily defeq) domains. -/
+theorem pi_congr' {α α' : Sort u} {β : α → Sort v} {β' : α' → Sort v}
+    (hα : α = α') (hβ : ∀ a a', HEq a a' → β a = β' a') :
+    ((a : α) → β a) = ((a' : α') → β' a') := by
+  cases hα
+  exact pi_congr fun a => hβ a a HEq.rfl
+
 /-- Monad for `mkCongrOfAux`, for caching `CongrResult`s. -/
 abbrev M := MonadCacheT (Expr × Expr) CongrResult MetaM
 
@@ -529,9 +536,7 @@ partial def mkCongrOfAux (depth : Nat) (mvarCounterSaved : Nat) (lhs rhs : Expr)
           return {lhs, rhs, pf? := none}
         else
           return CongrResult.mk' lhs rhs (← mkImpCongr (← resDom.eq) (← resBody.eq))
-      else
-        -- We do not yet support congruences in the binding domain for dependent pi types.
-        discard resDom.defeq
+      else if resDom.isRfl then
         withLocalDecl lhs.bindingName! lhs.bindingInfo! resDom.lhs fun x => do
           let lhsb := lhs.bindingBody!.instantiate1 x
           let rhsb := rhs.bindingBody!.instantiate1 x
@@ -543,6 +548,28 @@ partial def mkCongrOfAux (depth : Nat) (mvarCounterSaved : Nat) (lhs rhs : Expr)
           else
             let pf ← mkLambdaFVars #[x] (← resBody.eq)
             return CongrResult.mk' lhs rhs (← mkAppM ``pi_congr #[pf])
+      else
+        let domEq ← resDom.eq
+        let domLhs ← instantiateMVars resDom.lhs
+        let domRhs ← instantiateMVars resDom.rhs
+        withLocalDecl lhs.bindingName! lhs.bindingInfo! domLhs fun x =>
+        withLocalDecl rhs.bindingName! rhs.bindingInfo! domRhs fun x' => do
+          let heqTy ← mkHEq x x'
+          withLocalDeclD `hx heqTy fun hx => do
+            MonadCache.cache (x, x') (CongrResult.mk' x x' hx)
+            let lhsb := lhs.bindingBody!.instantiate1 x
+            let rhsb := rhs.bindingBody!.instantiate1 x'
+            let resBody ← mkCongrOfAux (depth + 1) mvarCounterSaved lhsb rhsb
+            let bodyEq ← resBody.eq
+            let bodyLhs ← instantiateMVars resBody.lhs
+            let bodyRhs ← instantiateMVars resBody.rhs
+            let lhs ← mkForallFVars #[x] bodyLhs
+            let rhs ← mkForallFVars #[x'] bodyRhs
+            let β ← mkLambdaFVars #[x] bodyLhs
+            let β' ← mkLambdaFVars #[x'] bodyRhs
+            let pf ← mkLambdaFVars #[x, x', hx] bodyEq
+            let congrPf ← mkAppOptM ``pi_congr' #[domLhs, domRhs, β, β', domEq, pf]
+            return CongrResult.mk' lhs rhs congrPf
     | .letE .., .letE .. =>
       trace[Elab.congr] "letE"
       -- Just zeta reduce for now. Could look at `Lean.Meta.Simp.simp.simpLet`
