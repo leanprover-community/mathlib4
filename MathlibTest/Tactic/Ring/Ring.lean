@@ -302,3 +302,32 @@ example (a b c d : ℝ) : a + -b + -c + -d = 0 := by
   ring_nf
   trace_state
   exact test_sorry
+
+/-!
+Regression tests for issue #44873: `ring` must not force the kernel to reduce closed `ℕ` terms
+(in particular in exponents) via instance-path mismatches.
+-/
+section ClosedNatTerms
+
+private def slow : ℕ → ℕ
+  | 0 => 1
+  | n + 1 => slow n + slow n
+
+private def big : ℕ := slow 30
+
+example : big = big := by ring
+example : big + big = 2 * big := by ring
+example {R : Type} [CommRing R] (x : R) : big • x = big • x := by ring
+example {R : Type} [CommRing R] (x : R) : x ^ big = x ^ big := by ring
+example {R : Type} [CommRing R] (x : R) : x ^ big * x ^ big = x ^ (2 * big) := by ring
+example {R : Type} [CommRing R] (x : R) : (x ^ big) ^ big = x ^ (big * big) := by ring
+example {R : Type} [CommRing R] : (0 : R) ^ (big + 1) = 0 := by ring
+example {R : Type} [CommRing R] (x y : R) : (x + y) ^ (2 * big) = ((x + y) ^ big) ^ 2 := by ring
+example {R : Type} [CommRing R] (x : R) : x ^ (big + big) = x ^ (2 * big) := by ring
+example {R : Type} [CommRing R] (x : R) : x ^ (big ^ 2) = x ^ (big * big) := by ring
+example {R : Type} [CommRing R] (x : R) :
+    x ^ (big ^ big) * x ^ (big ^ big) = x ^ (2 * big ^ big) := by ring
+example {K : Type} [Field K] (x : K) : (x ^ big)⁻¹ = x⁻¹ ^ big := by ring
+example (x : ℕ+) : x ^ big * x ^ big = x ^ (2 * big) := by ring
+
+end ClosedNatTerms

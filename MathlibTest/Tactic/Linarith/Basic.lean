@@ -880,3 +880,21 @@ end metavariables
 
 example {x y : ℤ} (h : x < y) {a b : Set Nat} (h' : ¬a ≤ b) : x < y := by
   linarith
+
+/-!
+Regression test for issue #44873: `linarith` certificates using `ring1` must not force the kernel
+to evaluate closed `ℕ` terms in exponents.
+-/
+section ClosedNatExponent
+
+private def slow : ℕ → ℕ
+  | 0 => 1
+  | n + 1 => slow n + slow n
+
+private def big : ℕ := slow 30
+
+example {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (E : K)
+    (h : 0 ≤ 2 ^ big * E) : 0 < 2 ^ big * E + 1 := by
+  linarith
+
+end ClosedNatExponent
