@@ -102,7 +102,7 @@ instance : Module ℂ (Complexification V) where
   one_smul _ := by ext <;> simp
   mul_smul _ _ _ := by ext <;> simp <;> module
   smul_zero _ := by ext <;> simp
-  smul_add _ _ _ := by ext <;> simp <;> grind
+  smul_add _ _ _ := by ext <;> simp <;> module
   add_smul _ _ _ := by ext <;> simp <;> module
   zero_smul _ := by ext <;> simp
 
