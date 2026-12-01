@@ -5,7 +5,7 @@ Authors: Pavel Zorin-Kranich
 -/
 module
 
-public import Mathlib.Order.Defs.OrderOnOrders
+public import Mathlib.Order.DiscreteOrder
 public import Mathlib.Topology.Order.OrderClosed
 
 /-!
@@ -16,13 +16,13 @@ public section
 
 namespace PartialOrder.DiscreteOrder
 
-variable {α : Type*} [PartialOrder α] [hd : PartialOrder.IsDiscreteOrder α]
+variable {α : Type*} [p : PartialOrder α] [hd : PartialOrder.IsDiscreteOrder α]
 
 /-- Principal upper sets in the discrete order are singletons. -/
 theorem Ici_eq_singleton (a : α) : Set.Ici a = {a} := by
   ext x
   rw [Set.mem_Ici, Set.mem_singleton_iff]
-  rw [hd.eq_bot]
+  rw [eq_bot (p := p)]
   exact eq_comm
 
 /-- Principal upper sets in the discrete order are singletons closed on a T₁ space. -/

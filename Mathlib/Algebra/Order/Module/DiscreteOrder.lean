@@ -16,20 +16,20 @@ public section
 
 namespace PartialOrder.DiscreteOrder
 
-variable {α : Type*} [PartialOrder α] [hd : PartialOrder.IsDiscreteOrder α]
+variable {α : Type*} [p : PartialOrder α] [hd : PartialOrder.IsDiscreteOrder α]
 
 /-- Scalar multiplication preserves the discrete order. -/
 instance posSMulMono (R : Type*) [Zero R] [Preorder R] [SMul R α] : PosSMulMono R α := by
   constructor
   intro a ha b1 b2 hb
-  rw [hd.eq_bot] at hb ⊢
+  rw [eq_bot (p := p)] at hb ⊢
   congr
 
 instance sMulPosMono (R : Type*) [Preorder R] [Monoid R] [AddMonoid α] [DistribMulAction R α] :
     SMulPosMono R α := by
   constructor
   intro b hb a1 a2 ha
-  rw [hd.eq_bot] at hb ⊢
+  rw [eq_bot (p := p)] at hb ⊢
   rw [← hb, smul_zero, smul_zero]
   congr
 
