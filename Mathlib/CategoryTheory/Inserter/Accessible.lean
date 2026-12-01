@@ -1127,7 +1127,7 @@ lemma exists_Δ_of_pentagon
     have : Small.{w} Λ := hΛ.small
     CategoryTheory.isClosedUnderColimitsOfShape_isCardinalPresentable K (by
       rwa [hasCardinalLT_arrow_iff_of_isThin _ κ (Cardinal.IsRegular.aleph0_le Fact.out)])
-  -- the map `colim_i (ψᵢ : F ξ_i ⟶ G ξᵢ₊₁)` identifies to a map `ψ : F (colim ξ) ⟶ G (colim ξ)`.
+  -- the map `colimᵢ (ψᵢ : F ξᵢ ⟶ G ξᵢ₊₁)` identifies to a map `ψ : F (colim ξ) ⟶ G (colim ξ)`.
   have : (succ_mono (α := Λ)).functor.Final :=
     (Monotone.final_functor_iff _).mpr fun j ↦ ⟨j, le_succ j⟩
   let ψ : F.obj (colimit S.functor).left.obj ⟶ G.obj (colimit S.functor).left.obj :=
