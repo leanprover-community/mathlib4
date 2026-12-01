@@ -186,8 +186,7 @@ lemma not_connected_sum [Nonempty V] [Nonempty W] : ¬(G ⊕g H).Connected := by
 
 lemma Reachable.sum_sup_edge (hv : G.Reachable v v') (hw : H.Reachable w w') :
     (G.sum H ⊔ edge (.inl v) (.inr w)).Reachable (.inl v') (.inr w') :=
-  (reachable_sup_edge_iff _).2 <| Or.inr <| Or.inl
-    ⟨hv.symm.map Embedding.sumInl.toHom, hw.map Embedding.sumInr.toHom⟩
+  (hv.symm.map Embedding.sumInl.toHom).sup_edge (hw.map Embedding.sumInr.toHom)
 
 lemma Preconnected.sum_sup_edge (hG : G.Preconnected) (hH : H.Preconnected) :
     (G.sum H ⊔ edge (.inl v) (.inr w)).Preconnected := by

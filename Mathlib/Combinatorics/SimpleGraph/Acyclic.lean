@@ -391,16 +391,12 @@ The reachability relation of a maximal acyclic subgraph agrees with that of the 
 lemma reachable_eq_of_maximal_isAcyclic (F : SimpleGraph V)
     (h : Maximal (fun H ↦ H ≤ G ∧ H.IsAcyclic) F) : F.Reachable = G.Reachable := by
   ext u v
-  refine ⟨.mono h.prop.left, fun ⟨p⟩ ↦ ?_⟩
-  by_contra
-  let s : F.ConnectedComponent := .mk _ u
-  have : v ∉ s := this ∘ s.reachable_of_mem_supp rfl
-  have : ∃ d ∈ p.darts, d.fst ∈ s ∧ d.snd ∉ s := p.exists_boundary_dart s rfl this
-  rcases this with ⟨⟨⟨u', v'⟩, huv⟩, _, hu, hv⟩
-  have : ¬F.Reachable v' u' := mt ConnectedComponent.sound <| s.mem_supp_iff u' |>.mp hu ▸ hv
-  suffices F ⊔ edge v' u' ≤ F by grind [Adj.reachable, sup_le_iff, le_iff_adj]
-  refine h.le_of_ge ⟨?_, h.prop.right.sup_edge_of_not_reachable this⟩ le_sup_left
-  grind [Maximal, sup_le, le_iff_adj, huv.symm]
+  refine ⟨.mono h.prop.left, fun huv ↦ ?_⟩
+  by_contra hn
+  obtain ⟨x, y, _, hxy, hsep⟩ := huv.exists_adj_of_not_reachable hn
+  have hlt := F.lt_sup_edge x y hxy.ne (fun a ↦ hsep a.reachable)
+  exact h.not_prop_of_gt hlt ⟨sup_le h.prop.1 ((edge_le_iff G).2 (.inr hxy)),
+    h.prop.2.sup_edge_of_not_reachable hsep⟩
 
 /-- A subgraph is maximal acyclic iff its reachability relation agrees with the larger graph. -/
 theorem maximal_isAcyclic_iff_reachable_eq {F : SimpleGraph V} (hle : F ≤ G) (hF : F.IsAcyclic) :
