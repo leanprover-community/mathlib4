@@ -5,10 +5,8 @@ Authors: Sébastien Gouëzel, Antoine Chambert-Loir, Anatole Dedecker
 -/
 module
 
-public import Mathlib.Topology.Semicontinuity.Defs
-public import Mathlib.Algebra.GroupWithZero.Indicator
-public import Mathlib.Topology.Piecewise
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+public import Mathlib.Topology.Semicontinuity.Defs
 
 /-!
 # Lower and Upper Semicontinuity
@@ -42,7 +40,7 @@ Similar results are stated and proved for upper semicontinuity.
 We also prove that a function is continuous if and only if it is both lower and upper
 semicontinuous.
 
-## Implementation details
+## Implementation notes
 
 All the nontrivial results for upper semicontinuous functions are deduced from the corresponding
 ones for lower semicontinuous functions using `OrderDual`.
@@ -51,7 +49,6 @@ ones for lower semicontinuous functions using `OrderDual`.
 
 * <https://en.wikipedia.org/wiki/Closed_convex_function>
 * <https://en.wikipedia.org/wiki/Semi-continuity>
-
 
 + lower and upper semicontinuity correspond to `r := (f · > ·)` and `r := (f · < ·)`;
 + lower and upper hemicontinuity correspond to `r := (fun x s ↦ IsOpen s ∧ ((f x) ∩ s).Nonempty)`
@@ -91,7 +88,7 @@ theorem LowerSemicontinuousOn.exists_isMinOn {s : Set α} (ne_s : s.Nonempty)
         principal_mono.mpr (inter_subset_inter_right _ (preimage_mono <| Iic_subset_Iic.mpr hxy)))
         (Std.Total.directed _)
     · intro x
-      have : (pure x : Filter α) ≤ φ (f x) := le_principal_iff.mpr ⟨x.2, le_refl (f x)⟩
+      have : (pure x : Filter α) ≤ φ (f x) := le_principal_iff.mpr ⟨x.property, le_refl (f x)⟩
       exact neBot_of_le this
   have hℱs : ℱ ≤ 𝓟 s :=
     iInf_le_of_le (Classical.choice inferInstance) (principal_mono.mpr inter_subset_left)
@@ -118,7 +115,6 @@ theorem LowerSemicontinuousOn.bddBelow_of_isCompact [Nonempty β] {s : Set α} (
 end
 
 /-! #### Indicators -/
-
 
 section
 
@@ -416,7 +412,6 @@ end
 
 /-! #### Addition -/
 
-
 section
 
 variable {ι : Type*} {γ : Type*} [AddCommMonoid γ] [LinearOrder γ] [IsOrderedAddMonoid γ]
@@ -700,7 +695,6 @@ end
 
 /-! #### Infinite sums -/
 
-
 section
 
 variable {ι : Type*}
@@ -708,7 +702,7 @@ variable {ι : Type*}
 theorem lowerSemicontinuousWithinAt_tsum {f : ι → α → ℝ≥0∞}
     (h : ∀ i, LowerSemicontinuousWithinAt (f i) s x) :
     LowerSemicontinuousWithinAt (fun x' => ∑' i, f i x') s x := by
-  simp_rw [ENNReal.tsum_eq_iSup_sum]
+  simp_rw [tsum_eq_iSup_sum]
   refine lowerSemicontinuousWithinAt_iSup fun b => ?_
   exact lowerSemicontinuousWithinAt_sum fun i _hi => h i
 
@@ -750,7 +744,6 @@ theorem UpperSemicontinuousOn.bddAbove_of_isCompact [Nonempty β] {s : Set α}
 end
 
 /-! #### Indicators -/
-
 
 section
 
@@ -941,12 +934,18 @@ theorem upperSemicontinuousWithinAt_inv_iff :
 alias ⟨_, LowerSemicontinuousWithinAt.inv⟩ := upperSemicontinuousWithinAt_inv_iff
 
 @[to_additive (attr := simp)]
-theorem lowerSemicontinuouAt_inv_iff :
+theorem lowerSemicontinuousAt_inv_iff :
     LowerSemicontinuousAt f⁻¹ a ↔ UpperSemicontinuousAt f a := by
   simp [← lowerSemicontinuousWithinAt_univ_iff, ← upperSemicontinuousWithinAt_univ_iff]
 
+@[deprecated (since := "2026-10-13")]
+alias lowerSemicontinuouAt_inv_iff := lowerSemicontinuousAt_inv_iff
+
+@[deprecated (since := "2026-10-13")]
+alias lowerSemicontinuouAt_neg_iff := lowerSemicontinuousAt_neg_iff
+
 @[to_additive]
-alias ⟨_, UpperSemicontinuousAt.inv⟩ := lowerSemicontinuouAt_inv_iff
+alias ⟨_, UpperSemicontinuousAt.inv⟩ := lowerSemicontinuousAt_inv_iff
 
 @[to_additive (attr := simp)]
 theorem upperSemicontinuousAt_inv_iff :
@@ -1035,7 +1034,6 @@ variable [Preorder β]
 end
 
 /-! #### Addition -/
-
 
 section
 
@@ -1176,7 +1174,6 @@ theorem UpperSemicontinuousOn.sup
 theorem UpperSemicontinuous.sup (hf : UpperSemicontinuous f) (hg : UpperSemicontinuous g) :
     UpperSemicontinuous fun x ↦ f x ⊔ g x :=
   LowerSemicontinuous.inf (β := βᵒᵈ) hf hg
-
 
 end
 

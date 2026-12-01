@@ -5,8 +5,7 @@ Authors: Johan Commelin, Simon Hudon
 -/
 module
 
-public import Batteries.Tactic.Alias
-public import Mathlib.Init
+import Mathlib.Init
 
 /-!
 # The Following Are Equivalent
@@ -16,7 +15,6 @@ This file allows to state that all propositions in a list are equivalent. It is 
 -/
 
 @[expose] public section
-
 
 namespace List
 

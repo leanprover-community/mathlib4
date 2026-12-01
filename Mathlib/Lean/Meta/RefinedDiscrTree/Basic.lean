@@ -5,6 +5,7 @@ Authors: Jovan Gerbscheid
 -/
 module
 
+public import Lean.Meta.Basic
 public import Mathlib.Init
 
 /-!
@@ -21,7 +22,6 @@ We define
 public section
 
 namespace Lean.Meta.RefinedDiscrTree
-
 
 /-- Discrimination tree key. -/
 inductive Key where

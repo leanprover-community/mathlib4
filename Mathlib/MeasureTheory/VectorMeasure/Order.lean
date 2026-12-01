@@ -8,7 +8,6 @@ module
 public import Mathlib.MeasureTheory.VectorMeasure.Operations
 
 /-!
-
 # Order structure on vector measures
 
 This file defines the pointwise order on vector measures, comparison after restriction to a set,
@@ -236,7 +235,6 @@ instance instAddLeftMono : AddLeftMono (VectorMeasure α M) :=
   ⟨fun _ _ _ h i hi => by simp only [_root_.add_apply]; grw [h i hi]⟩
 
 end
-
 
 end VectorMeasure
 

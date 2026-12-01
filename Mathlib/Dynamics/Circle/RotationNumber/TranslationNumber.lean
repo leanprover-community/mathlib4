@@ -165,7 +165,7 @@ theorem ext ⦃f g : CircleDeg1Lift⦄ (h : ∀ x, f x = g x) : f = g :=
 
 instance : Monoid CircleDeg1Lift where
   mul f g :=
-    { toOrderHom := f.1.comp g.1
+    { toOrderHom := f.toOrderHom.comp g.toOrderHom
       map_add_one' := fun x => by simp [map_add_one] }
   one := ⟨.id, fun _ => rfl⟩
   mul_one _ := rfl
@@ -249,7 +249,6 @@ theorem commute_iff_commute {f g : CircleDeg1Lift} : Commute f g ↔ Function.Co
 /-!
 ### Translate by a constant
 -/
-
 
 /-- The map `y ↦ x + y` as a `CircleDeg1Lift`. More precisely, we define a homomorphism from
 `Multiplicative ℝ` to `CircleDeg1Liftˣ`, so the translation by `x` is
@@ -345,7 +344,6 @@ theorem map_fract_sub_fract_eq (x : ℝ) : f (fract x) - fract x = f x - x := by
 /-!
 ### Pointwise order on circle maps
 -/
-
 
 /-- Monotone circle maps form a lattice with respect to the pointwise order -/
 noncomputable instance : Lattice CircleDeg1Lift where
@@ -491,7 +489,6 @@ For `≤`, `≥`, and `=` we formulate both `of` (implication) and `iff` version
 work for `n = 0`. For `<` and `>` we formulate only `iff` versions.
 -/
 
-
 theorem iterate_le_of_map_le_add_int {x : ℝ} {m : ℤ} (h : f x ≤ x + m) (n : ℕ) :
     f^[n] x ≤ x + n * m := by
   simpa only [nsmul_eq_mul, add_right_iterate] using
@@ -601,7 +598,7 @@ theorem tendsto_translationNumber_of_dist_bounded_aux (x : ℕ → ℝ) (C : ℝ
   · exact fun n => C / 2 ^ n
   · intro n
     have : 0 < (2 ^ n : ℝ) := pow_pos zero_lt_two _
-    convert! (div_le_div_iff_of_pos_right this).2 (H (2 ^ n)) using 1
+    convert (div_le_div_iff_of_pos_right this).2 (H (2 ^ n)) using 1
     rw [transnumAuxSeq, Real.dist_eq, ← sub_div, abs_div, abs_of_pos this, Real.dist_eq]
   · exact mul_zero C ▸ tendsto_const_nhds.mul <| tendsto_inv_atTop_zero.comp <|
       tendsto_pow_atTop_atTop_of_one_lt one_lt_two

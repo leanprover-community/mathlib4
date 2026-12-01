@@ -8,7 +8,12 @@ module
 public import Mathlib.Algebra.Group.Pi.Lemmas
 public import Mathlib.Algebra.GroupWithZero.Pi
 public import Mathlib.Algebra.Ring.CompTypeclasses
-public import Mathlib.Algebra.Ring.Hom.Defs
+
+import Mathlib.Data.Int.Cast.Pi
+import Mathlib.Data.Nat.Cast.Pi
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Pi instances for ring
@@ -31,6 +36,14 @@ variable {f : I → Type v}
 
 variable (i : I)
 
+instance leftDistribClass [∀ i, Mul (f i)] [∀ i, Add (f i)] [∀ i, LeftDistribClass (f i)] :
+    LeftDistribClass (∀ i : I, f i) where
+  left_distrib _ _ _ := funext fun _ ↦ left_distrib _ _ _
+
+instance rightDistribClass [∀ i, Mul (f i)] [∀ i, Add (f i)] [∀ i, RightDistribClass (f i)] :
+    RightDistribClass (∀ i : I, f i) where
+  right_distrib _ _ _ := funext fun _ ↦ right_distrib _ _ _
+
 instance distrib [∀ i, Distrib <| f i] : Distrib (∀ i : I, f i) where
   left_distrib := by intros; ext; exact mul_add _ _ _
   right_distrib := by intros; ext; exact add_mul _ _ _
@@ -40,14 +53,18 @@ instance hasDistribNeg [∀ i, Mul (f i)] [∀ i, HasDistribNeg (f i)] : HasDist
   mul_neg _ _ := funext fun _ ↦ mul_neg _ _
 
 instance addMonoidWithOne [∀ i, AddMonoidWithOne (f i)] : AddMonoidWithOne (∀ i, f i) where
-  natCast n _ := n
+  __ := instNatCast
   natCast_zero := funext fun _ ↦ AddMonoidWithOne.natCast_zero
   natCast_succ n := funext fun _ ↦ AddMonoidWithOne.natCast_succ n
+
+instance addCommMonoidWithOne [∀ i, AddCommMonoidWithOne (f i)] :
+    AddCommMonoidWithOne (∀ i, f i) :=
+  { Pi.addMonoidWithOne, Pi.addCommMonoid with }
 
 instance addGroupWithOne [∀ i, AddGroupWithOne (f i)] : AddGroupWithOne (∀ i, f i) where
   __ := addGroup
   __ := addMonoidWithOne
-  intCast n _ := n
+  __ := instIntCast
   intCast_ofNat n := funext fun _ ↦ AddGroupWithOne.intCast_ofNat n
   intCast_negSucc n := funext fun _ ↦ AddGroupWithOne.intCast_negSucc n
 
@@ -59,11 +76,19 @@ instance nonUnitalNonAssocSemiring [∀ i, NonUnitalNonAssocSemiring <| f i] :
     NonUnitalNonAssocSemiring (∀ i : I, f i) :=
   { Pi.distrib, Pi.addCommMonoid, Pi.mulZeroClass with }
 
+instance nonUnitalNonAssocCommSemiring [∀ i, NonUnitalNonAssocCommSemiring <| f i] :
+    NonUnitalNonAssocCommSemiring (∀ i : I, f i) :=
+  { Pi.nonUnitalNonAssocSemiring, Pi.commMagma with }
+
 instance nonUnitalSemiring [∀ i, NonUnitalSemiring <| f i] : NonUnitalSemiring (∀ i : I, f i) :=
   { Pi.nonUnitalNonAssocSemiring, Pi.semigroupWithZero with }
 
 instance nonAssocSemiring [∀ i, NonAssocSemiring <| f i] : NonAssocSemiring (∀ i : I, f i) :=
   { Pi.nonUnitalNonAssocSemiring, Pi.mulZeroOneClass, Pi.addMonoidWithOne with }
+
+instance nonAssocCommSemiring [∀ i, NonAssocCommSemiring <| f i] :
+    NonAssocCommSemiring (∀ i : I, f i) :=
+  { Pi.nonAssocSemiring, Pi.nonUnitalNonAssocCommSemiring with }
 
 instance semiring [∀ i, Semiring <| f i] : Semiring (∀ i : I, f i) :=
   { Pi.nonUnitalSemiring, Pi.nonAssocSemiring, Pi.monoidWithZero with }
@@ -79,11 +104,18 @@ instance nonUnitalNonAssocRing [∀ i, NonUnitalNonAssocRing <| f i] :
     NonUnitalNonAssocRing (∀ i : I, f i) :=
   { Pi.addCommGroup, Pi.nonUnitalNonAssocSemiring with }
 
+instance nonUnitalNonAssocCommRing [∀ i, NonUnitalNonAssocCommRing <| f i] :
+    NonUnitalNonAssocCommRing (∀ i : I, f i) :=
+  { Pi.nonUnitalNonAssocRing, Pi.commMagma with }
+
 instance nonUnitalRing [∀ i, NonUnitalRing <| f i] : NonUnitalRing (∀ i : I, f i) :=
   { Pi.nonUnitalNonAssocRing, Pi.nonUnitalSemiring with }
 
 instance nonAssocRing [∀ i, NonAssocRing <| f i] : NonAssocRing (∀ i : I, f i) :=
   { Pi.nonUnitalNonAssocRing, Pi.nonAssocSemiring, Pi.addGroupWithOne with }
+
+instance nonAssocCommRing [∀ i, NonAssocCommRing <| f i] : NonAssocCommRing (∀ i : I, f i) :=
+  { Pi.nonAssocRing, Pi.nonUnitalNonAssocCommRing with }
 
 instance ring [∀ i, Ring <| f i] : Ring (∀ i : I, f i) :=
   { Pi.semiring, Pi.addCommGroup, Pi.addGroupWithOne with }

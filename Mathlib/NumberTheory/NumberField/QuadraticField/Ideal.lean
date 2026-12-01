@@ -91,7 +91,7 @@ theorem inertiaDeg_of_not_isSquare (P : Ideal (𝓞 K)) [P.IsPrime] [P.LiesOver 
       normalizedFactors_quadratic_of_not_isSquare_discrim one_ne_zero
       (by rwa [discrim_minpoly_integralGen])]
     simp
-  have h₂ := (primesOverSpanEquivMonicFactorsMod h₀ 𝓟).2
+  have h₂ := (primesOverSpanEquivMonicFactorsMod h₀ 𝓟).prop
   simp only [h₁, Finset.mem_singleton] at h₂
   rw [inertiaDeg_primesOverSpanEquivMonicFactorsMod_apply h₀ 𝓟, h₂,
     Polynomial.Monic.natDegree_map (monic_minpoly_integralGen K)]
@@ -170,7 +170,7 @@ theorem ncard_primesOver_of_isSquare : (𝒑.primesOver (𝓞 K)).ncard = 2 := b
     ← C_eq_intCast, sub_eq_add_neg, sub_eq_add_neg, ← neg_mul, ← map_neg, ← map_neg,
     normalizedFactors_quadratic_of_discrim_eq_sq one_ne_zero h₀, Multiset.insert_eq_cons,
     Multiset.toFinset_cons, Multiset.toFinset_singleton, Finset.card_pair]
-  rw [ne_eq, sub_right_inj, C_inj, mul_one, div_left_inj' two_ne_zero, sub_eq_add_neg,
+  rw [ne_eq, sub_right_inj, C_inj, mul_one, div_left_inj₀ two_ne_zero, sub_eq_add_neg,
     add_right_inj]
   refine fun h ↦ hnd ?_
   rw [eq_comm, Ring.eq_self_iff_eq_zero_of_char_ne_two (by rwa [ZMod.ringChar_zmod_n])] at h
@@ -221,7 +221,7 @@ theorem inertiaDeg_two_of_discr_emod_eight_five
     exact Polynomial.irreducible_of_degree_le_three_of_not_isRoot (by simp [hd])
       (by simp [IsRoot.def])
   let 𝓟 : (span {(2 : ℤ)}).primesOver (𝓞 K) := ⟨P, ⟨inferInstance, inferInstance⟩⟩
-  have h₂ := (primesOverSpanEquivMonicFactorsMod h₁ 𝓟).2
+  have h₂ := (primesOverSpanEquivMonicFactorsMod h₁ 𝓟).prop
   simp only [h₄, Finset.mem_singleton] at h₂
   rw [inertiaDeg_primesOverSpanEquivMonicFactorsMod_apply h₁ 𝓟, h₂, hd]
 

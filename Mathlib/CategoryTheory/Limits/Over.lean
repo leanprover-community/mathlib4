@@ -7,7 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Comma
 public import Mathlib.CategoryTheory.Limits.ConeCategory
-public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Limits and colimits in the over and under categories
@@ -21,7 +23,6 @@ Note that the folder `CategoryTheory.Limits.Shapes.Constructions.Over` further s
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -108,6 +109,9 @@ instance hasLimit_of_hasLimit_comp_forget (F : J ⥤ Under X) [i : HasLimit (F �
   StructuredArrow.hasLimit (i₁ := i)
 
 instance [HasLimitsOfShape J C] : HasLimitsOfShape J (Under X) where
+
+instance [HasFiniteLimits C] : HasFiniteLimits (Under X) where
+  out _ _ _ := inferInstance
 
 instance [HasLimits C] : HasLimits (Under X) :=
   ⟨inferInstance⟩

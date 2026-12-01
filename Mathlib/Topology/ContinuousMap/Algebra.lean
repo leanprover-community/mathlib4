@@ -9,7 +9,6 @@ public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
-public import Mathlib.Topology.Algebra.Ring.Basic
 public import Mathlib.Topology.UniformSpace.CompactConvergence
 
 /-!
@@ -220,7 +219,6 @@ In this section we show that continuous functions valued in a topological group 
 the structure of a group.
 -/
 
-
 section Subtype
 
 /-- The `Submonoid` of continuous maps `α → β`. -/
@@ -390,7 +388,6 @@ In this section we show that continuous functions valued in a topological semiri
 the structure of a ring.
 -/
 
-
 section Subtype
 
 /-- The subsemiring of continuous maps `α → β`. -/
@@ -500,7 +497,6 @@ In this section we show that continuous functions valued in a topological module
 topological semiring `R` inherit the structure of a module.
 -/
 
-
 section Subtype
 
 variable (α : Type*) [TopologicalSpace α]
@@ -588,6 +584,7 @@ instance module : Module R C(α, M) := fast_instance%
 
 variable (R)
 
+set_option fun_prop.projDefaultTransparency true in
 /-- Composition on the left by a continuous linear map, as a `ContinuousLinearMap`.
 Similar to `LinearMap.compLeft`. -/
 @[simps]
@@ -645,7 +642,6 @@ section AlgebraStructure
 In this section we show that continuous functions valued in a topological algebra `A` over a ring
 `R` inherit the structure of an algebra. Note that the hypothesis that `A` is a topological algebra
 is obtained by requiring that `A` be both a `ContinuousSMul` and a `IsTopologicalSemiring`. -/
-
 
 section Subtype
 
@@ -734,7 +730,8 @@ theorem Subalgebra.separatesPoints_monotone :
   exact ⟨_, ⟨f, ⟨r m, rfl⟩⟩, w⟩
 
 @[simp]
-theorem algebraMap_apply (k : R) (a : α) : algebraMap R C(α, A) k a = k • (1 : A) := by
+protected theorem ContinuousMap.algebraMap_apply (k : R) (a : α) :
+    algebraMap R C(α, A) k a = k • (1 : A) := by
   rw [Algebra.algebraMap_eq_smul_one]
   rfl
 
@@ -792,7 +789,7 @@ instance ContinuousMap.subsingleton_subalgebra (α : Type*) [TopologicalSpace α
       ext f
       have h : f = algebraMap R C(α, R) (f default) := by
         ext x'
-        simp only [mul_one, smul_eq_mul, algebraMap_apply]
+        simp only [mul_one, smul_eq_mul, ContinuousMap.algebraMap_apply]
         congr
         simp [eq_iff_true_of_subsingleton]
       rw [h]
@@ -816,7 +813,7 @@ variable
   {M : Type*} [TopologicalSpace M] [AddCommMonoid M] [Module R M] [ContinuousSMul R M]
 
 instance instSMul' : SMul C(α, R) C(α, M) :=
-  ⟨fun f g => ⟨fun x => f x • g x, Continuous.smul f.2 g.2⟩⟩
+  ⟨fun f g => ⟨fun x => f x • g x, by fun_prop⟩⟩
 
 /-- Coercion to a function for a scalar-valued continuous map multiplying a vector-valued one
 (as opposed to `ContinuousMap.coe_smul` which is multiplication by a constant scalar). -/
@@ -886,13 +883,13 @@ lemma curry_inv_apply [Inv Z] [ContinuousInv Z] (f : C(X × Y, Z)) (x : X) :
     (f⁻¹).curry x = (f.curry x)⁻¹ :=
   rfl
 
-@[to_additive (attr := simp)]
+@[to_additive, simp]
 lemma curry_pow_apply [Monoid Z] [ContinuousMul Z]
     (f : C(X × Y, Z)) (n : ℕ) (x : X) :
     (f ^ n).curry x = (f.curry x) ^ n :=
   rfl
 
-@[to_additive (attr := simp)]
+@[to_additive, simp]
 lemma curry_zpow_apply [Group Z] [IsTopologicalGroup Z]
     (f : C(X × Y, Z)) (n : ℤ) (x : X) :
     (f ^ n).curry x = (f.curry x) ^ n :=

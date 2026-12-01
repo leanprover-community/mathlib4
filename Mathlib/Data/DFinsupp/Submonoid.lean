@@ -5,10 +5,14 @@ Authors: Johannes Hölzl, Kenny Lau
 -/
 module
 
-public import Mathlib.Algebra.Group.Submonoid.BigOperators
 public import Mathlib.Algebra.Group.Submonoid.Membership
 public import Mathlib.Data.DFinsupp.BigOperators
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+
+import Mathlib.Algebra.Group.Submonoid.BigOperators
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # `DFinsupp` and submonoids
@@ -24,7 +28,6 @@ This file mainly concerns the interaction between submonoids and products/sums o
 -/
 
 public section
-
 
 universe u u₁ u₂ v v₁ v₂ v₃ w x y l
 

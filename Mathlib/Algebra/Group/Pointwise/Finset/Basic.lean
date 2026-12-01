@@ -309,7 +309,6 @@ open scoped Pointwise
 
 /-! ### Finset addition/multiplication -/
 
-
 section Mul
 
 variable [DecidableEq α] [Mul α] [Mul β] [FunLike F α β] [MulHomClass F α β]
@@ -952,7 +951,7 @@ theorem coe_zpow (s : Finset α) : ∀ n : ℤ, ↑(s ^ n) = (s : Set α) ^ n
   | Int.ofNat _ => coe_pow _ _
   | Int.negSucc n => by
     refine (coe_inv _).trans ?_
-    exact congr_arg Inv.inv (coe_pow _ _)
+    congrm $(coe_pow ..)⁻¹
 
 @[to_additive]
 protected theorem mul_eq_one_iff : s * t = 1 ↔ ∃ a b, s = {a} ∧ t = {b} ∧ a * b = 1 := by
@@ -1026,7 +1025,6 @@ variable [Group α] [DivisionMonoid β] [FunLike F α β] [MonoidHomClass F α �
 variable (f : F) {s t : Finset α} {a b : α}
 
 /-! Note that `Finset` is not a `Group` because `s / s ≠ 1` in general. -/
-
 
 @[to_additive (attr := simp)]
 theorem one_mem_div_iff : (1 : α) ∈ s / t ↔ ¬Disjoint s t := by

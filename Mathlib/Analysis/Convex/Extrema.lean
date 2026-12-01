@@ -7,8 +7,11 @@ module
 
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Topology.Algebra.Affine
-public import Mathlib.Topology.Order.LocalExtr
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Topology.Order.LocalExtr
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Minima and maxima of convex functions
@@ -18,7 +21,6 @@ a global minimum, and likewise for concave functions.
 -/
 
 public section
-
 
 variable {E β : Type*} [AddCommGroup E] [TopologicalSpace E] [Module ℝ E] [IsTopologicalAddGroup E]
   [ContinuousSMul ℝ E] [AddCommGroup β] [PartialOrder β] [IsOrderedAddMonoid β]

@@ -57,8 +57,8 @@ variable (R : Type*) [CommRing R]
 def submoduleZ : Submodule R (R × R) where
   carrier := {zz | zz.1 = zz.2}
   zero_mem' := rfl
-  add_mem' := @fun _ _ ha hb => congr_arg₂ (· + ·) ha hb
-  smul_mem' a _ hb := congr_arg (a * ·) hb
+  add_mem' ha hb := congr($ha + $hb)
+  smul_mem' a _ hb := congr(a * $hb)
 
 instance [Fintype R] [DecidableEq R] : Fintype (submoduleZ R) :=
   inferInstanceAs (Fintype {zz : R × R // zz.1 = zz.2})
@@ -138,7 +138,6 @@ theorem I_isHomogeneous : Ideal.IsHomogeneous (grading R) I := by
   refine ⟨{⟨(2, 2), ⟨0, rfl⟩⟩}, ?_⟩
   rw [Set.image_singleton]
   rfl
-
 
 theorem homogeneous_mem_or_mem : ∀ {x y : R × R},
     SetLike.IsHomogeneousElem (grading R) x → SetLike.IsHomogeneousElem (grading R) y →
