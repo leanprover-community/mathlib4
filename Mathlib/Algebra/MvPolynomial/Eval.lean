@@ -430,7 +430,7 @@ theorem map_rightInverse {f : R →+* S₁} {g : S₁ →+* R} (hf : Function.Ri
 @[simp]
 theorem eval_map (f : R →+* S₁) (g : σ → S₁) (p : MvPolynomial σ R) :
     eval g (map f p) = eval₂ f g p := by
-  apply MvPolynomial.induction_on p <;> · simp +contextual
+  apply MvPolynomial.induction_on p <;> simp +contextual
 
 @[simp]
 theorem eval_comp_map (f : R →+* S₁) (g : σ → S₁) :
@@ -566,7 +566,6 @@ end Map
 section Aeval
 
 /-! ### The algebra of multivariate polynomials -/
-
 
 variable [Algebra R S₁] [CommSemiring S₂]
 variable (f : σ → S₁)

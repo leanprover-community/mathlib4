@@ -5,7 +5,7 @@ Authors: Michael Rothgang
 -/
 module
 
-public meta import Batteries.Tactic.Lint.Basic
+public meta import Batteries.Linter.Basic
 public meta import Lean.Elab.Command
 public meta import Lean.Parser.Module
 -- Import this linter explicitly to ensure that
@@ -16,7 +16,7 @@ public import Mathlib.Tactic.DeclarationNames
 meta import Lean.Parser.Command
 
 /-!
-## Style linters
+# Style linters
 
 This file contain linters about stylistic aspects: these are only about coding style,
 but do not affect correctness nor global coherence of mathlib.
@@ -121,7 +121,7 @@ initialize addLinter setOptionLinter
 end Style.setOption
 
 /-!
-# The "missing end" linter
+### The "missing end" linter
 
 The "missing end" linter emits a warning on non-closed `section`s and `namespace`s.
 It allows the "outermost" `noncomputable section` to be left open (whether or not it is named).
@@ -166,7 +166,6 @@ def missingEndLinter : ModuleLinter where run _ := do
 initialize addModuleLinter missingEndLinter
 
 end Style.missingEnd
-
 
 /-!
 ### The "longFile" linter
@@ -384,10 +383,10 @@ public def isBadNameWithUnderscore (name : Name) : Bool := Id.run do
   if declName.toString.contains "_" then return true
   else return false
 
-open Batteries.Tactic.Lint in
+open Batteries.Linter in
 /-- Linter that checks for definitions whose name contains an underscore:
 such names violate the naming convention. -/
-@[env_linter] public def defsWithUnderscore : Batteries.Tactic.Lint.Linter where
+@[env_linter] public def defsWithUnderscore : Batteries.Linter where
   noErrorsFound := "no definitions with an underscore in their name found."
   errorsFound := "FOUND definitions with an underscore in their name."
   test declName := do
