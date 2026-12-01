@@ -390,11 +390,12 @@ theorem Submodule.IsPrincipal.of_comap (f : M →ₗ[R] N) (hf : Function.Surjec
   rw [← Submodule.map_comap_eq_of_surjective hf S]
   exact hI.map f
 
-theorem Submodule.IsPrincipal.map_ringHom (f : R →+* S) {I : Ideal R}
-    (hI : IsPrincipal I) : IsPrincipal (Ideal.map f I) :=
-  ⟨⟨f (IsPrincipal.generator I), by
-      rw [Ideal.submodule_span_eq, ← Set.image_singleton, ← Ideal.map_span,
-      Ideal.span_singleton_generator]⟩⟩
+theorem Submodule.IsPrincipal.map_ringHom (f : F) {I : Ideal R}
+    (hI : IsPrincipal I) : IsPrincipal (Ideal.map f I) := by
+  use f (IsPrincipal.generator I)
+  have : (f : R → S) = RingHomClass.toRingHom f := by simp
+  rw [Ideal.submodule_span_eq, ← Set.image_singleton, this, ← Ideal.map_span,
+      Ideal.span_singleton_generator]
 
 theorem Ideal.IsPrincipal.of_comap (f : R →+* S) (hf : Function.Surjective f) (I : Ideal S)
     [hI : IsPrincipal (I.comap f)] : IsPrincipal I := by
@@ -402,9 +403,9 @@ theorem Ideal.IsPrincipal.of_comap (f : R →+* S) (hf : Function.Surjective f) 
   exact hI.map_ringHom f
 
 /-- The surjective image of a principal ideal ring is again a principal ideal ring. -/
-theorem IsPrincipalIdealRing.of_surjective [IsPrincipalIdealRing R] (f : R →+* S)
+theorem IsPrincipalIdealRing.of_surjective [IsPrincipalIdealRing R] (f : F)
     (hf : Function.Surjective f) : IsPrincipalIdealRing S :=
-  ⟨fun I => Ideal.IsPrincipal.of_comap f hf I⟩
+  ⟨fun I => Ideal.IsPrincipal.of_comap (RingHomClass.toRingHom f) hf I⟩
 
 theorem isPrincipalIdealRing_prod_iff :
     IsPrincipalIdealRing (R × S) ↔ IsPrincipalIdealRing R ∧ IsPrincipalIdealRing S where
