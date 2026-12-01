@@ -52,8 +52,6 @@ theorem exists_cof_eq : ∃ s : Set α, IsCofinal s ∧ #s = cof α := by
   obtain ⟨s, hs⟩ := ciInf_mem fun s : {s : Set α // IsCofinal s} ↦ #s
   exact ⟨s.val, s.property, hs⟩
 
-@[deprecated (since := "2026-05-25")] alias cof_eq := exists_cof_eq
-
 variable (α) in
 theorem cof_le_cardinalMk : cof α ≤ #α :=
   cof_le .univ |>.trans_eq mk_univ

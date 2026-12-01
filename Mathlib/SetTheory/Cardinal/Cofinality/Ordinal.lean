@@ -105,10 +105,6 @@ theorem cof_add_one (o) : cof (o + 1) = 1 :=
 theorem cof_one : cof 1 = 1 := by
   simpa using cof_add_one 0
 
-@[deprecated cof_add_one +typeChanged (since := "2026-05-25")]
-theorem cof_succ (o) : cof (succ o) = 1 :=
-  cof_add_one o
-
 theorem one_lt_cof_iff {o : Ordinal} : 1 < cof o ↔ IsSuccLimit o := by
   rw [← not_iff_not, not_lt, Cardinal.le_one_iff, isSuccLimit_iff,
     not_and_or, not_ne_iff, not_isSuccPrelimit_iff_mem_range_succ, cof_eq_zero, cof_eq_one_iff]
@@ -148,8 +144,6 @@ theorem exists_ord_cof_eq [LinearOrder α] [WellFoundedLT α] :
     · simp_all [Subtype.coe_inj]
     · obtain ⟨x, z, hz, rfl⟩ := x
       exact (hz _ hxy').asymm hxy
-
-@[deprecated (since := "2026-05-25")] alias ord_cof_eq := exists_ord_cof_eq
 
 /-- Every cofinal set has a cofinal subset of order type `(cof α).ord`. -/
 theorem exists_ord_cof_eq_of_isCofinal [LinearOrder α] [WellFoundedLT α]
