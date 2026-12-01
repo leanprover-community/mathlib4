@@ -187,7 +187,7 @@ def Aggregator.write (cfg : Config)
         Could not parse the header of `{agg.name}`:\n  {err}\n\
         Fix or delete the file, then re-run `mk_all`\
         {if agg.needsModule then "" else
-          " (with `--module` if you want the aggregator to be a `module` file)"}."
+          " (with `--module` if you want the aggregator file to use the module system)"}."
     else
       pure <| some (existingContent, s)
   -- If `--module` was passed explicitly, honor it. If the library requires the module system,
