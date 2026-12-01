@@ -83,15 +83,7 @@ theorem nonempty_homeomorph (K : ConvexBody E) (L : ConvexBody F)
   exact ⟨e₁.symm.trans <| (φ.image _).trans <| (ψ.image K'').trans <|
     (Homeomorph.setCongr hψ).trans e₂⟩
 
-/-- The closed unit ball, as a convex body. -/
-private def unitClosedBall : ConvexBody F :=
-  ⟨closedBall 0 1, convex_closedBall 0 1, isCompact_closedBall 0 1,
-    ⟨0, mem_closedBall_self zero_le_one⟩⟩
-
-private theorem coe_unitClosedBall : ((unitClosedBall : ConvexBody F) : Set F) = closedBall 0 1 :=
-  rfl
-
-private theorem finrank_vectorSpan_unitClosedBall :
+theorem finrank_vectorSpan_unitClosedBall :
     finrank ℝ (vectorSpan ℝ ((unitClosedBall : ConvexBody F) : Set F)) = finrank ℝ F := by
   have : affineSpan ℝ (closedBall (0 : F) 1) = ⊤ :=
     (convex_closedBall 0 1).interior_nonempty_iff_affineSpan_eq_top.1

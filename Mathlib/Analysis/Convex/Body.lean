@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
 /-!
@@ -222,6 +223,16 @@ theorem iInter_smul_eq_self [T2Space V] {u : ℕ → ℝ≥0} (K : ConvexBody V)
     gcongr; exact hC_bdd _ hyK
   · refine Set.mem_iInter.mpr (fun n => Convex.mem_smul_of_zero_mem K.convex h_zero h ?_)
     exact le_add_of_nonneg_right (by positivity)
+
+/-- The closed unit ball of a proper real seminormed space, as a convex body. -/
+@[expose] def unitClosedBall [ProperSpace V] : ConvexBody V :=
+  ⟨Metric.closedBall 0 1, convex_closedBall 0 1, isCompact_closedBall 0 1,
+    ⟨0, Metric.mem_closedBall_self zero_le_one⟩⟩
+
+@[simp, norm_cast]
+theorem coe_unitClosedBall [ProperSpace V] :
+    ((unitClosedBall : ConvexBody V) : Set V) = Metric.closedBall 0 1 :=
+  rfl
 
 end SeminormedAddCommGroup
 
