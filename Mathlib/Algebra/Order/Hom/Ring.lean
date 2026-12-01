@@ -51,12 +51,13 @@ you should parametrize over `(F : Type*) [OrderRingHomClass F α β] (f : F)`.
 
 When you extend this structure, make sure to extend `OrderRingHomClass`. -/
 structure OrderRingHom (α β : Type*) [NonAssocSemiring α] [Preorder α] [NonAssocSemiring β]
-  [Preorder β] extends α →+* β where
-  /-- The proposition that the function preserves the order. -/
-  monotone' : Monotone toFun
+  [Preorder β] extends α →+* β, α →o β where
 
 /-- Reinterpret an ordered ring homomorphism as a ring homomorphism. -/
 add_decl_doc OrderRingHom.toRingHom
+
+/-- Reinterpret an ordered ring homomorphism as an order homomorphism. -/
+add_decl_doc OrderRingHom.toOrderHom
 
 @[inherit_doc]
 infixl:25 " →+*o " => OrderRingHom

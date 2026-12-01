@@ -501,6 +501,12 @@ lemma subtypeVal_coe {P : β → Prop}
     (Psup : ∀ ⦃x y⦄, P x → P y → P (x ⊔ y)) (Pinf : ∀ ⦃x y⦄, P x → P y → P (x ⊓ y)) :
     ⇑(subtypeVal Psup Pinf) = Subtype.val := rfl
 
+/-- Reinterpret a `LatticeHom` as an `OrderHom`. -/
+def toOrderHom (f : LatticeHom α β) : α →o β := .ofClass f
+
+@[simp]
+lemma coe_toOrderHom (f : LatticeHom α β) : ⇑f.toOrderHom = f := rfl
+
 end LatticeHom
 
 namespace OrderHomClass
