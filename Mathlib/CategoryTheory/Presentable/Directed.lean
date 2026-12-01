@@ -517,19 +517,13 @@ instance exists_cardinal_directed.countable_diagramWithUniqueTerminal
   have : Countable (Arrow J) :=
     Function.Injective.countable
       (f := fun f : Arrow J ↦ (⟨(f.left, f.right), f.hom⟩ : Σ p : J × J, p.1 ⟶ p.2))
-      (by
-        rintro ⟨i₁, j₁, f₁⟩ ⟨i₂, j₂, f₂⟩ h
-        simp only [Sigma.mk.injEq, Prod.mk.injEq] at h
-        obtain ⟨⟨rfl, rfl⟩, h⟩ := h
-        rw [heq_eq_eq] at h
-        subst h
-        rfl)
+      fun ⟨_, _, _⟩ ⟨_, _, _⟩ h ↦ by cases h; rfl
   refine Function.Injective.countable
     (f := fun D : exists_cardinal_directed.DiagramWithUniqueTerminal J .aleph0 ↦
       ((Set.finite_coe_iff.1 ((hasCardinalLT_aleph0_iff _).1 D.hW)).toFinset,
         (Set.finite_coe_iff (s := Set.ofPred D.P) |>.1
           ((hasCardinalLT_aleph0_iff _).1 D.hP)).toFinset))
-    (fun D₁ D₂ h ↦ ?_)
+    fun D₁ D₂ h ↦ ?_
   rw [Prod.mk.injEq] at h
   ext : 1
   · ext i j f
@@ -596,14 +590,9 @@ lemma IsFiltered.exists_directed_countable
   have hJ' : ∀ (x : J' × ℕ), ∃ (y : J' × ℕ) (_ : x ⟶ y), IsEmpty (y ⟶ x) := fun ⟨j, n⟩ ↦
     ⟨⟨j, n + 1⟩, (𝟙 _, homOfLE (Nat.le_succ n)),
       ⟨fun ⟨_, f⟩ ↦ Nat.not_succ_le_self n (leOfHom f)⟩⟩
-  have : IsCardinalFiltered (IsCardinalFiltered.exists_cardinal_directed.DiagramWithUniqueTerminal
-      (J' × ℕ) .aleph0) .aleph0 :=
-    IsCardinalFiltered.exists_cardinal_directed.isCardinalFiltered (J' × ℕ) .aleph0 hJ'
-  have : IsFiltered (IsCardinalFiltered.exists_cardinal_directed.DiagramWithUniqueTerminal
-      (J' × ℕ) .aleph0) := by
-    rwa [← isCardinalFiltered_aleph0_iff.{0}]
-  have : (IsCardinalFiltered.exists_cardinal_directed.functor (J' × ℕ) .aleph0).Final :=
-    IsCardinalFiltered.exists_cardinal_directed.final_functor (J' × ℕ) .aleph0 hJ'
+  have := IsCardinalFiltered.exists_cardinal_directed.isCardinalFiltered (J' × ℕ) .aleph0 hJ'
+  have : IsFiltered _ := (isCardinalFiltered_aleph0_iff.{0} _).1 this
+  have := IsCardinalFiltered.exists_cardinal_directed.final_functor (J' × ℕ) .aleph0 hJ'
   exact ⟨_, _, inferInstance, IsFiltered.isDirectedOrder _, nonempty,
     IsCardinalFiltered.exists_cardinal_directed.functor (J' × ℕ) .aleph0 ⋙
       Prod.fst J' ℕ ⋙ e.inverse, inferInstance⟩
