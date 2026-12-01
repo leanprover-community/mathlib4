@@ -21,7 +21,6 @@ The main theorem is `Polynomial.binom_expansion`.
 
 @[expose] public section
 
-
 noncomputable section
 
 namespace Polynomial

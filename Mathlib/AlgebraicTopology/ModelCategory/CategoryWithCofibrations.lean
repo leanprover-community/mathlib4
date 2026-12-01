@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.MorphismProperty.Composition
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Categories with classes of fibrations, cofibrations, weak equivalences
 
@@ -140,7 +143,6 @@ lemma trivialCofibrations_sub_cofibrations : trivialCofibrations C ≤ cofibrati
 
 lemma trivialCofibrations_sub_weakEquivalences : trivialCofibrations C ≤ weakEquivalences C :=
   fun _ _ _ hf ↦ hf.2
-
 
 variable {C}
 

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Algebra.Equiv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The R-algebra structure on products of R-algebras
 
@@ -22,7 +25,6 @@ The R-algebra structure on `(i : I) → A i` when each `A i` is an R-algebra.
 -/
 
 @[expose] public section
-
 
 variable {R A B C : Type*}
 variable [CommSemiring R]

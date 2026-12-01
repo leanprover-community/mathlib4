@@ -47,7 +47,6 @@ decreasing, strictly decreasing
 
 assert_not_exists Nat.instLinearOrder Int.instLinearOrder
 
-
 open Function
 
 universe u v w
@@ -142,7 +141,6 @@ end Decidable
 
 /-! ### Monotonicity in function spaces -/
 
-
 section Preorder
 
 variable [Preorder α]
@@ -173,7 +171,6 @@ theorem Function.monotone_eval {ι : Type u} {α : ι → Type v} [∀ i, Preord
     Monotone (Function.eval i : (∀ i, α i) → α i) := fun _ _ H ↦ H i
 
 /-! ### Monotonicity hierarchy -/
-
 
 section Preorder
 
@@ -289,33 +286,37 @@ end PartialOrder
 
 /-! ### Monotonicity from and to subsingletons -/
 
-
 namespace Subsingleton
 
 variable [Preorder α] [Preorder β]
 
+@[nontriviality]
 protected theorem monotone [Subsingleton α] (f : α → β) : Monotone f :=
   fun _ _ _ ↦ (congr_arg _ <| Subsingleton.elim _ _).le
 
+@[nontriviality]
 protected theorem antitone [Subsingleton α] (f : α → β) : Antitone f :=
   fun _ _ _ ↦ (congr_arg _ <| Subsingleton.elim _ _).le
 
+@[nontriviality]
 theorem monotone' [Subsingleton β] (f : α → β) : Monotone f :=
   fun _ _ _ ↦ (Subsingleton.elim _ _).le
 
+@[nontriviality]
 theorem antitone' [Subsingleton β] (f : α → β) : Antitone f :=
   fun _ _ _ ↦ (Subsingleton.elim _ _).le
 
+@[nontriviality]
 protected theorem strictMono [Subsingleton α] (f : α → β) : StrictMono f :=
   fun _ _ h ↦ (h.ne <| Subsingleton.elim _ _).elim
 
+@[nontriviality]
 protected theorem strictAnti [Subsingleton α] (f : α → β) : StrictAnti f :=
   fun _ _ h ↦ (h.ne <| Subsingleton.elim _ _).elim
 
 end Subsingleton
 
 /-! ### Miscellaneous monotonicity results -/
-
 
 theorem monotone_id [Preorder α] : Monotone (id : α → α) := fun _ _ ↦ id
 
@@ -358,7 +359,6 @@ theorem Function.Injective.of_eq_imp_le [PartialOrder α] {f : α → β}
   fun _ _ hxy ↦ h hxy |>.antisymm <| h hxy.symm
 
 /-! ### Monotonicity under composition -/
-
 
 section Composition
 
@@ -455,7 +455,6 @@ lemma StrictAntiOn.comp_strictMonoOn (hg : StrictAntiOn g t) (hf : StrictMonoOn 
 end Composition
 
 /-! ### Monotonicity in linear orders  -/
-
 
 section LinearOrder
 
