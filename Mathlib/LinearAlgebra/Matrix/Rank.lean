@@ -410,6 +410,7 @@ lemma rank_mul_eq_right_of_isUnit_det [Fintype m] [Finite n]
 section Nontrivial
 
 variable [Nontrivial R]
+
 theorem rank_of_det_mem_nonZeroDivisors [Fintype m]
     [DecidableEq m] {A : Matrix m m R} (hA : A.det ∈ nonZeroDivisors R) :
     A.rank = Fintype.card m := by
