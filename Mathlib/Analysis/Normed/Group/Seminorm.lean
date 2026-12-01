@@ -831,6 +831,7 @@ instance nonarchAddGroupNormClass : NonarchAddGroupNormClass (NonarchAddGroupNor
 
 /-- Turn an element of a type `F` satisfying `NonarchAddGroupNormClass F E` into an actual
 `NonarchAddGroupNorm` on `E`. -/
+@[coe]
 protected def ofClass [FunLike F E ℝ] [NonarchAddGroupNormClass F E] (f : F) :
     NonarchAddGroupNorm E where
   __ := NonarchAddGroupSeminorm.ofClass f
