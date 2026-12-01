@@ -1,0 +1,41 @@
+/-
+Copyright (c) 2026 Rao Xiaojia. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Rao Xiaojia
+-/
+module
+
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Pi
+
+/-!
+# Sine enclosures for interval_dyadic_real
+
+This file defines an inclusion operation for the `interval_dyadic_real` inclusion family that
+encloses `Real.sin` using `Real.cos` and `Real.pi`.
+-/
+
+public section
+
+namespace Inclusion
+
+namespace IntervalDyadicReal
+open Inclusion.IntervalDyadicReal
+
+/-- The sine of an interval `I`, computed as the `cos(π / 2 - I)`.
+
+`π / 2` and the `cos` are both asked at precision `prec + 1`. This is sufficient to guarantee
+the resulting interval for `sin` is optimal at precision `prec`.
+-/
+@[expose]
+def sin (I : Interval Dyadic) (prec : ℕ) : Interval Dyadic :=
+  cos ((piDivTwo (prec + 1)).sub I) (prec + 1)
+
+@[inclusion_op interval_dyadic_real]
+theorem sin_mem {x : ℝ} {I : Interval Dyadic} (hx : x ∈ I) (prec : ℕ) :
+    Real.sin x ∈ sin I prec := by
+  simpa [sin, Real.cos_pi_div_two_sub] using
+    cos_mem (sub_mem (piDivTwo_mem (prec + 1)) hx) (prec + 1)
+
+end IntervalDyadicReal
+
+end Inclusion
