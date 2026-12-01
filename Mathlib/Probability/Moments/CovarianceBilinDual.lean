@@ -9,6 +9,9 @@ public import Mathlib.Analysis.LocallyConvex.ContinuousOfBounded
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap
 public import Mathlib.Probability.Moments.Variance
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Covariance in Banach spaces
 
@@ -38,7 +41,6 @@ The hypothesis that `μ` has a second moment is written as `MemLp id 2 μ` in th
 -/
 
 @[expose] public section
-
 
 open MeasureTheory ProbabilityTheory NormedSpace
 open scoped ENNReal NNReal Real Topology
