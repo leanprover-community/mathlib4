@@ -153,6 +153,10 @@ def diagLinearMap [Semiring R] [AddCommMonoid α] [Module R α] : Matrix n n α 
 theorem diagLinearMap_apply [Semiring R] [AddCommMonoid α] [Module R α] (x : Matrix n n α) :
     diagLinearMap n R α x = diag x := rfl
 
+@[simp, norm_cast]
+theorem coe_diagLinearMap [Semiring R] [AddCommMonoid α] [Module R α] :
+    (diagLinearMap n R α : Matrix n n α → n → α) = diag := rfl
+
 @[simp]
 theorem diag_list_sum [AddMonoid α] (l : List (Matrix n n α)) : diag l.sum = (l.map diag).sum :=
   map_list_sum (diagAddMonoidHom n α) l

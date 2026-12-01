@@ -37,7 +37,6 @@ variable (n R M) in
 def diagContinuousLinearMap :
     (Matrix n n M) →L[R] n → M where
   __ := Matrix.diagLinearMap n R M
-  cont := continuous_matrix_diag
 
 @[norm_cast, simp]
 theorem coe_diagContinuousLinearMap :
