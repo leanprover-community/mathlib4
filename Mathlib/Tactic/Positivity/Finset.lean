@@ -125,7 +125,7 @@ meta def evalFinsetSum : PositivityExt where eval {u α} zα pα? e :=
     if let some p_pos' := p_pos' then
       return .positive p_pos'
     -- Fall back to showing that the sum is nonnegative
-    let _pα' ← synthInstanceQ q(AddLeftMono $α)
+    let _pα' ← synthInstanceQ q(IsOrderedAddMonoid $α)
     assertInstancesCommute
     return .nonnegative q(sum_nonneg fun i _ ↦ $pr i)
   | _ => throwError "not Finset.sum"
