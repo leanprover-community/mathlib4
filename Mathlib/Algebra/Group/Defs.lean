@@ -148,7 +148,6 @@ lemma mul_inv_cancel_comm (a b : G) : a * b * a⁻¹ = b := by rw [mul_comm, inv
 
 end CommGroup
 
-
 /-!
 We initialize the projections for the group structures for `@[simps]` here.
 

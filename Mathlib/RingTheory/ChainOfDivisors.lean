@@ -245,7 +245,6 @@ variable [UniqueFactorizationMonoid N] [UniqueFactorizationMonoid M]
 
 open DivisorChain
 
-
 set_option linter.overlappingInstances false
 
 theorem pow_image_of_prime_by_factor_orderIso_dvd

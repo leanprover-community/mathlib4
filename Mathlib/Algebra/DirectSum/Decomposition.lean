@@ -33,7 +33,6 @@ bundled homs, but means we don't have to repeat statements for different types o
 
 @[expose] public section
 
-
 variable {ι R M σ : Type*}
 
 open DirectSum

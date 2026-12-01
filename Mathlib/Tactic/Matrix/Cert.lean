@@ -10,7 +10,6 @@ public import Mathlib.LinearAlgebra.Matrix.Array  -- shake: keep (Qq dependency)
 public import Mathlib.Tactic.Matrix.MulExpand
 public import Mathlib.Tactic.Matrix.OfLists  -- shake: keep (Qq dependency)
 
-
 set_option doc.verso true
 set_option doc.verso.suggestions false
 

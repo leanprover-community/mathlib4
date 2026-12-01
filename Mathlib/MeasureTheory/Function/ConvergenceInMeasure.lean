@@ -45,7 +45,6 @@ convergence in measure and other notions of convergence.
 
 @[expose] public section
 
-
 open TopologicalSpace Filter
 
 open scoped NNReal ENNReal MeasureTheory Topology

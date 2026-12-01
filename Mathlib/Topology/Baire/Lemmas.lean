@@ -37,7 +37,6 @@ We also prove that in Baire spaces, the `residual` sets are exactly those contai
 
 public section
 
-
 open scoped Topology
 open Filter Set TopologicalSpace
 

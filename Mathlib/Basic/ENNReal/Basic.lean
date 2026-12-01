@@ -784,7 +784,6 @@ meta def evalENNRealOfNNReal : PositivityExt where eval {u α} _zα pα? e :=
 
 end Mathlib.Meta.Positivity
 
-
 /-- `ENNReal.coe_ofNat` read from right to left, restated because the `ofNat(n)` on the right-hand
 side of `ENNReal.coe_ofNat` is `no_index`ed, which would make the reversed lemma match every term.
 -/

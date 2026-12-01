@@ -32,7 +32,6 @@ See \[miraglia2006introduction\] Chapter 21 for a proof that `CompHaus` has enou
 
 @[expose] public section
 
-
 noncomputable section
 
 open CategoryTheory Function

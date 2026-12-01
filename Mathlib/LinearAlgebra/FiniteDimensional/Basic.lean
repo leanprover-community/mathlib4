@@ -124,7 +124,6 @@ theorem exists_relation_sum_zero_pos_coefficient_of_finrank_succ_lt_card [Finite
     Module.exists_nontrivial_relation_sum_zero_of_finrank_succ_lt_card h
   exact ⟨f, sum, total, exists_pos_of_sum_zero_of_exists_nonzero f total nonzero⟩
 
-
 end
 
 /-- In a vector space with dimension 1, each set `{v}` is a basis for `v ≠ 0`. -/
@@ -593,7 +592,6 @@ end Span
 /-!
 We now give characterisations of `finrank K V = 1` and `finrank K V ≤ 1`.
 -/
-
 
 section finrank_eq_one
 

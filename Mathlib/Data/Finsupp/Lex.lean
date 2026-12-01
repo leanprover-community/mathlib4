@@ -20,7 +20,6 @@ This file defines the lexicographic order on `Finsupp`.
 
 @[expose] public section
 
-
 variable {α N : Type*}
 
 namespace Finsupp
@@ -181,7 +180,6 @@ be monotone, when it is "just" monotone on `N`.
 
 See `Counterexamples/ZeroDivisorsInAddMonoidAlgebras.lean` for a counterexample.
 -/
-
 
 section Left
 

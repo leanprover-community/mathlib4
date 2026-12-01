@@ -8,7 +8,6 @@ module
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring.Basic
 
-
 set_option doc.verso true
 set_option doc.verso.suggestions false
 

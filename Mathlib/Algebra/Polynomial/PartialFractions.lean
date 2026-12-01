@@ -89,7 +89,6 @@ and in order we have
 
 public section
 
-
 variable {R : Type*} [CommRing R]
 
 namespace Polynomial

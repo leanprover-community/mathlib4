@@ -31,7 +31,6 @@ set_option doc.verso.suggestions false
 
 @[expose] public section
 
-
 universe u v w w'
 
 namespace FirstOrder

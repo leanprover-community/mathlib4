@@ -28,7 +28,6 @@ group action, minimal
 
 public section
 
-
 open scoped Pointwise
 
 /--

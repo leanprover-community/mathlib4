@@ -32,6 +32,7 @@ set_option doc.verso.suggestions false
   for all `m ≤ n`, and `0` otherwise.
 
   Here, `m` and `n`  have types `σ →₀ ℕ` so that `m ≤ n` means that `m s ≤ n s` for all `s : σ`.
+
 * `MvPowerSeries.coeff_mul_eq_coeff_trunc'_mul_trunc'` : compares the coefficients
   of a product with those of the product of truncations.
 * `MvPowerSeries.trunc'_one` : truncation of the unit power series.

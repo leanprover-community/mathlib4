@@ -33,7 +33,6 @@ https://ncatlab.org/toddtrimble/published/distributivity+implies+monicity+of+cop
 
 @[expose] public section
 
-
 noncomputable section
 
 universe u

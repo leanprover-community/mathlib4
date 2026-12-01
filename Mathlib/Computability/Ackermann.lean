@@ -53,7 +53,6 @@ which bump up our constant to `9`.
 
 @[expose] public section
 
-
 open Nat
 
 /--

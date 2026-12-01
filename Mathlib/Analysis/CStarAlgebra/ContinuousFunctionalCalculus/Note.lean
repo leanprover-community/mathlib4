@@ -21,8 +21,6 @@ as the organizational structure within Mathlib.
 
 public section
 
-
-
 set_option doc.verso false
 library_note «continuous functional calculus» /--
 # The continuous functional calculus

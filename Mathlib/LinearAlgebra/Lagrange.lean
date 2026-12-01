@@ -32,7 +32,6 @@ set_option doc.verso.suggestions false
 
 @[expose] public section
 
-
 open Polynomial
 
 section PolynomialDetermination

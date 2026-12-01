@@ -41,7 +41,6 @@ compact-open, curry, function space
 
 @[expose] public section
 
-
 open Set Filter TopologicalSpace Topology
 
 namespace ContinuousMap

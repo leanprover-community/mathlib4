@@ -38,7 +38,6 @@ following [https://stacks.math.columbia.edu/tag/007X](https://stacks.math.columb
 
 assert_not_exists CommRingCat
 
-
 universe v u
 
 noncomputable section

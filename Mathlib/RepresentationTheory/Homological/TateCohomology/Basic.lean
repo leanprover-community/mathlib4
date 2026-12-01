@@ -11,7 +11,6 @@ public import Mathlib.RepresentationTheory.Homological.GroupHomology.LongExactSe
 
 import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 
-
 set_option doc.verso true
 set_option doc.verso.suggestions false
 

@@ -27,7 +27,6 @@ which works on `CommRing` which are not necessarily domains.
 
 @[expose] public section
 
-
 universe u
 
 namespace RatFunc

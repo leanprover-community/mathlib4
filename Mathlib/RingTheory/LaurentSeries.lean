@@ -14,7 +14,6 @@ public import Mathlib.RingTheory.PowerSeries.Inverse
 
 import Mathlib.RingTheory.PowerSeries.Trunc
 
-
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -501,7 +500,6 @@ theorem valuation_eq_LaurentSeries_valuation (P : K⟮X⟯) :
 end RatFunc
 
 namespace LaurentSeries
-
 
 open IsDedekindDomain.HeightOneSpectrum PowerSeries RatFunc WithZero
 

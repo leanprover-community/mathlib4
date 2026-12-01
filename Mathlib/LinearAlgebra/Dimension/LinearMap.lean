@@ -24,7 +24,6 @@ set_option doc.verso.suggestions false
 
 public section
 
-
 noncomputable section
 
 universe u v v' v''

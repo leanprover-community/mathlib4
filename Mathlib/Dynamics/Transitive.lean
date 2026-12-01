@@ -25,7 +25,6 @@ group action, topologically transitive
 
 public section
 
-
 open scoped Pointwise
 
 /--

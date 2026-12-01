@@ -58,7 +58,6 @@ category theory, groupoid, subgroupoid
 
 @[expose] public section
 
-
 namespace CategoryTheory
 
 open Set Groupoid

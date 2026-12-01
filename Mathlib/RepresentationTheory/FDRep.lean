@@ -59,7 +59,6 @@ open CategoryTheory
 
 open CategoryTheory.Limits
 
-
 /--
 The category of finitely generated `R`-linear representations of a monoid `G`.
 

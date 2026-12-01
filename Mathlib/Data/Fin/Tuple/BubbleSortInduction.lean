@@ -32,7 +32,6 @@ with respect to the lexicographic ordering on the finite set of all permutations
 
 public section
 
-
 namespace Tuple
 
 /--

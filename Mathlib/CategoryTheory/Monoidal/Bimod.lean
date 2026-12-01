@@ -15,7 +15,6 @@ set_option doc.verso.suggestions false
 
 @[expose] public section
 
-
 universe v₁ v₂ u₁ u₂
 
 open CategoryTheory

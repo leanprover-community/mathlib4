@@ -42,7 +42,6 @@ Together, these four statements say that any two of the following properties imp
 
 @[expose] public section
 
-
 open Finset
 
 namespace Configuration

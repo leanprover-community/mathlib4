@@ -23,7 +23,6 @@ set_option doc.verso.suggestions false
 
 public section
 
-
 open scoped Pointwise
 
 universe u v w u₁

@@ -22,7 +22,6 @@ https://en.wikipedia.org/wiki/Vandermonde%27s\_identity#Algebraic\_proof .
 
 public section
 
-
 open Polynomial Finset Finset.Nat
 
 namespace Nat

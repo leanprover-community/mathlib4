@@ -71,7 +71,6 @@ integral, derivative
 
 public section
 
-
 open TopologicalSpace MeasureTheory Filter Metric Set
 
 open scoped Topology Filter ContDiff

@@ -65,7 +65,6 @@ variable {R l m n α β ι : Type*} [Fintype l] [Fintype m] [Fintype n] [Unique 
 
 /-! ### The elementwise supremum norm -/
 
-
 section LinfLinf
 
 section SeminormedAddCommGroup
@@ -254,7 +253,6 @@ This section defines the matrix norm $\|A\|_\infty = \operatorname{sup}_i (\sum_
 Note that this is equivalent to the operator norm, considering $A$ as a linear map between two
 $L^\infty$ spaces.
 -/
-
 
 section LinftyOp
 
@@ -453,7 +451,6 @@ protected def linftyOpNormedAlgebra [NormedField R] [SeminormedRing α] [NormedA
     [DecidableEq n] : NormedAlgebra R (Matrix n n α) :=
   { Matrix.linftyOpNormedSpace, Matrix.instAlgebra with }
 
-
 section
 variable [NormedDivisionRing α] [NormedAlgebra ℝ α]
 
@@ -539,7 +536,6 @@ end LinftyOp
 This is defined as $\|A\| = \sqrt{\sum_{i,j} \|A_{ij}\|^2}$.
 When the matrix is over the real or complex numbers, this norm is submultiplicative.
 -/
-
 
 section frobenius
 
@@ -739,6 +735,17 @@ lemma frobenius_norm_sq_eq_trace (A : Matrix m n α) : (‖A‖ ^ 2 : α) = (A *
   rw [← RCLike.ofReal_pow, frobenius_norm_def, ← Real.sqrt_eq_rpow, Real.sq_sqrt
     (Finset.sum_nonneg fun _ _ ↦ Finset.sum_nonneg fun _ _ ↦ by positivity)]
   simp [trace, Matrix.mul_apply, ← RCLike.mul_conj]
+
+theorem norm_trace_mul_le_frobenius_norm (A : Matrix m n α) (B : Matrix n m α) :
+    ‖(A * B).trace‖ ≤ ‖A‖ * ‖B‖ := by
+  rw [trace_mul_comm, ← frobenius_norm_conjTranspose A]
+  simp_rw [frobenius_norm_eq_norm_toLp]
+  grw [← norm_inner_le_norm (𝕜 := α)]
+  simp [trace, Matrix.mul_apply, PiLp.inner_apply]
+
+theorem nnNorm_trace_mul_le_frobenius_nnNorm (A : Matrix m n α) (B : Matrix n m α) :
+    ‖(A * B).trace‖₊ ≤ ‖A‖₊ * ‖B‖₊ :=
+  norm_trace_mul_le_frobenius_norm A B
 
 /-- Normed ring instance (using the Frobenius norm) for matrices over `ℝ` or `ℂ`.  Not
 declared as an instance because there are several natural choices for defining the norm of a

@@ -40,7 +40,6 @@ https://www.isa-afp.org/entries/Deep\_Learning.html](https://www.isa-afp.org/ent
 
 @[expose] public section
 
-
 universe u
 
 open List

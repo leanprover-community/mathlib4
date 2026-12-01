@@ -40,7 +40,6 @@ ideal quotient, quotient ring
 
 public section
 
-
 universe u v
 
 /--

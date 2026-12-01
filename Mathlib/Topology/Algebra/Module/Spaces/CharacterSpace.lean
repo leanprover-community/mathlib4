@@ -36,7 +36,6 @@ character space, Gelfand transform, functional calculus
 
 @[expose] public section
 
-
 namespace WeakDual
 
 /-- The character space of a topological algebra is the subset of elements of the weak dual that

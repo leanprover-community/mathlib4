@@ -26,7 +26,6 @@ where M is a group, this category is a groupoid -- the _action groupoid_.
 
 @[expose] public section
 
-
 open MulAction SemidirectProduct
 
 namespace CategoryTheory

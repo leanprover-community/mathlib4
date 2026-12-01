@@ -30,7 +30,6 @@ set_option doc.verso.suggestions false
 
 @[expose] public section
 
-
 universe w v u v' u' w'
 
 open Opposite CategoryTheory CategoryTheory.GrothendieckTopology CategoryTheory.Functor Limits

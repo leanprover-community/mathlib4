@@ -133,7 +133,6 @@ instead of linearly increasing the work per `MyIso`-related declaration.
 
 public section
 
-
 /--
 The class `EquivLike E α β` expresses that terms of type `E` have an
 injective coercion to bijections between `α` and `β`.

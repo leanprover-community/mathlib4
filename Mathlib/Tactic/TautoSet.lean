@@ -30,7 +30,6 @@ local elab (name := specialize_all) "specialize_all" x:term : tactic => withMain
       evalTactic (← `(tactic|specialize $(mkIdent h.userName) $x)) <|> pure ()
 
 
-
 set_option doc.verso false
 /--
 `tauto_set` proves tautologies involving hypotheses and goals of the form `X ⊆ Y`
@@ -59,8 +58,6 @@ macro "tauto_set" : tactic => `(tactic|
     try specialize_all x
     <;> tauto
 )
-
-
 
 set_option doc.verso true
 end Mathlib.Tactic.TautoSet

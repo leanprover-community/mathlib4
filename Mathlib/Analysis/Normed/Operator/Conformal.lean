@@ -43,7 +43,6 @@ The definition of conformality in this file does NOT require the maps to be orie
 
 @[expose] public section
 
-
 noncomputable section
 
 open Function LinearIsometry ContinuousLinearMap

@@ -49,7 +49,6 @@ to make sure it is definitionally equal to the `I`-topology on `R` seen as an `R
 
 @[expose] public section
 
-
 variable {R : Type*} [CommRing R]
 
 open Set IsTopologicalAddGroup Submodule Filter

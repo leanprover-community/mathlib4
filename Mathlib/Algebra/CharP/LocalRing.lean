@@ -25,7 +25,6 @@ set_option doc.verso.suggestions false
 
 public section
 
-
 /-- In a local ring the characteristic is either zero or a prime power. -/
 theorem charP_zero_or_prime_power (R : Type*) [CommRing R] [IsLocalRing R] (q : ℕ)
     [char_R_q : CharP R q] : q = 0 ∨ IsPrimePow q := by

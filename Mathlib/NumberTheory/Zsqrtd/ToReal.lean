@@ -20,7 +20,6 @@ It is in a separate file to avoid pulling in all of `Data.Real` into `Data.Zsqrt
 
 @[expose] public section
 
-
 namespace Zsqrtd
 
 /--

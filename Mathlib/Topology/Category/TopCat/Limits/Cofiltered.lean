@@ -21,7 +21,6 @@ of sets in the limit is, in fact, a topological basis.
 
 public section
 
-
 open TopologicalSpace
 
 open CategoryTheory

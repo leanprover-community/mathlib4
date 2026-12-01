@@ -28,7 +28,6 @@ set_option doc.verso.suggestions false
 
 @[expose] public section
 
-
 variable {R M N N' : Type*}
 variable [CommRing R] [AddCommGroup M] [AddCommGroup N] [AddCommGroup N']
 variable [Module R M] [Module R N] [Module R N']
