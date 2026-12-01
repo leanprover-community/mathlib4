@@ -57,7 +57,6 @@ variable (n R M) in
 def diagonalContinuousLinearMap :
     (n → M) →L[R] Matrix n n M where
   __ := Matrix.diagonalLinearMap n R M
-  cont := continuous_id.matrix_diagonal
 
 @[norm_cast, simp]
 theorem coe_diagonalContinuousLinearMap :
@@ -95,7 +94,6 @@ variable (R) in
 def singleContinuousLinearMap (i : m) (j : n) :
     M →L[R] Matrix m n M where
   __ := singleLinearMap R i j
-  cont := continuous_id.matrix_single M i j
 
 @[norm_cast, simp]
 theorem coe_singleContinuousLinearMap (i : m) (j : n) :
