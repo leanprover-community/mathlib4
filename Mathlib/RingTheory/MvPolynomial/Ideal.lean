@@ -317,8 +317,8 @@ lemma monomial_mem_span_range_leadingTerm_tfae {R ι} [CommSemiring R] {e : σ �
       rw [m.withBotDegree_eq_coe_degree_iff _ |>.mpr hbi0,
         m.withBotDegree_eq_coe_degree_iff _ |>.mpr hgi0, ← WithBot.coe_add, WithBot.coe_eq_coe]
       exact le_of_add_le_left ∘ le_of_eq
-    simp [Finsupp.linearCombination_apply, Finsupp.sum, Finsupp.filter_apply,
-      Finsupp.support_mapRange' fun _ ↦ m.leadingCoeff_eq_zero_iff.mp, Finset.sum_filter, ← ite_and,
+    simp [Finsupp.linearCombination_apply, Finsupp.sum, Finsupp.filter_apply, ← ite_and,
+      Finsupp.support_mapRange_eq _ _ fun _ ↦ m.leadingCoeff_eq_zero_iff.mp, Finset.sum_filter,
       mul_comm (m.leadingCoeff <| g _), hg]
   tfae_finish
 

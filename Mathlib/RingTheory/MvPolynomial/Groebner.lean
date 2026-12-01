@@ -139,7 +139,8 @@ lemma toColex_support_sub_lt_toColex_support_of_leadingTerm_eq {e : σ →₀ �
   simp only [leadingTerm, leadingCoeff, monomial_eq_monomial_iff, coeff_degree_eq_zero_iff,
     mem_support_iff.mp he, and_false, or_false] at h
   rcases h with ⟨rfl, h⟩
-  simp_rw [m.toSyn.symm_apply_apply, and_iff_right he, mem_support_iff, coeff_sub, h, not_ne_iff]
+  simp_rw [m.toSyn.symm_apply_apply, and_iff_right he, mem_support_iff,
+    AddMonoidAlgebra.coeff_sub_apply, h, not_ne_iff]
   refine ⟨by simp, fun b hb hfb ↦ ?_⟩
   simp only [hfb, zero_sub, ne_eq, neg_eq_zero] at hb
   apply lt_of_le_of_ne (m.toSyn.apply_symm_apply b ▸ m.le_degree <| mem_support_iff.mpr hb)
