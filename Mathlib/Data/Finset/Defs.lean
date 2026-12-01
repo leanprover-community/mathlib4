@@ -125,7 +125,6 @@ instance : PartialOrder (Finset α) := .ofSetLike (Finset α)
 theorem mem_coe {a : α} {s : Finset α} : a ∈ (s : Set α) ↔ a ∈ (s : Finset α) :=
   Iff.rfl
 
-@[simp]
 theorem setOfPred_mem {α} {s : Finset α} : { a | a ∈ s } = s :=
   rfl
 
@@ -155,7 +154,6 @@ theorem coe_injective {α} : Injective ((↑) : Finset α → Set α) := fun _s 
 
 /-! ### type coercion -/
 
-
 protected theorem forall_coe {α : Type*} (s : Finset α) (p : s → Prop) :
     (∀ x : s, p x) ↔ ∀ (x : α) (h : x ∈ s), p ⟨x, h⟩ :=
   Subtype.forall
@@ -180,7 +178,6 @@ theorem coe_sort_coe (s : Finset α) : ((s : Set α) : Sort _) = s :=
   rfl
 
 /-! ### Subset and strict subset relations -/
-
 
 section Subset
 
@@ -299,7 +296,6 @@ end Subset
 attribute [local trans] Subset.trans Superset.trans
 
 /-! ### Order embedding from `Finset α` to `Set α` -/
-
 
 /-- Coercion to `Set α` as an `OrderEmbedding`. -/
 def coeEmb : Finset α ↪o Set α :=

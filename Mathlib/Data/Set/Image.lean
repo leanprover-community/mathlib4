@@ -46,7 +46,6 @@ variable {α β γ : Type*} {ι : Sort*}
 
 /-! ### Inverse image -/
 
-
 section Preimage
 
 variable {f : α → β} {g : β → γ}
@@ -193,7 +192,6 @@ lemma preimage_subset {s t} (hs : s ⊆ f '' t) (hf : Set.InjOn f (f ⁻¹' s)) 
 end Preimage
 
 /-! ### Image of a set under a function -/
-
 
 section Image
 
@@ -589,7 +587,6 @@ theorem powerset_insert_injOn {s : Set α} {a : α} (h : a ∉ s) :
 
 /-! ### Lemmas about range of a function. -/
 
-
 section Range
 
 variable {f : ι → α} {s t : Set α}
@@ -907,11 +904,16 @@ theorem rangeFactorization_eq {f : ι → β} : Subtype.val ∘ rangeFactorizati
   funext fun _ => rfl
 
 @[simp]
-theorem rangeFactorization_coe (f : ι → β) (a : ι) : (rangeFactorization f a : β) = f a :=
+theorem subtypeVal_rangeFactorization (f : ι → β) (a : ι) : (rangeFactorization f a : β) = f a :=
   rfl
 
+@[deprecated (since := "2026-11-26")] alias rangeFactorization_coe := subtypeVal_rangeFactorization
+
 @[simp]
-theorem coe_comp_rangeFactorization (f : ι → β) : (↑) ∘ rangeFactorization f = f := rfl
+theorem subtypeVal_comp_rangeFactorization (f : ι → β) : (↑) ∘ rangeFactorization f = f := rfl
+
+@[deprecated (since := "2026-11-26")]
+alias coe_comp_rangeFactorization := subtypeVal_comp_rangeFactorization
 
 theorem image_eq_range (f : α → β) (s : Set α) : f '' s = range fun x : s => f x := by
   ext
@@ -968,7 +970,7 @@ theorem range_inclusion (h : s ⊆ t) : range (inclusion h) = { x : t | (x : α)
 theorem leftInverse_rangeSplitting (f : α → β) :
     LeftInverse (rangeFactorization f) (rangeSplitting f) := fun x => by
   ext
-  simp only [rangeFactorization_coe]
+  simp only [subtypeVal_rangeFactorization]
   apply apply_rangeSplitting
 
 theorem rangeSplitting_injective (f : α → β) : Injective (rangeSplitting f) :=
@@ -1176,7 +1178,6 @@ end EquivLike
 
 /-! ### Image and preimage on subtypes -/
 
-
 namespace Subtype
 
 variable {α : Type*}
@@ -1283,7 +1284,6 @@ end Subtype
 
 /-! ### Images and preimages on `Option` -/
 
-
 namespace Option
 
 theorem injective_iff {α β} {f : Option α → β} :
@@ -1314,7 +1314,6 @@ end Option
 namespace Set
 
 /-! ### Injectivity and surjectivity lemmas for image and preimage -/
-
 
 section ImagePreimage
 

@@ -70,6 +70,7 @@ As a prerequisite, we formalize the proof of [S. Bosch, U. Güntzer, R. Remmert,
   with respect to topology induced by the spectral norm.
 
 ## References
+
 * [S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert]
 
 ## Tags
@@ -82,7 +83,6 @@ spectral, spectral norm, spectral value, seminorm, norm, nonarchimedean
 open Polynomial
 
 open scoped Polynomial
-
 
 noncomputable section
 
@@ -356,7 +356,6 @@ theorem max_norm_root_eq_spectralValue [DecidableEq L] {f : AlgebraNorm K L} (hf
     · simp only [spectralValueTerms, ite_eq_right hm, h_le]
 
 end BddBySpectralValue
-
 
 section spectralNorm
 
@@ -700,7 +699,7 @@ theorem spectralNorm_unique_field_norm_ext [CompleteSpace K]
     {f : AbsoluteValue L ℝ} (hf_ext : ∀ (x : K), f (algebraMap K L x) = ‖x‖) (x : L) :
     f x = spectralNorm K L x := by
   set g : AlgebraNorm K L :=
-    { MulRingNorm.mulRingNormEquivAbsoluteValue.invFun f with
+    { MulRingNorm.ofAbsoluteValue f with
       smul' k x := by
         simp only [AddGroupSeminorm.toFun_eq_coe, MulRingSeminorm.toFun_eq_coe]
         rw [Algebra.smul_def, map_mul]
@@ -708,7 +707,7 @@ theorem spectralNorm_unique_field_norm_ext [CompleteSpace K]
         rw [← hf_ext k]
         rfl
       mul_le' x y := by simp [AddGroupSeminorm.toFun_eq_coe, MulRingSeminorm.toFun_eq_coe] }
-  have hg_pow : IsPowMul g := MulRingNorm.isPowMul _
+  have hg_pow : IsPowMul g := .ofHom (MulRingNorm.ofAbsoluteValue f)
   have hgx : f x = g x := rfl
   rw [hgx, spectralNorm_unique hg_pow, spectralAlgNorm_def]
 
@@ -720,7 +719,7 @@ theorem NormedAlgebra.norm_eq_spectralNorm {L : Type*} [NormedField L] [NormedAl
     [Algebra.IsAlgebraic K L] [CompleteSpace K] (x : L) : ‖x‖ = spectralNorm K L x := by
   rw [← toMulAlgebraNorm_apply K L x, ← spectralAlgNorm_def, ← MulAlgebraNorm.coe_AlgebraNorm,
       spectralNorm_unique (f := (toMulAlgebraNorm K L).toAlgebraNorm)
-      (MulRingNorm.isPowMul (toMulAlgebraNorm K L).toMulRingNorm)]
+      (.ofHom (toMulAlgebraNorm K L))]
 
 section CompleteSpace
 
