@@ -1129,20 +1129,19 @@ lemma exists_Δ_of_pentagon
         _ ⋙ S.functor ⋙ CostructuredArrow.proj (isCardinalPresentable K κ).ι E.obj ⋙
           (isCardinalPresentable K κ).ι ⋙ G :=
     S.ψNatTrans
-  -- The colimit of the chain ξ exists and is κ-presentable
+  -- The colimit of the chain ξ exists and is κ-presentable;
   have : O₀.IsClosedUnderColimitsOfShape Λ :=
     have : Small.{w} Λ := hΛ.small
     CategoryTheory.isClosedUnderColimitsOfShape_isCardinalPresentable K (by
       rwa [hasCardinalLT_arrow_iff_of_isThin _ κ (Cardinal.IsRegular.aleph0_le Fact.out)])
-  have : HasColimitsOfShape Λ O₀.FullSubcategory := hasColimitsOfShape_of_closedUnderColimits ..
-  -- the map `colim_i (ψᵢ : F ξ_i ⟶ G ξᵢ₊₁)` identifies to a map `ψ : F (colim ξ) ⟶ G (colim ξ)`
+  -- the map `colim_i (ψᵢ : F ξ_i ⟶ G ξᵢ₊₁)` identifies to a map `ψ : F (colim ξ) ⟶ G (colim ξ)`.
   have : (succ_mono (α := Λ)).functor.Final :=
     (Monotone.final_functor_iff _).mpr fun j ↦ ⟨j, le_succ j⟩
   let ψ : F.obj (colimit S.functor).left.obj ⟶ G.obj (colimit S.functor).left.obj :=
     (preservesColimitIso (CostructuredArrow.proj O₀.ι E.obj ⋙ O₀.ι ⋙ F) S.functor).hom ≫
     colimMap Ψ ≫
     (Functor.Final.colimitIso succ_mono.functor _).hom ≫ (preservesColimitIso _ _).inv
-  -- we bundle `(colim ξ, ψ)` as an object of `Δ κ E`
+  -- We bundle `(colim ξ, ψ)` as an object of `Δ κ E`,
   let U₀ : (O₁ κ F G).FullSubcategory :=
     ⟨⟨ψ⟩, by simp only [ObjectProperty.prop_inverseImage_iff, proj_obj]; infer_instance⟩
   let U : Δ κ E :=
@@ -1154,7 +1153,7 @@ lemma exists_Δ_of_pentagon
         reassoc_of% dsimp% ι_preservesColimitIso_hom
           (CostructuredArrow.proj O₀.ι E.obj ⋙ O₀.ι ⋙ F) S.functor j,
         ← G.map_comp, Ψ, (S.sq₁ j (succ j) (lt_succ j)).symm]⟩
-  -- All remaining compatibilities follow from the compatibilities in `S`.
+  -- all remaining compatibilities follow from the compatibilities in `S`.
   refine ⟨U, v₀ ≫ (colimit.ι S.functor ⊥).left.hom, ?_, ?_⟩
   · have :=
       ι_preservesColimitIso_hom (CostructuredArrow.proj O₀.ι E.obj ⋙ O₀.ι ⋙ F) S.functor (succ ⊥)
