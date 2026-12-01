@@ -12,6 +12,9 @@ public import Mathlib.RingTheory.Nilpotent.Defs
 
 import Mathlib.Algebra.Ring.GeomSum
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Nilpotent elements
 
@@ -22,9 +25,9 @@ For the definition of `nilradical`, see `Mathlib/RingTheory/Nilpotent/Lemmas.lea
 
 ## Main definitions
 
-  * `isNilpotent_neg_iff`
-  * `Commute.isNilpotent_add`
-  * `Commute.isNilpotent_sub`
+* `isNilpotent_neg_iff`
+* `Commute.isNilpotent_add`
+* `Commute.isNilpotent_sub`
 -/
 
 public section
