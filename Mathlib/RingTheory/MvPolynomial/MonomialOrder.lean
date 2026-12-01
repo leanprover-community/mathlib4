@@ -350,11 +350,6 @@ theorem degree_add_eq_right_of_lt {f g : MvPolynomial σ R} (h : m.degree f ≺[
   rw [add_comm]
   exact degree_add_of_lt h
 
-theorem degree_add_eq_of_ne {f g : MvPolynomial σ R}
-    (h : m.degree f ≠ m.degree g) :
-    m.toSyn (m.degree (f + g)) = m.toSyn (m.degree f) ⊔ m.toSyn (m.degree g) := by
-  simpa [degree] using f.supDegree_add_eq_of_ne (m.toSyn.symm.apply_eq_iff_eq.not.mp h)
-
 theorem leadingCoeff_add_of_lt {f g : MvPolynomial σ R} (h : m.degree g ≺[m] m.degree f) :
     m.leadingCoeff (f + g) = m.leadingCoeff f := by
   simp only [leadingCoeff, m.degree_add_of_lt h, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
@@ -363,6 +358,10 @@ theorem leadingCoeff_add_of_lt {f g : MvPolynomial σ R} (h : m.degree g ≺[m] 
 theorem Monic.add_of_lt {f g : MvPolynomial σ R} (hf : m.Monic f) (h : m.degree g ≺[m] m.degree f) :
     m.Monic (f + g) := by
   simp only [Monic, leadingCoeff_add_of_lt h, hf.leadingCoeff_eq_one]
+
+theorem degree_add_eq_of_ne {f g : MvPolynomial σ R} (h : m.degree f ≠ m.degree g) :
+    m.toSyn (m.degree (f + g)) = m.toSyn (m.degree f) ⊔ m.toSyn (m.degree g) := by
+  simpa [degree] using f.supDegree_add_eq_of_ne (m.toSyn.symm.apply_eq_iff_eq.not.mp h)
 
 theorem degree_mul_le {f g : MvPolynomial σ R} :
     m.degree (f * g) ≼[m] m.degree f + m.degree g := by
