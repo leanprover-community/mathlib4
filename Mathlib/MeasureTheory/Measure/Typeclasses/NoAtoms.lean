@@ -215,8 +215,9 @@ theorem exists_nullMeasurable_between (hs : NullMeasurableSet s μ) (ht : NullMe
     ∃ u, NullMeasurableSet u μ ∧ s ⊆ u ∧ u ⊆ t ∧ μ s < μ u ∧ μ u < μ t :=
   exists_measurable_between (μ := μ.completion) hs (MeasurableSet.nullMeasurableSet ht) hst hμst
 
-/-- A measure without atoms vanishes on singletons if singletons are null measurable. See also
-`instNullSingletonClass_of_sfinite`. -/
+/-- A measure without atoms vanishes on singletons if singletons are null measurable.
+Note that the `[MeasurableSingletonClass (NullMeasurableSpace α μ)]` assumption cannot be dropped.
+See also `instNullSingletonClass_of_sfinite`. -/
 instance instNullSingletonClass [MeasurableSingletonClass (NullMeasurableSpace α μ)] :
     NullSingletonClass μ where
   measure_singleton x := by
@@ -225,7 +226,8 @@ instance instNullSingletonClass [MeasurableSingletonClass (NullMeasurableSpace �
       exists_measurable_subset_lt₀ (nullMeasurableSet_singleton x) (pos_iff_ne_zero.2 hx)
     rcases subset_singleton_iff_eq.1 htx with rfl | rfl <;> simp_all
 
-/-- An s-finite measure without atoms vanishes on singletons. See also `instNullSingletonClass`. -/
+/-- An s-finite measure without atoms vanishes on singletons. See also `instNullSingletonClass`.
+Note that the `[SFinite μ]` assumption cannot be dropped. -/
 instance instNullSingletonClass_of_sfinite [SFinite μ] : NullSingletonClass μ where
   measure_singleton _ := by_contra fun hx ↦
     not_isAtom _ (isAtom_toMeasurable_singleton_iff.2 (pos_iff_ne_zero.2 hx))
