@@ -962,7 +962,7 @@ instance _root_.NonUnitalAlgHom.subsingleton [Subsingleton (NonUnitalSubalgebra 
         Subsingleton.elim (⊤ : NonUnitalSubalgebra R A) ⊥ ▸ mem_top
       (mem_bot.mp this).symm ▸ (map_zero f).trans (map_zero g).symm⟩
 
-section SuprLift
+section iSupLift
 
 variable {ι : Sort*}
 
@@ -1057,7 +1057,7 @@ theorem iSupLift_of_mem {i : ι} (x : T) (hx : (x : A) ∈ K i) :
   dsimp [iSupLift]
   apply Set.iUnionLift_of_mem
 
-end SuprLift
+end iSupLift
 
 end NonAssoc
 
