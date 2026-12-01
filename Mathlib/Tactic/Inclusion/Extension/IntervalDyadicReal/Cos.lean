@@ -86,7 +86,7 @@ theorem cosDoubling_mem {x : ℝ} {I : Interval Dyadic} {k : ℕ} (hx : Real.cos
       ring_nf
     exact ih (h ▸ roundOut_mem (sub_mem (mul_mem (ofNat_mem 2) (pow_mem 2 hx)) (ofNat_mem 1)) prec)
 
-/-- The cosine of an interval `I`, which is `[-1, 1]` when `I` is wider than `2π` (tested
+/-- The cosine of an interval `I`, which is `[-1, 1]` when `I.abs` is wider than `2π` (tested
 as wider than `7`, so that no enclosure of `π` is needed). Otherwise, `cos I` is computed by halving
 `I.abs = [a, b]` `k` times to a small enough interval so that `cos` is antitone on it.
 The constants are chosen as follows:
@@ -99,16 +99,13 @@ The constants are chosen as follows:
 -/
 @[expose]
 def cos (I : Interval Dyadic) (prec : ℕ) : Interval Dyadic :=
-  match I with
-  | ⟨some l, some u⟩ =>
-    if l + 7 < u then Interval.Icc (-1 : Dyadic) 1 else
-      match I.abs with
-      | ⟨some a, some b⟩ =>
-        let k := Nat.clog 2 ⌈b.toRat⌉₊ + Nat.sqrt prec
-        let p := prec + 2 * k + 8
-        let taylor (x : Dyadic) := cosTaylor (x >>> k) (p / (2 * Nat.sqrt prec + 1) + 1) p
-        roundOut (cosDoubling k ⟨(taylor b).lb, (taylor a).ub⟩ p) (prec + 1)
-      | _ => Interval.Icc (-1 : Dyadic) 1 -- impossible due to the outer match
+  match I.abs with
+  | ⟨some a, some b⟩ =>
+    if a + 7 < b then Interval.Icc (-1 : Dyadic) 1 else
+      let k := Nat.clog 2 ⌈b.toRat⌉₊ + Nat.sqrt prec
+      let p := prec + 2 * k + 8
+      let taylor (x : Dyadic) := cosTaylor (x >>> k) (p / (2 * Nat.sqrt prec + 1) + 1) p
+      roundOut (cosDoubling k ⟨(taylor b).lb, (taylor a).ub⟩ p) (prec + 1)
   | _ => Interval.Icc (-1 : Dyadic) 1
 
 @[inclusion_op interval_dyadic_real]
@@ -118,10 +115,9 @@ theorem cos_mem {x : ℝ} {I : Interval Dyadic} (hx : x ∈ I) (prec : ℕ) :
     (mem_mk_coe _ (-1) 1).2 (by simpa [Dyadic.toReal] using Real.cos_mem_Icc x)
   unfold cos
   split <;> [skip; exact h1]
-  split
-  · exact h1
-  split <;> [skip; exact h1]
   next a b hJ =>
+    split
+    · exact h1
     extract_lets k p taylor
     obtain ⟨h0a, hay, hyb, hb1⟩ : 0 ≤ (a >>> k).toReal ∧ (a >>> k).toReal ≤ |x| / 2 ^ k ∧
         |x| / 2 ^ k ≤ (b >>> k).toReal ∧ (b >>> k).toReal ≤ 1 := by
