@@ -67,8 +67,8 @@ theorem eq_bot_of_generator_maximal_map_eq_zero (b : Basis ι R M) {N : Submodul
   rw [(eq_bot_iff_generator_eq_zero _).mpr hgen] at hϕ
   rw [map_zero, zero_apply]
   exact
-    (Submodule.eq_bot_iff _).mp (not_bot_lt_iff.1 <| hϕ (Finsupp.lapply i ∘ₗ ↑b.repr)) _
-      ⟨x, hx, rfl⟩
+    (Submodule.eq_bot_iff _).mp (not_bot_lt_iff.1 <|
+      hϕ (FunLike.evalLinearMap R (ι →₀ R) i ∘ₗ ↑b.repr)) _ ⟨x, hx, rfl⟩
 
 theorem eq_bot_of_generator_maximal_submoduleImage_eq_zero {N O : Submodule R M} (b : Basis ι R O)
     (hNO : N ≤ O) {ϕ : O →ₗ[R] R} (hϕ : ∀ ψ : O →ₗ[R] R, ¬ϕ.submoduleImage N < ψ.submoduleImage N)
@@ -78,7 +78,8 @@ theorem eq_bot_of_generator_maximal_submoduleImage_eq_zero {N O : Submodule R M}
   refine (mk_eq_zero _ _).mp (show (⟨x, hNO hx⟩ : O) = 0 from b.ext_elem fun i ↦ ?_)
   rw [(eq_bot_iff_generator_eq_zero _).mpr hgen] at hϕ
   rw [map_zero, zero_apply]
-  refine (Submodule.eq_bot_iff _).mp (not_bot_lt_iff.1 <| hϕ (Finsupp.lapply i ∘ₗ ↑b.repr)) _ ?_
+  refine (Submodule.eq_bot_iff _).mp (not_bot_lt_iff.1 <|
+    hϕ (FunLike.evalLinearMap R (ι →₀ R) i ∘ₗ ↑b.repr)) _ ?_
   exact (LinearMap.mem_submoduleImage_of_le hNO).mpr ⟨x, hx, rfl⟩
 
 end Ring

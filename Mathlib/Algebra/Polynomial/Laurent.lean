@@ -253,7 +253,7 @@ protected theorem induction_on {M : R[T;T⁻¹] → Prop} (p : R[T;T⁻¹]) (h_C
   ext a
   simp_rw [← single_eq_C_mul_T]
   simp only [AddMonoidAlgebra.coeff_sum, coeff_single]
-  rw [Finset.sum_apply', Finset.sum_eq_single a, single_eq_same]
+  rw [sum_apply, Finset.sum_eq_single a, single_eq_same]
   · intro b _ hb
     rw [single_eq_of_ne' hb]
   · intro ha

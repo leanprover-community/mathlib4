@@ -639,7 +639,7 @@ theorem equiv'_symm_apply (f : M → M') (g : M' → M) (hf hg hgf hfg) (i : ι'
 theorem sum_repr_mul_repr {ι'} [Fintype ι'] (b' : Basis ι' R M) (x : M) (i : ι) :
     (∑ j : ι', b.repr (b' j) i * b'.repr x j) = b.repr x i := by
   conv_rhs => rw [← b'.sum_repr x]
-  simp_rw [map_sum, map_smul, Finset.sum_apply']
+  simp_rw [map_sum, map_smul, sum_apply]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [smul_apply, smul_eq_mul, mul_comm]
 
