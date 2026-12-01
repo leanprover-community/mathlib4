@@ -170,8 +170,7 @@ theorem finite_of_fg_isAddTorsion [hG' : AddGroup.FG G] (hG : IsAddTorsion G) : 
 variable {G} in
 /-- A subgroup of a finitely generated commutative additive group is finitely generated, since `ℤ`
 is a Noetherian ring. -/
--- See note [lower instance priority]
-instance (priority := 100) isAddFG_addSubgroup [IsAddFG G] (H : AddSubgroup G) : IsAddFG H :=
+instance isAddFG_addSubgroup [IsAddFG G] (H : AddSubgroup G) : IsAddFG H :=
   H.toIntSubmodule_toAddSubgroup ▸
     (Submodule.fg_iff_addSubgroup_fg _).mp (IsNoetherian.noetherian H.toIntSubmodule)
 
@@ -211,9 +210,7 @@ variable {G} in
 /-- A subgroup of a finitely generated commutative group is finitely generated, since `ℤ` is a
 Noetherian ring. -/
 @[to_additive existing]
--- See note [lower instance priority]
-instance (priority := 100) isMulFG_subgroup [CommGroup G] [IsMulFG G] (H : Subgroup G) :
-    IsMulFG H :=
+instance isMulFG_subgroup [CommGroup G] [IsMulFG G] (H : Subgroup G) : IsMulFG H :=
   (Subgroup.fg_iff_add_fg H).mpr inferInstance
 
 end CommGroup
