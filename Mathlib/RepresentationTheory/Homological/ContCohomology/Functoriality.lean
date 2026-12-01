@@ -277,6 +277,49 @@ lemma resNatTrans_comp_app (φ : H →ₜ* G) (ψ : K →ₜ* H) (X : TopRep k G
   with_unfolding_all exact
     (Hn.congr_map (homogeneousCochainsResNatTrans_comp_app φ ψ X)).trans (Hn.map_comp _ _)
 
+/-- The cochain map `homogeneousCochains X ⟶ homogeneousCochains Y` induced by a continuous group
+homomorphism `φ : H →ₜ* G` and a morphism of topological `H`-representations `f : res φ X ⟶ Y`:
+restriction along `φ` followed by the map induced by `f`. -/
+noncomputable def cochainsResMap (φ : H →ₜ* G) (f : res (φ : H →* G) X ⟶ Y) :
+    X.homogeneousCochains ⟶ Y.homogeneousCochains :=
+  (homogeneousCochainsResNatTrans k φ).app X ≫ (homogeneousCochainsFunctor k H).map f
+
+lemma cochainsResMap_f (φ : H →ₜ* G) (f : res (φ : H →* G) X ⟶ Y) (i : ℕ) :
+    (cochainsResMap φ f).f i =
+      homogeneousCochainsXRes φ X i ≫ (invariantsFunctor k H).map (resolutionMap f (i + 1)) := by
+  rw [cochainsResMap, HomologicalComplex.comp_f, homogeneousCochainsResNatTrans_app_f]
+  rfl
+
+lemma cochainsResMap_f_hom (φ : H →ₜ* G) (f : res (φ : H →* G) X ⟶ Y) (i : ℕ) :
+    ((cochainsResMap φ f).f i).hom =
+      ((invariantsFunctor k H).map (resolutionMap f (i + 1))).hom.comp
+        (homogeneousCochainsXRes φ X i).hom := by
+  rw [cochainsResMap_f]
+  rfl
+
+@[simp]
+lemma cochainsResMap_id (X : TopRep k G) : cochainsResMap (.id G) (𝟙 X) = 𝟙 _ := by
+  unfold cochainsResMap
+  rw [homogeneousCochainsResNatTrans_id_app]
+  exact (Category.id_comp _).trans ((homogeneousCochainsFunctor k G).map_id X)
+
+@[reassoc]
+lemma cochainsResMap_comp (φ : H →ₜ* G) (ψ : K →ₜ* H)
+    (f : res (φ : H →* G) X ⟶ Y) (g : res (ψ : K →* H) Y ⟶ Z) :
+    cochainsResMap (φ.comp ψ) ((resFunctor (ψ : K →* H)).map f ≫ g) =
+      cochainsResMap φ f ≫ cochainsResMap ψ g := by
+  calc
+    _ = ((homogeneousCochainsResNatTrans k φ).app X ≫
+          (homogeneousCochainsResNatTrans k ψ).app (res (φ : H →* G) X)) ≫
+        (homogeneousCochainsFunctor k K).map ((resFunctor (ψ : K →* H)).map f) ≫
+          (homogeneousCochainsFunctor k K).map g := by
+      rw [cochainsResMap, homogeneousCochainsResNatTrans_comp_app, ← Functor.map_comp]
+      rfl
+    _ = _ := by
+      rw [Category.assoc, ← Category.assoc _ ((homogeneousCochainsFunctor k K).map _),
+        ← Functor.comp_map, ← NatTrans.naturality]
+      exact (congrArg _ (Category.assoc _ _ _)).trans (Category.assoc _ _ _).symm
+
 /-- The map `Hⁿ(G, X) ⟶ Hⁿ(H, Y)` on continuous cohomology induced by a continuous group
 homomorphism `φ : H →ₜ* G` and a morphism of topological `H`-representations
 `f : res φ X ⟶ Y`.
@@ -287,30 +330,59 @@ noncomputable def resMap (φ : H →ₜ* G) (f : res (φ : H →* G) X ⟶ Y) (n
     Hₜ n X ⟶ Hₜ n Y :=
   (resNatTrans k φ n).app X ≫ (HₜFunct k H n).map f
 
-@[simp]
-lemma resMap_id (X : TopRep k G) (n : ℕ) : resMap (.id G) (𝟙 X) n = 𝟙 _ := by
-  unfold resMap
-  erw [map_id, Category.comp_id, resNatTrans_id_app]
-  rfl
+lemma resMap_eq (φ : H →ₜ* G) (f : res (φ : H →* G) X ⟶ Y) (n : ℕ) :
+    resMap φ f n = homologyMap (cochainsResMap φ f) n := by
+  rw [resMap, resNatTrans_app]
+  exact (homologyMap_comp _ _ _).symm
 
--- Keep the cohomology functor folded when generating the reassociated lemma.
-set_option allowUnsafeReducibility true in
-attribute [local irreducible] continuousCohomologyFunctor in
+@[simp]
+lemma resMap_id (X : TopRep k G) (n : ℕ) : resMap (.id G) (𝟙 X) n = 𝟙 _ :=
+  (resMap_eq _ _ n).trans (by rw [cochainsResMap_id, homologyMap_id])
+
 @[reassoc]
 lemma resMap_comp (φ : H →ₜ* G) (ψ : K →ₜ* H)
     (f : res (φ : H →* G) X ⟶ Y) (g : res (ψ : K →* H) Y ⟶ Z) (n : ℕ) :
     resMap (φ.comp ψ) ((resFunctor (ψ : K →* H)).map f ≫ g) n =
       resMap φ f n ≫ resMap ψ g n := by
-  with_unfolding_all change
-    (resNatTrans k (φ.comp ψ) n).app X ≫
-      (HₜFunct k K n).map ((resFunctor (ψ : K →* H)).map f ≫ g) =
-    ((resNatTrans k φ n).app X ≫ (HₜFunct k H n).map f) ≫
-      (resNatTrans k ψ n).app Y ≫ (HₜFunct k K n).map g
-  erw [map_comp, resNatTrans_comp_app]
-  rw [Category.assoc, ←Category.assoc ((HₜFunct k H n).map f), NatTrans.naturality]
-  apply Category.assoc
+  rw [resMap_eq, resMap_eq, resMap_eq, cochainsResMap_comp, homologyMap_comp]
 
+/-- The map `Zⁿ(G, X) ⟶ Zⁿ(H, Y)` on cocycles induced by a continuous group homomorphism
+`φ : H →ₜ* G` and a morphism of topological `H`-representations `f : res φ X ⟶ Y`. -/
+noncomputable abbrev cocyclesResMap (φ : H →ₜ* G) (f : res (φ : H →* G) X ⟶ Y) (n : ℕ) :
+    cocycles X n ⟶ cocycles Y n :=
+  HomologicalComplex.cyclesMap (cochainsResMap φ f) n
+
+@[simp]
+lemma cocyclesResMap_id (X : TopRep k G) (n : ℕ) : cocyclesResMap (.id G) (𝟙 X) n = 𝟙 _ := by
+  simp [cocyclesResMap]
+
+@[reassoc]
+lemma cocyclesResMap_comp (φ : H →ₜ* G) (ψ : K →ₜ* H)
+    (f : res (φ : H →* G) X ⟶ Y) (g : res (ψ : K →* H) Y ⟶ Z) (n : ℕ) :
+    cocyclesResMap (φ.comp ψ) ((resFunctor (ψ : K →* H)).map f ≫ g) n =
+      cocyclesResMap φ f n ≫ cocyclesResMap ψ g n := by
+  dsimp only [cocyclesResMap]
+  rw [cochainsResMap_comp, HomologicalComplex.cyclesMap_comp]
+
+@[reassoc]
+theorem π_resMap (φ : H →ₜ* G) (f : res (φ : H →* G) X ⟶ Y) (n : ℕ) :
+    π X n ≫ resMap φ f n = cocyclesResMap φ f n ≫ π Y n := by
+  rw [resMap_eq]
+  exact HomologicalComplex.homologyπ_naturality _ _
+
+@[deprecated (since := "2026-11-20")] alias cochainsMap := cochainsResMap
+@[deprecated (since := "2026-11-20")] alias cochainsMap_f := cochainsResMap_f
+@[deprecated (since := "2026-11-20")] alias cochainsMap_f_hom := cochainsResMap_f_hom
+@[deprecated (since := "2026-11-20")] alias cochainsMap_id := cochainsResMap_id
+@[deprecated (since := "2026-11-20")] alias cochainsMap_comp := cochainsResMap_comp
+@[deprecated (since := "2026-11-20")] alias cochainsMap_comp_assoc := cochainsResMap_comp_assoc
+@[deprecated (since := "2026-11-20")] alias cocyclesMap := cocyclesResMap
+@[deprecated (since := "2026-11-20")] alias cocyclesMap_id := cocyclesResMap_id
+@[deprecated (since := "2026-11-20")] alias cocyclesMap_comp := cocyclesResMap_comp
+@[deprecated (since := "2026-11-20")] alias cocyclesMap_comp_assoc := cocyclesResMap_comp_assoc
 @[deprecated (since := "2026-11-20")] alias map := resMap
+@[deprecated (since := "2026-11-20")] alias π_map := π_resMap
+@[deprecated (since := "2026-11-20")] alias π_map_assoc := π_resMap_assoc
 @[deprecated (since := "2026-11-20")] alias map_id := resMap_id
 @[deprecated (since := "2026-11-20")] alias map_comp := resMap_comp
 @[deprecated (since := "2026-11-20")] alias map_comp_assoc := resMap_comp_assoc
