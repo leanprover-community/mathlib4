@@ -551,7 +551,8 @@ theorem ae_restrict_iUnion_eq [Countable ι] (s : ι → Set α) :
 @[simp]
 theorem ae_restrict_union_eq (s t : Set α) :
     ae (μ.restrict (s ∪ t)) = ae (μ.restrict s) ⊔ ae (μ.restrict t) := by
-  simp [union_eq_iUnion, iSup_bool_eq]
+  rw [union_eq_iUnion, ae_restrict_iUnion_eq, iSup_bool_eq]
+  simp
 
 theorem ae_restrict_biUnion_eq (s : ι → Set α) {t : Set ι} (ht : t.Countable) :
     ae (μ.restrict (⋃ i ∈ t, s i)) = ⨆ i ∈ t, ae (μ.restrict (s i)) := by
