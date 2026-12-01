@@ -746,7 +746,7 @@ theorem norm_trace_mul_le_frobenius_norm (A : Matrix m n α) (B : Matrix n m α)
   rw [trace_mul_comm, ← frobenius_norm_conjTranspose A]
   simp_rw [frobenius_norm_eq_norm_toLp]
   grw [← norm_inner_le_norm (𝕜 := α)]
-  simp [trace, Matrix.mul_apply, PiLp.inner_apply, mul_comm]
+  simp [trace, Matrix.mul_apply, PiLp.inner_apply]
 
 theorem nnNorm_trace_mul_le_frobenius_nnNorm (A : Matrix m n α) (B : Matrix n m α) :
     ‖(A * B).trace‖₊ ≤ ‖A‖₊ * ‖B‖₊ :=
