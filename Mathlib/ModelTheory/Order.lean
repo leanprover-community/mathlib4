@@ -54,7 +54,6 @@ This file defines ordered first-order languages and structures, as well as their
 
 @[expose] public section
 
-
 universe u v w w'
 
 namespace FirstOrder
@@ -561,10 +560,6 @@ end FirstOrder
 namespace Order
 
 open FirstOrder FirstOrder.Language
-
-variable (α β : Type w') [LinearOrder α] [LinearOrder β]
-    [Countable α] [DenselyOrdered α] [NoMinOrder α] [NoMaxOrder α]
-    [Nonempty α] [Countable β] [DenselyOrdered β] [NoMinOrder β] [NoMaxOrder β] [Nonempty β]
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A model-theoretic adaptation of the proof of `Order.iso_of_countable_dense`: two countable,

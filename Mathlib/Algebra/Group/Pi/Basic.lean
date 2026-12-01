@@ -85,7 +85,7 @@ instance monoid [∀ i, Monoid (f i)] : Monoid (∀ i, f i) where
 @[to_additive]
 instance commMonoid [∀ i, CommMonoid (f i)] : CommMonoid (∀ i, f i) where
 
-@[to_additive Pi.subNegMonoid]
+@[to_additive]
 instance divInvMonoid [∀ i, DivInvMonoid (f i)] : DivInvMonoid (∀ i, f i) where
   zpow := fun z x i => x i ^ z
   div_eq_mul_inv := by intros; ext; exact div_eq_mul_inv _ _

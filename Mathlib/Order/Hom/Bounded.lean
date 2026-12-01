@@ -30,7 +30,6 @@ be satisfied by itself and all stricter types.
 
 @[expose] public section
 
-
 open Function OrderDual
 
 variable {F α β γ δ : Type*}
@@ -52,14 +51,17 @@ structure BotHom (α β : Type*) [Bot α] [Bot β] where
 
 /-- The type of bounded order homomorphisms from `α` to `β`. -/
 structure BoundedOrderHom (α β : Type*) [Preorder α] [Preorder β] [BoundedOrder α]
-  [BoundedOrder β] extends OrderHom α β where
-  /-- The function preserves the top element. The preferred spelling is `map_top`. -/
-  map_top' : toFun ⊤ = ⊤
-  /-- The function preserves the bottom element. The preferred spelling is `map_bot`. -/
-  map_bot' : toFun ⊥ = ⊥
+  [BoundedOrder β] extends OrderHom α β, TopHom α β, BotHom α β where
+
+/-- Reinterpret a `BoundedOrderHom` as a `TopHom`. -/
+add_decl_doc BoundedOrderHom.toTopHom
+
+/-- Reinterpret a `BoundedOrderHom` as a `BotHom`. -/
+add_decl_doc BoundedOrderHom.toBotHom
 
 attribute [to_dual self (reorder := map_top' map_bot')] BoundedOrderHom.mk
 attribute [to_dual existing] BoundedOrderHom.map_bot'
+attribute [to_dual existing] BoundedOrderHom.toBotHom
 
 section
 
@@ -156,7 +158,6 @@ def BoundedOrderHom.ofClass [Preorder α] [Preorder β] [BoundedOrder α]
   BoundedOrderHom.ofClass
 
 /-! ### Top and bot homomorphisms -/
-
 
 namespace TopHom
 
@@ -361,11 +362,6 @@ namespace BoundedOrderHom
 variable [Preorder α] [Preorder β] [Preorder γ] [Preorder δ] [BoundedOrder α] [BoundedOrder β]
   [BoundedOrder γ] [BoundedOrder δ]
 
-/-- Reinterpret a `BoundedOrderHom` as a `TopHom`. -/
-@[to_dual /-- Reinterpret a `BoundedOrderHom` as a `BotHom`. -/]
-def toTopHom (f : BoundedOrderHom α β) : TopHom α β where
-  __ := f
-
 @[macro_inline]
 instance : FunLike (BoundedOrderHom α β) α β where
   coe f := f.toFun
@@ -474,7 +470,6 @@ theorem cancel_left {g : BoundedOrderHom β γ} {f₁ f₂ : BoundedOrderHom α 
 end BoundedOrderHom
 
 /-! ### Dual homs -/
-
 
 namespace TopHom
 

@@ -131,6 +131,50 @@ def underObj (W : MorphismProperty T) {X : T} : ObjectProperty (Under X) := fun 
 instance [W.RespectsIso] : (W.underObj (X := X)).IsClosedUnderIsomorphisms :=
   inferInstanceAs <| (W.commaObj _ _).IsClosedUnderIsomorphisms
 
+/-- The object property on `Arrow T` induced by a morphism property on `T`. -/
+def objectPropertyArrow (W : MorphismProperty T) : ObjectProperty (Arrow T) := fun f ↦ W f.hom
+
+@[simp] lemma objectPropertyArrow_iff (Y : Arrow T) : W.objectPropertyArrow Y ↔ W Y.hom := .rfl
+
+instance [W.RespectsIso] : W.objectPropertyArrow.IsClosedUnderIsomorphisms :=
+  inferInstanceAs <| (W.commaObj _ _).IsClosedUnderIsomorphisms
+
+/-- The morphism property on `T` induced by an object property on `Arrow T`. -/
+def _root_.CategoryTheory.ObjectProperty.toMorphismProperty (W : ObjectProperty (Arrow T)) :
+    MorphismProperty T := fun _ _ f ↦ W f
+
+@[simp]
+lemma _root_.CategoryTheory.ObjectProperty.toMorphismProperty_iff {W : ObjectProperty (Arrow T)}
+    {X Y : T} (f : X ⟶ Y) : W.toMorphismProperty f ↔ W (Arrow.mk f) := .rfl
+
+instance _root_.CategoryTheory.ObjectProperty.respectsIso_toMorphismProperty
+    (W : ObjectProperty (Arrow T)) [W.IsClosedUnderIsomorphisms] :
+    W.toMorphismProperty.RespectsIso :=
+  RespectsIso.of_respects_arrow_iso _ (fun _ _ ↦ ObjectProperty.IsClosedUnderIsomorphisms.of_iso)
+
+@[simp]
+lemma isClosedUnderIsomorphisms_objectPropertyArrow_iff :
+    W.objectPropertyArrow.IsClosedUnderIsomorphisms ↔ W.RespectsIso :=
+  ⟨fun _ ↦ inferInstanceAs W.objectPropertyArrow.toMorphismProperty.RespectsIso,
+    fun _ ↦ inferInstance⟩
+
+variable (T) in
+/-- There is an equivalence between morphism properties on `T` and object properties
+on `Arrow T`. -/
+@[simps]
+def objectPropertyArrowOrderIso : MorphismProperty T ≃o ObjectProperty (Arrow T) where
+  toFun := objectPropertyArrow
+  invFun := ObjectProperty.toMorphismProperty
+  map_rel_iff' := ⟨fun h _ _ f ha ↦ h f ha, fun h f ha ↦ h _ ha⟩
+
+@[simp]
+lemma toMorphismProperty_objectPropertyArrow (W : MorphismProperty T) :
+    W.objectPropertyArrow.toMorphismProperty = W := rfl
+
+@[simp]
+lemma _root_.CategoryTheory.ObjectProperty.objectPropertyArrow_toMorphismProperty
+    (W : ObjectProperty (Arrow T)) : W.toMorphismProperty.objectPropertyArrow = W := rfl
+
 @[simp]
 lemma inverseImage_op_overObj (W : MorphismProperty T) {X : T} :
     W.overObj.op.inverseImage (Under.opEquivOpOver X).functor = W.op.underObj := rfl
@@ -840,6 +884,20 @@ instance HasFactorization.over
       Z := .mk (hf.p ≫ Y.hom)
       i := CategoryTheory.Over.homMk hf.i
       p := CategoryTheory.Over.homMk hf.p
+      hi := hf.hi
+      hp := hf.hp
+    }⟩
+
+instance HasFactorization.under
+    {C : Type*} [Category* C] (W₁ W₂ : MorphismProperty C)
+    [W₁.HasFactorization W₂] (S : C) :
+    (W₁.under (X := S)).HasFactorization W₂.under where
+  nonempty_mapFactorizationData {X Y} f := by
+    let hf := W₁.factorizationData W₂ f.right
+    exact ⟨{
+      Z := .mk (X.hom ≫ hf.i)
+      i := CategoryTheory.Under.homMk hf.i
+      p := CategoryTheory.Under.homMk hf.p
       hi := hf.hi
       hp := hf.hp
     }⟩
