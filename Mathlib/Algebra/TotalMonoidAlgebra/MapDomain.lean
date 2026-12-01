@@ -22,7 +22,7 @@ variable {ι F R S T M N O : Type*}
 
 namespace TotalMonoidAlgebra
 
-open Function Filter
+open Finset Function Filter
 
 section Semiring
 variable [Semiring R] [Semiring S] [Semiring T]
