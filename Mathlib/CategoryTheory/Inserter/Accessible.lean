@@ -973,8 +973,8 @@ F(S) --> F(T) ---> F(E)
 G(T) ------------> G(E)
         G(v)
 ```
-where S and T are κ-presentable objects and u : S → T and v : T ⟶ K are morphisms,
-There exists a functor `ξ : Λ ⥤ CostructuredArrow (isCardinalPresentable K κ).ι E.obj`
+where `S` and `T` are κ-presentable objects and `u : S → T` and `v : T ⟶ E` are morphisms,
+There exists a functor `ξ : Λ ⥤ CostructuredArrow (isCardinalPresentable K κ).ι Φ.obj`
 equipped with natural maps `ψᵢⱼ : F(ξᵢ) ⟶ G(ξⱼ)` for all `i < j` and a commutative diagram
 ```
 F(S) --> F(T) ---> F(ξᵢ) --> F(E)
@@ -1077,7 +1077,7 @@ F(S) --> F(T) ---> F(E)
 G(T) ------------> G(E)
         G(v)
 ```
-where S and T are κ-presentable objects and u : S → T and v : T ⟶ K are morphisms,
+where `S` and `T` are κ-presentable objects and `u : S → T` and `v : T ⟶ E` are morphisms,
 one can find a factorization
 ```
 F(S) --> F(T) ---> F(U) --> F(E)
@@ -1086,7 +1086,7 @@ F(S) --> F(T) ---> F(U) --> F(E)
 G(T) ------------> G(U) --> F(E)
          G(v')
 ```
-where U is κ-presentable.
+where `U` is κ-presentable.
 
 This is Lemma 4.5 in [positselski2024]
 -/
