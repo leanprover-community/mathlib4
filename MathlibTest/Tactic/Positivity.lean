@@ -6,6 +6,7 @@ public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.PosLog
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import Mathlib.Basic.ENNReal.Basic
@@ -502,6 +503,10 @@ example : 0 ≠ Real.log (-0.99) := by positivity
 example : 0 ≤ Real.log 1 := by positivity
 example : 0 ≤ Real.log 0 := by positivity
 example : 0 ≤ Real.log (-1) := by positivity
+
+example (x : ℝ) : 0 ≤ Real.posLog x := by positivity
+example (x : ℝ) : 0 < 1 + Real.posLog x := by positivity
+example (x y : ℝ) : 0 ≤ Real.posLog x * Real.posLog y := by positivity
 
 example : 0 < Real.arctan 1.1 := by positivity
 example {r : ℝ} (hr : 0 ≤ r) : 0 ≤ Real.arctan r := by positivity
