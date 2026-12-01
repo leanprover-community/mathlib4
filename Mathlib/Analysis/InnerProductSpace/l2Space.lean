@@ -82,7 +82,7 @@ We also define a *predicate* `IsHilbertSum 𝕜 G V`, where `V : Π i, G i →�
 
 * `exists_hilbertBasis`: A Hilbert space admits a Hilbert basis.
 
-## Keywords
+## Tags
 
 Hilbert space, Hilbert sum, l2, Hilbert basis, unitary equivalence, isometric isomorphism
 -/
@@ -101,7 +101,6 @@ variable {G : ι → Type*} [∀ i, NormedAddCommGroup (G i)] [∀ i, InnerProdu
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
 /-! ### Inner product space structure on `lp G 2` -/
-
 
 namespace lp
 
@@ -173,7 +172,6 @@ theorem inner_single_right [DecidableEq ι] (i : ι) (a : G i) (f : lp G 2) :
 end lp
 
 /-! ### Identification of a general Hilbert space `E` with a Hilbert sum -/
-
 
 namespace OrthogonalFamily
 
@@ -365,7 +363,6 @@ theorem Submodule.isHilbertSumOrthogonal (K : Submodule 𝕜 E) [hK : CompleteSp
 end IsHilbertSum
 
 /-! ### Hilbert bases -/
-
 
 section
 
