@@ -1111,7 +1111,7 @@ lemma exists_Δ_of_pentagon
       σ ≫ G.map v' = F.map u ≫ F.map v' ≫ U.left.obj.hom ∧
       v' ≫ U.hom.hom = v := by
   let O₀ := isCardinalPresentable K κ -- shorthand to make things a bit more compact
-  /- using the previous lemma, we obtain a functor
+  /- Using the previous lemma (`exists_seg_of_pentagon`), we obtain a functor
   `ξ : Λ ⥤ CostructuredArrow (isCardinalPresentable K κ).ι E.obj`
   equipped with natural maps `ψᵢ : F(ξᵢ) ⟶ G(ξᵢ₊₁)` and a commutative diagram
   ```
@@ -1121,8 +1121,7 @@ lemma exists_Δ_of_pentagon
   G(T) ------------> G(ξᵢ₊₁) --> G(E)
            G(v')
   ```
-  for all `i`; the data is encoded as `S : Seg κ Λ E`.
-  -/
+  for all `i`; the data is encoded as `S : Seg κ Λ E`. -/
   obtain ⟨S, v₀, hS, hv₀'⟩ := exists_seg_of_pentagon κ Λ hΛ E S T σ u v h
   let Ψ :
       S.functor ⋙ CostructuredArrow.proj (isCardinalPresentable K κ).ι E.obj ⋙
