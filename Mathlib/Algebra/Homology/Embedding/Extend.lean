@@ -347,8 +347,8 @@ noncomputable def mapHomologicalComplexExtendXIso (i' : ι') :
     (((F.mapHomologicalComplex c).obj K).extend e).X i' ≅
       F.obj ((K.extend e).X i') :=
   if hi' : ∃ i, e.f i = i' then
-    ((F.mapHomologicalComplex c).obj K).extendXIso e (hi'.choose_spec) ≪≫
-      F.mapIso (K.extendXIso e (hi'.choose_spec)).symm
+    ((F.mapHomologicalComplex c).obj K).extendXIso e hi'.choose_spec ≪≫
+      F.mapIso (K.extendXIso e hi'.choose_spec).symm
   else
     (isZero_extend_X _ _ _ (by tauto)).iso
       (F.map_isZero (isZero_extend_X _ _ _ (by tauto)))
