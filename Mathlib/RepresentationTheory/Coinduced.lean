@@ -65,6 +65,7 @@ def coindV : Submodule k (H → A) where
 
 instance : CoeFun (coindV φ σ) (fun _ => H → A) := ⟨Subtype.val⟩
 
+variable {φ σ} in
 @[simp]
 lemma mem_coindV {f : H → A} : f ∈ coindV φ σ ↔ ∀ (g : G) (h : H), f (φ g * h) = σ g (f h) :=
   Iff.rfl
@@ -134,6 +135,8 @@ def coindMap (φ : G →* H) (f : σ.IntertwiningMap ρ) : (coind φ σ).Intertw
 
 lemma coe_coindMap_apply (f : σ.IntertwiningMap ρ) (x : coindV φ σ) :
     (coindMap φ f) x = (f.toLinearMap.compLeft H) x := rfl
+
+@[deprecated (since := "2026-09-20")] alias coindMap_coe_apply := coe_coindMap_apply
 
 @[simp]
 lemma coe_coindMap_apply_apply (f : σ.IntertwiningMap ρ) (x : coindV φ σ) (h : H) :

@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.Subcomplex
 public import Mathlib.CategoryTheory.Limits.Types.Multicoequalizer
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Colimits involving subcomplexes of a simplicial set
 
@@ -59,8 +62,6 @@ noncomputable def isColimit :
     exact (Multicofork.isColimitMapEquiv _ _).invFun
       (Types.isColimitOfMulticoequalizerDiagram h'))
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- A colimit multicofork attached to a `MulticoequalizerDiagram`
 structure in the complete lattice of subcomplexes of a simplicial set.
 In this variant, we assume that the index type `ι` has a linear order. This allows
