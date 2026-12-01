@@ -8,7 +8,7 @@ module
 public import Mathlib.Combinatorics.Colex
 public import Mathlib.RingTheory.MvPolynomial.MonomialOrder
 
-import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
+import Mathlib.RingTheory.MvPolynomial.Ideal
 
 /-! # Division algorithm with respect to monomial orders
 
