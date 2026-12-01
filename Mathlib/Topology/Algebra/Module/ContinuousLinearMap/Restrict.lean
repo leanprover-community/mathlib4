@@ -50,11 +50,6 @@ variable {R : Type*} [Semiring R] {M : Type*} [TopologicalSpace M] [AddCommMonoi
 def subtypeL (p : Submodule R M) : p →L[R] M where
   toLinearMap := p.subtype
 
-/-- `Submodule.inclusion` as a `ContinuousLinearMap`. -/
-def inclusionL {p q : Submodule R M} (h : p ≤ q) : p →L[R] q where
-  toLinearMap := Submodule.inclusion h
-  cont := continuous_inclusion h
-
 @[simp, norm_cast]
 theorem toLinearMap_subtypeL (p : Submodule R M) : (p.subtypeL : p →ₗ[R] M) = p.subtype := rfl
 
@@ -81,6 +76,23 @@ theorem range_subtypeL (p : Submodule R M) : (p.subtypeL : p →ₗ[R] M).range 
 @[deprecated ker_subtype +typeChanged (since := "2026-05-06")]
 theorem ker_subtypeL (p : Submodule R M) : (p.subtypeL : p →ₗ[R] M).ker = ⊥ :=
   Submodule.ker_subtype _
+
+/-- `Submodule.inclusion` as a `ContinuousLinearMap`. -/
+def inclusionL {p q : Submodule R M} (h : p ≤ q) : p →L[R] q where
+  toLinearMap := Submodule.inclusion h
+  cont := continuous_inclusion h
+
+@[simp, norm_cast]
+theorem toLinearMap_inclusionL {p q : Submodule R M} (h : p ≤ q) :
+    (inclusionL h).toLinearMap = inclusion h :=
+  rfl
+
+@[simp]
+theorem coe_inclusionL {p q : Submodule R M} (h : p ≤ q) (x : p) : (inclusionL h x : M) = x :=
+  rfl
+
+theorem inclusionL_apply {p q : Submodule R M} (h : p ≤ q) (x : p) : inclusionL h x = ⟨x, h x.2⟩ :=
+  rfl
 
 end Semiring
 
