@@ -6,6 +6,7 @@ Authors: Jeremy Avigad, Leonardo de Moura, Mario Carneiro, Johannes Hölzl
 module
 
 public import Mathlib.Algebra.Order.Monoid.Defs
+public import Mathlib.Order.DiscreteOrder
 public import Mathlib.Order.Hom.Basic
 
 set_option doc.verso true
@@ -79,3 +80,15 @@ See also `OrderIso.mulRight` when working in an ordered group. -/
 def OrderEmbedding.mulRight {α : Type*} [Mul α] [LinearOrder α]
     [MulRightStrictMono α] (m : α) : α ↪o α :=
   OrderEmbedding.ofStrictMono (fun n => n * m) mul_left_strictMono
+
+namespace PartialOrder.DiscreteOrder
+
+variable {α : Type*} [p : PartialOrder α] [hd : PartialOrder.IsDiscreteOrder α]
+
+/-- Addition preserves the discrete order. -/
+instance isOrderedAddMonoid [AddCommMonoid α] : IsOrderedAddMonoid α where
+  add_le_add_left _ _ h _ := by
+    rw [eq_bot (p := p)] at h ⊢
+    congr
+
+end PartialOrder.DiscreteOrder

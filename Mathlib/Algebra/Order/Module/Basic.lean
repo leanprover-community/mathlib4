@@ -9,6 +9,7 @@ public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Algebra.GroupWithZero.Invertible
 public import Mathlib.Algebra.Order.Group.Unbundled.Abs
 public import Mathlib.Algebra.Order.Module.Defs
+public import Mathlib.Order.DiscreteOrder
 
 /-!
 # Further lemmas about monotonicity of scalar multiplication
@@ -59,3 +60,29 @@ lemma sup_eq_half_smul_add_add_abs_sub' (x y : M) : x ⊔ y = (2⁻¹ : 𝕜) �
   let := invertibleOfNonzero (two_ne_zero' 𝕜); sup_eq_half_smul_add_add_abs_sub 𝕜 x y
 
 end DivisionSemiring
+
+namespace PartialOrder.DiscreteOrder
+
+variable {α : Type*} [p : PartialOrder α] [hd : PartialOrder.IsDiscreteOrder α]
+
+/-- Scalar multiplication preserves the discrete order. -/
+instance posSMulMono (R : Type*) [Zero R] [Preorder R] [SMul R α] : PosSMulMono R α := by
+  constructor
+  intro a ha b1 b2 hb
+  rw [eq_bot (p := p)] at hb ⊢
+  congr
+
+instance sMulPosMono (R : Type*) [Preorder R] [Monoid R] [AddMonoid α] [DistribMulAction R α] :
+    SMulPosMono R α := by
+  constructor
+  intro b hb a1 a2 ha
+  rw [eq_bot (p := p)] at hb ⊢
+  rw [← hb, smul_zero, smul_zero]
+  congr
+
+instance isOrderedModule (R : Type*) [Zero R] [Preorder R] [Monoid R]
+    [AddMonoid α] [DistribMulAction R α] : IsOrderedModule R α where
+  toPosSMulMono := inferInstance
+  toSMulPosMono := inferInstance
+
+end PartialOrder.DiscreteOrder

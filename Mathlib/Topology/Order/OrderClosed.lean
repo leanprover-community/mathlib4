@@ -5,6 +5,7 @@ Authors: Johannes Hölzl, Mario Carneiro, Yury Kudryashov
 -/
 module
 
+public import Mathlib.Order.DiscreteOrder
 public import Mathlib.Topology.Order.LeftRight
 public import Mathlib.Topology.Separation.Hausdorff
 
@@ -757,3 +758,23 @@ instance {ι : Type*} {α : ι → Type*} [∀ i, Preorder (α i)] [∀ i, Topol
 instance Pi.orderClosedTopology' [Preorder β] [TopologicalSpace β] [OrderClosedTopology β] :
     OrderClosedTopology (α → β) :=
   inferInstance
+
+namespace PartialOrder.DiscreteOrder
+
+variable {α : Type*} [p : PartialOrder α] [hd : PartialOrder.IsDiscreteOrder α]
+
+/-- Principal upper sets in the discrete order are singletons. -/
+theorem Ici_eq_singleton (a : α) : Set.Ici a = {a} := by
+  ext x
+  rw [Set.mem_Ici, Set.mem_singleton_iff]
+  rw [eq_bot (p := p)]
+  exact eq_comm
+
+/-- Principal upper sets in the discrete order are singletons closed on a T₁ space. -/
+instance [TopologicalSpace α] [T1Space α] : ClosedIciTopology α := by
+  constructor
+  intro a
+  rw [Ici_eq_singleton a]
+  exact isClosed_singleton
+
+end PartialOrder.DiscreteOrder
