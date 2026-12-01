@@ -182,7 +182,7 @@ end LE
 end Semigroup
 
 @[to_additive]
-instance CanonicallyOrderedMul.toIsOrderedMonoid
+instance (priority := low) CanonicallyOrderedMul.toIsOrderedMonoid
     [CommMonoid α] [Preorder α] [CanonicallyOrderedMul α] : IsOrderedMonoid α where
   mul_le_mul_left _ _ := mul_le_mul_left
 
