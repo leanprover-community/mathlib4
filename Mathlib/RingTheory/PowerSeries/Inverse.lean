@@ -27,6 +27,7 @@ field of `k⟦X⟧` and `k`, when `k` is a field.
 
 @[expose] public section
 
+
 noncomputable section
 
 open Polynomial
