@@ -38,7 +38,6 @@ results in the variable `a` come in two flavors: those for `RCLike 𝕜` and tho
 
 ## Main results
 
-
 + `tendsto_cfc_fun`: If `F : X → R → R` tends to `f : R → R` uniformly on the spectrum of `a`, and
   all these functions are continuous on the spectrum, then `fun x ↦ cfc (F x) a` tends
   to `cfc f a`.
@@ -405,7 +404,7 @@ section NNReal
 
 variable {X A : Type*} [NormedRing A] [StarRing A]
     [NormedAlgebra ℝ A] [IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
-    [ContinuousStar A] [PartialOrder A] [StarOrderedRing A] [NonnegSpectrumClass ℝ A]
+    [ContinuousStar A] [PartialOrder A] [StarOrderedRing A]
 
 variable (A) in
 /-- A version of `continuousOn_cfc` over `ℝ≥0` instead of `RCLike 𝕜`. -/
@@ -955,7 +954,7 @@ section NNReal
 variable {X A : Type*} [NonUnitalNormedRing A] [StarRing A]
     [NormedSpace ℝ A] [IsScalarTower ℝ A A] [SMulCommClass ℝ A A] [ContinuousStar A]
     [NonUnitalIsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
-    [PartialOrder A] [StarOrderedRing A] [NonnegSpectrumClass ℝ A]
+    [PartialOrder A] [StarOrderedRing A]
 
 variable (A) in
 /-- A version of `continuousOn_cfcₙ` over `ℝ≥0` instead of `RCLike 𝕜`. -/

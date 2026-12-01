@@ -15,6 +15,9 @@ import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.ConjS
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import Mathlib.Tactic.NormNum.GCD
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Order properties of `Ring.inverse` in C⋆-algebras
 
@@ -104,6 +107,5 @@ public lemma convexOn_ringInverse_algebraMap_add {t : ℝ} (ht : 0 < t) :
     LinearMap.id_coe, id_eq, AffineMap.const_apply, image_add_right, preimage_add_const_Ici,
     sub_neg_eq_add, zero_add, addl]
   exact fun x hx  => IsStrictlyPositive.of_le (by grind) hx
-
 
 end CStarAlgebra

@@ -9,6 +9,9 @@ public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Set.Sigma
 public import Mathlib.Order.CompleteLattice.Finset
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite sets in a sigma type
 
@@ -31,7 +34,6 @@ is computable and universe-polymorphic.
 open scoped Finset
 
 @[expose] public section
-
 
 open Function Multiset
 
