@@ -55,11 +55,13 @@ theorem countable_sInter_mem {S : Set (Set α)} (hSc : S.Countable) : ⋂₀ S �
 theorem countable_iInter_mem [Countable ι] {s : ι → Set α} : (⋂ i, s i) ∈ l ↔ ∀ i, s i ∈ l :=
   sInter_range s ▸ (countable_sInter_mem (countable_range _)).trans forall_mem_range
 
-theorem countable_bInter_mem {ι : Type*} {S : Set ι} (hS : S.Countable) {s : ∀ i ∈ S, Set α} :
+theorem countable_biInter_mem {ι : Type*} {S : Set ι} (hS : S.Countable) {s : ∀ i ∈ S, Set α} :
     (⋂ i, ⋂ hi : i ∈ S, s i ‹_›) ∈ l ↔ ∀ i, ∀ hi : i ∈ S, s i ‹_› ∈ l := by
   rw [biInter_eq_iInter]
   have := hS.toEncodable
   exact countable_iInter_mem.trans Subtype.forall
+
+@[deprecated (since := "2026-12-01")] alias countable_bInter_mem := countable_biInter_mem
 
 theorem eventually_countable_forall [Countable ι] {p : α → ι → Prop} :
     (∀ᶠ x in l, ∀ i, p x i) ↔ ∀ i, ∀ᶠ x in l, p x i := by
@@ -70,7 +72,7 @@ theorem eventually_countable_ball {ι : Type*} {S : Set ι} (hS : S.Countable)
     {p : α → ∀ i ∈ S, Prop} :
     (∀ᶠ x in l, ∀ i hi, p x i hi) ↔ ∀ i hi, ∀ᶠ x in l, p x i hi := by
   simpa only [Filter.Eventually, ofPred_forall] using
-    @countable_bInter_mem _ l _ _ _ hS fun i hi => { x | p x i hi }
+    @countable_biInter_mem _ l _ _ _ hS fun i hi => { x | p x i hi }
 
 theorem eventually_finset_ball {ι : Type*} {S : Finset ι} {p : α → ∀ i ∈ S, Prop} :
     (∀ᶠ x in l, ∀ i hi, p x i hi) ↔ ∀ i hi, ∀ᶠ x in l, p x i hi :=
@@ -87,18 +89,24 @@ theorem EventuallyEqSet.countable_iUnion [Countable ι] {s t : ι → Set α} (h
   (EventuallySubset.countable_iUnion fun i => (h i).subset).antisymm
     (EventuallySubset.countable_iUnion fun i => (h i).symm.subset)
 
-theorem EventuallySubset.countable_bUnion {ι : Type*} {S : Set ι} (hS : S.Countable)
+theorem EventuallySubset.countable_biUnion {ι : Type*} {S : Set ι} (hS : S.Countable)
     {s t : ∀ i ∈ S, Set α} (h : ∀ i hi, s i hi ≤ᶠ[l] t i hi) :
     ⋃ i ∈ S, s i ‹_› ≤ᶠ[l] ⋃ i ∈ S, t i ‹_› := by
   simp only [biUnion_eq_iUnion]
   have := hS.toEncodable
   exact EventuallySubset.countable_iUnion fun i => h i i.property
 
-theorem EventuallyEqSet.countable_bUnion {ι : Type*} {S : Set ι} (hS : S.Countable)
+@[deprecated (since := "2026-12-01")]
+alias EventuallySubset.countable_bUnion := EventuallySubset.countable_biUnion
+
+theorem EventuallyEqSet.countable_biUnion {ι : Type*} {S : Set ι} (hS : S.Countable)
     {s t : ∀ i ∈ S, Set α} (h : ∀ i hi, s i hi =ᶠ[l] t i hi) :
     ⋃ i ∈ S, s i ‹_› =ᶠ[l] ⋃ i ∈ S, t i ‹_› :=
-  (EventuallySubset.countable_bUnion hS fun i hi => (h i hi).subset).antisymm
-    (EventuallySubset.countable_bUnion hS fun i hi => (h i hi).symm.subset)
+  (EventuallySubset.countable_biUnion hS fun i hi => (h i hi).subset).antisymm
+    (EventuallySubset.countable_biUnion hS fun i hi => (h i hi).symm.subset)
+
+@[deprecated (since := "2026-12-01")]
+alias EventuallyEqSet.countable_bUnion := EventuallyEqSet.countable_biUnion
 
 theorem EventuallySubset.countable_iInter [Countable ι] {s t : ι → Set α} (h : ∀ i, s i ≤ᶠ[l] t i) :
     ⋂ i, s i ≤ᶠ[l] ⋂ i, t i :=
@@ -110,35 +118,41 @@ theorem EventuallyEqSet.countable_iInter [Countable ι] {s t : ι → Set α} (h
   (EventuallySubset.countable_iInter fun i => (h i).subset).antisymm
     (EventuallySubset.countable_iInter fun i => (h i).symm.subset)
 
-theorem EventuallySubset.countable_bInter {ι : Type*} {S : Set ι} (hS : S.Countable)
+theorem EventuallySubset.countable_biInter {ι : Type*} {S : Set ι} (hS : S.Countable)
     {s t : ∀ i ∈ S, Set α} (h : ∀ i hi, s i hi ≤ᶠ[l] t i hi) :
     ⋂ i ∈ S, s i ‹_› ≤ᶠ[l] ⋂ i ∈ S, t i ‹_› := by
   simp only [biInter_eq_iInter]
   have := hS.toEncodable
   exact EventuallySubset.countable_iInter fun i => h i i.property
 
-theorem EventuallyEqSet.countable_bInter {ι : Type*} {S : Set ι} (hS : S.Countable)
+@[deprecated (since := "2026-12-01")]
+alias EventuallySubset.countable_bInter := EventuallySubset.countable_biInter
+
+theorem EventuallyEqSet.countable_biInter {ι : Type*} {S : Set ι} (hS : S.Countable)
     {s t : ∀ i ∈ S, Set α} (h : ∀ i hi, s i hi =ᶠ[l] t i hi) :
     ⋂ i ∈ S, s i ‹_› =ᶠ[l] ⋂ i ∈ S, t i ‹_› :=
-  (EventuallySubset.countable_bInter hS fun i hi => (h i hi).subset).antisymm
-    (EventuallySubset.countable_bInter hS fun i hi => (h i hi).symm.subset)
+  (EventuallySubset.countable_biInter hS fun i hi => (h i hi).subset).antisymm
+    (EventuallySubset.countable_biInter hS fun i hi => (h i hi).symm.subset)
+
+@[deprecated (since := "2026-12-01")]
+alias EventuallyEqSet.countable_bInter := EventuallyEqSet.countable_biInter
 
 @[deprecated (since := "2026-08-14")]
 alias EventuallyLE.countable_iUnion := EventuallySubset.countable_iUnion
 @[deprecated (since := "2026-08-14")]
 alias EventuallyEq.countable_iUnion := EventuallyEqSet.countable_iUnion
 @[deprecated (since := "2026-08-14")]
-alias EventuallyLE.countable_bUnion := EventuallySubset.countable_bUnion
+alias EventuallyLE.countable_bUnion := EventuallySubset.countable_biUnion
 @[deprecated (since := "2026-08-14")]
-alias EventuallyEq.countable_bUnion := EventuallyEqSet.countable_bUnion
+alias EventuallyEq.countable_bUnion := EventuallyEqSet.countable_biUnion
 @[deprecated (since := "2026-08-14")]
 alias EventuallyLE.countable_iInter := EventuallySubset.countable_iInter
 @[deprecated (since := "2026-08-14")]
 alias EventuallyEq.countable_iInter := EventuallyEqSet.countable_iInter
 @[deprecated (since := "2026-08-14")]
-alias EventuallyLE.countable_bInter := EventuallySubset.countable_bInter
+alias EventuallyLE.countable_bInter := EventuallySubset.countable_biInter
 @[deprecated (since := "2026-08-14")]
-alias EventuallyEq.countable_bInter := EventuallyEqSet.countable_bInter
+alias EventuallyEq.countable_bInter := EventuallyEqSet.countable_biInter
 
 /-- Construct a filter with countable intersection property. This constructor deduces
 `Filter.univ_sets` and `Filter.inter_sets` from the countable intersection property. -/
@@ -208,14 +222,14 @@ instance (l : Filter β) [CountableInterFilter l] (f : α → β) :
     CountableInterFilter (comap f l) := by
   refine ⟨fun S hSc hS => ?_⟩
   choose! t htl ht using hS
-  have : (⋂ s ∈ S, t s) ∈ l := (countable_bInter_mem hSc).2 htl
+  have : (⋂ s ∈ S, t s) ∈ l := (countable_biInter_mem hSc).2 htl
   refine ⟨_, this, ?_⟩
   simpa [preimage_iInter] using iInter₂_mono ht
 
 instance (l : Filter α) [CountableInterFilter l] (f : α → β) : CountableInterFilter (map f l) := by
   refine ⟨fun S hSc hS => ?_⟩
   simp only [mem_map, sInter_eq_biInter, preimage_iInter₂] at hS ⊢
-  exact (countable_bInter_mem hSc).2 hS
+  exact (countable_biInter_mem hSc).2 hS
 
 /-- Infimum of two `CountableInterFilter`s is a `CountableInterFilter`. This is useful, e.g.,
 to automatically get an instance for `residual α ⊓ 𝓟 s`. -/
@@ -223,8 +237,8 @@ instance countableInterFilter_inf (l₁ l₂ : Filter α) [CountableInterFilter 
     [CountableInterFilter l₂] : CountableInterFilter (l₁ ⊓ l₂) := by
   refine ⟨fun S hSc hS => ?_⟩
   choose s hs t ht hst using hS
-  replace hs : (⋂ i ∈ S, s i ‹_›) ∈ l₁ := (countable_bInter_mem hSc).2 hs
-  replace ht : (⋂ i ∈ S, t i ‹_›) ∈ l₂ := (countable_bInter_mem hSc).2 ht
+  replace hs : (⋂ i ∈ S, s i ‹_›) ∈ l₁ := (countable_biInter_mem hSc).2 hs
+  replace ht : (⋂ i ∈ S, t i ‹_›) ∈ l₂ := (countable_biInter_mem hSc).2 ht
   refine mem_of_superset (inter_mem_inf hs ht) (subset_sInter fun i hi => ?_)
   rw [hst i hi]
   apply inter_subset_inter <;> exact iInter_subset_of_subset i (iInter_subset _ _)

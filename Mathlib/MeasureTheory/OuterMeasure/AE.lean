@@ -296,12 +296,12 @@ theorem inter_ae_eq_empty_of_ae_eq_empty_right (h : t =ᵐ[μ] ∅) :
 theorem ae_eq_set_biInter {s : Set β} (hs : s.Countable) {t t' : β → Set α}
     (h : ∀ b ∈ s, t b =ᵐ[μ] t' b) :
     ⋂ b ∈ s, t b =ᵐ[μ] ⋂ b ∈ s, t' b :=
-  .countable_bInter hs h
+  .countable_biInter hs h
 
 theorem ae_eq_set_biUnion {s : Set β} (hs : s.Countable) {t t' : β → Set α}
     (h : ∀ b ∈ s, t b =ᵐ[μ] t' b) :
     ⋃ b ∈ s, t b =ᵐ[μ] ⋃ b ∈ s, t' b :=
-  .countable_bUnion hs h
+  .countable_biUnion hs h
 
 @[to_additive]
 theorem _root_.Set.mulIndicator_ae_eq_one {M : Type*} [One M] {f : α → M} {s : Set α} :

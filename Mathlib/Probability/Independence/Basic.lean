@@ -410,10 +410,12 @@ theorem IndepSets.iInter {s : ι → Set (Set Ω)} {s' : Set (Set Ω)}
     IndepSets (⋂ n, s n) s' μ :=
   Kernel.IndepSets.iInter h
 
-theorem IndepSets.bInter {s : ι → Set (Set Ω)} {s' : Set (Set Ω)}
+theorem IndepSets.biInter {s : ι → Set (Set Ω)} {s' : Set (Set Ω)}
     {u : Set ι} (h : ∃ n ∈ u, IndepSets (s n) s' μ) :
     IndepSets (⋂ n ∈ u, s n) s' μ :=
-  Kernel.IndepSets.bInter h
+  Kernel.IndepSets.biInter h
+
+@[deprecated (since := "2026-12-01")] alias IndepSets.bInter := IndepSets.biInter
 
 theorem indepSets_singleton_iff {s t : Set Ω} :
     IndepSets {s} {t} μ ↔ μ (s ∩ t) = μ s * μ t := by

@@ -64,14 +64,14 @@ theorem hahn_decomposition (μ ν : Measure α) [IsFiniteMeasure μ] [IsFiniteMe
       NNReal.coe_add]
     simp only [sub_eq_add_neg, neg_add]
     abel
-  have d_Union (s : ℕ → Set α) (hm : Monotone s) :
+  have d_iUnion (s : ℕ → Set α) (hm : Monotone s) :
     Tendsto (fun n => d (s n)) atTop (𝓝 (d (⋃ n, s n))) := by
     refine Tendsto.sub ?_ ?_ <;>
       refine NNReal.tendsto_coe.2 <| (ENNReal.tendsto_toNNReal ?_).comp <|
         tendsto_measure_iUnion_atTop hm
     · exact hμ _
     · exact hν _
-  have d_Inter (s : ℕ → Set α) (hs : ∀ n, MeasurableSet (s n)) (hm : ∀ n m, n ≤ m → s m ⊆ s n) :
+  have d_iInter (s : ℕ → Set α) (hs : ∀ n, MeasurableSet (s n)) (hm : ∀ n m, n ≤ m → s m ⊆ s n) :
         Tendsto (fun n => d (s n)) atTop (𝓝 (d (⋂ n, s n))) := by
     refine Tendsto.sub ?_ ?_ <;>
       refine NNReal.tendsto_coe.2 <| (ENNReal.tendsto_toNNReal <| ?_).comp <|
@@ -136,12 +136,12 @@ theorem hahn_decomposition (μ ν : Measure α) [IsFiniteMeasure μ] [IsFiniteMe
             tendsto_pow_atTop_nhds_zero_of_lt_one (le_of_lt <| half_pos zero_lt_one)
               (half_lt_self zero_lt_one)
     have hd : Tendsto (fun m => d (⋂ n, f m n)) atTop (𝓝 (d (⋃ m, ⋂ n, f m n))) := by
-      refine d_Union _ ?_
+      refine d_iUnion _ ?_
       exact fun n m hnm =>
         subset_iInter fun i => Subset.trans (iInter_subset (f n) i) <| f_subset_f hnm le_rfl
     refine le_of_tendsto_of_tendsto' hγ hd fun m => ?_
     have : Tendsto (fun n => d (f m n)) atTop (𝓝 (d (⋂ n, f m n))) := by
-      refine d_Inter _ ?_ ?_
+      refine d_iInter _ ?_ ?_
       · intro n
         exact hf _ _
       · intro n m hnm

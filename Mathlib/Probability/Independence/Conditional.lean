@@ -415,10 +415,12 @@ theorem CondIndepSets.iInter {s : ι → Set (Set Ω)} {s' : Set (Set Ω)}
     CondIndepSets m' hm' (⋂ n, s n) s' μ :=
   Kernel.IndepSets.iInter h
 
-theorem CondIndepSets.bInter {s : ι → Set (Set Ω)} {s' : Set (Set Ω)}
+theorem CondIndepSets.biInter {s : ι → Set (Set Ω)} {s' : Set (Set Ω)}
     {u : Set ι} (h : ∃ n ∈ u, CondIndepSets m' hm' (s n) s' μ) :
     CondIndepSets m' hm' (⋂ n ∈ u, s n) s' μ :=
-  Kernel.IndepSets.bInter h
+  Kernel.IndepSets.biInter h
+
+@[deprecated (since := "2026-12-01")] alias CondIndepSets.bInter := CondIndepSets.biInter
 
 end CondIndepSets
 

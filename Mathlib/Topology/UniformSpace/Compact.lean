@@ -134,7 +134,7 @@ theorem IsCompact.nhdsSet_basis_uniformity {p : ι → Prop} {V : ι → SetRel 
         simpa using hbasis.lebesgue_number_lemma hK (fun _ ↦ isOpen_interior) HKU
       exact ⟨i, hpi, hi.trans interior_subset⟩
     · rintro ⟨i, hpi, hi⟩
-      refine mem_of_superset (bUnion_mem_nhdsSet fun x _ ↦ ?_) hi
+      refine mem_of_superset (biUnion_mem_nhdsSet fun x _ ↦ ?_) hi
       exact SetRel.ball_mem_nhds _ <| hbasis.mem_of_mem hpi
 
 -- TODO: move to a separate file, golf using the regularity of a uniform space.

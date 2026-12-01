@@ -81,7 +81,7 @@ theorem compl_ordConnectedSection_ordSeparatingSet_mem_nhds (hd : Disjoint s (cl
     compl_ordConnectedSection_ordSeparatingSet_mem_nhdsGE hd ha⟩
 
 theorem ordT5Nhd_mem_nhdsSet (hd : Disjoint s (closure t)) : ordT5Nhd s t ∈ 𝓝ˢ s :=
-  bUnion_mem_nhdsSet fun x hx => ordConnectedComponent_mem_nhds.2 <| inter_mem
+  biUnion_mem_nhdsSet fun x hx => ordConnectedComponent_mem_nhds.2 <| inter_mem
     (by
       rw [← mem_interior_iff_mem_nhds, interior_compl]
       exact disjoint_left.1 hd hx)

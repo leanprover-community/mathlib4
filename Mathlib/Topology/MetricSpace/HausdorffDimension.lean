@@ -37,7 +37,7 @@ properties of Hausdorff dimension.
   of the characteristic property of the Hausdorff dimension;
 * `dimH_union`: the Hausdorff dimension of the union of two sets is the maximum of their Hausdorff
   dimensions.
-* `dimH_iUnion`, `dimH_bUnion`, `dimH_sUnion`: the Hausdorff dimension of a countable union of sets
+* `dimH_iUnion`, `dimH_biUnion`, `dimH_sUnion`: the Hausdorff dimension of a countable union of sets
   is the supremum of their Hausdorff dimensions;
 * `dimH_empty`, `dimH_singleton`, `Set.Subsingleton.dimH_zero`, `Set.Countable.dimH_zero` : `dimH s
   = 0` whenever `s` is countable;
@@ -195,21 +195,23 @@ theorem dimH_iUnion {ι : Sort*} [Countable ι] (s : ι → Set X) :
   exact ENNReal.zero_ne_top
 
 @[simp]
-theorem dimH_bUnion {s : Set ι} (hs : s.Countable) (t : ι → Set X) :
+theorem dimH_biUnion {s : Set ι} (hs : s.Countable) (t : ι → Set X) :
     dimH (⋃ i ∈ s, t i) = ⨆ i ∈ s, dimH (t i) := by
   have := hs.toEncodable
   rw [biUnion_eq_iUnion, dimH_iUnion, ← iSup_subtype'']
 
+@[deprecated (since := "2026-12-01")] alias dimH_bUnion := dimH_biUnion
+
 @[simp]
 theorem dimH_sUnion {S : Set (Set X)} (hS : S.Countable) : dimH (⋃₀ S) = ⨆ s ∈ S, dimH s := by
-  rw [sUnion_eq_biUnion, dimH_bUnion hS]
+  rw [sUnion_eq_biUnion, dimH_biUnion hS]
 
 @[simp]
 theorem dimH_union (s t : Set X) : dimH (s ∪ t) = max (dimH s) (dimH t) := by
   rw [union_eq_iUnion, dimH_iUnion, iSup_bool_eq, cond, cond]
 
 theorem dimH_countable {s : Set X} (hs : s.Countable) : dimH s = 0 :=
-  biUnion_of_singleton s ▸ by simp only [dimH_bUnion hs, dimH_singleton, ENNReal.iSup_zero]
+  biUnion_of_singleton s ▸ by simp only [dimH_biUnion hs, dimH_singleton, ENNReal.iSup_zero]
 
 alias Set.Countable.dimH_zero := dimH_countable
 
@@ -241,7 +243,7 @@ theorem exists_mem_nhdsWithin_lt_dimH_of_lt_dimH {s : Set X} {r : ℝ≥0∞} (h
   rcases countable_cover_nhdsWithin htx with ⟨S, hSs, hSc, hSU⟩
   calc
     dimH s ≤ dimH (⋃ x ∈ S, t x) := dimH_mono hSU
-    _ = ⨆ x ∈ S, dimH (t x) := dimH_bUnion hSc _
+    _ = ⨆ x ∈ S, dimH (t x) := dimH_biUnion hSc _
     _ ≤ r := iSup₂_le fun x hx => htr x <| hSs hx
 
 /-- In an (extended) metric space with second countable topology, the Hausdorff dimension
@@ -314,7 +316,7 @@ theorem dimH_image_le_of_locally_holder_on [SecondCountableTopology X] {r : ℝ�
   choose! C t htn hC using hf
   rcases countable_cover_nhdsWithin htn with ⟨u, hus, huc, huU⟩
   replace huU := inter_eq_self_of_subset_left huU; rw [inter_iUnion₂] at huU
-  rw [← huU, image_iUnion₂, dimH_bUnion huc, dimH_bUnion huc]; simp only [ENNReal.iSup_div]
+  rw [← huU, image_iUnion₂, dimH_biUnion huc, dimH_biUnion huc]; simp only [ENNReal.iSup_div]
   exact iSup₂_mono fun x hx => ((hC x (hus hx)).mono inter_subset_right).dimH_image_le hr
 
 /-- If `f : X → Y` is Hölder continuous in a neighborhood of every point `x : X` with the same
