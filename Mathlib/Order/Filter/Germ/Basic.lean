@@ -484,7 +484,7 @@ instance instHasDistribNeg [Mul G] [HasDistribNeg G] : HasDistribNeg (Germ l G) 
 instance instInvOneClass [InvOneClass G] : InvOneClass (Germ l G) :=
   ⟨congr(ofFun $inv_one)⟩
 
-@[to_additive subNegMonoid]
+@[to_additive]
 instance instDivInvMonoid [DivInvMonoid G] : DivInvMonoid (Germ l G) where
   zpow z f := f ^ z
   zpow_zero' := Quotient.ind fun _ => congrArg ofFun <|
