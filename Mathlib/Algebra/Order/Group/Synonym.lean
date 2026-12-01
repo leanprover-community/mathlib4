@@ -18,7 +18,6 @@ Transfer algebraic instances from `α` to `αᵒᵈ`, `Lex α`, and `Colex α`.
 
 public section
 
-
 open OrderDual
 
 variable {α β : Type*}
@@ -199,7 +198,6 @@ end Monoid
 
 /-! ### Lexicographical order -/
 
-
 namespace Lex
 
 set_option backward.inferInstanceAs.wrap.instances false in
@@ -356,7 +354,6 @@ lemma isRegular_ofLex {a : Lex α} : IsRegular (ofLex a) ↔ IsRegular a := .rfl
 end Monoid
 
 /-! ### Colexicographical order -/
-
 
 namespace Colex
 

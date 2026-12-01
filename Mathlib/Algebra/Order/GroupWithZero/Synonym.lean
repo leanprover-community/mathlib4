@@ -18,9 +18,7 @@ public section
 
 variable {α : Type*}
 
-
 /-! ### Order dual -/
-
 
 namespace OrderDual
 
@@ -68,7 +66,6 @@ instance [CommGroupWithZero α] : CommGroupWithZero αᵒᵈ where
 end OrderDual
 
 /-! ### Lexicographic order -/
-
 
 namespace Lex
 

@@ -44,7 +44,6 @@ intermediate field, field extension
 
 @[expose] public section
 
-
 open Polynomial
 
 variable (K L L' : Type*) [Field K] [Field L] [Field L'] [Algebra K L] [Algebra K L']
@@ -99,7 +98,6 @@ theorem ext {S T : IntermediateField K L} (h : ∀ x, x ∈ S ↔ x ∈ T) : S =
 theorem coe_toSubalgebra : (S.toSubalgebra : Set L) = S :=
   rfl
 
-@[simp]
 theorem coe_toSubfield : (S.toSubfield : Set L) = S :=
   rfl
 
@@ -149,7 +147,6 @@ The declarations in this section derive from the fact that an `IntermediateField
 subalgebra or subfield. Their use should be replaceable with the corresponding lemma from a
 subobject class.
 -/
-
 
 /-- An intermediate field contains the image of the smaller field. -/
 theorem algebraMap_mem (x : K) : algebraMap K L x ∈ S :=
@@ -415,14 +412,13 @@ instance isScalarTower {R} [Semiring R] [SMul R K] [Module R L] [IsScalarTower R
     IsScalarTower R K S :=
   inferInstanceAs (IsScalarTower R K S.toSubalgebra)
 
-@[simp]
 theorem coe_smul {R} [SMul R K] [SMul R L] [IsScalarTower R K L] (r : R) (x : S) :
     ↑(r • x : S) = (r • (x : L)) :=
   rfl
 
 @[simp] lemma algebraMap_apply (x : S) : algebraMap S L x = x := rfl
 
-@[simp] lemma coe_algebraMap_apply (x : K) : ↑(algebraMap K S x) = algebraMap K L x := rfl
+lemma coe_algebraMap_apply (x : K) : ↑(algebraMap K S x) = algebraMap K L x := rfl
 
 instance isScalarTower_bot {R : Type*} [Semiring R] [Algebra L R] : IsScalarTower S L R :=
   IsScalarTower.subalgebra _ _ _ S.toSubalgebra
@@ -587,7 +583,6 @@ noncomputable def equivFieldRange : L ≃ₐ[K] f.fieldRange :=
 end AlgHom
 
 variable (K L L') in
-@[simp]
 theorem IsScalarTower.toAlgHom_fieldRange [Algebra L L'] [IsScalarTower K L L'] :
     (IsScalarTower.toAlgHom K L L').fieldRange = Set.range (algebraMap L L') := by
   ext; simp
