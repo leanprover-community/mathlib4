@@ -1109,7 +1109,7 @@ lemma exists_Δ_of_pentagon
   /-
   using the previous lemma, we obtain a functor
   `ξ : Λ ⥤ CostructuredArrow (isCardinalPresentable K κ).ι E.obj`
-  equipped with natural maps `ψᵢ : F(ξᵢ) ⟶ G(ξᵢ₊₁)` for all `i` and a commutative diagram
+  equipped with natural maps `ψᵢ : F(ξᵢ) ⟶ G(ξᵢ₊₁)` and a commutative diagram
   ```
   F(S) --> F(T) ---> F(ξᵢ) --> F(E)
    | σ        F(v')   | Ψᵢ      | Φ
@@ -1117,7 +1117,7 @@ lemma exists_Δ_of_pentagon
   G(T) ------------> G(ξᵢ₊₁) --> G(E)
            G(v')
   ```
-  the data is encoded as `S : Seg κ Λ E`.
+  for all `i`; the data is encoded as `S : Seg κ Λ E`.
   -/
   obtain ⟨S, v₀, hS, hv₀'⟩ := exists_seg_of_pentagon κ Λ hΛ E S T σ u v h
   let Ψ :
