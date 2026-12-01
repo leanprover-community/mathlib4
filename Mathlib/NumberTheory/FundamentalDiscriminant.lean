@@ -101,7 +101,7 @@ theorem IsFundamentalDiscr.eq_one_of_eq_sq_mul (h : IsFundamentalDiscr D) {m : �
   · rw [Int.mul_emod, Int.sq_emod_four]
     grind
 
-/-- The only fundamental discriminant that is a square is `1`. -/
+/-- If a fundamental discriminant is a square, then it is equal to `1`. -/
 theorem IsFundamentalDiscr.eq_one_of_isSquare (h : IsFundamentalDiscr D) (h' : IsSquare D) :
     D = 1 := by
   obtain ⟨r, rfl⟩ := h'
