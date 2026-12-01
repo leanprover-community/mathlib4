@@ -223,12 +223,13 @@ theorem linearIndependent_iff'ₛ :
           simpa only [map_sum, Finsupp.linearCombination_single] using eq
       have (f : ι → R) : f i = (∑ j ∈ s, Finsupp.single j (f j)) i :=
         calc
-          f i = (Finsupp.lapply i : (ι →₀ R) →ₗ[R] R) (Finsupp.single i (f i)) := by
-            { rw [Finsupp.lapply_apply, Finsupp.single_eq_same] }
-          _ = ∑ j ∈ s, (Finsupp.lapply i : (ι →₀ R) →ₗ[R] R) (Finsupp.single j (f j)) :=
+          f i = (FunLike.evalLinearMap R (ι →₀ R) i) (Finsupp.single i (f i)) := by
+            { rw [FunLike.evalLinearMap_apply, Finsupp.single_eq_same] }
+          _ = ∑ j ∈ s, (FunLike.evalLinearMap R (ι →₀ R) i) (Finsupp.single j (f j)) :=
             Eq.symm <|
               Finset.sum_eq_single i
-                (fun j _hjs hji => by rw [Finsupp.lapply_apply, Finsupp.single_eq_of_ne' hji])
+                (fun j _hjs hji => by rw [FunLike.evalLinearMap_apply,
+                  Finsupp.single_eq_of_ne' hji])
                 fun hnis => hnis.elim his
           _ = (∑ j ∈ s, Finsupp.single j (f j)) i := (map_sum ..).symm
       rw [this f, this g, h],
