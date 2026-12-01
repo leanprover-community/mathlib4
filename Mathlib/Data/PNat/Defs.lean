@@ -149,7 +149,6 @@ instance : Inhabited ℕ+ :=
   ⟨1⟩
 
 -- Some lemmas that rewrite `PNat.mk n h`, for `n` an explicit numeral, into explicit numerals.
-@[simp]
 theorem mk_one {h} : (⟨1, h⟩ : ℕ+) = (1 : ℕ+) :=
   rfl
 
@@ -244,7 +243,6 @@ instance Int.canLiftPNat : CanLift ℤ ℕ+ (↑) ((0 < ·)) :=
         Int.natAbs_of_nonneg hn.le]⟩⟩
 
 end CanLift
-
 
 /-- A `Subtype.mk`-free eliminator for `ℕ+`, exposing the underlying natural and its positivity.
 See `NNReal.recToNNReal` for why `basify` needs this shape. -/

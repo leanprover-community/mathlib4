@@ -234,7 +234,6 @@ namespace NonUnitalSubsemiring
 variable [NonUnitalNonAssocSemiring S]
 variable (s : NonUnitalSubsemiring R)
 
-@[simp, norm_cast]
 theorem coe_zero : ((0 : s) : R) = (0 : R) :=
   rfl
 
@@ -247,7 +246,6 @@ theorem coe_mul (x y : s) : ((x * y : s) : R) = (x * y : R) :=
   rfl
 
 /-! Note: currently, there are no ordered versions of non-unital rings. -/
-
 
 @[simp high]
 theorem mem_toSubsemigroup {s : NonUnitalSubsemiring R} {x : R} : x ∈ s.toSubsemigroup ↔ x ∈ s :=
