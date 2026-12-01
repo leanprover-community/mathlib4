@@ -283,25 +283,37 @@ end NatTrans
 
 namespace InjectiveResolution
 
-variable {X : C} (I : InjectiveResolution X) (F : C ⥤ D) [F.Additive]
+variable {X Y : C} (I : InjectiveResolution X) (J : InjectiveResolution Y)
+    (f : X ⟶ Y) (φ : I.Hom J f) (F : C ⥤ D) [F.Additive]
 
 instance : IsIso (F.rightDerivedFunctorPlusUnit.app I.cochainComplexPlus) :=
   F.isIso_rightDerivedFunctorPlusUnit_app_of_injective _ 0
 
 /-- We can compute a right derived functor using a chosen injective resolution. -/
-noncomputable def isoRightDerivedObj {X : C} (I : InjectiveResolution X) (n : ℕ) :
+noncomputable def isoRightDerivedObj (n : ℕ) :
     (F.rightDerived n).obj X ≅
       (HomologicalComplex.homologyFunctor D _ n).obj
         ((F.mapHomologicalComplex _).obj I.cocomplex) :=
   (DerivedCategory.Plus.homologyFunctor D n).mapIso
     (F.rightDerivedFunctorPlus.mapIso I.isoQObjCochainComplexPlus ≪≫
-      (asIso (F.rightDerivedFunctorPlusUnit.app I.cochainComplexPlus)).symm) ≪≫
-        (DerivedCategory.Plus.ιCompHomologyFunctorIso D n).symm.app _ ≪≫
-          (DerivedCategory.homologyFunctor D n).mapIso
-            ((DerivedCategory.Plus.QCompιIso _).app _) ≪≫
-              (DerivedCategory.homologyFunctorFactors D n).app _ ≪≫ by
-                dsimp
-                sorry
+  (asIso (F.rightDerivedFunctorPlusUnit.app I.cochainComplexPlus)).symm) ≪≫
+  (DerivedCategory.Plus.ιCompHomologyFunctorIso D n).symm.app _ ≪≫
+  (DerivedCategory.homologyFunctor D n).mapIso
+    ((DerivedCategory.Plus.QCompιIso _).app _) ≪≫
+  (DerivedCategory.homologyFunctorFactors D n).app _ ≪≫
+  (HomologicalComplex.homologyMapIso
+    (I.cocomplex.mapHomologicalComplexExtendIso
+      ComplexShape.embeddingUpNat F) n).symm ≪≫
+        HomologicalComplex.extendHomologyIso _ _ (by simp)
+
+variable {I J f} in
+@[reassoc]
+lemma isoRightDerivedObj_hom_naturality (n : ℕ) :
+      (F.rightDerived n).map f ≫ (J.isoRightDerivedObj F n).hom =
+    (I.isoRightDerivedObj F n).hom ≫
+        HomologicalComplex.homologyMap ((F.mapHomologicalComplex (.up ℕ)).map φ.hom) n := by
+  sorry
+
 
 end InjectiveResolution
 

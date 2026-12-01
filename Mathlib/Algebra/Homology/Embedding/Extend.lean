@@ -28,7 +28,7 @@ variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
 
 namespace HomologicalComplex
 
-variable {C : Type*} [Category* C] [HasZeroObject C]
+variable {C D : Type*} [Category* C] [Category* D] [HasZeroObject C] [HasZeroObject D]
 
 section
 
@@ -334,6 +334,53 @@ instance [HasZeroMorphisms C] (e : c.Embedding c') (K : HomologicalComplex C c)
   · obtain ⟨i, hi⟩ := hi'
     exact Injective.of_iso (K.extendXIso e hi).symm inferInstance
   · exact (isZero_extend_X K e i' hi').injective
+
+section
+
+variable [HasZeroMorphisms C] [HasZeroMorphisms D]
+  (K : HomologicalComplex C c) (e : c.Embedding c') (F : C ⥤ D) [F.PreservesZeroMorphisms]
+
+open Classical in
+@[no_expose]
+noncomputable def mapHomologicalComplexExtendXIso (i' : ι') :
+    (((F.mapHomologicalComplex c).obj K).extend e).X i' ≅
+      F.obj ((K.extend e).X i') :=
+  if hi' : ∃ i, e.f i = i' then
+    ((F.mapHomologicalComplex c).obj K).extendXIso e (hi'.choose_spec) ≪≫ F.mapIso (K.extendXIso e (hi'.choose_spec)).symm
+  else
+    (isZero_extend_X _ _ _ (by tauto)).iso
+      (F.map_isZero (isZero_extend_X _ _ _ (by tauto)))
+
+lemma mapHomologicalComplexExtendXIso_eq (i : ι) (i' : ι') (h : e.f i = i') :
+    K.mapHomologicalComplexExtendXIso e F i' =
+      ((F.mapHomologicalComplex c).obj K).extendXIso e h ≪≫
+        F.mapIso (K.extendXIso e h).symm := by
+  have h' : ∃ i, e.f i = i' := ⟨_, h⟩
+  obtain rfl := e.injective_f (h'.choose_spec.trans h.symm)
+  exact dite_eq_left ⟨_, h⟩
+
+@[reassoc (attr := simp)]
+lemma mapHomologicalComplexExtendXIso_hom_comp_map (i₁' i₂' : ι') :
+    (K.mapHomologicalComplexExtendXIso e F i₁').hom ≫ F.map ((K.extend e).d i₁' i₂') =
+    (((F.mapHomologicalComplex c).obj K).extend e).d i₁' i₂' ≫
+      (K.mapHomologicalComplexExtendXIso e F i₂').hom := by
+  by_cases hi₁' : ∃ i₁, e.f i₁ = i₁'
+  · by_cases hi₂' : ∃ i₂, e.f i₂ = i₂'
+    · obtain ⟨i₁, hi₁⟩ := hi₁'
+      obtain ⟨i₂, hi₂⟩ := hi₂'
+      simp [mapHomologicalComplexExtendXIso_eq _ _ _ _ _ hi₁,
+        mapHomologicalComplexExtendXIso_eq _ _ _ _ _ hi₂,
+        extend_d_eq _ _ hi₁ hi₂]
+    · exact (F.map_isZero (isZero_extend_X _ _ _ (by tauto))).eq_of_tgt ..
+  · exact (isZero_extend_X _ _ _ (by tauto)).eq_of_src ..
+
+@[simps!]
+noncomputable def mapHomologicalComplexExtendIso :
+    ((F.mapHomologicalComplex c).obj K).extend e ≅
+      (F.mapHomologicalComplex c').obj (K.extend e) :=
+  Hom.isoOfComponents (K.mapHomologicalComplexExtendXIso e F)
+
+end
 
 end HomologicalComplex
 
