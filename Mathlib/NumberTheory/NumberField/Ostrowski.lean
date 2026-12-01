@@ -226,11 +226,8 @@ lemma bddAbove_image_of_norm_le_one {v : AbsoluteValue K ℝ}
       -WithAbs.algEquiv_symm_apply, ← WithAbs.algEquiv_symm_apply (R := ℚ),
       aeval_algHom_apply]
   -- The polynomial is monic, so Cauchy's root bound is at most `v C + 1`.
-  have hb : (p.cauchyBound : ℝ) ≤ v C + 1 := by
-    rw [cauchyBound, hm.leadingCoeff, nnNorm_one, div_one, NNReal.coe_add,
-      NNReal.coe_one, add_le_add_iff_right, ← Real.le_toNNReal_iff_coe_le (v.nonneg _)]
-    exact Finset.sup_le fun i _ ↦ (Real.le_toNNReal_iff_coe_le (v.nonneg _)).mpr (hc i)
-  exact (NNReal.coe_lt_coe.mpr (hr.norm_lt_cauchyBound hm.ne_zero)).trans_le hb |>.le
+  have hb := hm.cauchyBound_le (B := ⟨v C, v.nonneg _⟩) fun i _ ↦ hc i
+  exact (NNReal.coe_lt_coe.mpr ((hr.norm_lt_cauchyBound hm.ne_zero).trans_le hb)).le
 
 /-- Every archimedean absolute value on a number field is equivalent to the absolute value
 associated to a complex embedding. -/

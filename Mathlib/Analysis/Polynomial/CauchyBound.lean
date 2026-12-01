@@ -72,6 +72,14 @@ lemma cauchyBound_smul {x : K} (hx : x ≠ 0) (p : K[X]) : cauchyBound (x • p)
   apply mul_div_mul_left
   simpa
 
+/-- If `p` is monic and its non-leading coefficients have norm at most `B`, then
+`cauchyBound p ≤ B + 1`. -/
+lemma Monic.cauchyBound_le {p : K[X]} (hp : p.Monic) {B : ℝ≥0}
+    (h : ∀ i < p.natDegree, ‖p.coeff i‖₊ ≤ B) : cauchyBound p ≤ B + 1 := by
+  rw [cauchyBound, hp.leadingCoeff, nnNorm_one, div_one]
+  gcongr
+  exact Finset.sup_le fun i hi ↦ h i (Finset.mem_range.mp hi)
+
 /--
 `cauchyBound` is a bound on the norm of polynomial roots.
 -/
