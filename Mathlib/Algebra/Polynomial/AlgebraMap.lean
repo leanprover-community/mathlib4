@@ -158,7 +158,7 @@ section Map
 
   This is the algebra version of `Polynomial.mapRingHom`. -/
 def mapAlgHom (f : A →ₐ[R] B) : Polynomial A →ₐ[R] Polynomial B where
-  toRingHom := mapRingHom f
+  toRingHom := mapRingHom f.toRingHom
   commutes' := by simp
 
 @[simp]
