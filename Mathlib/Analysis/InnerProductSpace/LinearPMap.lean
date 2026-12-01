@@ -207,21 +207,20 @@ functional `x ↦ ⟪y, T x⟫` on `T.domain` can be represented as an inner pro
 a vector of `E`. -/
 theorem mem_adjoint_domain_iff_exists {T : E →ₗ.[𝕜] F} (y : F) :
     y ∈ T.adjoint.domain ↔ ∃ w : E, ∀ x : T.domain, ⟪w, x⟫ = ⟪y, T x⟫ := by
-  constructor
-  · intro hy
-    let ℓ := T.adjointDomainMkCLM ⟨y, hy⟩
-    let D := T.domain.topologicalClosure
-    let i := Submodule.inclusionL T.domain.le_topologicalClosure
-    let ℓExt := ℓ.extend i
-    use ((InnerProductSpace.toDual 𝕜 D).symm ℓExt : E)
-    intro x
-    change ⟪(InnerProductSpace.toDual 𝕜 D).symm ℓExt, i x⟫ = ℓ x
-    rw [InnerProductSpace.toDual_symm_apply]
-    apply ContinuousLinearMap.extend_eq
-    · apply (denseRange_inclusion_iff T.domain.le_topologicalClosure).2
-      simp
-    · exact (isUniformEmbedding_set_inclusion T.domain.le_topologicalClosure).isUniformInducing
-  · exact LinearPMap.mem_adjoint_domain_of_exists y
+  refine ⟨?_, LinearPMap.mem_adjoint_domain_of_exists y⟩
+  intro hy
+  let ℓ := T.adjointDomainMkCLM ⟨y, hy⟩
+  let D := T.domain.topologicalClosure
+  let i := Submodule.inclusionL T.domain.le_topologicalClosure
+  let ℓExt := ℓ.extend i
+  use ((InnerProductSpace.toDual 𝕜 D).symm ℓExt : E)
+  intro x
+  change ⟪(InnerProductSpace.toDual 𝕜 D).symm ℓExt, i x⟫ = ℓ x
+  rw [InnerProductSpace.toDual_symm_apply]
+  apply ContinuousLinearMap.extend_eq
+  · apply (denseRange_inclusion_iff T.domain.le_topologicalClosure).2
+    simp
+  · exact (isUniformEmbedding_set_inclusion T.domain.le_topologicalClosure).isUniformInducing
 
 end LinearPMap
 
