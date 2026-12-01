@@ -120,11 +120,11 @@ theorem coeHom_apply (x : Mˣ) : coeHom M x = ↑x := rfl
 theorem coeHom_injective : Function.Injective (coeHom M) := Units.val_injective
 
 @[to_additive]
-instance instIsMulTorsionFree [IsMulTorsionFree M] : IsMulTorsionFree Mˣ :=
+instance [IsMulTorsionFree M] : IsMulTorsionFree Mˣ :=
   coeHom_injective.isMulTorsionFree _
 
-@[to_additive AddUnits.instHasUniqueDiv] -- the dictionary gives `insthasUniqueDiv`
-instance instHasUniqueRoots [HasUniqueRoots M] : HasUniqueRoots Mˣ :=
+@[to_additive]
+instance [HasUniqueRoots M] : HasUniqueRoots Mˣ :=
   coeHom_injective.hasUniqueRoots _
 
 section DivisionMonoid
