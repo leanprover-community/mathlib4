@@ -13,7 +13,6 @@ public import Mathlib.Algebra.Module.LinearMap.Defs
 In this file we define associative unital `Algebra`s over commutative (semi)rings.
 
 * algebra homomorphisms `AlgHom` are defined in `Mathlib/Algebra/Algebra/Hom.lean`;
-
 * algebra equivalences `AlgEquiv` are defined in `Mathlib/Algebra/Algebra/Equiv.lean`;
 
 * `Subalgebra`s are defined in `Mathlib/Algebra/Algebra/Subalgebra/Basic.lean`;

@@ -24,7 +24,6 @@ In (or between) preadditive categories,
   or, in the binary case, `total : fst ≫ inl + snd ≫ inr = 𝟙 X`.
 
 * Any (binary) `product` or (binary) `coproduct` is a (binary) `biproduct`.
-
 * In any category (with zero morphisms), if `biprod.map f g` is an isomorphism,
   then both `f` and `g` are isomorphisms.
 

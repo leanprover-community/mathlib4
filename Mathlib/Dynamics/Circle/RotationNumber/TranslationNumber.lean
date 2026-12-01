@@ -101,7 +101,6 @@ Here are some short-term goals.
   `Units CircleDeg1Lift` for now, but it's better to have a dedicated type (or a typeclass?).
 
 * Prove that the `SemiconjBy` relation on circle homeomorphisms is an equivalence relation.
-
 * Introduce `ConditionallyCompleteLattice` structure, use it in the proof of
   `CircleDeg1Lift.semiconj_of_group_action_of_forall_translationNumber_eq`.
 

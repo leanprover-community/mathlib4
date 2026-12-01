@@ -33,7 +33,6 @@ and a monomial order `m : MonomialOrder σ`.
 * `m.leadingCoeff_ne_zero_iff f` asserts that this coefficient is nonzero iff `f ≠ 0`.
 
 * in a field, `m.isUnit_leadingCoeff f` asserts that this coefficient is a unit iff `f ≠ 0`.
-
 * `m.degree_add_le` : the `m.degree` of `f + g` is smaller than or equal to the supremum
   of those of `f` and `g`.
 

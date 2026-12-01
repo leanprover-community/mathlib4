@@ -56,7 +56,6 @@ a family of compact subsets of `X`, and `α` is a uniform space.
   dense subset coincide, and deduce metrizability criteria for equicontinuous subsets.
 
 * Prove the total boundedness version of the theorem
-
 * Prove the converse statement: if a subset of `X →ᵤ[𝔖] α` is compact, then it is equicontinuous
   on each `K ∈ 𝔖`.
 

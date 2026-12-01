@@ -44,7 +44,6 @@ import Mathlib.Algebra.MvPolynomial.Nilpotent
   and that the only common divisors to all `c i` are units.
 
 * Addition of quadratic polynomial of both kinds are relevant too.
-
 * Prove, over a field, that a polynomial of degree at most 2 whose quadratic
   part has rank at least 3 is irreducible.
 

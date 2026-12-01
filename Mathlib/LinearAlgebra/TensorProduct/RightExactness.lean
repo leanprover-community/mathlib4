@@ -76,7 +76,6 @@ to compute some kernels.
 ## TODO
 
 * Treat the noncommutative case
-
 * Treat the case of modules over semirings
   (For a possible definition of an exact sequence of commutative semigroups, see
   [Grillet-1969b], Pierre-Antoine Grillet,

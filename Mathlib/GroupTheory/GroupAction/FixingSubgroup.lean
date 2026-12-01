@@ -32,7 +32,6 @@ and relates it to the set of fixed points via a Galois connection.
 TODO :
 
 * Maybe other lemmas are useful
-
 * Treat semigroups ?
 -/
 

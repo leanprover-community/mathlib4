@@ -28,7 +28,6 @@ sub-relation of the adjacency relation of the simple graph.
   `Subgraph.IsInduced` for whether a subgraph is an induced subgraph.
 
 * Instances for `DistribLattice G.Subgraph` and `BoundedOrder (Subgraph G)`.
-
 * `SimpleGraph.toSubgraph`: If a `SimpleGraph` is a subgraph of another, then you can turn it
   into a member of the larger graph's `SimpleGraph.Subgraph` type.
 

@@ -26,7 +26,6 @@ this implies in particular that `jacobiSym a 0 = 1` for all `a`.
 We prove the main properties of the Jacobi symbol, including the following.
 
 * Multiplicativity in both arguments (`jacobiSym.mul_left`, `jacobiSym.mul_right`)
-
 * The value of the symbol is `1` or `-1` when the arguments are coprime
   (`jacobiSym.eq_one_or_neg_one`)
 
