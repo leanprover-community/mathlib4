@@ -24,7 +24,7 @@ variable {R : Type*} [CommRing R]
 
 open PowerSeries IsLocalRing
 
-instance PowerSeries.isRegularLocalRing_of_isRegularLocalRing [IsRegularLocalRing R] :
+private instance PowerSeries.isRegularLocalRing_of_isRegularLocalRing [IsRegularLocalRing R] :
     IsRegularLocalRing R⟦X⟧ := by
   apply IsRegularLocalRing.of_spanFinrank_maximalIdeal_le
   apply le_trans _ ringKrullDim_succ_le_ringKrullDim_powerseries
