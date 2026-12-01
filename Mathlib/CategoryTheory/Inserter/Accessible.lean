@@ -1029,8 +1029,8 @@ lemma exists_seg_of_pentagon
   dsimp at u₀ ψ₀₁ hψ₀₁ hψ₀₁'
   -- Now, we construct a chain by iterating.
   -- This requires a fair amount of setup: first the induction data,
-  have data : CategoryTheory.Functor.WellOrderInductionData (functor κ Λ E) :=
-    Functor.WellOrderInductionData.ofExists
+  have data : (functor κ Λ E).WellOrderInductionData  :=
+    .ofExists
       (fun i hi ↦ surjective_trunc_le_succ κ Λ hΛ E i)
       (fun j hj S ↦ ISeg.exists_extension_isSuccLimit E j hj S hΛ)
   -- the initial segment of the chain, corresponding to `(u₀ : ξ₀ ⟶ ξ₁, ψ₀₁ : F(ξ₀) ⟶ G(ξ₁))`,
@@ -1041,7 +1041,7 @@ lemma exists_seg_of_pentagon
   /- From the `WellOrderInductionData`, we can extend the data of `D₀` to an entire `Seg`,
   and all that remains is checking compatibilities -/
   let S : Seg κ Λ E := (data.surjective' (succ ⊥) (not_isSuccLimit_succ ⊥) D₀).choose
-  -- shorthands around S.val with pinned types to ease automation:
+  -- shorthands around `S.val` with pinned types to ease automation:
   have S_val : S.val (Opposite.op <| succ ⊥) = D₀ :=
     (data.surjective' (succ ⊥) (not_isSuccLimit_succ ⊥) D₀).choose_spec
   have e₀ : S.functor.obj ⊥ = ξ₀ :=
@@ -1125,7 +1125,7 @@ lemma exists_Δ_of_pentagon
   -- The colimit of the chain ξ exists and is κ-presentable;
   have : O₀.IsClosedUnderColimitsOfShape Λ :=
     have : Small.{w} Λ := hΛ.small
-    CategoryTheory.isClosedUnderColimitsOfShape_isCardinalPresentable K (by
+    isClosedUnderColimitsOfShape_isCardinalPresentable K (by
       rwa [hasCardinalLT_arrow_iff_of_isThin _ κ (Cardinal.IsRegular.aleph0_le Fact.out)])
   -- the map `colimᵢ (ψᵢ : F ξᵢ ⟶ G ξᵢ₊₁)` identifies to a map `ψ : F (colim ξ) ⟶ G (colim ξ)`.
   have : (succ_mono (α := Λ)).functor.Final :=
