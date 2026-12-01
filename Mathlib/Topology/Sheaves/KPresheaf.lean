@@ -12,7 +12,6 @@ public import Mathlib.Order.CompleteLattice.MulticoequalizerDiagram
 public import Mathlib.Topology.Sets.BaseChangeNhds
 public import Mathlib.Topology.Sheaves.Presheaf
 
-
 /-!
 # KPresheaves on a topological space
 
@@ -211,7 +210,6 @@ lemma ι_toKPresheafFunctorObjMap {K L : Compacts X} (i : K ⟶ L) (U : L.openNh
 def toKPresheafFunctorObj (F : Presheaf A X) : KPresheaf A X where
   obj K := F.toKPresheafFunctorObjObj (K.unop)
   map i := F.toKPresheafFunctorObjMap i.unop
-
 
 variable {F} in
 @[ext]
@@ -444,14 +442,14 @@ def adjunction : (toKPresheafFunctor (A := A) (X := X)) ⊣ (toPresheafFunctor) 
 attribute [local simp] adjunction adjunction.coreHomEquiv adjunction.homEquiv in
 @[simp]
 lemma adjunctionUnitEq (F : Presheaf A X) (U : (Opens X)ᵒᵖ) (K : U.unop.compactsInside) :
-    (adjunction.unit.app F).app U ≫ (toKPresheafFunctor.obj F).πToPresheafFunctorObjObj K =
+    (adjunction.unit.app F).app U ≫ (F.toKPresheafFunctorObj.πToPresheafFunctorObjObj K) =
     F.ιToKPresheafFunctorObjObj (openNhdsOfCompactsInside K):= by
   aesop
 
 attribute [local simp] adjunction adjunction.coreHomEquiv adjunction.homEquiv in
 @[simp]
 lemma adjunctionCounitEq (G : KPresheaf A X) (K : (Compacts X)ᵒᵖ) (U : K.unop.openNhds) :
-    (toPresheafFunctor.obj G).ιToKPresheafFunctorObjObj U ≫ (adjunction.counit.app G).app K =
+    (G.toPresheafFunctorObj.ιToKPresheafFunctorObjObj U) ≫ (adjunction.counit.app G).app K =
     G.πToPresheafFunctorObjObj (compactsInsideOfOpenNhds U):= by
   aesop
 
