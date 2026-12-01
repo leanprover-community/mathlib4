@@ -610,7 +610,7 @@ def toCoheytingHom [BooleanAlgebra α] [BooleanAlgebra β] (f : BoundedLatticeHo
 lemma coe_toCoheytingHom [BooleanAlgebra α] [BooleanAlgebra β] (f : BoundedLatticeHom α β) :
     ⇑f.toCoheytingHom = f := rfl
 
-/-- Reinterpret a bounded lattice homomorphism as a Heyting homomorphism. -/
+/-- Reinterpret a bounded lattice homomorphism as a Biheyting homomorphism. -/
 def toBiheytingHom [BooleanAlgebra α] [BooleanAlgebra β] (f : BoundedLatticeHom α β) :
     BiheytingHom α β := .ofClass f
 
