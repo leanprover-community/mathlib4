@@ -178,18 +178,18 @@ def ofFinset (f : α → ℝ≥0∞) (s : Finset α) (h : ∑ a ∈ s, f a = 1)
 
 variable {f : α → ℝ≥0∞} {s : Finset α} (h : ∑ a ∈ s, f a = 1) (h' : ∀ (a) (_ : a ∉ s), f a = 0)
 
-@[deprecated Measure.finsetSum_apply +typeChanged (since := "2026-08-18")]
+@[deprecated sum_apply +typeChanged (since := "2026-08-18")]
 theorem ofFinset_apply (a : α) : ofFinset f s h h' a = f a := rfl
 
-@[deprecated Measure.finsetSum_apply +typeChanged (since := "2026-08-18")]
+@[deprecated sum_apply +typeChanged (since := "2026-08-18")]
 theorem support_ofFinset : (ofFinset f s h h').support = ↑s ∩ Function.support f :=
   Set.ext fun a => by simpa [mem_support_iff, ofFinset_apply] using mt (h' a)
 
-@[deprecated Measure.finsetSum_apply +typeChanged (since := "2026-08-18")]
+@[deprecated sum_apply +typeChanged (since := "2026-08-18")]
 theorem mem_support_ofFinset_iff (a : α) : a ∈ (ofFinset f s h h').support ↔ a ∈ s ∧ f a ≠ 0 := by
   simp [support_ofFinset]
 
-@[deprecated Measure.finsetSum_apply +typeChanged (since := "2026-08-18")]
+@[deprecated sum_apply +typeChanged (since := "2026-08-18")]
 theorem ofFinset_apply_of_notMem {a : α} (ha : a ∉ s) : ofFinset f s h h' a = 0 :=
   h' a ha
 
@@ -197,12 +197,12 @@ section Measure
 
 variable (t : Set α)
 
-@[deprecated Measure.finsetSum_apply +typeChanged (since := "2026-08-18")]
+@[deprecated sum_apply +typeChanged (since := "2026-08-18")]
 theorem toOuterMeasure_ofFinset_apply :
     (ofFinset f s h h').toOuterMeasure t = ∑' x, t.indicator f x :=
   toOuterMeasure_apply (ofFinset f s h h') t
 
-@[deprecated Measure.finsetSum_apply +typeChanged (since := "2026-08-18")]
+@[deprecated sum_apply +typeChanged (since := "2026-08-18")]
 theorem toMeasure_ofFinset_apply [MeasurableSpace α] (ht : MeasurableSet t) :
     (ofFinset f s h h').toMeasure t = ∑' x, t.indicator f x :=
   (toMeasure_apply_eq_toOuterMeasure_apply _ ht).trans (toOuterMeasure_ofFinset_apply h h' t)
@@ -220,13 +220,13 @@ def ofFintype [Fintype α] (f : α → ℝ≥0∞) (h : ∑ a, f a = 1) : PMF α
 
 variable [Fintype α] {f : α → ℝ≥0∞} (h : ∑ a, f a = 1)
 
-@[deprecated Measure.finsetSum_apply +typeChanged (since := "2026-08-18")]
+@[deprecated sum_apply +typeChanged (since := "2026-08-18")]
 theorem ofFintype_apply (a : α) : ofFintype f h a = f a := rfl
 
-@[deprecated Measure.finsetSum_apply +typeChanged (since := "2026-08-18")]
+@[deprecated sum_apply +typeChanged (since := "2026-08-18")]
 theorem support_ofFintype : (ofFintype f h).support = Function.support f := rfl
 
-@[deprecated Measure.finsetSum_apply +typeChanged (since := "2026-08-18")]
+@[deprecated sum_apply +typeChanged (since := "2026-08-18")]
 theorem mem_support_ofFintype_iff (a : α) : a ∈ (ofFintype f h).support ↔ f a ≠ 0 := Iff.rfl
 
 open scoped Classical in
@@ -242,11 +242,11 @@ section Measure
 
 variable (s : Set α)
 
-@[deprecated Measure.finsetSum_apply +typeChanged (since := "2026-08-18")]
+@[deprecated sum_apply +typeChanged (since := "2026-08-18")]
 theorem toOuterMeasure_ofFintype_apply : (ofFintype f h).toOuterMeasure s = ∑' x, s.indicator f x :=
   toOuterMeasure_apply (ofFintype f h) s
 
-@[deprecated Measure.finsetSum_apply +typeChanged (since := "2026-08-18")]
+@[deprecated sum_apply +typeChanged (since := "2026-08-18")]
 theorem toMeasure_ofFintype_apply [MeasurableSpace α] (hs : MeasurableSet s) :
     (ofFintype f h).toMeasure s = ∑' x, s.indicator f x :=
   (toMeasure_apply_eq_toOuterMeasure_apply _ hs).trans (toOuterMeasure_ofFintype_apply h s)

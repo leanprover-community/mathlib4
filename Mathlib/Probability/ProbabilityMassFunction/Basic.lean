@@ -224,7 +224,7 @@ theorem toOuterMeasure_apply_eq_of_inter_support_eq (p : PMF α) {s t : Set α}
   le_antisymm (p.toOuterMeasure_mono (h.symm ▸ Set.inter_subset_left))
     (p.toOuterMeasure_mono (h ▸ Set.inter_subset_left))
 
-@[deprecated Measure.finsetSum_apply +typeChanged (since := "2026-08-16")]
+@[deprecated _root_.sum_apply +typeChanged (since := "2026-08-16")]
 theorem toOuterMeasure_apply_fintype [Fintype α] (p : PMF α) (s : Set α) :
     p.toOuterMeasure s = ∑ x, s.indicator p x :=
   (p.toOuterMeasure_apply s).trans (tsum_eq_sum fun x h => absurd (Finset.mem_univ x) h)
@@ -324,7 +324,7 @@ theorem toMeasure_apply_finset (p : PMF α) (s : Finset α) : p.toMeasure s = �
 theorem toMeasure_apply_eq_tsum (p : PMF α) (s : Set α) : p.toMeasure s = ∑' x, s.indicator p x :=
   (p.toMeasure_apply_eq_toOuterMeasure s).trans (p.toOuterMeasure_apply s)
 
-@[deprecated Measure.finsetSum_apply +typeChanged (since := "2026-08-16")]
+@[deprecated sum_apply +typeChanged (since := "2026-08-16")]
 theorem toMeasure_apply_fintype (p : PMF α) (s : Set α) [Fintype α] :
     p.toMeasure s = ∑ x, s.indicator p x :=
   (p.toMeasure_apply_eq_toOuterMeasure s).trans (p.toOuterMeasure_apply_fintype s)
