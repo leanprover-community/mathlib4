@@ -1026,22 +1026,24 @@ lemma exists_seg_of_pentagon
   obtain ⟨ξ₁₀, ψ₀₀, hψ₀₀⟩ := IsCardinalPresentable.exists_hom_of_isColimit κ hcolimGT
     (F.map ξ₀.hom ≫ E.hom)
   dsimp at ψ₀₀ hψ₀₀
-  obtain ⟨ξ₁, u₀, ψ₀, hψ₀₁, hψ₀₁'⟩ := IsCardinalPresentable.exists_of_square κ hcolimGT
+  obtain ⟨ξ₁, u₀, ψ₀₁, hψ₀₁, hψ₀₁'⟩ := IsCardinalPresentable.exists_of_square κ hcolimGT
     (F.map u ≫ F.map v₀) (F.map ξ₀.hom ≫ E.hom) (σ ≫ G.map v₀) (by dsimp; grind)
-  dsimp at u₀ ψ₀ hψ₀₁ hψ₀₁'
+  dsimp at u₀ ψ₀₁ hψ₀₁ hψ₀₁'
   -- Now, we construct a chain by iterating.
   -- This requires a fair amount of setup: first the induction data,
   have data : CategoryTheory.Functor.WellOrderInductionData (functor κ Λ E) :=
     Functor.WellOrderInductionData.ofExists
       (fun i hi ↦ surjective_trunc_le_succ κ Λ hΛ E i)
       (fun j hj S ↦ ISeg.exists_extension_isSuccLimit E j hj S hΛ)
-  -- then the initial segment of the chain, corresponding to our `u₀ : ξ₀ ⟶ ξ₁`,
-  let D₀ : PartialChainUpTo κ Λ E (succ ⊥) := .mkSuccBot Λ ξ₀ ξ₁ u₀ ψ₀ (by
-    have he2 : ψ₀ ≫ G.map ξ₁.hom = F.map u₀.left.hom ≫ F.map ξ₁.hom ≫ E.hom := by
+  -- the initial segment of the chain, corresponding to `(u₀ : ξ₀ ⟶ ξ₁, ψ₀₁ : F(ξ₀) ⟶ G(ξ₁))`,
+  let D₀ : PartialChainUpTo κ Λ E (succ ⊥) := .mkSuccBot Λ ξ₀ ξ₁ u₀ ψ₀₁ (by
+    have he2 : ψ₀₁ ≫ G.map ξ₁.hom = F.map u₀.left.hom ≫ F.map ξ₁.hom ≫ E.hom := by
       simp [← Functor.map_comp_assoc, hψ₀₁']
     rwa [← dsimp% CostructuredArrow.w u₀, Functor.map_comp, Category.assoc, Eq.comm])
+  /- From the `WellOrderInductionData`, we can extend the data of `D₀` to an entire `Seg`,
+  and all that remains is checking compatibilities -/
   let S : Seg κ Λ E := (data.surjective' (succ ⊥) (not_isSuccLimit_succ ⊥) D₀).choose
-  -- Now some shorthands around S.val with pinned types to ease automation:
+  -- shorthands around S.val with pinned types to ease automation:
   have S_val : S.val (Opposite.op <| succ ⊥) = D₀ :=
     (data.surjective' (succ ⊥) (not_isSuccLimit_succ ⊥) D₀).choose_spec
   have e₀ : S.functor.obj ⊥ = ξ₀ :=
@@ -1056,7 +1058,7 @@ lemma exists_seg_of_pentagon
     simp [Seg.ξObjIso, Seg.ξ]
   have eψ :
       S.ψ ⊥ (succ ⊥) (by valid) =
-      F.map (eqToHom e₀).left.hom ≫ ψ₀ ≫ G.map (eqToHom e₁.symm).left.hom := by
+      F.map (eqToHom e₀).left.hom ≫ ψ₀₁ ≫ G.map (eqToHom e₁.symm).left.hom := by
     dsimp [Seg.ψNatTrans, Seg.ψ]
     rw [congr_ψ _ _ S_val _ _, mkSuccBot_ψ]
     simp [Seg.ξObjIso, Seg.ξ]
@@ -1064,8 +1066,6 @@ lemma exists_seg_of_pentagon
   · simp [eψ, reassoc_of% hψ₀₁, e₂]
   · rw! [e₀]
     simp [hv₀]
-
-
 
 open PartialChainUpTo Order Limits in
 /-- The key technical ingredient in the proof that inserters are accessible: given a diagram
@@ -1106,94 +1106,65 @@ lemma exists_Δ_of_pentagon
       σ ≫ G.map g = F.map u ≫ F.map g ≫ B.left.obj.hom ∧
       g ≫ B.hom.hom = v := by
   let O₀ := isCardinalPresentable K κ -- shorthand to make things a bit more compact
-  -- First, we summon a diagram to write T as a κ-filtered colimits of κ-filtered objects.
-  have : IsFiltered (CostructuredArrow O₀.ι E.obj) := isFiltered_of_isCardinalFiltered _ κ
-  let hcolimT := O₀.ι.denseAt E.obj -- E.obj ≅ colim_ξ T_ξ
-  have (X : K) : PreservesColimitsOfShape (CostructuredArrow O₀.ι X) G :=
-    G.preservesColimitsOfShape_of_isCardinalAccessible_of_essentiallySmall κ _
-  let hcolimGT := isColimitOfPreserves G (O₀.ι.denseAt E.obj) -- G(E.obj) ≅ colim_ξ G(T_ξ)
-  -- Now we get a first factorization for σ
-  obtain ⟨ξ₀, v₀, hv₀⟩ := IsCardinalPresentable.exists_hom_of_isColimit κ hcolimT v
-  dsimp at v₀ hv₀
-  simp only [Category.id_comp] at hv₀
-  obtain ⟨ξ₁₀, ψ₀₀, hψ₀₀⟩ := IsCardinalPresentable.exists_hom_of_isColimit κ hcolimGT
-    (F.map ξ₀.hom ≫ E.hom)
-  dsimp at ψ₀₀ hψ₀₀
-  obtain ⟨ξ₁, u₀, ψ₀, hψ₀₁⟩ := IsCardinalPresentable.exists_of_square κ hcolimGT
-    (F.map u ≫ F.map v₀) (F.map ξ₀.hom ≫ E.hom) (σ ≫ G.map v₀) (by dsimp; grind)
-  dsimp at u₀ ψ₀ hψ₀₁
-  -- Now, we construct a chain by iterating.
-  -- This requires a fair amount of setup: first the induction data,
-  let data : CategoryTheory.Functor.WellOrderInductionData (functor κ Λ E) :=
-    Functor.WellOrderInductionData.ofExists
-      (fun i hi ↦ surjective_trunc_le_succ κ Λ hΛ E i)
-      (fun j hj S ↦ ISeg.exists_extension_isSuccLimit E j hj S hΛ)
-  -- then the initial segment of the chain, corresponding to our `u₀ : ξ₀ ⟶ ξ₁`,
-  let D₀ : PartialChainUpTo κ Λ E (succ ⊥) := .mkSuccBot Λ ξ₀ ξ₁ u₀ ψ₀ (by
-    have he2 : ψ₀ ≫ G.map ξ₁.hom = F.map u₀.left.hom ≫ F.map ξ₁.hom ≫ E.hom := by
-      simp [← Functor.map_comp_assoc, hψ₀₁.right]
-    rwa [← dsimp% CostructuredArrow.w u₀, Functor.map_comp, Category.assoc, Eq.comm])
-  -- then its extension to a full `Seg`, from which we extract the chain ξ
-  let S : Seg κ Λ E := (data.surjective' (succ ⊥) (not_isSuccLimit_succ ⊥) D₀).choose
-  let ξ : Λ ⥤ CostructuredArrow O₀.ι E.obj := S.functor
-  -- Ψ : F ξ_i ⟶ G ξᵢ₊₁ as a natural transformation
+  /-
+  using the previous lemma, we obtain a functor
+  `ξ : Λ ⥤ CostructuredArrow (isCardinalPresentable K κ).ι E.obj`
+  equipped with natural maps `ψᵢ : F(ξᵢ) ⟶ G(ξᵢ₊₁)` for all `i` and a commutative diagram
+  ```
+  F(S) --> F(T) ---> F(ξᵢ) --> F(E)
+   | σ        F(v')   | Ψᵢ      | Φ
+   v                  v         v
+  G(T) ------------> G(ξᵢ₊₁) --> G(E)
+           G(v')
+  ```
+  the data is encoded as `S : Seg κ Λ E`.
+  -/
+  obtain ⟨S, v₀, hS, hv₀'⟩ := exists_seg_of_pentagon κ Λ hΛ E S T σ u v h
   let Ψ :
-      ξ ⋙ CostructuredArrow.proj (isCardinalPresentable K κ).ι E.obj ⋙
+      S.functor ⋙ CostructuredArrow.proj (isCardinalPresentable K κ).ι E.obj ⋙
           (isCardinalPresentable K κ).ι ⋙ F ⟶
-        _ ⋙ ξ ⋙ CostructuredArrow.proj (isCardinalPresentable K κ).ι E.obj ⋙
+        _ ⋙ S.functor ⋙ CostructuredArrow.proj (isCardinalPresentable K κ).ι E.obj ⋙
           (isCardinalPresentable K κ).ι ⋙ G :=
     S.ψNatTrans
-  -- Now some shorthands around S.val with pinned types to ease automation:
-  have S_val : S.val (Opposite.op <| succ ⊥) = D₀ :=
-    (data.surjective' (succ ⊥) (not_isSuccLimit_succ ⊥) D₀).choose_spec
-  have e₀ : ξ.obj ⊥ = ξ₀ :=
-    (S.ξ_obj_eq ⊥ (succ ⊥) (le_succ _)).trans <|
-      congr($(S_val).ξ.obj ⟨⊥, le_succ ⊥⟩).trans <| mkSuccBot_bot_eq ..
-  have e₁ : ξ.obj (succ ⊥) = ξ₁ :=
-    (S.ξ_obj_eq (succ ⊥) (succ ⊥) le_rfl).trans <|
-      congr($(S_val).ξ.obj ⟨succ ⊥, le_rfl⟩).trans <| mkSuccBot_succ_bot_eq ..
-  have e₂ : ξ.map (homOfLE <| le_succ ⊥) = eqToHom e₀ ≫ u₀ ≫ eqToHom e₁.symm := by
-    dsimp [ξ, Seg.functor]
-    rw [Functor.congr_hom congr($(S_val).ξ), mkSuccBot_map_homOfLE_eq]
-    simp [Seg.ξObjIso, Seg.ξ]
-  have e₁ : Ψ.app ⊥ = F.map (eqToHom e₀).left.hom ≫ ψ₀ ≫ G.map (eqToHom e₁.symm).left.hom := by
-    dsimp [Ψ, Seg.ψNatTrans, Seg.ψ]
-    rw [congr_ψ _ _ S_val _ _, mkSuccBot_ψ]
-    simp [Seg.ξObjIso, Seg.ξ]
-  -- We use the chain ξ: its colimit U exists and is κ-presentable,
+  -- The colimit of the chain ξ exists and is κ-presentable
   have : O₀.IsClosedUnderColimitsOfShape Λ :=
     have : Small.{w} Λ := hΛ.small
     CategoryTheory.isClosedUnderColimitsOfShape_isCardinalPresentable K (by
       rwa [hasCardinalLT_arrow_iff_of_isThin _ κ (Cardinal.IsRegular.aleph0_le Fact.out)])
   have : HasColimitsOfShape Λ O₀.FullSubcategory := hasColimitsOfShape_of_closedUnderColimits ..
-  let U := colimit ξ
-  -- the map t := colim_i (Ψ : F ξ_i ⟶ G ξᵢ₊₁) identifies to a map `t1 : F U ⟶ G U`
+  -- the map `colim_i (Ψ : F ξ_i ⟶ G ξᵢ₊₁)` identifies to a map `t1 : F (colim ξ) ⟶ G (colim ξ)`
   let t := colimMap Ψ
   have : (succ_mono (α := Λ)).functor.Final :=
     (Monotone.final_functor_iff _).mpr fun j ↦ ⟨j, le_succ j⟩
-  let t1 : F.obj U.left.obj ⟶ G.obj U.left.obj :=
-    (preservesColimitIso (CostructuredArrow.proj O₀.ι E.obj ⋙ O₀.ι ⋙ F) ξ).hom ≫ t ≫
+  let t1 : F.obj (colimit S.functor).left.obj ⟶ G.obj (colimit S.functor).left.obj :=
+    (preservesColimitIso (CostructuredArrow.proj O₀.ι E.obj ⋙ O₀.ι ⋙ F) S.functor).hom ≫ t ≫
     (Functor.Final.colimitIso succ_mono.functor _).hom ≫ (preservesColimitIso _ _).inv
-  -- Finally, we bundle `t1` as an object of Δ κ E
+  -- we bundle `t1` as an object of `Δ κ E`
   let B₀ : (O₁ κ F G).FullSubcategory :=
     ⟨⟨t1⟩, by simp only [ObjectProperty.prop_inverseImage_iff, proj_obj]; infer_instance⟩
   let B : Δ κ E :=
-    CostructuredArrow.mk (Y := B₀) ⟨U.hom, by
+    CostructuredArrow.mk (Y := B₀) ⟨(colimit S.functor).hom, by
       apply isColimitOfPreserves (CostructuredArrow.proj O₀.ι E.obj ⋙ O₀.ι ⋙ F)
-        (colimit.isColimit ξ) |>.hom_ext
+        (colimit.isColimit S.functor) |>.hom_ext
       intro j
-      simp [U, B₀, t1, ← Functor.map_comp_assoc,
+      simp [B₀, t1, ← Functor.map_comp_assoc,
         reassoc_of% dsimp% ι_preservesColimitIso_hom
-          (CostructuredArrow.proj O₀.ι E.obj ⋙ O₀.ι ⋙ F) ξ j, t,
-        ← G.map_comp, Ψ, ξ, (S.sq₁ j (succ j) (lt_succ j)).symm]⟩
-  refine ⟨B, v₀ ≫ (eqToHom e₀.symm).left.hom ≫ (colimit.ι ξ ⊥).left.hom, ?_, ?_⟩
-  · have := ι_preservesColimitIso_hom (CostructuredArrow.proj O₀.ι E.obj ⋙ O₀.ι ⋙ F) ξ ⊥
-    have he1 : σ ≫ G.map v₀ ≫ G.map u₀.left.hom = F.map u ≫ F.map v₀ ≫ ψ₀ := by grind
-    simp [B, B₀, U, t1, t, reassoc_of% dsimp% this]
-    simp [e₁, ← reassoc_of% he1, ← colimit.w ξ (homOfLE (le_succ ⊥) : ⊥ ⟶ _), -colimit.w, e₂]
-  · simp only [B, B₀, U, Functor.comp_obj, CostructuredArrow.proj_obj, ObjectProperty.ι_obj,
-      Category.assoc, t1, t, ← colimit.w ξ (homOfLE (le_succ ⊥) : ⊥ ⟶ _), e₂]
-    simp [-CostructuredArrow.eqToHom_left, -ObjectProperty.eqToHom_hom, hv₀]
+          (CostructuredArrow.proj O₀.ι E.obj ⋙ O₀.ι ⋙ F) S.functor j, t,
+        ← G.map_comp, Ψ, (S.sq₁ j (succ j) (lt_succ j)).symm]⟩
+  -- All remaining compatibilities follow from the compatibilities in `S`.
+  refine ⟨B, v₀ ≫ (colimit.ι S.functor ⊥).left.hom, ?_, ?_⟩
+  · have :=
+      ι_preservesColimitIso_hom (CostructuredArrow.proj O₀.ι E.obj ⋙ O₀.ι ⋙ F) S.functor (succ ⊥)
+    simp only [Functor.comp_obj, CostructuredArrow.proj_obj, ObjectProperty.ι_obj, Functor.comp_map,
+      CostructuredArrow.proj_map, ObjectProperty.ι_map] at this
+    dsimp [B, B₀, t1, t]
+    simp [← colimit.w S.functor (homOfLE (le_succ ⊥) : ⊥ ⟶ _), reassoc_of% hS, -colimit.w,
+      Ψ, reassoc_of% this, ← reassoc_of% S.t₁ ⊥ (succ ⊥) (succ (succ ⊥)) (by valid) (by valid)]
+    simp [← colimit.w S.functor (homOfLE (le_succ (succ ⊥)) : (succ ⊥) ⟶ _), -colimit.w,
+      ← reassoc_of% S.t₂ ⊥ (succ ⊥) (succ (succ ⊥)) (by valid) (by valid)]
+  · simp only [B, B₀, Functor.comp_obj, CostructuredArrow.proj_obj, ObjectProperty.ι_obj,
+      Category.assoc, t1, t, ← colimit.w S.functor (homOfLE (le_succ ⊥) : ⊥ ⟶ _)]
+    simp [-CostructuredArrow.eqToHom_left, -ObjectProperty.eqToHom_hom, hv₀']
 
 /- TODOs (@robin-carlier):
   - Use the lemma `exists_Δ_of_pentagon` to show that given an inserter E, the canonical functor
