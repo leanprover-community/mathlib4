@@ -251,7 +251,7 @@ protected abbrev invOneClass [∀ a, InvOneClass (β a)] [IsOneApply F] [IsInvAp
 variable [Div F] [Pow F ℤ]
 
 /-- A `FunLike` type is a `DivInvMonoid` if `β` is a `DivInvMonoid`. -/
-@[to_additive subNegMonoid /-- A `FunLike` type is a `SubNegMonoid` if `β` is a `SubNegMonoid`. -/]
+@[to_additive /-- A `FunLike` type is a `SubNegMonoid` if `β` is a `SubNegMonoid`. -/]
 protected abbrev divInvMonoid [∀ a, DivInvMonoid (β a)] [IsOneApply F] [IsMulApply F]
     [IsInvApply F] [IsDivApply F] [IsPowApply ℕ F] [IsPowApply ℤ F] :
     DivInvMonoid F :=
