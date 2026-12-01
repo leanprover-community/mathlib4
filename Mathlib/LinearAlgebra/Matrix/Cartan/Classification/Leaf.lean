@@ -205,8 +205,7 @@ lemma path_bonds_lt_four {k : ℕ} (f : Fin (k + 1) → ι) (hf : Function.Injec
     exact hoff p hp ⟨i, h.symm⟩
   have hle : ∀ p ∈ l, M (f p.1) p.2 * M p.2 (f p.1) ≤ T p.2 := fun p hp ↦
     single_le_sum (f := fun s ↦ M s p.2 * M p.2 s)
-      (fun s hs ↦ hM.mul_nonneg_of_ne fun h ↦ disjoint_left.mp hSN hs
-        (List.mem_toFinset.mpr (List.mem_map.mpr ⟨p, hp, h.symm⟩)))
+      (fun s _ ↦ hM.mul_nonneg_of_ne s p.2)
       (mem_image_of_mem f (mem_univ _))
   calc (l.map fun p ↦ M (f p.1) p.2 * M p.2 (f p.1)).sum
       ≤ (l.map fun p ↦ T p.2).sum := List.sum_le_sum hle
