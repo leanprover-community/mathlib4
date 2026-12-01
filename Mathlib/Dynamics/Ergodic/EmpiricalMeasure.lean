@@ -155,7 +155,7 @@ theorem exists_measurePreserving_probabilityMeasure_of_compact_forwardInvariant
     intro
     rfl
   have hfmeas : AEMeasurable f ν :=
-    (MeasurableEmbedding.subtype_coe hcomp.measurableSet).aemeasurable_map_iff.2
+    (MeasurableEmbedding.subtypeVal hcomp.measurableSet).aemeasurable_map_iff.2
       hfcont.domRestrict.measurable.aemeasurable
   refine ⟨hιmp.of_semiconj hμ hsemi hfmeas, inferInstance, inferInstance, ?_⟩
   -- Now we prove that the invariant measure is supported on the forward invariant set
