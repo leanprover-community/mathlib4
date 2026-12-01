@@ -136,8 +136,9 @@ private lemma mem_support_xZero {R : Type*} [CommSemiring R] {f : MvPolynomial (
     {m : Fin 2 →₀ ℕ} (hm1 : m ∈ f.support) (hm2 : 0 ∉ m.support) : m 1 ∈ (xZero f).support := by
   rw [Finsupp.mem_support_iff, not_not] at hm2
   rw [Polynomial.mem_support_iff, f.as_sum, xZero_sum, Polynomial.finsetSum_coeff]
-  simp only [xZero_monomial, apply_ite (Polynomial.coeff · (m 1)), Polynomial.coeff_monomial,
-    Polynomial.coeff_zero, ← ite_and, ← hm2]
+  simp only [xZero_monomial, apply_ite (AddMonoidAlgebra.coeff · (m 1)),
+    AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, Polynomial.coeff_monomial,
+    Finsupp.single_apply, ← ite_and, ← hm2]
   have : ∀ d, d = m ↔ d 0 = m 0 ∧ d 1 = m 1 := by simp [Finsupp.ext_iff]
   simp only [← this, Finset.sum_ite_eq', hm1, ite_true, ← mem_support_iff]
 
@@ -145,8 +146,9 @@ private lemma mem_support_yZero {R : Type*} [CommSemiring R] {f : MvPolynomial (
     {m : Fin 2 →₀ ℕ} (hm1 : m ∈ f.support) (hm2 : 1 ∉ m.support) : m 0 ∈ (yZero f).support := by
   rw [Finsupp.mem_support_iff, not_not] at hm2
   rw [Polynomial.mem_support_iff, f.as_sum, yZero_sum, Polynomial.finsetSum_coeff]
-  simp only [yZero_monomial, apply_ite (Polynomial.coeff · (m 0)), Polynomial.coeff_monomial,
-    Polynomial.coeff_zero, ← ite_and, ← hm2, and_comm]
+  simp only [yZero_monomial, apply_ite (AddMonoidAlgebra.coeff · (m 0)),
+    AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, Polynomial.coeff_monomial,
+    Finsupp.single_apply, ← ite_and, ← hm2, and_comm]
   have : ∀ d, d = m ↔ d 0 = m 0 ∧ d 1 = m 1 := by simp [Finsupp.ext_iff]
   simp only [← this, Finset.sum_ite_eq', hm1, ite_true, ← mem_support_iff]
 
