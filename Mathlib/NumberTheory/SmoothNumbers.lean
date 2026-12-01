@@ -226,12 +226,6 @@ lemma equivProdNatFactoredNumbers_apply {s : Finset ℕ} {p e m : ℕ} (hp : p.P
     (hm : m ∈ factoredNumbers s) :
     equivProdNatFactoredNumbers hp hs (e, ⟨m, hm⟩) = p ^ e * m := rfl
 
-@[simp]
-lemma equivProdNatFactoredNumbers_apply' {s : Finset ℕ} {p : ℕ} (hp : p.Prime) (hs : p ∉ s)
-    (x : ℕ × factoredNumbers s) :
-    equivProdNatFactoredNumbers hp hs x = p ^ x.1 * x.2 := rfl
-
-
 /-!
 ### `n`-smooth numbers
 -/
@@ -374,11 +368,6 @@ def equivProdNatSmoothNumbers {p : ℕ} (hp : p.Prime) :
 @[simp]
 lemma equivProdNatSmoothNumbers_apply {p e m : ℕ} (hp : p.Prime) (hm : m ∈ p.smoothNumbers) :
     equivProdNatSmoothNumbers hp (e, ⟨m, hm⟩) = p ^ e * m := rfl
-
-@[simp]
-lemma equivProdNatSmoothNumbers_apply' {p : ℕ} (hp : p.Prime) (x : ℕ × p.smoothNumbers) :
-    equivProdNatSmoothNumbers hp x = p ^ x.1 * x.2 := rfl
-
 
 /-!
 ### Smooth and rough numbers up to a bound
