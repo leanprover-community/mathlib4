@@ -379,6 +379,9 @@ theorem lowerSemicontinuous_restrict_iff :
     LowerSemicontinuous (s.domRestrict f) ↔ LowerSemicontinuousOn f s :=
   semicontinuous_restrict_iff (r := (f · > ·))
 
+@[deprecated (since := "2026-12-01")]
+alias upperSemicontinuousOn_iff_restrict := upperSemicontinuous_restrict_iff
+
 @[to_dual]
 theorem LowerSemicontinuous.lowerSemicontinuousAt (h : LowerSemicontinuous f) (x : α) :
     LowerSemicontinuousAt f x :=

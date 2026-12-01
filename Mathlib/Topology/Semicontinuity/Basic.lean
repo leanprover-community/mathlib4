@@ -356,6 +356,10 @@ theorem LowerSemicontinuousOn.disjoint_biInter_preimage_Iic_iff_exists_finset
 alias LowerSemicontinuousOn.inter_biInter_preimage_Iic_eq_empty_iff_exists_finset :=
   LowerSemicontinuousOn.disjoint_biInter_preimage_Iic_iff_exists_finset
 
+@[deprecated (since := "2026-08-17")]
+alias UpperSemicontinuousOn.inter_biInter_preimage_Ici_eq_empty_iff_exists_finset :=
+  UpperSemicontinuousOn.disjoint_biInter_preimage_Ici_iff_exists_finset
+
 variable [TopologicalSpace γ] [ClosedIciTopology γ]
 
 @[to_dual]
