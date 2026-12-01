@@ -975,21 +975,13 @@ lemma withBotDegree_mul [NoZeroDivisors R] :
 
 lemma withBotDegree_mul_le :
     m.withBotDegree (f * g) ≼'[m] m.withBotDegree f + m.withBotDegree g := by
-  by_cases! h0 : f * g = 0
-  · simp [h0]
-  simp [-map_add, m.withBotDegree_eq_coe_degree_iff _ |>.mpr h0,
-    m.withBotDegree_eq_coe_degree_iff f |>.mpr (by grind),
-    m.withBotDegree_eq_coe_degree_iff g |>.mpr (by grind), ← WithBot.coe_add, m.degree_mul_le]
+  simp_rw [withBotDegree_def, ← map_add, m.toWithBotSyn.apply_symm_apply]
+  exact AddMonoidAlgebra.supDegree_mul_le <| by simp
 
 lemma toWithBotSyn_withBotDegree_mul_le :
     m.toWithBotSyn (m.withBotDegree (f * g)) ≤
       m.toWithBotSyn (m.withBotDegree f) + m.toWithBotSyn (m.withBotDegree g) := by
-  by_cases h0 : f * g = 0
-  · simp [h0]
-  simp [m.withBotDegree_eq_coe_degree_iff f |>.mpr (by grind),
-    m.withBotDegree_eq_coe_degree_iff g |>.mpr (by grind),
-    m.withBotDegree_eq_coe_degree_iff _ |>.mpr h0, ← WithBot.coe_add,
-    m.toSyn_degree_mul_le]
+  simpa using m.withBotDegree_mul_le f g
 
 lemma withBotDegree_le_withBotDegree_iff :
     m.withBotDegree f ≼'[m] m.withBotDegree g ↔
@@ -1043,14 +1035,8 @@ lemma withBotDegree_add_le :
 variable {f g} in
 lemma withBotDegree_add_of_lt (h : m.withBotDegree g ≺'[m] m.withBotDegree f) :
     m.withBotDegree (f + g) = m.withBotDegree f := by
-  by_cases hg : g = 0
-  · simp [hg]
-  simp only [withBotDegree_lt_withBotDegree_iff, hg, ne_eq, false_and, or_false] at h
-  simp only [withBotDegree_eq_withBotDegree_iff, show f ≠ 0 by contrapose h; simp [h], iff_false]
-  apply (show ∀ {p q}, p → (p → q) → (p ∧ q) by tauto) (m.degree_add_of_lt h)
-  intro h'
-  contrapose! h
-  simp [← h', h]
+  simp_rw [withBotDegree_def, AddEquiv.apply_symm_apply, AddEquiv.apply_eq_iff_eq] at *
+  exact AddMonoidAlgebra.supDegree_add_eq_left h
 
 variable {f g} in
 lemma withBotDegree_add_of_right_lt (h : m.withBotDegree f ≺'[m] m.withBotDegree g) :
@@ -1060,11 +1046,8 @@ lemma withBotDegree_add_of_right_lt (h : m.withBotDegree f ≺'[m] m.withBotDegr
 lemma withBotDegree_sum_le {α : Type*} {s : Finset α} {f : α → MvPolynomial σ R} :
     (m.toWithBotSyn <| m.withBotDegree <| ∑ x ∈ s, f x) ≤
       s.sup fun x ↦ (m.toWithBotSyn <| m.withBotDegree <| f x) := by
-  induction s using Finset.cons_induction_on with
-  | empty => simp
-  | cons a s haA h =>
-    rw [Finset.sum_cons, Finset.sup_cons]
-    exact le_trans (m.withBotDegree_add_le _ _) (max_le_max le_rfl h)
+  simp_rw [withBotDegree_def, AddEquiv.apply_symm_apply]
+  exact AddMonoidAlgebra.supDegree_sum_le
 
 variable {f} in
 lemma le_withBotDegree {d : σ →₀ ℕ} (hd : d ∈ f.support) :
