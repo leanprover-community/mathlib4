@@ -161,7 +161,7 @@ instance AddMonoid.FG.to_moduleFinite_nat {M : Type*} [AddCommMonoid M] [IsAddFG
 
 instance AddMonoid.FG.to_moduleFinite_int {G : Type*} [AddCommGroup G] [IsAddFG G] :
     Module.Finite ℤ G :=
-  Module.Finite.iff_addGroup_fg.mpr <| ‹_›
+  Module.Finite.iff_addGroup_fg.mpr ‹_›
 
 end ModuleAndAlgebra
 
