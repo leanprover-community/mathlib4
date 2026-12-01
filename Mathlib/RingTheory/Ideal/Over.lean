@@ -174,7 +174,7 @@ variable (P) (Q)
 instance comap_liesOver [Q.LiesOver p] (f : B →ₐ[A] C) : (Q.comap (f : B →+* C)).LiesOver p :=
   LiesOver.of_eq_comap p f rfl
 
-instance map_equiv_liesOver [P.LiesOver p] (σ : B ≃ₐ[A] C) : (P.map (σ : B →+* C)).LiesOver p :=
+instance map_equiv_liesOver [P.LiesOver p] (σ : B ≃ₐ[A] C) : (P.map σ).LiesOver p :=
   LiesOver.of_eq_map_equiv p σ rfl
 
 end Semiring
