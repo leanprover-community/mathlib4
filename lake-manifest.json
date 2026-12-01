@@ -25,7 +25,7 @@
    "type": "git",
    "subDir": null,
    "scope": "leanprover-community",
-   "rev": "df5cf0772dc981570c33c7de7092781e0f82d5c3",
+   "rev": "0ac5c0124a4703336bef7dcdf8efd8c575f68132",
    "name": "importGraph",
    "manifestFile": "lake-manifest.json",
    "inputRev": "main",
