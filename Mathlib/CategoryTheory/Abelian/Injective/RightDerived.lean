@@ -96,6 +96,9 @@ instance (X : C) (n : ℤ) [Injective X] :
   isIso_rightDerivedFunctorPlusUnit_app_of_injective _ _ n (by dsimp;infer_instance)
     (by dsimp; infer_instance)
 
+/-- The natural transformation `F ⟶ F.rightDerived 0` when `F : C ⥤ D`
+is an additive functor between abelian categories, where `C` has enough injectives.
+This is an isomorphism when `F` is left exact, see `Functor.isoRightDerivedZero`. -/
 noncomputable def toRightDerivedZero : F ⟶ F.rightDerived 0 :=
   F.rightUnitor.inv ≫
   whiskerLeft _ ((DerivedCategory.Plus.singleFunctorCompHomologyFunctorIso D 0).inv ≫
@@ -115,6 +118,9 @@ section
 
 variable {S : ShortComplex C} (hS : S.ShortExact)
 
+/-- The connecting morphism for the long exact sequence of right derived
+functors of an additive functor `F : C ⥤ D` between abelian categories (with
+enough injectives in `C`) and a short exact sequence `S` in `C`. -/
 noncomputable def rightDerivedδ (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁ := by lia) :
     (F.rightDerived n₀).obj S.X₃ ⟶ (F.rightDerived n₁).obj S.X₁ :=
   (DerivedCategory.Plus.homologyFunctor D 0).homologySequenceδ
@@ -206,6 +212,8 @@ instance (X : C) : IsIso (F.toRightDerivedZero.app X) := by
 
 instance : IsIso F.toRightDerivedZero := NatIso.isIso_of_isIso_app _
 
+/-- The natural isomorphism `F ≅ F.rightDerived 0` when `F : C ⥤ D`
+is a left exact functor between abelian categories, where `C` has enough injectives. -/
 @[simps! hom]
 noncomputable def isoRightDerivedZero : F ≅ F.rightDerived 0 :=
   asIso F.toRightDerivedZero
@@ -236,6 +244,9 @@ namespace NatTrans
 
 variable {F₁ F₂ F₃ : C ⥤ D} [F₁.Additive] [F₂.Additive] [F₃.Additive]
 
+/-- The natural transformations between right derived functors that are
+induced by a natural transformation between additive functors `C ⥤ D`
+between abelian categories, when `C` has enough injectives. -/
 @[simps! -isSimp app]
 noncomputable def rightDerived (τ : F₁ ⟶ F₂) (n : ℕ) :
     F₁.rightDerived n ⟶ F₂.rightDerived n :=
@@ -295,7 +306,7 @@ noncomputable def isoRightDerivedObj (n : ℕ) :
       (HomologicalComplex.homologyFunctor D _ n).obj
         ((F.mapHomologicalComplex _).obj I.cocomplex) :=
   (DerivedCategory.Plus.homologyFunctor D n).mapIso
-    (F.rightDerivedFunctorPlus.mapIso I.isoQObjCochainComplexPlus ≪≫
+    (F.rightDerivedFunctorPlus.mapIso I.isoPlusQ ≪≫
   (asIso (F.rightDerivedFunctorPlusUnit.app I.cochainComplexPlus)).symm) ≪≫
   (DerivedCategory.Plus.ιCompHomologyFunctorIso D n).symm.app _ ≪≫
   (DerivedCategory.homologyFunctor D n).mapIso
@@ -316,7 +327,7 @@ lemma Hom.isoRightDerivedObj_hom_naturality (n : ℕ) :
   dsimp [isoRightDerivedObj, Functor.rightDerived_map, -DerivedCategory.Plus.QCompιIso_hom_app]
   simp only [Functor.map_comp, Functor.map_inv, Category.assoc, homologyMapIso_inv]
   rw [← Functor.map_comp_assoc, ← Functor.map_comp,
-    φ.isoQObjCochainComplexPlus_hom_naturality, Functor.map_comp, Functor.map_comp_assoc]
+    φ.isoPlusQ_hom_naturality, Functor.map_comp, Functor.map_comp_assoc]
   congr 1
   rw [← cancel_epi ((DerivedCategory.Plus.homologyFunctor D n).map
     (F.rightDerivedFunctorPlusUnit.app I.cochainComplexPlus)), IsIso.hom_inv_id_assoc,
