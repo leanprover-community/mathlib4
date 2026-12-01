@@ -96,6 +96,28 @@ instance (X : C) (n : ℤ) [Injective X] :
   isIso_rightDerivedFunctorPlusUnit_app_of_injective _ _ n (by dsimp;infer_instance)
     (by dsimp; infer_instance)
 
+instance (X : C) [Injective X] (n : ℤ) :
+    (F.rightDerivedFunctorPlus.obj
+      ((DerivedCategory.Plus.singleFunctor C n).obj X)).IsLE n := by
+  simp only [ObjectProperty.tStructure_isLE_iff]
+  let e'' : (F.rightDerivedFunctorPlus.obj ((DerivedCategory.Plus.singleFunctor C n).obj X)).obj ≅
+          (DerivedCategory.singleFunctor D n).obj (F.obj X) :=
+    (ObjectProperty.ι _).mapIso
+      (asIso (F.rightDerivedFunctorPlusUnit.app
+        ((CochainComplex.Plus.singleFunctor C n).obj X))).symm ≪≫
+    (DerivedCategory.Plus.QCompιIso D).app _ ≪≫
+    DerivedCategory.Q.mapIso ((F.mapCochainComplexSingleFunctor n).app _) ≪≫
+    (DerivedCategory.singleFunctorIsoCompQ D n).symm.app (F.obj X)
+  rw [Triangulated.TStructure.isLE_iff_of_iso _ e'']
+  infer_instance
+
+/-- The higher derived functors vanish on injective objects. -/
+lemma isZero_rightDerived_obj_injective_succ (n : ℕ) (X : C) [Injective X] :
+    IsZero ((F.rightDerived (n + 1)).obj X) :=
+  (DerivedCategory.Plus.isZero_homology_of_isLE
+    (F.rightDerivedFunctorPlus.obj
+      ((DerivedCategory.Plus.singleFunctor C 0).obj X)) 0 (n + 1) (by lia) :)
+
 /-- The natural transformation `F ⟶ F.rightDerived 0` when `F : C ⥤ D`
 is an additive functor between abelian categories, where `C` has enough injectives.
 This is an isomorphism when `F` is left exact, see `Functor.isoRightDerivedZero`. -/
@@ -317,6 +339,16 @@ noncomputable def isoRightDerivedObj (n : ℕ) :
       ComplexShape.embeddingUpNat F) n).symm ≪≫
         HomologicalComplex.extendHomologyIso _ _ (by simp)
 
+variable {F} in
+@[reassoc]
+lemma rightDerived_app_eq
+    {G : C ⥤ D} [G.Additive] (τ : F ⟶ G) (n : ℕ) :
+    (NatTrans.rightDerived τ n).app X =
+      (I.isoRightDerivedObj F n).hom ≫
+        HomologicalComplex.homologyMap ((NatTrans.mapHomologicalComplex τ _).app _) n ≫
+          (I.isoRightDerivedObj G n).inv := by
+  sorry
+
 open HomologicalComplex in
 variable {I J f} in
 @[reassoc]
@@ -349,6 +381,16 @@ lemma Hom.isoRightDerivedObj_inv_naturality (n : ℕ) :
     (I.isoRightDerivedObj F n).inv ≫ (F.rightDerived n).map f := by
   simp [← cancel_epi (I.isoRightDerivedObj F n).hom,
     ← isoRightDerivedObj_hom_naturality_assoc]
+
+open HomologicalComplex in
+variable {I J f} in
+@[reassoc]
+theorem rightDerived_map_eq (n : ℕ) :
+    (F.rightDerived n).map f =
+      (I.isoRightDerivedObj F n).hom ≫
+      homologyMap ((F.mapHomologicalComplex (.up ℕ)).map φ.hom) n ≫
+      (J.isoRightDerivedObj F n).inv := by
+  simp [← φ.isoRightDerivedObj_hom_naturality_assoc]
 
 end InjectiveResolution
 
