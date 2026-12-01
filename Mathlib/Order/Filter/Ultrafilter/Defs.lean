@@ -283,7 +283,7 @@ def curry (f : Ultrafilter α) (g : Ultrafilter β) : Ultrafilter (α × β) :=
 
 @[simp]
 theorem toFilter_curry (U : Ultrafilter α) (V : Ultrafilter β) :
-    (U.curry V : Filter (α × β)) = (U : Filter α).curry V :=
+    (U.curry V : Filter (α × β)) = .curry U V :=
   rfl
 
 theorem mem_curry {U : Ultrafilter α} {V : Ultrafilter β} {s : Set (α × β)} :
