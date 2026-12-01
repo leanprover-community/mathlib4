@@ -19,7 +19,7 @@ import Mathlib.RingTheory.DedekindDomain.SInteger
 Ostrowski's Theorem for number fields:
 every nontrivial absolute value on `K` is equivalent to either a `v`-adic absolute value for some
 `v : HeightOneSpectrum (𝓞 K)` or to an archimedean absolute value induced by an embedding of `K`
-into `ℂ`. This file proves the archimedean case.
+into `ℂ`.
 
 ## Main results
 
@@ -35,7 +35,9 @@ into `ℂ`. This file proves the archimedean case.
   field `K` is equivalent to the absolute value of a unique infinite place of `K`.
 - `NumberField.exists_complexEmbedding_rpow_eq`: every archimedean absolute value `v` on a number
   field `K` is of the form `v x = ‖σ x‖ ^ t` for some embedding `σ : K →+* ℂ` and some `0 < t`.
-into `ℂ`.
+- `NumberField.equiv_infinitePlace_or_finitePlace`: every nontrivial absolute value on a number
+  field `K` is equivalent to the absolute value of a unique infinite place or of a unique finite
+  place of `K`.
 
 ## References
 
@@ -269,5 +271,18 @@ theorem exists_complexEmbedding_rpow_eq (v : AbsoluteValue K ℝ) (hv : ¬ IsNon
   grind [InfinitePlace.norm_embedding_eq, InfinitePlace.coe_apply]
 
 end Archimedean
+
+/-!
+### The main result
+-/
+
+/-- **Ostrowski's Theorem**: every nontrivial absolute value (with values in `ℝ`) on a number
+field `K` is equivalent to the absolute value of a unique infinite place of `K` or to the absolute
+value of a unique finite place of `K`. -/
+theorem equiv_infinitePlace_or_finitePlace (v : AbsoluteValue K ℝ) (hv : v.IsNontrivial) :
+    (∃! w : InfinitePlace K, v ≈ w.val) ∨ ∃! w : FinitePlace K, v ≈ w.val := by
+  by_cases hna : IsNonarchimedean v
+  · exact .inr <| exists_finitePlace_equiv hna hv
+  · exact .inl <| existsUnique_infinitePlace_isEquiv v hna
 
 end NumberField
