@@ -15,10 +15,12 @@ In this file, we introduce the category `SpectralObject C ι` of spectral
 objects in a pretriangulated category `C` indexed by the category `ι`.
 
 ## TODO (@joelriou)
+
 * construct the spectral sequence attached to a spectral object in an abelian category
  (the spectral sequence is already constructed: it remains to study convergence)
 
 ## References
+
 * [Jean-Louis Verdier, *Des catégories dérivées des catégories abéliennes*, II.4][verdier1996]
 -/
 
@@ -185,7 +187,6 @@ def mapTriangulatedFunctor : SpectralObject D ι where
   δ' := Functor.whiskerRight X.δ' F ≫
       Functor.whiskerLeft (functorArrows ι 0 1 2 ⋙ X.ω₁) (F.commShiftIso 1).hom
   distinguished' D := F.map_distinguished _ (X.distinguished' D)
-
 
 @[simp]
 lemma mapTriangulatedFunctor_δ {i j k : ι} (f : i ⟶ j) (g : j ⟶ k) :
