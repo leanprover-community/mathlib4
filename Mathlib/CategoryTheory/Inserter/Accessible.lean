@@ -1107,12 +1107,11 @@ lemma exists_Δ_of_pentagon
     (σ : F.obj S ⟶ G.obj T)
     (u : S ⟶ T) (v : T ⟶ E.obj)
     (h : σ ≫ G.map v = F.map u ≫ F.map v ≫ E.hom) :
-    ∃ (B : Δ κ E) (g : T ⟶ B.left.obj.obj),
-      σ ≫ G.map g = F.map u ≫ F.map g ≫ B.left.obj.hom ∧
-      g ≫ B.hom.hom = v := by
+    ∃ (U : Δ κ E) (v' : T ⟶ U.left.obj.obj),
+      σ ≫ G.map v' = F.map u ≫ F.map v' ≫ U.left.obj.hom ∧
+      v' ≫ U.hom.hom = v := by
   let O₀ := isCardinalPresentable K κ -- shorthand to make things a bit more compact
-  /-
-  using the previous lemma, we obtain a functor
+  /- using the previous lemma, we obtain a functor
   `ξ : Λ ⥤ CostructuredArrow (isCardinalPresentable K κ).ι E.obj`
   equipped with natural maps `ψᵢ : F(ξᵢ) ⟶ G(ξᵢ₊₁)` and a commutative diagram
   ```
@@ -1137,38 +1136,38 @@ lemma exists_Δ_of_pentagon
     CategoryTheory.isClosedUnderColimitsOfShape_isCardinalPresentable K (by
       rwa [hasCardinalLT_arrow_iff_of_isThin _ κ (Cardinal.IsRegular.aleph0_le Fact.out)])
   have : HasColimitsOfShape Λ O₀.FullSubcategory := hasColimitsOfShape_of_closedUnderColimits ..
-  -- the map `colim_i (Ψ : F ξ_i ⟶ G ξᵢ₊₁)` identifies to a map `t1 : F (colim ξ) ⟶ G (colim ξ)`
-  let t := colimMap Ψ
+  -- the map `colim_i (Ψ : F ξ_i ⟶ G ξᵢ₊₁)` identifies to a map `ψ : F (colim ξ) ⟶ G (colim ξ)`
   have : (succ_mono (α := Λ)).functor.Final :=
     (Monotone.final_functor_iff _).mpr fun j ↦ ⟨j, le_succ j⟩
-  let t1 : F.obj (colimit S.functor).left.obj ⟶ G.obj (colimit S.functor).left.obj :=
-    (preservesColimitIso (CostructuredArrow.proj O₀.ι E.obj ⋙ O₀.ι ⋙ F) S.functor).hom ≫ t ≫
+  let ψ : F.obj (colimit S.functor).left.obj ⟶ G.obj (colimit S.functor).left.obj :=
+    (preservesColimitIso (CostructuredArrow.proj O₀.ι E.obj ⋙ O₀.ι ⋙ F) S.functor).hom ≫
+    colimMap Ψ ≫
     (Functor.Final.colimitIso succ_mono.functor _).hom ≫ (preservesColimitIso _ _).inv
-  -- we bundle `t1` as an object of `Δ κ E`
-  let B₀ : (O₁ κ F G).FullSubcategory :=
-    ⟨⟨t1⟩, by simp only [ObjectProperty.prop_inverseImage_iff, proj_obj]; infer_instance⟩
-  let B : Δ κ E :=
-    CostructuredArrow.mk (Y := B₀) ⟨(colimit S.functor).hom, by
+  -- we bundle `(colim ξ, ψ)` as an object of `Δ κ E`
+  let U₀ : (O₁ κ F G).FullSubcategory :=
+    ⟨⟨ψ⟩, by simp only [ObjectProperty.prop_inverseImage_iff, proj_obj]; infer_instance⟩
+  let U : Δ κ E :=
+    CostructuredArrow.mk (Y := U₀) ⟨(colimit S.functor).hom, by
       apply isColimitOfPreserves (CostructuredArrow.proj O₀.ι E.obj ⋙ O₀.ι ⋙ F)
         (colimit.isColimit S.functor) |>.hom_ext
       intro j
-      simp [B₀, t1, ← Functor.map_comp_assoc,
+      simp [U₀, ψ, ← Functor.map_comp_assoc,
         reassoc_of% dsimp% ι_preservesColimitIso_hom
-          (CostructuredArrow.proj O₀.ι E.obj ⋙ O₀.ι ⋙ F) S.functor j, t,
+          (CostructuredArrow.proj O₀.ι E.obj ⋙ O₀.ι ⋙ F) S.functor j,
         ← G.map_comp, Ψ, (S.sq₁ j (succ j) (lt_succ j)).symm]⟩
   -- All remaining compatibilities follow from the compatibilities in `S`.
-  refine ⟨B, v₀ ≫ (colimit.ι S.functor ⊥).left.hom, ?_, ?_⟩
+  refine ⟨U, v₀ ≫ (colimit.ι S.functor ⊥).left.hom, ?_, ?_⟩
   · have :=
       ι_preservesColimitIso_hom (CostructuredArrow.proj O₀.ι E.obj ⋙ O₀.ι ⋙ F) S.functor (succ ⊥)
     simp only [Functor.comp_obj, CostructuredArrow.proj_obj, ObjectProperty.ι_obj, Functor.comp_map,
       CostructuredArrow.proj_map, ObjectProperty.ι_map] at this
-    dsimp [B, B₀, t1, t]
+    dsimp [U, U₀, ψ]
     simp [← colimit.w S.functor (homOfLE (le_succ ⊥) : ⊥ ⟶ _), reassoc_of% hS, -colimit.w,
       Ψ, reassoc_of% this, ← reassoc_of% S.t₁ ⊥ (succ ⊥) (succ (succ ⊥)) (by valid) (by valid)]
     simp [← colimit.w S.functor (homOfLE (le_succ (succ ⊥)) : (succ ⊥) ⟶ _), -colimit.w,
       ← reassoc_of% S.t₂ ⊥ (succ ⊥) (succ (succ ⊥)) (by valid) (by valid)]
-  · simp only [B, B₀, Functor.comp_obj, CostructuredArrow.proj_obj, ObjectProperty.ι_obj,
-      Category.assoc, t1, t, ← colimit.w S.functor (homOfLE (le_succ ⊥) : ⊥ ⟶ _)]
+  · simp only [U, U₀, Functor.comp_obj, CostructuredArrow.proj_obj, ObjectProperty.ι_obj,
+      Category.assoc, ψ, ← colimit.w S.functor (homOfLE (le_succ ⊥) : ⊥ ⟶ _)]
     simp [-CostructuredArrow.eqToHom_left, -ObjectProperty.eqToHom_hom, hv₀']
 
 /- TODOs (@robin-carlier):
