@@ -255,7 +255,7 @@ theorem mem_iInf {ι : Sort*} {S : ι → Subgroup G} {x : G} : x ∈ ⨅ i, S i
 
 @[to_additive (attr := simp, norm_cast)]
 theorem coe_iInf {ι : Sort*} {S : ι → Subgroup G} : (↑(⨅ i, S i) : Set G) = ⋂ i, S i := by
-  simp only [iInf, coe_sInf, Set.biInter_range]
+  rw [iInf, coe_sInf, Set.biInter_range]
 
 /-- Subgroups of a group form a complete lattice. -/
 @[to_additive /-- The `AddSubgroup`s of an `AddGroup` form a complete lattice. -/]

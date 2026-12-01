@@ -454,10 +454,12 @@ theorem verts_sInf (s : Set G.Subgraph) : (sInf s).verts = ⋂ G' ∈ s, verts G
   rfl
 
 @[simp]
-theorem verts_iSup {f : ι → G.Subgraph} : (⨆ i, f i).verts = ⋃ i, (f i).verts := by simp [iSup]
+theorem verts_iSup {f : ι → G.Subgraph} : (⨆ i, f i).verts = ⋃ i, (f i).verts := by
+  rw [iSup]; simp
 
 @[simp]
-theorem verts_iInf {f : ι → G.Subgraph} : (⨅ i, f i).verts = ⋂ i, (f i).verts := by simp [iInf]
+theorem verts_iInf {f : ι → G.Subgraph} : (⨅ i, f i).verts = ⋂ i, (f i).verts := by
+  rw [iInf]; simp
 
 @[simp] lemma coe_bot : (⊥ : G.Subgraph).coe = ⊥ := rfl
 
@@ -541,11 +543,13 @@ theorem neighborSet_sInf (s : Set G.Subgraph) (v : V) :
 
 @[simp]
 theorem neighborSet_iSup (f : ι → G.Subgraph) (v : V) :
-    (⨆ i, f i).neighborSet v = ⋃ i, (f i).neighborSet v := by simp [iSup]
+    (⨆ i, f i).neighborSet v = ⋃ i, (f i).neighborSet v := by
+  ext; simp
 
 @[simp]
 theorem neighborSet_iInf (f : ι → G.Subgraph) (v : V) :
-    (⨅ i, f i).neighborSet v = (⋂ i, (f i).neighborSet v) ∩ G.neighborSet v := by simp [iInf]
+    (⨅ i, f i).neighborSet v = (⋂ i, (f i).neighborSet v) ∩ G.neighborSet v := by
+  ext; simp
 
 @[simp]
 theorem edgeSet_top : (⊤ : Subgraph G).edgeSet = G.edgeSet := rfl
@@ -577,12 +581,13 @@ theorem edgeSet_sInf (s : Set G.Subgraph) :
 
 @[simp]
 theorem edgeSet_iSup (f : ι → G.Subgraph) :
-    (⨆ i, f i).edgeSet = ⋃ i, (f i).edgeSet := by simp [iSup]
+    (⨆ i, f i).edgeSet = ⋃ i, (f i).edgeSet := by
+  rw [iSup]; simp
 
 @[simp]
 theorem edgeSet_iInf (f : ι → G.Subgraph) :
     (⨅ i, f i).edgeSet = (⋂ i, (f i).edgeSet) ∩ G.edgeSet := by
-  simp [iInf]
+  rw [iInf]; simp
 
 @[simp]
 theorem spanningCoe_top : (⊤ : Subgraph G).spanningCoe = G := rfl

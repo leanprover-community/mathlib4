@@ -92,7 +92,7 @@ theorem mem_iInf {ι : Sort*} {S : ι → Submonoid M} {x : M} : x ∈ ⨅ i, S 
 
 @[to_additive (attr := simp, norm_cast)]
 theorem coe_iInf {ι : Sort*} {S : ι → Submonoid M} : (↑(⨅ i, S i) : Set M) = ⋂ i, S i := by
-  simp only [iInf, coe_sInf, Set.biInter_range]
+  rw [iInf, coe_sInf, Set.biInter_range]
 
 /-- Submonoids of a monoid form a complete lattice. -/
 @[to_additive /-- The `AddSubmonoid`s of an `AddMonoid` form a complete lattice. -/]
