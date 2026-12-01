@@ -316,7 +316,7 @@ lemma rank_mul_eq_right_of_isUpperTriangular {R : Type*} [CommRing R] [IsDomain 
 lemma rank_mul_eq_left_of_isLowerTriangular {R : Type*} [CommRing R] [IsDomain R] [Fintype n]
     [LinearOrder n] (A : Matrix n n R) (B : Matrix m n R)
     (hA : A.IsLowerTriangular) (hd : ∀ i, A.diag i ≠ 0) : (B * A).rank = B.rank :=
-  rank_mul_eq_left_of_det_ne_zero _ _ (hA.det_ne_zero_iff.2 hd)
+  rank_mul_eq_left_of_det_ne_zero _ _ (hA.det_ne_zero_iff.mpr hd)
 
 lemma rank_mul_eq_left_of_isUpperTriangular {R : Type*} [CommRing R] [IsDomain R] [Fintype n]
     [LinearOrder n] (A : Matrix n n R) (B : Matrix m n R)
