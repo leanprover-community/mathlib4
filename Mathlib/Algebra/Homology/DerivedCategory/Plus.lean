@@ -156,9 +156,15 @@ instance (n : ℤ) : (singleFunctor C n).Additive :=
   Functor.additive_of_comp_faithful _ Plus.ι
 
 /-- The homology functor `DerivedCategory.Plus C ⥤ C` in degree `n : ℤ`. -/
+@[implicit_reducible]
 noncomputable def homologyFunctor (n : ℤ) : Plus C ⥤ C :=
   Plus.ι ⋙ DerivedCategory.homologyFunctor C n
 deriving Functor.IsHomological
+
+@[simps! -isSimp]
+noncomputable def ιCompHomologyFunctorIso (n : ℤ) :
+    Plus.ι ⋙ DerivedCategory.homologyFunctor C n ≅ homologyFunctor C n :=
+  Iso.refl _
 
 noncomputable def singleFunctorCompHomologyFunctorIso (n : ℤ) :
     singleFunctor C n ⋙ homologyFunctor C n ≅ 𝟭 _ :=

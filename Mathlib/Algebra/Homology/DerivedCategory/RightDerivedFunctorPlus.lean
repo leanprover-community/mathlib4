@@ -146,7 +146,7 @@ example (K : CochainComplex.Plus (InjectiveObject C)) :
 
 lemma isIso_rightDerivedFunctorPlusUnit_app_of_injective (K : CochainComplex.Plus C)
     (n : ℤ) (_ : K.obj.IsStrictlyGE n := by infer_instance)
-    (hK' : ∀ (q : ℤ), Injective (K.obj.X q)) :
+    (hK' : ∀ (q : ℤ), Injective (K.obj.X q) := by infer_instance) :
     IsIso (F.rightDerivedFunctorPlusUnit.app K) := by
   obtain ⟨L, ⟨e⟩⟩ := K.mem_essImage_mapCochainComplexPlus_injectiveObjectι_iff.mpr hK'
   rw [← NatTrans.isIso_app_iff_of_iso _ e]

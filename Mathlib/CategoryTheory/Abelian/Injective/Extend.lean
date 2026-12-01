@@ -39,11 +39,10 @@ variable [HasZeroObject C] [Preadditive C] {X : C}
 
 /-- If `R : InjectiveResolution X`, this is the cochain complex indexed by `ℤ`
 obtained by extending by zero the cochain complex `R.cocomplex` indexed by `ℕ`. -/
-noncomputable def cochainComplex : CochainComplex C ℤ :=
+noncomputable abbrev cochainComplex : CochainComplex C ℤ :=
   R.cocomplex.extend ComplexShape.embeddingUpNat
 
-instance : R.cochainComplex.IsStrictlyGE 0 := by
-  dsimp [cochainComplex]
+example : R.cochainComplex.IsStrictlyGE 0 := by
   infer_instance
 
 /-- If `R : InjectiveResolution X`, then `R.cochainComplex.X n` (with `n : ℕ`)

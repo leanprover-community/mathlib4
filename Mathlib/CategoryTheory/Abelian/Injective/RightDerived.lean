@@ -8,7 +8,7 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.RightDerivedFunctorPlus
 public import Mathlib.Algebra.Homology.DerivedCategory.SingleTriangle
 public import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
-public import Mathlib.CategoryTheory.Abelian.Injective.Resolution
+public import Mathlib.CategoryTheory.Abelian.Injective.DerivedCategory
 
 /-!
 # ...
@@ -285,22 +285,23 @@ namespace InjectiveResolution
 
 variable {X : C} (I : InjectiveResolution X) (F : C ⥤ D) [F.Additive]
 
--- to be moved
-noncomputable abbrev cocomplexPlus : CochainComplex.Plus C :=
-  ⟨I.cocomplex.extend ComplexShape.embeddingUpNat, ⟨0, inferInstance⟩⟩
+instance : IsIso (F.rightDerivedFunctorPlusUnit.app I.cochainComplexPlus) :=
+  F.isIso_rightDerivedFunctorPlusUnit_app_of_injective _ 0
 
 /-- We can compute a right derived functor using a chosen injective resolution. -/
 noncomputable def isoRightDerivedObj {X : C} (I : InjectiveResolution X) (n : ℕ) :
     (F.rightDerived n).obj X ≅
       (HomologicalComplex.homologyFunctor D _ n).obj
         ((F.mapHomologicalComplex _).obj I.cocomplex) :=
-  calc _ ≅ (DerivedCategory.Plus.homologyFunctor D n).obj
-          (F.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Q.obj I.cocomplexPlus)) := by
-          dsimp [Functor.rightDerived]
-          sorry
-    _ ≅ _ := by
-      dsimp
-      sorry
+  (DerivedCategory.Plus.homologyFunctor D n).mapIso
+    (F.rightDerivedFunctorPlus.mapIso I.isoQObjCochainComplexPlus ≪≫
+      (asIso (F.rightDerivedFunctorPlusUnit.app I.cochainComplexPlus)).symm) ≪≫
+        (DerivedCategory.Plus.ιCompHomologyFunctorIso D n).symm.app _ ≪≫
+          (DerivedCategory.homologyFunctor D n).mapIso
+            ((DerivedCategory.Plus.QCompιIso _).app _) ≪≫
+              (DerivedCategory.homologyFunctorFactors D n).app _ ≪≫ by
+                dsimp
+                sorry
 
 end InjectiveResolution
 

@@ -10,7 +10,7 @@ public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Linear
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.TStructure
 public import Mathlib.Algebra.Homology.DerivedCategory.KInjective
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplexSingle
-public import Mathlib.CategoryTheory.Abelian.Injective.Extend
+public import Mathlib.CategoryTheory.Abelian.Injective.DerivedCategory
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -33,8 +33,6 @@ namespace CategoryTheory.InjectiveResolution
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
   {X Y : C} (R : InjectiveResolution Y) {n : ℕ}
-
-instance : R.cochainComplex.IsKInjective := isKInjective_of_injective _ 0
 
 /-- If `R` is an injective resolution of `Y`, then `Ext X Y n` identifies
 to the type of cohomology classes of degree `n` from `(singleFunctor C 0).obj X`
