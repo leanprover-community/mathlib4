@@ -9,7 +9,6 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.Topology.Instances.Matrix
 
 set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-! # Continuous linear maps and matrices
 
@@ -18,10 +17,10 @@ linear maps.
 
 ## Main definitions
 
-* `Matrix.diagContinuousLinearMap`: `Matrix.diag` as a continuous linear map
-* `Matrix.diagonalContinuousLinearMap`: `Matrix.diagonal` as a continuous linear map
+* `Matrix.diagContinuousLinearMap`: {name}`Matrix.diag` as a continuous linear map
+* `Matrix.diagonalContinuousLinearMap`: {name}`Matrix.diagonal` as a continuous linear map
 * `Matrix.entryContinuousLinearMap`: evaluation of a matrix as a continuous linear map
-* `Matrix.singleContinuousLinearMap`: `Matrix.single` as a continuous linear map
+* `Matrix.singleContinuousLinearMap`: {name}`Matrix.single` as a continuous linear map
 
 -/
 
@@ -33,7 +32,7 @@ variable {m n R M : Type*}
     [Semiring R] [TopologicalSpace M] [AddCommMonoid M] [Module R M]
 
 variable (n R M) in
-/-- `Matrix.diag` as a continuous linear map. -/
+/-- {name}`Matrix.diag` as a continuous linear map. -/
 def diagContinuousLinearMap :
     (Matrix n n M) →L[R] n → M where
   __ := Matrix.diagLinearMap n R M
@@ -52,7 +51,7 @@ section diagonal
 variable [DecidableEq n]
 
 variable (n R M) in
-/-- `Matrix.diagonal` as a continuous linear map. -/
+/-- {name}`Matrix.diagonal` as a continuous linear map. -/
 def diagonalContinuousLinearMap :
     (n → M) →L[R] Matrix n n M where
   __ := Matrix.diagonalLinearMap n R M
@@ -89,7 +88,7 @@ section single
 variable [DecidableEq m] [DecidableEq n]
 
 variable (R) in
-/-- `Matrix.single` as a continuous linear map. -/
+/-- {name}`Matrix.single` as a continuous linear map. -/
 def singleContinuousLinearMap (i : m) (j : n) :
     M →L[R] Matrix m n M where
   __ := singleLinearMap R i j
