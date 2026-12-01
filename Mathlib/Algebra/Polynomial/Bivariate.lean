@@ -383,7 +383,7 @@ namespace IsAdjoinRoot
 
 /-- If the evaluation (`evalEval`) of a bivariate polynomial `p : R[X][Y]` at a point (x,y)
 is zero, then `Polynomial.evalEval x y` factors through `IsAdjoinRoot.evalEval`, a ring homomorphism
-from `S` to `R`. -/
+from `R[X, Y]/p` to `R`. -/
 noncomputable def evalEval : S →+* R :=
   h.lift (evalRingHom x) y <| eval₂_evalRingHom x ▸ hxy
 
