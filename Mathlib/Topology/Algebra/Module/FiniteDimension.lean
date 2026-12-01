@@ -579,7 +579,7 @@ alias Submodule.closed_of_finiteDimensional := Submodule.isClosed_of_finiteDimen
 space, then the dimension of the space is the cardinality of the family.
 
 When the family is infinite, both sides are `0` due to the junk values. -/
-theorem LinearIndependent.finrank_eq_natCard [T2Space E] {ι : Type*} {v : ι → E}
+theorem LinearIndependent.finrank_eq_natCard_of_dense [T2Space E] {ι : Type*} {v : ι → E}
     (hv : LinearIndependent 𝕜 v) (hd : Dense (Submodule.span 𝕜 (Set.range v) : Set E)) :
     Module.finrank 𝕜 E = Nat.card ι := by
   cases finite_or_infinite ι
