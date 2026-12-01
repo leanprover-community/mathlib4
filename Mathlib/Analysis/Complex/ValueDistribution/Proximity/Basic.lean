@@ -8,7 +8,6 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Integrability.PosLog
 public import Mathlib.MeasureTheory.Integral.CircleAverage
 
-
 /-!
 # The Proximity Function of Value Distribution Theory
 
@@ -154,7 +153,7 @@ The proximity function of a constant function `c` for the value `⊤` is the con
   simp [proximity, circleAverage_const]
 
 /--
-If `f` is continuous, then so is its proximitiy function at `⊤`.
+If `f` is continuous, then so is its proximity function at `⊤`.
 -/
 @[fun_prop] theorem continuous_proximity_top (hf : Continuous f) :
     Continuous (proximity f ⊤) := by
@@ -202,7 +201,6 @@ theorem proximity_add_top_le [NormedSpace ℂ E] {f₁ f₂ : ℂ → E} (h₁f�
     proximity (f₁ + f₂) ⊤ ≤ (proximity f₁ ⊤) + (proximity f₂ ⊤) + (fun _ ↦ log 2) := by
   simpa using proximity_sum_top_le Finset.univ ![f₁, f₂]
     (fun i ↦ by fin_cases i <;> aesop)
-
 
 /--
 The proximity function of `f • g` at `⊤` is less than or equal to the sum of the proximity functions

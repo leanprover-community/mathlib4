@@ -139,7 +139,7 @@ lemma comapDomain_add (f : M → N) (hf) (x y : R[N]) :
     comapDomain f hf (x + y) = comapDomain f hf x + comapDomain f hf y := by
   ext; simp [comapDomain_add_of_injective hf]
 
-@[simp]
+@[to_additive (attr := simp)]
 lemma comapDomain_single_of_notMem_range {r : R} {n : N} (hn : n ∉ Set.range f) (hf) :
     comapDomain f hf (single n r) = 0 := by ext; simp [*]
 
@@ -459,10 +459,6 @@ def toMultiplicative : AddMonoidAlgebra R M ≃+* MonoidAlgebra R (Multiplicativ
 lemma toMultiplicative_single (m : M) (r : R) :
     toMultiplicative R M (single m r) = .single (.ofAdd m) r := by simp [toMultiplicative]
 
-lemma coeff_toMultiplicative_apply_ofAdd (x : R[M]) (m : M) :
-    (toMultiplicative R M x).coeff (Multiplicative.ofAdd m) = x.coeff m := by
-  rw [coeff_toMultiplicative_apply, mapDomain_apply_of_injective Multiplicative.ofAdd.injective]
-
 end AddMonoidAlgebra
 
 namespace MonoidAlgebra
@@ -486,9 +482,5 @@ def toAdditive : MonoidAlgebra R M ≃+* AddMonoidAlgebra R (Additive M) where
 @[simp]
 lemma toAdditive_single (m : M) (r : R) : toAdditive R M (single m r) = .single (.ofMul m) r := by
   ext; simp
-
-lemma coeff_toAdditive_apply_ofMul (x : R[M]) (m : M) :
-    (toAdditive R M x).coeff (Additive.ofMul m) = x.coeff m := by
-  rw [coeff_toAdditive_apply, mapDomain_apply_of_injective Additive.ofMul.injective]
 
 end MonoidAlgebra
