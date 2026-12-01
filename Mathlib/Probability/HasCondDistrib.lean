@@ -83,7 +83,7 @@ theorem indepFun_iff_hasCondDistrib_const [IsFiniteMeasure P]
     X ⟂ᵢ[P] Y ↔ HasCondDistrib Y X (Kernel.const 𝓧 (P.map Y)) P :=
   indepFun_iff_hasCondDistrib_const_of_hasLaw hX ⟨hY, rfl⟩
 
-alias ⟨IndepFun.hasCondDistrib_const, HasCondDistrib.indepFun_of_const⟩ :=
+alias ⟨IndepFun.hasCondDistrib_const, IndepFun.of_hasCondDistrib_const⟩ :=
   indepFun_iff_hasCondDistrib_const
 
 section CondDistrib
