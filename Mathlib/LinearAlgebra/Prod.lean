@@ -6,8 +6,9 @@ Authors: Johannes Hölzl, Mario Carneiro, Kevin Buzzard, Yury Kudryashov, Eric W
 module
 
 public import Mathlib.Algebra.Algebra.Prod
-public import Mathlib.Algebra.Group.Graph
 public import Mathlib.LinearAlgebra.Span.Basic
+
+import Mathlib.Algebra.Group.Graph
 
 /-! # Products of modules
 
@@ -37,7 +38,6 @@ It contains theorems relating these to each other, as well as to `Submodule.prod
 -/
 
 @[expose] public section
-
 
 universe u v w x y z u' v' w' y'
 
@@ -101,13 +101,24 @@ theorem coe_prod (f : M →ₗ[R] M₂) (g : M →ₗ[R] M₃) : ⇑(f.prod g) =
   rfl
 
 @[simp]
-theorem fst_prod (f : M →ₗ[R] M₂) (g : M →ₗ[R] M₃) : (fst R M₂ M₃).comp (prod f g) = f := rfl
+protected theorem fst_comp_prod (f : M →ₗ[R] M₂) (g : M →ₗ[R] M₃) :
+    (fst R M₂ M₃).comp (prod f g) = f := rfl
+
+@[deprecated (since := "2026-11-30")]
+alias fst_prod := LinearMap.fst_comp_prod
 
 @[simp]
-theorem snd_prod (f : M →ₗ[R] M₂) (g : M →ₗ[R] M₃) : (snd R M₂ M₃).comp (prod f g) = g := rfl
+protected theorem snd_comp_prod (f : M →ₗ[R] M₂) (g : M →ₗ[R] M₃) :
+    (snd R M₂ M₃).comp (prod f g) = g := rfl
+
+@[deprecated (since := "2026-11-30")]
+alias snd_prod := LinearMap.snd_comp_prod
 
 @[simp]
-theorem pair_fst_snd : prod (fst R M M₂) (snd R M M₂) = LinearMap.id := rfl
+theorem prod_fst_snd : prod (fst R M M₂) (snd R M M₂) = LinearMap.id := rfl
+
+@[deprecated (since := "2026-11-30")]
+alias pair_fst_snd := prod_fst_snd
 
 theorem prod_comp (f : M₂ →ₗ[R] M₃) (g : M₂ →ₗ[R] M₄)
     (h : M →ₗ[R] M₂) : (f.prod g).comp h = (f.comp h).prod (g.comp h) :=
@@ -453,7 +464,7 @@ theorem ker_prod (f : M →ₗ[R] M₂) (g : M →ₗ[R] M₃) : ker (prod f g) 
 
 theorem range_prod_le (f : M →ₗ[R] M₂) (g : M →ₗ[R] M₃) :
     range (prod f g) ≤ (range f).prod (range g) := by
-  simp only [IsConcreteLE.le_iff, prod_apply, mem_range, mem_prod, exists_imp]
+  simp only [le_iff_mem_imp_mem, prod_apply, mem_range, mem_prod, exists_imp]
   rintro _ x rfl
   exact ⟨⟨x, rfl⟩, ⟨x, rfl⟩⟩
 
@@ -860,7 +871,7 @@ variable [Module R M] [Module R M₂] [Module R M₃]
 theorem range_prod_eq {f : M →ₗ[R] M₂} {g : M →ₗ[R] M₃} (h : ker f ⊔ ker g = ⊤) :
     range (prod f g) = (range f).prod (range g) := by
   refine le_antisymm (f.range_prod_le g) ?_
-  simp only [IsConcreteLE.le_iff, prod_apply, mem_range, mem_prod, exists_imp, and_imp,
+  simp only [le_iff_mem_imp_mem, prod_apply, mem_range, mem_prod, exists_imp, and_imp,
     Prod.forall, Function.prod_apply]
   rintro _ _ x rfl y rfl
   -- Note: https://github.com/leanprover-community/mathlib4/pull/8386 had to specify `(f := f)`
@@ -968,7 +979,7 @@ lemma LinearMap.exists_linearEquiv_eq_graph {f : G →ₛₗ[σ] H × I} (hf₁ 
   have he₁₂ h i : e₁ h = i ↔ e₂ i = h := by
     simp only [SetLike.ext_iff, LinearMap.mem_graph_iff] at he₁ he₂
     rw [Eq.comm, ← he₁ (h, i), Eq.comm, ← he₂ (i, h)]
-    simp only [mem_range, coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    simp only [mem_range, coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
       LinearEquiv.prodComm_apply, Prod.swap_eq_iff_eq_swap, Prod.swap_prod_mk]
   exact ⟨
   { toFun := e₁

@@ -65,7 +65,6 @@ set_option pp.tagAppFns true
 #guard_msgs in #eval testTagAppFns ``Filter.eventually
 end
 
-
 -- Testing lambda expressions:
 notation +delab "∀ᶠ' " f ", " p => Filter.eventually (fun x => (p : _ → _) x) f
 /-- info: ∀ᶠ' Filter.atTop, fun x ↦ x < 3 : Prop -/
@@ -232,7 +231,6 @@ notation +delab "δNat" => (default : Nat)
 #guard_msgs in #check (default : Nat)
 /-- info: δNat : ℕ -/
 #guard_msgs in #check @default Nat (Inhabited.mk 5)
-
 
 notation +delab "(" "ignorez " "SVP" ")" => Sort _
 notation +delab "Objet " "mathématique " "supérieur" => Type _

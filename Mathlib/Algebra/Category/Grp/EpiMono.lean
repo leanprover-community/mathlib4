@@ -12,6 +12,9 @@ public import Mathlib.GroupTheory.QuotientGroup.Defs
 
 import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monomorphisms and epimorphisms in `Group`
 
@@ -20,7 +23,6 @@ epimorphisms are surjective homomorphisms.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -210,12 +212,12 @@ local notation "h" => h f
 
 /-!
 The strategy is the following: assuming `epi f`
+
 * prove that `f.hom.range = {x | h x = g x}`;
 * thus `f ≫ h = f ≫ g` so that `h = g`;
 * but if `f` is not surjective, then some `x ∉ f.hom.range`, then `h x ≠ g x` at the coset
   `f.hom.range`.
 -/
-
 
 theorem g_apply_fromCoset (x : B) (y : X) :
     g x (fromCoset y) = fromCoset ⟨x • ↑y,
@@ -309,7 +311,6 @@ end GrpCat
 
 namespace AddGrpCat
 
-
 variable {A B : AddGrpCat.{u}} (f : A ⟶ B)
 
 theorem epi_iff_surjective : Epi f ↔ Function.Surjective f := by
@@ -325,7 +326,6 @@ end AddGrpCat
 
 namespace GrpCat
 
-
 variable {A B : GrpCat.{u}} (f : A ⟶ B)
 
 @[to_additive AddGrpCat.forget_grp_preserves_mono]
@@ -339,7 +339,6 @@ instance forget_grp_preserves_epi : (forget GrpCat).PreservesEpimorphisms where
 end GrpCat
 
 namespace CommGrpCat
-
 
 variable {A B : CommGrpCat.{u}} (f : A ⟶ B)
 

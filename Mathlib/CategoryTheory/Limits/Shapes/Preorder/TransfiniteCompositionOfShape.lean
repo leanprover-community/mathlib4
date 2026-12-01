@@ -12,6 +12,9 @@ public import Mathlib.Order.Interval.Set.Final
 public import Mathlib.Order.LatticeIntervals
 public import Mathlib.Order.SuccPred.Fin
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A structure to describe transfinite compositions
 
@@ -52,7 +55,6 @@ structure TransfiniteCompositionOfShape [SuccOrder J] [WellFoundedLT J] where
   /-- the colimit of `F` identifies to `Y` -/
   isColimit : IsColimit (Cocone.mk Y incl)
   fac : isoBot.inv ≫ incl.app ⊥ = f := by cat_disch
-
 
 initialize_simps_projections TransfiniteCompositionOfShape (-isColimit)
 

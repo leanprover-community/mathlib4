@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Limits.HasLimits
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Categorical (co)products
 
@@ -27,6 +30,7 @@ A coproduct is the dual concept.
 Each of these has a dual.
 
 ## Implementation notes
+
 As with the other special shapes in the limits library, all the definitions here are given as
 `abbrev`s of the general statements for limits, so all the `simp` lemmas and theorems about
 general limits can be used.
@@ -545,7 +549,6 @@ def sigmaConstAdj [Limits.HasCoproducts.{v} C] (X : C) :
 /-!
 (Co)products over a type with a unique term.
 -/
-
 
 section Unique
 

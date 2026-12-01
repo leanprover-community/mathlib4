@@ -10,10 +10,11 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.MeasureTheory.Function.ContinuousMapDense
 public import Mathlib.MeasureTheory.Function.L2Space
-public import Mathlib.MeasureTheory.Group.Integral
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+
+import Mathlib.MeasureTheory.Group.Integral
 
 /-!
 # Fourier analysis on the additive circle
@@ -62,7 +63,6 @@ converges to `f` in the uniform-convergence topology of `C(AddCircle T, ℂ)`.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -336,7 +336,6 @@ theorem fourierCoeff_sum {ι : Type*} (s : Finset ι) (f : ι → AddCircle T �
       obtain ⟨hf₁, hf₂⟩ := by simpa using hf
       rw [s.sum_insert ha, s.sum_insert ha,
         fourierCoeff_add hf₁ (integrable_finsetSum' s hf₂), iha hf₂]
-
 
 theorem fourierCoeff_const_smul (f : AddCircle T → E) (c : ℂ) (n : ℤ) :
     fourierCoeff (c • f :) n = c • fourierCoeff f n := by

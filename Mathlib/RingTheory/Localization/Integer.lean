@@ -21,6 +21,7 @@ public import Mathlib.RingTheory.Localization.Defs
 See `Mathlib/RingTheory/Localization/Basic.lean` for a design overview.
 
 ## Tags
+
 localization, ring localization, commutative ring localization, characteristic predicate,
 commutative ring, field of fractions
 -/
@@ -28,7 +29,6 @@ commutative ring, field of fractions
 open scoped Finset
 
 @[expose] public section
-
 
 variable {R : Type*} [CommSemiring R] {M : Submonoid R} {S : Type*} [CommSemiring S]
 variable [Algebra R S]
