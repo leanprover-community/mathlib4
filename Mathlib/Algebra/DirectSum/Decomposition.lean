@@ -240,13 +240,15 @@ end AddCommGroup
 section Module
 
 variable [DecidableEq ι] [Semiring R] [AddCommMonoid M] [Module R M]
-variable (ℳ : ι → Submodule R M)
+variable {σ : Type*} [SetLike σ M] [AddSubmonoidClass σ M] [SMulMemClass σ R M]
+variable (ℳ : ι → σ)
 
 /-- A convenience method to construct a decomposition from an `LinearMap`, such that the proofs
 of left and right inverse can be constructed via `ext`. -/
 abbrev Decomposition.ofLinearMap (decompose : M →ₗ[R] ⨁ i, ℳ i)
-    (h_left_inv : DirectSum.coeLinearMap ℳ ∘ₗ decompose = .id)
-    (h_right_inv : decompose ∘ₗ DirectSum.coeLinearMap ℳ = .id) : Decomposition ℳ where
+    (h_left_inv : DirectSum.coeLinearMap ℳ ∘ₗ decompose = .id (R := R) (M := M))
+    (h_right_inv : decompose ∘ₗ DirectSum.coeLinearMap ℳ = .id (R := R) (M := ⨁ i, ℳ i)) :
+    Decomposition ℳ where
   decompose' := decompose
   left_inv := DFunLike.congr_fun h_left_inv
   right_inv := DFunLike.congr_fun h_right_inv
@@ -270,7 +272,7 @@ theorem decompose_smul (r : R) (x : M) : decompose ℳ (r • x) = r • decompo
   map_smul (decomposeLinearEquiv ℳ) r x
 
 @[simp] theorem decomposeLinearEquiv_symm_comp_lof (i : ι) :
-    (decomposeLinearEquiv ℳ).symm ∘ₗ lof R ι (ℳ ·) i = (ℳ i).subtype :=
+    (decomposeLinearEquiv ℳ).symm ∘ₗ lof R ι (ℳ ·) i = SMulMemClass.subtype (ℳ i) :=
   LinearMap.ext <| decompose_symm_of _
 
 @[simp] lemma decomposeLinearEquiv_symm_lof (i : ι) (x : ℳ i) :
@@ -285,7 +287,7 @@ theorem decompose_smul (r : R) (x : M) : decompose ℳ (r • x) = r • decompo
 
 Note this cannot be `@[ext]` as `ℳ` cannot be inferred. -/
 theorem decompose_lhom_ext {N} [AddCommMonoid N] [Module R N] ⦃f g : M →ₗ[R] N⦄
-    (h : ∀ i, f ∘ₗ (ℳ i).subtype = g ∘ₗ (ℳ i).subtype) : f = g :=
+    (h : ∀ i, f ∘ₗ SMulMemClass.subtype (ℳ i) = g ∘ₗ (SMulMemClass.subtype (ℳ i))) : f = g :=
   LinearMap.ext <| (decomposeLinearEquiv ℳ).symm.surjective.forall.mpr <|
     suffices f ∘ₗ (decomposeLinearEquiv ℳ).symm
            = (g ∘ₗ (decomposeLinearEquiv ℳ).symm : (⨁ i, ℳ i) →ₗ[R] N) from
