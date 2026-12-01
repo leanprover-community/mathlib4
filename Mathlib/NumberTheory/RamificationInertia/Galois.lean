@@ -91,12 +91,7 @@ variable (K L : Type*) [Field K] [Field L] [Algebra A K] [IsFractionRing A K] [A
   [IsIntegralClosure B A L] [FiniteDimensional K L]
 
 noncomputable instance : MulAction Gal(L/K) (primesOver p B) where
-  smul σ Q :=
-    -- Note: this can be removed if `map_isPrime_of_equiv` is refactored to use a class instead of a
-    -- `RingEquiv`
-    haveI : (map ((galRestrict A K L B) σ) Q).IsPrime :=
-      map_isPrime_of_equiv ((galRestrict A K L B) σ).toRingEquiv
-    primesOver.mk p (map (galRestrict A K L B σ) Q)
+  smul σ Q := primesOver.mk p (map (galRestrict A K L B σ) Q)
   one_smul Q := by
     apply Subtype.val_inj.mp
     change map _ Q.val = Q.val
