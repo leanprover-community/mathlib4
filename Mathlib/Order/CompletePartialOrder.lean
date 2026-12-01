@@ -90,7 +90,6 @@ lemma CompletePartialOrder.scottContinuous {f : α → β} :
   rw [hda.unique hd.isLUB_sSup]
   exact h hne hd
 
-
 open OmegaCompletePartialOrder
 
 /-- A complete partial order is an ω-complete partial order. -/
