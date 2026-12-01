@@ -337,7 +337,9 @@ end lift
 theorem isAlgebraic_root (hf : f ≠ 0) : IsAlgebraic R h.root := ⟨f, by simp [hf]⟩
 
 /-- The bijection between algebra homomorphisms `φ : R[X] →ₐ[A] B` with `φ(f) = 0` for some
-polynomial `f : R[X]` and algebra homomorphisms `R[X]/f →ₐ[A] B`. -/
+polynomial `f : R[X]` and algebra homomorphisms `R[X]/f →ₐ[A] B`.
+
+TODO: define this in terms of `IsAdjoinRoot.lift` once appropriately generalised. -/
 noncomputable def equivAlgHom : {φ : R[X] →ₐ[A] B // φ f = 0} ≃ (S →ₐ[A] B) :=
   Equiv.subtypeEquivRight (fun _ ↦ Ideal.span_singleton_le_iff_mem _ |>.symm) |>.trans <|
     Ideal.Quotient.liftₐEquiv _ |>.trans <|
