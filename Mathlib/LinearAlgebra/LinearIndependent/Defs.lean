@@ -30,7 +30,6 @@ All definitions are given for families of vectors, i.e. `v : ι → M` where `M`
 vector space and `ι : Type*` is an arbitrary indexing type.
 
 * `LinearIndependent R v` states that the elements of the family `v` are linearly independent.
-
 * `LinearIndepOn R v s` states that the elements of the family `v` indexed by the members
   of the set `s : Set ι` are linearly independent.
 

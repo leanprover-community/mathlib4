@@ -22,7 +22,6 @@ so that in particular any compact subset of `ℂ` contains only finitely many ze
 ## Main results
 
 * `isClosed_riemannZetaZeros`: `riemannZetaZeros` is closed.
-
 * `isDiscrete_riemannZetaZeros`: `riemannZetaZeros` is discrete.
 
 * `IsCompact.inter_riemannZetaZeros_finite`: for any compact set `S : Set ℂ`, the intersection

@@ -24,7 +24,6 @@ public import Mathlib.LinearAlgebra.FixedSubmodule
   a linear equivalence.
 
 * `LinearMap.transvections R V`: the set of transvections.
-
 * `LinearEquiv.dilatransvections R V`: the set of linear equivalences
   whose associated linear map is of the form `LinearMap.transvection f v`.
 

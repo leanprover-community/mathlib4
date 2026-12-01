@@ -32,7 +32,6 @@ properties to computational properties of the matrix.
   the adjacency matrix of the complement graph of the graph induced by `A`.
 
 * `SimpleGraph.adjMatrix`: the adjacency matrix of a `SimpleGraph`.
-
 * `SimpleGraph.adjMatrix_pow_apply_eq_card_walk`: each entry of the `n`th power of
   a graph's adjacency matrix counts the number of length-`n` walks between the corresponding
   pair of vertices.

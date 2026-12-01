@@ -30,7 +30,6 @@ properties of the mgf from those of the characteristic function).
 ## Main results
 
 * `complexMGF_ofReal`: for `x : ℝ`, `complexMGF X μ x = mgf X μ x`.
-
 * `hasDerivAt_complexMGF`: for all `z : ℂ` such that the real part `z.re` belongs to the interior
   of the interval of definition of the mgf, `complexMGF X μ` is differentiable at `z`
   with derivative `μ[X * exp (z * X)]`.

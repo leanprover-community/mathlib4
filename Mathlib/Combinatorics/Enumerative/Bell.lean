@@ -19,7 +19,6 @@ given by `m`.
 The definition presents it as a natural number.
 
 * `Multiset.bell`: number of partitions of a set whose parts have cardinalities a given multiset
-
 * `Nat.uniformBell m n` : short name for `Multiset.bell (replicate m n)`
 
 * `Multiset.bell_mul_eq` shows that
@@ -29,7 +28,6 @@ The definition presents it as a natural number.
   `uniformBell m n * n ! ^ m * m ! = (m * n) !`
 
 * `Nat.uniformBell_succ_left` computes `Nat.uniformBell (m + 1) n` from `Nat.uniformBell m n`
-
 * `Nat.bell n`: the `n`th standard Bell number,
   which counts the number of partitions of a set of cardinality `n`
 

@@ -24,16 +24,13 @@ where `F` is an exact functor between abelian categories.
   into an additive homomorphism.
 
 * `CategoryTheory.Functor.mapExtLinearMap` : Upgrade of `F.mapExtAddHom` assuming `F` is linear.
-
 * `Ext.mapExactFunctor_mk₀` : `Ext.mapExactFunctor` commutes with `Ext.mk₀`
 
 * `Ext.mapExactFunctor_comp` : `Ext.mapExactFunctor` preserves `Ext.comp`
-
 * `mapExactFunctor_extClass` :
   `Ext.mapExactFunctor` commutes with `ShortComplex.ShortExact.extClass`
 
 * `id_mapExactFunctor`: the identity functor acts by the identity on `Ext` groups
-
 * `comp_mapExactFunctor`: compatibility with the composition of two exact functors
 
 * `mapExactFunctor_comp_mk₀_natTransApp`: compatibility with a natural

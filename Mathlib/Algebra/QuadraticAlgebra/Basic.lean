@@ -19,17 +19,14 @@ import Mathlib.Tactic.FieldSimp
 Let `R` be a commutative ring. We define:
 
 * `QuadraticAlgebra.star`: the quadratic involution
-
 * `QuadraticAlgebra.norm`: the norm
 
 * `QuadraticAlgebra.trace`: the trace, as an `R`-linear map
-
 * `QuadraticAlgebra.changeGenerator` and `QuadraticAlgebra.changeGeneratorEquiv`: the `R`-algebra
   map, respectively isomorphism (when `u` is a unit), induced by the change of generator
   `ω ↦ u • ω + k`
 
 * `QuadraticAlgebra.mapRingHom`: the ring homomorphism induced by a ring homomorphism `R →+* S`
-
 * `QuadraticAlgebra.baseChange`: the `R`-algebra homomorphism induced by a base change `R → S`
 
 We prove:

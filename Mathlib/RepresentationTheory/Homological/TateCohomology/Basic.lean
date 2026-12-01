@@ -27,7 +27,6 @@ cochain complex using the norm map.
   cochain complex using the Tate norm.
 
 * `tateComplexFunctor`: the functor taking a representation of `G` to its Tate complex.
-
 * `tateCohomologyFunctor`: the functor taking a representation of `G` to its `n`-th Tate
   cohomology group.
 

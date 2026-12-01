@@ -23,7 +23,6 @@ multiplication, and an `R`-module under rescaling.
   exponential type.
 
 * `PowerSeries.ExponentialModule R` : the exponential module of the commutative ring `R`.
-
 * `PowerSeries.ExponentialModule.linearMap`: for an `A`-algebra map `f : R →ₐ[A] S`, we define
   the induced `linearMap f : ExponentialModule R →ₗ[A] ExponentialModule S`.
 

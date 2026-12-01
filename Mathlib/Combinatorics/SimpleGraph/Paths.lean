@@ -33,7 +33,6 @@ counterparts in [Chou1994].
 ## Main definitions
 
 * `SimpleGraph.Walk.IsTrail`, `SimpleGraph.Walk.IsPath`, and `SimpleGraph.Walk.IsCycle`.
-
 * `SimpleGraph.Path`
 
 * `SimpleGraph.Path.map` for the induced map on paths,

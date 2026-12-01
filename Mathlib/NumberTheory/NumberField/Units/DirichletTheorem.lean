@@ -20,7 +20,6 @@ subgroup is a free `ℤ`-module of rank `card (InfinitePlace K) - 1`.
 ## Main definitions
 
 * `NumberField.Units.rank`: the unit rank of the number field `K`.
-
 * `NumberField.Units.fundSystem`: a fundamental system of units of `K`.
 
 * `NumberField.Units.basisModTorsion`: a `ℤ`-basis of `(𝓞 K)ˣ ⧸ (torsion K)`

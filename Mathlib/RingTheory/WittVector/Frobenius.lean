@@ -41,7 +41,6 @@ and bundle it into `WittVector.frobenius`.
 ## References
 
 * [Hazewinkel, *Witt Vectors*][Haze09]
-
 * [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
 -/
 

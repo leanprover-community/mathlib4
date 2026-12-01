@@ -39,7 +39,6 @@ In the definitions below, `M` and `N` are matroids on `α` and `β` respectively
   (For each nonloop `x` of `N`, the set `f ⁻¹' {x}` is a parallel class of `N.comap f`)
 
 * `Matroid.comapOn N f E` is the restriction of `N.comap f` to `E` for some `E : Set α`.
-
 * For an embedding `f : M.E ↪ β` defined on the subtype `↑M.E`,
   `Matroid.mapSetEmbedding M f` is the matroid on `β` with ground set `range f`
   whose independent sets are the images of those in `M`. This matroid is isomorphic to `M`.

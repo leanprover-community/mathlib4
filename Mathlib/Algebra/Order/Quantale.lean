@@ -48,7 +48,6 @@ integral, and involutive quantales easier to add on later.
 ## Notation
 
 * `x ⇨ₗ y` : `sSup {z | z * x ≤ y}`, the `leftMulResiduation` of `y` over `x`;
-
 * `x ⇨ᵣ y` : `sSup {z | x * z ≤ y}`, the `rightMulResiduation` of `y` over `x`;
 
 ## References

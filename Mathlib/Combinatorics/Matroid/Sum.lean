@@ -31,7 +31,6 @@ To this end, we define five separate versions of the sum construction.
   `Matroid.disjointSigma M h` is the sum of the `M` as a `Matroid α` with ground set `⋃ i, (M i).E`.
 
 * `Matroid.sum (M : Matroid α) (N : Matroid β)` is the sum of `M` and `N` as a matroid on `α ⊕ β`.
-
 * If `M N : Matroid α` and `h : Disjoint M.E N.E`, then `Matroid.disjointSum M N h` is the sum
   of `M` and `N` as a `Matroid α` with ground set `M.E ∪ N.E`.
 

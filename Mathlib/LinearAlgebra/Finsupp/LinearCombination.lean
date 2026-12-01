@@ -17,7 +17,6 @@ public import Mathlib.LinearAlgebra.Finsupp.Supported
 * `Finsupp.linearCombination R (v : ι → M)`: sends `l : ι →₀ R` to the linear combination of
   `v i` with coefficients `l i`;
 * `Finsupp.linearCombinationOn`: a restricted version of `Finsupp.linearCombination` with domain
-
 * `Fintype.linearCombination R (v : ι → M)`: sends `l : ι → R` to the linear combination of
   `v i` with coefficients `l i` (for a finite type `ι`)
 

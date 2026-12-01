@@ -17,7 +17,6 @@ sub-relation of the adjacency relation of the simple graph.
 ## Main definitions
 
 * `Subgraph G` is the type of subgraphs of a `G : SimpleGraph V`.
-
 * `Subgraph.neighborSet`, `Subgraph.incidenceSet`, and `Subgraph.degree` are like their
   `SimpleGraph` counterparts, but they refer to vertices from `G` to avoid subtype coercions.
 

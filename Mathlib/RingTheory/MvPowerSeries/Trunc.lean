@@ -24,11 +24,9 @@ public import Mathlib.RingTheory.MvPowerSeries.Order
   so that `m < n` means that `m ≠ n` and `m s ≤ n s` for all `s : σ`.
 
 * `MvPowerSeries.trunc_one` : truncation of the unit power series
-
 * `MvPowerSeries.trunc_C` : truncation of a constant
 
 * `MvPowerSeries.trunc_C_mul` : truncation of constant multiple.
-
 * `MvPowerSeries.trunc' n φ` truncates a formal multivariate power series
   to the multivariate polynomial that has the same coefficients as `φ`,
   for all `m ≤ n`, and `0` otherwise.
@@ -39,11 +37,9 @@ public import Mathlib.RingTheory.MvPowerSeries.Order
   of a product with those of the product of truncations.
 
 * `MvPowerSeries.trunc'_one` : truncation of the unit power series.
-
 * `MvPowerSeries.trunc'_C` : truncation of a constant.
 
 * `MvPowerSeries.trunc'_C_mul` : truncation of a constant multiple.
-
 * `MvPowerSeries.trunc'_map` : image of a truncation under a change of rings
 
 * `MvPowerSeries.truncTotal` : the truncation of a multivariate formal power series at

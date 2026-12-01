@@ -45,7 +45,6 @@ In other sections, we only list multiplicative definitions.
 ### Monoid homomorphisms
 
 * `Monoid.Coprod.mk`: the projection `FreeMonoid (M ⊕ N) →* M ∗ N`.
-
 * `Monoid.Coprod.inl`, `Monoid.Coprod.inr`: canonical embeddings `M →* M ∗ N` and `N →* M ∗ N`.
 
 * `Monoid.Coprod.lift`: construct a monoid homomorphism `M ∗ N →* P`
@@ -58,7 +57,6 @@ In other sections, we only list multiplicative definitions.
   into `M ∗ M' →* N ∗ N'`.
 
 * `Monoid.Coprod.swap`: the natural homomorphism `M ∗ N →* N ∗ M`.
-
 * `Monoid.Coprod.fst`, `Monoid.Coprod.snd`, and `Monoid.Coprod.toProd`:
   natural projections `M ∗ N →* M`, `M ∗ N →* N`, and `M ∗ N →* M × N`.
 

@@ -33,7 +33,6 @@ Notation used here:
   non-unital subrings.
 
 * `NonUnitalSubring.center` : the center of a non-unital ring `R`.
-
 * `NonUnitalSubring.closure` : non-unital subring closure of a set, i.e., the smallest
   non-unital subring that includes the set.
 
@@ -48,7 +47,6 @@ Notation used here:
   non-unital ring homomorphism `f`.
 
 * `Prod A B : NonUnitalSubring (R × S)` : the product of non-unital subrings
-
 * `f.range : NonUnitalSubring B` : the range of the non-unital ring homomorphism `f`.
 
 * `eq_locus f g : NonUnitalSubring R` : given non-unital ring homomorphisms `f g : R →ₙ+* S`,

@@ -42,7 +42,6 @@ destruction of `h.mem_iff.mpr ht` using `cases` or `let`.
   `l ≤ l'` in terms of bases.
 
 * `Filter.basis_sets` : all sets of a filter form a basis;
-
 * `Filter.HasBasis.inf`, `Filter.HasBasis.inf_principal`, `Filter.HasBasis.prod`,
   `Filter.HasBasis.prod_self`, `Filter.HasBasis.map`, `Filter.HasBasis.comap` : combinators to
   construct filters of `l ⊓ l'`, `l ⊓ 𝓟 t`, `l ×ˢ l'`, `l ×ˢ l`, `l.map f`, `l.comap f`

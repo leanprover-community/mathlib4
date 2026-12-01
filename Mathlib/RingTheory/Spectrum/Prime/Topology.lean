@@ -39,7 +39,6 @@ and Chris Hughes (on an earlier repository).
   `PrimeSpectrum.isTopologicalBasis_basic_opens`.
 
 * `PrimeSpectrum.comap`: the continuous map between prime spectra induced by a ring homomorphism.
-
 * `IsLocalRing.closedPoint`: the maximal ideal of a local ring is the unique closed point in its
   prime spectrum.
 
@@ -77,7 +76,6 @@ and Chris Hughes (on an earlier repository).
   iff it contains all minimal primes, iff the kernel of `f` is contained in the nilradical.
 
 * `PrimeSpectrum.isClosedMap_comap_of_isIntegral`: `comap f` is a closed map if `f` is integral.
-
 * `PrimeSpectrum.isIntegral_of_isClosedMap_comap_mapRingHom`: `f : R →+* S` is integral if
   `comap (Polynomial.mapRingHom f : R[X] →+* S[X])` is a closed map.
 
@@ -88,12 +86,10 @@ In the prime spectrum of a commutative semiring:
   closed subsets correspond to radical ideals.
 
 * `PrimeSpectrum.isClosed_singleton_iff_isMaximal`: closed points correspond to maximal ideals.
-
 * `PrimeSpectrum.isIrreducible_iff_vanishingIdeal_isPrime`: irreducible closed subsets correspond
   to prime ideals.
 
 * `minimalPrimes.equivIrreducibleComponents`: irreducible components correspond to minimal primes.
-
 * `PrimeSpectrum.mulZeroAddOneEquivClopens`: clopen subsets correspond to pairs of elements
   that add up to 1 and multiply to 0 in the semiring.
 

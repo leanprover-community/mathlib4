@@ -31,7 +31,6 @@ The ring of Witt vectors is the projective limit of all the rings of truncated W
 ## References
 
 * [Hazewinkel, *Witt Vectors*][Haze09]
-
 * [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
 -/
 

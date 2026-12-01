@@ -38,7 +38,6 @@ In a field extension `K/k`
   the elements of `Gal(K/k)` are constructed pointwise.
 
 * `InfiniteGalois.mulEquivToLimit` : The mulEquiv obtained from combining the above two.
-
 * `InfiniteGalois.mulEquivToLimit_continuous` : The inverse of `InfiniteGalois.mulEquivToLimit`
   is continuous.
 

@@ -24,7 +24,6 @@ https://github.com/b-mehta/topos/blob/master/src/subobject_classifier.lean
 Let `C` refer to a category with a terminal object.
 
 * `CategoryTheory.Subobject.Classifier C` is the data of a subobject classifier in `C`.
-
 * `CategoryTheory.HasSubobjectClassifier C` says that there is at least one subobject classifier.
   `Ω C` denotes a choice of subobject classifier.
 

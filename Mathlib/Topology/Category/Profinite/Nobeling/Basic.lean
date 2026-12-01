@@ -466,7 +466,6 @@ can be regarded as the set of all strictly smaller ordinals, allowing to apply o
 ### Main definitions
 
 * `ord I i` is the term `i` of `I` regarded as an ordinal.
-
 * `term I ho` is a sufficiently small ordinal regarded as a term of `I`.
 
 * `contained C o` is a predicate saying that `C` is "small" enough in relation to the ordinal `o`

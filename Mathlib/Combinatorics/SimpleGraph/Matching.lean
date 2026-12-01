@@ -33,7 +33,6 @@ one edge, and the edges of the subgraph represent the paired vertices.
   perfect matching, denoted `M.IsPerfectMatching`.
 
 * `SimpleGraph.IsMatchingFree` means that a graph `G` has no perfect matchings.
-
 * `SimpleGraph.IsCycles` means that a graph consists of cycles (including cycles of length 0,
   also known as isolated vertices)
 
@@ -44,7 +43,6 @@ one edge, and the edges of the subgraph represent the paired vertices.
 
 * Define an `other` function and prove useful results about it (https://leanprover.zulipchat.com/#narrow/stream/252551-graph-theory/topic/matchings/near/266205863)
 * Provide a bicoloring for matchings (https://leanprover.zulipchat.com/#narrow/stream/252551-graph-theory/topic/matchings/near/265495120)
-
 * Tutte's Theorem
 -/
 

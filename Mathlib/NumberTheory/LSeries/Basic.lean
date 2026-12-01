@@ -24,7 +24,6 @@ Given a sequence `f: ℕ → ℂ`, we define the corresponding L-series.
   it exists and zero otherwise.
 
 * `LSeriesSummable f s` indicates that the L-series of `f` converges at `s : ℂ`.
-
 * `LSeriesHasSum f s a` expresses that the L-series of `f` converges (absolutely) at `s : ℂ` to
   `a : ℂ`.
 

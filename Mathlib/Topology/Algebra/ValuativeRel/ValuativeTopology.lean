@@ -20,8 +20,7 @@ In this file, we define the non-Archimedean topology induced by a valuation on a
   `[IsValuativeTopology R]` ensures that the topology on `R` agrees with the one induced by the
   valuation.
 * `ValuativeRel.uniformSpace`: The uniform structure introduced by a `ValuativeRel`.
-
-*NOTE* (2026-03-17): The `Valued` instance on a ring `R` would be
+* OTE* (2026-03-17): The `Valued` instance on a ring `R` would be
 replaced by `[ValuativeRel R] [UniformSpace R] [IsValuativeTopology R] [IsUniformAddGroup R]`
 (or `[ValuativeRel R] [TopologicalSpace R] [IsValuativeTopology R]` when the uniformity is
 not relevant). Additional input `(v : Valuation R Γ₀) [v.Compatible]` can be introduced whenever

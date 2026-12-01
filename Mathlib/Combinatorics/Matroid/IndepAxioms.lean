@@ -58,7 +58,6 @@ for the inverse of `e`).
   in full generality, using infinite versions of the axioms.
 
 * `IndepMatroid.matroid` turns `M' : IndepMatroid α` into `M : Matroid α` with `M'.Indep = M.Indep`.
-
 * `IndepMatroid.ofFinitary` constructs an `IndepMatroid` whose associated `Matroid` is `Finitary`
   in the special case where independence of a set is determined only by that of its
   finite subsets. This construction uses Zorn's lemma.
@@ -71,7 +70,6 @@ for the inverse of `e`).
   the augmentation axiom; the corresponding `Matroid` is `RankFinite`.
 
 * `IndepMatroid.ofBddAugment` is the same as the above, but with a finite augmentation axiom.
-
 * `IndepMatroid.ofFinite` constructs an `IndepMatroid` from a finite ground set in terms of
   its independent sets.
 

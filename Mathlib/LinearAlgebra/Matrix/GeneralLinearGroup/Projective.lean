@@ -21,7 +21,6 @@ If `n` is a number, then `PGL(n, R)` is interpreted as `PGL(Fin n, R)`.
 ## Main definitions
 
 * `Matrix.SpecialLinearGroup.toPGL` is the natural map from `SL(n, R)` to `PGL(n, R)`.
-
 * `Matrix.ProjectiveSpecialLinearGroup.toPGL` is the natural
   inclusion from `PSL(n, R)` to `PGL(n, R)`.
 

@@ -24,7 +24,6 @@ This file defines the **Turán density** of a simple graph.
   limit of `extremalNumber n H / n.choose 2` as `n` approaches `∞`.
 
 * `SimpleGraph.tendsto_turanDensity` is the proof that `SimpleGraph.turanDensity` is well-defined.
-
 * `SimpleGraph.isEquivalent_extremalNumber` is the proof that `extremalNumber n H` is
   asymptotically equivalent to `turanDensity H * n.choose 2` as `n` approaches `∞`.
 

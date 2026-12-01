@@ -19,7 +19,6 @@ on `α` except on a finite set.
 Functions with finite support are used (at least) in the following parts of the library:
 
 * `MonoidAlgebra R M` and `AddMonoidAlgebra R M` are defined as `M →₀ R`;
-
 * polynomials and multivariate polynomials are defined as `AddMonoidAlgebra`s, hence they use
   `Finsupp` under the hood;
 
@@ -59,7 +58,6 @@ We also use the following convention for `Type*` variables in this file
   somewhere in the statement;
 
 * `ι` : an auxiliary index type;
-
 * `M`, `N`, `O`: types with `Zero` or `(Add)(Comm)Monoid` structure;
 
 * `G`, `H`: groups (commutative or not, multiplicative or additive);

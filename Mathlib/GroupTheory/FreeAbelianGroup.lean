@@ -40,7 +40,6 @@ Here we use the following variables: `(α β : Type*) (A : Type*) [CommGroup A]`
   `FreeCommGroup`.
 
 * `instance [Monoid α] : Semigroup (FreeCommGroup α)`
-
 * `instance [CommMonoid α] : CommRing (FreeCommGroup α)`
 
 ## Implementation notes

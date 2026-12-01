@@ -39,7 +39,6 @@ subfield `F` is (isomorphic to) the maximal real subfield `K⁺` of `K`.
   CM-extension. Then `K` is CM.
 
 * `NumberField.IsCMField.of_isMulCommutative`: A totally complex abelian extension of `ℚ` is CM.
-
 * `IsCyclotomicExtension.Rat.isCMField`: A nontrivial cyclotomic extension of `ℚ` is CM.
 
 ## Implementation notes

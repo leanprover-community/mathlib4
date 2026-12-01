@@ -18,7 +18,6 @@ affine maps.
 We define the following equivalences:
 
 * `AffineEquiv.refl k P`: the identity map as an `AffineEquiv`;
-
 * `e.symm`: the inverse map of an `AffineEquiv` as an `AffineEquiv`;
 
 * `e.trans e'`: composition of two `AffineEquiv`s; note that the order follows `mathlib`'s

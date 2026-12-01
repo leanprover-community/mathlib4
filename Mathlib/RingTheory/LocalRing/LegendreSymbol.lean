@@ -25,7 +25,6 @@ composition of the reduction map to `ResidueField R` and the quadratic character
 ## Main results
 
 * `IsLocalRing.legendreSym.eq_one_or_neg_one` shows the Legendre symbol of a unit `a` is 1 or -1.
-
 * `IsLocalRing.legendreSym.eq_one_iff` shows that if `a` is a unit, then the Legendre symbol is 1
   if and only if `a` is a square in `ResidueField R`.
 

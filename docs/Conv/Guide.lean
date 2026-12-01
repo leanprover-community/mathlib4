@@ -67,7 +67,6 @@ in Lean 4 core.
 ### Control
 
 * `done` checks that there are no `conv` goals remaining.
-
 * `skip` does nothing. It can be used to be the single tactic in an otherwise empty `conv` block.
   It does *not* skip a `conv` goal.
 
@@ -94,11 +93,9 @@ in Lean 4 core.
   auto-close the focused goal with `rfl`.
 
 * `· convSeq` focuses on the current goal and auto-closes it with `rfl`.
-
 * `focus => convSeq` focuses on the current goal. It does not auto-close the goal, unlike `next`.
 
 * `{ convSeq }` is like `next`.
-
 * `first | convSeq1 | convSeq2 | ...` tries each `conv` sequence one at a time until one
   of them succeeds, or else fails.
 
@@ -106,11 +103,9 @@ in Lean 4 core.
   Same as `first | convSeq | skip`.
 
 * `repeat convSeq` repeatedly runs `convSeq` until it fails.
-
 * `( convSeq )` is for grouping. Useful when using `conv` tactic combinators.
 
 * `conv1 <;> conv2` is for running `conv1` and running `conv2` on every goal produced by `conv`.
-
 * `tactic => tacticSeq` converts the goal into `⊢ lhs = ?rhs` form and applies the tactic sequence.
   The tactic does not have to solve the goal completely, and remaining goals are turned back
   into `conv` goals. (Internal: there's also a `tactic' => tacticSeq` that does not remove
@@ -156,20 +151,16 @@ in Lean 4 core.
 ### Manipulation
 
 * `change t` changes the expression to `t` if the expression and `t` are definitionally equal.
-
 * `equals t => tacticSeq` changes the current expression, say `e`, to `t`, and asks you to prove
   the equality `e = t`. (Batteries)
 
 * `rw [thms...]` rewrites the expression using the given theorems. The syntax is similar to `rw`.
-
 * `erw [thms...]` rewrites the expression using the given theorems. The syntax is similar to `erw`.
 
 * `simp [thms...]` applies `simp` to rewrite the expression. The syntax is similar to `simp`.
-
 * `dsimp [thms...]` applies `dsimp` to rewrite the expression. The syntax is similar to `dsimp`.
 
 * `simp_match` simplifies `match` expressions.
-
 * `apply e` applies `e` to the goal (which remember is `⊢ lhs = ?rhs`) using the `apply` tactic.
   Strange results may occur if the hypotheses of `e` are not equalities.
 
@@ -177,7 +168,6 @@ in Lean 4 core.
   Strange results may occur if the placeholders in `e` are not equalities.
 
 * `exact e` closes the goal, where `e : lhs = ?rhs`. (Batteries)
-
 * Mathlib provides a number of tactics as `conv` tactics:
   * `abel` and `abel_nf`
   * `ring` and `ring_nf`
@@ -194,7 +184,6 @@ in Lean 4 core.
 ### Reductions
 
 * `whnf` reduces the expression to weak-head normal form.
-
 * `zeta` applies zeta reduction to the expression (i.e., substitutes all `let` expressions
   and expands all local variables).
 
@@ -212,14 +201,12 @@ in Lean 4 core.
 ### Debugging, for internal use, or otherwise technical
 
 * `trace_state` prints the current goal state (runs the `trace_state` tactic)
-
 * `fail_if_success convSeq` fails if the `conv` sequence succeeds.
 
 * `guard_expr` and `guard_target` for asserting that certain expressions are equal to others.
   (Batteries)
 
 * `unreachable!`, which is the same as the `unreachable!` tactic. (Batteries)
-
 * `run_tac doSeq` evaluates a monadic value and runs it as a tactic using `tactic'`. (Mathlib)
 
 ## Tactics and commands related to `conv`

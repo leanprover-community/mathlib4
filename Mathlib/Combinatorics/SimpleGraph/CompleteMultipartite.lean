@@ -16,7 +16,6 @@ A graph is complete multipartite iff non-adjacency is transitive.
 ## Main declarations
 
 * `SimpleGraph.IsCompleteMultipartite`: predicate for a graph to be complete multipartite.
-
 * `SimpleGraph.IsCompleteMultipartite.setoid`: the `Setoid` given by non-adjacency.
 
 * `SimpleGraph.IsCompleteMultipartite.iso`: the graph isomorphism from a graph that

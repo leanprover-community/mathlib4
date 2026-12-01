@@ -17,7 +17,6 @@ In this file we prove simple properties of `Nat.iterate f n` a.k.a. `f^[n]`:
   formulas for `f^[0]`, `f^[n+1]` (two versions), `f^[n+m]`, and `f^[n*m]`;
 
 * `iterate_id` : `id^[n]=id`;
-
 * `Injective.iterate`, `Surjective.iterate`, `Bijective.iterate` :
   iterates of an injective/surjective/bijective function belong to the same class;
 

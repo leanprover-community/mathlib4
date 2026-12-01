@@ -38,7 +38,6 @@ divided powers (`DividedPowerAlgebra.lift`).
   The API will be setup so that it is never (never say never…) necessary to lift to `MvPolynomial`.
 
 * `DividedPowerAlgebra.lift`: the weak universal property of `DividedPowerAlgebra R M`.
-
 * `DividedPowerAlgebra.map`: the functoriality map between divided power algebras
   associated with a linear map of the underlying modules.
   Given an `R`-algebra `S`, an `S`-module `N` and an `R`-linear map `f : M →ₗ[R] N`,

@@ -19,7 +19,6 @@ directions continuous. We denote homeomorphisms with the notation `≃ₜ`.
 * `Homeomorph X Y`: The type of homeomorphisms from `X` to `Y`.
   This type can be denoted using the following notation: `X ≃ₜ Y`.
 * `HomeomorphClass`: `HomeomorphClass F A B` states that `F` is a type of homeomorphisms.
-
 * `Homeomorph.symm`: the inverse of a homeomorphism
 * `Homeomorph.trans`: composing two homeomorphisms
 * Homeomorphisms are open and closed embeddings, inducing, quotient maps etc.

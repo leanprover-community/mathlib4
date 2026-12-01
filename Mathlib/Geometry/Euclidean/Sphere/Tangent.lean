@@ -21,7 +21,6 @@ This file defines notions of spheres being tangent to affine subspaces and other
   sphere at some point.
 
 * `EuclideanGeometry.Sphere.tangentSet`: the set of all maximal tangent spaces to a given sphere.
-
 * `EuclideanGeometry.Sphere.tangentsFrom`: the set of all maximal tangent spaces to a given
   sphere and containing a given point.
 
@@ -41,7 +40,6 @@ This file defines notions of spheres being tangent to affine subspaces and other
   at a given point.
 
 * `EuclideanGeometry.Sphere.IsExtTangent`: the property of two spheres being externally tangent.
-
 * `EuclideanGeometry.Sphere.IsIntTangent`: the property of two spheres being internally tangent.
 -/
 

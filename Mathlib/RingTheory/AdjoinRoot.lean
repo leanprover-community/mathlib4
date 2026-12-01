@@ -26,11 +26,9 @@ including `AdjoinRoot f = R[X]/(f)` itself.
 The main definitions are in the `AdjoinRoot` namespace.
 
 *  `mk f : R[X] →+* AdjoinRoot f`, the natural ring homomorphism.
-
 *  `of f : R →+* AdjoinRoot f`, the natural ring homomorphism.
 
 * `root f : AdjoinRoot f`, the image of X in R[X]/(f).
-
 * `lift (i : R →+* S) (x : S) (h : f.eval₂ i x = 0) : (AdjoinRoot f) →+* S`, the ring
   homomorphism from R[X]/(f) to S extending `i : R →+* S` and sending `X` to `x`.
 

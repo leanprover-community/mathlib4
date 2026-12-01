@@ -22,7 +22,6 @@ public import Mathlib.RingTheory.SimpleModule.Basic
   are isomorphic to each other.
 
 * `isotypicComponent R M S` is the sum of all submodules of `M` isomorphic to `S`.
-
 * `isotypicComponents R M` is the set of all nontrivial isotypic components of `M`
   (where `S` is taken to be simple submodules).
 

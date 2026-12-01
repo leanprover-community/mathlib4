@@ -35,7 +35,6 @@ coheight is defined to be `sup {n | a ≤ a₀ < a₁ < ... < aₙ}` .
 
 * The height in the dual order equals the coheight, and vice versa.
 * The height is monotone (`height_mono`), and strictly monotone if finite (`height_strictMono`).
-
 * The coheight is antitone (`coheight_anti`), and strictly antitone if finite
   (`coheight_strictAnti`).
 

@@ -42,7 +42,6 @@ Definitions in this file:
 ## Notation
 
 * `∑ᶠ i, f i` and `∑ᶠ i : α, f i` for `finsum f`
-
 * `∏ᶠ i, f i` and `∏ᶠ i : α, f i` for `finprod f`
 
 This notation works for functions `f : p → M`, where `p : Prop`, so the following works:

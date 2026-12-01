@@ -17,7 +17,6 @@ import Mathlib.SetTheory.Cardinal.Embedding
   if the action of `G` on `Fin n ↪ α` is pretransitive.
 
 * `MulAction.is_zero_pretransitive` : any action is 0-pretransitive
-
 * `MulAction.is_one_pretransitive_iff` :
   An action is 1-pretransitive iff it is pretransitive
 

@@ -95,7 +95,6 @@ identify `realSpace K` with its image in `mixedSpace K`).
   infinite places of `K`.
 
 * `realSpace`: the set `w → ℝ` where `w` denote the infinite places of `K`
-
 * `logSpace`: the set `{w // w ≠ w₀} → ℝ` where `w₀` is a distinguished place of `K`. It is the set
   used in the proof of Dirichlet Unit Theorem.
 

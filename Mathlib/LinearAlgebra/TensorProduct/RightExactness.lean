@@ -51,7 +51,6 @@ In the case of a tensor product of algebras, these results can be particularized
 to compute some kernels.
 
 * `Algebra.TensorProduct.ker_map` computes the kernel of `Algebra.TensorProduct.map f g`
-
 * `Algebra.TensorProduct.lTensor_ker` and `Algebra.TensorProduct.rTensor_ker`
   compute the kernels of `Algebra.TensorProduct.map f id` and `Algebra.TensorProduct.map id g`
 

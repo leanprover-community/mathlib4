@@ -104,8 +104,7 @@ The `@[univ_out_params]` attribute
 (from https://github.com/leanprover/lean4/pull/12423) overrides the default:
 * `@[univ_out_params]` — no universe parameters are output (all kept in cache key)
 * `@[univ_out_params v]` — only `v` is output
-
-**Rule of thumb:** if the class is typically used with explicit universe annotations
+* Rule of thumb:** if the class is typically used with explicit universe annotations
 (e.g., `HasLimitsOfSize.{v₁, u₁} C`) or is marked `@[pp_with_univ]`, its "extra" universe
 parameters are likely inputs, not outputs, and the class should be annotated with
 `@[univ_out_params]`.
