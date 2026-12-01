@@ -1853,6 +1853,9 @@ Q1720410:
 
 Q1724049:
   title: Wolstenholme's theorem
+  decl: Nat.Prime.choose_two_mul_sub_one_modEq_one
+  authors: Landin Weaver
+  date: 2026
 
 Q1727461:
   title: Intersecting secants theorem
