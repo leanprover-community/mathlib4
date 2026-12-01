@@ -23,7 +23,7 @@ public noncomputable section
 
 namespace Polynomial
 
-variable {R : Type*} {a : R} [CommRing R]
+variable {R : Type*} [CommRing R]
 
 /-- A polynomial `f` evaluated at `x + y` can be expressed as
 the evaluation of `f` at `x`, plus `y` times the (polynomial) derivative of `f` at `x`,
