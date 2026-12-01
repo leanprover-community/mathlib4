@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import Mathlib.Algebra.GroupWithZero.Action.Pi
 public import Mathlib.Algebra.GroupWithZero.Action.TransferInstance
+public import Mathlib.Algebra.Order.Antidiag.Prod
 
 /-! # Total Monoid Algebras
 
@@ -18,7 +19,6 @@ this construction is called the "large algebra of a monoid" or "total algebra"
 finitely supported functions valued in `ℕ`, this construction corresponds to
 the multivariate formal power series in the large sense, where arbitrary infinite sums of
 monomials are permitted.
-
 -/
 
 @[expose] public noncomputable section
@@ -327,6 +327,518 @@ lemma single_eq_zero [DecidableEq M] : single m r = 0 ↔ r = 0 := by simp [← 
 
 @[to_additive] lemma single_ne_zero [DecidableEq M] : single m r ≠ 0 ↔ r ≠ 0 := single_eq_zero.not
 
+section One
+variable [One M]
+
+/-- The unit of the multiplication is `single 1 1`,
+i.e. the function that is `1` at `1` and `0` elsewhere. -/
+@[to_additive (dont_translate := R)
+/-- The unit of the multiplication is `single 0 1`,
+i.e. the function that is `1` at `0` and `0` elsewhere. -/]
+instance one [DecidableEq M] : One R⟦M⟧ where one := single 1 1
+
+@[to_additive (dont_translate := R) one_def]
+lemma one_def [DecidableEq M] : (1 : R⟦M⟧) = single 1 1 := rfl
+
+@[to_additive (attr := simp) (dont_translate := R) coeff_one_zero]
+lemma coeff_one_one [DecidableEq M] : (1 : R⟦M⟧).coeff 1 = 1 := by simp [one_def]
+
+end One
+
+section Mul
+
+/-! ### The multiplication in a total monoid algebra.
+
+Unlike `MonoidAlgebra` which is based on finitely supported functions, `TotalMonoidAlgebra` allows
+elements with infinite support. Consequently, to ensure that the convolution product is
+well-defined (i.e., the coefficient sum is finite), we require the underlying monoid `M` to
+satisfy the `Finset.HasMulAntidiagonal` condition. This guarantees that
+for any element `z : M`, there are only finitely many pairs `(x, y)` such that `x * y = z`.
+
+-/
+
+variable [Mul M] [HasMulAntidiagonal M]
+
+/-- The product of `x y : R⟦M⟧` is the function whose value at `m` is the sum of `x m₁ * y m₂`
+over all pairs `m₁, m₂` such that `m₁ * m₂ = m`. -/
+@[to_additive (dont_translate := R) instMul
+/-- The product of `x y : R⟦M⟧` is the function whose value at `m` is the sum of `x m₁ * y m₂`
+over all pairs `m₁, m₂` such that `m₁ + m₂ = m`. -/]
+instance instMul : Mul R⟦M⟧ where
+  mul x y := private .ofCoeff fun z ↦ ∑ i ∈ mulAntidiagonal z, x.coeff i.1 * y.coeff i.2
+
+@[to_additive (dont_translate := R) mul_def]
+lemma mul_def (x y : R⟦M⟧) : x * y =
+    .ofCoeff fun z ↦ ∑ p ∈ mulAntidiagonal z, x.coeff p.1 * y.coeff p.2 := by
+  with_unfolding_all rfl
+
+@[to_additive (dont_translate := R) coeff_mul]
+lemma coeff_mul (x y : R⟦M⟧) (m : M) : (x * y).coeff m =
+    ∑ p ∈ mulAntidiagonal m, x.coeff p.1 * y.coeff p.2 := by simp [mul_def]
+
+@[to_additive (dont_translate := R)]
+instance nonUnitalNonAssocSemiring : NonUnitalNonAssocSemiring R⟦M⟧ where
+  zero_mul _ := by ext; simp [mul_def]
+  mul_zero _ := by ext; simp [mul_def]
+  left_distrib _ _ _ := by ext; simp [mul_def, mul_add, sum_add_distrib]
+  right_distrib _ _ _ := by ext; simp [mul_def, add_mul, sum_add_distrib]
+
+@[to_additive (attr := simp) (dont_translate := R) single_mul_single]
+lemma single_mul_single [DecidableEq M] (m₁ m₂ : M) (r₁ r₂ : R) :
+    single m₁ r₁ * single m₂ r₂ = single (m₁ * m₂) (r₁ * r₂) := by
+  ext m
+  suffices {x ∈ {x ∈ mulAntidiagonal m | x.2 = m₂} | x.1 = m₁} =
+    if m = m₁ * m₂ then {(m₁, m₂)} else ∅ by
+      simp [coeff_mul, Pi.single_apply, sum_ite, this, apply_ite]; grind
+  ext; simp; grind
+
+@[to_additive (attr := simp) (dont_translate := R) single_commute_single]
+lemma single_commute_single [DecidableEq M] (hm : Commute m₁ m₂) (hr : Commute r₁ r₂) :
+    Commute (single m₁ r₁) (single m₂ r₂) := by simp [commute_iff_eq, hm.eq, hr.eq]
+
+@[to_additive (attr := simp) (dont_translate := R) single_commute]
+lemma single_commute [DecidableEq M] (hm : ∀ m', Commute m m') (hr : ∀ r', Commute r r')
+    (x : R⟦M⟧) : Commute (single m r) x := by
+  ext m'; simp_rw [commute_iff_eq] at hm hr
+  suffices ∑ p ∈ mulAntidiagonal m' with p.1 = m, r * x.coeff p.2 =
+    ∑ p ∈ mulAntidiagonal m' with p.2 = m, x.coeff p.1 * r by
+      simpa [coeff_mul, Pi.single_apply, sum_ite]
+  refine sum_bij (fun p _ ↦ p.swap) ?_ ?_ ?_ ?_
+  all_goals intros; simp_all
+  all_goals grind
+
+@[to_additive (dont_translate := R) coeff_mul_single_eq_coeff_mul]
+lemma coeff_mul_single_eq_coeff_mul [DecidableEq M] (m₂ : M) (H : ∀ m', m' * m = m₁ ↔ m' = m₂) :
+    (x * single m r).coeff m₁ = x.coeff m₂ * r := by
+  suffices {x ∈ mulAntidiagonal m₁ | x.2 = m} = {(m₂, m)} by
+    simp [coeff_mul, Pi.single_apply, sum_ite, this]
+  ext; simp; grind
+
+@[to_additive (dont_translate := R) coeff_single_mul_eq_mul_coeff]
+lemma coeff_single_mul_eq_mul_coeff [DecidableEq M] (m₂ : M) (H : ∀ m', m * m' = m₁ ↔ m' = m₂) :
+    (single m r * x).coeff m₁ = r * x.coeff m₂ := by
+  suffices {x ∈ mulAntidiagonal m₁ | x.1 = m} = {(m, m₂)} by
+    simp [coeff_mul, Pi.single_apply, sum_ite, this]
+  ext; simp; grind
+
+@[to_additive (dont_translate := R) (attr := simp) coeff_mul_single_add]
+lemma coeff_mul_single_mul [IsRightCancelMul M] [DecidableEq M] (x : R⟦M⟧) (r : R) (m m' : M) :
+    (x * single m r).coeff (m' * m) = x.coeff m' * r :=
+  coeff_mul_single_eq_coeff_mul _ (by simp)
+
+@[to_additive (dont_translate := R) (attr := simp) coeff_single_mul_add]
+lemma coeff_single_mul_mul [IsLeftCancelMul M] [DecidableEq M] (x : R⟦M⟧) (r : R) (m m' : M) :
+    (single m r * x).coeff (m * m') = r * x.coeff m' :=
+  x.coeff_single_mul_eq_mul_coeff _ (by simp)
+
+@[to_additive (attr := simp) (dont_translate := R) coeff_mul_single_of_forall_add_ne]
+lemma coeff_mul_single_of_forall_mul_ne [DecidableEq M] (r : R) (x : R⟦M⟧) (h : ∀ d, d * m ≠ m') :
+    (x * single m r).coeff m' = 0 := by
+  suffices {x ∈ mulAntidiagonal m' | x.2 = m} = ∅ by
+    simp [coeff_mul, Pi.single_apply, sum_ite, this]
+  ext; simp; grind
+
+@[to_additive (attr := simp) (dont_translate := R) coeff_single_mul_of_forall_add_ne]
+lemma coeff_single_mul_of_forall_mul_ne [DecidableEq M] (r : R) (x : R⟦M⟧) (h : ∀ d, m * d ≠ m') :
+    (single m r * x).coeff m' = 0 := by
+  suffices {x ∈ mulAntidiagonal m' | x.1 = m} = ∅ by
+    simp [coeff_mul, Pi.single_apply, sum_ite, this]
+  ext; simp; grind
+
+/-- The embedding of a magma into its total magma algebra. -/
+@[simps]
+def ofMagma (R M : Type*) [Semiring R] [Mul M] [HasMulAntidiagonal M]
+    [DecidableEq M] : M →ₙ* R⟦M⟧ where
+  toFun a := single a 1
+  map_mul' a b := by ext; simp
+
+end Mul
+
+section Semigroup
+
+variable [Semigroup M] [HasMulAntidiagonal M]
+
+@[to_additive (dont_translate := R)]
+instance nonUnitalSemiring : NonUnitalSemiring R⟦M⟧ where
+  mul_assoc _ _ _ := by
+    ext; simp_rw [mul_def, sum_mul, mul_sum, sum_sigma']
+    refine sum_bij (fun p _ ↦ ⟨(p.snd.1, p.snd.2 * p.fst.2), (p.snd.2, p.fst.2)⟩) ?_ ?_ ?_ ?_
+    all_goals intros; simp_all; grind
+
+end Semigroup
+
+section MulOneClass
+
+variable [MulOneClass M] [HasMulAntidiagonal M]
+
+@[to_additive (dont_translate := R)]
+instance nonAssocSemiring [DecidableEq M] : NonAssocSemiring R⟦M⟧ where
+  natCast n := single 1 n
+  natCast_zero := by simp
+  natCast_succ := by simp [one_def]
+  one_mul _ := by
+    ext m; suffices {x ∈ mulAntidiagonal m | x.1 = 1} = {(1, m)} by
+      simp [mul_def, one_def, Pi.single_apply, sum_ite, this]
+    ext; simp; aesop
+  mul_one _ := by
+    ext m; suffices {x ∈ mulAntidiagonal m | x.2 = 1} = {(m, 1)} by
+      simp [mul_def, one_def, Pi.single_apply, sum_ite, this]
+    ext; simp; aesop
+
+@[to_additive (dont_translate := R)]
+lemma natCast_def [DecidableEq M] (n : ℕ) : (n : R⟦M⟧) = single 1 (n : R) := rfl
+
+@[to_additive (dont_translate := R)]
+lemma ofNat_def [DecidableEq M] (n : ℕ) [n.AtLeastTwo] :
+    (ofNat(n) : R⟦M⟧) = single 1 ofNat(n) := rfl
+
+@[to_additive (dont_translate := R) (attr := simp)]
+lemma coeff_natCast [DecidableEq M] (n : ℕ) : (n : R⟦M⟧).coeff = Pi.single 1 (n : R) := rfl
+
+@[to_additive (dont_translate := R) (attr := simp)]
+lemma coeff_ofNat [DecidableEq M] (n : ℕ) [n.AtLeastTwo] :
+    (ofNat(n) : R⟦M⟧).coeff = Pi.single 1 ofNat(n) := rfl
+
+@[to_additive (dont_translate := R) coeff_mul_single_zero]
+lemma coeff_mul_single_one [DecidableEq M] (x : R⟦M⟧) (r : R) (m : M) :
+    (x * single 1 r).coeff m = x.coeff m * r :=
+  coeff_mul_single_eq_coeff_mul _ (by simp)
+
+@[to_additive (dont_translate := R) coeff_single_zero_mul]
+lemma coeff_single_one_mul [DecidableEq M] (x : R⟦M⟧) (r : R) (m : M) :
+    (single 1 r * x).coeff m = r * x.coeff m :=
+  x.coeff_single_mul_eq_mul_coeff _ (by simp)
+
+@[to_additive (dont_translate := R) coeff_mul_natCast]
+lemma coeff_mul_natCast [DecidableEq M] (x : R⟦M⟧) (n : ℕ) (m : M) :
+    (x * n).coeff m = x.coeff m * n := coeff_mul_single_one ..
+
+@[to_additive (dont_translate := R) coeff_natCast_mul]
+lemma coeff_natCast_mul [DecidableEq M] (x : R⟦M⟧) (n : ℕ) (m : M) :
+    (n * x).coeff m = n * x.coeff m := coeff_single_one_mul ..
+
+@[to_additive (dont_translate := R) coeff_mul_ofNat]
+lemma coeff_mul_ofNat [DecidableEq M] (x : R⟦M⟧) (n : ℕ) [n.AtLeastTwo] (m : M) :
+    (x * ofNat(n)).coeff m = x.coeff m * ofNat(n) := coeff_mul_single_one ..
+
+@[to_additive (dont_translate := R) coeff_ofNat_mul]
+lemma coeff_ofNat_mul [DecidableEq M] (x : R⟦M⟧) (n : ℕ) [n.AtLeastTwo] (m : M) :
+    (ofNat(n) * x).coeff m = ofNat(n) * x.coeff m := coeff_single_one_mul ..
+
+/-- The embedding of a unital magma into its total magma algebra. -/
+@[simps! apply]
+def of (R M : Type*) [Semiring R] [MulOneClass M] [HasMulAntidiagonal M]
+    [DecidableEq M] : M →* R⟦M⟧ where
+  __ := ofMagma R M
+  map_one' := rfl
+
+lemma of_injective [DecidableEq M] [Nontrivial R] : Function.Injective (of R M) := fun a b h ↦ by
+  simpa [← coeff_inj, Pi.single_eq_single_iff] using h
+
+lemma of_commute [DecidableEq M] (h : ∀ m', Commute m m') (f : R⟦M⟧) : Commute (of R M m) f :=
+  single_commute h .one_left f
+
+/-- `TotalMonoidAlgebra.single` as a `MonoidHom` from the product type into
+the total monoid algebra.
+
+Note the order of the elements of the product are reversed compared to the arguments of
+`TotalMonoidAlgebra.single`. -/
+@[simps]
+def singleHom [DecidableEq M] : R × M →* R⟦M⟧ where
+  toFun a := single a.2 a.1
+  map_one' := rfl
+  map_mul' := by simp
+
+/-- `TotalMonoidAlgebra.single 1` as a `RingHom` -/
+@[to_additive (attr := simps) (dont_translate := R)
+/-- `TotalAddMonoidAlgebra.single 1` as a `RingHom` -/]
+def singleOneRingHom [DecidableEq M] : R →+* R⟦M⟧ where
+  __ := singleAddMonoidHom 1
+  map_one' := rfl
+  map_mul' _ _ := by simp
+
+end MulOneClass
+
+section Monoid
+
+variable [Monoid M] [HasMulAntidiagonal M]
+
+@[to_additive (dont_translate := R)]
+instance semiring [DecidableEq M] : Semiring R⟦M⟧ where
+
+@[to_additive (attr := simp) (dont_translate := R) single_pow]
+lemma single_pow [DecidableEq M] (m : M) (r : R) : ∀ n : ℕ, single m r ^ n = single (m ^ n) (r ^ n)
+  | 0 => by simp [one_def]
+  | n + 1 => by simp [pow_succ, single_pow _ _ n]
+
+@[to_additive (dont_translate := R)]
+instance isLocalHom_singleOneRingHom [DecidableEq M] :
+    IsLocalHom (singleOneRingHom (R := R) (M := M)) where
+  map_nonunit := by
+    simp_rw [isUnit_iff_exists]
+    rintro a ⟨x, hax, hxa⟩
+    refine ⟨x.coeff 1, ?_, ?_⟩
+    · simpa [coeff_single_one_mul] using congr(($hax).coeff 1)
+    · simpa [coeff_mul_single_one] using congr(($hxa).coeff 1)
+
+end Monoid
+
+section Subsingleton
+
+variable {M : Type*} [Mul M] [HasMulAntidiagonal M] [One M] [Subsingleton M]
+
+variable (M) in
+/-- The trivial total monoid algebra is the base ring. -/
+@[to_additive (dont_translate := R)
+/-- The trivial total additive monoid algebra is the base ring. -/]
+def uniqueRingEquiv : R⟦M⟧ ≃+* R where
+  toAddEquiv :=
+    letI : Unique M := ⟨⟨1⟩, fun _ ↦ Subsingleton.elim ..⟩
+    coeffAddEquiv.trans <| .funUnique M R
+  map_mul' x y := by
+    let : Unique M := ⟨⟨1⟩, fun _ ↦ Subsingleton.elim ..⟩
+    have : mulAntidiagonal (default : M) = {(1, 1)} := by
+      simp [eq_singleton_iff_unique_mem, eq_iff_true_of_subsingleton]
+    refine (coeff_mul ..).trans ?_
+    simp [this, Unique.eq_default]
+
+variable (M) in
+@[to_additive (dont_translate := R) (attr := simp)]
+lemma uniqueRingEquiv_apply (x : R⟦M⟧) : uniqueRingEquiv M x = x.coeff 1 := rfl
+
+-- We want this lemma to fire before `uniqueRingEquiv_symm_apply`.
+@[to_additive (dont_translate := R) (attr := simp↓ high)]
+lemma coeff_uniqueRingEquiv_symm (r : R) (m : M) :
+    ((uniqueRingEquiv M).symm r).coeff m = r := by
+  rw [Subsingleton.elim m 1, ← uniqueRingEquiv_apply, RingEquiv.apply_symm_apply]
+
+variable (M) in
+@[to_additive (dont_translate := R) (attr := simp)]
+lemma uniqueRingEquiv_symm_apply [DecidableEq M] (r : R) :
+    (uniqueRingEquiv M).symm r = single 1 r := by
+  ext m
+  simp [Subsingleton.elim m 1]
+
+end Subsingleton
+
+section Curry
+
+variable {M N : Type*} [Monoid N] [HasMulAntidiagonal N] [DecidableEq N]
+
+/-- A product total monoid algebra is a nested total monoid algebra. -/
+@[to_additive (dont_translate := R)
+/-- A product total additive monoid algebra is a nested total additive monoid algebra. -/]
+def curryAddEquiv : R⟦M × N⟧ ≃+ R⟦N⟧⟦M⟧ :=
+  coeffAddEquiv.trans <| .trans (AddEquiv.curry ..) <| .trans
+    (AddEquiv.arrowCongr (Equiv.refl _) coeffAddEquiv.symm) coeffAddEquiv.symm
+
+@[to_additive (attr := simp)]
+lemma curryAddEquiv_single [DecidableEq M] (m : M) (n : N) (r : R) :
+    curryAddEquiv (single (m, n) r) = single m (single n r) := by
+  ext; simp [curryAddEquiv, Pi.single_apply, apply_ite, ite_apply]
+  grind
+
+@[to_additive (attr := simp)]
+lemma curryAddEquiv_symm_single [DecidableEq M] (m : M) (n : N) (r : R) :
+    curryAddEquiv.symm (single m (single n r)) = (single (m, n) r) :=
+  (AddEquiv.symm_apply_eq _).mpr (curryAddEquiv_single m n r).symm
+
+variable [Monoid M] [HasMulAntidiagonal M]
+
+/-- A product total monoid algebra is a nested total monoid algebra. -/
+@[to_additive (dont_translate := R)
+/-- A product total additive monoid algebra is a nested total additive monoid algebra. -/]
+def curryRingEquiv : R⟦M × N⟧ ≃+* R⟦N⟧⟦M⟧ where
+  toAddEquiv := curryAddEquiv
+  map_mul' x y := by
+    ext m n
+    suffices ∑ p ∈ mulAntidiagonal (m, n), x.coeff p.1 * y.coeff p.2 =
+      ∑ q ∈ (mulAntidiagonal m).sigma fun _ ↦ mulAntidiagonal n,
+        x.coeff (q.fst.1, q.snd.1) * y.coeff (q.fst.2, q.snd.2) by
+          simpa [curryAddEquiv, coeff_mul, sum_sigma']
+    refine sum_bij (fun p _ ↦ ⟨(p.1.1, p.2.1), (p.1.2, p.2.2)⟩) ?_ ?_ ?_ ?_
+    all_goals intros; simp_all [Prod.ext_iff]
+    grind
+
+@[to_additive (dont_translate := R) (attr := simp)]
+lemma curryRingEquiv_single [DecidableEq M] (m : M) (n : N) (r : R) :
+    curryRingEquiv (single (m, n) r) = single m (single n r) := by simp [curryRingEquiv]
+
+@[to_additive (attr := simp)]
+lemma curryRingEquiv_symm_single [DecidableEq M] (m : M) (n : N) (r : R) :
+    curryRingEquiv.symm (single m <| single n r) = (single (m, n) r) := by
+  simp [RingEquiv.symm_apply_eq]
+
+end Curry
+
 end Semiring
 
+section CommSemiring
+
+open Finset
+
+variable [CommSemiring R]
+
+@[to_additive (dont_translate := R)]
+instance nonUnitalCommSemiring [CommSemigroup M] [HasMulAntidiagonal M] :
+    NonUnitalCommSemiring R⟦M⟧ where
+  mul_comm f g := by
+    ext; simp_rw [coeff_mul]
+    refine sum_bij (fun p _ ↦ p.swap) ?_ ?_ ?_ ?_
+    all_goals intros; simp_all
+    all_goals grind
+
+@[to_additive (dont_translate := R)]
+lemma single_one_comm [DecidableEq M] [MulOneClass M] [HasMulAntidiagonal M]
+    (r : R) (f : R⟦M⟧) : single (1 : M) r * f = f * single (1 : M) r :=
+  single_commute .one_left (.all _) f
+
+variable [CommMonoid M] [HasMulAntidiagonal M]
+
+@[to_additive (dont_translate := R)]
+instance commSemiring [DecidableEq M] : CommSemiring R⟦M⟧ where
+
+@[to_additive (dont_translate := R) (attr := simp) prod_single]
+lemma prod_single [DecidableEq M] (s : Finset ι) (m : ι → M) (r : ι → R) :
+    ∏ i ∈ s, single (m i) (r i) = single (∏ i ∈ s, m i) (∏ i ∈ s, r i) :=
+  Finset.cons_induction_on s rfl fun i s hi ih ↦ by
+    rw [prod_cons, ih, single_mul_single, prod_cons, prod_cons]
+
+@[to_additive (dont_translate := R) (attr := simp) finsuppProd_single]
+lemma finsuppProd_single [DecidableEq M] [AddCommMonoid N] (f : ι →₀ N) (m : ι → N → M)
+    (r : ι → N → R) :
+    f.prod (fun i n ↦ single (m i n) (r i n)) = single (f.prod m) (f.prod r) := prod_single ..
+
+end CommSemiring
+
+section Ring
+variable [Ring R]
+
+@[to_additive (dont_translate := R) addCommGroup]
+instance addCommGroup : AddCommGroup R⟦M⟧ := fast_instance% coeffEquiv.addCommGroup
+
+@[to_additive (attr := simp)]
+lemma coeff_neg (x : R⟦M⟧) : coeff (-x) = -coeff x := rfl
+
+@[to_additive (attr := simp)]
+lemma ofCoeff_neg (x : M → R) : ofCoeff (-x) = -ofCoeff x := rfl
+
+@[to_additive (attr := simp)]
+lemma coeff_sub (x y : R⟦M⟧) : coeff (x - y) = coeff x - coeff y := rfl
+
+@[to_additive (attr := simp)]
+lemma ofCoeff_sub (x y : M → R) : ofCoeff (x - y) = ofCoeff x - ofCoeff y := rfl
+
+@[to_additive (attr := simp) (dont_translate := R)]
+lemma single_neg [DecidableEq M] (m : M) (r : R) : single m (-r) = -single m r := by
+  ext; simp [Pi.single_neg]
+
+@[to_additive (attr := simp) (dont_translate := R)]
+lemma single_sub [DecidableEq M] (m : M) (r s : R) :
+    single m (r - s) = single m r - single m s := by ext; simp [Pi.single_sub]
+
+@[to_additive (dont_translate := R)]
+instance nonUnitalNonAssocRing [Mul M] [HasMulAntidiagonal M] :
+    NonUnitalNonAssocRing R⟦M⟧ where
+
+@[to_additive (dont_translate := R)]
+instance nonUnitalRing [Semigroup M] [HasMulAntidiagonal M] :
+    NonUnitalRing R⟦M⟧ where
+
+@[to_additive (dont_translate := R)]
+instance nonAssocRing [DecidableEq M] [MulOneClass M] [HasMulAntidiagonal M] :
+    NonAssocRing R⟦M⟧ where
+  intCast z := single 1 z
+  intCast_ofNat n := by simp [natCast_def]
+  intCast_negSucc n := by simp [natCast_def, one_def]
+
+@[to_additive (dont_translate := R)]
+lemma intCast_def [DecidableEq M] [MulOneClass M] [HasMulAntidiagonal M] (z : ℤ) :
+    (z : R⟦M⟧) = single 1 (z : R) := rfl
+
+@[to_additive (dont_translate := R)]
+instance ring [DecidableEq M] [Monoid M] [HasMulAntidiagonal M] :
+    Ring R⟦M⟧ where
+
+@[to_additive]
+lemma coeff_neg_apply (m : M) (x : R⟦M⟧) : (-x).coeff m = -x.coeff m := rfl
+
+end Ring
+
+section CommRing
+variable [CommRing R]
+
+@[to_additive (dont_translate := R)]
+instance nonUnitalCommRing [CommSemigroup M] [HasMulAntidiagonal M] :
+    NonUnitalCommRing R⟦M⟧ where
+
+@[to_additive (dont_translate := R)]
+instance commRing [DecidableEq M] [CommMonoid M] [HasMulAntidiagonal M] :
+    CommRing R⟦M⟧ where
+
+end CommRing
+
 end TotalMonoidAlgebra
+
+/-! ### Total additive monoid algebras -/
+
+namespace TotalAddMonoidAlgebra
+variable [Semiring R]
+
+section
+
+variable (R M)
+
+/-- The embedding of an additive magma into its total additive magma algebra. -/
+@[simps]
+def ofMagma [DecidableEq M] [Add M] [HasAntidiagonal M] :
+    Multiplicative M →ₙ* R⟦M⟧ where
+  toFun a := single a.toAdd 1
+  map_mul' _ _ := by ext; simp [Pi.single_apply]
+
+/-- Embedding of an additive magma with zero into its total additive magma algebra. -/
+def of [DecidableEq M] [AddZeroClass M] [HasAntidiagonal M] :
+    Multiplicative M →* R⟦M⟧ where
+  __ := ofMagma R M
+  map_one' := rfl
+
+/-- The map from `M` to its total additive monoid algebra sending `m` to `single m 1`. -/
+def of' [DecidableEq M] : M → R⟦M⟧ := fun m => single m 1
+
+end
+
+@[simp]
+theorem of_apply [DecidableEq M] [AddZeroClass M] [HasAntidiagonal M] (a : Multiplicative M) :
+    of R M a = single a.toAdd 1 := rfl
+
+@[simp]
+theorem of'_apply [DecidableEq M] (a : M) : of' R M a = single a 1 :=
+  rfl
+
+theorem of'_eq_of [DecidableEq M] [AddZeroClass M] [HasAntidiagonal M] (a : M) :
+    of' R M a = of R M (.ofAdd a) := rfl
+
+theorem of_injective [DecidableEq M] [Nontrivial R] [AddZeroClass M] [HasAntidiagonal M] :
+    Function.Injective (of R M) := fun a b h ↦ by
+  simpa [← coeff_inj, Pi.single_eq_single_iff] using h
+
+lemma of'_commute [DecidableEq M] [AddZeroClass M] [HasAntidiagonal M] {a : M}
+    (h : ∀ a', AddCommute a a') (f : TotalAddMonoidAlgebra R M) : Commute (of' R M a) f :=
+  single_commute h .one_left f
+
+/-- `TotalAddMonoidAlgebra.single` as a `MonoidHom` from the product type into the total additive
+monoid algebra.
+
+The factors are ordered as the coefficient followed by the index, while
+`TotalAddMonoidAlgebra.single` takes the index first.
+-/
+@[simps]
+def singleHom [DecidableEq M] [AddZeroClass M] [HasAntidiagonal M] :
+    R × Multiplicative M →* R⟦M⟧ where
+  toFun a := single a.2.toAdd a.1
+  map_one' := rfl
+  map_mul' _ _ := (single_mul_single ..).symm
+
+end TotalAddMonoidAlgebra
+
+end
