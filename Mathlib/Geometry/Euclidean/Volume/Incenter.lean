@@ -11,7 +11,6 @@ public import Mathlib.Geometry.Euclidean.Volume.Def
 import Mathlib.Geometry.Euclidean.Volume.Basic
 
 /-!
-
 # Incenters, excenters, and volumes of simplices
 
 This file explores the interaction between incenters, excenters, and volumes of simplices. It shows
