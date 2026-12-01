@@ -132,9 +132,10 @@ theorem continuousOn_iff' :
     intro t
     rw [isOpen_induced_iff, Set.domRestrict_eq, Set.preimage_comp]
     simp only [Subtype.preimage_coe_eq_preimage_coe_iff]
-    constructor <;>
-      · rintro ⟨u, ou, useq⟩
-        exact ⟨u, ou, by simpa only [Set.inter_comm, eq_comm] using useq⟩
+    constructor
+    all_goals
+      rintro ⟨u, ou, useq⟩
+      exact ⟨u, ou, by simpa only [Set.inter_comm, eq_comm] using useq⟩
   rw [continuousOn_iff_continuous_domRestrict, continuous_def]; simp only [this]
 
 /-- If a function is continuous on a set for some topologies, then it is
@@ -365,7 +366,6 @@ theorem Continuous.continuousOn (h : Continuous f) : ContinuousOn f s := by
 theorem Continuous.continuousWithinAt (h : Continuous f) :
     ContinuousWithinAt f s x :=
   h.continuousAt.continuousWithinAt
-
 
 /-!
 ## Congruence properties with respect to functions
@@ -728,7 +728,6 @@ theorem continuousOn_pi' {ι : Type*} {X : ι → Type*} [∀ i, TopologicalSpac
 theorem continuousOn_apply {ι : Type*} {X : ι → Type*} [∀ i, TopologicalSpace (X i)]
     (i : ι) (s) : ContinuousOn (fun p : ∀ i, X i => p i) s :=
   Continuous.continuousOn (continuous_apply i)
-
 
 /-!
 ## Specific functions

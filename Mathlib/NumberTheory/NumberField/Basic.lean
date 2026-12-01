@@ -17,21 +17,25 @@ import Mathlib.Algebra.Algebra.Rat
 This file defines a number field and the ring of integers corresponding to it.
 
 ## Main definitions
+
 - `NumberField` defines a number field as a field which has characteristic zero and is finite
   dimensional over ℚ.
 - `RingOfIntegers` defines the ring of integers (or number ring) corresponding to a number field
   as the integral closure of ℤ in the number field.
 
 ## Implementation notes
+
 The definitions that involve a field of fractions choose a canonical field of fractions,
 but are independent of that choice.
 
 ## References
+
 * [D. Marcus, *Number Fields*][marcus1977number]
 * [J.W.S. Cassels, A. Fröhlich, *Algebraic Number Theory*][cassels1967algebraic]
 * [P. Samuel, *Algebraic Theory of Numbers*][samuel1967]
 
 ## Tags
+
 number field, ring of integers
 -/
 
@@ -86,8 +90,11 @@ theorem of_ringEquiv (e : K ≃+* L) [NumberField K] : NumberField L :=
   letI := CharZero.of_addMonoidHom e.toAddMonoidHom (by simp) e.injective
   {
     to_charZero := inferInstance
-    to_finiteDimensional := (SemilinearEquivClass.semilinearEquiv e : K ≃ₗ[ℚ] L).finiteDimensional
+    to_finiteDimensional := (.ofClass e : K ≃ₗ[ℚ] L).finiteDimensional
   }
+
+instance of_isQuadraticExtension [CharZero K] [Algebra.IsQuadraticExtension ℚ K] :
+    NumberField K where
 
 /-- The ring of integers (or number ring) corresponding to a number field
 is the integral closure of ℤ in the number field.
@@ -118,7 +125,6 @@ instance : Algebra (𝓞 K) K := inferInstanceAs _
 instance : IsTorsionFree (𝓞 K) K :=
   inferInstanceAs (IsTorsionFree (integralClosure _ _) _)
 
-
 instance {L : Type*} [Ring L] [Algebra K L] : IsScalarTower (𝓞 K) K L :=
   inferInstanceAs (IsScalarTower (integralClosure _ _) K L)
 
@@ -142,6 +148,13 @@ abbrev val (x : 𝓞 K) : K := algebraMap _ _ x
 instance : CoeHead (𝓞 K) K := ⟨val⟩
 
 lemma coe_eq_algebraMap (x : 𝓞 K) : (x : K) = algebraMap _ _ x := rfl
+
+/-- The coercion to `K` commutes with the action of a group acting on `K`.
+See `coe_smul` for the action of `𝓞 K` on `𝓞 L`. -/
+@[simp, norm_cast]
+theorem coe_smul' {G : Type*} [Group G] [MulSemiringAction G K] (g : G) (x : 𝓞 K) :
+    ((g • x : 𝓞 K) : K) = g • (x : K) :=
+  rfl
 
 @[ext] theorem ext {x y : 𝓞 K} (h : (x : K) = (y : K)) : x = y :=
   Subtype.ext h
@@ -351,13 +364,29 @@ def restrict_monoidHom [MulOneClass M] (f : M →* K) (h : ∀ x, IsIntegral ℤ
 
 section extension
 
-variable (K L : Type*) [Field K] [Field L] [Algebra K L]
+variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
 instance : IsScalarTower (𝓞 K) (𝓞 L) L :=
   IsScalarTower.of_algebraMap_eq' rfl
 
+/-- The coercion to `L` commutes with the action of `𝓞 K` on `𝓞 L`.
+See `coe_smul'` for the action of a group acting on `L`. -/
+@[simp, norm_cast]
+theorem coe_smul (x : 𝓞 K) (y : 𝓞 L) : ((x • y : 𝓞 L) : L) = x • (y : L) :=
+  algebraMap.coe_smul x y L
+
+instance {G : Type*} [Group G] [MulSemiringAction G L] [SMulCommClass G K L] :
+    SMulCommClass G (𝓞 K) L where
+  smul_comm _ _ _ := by simp [← algebraMap_smul K, smul_comm]
+
+instance {G : Type*} [Group G] [MulSemiringAction G L] [SMulCommClass G K L] :
+    SMulCommClass G (𝓞 K) (𝓞 L) where
+  smul_comm _ _ _ := by simp [RingOfIntegers.ext_iff, smul_comm]
+
 instance : IsIntegralClosure (𝓞 L) (𝓞 K) L :=
   IsIntegralClosure.tower_top (R := ℤ)
+
+variable (K L)
 
 /-- The ring of integers of `L` is isomorphic to any integral closure of `𝓞 K` in `L` -/
 protected noncomputable def algEquiv (R : Type*) [CommRing R] [Algebra (𝓞 K) R] [Algebra R L]
@@ -415,6 +444,9 @@ theorem mem_span_integralBasis {x : K} :
 
 theorem RingOfIntegers.rank : Module.finrank ℤ (𝓞 K) = Module.finrank ℚ K :=
   IsIntegralClosure.rank ℤ ℚ K (𝓞 K)
+
+instance [Algebra.IsQuadraticExtension ℚ K] : Algebra.IsQuadraticExtension ℤ (𝓞 K) where
+  finrank_eq_two' := by rw [RingOfIntegers.rank, Algebra.IsQuadraticExtension.finrank_eq_two]
 
 end NumberField
 

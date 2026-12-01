@@ -5,12 +5,13 @@ Authors: Anne Baanen
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Rat  -- shake: keep (used in `example` only)
 public import Mathlib.Algebra.Algebra.Subalgebra.Tower
 public import Mathlib.Algebra.Field.IsField
 public import Mathlib.Algebra.Field.Subfield.Basic
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.RingTheory.LocalRing.Basic
+
+import Mathlib.Algebra.Algebra.Rat  -- shake: keep (used in `example` only)
 
 /-!
 # Intermediate fields
@@ -37,11 +38,11 @@ Intermediate fields are defined with a structure extending `Subfield` and `Subal
 A `Subalgebra` is closed under all operations except `⁻¹`,
 
 ## Tags
+
 intermediate field, field extension
 -/
 
 @[expose] public section
-
 
 open Polynomial
 
@@ -97,7 +98,6 @@ theorem ext {S T : IntermediateField K L} (h : ∀ x, x ∈ S ↔ x ∈ T) : S =
 theorem coe_toSubalgebra : (S.toSubalgebra : Set L) = S :=
   rfl
 
-@[simp]
 theorem coe_toSubfield : (S.toSubfield : Set L) = S :=
   rfl
 
@@ -147,7 +147,6 @@ The declarations in this section derive from the fact that an `IntermediateField
 subalgebra or subfield. Their use should be replaceable with the corresponding lemma from a
 subobject class.
 -/
-
 
 /-- An intermediate field contains the image of the smaller field. -/
 theorem algebraMap_mem (x : K) : algebraMap K L x ∈ S :=
@@ -413,14 +412,13 @@ instance isScalarTower {R} [Semiring R] [SMul R K] [Module R L] [IsScalarTower R
     IsScalarTower R K S :=
   inferInstanceAs (IsScalarTower R K S.toSubalgebra)
 
-@[simp]
 theorem coe_smul {R} [SMul R K] [SMul R L] [IsScalarTower R K L] (r : R) (x : S) :
     ↑(r • x : S) = (r • (x : L)) :=
   rfl
 
 @[simp] lemma algebraMap_apply (x : S) : algebraMap S L x = x := rfl
 
-@[simp] lemma coe_algebraMap_apply (x : K) : ↑(algebraMap K S x) = algebraMap K L x := rfl
+lemma coe_algebraMap_apply (x : K) : ↑(algebraMap K S x) = algebraMap K L x := rfl
 
 instance isScalarTower_bot {R : Type*} [Semiring R] [Algebra L R] : IsScalarTower S L R :=
   IsScalarTower.subalgebra _ _ _ S.toSubalgebra
@@ -555,6 +553,8 @@ end IntermediateField
 
 namespace AlgHom
 
+section fieldRange
+
 variable (f : L →ₐ[K] L')
 
 /-- The range of an algebra homomorphism, as an intermediate field. -/
@@ -582,10 +582,33 @@ noncomputable def equivFieldRange : L ≃ₐ[K] f.fieldRange :=
 
 @[deprecated (since := "2026-06-20")] alias equivFieldRange_apply := equivFieldRange_apply_coe
 
+end fieldRange
+
+section fieldEqualizer
+
+variable {R : Type*} [Ring R] [Algebra K R]
+
+/-- The equalizer of two field homomorphisms both fixing `K`. -/
+@[simps toSubalgebra]
+def fieldEqualizer (ϕ ψ : L →ₐ[K] R) : IntermediateField K L where
+  toSubalgebra := ϕ.equalizer ψ
+  inv_mem' _ := eq_on_inv₀ _ _
+
+@[simp]
+theorem coe_fieldEqualizer (ϕ ψ : L →ₐ[K] R) : ϕ.fieldEqualizer ψ = {x | ϕ x = ψ x} := rfl
+
+@[simp]
+theorem mem_fieldEqualizer (φ ψ : L →ₐ[K] R) (x : L) : x ∈ fieldEqualizer φ ψ ↔ φ x = ψ x :=
+  Iff.rfl
+
+theorem le_fieldEqualizer {φ ψ : L →ₐ[K] R} {S : IntermediateField K L} :
+    S ≤ fieldEqualizer φ ψ ↔ Set.EqOn φ ψ S := Iff.rfl
+
+end fieldEqualizer
+
 end AlgHom
 
 variable (K L L') in
-@[simp]
 theorem IsScalarTower.toAlgHom_fieldRange [Algebra L L'] [IsScalarTower K L L'] :
     (IsScalarTower.toAlgHom K L L').fieldRange = Set.range (algebraMap L L') := by
   ext; simp
@@ -717,7 +740,7 @@ def liftAlgEquiv {E : IntermediateField K L} (F : IntermediateField K E) : ↥F 
   right_inv := congrFun rfl
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
-  commutes' _ := rfl
+  map_smul' _ _ := rfl
 
 lemma liftAlgEquiv_apply {E : IntermediateField K L} (F : IntermediateField K E) (x : F) :
     (liftAlgEquiv F x).val = x := rfl
