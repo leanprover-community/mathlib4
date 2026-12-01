@@ -743,19 +743,23 @@ theorem Subfield.roots_X_pow_char_sub_X_bot [Fintype (⊥ : Subfield F)] :
   conv_lhs => rw [← card_bot F p, ← Fintype.card_eq_nat_card]
   exact FiniteField.roots_X_pow_card_sub_X _
 
-theorem Polynomial.splits_X_pow_char_sub_X (R : Type*) [Ring R] (p : ℕ) [ExpChar R p] :
+theorem Polynomial.splits_X_pow_expChar_sub_X (R : Type*) [Ring R] (p : ℕ) [ExpChar R p] :
     Splits ((X : R[X]) ^ p - X) := by
   rcases expChar_is_prime_or_one R p with h | h; swap
   · simp [h]
   have := Fact.mk h
   have : CharP R p := (expChar_prime_iff R h).mp inferInstance
-  let F := ZMod p
-  suffices (X ^ p - X : F[X]).Splits by simpa using this.map (ZMod.castHom (by simp) R)
-  suffices (X ^ p - X : (⊥ : Subfield F)[X]).Splits by simpa using this.map (⊥ : Subfield F).subtype
-  let _ := Subfield.fintypeBot F p
+  let Fp := ZMod p
+  suffices (X ^ p - X : Fp[X]).Splits by simpa using this.map (ZMod.castHom (by simp) R)
+  suffices (X ^ p - X : (⊥ : Subfield Fp)[X]).Splits by
+    simpa using this.map (⊥ : Subfield Fp).subtype
+  let _ := Subfield.fintypeBot Fp p
   rw [splits_iff_card_roots, Subfield.roots_X_pow_char_sub_X_bot, Finset.card_val, Finset.card_univ,
-    Fintype.card_eq_nat_card, Subfield.card_bot F p,
+    Fintype.card_eq_nat_card, Subfield.card_bot Fp p,
     natDegree_X_pow_sub_X (Nat.Prime.one_lt Fact.out)]
+
+theorem Polynomial.splits_X_pow_char_sub_X (R : Type*) [Ring R] (p : ℕ) [Fact p.Prime] [CharP R p] :
+    Splits ((X : R[X]) ^ p - X) := Polynomial.splits_X_pow_expChar_sub_X R p
 
 theorem Polynomial.roots_X_pow_char_sub_X :
     (X ^ p - X : F[X]).roots = (primeSubfieldFinset F p).val := by
