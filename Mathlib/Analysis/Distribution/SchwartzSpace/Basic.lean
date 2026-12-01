@@ -1354,12 +1354,14 @@ lemma toLp_of_ne_zero (f : 𝓢(E, F)) {p : ℝ≥0∞} (hp : p ≠ 0)
 theorem norm_toLp {f : 𝓢(E, F)} {p : ℝ≥0∞}
     {μ : Measure E} [hμ : μ.HasTemperateGrowth] :
     ‖f.toLp p μ‖ = ENNReal.toReal (eLpNorm f p μ) := by
-  rw [Lp.norm_def, eLpNorm_congr_ae (coeFn_toLp f hp μ)]
+  rcases eq_or_ne p 0 with rfl | hp
+  · simp [eLpNorm, f.continuous.aestronglyMeasurable]
+  · rw [Lp.norm_def, eLpNorm_congr_ae (coeFn_toLp f hp μ)]
 
 theorem norm_toLp' {f : 𝓢(E, F)} {p : ℝ≥0∞} {μ : Measure E} (hp₁ : p ≠ 0) (hp₂ : p ≠ ⊤)
     [hμ : μ.HasTemperateGrowth] :
     ‖f.toLp p μ‖ = (∫ x, ‖f x‖ ^ p.toReal ∂μ) ^ p.toReal⁻¹ := by
-  rw [norm_toLp hp₁, MeasureTheory.MemLp.eLpNorm_eq_integral_rpow_norm hp₁ hp₂ (f.memLp p hp₁ μ),
+  rw [norm_toLp, MeasureTheory.MemLp.eLpNorm_eq_integral_rpow_norm hp₁ hp₂ (f.memLp p hp₁ μ),
     ENNReal.toReal_ofReal (by positivity)]
 
 theorem norm_toLp_one {f : 𝓢(E, F)} {μ : Measure E} [hμ : μ.HasTemperateGrowth] :
@@ -1368,7 +1370,7 @@ theorem norm_toLp_one {f : 𝓢(E, F)} {μ : Measure E} [hμ : μ.HasTemperateGr
 
 theorem norm_toLp_top_le {f : 𝓢(E, F)} {μ : Measure E} [hμ : μ.HasTemperateGrowth] :
     ‖f.toLp ⊤ μ‖ ≤ SchwartzMap.seminorm ℝ 0 0 f := by
-  rw [norm_toLp (by simp), ← ENNReal.ofReal_le_ofReal_iff (by positivity),
+  rw [norm_toLp, ← ENNReal.ofReal_le_ofReal_iff (by positivity),
     ENNReal.ofReal_toReal (memLp_top f μ).eLpNorm_ne_top]
   rw [eLpNorm_exponent_top f.continuous.aestronglyMeasurable]
   exact eLpNormEssSup_le_of_ae_bound <| .of_forall <| norm_le_seminorm ℝ f
@@ -1383,11 +1385,9 @@ theorem norm_toLp_le_seminorm (p : ℝ≥0∞) (μ : Measure E := by volume_tac)
     [hμ : μ.HasTemperateGrowth] :
     ∃ k C, 0 ≤ C ∧ ∀ (f : 𝓢(E, F)), ‖f.toLp p μ‖ ≤
       C * (Finset.Iic (k, 0)).sup (schwartzSeminormFamily 𝕜 E F) f := by
-  rcases eq_or_ne p 0 with rfl | hp
-  · refine ⟨0, 0, by simp⟩
   rcases eLpNorm_le_seminorm 𝕜 F p μ with ⟨k, C, hC⟩
   refine ⟨k, C, C.coe_nonneg, fun f ↦ ?_⟩
-  rw [norm_toLp hp]
+  rw [norm_toLp]
   refine ENNReal.toReal_le_of_le_ofReal (by simp [mul_nonneg]) ?_
   rw [ENNReal.ofReal_mul NNReal.zero_le_coe]
   simpa using hC f
