@@ -109,21 +109,6 @@ abbrev exMulPow {u : Lean.Level} {α : Q(Type u)} (sα : Q(CommSemiring $α))
     (x : Q($α)) (e : Q(ℕ)) (b : Q($α)) : Q($α) :=
   q($x ^ $e * $b)
 
-/-- The `HAdd $α $α $α` instance derived from `sα : Q(CommSemiring $α)`. -/
-abbrev instHAddOfCS {u : Lean.Level} {α : Q(Type u)} (sα : Q(CommSemiring $α)) :
-    Q(HAdd $α $α $α) :=
-  q(@instHAdd $α _)
-
-/-- The `HMul $α $α $α` instance derived from `sα : Q(CommSemiring $α)`. -/
-abbrev instHMulOfCS {u : Lean.Level} {α : Q(Type u)} (sα : Q(CommSemiring $α)) :
-    Q(HMul $α $α $α) :=
-  q(@instHMul $α _)
-
-/-- The `HPow $α ℕ $α` instance derived from `sα : Q(CommSemiring $α)`. -/
-abbrev instHPowOfCS {u : Lean.Level} {α : Q(Type u)} (sα : Q(CommSemiring $α)) :
-    Q(HPow $α ℕ $α) :=
-  q(@instHPow $α ℕ _)
-
 /-- The `AddMonoidWithOne $α` instance derived from `sα : Q(CommSemiring $α)`. -/
 abbrev instAddMonoidWithOneOfCS {u : Lean.Level} {α : Q(Type u)} (sα : Q(CommSemiring $α)) :
     Q(AddMonoidWithOne $α) :=
@@ -1314,6 +1299,19 @@ def isAtomOrDerivable
 
 end
 
+/-- If `e` is `@op t₁ t₂ t₃ inst a b` with `inst` syntactically different from, yet definitionally
+equal to, `stdInst`, return `some inst`. Used so `eval` bridges instance-path differences without
+forcing the kernel to reduce closed operands. -/
+private def diffBinOpInst (e : Expr) (op : Lean.Name) (t₁ t₂ t₃ a b stdInst : Expr) :
+    MetaM (Option Expr) := do
+  let e' := e.consumeMData
+  if e'.isAppOfArity op 6 && e'.getArg! 0 == t₁ && e'.getArg! 1 == t₂ &&
+      e'.getArg! 2 == t₃ && e'.getArg! 4 == a && e'.getArg! 5 == b then
+    let inst := e'.getArg! 3
+    if inst != stdInst && (← isDefEq inst stdInst) then
+      return some inst
+  return none
+
 variable (rcℕ : RingCompute btℕ sℕ) in
 
 /--
@@ -1341,36 +1339,24 @@ partial def eval {u : Lean.Level}
       let ⟨_, va, pa⟩ ← eval rc c a
       let ⟨_, vb, pb⟩ ← eval rc c b
       let ⟨c, vc, p⟩ ← evalAdd rc rcℕ va vb
-      let e' := e.consumeMData
-      if e'.isAppOfArity ``HAdd.hAdd 6 && e'.getArg! 0 == α && e'.getArg! 1 == α &&
-          e'.getArg! 2 == α && e'.getArg! 4 == a && e'.getArg! 5 == b then
-        have inst : Q(HAdd $α $α $α) := e'.getArg! 3
-        if inst != instHAddOfCS sα && (← isDefEq inst (instHAddOfCS sα)) then
-          have : $inst =Q @instHAdd $α inferInstance := ⟨⟩
-          have : $e =Q @HAdd.hAdd $α $α $α $inst $a $b := ⟨⟩
-          pure ⟨c, vc, q(hAdd_congr $pa $pb $p (inst := $inst) rfl)⟩
-        else
-          pure ⟨c, vc, q(add_congr $pa $pb $p)⟩
-      else
-        pure ⟨c, vc, q(add_congr $pa $pb $p)⟩
+      if let some (inst : Q(HAdd $α $α $α)) ←
+          diffBinOpInst e ``HAdd.hAdd α α α a b q(@instHAdd $α _) then
+        have : $inst =Q @instHAdd $α inferInstance := ⟨⟩
+        have : $e =Q @HAdd.hAdd $α $α $α $inst $a $b := ⟨⟩
+        return ⟨c, vc, q(hAdd_congr $pa $pb $p (inst := $inst) rfl)⟩
+      pure ⟨c, vc, q(add_congr $pa $pb $p)⟩
     | _ => els
   | ``HMul.hMul, _, _ | ``Mul.mul, _, _ => match e with
     | ~q($a * $b) =>
       let ⟨_, va, pa⟩ ← eval rc c a
       let ⟨_, vb, pb⟩ ← eval rc c b
       let ⟨c, vc, p⟩ ← evalMul rc rcℕ va vb
-      let e' := e.consumeMData
-      if e'.isAppOfArity ``HMul.hMul 6 && e'.getArg! 0 == α && e'.getArg! 1 == α &&
-          e'.getArg! 2 == α && e'.getArg! 4 == a && e'.getArg! 5 == b then
-        have inst : Q(HMul $α $α $α) := e'.getArg! 3
-        if inst != instHMulOfCS sα && (← isDefEq inst (instHMulOfCS sα)) then
-          have : $inst =Q @instHMul $α inferInstance := ⟨⟩
-          have : $e =Q @HMul.hMul $α $α $α $inst $a $b := ⟨⟩
-          pure ⟨c, vc, q(hMul_congr $pa $pb $p (inst := $inst) rfl)⟩
-        else
-          pure ⟨c, vc, q(mul_congr $pa $pb $p)⟩
-      else
-        pure ⟨c, vc, q(mul_congr $pa $pb $p)⟩
+      if let some (inst : Q(HMul $α $α $α)) ←
+          diffBinOpInst e ``HMul.hMul α α α a b q(@instHMul $α _) then
+        have : $inst =Q @instHMul $α inferInstance := ⟨⟩
+        have : $e =Q @HMul.hMul $α $α $α $inst $a $b := ⟨⟩
+        return ⟨c, vc, q(hMul_congr $pa $pb $p (inst := $inst) rfl)⟩
+      pure ⟨c, vc, q(mul_congr $pa $pb $p)⟩
     | _ => els
   | ``HSMul.hSMul, _, _ | ``SMul.smul, _, _ => match e with
     | ~q(@HSMul.hSMul $R _ _ (@instHSMul _ _ $inst) $r $a) =>
@@ -1388,19 +1374,12 @@ partial def eval {u : Lean.Level}
       let ⟨_, vb, pb⟩ ← eval rcℕ .nat b
       let vb' := vb.toExSumNat
       let ⟨c, vc, p⟩ ← evalPow rc rcℕ va vb'
-      let e' := e.consumeMData
-      let natExpr : Expr := q(ℕ)
-      if e'.isAppOfArity ``HPow.hPow 6 && e'.getArg! 0 == α && e'.getArg! 1 == natExpr &&
-          e'.getArg! 2 == α && e'.getArg! 4 == a && e'.getArg! 5 == b then
-        have inst : Q(HPow $α ℕ $α) := e'.getArg! 3
-        if inst != instHPowOfCS sα && (← isDefEq inst (instHPowOfCS sα)) then
-          have : $inst =Q @instHPow $α ℕ inferInstance := ⟨⟩
-          have : $e =Q @HPow.hPow $α ℕ $α $inst $a $b := ⟨⟩
-          pure ⟨c, vc, q(hPow_congr $pa $pb $p (inst := $inst) rfl)⟩
-        else
-          pure ⟨c, vc, q(pow_congr $pa $pb $p)⟩
-      else
-        pure ⟨c, vc, q(pow_congr $pa $pb $p)⟩
+      if let some (inst : Q(HPow $α ℕ $α)) ←
+          diffBinOpInst e ``HPow.hPow α q(ℕ) α a b q(@instHPow $α ℕ _) then
+        have : $inst =Q @instHPow $α ℕ inferInstance := ⟨⟩
+        have : $e =Q @HPow.hPow $α ℕ $α $inst $a $b := ⟨⟩
+        return ⟨c, vc, q(hPow_congr $pa $pb $p (inst := $inst) rfl)⟩
+      pure ⟨c, vc, q(pow_congr $pa $pb $p)⟩
     | _ => els
   | ``Neg.neg, some rα, _ => match e with
     | ~q(-$a) =>
