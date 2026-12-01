@@ -1136,7 +1136,7 @@ lemma exists_Δ_of_pentagon
     CategoryTheory.isClosedUnderColimitsOfShape_isCardinalPresentable K (by
       rwa [hasCardinalLT_arrow_iff_of_isThin _ κ (Cardinal.IsRegular.aleph0_le Fact.out)])
   have : HasColimitsOfShape Λ O₀.FullSubcategory := hasColimitsOfShape_of_closedUnderColimits ..
-  -- the map `colim_i (Ψ : F ξ_i ⟶ G ξᵢ₊₁)` identifies to a map `ψ : F (colim ξ) ⟶ G (colim ξ)`
+  -- the map `colim_i (ψᵢ : F ξ_i ⟶ G ξᵢ₊₁)` identifies to a map `ψ : F (colim ξ) ⟶ G (colim ξ)`
   have : (succ_mono (α := Λ)).functor.Final :=
     (Monotone.final_functor_iff _).mpr fun j ↦ ⟨j, le_succ j⟩
   let ψ : F.obj (colimit S.functor).left.obj ⟶ G.obj (colimit S.functor).left.obj :=
