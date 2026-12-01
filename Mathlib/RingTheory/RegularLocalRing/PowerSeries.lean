@@ -24,17 +24,6 @@ variable {R : Type*} [CommRing R]
 
 open PowerSeries IsLocalRing
 
-lemma PowerSeries.maximalIdeal_eq_sup [IsLocalRing R] : maximalIdeal R⟦X⟧ =
-    (maximalIdeal R).map PowerSeries.C ⊔ Ideal.span {X} := by
-  have maxeq : maximalIdeal R⟦X⟧ = (maximalIdeal R).comap constantCoeff := by
-    ext
-    simp [isUnit_iff_constantCoeff]
-  have eqker : RingHom.ker (constantCoeff (R := R)) = Ideal.span {X} := by
-    ext
-    simp [Ideal.mem_span_singleton, PowerSeries.X_dvd_iff]
-  rw [maxeq, ← eqker, ← Ideal.comap_map_of_surjective' (S := R) _ PowerSeries.constantCoeff_surj,
-    Ideal.map_map, constantCoeff_comp_C, Ideal.map_id]
-
 instance PowerSeries.isRegularLocalRing_of_isRegularLocalRing [IsRegularLocalRing R] :
     IsRegularLocalRing R⟦X⟧ := by
   apply IsRegularLocalRing.of_spanFinrank_maximalIdeal_le
