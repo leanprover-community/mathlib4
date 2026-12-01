@@ -126,13 +126,14 @@ theorem Real.abs_cos_sub_sum_range_le {r : ℝ} (hr : |r| ≤ 1) (n : ℕ) :
 theorem Real.abs_sin_sub_sum_range_le {r : ℝ} (hr : |r| ≤ 1) (n : ℕ) :
     |Real.sin r - ∑ m ∈ Finset.range n, (-1) ^ m * r ^ (2 * m + 1) / (2 * m + 1)!| ≤
       |r| ^ (2 * n + 1) / (2 * n + 1)! := by
+  wlog hr0 : 0 ≤ r generalizing r
+  · simpa [Odd.neg_pow (odd_two_mul_add_one _), neg_div, neg_add_eq_sub, abs_sub_comm] using
+      this (r := -r) (by simpa using hr) (by linarith)
   suffices Antitone fun m : ℕ ↦ |r| ^ (2 * m + 1) / (2 * m + 1)! by
     have h : Summable fun m ↦ |r| ^ (2 * m + 1) / (2 * m + 1)! := by
       simpa [abs_div] using (hasSum_sin r).summable.abs
-    simp only [Real.sin_eq_tsum, mul_div_assoc]
-    rcases abs_choice r with hr0 | hr0 <;>
-      simpa [hr0, Odd.neg_pow (odd_two_mul_add_one _), neg_div, tsum_neg, neg_add_eq_sub,
-        abs_sub_comm] using alternating_series_error_bound _ this h n
+    simpa [Real.sin_eq_tsum, abs_of_nonneg hr0, mul_div_assoc] using
+      alternating_series_error_bound _ this h n
   refine antitone_nat_of_succ_le fun m ↦ ?_
   bound [Nat.factorial_pos, @Nat.factorial_le, Nat.mono_cast (α := ℝ)]
 
