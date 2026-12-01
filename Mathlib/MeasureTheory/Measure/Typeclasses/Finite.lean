@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Restrict
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Classes for finite measures
 
@@ -96,7 +99,7 @@ theorem measureUnivNNReal_zero : measureUnivNNReal (0 : Measure α) = 0 :=
 
 instance isFiniteMeasureAdd [IsFiniteMeasure μ] [IsFiniteMeasure ν] : IsFiniteMeasure (μ + ν) where
   measure_univ_lt_top := by
-    rw [Measure.coe_add, Pi.add_apply, ENNReal.add_lt_top]
+    rw [FunLike.coe_add, Pi.add_apply, ENNReal.add_lt_top]
     exact ⟨measure_lt_top _ _, measure_lt_top _ _⟩
 
 instance isFiniteMeasureSMulNNReal [IsFiniteMeasure μ] {r : ℝ≥0} : IsFiniteMeasure (r • μ) where
@@ -104,7 +107,7 @@ instance isFiniteMeasureSMulNNReal [IsFiniteMeasure μ] {r : ℝ≥0} : IsFinite
 
 instance IsFiniteMeasure.average : IsFiniteMeasure ((μ univ)⁻¹ • μ) where
   measure_univ_lt_top := by
-    rw [Measure.smul_apply, smul_eq_mul, ← ENNReal.div_eq_inv_mul]
+    rw [smul_apply, smul_eq_mul, ← ENNReal.div_eq_inv_mul]
     exact ENNReal.div_self_le_one.trans_lt ENNReal.one_lt_top
 
 instance isFiniteMeasureSMulOfNNRealTower {R} [SMul R ℝ≥0] [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0 ℝ≥0∞]
@@ -115,6 +118,11 @@ instance isFiniteMeasureSMulOfNNRealTower {R} [SMul R ℝ≥0] [SMul R ℝ≥0�
 theorem isFiniteMeasure_of_le (μ : Measure α) [IsFiniteMeasure μ] (h : ν ≤ μ) : IsFiniteMeasure ν :=
   { measure_univ_lt_top := (h Set.univ).trans_lt (measure_lt_top _ _) }
 
+/-- This is not an instance as it is superseded by the fact that it is a probability measure. -/
+theorem isFiniteMeasure_dirac {a : α} : IsFiniteMeasure (dirac a) where
+  measure_univ_lt_top := by
+    simp [dirac_apply_of_mem <| mem_univ a]
+
 @[instance]
 theorem Measure.isFiniteMeasure_map {m : MeasurableSpace α} (μ : Measure α) [IsFiniteMeasure μ]
     (f : α → β) : IsFiniteMeasure (μ.map f) := by
@@ -122,8 +130,10 @@ theorem Measure.isFiniteMeasure_map {m : MeasurableSpace α} (μ : Measure α) [
   · constructor
     rw [map_apply_of_aemeasurable hf MeasurableSet.univ]
     exact measure_lt_top μ _
-  · rw [map_of_not_aemeasurable hf]
-    exact MeasureTheory.isFiniteMeasureZero
+  · obtain rfl | hμ := eq_or_ne μ 0
+    · rw [Measure.map_zero]; infer_instance
+    rw [map_of_not_aemeasurable_of_ne_zero hf hμ]
+    exact isFiniteMeasure_dirac
 
 theorem Measure.isFiniteMeasure_of_map {μ : Measure α} {f : α → β}
     (hf : AEMeasurable f μ) [IsFiniteMeasure (μ.map f)] : IsFiniteMeasure μ where
@@ -174,7 +184,7 @@ theorem ae_eq_univ_iff_measure_eq [IsFiniteMeasure μ] (hs : NullMeasurableSet s
 
 theorem ae_iff_measure_eq [IsFiniteMeasure μ] {p : α → Prop}
     (hp : NullMeasurableSet { a | p a } μ) : (∀ᵐ a ∂μ, p a) ↔ μ { a | p a } = μ univ := by
-  rw [← ae_eq_univ_iff_measure_eq hp, eventuallyEq_univ, eventually_iff]
+  rw [← ae_eq_univ_iff_measure_eq hp, eventuallyEqSet_univ, eventually_iff]
 
 theorem ae_mem_iff_measure_eq [IsFiniteMeasure μ] {s : Set α} (hs : NullMeasurableSet s μ) :
     (∀ᵐ a ∂μ, a ∈ s) ↔ μ s = μ univ :=
@@ -185,8 +195,9 @@ lemma tendsto_measure_biUnion_Ici_zero_of_pairwise_disjoint
     {Es : ℕ → Set X} (Es_mble : ∀ i, NullMeasurableSet (Es i) μ)
     (Es_disj : Pairwise fun n m ↦ Disjoint (Es n) (Es m)) :
     Tendsto (μ ∘ fun n ↦ ⋃ i ≥ n, Es i) atTop (𝓝 0) := by
-  have decr : Antitone fun n ↦ ⋃ i ≥ n, Es i :=
-    fun n m hnm ↦ biUnion_mono (fun _ hi ↦ le_trans hnm hi) (fun _ _ ↦ subset_rfl)
+  have decr : Antitone fun n ↦ ⋃ i ≥ n, Es i := fun n m hnm ↦
+    biUnion_mono (s := {i | i ≥ n}) (s' := {i | i ≥ m})
+      (fun _ hi ↦ le_trans hnm hi) (fun _ _ ↦ subset_rfl)
   have nothing : ⋂ n, ⋃ i ≥ n, Es i = ∅ := by
     apply subset_antisymm _ (empty_subset _)
     intro x hx
@@ -198,7 +209,7 @@ lemma tendsto_measure_biUnion_Ici_zero_of_pairwise_disjoint
   have key := tendsto_measure_iInter_atTop (μ := μ) (fun n ↦ by measurability)
     decr ⟨0, measure_ne_top _ _⟩
   simp only [nothing, measure_empty] at key
-  convert! key
+  convert key
 
 open scoped symmDiff
 
@@ -210,7 +221,7 @@ theorem abs_measureReal_sub_le_measureReal_symmDiff'
   have hts : μ (t \ s) ≠ ∞ := (measure_lt_top_of_subset sdiff_subset ht').ne
   suffices (μ s).toReal - (μ t).toReal = (μ (s \ t)).toReal - (μ (t \ s)).toReal by
     rw [this, measure_symmDiff_eq hs ht, ENNReal.toReal_add hst hts]
-    convert! abs_sub (μ (s \ t)).toReal (μ (t \ s)).toReal <;> simp
+    convert abs_sub (μ (s \ t)).toReal (μ (t \ s)).toReal <;> simp
   rw [measure_sdiff' s ht ht', measure_sdiff' t hs hs',
     ENNReal.toReal_sub_of_le measure_le_measure_union_right (by finiteness),
     ENNReal.toReal_sub_of_le measure_le_measure_union_right (by finiteness),
@@ -305,13 +316,16 @@ theorem Measure.exists_isOpen_measure_lt_top [TopologicalSpace α] (μ : Measure
     [IsLocallyFiniteMeasure μ] (x : α) : ∃ s : Set α, x ∈ s ∧ IsOpen s ∧ μ s < ∞ := by
   simpa only [and_assoc] using (μ.finiteAt_nhds x).exists_mem_basis (nhds_basis_opens x)
 
+theorem Measure.isLocallyFiniteMeasure_smul [TopologicalSpace α] (μ : Measure α)
+    [IsLocallyFiniteMeasure μ] {c : ℝ≥0∞} (h : c ≠ ∞) :
+    IsLocallyFiniteMeasure (c • μ) := by
+  refine ⟨fun x ↦ ?_⟩
+  obtain ⟨o, xo, o_open, μo⟩ : ∃ s, x ∈ s ∧ IsOpen s ∧ μ s < ∞ := μ.exists_isOpen_measure_lt_top x
+  exact ⟨o, o_open.mem_nhds xo, ENNReal.mul_lt_top h.lt_top μo⟩
+
 instance isLocallyFiniteMeasureSMulNNReal [TopologicalSpace α] (μ : Measure α)
-    [IsLocallyFiniteMeasure μ] (c : ℝ≥0) : IsLocallyFiniteMeasure (c • μ) := by
-  refine ⟨fun x => ?_⟩
-  rcases μ.exists_isOpen_measure_lt_top x with ⟨o, xo, o_open, μo⟩
-  refine ⟨o, o_open.mem_nhds xo, ?_⟩
-  apply ENNReal.mul_lt_top _ μo
-  simp
+    [IsLocallyFiniteMeasure μ] (c : ℝ≥0) : IsLocallyFiniteMeasure (c • μ) :=
+  μ.isLocallyFiniteMeasure_smul coe_ne_top
 
 protected theorem Measure.isTopologicalBasis_isOpen_lt_top [TopologicalSpace α]
     (μ : Measure α) [IsLocallyFiniteMeasure μ] :
@@ -430,7 +444,7 @@ theorem ext_on_measurableSpace_of_generate_finite {α} (m₀ : MeasurableSpace �
     [IsFiniteMeasure μ] (C : Set (Set α)) (hμν : ∀ s ∈ C, μ s = ν s) {m : MeasurableSpace α}
     (h : m ≤ m₀) (hA : m = MeasurableSpace.generateFrom C) (hC : IsPiSystem C)
     (h_univ : μ Set.univ = ν Set.univ) {s : Set α} (hs : MeasurableSet[m] s) : μ s = ν s := by
-  haveI : IsFiniteMeasure ν := by
+  have : IsFiniteMeasure ν := by
     constructor
     rw [← h_univ]
     apply IsFiniteMeasure.measure_univ_lt_top
@@ -563,7 +577,10 @@ theorem isFiniteMeasure_iff_isFiniteMeasureOnCompacts_of_compactSpace [Topologic
 
 /-- Compact covering of a `σ`-compact topological space as
 `MeasureTheory.Measure.FiniteSpanningSetsIn`. -/
-def MeasureTheory.Measure.finiteSpanningSetsInCompact [TopologicalSpace α] [SigmaCompactSpace α]
+-- Note: `Set` has no computational content, but Lean still attempts to compile it.
+-- See https://github.com/leanprover/lean4/issues/14084.
+noncomputable def MeasureTheory.Measure.finiteSpanningSetsInCompact
+    [TopologicalSpace α] [SigmaCompactSpace α]
     {_ : MeasurableSpace α} (μ : Measure α) [IsLocallyFiniteMeasure μ] :
     μ.FiniteSpanningSetsIn { K | IsCompact K } where
   set := compactCovering α
@@ -571,62 +588,44 @@ def MeasureTheory.Measure.finiteSpanningSetsInCompact [TopologicalSpace α] [Sig
   finite n := (isCompact_compactCovering α n).measure_lt_top
   spanning := iUnion_compactCovering α
 
-/-- A locally finite measure on a `σ`-compact topological space admits a finite spanning sequence
-of open sets. -/
-def MeasureTheory.Measure.finiteSpanningSetsInOpen [TopologicalSpace α] [SigmaCompactSpace α]
-    {_ : MeasurableSpace α} (μ : Measure α) [IsLocallyFiniteMeasure μ] :
-    μ.FiniteSpanningSetsIn { K | IsOpen K } where
-  set n := ((isCompact_compactCovering α n).exists_open_superset_measure_lt_top μ).choose
-  set_mem n :=
-    ((isCompact_compactCovering α n).exists_open_superset_measure_lt_top μ).choose_spec.2.1
-  finite n :=
-    ((isCompact_compactCovering α n).exists_open_superset_measure_lt_top μ).choose_spec.2.2
-  spanning :=
-    eq_univ_of_subset
-      (iUnion_mono fun n =>
-        ((isCompact_compactCovering α n).exists_open_superset_measure_lt_top μ).choose_spec.1)
-      (iUnion_compactCovering α)
-
 open TopologicalSpace
 
-/-- A locally finite measure on a second countable topological space admits a finite spanning
-sequence of open sets. -/
-noncomputable irreducible_def MeasureTheory.Measure.finiteSpanningSetsInOpen' [TopologicalSpace α]
-  [SecondCountableTopology α] {m : MeasurableSpace α} (μ : Measure α) [IsLocallyFiniteMeasure μ] :
-  μ.FiniteSpanningSetsIn { K | IsOpen K } := by
-  suffices H : Nonempty (μ.FiniteSpanningSetsIn { K | IsOpen K }) from H.some
-  cases isEmpty_or_nonempty α
-  · exact
-      ⟨{  set := fun _ => ∅
-          set_mem := fun _ => by simp
-          finite := fun _ => by simp
-          spanning := by simp [eq_iff_true_of_subsingleton] }⟩
-  inhabit α
-  let S : Set (Set α) := { s | IsOpen s ∧ μ s < ∞ }
-  obtain ⟨T, T_count, TS, hT⟩ : ∃ T : Set (Set α), T.Countable ∧ T ⊆ S ∧ ⋃₀ T = ⋃₀ S :=
-    isOpen_sUnion_countable S fun s hs => hs.1
-  rw [μ.isTopologicalBasis_isOpen_lt_top.sUnion_eq] at hT
-  have T_ne : T.Nonempty := by
-    by_contra h'T
-    rw [not_nonempty_iff_eq_empty.1 h'T, sUnion_empty] at hT
-    simpa only [← hT] using! mem_univ (default : α)
-  obtain ⟨f, hf⟩ : ∃ f : ℕ → Set α, T = range f := T_count.exists_eq_range T_ne
-  have fS : ∀ n, f n ∈ S := by
-    intro n
-    apply TS
-    rw [hf]
-    exact mem_range_self n
-  refine
-    ⟨{  set := f
-        set_mem := fun n => (fS n).1
-        finite := fun n => (fS n).2
-        spanning := ?_ }⟩
-  refine eq_univ_of_forall fun x => ?_
-  obtain ⟨t, tT, xt⟩ : ∃ t : Set α, t ∈ range f ∧ x ∈ t := by
-    have : x ∈ ⋃₀ T := by simp only [hT, mem_univ]
-    simpa only [mem_sUnion, exists_prop, ← hf]
-  obtain ⟨n, rfl⟩ : ∃ n : ℕ, f n = t := by simpa only using! tT
-  exact mem_iUnion_of_mem _ xt
+private theorem exists_monotone_isOpen_measure_lt_top_iUnion_eq_univ [TopologicalSpace α]
+    [LindelofSpace α] {_ : MeasurableSpace α} (μ : Measure α) [IsLocallyFiniteMeasure μ] :
+    ∃ U : ℕ → Set α, Monotone U ∧ (∀ n, IsOpen (U n)) ∧ (∀ n, μ (U n) < ∞) ∧
+      ⋃ n, U n = univ := by
+  obtain ⟨V, hV, hVU⟩ :
+      ∃ V : ℕ → Set α, (∀ n, IsOpen (V n) ∧ μ (V n) < ∞) ∧ ⋃ n, V n = univ := by
+    rw [exists_seq_cover_iff_countable (p := fun s ↦ IsOpen s ∧ μ s < ∞) ⟨∅, by simp⟩]
+    choose U hxU hUo hμU using μ.exists_isOpen_measure_lt_top
+    obtain ⟨t, htc, ht⟩ := LindelofSpace.elim_nhds_subcover U fun x ↦ (hUo x).mem_nhds (hxU x)
+    refine ⟨U '' t, htc.image _, forall_mem_image.2 fun x _ ↦ ⟨hUo x, hμU x⟩, ?_⟩
+    rwa [sUnion_image]
+  choose hVo hμV using hV
+  refine ⟨accumulate V, monotone_accumulate, fun n ↦ isOpen_biUnion (s := Iic n) fun n _ ↦ hVo n,
+    fun n ↦ measure_biUnion_lt_top (s := Iic n) (finite_Iic n) fun k _ ↦ hμV k, ?_⟩
+  rw [iUnion_accumulate, hVU]
+
+/-- A locally finite measure on a Lindelöf topological space (e.g., a `σ`-compact space or a second
+countable space) admits a monotone finite spanning sequence of open sets,
+see `MeasureTheory.Measure.monotone_finiteSpanningSetsInOpen` for monotonicity. -/
+@[no_expose] noncomputable def MeasureTheory.Measure.finiteSpanningSetsInOpen
+    [TopologicalSpace α] [LindelofSpace α] {_ : MeasurableSpace α} (μ : Measure α)
+    [IsLocallyFiniteMeasure μ] : μ.FiniteSpanningSetsIn { K | IsOpen K } where
+  set := (exists_monotone_isOpen_measure_lt_top_iUnion_eq_univ μ).choose
+  set_mem := (exists_monotone_isOpen_measure_lt_top_iUnion_eq_univ μ).choose_spec.2.1
+  finite := (exists_monotone_isOpen_measure_lt_top_iUnion_eq_univ μ).choose_spec.2.2.1
+  spanning := (exists_monotone_isOpen_measure_lt_top_iUnion_eq_univ μ).choose_spec.2.2.2
+
+@[gcongr]
+theorem MeasureTheory.Measure.monotone_finiteSpanningSetsInOpen [TopologicalSpace α]
+    [LindelofSpace α] {_ : MeasurableSpace α} (μ : Measure α) [IsLocallyFiniteMeasure μ] :
+    Monotone μ.finiteSpanningSetsInOpen.set :=
+  (exists_monotone_isOpen_measure_lt_top_iUnion_eq_univ μ).choose_spec.1
+
+@[deprecated (since := "2026-11-21")]
+alias MeasureTheory.Measure.finiteSpanningSetsInOpen' :=
+  MeasureTheory.Measure.finiteSpanningSetsInOpen
 
 section MeasureIxx
 

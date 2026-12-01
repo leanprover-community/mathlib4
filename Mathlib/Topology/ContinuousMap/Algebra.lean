@@ -7,10 +7,8 @@ module
 
 public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.Algebra.Algebra.Subalgebra.Basic
-public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
-public import Mathlib.Topology.Algebra.Ring.Basic
 public import Mathlib.Topology.UniformSpace.CompactConvergence
 
 /-!
@@ -38,7 +36,7 @@ assert_not_exists StoneCech
 namespace ContinuousFunctions
 
 variable {α : Type*} {β : Type*} [TopologicalSpace α] [TopologicalSpace β]
-variable {f g : { f : α → β | Continuous f }}
+variable {f : { f : α → β | Continuous f }}
 
 instance : CoeFun { f : α → β | Continuous f } fun _ => α → β :=
   ⟨Subtype.val⟩
@@ -221,7 +219,6 @@ In this section we show that continuous functions valued in a topological group 
 the structure of a group.
 -/
 
-
 section Subtype
 
 /-- The `Submonoid` of continuous maps `α → β`. -/
@@ -337,7 +334,7 @@ instance instCommGroupContinuousMap [CommGroup β] [IsTopologicalGroup β] :
 @[to_additive]
 instance [CommGroup β] [IsTopologicalGroup β] : IsTopologicalGroup C(α, β) where
   continuous_mul := by
-    letI : UniformSpace β := IsTopologicalGroup.rightUniformSpace β
+    let : UniformSpace β := IsTopologicalGroup.rightUniformSpace β
     have : IsUniformGroup β := isUniformGroup_of_commGroup
     rw [continuous_iff_continuousAt]
     rintro ⟨f, g⟩
@@ -347,7 +344,7 @@ instance [CommGroup β] [IsTopologicalGroup β] : IsTopologicalGroup C(α, β) w
         ((tendsto_iff_forall_isCompact_tendstoUniformlyOn.mp Filter.tendsto_id K hK).prodMk
           (tendsto_iff_forall_isCompact_tendstoUniformlyOn.mp Filter.tendsto_id K hK))
   continuous_inv := by
-    letI : UniformSpace β := IsTopologicalGroup.rightUniformSpace β
+    let : UniformSpace β := IsTopologicalGroup.rightUniformSpace β
     have : IsUniformGroup β := isUniformGroup_of_commGroup
     rw [continuous_iff_continuousAt]
     intro f
@@ -390,7 +387,6 @@ section RingStructure
 In this section we show that continuous functions valued in a topological semiring `R` inherit
 the structure of a ring.
 -/
-
 
 section Subtype
 
@@ -501,7 +497,6 @@ In this section we show that continuous functions valued in a topological module
 topological semiring `R` inherit the structure of a module.
 -/
 
-
 section Subtype
 
 variable (α : Type*) [TopologicalSpace α]
@@ -589,6 +584,7 @@ instance module : Module R C(α, M) := fast_instance%
 
 variable (R)
 
+set_option fun_prop.projDefaultTransparency true in
 /-- Composition on the left by a continuous linear map, as a `ContinuousLinearMap`.
 Similar to `LinearMap.compLeft`. -/
 @[simps]
@@ -609,6 +605,15 @@ def _root_.ContinuousLinearMap.const (α : Type*) [TopologicalSpace α] : M →L
 def coeFnLinearMap : C(α, M) →ₗ[R] α → M :=
   { (coeFnAddMonoidHom : C(α, M) →+ _) with
     map_smul' := coe_smul }
+
+/-- Coercion to a function as a `ContinuousLinearMap`. -/
+@[simps! apply]
+def coeFnCLM : C(α, M) →L[R] α → M where
+  __ := coeFnLinearMap R
+  cont := continuous_coeFun
+
+@[simp]
+lemma toLinearMap_coeFnCLM : (coeFnCLM R (α := α) (M := M)).toLinearMap = coeFnLinearMap R := rfl
 
 variable (M) in
 /-- Composition on the right by a continuous map, as a `ContinuousLinearMap`. -/
@@ -637,7 +642,6 @@ section AlgebraStructure
 In this section we show that continuous functions valued in a topological algebra `A` over a ring
 `R` inherit the structure of an algebra. Note that the hypothesis that `A` is a topological algebra
 is obtained by requiring that `A` be both a `ContinuousSMul` and a `IsTopologicalSemiring`. -/
-
 
 section Subtype
 
@@ -726,7 +730,8 @@ theorem Subalgebra.separatesPoints_monotone :
   exact ⟨_, ⟨f, ⟨r m, rfl⟩⟩, w⟩
 
 @[simp]
-theorem algebraMap_apply (k : R) (a : α) : algebraMap R C(α, A) k a = k • (1 : A) := by
+protected theorem ContinuousMap.algebraMap_apply (k : R) (a : α) :
+    algebraMap R C(α, A) k a = k • (1 : A) := by
   rw [Algebra.algebraMap_eq_smul_one]
   rfl
 
@@ -784,7 +789,7 @@ instance ContinuousMap.subsingleton_subalgebra (α : Type*) [TopologicalSpace α
       ext f
       have h : f = algebraMap R C(α, R) (f default) := by
         ext x'
-        simp only [mul_one, smul_eq_mul, algebraMap_apply]
+        simp only [mul_one, smul_eq_mul, ContinuousMap.algebraMap_apply]
         congr
         simp [eq_iff_true_of_subsingleton]
       rw [h]
@@ -808,7 +813,7 @@ variable
   {M : Type*} [TopologicalSpace M] [AddCommMonoid M] [Module R M] [ContinuousSMul R M]
 
 instance instSMul' : SMul C(α, R) C(α, M) :=
-  ⟨fun f g => ⟨fun x => f x • g x, Continuous.smul f.2 g.2⟩⟩
+  ⟨fun f g => ⟨fun x => f x • g x, by fun_prop⟩⟩
 
 /-- Coercion to a function for a scalar-valued continuous map multiplying a vector-valued one
 (as opposed to `ContinuousMap.coe_smul` which is multiplication by a constant scalar). -/
@@ -850,3 +855,46 @@ def ContinuousMap.evalAlgHom (x : X) : C(X, R) →ₐ[S] R where
   map_add' _ _ := rfl
   map_mul' _ _ := rfl
   commutes' _ := rfl
+
+section curry
+
+namespace ContinuousMap
+
+variable {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
+
+@[to_additive (attr := simp)]
+lemma curry_mul_apply [Mul Z] [ContinuousMul Z] (f g : C(X × Y, Z)) (x : X) :
+    (f * g).curry x = f.curry x * g.curry x :=
+  rfl
+
+@[to_additive (attr := simp)]
+lemma curry_div_apply [Div Z] [ContinuousDiv Z] (f g : C(X × Y, Z)) (x : X) :
+    (f / g).curry x = f.curry x / g.curry x :=
+  rfl
+
+@[to_additive (attr := simp)]
+lemma curry_smul_apply {R : Type*} [SMul R Z] [ContinuousConstSMul R Z]
+    (f : C(X × Y, Z)) (r : R) (x : X) :
+    (r • f).curry x = r • f.curry x :=
+  rfl
+
+@[to_additive (attr := simp)]
+lemma curry_inv_apply [Inv Z] [ContinuousInv Z] (f : C(X × Y, Z)) (x : X) :
+    (f⁻¹).curry x = (f.curry x)⁻¹ :=
+  rfl
+
+@[to_additive, simp]
+lemma curry_pow_apply [Monoid Z] [ContinuousMul Z]
+    (f : C(X × Y, Z)) (n : ℕ) (x : X) :
+    (f ^ n).curry x = (f.curry x) ^ n :=
+  rfl
+
+@[to_additive, simp]
+lemma curry_zpow_apply [Group Z] [IsTopologicalGroup Z]
+    (f : C(X × Y, Z)) (n : ℤ) (x : X) :
+    (f ^ n).curry x = (f.curry x) ^ n :=
+  rfl
+
+end ContinuousMap
+
+end curry

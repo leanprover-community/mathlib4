@@ -5,14 +5,14 @@ Authors: Kevin Kappelmann
 -/
 module
 
-public import Mathlib.Algebra.ContinuedFractions.Computation.Approximations
 public import Mathlib.Algebra.ContinuedFractions.Computation.CorrectnessTerminating
 public import Mathlib.Data.Rat.Floor
+
+import Mathlib.Algebra.ContinuedFractions.Computation.Approximations
 
 /-!
 # Termination of Continued Fraction Computations (`GenContFract.of`)
 
-## Summary
 We show that the continued fraction for a value `v`, as defined in
 `Mathlib/Algebra/ContinuedFractions/Basic.lean`, terminates if and only if `v` corresponds to a
 rational number, that is `↑v = q` for some `q : ℚ`.
@@ -30,7 +30,6 @@ rational, continued fraction, termination
 -/
 
 public section
-
 
 namespace GenContFract
 
@@ -56,7 +55,6 @@ We first show that every finite convergent corresponds to a rational number `q` 
 finite correctness proof (`of_correctness_of_terminates`) of `GenContFract.of` to show that
 `v = ↑q`.
 -/
-
 
 variable (v : K) (n : ℕ)
 
@@ -148,13 +146,11 @@ To do this, we proceed bottom-up, showing the correspondence between the basic f
 the Computation first and then lift the results step-by-step.
 -/
 
-
 -- The lifting works for arbitrary linear ordered fields with a floor function.
 variable [IsStrictOrderedRing K] {v : K} {q : ℚ}
 
 /-! First, we show the correspondence for the very basic functions in
 `GenContFract.IntFractPair`. -/
-
 
 namespace IntFractPair
 
@@ -189,10 +185,10 @@ end IntFractPair
 
 /-! Now we lift the coercion results to the continued fraction computation. -/
 
-
 theorem coe_of_h_rat_eq (v_eq_q : v = (↑q : K)) : (↑((of q).h : ℚ) : K) = (of v).h := by
   simp_all
 
+set_option backward.isDefEq.respectTransparency false in
 theorem coe_of_s_get?_rat_eq (v_eq_q : v = (↑q : K)) (n : ℕ) :
     (((of q).s.get? n).map (Pair.map (↑)) : Option <| Pair K) = (of v).s.get? n := by
   simp only [of, IntFractPair.seq1, Stream'.Seq.map_get?, Stream'.Seq.get?_tail]
@@ -233,7 +229,6 @@ fractional part in the computation decreases by at least one in each step. As `0
 this process must stop after finite number of steps, and the computation hence terminates.
 -/
 
-
 namespace IntFractPair
 
 variable {q : ℚ} {n : ℕ}
@@ -259,7 +254,7 @@ theorem stream_succ_nth_fr_num_lt_nth_fr_num_rat {ifp_n ifp_succ_n : IntFractPai
   cases this
   rw [← IntFractPair.of_eq_ifp_succ_n]
   obtain ⟨zero_le_ifp_n_fract, _⟩ := nth_stream_fr_nonneg_lt_one stream_nth_eq
-  have : 0 < ifp_n.fr := lt_of_le_of_ne zero_le_ifp_n_fract <| ifp_n_fract_ne_zero.symm
+  have : 0 < ifp_n.fr := lt_of_le_of_ne zero_le_ifp_n_fract ifp_n_fract_ne_zero.symm
   exact of_inv_fr_num_lt_num_of_pos this
 
 theorem stream_nth_fr_num_le_fr_num_sub_n_rat :

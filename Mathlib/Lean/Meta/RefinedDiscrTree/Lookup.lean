@@ -27,7 +27,6 @@ expression to be assigned.
 We use a simple unification algorithm. For all star/metavariable patterns in the
 `RefinedDiscrTree` (and in the target if `unify == true`), we store the assignment,
 and when it is attempted to be assigned again, we check that it is the same assignment.
-
 -/
 
 public section
@@ -80,7 +79,7 @@ and returning the `Trie α`.
 
 Performance note: In the `apply` search discrimination tree, after root node `⟨Eq, 3⟩`,
 there are about `150,000` entries in the `pending` array.
-To deal with this smoothly, we parallellize the computation into chunks of `5000` entries.
+To deal with this smoothly, we parallelize the computation into chunks of `5000` entries.
 -/
 private def evalNode (trie : TrieIndex) : TreeM α (Trie α) := do
   let node := (← get)[trie]!
@@ -118,7 +117,6 @@ private def evalNode (trie : TrieIndex) : TreeM α (Trie α) := do
   let node := { values, star, labelledStars, children, pending := #[] }
   setTrie trie node
   return node
-
 
 /--
 A match result contains the results from matching a term against
@@ -168,7 +166,6 @@ private structure PartialMatch where
   We use a `List Key`, in the reverse order. -/
   treeStars : Std.HashMap Nat (List Key) := {}
   deriving Inhabited
-
 
 /--
 Add to the `todo` stack all matches that result from a `.star` in the query expression.

@@ -31,7 +31,6 @@ be satisfied by itself and all stricter types.
 
 @[expose] public section
 
-
 open Function
 
 variable {F α β γ δ : Type*}
@@ -166,7 +165,7 @@ section Sup
 
 variable [Max β] [Max γ] [Max δ]
 
-@[to_dual]
+@[to_dual (attr := macro_inline)]
 instance : FunLike (SupHom α β) α β where
   coe := SupHom.toFun
   coe_injective f g h := by cases f; cases g; congr
@@ -361,11 +360,11 @@ end SupHom
 
 /-! ### Lattice homomorphisms -/
 
-
 namespace LatticeHom
 
 variable [Lattice α] [Lattice β] [Lattice γ] [Lattice δ]
 
+@[macro_inline]
 instance : FunLike (LatticeHom α β) α β where
   coe f := f.toFun
   coe_injective f g h := by obtain ⟨⟨_, _⟩, _⟩ := f; obtain ⟨⟨_, _⟩, _⟩ := g; congr

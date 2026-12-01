@@ -30,7 +30,6 @@ be satisfied by itself and all stricter types.
 
 @[expose] public section
 
-
 open Function OrderDual
 
 variable {F α β γ δ : Type*}
@@ -163,7 +162,6 @@ instance [Preorder α] [Preorder β] [BoundedOrder α] [BoundedOrder β] [Bounde
 
 /-! ### Top and bot homomorphisms -/
 
-
 namespace TopHom
 
 variable [Top α]
@@ -172,7 +170,7 @@ section Top
 
 variable [Top β] [Top γ] [Top δ]
 
-@[to_dual]
+@[to_dual (attr := macro_inline)]
 instance : FunLike (TopHom α β) α β where
   coe := TopHom.toFun
   coe_injective f g h := by cases f; cases g; congr
@@ -369,6 +367,7 @@ variable [Preorder α] [Preorder β] [Preorder γ] [Preorder δ] [BoundedOrder �
 def toTopHom (f : BoundedOrderHom α β) : TopHom α β where
   __ := f
 
+@[macro_inline]
 instance : FunLike (BoundedOrderHom α β) α β where
   coe f := f.toFun
   coe_injective f g h := by obtain ⟨⟨_, _⟩, _⟩ := f; obtain ⟨⟨_, _⟩, _⟩ := g; congr
@@ -466,7 +465,6 @@ theorem cancel_left {g : BoundedOrderHom β γ} {f₁ f₂ : BoundedOrderHom α 
 end BoundedOrderHom
 
 /-! ### Dual homs -/
-
 
 namespace TopHom
 

@@ -37,7 +37,6 @@ quadratic residue, quadratic nonresidue, Legendre symbol
 
 @[expose] public section
 
-
 open Nat
 
 section Euler
@@ -58,7 +57,7 @@ theorem euler_criterion_units (x : (ZMod p)ˣ) : (∃ y : (ZMod p)ˣ, y ^ 2 = x)
     rw [hs]
     rwa [card p] at h₀
 
-/-- Euler's Criterion: a nonzero `a : ZMod p` is a square if and only if `x ^ (p / 2) = 1`. -/
+/-- Euler's Criterion: a nonzero `a : ZMod p` is a square if and only if `a ^ (p / 2) = 1`. -/
 theorem euler_criterion {a : ZMod p} (ha : a ≠ 0) : IsSquare (a : ZMod p) ↔ a ^ (p / 2) = 1 := by
   apply (iff_congr _ (by simp [Units.ext_iff])).mp (euler_criterion_units p (Units.mk0 a ha))
   simp only [Units.ext_iff, sq, Units.val_mk0, Units.val_mul]
@@ -90,7 +89,6 @@ section Legendre
 /-!
 ### Definition of the Legendre symbol and basic properties
 -/
-
 
 open ZMod
 
@@ -208,7 +206,6 @@ section QuadraticForm
 ### Applications to binary quadratic forms
 -/
 
-
 namespace legendreSym
 
 /-- The Legendre symbol `legendreSym p a = 1` if there is a solution in `ℤ/pℤ`
@@ -225,7 +222,7 @@ theorem eq_one_of_sq_sub_mul_sq_eq_zero {p : ℕ} [Fact p.Prime] {a : ℤ} (ha :
 of the equation `x^2 - a*y^2 = 0` with `x ≠ 0`. -/
 theorem eq_one_of_sq_sub_mul_sq_eq_zero' {p : ℕ} [Fact p.Prime] {a : ℤ} (ha : (a : ZMod p) ≠ 0)
     {x y : ZMod p} (hx : x ≠ 0) (hxy : x ^ 2 - a * y ^ 2 = 0) : legendreSym p a = 1 := by
-  haveI hy : y ≠ 0 := by
+  have hy : y ≠ 0 := by
     rintro rfl
     rw [zero_pow two_ne_zero, mul_zero, sub_zero, sq_eq_zero_iff] at hxy
     exact hx hxy
@@ -264,7 +261,6 @@ section Values
 
 See `jacobiSym.at_neg_one` for the corresponding statement for the Jacobi symbol.
 -/
-
 
 variable {p : ℕ} [Fact p.Prime]
 

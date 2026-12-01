@@ -29,13 +29,12 @@ Uniform limit, uniform convergence, tends uniformly to
 
 public section
 
+open Filter SetRel Set Uniform
 
-noncomputable section
-
-open Topology Uniformity Filter SetRel Set Uniform
+open scoped Topology Uniformity
 
 variable {α β ι : Type*} [TopologicalSpace α] [UniformSpace β]
-variable {F : ι → α → β} {f : α → β} {s s' : Set α} {x : α} {p : Filter ι} {g : ι → α}
+variable {F : ι → α → β} {f : α → β} {s : Set α} {x : α} {p : Filter ι} {g : ι → α}
 
 /-- A function which can be locally uniformly approximated by functions which are continuous
 within a set at a point is continuous within this set at this point. -/
@@ -100,7 +99,6 @@ From the previous statements on uniform approximation, we deduce continuity resu
 limits.
 -/
 
-
 /-- A locally uniform limit on a set of functions which are continuous on this set is itself
 continuous on this set. -/
 protected theorem TendstoLocallyUniformlyOn.continuousOn (h : TendstoLocallyUniformlyOn F f p s)
@@ -134,7 +132,6 @@ In general, if `Fₙ` converges pointwise to a function `f`, and `gₙ` tends to
 that `Fₙ gₙ` tends to `f x`. It is true however if the convergence of `Fₙ` to `f` is uniform. In
 this paragraph, we prove variations around this statement.
 -/
-
 
 /-- If `Fₙ` converges locally uniformly on a neighborhood of `x` within a set `s` to a function `f`
 which is continuous at `x` within `s`, and `gₙ` tends to `x` within `s`, then `Fₙ (gₙ)` tends

@@ -5,13 +5,11 @@ Authors: Eric Wieser
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Group.List.Lemmas
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Group.Action.Hom
 public import Mathlib.Algebra.Group.Submonoid.Defs
-public import Mathlib.Data.List.FinRange
-public import Mathlib.Data.SetLike.Basic
-public import Mathlib.Data.Sigma.Basic
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+import Mathlib.Data.List.FinRange
 
 /-!
 # Additively-graded multiplicative structures
@@ -91,7 +89,6 @@ graded monoid
 -/
 
 @[expose] public section
-
 
 variable {ι : Type*}
 
@@ -191,8 +188,8 @@ variable [AddMonoid ι] [GMul A] [GOne A]
 /-- A default implementation of power on a graded monoid, like `npowRec`.
 `GMonoid.gnpow` should be used instead. -/
 def gnpowRec : ∀ (n : ℕ) {i}, A i → A (n • i)
-  | 0, i, _ => cast (congr_arg A (zero_nsmul i).symm) GOne.one
-  | n + 1, i, a => cast (congr_arg A (succ_nsmul i n).symm) (GMul.mul (gnpowRec _ a) a)
+  | 0, i, _ => cast congr(A $((zero_nsmul i).symm)) GOne.one
+  | n + 1, i, a => cast congr(A $((succ_nsmul i n).symm)) (GMul.mul (gnpowRec _ a) a)
 
 @[simp]
 theorem gnpowRec_zero (a : GradedMonoid A) : GradedMonoid.mk _ (gnpowRec 0 a.snd) = 1 :=
@@ -269,7 +266,6 @@ The various `g*` instances are enough to promote the `AddCommMonoid (A 0)` struc
 types of multiplicative structure.
 -/
 
-
 section GradeZero
 
 variable (A : ι → Type*)
@@ -306,6 +302,7 @@ variable {A}
 theorem mk_zero_smul {i} (a : A 0) (b : A i) : mk _ (a • b) = mk _ a * mk _ b :=
   Sigma.ext (zero_add _).symm <| eqRec_heq _ _
 
+-- For the use of `scoped` rather than `simp`, see library note [Simp lemmas with weak keys]
 @[scoped simp]
 theorem GradeZero.smul_eq_mul (a b : A 0) : a • b = a * b :=
   rfl
@@ -364,7 +361,6 @@ end GradedMonoid
 
 /-! ### Dependent products of graded elements -/
 
-
 section DProd
 
 variable {α : Type*} {A : ι → Type*} [AddMonoid ι] [GradedMonoid.GMonoid A]
@@ -416,6 +412,7 @@ theorem GradedMonoid.mk_list_dProd (l : List α) (fι : α → ι) (fA : ∀ a, 
   | head::tail =>
     simp [← GradedMonoid.mk_list_dProd tail _ _, GradedMonoid.mk_mul_mk, List.prod_cons]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- A variant of `GradedMonoid.mk_list_dProd` for rewriting in the other direction. -/
 theorem GradedMonoid.list_prod_map_eq_dProd (l : List α) (f : α → GradedMonoid A) :
     (l.map f).prod = GradedMonoid.mk _ (l.dProd (fun i => (f i).1) fun i => (f i).2) := by
@@ -430,7 +427,6 @@ theorem GradedMonoid.list_prod_ofFn_eq_dProd {n : ℕ} (f : Fin n → GradedMono
 end DProd
 
 /-! ### Concrete instances -/
-
 
 section
 
@@ -474,7 +470,6 @@ theorem List.dProd_monoid {α} [AddMonoid ι] [Monoid R] (l : List α) (fι : α
 end
 
 /-! ### Shorthands for creating instance of the above typeclasses for collections of subobjects -/
-
 
 section Subobjects
 

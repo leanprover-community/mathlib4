@@ -32,7 +32,7 @@ variable (R : Type u) [Semiring R] (M : Type v) [AddCommMonoid M] [Module R M]
 
 /-- A symmetric map from `ι → M` to `N`, denoted `M [Σ^ι]→ₗ[R] N`,
 is a multilinear map `M ^ ι → N` that is invariant under permutations of its arguments. -/
-public structure SymmetricMap extends MultilinearMap R (fun _ : ι => M) N where
+public structure SymmetricMap extends (ι → M) →ₘₗ[R] N where
   /-- The map is symmetric: permuting the arguments of `v` does not change the result. -/
   map_perm' (v : ι → M) (e : Perm ι) : (toFun fun i ↦ v (e i)) = toFun v
 
@@ -58,24 +58,24 @@ variable [DecidableEq ι]
 
 @[simp] protected lemma map_update_add (g : ι → M) (c : ι) (x y : M) :
     f (update g c (x + y)) = f (update g c x) + f (update g c y) :=
-  f.1.map_update_add g c x y
+  f.toMultilinearMap.map_update_add g c x y
 
 @[simp] protected lemma map_update_smul (g : ι → M) (c : ι) (r : R) (x : M) :
     f (update g c (r • x)) = r • f (update g c x) :=
-  f.1.map_update_smul g c r x
+  f.toMultilinearMap.map_update_smul g c r x
 
 omit [DecidableEq ι] in
 lemma map_coord_zero {g : ι → M} (c : ι) (h : g c = 0) :
     f g = 0 :=
-  f.1.map_coord_zero c h
+  f.toMultilinearMap.map_coord_zero c h
 
 @[simp] lemma map_update_zero (g : ι → M) (c : ι) :
     f (update g c 0) = 0 :=
-  f.1.map_update_zero g c
+  f.toMultilinearMap.map_update_zero g c
 
 omit [DecidableEq ι] in
 @[simp] lemma map_zero [Nonempty ι] : f 0 = 0 :=
-  f.1.map_zero
+  f.toMultilinearMap.map_zero
 
 end update
 
@@ -101,57 +101,58 @@ variable {f g} in
 
 attribute [coe] SymmetricMap.toMultilinearMap
 
-instance : Coe (M [Σ^ι]→ₗ[R] N) (MultilinearMap R (fun _ : ι ↦ M) N) :=
+instance : Coe (M [Σ^ι]→ₗ[R] N) ((ι → M) →ₘₗ[R] N) :=
   ⟨fun f ↦ f.toMultilinearMap⟩
 
 lemma toMultilinearMap_injective :
-    Function.Injective (toMultilinearMap : M [Σ^ι]→ₗ[R] N → MultilinearMap R (fun _ : ι ↦ M) N) :=
+    Function.Injective (toMultilinearMap : M [Σ^ι]→ₗ[R] N → (ι → M) →ₘₗ[R] N) :=
   fun _ _ h ↦ ext <| congr_fun h
 
-@[simp, norm_cast] lemma coe_coe : ⇑(f : MultilinearMap R (fun _ : ι ↦ M) N) = f := rfl
+@[simp, norm_cast] lemma coe_coe : ⇑(f : (ι → M) →ₘₗ[R] N) = f := rfl
 
-@[simp] lemma coe_mk (f : MultilinearMap R (fun _ : ι ↦ M) N) (h) :
+@[simp] lemma coe_mk (f : (ι → M) →ₘₗ[R] N) (h) :
   ⇑(⟨f, h⟩ : M [Σ^ι]→ₗ[R] N) = f := rfl
 
 @[simp] lemma map_perm (e : Perm ι) (x : ι → M) : (f fun i ↦ x (e i)) = f x :=
   f.map_perm' x e
 
-@[simp] lemma comp_domDomCongr (e : Perm ι) : f.1.domDomCongr e = f :=
-  MultilinearMap.ext (f.2 · e)
+@[simp] lemma comp_domDomCongr (e : Perm ι) : f.toMultilinearMap.domDomCongr e = f :=
+  MultilinearMap.ext (f.map_perm' · e)
 
 /-- Bundle a multilinear map `f` together with a proof that it is invariant under
 `domDomCongr` by permutations into a `SymmetricMap`. -/
-@[simp] def mk' (f : MultilinearMap R (fun _ : ι ↦ M) N) (h : ∀ e, f.domDomCongr e = f) :
+@[simp] def mk' (f : (ι → M) →ₘₗ[R] N) (h : ∀ e, f.domDomCongr e = f) :
     M [Σ^ι]→ₗ[R] N :=
   ⟨f, fun v e ↦ DFunLike.congr_fun (h e) v⟩
 
 instance : Add (M [Σ^ι]→ₗ[R] N) :=
-  ⟨fun f g ↦ ⟨f.1 + g.1, fun v e ↦ by simp⟩⟩
+  ⟨fun f g ↦ ⟨f.toMultilinearMap + g.toMultilinearMap, fun v e ↦ by simp⟩⟩
 
 @[simp] theorem add_coe : ⇑(f + g) = f + g := rfl
 
-@[simp, norm_cast] theorem toMultilinearMap_add : (f + g : M [Σ^ι]→ₗ[R] N).1 = f + g := rfl
+@[simp, norm_cast]
+theorem toMultilinearMap_add : (f + g : M [Σ^ι]→ₗ[R] N).toMultilinearMap = f + g := rfl
 
 instance : Zero (M [Σ^ι]→ₗ[R] N) :=
   ⟨⟨0, fun _ _ ↦ rfl⟩⟩
 
 @[simp] theorem zero_coe : ⇑(0 : M [Σ^ι]→ₗ[R] N) = 0 := rfl
 
-@[norm_cast] theorem coe_zero : (0 : M [Σ^ι]→ₗ[R] N).1 = 0 := rfl
+@[norm_cast] theorem coe_zero : (0 : M [Σ^ι]→ₗ[R] N).toMultilinearMap = 0 := rfl
 
-@[simp] theorem mk_zero (h) : mk (0 : MultilinearMap R (fun _ : ι ↦ M) N) h = 0 := rfl
+@[simp] theorem mk_zero (h) : mk (0 : (ι → M) →ₘₗ[R] N) h = 0 := rfl
 
 section SMul
 
 variable {S : Type*} [Monoid S] [DistribMulAction S N] [SMulCommClass R S N]
 
 instance : SMul S (M [Σ^ι]→ₗ[R] N) :=
-  { smul := fun c f ↦ ⟨c • f.1, fun v e ↦ by simp⟩ }
+  { smul := fun c f ↦ ⟨c • f.toMultilinearMap, fun v e ↦ by simp⟩ }
 
 @[simp] theorem smul_coe (c : S) : ⇑(c • f) = c • f :=
   rfl
 
-@[simp, norm_cast] theorem toMultilinearMap_smul (c : S) : ↑(c • f) = c • f.1 :=
+@[simp, norm_cast] theorem toMultilinearMap_smul (c : S) : ↑(c • f) = c • f.toMultilinearMap :=
   rfl
 
 theorem coeFn_smul (c : S) (f : M [Σ^ι]→ₗ[R] N) : ⇑(c • f) = c • ⇑f :=
@@ -194,7 +195,7 @@ instance : Module S (M [Σ^ι]→ₗ[R] N) where
 
 /-- Embedding of symmetric maps into multilinear maps as a linear map. -/
 @[simps]
-def toMultilinearMapLM : (M [Σ^ι]→ₗ[R] N) →ₗ[S] MultilinearMap R (fun _ : ι ↦ M) N where
+def toMultilinearMapLM : (M [Σ^ι]→ₗ[R] N) →ₗ[S] (ι → M) →ₘₗ[R] N where
   toFun := toMultilinearMap
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
@@ -205,7 +206,7 @@ end Module
 is a linear map `M → N`, then `f ∘ g` is again a multilinear map, that we call f.compLinearMap g. -/
 def compLinearMap (f : N [Σ^ι]→ₗ[R] P) (g : M →ₗ[R] N) :
     M [Σ^ι]→ₗ[R] P :=
-  ⟨f.1.compLinearMap fun _ ↦ g, fun x e ↦ f.map_perm e (g ∘ x)⟩
+  ⟨f.toMultilinearMap.compLinearMap fun _ ↦ g, fun x e ↦ f.map_perm e (g ∘ x)⟩
 
 @[simp] lemma compLinearMap_coe (f : N [Σ^ι]→ₗ[R] P) (g : M →ₗ[R] N) :
     ⇑(f.compLinearMap g) = ⇑f ∘ fun x i ↦ g (x i) := rfl
@@ -257,23 +258,23 @@ variable {R M N P ι}
 /-- If `g` is a symmetric multilinear map from `ι → M` to `N`, and `f` is a linear map
 `N → P`, then `f ∘ g` is again a symmetric multilinear map. -/
 def compSymmetricMap
-    (f : N →ₗ[R] P) (g : SymmetricMap R M N ι) : SymmetricMap R M P ι :=
-  ⟨f.compMultilinearMap g, fun x e ↦ f.congr_arg <| g.map_perm e x⟩
+    (f : N →ₗ[R] P) (g : M [Σ^ι]→ₗ[R] N) : M [Σ^ι]→ₗ[R] P :=
+  ⟨f.compMultilinearMap (g : (ι → M) →ₘₗ[R] N), fun x e ↦ congrArg f (g.map_perm e x)⟩
 
 @[simp] lemma compSymmetricMap_coe
-    (f : N →ₗ[R] P) (g : SymmetricMap R M N ι) :
+    (f : N →ₗ[R] P) (g : M [Σ^ι]→ₗ[R] N) :
     ⇑(f.compSymmetricMap g) = ⇑f ∘ ⇑g :=
   rfl
 
 lemma compSymmetricMap_apply
-    (f : N →ₗ[R] P) (g : SymmetricMap R M N ι) (x : ι → M) :
+    (f : N →ₗ[R] P) (g : M [Σ^ι]→ₗ[R] N) (x : ι → M) :
     f.compSymmetricMap g x = f (g x) :=
   rfl
 
 variable (M ι) in
 /-- `compSymmetricMap` as an additive monoid homomorphism, for fixed `f : N →ₗ[R] P`. -/
 def compSymmetricMapAddHom (f : N →ₗ[R] P) :
-    SymmetricMap R M N ι →+ SymmetricMap R M P ι :=
+    (M [Σ^ι]→ₗ[R] N) →+ (M [Σ^ι]→ₗ[R] P) :=
   { toFun := compSymmetricMap f
     map_zero' := SymmetricMap.ext fun _ ↦ f.map_zero
     map_add' _ _ := SymmetricMap.ext fun _ ↦ f.map_add _ _ }
@@ -286,7 +287,7 @@ variable (S : Type*) [Semiring S] [Module S N] [SMulCommClass R S N]
   [Module S P] [SMulCommClass R S P] [CompatibleSMul N P S R]
 
 /-- `compSymmetricMap` as an `S`-linear map, for fixed `f : N →ₗ[R] P`. -/
-def compSymmetricMapₗ (f : N →ₗ[R] P) : SymmetricMap R M N ι →ₗ[S] SymmetricMap R M P ι :=
+def compSymmetricMapₗ (f : N →ₗ[R] P) : (M [Σ^ι]→ₗ[R] N) →ₗ[S] (M [Σ^ι]→ₗ[R] P) :=
   { __ := compSymmetricMapAddHom M ι f
     map_smul' c g := SymmetricMap.ext fun x ↦ map_smul_of_tower f c (g x) }
 
@@ -298,10 +299,11 @@ namespace SymmetricMap
 namely the (unique, constant) value it takes on the empty argument. -/
 @[simps] def ofIsEmpty [IsEmpty ι] : (M [Σ^ι]→ₗ[R] N) ≃+ N where
   toFun f := f isEmptyElim
-  invFun n := { toFun _ := n
-                map_update_add' _ := isEmptyElim
-                map_update_smul' _ := isEmptyElim
-                map_perm' _ _ := rfl }
+  invFun n :=
+  { toFun _ := n
+    map_update_add' _ := isEmptyElim
+    map_update_smul' _ := isEmptyElim
+    map_perm' _ _ := rfl }
   map_add' _ _ := rfl
   left_inv f := ext fun _ ↦ congrArg f <| Subsingleton.elim _ _
   right_inv _ := rfl
@@ -318,32 +320,27 @@ map `M →ₗ[R] N`, via evaluation at the constant function determined by any f
     map_smul' c m := by
       convert f.map_update_smul 0 i c m using 2 <;>
       simp [eq_const_of_subsingleton (update _ _ _) i]}
-  invFun f := ⟨MultilinearMap.ofSubsingleton R M N i f, fun v e ↦
+  invFun f := ⟨MultilinearMap.ofSubsingleton (RingHom.id R) M N i f, fun v e ↦
     by simp [Perm.subsingleton_eq_refl]⟩
   map_add' f g := rfl
   left_inv f := ext fun v ↦ congrArg f (eq_const_of_subsingleton v i).symm
   right_inv f := rfl
 
-/-- When `ι` has a unique element, a symmetric map `M [Σ^ι]→ₗ[R] N` is equivalent to a linear
-map `M →ₗ[R] N`. -/
-@[simps!] def isUnique [Unique ι] : (M [Σ^ι]→ₗ[R] N) ≃+ (M →ₗ[R] N) :=
-  ofSubsingleton R M N default
-
 variable {R M N ι ι' ι''}
 
 /-- Reinterpret a symmetric `R`-multilinear map as a symmetric `S`-multilinear map,
 for `S` a semiring acting on `M` and `N` compatibly with the `R`-module structures. -/
-def restrictScalars (S : Type*) [Semiring S] [SMul S R] [Module S M] [Module S N]
+@[simps!] def restrictScalars (S : Type*) [Semiring S] [SMul S R] [Module S M] [Module S N]
     [IsScalarTower S R M] [IsScalarTower S R N]
     (f : M [Σ^ι]→ₗ[R] N) : M [Σ^ι]→ₗ[S] N :=
-  ⟨f.1.restrictScalars S, fun v e ↦ f.2 v e⟩
+  ⟨f.toMultilinearMap.restrictScalars S, fun v e ↦ f.map_perm' v e⟩
 
 /-- Reindex the arguments of a symmetric map along an equivalence `e : ι ≃ ι'`. -/
 def domDomCongr (e : ι ≃ ι') (f : M [Σ^ι]→ₗ[R] N) : M [Σ^ι']→ₗ[R] N :=
-  ⟨f.1.domDomCongr e, fun v e₁ ↦ calc
+  ⟨f.toMultilinearMap.domDomCongr e, fun v e₁ ↦ calc
     (f fun i ↦ v (e₁ (e i)))
       = (f fun i ↦ v (e (e.permCongr.symm e₁ i))) := by simp
-    _ = (f fun i ↦ v (e i)) := f.2 (v ∘ e) (e.permCongr.symm e₁)⟩
+    _ = (f fun i ↦ v (e i)) := f.map_perm' (v ∘ e) (e.permCongr.symm e₁)⟩
 
 @[simp] lemma domDomCongr_apply (e : ι ≃ ι') (f : M [Σ^ι]→ₗ[R] N) (v : ι' → M) :
     domDomCongr e f v = f (fun i ↦ v (e i)) :=
@@ -385,7 +382,7 @@ variable {R : Type u} [CommSemiring R] {M : Type v} [AddCommMonoid M] [Module R 
 
 lemma map_smul_univ [Fintype ι] (f : M [Σ^ι]→ₗ[R] N) (c : ι → R) (v : ι → M) :
     f (fun i ↦ c i • v i) = (∏ i, c i) • f v :=
-  MultilinearMap.map_smul_univ f.1 c v
+  MultilinearMap.map_smul_univ f.toMultilinearMap c v
 
 variable (R ι) (A : Type w') [CommSemiring A] [Algebra R A]
 
