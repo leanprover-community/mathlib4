@@ -388,7 +388,7 @@ theorem abs_sum_of_nonneg' {G : Type*} [AddCommGroup G] [LinearOrder G] [IsOrder
   rw [abs_of_nonneg (Finset.sum_nonneg' hf)]
 
 section CommMonoid
-variable [CommMonoid α] [LE α] [IsOrderedMonoid α] {s : Finset ι} {f : ι → α}
+variable [CommMonoid α] [LE α] [MulLeftMono α] {s : Finset ι} {f : ι → α}
 
 @[to_additive (attr := simp)]
 lemma mulLECancellable_prod :
