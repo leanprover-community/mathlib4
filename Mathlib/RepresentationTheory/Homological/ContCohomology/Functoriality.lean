@@ -228,16 +228,13 @@ lemma homogeneousCochainsResNatTrans_app_f (φ : H →ₜ* G) (X : TopRep k G) (
     ((homogeneousCochainsResNatTrans k φ).app X).f n = homogeneousCochainsXRes φ X n := by
   simp [homogeneousCochainsResNatTrans, homogeneousCochainsXRes, resolution'ResNatTrans_app_f]
 
-set_option allowUnsafeReducibility true in
-attribute [local reducible] mapHomologicalComplex
-
 @[simp]
 lemma homogeneousCochainsResNatTrans_id_app (X : TopRep k G) :
     (homogeneousCochainsResNatTrans k (.id G)).app X = 𝟙 _ := by
   ext i : 1
   rw [homogeneousCochainsResNatTrans_app_f]
   simp only [homogeneousCochainsXRes]
-  erw [resolutionXRes_id]
+  rw [resolutionXRes_id]
   rfl
 
 @[reassoc]
@@ -248,7 +245,7 @@ lemma homogeneousCochainsResNatTrans_comp_app (φ : H →ₜ* G) (ψ : K →ₜ*
   ext i : 1
   simp only [HomologicalComplex.comp_f, homogeneousCochainsResNatTrans_app_f,
     homogeneousCochainsXRes]
-  erw [resolutionXRes_comp]
+  rw [resolutionXRes_comp]
   rfl
 
 variable (k) in
