@@ -53,13 +53,10 @@ structure RwKey where
   nameLength : Nat
   /-- The length of the new subexpression. -/
   replacementSize : Nat
-  /-- The nae of the used lemma. -/
+  /-- The name of the used lemma. -/
   name : String
-  -- TODO: in this implementation, we conclude that two rewrites are the same if they
-  -- rewrite into the same expression. But there can be two rewrites that have
-  -- different side conditions!
-  /-- The new subexpression. -/
-  replacement : AbstractMVarsResult
+  /-- The new subexpression and the corresponding side goals. -/
+  newExprs : Array AbstractMVarsResult
 deriving Inhabited
 
 instance : Ord RwKey where
@@ -72,8 +69,9 @@ instance : Ord RwKey where
 
 /-- Whether the two suggestions are duplicates of each other. -/
 def RwKey.isDuplicate (a b : RwKey) : MetaM Bool :=
-  pure (a.replacement.mvars.size == b.replacement.mvars.size)
-    <&&> isExplicitEq a.replacement.expr b.replacement.expr
+  a.newExprs.size.allM fun i _ =>
+    pure (a.newExprs[i]!.mvars.size == b.newExprs[i]!.mvars.size)
+      <&&> isExplicitEq a.newExprs[i]!.expr b.newExprs[i]!.expr
 
 /-- Return the rewrite tactic that performs the rewrite. -/
 private def tacticSyntax (lem : RwLemma) (rwKind : RwKind) (hyp? : Option Ident) (proof : Expr)
@@ -130,7 +128,7 @@ def RwLemma.try (i : RwInfo) (lem : RwLemma) (assignableMVars : Array Expr) :
     nameLength := lem.name.length
     replacementSize := (← ppExpr replacement).pretty.length
     name := lem.name.toString
-    replacement := ← abstractMVars replacement
+    newExprs := ← (extraGoals.push replacement).mapM (abstractMVars ·)
   }
   let tactic ← tacticSyntax lem rwKind (← getHypIdent?) proof justLemmaName
   let solves ← (do
