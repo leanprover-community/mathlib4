@@ -103,7 +103,7 @@ theorem _root_.Matrix.posSemidef_conjTranspose_iff {M : Matrix n n R} :
     Mᴴ.PosSemidef ↔ M.PosSemidef :=
   ⟨(by simpa using ·.conjTranspose), .conjTranspose⟩
 
-protected lemma add [AddLeftMono R] {A : Matrix m m R} {B : Matrix m m R}
+protected lemma add [IsOrderedAddMonoid R] {A : Matrix m m R} {B : Matrix m m R}
     (hA : A.PosSemidef) (hB : B.PosSemidef) : (A + B).PosSemidef :=
   ⟨hA.isHermitian.add hB.isHermitian, fun x => by
     simpa [mul_add, add_mul] using add_nonneg (hA.2 x) (hB.2 x)⟩
@@ -145,13 +145,14 @@ lemma diag_nonneg {A : Matrix n n R} (hA : A.PosSemidef) {i : n} : 0 ≤ A i i :
 variable (n R) in
 /-- The set of matrices that are positive semidefinite form an additive submonoid. -/
 @[simps]
-def addSubmonoid [AddLeftMono R] : AddSubmonoid (Matrix n n R) where
+def addSubmonoid [IsOrderedAddMonoid R] : AddSubmonoid (Matrix n n R) where
   carrier := .ofPred PosSemidef
   add_mem' := .add
   zero_mem' := .zero
 
 @[simp]
-theorem mem_addSubmonoid [AddLeftMono R] {A : Matrix n n R} : A ∈ addSubmonoid n R ↔ A.PosSemidef :=
+theorem mem_addSubmonoid [IsOrderedAddMonoid R] {A : Matrix n n R} :
+    A ∈ addSubmonoid n R ↔ A.PosSemidef :=
   Iff.rfl
 
 end PosSemidef
@@ -161,7 +162,7 @@ theorem posSemidef_submatrix_equiv {M : Matrix n n R} (e : m ≃ n) :
     (M.submatrix e e).PosSemidef ↔ M.PosSemidef :=
   ⟨fun h => by simpa using h.submatrix e.symm, fun h => h.submatrix _⟩
 
-theorem posSemidef_sum {ι : Type*} [AddLeftMono R]
+theorem posSemidef_sum {ι : Type*} [IsOrderedAddMonoid R]
     {x : ι → Matrix n n R} (s : Finset ι) (h : ∀ i ∈ s, PosSemidef (x i)) :
     PosSemidef (∑ i ∈ s, x i) := by
   refine ⟨isSelfAdjoint_sum s fun _ hi => h _ hi |>.1, fun y => ?_⟩
@@ -257,22 +258,22 @@ theorem _root_.Matrix.posDef_intCast_iff [StarOrderedRing R] [DecidableEq n] [No
     PosDef (d : Matrix n n R) ↔ 0 < d :=
   posDef_diagonal_iff.trans <| by simp
 
-protected lemma add_posSemidef [AddLeftMono R]
+protected lemma add_posSemidef [IsOrderedAddMonoid R]
     {A : Matrix m m R} {B : Matrix m m R}
     (hA : A.PosDef) (hB : B.PosSemidef) : (A + B).PosDef :=
   ⟨hA.isHermitian.add hB.isHermitian, fun x hx => by
     simpa [mul_add,add_mul] using add_pos_of_pos_of_nonneg (hA.2 (x := x) hx) (hB.2 x)⟩
 
-protected lemma posSemidef_add [AddLeftMono R]
+protected lemma posSemidef_add [IsOrderedAddMonoid R]
     {A : Matrix m m R} {B : Matrix m m R}
     (hA : A.PosSemidef) (hB : B.PosDef) : (A + B).PosDef :=
   add_comm A B ▸ hB.add_posSemidef hA
 
-protected lemma add [AddLeftMono R] {A : Matrix m m R} {B : Matrix m m R}
+protected lemma add [IsOrderedAddMonoid R] {A : Matrix m m R} {B : Matrix m m R}
     (hA : A.PosDef) (hB : B.PosDef) : (A + B).PosDef :=
   hA.add_posSemidef hB.posSemidef
 
-theorem _root_.Matrix.posDef_sum {ι : Type*} [AddLeftMono R] {A : ι → Matrix m m R}
+theorem _root_.Matrix.posDef_sum {ι : Type*} [IsOrderedAddMonoid R] {A : ι → Matrix m m R}
     {s : Finset ι} (hs : s.Nonempty) (hA : ∀ i ∈ s, (A i).PosDef) : (∑ i ∈ s, A i).PosDef := by
   classical
   induction s using Finset.induction_on with
@@ -387,7 +388,7 @@ protected lemma zpow [StarOrderedRing R'] [DecidableEq n]
   · simpa using hM.pow n
   · simpa using (hM.pow n).inv
 
-lemma trace_nonneg [AddLeftMono R] {A : Matrix n n R} (hA : A.PosSemidef) : 0 ≤ A.trace :=
+lemma trace_nonneg [IsOrderedAddMonoid R] {A : Matrix n n R} (hA : A.PosSemidef) : 0 ≤ A.trace :=
   Fintype.sum_nonneg fun _ ↦ hA.diag_nonneg
 
 /-- For `A` positive semidefinite, we have `x⋆ A x = 0` iff `A x = 0`. -/
