@@ -1102,8 +1102,8 @@ lemma exists_Δ_of_pentagon
     [LinearOrder Λ] [OrderBot Λ] [SuccOrder Λ] [NoMaxOrder Λ] [WellFoundedLT Λ]
     (hΛ : HasCardinalLT Λ κ) (E : Inserter F G) (S T : K)
     [IsCardinalPresentable S κ] [IsCardinalPresentable T κ]
-    [HasColimitsOfShape Λ K] [HasColimitsOfShape Λ L]
-    [PreservesColimitsOfShape Λ F] [PreservesColimitsOfShape Λ G]
+    [HasColimitsOfShape Λ K] [PreservesColimitsOfShape Λ F]
+    [PreservesColimitsOfShape Λ G]
     (σ : F.obj S ⟶ G.obj T)
     (u : S ⟶ T) (v : T ⟶ E.obj)
     (h : σ ≫ G.map v = F.map u ≫ F.map v ≫ E.hom) :
