@@ -193,7 +193,7 @@ instance groupSeminormClass : GroupSeminormClass (GroupSeminorm E) E ℝ where
 @[to_additive (attr := coe)
 /-- Turn an element of a type `F` satisfying `AddGroupSeminormClass F E ℝ` into an actual
 `AddGroupSeminorm` on `E`. -/]
-protected def ofClass [FunLike F E ℝ] [GroupSeminormClass F E ℝ] (f : F) :
+def ofClass [FunLike F E ℝ] [GroupSeminormClass F E ℝ] (f : F) :
     GroupSeminorm E where
   toFun := f
   map_one' := map_one_eq_zero f
@@ -462,7 +462,7 @@ instance nonarchAddGroupSeminormClass :
 /-- Turn an element of a type `F` satisfying `NonarchAddGroupSeminormClass F E` into an actual
 `NonarchAddGroupSeminorm` on `E`. -/
 @[coe]
-protected def ofClass [FunLike F E ℝ] [NonarchAddGroupSeminormClass F E] (f : F) :
+def ofClass [FunLike F E ℝ] [NonarchAddGroupSeminormClass F E] (f : F) :
     NonarchAddGroupSeminorm E where
   __ := AddGroupSeminorm.ofClass f
   add_le_max' := map_add_le_max f
@@ -718,7 +718,7 @@ instance groupNormClass : GroupNormClass (GroupNorm E) E ℝ where
 @[to_additive (attr := coe)
 /-- Turn an element of a type `F` satisfying `AddGroupNormClass F E ℝ` into an actual
 `AddGroupNorm` on `E`. -/]
-protected def ofClass [FunLike F E ℝ] [GroupNormClass F E ℝ] (f : F) : GroupNorm E where
+def ofClass [FunLike F E ℝ] [GroupNormClass F E ℝ] (f : F) : GroupNorm E where
   __ := GroupSeminorm.ofClass f
   eq_one_of_map_eq_zero' _ := eq_one_of_map_eq_zero f
 
@@ -832,7 +832,7 @@ instance nonarchAddGroupNormClass : NonarchAddGroupNormClass (NonarchAddGroupNor
 /-- Turn an element of a type `F` satisfying `NonarchAddGroupNormClass F E` into an actual
 `NonarchAddGroupNorm` on `E`. -/
 @[coe]
-protected def ofClass [FunLike F E ℝ] [NonarchAddGroupNormClass F E] (f : F) :
+def ofClass [FunLike F E ℝ] [NonarchAddGroupNormClass F E] (f : F) :
     NonarchAddGroupNorm E where
   __ := NonarchAddGroupSeminorm.ofClass f
   __ := AddGroupNorm.ofClass f
