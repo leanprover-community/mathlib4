@@ -289,7 +289,7 @@ theorem changeOrigin_eval (h : (‖x‖₊ + ‖y‖₊ : ℝ≥0∞) < p.radius
   have hf : HasSum f ((p.changeOrigin x).sum y) := by
     refine HasSum.sigma_of_hasSum ((p.changeOrigin x).summable y_mem_ball).hasSum (fun k => ?_) hsf
     dsimp +instances only [f]
-    refine ContinuousMultilinearMap.hasSum_eval ?_ _
+    refine hasSum_apply ?_ _
     have := (p.hasFPowerSeriesOnBall_changeOrigin k h.pos).hasSum x_mem_ball
     rw [zero_add] at this
     refine HasSum.sigma_of_hasSum this (fun l => ?_) ?_
@@ -313,7 +313,6 @@ theorem analyticAt_changeOrigin (p : FormalMultilinearSeries 𝕜 E F) (rp : p.r
   (FormalMultilinearSeries.hasFPowerSeriesOnBall_changeOrigin p n rp).analyticAt
 
 end FormalMultilinearSeries
-
 
 section
 

@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Order.Ring.Rat
 public import Mathlib.Algebra.Ring.Hom.Defs
 public import Mathlib.Order.Hom.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dyadic rationals form an ordered ring
 

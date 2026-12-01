@@ -74,6 +74,16 @@ attribute [reducible, deprecated "Use the coercion `(d : ℝ)` instead." (since 
 @[simp, deprecated "Use the coercion to ℝ and `simp` instead." (since := "2026-11-20")]
 lemma toReal_zero : toReal 0 = 0 := by simp [toReal, _root_.Dyadic.toReal]
 
+@[simp, deprecated "Use the coercion to ℝ and `toRat_shiftRight_nat` instead."
+  (since := "2026-12-01")]
+lemma toReal_shiftRight_nat (d : Dyadic) (n : ℕ) : toReal (d >>> n) = toReal d / 2 ^ n := by
+  simp [toReal, _root_.Dyadic.toReal, toRat_shiftRight_nat]
+
+@[simp, deprecated "Use the coercion to ℝ and `toRat_shiftLeft_nat` instead."
+  (since := "2026-12-01")]
+lemma toReal_shiftLeft_nat (d : Dyadic) (n : ℕ) : toReal (d <<< n) = toReal d * 2 ^ n := by
+  simp [toReal, _root_.Dyadic.toReal, toRat_shiftLeft_nat]
+
 alias toReal_natCast := _root_.Dyadic.toReal_natCast
 alias toReal_ofNat := _root_.Dyadic.toReal_ofNat
 alias toReal_intCast := _root_.Dyadic.toReal_intCast

@@ -6,12 +6,16 @@ Authors: Thomas Browning, Patrick Lutz
 module
 
 public import Mathlib.Algebra.Algebra.Subalgebra.Directed
-public import Mathlib.Algebra.Algebra.Subalgebra.IsSimpleOrder
 public import Mathlib.FieldTheory.Fixed
 public import Mathlib.FieldTheory.SplittingField.IsSplittingField
-public import Mathlib.RingTheory.Adjoin.Dimension
-public import Mathlib.RingTheory.TensorProduct.Finite
-public import Mathlib.SetTheory.Cardinal.Subfield
+
+import Mathlib.Algebra.Algebra.Subalgebra.IsSimpleOrder
+import Mathlib.RingTheory.Adjoin.Dimension
+import Mathlib.RingTheory.TensorProduct.Finite
+import Mathlib.SetTheory.Cardinal.Subfield
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Adjoining Elements to Fields
@@ -66,7 +70,7 @@ theorem mem_adjoin_simple_iff {α : E} (x : E) :
 theorem forall_mem_adjoin_smul_eq_self_iff {M : Type*} [Monoid M] [MulSemiringAction M E]
     [SMulCommClass M F E] (m : M) :
     (∀ x ∈ adjoin F S, m • x = x) ↔ ∀ x ∈ S, m • x = x := by
-  simpa [-adjoin_le_iff, Set.subset_def, IsConcreteLE.le_iff,
+  simpa [-adjoin_le_iff, Set.subset_def, le_iff_mem_imp_mem,
     FixedBy.intermediateField_mem_iff] using
     adjoin_le_iff (T := FixedBy.intermediateField F E m)
 
@@ -235,12 +239,14 @@ theorem exists_finset_of_mem_iSup {ι : Type*} {f : ι → IntermediateField F E
   simp only [adjoin_simple_le_iff] at this
   exact this hx
 
-theorem exists_finset_of_mem_supr' {ι : Type*} {f : ι → IntermediateField F E} {x : E}
+theorem exists_finset_of_mem_iSup' {ι : Type*} {f : ι → IntermediateField F E} {x : E}
     (hx : x ∈ ⨆ i, f i) : ∃ s : Finset (Σ i, f i), x ∈ ⨆ i ∈ s, F⟮(i.2 : E)⟯ := by
   refine exists_finset_of_mem_iSup (mem_of_le_of_mem (iSup_le fun i x h ↦ ?_) hx)
   exact mem_of_le_of_mem (le_iSup_of_le ⟨i, x, h⟩ (by simp)) (mem_adjoin_simple_self F x)
 
-theorem exists_finset_of_mem_supr'' {ι : Type*} {f : ι → IntermediateField F E}
+@[deprecated (since := "2026-12-01")] alias exists_finset_of_mem_supr' := exists_finset_of_mem_iSup'
+
+theorem exists_finset_of_mem_iSup'' {ι : Type*} {f : ι → IntermediateField F E}
     (h : ∀ i, Algebra.IsAlgebraic F (f i)) {x : E} (hx : x ∈ ⨆ i, f i) :
     ∃ s : Finset (Σ i, f i), x ∈ ⨆ i ∈ s, adjoin F ((minpoly F (i.2 :)).rootSet E) := by
   refine exists_finset_of_mem_iSup (mem_of_le_of_mem (iSup_le (fun i x1 hx1 => ?_)) hx)
@@ -249,6 +255,9 @@ theorem exists_finset_of_mem_supr'' {ι : Type*} {f : ι → IntermediateField F
   · rw [IntermediateField.minpoly_eq, Subtype.coe_mk]
   · rw [mem_rootSet_of_ne, minpoly.aeval]
     exact minpoly.ne_zero (isIntegral_iff.mp (Algebra.IsIntegral.isIntegral (⟨x1, hx1⟩ : f i)))
+
+@[deprecated (since := "2026-12-01")]
+alias exists_finset_of_mem_supr'' := exists_finset_of_mem_iSup''
 
 theorem exists_finset_of_mem_adjoin {S : Set E} {x : E} (hx : x ∈ adjoin F S) :
     ∃ T : Finset E, (T : Set E) ⊆ S ∧ x ∈ adjoin F (T : Set E) := by
@@ -551,7 +560,7 @@ theorem exists_lt_finrank_of_infinite_dimensional
     obtain ⟨x, hx⟩ : ∃ x : E, x ∉ L := by
       contrapose! hnfd
       rw [show L = ⊤ from eq_top_iff.2 fun x _ ↦ hnfd x] at fin
-      exact topEquiv.toLinearEquiv.finiteDimensional
+      exact (topEquiv (F := F) (E := E)).toLinearEquiv.finiteDimensional
     let L' := L ⊔ F⟮x⟯
     have := adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral (R := F) x)
     refine ⟨L', inferInstance, by_contra fun h ↦ ?_⟩
@@ -600,7 +609,7 @@ theorem isAlgebraic_iSup {ι : Type*} {t : ι → IntermediateField K L}
     Algebra.IsAlgebraic K (⨆ i, t i : IntermediateField K L) := by
   constructor
   rintro ⟨x, hx⟩
-  obtain ⟨s, hx⟩ := exists_finset_of_mem_supr' hx
+  obtain ⟨s, hx⟩ := exists_finset_of_mem_iSup' hx
   rw [isAlgebraic_iff, Subtype.coe_mk, ← Subtype.coe_mk (p := (· ∈ _)) x hx, ← isAlgebraic_iff]
   have : ∀ i : Σ i, t i, FiniteDimensional K K⟮(i.2 : L)⟯ := fun ⟨i, x⟩ ↦
     adjoin.finiteDimensional (isIntegral_iff.1 (Algebra.IsIntegral.isIntegral x))
@@ -694,8 +703,9 @@ theorem _root_.Polynomial.irreducible_comp_iff {f g : K[X]} :
     exact hr
   · intro a b hf
     have hg : f.comp g = a.comp g * b.comp g := by simp [hf]
-    refine (hfg.isUnit_or_isUnit hg).imp (fun ha => ?_) (fun ha => ?_) <;>
-    · rw [isUnit_iff] at ha
+    refine (hfg.isUnit_or_isUnit hg).imp (fun ha => ?_) (fun ha => ?_)
+    all_goals
+      rw [isUnit_iff] at ha
       obtain ⟨r, hr, ha⟩ := ha
       have hga := congrArg Polynomial.natDegree ha.symm
       rw [natDegree_C, natDegree_comp, Nat.mul_eq_zero, or_iff_left hg0, natDegree_eq_zero] at hga
