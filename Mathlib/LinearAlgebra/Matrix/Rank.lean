@@ -126,215 +126,197 @@ lemma eRank_le_card_height [StrongRankCondition R] (A : Matrix m n R) : A.eRank 
   have _ := Fintype.ofFinite m
   grw [ENat.card_eq_coe_fintype_card, ← toENat_cRank, toENat_le_natCast, cRank_le_card_height]
 
+
+@[simp]
+theorem lift_cRank_submatrix (A : Matrix m n R) (em : m₀ ≃ m)
+    (en : n₀ ≃ n) : lift.{um} (cRank (A.submatrix em en)) = lift.{um₀} (cRank A) :=
+  (A.lift_cRank_submatrix_le em en).antisymm
+    <| by simpa using ((A.reindex em.symm en.symm).lift_cRank_submatrix_le em.symm en.symm)
+
+/-- A special case of `lift_cRank_submatrix` for when the row types are in the same universe. -/
+@[simp]
+theorem cRank_submatrix {m₀ : Type um} (A : Matrix m n R) (em : m₀ ≃ m)
+    (en : n₀ ≃ n) : cRank (A.submatrix em en) = cRank A := by
+  simpa [-lift_cRank_submatrix] using A.lift_cRank_submatrix em en
+
+@[simp]
+theorem eRank_submatrix (A : Matrix m n R) (em : m₀ ≃ m) (en : n₀ ≃ n) :
+    eRank (A.submatrix em en) = eRank A := by
+  simpa [-lift_cRank_submatrix] using! congr(Cardinal.toENat $(A.lift_cRank_submatrix em en))
+
+theorem lift_cRank_reindex (A : Matrix m n R) (em : m ≃ m₀)
+    (en : n ≃ n₀) : lift.{um} (cRank (A.reindex em en)) = lift.{um₀} (cRank A) :=
+  lift_cRank_submatrix ..
+
+/-- A special case of `lift_cRank_reindex` for when the row types are in the same universe. -/
+theorem cRank_reindex {m₀ : Type um} (A : Matrix m n R) (em : m ≃ m₀)
+    (en : n ≃ n₀) : cRank (A.reindex em en) = cRank A :=
+  cRank_submatrix ..
+
+theorem eRank_reindex (A : Matrix m n R) (em : m ≃ m₀)
+    (en : n ≃ n₀) : eRank (A.reindex em en) = eRank A :=
+  eRank_submatrix ..
+
 end Infinite
 
+section Semiring
+
+variable [Semiring R]
+
 /-- The rank of a matrix is the rank of its image. -/
-noncomputable def rank [Semiring R] (A : Matrix m n R) : ℕ :=
+noncomputable def rank (A : Matrix m n R) : ℕ :=
   A.cRank.toNat
 
 @[simp]
-theorem cRank_toNat_eq_rank [Semiring R] (A : Matrix m n R) : A.cRank.toNat = A.rank := rfl
+theorem cRank_toNat_eq_rank (A : Matrix m n R) : A.cRank.toNat = A.rank := rfl
 
 @[simp]
-theorem eRank_toNat_eq_rank [Semiring R] (A : Matrix m n R) : A.eRank.toNat = A.rank := rfl
+theorem eRank_toNat_eq_rank (A : Matrix m n R) : A.eRank.toNat = A.rank := rfl
 
 /-- The rank of a matrix is the rank of the space spanned by its columns. -/
 @[simp]
-theorem finrank_span_range_col [Semiring R] (A : Matrix m n R) :
+theorem finrank_span_range_col (A : Matrix m n R) :
     finrank R (Submodule.span R (Set.range A.col)) = A.rank := rfl
 
 @[deprecated (since := "2026-10-21")] alias rank_eq_finrank_span_cols := finrank_span_range_col
 
-theorem finrank_range_mulVecLin [Fintype n] [CommSemiring R] (A : Matrix m n R) :
-    finrank R A.mulVecLin.range = A.rank := by
-  rw [range_mulVecLin, ← finrank_span_range_col]
-
 @[simp]
-theorem rank_subsingleton [Semiring R] [Subsingleton R] (A : Matrix m n R) : A.rank = 1 :=
+theorem rank_subsingleton [Subsingleton R] (A : Matrix m n R) : A.rank = 1 :=
   finrank_subsingleton
 
 @[simp]
-theorem cRank_one [Semiring R] [DecidableEq m] [StrongRankCondition R] :
-    (cRank (1 : Matrix m m R)) = lift.{uR} #m := by
-  have h : LinearIndependent R (1 : Matrix m m R).col := by
-    simp [← diagonal_one', funext <| col_diagonal 1, Pi.linearIndependent_single_one]
-  rw [cRank, rank_span h, ← lift_umax, ← Cardinal.mk_range_eq_of_injective h.injective, lift_id']
+theorem rank_submatrix (A : Matrix m n R) (em : m₀ ≃ m) (en : n₀ ≃ n) :
+    rank (A.submatrix em en) = rank A := by
+  simp [← eRank_toNat_eq_rank, eRank_submatrix]
 
-@[simp] theorem eRank_one [Semiring R] [DecidableEq m] [StrongRankCondition R] :
-    (eRank (1 : Matrix m m R)) = ENat.card m := by
-  simp [← toENat_cRank, Cardinal.toENat_mk]
+theorem rank_reindex (em : m ≃ m₀) (en : n ≃ n₀) (A : Matrix m n R) :
+    rank (A.reindex em en) = rank A :=
+  rank_submatrix ..
 
-@[simp]
-theorem rank_one [Fintype n] [Semiring R] [DecidableEq n] [StrongRankCondition R] :
-    rank (1 : Matrix n n R) = Fintype.card n := by
-  simp [← eRank_toNat_eq_rank]
+section Nontrivial
+
+variable [Nontrivial R]
 
 @[simp]
-theorem cRank_zero {m n : Type*} [Semiring R] [Nontrivial R] : cRank (0 : Matrix m n R) = 0 := by
+theorem cRank_zero {m n : Type*} : cRank (0 : Matrix m n R) = 0 := by
   obtain hn | hn := isEmpty_or_nonempty n
   · rw [cRank, range_eq_empty, span_empty, rank_bot]
   rw [cRank, col_zero, range_zero, span_zero_singleton, rank_bot]
 
 @[simp]
-theorem eRank_zero {m n : Type*} [Semiring R] [Nontrivial R] : eRank (0 : Matrix m n R) = 0 := by
+theorem eRank_zero {m n : Type*} : eRank (0 : Matrix m n R) = 0 := by
   simp [← toENat_cRank]
 
 @[simp]
-theorem rank_zero [Semiring R] [Nontrivial R] : rank (0 : Matrix m n R) = 0 := by
+theorem rank_zero : rank (0 : Matrix m n R) = 0 := by
   simp [← eRank_toNat_eq_rank]
 
-theorem rank_le_card_width [Fintype n] [Semiring R] [StrongRankCondition R] (A : Matrix m n R) :
-    A.rank ≤ Fintype.card n := by
+end Nontrivial
+
+section StrongRankCondition
+
+variable [StrongRankCondition R]
+
+@[simp]
+theorem cRank_one [DecidableEq m] : (cRank (1 : Matrix m m R)) = lift.{uR} #m := by
+  have h : LinearIndependent R (1 : Matrix m m R).col := by
+    simp [← diagonal_one', funext <| col_diagonal 1, Pi.linearIndependent_single_one]
+  rw [cRank, rank_span h, ← lift_umax, ← Cardinal.mk_range_eq_of_injective h.injective, lift_id']
+
+@[simp] theorem eRank_one [DecidableEq m] : (eRank (1 : Matrix m m R)) = ENat.card m := by
+  simp [← toENat_cRank, Cardinal.toENat_mk]
+
+@[simp]
+theorem rank_one [Fintype n] [DecidableEq n] : rank (1 : Matrix n n R) = Fintype.card n := by
+  simp [← eRank_toNat_eq_rank]
+
+theorem rank_le_card_width [Fintype n] (A : Matrix m n R) : A.rank ≤ Fintype.card n := by
   simpa using toNat_le_toNat A.cRank_le_card_width
 
-theorem rank_le_width [Semiring R] [StrongRankCondition R] {m n : ℕ}
-    (A : Matrix (Fin m) (Fin n) R) : A.rank ≤ n :=
+theorem rank_le_width {m n : ℕ} (A : Matrix (Fin m) (Fin n) R) : A.rank ≤ n :=
   A.rank_le_card_width.trans (Fintype.card_fin n).le
 
-theorem rank_mul_le_left [Fintype n] [Finite o] [CommSemiring R] [StrongRankCondition R]
+theorem rank_le_card_height [Fintype m] (A : Matrix m n R) : A.rank ≤ Fintype.card m :=
+  (Submodule.finrank_le _).trans (finrank_pi R).le
+
+theorem rank_le_height {m n : ℕ} (A : Matrix (Fin m) (Fin n) R) : A.rank ≤ m :=
+  A.rank_le_card_height.trans (Fintype.card_fin m).le
+
+end StrongRankCondition
+
+end Semiring
+
+section CommSemiring
+
+variable [CommSemiring R]
+
+theorem finrank_range_mulVecLin [Fintype n] (A : Matrix m n R) :
+    finrank R A.mulVecLin.range = A.rank := by
+  rw [range_mulVecLin, ← finrank_span_range_col]
+
+/-- The rank of a matrix equals the dimension of the range of the corresponding linear map,
+and is therefore independent of the choice of bases. -/
+theorem rank_eq_finrank_range_toLin [Fintype n] [Finite m] [DecidableEq n] {M₁ M₂ : Type*}
+    [AddCommMonoid M₁] [AddCommMonoid M₂] [Module R M₁] [Module R M₂]
+    (A : Matrix m n R) (v₁ : Basis m R M₁) (v₂ : Basis n R M₂) :
+    A.rank = finrank R (LinearMap.range (toLin v₂ v₁ A)) := by
+  cases nonempty_fintype m
+  let e₁ := (Pi.basisFun R m).equiv v₁ (Equiv.refl _)
+  let e₂ := (Pi.basisFun R n).equiv v₂ (Equiv.refl _)
+  refine LinearEquiv.finrank_eq (e₁.ofSubmodules _ _ ?_)
+  rw [← range_mulVecLin, ← LinearMap.range_comp,
+    ← LinearMap.range_comp_of_range_eq_top (toLin v₂ v₁ A) e₂.range]
+  congr 1
+  apply LinearMap.pi_ext'
+  rintro i
+  apply LinearMap.ext_ring
+  have aux₁ := toLin_self (Pi.basisFun R n) (Pi.basisFun R m) A i
+  have aux₂ := Basis.equiv_apply (Pi.basisFun R n) i v₂
+  rw [toLin_eq_toLin', toLin'_apply'] at aux₁
+  rw [Pi.basisFun_apply] at aux₁ aux₂
+  simp only [e₁, e₂, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Equiv.refl_apply,
+    aux₁, aux₂, LinearMap.coe_single, toLin_self, map_sum, map_smul, Basis.equiv_apply]
+
+section StrongRankCondition
+
+variable [StrongRankCondition R]
+
+theorem rank_mul_le_left [Fintype n] [Finite o]
     (A : Matrix m n R) (B : Matrix n o R) : (A * B).rank ≤ A.rank := by
   have := Fintype.ofFinite o
   rw [← finrank_range_mulVecLin, ← finrank_range_mulVecLin, mulVecLin_mul]
   exact Cardinal.toNat_le_toNat (LinearMap.rank_comp_le_left ..) (rank_lt_aleph0 R _)
 
-theorem rank_mul_le_right [Fintype n] [Finite o] [CommSemiring R] [StrongRankCondition R]
+theorem rank_mul_le_right [Fintype n] [Finite o]
     (A : Matrix m n R) (B : Matrix n o R) : (A * B).rank ≤ B.rank := by
   have := Fintype.ofFinite o
   rw [← finrank_range_mulVecLin, ← finrank_range_mulVecLin, mulVecLin_mul]
   exact finrank_le_finrank_of_rank_le_rank (LinearMap.lift_rank_comp_le_right _ _)
     (rank_lt_aleph0 _ _)
 
-theorem rank_mul_le [Fintype n] [Finite o] [CommSemiring R] [StrongRankCondition R]
+theorem rank_mul_le [Fintype n] [Finite o]
     (A : Matrix m n R) (B : Matrix n o R) : (A * B).rank ≤ min A.rank B.rank :=
   le_min (rank_mul_le_left _ _) (rank_mul_le_right _ _)
 
-theorem rank_mul_ge [Fintype n] [Finite o] [CommRing R] [IsDomain R] (A : Matrix m n R)
-    (B : Matrix n o R) : A.rank + B.rank ≤ (A * B).rank + Fintype.card n := by
-  have := Fintype.ofFinite o
-  have hker : finrank R (A.mulVecLin.comp B.mulVecLin).ker ≤
-      finrank R A.mulVecLin.ker + finrank R B.mulVecLin.ker := by
-    have H := B.mulVecLin.lift_rank_comap_le A.mulVecLin.ker
-    simp only [← Submodule.finrank_eq_rank, Cardinal.lift_natCast] at H
-    exact_mod_cast H
-  have hf := A.mulVecLin.finrank_range_add_finrank_ker
-  have hg := B.mulVecLin.finrank_range_add_finrank_ker
-  have hfg := (A.mulVecLin.comp B.mulVecLin).finrank_range_add_finrank_ker
-  simp only [Module.finrank_fintype_fun_eq_card] at hf hg hfg
-  rw [← finrank_range_mulVecLin, ← finrank_range_mulVecLin, ← finrank_range_mulVecLin,
-    mulVecLin_mul]
-  lia
-
-theorem rank_vecMulVec_le [Finite n] [CommSemiring R] [StrongRankCondition R] (w : m → R)
+theorem rank_vecMulVec_le [Finite n] (w : m → R)
     (v : n → R) : (Matrix.vecMulVec w v).rank ≤ 1 := by
   rw [Matrix.vecMulVec_eq Unit]
   refine le_trans (rank_mul_le_left _ _) ?_
   exact rank_le_card_width _
 
-theorem rank_unit [Fintype n] [DecidableEq n] [CommSemiring R] [StrongRankCondition R]
+theorem rank_unit [Fintype n] [DecidableEq n]
     (A : (Matrix n n R)ˣ) : (A : Matrix n n R).rank = Fintype.card n := by
   apply le_antisymm (rank_le_card_width (A : Matrix n n R)) _
   have := rank_mul_le_left (A : Matrix n n R) (↑A⁻¹ : Matrix n n R)
   rwa [← Units.val_mul, mul_inv_cancel, Units.val_one, rank_one] at this
 
-theorem rank_of_isUnit [Fintype n] [DecidableEq n] [CommSemiring R] [StrongRankCondition R]
+theorem rank_of_isUnit [Fintype n] [DecidableEq n]
     (A : Matrix n n R) (h : IsUnit A) : A.rank = Fintype.card n := by
   obtain ⟨A, rfl⟩ := h
   exact rank_unit A
 
-theorem rank_of_det_mem_nonZeroDivisors {R : Type*} [CommRing R] [Nontrivial R] [Fintype m]
-    [DecidableEq m] {A : Matrix m m R} (hA : A.det ∈ nonZeroDivisors R) :
-    A.rank = Fintype.card m := by
-  rw [← finrank_range_mulVecLin,
-    LinearMap.finrank_range_of_inj (mulVec_injective_of_det_mem_nonZeroDivisors hA),
-    Module.finrank_eq_card_basis (Pi.basisFun R m)]
-
-theorem rank_of_det_ne_zero {R : Type*} [CommRing R] [IsDomain R] [Fintype m] [DecidableEq m]
-    {A : Matrix m m R} (h : A.det ≠ 0) : A.rank = Fintype.card m :=
-  rank_of_det_mem_nonZeroDivisors (mem_nonZeroDivisors_of_ne_zero h)
-
-lemma rank_smul_of_mem_nonZeroDivisors {R : Type*} [CommRing R] [Finite n] {c : R}
-    (B : Matrix m n R) (hc : c ∈ nonZeroDivisors R) : (c • B).rank = B.rank := by
-  have := Fintype.ofFinite n
-  have hc' : IsSMulRegular R c := isSMulRegular_iff_mem_nonZeroSMulDivisors.mpr hc.1
-  have hreg : IsSMulRegular (m → R) c := IsSMulRegular.pi fun _ => hc'
-  let f := LinearMap.lsmul R (m → R) c
-  have hcomp : (c • B).mulVecLin = f.comp B.mulVecLin := by aesop
-  rw [← finrank_range_mulVecLin, ← finrank_range_mulVecLin, hcomp, LinearMap.range_comp]
-  exact (Submodule.equivMapOfInjective f hreg _).finrank_eq.symm
-
-lemma rank_mul_eq_left_of_det_mem_nonZeroDivisors {R : Type*} [CommRing R] [Fintype n]
-    [DecidableEq n] (A : Matrix n n R) (B : Matrix m n R) (hA : A.det ∈ nonZeroDivisors R) :
-    (B * A).rank = B.rank := by
-  nontriviality R
-  refine le_antisymm (rank_mul_le_left B A) ?_
-  have key : (B * A) * A.adjugate = A.det • B := by
-    rw [Matrix.mul_assoc, Matrix.mul_adjugate, Matrix.mul_smul, Matrix.mul_one]
-  calc B.rank = (A.det • B).rank := (rank_smul_of_mem_nonZeroDivisors B hA).symm
-    _ = ((B * A) * A.adjugate).rank := by rw [key]
-    _ ≤ (B * A).rank := rank_mul_le_left _ _
-
-lemma rank_mul_eq_left_of_det_ne_zero {R : Type*} [CommRing R] [IsDomain R] [Fintype n]
-    [DecidableEq n] (A : Matrix n n R) (B : Matrix m n R) (h : A.det ≠ 0) : (B * A).rank = B.rank :=
-  rank_mul_eq_left_of_det_mem_nonZeroDivisors A B (mem_nonZeroDivisors_of_ne_zero h)
-
-/-- Right multiplying by an invertible matrix does not change the rank -/
-@[simp]
-lemma rank_mul_eq_left_of_isUnit_det [Fintype n] {R : Type*} [CommRing R] [DecidableEq n]
-    (A : Matrix n n R) (B : Matrix m n R) (hA : IsUnit A.det) : (B * A).rank = B.rank :=
-  rank_mul_eq_left_of_det_mem_nonZeroDivisors A B hA.mem_nonZeroDivisors
-
-lemma rank_mul_eq_right_of_det_mem_nonZeroDivisors {R : Type*} [CommRing R] [Fintype m]
-    [DecidableEq m] [Finite n] (A : Matrix m m R) (B : Matrix m n R)
-    (hA : A.det ∈ nonZeroDivisors R) : (A * B).rank = B.rank := by
-  have := Fintype.ofFinite n
-  rw [← finrank_range_mulVecLin, ← finrank_range_mulVecLin, mulVecLin_mul, LinearMap.range_comp,
-    ← (Submodule.equivMapOfInjective A.mulVecLin
-      (mulVec_injective_of_det_mem_nonZeroDivisors hA) _).finrank_eq]
-
-lemma rank_mul_eq_right_of_det_ne_zero {R : Type*} [CommRing R] [IsDomain R] [Fintype m]
-    [DecidableEq m] [Finite n] (A : Matrix m m R) (B : Matrix m n R) (h : A.det ≠ 0) :
-    (A * B).rank = B.rank :=
-  rank_mul_eq_right_of_det_mem_nonZeroDivisors A B (mem_nonZeroDivisors_of_ne_zero h)
-
-/-- Left multiplying by an invertible matrix does not change the rank -/
-@[simp]
-lemma rank_mul_eq_right_of_isUnit_det {R : Type*} [CommRing R] [Fintype m] [Finite n]
-    [DecidableEq m] (A : Matrix m m R) (B : Matrix m n R) (hA : IsUnit A.det) :
-    (A * B).rank = B.rank :=
-  rank_mul_eq_right_of_det_mem_nonZeroDivisors A B hA.mem_nonZeroDivisors
-
-lemma rank_mul_eq_right_of_isLowerTriangular {R : Type*} [CommRing R] [IsDomain R] [Fintype m]
-    [Finite n] [LinearOrder m] (A : Matrix m m R) (B : Matrix m n R)
-    (hA : A.IsLowerTriangular) (hd : ∀ i, A.diag i ≠ 0) : (A * B).rank = B.rank :=
-  rank_mul_eq_right_of_det_ne_zero _ _ (hA.det_ne_zero_iff.mpr hd)
-
-lemma rank_mul_eq_right_of_isUpperTriangular {R : Type*} [CommRing R] [IsDomain R] [Fintype m]
-    [LinearOrder m] [Finite n] (A : Matrix m m R) (B : Matrix m n R)
-    (hA : A.IsUpperTriangular) (hd : ∀ i, A.diag i ≠ 0) : (A * B).rank = B.rank :=
-  rank_mul_eq_right_of_det_ne_zero _ _ (hA.det_ne_zero_iff.mpr hd)
-
-lemma rank_mul_eq_left_of_isLowerTriangular {R : Type*} [CommRing R] [IsDomain R] [Fintype n]
-    [LinearOrder n] (A : Matrix n n R) (B : Matrix m n R)
-    (hA : A.IsLowerTriangular) (hd : ∀ i, A.diag i ≠ 0) : (B * A).rank = B.rank :=
-  rank_mul_eq_left_of_det_ne_zero _ _ (hA.det_ne_zero_iff.mpr hd)
-
-lemma rank_mul_eq_left_of_isUpperTriangular {R : Type*} [CommRing R] [IsDomain R] [Fintype n]
-    [LinearOrder n] (A : Matrix n n R) (B : Matrix m n R)
-    (hA : A.IsUpperTriangular) (hd : ∀ i, A.diag i ≠ 0) : (B * A).rank = B.rank :=
-  rank_mul_eq_left_of_det_ne_zero _ _ (hA.det_ne_zero_iff.mpr hd)
-
-theorem rank_of_isLowerTriangular {R : Type*} [CommRing R] [IsDomain R] [Fintype m]
-    [LinearOrder m] {A : Matrix m m R} (hA : A.IsLowerTriangular) (hd : ∀ i, A.diag i ≠ 0) :
-    A.rank = Fintype.card m :=
-  rank_of_det_ne_zero (hA.det_ne_zero_iff.mpr hd)
-
-theorem rank_of_isUpperTriangular {R : Type*} [CommRing R] [IsDomain R] [Fintype m]
-    [LinearOrder m] {A : Matrix m m R} (hA : A.IsUpperTriangular) (hd : ∀ i, A.diag i ≠ 0) :
-    A.rank = Fintype.card m :=
-  rank_of_det_ne_zero (hA.det_ne_zero_iff.mpr hd)
-
 /-- Taking a subset of the rows and columns reduces the rank. -/
-theorem rank_submatrix_le [CommSemiring R] [StrongRankCondition R] [Finite n] [Finite n₀]
+theorem rank_submatrix_le [Finite n] [Finite n₀]
     (A : Matrix m n R) (r : m₀ → m) (c : n₀ → n) : (A.submatrix r c).rank ≤ A.rank := by
   have := Module.Finite.span_of_finite R (Set.finite_range (A.submatrix r id).col)
   have := Fintype.ofFinite n
@@ -355,100 +337,8 @@ theorem rank_submatrix_le [CommSemiring R] [StrongRankCondition R] [Finite n] [F
       (Equiv.refl n).symm from rfl, LinearEquiv.range, Submodule.map_top]
   exact Submodule.finrank_map_le _ _
 
-theorem card_le_rank_of_det_submatrix_mem_nonZeroDivisors [CommRing R] [Nontrivial R]
-    [Finite n] [Fintype l] [DecidableEq l] (A : Matrix m n R) {r : l → m} {c : l → n}
-    (h : (A.submatrix r c).det ∈ nonZeroDivisors R) : Fintype.card l ≤ A.rank :=
-  (rank_of_det_mem_nonZeroDivisors h).ge.trans (rank_submatrix_le ..)
-
-theorem card_le_rank_of_det_submatrix_ne_zero [CommRing R] [IsDomain R]
-    [Finite n] [Fintype l] [DecidableEq l] (A : Matrix m n R) {r : l → m} {c : l → n}
-    (h : (A.submatrix r c).det ≠ 0) : Fintype.card l ≤ A.rank :=
-  (rank_of_det_ne_zero h).ge.trans (rank_submatrix_le ..)
-
-theorem card_le_rank_of_isLowerTriangular [CommRing R] [IsDomain R] [Finite n]
-    [Fintype l] [LinearOrder l] (A : Matrix m n R) {r : l → m} {c : l → n}
-    (htri : (A.submatrix r c).IsLowerTriangular) (hdiag : ∀ k, A (r k) (c k) ≠ 0) :
-    Fintype.card l ≤ A.rank :=
-  (rank_of_isLowerTriangular htri hdiag).ge.trans (rank_submatrix_le ..)
-
-theorem card_le_rank_of_isUpperTriangular [CommRing R] [IsDomain R] [Finite n]
-    [Fintype l] [LinearOrder l] (A : Matrix m n R) {r : l → m} {c : l → n}
-    (htri : (A.submatrix r c).IsUpperTriangular) (hdiag : ∀ k, A (r k) (c k) ≠ 0) :
-    Fintype.card l ≤ A.rank :=
-  (rank_of_isUpperTriangular htri hdiag).ge.trans (rank_submatrix_le ..)
-
-@[simp]
-theorem lift_cRank_submatrix {n : Type un} [Semiring R] (A : Matrix m n R) (em : m₀ ≃ m)
-    (en : n₀ ≃ n) : lift.{um} (cRank (A.submatrix em en)) = lift.{um₀} (cRank A) :=
-  (A.lift_cRank_submatrix_le em en).antisymm
-    <| by simpa using ((A.reindex em.symm en.symm).lift_cRank_submatrix_le em.symm en.symm)
-
-/-- A special case of `lift_cRank_submatrix` for when the row types are in the same universe. -/
-@[simp]
-theorem cRank_submatrix {m₀ : Type um} {n : Type un} [Semiring R] (A : Matrix m n R) (em : m₀ ≃ m)
-    (en : n₀ ≃ n) : cRank (A.submatrix em en) = cRank A := by
-  simpa [-lift_cRank_submatrix] using A.lift_cRank_submatrix em en
-
-@[simp]
-theorem eRank_submatrix {n : Type un} [Semiring R] (A : Matrix m n R) (em : m₀ ≃ m) (en : n₀ ≃ n) :
-    eRank (A.submatrix em en) = eRank A := by
-  simpa [-lift_cRank_submatrix] using! congr(Cardinal.toENat $(A.lift_cRank_submatrix em en))
-
-@[simp]
-theorem rank_submatrix [Semiring R] (A : Matrix m n R) (em : m₀ ≃ m) (en : n₀ ≃ n) :
-    rank (A.submatrix em en) = rank A := by
-  simp [← eRank_toNat_eq_rank, eRank_submatrix]
-
-theorem lift_cRank_reindex {n : Type un} [Semiring R] (A : Matrix m n R) (em : m ≃ m₀)
-    (en : n ≃ n₀) : lift.{um} (cRank (A.reindex em en)) = lift.{um₀} (cRank A) :=
-  lift_cRank_submatrix ..
-
-/-- A special case of `lift_cRank_reindex` for when the row types are in the same universe. -/
-theorem cRank_reindex {m₀ : Type um} {n : Type un} [Semiring R] (A : Matrix m n R) (em : m ≃ m₀)
-    (en : n ≃ n₀) : cRank (A.reindex em en) = cRank A :=
-  cRank_submatrix ..
-
-theorem eRank_reindex {m₀ : Type um₀} {n : Type un} [Semiring R] (A : Matrix m n R) (em : m ≃ m₀)
-    (en : n ≃ n₀) : eRank (A.reindex em en) = eRank A :=
-  eRank_submatrix ..
-
-theorem rank_reindex [Semiring R] (em : m ≃ m₀) (en : n ≃ n₀) (A : Matrix m n R) :
-    rank (A.reindex em en) = rank A :=
-  rank_submatrix ..
-
-/-- The rank of a matrix equals the dimension of the range of the corresponding linear map,
-and is therefore independent of the choice of bases. -/
-theorem rank_eq_finrank_range_toLin [Fintype n] [Finite m] [DecidableEq n] {M₁ M₂ : Type*}
-    [CommSemiring R] [AddCommMonoid M₁] [AddCommMonoid M₂] [Module R M₁] [Module R M₂]
-    (A : Matrix m n R) (v₁ : Basis m R M₁) (v₂ : Basis n R M₂) :
-    A.rank = finrank R (LinearMap.range (toLin v₂ v₁ A)) := by
-  cases nonempty_fintype m
-  let e₁ := (Pi.basisFun R m).equiv v₁ (Equiv.refl _)
-  let e₂ := (Pi.basisFun R n).equiv v₂ (Equiv.refl _)
-  refine LinearEquiv.finrank_eq (e₁.ofSubmodules _ _ ?_)
-  rw [← range_mulVecLin, ← LinearMap.range_comp,
-    ← LinearMap.range_comp_of_range_eq_top (toLin v₂ v₁ A) e₂.range]
-  congr 1
-  apply LinearMap.pi_ext'
-  rintro i
-  apply LinearMap.ext_ring
-  have aux₁ := toLin_self (Pi.basisFun R n) (Pi.basisFun R m) A i
-  have aux₂ := Basis.equiv_apply (Pi.basisFun R n) i v₂
-  rw [toLin_eq_toLin', toLin'_apply'] at aux₁
-  rw [Pi.basisFun_apply] at aux₁ aux₂
-  simp only [e₁, e₂, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Equiv.refl_apply,
-    aux₁, aux₂, LinearMap.coe_single, toLin_self, map_sum, map_smul, Basis.equiv_apply]
-
-theorem rank_le_card_height [Fintype m] [Semiring R] [StrongRankCondition R]
-    (A : Matrix m n R) : A.rank ≤ Fintype.card m :=
-  (Submodule.finrank_le _).trans (finrank_pi R).le
-
-theorem rank_le_height [Semiring R] [StrongRankCondition R] {m n : ℕ}
-    (A : Matrix (Fin m) (Fin n) R) : A.rank ≤ m :=
-  A.rank_le_card_height.trans (Fintype.card_fin m).le
-
 /-- The rank of a matrix is at most the size of any finset containing all its nonzero rows. -/
-theorem rank_le_card_of_support_subset [Finite n] [CommSemiring R] [StrongRankCondition R]
+theorem rank_le_card_of_support_subset [Finite n]
     (A : Matrix m n R) (s : Finset m) (hz : Function.support A.row ⊆ s) : A.rank ≤ s.card := by
   rw [Function.support_subset_iff'] at hz
   classical
@@ -466,6 +356,158 @@ theorem rank_le_card_of_support_subset [Finite n] [CommSemiring R] [StrongRankCo
     _ ≤ (A.submatrix Subtype.val id).rank := rank_mul_le_right _ _
     _ ≤ Fintype.card {x // x ∈ s} := rank_le_card_height _
     _ = s.card := Fintype.card_coe s
+
+end StrongRankCondition
+
+end CommSemiring
+
+section CommRing
+
+variable [CommRing R]
+
+lemma rank_smul_of_mem_nonZeroDivisors [Finite n] {c : R}
+    (B : Matrix m n R) (hc : c ∈ nonZeroDivisors R) : (c • B).rank = B.rank := by
+  have := Fintype.ofFinite n
+  have hc' : IsSMulRegular R c := isSMulRegular_iff_mem_nonZeroSMulDivisors.mpr hc.1
+  have hreg : IsSMulRegular (m → R) c := IsSMulRegular.pi fun _ => hc'
+  let f := LinearMap.lsmul R (m → R) c
+  have hcomp : (c • B).mulVecLin = f.comp B.mulVecLin := by aesop
+  rw [← finrank_range_mulVecLin, ← finrank_range_mulVecLin, hcomp, LinearMap.range_comp]
+  exact (Submodule.equivMapOfInjective f hreg _).finrank_eq.symm
+
+lemma rank_mul_eq_left_of_det_mem_nonZeroDivisors [Fintype n]
+    [DecidableEq n] (A : Matrix n n R) (B : Matrix m n R) (hA : A.det ∈ nonZeroDivisors R) :
+    (B * A).rank = B.rank := by
+  nontriviality R
+  refine le_antisymm (rank_mul_le_left B A) ?_
+  have key : (B * A) * A.adjugate = A.det • B := by
+    rw [Matrix.mul_assoc, Matrix.mul_adjugate, Matrix.mul_smul, Matrix.mul_one]
+  calc B.rank = (A.det • B).rank := (rank_smul_of_mem_nonZeroDivisors B hA).symm
+    _ = ((B * A) * A.adjugate).rank := by rw [key]
+    _ ≤ (B * A).rank := rank_mul_le_left _ _
+
+/-- Right multiplying by an invertible matrix does not change the rank -/
+@[simp]
+lemma rank_mul_eq_left_of_isUnit_det [Fintype n] [DecidableEq n]
+    (A : Matrix n n R) (B : Matrix m n R) (hA : IsUnit A.det) : (B * A).rank = B.rank :=
+  rank_mul_eq_left_of_det_mem_nonZeroDivisors A B hA.mem_nonZeroDivisors
+
+lemma rank_mul_eq_right_of_det_mem_nonZeroDivisors [Fintype m]
+    [DecidableEq m] [Finite n] (A : Matrix m m R) (B : Matrix m n R)
+    (hA : A.det ∈ nonZeroDivisors R) : (A * B).rank = B.rank := by
+  have := Fintype.ofFinite n
+  rw [← finrank_range_mulVecLin, ← finrank_range_mulVecLin, mulVecLin_mul, LinearMap.range_comp,
+    ← (Submodule.equivMapOfInjective A.mulVecLin
+      (mulVec_injective_of_det_mem_nonZeroDivisors hA) _).finrank_eq]
+
+/-- Left multiplying by an invertible matrix does not change the rank -/
+@[simp]
+lemma rank_mul_eq_right_of_isUnit_det [Fintype m] [Finite n]
+    [DecidableEq m] (A : Matrix m m R) (B : Matrix m n R) (hA : IsUnit A.det) :
+    (A * B).rank = B.rank :=
+  rank_mul_eq_right_of_det_mem_nonZeroDivisors A B hA.mem_nonZeroDivisors
+
+section Nontrivial
+
+variable [Nontrivial R]
+
+theorem rank_of_det_mem_nonZeroDivisors [Fintype m]
+    [DecidableEq m] {A : Matrix m m R} (hA : A.det ∈ nonZeroDivisors R) :
+    A.rank = Fintype.card m := by
+  rw [← finrank_range_mulVecLin,
+    LinearMap.finrank_range_of_inj (mulVec_injective_of_det_mem_nonZeroDivisors hA),
+    Module.finrank_eq_card_basis (Pi.basisFun R m)]
+
+theorem card_le_rank_of_det_submatrix_mem_nonZeroDivisors
+    [Finite n] [Fintype l] [DecidableEq l] (A : Matrix m n R) {r : l → m} {c : l → n}
+    (h : (A.submatrix r c).det ∈ nonZeroDivisors R) : Fintype.card l ≤ A.rank :=
+  (rank_of_det_mem_nonZeroDivisors h).ge.trans (rank_submatrix_le ..)
+
+end Nontrivial
+
+section IsDomain
+
+variable [IsDomain R]
+
+theorem rank_mul_ge [Fintype n] [Finite o] (A : Matrix m n R)
+    (B : Matrix n o R) : A.rank + B.rank ≤ (A * B).rank + Fintype.card n := by
+  have := Fintype.ofFinite o
+  have hker : finrank R (A.mulVecLin.comp B.mulVecLin).ker ≤
+      finrank R A.mulVecLin.ker + finrank R B.mulVecLin.ker := by
+    have H := B.mulVecLin.lift_rank_comap_le A.mulVecLin.ker
+    simp only [← Submodule.finrank_eq_rank, Cardinal.lift_natCast] at H
+    exact_mod_cast H
+  have hf := A.mulVecLin.finrank_range_add_finrank_ker
+  have hg := B.mulVecLin.finrank_range_add_finrank_ker
+  have hfg := (A.mulVecLin.comp B.mulVecLin).finrank_range_add_finrank_ker
+  simp only [Module.finrank_fintype_fun_eq_card] at hf hg hfg
+  rw [← finrank_range_mulVecLin, ← finrank_range_mulVecLin, ← finrank_range_mulVecLin,
+    mulVecLin_mul]
+  lia
+
+theorem rank_of_det_ne_zero [Fintype m] [DecidableEq m]
+    {A : Matrix m m R} (h : A.det ≠ 0) : A.rank = Fintype.card m :=
+  rank_of_det_mem_nonZeroDivisors (mem_nonZeroDivisors_of_ne_zero h)
+
+lemma rank_mul_eq_left_of_det_ne_zero [Fintype n]
+    [DecidableEq n] (A : Matrix n n R) (B : Matrix m n R) (h : A.det ≠ 0) : (B * A).rank = B.rank :=
+  rank_mul_eq_left_of_det_mem_nonZeroDivisors A B (mem_nonZeroDivisors_of_ne_zero h)
+
+lemma rank_mul_eq_right_of_det_ne_zero [Fintype m]
+    [DecidableEq m] [Finite n] (A : Matrix m m R) (B : Matrix m n R) (h : A.det ≠ 0) :
+    (A * B).rank = B.rank :=
+  rank_mul_eq_right_of_det_mem_nonZeroDivisors A B (mem_nonZeroDivisors_of_ne_zero h)
+
+lemma rank_mul_eq_right_of_isLowerTriangular [Fintype m]
+    [Finite n] [LinearOrder m] (A : Matrix m m R) (B : Matrix m n R)
+    (hA : A.IsLowerTriangular) (hd : ∀ i, A.diag i ≠ 0) : (A * B).rank = B.rank :=
+  rank_mul_eq_right_of_det_ne_zero _ _ (hA.det_ne_zero_iff.mpr hd)
+
+lemma rank_mul_eq_right_of_isUpperTriangular [Fintype m]
+    [LinearOrder m] [Finite n] (A : Matrix m m R) (B : Matrix m n R)
+    (hA : A.IsUpperTriangular) (hd : ∀ i, A.diag i ≠ 0) : (A * B).rank = B.rank :=
+  rank_mul_eq_right_of_det_ne_zero _ _ (hA.det_ne_zero_iff.mpr hd)
+
+lemma rank_mul_eq_left_of_isLowerTriangular [Fintype n]
+    [LinearOrder n] (A : Matrix n n R) (B : Matrix m n R)
+    (hA : A.IsLowerTriangular) (hd : ∀ i, A.diag i ≠ 0) : (B * A).rank = B.rank :=
+  rank_mul_eq_left_of_det_ne_zero _ _ (hA.det_ne_zero_iff.mpr hd)
+
+lemma rank_mul_eq_left_of_isUpperTriangular [Fintype n]
+    [LinearOrder n] (A : Matrix n n R) (B : Matrix m n R)
+    (hA : A.IsUpperTriangular) (hd : ∀ i, A.diag i ≠ 0) : (B * A).rank = B.rank :=
+  rank_mul_eq_left_of_det_ne_zero _ _ (hA.det_ne_zero_iff.mpr hd)
+
+theorem rank_of_isLowerTriangular [Fintype m]
+    [LinearOrder m] {A : Matrix m m R} (hA : A.IsLowerTriangular) (hd : ∀ i, A.diag i ≠ 0) :
+    A.rank = Fintype.card m :=
+  rank_of_det_ne_zero (hA.det_ne_zero_iff.mpr hd)
+
+theorem rank_of_isUpperTriangular [Fintype m]
+    [LinearOrder m] {A : Matrix m m R} (hA : A.IsUpperTriangular) (hd : ∀ i, A.diag i ≠ 0) :
+    A.rank = Fintype.card m :=
+  rank_of_det_ne_zero (hA.det_ne_zero_iff.mpr hd)
+
+theorem card_le_rank_of_det_submatrix_ne_zero
+    [Finite n] [Fintype l] [DecidableEq l] (A : Matrix m n R) {r : l → m} {c : l → n}
+    (h : (A.submatrix r c).det ≠ 0) : Fintype.card l ≤ A.rank :=
+  (rank_of_det_ne_zero h).ge.trans (rank_submatrix_le ..)
+
+theorem card_le_rank_of_isLowerTriangular [Finite n]
+    [Fintype l] [LinearOrder l] (A : Matrix m n R) {r : l → m} {c : l → n}
+    (htri : (A.submatrix r c).IsLowerTriangular) (hdiag : ∀ k, A (r k) (c k) ≠ 0) :
+    Fintype.card l ≤ A.rank :=
+  (rank_of_isLowerTriangular htri hdiag).ge.trans (rank_submatrix_le ..)
+
+theorem card_le_rank_of_isUpperTriangular [Finite n]
+    [Fintype l] [LinearOrder l] (A : Matrix m n R) {r : l → m} {c : l → n}
+    (htri : (A.submatrix r c).IsUpperTriangular) (hdiag : ∀ k, A (r k) (c k) ≠ 0) :
+    Fintype.card l ≤ A.rank :=
+  (rank_of_isUpperTriangular htri hdiag).ge.trans (rank_submatrix_le ..)
+
+end IsDomain
+
+end CommRing
 
 section Field
 
