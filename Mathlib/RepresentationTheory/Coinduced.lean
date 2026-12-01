@@ -65,7 +65,6 @@ def coindV : Submodule k (H → A) where
 
 instance : CoeFun (coindV φ σ) (fun _ => H → A) := ⟨Subtype.val⟩
 
-variable {φ σ} in
 @[simp]
 lemma mem_coindV {f : H → A} : f ∈ coindV φ σ ↔ ∀ (g : G) (h : H), f (φ g * h) = σ g (f h) :=
   Iff.rfl
