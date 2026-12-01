@@ -342,6 +342,7 @@ variable [HasZeroMorphisms C] [HasZeroMorphisms D]
     (F : C ⥤ D) [F.PreservesZeroMorphisms]
 
 open Classical in
+/-- Auxiliary definition for `mapHomologicalComplexExtendIso`. -/
 @[no_expose]
 noncomputable def mapHomologicalComplexExtendXIso (i' : ι') :
     (((F.mapHomologicalComplex c).obj K).extend e).X i' ≅
@@ -376,6 +377,10 @@ lemma mapHomologicalComplexExtendXIso_hom_comp_map (i₁' i₂' : ι') :
     · exact (F.map_isZero (isZero_extend_X _ _ _ (by tauto))).eq_of_tgt ..
   · exact (isZero_extend_X _ _ _ (by tauto)).eq_of_src ..
 
+/-- If `K : HomologicalComplex C c`, `e` is an embedding of complex
+shapes and `F : C ⥤ D` is a functor which preserves zero morphisms,
+this is the isomorphism between the extension by `e` of the image of
+`K` by `F` and the image by `F` of the extension of `K`. -/
 @[simps!]
 noncomputable def mapHomologicalComplexExtendIso :
     ((F.mapHomologicalComplex c).obj K).extend e ≅

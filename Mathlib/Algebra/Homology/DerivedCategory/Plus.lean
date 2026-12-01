@@ -161,11 +161,15 @@ noncomputable def homologyFunctor (n : ℤ) : Plus C ⥤ C :=
   Plus.ι ⋙ DerivedCategory.homologyFunctor C n
 deriving Functor.IsHomological
 
+/-- The homology functors on `DerivedCategory.Plus C` are induced by the homology
+functors on `DerivedCategory C`. -/
 @[simps! -isSimp]
 noncomputable def ιCompHomologyFunctorIso (n : ℤ) :
     Plus.ι ⋙ DerivedCategory.homologyFunctor C n ≅ homologyFunctor C n :=
   Iso.refl _
 
+/-- Given `n : ℤ`, this is the isomorphism
+`DerivedCategory.Plus.singleFunctor C n ⋙ DerivedCategory.Plus.homologyFunctor C n ≅ 𝟭 C`. -/
 noncomputable def singleFunctorCompHomologyFunctorIso (n : ℤ) :
     singleFunctor C n ⋙ homologyFunctor C n ≅ 𝟭 _ :=
   DerivedCategory.singleFunctorCompHomologyFunctorIso ..

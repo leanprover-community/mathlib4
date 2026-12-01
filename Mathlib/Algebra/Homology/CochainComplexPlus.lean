@@ -133,6 +133,8 @@ instance [CategoryWithHomology C] : (quasiIso C).IsStableUnderRetracts := by
   dsimp [quasiIso]
   infer_instance
 
+/-- The functor `C ⥤ CochainComplex.Plus C` which sends an object `X` to the
+bounded below cochain complex consisting only of `X` in degree `n`. -/
 @[implicit_reducible, simps! obj_obj map]
 noncomputable def singleFunctor [HasZeroObject C] (n : ℤ) : C ⥤ CochainComplex.Plus C :=
   ObjectProperty.lift _ (HomologicalComplex.single C (.up ℤ) n) (fun _ ↦ ⟨n, inferInstance⟩)
@@ -191,6 +193,9 @@ section
 variable [HasZeroObject C] [HasZeroObject D]
 
 open HomologicalComplex in
+/-- If `F : C ⥤ D` preserves zero morphisms, this is the natural isomorphism
+between `CochainComplex.Plus.singleFunctor C n ⋙ F.mapCochainComplexPlus` and
+`F ⋙ CochainComplex.Plus.singleFunctor D n`. -/
 @[simps! hom_app_hom inv_app_hom]
 noncomputable def singleMapCochainComplexPlus (n : ℤ) :
     CochainComplex.Plus.singleFunctor C n ⋙ F.mapCochainComplexPlus ≅

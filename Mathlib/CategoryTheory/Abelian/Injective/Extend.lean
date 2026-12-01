@@ -5,7 +5,8 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.Algebra.Homology.Embedding.CochainComplex
+public import Mathlib.Algebra.Homology.CochainComplexPlus
+public import Mathlib.Algebra.Homology.HomotopyCategory.KInjective
 public import Mathlib.CategoryTheory.Preadditive.Injective.Resolution
 
 set_option doc.verso true
@@ -83,12 +84,19 @@ end
 
 variable [Abelian C] {X : C} (R : InjectiveResolution X)
 
-set_option backward.isDefEq.respectTransparency false in
 instance : QuasiIso R.ι' := by dsimp [ι']; infer_instance
 
 instance : R.cochainComplex.IsLE 0 := by
   simp only [← HomologicalComplex.isSupported_iff_of_quasiIso R.ι']
   infer_instance
+
+instance : R.cochainComplex.IsKInjective := CochainComplex.isKInjective_of_injective _ 0
+
+/-- If `R` is an injective resolution of `X`, this is the cochain complex `R.cochainComplex`,
+considered as an object of the category `CochainComplex.Plus C` of bounded below
+cochain complexes. -/
+noncomputable abbrev cochainComplexPlus : CochainComplex.Plus C :=
+  ⟨R.cochainComplex, ⟨0, inferInstance⟩⟩
 
 namespace Hom
 
@@ -116,6 +124,11 @@ lemma ι'_comp_hom' :
     simp [hom'_f _ 0 0 rfl, ι'_f_zero, CochainComplex.singleFunctor,
       HomologicalComplex.single, HomologicalComplex.singleObjXSelf,
       HomologicalComplex.singleObjXIsoOfEq])
+
+/-- The morphism of bounded below cochain complexes indexed by `ℤ` that is induced by
+an (heterogeneous) morphism of injective resolutions. -/
+noncomputable abbrev homPlus : R.cochainComplexPlus ⟶ R'.cochainComplexPlus :=
+  ObjectProperty.homMk φ.hom'
 
 end Hom
 
