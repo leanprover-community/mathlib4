@@ -146,6 +146,6 @@ theorem isUltrametricDist_iff_forall_norm_natCast_le_one {R : Type*}
 the natural numbers. -/
 theorem AbsoluteValue.isNonarchimedean_iff_forall_natCast_le_one {K : Type*} [Field K]
     {v : AbsoluteValue K ℝ} : IsNonarchimedean v ↔ ∀ n : ℕ, v n ≤ 1 :=
-  letI := v.toNormedField
+  let := v.toNormedField
   IsUltrametricDist.isUltrametricDist_iff_isNonarchimedean_norm.symm.trans
     isUltrametricDist_iff_forall_norm_natCast_le_one

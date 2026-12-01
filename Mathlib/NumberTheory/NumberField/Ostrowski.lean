@@ -5,9 +5,10 @@ Authors: Fabrizio Barroero
 -/
 module
 
-public import Mathlib.Analysis.Polynomial.CauchyBound
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 public import Mathlib.NumberTheory.Ostrowski
+
+import Mathlib.Analysis.Polynomial.CauchyBound
 
 /-!
 # Ostrowski's Theorem for number fields
@@ -24,10 +25,6 @@ into `ℂ`. This file proves the archimedean case.
 - `NumberField.exists_complexEmbedding_rpow_eq`: every archimedean absolute value `v` on a number
   field `K` is of the form `v x = ‖σ x‖ ^ t` for some embedding `σ : K →+* ℂ` and some `0 < t`.
 
-## TODO
-
-Non-archimedean case.
-
 ## Tags
 
 absolute value, number field, Ostrowski's Theorem
@@ -39,15 +36,16 @@ namespace NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-section archimedean
+section Archimedean
 
 open Polynomial in
 /-- For an absolute value `v` whose restriction to `ℚ` is equivalent to the usual absolute value,
 `v x` is uniformly bounded when all complex conjugates of `x` lie in the closed unit disk. -/
-lemma abv_lt_of_complexEmbedding_norm_le_one (v : AbsoluteValue K ℝ)
-    (hQ : (v.under ℚ) ≈ Rat.AbsoluteValue.real) (x : K) (hx : ∀ σ : K →+* ℂ, ‖σ x‖ ≤ 1) :
-    v x < v ((Module.finrank ℚ K).choose (Module.finrank ℚ K / 2) : K) + 1 := by
+lemma bddAbove_image_of_norm_le_one {v : AbsoluteValue K ℝ}
+    (hQ : v.under ℚ ≈ Rat.AbsoluteValue.real) :
+    BddAbove (v '' {x | ∀ σ : K →+* ℂ, ‖σ x‖ ≤ 1}) := by
   let C := (Module.finrank ℚ K).choose (Module.finrank ℚ K / 2)
+  refine ⟨v C + 1, Set.forall_mem_image.mpr fun x hx ↦ ?_⟩
   let p := (minpoly ℚ x).map (algebraMap ℚ (WithAbs v))
   have hm : p.Monic := (minpoly.monic (Algebra.IsIntegral.isIntegral x)).map _
   -- Bounds on the complex conjugates bound the coefficients; equivalence on `ℚ`
@@ -66,52 +64,32 @@ lemma abv_lt_of_complexEmbedding_norm_le_one (v : AbsoluteValue K ℝ)
     rw [cauchyBound, hm.leadingCoeff, nnNorm_one, div_one, NNReal.coe_add,
       NNReal.coe_one, add_le_add_iff_right, ← Real.le_toNNReal_iff_coe_le (v.nonneg _)]
     exact Finset.sup_le fun i _ ↦ (Real.le_toNNReal_iff_coe_le (v.nonneg _)).mpr (hc i)
-  exact (NNReal.coe_lt_coe.mpr (hr.norm_lt_cauchyBound hm.ne_zero)).trans_le hb
+  exact (NNReal.coe_lt_coe.mpr (hr.norm_lt_cauchyBound hm.ne_zero)).trans_le hb |>.le
 
 /-- Every archimedean absolute value on a number field is equivalent to the absolute value
 associated to a complex embedding. -/
 theorem exists_infinitePlace_isEquiv (v : AbsoluteValue K ℝ) (hv : ¬ IsNonarchimedean v) :
     ∃ w : InfinitePlace K, v ≈ w.val := by
   have hQ := Rat.AbsoluteValue.under_isEquiv_real_of_not_isNonarchimedean hv
-  -- The rational restriction gives `v 2 > 1`, hence nontriviality for approximation.
-  have hv2 : 1 < v (2 : K) := by
-    simp [-eq_ratCast, ← map_ofNat (algebraMap ℚ K) 2, ← AbsoluteValue.under_apply, hQ.one_lt_iff]
+  have hv₁ : v.IsNontrivial := ⟨2, two_ne_zero, ne_of_gt <| by
+    simp [-eq_ratCast, ← map_ofNat (algebraMap ℚ K) 2, ← AbsoluteValue.under_apply, hQ.one_lt_iff]⟩
   by_contra! h
-  -- Index approximation by the finite set consisting of `v` and all infinite places.
-  let S : Set (AbsoluteValue K ℝ) := {v} ∪ (Set.range (fun w : InfinitePlace K ↦ w.val))
-  have hS : ∀ w : S, w.val.IsNontrivial := by
-    rintro ⟨w, rfl | ⟨u, rfl⟩⟩
-    · exact ⟨2, two_ne_zero, ne_of_gt hv2⟩
-    · exact u.isNontrivial
-  -- Distinct infinite places are inequivalent; the contradiction hypothesis
-  -- also separates `v` from every infinite place.
-  have hp : Pairwise (fun w w' : S ↦ ¬ w.val.IsEquiv w'.val) := by
-    rintro ⟨w, rfl | ⟨u, rfl⟩⟩ ⟨w, rfl | ⟨u', rfl⟩⟩ hne he
-    · exact hne rfl
-    · exact h u' he
-    · exact h u he.symm
-    · simp_all [← InfinitePlace.eq_iff_isEquiv]
-  -- Approximation gives one element `a` large at `v` and small at every infinite place.
-  obtain ⟨a, ha, hall⟩ :=
-    AbsoluteValue.exists_one_lt_lt_one_pi_of_not_isEquiv hS hp ⟨v, .inl rfl⟩
-  -- `v a ^ n` is unbounded.
-  obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt
-    (v ((Module.finrank ℚ K).choose (Module.finrank ℚ K / 2) : K) + 1) ha
-  -- `v a ^ n` is bounded because of the previous lemma.
-  have hb : v a ^ n < v ↑((Module.finrank ℚ K).choose (Module.finrank ℚ K / 2)) + 1 := by
-    rw [← map_pow]
-    apply abv_lt_of_complexEmbedding_norm_le_one v hQ (a ^ n)
-    intro σ
-    rw [map_pow, norm_pow]
-    apply pow_le_one₀ (norm_nonneg (σ a)) (le_of_lt _)
-    apply hall ⟨(InfinitePlace.mk σ).val, .inr ⟨InfinitePlace.mk σ, rfl⟩⟩
-    intro he
-    apply h (InfinitePlace.mk σ)
-    rw [Subtype.mk.inj he]
-  linarith
+  -- The family consisting of `v` (at `none`) and all infinite places.
+  let u (o : Option (InfinitePlace K)) : AbsoluteValue K ℝ := o.elim v (·.val)
+  have hu (o : Option (InfinitePlace K)) : (u o).IsNontrivial := o.rec hv₁ (·.isNontrivial)
+  have hp : Pairwise fun o o' ↦ ¬ (u o).IsEquiv (u o') := by
+    rintro (_ | w) (_ | w') hne he
+    exacts [hne rfl, h w' he, h w he.symm, hne congr(some $(InfinitePlace.eq_iff_isEquiv.mpr he))]
+  -- `a` is large at `v` and small at all infinite places, so its powers contradict the bound `B`.
+  obtain ⟨a, ha, hall⟩ := AbsoluteValue.exists_one_lt_lt_one_pi_of_not_isEquiv hu hp none
+  obtain ⟨B, hB⟩ := bddAbove_image_of_norm_le_one hQ
+  obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt B ha
+  refine (hn.trans_le <| hB ⟨a ^ n, fun σ ↦ ?_, map_pow v a n⟩).false
+  rw [map_pow, norm_pow]
+  exact pow_le_one₀ (norm_nonneg _) (hall (some (.mk σ)) (by simp)).le
 
 /-- **Ostrowski's Theorem, archimedean case**: every archimedean absolute value on a number
-  field `K` is equivalent to the absolute value of a unique infinite place of `K`. -/
+field `K` is equivalent to the absolute value of a unique infinite place of `K`. -/
 theorem existsUnique_infinitePlace_isEquiv (v : AbsoluteValue K ℝ) (hv : ¬ IsNonarchimedean v) :
     ∃! w : InfinitePlace K, v ≈ w.val := by
   obtain ⟨w, hw⟩ := exists_infinitePlace_isEquiv v hv
@@ -120,14 +98,13 @@ theorem existsUnique_infinitePlace_isEquiv (v : AbsoluteValue K ℝ) (hv : ¬ Is
 
 /-- **Ostrowski's Theorem, archimedean case**: every archimedean absolute value `v` on a number
   field `K` is of the form `v x = ‖σ x‖ ^ t` for some embedding `σ : K →+* ℂ` and some `0 < t`. -/
-theorem exists_complexEmbedding_rpow_eq (v : AbsoluteValue K ℝ)
-    (hv : ¬ IsNonarchimedean v) :
-    ∃ (σ : K →+* ℂ) (t : ℝ), 0 < t ∧ ∀ x : K, v x = ‖σ x‖ ^ t := by
+theorem exists_complexEmbedding_rpow_eq (v : AbsoluteValue K ℝ) (hv : ¬ IsNonarchimedean v) :
+    ∃ σ : K →+* ℂ, ∃ (t : ℝ), 0 < t ∧ ∀ x : K, v x = ‖σ x‖ ^ t := by
   obtain ⟨w, hw⟩ := exists_infinitePlace_isEquiv v hv
   obtain ⟨t, ht, h⟩ := AbsoluteValue.isEquiv_iff_exists_rpow_eq.mp hw.symm
   refine ⟨w.embedding, t, ht, fun x ↦ ?_⟩
   grind [InfinitePlace.norm_embedding_eq, InfinitePlace.coe_apply]
 
-end archimedean
+end Archimedean
 
 end NumberField
