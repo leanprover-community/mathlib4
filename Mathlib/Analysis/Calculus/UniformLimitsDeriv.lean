@@ -96,7 +96,6 @@ uniform convergence, limits of derivatives
 
 public section
 
-
 open Filter
 
 open scoped uniformity Filter Topology
@@ -336,8 +335,7 @@ theorem hasFDerivAt_of_tendstoUniformlyOnFilter [NeBot l]
   --   * The `f' n` are the derivatives of the `f n`
   --   * The `f' n` converge to `g'` at `x`
   conv =>
-    congr
-    ext
+    enter [1, _]
     rw [← abs_norm, ← abs_inv, ← @RCLike.norm_ofReal 𝕜 _ _, RCLike.ofReal_inv, ← norm_smul]
   rw [← tendsto_zero_iff_norm_tendsto_zero]
   have :
@@ -443,7 +441,6 @@ section deriv
 In this section, we provide `deriv` equivalents of the `fderiv` lemmas in the previous section.
 -/
 
-
 variable {ι : Type*} {l : Filter ι} {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {G : Type*} [NormedAddCommGroup G]
   [NormedSpace 𝕜 G] {f : ι → 𝕜 → G} {g : 𝕜 → G} {f' : ι → 𝕜 → G} {g' : 𝕜 → G} {x : 𝕜}
@@ -453,7 +450,7 @@ theorem UniformCauchySeqOnFilter.one_smulRight {l' : Filter 𝕜}
     (hf' : UniformCauchySeqOnFilter f' l l') :
     UniformCauchySeqOnFilter (fun n => fun z => (1 : 𝕜 →L[𝕜] 𝕜).smulRight (f' n z)) l l' := by
   intro u hu
-  simpa using hf' _ ((ContinuousLinearMap.smulRightL 𝕜 𝕜 G 1).uniformContinuous hu)
+  simpa using hf' _ ((StrongDual.smulRightL 𝕜 𝕜 G 1).uniformContinuous hu)
 
 variable [IsRCLikeNormedField 𝕜]
 
@@ -470,7 +467,7 @@ theorem uniformCauchySeqOn_ball_of_deriv {r : ℝ} (hf' : UniformCauchySeqOn f' 
   have hf' :
     UniformCauchySeqOn (fun n => fun z => (1 : 𝕜 →L[𝕜] 𝕜).smulRight (f' n z)) l
       (Metric.ball x r) :=
-    (ContinuousLinearMap.smulRightL 𝕜 𝕜 G 1).uniformContinuous.comp_uniformCauchySeqOn hf'
+    (StrongDual.smulRightL 𝕜 𝕜 G 1).uniformContinuous.comp_uniformCauchySeqOn hf'
   exact uniformCauchySeqOn_ball_of_fderiv hf' hf hfg
 
 theorem hasDerivAt_of_tendstoUniformlyOnFilter [NeBot l]
@@ -483,7 +480,7 @@ theorem hasDerivAt_of_tendstoUniformlyOnFilter [NeBot l]
   let G' z := (1 : 𝕜 →L[𝕜] 𝕜).smulRight (g' z)
   simp_rw [hasDerivAt_iff_hasFDerivAt] at hf ⊢
   have hf' : TendstoUniformlyOnFilter F' G' l (𝓝 x) :=
-    (ContinuousLinearMap.smulRightL 𝕜 𝕜 G 1).uniformContinuous.comp_tendstoUniformlyOnFilter hf'
+    (StrongDual.smulRightL 𝕜 𝕜 G 1).uniformContinuous.comp_tendstoUniformlyOnFilter hf'
   exact hasFDerivAt_of_tendstoUniformlyOnFilter hf' hf hfg
 
 theorem hasDerivAt_of_tendstoLocallyUniformlyOn [NeBot l] {s : Set 𝕜} (hs : IsOpen s)

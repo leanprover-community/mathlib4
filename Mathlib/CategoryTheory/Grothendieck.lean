@@ -46,11 +46,9 @@ See also `CategoryTheory.Functor.Elements` for the category of elements of a fun
 
 * https://stacks.math.columbia.edu/tag/02XV
 * https://ncatlab.org/nlab/show/Grothendieck+construction
-
 -/
 
 @[expose] public section
-
 
 universe w u v u₁ v₁ u₂ v₂
 
@@ -116,7 +114,6 @@ def comp {X Y Z : Grothendieck F} (f : Hom X Y) (g : Hom Y Z) : Hom X Z where
 attribute [local simp] eqToHom_map
 
 set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 instance : Category (Grothendieck F) where
   Hom X Y := Grothendieck.Hom X Y
   id X := Grothendieck.id X
@@ -195,7 +192,6 @@ def toTransport (x : Grothendieck F) {c : C} (t : x.base ⟶ c) : x ⟶ x.transp
   ⟨t, 𝟙 _⟩
 
 set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /--
 Construct an isomorphism in a Grothendieck construction from isomorphisms in its base and fiber.
 -/
@@ -230,8 +226,8 @@ variable (F)
 /-- The forgetful functor from `Grothendieck F` to the source category. -/
 @[simps!]
 def forget : Grothendieck F ⥤ C where
-  obj X := X.1
-  map f := f.1
+  obj X := X.base
+  map f := f.base
 
 end
 
@@ -240,7 +236,6 @@ section
 variable {G : C ⥤ Cat}
 
 set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- The Grothendieck construction is functorial: a natural transformation `α : F ⟶ G` induces
 a functor `Grothendieck.map : Grothendieck F ⥤ Grothendieck G`.
 -/
@@ -259,7 +254,6 @@ def map (α : F ⟶ G) : Grothendieck F ⥤ Grothendieck G where
     simp only [comp_fiber, map_comp, ← Cat.Hom.comp_map,
       Functor.congr_hom congr($(α.naturality g.base).toFunctor) f.fiber]
     simp
-
 
 theorem map_obj {α : F ⟶ G} (X : Grothendieck F) :
     (Grothendieck.map α).obj X = ⟨X.base, (α.app X.base).toFunctor.obj X.fiber⟩ := rfl
@@ -547,7 +541,6 @@ instance faithful_ι (c : C) : (ι F c).Faithful where
     injection f with _ f
     rwa [cancel_epi] at f
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- Every morphism `f : X ⟶ Y` in the base category induces a natural transformation from the fiber
 inclusion `ι F X` to the composition `F.map f ⋙ ι F Y`. -/

@@ -15,11 +15,9 @@ import Mathlib.Data.ZMod.QuotientGroup
 
 This file provides lemmas about when a submodule of a free ℤ-module is a subgroup of finite
 index.
-
 -/
 
 public section
-
 
 variable {ι R M : Type*} {n : ℕ} [CommRing R] [AddCommGroup M]
 

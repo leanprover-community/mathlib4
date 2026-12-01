@@ -12,12 +12,14 @@ import Mathlib.Algebra.MonoidAlgebra.Module
 import Mathlib.RingTheory.Ideal.BigOperators
 import Mathlib.RingTheory.Ideal.Maps
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas about ideals of `MonoidAlgebra` and `AddMonoidAlgebra`
 -/
 
 public section
-
 
 variable {k A G ι : Type*}
 

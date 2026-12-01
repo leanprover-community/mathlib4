@@ -7,7 +7,7 @@ module
 
 public import Mathlib.FieldTheory.RatFunc.Basic
 public import Mathlib.RingTheory.Adjoin.Polynomial.Transcendental
-public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
 
 import Mathlib.RingTheory.Valuation.IsTrivialOn
 
@@ -18,6 +18,7 @@ import Mathlib.RingTheory.Valuation.IsTrivialOn
 * Study of the X-adic valuation
 
 ## Main definitions
+
 - `RatFunc.C` is the constant polynomial
 - `RatFunc.X` is the indeterminate
 - `RatFunc.eval` evaluates a rational function given a value for the indeterminate
@@ -29,9 +30,7 @@ import Mathlib.RingTheory.Valuation.IsTrivialOn
 
 noncomputable section
 
-universe u
-
-variable {K : Type u}
+variable {K L : Type*}
 
 namespace RatFunc
 
@@ -134,7 +133,7 @@ theorem eq_C_iff (f : K⟮X⟯) :
   use a / b
   rw [← num_div_denom f, ← ha, ← hb, algebraMap_C, algebraMap_C, map_div₀]
 
-variable {L : Type u} [Field L]
+variable [Field L]
 
 /-- Evaluate a rational function `p` given a ring hom `f` from the scalar field
 to the target and a value `x` for the variable in the target.
@@ -299,9 +298,11 @@ theorem valuation_X_eq_neg_one :
   rw [← RatFunc.algebraMap_X, valuation_of_algebraMap, intValuation_singleton
       _ (Polynomial.X_ne_zero) (idealX_span K)]
 
-theorem valuation_of_mk (f : Polynomial K) {g : Polynomial K} (hg : g ≠ 0) :
+theorem valuation_of_mk (f g : Polynomial K) :
     (Polynomial.idealX K).valuation _ (RatFunc.mk f g) =
       (Polynomial.idealX K).intValuation f / (Polynomial.idealX K).intValuation g := by
+  rcases eq_or_ne g 0 with rfl | hg
+  · simp
   simp only [RatFunc.mk_eq_mk' _ hg, valuation_of_mk']
 
 end HeightOneSpectrum
@@ -330,7 +331,6 @@ theorem valuation_eq_valuation_X_pow_natDegree_of_one_lt_valuation_X
   ext p
   nth_rw 1 [RatFunc.X, ← aeval_X_left_apply p (R := K)]
   exact (aeval_algebraMap_apply K⟮X⟯ X p).symm
-
 
 /-- If a valuation `v` is trivial on constants and `v RatFunc.X ≤ 1` then for every polynomial `p`,
 `v p ≤ 1`. -/
