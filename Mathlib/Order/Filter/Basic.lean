@@ -789,6 +789,7 @@ lemma frequently_congr {p q : α → Prop} {f : Filter α} (h : ∀ᶠ x in f, p
     (∃ᶠ x in f, p x) ↔ ∃ᶠ x in f, q x :=
   ⟨fun h' ↦ h'.mp (h.mono fun _ ↦ Iff.mp), fun h' ↦ h'.mp (h.mono fun _ ↦ Iff.mpr)⟩
 
+@[gcongr]
 theorem Frequently.filter_mono {p : α → Prop} {f g : Filter α} (h : ∃ᶠ x in f, p x) (hle : f ≤ g) :
     ∃ᶠ x in g, p x :=
   mt (fun h' => h'.filter_mono hle) h
