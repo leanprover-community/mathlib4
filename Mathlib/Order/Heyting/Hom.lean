@@ -329,6 +329,12 @@ theorem cancel_right (hf : Surjective f) : g₁.comp f = g₂.comp f ↔ g₁ = 
 theorem cancel_left (hg : Injective g) : g.comp f₁ = g.comp f₂ ↔ f₁ = f₂ :=
   ⟨fun h => HeytingHom.ext fun a => hg <| by rw [← comp_apply, h, comp_apply], congr_arg _⟩
 
+/-- Reinterpret a Heyting algebra homomorphism as a bounded lattice homomorphism. -/
+def toBoundedLatticeHom (f : HeytingHom α β) : BoundedLatticeHom α β := .ofClass f
+
+@[simp]
+lemma coe_toBoundedLatticeHom (f : HeytingHom α β) : ⇑f.toBoundedLatticeHom = f := rfl
+
 end HeytingHom
 
 namespace CoheytingHom
@@ -438,6 +444,12 @@ theorem cancel_right (hf : Surjective f) : g₁.comp f = g₂.comp f ↔ g₁ = 
 theorem cancel_left (hg : Injective g) : g.comp f₁ = g.comp f₂ ↔ f₁ = f₂ :=
   ⟨fun h => CoheytingHom.ext fun a => hg <| by rw [← comp_apply, h, comp_apply], congr_arg _⟩
 
+/-- Reinterpret a Coheyting algebra homomorphism as a bounded lattice homomorphism. -/
+def toBoundedLatticeHom (f : CoheytingHom α β) : BoundedLatticeHom α β := .ofClass f
+
+@[simp]
+lemma coe_toBoundedLatticeHom (f : CoheytingHom α β) : ⇑f.toBoundedLatticeHom = f := rfl
+
 end CoheytingHom
 
 namespace BiheytingHom
@@ -545,6 +557,12 @@ theorem cancel_right (hf : Surjective f) : g₁.comp f = g₂.comp f ↔ g₁ = 
 theorem cancel_left (hg : Injective g) : g.comp f₁ = g.comp f₂ ↔ f₁ = f₂ :=
   ⟨fun h => BiheytingHom.ext fun a => hg <| by rw [← comp_apply, h, comp_apply], congr_arg _⟩
 
+/-- Reinterpret a Biheyting algebra homomorphism as a bounded lattice homomorphism. -/
+def toBoundedLatticeHom (f : BiheytingHom α β) : BoundedLatticeHom α β := .ofClass f
+
+@[simp]
+lemma coe_toBoundedLatticeHom (f : BiheytingHom α β) : ⇑f.toBoundedLatticeHom = f := rfl
+
 end BiheytingHom
 
 namespace OrderIso
@@ -556,7 +574,7 @@ def toHeytingHom [HeytingAlgebra α] [HeytingAlgebra β] (f : α ≃o β) : Heyt
 lemma coe_toHeytingHom [HeytingAlgebra α] [HeytingAlgebra β] (f : α ≃o β) :
     ⇑f.toHeytingHom = f := rfl
 
-/-- Reinterpret an order isomorphism as a Heyting homomorphism. -/
+/-- Reinterpret an order isomorphism as a Coheyting homomorphism. -/
 def toCoheytingHom [CoheytingAlgebra α] [CoheytingAlgebra β] (f : α ≃o β) : CoheytingHom α β :=
   .ofClass f
 
@@ -564,7 +582,7 @@ def toCoheytingHom [CoheytingAlgebra α] [CoheytingAlgebra β] (f : α ≃o β) 
 lemma coe_toCoheytingHom [CoheytingAlgebra α] [CoheytingAlgebra β] (f : α ≃o β) :
     ⇑f.toCoheytingHom = f := rfl
 
-/-- Reinterpret an order isomorphism as a Heyting homomorphism. -/
+/-- Reinterpret an order isomorphism as a Biheyting homomorphism. -/
 def toBiheytingHom [BiheytingAlgebra α] [BiheytingAlgebra β] (f : α ≃o β) : BiheytingHom α β :=
   .ofClass f
 
@@ -576,7 +594,7 @@ end OrderIso
 
 namespace BoundedLatticeHom
 
-/-- Reinterpret an order isomorphism as a Heyting homomorphism. -/
+/-- Reinterpret a bounded lattice homomorphism as a Heyting homomorphism. -/
 def toHeytingHom [BooleanAlgebra α] [BooleanAlgebra β] (f : BoundedLatticeHom α β) :
     HeytingHom α β := .ofClass f
 
@@ -584,7 +602,7 @@ def toHeytingHom [BooleanAlgebra α] [BooleanAlgebra β] (f : BoundedLatticeHom 
 lemma coe_toHeytingHom [BooleanAlgebra α] [BooleanAlgebra β] (f : BoundedLatticeHom α β) :
     ⇑f.toHeytingHom = f := rfl
 
-/-- Reinterpret an order isomorphism as a Heyting homomorphism. -/
+/-- Reinterpret a bounded lattice homomorphism as a Coheyting homomorphism. -/
 def toCoheytingHom [BooleanAlgebra α] [BooleanAlgebra β] (f : BoundedLatticeHom α β) :
     CoheytingHom α β := .ofClass f
 
@@ -592,7 +610,7 @@ def toCoheytingHom [BooleanAlgebra α] [BooleanAlgebra β] (f : BoundedLatticeHo
 lemma coe_toCoheytingHom [BooleanAlgebra α] [BooleanAlgebra β] (f : BoundedLatticeHom α β) :
     ⇑f.toCoheytingHom = f := rfl
 
-/-- Reinterpret an order isomorphism as a Heyting homomorphism. -/
+/-- Reinterpret a bounded lattice homomorphism as a Biheyting homomorphism. -/
 def toBiheytingHom [BooleanAlgebra α] [BooleanAlgebra β] (f : BoundedLatticeHom α β) :
     BiheytingHom α β := .ofClass f
 
