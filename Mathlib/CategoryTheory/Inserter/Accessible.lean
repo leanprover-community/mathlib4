@@ -833,7 +833,7 @@ def functor : Λ ⥤ CostructuredArrow (isCardinalPresentable K κ).ι E.obj whe
 /-- Given, `S : Seg κ Λ E` and `u < v`,
 this is the map `F (S.ξ u) ⟶ G (S.ξ v)` corresponding to `Sᵥ.ψᵤᵥ`
 (recall that `S.ξ u is `Sᵥ.ξ u` for all `u ≤ v`). -/
-def ψ (u v : Λ) (huv : u < v) :
+def ψ (u v : Λ) (huv : u < v := by valid) :
     F.obj (S.functor.obj u).left.obj ⟶ G.obj (S.functor.obj v).left.obj :=
   F.map (S.ξObjIso u v huv.le).hom.left.hom ≫
     (S.val (op _)).ψ u v huv le_rfl ≫
@@ -863,6 +863,13 @@ lemma t₂ (k₁ k₂ k₃ : Λ) (h₁₂ : k₁ < k₂) (h₂₃ : k₂ ≤ k�
     congr_ψ _ _ (congr($(S.property (homOfLE h₂₃ : k₂ ⟶ k₃).op)).symm) k₁ k₂,
     trunc, ← Functor.map_comp,
     ← Functor.map_comp_assoc, ξObjIso, functor]
+
+lemma sq₂ (j' k l m : Λ)
+    (hjk : j' < k := by valid) (hkm : k ≤ m := by valid)
+    (hjl : j' ≤ l := by valid) (hlm : l < m := by valid) :
+    F.map (S.functor.map (homOfLE hjl)).left.hom ≫ S.ψ l m =
+    S.ψ j' k ≫ G.map (S.functor.map (homOfLE hkm)).left.hom := by
+  rw [← S.t₂, ← S.t₁]
 
 /-- Given `S : Seg κ Λ E`, bundle `i ↦ (F (S.ξ i) ⟶ G (S.ξ (succ i)))` as
 a natural transformation. -/
@@ -1002,8 +1009,6 @@ lemma exists_seg_of_pentagon
     [LinearOrder Λ] [OrderBot Λ] [SuccOrder Λ] [NoMaxOrder Λ] [WellFoundedLT Λ]
     (hΛ : HasCardinalLT Λ κ) (E : Inserter F G) (S T : K)
     [IsCardinalPresentable S κ] [IsCardinalPresentable T κ]
-    [HasColimitsOfShape Λ K] [HasColimitsOfShape Λ L]
-    [PreservesColimitsOfShape Λ F] [PreservesColimitsOfShape Λ G]
     (σ : F.obj S ⟶ G.obj T)
     (u : S ⟶ T) (v : T ⟶ E.obj)
     (h : σ ≫ G.map v = F.map u ≫ F.map v ≫ E.hom) :
