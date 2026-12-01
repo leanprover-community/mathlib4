@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Measure.Haar.Unique
 public import Mathlib.MeasureTheory.Measure.Hausdorff
 
 import Mathlib.Geometry.Euclidean.Projection
+import Mathlib.MeasureTheory.Covering.Vitali
+import Mathlib.MeasureTheory.Measure.Haar.BrunnMinkowski
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 
@@ -25,11 +27,9 @@ It is characterized by the following properties:
 * Preserved through isometry, and specifically through affine subspace inclusion.
 
 Internally, this is defined as the `MeasureTheory.Measure.hausdorffMeasure` scaled by a factor.
-The factor is defined nonconstructively as the `MeasureTheory.Measure.addHaarScalarFactor` between
-the Hausdorff measure and the Lebesgue measure on a model Euclidean space.
-
-TODO: show the scaling factor equals to the ratio between the volume of `d`-dimensional
-`Metric.ball` with Euclidean metric and with sup metric.
+The factor is defined as the `MeasureTheory.Measure.addHaarScalarFactor` between the Hausdorff
+measure and the Lebesgue measure on a model Euclidean space, and equals the ratio between the
+volume of the `d`-dimensional unit Euclidean ball and the unit cube (`2 ^ d`).
 
 ## Main definitions
 
@@ -37,6 +37,13 @@ TODO: show the scaling factor equals to the ratio between the volume of `d`-dime
 
 ## Main statements
 
+* `MeasureTheory.Measure.addHaar_le_ediam_div_two_pow_mul_ball`: the **isodiametric inequality**
+  for an additive Haar measure on a finite-dimensional real normed space.
+* `MeasureTheory.hausdorffMeasure_ball_one`: in any finite-dimensional real normed space `E`,
+  `μH[Module.finrank ℝ E] (Metric.ball 0 1) = 2 ^ Module.finrank ℝ E`.
+* `MeasureTheory.Measure.addHaarScalarFactor_hausdorffMeasure_eq`: the scaling factor between
+  Lebesgue measure and `μH[d]` on `EuclideanSpace ℝ (Fin d)` equals the ratio between the volumes
+  of the Euclidean and sup-norm unit balls.
 * `EuclideanGeometry.measurePreserving_vaddConst`: `μHE[d]` on an affine space matches volume on the
   associated inner product space.
 * `AffineSubspace.euclideanHausdorffMeasure_coe_image`: `μHE[d]` is preserved through subspace
@@ -99,6 +106,220 @@ theorem MeasureTheory.Measure.addHaarScalarFactor_volume_hausdorffMeasure_ne_zer
   obtain h := isAddLeftInvariant_eq_smul (volume : Measure (EuclideanSpace ℝ (Fin d))) μH[d]
   obtain h := congr($h (parallelepiped (stdOrthonormalBasis ℝ (EuclideanSpace ℝ (Fin d)))))
   simp [OrthonormalBasis.volume_parallelepiped, h0] at h
+
+open Pointwise in
+/-- **Isodiametric inequality** for an additive Haar measure on a finite-dimensional real normed
+space `E`: any set `s` has measure at most `(ediam s / 2) ^ finrank ℝ E * μ (ball 0 1)`. -/
+theorem MeasureTheory.Measure.addHaar_le_ediam_div_two_pow_mul_ball {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E]
+    [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure] (s : Set E) :
+    μ s ≤ (Metric.ediam s / 2) ^ finrank ℝ E * μ (Metric.ball (0 : E) 1) := by
+  set d := finrank ℝ E
+  rcases s.eq_empty_or_nonempty with rfl | hs
+  · simp
+  rcases subsingleton_or_nontrivial E with hE | hE
+  · have hd : d = 0 := finrank_zero_of_subsingleton
+    rw [hd, pow_zero, one_mul]
+    exact measure_mono fun x _ ↦ by simp [Subsingleton.elim x 0]
+  by_cases htop : Metric.ediam s = ⊤
+  · have hpos : 0 < μ (Metric.ball (0 : E) 1) := Metric.measure_ball_pos μ 0 zero_lt_one
+    have hd : d ≠ 0 := finrank_pos.ne'
+    simp [htop, ENNReal.top_div_of_ne_top, ENNReal.top_pow hd, hpos.ne']
+  have hd_pos : (0 : ℝ) < d := Nat.cast_pos.mpr finrank_pos
+  have hd_inv : (0 : ℝ) < (d : ℝ)⁻¹ := inv_pos.mpr hd_pos
+  let K : Set E := closure s
+  have hK : K.Nonempty := hs.mono subset_closure
+  have hK_diam : Metric.ediam K = Metric.ediam s := Metric.ediam_closure s
+  have hsub : K + -K ⊆ Metric.closedBall (0 : E) (Metric.ediam s).toReal := by
+    rintro _ ⟨x, hx, y, hy, rfl⟩
+    change -y ∈ K at hy
+    dsimp only
+    rw [Metric.mem_closedBall, dist_zero_right, ← sub_neg_eq_add, ← dist_eq_norm, ← hK_diam]
+    exact Metric.dist_le_diam_of_mem (Metric.isBounded_iff_ediam_ne_top.mpr (hK_diam ▸ htop)) hx hy
+  have hbm : 2 * μ K ^ (d : ℝ)⁻¹ ≤
+      Metric.ediam s * μ (Metric.ball (0 : E) 1) ^ (d : ℝ)⁻¹ := by
+    calc
+      2 * μ K ^ (d : ℝ)⁻¹
+          = μ K ^ (d : ℝ)⁻¹ + μ (-K) ^ (d : ℝ)⁻¹ := by
+            rw [two_mul, measure_neg]
+      _ ≤ μ (K + -K) ^ (d : ℝ)⁻¹ :=
+            measure_rpow_add_measure_rpow_le μ hK hK.neg
+              isClosed_closure.measurableSet isClosed_closure.neg.measurableSet
+      _ ≤ μ (Metric.closedBall (0 : E) (Metric.ediam s).toReal) ^ (d : ℝ)⁻¹ := by
+            gcongr
+      _ = (ENNReal.ofReal ((Metric.ediam s).toReal ^ d) * μ (Metric.ball (0 : E) 1)) ^
+            (d : ℝ)⁻¹ := by
+            rw [Measure.addHaar_closedBall μ 0 ENNReal.toReal_nonneg]
+      _ = Metric.ediam s * μ (Metric.ball (0 : E) 1) ^ (d : ℝ)⁻¹ := by
+            rw [ENNReal.ofReal_pow ENNReal.toReal_nonneg, ENNReal.ofReal_toReal htop,
+              ENNReal.mul_rpow_of_nonneg _ _ hd_inv.le, ← ENNReal.rpow_natCast,
+              ← ENNReal.rpow_mul, mul_inv_cancel₀ hd_pos.ne', ENNReal.rpow_one]
+  have hpow := pow_le_pow_left' hbm d
+  rw [mul_pow, mul_pow, ← ENNReal.rpow_natCast (μ K ^ _), ← ENNReal.rpow_mul,
+    inv_mul_cancel₀ hd_pos.ne', ENNReal.rpow_one,
+    ← ENNReal.rpow_natCast (μ (Metric.ball _ _) ^ _), ← ENNReal.rpow_mul,
+    inv_mul_cancel₀ hd_pos.ne', ENNReal.rpow_one] at hpow
+  calc
+    μ s ≤ μ K := measure_mono subset_closure
+    _ = 2 ^ d * μ K / 2 ^ d := by
+          rw [mul_comm, ENNReal.mul_div_cancel_right (by positivity) (by finiteness)]
+    _ ≤ Metric.ediam s ^ d * μ (Metric.ball (0 : E) 1) / 2 ^ d := by gcongr
+    _ = (Metric.ediam s / 2) ^ d * μ (Metric.ball (0 : E) 1) := by
+          simp only [div_eq_mul_inv, mul_pow, ENNReal.inv_pow]
+          ring
+
+/-- In any finite-dimensional real normed space `E`, the `finrank ℝ E`-dimensional Hausdorff
+measure of the open unit ball is `2 ^ finrank ℝ E`. -/
+theorem MeasureTheory.hausdorffMeasure_ball_one {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] :
+    (μH[finrank ℝ E] : Measure E) (Metric.ball (0 : E) 1) = 2 ^ finrank ℝ E := by
+  let d := finrank ℝ E
+  let μ : Measure E := μH[d]
+  let U : Set E := Metric.ball 0 1
+  have hU_pos : 0 < μ U := Metric.measure_ball_pos μ 0 zero_lt_one
+  have hU_ne_top : μ U ≠ ⊤ := measure_ball_lt_top.ne
+  apply le_antisymm
+  · -- Upper bound via the Vitali covering theorem applied to `μH[d]` itself.
+    rw [show (μH[finrank ℝ E] : Measure E) U =
+        OuterMeasure.mkMetric (fun r => r ^ (d : ℝ)) U from by
+      rw [hausdorffMeasure, OuterMeasure.coe_mkMetric]]
+    simp only [OuterMeasure.mkMetric, OuterMeasure.mkMetric', OuterMeasure.iSup_apply]
+    refine iSup₂_le fun ε hε => ?_
+    let m_pre := OuterMeasure.mkMetric'.pre (fun t : Set E => Metric.ediam t ^ (d : ℝ)) ε
+    obtain ⟨δ, hδ_pos, hδ_le⟩ : ∃ δ : ℝ, 0 < δ ∧ 2 * ENNReal.ofReal δ ≤ ε :=
+      if htop : ε = ⊤ then ⟨1, zero_lt_one, by simp [htop]⟩
+      else ⟨ε.toReal / 2, div_pos (ENNReal.toReal_pos hε.ne' htop) zero_lt_two, by
+        rw [← ENNReal.ofReal_ofNat, ← ENNReal.ofReal_mul zero_le_two,
+          mul_div_cancel₀ _ two_ne_zero, ENNReal.ofReal_toReal htop]⟩
+    have hscale (x : E) {r : ℝ} (hr : 0 ≤ r) :
+        μ (Metric.closedBall x (3 * r)) ≤ (3 : NNReal) ^ d * μ (Metric.closedBall x r) := by
+      rw [Measure.addHaar_closedBall_mul μ x zero_le_three hr,
+        Measure.addHaar_closedBall_center μ x]
+      simp [ENNReal.ofReal_pow zero_le_three, d]
+    let v : VitaliFamily μ := Vitali.vitaliFamily μ ((3 : NNReal) ^ d) fun x =>
+      Filter.Eventually.frequently <| by
+        filter_upwards [self_mem_nhdsWithin] with r hr using hscale x hr.le
+    let f : E → Set (Set E) := fun x =>
+      {s | ∃ r > 0, r ≤ δ ∧ s = Metric.closedBall x r ∧ s ⊆ U}
+    have hf : v.FineSubfamilyOn f U := by
+      intro x hx η hη
+      obtain ⟨r₀, hr₀_pos, hr₀_sub⟩ := Metric.mem_nhds_iff.mp (Metric.isOpen_ball.mem_nhds hx)
+      let r : ℝ := min (min (r₀ / 2) η) δ
+      have hr_pos : 0 < r := lt_min (lt_min (half_pos hr₀_pos) hη) hδ_pos
+      have hr_lt_r₀ : r < r₀ :=
+        ((min_le_left _ _).trans (min_le_left _ _)).trans_lt (half_lt_self hr₀_pos)
+      exact ⟨Metric.closedBall x r,
+        ⟨⟨Metric.isClosed_closedBall,
+            (Metric.nonempty_ball.mpr hr_pos).mono Metric.ball_subset_interior_closedBall,
+            r, Set.Subset.rfl, hscale x hr_pos.le⟩,
+          r, hr_pos, min_le_right _ _, rfl,
+          (Metric.closedBall_subset_ball hr_lt_r₀).trans hr₀_sub⟩,
+        Metric.closedBall_subset_closedBall ((min_le_left _ _).trans (min_le_right _ _))⟩
+    have hm_le : m_pre ≤ μ.toOuterMeasure := by
+      rw [show μ.toOuterMeasure = OuterMeasure.mkMetric (fun r => r ^ (d : ℝ)) from
+        Measure.mkMetric_toOuterMeasure _]
+      exact le_iSup₂ (f := fun r (_ : 0 < r) =>
+        OuterMeasure.mkMetric'.pre (fun t : Set E => Metric.ediam t ^ (d : ℝ)) r) ε hε
+    have hnull : m_pre (U \ ⋃ p ∈ hf.index, hf.covering p) = 0 :=
+      le_antisymm ((hm_le _).trans_eq hf.measure_sdiff_biUnion) bot_le
+    have hterm : ∀ p : hf.index, m_pre (hf.covering p) ≤ (2 ^ d / μ U) * μ (hf.covering p) := by
+      intro ⟨p, hp⟩
+      rcases hf.covering_mem hp with ⟨r, hr_pos, hr_le_δ, hBp_eq, _⟩
+      have hdiam_le : Metric.ediam (hf.covering p) ≤ 2 * ENNReal.ofReal r :=
+        hBp_eq ▸ Metric.ediam_closedBall_le
+      calc
+        m_pre (hf.covering p)
+            ≤ Metric.ediam (hf.covering p) ^ (d : ℝ) :=
+              OuterMeasure.mkMetric'.pre_le <| hdiam_le.trans
+                ((by gcongr : 2 * ENNReal.ofReal r ≤ 2 * ENNReal.ofReal δ).trans hδ_le)
+        _ = Metric.ediam (hf.covering p) ^ d := ENNReal.rpow_natCast _ d
+        _ ≤ (2 * ENNReal.ofReal r) ^ d := pow_le_pow_left' hdiam_le d
+        _ = 2 ^ d * ENNReal.ofReal (r ^ d) := by rw [mul_pow, ENNReal.ofReal_pow hr_pos.le]
+        _ = (2 ^ d / μ U) * (ENNReal.ofReal (r ^ d) * μ U) := by
+              rw [mul_comm (ENNReal.ofReal _), ← mul_assoc,
+                ENNReal.div_mul_cancel hU_pos.ne' hU_ne_top]
+        _ = (2 ^ d / μ U) * μ (hf.covering p) := by
+              rw [hBp_eq, Measure.addHaar_closedBall μ p.1 hr_pos.le]
+    have : Countable hf.index := hf.index_countable.to_subtype
+    have hunion_sub : (⋃ p ∈ hf.index, hf.covering p) ⊆ U :=
+      Set.iUnion₂_subset fun _ hp => let ⟨_, _, _, _, hsub⟩ := hf.covering_mem hp; hsub
+    calc
+      m_pre U
+          ≤ m_pre ((U \ ⋃ p ∈ hf.index, hf.covering p) ∪ ⋃ p ∈ hf.index, hf.covering p) :=
+            m_pre.mono (by simp)
+      _ ≤ m_pre (U \ ⋃ p ∈ hf.index, hf.covering p) + m_pre (⋃ p ∈ hf.index, hf.covering p) :=
+            measure_union_le _ _
+      _ = m_pre (⋃ p : hf.index, hf.covering p) := by
+            rw [hnull, zero_add, Set.biUnion_eq_iUnion]
+      _ ≤ ∑' p : hf.index, m_pre (hf.covering p) := measure_iUnion_le _
+      _ ≤ ∑' p : hf.index, (2 ^ d / μ U) * μ (hf.covering p) := tsum_le_tsum hterm
+      _ = (2 ^ d / μ U) * μ (⋃ p ∈ hf.index, hf.covering p) := by
+            rw [ENNReal.tsum_mul_left,
+              measure_biUnion hf.index_countable hf.covering_disjoint
+                fun _ hp => hf.measurableSet_u hp]
+      _ ≤ (2 ^ d / μ U) * μ U := by gcongr
+      _ = 2 ^ d := ENNReal.div_mul_cancel hU_pos.ne' hU_ne_top
+  · -- Lower bound via the isodiametric inequality.
+    have hle : (2 ^ d / μ U) • μ ≤ (μH[d] : Measure E) := by
+      refine le_hausdorffMeasure (d : ℝ) _ ⊤ ENNReal.zero_lt_top fun s _ => ?_
+      rw [smul_apply, smul_eq_mul, ENNReal.rpow_natCast]
+      have hiso := Measure.addHaar_le_ediam_div_two_pow_mul_ball μ s
+      calc
+        (2 ^ d / μ U) * μ s
+            ≤ (2 ^ d / μ U) * ((Metric.ediam s / 2) ^ d * μ U) := by gcongr
+        _ = 2 ^ d * (Metric.ediam s / 2) ^ d := by
+              rw [mul_comm ((Metric.ediam s / 2) ^ d), ← mul_assoc,
+                ENNReal.div_mul_cancel hU_pos.ne' hU_ne_top]
+        _ = Metric.ediam s ^ d := by
+              rw [← mul_pow, mul_comm 2, ENNReal.div_mul_cancel (by positivity) (by finiteness)]
+    have heval := Measure.le_iff'.mp hle U
+    rw [smul_apply, smul_eq_mul, ENNReal.div_mul_cancel hU_pos.ne' hU_ne_top] at heval
+    exact heval
+
+/-- In any finite-dimensional real normed space `E`, the `finrank ℝ E`-dimensional Hausdorff
+measure of a closed ball of radius `r ≥ 0` is `(2 * r) ^ finrank ℝ E`. -/
+theorem MeasureTheory.hausdorffMeasure_closedBall {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+    (x : E) {r : ℝ} (hr : 0 ≤ r) :
+    (μH[finrank ℝ E] : Measure E) (Metric.closedBall x r) =
+      ENNReal.ofReal (2 * r) ^ finrank ℝ E := by
+  rw [Measure.addHaar_closedBall _ x hr, hausdorffMeasure_ball_one, ENNReal.ofReal_pow hr,
+    ← mul_pow, mul_comm, ← ENNReal.ofReal_ofNat, ← ENNReal.ofReal_mul zero_le_two]
+
+/-- In any finite-dimensional real normed space `E`, the `finrank ℝ E`-dimensional Hausdorff
+measure of an open ball of positive radius `r` is `(2 * r) ^ finrank ℝ E`. -/
+theorem MeasureTheory.hausdorffMeasure_ball_of_pos {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+    (x : E) {r : ℝ} (hr : 0 < r) :
+    (μH[finrank ℝ E] : Measure E) (Metric.ball x r) =
+      ENNReal.ofReal (2 * r) ^ finrank ℝ E := by
+  rw [Measure.addHaar_ball_of_pos _ x hr, hausdorffMeasure_ball_one, ENNReal.ofReal_pow hr.le,
+    ← mul_pow, mul_comm, ← ENNReal.ofReal_ofNat, ← ENNReal.ofReal_mul zero_le_two]
+
+/-- In any finite-dimensional real normed space `E`, the Haar scalar factor between an additive
+Haar measure `μ` and `μH[finrank ℝ E]` is `μ (Metric.ball 0 1) / 2 ^ finrank ℝ E`. -/
+theorem MeasureTheory.Measure.addHaarScalarFactor_hausdorffMeasure_eq_div
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure] :
+    (addHaarScalarFactor μ (μH[finrank ℝ E] : Measure E) : ENNReal) =
+      μ (Metric.ball (0 : E) 1) / 2 ^ finrank ℝ E := by
+  have h := congr($(isAddLeftInvariant_eq_smul μ (μH[finrank ℝ E] : Measure E))
+    (Metric.ball (0 : E) 1))
+  rw [smul_apply, ENNReal.smul_def, smul_eq_mul, hausdorffMeasure_ball_one] at h
+  rw [h, ENNReal.mul_div_cancel_right (by positivity) (by finiteness)]
+
+/-- The scaling factor between Lebesgue measure and `μH[d]` on `EuclideanSpace ℝ (Fin d)` equals
+the ratio between the volume of the `d`-dimensional `Metric.ball` with Euclidean metric and with
+sup metric (i.e. a cube), or explicitly `π ^ (d / 2) / (2 ^ d * Γ (d / 2 + 1))`. -/
+theorem MeasureTheory.Measure.addHaarScalarFactor_hausdorffMeasure_eq (d : ℕ) :
+    addHaarScalarFactor (volume : Measure (EuclideanSpace ℝ (Fin d))) μH[d] =
+      volume (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) 1) /
+        volume (Metric.ball (0 : Fin d → ℝ) 1) := by
+  have h := addHaarScalarFactor_hausdorffMeasure_eq_div
+    (volume : Measure (EuclideanSpace ℝ (Fin d)))
+  simp only [finrank_euclideanSpace_fin] at h
+  rw [h, Real.volume_pi_ball _ zero_lt_one, Fintype.card_fin, mul_one,
+    ENNReal.ofReal_pow zero_le_two, ENNReal.ofReal_ofNat]
 
 set_option backward.isDefEq.respectTransparency false in -- needed by `ENNReal.smul_def`
 instance MeasureTheory.isAddHaarMeasure_euclideanHausdorffMeasure {E : Type*}
