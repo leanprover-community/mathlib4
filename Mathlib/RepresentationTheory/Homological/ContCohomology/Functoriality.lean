@@ -281,8 +281,8 @@ lemma resNatTrans_comp_app (φ : H →ₜ* G) (ψ : K →ₜ* H) (X : TopRep k G
 /-- The map `Hⁿ(G, X) ⟶ Hⁿ(H, Y)` on continuous cohomology induced by a continuous group
 homomorphism `φ : H →ₜ* G` and a morphism of topological `H`-representations
 `f : res φ X ⟶ Y`.
-It is the composition of the restriction map `(resNatTrans k φ n).app X`
-and the coefficient map `(HₜFunct k H n).map f`. -/
+The name refers to the fact that this map is the composition of the restriction map
+`(resNatTrans k φ n).app X` and the coefficient map `(HₜFunct k H n).map f`. -/
 -- TODO : bring the names of the analogous maps for `groupCohomology` in line with this.
 noncomputable def resMap (φ : H →ₜ* G) (f : res φ.toMonoidHom X ⟶ Y) (n : ℕ) :
     Hₜ n X ⟶ Hₜ n Y :=
@@ -310,5 +310,10 @@ lemma resMap_comp (φ : H →ₜ* G) (ψ : K →ₜ* H)
   erw [map_comp, resNatTrans_comp_app]
   rw [Category.assoc, ←Category.assoc ((HₜFunct k H n).map f), NatTrans.naturality]
   apply Category.assoc
+
+@[deprecated (since := "2026-11-20")] alias map := resMap
+@[deprecated (since := "2026-11-20")] alias map_id := resMap_id
+@[deprecated (since := "2026-11-20")] alias map_comp := resMap_comp
+@[deprecated (since := "2026-11-20")] alias map_comp_assoc := resMap_comp_assoc
 
 end ContinuousCohomology
