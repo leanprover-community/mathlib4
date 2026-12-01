@@ -88,7 +88,8 @@ alias contMDiffWithinAt_continuousAlternatingMap_bundle :=
 theorem contMDiffAt_continuousAlternatingMap_bundle_iff (f : M → AE₁E₂) {x₀ : M} :
     CMDiffAt n f x₀ ↔
       CMDiffAt n (fun x ↦ (f x).proj) x₀ ∧
-        CMDiffAt n (fun x ↦ inCoordinates F₁ F₂ (f x₀).proj (f x).proj (f x₀).proj (f x).proj (f x).snd) x₀ :=
+        CMDiffAt n (fun x ↦
+          inCoordinates F₁ F₂ (f x₀).proj (f x).proj (f x₀).proj (f x).proj (f x).snd) x₀ :=
   contMDiffAt_totalSpace_iff
 
 @[deprecated (since := "2026-11-03")]
@@ -116,14 +117,14 @@ theorem mdifferentiableWithinAt_continuousAlternatingMap_bundle_iff
         MDiffAt[s]
           (fun x ↦
             inCoordinates F₁ F₂ (f x₀).proj (f x).proj (f x₀).proj (f x).proj (f x).snd) x₀ :=
-  mdifferentiableWithinAt_totalSpace_iff_iff IB ..
+  mdifferentiableWithinAt_totalSpace_iff IB ..
 
 theorem mdifferentiableAt_continuousAlternatingMap_bundle_iff (f : M → AE₁E₂) {x₀ : M} :
     MDiffAt f x₀ ↔
       MDiffAt (fun x ↦ (f x).proj) x₀ ∧
         MDiffAt (fun x ↦
           inCoordinates F₁ F₂ (f x₀).proj (f x).proj (f x₀).proj (f x).proj (f x).snd) x₀ :=
-  mdifferentiableAt_totalSpace_iff_iff ..
+  mdifferentiableAt_totalSpace_iff ..
 
 @[deprecated (since := "2026-11-03")]
 alias mdifferentiableAt_continuousAlternatingMap_bundle :=
