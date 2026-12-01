@@ -1352,7 +1352,7 @@ lemma toLp_of_ne_zero (f : 𝓢(E, F)) {p : ℝ≥0∞} (hp : p ≠ 0)
     {μ : Measure E} [hμ : μ.HasTemperateGrowth] :
     f.toLp p μ = (f.memLp p hp μ).toLp := by simp [toLp, hp]
 
-theorem norm_toLp {f : 𝓢(E, F)} {p : ℝ≥0∞} (hp : p ≠ 0)
+theorem norm_toLp {f : 𝓢(E, F)} {p : ℝ≥0∞}
     {μ : Measure E} [hμ : μ.HasTemperateGrowth] :
     ‖f.toLp p μ‖ = ENNReal.toReal (eLpNorm f p μ) := by
   rw [Lp.norm_def, eLpNorm_congr_ae (coeFn_toLp f hp μ)]

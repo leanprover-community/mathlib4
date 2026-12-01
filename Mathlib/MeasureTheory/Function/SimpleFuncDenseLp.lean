@@ -344,7 +344,7 @@ theorem memLp_iff {f : α →ₛ E} (hp_ne_top : p ≠ ∞) :
   ⟨fun h => measure_preimage_lt_top_of_memLp hp_ne_top f h, fun h =>
     memLp_of_finite_measure_preimage p h⟩
 
-@[deprecated (since := "2026-11-18")] alias memLp_zero := memLp_iff
+@[deprecated +typeChanged (since := "2026-11-18")] alias memLp_zero := memLp_iff
 
 theorem integrable_iff {f : α →ₛ E} : Integrable f μ ↔ ∀ y, y ≠ 0 → μ (f ⁻¹' {y}) < ∞ :=
   memLp_one_iff_integrable.symm.trans <| memLp_iff ENNReal.coe_ne_top
@@ -645,7 +645,7 @@ theorem toSimpleFunc_indicatorConst {s : Set α} (hs : MeasurableSet s) (hμs : 
       (SimpleFunc.const _ c).piecewise s hs (SimpleFunc.const _ 0) :=
   Lp.simpleFunc.toSimpleFunc_toLp _ _
 
-/-- To prove something for an arbitrary `Lp` simple function, with `0 < p < ∞`, it suffices to show
+/-- To prove something for an arbitrary `Lp` simple function, with `p < ∞`, it suffices to show
 that the property holds for (multiples of) characteristic functions of finite-measure measurable
 sets and is closed under addition (of functions with disjoint support). -/
 @[elab_as_elim]

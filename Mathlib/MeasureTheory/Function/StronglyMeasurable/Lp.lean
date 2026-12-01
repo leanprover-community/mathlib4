@@ -10,13 +10,13 @@ public import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 /-!
 # Finitely strongly measurable functions in `Lp`
 
-Functions in `Lp` for `0 < p < ∞` are finitely strongly measurable.
+Functions in `Lp` for `p < ∞` are finitely strongly measurable.
 
 ## Main statements
 
-* `MemLp.aefinStronglyMeasurable`: if `MemLp f p μ` with `0 < p < ∞`, then
+* `MemLp.aefinStronglyMeasurable`: if `MemLp f p μ` with `p < ∞`, then
   `AEFinStronglyMeasurable f μ`.
-* `Lp.finStronglyMeasurable`: for `0 < p < ∞`, `Lp` functions are finitely strongly measurable.
+* `Lp.finStronglyMeasurable`: for `p < ∞`, `Lp` functions are finitely strongly measurable.
 
 ## References
 
