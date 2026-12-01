@@ -107,7 +107,8 @@ theorem gelfandRadiusNormAux_map (f : F) (x : L) :
   gelfandRadiusNormAux_algebraMap K M x
 
 variable {K L} in
-theorem IsPowMul.le_gelfandRadiusNormAux {f : AlgebraNorm K L} (hf : IsPowMul f) (x : L) :
+theorem IsPowMul.le_gelfandRadiusNormAux {F : Type*} [FunLike F L ℝ] [SeminormClass F K L]
+    {f : F} (hf : IsPowMul f) (x : L) :
     f x ≤ gelfandRadiusNormAux K L x := by
   let b := Module.finBasis K L
   let C := ‖⇑(b.repr 1)‖ * ∑ i, f (b i)
@@ -117,8 +118,10 @@ theorem IsPowMul.le_gelfandRadiusNormAux {f : AlgebraNorm K L} (hf : IsPowMul f)
     simp_rw [map_smul_eq_mul]
     grw [norm_le_pi_norm, ← Finset.mul_sum, ← Algebra.leftMulMatrix_mulVec_repr,
       Matrix.linfty_opNorm_mulVec, mul_assoc, mul_comm]
-  refine le_gelfandRadius_of_bound _ (C := C) fun n ↦ ?_
-  grw [← hf.map_pow, hC, map_pow]
+  refine le_gelfandRadius_of_bound _ (C := max C 1) fun n ↦ ?_
+  by_cases! hn : n = 0
+  · simp [hn]
+  · grw [← hf x hn.pos, hC, map_pow, le_max_left C 1]
 
 end
 
@@ -310,12 +313,12 @@ theorem isPowMul_gelfandRadiusNorm : IsPowMul (gelfandRadiusNorm K L) := by
     exact hx.of_pow hk
 
 variable {K L} in
-theorem IsPowMul.le_gelfandRadiusNorm {f : AlgebraNorm K L} (hf : IsPowMul f) {x : L}
-    (hx : IsIntegral K x) : f x ≤ gelfandRadiusNorm K L x := by
+theorem IsPowMul.le_gelfandRadiusNorm {F : Type*} [FunLike F L ℝ] [SeminormClass F K L]
+    {f : F} (hf : IsPowMul f) {x : L} (hx : IsIntegral K x) : f x ≤ gelfandRadiusNorm K L x := by
   have : FiniteDimensional K K⟮x⟯ := adjoin.finiteDimensional hx
   rw [hx.gelfandRadiusNorm_eq]
-  let g : AlgebraNorm K K⟮x⟯ := f.restriction K⟮x⟯.toSubalgebra
-  have hg : IsPowMul g := hf.restriction K⟮x⟯.toSubalgebra
+  let g := (Seminorm.ofClass f).comp K⟮x⟯.val.toLinearMap
+  have hg : IsPowMul g := hf.comp (.ofHom K⟮x⟯.val)
   exact hg.le_gelfandRadiusNormAux (AdjoinSimple.gen K x)
 
 end gelfandRadiusNorm
@@ -369,8 +372,8 @@ theorem isPowMul_gelfandRadiusAlgNorm : IsPowMul (gelfandRadiusAlgNorm K L) :=
   isPowMul_gelfandRadiusNorm K L
 
 variable {K L} in
-theorem IsPowMul.le_gelfandRadiusAlgNorm {f : AlgebraNorm K L} (hf : IsPowMul f) (x : L) :
-    f x ≤ gelfandRadiusAlgNorm K L x :=
+theorem IsPowMul.le_gelfandRadiusAlgNorm {F : Type*} [FunLike F L ℝ] [SeminormClass F K L]
+    {f : F} (hf : IsPowMul f) (x : L) : f x ≤ gelfandRadiusAlgNorm K L x :=
   hf.le_gelfandRadiusNorm (Algebra.IsIntegral.isIntegral x)
 
 end gelfandRadiusAlgNorm
