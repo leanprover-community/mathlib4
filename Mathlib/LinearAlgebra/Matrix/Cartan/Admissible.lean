@@ -95,12 +95,12 @@ include hM
 
 lemma four_mul_cartanGram_sq {i j : ι} (h : i ≠ j) :
     4 * cartanGram M i j ^ 2 = ((M i j * M j i : ℤ) : ℝ) := by
-  have : (0 : ℝ) ≤ ((M i j * M j i : ℤ) : ℝ) := by exact_mod_cast hM.mul_nonneg_of_ne h
+  have : (0 : ℝ) ≤ ((M i j * M j i : ℤ) : ℝ) := by exact_mod_cast hM.mul_nonneg_of_ne i j
   rw [cartanGram_apply_of_ne _ h, div_pow, neg_sq, Real.sq_sqrt this]
   ring
 
 lemma cartanGram_eq_zero_iff {i j : ι} (h : i ≠ j) : cartanGram M i j = 0 ↔ M i j = 0 := by
-  have h₀ : (0 : ℝ) ≤ ((M i j * M j i : ℤ) : ℝ) := by exact_mod_cast hM.mul_nonneg_of_ne h
+  have h₀ : (0 : ℝ) ≤ ((M i j * M j i : ℤ) : ℝ) := by exact_mod_cast hM.mul_nonneg_of_ne i j
   rw [cartanGram_apply_of_ne _ h, div_eq_zero_iff, neg_eq_zero, Real.sqrt_eq_zero h₀]
   simp [hM.zero_comm i j]
 
@@ -133,7 +133,7 @@ theorem isAdmissible_cartanGram : (cartanGram M).IsAdmissible := by
         have := hM.offDiag_nonpos i j hij
         exact_mod_cast mul_nonpos_of_nonneg_of_nonpos (hd i).le this
       have hroot : √((M i j * M j i : ℤ) : ℝ) = -(d i * M i j) / √(d i * d j) := by
-        rw [Real.sqrt_eq_iff_mul_self_eq (by exact_mod_cast hM.mul_nonneg_of_ne hij)
+        rw [Real.sqrt_eq_iff_mul_self_eq (by exact_mod_cast hM.mul_nonneg_of_ne i j)
           (div_nonneg (by linarith) (Real.sqrt_nonneg _)), div_mul_div_comm,
           Real.mul_self_sqrt (by positivity), neg_mul_neg]
         have : (d i * M i j : ℝ) * (d i * M i j) = (d i * M i j) * (d j * M j i) := by
@@ -149,7 +149,7 @@ theorem isAdmissible_cartanGram : (cartanGram M).IsAdmissible := by
   · refine ⟨(M i j * M j i).toNat, ?_, ?_⟩
     · have := hM.mul_lt_four h; lia
     · rw [hM.four_mul_cartanGram_sq h]
-      exact_mod_cast (Int.toNat_of_nonneg (hM.mul_nonneg_of_ne h)).symm
+      exact_mod_cast (Int.toNat_of_nonneg (hM.mul_nonneg_of_ne i j)).symm
 
 end IsFiniteCartan
 
