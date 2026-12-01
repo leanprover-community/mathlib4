@@ -19,7 +19,6 @@ This defines `BoolAlg`, the category of Boolean algebras.
 
 @[expose] public section
 
-
 open OrderDual Opposite Set
 
 universe u
@@ -86,13 +85,10 @@ initialize_simps_projections Hom (hom' → hom)
 The results below duplicate the `ConcreteCategory` simp lemmas, but we can keep them for `dsimp`.
 -/
 
-@[simp]
 lemma coe_id {X : BoolAlg} : (𝟙 X : X → X) = id := rfl
 
-@[simp]
 lemma coe_comp {X Y Z : BoolAlg} {f : X ⟶ Y} {g : Y ⟶ Z} : (f ≫ g : X → Z) = g ∘ f := rfl
 
-@[simp]
 lemma forget_map {X Y : BoolAlg} (f : X ⟶ Y) :
     (forget BoolAlg).map f = (f : _ → _) := rfl
 
@@ -167,12 +163,10 @@ instance hasForgetToBddDistLat : HasForget₂ BoolAlg BddDistLat where
 
 section
 
-attribute [local instance] BoundedLatticeHomClass.toBiheytingHomClass
-
 @[simps]
 instance hasForgetToHeytAlg : HasForget₂ BoolAlg HeytAlg where
   forget₂.obj X := ↧X
-  forget₂.map {X Y} f := HeytAlg.ofHom f.hom
+  forget₂.map {X Y} f := HeytAlg.ofHom f.hom.toHeytingHom
 
 end
 

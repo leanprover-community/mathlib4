@@ -12,6 +12,7 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Fiber
 # Residue field of primes in polynomial algebras
 
 ## Main results
+
 - `Polynomial.residueFieldMapCAlgEquiv`: `κ(I[X]) ≃ₐ[κ(I)] κ(I)(X)`
 - `Polynomial.fiberEquivQuotient`: `κ(p) ⊗[R] (R[X] ⧸ I) = κ(p)[X] / I`
 -/
@@ -26,7 +27,6 @@ variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 variable (I : Ideal R) [I.IsPrime] (J : Ideal R[X]) [J.IsPrime] [J.LiesOver I]
   [Algebra (Localization.AtPrime I) (Localization.AtPrime J)]
   [IsScalarTower R (Localization.AtPrime I) (Localization.AtPrime J)]
-
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- `κ(I[X]) ≃ₐ[κ(I)] κ(I)(X)`. -/

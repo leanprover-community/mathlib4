@@ -24,7 +24,7 @@ public import Mathlib.Data.List.GetD
   as a finitely supported function, is equal to the sum of `Finsupp.single` produced by mapping over
   `List.enum l`.
 
-## Implementation details
+## Implementation notes
 
 The functions defined here rely on a decidability predicate that each element in the list
 can be decidably determined to be not equal to zero or that one can decide one is out of the
@@ -120,7 +120,6 @@ theorem toFinsupp_concat_eq_toFinsupp_add_single {R : Type*} [AddZeroClass R] (x
     toFinsupp (xs ++ [x]) = toFinsupp xs + Finsupp.single xs.length x := by
   classical rw [toFinsupp_append, toFinsupp_singleton, Finsupp.embDomain_single,
     addLeftEmbedding_apply, add_zero]
-
 
 theorem toFinsupp_eq_sum_mapIdx_single {R : Type*} [AddMonoid R] (l : List R)
     [DecidablePred (getD l · 0 ≠ 0)] :

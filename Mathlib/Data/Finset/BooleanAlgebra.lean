@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Finset.Basic
 public import Mathlib.Data.Finset.Image
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `Finset`s are a Boolean algebra
 
@@ -225,7 +228,6 @@ end BooleanAlgebra
 -- @[simp] --Note this would loop with `Finset.univ_unique`
 lemma singleton_eq_univ [Subsingleton α] (a : α) : ({a} : Finset α) = univ := by
   ext b; simp [Subsingleton.elim a b]
-
 
 theorem map_univ_of_surjective [Fintype β] {f : β ↪ α} (hf : Surjective f) : univ.map f = univ :=
   eq_univ_of_forall <| hf.forall.2 fun _ => mem_map_of_mem _ <| mem_univ _

@@ -33,7 +33,7 @@ the group theory library.
 
 periodic group, aperiodic group, torsion subgroup, torsion abelian group
 
-## Future work
+## TODO
 
 * generalize to π-torsion(-free) groups for a set of primes π
 * free, free solvable and free abelian groups are torsion free
@@ -42,7 +42,6 @@ periodic group, aperiodic group, torsion subgroup, torsion abelian group
 -/
 
 @[expose] public section
-
 
 variable {G H : Type*}
 
