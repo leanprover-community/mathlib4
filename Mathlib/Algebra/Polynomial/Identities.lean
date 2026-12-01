@@ -19,20 +19,11 @@ set_option doc.verso.suggestions false
 The main theorem is `Polynomial.binom_expansion`.
 -/
 
-@[expose] public section
-
-noncomputable section
+public noncomputable section
 
 namespace Polynomial
 
-universe u v w x y z
-
-variable {R : Type u} {ι : Type x} {k : Type y} {A : Type z} {a : R}
-  {n : ℕ}
-
-section Identities
-
-variable [CommRing R]
+variable {R : Type*} {a : R} [CommRing R]
 
 /-- A polynomial `f` evaluated at `x + y` can be expressed as
 the evaluation of `f` at `x`, plus `y` times the (polynomial) derivative of `f` at `x`,
@@ -60,11 +51,9 @@ theorem eval_sub_factor (f : R[X]) (x y : R) : ∃ z, f.eval x - f.eval y = z * 
   congr with i
   rw [mul_assoc, geom_sum₂_mul x y _, mul_sub]
 
-end Identities
-
 end Polynomial
 
-@[deprecated add_pow_expansion (since := "2026-09-10")]
+@[deprecated add_pow_expansion (since := "2026-11-30")]
 alias Polynomial.powAddExpansion := add_pow_expansion
 
 @[deprecated Polynomial.binom_expansion (since := "2026-11-30")]
@@ -74,5 +63,5 @@ alias Polynomial.binomExpansion := Polynomial.binom_expansion
 alias Polynomial.evalSubFactor := Polynomial.eval_sub_factor
 
 set_option linter.deprecated.deprecatedTarget false in
-@[deprecated "Use `geom_sum₂_mul` instead." (since := "2026-09-10")]
+@[deprecated "Use `geom_sum₂_mul` instead." (since := "2026-11-30")]
 alias Polynomial.powSubPowFactor := powSubPowFactor
