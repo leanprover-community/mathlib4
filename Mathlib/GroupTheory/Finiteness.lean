@@ -452,6 +452,31 @@ instance (g : G) : IsMulFG (Subgroup.zpowers g) := by
 
 end Subgroup
 
+section Extension
+
+variable {G : Type*} [Group G]
+
+open Subgroup MonoidHom in
+/-- If `G' → G → G'' → 1` is exact and `G'` and `G''` are finitely generated, then so is `G`.
+Of the exactness at `G`, only `g.ker ≤ f.range` is needed. -/
+@[to_additive /-- If `G' → G → G'' → 0` is exact and `G'` and `G''` are finitely generated, then
+so is `G`. Of the exactness at `G`, only `g.ker ≤ f.range` is needed. -/]
+theorem IsMulFG.of_ker_le_range {G' G'' : Type*} [Group G'] [Group G''] (f : G' →* G) (g : G →* G'')
+    (hfg : g.ker ≤ f.range) (hg : Function.Surjective g) [IsMulFG G'] [IsMulFG G''] :
+    IsMulFG G := by
+  obtain ⟨t, ht⟩ := Group.exists_of_isMulFG G''
+  have : Codisjoint (closure <| Function.surjInv hg '' t) f.range := by
+    refine .mono_right hfg (map_eq_range_iff.mp ?_)
+    simp [map_closure, Set.image_image, Function.surjInv_eq hg, ht, range_eq_top.mpr hg]
+  exact isMulFG_top_iff.mp (this.eq_top ▸ inferInstance)
+
+@[to_additive]
+theorem IsMulFG.of_subgroup_quotient (H : Subgroup G) [H.Normal] [IsMulFG H] [IsMulFG (G ⧸ H)] :
+    IsMulFG G :=
+  .of_ker_le_range H.subtype (QuotientGroup.mk' H) (by simp) (QuotientGroup.mk'_surjective H)
+
+end Extension
+
 end
 
 /-! ### Monoids and submonoids -/
