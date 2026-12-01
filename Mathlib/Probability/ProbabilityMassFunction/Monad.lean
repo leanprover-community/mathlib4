@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monad Operations for Probability Mass Functions
 
@@ -18,11 +21,9 @@ and then sampling from `pb a : PMF β` to get a final result `b : β`.
 
 `bindOnSupport` generalizes `bind` to allow binding to a partial function,
 so that the second argument only needs to be defined on the support of the first argument.
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

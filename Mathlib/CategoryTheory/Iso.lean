@@ -245,28 +245,26 @@ to_dual_for IsIso.mk := ⟨by simpa only [and_comm] using out⟩
 /-- The inverse of a morphism `f` when we have `[IsIso f]`. -/
 @[to_dual self, no_expose]
 noncomputable def inv (f : X ⟶ Y) [I : IsIso f] : Y ⟶ X :=
-  Classical.choose I.1
+  Classical.choose I.out
 
 attribute [to_dual self] inv.congr_simp
 
 namespace IsIso
 
 theorem hom_inv_id (f : X ⟶ Y) [I : IsIso f] : f ≫ inv f = 𝟙 X :=
-  (Classical.choose_spec I.1).left
+  (Classical.choose_spec I.out).left
 
 @[to_dual existing (attr := reassoc (attr := simp), map, grind =) hom_inv_id]
 theorem inv_hom_id (f : X ⟶ Y) [I : IsIso f] : inv f ≫ f = 𝟙 Y :=
-  (Classical.choose_spec I.1).right
+  (Classical.choose_spec I.out).right
 
 attribute [reassoc] hom_inv_id_map inv_hom_id_map
 
 end IsIso
 
+@[to_dual isIso_inv]
 instance Iso.isIso_hom (e : X ≅ Y) : IsIso e.hom :=
   ⟨e.inv, by simp only [hom_inv_id], by simp⟩
-
-@[to_dual existing isIso_hom]
-instance Iso.isIso_inv (e : X ≅ Y) : IsIso e.inv := e.symm.isIso_hom
 
 open IsIso
 
@@ -418,7 +416,6 @@ In the longer term, it might be worth exploring making `mono` and `epi` structur
 rather than typeclasses, with coercions back to `X ⟶ Y`.
 Presumably we could write `X ↪ Y` and `X ↠ Y`.
 -/
-
 
 @[to_dual (attr := simp) (reorder := f g' g) cancel_iso_inv_right]
 theorem cancel_iso_hom_left {X Y Z : C} (f : X ≅ Y) (g g' : Y ⟶ Z) :

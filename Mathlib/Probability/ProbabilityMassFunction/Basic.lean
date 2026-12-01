@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Dirac.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Probability mass functions
 
@@ -33,7 +36,6 @@ probability mass function, discrete probability measure
 
 @[expose] public section
 
-
 noncomputable section
 
 variable {α : Type*}
@@ -51,7 +53,7 @@ namespace PMF
 
 @[deprecated "" (since := "2026-08-01")]
 instance instFunLike : FunLike (PMF α) α ℝ≥0∞ where
-  coe p a := p.1 a
+  coe p a := p.val a
   coe_injective _ _ h := Subtype.ext h
 
 @[deprecated Measure.sum_congr +typeChanged (since := "2026-08-01")]
@@ -60,7 +62,7 @@ protected theorem ext {p q : PMF α} (h : ∀ x, p x = q x) : p = q :=
 
 @[deprecated IsProbabilityMeasure.measure_univ +typeChanged (since := "2026-08-01")]
 theorem hasSum_coe_one (p : PMF α) : HasSum p 1 :=
-  p.2
+  p.property
 
 @[deprecated IsProbabilityMeasure.measure_univ +typeChanged (since := "2026-08-16")]
 theorem tsum_coe (p : PMF α) : ∑' a, p a = 1 :=
