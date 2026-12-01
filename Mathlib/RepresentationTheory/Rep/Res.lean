@@ -112,7 +112,7 @@ instance : Limits.PreservesColimits (resFunctor.{w} (k := k) f) :=
 /-- An object of `Rep k G` is zero iff its restriction to `H` is zero. -/
 lemma isZero_res_iff (M : Rep k G) :
     IsZero (res f M) ↔ IsZero M := by
-  rw [isZero_iff, isZero_iff]
+  rw [isZero_iff, isZero_iff, Rep.res_obj_V]
 
 /--
 The instances above show that the restriction functor `res φ : Rep R G ⥤ Rep R H`
