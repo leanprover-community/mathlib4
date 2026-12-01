@@ -125,6 +125,13 @@ instance instSeminormClass : SeminormClass (Seminorm 𝕜 E) 𝕜 E where
   map_neg_eq_map f := f.neg'
   map_smul_eq_mul f := f.smul'
 
+/-- Turn an element of a type `F` satisfying `SeminormClass F 𝕜 E` into an actual
+`Seminorm` on `E`. -/
+@[coe]
+def ofClass [FunLike F E ℝ] [SeminormClass F 𝕜 E] (f : F) : Seminorm 𝕜 E where
+  __ := AddGroupSeminorm.ofClass f
+  smul' := map_smul_eq_mul f
+
 @[ext]
 theorem ext {p q : Seminorm 𝕜 E} (h : ∀ x, (p : E → ℝ) x = q x) : p = q :=
   DFunLike.ext p q h
