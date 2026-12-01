@@ -298,7 +298,7 @@ theorem ne_zero_of_supDegree_ne_bot : p.supDegree D ≠ ⊥ → p ≠ 0 := mt (f
 theorem ne_zero_of_not_supDegree_le {b : B} (h : ¬ p.supDegree D ≤ b) : p ≠ 0 :=
   ne_zero_of_supDegree_ne_bot (fun he => h <| he ▸ bot_le)
 
-theorem coeff_supDegree_eq_supDegree_comp {B' : Type*} [SemilatticeSup B'] [OrderBot B']
+theorem apply_supDegree_eq_supDegree_comp {B' : Type*} [SemilatticeSup B'] [OrderBot B']
     {g : B → B'} (g_sup : ∀ x y, g (x ⊔ y) = g x ⊔ g y) (bot : g ⊥ = ⊥) :
     g (p.supDegree D) = p.supDegree (g ∘ D) :=
   Finset.apply_sup_eq_sup_comp g g_sup bot
