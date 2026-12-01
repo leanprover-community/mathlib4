@@ -270,9 +270,8 @@ theorem finsetSum_apply [AddCommMonoid N] (S : Finset ι) (f : ι → α →₀ 
   map_sum (applyAddHom a) _ _
 
 @[simp]
-protected theorem sum_apply {A F : Type*} [Zero A] [AddCommMonoid F] [FunLike F γ B]
-    [IsZeroApply F] [IsAddApply F] (g : ι →₀ A) (k : ι → A → F) (x : γ) :
-    (g.sum k) x = g.sum fun i a ↦ k i a x :=
+protected theorem sum_apply [Zero M] [AddCommMonoid N] {f : α →₀ M} {g : α → M → β →₀ N} {a₂ : β} :
+    (f.sum g) a₂ = f.sum fun a₁ b => g a₁ b a₂ :=
   sum_apply _ _ _
 
 @[deprecated FunLike.coe_sum +typeChanged (since := "2026-10-27")]
@@ -597,14 +596,17 @@ lemma prod_mul_eq_prod_mul_of_exists [Zero M] [CommMonoid N]
 
 end Finsupp
 
-@[deprecated sum_apply +typeChanged (since := "2026-11-30")]
 theorem Finset.sum_apply' : (∑ k ∈ s, f k) i = ∑ k ∈ s, f k i :=
   sum_apply _ _ _
 
 theorem Finsupp.sum_apply' : g.sum k x = g.sum fun i b => k i b x :=
   Finset.sum_apply _ _ _
 
-@[deprecated Finsupp.sum_apply +typeChanged (since := "2026-11-30")]
+/-- Version of `Finsupp.sum_apply'` that applies in large generality to linear combinations
+of functions in any `FunLike` type on which addition is defined pointwise.
+
+At the time of writing Mathlib does not have a typeclass to express the condition
+that addition on a `FunLike` type is pointwise; hence this is asserted via explicit hypotheses. -/
 theorem Finsupp.sum_apply'' {A F : Type*} [AddZeroClass A] [AddCommMonoid F] [FunLike F γ B]
     (g : ι →₀ A) (k : ι → A → F) (x : γ)
     (h0 : (0 : F) x = 0) (hadd : ∀ (f g : F), (f + g : F) x = f x + g x) :
