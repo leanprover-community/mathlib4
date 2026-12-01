@@ -572,7 +572,7 @@ instance instHasDistribNeg [∀ i, Mul (G i)] [∀ i, HasDistribNeg (G i)] :
 instance instInvOneClass [∀ i, InvOneClass (G i)] : InvOneClass (Product l G) where
   inv_one := by simp [← coe_inv, ← coe_one]
 
-@[to_additive instSubNegMonoid]
+@[to_additive]
 instance instDivInvMonoid [∀ i, DivInvMonoid (G i)] : DivInvMonoid (Product l G) where
   zpow_zero' a := by induction a using inductionOn with | ofFun a => simp [← coe_pow]
   zpow_succ' n a := by
