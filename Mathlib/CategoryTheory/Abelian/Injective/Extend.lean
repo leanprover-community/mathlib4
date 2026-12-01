@@ -97,7 +97,7 @@ variable {R} {X' : C} {R' : InjectiveResolution X'} {f : X ⟶ X'}
 
 /-- The morphism on cochain complexes indexed by `ℤ` that is induced by
 an (heterogeneous) morphism of injective resolutions. -/
-noncomputable def hom' : R.cochainComplex ⟶ R'.cochainComplex :=
+noncomputable abbrev hom' : R.cochainComplex ⟶ R'.cochainComplex :=
   HomologicalComplex.extendMap φ.hom _
 
 set_option backward.isDefEq.respectTransparency false in

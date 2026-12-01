@@ -338,7 +338,8 @@ instance [HasZeroMorphisms C] (e : c.Embedding c') (K : HomologicalComplex C c)
 section
 
 variable [HasZeroMorphisms C] [HasZeroMorphisms D]
-  (K : HomologicalComplex C c) (e : c.Embedding c') (F : C ⥤ D) [F.PreservesZeroMorphisms]
+  (K L : HomologicalComplex C c) (f : K ⟶ L) (e : c.Embedding c')
+    (F : C ⥤ D) [F.PreservesZeroMorphisms]
 
 open Classical in
 @[no_expose]
@@ -380,6 +381,46 @@ noncomputable def mapHomologicalComplexExtendIso :
     ((F.mapHomologicalComplex c).obj K).extend e ≅
       (F.mapHomologicalComplex c').obj (K.extend e) :=
   Hom.isoOfComponents (K.mapHomologicalComplexExtendXIso e F)
+
+variable {K L} in
+@[reassoc]
+lemma mapHomologicalComplexExtendXIso_hom_naturality (i' : ι') :
+    (extendMap ((F.mapHomologicalComplex c).map f) e).f i' ≫
+      (L.mapHomologicalComplexExtendXIso e F i').hom =
+    (K.mapHomologicalComplexExtendXIso e F i').hom ≫ F.map ((extendMap f e).f i') := by
+  by_cases hi' : ∃ i, e.f i = i'
+  · obtain ⟨i, hi⟩ := hi'
+    simp [mapHomologicalComplexExtendXIso_eq _ _ _ _ _ hi, extendMap_f _ _ hi]
+  · exact (isZero_extend_X _ _ _ (by tauto)).eq_of_src ..
+
+variable {K L} in
+@[reassoc]
+lemma mapHomologicalComplexExtendXIso_inv_naturality (i' : ι') :
+    F.map ((extendMap f e).f i') ≫ (L.mapHomologicalComplexExtendXIso e F i').inv =
+    (K.mapHomologicalComplexExtendXIso e F i').inv ≫
+      (extendMap ((F.mapHomologicalComplex c).map f) e).f i' := by
+  simp [← cancel_epi (K.mapHomologicalComplexExtendXIso e F i').hom,
+    ← mapHomologicalComplexExtendXIso_hom_naturality_assoc]
+
+variable {K L} in
+@[reassoc]
+lemma mapHomologicalComplexExtendIso_hom_naturality :
+    extendMap ((F.mapHomologicalComplex _).map f) e ≫
+      (L.mapHomologicalComplexExtendIso e F).hom =
+    (K.mapHomologicalComplexExtendIso e F).hom ≫
+      (F.mapHomologicalComplex _).map (extendMap f e) := by
+  ext
+  simp [mapHomologicalComplexExtendXIso_hom_naturality]
+
+variable {K L} in
+@[reassoc]
+lemma mapHomologicalComplexExtendIso_inv_naturality :
+    (F.mapHomologicalComplex _).map (extendMap f e) ≫
+      (L.mapHomologicalComplexExtendIso e F).inv =
+    (K.mapHomologicalComplexExtendIso e F).inv ≫
+      extendMap ((F.mapHomologicalComplex _).map f) e := by
+  ext
+  simp [mapHomologicalComplexExtendXIso_inv_naturality]
 
 end
 

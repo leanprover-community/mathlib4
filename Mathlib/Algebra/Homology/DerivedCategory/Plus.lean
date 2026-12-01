@@ -236,7 +236,7 @@ lemma isIso_iff {X Y : Plus C} (f : X ⟶ Y) :
   exact isIso_of_fully_faithful ι _
 
 /-- The localization functor `CochainComplex.Plus C ⥤ DerivedCategory.Plus C`. -/
-@[implicit_reducible]
+@[implicit_reducible, simps! -isSimp map_hom]
 noncomputable def Q : CochainComplex.Plus C ⥤ DerivedCategory.Plus C :=
   ObjectProperty.lift _ (CochainComplex.Plus.ι C ⋙ DerivedCategory.Q)
     (fun ⟨K, n, hn⟩ ↦ ⟨n, by dsimp; infer_instance⟩)

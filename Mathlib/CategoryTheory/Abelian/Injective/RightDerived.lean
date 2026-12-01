@@ -306,14 +306,38 @@ noncomputable def isoRightDerivedObj (n : ℕ) :
       ComplexShape.embeddingUpNat F) n).symm ≪≫
         HomologicalComplex.extendHomologyIso _ _ (by simp)
 
+open HomologicalComplex in
 variable {I J f} in
 @[reassoc]
-lemma isoRightDerivedObj_hom_naturality (n : ℕ) :
-      (F.rightDerived n).map f ≫ (J.isoRightDerivedObj F n).hom =
+lemma Hom.isoRightDerivedObj_hom_naturality (n : ℕ) :
+    (F.rightDerived n).map f ≫ (J.isoRightDerivedObj F n).hom =
     (I.isoRightDerivedObj F n).hom ≫
-        HomologicalComplex.homologyMap ((F.mapHomologicalComplex (.up ℕ)).map φ.hom) n := by
-  sorry
+      homologyMap ((F.mapHomologicalComplex (.up ℕ)).map φ.hom) n := by
+  dsimp [isoRightDerivedObj, Functor.rightDerived_map, -DerivedCategory.Plus.QCompιIso_hom_app]
+  simp only [Functor.map_comp, Functor.map_inv, Category.assoc, homologyMapIso_inv]
+  rw [← Functor.map_comp_assoc, ← Functor.map_comp,
+    φ.isoQObjCochainComplexPlus_hom_naturality, Functor.map_comp, Functor.map_comp_assoc]
+  congr 1
+  rw [← cancel_epi ((DerivedCategory.Plus.homologyFunctor D n).map
+    (F.rightDerivedFunctorPlusUnit.app I.cochainComplexPlus)), IsIso.hom_inv_id_assoc,
+    ← Functor.map_comp_assoc, ← dsimp% F.rightDerivedFunctorPlusUnit.naturality φ.homPlus,
+    Functor.map_comp_assoc, IsIso.hom_inv_id_assoc, NatTrans.naturality_assoc]
+  dsimp
+  rw [← Functor.map_comp_assoc, dsimp% (DerivedCategory.Plus.QCompιIso D).hom.naturality,
+    Functor.map_comp_assoc]
+  simp [dsimp% (DerivedCategory.homologyFunctorFactors D n).hom.naturality_assoc,
+    ← extendHomologyIso_hom_naturality, ← homologyMap_comp_assoc, ← homologyMap_comp_assoc,
+    ← mapHomologicalComplexExtendIso_inv_naturality]
 
+open HomologicalComplex in
+variable {I J f} in
+@[reassoc]
+lemma Hom.isoRightDerivedObj_inv_naturality (n : ℕ) :
+    homologyMap ((F.mapHomologicalComplex (.up ℕ)).map φ.hom) n ≫
+      (J.isoRightDerivedObj F n).inv =
+    (I.isoRightDerivedObj F n).inv ≫ (F.rightDerived n).map f := by
+  simp [← cancel_epi (I.isoRightDerivedObj F n).hom,
+    ← isoRightDerivedObj_hom_naturality_assoc]
 
 end InjectiveResolution
 
