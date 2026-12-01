@@ -14,6 +14,7 @@ public import Mathlib.Data.Multiset.ZeroCons
 This file defines the empty finite set ∅ and a predicate for nonempty `Finset`s.
 
 ## Main declarations
+
 * `Finset.Nonempty`: A finset is nonempty if it has elements. This is equivalent to saying `s ≠ ∅`.
 * `Finset.empty`: Denoted by `∅`. The finset associated to any type consisting of no elements.
 
@@ -37,7 +38,6 @@ variable {α : Type*}
 namespace Finset
 
 /-! ### Nonempty -/
-
 
 /-- The property `s.Nonempty` expresses the fact that the finset `s` is not empty. It should be used
 in theorem assumptions instead of `∃ x, x ∈ s` or `s ≠ ∅` as it gives access to a nice API thanks
@@ -82,7 +82,6 @@ theorem Nonempty.to_subtype {s : Finset α} : s.Nonempty → Nonempty s :=
 theorem Nonempty.to_type {s : Finset α} : s.Nonempty → Nonempty α := fun ⟨x, _hx⟩ => ⟨x⟩
 
 /-! ### empty -/
-
 
 section Empty
 

@@ -110,7 +110,6 @@ instance HSpace.prod (X : Type u) (Y : Type v) [TopologicalSpace X] [Topological
       replace h := Prod.mk_inj.mp h
       exact Prod.ext (HSpace.hmulE.prop' t x h.1) (HSpace.hmulE.prop' t y h.2)
 
-
 namespace IsTopologicalGroup
 
 /-- The definition `toHSpace` is not an instance because its additive version would
@@ -145,7 +144,6 @@ example {G G' : Type u} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [T
   simp only [HSpace.prod]
   rfl
 
-
 end IsTopologicalGroup
 
 namespace unitInterval
@@ -176,7 +174,7 @@ theorem qRight_zero_right (t : I) :
   simp only [qRight, coe_zero, add_zero, div_one]
   split_ifs
   · rw [Set.projIcc_of_mem _ ((mul_pos_mem_iff zero_lt_two).2 _)]
-    refine ⟨t.2.1, ?_⟩
+    refine ⟨t.property.1, ?_⟩
     tauto
   · rw [(Set.projIcc_eq_right _).2]
     · linarith

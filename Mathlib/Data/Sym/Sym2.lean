@@ -227,10 +227,11 @@ def lift₂ :
       (Sym2 α → Sym2 β → γ) where
   toFun f :=
     Quotient.lift₂ (s₁ := Sym2.Rel.setoid α) (s₂ := Sym2.Rel.setoid β)
-      (fun (a : α × α) (b : β × β) => f.1 a.1 a.2 b.1 b.2)
+      (fun (a : α × α) (b : β × β) => f.val a.1 a.2 b.1 b.2)
       (by
         rintro _ _ _ _ ⟨⟩ ⟨⟩
-        exacts [rfl, (f.2 _ _ _ _).2, (f.2 _ _ _ _).1, (f.2 _ _ _ _).1.trans (f.2 _ _ _ _).2])
+        exacts [rfl, (f.property _ _ _ _).2, (f.property _ _ _ _).1,
+          (f.property _ _ _ _).1.trans (f.property _ _ _ _).2])
   invFun F :=
     ⟨fun a₁ a₂ b₁ b₂ => F s(a₁, a₂) s(b₁, b₂), fun a₁ a₂ b₁ b₂ => by
       constructor
@@ -302,7 +303,6 @@ section Membership
 variable {x : α}
 
 /-! ### Membership and set coercion -/
-
 
 /-- This is a predicate that determines whether a given term is a member of a term of the
 symmetric square.  From this point of view, the symmetric square is the subtype of
@@ -414,12 +414,15 @@ theorem mem_map {f : α → β} {b : β} {z : Sym2 α} : b ∈ Sym2.map f z ↔ 
   aesop
 
 @[congr]
-theorem map_congr {f g : α → β} {s : Sym2 α} (h : ∀ x ∈ s, f x = g x) : map f s = map g s := by
+theorem map_congr {f g : α → β} {s s' : Sym2 α} (hs : s = s') (h : ∀ x ∈ s, f x = g x) :
+    map f s = map g s' := by
+  subst hs
   ext y
   simp only [mem_map]
-  constructor <;>
-    · rintro ⟨w, hw, rfl⟩
-      exact ⟨w, hw, by simp [hw, h]⟩
+  constructor
+  all_goals
+    rintro ⟨w, hw, rfl⟩
+    exact ⟨w, hw, by simp [hw, h]⟩
 
 /-- Note: `Sym2.map_id` will not simplify `Sym2.map id z` due to `Sym2.map_congr`. -/
 @[simp]
@@ -566,7 +569,7 @@ theorem mk_fiber_of_isDiag (hz : z.IsDiag) :
 /-- `Sym2.diagElem` and `Sym2.diag` as an equivalence. -/
 @[simps]
 def diagElemEquiv : { a : Sym2 α // a.IsDiag } ≃ α where
-  toFun x := x.1.diagElem x.2
+  toFun x := x.val.diagElem x.property
   invFun a := ⟨diag a, rfl⟩
   left_inv x := by ext; simp
   right_inv a := by simp [diag]
@@ -602,7 +605,6 @@ theorem other_ne {a : α} {z : Sym2 α} (hd : ¬IsDiag z) (h : a ∈ z) : Mem.ot
 section Relations
 
 /-! ### Declarations about symmetric relations -/
-
 
 variable {r r₁ r₂ : α → α → Prop}
 
@@ -849,7 +851,6 @@ section SymEquiv
 
 /-! ### Equivalence to the second symmetric power -/
 
-
 attribute [local instance] List.Vector.Perm.isSetoid
 
 set_option backward.privateInPublic true in
@@ -953,7 +954,7 @@ def Mem.other' [DecidableEq α] {a : α} {z : Sym2 α} (h : a ∈ z) : α :=
     have {f g h} : @Eq.ndrec (Sym2 α) s(b, c)
       (fun x => a ∈ x → α) (fun _ => if a = b then c else b) f g h =
         if a = b then c else b := by subst g; rfl
-    aesop)
+    rw [this]; aesop)
     z h
 
 @[simp]
