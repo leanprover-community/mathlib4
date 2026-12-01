@@ -17,7 +17,6 @@ interaction between union, intersection, empty set and inserting elements.
 ## Tags
 
 finite sets, finset
-
 -/
 
 public section
@@ -36,7 +35,6 @@ namespace Finset
 attribute [local trans] Subset.trans Superset.trans
 
 /-! ### Lattice structure -/
-
 
 section Lattice
 

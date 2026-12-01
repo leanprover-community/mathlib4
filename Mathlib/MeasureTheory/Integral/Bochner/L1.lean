@@ -49,11 +49,9 @@ Note: `ₛ` is typed using `\_s`. Sometimes it shows as a box if the font is mis
 ## Tags
 
 Bochner integral, simple function, function space, Lebesgue dominated convergence theorem
-
 -/
 
 @[expose] public section
-
 
 assert_not_exists Differentiable
 
@@ -182,7 +180,6 @@ section Integral
 Define the Bochner integral of simple functions of the type `α →ₛ β` where `β` is a normed group,
 and prove basic properties of this integral.
 -/
-
 
 open Finset
 

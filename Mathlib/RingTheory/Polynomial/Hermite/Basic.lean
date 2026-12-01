@@ -33,7 +33,6 @@ This file defines `Polynomial.hermite n`, the `n`th probabilists' Hermite polyno
 ## References
 
 * [Hermite Polynomials](https://en.wikipedia.org/wiki/Hermite_polynomials)
-
 -/
 
 @[expose] public section
@@ -68,7 +67,6 @@ theorem hermite_one : hermite 1 = X := by
   simp only [map_one, mul_one, derivative_one, sub_zero]
 
 /-! ### Lemmas about `Polynomial.coeff` -/
-
 
 section coeff
 
