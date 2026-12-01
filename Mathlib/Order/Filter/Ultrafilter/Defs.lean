@@ -287,7 +287,7 @@ theorem toFilter_curry (U : Ultrafilter α) (V : Ultrafilter β) :
   rfl
 
 theorem mem_curry {U : Ultrafilter α} {V : Ultrafilter β} {s : Set (α × β)} :
-    s ∈ U.curry V ↔ ∀ᶠ a in (U : Filter α), ∀ᶠ b in (V : Filter β), (a, b) ∈ s :=
+    s ∈ U.curry V ↔ ∀ᶠ a in U, ∀ᶠ b in V, (a, b) ∈ s :=
   .rfl
 
 section
