@@ -24,7 +24,6 @@ divided powers (`DividedPowerAlgebra.lift`).
 
 * `DividedPowerAlgebra.Rel`: the type coding the basic relations that will give rise to the
   divided power algebra.
-
 * `DividedPowerAlgebra R M`: the universal divided power algebra of the `R`-module `M`,
   defined as `RingCon.Quotient` of `DividedPowerAlgebra.ringCon R M`.
 
@@ -48,13 +47,11 @@ divided powers (`DividedPowerAlgebra.lift`).
 
 * [P. Berthelot (1974), *Cohomologie cristalline des schémas de
   caractéristique $p$ > 0*][Berthelot-1974]
-
 * [P. Berthelot and A. Ogus (1978), *Notes on crystalline
   cohomology*][BerthelotOgus-1978]
 
 * [N. Roby (1963), *Lois polynomes et lois formelles en théorie des
   modules*][Roby-1963]
-
 * [N. Roby (1965), *Les algèbres à puissances dividées*][Roby-1965]
 
 ## TODO

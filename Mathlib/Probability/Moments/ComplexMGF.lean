@@ -37,7 +37,6 @@ properties of the mgf from those of the characteristic function).
   `{z | z.re ∈ interior (integrableExpSet X μ)}`.
 * `analyticOn_complexMGF`: `complexMGF X μ` is analytic on the vertical strip
   `{z | z.re ∈ interior (integrableExpSet X μ)}`.
-
 * `eqOn_complexMGF_of_mgf`: if two random variables have the same moment-generating function,
   then they have the same `complexMGF` on the vertical strip
   `{z | z.re ∈ interior (integrableExpSet X μ)}`.

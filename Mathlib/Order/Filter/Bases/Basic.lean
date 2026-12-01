@@ -37,7 +37,6 @@ destruction of `h.mem_iff.mpr ht` using `cases` or `let`.
 
 * `Filter.HasBasis.mem_iff`, `HasBasis.mem_of_superset`, `HasBasis.mem_of_mem` : restate `t ∈ f` in
   terms of a basis;
-
 * `Filter.HasBasis.le_iff`, `Filter.HasBasis.ge_iff`, `Filter.HasBasis.le_basis_iff` : restate
   `l ≤ l'` in terms of bases.
 

@@ -43,7 +43,6 @@ All the following definitions are in the `AddSubgroup` namespace. Hence we can a
 
 * `seminormedAddCommGroupQuotient` : The seminormed group structure on the quotient by
     an additive subgroup. This is an instance so there is no need to explicitly use it.
-
 * `normedAddCommGroupQuotient` : The normed group structure on the quotient by
     a closed additive subgroup. This is an instance so there is no need to explicitly use it.
 

@@ -20,14 +20,12 @@ obtain unitary representations of various Lie groups.
 
 * `instance : InnerProductSpace ℝ H` for `InnerProductSpace ℂ H`, by restricting the scalar product
   to its real part
-
 * `StandardSubspace` as a structure with a `ClosedSubmodule` for `InnerProductSpace ℝ H` satisfying
   `IsCyclic` and `IsSeparating`. Actually the interesting cases need `CompleteSpace H`, but the
   definition is given for a general case.
 
 * `symplComp` as a `StandardSubspace` of the symplectic complement of a standard subspace with
   respect to `⟪⬝, ⬝⟫.im`
-
 * `symplComp_symplComp_eq` the double symplectic complement is equal to itself
 
 ## References

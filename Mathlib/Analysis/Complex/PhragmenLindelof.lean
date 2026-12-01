@@ -18,19 +18,16 @@ modulus principle for an unbounded domain.
 
 * `PhragmenLindelof.horizontal_strip`: the Phragmen-Lindelöf principle in a horizontal strip
   `{z : ℂ | a < complex.im z < b}`;
-
 * `PhragmenLindelof.eq_zero_on_horizontal_strip`, `PhragmenLindelof.eqOn_horizontal_strip`:
   extensionality lemmas based on the Phragmen-Lindelöf principle in a horizontal strip;
 
 * `PhragmenLindelof.vertical_strip`: the Phragmen-Lindelöf principle in a vertical strip
   `{z : ℂ | a < complex.re z < b}`;
-
 * `PhragmenLindelof.eq_zero_on_vertical_strip`, `PhragmenLindelof.eqOn_vertical_strip`:
   extensionality lemmas based on the Phragmen-Lindelöf principle in a vertical strip;
 
 * `PhragmenLindelof.quadrant_I`, `PhragmenLindelof.quadrant_II`, `PhragmenLindelof.quadrant_III`,
   `PhragmenLindelof.quadrant_IV`: the Phragmen-Lindelöf principle in the coordinate quadrants;
-
 * `PhragmenLindelof.right_half_plane_of_tendsto_zero_on_real`,
   `PhragmenLindelof.right_half_plane_of_bounded_on_real`: two versions of the Phragmen-Lindelöf
   principle in the right half-plane;

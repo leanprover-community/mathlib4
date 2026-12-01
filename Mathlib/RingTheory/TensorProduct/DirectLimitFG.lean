@@ -19,7 +19,6 @@ tensor products of finitely-generated modules.
 * `Submodule.FG.directedSystem`, the directed system of finitely generated submodules of a module.
 * `Submodule.FG.directLimit` proves that a module is the direct limit
   of its finitely generated submodules, with respect to the inclusion maps
-
 * `DirectedSystem.rTensor`, the directed system deduced from a directed system of modules
   by applying `rTensor`.
 
@@ -33,7 +32,6 @@ tensor products of finitely-generated modules.
 
 * `DirectedSystem.lTensor`, the directed system deduced from a directed system of modules
   by applying `lTensor`.
-
 * `Submodule.FG.lTensor.directSystem`, the directed system of
   modules `M ⊗[R] Q`, for all finitely generated
   submodules `Q`, with respect to the maps deduced from the inclusions

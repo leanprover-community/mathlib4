@@ -21,7 +21,6 @@ Functions with finite support are used (at least) in the following parts of the 
 * `MonoidAlgebra R M` and `AddMonoidAlgebra R M` are defined as `M →₀ R`;
 * polynomials and multivariate polynomials are defined as `AddMonoidAlgebra`s, hence they use
   `Finsupp` under the hood;
-
 * the linear combination of a family of vectors `v i` with coefficients `f i` (as used, e.g., to
   define linearly independent family `LinearIndependent`) is defined as a map
   `Finsupp.linearCombination : (ι → M) → (ι →₀ R) →ₗ[R] M`.
@@ -56,7 +55,6 @@ We also use the following convention for `Type*` variables in this file
 
 * `α`, `β`: types with no additional structure that appear as the first argument to `Finsupp`
   somewhere in the statement;
-
 * `ι` : an auxiliary index type;
 * `M`, `N`, `O`: types with `Zero` or `(Add)(Comm)Monoid` structure;
 

@@ -19,7 +19,6 @@ Let `G` be a group acting on a type `α`.
 
 * `MulAction.is_zero_preprimitive` : any action is 0-primitive
 * `MulAction.is_one_preprimitive_iff` : an action is 1-primitive if and only if it is primitive
-
 * `MulAction.isMultiplyPreprimitive_ofStabilizer`: if an action is `n + 1`-primitive,
   then the action of `stabilizer G a` on the complement of `{a}` is `n`-primitive.
 

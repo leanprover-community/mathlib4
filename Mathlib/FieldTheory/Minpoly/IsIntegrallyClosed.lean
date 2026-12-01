@@ -16,7 +16,6 @@ This file specializes the theory of minpoly to the case of an algebra over a GCD
 
 * `minpoly.isIntegrallyClosed_eq_field_fractions`: For integrally closed domains, the minimal
   polynomial over the ring is the same as the minimal polynomial over the fraction field.
-
 * `minpoly.isIntegrallyClosed_dvd`: For integrally closed domains, the minimal polynomial divides
   any primitive polynomial that has the integral element as root.
 

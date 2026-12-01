@@ -28,7 +28,6 @@ We prove the main properties of the Jacobi symbol, including the following.
 * Multiplicativity in both arguments (`jacobiSym.mul_left`, `jacobiSym.mul_right`)
 * The value of the symbol is `1` or `-1` when the arguments are coprime
   (`jacobiSym.eq_one_or_neg_one`)
-
 * The symbol vanishes if and only if `b ≠ 0` and the arguments are not coprime
   (`jacobiSym.eq_zero_iff_not_coprime`)
 
@@ -43,7 +42,6 @@ We prove the main properties of the Jacobi symbol, including the following.
 
 * The supplementary laws for `a = -1`, `a = 2`, `a = -2` (`jacobiSym.at_neg_one`,
   `jacobiSym.at_two`, `jacobiSym.at_neg_two`)
-
 * The symbol depends on `a` only via its residue class mod `b` (`jacobiSym.mod_left`)
   and on `b` only via its residue class mod `4*a` (`jacobiSym.mod_right`)
 

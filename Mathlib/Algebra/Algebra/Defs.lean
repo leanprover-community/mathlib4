@@ -15,7 +15,6 @@ In this file we define associative unital `Algebra`s over commutative (semi)ring
 * algebra homomorphisms `AlgHom` are defined in `Mathlib/Algebra/Algebra/Hom.lean`;
 * algebra equivalences `AlgEquiv` are defined in `Mathlib/Algebra/Algebra/Equiv.lean`;
 * `Subalgebra`s are defined in `Mathlib/Algebra/Algebra/Subalgebra/Basic.lean`;
-
 * The category `AlgCat R` of `R`-algebras is defined in the file
   `Mathlib/Algebra/Category/AlgCat/Basic.lean`.
 

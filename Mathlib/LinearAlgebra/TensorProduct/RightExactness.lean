@@ -58,7 +58,6 @@ to compute some kernels.
 
 * All kernels are computed by applying the first isomorphism theorem and
   establishing some isomorphisms.
-
 * The proofs are essentially done twice,
   once for `lTensor` and then for `rTensor`.
   It is possible to apply `TensorProduct.flip` to deduce one of them

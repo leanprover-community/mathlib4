@@ -20,7 +20,6 @@ This file defines the altitudes of a simplex and their feet.
 
 * `altitude` is the line that passes through a vertex of a simplex and
   is orthogonal to the opposite face.
-
 * `altitudeFoot` is the orthogonal projection of a vertex of a simplex onto the opposite face.
 * `height` is the distance between a vertex of a simplex and its `altitudeFoot`.
 

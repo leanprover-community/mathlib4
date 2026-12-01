@@ -36,13 +36,11 @@ Notation used here:
 
 * `instance : CompleteLattice (Subfield K)` : the complete lattice structure on the subfields.
 * `Subfield.closure` : subfield closure of a set, i.e., the smallest subfield that includes the set.
-
 * `Subfield.gi` : `closure : Set M → Subfield M` and coercion `(↑) : Subfield M → Set M`
   form a `GaloisInsertion`.
 
 * `comap f B : Subfield K` : the preimage of a subfield `B` along the ring homomorphism `f`
 * `map f A : Subfield L` : the image of a subfield `A` along the ring homomorphism `f`.
-
 * `f.fieldRange : Subfield L` : the range of the ring homomorphism `f`.
 * `eqLocusField f g : Subfield K` : given ring homomorphisms `f g : K →+* R`,
      the subfield of `K` where `f x = g x`

@@ -27,7 +27,6 @@ directions continuous. We denote homeomorphisms with the notation `≃ₜ`.
 * `Homeomorph.homeomorphOfUnique`: if both `X` and `Y` have a unique element, then `X ≃ₜ Y`.
 * `Equiv.toHomeomorph`: an equivalence between topological spaces respecting openness
   is a homeomorphism.
-
 * `IsHomeomorph`: the predicate that a function is a homeomorphism
 -/
 

@@ -15,7 +15,6 @@ import Mathlib.Data.Finite.Perm
 
 * `Subgroup.normal_of_index_eq_smallest_prime_factor`: in a finite group `G`,
   a subgroup of index equal to the smallest prime factor of `Nat.card G` is normal.
-
 * `Subgroup.normal_of_index_two`: in a group `G`, a subgroup of index 2 is normal
   (This does not require `G` to be finite.)
 

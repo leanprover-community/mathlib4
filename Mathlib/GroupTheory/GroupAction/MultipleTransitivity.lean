@@ -19,14 +19,12 @@ import Mathlib.SetTheory.Cardinal.Embedding
 * `MulAction.is_zero_pretransitive` : any action is 0-pretransitive
 * `MulAction.is_one_pretransitive_iff` :
   An action is 1-pretransitive iff it is pretransitive
-
 * `MulAction.is_two_pretransitive_iff` :
   An action is 2-pretransitive if for any `a`, `b`, `c`, `d`, such that
   `a ≠ b` and `c ≠ d`, there exist `g : G` such that `g • a = b` and `g • c = d`.
 
 * `MulAction.isPreprimitive_of_is_two_pretransitive` :
   A 2-transitive action is preprimitive
-
 * `MulAction.isMultiplyPretransitive_of_le` :
   If an action is `n`-pretransitive, then it is `m`-pretransitive for all `m ≤ n`,
   provided `α` has at least `n` elements.
@@ -39,7 +37,6 @@ import Mathlib.SetTheory.Cardinal.Embedding
 
 * `SubMulAction.ofStabilizer.isMultiplyPretransitive_iff_conj hg` shows the
   same result for `n`-transitivity.
-
 * `SubMulAction.ofStabilizer.isMultiplyPretransitive_iff` : if the action of `G` on `α`
   is pretransitive, then it is `n.succ` pretransitive if and only if
   the action of `stabilizer G a` on `ofStabilizer G a` is `n`-pretransitive.
@@ -48,7 +45,6 @@ import Mathlib.SetTheory.Cardinal.Embedding
 
 * The permutation group is pretransitive, is multiply pretransitive,
   and is preprimitive (for its natural action)
-
 * `Equiv.Perm.eq_top_if_isMultiplyPretransitive`:
   a subgroup of `Equiv.Perm α` which is `Nat.card α - 1` pretransitive is equal to `⊤`.
 

@@ -31,7 +31,6 @@ Let `C` refer to a category with a terminal object.
 
 * It is a theorem that the truth morphism `⊤_ C ⟶ Ω C` is a (split, and therefore regular)
   monomorphism, simply because its source is the terminal object.
-
 * An instance of `IsRegularMonoCategory C` is exhibited for any category with a subobject
   classifier.
 
@@ -41,7 +40,6 @@ Let `C` refer to a category with a terminal object.
 
 * `CategoryTheory.SubobjectRepresentableBy.classifier`: any representation `Ω` of
   `CategoryTheory.Subobject.presheaf C` is a subobject classifier in `C`.
-
 * `CategoryTheory.hasClassifier_isRepresentable_iff`: from the two above mappings, we get that a
   category `C` with pullbacks has a subobject classifier if and only if the subobjects presheaf
   `CategoryTheory.Subobject.presheaf C` is representable (Proposition 1 in Section I.3 of [MM92]).

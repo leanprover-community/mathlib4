@@ -93,11 +93,9 @@ identify `realSpace K` with its image in `mixedSpace K`).
 
 * `mixedSpace`: the set `({w // IsReal w} → ℝ) × (w // IsComplex w → ℂ)` where `w` denote the
   infinite places of `K`.
-
 * `realSpace`: the set `w → ℝ` where `w` denote the infinite places of `K`
 * `logSpace`: the set `{w // w ≠ w₀} → ℝ` where `w₀` is a distinguished place of `K`. It is the set
   used in the proof of Dirichlet Unit Theorem.
-
 * `mixedEmbedding : K → mixedSpace K`: the map that sends `x : K` to `φ_w(x)` where, for all
   infinite place `w`, `φ_w : K → ℝ` or `ℂ`, resp. if `w` is real or if `w` is complex, denote a
   complex embedding associated to `w`.
@@ -114,7 +112,6 @@ identify `realSpace K` with its image in `mixedSpace K`).
 
 * `expMap : realSpace K → realSpace K`: the right inverse of `logMap` in the sense that
   `logMap (expMap x) = (x_w)_{w ≠ w₀}`.
-
 * `expMapBasis : realSpace K → realSpace K`: the map that sends `x : realSpace K` to
   `Real.exp (x w₀) * ∏_{i ≠ w₀} |ηᵢ| ^ x i` where `|ηᵢ|` denote the vector of `realSpace K` given
   by `w (ηᵢ)` and `ηᵢ` denote the units in `fundSystem K`.

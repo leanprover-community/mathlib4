@@ -30,7 +30,6 @@ vector space and `ι : Type*` is an arbitrary indexing type.
 
 * `Basis.reindex` uses an equiv to map a basis to a different indexing set.
 * `Basis.map` uses a linear equiv to map a basis to a different module.
-
 * `Basis.constr`: given `b : Basis ι R M` and `f : ι → M`, construct a linear map `g` so that
   `g (b i) = f i`.
 

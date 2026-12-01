@@ -18,7 +18,6 @@ import Mathlib.RingTheory.SimpleRing.Matrix
 
 * `IsSimpleRing.tfae`: a simple ring is semisimple iff it is Artinian,
   iff it has a minimal left ideal.
-
 * `isSimpleRing_isArtinianRing_iff`: a ring is simple Artinian iff it is semisimple, isotypic,
   and nontrivial.
 

@@ -18,7 +18,6 @@ power sum, and monomial symmetric `MvPolynomial`s. We also prove some basic fact
 
 * `MvPolynomial.IsSymmetric`
 * `MvPolynomial.symmetricSubalgebra`
-
 * `MvPolynomial.esymm`
 * `MvPolynomial.hsymm`
 

@@ -51,7 +51,6 @@ and `Asymptotics.IsBigOTVS` was defined in a similar manner.
 
 * `isLittleOTVS_iff_isLittleO`: the equivalence between these two definitions in the case of a
   normed space.
-
 * `isLittleOTVS_iff_tendsto_inv_smul`: the equivalence to convergence of the ratio to zero
   in case of a topological vector space.
 

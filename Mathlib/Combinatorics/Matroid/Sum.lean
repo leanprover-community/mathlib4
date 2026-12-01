@@ -22,7 +22,6 @@ To this end, we define five separate versions of the sum construction.
 
 * For an indexed collection `M : (i : ι) → Matroid (α i)` of matroids on different types,
   `Matroid.sigma M` is the sum of the `M i`, as a matroid on the sigma type `(Σ i, α i)`.
-
 * For an indexed collection `M : ι → Matroid α` of matroids on the same type,
   `Matroid.sum' M` is the sum of the `M i`, as a matroid on the product type `ι × α`.
 

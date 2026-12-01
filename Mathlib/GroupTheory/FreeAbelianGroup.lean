@@ -35,7 +35,6 @@ Here we use the following variables: `(α β : Type*) (A : Type*) [CommGroup A]`
 
 * `lift f : FreeCommGroup α →+ A` : the group homomorphism induced by the
   map `f : α → A`.
-
 * `map (f : α → β) : FreeCommGroup α →* FreeCommGroup β` : functoriality of
   `FreeCommGroup`.
 

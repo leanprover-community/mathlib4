@@ -23,11 +23,9 @@ Euclidean affine spaces.
 * `EuclideanGeometry.Sphere` bundles a `center` and a `radius`.
 * `EuclideanGeometry.Sphere.IsDiameter` is the property of two points being the two endpoints
   of a diameter of a sphere.
-
 * `EuclideanGeometry.Sphere.ofDiameter` constructs the sphere on a given diameter.
 * `EuclideanGeometry.Cospherical` is the property of a set of points being equidistant from some
   point.
-
 * `EuclideanGeometry.Concyclic` is the property of a set of points being cospherical and
   coplanar.
 -/

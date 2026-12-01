@@ -46,13 +46,11 @@ In other sections, we only list multiplicative definitions.
 
 * `Monoid.Coprod.mk`: the projection `FreeMonoid (M ⊕ N) →* M ∗ N`.
 * `Monoid.Coprod.inl`, `Monoid.Coprod.inr`: canonical embeddings `M →* M ∗ N` and `N →* M ∗ N`.
-
 * `Monoid.Coprod.lift`: construct a monoid homomorphism `M ∗ N →* P`
   from homomorphisms `M →* P` and `N →* P`; see also `Monoid.Coprod.liftEquiv`.
 
 * `Monoid.Coprod.clift`: a constructor for homomorphisms `M ∗ N →* P`
   that allows the user to control the computational behavior.
-
 * `Monoid.Coprod.map`: combine two homomorphisms `f : M →* N` and `g : M' →* N'`
   into `M ∗ M' →* N ∗ N'`.
 

@@ -23,7 +23,6 @@ The proof follows [Sergey Melikhov, Metrizable uniform spaces][melikhov2011].
 
 * `UniformSpace.pseudoMetricSpace`: given a uniform space `X` with countably generated `𝓤 X`,
   constructs a `PseudoMetricSpace X` instance that is compatible with the uniform space structure.
-
 * `UniformSpace.metricSpace`: given a T₀ uniform space `X` with countably generated `𝓤 X`,
   constructs a `MetricSpace X` instance that is compatible with the uniform space structure.
 
@@ -35,7 +34,6 @@ The proof follows [Sergey Melikhov, Metrizable uniform spaces][melikhov2011].
 
 * `UniformSpace.pseudoMetrizableSpace`: a uniform space with countably generated `𝓤 X` is
   pseudometrizable.
-
 * `UniformSpace.metrizableSpace`: a T₀ uniform space with countably generated `𝓤 X` is
   metrizable. This is not an instance to avoid loops.
 

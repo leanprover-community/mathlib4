@@ -20,7 +20,6 @@ This file defines affine combinations of points.
 
 * `weightedVSubOfPoint` is a general weighted combination of
   subtractions with an explicit base point, yielding a vector.
-
 * `weightedVSub` uses an arbitrary choice of base point and is intended
   to be used when the sum of weights is 0, in which case the result is
   independent of the choice of base point.

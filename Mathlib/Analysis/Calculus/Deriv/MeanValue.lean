@@ -45,7 +45,6 @@ is not differentiable on the right at that point, and similarly differentiabilit
 
 * `exists_ratio_hasDerivAt_eq_ratio_slope` and `exists_ratio_deriv_eq_ratio_slope` :
   Cauchy's Mean Value Theorem.
-
 * `exists_hasDerivAt_eq_slope` and `exists_deriv_eq_slope` : Lagrange's Mean Value Theorem.
 * `domain_mvt` : Lagrange's Mean Value Theorem, applied to a segment in a convex domain.
 

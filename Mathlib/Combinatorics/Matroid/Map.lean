@@ -50,13 +50,11 @@ In the definitions below, `M` and `N` are matroids on `α` and `β` respectively
 
 * `Matroid.mapEmbedding f` is a version of `Matroid.map` where `f : α ↪ β` is a bundled embedding.
   It is defined separately because the global injectivity of `f` gives some nicer `simp` lemmas.
-
 * `Matroid.mapEquiv f` is a version of `Matroid.map` where `f : α ≃ β` is a bundled equivalence.
   It is defined separately because we get even nicer `simp` lemmas.
 
 * `Matroid.mapSetEquiv f` is a version of `Matroid.map` where `f : M.E ≃ E` is an equivalence on
   subtypes. It gives a matroid on `β` with ground set `E`.
-
 * For `X : Set α`, `Matroid.restrictSubtype M X` is the `Matroid ↥X` with ground set
   `univ : Set ↥X`. This matroid is isomorphic to `M ↾ X`.
 

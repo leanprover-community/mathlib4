@@ -20,7 +20,6 @@ Let `R` be a commutative ring. We define:
 
 * `QuadraticAlgebra.star`: the quadratic involution
 * `QuadraticAlgebra.norm`: the norm
-
 * `QuadraticAlgebra.trace`: the trace, as an `R`-linear map
 * `QuadraticAlgebra.changeGenerator` and `QuadraticAlgebra.changeGeneratorEquiv`: the `R`-algebra
   map, respectively isomorphism (when `u` is a unit), induced by the change of generator
@@ -33,7 +32,6 @@ We prove:
 
 * `QuadraticAlgebra.isUnit_iff_norm_isUnit`:
   `w : QuadraticAlgebra R a b` is a unit iff `w.norm` is a unit in `R`.
-
 * `QuadraticAlgebra.norm_mem_nonZeroDivisors_iff`:
   `w : QuadraticAlgebra R a b` isn't a zero divisor iff
   `w.norm` isn't a zero divisor in `R`.

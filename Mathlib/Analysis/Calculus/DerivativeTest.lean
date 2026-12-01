@@ -34,7 +34,6 @@ Source: [Wikipedia](https://en.wikipedia.org/wiki/Derivative_test#Proof_of_the_s
 
 * `isLocalMin_of_deriv_Ioo`: The dual of `first_derivative_max`, for minima.
 * `isLocalMax_of_deriv`: 1st derivative test for maxima using filters.
-
 * `isLocalMin_of_deriv`: 1st derivative test for minima using filters.
 * `isLocalMin_of_deriv_deriv_pos`: The second-derivative test, minimum version.
 

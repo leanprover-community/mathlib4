@@ -15,7 +15,6 @@ public import Mathlib.RingTheory.MvPowerSeries.Order
 
 * `MvPowerSeries.truncFinset s p` restricts the support of a multivariate power series `p`
   to a finite set of monomials and obtains a multivariate polynomial.
-
 * `MvPowerSeries.trunc n φ` truncates a formal multivariate power series
   to the multivariate polynomial that has the same coefficients as `φ`,
   for all `m < n`, and `0` otherwise.
@@ -25,7 +24,6 @@ public import Mathlib.RingTheory.MvPowerSeries.Order
 
 * `MvPowerSeries.trunc_one` : truncation of the unit power series
 * `MvPowerSeries.trunc_C` : truncation of a constant
-
 * `MvPowerSeries.trunc_C_mul` : truncation of constant multiple.
 * `MvPowerSeries.trunc' n φ` truncates a formal multivariate power series
   to the multivariate polynomial that has the same coefficients as `φ`,
@@ -35,13 +33,11 @@ public import Mathlib.RingTheory.MvPowerSeries.Order
 
 * `MvPowerSeries.coeff_mul_eq_coeff_trunc'_mul_trunc'` : compares the coefficients
   of a product with those of the product of truncations.
-
 * `MvPowerSeries.trunc'_one` : truncation of the unit power series.
 * `MvPowerSeries.trunc'_C` : truncation of a constant.
 
 * `MvPowerSeries.trunc'_C_mul` : truncation of a constant multiple.
 * `MvPowerSeries.trunc'_map` : image of a truncation under a change of rings
-
 * `MvPowerSeries.truncTotal` : the truncation of a multivariate formal power series at
   a total degree `n` when the index `σ` is finite
 -/

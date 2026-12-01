@@ -69,7 +69,6 @@ in Lean 4 core.
 * `done` checks that there are no `conv` goals remaining.
 * `skip` does nothing. It can be used to be the single tactic in an otherwise empty `conv` block.
   It does *not* skip a `conv` goal.
-
 * `rfl` skips/closes a `conv` goal by using `rfl`. (Remember, the actual goal is `⊢ lhs = ?rhs`, so
   this sets `?rhs := lhs` and uses `rfl` to prove `lhs = lhs`.)
 
@@ -79,32 +78,27 @@ in Lean 4 core.
 
 * `all_goals convSeq` runs the `conv` tactics on every `conv` goal, collecting all the produced
   subgoals (if any).
-
 * `any_goals convSeq` is like `all_goals` but succeeds if the tactic sequence succeeds for any
   of the goals.
 
 * `case tag => convSeq` focuses on a goal with a given tag, runs the tactic sequence, and then
   auto-closes the focused goal with `rfl`. Has the same syntax as the `case` tactic.
-
 * `case' tag => convSeq` is like `case` but does not auto-close the goal if the tactics
   do not close it.
 
 * `next => convSeq` and `next x1 ... xn => convSeq` are like the `next` tactic, but they
   auto-close the focused goal with `rfl`.
-
 * `· convSeq` focuses on the current goal and auto-closes it with `rfl`.
 * `focus => convSeq` focuses on the current goal. It does not auto-close the goal, unlike `next`.
 
 * `{ convSeq }` is like `next`.
 * `first | convSeq1 | convSeq2 | ...` tries each `conv` sequence one at a time until one
   of them succeeds, or else fails.
-
 * `try convSeq` runs the `conv` sequence and succeeds even if it fails.
   Same as `first | convSeq | skip`.
 
 * `repeat convSeq` repeatedly runs `convSeq` until it fails.
 * `( convSeq )` is for grouping. Useful when using `conv` tactic combinators.
-
 * `conv1 <;> conv2` is for running `conv1` and running `conv2` on every goal produced by `conv`.
 * `tactic => tacticSeq` converts the goal into `⊢ lhs = ?rhs` form and applies the tactic sequence.
   The tactic does not have to solve the goal completely, and remaining goals are turned back
@@ -113,7 +107,6 @@ in Lean 4 core.
 
 * `discharge => tacticSeq` takes a goal `| p` with `p` a proposition, uses the tactic sequence
   to prove `⊢ p`, and then closes the goal to convert `p` to `True`. (Mathlib)
-
 * `with_reducible convSeq` changes the transparency settings to `reducible` while evaluating the
   `conv` sequence. (Mathlib)
 
@@ -121,13 +114,11 @@ in Lean 4 core.
 
 * `congr` (synonym: `args`) creates subgoals for every immediate subexpression of the expression.
   You can use `rfl` to skip any of these subgoals.
-
 * `lhs` (synonym: `left`) traverses into the second-to-last argument of the expression.
   (Implemented using `congr`.)
 
 * `rhs` (synonym: `right`) traverses into the last argument of the expression.
   (Implemented using `congr`.)
-
 * `arg i` (and `arg @i`) traverses into the `i`th explicit argument (resp. the `i`th argument)
   of the expression. (Implemented using `congr`.)
 
@@ -153,17 +144,14 @@ in Lean 4 core.
 * `change t` changes the expression to `t` if the expression and `t` are definitionally equal.
 * `equals t => tacticSeq` changes the current expression, say `e`, to `t`, and asks you to prove
   the equality `e = t`. (Batteries)
-
 * `rw [thms...]` rewrites the expression using the given theorems. The syntax is similar to `rw`.
 * `erw [thms...]` rewrites the expression using the given theorems. The syntax is similar to `erw`.
 
 * `simp [thms...]` applies `simp` to rewrite the expression. The syntax is similar to `simp`.
 * `dsimp [thms...]` applies `dsimp` to rewrite the expression. The syntax is similar to `dsimp`.
-
 * `simp_match` simplifies `match` expressions.
 * `apply e` applies `e` to the goal (which remember is `⊢ lhs = ?rhs`) using the `apply` tactic.
   Strange results may occur if the hypotheses of `e` are not equalities.
-
 * `refine e` applies `e` to the goal (which remember is `⊢ lhs = ?rhs`) using the `refine` tactic.
   Strange results may occur if the placeholders in `e` are not equalities.
 
@@ -177,7 +165,6 @@ in Lean 4 core.
 
 * `apply_congr` applies a relevant `@[congr]` lemma, which can be better suited for a function
   than the congruence lemma that the `congr` tactic might generate. (Mathlib)
-
 * `slice i j` (for category theory) reassociates a composition of morphisms to focus on
   the composition of morphisms `i` through `j`. (Mathlib)
 
@@ -186,7 +173,6 @@ in Lean 4 core.
 * `whnf` reduces the expression to weak-head normal form.
 * `zeta` applies zeta reduction to the expression (i.e., substitutes all `let` expressions
   and expands all local variables).
-
 * `reduce` reduces the expression like the `#reduce` command.
   (Documentation says "for debugging purposes only.")
 
@@ -202,7 +188,6 @@ in Lean 4 core.
 
 * `trace_state` prints the current goal state (runs the `trace_state` tactic)
 * `fail_if_success convSeq` fails if the `conv` sequence succeeds.
-
 * `guard_expr` and `guard_target` for asserting that certain expressions are equal to others.
   (Batteries)
 
@@ -213,7 +198,6 @@ in Lean 4 core.
 
 * `conv_lhs ... => ...` and `conv_rhs ... => ...` are like `conv`, but they immediately use
   `lhs` or `rhs` (respectively). (Mathlib)
-
 * `conv' ... => ...` is like `conv` but assumes the goal is already annotated as a `conv` goal.
   Used internally to go back and forth between tactic mode and conv mode.
 

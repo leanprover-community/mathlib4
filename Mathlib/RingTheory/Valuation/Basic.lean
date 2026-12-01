@@ -45,7 +45,6 @@ sense. Note that we use 1.27(iii) of [wedhorn_adic] as the definition of equival
   equivalent valuations.
 * `orderMonoidIso₀` is the ordered isomorphism between the `ValueGroup₀`'s of two
   equivalent valuations.
-
 * `AddValuation R Γ₀`, the type of additive valuations on `R` with values in a
   linearly ordered additive commutative group with a top element, `Γ₀`.
 

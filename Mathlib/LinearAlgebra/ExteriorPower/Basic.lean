@@ -17,7 +17,6 @@ We study the exterior powers of a module `M` over a commutative ring `R`.
 
 * `exteriorPower.ιMulti` is the canonical alternating map on `M` with values in `⋀[R]^n M`.
 * `exteriorPower.presentation R n M` is the standard presentation of the `R`-module `⋀[R]^n M`.
-
 * `exteriorPower.map n f : ⋀[R]^n M →ₗ[R] ⋀[R]^n N` is the linear map on `nth` exterior powers
   induced by a linear map `f : M →ₗ[R] N`. (See the file
   `Mathlib/Algebra/Category/ModuleCat/ExteriorPower.lean` for the corresponding functor

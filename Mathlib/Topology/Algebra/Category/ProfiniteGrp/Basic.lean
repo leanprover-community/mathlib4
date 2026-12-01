@@ -20,7 +20,6 @@ disconnected.
 
 * `ProfiniteGrp` is the category of profinite groups.
 * `ProfiniteGrp.pi` : An arbitrary product of profinite groups is also a profinite group.
-
 * `ofFiniteGrp` : A `FiniteGrp` when given the discrete topology can be considered as a
   profinite group.
 

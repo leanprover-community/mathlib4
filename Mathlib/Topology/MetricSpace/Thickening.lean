@@ -22,7 +22,6 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 * `Disjoint.exists_cthickenings`: two disjoint sets admit disjoint closed thickenings
 * `IsCompact.exists_cthickening_subset_open`: if `s` is compact, `t` is open and `s ⊆ t`,
   some `cthickening` of `s` is contained in `t`.
-
 * `Metric.hasBasis_nhdsSet_cthickening`: the `cthickening`s of a compact set `K` form a basis
   of the neighbourhoods of `K`
 * `Metric.closure_eq_iInter_cthickening'`: the closure of a set equals the intersection

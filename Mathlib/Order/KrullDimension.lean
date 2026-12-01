@@ -37,13 +37,11 @@ coheight is defined to be `sup {n | a ≤ a₀ < a₁ < ... < aₙ}` .
 * The height is monotone (`height_mono`), and strictly monotone if finite (`height_strictMono`).
 * The coheight is antitone (`coheight_anti`), and strictly antitone if finite
   (`coheight_strictAnti`).
-
 * The height is the supremum of the successor of the height of all smaller elements
   (`height_eq_iSup_lt_height`).
 
 * The elements of height zero are the minimal elements (`height_eq_zero`), and the elements of
   height `n` are minimal among those of height `≥ n` (`height_eq_coe_iff_minimal_le_height`).
-
 * Concrete calculations for the height, coheight and Krull dimension in `ℕ`, `ℤ`, `WithTop`,
   `WithBot` and `ℕ∞`.
 
