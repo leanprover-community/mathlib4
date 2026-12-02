@@ -44,11 +44,11 @@ formulate the martingale convergence theorem.
   and converges in measure.
 
 ## Tags
+
 uniformly integrable, uniformly absolutely continuous integral, Vitali convergence theorem
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -1015,9 +1015,9 @@ lemma UniformIntegrable.uniformIntegrable_of_tendstoInMeasure {κ : Type*} (u : 
 `UniformIntegrable`, then `g` is in `Lp`. -/
 lemma UniformIntegrable.memLp_of_tendstoInMeasure {κ : Type*} {u : Filter κ} [NeBot u]
     [IsCountablyGenerated u] {f : κ → α → β} {g : α → β}
-    (hUI : UniformIntegrable f p μ) (htends : TendstoInMeasure μ f u g) :
+    (hUI : UniformIntegrable f p μ) (htends : TendstoInMeasure μ f u g) (hp : p ≠ 0) :
     MemLp g p μ := by
-  simpa using (hUI.uniformIntegrable_of_tendstoInMeasure u).memLp ⟨g, ⟨fun n => n, htends⟩⟩
+  simpa using (hUI.uniformIntegrable_of_tendstoInMeasure u).memLp hp ⟨g, ⟨fun n => n, htends⟩⟩
 
 /-- Suppose `f` is a sequence of functions that converges in measure to `g`. If `f` is
 `UniformIntegrable`, then `g` is integrable. -/
@@ -1025,7 +1025,7 @@ lemma UniformIntegrable.integrable_of_tendstoInMeasure {κ : Type*} {u : Filter 
     [IsCountablyGenerated u] {f : κ → α → β} {g : α → β}
     (hUI : UniformIntegrable f 1 μ) (htends : TendstoInMeasure μ f u g) :
     Integrable g μ :=
-  memLp_one_iff_integrable.mp (hUI.memLp_of_tendstoInMeasure htends)
+  memLp_one_iff_integrable.mp (hUI.memLp_of_tendstoInMeasure htends one_ne_zero)
 
 /-- If `fn` is `UniformIntegrable`, then the family of a.e. limits of sequences of `fn` is
 `UniformIntegrable`. -/
@@ -1045,9 +1045,9 @@ lemma UniformIntegrable.uniformIntegrable_of_ae_tendsto {κ : Type*} (u : Filter
 `UniformIntegrable`, then `g` is in `Lp`. -/
 lemma UniformIntegrable.memLp_of_ae_tendsto {κ : Type*} {u : Filter κ} [NeBot u]
     [IsCountablyGenerated u] {f : κ → α → β} {g : α → β} (hUI : UniformIntegrable f p μ)
-    (htends : ∀ᵐ (x : α) ∂μ, Tendsto (fun n ↦ f n x) u (𝓝 (g x))) :
+    (htends : ∀ᵐ (x : α) ∂μ, Tendsto (fun n ↦ f n x) u (𝓝 (g x))) (hp : p ≠ 0) :
     MemLp g p μ := by
-  simpa using (hUI.uniformIntegrable_of_ae_tendsto u).memLp ⟨g, ⟨fun n => n, htends⟩⟩
+  simpa using (hUI.uniformIntegrable_of_ae_tendsto u).memLp hp ⟨g, ⟨fun n => n, htends⟩⟩
 
 /-- Suppose `f` is a sequence of functions that converges a.e. to `g`. If `f` is
 `UniformIntegrable`, then `g` is integrable. -/
@@ -1055,7 +1055,7 @@ lemma UniformIntegrable.integrable_of_ae_tendsto {κ : Type*} {u : Filter κ} [N
     [IsCountablyGenerated u] {f : κ → α → β} {g : α → β} (hUI : UniformIntegrable f 1 μ)
     (htends : ∀ᵐ (x : α) ∂μ, Tendsto (fun n ↦ f n x) u (𝓝 (g x))) :
     Integrable g μ :=
-  memLp_one_iff_integrable.mp (hUI.memLp_of_ae_tendsto htends)
+  memLp_one_iff_integrable.mp (hUI.memLp_of_ae_tendsto htends one_ne_zero)
 
 end UniformIntegrable
 

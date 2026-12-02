@@ -16,6 +16,7 @@ This file collects various results related to the Lebesgue dominated convergence
 for the Bochner integral.
 
 ## Main results
+
 - `MeasureTheory.tendsto_integral_of_dominated_convergence`:
   the Lebesgue dominated convergence theorem for the Bochner integral
 - `MeasureTheory.hasSum_integral_of_dominated_convergence`:
@@ -246,9 +247,7 @@ theorem hasSum_intervalIntegral_of_summable_norm [Countable ι] {f : ι → C(�
   · exact intervalIntegrable_const
   · refine ae_of_all _ fun x hx => Summable.hasSum ?_
     let x : (⟨uIcc a b, isCompact_uIcc⟩ : Compacts ℝ) := ⟨x, ⟨hx.1.le, hx.2⟩⟩
-    have := hf_sum.of_norm
-    simpa only [Compacts.coe_mk, ContinuousMap.restrict_apply]
-      using ContinuousMap.summable_apply this x
+    exact summable_apply hf_sum.of_norm x
 
 theorem tsum_intervalIntegral_eq_of_summable_norm [Countable ι] {f : ι → C(ℝ, E)}
     (hf_sum : Summable fun i : ι => ‖(f i).restrict (⟨uIcc a b, isCompact_uIcc⟩ : Compacts ℝ)‖) :

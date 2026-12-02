@@ -11,11 +11,11 @@ public import Mathlib.Algebra.Group.Subgroup.Ker
 # Saturated subgroups
 
 ## Tags
+
 subgroup, subgroups
 -/
 
 @[expose] public section
-
 
 namespace Submonoid
 
