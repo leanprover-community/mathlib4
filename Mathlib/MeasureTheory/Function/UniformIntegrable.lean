@@ -312,32 +312,6 @@ theorem unifLpTail_exponent_top_iff (hf : ∀ i, AEStronglyMeasurable (f i) μ) 
     filter_upwards [ae_le_eLpNormEssSup (f := f i)] with x hx hxm
     grind [le_iSup (fun j ↦ eLpNormEssSup (f j) μ) i]
 
-private theorem unifLpTail_exponent_zero_add (hf : UnifLpTail f 0 μ) (hg : UnifLpTail g 0 μ)
-    (hfm : ∀ i, AEStronglyMeasurable (f i) μ) (hgm : ∀ i, AEStronglyMeasurable (g i) μ) :
-    UnifLpTail (f + g) 0 μ := by
-  -- If `c ≤ f i + g i`, then either `c / 2 ≤ ‖f i‖ₑ` or `c / 2 ≤ ‖g i‖ₑ`.
-  -- By this observation, `{ c ≤ ‖f i + g i‖ₑ } ⊆ { c / 2 ≤ ‖f i‖ₑ } ∪ { c / 2 ≤ ‖g i‖ₑ }`,
-  -- and we can control the measure of the latter set.
-  simp only [unifLpTail_exponent_zero_iff hfm, unifLpTail_exponent_zero_iff hgm, Pi.add_def f g,
-    unifLpTail_exponent_zero_iff fun i ↦ (hfm i).add (hgm i), ENNReal.tendsto_nhds_zero] at hf hg ⊢
-  intro ε hε
-  obtain ⟨a, ha, haμ⟩ : ∃ a < ∞, ∀ {c}, c ∈ Ioi a → ⨆ i, μ { x | c ≤ ‖f i x‖ₑ } ≤ ε / 2 :=
-    _root_.nhds_top_basis.eventually_iff.1 (hf (ε / 2) (ε.half_pos hε.ne'))
-  obtain ⟨b, hb, hbμ⟩ : ∃ b < ∞, ∀ {c}, c ∈ Ioi b → ⨆ i, μ { x | c ≤ ‖g i x‖ₑ } ≤ ε / 2 :=
-    _root_.nhds_top_basis.eventually_iff.1 (hg (ε / 2) (ε.half_pos hε.ne'))
-  refine _root_.nhds_top_basis.eventually_iff.2 ⟨max (2 * a) (2 * b), by finiteness, fun c hc ↦ ?_⟩
-  simp only [mem_Ioi, sup_lt_iff, iSup_le_iff, Pi.add_apply] at hc haμ hbμ ⊢
-  intro i
-  apply le_trans (b := μ ({ x | c / 2 ≤ ‖f i x‖ₑ} ∪ { x | c / 2 ≤ ‖g i x‖ₑ}))
-  · refine measure_mono fun x ↦ ?_
-    contrapose
-    simp only [mem_union, mem_ofPred_eq, not_or, not_le, and_imp]
-    intro hfx hgx
-    grw [eNorm_add_le, ENNReal.add_lt_add hfx hgx, c.add_halves]
-  · repeat rw [mul_comm 2 _, ← ENNReal.lt_div_iff_mul_lt (.inl two_ne_zero) (.inl ofNat_ne_top)]
-      at hc
-    grw [measure_union_le _ _, add_le_add (haμ hc.1 i) (hbμ hc.2 i), ε.add_halves]
-
 namespace UniformIntegrable
 
 
