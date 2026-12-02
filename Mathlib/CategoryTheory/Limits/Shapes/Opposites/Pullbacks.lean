@@ -80,7 +80,8 @@ namespace PushoutCocone
 to_dual_name_hint Fst Inl, Snd Inr
 
 /-- The obvious map `PushoutCocone f g → PullbackCone f.unop g.unop` -/
-@[to_dual (attr := implicit_reducible, simps!)]
+@[to_dual (attr := implicit_reducible, simps!)
+/-- The obvious map `PullbackCone f g → PushoutCocone f.unop g.unop` -/]
 def unop {X Y Z : Cᵒᵖ} {f : X ⟶ Y} {g : X ⟶ Z} (c : PushoutCocone f g) :
     PullbackCone f.unop g.unop :=
   Cocone.unop ((Cocone.precompose (opCospan f.unop g.unop).hom).obj
@@ -209,7 +210,9 @@ theorem pullbackIsoUnopPushout_hom_inr {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) [
 
 /-- The pullback of `f` and `g` in `Cᵒᵖ` is isomorphic to the pushout of
 `f.unop` and `g.unop` in `C`. -/
-@[to_dual]
+@[to_dual
+/-- The pushout of `f` and `g` in `Cᵒᵖ` is isomorphic to the pullback of
+`f.unop` and `g.unop` in `C`. -/]
 noncomputable def pullbackIsoOpPushout {X Y Z : Cᵒᵖ} (f : X ⟶ Z) (g : Y ⟶ Z) [h : HasPullback f g] :
     pullback f g ≅ op (pushout f.unop g.unop) :=
   IsLimit.conePointUniqueUpToIso (@limit.isLimit _ _ _ _ _ h)
