@@ -52,3 +52,5 @@ protected theorem center_pi : center R (Π i, S i) = pi .univ fun i ↦ center R
   SetLike.coe_injective Set.center_pi
 
 end Subalgebra
+
+-- Cache test: this comment changes the module key.

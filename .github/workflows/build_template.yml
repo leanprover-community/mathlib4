@@ -178,15 +178,6 @@ jobs:
           export HERMETIC_RO_PATHS
           ../tools-branch/scripts/hermetic/run-probe.sh "$shim" .lake/hermetic-probe
 
-      # PROTOTYPE: rebuild a sample of Mathlib with the shim, then without it.
-      - name: hermetic sample rebuild
-        run: |
-          shim="$PWD/hermetic-sysroot"
-          cd pr-branch
-          HERMETIC_RO_PATHS="$(../tools-branch/scripts/hermetic/read-paths.py "$shim" . Mathlib Archive Counterexamples Wanted)"
-          export HERMETIC_RO_PATHS
-          ../tools-branch/scripts/hermetic/rebuild-sample.sh "$shim" Mathlib/Tactic Mathlib/Util Mathlib/Order
-
       - name: begin gh-problem-match-wrap for build step
         uses: leanprover-community/gh-problem-matcher-wrap@65a654fcdf7b64ff7633bc7a558f7b46d59a27bf # 2026-06-25
         with:
