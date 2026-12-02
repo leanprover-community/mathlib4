@@ -27,8 +27,8 @@ This file introduces the commuting probability of finite groups.
 
 ## Main statements
 
-* `commProb_le_commProb_quotient`: The commuting probability does not decrease when passing to a
-  quotient.
+* `Subgroup.commProb_le_commProb_quotient`: The commuting probability does not decrease when
+  passing to a quotient.
 * `isMulCommutative_of_five_eighths_lt_commProb`: A finite group with commuting probability
   greater than `5 / 8` is commutative.
 * `isNilpotent_of_one_half_lt_commProb`: A finite group with commuting probability greater than
@@ -150,6 +150,25 @@ theorem Subgroup.commProb_quotient_le [H.Normal] : commProb (G ⧸ H) ≤ commPr
   · exact Nat.cast_ne_zero.mpr Finite.card_pos.ne'
   · exact Nat.cast_pos.mpr Finite.card_pos
 
+theorem Subgroup.commProb_le_commProb_quotient [H.Normal] :
+    commProb G ≤ commProb (G ⧸ H) := by
+  let f (x : G) : H := ⟨(x : G ⧸ H).out⁻¹ * x, QuotientGroup.eq.mp (QuotientGroup.out_eq' _)⟩
+  have hf (x : G) : x = (x : G ⧸ H).out * f x := by simp [f]
+  have key : Nat.card {p : G × G // Commute p.1 p.2} ≤
+      Nat.card {p : (G ⧸ H) × (G ⧸ H) // Commute p.1 p.2} * (Nat.card H * Nat.card H) := by
+    rw [← Nat.card_prod, ← Nat.card_prod]
+    refine Nat.card_le_card_of_injective (fun p ↦ (⟨((p.val.1 : G ⧸ H), (p.val.2 : G ⧸ H)),
+      p.property.map (QuotientGroup.mk' H)⟩, f p.val.1, f p.val.2)) fun p q hpq ↦ ?_
+    simp only [Prod.mk.injEq, Subtype.ext_iff] at hpq
+    ext
+    · rw [hf p.val.1, hf q.val.1, hpq.1.1, hpq.2.1]
+    · rw [hf p.val.2, hf q.val.2, hpq.1.2, hpq.2.2]
+  have hq : (0 : ℚ) < Nat.card (G ⧸ H) := Nat.cast_pos.mpr Nat.card_pos
+  have hN : (0 : ℚ) < Nat.card H := Nat.cast_pos.mpr Nat.card_pos
+  rw [commProb_def, commProb_def, H.card_eq_card_quotient_mul_card_subgroup, Nat.cast_mul,
+    div_le_div_iff₀ (by positivity) (by positivity)]
+  exact_mod_cast (Nat.mul_le_mul_right (Nat.card (G ⧸ H) ^ 2) key).trans_eq (by ring)
+
 variable (G)
 
 theorem inv_card_commutator_le_commProb : (↑(Nat.card (commutator G)))⁻¹ ≤ commProb G :=
@@ -196,26 +215,6 @@ theorem isMulCommutative_of_five_eighths_lt_commProb (h : 5 / 8 < commProb G) :
     exact_mod_cast key
   push_cast at this h
   linarith
-
-/-- The commuting probability does not decrease when passing to a quotient. -/
-theorem commProb_le_commProb_quotient (N : Subgroup G) [N.Normal] :
-    commProb G ≤ commProb (G ⧸ N) := by
-  let f (x : G) : N := ⟨(x : G ⧸ N).out⁻¹ * x, QuotientGroup.eq.mp (QuotientGroup.out_eq' _)⟩
-  have hf (x : G) : x = (x : G ⧸ N).out * f x := by simp [f]
-  have key : Nat.card {p : G × G // Commute p.1 p.2} ≤
-      Nat.card {p : (G ⧸ N) × (G ⧸ N) // Commute p.1 p.2} * (Nat.card N * Nat.card N) := by
-    rw [← Nat.card_prod, ← Nat.card_prod]
-    refine Nat.card_le_card_of_injective (fun p ↦ (⟨((p.val.1 : G ⧸ N), (p.val.2 : G ⧸ N)),
-      p.property.map (QuotientGroup.mk' N)⟩, f p.val.1, f p.val.2)) fun p q hpq ↦ ?_
-    simp only [Prod.mk.injEq, Subtype.ext_iff] at hpq
-    ext
-    · rw [hf p.val.1, hf q.val.1, hpq.1.1, hpq.2.1]
-    · rw [hf p.val.2, hf q.val.2, hpq.1.2, hpq.2.2]
-  have hq : (0 : ℚ) < Nat.card (G ⧸ N) := Nat.cast_pos.mpr Nat.card_pos
-  have hN : (0 : ℚ) < Nat.card N := Nat.cast_pos.mpr Nat.card_pos
-  rw [commProb_def, commProb_def, N.card_eq_card_quotient_mul_card_subgroup, Nat.cast_mul,
-    div_le_div_iff₀ (by positivity) (by positivity)]
-  exact_mod_cast (Nat.mul_le_mul_right (Nat.card (G ⧸ N) ^ 2) key).trans_eq (by ring)
 
 /-- A nontrivial finite group with trivial center has commuting probability at most `1 / 2`. -/
 theorem commProb_le_one_half_of_center_eq_bot [Nontrivial G] (hZ : center G = ⊥) :
@@ -274,7 +273,8 @@ theorem isNilpotent_of_one_half_lt_commProb (h : 1 / 2 < commProb G) : IsNilpote
   rcases subsingleton_or_nontrivial G with hG | hG
   · infer_instance
   have hZ : center G ≠ ⊥ := fun hZ ↦ h.not_ge (commProb_le_one_half_of_center_eq_bot hZ)
-  refine of_quotient_center_nilpotent (ih _ ?_ (h.trans_le (commProb_le_commProb_quotient _)) rfl)
+  refine of_quotient_center_nilpotent
+    (ih _ ?_ (h.trans_le (center G).commProb_le_commProb_quotient) rfl)
   rw [← hn, (center G).card_eq_card_quotient_mul_card_subgroup]
   exact lt_mul_of_one_lt_right Nat.card_pos ((center G).one_lt_card_iff_ne_bot.mpr hZ)
 
