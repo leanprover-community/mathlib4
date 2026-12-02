@@ -143,7 +143,7 @@ lake exe cache get --lake
 lake build
 ```
 
-- `--scope=REF` selects the mathlib commit. The default is the commit of the mathlib checkout.
+- `--scope=REF` selects the mathlib commit. The default is the revision of mathlib that your `lake-manifest.json` pins, or the `HEAD` commit of a mathlib checkout. In a project that requires mathlib, `--scope` should be a full commit SHA: Git resolves any other ref in Lake's copy of mathlib, whose branches can be out of date.
 - `get! --lake` downloads the revision files and the artifacts again, also when Lake's cache holds them.
 - `MATHLIB_CACHE_LAKE=1` selects `--lake` for `get`, `get!` and `put`. With it, the `lake update` hook of mathlib also reads Lake's cache.
 - The cache directory is `LAKE_CACHE_DIR`, which `lake exe` sets, or `.lake/cache` in the workspace.

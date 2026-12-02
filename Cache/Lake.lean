@@ -67,11 +67,36 @@ structure Target where
   rev : String
   slug : String
 
-/-- Resolves the target. `rev?` is a git ref of the Mathlib checkout of `CacheM`, `HEAD` when
-absent. The toolchain slug comes from the `lean-toolchain` of the workspace in the current
-directory, which names the toolchain that builds with the outputs. -/
-def resolveTarget (rev? : Option String) : CacheM Target := do
-  let rev ← resolveGitRef (rev?.getD "HEAD")
+/-- The revision of mathlib that the manifest `manifestFile` pins: the `rev` of its Git entry named
+`mathlib`. `none` when the manifest is missing, or has no such entry, as in mathlib's own manifest. -/
+def manifestRev? (manifestFile : FilePath := "lake-manifest.json") : IO (Option String) := do
+  let some manifest ← Lake.Manifest.load? manifestFile
+    | return none
+  for entry in manifest.packages do
+    if entry.prettyName == mathlibName then
+      if let .git (rev := rev) .. := entry.src then
+        return some rev
+  return none
+
+/--
+Resolves the target. The mathlib commit is:
+
+* `scope?` when it is a full commit SHA;
+* `scope?` resolved by git in the mathlib checkout of `CacheM`, for any other ref;
+* without `scope?`, the revision that the manifest of the workspace in the current directory pins
+  (`manifestRev?`), so a project that requires mathlib needs no Git repository;
+* otherwise, the `HEAD` commit of the mathlib checkout.
+
+The toolchain slug comes from the `lean-toolchain` of the workspace in the current directory, which
+names the toolchain that builds with the outputs.
+-/
+def resolveTarget (scope? : Option String) : CacheM Target := do
+  let rev ← match scope? with
+    | some ref => if GitRev.isFullSha1 ref then pure ref else resolveGitRef ref
+    | none => do
+      match ← manifestRev? with
+      | some rev => pure rev
+      | none => resolveGitRef "HEAD"
   let toolchain ← IO.FS.readFile "lean-toolchain"
   return { rev, slug := toolchainSlug toolchain }
 
@@ -198,7 +223,7 @@ def selected (command : String) (options : List String) : IO Bool := do
 
 /--
 Runs a command of `cache` on Lake's cache. `args` are the positional arguments and `options` the
-`--` options of the command line. `--scope=REF` selects the mathlib commit, `HEAD` by default.
+`--` options of the command line. `--scope=REF` selects the mathlib commit (`resolveTarget`).
 `put` uploads the staging directory of `--staging-dir=DIR`.
 -/
 def main (args options : List String) : CacheM Unit := do

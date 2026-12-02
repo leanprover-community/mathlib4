@@ -6,6 +6,7 @@ Authors: Marcelo Lynch
 module
 
 public import Cache.Cli
+public import Cache.Lake
 public import Cache.Lean
 public import Cache.Location
 public import Cache.Marker
@@ -963,6 +964,39 @@ end GitFallback
 section CliOptions
 
 open Cache.Cli
+
+/-- `manifestRev?` reads mathlib's revision from a downstream manifest, and finds none in mathlib's
+own manifest or for a path dependency. -/
+def test_manifestRev : IO Unit := do
+  IO.println "manifestRev?:"
+  let dir ← IO.FS.createTempDir
+  try
+    let rev := "8022e4db60a0ecf6bdf1168e1dcb3d6e07497b2a"
+    let entry (name src : String) : String :=
+      s!"\{\"name\": \"{name}\", \"scope\": \"\", \"inherited\": false, " ++
+        s!"\"configFile\": \"lakefile.lean\", \"manifestFile\": \"lake-manifest.json\", {src}}"
+    let gitSrc (r : String) : String :=
+      s!"\"type\": \"git\", \"url\": \"https://example.invalid/mathlib4\", \"rev\": \"{r}\", " ++
+        "\"inputRev\": \"master\", \"subDir\": null"
+    let manifest (name : String) (entries : List String) : String :=
+      s!"\{\"version\": \"1.3.0\", \"name\": \"{name}\", \"lakeDir\": \".lake\", " ++
+        s!"\"packagesDir\": \".lake/packages\", \"packages\": [{", ".intercalate entries}]}"
+    let check (label : String) (contents : String) (expected : Option String) : IO Unit := do
+      let file := dir / s!"{label}.json"
+      IO.FS.writeFile file contents
+      let actual ← Cache.LakeCache.manifestRev? file
+      assertTrue s!"{label}: {actual}" (actual == expected)
+    check "downstream" (manifest "downstream"
+      [entry "batteries" (gitSrc "0000000000000000000000000000000000000000"),
+       entry "mathlib" (gitSrc rev)]) (some rev)
+    check "mathlib-root" (manifest "mathlib"
+      [entry "batteries" (gitSrc "0000000000000000000000000000000000000000")]) none
+    check "path-dependency" (manifest "downstream"
+      [entry "mathlib" "\"type\": \"path\", \"dir\": \"../mathlib4\""]) none
+    let missing ← Cache.LakeCache.manifestRev? (dir / "absent.json")
+    assertTrue "missing manifest" (missing == none)
+  finally
+    IO.FS.removeDirAll dir
 
 /-- `isKnownOpt` is the gatekeeper that decides whether a `--`-prefixed token
 in the command line is a recognized option or a typo. Unknown options error
@@ -1940,6 +1974,7 @@ def runAll : IO Unit := do
   test_headIsAncestorOfMaster_gitFallback
   test_parseEnvFlag
   test_isKnownOpt
+  test_manifestRev
   test_parseNamedOpt
   test_parseFlagOpt
   test_curlFollowRedirectArgs
