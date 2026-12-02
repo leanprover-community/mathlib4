@@ -219,6 +219,11 @@ theorem isMulCommutative_of_five_eighths_lt_commProb (h : 5 / 8 < commProb G) :
   push_cast at this h
   linarith
 
+/-- A finite group is commutative if and only if its commuting probability is greater than
+`5 / 8`. -/
+theorem five_eighths_lt_commProb_iff : 5 / 8 < commProb G ↔ IsMulCommutative G :=
+  ⟨isMulCommutative_of_five_eighths_lt_commProb, fun _ ↦ by rw [commProb_eq_one]; norm_num⟩
+
 /-- A nontrivial finite group with trivial center has commuting probability at most `1 / 2`. -/
 theorem commProb_le_one_half_of_center_eq_bot [Nontrivial G] (hZ : center G = ⊥) :
     commProb G ≤ 1 / 2 := by
