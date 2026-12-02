@@ -4,7 +4,7 @@ name: Publish Lake cache
 # built, to the bucket that https://lakecache.mathlib.org serves.
 # `lake exe cache put --lake` and `lake exe cache get --lake` (`Cache/Lake.lean`)
 # define the layout:
-#   revisions/mathlib4/<name>/<toolchain-slug>/<mathlib-sha>.jsonl
+#   revisions/mathlib4/<name>/<toolchain-slug>/<mathlib-sha>/<package-rev>.jsonl
 #   artifacts/mathlib4/<name>/<toolchain-slug>/<content-hash>.art
 # `<name>` is mathlib or a package of its manifest.
 #
@@ -120,7 +120,7 @@ jobs:
           set -euo pipefail
           slug="$(tr -c 'A-Za-z0-9._-' '-' < <(printf %s "$(cat pr-branch/lean-toolchain)"))"
           for sha in $(gh api "repos/${GITHUB_REPOSITORY}/commits?sha=${BUILT_SHA}&per_page=100" --jq '.[1:][].sha'); do
-            if curl -fsI "https://lakecache.mathlib.org/revisions/mathlib4/mathlib/${slug}/${sha}.jsonl" >/dev/null 2>&1; then
+            if curl -fsI "https://lakecache.mathlib.org/revisions/mathlib4/mathlib/${slug}/${sha}/${sha}.jsonl" >/dev/null 2>&1; then
               echo "sha=${sha}" >> "$GITHUB_OUTPUT"
               exit 0
             fi
