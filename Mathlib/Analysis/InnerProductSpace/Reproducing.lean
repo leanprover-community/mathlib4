@@ -630,6 +630,14 @@ theorem hasSum_outerKernel_apply {ι : Type*} (b : HilbertBasis ι 𝕜 H) (x y 
     HasSum (fun i ↦ outerKernel 𝕜 (b i) x y v) (kernel H x y v) := by
   simpa [HilbertBasis.repr_apply_apply] using (b.hasSum_repr (kerFun H y v)).mapL (eval H x)
 
+theorem summable_outerKernel_apply {ι : Type*} (b : HilbertBasis ι 𝕜 H) (x y : X) (v : V) :
+    Summable (fun i ↦ outerKernel 𝕜 (b i) x y v) :=
+  (hasSum_outerKernel_apply b x y v).summable
+
+theorem tsum_outerKernel_apply {ι : Type*} (b : HilbertBasis ι 𝕜 H) (x y : X) (v : V) :
+    ∑' i, outerKernel 𝕜 (b i) x y v = kernel H x y v :=
+  (hasSum_outerKernel_apply b x y v).tsum_eq
+
 variable (𝕜) in
 lemma posSemidef_outerKernel (f : X → V) : (outerKernel 𝕜 f).PosSemidef := by
   rw [posSemidef_iff_re_sum_kernel']
