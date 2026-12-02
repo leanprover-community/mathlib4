@@ -215,12 +215,13 @@ theorem mem_adjoint_domain_iff_exists {T : E →ₗ.[𝕜] F} (y : F) :
   let ℓExt := ℓ.extend i
   use ((InnerProductSpace.toDual 𝕜 D).symm ℓExt : E)
   intro x
-  change ⟪(InnerProductSpace.toDual 𝕜 D).symm ℓExt, i x⟫ = ℓ x
-  rw [InnerProductSpace.toDual_symm_apply]
-  apply ContinuousLinearMap.extend_eq
-  · apply (denseRange_inclusion_iff T.domain.le_topologicalClosure).2
-    simp
-  · exact (isUniformEmbedding_set_inclusion T.domain.le_topologicalClosure).isUniformInducing
+  calc
+    ⟪(InnerProductSpace.toDual 𝕜 D).symm ℓExt, i x⟫ = ℓExt (i x) := by simp
+    _ = ℓ x := by
+      apply ContinuousLinearMap.extend_eq
+      · apply (denseRange_inclusion_iff T.domain.le_topologicalClosure).2
+        simp
+      · exact (isUniformEmbedding_set_inclusion T.domain.le_topologicalClosure).isUniformInducing
 
 end LinearPMap
 
