@@ -465,3 +465,29 @@ lemma toMultiplicative_single [DecidableEq M] (m : M) (r : R) :
   rfl
 
 end TotalAddMonoidAlgebra
+
+namespace TotalMonoidAlgebra
+
+variable [Semiring R] [Mul M] [HasMulAntidiagonal M]
+
+variable (R M) in
+/-- The equivalence between `TotalMonoidAlgebra` and `TotalAddMonoidAlgebra` in terms of `Additive` -/
+@[simps]
+def toAdditive : TotalMonoidAlgebra R M ≃+* TotalAddMonoidAlgebra R (Additive M) where
+  toFun x := .ofCoeff <| x.coeff.comp Additive.toMul
+  invFun x := .ofCoeff <| x.coeff.comp Additive.ofMul
+  left_inv x := by ext; simp
+  right_inv x := by ext; simp
+  map_add' x y := by ext; simp
+  map_mul' x y := by
+    ext
+    simp [coeff_mul, TotalAddMonoidAlgebra.coeff_mul, antidiagonal]
+    rfl
+
+@[simp]
+lemma toAdditive_single [DecidableEq M] (m : M) (r : R) :
+    toAdditive R M (single m r) = .single (.ofMul m) r := by
+  ext; simp [toAdditive, Pi.single_apply]
+  rfl
+
+end TotalMonoidAlgebra
