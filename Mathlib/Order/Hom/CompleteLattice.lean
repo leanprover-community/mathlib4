@@ -125,7 +125,7 @@ def sSupHom.ofClass [SupSet α] [SupSet β] [FunLike F α β] [sSupHomClass F α
 /-- Turn a bundled morphism with a `FrameHomClass` instance into a `FrameHom`. -/
 def FrameHom.ofClass [CompleteLattice α] [CompleteLattice β] [FunLike F α β] [FrameHomClass F α β]
     (f : F) : FrameHom α β :=
-  ⟨f, FrameHomClass.map_sSup f⟩
+  { InfTopHom.ofClass f with map_sSup' := FrameHomClass.map_sSup f }
 
 /-- Turn a bundled morphism with a `CompleteLatticeHomClass` instance into a
 `CompleteLatticeHom`. -/
