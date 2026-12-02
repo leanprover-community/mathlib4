@@ -440,9 +440,6 @@ instance : IsMulFG (𝓞 K)ˣ :=
     isAddFG_additive_iff.mp <| Module.Finite.iff_addGroup_fg.mp inferInstance
   .of_subgroup_quotient (torsion K)
 
-instance : Module.Finite ℤ (Additive (𝓞 K)ˣ) :=
-  Module.Finite.iff_addGroup_fg.mpr inferInstance
-
 theorem finrank_modTorsion : finrank ℤ (Additive ((𝓞 K)ˣ ⧸ (torsion K))) = rank K := by
   rw [← LinearEquiv.finrank_eq (logEmbeddingEquiv K).symm, unitLattice_rank]
 
