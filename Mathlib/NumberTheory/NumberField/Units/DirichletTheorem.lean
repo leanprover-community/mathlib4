@@ -435,7 +435,7 @@ instance : Module.Free ℤ (Additive ((𝓞 K)ˣ ⧸ (torsion K))) := by
 instance : Module.Finite ℤ (Additive ((𝓞 K)ˣ ⧸ (torsion K))) := by
   classical exact Module.Finite.equiv (logEmbeddingEquiv K).symm
 
-instance : Monoid.FG (𝓞 K)ˣ :=
+instance : IsMulFG (𝓞 K)ˣ :=
   have : IsMulFG ((𝓞 K)ˣ ⧸ torsion K) :=
     isAddFG_additive_iff.mp <| Module.Finite.iff_addGroup_fg.mp inferInstance
   .of_subgroup_quotient (torsion K)
