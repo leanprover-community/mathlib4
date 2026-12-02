@@ -39,12 +39,20 @@ instance instMonoidWithZero [MonoidWithZero α] : MonoidWithZero αᵐᵒᵖ whe
   __ := instMonoid
   __ := instMulZeroOneClass
 
+instance instCommMonoidWithZero [CommMonoidWithZero α] : CommMonoidWithZero αᵐᵒᵖ where
+  __ := instMonoidWithZero
+  __ := instCommMonoid
+
 instance instGroupWithZero [GroupWithZero α] : GroupWithZero αᵐᵒᵖ where
   __ := instMonoidWithZero
   __ := instNontrivial
   __ := instDivInvMonoid
   mul_inv_cancel _ hx := unop_injective <| inv_mul_cancel₀ <| unop_injective.ne hx
   inv_zero := unop_injective inv_zero
+
+instance instCommGroupWithZero [CommGroupWithZero α] : CommGroupWithZero αᵐᵒᵖ where
+  __ := instGroupWithZero
+  __ := instCommMonoidWithZero
 
 instance instNoZeroDivisors [Zero α] [Mul α] [NoZeroDivisors α] : NoZeroDivisors αᵐᵒᵖ where
   eq_zero_or_eq_zero_of_mul_eq_zero (H : op (_ * _) = op (0 : α)) :=
@@ -96,6 +104,10 @@ instance instMonoidWithZero [MonoidWithZero α] : MonoidWithZero αᵃᵒᵖ whe
   __ := instMonoid
   __ := instMulZeroOneClass
 
+instance instCommMonoidWithZero [CommMonoidWithZero α] : CommMonoidWithZero αᵃᵒᵖ where
+  __ := instMonoidWithZero
+  __ := instCommMonoid
+
 instance instNoZeroDivisors [Zero α] [Mul α] [NoZeroDivisors α] : NoZeroDivisors αᵃᵒᵖ where
   eq_zero_or_eq_zero_of_mul_eq_zero (H : op (_ * _) = op (0 : α)) :=
     Or.imp (fun hx => unop_injective hx) (fun hy => unop_injective hy)
@@ -107,5 +119,34 @@ instance instGroupWithZero [GroupWithZero α] : GroupWithZero αᵃᵒᵖ where
   __ := instDivInvMonoid
   mul_inv_cancel _ hx := unop_injective <| mul_inv_cancel₀ <| unop_injective.ne hx
   inv_zero := unop_injective inv_zero
+
+instance instCommGroupWithZero [CommGroupWithZero α] : CommGroupWithZero αᵃᵒᵖ where
+  __ := instGroupWithZero
+  __ := instCommMonoidWithZero
+
+instance [Mul α] [Zero α] [IsLeftCancelMulZero α] : IsLeftCancelMulZero αᵃᵒᵖ where
+  mul_left_cancel_of_ne_zero h _ _ eq := unop_injective <|
+    mul_left_cancel₀ (unop_injective.ne_iff.mpr h) (congr_arg unop eq)
+
+instance [Mul α] [Zero α] [IsRightCancelMulZero α] : IsRightCancelMulZero αᵃᵒᵖ where
+  mul_right_cancel_of_ne_zero h _ _ eq := unop_injective <|
+    mul_right_cancel₀ (unop_injective.ne_iff.mpr h) (congr_arg unop eq)
+
+instance [Mul α] [Zero α] [IsCancelMulZero α] : IsCancelMulZero αᵃᵒᵖ where
+
+@[simp] theorem isLeftCancelMulZero_iff [Mul α] [Zero α] :
+    IsLeftCancelMulZero αᵃᵒᵖ ↔ IsLeftCancelMulZero α where
+  mp _ := (op_injective.comp op_injective).isLeftCancelMulZero _ rfl fun _ _ ↦ rfl
+  mpr _ := inferInstance
+
+@[simp] theorem isRightCancelMulZero_iff [Mul α] [Zero α] :
+    IsRightCancelMulZero αᵃᵒᵖ ↔ IsRightCancelMulZero α where
+  mp _ := (op_injective.comp op_injective).isRightCancelMulZero _ rfl fun _ _ ↦ rfl
+  mpr _ := inferInstance
+
+@[simp] theorem isCancelMulZero_iff [Mul α] [Zero α] :
+    IsCancelMulZero αᵃᵒᵖ ↔ IsCancelMulZero α where
+  mp _ := (op_injective.comp op_injective).isCancelMulZero _ rfl fun _ _ ↦ rfl
+  mpr _ := inferInstance
 
 end AddOpposite

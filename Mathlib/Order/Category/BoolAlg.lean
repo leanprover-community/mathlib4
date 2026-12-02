@@ -19,7 +19,6 @@ This defines `BoolAlg`, the category of Boolean algebras.
 
 @[expose] public section
 
-
 open OrderDual Opposite Set
 
 universe u
@@ -164,12 +163,10 @@ instance hasForgetToBddDistLat : HasForget₂ BoolAlg BddDistLat where
 
 section
 
-attribute [local instance] BoundedLatticeHomClass.toBiheytingHomClass
-
 @[simps]
 instance hasForgetToHeytAlg : HasForget₂ BoolAlg HeytAlg where
   forget₂.obj X := ↧X
-  forget₂.map {X Y} f := HeytAlg.ofHom f.hom
+  forget₂.map {X Y} f := HeytAlg.ofHom f.hom.toHeytingHom
 
 end
 
