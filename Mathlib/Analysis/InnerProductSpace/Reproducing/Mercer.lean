@@ -45,10 +45,11 @@ variable {𝕜 : Type*} [RCLike 𝕜]
 variable {X : Type*} [MeasurableSpace X]
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
 variable {μ : Measure X} [SFinite μ]
-variable {K : Matrix X X (V →L[𝕜] V)}
+variable {K : Matrix X X (V →L[𝕜] V)} (hK : MemLp (fun p : X × X ↦ K p.1 p.2) 2 (μ.prod μ))
 
-private lemma lintegral_norm_inner_le (hK : MemLp (fun p : X × X ↦ K p.1 p.2) 2 (μ.prod μ))
-    (f g : Lp V 2 μ) : ∫⁻ (p : X × X), ‖⟪(K p.1 p.2) (f p.2), g p.1⟫_𝕜‖ₑ ∂μ.prod μ ≤
+include hK in
+private lemma lintegral_norm_inner_le (f g : Lp V 2 μ) :
+    ∫⁻ (p : X × X), ‖⟪(K p.1 p.2) (f p.2), g p.1⟫_𝕜‖ₑ ∂μ.prod μ ≤
       (eLpNorm (fun p ↦ K p.1 p.2) 2 (μ.prod μ)) * ‖f‖ₑ * ‖g‖ₑ := by
   calc
     ∫⁻ (p : X × X), ‖⟪(K p.1 p.2) (f p.2), g p.1⟫_𝕜‖ₑ ∂μ.prod μ ≤
@@ -72,8 +73,9 @@ private lemma lintegral_norm_inner_le (hK : MemLp (fun p : X × X ↦ K p.1 p.2)
       simp [Lp.eNorm_def, mul_assoc, hK.aestronglyMeasurable, Lp.aestronglyMeasurable,
         eLpNorm_eq_lintegral_rpow_eNorm_toReal two_ne_zero ENNReal.ofNat_ne_top]
 
-private lemma mercerForm_integrable (hK : MemLp (fun p : X × X ↦ K p.1 p.2) 2 (μ.prod μ))
-    (f g : Lp V 2 μ) : Integrable (fun p ↦ ⟪(K p.1 p.2) (f p.2), g p.1⟫_𝕜) (μ.prod μ) := by
+include hK in
+private lemma mercerForm_integrable (f g : Lp V 2 μ) :
+    Integrable (fun p ↦ ⟪(K p.1 p.2) (f p.2), g p.1⟫_𝕜) (μ.prod μ) := by
   constructor
   · have h1 : AEStronglyMeasurable (fun p : X × X ↦ (K p.1 p.2) (f p.2 : V)) (μ.prod μ) :=
       isBoundedBilinearMap_apply.continuous.comp_aestronglyMeasurable
@@ -99,8 +101,7 @@ private lemma integral_congr_snd {U : Type*} {φ ψ : X → U} (h : φ =ᵐ[μ] 
   rw [hp]
 
 /-- The seqsquilinear map `(f,g) ↦ ∫ p : X × X, ⟪K p.1 p.2 (f p.2), g p.1⟫_𝕜 ∂ (μ.prod μ)`. -/
-def mercerForm (hK : MemLp (fun p : X × X ↦ K p.1 p.2) 2 (μ.prod μ)) :
-    Lp V 2 μ →L⋆[𝕜] Lp V 2 μ →L[𝕜] 𝕜 :=
+def mercerForm : Lp V 2 μ →L⋆[𝕜] Lp V 2 μ →L[𝕜] 𝕜 :=
   LinearMap.mkContinuous₂
     (LinearMap.mk₂'ₛₗ (starRingEnd 𝕜) (RingHom.id 𝕜)
       (fun f g ↦ ∫ p : X × X, ⟪K p.1 p.2 (f p.2), g p.1⟫_𝕜 ∂(μ.prod μ))
@@ -127,8 +128,6 @@ where finally
     grw [lintegral_norm_inner_le hK f g]
     · simp
     finiteness
-
-variable (hK : MemLp (fun p : X × X ↦ K p.1 p.2) 2 (μ.prod μ))
 
 @[simp]
 lemma mercerForm_apply (f g : Lp V 2 μ) :
