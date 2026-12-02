@@ -5,10 +5,11 @@ Authors: Kevin Buzzard, Will Sawin
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Bilinear
 public import Mathlib.RingTheory.Finiteness.Cardinality
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
-public import Mathlib.Topology.Algebra.Module.Equiv.Pi
+
+import Mathlib.Algebra.Algebra.Bilinear
+import Mathlib.Topology.Algebra.Module.Equiv.Pi
 
 /-!
 # A "module topology" for modules over a topological ring
@@ -19,7 +20,6 @@ If `R` is a topological ring acting on an additive abelian group `A`, we define 
 product topology). Note that `- : A → A` is also automatically continuous as it is `a ↦ (-1) • a`.
 
 This topology was suggested by Will Sawin [here](https://mathoverflow.net/a/477763/1384).
-
 
 ## Mathematical details
 

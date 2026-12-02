@@ -46,7 +46,6 @@ variable {α β γ : Type*} {ι : Sort*}
 
 /-! ### Inverse image -/
 
-
 section Preimage
 
 variable {f : α → β} {g : β → γ}
@@ -194,7 +193,6 @@ end Preimage
 
 /-! ### Image of a set under a function -/
 
-
 section Image
 
 variable {f : α → β} {s t : Set α}
@@ -221,7 +219,8 @@ theorem image_congr {f g : α → β} {s : Set α} (h : ∀ a ∈ s, f a = g a) 
   aesop
 
 /-- A common special case of `image_congr` -/
-theorem image_congr' {f g : α → β} {s : Set α} (h : ∀ x : α, f x = g x) : f '' s = g '' s := by
+theorem image_congr' {f g : α → β} {s t : Set α} (hs : s = t) (h : ∀ x : α, f x = g x) :
+    f '' s = g '' t := by
   grind
 
 @[gcongr]
@@ -588,7 +587,6 @@ theorem powerset_insert_injOn {s : Set α} {a : α} (h : a ∉ s) :
 
 /-! ### Lemmas about range of a function. -/
 
-
 section Range
 
 variable {f : ι → α} {s t : Set α}
@@ -906,11 +904,16 @@ theorem rangeFactorization_eq {f : ι → β} : Subtype.val ∘ rangeFactorizati
   funext fun _ => rfl
 
 @[simp]
-theorem rangeFactorization_coe (f : ι → β) (a : ι) : (rangeFactorization f a : β) = f a :=
+theorem subtypeVal_rangeFactorization (f : ι → β) (a : ι) : (rangeFactorization f a : β) = f a :=
   rfl
 
+@[deprecated (since := "2026-11-26")] alias rangeFactorization_coe := subtypeVal_rangeFactorization
+
 @[simp]
-theorem coe_comp_rangeFactorization (f : ι → β) : (↑) ∘ rangeFactorization f = f := rfl
+theorem subtypeVal_comp_rangeFactorization (f : ι → β) : (↑) ∘ rangeFactorization f = f := rfl
+
+@[deprecated (since := "2026-11-26")]
+alias coe_comp_rangeFactorization := subtypeVal_comp_rangeFactorization
 
 theorem image_eq_range (f : α → β) (s : Set α) : f '' s = range fun x : s => f x := by
   ext
@@ -950,7 +953,7 @@ theorem range_singleton {x : α} (f : ({x} : Set α) → β) : range f = {f ⟨x
 @[simp]
 theorem range_insert {x : α} {s : Set α} (f : ((insert x s) : Set α) → β) :
     range f = insert (f ⟨x, mem_insert x s⟩)
-      (range fun y : s ↦ f ⟨y, mem_insert_of_mem _ y.2⟩) := by
+      (range fun y : s ↦ f ⟨y, mem_insert_of_mem _ y.property⟩) := by
   aesop
 
 theorem range_sdiff_image_subset (f : α → β) (s : Set α) : range f \ f '' s ⊆ f '' sᶜ :=
@@ -967,7 +970,7 @@ theorem range_inclusion (h : s ⊆ t) : range (inclusion h) = { x : t | (x : α)
 theorem leftInverse_rangeSplitting (f : α → β) :
     LeftInverse (rangeFactorization f) (rangeSplitting f) := fun x => by
   ext
-  simp only [rangeFactorization_coe]
+  simp only [subtypeVal_rangeFactorization]
   apply apply_rangeSplitting
 
 theorem rangeSplitting_injective (f : α → β) : Injective (rangeSplitting f) :=
@@ -1175,7 +1178,6 @@ end EquivLike
 
 /-! ### Image and preimage on subtypes -/
 
-
 namespace Subtype
 
 variable {α : Type*}
@@ -1252,7 +1254,7 @@ lemma preimage_val_subset_preimage_val_iff (s t u : Set α) :
   · rw [← image_preimage_coe, ← image_preimage_coe]
     exact image_mono
   · intro h x a
-    exact (h ⟨x.2, a⟩).2
+    exact (h ⟨x.property, a⟩).2
 
 theorem exists_set_subtype {t : Set α} (p : Set α → Prop) :
     (∃ s : Set t, p (((↑) : t → α) '' s)) ↔ ∃ s : Set α, s ⊆ t ∧ p s := by
@@ -1281,7 +1283,6 @@ theorem preimage_coe_compl' (s : Set α) :
 end Subtype
 
 /-! ### Images and preimages on `Option` -/
-
 
 namespace Option
 
@@ -1313,7 +1314,6 @@ end Option
 namespace Set
 
 /-! ### Injectivity and surjectivity lemmas for image and preimage -/
-
 
 section ImagePreimage
 
