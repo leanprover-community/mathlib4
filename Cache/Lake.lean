@@ -138,6 +138,20 @@ def packageNames : CacheM (Array String) := do
   let entries ← Lake.Manifest.tryLoadEntries ((← read).mathlibDepPath / "lake-manifest.json")
   return #[mathlibName] ++ entries.map (·.name.toString (escape := false))
 
+/-- The build directory of each dependency in the manifest of the workspace in the current
+directory, by package name. The directory is the default `.lake/build` of the package, which every
+package of mathlib's workspace uses. -/
+def dependencyBuildDirs : IO (Std.HashMap String FilePath) := do
+  let some manifest ← Lake.Manifest.load? "lake-manifest.json"
+    | return {}
+  let pkgsDir := manifest.packagesDir?.getD defaultPackagesDir
+  return manifest.packages.foldl (init := {}) fun dirs entry =>
+    let pkgDir := match entry.src with
+      | .git (subDir? := some subDir) .. => pkgsDir / entry.dirName / subDir
+      | .git .. => pkgsDir / entry.dirName
+      | .path dir _ => dir
+    dirs.insert entry.dirName (pkgDir / defaultBuildDir)
+
 /--
 Downloads the revision file and the artifacts of every package into Lake's cache for the
 workspace in the current directory: `LAKE_CACHE_DIR`, which `lake exe` and `lake env` set to that
@@ -146,13 +160,20 @@ The download root is `MATHLIB_LAKE_CACHE_GET_URL`, `defaultGetURL` when it is em
 
 A missing revision file of mathlib is an error. A missing revision file of a dependency is a
 warning, and that dependency builds from source.
+
+Lake downloads the build archive of a dependency from Reservoir or from a GitHub release when the
+dependency has no build directory. `get` creates the build directory of every package of mathlib's
+workspace, so Lake builds these packages only from Lake's cache and from source.
 -/
 def get (target : Target) : CacheM Unit := do
   let root := (normalizeBaseURL (← IO.getEnv "MATHLIB_LAKE_CACHE_GET_URL")).getD defaultGetURL
   let cacheDir := (← getEnvNonEmpty "LAKE_CACHE_DIR").getD ".lake/cache"
   let cache : Lake.Cache := ⟨cacheDir⟩
   let service := CacheService.downloadService s!"{root}/artifacts" s!"{root}/revisions"
+  let buildDirs ← dependencyBuildDirs
   for name in ← packageNames do
+    if let some dir := buildDirs[name]? then
+      IO.FS.createDirAll dir
     let scope := CacheServiceScope.ofString (packageScope target.pfx name target.slug)
     let some map ← runLogger (service.downloadRevisionOutputs? target.rev cache name scope)
       | if name == mathlibName then
