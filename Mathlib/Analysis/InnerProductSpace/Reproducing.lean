@@ -638,6 +638,13 @@ theorem tsum_outerKernel_apply {ι : Type*} (b : HilbertBasis ι 𝕜 H) (x y : 
     ∑' i, outerKernel 𝕜 (b i) x y v = kernel H x y v :=
   (hasSum_outerKernel_apply b x y v).tsum_eq
 
+/-- For a finite orthonormal basis `b` of `H`, the reproducing kernel is equal to the sum of the
+outer kernels `outerKernel 𝕜 (b i)` of the basis elements. -/
+theorem sum_outerKernel {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι 𝕜 H) :
+    ∑ i, outerKernel 𝕜 (b i) = kernel H := by
+  ext x y v
+  simpa using tsum_outerKernel_apply b.toHilbertBasis x y v
+
 variable (𝕜) in
 lemma posSemidef_outerKernel (f : X → V) : (outerKernel 𝕜 f).PosSemidef := by
   rw [posSemidef_iff_re_sum_kernel']
