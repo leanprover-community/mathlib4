@@ -211,7 +211,7 @@ def mapDomainAddEquiv (e : M ≃ N) : R⟦M⟧ ≃+ R⟦N⟧ where
   invFun x := x.mapDomain e.symm
   left_inv x := by ext; simp [← TendstoCofinite.mapDomain_comp]
   right_inv x := by ext; simp [← TendstoCofinite.mapDomain_comp]
-  map_add' x y := by ext; simp
+  map_add' := mapDomain_add e
 
 @[to_additive (attr := simp)]
 lemma coeff_mapDomainAddEquiv (e : M ≃ N) (x : R⟦M⟧) :
