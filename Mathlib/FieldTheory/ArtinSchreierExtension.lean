@@ -84,9 +84,9 @@ open AdjoinRoot Multiset Polynomial
 
 lemma irreducible_artinSchreier [hp : Fact p.Prime]
     {a : F} (hr : (artinSchreier a).roots = 0) : Irreducible (artinSchreier a) := by
-  have hmon := isMonicOfDegree_artinSchreier p a
+  have ⟨hdeg, hmon⟩ := isMonicOfDegree_artinSchreier p a
   have h0 := hmon.ne_zero
-  have ⟨b, hb2, hb3⟩ := exists_irreducible_of_natDegree_pos (hp.elim.pos.trans_eq hmon.1.symm)
+  have ⟨b, hb2, hb3⟩ := exists_irreducible_of_natDegree_pos (hdeg ▸ hp.elim.pos)
   have h1 : b.natDegree ≠ 1 := by
     contrapose hr
     rw [eq_zero_iff_forall_notMem, not_forall_not]
@@ -103,10 +103,10 @@ lemma irreducible_artinSchreier [hp : Fact p.Prime]
     have hc := IsRoot.dvd (isRoot_root c) (map_dvd (of c) hc1)
     rw [map_artinSchreier p] at hm0 hdiv hc
     exact hb2.natDegree_dvd_finrank ((splits_artinSchreier p hc).of_dvd hm0 hdiv)
-  have h3 := (((Nat.dvd_prime hp.elim).mp (h2.trans hmon.1.dvd)).resolve_left h1).symm
-  exact (associated_of_dvd_of_natDegree_le hb3 h0 (hmon.1.trans h3).le).irreducible hb2
+  have h3 := (((Nat.dvd_prime hp.elim).mp (h2.trans hdeg.dvd)).resolve_left h1).symm
+  exact (associated_of_dvd_of_natDegree_le hb3 h0 (hdeg.trans h3).le).irreducible hb2
 
-lemma artinSchreier_irreducible_or_splits (a : F) :
+lemma irreducible_or_splits_artinSchreier (a : F) :
     Irreducible (artinSchreier a) ∨ Splits (artinSchreier a) := by
   let p := ringExpChar F
   rcases empty_or_exists_mem (artinSchreier a).roots with h | ⟨c, hc⟩; swap
