@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.ConcreteCategory.Elementwise
 public import Mathlib.CategoryTheory.Limits.Types.Limits
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of small categories has all small limits.
 
@@ -22,7 +25,6 @@ Can the indexing category live in a lower universe?
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
