@@ -35,20 +35,17 @@ convolution `(f * g)(x) = ∫ f(y) g(-y + x) dμ(y)`, commutative if `G` is.
 ## Implementation notes
 
 We use a type synonym since `Lp 𝕜 1 μ` already has a pointwise `Star`, which is not the involution
-`f ↦ (x ↦ conj (f (-x)))` of the convolution algebra. We do not use `WithConv`, whose `Mul` and
-`Star` instances are the convolution product of linear maps from a coalgebra to an algebra and the
-intrinsic star.
+`f ↦ (x ↦ conj (f (-x)))` of the convolution algebra.
 
 The product is the `Lp 𝕜 1 μ`-valued Bochner integral `∫ y, f y • τ_y g ∂μ` of the translates
-`τ_y g = (x ↦ g (-y + x))` of `g`, rather than `MeasureTheory.convolution`. The integrability and
-associativity lemmas for the latter need `[SFinite μ]` and `[MeasurableAdd₂ G]`, which fail for
-general locally compact groups. `L1Conv.coeFn_mul_of_hasCompactSupport` relates the two.
+`τ_y g = (x ↦ g (-y + x))` of `g`, rather than `MeasureTheory.convolution`.
 
 ## TODO
 
 * The involution `f ↦ (x ↦ conj (f (-x)))`, making `L¹(G)` a Banach `⋆`-algebra when `G` is
-  unimodular, and its version with the modular function in general.
-* The multiplicative version.
+  commutative.
+* The multiplicative version, including the involution `f ↦ (x ↦ Δ(x⁻¹) conj (f x⁻¹))` for
+  non-unimodular groups, where `Δ` is `MeasureTheory.Measure.modularCharacter`.
 -/
 
 @[expose] public section
@@ -245,26 +242,23 @@ variable {G 𝕜 : Type*} [RCLike 𝕜] [MeasurableSpace G]
 
 section AddGroup
 
-variable [AddGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G] [LocallyCompactSpace G]
-  [BorelSpace G] {μ : Measure G} [μ.IsAddHaarMeasure] [μ.Regular]
+variable [AddGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G]
+  [BorelSpace G] {μ : Measure G} [μ.IsAddHaarMeasure]
 
 /-- The convolution `(f * g)(x) = ∫ f(y) g(-y + x) dμ(y)` on `L¹(G)`, defined as the
 `L¹(G)`-valued integral of the translates `x ↦ g (-y + x)` of `g` against `f`. -/
 noncomputable instance : Mul (L1Conv 𝕜 μ) where
   mul f g := toConv (∫ y, f y • (DomAddAct.mk (-y) +ᵥ ofConv g) ∂μ)
 
-omit [LocallyCompactSpace G] [μ.Regular] in
 theorem ofConv_mul (f g : L1Conv 𝕜 μ) :
     ofConv (f * g) = ∫ y, f y • (DomAddAct.mk (-y) +ᵥ ofConv g) ∂μ :=
   rfl
 
-omit [LocallyCompactSpace G] [μ.Regular] in
 protected theorem norm_mul_le (f g : L1Conv 𝕜 μ) : ‖f * g‖ ≤ ‖f‖ * ‖g‖ := by
   rw [← norm_ofConv, ofConv_mul, ← norm_ofConv f, L1.norm_eq_integral_norm (ofConv f),
     ← integral_mul_const]
   exact (norm_integral_le_integral_norm _).trans_eq (by simp [norm_smul])
 
-omit [LocallyCompactSpace G] [μ.Regular] in
 theorem vadd_mul (c : G) (f g : L1Conv 𝕜 μ) :
     DomAddAct.mk c +ᵥ (f * g) = (DomAddAct.mk c +ᵥ f) * g := by
   let L : Lp 𝕜 1 μ →ₗᵢ[𝕜] Lp 𝕜 1 μ :=
@@ -283,6 +277,30 @@ theorem vadd_mul (c : G) (f g : L1Conv 𝕜 μ) :
       rw [ofConv_vadd, hy]
       simp
 
+protected theorem zero_mul (f : L1Conv 𝕜 μ) : 0 * f = 0 := by
+  ext1
+  rw [ofConv_mul, ofConv_zero]
+  refine (integral_congr_ae ?_).trans (integral_zero _ _)
+  filter_upwards [Lp.coeFn_zero 𝕜 1 μ] with y hy
+  rw [hy, Pi.zero_apply, zero_smul]
+
+protected theorem mul_zero (f : L1Conv 𝕜 μ) : f * 0 = 0 := by
+  ext1
+  simp [ofConv_mul]
+
+protected theorem smul_mul (c : 𝕜) (f g : L1Conv 𝕜 μ) : (c • f) * g = c • (f * g) := by
+  ext1
+  rw [ofConv_smul, ofConv_mul, ofConv_mul, ← integral_smul]
+  refine integral_congr_ae ?_
+  filter_upwards [Lp.coeFn_smul c (ofConv f)] with y hy
+  rw [ofConv_smul, hy, Pi.smul_apply, smul_assoc]
+
+protected theorem mul_smul (c : 𝕜) (f g : L1Conv 𝕜 μ) : f * (c • g) = c • (f * g) := by
+  ext1
+  simp only [ofConv_smul, ofConv_mul, L1.translate_smul, smul_comm _ c, integral_smul]
+
+variable [LocallyCompactSpace G] [μ.Regular]
+
 protected theorem mul_add (f g h : L1Conv 𝕜 μ) : f * (g + h) = f * g + f * h := by
   ext1
   simp only [ofConv_add, ofConv_mul, DomAddAct.vadd_Lp_add, smul_add]
@@ -295,32 +313,6 @@ protected theorem add_mul (f g h : L1Conv 𝕜 μ) : (f + g) * h = f * h + g * h
   refine integral_congr_ae ?_
   filter_upwards [Lp.coeFn_add (ofConv f) (ofConv g)] with y hy
   rw [ofConv_add, hy, Pi.add_apply, add_smul]
-
-omit [LocallyCompactSpace G] [μ.Regular] in
-protected theorem zero_mul (f : L1Conv 𝕜 μ) : 0 * f = 0 := by
-  ext1
-  rw [ofConv_mul, ofConv_zero]
-  refine (integral_congr_ae ?_).trans (integral_zero _ _)
-  filter_upwards [Lp.coeFn_zero 𝕜 1 μ] with y hy
-  rw [hy, Pi.zero_apply, zero_smul]
-
-omit [LocallyCompactSpace G] [μ.Regular] in
-protected theorem mul_zero (f : L1Conv 𝕜 μ) : f * 0 = 0 := by
-  ext1
-  simp [ofConv_mul]
-
-omit [LocallyCompactSpace G] [μ.Regular] in
-protected theorem smul_mul (c : 𝕜) (f g : L1Conv 𝕜 μ) : (c • f) * g = c • (f * g) := by
-  ext1
-  rw [ofConv_smul, ofConv_mul, ofConv_mul, ← integral_smul]
-  refine integral_congr_ae ?_
-  filter_upwards [Lp.coeFn_smul c (ofConv f)] with y hy
-  rw [ofConv_smul, hy, Pi.smul_apply, smul_assoc]
-
-omit [LocallyCompactSpace G] [μ.Regular] in
-protected theorem mul_smul (c : 𝕜) (f g : L1Conv 𝕜 μ) : f * (c • g) = c • (f * g) := by
-  ext1
-  simp only [ofConv_smul, ofConv_mul, L1.translate_smul, smul_comm _ c, integral_smul]
 
 protected theorem mul_assoc (f g h : L1Conv 𝕜 μ) : f * g * h = f * (g * h) := by
   -- `· * h` is continuous linear, so it commutes with the integral.
@@ -364,8 +356,8 @@ variable [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G] [Locall
 theorem coeFn_mul_of_hasCompactSupport {f g : G → 𝕜} (hf : Continuous f)
     (hf' : HasCompactSupport f) (hg : Continuous g) (hg' : HasCompactSupport g) :
     (toConv ((hf.integrable_of_hasCompactSupport hf').toL1 f) *
-      toConv ((hg.integrable_of_hasCompactSupport hg').toL1 g) : L1Conv 𝕜 μ) =ᵐ[μ]
-      f ⋆[.mul 𝕜 𝕜, μ] g := by
+      toConv ((hg.integrable_of_hasCompactSupport hg').toL1 g) :
+    L1Conv 𝕜 μ) =ᵐ[μ] f ⋆[.mul 𝕜 𝕜, μ] g := by
   set F : Lp 𝕜 1 μ := (hf.integrable_of_hasCompactSupport hf').toL1 f
   set K : Lp 𝕜 1 μ := (hg.integrable_of_hasCompactSupport hg').toL1 g
   have hF : F =ᵐ[μ] f := Integrable.coeFn_toL1 _
