@@ -569,7 +569,6 @@ end BoundedLatticeHom
 
 namespace OrderIso
 
-set_option linter.translate.warnInvalid false in
 /-- Reinterpret an order isomorphism as a finitary supremum-preserving homomorphismm. -/
 @[to_dual /-- Reinterpret an order isomorphism as a finitary infimum-preserving homomorphismm. -/]
 def toSupBotHom [SemilatticeSup α] [OrderBot α] [SemilatticeSup β] [OrderBot β] (f : α ≃o β) :

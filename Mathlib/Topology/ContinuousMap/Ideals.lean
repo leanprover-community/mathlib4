@@ -215,7 +215,8 @@ theorem idealOfSet_ofIdeal_eq_closure (I : Ideal C(X, 𝕜)) :
     refine ⟨f * (algebraMapCLM ℝ≥0 𝕜).toContinuousMap.comp g, I.mul_mem_left f hgI, ?_⟩
     rw [nnDist_eq_nnNorm]
     refine (nnNorm_lt_iff _ hε).2 fun x => ?_
-    simp only [coe_sub, coe_mul, Pi.sub_apply, Pi.mul_apply]
+    simp only [sub_apply, mul_apply, comp_apply, ContinuousLinearMap.coe_toContinuousMap,
+      algebraMapCLM_apply]
     by_cases hx : x ∈ t
     · simpa [hgt hx] using! hε
     · refine lt_of_le_of_lt ?_ (half_lt_self hε)
@@ -229,8 +230,7 @@ theorem idealOfSet_ofIdeal_eq_closure (I : Ideal C(X, 𝕜)) :
           _ ≤ 1 := (nnNorm_algebraMap_nnReal 𝕜 (1 - g x)).trans_le tsub_le_self
       calc
         ‖f x - f x * (algebraMapCLM ℝ≥0 𝕜).toContinuousMap.comp g x‖₊ =
-            ‖f x * (1 - (algebraMapCLM ℝ≥0 𝕜).toContinuousMap.comp g) x‖₊ := by
-          simp only [mul_sub, coe_sub, coe_one, Pi.sub_apply, Pi.one_apply, mul_one]
+            ‖f x * (1 - (algebraMapCLM ℝ≥0 𝕜).toContinuousMap.comp g) x‖₊ := by simp [mul_sub]
         _ ≤ ε / 2 * ‖(1 - (algebraMapCLM ℝ≥0 𝕜).toContinuousMap.comp g) x‖₊ :=
           ((nnNorm_mul_le _ _).trans
             (mul_le_mul_left (not_le.mp <| show ¬ε / 2 ≤ ‖f x‖₊ from hx).le _))

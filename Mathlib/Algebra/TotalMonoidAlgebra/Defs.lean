@@ -354,7 +354,6 @@ elements with infinite support. Consequently, to ensure that the convolution pro
 well-defined (i.e., the coefficient sum is finite), we require the underlying monoid `M` to
 satisfy the `Finset.HasMulAntidiagonal` condition. This guarantees that
 for any element `z : M`, there are only finitely many pairs `(x, y)` such that `x * y = z`.
-
 -/
 
 variable [Mul M] [HasMulAntidiagonal M]
