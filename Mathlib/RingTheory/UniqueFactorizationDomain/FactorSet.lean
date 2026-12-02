@@ -12,10 +12,12 @@ public import Mathlib.Tactic.Ring
 # Set of factors
 
 ## Main definitions
+
 * `Associates.FactorSet`: multiset of factors of an element, unique up to propositional equality.
 * `Associates.factors`: determine the `FactorSet` for a given element.
 
 ## TODO
+
 * set up the complete lattice structure on `FactorSet`.
 -/
 
@@ -123,6 +125,11 @@ theorem count_some (hp : Irreducible p) (s : Multiset _) :
 theorem count_zero (hp : Irreducible p) : count p (0 : FactorSet α) = 0 := by
   simp only [count, dite_eq_left hp, bcount, Multiset.count_zero]
 
+@[simp]
+theorem count_top : count p (⊤ : FactorSet α) = 0 := by
+  rw [count]
+  split_ifs <;> simp [bcount]
+
 theorem count_reducible (hp : ¬Irreducible p) : count p = 0 := dite_eq_right hp
 
 end count
@@ -178,10 +185,11 @@ theorem FactorSet.unique [Nontrivial α] {p q : FactorSet α} (h : p.prod = q.pr
   · rw [← FactorSet.prod_eq_zero_iff, h, Associates.prod_top]
   · congr 1
     rw [← Multiset.map_eq_map Subtype.coe_injective]
-    apply unique' _ _ h <;>
-      · intro a ha
-        obtain ⟨⟨a', irred⟩, -, rfl⟩ := Multiset.mem_map.mp ha
-        rwa [Subtype.coe_mk]
+    apply unique' _ _ h
+    all_goals
+      intro a ha
+      obtain ⟨⟨a', irred⟩, -, rfl⟩ := Multiset.mem_map.mp ha
+      rwa [Subtype.coe_mk]
 
 /-- This returns the multiset of irreducible factors as a `FactorSet`,
   a multiset of irreducible associates `WithTop`. -/
@@ -223,7 +231,6 @@ noncomputable def factors (a : Associates α) : FactorSet α := by
 @[simp]
 theorem factors_zero : (0 : Associates α).factors = ⊤ :=
   dite_eq_left rfl
-
 
 @[simp]
 theorem factors_mk (a : α) (h : a ≠ 0) : (Associates.mk a).factors = factors' a := by
@@ -534,7 +541,7 @@ theorem dvd_count_of_dvd_count_mul {a b : Associates α} (hb : b ≠ 0)
     {p : Associates α} (hp : Irreducible p) (hab : ∀ d, d ∣ a → d ∣ b → ¬Prime d) {k : ℕ}
     (habk : k ∣ count p (a * b).factors) : k ∣ count p a.factors := by
   by_cases ha : a = 0
-  · simpa [*] using habk
+  · simp [ha]
   rcases count_of_coprime hab hp with hz | h
   · rw [hz]
     exact dvd_zero k
@@ -561,9 +568,9 @@ theorem is_pow_of_dvd_count {a : Associates α}
   rw [factors_mk a0 hz] at hk
   have hk' : ∀ p, p ∈ factors' a0 → k ∣ (factors' a0).count p := by
     rintro p -
-    have pp : p = ⟨p.val, p.2⟩ := by simp only [Subtype.coe_eta]
-    rw [pp, ← count_some p.2]
-    exact hk p.val p.2
+    have pp : p = ⟨p.val, p.property⟩ := by simp only [Subtype.coe_eta]
+    rw [pp, ← count_some p.property]
+    exact hk p.val p.property
   obtain ⟨u, hu⟩ := Multiset.exists_smul_of_dvd_count _ hk'
   use FactorSet.prod (u : FactorSet α)
   apply eq_of_factors_eq_factors

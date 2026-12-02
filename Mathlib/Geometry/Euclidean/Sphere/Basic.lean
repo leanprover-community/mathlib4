@@ -36,7 +36,6 @@ Euclidean affine spaces.
 
 @[expose] public section
 
-
 noncomputable section
 
 open scoped RealInnerProductSpace
@@ -81,7 +80,7 @@ theorem Sphere.mk_radius (c : P) (r : ℝ) : (⟨c, r⟩ : Sphere P).radius = r 
 theorem Sphere.mk_center_radius (s : Sphere P) : (⟨s.center, s.radius⟩ : Sphere P) = s := by
   ext <;> rfl
 
-@[simp]
+@[deprecated "holds by reducible rfl" (since := "2026-11-26")]
 theorem Sphere.coe_mk (c : P) (r : ℝ) : ↑(⟨c, r⟩ : Sphere P) = Metric.sphere c r :=
   rfl
 
@@ -375,7 +374,8 @@ theorem Cospherical.subtypeVal_iff {S : AffineSubspace ℝ P} [Nonempty S]
     have hp_dist : dist (p : P) c = r := by grind
     have hp₀_dist : dist (p₀ : P) c = r := by grind
     have hpp₀ : dist (p : P) (c : P) = dist (p₀ : P) (c : P) := hp_dist.trans hp₀_dist.symm
-    exact (dist_eq_iff_dist_orthogonalProjection_eq (s := S) (p₃ := c) p.2 p₀.2).1 hpp₀
+    exact (dist_eq_iff_dist_orthogonalProjection_eq (s := S) (p₃ := c) p.property p₀.property).1
+      hpp₀
 
 @[deprecated (since := "2026-11-10")]
 alias Cospherical.subtype_val_iff := Cospherical.subtypeVal_iff

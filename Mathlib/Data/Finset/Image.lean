@@ -46,7 +46,6 @@ namespace Finset
 
 /-! ### map -/
 
-
 section Map
 
 /-- When `f` is an embedding of `α` in `β` and `s` is a finset in `α`, then `s.map f` is the image
@@ -242,7 +241,6 @@ theorem empty_eq_map : ∅ = s.map f ↔ s = ∅ := by rw [eq_comm, map_eq_empty
 theorem map_nonempty : (s.map f).Nonempty ↔ s.Nonempty :=
   mod_cast Set.image_nonempty (f := f) (s := s)
 
-@[aesop safe apply (rule_sets := [finsetNonempty])]
 protected alias ⟨_, Nonempty.map⟩ := map_nonempty
 
 @[simp]
@@ -256,7 +254,7 @@ variable (f s) in
 /-- A `Finset` is in bijection with its image under an `Embedding`. -/
 @[simps!]
 noncomputable def equivMap : s ≃ s.map f :=
-  .ofBijective (fun x ↦ ⟨f x, s.mem_map_of_mem f x.2⟩) (⟨fun x y ↦ by simp, fun ⟨x, hx⟩ ↦ by
+  .ofBijective (fun x ↦ ⟨f x, s.mem_map_of_mem f x.property⟩) (⟨fun x y ↦ by simp, fun ⟨x, hx⟩ ↦ by
     obtain ⟨x, hxs, rfl⟩ := mem_map.mp hx
     exact ⟨⟨x, hxs⟩, rfl⟩⟩)
 
@@ -268,7 +266,6 @@ theorem range_add_one' (n : ℕ) :
   ext (⟨⟩ | ⟨n⟩) <;> simp [Nat.zero_lt_succ n]
 
 /-! ### image -/
-
 
 section Image
 
@@ -325,7 +322,6 @@ theorem _root_.Function.Injective.mem_finset_image (hf : Injective f) :
     f a ∈ s.image f ↔ a ∈ s := by
   grind
 
-
 @[simp, norm_cast]
 theorem coe_image : ↑(s.image f) = f '' ↑s :=
   Set.ext <| by simp only [mem_coe, mem_image, Set.mem_image, implies_true]
@@ -334,7 +330,6 @@ theorem coe_image : ↑(s.image f) = f '' ↑s :=
 lemma image_nonempty : (s.image f).Nonempty ↔ s.Nonempty :=
   mod_cast Set.image_nonempty (f := f) (s := (s : Set α))
 
-@[aesop safe apply (rule_sets := [finsetNonempty])]
 protected theorem Nonempty.image (h : s.Nonempty) (f : α → β) : (s.image f).Nonempty :=
   image_nonempty.2 h
 
@@ -548,14 +543,15 @@ set_option backward.isDefEq.respectTransparency false in
 lemma attach_cons (a : α) (s : Finset α) (ha) :
     attach (cons a s ha) =
       cons ⟨a, mem_cons_self a s⟩
-        ((attach s).map ⟨fun x ↦ ⟨x.1, mem_cons_of_mem x.2⟩, fun x y => by simp⟩)
+        ((attach s).map ⟨fun x ↦ ⟨x.val, mem_cons_of_mem x.property⟩, fun x y => by simp⟩)
           (by simpa) := by ext ⟨x, hx⟩; simpa using hx
 
 @[simp]
 theorem attach_insert [DecidableEq α] (s : Finset α) (a : α) :
     attach (insert a s) =
       insert (⟨a, mem_insert_self a s⟩ : { x // x ∈ insert a s })
-        ((attach s).image fun x => ⟨x.1, mem_insert_of_mem x.2⟩) := by ext ⟨x, hx⟩; simpa using hx
+        ((attach s).image fun x => ⟨x.val, mem_insert_of_mem x.property⟩) := by
+  ext ⟨x, hx⟩; simpa using hx
 
 @[simp]
 theorem disjoint_image {s t : Finset α} {f : α → β} (hf : Injective f) :
@@ -627,14 +623,13 @@ end FilterMap
 
 /-! ### Subtype -/
 
-
 section Subtype
 
 /-- Given a finset `s` and a predicate `p`, `s.subtype p` is the finset of `Subtype p` whose
 elements belong to `s`. -/
 protected def subtype {α} (p : α → Prop) [DecidablePred p] (s : Finset α) : Finset (Subtype p) :=
   (s.filter p).attach.map
-    ⟨fun x => ⟨x.1, by simpa using (Finset.mem_filter.1 x.2).2⟩,
+    ⟨fun x => ⟨x.val, by simpa using (Finset.mem_filter.1 x.property).2⟩,
      fun _ _ H => Subtype.ext <| Subtype.mk.inj H⟩
 
 set_option backward.isDefEq.respectTransparency false in
@@ -674,7 +669,7 @@ the subtype. -/
 theorem property_of_mem_map_subtype {p : α → Prop} (s : Finset { x // p x }) {a : α}
     (h : a ∈ s.map (Embedding.subtype _)) : p a := by
   rcases mem_map.1 h with ⟨x, _, rfl⟩
-  exact x.2
+  exact x.property
 
 /-- If a `Finset` of a subtype is converted to the main type with
 `Embedding.subtype`, the result does not contain any value that does
