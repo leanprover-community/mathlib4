@@ -682,7 +682,7 @@ theorem mapMatrix_trans (f : α ≃+* β) (g : β ≃+* γ) :
   rfl
 
 @[simp] theorem toAddEquiv_mapMatrix (f : α ≃+* β) :
-    f.mapMatrix (m := m).toAddEquiv = f.toAddEquiv.mapMatrix := rfl
+    (f.mapMatrix (m := m) : Matrix m m α ≃+ _) = f.toAddEquiv.mapMatrix := rfl
 
 @[simp] theorem toNonUnitalRingHom_mapMatrix (f : α ≃+* β) :
     f.mapMatrix (m := m).toNonUnitalRingHom = f.toNonUnitalRingHom.mapMatrix := rfl
@@ -722,7 +722,7 @@ variable [Fintype m] [Monoid R] [Monoid S] {φ : R →* S} {T : Type*} [Monoid T
 
 /-- The `NonUnitalAlgHom` between spaces of square matrices induced by a `NonUnitalAlgHom`
 between their coefficients. This is `Matrix.map` as a `NonUnitalAlgHom`. -/
-@[simps] def mapMatrix (f : α →ₛₙₐ[φ] β) : Matrix m m α →ₛₙₐ[φ] Matrix m m β :=
+@[simps apply] def mapMatrix (f : α →ₛₙₐ[φ] β) : Matrix m m α →ₛₙₐ[φ] Matrix m m β :=
   { f.toNonUnitalRingHom.mapMatrix with
     toFun M := M.map f
     map_smul' r := Matrix.map_smulₛₗ f _ r (map_smulₛₗ f _) }
@@ -761,10 +761,10 @@ theorem mapMatrix_comp (f : β →ₐ[R] γ) (g : α →ₐ[R] β) :
   rfl
 
 @[simp] lemma toRingHom_mapMatrix (f : α →ₐ[R] β) :
-    f.mapMatrix (m := m).toRingHom = f.toRingHom.mapMatrix := rfl
+    (f.mapMatrix (m := m) : _ →+* Matrix m m β) = f.toRingHom.mapMatrix := rfl
 
 @[simp] lemma toNonUnitalAlgHom_mapMatrix (f : α →ₐ[R] β) :
-    f.mapMatrix (m := m).toNonUnitalAlgHom = f.toNonUnitalAlgHom.mapMatrix := rfl
+    (f.mapMatrix (m := m) : _ →ₙₐ[R] Matrix m m β) = f.toNonUnitalAlgHom.mapMatrix := rfl
 
 end AlgHom
 
