@@ -340,12 +340,18 @@ private theorem unifLpTail_zero_exponent_add (hf : UnifLpTail f 0 μ) (hg : Unif
 
 namespace UniformIntegrable
 
-protected theorem memLp (hf : UniformIntegrable f p μ) (i : ι) : MemLp (f i) p μ :=
+
+protected theorem eLpNorm_lt_top (hf : UniformIntegrable f p μ) (i : ι) :
+    eLpNorm (f i) p μ < ∞ :=
   (le_iSup _ i).trans_lt hf.iSup_eLpNorm_lt
+
+protected theorem memLp (hf : UniformIntegrable f p μ) (hp : p ≠ 0) (i : ι) : MemLp (f i) p μ := by
+  rw [memLp_iff_eLpNorm_of_ne_zero hp]
+  exact hf.eLpNorm_lt_top i
 
 protected theorem aestronglyMeasurable (hf : UniformIntegrable f p μ) (i : ι) :
     AEStronglyMeasurable (f i) μ :=
-  (hf.memLp i).aestronglyMeasurable
+  aestronglyMeasurable_of_eLpNorm_lt_top (hf.eLpNorm_lt_top i)
 
 protected theorem ae_mono' (hf : ∀ i, AEStronglyMeasurable (f i) μ) (hg : UniformIntegrable g p μ)
     (hfg : ∀ i, ∃ j, (‖f i ·‖ₑ) ≤ᵐ[μ] (‖g j ·‖ₑ)) :
@@ -853,7 +859,7 @@ theorem uniformIntegrable_finite [Finite ι] (hp_one : 1 ≤ p) (hp_top : p ≠ 
   rcases isEmpty_or_nonempty ι with _ | ⟨⟨i⟩⟩
   · simp
   · rw [← iSup_univ, finite_univ.ciSup_lt_iff ⟨i, mem_univ i, by simp⟩]
-    exact fun i _ ↦ hf i
+    exact fun i _ ↦ (hf i).eLpNorm_lt_top
 
 /-- A single function is uniformly integrable in the probability sense. -/
 theorem uniformIntegrable_subsingleton [Subsingleton ι] (hp_one : 1 ≤ p) (hp_top : p ≠ ∞)
@@ -865,8 +871,7 @@ theorem uniformIntegrable_const {g : α → β} (hp : 1 ≤ p) (hp' : p ≠ ∞)
     UniformIntegrable (fun _ : ι ↦ g) p μ := by
   rcases isEmpty_or_nonempty ι
   · simp
-  rw [MemLp] at hg
-  exact ⟨unifIntegrable_const hp hp' hg, by simp [hg]⟩
+  exact ⟨unifIntegrable_const hp hp' hg, by simp [hg.eLpNorm_lt_top]⟩
 
 /-- A sequence of functions `(fₙ)` is uniformly integrable in the probability sense if for all
 `ε > 0`, there exists some `C` such that `∫ x in {|fₙ| ≥ C}, fₙ x ∂μ ≤ ε` for all `n`. -/
