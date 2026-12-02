@@ -8,6 +8,7 @@ public import Mathlib.Tactic.Linter.Style
 # Testing the `longFile` linter
 
 Things to note:
+
 * `set_option linter.style.longFile 0` disables the linter, allowing us to set a value smaller than
   `linter.style.longFileDefValue` without triggering the warning for setting a small value
   for the option;
