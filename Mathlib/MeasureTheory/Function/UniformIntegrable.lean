@@ -314,7 +314,6 @@ theorem unifLpTail_exponent_top_iff (hf : ∀ i, AEStronglyMeasurable (f i) μ) 
 
 namespace UniformIntegrable
 
-
 protected theorem eLpNorm_lt_top (hf : UniformIntegrable f p μ) (i : ι) :
     eLpNorm (f i) p μ < ∞ :=
   (le_iSup _ i).trans_lt hf.iSup_eLpNorm_lt
