@@ -40,7 +40,7 @@ instance compactSpace : CompactSpace (ℙ ℝ V) := by
   have : ProperSpace V := FiniteDimensional.proper_real V
   have : CompactSpace (Metric.sphere (0 : V) 1) :=
     isCompact_iff_compactSpace.mp (isCompact_sphere 0 1)
-  let f : Metric.sphere (0 : V) 1 → ℙ ℝ V := fun v => mk ℝ v.1 (ne_zero_of_mem_unit_sphere v)
+  let f : Metric.sphere (0 : V) 1 → ℙ ℝ V := fun v => mk ℝ v.val (ne_zero_of_mem_unit_sphere v)
   have hsurj : Function.Surjective f := by
     intro p
     obtain ⟨v, hv, rfl⟩ : ∃ v hv, mk ℝ v hv = p := ⟨p.rep, p.rep_ne_zero, mk_rep p⟩
