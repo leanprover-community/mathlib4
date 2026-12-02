@@ -100,15 +100,16 @@ instance (X : C) [Injective X] (n : ℤ) :
     (F.rightDerivedFunctorPlus.obj
       ((DerivedCategory.Plus.singleFunctor C n).obj X)).IsLE n := by
   simp only [ObjectProperty.tStructure_isLE_iff]
-  let e'' : (F.rightDerivedFunctorPlus.obj ((DerivedCategory.Plus.singleFunctor C n).obj X)).obj ≅
-          (DerivedCategory.singleFunctor D n).obj (F.obj X) :=
+  let e :
+      (F.rightDerivedFunctorPlus.obj ((DerivedCategory.Plus.singleFunctor C n).obj X)).obj ≅
+        (DerivedCategory.singleFunctor D n).obj (F.obj X) :=
     (ObjectProperty.ι _).mapIso
       (asIso (F.rightDerivedFunctorPlusUnit.app
         ((CochainComplex.Plus.singleFunctor C n).obj X))).symm ≪≫
     (DerivedCategory.Plus.QCompιIso D).app _ ≪≫
     DerivedCategory.Q.mapIso ((F.mapCochainComplexSingleFunctor n).app _) ≪≫
     (DerivedCategory.singleFunctorIsoCompQ D n).symm.app (F.obj X)
-  rw [Triangulated.TStructure.isLE_iff_of_iso _ e'']
+  rw [Triangulated.TStructure.isLE_iff_of_iso _ e]
   infer_instance
 
 /-- The higher derived functors vanish on injective objects. -/
@@ -347,7 +348,28 @@ lemma rightDerived_app_eq
       (I.isoRightDerivedObj F n).hom ≫
         HomologicalComplex.homologyMap ((NatTrans.mapHomologicalComplex τ _).app _) n ≫
           (I.isoRightDerivedObj G n).inv := by
-  sorry
+  simp only [← cancel_mono (I.isoRightDerivedObj G n).hom, Category.assoc, Iso.inv_hom_id,
+    Category.comp_id, NatTrans.rightDerived_app]
+  dsimp [isoRightDerivedObj]
+  have := NatTrans.rightDerivedFunctorPlus_fac_app τ I.cochainComplexPlus
+  rw [← cancel_epi (inv (F.rightDerivedFunctorPlusUnit.app I.cochainComplexPlus)),
+    IsIso.inv_hom_id_assoc] at this
+  simp only [Category.assoc, HomologicalComplex.homologyMapIso_inv]
+  rw [← Functor.map_comp_assoc, NatTrans.naturality_assoc, NatTrans.naturality_assoc,
+    ← (NatTrans.rightDerivedFunctorPlus τ).naturality_2_assoc I.isoPlusQ,
+    Iso.inv_hom_id_map_assoc, reassoc_of% this, IsIso.hom_inv_id, Category.comp_id,
+    Functor.map_comp_assoc, Functor.map_comp_assoc, Functor.map_comp_assoc]
+  dsimp
+  congr 3
+  rw [← Functor.map_comp_assoc, dsimp% (DerivedCategory.Plus.QCompιIso D).hom.naturality,
+    Functor.map_comp_assoc]
+  dsimp
+  rw [NatTrans.mapCochainComplexPlus_app_hom,
+    dsimp% (DerivedCategory.homologyFunctorFactors D n).hom.naturality_assoc,
+    ← HomologicalComplex.homologyMap_comp_assoc,
+    τ.mapHomologicalComplexExtendIso_inv_naturality,
+    HomologicalComplex.homologyMap_comp_assoc,
+    HomologicalComplex.extendHomologyIso_hom_naturality]
 
 open HomologicalComplex in
 variable {I J f} in

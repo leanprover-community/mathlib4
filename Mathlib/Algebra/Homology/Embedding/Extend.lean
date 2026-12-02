@@ -431,6 +431,45 @@ end
 
 end HomologicalComplex
 
+
+namespace CategoryTheory.NatTrans
+
+variable {C D : Type*} [Category* C] [Category* D]
+  [HasZeroMorphisms C] [HasZeroMorphisms D] [HasZeroObject C] [HasZeroObject D]
+  {F G : C ⥤ D} [F.PreservesZeroMorphisms] [G.PreservesZeroMorphisms]
+  (τ : F ⟶ G) (K : HomologicalComplex C c) (e : c.Embedding c')
+
+@[reassoc]
+lemma mapHomologicalComplexExtendXIso_hom_naturality (i' : ι') :
+    (HomologicalComplex.extendMap ((τ.mapHomologicalComplex c).app K) e).f i' ≫
+      (K.mapHomologicalComplexExtendXIso e G i').hom =
+    (K.mapHomologicalComplexExtendXIso e F i').hom ≫ τ.app ((K.extend e).X i') := by
+  by_cases hi' : ∃ i, e.f i = i'
+  · obtain ⟨i, hi⟩ := hi'
+    simp [HomologicalComplex.extendMap_f _ _ hi,
+      K.mapHomologicalComplexExtendXIso_eq _ _ _ _ hi]
+  · exact (HomologicalComplex.isZero_extend_X _ _ _ (by tauto)).eq_of_src _ _
+
+@[reassoc]
+lemma mapHomologicalComplexExtendIso_hom_naturality :
+    HomologicalComplex.extendMap ((τ.mapHomologicalComplex c).app K) e ≫
+      (K.mapHomologicalComplexExtendIso e G).hom =
+    (K.mapHomologicalComplexExtendIso e F).hom ≫
+      (τ.mapHomologicalComplex c').app (K.extend e) := by
+  ext
+  simp [mapHomologicalComplexExtendXIso_hom_naturality]
+
+@[reassoc]
+lemma mapHomologicalComplexExtendIso_inv_naturality :
+    (τ.mapHomologicalComplex c').app (K.extend e) ≫
+      (K.mapHomologicalComplexExtendIso e G).inv =
+    (K.mapHomologicalComplexExtendIso e F).inv ≫
+      HomologicalComplex.extendMap ((τ.mapHomologicalComplex c).app K) e := by
+  simp [← cancel_epi (K.mapHomologicalComplexExtendIso e F).hom,
+    ← mapHomologicalComplexExtendIso_hom_naturality_assoc]
+
+end CategoryTheory.NatTrans
+
 namespace ComplexShape.Embedding
 
 variable (e : Embedding c c') (C : Type*) [Category* C] [HasZeroObject C]
