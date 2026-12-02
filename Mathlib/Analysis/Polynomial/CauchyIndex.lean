@@ -239,6 +239,13 @@ theorem jump_div_algebraMap [IsStrictOrderedRing K] {g : K[X]} {x : K} (hg : g.e
   · simp_all [sign_neg hlt]
   · simp_all [sign_pos hgt]
 
+theorem jump_mul [IsStrictOrderedRing K] {g : K⟮X⟯} {x : K} (hn : g.num.eval x ≠ 0)
+    (hd : g.denom.eval x ≠ 0) (f : K⟮X⟯) :
+    jump (g * f) x = sign (g.num.eval x * g.denom.eval x) * jump f x := by
+  rw [← num_div_denom g, div_mul_eq_mul_div, jump_div_algebraMap hd, jump_algebraMap_mul hn,
+    num_div_denom, sign_mul, coe_mul]
+  ring
+
 /-- The jumps of `q / p` and of `p / q` at `x` add up to the jump of `1 / (p * q)`. -/
 theorem jump_div_add_jump_div [IsStrictOrderedRing K] (p q : K[X]) (x : K) :
     jump (algebraMap _ _ q / algebraMap _ _ p) x + jump (algebraMap _ _ p / algebraMap _ _ q) x =
