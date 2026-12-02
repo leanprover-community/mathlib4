@@ -43,7 +43,15 @@ section PartialOrder
 
 variable {R : Type*} [Ring R] [PartialOrder R] [StarRing R] [AddLeftMono R]
 
-/-- The preorder on matrices given by `A ≤ B := (B - A).PosSemidef`. -/
+/-- The preorder on matrices given by `A ≤ B := (B - A).PosSemidef`.
+
+This ordering on matrices is defined whenever the underlying ring is both a star ring and itself
+has an ordering. So long as the underlying ring is additively torsion free, and satisfies
+`IsProperStar`, this ordering is a partial order. However, even if `R` is a star-ordered ring, it
+may fail to be the case that `Matrix n n R` is a `StarOrderedRing`. Indeed, this fails for
+`Matrix (Fin 6) (Fin 6) ℤ`; see [L. J. Mordell, *The representation of a definite quadratic form
+as a sum of two others*][Mordell1937].
+-/
 abbrev instPreOrder : Preorder (Matrix n n R) where
   le A B := (B - A).PosSemidef
   le_refl A := sub_self A ▸ PosSemidef.zero
