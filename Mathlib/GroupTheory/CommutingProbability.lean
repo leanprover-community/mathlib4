@@ -42,7 +42,7 @@ assert_not_exists Ideal TwoSidedIdeal
 
 noncomputable section
 
-open Fintype
+open Fintype Group Subgroup
 
 variable (M : Type*) [Mul M]
 
@@ -115,6 +115,14 @@ theorem commProb_def' : commProb G = Nat.card (ConjClasses G) / Nat.card G := by
   · rw [h, zero_mul, div_zero, div_zero]
   · exact mul_div_mul_right _ _ h
 
+theorem commProb_def'' [Fintype G] :
+    commProb G = (∑ g : G, Nat.card (centralizer {g})) / Nat.card G ^ 2 := by
+  rw [commProb, ← Nat.card_sigma,
+    Nat.card_congr (Equiv.subtypeProdEquivSigmaSubtype fun g h : G ↦ Commute g h)]
+  exact congr($(Nat.card_congr (Equiv.sigmaCongrRight fun _ ↦
+    Equiv.subtypeEquivRight fun _ ↦
+      mem_centralizer_singleton_iff.trans Commute.symm_iff).symm) / _)
+
 variable {G}
 variable [Finite G] (H : Subgroup G)
 
@@ -144,6 +152,49 @@ variable (G)
 theorem inv_card_commutator_le_commProb : (↑(Nat.card (commutator G)))⁻¹ ≤ commProb G :=
   (inv_le_iff_one_le_mul₀ (Nat.cast_pos.mpr Finite.card_pos)).mpr
     (commProb_eq_one.ge.trans (commutator G).commProb_quotient_le)
+
+variable {G}
+
+/-- A finite group with commuting probability greater than `5 / 8` is commutative. -/
+theorem isMulCommutative_of_five_eighths_lt_commProb (h : 5 / 8 < commProb G) :
+    IsMulCommutative G := by
+  classical
+  have := Fintype.ofFinite G
+  by_contra hG
+  -- `G ⧸ center G` is not cyclic, so `center G` has index at least `4`.
+  have hZ : 4 * Nat.card (center G) ≤ Nat.card G := by
+    rw [← (center G).card_mul_index, mul_comm]
+    refine Nat.mul_le_mul_left _ (not_lt.mp fun hi ↦ hG ?_)
+    suffices IsCyclic (G ⧸ center G) from isMulCommutative_of_isCyclic_quotient_center_self G
+    have := (center G).index_pos
+    interval_cases hZ : (center G).index
+    · exact isCyclic_of_card_dvd_prime (p := 2) (by rw [← index_eq_card, hZ]; exact one_dvd 2)
+    · exact isCyclic_of_card_dvd_prime (p := 2) (by rw [← index_eq_card, hZ])
+    · exact isCyclic_of_card_dvd_prime (p := 3) (by rw [← index_eq_card, hZ])
+  -- Index of each centralizer is `= 1` for central elements, and `≥ 2` otherwise.
+  have hC (g : G) :
+      2 * Nat.card (centralizer {g}) ≤ Nat.card G + if g ∈ center G then Nat.card G else 0 := by
+    split_ifs with hg
+    · rw [centralizer_eq_top_iff_subset.mpr (Set.singleton_subset_iff.mpr hg), card_top]
+      omega
+    · rw [← (centralizer {g}).card_mul_index, mul_comm, add_zero]
+      exact Nat.mul_le_mul_left _ (one_lt_index_of_ne_top fun h ↦
+        hg (centralizer_eq_top_iff_subset.mp h (Set.mem_singleton g)))
+  have hsum : 2 * ∑ g : G, Nat.card (centralizer {g}) ≤
+      Nat.card G * Nat.card G + Nat.card G * Nat.card (center G) := by
+    rw [Finset.mul_sum]
+    refine (Finset.sum_le_sum fun g _ ↦ hC g).trans_eq ?_
+    simp [Finset.sum_add_distrib, Finset.sum_ite, Nat.card_eq_fintype_card, Fintype.card_subtype,
+      mul_comm]
+  have key : 8 * ∑ g : G, Nat.card (centralizer {g}) ≤ 5 * Nat.card G ^ 2 := by nlinarith
+  rw [commProb_def'', lt_div_iff₀ (pow_pos (Nat.cast_pos.mpr Finite.card_pos) 2)] at h
+  have : ((8 * ∑ g : G, Nat.card (centralizer {g}) : ℕ) : ℚ) ≤ (5 * Nat.card G ^ 2 : ℕ) := by
+    exact_mod_cast key
+  push_cast at this h
+  linarith
+
+/-- A finite group with commuting probability greater than `1 / 2` is nilpotent. -/
+theorem isNilpotent_of_one_half_lt_commProb (h : 1 / 2 < commProb G) : IsNilpotent G := by sorry
 
 -- Construction of group with commuting probability 1/n
 namespace DihedralGroup
