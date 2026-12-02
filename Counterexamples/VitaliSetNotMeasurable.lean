@@ -5,6 +5,7 @@ Authors: Ching-Tsun Chou, Violeta Hernández Palacios, Lua Viana Reis
 -/
 module
 
+public import Mathlib.GroupTheory.Complement
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
 /-!
@@ -85,7 +86,7 @@ theorem not_nullMeasurableSet_preimage_vitaliSet :
   apply not_nullMeasurableSet_vitaliSet
   have hg : QuasiMeasurePreserving
       (fun x : UnitAddCircle ↦ (AddCircle.equivIoc 1 0 x : ℝ)) volume volume :=
-    ((measurePreserving_subtype_coe measurableSet_Ioc).comp
+    ((measurePreserving_subtypeVal measurableSet_Ioc).comp
       (AddCircle.measurePreserving_equivIoc 1)).quasiMeasurePreserving.mono_right
       Measure.restrict_le_self.absolutelyContinuous
   convert hm.preimage hg

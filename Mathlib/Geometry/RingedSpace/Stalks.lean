@@ -8,6 +8,9 @@ module
 public import Mathlib.Geometry.RingedSpace.PresheafedSpace
 public import Mathlib.Topology.Sheaves.Stalks
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Stalks for presheafed spaces
 
@@ -17,7 +20,6 @@ presheafed spaces does not change the stalks.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
