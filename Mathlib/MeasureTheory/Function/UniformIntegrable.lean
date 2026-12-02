@@ -137,7 +137,7 @@ protected theorem add (hf : UnifIntegrable f p μ) (hg : UnifIntegrable g p μ) 
   · rw [bot_eq_zero]; nth_rw 2 [← mul_zero p.LpAddConst]
     refine ENNReal.Tendsto.const_mul ?_ (.inr p.LpAddConst_lt_top.ne)
     simpa using Tendsto.add hf hg
-  · refine Eventually.of_forall fun ε ↦ ?_
+  · filter_upwards with ε
     simp only [Pi.add_apply, iSup_le_iff]
     intro i s hs hsμ
     grw [eLpNorm_add_le' p, add_le_add] <;>
@@ -796,7 +796,7 @@ lemma UnifIntegrable.unifIntegrable_of_tendstoInMeasure {κ : Type*} (u : Filter
     hs.aestronglyMeasurable fun n ↦ hfn (s n)
   rw [← eLpNorm_indicator_eq_eLpNorm_restrict ht.nullMeasurableSet]
   refine eLpNorm_le_of_tendstoInMeasure ?_ (hs.indicator t) (fun n ↦ (hfn (s n)).indicator ht)
-  refine Eventually.of_forall fun n ↦ ?_
+  filter_upwards with n
   rw [Function.comp_apply, eLpNorm_indicator_eq_eLpNorm_restrict ht.nullMeasurableSet]
   exact hδ' (s n) t ht'
 
