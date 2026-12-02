@@ -74,7 +74,7 @@ meets. -/
 @[to_dual]
 structure CoframeHom (α β : Type*) [CompleteLattice α] [CompleteLattice β] extends
   SupBotHom α β, sInfHom α β where
-  
+
  attribute [nolint docBlame] CoframeHom.tosInfHom
 
 /-- The type of complete lattice homomorphisms from `α` to `β`. -/
