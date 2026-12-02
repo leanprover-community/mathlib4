@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Sites.DenseSubsite.Basic
 public import Mathlib.Topology.Sheaves.Sheaf
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Coverings and sieves; from sheaves on sites and sheaves on spaces
 
@@ -21,7 +24,6 @@ induce cover-preserving functors, and that open embeddings induce continuous fun
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -55,7 +57,7 @@ theorem iSup_eq_of_mem_grothendieck (hR : Sieve.generate R ∈ Opens.grothendiec
   apply le_antisymm
   · refine iSup_le ?_
     intro f
-    exact f.2.1.le
+    exact f.2.val.le
   intro x hxU
   rw [Opens.mem_iSup]
   obtain ⟨V, iVU, ⟨W, iVW, iWU, hiWU, -⟩, hxV⟩ := hR x hxU
@@ -94,23 +96,23 @@ theorem mem_grothendieckTopology :
     Sieve.generate (presieveOfCovering U) ∈ Opens.grothendieckTopology X (iSup U) := by
   intro x hx
   obtain ⟨i, hxi⟩ := Opens.mem_iSup.mp hx
-  exact ⟨U i, Opens.leSupr U i, ⟨U i, 𝟙 _, Opens.leSupr U i, ⟨i, rfl⟩, Category.id_comp _⟩, hxi⟩
+  exact ⟨U i, Opens.leISup U i, ⟨U i, 𝟙 _, Opens.leISup U i, ⟨i, rfl⟩, Category.id_comp _⟩, hxi⟩
 
 /-- An index `i : ι` can be turned into a dependent pair `(V, f)`, where `V` is an open set and
 `f : V ⟶ iSup U` is a member of `presieveOfCovering U f`.
 -/
 def homOfIndex (i : ι) : Σ V, { f : V ⟶ iSup U // presieveOfCovering U f } :=
-  ⟨U i, Opens.leSupr U i, i, rfl⟩
+  ⟨U i, Opens.leISup U i, i, rfl⟩
 
 /-- By using the axiom of choice, a dependent pair `(V, f)` where `f : V ⟶ iSup U` is a member of
 `presieveOfCovering U f` can be turned into an index `i : ι`, such that `V = U i`.
 -/
 def indexOfHom (f : Σ V, { f : V ⟶ iSup U // presieveOfCovering U f }) : ι :=
-  f.2.2.choose
+  f.2.property.choose
 
 theorem indexOfHom_spec (f : Σ V, { f : V ⟶ iSup U // presieveOfCovering U f }) :
     f.1 = U (indexOfHom U f) :=
-  f.2.2.choose_spec
+  f.2.property.choose_spec
 
 end presieveOfCovering
 
@@ -158,7 +160,6 @@ theorem IsOpenMap.coverPreserving (hf : IsOpenMap f) :
   obtain ⟨V, i, hV, hxV⟩ := hU x hx
   exact ⟨_, hf.functor.map i, ⟨_, i, 𝟙 _, hV, rfl⟩, Set.mem_image_of_mem f hxV⟩
 
-
 lemma Topology.IsOpenEmbedding.functor_isContinuous (h : IsOpenEmbedding f) :
     h.functor.IsContinuous (Opens.grothendieckTopology X)
       (Opens.grothendieckTopology Y) := by
@@ -175,7 +176,7 @@ theorem TopCat.Presheaf.isSheaf_of_isOpenEmbedding (h : IsOpenEmbedding f) (hF :
 @[simps!]
 def TopologicalSpace.Opens.sheafRestrict (U : Opens X) :
     Sheaf (Opens.grothendieckTopology X) C ⥤ Sheaf (Opens.grothendieckTopology U) C :=
-  haveI H : IsOpenEmbedding (TopCat.Hom.hom (TopCat.ofHom ⟨_, continuous_subtype_val⟩)) :=
+  haveI H : IsOpenEmbedding (TopCat.Hom.hom (TopCat.ofHom ⟨_, continuous_subtypeVal⟩)) :=
     U.isOpenEmbedding
   haveI := H.functor_isContinuous
   H.isOpenMap.functor.sheafPushforwardContinuous C _ _

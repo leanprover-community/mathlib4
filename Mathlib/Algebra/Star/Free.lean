@@ -8,18 +8,21 @@ module
 public import Mathlib.Algebra.FreeAlgebra
 public import Mathlib.Algebra.Star.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A \*-algebra structure on the free algebra.
 
 Reversing words gives a \*-structure on the free monoid or on the free algebra on a type.
 
-## Implementation note
+## Implementation notes
+
 We have this in a separate file, rather than in `Algebra.FreeMonoid` and `Algebra.FreeAlgebra`,
 to avoid importing `Algebra.Star.Basic` into the entire hierarchy.
 -/
 
 @[expose] public section
-
 
 namespace FreeMonoid
 
@@ -72,6 +75,6 @@ theorem star_algebraMap (r : R) : star (algebraMap R (FreeAlgebra R X) r) = alge
 
 /-- `star` as an `AlgEquiv` -/
 def starHom : FreeAlgebra R X ≃ₐ[R] (FreeAlgebra R X)ᵐᵒᵖ :=
-  { starRingEquiv with commutes' := fun r => by simp [star_algebraMap] }
+  .ofCommutes starRingEquiv fun r => by simp [star_algebraMap]
 
 end FreeAlgebra
