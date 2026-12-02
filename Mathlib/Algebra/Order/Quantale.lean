@@ -126,36 +126,44 @@ lemma leftMulResidual_mul_le (a b : α) : (a ⇨ₗ b) * a ≤ b :=
 lemma mul_rightMulResidual_le (a b : α) : a * (a ⇨ᵣ b) ≤ b :=
   le_rightMulResidual_iff.mp le_rfl
 
+@[to_additive]
 instance (priority := 90) : MulLeftMono α where
   elim a _ _ h := (mul_right_gc a).monotone_l h
 
+@[to_additive]
 instance (priority := 90) : MulRightMono α where
   elim a _ _ h := (mul_left_gc a).monotone_l h
 
-@[to_additive]
+@[to_additive (attr := gcongr)]
 lemma leftMulResidual_mono_right {a b c : α} (h : b ≤ c) : a ⇨ₗ b ≤ a ⇨ₗ c :=
   (mul_left_gc a).monotone_u h
 
-@[to_additive]
+@[to_additive (attr := gcongr)]
 lemma rightMulResidual_mono_right {a b c : α} (h : b ≤ c) : a ⇨ᵣ b ≤ a ⇨ᵣ c :=
   (mul_right_gc a).monotone_u h
 
+@[to_additive (attr := gcongr)]
 lemma leftMulResidual_anti_left {a b c : α} (h : a ≤ b) : b ⇨ₗ c ≤ a ⇨ₗ c := by
   grw [le_leftMulResidual_iff, h, ← le_leftMulResidual_iff]
 
+@[to_additive (attr := gcongr)]
 lemma rightMulResidual_anti_left {a b c : α} (h : a ≤ b) : b ⇨ᵣ c ≤ a ⇨ᵣ c := by
   grw [le_rightMulResidual_iff, h, ← le_rightMulResidual_iff]
 
+@[to_additive]
 lemma one_leftMulResidual {α : Type*} [MulOneClass α] [PartialOrder α] [HasMulResidual α] {a : α} :
   1 ⇨ₗ a = a := eq_of_forall_le_iff <| by simp [le_leftMulResidual_iff]
 
+@[to_additive]
 lemma one_rightMulResidual {α : Type*} [MulOneClass α] [PartialOrder α] [HasMulResidual α] {a : α} :
   1 ⇨ᵣ a = a := eq_of_forall_le_iff <| by simp [le_rightMulResidual_iff]
 
+@[to_additive]
 lemma mul_leftMulResidual {α : Type*} [Semigroup α] [PartialOrder α] [HasMulResidual α]
     {a b c : α} : a * b ⇨ₗ c = a ⇨ₗ b ⇨ₗ c :=
   eq_of_forall_le_iff <| by simp [le_leftMulResidual_iff, mul_assoc]
 
+@[to_additive]
 lemma mul_rightMulResidual {α : Type*} [Semigroup α] [PartialOrder α] [HasMulResidual α]
     {a b c : α} : a * b ⇨ᵣ c = b ⇨ᵣ a ⇨ᵣ c :=
   eq_of_forall_le_iff <| by simp [le_rightMulResidual_iff, mul_assoc]
