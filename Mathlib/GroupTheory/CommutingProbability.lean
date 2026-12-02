@@ -140,6 +140,7 @@ theorem Subgroup.commProb_subgroup_le : commProb H ≤ commProb G * (H.index : �
   · exact pow_ne_zero 2 (Nat.cast_ne_zero.mpr Finite.card_pos.ne')
   · exact pow_pos (Nat.cast_pos.mpr Finite.card_pos) 2
 
+/-- An upper bound of `commProb (G ⧸ H)`. -/
 theorem Subgroup.commProb_quotient_le [H.Normal] : commProb (G ⧸ H) ≤ commProb G * Nat.card H := by
   /- After rewriting with `commProb_def'`, we reduce to showing that `G` has at least as many
       conjugacy classes as `G ⧸ H`. -/
@@ -150,6 +151,8 @@ theorem Subgroup.commProb_quotient_le [H.Normal] : commProb (G ⧸ H) ≤ commPr
   · exact Nat.cast_ne_zero.mpr Finite.card_pos.ne'
   · exact Nat.cast_pos.mpr Finite.card_pos
 
+/-- A lower bound of `commProb (G ⧸ H)`: the commuting probability does not decrease when passing
+to a quotient. -/
 theorem Subgroup.commProb_le_commProb_quotient [H.Normal] :
     commProb G ≤ commProb (G ⧸ H) := by
   let f (x : G) : H := ⟨(x : G ⧸ H).out⁻¹ * x, QuotientGroup.eq.mp (QuotientGroup.out_eq' _)⟩
