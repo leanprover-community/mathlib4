@@ -172,7 +172,7 @@ theorem continuous_prod [MulOneClass α] [ContinuousMul α] : Continuous (prod :
   continuous_iff_continuousAt.mpr fun _l => tendsto_prod
 
 theorem tendsto_getD (n : ℕ) (d : α) :
-    ∀ l : List α, Tendsto (fun l : List α => l.getD n d) (𝓝 l) (𝓝 (l.getD n d)) := by
+    ∀ l : List α, Tendsto (fun l' : List α => l'.getD n d) (𝓝 l) (𝓝 (l.getD n d)) := by
   induction n with
   | zero =>
     refine tendsto_nhds (tendsto_pure_nhds _ _) fun l a _ => ?_

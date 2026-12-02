@@ -5,11 +5,8 @@ Authors: Anne Baanen, Eric Wieser
 -/
 module
 
-public import Mathlib.Algebra.Group.Fin.Tuple
-public import Mathlib.Data.Fin.VecNotation
-public import Mathlib.LinearAlgebra.Matrix.RowCol
-public import Mathlib.Tactic.FinCases
 public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.LinearAlgebra.Matrix.RowCol
 
 /-!
 # Matrices and vector notation
@@ -25,7 +22,7 @@ In other words, vector notation will only appear in the output of `simp` if it a
 the input.
 -/
 
-@[expose] public section
+public section
 
 namespace Matrix
 
@@ -78,11 +75,12 @@ variable {ι : Type*}
 theorem replicateCol_empty (v : Fin 0 → α) : replicateCol ι v = of vecEmpty :=
   empty_eq _
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem replicateCol_cons (x : α) (u : Fin m → α) :
     replicateCol ι (vecCons x u) = of (vecCons (fun _ => x) (replicateCol ι u)) := by
   ext i j
-  refine Fin.cases ?_ (fun i => ?_) i <;> rfl
+  refine Fin.cases ?_ ?_ i <;> simp
 
 @[simp]
 theorem replicateRow_empty : replicateRow ι (vecEmpty : Fin 0 → α) = of fun _ => vecEmpty := rfl
@@ -104,18 +102,16 @@ theorem transpose_empty_rows (A : Matrix m' (Fin 0) α) : Aᵀ = of ![] :=
 theorem transpose_empty_cols (A : Matrix (Fin 0) m' α) : Aᵀ = of fun _ => ![] :=
   funext fun _ => empty_eq _
 
-@[simp]
+set_option backward.isDefEq.respectTransparency false in
 theorem cons_transpose (v : n' → α) (A : Matrix (Fin m) n' α) :
     (of (vecCons v A))ᵀ = of fun i => vecCons (v i) (Aᵀ i) := by
   ext i j
-  refine Fin.cases ?_ (fun j => ?_) j <;> rfl
+  refine Fin.cases ?_ ?_ j <;> simp
 
-@[simp]
 theorem head_transpose (A : Matrix m' (Fin n.succ) α) :
     vecHead (of.symm Aᵀ) = vecHead ∘ of.symm A :=
   rfl
 
-@[simp]
 theorem tail_transpose (A : Matrix m' (Fin n.succ) α) : vecTail (of.symm Aᵀ) = (vecTail ∘ A)ᵀ := by
   ext i j
   rfl
@@ -220,11 +216,12 @@ theorem empty_vecMulVec (v : Fin 0 → α) (w : n' → α) : vecMulVec v w = of 
 theorem vecMulVec_empty (v : m' → α) (w : Fin 0 → α) : vecMulVec v w = of fun _ => ![] :=
   funext fun _ => empty_eq _
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem cons_vecMulVec (x : α) (v : Fin m → α) (w : n' → α) :
     vecMulVec (vecCons x v) w = vecCons (x • w) (vecMulVec v w) := by
   ext i
-  refine Fin.cases ?_ (fun i => ?_) i <;> rfl
+  refine Fin.cases ?_ ?_ i <;> simp [vecMulVec]
 
 @[simp]
 theorem vecMulVec_cons (v : m' → α) (x : α) (w : Fin n → α) :
@@ -248,17 +245,18 @@ theorem submatrix_empty (A : Matrix m' n' α) (row : Fin 0 → m') (col : o' →
     submatrix A row col = of ![] :=
   empty_eq _
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem submatrix_cons_row (A : Matrix m' n' α) (i : m') (row : Fin m → m') (col : o' → n') :
     submatrix A (vecCons i row) col = vecCons (fun j => A i (col j)) (submatrix A row col) := by
   ext i j
-  refine Fin.cases ?_ (fun i => ?_) i <;> rfl
+  refine Fin.cases ?_ ?_ i <;> simp [submatrix]
 
 /-- Updating a row then removing it is the same as removing it. -/
 @[simp]
 theorem submatrix_updateRow_succAbove (A : Matrix (Fin m.succ) n' α) (v : n' → α) (f : o' → n')
     (i : Fin m.succ) : (A.updateRow i v).submatrix i.succAbove f = A.submatrix i.succAbove f :=
-  ext fun r s => (congr_fun (updateRow_ne (Fin.succAbove_ne i r) : _ = A _) (f s) :)
+  ext fun r s => congr($((updateRow_ne (Fin.succAbove_ne i r) : _ = A _)) (f s))
 
 /-- Updating a column then removing it is the same as removing it. -/
 @[simp]
@@ -268,7 +266,7 @@ theorem submatrix_updateCol_succAbove (A : Matrix m' (Fin n.succ) α) (v : m' �
 
 end Submatrix
 
-section SmallVectors
+section Vec2AndVec3
 
 theorem vec2_eq {a₀ a₁ b₀ b₁ : α} (h₀ : a₀ = b₀) (h₁ : a₁ = b₁) : ![a₀, a₁] = ![b₀, b₁] := by
   simp [h₀, h₁]
@@ -310,6 +308,6 @@ theorem vec3_dotProduct' {a₀ a₁ a₂ b₀ b₁ b₂ : α} :
 theorem vec3_dotProduct (v w : Fin 3 → α) : v ⬝ᵥ w = v 0 * w 0 + v 1 * w 1 + v 2 * w 2 :=
   vec3_dotProduct'
 
-end SmallVectors
+end Vec2AndVec3
 
 end Matrix

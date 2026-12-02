@@ -19,7 +19,7 @@ The notation also supports empty matrices: `!![,,,] : Matrix (Fin 0) (Fin 3) α`
 `!![;;;] : Matrix (Fin 3) (Fin 0) α`.
 -/
 
-@[expose] public section
+public section
 
 namespace Matrix
 
@@ -133,6 +133,24 @@ private meta def delabArrayMatrixNotation (m n : Nat) (elems : Array Term) : Del
       (List.finRange n).toArray.map fun j => elems[i.val * n + j.val]!
     `(!![$[$[$rows],*];*])
 
+/-- The elements of a list literal, unfolding the `let`s that the elaborator inserts into list
+literals with more than 32 elements. -/
+meta partial def listLitElems? (e : Expr) : Option (List Expr) :=
+  match e.consumeMData with
+  | .letE _ _ v b _ => listLitElems? (b.instantiate1 v)
+  | e =>
+    if e.isAppOfArity ``List.nil 1 then some []
+    else if e.isAppOfArity ``List.cons 3 then
+      (listLitElems? e.appArg!).map (e.appFn!.appArg! :: ·)
+    else none
+
+/-- Delaborate the elements of the current array literal one at a time. This handles literals with
+more than 32 elements: these contain `let`s, and are too deep to delaborate as `#[...]`. -/
+private meta def delabArrayLitElems : DelabM (Array Term) := do
+  let_expr List.toArray _ l := (← getExpr).consumeMData | failure
+  let some elems := listLitElems? l | failure
+  elems.toArray.mapM fun e => withTheReader SubExpr ({ · with expr := e }) delab
+
 /-- Delaborator for the `!![]` notation. -/
 @[app_delab Matrix.ofArray]
 meta def delabMatrixNotation : Delab := whenNotPPOption getPPExplicit <|
@@ -142,7 +160,9 @@ meta def delabMatrixNotation : Delab := whenNotPPOption getPPExplicit <|
     let #[_, em, en, _, _] := args | failure
     let some m ← withNatValue em (pure ∘ some) | failure
     let some n ← withNatValue en (pure ∘ some) | failure
-    let `(#[$[$elems],*]) ← withNaryArg 3 delab | failure
+    let elems ← match ← withNaryArg 3 delab with
+      | `(#[$[$elems],*]) => pure elems
+      | _ => withNaryArg 3 delabArrayLitElems
     delabArrayMatrixNotation m n elems
 
 end Parser

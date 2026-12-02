@@ -65,17 +65,6 @@ def matchMatrixLit? (A : Expr) (closed := true) :
   unless entries.all (·.size == n) do return none
   return some (m, n, R, entries)
 
-/-- The elements of a list literal, unfolding the `let`s that the elaborator inserts into long
-list literals. -/
-partial def listLitElems? (e : Expr) : Option (List Expr) :=
-  match e.consumeMData with
-  | .letE _ _ v b _ => listLitElems? (b.instantiate1 v)
-  | e =>
-    if e.isAppOfArity ``List.nil 1 then some []
-    else if e.isAppOfArity ``List.cons 3 then
-      (listLitElems? e.appArg!).map (e.appFn!.appArg! :: ·)
-    else none
-
 open Qq in
 /-- If `A` is an array-backed matrix literal `Matrix.ofArray #[…] h`, as produced by the `!![…]`
 notation, return the same matrix written as `Matrix.of ![![…], …]` together with a proof that the
@@ -86,7 +75,7 @@ def ofArrayLitToVecCons? (A : Expr) : MetaM (Option (Expr × Expr)) := do
   let some m ← getNatValue? mE | return none
   let some n ← getNatValue? nE | return none
   let_expr List.toArray _ l := arr.consumeMData | return none
-  let some elems := listLitElems? l | return none
+  let some elems := Matrix.listLitElems? l | return none
   unless elems.length == m * n do return none
   let u ← getDecLevel R
   have α : Q(Type u) := R

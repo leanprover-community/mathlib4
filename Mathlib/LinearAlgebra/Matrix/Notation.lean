@@ -17,7 +17,7 @@ This is the compatibility entry point for finite matrix notation. It provides th
 small matrix literals.
 -/
 
-@[expose] public section
+public section
 
 namespace Matrix
 

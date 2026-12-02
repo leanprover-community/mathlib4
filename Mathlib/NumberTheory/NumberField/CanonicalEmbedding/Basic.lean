@@ -611,17 +611,11 @@ theorem stdBasis_repr_eq_matrixToStdBasis_mul (x : (K →+* ℂ) → ℂ)
   | inr c =>
     rcases c with ⟨w, j⟩
     fin_cases j
-    · simp only [Fin.zero_eta, Fin.isValue, stdBasis_apply_isComplex_fst, re_eq_add_conj,
-        fromBlocks_apply₂₁, Matrix.zero_apply, zero_mul, sum_const_zero,
-        fromBlocks_apply₂₂, submatrix_apply, Prod.swap_prod_mk, blockDiagonal_apply,
-        ite_mul, sum_add_distrib, sum_ite_eq, mem_univ, ↓reduceIte, ← hx (embedding w), zero_add]
-      simp
+    · simp [stdBasis_apply_isComplex_fst, re_eq_add_conj, fromBlocks_apply₂₁, fromBlocks_apply₂₂,
+        blockDiagonal_apply, ite_mul, sum_add_distrib, ← hx (embedding w)]
       ring
-    · simp only [Fin.mk_one, Fin.isValue, stdBasis_apply_isComplex_snd, im_eq_sub_conj,
-        fromBlocks_apply₂₁, Matrix.zero_apply, zero_mul, sum_const_zero,
-        fromBlocks_apply₂₂, submatrix_apply, Prod.swap_prod_mk, blockDiagonal_apply,
-        ite_mul, sum_add_distrib, sum_ite_eq, mem_univ, ↓reduceIte, ← hx (embedding w), zero_add]
-      simp
+    · simp [stdBasis_apply_isComplex_snd, im_eq_sub_conj, fromBlocks_apply₂₁, fromBlocks_apply₂₂,
+        blockDiagonal_apply, ite_mul, sum_add_distrib, ← hx (embedding w)]
       ring_nf; simp [field]
 
 end stdBasis

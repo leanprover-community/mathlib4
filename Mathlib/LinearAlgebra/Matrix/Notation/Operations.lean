@@ -109,7 +109,6 @@ theorem transposeArray_def (A : Array α) (hA : A.size = m * n) :
       literalArrayOfFn (n * m) fun k => A[Fin.mkDivMod (literalModNat k) (literalDivNat k)] := by
   rw [transposeArray]
 
-@[simp]
 theorem transposeArray_size (A : Array α) (hA : A.size = m * n) :
     (transposeArray A hA).size = n * m :=
   literalArrayOfFn_size _
@@ -181,7 +180,6 @@ theorem submatrixArray_def (A : Array α) (hA : A.size = m * n) (r : Fin l → F
         A[Fin.mkDivMod (r (literalDivNat k)) (c (literalModNat k))] := by
   rw [submatrixArray]
 
-@[simp]
 theorem submatrixArray_size (A : Array α) (hA : A.size = m * n) (r : Fin l → Fin m)
     (c : Fin o → Fin n) : (submatrixArray A hA r c).size = l * o :=
   literalArrayOfFn_size _

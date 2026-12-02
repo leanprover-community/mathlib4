@@ -339,10 +339,12 @@ theorem E₈_isSymm : (E 8).IsSymm := E_isSymm 8
 /-! ### Exceptional matrix determinants -/
 
 theorem G₂_det : G₂.det = 1 := by
-  rw [G₂, Matrix.ofArray_eq_of_getD]; decide
+  rw [G₂, Matrix.ofArray_eq_of_getD]
+  decide
 
 theorem F₄_det : F₄.det = 1 := by
-  rw [F₄, Matrix.ofArray_eq_of_getD]; decide
+  rw [F₄, Matrix.ofArray_eq_of_getD]
+  decide
 
 /-- Append a new node to the end of a path-like Dynkin diagram: `M` occupies the top-left block
 and the new node (index `Fin.last`) is joined to the previous final node by a `-1` edge. -/
@@ -483,10 +485,12 @@ theorem isSimplyLaced_E₈ : IsSimplyLaced (E 8) := isSimplyLaced_E 8
 off-diagonal entries that are neither 0 nor -1. -/
 
 theorem not_isSimplyLaced_F₄ : ¬ IsSimplyLaced F₄ := by
-  rw [F₄, Matrix.ofArray_eq_of_getD]; decide
+  rw [F₄, Matrix.ofArray_eq_of_getD]
+  decide
 
 theorem not_isSimplyLaced_G₂ : ¬ IsSimplyLaced G₂ := by
-  rw [G₂, Matrix.ofArray_eq_of_getD]; decide
+  rw [G₂, Matrix.ofArray_eq_of_getD]
+  decide
 
 theorem isIndecomposable_E_six : (E 6).IsIndecomposable := by
   simp only [E_six_eq, reduceIsIndecomposable]
