@@ -684,23 +684,23 @@ theorem ZMod.eq_one_or_isUnit_sub_one {n p k : ℕ} [Fact p.Prime] (hn : n = p ^
 
 section Ring
 
-variable (F : Type*) [Ring F] (p : ℕ)
+variable (R : Type*) [Ring R] (p : ℕ)
 
-theorem Polynomial.splits_X_pow_char_sub_X [Fact p.Prime] [CharP F p] :
-    Splits ((X : F[X]) ^ p - X) := by
+theorem Polynomial.splits_X_pow_char_sub_X [Fact p.Prime] [CharP R p] :
+    Splits ((X : R[X]) ^ p - X) := by
   let Fp := ZMod p
-  suffices (X ^ p - X : Fp[X]).Splits by simpa using this.map (ZMod.castHom (by simp) F)
+  suffices (X ^ p - X : Fp[X]).Splits by simpa using this.map (ZMod.castHom (by simp) R)
   have : (X ^ p - X : Fp[X]).roots = Finset.univ.val := by
     have : Fintype.card Fp = p := ZMod.card p
     simpa [this] using FiniteField.roots_X_pow_card_sub_X Fp
   rw [splits_iff_card_roots, natDegree_X_pow_sub_X (Nat.Prime.one_lt Fact.out), this,
     Finset.card_val, Finset.card_univ, Fintype.card_eq_nat_card, Nat.card_zmod p]
 
-theorem Polynomial.splits_X_pow_expChar_sub_X [ExpChar F p] : Splits ((X : F[X]) ^ p - X) := by
-  rcases expChar_is_prime_or_one F p with h | h
+theorem Polynomial.splits_X_pow_expChar_sub_X [ExpChar R p] : Splits ((X : R[X]) ^ p - X) := by
+  rcases expChar_is_prime_or_one R p with h | h
   · have := Fact.mk h
-    have := (expChar_prime_iff F h).mp inferInstance
-    exact Polynomial.splits_X_pow_char_sub_X F p
+    have := (expChar_prime_iff R h).mp inferInstance
+    exact Polynomial.splits_X_pow_char_sub_X R p
   · simp [h]
 
 end Ring
