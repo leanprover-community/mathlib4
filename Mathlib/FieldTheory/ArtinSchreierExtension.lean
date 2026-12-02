@@ -92,19 +92,18 @@ lemma irreducible_artinSchreier [hp : Fact p.Prime]
   have ⟨b, hb2, hb3⟩ := exists_irreducible_of_natDegree_pos (hdeg ▸ hp.elim.pos)
   have h1 : b.natDegree ≠ 1 := by
     contrapose! hr
-    rw [ne_zero_iff_exists_mem]
     have ⟨x, hx⟩ := exists_root_of_natDegree_eq_one hr
-    exact ⟨x, (mem_roots h0).mpr (hx.dvd hb3)⟩
+    exact ne_zero_iff_exists_mem.mpr ⟨x, (mem_roots h0).mpr (hx.dvd hb3)⟩
   have h2 : b.natDegree ∣ (artinSchreier a).natDegree := by
     refine dvd_natDegree_of_monic_of_irreducible _ _ fun c hc0 hc hc1 ↦ ?_
     have := Fact.mk hc
+    apply (AdjoinRoot.isAdjoinRootMonic _ hc0).finrank ▸ hb2.natDegree_dvd_finrank
     have : ExpChar (AdjoinRoot c) p := (Algebra.expChar_iff F _ p).mp ‹ExpChar F p›
-    rw [← (AdjoinRoot.isAdjoinRootMonic _ hc0).finrank]
     have hm0 : (artinSchreier a).map (of c) ≠ 0 := map_ne_zero h0
-    have hdiv : b.map (of c) ∣ (artinSchreier a).map (of c) := map_dvd _ hb3
+    have hdiv := map_dvd (of c) hb3
     have hc := IsRoot.dvd (isRoot_root c) (map_dvd (of c) hc1)
     rw [map_artinSchreier p] at hm0 hdiv hc
-    exact hb2.natDegree_dvd_finrank ((splits_artinSchreier p hc).of_dvd hm0 hdiv)
+    exact (splits_artinSchreier p hc).of_dvd hm0 hdiv
   have h3 := (((Nat.dvd_prime hp.elim).mp (h2.trans hdeg.dvd)).resolve_left h1).symm
   grind [associated_of_dvd_of_natDegree_le, <= Associated.irreducible, Nat.dvd_prime, fact_iff]
 
