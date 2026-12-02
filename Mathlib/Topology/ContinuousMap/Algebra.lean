@@ -428,8 +428,8 @@ protected def _root_.RingHom.compLeftContinuous (α : Type*) {β : Type*} {γ : 
 @[deprecated FunLike.coeRingHom +typeChanged (since := "2026-11-29")]
 def coeFnRingHom {α : Type*} {β : Type*} [TopologicalSpace α] [TopologicalSpace β] [Semiring β]
     [IsTopologicalSemiring β] : C(α, β) →+* α → β :=
-  { (FunLike.coeMonoidHom _ _ _ : C(α, β) →* _),
-    (FunLike.coeAddMonoidHom _ _ _ : C(α, β) →+ _) with }
+  { (FunLike.coeMonoidHom C(α, β)),
+    (FunLike.coeAddMonoidHom C(α, β)) with }
 
 @[deprecated FunLike.coeRingHom_apply +typeChanged (since := "2026-11-29")]
 lemma coeFnRingHom_apply {α : Type*} {β : Type*} [TopologicalSpace α] [TopologicalSpace β]
@@ -550,7 +550,7 @@ def _root_.ContinuousLinearMap.const (α : Type*) [TopologicalSpace α] : M →L
 /-- Coercion to a function as a `LinearMap`. -/
 @[deprecated FunLike.coeLinearMap +typeChanged (since := "2026-11-29")]
 def coeFnLinearMap : C(α, M) →ₗ[R] α → M :=
-  { (FunLike.coeAddMonoidHom _ _ _ : C(α, M) →+ _) with
+  { (FunLike.coeAddMonoidHom C(α, M)) with
     map_smul' := FunLike.coe_smul }
 
 @[deprecated FunLike.coeLinearMap_apply +typeChanged (since := "2026-11-29")]
