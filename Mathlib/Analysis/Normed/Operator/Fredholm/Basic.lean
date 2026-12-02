@@ -19,14 +19,14 @@ We say that a continuous linear map `T : E →L[𝕜] F` is a **Fredholm operato
 the following four equivalent conditions:
 
 1. `T` is strict, its range is closed and has finite codimension, and its kernel is (topologically)
-   complemented and has finite dimension. This is chosen as the definition, see `IsFredholm`.
+  complemented and has finite dimension. This is chosen as the definition, see `IsFredholm`.
 2. `T` admits a continuous **quasi-inverse**, in the sense of `LinearMap.IsQuasiInverse`.
 3. There are closed finite-codimension subspaces `E₁` and `F₁` of `E` and `F` between which `T`
-   induces an isomorphism.
+  induces an isomorphism.
 4. `T` admits a `FredholmPackage`: there are topological decompositions `E = E₁ ⊕ E₀`,
-   `F = F₁ ⊕ F₀`, where `E₀` and `F₀` are finite dimensional, and an isomorphism `Φ : E₁ ≃L[𝕜] F₁`
-   such that `T` is zero on `E₀` and coincides with `Φ` on `E₁`; in other words, in these
-   decompositions, `T` is given by the matrix $\begin{pmatrix} Φ & 0 \cr 0 & 0 \end{pmatrix}$.
+  `F = F₁ ⊕ F₀`, where `E₀` and `F₀` are finite dimensional, and an isomorphism `Φ : E₁ ≃L[𝕜] F₁`
+  such that `T` is zero on `E₀` and coincides with `Φ` on `E₁`; in other words, in these
+  decompositions, `T` is given by the matrix $\begin{pmatrix} Φ & 0 \cr 0 & 0 \end{pmatrix}$.
 
 ## Main definitions
 
@@ -334,7 +334,7 @@ denoted `𝕜`, and `u : E →L[𝕜] F` a continuous linear map. The following 
 1. `u` is a **Fredholm operator**, in the sense of `ContinuousLinearMap.IsFredholm`.
 2. `u` admits a continuous **quasi-inverse**, in the sense of `LinearMap.IsQuasiInverse`.
 3. There are closed finite-codimension subspaces `E₁` and `F₁` of `E` and `F` between which `u`
-   induces an isomorphism.
+  induces an isomorphism.
 4. `u` admits a `FredholmPackage`.
 
 In practice, condition `4` is the "strongest", so you should probably not use it to *prove* that an
