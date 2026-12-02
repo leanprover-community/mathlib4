@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.Topology.UniformSpace.Matrix
 
 /-!
@@ -394,24 +396,41 @@ lemma frobenius_norm_le_sqrt_card_left_mul_l2_opNorm (A : Matrix m n 𝕜) :
       √(Fintype.card m) * (open scoped Norms.L2Operator in ‖A‖) := by
   simpa using NNReal.coe_le_coe.mpr (frobenius_nnNorm_le_sqrt_card_left_mul_l2_opNNNorm A)
 
-/-- The Frobenius norm is bounded by a multiple of the $\ell^2$ operator norm.
+/-- The eigenvalues of a Hermitian matrix are bounded by its $\ell^2$ operator norm. -/
+lemma IsHermitian.abs_eigenvalues_le_l2_opNorm {A : Matrix n n 𝕜} (hA : A.IsHermitian) (i : n) :
+    |hA.eigenvalues i| ≤ (open scoped Norms.L2Operator in ‖A‖) := by
+  simpa [hA.mulVec_eigenvectorBasis, norm_smul] using
+    A.l2_opNorm_mulVec (hA.eigenvectorBasis i)
 
-TODO: strengthen from `min (Fintype.card m) (Fintype.card n)` to `A.rank`. -/
-lemma frobenius_nnNorm_le_sqrt_min_card_mul_l2_opNNNorm (A : Matrix m n 𝕜) :
-    (open scoped Norms.Frobenius in ‖A‖₊) ≤
-      .sqrt (min (Fintype.card m) (Fintype.card n)) * (open scoped Norms.L2Operator in ‖A‖₊) := by
-  rcases le_total (Fintype.card m) (Fintype.card n) with h | h
-  · simpa [h] using frobenius_nnNorm_le_sqrt_card_left_mul_l2_opNNNorm A
-  · simpa [h] using frobenius_nnNorm_le_sqrt_card_right_mul_l2_opNNNorm A
+/-- The Frobenius norm is bounded by a multiple of the $\ell^2$ operator norm, depending on the
+rank. -/
+lemma frobenius_norm_le_sqrt_rank_mul_l2_opNorm (A : Matrix m n 𝕜) :
+    (open scoped Norms.Frobenius in ‖A‖) ≤ √A.rank * (open scoped Norms.L2Operator in ‖A‖) := by
+  classical
+  have hH := isHermitian_conjTranspose_mul_self A
+  have key : ∑ i, ∑ j, ‖A i j‖ ^ 2 = ∑ k, hH.eigenvalues k := by
+    have := congrArg RCLike.re hH.trace_eq_sum_eigenvalues
+    simp only [trace, diag_apply, Matrix.mul_apply, conjTranspose_apply, RCLike.star_def,
+      RCLike.conj_mul, map_sum, RCLike.re_ofReal_pow, RCLike.ofReal_re] at this
+    rwa [Finset.sum_comm] at this
+  have hle : ∑ k, hH.eigenvalues k ≤ A.rank * (open scoped Norms.L2Operator in ‖A‖) ^ 2 := by
+    open scoped Norms.L2Operator ComplexOrder in
+      rw [← Finset.sum_filter_ne_zero, ← rank_conjTranspose_mul_self, hH.rank_eq_card_non_zero_eigs,
+        Fintype.card_subtype, ← nsmul_eq_mul, sq, ← l2_opNorm_conjTranspose_mul_self]
+    exact Finset.sum_le_card_nsmul _ _ _ fun k _ =>
+      (le_abs_self _).trans (hH.abs_eigenvalues_le_l2_opNorm k)
+  have h0 : 0 ≤ (open scoped Norms.L2Operator in ‖A‖) :=
+    open scoped Norms.L2Operator in norm_nonneg _
+  open scoped Norms.Frobenius in
+    rw [frobenius_norm_def, ← Real.sqrt_eq_rpow]
+  simp_rw [Real.rpow_two, key]
+  grw [hle, Real.sqrt_mul (Nat.cast_nonneg _), Real.sqrt_sq h0]
 
-/-- The Frobenius norm is bounded by a multiple of the $\ell^2$ operator norm.
-
-TODO: strengthen from `min (Fintype.card m) (Fintype.card n)` to `A.rank`. -/
-lemma frobenius_norm_le_sqrt_min_card_mul_l2_opNorm (A : Matrix m n 𝕜) :
-    (open scoped Norms.Frobenius in ‖A‖) ≤
-      √(min (Fintype.card m) (Fintype.card n)) * (open scoped Norms.L2Operator in ‖A‖) := by
-  simpa [← Real.sqrt_monotone.map_min] using
-    NNReal.coe_le_coe.mpr (frobenius_nnNorm_le_sqrt_min_card_mul_l2_opNNNorm A)
+/-- The Frobenius norm is bounded by a multiple of the $\ell^2$ operator norm, depending on the
+rank. -/
+lemma frobenius_nnNorm_le_sqrt_rank_mul_l2_opNNNorm (A : Matrix m n 𝕜) :
+    (open scoped Norms.Frobenius in ‖A‖₊) ≤ .sqrt A.rank * (open scoped Norms.L2Operator in ‖A‖₊) :=
+  NNReal.coe_le_coe.1 <| by simpa using frobenius_norm_le_sqrt_rank_mul_l2_opNorm A
 
 /-- The $\ell^2$ operator norm is bounded by a multiple of the $L_\infty$ operator norm. -/
 lemma l2_opNNNorm_le_sqrt_card_mul_linfty_opNNNorm (A : Matrix m n 𝕜) :
