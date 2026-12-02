@@ -20,9 +20,9 @@ This file defines maps of total monoid algebras along both the ring and monoid a
 
 variable {ι F R S T M N O : Type*}
 
-namespace TotalMonoidAlgebra
-
 open Finset Function Filter
+
+namespace TotalMonoidAlgebra
 
 section Semiring
 variable [Semiring R] [Semiring S] [Semiring T]
