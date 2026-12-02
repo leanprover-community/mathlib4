@@ -44,33 +44,13 @@ open Real
 
 noncomputable section
 
-/-! ### The circle as an additive group -/
-
-/-- The circle group, written additively. This abbreviation for `Additive Circle` exists so that
-`to_additive` can translate `Circle` to it. -/
-abbrev AdditiveCircle : Type :=
-  Additive Circle
-
-namespace AdditiveCircle
-
-instance instAddCommGroup : AddCommGroup AdditiveCircle := inferInstance
-
-instance instTopologicalSpace : TopologicalSpace AdditiveCircle := inferInstance
-
-instance instIsTopologicalAddGroup : IsTopologicalAddGroup AdditiveCircle := inferInstance
-
-end AdditiveCircle
-
-attribute [to_additive existing] Circle
-attribute [to_additive existing] Circle.instCommGroup Circle.instIsTopologicalGroup
-attribute [to_additive existing AdditiveCircle.instTopologicalSpace] instTopologicalSpaceCircle
-
 section PontryaginDual
 
 variable (A B C G H : Type*) [Monoid A] [Monoid B] [Monoid C] [CommGroup G] [Group H]
   [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace C]
   [TopologicalSpace G] [TopologicalSpace H] [IsTopologicalGroup G] [IsTopologicalGroup H]
 
+-- open Additive in
 /-- The Pontryagin dual of `A` is the group of continuous homomorphism `A → Circle`. -/
 @[to_additive AddPontryaginDual
 /-- The additive Pontryagin dual of `A` is the group of continuous additive homomorphisms
@@ -247,11 +227,6 @@ def toMultiplicative : AddPontryaginDual A ≃ₜ PontryaginDual (Multiplicative
     (ContinuousAddMonoidHom.isInducing_toContinuousMap A _).continuous_iff.mpr
       (ContinuousMonoidHom.isInducing_toContinuousMap _ _).continuous
 
-variable {A} in
-@[simp]
-theorem toMultiplicative_apply (φ : AddPontryaginDual A) (a : Multiplicative A) :
-    toMultiplicative A φ a = (φ a.toAdd).toMul := rfl
-
 instance [LocallyCompactSpace H] : LocallyCompactSpace (AddPontryaginDual H) :=
   have : LocallyCompactSpace (Multiplicative H) := ‹LocallyCompactSpace H›
   (toMultiplicative H).isClosedEmbedding.locallyCompactSpace
@@ -276,8 +251,6 @@ dual of `A`. It sends `a` to `(χ a).toMul`, turning addition in `A` into multip
 `Circle`. -/
 def toAddChar (χ : AddPontryaginDual A) : AddChar A Circle :=
   AddChar.toAddMonoidHomEquiv.symm (AddMonoidHom.ofClass χ)
-
-theorem toAddChar_apply (χ : AddPontryaginDual A) (a : A) : χ.toAddChar a = (χ a).toMul := rfl
 
 theorem toAddChar_injective :
     Function.Injective (toAddChar : AddPontryaginDual A → AddChar A Circle) :=

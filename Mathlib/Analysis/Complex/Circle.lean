@@ -48,15 +48,20 @@ open Complex Function Metric
 open scoped ComplexConjugate
 
 /-- The unit circle in `ℂ`. -/
-@[wikidata Q203425]
+@[to_additive /-- The unit circle in `ℂ`, with its group structure written additively. -/,
+  wikidata Q203425]
 def Circle : Type := Submonoid.unitSphere ℂ
-deriving TopologicalSpace
 
 namespace Circle
 variable {x y : Circle}
 
 instance instCoeOut : CoeOut Circle ℂ := subtypeCoe
 
+@[to_additive]
+instance instTopologicalSpace : TopologicalSpace Circle :=
+  inferInstanceAs <| TopologicalSpace (sphere _ _)
+
+@[to_additive]
 instance instCommGroup : CommGroup Circle := inferInstanceAs <| CommGroup (sphere _ _)
 instance : HasDistribNeg Circle := inferInstanceAs <| HasDistribNeg (sphere _ _)
 instance : ContinuousNeg Circle := inferInstanceAs <| ContinuousNeg (sphere _ _)
@@ -111,6 +116,11 @@ def toUnits : Circle →* Units ℂ := unitSphereToUnits ℂ
 instance : CompactSpace Circle := inferInstanceAs <| CompactSpace (sphere _ _)
 instance : IsTopologicalGroup Circle := inferInstanceAs <| IsTopologicalGroup (sphere _ _)
 instance instUniformSpace : UniformSpace Circle := inferInstanceAs <| UniformSpace (sphere _ _)
+
+instance _root_.AdditiveCircle.instIsTopologicalAddGroup : IsTopologicalAddGroup AdditiveCircle :=
+  inferInstanceAs <| IsTopologicalAddGroup (Additive Circle)
+
+attribute [to_additive existing] instIsTopologicalGroup
 
 /-- If `z` is a nonzero complex number, then `conj z / z` belongs to the unit circle. -/
 @[simps]
