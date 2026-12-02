@@ -459,6 +459,13 @@ theorem isSplitEpi_iff_surjective {X Y : Type u} (f : X ⟶ Y) :
   Iff.intro (fun _ => surjective_of_epi _)
     fun hf => (by simp only [(epi_iff_surjective f).mpr hf, isSplitEpi_of_epi])
 
+theorem isSplitMono_iff_injective {X Y : Type u} [Nonempty X] (f : X ⟶ Y) :
+    IsSplitMono f ↔ Function.Injective f :=
+  Iff.intro (fun _ => injective_of_mono _)
+    fun hf => (by
+      obtain ⟨g, hg⟩ := hf.hasLeftInverse
+      exact IsSplitMono.mk' { retraction := ↾g })
+
 end CategoryTheory
 
 -- We prove `equivIsoIso` and then use that to sneakily construct `equivEquivIso`.

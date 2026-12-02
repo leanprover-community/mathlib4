@@ -100,10 +100,9 @@ instance : (free.{u}).PreservesMonomorphisms where
     · constructor
       intros
       ext
-      exact Subsingleton.elim _ _ (h := Unique.instSubsingleton (α := FreeAbelianGroup X))
+      exact Subsingleton.elim _ _ (α := FreeAbelianGroup X)
     · have hf : Function.Injective f := by rwa [← mono_iff_injective]
-      obtain ⟨g, hg⟩ := hf.hasLeftInverse
-      have : IsSplitMono f := IsSplitMono.mk' { retraction := ↾g }
+      have := (isSplitMono_iff_injective f).mpr hf
       infer_instance
 
 end AddCommGrpCat
@@ -144,10 +143,9 @@ instance : (free.{u}).PreservesMonomorphisms where
     · constructor
       intros
       ext
-      exact Subsingleton.elim _ _ (h := Unique.instSubsingleton (α := FreeGroup X))
+      exact Subsingleton.elim _ _ (α := FreeGroup X)
     · have hf : Function.Injective f := by rwa [← mono_iff_injective]
-      obtain ⟨g, hg⟩ := hf.hasLeftInverse
-      have : IsSplitMono f := IsSplitMono.mk' { retraction := ↾g }
+      have := (isSplitMono_iff_injective f).mpr hf
       infer_instance
 
 section Abelianization
