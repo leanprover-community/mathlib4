@@ -5,11 +5,13 @@ Authors: Colin Jones
 -/
 module
 
+public import Mathlib.Algebra.Squarefree.Basic
 public import Mathlib.NumberTheory.Divisors
 public import Mathlib.Tactic.NormNum
 
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import Mathlib.Tactic.NormNum.Prime
 
 /-!
@@ -29,6 +31,8 @@ relations with prime and perfect numbers.
 * `Nat.Weird`: a natural number is _weird_ if it is abundant but not pseudoperfect
 
 ## Main Results
+
+* `Nat.injOn_abundancyIndex_squarefree`: the abundancy index determines a squarefree number.
 
 * `Nat.deficient_or_perfect_or_abundant`: A positive natural number is either deficient,
   perfect, or abundant.
@@ -239,5 +243,106 @@ theorem infinite_odd_abundant : {n : ℕ | Odd n ∧ n.Abundant}.Infinite := by
   have ha : Abundant 945 := by decide +kernel
   use (2 * a + 1) * 945
   grind [Abundant.mul_left ha (show 2 * a + 1 ≠ 0 by grind)]
+
+/-! ### The abundancy index of a squarefree number -/
+
+private def primeWeight (s : Finset ℕ) : ℚ := ∏ p ∈ s, ((p : ℚ) + 1) / p
+
+private theorem primeWeight_eq_ratio (s : Finset ℕ) :
+    primeWeight s = ((∏ p ∈ s, (p + 1) : ℕ) : ℚ) / ((∏ p ∈ s, p : ℕ) : ℚ) := by
+  simp [primeWeight, prod_div_distrib]
+
+private theorem abundancyIndex_eq_primeWeight {n : ℕ} (hn : Squarefree n) :
+    n.abundancyIndex = primeWeight n.primeFactors := by
+  have hsum : (∑ d ∈ n.divisors, d) = ∏ p ∈ n.primeFactors, (p + 1) := by
+    rw [← ArithmeticFunction.sigma_one_apply,
+      ← ArithmeticFunction.isMultiplicative_sigma.prod_primeFactors hn]
+    apply prod_congr rfl
+    intro p hp
+    have hprime := prime_of_mem_primeFactors hp
+    simp [ArithmeticFunction.sigma_one_apply, hprime.divisors, hprime.ne_one.symm, add_comm]
+  rw [abundancyIndex, primeWeight_eq_ratio, prod_primeFactors_of_squarefree hn, hsum]
+
+/-- A largest prime above 3 cannot be cancelled by any factor of the form `q + 1`. -/
+private theorem max_prime_mem_of_equal_weight {s t : Finset ℕ}
+    (hs : ∀ q ∈ s, q.Prime) (ht : ∀ q ∈ t, q.Prime) (he : primeWeight s = primeWeight t)
+    {p : ℕ} (hp : p ∈ s) (hmax : ∀ q ∈ s, q ≤ p) (hlarge : 3 < p) : p ∈ t := by
+  have pos (u : Finset ℕ) (hu : ∀ q ∈ u, q.Prime) : 0 < ∏ q ∈ u, q :=
+    prod_pos fun q hq ↦ (hu q hq).pos
+  rw [primeWeight_eq_ratio, primeWeight_eq_ratio] at he
+  have hcross : (∏ q ∈ s, (q + 1)) * (∏ q ∈ t, q) = (∏ q ∈ t, (q + 1)) * (∏ q ∈ s, q) := by
+    exact_mod_cast (div_eq_div_iff (by exact_mod_cast (pos s hs).ne')
+      (by exact_mod_cast (pos t ht).ne')).mp he
+  have hd : p ∣ (∏ q ∈ t, (q + 1)) * (∏ q ∈ s, q) :=
+    dvd_mul_of_dvd_right (dvd_prod_of_mem (fun q : ℕ ↦ q) hp) _
+  rw [← hcross] at hd
+  have hprime := hs p hp
+  rcases hprime.dvd_mul.mp hd with h | h
+  · obtain ⟨q, hq, hdq⟩ := ((Nat.prime_iff.mp hprime).dvd_finsetProd_iff _).mp h
+    have hle := hmax q hq
+    have heq := Nat.eq_of_dvd_of_lt_two_mul (Nat.succ_ne_zero q) hdq (by omega)
+    by_cases htwo : q = 2
+    · omega
+    · have hpodd := Nat.odd_iff.mp (hprime.odd_of_ne_two (by omega))
+      have hqodd := Nat.odd_iff.mp ((hs q hq).odd_of_ne_two htwo)
+      omega
+  · obtain ⟨q, hq, hdq⟩ := ((Nat.prime_iff.mp hprime).dvd_finsetProd_iff _).mp h
+    rwa [(prime_dvd_prime_iff_eq hprime (ht q hq)).mp hdq]
+
+private theorem subset_two_three_of_disjoint {s t : Finset ℕ}
+    (hs : ∀ p ∈ s, p.Prime) (ht : ∀ p ∈ t, p.Prime) (he : primeWeight s = primeWeight t)
+    (hd : Disjoint s t) : s ⊆ {2, 3} := by
+  intro q hq
+  have hne : s.Nonempty := ⟨q, hq⟩
+  have hle := s.le_max' q hq
+  have hsmall : s.max' hne ≤ 3 := by
+    by_contra! h
+    have hmax := s.max'_mem hne
+    exact disjoint_left.mp hd hmax
+      (max_prime_mem_of_equal_weight hs ht he hmax (fun p hp ↦ s.le_max' p hp) h)
+  have := (hs q hq).two_le
+  simp only [mem_insert, mem_singleton]
+  omega
+
+private theorem eq_of_primeWeight_eq {s t : Finset ℕ}
+    (hs : ∀ p ∈ s, p.Prime) (ht : ∀ p ∈ t, p.Prime) (he : primeWeight s = primeWeight t) :
+    s = t := by
+  let i := s ∩ t
+  have hsi : i ⊆ s := inter_subset_left
+  have hti : i ⊆ t := inter_subset_right
+  have hi : 0 < primeWeight i := by
+    apply prod_pos
+    intro p hp
+    have hpos : (0 : ℚ) < p := by exact_mod_cast (hs p (hsi hp)).pos
+    exact _root_.div_pos (_root_.add_pos hpos zero_lt_one) hpos
+  have hweights : primeWeight (s \ i) = primeWeight (t \ i) := by
+    apply mul_right_cancel₀ hi.ne'
+    exact (prod_sdiff hsi).trans (he.trans (prod_sdiff hti).symm)
+  have hdis : Disjoint (s \ i) (t \ i) := by
+    refine disjoint_left.mpr fun p hp hq ↦ (mem_sdiff.mp hp).2 ?_
+    exact mem_inter.mpr ⟨(mem_sdiff.mp hp).1, (mem_sdiff.mp hq).1⟩
+  have hleft : ∀ p ∈ s \ i, p.Prime := fun p hp ↦ hs p (mem_sdiff.mp hp).1
+  have hright : ∀ p ∈ t \ i, p.Prime := fun p hp ↦ ht p (mem_sdiff.mp hp).1
+  -- The only consecutive primes are 2 and 3. Their four subsets have distinct weights.
+  have small : ∀ a ∈ ({2, 3} : Finset ℕ).powerset, ∀ b ∈ ({2, 3} : Finset ℕ).powerset,
+      primeWeight a = primeWeight b → a = b := by decide +kernel
+  have hdiff := small
+    _ (mem_powerset.mpr (subset_two_three_of_disjoint hleft hright hweights hdis))
+    _ (mem_powerset.mpr (subset_two_three_of_disjoint hright hleft hweights.symm hdis.symm))
+    hweights
+  simpa only [sdiff_union_of_subset hsi, sdiff_union_of_subset hti] using
+    congrArg (· ∪ i) hdiff
+
+/-- Two squarefree natural numbers with the same abundancy index are equal.
+Erdős attributes this observation to Kanold and himself in the first paragraph of
+[*Remarks on number theory II* (1959)](https://doi.org/10.4064/aa-5-2-171-177). -/
+theorem injOn_abundancyIndex_squarefree :
+    Set.InjOn abundancyIndex {n : ℕ | Squarefree n} := by
+  intro m hm n hn he
+  rw [abundancyIndex_eq_primeWeight hm, abundancyIndex_eq_primeWeight hn] at he
+  have h := eq_of_primeWeight_eq (fun _ hp ↦ prime_of_mem_primeFactors hp)
+    (fun _ hp ↦ prime_of_mem_primeFactors hp) he
+  simpa only [prod_primeFactors_of_squarefree hm, prod_primeFactors_of_squarefree hn] using
+    congrArg (fun s : Finset ℕ ↦ ∏ p ∈ s, p) h
 
 end Nat
