@@ -52,8 +52,11 @@ instance instNonemptyRange : Nonempty (range f) :=
 @[simp, norm_cast]
 theorem coe_range : f.range = Set.range f := rfl
 
-@[simp]
 theorem mem_range (x : P₂) : x ∈ f.range ↔ ∃ y, f y = x :=
+  Iff.rfl
+
+@[simp]
+theorem mem_range' (x : P₂) : x ∈ f.range ↔ x ∈ Set.range ⇑f :=
   Iff.rfl
 
 @[simp]
