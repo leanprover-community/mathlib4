@@ -512,8 +512,6 @@ lemma toCLM_apply_eq_sum {M : CStarMatrix m n A} {v : C⋆ᵐᵒᵈ(A, m → A)}
   ext i
   simp [toCLM_apply, Matrix.vecMul, dotProduct]
 
-
-
 set_option backward.isDefEq.respectTransparency false in
 /-- Interpret a `CStarMatrix m n A` as a continuous linear map acting on `C⋆ᵐᵒᵈ (n → A)`. This
 version is specialized to the case `m = n` and is bundled as a non-unital algebra homomorphism. -/
@@ -524,7 +522,7 @@ noncomputable def toCLMNonUnitalAlgHom [Fintype n] :
     map_mul' := by
       intros
       simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearMap.coe_comp,
-        LinearEquiv.coe_coe, MulOpposite.coe_opLinearEquiv, Function.comp_apply,
+        LinearEquiv.coe_toLinearMap, MulOpposite.coe_opLinearEquiv, Function.comp_apply,
         ← MulOpposite.op_mul, MulOpposite.op_inj]
       ext
       simp [toCLM] }
@@ -740,7 +738,6 @@ instance instCompleteSpace : CompleteSpace (CStarMatrix m n A) :=
 
 instance instT2Space : T2Space (CStarMatrix m n A) := inferInstanceAs <| T2Space (Matrix m n A)
 instance instT3Space : T3Space (CStarMatrix m n A) := inferInstanceAs <| T3Space (Matrix m n A)
-
 
 instance instIsTopologicalAddGroup : IsTopologicalAddGroup (CStarMatrix m n A) :=
   inferInstanceAs <| IsTopologicalAddGroup (Matrix m n A)
