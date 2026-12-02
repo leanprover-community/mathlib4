@@ -48,6 +48,18 @@ attribute [fun_prop] HasLaw.aemeasurable
 lemma hasLaw_map (hX : AEMeasurable X P) : HasLaw X (P.map X) P where
   map_eq := rfl
 
+/-- A random variable whose law has density `f` has a probability density function. -/
+lemma HasLaw.hasPDF {f : 𝓧 → ℝ≥0∞} (hX : HasLaw X (μ.withDensity f) P)
+    (hf : AEMeasurable f μ) : HasPDF X P μ :=
+  hasPDF_of_map_eq_withDensity hX.aemeasurable f hf hX.map_eq
+
+/-- If a random variable has law `μ.withDensity f`, its probability density function with
+respect to the σ-finite measure `μ` is almost everywhere equal to `f`. -/
+lemma HasLaw.pdf_eq [SigmaFinite μ] {f : 𝓧 → ℝ≥0∞} (hX : HasLaw X (μ.withDensity f) P)
+    (hf : AEMeasurable f μ) : pdf X P μ =ᵐ[μ] f := by
+  have : HasPDF X P μ := hX.hasPDF hf
+  exact (pdf.eq_of_map_eq_withDensity' f hf).mp hX.map_eq
+
 lemma HasLaw.measure_eq (hX : HasLaw X μ P) {p : 𝓧 → Prop} (hp : MeasurableSet {x | p x}) :
     P {ω | p (X ω)} = μ {x | p x} := by
   rw [← hX.map_eq, map_apply_of_aemeasurable hX.aemeasurable hp]
