@@ -32,6 +32,25 @@ used to recover the matrix row and column from the array index.
 
 public section
 
+/-- Evaluate `Nat.mkDivMod` on numerals. This is needed when the indices of a matrix literal only
+become numerals after `Fin.coe_mkDivMod` has already fired, e.g., after `Fin.forall_fin_two`. -/
+@[simp]
+theorem Nat.mkDivMod_ofNat {n : ℕ} [NeZero n] (i j : ℕ) :
+    Nat.mkDivMod (no_index (OfNat.ofNat i)) (no_index (OfNat.ofNat j : Fin n)) = n * i + j % n :=
+  rfl
+
+namespace Fin
+
+/-- Evaluate `Fin.mkDivMod` on numerals. This lets `simp` compute the entries of matrix literals
+such as `!![a, b; c, d] 1 0`. -/
+@[simp]
+theorem mkDivMod_ofNat {m n : ℕ} [NeZero m] [NeZero n] (i j : ℕ) :
+    mkDivMod (no_index (OfNat.ofNat i : Fin m)) (no_index (OfNat.ofNat j : Fin n)) =
+      ⟨n * (i % m) + j % n, (mkDivMod (OfNat.ofNat i : Fin m) (OfNat.ofNat j : Fin n)).isLt⟩ :=
+  rfl
+
+end Fin
+
 namespace Matrix
 
 variable {R : Type*}
