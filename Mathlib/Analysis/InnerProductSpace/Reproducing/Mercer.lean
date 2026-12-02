@@ -43,8 +43,7 @@ namespace RKHS
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 variable {X : Type*} [MeasurableSpace X]
-variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] [MeasurableSpace V]
-  [BorelSpace V] [MeasurableSpace (V →L[𝕜] V)] [BorelSpace (V →L[𝕜] V)]
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
 variable {μ : Measure X} [SFinite μ]
 variable {K : Matrix X X (V →L[𝕜] V)}
 
@@ -59,15 +58,15 @@ private lemma lintegral_norm_inner_le (hK : MemLp (fun p : X × X => K p.1 p.2) 
     _ ≤ (∫⁻ (a : X × X), ‖K a.1 a.2‖ₑ ^ 2 ∂μ.prod μ) ^ (2:ℝ)⁻¹ *
           (∫⁻ (a : X × X), ‖f a.2‖ₑ ^ 2 * ‖g a.1‖ₑ ^ 2 ∂μ.prod μ) ^ (2:ℝ)⁻¹ := by
       refine (ENNReal.lintegral_mul_le_Lp_mul_Lq _ .two_two
-        hK.aemeasurable.eNorm (((f : X →ₘ[μ] V).aemeasurable.comp_snd.eNorm.mul
-          ((g : X →ₘ[μ] V).aemeasurable.comp_fst.eNorm)))).trans_eq ?_
+        hK.aestronglyMeasurable.eNorm ((f : X →ₘ[μ] V).aestronglyMeasurable.comp_snd.eNorm.mul
+          (g : X →ₘ[μ] V).aestronglyMeasurable.comp_fst.eNorm)).trans_eq ?_
       simp [mul_pow]
     _ = (∫⁻ (a : X × X), ‖K a.1 a.2‖ₑ ^ 2 ∂μ.prod μ) ^ (2:ℝ)⁻¹ * ((∫⁻ (x : X), ‖f x‖ₑ ^ 2 ∂μ) *
           ∫⁻ (y : X), ‖g y‖ₑ ^ 2 ∂μ) ^ (2:ℝ)⁻¹ := by
       congr
       exact (lintegral_prod_swap _).trans (lintegral_prod_mul
-        ((f : X →ₘ[μ] V).aemeasurable.eNorm.pow_const 2)
-        ((g : X →ₘ[μ] V).aemeasurable.eNorm.pow_const 2))
+        ((f : X →ₘ[μ] V).aestronglyMeasurable.eNorm.pow_const 2)
+        ((g : X →ₘ[μ] V).aestronglyMeasurable.eNorm.pow_const 2))
     _ ≤ (eLpNorm (fun p ↦ K p.1 p.2) 2 (μ.prod μ)) * ‖f‖ₑ * ‖g‖ₑ := by
       rw [ENNReal.mul_rpow_of_nonneg _ _ (by simp)]
       simp [Lp.eNorm_def, mul_assoc, hK.aestronglyMeasurable, Lp.aestronglyMeasurable,
