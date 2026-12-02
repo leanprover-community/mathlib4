@@ -43,13 +43,6 @@ instance OneHom.instPow [One M] [Monoid N] : Pow (OneHom M N) ℕ where
 @[to_additive]
 instance [One M] [Monoid N] : IsPowApply ℕ (OneHom M N) where
 
-@[to_additive]
-instance MonoidHom.instPow [MulOneClass M] [CommMonoid N] : Pow (M →* N) ℕ where
-  pow f n :=
-    { toFun := f ^ n
-      map_one' := by simp
-      map_mul' x y := by simp [mul_pow] }
-
 @[deprecated smul_apply +typeChanged (since := "2026-11-10")]
 lemma ZeroHom.nsmul_apply [Zero M] [AddMonoid N] (f : ZeroHom M N) (n : ℕ) (x : M) :
     (n • f) x = n • f x :=
@@ -60,8 +53,18 @@ protected lemma OneHom.pow_apply [One M] [Monoid N] (f : OneHom M N) (n : ℕ) (
     (f ^ n) x = f x ^ n :=
   rfl
 
-@[to_additive (attr := simp)]
-lemma MonoidHom.pow_apply [MulOneClass M] [CommMonoid N] (f : M →* N) (n : ℕ) (x : M) :
+@[to_additive]
+instance MonoidHom.instPow [MulOneClass M] [CommMonoid N] : Pow (M →* N) ℕ where
+  pow f n :=
+    { toFun := f ^ n
+      map_one' := by simp
+      map_mul' x y := by simp [mul_pow] }
+
+@[to_additive]
+instance [MulOneClass M] [CommMonoid N] : IsPowApply ℕ (M →* N) where
+
+@[to_additive (attr := deprecated pow_apply +typeChanged (since := "2026-12-02"))]
+protected lemma MonoidHom.pow_apply [MulOneClass M] [CommMonoid N] (f : M →* N) (n : ℕ) (x : M) :
     (f ^ n) x = f x ^ n :=
   rfl
 
@@ -79,7 +82,7 @@ instance OneHom.instCommMonoid [One M] [CommMonoid N] : CommMonoid (OneHom M N) 
 @[to_additive /-- `(M →+ N)` is an `AddCommMonoid` if `N` is commutative. -/]
 instance MonoidHom.instCommMonoid [MulOneClass M] [CommMonoid N] : CommMonoid (M →* N) :=
   fast_instance%
-    DFunLike.coe_injective.commMonoid DFunLike.coe rfl (fun _ _ => rfl) (fun _ _ => rfl)
+    FunLike.commMonoid
 
 @[to_additive]
 instance OneHom.instZPow [One M] [Group N] : Pow (OneHom M N) ℤ where
@@ -89,13 +92,6 @@ instance OneHom.instZPow [One M] [Group N] : Pow (OneHom M N) ℤ where
 
 @[to_additive]
 instance [One M] [Group N] : IsPowApply ℤ (OneHom M N) where
-
-@[to_additive]
-instance MonoidHom.instZPow [MulOneClass M] [CommGroup N] : Pow (M →* N) ℤ where
-  pow f n :=
-    { toFun := f ^ n
-      map_one' := by simp
-      map_mul' x y := by simp [mul_zpow] }
 
 @[deprecated smul_apply +typeChanged (since := "2026-11-10")]
 lemma ZeroHom.zsmul_apply [Zero M] [AddGroup N] (f : ZeroHom M N) (z : ℤ) (x : M) :
@@ -107,8 +103,18 @@ lemma OneHom.zpow_apply [One M] [Group N] (f : OneHom M N) (z : ℤ) (x : M) :
     (f ^ z) x = f x ^ z :=
   rfl
 
-@[to_additive (attr := simp)]
-lemma MonoidHom.zpow_apply [MulOneClass M] [CommGroup N] (f : M →* N) (z : ℤ) (x : M) :
+@[to_additive]
+instance MonoidHom.instZPow [MulOneClass M] [CommGroup N] : Pow (M →* N) ℤ where
+  pow f n :=
+    { toFun := f ^ n
+      map_one' := by simp
+      map_mul' x y := by simp [mul_zpow] }
+
+@[to_additive]
+instance [MulOneClass M] [CommGroup N] : IsPowApply ℤ (M →* N) where
+
+@[to_additive (attr := deprecated pow_apply +typeChanged (since := "2026-12-02"))]
+protected lemma MonoidHom.zpow_apply [MulOneClass M] [CommGroup N] (f : M →* N) (z : ℤ) (x : M) :
     (f ^ z) x = f x ^ z :=
   rfl
 
@@ -127,8 +133,7 @@ instance OneHom.instCommGroup [One M] [CommGroup N] : CommGroup (OneHom M N) :=
       group too. -/]
 instance MonoidHom.instCommGroup [MulOneClass M] [CommGroup N] : CommGroup (M →* N) :=
   fast_instance%
-    DFunLike.coe_injective.commGroup DFunLike.coe
-      rfl (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
+    FunLike.commGroup
 
 @[to_additive]
 instance [One M] [MulOneClass N] [IsLeftCancelMul N] : IsLeftCancelMul (OneHom M N) :=
@@ -136,7 +141,7 @@ instance [One M] [MulOneClass N] [IsLeftCancelMul N] : IsLeftCancelMul (OneHom M
 
 @[to_additive]
 instance [MulOneClass M] [CommMonoid N] [IsLeftCancelMul N] : IsLeftCancelMul (M →* N) :=
-  DFunLike.coe_injective.isLeftCancelMul _ fun _ _ => rfl
+  FunLike.isLeftCancelMul
 
 @[to_additive]
 instance [One M] [MulOneClass N] [IsRightCancelMul N] : IsRightCancelMul (OneHom M N) :=
@@ -144,7 +149,7 @@ instance [One M] [MulOneClass N] [IsRightCancelMul N] : IsRightCancelMul (OneHom
 
 @[to_additive]
 instance [MulOneClass M] [CommMonoid N] [IsRightCancelMul N] : IsRightCancelMul (M →* N) :=
-  DFunLike.coe_injective.isRightCancelMul _ fun _ _ => rfl
+  FunLike.isRightCancelMul
 
 @[to_additive]
 instance [One M] [MulOneClass N] [IsCancelMul N] : IsCancelMul (OneHom M N) where
