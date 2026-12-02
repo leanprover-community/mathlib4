@@ -55,11 +55,9 @@ theorem coe_foldr_union_map {ι : Type*} (l : List ι) (s : ι → Finset α) :
       (l.map fun i ↦ (s i : Set α)).foldr (· ∪ ·) ∅ := by
   induction l <;> simp_all
 
-@[aesop unsafe apply (rule_sets := [finsetNonempty])]
 theorem Nonempty.inl {s t : Finset α} (h : s.Nonempty) : (s ∪ t).Nonempty :=
   h.mono subset_union_left
 
-@[aesop unsafe apply (rule_sets := [finsetNonempty])]
 theorem Nonempty.inr {s t : Finset α} (h : t.Nonempty) : (s ∪ t).Nonempty :=
   h.mono subset_union_right
 

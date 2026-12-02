@@ -132,8 +132,8 @@ namespace SemilatSupCat
 /-- Constructs an isomorphism of lattices from an order isomorphism between them. -/
 @[simps]
 def Iso.mk {α β : SemilatSupCat.{u}} (e : α ≃o β) : α ≅ β where
-  hom := (e : SupBotHom _ _)
-  inv := (e.symm : SupBotHom _ _)
+  hom := e.toSupBotHom
+  inv := e.symm.toSupBotHom
   hom_inv_id := by ext; exact e.symm_apply_apply _
   inv_hom_id := by ext; exact e.apply_symm_apply _
 
@@ -150,8 +150,8 @@ namespace SemilatInfCat
 /-- Constructs an isomorphism of lattices from an order isomorphism between them. -/
 @[simps]
 def Iso.mk {α β : SemilatInfCat.{u}} (e : α ≃o β) : α ≅ β where
-  hom := (e : InfTopHom _ _)
-  inv := (e.symm : InfTopHom _ _)
+  hom := e.toInfTopHom
+  inv := e.symm.toInfTopHom
   hom_inv_id := by ext; exact e.symm_apply_apply _
   inv_hom_id := by ext; exact e.apply_symm_apply _
 
