@@ -403,7 +403,6 @@ It is possible to equip `C_c(α, β)` with a pointwise `star` operation whenever
 The `StarAddMonoid` class on `C_c(α, β)` is inherited from their counterparts on `α →ᵇ β`.
 -/
 
-
 variable [TopologicalSpace β] [AddMonoid β] [StarAddMonoid β] [ContinuousStar β]
 
 instance : Star C_c(α, β) where
@@ -566,7 +565,6 @@ For each `β` with sufficient structure, there is a contravariant functor `C_c(-
 category of topological spaces with morphisms given by `CocompactMap`s.
 -/
 
-
 variable {δ : Type*} [TopologicalSpace β] [TopologicalSpace γ] [TopologicalSpace δ]
 
 local notation α " →co " β => CocompactMap α β
@@ -695,7 +693,7 @@ protected lemma exists_add_of_le {f₁ f₂ : C_c(α, ℝ≥0)} (h : f₁ ≤ f�
     intro x hx
     contrapose hx
     simp only [ContinuousMap.toFun_eq_coe, coe_toContinuousMap, Set.mem_union, Function.mem_support,
-      ne_eq, not_or, Decidable.not_not, ContinuousMap.coe_sub, Pi.sub_apply] at hx ⊢
+      ne_eq, not_or, Decidable.not_not, FunLike.coe_sub, Pi.sub_apply] at hx ⊢
     simp [hx.1, hx.2]
   · ext x
     simpa [← NNReal.coe_add] using add_tsub_cancel_of_le (h x)
