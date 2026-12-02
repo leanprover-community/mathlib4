@@ -2,7 +2,7 @@ name: Publish Lake cache
 
 # Publishes Lake's cache for every master commit that "continuous integration"
 # built, to the bucket that https://lakecache.mathlib.org serves.
-# `lake exe cache lake put` and `lake exe cache lake get` (`Cache/Lake.lean`)
+# `lake exe cache put --lake` and `lake exe cache get --lake` (`Cache/Lake.lean`)
 # define the layout:
 #   revisions/mathlib4/<name>/<toolchain-slug>/<mathlib-sha>.jsonl
 #   artifacts/mathlib4/<name>/<toolchain-slug>/<content-hash>.art
@@ -135,7 +135,7 @@ jobs:
         run: |
           export PATH="${TRUSTED_LEAN_PREFIX:?trusted toolchain sysroot not set}/bin:${PATH}"
           cd pr-branch
-          ../tools-branch/.lake/build/bin/cache lake get --rev="$ANCESTOR" \
+          ../tools-branch/.lake/build/bin/cache get --lake --scope="$ANCESTOR" \
             || echo "::warning::warm start from ${ANCESTOR:0:12} failed; Lake packs every module"
 
       # The dependency names, for the landrun steps below, which have no `jq`.
@@ -168,7 +168,7 @@ jobs:
         shell: bash
         run: mkdir -p lake-cache-staging
 
-      # One directory per package, the input layout of `cache lake put`.
+      # One directory per package, the input layout of `cache put --lake`.
       - name: Stage the packages
         shell: landrun --rox /usr --ro /etc/timezone --rw /dev --rox /home/lean/.elan --rox /home/lean/actions-runner/_work --rw pr-branch/.lake/ --rw lake-cache-staging/ --env PATH --env HOME --env CI --env LAKE_CACHE_DIR -- bash -euxo pipefail {0}
         run: |
@@ -238,7 +238,7 @@ jobs:
           use-mathlib-cache: false
           reinstall-transient-toolchain: true
 
-      # `cache lake put` uploads with curl 8.20 or later.
+      # `cache put --lake` uploads with curl 8.20 or later.
       - name: Install curl
         env:
           PINNED_CURL_RELEASE: v8.23.0
@@ -275,4 +275,4 @@ jobs:
           MATHLIB_CACHE_S3_REGION: auto
           MATHLIB_LAKE_CACHE_PUT_URL: ${{ secrets.MATHLIB_LAKE_CACHE_R2_PUT_URL }}
         run: |
-          lake env "$CACHE_BIN" lake put "$RUNNER_TEMP/lake-cache-staging"
+          lake env "$CACHE_BIN" put --lake --staging-dir="$RUNNER_TEMP/lake-cache-staging"
