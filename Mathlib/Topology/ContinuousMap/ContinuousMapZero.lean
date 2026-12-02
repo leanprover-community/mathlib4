@@ -435,10 +435,10 @@ Since `C(X, R)₀` is designed to be used only with the non-unital continuous fu
 we only provide the bundling as a `NonUnitalStarAlgHom`. -/
 noncomputable def ofFun : (X → R) →⋆ₙₐ[R] C(X, R)₀ where
   toFun f := ofDiscrete (ZeroHom.ofFun f)
-  map_smul' c f := by ext x; by_cases hx : x = 0 <;> simp [hx]
-  map_zero' := by ext x; by_cases hx : x = 0 <;> simp [hx]
-  map_add' f g := by ext x; by_cases hx : x = 0 <;> simp [hx]
-  map_mul' f g := by ext x; by_cases hx : x = 0 <;> simp [hx]
+  map_smul' c f := by ext x; simp [update_apply]
+  map_zero' := by ext x; simp
+  map_add' f g := by ext x; simp [update_apply, ite_add_ite]
+  map_mul' f g := by ext x; simp +contextual [update_apply]
   map_star' f := by ext x; by_cases hx : x = 0 <;> simp [hx]
 
 @[simp]
