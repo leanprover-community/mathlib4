@@ -875,6 +875,27 @@ jobs:
       - name: wait for the artifact download
         wait: download_staging
 
+      # PROTOTYPE: a `forks` build uploads to the repo's shared scope when its
+      # `lakefile.lean` is the trusted one of this checkout. Lake then runs no PR
+      # code outside the per-module sandbox of the build job. With another
+      # lakefile, or when the comparison fails, the build keeps its commit scope.
+      - name: compare the lakefile with the trusted one
+        id: lakefile
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -o pipefail
+          if gh api "repos/$REPO/contents/lakefile.lean?ref=$HEAD_SHA" \
+              -H "Accept: application/vnd.github.raw" | cmp -s - lakefile.lean; then
+            echo "trusted=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "trusted=false" >> "$GITHUB_OUTPUT"
+          fi
+          cat "$GITHUB_OUTPUT"
+
       # Upload the staged set to R2. `master` writes the public cache bucket,
       # flat. `forks` writes the developer cache bucket in the container's
       # layout, which the cache resolver serves. The mint action returns
@@ -907,6 +928,7 @@ jobs:
           # with the completeness marker `{base}/mathlib4-forks/m/{repo}/{sha}`, for
           # the per-commit scope the dispatch sets.
           DEVELOPER_PUT_BASE_URL: ${{ secrets.MATHLIB_CACHE_R2_DEVELOPER_PUT_BASE_URL }}
+          LAKEFILE_TRUSTED: ${{ steps.lakefile.outputs.trusted }}
         run: |
           # $MATHLIB_CACHE_PRIMARY is the container the dispatch selected.
           case "$MATHLIB_CACHE_PRIMARY" in
@@ -925,6 +947,12 @@ jobs:
               fi
               export MATHLIB_CACHE_PUT_BASE_URL="$DEVELOPER_PUT_BASE_URL"
               container_args=(--container=forks)
+              # PROTOTYPE: the shared scope, `{base}/mathlib4-forks/f/{repo}/shared/`,
+              # has no marker.
+              if [ "$LAKEFILE_TRUSTED" = true ]; then
+                export MATHLIB_CACHE_REPO_SCOPE=shared
+              fi
+              echo "cache scope: $MATHLIB_CACHE_REPO_SCOPE"
               ;;
           esac
           echo "Uploading cache to R2 (container: $MATHLIB_CACHE_PRIMARY)..."

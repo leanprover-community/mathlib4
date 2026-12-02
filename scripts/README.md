@@ -230,6 +230,10 @@ to module `Foo.Bar` (no `srcDir` indirection).
   Usage: `scripts/fix_long_lines.py path:line ...`
 
 **CI workflow**
+- `hermetic/` runs each `lean` process of a CI build in its own sandbox, so that the code of
+  one module can change the build outputs of that module only. `lean-shim.py` is the sandbox
+  wrapper, `make-sysroot.sh` makes Lake use it, and `read-paths.py` computes the paths `lean`
+  can read from `Cache/build-inputs.json`. `run-probe.sh` and `rebuild-sample.sh` are checks.
 - `lake-build-with-retry.sh`
   Runs `lake build` on one or more targets until `lake build --no-build` succeeds. Used in the main build workflows.
 - `lake-build-wrapper.py`
