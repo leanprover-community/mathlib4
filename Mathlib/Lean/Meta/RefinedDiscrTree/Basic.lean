@@ -23,7 +23,6 @@ public section
 
 namespace Lean.Meta.RefinedDiscrTree
 
-
 /-- Discrimination tree key. -/
 inductive Key where
   /-- A metavariable. This key matches with anything. -/
@@ -254,6 +253,7 @@ A `Trie` will normally have exactly one of the following
 - nonempty `values`
 - nonempty `stars`, `labelledStars` and/or `children`
 - nonempty `pending`
+
 But defining it as a structure that can have all at the same time turns out to be easier.
 -/
 structure Trie (α : Type) where
