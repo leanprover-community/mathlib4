@@ -1,0 +1,10 @@
+{
+  "key": [
+    "widget/src/penrose"
+  ],
+  "read": [
+    "docs/references.bib",
+    "scripts/forbiddenDirs.json",
+    "scripts/nolints_prime_decls.txt"
+  ]
+}

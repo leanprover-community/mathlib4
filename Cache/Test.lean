@@ -617,6 +617,44 @@ def test_readLocations : IO Unit := do
     scopeOverride.set savedScope
     IO.FS.removeDirAll dir
 
+/-- The root hash follows the `key` paths of `Cache/build-inputs.json` and no other listed path. -/
+def test_rootHash_buildInputs : IO Unit := do
+  IO.println "root hash and build inputs:"
+  let dir ← IO.FS.createTempDir
+  try
+    let write (path : System.FilePath) (content : String) : IO Unit := do
+      if let some parent := (dir / path).parent then IO.FS.createDirAll parent
+      IO.FS.writeFile (dir / path) content
+    let ctx : Cache.IO.CacheM.Context := { mathlibDepPath := dir, srcSearchPath := [] }
+    let rootHash : IO UInt64 := ReaderT.run Cache.Hashing.getRootHash ctx
+    write "lakefile.lean" "lakefile"
+    write "lean-toolchain" "toolchain"
+    write "lake-manifest.json" "manifest"
+    let noList ← rootHash
+    write "data/a.txt" "a\n"
+    write "other.txt" "other"
+    write Cache.Hashing.buildInputsFile "{\"key\": [\"data\"], \"read\": [\"other.txt\"]}"
+    let base ← rootHash
+    assertTrue "a key path changes the root hash" (base != noList)
+    write "other.txt" "changed"
+    assertTrue "a read path is not part of the root hash" ((← rootHash) == base)
+    write Cache.Hashing.buildInputsFile "{\"read\": [\"other.txt\", \"more.txt\"], \"key\": [\"data\"]}"
+    assertTrue "the read list is not part of the root hash" ((← rootHash) == base)
+    write "data/a.txt" "a\r\n"
+    assertTrue "line endings of a keyed file do not matter" ((← rootHash) == base)
+    write "data/a.txt" "b\n"
+    let edited ← rootHash
+    assertTrue "the content of a keyed file changes the root hash" (edited != base)
+    write "data/sub/b.txt" ""
+    let added ← rootHash
+    assertTrue "a new file below a keyed directory changes the root hash" (added != edited)
+    IO.FS.rename (dir / "data" / "sub" / "b.txt") (dir / "data" / "sub" / "c.txt")
+    assertTrue "the name of a keyed file changes the root hash" ((← rootHash) != added)
+    write Cache.Hashing.buildInputsFile "{\"key\": [\"data\"]}"
+    assertTrue "a list without the read field is an error" ((← rootHash.toBaseIO) matches .error _)
+  finally
+    IO.FS.removeDirAll dir
+
 /-- Scope refs and default fork reads use Mathlib's HEAD, even from a downstream checkout. -/
 def test_mathlibGitLookups : IO Unit := do
   IO.println "Mathlib Git lookup context:"
@@ -1932,6 +1970,7 @@ def runAll : IO Unit := do
   test_markerProbeURL
   test_getRepoScope
   test_readLocations
+  test_rootHash_buildInputs
   test_mathlibGitLookups
   test_shouldWarnNonDefaultScope
   test_getNonDefaultScopeReason

@@ -141,6 +141,8 @@ Each Lean file's cache is identified by a hash computed from:
    - `lakefile.lean` content
    - `lean-toolchain` content
    - `lake-manifest.json` content
+   - The content of the `key` paths in `Cache/build-inputs.json` (see
+     [Build inputs outside the Lean sources](#build-inputs-outside-the-lean-sources))
    - The Lean compiler's git hash
    - A generation counter (bumped to invalidate all caches)
 
@@ -151,6 +153,21 @@ Each Lean file's cache is identified by a hash computed from:
    - Hashes of all imported files
 
 This ensures that any change to toolchain, dependencies, or source files produces a different cache key.
+
+### Build inputs outside the Lean sources
+
+`Cache/build-inputs.json` lists the files outside the Lean sources that Mathlib modules
+read while they elaborate. Each path is relative to the repository root, and a directory
+stands for all files below it. The file has two lists:
+
+- `key`: the content goes into build outputs, for example through `include_str`. These
+  paths are part of the root hash, so a change to one of them invalidates the cache of
+  every module. The files should be UTF-8 text.
+- `read`: the content affects messages only, for example a linter configuration. These
+  paths are not part of the cache key.
+
+A module that reads a new file during elaboration should have that file in one of the
+two lists.
 
 ### Cache File Format
 
