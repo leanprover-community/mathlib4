@@ -460,8 +460,7 @@ theorem continuous_rpow_const {y : ℝ} : Continuous fun a : ℝ≥0∞ ↦ a ^ 
       exact continuous_inv.comp (orderIsoRpow (- y) (neg_pos.2 h)).toHomeomorph.continuous
     ext x
     simp [rpow_neg x y]
-  · simp only [rpow_zero]
-    exact continuous_const
+  · simp [continuous_const]
   · exact (orderIsoRpow y h).toHomeomorph.continuous
 
 /-- `fun x : ℝ≥0∞ ↦ x ^ y` as a homeomorphism when `y : ℝ` is non-zero. -/
@@ -474,18 +473,18 @@ noncomputable def rpowHomeomorph {y : ℝ} (h : y ≠ 0) : ℝ≥0∞ ≃ₜ ℝ
   continuous_invFun := continuous_rpow_const
 
 theorem tendsto_const_mul_rpow_nhds_zero_of_pos {c : ℝ≥0∞} (hc : c ≠ ∞) {y : ℝ} (hy : 0 < y) :
-    Tendsto (fun x : ℝ≥0∞ => c * x ^ y) (𝓝 0) (𝓝 0) := by
-  convert ENNReal.Tendsto.const_mul (ENNReal.continuous_rpow_const.tendsto 0) _
+    Tendsto (fun x : ℝ≥0∞ ↦ c * x ^ y) (𝓝 0) (𝓝 0) := by
+  convert Tendsto.const_mul (continuous_rpow_const.tendsto 0) _
   · simp [hy]
   · exact Or.inr hc
 
-theorem tendsto_rpow_comp_iff_tendsto {α : Type*} {l : Filter α} {f : α → ℝ≥0∞} {x : ℝ≥0∞}
+theorem tendsto_rpow_comp_iff_tendsto {α : Type*} {l : Filter α} {f : α → ℝ≥0∞} {a : ℝ≥0∞}
     {r : ℝ} (hr : r ≠ 0) :
-    Tendsto (fun x ↦ f x ^ r) l (𝓝 (x ^ r)) ↔ Tendsto f l (𝓝 x) := by
+    Tendsto (fun x ↦ f x ^ r) l (𝓝 (a ^ r)) ↔ Tendsto f l (𝓝 a) := by
   have : (fun x ↦ f x ^ r) = (fun x ↦ x ^ r) ∘ f := by ext x; rw [Function.comp_apply]
   rw [this, ← tendsto_comap_iff, iff_iff_eq]
   congr 1
-  exact ((rpowHomeomorph hr).nhds_eq_comap x).symm
+  exact ((rpowHomeomorph hr).nhds_eq_comap a).symm
 
 end ENNReal
 
