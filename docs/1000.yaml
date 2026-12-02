@@ -291,7 +291,7 @@ Q257387:
   title: Vitali theorem
   # i.e. existence of the Vitali set
   authors: Ching-Tsun Chou and Lua Viana Reis
-  date: "2024-12-25"
+  date: 2024-12-25
   decl: not_measurableSet_vitaliSet
 
 Q258374:
