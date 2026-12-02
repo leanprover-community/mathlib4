@@ -16,6 +16,7 @@ public import Mathlib.Tactic.Common
 # Monoids of endomorphisms, groups of automorphisms
 
 This file defines
+
 * the endomorphism monoid structure on `Function.End α := α → α`
 * the endomorphism monoid structure on `Monoid.End M := M →* M` and `AddMonoid.End M := M →+ M`
 * the automorphism group structure on `Equiv.Perm α := α ≃ α`

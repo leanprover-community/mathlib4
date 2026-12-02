@@ -34,6 +34,7 @@ variable (I J K L R R' : Type*)
 an `I × K` by `J × L` matrix.
 
 This is available in bundled forms as:
+
 * `Matrix.compAddEquiv`
 * `Matrix.compLinearEquiv`
 * `Matrix.compRingEquiv`

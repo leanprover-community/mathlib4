@@ -19,6 +19,7 @@ the **inertia degree** `Ideal.inertiaDeg' p P` is the degree of the field extens
 ## Implementation notes
 
 Often the above theory is set up in the case where:
+
 * `R` is the ring of integers of a number field `K`,
 * `L` is a finite separable extension of `K`,
 * `S` is the integral closure of `R` in `L`,

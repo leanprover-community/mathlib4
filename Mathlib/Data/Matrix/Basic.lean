@@ -197,6 +197,7 @@ theorem diagonal_pow [Fintype n] [DecidableEq n] (v : n → α) (k : ℕ) :
 sending `a` to the diagonal matrix with `a` on the diagonal.
 
 This is available in bundled forms as:
+
 * `Matrix.scalarAlgHom`
 * `Matrix.GeneralLinearGroup.scalar`
 -/
@@ -835,6 +836,7 @@ variable (n m α β)
 /-- Matrices over a product are in canonical bijection with product of matrices.
 
 This is available in bundled forms as:
+
 * `Matrix.prodAddEquiv`
 * `Matrix.prodLinearEquiv`
 * `Matrix.prodRingEquiv`
@@ -900,6 +902,7 @@ variable {ι : Type*} {β : ι → Type*}
 /-- Matrices over a Pi type are in canonical bijection with tuples of matrices.
 
 This is available in bundled forms as:
+
 * `Matrix.piAddEquiv`
 * `Matrix.piLinearEquiv`
 * `Matrix.piRingEquiv`

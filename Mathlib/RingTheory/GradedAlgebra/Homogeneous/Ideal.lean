@@ -18,6 +18,7 @@ operations on them.
 ## Main definitions
 
 For any `I : Ideal A`:
+
 * `Ideal.IsHomogeneous 𝒜 I`: The property that an ideal is closed under `GradedRing.proj`.
 * `HomogeneousIdeal 𝒜`: The structure extending ideals which satisfy `Ideal.IsHomogeneous`.
 * `Ideal.homogeneousCore I 𝒜`: The largest homogeneous ideal smaller than `I`.

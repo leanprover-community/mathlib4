@@ -37,6 +37,7 @@ localization at an element.
   any map `A →ₐ[R] B ⧸ I` lifts to `A →ₐ[R] B` for any square zero `I`.
 
 Suppose `P` is a formally smooth `R` algebra that surjects onto `A` with kernel `I`, then
+
 - `Algebra.FormallySmooth.iff_split_surjection`: `A` is formally smooth iff
   the algebra map `P ⧸ I² →ₐ[R] A` has an `R`-algebra section.
 - `Algebra.Extension.equivH1CotangentOfFormallySmooth`:

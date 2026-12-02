@@ -505,6 +505,7 @@ the set of elements containing `x` is directed (and hence the name).
 
 For such a diagram, we can glue them directly since the gluing conditions are always satisfied.
 The intended usage is to provide the following instances:
+
 - `∀ {i j} (f : i ⟶ j), IsOpenImmersion (F.map f)`
 - `(F ⋙ forget).IsLocallyDirected`
 
