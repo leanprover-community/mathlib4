@@ -179,9 +179,9 @@ elab "#show_kind " stx:tactic : command =>
 
 /--
 Tactics whose subterms are allowed to contain unused subtactics.
-This can be increased dynamically, using `allow_unused_subtactics_inside`
+This can be increased dynamically, using `allow_unused_tactics_inside`
 -/
-def initialAllowedUnusedSubtacticsInside : NameSet :=
+def initialAllowedUnusedTacticsInside : NameSet :=
   .ofArray #[
     `Mathlib.Tactic.Says.says,
     ``Parser.Term.binderTactic,
@@ -207,15 +207,15 @@ def initialAllowedUnusedSubtacticsInside : NameSet :=
 /--
 Environment extension for adding a set of tactics with allowed subterms to the environment.
 -/
-initialize allowedUnusedSubtacticsInsideExt :
+initialize allowedUnusedTacticsInsideExt :
     SimpleScopedEnvExtension SyntaxNodeKind NameSet ←
   registerSimpleScopedEnvExtension {
-    initial := initialAllowedUnusedSubtacticsInside
+    initial := initialAllowedUnusedTacticsInside
     addEntry := .insert
   }
 
 /--
-`allow_unused_subtactics_inside` takes as input a space-separated list of identifiers.
+`allow_unused_tactics_inside` takes as input a space-separated list of identifiers.
 Subterms of these identifiers are then ignored by the unused tactic linter:
 even if these subtactics do not modify goals, there will be no warning emitted.
 
@@ -223,17 +223,17 @@ Note: for this to work, these identifiers should be the `SyntaxNodeKind` of each
 
 For instance, you can allow unused subtactics in `t <;> [t1; t2; ...]` using:
 ```lean
-allow_unused_subtactics_inside Batteries.Tactic.seq_focus
+allow_unused_tactics_inside Batteries.Tactic.seq_focus
 ```
 
 This change is global and persistent across imports. For a file-local or scoped change, use
-`local allow_unused_subtactics_inside` or `scoped allow_unused_subtactics_inside`, respectively.
+`local allow_unused_tactics_inside` or `scoped allow_unused_tactics_inside`, respectively.
 
 The command `#show_kind tac` may help to find the `SyntaxNodeKind`.
 -/
-elab (name := allowUnusedSubtacticsInside) attrKind:attrKind "allow_unused_subtactics_inside"
+elab (name := allowUnusedTacticsInside) attrKind:attrKind "allow_unused_tactics_inside"
     ppSpace colGt ids:ident* : command =>
-  addSyntaxNodeKinds allowedUnusedSubtacticsInsideExt "allow_unused_subtactics_inside" attrKind ids
+  addSyntaxNodeKinds allowedUnusedTacticsInsideExt "allow_unused_tactics_inside" attrKind ids
 
 /-- Accumulates the set of all `tactic` and `conv` syntaxes.
 This includes `<;>` but excludes all other tactics whose syntax is atomic, such as `;`.
@@ -354,7 +354,7 @@ def unusedTacticLinter : Linter where run := withSetOptionIn fun stx => do
   let some convs := Parser.ParserCategory.kinds <$> cats.find? `conv
     | return
   let (_, map) ←
-    (getTactics (allowedUnusedSubtacticsInsideExt.getState env) tactics convs stx).run {}
+    (getTactics (allowedUnusedTacticsInsideExt.getState env) tactics convs stx).run {}
   -- If the command contains no tactic, there is nothing to lint.
   if map.isEmpty then return
   let trees ← getInfoTrees
