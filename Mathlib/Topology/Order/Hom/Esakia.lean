@@ -91,7 +91,7 @@ def PseudoEpimorphism.ofClass [Preorder α] [Preorder β] [PseudoEpimorphismClas
     PseudoEpimorphism α β :=
   { (f : α →o β) with exists_map_eq_of_map_le' := exists_map_eq_of_map_le f }
 
-/-- Turn a bundled morphism with an `EsakiaHomClass` instance into an `EsakiaHomClass` -/
+/-- Turn a bundled morphism with an `EsakiaHomClass` instance into an `EsakiaHomClass`. -/
 def EsakiaHom.ofClass [TopologicalSpace α] [Preorder α] [TopologicalSpace β] [Preorder β]
     [EsakiaHomClass F α β] (f : F) : EsakiaHom α β :=
   { (f : α →Co β) with exists_map_eq_of_map_le' := exists_map_eq_of_map_le f }
