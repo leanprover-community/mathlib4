@@ -73,9 +73,9 @@ attribute [nolint docBlame] FrameHom.tosSupHom
 meets. -/
 @[to_dual]
 structure CoframeHom (α β : Type*) [CompleteLattice α] [CompleteLattice β] extends
-  SupBotHom α β where
-  /-- The proposition that coframe homomorphisms commute with arbitrary infima/meets. -/
-  map_sInf' (s : Set α) : toFun (sInf s) = sInf (toFun '' s)
+  SupBotHom α β, sInfHom α β where
+  
+ attribute [nolint docBlame] CoframeHom.tosInfHom
 
 /-- The type of complete lattice homomorphisms from `α` to `β`. -/
 structure CompleteLatticeHom (α β : Type*) [CompleteLattice α] [CompleteLattice β] extends
