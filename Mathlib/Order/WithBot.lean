@@ -103,14 +103,6 @@ theorem bot_eq_bot : (bot : WithBot α) = (⊥ : WithBot α) :=
 
 @[to_dual (attr := deprecated (since := "2026-11-18"))] alias none_eq_bot := bot_eq_bot
 
-@[to_dual (attr := deprecated "Syntactic tautology" (since := "2026-11-18")), nolint synTaut]
-theorem optionSome_eq_some (a : α) : (Option.some a : WithBot α) = (↑a : WithBot α) :=
-  rfl
-
-@[deprecated (since := "2026-11-20")] protected alias some_eq_coe := optionSome_eq_some
-@[deprecated (since := "2026-11-20")]
-protected alias _root_.WithTop.some_eq_coe := _root_.WithTop.optionSome_eq_some
-
 @[to_dual (attr := simp)]
 theorem bot_ne_coe : ⊥ ≠ (a : WithBot α) :=
   nofun
