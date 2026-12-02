@@ -505,18 +505,19 @@ error: -- Found 9 errors in 19 declarations (plus 0 automatically generated ones
 /- The `nameComponents` linter reports:
 FOUND lemmas with misleading name components.
 This linter can be disabled with `@[nolint nameComponents]`. -/
-#check foo_nsmul_zsmul /- The lemma `foo_nsmul_zsmul` contains `zsmul` in its name, but does not involve the type `Int` -/
-#check bar_nsmul /- The lemma `bar_nsmul` contains `nsmul` in its name, but does not involve the type `Nat` -/
-#check bar_nsmul_zsmul /- The lemma `bar_nsmul_zsmul` contains `nsmul` in its name, but does not involve the type `Nat`The lemma `bar_nsmul_zsmul` contains `zsmul` in its name, but does not involve the type `Int` -/
-#check bar_zsmul /- The lemma `bar_zsmul` contains `zsmul` in its name, but does not involve the type `Int` -/
-#check baz_zsmul_npow /- The lemma `baz_zsmul_npow` contains `npow` in its name, but does not involve the type `Nat` -/
-#check foo_npow /- The lemma `foo_npow` contains `npow` in its name, but does not involve the type `Nat` -/
-#check bar_npow /- The lemma `bar_npow` contains `npow` in its name, but does not involve the type `Nat` -/
-#check foo_zpow /- The lemma `foo_zpow` contains `zpow` in its name, but does not involve the type `Int` -/
-#check bar_zpow /- The lemma `bar_zpow` contains `zpow` in its name, but does not involve the type `Int` -/
+#check foo_nsmul_zsmul /- The lemma `foo_nsmul_zsmul`contains `zsmul` in its name, but does not involve the type `Int`. -/
+#check bar_nsmul /- The lemma `bar_nsmul`contains `nsmul` in its name, but does not involve the type `Nat`. -/
+#check bar_nsmul_zsmul /- The lemma `bar_nsmul_zsmul`contains `nsmul` in its name, but does not involve the type `Nat` and contains `zsmul` in its name, but does not involve the type `Int`. -/
+#check bar_zsmul /- The lemma `bar_zsmul`contains `zsmul` in its name, but does not involve the type `Int`. -/
+#check baz_zsmul_npow /- The lemma `baz_zsmul_npow`contains `npow` in its name, but does not involve the type `Nat`. -/
+#check foo_npow /- The lemma `foo_npow`contains `npow` in its name, but does not involve the type `Nat`. -/
+#check bar_npow /- The lemma `bar_npow`contains `npow` in its name, but does not involve the type `Nat`. -/
+#check foo_zpow /- The lemma `foo_zpow`contains `zpow` in its name, but does not involve the type `Int`. -/
+#check bar_zpow /- The lemma `bar_zpow`contains `zpow` in its name, but does not involve the type `Int`. -/
 -/
 #guard_msgs in
 #lint
+
 end nameComponents
 
 /- Tests for the `openClassical` linter -/

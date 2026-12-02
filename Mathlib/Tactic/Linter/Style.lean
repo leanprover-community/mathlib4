@@ -460,23 +460,21 @@ when natural numbers are involved. -/
     if env.isPrivateOrAutoDecl declName || declName.isInternalDetail ||
         isDeprecated env declName then
       return none
-    let msgs := (← hasMisleadingComponents declName).map (fun err ↦
+    let errors ← hasMisleadingComponents declName
+    if errors.isEmpty then return none
+    let msgs := m!"The lemma `{.ofConstName declName true}`" ++
+      MessageData.andList (errors.toList.map (fun err ↦
       match err with
         | NameComponentCheck.NSMul =>
-          m!"The lemma `{.ofConstName declName true}` contains `nsmul` in its name, \
-            but does not involve the type `Nat`"
+          m!"contains `nsmul` in its name, but does not involve the type `Nat`"
         |  NameComponentCheck.ZSMul =>
-          m!"The lemma `{.ofConstName declName true}` contains `zsmul` in its name, \
-            but does not involve the type `Int`"
+          m!"contains `zsmul` in its name, but does not involve the type `Int`"
         |  NameComponentCheck.NPow =>
-          m!"The lemma `{.ofConstName declName true}` contains `npow` in its name, \
-            but does not involve the type `Nat`"
+          m!"contains `npow` in its name, but does not involve the type `Nat`"
         |  NameComponentCheck.ZPow =>
-          m!"The lemma `{.ofConstName declName true}` contains `zpow` in its name, \
-            but does not involve the type `Int`"
-      )
-    if msgs.isEmpty then return none
-    return MessageData.joinSep msgs.toList ""
+          m!"contains `zpow` in its name, but does not involve the type `Int`"
+      )) ++ "."
+    return msgs
 
 end Style.misnamedCoercions
 
