@@ -74,7 +74,7 @@ namespace UnusedTactic
 `Parser`s/tactics allowed to not change the tactic state.
 This can be increased dynamically, using `allow_unused_tactic` or `local allow_unused_tactic`.
 -/
-def initialAllowedUnusedTactics : Std.HashSet SyntaxNodeKind :=
+def initialAllowedUnusedTactics : NameSet :=
   .ofArray #[
     `«tactic#adaptation_note_»,
     `tacticSleep_heartbeats_,
@@ -103,7 +103,7 @@ Defines the `allowedUnusedTacticExt` extension for adding a `HashSet` of `allowe
 to the environment.
 -/
 initialize allowedUnusedTacticExt :
-    SimpleScopedEnvExtension SyntaxNodeKind (Std.HashSet SyntaxNodeKind) ←
+    SimpleScopedEnvExtension SyntaxNodeKind (NameSet) ←
   registerSimpleScopedEnvExtension {
     initial := initialAllowedUnusedTactics
     addEntry := .insert
@@ -116,7 +116,7 @@ Add each identifier in `ids` (resolved as a `SyntaxNodeKind`) to the environment
 If resolving an identifier fails, an error is thrown.
 If an identifier denotes an imported constant, its use is recorded as indirect through `cmdName`.
 -/
-def addSyntaxNodeKinds (ext : SimpleScopedEnvExtension SyntaxNodeKind (Std.HashSet SyntaxNodeKind))
+def addSyntaxNodeKinds (ext : SimpleScopedEnvExtension SyntaxNodeKind (NameSet))
     (cmdName : String) (attrKind : Syntax) (ids : TSyntaxArray `ident) :
     Elab.Command.CommandElabM Unit := do
   let ids ← Command.liftCoreM do ids.mapM fun id ↦ do
@@ -181,7 +181,7 @@ elab "#show_kind " stx:tactic : command =>
 Tactics whose subterms are allowed to contain unused subtactics.
 This can be increased dynamically, using `allow_unused_subtactics_inside`
 -/
-def initialAllowedUnusedSubtacticsInside : Std.HashSet SyntaxNodeKind :=
+def initialAllowedUnusedSubtacticsInside : NameSet :=
   .ofArray #[
     `Mathlib.Tactic.Says.says,
     ``Parser.Term.binderTactic,
@@ -208,7 +208,7 @@ def initialAllowedUnusedSubtacticsInside : Std.HashSet SyntaxNodeKind :=
 Environment extension for adding a `HashSet` of tactics with allowed subterms to the environment.
 -/
 initialize allowedUnusedSubtacticsInsideExt :
-    SimpleScopedEnvExtension SyntaxNodeKind (Std.HashSet SyntaxNodeKind) ←
+    SimpleScopedEnvExtension SyntaxNodeKind (NameSet) ←
   registerSimpleScopedEnvExtension {
     initial := initialAllowedUnusedSubtacticsInside
     addEntry := .insert
@@ -238,7 +238,7 @@ elab (name := allowUnusedSubtacticsInside) attrKind:attrKind "allow_unused_subta
 /-- Accumulates the set of all `tactic` and `conv` syntaxes.
 This includes `<;>` but excludes all other tactics whose syntax is atomic, such as `;`.
 -/
-partial def getTactics (parentExceptions : Std.HashSet SyntaxNodeKind)
+partial def getTactics (parentExceptions : NameSet)
     (tactics convs : Parser.SyntaxNodeKindSet) (stx : Syntax) :
     StateRefT (Std.HashMap Syntax.Range (Syntax × Option MessageData)) BaseIO Unit := do
   if let .node _ k args := stx then
@@ -271,7 +271,7 @@ For each `TacticInfo` in the info tree that corresponds to a tactic syntax:
 - If the tactic is used, erase it from the set of tactics.
 - If the tactic is unused, add a message to this tactic, if it doesn't have a message already.
 -/
-def eraseUsedTactics (exceptions : Std.HashSet SyntaxNodeKind)
+def eraseUsedTactics (exceptions : NameSet)
     (trees : PersistentArray InfoTree)
     (tactics convs : Parser.SyntaxNodeKindSet)
     (map : Std.HashMap Syntax.Range (Syntax × Option MessageData)) :
