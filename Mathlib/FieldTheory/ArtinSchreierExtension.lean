@@ -64,7 +64,7 @@ include p in
 lemma splits_artinSchreier {a c : F} (hr : (artinSchreier a).IsRoot c) :
     Splits (artinSchreier a) := by
   rw [← splits_taylor_iff c, taylor_artinSchreier p, hr, artinSchreier_def p]
-  simpa using splits_X_pow_expChar_sub_X F p
+  simpa using splits_X_pow_char_sub_X F p
 
 omit [ExpChar F p] in
 @[simp]
@@ -105,7 +105,6 @@ lemma irreducible_artinSchreier [hp : Fact p.Prime]
     have hc := IsRoot.dvd (isRoot_root c) (map_dvd (of c) hc1)
     rw [map_artinSchreier p] at hm0 hdiv hc
     exact (splits_artinSchreier p hc).of_dvd hm0 hdiv
-  have h3 := (((Nat.dvd_prime hp.elim).mp (h2.trans hdeg.dvd)).resolve_left h1).symm
   grind [associated_of_dvd_of_natDegree_le, <= Associated.irreducible, Nat.dvd_prime, fact_iff]
 
 lemma irreducible_or_splits_artinSchreier (a : F) :
