@@ -174,7 +174,7 @@ jobs:
         run: |
           shim="$PWD/hermetic-sysroot"
           cd pr-branch
-          HERMETIC_RO_PATHS="$(../tools-branch/scripts/hermetic/read-paths.sh "$shim" . Mathlib Archive Counterexamples Wanted)"
+          HERMETIC_RO_PATHS="$(../tools-branch/scripts/hermetic/read-paths.py "$shim" . Mathlib Archive Counterexamples Wanted)"
           export HERMETIC_RO_PATHS
           ../tools-branch/scripts/hermetic/run-probe.sh "$shim" .lake/hermetic-probe
 
@@ -183,7 +183,7 @@ jobs:
         run: |
           shim="$PWD/hermetic-sysroot"
           cd pr-branch
-          HERMETIC_RO_PATHS="$(../tools-branch/scripts/hermetic/read-paths.sh "$shim" . Mathlib Archive Counterexamples Wanted)"
+          HERMETIC_RO_PATHS="$(../tools-branch/scripts/hermetic/read-paths.py "$shim" . Mathlib Archive Counterexamples Wanted)"
           export HERMETIC_RO_PATHS
           ../tools-branch/scripts/hermetic/rebuild-sample.sh "$shim" Mathlib/Tactic Mathlib/Util Mathlib/Order
 
@@ -207,7 +207,7 @@ jobs:
           echo "::endgroup::"
 
           # PROTOTYPE: Lake runs every `lean` process through the shim.
-          HERMETIC_RO_PATHS="$(../tools-branch/scripts/hermetic/read-paths.sh ../hermetic-sysroot . Mathlib Archive Counterexamples Wanted)"
+          HERMETIC_RO_PATHS="$(../tools-branch/scripts/hermetic/read-paths.py ../hermetic-sysroot . Mathlib Archive Counterexamples Wanted)"
           export HERMETIC_RO_PATHS
           export LAKE_OVERRIDE_LEAN=true
           export LEAN="$PWD/../hermetic-sysroot/bin/lean"
@@ -267,7 +267,7 @@ jobs:
               cd pr-branch
               # PROTOTYPE: this build runs while the Mathlib outputs are staged, so
               # it uses the shim too.
-              HERMETIC_RO_PATHS="$(../tools-branch/scripts/hermetic/read-paths.sh ../hermetic-sysroot . Mathlib Archive Counterexamples Wanted)"
+              HERMETIC_RO_PATHS="$(../tools-branch/scripts/hermetic/read-paths.py ../hermetic-sysroot . Mathlib Archive Counterexamples Wanted)"
               export HERMETIC_RO_PATHS
               export LAKE_OVERRIDE_LEAN=true
               export LEAN="$PWD/../hermetic-sysroot/bin/lean"
