@@ -59,8 +59,7 @@ variable {M : Type*} [TopologicalSpace M]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {I : ModelWithCorners 𝕜 E H} {n : ℕ∞ω}
   {M' : Type*} [TopologicalSpace M']
-  {f : M → M'} (hf : IsLocalHomeomorph f)
-  {g : M' → M} (hg : Function.RightInverse g f)
+  {f : M → M'} {g : M' → M}
 
 /-! ### The `ContMDiffTransitions` condition -/
 
@@ -76,9 +75,10 @@ def ContMDiffTransitions : Prop :=
 
 namespace IsLocalHomeomorph
 
-/-- If `ContMDiffTransitions I n f` holds, the transition map between two local inverses of `f`
-is `C^n` on its source. -/
-lemma contMDiffOn_localInverseAt_symm_trans (h : ContMDiffTransitions I n f) (x y : M) :
+/-- If `f` is a local homeomorphism and `ContMDiffTransitions I n f` holds,
+the transition map between two local inverses of `f` is `C^n` on its source. -/
+lemma contMDiffOn_localInverseAt_symm_trans
+    (hf : IsLocalHomeomorph f) (h : ContMDiffTransitions I n f) (x y : M) :
     letI τ : OpenPartialHomeomorph M M := (hf.localInverseAt x).symm ≫ₕ hf.localInverseAt y
     CMDiff[τ.source] n τ := by
   set τ := (hf.localInverseAt x).symm ≫ₕ hf.localInverseAt y
@@ -102,7 +102,7 @@ lemma contMDiffOn_localInverseAt_symm_trans (h : ContMDiffTransitions I n f) (x 
 `M'` is a `C^n` manifold for the charts `hf.chartedSpaceOfRightInverse hg` pushed forward from `M`.
 -/
 theorem isManifold_of_rightInverse [IsManifold I n M]
-    (h : ContMDiffTransitions I n f) :
+    (hf : IsLocalHomeomorph f) (hg : Function.RightInverse g f) (h : ContMDiffTransitions I n f) :
     letI : ChartedSpace H M' := hf.chartedSpaceOfRightInverse hg
     IsManifold I n M' := by
   let : ChartedSpace H M' := hf.chartedSpaceOfRightInverse hg
@@ -117,7 +117,8 @@ theorem isManifold_of_rightInverse [IsManifold I n M]
 
 /-- If `M` is a `C^n` manifold, `f : M → M'` is surjective and `ContMDiffTransitions I n f` holds,
 then `M'` is a `C^n` manifold for the charts `hf.chartedSpace hf'` pushed forward from `M`. -/
-theorem isManifold [IsManifold I n M] (hf' : f.Surjective) (h : ContMDiffTransitions I n f) :
+theorem isManifold [IsManifold I n M]
+    (hf : IsLocalHomeomorph f) (hf' : f.Surjective) (h : ContMDiffTransitions I n f) :
     letI : ChartedSpace H M' := hf.chartedSpace hf'
     IsManifold I n M' :=
   hf.isManifold_of_rightInverse _ h
