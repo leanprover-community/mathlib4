@@ -16,7 +16,8 @@ public import Mathlib.RingTheory.Nilpotent.Lemmas
 
 This file is a place for results related to nilpotency in (single-variable) polynomial rings.
 
-## Main results:
+## Main results
+
 * `Polynomial.isNilpotent_iff`
 * `Polynomial.isUnit_iff_coeff_isUnit_isNilpotent`
 -/
@@ -200,7 +201,7 @@ variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] (P : R[X]) {a b :
 lemma isNilpotent_aeval_sub_of_isNilpotent_sub (h : IsNilpotent (a - b)) :
     IsNilpotent (aeval a P - aeval b P) := by
   simp only [← eval_map_algebraMap]
-  have ⟨c, hc⟩ := evalSubFactor (map (algebraMap R S) P) a b
+  have ⟨c, hc⟩ := eval_sub_factor (map (algebraMap R S) P) a b
   exact hc ▸ (Commute.all _ _).isNilpotent_mul_left h
 
 variable {P}
