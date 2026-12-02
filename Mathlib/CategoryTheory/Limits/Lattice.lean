@@ -5,17 +5,18 @@ Authors: Kim Morrison, Justus Springer
 -/
 module
 
-public import Mathlib.CategoryTheory.Category.Preorder
 public import Mathlib.CategoryTheory.Limits.Shapes.FiniteLimits
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.Data.Finset.Lattice.Fold
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Limits in lattice categories are given by infimums and supremums.
 -/
 
 @[expose] public section
-
 
 universe w w' u
 

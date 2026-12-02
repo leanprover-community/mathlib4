@@ -5,8 +5,11 @@ Authors: Praneeth Kolichala
 -/
 module
 
-public import Mathlib.CategoryTheory.PUnit
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
+public import Mathlib.CategoryTheory.PUnit
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Fundamental groupoid of punit
@@ -15,7 +18,6 @@ The fundamental groupoid of punit is naturally isomorphic to `CategoryTheory.Dis
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
