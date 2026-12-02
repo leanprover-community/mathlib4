@@ -159,7 +159,7 @@ theorem mem_Lp_iff_memLp {f : α →ₘ[μ] E} : f ∈ Lp E p μ ↔ MemLp f p �
 protected theorem antitone [IsFiniteMeasure μ] {p q : ℝ≥0∞} (hpq : p ≤ q) : Lp E q μ ≤ Lp E p μ :=
   fun _f hf => MemLp.mono_exponent hf hpq
 
-@[simp]
+@[deprecated "holds by reducible rfl" (since := "2026-11-26")]
 theorem coeFn_mk {f : α →ₘ[μ] E} (hf : eLpNorm f p μ < ∞) : ((⟨f, hf⟩ : Lp E p μ) : α → E) = f :=
   rfl
 
@@ -728,7 +728,6 @@ We show that Lipschitz functions vanishing at zero act by composition on `L^p`, 
 this to the composition with continuous linear maps, and to the definition of the positive
 part of an `L^p` function.
 -/
-
 
 section Composition
 

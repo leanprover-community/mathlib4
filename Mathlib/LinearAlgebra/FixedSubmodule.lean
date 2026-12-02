@@ -26,7 +26,6 @@ variable {R : Type*} [Semiring R]
   {U V : Type*} [AddCommMonoid U] [AddCommMonoid V]
   [Module R U] [Module R V] (e : V ≃ₗ[R] V)
 
-
 /-- The fixed submodule of a linear map. -/
 def fixedSubmodule (f : V →ₗ[R] V) : Submodule R V where
   carrier := { x | f x = x }
@@ -134,7 +133,6 @@ theorem fixedReduce_mk (e : V ≃ₗ[R] V) (x : V) :
     fixedReduce e (Submodule.Quotient.mk x) = Submodule.Quotient.mk (e x) :=
   rfl
 
-@[simp]
 theorem fixedReduce_mkQ (e : V ≃ₗ[R] V) (x : V) :
     fixedReduce e (e.fixedSubmodule.mkQ x) = e.fixedSubmodule.mkQ (e x) :=
   rfl

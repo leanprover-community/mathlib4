@@ -35,7 +35,6 @@ public section
 open Filter Function MeromorphicAt MeasureTheory MeromorphicOn Metric Real Set Topology
 open scoped ComplexConjugate
 
-
 /-!
 ## Preparatory Material
 
