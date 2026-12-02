@@ -662,15 +662,15 @@ namespace CostructuredArrow
 
 /-- Reinterpreting an `F`-costructured arrow `F.obj d ⟶ X` as an arrow over `X` induces a functor
     `CostructuredArrow F X ⥤ Over X`. -/
-@[to_dual (attr := implicit_reducible) (reorder := F X)
+@[to_dual (attr := simps! obj_hom, implicit_reducible) (reorder := F X)
 /-- Reinterpreting an `F`-structured arrow `X ⟶ F.obj d` as an arrow under `X` induces a functor
     `StructuredArrow X F ⥤ Under X`.
--/, simps! obj_left obj_hom map_left]
+-/, simps! obj_left map_left]
 def toOver (F : D ⥤ T) (X : T) : CostructuredArrow F X ⥤ Over X :=
   CostructuredArrow.pre F (𝟭 T) X
 
-attribute [simps! obj_right obj_hom map_right] StructuredArrow.toUnder
-attribute [to_dual existing] toOver_obj_left toOver_obj_hom toOver_map_left
+attribute [simps! obj_right map_right] StructuredArrow.toUnder
+attribute [to_dual existing] toOver_obj_left toOver_map_left
 
 @[to_dual]
 instance (F : D ⥤ T) (X : T) [F.Faithful] : (toOver F X).Faithful :=
