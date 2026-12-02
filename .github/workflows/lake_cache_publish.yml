@@ -24,8 +24,8 @@ name: Publish Lake cache
 #   Environment `lake-cache-upload-master`: its deployment branch policy admits
 #     only master. The broker grants its OIDC token the bucket's
 #     `artifacts/mathlib4/` and `revisions/mathlib4/` prefixes.
-#   Secret MATHLIB_LAKE_CACHE_R2_PUT_URL: the bucket's S3 URL,
-#     `https://<account>.r2.cloudflarestorage.com/<bucket>`.
+#   Secret MATHLIB_LAKE_CACHE_R2_PUT_URL of that environment: the bucket's S3
+#     URL, `https://<account>.r2.cloudflarestorage.com/<bucket>`.
 #   Variable MATHLIB_CACHE_BROKER_URL: the cache broker, as for `upload_cache`.
 
 on:
