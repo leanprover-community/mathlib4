@@ -289,6 +289,11 @@ lemma commProb_odd {n : ℕ} (hn : Odd n) :
   congr
   norm_num
 
+/-- The dihedral group of order `6` has commuting probability `1 / 2`. It is not nilpotent, so the
+bound in `isNilpotent_of_one_half_lt_commProb` is optimal. -/
+lemma commProb_three : commProb (DihedralGroup 3) = 1 / 2 := by
+  rw [commProb_odd (by decide)]
+  norm_num
 
 /-- The dihedral group of order `8` has commuting probability `5 / 8`, so the bound in
 `isMulCommutative_of_five_eighths_lt_commProb` is optimal. -/
