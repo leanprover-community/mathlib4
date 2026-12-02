@@ -824,8 +824,8 @@ theorem det_fin_zero {A : Matrix (Fin 0) (Fin 0) R} : det A = 1 :=
 theorem det_fin_one (A : Matrix (Fin 1) (Fin 1) R) : det A = A 0 0 :=
   det_unique A
 
-theorem det_fin_one_of (a : R) : det !![a] = a :=
-  det_fin_one _
+theorem det_fin_one_of (a : R) : det !![a] = a := by
+  simp
 
 /-- Determinant of 2x2 matrix -/
 theorem det_fin_two (A : Matrix (Fin 2) (Fin 2) R) : det A = A 0 0 * A 1 1 - A 0 1 * A 1 0 := by
@@ -835,8 +835,8 @@ theorem det_fin_two (A : Matrix (Fin 2) (Fin 2) R) : det A = A 0 0 * A 1 1 - A 0
   ring
 
 @[simp]
-theorem det_fin_two_of (a b c d : R) : Matrix.det !![a, b; c, d] = a * d - b * c :=
-  det_fin_two _
+theorem det_fin_two_of (a b c d : R) : Matrix.det !![a, b; c, d] = a * d - b * c := by
+  simp [det_fin_two]
 
 /-- Determinant of 3x3 matrix -/
 theorem det_fin_three (A : Matrix (Fin 3) (Fin 3) R) :

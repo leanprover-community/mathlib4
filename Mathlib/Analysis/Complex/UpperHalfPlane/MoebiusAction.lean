@@ -330,7 +330,7 @@ theorem exists_SL2_smul_eq_of_apply_zero_one_ne_zero (g : SL(2, ℝ)) (hc : g 1 
   suffices (↑a * z + b) / (↑c * z + d) = a / c - (c * d + ↑c * ↑c * z)⁻¹ by
     simpa [modular_S_smul, coe_specialLinearGroup_apply]
   replace hc : (c : ℂ) ≠ 0 := by norm_cast
-  replace h_denom : ↑c * z + d ≠ 0 := by simpa using! h_denom ⟨z, hz⟩
+  replace h_denom : ↑c * z + d ≠ 0 := by simpa [denom] using h_denom ⟨z, hz⟩
   replace h : (a * d - b * c : ℂ) = (1 : ℂ) := by norm_cast
   grind
 
@@ -379,7 +379,9 @@ lemma coe_J_smul (τ : ℍ) : (↑(J • τ) : ℂ) = -conj ↑τ := by
 
 @[simp] lemma val_J : J.val = !![-1, 0; 0, 1] := rfl
 
-@[simp] lemma J_sq : J ^ 2 = 1 := by ext; simp [J, sq, Matrix.one_fin_two]
+@[simp] lemma J_sq : J ^ 2 = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [J, sq]
 
 @[simp] lemma det_J : J.det = -1 := by ext; simp [J]
 
@@ -389,7 +391,7 @@ lemma coe_J_smul (τ : ℍ) : (↑(J • τ) : ℂ) = -conj ↑τ := by
 
 @[simp]
 lemma denom_J_mul (g : GL (Fin 2) ℝ) (τ : ℂ) : denom (J * g) τ = denom g τ := by
-  simp [denom, vecMul, vecHead, vecTail]
+  simp [denom]
 
 end J
 

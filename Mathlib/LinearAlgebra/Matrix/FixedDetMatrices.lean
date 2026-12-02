@@ -95,8 +95,8 @@ private lemma reduce_aux {A : Δ m} (h : (A.val 1 0) ≠ 0) :
   suffices ((reduceStep A).val 1 0) = A.val 0 0 % A.val 1 0 by
     rw [this, abs_eq_self.mpr (Int.emod_nonneg (A.val 0 0) h)]
     exact Int.emod_lt_abs (A.val 0 0) h
-  simp [Int.emod_def, sub_eq_add_neg, reduceStep, smul_coe, coe_T_zpow,
-    vecMul, vecHead, vecTail, mul_comm]
+  simp [Int.emod_def, sub_eq_add_neg, reduceStep, smul_coe, coe_T_zpow]
+  ring
 
 /-- Reduction lemma for integral FixedDetMatrices. -/
 @[elab_as_elim]
@@ -202,12 +202,12 @@ lemma reduce_mem_reps {m : ℤ} (hm : m ≠ 0) (A : Δ m) : reduce A ∈ reps m 
       simp only [smul_def, coe_T_zpow]
       suffices A.val 1 0 = 0 ∧ n * A.val 1 0 < A.val 0 0 ∧
           n * A.val 1 1 ≤ A.val 0 1 ∧ |A.val 0 1 + -(n * A.val 1 1)| < |A.val 1 1| by
-        simpa [reps, vecMul]
+        simpa [reps]
       simp_all only [mul_comm n, zero_mul, ← sub_eq_add_neg, ← h2,
         Fin.isValue, and_true]
     · suffices A.val 0 0 < 0 ∧ -A.val 0 1 / A.val 1 1 * A.val 1 1 ≤ -A.val 0 1 ∧
           |-A.val 0 1 + -(-A.val 0 1 / A.val 1 1 * A.val 1 1)| < |A.val 1 1| by
-        simpa [reps, reduce_of_not_pos h h1, smul_def, vecHead, vecTail, coe_T_zpow, vecMul, h]
+        simpa [reps, reduce_of_not_pos h h1, smul_def, coe_T_zpow, h]
       refine ⟨?_, Int.ediv_mul_le _ hd, ?_⟩
       · rw [Int.lt_iff_le_and_ne]
         exact ⟨not_lt.mp h1, A_a_ne_zero h hm⟩

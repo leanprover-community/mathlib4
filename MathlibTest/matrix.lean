@@ -97,7 +97,7 @@ open Lean Meta
 
 run_elab do
   let x := !![1, 2; 3, 4]
-  guard (← withReducible <| isDefEq (toExpr x) q(!![1, 2; 3, 4]))
+  guard (← withReducible <| isDefEq (toExpr x) q(Matrix.of ![![1, 2], ![3, 4]]))
 
 end to_expr
 
@@ -133,7 +133,7 @@ example {a a' b b' c c' d d' : β} :
 example {a a' b b' c c' d d' : α} :
   !![a, b; c, d] * !![a', b'; c', d'] =
     !![a * a' + b * c', a * b' + b * d'; c * a' + d * c', c * b' + d * d'] := by
-  simp
+  simp [mul_fin_two]
 
 example {a b c d x y : α} :
   !![a, b; c, d] *ᵥ ![x, y] = ![a * x + b * y, c * x + d * y] := by
@@ -150,28 +150,35 @@ example {a b c d : α} : submatrix !![a, b; c, d] ![1, 0] ![0] = !![c; a] := by
 example {α : Type _} [CommRing α] {a b c d : α} :
     Matrix.det !![a, b; c, d] = a * d - b * c := by
   simp? [Matrix.det_succ_row_zero, Fin.sum_univ_succ] says
-    simp only [det_succ_row_zero, Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, of_apply,
-      cons_val', cons_val_fin_one, cons_val_zero, det_unique, Fin.default_eq_zero, submatrix_apply,
-      Fin.succ_zero_eq_one, cons_val_one, Fin.sum_univ_succ, Fin.coe_ofNat_eq_mod, Nat.zero_mod,
-      pow_zero, one_mul, Fin.zero_succAbove, Finset.univ_unique, Fin.val_succ, Fin.val_eq_zero,
-      zero_add, pow_one, cons_val_succ, neg_mul, ne_eq, Fin.succ_ne_zero, not_false_eq_true,
-      Fin.succAbove_ne_zero_zero, Finset.sum_neg_distrib, Finset.sum_const, Finset.card_singleton,
-      one_smul]
+    simp only [det_succ_row_zero, Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, ofArray_apply,
+      Nat.reduceMul, Fin.getElem_fin, Fin.coe_mkDivMod, Fin.coe_ofNat_eq_mod, Nat.zero_mod,
+      List.getElem_toArray, submatrix_ofArray, submatrixArray_def, literalDivNat_def,
+      Fin.val_eq_zero, Nat.div_one, Fin.zero_eta, Fin.succ_zero_eq_one, literalModNat_def,
+      Nat.mod_succ, literalArrayOfFn_succ, literalArrayOfFn_zero, List.push_toArray,
+      List.nil_append, det_unique, Fin.default_eq_zero, Fin.mkDivMod_ofNat, mul_zero, add_zero,
+      List.getElem_cons_zero, Fin.sum_univ_succ, pow_zero, Nat.mkDivMod_ofNat, one_mul,
+      Fin.zero_succAbove, mul_one, List.getElem_cons_succ, Finset.univ_unique, Fin.val_succ,
+      zero_add, pow_one, neg_mul, ne_eq, Fin.succ_ne_zero, not_false_eq_true,
+      Fin.succAbove_ne_zero_zero, Finset.sum_neg_distrib, Finset.sum_singleton]
   ring
 
 example {α : Type _} [CommRing α] {a b c d e f g h i : α} :
     Matrix.det !![a, b, c; d, e, f; g, h, i] =
       a * e * i - a * f * h - b * d * i + b * f * g + c * d * h - c * e * g := by
   simp? [Matrix.det_succ_row_zero, Fin.sum_univ_succ] says
-    simp only [det_succ_row_zero, Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, of_apply,
-      cons_val', cons_val_fin_one, cons_val_zero, submatrix_apply, Fin.succ_zero_eq_one,
-      cons_val_one, submatrix_submatrix, det_unique, Fin.default_eq_zero, Function.comp_apply,
-      Fin.succ_one_eq_two, cons_val, Fin.sum_univ_succ, Fin.coe_ofNat_eq_mod, Nat.zero_mod,
-      pow_zero, one_mul, Fin.zero_succAbove, Finset.univ_unique, Fin.val_succ, Fin.val_eq_zero,
-      zero_add, pow_one, neg_mul, ne_eq, Fin.succ_ne_zero, not_false_eq_true,
-      Fin.succAbove_ne_zero_zero, Finset.sum_neg_distrib, Finset.sum_singleton, cons_val_succ,
-      Fin.succ_succAbove_one, even_two, Even.neg_pow, one_pow, Finset.sum_const,
-      Finset.card_singleton, one_smul]
+    simp only [det_succ_row_zero, Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, ofArray_apply,
+      Nat.reduceMul, Fin.getElem_fin, Fin.coe_mkDivMod, Fin.coe_ofNat_eq_mod, Nat.zero_mod,
+      List.getElem_toArray, submatrix_ofArray, submatrixArray_def, literalDivNat_def,
+      literalModNat_def, Fin.val_succ, literalArrayOfFn_succ, Fin.val_castSucc, Fin.val_eq_zero,
+      Nat.zero_div, zero_add, Fin.zero_eta, literalArrayOfFn_zero, List.push_toArray,
+      List.nil_append, Fin.reduceLast, Nat.mod_succ, Nat.reduceDiv, Fin.mk_one, List.cons_append,
+      Order.lt_two_iff, zero_le, Nat.div_self, Nat.mod_self, Nat.reduceMod, Nat.div_one,
+      Fin.succ_zero_eq_one, det_unique, Fin.default_eq_zero, Fin.mkDivMod_ofNat, mul_zero, add_zero,
+      List.getElem_cons_zero, Fin.sum_univ_succ, pow_zero, Nat.mkDivMod_ofNat, one_mul,
+      Fin.zero_succAbove, mul_one, List.getElem_cons_succ, Finset.univ_unique, pow_one, neg_mul,
+      ne_eq, Fin.succ_ne_zero, not_false_eq_true, Fin.succAbove_ne_zero_zero,
+      Finset.sum_neg_distrib, Finset.sum_singleton, Nat.one_mod, Fin.succ_one_eq_two,
+      Fin.succ_succAbove_one, even_two, Even.neg_pow, one_pow]
   ring
 
 example {R : Type*} [Semiring R] {a b c d : R} :
@@ -179,16 +186,16 @@ example {R : Type*} [Semiring R] {a b c d : R} :
   ext i j
   fin_cases i
   fin_cases j
-  simp [Matrix.vecHead, Matrix.vecTail]
+  simp
 
 /- Check that matrix notation works with `row` and `col` -/
 example : Matrix.replicateRow _ ![1, 1] = !![1, 1] := by
   ext i j
-  simp
+  fin_cases j <;> simp
 
 example : Matrix.replicateCol _ ![1, 1] = !![1; 1] := by
   ext i j
-  fin_cases i <;> simp
+  fin_cases i <;> fin_cases j <;> simp
 
 example (ι : Type*) [Inhabited ι] : Matrix.replicateRow ι (fun (_ : Fin 3) => 0) = 0 := by
   simp_all

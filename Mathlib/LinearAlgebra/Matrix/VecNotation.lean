@@ -75,7 +75,7 @@ section ColRow
 variable {ι : Type*}
 
 @[simp]
-theorem replicateCol_empty (v : Fin 0 → α) : replicateCol ι v = vecEmpty :=
+theorem replicateCol_empty (v : Fin 0 → α) : replicateCol ι v = of vecEmpty :=
   empty_eq _
 
 @[simp]
@@ -213,7 +213,7 @@ section VecMulVec
 variable [NonUnitalNonAssocSemiring α]
 
 @[simp]
-theorem empty_vecMulVec (v : Fin 0 → α) (w : n' → α) : vecMulVec v w = ![] :=
+theorem empty_vecMulVec (v : Fin 0 → α) (w : n' → α) : vecMulVec v w = of ![] :=
   empty_eq _
 
 @[simp]
@@ -245,7 +245,7 @@ section Submatrix
 
 @[simp]
 theorem submatrix_empty (A : Matrix m' n' α) (row : Fin 0 → m') (col : o' → n') :
-    submatrix A row col = ![] :=
+    submatrix A row col = of ![] :=
   empty_eq _
 
 @[simp]

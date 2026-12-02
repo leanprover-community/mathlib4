@@ -63,14 +63,18 @@ a Coxeter matrix and the standard geometric representation of a Coxeter group.
 @[expose] public section
 
 /-- A *Coxeter matrix* is a symmetric matrix of natural numbers whose diagonal entries are equal to
-1 and whose off-diagonal entries are not equal to 1. -/
+1 and whose off-diagonal entries are not equal to 1.
+
+The default proofs of the axioms fall back to rewriting with `Matrix.ofArray_eq_of_getD` before
+calling `decide`, since the entries of a `!![...]` matrix literal do not reduce definitionally. -/
 @[ext]
 structure CoxeterMatrix (B : Type*) where
   /-- The underlying matrix of the Coxeter matrix. -/
   M : Matrix B B ℕ
-  isSymm : M.IsSymm := by decide
-  diagonal i : M i i = 1 := by decide
-  off_diagonal i i' : i ≠ i' → M i i' ≠ 1 := by decide
+  isSymm : M.IsSymm := by first | decide | (simp only [Matrix.ofArray_eq_of_getD]; decide)
+  diagonal i : M i i = 1 := by first | decide | (simp only [Matrix.ofArray_eq_of_getD]; decide)
+  off_diagonal i i' : i ≠ i' → M i i' ≠ 1 := by
+    first | decide | (simp only [Matrix.ofArray_eq_of_getD]; decide)
 
 namespace CoxeterMatrix
 

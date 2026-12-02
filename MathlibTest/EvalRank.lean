@@ -245,7 +245,7 @@ error: `eval_rank` made no progress.
 Additional information may be available using `set_option trace.Tactic.evalRank true`.
 ---
 trace: [Tactic.evalRank] not a closed matrix literal
-      !![a, 1; 1, a]
+      Matrix.of ![![a, 1], ![1, a]]
 -/
 #guard_msgs in
 example (a : ℚ) : Matrix.rank (R := ℚ) !![a, 1; 1, a] = 2 := by eval_rank
@@ -257,7 +257,7 @@ error: `eval_rank` made no progress.
 Additional information may be available using `set_option trace.Tactic.evalRank true`.
 ---
 trace: [Tactic.evalRank] expected the element type to be a commutative ring
-      !![1, 2; 3, 4]
+      Matrix.of ![![1, 2], ![3, 4]]
 -/
 #guard_msgs in
 example : Matrix.rank (R := ℕ) !![1, 2; 3, 4] = 2 := by eval_rank
@@ -267,7 +267,7 @@ error: `eval_rank` made no progress.
 Additional information may be available using `set_option trace.Tactic.evalRank true`.
 ---
 trace: [Tactic.evalRank] expected the element type to be a domain
-      !![1, 2; 3, 4]
+      Matrix.of ![![1, 2], ![3, 4]]
 -/
 #guard_msgs in
 example : Matrix.rank (R := ZMod 4) !![1, 2; 3, 4] = 2 := by eval_rank

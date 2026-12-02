@@ -64,6 +64,14 @@ theorem ofArray_apply {m n : ℕ} (A : Array R) (hA : A.size = m * n) (i : Fin m
     ofArray A hA i j = A[Fin.mkDivMod i j] := by
   simp [ofArray]
 
+/-- A congruence lemma for `ofArray`, allowing `simp` to rewrite the entries of a matrix literal.
+Without it, `simp` cannot rewrite the array since the size proof depends on it. -/
+@[congr]
+theorem ofArray_congr {m n : ℕ} {A B : Array R} (h : A = B) (hA : A.size = m * n) :
+    ofArray A hA = ofArray B (h ▸ hA) := by
+  subst h
+  rfl
+
 /-- The matrix constructed from the row-major array of `A`'s entries is `A`. -/
 @[simp]
 theorem ofArray_ofFn {m n : ℕ} (A : Matrix (Fin m) (Fin n) R) :
