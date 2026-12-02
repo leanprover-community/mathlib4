@@ -46,9 +46,9 @@ interval. Above `prec = 380`, `x` is the lower endpoint of the enclosure at prec
 `prec / 3 + 2`. That endpoint has `prec / 3 + 2` correct bits, so that `|cos x|³` is below
 `2 ^ (-prec - 4)`.
 
-The cosine has width at most `2 ^ (-prec - 2)`, so the enclosure before the final rounding has width
-at most `2 ^ (-prec - 1)` (due to adding `|cos x|³`). After rounding, the result has width
-at most `2 ^ (-prec)`.
+The cosine is within `2 ^ (-prec - 2)` at either end, so the enclosure before the final rounding
+is within `2 ^ (-prec - 1)` (due to adding `|cos x|³`). After rounding, the result is within
+at most `2 ^ (-prec)` of `π / 2`.
 -/
 @[expose]
 def piDivTwo (prec : ℕ) : Interval Dyadic :=
