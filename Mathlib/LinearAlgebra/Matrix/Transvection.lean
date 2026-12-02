@@ -333,10 +333,12 @@ suitable reindexing to identify any fintype with `Fin r ⊕ Unit`.
 
 namespace Pivot
 
-variable {R} {r : ℕ} (M : Matrix (Fin r ⊕ Unit) (Fin r ⊕ Unit) R)
-
 open Unit Sum TransvectionStruct
 open scoped Ring
+
+section CommRing
+
+variable {R} {r : ℕ} (M : Matrix (Fin r ⊕ Unit) (Fin r ⊕ Unit) R)
 
 /-- A list of transvections such that multiplying on the left with these transvections will replace
 the last column with zeroes, when the last coefficient is a unit. -/
@@ -599,12 +601,15 @@ theorem reindex_exists_list_transvec_mul_mul_list_transvec_eq_diagonal (M : Matr
   simp_rw [List.map_map, toMatrix_reindexEquiv_prod, ← map_mul, h₀]
   simp
 
-/-! #### Over a field -/
+end CommRing
+
+section Field
+
+variable {r : ℕ} (M : Matrix (Fin r ⊕ Unit) (Fin r ⊕ Unit) 𝕜)
 
 /-- There exist two lists of `TransvectionStruct` such that multiplying by them on the left and
 on the right makes a matrix block-diagonal, when the last coefficient is nonzero. -/
-theorem exists_isTwoBlockDiagonal_of_ne_zero (M : Matrix (Fin r ⊕ Unit) (Fin r ⊕ Unit) 𝕜)
-    (hM : M (inr unit) (inr unit) ≠ 0) :
+theorem exists_isTwoBlockDiagonal_of_ne_zero (hM : M (inr unit) (inr unit) ≠ 0) :
     ∃ L L' : List (TransvectionStruct (Fin r ⊕ Unit) 𝕜),
       IsTwoBlockDiagonal ((L.map toMatrix).prod * M * (L'.map toMatrix).prod) :=
   exists_isTwoBlockDiagonal_of_isUnit M hM.isUnit
@@ -673,37 +678,23 @@ theorem exists_list_transvec_mul_mul_list_transvec_eq_diagonal_induction
   have : M' = fromBlocks M'' 0 0 (diagonal fun _ => c) := by
     rw [← fromBlocks_toBlocks M', hM.1, hM.2]
     rfl
-  rw [this]
-  simp [h₀]
+  simp [this, h₀]
 
-/-- Any matrix can be reduced to diagonal form by elementary operations. Formulated here on `Type 0`
-because we will make an induction using `Fin r`.
+/-- Any matrix indexed by `Fin r` can be reduced to diagonal form by elementary operations, by
+induction on `r`.
 See `exists_list_transvec_mul_mul_list_transvec_eq_diagonal` for the general version (which follows
 from this one and reindexing). -/
-theorem exists_list_transvec_mul_mul_list_transvec_eq_diagonal_aux (n : Type) [Fintype n]
-    [DecidableEq n] (M : Matrix n n 𝕜) :
-    ∃ (L L' : List (TransvectionStruct n 𝕜)) (D : n → 𝕜),
+theorem exists_list_transvec_mul_mul_list_transvec_eq_diagonal_aux (M : Matrix (Fin r) (Fin r) 𝕜) :
+    ∃ (L L' : List (TransvectionStruct (Fin r) 𝕜)) (D : Fin r → 𝕜),
       (L.map toMatrix).prod * M * (L'.map toMatrix).prod = diagonal D := by
-  suffices ∀ cn, Fintype.card n = cn →
-      ∃ (L L' : List (TransvectionStruct n 𝕜)) (D : n → 𝕜),
-      (L.map toMatrix).prod * M * (L'.map toMatrix).prod = diagonal D by exact this _ rfl
-  intro cn hn
-  induction cn generalizing n M with
-  | zero =>
-    refine ⟨List.nil, List.nil, fun _ => 1, ?_⟩
-    ext i j
-    rw [Fintype.card_eq_zero_iff] at hn
-    exact hn.elim' i
+  induction r with
+  | zero => exact ⟨[], [], fun _ => 1, by ext i; exact i.elim0⟩
   | succ r IH =>
-    have e : n ≃ Fin r ⊕ Unit := by
-      refine Fintype.equivOfCardEq ?_
-      rw [hn]
-      rw [@Fintype.card_sum (Fin r) Unit _ _]
-      simp
+    have e : Fin (r + 1) ≃ Fin r ⊕ Unit := Fintype.equivOfCardEq (by simp)
     apply reindex_exists_list_transvec_mul_mul_list_transvec_eq_diagonal M e
-    apply
-      exists_list_transvec_mul_mul_list_transvec_eq_diagonal_induction fun N =>
-        IH (Fin r) N (by simp)
+    exact exists_list_transvec_mul_mul_list_transvec_eq_diagonal_induction IH _
+
+variable {n} [Fintype n]
 
 /-- Any matrix can be reduced to diagonal form by elementary operations. -/
 theorem exists_list_transvec_mul_mul_list_transvec_eq_diagonal (M : Matrix n n 𝕜) :
@@ -726,6 +717,8 @@ theorem exists_list_transvec_mul_diagonal_mul_list_transvec (M : Matrix n n 𝕜
         ((L'.map toMatrix).prod * (L'.reverse.map (toMatrix ∘ TransvectionStruct.inv)).prod)
     by simpa [← h, Matrix.mul_assoc]
   rw [reverse_inv_prod_mul_prod, prod_mul_reverse_inv_prod, Matrix.one_mul, Matrix.mul_one]
+
+end Field
 
 end Pivot
 
