@@ -10,7 +10,6 @@ public import Mathlib.Algebra.Order.Monoid.Submonoid
 public import Mathlib.Algebra.Order.Nonneg.Module
 public import Mathlib.Geometry.Convex.Cone.Basic
 
-
 /-!
 # Pointed cones
 
@@ -48,7 +47,7 @@ variable [Semiring R] [PartialOrder R] [IsOrderedRing R] [AddCommMonoid E] [Modu
 
 instance : Coe (Submodule R E) (PointedCone R E) := ⟨ofSubmodule⟩
 
-@[simp] lemma coe_ofSubmodule (S : Submodule R E) : (ofSubmodule S : Set E) = S := rfl
+lemma coe_ofSubmodule (S : Submodule R E) : (ofSubmodule S : Set E) = S := rfl
 
 lemma mem_ofSubmodule_iff {S : Submodule R E} {x : E} : x ∈ (S : PointedCone R E) ↔ x ∈ S := .rfl
 
@@ -112,6 +111,10 @@ instance : Coe (PointedCone R E) (ConvexCone R E) where
 
 theorem toConvexCone_injective : Injective ((↑) : PointedCone R E → ConvexCone R E) :=
   fun _ _ => by simp [toConvexCone]
+
+@[simp, norm_cast]
+theorem toConvexCone_inj : (C₁ : ConvexCone R E) = C₂ ↔ C₁ = C₂ :=
+  toConvexCone_injective.eq_iff
 
 @[simp]
 theorem pointed_toConvexCone (C : PointedCone R E) : (C : ConvexCone R E).Pointed := by

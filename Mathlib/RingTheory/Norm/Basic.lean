@@ -6,7 +6,8 @@ Authors: Anne Baanen
 module
 
 public import Mathlib.FieldTheory.PrimitiveElement
-public import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
+
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
 
 /-!
 # Norm for (finite) ring extensions
@@ -35,7 +36,6 @@ See also `Algebra.trace`, which is defined similarly as the trace of
 -/
 
 public section
-
 
 universe u v w
 
