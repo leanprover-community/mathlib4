@@ -515,8 +515,8 @@ theorem ofSubtype_injective : Function.Injective (ofSubtype : Perm (Subtype p) �
 
 @[simp]
 theorem subtypePerm_ofSubtype (f : Perm (Subtype p)) :
-    subtypePerm (ofSubtype f) (ofSubtype_apply_mem_iff_mem f) = f :=
-  Equiv.ext fun x => Subtype.coe_injective (ofSubtype_apply_coe f x)
+    f.ofSubtype.subtypePerm f.ofSubtype_apply_mem_iff_mem = f :=
+  Equiv.ext fun x => Subtype.coe_injective (f.ofSubtype_apply_coe x)
 
 theorem ofSubtype_subtypePerm_of_mem {p : α → Prop} [DecidablePred p]
     {g : Perm α} (hg : ∀ (x : α), p (g x) ↔ p x)
@@ -551,6 +551,316 @@ theorem subtypeEquivSubtypePerm_apply_of_not_mem (f : Perm (Subtype p)) (h : ¬p
   f.ofSubtype_apply_of_not_mem h
 
 end Subtype
+
+section IsSwapOf
+
+/-- `f.IsSwapOf x y` states that `f` is the transposition exchanging `x` and `y`: the two are
+distinct, `f` swaps them, and `f` fixes every other element. -/
+def IsSwapOf (f : Perm α) (x y : α) : Prop :=
+  x ≠ y ∧ f x = y ∧ f y = x ∧ ∀ {z}, z ≠ x → z ≠ y → f z = z
+
+variable {f g : Perm α} {x y : α}
+
+theorem isSwapOf_def : f.IsSwapOf x y ↔
+    x ≠ y ∧ f x = y ∧ f y = x ∧ ∀ {z}, z ≠ x → z ≠ y → f z = z := Iff.rfl
+
+/-- A permutation fixing everything outside `{x, y}` is either the identity or the swap of `x`
+and `y`. -/
+theorem eq_one_or_isSwapOf (h : ∀ {z}, z ≠ x → z ≠ y → f z = z) : f = 1 ∨ f.IsSwapOf x y :=
+  (f.injective.eq_id_or_swap_of_apply_eq_of_ne_of_ne h).imp
+    (DFunLike.coe_injective ·) fun ⟨hxy, hx, hy⟩ => ⟨hxy, hx, hy, h⟩
+
+theorem isSwapOf_of_apply_ne_self_of_ne_one (h : ∀ {z}, z ≠ x → z ≠ y → f z = z) (hx : f ≠ 1) :
+    f.IsSwapOf x y := (eq_one_or_isSwapOf h).resolve_left hx
+
+theorem isSwapOf_of_apply_ne_self_left (h : ∀ {z}, z ≠ x → z ≠ y → f z = z) (hx : f x ≠ x) :
+    f.IsSwapOf x y := isSwapOf_of_apply_ne_self_of_ne_one h <| (Equiv.congr_fun · x).mt hx
+
+theorem isSwapOf_of_apply_ne_self_right (h : ∀ {z}, z ≠ x → z ≠ y → f z = z) (hy : f y ≠ y) :
+    f.IsSwapOf x y := isSwapOf_of_apply_ne_self_of_ne_one h <| (Equiv.congr_fun · y).mt hy
+
+theorem isSwapOf_iff_apply_ne_self_iff_eq_or_eq :
+    f.IsSwapOf x y ↔ ∀ z, f z ≠ z ↔ z = x ∨ z = y := by
+  grind [IsSwapOf, isSwapOf_of_apply_ne_self_left]
+
+theorem isSwapOf_iff_apply_eq_iff_ne_and_ne :
+    f.IsSwapOf x y ↔ ∀ z, f z = z ↔ z ≠ x ∧ z ≠ y := by
+  grind [IsSwapOf, isSwapOf_of_apply_ne_self_left]
+
+namespace IsSwapOf
+
+theorem congr {f' x' y'} (h : f.IsSwapOf x y) (hf : f = f') (hx : x = x') (hy : y = y') :
+    f'.IsSwapOf x' y' := hf ▸ hx ▸ hy ▸ h
+
+@[grind →] theorem ne (h : f.IsSwapOf x y) : x ≠ y := h.left
+@[grind →] theorem apply_left (h : f.IsSwapOf x y) : f x = y := h.right.left
+@[grind →] theorem apply_right (h : f.IsSwapOf x y) : f y = x := h.right.right.left
+
+@[grind =>] theorem apply_of_ne_of_ne (h : f.IsSwapOf x y) {z : α} :
+    z ≠ x → z ≠ y → f z = z := h.right.right.right
+
+@[grind =>] protected theorem symm (h : f.IsSwapOf x y) : f.IsSwapOf y x :=
+  ⟨h.ne.symm, h.apply_right, h.apply_left, flip h.apply_of_ne_of_ne⟩
+
+theorem comm : f.IsSwapOf x y ↔ f.IsSwapOf y x := ⟨IsSwapOf.symm, IsSwapOf.symm⟩
+
+instance {f : Perm α} : Std.Symm f.IsSwapOf := ⟨@IsSwapOf.symm α f⟩
+
+@[simp] theorem not_isSwapOf_self : ¬ f.IsSwapOf x x := fun h => h.ne rfl
+
+@[grind =>]
+theorem apply_eq_left_iff (h : f.IsSwapOf x y) {z : α} : f z = x ↔ z = y := by
+  rcases eq_or_ne z x with rfl | hzx <;> grind
+
+@[grind =>]
+theorem apply_eq_right_iff (h : f.IsSwapOf x y) {z : α} : f z = y ↔ z = x := by
+  rcases eq_or_ne z y with rfl | hzy <;> grind
+
+theorem apply_eq_self_iff (h : f.IsSwapOf x y) {z : α} : f z = z ↔ z ≠ x ∧ z ≠ y := by grind
+
+theorem apply_eq (h : f.IsSwapOf x y) {z w : α} : f z = w ↔
+    (z = x ∧ w = y) ∨ (z = y ∧ w = x) ∨
+    (z ≠ x ∧ z ≠ y ∧ z = w) := by grind
+
+theorem apply_ne_self_iff (h : f.IsSwapOf x y) {z : α} : f z ≠ z ↔ z = x ∨ z = y := by grind
+
+@[simp] theorem apply_apply (h : f.IsSwapOf x y) {z : α} : f (f z) = z := by grind
+
+theorem involutive (h : f.IsSwapOf x y) : Function.Involutive f := fun _ => h.apply_apply
+
+theorem mul_self (h : f.IsSwapOf x y) : f * f = 1 := Equiv.ext fun _ => h.apply_apply
+
+theorem pow_two_eq_one (h : f.IsSwapOf x y) : f ^ 2 = 1 := (pow_two f).trans h.mul_self
+
+theorem inv_eq (h : f.IsSwapOf x y) : f⁻¹ = f := inv_eq_of_mul_eq_one_right h.mul_self
+
+theorem inv (h : f.IsSwapOf x y) : f⁻¹.IsSwapOf x y := h.inv_eq ▸ h
+
+@[grind →] theorem ne_one (h : f.IsSwapOf x y) : f ≠ 1 := by
+  rintro rfl; exact h.ne (by simpa using h.apply_left)
+
+@[grind →]
+theorem mul_apply_self (hf : f.IsSwapOf x (g x)) : (f * g) x = x := hf.apply_right
+
+@[grind →]
+theorem mul_apply_of_apply_eq (hf : f.IsSwapOf x (g x)) {z : α} (hz : g z = x) :
+    (f * g) z = g x := hz ▸ hf.apply_left
+
+@[grind →]
+theorem mul_apply_of_ne (hf : f.IsSwapOf x (g x)) {z : α} (h1 : g z ≠ x) (h2 : z ≠ x) :
+    (f * g) z = g z := hf.apply_of_ne_of_ne h1 (g.injective.ne h2)
+
+@[grind →]
+theorem eq_iff {c d : α} (hf : f.IsSwapOf x y) (hg : g.IsSwapOf c d) :
+    f = g ↔ x = c ∧ y = d ∨ x = d ∧ y = c := by grind
+
+theorem eq_pair {c d : α} (h : f.IsSwapOf x y) (h' : f.IsSwapOf c d) :
+    x = c ∧ y = d ∨ x = d ∧ y = c := by grind
+
+theorem unique (hf : f.IsSwapOf x y) (hg : g.IsSwapOf x y) : f = g := by grind
+
+/-- Transport a swap along an injective map `ι` that intertwines `f` with `g` and fixes everything
+off its range. -/
+theorem map {β : Type*} {ι : α → β} (hι : ι.Injective) {g : Perm β}
+    (hg : ∀ z, g (ι z) = ι (f z)) (hfix : ∀ z ∉ Set.range ι, g z = z)
+    (h : f.IsSwapOf x y) : g.IsSwapOf (ι x) (ι y) := by
+  refine ⟨hι.ne h.ne, by rw [hg, h.apply_left], by rw [hg, h.apply_right],
+    fun {z} hzx hzy => by_cases (fun hz => ?_) (hfix z)⟩
+  obtain ⟨w, rfl⟩ := hz
+  exact (hg w).trans (congrArg ι (h.apply_of_ne_of_ne ((congrArg ι).mt hzx) ((congrArg ι).mt hzy)))
+
+theorem map_of_bijective {β : Type*} {ι : α → β} (hι : ι.Bijective) {g : Perm β}
+    (hg : ∀ z, g (ι z) = ι (f z)) (h : f.IsSwapOf x y) : g.IsSwapOf (ι x) (ι y) :=
+  h.map hι.injective hg (fun b hz => (hz (hι.surjective b)).elim)
+
+theorem map_of_equiv {β : Type*} {ι : α ≃ β} {g : Perm β}
+    (hg : ∀ z, g (ι z) = ι (f z)) (h : f.IsSwapOf x y) : g.IsSwapOf (ι x) (ι y) :=
+  h.map_of_bijective ι.bijective hg
+
+/-- Pull a swap back along an injective map `ι`  that intertwines `f` with `g`. -/
+theorem of_map {β : Type*} {ι : α → β} (hι : ι.Injective) {g : Perm β}
+    (hg : ∀ z, g (ι z) = ι (f z)) (h : g.IsSwapOf (ι x) (ι y)) : f.IsSwapOf x y :=
+  ⟨fun e => h.ne (congrArg ι e), hι ((hg x).symm.trans h.apply_left),
+    hι ((hg y).symm.trans h.apply_right), fun {z} hzx hzy => hι ((hg z).symm.trans
+      (h.apply_of_ne_of_ne (fun e => hzx (hι e)) (fun e => hzy (hι e))))⟩
+
+theorem conj (σ : Perm α) (h : g.IsSwapOf x y) :
+    (σ * g * σ⁻¹).IsSwapOf (σ x) (σ y) :=
+  h.map_of_equiv (by simp)
+
+theorem mul_mul {z : α} (hg : g.IsSwapOf y z) (hf : f.IsSwapOf x y) (hxz : x ≠ z) :
+    (g * f * g).IsSwapOf z x :=
+  (hf.conj g).symm.congr (by rw [hg.inv_eq]) hg.apply_left (hg.apply_of_ne_of_ne hf.ne hxz)
+
+@[grind =>]
+theorem commute_iff {c d : α} (hf : f.IsSwapOf x y) (hg : g.IsSwapOf c d) :
+    Commute f g ↔ x ≠ c ∧ x ≠ d ∧ y ≠ c ∧ y ≠ d ∨ x = c ∧ y = d ∨ x = d ∧ y = c := by
+  rw [commute_iff_eq, ← mul_inv_eq_iff_eq_mul]
+  grind [hg.conj f]
+
+theorem ofSubtype_coe {p : α → Prop} [DecidablePred p] {x y : Subtype p}
+    {f : Perm (Subtype p)} (h : f.IsSwapOf x y) : f.ofSubtype.IsSwapOf ↑x ↑y :=
+  h.map Subtype.val_injective f.ofSubtype_apply_coe
+    (fun _ hy => f.ofSubtype_apply_of_not_mem (by simpa using hy))
+
+theorem ofSubtype_mem_left {p : α → Prop} [DecidablePred p]
+    {f : Perm (Subtype p)} (h : f.ofSubtype.IsSwapOf x y) : p x := by
+  by_contra hpx; exact h.ne ((f.ofSubtype_apply_of_not_mem hpx).symm.trans h.apply_left)
+
+theorem ofSubtype_mem_right {p : α → Prop} [DecidablePred p]
+    {f : Perm (Subtype p)} (h : f.ofSubtype.IsSwapOf x y) : p y := by
+  by_contra hpy; exact h.ne.symm ((f.ofSubtype_apply_of_not_mem hpy).symm.trans h.apply_right)
+
+theorem of_ofSubtype {p : α → Prop} [DecidablePred p]
+    {f : Perm (Subtype p)} (h : f.ofSubtype.IsSwapOf x y) :
+    f.IsSwapOf ⟨x, h.ofSubtype_mem_left⟩ ⟨y, h.ofSubtype_mem_right⟩ :=
+  h.of_map Subtype.val_injective f.ofSubtype_apply_coe
+
+section DecidableEq
+
+variable [DecidableEq α]
+
+theorem eq_swap (h : f.IsSwapOf x y) : f = Equiv.swap x y := by grind
+
+theorem apply_def (h : f.IsSwapOf x y) (z : α) :
+    f z = if z = x then y else if z = y then x else z := by
+  rw [h.eq_swap, swap_apply_def]
+
+theorem mul_apply_of_swap_apply (hf : f.IsSwapOf x (g x)) (z : α) :
+    (f * g) z = if g z = x then g x else if z = x then x else g z := by grind
+
+end DecidableEq
+
+end IsSwapOf
+
+@[simp] theorem isSwapOf_inv_iff : f⁻¹.IsSwapOf x y ↔ f.IsSwapOf x y :=
+  ⟨fun h => inv_inv f ▸ h.inv, IsSwapOf.inv⟩
+
+@[simp]
+theorem isSwapOf_conj_iff (σ : Perm α) :
+    (σ * g * σ⁻¹).IsSwapOf x y ↔ g.IsSwapOf (σ⁻¹ x) (σ⁻¹ y) :=
+  ⟨fun h => h.map_of_equiv (by simp), fun h => by simpa using h.conj σ⟩
+
+alias ⟨IsSwapOf.of_conj, _⟩ := isSwapOf_conj_iff
+
+@[simp]
+theorem isSwapOf_inv_conj_iff (σ : Perm α) :
+    (σ⁻¹ * g * σ).IsSwapOf x y ↔ g.IsSwapOf (σ x) (σ y) := by simpa using isSwapOf_conj_iff σ⁻¹
+
+alias ⟨IsSwapOf.of_inv_conj, _⟩ := isSwapOf_inv_conj_iff
+
+@[simp]
+theorem isSwapOf_ofSubtype_coe_iff {p : α → Prop} [DecidablePred p] {x y : Subtype p}
+    {f : Perm (Subtype p)} : f.ofSubtype.IsSwapOf ↑x ↑y ↔ f.IsSwapOf x y :=
+  ⟨IsSwapOf.of_ofSubtype, IsSwapOf.ofSubtype_coe⟩
+
+section DecidableEq
+
+variable [DecidableEq α]
+
+theorem isSwapOf_swap (hxy : x ≠ y) : (Equiv.swap x y).IsSwapOf x y :=
+  ⟨hxy, swap_apply_left x y, swap_apply_right x y, swap_apply_of_ne_of_ne⟩
+
+theorem isSwapOf_swap_apply (h : g x ≠ x) : (swap x (g x)).IsSwapOf x (g x) :=
+  isSwapOf_swap h.symm
+
+theorem isSwapOf_iff_eq_swap : f.IsSwapOf x y ↔ x ≠ y ∧ f = Equiv.swap x y :=
+  ⟨fun h => ⟨h.ne, h.eq_swap⟩, fun ⟨hxy, hf⟩ => hf ▸ isSwapOf_swap hxy⟩
+
+theorem isSwapOf_iff_eq_swap_of_ne (hxy : x ≠ y) : f.IsSwapOf x y ↔ f = Equiv.swap x y := by
+  simp [isSwapOf_iff_eq_swap, hxy]
+
+theorem eq_swap_iff : f = Equiv.swap x y ↔ x = y ∧ f = 1 ∨ x ≠ y ∧ f.IsSwapOf x y := by
+  rw [isSwapOf_iff_eq_swap, and_self_left]
+  rcases eq_or_ne x y with (rfl | hxy) <;> [simp [one_def]; simp [hxy]]
+
+end DecidableEq
+
+end IsSwapOf
+
+section IsSwap
+
+variable {f : Perm α}
+
+/-- `f.IsSwap` states that `f` is a transposition: `f.IsSwapOf x y` for some `x` and `y`. -/
+def IsSwap (f : Perm α) : Prop := ∃ x y, f.IsSwapOf x y
+
+@[grind =] theorem isSwap_def : f.IsSwap ↔ ∃ x y, f.IsSwapOf x y := Iff.rfl
+
+theorem IsSwapOf.isSwap {x y : α} (h : f.IsSwapOf x y) : f.IsSwap := ⟨x, y, h⟩
+
+namespace IsSwap
+
+theorem congr {f'} (hf : f = f') (h : f.IsSwap) : f'.IsSwap := hf ▸ h
+
+@[grind →] theorem ne_one (h : f.IsSwap) : f ≠ 1 := let ⟨_, _, h⟩ := h; h.ne_one
+
+theorem involutive (h : f.IsSwap) : Function.Involutive f := let ⟨_, _, h⟩ := h; h.involutive
+
+theorem mul_self (h : f.IsSwap) : f * f = 1 := let ⟨_, _, h⟩ := h; h.mul_self
+
+theorem pow_two_eq_one (h : f.IsSwap) : f ^ 2 = 1 := (pow_two f).trans h.mul_self
+
+theorem inv_eq (h : f.IsSwap) : f⁻¹ = f := let ⟨_, _, h⟩ := h; h.inv_eq
+
+theorem inv (h : f.IsSwap) : f⁻¹.IsSwap := h.inv_eq ▸ h
+
+theorem conj (σ : Perm α) (h : f.IsSwap) : (σ * f * σ⁻¹).IsSwap :=
+  let ⟨_, _, h⟩ := h; (h.conj σ).isSwap
+
+theorem ofSubtype {p : α → Prop} [DecidablePred p] {f : Perm (Subtype p)}
+    (h : f.IsSwap) : f.ofSubtype.IsSwap :=
+  let ⟨_, _, h⟩ := h; h.ofSubtype_coe.isSwap
+
+@[deprecated (since := "2026-12-01")] alias of_subtype_isSwap := ofSubtype
+
+theorem of_ofSubtype {p : α → Prop} [DecidablePred p] {f : Perm (Subtype p)}
+    (h : f.ofSubtype.IsSwap) : f.IsSwap :=
+  let ⟨_, _, h⟩ := h; h.of_ofSubtype.isSwap
+
+end IsSwap
+
+@[simp] theorem isSwap_inv_iff : f⁻¹.IsSwap ↔ f.IsSwap :=
+  ⟨IsSwap.inv, IsSwap.inv⟩
+
+@[simp]
+theorem isSwap_conj_iff (σ : Perm α) : (σ * f * σ⁻¹).IsSwap ↔ f.IsSwap :=
+  ⟨fun ⟨_, _, h⟩ => h.of_conj.isSwap, IsSwap.conj σ⟩
+
+alias ⟨IsSwap.of_conj, _⟩ := isSwap_conj_iff
+
+@[simp]
+theorem isSwap_inv_conj_iff (σ : Perm α) : (σ⁻¹ * f * σ).IsSwap ↔ f.IsSwap := by
+  simpa using isSwap_conj_iff σ⁻¹
+
+alias ⟨IsSwap.of_inv_conj, _⟩ := isSwap_inv_conj_iff
+
+@[simp] theorem isSwap_ofSubtype_iff {p : α → Prop} [DecidablePred p] (f : Perm (Subtype p)) :
+    f.ofSubtype.IsSwap ↔ f.IsSwap :=
+  ⟨IsSwap.of_ofSubtype, IsSwap.ofSubtype⟩
+
+section DecidableEq
+
+variable [DecidableEq α]
+
+theorem isSwap_swap {x y : α} (hxy : x ≠ y) : (swap x y).IsSwap := (isSwapOf_swap hxy).isSwap
+
+theorem isSwap_iff_exists_swap : f.IsSwap ↔ ∃ x y, x ≠ y ∧ f = swap x y := by
+  simp [IsSwap, isSwapOf_iff_eq_swap]
+
+@[simp]
+theorem ofSubtype_swap_eq {p : α → Prop} [DecidablePred p] (x y : Subtype p) :
+    (swap x y).ofSubtype = swap ↑x ↑y := by
+  grind [ofSubtype_apply_of_mem, ofSubtype_apply_of_not_mem]
+
+theorem ne_and_ne_of_swap_mul_apply_ne_self {x y : α} (hy : (swap x (f x) * f) y ≠ y) :
+    f y ≠ y ∧ y ≠ x := by
+  simp only [swap_apply_def, mul_apply, f.injective.eq_iff] at *
+  grind
+
+end DecidableEq
+
+end IsSwap
 
 end Perm
 
@@ -618,34 +928,6 @@ theorem swap_mul_swap_mul_swap {x y z : α} (hxy : x ≠ y) (hxz : x ≠ z) :
   rw [← swap_apply_apply, swap_apply_left, swap_apply_of_ne_of_ne hxy hxz, swap_comm]
 
 end Swap
-
-namespace Perm
-
-variable [DecidableEq α]
-
-/-- `f.IsSwap` indicates that the permutation `f` is a transposition of two elements. -/
-def IsSwap (f : Perm α) : Prop :=
-  ∃ x y, x ≠ y ∧ f = swap x y
-
-@[simp]
-theorem ofSubtype_swap_eq {p : α → Prop} [DecidablePred p] (x y : Subtype p) :
-    ofSubtype (Equiv.swap x y) = Equiv.swap ↑x ↑y := by
-  grind [ofSubtype_apply_of_mem, ofSubtype_apply_of_not_mem]
-
-theorem IsSwap.of_subtype_isSwap {p : α → Prop} [DecidablePred p] {f : Perm (Subtype p)}
-    (h : f.IsSwap) : (ofSubtype f).IsSwap :=
-  let ⟨⟨x, hx⟩, ⟨y, hy⟩, hxy⟩ := h
-  ⟨x, y, by
-    simp only [Ne, Subtype.ext_iff] at hxy
-    exact hxy.1, by
-    rw [hxy.2, ofSubtype_swap_eq]⟩
-
-theorem ne_and_ne_of_swap_mul_apply_ne_self {f : Perm α} {x y : α} (hy : (swap x (f x) * f) y ≠ y) :
-    f y ≠ y ∧ y ≠ x := by
-  simp only [swap_apply_def, mul_apply, f.injective.eq_iff] at *
-  grind
-
-end Perm
 
 section Group
 variable [Group α] (a b : α)
