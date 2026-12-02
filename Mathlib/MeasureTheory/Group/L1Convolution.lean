@@ -30,6 +30,8 @@ convolution `(f * g)(x) = ∫ f(y) g(-y + x) dμ(y)`, commutative if `G` is.
   convolution.
 * `MeasureTheory.L1Conv.coeFn_mul_of_hasCompactSupport`: on continuous functions with compact
   support, the product is `MeasureTheory.convolution`.
+* `MeasureTheory.L1Conv.coeFn_mul`: if `G` is second countable, the product is
+  `MeasureTheory.convolution` almost everywhere.
 * `MeasureTheory.L1Conv.instNonUnitalNormedCommRing`: `L¹(G)` is commutative if `G` is.
 
 ## Implementation notes
@@ -397,6 +399,35 @@ theorem coeFn_mul_of_hasCompactSupport {f g : G → 𝕜} (hf : Continuous f)
         with x hx hx'
       rw [hx, Equiv.symm_apply_apply, vadd_eq_add, hx', neg_add_eq_sub]
     _ = ∫ x in s, ∫ y, k x y ∂μ ∂μ := (integral_integral_swap_of_hasCompactSupport hk hk').symm
+
+omit [μ.Regular] in
+/-- If `G` is second countable, the product is `MeasureTheory.convolution` almost everywhere. -/
+theorem coeFn_mul [SecondCountableTopology G] (f g : L1Conv 𝕜 μ) :
+    (f * g : L1Conv 𝕜 μ) =ᵐ[μ] f ⋆[.mul 𝕜 𝕜, μ] g := by
+  have hf := L1.integrable_coeFn (ofConv f)
+  have hg := L1.integrable_coeFn (ofConv g)
+  let k (x y : G) : 𝕜 := f y * g (x - y)
+  -- Compare the integrals over sets of finite measure, using Fubini for `k`.
+  refine Integrable.ae_eq_of_forall_setIntegral_eq _ _ (L1.integrable_coeFn _)
+    (hf.integrable_convolution _ hg) fun s hs hμs ↦ ?_
+  have hk : Integrable (Function.uncurry k) ((μ.restrict s).prod μ) := by
+    rw [Measure.restrict_prod_eq_prod_univ]
+    exact (hf.convolution_integrand (.mul 𝕜 𝕜) hg).restrict
+  have : Fact (μ s < ∞) := ⟨hμs⟩
+  let T : Lp 𝕜 1 μ →L[𝕜] 𝕜 := (L1.integralCLM' 𝕜).comp (LpToLpRestrictCLM G 𝕜 𝕜 μ 1 s)
+  have hT (h : Lp 𝕜 1 μ) : T h = ∫ x in s, h x ∂μ := by
+    rw [ContinuousLinearMap.comp_apply, ← L1.integral_eq', L1.integral_eq_integral,
+      integral_congr_ae (LpToLpRestrictCLM_coeFn 𝕜 s h)]
+  calc ∫ x in s, (f * g : L1Conv 𝕜 μ) x ∂μ
+    _ = ∫ y, T (f y • (DomAddAct.mk (-y) +ᵥ ofConv g)) ∂μ := by
+      rw [← hT, ofConv_mul, T.integral_comp_comm (L1.integrable_smul_translate _ _)]
+    _ = ∫ y, ∫ x in s, k x y ∂μ ∂μ := by
+      congr 1 with y
+      rw [map_smul, hT, smul_eq_mul, ← integral_const_mul]
+      refine integral_congr_ae (ae_restrict_of_ae ?_)
+      filter_upwards [DomAddAct.vadd_Lp_ae_eq (DomAddAct.mk (-y)) (ofConv g)] with x hx
+      rw [hx, Equiv.symm_apply_apply, vadd_eq_add, neg_add_eq_sub]
+    _ = ∫ x in s, ∫ y, k x y ∂μ ∂μ := (integral_integral_swap hk).symm
 
 protected theorem mul_comm (f g : L1Conv 𝕜 μ) : f * g = g * f := by
   obtain ⟨f⟩ := f
