@@ -14,7 +14,6 @@ public import Mathlib.Order.Filter.NAry
 
 import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Algebra.Order.Group.OrderIso
-import Mathlib.Data.Finset.Attr
 import Mathlib.Order.Filter.Ultrafilter.Defs
 
 /-!
@@ -66,7 +65,6 @@ filter multiplication, filter addition, pointwise addition, pointwise multiplica
 
 @[expose] public section
 
-
 open Function Set Filter Pointwise
 
 variable {F α β γ : Type*}
@@ -74,7 +72,6 @@ variable {F α β γ : Type*}
 namespace Filter
 
 /-! ### `0`/`1` as filters -/
-
 
 section One
 
@@ -167,7 +164,6 @@ end One
 
 /-! ### Filter negation/inversion -/
 
-
 section Inv
 
 variable [Inv α] {f g : Filter α} {s : Set α} {a : α}
@@ -257,6 +253,18 @@ theorem inv_le_iff_le_inv : f⁻¹ ≤ g ↔ f ≤ g⁻¹ := by rw [← Filter.i
 @[to_additive (attr := simp)]
 theorem inv_le_self : f⁻¹ ≤ f ↔ f⁻¹ = f :=
   ⟨fun h => h.antisymm <| inv_le_iff_le_inv.1 h, Eq.le⟩
+
+@[simp]
+theorem tendsto_comp_inv_filter_inv_iff
+    {m : α → β} {f₁ : Filter α} {f₂ : Filter β} :
+    Tendsto (fun x ↦ m x⁻¹) f₁⁻¹ f₂ ↔ Tendsto m f₁ f₂ := by
+  change Tendsto (m ∘ Inv.inv) f₁⁻¹ f₂ ↔ Tendsto m f₁ f₂
+  simp [tendsto_def, mem_inv, preimage_comp]
+
+theorem tendsto_filter_inv_iff
+    {m : α → β} {f₁ : Filter α} {f₂ : Filter β} :
+    Tendsto m f₁⁻¹ f₂ ↔ Tendsto (fun x ↦ m x⁻¹) f₁ f₂ := by
+  simpa using (tendsto_comp_inv_filter_inv_iff (f₁ := f₁⁻¹)).symm
 
 end InvolutiveInv
 
@@ -784,7 +792,6 @@ end GroupWithZero
 
 /-! ### Scalar addition/multiplication of filters -/
 
-
 section SMul
 
 variable [SMul α β] {f f₁ f₂ : Filter α} {g g₁ g₂ h : Filter β} {s : Set α} {t : Set β} {a : α}
@@ -887,7 +894,6 @@ end SMul
 
 /-! ### Scalar division of filters -/
 
-
 section SDiv
 
 variable [SDiv α β] {f f₁ f₂ g g₁ g₂ : Filter β} {h : Filter α} {s t : Set β} {a b : β}
@@ -977,7 +983,6 @@ theorem le_sdiv_iff : h ≤ f /ₛ g ↔ ∀ ⦃s⦄, s ∈ f → ∀ ⦃t⦄, t
 end SDiv
 
 /-! ### Translation/scaling of filters -/
-
 
 section SMul
 
