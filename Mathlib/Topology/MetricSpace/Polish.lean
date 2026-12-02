@@ -5,10 +5,11 @@ Authors: Sébastien Gouëzel, Justin Palumbo
 -/
 module
 
-public import Mathlib.Topology.GDelta.Basic
 public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.Metrizable.CompletelyMetrizable
 public import Mathlib.Topology.Sets.Opens
+
+import Mathlib.Topology.GDelta.Basic
 
 /-!
 # Polish spaces
@@ -53,7 +54,6 @@ open scoped Uniformity
 variable {α : Type*} {β : Type*}
 
 /-! ### Basic properties of Polish spaces -/
-
 
 /-- A Polish space is a topological space with second countable topology, that can be endowed
 with a metric for which it is complete.

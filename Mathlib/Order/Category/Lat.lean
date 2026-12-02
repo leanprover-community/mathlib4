@@ -88,13 +88,10 @@ initialize_simps_projections Hom (hom' → hom)
 The results below duplicate the `ConcreteCategory` simp lemmas, but we can keep them for `dsimp`.
 -/
 
-@[simp]
 lemma coe_id {X : Lat} : (𝟙 X : X → X) = id := rfl
 
-@[simp]
 lemma coe_comp {X Y Z : Lat} {f : X ⟶ Y} {g : Y ⟶ Z} : (f ≫ g : X → Z) = g ∘ f := rfl
 
-@[simp]
 lemma forget_map {X Y : Lat} (f : X ⟶ Y) :
     (forget Lat).map f = (f : _ → _) := rfl
 
@@ -157,8 +154,8 @@ instance hasForgetToPartOrd : HasForget₂ Lat PartOrd where
 /-- Constructs an isomorphism of lattices from an order isomorphism between them. -/
 @[simps]
 def Iso.mk {α β : Lat.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toLatticeHom
+  inv := ofHom e.symm.toLatticeHom
 
 /-- `OrderDual` as a functor. -/
 @[simps map]

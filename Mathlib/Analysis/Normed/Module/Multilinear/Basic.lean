@@ -6,9 +6,10 @@ Authors: Sébastien Gouëzel, Sophie Morel, Yury Kudryashov
 module
 
 public import Mathlib.Analysis.Normed.Operator.Bilinear
-public import Mathlib.Data.Fintype.CardEmbedding
 public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 public import Mathlib.Topology.Algebra.Module.Multilinear.Topology
+
+import Mathlib.Data.Fintype.CardEmbedding
 
 /-!
 # Operator norm on the space of continuous multilinear maps
@@ -1057,7 +1058,6 @@ theorem norm_compContinuous_linearIsometryEquiv (g : ContinuousMultilinearMap �
   apply (g.compContinuousLinearMap fun i =>
     (f i : E i →L[𝕜] E₁ i)).norm_compContinuous_linearIsometry_le
       fun i => (f i).symm.toLinearIsometry
-
 
 variable (G) in
 theorem norm_compContinuousLinearMapL_le (f : ∀ i, E i →L[𝕜] E₁ i) :
