@@ -7960,7 +7960,6 @@ public import Mathlib.Tactic.Substs
 public import Mathlib.Tactic.SuccessIfFailWithMsg
 public import Mathlib.Tactic.SudoSetOption
 public import Mathlib.Tactic.SuppressCompilation
-public import Mathlib.Tactic.SwapVar
 public import Mathlib.Tactic.TFAE
 public import Mathlib.Tactic.TacticAnalysis
 public import Mathlib.Tactic.TacticAnalysis.Declarations
