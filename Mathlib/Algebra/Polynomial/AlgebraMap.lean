@@ -98,7 +98,7 @@ implementation detail, but it can be useful to transfer results from `Finsupp` t
 @[deprecated "Now a tautology" (since := "2026-07-18"), simps! -isSimp apply symm_apply]
 def toFinsuppIsoAlg : R[X] ≃ₐ[R] R[ℕ] :=
   { toFinsuppIso R with
-    commutes' := fun _ => rfl }
+    map_smul' _ _ := rfl }
 
 attribute [deprecated "Now a tautology" (since := "2026-07-18")]
   toFinsuppIsoAlg_apply toFinsuppIsoAlg_symm_apply
@@ -598,7 +598,6 @@ lemma X_pow_smul_rTensor_monomial [CommSemiring S] [Algebra R S] {N : Type*}
   | tmul s n =>
     simp only [rTensor_tmul, coe_restrictScalars, monomial_zero_left]
     rw [smul_tmul', smul_eq_mul, mul_comm, C_mul_X_pow_eq_monomial]
-
 
 end CommSemiring
 
