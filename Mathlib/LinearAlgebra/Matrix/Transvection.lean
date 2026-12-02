@@ -379,7 +379,7 @@ theorem listTransvecCol_mul_last_row_drop (i : Fin r ⊕ Unit) {k : ℕ} (hk : k
   | of_succ n hn IH =>
     have hn' : n < (listTransvecCol M).length := by simpa [listTransvecCol] using hn
     rw [List.drop_eq_getElem_cons hn']
-    simpa [listTransvecCol_getElem, Matrix.mul_assoc] using IH
+    simpa [listTransvecCol_getElem, Matrix.mul_assoc]
   | self =>
     simp only [length_listTransvecCol, le_refl, List.drop_eq_nil_of_le, List.prod_nil,
       Matrix.one_mul]
