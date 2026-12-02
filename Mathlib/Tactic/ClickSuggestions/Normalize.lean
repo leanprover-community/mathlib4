@@ -72,7 +72,7 @@ section Cast
 
 /-- The entry for `norm_cast` in `#click_suggestions`. -/
 public def normCast : NormTactic where
-  run e := return (← Lean.Elab.Tactic.NormCast.derive e).1
+  run e := return (← Lean.Elab.Tactic.NormCast.derive e).expr
   tacStx loc? := `(tactic| norm_cast $[$loc?]?)
   convStx := `(conv| norm_cast)
 
