@@ -133,6 +133,14 @@ for technical reasons, see note [Design choices about smooth algebraic structure
 theorem topologicalGroup_of_lieGroup : IsTopologicalGroup G :=
   { continuousMul_of_contMDiffMul I n with continuous_inv := (contMDiff_inv I n).continuous }
 
+include I n in
+/-- A Lie group is Hausdorff. -/
+@[to_additive /-- An additive Lie group is Hausdorff. -/]
+theorem ModelWithCorners.t2Space_of_lieGroup : T2Space G := by
+  have : T1Space G := I.t1Space G
+  have : IsTopologicalGroup G := topologicalGroup_of_lieGroup I n
+  infer_instance
+
 end
 
 @[to_additive]
