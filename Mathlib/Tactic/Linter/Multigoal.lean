@@ -108,24 +108,14 @@ abbrev exclusions : Std.HashSet SyntaxNodeKind := .ofArray #[
 /-- The `SyntaxNodeKind`s in `ignoreBranch` correspond to tactics that disable the linter from
 their first application until the corresponding proof branch is closed.
 Reasons for ignoring these tactics include
-* the tactics are *intended* to act on multiple goals, e.g. `repeat`, `any_goals`, `all_goals`, ...
+* the tactics are *intended* to act on multiple goals, e.g. `repeat`
 
 There is some overlap in scope between `exclusions` and `ignoreBranch`.
 -/
 abbrev ignoreBranch : Std.HashSet SyntaxNodeKind := .ofArray #[
-    ``Lean.Parser.Tactic.first,
     ``Lean.Parser.Tactic.tacticRepeat_,
-    ``Lean.Parser.Tactic.repeat',
     ``Lean.Parser.Tactic.tacticIterate____,
-    ``Lean.Parser.Tactic.anyGoals,
-    ``Lean.Parser.Tactic.allGoals,
-    ``Lean.Parser.Tactic.failIfSuccess,
-    ``Lean.Parser.Tactic.Grind.anyGoals,
-    ``Lean.Parser.Tactic.Grind.allGoals,
-    ``Lean.Parser.Tactic.Grind.first,
-    ``Lean.Parser.Tactic.Grind.failIfSuccess,
     ``Lean.Parser.Tactic.Grind.grindRepeat_,
-    `Mathlib.Tactic.successIfFailWithMsg
   ]
 
 /-- `getManyGoals t` returns the syntax nodes of the `InfoTree` `t` corresponding to tactic calls

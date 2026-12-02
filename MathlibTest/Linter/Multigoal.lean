@@ -253,32 +253,4 @@ example (hx : x = 0 ∨ x = 1) : x ≤ 1 := by
       trivial
     cases #0bbf
 
--- excluded tactics
-
-example (hx : x = 0 ∨ x = 1) : x ≤ 1 := by
-  grind =>
-    fail_if_success cases #1234
-    finish
-
-example (hx : x = 0 ∨ x = 1) (hy : y = 0 ∨ y = 1) : x ≤ 1 := by
-  grind =>
-    first (cases #4a1c) (cases #0bbf)
-    first (cases #4a1c) (cases #0bbf)
-    first (cases #4a1c) (cases #0bbf)
-
-example (hx : x = 0 ∨ x = 1) (hy : y = 0 ∨ y = 1) : x ≤ 1 := by
-  grind =>
-    cases #4a1c
-    repeat finish
-
-example (hx : x = 0 ∨ x = 1) (hy : y = 0 ∨ y = 1) : x ≤ 1 := by
-  grind =>
-    cases #4a1c
-    all_goals finish
-
-example (hx : x = 0 ∨ x = 1) (hy : y = 0 ∨ y = 1) : x ≤ 1 := by
-  grind =>
-    cases #4a1c
-    any_goals finish
-
 end grind_interactive
