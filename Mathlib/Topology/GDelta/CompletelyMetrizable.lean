@@ -39,11 +39,8 @@ theorem isGδ {s : Set X} (hs : IsCompletelyMetrizableSpace s) : IsGδ s := by
   -- `closure s` is Gδ because all closed sets are Gδ in perfectly normal spaces,
   -- and every `U n` is Gδ by virtue of being open
   -- so it's sufficient to prove `s` is their intersection
-  suffices s = closure s ∩ (⋂ n, U n) by
-    rw [this]
-    apply (isClosed_closure (s := s)).isGδ.inter
-    apply IsGδ.iInter
-    exact fun n ↦ (hopen n).isGδ
+  suffices s = closure s ∩ (⋂ n, U n) from
+    this ▸ isClosed_closure.isGδ.inter (.iInter fun n ↦ (hopen n).isGδ)
   ext x
   constructor
   · intro hx
@@ -54,20 +51,14 @@ theorem isGδ {s : Set X} (hs : IsCompletelyMetrizableSpace s) : IsGδ s := by
     -- the ball is induced by some open set `V` of `X`, whose s diameter is no larger
     set c : ↥s := ⟨x, hx⟩
     have hr0 : 0 < (n : ℝ≥0∞)⁻¹ / 2 := ENNReal.div_pos (by simp) (by simp)
-    obtain ⟨V, hVopen, hVeq⟩ :=
-        (IsInducing.subtypeVal (t := s)).isOpen_iff.1
-          (isOpen_eball (x := c) (r := (n : ℝ≥0∞)⁻¹ / 2))
+    obtain ⟨V, hVopen, hVeq⟩ := IsInducing.subtypeVal.isOpen_iff.mp <| isOpen_eball (x := c)
     refine ⟨V, ⟨hVopen, ?_⟩, hVeq.symm.subset (mem_eball_self hr0)⟩
-    rw [hVeq]
-    refine ediam_le fun a ha b hb ↦ ?_
-    calc edist a b ≤ edist a c + edist c b := edist_triangle a c b
-      _ ≤ (n : ℝ≥0∞)⁻¹ / 2 + (n : ℝ≥0∞)⁻¹ / 2 :=
-            add_le_add (mem_eball.1 ha).le (mem_eball'.1 hb).le
-      _ = (n : ℝ≥0∞)⁻¹ := ENNReal.add_halves _
+    grw [hVeq, ediam_eball_le, ENNReal.mul_div_cancel]
+    all_goals norm_num
   · rintro ⟨hx, hxU⟩
-    -- The hypotheses on x allow us to build a Cauchy sequence (filter)
-    -- around x within s. The completeness of s gives us a limit within s,
-    -- which is also a limit in the larger space, and so it coincides with x.
+    -- The hypotheses on `x` allow us to build a Cauchy sequence (filter)
+    -- around `x` within `s`. The completeness of `s` gives us a limit within `s`,
+    -- which is also a limit in the larger space, and so it coincides with `x`.
     let F : Filter ↥s := comap ((↑) : ↥s → X) (𝓝 x)
     have hfnebot : F.NeBot :=
       comap_neBot_iff.mpr (mem_closure_iff_nhds'.1 hx)
@@ -81,10 +72,8 @@ theorem isGδ {s : Set X} (hs : IsCompletelyMetrizableSpace s) : IsGδ s := by
         fun a ha b hb ↦ ?_⟩
       exact ((edist_le_ediam_of_mem ha hb).trans hVdiam).trans_lt hn
     obtain ⟨y, hy⟩ := CompleteSpace.complete hFc
-    have hxy : x = ↑y :=
-      tendsto_nhds_unique map_comap_le
-        (continuous_subtype_val.continuousAt.mono_left hy)
-    rw [hxy]
+    obtain rfl : x = ↑y :=
+      tendsto_nhds_unique map_comap_le (IsInducing.subtypeVal.continuous.continuousAt.mono_left hy)
     exact Subtype.coe_prop y
 
 end TopologicalSpace.IsCompletelyMetrizableSpace
