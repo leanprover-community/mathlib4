@@ -302,8 +302,10 @@ theorem isCycle_swap (hxy : x ≠ y) : IsCycle (swap x y) :=
         rw [zpow_one, swap_apply_def]
         split_ifs at * <;> tauto⟩⟩
 
-protected theorem IsSwap.isCycle : IsSwap f → IsCycle f := by
-  rintro ⟨x, y, hxy, rfl⟩
+omit [DecidableEq α] in
+protected theorem IsSwap.isCycle (h : IsSwap f) : IsCycle f := by
+  classical
+  obtain ⟨x, y, hxy, rfl⟩ := isSwap_iff_exists_swap.1 h
   exact isCycle_swap hxy
 
 theorem swap_isSwap_iff {a b : α} :
@@ -312,7 +314,7 @@ theorem swap_isSwap_iff {a b : α} :
   · intro h hab
     apply h.isCycle.ne_one
     aesop
-  · intro h; use a, b
+  · exact isSwap_swap
 
 variable [Fintype α]
 

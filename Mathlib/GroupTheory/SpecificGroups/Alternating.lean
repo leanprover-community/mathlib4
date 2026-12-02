@@ -425,10 +425,11 @@ open Subgroup Group
 theorem eq_alternatingGroup_of_index_eq_two {G : Subgroup (Equiv.Perm α)} (hG : G.index = 2) :
     G = alternatingGroup α := by
   nontriviality α
-  obtain ⟨_, ⟨a, b, hab, rfl⟩, habG⟩ : ∃ g : Perm α, g.IsSwap ∧ g ∉ G := by
+  obtain ⟨_, hg, habG⟩ : ∃ g : Perm α, g.IsSwap ∧ g ∉ G := by
     by_contra! h
     suffices G = ⊤ by rw [this, Subgroup.index_top] at hG; cases hG
     rwa [eq_top_iff, ← closure_isSwap, G.closure_le]
+  obtain ⟨a, b, hab, rfl⟩ := isSwap_iff_exists_swap.1 hg
   ext g
   refine swap_induction_on g (iff_of_true G.one_mem <| map_one _) fun g x y hxy ih ↦ ?_
   rw [mul_mem_iff_of_index_two hG, mul_mem_iff_of_index_two alternatingGroup.index_eq_two, ih]

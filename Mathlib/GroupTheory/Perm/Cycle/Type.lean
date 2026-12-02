@@ -603,9 +603,10 @@ theorem isSwap_iff_cycleType {σ : Perm α} : σ.IsSwap ↔ σ.cycleType = {2} :
   · intro h
     simp [← card_support_eq_two, ← sum_cycleType, h]
 
-omit [Fintype α] in variable [Finite α] in
+omit [Fintype α] [DecidableEq α] in variable [Finite α] in
 theorem IsSwap.orderOf {σ : Equiv.Perm α} (h : σ.IsSwap) :
     orderOf σ = 2 := by
+  classical
   have := Fintype.ofFinite α
   rw [← lcm_cycleType, isSwap_iff_cycleType.mp h, Multiset.lcm_singleton, normalize_eq]
 
@@ -761,8 +762,8 @@ theorem swap_mul_swap_same_mem_closure_three_cycles {a b c : α} (ab : a ≠ b) 
 
 theorem IsSwap.mul_mem_closure_three_cycles {σ τ : Perm α} (hσ : IsSwap σ) (hτ : IsSwap τ) :
     σ * τ ∈ closure { σ : Perm α | IsThreeCycle σ } := by
-  obtain ⟨a, b, ab, rfl⟩ := hσ
-  obtain ⟨c, d, cd, rfl⟩ := hτ
+  obtain ⟨a, b, ab, rfl⟩ := isSwap_iff_exists_swap.1 hσ
+  obtain ⟨c, d, cd, rfl⟩ := isSwap_iff_exists_swap.1 hτ
   by_cases ac : a = c
   · subst ac
     exact swap_mul_swap_same_mem_closure_three_cycles ab cd
