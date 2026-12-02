@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.ConcreteCategory.Forget
 public import Mathlib.CategoryTheory.Sites.Sheaf
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Whiskering sheaves by a functor
 
@@ -24,7 +27,6 @@ Given a natural transformation `η : F ⟶ G`, we obtain a natural transformatio
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory
 
