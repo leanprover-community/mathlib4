@@ -98,8 +98,7 @@ lemma irreducible_artinSchreier [hp : Fact p.Prime]
   have h2 : b.natDegree ∣ (artinSchreier a).natDegree := by
     refine dvd_natDegree_of_monic_of_irreducible _ _ fun c hc0 hc hc1 ↦ ?_
     have := Fact.mk hc
-    have : ExpChar (AdjoinRoot c) p := (RingHom.expChar_iff (algebraMap F _)
-      (FaithfulSMul.algebraMap_injective F _) p).mp ‹ExpChar F p›
+    have : ExpChar (AdjoinRoot c) p := (Algebra.expChar_iff F _ p).mp ‹ExpChar F p›
     rw [← (AdjoinRoot.isAdjoinRootMonic _ hc0).finrank]
     have hm0 : (artinSchreier a).map (of c) ≠ 0 := map_ne_zero h0
     have hdiv : b.map (of c) ∣ (artinSchreier a).map (of c) := map_dvd _ hb3
