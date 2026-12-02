@@ -694,7 +694,7 @@ instance ULift.uniformSpace [UniformSpace α] : UniformSpace (ULift α) :=
 instance OrderDual.instUniformSpace [UniformSpace α] : UniformSpace (αᵒᵈ) :=
   ‹UniformSpace α›
 
-section UniformContinuousInfi
+section UniformContinuousIInf
 
 -- TODO: add an `iff` lemma?
 theorem UniformContinuous.inf_rng {f : α → β} {u₁ : UniformSpace α} {u₂ u₃ : UniformSpace β}
@@ -733,7 +733,7 @@ theorem uniformContinuous_iInf_rng {f : α → β} {u₁ : UniformSpace α} {u�
   delta UniformContinuous
   rw [iInf_uniformity, tendsto_iInf]
 
-end UniformContinuousInfi
+end UniformContinuousIInf
 
 /-- A uniform space with the discrete uniformity has the discrete topology. -/
 theorem discreteTopology_of_discrete_uniformity [hα : UniformSpace α]

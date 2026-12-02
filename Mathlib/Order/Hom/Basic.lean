@@ -115,7 +115,10 @@ infixl:25 " ≃o " => OrderIso
 @[macro_inline]
 instance (α β : Type*) [LE α] [LE β] : FunLike (α ↪o β) α β := RelEmbedding.instFunLike
 @[macro_inline]
-instance (α β : Type*) [LE α] [LE β] : FunLike (α ≃o β) α β := RelIso.instFunLike
+instance (α β : Type*) [LE α] [LE β] : EquivLike (α ≃o β) α β := RelIso.instEquivLike
+@[macro_inline]
+instance (α β : Type*) [LE α] [LE β] : FunLike (α ≃o β) α β :=
+  (instEquivLikeOrderIso α β).toFunLike
 
 section
 
