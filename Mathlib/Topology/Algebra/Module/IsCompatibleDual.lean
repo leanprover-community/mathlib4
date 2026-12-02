@@ -72,7 +72,7 @@ lemma continuous_eval (y : F) : Continuous (B · y) := by
 /-- Linear equivalence of `F` with `StrongDual 𝕜 E` obtained from `B.IsCompatibleDual`
 This has a non-computable inverse via `LinearEquiv.ofBijective`. In type-specific cases, it
 is preferred to use an existing equivalence. -/
-@[expose] noncomputable def equiv : F ≃ₗ[𝕜] StrongDual 𝕜 E :=
+noncomputable def equiv : F ≃ₗ[𝕜] StrongDual 𝕜 E :=
   .ofBijective
     { toFun y := ⟨B.flip y, continuous_eval B y⟩
       map_add' _ _ := ContinuousLinearMap.ext fun x ↦ map_add (B x) _ _
@@ -82,8 +82,8 @@ is preferred to use an existing equivalence. -/
       ⟨y, ContinuousLinearMap.ext fun x ↦ congr($hy x)⟩⟩
 
 @[simp]
-lemma equiv_apply_apply (y : F) (x : E) : equiv B y x = B x y :=
-  rfl
+lemma equiv_apply_apply (y : F) (x : E) : equiv B y x = B x y := by
+  unfold equiv; rfl
 
 @[simp]
 lemma apply_equiv_symm_apply (f : StrongDual 𝕜 E) (x : E) : B x ((equiv B).symm f) = f x := by
