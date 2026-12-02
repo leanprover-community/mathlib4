@@ -6,9 +6,9 @@ Authors: Christian Merten
 module
 
 public import Mathlib.CategoryTheory.Comma.Over.Basic
-public import Mathlib.CategoryTheory.ObjectProperty.Opposite
 public import Mathlib.CategoryTheory.MorphismProperty.Composition
 public import Mathlib.CategoryTheory.MorphismProperty.Factorization
+public import Mathlib.CategoryTheory.ObjectProperty.Opposite
 
 /-!
 # Subcategories of comma categories defined by morphism properties
@@ -26,14 +26,13 @@ where the structural morphism satisfies `P` and where the horizontal morphisms s
 Common examples of the latter are e.g. the category of schemes étale (finite, affine, etc.)
 over a base `X`. Here `Q = ⊤`.
 
-## Implementation details
+## Implementation notes
 
 - We provide the general constructor `P.Comma L R Q W` to obtain `Over X` and `Under X` as
   special cases of the more general setup.
 
 - Most results are developed only in the case where `Q = ⊤` and `W = ⊤`, but the definition
   is setup in the general case to allow for a later generalization if needed.
-
 -/
 
 set_option backward.defeqAttrib.useBackward true
@@ -131,6 +130,50 @@ def underObj (W : MorphismProperty T) {X : T} : ObjectProperty (Under X) := fun 
 
 instance [W.RespectsIso] : (W.underObj (X := X)).IsClosedUnderIsomorphisms :=
   inferInstanceAs <| (W.commaObj _ _).IsClosedUnderIsomorphisms
+
+/-- The object property on `Arrow T` induced by a morphism property on `T`. -/
+def objectPropertyArrow (W : MorphismProperty T) : ObjectProperty (Arrow T) := fun f ↦ W f.hom
+
+@[simp] lemma objectPropertyArrow_iff (Y : Arrow T) : W.objectPropertyArrow Y ↔ W Y.hom := .rfl
+
+instance [W.RespectsIso] : W.objectPropertyArrow.IsClosedUnderIsomorphisms :=
+  inferInstanceAs <| (W.commaObj _ _).IsClosedUnderIsomorphisms
+
+/-- The morphism property on `T` induced by an object property on `Arrow T`. -/
+def _root_.CategoryTheory.ObjectProperty.toMorphismProperty (W : ObjectProperty (Arrow T)) :
+    MorphismProperty T := fun _ _ f ↦ W f
+
+@[simp]
+lemma _root_.CategoryTheory.ObjectProperty.toMorphismProperty_iff {W : ObjectProperty (Arrow T)}
+    {X Y : T} (f : X ⟶ Y) : W.toMorphismProperty f ↔ W (Arrow.mk f) := .rfl
+
+instance _root_.CategoryTheory.ObjectProperty.respectsIso_toMorphismProperty
+    (W : ObjectProperty (Arrow T)) [W.IsClosedUnderIsomorphisms] :
+    W.toMorphismProperty.RespectsIso :=
+  RespectsIso.of_respects_arrow_iso _ (fun _ _ ↦ ObjectProperty.IsClosedUnderIsomorphisms.of_iso)
+
+@[simp]
+lemma isClosedUnderIsomorphisms_objectPropertyArrow_iff :
+    W.objectPropertyArrow.IsClosedUnderIsomorphisms ↔ W.RespectsIso :=
+  ⟨fun _ ↦ inferInstanceAs W.objectPropertyArrow.toMorphismProperty.RespectsIso,
+    fun _ ↦ inferInstance⟩
+
+variable (T) in
+/-- There is an equivalence between morphism properties on `T` and object properties
+on `Arrow T`. -/
+@[simps]
+def objectPropertyArrowOrderIso : MorphismProperty T ≃o ObjectProperty (Arrow T) where
+  toFun := objectPropertyArrow
+  invFun := ObjectProperty.toMorphismProperty
+  map_rel_iff' := ⟨fun h _ _ f ha ↦ h f ha, fun h f ha ↦ h _ ha⟩
+
+@[simp]
+lemma toMorphismProperty_objectPropertyArrow (W : MorphismProperty T) :
+    W.objectPropertyArrow.toMorphismProperty = W := rfl
+
+@[simp]
+lemma _root_.CategoryTheory.ObjectProperty.objectPropertyArrow_toMorphismProperty
+    (W : ObjectProperty (Arrow T)) : W.toMorphismProperty.objectPropertyArrow = W := rfl
 
 @[simp]
 lemma inverseImage_op_overObj (W : MorphismProperty T) {X : T} :
@@ -289,7 +332,6 @@ lemma inv_hom {X Y : P.Comma L R Q W} (f : X ⟶ Y) [IsIso f] : (inv f).hom = in
 
 variable (L R P Q W)
 
-set_option backward.defeqAttrib.useBackward true in
 instance [Q.RespectsIso] [W.RespectsIso] : (forget L R P Q W).ReflectsIsomorphisms where
   reflects f hf := by
     simp only [forget_obj, forget_map] at hf
@@ -331,16 +373,16 @@ variable [Q.IsMultiplicative] [Q'.IsMultiplicative] [W.IsMultiplicative] [W'.IsM
 
 /-- Weaken the conditions on all components. -/
 def changeProp : P.Comma L R Q W ⥤ P'.Comma L R Q' W' where
-  obj X := ⟨X.toComma, hP _ X.2⟩
-  map f := ⟨f.toCommaMorphism, hQ _ f.2, hW _ f.3⟩
+  obj X := ⟨X.toComma, hP _ X.prop⟩
+  map f := ⟨f.toCommaMorphism, hQ _ f.prop_hom_left, hW _ f.prop_hom_right⟩
 
 /-- Weakening the condition on the structure morphisms is fully faithful. -/
 def fullyFaithfulChangeProp :
     (changeProp (Q := Q) (W := W) L R hP le_rfl le_rfl).FullyFaithful where
-  preimage f := ⟨f.toCommaMorphism, f.2, f.3⟩
+  preimage f := ⟨f.toCommaMorphism, f.prop_hom_left, f.prop_hom_right⟩
 
 instance : (changeProp L R hP hQ hW).Faithful where
-  map_injective {X Y} f g h := by ext : 1; exact congr($(h).hom)
+  map_injective {X Y} f g h := by ext : 1; congrm $(h).hom
 
 instance : (changeProp (Q := Q) (W := W) L R hP le_rfl le_rfl).Full :=
   (fullyFaithfulChangeProp ..).full
@@ -661,7 +703,6 @@ lemma Over.Hom.ext {A B : P.Over Q X} {f g : A ⟶ B} (h : f.left = g.left) : f 
   · exact h
   · simp
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[reassoc]
 lemma Over.w {A B : P.Over Q X} (f : A ⟶ B) :
     f.left ≫ B.hom = A.hom := by
@@ -843,6 +884,20 @@ instance HasFactorization.over
       Z := .mk (hf.p ≫ Y.hom)
       i := CategoryTheory.Over.homMk hf.i
       p := CategoryTheory.Over.homMk hf.p
+      hi := hf.hi
+      hp := hf.hp
+    }⟩
+
+instance HasFactorization.under
+    {C : Type*} [Category* C] (W₁ W₂ : MorphismProperty C)
+    [W₁.HasFactorization W₂] (S : C) :
+    (W₁.under (X := S)).HasFactorization W₂.under where
+  nonempty_mapFactorizationData {X Y} f := by
+    let hf := W₁.factorizationData W₂ f.right
+    exact ⟨{
+      Z := .mk (X.hom ≫ hf.i)
+      i := CategoryTheory.Under.homMk hf.i
+      p := CategoryTheory.Under.homMk hf.p
       hi := hf.hi
       hp := hf.hp
     }⟩
