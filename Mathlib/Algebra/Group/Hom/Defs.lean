@@ -8,6 +8,7 @@ module
 
 public import Mathlib.Algebra.Group.Defs
 public import Mathlib.Algebra.Group.IsApply
+public import Mathlib.Algebra.Group.PowIterate
 
 import Mathlib.Algebra.Notation.Pi.Defs
 import Mathlib.Basic.FunLike.Basic
@@ -990,8 +991,15 @@ instance instMonoidHomClass : MonoidHomClass (Monoid.End M) M M :=
 
 @[to_additive instOne]
 instance instOne : One (Monoid.End M) where one := .id _
+
+@[to_additive instIsOneApplyEqSelf]
+instance instIsOneApplyEqSelf : IsOneApplyEqSelf (Monoid.End M) where
+
 @[to_additive instMul]
 instance instMul : Mul (Monoid.End M) where mul := .comp
+
+@[to_additive instIsMulApplyEqComp]
+instance instIsMulApplyEqComp : IsMulApplyEqComp (Monoid.End M) where
 
 @[to_additive instMonoid]
 instance instMonoid : Monoid (Monoid.End M) where
@@ -1003,16 +1011,19 @@ instance instMonoid : Monoid (Monoid.End M) where
   npow n f := (npowRec n f).copy f^[n] <| by induction n <;> simp [npowRec, *] <;> rfl
   npow_succ _ _ := DFunLike.coe_injective <| Function.iterate_succ _ _
 
+@[to_additive instIsNPowApplyEqIterate]
+instance instIsNPowApplyEqIterate : IsNPowApplyEqIterate (Monoid.End M) where
+
 @[to_additive]
 instance : Inhabited (Monoid.End M) := ⟨1⟩
 
-@[to_additive (attr := simp, norm_cast) coe_pow]
+@[to_additive (attr := deprecated FunLike.coe_pow +typeChanged (since := "2026-12-02")) coe_pow]
 lemma coe_pow (f : Monoid.End M) (n : ℕ) : (↑(f ^ n) : M → M) = f^[n] := rfl
 
-@[to_additive (attr := simp) coe_one]
+@[to_additive (attr := deprecated FunLike.coe_one +typeChanged (since := "2026-12-02")) coe_one]
 theorem coe_one : ((1 : Monoid.End M) : M → M) = id := rfl
 
-@[to_additive (attr := simp) coe_mul]
+@[to_additive (attr := deprecated FunLike.coe_mul +typeChanged (since := "2026-12-02")) coe_mul]
 theorem coe_mul (f g) : ((f * g : Monoid.End M) : M → M) = f ∘ g := rfl
 
 end End
