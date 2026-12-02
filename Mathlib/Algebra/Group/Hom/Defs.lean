@@ -7,12 +7,8 @@ Authors: Patrick Massot, Kevin Buzzard, Kim Morrison, Johan Commelin, Chris Hugh
 module
 
 public import Mathlib.Algebra.Group.Defs
-public import Mathlib.Algebra.Group.IsApply
 public import Mathlib.Algebra.Group.PowIterate
 
-import Mathlib.Algebra.Notation.Pi.Defs
-import Mathlib.Basic.FunLike.Basic
-import Mathlib.Logic.Function.Iterate
 import Mathlib.Tactic.FastInstance
 
 /-!
