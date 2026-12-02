@@ -82,8 +82,7 @@ noncomputable def equiv : F ≃ₗ[𝕜] StrongDual 𝕜 E :=
       ⟨y, ContinuousLinearMap.ext fun x ↦ congr($hy x)⟩⟩
 
 @[simp]
-lemma equiv_apply_apply (y : F) (x : E) : equiv B y x = B x y := by
-  unfold equiv; rfl
+lemma equiv_apply_apply (y : F) (x : E) : equiv B y x = B x y := by rfl
 
 @[simp]
 lemma apply_equiv_symm_apply (f : StrongDual 𝕜 E) (x : E) : B x ((equiv B).symm f) = f x := by
