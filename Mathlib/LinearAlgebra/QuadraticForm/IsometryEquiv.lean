@@ -155,7 +155,6 @@ noncomputable def isometryEquivBasisRepr (Q : QuadraticMap R M N) (v : Basis ι 
 end QuadraticMap
 
 namespace QuadraticForm
-
 variable [CommRing R] [Invertible (2 : R)] [AddCommGroup M] [Module R M] [Fintype ι]
 
 /-- Given an orthogonal basis, a quadratic form is isometrically equivalent with a weighted sum of
