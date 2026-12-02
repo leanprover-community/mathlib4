@@ -46,6 +46,15 @@ In this file we provide the following non-instances for norms on matrices:
 These are not declared as instances because there are several natural choices for defining the norm
 of a matrix.
 
+We also show:
+
+* `Matrix.norm_le_linfty_opNorm`
+* `Matrix.linfty_opNorm_le_card_nsmul_norm`
+* `Matrix.norm_le_frobenius_norm`
+* `Matrix.frobenius_norm_le_sqrt_card_mul_norm`
+* `Matrix.linfty_opNorm_le_sqrt_card_mul_frobenius_norm`
+* `Matrix.frobenius_norm_le_sqrt_card_mul_linfty_opNorm`
+
 The norm induced by the identification of `Matrix m n 𝕜` with
 `EuclideanSpace n 𝕜 →L[𝕜] EuclideanSpace m 𝕜` (i.e., the ℓ² operator norm) can be found in
 `Mathlib/Analysis/CStarAlgebra/Matrix.lean` and `open scoped Matrix.Norms.L2Operator`.
@@ -531,6 +540,29 @@ end Norms.Operator
 
 end LinftyOp
 
+/-- The elementwise norm never exceeds the $L_\infty$ operator norm. -/
+lemma nnNorm_le_linfty_opNNNorm [SeminormedAddCommGroup R] (A : Matrix m n R) :
+    (open scoped Norms.Elementwise in ‖A‖₊) ≤ (open scoped Norms.Operator in ‖A‖₊) :=
+  nnNorm_le_iff.2 <| nnNorm_apply_le_linfty_opNNNorm A
+
+/-- The elementwise norm never exceeds the $L_\infty$ operator norm. -/
+lemma norm_le_linfty_opNorm [SeminormedAddCommGroup R] (A : Matrix m n R) :
+    (open scoped Norms.Elementwise in ‖A‖) ≤ (open scoped Norms.Operator in ‖A‖) :=
+  nnNorm_le_linfty_opNNNorm _
+
+/-- The $L_\infty$ operator norm is bounded by a multiple of the elementwise norm. -/
+lemma linfty_opNNNorm_le_card_nsmul_nnNorm [SeminormedAddCommGroup R] (A : Matrix m n R) :
+    (open scoped Norms.Operator in ‖A‖₊) ≤
+      Fintype.card n • (open scoped Norms.Elementwise in ‖A‖₊) := by
+  rw [linfty_opNNNorm_def]
+  exact Finset.sup_le fun i _ => Finset.sum_le_card_nsmul _ _ _ fun j _ => nnNorm_apply_le_nnNorm A
+
+/-- The $L_\infty$ operator norm is bounded by a multiple of the elementwise norm. -/
+lemma linfty_opNorm_le_card_nsmul_norm [SeminormedAddCommGroup R] (A : Matrix m n R) :
+    (open scoped Norms.Operator in ‖A‖) ≤
+      Fintype.card n • (open scoped Norms.Elementwise in ‖A‖) :=
+  linfty_opNNNorm_le_card_nsmul_nnNorm _
+
 /-! ### The Frobenius norm
 
 This is defined as $\|A\| = \sqrt{\sum_{i,j} \|A_{ij}\|^2}$.
@@ -607,9 +639,18 @@ theorem frobenius_norm_def (A : Matrix m n α) :
     ‖A‖ = (∑ i, ∑ j, ‖A i j‖ ^ (2 : ℝ)) ^ (1 / 2 : ℝ) :=
   congr(($(frobenius_nnNorm_def A) : ℝ)).trans <| by simp [NNReal.coe_sum]
 
+theorem frobenius_nnNorm_le_iff {A : Matrix m n α} {r : ℝ≥0} :
+    ‖A‖₊ ≤ r ↔ ∑ i, ∑ j, ‖A i j‖₊ ^ 2 ≤ r ^ 2 := by
+  rw [frobenius_nnNorm_def, ← NNReal.sqrt_eq_rpow, NNReal.sqrt_le_iff_le_sq]
+  simp
+
+theorem le_frobenius_nnNorm_iff {A : Matrix m n α} {r : ℝ≥0} :
+    r ≤ ‖A‖₊ ↔ r ^ 2 ≤ ∑ i, ∑ j, ‖A i j‖₊ ^ 2 := by
+  rw [frobenius_nnNorm_def, ← NNReal.sqrt_eq_rpow, NNReal.le_sqrt_iff_sq_le]
+  simp
+
 theorem nnNorm_apply_le_frobenius_nnNorm (A : Matrix m n α) (i : m) (j : n) : ‖A i j‖₊ ≤ ‖A‖₊ := by
-  grw [frobenius_nnNorm_def, ← NNReal.sqrt_eq_rpow, NNReal.le_sqrt_iff_sq_le, ← NNReal.rpow_ofNat,
-    ← Finset.single_le_sum, ← Finset.single_le_sum] <;> simp
+  grw [le_frobenius_nnNorm_iff, ← Finset.single_le_sum, ← Finset.single_le_sum] <;> simp
 
 @[deprecated (since := "2026-10-31")]
 alias nnnorm_apply_le_frobenius_nnnorm := nnNorm_apply_le_frobenius_nnNorm
@@ -736,6 +777,17 @@ lemma frobenius_norm_sq_eq_trace (A : Matrix m n α) : (‖A‖ ^ 2 : α) = (A *
     (Finset.sum_nonneg fun _ _ ↦ Finset.sum_nonneg fun _ _ ↦ by positivity)]
   simp [trace, Matrix.mul_apply, ← RCLike.mul_conj]
 
+theorem norm_trace_mul_le_frobenius_norm (A : Matrix m n α) (B : Matrix n m α) :
+    ‖(A * B).trace‖ ≤ ‖A‖ * ‖B‖ := by
+  rw [trace_mul_comm, ← frobenius_norm_conjTranspose A]
+  simp_rw [frobenius_norm_eq_norm_toLp]
+  grw [← norm_inner_le_norm (𝕜 := α)]
+  simp [trace, Matrix.mul_apply, PiLp.inner_apply]
+
+theorem nnNorm_trace_mul_le_frobenius_nnNorm (A : Matrix m n α) (B : Matrix n m α) :
+    ‖(A * B).trace‖₊ ≤ ‖A‖₊ * ‖B‖₊ :=
+  norm_trace_mul_le_frobenius_norm A B
+
 /-- Normed ring instance (using the Frobenius norm) for matrices over `ℝ` or `ℂ`.  Not
 declared as an instance because there are several natural choices for defining the norm of a
 matrix. -/
@@ -767,5 +819,63 @@ attribute [scoped instance]
   Matrix.frobeniusIsBoundedSMul
   Matrix.frobeniusNormSMulClass
 end Norms.Frobenius
+
+/-- The elementwise norm never exceeds the Frobenius norm. -/
+lemma nnNorm_le_frobenius_nnNorm [SeminormedAddCommGroup R] (A : Matrix m n R) :
+    (open scoped Norms.Elementwise in ‖A‖₊) ≤ (open scoped Norms.Frobenius in ‖A‖₊) :=
+  nnNorm_le_iff.2 <| nnNorm_apply_le_frobenius_nnNorm A
+
+/-- The elementwise norm never exceeds the Frobenius norm. -/
+lemma norm_le_frobenius_norm [SeminormedAddCommGroup R] (A : Matrix m n R) :
+    (open scoped Norms.Elementwise in ‖A‖) ≤ (open scoped Norms.Frobenius in ‖A‖) :=
+  nnNorm_le_frobenius_nnNorm _
+
+/-- The Frobenius norm is bounded by a multiple of the elementwise norm. -/
+lemma frobenius_nnNorm_le_sqrt_card_mul_nnNorm [SeminormedAddCommGroup R] (A : Matrix m n R) :
+    (open scoped Norms.Frobenius in ‖A‖₊) ≤
+      .sqrt (Fintype.card m * Fintype.card n) * (open scoped Norms.Elementwise in ‖A‖₊) := by
+  rw [frobenius_nnNorm_le_iff, mul_pow, NNReal.sq_sqrt]
+  grw [nnNorm_apply_le_nnNorm A]
+  simp [mul_assoc]
+
+/-- The Frobenius norm is bounded by a multiple of the elementwise norm. -/
+lemma frobenius_norm_le_sqrt_card_mul_norm [SeminormedAddCommGroup R] (A : Matrix m n R) :
+    (open scoped Norms.Frobenius in ‖A‖) ≤
+      √(Fintype.card m * Fintype.card n) * (open scoped Norms.Elementwise in ‖A‖) := by
+  simpa using NNReal.coe_le_coe.mpr (frobenius_nnNorm_le_sqrt_card_mul_nnNorm A)
+
+/-- The $L_\infty$ operator norm is bounded by a multiple of the Frobenius norm. -/
+lemma linfty_opNNNorm_le_sqrt_card_mul_frobenius_nnNorm [SeminormedAddCommGroup R]
+    (A : Matrix m n R) :
+    (open scoped Norms.Operator in ‖A‖₊) ≤
+      .sqrt (Fintype.card n) * (open scoped Norms.Frobenius in ‖A‖₊) := by
+  rw [linfty_opNNNorm_def]
+  refine Finset.sup_le fun i _ => ?_
+  trans .sqrt (Fintype.card n) * ‖toLp 2 (A i)‖₊
+  · simpa [PiLp.nnNorm_eq_of_L2] using NNReal.sum_mul_le_sqrt_mul_sqrt Finset.univ 1 (‖A i ·‖₊)
+  · gcongr
+    exact PiLp.nnNorm_apply_le (toLp 2 fun i ↦ toLp 2 (A i)) i
+
+/-- The $L_\infty$ operator norm is bounded by a multiple of the Frobenius norm. -/
+lemma linfty_opNorm_le_sqrt_card_mul_frobenius_norm [SeminormedAddCommGroup R] (A : Matrix m n R) :
+    (open scoped Norms.Operator in ‖A‖) ≤
+      √(Fintype.card n) * (open scoped Norms.Frobenius in ‖A‖) := by
+  simpa using NNReal.coe_le_coe.mpr (linfty_opNNNorm_le_sqrt_card_mul_frobenius_nnNorm A)
+
+/-- The Frobenius norm is bounded by a multiple of the $L_\infty$ operator norm. -/
+lemma frobenius_nnNorm_le_sqrt_card_mul_linfty_opNNNorm [SeminormedAddCommGroup R]
+    (A : Matrix m n R) :
+    (open scoped Norms.Frobenius in ‖A‖₊) ≤
+      .sqrt (Fintype.card m) * (open scoped Norms.Operator in ‖A‖₊) := by
+  rw [frobenius_nnNorm_le_iff, mul_pow, NNReal.sq_sqrt, linfty_opNNNorm_def, ← nsmul_eq_mul]
+  refine Finset.sum_le_card_nsmul _ _ _ fun i hi => ?_
+  grw [Finset.sum_sq_le_sq_sum_of_nonneg fun _ _ => zero_le, pow_le_pow_left₀ zero_le]
+  exact Finset.le_sup (f := fun i => ∑ j, ‖A i j‖₊) hi
+
+/-- The Frobenius norm is bounded by a multiple of the $L_\infty$ operator norm. -/
+lemma frobenius_norm_le_sqrt_card_mul_linfty_opNorm [SeminormedAddCommGroup R] (A : Matrix m n R) :
+    (open scoped Norms.Frobenius in ‖A‖) ≤
+      √(Fintype.card m) * (open scoped Norms.Operator in ‖A‖) := by
+  simpa using NNReal.coe_le_coe.mpr (frobenius_nnNorm_le_sqrt_card_mul_linfty_opNNNorm A)
 
 end Matrix
