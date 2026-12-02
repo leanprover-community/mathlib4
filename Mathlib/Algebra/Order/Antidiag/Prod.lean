@@ -224,6 +224,11 @@ theorem filter_snd_eq_antidiagonal (n m : A) [DecidablePred (· = m)] [Decidable
 
 end OrderedSub
 
+instance instAdditive [Mul A] [HasMulAntidiagonal A] : HasAntidiagonal (Additive A) where
+  antidiagonal n := mulAntidiagonal (A := A) n.toMul
+  mem_antidiagonal {n} {p} :=
+    mem_mulAntidiagonal (n := n.toMul) (a := (p.1.toMul, p.2.toMul))
+
 end HasAntidiagonal
 
 namespace HasMulAntidiagonal
@@ -271,11 +276,10 @@ open Multiplicative
 
 variable {A : Type*} [Add A] [HasAntidiagonal A]
 
-set_option backward.isDefEq.respectTransparency.types false in
-instance : HasMulAntidiagonal (Multiplicative A) where
-  mulAntidiagonal a :=
-    (antidiagonal (toAdd a)).map ⟨fun p ↦ (ofAdd p.1 , ofAdd p.2), fun _ _ h ↦ by aesop⟩
-  mem_mulAntidiagonal {a p} := by aesop
+instance instMultiplicative : HasMulAntidiagonal (Multiplicative A) where
+  mulAntidiagonal n := antidiagonal (A := A) n.toAdd
+  mem_mulAntidiagonal {n} {p} :=
+    mem_antidiagonal (n := n.toAdd) (a := (p.1.toAdd, p.2.toAdd))
 
 lemma mem_mulAntidiagonal_ofAdd_iff_toAdd_mem_antidiagonal {a : A}
     {p : Multiplicative A × Multiplicative A} :
