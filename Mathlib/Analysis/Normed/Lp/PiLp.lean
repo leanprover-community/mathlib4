@@ -244,7 +244,6 @@ In this section we define the `edist`, `dist` and `norm` functions on `PiLp p α
 lemmas for each of three cases `p = 0`, `p = ∞` and `0 < p.to_real`.
 -/
 
-
 section EDist
 
 variable [∀ i, EDist (β i)]
@@ -383,7 +382,6 @@ TODO: the results about uniformity and bornology should be using the tools in
 the only remaining results are about `Lipschitz` and `Antilipschitz`.
 -/
 
-
 variable [Fact (1 ≤ p)] [∀ i, PseudoMetricSpace (α i)] [∀ i, PseudoEMetricSpace (β i)]
 variable [Fintype ι]
 
@@ -401,7 +399,7 @@ def pseudoEmetricAux : PseudoEMetricSpace (PiLp p β) where
     rcases p.dichotomy with (rfl | hp)
     · simp only [edist_eq_iSup]
       cases isEmpty_or_nonempty ι
-      · simp only [ciSup_of_empty, ENNReal.bot_eq_zero, add_zero, nonpos_iff_eq_zero]
+      · simp only [iSup_of_empty, ENNReal.bot_eq_zero, add_zero, nonpos_iff_eq_zero]
       -- Porting note: `le_iSup` needed some help
       refine
         iSup_le fun i => (edist_triangle _ (g i) _).trans <| add_le_add
