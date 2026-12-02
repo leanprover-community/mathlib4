@@ -479,11 +479,19 @@ section nameComponents
 -- We do not check that e.g. nsmul corresponds to actual scalar multiplication at the moment.
 public lemma foo_nsmul : 1 + 2 = 3 := rfl
 
+-- This should error about zsmul only.
+public lemma foo_nsmul_zsmul : 1 + 2 = 3 := rfl
+
 public lemma bar_nsmul : True = (True = True) := by simp
+
+-- This emits two errors.
+public lemma bar_nsmul_zsmul : True = (False = False) := by simp
 
 public lemma bar_zsmul : True := trivial
 
 public lemma baz_zsmul : (2 : ℤ) + 2 = 4 := rfl
+
+public lemma baz_zsmul_npow : (2 : ℤ) + 2 = 4 := rfl
 
 public lemma foo_npow : True := trivial
 public lemma bar_npow : (1 : ℤ) + 2 = 3 := rfl
@@ -492,13 +500,16 @@ public lemma foo_zpow : True := trivial
 public lemma bar_zpow : (2 : ℕ) + 1 = 3 := by simp
 
 /--
-error: -- Found 6 errors in 16 declarations (plus 0 automatically generated ones) in the current file with 15 linters
+error: -- Found 9 errors in 19 declarations (plus 0 automatically generated ones) in the current file with 15 linters
 
 /- The `nameComponents` linter reports:
 FOUND lemmas with misleading name components.
 This linter can be disabled with `@[nolint nameComponents]`. -/
+#check foo_nsmul_zsmul /- The lemma `foo_nsmul_zsmul` contains `zsmul` in its name, but does not involve the type `Int` -/
 #check bar_nsmul /- The lemma `bar_nsmul` contains `nsmul` in its name, but does not involve the type `Nat` -/
+#check bar_nsmul_zsmul /- The lemma `bar_nsmul_zsmul` contains `nsmul` in its name, but does not involve the type `Nat`The lemma `bar_nsmul_zsmul` contains `zsmul` in its name, but does not involve the type `Int` -/
 #check bar_zsmul /- The lemma `bar_zsmul` contains `zsmul` in its name, but does not involve the type `Int` -/
+#check baz_zsmul_npow /- The lemma `baz_zsmul_npow` contains `npow` in its name, but does not involve the type `Nat` -/
 #check foo_npow /- The lemma `foo_npow` contains `npow` in its name, but does not involve the type `Nat` -/
 #check bar_npow /- The lemma `bar_npow` contains `npow` in its name, but does not involve the type `Nat` -/
 #check foo_zpow /- The lemma `foo_zpow` contains `zpow` in its name, but does not involve the type `Int` -/

@@ -421,31 +421,32 @@ inductive NameComponentCheck
 - if it contains the component `npow`, it must involve the type `Nat`,
 - if it contains the component `zpow`, it must involve the type `Int`.
 -/
-def hasMisleadingComponents (name : Name) : MetaM <| Option NameComponentCheck := do
+def hasMisleadingComponents (name : Name) : MetaM <| Array NameComponentCheck := do
   -- Does the final name component contain a part `nsmul`?
-  let .str _ s := name | return none
+  let .str _ s := name | return #[]
   let parts := s.split "_" |>.toList
+  let mut errors := #[]
   if parts.contains "nsmul" then
     -- Does the declaration reference `Nat`? If so, we are fine.
     let usedConstants := ((← getEnv).find? name).get!.type.getUsedConstants
     if !usedConstants.contains ``Nat then
-      return some NameComponentCheck.NSMul
-  else if parts.contains "npow" then
+      errors := errors.push NameComponentCheck.NSMul
+  if parts.contains "npow" then
     -- Does the declaration reference `Nat`? If so, we are fine.
     let usedConstants := ((← getEnv).find? name).get!.type.getUsedConstants
     if !usedConstants.contains ``Nat then
-      return some NameComponentCheck.NPow
-  else if parts.contains "zsmul" then
+      errors := errors.push  NameComponentCheck.NPow
+  if parts.contains "zsmul" then
     -- Does the declaration reference `Int`? If so, we are fine.
     let usedConstants := ((← getEnv).find? name).get!.type.getUsedConstants
     if !usedConstants.contains ``Int then
-      return some NameComponentCheck.ZSMul
-  else if parts.contains "zpow" then
+      errors := errors.push  NameComponentCheck.ZSMul
+  if parts.contains "zpow" then
     -- Does the declaration reference `Int`? If so, we are fine.
     let usedConstants := ((← getEnv).find? name).get!.type.getUsedConstants
     if !usedConstants.contains ``Int then
-      return some NameComponentCheck.ZPow
-  return none
+      errors := errors.push  NameComponentCheck.ZPow
+  return errors
 
 /-- Linter that checks for lemmas whose name contains a name component evoking a specific meaning,
 but does not involve the corresponding types: for instance, a component `nsmul` should only occur
@@ -459,20 +460,23 @@ when natural numbers are involved. -/
     if env.isPrivateOrAutoDecl declName || declName.isInternalDetail ||
         isDeprecated env declName then
       return none
-    match ← hasMisleadingComponents declName with
-    | some NameComponentCheck.NSMul =>
-      return m!"The lemma `{.ofConstName declName true}` contains `nsmul` in its name, \
-        but does not involve the type `Nat`"
-    | some NameComponentCheck.ZSMul =>
-      return m!"The lemma `{.ofConstName declName true}` contains `zsmul` in its name, \
-        but does not involve the type `Int`"
-    | some NameComponentCheck.NPow =>
-      return m!"The lemma `{.ofConstName declName true}` contains `npow` in its name, \
-        but does not involve the type `Nat`"
-    | some NameComponentCheck.ZPow =>
-      return m!"The lemma `{.ofConstName declName true}` contains `zpow` in its name, \
-        but does not involve the type `Int`"
-    | none => return none
+    let msgs := (← hasMisleadingComponents declName).map (fun err ↦
+      match err with
+        | NameComponentCheck.NSMul =>
+          m!"The lemma `{.ofConstName declName true}` contains `nsmul` in its name, \
+            but does not involve the type `Nat`"
+        |  NameComponentCheck.ZSMul =>
+          m!"The lemma `{.ofConstName declName true}` contains `zsmul` in its name, \
+            but does not involve the type `Int`"
+        |  NameComponentCheck.NPow =>
+          m!"The lemma `{.ofConstName declName true}` contains `npow` in its name, \
+            but does not involve the type `Nat`"
+        |  NameComponentCheck.ZPow =>
+          m!"The lemma `{.ofConstName declName true}` contains `zpow` in its name, \
+            but does not involve the type `Int`"
+      )
+    if msgs.isEmpty then return none
+    return MessageData.joinSep msgs.toList ""
 
 end Style.misnamedCoercions
 
