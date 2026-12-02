@@ -8,6 +8,10 @@
 #   LAKE_OVERRIDE_LEAN=true
 #   LEAN=SHIM_SYSROOT/bin/lean
 #
+# The script copies the `landrun` binary to `bin/hermetic-landrun`. The shim runs that
+# copy, so the build step's own sandbox needs execute access to the shim sysroot only.
+# Set LANDRUN to use a binary other than the `landrun` on the PATH.
+#
 # `leanir` is not confined by the shim, so the shim sysroot replaces it with a command
 # that fails. Lake runs `leanir` only when `compiler.postponeCompile` is set.
 set -euo pipefail
@@ -33,6 +37,7 @@ for entry in "$real"/bin/*; do
 done
 ln -sfn "$real" "$shim/real-sysroot"
 install -m 0755 "$here/lean-shim.py" "$shim/bin/lean"
+install -m 0755 "$(command -v "${LANDRUN:-landrun}")" "$shim/bin/hermetic-landrun"
 printf '#!/bin/sh\necho "hermetic: leanir is not confined; refusing to run it" >&2\nexit 96\n' > "$shim/bin/leanir"
 chmod 0755 "$shim/bin/leanir"
 echo "$shim"

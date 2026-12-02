@@ -2,113 +2,46 @@
 """Per-module write confinement for `lean`.
 
 Lake runs this script in place of `lean` (see `make-sysroot.sh`). The script runs the
-real `lean` inside a Landlock sandbox. The only writable directory in that sandbox is a
+real `lean` inside a landrun sandbox. The only writable directory in that sandbox is a
 private scratch directory. After `lean` exits, the script copies the module's outputs
 from the scratch directory to the paths that Lake asked for.
 
 Result: code that runs while module `M` elaborates can change the outputs of `M` only.
 
-The script calls the Landlock system calls directly. It does not read `/proc`, so it
-works inside another Landlock sandbox that hides `/proc`.
+The landrun binary is `bin/hermetic-landrun` in the shim sysroot. `make-sysroot.sh`
+puts it there, so the build step's own sandbox can execute it.
 
 Environment (set by the trusted workflow, inherited through Lake):
-  HERMETIC_RO_PATHS  colon-separated paths that `lean` can read and execute.
-                     Paths that do not exist are ignored.
-  HERMETIC_SCRATCH   directory for the private scratch directories.
-                     Default: `$PWD/.lake/hermetic-scratch`.
+  HERMETIC_RO_PATHS      colon-separated paths that `lean` can read and execute.
+                         Paths that do not exist are ignored.
+  HERMETIC_SCRATCH       directory for the private scratch directories.
+                         Default: `$PWD/.lake/hermetic-scratch`.
+  HERMETIC_LANDRUN_ARGS  extra landrun arguments, separated by spaces.
 """
 
-import ctypes
 import errno
 import os
 import shutil
 import signal
 import stat
-import struct
 import sys
 import tempfile
-
-# Landlock system call numbers. They are the same on x86_64 and aarch64.
-SYS_LANDLOCK_CREATE_RULESET = 444
-SYS_LANDLOCK_ADD_RULE = 445
-SYS_LANDLOCK_RESTRICT_SELF = 446
-LANDLOCK_CREATE_RULESET_VERSION = 1
-LANDLOCK_RULE_PATH_BENEATH = 1
-PR_SET_NO_NEW_PRIVS = 38
-
-FS_EXECUTE = 1 << 0
-FS_WRITE_FILE = 1 << 1
-FS_READ_FILE = 1 << 2
-FS_READ_DIR = 1 << 3
-FS_REMOVE_DIR = 1 << 4
-FS_REMOVE_FILE = 1 << 5
-FS_MAKE_DIR = 1 << 7
-FS_MAKE_REG = 1 << 8
-FS_MAKE_SYM = 1 << 12
-FS_TRUNCATE = 1 << 14  # ABI 3
-# Every filesystem right of each ABI version. A handled right is denied unless a rule
-# grants it. `FS_REFER` (bit 13, ABI 2) is never granted: it controls a link or rename
-# into another directory.
-FS_ALL_BY_ABI = {1: (1 << 13) - 1, 2: (1 << 14) - 1, 3: (1 << 15) - 1, 5: (1 << 16) - 1}
-NET_TCP_ALL = 0b11  # bind and connect, ABI 4
-SCOPE_ALL = 0b11  # abstract UNIX sockets and signals, ABI 6
-
-FS_READ = FS_READ_FILE | FS_READ_DIR | FS_EXECUTE
-FS_WRITE_DIR = (
-    FS_READ_FILE | FS_READ_DIR | FS_WRITE_FILE | FS_TRUNCATE
-    | FS_REMOVE_DIR | FS_REMOVE_FILE | FS_MAKE_DIR | FS_MAKE_REG | FS_MAKE_SYM
-)
-FS_FILE_RIGHTS = FS_EXECUTE | FS_WRITE_FILE | FS_READ_FILE | FS_TRUNCATE
 
 EXIT_BAD_OUTPUT = 97
 EXIT_NO_SANDBOX = 98
 
-libc = ctypes.CDLL(None, use_errno=True)
-libc.syscall.restype = ctypes.c_long
 
-
-def syscall(*args):
-    result = libc.syscall(*args)
-    if result < 0:
-        err = ctypes.get_errno()
-        raise OSError(err, os.strerror(err))
-    return result
-
-
-def confine(read_paths, write_dir):
-    """Restrict this process: read `read_paths`, write `write_dir`, nothing else."""
-    abi = syscall(SYS_LANDLOCK_CREATE_RULESET, None, ctypes.c_size_t(0),
-                  LANDLOCK_CREATE_RULESET_VERSION)
-    handled_fs = FS_ALL_BY_ABI[max(v for v in FS_ALL_BY_ABI if v <= abi)]
-    fields = [handled_fs]
-    if abi >= 4:
-        fields.append(NET_TCP_ALL)
-    if abi >= 6:
-        fields.append(SCOPE_ALL)
-    attr = struct.pack(f"{len(fields)}Q", *fields)
-    ruleset = syscall(SYS_LANDLOCK_CREATE_RULESET, attr, ctypes.c_size_t(len(attr)), 0)
-
-    def allow(path, rights):
-        try:
-            fd = os.open(path, os.O_PATH | os.O_CLOEXEC)
-        except FileNotFoundError:
-            return
-        if not stat.S_ISDIR(os.fstat(fd).st_mode):
-            rights &= FS_FILE_RIGHTS
-        rule = struct.pack("=Qi", rights & handled_fs, fd)
-        syscall(SYS_LANDLOCK_ADD_RULE, ruleset, LANDLOCK_RULE_PATH_BENEATH, rule, 0)
-        os.close(fd)
-
+def landrun_command(landrun, read_paths, priv, command):
+    """The landrun command line: read `read_paths`, write `priv`, nothing else."""
+    cmd = [landrun] + os.environ.get("HERMETIC_LANDRUN_ARGS", "").split()
     for path in read_paths:
-        allow(path, FS_READ)
-    allow("/dev/null", FS_READ_FILE | FS_WRITE_FILE)
-    allow("/dev/urandom", FS_READ_FILE)
-    allow(write_dir, FS_WRITE_DIR)
-    if libc.prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) != 0:
-        err = ctypes.get_errno()
-        raise OSError(err, os.strerror(err))
-    syscall(SYS_LANDLOCK_RESTRICT_SELF, ruleset, 0)
-    os.close(ruleset)
+        if os.path.exists(path):
+            cmd += ["--rox", path]
+    cmd += ["--rw", "/dev/null", "--ro", "/dev/urandom", "--rw", priv]
+    # Lake passes its whole environment to `lean`. Do the same.
+    for name in os.environ:
+        cmd += ["--env", name]
+    return cmd + ["--"] + command
 
 
 def redirect_outputs(argv, priv):
@@ -167,6 +100,7 @@ def install(src, dst):
 def main():
     shim_sysroot = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     real_lean = os.path.join(os.path.realpath(os.path.join(shim_sysroot, "real-sysroot")), "bin", "lean")
+    landrun = os.path.join(shim_sysroot, "bin", "hermetic-landrun")
     argv = sys.argv[1:]
 
     # Lake asks `lean` for its sysroot. Answer with the shim sysroot so that Lake
@@ -184,13 +118,13 @@ def main():
     priv = tempfile.mkdtemp(prefix="m.", dir=scratch_root)
     try:
         args, outputs = redirect_outputs(argv, priv)
+        cmd = landrun_command(landrun, read_paths, priv, [real_lean] + args)
         child = os.fork()
         if child == 0:
             try:
-                confine(read_paths, priv)
-                os.execv(real_lean, [real_lean] + args)
+                os.execv(cmd[0], cmd)
             except BaseException as e:  # never return into the parent's code
-                sys.stderr.write(f"hermetic: cannot start the sandbox: {e}\n")
+                sys.stderr.write(f"hermetic: cannot start landrun: {e}\n")
                 os._exit(EXIT_NO_SANDBOX)
         for sig in (signal.SIGTERM, signal.SIGINT):
             signal.signal(sig, lambda s, _frame: os.kill(child, s))

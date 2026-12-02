@@ -152,13 +152,15 @@ jobs:
           fi
 
       # PROTOTYPE (per-module write confinement). The shim sysroot is in the workspace,
-      # which the landrun sandbox mounts read-only, so PR code cannot change it.
+      # which the build sandbox can read and execute but not write, so PR code cannot
+      # change it. It holds a copy of the runner's `landrun` for the per-module sandbox.
       - name: create the hermetic shim sysroot
         shell: bash
         run: |
           tools-branch/scripts/hermetic/make-sysroot.sh "${TRUSTED_LEAN_PREFIX:?}" "$GITHUB_WORKSPACE/hermetic-sysroot"
           uname -r
           python3 --version
+          landrun --version
 
       # Get this commit's oleans into the local cache — see the action for the steps.
       - name: Get cache
