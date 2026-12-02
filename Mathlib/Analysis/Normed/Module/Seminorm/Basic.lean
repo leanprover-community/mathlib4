@@ -127,10 +127,13 @@ instance instSeminormClass : SeminormClass (Seminorm 𝕜 E) 𝕜 E where
 
 /-- Turn an element of a type `F` satisfying `SeminormClass F 𝕜 E` into an actual
 `Seminorm` on `E`. -/
-@[coe]
 def ofClass [FunLike F E ℝ] [SeminormClass F 𝕜 E] (f : F) : Seminorm 𝕜 E where
   __ := AddGroupSeminorm.ofClass f
   smul' := map_smul_eq_mul f
+
+@[simp]
+theorem coe_ofClass [FunLike F E ℝ] [SeminormClass F 𝕜 E] (f : F) : ⇑(ofClass f) = f :=
+  rfl
 
 @[ext]
 theorem ext {p q : Seminorm 𝕜 E} (h : ∀ x, (p : E → ℝ) x = q x) : p = q :=
