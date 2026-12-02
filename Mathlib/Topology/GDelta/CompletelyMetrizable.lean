@@ -5,7 +5,6 @@ Authors: Justin Palumbo
 -/
 module
 
-
 public import Mathlib.Topology.Metrizable.CompletelyMetrizable
 public import Mathlib.Topology.Separation.GDelta
 
