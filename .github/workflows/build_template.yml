@@ -151,12 +151,37 @@ jobs:
             exit 1
           fi
 
+      # PROTOTYPE (per-module write confinement). The shim sysroot is in the workspace,
+      # which the landrun sandbox mounts read-only, so PR code cannot change it.
+      - name: create the hermetic shim sysroot
+        shell: bash
+        run: |
+          tools-branch/scripts/hermetic/make-sysroot.sh "${TRUSTED_LEAN_PREFIX:?}" "$GITHUB_WORKSPACE/hermetic-sysroot"
+          uname -r
+          python3 --version
+
       # Get this commit's oleans into the local cache — see the action for the steps.
       - name: Get cache
         uses: ./workflow-actions/.github/actions/get-cache
         with:
           working_directory: pr-branch
           cache_bin: ../tools-branch/.lake/build/bin/cache
+
+      # PROTOTYPE: a module that tries to change another module's outputs must fail.
+      - name: hermetic probe
+        run: |
+          export HERMETIC_RO_PATHS=/usr:/etc/timezone:/home/lean/.elan:/home/lean/actions-runner/_work
+          shim="$PWD/hermetic-sysroot"
+          cd pr-branch
+          ../tools-branch/scripts/hermetic/run-probe.sh "$shim" .lake/hermetic-probe
+
+      # PROTOTYPE: rebuild a sample of Mathlib with the shim, then without it.
+      - name: hermetic sample rebuild
+        run: |
+          export HERMETIC_RO_PATHS=/usr:/etc/timezone:/home/lean/.elan:/home/lean/actions-runner/_work
+          shim="$PWD/hermetic-sysroot"
+          cd pr-branch
+          ../tools-branch/scripts/hermetic/rebuild-sample.sh "$shim" Mathlib/Tactic Mathlib/Order
 
       - name: update {Mathlib, Tactic, Counterexamples, Archive}.lean
         id: mk_all
@@ -186,6 +211,10 @@ jobs:
           fi
           echo "::endgroup::"
 
+          # PROTOTYPE: Lake runs every `lean` process through the shim.
+          export HERMETIC_RO_PATHS=/usr:/etc/timezone:/home/lean/.elan:/home/lean/actions-runner/_work
+          export LAKE_OVERRIDE_LEAN=true
+          export LEAN="$PWD/../hermetic-sysroot/bin/lean"
           ../tools-branch/scripts/lake-build-with-retry.sh Mathlib
           # results of build at pr-branch/.lake/build_summary_Mathlib.json
       - name: end gh-problem-match-wrap for build step
