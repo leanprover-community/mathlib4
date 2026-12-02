@@ -15,7 +15,9 @@ name: Publish Lake cache
 # into its artifact cache and compiles nothing. A warm start from the nearest
 # published ancestor limits the packing to the modules that changed. The
 # `publish` job uploads the staged set with a short-lived credential from the
-# cache broker.
+# cache broker. The `consume` job then builds a project that requires mathlib
+# at the published commit, on Linux, macOS and Windows, and fails if `lake
+# build` compiles any module outside the project after `lake exe cache get`.
 #
 # Only a completed run of "continuous integration" on master starts the
 # workflow, so only master's copy of this file runs, on master commits.
@@ -42,8 +44,6 @@ permissions:
 
 env:
   BUILT_SHA: ${{ github.event.workflow_run.head_sha }}
-  # Disable Lake's automatic fetching of cloud builds, as in `build_template.yml`.
-  LAKE_NO_CACHE: true
   MATHLIB_CACHE_BASE_URL: ${{ vars.MATHLIB_CACHE_BASE_URL }}
   MATHLIB_CACHE_PARALLEL_MAX: ${{ vars.MATHLIB_CACHE_PARALLEL_MAX }}
 
@@ -69,6 +69,8 @@ jobs:
     env:
       # Lake's cache of the workspace, relative to `pr-branch`.
       LAKE_CACHE_DIR: .lake/cache
+      # Disable Lake's automatic fetching of cloud builds, as in `build_template.yml`.
+      LAKE_NO_CACHE: true
     defaults:
       run:
         shell: landrun --rox /usr --ro /etc/timezone --rw /dev --rox /home/lean/.elan --rox /home/lean/actions-runner/_work --rox /home/lean/.cache/mathlib/ --rw pr-branch/.lake/ --env PATH --env HOME --env GITHUB_OUTPUT --env CI --env LAKE_CACHE_DIR --env LAKE_NO_CACHE --env LAKE_ARTIFACT_CACHE -- bash -euxo pipefail {0}
@@ -215,6 +217,8 @@ jobs:
     permissions:
       contents: read
       id-token: write
+    env:
+      LAKE_NO_CACHE: true
     steps:
       - name: Download the staging directory
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -276,3 +280,74 @@ jobs:
           MATHLIB_LAKE_CACHE_PUT_URL: ${{ secrets.MATHLIB_LAKE_CACHE_R2_PUT_URL }}
         run: |
           lake env "$CACHE_BIN" put --lake --staging-dir="$RUNNER_TEMP/lake-cache-staging"
+
+  # A project that requires mathlib at the published commit, built as a user
+  # builds it: `lake exe cache get` with Lake's defaults, then `lake build`.
+  consume:
+    name: Consume Lake cache (${{ matrix.os }})
+    needs: publish
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    env:
+      # `lake exe cache get` reads Lake's cache.
+      MATHLIB_CACHE_LAKE: 1
+      # `lake update` skips mathlib's post-update hook; the next step runs it.
+      MATHLIB_NO_CACHE_ON_UPDATE: 1
+    steps:
+      - name: Create the project
+        run: |
+          mkdir downstream
+          cd downstream
+          curl -fsSL --retry 5 -o lean-toolchain \
+            "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${BUILT_SHA}/lean-toolchain"
+          cat > lakefile.toml <<EOF
+          name = "downstream"
+          defaultTargets = ["Downstream"]
+
+          [[require]]
+          name = "mathlib"
+          scope = "leanprover-community"
+          git = "https://github.com/${GITHUB_REPOSITORY}"
+          rev = "${BUILT_SHA}"
+
+          [[lean_lib]]
+          name = "Downstream"
+          EOF
+          printf 'import Mathlib\n' > Downstream.lean
+
+      - name: Install Lean
+        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+        with:
+          lake-package-directory: downstream
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+
+      - name: lake update
+        working-directory: downstream
+        run: lake update --keep-toolchain
+
+      - name: lake exe cache get
+        working-directory: downstream
+        run: lake exe cache get
+
+      - name: lake build
+        working-directory: downstream
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee build.log
+          rebuilt="$(grep -E '\] Built ' build.log | grep -v '\] Built Downstream' || true)"
+          if [ -n "${rebuilt}" ]; then
+            echo "::error::lake build compiled $(printf '%s\n' "${rebuilt}" | wc -l | tr -d ' ') module(s) outside the project after lake exe cache get:"
+            printf '%s\n' "${rebuilt}"
+            exit 1
+          fi
