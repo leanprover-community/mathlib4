@@ -1165,6 +1165,28 @@ lemma BoundedVariationOn.id_Icc (a b : ℝ) : BoundedVariationOn id (Icc a b) :=
 
 end Monotone
 
+/-! ### Comparison of variations -/
+
+section Comparison
+
+variable {F : Type*} [TopologicalSpace F] [WeakPseudoEMetricSpace F]
+
+/-- If the distance between the values of `f` at any two ordered points of `s` is at most the
+distance between the corresponding values of `g`, then the variation of `f` on `s` is at most
+the variation of `g` on `s`. -/
+theorem eVariationOn.le_of_edist_le {f : α → E} {g : α → F} {s : Set α}
+    (h : ∀ x ∈ s, ∀ y ∈ s, x ≤ y → edist (f x) (f y) ≤ edist (g x) (g y)) :
+    eVariationOn f s ≤ eVariationOn g s := by
+  refine iSup_le fun ⟨n, u, hu, us⟩ ↦ ?_
+  calc ∑ i ∈ Finset.range n, edist (f (u (i + 1))) (f (u i))
+      ≤ ∑ i ∈ Finset.range n, edist (g (u (i + 1))) (g (u i)) := by
+        refine Finset.sum_le_sum fun i _ ↦ ?_
+        rw [edist_comm, edist_comm (g _)]
+        exact h _ (us i) _ (us (i + 1)) (hu (Nat.le_succ i))
+    _ ≤ eVariationOn g s := eVariationOn.sum_le hu us
+
+end Comparison
+
 /-! ### Lipschitz functions and bounded variation -/
 
 section LipschitzOnWith

@@ -7,7 +7,9 @@ module
 
 public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Topology.EMetricSpace.BoundedVariation
 
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.ArcLength
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 
 /-! # Riemannian manifolds
@@ -183,6 +185,19 @@ instance : IsRiemannianManifold 𝓘(ℝ, F) F := by
     rw [pathELength_eq_lintegral_mfderivWithin_Icc]
     simp only [mfderivWithin_eq_fderivWithin, eNorm_tangentSpace_vectorSpace]
     exact lintegral_fderiv_lineMap_eq_edist
+
+/-- In an inner product space, the length `pathELength` of a path which is continuous on
+`[a, b]` and differentiable on `(a, b)` with derivative continuous on `(a, b)`, defined as the
+integral of its speed, coincides with its variation on `[a, b]`, i.e., with its length as a curve
+in the metric space. -/
+lemma Manifold.pathELength_eq_eVariationOn {γ : ℝ → F} {a b : ℝ}
+    (hγc : ContinuousOn γ (Icc a b)) (hγd : DifferentiableOn ℝ γ (Ioo a b))
+    (hγ'c : ContinuousOn (deriv γ) (Ioo a b)) :
+    pathELength 𝓘(ℝ, F) γ a b = eVariationOn γ (Icc a b) := by
+  rw [eVariationOn_Icc_eq_lintegral_eNorm_deriv hγc hγd hγ'c,
+    pathELength_eq_lintegral_mfderiv_Icc]
+  simp only [mfderiv_eq_fderiv, eNorm_tangentSpace_vectorSpace]
+  rfl
 
 end
 
