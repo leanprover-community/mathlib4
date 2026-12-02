@@ -461,7 +461,7 @@ theorem two_mul_cauchyIndex_inv_algebraMap {p : ℝ[X]} {a b : ℝ} (hab : a ≤
       signRight_of_eval_ne_zero hgr, one_mul]
   have ihl := ih _ hdeg har.le hga hgr rfl
   have ihr := ih _ hdeg hrb.le hgr hgb rfl
-  rw [← cauchyIndex_add_jump_add_cauchyIndex _ har hrb, hjump, hfg, hleft, hright, eval_mul,
+  rw [← cauchyIndex_add_jump_add_cauchyIndex _ ⟨har, hrb⟩, hjump, hfg, hleft, hright, eval_mul,
     eval_mul, sign_mul, sign_mul, hlt har, hgt hrb]
   split_ifs <;> simp only [coe_neg, coe_one, neg_mul, one_mul] <;> linarith
 
