@@ -13,7 +13,6 @@ public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 We gather miscellaneous results about units given by sums of powers of roots of unit, the so-called
 *cyclotomic units*.
 
-
 ## Main results
 
 * `IsPrimitiveRoot.associated_sub_one_pow_sub_one_of_coprime` : given an `n`-th primitive root of
@@ -24,7 +23,10 @@ We gather miscellaneous results about units given by sums of powers of roots of 
   where `2 ≤ n`, we have that `ζ - 1` and `ζ ^ (i + j) - ζ ^ i` are associated for all and `j`
   coprime with `n` and all `i`.
 
-## Implementation details
+See `IsPrimitiveRoot.isUnit_sub_one_iff` in `Mathlib.RingTheory.Polynomial.Cyclotomic.Eval` for a
+characterisation of when `ζ - 1` is a unit.
+
+## Implementation notes
 
 We sometimes state series of results of the form `a = u * b`, `IsUnit u` and `Associated a b`.
 Often, `Associated a b` is everything one needs, and it is more convenient to use, we include the

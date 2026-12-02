@@ -6,20 +6,21 @@ Authors: Sébastien Gouëzel, Anatole Dedecker
 module
 
 public meta import Lean.Meta.Tactic.Rfl
-public import Mathlib.Analysis.LocallyConvex.Bounded
 public import Mathlib.Analysis.LocallyConvex.WithSeminorms
-public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.SpecificLimits.Normed
-public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.RingTheory.Finiteness.Cofinite
-public import Mathlib.RingTheory.Finiteness.Projective
 public import Mathlib.RingTheory.LocalRing.Basic
 public import Mathlib.Topology.Algebra.Module.Complement
 public import Mathlib.Topology.Algebra.Module.Determinant
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
-public import Mathlib.Topology.Algebra.Module.Simple
-public import Mathlib.Topology.Algebra.SeparationQuotient.FiniteDimensional
 public import Mathlib.Topology.Maps.Strict.Basic
+
+import Mathlib.Analysis.LocallyConvex.Bounded
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.RingTheory.Finiteness.Projective
+import Mathlib.Topology.Algebra.Module.Simple
+import Mathlib.Topology.Algebra.SeparationQuotient.FiniteDimensional
 
 /-!
 # Finite-dimensional topological vector spaces over complete fields
@@ -319,8 +320,8 @@ space. -/
 def _root_.Module.End.toContinuousLinearMap (E : Type v) [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E] : (E →ₗ[𝕜] E) ≃ₐ[𝕜] (E →L[𝕜] E) :=
   { LinearMap.toContinuousLinearMap with
-    map_mul' := fun _ _ ↦ rfl
-    commutes' := fun _ ↦ rfl }
+    map_mul' _ _ := rfl
+    map_smul' _ _ := rfl }
 
 @[simp]
 theorem coe_toContinuousLinearMap' (f : E →ₗ[𝕜] F') : ⇑(LinearMap.toContinuousLinearMap f) = f :=
@@ -574,6 +575,22 @@ theorem Submodule.isClosed_of_finiteDimensional
 @[deprecated (since := "2026-10-29")]
 alias Submodule.closed_of_finiteDimensional := Submodule.isClosed_of_finiteDimensional
 
+/-- If a linearly independent family spans a dense subspace of a Hausdorff topological vector
+space, then the dimension of the space is the cardinality of the family.
+
+When the family is infinite, both sides are `0` due to the junk values. -/
+theorem LinearIndependent.finrank_eq_natCard_of_dense [T2Space E] {ι : Type*} {v : ι → E}
+    (hv : LinearIndependent 𝕜 v) (hd : Dense (Submodule.span 𝕜 (Set.range v) : Set E)) :
+    Module.finrank 𝕜 E = Nat.card ι := by
+  cases finite_or_infinite ι
+  · have := FiniteDimensional.span_of_finite 𝕜 (Set.finite_range v)
+    rw [(Submodule.span 𝕜 _).isClosed_of_finiteDimensional.dense_iff,
+      Submodule.coe_eq_univ] at hd
+    exact Module.finrank_eq_nat_card_basis (Basis.mk hv hd.ge)
+  · rw [Nat.card_eq_zero_of_infinite, Module.finrank_of_not_finite]
+    intro
+    exact Finite.false hv.finite
+
 /-- If `s` is a closed subspace with finite codimension, any subspace containing `s` is closed. -/
 theorem Submodule.isClosed_mono_of_finiteDimensional_quotient
     {s t : Submodule 𝕜 E} [FiniteDimensional 𝕜 (E ⧸ s)] (s_closed : IsClosed (s : Set E))
@@ -814,7 +831,7 @@ lemma Submodule.ClosedComplemented.of_finiteDimensional_of_le
   obtain ⟨p, hp⟩ := hA
   obtain ⟨C, hBC⟩ := B.exists_isCompl
   refine ⟨((projectionOnto B C hBC).domRestrict A).toContinuousLinearMap ∘SL p, fun x ↦ ?_⟩
-  simp [hp ⟨x, hB x.2⟩]
+  simp [hp ⟨x, hB x.property⟩]
 
 omit [IsTopologicalAddGroup F] [ContinuousSMul 𝕜 F] in
 theorem ContinuousLinearMap.ker_closedComplemented_of_finiteDimensional_range [T2Space F]

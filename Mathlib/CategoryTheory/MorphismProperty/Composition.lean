@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.MorphismProperty.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Compatibilities of properties of morphisms with respect to composition
 
@@ -16,7 +19,6 @@ which means that `P f → P g → P (f ≫ g)`. We also introduce the type class
 -/
 
 @[expose] public section
-
 
 universe w v v' u u'
 

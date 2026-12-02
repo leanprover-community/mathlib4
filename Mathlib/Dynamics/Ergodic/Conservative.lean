@@ -49,7 +49,6 @@ recurrent set, conservative dynamical system, Poincare recurrence theorem
 
 public section
 
-
 open Filter Function MeasureTheory Measure Set
 
 variable {α : Type*} [MeasurableSpace α] {f : α → α} {μ : Measure α} {s : Set α}
