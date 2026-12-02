@@ -203,9 +203,13 @@ instance canLift : CanLift ℝ≥0∞ ℝ≥0 ofNNReal (· ≠ ∞) := WithTop.c
 
 @[simp] theorem none_eq_top : (none : ℝ≥0∞) = ∞ := rfl
 
-@[simp] theorem some_eq_coe (a : ℝ≥0) : (Option.some a : ℝ≥0∞) = (↑a : ℝ≥0∞) := rfl
+@[simp] theorem optionSome_eq_ofNNReal (a : ℝ≥0) : (Option.some a : ℝ≥0∞) = (↑a : ℝ≥0∞) := rfl
 
-@[simp] theorem some_eq_coe' (a : ℝ≥0) : (WithTop.some a : ℝ≥0∞) = (↑a : ℝ≥0∞) := rfl
+@[deprecated (since := "2026-11-20")] protected alias some_eq_coe := optionSome_eq_ofNNReal
+
+@[simp] theorem withTopSome_eq_ofNNReal (a : ℝ≥0) : (WithTop.some a : ℝ≥0∞) = (↑a : ℝ≥0∞) := rfl
+
+@[deprecated (since := "2026-11-20")] protected alias some_eq_coe' := withTopSome_eq_ofNNReal
 
 lemma coe_injective : Injective ((↑) : ℝ≥0 → ℝ≥0∞) := WithTop.coe_injective
 
@@ -453,14 +457,18 @@ def neTopEquivNNReal : { a | a ≠ ∞ } ≃ ℝ≥0 where
   left_inv := fun x => Subtype.ext <| coe_toNNReal x.property
   right_inv := toNNReal_coe
 
-theorem cinfi_ne_top [InfSet α] (f : ℝ≥0∞ → α) : ⨅ x : { x // x ≠ ∞ }, f x = ⨅ x : ℝ≥0, f x :=
+theorem ciInf_ne_top [InfSet α] (f : ℝ≥0∞ → α) : ⨅ x : { x // x ≠ ∞ }, f x = ⨅ x : ℝ≥0, f x :=
   Eq.symm <| neTopEquivNNReal.symm.surjective.iInf_congr _ fun _ => rfl
 
-theorem iInf_ne_top [CompleteLattice α] (f : ℝ≥0∞ → α) :
-    ⨅ (x) (_ : x ≠ ∞), f x = ⨅ x : ℝ≥0, f x := by rw [iInf_subtype', cinfi_ne_top]
+@[deprecated (since := "2026-12-01")] alias cinfi_ne_top := ciInf_ne_top
 
-theorem csupr_ne_top [SupSet α] (f : ℝ≥0∞ → α) : ⨆ x : { x // x ≠ ∞ }, f x = ⨆ x : ℝ≥0, f x :=
-  @cinfi_ne_top αᵒᵈ _ _
+theorem iInf_ne_top [CompleteLattice α] (f : ℝ≥0∞ → α) :
+    ⨅ (x) (_ : x ≠ ∞), f x = ⨅ x : ℝ≥0, f x := by rw [iInf_subtype', ciInf_ne_top]
+
+theorem ciSup_ne_top [SupSet α] (f : ℝ≥0∞ → α) : ⨆ x : { x // x ≠ ∞ }, f x = ⨆ x : ℝ≥0, f x :=
+  @ciInf_ne_top αᵒᵈ _ _
+
+@[deprecated (since := "2026-12-01")] alias csupr_ne_top := ciSup_ne_top
 
 theorem iSup_ne_top [CompleteLattice α] (f : ℝ≥0∞ → α) :
     ⨆ (x) (_ : x ≠ ∞), f x = ⨆ x : ℝ≥0, f x :=
