@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Basic
 public import Mathlib.CategoryTheory.LiftingProperties.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lifting properties and adjunction
 
@@ -19,7 +22,6 @@ has the left lifting property in `C` with respect to `F.map p`.
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory
 

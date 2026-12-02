@@ -8,8 +8,9 @@ module
 public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.Algebra.BigOperators.RingEquiv
 public import Mathlib.Data.Matrix.Mul
-public import Mathlib.GroupTheory.DedekindFinite
 public import Mathlib.LinearAlgebra.Pi
+
+import Mathlib.GroupTheory.DedekindFinite
 
 /-!
 # Matrices
@@ -378,7 +379,6 @@ end Matrix
 /-!
 ### Bundled versions of `Matrix.map`
 -/
-
 
 namespace Equiv
 
