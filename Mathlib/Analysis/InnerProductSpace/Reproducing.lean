@@ -84,6 +84,8 @@ It is essential for performance that synthesizing `FunLike` instances is fast.
 So, we need to be careful with the following generic `FunLike` instance.
 To ensure that it fails quickly, we ensure its first subgoal is `RKHS 𝕜 H X V` instead of
 something like `RCLike 𝕜` (which has many more available instances and will fail slowly).
+Writing `{_ : ...}` in place of `[...]` tells type class synthesis to not synthesize that
+hypothesis and to instead fill it in with unification.
 Lean's algorithm that determines this synth order mistakenly rejects this,
 so we have to set `synthInstance.checkSynthOrder` to false.
 -/
