@@ -265,7 +265,7 @@ theorem unifLpTail_iff_tendsto_iSup_eLpNorm_zero (h : p ≠ 0) :
   nth_rw 1 [← zero_rpow_of_pos h₀]
   exact (ENNReal.tendsto_rpow_const_iff_tendsto h₀.ne').symm
 
-theorem unifLpTail_zero_exponent_iff (hf : ∀ i, AEStronglyMeasurable (f i) μ) :
+theorem unifLpTail_exponent_zero_iff (hf : ∀ i, AEStronglyMeasurable (f i) μ) :
     UnifLpTail f 0 μ ↔ Tendsto (fun M ↦ ⨆ (i : ι), μ { x | M ≤ ‖f i x‖ₑ }) (𝓝 ∞) (𝓝 0) := by
   rw [UnifLpTail]
   apply tendsto_congr'
@@ -281,7 +281,7 @@ theorem unifLpTail_zero_exponent_iff (hf : ∀ i, AEStronglyMeasurable (f i) μ)
   rw [hfx, eNorm_zero] at hxM
   exact hM.not_ge hxM
 
-theorem unifLpTail_top_exponent_iff (hf : ∀ i, AEStronglyMeasurable (f i) μ) :
+theorem unifLpTail_exponent_top_iff (hf : ∀ i, AEStronglyMeasurable (f i) μ) :
     UnifLpTail f ∞ μ ↔ ⨆ i, eLpNormEssSup (f i) μ < ∞ := by
   constructor <;> intro h
   · -- Direct implication: if `eLpNormEssSup (f i) (μ.restrict { x | M ≤ ‖f i x‖ₑ })` converges to
@@ -312,14 +312,14 @@ theorem unifLpTail_top_exponent_iff (hf : ∀ i, AEStronglyMeasurable (f i) μ) 
     filter_upwards [ae_le_eLpNormEssSup (f := f i)] with x hx hxm
     grind [le_iSup (fun j ↦ eLpNormEssSup (f j) μ) i]
 
-private theorem unifLpTail_zero_exponent_add (hf : UnifLpTail f 0 μ) (hg : UnifLpTail g 0 μ)
+private theorem unifLpTail_exponent_zero_add (hf : UnifLpTail f 0 μ) (hg : UnifLpTail g 0 μ)
     (hfm : ∀ i, AEStronglyMeasurable (f i) μ) (hgm : ∀ i, AEStronglyMeasurable (g i) μ) :
     UnifLpTail (f + g) 0 μ := by
   -- If `c ≤ f i + g i`, then either `c / 2 ≤ ‖f i‖ₑ` or `c / 2 ≤ ‖g i‖ₑ`.
   -- By this observation, `{ c ≤ ‖f i + g i‖ₑ } ⊆ { c / 2 ≤ ‖f i‖ₑ } ∪ { c / 2 ≤ ‖g i‖ₑ }`,
   -- and we can control the measure of the latter set.
-  simp only [unifLpTail_zero_exponent_iff hfm, unifLpTail_zero_exponent_iff hgm, Pi.add_def f g,
-    unifLpTail_zero_exponent_iff fun i ↦ (hfm i).add (hgm i), ENNReal.tendsto_nhds_zero] at hf hg ⊢
+  simp only [unifLpTail_exponent_zero_iff hfm, unifLpTail_exponent_zero_iff hgm, Pi.add_def f g,
+    unifLpTail_exponent_zero_iff fun i ↦ (hfm i).add (hgm i), ENNReal.tendsto_nhds_zero] at hf hg ⊢
   intro ε hε
   obtain ⟨a, ha, haμ⟩ : ∃ a < ∞, ∀ {c}, c ∈ Ioi a → ⨆ i, μ { x | c ≤ ‖f i x‖ₑ } ≤ ε / 2 :=
     _root_.nhds_top_basis.eventually_iff.1 (hf (ε / 2) (ε.half_pos hε.ne'))
