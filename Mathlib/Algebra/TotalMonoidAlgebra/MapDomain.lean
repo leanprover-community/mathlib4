@@ -178,7 +178,7 @@ then `TotalMonoidAlgebra.mapDomain f` is a ring homomorphism between their total
 @[to_additive (attr := simps) /--
 If `f : G → H` is a multiplicative homomorphism between two additive monoids with finite fibers,
 then `TotalAddMonoidAlgebra.mapDomain f` is a ring homomorphism between
-their additive monoid algebras. -/]
+their total additive monoid algebras. -/]
 def mapDomainNonUnitalRingHom (f : M →ₙ* N) [TendstoCofinite f] : R⟦M⟧ →ₙ+* R⟦N⟧ where
   toFun := mapDomain f
   map_zero' := mapDomain_zero f
@@ -199,11 +199,11 @@ lemma mapDomainNonUnitalRingHom_comp (f : N →ₙ* O) (g : M →ₙ* N)
   ext; simp
 
 variable (R) in
-/-- Equivalent monoids have additively isomorphic monoid algebras.
+/-- Equivalent monoids have additively isomorphic total monoid algebras.
 
 `MonoidAlgebra.mapDomain` as an `AddEquiv`. -/
 @[to_additive (dont_translate := R)
-/-- Equivalent additive monoids have additively isomorphic additive monoid algebras.
+/-- Equivalent additive monoids have additively isomorphic total additive monoid algebras.
 
 `AddMonoidAlgebra.mapDomain` as an `AddEquiv`. -/]
 def mapDomainAddEquiv (e : M ≃ N) : R⟦M⟧ ≃+ R⟦N⟧ where
@@ -337,9 +337,9 @@ lemma mapRingHom_comp_mapDomainRingHom (f : R →+* S) (g : M →* N) [TendstoCo
   ext; simp [TendstoCofinite.mapDomain_apply]
 
 variable (R) in
-/-- Isomorphic monoids have isomorphic monoid algebras. -/
+/-- Isomorphic monoids have isomorphic total monoid algebras. -/
 @[to_additive (dont_translate := R)
-/-- Isomorphic monoids have isomorphic additive monoid algebras. -/]
+/-- Isomorphic monoids have isomorphic total additive monoid algebras. -/]
 def mapDomainRingEquiv (e : M ≃* N) : R⟦M⟧ ≃+* R⟦N⟧ :=
   letI : TendstoCofinite e := tendstoCofinite_of_injective (MulEquiv.injective e)
   letI : TendstoCofinite e.symm := tendstoCofinite_of_injective (MulEquiv.injective e.symm)
@@ -369,9 +369,9 @@ lemma mapDomainRingEquiv_trans (e₁ : M ≃* N) (e₂ : N ≃* O) :
       (mapDomainRingEquiv R e₁).trans (mapDomainRingEquiv R e₂) := by ext; simp
 
 variable (M) in
-/-- Isomorphic rings have isomorphic monoid algebras. -/
+/-- Isomorphic rings have isomorphic total monoid algebras. -/
 @[to_additive (dont_translate := R S)
-/-- Isomorphic rings have isomorphic additive monoid algebras. -/]
+/-- Isomorphic rings have isomorphic total additive monoid algebras. -/]
 def mapRingEquiv (e : R ≃+* S) : R⟦M⟧ ≃+* S⟦M⟧ :=
   .ofRingHom (mapRingHom M e) (mapRingHom M e.symm)
     (by simp [← mapRingHom_comp]) (by simp [← mapRingHom_comp])
@@ -397,9 +397,9 @@ lemma mapRingEquiv_trans (e₁ : R ≃+* S) (e₂ : S ≃+* T) :
     mapRingEquiv M (e₁.trans e₂) =
       (mapRingEquiv M e₁).trans (mapRingEquiv M e₂) := by ext; simp
 
-/-- Nested monoid algebras can be taken in an arbitrary order. -/
+/-- Nested total monoid algebras can be taken in an arbitrary order. -/
 @[to_additive (dont_translate := R)
-/-- Nested additive monoid algebras can be taken in an arbitrary order. -/]
+/-- Nested total additive monoid algebras can be taken in an arbitrary order. -/]
 def commRingEquiv : R⟦M⟧⟦N⟧ ≃+* R⟦N⟧⟦M⟧ :=
   curryRingEquiv.symm.trans <| .trans (mapDomainRingEquiv _ <| .prodComm ..) curryRingEquiv
 
@@ -445,7 +445,7 @@ variable [Semiring R] [Add M] [HasAntidiagonal M]
 
 variable (R M) in
 /-- The equivalence between `TotalAddMonoidAlgebra` and `TotalMonoidAlgebra` in terms of
-`Multiplicative` -/
+`Multiplicative`. -/
 @[simps]
 def toMultiplicative : TotalAddMonoidAlgebra R M ≃+* TotalMonoidAlgebra R (Multiplicative M) where
   toFun x := .ofCoeff <| x.coeff.comp Multiplicative.toAdd
@@ -471,7 +471,8 @@ namespace TotalMonoidAlgebra
 variable [Semiring R] [Mul M] [HasMulAntidiagonal M]
 
 variable (R M) in
-/-- The equivalence between `TotalMonoidAlgebra` and `TotalAddMonoidAlgebra` in terms of `Additive` -/
+/-- The equivalence between `TotalMonoidAlgebra` and `TotalAddMonoidAlgebra`
+in terms of `Additive`. -/
 @[simps]
 def toAdditive : TotalMonoidAlgebra R M ≃+* TotalAddMonoidAlgebra R (Additive M) where
   toFun x := .ofCoeff <| x.coeff.comp Additive.toMul
