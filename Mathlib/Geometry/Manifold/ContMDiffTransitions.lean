@@ -107,8 +107,8 @@ theorem isManifold_of_rightInverse [IsManifold I n M]
     ← (hf.localInverseAt (g y)).symm.trans_assoc]
   exact symm_trans_trans_mem_contDiffGroupoid_of_contMDiffOn
     (IsManifold.chart_mem_maximalAtlas _) (IsManifold.chart_mem_maximalAtlas _)
-    ((hf.contMDiffOn_localInverseAt_symm_trans h _ _).mono (by simp))
-    ((hf.contMDiffOn_localInverseAt_symm_trans h _ _).mono (by simp))
+    (hf.contMDiffOn_localInverseAt_symm_trans h _ _)
+    (hf.contMDiffOn_localInverseAt_symm_trans h _ _)
 
 /-- If `M` is a `C^n` manifold, `f : M → M'` is surjective and `ContMDiffTransitions I n f` holds,
 then `M'` is a `C^n` manifold for the charts `hf.chartedSpace hf'` pushed forward from `M`. -/
