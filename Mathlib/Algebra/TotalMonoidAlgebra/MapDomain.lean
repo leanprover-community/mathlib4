@@ -299,6 +299,169 @@ lemma mapDomainRingHom_comp (f : N →* O) (g : M →* N)
     mapDomainRingHom R (f.comp g) = (mapDomainRingHom R f).comp (mapDomainRingHom R g) := by
   ext; simp
 
+variable (M) in
+/-- The ring homomorphism of total monoid algebras induced by a homomorphism of the base rings. -/
+@[to_additive (dont_translate := R S)
+/-- The ring homomorphism of total additive monoid algebras induced by
+a homomorphism of the base rings. -/]
+noncomputable def mapRingHom (f : R →+* S) : R⟦M⟧ →+* S⟦M⟧ where
+  toFun := .map f
+  map_zero' := TotalMonoidAlgebra.map_zero _
+  map_add' := TotalMonoidAlgebra.map_add _
+  map_one' := TotalMonoidAlgebra.map_one _
+  map_mul' := TotalMonoidAlgebra.map_mul _
+
+@[to_additive]
+lemma coe_mapRingHom (f : R →+* S) : ⇑(mapRingHom M f) = map f := rfl
+
+@[to_additive (attr := simp)]
+lemma coeff_mapRingHom (f : R →+* S) (x : R⟦M⟧) (m : M) :
+    (mapRingHom M f x).coeff m = f (x.coeff m) := by simp [mapRingHom]
+
+@[to_additive (attr := simp)]
+lemma mapRingHom_single (f : R →+* S) (a : M) (b : R) :
+    mapRingHom M f (single a b) = single a (f b) := by simp [mapRingHom]
+
+@[to_additive (dont_translate := R) (attr := simp)]
+lemma mapRingHom_id : mapRingHom M (.id R) = .id R⟦M⟧ := by ext; simp
+
+@[to_additive (dont_translate := R S T) (attr := simp)]
+lemma mapRingHom_comp (f : S →+* T) (g : R →+* S) :
+    mapRingHom M (f.comp g) = (mapRingHom M f).comp (mapRingHom M g) := by
+  ext; simp
+
+@[to_additive (dont_translate := R S)]
+lemma mapRingHom_comp_mapDomainRingHom (f : R →+* S) (g : M →* N) [TendstoCofinite g] :
+    (mapRingHom N f).comp (mapDomainRingHom R g) =
+      (mapDomainRingHom S g).comp (mapRingHom M f) := by
+  ext; simp [TendstoCofinite.mapDomain_apply]
+
+variable (R) in
+/-- Isomorphic monoids have isomorphic monoid algebras. -/
+@[to_additive (dont_translate := R)
+/-- Isomorphic monoids have isomorphic additive monoid algebras. -/]
+def mapDomainRingEquiv (e : M ≃* N) : R⟦M⟧ ≃+* R⟦N⟧ :=
+  letI : TendstoCofinite e := tendstoCofinite_of_injective (MulEquiv.injective e)
+  letI : TendstoCofinite e.symm := tendstoCofinite_of_injective (MulEquiv.injective e.symm)
+  .ofRingHom (mapDomainRingHom R e) (mapDomainRingHom R e.symm)
+    (by simp [← mapDomainRingHom_comp]) (by simp [← mapDomainRingHom_comp])
+
+@[to_additive (attr := simp)]
+lemma coeff_mapDomainRingEquiv (e : M ≃* N) (x : R⟦M⟧) :
+    (mapDomainRingEquiv R e x).coeff = x.coeff ∘ ⇑e.symm := coeff_mapDomainAddEquiv ..
+
+@[to_additive (attr := simp)]
+lemma mapDomainRingEquiv_single (e : M ≃* N) (r : R) (m : M) :
+    mapDomainRingEquiv R e (single m r) = single (e m) r := by simp [mapDomainRingEquiv]
+
+@[to_additive]
+lemma toRingHom_mapDomainRingEquiv (e : M ≃* N) :
+    letI : TendstoCofinite e := tendstoCofinite_of_injective (MulEquiv.injective e)
+    (mapDomainRingEquiv R e).toRingHom = mapDomainRingHom R e := rfl
+
+@[to_additive (attr := simp)]
+lemma symm_mapDomainRingEquiv (e : M ≃* N) :
+    (mapDomainRingEquiv R e).symm = mapDomainRingEquiv R e.symm := rfl
+
+@[to_additive (attr := simp)]
+lemma mapDomainRingEquiv_trans (e₁ : M ≃* N) (e₂ : N ≃* O) :
+    mapDomainRingEquiv R (e₁.trans e₂) =
+      (mapDomainRingEquiv R e₁).trans (mapDomainRingEquiv R e₂) := by ext; simp
+
+variable (M) in
+/-- Isomorphic rings have isomorphic monoid algebras. -/
+@[to_additive (dont_translate := R S)
+/-- Isomorphic rings have isomorphic additive monoid algebras. -/]
+def mapRingEquiv (e : R ≃+* S) : R⟦M⟧ ≃+* S⟦M⟧ :=
+  .ofRingHom (mapRingHom M e) (mapRingHom M e.symm)
+    (by simp [← mapRingHom_comp]) (by simp [← mapRingHom_comp])
+
+@[to_additive (attr := simp)]
+lemma coeff_mapRingEquiv (e : R ≃+* S) (x : R⟦M⟧) (m : M) :
+    (mapRingEquiv M e x).coeff m = e (x.coeff m) := by simp [mapRingEquiv]
+
+@[to_additive (attr := simp)]
+lemma mapRingEquiv_single (e : R ≃+* S) (r : R) (m : M) :
+    mapRingEquiv M e (single m r) = single m (e r) := by simp [mapRingEquiv]
+
+@[to_additive]
+lemma toRingHom_mapRingEquiv (e : R ≃+* S) :
+    (mapRingEquiv M e).toRingHom = mapRingHom M e := rfl
+
+@[to_additive (attr := simp)]
+lemma symm_mapRingEquiv (e : R ≃+* S) :
+    (mapRingEquiv M e).symm = mapRingEquiv M e.symm := rfl
+
+@[to_additive (attr := simp)]
+lemma mapRingEquiv_trans (e₁ : R ≃+* S) (e₂ : S ≃+* T) :
+    mapRingEquiv M (e₁.trans e₂) =
+      (mapRingEquiv M e₁).trans (mapRingEquiv M e₂) := by ext; simp
+
+/-- Nested monoid algebras can be taken in an arbitrary order. -/
+@[to_additive (dont_translate := R)
+/-- Nested additive monoid algebras can be taken in an arbitrary order. -/]
+def commRingEquiv : R⟦M⟧⟦N⟧ ≃+* R⟦N⟧⟦M⟧ :=
+  curryRingEquiv.symm.trans <| .trans (mapDomainRingEquiv _ <| .prodComm ..) curryRingEquiv
+
+@[to_additive (attr := simp)]
+lemma symm_commRingEquiv : (commRingEquiv : R⟦M⟧⟦N⟧ ≃+* R⟦N⟧⟦M⟧).symm = commRingEquiv := rfl
+
+@[to_additive (attr := simp)]
+lemma commRingEquiv_single_single (m : M) (n : N) (r : R) :
+    commRingEquiv (single m <| single n r) = single n (single m r) := by simp [commRingEquiv]
+
+@[to_additive (dont_translate := R) (attr := simp)]
+lemma commRingEquiv_single_one (m : M) :
+    commRingEquiv (single m (1 : R⟦N⟧)) = single 1 (single m 1) := commRingEquiv_single_single ..
+
+-- We want this to have higher priority than `commRingEquiv_single_single`
+@[to_additive (dont_translate := R) (attr := simp high)]
+lemma commRingEquiv_single_one_single (m : M) :
+    commRingEquiv (single 1 <| single m 1) = (single m (1 : R⟦N⟧)) := commRingEquiv_single_single ..
+
 end Semiring
 
+section Ring
+variable [Ring R] [Ring S]
+
+@[to_additive]
+protected lemma map_neg (f : R →+ S) (x : R⟦M⟧) : map f (-x) = -map f x := by ext; simp
+
+@[to_additive]
+protected lemma map_sub (f : R →+ S) (x y : R⟦M⟧) : map f (x - y) = map f x - map f y := by
+  ext; simp
+
+end Ring
+
 end TotalMonoidAlgebra
+
+/-!
+#### Conversions between `TotalAddMonoidAlgebra` and `TotalMonoidAlgebra`
+-/
+
+namespace TotalAddMonoidAlgebra
+
+variable [Semiring R] [Add M] [HasAntidiagonal M]
+
+variable (R M) in
+/-- The equivalence between `TotalAddMonoidAlgebra` and `TotalMonoidAlgebra` in terms of
+`Multiplicative` -/
+@[simps]
+def toMultiplicative : TotalAddMonoidAlgebra R M ≃+* TotalMonoidAlgebra R (Multiplicative M) where
+  toFun x := .ofCoeff <| x.coeff.comp Multiplicative.toAdd
+  invFun x := .ofCoeff <| x.coeff.comp Multiplicative.ofAdd
+  left_inv x := by ext; simp
+  right_inv x := by ext; simp
+  map_add' x y := by ext; simp
+  map_mul' x y := by
+    ext
+    simp [coeff_mul, TotalMonoidAlgebra.coeff_mul, mulAntidiagonal]
+    rfl
+
+@[simp]
+lemma toMultiplicative_single [DecidableEq M] (m : M) (r : R) :
+    toMultiplicative R M (single m r) = .single (.ofAdd m) r := by
+  ext; simp [toMultiplicative, Pi.single_apply]
+  rfl
+
+end TotalAddMonoidAlgebra
