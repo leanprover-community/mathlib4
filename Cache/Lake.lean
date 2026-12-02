@@ -68,7 +68,8 @@ structure Target where
   slug : String
 
 /-- The revision of mathlib that the manifest `manifestFile` pins: the `rev` of its Git entry named
-`mathlib`. `none` when the manifest is missing, or has no such entry, as in mathlib's own manifest. -/
+`mathlib`. `none` when the manifest is missing or has no such entry, as in mathlib's own
+manifest. -/
 def manifestRev? (manifestFile : FilePath := "lake-manifest.json") : IO (Option String) := do
   let some manifest ← Lake.Manifest.load? manifestFile
     | return none
