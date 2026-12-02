@@ -25,7 +25,6 @@ variable {a b m n p : ℕ}
 
 /-! ## Lemmas characterising when `n.factorization p = 0` -/
 
-
 theorem factorization_eq_zero_of_lt {n p : ℕ} (h : n < p) : n.factorization p = 0 :=
   Finsupp.notMem_support_iff.mp (mt le_of_mem_primeFactors (not_le_of_gt h))
 
@@ -437,7 +436,6 @@ theorem factorization_eq_card_pow_dvd_of_lt (hm : m.Prime) (hn : 0 < n) (hb : n 
 
 /-! ### Factorization and coprimes -/
 
-
 /-- If `p` is a prime factor of `a` then the power of `p` in `a` is the same that in `a * b`,
 for any `b` coprime to `a`. -/
 theorem factorization_eq_of_coprime_left {p a b : ℕ} (hab : Coprime a b)
@@ -501,8 +499,8 @@ lemma pairwise_coprime_pow_primeFactors_factorization :
   intro p1 p2 hp
   refine Nat.Coprime.pow (n.factorization p1) (n.factorization p2) ?_
   refine (Nat.coprime_primes ?_ ?_).mpr <| Subtype.coe_ne_coe.mpr hp
-  · exact Nat.prime_of_mem_primeFactors p1.2
-  · exact Nat.prime_of_mem_primeFactors p2.2
+  · exact Nat.prime_of_mem_primeFactors p1.property
+  · exact Nat.prime_of_mem_primeFactors p2.property
 
 theorem dvd_prod_primeFactors_pow_self {n : ℕ} (hn : n ≠ 0) :
     n ∣ (∏ p ∈ n.primeFactors, p) ^ n := by

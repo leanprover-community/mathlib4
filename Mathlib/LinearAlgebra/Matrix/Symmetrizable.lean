@@ -12,13 +12,15 @@ import Mathlib.Algebra.Group.Pi.Units
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Symmetrizable Matrices
 
 A matrix `M` is symmetrizable if there exists a diagonal matrix `D` such that `D * M` is symmetric.
 If furthermore the diagonal entries of `D` are positive, `M` is said to be positively
 symmetrizable.
-
 -/
 
 public section
@@ -33,6 +35,10 @@ def IsSymmetrizable [MonoidWithZero R] (M : Matrix ι ι R) : Prop :=
   ∃ d : ι → R, (∀ i, d i ∈ nonZeroDivisors R) ∧ ∀ i j, d i * M i j = d j * M j i
 
 section IsSymmetrizable
+
+lemma IsSymmetrizable.of_isEmpty [Semiring R] [IsEmpty ι] :
+    M.IsSymmetrizable :=
+  ⟨1, isEmptyElim, isEmptyElim⟩
 
 lemma IsSymm.isSymmetrizable [MonoidWithZero R] (h : M.IsSymm) :
     M.IsSymmetrizable := by
@@ -114,6 +120,10 @@ def IsPosSymmetrizable [Semiring R] [LT R]
   ∃ d : ι → R, (∀ i, 0 < d i) ∧ ∀ i j, d i * M i j = d j * M j i
 
 section IsPosSymmetrizable
+
+lemma IsPosSymmetrizable.of_isEmpty [Semiring R] [LT R] [IsEmpty ι] :
+    M.IsPosSymmetrizable :=
+  ⟨1, isEmptyElim, isEmptyElim⟩
 
 lemma IsPosSymmetrizable.isSymmetrizable [Semiring R] [IsDomain R] [Preorder R]
     (h : M.IsPosSymmetrizable) : M.IsSymmetrizable := by
