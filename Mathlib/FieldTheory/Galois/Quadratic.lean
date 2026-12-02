@@ -18,26 +18,28 @@ import Mathlib.RingTheory.QuadraticAlgebra
 
 We define the conjugation of a quadratic extension of rings `A/R` by `x ↦ trace x - x`.
 
-When `K/F` is a separable quadratic extension of fields, it is the only nontrivial element
-of the Galois group of `K/F`.
+If `A` is a domain, then every automorphism of `A/R` is either the identity or the conjugation.
+If `K/F` is a separable quadratic extension of fields, then the conjugation is the only
+nontrivial element of the Galois group of `K/F`.
 
 ## Main definitions and results
 
 * `Algebra.IsQuadraticExtension.conj`: the conjugation of a quadratic extension of rings `A/R`.
-* `Algebra.IsQuadraticExtension.eq_one_or_eq_conj`: an automorphism of `K/F` is either `1` or
-  the conjugation.
-* `Algebra.IsQuadraticExtension.eq_or_eq_comp_conj`: if `φ` is an embedding of `K` into a
-  field `L`, then the embeddings of `K` into `L` are `φ` and `φ ∘ conj F K`.
-* `Algebra.IsQuadraticExtension.map_conj_eq_star`: if `φ` is an embedding of `K` into a field
-  with a star such that `star` fixes the image of `F` but not `φ` itself, then `φ` turns the
-  conjugation of `K/F` into `star`.
+* `Algebra.IsQuadraticExtension.eq_or_eq_comp_conj`: if `φ` is an `R`-algebra homomorphism from
+  `A` to a domain `B`, then every `R`-algebra homomorphism from `A` to `B` is either `φ` or
+  `φ ∘ conj R A`.
+* `Algebra.IsQuadraticExtension.eq_one_or_eq_conj`: if `A` is a domain, then an automorphism
+  of `A/R` is either `1` or the conjugation.
+* `Algebra.IsQuadraticExtension.map_conj_eq_star`: if `φ` is a ring homomorphism from `A` to a
+  domain with a star such that `star` fixes the image of `R` but not `φ` itself, then `φ` turns
+  the conjugation of `A/R` into `star`.
 -/
 
 public section
 
-open Module
-
 namespace Algebra.IsQuadraticExtension
+
+section CommRing
 
 open QuadraticAlgebra
 
@@ -67,17 +69,16 @@ theorem algebraMap_trace_mul_sub (x y : A) :
 
 variable (R A) in
 /-- The conjugation of a quadratic extension `A/R` defined by `x ↦ trace x - x`. -/
-@[expose] noncomputable def conj : A ≃ₐ[R] A where
+noncomputable def conj : A ≃ₐ[R] A where
   toFun x := algebraMap R A (trace R A x) - x
   invFun x := algebraMap R A (trace R A x) - x
   left_inv x := by simp
   right_inv x := by simp
   map_mul' := algebraMap_trace_mul_sub
   map_add' x y := by simp [add_sub_add_comm]
-  map_smul' r x := by
-    rw [map_smul, smul_eq_mul, map_mul, Algebra.smul_def r x, Algebra.smul_def, mul_sub]
+  map_smul' r x := by simp [smul_sub, ← Algebra.smul_def]
 
-theorem conj_apply (x : A) : conj R A x = algebraMap R A (trace R A x) - x := rfl
+theorem conj_apply (x : A) : conj R A x = algebraMap R A (trace R A x) - x := by rfl
 
 /-- The conjugation of `A` corresponds to `star` under an isomorphism with a quadratic algebra. -/
 @[simp]
@@ -123,9 +124,57 @@ theorem mul_conj (x : A) : x * conj R A x = algebraMap R A (norm R x) := by
   rw [conj_apply, mul_sub, ← sq, sq_eq_trace_smul_sub_norm R, Algebra.smul_def, mul_comm]
   ring
 
-end Algebra.IsQuadraticExtension
+variable {R}
 
-namespace Algebra.IsQuadraticExtension
+/-- Let `φ : A →ₐ[R] B` be an `R`-algebra homomorphism with `B` a domain. Then every
+`R`-algebra homomorphism `ψ : A →ₐ[R] B` is either `φ` or `φ ∘ conj R A`. -/
+theorem eq_or_eq_comp_conj {B : Type*} [CommRing B] [IsDomain B] [Algebra R B] (φ ψ : A →ₐ[R] B) :
+    ψ = φ ∨ ψ = φ.comp (conj R A : A →ₐ[R] A) := by
+  suffices h_main : ∀ x, ψ x = φ x ∨ ψ x = φ (conj R A x) by
+    obtain h | h : ⊤ ≤ AlgHom.equalizer ψ φ ∨ ⊤ ≤ AlgHom.equalizer ψ (φ.comp (conj R A)) :=
+      AddSubgroupClass.subset_union.mp fun x _ ↦ by simpa using h_main x
+    · exact Or.inl <| AlgHom.ext fun _ ↦ h mem_top
+    · exact Or.inr <| AlgHom.ext fun _ ↦ h mem_top
+  intro x
+  have hφ := congr_arg φ <| sq_eq_trace_smul_sub_norm R x
+  have hψ := congr_arg ψ <| sq_eq_trace_smul_sub_norm R x
+  simp only [map_pow, map_sub, Algebra.smul_def, map_mul, AlgHom.commutes] at hφ hψ
+  rw [conj_apply, map_sub, AlgHom.commutes, ← sub_eq_zero, ← sub_eq_zero (a := ψ x), ← mul_eq_zero]
+  linear_combination hψ - hφ
+
+/-- Let `φ` be a ring homomorphism from `A` to a domain `B` with a star. If the image by `φ`
+of `R` is fixed by `star`, but not `φ` itself, then `φ` turns the conjugation of `A/R` into
+`star`. -/
+theorem map_conj_eq_star {B : Type*} [CommRing B] [IsDomain B] [StarRing B] {φ : A →+* B}
+    (h₁ : ∀ x : R, IsSelfAdjoint (φ (algebraMap R A x))) (h₂ : ¬ IsSelfAdjoint φ) (x : A) :
+    φ (conj R A x) = star (φ x) := by
+  let : Algebra R B := (φ.comp (algebraMap R A)).toAlgebra
+  let ψ : A →ₐ[R] B := { φ with commutes' _ := rfl }
+  let ψ' : A →ₐ[R] B := { star φ with commutes' x := (h₁ x).star_eq }
+  obtain h | h := eq_or_eq_comp_conj ψ ψ'
+  · exact (h₂ <| RingHom.ext <| AlgHom.congr_fun h).elim
+  · exact (AlgHom.congr_fun h x).symm
+
+/-- If `A` is a domain, then every nontrivial automorphism of `A/R` is the conjugation. -/
+theorem eq_conj_of_ne_one [IsDomain A] {σ : Gal(A/R)} (hσ : σ ≠ 1) : σ = conj R A := by
+  ext x
+  refine AlgHom.congr_fun ((eq_or_eq_comp_conj (AlgHom.id R A) σ.toAlgHom).resolve_left ?_) x
+  rwa [← ne_eq, ← AlgEquiv.refl_toAlgHom, AlgEquiv.coe_toAlgHom_injective.ne_iff]
+
+/-- If `A` is a domain, then an automorphism of `A/R` is either the identity or the
+conjugation. -/
+theorem eq_one_or_eq_conj [IsDomain A] (σ : Gal(A/R)) : σ = 1 ∨ σ = conj R A :=
+  or_iff_not_imp_left.mpr fun h ↦ eq_conj_of_ne_one h
+
+variable (R A) in
+/-- If `A` is a domain, then the Galois group of `A/R` is generated by the conjugation. -/
+theorem zpowers_conj_eq_top [IsDomain A] : Subgroup.zpowers (conj R A) = ⊤ := by
+  refine (Subgroup.eq_top_iff' _).mpr fun σ ↦ ?_
+  obtain rfl | rfl := eq_one_or_eq_conj σ <;> simp
+
+end CommRing
+
+section Field
 
 variable (F K : Type*) [Field F] [Field K] [Algebra F K] [IsQuadraticExtension F K]
   [Algebra.IsSeparable F K]
@@ -137,33 +186,12 @@ theorem card_aut_eq_two : Nat.card Gal(K/F) = 2 := by
 instance : Nontrivial Gal(K/F) :=
   (Finite.one_lt_card_iff_nontrivial (α := Gal(K/F))).mp <| card_aut_eq_two F K ▸ one_lt_two
 
-variable {F K}
-
-/-- The conjugation is the only nontrivial automorphism of `K/F`. -/
-theorem eq_conj_of_ne_one {σ : Gal(K/F)} (hσ : σ ≠ 1) : σ = conj F K := by
-  ext
-  rw [conj_apply, trace_eq_sum_automorphisms, Fintype.sum_eq_add 1 σ hσ.symm, AlgEquiv.one_apply,
-    add_sub_cancel_left]
-  intro τ ⟨hτ₁, hτ₂⟩
-  exact (hτ₂ <| ((Nat.card_eq_two_iff' 1).mp (card_aut_eq_two F K)).unique hτ₁ hσ).elim
-
-variable (F K) in
 theorem conj_ne_one : conj F K ≠ 1 := by
   obtain ⟨σ, hσ⟩ := exists_ne (1 : Gal(K/F))
   exact (eq_conj_of_ne_one hσ) ▸ hσ
 
-/-- An automorphism of `K/F` is either the identity or the conjugation. -/
-theorem eq_one_or_eq_conj (σ : Gal(K/F)) : σ = 1 ∨ σ = conj F K :=
-  or_iff_not_imp_left.mpr fun h ↦ eq_conj_of_ne_one h
-
-variable (F K) in
 theorem orderOf_conj : orderOf (conj F K) = 2 :=
   orderOf_eq_prime (by rw [pow_two, conj_mul_conj]) (conj_ne_one F K)
-
-variable (F K) in
-/-- The Galois group of `K/F` is generated by the conjugation. -/
-theorem zpowers_conj_eq_top : Subgroup.zpowers (conj F K) = ⊤ :=
-  Subgroup.eq_top_of_card_eq _ (by rw [Nat.card_zpowers, orderOf_conj, card_aut_eq_two])
 
 /-- An element of `K` is fixed by the conjugation if and only if it lies in `F`. -/
 theorem conj_eq_self_iff (x : K) : conj F K x = x ↔ x ∈ Set.range (algebraMap F K) := by
@@ -171,42 +199,6 @@ theorem conj_eq_self_iff (x : K) : conj F K x = x ↔ x ∈ Set.range (algebraMa
   refine ⟨fun hσ σ ↦ ?_, fun h ↦ h (conj F K)⟩
   obtain h | h := eq_one_or_eq_conj σ <;> simp [h, hσ]
 
-/-- Composing an embedding with the conjugation gives a different embedding. -/
-theorem comp_conj_ne_self {S : Type*} [Semiring S] [Nontrivial S] [Algebra F S]
-    (φ : K →ₐ[F] S) : φ.comp (conj F K : K →ₐ[F] K) ≠ φ :=
-  fun h ↦ conj_ne_one F K <| AlgEquiv.ext fun x ↦ φ.injective (AlgHom.congr_fun h x)
-
-section embedding
-
-variable {L : Type*} [Field L] [Algebra F L]
-
-/-- If there is an embedding of `K` into `L`, then there are exactly two. -/
-theorem card_algHom_eq_two (φ : K →ₐ[F] L) : Nat.card (K →ₐ[F] L) = 2 :=
-  IsQuadraticExtension.finrank_eq_two F K ▸ IsGalois.card_algHom_eq_finrank φ
-
-/-- Given an embedding `φ` of `K` into `L`, the only other one is `φ ∘ conj F K`. -/
-theorem eq_or_eq_comp_conj (φ ψ : K →ₐ[F] L) : ψ = φ ∨ ψ = φ.comp (conj F K : K →ₐ[F] K) :=
-  or_iff_not_imp_left.mpr fun h ↦
-    (Nat.card_eq_two_iff' φ |>.mp (card_algHom_eq_two φ)).unique h (comp_conj_ne_self φ)
-
-end embedding
-
-section star
-
-variable {L : Type*} [Field L] [StarRing L]
-
-/-- Let `φ` be an embedding of `K` into a field `L` with a star. If the image by `φ` of `F` is
-fixed by `star`, but not `φ` itself, then `φ` turns the conjugation of `K/F` into `star`. -/
-theorem map_conj_eq_star {φ : K →+* L} (h₁ : ∀ x : F, IsSelfAdjoint (φ (algebraMap F K x)))
-    (h₂ : ¬ IsSelfAdjoint φ) (x : K) :
-    φ (conj F K x) = star (φ x) := by
-  let : Algebra F L := (φ.comp (algebraMap F K)).toAlgebra
-  let ψ : K →ₐ[F] L := { φ with commutes' _ := rfl }
-  let ψ' : K →ₐ[F] L := { star φ with commutes' x := (h₁ x).star_eq }
-  obtain h | h := eq_or_eq_comp_conj ψ ψ'
-  · exact (h₂ <| RingHom.ext <| AlgHom.congr_fun h).elim
-  · exact (AlgHom.congr_fun h x).symm
-
-end star
+end Field
 
 end Algebra.IsQuadraticExtension
