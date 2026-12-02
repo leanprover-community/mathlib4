@@ -441,8 +441,8 @@ theorem count_of_ne_zero {I : FractionalIdeal R⁰ K} (hI : I ≠ 0) :
       multiplicity v.asIdeal I.num - multiplicity v.asIdeal (Ideal.span {(I.den : R)}) := by
   simp [count, hI]
 
-/-- The valuation `count K v I` is `multiplicity v J - multiplicity v (a)` for any `a` and `J`
-with `I = a⁻¹J`. -/
+/-- If `I` is a nonzero fractional ideal, then `count K v I` is
+`multiplicity v J - multiplicity v (a)` for any `a ∈ R` and any ideal `J` with `I = a⁻¹J`. -/
 theorem count_eq_multiplicity_sub {I : FractionalIdeal R⁰ K} (hI : I ≠ 0) {a : R}
     {J : Ideal R} (h_aJ : I = spanSingleton R⁰ ((algebraMap R K) a)⁻¹ * ↑J) :
     count K v I = multiplicity v.asIdeal J - multiplicity v.asIdeal (Ideal.span {a}) := by
@@ -496,7 +496,6 @@ theorem count_mul {I I' : FractionalIdeal R⁰ K} (hI : I ≠ 0) (hI' : I' ≠ 0
     ring
 
 /-- The `v`-adic valuation of an ideal `J` of `R` is the multiplicity of `v` in `J`. -/
-@[simp]
 theorem count_coeIdeal_eq_multiplicity (J : Ideal R) : count K v J = multiplicity v.asIdeal J := by
   obtain rfl | hJ := eq_or_ne J 0
   · simp
@@ -515,23 +514,6 @@ theorem count_coeIdeal {J : Ideal R} (hJ : J ≠ 0) :
 @[deprecated count_coeIdeal_eq_multiplicity +typeChanged (since := "2026-11-10")]
 alias count_coe := count_coeIdeal
 
-/-- The valuation `val_v(1)` is zero. -/
-@[simp]
-theorem count_one : count K v (1 : FractionalIdeal R⁰ K) = 0 := by
-  simpa using count_coeIdeal_eq_multiplicity K v ⊤
-
-/-- The valuation `val_v(v)` is one. -/
-theorem count_self : count K v (v.asIdeal : FractionalIdeal R⁰ K) = 1 := by
-  rw [count_coeIdeal_eq_multiplicity,
-    multiplicity_self (FiniteMultiplicity.of_prime_left v.prime v.ne_bot), Nat.cast_one]
-
-/-- The valuation `val_v(w)` is zero whenever `w ≠ v`. -/
-theorem count_maximal_coprime {w : HeightOneSpectrum R} (hw : w ≠ v) :
-    count K v (w.asIdeal : FractionalIdeal R⁰ K) = 0 := by
-  rw [count_coeIdeal_eq_multiplicity, multiplicity_eq_zero_of_not_dvd, Nat.cast_zero]
-  exact fun h ↦ hw (HeightOneSpectrum.ext
-    (w.isMaximal.eq_of_le v.isPrime.ne_top (Ideal.le_of_dvd h)))
-
 /-- For nonzero `I, I'`, `val_v(I*I') = val_v(I) + val_v(I')`. If `I` or `I'` is zero, then
 `val_v(I*I') = 0`. -/
 theorem count_mul' (I I' : FractionalIdeal R⁰ K) [Decidable (I ≠ 0 ∧ I' ≠ 0)] :
@@ -540,6 +522,11 @@ theorem count_mul' (I I' : FractionalIdeal R⁰ K) [Decidable (I ≠ 0 ∧ I' �
   · exact count_mul K v h.1 h.2
   · rw [← mul_ne_zero_iff, not_ne_iff] at h
     rw [h, count_zero]
+
+/-- The valuation `val_v(1)` is zero. -/
+@[simp]
+theorem count_one : count K v (1 : FractionalIdeal R⁰ K) = 0 := by
+  simpa using count_coeIdeal_eq_multiplicity K v ⊤
 
 theorem count_prod {ι} (s : Finset ι) (I : ι → FractionalIdeal R⁰ K) (hS : ∀ i ∈ s, I i ≠ 0) :
     count K v (∏ i ∈ s, I i) = ∑ i ∈ s, count K v (I i) := by
@@ -560,6 +547,11 @@ theorem count_pow (n : ℕ) (I : FractionalIdeal R⁰ K) :
   induction n with
   | zero => simp
   | succ n h => rw [pow_succ, count_mul K v (pow_ne_zero n hI) hI, h]; push_cast; ring
+
+/-- The valuation `val_v(v)` is one, when `v` is regarded as a fractional ideal. -/
+theorem count_self : count K v (v.asIdeal : FractionalIdeal R⁰ K) = 1 := by
+  rw [count_coeIdeal_eq_multiplicity,
+    multiplicity_self (FiniteMultiplicity.of_prime_left v.prime v.ne_bot), Nat.cast_one]
 
 /-- For every `n ∈ ℕ`, we have `val_v(v^n) = n`. -/
 theorem count_pow_self (n : ℕ) :
@@ -595,6 +587,13 @@ theorem count_zpow_self (n : ℤ) :
     count K v ((v.asIdeal : FractionalIdeal R⁰ K) ^ n) = n := by
   rw [count_zpow, count_self, mul_one]
 
+/-- If `v ≠ w` are two maximal ideals of `R`, then `val_v(w) = 0`. -/
+theorem count_maximal_coprime {w : HeightOneSpectrum R} (hw : w ≠ v) :
+    count K v (w.asIdeal : FractionalIdeal R⁰ K) = 0 := by
+  rw [count_coeIdeal_eq_multiplicity, multiplicity_eq_zero_of_not_dvd, Nat.cast_zero]
+  exact fun h ↦ hw (HeightOneSpectrum.ext
+    (w.isMaximal.eq_of_le v.isPrime.ne_top (Ideal.le_of_dvd h)))
+
 theorem count_maximal (w : HeightOneSpectrum R) [Decidable (w = v)] :
     count K v (w.asIdeal : FractionalIdeal R⁰ K) = if w = v then 1 else 0 := by
   split_ifs with h
@@ -618,9 +617,8 @@ theorem count_finprod_coprime (exps : HeightOneSpectrum R → ℤ) :
 theorem count_finsuppProd (exps : HeightOneSpectrum R →₀ ℤ) :
     count K v (exps.prod (HeightOneSpectrum.asIdeal · ^ ·)) = exps v := by
   rw [Finsupp.prod, count_prod]
-  · classical simp only [count_zpow, count_maximal, mul_ite, mul_one, mul_zero,
-      Finset.sum_ite_eq', exps.mem_support_iff, ne_eq, ite_not, ite_eq_right_iff, @eq_comm ℤ 0,
-      imp_self]
+  · classical simp only [count_zpow, count_maximal, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
+      exps.mem_support_iff, ne_eq, ite_not, ite_eq_right_iff, @eq_comm ℤ 0, imp_self]
   · exact fun v hv ↦ zpow_ne_zero _ (coeIdeal_ne_zero.mpr v.ne_bot)
 
 set_option backward.isDefEq.respectTransparency.types false in
@@ -638,12 +636,13 @@ theorem count_finprod (exps : HeightOneSpectrum R → ℤ)
     exact hv rfl
 
 theorem count_coeIdeal_nonneg (J : Ideal R) : 0 ≤ count K v J := by
-  simp
+  simp [count_coeIdeal_eq_multiplicity]
 
 @[deprecated (since := "2026-11-10")] alias count_coe_nonneg := count_coeIdeal_nonneg
 
 theorem count_mono {I J} (hI : I ≠ 0) (h : I ≤ J) : count K v J ≤ count K v I := by
-  have hJ : J ≠ 0 := fun hJ ↦ hI (le_zero_iff.mp (hJ ▸ h))
+  by_cases hJ : J = 0
+  · exact (hI (FractionalIdeal.le_zero_iff.mp (h.trans hJ.le))).elim
   have := mul_le_mul_right h J⁻¹
   rw [inv_mul_cancel₀ hJ, FractionalIdeal.le_one_iff_exists_coeIdeal] at this
   obtain ⟨J', hJ'⟩ := this
