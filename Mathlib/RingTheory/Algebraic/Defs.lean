@@ -54,6 +54,13 @@ def Transcendental (x : A) : Prop :=
 
 variable {R}
 
+theorem transcendental_def {x : A} : Transcendental R x ↔ ¬ IsAlgebraic R x := by
+  rfl
+
+@[simp]
+theorem not_transcendental_iff_isAlgberaic {x : A} : ¬ Transcendental R x ↔ IsAlgebraic R x := by
+  simp [Transcendental]
+
 /-- An element `x` is transcendental over `R` if and only if for any polynomial `p`,
 `Polynomial.aeval x p = 0` implies `p = 0`. This is similar to `algebraicIndependent_iff`. -/
 theorem transcendental_iff {x : A} :
