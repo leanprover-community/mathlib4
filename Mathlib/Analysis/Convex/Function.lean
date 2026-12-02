@@ -308,7 +308,7 @@ section PosSMulMono
 
 variable [IsOrderedAddMonoid β] [PosSMulMono 𝕜 β] {s : Set E} {f : E → β}
 
-@[to_dual (dont_translate := 𝕜)]
+@[to_dual (dont_translate := 𝕜) convex_gt]
 theorem StrictConvexOn.convex_lt (hf : StrictConvexOn 𝕜 s f) (r : β) :
     Convex 𝕜 ({ x ∈ s | f x < r }) :=
   convex_iff_pairwise_pos.2 fun x hx y hy hxy a b ha hb hab =>
