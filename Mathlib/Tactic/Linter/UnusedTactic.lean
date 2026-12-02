@@ -99,11 +99,11 @@ def initialAllowedUnusedTactics : NameSet :=
   ]
 
 /--
-Defines the `allowedUnusedTacticExt` extension for adding a `HashSet` of `allowedUnusedTactic`s
+Defines the `allowedUnusedTacticExt` extension for adding a set of `allowedUnusedTactic`s
 to the environment.
 -/
 initialize allowedUnusedTacticExt :
-    SimpleScopedEnvExtension SyntaxNodeKind (NameSet) ←
+    SimpleScopedEnvExtension SyntaxNodeKind NameSet ←
   registerSimpleScopedEnvExtension {
     initial := initialAllowedUnusedTactics
     addEntry := .insert
@@ -116,7 +116,7 @@ Add each identifier in `ids` (resolved as a `SyntaxNodeKind`) to the environment
 If resolving an identifier fails, an error is thrown.
 If an identifier denotes an imported constant, its use is recorded as indirect through `cmdName`.
 -/
-def addSyntaxNodeKinds (ext : SimpleScopedEnvExtension SyntaxNodeKind (NameSet))
+def addSyntaxNodeKinds (ext : SimpleScopedEnvExtension SyntaxNodeKind NameSet)
     (cmdName : String) (attrKind : Syntax) (ids : TSyntaxArray `ident) :
     Elab.Command.CommandElabM Unit := do
   let ids ← Command.liftCoreM do ids.mapM fun id ↦ do
@@ -205,10 +205,10 @@ def initialAllowedUnusedSubtacticsInside : NameSet :=
   ]
 
 /--
-Environment extension for adding a `HashSet` of tactics with allowed subterms to the environment.
+Environment extension for adding a set of tactics with allowed subterms to the environment.
 -/
 initialize allowedUnusedSubtacticsInsideExt :
-    SimpleScopedEnvExtension SyntaxNodeKind (NameSet) ←
+    SimpleScopedEnvExtension SyntaxNodeKind NameSet ←
   registerSimpleScopedEnvExtension {
     initial := initialAllowedUnusedSubtacticsInside
     addEntry := .insert
