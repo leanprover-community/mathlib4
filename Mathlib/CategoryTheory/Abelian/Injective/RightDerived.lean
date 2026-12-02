@@ -6,7 +6,7 @@ Authors: Joël Riou
 module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.RightDerivedFunctorPlus
-public import Mathlib.Algebra.Homology.DerivedCategory.SingleTriangle
+public import Mathlib.Algebra.Homology.DerivedCategory.SingleTrianglePlus
 public import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
 public import Mathlib.CategoryTheory.Abelian.Injective.DerivedCategory
 
@@ -19,54 +19,6 @@ public import Mathlib.CategoryTheory.Abelian.Injective.DerivedCategory
 @[expose] public section
 
 open CategoryTheory Limits Pretriangulated
-
--- to be moved
-section
-
-variable {C : Type*} [Category* C]
-
-variable [Abelian C] [HasDerivedCategory C]
-
-variable (C) in
-@[simps! hom_app inv_app]
-noncomputable def DerivedCategory.Plus.singleFunctorIso (n : ℤ) :
-    CochainComplex.Plus.singleFunctor C n ⋙ DerivedCategory.Plus.Q ≅ singleFunctor C n :=
-  Iso.refl _
-
-namespace CategoryTheory.ShortComplex.ShortExact
-
-variable {S S' : ShortComplex C} (φ : S ⟶ S') (hS : S.ShortExact) (hS' : S'.ShortExact)
-
-/-- The (distinguished) triangle in the bounded below derived category of `C` given by a
-short exact short complex in `C`. -/
-noncomputable abbrev singleTrianglePlus : Triangle (DerivedCategory.Plus C) :=
-  ObjectProperty.liftTriangle _ hS.singleTriangle ⟨0, by dsimp; infer_instance⟩
-    ⟨0, by dsimp; infer_instance⟩ ⟨0, by dsimp; infer_instance⟩
-
-lemma singleTrianglePlus_distinguished :
-    hS.singleTrianglePlus ∈ distTriang (DerivedCategory.Plus C) :=
-  ObjectProperty.liftTriangle_distinguished _ _ _ _ _ hS.singleTriangle_distinguished
-
-@[simps, implicit_reducible]
-noncomputable def singleTrianglePlus.map : hS.singleTrianglePlus ⟶ hS'.singleTrianglePlus where
-  hom₁ := ObjectProperty.homMk ((DerivedCategory.singleFunctor C 0).map φ.τ₁)
-  hom₂ := ObjectProperty.homMk ((DerivedCategory.singleFunctor C 0).map φ.τ₂)
-  hom₃ := ObjectProperty.homMk ((DerivedCategory.singleFunctor C 0).map φ.τ₃)
-  comm₁ := by ext; simp [← Functor.map_comp, φ.comm₁₂]
-  comm₂ := by ext; simp [← Functor.map_comp, φ.comm₂₃]
-  comm₃ := by
-    ext
-    dsimp
-    rw [Category.assoc, ← dsimp% (singleTriangle.map hS hS' φ).comm₃_assoc]
-    congr 1
-    symm
-    apply DerivedCategory.Plus.ι.commShiftIso_inv_naturality
-      ((DerivedCategory.Plus.singleFunctor _ 0).map φ.τ₁)
-
-end CategoryTheory.ShortComplex.ShortExact
-
-end
-
 
 namespace CategoryTheory
 
@@ -339,6 +291,21 @@ noncomputable def isoRightDerivedObj (n : ℕ) :
     (I.cocomplex.mapHomologicalComplexExtendIso
       ComplexShape.embeddingUpNat F) n).symm ≪≫
         HomologicalComplex.extendHomologyIso _ _ (by simp)
+
+@[reassoc]
+lemma toRightDerivedZero_app_isoRightDerivedObj_hom :
+    F.toRightDerivedZero.app X ≫ (I.isoRightDerivedObj F 0).hom =
+    (HomologicalComplex.liftCycles _ (F.map (by exact I.ι.f 0)) 1 (by simp)
+      (by simp [← Functor.map_comp]) ≫
+    ((F.mapHomologicalComplex _).obj I.cocomplex).homologyπ 0) := by
+  dsimp [Functor.toRightDerivedZero, isoRightDerivedObj]
+  simp only [Category.comp_id, Functor.map_id, Category.id_comp, ← Functor.map_comp, Category.assoc,
+    isoPlusQ_hom, Functor.comp_obj, HomologicalComplex.homologyMapIso_inv,
+    NatTrans.naturality_assoc, ObjectProperty.ι_obj, Functor.comp_map, ObjectProperty.ι_map,
+    ← Functor.map_comp_assoc, ← ObjectProperty.FullSubcategory.comp_hom_assoc,
+    Iso.hom_inv_id_app_assoc, ← dsimp% F.rightDerivedFunctorPlusUnit.naturality_assoc I.ιPlus,
+    IsIso.hom_inv_id]
+  sorry
 
 variable {F} in
 @[reassoc]

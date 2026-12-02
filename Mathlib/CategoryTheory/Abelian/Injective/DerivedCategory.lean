@@ -49,6 +49,11 @@ noncomputable def isoPlusQ :
   ObjectProperty.isoMk _
     ((DerivedCategory.Plus.singleFunctorιIso C 0).app X ≪≫ R.isoQ)
 
+@[reassoc]
+lemma isoPlusQ_hom : R.isoPlusQ.hom =
+  (DerivedCategory.Plus.singleFunctorIso C 0).inv.app _ ≫
+    DerivedCategory.Plus.Q.map R.ιPlus := rfl
+
 variable {R R'} in
 @[reassoc]
 lemma Hom.isoPlusQ_hom_naturality :

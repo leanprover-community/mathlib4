@@ -203,35 +203,17 @@ instance (F : C ⥤ D) [F.Additive] (X : C) [Injective X] :
 
 end InjectiveResolution
 
---set_option backward.defeqAttrib.useBackward true in
---set_option backward.isDefEq.respectTransparency false in
+omit [HasInjectiveResolutions C] in
 @[deprecated "No replacement" (since := "2026-12-01")]
 lemma InjectiveResolution.toRightDerivedZero_eq
     {X : C} (I : InjectiveResolution X) (F : C ⥤ D) [F.Additive]
     [HasDerivedCategory C] [HasDerivedCategory D] [EnoughInjectives C] :
     F.toRightDerivedZero.app X = I.toRightDerivedZero' F ≫
       (CochainComplex.isoHomologyπ₀ _).hom ≫ (I.isoRightDerivedObj F 0).inv := by
-  rw [HomologicalComplex.isoHomologyπ_hom]
-  dsimp [isoRightDerivedObj, -DerivedCategory.Plus.QCompιIso_inv_app]
-  simp only [Category.assoc]
-  rw [← NatTrans.naturality]
-  have := F.rightDerivedFunctorPlusUnit.naturality I.ιPlus
-  sorry
-  /-#exit
-  dsimp [Functor.toRightDerivedZero, isoRightDerivedObj]
-  have h₁ := InjectiveResolution.toRightDerivedZero'_naturality
-    (𝟙 X) (injectiveResolution X) I (desc (𝟙 X) _ _) (by simp) F
-  simp only [Functor.map_id, id_comp] at h₁
-  have h₂ : (I.isoRightDerivedToHomotopyCategoryObj F).hom =
-    (F.mapHomologicalComplex _ ⋙ HomotopyCategory.quotient _ _).map (desc (𝟙 X) _ _) :=
-    comp_id _
-  rw [← cancel_mono ((HomotopyCategory.homologyFunctor _ _ 0).map
-      (I.isoRightDerivedToHomotopyCategoryObj F).hom),
-    assoc, assoc, assoc, assoc, assoc, ← Functor.map_comp,
-    Iso.inv_hom_id, Functor.map_id, comp_id,
-    reassoc_of% h₁, h₂, ← HomologicalComplex.homologyπ_naturality_assoc]
-  erw [← NatTrans.naturality]
-  rfl-/
+  simp only [HomologicalComplex.isoHomologyπ_hom, Iso.inv_hom_id, comp_id,
+    ← cancel_mono (I.isoRightDerivedObj F 0).hom, Category.assoc,
+    HomologicalComplex.homologyFunctor_obj, toRightDerivedZero_app_isoRightDerivedObj_hom,
+    toRightDerivedZero']
 
 section
 

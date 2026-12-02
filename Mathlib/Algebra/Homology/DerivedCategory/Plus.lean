@@ -306,6 +306,12 @@ lemma singleFunctor_map {X Y : C} (f : X ⟶ Y) (n : ℤ) :
     (singleFunctor C n).map f =
       DerivedCategory.Plus.Q.map ((CochainComplex.Plus.singleFunctor C n).map f) := rfl
 
+variable (C) in
+@[simps! hom_app inv_app]
+noncomputable def singleFunctorIso (n : ℤ) :
+    CochainComplex.Plus.singleFunctor C n ⋙ DerivedCategory.Plus.Q ≅ singleFunctor C n :=
+  Iso.refl _
+
 end Plus
 
 end DerivedCategory
