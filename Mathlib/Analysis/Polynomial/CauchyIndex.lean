@@ -239,20 +239,27 @@ theorem jump_div_algebraMap [IsStrictOrderedRing K] {g : K[X]} {x : K} (hg : g.e
   · simp_all [sign_neg hlt]
   · simp_all [sign_pos hgt]
 
-/-- The jumps of `f` and of `1 / f` at `x` add up to the jump of `1 / (f.num * f.denom)`: since
-`f.num` and `f.denom` are coprime, `x` is a pole of at most one of `f` and `1 / f`. -/
-theorem jump_add_jump_inv [IsStrictOrderedRing K] (f : K⟮X⟯) (x : K) :
-    jump f x + jump f⁻¹ x = jump (f.num * f.denom).toRatFunc⁻¹ x := by
-  rcases eq_or_ne f 0 with rfl | hf
+/-- The jumps of `q / p` and of `p / q` at `x` add up to the jump of `1 / (p * q)`. -/
+theorem jump_div_add_jump_div [IsStrictOrderedRing K] (p q : K[X]) (x : K) :
+    jump (algebraMap _ _ q / algebraMap _ _ p) x + jump (algebraMap _ _ p / algebraMap _ _ q) x =
+      jump (algebraMap K[X] K⟮X⟯ (p * q))⁻¹ x := by
+  rcases eq_or_ne p 0 with rfl | hp
   · simp
-  have hn : f.num ≠ 0 := num_ne_zero hf
-  have hinv : f⁻¹ = f.denom.toRatFunc / f.num.toRatFunc := by
-    rw [← inv_div, num_div_denom]
-  have hcop : f.num.eval x ≠ 0 ∨ f.denom.eval x ≠ 0 :=
-    aeval_ne_zero_of_isCoprime f.isCoprime_num_denom x
-  rw [jump_inv_algebraMap, rootMultiplicity_mul (mul_ne_zero hn f.denom_ne_zero), hinv,
-    jump_div _, jump]
-  rcases hcop with h | h <;> simp [rootMultiplicity_eq_zero h]
+  rcases eq_or_ne q 0 with rfl | hq
+  · simp
+  rw [jump_div, jump_div, jump_inv_algebraMap, rootMultiplicity_mul (mul_ne_zero hp hq),
+    mul_comm q p]
+  have (m n : ℕ) (h : m ≤ n) : Odd (n - m) ↔ Odd (m + n) := by
+    rw [Nat.odd_sub h, Nat.odd_add, ← Nat.not_odd_iff_even, ← Nat.not_odd_iff_even]; tauto
+  rcases le_total (rootMultiplicity x p) (rootMultiplicity x q) with h | h
+  · simp [Nat.sub_eq_zero_of_le h, this _ _ h]
+  · simp [Nat.sub_eq_zero_of_le h, this _ _ h, add_comm]
+
+/-- The jumps of `f` and of `1 / f` at `x` add up to the jump of `1 / (f.num * f.denom)`. -/
+theorem jump_add_jump_inv [IsStrictOrderedRing K] (f : K⟮X⟯) (x : K) :
+    jump f x + jump f⁻¹ x = jump (algebraMap K[X] K⟮X⟯ (f.num * f.denom))⁻¹ x := by
+  have := jump_div_add_jump_div f.denom f.num x
+  rwa [num_div_denom, ← inv_div, num_div_denom, mul_comm] at this
 
 /-! ### The Cauchy index -/
 
@@ -453,18 +460,27 @@ theorem two_mul_cauchyIndex_inv_algebraMap {p : ℝ[X]} {a b : ℝ} (hab : a ≤
 
 /-! ### The Cauchy index of a rational function and of its inverse -/
 
+/-- The Cauchy indices of `q / p` and `p / q` add up to the Cauchy index of `1 / (p * q)`. -/
+theorem cauchyIndex_div_add_cauchyIndex_div [IsStrictOrderedRing K] (p q : K[X]) (a b : K) :
+    cauchyIndex (q.toRatFunc / p.toRatFunc) a b + cauchyIndex (p.toRatFunc / q.toRatFunc) a b =
+      cauchyIndex (p * q).toRatFunc⁻¹ a b := by
+  rcases eq_or_ne p 0 with rfl | hp
+  · simp
+  rcases eq_or_ne q 0 with rfl | hq
+  · simp
+  have hpq : p * q ≠ 0 := mul_ne_zero hp hq
+  rw [cauchyIndex_eq_sum hpq ((denom_div_dvd q p).trans (dvd_mul_right p q)),
+    cauchyIndex_eq_sum hpq ((denom_div_dvd p q).trans (dvd_mul_left q p)),
+    cauchyIndex_eq_sum hpq (denom_inv_algebraMap_dvd _), ← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun x _ => jump_div_add_jump_div p q x
+
 /-- The Cauchy indices of `f` and `1 / f` add up to the Cauchy index of
 `1 / (f.num * f.denom)`. -/
 theorem cauchyIndex_add_cauchyIndex_inv [IsStrictOrderedRing K] (f : K⟮X⟯) (a b : K) :
     cauchyIndex f a b + cauchyIndex f⁻¹ a b =
       cauchyIndex (f.num * f.denom).toRatFunc⁻¹ a b := by
-  rcases eq_or_ne f 0 with rfl | hf
-  · simp
-  have hp : f.num * f.denom ≠ 0 := mul_ne_zero (num_ne_zero hf) f.denom_ne_zero
-  rw [cauchyIndex_eq_sum hp (dvd_mul_left f.denom f.num),
-    cauchyIndex_eq_sum hp ((denom_inv_dvd f).trans (dvd_mul_right f.num f.denom)),
-    cauchyIndex_eq_sum hp (denom_inv_algebraMap_dvd _), ← Finset.sum_add_distrib]
-  exact Finset.sum_congr rfl fun x _ => jump_add_jump_inv f x
+  have := cauchyIndex_div_add_cauchyIndex_div f.denom f.num a b
+  rwa [num_div_denom, ← inv_div, num_div_denom, mul_comm] at this
 
 /-- The Cauchy indices of `f` and `1 / f` on `(a, b)` add up to half the change of sign of
 `f.num * f.denom` (equivalently, of `f`) between `a` and `b`. -/
@@ -476,26 +492,6 @@ theorem two_mul_cauchyIndex_add_cauchyIndex_inv {f : ℝ⟮X⟯} {a b : ℝ} (ha
   rw [cauchyIndex_add_cauchyIndex_inv]
   exact two_mul_cauchyIndex_inv_algebraMap hab (by simp [hna, hda]) (by simp [hnb, hdb])
 
-/-- Away from the roots of `p`, the sign of `f.num * f.denom` for `f = q / p` is the sign of
-`p * q`. -/
-theorem sign_eval_num_mul_denom_div [IsStrictOrderedRing K] {p : K[X]} (q : K[X]) {x : K}
-    (hp : p.eval x ≠ 0) :
-    sign (((q.toRatFunc / p.toRatFunc).num *
-      (q.toRatFunc / p.toRatFunc).denom).eval x) = sign ((p * q).eval x) := by
-  have hp0 : p ≠ 0 := by rintro rfl; simp at hp
-  set f := q.toRatFunc / p.toRatFunc
-  have key : f.num * p = q * f.denom := (num_mul_eq_mul_denom_iff hp0).2 rfl
-  have hd : f.denom.eval x ≠ 0 := fun h =>
-    hp (eval_eq_zero_of_dvd_of_eval_eq_zero (denom_div_dvd q p) h)
-  have h : (f.num * f.denom).eval x * p.eval x ^ 2 = (p * q).eval x * f.denom.eval x ^ 2 := by
-    have := congrArg (eval x) key
-    simp only [eval_mul] at this ⊢
-    linear_combination (f.denom.eval x * p.eval x) * this
-  have hp2 : 0 < p.eval x ^ 2 := by positivity
-  have hd2 : 0 < f.denom.eval x ^ 2 := by positivity
-  have := congrArg sign h
-  rwa [sign_mul, sign_mul, sign_pos hp2, sign_pos hd2, mul_one, mul_one] at this
-
 /-- The Cauchy indices of `q / p` and `p / q` on `(a, b)` add up to half the change of sign of
 `p * q` between `a` and `b`, for any polynomials `p` and `q` not vanishing at `a` and `b`. -/
 theorem two_mul_cauchyIndex_div_add_cauchyIndex_div {p q : ℝ[X]} {a b : ℝ} (hab : a ≤ b)
@@ -504,17 +500,7 @@ theorem two_mul_cauchyIndex_div_add_cauchyIndex_div {p q : ℝ[X]} {a b : ℝ} (
     2 * (cauchyIndex (q.toRatFunc / p.toRatFunc) a b +
       cauchyIndex (p.toRatFunc / q.toRatFunc) a b) =
       sign ((p * q).eval b) - sign ((p * q).eval a) := by
-  have hp0 : p ≠ 0 := by rintro rfl; simp at hpa
-  set f := q.toRatFunc / p.toRatFunc with hf
-  have key : f.num * p = q * f.denom := (num_mul_eq_mul_denom_iff hp0).2 rfl
-  -- `f.denom` divides `p`, and `f.num * p = q * f.denom`, so neither vanishes at `a` or `b`
-  have hd {x : ℝ} (hpx : p.eval x ≠ 0) : f.denom.eval x ≠ 0 := fun h =>
-    hpx (eval_eq_zero_of_dvd_of_eval_eq_zero (denom_div_dvd q p) h)
-  have hn {x : ℝ} (hpx : p.eval x ≠ 0) (hqx : q.eval x ≠ 0) : f.num.eval x ≠ 0 := fun h => by
-    have := congrArg (eval x) key
-    simp [h, hqx, hd hpx] at this
-  rw [← inv_div q.toRatFunc, ← hf, ← sign_eval_num_mul_denom_div q hpa,
-    ← sign_eval_num_mul_denom_div q hpb]
-  exact two_mul_cauchyIndex_add_cauchyIndex_inv hab (hn hpa hqa) (hd hpa) (hn hpb hqb) (hd hpb)
+  rw [cauchyIndex_div_add_cauchyIndex_div]
+  exact two_mul_cauchyIndex_inv_algebraMap hab (by simp [hpa, hqa]) (by simp [hpb, hqb])
 
 end RatFunc
