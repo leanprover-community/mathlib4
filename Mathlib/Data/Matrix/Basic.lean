@@ -602,6 +602,24 @@ lemma entryLinearMap_comp_mapMatrix (f : α ≃ₛₗ[σᵣₛ] β) (i : m) (j :
 
 end LinearEquiv
 
+namespace NonUnitalRingHom
+variable [Fintype m]
+  [NonUnitalNonAssocSemiring α] [NonUnitalNonAssocSemiring β] [NonUnitalNonAssocSemiring γ]
+
+/-- The `NonUnitalRingHom` between spaces of square matrices induced by a `NonUnitalRingHom`
+between their coefficients. This is `Matrix.map` as a `NonUnitalRingHom`. -/
+@[simps] def mapMatrix (f : α →ₙ+* β) : Matrix m m α →ₙ+* Matrix m m β where
+  __ := f.toAddMonoidHom.mapMatrix
+  toFun M := M.map f
+  map_mul' _ _ := Matrix.map_mul
+
+@[simp] theorem mapMatrix_id : (NonUnitalRingHom.id α).mapMatrix = .id (Matrix m m α) := rfl
+
+@[simp] theorem mapMatrix_comp_mapMatrix (f : β →ₙ+* γ) (g : α →ₙ+* β) :
+    f.mapMatrix.comp g.mapMatrix = ((f.comp g).mapMatrix : Matrix m m α →ₙ+* _) := rfl
+
+end NonUnitalRingHom
+
 namespace RingHom
 
 variable [Fintype m] [DecidableEq m]
@@ -611,10 +629,9 @@ variable [NonAssocSemiring α] [NonAssocSemiring β] [NonAssocSemiring γ]
 coefficients. This is `Matrix.map` as a `RingHom`. -/
 @[simps]
 def mapMatrix (f : α →+* β) : Matrix m m α →+* Matrix m m β :=
-  { f.toAddMonoidHom.mapMatrix with
+  { f.toNonUnitalRingHom.mapMatrix with
     toFun := fun M => M.map f
-    map_one' := by simp
-    map_mul' := fun _ _ => Matrix.map_mul }
+    map_one' := by simp }
 
 @[simp]
 theorem mapMatrix_id : (RingHom.id α).mapMatrix = RingHom.id (Matrix m m α) :=
@@ -640,10 +657,10 @@ variable [NonUnitalNonAssocSemiring α] [NonUnitalNonAssocSemiring β] [NonUnita
 coefficients. This is `Matrix.map` as a `RingEquiv`. -/
 @[simps apply]
 def mapMatrix (f : α ≃+* β) : Matrix m m α ≃+* Matrix m m β :=
-  { f.toAddEquiv.mapMatrix with
+  { f.toNonUnitalRingHom.mapMatrix,
+    f.toAddEquiv.mapMatrix with
     toFun := fun M => M.map f
-    invFun := fun M => M.map f.symm
-    map_mul' := by simp }
+    invFun := fun M => M.map f.symm }
 
 @[simp]
 theorem mapMatrix_refl : (RingEquiv.refl α).mapMatrix = RingEquiv.refl (Matrix m m α) :=
@@ -684,6 +701,26 @@ theorem MulOpposite.isStablyFiniteRing_iff (α) [MulOne α] [AddCommMonoid α] :
                fun _ _ ↦ by ext; simp [Matrix.mul_apply]
   .of_injective f (map_injective (op_injective.comp op_injective))⟩
   mpr _ := inferInstance
+
+namespace NonUnitalAlgHom
+variable [Fintype m] [Monoid R] [Monoid S] {φ : R →* S} {T : Type*} [Monoid T] {ψ : S →* T}
+  [NonUnitalNonAssocSemiring α] [NonUnitalNonAssocSemiring β] [NonUnitalNonAssocSemiring γ]
+  [DistribMulAction R α] [DistribMulAction S β] [DistribMulAction T γ]
+  {χ : R →* T} [φ.CompTriple ψ χ]
+
+/-- The `NonUnitalAlgHom` between spaces of square matrices induced by a `NonUnitalAlgHom`
+between their coefficients. This is `Matrix.map` as a `NonUnitalAlgHom`. -/
+@[simps] def mapMatrix (f : α →ₛₙₐ[φ] β) : Matrix m m α →ₛₙₐ[φ] Matrix m m β :=
+  { f.toNonUnitalRingHom.mapMatrix with
+    toFun M := M.map f
+    map_smul' r := Matrix.map_smulₛₗ f _ r (map_smulₛₗ f _) }
+
+@[simp] theorem mapMatrix_id : (NonUnitalAlgHom.id R α).mapMatrix = .id R (Matrix m m α) := rfl
+
+@[simp] theorem mapMatrix_comp_mapMatrix (f : β →ₛₙₐ[ψ] γ) (g : α →ₛₙₐ[φ] β) :
+    f.mapMatrix.comp g.mapMatrix = ((f.comp g).mapMatrix : Matrix m m α →ₛₙₐ[χ] _) := rfl
+
+end NonUnitalAlgHom
 
 namespace AlgHom
 
