@@ -17,14 +17,14 @@ spectral representation.
 
 ## Main definitions
 
-- `mercerForm`: the seqsquilinear map
+- `mercerForm`: the sesquilinear map
   `(f,g) ↦ ∫ p : X × X, ⟪K p.1 p.2 (f p.2), g p.1⟫_𝕜 ∂ (μ.prod μ)`.
 
 ## Implementation notes
 
 In Mercer's theorem, the spectral representation of the kernel is derived from the Hilbert–Schmidt
 operator `T f x = ∫ y : X, K x y (f y) ∂ μ`. This file implements that operator as Riesz
-representer of the seqsquilinear map
+representer of the sesquilinear map
 `(f,g) ↦ ∫ p : X × X, ⟪K p.1 p.2 (f p.2), g p.1⟫_𝕜 ∂ (μ.prod μ)` evaluated at `f`. Implementing
 it this way versus a direct formalization minimizes the number of times Fubini–Tonelli is used.
 
@@ -100,7 +100,7 @@ private lemma integral_congr_snd {U : Type*} {φ ψ : X → U} (h : φ =ᵐ[μ] 
   filter_upwards [Measure.quasiMeasurePreserving_snd.ae h] with p hp
   rw [hp]
 
-/-- The seqsquilinear map `(f,g) ↦ ∫ p : X × X, ⟪K p.1 p.2 (f p.2), g p.1⟫_𝕜 ∂ (μ.prod μ)`. -/
+/-- The sesquilinear map `(f,g) ↦ ∫ p : X × X, ⟪K p.1 p.2 (f p.2), g p.1⟫_𝕜 ∂ (μ.prod μ)`. -/
 def mercerForm : Lp V 2 μ →L⋆[𝕜] Lp V 2 μ →L[𝕜] 𝕜 :=
   LinearMap.mkContinuous₂
     (LinearMap.mk₂'ₛₗ (starRingEnd 𝕜) (RingHom.id 𝕜)
