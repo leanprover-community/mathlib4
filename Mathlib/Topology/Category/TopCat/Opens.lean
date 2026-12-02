@@ -37,7 +37,6 @@ Beyond that, there's a collection of simp lemmas for working with these construc
 
 @[expose] public section
 
-
 open CategoryTheory TopologicalSpace Opposite Topology
 
 universe u w w'
@@ -58,7 +57,7 @@ instance opensHom.instFunLike : FunLike (U ⟶ V) U V where
   coe f := Set.inclusion f.le
   coe_injective := by rintro ⟨⟨_⟩⟩ _ _; congr!
 
-lemma apply_def (f : U ⟶ V) (x : U) : f x = ⟨x, f.le x.2⟩ := rfl
+lemma apply_def (f : U ⟶ V) (x : U) : f x = ⟨x, f.le x.property⟩ := rfl
 
 @[simp] lemma apply_mk (f : U ⟶ V) (x : X) (hx) : f ⟨x, hx⟩ = ⟨x, f.le hx⟩ := rfl
 
@@ -74,7 +73,6 @@ lemma id_apply (f : U ⟶ U) (x : U) : f x = x := rfl
 We now construct as morphisms various inclusions of open sets.
 -/
 
-
 -- This is tedious, but necessary because we decided not to allow Prop as morphisms in a category...
 /-- The inclusion `U ⊓ V ⟶ U` as a morphism in the category of open sets.
 -/
@@ -88,8 +86,10 @@ noncomputable def infLERight (U V : Opens X) : U ⊓ V ⟶ V :=
 
 /-- The inclusion `U i ⟶ iSup U` as a morphism in the category of open sets.
 -/
-noncomputable def leSupr {ι : Type*} (U : ι → Opens X) (i : ι) : U i ⟶ iSup U :=
+noncomputable def leISup {ι : Type*} (U : ι → Opens X) (i : ι) : U i ⟶ iSup U :=
   (le_iSup U i).hom
+
+@[deprecated (since := "2026-12-01")] alias leSupr := leISup
 
 /-- The inclusion `⊥ ⟶ U` as a morphism in the category of open sets.
 -/
@@ -104,25 +104,25 @@ noncomputable def leTop (U : Opens X) : U ⟶ ⊤ :=
 -- We do not mark this as a simp lemma because it breaks open `x`.
 -- Nevertheless, it is useful in `SheafOfFunctions`.
 theorem infLELeft_apply (U V : Opens X) (x) :
-    (infLELeft U V) x = ⟨x.1, (@inf_le_left _ _ U V : _ ≤ _) x.2⟩ :=
+    (infLELeft U V) x = ⟨x.val, (@inf_le_left _ _ U V : _ ≤ _) x.property⟩ :=
   rfl
 
-@[simp]
 theorem infLELeft_apply_mk (U V : Opens X) (x) (m) :
     (infLELeft U V) ⟨x, m⟩ = ⟨x, (@inf_le_left _ _ U V : _ ≤ _) m⟩ :=
   rfl
 
-@[simp]
-theorem leSupr_apply_mk {ι : Type*} (U : ι → Opens X) (i : ι) (x) (m) :
-    (leSupr U i) ⟨x, m⟩ = ⟨x, (le_iSup U i :) m⟩ :=
+theorem leISup_apply_mk {ι : Type*} (U : ι → Opens X) (i : ι) (x) (m) :
+    (leISup U i) ⟨x, m⟩ = ⟨x, (le_iSup U i :) m⟩ :=
   rfl
+
+@[deprecated (since := "2026-12-01")] alias leSupr_apply_mk := leISup_apply_mk
 
 /-- The functor from open sets in `X` to `TopCat`,
 realising each open set as a topological space itself.
 -/
 def toTopCat (X : TopCat.{u}) : Opens X ⥤ TopCat where
   obj U := ↧U
-  map i := TopCat.ofHom ⟨fun x ↦ ⟨x.1, i.le x.2⟩,
+  map i := TopCat.ofHom ⟨fun x ↦ ⟨x.val, i.le x.property⟩,
     IsEmbedding.subtypeVal.continuous_iff.2 continuous_induced_dom⟩
 
 @[simp]
@@ -136,7 +136,7 @@ theorem toTopCat_map (X : TopCat.{u}) {U V : Opens X} {f : U ⟶ V} {x} {h} :
 def inclusion' {X : TopCat.{u}} (U : Opens X) : (toTopCat X).obj U ⟶ X :=
   TopCat.ofHom
   { toFun := _
-    continuous_toFun := continuous_subtype_val }
+    continuous_toFun := continuous_subtypeVal }
 
 @[simp]
 theorem coe_inclusion' {X : TopCat.{u}} {U : Opens X} :
@@ -191,7 +191,6 @@ theorem map_id_obj (U : Opens X) : (map (𝟙 X)).obj U = U :=
   let ⟨_, _⟩ := U
   rfl
 
-@[simp]
 theorem map_id_obj' (U) (p) : (map (𝟙 X)).obj ⟨U, p⟩ = ⟨U, p⟩ :=
   rfl
 
@@ -213,7 +212,6 @@ theorem map_comp_obj (f : X ⟶ Y) (g : Y ⟶ Z) (U) :
     (map (f ≫ g)).obj U = (map f).obj ((map g).obj U) :=
   rfl
 
-@[simp]
 theorem map_comp_obj' (f : X ⟶ Y) (g : Y ⟶ Z) (U) (p) :
     (map (f ≫ g)).obj ⟨U, p⟩ = (map f).obj ((map g).obj ⟨U, p⟩) :=
   rfl
@@ -223,12 +221,10 @@ theorem map_comp_map (f : X ⟶ Y) (g : Y ⟶ Z) {U V} (i : U ⟶ V) :
     (map (f ≫ g)).map i = (map f).map ((map g).map i) :=
   rfl
 
-@[simp]
 theorem map_comp_obj_unop (f : X ⟶ Y) (g : Y ⟶ Z) (U) :
     (map (f ≫ g)).obj (unop U) = (map f).obj ((map g).obj (unop U)) :=
   rfl
 
-@[simp]
 theorem op_map_comp_obj (f : X ⟶ Y) (g : Y ⟶ Z) (U) :
     (map (f ≫ g)).op.obj U = (map f).op.obj ((map g).op.obj U) :=
   rfl
@@ -485,7 +481,7 @@ lemma set_range_inclusion' {X : TopCat.{u}} (U : Opens X) :
   ext x
   constructor
   · rintro ⟨x, rfl⟩
-    exact x.2
+    exact x.property
   · intro h
     exact ⟨⟨x, h⟩, rfl⟩
 
@@ -519,7 +515,7 @@ instance {X Y : TopCat.{u}} (f : X ⟶ Y) (hf : Topology.IsOpenEmbedding f) {ι 
   intro g
   refine preservesLimit_of_preserves_limit_cone (Preorder.isLimitIInf g) ?_
   refine (Limits.Fan.isLimitMapConeEquiv _ _ _).symm (Preorder.isLimitOfIsGLB _ _ ?_)
-  simp only [Discrete.range_functor, homOfLE_leOfHom, Fan.mk_pt, hf.functor_obj_iInf]
+  simp only [Discrete.range_functor, Fan.mk_pt, hf.functor_obj_iInf]
   apply isGLB_iInf
 
 end TopologicalSpace.Opens

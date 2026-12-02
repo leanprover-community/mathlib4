@@ -7,8 +7,9 @@ module
 
 public import Mathlib.Analysis.BoxIntegral.Partition.Filter
 public import Mathlib.Analysis.BoxIntegral.Partition.Measure
-public import Mathlib.Analysis.Oscillation
 public import Mathlib.MeasureTheory.Measure.Real
+
+import Mathlib.Analysis.Oscillation
 
 /-!
 # Integrals of Riemann, Henstock-Kurzweil, and McShane
@@ -749,7 +750,6 @@ theorem integrable_of_bounded_and_ae_continuous [CompleteSpace E] {I : Box ι} {
     (hc : ∀ᵐ x ∂μ, ContinuousAt f x) : Integrable I l f μ.toBoxAdditive.toSMul :=
   integrable_of_bounded_and_ae_continuousWithinAt l hb μ <|
     Eventually.filter_mono (ae_mono μ.restrict_le_self) (hc.mono fun _ h ↦ h.continuousWithinAt)
-
 
 /-- A continuous function is box-integrable with respect to any locally finite measure.
 
