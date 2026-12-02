@@ -19,6 +19,7 @@ Let `X` and `Y` be convex subsets of topological vector spaces `E` and `F`,
 and let `f : X × Y → ℝ` be a function such that
 - for all `x ∈ X`, `f(x, ⬝)` is upper semicontinuous and quasiconcave
 - for all `y ∈ Y`, `f(⬝, y)` is lower semicontinuous and quasiconvex
+
 Then `⊓ x, ⊔ y, f (x, y) = ⊔ y, ⊓ x f (x, y)`.
 
 The classical case of the theorem assumes that `f` is continuous,
@@ -31,17 +32,17 @@ We follow the proof of [Komiya (1988)][Komiya-1988].
 
 ## Remark on implementation
 
-  * The essential part of the proof holds for a function
+* The essential part of the proof holds for a function
   `f : X → Y → β`, where `β` is a complete dense linear order.
-  * We have written part of it for just a dense linear order,
+* We have written part of it for just a dense linear order,
 
-  * On the other hand, if the theorem holds for such `β`,
+* On the other hand, if the theorem holds for such `β`,
   it must hold for any linear order, for the reason that
   any linear order embeds into a complete dense linear order.
   Although one can construct such an embedding using the Dedekind-Mac Neille completion,
   this result does not seem to be known to Mathlib.
 
-  * When `β` is `ℝ`, one can use `Real.toEReal` and one gets a proof for `ℝ`.
+* When `β` is `ℝ`, one can use `Real.toEReal` and one gets a proof for `ℝ`.
 
 ## TODO
 
@@ -241,7 +242,7 @@ public theorem exists_lt_iInf_of_lt_iInf_of_sup
     {y1 : F} (hy1 : y1 ∈ Y) {y2 : F} (hy2 : y2 ∈ Y) {t : β}
     (ht : ∀ x ∈ X, t < f x y1 ⊔ f x y2) :
     ∃ y0 ∈ Y, ∀ x ∈ X, t < f x y0 := by
-  by_contra! hinfi_le
+  by_contra! hiInf_le
   obtain ⟨a, ha, ha'⟩ := (hfy y1 hy1).sup (hfy y2 hy2) |>.exists_isMinOn ne_X kX
   obtain ⟨t', htt', ht'⟩ := exists_between (ht a ha)
   lift y1 to Y using hy1
@@ -261,7 +262,7 @@ public theorem exists_lt_iInf_of_lt_iInf_of_sup
     rw [Set.eq_empty_iff_forall_notMem]
     simp only [mem_inter_iff, mem_J1_iff, mem_J2_iff]
     intro z ⟨hz1, hz2⟩
-    apply (nonempty_sublevelLeft ne_X kX hfy ⟨z, h_mem_Y z⟩ hinfi_le).not_subset_empty
+    apply (nonempty_sublevelLeft ne_X kX hfy ⟨z, h_mem_Y z⟩ hiInf_le).not_subset_empty
     simpa using Set.disjoint_of_subset hz1 hz2 (disjoint_sublevelLeft ha' ht')
   have hJ1_union_J2 : J1 ∪ J2 = segment ℝ (y1 : F) y2 := by
     refine subset_antisymm (by simp) fun z hz ↦ ?_
@@ -275,11 +276,11 @@ public theorem exists_lt_iInf_of_lt_iInf_of_sup
     simpa [← Topology.IsInducing.subtypeVal.isPreconnected_image] using
       (convex_segment (y1 : F) y2).isPreconnected
   have hJ1 : IsClosed J1 := isClosed_setOfPred_sublevelLeft_subset ne_X kX hfy hfy'
-    cY hfx hfx' a t t' y1 y2 ha' hinfi_le ht' htt'
+    cY hfx hfx' a t t' y1 y2 ha' hiInf_le ht' htt'
   have hJ2 : IsClosed J2 := by
     simp only [sup_comm (f _ y1)] at ha' ht'
     simpa [J2, sup_comm] using isClosed_setOfPred_sublevelLeft_subset ne_X kX hfy hfy'
-      cY hfx hfx' a t t' y2 y1 ha' hinfi_le ht' htt'
+      cY hfx hfx' a t t' y2 y1 ha' hiInf_le ht' htt'
   have h_univ : univ ⊆ J1 ∪ J2 :=
     image_subset_image_iff Subtype.val_injective |>.mp <| by simp [hJ1_union_J2]
   have h_inter : univ ∩ (J1 ∩ J2) = ∅ := by simp [hJ1J2]
@@ -319,11 +320,11 @@ public theorem exists_lt_iInf_of_lt_iInf_of_finite
       (fun x hx' ↦ hfx' x (hX'X hx'))
       cX'
     have ht_lt : ∀ x ∈ X', ∃ y ∈ s, t < f x y := by
-        /- otherwise, if  infi x ∈ X', supr y ∈ s f x y ≤ t
-          then for every t' > t, there is x ∈ X' such that supr y ∈ s f x y ≤ t',
-          since x ∈ X' and t ≤ t', we have supr y ∈ insert b s f x y  ≤ t',
-          hence infi x ∈ X, supr y ∈ insert b s, f x y ≤ t',
-          so that infi x ∈ X, supr y ∈ insert b s, f x y ≤ t. -/
+        /- otherwise, if  ⨅ x ∈ X', ⨆ y ∈ s, f x y ≤ t
+          then for every t' > t, there is x ∈ X' such that ⨆ y ∈ s, f x y ≤ t',
+          since x ∈ X' and t ≤ t', we have ⨆ y ∈ insert b s, f x y  ≤ t',
+          hence ⨅ x ∈ X, ⨆ y ∈ insert b s, f x y ≤ t',
+          so that ⨅ x ∈ X, ⨆ y ∈ insert b s, f x y ≤ t. -/
       intro x hx
       obtain ⟨y, hy, h⟩ := ht x hx.1
       rcases hy with rfl | hy

@@ -50,7 +50,6 @@ for specific types.
 
 @[expose] public section
 
-
 open Set Filter TopologicalSpace Topology Function
 
 open OrderDual (toDual ofDual)
@@ -342,7 +341,7 @@ lemma OrderEmbedding.isEmbedding_of_ordConnected {α β : Type*} [LinearOrder α
 order is the same as the restriction to the subset of the order topology. -/
 instance orderTopology_of_ordConnected {α : Type u} [TopologicalSpace α] [LinearOrder α]
     [OrderTopology α] {t : Set α} [ht : OrdConnected t] : OrderTopology t :=
-  ⟨(Subtype.strictMono_coe (· ∈ t)).induced_topology_eq_preorder <| by
+  ⟨(Subtype.val_strictMono (· ∈ t)).induced_topology_eq_preorder <| by
     rwa [← @Subtype.range_val _ t] at ht⟩
 
 @[to_dual nhdsLE_eq_iInf_inf_principal]
@@ -510,6 +509,7 @@ theorem mem_nhds_iff_exists_Ioo_subset [NoMaxOrder α] [NoMinOrder α] {a : α}
     {s : Set α} : s ∈ 𝓝 a ↔ ∃ l u, a ∈ Ioo l u ∧ Ioo l u ⊆ s :=
   mem_nhds_iff_exists_Ioo_subset' (exists_lt a) (exists_gt a)
 
+@[to_dual none]
 theorem nhds_basis_Ioo' {a : α} (hl : ∃ l, l < a) (hu : ∃ u, a < u) :
     (𝓝 a).HasBasis (fun b : α × α => b.1 < a ∧ a < b.2) fun b => Ioo b.1 b.2 :=
   ⟨fun s => (mem_nhds_iff_exists_Ioo_subset' hl hu).trans <| by simp⟩

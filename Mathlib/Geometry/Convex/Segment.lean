@@ -20,7 +20,6 @@ In an R-convex space, we define the following objects:
 
 We don't provide the left-open equivalent to `Set.Ioc` since `Ico x y = Ioc y x`. This is in
 contrast to `Set.Ico` and `Set.Ioc`. See also `Ioo_insert_left` and `Ioo_insert_right`.
-
 -/
 
 namespace Convexity
@@ -57,7 +56,7 @@ theorem Icc_symm (x y : X) : Icc R x y = Icc R y x := by
   ext z
   constructor
   all_goals
-  · rintro ⟨m, n, hm , hn , hmn , hz⟩
+    rintro ⟨m, n, hm , hn , hmn , hz⟩
     rw [convexCombPair_symm] at hz
     exact ⟨n, m, hn, hm, add_comm m n ▸ hmn, hz⟩
 
@@ -66,7 +65,7 @@ theorem Ioo_symm (x y : X) : Ioo R x y = Ioo R y x := by
   ext z
   constructor
   all_goals
-  · rintro ⟨m, n, hm , hn , hmn , hz⟩
+    rintro ⟨m, n, hm , hn , hmn , hz⟩
     rw [convexCombPair_symm] at hz
     exact ⟨n, m, hn, hm, add_comm m n ▸ hmn, hz⟩
 

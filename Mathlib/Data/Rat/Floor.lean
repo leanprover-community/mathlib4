@@ -46,8 +46,7 @@ This variant of `ceil_def` uses the `Int.ceil` (for any `FloorRing`) rather than
 -/
 protected theorem ceil_def (q : ℚ) : ⌈q⌉ = -(-q.num / ↑q.den) := by
   change -⌊-q⌋ = _
-  rw [Rat.floor_def', num_neg_eq_neg_num, den_neg_eq_den]
-
+  rw [Rat.floor_def', neg_num, neg_den]
 @[deprecated (since := "2026-11-23")] protected alias ceil_def' := Rat.ceil_def
 
 
