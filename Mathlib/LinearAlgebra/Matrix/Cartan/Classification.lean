@@ -5,7 +5,7 @@ Authors: Ambrose Tang
 -/
 module
 
-public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.LinearAlgebra.Matrix.Cartan.Classification.Leaf
 
 import Mathlib.LinearAlgebra.Matrix.Cartan.Classification.Exceptional
@@ -24,21 +24,19 @@ of `Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂`.
 
 We induct on the number of indices and remove one index at a time.
 
-1. The Dynkin diagram is connected, so some index `v` can be removed without disconnecting it
-   (`SimpleGraph.Connected.exists_connected_induce_compl_singleton_of_finite_nontrivial`). By
+1. Some index `v` is a *leaf*: it is joined to exactly one other index `u`
+   (`Matrix.IsFiniteCartan.exists_ne_and_apply_ne_zero_and`). Removing a leaf does not disconnect
+   the Dynkin diagram (`SimpleGraph.Connected.induce_compl_singleton_of_degree_eq_one`), so by
    induction the rest of the matrix is one of the listed matrices `K`.
-2. The index `v` is a *leaf*: it has exactly one neighbour `u`. Indeed, along the induction we also
-   carry the fact that the unit vector `∑ εᵢ` has length at most `1`; a second neighbour would make
-   the vector `∑ εᵢ + ε_v` have length at most `0`. So our matrix is `addLeaf K u a b`, where
-   `a = M u v` and `b = M v u`.
+2. Our matrix is then `addLeaf K u a b` after relabelling, where `a = M u v` and `b = M v u`.
 3. For each listed `K` we go through the possible positions `u` and bonds `(a, b)` (files
    `Classification/TypeA.lean`, …, `Classification/Exceptional.lean`). Each result is either
    again in the list, or it is ruled out by one of two tests:
-   * the *master inequality* (`Matrix.IsFiniteCartan.sum_mul_lt_four`, used through
+   * the *master inequality* (`Matrix.IsFiniteCartan.path_sum_mul_lt_four`, used through
      `Matrix.IsFiniteCartan.bonds_lt_four` and `Matrix.IsFiniteCartan.path_bonds_lt_four`): the
-     bonds leaving a path number fewer than four (this handles too many bonds at an index, two
-     branch points, two double bonds, and a branch point together with a double bond, whatever
-     their distance);
+     bonds leaving a path of simple bonds number fewer than four (this handles too many bonds at
+     an index, two branch points, two double bonds, and a branch point together with a double
+     bond, whatever their distance);
    * a *null vector*: a principal submatrix with a non-zero kernel vector has determinant zero,
      contradicting `Matrix.IsFiniteCartan.det_pos` (this handles the affine diagrams of type
      `E₆`, `E₇`, `E₈` and `F₄`, which occur when an arm becomes too long).
@@ -49,7 +47,7 @@ relabelling `e : ι ≃ Fin n` is built one index at a time.
 
 ## Main results
 
-* `Matrix.IsFiniteCartan.hasDynkinType_and_sum_le_one`: the induction.
+* `Matrix.IsFiniteCartan.hasDynkinType`: the induction.
 * `Matrix.IsFiniteCartan.exists_A_or_B_or_C_or_D_or_E_or_F_or_G`: the classification.
 
 ## References
@@ -142,26 +140,6 @@ lemma hasDynkinType_of_leaf {u v : ι} (huv : u ≠ v) (hu : M u v ≠ 0)
   exact HasDynkinType.of_reindex E (hME ▸ hstep _ _ _
     (by simpa [hu] using hM.pair_apply_apply_mem_set huv) (hME ▸ hM.reindex E))
 
-/-- An index `v` is joined to at most one other index, provided the rest has `‖∑ εᵢ‖ ≤ 1`: two
-neighbours `u, w` would give `‖∑ εᵢ‖² ≤ 1 + 1 + 2 (εᵤ + ε_w, ε_v) ≤ 0`. -/
-lemma eq_zero_of_cartanGram_sum_le_one {u v w : ι} (huv : u ≠ v) (hu : M u v ≠ 0) (hwv : w ≠ v)
-    (hwu : w ≠ u) (hq : ∑ i ∈ univ.erase v, ∑ j ∈ univ.erase v, cartanGram M i j ≤ 1) :
-    M w v = 0 := by
-  have hA := hM.isAdmissible_cartanGram
-  by_contra hw
-  have hpos := hA.sum_pos (S := univ) ⟨v, mem_univ v⟩
-  rw [← insert_erase (mem_univ v), hA.sum_insert_eq (notMem_erase v univ)] at hpos
-  have hu' : u ∈ univ.erase v := by simp [huv]
-  have hw' : w ∈ (univ.erase v).erase u := by simp [hwv, hwu]
-  have h₃ : ∑ t ∈ ((univ.erase v).erase u).erase w, cartanGram M t v ≤ 0 :=
-    sum_nonpos fun t ht ↦ hA.offDiag_nonpos t v (by simp at ht; tauto)
-  have h₁ := hA.le_neg_half huv ((hM.cartanGram_eq_zero_iff huv).not.mpr hu)
-  have h₂ := hA.le_neg_half hwv ((hM.cartanGram_eq_zero_iff hwv).not.mpr hw)
-  have : ∑ t ∈ univ.erase v, cartanGram M t v ≤ -1 := by
-    rw [← add_sum_erase _ _ hu', ← add_sum_erase _ _ hw']
-    linarith
-  linarith
-
 omit hM [Fintype κ] [DecidableEq κ] in
 lemma isIndecomposable_of_reindex {k : ℕ} {X : Matrix κ κ ℤ} {K : Matrix (Fin k) (Fin k) ℤ}
     (hX : X.IsIndecomposable) (e : κ ≃ Fin k) (he : X.reindex e e = K) : K.IsIndecomposable := by
@@ -175,70 +153,56 @@ lemma isIndecomposable_of_reindex {k : ℕ} {X : Matrix κ κ ℤ} {K : Matrix (
 end IsFiniteCartan
 
 universe u in
-/-- The induction behind the classification. Along with the Dynkin type we keep track of
-`‖∑ εᵢ‖ ≤ 1`, which is what forces each new node to be a leaf. -/
-theorem IsFiniteCartan.hasDynkinType_and_sum_le_one (n : ℕ) :
+/-- The induction behind the classification: remove a leaf, classify the rest, and attach the
+leaf back. -/
+theorem IsFiniteCartan.hasDynkinType (n : ℕ) :
     ∀ {ι : Type u} [Fintype ι] [DecidableEq ι], Fintype.card ι = n →
-    ∀ {M : Matrix ι ι ℤ}, M.IsFiniteCartan → M.IsIndecomposable →
-      M.HasDynkinType ∧ ∑ i, ∑ j, cartanGram M i j ≤ 1 := by
+    ∀ {M : Matrix ι ι ℤ}, M.IsFiniteCartan → M.IsIndecomposable → M.HasDynkinType := by
   induction n using Nat.strong_induction_on with | _ n ih
   intro ι _ _ hn M hM hM'
   obtain rfl | rfl | hn₂ : n = 0 ∨ n = 1 ∨ 2 ≤ n := by lia
   · have : IsEmpty ι := Fintype.card_eq_zero_iff.mp hn
-    exact ⟨.inl ⟨0, Fintype.equivFinOfCardEq hn, by ext i; exact i.elim0⟩, by simp⟩
+    exact .inl ⟨0, Fintype.equivFinOfCardEq hn, by ext i; exact i.elim0⟩
   · obtain ⟨x, hx⟩ := Fintype.card_eq_one_iff.mp hn
-    refine ⟨.inl ⟨1, Fintype.equivFinOfCardEq hn, ?_⟩, ?_⟩
-    · ext i j
-      fin_cases i; fin_cases j
-      simp [A, hM.diag]
-    · have h (f : ι → ℝ) : ∑ i, f i = f x :=
-        Fintype.sum_eq_single x fun y hy ↦ (hy (hx y)).elim
-      simp [h]
-  -- Remove a node `v` that does not disconnect the diagram.
+    refine .inl ⟨1, Fintype.equivFinOfCardEq hn, ?_⟩
+    ext i j
+    fin_cases i; fin_cases j
+    simp [A, hM.diag]
+  -- Remove a leaf `v`, joined only to `u`.
   have : Nontrivial ι := Fintype.one_lt_card_iff_nontrivial.mp (by lia)
+  obtain ⟨v, u, hvu, hvu', hleaf⟩ := hM.exists_ne_and_apply_ne_zero_and hM'
+  have huv : u ≠ v := hvu.symm
+  have hu : M u v ≠ 0 := by rwa [Ne, ← hM.zero_comm]
+  have honly (w : ι) (hwv : w ≠ v) (hwu : w ≠ u) : M w v = 0 := by
+    rw [← hM.zero_comm]
+    exact not_not.mp fun h ↦ hwu (hleaf w hwv h)
+  classical
   have hG := connected_fromRel hM'
-  obtain ⟨v, hv⟩ := hG.exists_connected_induce_compl_singleton_of_finite_nontrivial
+  have hv := hG.induce_compl_singleton_of_degree_eq_one (v := v) <| by
+    rw [SimpleGraph.degree_eq_one_iff_existsUnique_adj]
+    refine ⟨u, by simp [SimpleGraph.fromRel_adj, hvu, hvu'], fun w hw ↦ ?_⟩
+    simp only [SimpleGraph.fromRel_adj] at hw
+    exact hleaf w hw.1.symm <| hw.2.elim id fun h ↦ by rwa [Ne, hM.zero_comm]
   have hX' := hM.isIndecomposable_submatrix hv
   have hL : Fintype.card ({v}ᶜ : Set ι) = n - 1 := by
     rw [Fintype.card_compl_set]
     simp [hn]
-  obtain ⟨hXD, hXq⟩ := ih (n - 1) (by lia) hL (hM.submatrix Subtype.val_injective) hX'
-  have hq : ∑ i ∈ univ.erase v, ∑ j ∈ univ.erase v, cartanGram M i j ≤ 1 := by
-    have hmem (x : ι) : x ∈ univ.erase v ↔ x ∈ ({v}ᶜ : Set ι) := by simp
-    rw [cartanGram_submatrix _ Subtype.val_injective] at hXq
-    rw [sum_subtype _ hmem]
-    convert hXq using 2 with i
-    rw [sum_subtype _ hmem]
-    rfl
-  -- The node `v` has a neighbour `u`, and no other.
-  obtain ⟨u, huv, hu⟩ : ∃ u, u ≠ v ∧ M u v ≠ 0 := by
-    obtain ⟨w, hw⟩ := exists_ne v
-    have := hG.preconnected w v
-    rw [SimpleGraph.reachable_iff_reflTransGen] at this
-    rcases this.cases_tail with h | ⟨c, -, hc⟩
-    · exact absurd h.symm hw
-    · rw [SimpleGraph.fromRel_adj] at hc
-      exact ⟨c, hc.1, hc.2.elim id fun h ↦ by simpa [hM.zero_comm] using h⟩
-  have honly (w : ι) (hwv : w ≠ v) (hwu : w ≠ u) : M w v = 0 :=
-    hM.eq_zero_of_cartanGram_sum_le_one huv hu hwv hwu hq
-  refine ⟨?_, ?_⟩
-  · -- `M` is a listed matrix with the leaf `v` attached: apply the step for that matrix
-    have hleaf {k : ℕ} {K : Matrix (Fin k) (Fin k) ℤ} :=
-      hM.hasDynkinType_of_leaf (K := K) huv hu honly
-    rcases hXD with ⟨k, e, he⟩ | ⟨k, e, he⟩ | ⟨k, e, he⟩ | ⟨k, e, he⟩ | ⟨e, he⟩ | ⟨e, he⟩ |
-      ⟨e, he⟩ | ⟨e, he⟩ | ⟨e, he⟩
-    · exact hleaf e he fun _ _ _ hab h ↦ h.hasDynkinType_addLeaf_A hab
-    · exact hleaf e he fun _ _ _ hab h ↦ h.hasDynkinType_addLeaf_B hab
-    · exact hleaf e he fun _ _ _ hab h ↦ h.hasDynkinType_addLeaf_C hab
-    · exact hleaf e he fun _ _ _ hab h ↦
-        h.hasDynkinType_addLeaf_D hab (IsFiniteCartan.isIndecomposable_of_reindex hX' e he)
-    · exact hleaf e he fun _ _ _ hab h ↦ h.hasDynkinType_addLeaf_E hab (by simp)
-    · exact hleaf e he fun _ _ _ hab h ↦ h.hasDynkinType_addLeaf_E hab (by simp)
-    · exact hleaf e he fun _ _ _ hab h ↦ h.hasDynkinType_addLeaf_E hab (by simp)
-    · exact hleaf e he fun u' _ _ hab h ↦ (not_isFiniteCartan_addLeaf_F₄ u' hab h).elim
-    · exact hleaf e he fun u' _ _ hab h ↦ (not_isFiniteCartan_addLeaf_G₂ u' hab h).elim
-  · rw [← insert_erase (mem_univ v)]
-    exact (hM.cartanGram_sum_insert_le (notMem_erase v univ) (s := u) (by simp [huv]) hu).trans hq
+  have hXD := ih (n - 1) (by lia) hL (hM.submatrix Subtype.val_injective) hX'
+  -- `M` is a listed matrix with the leaf `v` attached: apply the step for that matrix
+  have hleaf {k : ℕ} {K : Matrix (Fin k) (Fin k) ℤ} :=
+    hM.hasDynkinType_of_leaf (K := K) huv hu honly
+  rcases hXD with ⟨k, e, he⟩ | ⟨k, e, he⟩ | ⟨k, e, he⟩ | ⟨k, e, he⟩ | ⟨e, he⟩ | ⟨e, he⟩ |
+    ⟨e, he⟩ | ⟨e, he⟩ | ⟨e, he⟩
+  · exact hleaf e he fun _ _ _ hab h ↦ h.hasDynkinType_addLeaf_A hab
+  · exact hleaf e he fun _ _ _ hab h ↦ h.hasDynkinType_addLeaf_B hab
+  · exact hleaf e he fun _ _ _ hab h ↦ h.hasDynkinType_addLeaf_C hab
+  · exact hleaf e he fun _ _ _ hab h ↦
+      h.hasDynkinType_addLeaf_D hab (IsFiniteCartan.isIndecomposable_of_reindex hX' e he)
+  · exact hleaf e he fun _ _ _ hab h ↦ h.hasDynkinType_addLeaf_E hab (by simp)
+  · exact hleaf e he fun _ _ _ hab h ↦ h.hasDynkinType_addLeaf_E hab (by simp)
+  · exact hleaf e he fun _ _ _ hab h ↦ h.hasDynkinType_addLeaf_E hab (by simp)
+  · exact hleaf e he fun u' _ _ hab h ↦ (not_isFiniteCartan_addLeaf_F₄ u' hab h).elim
+  · exact hleaf e he fun u' _ _ hab h ↦ (not_isFiniteCartan_addLeaf_G₂ u' hab h).elim
 
 /-- **Classification of finite Cartan matrices.** An indecomposable finite Cartan matrix is, after
 relabelling, one of `Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂`. -/
@@ -253,6 +217,6 @@ theorem IsFiniteCartan.exists_A_or_B_or_C_or_D_or_E_or_F_or_G {l : Type*} [Finty
     (∃ e, M.reindex e e = CartanMatrix.E 8) ∨
     (∃ e, M.reindex e e = CartanMatrix.F₄) ∨
     (∃ e, M.reindex e e = CartanMatrix.G₂) :=
-  (hasDynkinType_and_sum_le_one _ rfl hM hM').1
+  hasDynkinType _ rfl hM hM'
 
 end Matrix
