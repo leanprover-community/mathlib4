@@ -397,10 +397,16 @@ lemma frobenius_norm_le_sqrt_card_left_mul_l2_opNorm (A : Matrix m n 𝕜) :
   simpa using NNReal.coe_le_coe.mpr (frobenius_nnNorm_le_sqrt_card_left_mul_l2_opNNNorm A)
 
 /-- The eigenvalues of a Hermitian matrix are bounded by its $\ell^2$ operator norm. -/
+lemma IsHermitian.nnNorm_eigenvalues_le_l2_opNNNorm
+    {A : Matrix n n 𝕜} (hA : A.IsHermitian) (i : n) :
+    ‖hA.eigenvalues i‖₊ ≤ (open scoped Norms.L2Operator in ‖A‖₊) := by
+  simpa [hA.mulVec_eigenvectorBasis, nnNorm_smul] using
+    A.l2_opNNNorm_mulVec (hA.eigenvectorBasis i)
+
+/-- The eigenvalues of a Hermitian matrix are bounded by its $\ell^2$ operator norm. -/
 lemma IsHermitian.abs_eigenvalues_le_l2_opNorm {A : Matrix n n 𝕜} (hA : A.IsHermitian) (i : n) :
-    |hA.eigenvalues i| ≤ (open scoped Norms.L2Operator in ‖A‖) := by
-  simpa [hA.mulVec_eigenvectorBasis, norm_smul] using
-    A.l2_opNorm_mulVec (hA.eigenvectorBasis i)
+    |hA.eigenvalues i| ≤ (open scoped Norms.L2Operator in ‖A‖) :=
+  NNReal.coe_le_coe.1 <| by simpa using hA.nnNorm_eigenvalues_le_l2_opNNNorm i
 
 /-- The Frobenius norm is bounded by a multiple of the $\ell^2$ operator norm, depending on the
 rank. -/
