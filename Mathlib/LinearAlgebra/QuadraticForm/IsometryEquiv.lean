@@ -164,8 +164,7 @@ noncomputable def isometryEquivWeightedSumSquares (Q : QuadraticForm R M)
     (v : Basis ι R M) (hv₁ : Q.associated.IsOrthoᵢ v) :
     Q.IsometryEquiv (weightedSumSquares R fun i ↦ Q (v i)) :=
   { Q.isometryEquivBasisRepr v with
-    map_app' := by
-      intro m
+    map_app' m := by
       rw [← Q.basisRepr_eq_of_iIsOrtho v hv₁, ← (Q.isometryEquivBasisRepr v).map_app]
       rfl }
 
@@ -186,32 +185,20 @@ theorem equivalent_weightedSumSquares_units_of_nondegenerate' (Q : QuadraticForm
   simp_rw [associated_eq_self_apply] at hv₂
   exact ⟨fun i => Units.mk0 _ (hv₂ i), ⟨Q.isometryEquivWeightedSumSquares v hv₁⟩⟩
 
-variable {ι κ S R : Type*}
-variable [Fintype ι] [Fintype κ] [CommSemiring R] [Monoid S] [DistribMulAction S R]
-variable [SMulCommClass S R R]
-variable (w : ι → S)
+variable {ι S R : Type*}
+variable [Fintype ι] [CommSemiring R] [Monoid S] [DistribMulAction S R] [SMulCommClass S R R]
+variable [IsScalarTower S R R]
+variable {w : ι → S} {w' : ι → S}
 
-lemma weightedSumSquares_comp_equiv (f : κ ≃ ι) :
-    weightedSumSquares R (w ∘ f) =
-      (weightedSumSquares R w).comp (LinearEquiv.funCongrLeft R R f.symm) := by
-  ext m
-  simpa using Finset.sum_equiv f (by simp) (by simp)
-
-/-- The isometry between two weighted sum of squares,
-where the weights are permuted by a bijection. -/
-def weightedSumSquaresCongr (f : κ ≃ ι) :
-    (weightedSumSquares R w).IsometryEquiv (weightedSumSquares R (w ∘ f)) :=
-  (weightedSumSquares_comp_equiv (R := R) w f) ▸
-    (weightedSumSquares R w).isometryEquivOfCompLinearEquiv _
-
-lemma weightedSumSquaresCongr_equivalent (f : κ ≃ ι) :
-    (weightedSumSquares R w).Equivalent (weightedSumSquares R (w ∘ f)) :=
-  ⟨weightedSumSquaresCongr w f⟩
+/-- The isometry between two weighted sum of squares of equal weights. -/
+def weightedSumSquaresCongr (h : w = w') :
+    IsometryEquiv (weightedSumSquares R w) (weightedSumSquares R w') where
+  __ := LinearEquiv.refl R (ι → R)
+  map_app' := by simp [h]
 
 /-- The isometry between two weighted sum of squares, give that each weight is scaled by the square
 of a unit. -/
-def isometryEquivWeightedSumSquaresWeightedSumSquares [IsScalarTower S R R] (w' : ι → S)
-    (u : ι → Sˣ) (h : ∀ i, w' i * u i ^ 2 = w i) :
+def isometryEquivWeightedSumSquaresWeightedSumSquares (u : ι → Sˣ) (h : ∀ i, w' i * u i ^ 2 = w i) :
     IsometryEquiv (weightedSumSquares R w) (weightedSumSquares R w') where
   toFun x := u • x
   invFun x := u⁻¹ • x
