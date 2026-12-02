@@ -13,6 +13,7 @@ public import Mathlib.Algebra.Group.PowIterate
 import Mathlib.Algebra.Notation.Pi.Defs
 import Mathlib.Basic.FunLike.Basic
 import Mathlib.Logic.Function.Iterate
+import Mathlib.Tactic.FastInstance
 
 /-!
 # Monoid and group homomorphisms
@@ -1001,18 +1002,16 @@ instance instMul : Mul (Monoid.End M) where mul := .comp
 @[to_additive instIsMulApplyEqComp]
 instance instIsMulApplyEqComp : IsMulApplyEqComp (Monoid.End M) where
 
-@[to_additive instMonoid]
-instance instMonoid : Monoid (Monoid.End M) where
-  mul := MonoidHom.comp
-  one := MonoidHom.id M
-  mul_assoc _ _ _ := MonoidHom.comp_assoc _ _ _
-  mul_one := MonoidHom.comp_id
-  one_mul := MonoidHom.id_comp
-  npow n f := (npowRec n f).copy f^[n] <| by induction n <;> simp [npowRec, *] <;> rfl
-  npow_succ _ _ := DFunLike.coe_injective <| Function.iterate_succ _ _
+@[to_additive instPowNat]
+instance instPowNat : Pow (Monoid.End M) ℕ where
+  pow f n := (npowRec n f).copy f^[n] <| by induction n <;> simp [npowRec, *] <;> rfl
 
 @[to_additive instIsNPowApplyEqIterate]
 instance instIsNPowApplyEqIterate : IsNPowApplyEqIterate (Monoid.End M) where
+
+@[to_additive instMonoid]
+instance instMonoid : Monoid (Monoid.End M) := fast_instance%
+  FunLike.compMonoid
 
 @[to_additive]
 instance : Inhabited (Monoid.End M) := ⟨1⟩
