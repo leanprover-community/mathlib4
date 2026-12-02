@@ -474,7 +474,7 @@ theorem dfinsuppSumAddHom_apply [AddZeroClass R] [AddCommMonoid S] [∀ i, AddZe
 theorem coe_dfinsuppSumAddHom [AddZeroClass R] [AddCommMonoid S] [∀ i, AddZeroClass (β i)]
     (f : Π₀ i, β i) (g : ∀ i, β i →+ R →+ S) :
     ⇑(sumAddHom g f) = sumAddHom (fun i => (FunLike.coeAddMonoidHom (R →+ S)).comp (g i)) f :=
-  map_dfinsuppSumAddHom (coeFn R S) f g
+  map_dfinsuppSumAddHom (FunLike.coeAddMonoidHom (R →+ S)) f g
 
 end AddMonoidHom
 
