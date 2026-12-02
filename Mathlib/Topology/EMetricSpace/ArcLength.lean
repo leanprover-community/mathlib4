@@ -15,7 +15,8 @@ curve on an interval `Set.Icc a b`, and develops a basic API for this definition
 
 ## Main declarations
 
-* `arcLength_sum`: the arc lengths along a monotone subdivision sum to the whole arc length.
+* `arcLength_sum_Ico`, `arcLength_sum`: the arc lengths along a monotone subdivision sum to the
+whole arc length.
 * `arcLength_comp_eq_of_monotoneOn`: arc length is preserved by monotone reparametrizations.
 * `arcLength_comp_eq_of_antitoneOn`: arc length is preserved by antitone reparametrizations.
 -/
@@ -30,7 +31,7 @@ variable {α E : Type*} [LinearOrder α] [TopologicalSpace E] [WeakPseudoEMetric
 
 /-- The arc length of `f` on `[a, b]` is the variation of `f` on the interval `Set.Icc a b`.
 This quantity is zero when `b ≤ a`. -/
-noncomputable def arcLength (a b : α) : ℝ≥0∞ :=
+def arcLength (a b : α) : ℝ≥0∞ :=
   eVariationOn f (Icc a b)
 
 /-- The arc length on `[a, b]` vanishes when `b ≤ a`. -/
@@ -76,6 +77,13 @@ theorem arcLength_add_arcLength (hab : a ≤ b) (hbc : b ≤ c) :
     arcLength f a b + arcLength f b c = arcLength f a c := by
   unfold arcLength
   convert eVariationOn.Icc_add_Icc f hab hbc (mem_univ _) <;> simp
+
+/-- The arc length along a monotone finite subdivision equals the arc length of the whole interval.
+This version uses `Finset.Ico` and works for any locally finite order with successors. -/
+theorem arcLength_sum_Ico {ι : Type*} [LinearOrder ι] [LocallyFiniteOrder ι] [SuccOrder ι]
+    {u : ι → α} {m n : ι} (hmn : m ≤ n) (hu : MonotoneOn u (Icc m n)) :
+    ∑ i ∈ Finset.Ico m n, arcLength f (u i) (u (Order.succ i)) = arcLength f (u m) (u n) :=
+  eVariationOn.sum_Ico' f hmn hu
 
 /-- The arc length along a monotone finite subdivision equals the arc length of the whole
 interval. -/
