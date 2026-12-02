@@ -205,9 +205,11 @@ instance canLift : CanLift ℝ≥0∞ ℝ≥0 ofNNReal (· ≠ ∞) := WithTop.c
 
 @[deprecated (since := "2026-11-18")] alias none_eq_top := top_eq_top
 
-@[simp] theorem optionSome_eq_ofNNReal (a : ℝ≥0) : (Option.some a : ℝ≥0∞) = (↑a : ℝ≥0∞) := rfl
+@[simp] theorem some_eq_ofNNReal (a : ℝ≥0) : (.some a : ℝ≥0∞) = (↑a : ℝ≥0∞) := rfl
 
-@[deprecated (since := "2026-11-20")] protected alias some_eq_coe := optionSome_eq_ofNNReal
+@[deprecated (since := "2026-12-02")] alias optionSome_eq_ofNNReal := some_eq_ofNNReal
+
+@[deprecated (since := "2026-11-20")] protected alias some_eq_coe := some_eq_ofNNReal
 
 @[simp] theorem withTopSome_eq_ofNNReal (a : ℝ≥0) : (WithTop.some a : ℝ≥0∞) = (↑a : ℝ≥0∞) := rfl
 
