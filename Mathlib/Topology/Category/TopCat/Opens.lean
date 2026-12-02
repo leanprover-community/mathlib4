@@ -86,8 +86,10 @@ noncomputable def infLERight (U V : Opens X) : U ⊓ V ⟶ V :=
 
 /-- The inclusion `U i ⟶ iSup U` as a morphism in the category of open sets.
 -/
-noncomputable def leSupr {ι : Type*} (U : ι → Opens X) (i : ι) : U i ⟶ iSup U :=
+noncomputable def leISup {ι : Type*} (U : ι → Opens X) (i : ι) : U i ⟶ iSup U :=
   (le_iSup U i).hom
+
+@[deprecated (since := "2026-12-01")] alias leSupr := leISup
 
 /-- The inclusion `⊥ ⟶ U` as a morphism in the category of open sets.
 -/
@@ -109,9 +111,11 @@ theorem infLELeft_apply_mk (U V : Opens X) (x) (m) :
     (infLELeft U V) ⟨x, m⟩ = ⟨x, (@inf_le_left _ _ U V : _ ≤ _) m⟩ :=
   rfl
 
-theorem leSupr_apply_mk {ι : Type*} (U : ι → Opens X) (i : ι) (x) (m) :
-    (leSupr U i) ⟨x, m⟩ = ⟨x, (le_iSup U i :) m⟩ :=
+theorem leISup_apply_mk {ι : Type*} (U : ι → Opens X) (i : ι) (x) (m) :
+    (leISup U i) ⟨x, m⟩ = ⟨x, (le_iSup U i :) m⟩ :=
   rfl
+
+@[deprecated (since := "2026-12-01")] alias leSupr_apply_mk := leISup_apply_mk
 
 /-- The functor from open sets in `X` to `TopCat`,
 realising each open set as a topological space itself.
