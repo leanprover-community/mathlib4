@@ -5,6 +5,7 @@ Authors: Yury Kudryashov
 -/
 module
 
+public import Mathlib.Topology.Algebra.InfiniteSum.ContinuousEval
 public import Mathlib.Topology.Algebra.Module.Alternating.Basic
 public import Mathlib.Topology.Algebra.Module.Multilinear.Topology
 
@@ -252,8 +253,7 @@ noncomputable def _root_.ContinuousMultilinearMap.alternatizationL [Fintype ι] 
   map_add' g h := map_add _ g h
   map_smul' c g := by
     ext v
-    simp only [ContinuousMultilinearMap.alternatization_apply_apply,
-      ContinuousAlternatingMap.smul_apply, Finset.smul_sum]
+    simp only [ContinuousMultilinearMap.alternatization_apply_apply, smul_apply, Finset.smul_sum]
     exact Finset.sum_congr rfl fun σ _ ↦ (smul_comm _ _ _).symm
   cont := by
     refine continuous_induced_rng.mpr ?_
@@ -305,12 +305,13 @@ end ContinuousConstSMul
 
 variable [ContinuousSMul 𝕜 E] {α : Type*} {p : α → E [⋀^ι]→L[𝕜] F}
 
-theorem hasSum_eval {q : E [⋀^ι]→L[𝕜] F} (h : HasSum p q) (m : ι → E) :
-    HasSum (fun a => p a m) (q m) :=
-  h.map (applyAddHom m) (continuous_eval_const m)
+@[deprecated hasSum_apply +typeChanged (since := "2026-11-30")]
+protected theorem hasSum_eval {q : E [⋀^ι]→L[𝕜] F} (h : HasSum p q) (m : ι → E) :
+    HasSum (fun a => p a m) (q m) := hasSum_apply h m
 
-theorem tsum_eval [T2Space F] (hp : Summable p) (m : ι → E) : (∑' a, p a) m = ∑' a, p a m :=
-  (hasSum_eval hp.hasSum m).tsum_eq.symm
+@[deprecated tsum_apply +typeChanged (since := "2026-11-30")]
+protected theorem tsum_eval [T2Space F] (hp : Summable p) (m : ι → E) :
+    (∑' a, p a) m = ∑' a, p a m := tsum_apply hp m
 
 end ContinuousAlternatingMap
 

@@ -20,17 +20,19 @@ Based largely on the implementation of `ring`. The `algebra` normal form mirrors
 except that the constants are expressions in the base ring that are kept in ring normal form.
 
 ## Organization
+
 This tactic is implemented using the machinery of `Ring.Common`
 
 * Normalized expressions are stored as an `Common.ExSum`, with a custom type for
-representing coefficients in `R`.
+  representing coefficients in `R`.
 * While `ring` stores coefficients as rational numbers normalized by `norm_num`, `algebra` stores
-coefficients as expressions in the base ring `R`, normalized by `ring`.
+  coefficients as expressions in the base ring `R`, normalized by `ring`.
 * These coefficients are sums, not products. The normal form of `a • x + b • x` is `(a + b) • x`.
 
 This tactic is used internally to implement the `polynomial` tactic.
 
 ## Limitations
+
 The main limitation of the current implementation is that it does not handle rational constants
 when the algebra `A` is a field but the base ring `R` is not. This is never an issue when working
 with polynomials, but would be an issue when working with a number field over its ring of integers.
@@ -136,7 +138,6 @@ def pushCast (e : Expr) : MetaM Simp.Result := do
   let ctx ← Simp.mkContext { failIfUnchanged := false } (simpTheorems := #[thms])
   let (r, _) ← simp e ctx (simprocs := #[])
   return r
-
 
 /-- Handle scalar multiplication when the scalar ring `R'` doesn't match the base ring `R`.
 Assumes `R` is an `R'`-algebra (i.e., `R'` is smaller), and casts the scalar using `algebraMap`. -/
@@ -289,7 +290,6 @@ def ringCompute (cR : Algebra.Cache sR) (cA : Algebra.Cache sA) :
 
 end BaseType
 
-
 open Lean Parser.Tactic Elab Command Elab.Tactic Meta Qq
 
 theorem Nat.cast_eq_algebraMap (A : Type*) [CommSemiring A] (n : ℕ) :
@@ -431,7 +431,7 @@ and `S` that appear are comparable, in the sense that either `R` is an `S`-algeb
 `R`-algebra.
 
 * `algebra with R` uses the term `R` as the scalar ring, instead of attempting to infer it
-automatically.
+  automatically.
 -/
 elab (name := algebra) "algebra":tactic =>
   withMainContext do

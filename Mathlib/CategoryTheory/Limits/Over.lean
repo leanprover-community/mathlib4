@@ -24,7 +24,6 @@ Note that the folder `CategoryTheory.Limits.Shapes.Constructions.Over` further s
 
 @[expose] public section
 
-
 noncomputable section
 
 -- morphism levels before object levels. See note [category_theory universes].
@@ -110,6 +109,9 @@ instance hasLimit_of_hasLimit_comp_forget (F : J ⥤ Under X) [i : HasLimit (F �
   StructuredArrow.hasLimit (i₁ := i)
 
 instance [HasLimitsOfShape J C] : HasLimitsOfShape J (Under X) where
+
+instance [HasFiniteLimits C] : HasFiniteLimits (Under X) where
+  out _ _ _ := inferInstance
 
 instance [HasLimits C] : HasLimits (Under X) :=
   ⟨inferInstance⟩
