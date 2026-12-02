@@ -361,15 +361,15 @@ theorem cauchyIndex_add_jump_add_cauchyIndex (f : K⟮X⟯) {a r b : K} (hIoo : 
   · simp [h, h.ne', h.not_gt, hIoo.1.trans h]
 
 /-- Shrinking the interval does not change the Cauchy index, as long as no pole is lost. -/
-theorem cauchyIndex_congr_of_eval_denom_ne_zero {f : K⟮X⟯} {a₁ a₂ b₁ b₂ : K} (ha : a₁ ≤ a₂)
-    (hb : b₂ ≤ b₁) (hfa : ∀ x ∈ Ioc a₁ a₂, f.denom.eval x ≠ 0)
+theorem cauchyIndex_congr_of_eval_denom_ne_zero {f : K⟮X⟯} {a₁ a₂ b₁ b₂ : K}
+    (hab : Ioo a₂ b₂ ⊆ Ioo a₁ b₁) (hfa : ∀ x ∈ Ioc a₁ a₂, f.denom.eval x ≠ 0)
     (hfb : ∀ x ∈ Ico b₂ b₁, f.denom.eval x ≠ 0) :
     cauchyIndex f a₁ b₁ = cauchyIndex f a₂ b₂ := by
   refine Finset.sum_congr (Finset.filter_congr fun x hx => ?_) fun _ _ => rfl
   have hx0 : f.denom.eval x = 0 := (mem_roots'.mp (Multiset.mem_toFinset.mp hx)).2
-  refine ⟨fun h => ⟨?_, ?_⟩, fun h => ⟨ha.trans_lt h.1, h.2.trans_le hb⟩⟩
-  · exact lt_of_not_ge fun hxa ↦ hfa x ⟨h.1, hxa⟩ hx0
-  · exact lt_of_not_ge fun hxb ↦ hfb x ⟨hxb, h.2⟩ hx0
+  refine ⟨fun hx' => ⟨?_, ?_⟩, fun hx' => hab hx'⟩
+  · exact lt_of_not_ge fun hxa ↦ hfa x ⟨hx'.1, hxa⟩ hx0
+  · exact lt_of_not_ge fun hxb ↦ hfb x ⟨hxb, hx'.2⟩ hx0
 
 /-- Dividing by a polynomial `g` of constant sign `s` on `(a, b)` multiplies the Cauchy index on
 `(a, b)` by `s`. -/
