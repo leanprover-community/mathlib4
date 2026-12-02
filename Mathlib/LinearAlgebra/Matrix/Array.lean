@@ -63,6 +63,22 @@ theorem mkDivMod_ofNat {m n : ℕ} [NeZero m] [NeZero n] (i j : ℕ) :
       ⟨n * (i % m) + j % n, (mkDivMod (OfNat.ofNat i : Fin m) (OfNat.ofNat j : Fin n)).isLt⟩ :=
   rfl
 
+/-- Evaluate `Fin.divNat` on numerals. This lets `simp` compute the transpose and submatrices of
+matrix literals. -/
+@[simp]
+theorem divNat_ofNat {m n : ℕ} [NeZero (m * n)] (k : ℕ) :
+    divNat (no_index (OfNat.ofNat k : Fin (m * n))) =
+      ⟨k % (m * n) / n, (divNat (OfNat.ofNat k : Fin (m * n))).isLt⟩ :=
+  rfl
+
+/-- Evaluate `Fin.modNat` on numerals. This lets `simp` compute the transpose and submatrices of
+matrix literals. -/
+@[simp]
+theorem modNat_ofNat {m n : ℕ} [NeZero (m * n)] (k : ℕ) :
+    modNat (no_index (OfNat.ofNat k : Fin (m * n))) =
+      ⟨k % (m * n) % n, (modNat (OfNat.ofNat k : Fin (m * n))).isLt⟩ :=
+  rfl
+
 end Fin
 
 namespace Matrix

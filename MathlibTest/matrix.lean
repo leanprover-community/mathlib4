@@ -156,14 +156,12 @@ example {a b c d x y : α} :
   !![a, b; c, d] *ᵥ ![x, y] = ![a * x + b * y, c * x + d * y] := by
   simp
 
-/-!
-TODO: the below lemmas rely on simp lemmas assuming the indexing numerals are assembled from
-`bit0` and `bit1`, so no longer work in Lean 4
--/
-/-
 example {a b c d : α} : submatrix !![a, b; c, d] ![1, 0] ![0] = !![c; a] := by
-  ext; simp
--/
+  simp
+
+example {a b c d e f : α} : !![a, b, c; d, e, f]ᵀ = !![a, d; b, e; c, f] := by
+  simp
+
 example {α : Type _} [CommRing α] {a b c d : α} :
     Matrix.det !![a, b; c, d] = a * d - b * c := by
   simp [Matrix.det_succ_row_zero, Fin.sum_univ_succ]

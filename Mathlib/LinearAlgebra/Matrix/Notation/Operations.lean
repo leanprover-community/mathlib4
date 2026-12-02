@@ -5,7 +5,7 @@ Authors: Paul Lezeau
 -/
 module
 
-public import Mathlib.Data.Fin.Tuple.Reflection
+public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.Matrix.Array
 
@@ -21,22 +21,23 @@ expressions. Use a dedicated normalization tactic or a dimension-specific theore
 however provide lemmas evaluating a single entry of a product with an array-backed factor.
 -/
 
-@[expose] public section
+public section
 
 namespace Matrix
 
 variable {α β γ : Type*} {m n l o : ℕ}
 
-/-- A transparent version of `Array.ofFn`, used so concrete matrix operations reduce to array
-literals during simplification. -/
+/-- A version of `Array.ofFn` which `simp` unfolds into an array literal when `n` is a numeral.
+Operations on array-backed matrices are stated using it, so that `simp` evaluates them on matrix
+literals. -/
 def literalArrayOfFn : (n : ℕ) → (Fin n → α) → Array α
   | 0, _ => #[]
   | n + 1, f => (literalArrayOfFn n fun i => f i.castSucc).push (f (Fin.last n))
 
-/-! The unfolding lemmas for the definitions in this file are deliberately not proved by `rfl`.
-`simp` uses `rfl` lemmas to rewrite inside dependent arguments without updating the proofs that
-depend on them. Here, that would leave the size proof of `Matrix.ofArray` (or the bound of an array
-access) well-typed only up to unfolding a definition, which blocks further simplification. -/
+/-! The unfolding lemmas for the array-valued definitions in this file are deliberately not proved
+by `rfl`. `simp` uses `rfl` lemmas to rewrite inside dependent arguments without updating the proofs
+that depend on them. Here, that would leave the size proof of `Matrix.ofArray` well-typed only up to
+unfolding a definition, which blocks further simplification. -/
 
 @[simp]
 theorem literalArrayOfFn_zero (f : Fin 0 → α) : literalArrayOfFn 0 f = #[] := by
@@ -61,30 +62,6 @@ theorem literalArrayOfFn_eq (f : Fin n → α) : literalArrayOfFn n f = Array.of
     rw [literalArrayOfFn, ih, Array.ofFn_succ]
     exact congr_arg _ (congr_arg f (Fin.ext rfl))
 
-/-- A transparent version of `Fin.divNat`, for reducing concrete row-major indices. -/
-def literalDivNat {m n : ℕ} (i : Fin (m * n)) : Fin m :=
-  ⟨i / n, Nat.div_lt_of_lt_mul <| Nat.mul_comm m n ▸ i.is_lt⟩
-
-/-- A transparent version of `Fin.modNat`, for reducing concrete row-major indices. -/
-def literalModNat {m n : ℕ} (i : Fin (m * n)) : Fin n :=
-  ⟨i % n, Nat.mod_lt _ <| Nat.pos_of_mul_pos_left i.pos⟩
-
-@[simp]
-theorem literalDivNat_def {m n : ℕ} (i : Fin (m * n)) :
-    literalDivNat i = ⟨i / n, (literalDivNat i).isLt⟩ :=
-  Fin.ext rfl
-
-@[simp]
-theorem literalModNat_def {m n : ℕ} (i : Fin (m * n)) :
-    literalModNat i = ⟨i % n, (literalModNat i).isLt⟩ :=
-  Fin.ext rfl
-
-theorem literalDivNat_eq {m n : ℕ} (i : Fin (m * n)) : literalDivNat i = i.divNat :=
-  Fin.ext rfl
-
-theorem literalModNat_eq {m n : ℕ} (i : Fin (m * n)) : literalModNat i = i.modNat :=
-  Fin.ext rfl
-
 /-- Two arrays of the prescribed size define the same matrix exactly when they are equal. -/
 @[simp]
 theorem ofArray_inj (A B : Array α) (hA : A.size = m * n) (hB : B.size = m * n) :
@@ -101,12 +78,11 @@ theorem ofArray_inj (A B : Array α) (hA : A.size = m * n) (hB : B.size = m * n)
 
 /-- The row-major array obtained by transposing an array-backed matrix. -/
 def transposeArray (A : Array α) (hA : A.size = m * n) : Array α :=
-  literalArrayOfFn (n * m) fun k => A[Fin.mkDivMod (literalModNat k) (literalDivNat k)]
+  literalArrayOfFn (n * m) fun k => A[Fin.mkDivMod k.modNat k.divNat]
 
 @[simp]
 theorem transposeArray_def (A : Array α) (hA : A.size = m * n) :
-    transposeArray A hA =
-      literalArrayOfFn (n * m) fun k => A[Fin.mkDivMod (literalModNat k) (literalDivNat k)] := by
+    transposeArray A hA = literalArrayOfFn (n * m) fun k => A[Fin.mkDivMod k.modNat k.divNat] := by
   rw [transposeArray]
 
 theorem transposeArray_size (A : Array α) (hA : A.size = m * n) :
@@ -118,12 +94,7 @@ theorem transposeArray_size (A : Array α) (hA : A.size = m * n) :
 theorem transpose_ofArray (A : Array α) (hA : A.size = m * n) :
     (ofArray A hA)ᵀ = ofArray (transposeArray A hA) (transposeArray_size A hA) := by
   ext i j
-  simp only [transpose_apply, ofArray_apply, transposeArray, literalArrayOfFn_eq,
-    literalDivNat_eq, literalModNat_eq, Array.getElem_ofFn,
-    Fin.getElem_fin, Fin.coe_mkDivMod]
-  change A[Fin.mkDivMod j i] =
-    A[Fin.mkDivMod (Fin.mkDivMod i j).modNat (Fin.mkDivMod i j).divNat]
-  simp
+  simp [transposeArray, literalArrayOfFn_eq, -Fin.coe_mkDivMod]
 
 /-- Mapping a function over an array-backed matrix maps it over the underlying array. -/
 @[simp]
@@ -170,39 +141,46 @@ theorem sub_ofArray [Sub α] (A B : Array α) (hA : A.size = m * n) (hB : B.size
 /-- The row-major array obtained by taking a submatrix of an array-backed matrix. -/
 def submatrixArray (A : Array α) (hA : A.size = m * n) (r : Fin l → Fin m)
     (c : Fin o → Fin n) : Array α :=
-  literalArrayOfFn (l * o) fun k => A[Fin.mkDivMod (r (literalDivNat k)) (c (literalModNat k))]
+  literalArrayOfFn (l * o) fun k => A[Fin.mkDivMod (r k.divNat) (c k.modNat)]
 
 @[simp]
 theorem submatrixArray_def (A : Array α) (hA : A.size = m * n) (r : Fin l → Fin m)
     (c : Fin o → Fin n) :
     submatrixArray A hA r c =
-      literalArrayOfFn (l * o) fun k =>
-        A[Fin.mkDivMod (r (literalDivNat k)) (c (literalModNat k))] := by
+      literalArrayOfFn (l * o) fun k => A[Fin.mkDivMod (r k.divNat) (c k.modNat)] := by
   rw [submatrixArray]
 
 theorem submatrixArray_size (A : Array α) (hA : A.size = m * n) (r : Fin l → Fin m)
     (c : Fin o → Fin n) : (submatrixArray A hA r c).size = l * o :=
   literalArrayOfFn_size _
 
-/-- A submatrix of an array-backed matrix is array-backed. -/
+/-- A submatrix of an array-backed matrix is array-backed.
+
+This has a raised priority so that it applies before `Matrix.submatrix_cons_row`, which would
+otherwise rewrite submatrices such as `!![a, b; c, d].submatrix ![1, 0] ![0]` into vector
+notation. -/
 @[simp 1100]
 theorem submatrix_ofArray (A : Array α) (hA : A.size = m * n) (r : Fin l → Fin m)
     (c : Fin o → Fin n) :
     (ofArray A hA).submatrix r c =
       ofArray (submatrixArray A hA r c) (submatrixArray_size A hA r c) := by
   ext i j
-  simp only [submatrix_apply, ofArray_apply, submatrixArray, literalArrayOfFn_eq,
-    literalDivNat_eq, literalModNat_eq, Array.getElem_ofFn,
-    Fin.getElem_fin, Fin.coe_mkDivMod]
-  change A[Fin.mkDivMod (r i) (c j)] =
-    A[Fin.mkDivMod (r (Fin.mkDivMod i j).divNat) (c (Fin.mkDivMod i j).modNat)]
-  simp
+  simp [submatrixArray, literalArrayOfFn_eq, -Fin.coe_mkDivMod]
 
-/-- A transparent finite vector tabulator. -/
-@[simp]
+/-- A version of `f` which `simp` unfolds into vector notation `![f 0, f 1, ...]` when `n` is a
+numeral. -/
 def literalFinVec : (n : ℕ) → (Fin n → α) → Fin n → α
   | 0, _ => ![]
   | n + 1, f => vecCons (f 0) (literalFinVec n fun i => f i.succ)
+
+@[simp]
+theorem literalFinVec_zero (f : Fin 0 → α) : literalFinVec 0 f = ![] := by
+  rw [literalFinVec]
+
+@[simp]
+theorem literalFinVec_succ (f : Fin (n + 1) → α) :
+    literalFinVec (n + 1) f = vecCons (f 0) (literalFinVec n fun i => f i.succ) := by
+  rw [literalFinVec]
 
 theorem literalFinVec_eq (f : Fin n → α) : literalFinVec n f = f := by
   induction n with
@@ -213,39 +191,27 @@ theorem literalFinVec_eq (f : Fin n → α) : literalFinVec n f = f := by
     · rfl
     · simpa [literalFinVec] using congr_fun (ih (fun i => f i.succ)) i
 
-/-- Array-aware evaluation of matrix-vector multiplication.
-
-Unlike matrix multiplication, this expands only one finite sum for each output entry.
--/
-@[simp]
-def mulVecArray [Mul α] [Add α] [Zero α] (A : Array α) (hA : A.size = m * n)
-    (v : Fin n → α) : Fin m → α :=
-  literalFinVec m fun i => FinVec.sum fun j => A[Fin.mkDivMod i j] * v j
-
-/-- Multiplying an array-backed matrix by a vector uses the array-aware evaluator. -/
+/-- The product of an array-backed matrix and a vector, which `simp` evaluates to vector notation
+when `m` is a numeral. -/
 @[simp]
 theorem mulVec_ofArray [NonUnitalNonAssocSemiring α] (A : Array α) (hA : A.size = m * n)
-    (v : Fin n → α) : ofArray A hA *ᵥ v = mulVecArray A hA v := by
+    (v : Fin n → α) :
+    ofArray A hA *ᵥ v = literalFinVec m fun i => ∑ j, A[Fin.mkDivMod i j] * v j := by
   ext i
-  rw [mulVecArray, literalFinVec_eq]
-  simp [mulVec, dotProduct]
+  simp [literalFinVec_eq, mulVec, dotProduct]
 
-/-- An entry of a product whose left factor is array-backed, as a finite sum which `simp` expands
-for a concrete number of columns. -/
 @[simp]
 theorem ofArray_mul_apply {o : Type*} [Mul α] [AddCommMonoid α] (A : Array α)
     (hA : A.size = m * n) (B : Matrix (Fin n) o α) (i : Fin m) (j : o) :
-    (ofArray A hA * B) i j = FinVec.sum fun k => A[Fin.mkDivMod i k] * B k j := by
-  rw [Matrix.mul_apply, FinVec.sum_eq]
+    (ofArray A hA * B) i j = ∑ k, A[Fin.mkDivMod i k] * B k j := by
+  rw [Matrix.mul_apply]
   simp
 
-/-- An entry of a product whose right factor is array-backed, as a finite sum which `simp` expands
-for a concrete number of rows. -/
 @[simp]
 theorem mul_ofArray_apply {l : Type*} [Mul α] [AddCommMonoid α]
     (B : Matrix l (Fin m) α) (A : Array α) (hA : A.size = m * n) (i : l) (j : Fin n) :
-    (B * ofArray A hA) i j = FinVec.sum fun k => B i k * A[Fin.mkDivMod k j] := by
-  rw [Matrix.mul_apply, FinVec.sum_eq]
+    (B * ofArray A hA) i j = ∑ k, B i k * A[Fin.mkDivMod k j] := by
+  rw [Matrix.mul_apply]
   simp
 
 end Matrix

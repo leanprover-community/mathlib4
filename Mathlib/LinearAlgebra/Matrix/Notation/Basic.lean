@@ -5,9 +5,9 @@ Authors: Anne Baanen, Eric Wieser
 -/
 module
 
-public import Mathlib.LinearAlgebra.Matrix.Array
 public meta import Mathlib.LinearAlgebra.Matrix.Defs
 public meta import Qq
+public import Mathlib.LinearAlgebra.Matrix.Array
 
 /-!
 # Matrix notation
