@@ -233,6 +233,23 @@ def DecidableLE3 (h : DecidableLE α) : ∀ a b : α, Decidable (a ≤ b) := h
 @[to_dual DecidableLE4_dual]
 def DecidableLE4 (h : DecidableLE α) (a b : α) : Decidable (a ≤ b) := h a b
 
+abbrev DecidableLE.copy (inst : DecidableLE α) : DecidableLE α := inst
+
+@[to_dual]
+def decidableMax [inst : DecidableLE α] (a b : α) : α := @ite α (a ≤ b) (inst a b) b a
+
+@[to_dual]
+def decidableMax' [inst : DecidableLE α] (a b : α) : α := @ite α (a ≤ b) (inst.copy a b) b a
+
+/- Checking that `decidableMaxTest.eq_1` translates to `decidableMinTest.eq_1` requires unfolding
+`decidableMax` and `decidableMax'`, which apply a `DecidableLE` instance. Inserting unfold boundaries
+fails on such terms, so we check the translation without unfold boundaries instead. -/
+#guard_msgs in
+@[to_dual]
+def decidableMaxTest [DecidableLE α] (a b : α) (P : α → Type) (h : P (decidableMax a b)) :
+    P (decidableMax' a b) :=
+  h
+
 section
 
 variable {β : Type*} [LinearOrder β]

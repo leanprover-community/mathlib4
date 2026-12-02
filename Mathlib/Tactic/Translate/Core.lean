@@ -676,7 +676,14 @@ partial def checkExistingType (t : TranslateData) (src tgt : Name) (cfg : Config
   let mut srcType := srcDecl.type
   let unfoldBoundaries? ← t.unfoldBoundaries?.mapM (return ·.getState (← getEnv))
   if let some b := unfoldBoundaries? then
-    srcType ← b.insertBoundaries srcType t.attrName
+    -- Inserting unfold boundaries can fail on terms that are well-typed, e.g. when `isDefEq` needs
+    -- to unfold a definition applying a `DecidableLE` instance. In that case, we continue without
+    -- unfold boundaries, and let the final `isDefEq` check decide whether the translation is valid.
+    try
+      srcType ← b.insertBoundaries srcType t.attrName
+    catch ex =>
+      trace[translate_detail] "failed to insert unfold boundaries, continuing without them:\
+        {indentD ex.toMessageData}"
   let (srcType', relevantArg) ← applyReplacementForall t cfg.dontTranslate srcType
   srcType := srcType'
   let reorderGuess ← withTraceNode `translate_detail (fun _ =>
