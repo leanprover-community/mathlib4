@@ -19,15 +19,29 @@ name: Publish Lake cache
 # at the published commit, on Linux, macOS and Windows, and fails if `lake
 # build` compiles any module outside the project after `lake exe cache get`.
 #
-# Only a completed run of "continuous integration" on master starts the
-# workflow, so only master's copy of this file runs, on master commits.
+# A completed run of "continuous integration" on master publishes to
+# production. Only master's copy of this file runs for it, on master commits.
+#
+# A dispatch from a `ci-dev/*` branch publishes the branch head to a scratch
+# area instead, with the branch's copy of this file. The scratch area is a
+# separate bucket that nothing reads by default and that deletes its objects
+# after a few days, so its credential is worth nothing to an attacker. Use it
+# to test changes to this workflow or to `Cache/Lake.lean` before they reach
+# master. The branch head should differ from a master commit only outside
+# `Mathlib/`, so that the legacy cache hydrates its build.
 #
 # Required repository configuration:
 #   Environment `lake-cache-upload-master`: its deployment branch policy admits
 #     only master. The broker grants its OIDC token the bucket's
-#     `artifacts/mathlib4/` and `revisions/mathlib4/` prefixes.
-#   Secret MATHLIB_LAKE_CACHE_R2_PUT_URL of that environment: the bucket's S3
-#     URL, `https://<account>.r2.cloudflarestorage.com/<bucket>`.
+#     `artifacts/mathlib4/` and `revisions/mathlib4/` prefixes, for the event
+#     `workflow_run` only.
+#   Environment `lake-cache-upload-scratch`: its deployment branch policy
+#     admits only `ci-dev/**`. The broker grants its OIDC token the scratch
+#     bucket, for the event `workflow_dispatch` only.
+#   Secret MATHLIB_LAKE_CACHE_R2_PUT_URL of each environment: the S3 URL of
+#     its bucket, `https://<account>.r2.cloudflarestorage.com/<bucket>[/<prefix>]`.
+#   Variable MATHLIB_LAKE_CACHE_SCRATCH_GET_URL: the public URL that serves the
+#     scratch upload root.
 #   Variable MATHLIB_CACHE_BROKER_URL: the cache broker, as for `upload_cache`.
 
 on:
@@ -35,6 +49,7 @@ on:
     workflows: ["continuous integration"]
     branches: [master]
     types: [completed]
+  workflow_dispatch:
 
 # No concurrency group: every master commit gets its own revision files, and
 # concurrent runs write disjoint revision files and identical artifacts.
@@ -43,7 +58,7 @@ permissions:
   contents: read
 
 env:
-  BUILT_SHA: ${{ github.event.workflow_run.head_sha }}
+  BUILT_SHA: ${{ github.event_name == 'workflow_dispatch' && github.sha || github.event.workflow_run.head_sha }}
   MATHLIB_CACHE_BASE_URL: ${{ vars.MATHLIB_CACHE_BASE_URL }}
   MATHLIB_CACHE_PARALLEL_MAX: ${{ vars.MATHLIB_CACHE_PARALLEL_MAX }}
 
@@ -55,9 +70,10 @@ jobs:
     # to this repository.
     if: >-
       github.repository == 'leanprover-community/mathlib4'
-      && github.event.workflow_run.conclusion == 'success'
-      && github.event.workflow_run.event == 'push'
-      && github.event.workflow_run.head_repository.full_name == github.repository
+      && (github.event_name == 'workflow_dispatch'
+        || (github.event.workflow_run.conclusion == 'success'
+          && github.event.workflow_run.event == 'push'
+          && github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: pr
     timeout-minutes: 90
     # This job runs Mathlib code, so it gets no credential and no OIDC token.
@@ -76,13 +92,22 @@ jobs:
         shell: landrun --rox /usr --ro /etc/timezone --rw /dev --rox /home/lean/.elan --rox /home/lean/actions-runner/_work --rox /home/lean/.cache/mathlib/ --rw pr-branch/.lake/ --env PATH --env HOME --env GITHUB_OUTPUT --env CI --env LAKE_CACHE_DIR --env LAKE_NO_CACHE --env LAKE_ARTIFACT_CACHE -- bash -euxo pipefail {0}
     steps:
       # For a tag push, `head_branch` is the tag name, so also check that the
-      # commit is on the master branch.
-      - name: Check that the built commit is on master
+      # commit is on the master branch. A dispatch publishes to the scratch
+      # area, which `consume` must read.
+      - name: Check the built commit
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          SCRATCH_GET_URL: ${{ vars.MATHLIB_LAKE_CACHE_SCRATCH_GET_URL }}
         run: |
           set -euo pipefail
+          if [[ "${GITHUB_EVENT_NAME}" == workflow_dispatch ]]; then
+            if [[ -z "${SCRATCH_GET_URL}" ]]; then
+              echo "::error::A dispatch publishes to the scratch area, and MATHLIB_LAKE_CACHE_SCRATCH_GET_URL is unset."
+              exit 1
+            fi
+            exit 0
+          fi
           master_sha="$(gh api "repos/${GITHUB_REPOSITORY}/branches/master" --jq .commit.sha)"
           status="$(gh api "repos/${GITHUB_REPOSITORY}/compare/${BUILT_SHA}...${master_sha}?per_page=1" --jq .status)"
           if [[ "${status}" != "identical" && "${status}" != "ahead" ]]; then
@@ -209,10 +234,10 @@ jobs:
     needs: stage
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    # Pins the OIDC `sub` claim to `...:environment:lake-cache-upload-master`,
-    # which the broker grants the bucket's write prefixes.
+    # Pins the OIDC `sub` claim to the environment, which the broker grants
+    # the write prefixes of its bucket.
     environment:
-      name: lake-cache-upload-master
+      name: ${{ github.event_name == 'workflow_dispatch' && 'lake-cache-upload-scratch' || 'lake-cache-upload-master' }}
       deployment: false
     permissions:
       contents: read
@@ -226,7 +251,7 @@ jobs:
           name: lake-cache-staging
           path: ${{ runner.temp }}/lake-cache-staging
 
-      # The cache tool of the built commit, which is on master.
+      # The cache tool of the built commit.
       - name: Checkout the built commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -300,6 +325,8 @@ jobs:
     env:
       # `lake exe cache get` reads Lake's cache.
       MATHLIB_CACHE_LAKE: 1
+      # Empty selects production.
+      MATHLIB_LAKE_CACHE_GET_URL: ${{ github.event_name == 'workflow_dispatch' && vars.MATHLIB_LAKE_CACHE_SCRATCH_GET_URL || '' }}
       # `lake update` skips mathlib's post-update hook; the next step runs it.
       MATHLIB_NO_CACHE_ON_UPDATE: 1
     steps:
