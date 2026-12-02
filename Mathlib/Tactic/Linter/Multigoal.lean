@@ -90,6 +90,8 @@ abbrev exclusions : Std.HashSet SyntaxNodeKind := .ofArray #[
     ``Lean.Parser.Tactic.Grind.skip,
     ``Lean.Parser.Tactic.Grind.focus,
     ``Lean.Parser.Tactic.Grind.next,
+    ``Lean.Parser.Tactic.Grind.anyGoals,
+    ``Lean.Parser.Tactic.Grind.allGoals,
     -- re-ordering goals
     `Batteries.Tactic.tacticSwap,
     ``Lean.Parser.Tactic.rotateLeft,
@@ -97,8 +99,9 @@ abbrev exclusions : Std.HashSet SyntaxNodeKind := .ofArray #[
     `Batteries.Tactic.«tacticOn_goal_=>_»,
     `Batteries.Tactic.«tacticPick_goal_»,
     -- tactics that act on multiple goals
-    ``Lean.Parser.Tactic.tacticRepeat_,
     `Mathlib.Tactic.tacticAssumption',
+    ``Lean.Parser.Tactic.anyGoals,
+    ``Lean.Parser.Tactic.allGoals,
     -- tactics that don't do anything
     ``Lean.Parser.Tactic.skip,
     `«tactic#adaptation_note_»,
@@ -109,8 +112,6 @@ abbrev exclusions : Std.HashSet SyntaxNodeKind := .ofArray #[
 their first application until the corresponding proof branch is closed.
 Reasons for ignoring these tactics include
 * the tactics are *intended* to act on multiple goals, e.g. `repeat`
-
-There is some overlap in scope between `exclusions` and `ignoreBranch`.
 -/
 abbrev ignoreBranch : Std.HashSet SyntaxNodeKind := .ofArray #[
     ``Lean.Parser.Tactic.tacticRepeat_,
