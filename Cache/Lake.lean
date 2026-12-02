@@ -14,26 +14,16 @@ import Cache.Env
 /-!
 # Lake's cache, keyed by the mathlib commit
 
-`cache put --lake` and `cache get --lake` transfer the outputs of mathlib and of its dependencies
-in the format of Lake's cache (`lake cache`). `MATHLIB_CACHE_LAKE=1` selects `--lake` for these
-commands. Every package keeps its artifacts and its revision files under its own scope,
-`mathlib4/<name>/<toolchain-slug>`:
+`cache put --lake` and `cache get --lake` transfer the outputs of mathlib and of the packages in
+its manifest in the format of Lake's cache (`lake cache`). Every package has its own scope:
 
     artifacts/mathlib4/<name>/<toolchain-slug>/<content-hash>.art
-    revisions/mathlib4/<name>/<toolchain-slug>/<mathlib-sha>.jsonl
+    revisions/mathlib4/<name>/<toolchain-slug>/<mathlib-commit>.jsonl
 
-`<name>` is the package name, `mathlib` for mathlib. The revision file of every package is named
-by the mathlib commit, not by the package's own commit. The mathlib commit fixes the revisions of
-all the packages in its manifest, so a revision file holds exactly the outputs of one build. Two
-mathlib commits that pin one aesop revision against different batteries revisions therefore keep
-separate revision files, and an artifact with identical bytes is stored once.
-
-Lake stores a downloaded revision file as `revisions/<name>/<rev>.jsonl` in its local cache, and
-reuses it. With the mathlib commit as `<rev>`, the local file also identifies exactly one build.
-
-`put` signs its uploads with the S3 credentials of `cache put` (`getS3Auth`), so it accepts a
-temporary credential with a session token. `get` makes the calls of `lake cache get` with the
-revision file and the artifacts under these scopes.
+The revision file of every package has the name of the mathlib commit. `put` uploads with the S3
+credentials of `cache put` (`getS3Auth`), which can include a session token. `get` calls the Lake
+functions that `lake cache get` calls, with these scopes. `Cache/README.md` explains the layout,
+the keying of the dependencies, and the Lake changes that would replace this module.
 -/
 
 public section
@@ -60,7 +50,7 @@ def scopePrefix : String := "mathlib4"
 def packageScope (name slug : String) : String :=
   s!"{scopePrefix}/{name}/{slug}"
 
-/-- The public download root of `get`: the bucket that mathlib's CI publishes to. -/
+/-- The default download root of `get`. Mathlib CI publishes to it. -/
 def defaultGetURL : String := "https://lakecache.mathlib.org"
 
 /-- The URL of an artifact under `root`. Lake names every remote artifact `<hash>.art`, whatever
@@ -107,8 +97,8 @@ Uploads the packages that `stagingDir` stages, one subdirectory per package, as
 form `https://endpoint/bucket[/prefix]`.
 
 All artifacts go first, and then the revision files, mathlib's last. A reader that finds a
-revision file therefore finds its artifacts. An artifact that is already present is not
-overwritten. A revision file is.
+revision file therefore finds its artifacts. `put` skips an artifact that the bucket already
+holds, and overwrites a revision file.
 -/
 def put (stagingDir : FilePath) (target : Target) : CacheM Unit := do
   let some root := normalizeBaseURL (← IO.getEnv "MATHLIB_LAKE_CACHE_PUT_URL")
@@ -167,9 +157,9 @@ A missing revision file of mathlib is an error. A missing revision file of a dep
 warning, and that dependency builds from source. With `force := true`, `get` downloads the revision
 files and the artifacts again, also when Lake's cache holds them.
 
-Lake downloads the build archive of a dependency from Reservoir or from a GitHub release when the
-dependency has no build directory. `get` creates the build directory of every package of mathlib's
-workspace, so Lake builds these packages only from Lake's cache and from source.
+Lake can download the build archive of a dependency from Reservoir or from a GitHub release when
+the dependency has no build directory. `get` creates the build directory of every package of
+mathlib's workspace, so Lake builds these packages only from Lake's cache and from source.
 -/
 def get (target : Target) (force := false) : CacheM Unit := do
   let root := (normalizeBaseURL (← IO.getEnv "MATHLIB_LAKE_CACHE_GET_URL")).getD defaultGetURL
@@ -181,7 +171,8 @@ def get (target : Target) (force := false) : CacheM Unit := do
     if let some dir := buildDirs[name]? then
       IO.FS.createDirAll dir
     let scope := CacheServiceScope.ofString (packageScope name target.slug)
-    let some map ← runLogger (service.downloadRevisionOutputs? target.rev cache name scope (force := force))
+    let some map ←
+        runLogger (service.downloadRevisionOutputs? target.rev cache name scope (force := force))
       | if name == mathlibName then
           throw <| IO.userError s!"the Lake cache has no outputs of {name} for \
             commit {target.rev}"
