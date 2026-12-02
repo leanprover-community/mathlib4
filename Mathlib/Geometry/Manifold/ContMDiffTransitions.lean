@@ -98,8 +98,9 @@ lemma contMDiffOn_localInverseAt_symm_trans
 
 /-! ### Manifold structure -/
 
-/-- If `M` is a `C^n` manifold, `f` is a local homeomorphism and `ContMDiffTransitions I n f` holds,
-`M'` is a `C^n` manifold for the charts `hf.chartedSpaceOfRightInverse hg` pushed forward from `M`.
+/-- If `M` is a `C^n` manifold, `f : M → M'` is a local homeomorphism and
+`ContMDiffTransitions I n f` holds, `M'` is a `C^n` manifold for the charts
+`hf.chartedSpaceOfRightInverse hg` pushed forward from `M`.
 -/
 theorem isManifold_of_rightInverse [IsManifold I n M]
     (hf : IsLocalHomeomorph f) (hg : Function.RightInverse g f) (h : ContMDiffTransitions I n f) :
@@ -115,8 +116,9 @@ theorem isManifold_of_rightInverse [IsManifold I n M]
     (hf.contMDiffOn_localInverseAt_symm_trans h _ _)
     (hf.contMDiffOn_localInverseAt_symm_trans h _ _)
 
-/-- If `M` is a `C^n` manifold, `f : M → M'` is surjective and `ContMDiffTransitions I n f` holds,
-then `M'` is a `C^n` manifold for the charts `hf.chartedSpace hf'` pushed forward from `M`. -/
+/-- If `M` is a `C^n` manifold, `f : M → M'` is a surjective local homeomorphism and
+`ContMDiffTransitions I n f` holds, then `M'` is a `C^n` manifold for the charts
+`hf.chartedSpace hf'` pushed forward from `M`. -/
 theorem isManifold [IsManifold I n M]
     (hf : IsLocalHomeomorph f) (hf' : f.Surjective) (h : ContMDiffTransitions I n f) :
     letI : ChartedSpace H M' := hf.chartedSpace hf'
