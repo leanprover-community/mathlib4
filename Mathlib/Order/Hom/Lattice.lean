@@ -442,7 +442,7 @@ theorem mk_comp_supHom (f : LatticeHom β γ) (g : LatticeHom α β) :
     ⟨f ∘ g, map_sup (f.comp g)⟩ = f.toSupHom.comp g.toSupHom :=
   rfl
 
-@[to_dual (attr := deprecated mk_comp_supHom +typeChanged (since := "2026-11-30"))]
+@[to_dual (attr := deprecated mk_comp_supHom +typeChanged (since := "2026-12-02"))]
 theorem coe_comp_sup_hom' (f : LatticeHom β γ) (g : LatticeHom α β) :
     ⟨f ∘ g, map_sup (f.comp g)⟩ = (SupHom.ofClass f).comp (.ofClass g) :=
   rfl
@@ -452,7 +452,7 @@ theorem toSupHom_comp (f : LatticeHom β γ) (g : LatticeHom α β) :
     (f.comp g).toSupHom = f.toSupHom.comp g.toSupHom :=
   rfl
 
-@[deprecated toSupHom_comp +typeChanged (since := "2026-11-30")]
+@[to_dual (attr := deprecated toSupHom_comp +typeChanged (since := "2026-12-02"))]
 theorem coe_comp_sup_hom (f : LatticeHom β γ) (g : LatticeHom α β) :
     SupHom.ofClass (f.comp g) = (SupHom.ofClass f).comp (.ofClass g) :=
   rfl

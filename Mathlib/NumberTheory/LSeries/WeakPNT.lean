@@ -49,7 +49,6 @@ for arithmetic progressions
 
 Note though that all the results here could eventually be superseded by other approaches to the
 prime number theorem with stronger error terms.
-
 -/
 
 public section
