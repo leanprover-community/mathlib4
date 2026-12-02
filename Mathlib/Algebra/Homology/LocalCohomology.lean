@@ -38,7 +38,7 @@ Ext into `M`.  One can, of course, take the collection to simply be the integral
 
 local cohomology, local cohomology modules
 
-## Future work
+## TODO
 
 * Prove that this definition is equivalent to:
     * the right-derived functor definition
@@ -161,7 +161,6 @@ end localCohomology
 /-! We give two models for the local cohomology with support in an ideal `J`: first in terms of
 the powers of `J` (`localCohomology`), then in terms of *all* ideals with radical
 containing `J` (`localCohomology.ofSelfLERadical`). -/
-
 
 section ModelsForLocalCohomology
 
