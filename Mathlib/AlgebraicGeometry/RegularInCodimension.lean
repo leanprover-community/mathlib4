@@ -46,7 +46,7 @@ namespace AlgebraicGeometry.Scheme
 
 /--
 Serre's condition `(Rₙ)`: a scheme is regular in codimension `≤ n` if all of its local rings of
-dimension at most `n` are regular local rings.
+dimension at most `n` are regular local rings. See EGA IV₂ 5.8.2.
 
 This condition is normally only considered for locally Noetherian schemes. Note that
 `IsRegularLocalRing` already requires the local rings in question to be Noetherian, so no such
