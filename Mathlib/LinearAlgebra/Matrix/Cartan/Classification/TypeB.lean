@@ -110,10 +110,13 @@ private lemma path_bonds_lt_four_addLeaf_B (hu : u.val + 2 ≤ n)
     a * b + 2 + (if u.val = 0 then 0 else 1) < 4 := by
   let f : Fin (n - 2 - u + 1) → Fin (n + 1) := fun t ↦ (⟨u + t, by lia⟩ : Fin n).castSucc
   have hf : Function.Injective f := fun s t hst ↦ by simpa [f, Fin.ext_iff] using hst
-  have hadj (t : Fin (n - 2 - u)) : addLeaf (B n) u a b (f t.castSucc) (f t.succ) ≠ 0 := by
+  have hadj (t : Fin (n - 2 - u)) : addLeaf (B n) u a b (f t.castSucc) (f t.succ) *
+      addLeaf (B n) u a b (f t.succ) (f t.castSucc) = 1 := by
     simp only [f, addLeaf_castSucc_castSucc]
-    rw [B_apply_of_val_add_one_eq (by simp; lia)]
-    split_ifs <;> decide
+    rw [B_mul_of_val_add_one_eq (by simp; lia), ite_eq_right_iff]
+    intro h
+    simp at h
+    lia
   -- the leaf at the start `u` of the path
   have hleaf : addLeaf (B n) u a b (f 0) (Fin.last n) * addLeaf (B n) u a b (Fin.last n) (f 0) =
       a * b := by
