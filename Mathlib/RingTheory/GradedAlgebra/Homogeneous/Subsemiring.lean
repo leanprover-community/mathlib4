@@ -130,11 +130,11 @@ end HomogeneousCore
 section IsHomogeneousSubsemiringDefs
 
 theorem Subsemiring.isHomogeneous_iff_forall_subset :
-    SetLike.IsHomogeneous 𝒜 R ↔ ∀ i, (R : Set A) ⊆ GradedRing.proj 𝒜 i ⁻¹' (R : Set A) :=
+    SetLike.IsHomogeneous 𝒜 R ↔ ∀ i, (R : Set A) ⊆ DirectSum.proj 𝒜 i ⁻¹' (R : Set A) :=
   Iff.rfl
 
 theorem Subsemiring.isHomogeneous_iff_subset_iInter :
-    SetLike.IsHomogeneous 𝒜 R ↔ (R : Set A) ⊆ ⋂ i, GradedRing.proj 𝒜 i ⁻¹' R := by
+    SetLike.IsHomogeneous 𝒜 R ↔ (R : Set A) ⊆ ⋂ i, DirectSum.proj 𝒜 i ⁻¹' R := by
   simp [Subsemiring.isHomogeneous_iff_forall_subset]
 
 end IsHomogeneousSubsemiringDefs

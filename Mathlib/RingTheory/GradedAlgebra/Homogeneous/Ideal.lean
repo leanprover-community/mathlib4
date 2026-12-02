@@ -18,7 +18,7 @@ operations on them.
 ## Main definitions
 
 For any `I : Ideal A`:
-* `Ideal.IsHomogeneous 𝒜 I`: The property that an ideal is closed under `GradedRing.proj`.
+* `Ideal.IsHomogeneous 𝒜 I`: The property that an ideal is closed under `DirectSum.proj`.
 * `HomogeneousIdeal 𝒜`: The structure extending ideals which satisfy `Ideal.IsHomogeneous`.
 * `Ideal.homogeneousCore I 𝒜`: The largest homogeneous ideal smaller than `I`.
 * `Ideal.homogeneousHull I 𝒜`: The smallest homogeneous ideal larger than `I`.
@@ -128,24 +128,24 @@ variable [DecidableEq ι] [AddMonoid ι] [GradedRing 𝒜]
 variable (I : Ideal A)
 
 theorem Ideal.isHomogeneous_iff_forall_subset :
-    I.IsHomogeneous 𝒜 ↔ ∀ i, (I : Set A) ⊆ GradedRing.proj 𝒜 i ⁻¹' I :=
+    I.IsHomogeneous 𝒜 ↔ ∀ i, (I : Set A) ⊆ proj 𝒜 i ⁻¹' I :=
   Iff.rfl
 
 theorem Ideal.isHomogeneous_iff_subset_iInter :
-    I.IsHomogeneous 𝒜 ↔ (I : Set A) ⊆ ⋂ i, GradedRing.proj 𝒜 i ⁻¹' ↑I :=
+    I.IsHomogeneous 𝒜 ↔ (I : Set A) ⊆ ⋂ i, proj 𝒜 i ⁻¹' ↑I :=
   (Ideal.isHomogeneous_iff_forall_subset 𝒜 I).trans subset_iInter_iff.symm
 
 theorem Ideal.mul_homogeneous_element_mem_of_mem
     {I : Ideal A} (r x : A) (hx₁ : SetLike.IsHomogeneousElem 𝒜 x)
-    (hx₂ : x ∈ I) (j : ι) : GradedRing.proj 𝒜 j (r * x) ∈ I := by
+    (hx₂ : x ∈ I) (j : ι) : DirectSum.proj 𝒜 j (r * x) ∈ I := by
   classical
-  rw [← DirectSum.sum_support_decompose 𝒜 r, Finset.sum_mul, map_sum]
+  rw [← sum_support_decompose 𝒜 r, Finset.sum_mul, map_sum]
   apply Ideal.sum_mem
   intro k _
   obtain ⟨i, hi⟩ := hx₁
   have mem₁ : (DirectSum.decompose 𝒜 r k : A) * x ∈ 𝒜 (k + i) :=
     GradedMul.mul_mem (SetLike.coe_mem _) hi
-  rw [GradedRing.proj_apply, DirectSum.decompose_of_mem 𝒜 mem₁, coe_of_apply]
+  rw [proj_apply, DirectSum.decompose_of_mem 𝒜 mem₁, coe_of_apply]
   split_ifs
   · exact I.mul_mem_left _ hx₂
   · exact I.zero_mem
@@ -508,16 +508,16 @@ theorem HomogeneousIdeal.homogeneousHull_toIdeal_eq_self (I : HomogeneousIdeal �
 variable (I 𝒜)
 
 theorem Ideal.toIdeal_homogeneousHull_eq_iSup :
-    (I.homogeneousHull 𝒜).toIdeal = ⨆ i, Ideal.span (GradedRing.proj 𝒜 i '' I) := by
+    (I.homogeneousHull 𝒜).toIdeal = ⨆ i, Ideal.span (proj 𝒜 i '' I) := by
   rw [← Ideal.span_iUnion]
   apply congr_arg Ideal.span _
   ext1
-  simp only [Set.mem_iUnion, Set.mem_image, mem_ofPred_eq, GradedRing.proj_apply, SetLike.exists,
+  simp only [Set.mem_iUnion, Set.mem_image, mem_ofPred_eq, proj_apply, SetLike.exists,
     exists_prop, SetLike.mem_coe]
 
 theorem Ideal.homogeneousHull_eq_iSup :
     I.homogeneousHull 𝒜 =
-      ⨆ i, ⟨Ideal.span (GradedRing.proj 𝒜 i '' I), Ideal.homogeneous_span 𝒜 _ (by
+      ⨆ i, ⟨Ideal.span (proj 𝒜 i '' I), Ideal.homogeneous_span 𝒜 _ (by
         rintro _ ⟨x, -, rfl⟩
         apply SetLike.isHomogeneousElem_coe)⟩ := by
   ext1
@@ -586,7 +586,7 @@ theorem toIdeal_irrelevant :
   rfl
 
 lemma mem_irrelevant_of_mem {x : A} {i : ι} (hi : 0 < i) (hx : x ∈ 𝒜 i) : x ∈ 𝒜₊ := by
-  rw [mem_irrelevant_iff, GradedRing.proj_apply, DirectSum.decompose_of_mem _ hx,
+  rw [mem_irrelevant_iff, proj_apply, DirectSum.decompose_of_mem _ hx,
     DirectSum.of_eq_of_ne _ _ _ (by aesop), ZeroMemClass.coe_zero]
 
 /-- `irrelevant 𝒜 = ⨁_{i>0} 𝒜ᵢ` -/
