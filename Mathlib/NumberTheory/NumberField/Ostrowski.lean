@@ -34,7 +34,8 @@ into `ℂ`.
 - `NumberField.existsUnique_infinitePlace_isEquiv`: every archimedean absolute value on a number
   field `K` is equivalent to the absolute value of a unique infinite place of `K`.
 - `NumberField.exists_complexEmbedding_rpow_eq`: every archimedean absolute value `v` on a number
-  field `K` is of the form `v x = ‖σ x‖ ^ t` for some embedding `σ : K →+* ℂ` and some `0 < t`.
+  field `K` is of the form `v x = ‖σ x‖ ^ t` for some embedding `σ : K →+* ℂ` and some
+  `t ∈ (0, 1]`.
 - `NumberField.existsUnique_infinitePlace_or_finitePlace_isEquiv`: every nontrivial absolute value
   on a number field `K` is equivalent to the absolute value of a unique infinite place or of a
   unique finite place of `K`.
@@ -241,12 +242,11 @@ associated to a complex embedding. -/
 theorem exists_infinitePlace_isEquiv {v : AbsoluteValue K ℝ} (hv : ¬ IsNonarchimedean v) :
     ∃ w : InfinitePlace K, v ≈ w.val := by
   have hQ := Rat.AbsoluteValue.under_isEquiv_real_of_not_isNonarchimedean hv
-  have hv₁ : v.IsNontrivial := ⟨2, two_ne_zero, ne_of_gt <| by
-    simp [-eq_ratCast, ← map_ofNat (algebraMap ℚ K) 2, ← AbsoluteValue.under_apply, hQ.one_lt_iff]⟩
+  have hv' := AbsoluteValue.IsNontrivial.of_not_isNonarchimedean hv
   by_contra! h
   -- The family consisting of `v` (at `none`) and all infinite places.
   let u (o : Option (InfinitePlace K)) : AbsoluteValue K ℝ := o.elim v (·.val)
-  have hu (o : Option (InfinitePlace K)) : (u o).IsNontrivial := o.rec hv₁ (·.isNontrivial)
+  have hu (o : Option (InfinitePlace K)) : (u o).IsNontrivial := o.rec hv' (·.isNontrivial)
   have hp : Pairwise fun o o' ↦ ¬ (u o).IsEquiv (u o') := by
     rintro (_ | w) (_ | w') hne he
     exacts [hne rfl, h w' he, h w he.symm, hne congr(some $(InfinitePlace.eq_iff_isEquiv.mpr he))]
@@ -267,13 +267,18 @@ theorem existsUnique_infinitePlace_isEquiv {v : AbsoluteValue K ℝ} (hv : ¬ Is
   exact ⟨w, hw, fun w' hw' ↦ InfinitePlace.eq_iff_isEquiv.mpr (hw'.symm.trans hw)⟩
 
 /-- **Ostrowski's Theorem, archimedean case**: every archimedean absolute value `v` on a number
-field `K` is of the form `v x = ‖σ x‖ ^ t` for some embedding `σ : K →+* ℂ` and some `0 < t`. -/
+field `K` is of the form `v x = ‖σ x‖ ^ t` for some embedding `σ : K →+* ℂ` and some
+`t ∈ (0, 1]`. -/
 theorem exists_complexEmbedding_rpow_eq {v : AbsoluteValue K ℝ} (hv : ¬ IsNonarchimedean v) :
-    ∃ σ : K →+* ℂ, ∃ t : ℝ, 0 < t ∧ ∀ x : K, v x = ‖σ x‖ ^ t := by
+    ∃ σ : K →+* ℂ, ∃ t ∈ Set.Ioc (0 : ℝ) 1, ∀ x : K, v x = ‖σ x‖ ^ t := by
   obtain ⟨w, hw⟩ := exists_infinitePlace_isEquiv hv
   obtain ⟨t, ht, h⟩ := AbsoluteValue.isEquiv_iff_exists_rpow_eq.mp hw.symm
-  refine ⟨w.embedding, t, ht, fun x ↦ ?_⟩
-  grind [InfinitePlace.norm_embedding_eq, InfinitePlace.coe_apply]
+  have h (x : K) : v x = ‖w.embedding x‖ ^ t := by
+    grind [InfinitePlace.norm_embedding_eq, InfinitePlace.coe_apply]
+  refine ⟨w.embedding, t, ⟨ht, ?_⟩, h⟩
+  -- The triangle inequality gives `2 ^ t = v 2 ≤ 2`, hence `t ≤ 1`.
+  rw [← Real.rpow_le_rpow_left_iff one_lt_two]
+  simpa [h, map_ofNat w.embedding 2] using v.apply_nat_le_self 2
 
 end Archimedean
 
