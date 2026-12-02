@@ -16,7 +16,7 @@ import Mathlib.CategoryTheory.Limits.Constructions.FiniteProductsOfBinaryProduct
 This file contains the definition of pretriangulated categories and triangulated functors
 between them.
 
-## Implementation Notes
+## Implementation notes
 
 We work under the assumption that pretriangulated categories are preadditive categories,
 but not necessarily additive categories, as is assumed in some sources.
@@ -84,7 +84,6 @@ class Pretriangulated [∀ n : ℤ, Functor.Additive (shiftFunctor C n)] where
     ∀ (T₁ T₂ : Triangle C) (_ : T₁ ∈ distinguishedTriangles) (_ : T₂ ∈ distinguishedTriangles)
       (a : T₁.obj₁ ⟶ T₂.obj₁) (b : T₁.obj₂ ⟶ T₂.obj₂) (_ : T₁.mor₁ ≫ b = a ≫ T₂.mor₁),
       ∃ c : T₁.obj₃ ⟶ T₂.obj₃, T₁.mor₂ ≫ c = b ≫ T₂.mor₂ ∧ T₁.mor₃ ≫ a⟦1⟧' = c ≫ T₂.mor₃
-
 
 namespace Pretriangulated
 
