@@ -192,14 +192,23 @@ lemma ι_singularChainComplexMap
 
 /-- The universal element in `(toSSet.obj (SimplexCategory.toTop ^⦋n⦌)) _⦋n⦌`
 which corresponds to the identify of the standard topological `n`-simplex. -/
-@[simps]
+@[no_expose]
 noncomputable def toSSet.univObj (n : ℕ) :
     (toSSet.{w}.obj (SimplexCategory.toTop ^⦋n⦌)) _⦋n⦌ :=
   ULift.up (𝟙 _)
 
+@[simp]
+lemma toSSet.univObj_down (n : ℕ) :
+    (univObj.{w} n).down = 𝟙 _ := by
+  rfl
+
+lemma toSSet.univObj_eq (n : ℕ) :
+    univObj.{w} n = (toSSetObjEquiv ..).symm Homeomorph.ulift.symm.toContinuousMap := by
+  rfl
+
 lemma toSSet.δ_univObj {n : ℕ} (i : Fin (n + 2)) :
     (toSSet.{w}.obj (SimplexCategory.toTop ^⦋n + 1⦌)).δ i (univObj.{w} (n + 1)) =
-      (toSSet.map (SimplexCategory.toTop.{w}.map (SimplexCategory.δ i))).app _ (univObj.{w} n) :=
+      (toSSet.map (SimplexCategory.toTop.{w}.map (SimplexCategory.δ i))).app _ (univObj.{w} n) := by
   rfl
 
 lemma toSSet.exists_map_app_univObj_eq

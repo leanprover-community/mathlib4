@@ -61,8 +61,9 @@ lemma natTrans_ext
       TopCat.ιSingularChainComplex _ (TopCat.toSSet.univObj n) ≫ g.app _) :
     f = g := by
   ext X
-  refine Sigma.hom_ext _ _ (fun s ↦ ?_)
-  simpa [← NatTrans.naturality] using! h =≫ F.map s.down
+  refine TopCat.singularChainComplexX_hom_ext (fun s ↦ ?_)
+  obtain ⟨s, rfl⟩ := TopCat.toSSet.exists_map_app_univObj_eq s
+  simpa [← NatTrans.naturality] using! h =≫ F.map s
 
 @[simp]
 lemma natTransMk_zero :
