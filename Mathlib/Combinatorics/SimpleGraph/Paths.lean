@@ -42,6 +42,7 @@ counterparts in [Chou1994].
   given an (injective) graph homomorphism.
 
 ## Tags
+
 trails, paths, circuits, cycles
 -/
 
@@ -812,7 +813,6 @@ theorem cons_isCycle {u v : V} (p : G.Path v u) (h : G.Adj u v)
   simp [Walk.isCycle_def, Walk.isTrail_cons, he]
 
 end Path
-
 
 /-! ### Walks to paths -/
 
