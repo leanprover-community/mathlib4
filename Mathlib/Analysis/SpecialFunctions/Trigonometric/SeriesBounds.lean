@@ -1,11 +1,10 @@
 /-
-Copyright (c) 2025 Geoffrey Irving. All rights reserved.
+Copyright (c) 2026 Runtian Zhou. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Geoffrey Irving, Yury Kudryashov, Runtian Zhou
+Authors: Yury Kudryashov, Runtian Zhou
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -16,10 +15,6 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 
 ## Main statements
 
-* `Complex.sin_series_bound`, `Complex.cos_series_bound`, `Real.sin_series_bound` and
-  `Real.cos_series_bound` bound the Taylor remainder of `sin` and `cos` at every order, for
-  `‖z‖ ≤ 1`. At order `2` they specialise to `Complex.sin_bound` and `Complex.cos_bound`, which
-  they generalise.
 * `Real.sum_lt_sin_of_pos`, `Real.sin_lt_sum_of_pos`, `Real.sum_lt_cos_of_pos` and
   `Real.cos_lt_sum_of_pos` bracket `sin x` and `cos x` strictly between consecutive partial sums
   of their Taylor series, at every order and for every `x > 0`, with no bound on `x`. The range is
@@ -32,7 +27,9 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 
 See `Mathlib/Analysis/SpecialFunctions/Trigonometric/Bounds.lean` for simpler inequalities and
 monotonicity in various intervals, and `Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean`
-for even simpler inequalities and monotonicity results.
+for even simpler inequalities and monotonicity results. For bounds on the absolute value of the
+Taylor remainder when `|x| ≤ 1`, see `Real.abs_cos_sub_sum_range_le` and
+`Real.abs_sin_sub_sum_range_le` in `Mathlib/Analysis/SpecialFunctions/Trigonometric/Series.lean`.
 
 ## Implementation notes
 
@@ -49,60 +46,6 @@ public section
 
 open Set
 open scoped Real Nat
-
-/-! ### Remainder bounds on the unit disc -/
-
-/-- Bounds the Taylor remainder of `Complex.sin` at order `n`, for `‖z‖ ≤ 1`. -/
-lemma Complex.sin_series_bound {z : ℂ} (z1 : ‖z‖ ≤ 1) (n : ℕ) :
-    ‖sin z - z * ∑ k ∈ Finset.range n, (-1) ^ k * z ^ (2 * k) / (2 * k + 1).factorial‖ ≤
-      ‖z‖ ^ (2 * n + 1) * ((2 * n + 2) / ((2 * n + 1).factorial * (2 * n + 1))) := by
-  have e : z * ∑ k ∈ Finset.range n, (-1) ^ k * z ^ (2 * k) / (2 * k + 1).factorial =
-      (∑ k ∈ Finset.range (2 * n + 1), (-z * I) ^ k / k.factorial -
-       ∑ k ∈ Finset.range (2 * n + 1), (z * I) ^ k / k.factorial) * I / 2 := by
-    simp_rw [← Finset.sum_sub_distrib, ← sub_div, ← Finset.sum_range_two_mul_ite_even n,
-      Finset.mul_sum, Finset.sum_mul, Finset.sum_div, Finset.sum_range_succ', pow_zero, sub_self,
-      zero_div, zero_mul, zero_div, add_zero]
-    refine Finset.sum_congr rfl fun k _ ↦ ?_
-    rcases k.even_or_odd' with ⟨a, rfl | rfl⟩ <;> grind [pow_mul, mul_pow, I_sq]
-  calc
-    _ = ‖(exp (-z * I) - ∑ k ∈ Finset.range (2 * n + 1), (-z * I) ^ k / k.factorial) -
-          (exp (z * I) - ∑ k ∈ Finset.range (2 * n + 1), (z * I) ^ k / k.factorial)‖ / 2 := by
-      simp [sin, e, ← sub_div, ← sub_mul, sub_sub_sub_comm]
-    _ ≤ _ := by
-      grw [norm_sub_le, exp_bound (by simpa) (by simp), exp_bound (by simpa) (by simp)]
-      norm_num
-      grind [le_of_eq]
-
-/-- Bounds the Taylor remainder of `Complex.cos` at order `n`, for `‖z‖ ≤ 1`. -/
-lemma Complex.cos_series_bound {z : ℂ} (z1 : ‖z‖ ≤ 1) {n : ℕ} (n0 : 0 < n) :
-    ‖cos z - ∑ k ∈ Finset.range n, (-1) ^ k * z ^ (2 * k) / (2 * k).factorial‖ ≤
-      ‖z‖ ^ (2 * n) * ((2 * n + 1) / ((2 * n).factorial * (2 * n))) := by
-  have e : ∑ k ∈ Finset.range n, (-1) ^ k * z ^ (2 * k) / (2 * k).factorial =
-      (∑ k ∈ Finset.range (2 * n), (z * I) ^ k / k.factorial +
-       ∑ k ∈ Finset.range (2 * n), (-z * I) ^ k / k.factorial) / 2 := by
-    simp only [← Finset.sum_add_distrib, ← Finset.sum_range_two_mul_ite_even n, Finset.sum_div]
-    refine Finset.sum_congr rfl fun k _ ↦ ?_
-    rcases k.even_or_odd' with ⟨a, rfl | rfl⟩ <;> grind [pow_mul, mul_pow, I_sq]
-  calc
-    _ = ‖(exp (z * I) - ∑ k ∈ Finset.range (2 * n), (z * I) ^ k / k.factorial) +
-          (exp (-z * I) - ∑ k ∈ Finset.range (2 * n), (-z * I) ^ k / k.factorial)‖ / 2 := by
-      simp [cos, e, ← sub_div, add_sub_add_comm]
-    _ ≤ _ := by
-      grw [norm_add_le, exp_bound (by simpa) (by lia), exp_bound (by simpa) (by lia)]
-      norm_num
-      grind [le_of_eq]
-
-/-- Bounds the Taylor remainder of `Real.sin` at order `n`, for `|x| ≤ 1`. -/
-lemma Real.sin_series_bound {x : ℝ} (x1 : |x| ≤ 1) (n : ℕ) :
-    |sin x - x * ∑ k ∈ Finset.range n, (-1) ^ k * x ^ (2 * k) / (2 * k + 1).factorial| ≤
-      |x| ^ (2 * n + 1) * ((2 * n + 2) / ((2 * n + 1).factorial * (2 * n + 1))) := by
-  exact_mod_cast Complex.sin_series_bound (z := x) (by simpa) n
-
-/-- Bounds the Taylor remainder of `Real.cos` at order `n`, for `|x| ≤ 1`. -/
-lemma Real.cos_series_bound {x : ℝ} (x1 : |x| ≤ 1) {n : ℕ} (n0 : 0 < n) :
-    |cos x - ∑ k ∈ Finset.range n, (-1) ^ k * x ^ (2 * k) / (2 * k).factorial| ≤
-      |x| ^ (2 * n) * ((2 * n + 1) / ((2 * n).factorial * (2 * n))) := by
-  exact_mod_cast Complex.cos_series_bound (z := x) (by simpa) n0
 
 /-! ### Strict bracketing by consecutive partial sums, for `x > 0` -/
 
