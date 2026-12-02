@@ -100,7 +100,7 @@ instance : (free.{u}).PreservesMonomorphisms where
     · constructor
       intros
       ext
-      exact Subsingleton.elim _ _ (α := FreeAbelianGroup X)
+      exact Subsingleton.elim _ _ (α := FreeAddCommGroup X)
     · have hf : Function.Injective f := by rwa [← mono_iff_injective]
       have := (isSplitMono_iff_injective f).mpr hf
       infer_instance
