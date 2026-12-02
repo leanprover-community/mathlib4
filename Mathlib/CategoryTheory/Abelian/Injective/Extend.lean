@@ -98,6 +98,11 @@ cochain complexes. -/
 noncomputable abbrev cochainComplexPlus : CochainComplex.Plus C :=
   ⟨R.cochainComplex, ⟨0, inferInstance⟩⟩
 
+@[simps!]
+noncomputable def ιPlus :
+    (CochainComplex.Plus.singleFunctor C 0).obj X ⟶ R.cochainComplexPlus :=
+  ObjectProperty.homMk R.ι'
+
 namespace Hom
 
 variable {R} {X' : C} {R' : InjectiveResolution X'} {f : X ⟶ X'}

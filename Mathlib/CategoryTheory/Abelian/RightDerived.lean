@@ -203,14 +203,19 @@ instance (F : C ⥤ D) [F.Additive] (X : C) [Injective X] :
 
 end InjectiveResolution
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
+--set_option backward.defeqAttrib.useBackward true in
+--set_option backward.isDefEq.respectTransparency false in
 @[deprecated "No replacement" (since := "2026-12-01")]
 lemma InjectiveResolution.toRightDerivedZero_eq
     {X : C} (I : InjectiveResolution X) (F : C ⥤ D) [F.Additive]
     [HasDerivedCategory C] [HasDerivedCategory D] [EnoughInjectives C] :
     F.toRightDerivedZero.app X = I.toRightDerivedZero' F ≫
       (CochainComplex.isoHomologyπ₀ _).hom ≫ (I.isoRightDerivedObj F 0).inv := by
+  rw [HomologicalComplex.isoHomologyπ_hom]
+  dsimp [isoRightDerivedObj, -DerivedCategory.Plus.QCompιIso_inv_app]
+  simp only [Category.assoc]
+  rw [← NatTrans.naturality]
+  have := F.rightDerivedFunctorPlusUnit.naturality I.ιPlus
   sorry
   /-#exit
   dsimp [Functor.toRightDerivedZero, isoRightDerivedObj]
