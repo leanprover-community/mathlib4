@@ -101,8 +101,7 @@ instance : (free.{u}).PreservesMonomorphisms where
       intros
       ext
       exact Subsingleton.elim _ _ (α := FreeAddCommGroup X)
-    · have hf : Function.Injective f := by rwa [← mono_iff_injective]
-      have := (isSplitMono_iff_injective f).mpr hf
+    · have : IsSplitMono f := by rwa [isSplitMono_iff_injective, ← mono_iff_injective]
       infer_instance
 
 end AddCommGrpCat
@@ -144,8 +143,7 @@ instance : (free.{u}).PreservesMonomorphisms where
       intros
       ext
       exact Subsingleton.elim _ _ (α := FreeGroup X)
-    · have hf : Function.Injective f := by rwa [← mono_iff_injective]
-      have := (isSplitMono_iff_injective f).mpr hf
+    · have : IsSplitMono f := by rwa [isSplitMono_iff_injective, ← mono_iff_injective]
       infer_instance
 
 section Abelianization
