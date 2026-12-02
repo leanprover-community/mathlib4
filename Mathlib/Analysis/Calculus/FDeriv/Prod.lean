@@ -23,7 +23,6 @@ Cartesian products of functions, and functions into Pi-types.
 
 public section
 
-
 open Filter Asymptotics ContinuousLinearMap Set
 
 section
@@ -33,7 +32,6 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 section CartesianProduct
 
 /-! ### Derivative of the Cartesian product of two functions -/
-
 
 section Prod
 
@@ -370,12 +368,6 @@ theorem:
   and is designed to deduce differentiability of the components `fun x ↦ Φ x i` from
   differentiability of `Φ`.
 -/
-
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
-variable {x : E}
-variable {s : Set E}
-variable {L : Filter (E × E)}
 
 variable {ι : Type*} {F' : ι → Type*} [∀ i, NormedAddCommGroup (F' i)]
   [∀ i, NormedSpace 𝕜 (F' i)] {φ : ∀ i, E → F' i} {φ' : ∀ i, E →L[𝕜] F' i} {Φ : E → ∀ i, F' i}
