@@ -191,7 +191,7 @@ theorem extendSubmatrix_left_injective (hₙ : Injective eₙ) (hₘ : Injective
   ext
   simpa [hₙ, hₘ] using congr_fun (congr_fun h (eₙ _)) (eₘ _)
 
-theorem extendSubmatrix_trans (eₒ : o → q) (eₚ : p → r) (hₙ : Injective eₙ) (hₘ : Injective eₘ)
+theorem extendSubmatrix_comp (eₒ : o → q) (eₚ : p → r) (hₙ : Injective eₙ) (hₘ : Injective eₘ)
     (hₒ : Injective eₒ) (hₚ : Injective eₚ) (B : Matrix q r α) :
     extendSubmatrix (eₒ ∘ eₙ) (eₚ ∘ eₘ) A B =
       extendSubmatrix eₒ eₚ (extendSubmatrix eₙ eₘ A (B.submatrix eₒ eₚ)) B := by
@@ -239,14 +239,14 @@ theorem extendSubmatrix_reindex (σ : n ≃ k) (τ : m ≃ l) (eₖ : k → o) (
     (hₖ : Injective eₖ) (hₗ : Injective eₗ) :
     extendSubmatrix eₖ eₗ (reindex σ τ A) B = extendSubmatrix (eₖ ∘ σ) (eₗ ∘ τ) A B := by
   rw [← extendSubmatrix_equiv_equiv,
-    extendSubmatrix_trans _ _ _ _ _ σ.injective τ.injective hₖ hₗ]
+    extendSubmatrix_comp _ _ _ _ _ σ.injective τ.injective hₖ hₗ]
 
 theorem reindex_extendSubmatrix (hₙ : Injective eₙ) (hₘ : Injective eₘ) (ρ : o ≃ q)
     (π : p ≃ r) :
     reindex ρ π (extendSubmatrix eₙ eₘ A B) =
       extendSubmatrix (ρ ∘ eₙ) (π ∘ eₘ) A (reindex ρ π B) := by
   rw [← extendSubmatrix_equiv_equiv _ ((reindex ρ π) B),
-    extendSubmatrix_trans eₙ eₘ A ρ π hₙ hₘ ρ.injective π.injective]
+    extendSubmatrix_comp eₙ eₘ A ρ π hₙ hₘ ρ.injective π.injective]
   simp
 
 theorem extendSubmatrix_inl_inl (B : Matrix (n ⊕ o) (m ⊕ p) α) :
