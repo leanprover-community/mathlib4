@@ -59,20 +59,22 @@ lemma map_artinSchreier (a : F) {K : Type*} [CommRing K] [ExpChar K p] (f : F �
     (artinSchreier a).map f = artinSchreier (f a) := by
   simp [artinSchreier_def p]
 
-@[simp]
-lemma isMonicOfDegree_artinSchreier [hp : Fact p.Prime] (a : F) :
-    (artinSchreier a).IsMonicOfDegree p := by
-  have : Nontrivial F := ExpChar.nontrivial F p
-  rw [artinSchreier_def p]
-  constructor
-  · compute_degree <;> grind [one_ne_zero, hp.elim.one_lt]
-  · monicity <;> grind [hp.elim.one_lt]
-
 include p in
 lemma splits_artinSchreier {a c : F} (hr : (artinSchreier a).IsRoot c) :
     Splits (artinSchreier a) := by
   rw [← splits_taylor_iff c, taylor_artinSchreier p, hr, artinSchreier_def p]
   simpa using splits_X_pow_expChar_sub_X F p
+
+omit [ExpChar F p] in
+@[simp]
+lemma isMonicOfDegree_artinSchreier [CharP F p] [hp : Fact p.Prime] (a : F) :
+    (artinSchreier a).IsMonicOfDegree p := by
+  have h1 := hp.elim.one_lt
+  have : Nontrivial F := CharP.nontrivial_of_char_ne_one h1.ne'
+  rw [artinSchreier_def p]
+  constructor
+  · compute_degree <;> grind [one_ne_zero]
+  · monicity <;> grind
 
 end CommRing
 
@@ -84,12 +86,13 @@ open AdjoinRoot Multiset Polynomial
 
 lemma irreducible_artinSchreier [hp : Fact p.Prime]
     {a : F} (hr : (artinSchreier a).roots = 0) : Irreducible (artinSchreier a) := by
+  have : CharP F p := (expChar_prime_iff F Fact.out).mp inferInstance
   have ⟨hdeg, hmon⟩ := isMonicOfDegree_artinSchreier p a
   have h0 := hmon.ne_zero
   have ⟨b, hb2, hb3⟩ := exists_irreducible_of_natDegree_pos (hdeg ▸ hp.elim.pos)
   have h1 : b.natDegree ≠ 1 := by
-    contrapose hr
-    rw [eq_zero_iff_forall_notMem, not_forall_not]
+    contrapose! hr
+    rw [ne_zero_iff_exists_mem]
     have ⟨x, hx⟩ := exists_root_of_natDegree_eq_one hr
     exact ⟨x, (mem_roots h0).mpr (hx.dvd hb3)⟩
   have h2 : b.natDegree ∣ (artinSchreier a).natDegree := by
@@ -104,7 +107,7 @@ lemma irreducible_artinSchreier [hp : Fact p.Prime]
     rw [map_artinSchreier p] at hm0 hdiv hc
     exact hb2.natDegree_dvd_finrank ((splits_artinSchreier p hc).of_dvd hm0 hdiv)
   have h3 := (((Nat.dvd_prime hp.elim).mp (h2.trans hdeg.dvd)).resolve_left h1).symm
-  exact (associated_of_dvd_of_natDegree_le hb3 h0 (hdeg.trans h3).le).irreducible hb2
+  grind [associated_of_dvd_of_natDegree_le, <= Associated.irreducible, Nat.dvd_prime, fact_iff]
 
 lemma irreducible_or_splits_artinSchreier (a : F) :
     Irreducible (artinSchreier a) ∨ Splits (artinSchreier a) := by

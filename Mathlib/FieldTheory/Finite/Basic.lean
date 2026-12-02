@@ -697,11 +697,11 @@ theorem Polynomial.splits_X_pow_char_sub_X [Fact p.Prime] [CharP R p] :
     Finset.card_val, Finset.card_univ, Fintype.card_eq_nat_card, Nat.card_zmod p]
 
 theorem Polynomial.splits_X_pow_expChar_sub_X [ExpChar R p] : Splits ((X : R[X]) ^ p - X) := by
-  rcases expChar_is_prime_or_one R p with h | h
+  rcases expChar_is_prime_or_one R p with h | rfl
   · have := Fact.mk h
     have := (expChar_prime_iff R h).mp inferInstance
     exact Polynomial.splits_X_pow_char_sub_X R p
-  · simp [h]
+  · simp
 
 end Ring
 
