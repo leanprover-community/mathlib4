@@ -33,6 +33,7 @@ Lattice inclusion (e.g. `≤` and `⊓`) is used rather than set notation (`⊆`
 `∈` is defined as membership of a non-unital subring's underlying set.
 
 ## Tags
+
 non-unital subring
 -/
 
@@ -206,6 +207,11 @@ theorem toNonUnitalSubsemiring_injective :
     Function.Injective (toNonUnitalSubsemiring : NonUnitalSubring R → NonUnitalSubsemiring R)
   | _r, _s, h => ext (SetLike.ext_iff.mp h :)
 
+@[simp]
+theorem toNonUnitalSubsemiring_inj {S T : NonUnitalSubring R} :
+    S.toNonUnitalSubsemiring = T.toNonUnitalSubsemiring ↔ S = T :=
+  toNonUnitalSubsemiring_injective.eq_iff
+
 @[gcongr, mono]
 theorem toNonUnitalSubsemiring_strictMono :
     StrictMono (toNonUnitalSubsemiring : NonUnitalSubring R → NonUnitalSubsemiring R) := fun _ _ =>
@@ -220,6 +226,11 @@ theorem toAddSubgroup_injective :
     Function.Injective (toAddSubgroup : NonUnitalSubring R → AddSubgroup R)
   | _r, _s, h => ext (SetLike.ext_iff.mp h :)
 
+-- Not `@[simp]` since `simp` can prove it via `toNonUnitalSubsemiring_inj`.
+theorem toAddSubgroup_inj {S T : NonUnitalSubring R} :
+    S.toAddSubgroup = T.toAddSubgroup ↔ S = T :=
+  toAddSubgroup_injective.eq_iff
+
 @[gcongr, mono]
 theorem toAddSubgroup_strictMono :
     StrictMono (toAddSubgroup : NonUnitalSubring R → AddSubgroup R) := fun _ _ => id
@@ -231,6 +242,11 @@ theorem toAddSubgroup_mono : Monotone (toAddSubgroup : NonUnitalSubring R → Ad
 theorem toSubsemigroup_injective :
     Function.Injective (toSubsemigroup : NonUnitalSubring R → Subsemigroup R)
   | _r, _s, h => ext (SetLike.ext_iff.mp h :)
+
+-- Not `@[simp]` since `simp` can prove it via `NonUnitalSubsemiring.toSubsemigroup_inj`.
+theorem toSubsemigroup_inj {S T : NonUnitalSubring R} :
+    S.toSubsemigroup = T.toSubsemigroup ↔ S = T :=
+  toSubsemigroup_injective.eq_iff
 
 @[gcongr, mono]
 theorem toSubsemigroup_strictMono :
@@ -304,7 +320,6 @@ protected theorem zsmul_mem {x : R} (hx : x ∈ s) (n : ℤ) : n • x ∈ s :=
 theorem val_add (x y : s) : (↑(x + y) : R) = ↑x + ↑y :=
   rfl
 
-@[simp, norm_cast]
 theorem val_neg (x : s) : (↑(-x) : R) = -↑x :=
   rfl
 
@@ -312,7 +327,6 @@ theorem val_neg (x : s) : (↑(-x) : R) = -↑x :=
 theorem val_mul (x y : s) : (↑(x * y) : R) = ↑x * ↑y :=
   rfl
 
-@[simp, norm_cast]
 theorem val_zero : ((0 : s) : R) = 0 :=
   rfl
 
@@ -326,18 +340,15 @@ instance toNonUnitalCommRing {R} [NonUnitalCommRing R] (s : NonUnitalSubring R) 
 
 /-! ## Partial order -/
 
-
 theorem mem_toSubsemigroup {s : NonUnitalSubring R} {x : R} : x ∈ s.toSubsemigroup ↔ x ∈ s :=
   Iff.rfl
 
-@[simp]
 theorem coe_toSubsemigroup (s : NonUnitalSubring R) : (s.toSubsemigroup : Set R) = s :=
   rfl
 
 theorem mem_toAddSubgroup {s : NonUnitalSubring R} {x : R} : x ∈ s.toAddSubgroup ↔ x ∈ s :=
   Iff.rfl
 
-@[simp]
 theorem coe_toAddSubgroup (s : NonUnitalSubring R) : (s.toAddSubgroup : Set R) = s :=
   rfl
 
@@ -365,7 +376,7 @@ open NonUnitalRingHom
 
 /-- The ring homomorphism associated to an inclusion of `NonUnitalSubring`s. -/
 def inclusion {S T : NonUnitalSubring R} (h : S ≤ T) : S →ₙ+* T :=
-  NonUnitalRingHom.codRestrict (NonUnitalSubringClass.subtype S) _ fun x => h x.2
+  NonUnitalRingHom.codRestrict (NonUnitalSubringClass.subtype S) _ fun x => h x.property
 
 end NonUnitalSubring
 

@@ -20,7 +20,6 @@ Showing this for the more general case of `TrivSqZeroExt R M` would require an a
 
 @[expose] public section
 
-
 variable {R n : Type*} [CommSemiring R] [Fintype n] [DecidableEq n]
 
 open Matrix TrivSqZeroExt
@@ -41,8 +40,4 @@ def Matrix.dualNumberEquiv : Matrix n n (DualNumber R) ≃ₐ[R] DualNumber (Mat
         Matrix.add_apply]
       rw [← Finset.sum_add_distrib]
   map_add' _ _ := TrivSqZeroExt.ext rfl rfl
-  commutes' r := by
-    simp_rw [algebraMap_eq_inl', algebraMap_eq_diagonal, Pi.algebraMap_def,
-      Algebra.algebraMap_self_apply, algebraMap_eq_inl, ← diagonal_map (inl_zero R), map_apply,
-      fst_inl, snd_inl]
-    rfl
+  map_smul' _ r := by ext <;> simp

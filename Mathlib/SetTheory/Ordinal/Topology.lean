@@ -11,6 +11,9 @@ public import Mathlib.Topology.Order.SuccPred
 
 import Mathlib.Topology.Order.Monotone
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topology of ordinals
 
@@ -56,7 +59,7 @@ theorem mem_closure_tfae (a : Ordinal.{u}) (s : Set Ordinal) :
   | h => by
     rcases (s ∩ Iic a).eq_empty_or_nonempty with he | hne
     · simp [he] at h
-    · refine ⟨hne, (isLUB_of_mem_closure ?_ h).csSup_eq hne⟩
+    · refine ⟨hne, (isLUB_of_mem_closure ?_ h).sSup_eq⟩
       exact fun x hx => hx.2
   tfae_have 3 → 4
   | h => ⟨_, inter_subset_left, h.1, bddAbove_Iic.mono inter_subset_right, h.2⟩
@@ -66,7 +69,7 @@ theorem mem_closure_tfae (a : Ordinal.{u}) (s : Set Ordinal) :
     refine ⟨Shrink t, ?_, Subtype.val ∘ (equivShrink _).symm, ?_, ?_⟩
     · have := ht₀.to_subtype
       exact (equivShrink _).symm.nonempty
-    · simpa [← (equivShrink t).forall_congr_left (p := (·.1 ∈ s))]
+    · simpa [← (equivShrink t).forall_congr_left (p := (·.val ∈ s))]
     · simp [(equivShrink t).symm.iSup_comp, ← sSup_eq_iSup']
   tfae_have 5 → 1 := by
     rintro ⟨ι, hne, f, hfs, rfl⟩
