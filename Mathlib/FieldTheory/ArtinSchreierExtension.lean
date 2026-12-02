@@ -19,7 +19,7 @@ polynomial of the form `X ^ p - X - C a` for some `a` in `K`.
 
 ## Naming convention
 
-* `Polynomial.artinSchreier` refers to a term of the form `X ^ p - X - C a`.
+* `artinSchreier` refers to a term of the form `X ^ p - X - C a`.
 
 TODO: extend to finite extensions whose Galois group is cyclic of order `p^n` (Artin-Schreier-Witt
 theory).
@@ -41,34 +41,38 @@ The Artin-Schreier polynomial defined by an element `a` of a ring `F` of exponen
 -/
 noncomputable def artinSchreier (a : F) : Polynomial F := X ^ ringExpChar F - X - C a
 
-lemma artinSchreier_def (p : ℕ) [ExpChar F p] (a : F) :
+variable (p : ℕ) [ExpChar F p]
+
+lemma artinSchreier_def (a : F) :
     artinSchreier a = X ^ p - X - C a := by simp [artinSchreier, ringExpChar.eq F p]
 
-lemma artinSchreier_taylor (p : ℕ) [ExpChar F p] (a c : F) :
+include p in
+lemma taylor_artinSchreier (a c : F) :
     (artinSchreier a).taylor c = artinSchreier (-(artinSchreier a).eval c) := by
   simp_rw [artinSchreier_def p]
   rcases expChar_is_prime_or_one F p with hp | rfl
-  · simp [add_pow_expChar]; ring
+  · simp [add_pow_expChar]
+    ring
   · simp
 
-lemma artinSchreier_map (p : ℕ) [ExpChar F p] (a : F) {K : Type*}
-    [CommRing K] [ExpChar K p] (f : F →+* K) :
+lemma map_artinSchreier (a : F) {K : Type*} [CommRing K] [ExpChar K p] (f : F →+* K) :
     (artinSchreier a).map f = artinSchreier (f a) := by
   simp [artinSchreier_def p]
 
 @[simp]
-lemma artinSchreier_isMonicOfDegree (p : ℕ) [ExpChar F p] [hp : Fact p.Prime]
-    (a : F) : (artinSchreier a).IsMonicOfDegree p := by
+lemma isMonicOfDegree_artinSchreier [hp : Fact p.Prime] (a : F) :
+    (artinSchreier a).IsMonicOfDegree p := by
   have : Nontrivial F := ExpChar.nontrivial F p
   rw [artinSchreier_def p]
   constructor
   · compute_degree <;> grind [one_ne_zero, hp.elim.one_lt]
   · monicity <;> grind [hp.elim.one_lt]
 
-lemma artinSchreier_splits (p : ℕ) [ExpChar F p] {a c : F} (hr : (artinSchreier a).IsRoot c) :
+include p in
+lemma splits_artinSchreier {a c : F} (hr : (artinSchreier a).IsRoot c) :
     Splits (artinSchreier a) := by
-  rw [← splits_taylor_iff c, artinSchreier_taylor p, hr, artinSchreier_def p]
-  simpa using splits_X_pow_char_sub_X F p
+  rw [← splits_taylor_iff c, taylor_artinSchreier p, hr, artinSchreier_def p]
+  simpa using splits_X_pow_expChar_sub_X F p
 
 end CommRing
 
@@ -78,9 +82,9 @@ variable {F : Type*} [Field F] (p : ℕ) [ExpChar F p]
 
 open AdjoinRoot Multiset Polynomial
 
-lemma artinSchreier_irreducible [hp : Fact p.Prime]
+lemma irreducible_artinSchreier [hp : Fact p.Prime]
     {a : F} (hr : (artinSchreier a).roots = 0) : Irreducible (artinSchreier a) := by
-  have hmon := artinSchreier_isMonicOfDegree p a
+  have hmon := isMonicOfDegree_artinSchreier p a
   have h0 := hmon.ne_zero
   have ⟨b, hb2, hb3⟩ := exists_irreducible_of_natDegree_pos (hp.elim.pos.trans_eq hmon.1.symm)
   have h1 : b.natDegree ≠ 1 := by
@@ -97,8 +101,8 @@ lemma artinSchreier_irreducible [hp : Fact p.Prime]
     have hm0 : (artinSchreier a).map (of c) ≠ 0 := map_ne_zero h0
     have hdiv : b.map (of c) ∣ (artinSchreier a).map (of c) := map_dvd _ hb3
     have hc := IsRoot.dvd (isRoot_root c) (map_dvd (of c) hc1)
-    rw [artinSchreier_map p] at hm0 hdiv hc
-    exact hb2.natDegree_dvd_finrank ((artinSchreier_splits p hc).of_dvd hm0 hdiv)
+    rw [map_artinSchreier p] at hm0 hdiv hc
+    exact hb2.natDegree_dvd_finrank ((splits_artinSchreier p hc).of_dvd hm0 hdiv)
   have h3 := (((Nat.dvd_prime hp.elim).mp (h2.trans hmon.1.dvd)).resolve_left h1).symm
   exact (associated_of_dvd_of_natDegree_le hb3 h0 (hmon.1.trans h3).le).irreducible hb2
 
@@ -106,10 +110,10 @@ lemma artinSchreier_irreducible_or_splits (a : F) :
     Irreducible (artinSchreier a) ∨ Splits (artinSchreier a) := by
   let p := ringExpChar F
   rcases empty_or_exists_mem (artinSchreier a).roots with h | ⟨c, hc⟩; swap
-  · exact Or.inr (artinSchreier_splits p (isRoot_of_mem_roots hc))
+  · exact Or.inr (splits_artinSchreier p (isRoot_of_mem_roots hc))
   rcases expChar_is_prime_or_one F p with hp | hp1
   · have := Fact.mk hp
-    exact Or.inl (artinSchreier_irreducible p h)
+    exact Or.inl (irreducible_artinSchreier p h)
   · simp [artinSchreier_def p, hp1]
 
 end Field
