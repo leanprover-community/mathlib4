@@ -8,19 +8,20 @@ module
 public import Mathlib.Algebra.Module.TransferInstance
 public import Mathlib.Analysis.Convolution
 public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
 
 import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Haar.Unique
 
 /-!
 # The convolution algebra `L¹(G)`
 
 Let `G` be a locally compact additive group with a Haar measure `μ`. We define the type synonym
 `MeasureTheory.L1Conv 𝕜 μ` of `L¹(G) = Lp 𝕜 1 μ`, and make it a non-unital normed ring under
-convolution `(f * g)(x) = ∫ f(y) g(-y + x) dμ(y)`, commutative if `G` is.
+convolution `(f * g)(x) = ∫ f(y) g(-y + x) dμ(y)`, commutative if `G` is. If `G` is commutative,
+it is moreover a normed `⋆`-ring under the involution `f⋆(x) = conj (f (-x))`.
 
 ## Main definitions and results
 
@@ -33,6 +34,9 @@ convolution `(f * g)(x) = ∫ f(y) g(-y + x) dμ(y)`, commutative if `G` is.
 * `MeasureTheory.L1Conv.coeFn_mul`: if `G` is second countable, the product is
   `MeasureTheory.convolution` almost everywhere.
 * `MeasureTheory.L1Conv.instNonUnitalNormedCommRing`: `L¹(G)` is commutative if `G` is.
+* `MeasureTheory.L1Conv.coeFn_star`: the involution is `f⋆(x) = conj (f (-x))` almost everywhere.
+  It is isometric and conjugate-linear whenever `μ` is invariant under negation.
+* `MeasureTheory.L1Conv.instStarRing`: `L¹(G)` is a `⋆`-ring if `G` is commutative.
 
 ## Implementation notes
 
@@ -44,8 +48,6 @@ The product is the `Lp 𝕜 1 μ`-valued Bochner integral `∫ y, f y • τ_y g
 
 ## TODO
 
-* The involution `f ↦ (x ↦ conj (f (-x)))`, making `L¹(G)` a Banach `⋆`-algebra when `G` is
-  commutative.
 * The multiplicative version, including the involution `f ↦ (x ↦ Δ(x⁻¹) conj (f x⁻¹))` for
   non-unimodular groups, where `Δ` is `MeasureTheory.Measure.modularCharacter`.
 -/
@@ -53,7 +55,7 @@ The product is the `Lp 𝕜 1 μ`-valued Bochner integral `∫ y, f y • τ_y g
 @[expose] public section
 
 open Filter Topology
-open scoped ENNReal Convolution
+open scoped ENNReal Convolution ComplexConjugate
 
 namespace MeasureTheory
 
@@ -349,6 +351,63 @@ instance instSMulCommClass : SMulCommClass 𝕜 (L1Conv 𝕜 μ) (L1Conv 𝕜 μ
 
 end AddGroup
 
+/-! ### The involution -/
+
+section Star
+
+variable [AddGroup G] [MeasurableNeg G] {μ : Measure G} [μ.IsNegInvariant]
+
+/-- The involution `f ↦ (x ↦ conj (f (-x)))` of `L¹(G)`. -/
+noncomputable instance : Star (L1Conv 𝕜 μ) where
+  star f := toConv <|
+    Lp.compMeasurePreserving Neg.neg (Measure.measurePreserving_neg μ) (star (ofConv f))
+
+theorem ofConv_star (f : L1Conv 𝕜 μ) :
+    ofConv (star f) =
+      Lp.compMeasurePreserving Neg.neg (Measure.measurePreserving_neg μ) (star (ofConv f)) :=
+  rfl
+
+theorem coeFn_star (f : L1Conv 𝕜 μ) : (star f : L1Conv 𝕜 μ) =ᵐ[μ] fun x ↦ conj (f (-x)) :=
+  (Lp.coeFn_compMeasurePreserving _ _).trans <| (Lp.coeFn_star (ofConv f)).comp_tendsto
+    (Measure.measurePreserving_neg μ).quasiMeasurePreserving.tendsto_ae
+
+noncomputable instance : InvolutiveStar (L1Conv 𝕜 μ) where
+  star_involutive f := by
+    refine L1Conv.ext (Lp.ext ?_)
+    filter_upwards [coeFn_star (star f),
+      (Measure.measurePreserving_neg μ).quasiMeasurePreserving.tendsto_ae.eventually
+        (coeFn_star f)] with x h₁ h₂
+    rw [h₁, h₂, neg_neg, RCLike.conj_conj]
+
+noncomputable instance : StarAddMonoid (L1Conv 𝕜 μ) where
+  star_add f g := by
+    refine L1Conv.ext (Lp.ext ?_)
+    filter_upwards [coeFn_star (f + g), coeFn_star f, coeFn_star g,
+      Lp.coeFn_add (ofConv (star f)) (ofConv (star g)),
+      (Measure.measurePreserving_neg μ).quasiMeasurePreserving.tendsto_ae.eventually
+        (Lp.coeFn_add (ofConv f) (ofConv g))] with x h₁ h₂ h₃ h₄ h₅
+    rw [h₁]
+    simp only [ofConv_add]
+    rw [h₄, h₅, Pi.add_apply, Pi.add_apply, h₂, h₃, map_add]
+
+instance : StarModule 𝕜 (L1Conv 𝕜 μ) where
+  star_smul c f := by
+    refine L1Conv.ext (Lp.ext ?_)
+    filter_upwards [coeFn_star (c • f), coeFn_star f, Lp.coeFn_smul (star c) (ofConv (star f)),
+      (Measure.measurePreserving_neg μ).quasiMeasurePreserving.tendsto_ae.eventually
+        (Lp.coeFn_smul c (ofConv f))] with x h₁ h₂ h₃ h₄
+    rw [h₁]
+    simp only [ofConv_smul]
+    rw [h₃, h₄, Pi.smul_apply, Pi.smul_apply, h₂, smul_eq_mul, smul_eq_mul, map_mul]
+    rfl
+
+instance : NormedStarGroup (L1Conv 𝕜 μ) where
+  norm_star_le f := by
+    rw [← norm_ofConv, ofConv_star, Lp.norm_compMeasurePreserving, ← norm_ofConv f, Lp.norm_def,
+      Lp.norm_def, eLpNorm_congr_ae (Lp.coeFn_star _), eLpNorm_star]
+
+end Star
+
 section AddCommGroup
 
 variable [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G] [LocallyCompactSpace G]
@@ -448,6 +507,50 @@ protected theorem mul_comm (f g : L1Conv 𝕜 μ) : f * g = g * f := by
 noncomputable instance instNonUnitalNormedCommRing : NonUnitalNormedCommRing (L1Conv 𝕜 μ) where
   __ := (inferInstance : NonUnitalNormedRing (L1Conv 𝕜 μ))
   mul_comm := L1Conv.mul_comm
+
+omit [LocallyCompactSpace G] [μ.Regular] in
+theorem star_vadd [μ.IsNegInvariant] (c : G) (f : L1Conv 𝕜 μ) :
+    star (DomAddAct.mk c +ᵥ f) = DomAddAct.mk (-c) +ᵥ star f := by
+  refine L1Conv.ext (Lp.ext ?_)
+  filter_upwards [coeFn_star (DomAddAct.mk c +ᵥ f),
+    (Measure.measurePreserving_neg μ).quasiMeasurePreserving.tendsto_ae.eventually
+      (DomAddAct.vadd_Lp_ae_eq (DomAddAct.mk c) (ofConv f)),
+    DomAddAct.vadd_Lp_ae_eq (DomAddAct.mk (-c)) (ofConv (star f)),
+    (measurePreserving_add_left μ (-c)).quasiMeasurePreserving.tendsto_ae.eventually
+      (coeFn_star f)] with x h₁ h₂ h₃ h₄
+  simp only [Equiv.symm_apply_apply, vadd_eq_add] at h₂ h₃
+  rw [h₁]
+  simp only [ofConv_vadd]
+  rw [h₂, h₃, h₄, neg_add_rev, neg_neg, add_comm]
+
+protected theorem star_mul (f g : L1Conv 𝕜 μ) : star (f * g) = star g * star f := by
+  -- `star` is continuous and conjugate-linear, so it commutes with the integral.
+  let S : Lp 𝕜 1 μ →SL[starRingEnd 𝕜] Lp 𝕜 1 μ := LinearMap.mkContinuous
+    { toFun k := ofConv (star (toConv k))
+      map_add' k k' := by simp
+      map_smul' c k := by simp } 1
+    fun k ↦ by simp
+  rw [L1Conv.mul_comm (star g)]
+  ext1
+  calc ofConv (star (f * g))
+    _ = S (∫ y, f y • (DomAddAct.mk (-y) +ᵥ ofConv g) ∂μ) := rfl
+    _ = ∫ y, S (f y • (DomAddAct.mk (-y) +ᵥ ofConv g)) ∂μ :=
+      (S.integral_comp_commSL RCLike.conj_smul (L1.integrable_smul_translate _ _)).symm
+    _ = ∫ y, conj (f y) • (DomAddAct.mk y +ᵥ ofConv (star g)) ∂μ := by
+      simp [S, star_vadd, -DomAddAct.mk_neg]
+    _ = ∫ y, conj (f (-y)) • (DomAddAct.mk (-y) +ᵥ ofConv (star g)) ∂μ :=
+      (integral_neg_eq_self (fun y ↦ conj (f y) • (DomAddAct.mk y +ᵥ ofConv (star g))) μ).symm
+    _ = ofConv (star f * star g) := by
+      rw [ofConv_mul]
+      refine integral_congr_ae ?_
+      filter_upwards [coeFn_star f] with y hy
+      rw [hy]
+
+/-- If `G` is commutative, `L¹(G)` is a `⋆`-ring under the involution
+`f ↦ (x ↦ conj (f (-x)))`. -/
+noncomputable instance instStarRing : StarRing (L1Conv 𝕜 μ) where
+  __ := (inferInstance : StarAddMonoid (L1Conv 𝕜 μ))
+  star_mul := L1Conv.star_mul
 
 end AddCommGroup
 
