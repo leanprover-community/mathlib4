@@ -346,7 +346,7 @@ theorem cauchyIndex_eq_zero_of_forall_eval_denom_ne_zero {f : K⟮X⟯} {a b : K
 
 /-- The Cauchy index is additive on adjacent intervals, counting the jump at the common
 endpoint. -/
-theorem cauchyIndex_add_jump_add_cauchyIndex (f : K⟮X⟯) {a r b : K} (har : a < r) (hrb : r < b) :
+theorem cauchyIndex_add_jump_add_cauchyIndex (f : K⟮X⟯) {a r b : K} (hIoo : r ∈ Ioo a b) :
     cauchyIndex f a r + jump f r + cauchyIndex f r b = cauchyIndex f a b := by
   have hr : jump f r = ∑ x ∈ f.denom.roots.toFinset with x = r, jump f x := by
     rw [Finset.filter_eq']
@@ -356,9 +356,9 @@ theorem cauchyIndex_add_jump_add_cauchyIndex (f : K⟮X⟯) {a r b : K} (har : a
   simp only [cauchyIndex, hr, Finset.sum_filter, ← Finset.sum_add_distrib]
   refine (Finset.sum_congr rfl fun x _ => ?_).symm
   rcases lt_trichotomy x r with h | rfl | h
-  · simp [h, h.ne, h.not_gt, h.trans hrb]
-  · simp [har, hrb]
-  · simp [h, h.ne', h.not_gt, har.trans h]
+  · simp [h, h.ne, h.not_gt, h.trans hIoo.2]
+  · simp [hIoo]
+  · simp [h, h.ne', h.not_gt, hIoo.1.trans h]
 
 /-- Shrinking the interval does not change the Cauchy index, as long as no pole is lost. -/
 theorem cauchyIndex_congr_of_eval_denom_ne_zero {f : K⟮X⟯} {a₁ a₂ b₁ b₂ : K} (ha : a₁ ≤ a₂)
