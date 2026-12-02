@@ -271,6 +271,7 @@ theorem multiplicity_map_eq_ramificationIdx_mul [IsDedekindDomain S] [IsDedekind
 
 end IsDedekindDomain
 
+@[deprecated "Use `Ideal.ramificationIdx` instead." (since := "2026-11-30")]
 theorem ramificationIdx'_eq_ramificationIdx' [IsDedekindDomain S]
     [q.LiesOver p] [hq : q.IsPrime] (hpS : p.map (algebraMap R S) ≠ ⊥) :
     p.ramificationIdx' q = q.ramificationIdx R := by
@@ -278,15 +279,18 @@ theorem ramificationIdx'_eq_ramificationIdx' [IsDedekindDomain S]
   rw [IsDedekindDomain.ramificationIdx'_eq_normalizedFactors_count hpS hq hq',
     IsDedekindDomain.ramificationIdx_eq_normalizedFactors_count p q hpS]
 
+set_option linter.deprecated.deprecatedTarget false in
 @[deprecated (since := "2026-07-01")] alias ramificationIdx_eq_ramificationIdx'' :=
   ramificationIdx'_eq_ramificationIdx'
 
+@[deprecated "Use `Ideal.ramificationIdx` instead." (since := "2026-11-30")]
 theorem ramificationIdx'_eq_ramificationIdx [IsDomain R] [IsDedekindDomain S]
     [Module.IsTorsionFree R S] [q.LiesOver p] [hq : q.IsPrime] (hp : p ≠ ⊥) :
     p.ramificationIdx' q = q.ramificationIdx R := by
   have hpS : p.map (algebraMap R S) ≠ ⊥ := map_ne_bot_of_ne_bot hp
   exact ramificationIdx'_eq_ramificationIdx' p q hpS
 
+set_option linter.deprecated.deprecatedTarget false in
 @[deprecated (since := "2026-07-01")] alias ramificationIdx_eq_ramificationIdx' :=
   ramificationIdx'_eq_ramificationIdx
 

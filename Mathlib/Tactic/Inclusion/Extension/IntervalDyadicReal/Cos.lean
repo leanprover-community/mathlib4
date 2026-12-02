@@ -46,8 +46,9 @@ namespace Inclusion
 namespace IntervalDyadicReal
 open Inclusion.IntervalDyadicReal
 
-/-- An enclosure of `cos x` for `|x| ≤ 1` by the first `n` terms of its series and the remainder
-bound of `Real.abs_cos_sub_sum_range_le`, rounded outward to precision `prec`. -/
+/-- An enclosure of `cos x` by the first `n` terms of its Taylor series and the remainder bound of
+`Real.abs_cos_sub_sum_range_le`, rounded outward to precision `prec`. Intended for use when
+`|x| ≤ 1`. -/
 @[expose]
 def cosTaylor (x : Dyadic) (n prec : ℕ) : Interval Dyadic :=
   let X := hypergeomPartialSum (fun _ ↦ -x.toRat.num ^ 2)
@@ -83,12 +84,14 @@ theorem cosDoubling_mem {x : ℝ} {I : Interval Dyadic} {k : ℕ} (hx : Real.cos
   | succ k ih =>
     have h : Real.cos (x / 2 ^ k) = 2 * Real.cos (x / 2 ^ (k + 1)) ^ 2 - 1 := by
       rw [← Real.cos_two_mul]
-      ring_nf
+      congr
+      ring
     exact ih (h ▸ roundOut_mem (sub_mem (mul_mem (ofNat_mem 2) (pow_mem 2 hx)) (ofNat_mem 1)) prec)
 
-/-- The cosine of an interval `I`, which is `[-1, 1]` when `I.abs` is wider than `2π` (tested
-as wider than `7`, so that no enclosure of `π` is needed). Otherwise, `cos I` is computed by halving
-`I.abs = [a, b]` `k` times to a small enough interval so that `cos` is antitone on it.
+/-- The cosine of an interval `I`. As a shortcut, this is `[-1, 1]` when `I.abs` is wider than
+`7 > 2π` (so that no enclosure of `π` is needed); this is only an optimisation. Otherwise,
+`cos I` is computed by halving `I.abs = [a, b]` `k` times to a small enough interval so that `cos`
+is antitone on it.
 The constants are chosen as follows:
 - `k` is chosen so that `b / 2 ^ k ≤ 2 ^ (-⌊√prec⌋)`. Each term of the series is then smaller than
   the previous one by at least `2 * ⌊√prec⌋ + 1` bits (`2 * ⌊√prec⌋` from the square of the
@@ -105,16 +108,16 @@ def cos (I : Interval Dyadic) (prec : ℕ) : Interval Dyadic :=
       let k := Nat.clog 2 ⌈b.toRat⌉₊ + Nat.sqrt prec
       let p := prec + 2 * k + 8
       let taylor (x : Dyadic) := cosTaylor (x >>> k) (p / (2 * Nat.sqrt prec + 1) + 1) p
-      roundOut (cosDoubling k ⟨(taylor b).lb, (taylor a).ub⟩ p) (prec + 1)
+      roundOut (cosDoubling k (Interval.Icc (taylor b).lb (taylor a).ub) p) (prec + 1)
   | _ => Interval.Icc (-1 : Dyadic) 1
 
 @[inclusion_op interval_dyadic_real]
 theorem cos_mem {x : ℝ} {I : Interval Dyadic} (hx : x ∈ I) (prec : ℕ) :
     Real.cos x ∈ cos I prec := by
-  have h1 : Real.cos x ∈ (⟨(-1 : Dyadic), (1 : Dyadic)⟩ : Interval Dyadic) :=
+  have h1 : Real.cos x ∈ (Interval.Icc (-1 : Dyadic) 1 : Interval Dyadic) :=
     (mem_mk_coe _ (-1) 1).2 (by simpa [Dyadic.toReal] using Real.cos_mem_Icc x)
   unfold cos
-  split <;> [skip; exact h1]
+  split
   next a b hJ =>
     split
     · exact h1
@@ -129,13 +132,14 @@ theorem cos_mem {x : ℝ} {I : Interval Dyadic} (hx : x ∈ I) (prec : ℕ) :
         exact_mod_cast Nat.ceil_le.mp ((Nat.clog_le_iff_le_pow one_lt_two).mp le_self_add)
       rw [Dyadic.toReal_shiftRight_nat, Dyadic.toReal_shiftRight_nat]
       exact ⟨by positivity, by gcongr, by gcongr, div_le_one_of_le₀ hb (by positivity)⟩
-    have hy : Real.cos (|x| / 2 ^ k) ∈ (⟨(taylor b).lb, (taylor a).ub⟩ : Interval Dyadic) := by
+    have hy : Real.cos (|x| / 2 ^ k) ∈ Interval.Icc (taylor b).lb (taylor a).ub := by
       have htb : Real.cos (b >>> k).toReal ∈ taylor b := cosTaylor_mem (by grind) _ _
       have hta : Real.cos (a >>> k).toReal ∈ taylor a := cosTaylor_mem (by grind) _ _
       refine Interval.mem_Icc_of_le htb ?_ ?_ hta <;>
         apply Real.cos_le_cos_of_nonneg_of_le_pi <;> linarith [Real.two_le_pi]
     rw [← Real.cos_abs]
     exact roundOut_mem (cosDoubling_mem hy _) _
+  · exact h1
 
 end IntervalDyadicReal
 
