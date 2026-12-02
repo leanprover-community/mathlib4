@@ -355,6 +355,8 @@ def unusedTacticLinter : Linter where run := withSetOptionIn fun stx => do
     | return
   let (_, map) ←
     (getTactics (allowedUnusedTacticsInsideExt.getState env) tactics convs stx).run {}
+  -- If the command contains no tactic, there is nothing to lint.
+  if map.isEmpty then return
   let trees ← getInfoTrees
   let exceptions := allowedUnusedTacticExt.getState env
   let map := eraseUsedTactics exceptions trees tactics convs map
