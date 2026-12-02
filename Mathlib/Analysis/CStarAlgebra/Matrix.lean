@@ -368,34 +368,6 @@ lemma l2_opNorm_le_sqrt_card_mul_norm (A : Matrix m n 𝕜) :
       √(Fintype.card m * Fintype.card n) * (open scoped Norms.Elementwise in ‖A‖) := by
   simpa using NNReal.coe_le_coe.mpr (l2_opNNNorm_le_sqrt_card_mul_nnNorm A)
 
-/-- The Frobenius norm is bounded by a multiple of the $\ell^2$ operator norm. -/
-lemma frobenius_nnNorm_le_sqrt_card_right_mul_l2_opNNNorm (A : Matrix m n 𝕜) :
-    (open scoped Norms.Frobenius in ‖A‖₊) ≤
-      .sqrt (Fintype.card n) * (open scoped Norms.L2Operator in ‖A‖₊) := by
-  rw [frobenius_nnNorm_le_iff, mul_pow, NNReal.sq_sqrt, @Finset.sum_comm _ _ m, ← nsmul_eq_mul]
-  refine Finset.sum_le_card_nsmul _ _ _ fun j _ => ?_
-  simpa [PiLp.nnNorm_eq_of_L2, NNReal.sqrt_le_iff_le_sq] using
-    A.l2_opNNNorm_mulVec (PiLp.single 2 j 1)
-
-/-- The Frobenius norm is bounded by a multiple of the $\ell^2$ operator norm. -/
-lemma frobenius_norm_le_sqrt_card_right_mul_l2_opNorm (A : Matrix m n 𝕜) :
-    (open scoped Norms.Frobenius in ‖A‖) ≤
-      √(Fintype.card n) * (open scoped Norms.L2Operator in ‖A‖) := by
-  simpa using NNReal.coe_le_coe.mpr (frobenius_nnNorm_le_sqrt_card_right_mul_l2_opNNNorm A)
-
-/-- The Frobenius norm is bounded by a multiple of the $\ell^2$ operator norm. -/
-lemma frobenius_nnNorm_le_sqrt_card_left_mul_l2_opNNNorm (A : Matrix m n 𝕜) :
-    (open scoped Norms.Frobenius in ‖A‖₊) ≤
-      .sqrt (Fintype.card m) * (open scoped Norms.L2Operator in ‖A‖₊) := by
-  classical
-  simpa [l2_opNNNorm_conjTranspose] using frobenius_nnNorm_le_sqrt_card_right_mul_l2_opNNNorm Aᴴ
-
-/-- The Frobenius norm is bounded by a multiple of the $\ell^2$ operator norm. -/
-lemma frobenius_norm_le_sqrt_card_left_mul_l2_opNorm (A : Matrix m n 𝕜) :
-    (open scoped Norms.Frobenius in ‖A‖) ≤
-      √(Fintype.card m) * (open scoped Norms.L2Operator in ‖A‖) := by
-  simpa using NNReal.coe_le_coe.mpr (frobenius_nnNorm_le_sqrt_card_left_mul_l2_opNNNorm A)
-
 /-- The eigenvalues of a Hermitian matrix are bounded by its $\ell^2$ operator norm. -/
 lemma IsHermitian.nnNorm_eigenvalues_le_l2_opNNNorm
     {A : Matrix n n 𝕜} (hA : A.IsHermitian) (i : n) :
