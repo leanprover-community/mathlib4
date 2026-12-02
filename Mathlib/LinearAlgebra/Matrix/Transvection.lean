@@ -354,6 +354,26 @@ noncomputable def listTransvecRow : List (Matrix (Fin r ⊕ Unit) (Fin r ⊕ Uni
     transvection (inr unit) (inl i) <|
       -M (inr unit) (inl i) * (M (inr unit) (inr unit))⁻¹ʳ
 
+/-- The transvections of `listTransvecCol M`, as a list of `TransvectionStruct`. -/
+noncomputable def listTransvecStructCol : List (TransvectionStruct (Fin r ⊕ Unit) R) :=
+  List.ofFn fun i : Fin r ↦
+    ⟨inl i, inr unit, by simp, -M (inl i) (inr unit) * (M (inr unit) (inr unit))⁻¹ʳ⟩
+
+/-- The transvections of `listTransvecRow M`, as a list of `TransvectionStruct`. -/
+noncomputable def listTransvecStructRow : List (TransvectionStruct (Fin r ⊕ Unit) R) :=
+  List.ofFn fun i : Fin r ↦
+    ⟨inr unit, inl i, by simp, -M (inr unit) (inl i) * (M (inr unit) (inr unit))⁻¹ʳ⟩
+
+@[simp]
+theorem map_toMatrix_listTransvecStructCol :
+    (listTransvecStructCol M).map toMatrix = listTransvecCol M := by
+  simp [listTransvecStructCol, listTransvecCol, Function.comp_def]
+
+@[simp]
+theorem map_toMatrix_listTransvecStructRow :
+    (listTransvecStructRow M).map toMatrix = listTransvecRow M := by
+  simp [listTransvecStructRow, listTransvecRow, Function.comp_def]
+
 @[simp]
 theorem length_listTransvecCol : (listTransvecCol M).length = r := by simp [listTransvecCol]
 
@@ -555,33 +575,12 @@ theorem listTransvecCol_mul_mul_listTransvecRow_last_diag :
   rw [this, mul_listTransvecRow_last_col, listTransvecCol_mul_last_row]
 
 /-- There exist two lists of `TransvectionStruct` such that multiplying by them on the left and
-on the right makes a matrix block-diagonal without changing its last diagonal coefficient, when
-this coefficient is a unit. -/
-theorem exists_isTwoBlockDiagonal_and_last_eq_of_isUnit (hM : IsUnit (M (inr unit) (inr unit))) :
-    ∃ L L' : List (TransvectionStruct (Fin r ⊕ Unit) R),
-      IsTwoBlockDiagonal ((L.map toMatrix).prod * M * (L'.map toMatrix).prod) ∧
-        ((L.map toMatrix).prod * M * (L'.map toMatrix).prod) (inr unit) (inr unit) =
-          M (inr unit) (inr unit) := by
-  let L : List (TransvectionStruct (Fin r ⊕ Unit) R) :=
-    List.ofFn fun i : Fin r =>
-      ⟨inl i, inr unit, by simp, -M (inl i) (inr unit) * (M (inr unit) (inr unit))⁻¹ʳ⟩
-  let L' : List (TransvectionStruct (Fin r ⊕ Unit) R) :=
-    List.ofFn fun i : Fin r =>
-      ⟨inr unit, inl i, by simp, -M (inr unit) (inl i) * (M (inr unit) (inr unit))⁻¹ʳ⟩
-  refine ⟨L, L', ?_⟩
-  have A : L.map toMatrix = listTransvecCol M := by simp [L, listTransvecCol, Function.comp_def]
-  have B : L'.map toMatrix = listTransvecRow M := by simp [L', listTransvecRow, Function.comp_def]
-  rw [A, B]
-  exact ⟨isTwoBlockDiagonal_listTransvecCol_mul_mul_listTransvecRow M hM,
-    listTransvecCol_mul_mul_listTransvecRow_last_diag M⟩
-
-/-- There exist two lists of `TransvectionStruct` such that multiplying by them on the left and
 on the right makes a matrix block-diagonal, when the last coefficient is a unit. -/
 theorem exists_isTwoBlockDiagonal_of_isUnit (hM : IsUnit (M (inr unit) (inr unit))) :
     ∃ L L' : List (TransvectionStruct (Fin r ⊕ Unit) R),
       IsTwoBlockDiagonal ((L.map toMatrix).prod * M * (L'.map toMatrix).prod) :=
-  let ⟨L, L', h, _⟩ := exists_isTwoBlockDiagonal_and_last_eq_of_isUnit M hM
-  ⟨L, L', h⟩
+  ⟨listTransvecStructCol M, listTransvecStructRow M, by
+    simpa using isTwoBlockDiagonal_listTransvecCol_mul_mul_listTransvecRow M hM⟩
 
 variable {n p} [Fintype n] [Fintype p]
 
