@@ -393,12 +393,11 @@ theorem coe_smul [SMul M G] (n : M) (f : α → G) : ↑(n • f) = n • (f : G
 @[to_additive (attr := simp, norm_cast)]
 theorem coe_pow [Pow G M] (f : α → G) (n : M) : ↑(f ^ n) = (f : Germ l G) ^ n :=
   rfl
+attribute [nolint nameComponents] coe_nsmul
 
 @[to_additive (attr := simp, norm_cast, to_additive) const_smul]
 theorem const_pow [Pow G M] (a : G) (n : M) : (↑(a ^ n) : Germ l G) = (↑a : Germ l G) ^ n :=
   rfl
-
-attribute [nolint nameComponents] coe_nsmul const_nsmul
 
 @[deprecated (since := "2026-11-16")] alias const_nsmul := const_smul
 

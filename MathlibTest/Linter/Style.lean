@@ -499,8 +499,11 @@ public lemma bar_npow : (1 : ℤ) + 2 = 3 := rfl
 public lemma foo_zpow : True := trivial
 public lemma bar_zpow : (2 : ℕ) + 1 = 3 := by simp
 
+@[deprecated bar_zsmul (since := "2026-12-02")]
+public lemma bar_zsmul_two' : True := trivial
+
 /--
-error: -- Found 9 errors in 19 declarations (plus 0 automatically generated ones) in the current file with 15 linters
+error: -- Found 9 errors in 20 declarations (plus 0 automatically generated ones) in the current file with 15 linters
 
 /- The `nameComponents` linter reports:
 FOUND lemmas with misleading name components.
