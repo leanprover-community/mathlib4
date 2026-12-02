@@ -41,7 +41,8 @@ This file shows that, for this structure, if `f` satisfies a certain condition
   structure, and deduce that `φ : M' → N` is `C^n` if and only if `φ ∘ f` is.
 * Conversely, show that if `f` is a `C^n` local diffeomorphism for some `C^n` manifold structure
   on `M'`, then `ContMDiffTransitions I n f` holds.
-* Show that the maximal atlas of `hf.chartedSpaceOfRightInverse hg` does not depend on `g`.
+* Show that the maximal atlas of `hf.chartedSpaceOfRightInverse hg` does not depend on the choice
+  `g` of right inverse.
 
 ## Tags
 
@@ -61,13 +62,13 @@ variable {M : Type*} [TopologicalSpace M]
   {f : M → M'} (hf : IsLocalHomeomorph f)
   {g : M' → M} (hg : Function.RightInverse g f)
 
-/-! ### The ContMDiffTransitions condition -/
+/-! ### The `ContMDiffTransitions` condition -/
 
 variable (I n f) in
-/-- If `x` and `y` belong to the same fiber of `f`, then there is a map `σ` sending `x` to `y`,
-`C^n` at `x`, and such that `f ∘ σ = f` near `x`.
+/-- If `x` and `y` belong to the same fiber of `f : M → M'`, there is a map `σ` sending `x` to `y`,
+which is `C^n` at `x`, and such that `f ∘ σ = f` near `x`.
 
-For convenience `σ` is a globally defined map of type `σ : M → M`. Only its germ at `x` matters,
+For convenience, `σ` is a globally defined map of type `σ : M → M`. Only its germ at `x` matters,
 so one could equivalently ask for `σ : Filter.Germ (𝓝 x) M`. -/
 @[expose]
 def ContMDiffTransitions : Prop :=
@@ -84,6 +85,9 @@ lemma contMDiffOn_localInverseAt_symm_trans (h : ContMDiffTransitions I n f) (x 
   have hτ {z : M} (hz : z ∈ τ.source) : f (τ z) = f z := by
     simpa [τ] using hf.apply_localInverseAt_of_mem (by simpa using hz.2)
   intro z hz
+  -- Let `τ` be a transition map between `x : M` and `y`.
+  -- At each `z ∈ τ.source`, the hypothesis `h` exhibits a `C^n` map `σ` near `z` mapping `f (τ z)`
+  -- to `f z`. We show that `σ` and `τ` coincide near `x`.
   obtain ⟨σ, hσz, hσ, hfσ⟩ := h (hτ hz).symm
   refine (hσ.congr_of_eventuallyEq ?_).contMDiffWithinAt
   have ht : (hf.localInverseAt y).target ∈ 𝓝 (σ z) :=
@@ -94,8 +98,9 @@ lemma contMDiffOn_localInverseAt_symm_trans (h : ContMDiffTransitions I n f) (x 
 
 /-! ### Manifold structure -/
 
-/-- If `M` is a `C^n` manifold and `ContMDiffTransitions I n f` holds, then `M'` is a `C^n`
-manifold for the charts `hf.chartedSpaceOfRightInverse hg` pushed forward from `M`. -/
+/-- If `M` is a `C^n` manifold, `f` is a local homeomorphism and `ContMDiffTransitions I n f` holds,
+`M'` is a `C^n` manifold for the charts `hf.chartedSpaceOfRightInverse hg` pushed forward from `M`.
+-/
 theorem isManifold_of_rightInverse [IsManifold I n M]
     (h : ContMDiffTransitions I n f) :
     letI : ChartedSpace H M' := hf.chartedSpaceOfRightInverse hg
