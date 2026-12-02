@@ -501,7 +501,7 @@ def _root_.Subtype.orderIso {p q : α → Prop} (h : ∀ a, p a ↔ q a) :
     __ := Subtype.orderEmbedding (h · |>.mp) }
 
 @[simp]
-theorem _root_.Subtype.orderIso_symm {p q : α → Prop} (h : ∀ a, p a ↔ q a) :
+theorem _root_.Subtype.symm_orderIso {p q : α → Prop} (h : ∀ a, p a ↔ q a) :
     (Subtype.orderIso h).symm = Subtype.orderIso (h · |>.symm) := rfl
 
 /-- There is a unique monotone map from a subsingleton to itself. -/
