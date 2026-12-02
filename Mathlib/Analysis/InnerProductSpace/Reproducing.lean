@@ -30,8 +30,8 @@ positive semidefinite matrices.
 ## Main results
 
 - `RKHS.kerFun_dense`: the kernel functions are dense in the Hilbert space.
-- `RKHS.hasSum_rankOne_apply`: the kernel is the (pointwise) sum of the rank-one operators
-  `rankOne 𝕜 (b i x) (b i y)` over any Hilbert basis `b`.
+- `RKHS.hasSum_outerKernel_apply`: the kernel is the (pointwise) sum of the outer kernels
+  `outerKernel 𝕜 (b i)` over any Hilbert basis `b`.
 - `RKHS.mem_topologicalClosure_span_kerFun`: the representer theorem -- a regularized minimizer
     lies in the closed span of the kernel sections at the data points.
 - `RKHS.posSemidef_kernel`: The kernel is positive semidefinite.
@@ -276,16 +276,6 @@ theorem kerFun_dense : topologicalClosure (span 𝕜 {kerFun H x v | (x) (v)}) =
   simp only [← kerFun_inner, coe_zero, Pi.zero_apply, inner_zero_right]
   refine inner_right_of_mem_orthogonal (subset_closure ?_) fin
   simp [mem_span_of_mem]
-
-variable {H} in
-/-- For any Hilbert basis `b` of the RKHS `H`, the reproducing kernel applied to a vector `v` is
-equal to the sum of the rank-one operators `rankOne 𝕜 (b i x) (b i y)` applied to `v`, i.e.
-`K x y v = ∑ ⟪b i y, v⟫ • b i x`.
-
-The sum converges only pointwise in general, not in operator norm. -/
-theorem hasSum_rankOne_apply {ι : Type*} (b : HilbertBasis ι 𝕜 H) (x y : X) (v : V) :
-    HasSum (fun i ↦ rankOne 𝕜 (b i x) (b i y) v) (kernel H x y v) := by
-  simpa [HilbertBasis.repr_apply_apply] using (b.hasSum_repr (kerFun H y v)).mapL (eval H x)
 
 variable {H} in
 /-- An element of `H` orthogonal to the kernel sections `kerFun H (x i) v` at the data points
@@ -630,6 +620,15 @@ variable (𝕜) in
 lemma inner_outerKernel (f : X → V) (x y : X) (u v : V) :
     ⟪u, outerKernel 𝕜 f x y v⟫_𝕜 = conj ⟪v, f y⟫_𝕜 * ⟪u, f x⟫_𝕜 := by
   simp [inner_smul_right]
+
+/-- For any Hilbert basis `b` of the RKHS `H`, the reproducing kernel applied to a vector `v` is
+equal to the sum of the outer kernels `outerKernel 𝕜 (b i)` of the basis elements applied to `v`,
+i.e. `kernel H x y v = ∑ i, ⟪b i y, v⟫ • b i x`.
+
+The sum converges only pointwise in general, not in operator norm. -/
+theorem hasSum_outerKernel_apply {ι : Type*} (b : HilbertBasis ι 𝕜 H) (x y : X) (v : V) :
+    HasSum (fun i ↦ outerKernel 𝕜 (b i) x y v) (kernel H x y v) := by
+  simpa [HilbertBasis.repr_apply_apply] using (b.hasSum_repr (kerFun H y v)).mapL (eval H x)
 
 variable (𝕜) in
 lemma posSemidef_outerKernel (f : X → V) : (outerKernel 𝕜 f).PosSemidef := by
