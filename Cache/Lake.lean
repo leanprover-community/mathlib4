@@ -85,11 +85,28 @@ def manifestRev? (manifestFile : FilePath := "lake-manifest.json") : IO (Option 
         return some rev
   return none
 
+/-- Whether `s` is a full commit SHA in lower case. Only such a value goes into a URL or a local
+path. -/
+def isCommitSha (s : String) : Bool :=
+  s.length == 40 && s.all fun c => c.isDigit || ('a' ≤ c && c ≤ 'f')
+
+/-- Resolves the git ref `ref` to the full SHA of a commit in the mathlib checkout of `CacheM`.
+Throws when `ref` names no commit. -/
+def resolveCommit (ref : String) : CacheM String := do
+  let out ← IO.Process.output {
+    cmd := "git"
+    args := #["rev-parse", "--verify", "--quiet", "--end-of-options", ref ++ "^{commit}"]
+    cwd := (← read).mathlibDepPath }
+  let sha := out.stdout.trimAscii.toString
+  unless out.exitCode == 0 && isCommitSha sha do
+    throw <| IO.userError s!"'{ref}' names no commit of the mathlib checkout."
+  return sha
+
 /--
 Resolves the target. The mathlib commit is:
 
-* `scope?` when it is a full commit SHA;
-* `scope?` resolved by git in the mathlib checkout of `CacheM`, for any other ref;
+* `scope?` when it is a full commit SHA in lower case;
+* `scope?` resolved by git to a commit of the mathlib checkout of `CacheM`, for any other ref;
 * without `scope?`, the revision that the manifest of the workspace in the current directory pins
   (`manifestRev?`), so a project that requires mathlib needs no Git repository;
 * otherwise, the `HEAD` commit of the mathlib checkout.
@@ -99,12 +116,18 @@ names the toolchain that builds with the outputs.
 -/
 def resolveTarget (scope? : Option String) : CacheM Target := do
   let rev ← match scope? with
-    | some ref => if GitRev.isFullSha1 ref then pure ref else resolveGitRef ref
+    | some ref => if isCommitSha ref then pure ref else resolveCommit ref
     | none => do
       match ← manifestRev? with
-      | some rev => pure rev
-      | none => resolveGitRef "HEAD"
-  let toolchain ← IO.FS.readFile "lean-toolchain"
+      | some rev =>
+        unless isCommitSha rev do
+          throw <| IO.userError s!"lake-manifest.json pins mathlib at '{rev}', which is not a \
+            full commit SHA."
+        pure rev
+      | none => resolveCommit "HEAD"
+  let toolchain ← try IO.FS.readFile "lean-toolchain" catch _ =>
+    throw <| IO.userError "`--lake` needs the file lean-toolchain in the current directory.\n\
+      Note: run the command in the root directory of the workspace."
   return { rev, slug := toolchainSlug toolchain }
 
 /-- Runs a Lake logging action, and throws if it fails. -/
@@ -131,6 +154,10 @@ def packageRevs (commit : String) : CacheM (Array (String × String)) := do
     match entry.src with
     | .git (rev := rev) .. => some (entry.prettyName, rev)
     | .path .. => none
+  for (name, rev) in deps do
+    unless isCommitSha rev do
+      throw <| IO.userError s!"mathlib's lake-manifest.json pins {name} at '{rev}', which is \
+        not a full commit SHA."
   return #[(mathlibName, commit)] ++ deps
 
 /--
@@ -145,7 +172,7 @@ mathlib's manifest, which gives its revision (`packageRevs`).
 -/
 def put (stagingDir : FilePath) (target : Target) : CacheM Unit := do
   let some root := normalizeBaseURL (← IO.getEnv "MATHLIB_LAKE_CACHE_PUT_URL")
-    | throw <| IO.userError "cache lake put needs MATHLIB_LAKE_CACHE_PUT_URL"
+    | throw <| IO.userError "`cache put --lake` needs MATHLIB_LAKE_CACHE_PUT_URL."
   discard (IO.ofExcept (s3EndpointSplit root))
   let signArgs := s3CurlArgs (← getS3Auth) (← getS3Region)
   discard <| validateCurl (upload := true)
@@ -163,10 +190,15 @@ def put (stagingDir : FilePath) (target : Target) : CacheM Unit := do
     let scope := artifactScope name target.slug
     let map ← runLogger (CacheMap.load (dir / stagedOutputsFile) (platformIndependent := true))
     let descrs ← runLogger map.collectOutputDescrs
+    -- An uploaded artifact is never overwritten, and Lake rejects a download whose content does
+    -- not match its hash. So a wrong upload would fail every later `get` that needs it.
     let uploads ← descrs.mapM fun descr => do
       let file := dir / descr.relPath
       unless ← file.pathExists do
         throw <| IO.userError s!"{file}: the staged artifact is missing"
+      unless Hash.ofByteArray (← IO.FS.readBinFile file) == descr.hash do
+        throw <| IO.userError s!"{file}: the content of the staged artifact does not match \
+          its hash {descr.hash.hex}"
       return (file, artifactURL root scope descr)
     putFilesViaCurl s!"{root}/artifacts/{scope}" uploads config (overwrite := false)
       (signArgs ++ #["-H", s!"Content-Type: {CacheService.artifactContentType}"])
@@ -176,19 +208,27 @@ def put (stagingDir : FilePath) (target : Target) : CacheM Unit := do
       #[(dir / stagedOutputsFile, revisionURL root scope revs[name]!)] config (overwrite := true)
       (signArgs ++ #["-H", s!"Content-Type: {CacheService.mapContentType}"])
 
-/-- The build directory of each dependency in the manifest of the workspace in the current
-directory, by package name. The directory is the default `.lake/build` of the package, which every
-package of mathlib's workspace uses. -/
-def dependencyBuildDirs : IO (Std.HashMap String FilePath) := do
+/-- A Git dependency in the manifest of the workspace in the current directory: the revision that
+the manifest pins and the build directory of the package. -/
+structure WorkspaceDep where
+  rev : String
+  buildDir : FilePath
+
+/-- The dependencies in the manifest of the workspace in the current directory, by package name:
+the Git dependencies with their revision and build directory, and `none` for a path dependency,
+which is a directory that the user manages. The build directory is the default `.lake/build`,
+which every package of mathlib's workspace uses. -/
+def workspaceDeps : IO (Std.HashMap String (Option WorkspaceDep)) := do
   let some manifest ← Lake.Manifest.load? "lake-manifest.json"
     | return {}
   let pkgsDir := manifest.packagesDir?.getD defaultPackagesDir
-  return manifest.packages.foldl (init := {}) fun dirs entry =>
-    let pkgDir := match entry.src with
-      | .git (subDir? := some subDir) .. => pkgsDir / entry.dirName / subDir
-      | .git .. => pkgsDir / entry.dirName
-      | .path dir _ => dir
-    dirs.insert entry.dirName (pkgDir / defaultBuildDir)
+  return manifest.packages.foldl (init := {}) fun deps entry =>
+    deps.insert entry.dirName <| match entry.src with
+      | .git (rev := rev) (subDir? := subDir?) .. =>
+        let pkgDir := pkgsDir / entry.dirName
+        let pkgDir := match subDir? with | some subDir => pkgDir / subDir | none => pkgDir
+        some { rev, buildDir := pkgDir / defaultBuildDir }
+      | .path .. => none
 
 /--
 Downloads the revision file and the artifacts of every package into Lake's cache for the
@@ -200,12 +240,17 @@ The download root is `MATHLIB_LAKE_CACHE_GET_URL`, `defaultGetURL` when it is em
 `get` downloads the packages of `packageRevs`. Lake keeps the local copy of a revision file at
 `revisions/<name>/<mathlib-commit>/<package-revision>.jsonl` in its cache. A missing revision file
 of mathlib is an error. A missing revision file of a dependency is a warning, and that dependency
-builds from source. With `force := true`, `get` downloads the revision
-files and the artifacts again, also when Lake's cache holds them.
+builds from source. With `force := true`, `get` downloads the revision files and the artifacts
+again, also when Lake's cache holds them.
+
+When the workspace pins a package of mathlib's manifest at another revision, or takes it from a
+local directory, Lake builds that package and the packages that import it from source, and `get`
+warns.
 
 Lake can download the build archive of a dependency from Reservoir or from a GitHub release when
-the dependency has no build directory. `get` creates the build directory of every package of
-mathlib's workspace, so Lake builds these packages only from Lake's cache and from source.
+the dependency has no build directory. After it finds mathlib's revision file, `get` creates the
+build directory of every Git package of mathlib's workspace, so Lake builds these packages only
+from Lake's cache and from source. It does not create directories in path dependencies.
 -/
 def get (target : Target) (force := false) : CacheM Unit := do
   let root := (normalizeBaseURL (← IO.getEnv "MATHLIB_LAKE_CACHE_GET_URL")).getD defaultGetURL
@@ -215,21 +260,36 @@ def get (target : Target) (force := false) : CacheM Unit := do
         Hint: run `lake exe cache get --lake`."
   let cache : Lake.Cache := ⟨cacheDir⟩
   let service := CacheService.downloadService s!"{root}/artifacts" s!"{root}/revisions"
-  let buildDirs ← dependencyBuildDirs
-  for (name, rev) in ← packageRevs target.rev do
-    if let some dir := buildDirs[name]? then
-      IO.FS.createDirAll dir
+  let deps ← workspaceDeps
+  let pkgs ← packageRevs target.rev
+  for (name, rev) in pkgs do
+    match deps[name]? with
+    | some (some dep) =>
+      unless dep.rev == rev || name == mathlibName do
+        IO.eprintln s!"Warning: the workspace pins {name} at {dep.rev}, and mathlib's manifest \
+          pins it at {rev}. Lake builds {name} and the packages that import it from source."
+    | some none =>
+      IO.eprintln s!"Warning: the workspace takes {name} from a local directory. Lake builds \
+        {name} and the packages that import it from source."
+    | none => pure ()
+  for (name, rev) in pkgs do
     let artScope := CacheServiceScope.ofString (artifactScope name target.slug)
     let revScope := CacheServiceScope.ofString (revisionScope name target.slug target.rev)
-    let some map ← runLogger <|
+    let map? ← runLogger <|
         service.downloadRevisionOutputs? rev cache s!"{name}/{target.rev}" revScope (force := force)
-      | if name == mathlibName then
-          throw <| IO.userError s!"the Lake cache has no outputs of {name} for \
-            commit {target.rev}"
-        else
-          IO.eprintln s!"Warning: the Lake cache has no outputs of {name} for commit \
-            {target.rev}; {name} builds from source"
-          continue
+    if map?.isNone && name == mathlibName then
+      throw <| IO.userError s!"The Lake cache has no outputs of mathlib for commit {target.rev} \
+        and toolchain {target.slug}.\n\
+        Note: the Lake cache holds the master commits that mathlib CI publishes, for the \
+        toolchain that mathlib pins.\n\
+        Hint: for another commit, run `lake exe cache get` without `--lake`."
+    -- `pkgs` starts with mathlib, so no directory exists before mathlib's revision file is found.
+    if let some (some dep) := deps[name]? then
+      IO.FS.createDirAll dep.buildDir
+    let some map := map?
+      | IO.eprintln s!"Warning: the Lake cache has no outputs of {name} for commit \
+          {target.rev}; {name} builds from source."
+        continue
     cache.writeMap name map (remoteScope? := some artScope)
     runLogger (do service.downloadArtifacts (← map.collectOutputDescrs) cache artScope force)
 
@@ -262,20 +322,24 @@ def main (args options : List String) : CacheM Unit := do
     unless o == "--lake" || o.startsWith "--scope=" || o.startsWith "--staging-dir=" do
       fail s!"The option '{o}' does not work with `--lake`.\n\
         Note: `--lake` accepts `--scope=REF` and `--staging-dir=DIR`."
-  let target ← resolveTarget (← Cli.parseNamedOpt "scope" options)
-  match args with
-  | ["get"] => get target
-  | ["get!"] => get target (force := true)
-  | ["put"] =>
-    let some dir ← Cli.parseNamedOpt "staging-dir" options
-      | fail "`cache put --lake` needs `--staging-dir=DIR`."
-    put dir target
-  | "get" :: _ | "get!" :: _ =>
-    fail "`cache get --lake` takes no module or file arguments.\n\
-      Note: `--lake` downloads the outputs of every package of mathlib's workspace."
-  | cmd :: _ =>
-    fail s!"The command '{cmd}' does not work with `--lake`.\n\
-      Note: `--lake` works with {", ".intercalate lakeCommands}."
-  | [] => fail "`--lake` needs a command."
+  let run : Target → CacheM Unit ← match args with
+    | ["get"] => pure (get ·)
+    | ["get!"] => pure (get · (force := true))
+    | ["put"] =>
+      let some dir ← Cli.parseNamedOpt "staging-dir" options
+        | fail "`cache put --lake` needs `--staging-dir=DIR`."
+      pure (put dir ·)
+    | "get" :: _ | "get!" :: _ =>
+      fail "`cache get --lake` takes no module or file arguments.\n\
+        Note: `--lake` downloads the outputs of every package of mathlib's workspace."
+    | cmd :: _ =>
+      fail s!"The command '{cmd}' does not work with `--lake`.\n\
+        Note: `--lake` works with {", ".intercalate lakeCommands}."
+    | [] => fail "`--lake` needs a command."
+  try
+    run (← resolveTarget (← Cli.parseNamedOpt "scope" options))
+  catch e =>
+    IO.eprintln e
+    IO.Process.exit 1
 
 end Cache.LakeCache

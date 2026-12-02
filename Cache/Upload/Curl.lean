@@ -35,12 +35,17 @@ failures without the argument list (`showArgsOnError := false`).
 def uploadPutArgs (signArgs : Array String) (overwrite : Bool) : Array String :=
   if overwrite then signArgs else signArgs ++ #["-H", "If-None-Match: *"]
 
+/-- A value of a curl config file, in double quotes, so that it may contain spaces. -/
+def curlConfigQuote (value : String) : String :=
+  "\"" ++ (value.replace "\\" "\\\\" |>.replace "\"" "\\\"") ++ "\""
+
 /-- Formats the curl config file that lists the uploads: each pair is a local
 file and the URL it goes to. The response body goes to the null device: stdout
 must carry only the per-transfer JSON reports that `monitorCurl` parses. -/
 def mkPutConfigContent (uploads : Array (FilePath × String)) : String :=
   let l := uploads.toList.map fun (file, url) =>
-    s!"-T {file.toString}\nurl = {url}\n-o {IO.nullDevice}"
+    s!"-T {curlConfigQuote file.toString}\nurl = {curlConfigQuote url}\n\
+      -o {curlConfigQuote IO.nullDevice}"
   "\n".intercalate l
 
 /-- Upload each local file to its URL with curl, and exit with code 1 if any

@@ -998,6 +998,34 @@ def test_manifestRev : IO Unit := do
   finally
     IO.FS.removeDirAll dir
 
+/-- `resolveCommit` turns a ref of a real checkout into a full commit SHA, and rejects a ref that
+names no commit, such as an option of `git rev-parse` or an empty ref. -/
+def test_resolveCommit : IO Unit := do
+  IO.println "resolveCommit (local git run):"
+  if (← getEnvNonEmpty "GIT_DIR").isSome || (← getEnvNonEmpty "GIT_WORK_TREE").isSome then
+    IO.println "  skipped: Git directory overrides are set"
+    return
+  let dir ← IO.FS.createTempDir
+  try
+    discard <| IO.runCmd "git" #["init", "--quiet", "--template=", dir.toString]
+    let git (args : Array String) : IO String := do
+      let out ← IO.Process.output { cmd := "git", args, cwd := dir }
+      return out.stdout.trimAscii.copy
+    discard <| git #["-c", "user.name=cache-test", "-c", "user.email=cache-test@example.invalid",
+      "-c", "commit.gpgsign=false", "commit", "--quiet", "--allow-empty", "--no-verify", "-m", "t"]
+    let head ← git #["rev-parse", "HEAD"]
+    let ctx : Cache.IO.CacheM.Context := { mathlibDepPath := dir, srcSearchPath := [] }
+    let resolve (ref : String) : IO (Option String) := do
+      try return some (← ReaderT.run (Cache.LakeCache.resolveCommit ref) ctx)
+      catch _ => return none
+    assertTrue "HEAD resolves to the commit" ((← resolve "HEAD") == some head)
+    assertTrue "a short SHA resolves to the full SHA"
+      ((← resolve (head.take 10).copy) == some head)
+    for bad in ["--show-toplevel", "", "no-such-branch"] do
+      assertTrue s!"'{bad}' fails" ((← resolve bad) == none)
+  finally
+    IO.FS.removeDirAll dir
+
 /-- `isKnownOpt` is the gatekeeper that decides whether a `--`-prefixed token
 in the command line is a recognized option or a typo. Unknown options error
 out with a help message rather than being silently ignored — important so a
@@ -1272,17 +1300,30 @@ def test_classifyDownload : IO Unit := do
   assertTrue "no status fails"
     (classifyDownload none 0 matches .failed)
 
-/-- The put config discards every response body: stdout must carry only the
-per-transfer JSON reports (`--write-out '%{json}'`) that `monitorCurl`
-parses. -/
+/-- curl runs the put config: it uploads a file whose path holds a space and a double quote, to
+the URL the config names, and prints nothing but its own report. -/
 def test_mkPutConfigContent : IO Unit := do
-  IO.println "mkPutConfigContent:"
-  let cfg := mkPutConfigContent
-    #[("/tmp/00000000deadbeef.ltar", "https://example.invalid/a/00000000deadbeef.art")]
-  assertTrue "uploads the file" ((cfg.splitOn "-T /tmp/00000000deadbeef.ltar").length == 2)
-  assertTrue "addresses the given URL"
-    ((cfg.splitOn "url = https://example.invalid/a/00000000deadbeef.art").length == 2)
-  assertTrue "discards the response body" ((cfg.splitOn s!"-o {IO.nullDevice}").length == 2)
+  IO.println "mkPutConfigContent (local curl run):"
+  let curl ← Cache.IO.getCurl
+  let dir ← IO.FS.createTempDir
+  try
+    let srcDir := dir / (if System.Platform.isWindows then "a b" else "a b\"c")
+    IO.FS.createDirAll srcDir
+    let src := srcDir / "00000000deadbeef.ltar"
+    IO.FS.writeFile src "artifact"
+    let dest := dir / "dest.art"
+    let destSlashed := dest.toString.replace "\\" "/"
+    let url := if System.Platform.isWindows then s!"file:///{destSlashed}" else s!"file://{dest}"
+    let config := dir / "put.cfg"
+    IO.FS.writeFile config (mkPutConfigContent #[(src, url)])
+    let res ← IO.Process.output
+      { cmd := curl, args := #["--silent", "--config", config.toString] }
+    assertTrue s!"curl succeeds (exit {res.exitCode}: {res.stderr.trimAscii})" (res.exitCode == 0)
+    assertTrue "the file arrives at the URL"
+      ((← dest.pathExists) && (← IO.FS.readFile dest) == "artifact")
+    assertTrue "stdout carries no response body" res.stdout.isEmpty
+  finally
+    IO.FS.removeDirAll dir
 
 /-- `classifyUpload`: a clean 200/201 delivers, a 409/412 skips for a
 non-overwrite put, and every other answer — a 404 included — is a failure. -/
@@ -1975,6 +2016,7 @@ def runAll : IO Unit := do
   test_parseEnvFlag
   test_isKnownOpt
   test_manifestRev
+  test_resolveCommit
   test_parseNamedOpt
   test_parseFlagOpt
   test_curlFollowRedirectArgs
