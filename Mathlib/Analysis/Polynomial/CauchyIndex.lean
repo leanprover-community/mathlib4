@@ -399,6 +399,32 @@ theorem cauchyIndex_div_algebraMap [IsStrictOrderedRing K] {g : K[X]} {s : SignT
   rw [Finset.mem_filter] at hx
   rw [jump_div_algebraMap (hgx hx.2), hg x hx.2]
 
+/-! ### The Cauchy index of a rational function and of its inverse -/
+
+/-- The Cauchy indices of `q / p` and `p / q` add up to the Cauchy index of `1 / (p * q)`. -/
+theorem cauchyIndex_div_add_cauchyIndex_div [IsStrictOrderedRing K] (p q : K[X]) (a b : K) :
+    cauchyIndex (q.toRatFunc / p.toRatFunc) a b + cauchyIndex (p.toRatFunc / q.toRatFunc) a b =
+      cauchyIndex (p * q).toRatFunc⁻¹ a b := by
+  rcases eq_or_ne p 0 with rfl | hp
+  · simp
+  rcases eq_or_ne q 0 with rfl | hq
+  · simp
+  have hpq : p * q ≠ 0 := mul_ne_zero hp hq
+  rw [cauchyIndex_eq_sum hpq ((denom_div_dvd q p).trans (dvd_mul_right p q)),
+    cauchyIndex_eq_sum hpq ((denom_div_dvd p q).trans (dvd_mul_left q p)),
+    cauchyIndex_eq_sum hpq (denom_inv_algebraMap_dvd _), ← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun x _ => jump_div_add_jump_div p q x
+
+/-- The Cauchy indices of `f` and `1 / f` add up to the Cauchy index of
+`1 / (f.num * f.denom)`. -/
+theorem cauchyIndex_add_cauchyIndex_inv [IsStrictOrderedRing K] (f : K⟮X⟯) (a b : K) :
+    cauchyIndex f a b + cauchyIndex f⁻¹ a b =
+      cauchyIndex (f.num * f.denom).toRatFunc⁻¹ a b := by
+  have := cauchyIndex_div_add_cauchyIndex_div f.denom f.num a b
+  rwa [num_div_denom, ← inv_div, num_div_denom, mul_comm] at this
+
+section Real
+
 /-- The Cauchy index of `1 / p` on `(a, b)` is half the change of sign of `p` between `a` and
 `b`. -/
 theorem two_mul_cauchyIndex_inv_algebraMap {p : ℝ[X]} {a b : ℝ} (hab : a ≤ b)
@@ -465,30 +491,6 @@ theorem two_mul_cauchyIndex_inv_algebraMap {p : ℝ[X]} {a b : ℝ} (hab : a ≤
     eval_mul, sign_mul, sign_mul, hlt har, hgt hrb]
   split_ifs <;> simp only [coe_neg, coe_one, neg_mul, one_mul] <;> linarith
 
-/-! ### The Cauchy index of a rational function and of its inverse -/
-
-/-- The Cauchy indices of `q / p` and `p / q` add up to the Cauchy index of `1 / (p * q)`. -/
-theorem cauchyIndex_div_add_cauchyIndex_div [IsStrictOrderedRing K] (p q : K[X]) (a b : K) :
-    cauchyIndex (q.toRatFunc / p.toRatFunc) a b + cauchyIndex (p.toRatFunc / q.toRatFunc) a b =
-      cauchyIndex (p * q).toRatFunc⁻¹ a b := by
-  rcases eq_or_ne p 0 with rfl | hp
-  · simp
-  rcases eq_or_ne q 0 with rfl | hq
-  · simp
-  have hpq : p * q ≠ 0 := mul_ne_zero hp hq
-  rw [cauchyIndex_eq_sum hpq ((denom_div_dvd q p).trans (dvd_mul_right p q)),
-    cauchyIndex_eq_sum hpq ((denom_div_dvd p q).trans (dvd_mul_left q p)),
-    cauchyIndex_eq_sum hpq (denom_inv_algebraMap_dvd _), ← Finset.sum_add_distrib]
-  exact Finset.sum_congr rfl fun x _ => jump_div_add_jump_div p q x
-
-/-- The Cauchy indices of `f` and `1 / f` add up to the Cauchy index of
-`1 / (f.num * f.denom)`. -/
-theorem cauchyIndex_add_cauchyIndex_inv [IsStrictOrderedRing K] (f : K⟮X⟯) (a b : K) :
-    cauchyIndex f a b + cauchyIndex f⁻¹ a b =
-      cauchyIndex (f.num * f.denom).toRatFunc⁻¹ a b := by
-  have := cauchyIndex_div_add_cauchyIndex_div f.denom f.num a b
-  rwa [num_div_denom, ← inv_div, num_div_denom, mul_comm] at this
-
 /-- The Cauchy indices of `f` and `1 / f` on `(a, b)` add up to half the change of sign of
 `f.num * f.denom` (equivalently, of `f`) between `a` and `b`. -/
 theorem two_mul_cauchyIndex_add_cauchyIndex_inv {f : ℝ⟮X⟯} {a b : ℝ} (hab : a ≤ b)
@@ -509,5 +511,7 @@ theorem two_mul_cauchyIndex_div_add_cauchyIndex_div {p q : ℝ[X]} {a b : ℝ} (
       sign ((p * q).eval b) - sign ((p * q).eval a) := by
   rw [cauchyIndex_div_add_cauchyIndex_div]
   exact two_mul_cauchyIndex_inv_algebraMap hab (by simp [hpa, hqa]) (by simp [hpb, hqb])
+
+end Real
 
 end RatFunc
