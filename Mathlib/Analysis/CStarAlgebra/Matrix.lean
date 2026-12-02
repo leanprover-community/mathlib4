@@ -416,22 +416,19 @@ lemma frobenius_norm_le_sqrt_rank_mul_l2_opNorm (A : Matrix m n 𝕜) :
       ← sq_le_sq₀ (by open Norms.Frobenius in positivity) (by open Norms.L2Operator in positivity),
       mul_pow, Real.sq_sqrt (Nat.cast_nonneg _)]
   have hH := isHermitian_conjTranspose_mul_self A
-  calc _
-    _ = ∑ i, ∑ j, ‖A i j‖ ^ 2 := by
-      rw [frobenius_norm_def, ← Real.sqrt_eq_rpow, Real.sq_sqrt (by positivity)]
-      simp
-    _ = ∑ k, hH.eigenvalues k := by
-      have := congrArg RCLike.re hH.trace_eq_sum_eigenvalues
-      simp only [trace, diag_apply, Matrix.mul_apply, conjTranspose_apply, RCLike.star_def,
-        RCLike.conj_mul, map_sum, RCLike.re_ofReal_pow, RCLike.ofReal_re] at this
-      rwa [Finset.sum_comm] at this
-    _ ≤ _ := by
-      open scoped Norms.L2Operator ComplexOrder in
-        rw [← Finset.sum_filter_ne_zero, ← rank_conjTranspose_mul_self,
-          hH.rank_eq_card_non_zero_eigs, Fintype.card_subtype, ← nsmul_eq_mul, sq,
-            ← l2_opNorm_conjTranspose_mul_self]
-      exact Finset.sum_le_card_nsmul _ _ _ fun k _ =>
-        (le_abs_self _).trans (hH.abs_eigenvalues_le_l2_opNorm k)
+  calc
+  _ = ∑ k, hH.eigenvalues k := by
+    rw [frobenius_norm_sq_eq_re_trace, trace_mul_comm, hH.trace_eq_sum_eigenvalues, map_sum]
+    simp_rw [RCLike.ofReal_re]
+  _ ≤ Finset.card {x | hH.eigenvalues x ≠ 0} * (open Norms.L2Operator in ‖Aᴴ * A‖) := by
+    rw [← Finset.sum_filter_ne_zero, ← nsmul_eq_mul]
+    exact Finset.sum_le_card_nsmul _ _ _ fun k _ =>
+      (le_abs_self _).trans (hH.abs_eigenvalues_le_l2_opNorm k)
+  _ = ↑(Aᴴ * A).rank * (open Norms.L2Operator in ‖Aᴴ * A‖) := by
+    rw [hH.rank_eq_card_non_zero_eigs, Fintype.card_subtype]
+  _ = _ := by
+    open scoped ComplexOrder in
+    rw [rank_conjTranspose_mul_self, sq, l2_opNorm_conjTranspose_mul_self]
 
 /-- The Frobenius norm is bounded by a multiple of the $\ell^2$ operator norm, depending on the
 rank. -/

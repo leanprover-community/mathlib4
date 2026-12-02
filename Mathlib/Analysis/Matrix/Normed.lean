@@ -777,6 +777,17 @@ lemma frobenius_norm_sq_eq_trace (A : Matrix m n α) : (‖A‖ ^ 2 : α) = (A *
     (Finset.sum_nonneg fun _ _ ↦ Finset.sum_nonneg fun _ _ ↦ by positivity)]
   simp [trace, Matrix.mul_apply, ← RCLike.mul_conj]
 
+lemma frobenius_norm_sq_eq_re_trace (A : Matrix m n α) : ‖A‖ ^ 2 = RCLike.re (A * Aᴴ).trace := by
+  apply RCLike.ofReal_injective (K := α)
+  rw [RCLike.ofReal_pow, frobenius_norm_sq_eq_trace, ← RCLike.re_eq_ofReal_of_isSelfAdjoint]
+  exact (isHermitian_mul_conjTranspose_self _).isSelfAdjoint_trace
+
+lemma frobenius_nnNorm_sq_eq_re_trace (A : Matrix m n α) :
+    ‖A‖₊ ^ 2 = NNReal.mk (RCLike.re (A * Aᴴ).trace)
+      (open scoped ComplexOrder in
+        (RCLike.nonneg_iff.1 (posSemidef_self_mul_conjTranspose A).trace_nonneg).1) :=
+  NNReal.eq <| frobenius_norm_sq_eq_re_trace A
+
 theorem norm_trace_mul_le_frobenius_norm (A : Matrix m n α) (B : Matrix n m α) :
     ‖(A * B).trace‖ ≤ ‖A‖ * ‖B‖ := by
   rw [trace_mul_comm, ← frobenius_norm_conjTranspose A]
