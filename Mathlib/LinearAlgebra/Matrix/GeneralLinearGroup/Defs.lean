@@ -84,6 +84,11 @@ lemma diagonal_injective [Semiring R] :
   ext i
   simpa using congr($h i i)
 
+@[simp]
+lemma diagonal_inj [Semiring R] {u v : n → Rˣ} :
+    GeneralLinearGroup.diagonal u = GeneralLinearGroup.diagonal v ↔ u = v :=
+  diagonal_injective.eq_iff
+
 variable [CommRing R]
 
 section DistribMulAction
