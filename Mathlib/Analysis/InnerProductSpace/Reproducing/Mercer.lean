@@ -17,18 +17,18 @@ spectral representation.
 
 ## Main definitions
 
-- `mercerForm`: the bilinear map
-  `(f,g) ↦ ∫ p : X × X, ⟪K p.1 p.2 (f p.2), (g p.1)⟫_𝕜 ∂ (μ.prod μ)`.
+- `mercerForm`: the seqsquilinear map
+  `(f,g) ↦ ∫ p : X × X, ⟪K p.1 p.2 (f p.2), g p.1⟫_𝕜 ∂ (μ.prod μ)`.
 
 ## Implementation notes
 
-In Mercer's theorem, the spectral representation of the kernel is derived from the Hilbert-Schmidt
+In Mercer's theorem, the spectral representation of the kernel is derived from the Hilbert–Schmidt
 operator `T f x = ∫ y : X, K x y (f y) ∂ μ`. This file implements that operator as Riesz
-represention of the bilinear map `(f,g) ↦ ∫ p : X × X, ⟪K p.1 p.2 (f p.2), (g p.1)⟫_𝕜 ∂ (μ.prod μ)`
-evaluated at `f`. Implementing it this way versus a direct formalization minimizes the number of
-times Fubini–Tonelli is used.
+representer of the seqsquilinear map
+`(f,g) ↦ ∫ p : X × X, ⟪K p.1 p.2 (f p.2), g p.1⟫_𝕜 ∂ (μ.prod μ)` evaluated at `f`. Implementing
+it this way versus a direct formalization minimizes the number of times Fubini–Tonelli is used.
 
-## Todo:
+## TODO:
 
 - Implement the integral operator `T f x = ∫ y : X, K x y (f y) ∂ μ` as Riesz representer of
   the `mercerForm`.
@@ -47,8 +47,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
 variable {μ : Measure X} [SFinite μ]
 variable {K : Matrix X X (V →L[𝕜] V)}
 
-private lemma lintegral_norm_inner_le (hK : MemLp (fun p : X × X => K p.1 p.2) 2 (μ.prod μ))
-    (f g : Lp V 2 μ) : ∫⁻  (p : X × X), ‖⟪(K p.1 p.2) (f p.2), g p.1⟫_𝕜‖ₑ ∂μ.prod μ ≤
+private lemma lintegral_norm_inner_le (hK : MemLp (fun p : X × X ↦ K p.1 p.2) 2 (μ.prod μ))
+    (f g : Lp V 2 μ) : ∫⁻ (p : X × X), ‖⟪(K p.1 p.2) (f p.2), g p.1⟫_𝕜‖ₑ ∂μ.prod μ ≤
       (eLpNorm (fun p ↦ K p.1 p.2) 2 (μ.prod μ)) * ‖f‖ₑ * ‖g‖ₑ := by
   calc
     ∫⁻ (p : X × X), ‖⟪(K p.1 p.2) (f p.2), g p.1⟫_𝕜‖ₑ ∂μ.prod μ ≤
@@ -72,7 +72,7 @@ private lemma lintegral_norm_inner_le (hK : MemLp (fun p : X × X => K p.1 p.2) 
       simp [Lp.eNorm_def, mul_assoc, hK.aestronglyMeasurable, Lp.aestronglyMeasurable,
         eLpNorm_eq_lintegral_rpow_eNorm_toReal two_ne_zero ENNReal.ofNat_ne_top]
 
-private lemma mercerForm_integrable (hK : MemLp (fun p : X × X => K p.1 p.2) 2 (μ.prod μ))
+private lemma mercerForm_integrable (hK : MemLp (fun p : X × X ↦ K p.1 p.2) 2 (μ.prod μ))
     (f g : Lp V 2 μ) : Integrable (fun p ↦ ⟪(K p.1 p.2) (f p.2), g p.1⟫_𝕜) (μ.prod μ) := by
   constructor
   · have h1 : AEStronglyMeasurable (fun p : X × X ↦ (K p.1 p.2) (f p.2 : V)) (μ.prod μ) :=
@@ -98,21 +98,21 @@ private lemma integral_congr_snd {U : Type*} {φ ψ : X → U} (h : φ =ᵐ[μ] 
   filter_upwards [Measure.quasiMeasurePreserving_snd.ae h] with p hp
   rw [hp]
 
-/-- The bilinear map `(f,g) ↦ ∫ p : X × X, ⟪K p.1 p.2 (f p.2), (g p.1)⟫_𝕜 ∂ (μ.prod μ)`. -/
-def mercerForm (hK : MemLp (fun p : X × X => K p.1 p.2) 2 (μ.prod μ)) :
+/-- The seqsquilinear map `(f,g) ↦ ∫ p : X × X, ⟪K p.1 p.2 (f p.2), g p.1⟫_𝕜 ∂ (μ.prod μ)`. -/
+def mercerForm (hK : MemLp (fun p : X × X ↦ K p.1 p.2) 2 (μ.prod μ)) :
     Lp V 2 μ →L⋆[𝕜] Lp V 2 μ →L[𝕜] 𝕜 :=
   LinearMap.mkContinuous₂
     (LinearMap.mk₂'ₛₗ (starRingEnd 𝕜) (RingHom.id 𝕜)
-      (fun f g ↦ ∫ p : X × X, ⟪K p.1 p.2 (f p.2), (g p.1)⟫_𝕜 ∂ (μ.prod μ))
+      (fun f g ↦ ∫ p : X × X, ⟪K p.1 p.2 (f p.2), g p.1⟫_𝕜 ∂(μ.prod μ))
       ?_ ?_ ?_ ?_)
-    (eLpNorm (fun p : X × X => K p.1 p.2) 2 (μ.prod μ)).toReal ?_
+    (eLpNorm (fun p : X × X ↦ K p.1 p.2) 2 (μ.prod μ)).toReal ?_
 where finally
   · intro f₁ f₂ g
-    simp_rw [integral_congr_snd (Lp.coeFn_add f₁ f₂) (fun p v ↦ ⟪K p.1 p.2 v, (g p.1)⟫_𝕜)]
+    simp_rw [integral_congr_snd (Lp.coeFn_add f₁ f₂) (fun p v ↦ ⟪K p.1 p.2 v, g p.1⟫_𝕜)]
     simp [integral_add (mercerForm_integrable hK f₁ g) (mercerForm_integrable hK f₂ g),
       inner_add_left]
   · intro c f g
-    simp [integral_congr_snd (Lp.coeFn_smul c f) (fun p v ↦ ⟪K p.1 p.2 v, (g p.1)⟫_𝕜),
+    simp [integral_congr_snd (Lp.coeFn_smul c f) (fun p v ↦ ⟪K p.1 p.2 v, g p.1⟫_𝕜),
       inner_smul_left, integral_const_mul]
   · intro f g₁ g₂
     simp_rw [integral_congr_fst (Lp.coeFn_add g₁ g₂) (fun p v ↦ ⟪K p.1 p.2 (f p.2), v⟫_𝕜)]
@@ -128,11 +128,11 @@ where finally
     · simp
     finiteness
 
-variable (hK : MemLp (fun p : X × X => K p.1 p.2) 2 (μ.prod μ))
+variable (hK : MemLp (fun p : X × X ↦ K p.1 p.2) 2 (μ.prod μ))
 
 @[simp]
 lemma mercerForm_apply (f g : Lp V 2 μ) :
-    mercerForm hK f g = ∫ p : X × X, ⟪K p.1 p.2 (f p.2), (g p.1)⟫_𝕜 ∂ (μ.prod μ) := by
+    mercerForm hK f g = ∫ p : X × X, ⟪K p.1 p.2 (f p.2), g p.1⟫_𝕜 ∂(μ.prod μ) := by
   rfl
 
 theorem mercerForm_conj_symm [CompleteSpace V] (hK' : K.IsHermitian)
