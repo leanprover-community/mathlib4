@@ -336,6 +336,9 @@ theorem num_eq_zero_iff [IsDomain R] {I : FractionalIdeal R⁰ K} : I.num = 0 �
   mp h := zero_of_num_eq_bot zero_notMem_nonZeroDivisors h
   mpr h := h ▸ num_zero_eq (IsFractionRing.injective R K)
 
+theorem num_ne_zero [IsDomain R] {I : FractionalIdeal R⁰ K} (hI : I ≠ 0) : I.num ≠ 0 :=
+  num_eq_zero_iff.not.mpr hI
+
 end IsFractionRing
 
 section Quotient

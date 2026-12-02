@@ -354,25 +354,24 @@ open Ideal in
 /-- If `I` is a nonzero fractional ideal, `a ∈ R`, and `J` is an ideal of `R` such that
 `I = a⁻¹J`, then `I` is equal to the product `∏_v v ^ (multiplicity v J - multiplicity v (a))`. -/
 theorem finprod_heightOneSpectrum_zpow_multiplicity_sub {I : FractionalIdeal R⁰ K} (hI : I ≠ 0)
-    {a : R} {J : Ideal R} (haJ : I = spanSingleton R⁰ ((algebraMap R K) a)⁻¹ * ↑J) :
+    {a : R} {J : Ideal R} (haJ : I = spanSingleton R⁰ ((algebraMap R K) a)⁻¹ * J) :
     ∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^
       ((multiplicity v.asIdeal J : ℤ) - multiplicity v.asIdeal (Ideal.span {a})) = I := by
   have hJ : J ≠ 0 := ideal_factor_ne_zero hI haJ
   have ha : Ideal.span {a} ≠ 0 := constant_factor_ne_zero hI haJ
-  rw [haJ, ← div_spanSingleton, div_eq_mul_inv, ← coeIdeal_span_singleton,
-    ← Ideal.finprod_heightOneSpectrum_zpow_multiplicity K hJ,
-    ← Ideal.finprod_heightOneSpectrum_zpow_multiplicity K ha, ← finprod_inv_distrib]
-  simp_rw [← zpow_neg]
-  rw [← finprod_mul_distrib (by fun_prop) (by fun_prop)]
-  refine finprod_congr fun v ↦ ?_
-  rw [← zpow_add₀ ((@coeIdeal_ne_zero R _ K _ _ _ _).mpr v.ne_bot), sub_eq_add_neg]
+  have hv {v : HeightOneSpectrum R} : (v.asIdeal : FractionalIdeal R⁰ K) ≠ 0 := by
+    simpa using v.ne_bot
+  simp_rw +contextual [sub_eq_add_neg, zpow_add₀ hv, zpow_neg]
+  rw [haJ, finprod_mul_distrib (by fun_prop) (by fun_prop), finprod_inv_distrib,
+    finprod_heightOneSpectrum_zpow_multiplicity _ ha, coeIdeal_span_singleton,
+    finprod_heightOneSpectrum_zpow_multiplicity _ hJ, mul_comm, map_inv₀]
 
 open Ideal in
 /-- If `I` is a nonzero fractional ideal, `a ∈ R`, and `J` is an ideal of `R` such that
 `I = a⁻¹J`, then `I` is equal to the product `∏_v v^(val_v(J) - val_v(a))`. -/
 @[deprecated finprod_heightOneSpectrum_zpow_multiplicity_sub +typeChanged (since := "2026-11-12")]
 theorem finprod_heightOneSpectrum_factorization {I : FractionalIdeal R⁰ K} (hI : I ≠ 0) {a : R}
-    {J : Ideal R} (haJ : I = spanSingleton R⁰ ((algebraMap R K) a)⁻¹ * ↑J) :
+    {J : Ideal R} (haJ : I = spanSingleton R⁰ ((algebraMap R K) a)⁻¹ * J) :
     ∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^
       ((Associates.mk v.asIdeal).count (Associates.mk J).factors -
         (Associates.mk v.asIdeal).count (Associates.mk (Ideal.span {a})).factors : ℤ) = I := by
@@ -423,8 +422,9 @@ theorem finprod_heightOneSpectrum_factorization_principal {I : FractionalIdeal R
 variable (K)
 
 open Classical in
-/-- The `v`-adic valuation of a fractional ideal `I`, that is the multiplicity of `v` in `I.num`
-minus the multiplicity of `v` in the ideal spanned by `I.den`. If `I = 0`, it is `0`. -/
+/-- If `I` is a nonzero fractional ideal, the `v`-adic valuation of a fractional ideal `I`, that
+is the multiplicity of `v` in `I.num` minus the multiplicity of `v` in the ideal spanned
+by `I.den`. If `I = 0`, we set it to `0`. -/
 def count (I : FractionalIdeal R⁰ K) : ℤ :=
   if I = 0 then 0 else
     multiplicity v.asIdeal I.num - multiplicity v.asIdeal (Ideal.span {(I.den : R)})
@@ -444,22 +444,18 @@ theorem count_of_ne_zero {I : FractionalIdeal R⁰ K} (hI : I ≠ 0) :
 /-- If `I` is a nonzero fractional ideal, then `count K v I` is
 `multiplicity v J - multiplicity v (a)` for any `a ∈ R` and any ideal `J` with `I = a⁻¹J`. -/
 theorem count_eq_multiplicity_sub {I : FractionalIdeal R⁰ K} (hI : I ≠ 0) {a : R}
-    {J : Ideal R} (h_aJ : I = spanSingleton R⁰ ((algebraMap R K) a)⁻¹ * ↑J) :
+    {J : Ideal R} (haJ : I = spanSingleton R⁰ ((algebraMap R K) a)⁻¹ * ↑J) :
     count K v I = multiplicity v.asIdeal J - multiplicity v.asIdeal (Ideal.span {a}) := by
-  have ha : Ideal.span {a} ≠ 0 := constant_factor_ne_zero hI h_aJ
-  have haI : spanSingleton R⁰ (algebraMap R K a) * I = J := by
-    rw [h_aJ, ← mul_assoc, ← map_mul, mul_inv_cancel₀ (by simpa using ha), map_one, one_mul]
-  have key : Ideal.span {a} * I.num = Ideal.span {(I.den : R)} * J := by
+  have hJ : J ≠ ⊥ := fun h ↦ by simp_all
+  have ha : a ≠ 0 := fun h ↦ by simp_all
+  rw [count_of_ne_zero _ _ hI, sub_eq_sub_iff_add_eq_add, ← Nat.cast_add, ← Nat.cast_add,
+    ← multiplicity_mul v.prime, ← multiplicity_mul v.prime]
+  · congr 2
     rw [← coeIdeal_inj (K := K), coeIdeal_mul, coeIdeal_mul, ← den_mul_self_eq_num',
-      coeIdeal_span_singleton, coeIdeal_span_singleton, ← haI]
-    ring
-  have hmul {A B : Ideal R} (hA : A ≠ 0) (hB : B ≠ 0) :
-      multiplicity v.asIdeal (A * B) = multiplicity v.asIdeal A + multiplicity v.asIdeal B :=
-    multiplicity_mul v.prime (FiniteMultiplicity.of_prime_left v.prime (mul_ne_zero hA hB))
-  have := congr_arg (multiplicity v.asIdeal) key
-  rw [hmul ha (num_eq_zero_iff.not.mpr hI), hmul (by simp) (ideal_factor_ne_zero hI h_aJ)] at this
-  rw [count_of_ne_zero K v hI]
-  lia
+      coeIdeal_span_singleton, coeIdeal_span_singleton, ← eq_mul_inv_iff_mul_eq₀ (by simpa),
+      ← mul_rotate, ← map_inv₀, ← haJ, mul_comm]
+  · apply FiniteMultiplicity.of_prime_left v.prime <| mul_ne_zero hJ (by simp)
+  · apply FiniteMultiplicity.of_prime_left v.prime <| mul_ne_zero (num_ne_zero hI) (by simpa)
 
 open Classical in
 /-- `val_v(I)` does not depend on the choice of `a` and `J` used to represent `I`. -/
@@ -480,20 +476,16 @@ lemma count_ne_zero {I : FractionalIdeal R⁰ K} (hI : I ≠ 0) :
         (Associates.mk (Ideal.span {choose (exists_eq_spanSingleton_mul I)})).factors : ℤ) :=
   count_well_defined K v hI (choose_spec (choose_spec (exists_eq_spanSingleton_mul I))).2
 
-/-- For nonzero `I, I'`, `val_v(I*I') = val_v(I) + val_v(I')`. -/
+/-- For nonzero `I, I'`, `val_v(I * I') = val_v(I) + val_v(I')`. -/
 theorem count_mul {I I' : FractionalIdeal R⁰ K} (hI : I ≠ 0) (hI' : I' ≠ 0) :
     count K v (I * I') = count K v I + count K v I' := by
-  rw [count_eq_multiplicity_sub K v (mul_ne_zero hI hI') (a := I.den * I'.den)
-      (J := I.num * I'.num),
-    count_of_ne_zero K v hI, count_of_ne_zero K v hI', ← Ideal.span_singleton_mul_span_singleton,
-    multiplicity_mul v.prime (FiniteMultiplicity.of_prime_left v.prime
-      (mul_ne_zero (num_eq_zero_iff.not.mpr hI) (num_eq_zero_iff.not.mpr hI'))),
-    multiplicity_mul v.prime (FiniteMultiplicity.of_prime_left v.prime
-      (mul_ne_zero (by simp) (by simp)))]
-  · push_cast; ring
-  · conv_lhs => rw [eq_spanSingleton_inv_den_mul_num I, eq_spanSingleton_inv_den_mul_num I']
-    rw [coeIdeal_mul, map_mul, mul_inv, map_mul]
-    ring
+  rw [count_of_ne_zero _ _ hI, count_of_ne_zero _ _ hI', sub_add_sub_comm, ← Nat.cast_add,
+    ← Nat.cast_add, ← multiplicity_mul v.prime, ← multiplicity_mul v.prime,
+    Ideal.span_singleton_mul_span_singleton, ← count_eq_multiplicity_sub _ _ (mul_ne_zero hI hI')]
+  · rw [map_mul, mul_inv, map_mul, coeIdeal_mul, mul_mul_mul_comm,
+      ← eq_spanSingleton_inv_den_mul_num, ← eq_spanSingleton_inv_den_mul_num]
+  · exact FiniteMultiplicity.of_prime_left v.prime (by simp)
+  · exact FiniteMultiplicity.of_prime_left v.prime <| mul_ne_zero (num_ne_zero hI) (num_ne_zero hI')
 
 /-- The `v`-adic valuation of an ideal `J` of `R` is the multiplicity of `v` in `J`. -/
 theorem count_coeIdeal_eq_multiplicity (J : Ideal R) : count K v J = multiplicity v.asIdeal J := by
@@ -514,8 +506,8 @@ theorem count_coeIdeal {J : Ideal R} (hJ : J ≠ 0) :
 @[deprecated count_coeIdeal_eq_multiplicity +typeChanged (since := "2026-11-10")]
 alias count_coe := count_coeIdeal
 
-/-- For nonzero `I, I'`, `val_v(I*I') = val_v(I) + val_v(I')`. If `I` or `I'` is zero, then
-`val_v(I*I') = 0`. -/
+/-- For nonzero `I, I'`, `val_v(I * I') = val_v(I) + val_v(I')`. If `I` or `I'` is zero, then
+`val_v(I * I') = 0`. -/
 theorem count_mul' (I I' : FractionalIdeal R⁰ K) [Decidable (I ≠ 0 ∧ I' ≠ 0)] :
     count K v (I * I') = if I ≠ 0 ∧ I' ≠ 0 then count K v I + count K v I' else 0 := by
   split_ifs with h
