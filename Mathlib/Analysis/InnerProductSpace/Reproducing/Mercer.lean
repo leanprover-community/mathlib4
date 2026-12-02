@@ -11,23 +11,27 @@ public import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
 # Mercer's theorem
+
 This file implements Mercer's theorem, i.e. under an integrability condition the kernel has a
 spectral representation.
 
 ## Main definitions
- - `mercerForm`: the bilinear map
-    `(f,g) ↦ ∫ p : X × X, ⟪K p.1 p.2 (f p.2), (g p.1)⟫_𝕜 ∂ (μ.prod μ)`.
+
+- `mercerForm`: the bilinear map
+  `(f,g) ↦ ∫ p : X × X, ⟪K p.1 p.2 (f p.2), (g p.1)⟫_𝕜 ∂ (μ.prod μ)`.
 
 ## Implementation notes
+
 In Mercer's theorem, the spectral representation of the kernel is derived from the Hilbert-Schmidt
 operator `T f x = ∫ y : X, K x y (f y) ∂ μ`. This file implements that operator as Riesz
 represention of the bilinear map `(f,g) ↦ ∫ p : X × X, ⟪K p.1 p.2 (f p.2), (g p.1)⟫_𝕜 ∂ (μ.prod μ)`
-evaluated at `f`. The implementing this way versus a direct formalization limits the number of
-times Fubini-Totelli uses.
+evaluated at `f`. Implementing it this way versus a direct formalization minimizes the number of
+times Fubini–Tonelli is used.
 
 ## Todo:
- - Implement the integral operator `T f x = ∫ y : X, K x y (f y) ∂ μ` as Riesz representer of
-   the `mercerForm`.
+
+- Implement the integral operator `T f x = ∫ y : X, K x y (f y) ∂ μ` as Riesz representer of
+  the `mercerForm`.
 
 -/
 
