@@ -104,7 +104,9 @@ def confine(read_paths, write_dir):
     allow("/dev/null", FS_READ_FILE | FS_WRITE_FILE)
     allow("/dev/urandom", FS_READ_FILE)
     allow(write_dir, FS_WRITE_DIR)
-    syscall(ctypes.c_long(157), PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0)  # prctl
+    if libc.prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) != 0:
+        err = ctypes.get_errno()
+        raise OSError(err, os.strerror(err))
     syscall(SYS_LANDLOCK_RESTRICT_SELF, ruleset, 0)
     os.close(ruleset)
 
