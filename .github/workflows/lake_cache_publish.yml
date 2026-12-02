@@ -8,12 +8,17 @@ name: Publish Lake cache
 #   artifacts/mathlib4/<name>/<toolchain-slug>/<content-hash>.art
 # `<name>` is mathlib or a package of its manifest.
 #
-# The `stage` job runs Mathlib code and holds no credential. It hydrates the
-# build from the legacy cache, which the triggering run published for the same
-# commit, so Lake only packs the modules into its artifact cache and compiles
-# nothing. A warm start from the nearest published ancestor limits the packing
-# to the modules that changed. The `publish` job uploads the staged set with a
-# short-lived credential from the cache broker.
+# The `stage` job runs Mathlib code and holds no credential. It uses the
+# setup of the `build` job in `build_template.yml`: the same actions and the
+# same landrun sandbox. It hydrates the build from the legacy cache, which the
+# triggering run published for the same commit, so Lake only packs the modules
+# into its artifact cache and compiles nothing. A warm start from the nearest
+# published ancestor limits the packing to the modules that changed. The
+# `publish` job uploads the staged set with a short-lived credential from the
+# cache broker.
+#
+# Only a completed run of "continuous integration" on master starts the
+# workflow, so only master's copy of this file runs, on master commits.
 #
 # Required repository configuration:
 #   Environment `lake-cache-upload-master`: its deployment branch policy admits
@@ -28,7 +33,6 @@ on:
     workflows: ["continuous integration"]
     branches: [master]
     types: [completed]
-  workflow_dispatch:
 
 # No concurrency group: every master commit gets its own revision files, and
 # concurrent runs write disjoint revision files and identical artifacts.
@@ -37,44 +41,46 @@ permissions:
   contents: read
 
 env:
-  BUILT_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
-  MATHLIB_LAKE_CACHE_GET_URL: https://lakecache.mathlib.org
+  BUILT_SHA: ${{ github.event.workflow_run.head_sha }}
+  # Disable Lake's automatic fetching of cloud builds, as in `build_template.yml`.
+  LAKE_NO_CACHE: true
+  MATHLIB_CACHE_BASE_URL: ${{ vars.MATHLIB_CACHE_BASE_URL }}
+  MATHLIB_CACHE_PARALLEL_MAX: ${{ vars.MATHLIB_CACHE_PARALLEL_MAX }}
 
 jobs:
   stage:
     name: Stage Lake cache
     # `workflow_run` matches the triggering workflow by name and branch name
-    # only, which doesn't identify it. Only act on runs for pushes to this
-    # repository.
+    # only, which doesn't identify it. Only act on successful runs for pushes
+    # to this repository.
     if: >-
-      github.repository == 'leanprover-community/mathlib4' &&
-      (github.event_name == 'workflow_dispatch'
-      || (github.event.workflow_run.conclusion == 'success'
-          && github.event.workflow_run.event == 'push'
-          && github.event.workflow_run.head_repository.full_name == github.repository))
+      github.repository == 'leanprover-community/mathlib4'
+      && github.event.workflow_run.conclusion == 'success'
+      && github.event.workflow_run.event == 'push'
+      && github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: pr
     timeout-minutes: 90
     # This job runs Mathlib code, so it gets no credential and no OIDC token.
-    # The `publish` job reads its result as data.
+    # The `publish` job reads its result as data. `actions: read` lets
+    # get-tools and get-cache download artifacts from master's runs.
     permissions:
       contents: read
+      actions: read
     env:
+      # Lake's cache of the workspace, relative to `pr-branch`.
       LAKE_CACHE_DIR: .lake/cache
-      LAKE_NO_CACHE: true
-      # Let every package in the workspace write Lake's artifact cache, so
-      # the checkout stays unpatched.
-      LAKE_ARTIFACT_CACHE: true
     defaults:
       run:
-        shell: landrun --rox /usr --ro /etc/timezone --rw /dev --rox /home/lean/.elan --rox /home/lean/actions-runner/_work --rox /home/lean/.cache/mathlib/ --rw mathlib/.lake/ --env PATH --env HOME --env GITHUB_OUTPUT --env CI --env LAKE_CACHE_DIR --env LAKE_NO_CACHE --env LAKE_ARTIFACT_CACHE -- bash -euxo pipefail {0}
+        shell: landrun --rox /usr --ro /etc/timezone --rw /dev --rox /home/lean/.elan --rox /home/lean/actions-runner/_work --rox /home/lean/.cache/mathlib/ --rw pr-branch/.lake/ --env PATH --env HOME --env GITHUB_OUTPUT --env CI --env LAKE_CACHE_DIR --env LAKE_NO_CACHE --env LAKE_ARTIFACT_CACHE -- bash -euxo pipefail {0}
     steps:
       # For a tag push, `head_branch` is the tag name, so also check that the
       # commit is on the master branch.
       - name: Check that the built commit is on master
-        shell: bash -euo pipefail {0}
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           master_sha="$(gh api "repos/${GITHUB_REPOSITORY}/branches/master" --jq .commit.sha)"
           status="$(gh api "repos/${GITHUB_REPOSITORY}/compare/${BUILT_SHA}...${master_sha}?per_page=1" --jq .status)"
           if [[ "${status}" != "identical" && "${status}" != "ahead" ]]; then
@@ -82,84 +88,91 @@ jobs:
             exit 1
           fi
 
-      # The history reaches the warm start's ancestor.
-      - name: Checkout the built commit
+      - name: Checkout local actions
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ env.BUILT_SHA }}
-          fetch-depth: 100
-          path: mathlib
+          ref: ${{ github.workflow_sha }}
+          fetch-depth: 1
+          sparse-checkout: .github/actions
+          path: workflow-actions
           persist-credentials: false
 
-      - name: Create empty directories (landrun prerequisites)
-        shell: bash -euo pipefail {0}
-        run: |
-          mkdir -p mathlib/.lake/ "$HOME/.cache/mathlib/" lake-cache-staging
+      - name: Set up build environment
+        uses: ./workflow-actions/.github/actions/setup-build-env
+        with:
+          pr_branch_ref: ${{ env.BUILT_SHA }}
 
-      - name: install elan
-        shell: bash -euo pipefail {0}
-        run: |
-          curl -o elan-init.sh -sSfL https://elan.lean-lang.org/elan-init.sh
-          chmod +x elan-init.sh
-          ./elan-init.sh -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "${GITHUB_PATH}"
+      - name: Get cache
+        uses: ./workflow-actions/.github/actions/get-cache
+        with:
+          working_directory: pr-branch
+          cache_bin: ../tools-branch/.lake/build/bin/cache
 
-      - name: build the cache tool
-        shell: bash -euo pipefail {0}
+      # The nearest ancestor with a published revision file of mathlib. It
+      # reads only the GitHub API and the public bucket. A toolchain's first
+      # commit has none, and Lake then packs every module.
+      - name: Find the nearest published ancestor
+        id: ancestor
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          cd mathlib
-          lake build cache
-          echo "CACHE_BIN=$PWD/.lake/build/bin/cache" >> "$GITHUB_ENV"
-
-      - name: Hydrate the build from the legacy cache
-        shell: bash -euo pipefail {0}
-        run: |
-          cd mathlib
-          lake env "$CACHE_BIN" get
-          # The dependency names, for the landrun steps below, which have no `jq`.
-          jq -r '.packages[] | select(.type == "git") | .name' lake-manifest.json > .lake/lake-deps.txt
-
-      # The nearest first-parent ancestor with a published revision file of
-      # mathlib. A toolchain's first commit has none and packs every module.
-      - name: Warm start from the nearest published ancestor
-        shell: bash -euo pipefail {0}
-        run: |
-          cd mathlib
-          slug="$(printf %s "$(cat lean-toolchain)" | tr -c 'A-Za-z0-9._-' '-')"
-          for sha in $(git rev-list --first-parent --max-count=99 HEAD~1); do
-            if curl -fsI "$MATHLIB_LAKE_CACHE_GET_URL/revisions/mathlib4/mathlib/$slug/$sha.jsonl" >/dev/null 2>&1; then
-              lake env "$CACHE_BIN" lake get --rev="$sha" \
-                || echo "::warning::warm start from ${sha:0:12} failed; Lake packs every module"
+          set -euo pipefail
+          slug="$(tr -c 'A-Za-z0-9._-' '-' < <(printf %s "$(cat pr-branch/lean-toolchain)"))"
+          for sha in $(gh api "repos/${GITHUB_REPOSITORY}/commits?sha=${BUILT_SHA}&per_page=100" --jq '.[1:][].sha'); do
+            if curl -fsI "https://lakecache.mathlib.org/revisions/mathlib4/mathlib/${slug}/${sha}.jsonl" >/dev/null 2>&1; then
+              echo "sha=${sha}" >> "$GITHUB_OUTPUT"
               exit 0
             fi
           done
-          echo "::notice::no published ancestor on $slug; Lake packs every module"
+          echo "::notice::no published ancestor on ${slug}; Lake packs every module"
+
+      - name: Warm start from the nearest published ancestor
+        if: ${{ steps.ancestor.outputs.sha != '' }}
+        shell: landrun --unrestricted-network --rox /usr --rox /etc --rw /dev --rox /home/lean/.elan --rox /home/lean/actions-runner/_work --rw pr-branch/.lake/ --env PATH --env HOME --env CI --env LEAN_SRC_PATH --env TRUSTED_LEAN_PREFIX --env LAKE_CACHE_DIR -- bash -euxo pipefail {0}
+        env:
+          ANCESTOR: ${{ steps.ancestor.outputs.sha }}
+        run: |
+          export PATH="${TRUSTED_LEAN_PREFIX:?trusted toolchain sysroot not set}/bin:${PATH}"
+          cd pr-branch
+          ../tools-branch/.lake/build/bin/cache lake get --rev="$ANCESTOR" \
+            || echo "::warning::warm start from ${ANCESTOR:0:12} failed; Lake packs every module"
+
+      # The dependency names, for the landrun steps below, which have no `jq`.
+      - name: List the dependencies
+        shell: bash
+        run: |
+          jq -r '.packages[] | select(.type == "git") | .name' pr-branch/lake-manifest.json \
+            > pr-branch/.lake/lake-deps.txt
 
       # `-o` records mathlib's mappings. Hydrated modules are up to date, so
-      # Lake only saves their outputs to its artifact cache.
-      - name: Record mathlib's mappings
+      # Lake only saves their outputs to its artifact cache. `--package` makes
+      # `-o` record a dependency's mappings, under mathlib's pins. The targets
+      # are the dependency's default modules, which include modules mathlib
+      # does not import. Building them as modules links no executable.
+      - name: Record the mappings
+        env:
+          # Let every package in the workspace write Lake's artifact cache, so
+          # the checkout stays unpatched.
+          LAKE_ARTIFACT_CACHE: true
         run: |
-          cd mathlib
+          cd pr-branch
           lake build Mathlib -o .lake/lake-outputs/mathlib.jsonl 2>&1 | tee .lake/lake-build.log
           echo "Built: $(grep -cE '\] Built ' .lake/lake-build.log || true)"
-
-      # `--package` makes `-o` record a dependency's mappings, under mathlib's
-      # pins. The targets are the dependency's default modules, which include
-      # modules mathlib does not import. Building them as modules links no
-      # executable.
-      - name: Record the dependencies' mappings
-        run: |
-          cd mathlib
           while read -r name; do
             mods="$(lake query "@$name:defaultModules" | sed 's/^/+/')"
             lake build $mods --package="$name" -o ".lake/lake-outputs/$name.jsonl"
           done < .lake/lake-deps.txt
 
+      - name: Create the staging directory
+        shell: bash
+        run: mkdir -p lake-cache-staging
+
       # One directory per package, the input layout of `cache lake put`.
       - name: Stage the packages
-        shell: landrun --rox /usr --ro /etc/timezone --rw /dev --rox /home/lean/.elan --rox /home/lean/actions-runner/_work --rox /home/lean/.cache/mathlib/ --rw mathlib/.lake/ --rw lake-cache-staging/ --env PATH --env HOME --env GITHUB_OUTPUT --env CI --env LAKE_CACHE_DIR --env LAKE_NO_CACHE -- bash -euxo pipefail {0}
+        shell: landrun --rox /usr --ro /etc/timezone --rw /dev --rox /home/lean/.elan --rox /home/lean/actions-runner/_work --rw pr-branch/.lake/ --rw lake-cache-staging/ --env PATH --env HOME --env CI --env LAKE_CACHE_DIR -- bash -euxo pipefail {0}
         run: |
-          cd mathlib
+          cd pr-branch
           for outputs in .lake/lake-outputs/*.jsonl; do
             name="$(basename "$outputs" .jsonl)"
             lake cache stage "$outputs" "../lake-cache-staging/$name"
@@ -169,8 +182,9 @@ jobs:
       # The staging directory is uploaded as is, so it must hold only regular
       # files.
       - name: Check the staging contents
-        shell: bash -euo pipefail {0}
+        shell: bash
         run: |
+          set -euo pipefail
           other=$(find lake-cache-staging -mindepth 1 ! -type f ! -type d)
           if [ -n "${other}" ]; then
             echo "::error::lake-cache-staging contains entries that are not regular files:"
