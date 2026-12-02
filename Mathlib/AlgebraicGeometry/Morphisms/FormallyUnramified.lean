@@ -6,9 +6,10 @@ Authors: Andrew Yang
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
-public import Mathlib.RingTheory.Ideal.IdempotentFG
 public import Mathlib.RingTheory.RingHom.Unramified
 public import Mathlib.RingTheory.Unramified.LocalRing
+
+import Mathlib.RingTheory.Ideal.IdempotentFG
 
 /-!
 # Formally unramified morphisms
@@ -20,7 +21,6 @@ We show that these properties are local, and are stable under compositions and b
 -/
 
 public section
-
 
 noncomputable section
 

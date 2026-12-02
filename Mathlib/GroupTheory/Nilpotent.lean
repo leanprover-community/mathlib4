@@ -6,10 +6,11 @@ Authors: Kevin Buzzard, Ines Wright, Joachim Breitner
 module
 
 public import Mathlib.Algebra.Group.Subgroup.Order
-public import Mathlib.GroupTheory.IndexNormal
 public import Mathlib.GroupTheory.Nilpotent.LowerCentralSeries
-public import Mathlib.GroupTheory.QuotientGroup.Simple
 public import Mathlib.GroupTheory.Sylow
+
+import Mathlib.GroupTheory.IndexNormal
+import Mathlib.GroupTheory.QuotientGroup.Simple
 
 /-!
 # Nilpotent groups
@@ -56,9 +57,8 @@ subgroup `G` of `G`, and `⊥` denotes the trivial subgroup `{1}`.
 * The `Group.nilpotencyClass` of `G ⧸ center G` is given explicitly, and an induction principle
   is derived from that.
 * `IsNilpotent.to_isSolvable`: If `G` is nilpotent, it is solvable.
-*  `IsNilpotent.commute_of_orderOf_coprime` : In a nilpotent group, two elements commute when their
+* `IsNilpotent.commute_of_orderOf_coprime` : In a nilpotent group, two elements commute when their
   orders are coprime.
-
 
 ## Warning
 
@@ -72,7 +72,6 @@ are not central series if `G` is not nilpotent is a standard abuse of notation.
 -/
 
 @[expose] public section
-
 
 open commutatorElement Subgroup
 
