@@ -48,7 +48,7 @@ theorem star_self_conjugate_eq_self_of_mem_extremePoints_unitClosedBall {a : A}
   /- Suppose `a` is an extreme point of the closed unit ball. Then we want to show that
   `a * star a * a = a`. It suffices to show `a * |a| = a`. -/
   let := spectralOrder A
-  let := spectralOrderedRing A
+  have := spectralOrderedRing A
   suffices a * abs a = a by grind [abs_mul_abs]
   obtain ⟨ha, h⟩ := mem_extremePoints_iff_left.mp ha
   simp only [mem_closedBall, dist_zero_right] at ha h
@@ -150,9 +150,9 @@ private theorem CStarAlgebra.right_identity_of_forall_eq_zero ⦃x : A⦄
     (hx : ∀ t, t - t * (star x * x) - x * star x * t + x * star x * t * (star x * x) = 0) (a : A) :
     a * (star x * x + x * star x - x * star x * (star x * x)) = a := by
   let := spectralOrder A
-  let := spectralOrderedRing A
+  have := spectralOrderedRing A
   let u := approximateUnit A
-  let hu := increasingApproximateUnit A
+  have hu := increasingApproximateUnit A
   let f (t : A) : A := t - t * (star x * x) - x * star x * t + x * star x * t * (star x * x)
   replace hx : ∀ t, f t = 0 := hx
   have h_tendsto : Tendsto (fun t ↦ a * f t) u
@@ -223,15 +223,15 @@ lemma CStarAlgebra.one_mem_extremePoints_unitClosedBall (A : Type*) [CStarAlgebr
   have hx' : IsStarNormal x := by simp [isStarNormal_iff_commute_realPart_imaginaryPart, ← ha']
   suffices (ℑ x : A) = 0 by rw [← realPart_add_I_smul_imaginaryPart x, ← ha', this]; simp
   let := spectralOrder A
-  let := spectralOrderedRing A
+  have := spectralOrderedRing A
   /- Note that `‖1 + (ℑ x) ^ 2‖ = ‖(ℜ x) ^ 2 + (ℑ x) ^ 2‖ = ‖star x * x‖ = ‖x‖ ^ 2 ≤ 1`.
   Therefore, `1 + (ℑ x) ^ 2 ≤ 1`, so `(ℑ x) ^ 2 ≤ 0`. Since `(ℑ x) ^ 2` is clearly nonnegative,
   we conclude that it is zero, and hence so also `ℑ x = 0`, as desired. -/
   rw [← sq_le_one_iff₀ (by positivity), sq, ← CStarRing.norm_star_mul_self,
     star_mul_self_eq_realPart_sq_add_imaginaryPart_sq, ← ha', mul_one, ← sq,
-    norm_le_one_iff_of_nonneg _ (add_nonneg zero_le_one (ℑ x).2.sq_nonneg)] at hx
-  rw [← norm_eq_zero, ← sq_eq_zero_iff, ← IsSelfAdjoint.norm_mul_self (ℑ x).2, ← sq, norm_eq_zero]
-  exact le_antisymm (by simpa using hx) (ℑ x).2.sq_nonneg
+    norm_le_one_iff_of_nonneg _ (add_nonneg zero_le_one (ℑ x).property.sq_nonneg)] at hx
+  rw [← norm_eq_zero, ← sq_eq_zero_iff, ← (ℑ x).property.norm_mul_self, ← sq, norm_eq_zero]
+  exact le_antisymm (by simpa using hx) (ℑ x).prop.sq_nonneg
 
 lemma unitary_subset_extremePoints_unitClosedBall (A : Type*) [CStarAlgebra A] :
     (unitary A : Set A) ⊆ extremePoints ℝ (closedBall 0 1) := by
