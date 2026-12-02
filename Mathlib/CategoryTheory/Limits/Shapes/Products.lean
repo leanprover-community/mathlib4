@@ -174,7 +174,7 @@ lemma Pi.hom_ext {f : β → C} [HasProduct f] {X : C} (g₁ g₂ : X ⟶ ∏ᶜ
 /-- The fan constructed of the projections from the product is limiting. -/
 @[to_dual /-- The cofan constructed of the inclusions from the coproduct is colimiting. -/]
 def productIsProduct (f : β → C) [HasProduct f] : IsLimit (Fan.mk _ (Pi.π f)) :=
-  IsLimit.ofIsoLimit (limit.isLimit (Discrete.functor f)) (Cone.ext (Iso.refl _))
+  IsLimit.ofIsoLimit (limit.isLimit (Discrete.functor f)) (Iso.refl _)
 
 -- TODO?: simp can prove this using `eqToHom_naturality`
 -- but `eqToHom_naturality` applies less easily than this lemma
@@ -549,7 +549,6 @@ def sigmaConstAdj [Limits.HasCoproducts.{v} C] (X : C) :
 /-!
 (Co)products over a type with a unique term.
 -/
-
 
 section Unique
 
