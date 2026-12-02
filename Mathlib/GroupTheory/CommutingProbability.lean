@@ -24,6 +24,13 @@ This file introduces the commuting probability of finite groups.
 
 * `commProb`: The commuting probability of a finite type with a multiplication operation.
 
+## Main statements
+
+* `isMulCommutative_of_five_eighths_lt_commProb`: A finite group with commuting probability
+  greater than `5 / 8` is commutative.
+* `isNilpotent_of_one_half_lt_commProb`: A finite group with commuting probability greater than
+  `1 / 2` is nilpotent.
+
 ## TODO
 
 * Neumann's theorem.
