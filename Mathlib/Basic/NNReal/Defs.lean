@@ -871,7 +871,7 @@ end Inv
 theorem abs_eq (x : ℝ≥0) : |(x : ℝ)| = x :=
   abs_of_nonneg x.property
 
-section Csupr
+section ciSup
 
 open Set
 
@@ -901,7 +901,7 @@ theorem iInf_const_zero {α : Sort*} : ⨅ _ : α, (0 : ℝ≥0) = 0 := by
   rw [← coe_inj, coe_iInf]
   exact Real.iInf_const_zero
 
-end Csupr
+end ciSup
 
 end NNReal
 
