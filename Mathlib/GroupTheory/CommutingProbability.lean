@@ -281,7 +281,7 @@ theorem isNilpotent_of_one_half_lt_commProb (h : 1 / 2 < commProb G) : IsNilpote
   rw [← hn, (center G).card_eq_card_quotient_mul_card_subgroup]
   exact lt_mul_of_one_lt_right Nat.card_pos ((center G).one_lt_card_iff_ne_bot.mpr hZ)
 
--- Construction of group with commuting probability 1/n
+-- Construction of group with commuting probability `1 / n`
 namespace DihedralGroup
 
 lemma commProb_odd {n : ℕ} (hn : Odd n) :
