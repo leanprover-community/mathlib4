@@ -98,6 +98,7 @@ theorem WalkingPair.equivBool_symm_apply_false : WalkingPair.equivBool.symm fals
 variable {C : Type u}
 
 /-- The function on the walking pair, sending the two points to `X` and `Y`. -/
+@[implicit_reducible]
 def pairFunction (X Y : C) : WalkingPair → C := fun j => WalkingPair.casesOn j X Y
 
 @[simp]

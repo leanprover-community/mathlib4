@@ -52,15 +52,15 @@ namespace Limits.Types
 variable (C : Type u) [Category.{v} C]
 
 /-- The functor mapping every object to `PUnit`. -/
+@[implicit_reducible]
 def constPUnitFunctor : C ⥤ Type w := (Functor.const C).obj PUnit.{w + 1}
 
 /-- The cocone on `constPUnitFunctor` with cone point `PUnit`. -/
-@[simps]
+@[simps, implicit_reducible]
 def pUnitCocone : Cocone (constPUnitFunctor.{w} C) where
   pt := PUnit
   ι := 𝟙 _
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If `C` is connected, the cocone on `constPUnitFunctor` with cone point `PUnit` is a colimit
 cocone. -/
 noncomputable def isColimitPUnitCocone [IsConnected C] : IsColimit (pUnitCocone.{w} C) where
