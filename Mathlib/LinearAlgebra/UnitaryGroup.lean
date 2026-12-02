@@ -8,8 +8,6 @@ module
 public import Mathlib.Algebra.Star.Unitary
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
-import Mathlib.Data.Matrix.Reflection
-
 /-!
 # The Unitary Group
 
