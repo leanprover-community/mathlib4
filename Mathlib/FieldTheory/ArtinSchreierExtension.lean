@@ -19,10 +19,6 @@ Let `K` be a field of prime characteristic `p`. Artin-Schreier theory classifies
 of `K` whose Galois group is cyclic of order `p`: they are obtained by adjoining a single root of a
 polynomial of the form `X ^ p - X - C a` for some `a` in `K`.
 
-## Naming convention
-
-* `artinSchreier` refers to a term of the form `X ^ p - X - C a`.
-
 ## Main definitions
 
 * `Polynomial.artinSchreier a`: the polynomial `X ^ p - X - C a`.
