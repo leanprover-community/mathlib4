@@ -42,11 +42,7 @@ Commands:
   unstage      Copy *.ltar files from the staging directory to the local cache
   unstage!     Copy *.ltar files from the staging directory to the local cache (overwrite existing files)
 
-  # Lake's cache
-  lake put|get   Upload or download mathlib and its dependencies in the
-                 format of Lake's cache; run `cache lake` for its options
-
-The upload commands (put, put!, put-staged, lake put) and their options and variables
+The upload commands (put, put!, put-staged) and their options and variables
 are internal to mathlib CI. To operate an external cache, 'stage' the
 artifacts, upload the staging directory under your endpoint's `f/` path with
 any storage client, and serve it to readers via MATHLIB_CACHE_GET_URL.
@@ -73,6 +69,13 @@ Options:
                      exclusive with --scope; always prints a security notice.
   --unsafe-window=N  Number of cached fork commits --unsafe will try (default
                      1). Implies --unsafe.
+  --lake             (get, get!, put) Transfer mathlib and its dependencies in the
+                     format of Lake's cache, for the mathlib commit of --scope
+                     (default: HEAD). `get --lake` downloads into Lake's cache and
+                     takes no ARGS; `get! --lake` downloads again what Lake's
+                     cache holds. `put --lake` needs --staging-dir= and is
+                     internal to mathlib CI. Accepts only --scope= and
+                     --staging-dir=.
 
 * Linked files refer to local cache files with corresponding Lean sources
 * Commands that end with '!' do not skip files: use them manually when a
@@ -101,6 +104,10 @@ Valid arguments are:
 * MATHLIB_CACHE_GET_URL   Download from this single URL as a flat namespace.
                           Allows third parties to use their own cache endpoint.
                           An empty value means unset.
+* MATHLIB_CACHE_LAKE      `1` or `true` selects --lake for get, get! and put.
+* MATHLIB_LAKE_CACHE_GET_URL
+                          The download root of --lake (default:
+                          https://lakecache.mathlib.org).
 * MATHLIB_CACHE_PARALLEL_MAX
                           Number of simultaneous curl transfers (default: 50).
                           Keep it well below the open-file limit (`ulimit -n`).
@@ -116,10 +123,6 @@ def main (args : List String) : IO Unit := do
   if args.isEmpty || parseFlagOpt "help" args then
     println help
     Process.exit 0
-  -- `lake` parses its own options.
-  if let "lake" :: rest := args then
-    CacheM.run (Cache.LakeCache.main rest)
-    return
   CacheM.run do
 
   -- split args and named options
@@ -131,6 +134,11 @@ def main (args : List String) : IO Unit := do
       IO.eprintln s!"Unknown option '{opt}'"
       IO.eprintln help
       Process.exit 1
+
+  -- Lake's cache needs neither the options below nor the hash memo, so it dispatches here.
+  if ← LakeCache.selected (args.headD "") options then
+    LakeCache.main args options
+    return
 
   if ← getEnvFlag "MATHLIB_CACHE_DEBUG_USE_LEGACY" (ifUnset := false) then
     IO.eprintln "Warning: MATHLIB_CACHE_DEBUG_USE_LEGACY is retired; \

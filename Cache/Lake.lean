@@ -8,16 +8,19 @@ module
 public import Cache.Upload
 public import Lake.Config.Cache
 public import Lake.Load.Manifest
+import Cache.Cli
+import Cache.Env
 
 /-!
 # Lake's cache, keyed by the mathlib commit
 
-`cache lake put` and `cache lake get` transfer the outputs of mathlib and of its dependencies in
-the format of Lake's cache (`lake cache`). Every package keeps its artifacts and its revision files
-under its own scope, `<prefix>/<name>/<toolchain-slug>`:
+`cache put --lake` and `cache get --lake` transfer the outputs of mathlib and of its dependencies
+in the format of Lake's cache (`lake cache`). `MATHLIB_CACHE_LAKE=1` selects `--lake` for these
+commands. Every package keeps its artifacts and its revision files under its own scope,
+`mathlib4/<name>/<toolchain-slug>`:
 
-    artifacts/<prefix>/<name>/<toolchain-slug>/<content-hash>.art
-    revisions/<prefix>/<name>/<toolchain-slug>/<mathlib-sha>.jsonl
+    artifacts/mathlib4/<name>/<toolchain-slug>/<content-hash>.art
+    revisions/mathlib4/<name>/<toolchain-slug>/<mathlib-sha>.jsonl
 
 `<name>` is the package name, `mathlib` for mathlib. The revision file of every package is named
 by the mathlib commit, not by the package's own commit. The mathlib commit fixes the revisions of
@@ -50,9 +53,12 @@ def toolchainSlug (toolchain : String) : String :=
   toolchain.trimAscii.copy.map fun c =>
     if c.isAlphanum || c == '.' || c == '_' || c == '-' then c else '-'
 
+/-- The first component of every scope. -/
+def scopePrefix : String := "mathlib4"
+
 /-- The scope of one package: its artifacts and its revision files. -/
-def packageScope (pfx name slug : String) : String :=
-  s!"{pfx}/{name}/{slug}"
+def packageScope (name slug : String) : String :=
+  s!"{scopePrefix}/{name}/{slug}"
 
 /-- The public download root of `get`: the bucket that mathlib's CI publishes to. -/
 def defaultGetURL : String := "https://lakecache.mathlib.org"
@@ -66,19 +72,18 @@ def artifactURL (root scope : String) (descr : ArtifactDescr) : String :=
 def revisionURL (root scope rev : String) : String :=
   s!"{root}/revisions/{scope}/{rev}.jsonl"
 
-/-- The commit, the toolchain slug and the prefix that select the revision files. -/
+/-- The commit and the toolchain slug that select the revision files. -/
 structure Target where
-  pfx : String
   rev : String
   slug : String
 
 /-- Resolves the target. `rev?` is a git ref of the Mathlib checkout of `CacheM`, `HEAD` when
 absent. The toolchain slug comes from the `lean-toolchain` of the workspace in the current
 directory, which names the toolchain that builds with the outputs. -/
-def resolveTarget (pfx : String) (rev? : Option String) : CacheM Target := do
+def resolveTarget (rev? : Option String) : CacheM Target := do
   let rev ← resolveGitRef (rev?.getD "HEAD")
   let toolchain ← IO.FS.readFile "lean-toolchain"
-  return { pfx, rev, slug := toolchainSlug toolchain }
+  return { rev, slug := toolchainSlug toolchain }
 
 /-- Runs a Lake logging action, and throws if it fails. -/
 def runLogger (x : LoggerIO α) : IO α := do
@@ -117,7 +122,7 @@ def put (stagingDir : FilePath) (target : Target) : CacheM Unit := do
       {stagedOutputsFile}"
   let config := curlConfigIn stagingDir
   for (name, dir) in pkgs do
-    let scope := packageScope target.pfx name target.slug
+    let scope := packageScope name target.slug
     let map ← runLogger (CacheMap.load (dir / stagedOutputsFile) (platformIndependent := true))
     let descrs ← runLogger map.collectOutputDescrs
     let uploads ← descrs.mapM fun descr => do
@@ -128,7 +133,7 @@ def put (stagingDir : FilePath) (target : Target) : CacheM Unit := do
     putFilesViaCurl s!"{root}/artifacts/{scope}" uploads config (overwrite := false)
       (signArgs ++ #["-H", s!"Content-Type: {CacheService.artifactContentType}"])
   for (name, dir) in pkgs do
-    let scope := packageScope target.pfx name target.slug
+    let scope := packageScope name target.slug
     putFilesViaCurl s!"{root}/revisions/{scope}"
       #[(dir / stagedOutputsFile, revisionURL root scope target.rev)] config (overwrite := true)
       (signArgs ++ #["-H", s!"Content-Type: {CacheService.mapContentType}"])
@@ -159,13 +164,14 @@ cache, and `.lake/cache` when it is empty or unset.
 The download root is `MATHLIB_LAKE_CACHE_GET_URL`, `defaultGetURL` when it is empty or unset.
 
 A missing revision file of mathlib is an error. A missing revision file of a dependency is a
-warning, and that dependency builds from source.
+warning, and that dependency builds from source. With `force := true`, `get` downloads the revision
+files and the artifacts again, also when Lake's cache holds them.
 
 Lake downloads the build archive of a dependency from Reservoir or from a GitHub release when the
 dependency has no build directory. `get` creates the build directory of every package of mathlib's
 workspace, so Lake builds these packages only from Lake's cache and from source.
 -/
-def get (target : Target) : CacheM Unit := do
+def get (target : Target) (force := false) : CacheM Unit := do
   let root := (normalizeBaseURL (← IO.getEnv "MATHLIB_LAKE_CACHE_GET_URL")).getD defaultGetURL
   let cacheDir := (← getEnvNonEmpty "LAKE_CACHE_DIR").getD ".lake/cache"
   let cache : Lake.Cache := ⟨cacheDir⟩
@@ -174,8 +180,8 @@ def get (target : Target) : CacheM Unit := do
   for name in ← packageNames do
     if let some dir := buildDirs[name]? then
       IO.FS.createDirAll dir
-    let scope := CacheServiceScope.ofString (packageScope target.pfx name target.slug)
-    let some map ← runLogger (service.downloadRevisionOutputs? target.rev cache name scope)
+    let scope := CacheServiceScope.ofString (packageScope name target.slug)
+    let some map ← runLogger (service.downloadRevisionOutputs? target.rev cache name scope (force := force))
       | if name == mathlibName then
           throw <| IO.userError s!"the Lake cache has no outputs of {name} for \
             commit {target.rev}"
@@ -184,29 +190,51 @@ def get (target : Target) : CacheM Unit := do
             {target.rev}; {name} builds from source"
           continue
     cache.writeMap name map (remoteScope? := some scope)
-    runLogger (do service.downloadArtifacts (← map.collectOutputDescrs) cache scope)
+    runLogger (do service.downloadArtifacts (← map.collectOutputDescrs) cache scope force)
 
-/-- The usage of `cache lake`. -/
-def usage : String :=
-  "Usage: cache lake put <staging-dir> [--prefix=PREFIX] [--rev=REF]\n       \
-    cache lake get [--prefix=PREFIX] [--rev=REF]\n\n\
-    PREFIX defaults to `mathlib4`. REF is a git ref of the Mathlib checkout, `HEAD` by default."
+/-- The environment variable that selects `--lake` for `get`, `get!` and `put`. -/
+def lakeEnvVar : String := "MATHLIB_CACHE_LAKE"
 
-/-- Runs `cache lake` with the arguments that follow `lake` on the command line. -/
-def main (args : List String) : CacheM Unit := do
-  let (opts, pos) := args.partition (·.startsWith "--")
-  let opt? (name : String) : Option String :=
-    (opts.reverse.find? (·.startsWith s!"--{name}=")).map (·.drop (name.length + 3) |>.copy)
-  for o in opts do
-    unless o.startsWith "--prefix=" || o.startsWith "--rev=" do
-      IO.eprintln s!"Unknown option '{o}'\n{usage}"
-      IO.Process.exit 1
-  let target ← resolveTarget ((opt? "prefix").getD "mathlib4") (opt? "rev")
-  match pos with
-  | ["put", dir] => put dir target
-  | ["get"] => get target
-  | _ =>
-    IO.eprintln usage
+/-- The commands that accept `--lake`. -/
+def lakeCommands : List String := ["get", "get!", "put"]
+
+/-- Whether `cache` runs `command` on Lake's cache: `--lake` is in `options`, or `command` accepts
+`--lake` and `MATHLIB_CACHE_LAKE` is on. -/
+def selected (command : String) (options : List String) : IO Bool := do
+  if Cli.parseFlagOpt "lake" options then
+    return true
+  return lakeCommands.contains command && (← getEnvFlag lakeEnvVar (ifUnset := false))
+
+/--
+Runs a command of `cache` on Lake's cache. `args` are the positional arguments and `options` the
+`--` options of the command line. `--scope=REF` selects the mathlib commit, `HEAD` by default.
+`put` uploads the staging directory of `--staging-dir=DIR`.
+-/
+def main (args options : List String) : CacheM Unit := do
+  let viaEnv := !Cli.parseFlagOpt "lake" options
+  let fail {α} (msg : String) : CacheM α := do
+    IO.eprintln msg
+    if viaEnv then
+      IO.eprintln s!"Note: {lakeEnvVar} selects `--lake` for {", ".intercalate lakeCommands}."
     IO.Process.exit 1
+  for o in options do
+    unless o == "--lake" || o.startsWith "--scope=" || o.startsWith "--staging-dir=" do
+      fail s!"The option '{o}' does not work with `--lake`.\n\
+        Note: `--lake` accepts `--scope=REF` and `--staging-dir=DIR`."
+  let target ← resolveTarget (← Cli.parseNamedOpt "scope" options)
+  match args with
+  | ["get"] => get target
+  | ["get!"] => get target (force := true)
+  | ["put"] =>
+    let some dir ← Cli.parseNamedOpt "staging-dir" options
+      | fail "`cache put --lake` needs `--staging-dir=DIR`."
+    put dir target
+  | "get" :: _ | "get!" :: _ =>
+    fail "`cache get --lake` takes no module or file arguments.\n\
+      Note: `--lake` downloads the outputs of every package of mathlib's workspace."
+  | cmd :: _ =>
+    fail s!"The command '{cmd}' does not work with `--lake`.\n\
+      Note: `--lake` works with {", ".intercalate lakeCommands}."
+  | [] => fail "`--lake` needs a command."
 
 end Cache.LakeCache
