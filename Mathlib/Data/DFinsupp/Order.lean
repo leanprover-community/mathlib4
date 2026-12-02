@@ -20,7 +20,6 @@ This file lifts order structures on the `α i` to `Π₀ i, α i`.
 
 * `DFinsupp.orderEmbeddingToFun`: The order embedding from finitely supported dependent functions
   to functions.
-
 -/
 
 @[expose] public section
@@ -32,7 +31,6 @@ variable {ι : Type*} {α : ι → Type*}
 namespace DFinsupp
 
 /-! ### Order structures -/
-
 
 section Zero
 variable [∀ i, Zero (α i)]

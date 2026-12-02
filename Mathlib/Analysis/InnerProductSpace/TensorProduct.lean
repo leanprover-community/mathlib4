@@ -20,7 +20,7 @@ This file provides the inner product space structure on tensor product spaces.
 We define the inner product on `E ⊗ F` by `⟪a ⊗ₜ b, c ⊗ₜ d⟫ = ⟪a, c⟫ * ⟪b, d⟫`, when `E` and `F` are
 inner product spaces.
 
-## Main definitions:
+## Main definitions
 
 * `TensorProduct.instNormedAddCommGroup`: the normed additive group structure on tensor products,
   where `‖x ⊗ₜ y‖ = ‖x‖ * ‖y‖`.
@@ -40,11 +40,10 @@ inner product spaces.
 * `OrthonormalBasis.tensorProduct`: the orthonormal basis of the tensor product of two orthonormal
   bases.
 
-## TODO:
+## TODO
 
 * Define the normed space without needing inner products, this should be analogous to
   `Mathlib/Analysis/NormedSpace/PiTensorProduct/InjectiveSeminorm.lean`.
-
 -/
 
 @[expose] public section
@@ -162,9 +161,11 @@ theorem dist_tmul_le (x x' : E) (y y' : F) :
     dist (x ⊗ₜ[𝕜] y) (x' ⊗ₜ y') ≤ ‖x‖ * ‖y‖ + ‖x'‖ * ‖y'‖ := by
   grw [dist_eq_norm, norm_sub_le]; simp
 
-theorem nndist_tmul_le (x x' : E) (y y' : F) :
-    nndist (x ⊗ₜ[𝕜] y) (x' ⊗ₜ y') ≤ ‖x‖₊ * ‖y‖₊ + ‖x'‖₊ * ‖y'‖₊ := by
+theorem nnDist_tmul_le (x x' : E) (y y' : F) :
+    nnDist (x ⊗ₜ[𝕜] y) (x' ⊗ₜ y') ≤ ‖x‖₊ * ‖y‖₊ + ‖x'‖₊ * ‖y'‖₊ := by
   grw [nnDist_eq_nnNorm, nnNorm_sub_le]; simp
+
+@[deprecated (since := "2026-11-07")] alias nndist_tmul_le := nnDist_tmul_le
 
 theorem edist_tmul_le (x x' : E) (y y' : F) :
     edist (x ⊗ₜ[𝕜] y) (x' ⊗ₜ y') ≤ ‖x‖ₑ * ‖y‖ₑ + ‖x'‖ₑ * ‖y'‖ₑ := by
@@ -710,13 +711,11 @@ theorem _root_.ContinuousLinearMap.lTensor_eq_mapL (g : G →L[𝕜] H) :
   apply ContinuousLinearMap.coe_inj.mp <| ext' ?_
   simp [TensorProduct.ext_iff_inner_right, ContinuousLinearMap.adjoint_inner_left]
 
-set_option backward.isDefEq.respectTransparency.types false in
 variable (G) in
 @[simp] theorem _root_.ContinuousLinearMap.adjoint_rTensor [CompleteSpace E] [CompleteSpace G]
     [CompleteSpace (E ⊗[𝕜] G)] [CompleteSpace (F ⊗[𝕜] G)] [CompleteSpace F] (f : E →L[𝕜] F) :
     (f.rTensor G).adjoint = f.adjoint.rTensor G := by simp [ContinuousLinearMap.rTensor_eq_mapL]
 
-set_option backward.isDefEq.respectTransparency.types false in
 variable (E) in
 @[simp] theorem _root_.ContinuousLinearMap.adjoint_lTensor [CompleteSpace E] [CompleteSpace G]
     [CompleteSpace (E ⊗[𝕜] H)] [CompleteSpace (E ⊗[𝕜] G)] [CompleteSpace H] (g : G →L[𝕜] H) :
@@ -740,7 +739,7 @@ open LinearMap
 /-- If `E` and `F` are continuously and linearly equivalent and `G` and `H` are continuously and
 linearly equivalent, then `E ⊗ G` and `F ⊗ H` are continuously and linearly equivalent. -/
 noncomputable def congrL (f : E ≃L[𝕜] F) (g : G ≃L[𝕜] H) : E ⊗[𝕜] G ≃L[𝕜] F ⊗[𝕜] H :=
-  ContinuousLinearEquiv.equivOfInverse' (mapL f g) (mapL f.symm g.symm)
+  ContinuousLinearEquiv.ofContinuousLinearMap (mapL f g) (mapL f.symm g.symm)
     (by ext; simp [← mapL_comp])
     (by ext; simp [← mapL_comp])
 

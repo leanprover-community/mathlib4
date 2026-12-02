@@ -10,7 +10,7 @@ inputs:
     # Default pinned commit used by workflows unless they explicitly override.
     # Update this ref as needed to pick up changes to mathlib-ci scripts
     # This is also updated automatically by .github/workflows/update_dependencies.yml
-    default: 117add59cbaac4e7401d02b7cf565b2906ef06c9
+    default: d843feb9cf81dd5f03cb29018ac570d2fcf7db4f
   path:
     description: Checkout destination path.
     required: false
@@ -49,5 +49,7 @@ runs:
         scripts_dir="${checkout_path}/scripts"
         echo "checkout_path=${checkout_path}" >> "$GITHUB_OUTPUT"
         echo "scripts_dir=${scripts_dir}" >> "$GITHUB_OUTPUT"
+        # Later steps run these scripts, so no step may modify the checkout.
+        chmod -R a-w "${checkout_path}"
         echo "CI_CHECKOUT_PATH=${checkout_path}" >> "$GITHUB_ENV"
         echo "CI_SCRIPTS_DIR=${scripts_dir}" >> "$GITHUB_ENV"

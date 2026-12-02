@@ -17,7 +17,6 @@ In this file we describe the characteristic of `R`-algebras.
 In particular we are interested in the characteristic of free algebras over `R`
 and the fraction field `FractionRing R`.
 
-
 ## Main results
 
 - `charP_of_injective_algebraMap` If `R →+* A` is an injective algebra map
@@ -26,7 +25,6 @@ and the fraction field `FractionRing R`.
 Instances constructed from this result:
 - Any `FreeAlgebra R X` has the same characteristic as `R`.
 - The `FractionRing R` of an integral domain `R` has the same characteristic as `R`.
-
 -/
 
 public section

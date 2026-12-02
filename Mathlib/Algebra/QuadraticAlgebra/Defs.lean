@@ -9,7 +9,6 @@ public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 
 import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 
-
 /-!
 # Quadratic Algebra
 
@@ -29,7 +28,6 @@ The canonical way of writing an element `r` of `R` in `QuadraticAlgebra R a b` i
 ## Tags
 
 Quadratic algebra, quadratic extension
-
 -/
 
 @[expose] public section

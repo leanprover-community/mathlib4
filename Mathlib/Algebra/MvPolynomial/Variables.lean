@@ -16,7 +16,6 @@ This file establishes many results about the variable sets of a multivariate pol
 The *variable set* of a polynomial $P \in R[X]$ is a `Finset` containing each $x \in X$
 that appears in a monomial in $P$.
 
-
 ## Main declarations
 
 * `MvPolynomial.vars p` : the finset of variables occurring in `p`.
@@ -38,11 +37,9 @@ As in other polynomial files, we typically use the notation:
 + `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
 
 + `p : MvPolynomial σ R`
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -63,7 +60,6 @@ variable [CommSemiring R] {p q : MvPolynomial σ R}
 section Vars
 
 /-! ### `vars` -/
-
 
 /-- `vars p` is the set of variables appearing in the polynomial `p` -/
 def vars (p : MvPolynomial σ R) : Finset σ :=
@@ -116,7 +112,7 @@ theorem vars_rename [DecidableEq τ] (f : σ → τ) (φ : MvPolynomial σ R) :
     (rename f φ).vars ⊆ φ.vars.image f := by
   obtain ⟨p, hp⟩ := exists_rename_coe_vars_eq φ
   rw [← Finset.coe_subset, coe_vars_subset_iff, AlgHom.mem_range]
-  refine ⟨p.rename (fun x => ⟨f x, Finset.mem_image.2 ⟨x, x.2, rfl⟩⟩), ?_⟩
+  refine ⟨p.rename (fun x => ⟨f x, Finset.mem_image.2 ⟨x, x.property, rfl⟩⟩), ?_⟩
   rw [rename_rename, Function.comp_def, ← Function.comp_def f, ← rename_rename, hp]
 
 theorem mem_vars_rename (f : σ → τ) (φ : MvPolynomial σ R) {j : τ} (h : j ∈ (rename f φ).vars) :
@@ -279,7 +275,6 @@ section EvalVars
 
 /-! ### `vars` and `eval` -/
 
-
 variable [CommSemiring S]
 
 theorem eval₂Hom_congr' {f₁ f₂ : R →+* S} {g₁ g₂ : σ → S} {p₁ p₂ : MvPolynomial σ R} :
@@ -289,7 +284,7 @@ theorem eval₂Hom_congr' {f₁ f₂ : R →+* S} {g₁ g₂ : σ → S} {p₁ p
   rintro rfl h rfl
   obtain ⟨p, hp⟩ := exists_rename_coe_vars_eq p₁
   rw [← hp, eval₂Hom_rename, eval₂Hom_rename]
-  congrm eval₂Hom f₁ (fun x : p₁.vars => $(h x.1 x.2 x.2)) p
+  congrm eval₂Hom f₁ (fun x : p₁.vars => $(h x.val x.property x.property)) p
 
 theorem eval₂Hom_eq_constantCoeff_of_vars (f : R →+* S) {g : σ → S} {p : MvPolynomial σ R}
     (hp : ∀ i ∈ p.vars, g i = 0) : eval₂Hom f g p = f (constantCoeff p) := by

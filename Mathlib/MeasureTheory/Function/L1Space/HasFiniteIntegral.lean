@@ -25,7 +25,6 @@ predicate `Integrable` in the corresponding file.
 ## Tags
 
 finite integral
-
 -/
 
 @[expose] public section
@@ -85,7 +84,6 @@ theorem lintegral_eNorm_neg {f : α → β} : ∫⁻ a, ‖(-f) a‖ₑ ∂μ = 
 @[deprecated (since := "2026-11-06")] alias lintegral_enorm_neg := lintegral_eNorm_neg
 
 /-! ### The predicate `HasFiniteIntegral` -/
-
 
 /-- `HasFiniteIntegral f μ` means that the integral `∫⁻ a, ‖f a‖ ∂μ` is finite.
   `HasFiniteIntegral f` means `HasFiniteIntegral f volume`. -/

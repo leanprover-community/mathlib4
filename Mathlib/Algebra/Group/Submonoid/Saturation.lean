@@ -27,7 +27,6 @@ lattice.
   `Submonoid.PowSaturated`.
 * `SaturatedSubmonoid`: the type of `Submonoid` satisfying `MulSaturated`. It is a complete lattice.
 * `Submonoid.saturation`: the smallest saturated submonoid containing a given submonoid.
-
 -/
 
 @[expose] public section
@@ -109,6 +108,11 @@ attribute [simp] mulSaturated SaturatedAddSubmonoid.addSaturated
 @[to_additive]
 theorem toSubmonoid_injective : (toSubmonoid (M := M)).Injective :=
   fun ⟨s₁, h₁⟩ ⟨s₂, h₂⟩ eq ↦ by congr
+
+@[to_additive (attr := simp)]
+theorem toSubmonoid_inj {s₁ s₂ : SaturatedSubmonoid M} :
+    s₁.toSubmonoid = s₂.toSubmonoid ↔ s₁ = s₂ :=
+  toSubmonoid_injective.eq_iff
 
 @[to_additive (attr := ext)]
 lemma ext {s₁ s₂ : SaturatedSubmonoid M} (h : s₁.toSubmonoid = s₂.toSubmonoid) : s₁ = s₂ :=
