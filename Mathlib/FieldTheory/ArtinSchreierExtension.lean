@@ -6,9 +6,11 @@ Authors: Kiran S. Kedlaya
 module
 
 public import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
-public import Mathlib.FieldTheory.Finite.Basic
-public import Mathlib.RingTheory.IsAdjoinRoot
-public import Mathlib.RingTheory.Trace.Basic
+public import Mathlib.Algebra.Polynomial.Splits
+
+import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+import Mathlib.RingTheory.IsAdjoinRoot
 
 /-!
 # Artin-Schreier Extensions
@@ -33,8 +35,7 @@ section CommRing
 
 variable {F : Type*} [CommRing F]
 
-open IntermediateField
-
+--open IntermediateField
 /--
 The Artin-Schreier polynomial defined by an element `a` of a ring `F` of exponential characteristic
 `p` is `X ^ p - X - C a`.
