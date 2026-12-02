@@ -1013,6 +1013,14 @@ instance (priority := 100) PseudoMetricSpace.toPseudoEMetricSpace : PseudoEMetri
       · simpa using add_le_add (dist_nonneg : 0 ≤ dist x y) dist_nonneg
     uniformity_edist := Metric.uniformity_edist }
 
+/-- A version of `Metric.tendsto_nhds` for almost all `x` along a filter `l` with the countable
+intersection property. The exceptional set of `x` on the right-hand side may depend on `ε`. -/
+theorem Metric.eventually_tendsto_nhds_iff {l : Filter X} [CountableInterFilter l]
+    {la : X → Filter β} {u : X → β → α} {a : X → α} :
+    (∀ᶠ x in l, Tendsto (u x) (la x) (𝓝 (a x))) ↔
+      ∀ ε > 0, ∀ᶠ x in l, ∀ᶠ n in la x, dist (u x n) (a x) < ε :=
+  uniformity_basis_dist.eventually_tendsto_nhds_iff
+
 /-- In a pseudometric space, an open ball of infinite radius is the whole space -/
 theorem Metric.eball_top_eq_univ (x : α) : eball x ∞ = Set.univ :=
   Set.eq_univ_iff_forall.mpr fun y => edist_lt_top y x
