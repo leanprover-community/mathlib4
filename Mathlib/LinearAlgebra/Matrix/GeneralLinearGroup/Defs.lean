@@ -64,6 +64,25 @@ lemma coe_scalar [Semiring R] (u : Rˣ) : ↑(scalar n u) = Matrix.scalar n u.va
 
 end CoeFnInstance
 
+/-- Coordinatewise units embed in the general linear group as diagonal matrices. -/
+def diagonal [Semiring R] : (n → Rˣ) →* GL n R :=
+  (Units.map (Matrix.diagonalRingHom n R).toMonoidHom).comp
+    MulEquiv.piUnits.symm.toMonoidHom
+
+@[simp]
+lemma coe_diagonal [Semiring R] (u : n → Rˣ) :
+    (diagonal u : Matrix n n R) = Matrix.diagonal fun i ↦ (u i : R) := rfl
+
+@[simp]
+lemma diagonal_apply [Semiring R] (u : n → Rˣ) (i j : n) :
+    diagonal u i j = if i = j then (u i : R) else 0 := rfl
+
+lemma diagonal_injective [Semiring R] : Function.Injective (diagonal : (n → Rˣ) → GL n R) := by
+  intro u v h
+  funext i
+  apply Units.ext
+  simpa using congr($(h) i i)
+
 variable [CommRing R]
 
 section DistribMulAction
@@ -109,7 +128,8 @@ theorem det_scalar (u : Rˣ) : det (scalar n u) = u ^ Fintype.card n := by
 
 lemma det_surjective [Nonempty n] : Function.Surjective (det : GL n R → Rˣ) := fun r ↦ by
   obtain ⟨i⟩ := ‹Nonempty n›
-  refine ⟨⟨diagonal fun j ↦ if j = i then r else 1, diagonal fun j ↦ if j = i then r⁻¹.val else 1,
+  refine ⟨⟨Matrix.diagonal fun j ↦ if j = i then r else 1,
+    Matrix.diagonal fun j ↦ if j = i then r⁻¹.val else 1,
     ?_, ?_⟩, by simp [det]⟩
   <;> simp only [diagonal_mul_diagonal, mul_ite, ite_mul, Units.mul_inv, one_mul, mul_one,
       diagonal_eq_one]
