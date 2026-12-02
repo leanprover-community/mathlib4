@@ -115,7 +115,7 @@ theorem commProb_def' : commProb G = Nat.card (ConjClasses G) / Nat.card G := by
   · rw [h, zero_mul, div_zero, div_zero]
   · exact mul_div_mul_right _ _ h
 
-theorem commProb_def'' [Fintype G] :
+theorem commProb_eq_sum_card_centralizer [Fintype G] :
     commProb G = (∑ g : G, Nat.card (centralizer {g})) / Nat.card G ^ 2 := by
   rw [commProb, ← Nat.card_sigma,
     Nat.card_congr (Equiv.subtypeProdEquivSigmaSubtype fun g h : G ↦ Commute g h)]
@@ -187,7 +187,8 @@ theorem isMulCommutative_of_five_eighths_lt_commProb (h : 5 / 8 < commProb G) :
     simp [Finset.sum_add_distrib, Finset.sum_ite, Nat.card_eq_fintype_card, Fintype.card_subtype,
       mul_comm]
   have key : 8 * ∑ g : G, Nat.card (centralizer {g}) ≤ 5 * Nat.card G ^ 2 := by nlinarith
-  rw [commProb_def'', lt_div_iff₀ (pow_pos (Nat.cast_pos.mpr Finite.card_pos) 2)] at h
+  rw [commProb_eq_sum_card_centralizer,
+    lt_div_iff₀ (pow_pos (Nat.cast_pos.mpr Finite.card_pos) 2)] at h
   have : ((8 * ∑ g : G, Nat.card (centralizer {g}) : ℕ) : ℚ) ≤ (5 * Nat.card G ^ 2 : ℕ) := by
     exact_mod_cast key
   push_cast at this h
