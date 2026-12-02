@@ -39,6 +39,20 @@ theorem Nat.mkDivMod_ofNat {n : ℕ} [NeZero n] (i j : ℕ) :
     Nat.mkDivMod (no_index (OfNat.ofNat i)) (no_index (OfNat.ofNat j : Fin n)) = n * i + j % n :=
   rfl
 
+/-- In a matrix with a single column, the array index of an entry is its row index. This lets `simp`
+compute the entries of column vectors such as `!![a; b; c] 1 j`. -/
+@[simp]
+theorem Nat.mkDivMod_fin_one (i : ℕ) (j : Fin 1) : Nat.mkDivMod i j = i := by
+  rw [Nat.mkDivMod_def]
+  have := j.isLt
+  omega
+
+/-- In the first row of a matrix, the array index of an entry is its column index. -/
+@[simp]
+theorem Nat.zero_mkDivMod {n : ℕ} (j : Fin n) : Nat.mkDivMod 0 j = j := by
+  rw [Nat.mkDivMod_def]
+  omega
+
 namespace Fin
 
 /-- Evaluate `Fin.mkDivMod` on numerals. This lets `simp` compute the entries of matrix literals

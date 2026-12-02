@@ -37,13 +37,9 @@ theorem denom_continuous : Continuous ↿denom := by unfold denom; fun_prop
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma continuous_toSL2R : Continuous toSL2R := by
-  refine continuous_induced_rng.mpr <| continuous_matrix fun i j ↦ ?_
-  fin_cases i <;> fin_cases j <;>
-    simp only [Fin.zero_eta, Fin.mk_one, Function.comp_apply, coe_toSL2R, Matrix.ofArray_apply,
-      Fin.mkDivMod_ofNat, Fin.getElem_fin, Fin.coe_ofNat_eq_mod, List.getElem_toArray,
-      List.getElem_cons_succ, List.getElem_cons_zero, Nat.reduceMod, Nat.reduceMul,
-      Nat.reduceAdd] <;>
-    fun_prop (disch := grind [im_pos])
+  apply continuous_induced_rng.mpr
+  simp only [Function.comp_def, coe_toSL2R]
+  fun_prop (disch := grind [im_pos])
 
 /-- The action of `SL(2, ℝ)` on `ℍ` is jointly continuous. -/
 instance instContinuousSMulSL2R : ContinuousSMul SL(2, ℝ) ℍ where

@@ -62,6 +62,14 @@ protected meta instance toExpr [ToLevel.{u}] [ToLevel.{uₘ}] [ToLevel.{uₙ}]
       have eM : Q($em' → $en' → $eα) := toExpr (show m' → n' → α from M)
       q(Matrix.of $eM) }
 
+/-- `Fin`-indexed matrices are reflected as `!![...]` literals. This instance is declared after
+`Matrix.toExpr`, so it takes precedence for such matrices. -/
+protected meta instance toExprFin [ToLevel.{u}] [Lean.ToExpr α] :
+    Lean.ToExpr (Matrix (Fin m) (Fin n) α) :=
+  have eα : Q(Type $(toLevel.{u})) := toTypeExpr α
+  { toTypeExpr := q(Matrix (Fin $m) (Fin $n) $eα)
+    toExpr := fun M => mkLiteralQ (α := eα) fun i j => (toExpr (M i j) : Q($eα)) }
+
 end ToExpr
 
 section Parser
