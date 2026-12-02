@@ -5,6 +5,7 @@ Authors: Thomas Browning, Seung-Hyeon Hyeon
 -/
 module
 
+public import Mathlib.GroupTheory.Nilpotent
 public import Mathlib.GroupTheory.SpecificGroups.Dihedral
 
 import Mathlib.Algebra.BigOperators.Fin
@@ -26,6 +27,8 @@ This file introduces the commuting probability of finite groups.
 
 ## Main statements
 
+* `commProb_le_commProb_quotient`: The commuting probability does not decrease when passing to a
+  quotient.
 * `isMulCommutative_of_five_eighths_lt_commProb`: A finite group with commuting probability
   greater than `5 / 8` is commutative.
 * `isNilpotent_of_one_half_lt_commProb`: A finite group with commuting probability greater than
@@ -194,8 +197,86 @@ theorem isMulCommutative_of_five_eighths_lt_commProb (h : 5 / 8 < commProb G) :
   push_cast at this h
   linarith
 
+/-- The commuting probability does not decrease when passing to a quotient. -/
+theorem commProb_le_commProb_quotient (N : Subgroup G) [N.Normal] :
+    commProb G ≤ commProb (G ⧸ N) := by
+  let f (x : G) : N := ⟨(x : G ⧸ N).out⁻¹ * x, QuotientGroup.eq.mp (QuotientGroup.out_eq' _)⟩
+  have hf (x : G) : x = (x : G ⧸ N).out * f x := by simp [f]
+  have key : Nat.card {p : G × G // Commute p.1 p.2} ≤
+      Nat.card {p : (G ⧸ N) × (G ⧸ N) // Commute p.1 p.2} * (Nat.card N * Nat.card N) := by
+    rw [← Nat.card_prod, ← Nat.card_prod]
+    refine Nat.card_le_card_of_injective (fun p ↦ (⟨((p.val.1 : G ⧸ N), (p.val.2 : G ⧸ N)),
+      p.property.map (QuotientGroup.mk' N)⟩, f p.val.1, f p.val.2)) fun p q hpq ↦ ?_
+    simp only [Prod.mk.injEq, Subtype.ext_iff] at hpq
+    ext
+    · rw [hf p.val.1, hf q.val.1, hpq.1.1, hpq.2.1]
+    · rw [hf p.val.2, hf q.val.2, hpq.1.2, hpq.2.2]
+  have hq : (0 : ℚ) < Nat.card (G ⧸ N) := Nat.cast_pos.mpr Nat.card_pos
+  have hN : (0 : ℚ) < Nat.card N := Nat.cast_pos.mpr Nat.card_pos
+  rw [commProb_def, commProb_def, N.card_eq_card_quotient_mul_card_subgroup, Nat.cast_mul,
+    div_le_div_iff₀ (by positivity) (by positivity)]
+  exact_mod_cast (Nat.mul_le_mul_right (Nat.card (G ⧸ N) ^ 2) key).trans_eq (by ring)
+
+/-- A nontrivial finite group with trivial center has commuting probability at most `1 / 2`. -/
+theorem commProb_le_one_half_of_center_eq_bot [Nontrivial G] (hZ : center G = ⊥) :
+    commProb G ≤ 1 / 2 := by
+  classical
+  have := Fintype.ofFinite G
+  have hn : 1 < Nat.card G := Finite.one_lt_card
+  have hp : 2 ≤ (Nat.card G).minFac := (Nat.minFac_prime hn.ne').two_le
+  -- Every nontrivial element has a centralizer of index at least `(Nat.card G).minFac`.
+  have hC (g : G) : (Nat.card G).minFac * Nat.card (centralizer {g}) ≤
+      Nat.card G + if g = 1 then (Nat.card G).minFac * Nat.card G - Nat.card G else 0 := by
+    split_ifs with hg
+    · rw [hg, centralizer_eq_top_iff_subset.mpr (by simp), card_top]
+      omega
+    · have : centralizer {g} ≠ ⊤ := fun h ↦
+        hg (mem_bot.mp (hZ ▸ centralizer_eq_top_iff_subset.mp h (Set.mem_singleton g)))
+      have hi := Nat.minFac_le_of_dvd (one_lt_index_of_ne_top this) (index_dvd_card _)
+      refine (Nat.mul_le_mul_right _ hi).trans_eq ?_
+      rw [mul_comm, card_mul_index, add_zero]
+  have hsum : (Nat.card G).minFac * ∑ g : G, Nat.card (centralizer {g}) ≤
+      Nat.card G * Nat.card G + ((Nat.card G).minFac * Nat.card G - Nat.card G) := by
+    rw [Finset.mul_sum]
+    refine (Finset.sum_le_sum fun g _ ↦ hC g).trans_eq ?_
+    simp [Finset.sum_add_distrib, Nat.card_eq_fintype_card]
+  -- The sum of the centralizer orders is `Nat.card G * Nat.card (ConjClasses G)`.
+  have hS : ∑ g : G, Nat.card (centralizer {g}) = Nat.card G * Nat.card (ConjClasses G) := by
+    have hG : (0 : ℚ) < Nat.card G := Nat.cast_pos.mpr Nat.card_pos
+    have h := (commProb_def' G).symm.trans (commProb_eq_sum_card_centralizer G)
+    rw [div_eq_div_iff hG.ne' (by positivity)] at h
+    have h : Nat.card (ConjClasses G) * Nat.card G ^ 2 =
+        (∑ g : G, Nat.card (centralizer {g})) * Nat.card G := by exact_mod_cast h
+    exact Nat.eq_of_mul_eq_mul_right Nat.card_pos (by rw [← h]; ring)
+  rw [hS] at hsum
+  set n := Nat.card G
+  set k := Nat.card (ConjClasses G)
+  set p := n.minFac
+  have hk : p * k + 1 ≤ n + p := by
+    refine Nat.le_of_mul_le_mul_left ?_ (by omega : 0 < n)
+    have : n ≤ p * n := Nat.le_mul_of_pos_left n (by omega)
+    have e1 : n * (p * k + 1) = p * (n * k) + n := by ring
+    have e2 : n * (n + p) = n * n + p * n := by ring
+    omega
+  rw [commProb_def', div_le_iff₀ (Nat.cast_pos.mpr (by omega))]
+  by_contra! hlt
+  have hlt : n < 2 * k := by exact_mod_cast (by linarith : (n : ℚ) < 2 * k)
+  rcases hp.eq_or_lt with h2 | h3
+  · obtain ⟨m, hm⟩ : 2 ∣ n := h2 ▸ Nat.minFac_dvd n
+    rw [← h2] at hk
+    omega
+  · nlinarith [Nat.mul_le_mul_left p hlt, Nat.mul_le_mul (by omega : 3 ≤ p) (by omega : 2 ≤ n)]
+
 /-- A finite group with commuting probability greater than `1 / 2` is nilpotent. -/
-theorem isNilpotent_of_one_half_lt_commProb (h : 1 / 2 < commProb G) : IsNilpotent G := by sorry
+theorem isNilpotent_of_one_half_lt_commProb (h : 1 / 2 < commProb G) : IsNilpotent G := by
+  induction hn : Nat.card G using Nat.strong_induction_on generalizing G with
+  | _ n ih =>
+  rcases subsingleton_or_nontrivial G with hG | hG
+  · infer_instance
+  have hZ : center G ≠ ⊥ := fun hZ ↦ h.not_ge (commProb_le_one_half_of_center_eq_bot hZ)
+  refine of_quotient_center_nilpotent (ih _ ?_ (h.trans_le (commProb_le_commProb_quotient _)) rfl)
+  rw [← hn, (center G).card_eq_card_quotient_mul_card_subgroup]
+  exact lt_mul_of_one_lt_right Nat.card_pos ((center G).one_lt_card_iff_ne_bot.mpr hZ)
 
 -- Construction of group with commuting probability 1/n
 namespace DihedralGroup
