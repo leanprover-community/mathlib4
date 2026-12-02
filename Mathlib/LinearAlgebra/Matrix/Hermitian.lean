@@ -282,6 +282,15 @@ theorem transpose_mem_skewAdjoint_iff :
     Aᵀ ∈ skewAdjoint (Matrix n n α) ↔ A ∈ skewAdjoint (Matrix n n α) :=
   ⟨transpose_mem_skewAdjoint, transpose_mem_skewAdjoint⟩
 
+theorem conjTranspose_mem_skewAdjoint (h : A ∈ skewAdjoint (Matrix n n α)) :
+    Aᴴ ∈ skewAdjoint (Matrix n n α) := by
+  rw [mem_skewAdjoint_iff, conjTranspose_conjTranspose, mem_skewAdjoint_iff.mp h, neg_neg]
+
+@[simp]
+theorem conjTranspose_mem_skewAdjoint_iff :
+    Aᴴ ∈ skewAdjoint (Matrix n n α) ↔ A ∈ skewAdjoint (Matrix n n α) :=
+  ⟨fun h => by simpa using conjTranspose_mem_skewAdjoint h, conjTranspose_mem_skewAdjoint⟩
+
 /-- A diagonal matrix is skew-Hermitian if and only if each diagonal entry is skew-adjoint. -/
 @[simp]
 theorem diagonal_mem_skewAdjoint_iff [DecidableEq n] {d : n → α} :
