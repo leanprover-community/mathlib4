@@ -34,6 +34,11 @@ Once Mathlib knows that a regular local ring is a domain (mathlib4#28683), the `
 assumption on `IsRegularInCodimensionLE.isDiscreteValuationRing_stalk` becomes redundant and should
 be removed, so that the result applies to every scheme satisfying `(R₁)` rather than only to
 integral ones.
+
+## References
+
+* [Alexander Grothendieck, *Éléments de géométrie algébrique IV, Seconde partie*,
+  EGA IV 5.8.2][ega-iv-2]
 -/
 
 @[expose] public section
@@ -46,7 +51,7 @@ namespace AlgebraicGeometry.Scheme
 
 /--
 Serre's condition `(Rₙ)`: a scheme is regular in codimension `≤ n` if all of its local rings of
-dimension at most `n` are regular local rings. See EGA IV₂ 5.8.2.
+dimension at most `n` are regular local rings.
 
 This condition is normally only considered for locally Noetherian schemes. Note that
 `IsRegularLocalRing` already requires the local rings in question to be Noetherian, so no such
