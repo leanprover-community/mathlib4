@@ -158,7 +158,6 @@ be monotone, when it is "just" monotone on `N`.
 
 See `Counterexamples/ZeroDivisorsInAddMonoidAlgebras.lean` for a counterexample. -/
 
-
 section Left
 
 variable [AddLeftStrictMono N]

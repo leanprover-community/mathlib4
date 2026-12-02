@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
 public import Mathlib.CategoryTheory.Limits.Shapes.Equivalence
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Limits and the category of (co)cones
 
@@ -25,7 +28,6 @@ instance of `Cone`, please refer to `Mathlib/CategoryTheory/Limits/Cones.lean`.
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory.Limits
 

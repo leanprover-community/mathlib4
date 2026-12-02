@@ -43,7 +43,6 @@ Upgrade `Equiv.sigma_congr_left`, `Equiv.sigma_congr`, `Equiv.sigma_assoc`,
 
 @[expose] public section
 
-
 namespace Sigma
 
 variable {ι : Type*} {α : ι → Type*}

@@ -15,7 +15,6 @@ import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Normed.Lp.SmoothApprox
 
-
 /-!
 # Schwartz space
 
@@ -391,7 +390,6 @@ section Seminorms
 
 /-! ### Seminorms on Schwartz space -/
 
-
 variable [NormedField 𝕜] [NormedSpace 𝕜 F] [SMulCommClass ℝ 𝕜 F]
 variable (𝕜)
 
@@ -497,7 +495,6 @@ section Topology
 
 /-! ### The topology on the Schwartz space -/
 
-
 variable [NormedField 𝕜] [NormedSpace 𝕜 F] [SMulCommClass ℝ 𝕜 F]
 variable (𝕜 E F)
 
@@ -531,6 +528,10 @@ instance instLocallyConvexSpace : LocallyConvexSpace ℝ 𝓢(E, F) :=
 instance instFirstCountableTopology : FirstCountableTopology 𝓢(E, F) :=
   (schwartz_withSeminorms ℝ E F).firstCountableTopology
 
+@[fun_prop]
+theorem continuous_seminorm (k n : ℕ) : Continuous (SchwartzMap.seminorm 𝕜 k n : 𝓢(E, F) → ℝ) :=
+  (schwartz_withSeminorms 𝕜 E F).continuous_seminorm (k, n)
+
 end Topology
 
 @[fun_prop]
@@ -561,7 +562,6 @@ end HasCompactSupport
 section CLM
 
 /-! ### Construction of continuous linear maps between Schwartz spaces -/
-
 
 variable [NormedField 𝕜] [NormedField 𝕜']
 variable [NormedAddCommGroup D] [NormedSpace ℝ D]
@@ -681,19 +681,20 @@ where finally
   · intros; simp
   · intros; simp
   · intro f
-    exact (B.bilinearRestrictScalars ℝ).isBoundedBilinearMap.contDiff.comp
+    exact (B.bilinearRestrictScalars ℝ ℝ).isBoundedBilinearMap.contDiff.comp
       ((f.smooth ⊤).prodMk hg.1)
   · intro ⟨k, n⟩
     rcases hg.norm_iteratedFDeriv_le_uniform n with ⟨l, C, hC, hgrowth⟩
     use Finset.Iic (l + k, n), ‖B‖ * ((n : ℝ) + (1 : ℝ)) * n.choose (n / 2) * (C * 2 ^ (l + k)),
       by positivity
     intro f x
-    simp_rw [← ContinuousLinearMap.bilinearRestrictScalars_apply_apply ℝ B]
     have hnorm_mul :=
-      ContinuousLinearMap.norm_iteratedFDeriv_le_of_bilinear (B.bilinearRestrictScalars ℝ)
+      ContinuousLinearMap.norm_iteratedFDeriv_le_of_bilinear (B.bilinearRestrictScalars ℝ ℝ)
       (f.smooth ⊤) hg.1 x (n := n) (mod_cast le_top)
+    simp only [ContinuousLinearMap.bilinearRestrictScalars_apply,
+      ContinuousLinearMap.coe_restrictScalars',
+      ContinuousLinearMap.norm_bilinearRestrictScalars] at hnorm_mul
     grw [hnorm_mul]
-    rw [ContinuousLinearMap.norm_bilinearRestrictScalars]
     move_mul [‖B‖, ‖B‖]
     gcongr ?_ * _
     rw [Finset.mul_sum]
@@ -1099,7 +1100,6 @@ section Integration
 
 /-! ### Integration -/
 
-
 open Real Filter MeasureTheory MeasureTheory.Measure Module
 
 variable [RCLike 𝕜]
@@ -1170,7 +1170,6 @@ end Integration
 section BoundedContinuousFunction
 
 /-! ### Inclusion into the space of bounded continuous functions -/
-
 
 open scoped BoundedContinuousFunction
 
