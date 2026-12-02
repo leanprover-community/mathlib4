@@ -172,27 +172,20 @@ jobs:
       # PROTOTYPE: a module that tries to change another module's outputs must fail.
       - name: hermetic probe
         run: |
-          export HERMETIC_RO_PATHS=/usr:/etc/timezone:/home/lean/.elan:/home/lean/actions-runner/_work
           shim="$PWD/hermetic-sysroot"
           cd pr-branch
+          HERMETIC_RO_PATHS="$(../tools-branch/scripts/hermetic/read-paths.sh "$shim" . Mathlib Archive Counterexamples Wanted)"
+          export HERMETIC_RO_PATHS
           ../tools-branch/scripts/hermetic/run-probe.sh "$shim" .lake/hermetic-probe
 
       # PROTOTYPE: rebuild a sample of Mathlib with the shim, then without it.
       - name: hermetic sample rebuild
         run: |
-          export HERMETIC_RO_PATHS=/usr:/etc/timezone:/home/lean/.elan:/home/lean/actions-runner/_work
           shim="$PWD/hermetic-sysroot"
           cd pr-branch
-          ../tools-branch/scripts/hermetic/rebuild-sample.sh "$shim" Mathlib/Tactic Mathlib/Order
-
-      - name: update {Mathlib, Tactic, Counterexamples, Archive}.lean
-        id: mk_all
-        continue-on-error: true # Allow workflow to continue, outcome checked later
-        # This runs `mk_all --check` from the `pr-branch` inside landrun
-        run: |
-          cd pr-branch
-          echo "Running mk_all --check (from pr-branch)..."
-          lake exe mk_all --check
+          HERMETIC_RO_PATHS="$(../tools-branch/scripts/hermetic/read-paths.sh "$shim" . Mathlib Archive Counterexamples Wanted)"
+          export HERMETIC_RO_PATHS
+          ../tools-branch/scripts/hermetic/rebuild-sample.sh "$shim" Mathlib/Tactic Mathlib/Util Mathlib/Order
 
       - name: begin gh-problem-match-wrap for build step
         uses: leanprover-community/gh-problem-matcher-wrap@65a654fcdf7b64ff7633bc7a558f7b46d59a27bf # 2026-06-25
@@ -214,7 +207,8 @@ jobs:
           echo "::endgroup::"
 
           # PROTOTYPE: Lake runs every `lean` process through the shim.
-          export HERMETIC_RO_PATHS=/usr:/etc/timezone:/home/lean/.elan:/home/lean/actions-runner/_work
+          HERMETIC_RO_PATHS="$(../tools-branch/scripts/hermetic/read-paths.sh ../hermetic-sysroot . Mathlib Archive Counterexamples Wanted)"
+          export HERMETIC_RO_PATHS
           export LAKE_OVERRIDE_LEAN=true
           export LEAN="$PWD/../hermetic-sysroot/bin/lean"
           ../tools-branch/scripts/lake-build-with-retry.sh Mathlib
@@ -271,6 +265,12 @@ jobs:
             continue-on-error: true
             run: |
               cd pr-branch
+              # PROTOTYPE: this build runs while the Mathlib outputs are staged, so
+              # it uses the shim too.
+              HERMETIC_RO_PATHS="$(../tools-branch/scripts/hermetic/read-paths.sh ../hermetic-sysroot . Mathlib Archive Counterexamples Wanted)"
+              export HERMETIC_RO_PATHS
+              export LAKE_OVERRIDE_LEAN=true
+              export LEAN="$PWD/../hermetic-sysroot/bin/lean"
               ../tools-branch/scripts/lake-build-with-retry.sh Archive Counterexamples Wanted
               # results of build at pr-branch/.lake/build_summary_Archive_Counterexamples_Wanted.json
 
@@ -401,6 +401,18 @@ jobs:
           path: cache-staging/
           # The `.ltar` files are already zstd-compressed; recompressing wastes CPU.
           compression-level: 0
+
+      # PROTOTYPE: `mk_all` is PR code that runs with `pr-branch/.lake/` writable, so it
+      # runs after the cache files are staged.
+      - name: update {Mathlib, Tactic, Counterexamples, Archive}.lean
+        id: mk_all
+        if: ${{ always() }}
+        continue-on-error: true # Allow workflow to continue, outcome checked later
+        # This runs `mk_all --check` from the `pr-branch` inside landrun
+        run: |
+          cd pr-branch
+          echo "Running mk_all --check (from pr-branch)..."
+          lake exe mk_all --check
 
       # Prune to this commit's `.ltar` set so the published snapshot is exactly master's
       # current cache. The local directory can also hold other `.ltar` files, such as

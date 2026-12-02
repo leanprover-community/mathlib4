@@ -1,0 +1,16 @@
+# Files outside the Lean sources that Mathlib modules read while they elaborate.
+#
+# In CI, `lean` can read the Lean sources, the build outputs and the paths in this
+# file. A module that reads any other file of the repository fails to build.
+#
+# Each line is `KIND PATH`. PATH is relative to the repository root. A directory
+# stands for all files below it.
+#
+#   key   The content goes into build outputs. The path is part of the cache key,
+#         so a change to it invalidates the cache of every module.
+#   read  The content affects messages only. The path is not part of the cache key.
+
+key  widget/src/penrose
+read docs/references.bib
+read scripts/forbiddenDirs.json
+read scripts/nolints_prime_decls.txt
