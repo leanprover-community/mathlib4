@@ -314,10 +314,8 @@ theorem isUnit_iff_eq_one_or_neg_one (h : discr a b < -4) {x : QuadraticAlgebra 
   have him : x.im = 0 := by
     by_contra him
     obtain _ | _ := (abs_eq zero_le_one).mp hx <;>
-    nlinarith [four_mul_norm_eq x, mul_self_pos.mpr him]
-  rw [← re_smul_add_im_smul x, him, zero_smul, add_zero, zsmul_eq_mul, mul_one, ← Int.cast_one,
-    ← Int.cast_neg, Int.cast_one, Int.cast_inj]
-  simpa [norm_def, him, ← pow_two] using hx
+      nlinarith [four_mul_norm_eq x, mul_self_pos.mpr him]
+  simpa [norm_def, him, QuadraticAlgebra.ext_iff, ← sq] using hx
 
 end Int
 
