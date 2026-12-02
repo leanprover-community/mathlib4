@@ -44,7 +44,7 @@ variable (eₙ : n → o) (eₘ : m → p) (A : Matrix n m α) (B : Matrix o p �
 and `eₘ` are injective, the entry at `(eₙ i, eₘ j)` is `A i j`, and every other entry is that
 of `B`. -/
 noncomputable def extendSubmatrix : Matrix o p α :=
-  of <| extend eₙ (fun i ↦ extend eₘ (A i) (B (eₙ i))) (of.symm B)
+  of <| extend eₙ (fun i ↦ extend eₘ (A.row i) (B.row (eₙ i))) B.row
 
 @[simp]
 theorem extendSubmatrix_apply_apply (hₙ : Injective eₙ) (hₘ : Injective eₘ) (i : n) (j : m) :
