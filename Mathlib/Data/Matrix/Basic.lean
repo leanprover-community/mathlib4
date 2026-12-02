@@ -618,6 +618,9 @@ between their coefficients. This is `Matrix.map` as a `NonUnitalRingHom`. -/
 @[simp] theorem mapMatrix_comp_mapMatrix (f : β →ₙ+* γ) (g : α →ₙ+* β) :
     f.mapMatrix.comp g.mapMatrix = ((f.comp g).mapMatrix : Matrix m m α →ₙ+* _) := rfl
 
+@[simp] theorem toAddMonoidHom_mapMatrix (f : α →ₙ+* β) :
+    f.mapMatrix (m := m).toAddMonoidHom = f.toAddMonoidHom.mapMatrix := rfl
+
 end NonUnitalRingHom
 
 namespace RingHom
@@ -645,6 +648,9 @@ theorem mapMatrix_comp (f : β →+* γ) (g : α →+* β) :
 protected lemma _root_.Matrix.map_pow {α β : Type*} [Semiring α] [Semiring β]
     (M : Matrix m m α) (f : α →+* β) (a : ℕ) : (M ^ a).map f = (M.map f) ^ a :=
   f.mapMatrix.map_pow M a
+
+@[simp] lemma toNonUnitalRingHom_mapMatrix (f : α →+* β) :
+    f.mapMatrix (m := m).toNonUnitalRingHom = f.toNonUnitalRingHom.mapMatrix := rfl
 
 end RingHom
 
@@ -674,6 +680,12 @@ theorem mapMatrix_symm (f : α ≃+* β) : f.mapMatrix.symm = (f.symm.mapMatrix 
 theorem mapMatrix_trans (f : α ≃+* β) (g : β ≃+* γ) :
     f.mapMatrix.trans g.mapMatrix = ((f.trans g).mapMatrix : Matrix m m α ≃+* _) :=
   rfl
+
+@[simp] theorem toAddEquiv_mapMatrix (f : α ≃+* β) :
+    f.mapMatrix (m := m).toAddEquiv = f.toAddEquiv.mapMatrix := rfl
+
+@[simp] theorem toNonUnitalRingHom_mapMatrix (f : α ≃+* β) :
+    f.mapMatrix (m := m).toNonUnitalRingHom = f.toNonUnitalRingHom.mapMatrix := rfl
 
 open MulOpposite in
 /-- For any ring `α`, we have ring isomorphism `Matₙₓₙ(αᵒᵖ) ≅ (Matₙₓₙ(α))ᵒᵖ` given by transpose.
@@ -720,6 +732,9 @@ between their coefficients. This is `Matrix.map` as a `NonUnitalAlgHom`. -/
 @[simp] theorem mapMatrix_comp_mapMatrix (f : β →ₛₙₐ[ψ] γ) (g : α →ₛₙₐ[φ] β) :
     f.mapMatrix.comp g.mapMatrix = ((f.comp g).mapMatrix : Matrix m m α →ₛₙₐ[χ] _) := rfl
 
+@[simp] theorem toNonUnitalRingHom_mapMatrix (f : α →ₛₙₐ[φ] β) :
+    f.mapMatrix (m := m).toNonUnitalRingHom = f.toNonUnitalRingHom.mapMatrix := rfl
+
 end NonUnitalAlgHom
 
 namespace AlgHom
@@ -744,6 +759,12 @@ theorem mapMatrix_id : (AlgHom.id R α).mapMatrix = AlgHom.id R (Matrix m m α) 
 theorem mapMatrix_comp (f : β →ₐ[R] γ) (g : α →ₐ[R] β) :
     f.mapMatrix.comp g.mapMatrix = ((f.comp g).mapMatrix : Matrix m m α →ₐ[R] _) :=
   rfl
+
+@[simp] lemma toRingHom_mapMatrix (f : α →ₐ[R] β) :
+    f.mapMatrix (m := m).toRingHom = f.toRingHom.mapMatrix := rfl
+
+@[simp] lemma toNonUnitalAlgHom_mapMatrix (f : α →ₐ[R] β) :
+    f.mapMatrix (m := m).toNonUnitalAlgHom = f.toNonUnitalAlgHom.mapMatrix := rfl
 
 end AlgHom
 
@@ -775,6 +796,9 @@ theorem mapMatrix_symm (f : α ≃ₐ[R] β) :
 theorem mapMatrix_trans (f : α ≃ₐ[R] β) (g : β ≃ₐ[R] γ) :
     f.mapMatrix.trans g.mapMatrix = ((f.trans g).mapMatrix : Matrix m m α ≃ₐ[R] _) :=
   rfl
+
+@[simp] lemma toRingEquiv_mapMatrix (f : α ≃ₐ[R] β) :
+    f.mapMatrix (m := m).toRingEquiv = f.toRingEquiv.mapMatrix := rfl
 
 /-- For any algebra `α` over a ring `R`, we have an `R`-algebra isomorphism
 `Matₙₓₙ(αᵒᵖ) ≅ (Matₙₓₙ(R))ᵒᵖ` given by transpose.
