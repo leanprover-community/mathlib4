@@ -213,6 +213,14 @@ Noetherian ring. -/
 instance isMulFG_subgroup [CommGroup G] [IsMulFG G] (H : Subgroup G) : IsMulFG H :=
   (Subgroup.fg_iff_add_fg H).mpr inferInstance
 
+/-- The domain of an injective homomorphism into a finitely generated commutative group is
+finitely generated. -/
+@[to_additive /-- The domain of an injective homomorphism into a finitely generated commutative
+additive group is finitely generated. -/]
+theorem IsMulFG.of_injective {G G' : Type*} [Group G] [CommGroup G'] [IsMulFG G'] (f : G →* G')
+    (hf : Function.Injective f) : IsMulFG G :=
+  .of_surjective (MonoidHom.ofInjective hf).symm (MulEquiv.surjective _)
+
 end CommGroup
 
 namespace Subgroup
