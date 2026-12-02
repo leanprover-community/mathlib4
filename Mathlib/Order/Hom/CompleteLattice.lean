@@ -125,7 +125,7 @@ def sSupHom.ofClass [SupSet α] [SupSet β] [FunLike F α β] [sSupHomClass F α
 /-- Turn a bundled morphism with a `FrameHomClass` instance into a `FrameHom`. -/
 def FrameHom.ofClass [CompleteLattice α] [CompleteLattice β] [FunLike F α β] [FrameHomClass F α β]
     (f : F) : FrameHom α β :=
-  ⟨f, FrameHomClass.map_sSup f⟩
+  { InfTopHom.ofClass f with map_sSup' := FrameHomClass.map_sSup f }
 
 /-- Turn a bundled morphism with a `CompleteLatticeHomClass` instance into a
 `CompleteLatticeHom`. -/
@@ -481,8 +481,7 @@ def _root_.OrderIso.toFrameHom (f : α ≃o β) : FrameHom α β := .ofClass f
 lemma _root_.OrderIso.coe_toFrameHom (f : α ≃o β) : ⇑f.toFrameHom = f := rfl
 
 /-- Reinterpret a `CompleteLatticeHom` as a `BoundedLatticeHom`. -/
-def toBoundedLatticeHom (f : CompleteLatticeHom α β) : BoundedLatticeHom α β :=
-  f
+def toBoundedLatticeHom (f : CompleteLatticeHom α β) : BoundedLatticeHom α β := .ofClass f
 
 lemma toFun_eq_coe (f : CompleteLatticeHom α β) : f.toFun = f := rfl
 
