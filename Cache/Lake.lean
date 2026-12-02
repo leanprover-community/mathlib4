@@ -54,6 +54,9 @@ def toolchainSlug (toolchain : String) : String :=
 def packageScope (pfx name slug : String) : String :=
   s!"{pfx}/{name}/{slug}"
 
+/-- The public download root of `get`: the bucket that mathlib's CI publishes to. -/
+def defaultGetURL : String := "https://lakecache.mathlib.org"
+
 /-- The URL of an artifact under `root`. Lake names every remote artifact `<hash>.art`, whatever
 the extension of the local file. -/
 def artifactURL (root scope : String) (descr : ArtifactDescr) : String :=
@@ -139,14 +142,13 @@ def packageNames : CacheM (Array String) := do
 Downloads the revision file and the artifacts of every package into Lake's cache for the
 workspace in the current directory: `LAKE_CACHE_DIR`, which `lake exe` and `lake env` set to that
 cache, and `.lake/cache` when it is empty or unset.
-The download root is `MATHLIB_LAKE_CACHE_GET_URL`.
+The download root is `MATHLIB_LAKE_CACHE_GET_URL`, `defaultGetURL` when it is empty or unset.
 
 A missing revision file of mathlib is an error. A missing revision file of a dependency is a
 warning, and that dependency builds from source.
 -/
 def get (target : Target) : CacheM Unit := do
-  let some root := normalizeBaseURL (← IO.getEnv "MATHLIB_LAKE_CACHE_GET_URL")
-    | throw <| IO.userError "cache lake get needs MATHLIB_LAKE_CACHE_GET_URL"
+  let root := (normalizeBaseURL (← IO.getEnv "MATHLIB_LAKE_CACHE_GET_URL")).getD defaultGetURL
   let cacheDir := (← getEnvNonEmpty "LAKE_CACHE_DIR").getD ".lake/cache"
   let cache : Lake.Cache := ⟨cacheDir⟩
   let service := CacheService.downloadService s!"{root}/artifacts" s!"{root}/revisions"
