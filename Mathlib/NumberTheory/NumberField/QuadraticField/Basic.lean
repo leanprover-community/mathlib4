@@ -32,8 +32,6 @@ For an integer `d` that is not a square, the quadratic field `ℚ(√d)` is real
   is `ℚ(√(discr K))`;
 * `NumberField.QuadraticField.nonempty_algEquiv_iff_discr_eq`: the discriminant is a complete
   invariant of quadratic fields;
-* `NumberField.QuadraticField.discr_quadraticAlgebra_of_isFundamentalDiscr`: if `D` is a
-  fundamental discriminant, then the discriminant of `ℚ(√D)` is `D`;
 * `NumberField.QuadraticField.discr_quadraticAlgebra_of_emod_four_eq_two_or_three`,
   `NumberField.QuadraticField.discr_quadraticAlgebra_of_emod_four_eq_one`: if `d` is squarefree,
   then the discriminant of `ℚ(√d)` is `4 * d` if `d ≡ 2, 3 mod 4` and `d` if `d ≡ 1 mod 4`.
@@ -45,9 +43,7 @@ The quadratic algebra `QuadraticAlgebra ℚ a b` is a field, hence a number fiel
 quadratic algebras therefore take a `[Fact (¬ IsSquare (QuadraticAlgebra.discr a b))]`
 assumption, or `[Fact (¬ IsSquare (d : ℚ))]` for `QuadraticAlgebra ℚ d 0`, from which instance
 search gets the `Field`, hence the `NumberField`, instance needed to state them. This assumption
-holds when `d` is squarefree and different from `1`, see `Squarefree.not_isSquare_intCast`, or
-when `d` is a fundamental discriminant different from `1`, see
-`Int.IsFundamentalDiscr.eq_one_of_isSquare`.
+holds when `d` is squarefree and different from `1`, see `Squarefree.not_isSquare_intCast`.
 -/
 
 public section
@@ -118,6 +114,8 @@ theorem nonempty_algEquiv_iff_discr_eq :
   exact ⟨(IsFractionRing.ringEquivOfRingEquiv (L := F)
     (e₁.trans e₂.symm).toRingEquiv).toRatAlgEquiv⟩
 
+open QuadraticAlgebra
+
 /-- If `QuadraticAlgebra.discr a b` is a fundamental discriminant, then the discriminant of the
 number field `QuadraticAlgebra ℚ a b` is `QuadraticAlgebra.discr a b`.
 See the implementation notes in the module docstring for the `Fact` assumption. -/
@@ -125,41 +123,38 @@ theorem discr_quadraticAlgebra_eq_discr {a b : ℤ}
     [Fact (¬ IsSquare (QuadraticAlgebra.discr (a : ℚ) (b : ℚ)))]
     (h : Int.IsFundamentalDiscr (QuadraticAlgebra.discr a b)) :
     discr (QuadraticAlgebra ℚ a b) = QuadraticAlgebra.discr a b :=
-  discr_eq_quadraticAlgebra_discr (QuadraticAlgebra.Int.algEquivIntegralClosure h).toRingEquiv.symm
+  discr_eq_quadraticAlgebra_discr (Int.algEquivIntegralClosure h).toRingEquiv.symm
 
-/-- If `D` is a fundamental discriminant, then the discriminant of `ℚ(√D)` is `D`.
+/-- If `d` is a fundamental discriminant, then the discriminant of `ℚ(√d)` is `d`.
 See the implementation notes in the module docstring for the `Fact` assumption. -/
-theorem discr_quadraticAlgebra_of_isFundamentalDiscr {D : ℤ} [Fact (¬ IsSquare (D : ℚ))]
-    (hD : Int.IsFundamentalDiscr D) :
-    discr (QuadraticAlgebra ℚ (D : ℚ) 0) = D := by
-  have hd : QuadraticAlgebra.discr (D / 4) (D % 4) = D :=
-    QuadraticAlgebra.discr_ediv_emod hD.emod_four_eq_zero_or_one
-  have : Fact (¬ IsSquare (QuadraticAlgebra.discr ((D / 4 : ℤ) : ℚ) ((D % 4 : ℤ) : ℚ))) :=
-    ⟨by rw [QuadraticAlgebra.discr_intCast, hd]; exact Fact.out⟩
-  obtain ⟨e⟩ : Nonempty (QuadraticAlgebra ℚ (D : ℚ) 0 ≃ₐ[ℚ]
-      QuadraticAlgebra ℚ (D / 4 : ℤ) (D % 4 : ℤ)) :=
-    QuadraticAlgebra.nonempty_algEquiv_iff_of_invertible_two.mpr ⟨(isUnit_of_invertible 2).unit,
-      by grind [IsUnit.unit_spec, QuadraticAlgebra.discr_intCast, QuadraticAlgebra.discr_def]⟩
-  rw [discr_eq_discr_of_algEquiv _ e, discr_quadraticAlgebra_eq_discr (by rwa [hd]), hd]
+theorem discr_quadraticAlgebra_of_isFundamentalDiscr {d : ℤ} [hF : Fact (¬ IsSquare (d : ℚ))]
+    (hd : Int.IsFundamentalDiscr d) :
+    discr (QuadraticAlgebra ℚ d 0) = d := by
+  have h : QuadraticAlgebra.discr ((d / 4 : ℤ) : ℚ) ((d % 4 : ℤ) : ℚ) = d := by
+    rw [discr_intCast, discr_ediv_emod hd.emod_four_eq_zero_or_one]
+  have : Fact (¬ IsSquare (QuadraticAlgebra.discr ((d / 4 : ℤ) : ℚ) ((d % 4 : ℤ) : ℚ))) :=
+    ⟨h ▸ hF.out⟩
+  rw [← discr_eq_discr_of_algEquiv _ (h ▸ algEquivDiscrZero _ _),
+    discr_quadraticAlgebra_eq_discr (by rwa [discr_ediv_emod hd.emod_four_eq_zero_or_one]),
+    discr_ediv_emod hd.emod_four_eq_zero_or_one]
 
 /-- If `d` is squarefree and `d ≡ 2, 3 mod 4`, then the discriminant of `ℚ(√d)` is `4 * d`.
 See the implementation notes in the module docstring for the `Fact` assumption. -/
 theorem discr_quadraticAlgebra_of_emod_four_eq_two_or_three {d : ℤ} [Fact (¬ IsSquare (d : ℚ))]
     (hd₁ : Squarefree d) (hd₂ : d % 4 = 2 ∨ d % 4 = 3) :
-    discr (QuadraticAlgebra ℚ (d : ℚ) 0) = 4 * d := by
-  have h₁ : QuadraticAlgebra.discr d 0 = 4 * d := by simp [QuadraticAlgebra.discr_def]
-  have h₂ : (QuadraticAlgebra.discr d 0).IsFundamentalDiscr :=
-    h₁ ▸ Int.isFundamentalDiscr_four_mul.mpr ⟨hd₁, hd₂⟩
-  have : Fact (¬ IsSquare (QuadraticAlgebra.discr (d : ℚ) ((0 : ℤ) : ℚ))) :=
-    ⟨by rw [QuadraticAlgebra.discr_intCast, Rat.isSquare_intCast_iff]
-        exact h₂.eq_one_of_isSquare.mt (by grind)⟩
-  simpa [h₁] using discr_quadraticAlgebra_eq_discr h₂
+    discr (QuadraticAlgebra ℚ d 0) = 4 * d := by
+  have hd : QuadraticAlgebra.discr (d : ℚ) 0 = (4 * d : ℤ) := by simp [discr_def]
+  have : Fact (¬ IsSquare ((4 * d : ℤ) : ℚ)) :=
+    ⟨hd ▸ isField_iff_not_isSquare_discr.mp <| Field.toIsField _⟩
+  rw [discr_eq_discr_of_algEquiv _ (hd ▸ algEquivDiscrZero _ _),
+    discr_quadraticAlgebra_of_isFundamentalDiscr]
+  exact Int.isFundamentalDiscr_iff_squarefree.mpr (Or.inr ⟨by simp, by simpa, by simpa⟩)
 
 /-- If `d` is squarefree and `d ≡ 1 mod 4`, then the discriminant of `ℚ(√d)` is `d`.
 See the implementation notes in the module docstring for the `Fact` assumption. -/
 theorem discr_quadraticAlgebra_of_emod_four_eq_one {d : ℤ} [Fact (¬ IsSquare (d : ℚ))]
     (hd₁ : Squarefree d) (hd₂ : d % 4 = 1) :
-    discr (QuadraticAlgebra ℚ (d : ℚ) 0) = d :=
+    discr (QuadraticAlgebra ℚ d 0) = d :=
   discr_quadraticAlgebra_of_isFundamentalDiscr
     (Int.isFundamentalDiscr_iff_squarefree.mpr (Or.inl ⟨hd₂, hd₁⟩))
 

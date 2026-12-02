@@ -95,18 +95,6 @@ theorem Squarefree.eq_zero_or_one_of_pow_of_not_isUnit [Monoid R] {x : R} {n : �
   have : x * x ∣ x ^ n := by rw [← sq]; exact pow_dvd_pow x h'
   exact h.squarefree_of_dvd this x (refl _)
 
-/-- If a nontrivial power of an element is squarefree, then this element is a unit. -/
-theorem Squarefree.isUnit_of_pow [Monoid R] {x : R} {n : ℕ} (hn : 2 ≤ n)
-    (h : Squarefree (x ^ n)) : IsUnit x := by
-  by_contra
-  grind [h.eq_zero_or_one_of_pow_of_not_isUnit this]
-
-/-- If a squarefree element is a square, then it is a unit. -/
-theorem Squarefree.isUnit_of_isSquare [Monoid R] {x : R} (hx : Squarefree x) (h : IsSquare x) :
-    IsUnit x := by
-  obtain ⟨r, rfl⟩ := h
-  exact (hx r dvd_rfl).mul (hx r dvd_rfl)
-
 theorem Squarefree.pow_dvd_of_pow_dvd [Monoid R] {x y : R} {n : ℕ}
     (hx : Squarefree y) (h : x ^ n ∣ y) : x ^ n ∣ x := by
   by_cases hu : IsUnit x

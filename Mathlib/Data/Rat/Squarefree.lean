@@ -42,5 +42,4 @@ theorem Squarefree.not_isSquare_intCast {d : ℤ} (hd : Squarefree d) (hd₁ : d
     ¬ IsSquare (d : ℚ) := by
   rw [Rat.isSquare_intCast_iff]
   rintro ⟨r, rfl⟩
-  obtain h | h := Int.isUnit_iff.mp (Squarefree.isUnit_of_pow le_rfl (by rwa [sq])) <;>
-    simp [h] at hd₁
+  obtain h | h := Int.isUnit_iff.mp (hd r dvd_rfl) <;> simp [h] at hd₁
