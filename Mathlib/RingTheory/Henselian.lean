@@ -36,6 +36,8 @@ In this case the first condition is automatic, and in the second condition we ma
 * `Henselian.TFAE`: equivalent ways of expressing the Henselian property for local rings
 * `IsAdicComplete.henselianRing`:
   a ring `R` with ideal `I` that is `I`-adically complete is Henselian at `I`
+* `Polynomial.eq_of_isRoot_of_sub_mem`: uniqueness of lifts of a simple root modulo an ideal
+  contained in the Jacobson radical
 
 ## References
 
@@ -243,17 +245,35 @@ instance (priority := 100) IsAdicComplete.henselianRing (R : Type*) [CommRing R]
         rw [SModEq.zero, Ideal.neg_mem_iff]
         exact Ideal.mul_mem_right _ _ h₁
 
+/-- Let `I` lie in the Jacobson radical of `R`, and let `f` be a polynomial over `R`.
+
+Suppose `f'(a₀)` is a unit modulo `I`.
+Then `f` has at most one root `a` with `a - a₀ ∈ I`. -/
+theorem Polynomial.eq_of_isRoot_of_sub_mem {R : Type*} [CommRing R] {I : Ideal R}
+    (hI : I ≤ Ring.jacobson R) {f : R[X]} {a₀ a b : R}
+    (h₂ : IsUnit (Ideal.Quotient.mk I (f.derivative.eval a₀)))
+    (ha : f.IsRoot a) (ha₀ : a - a₀ ∈ I) (hb : f.IsRoot b) (hb₀ : b - a₀ ∈ I) : a = b := by
+  have := isLocalHom_of_le_jacobson hI
+  obtain ⟨c, hc⟩ := exists_mul_sq_add_linear_part_eq_eval_add f b (a - b)
+  rw [add_sub_cancel, ha.eq_zero, hb.eq_zero, add_zero] at hc
+  -- The factor next to `a - b` is congruent to `f'(a₀)` modulo `I`, hence a unit.
+  have hu : IsUnit (c * (a - b) + f.derivative.eval b) := by
+    refine IsUnit.of_map (Ideal.Quotient.mk I) _ ?_
+    convert h₂ using 1
+    rw [Ideal.Quotient.eq]
+    have hab : a - b ∈ I := by simpa using I.sub_mem ha₀ hb₀
+    have hb' := SModEq.sub_mem.mp ((SModEq.sub_mem.mpr hb₀).eval f.derivative)
+    convert I.add_mem (I.mul_mem_left c hab) hb' using 1
+    ring
+  rw [← sub_eq_zero, ← hu.mul_right_eq_zero]
+  grind
+
 open Polynomial in
 @[stacks 06RR]
 theorem IsLocalRing.eq_of_eval_eq_zero_of_not_isUnit_sub {R : Type*} [CommRing R] [IsLocalRing R]
     {f : Polynomial R} {a b : R} (ha : f.eval a = 0) (hb : f.eval b = 0) (h : ¬ IsUnit (a - b))
-    (h' : IsUnit (f.derivative.eval a)) : a = b := by
-  obtain ⟨c, _⟩ := exists_mul_sq_add_linear_part_eq_eval_add f a (b - a)
-  have hc : (c * (b - a) + eval a (derivative f)) * (b - a) = 0 := by grind
-  suffices (c * (b - a) + eval a (derivative f)) ∉ maximalIdeal R by
-    rw [notMem_maximalIdeal, isUnit_iff_exists] at this
-    grind
-  by_contra
-  replace this := (maximalIdeal R).add_mem this ((maximalIdeal R).mul_mem_left c h)
-  ring_nf at this
-  contradiction
+    (h' : IsUnit (f.derivative.eval a)) : a = b :=
+  Polynomial.eq_of_isRoot_of_sub_mem (ringJacobson_eq_maximalIdeal R).ge
+    (h'.map _) ha (by simp) hb (by
+      rw [← neg_sub]
+      exact (maximalIdeal R).neg_mem ((mem_maximalIdeal _).mpr h))
