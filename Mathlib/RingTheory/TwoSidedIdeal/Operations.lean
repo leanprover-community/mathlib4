@@ -5,13 +5,8 @@ Authors: Jujian Zhang, Jireh Loreaux, Yunzhou Xie
 -/
 module
 
-public import Mathlib.Algebra.Group.Subgroup.Map
-public import Mathlib.Algebra.Module.Opposite
-public import Mathlib.Algebra.Module.Submodule.Lattice
-public import Mathlib.RingTheory.Congruence.Opposite
 public import Mathlib.RingTheory.Ideal.Defs
 public import Mathlib.RingTheory.TwoSidedIdeal.Lattice
-public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 
 /-!
 # Operations on two-sided ideals
@@ -28,7 +23,6 @@ This file defines operations on two-sided ideals of a ring `R`.
 - `TwoSidedIdeal.mem_span_iff_mem_addSubgroup_closure`: in a unital and associative ring, an
   element  `x` is in the two-sided ideal spanned by `s` if and only if `x` is in the closure of
   `{a*y*b | a, b ∈ R, y ∈ s}` as an additive subgroup.
-
 
 - `TwoSidedIdeal.comap`: pullback of a two-sided ideal; defined as the preimage of a
   two-sided ideal.
@@ -121,6 +115,7 @@ lemma map_mono {I J : TwoSidedIdeal R} (h : I ≤ J) :
 
 variable [NonUnitalRingHomClass F R S]
 
+set_option backward.isDefEq.respectTransparency false in
 /--
 Preimage of a two-sided ideal, as a two-sided ideal. -/
 def comap : TwoSidedIdeal S →o TwoSidedIdeal R where
@@ -136,6 +131,7 @@ lemma comap_le_comap {I J : TwoSidedIdeal S} (h : I ≤ J) :
     comap f I ≤ comap f J :=
   (comap f).monotone h
 
+set_option backward.isDefEq.respectTransparency false in
 lemma mem_comap {I : TwoSidedIdeal S} {x : R} :
     x ∈ I.comap f ↔ f x ∈ I := by
   simp [comap, RingCon.comap, mem_iff]
@@ -204,7 +200,8 @@ lemma mem_span_iff_mem_addSubgroup_closure_absorbing {s : Set R}
     | add x y _ _ hx hy => exact J.add_mem hx hy
     | neg x _ hx => exact J.neg_mem hx
 
-open Pointwise Set
+open scoped Pointwise
+open Set
 
 lemma set_mul_subset {s : Set R} {I : TwoSidedIdeal R} (h : s ⊆ I) (t : Set R) :
     t * s ⊆ I := by
@@ -227,17 +224,17 @@ lemma mem_span_iff_mem_addSubgroup_closure_nonunital {s : Set R} {z : R} :
   · refine mem_span_iff_mem_addSubgroup_closure_absorbing ?_ ?_
     · rintro x y (((hy | ⟨y, hy, r, -, rfl⟩) | ⟨r, -, y, hy, rfl⟩) |
         ⟨-, ⟨r', -, y, hy, rfl⟩, r, -, rfl⟩)
-      · exact .inl <| .inr <| ⟨x, mem_univ _, y, hy, rfl⟩
-      · exact .inr <| ⟨x * y, ⟨x, mem_univ _, y, hy, rfl⟩, r, mem_univ _, mul_assoc ..⟩
-      · exact .inl <| .inr <| ⟨x * r, mem_univ _, y, hy, mul_assoc ..⟩
-      · refine .inr <| ⟨x * r' * y, ⟨x * r', mem_univ _, y, hy, ?_⟩, ⟨r, mem_univ _, ?_⟩⟩
+      · exact .inl <| .inr ⟨x, mem_univ _, y, hy, rfl⟩
+      · exact .inr ⟨x * y, ⟨x, mem_univ _, y, hy, rfl⟩, r, mem_univ _, mul_assoc ..⟩
+      · exact .inl <| .inr ⟨x * r, mem_univ _, y, hy, mul_assoc ..⟩
+      · refine .inr ⟨x * r' * y, ⟨x * r', mem_univ _, y, hy, ?_⟩, ⟨r, mem_univ _, ?_⟩⟩
         all_goals simp [mul_assoc]
     · rintro y x (((hy | ⟨y, hy, r, -, rfl⟩) | ⟨r, -, y, hy, rfl⟩) |
         ⟨-, ⟨r', -, y, hy, rfl⟩, r, -, rfl⟩)
       · exact .inl <| .inl <| .inr ⟨y, hy, x, mem_univ _, rfl⟩
       · exact .inl <| .inl <| .inr ⟨y, hy, r * x, mem_univ _, (mul_assoc ..).symm⟩
-      · exact .inr <| ⟨r * y, ⟨r, mem_univ _, y, hy, rfl⟩, x, mem_univ _, rfl⟩
-      · refine .inr <| ⟨r' * y, ⟨r', mem_univ _, y, hy, rfl⟩, r * x, mem_univ _, ?_⟩
+      · exact .inr ⟨r * y, ⟨r, mem_univ _, y, hy, rfl⟩, x, mem_univ _, rfl⟩
+      · refine .inr ⟨r' * y, ⟨r', mem_univ _, y, hy, rfl⟩, r * x, mem_univ _, ?_⟩
         simp [mul_assoc]
 
 end NonUnitalRing
@@ -246,7 +243,8 @@ section Ring
 
 variable {R : Type*} [Ring R]
 
-open Pointwise Set in
+open scoped Pointwise in
+open Set in
 lemma mem_span_iff_mem_addSubgroup_closure {s : Set R} {z : R} :
     z ∈ span s ↔ z ∈ AddSubgroup.closure (univ * s * univ) := by
   trans z ∈ span (univ * s * univ)
@@ -263,24 +261,24 @@ lemma mem_span_iff_mem_addSubgroup_closure {s : Set R} {z : R} :
 
 variable (I : TwoSidedIdeal R)
 
-instance : SMul R I where smul r x := ⟨r • x.1, I.mul_mem_left _ _ x.2⟩
+instance : SMul R I where smul r x := ⟨r • x.val, I.mul_mem_left _ _ x.property⟩
 
-instance : SMul Rᵐᵒᵖ I where smul r x := ⟨r • x.1, I.mul_mem_right _ _ x.2⟩
+instance : SMul Rᵐᵒᵖ I where smul r x := ⟨r • x.val, I.mul_mem_right _ _ x.property⟩
 
 instance leftModule : Module R I :=
   Function.Injective.module _ (coeAddMonoidHom I) Subtype.coe_injective fun _ _ ↦ rfl
 
 @[simp]
-lemma coe_smul {r : R} {x : I} : (r • x : R) = r * (x : R) := rfl
+lemma coe_smul {r : R} {x : I} : (r • x : I) = r * (x : R) := rfl
 
 instance rightModule : Module Rᵐᵒᵖ I :=
   Function.Injective.module _ (coeAddMonoidHom I) Subtype.coe_injective fun _ _ ↦ rfl
 
 @[simp]
-lemma coe_mop_smul {r : Rᵐᵒᵖ} {x : I} : (r • x : R) = (x : R) * r.unop := rfl
+lemma coe_mop_smul {r : Rᵐᵒᵖ} {x : I} : (r • x : I) = (x : R) * r.unop := rfl
 
 instance : SMulCommClass R Rᵐᵒᵖ I where
-  smul_comm r s x := Subtype.ext <| smul_comm r s x.1
+  smul_comm r s x := Subtype.ext <| smul_comm r s x.val
 
 /--
 For any `I : RingCon R`, when we view it as an ideal, `I.subtype` is the injective `R`-linear map
@@ -288,7 +286,7 @@ For any `I : RingCon R`, when we view it as an ideal, `I.subtype` is the injecti
 -/
 @[simps]
 def subtype : I →ₗ[R] R where
-  toFun x := x.1
+  toFun x := x.val
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
@@ -305,7 +303,7 @@ map `I → Rᵐᵒᵖ`.
 -/
 @[simps]
 def subtypeMop : I →ₗ[Rᵐᵒᵖ] Rᵐᵒᵖ where
-  toFun x := MulOpposite.op x.1
+  toFun x := MulOpposite.op x.val
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
@@ -317,6 +315,7 @@ def fromIdeal : Ideal R →o TwoSidedIdeal R where
   toFun I := span I
   monotone' _ _ := span_mono
 
+set_option backward.isDefEq.respectTransparency false in
 lemma mem_fromIdeal {I : Ideal R} {x : R} :
     x ∈ fromIdeal I ↔ x ∈ span I := by simp [fromIdeal]
 
@@ -329,10 +328,12 @@ def asIdeal : TwoSidedIdeal R →o Ideal R where
     smul_mem' := fun r x hx => I.mul_mem_left r x hx }
   monotone' _ _ h _ h' := h h'
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma mem_asIdeal {I : TwoSidedIdeal R} {x : R} :
     x ∈ asIdeal I ↔ x ∈ I := by simp [asIdeal]
 
+set_option backward.isDefEq.respectTransparency false in
 lemma gc : GaloisConnection fromIdeal (asIdeal (R := R)) :=
   fun I J => ⟨fun h x hx ↦ h <| mem_span_iff.2 fun _ H ↦ H hx, fun h x hx ↦ by
     simp only [fromIdeal, OrderHom.coe_mk, mem_span_iff] at hx
@@ -344,6 +345,20 @@ lemma coe_asIdeal {I : TwoSidedIdeal R} : (asIdeal I : Set R) = I := rfl
 @[simp] lemma bot_asIdeal : (⊥ : TwoSidedIdeal R).asIdeal = ⊥ := rfl
 
 @[simp] lemma top_asIdeal : (⊤ : TwoSidedIdeal R).asIdeal = ⊤ := rfl
+
+lemma asIdeal_injective : Function.Injective (asIdeal : TwoSidedIdeal R → Ideal R) :=
+  fun I J h ↦ by ext x; rw [← mem_asIdeal, h, mem_asIdeal]
+
+@[simp] lemma asIdeal_inj {I J : TwoSidedIdeal R} : asIdeal I = asIdeal J ↔ I = J :=
+  asIdeal_injective.eq_iff
+
+@[simp] lemma asIdeal_le_asIdeal {I J : TwoSidedIdeal R} : asIdeal I ≤ asIdeal J ↔ I ≤ J := .rfl
+
+@[simp] lemma asIdeal_eq_top {I : TwoSidedIdeal R} : asIdeal I = ⊤ ↔ I = ⊤ := by
+  rw [← top_asIdeal, asIdeal_inj]
+
+@[simp] lemma asIdeal_eq_bot {I : TwoSidedIdeal R} : asIdeal I = ⊥ ↔ I = ⊥ := by
+  rw [← bot_asIdeal, asIdeal_inj]
 
 instance (I : TwoSidedIdeal R) : I.asIdeal.IsTwoSided :=
   ⟨fun _ ↦ by simpa using I.mul_mem_right _ _⟩
@@ -359,6 +374,29 @@ lemma mem_asIdealOpposite {I : TwoSidedIdeal R} {x : Rᵐᵒᵖ} :
     x ∈ asIdealOpposite I ↔ x.unop ∈ I := by
   simpa [asIdealOpposite, asIdeal, TwoSidedIdeal.mem_iff, RingCon.op_iff] using
     ⟨I.ringCon.symm, I.ringCon.symm⟩
+
+lemma asIdealOpposite_injective :
+    Function.Injective (asIdealOpposite : TwoSidedIdeal R → Ideal Rᵐᵒᵖ) := fun I J h ↦ by
+  ext x; rw [← MulOpposite.unop_op x, ← mem_asIdealOpposite, h, mem_asIdealOpposite]
+
+@[simp] lemma asIdealOpposite_inj {I J : TwoSidedIdeal R} :
+    asIdealOpposite I = asIdealOpposite J ↔ I = J := asIdealOpposite_injective.eq_iff
+
+@[simp] lemma asIdealOpposite_le_asIdealOpposite {I J : TwoSidedIdeal R} :
+    asIdealOpposite I ≤ asIdealOpposite J ↔ I ≤ J := by
+  simp only [le_iff_mem_imp_mem, mem_asIdealOpposite, MulOpposite.forall, MulOpposite.unop_op]
+
+@[simp] lemma asIdealOpposite_bot : (⊥ : TwoSidedIdeal R).asIdealOpposite = ⊥ := by
+  ext; simp [mem_asIdealOpposite]
+
+@[simp] lemma asIdealOpposite_top : (⊤ : TwoSidedIdeal R).asIdealOpposite = ⊤ := by
+  ext; simp [mem_asIdealOpposite]
+
+@[simp] lemma asIdealOpposite_eq_top {I : TwoSidedIdeal R} : asIdealOpposite I = ⊤ ↔ I = ⊤ := by
+  rw [← asIdealOpposite_top, asIdealOpposite_inj]
+
+@[simp] lemma asIdealOpposite_eq_bot {I : TwoSidedIdeal R} : asIdealOpposite I = ⊥ ↔ I = ⊥ := by
+  rw [← asIdealOpposite_bot, asIdealOpposite_inj]
 
 end Ring
 
@@ -407,6 +445,12 @@ lemma asIdeal_toTwoSided (I : Ideal R) [I.IsTwoSided] : I.toTwoSided.asIdeal = I
   ext
   simp
 
+@[simp]
+lemma toTwoSided_inj {I J : Ideal R} [I.IsTwoSided] [J.IsTwoSided] :
+    I.toTwoSided = J.toTwoSided ↔ I = J where
+  mp h := by rw [← asIdeal_toTwoSided I, h, asIdeal_toTwoSided]
+  mpr := by rintro rfl; rfl
+
 instance : CanLift (Ideal R) (TwoSidedIdeal R) TwoSidedIdeal.asIdeal (·.IsTwoSided) where
   prf I _ := ⟨I.toTwoSided, asIdeal_toTwoSided ..⟩
 
@@ -416,7 +460,7 @@ end Ideal
 @[simps] def TwoSidedIdeal.orderIsoIsTwoSided {R : Type*} [Ring R] :
     TwoSidedIdeal R ≃o {I : Ideal R // I.IsTwoSided} where
   toFun I := ⟨I.asIdeal, inferInstance⟩
-  invFun I := have := I.2; I.1.toTwoSided
+  invFun I := have := I.property; I.val.toTwoSided
   left_inv _ := by simp
   right_inv I := by simp
-  map_rel_iff' {I I'} := by simp [SetLike.le_def]
+  map_rel_iff' {I I'} := by simp [le_iff_mem_imp_mem]

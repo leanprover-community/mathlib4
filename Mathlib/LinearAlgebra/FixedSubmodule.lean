@@ -7,28 +7,24 @@ Authors: Antoine Chambert-Loir
 module
 
 public import Mathlib.GroupTheory.GroupAction.FixingSubgroup
-public import Mathlib.GroupTheory.GroupAction.SubMulAction.OfFixingSubgroup
-public import Mathlib.GroupTheory.GroupAction.Ring
 public import Mathlib.LinearAlgebra.DFinsupp
 public import Mathlib.LinearAlgebra.Quotient.Basic
+
+import Mathlib.Tactic.NormNum
 
 /-!
 # The fixed submodule of a linear map
 
 - `LinearMap.fixedSubmodule`: the submodule of a linear map consisting of its fixed points.
-
 -/
 
 @[expose] public section
 
 namespace LinearMap
 
-open Pointwise Submodule MulAction
-
 variable {R : Type*} [Semiring R]
   {U V : Type*} [AddCommMonoid U] [AddCommMonoid V]
   [Module R U] [Module R V] (e : V ≃ₗ[R] V)
-
 
 /-- The fixed submodule of a linear map. -/
 def fixedSubmodule (f : V →ₗ[R] V) : Submodule R V where
@@ -62,7 +58,8 @@ end LinearMap
 
 namespace LinearEquiv
 
-open Pointwise LinearMap Submodule MulAction
+open scoped Pointwise
+open LinearMap Submodule MulAction
 
 variable {R : Type*} [Semiring R]
   {U V : Type*} [AddCommMonoid U] [AddCommMonoid V]
@@ -80,7 +77,7 @@ theorem mem_stabilizer_submodule_of_le_fixedSubmodule
   rw [mem_stabilizer_submodule_iff_map_eq]
   apply le_antisymm
   · rintro _ ⟨x, hx : x ∈ W, rfl⟩
-    suffices e x = x by simpa [this, coe_coe]
+    suffices e x = x by simpa [this, coe_toLinearMap]
     rw [← coe_toLinearMap, ← mem_fixedSubmodule_iff]
     exact hW hx
   · intro x hx
@@ -99,14 +96,13 @@ theorem map_eq_of_mem_fixingSubgroup (W : Submodule R V)
   ext v
   simp only [mem_fixingSubgroup_iff, carrier_eq_coe, SetLike.mem_coe, LinearEquiv.smul_def] at he
   refine ⟨fun ⟨w, hv, hv'⟩ ↦ ?_, fun hv ↦ ?_⟩
-  · simp only [SetLike.mem_coe, coe_coe] at hv hv'
+  · simp only [SetLike.mem_coe, coe_toLinearMap] at hv hv'
     rwa [← hv', he w hv]
   · refine ⟨v, hv, he v hv⟩
 
-open Pointwise MulAction
-
 variable {R V : Type*} [Ring R] [AddCommGroup V] [Module R V]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- When `u : V ≃ₗ[R] V` maps a submodule `W` into itself,
 this is the induced linear equivalence of `V ⧸ W`, as a group homomorphism. -/
 def reduce (W : Submodule R V) : stabilizer (V ≃ₗ[R] V) W →* (V ⧸ W) ≃ₗ[R] (V ⧸ W) where
@@ -137,7 +133,6 @@ theorem fixedReduce_mk (e : V ≃ₗ[R] V) (x : V) :
     fixedReduce e (Submodule.Quotient.mk x) = Submodule.Quotient.mk (e x) :=
   rfl
 
-@[simp]
 theorem fixedReduce_mkQ (e : V ≃ₗ[R] V) (x : V) :
     fixedReduce e (e.fixedSubmodule.mkQ x) = e.fixedSubmodule.mkQ (e x) :=
   rfl

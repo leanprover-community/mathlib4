@@ -6,7 +6,6 @@ Authors: Pietro Monticone, Rémy Degenne, Lorenzo Luccioli
 module
 
 public import Mathlib.Analysis.Complex.Exponential
-public import Mathlib.Data.EReal.Basic
 
 /-!
 # Extended Nonnegative Real Exponential
@@ -16,14 +15,17 @@ to the extended reals `EReal`. The function takes values
 in the extended nonnegative reals `ℝ≥0∞`, with `exp ⊥ = 0` and `exp ⊤ = ⊤`.
 
 ## Main Definitions
+
 - `EReal.exp`: The extension of the real exponential to `EReal`.
 
 ## Main Results
+
 - `EReal.exp_strictMono`: `exp` is increasing;
 - `EReal.exp_neg`, `EReal.exp_add`: `exp` satisfies
   the identities `exp (-x) = (exp x)⁻¹` and `exp (x + y) = exp x * exp y`.
 
 ## Tags
+
 ENNReal, EReal, exponential
 -/
 
@@ -86,12 +88,6 @@ lemma exp_monotone : Monotone exp := exp_strictMono.monotone
 @[simp] lemma exp_le_one_iff {a : EReal} : exp a ≤ 1 ↔ a ≤ 0 := exp_zero ▸ @exp_le_exp_iff a 0
 
 @[simp] lemma one_le_exp_iff {a : EReal} : 1 ≤ exp a ↔ 0 ≤ a := exp_zero ▸ @exp_le_exp_iff 0 a
-
-@[deprecated exp_monotone (since := "2025-10-20")]
-lemma exp_le_exp {a b : EReal} (h : a ≤ b) : exp a ≤ exp b := by simpa
-
-@[deprecated exp_strictMono (since := "2025-10-20")]
-lemma exp_lt_exp {a b : EReal} (h : a < b) : exp a < exp b := by simpa
 
 end Monotonicity
 

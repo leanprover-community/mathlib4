@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicTopology.Quasicategory.Basic
 public import Mathlib.AlgebraicTopology.SimplicialSet.StrictSegal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Strict Segal simplicial sets are quasicategories
 
@@ -19,12 +22,14 @@ In this file, we prove that any simplicial set satisfying the strict Segal
 condition is a quasicategory.
 -/
 
-@[expose] public section
+public section
 
 universe u
 
 open CategoryTheory
-open Simplicial SimplicialObject SimplexCategory
+open SimplicialObject SimplexCategory
+
+open scoped Simplicial
 
 namespace SSet.StrictSegal
 

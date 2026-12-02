@@ -5,8 +5,12 @@ Authors: Yakov Pechersky
 -/
 module
 
-public import Mathlib.Algebra.Order.Hom.Basic
 public import Mathlib.Analysis.Normed.Group.Basic
+
+import Mathlib.Algebra.Order.Hom.GroupNorm
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Constructing (semi)normed groups from (semi)normed homs
@@ -18,7 +22,7 @@ See `Mathlib/Analysis/Normed/Order/Hom/Ultra.lean` for further upgrades to nonar
 groups.
 -/
 
-@[expose] public section
+public section
 
 variable {F α : Type*} [FunLike F α ℝ]
 

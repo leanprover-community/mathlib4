@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.Category.BddLat
 public import Mathlib.Order.Hom.CompleteLattice
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of complete lattices
 
@@ -15,7 +18,6 @@ This file defines `CompleteLat`, the category of complete lattices.
 -/
 
 @[expose] public section
-
 
 universe u
 
@@ -34,6 +36,11 @@ attribute [instance] CompleteLat.str
 initialize_simps_projections CompleteLat (carrier → coe, -str)
 
 namespace CompleteLat
+
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `CompleteLat.of X` as `↧X`. -/
+@[app_delab CompleteLat.of]
+meta def delabOf : Delab := CategoryTheory.delabOf
 
 instance : CoeSort CompleteLat (Type _) :=
   ⟨CompleteLat.carrier⟩
@@ -56,14 +63,14 @@ instance : ConcreteCategory CompleteLat (CompleteLatticeHom · ·) where
   ofHom f := f
 
 instance hasForgetToBddLat : HasForget₂ CompleteLat BddLat where
-  forget₂.obj X := .of X
+  forget₂.obj X := ↧X
   forget₂.map f := BddLat.ofHom (CompleteLatticeHom.toBoundedLatticeHom f)
 
 /-- Constructs an isomorphism of complete lattices from an order isomorphism between them. -/
 @[simps]
 def Iso.mk {α β : CompleteLat.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ConcreteCategory.ofHom e
-  inv := ConcreteCategory.ofHom e.symm
+  hom := ConcreteCategory.ofHom e.toCompleteLatticeHom
+  inv := ConcreteCategory.ofHom e.symm.toCompleteLatticeHom
   hom_inv_id := by ext; exact e.symm_apply_apply _
   inv_hom_id := by ext; exact e.apply_symm_apply _
 

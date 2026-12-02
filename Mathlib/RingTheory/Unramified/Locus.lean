@@ -15,6 +15,7 @@ import Mathlib.RingTheory.Localization.InvSubmonoid
 # Unramified locus of an algebra
 
 ## Main results
+
 - `Algebra.unramifiedLocus` : The set of primes that is unramified over the base.
 - `Algebra.basicOpen_subset_unramifiedLocus_iff` :
   `D(f)` is contained in the unramified locus if and only if `A_f` is unramified over `R`.
@@ -22,6 +23,8 @@ import Mathlib.RingTheory.Localization.InvSubmonoid
   The unramified locus is the whole spectrum if and only if `A` is unramified over `R`.
 - `Algebra.isOpen_unramifiedLocus` :
   If `A` is (essentially) of finite type over `R`, then the unramified locus is open.
+- `Algebra.IsUnramifiedIn` :
+  A prime `𝔭` of `R` is unramified in `A` if every prime of `A` lying over `𝔭` is unramified.
 -/
 
 @[expose] public section
@@ -53,6 +56,7 @@ def unramifiedLocus : Set (PrimeSpectrum A) :=
 lemma IsUnramifiedAt.comp
     (p : Ideal A) (P : Ideal B) [P.LiesOver p] [p.IsPrime] [P.IsPrime]
     [IsUnramifiedAt R p] [IsUnramifiedAt A P] : IsUnramifiedAt R P := by
+  let := Localization.AtPrime.algebraOfLiesOver p P
   have : FormallyUnramified (Localization.AtPrime p) (Localization.AtPrime P) :=
     .of_restrictScalars A _ _
   exact FormallyUnramified.comp R (Localization.AtPrime p) _
@@ -62,7 +66,9 @@ lemma IsUnramifiedAt.of_restrictScalars (P : Ideal B) [P.IsPrime]
     [IsUnramifiedAt R P] : IsUnramifiedAt A P :=
   FormallyUnramified.of_restrictScalars R _ _
 
-instance (p : Ideal R) [p.IsPrime] (q : Ideal A) [q.IsPrime] [q.LiesOver p] [IsUnramifiedAt R q] :
+instance (p : Ideal R) [p.IsPrime] (q : Ideal A) [q.IsPrime] [IsUnramifiedAt R q]
+    [Algebra (Localization.AtPrime p) (Localization.AtPrime q)]
+    [IsScalarTower R (Localization.AtPrime p) (Localization.AtPrime q)] :
     FormallyUnramified (Localization.AtPrime p) (Localization.AtPrime q) :=
   .of_restrictScalars R _ _
 
@@ -71,7 +77,7 @@ open _root_.TensorProduct in
 then `κ(P) ⊗ A` is unramified at `Q'` (the prime corresponding to `Q`) over `κ(P)`. -/
 theorem IsUnramifiedAt.residueField
     (P : Ideal R) [P.IsPrime] (Q : Ideal A) [Q.IsPrime]
-    [Q.LiesOver P] [Algebra.IsUnramifiedAt R Q]
+    [Algebra.IsUnramifiedAt R Q]
     (Q' : Ideal (P.Fiber A)) [Q'.IsPrime]
     (hQ' : Q = Q'.comap Algebra.TensorProduct.includeRight.toRingHom) :
     IsUnramifiedAt P.ResidueField Q' := by
@@ -85,6 +91,22 @@ theorem IsUnramifiedAt.residueField
   exact .of_surjective _ hf
 
 end
+
+section IsUnramifiedIn
+
+variable {R : Type*} [CommRing R]
+
+/-- A prime `𝔭` of `R` is unramified in `A` if every prime ideal `𝔓` of `A` lying over `𝔭` is
+unramified. -/
+def IsUnramifiedIn (A : Type*) [CommRing A] [Algebra R A] (𝔭 : Ideal R) : Prop :=
+  ∀ (𝔓 : Ideal A) (_ : 𝔓.IsPrime), 𝔓.LiesOver 𝔭 → Algebra.IsUnramifiedAt R 𝔓
+
+variable (A : Type*) [CommRing A] [Algebra R A]
+
+theorem isUnramifiedIn_top : IsUnramifiedIn A (⊤ : Ideal R) :=
+  fun P hP _ ↦ (hP.ne_top ((Ideal.eq_top_iff_of_liesOver P (⊤ : Ideal R)).mpr rfl)).elim
+
+end IsUnramifiedIn
 
 section
 
@@ -111,6 +133,14 @@ lemma unramifiedLocus_eq_univ_iff :
     unramifiedLocus R A = Set.univ ↔ Algebra.FormallyUnramified R A := by
   rw [unramifiedLocus_eq_compl_support, compl_eq_comm, Set.compl_univ, eq_comm,
     Module.support_eq_empty_iff, Algebra.formallyUnramified_iff]
+
+theorem formallyUnramified_iff_forall :
+    FormallyUnramified R A ↔ ∀ q : PrimeSpectrum A, IsUnramifiedAt R q.asIdeal :=
+  unramifiedLocus_eq_univ_iff.symm.trans Set.eq_univ_iff_forall
+
+theorem unramified_iff_forall [FiniteType R A] :
+    Unramified R A ↔ ∀ q : PrimeSpectrum A, IsUnramifiedAt R q.asIdeal :=
+  .trans ⟨fun h ↦ h.formallyUnramified, fun h ↦ ⟨h, inferInstance⟩⟩ formallyUnramified_iff_forall
 
 lemma isOpen_unramifiedLocus [EssFiniteType R A] : IsOpen (unramifiedLocus R A) := by
   rw [unramifiedLocus_eq_compl_support, Module.support_eq_zeroLocus]

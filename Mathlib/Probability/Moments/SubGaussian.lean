@@ -6,7 +6,6 @@ Authors: Rémy Degenne
 module
 
 public import Mathlib.Probability.Kernel.Condexp
-public import Mathlib.Probability.Moments.MGFAnalytic
 public import Mathlib.Probability.Moments.Tilted
 
 /-!
@@ -117,7 +116,6 @@ a conditional expectation, `(μ.trim hm)`-almost surely:
 
 * [R. Vershynin, *High-dimensional probability: An introduction with applications in data
   science*][vershynin2018high]
-
 -/
 
 @[expose] public section
@@ -171,35 +169,41 @@ lemma ae_forall_integrable_exp_mul (h : HasSubgaussianMGF X c κ ν) :
   filter_upwards [h_int] with ω' h_int t
   exact integrable_exp_mul_of_le_of_le (h_int _) (h_int _) (Int.floor_le t) (Int.le_ceil t)
 
+lemma ae_isFiniteMeasure (h : HasSubgaussianMGF X c κ ν) :
+    ∀ᵐ ω' ∂ν, IsFiniteMeasure (κ ω') := by
+  filter_upwards [h.ae_integrable_exp_mul 0, h.mgf_le] with ω' h h_mgf
+  simpa [integrable_const_iff] using h
+
+lemma isFiniteMeasure (h : HasSubgaussianMGF X c κ ν) :
+    IsFiniteMeasure (κ ∘ₘ ν) := by
+  simpa [integrable_const_iff] using h.integrable_exp_mul 0
+
 lemma ae_forall_memLp_exp_mul (h : HasSubgaussianMGF X c κ ν) (p : ℝ≥0) :
     ∀ᵐ ω' ∂ν, ∀ t, MemLp (fun ω ↦ exp (t * X ω)) p (κ ω') := by
-  filter_upwards [h.ae_forall_integrable_exp_mul] with ω' hi t
-  constructor
-  · exact (hi t).1
-  · by_cases hp : p = 0
-    · simp [hp]
-    rw [eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top (mod_cast hp) (by simp),
-      ENNReal.coe_toReal]
-    have hf := (hi (p * t)).lintegral_lt_top
-    convert hf using 3 with ω
-    rw [enorm_eq_ofReal (by positivity), ENNReal.ofReal_rpow_of_nonneg (by positivity),
-      ← exp_mul, mul_comm, ← mul_assoc]
-    positivity
+  filter_upwards [h.ae_forall_integrable_exp_mul, h.ae_isFiniteMeasure] with ω' hi hfin t
+  rcases eq_or_ne p 0 with rfl | hp
+  · simp [(hi t).aestronglyMeasurable]
+  rw [memLp_iff_lintegral_rpow_eNorm_lt_top (mod_cast hp) (by simp) (hi t).aestronglyMeasurable,
+   ENNReal.coe_toReal]
+  have hf := (hi (p * t)).lintegral_lt_top
+  convert! hf using 3 with ω
+  rw [eNorm_eq_ofReal (by positivity), ENNReal.ofReal_rpow_of_nonneg (by positivity),
+    ← exp_mul, mul_comm, ← mul_assoc]
+  positivity
 
 lemma memLp_exp_mul (h : HasSubgaussianMGF X c κ ν) (t : ℝ) (p : ℝ≥0) :
     MemLp (fun ω ↦ exp (t * X ω)) p (κ ∘ₘ ν) := by
-  by_cases hp0 : p = 0
-  · simpa [hp0] using (h.integrable_exp_mul t).1
-  constructor
-  · exact (h.integrable_exp_mul t).1
-  · rw [eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top (mod_cast hp0) (by simp)]
-    simp only [ENNReal.coe_toReal]
-    have h' := (h.integrable_exp_mul (p * t)).2
-    rw [hasFiniteIntegral_def] at h'
-    convert h' using 3 with ω
-    rw [enorm_eq_ofReal (by positivity), enorm_eq_ofReal (by positivity),
-      ENNReal.ofReal_rpow_of_nonneg (by positivity), ← exp_mul, mul_comm, ← mul_assoc]
-    positivity
+  rcases eq_or_ne p 0 with rfl | hp0
+  · simpa [h.isFiniteMeasure] using (h.integrable_exp_mul t).1
+  rw [memLp_iff_lintegral_rpow_eNorm_lt_top (mod_cast hp0) (by simp)
+    (h.integrable_exp_mul t).aestronglyMeasurable]
+  simp only [ENNReal.coe_toReal]
+  have h' := (h.integrable_exp_mul (p * t)).2
+  rw [hasFiniteIntegral_def] at h'
+  convert! h' using 3 with ω
+  rw [eNorm_eq_ofReal (by positivity), eNorm_eq_ofReal (by positivity),
+    ENNReal.ofReal_rpow_of_nonneg (by positivity), ← exp_mul, mul_comm, ← mul_assoc]
+  positivity
 
 lemma cgf_le (h : HasSubgaussianMGF X c κ ν) :
     ∀ᵐ ω' ∂ν, ∀ t, cgf X (κ ω') t ≤ c * t ^ 2 / 2 := by
@@ -214,14 +218,9 @@ lemma cgf_le (h : HasSubgaussianMGF X c κ ν) :
     · exact h t
   _ ≤ c * t ^ 2 / 2 := by rw [log_exp]
 
-lemma isFiniteMeasure (h : HasSubgaussianMGF X c κ ν) :
-    ∀ᵐ ω' ∂ν, IsFiniteMeasure (κ ω') := by
-  filter_upwards [h.ae_integrable_exp_mul 0, h.mgf_le] with ω' h h_mgf
-  simpa [integrable_const_iff] using h
-
 lemma measure_univ_le_one (h : HasSubgaussianMGF X c κ ν) :
     ∀ᵐ ω' ∂ν, κ ω' Set.univ ≤ 1 := by
-  filter_upwards [h.isFiniteMeasure, h.mgf_le] with ω' h h_mgf
+  filter_upwards [h.ae_isFiniteMeasure, h.mgf_le] with ω' h h_mgf
   suffices (κ ω').real Set.univ ≤ 1 by
     rwa [← ENNReal.ofReal_one, ENNReal.le_ofReal_iff_toReal_le (measure_ne_top _ _) zero_le_one]
   simpa [mgf] using h_mgf 0
@@ -247,7 +246,7 @@ protected lemma of_rat (h_int : ∀ t : ℝ, Integrable (fun ω ↦ exp (t * X �
 lemma fun_zero [IsFiniteMeasure ν] [IsZeroOrMarkovKernel κ] :
     HasSubgaussianMGF (fun _ ↦ 0) 0 κ ν where
   integrable_exp_mul := by simp
-  mgf_le := by simpa using ae_of_all _ fun _ ↦ measureReal_le_one
+  mgf_le := by simp
 
 @[simp]
 lemma zero [IsFiniteMeasure ν] [IsZeroOrMarkovKernel κ] : HasSubgaussianMGF 0 0 κ ν := fun_zero
@@ -255,7 +254,7 @@ lemma zero [IsFiniteMeasure ν] [IsZeroOrMarkovKernel κ] : HasSubgaussianMGF 0 
 @[simp]
 lemma zero_kernel : HasSubgaussianMGF X c (0 : Kernel Ω' Ω) ν := by
   constructor
-  · simp
+  · simp [FunLike.coe_zero]
   · simp [exp_nonneg]
 
 @[simp]
@@ -289,7 +288,7 @@ lemma of_map {Ω'' : Type*} {mΩ'' : MeasurableSpace Ω''} {κ : Kernel Ω' Ω''
       at h1
   mgf_le := by
     filter_upwards [h.ae_forall_integrable_exp_mul, h.mgf_le] with ω' h_int h_mgf t
-    convert h_mgf t
+    convert! h_mgf t
     ext t
     rw [map_apply _ hY, mgf_map hY.aemeasurable]
     convert (h_int t).1
@@ -322,7 +321,8 @@ section ChernoffBound
 
 lemma measure_ge_le_exp_add (h : HasSubgaussianMGF X c κ ν) (ε : ℝ) :
     ∀ᵐ ω' ∂ν, ∀ t, 0 ≤ t → (κ ω').real {ω | ε ≤ X ω} ≤ exp (-t * ε + c * t ^ 2 / 2) := by
-  filter_upwards [h.mgf_le, h.ae_forall_integrable_exp_mul, h.isFiniteMeasure] with ω' h1 h2 _ t ht
+  filter_upwards [h.mgf_le, h.ae_forall_integrable_exp_mul, h.ae_isFiniteMeasure]
+    with ω' h1 h2 _ t ht
   calc (κ ω').real {ω | ε ≤ X ω}
   _ ≤ exp (-t * ε) * mgf X (κ ω') t := measure_ge_le_exp_mul_mgf ε ht (h2 t)
   _ ≤ exp (-t * ε + c * t ^ 2 / 2) := by
@@ -353,7 +353,7 @@ lemma measure_pos_eq_zero_of_hasSubGaussianMGF_zero (h : HasSubgaussianMGF X 0 �
     ∀ᵐ ω' ∂ν, (κ ω') {ω | 0 < X ω} = 0 := by
   have hs : {ω | 0 < X ω} = ⋃ ε : {ε : ℚ // 0 < ε}, {ω | ε ≤ X ω} := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, Subtype.exists, exists_prop]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Subtype.exists, exists_prop]
     constructor
     · intro hp
       obtain ⟨q, h1, h2⟩ := exists_rat_btwn hp
@@ -361,7 +361,7 @@ lemma measure_pos_eq_zero_of_hasSubGaussianMGF_zero (h : HasSubgaussianMGF X 0 �
     · intro ⟨q, h1, h2⟩
       exact lt_of_lt_of_le (q.cast_pos.2 h1) h2
   have hb (ε : ℚ) : ∀ᵐ ω' ∂ν, 0 < ε → (κ ω') {ω | ε ≤ X ω} = 0 := by
-    filter_upwards [h.measure_ge_le_exp_add ε, h.isFiniteMeasure] with ω' hm _ hε
+    filter_upwards [h.measure_ge_le_exp_add ε, h.ae_isFiniteMeasure] with ω' hm _ hε
     simp only [neg_mul, NNReal.coe_zero, zero_mul, zero_div, add_zero] at hm
     suffices (κ ω').real {ω | ε ≤ X ω} = 0 by simpa [Measure.real, ENNReal.toReal_eq_zero_iff]
     have hl : Filter.Tendsto (fun t ↦ rexp (-(t * ε))) Filter.atTop (𝓝 0) := by
@@ -380,12 +380,7 @@ lemma ae_eq_zero_of_hasSubgaussianMGF_zero (h : HasSubgaussianMGF X 0 κ ν) :
   filter_upwards [(h.neg).measure_pos_eq_zero_of_hasSubGaussianMGF_zero,
     h.measure_pos_eq_zero_of_hasSubGaussianMGF_zero]
   intro ω' h1 h2
-  simp_rw [Pi.neg_apply, Left.neg_pos_iff] at h1
-  apply nonpos_iff_eq_zero.1
-  calc (κ ω') {ω | X ω ≠ 0}
-  _ = (κ ω') {ω | X ω < 0 ∨ 0 < X ω} := by simp_rw [ne_iff_lt_or_gt]
-  _ ≤ (κ ω') {ω | X ω < 0} + (κ ω') {ω | 0 < X ω} := measure_union_le _ _
-  _ = 0 := by simp [h1, h2]
+  exact measure_mono_null (by simp [Set.subset_def]) <| measure_union_null h1 h2
 
 /-- Auxiliary lemma for `ae_eq_zero_of_hasSubgaussianMGF_zero'`. -/
 lemma ae_eq_zero_of_hasSubgaussianMGF_zero_of_measurable
@@ -469,19 +464,19 @@ lemma integrable_exp_add_compProd {η : Kernel (Ω' × Ω) Ω''} [IsZeroOrMarkov
     (hX : HasSubgaussianMGF X c κ ν) (hY : HasSubgaussianMGF Y cY η (ν ⊗ₘ κ)) (t : ℝ) :
     Integrable (fun ω ↦ exp (t * (X ω.1 + Y ω.2))) ((κ ⊗ₖ η) ∘ₘ ν) := by
   by_cases hκ : IsSFiniteKernel κ
-  swap; · simp [hκ]
+  swap; · simp [FunLike.coe_zero, hκ]
   rcases eq_zero_or_isMarkovKernel η with rfl | hη
-  · simp
+  · simp [FunLike.coe_zero]
   simp_rw [mul_add, exp_add]
   refine MemLp.integrable_mul (p := 2) (q := 2) ?_ ?_
   · have h := hX.memLp_exp_mul t 2
     simp only [ENNReal.coe_ofNat] at h
     have : κ ∘ₘ ν = ((κ ⊗ₖ η) ∘ₘ ν).map Prod.fst := by
       rw [Measure.map_comp _ _ measurable_fst, ← fst_eq, fst_compProd]
-    rwa [this, memLp_map_measure_iff h.1 measurable_fst.aemeasurable] at h
+    rwa [this, memLp_map_measure_iff h.aestronglyMeasurable measurable_fst.aemeasurable] at h
   · have h := hY.memLp_exp_mul t 2
     rwa [ENNReal.coe_ofNat, Measure.comp_compProd_comm, Measure.snd,
-      memLp_map_measure_iff h.1 measurable_snd.aemeasurable] at h
+      memLp_map_measure_iff h.aestronglyMeasurable measurable_snd.aemeasurable] at h
 
 /-- For `ν : Measure Ω'`, `κ : Kernel Ω' Ω` and `η : (Ω' × Ω) Ω''`, if a random variable `X : Ω → ℝ`
 has a sub-Gaussian mgf with respect to `κ` and `ν` and another random variable `Y : Ω'' → ℝ` has
@@ -690,7 +685,7 @@ protected lemma const_mul (h : HasSubgaussianMGF X c μ) (r : ℝ) :
 lemma integrableExpSet_eq_univ (hX : HasSubgaussianMGF X c μ) :
     integrableExpSet X μ = Set.univ := by
   ext t
-  simpa using hX.integrable_exp_mul t
+  simpa using! hX.integrable_exp_mul t
 
 lemma memLp (hX : HasSubgaussianMGF X c μ) (p : ℝ≥0) : MemLp X p μ :=
   memLp_of_mem_interior_integrableExpSet (by simp [integrableExpSet_eq_univ hX]) p
@@ -759,10 +754,10 @@ private lemma sum_of_iIndepFun_of_forall_aemeasurable
   | empty => simp
   | insert i s his h =>
     simp_rw [← Finset.sum_apply, Finset.sum_insert his, Pi.add_apply, Finset.sum_apply]
-    have h_indep' := (h_indep.indepFun_finset_sum_of_notMem₀ h_meas his).symm
+    have h_indep' := (h_indep.indepFun_finsetSum_of_notMem₀ h_meas his).symm
     refine add_of_indepFun (h_subG _ (Finset.mem_insert_self _ _)) (h ?_) ?_
     · exact fun i hi ↦ h_subG _ (Finset.mem_insert_of_mem hi)
-    · convert h_indep'
+    · convert! h_indep'
       rw [Finset.sum_apply]
 
 lemma sum_of_iIndepFun {ι : Type*} {X : ι → Ω → ℝ} (h_indep : iIndepFun X μ) {c : ι → ℝ≥0}
@@ -771,8 +766,8 @@ lemma sum_of_iIndepFun {ι : Type*} {X : ι → Ω → ℝ} (h_indep : iIndepFun
   have : HasSubgaussianMGF (fun ω ↦ ∑ (i : s), X i ω) (∑ (i : s), c i) μ := by
     apply sum_of_iIndepFun_of_forall_aemeasurable
     · exact h_indep.precomp Subtype.val_injective
-    · exact fun i ↦ (h_subG i i.2).aemeasurable
-    · exact fun i _ ↦ h_subG i i.2
+    · exact fun i ↦ (h_subG i i.property).aemeasurable
+    · exact fun i _ ↦ h_subG i i.property
   rw [Finset.sum_coe_sort] at this
   exact this.congr (ae_of_all _ fun ω ↦ Finset.sum_attach s (fun i ↦ X i ω))
 
@@ -800,7 +795,6 @@ lemma measureReal_le_le_exp {Y : Ω → ℝ} {cX cY : ℝ≥0}
     μ.real {ω | X ω ≤ Y ω} ≤ Real.exp (- (μ[Y] - μ[X]) ^ 2 / (2 * (cX + cY))) := by
   calc μ.real {ω | X ω ≤ Y ω}
   _ = μ.real {ω | (μ[X] - μ[Y]) ≤ (Y ω - μ[Y]) - (X ω - μ[X])} := by
-    congr with ω
     grind
   _ ≤ Real.exp (- (μ[Y] - μ[X]) ^ 2 / (2 * (cX + cY))) := by
     refine (measure_ge_le (X := fun ω ↦ (Y ω - μ[Y]) - (X ω - μ[X])) (c := cX + cY) ?_ ?_).trans_eq
@@ -852,7 +846,7 @@ lemma hasSubgaussianMGF_of_mem_Icc_of_integral_eq_zero [IsProbabilityMeasure μ]
     _ ≤ exp ((‖-a - -b‖₊ / 2) ^ 2 * (-t) ^ 2 / 2) := by
       apply ProbabilityTheory.mgf_le_of_mem_Icc_of_integral_eq_zero (hm.neg)
       · filter_upwards [hb] with ω ⟨hl, hr⟩ using ⟨neg_le_neg_iff.2 hr, neg_le_neg_iff.2 hl⟩
-      · rw [integral_neg, hc, neg_zero]
+      · simp only [Pi.neg_apply]; rw [integral_neg, hc, neg_zero]
       · rwa [Left.neg_pos_iff]
     _ = exp (((‖b - a‖₊ / 2) ^ 2) * t ^ 2 / 2) := by ring_nf
 
@@ -882,8 +876,8 @@ lemma HasSubgaussianMGF.add_of_hasCondSubgaussianMGF [IsFiniteMeasure μ]
     (hX : HasSubgaussianMGF X cX (μ.trim hm)) (hY : HasCondSubgaussianMGF m hm Y cY μ) :
     HasSubgaussianMGF (X + Y) (cX + cY) μ := by
   suffices HasSubgaussianMGF (fun p ↦ X p.1 + Y p.2) (cX + cY)
-      (@Measure.map Ω (Ω × Ω) mΩ (m.prod mΩ) (fun ω ↦ (id ω, id ω)) μ) by
-    have h_eq : X + Y = (fun p ↦ X p.1 + Y p.2) ∘ (fun ω ↦ (id ω, id ω)) := rfl
+      (@Measure.map Ω (Ω × Ω) mΩ (m.prod mΩ) Function.diag μ) by
+    have h_eq : X + Y = (fun p ↦ X p.1 + Y p.2) ∘ Function.diag := rfl
     rw [h_eq]
     refine HasSubgaussianMGF.of_map ?_ this
     exact @Measurable.aemeasurable _ _ _ (m.prod mΩ) _ _
@@ -891,13 +885,9 @@ lemma HasSubgaussianMGF.add_of_hasCondSubgaussianMGF [IsFiniteMeasure μ]
   rw [HasSubgaussianMGF_iff_kernel] at hX ⊢
   have hY' : Kernel.HasSubgaussianMGF Y cY (condExpKernel μ m)
       (Kernel.const Unit (μ.trim hm) ∘ₘ Measure.dirac ()) := by simpa
-  convert hX.add_comp hY'
+  convert! hX.add_comp hY'
   ext
   rw [Kernel.const_apply, ← Measure.compProd, compProd_trim_condExpKernel]
-
-@[deprecated (since := "2026-01-27")]
-alias HasSubgaussianMGF_add_of_HasCondSubgaussianMGF :=
-  HasSubgaussianMGF.add_of_hasCondSubgaussianMGF
 
 variable {Y : ℕ → Ω → ℝ} {cY : ℕ → ℝ≥0} {ℱ : Filtration ℕ mΩ}
 
@@ -924,10 +914,6 @@ lemma HasSubgaussianMGF.sum_of_hasCondSubgaussianMGF [IsZeroOrProbabilityMeasure
       simp only [Finset.mem_range] at hm
       lia
 
-@[deprecated (since := "2026-01-27")]
-alias HasSubgaussianMGF_sum_of_HasCondSubgaussianMGF :=
-  HasSubgaussianMGF.sum_of_hasCondSubgaussianMGF
-
 /-- **Azuma-Hoeffding inequality** for sub-Gaussian random variables. -/
 lemma measure_sum_ge_le_of_hasCondSubgaussianMGF [IsZeroOrProbabilityMeasure μ]
     (h_adapted : StronglyAdapted ℱ Y) (h0 : HasSubgaussianMGF (Y 0) (cY 0) μ) (n : ℕ)
@@ -936,9 +922,6 @@ lemma measure_sum_ge_le_of_hasCondSubgaussianMGF [IsZeroOrProbabilityMeasure μ]
     μ.real {ω | ε ≤ ∑ i ∈ Finset.range n, Y i ω}
       ≤ exp (-ε ^ 2 / (2 * ∑ i ∈ Finset.range n, cY i)) :=
   (HasSubgaussianMGF.sum_of_hasCondSubgaussianMGF h_adapted h0 n h_subG).measure_ge_le hε
-
-@[deprecated (since := "2026-01-27")]
-alias measure_sum_ge_le_of_HasCondSubgaussianMGF := measure_sum_ge_le_of_hasCondSubgaussianMGF
 
 end Martingale
 

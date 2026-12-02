@@ -5,8 +5,8 @@ Authors: Bhavik Mehta
 -/
 module
 
-public import Mathlib.CategoryTheory.Sites.Pretopology
 public import Mathlib.CategoryTheory.Sites.IsSheafFor
+public import Mathlib.CategoryTheory.Sites.Pretopology
 
 /-!
 # Sheaves of types on a Grothendieck topology
@@ -45,11 +45,9 @@ We also provide equivalent conditions to satisfy alternate definitions given in 
 * [Elephant]: *Sketches of an Elephant*, P. T. Johnstone: C2.1.
 * https://stacks.math.columbia.edu/tag/00VL (sheaves on a pretopology or site)
 * https://stacks.math.columbia.edu/tag/00ZB (sheaves on a topology)
-
 -/
 
 @[expose] public section
-
 
 universe w w' v u
 
@@ -169,7 +167,6 @@ theorem isSheaf_comp_uliftFunctor_iff : IsSheaf J (P ⋙ uliftFunctor.{w'}) ↔ 
 theorem isSheaf_comp_uliftFunctor (h : IsSheaf J P) : IsSheaf J (P ⋙ uliftFunctor.{w'}) := by
   rwa [isSheaf_comp_uliftFunctor_iff]
 
-set_option backward.isDefEq.respectTransparency false in
 /--
 For a presheaf of the form `yoneda.obj W`, a compatible family of elements on a sieve
 is the same as a co-cone over the sieve. Constructing a co-cone from a compatible family works for

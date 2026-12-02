@@ -6,7 +6,7 @@ Authors: Sébastien Gouëzel, Kexing Ying
 module
 
 public import Mathlib.Probability.Moments.Covariance
-public import Mathlib.Probability.Notation
+
 import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
 import Mathlib.Probability.Independence.Integrable
 
@@ -60,6 +60,7 @@ def evariance : ℝ≥0∞ := ∫⁻ ω, ‖X ω - μ[X]‖ₑ ^ 2 ∂μ
 variable (X μ) in
 /-- The `ℝ`-valued variance of a real-valued random variable defined by applying `ENNReal.toReal`
 to `evariance`. -/
+@[wikidata Q175199]
 def variance : ℝ := (evariance X μ).toReal
 
 /-- The `ℝ≥0∞`-valued variance of the real-valued random variable `X` according to the measure `μ`.
@@ -95,8 +96,9 @@ theorem variance_congr (h : X =ᵐ[μ] Y) : Var[X; μ] = Var[Y; μ] := by
 @[simp] lemma variance_zero_measure : Var[X; (0 : Measure Ω)] = 0 := by simp [variance]
 
 theorem evariance_lt_top [IsFiniteMeasure μ] (hX : MemLp X 2 μ) : evariance X μ < ∞ := by
-  have := ENNReal.pow_lt_top (hX.sub <| memLp_const <| μ[X]).2 (n := 2)
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top, ← ENNReal.rpow_two]
+  have := ENNReal.pow_lt_top (hX.sub <| memLp_const μ[X]).eLpNorm_lt_top (n := 2)
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal two_ne_zero ENNReal.ofNat_ne_top
+    (hX.sub <| memLp_const μ[X]).aestronglyMeasurable, ← ENNReal.rpow_two]
     at this
   simp only [ENNReal.toReal_ofNat, Pi.sub_apply, one_div] at this
   rw [← ENNReal.rpow_mul, inv_mul_cancel₀ (two_ne_zero : (2 : ℝ) ≠ 0), ENNReal.rpow_one] at this
@@ -111,10 +113,10 @@ theorem evariance_eq_top [IsFiniteMeasure μ] (hXm : AEStronglyMeasurable X μ) 
   by_contra h
   rw [← Ne, ← lt_top_iff_ne_top] at h
   have : MemLp (fun ω => X ω - μ[X]) 2 μ := by
-    refine ⟨by fun_prop, ?_⟩
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top]
-    simp only [ENNReal.toReal_ofNat, ENNReal.rpow_two]
-    exact ENNReal.rpow_lt_top_of_nonneg (by linarith) h.ne
+    have hm : AEStronglyMeasurable (fun ω => X ω - μ[X]) μ :=
+      (hXm.sub aestronglyMeasurable_const).congr <| by filter_upwards with x using rfl
+    rw [memLp_iff_lintegral_rpow_eNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top hm]
+    simpa only [ENNReal.toReal_ofNat, ENNReal.rpow_two]
   refine hX ?_
   convert this.add (memLp_const μ[X])
   ext ω
@@ -149,11 +151,11 @@ protected alias _root_.MeasureTheory.MemLp.ofReal_variance_eq := ofReal_variance
 variable (X μ) in
 theorem evariance_eq_lintegral_ofReal :
     evariance X μ = ∫⁻ ω, ENNReal.ofReal ((X ω - μ[X]) ^ 2) ∂μ := by
-  simp [evariance, ← enorm_pow, Real.enorm_of_nonneg (sq_nonneg _)]
+  simp [evariance, ← eNorm_pow, Real.eNorm_of_nonneg (sq_nonneg _)]
 
 lemma variance_eq_integral (hX : AEMeasurable X μ) : Var[X; μ] = ∫ ω, (X ω - μ[X]) ^ 2 ∂μ := by
-  simp [variance, evariance, toReal_enorm, ← integral_toReal ((hX.sub_const _).enorm.pow_const _) <|
-    .of_forall fun _ ↦ ENNReal.pow_lt_top enorm_lt_top]
+  simp [variance, evariance, toReal_eNorm, ← integral_toReal ((hX.sub_const _).eNorm.pow_const _) <|
+    .of_forall fun _ ↦ ENNReal.pow_lt_top eNorm_lt_top]
 
 /-- A random variable with variance `0` is almost surely constant. -/
 lemma ae_eq_integral_of_variance_eq_zero [IsFiniteMeasure μ] (hX : MemLp X 2 μ)
@@ -177,15 +179,15 @@ theorem evariance_zero : evariance 0 μ = 0 := by simp [evariance]
 
 theorem evariance_eq_zero_iff (hX : AEMeasurable X μ) :
     evariance X μ = 0 ↔ X =ᵐ[μ] fun _ => μ[X] := by
-  simp [evariance, lintegral_eq_zero_iff' ((hX.sub_const _).enorm.pow_const _), EventuallyEq,
+  simp [evariance, lintegral_eq_zero_iff' ((hX.sub_const _).eNorm.pow_const _), EventuallyEq,
     sub_eq_zero]
 
 theorem evariance_mul (c : ℝ) (X : Ω → ℝ) (μ : Measure Ω) :
     evariance (fun ω => c * X ω) μ = ENNReal.ofReal (c ^ 2) * evariance X μ := by
   rw [evariance, evariance, ← lintegral_const_mul' _ _ ENNReal.ofReal_lt_top.ne]
   congr with ω
-  rw [integral_const_mul, ← mul_sub, enorm_mul, mul_pow, ← enorm_pow,
-    Real.enorm_of_nonneg (sq_nonneg _)]
+  rw [integral_const_mul, ← mul_sub, eNorm_mul, mul_pow, ← eNorm_pow,
+    Real.eNorm_of_nonneg (sq_nonneg _)]
 
 @[simp]
 theorem variance_zero (μ : Measure Ω) : variance 0 μ = 0 := by
@@ -209,8 +211,6 @@ theorem variance_const_mul (c : ℝ) (X : Ω → ℝ) (μ : Measure Ω) :
 theorem variance_mul_const (c : ℝ) (X : Ω → ℝ) (μ : Measure Ω) :
     variance (fun ω => X ω * c) μ = variance X μ * c ^ 2 := by
   simp [mul_comm, variance_const_mul]
-
-@[deprecated (since := "2025-11-29")] alias variance_mul := variance_const_mul
 
 theorem variance_smul (c : ℝ) (X : Ω → ℝ) (μ : Measure Ω) :
     variance (c • X) μ = c ^ 2 * variance X μ :=
@@ -244,7 +244,7 @@ lemma variance_const_add [IsProbabilityMeasure μ] (hX : AEStronglyMeasurable X 
   simp_rw [add_comm c, variance_add_const hX c]
 
 lemma variance_fun_neg : Var[fun ω ↦ -X ω; μ] = Var[X; μ] := by
-  convert variance_const_mul (-1) X μ
+  convert! variance_const_mul (-1) X μ
   · ext; ring
   · simp
 
@@ -288,8 +288,8 @@ lemma variance_sum' [IsFiniteMeasure μ] (hX : ∀ i ∈ s, MemLp (X i) 2 μ) :
   rw [← covariance_self, covariance_sum_left' (by simpa)]
   · refine Finset.sum_congr rfl fun i hi ↦ ?_
     rw [covariance_sum_right' (by simpa) (hX i hi)]
-  · exact memLp_finset_sum' _ (by simpa)
-  · exact (memLp_finset_sum' _ (by simpa)).aemeasurable
+  · exact memLp_finsetSum' _ (by simpa)
+  · exact (memLp_finsetSum' _ (by simpa)).aemeasurable
 
 lemma variance_sum [IsFiniteMeasure μ] [Fintype ι] (hX : ∀ i, MemLp (X i) 2 μ) :
     Var[∑ i, X i; μ] = ∑ i, ∑ j, cov[X i, X j; μ] :=
@@ -297,13 +297,30 @@ lemma variance_sum [IsFiniteMeasure μ] [Fintype ι] (hX : ∀ i, MemLp (X i) 2 
 
 lemma variance_fun_sum' [IsFiniteMeasure μ] (hX : ∀ i ∈ s, MemLp (X i) 2 μ) :
     Var[fun ω ↦ ∑ i ∈ s, X i ω; μ] = ∑ i ∈ s, ∑ j ∈ s, cov[X i, X j; μ] := by
-  convert variance_sum' hX
+  convert! variance_sum' hX
   simp
 
 lemma variance_fun_sum [IsFiniteMeasure μ] [Fintype ι] (hX : ∀ i, MemLp (X i) 2 μ) :
     Var[fun ω ↦ ∑ i, X i ω; μ] = ∑ i, ∑ j, cov[X i, X j; μ] := by
-  convert variance_sum hX
+  convert! variance_sum hX
   simp
+
+open scoped Matrix in
+/-- The variance of a linear combination `∑ i, t i * Z i` is the quadratic form of the covariance
+matrix of the `Z i`, evaluated at `t`. -/
+lemma variance_fun_sum_mul [IsFiniteMeasure μ] [Fintype ι] {Z : ι → Ω → ℝ}
+    (hZ : ∀ i, MemLp (Z i) 2 μ) (t : ι → ℝ) :
+    Var[fun ω ↦ ∑ i, t i * Z i ω; μ] = t ⬝ᵥ (Matrix.of fun i j ↦ cov[Z i, Z j; μ]) *ᵥ t := by
+  rw [variance_fun_sum fun i ↦ (hZ i).const_mul (t i)]
+  simp only [covariance_const_mul_left, covariance_const_mul_right, dotProduct, Matrix.mulVec,
+    Matrix.of_apply, mul_sum]
+  exact sum_congr rfl fun i _ ↦ sum_congr rfl fun j _ ↦ by ring
+
+lemma posSemidef_covariance [IsFiniteMeasure μ] [Finite ι] {Z : ι → Ω → ℝ}
+    (hZ : ∀ i, MemLp (Z i) 2 μ) : (Matrix.of fun i j ↦ cov[Z i, Z j; μ]).PosSemidef := by
+  let := Fintype.ofFinite ι
+  refine .of_dotProduct_mulVec_nonneg (by ext; simp [covariance_comm]) fun t ↦ ?_
+  simp [← variance_fun_sum_mul hZ]
 
 variable {X : Ω → ℝ}
 
@@ -363,29 +380,26 @@ theorem evariance_def' [IsProbabilityMeasure μ] {X : Ω → ℝ} (hX : AEStrong
   by_cases hℒ : MemLp X 2 μ
   · rw [← ofReal_variance hℒ, variance_eq_sub hℒ, ENNReal.ofReal_sub _ (sq_nonneg _)]
     congr
-    simp_rw [← enorm_pow, enorm]
+    simp_rw [← eNorm_pow, eNorm]
     rw [lintegral_coe_eq_integral]
     · simp
     · simpa using hℒ.abs.integrable_sq
   · symm
     rw [evariance_eq_top hX hℒ, ENNReal.sub_eq_top_iff]
-    refine ⟨?_, ENNReal.ofReal_ne_top⟩
-    rw [MemLp, not_and] at hℒ
-    specialize hℒ hX
-    simp only [eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top, not_lt,
-      top_le_iff, ENNReal.toReal_ofNat, one_div, ENNReal.rpow_eq_top_iff, inv_lt_zero, inv_pos,
-      and_true, or_iff_not_imp_left, not_and_or, zero_lt_two] at hℒ
-    exact mod_cast hℒ fun _ => zero_le_two
+    refine ⟨not_lt_top_iff.1 fun hX2 ↦ hℒ ?_, ENNReal.ofReal_ne_top⟩
+    exact (memLp_iff_lintegral_rpow_eNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top hX).2 (by simpa)
 
 /-- **Chebyshev's inequality** for `ℝ≥0∞`-valued variance. -/
 theorem meas_ge_le_evariance_div_sq {X : Ω → ℝ} (hX : AEStronglyMeasurable X μ) {c : ℝ≥0}
     (hc : c ≠ 0) : μ {ω | ↑c ≤ |X ω - μ[X]|} ≤ evariance X μ / c ^ 2 := by
   have A : (c : ℝ≥0∞) ≠ 0 := by rwa [Ne, ENNReal.coe_eq_zero]
   have B : AEStronglyMeasurable (fun _ : Ω => μ[X]) μ := aestronglyMeasurable_const
-  convert meas_ge_le_mul_pow_eLpNorm_enorm μ two_ne_zero ENNReal.ofNat_ne_top
-      (hX.sub B) A (by simp) using 1
+  convert
+      meas_ge_le_mul_pow_eLpNorm_eNorm μ two_ne_zero ENNReal.ofNat_ne_top
+        (f := X - fun _ ↦ μ[X]) A (by simp)
+    using 1
   · norm_cast
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top]
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal two_ne_zero ENNReal.ofNat_ne_top (hX.sub B)]
   simp only [ENNReal.toReal_ofNat, one_div, Pi.sub_apply]
   rw [div_eq_mul_inv, ENNReal.inv_pow, mul_comm, ENNReal.rpow_two]
   congr
@@ -397,7 +411,8 @@ from its expectation in terms of the variance. -/
 theorem meas_ge_le_variance_div_sq [IsFiniteMeasure μ] {X : Ω → ℝ} (hX : MemLp X 2 μ) {c : ℝ}
     (hc : 0 < c) : μ {ω | c ≤ |X ω - μ[X]|} ≤ ENNReal.ofReal (variance X μ / c ^ 2) := by
   rw [ENNReal.ofReal_div_of_pos (sq_pos_of_ne_zero hc.ne.symm), hX.ofReal_variance_eq]
-  convert @meas_ge_le_evariance_div_sq _ _ _ _ hX.1 c.toNNReal (by simp [hc]) using 1
+  convert @meas_ge_le_evariance_div_sq _ _ _ _ hX.aestronglyMeasurable c.toNNReal
+    (by simp [hc]) using 1
   · simp
   · rw [ENNReal.ofReal_pow hc.le]
     rfl
@@ -428,9 +443,9 @@ nonrec theorem IndepFun.variance_sum {ι : Type*} {X : ι → Ω → ℝ} {s : F
     · symm
       refine Finset.sum_eq_zero fun i hi ↦ ?_
       simp [variance_congr (h'' i hi)]
-    · have := fun (i : s) ↦ h'' i.1 i.2
+    · have := fun (i : s) ↦ h'' i.val i.property
       filter_upwards [ae_all_iff.2 this] with ω hω
-      simp only [sum_apply, Pi.zero_apply]
+      simp only [Finset.sum_apply, Pi.zero_apply]
       exact Finset.sum_eq_zero fun i hi ↦ hω ⟨i, hi⟩
   obtain ⟨j, hj1, hj2⟩ := not_forall₂.1 h''
   obtain rfl | h' := s.eq_singleton_or_nontrivial hj1

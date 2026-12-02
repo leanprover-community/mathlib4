@@ -6,10 +6,15 @@ Authors: Kim Morrison
 module
 
 public import Mathlib.Topology.Sheaves.Presheaf
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Presheaves of functions
 
 We construct some simple examples of presheaves of functions on a topological space.
+
 * `presheafToTypes X T`, where `T : X → Type`,
   is the presheaf of dependently-typed (not-necessarily continuous) functions
 * `presheafToType X T`, where `T : Type`,
@@ -36,7 +41,7 @@ There is no requirement that the functions are continuous, here.
 -/
 def presheafToTypes (T : X → Type*) : X.Presheaf (Type _) where
   obj U := ∀ x : U.unop, T x
-  map {_ V} i := TypeCat.ofHom (fun (g) (x : V.unop) => g (i.unop x))
+  map {_ V} i := ↾fun (g) (x : V.unop) => g (i.unop x)
 
 @[simp]
 theorem presheafToTypes_obj {T : X → Type*} {U : (Opens X)ᵒᵖ} :
@@ -59,7 +64,7 @@ There is no requirement that the functions are continuous, here.
 -/
 def presheafToType (T : Type*) : X.Presheaf (Type _) where
   obj U := U.unop → T
-  map {_ _} i := TypeCat.ofHom (fun g ↦ g ∘ i.unop)
+  map {_ _} i := ↾fun g ↦ g ∘ i.unop
 
 @[simp]
 theorem presheafToType_obj {T : Type*} {U : (Opens X)ᵒᵖ} :

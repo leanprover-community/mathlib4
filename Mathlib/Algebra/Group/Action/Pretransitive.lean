@@ -17,7 +17,7 @@ This file defines a typeclass for pretransitive group actions.
 - `a • b` is used as notation for `SMul.smul a b`.
 - `a +ᵥ b` is used as notation for `VAdd.vadd a b`.
 
-## Implementation details
+## Implementation notes
 
 This file should avoid depending on other parts of `GroupTheory`, to avoid import cycles.
 More sophisticated lemmas belong in `GroupTheory.GroupAction`.
@@ -27,7 +27,7 @@ More sophisticated lemmas belong in `GroupTheory.GroupAction`.
 group action
 -/
 
-@[expose] public section
+public section
 
 assert_not_exists MonoidWithZero
 

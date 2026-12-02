@@ -5,8 +5,11 @@ Authors: Kyle Miller, Jack Cheverton, Jeremy Tan
 -/
 module
 
-public import Mathlib.Order.CompleteBooleanAlgebra
 public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Order.CompleteBooleanAlgebra
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Digraphs
@@ -28,7 +31,6 @@ of digraphs on `V`.
 
 * `Digraph` is a structure for relations. Unlike `SimpleGraph`, the relation does not need to be
   symmetric or irreflexive.
-
 * `CompleteAtomicBooleanAlgebra` instance: Under the subgraph relation, `Digraph` forms a
   `CompleteAtomicBooleanAlgebra`. In other words, this is the complete lattice of spanning subgraphs
   of the complete graph.
@@ -36,7 +38,7 @@ of digraphs on `V`.
 
 @[expose] public section
 
-open Finset Function
+open Function
 
 /--
 A digraph is a relation `Adj` on a vertex type `V`.
@@ -167,11 +169,9 @@ theorem iSup_adj {f : ι → Digraph V} : (⨆ i, f i).Adj a b ↔ ∃ i, (f i).
 @[simp]
 theorem iInf_adj {f : ι → Digraph V} : (⨅ i, f i).Adj a b ↔ (∀ i, (f i).Adj a b) := by simp [iInf]
 
-instance : PartialOrder (Digraph V) where
-  __ := PartialOrder.lift _ adj_injective
-  le G H := ∀ ⦃a b⦄, G.Adj a b → H.Adj a b
+instance : PartialOrder (Digraph V) := fast_instance% PartialOrder.lift _ adj_injective
 
-instance distribLattice : DistribLattice (Digraph V) :=
+instance distribLattice : DistribLattice (Digraph V) := fast_instance%
   adj_injective.distribLattice _ .rfl .rfl (fun _ _ ↦ rfl) fun _ _ ↦ rfl
 
 instance completeAtomicBooleanAlgebra : CompleteAtomicBooleanAlgebra (Digraph V) where

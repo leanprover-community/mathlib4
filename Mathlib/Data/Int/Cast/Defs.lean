@@ -5,6 +5,7 @@ Authors: Mario Carneiro, Gabriel Ebner
 -/
 module
 
+public import Mathlib.Algebra.Group.Defs
 public import Mathlib.Data.Nat.Cast.Defs
 
 /-!
@@ -24,7 +25,6 @@ Preferentially, the homomorphism is written as a coercion.
 -/
 
 @[expose] public section
-
 
 universe u
 

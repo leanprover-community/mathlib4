@@ -9,10 +9,12 @@ public import Mathlib.LinearAlgebra.Complex.Module
 public import Mathlib.RingTheory.Norm.Defs
 public import Mathlib.RingTheory.Trace.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Lemmas about `Algebra.trace` and `Algebra.norm` on `ℂ` -/
 
 public section
-
 
 open Complex
 
@@ -29,13 +31,11 @@ theorem Algebra.leftMulMatrix_complex (z : ℂ) :
       mul_one, zero_sub, add_zero]
     fin_cases i <;> rfl
 
-set_option backward.isDefEq.respectTransparency false in
 theorem Algebra.trace_complex_apply (z : ℂ) : Algebra.trace ℝ ℂ z = 2 * z.re := by
   rw [Algebra.trace_eq_matrix_trace Complex.basisOneI, Algebra.leftMulMatrix_complex,
     Matrix.trace_fin_two]
   exact (two_mul _).symm
 
-set_option backward.isDefEq.respectTransparency false in
 theorem Algebra.norm_complex_apply (z : ℂ) : Algebra.norm ℝ z = Complex.normSq z := by
   rw [Algebra.norm_eq_matrix_det Complex.basisOneI, Algebra.leftMulMatrix_complex,
     Matrix.det_fin_two, normSq_apply]

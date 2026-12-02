@@ -6,26 +6,29 @@ Authors: Rémy Degenne
 module
 
 public import Mathlib.Topology.Order.Basic
-public import Mathlib.Order.SuccPred.LinearLocallyFinite
+
+import Mathlib.Order.SuccPred.LinearLocallyFinite
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Instances related to the discrete topology
 
 We prove that the discrete topology is
+
 * first-countable,
 * second-countable for an encodable type,
 * equal to the order topology in linear orders which are also `PredOrder` and `SuccOrder`,
 * metrizable.
 
-When importing this file and `Data.Nat.SuccPred`, the instances `SecondCountableTopology ℕ`
+When importing this file and `Order.SuccPred.Nat`, the instances `SecondCountableTopology ℕ`
 and `OrderTopology ℕ` become available.
-
 -/
 
-@[expose] public section
+public section
 
-
-open Order Set TopologicalSpace Filter
+open Set TopologicalSpace Filter
 
 variable {α : Type*} [TopologicalSpace α]
 
@@ -41,16 +44,11 @@ instance (priority := 100) DiscreteTopology.secondCountableTopology_of_countable
   secondCountableTopology_of_countable_cover (fun _ ↦ isOpen_discrete _)
     (iUnion_of_singleton α)
 
-set_option backward.isDefEq.respectTransparency false in
 theorem LinearOrder.bot_topologicalSpace_eq_preorderTopology {α} [LinearOrder α] [PredOrder α]
     [SuccOrder α] : (⊥ : TopologicalSpace α) = Preorder.topology α := by
   let _ := Preorder.topology α
   have : OrderTopology α := ⟨rfl⟩
   exact DiscreteTopology.of_predOrder_succOrder.eq_bot.symm
-
-@[deprecated (since := "2026-03-22")]
-alias LinearOrder.bot_topologicalSpace_eq_generateFrom :=
-  LinearOrder.bot_topologicalSpace_eq_preorderTopology
 
 theorem discreteTopology_iff_orderTopology_of_pred_succ [LinearOrder α] [PredOrder α]
     [SuccOrder α] : DiscreteTopology α ↔ OrderTopology α := by

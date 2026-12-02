@@ -5,7 +5,6 @@ Authors: Peter Nelson
 -/
 module
 
-public import Mathlib.Data.SetLike.Basic
 public import Mathlib.Order.SupIndep
 
 /-!
@@ -22,11 +21,15 @@ where `s` is the set of all `x` for which `r x x`.
 Partitions are ordered by refinement: `P ≤ Q` if every part of `P` is less than or equal to a part
 of `Q`.
 
-## Main definitions
+## Main declarations
 
 * `Partition s`: For `[CompleteLattice α]` and `s : α`, a `Partition s` is an independent
   collection of nontrivial elements whose supremum is `s`.
 * `Partition.removeBot`: A constructor for `Partition s` that removes `⊥` from a set of parts.
+* `Partition.instOrderTop`: `Partition s` has a top element, consisting of just `s` if `s ≠ ⊥` or
+  nothing otherwise.
+* `Partition.instSemilatticeInf`: `Partition s` has finite meets `P ⊓ Q` when `α` is a frame,
+  given by the collection of all non-bottom infima `p ⊓ q` of parts of the two partitions.
 * `Partition.Rel`: The partial equivalence relation induced by a partition of a set.
 * `Partition.IsRepFun`: A predicate characterizing a representative function for a partition.
 
@@ -51,8 +54,7 @@ proved separately.
 
 ## TODO
 
-* Link this to `Finpartition`.
-
+* Show that when `α` is a frame `Partition α` also has finite joins, i.e. that it is a lattice.
 -/
 
 @[expose] public section
@@ -80,7 +82,7 @@ variable [CompleteLattice α] {P Q : Partition s}
 
 instance {s : α} : SetLike (Partition s) α where
   coe := Partition.parts
-  coe_injective' p p' h := by cases p; cases p'; simpa using h
+  coe_injective p p' h := by cases p; cases p'; simpa using h
 
 /-- See Note [custom simps projection]. -/
 def Simps.coe {s : α} (P : Partition s) : Set α := P
@@ -121,7 +123,7 @@ lemma le_of_mem (P : Partition s) (hx : x ∈ P) : x ≤ s :=
   (le_sSup hx).trans_eq P.sSup_eq
 
 lemma parts_nonempty (P : Partition s) (hs : s ≠ ⊥) : (P : Set α).Nonempty :=
-  nonempty_iff_ne_empty.2 fun hP ↦ by simp [← P.sSup_eq, hP, sSup_empty] at hs
+  ne_empty_iff_nonempty.1 fun hP ↦ by simp [← P.sSup_eq, hP, sSup_empty] at hs
 
 @[simp]
 lemma bot_notMem (P : Partition s) : ⊥ ∉ P :=
@@ -147,19 +149,19 @@ lemma mem_copy_iff (hst : s = t) : x ∈ P.copy hst ↔ x ∈ P := Iff.rfl
 /-- The natural equivalence between the subtype of parts and the subtype of parts of a copy. -/
 @[simps!]
 def partscopyEquiv (P : Partition s) (hst : s = t) : ↥(P.copy hst) ≃ ↥P :=
-  Equiv.setCongr rfl
+  Set.equivOfEq rfl
 
 /-- A constructor for `Partition s` that removes `⊥` from the set of parts. -/
 @[simps]
-def removeBot (P : Set α) (indep : _root_.sSupIndep P) (sSup_eq : sSup P = s) : Partition s where
+def removeBot (P : Set α) (indep : _root_.sSupIndep P) (hsSup : sSup P = s) : Partition s where
   parts := P \ {⊥}
-  sSupIndep' := indep.mono diff_subset
+  sSupIndep' := indep.mono sdiff_subset
   bot_notMem' := by simp
-  sSup_eq' := by simp [← sSup_eq]
+  sSup_eq' := by simp [← hsSup]
 
 @[simp]
-lemma mem_removeBot (P : Set α) (indep : _root_.sSupIndep P) (sSup_eq : sSup P = s) :
-    x ∈ removeBot P indep sSup_eq ↔ x ∈ P ∧ x ≠ ⊥ := Iff.rfl
+lemma mem_removeBot (P : Set α) (indep : _root_.sSupIndep P) (hsSup : sSup P = s) :
+    x ∈ removeBot P indep hsSup ↔ x ∈ P ∧ x ≠ ⊥ := Iff.rfl
 
 @[simp]
 lemma notMem_of_bot (P : Partition (⊥ : α)) (x : α) : x ∉ P := by
@@ -214,8 +216,9 @@ lemma existsUnique_of_mem_le (h : P ≤ Q) (hx : x ∈ P) : ∃! y ∈ Q, x ≤ 
   contrapose this
   exact le_bot_iff.mp (this hxz hxy)
 
-/-- The top partition of `s` is the partition with the single part `s`. -/
-instance : OrderTop (Partition s) where
+/-- The top partition of `s` is the partition with the single part `s`, or no parts if `s` is the
+bottom element. -/
+instance instOrderTop : OrderTop (Partition s) where
   top := removeBot {s} (sSupIndep_singleton s) sSup_singleton
   le_top P x hxP := by simp [P.ne_bot_of_mem' hxP, P.le_of_mem hxP]
 
@@ -228,6 +231,39 @@ lemma top_def : (⊤ : Partition s) = removeBot {s} (sSupIndep_singleton s) sSup
   rw [top_def, mem_removeBot, mem_singleton_iff]
 
 lemma parts_top_subset : ((⊤ : Partition s) : Set α) ⊆ {s} := by simp
+
+/-- When `α` is a frame, the meet `P ⊓ Q` of two partitions is the partition consisting of all
+non-bottom meets `p ⊓ q` for `p ∈ P` and `q ∈ Q`.
+
+Note that while finite meets of partitions can be constructed in this way, arbitrary meets generally
+do not exist: for example when `α` is the frame of open subsets of the Cantor space, `Partition α`
+has no bottom element. -/
+instance instSemilatticeInf {α : Type*} [Order.Frame α] (s : α) : SemilatticeInf (Partition s) where
+  inf P Q := removeBot {a | ∃ p ∈ P, ∃ q ∈ Q, a = p ⊓ q} (by
+      rw [sSupIndep_iff_pairwiseDisjoint]
+      intro a ha a' ha' h
+      grind [Partition.eq_or_disjoint, Disjoint.inf_left, Disjoint.inf_left'])
+    (by
+      suffices sSup {a | ∃ p ∈ P, ∃ q ∈ Q, a = p ⊓ q} = sSup P ⊓ sSup Q by simpa
+      rw [sSup_inf_sSup]
+      refine le_antisymm ?_ ?_
+      · exact sSup_le fun a ⟨p, hp, q, hq, ha⟩ ↦ le_iSup₂_of_le (p, q) ⟨hp, hq⟩ <| by grind
+      · exact iSup₂_le fun (p, q) ⟨hp, hq⟩ ↦ le_sSup_of_le ⟨p, hp, q, hq, rfl⟩ (by simp))
+  inf_le_left P Q a ha := by
+    obtain ⟨⟨p, hp, q, hq, rfl⟩, h⟩ := ha
+    grind [inf_le_left]
+  inf_le_right P Q a ha := by
+    obtain ⟨⟨p, hp, q, hq, rfl⟩, h⟩ := ha
+    grind [inf_le_right]
+  le_inf P Q R hQ hR a ha := by
+    have ⟨q, hq⟩ := hQ ha
+    have ⟨r, hr⟩ := hR ha
+    refine ⟨q ⊓ r, ⟨?_, ?_⟩, ?_⟩ <;> grind [le_inf_iff, P.ne_bot_of_mem ha]
+
+@[simp]
+lemma mem_inf_iff {α : Type*} [Order.Frame α] {s a : α} {P Q : Partition s} :
+    a ∈ P ⊓ Q ↔ a ≠ ⊥ ∧ ∃ p ∈ P, ∃ q ∈ Q, a = p ⊓ q :=
+  and_comm
 
 end Order
 
@@ -368,7 +404,7 @@ lemma mem_iff_exists_partOf : s ∈ P ↔ ∃ x ∈ u, partOf P x = s :=
 
 lemma partOf_nonempty_iff : (P.partOf x).Nonempty ↔ x ∈ u := by
   refine ⟨fun ⟨y, hy⟩ ↦ hy.left_mem, fun h ↦ ?_⟩
-  simpa [nonempty_iff_ne_empty] using P.ne_bot_of_mem (partOf_mem h)
+  simpa using P.ne_bot_of_mem (partOf_mem h)
 
 @[simp]
 lemma partOf_eq_empty_iff : P.partOf x = ∅ ↔ x ∉ u := by
@@ -478,7 +514,7 @@ theorem apply_apply (hf : IsRepFun P f) (hg : IsRepFun P g) (x : α) : f (g x) =
 
 /-- Any partially defined representative function extends to a complete one. -/
 lemma exists_extend_partial (P : Partition u) (f₀ : t → α)
-    (h_notMem : ∀ x : t, x.1 ∉ u → f₀ x = x) (h_mem : ∀ x : t, x.1 ∈ u → P.Rel x (f₀ x))
+    (h_notMem : ∀ x : t, x.val ∉ u → f₀ x = x) (h_mem : ∀ x : t, x.val ∈ u → P.Rel x (f₀ x))
     (h_eq : ∀ x y : t, P.Rel x y → f₀ x = f₀ y) : ∃ f, IsRepFun P f ∧ ∀ x : t, f x = f₀ x := by
   classical
   set f : α → α := fun a ↦ if ha : a ∈ u then
@@ -489,14 +525,14 @@ lemma exists_extend_partial (P : Partition u) (f₀ : t → α)
     · exact h.choose_spec.trans <| h_mem h.choose h.choose_spec.right_mem
     push Not at h
     exact P.rep_rel (P.partOf_mem ha) (P.mem_partOf ha)
-  · simp_rw [hfdef, dif_pos hab.left_mem, dif_pos hab.right_mem]
+  · simp_rw [hfdef, dite_eq_left hab.left_mem, dite_eq_left hab.right_mem]
     split_ifs with h₁ h₂ h₂
     · exact h_eq _ _ <| (hab.symm.trans h₁.choose_spec).symm.trans h₂.choose_spec
     · exact h₂ ⟨_, hab.symm.trans h₁.choose_spec⟩ |>.elim
     · exact h₁ ⟨_, hab.trans h₂.choose_spec⟩ |>.elim
     congr 1
     rwa [← rel_iff_partOf_eq_partOf_of_mem _ hab.left_mem hab.right_mem]
-  obtain (ha | ha) := em (a.1 ∈ u) |>.symm
+  obtain (ha | ha) := em (a.val ∈ u) |>.symm
   · simp [hfdef, ha, h_notMem _ ha]
   simp only [hfdef, ha, ↓reduceDIte]
   split_ifs with h
@@ -507,7 +543,8 @@ lemma exists_extend_partial (P : Partition u) (f₀ : t → α)
 equal to the identity on `t`. -/
 lemma exists_extend_partial' (P : Partition u)
     (h : ∀ ⦃x y⦄, x ∈ t → y ∈ t → P.Rel x y → x = y) : ∃ f, IsRepFun P f ∧ EqOn f id t := by
-  simpa using exists_extend_partial P (fun x : t ↦ x) (by simp) (by simp) (fun x y ↦ h x.2 y.2)
+  simpa using! exists_extend_partial P (fun x : t ↦ x) (by simp) (by simp)
+    (fun x y ↦ h x.property y.property)
 
 /-- Every partition has a representative function. -/
 lemma nonempty (P : Partition u) : ∃ f, IsRepFun P f := by

@@ -5,10 +5,9 @@ Authors: Mario Carneiro, Aurélien Saue, Anne Baanen
 -/
 module
 
-public import Mathlib.Tactic.NormNum.Inv
-public import Mathlib.Tactic.NormNum.Pow
+public meta import Mathlib.Algebra.Order.Ring.Unbundled.Rat -- for the `Ord Rat` instance
+public meta import Mathlib.Tactic.Ring.Common
 public import Mathlib.Tactic.Ring.Common
-meta import Mathlib.Tactic.Ring.Common
 
 /-!
 # `ring` tactic
@@ -35,7 +34,7 @@ even though it is not strictly speaking an equation in the language of commutati
 The basic approach to prove equalities is to normalise both sides and check for equality.
 We use `Mathlib.Tactic.Ring.Common` to implement the normal forms and normalization procedure.
 
-This file defines the evaluation of basic operations such as addition and multipication of the
+This file defines the evaluation of basic operations such as addition and multiplication of the
 rational coefficients as embedded inside the (semi)ring. This is done using `norm_num`.
 
 It further implements the core `ring1` tactic.
@@ -233,7 +232,7 @@ partial def ExProd.evalNatCast {a : Q(ℕ)} (va : ExProd sβ a) : AtomM (Result 
 -/
 partial def ExSum.evalNatCast {a : Q(ℕ)} (va : ExSum sβ a) : AtomM (Result (ExSum sα) q($a)) := do
   assumeInstancesCommute
-  match va with
+  match (dependent := true) va with
   | .zero => pure ⟨_, .zero, q(natCast_zero (R := $α))⟩
   | .add va₁ va₂ => do
     let ⟨_, vb₁, pb₁⟩ ← ExProd.evalNatCast va₁
@@ -259,7 +258,6 @@ theorem intCast_add {R} [CommRing R] {b₁ b₂ : R} {a₁ a₂ : ℤ}
     (_ : ((a₁ : ℤ) : R) = b₁) (_ : ((a₂ : ℤ) : R) = b₂) : ((a₁ + a₂ : ℤ) : R) = b₁ + b₂ := by
   subst_vars; simp
 
-
 mutual
 
 variable {v : Lean.Level} {β : Q(Type v)} (sβ : Q(CommSemiring $β))
@@ -280,7 +278,6 @@ def ExBase.evalIntCast {a : Q(ℤ)} (rα : Q(CommRing $α)) (va : ExBase sβ a) 
   | .sum va => do
     let ⟨_, vc, p⟩ ← ExSum.evalIntCast rα va
     pure ⟨_, .sum vc, p⟩
-
 
 /-- Applies `Int.cast` to an int monomial to produce a monomial in `α`.
 
@@ -323,7 +320,6 @@ def ExSum.evalIntCast {a : Q(ℤ)} (rα : Q(CommRing $α))
 
 end
 
-
 mutual
 
 /-- Converts `ExBase sα` to `ExBase sβ`, assuming `sα` and `sβ` are defeq. -/
@@ -357,8 +353,7 @@ theorem Nat.smul_eq_mul {n n' : ℕ} {r : R} (hr : n = r) (hn : n' = n) (a : R) 
   subst_vars
   simp only [nsmul_eq_mul]
 
-omit [CommSemiring R] in
-theorem Int.smul_eq_mul {n n' : ℤ} {r : R} [CommRing R] (hr : n = r) (hn : n' = n) (a : R) :
+theorem Int.smul_eq_mul {R} {n n' : ℤ} {r : R} [CommRing R] (hr : n = r) (hn : n' = n) (a : R) :
     n' • a = r * a := by
   subst_vars
   simp only [zsmul_eq_mul]
@@ -381,14 +376,13 @@ partial def add {u : Lean.Level} {α : Q(Type u)} (sα : Q(CommSemiring $α))
     {a b : Q($α)} (za : RatCoeff a) (zb : RatCoeff b) :
     MetaM (Result RatCoeff q($a + $b) × Option Q(IsNat ($a + $b) 0)) := do
   let res ← za.toResult.add zb.toResult
-  let isZero : MetaM (Option Q(IsNat ($a + $b) 0)) ← match res with
-  | Result.isNat inst lit pf => do
-    if lit.natLit! == 0 then
-      have : $lit =Q 0 := ⟨⟩
-      pure <| some q($pf)
-    else
-      pure none
-  | _ => pure none
+  let isZero ← match res with
+    | Result.isNat _inst lit pf =>
+      if lit.natLit! == 0 then
+        pure <| some (pf : Q(IsNat ($a + $b) 0))
+      else
+        pure none
+    | _ => pure none
   let r ← RatCoeff.ofResult res
   return ⟨r, isZero⟩
 
@@ -465,7 +459,7 @@ partial def inv {u : Lean.Level} {α : Q(Type u)} (_sα : Q(CommSemiring $α))
     return some ⟨_, vc, q($pc)⟩
   | none => return none
 
-/-- Try to evaluate an expression as a rational constant using norm_num. -/
+/-- Try to evaluate an expression as a rational constant using `norm_num`. -/
 partial def derive {u : Lean.Level} {α : Q(Type u)} (sα : Q(CommSemiring $α)) (x : Q($α)) :
     MetaM (Result (Common.ExSum RatCoeff sα) q($x)) := do
   let res ← NormNum.derive x
@@ -483,7 +477,7 @@ partial def isOne {u : Lean.Level} {α : Q(Type u)} (sα : Q(CommSemiring $α))
   else
     failure
 
-/-- The comarisons on the basetype used to compare normalized ring expressions. -/
+/-- The comparisons on the basetype used to compare normalized ring expressions. -/
 partial def _root_.Mathlib.Tactic.Ring.ringCompare {u : Lean.Level} {α : Q(Type u)} :
     Common.RingCompare (α := α) RatCoeff where
   eq zx zy := zx.value == zy.value
@@ -534,7 +528,7 @@ instance (priority := low) {α β} [CSLift α β] (a : α) : CSLiftVal a (CSLift
 
 theorem of_lift {α β} [inst : CSLift α β] {a b : α} {a' b' : β}
     [h1 : CSLiftVal a a'] [h2 : CSLiftVal b b'] (h : a' = b') : a = b :=
-  inst.2 <| by rwa [← h1.1, ← h2.1]
+  inst.inj <| by rwa [← h1.eq, ← h2.eq]
 
 open Lean Parser.Tactic Elab Command Elab.Tactic
 

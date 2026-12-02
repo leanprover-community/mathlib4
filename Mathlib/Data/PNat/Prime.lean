@@ -17,7 +17,6 @@ This file extends the theory of `ℕ+` with `gcd`, `lcm` and `Prime` functions, 
 
 @[expose] public section
 
-
 namespace Nat.Primes
 
 /-- The canonical map from `Nat.Primes` to `ℕ+` -/
@@ -86,15 +85,15 @@ theorem lcm_dvd {m n k : ℕ+} (hm : m ∣ k) (hn : n ∣ k) : lcm m n ∣ k :=
 theorem gcd_mul_lcm (n m : ℕ+) : gcd n m * lcm n m = n * m :=
   Subtype.ext (Nat.gcd_mul_lcm (n : ℕ) (m : ℕ))
 
+-- TODO: this is an iff, and should be moved to an earlier file.
 theorem eq_one_of_lt_two {n : ℕ+} : n < 2 → n = 1 := by
-  intro h; apply le_antisymm; swap
-  · apply PNat.one_le
-  · exact PNat.lt_add_one_iff.1 h
+  change n < 1 + 1 → _
+  rw [lt_add_one_iff, le_one_iff_eq_one]
+  exact id
 
 section Prime
 
 /-! ### Prime numbers -/
-
 
 /-- Primality predicate for `ℕ+`, defined in terms of `Nat.Prime`. -/
 def Prime (p : ℕ+) : Prop :=
@@ -142,6 +141,7 @@ theorem Prime.not_dvd_one {p : ℕ+} : p.Prime → ¬p ∣ 1 := fun pp : p.Prime
   rw [dvd_iff]
   apply Nat.Prime.not_dvd_one pp
 
+set_option backward.isDefEq.respectTransparency false in
 theorem exists_prime_and_dvd {n : ℕ+} (hn : n ≠ 1) : ∃ p : ℕ+, p.Prime ∧ p ∣ n := by
   obtain ⟨p, hp⟩ := Nat.exists_prime_and_dvd (mt coe_eq_one_iff.mp hn)
   exists (⟨p, Nat.Prime.pos hp.left⟩ : ℕ+); rw [dvd_iff]; apply hp
@@ -151,7 +151,6 @@ end Prime
 section Coprime
 
 /-! ### Coprime numbers and gcd -/
-
 
 /-- Two pnats are coprime if their gcd is 1. -/
 def Coprime (m n : ℕ+) : Prop :=
@@ -256,8 +255,6 @@ theorem Coprime.gcd_mul (k : ℕ+) {m n : ℕ+} (h : m.Coprime n) :
     k.gcd (m * n) = k.gcd m * k.gcd n := by
   rw [← coprime_coe] at h; apply eq
   simp only [gcd_coe, mul_coe]; apply Nat.Coprime.gcd_mul k h
-
-@[deprecated (since := "2025-11-14")] alias ⟨_, gcd_eq_left⟩ := gcd_eq_left_iff_dvd
 
 theorem Coprime.pow {m n : ℕ+} (k l : ℕ) (h : m.Coprime n) : (m ^ k : ℕ).Coprime (n ^ l) := by
   rw [← coprime_coe] at *; apply Nat.Coprime.pow; apply h

@@ -5,16 +5,15 @@ Authors: Floris van Doorn
 -/
 module
 
-public import Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+public import Mathlib.Algebra.Group.Even
 public import Mathlib.Algebra.Order.Monoid.Canonical.Defs
 public import Mathlib.Algebra.Order.Sub.Unbundled.Basic
-public import Mathlib.Algebra.Group.Equiv.Basic
-public import Mathlib.Algebra.Group.Even
+
 /-!
 # Lemmas about subtraction in unbundled canonically ordered monoids
 -/
 
-@[expose] public section
+public section
 
 variable {α : Type*}
 
@@ -46,7 +45,7 @@ theorem tsub_le_self : a - b ≤ a :=
 
 @[simp]
 theorem zero_tsub (a : α) : 0 - a = 0 :=
-  tsub_eq_zero_of_le <| zero_le a
+  tsub_eq_zero_of_le zero_le
 
 theorem tsub_self_add (a b : α) : a - (a + b) = 0 :=
   tsub_eq_zero_of_le <| self_le_add_right _ _
@@ -78,7 +77,6 @@ end AddLECancellable
 
 /-! #### Lemmas where addition is order-reflecting. -/
 
-
 section Contra
 
 variable [AddLeftReflectLE α]
@@ -106,7 +104,6 @@ end Contra
 end CanonicallyOrderedAddCommMonoid
 
 /-! ### Lemmas in a linearly canonically ordered monoid. -/
-
 
 section CanonicallyLinearOrderedAddCommMonoid
 
@@ -140,8 +137,7 @@ protected theorem tsub_lt_self (ha : AddLECancellable a) (h₁ : 0 < a) (h₂ : 
   exact h₂.not_ge (ha.add_le_iff_nonpos_left.1 <| add_le_of_le_tsub_left_of_le h₁.le h.ge)
 
 protected theorem tsub_lt_self_iff (ha : AddLECancellable a) : a - b < a ↔ 0 < a ∧ 0 < b := by
-  refine
-    ⟨fun h => ⟨(zero_le _).trans_lt h, (zero_le b).lt_of_ne ?_⟩, fun h => ha.tsub_lt_self h.1 h.2⟩
+  refine ⟨fun h => ⟨h.pos, pos_of_ne_zero ?_⟩, fun h => ha.tsub_lt_self h.1 h.2⟩
   rintro rfl
   rw [tsub_zero] at h
   exact h.false
@@ -178,7 +174,6 @@ end Contra
 
 /-! ### Lemmas about `max` and `min`. -/
 
-
 theorem tsub_add_eq_max : a - b + b = max a b := by
   rcases le_total a b with h | h
   · rw [max_eq_right h, tsub_eq_zero_of_le h, zero_add]
@@ -192,7 +187,7 @@ theorem tsub_add_min : a - b + min a b = a := by
   rw [← tsub_min, @tsub_add_cancel_of_le]
   apply min_le_left
 
--- `Odd.tsub` requires `CanonicallyLinearOrderedSemiring`, which we don't have
+-- TODO: Should we introduce `Odd.tsub`? It will probably only be used by `ℕ`.
 lemma Even.tsub [AddLeftReflectLE α] {m n : α} (hm : Even m) (hn : Even n) :
     Even (m - n) := by
   obtain ⟨a, rfl⟩ := hm
@@ -229,6 +224,6 @@ theorem toOrderedSub [AddRightReflectLE α] : OrderedSub α where
     · rw [not_le] at h
       constructor <;> intro h'
       · simpa using add_le_add h' h.le
-      · exact zero_le c
+      · exact zero_le
 
 end CanonicallyOrderedAdd

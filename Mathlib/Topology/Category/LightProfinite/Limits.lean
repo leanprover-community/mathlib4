@@ -7,8 +7,11 @@ module
 
 public import Mathlib.Topology.Category.CompHausLike.Limits
 public import Mathlib.Topology.Category.LightProfinite.Basic
-/-!
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-!
 # Explicit limits and colimits
 
 This file applies the general API for explicit limits and colimits in `CompHausLike P` (see
@@ -16,7 +19,7 @@ the file `Mathlib/Topology/Category/CompHausLike/Limits.lean`) to the special ca
 `LightProfinite`.
 -/
 
-@[expose] public section
+public section
 
 namespace LightProfinite
 

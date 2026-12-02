@@ -9,6 +9,9 @@ module
 public import Mathlib.Algebra.Group.Hom.Instances
 public import Mathlib.Algebra.Ring.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Instances on spaces of monoid and group morphisms
 
@@ -19,8 +22,7 @@ They are separate, and if someone would like to split this file in two that may 
 * Results about `AddMonoid.End R` when `R` is a ring.
 -/
 
-@[expose] public section
-
+public section
 
 universe uM
 

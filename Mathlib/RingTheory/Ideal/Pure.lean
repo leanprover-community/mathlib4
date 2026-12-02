@@ -5,12 +5,12 @@ Authors: Christian Merten
 -/
 module
 
-public import Mathlib.LinearAlgebra.TensorProduct.Quotient
 public import Mathlib.RingTheory.Flat.Tensor
-public import Mathlib.RingTheory.Ideal.IdempotentFG
-public import Mathlib.RingTheory.Idempotents
-public import Mathlib.RingTheory.Spectrum.Prime.Basic
 public import Mathlib.RingTheory.LocalProperties.Basic
+public import Mathlib.RingTheory.Spectrum.Prime.Basic
+
+import Mathlib.RingTheory.Ideal.IdempotentFG
+import Mathlib.RingTheory.Idempotents
 
 /-!
 # Pure ideals
@@ -29,7 +29,7 @@ some properties of such ideals.
   `I = J`.
 -/
 
-@[expose] public section
+public section
 
 variable {R : Type*} [CommRing R]
 
@@ -44,13 +44,13 @@ lemma injective_lTensor_quotient_iff_inf_eq_mul (I J : Ideal R) :
     Function.Injective (J.subtype.lTensor (R ⧸ I)) ↔ I ⊓ J = I * J := by
   let f : J ⧸ (I • ⊤ : Submodule R J) →ₗ[R] R ⧸ I :=
     Submodule.mapQ _ _ J.subtype <| by
-      simp [← Submodule.map_le_iff_le_comap, Ideal.mul_le_right]
+      simp [← Submodule.map_le_iff_le_comap, Ideal.mul_le_left]
   have : J.subtype.lTensor (R ⧸ I) =
       (TensorProduct.rid R (R ⧸ I)).symm ∘ₗ f ∘ₗ TensorProduct.quotTensorEquivQuotSMul J I := by
     ext
     simp [f, ← Ideal.Quotient.algebraMap_eq, Algebra.TensorProduct.tmul_one_eq_one_tmul]
   rw [this]
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, EmbeddingLike.comp_injective,
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, EmbeddingLike.comp_injective,
     EquivLike.injective_comp, ← LinearMap.ker_eq_bot, f, Submodule.ker_mapQ,
     ← LinearMap.le_ker_iff_map, Submodule.ker_mkQ,
     ← (Submodule.map_le_map_iff_of_injective J.injective_subtype)]
@@ -68,7 +68,6 @@ lemma Ideal.inf_eq_mul_of_pure (I J : Ideal R) [I.Pure] :
 lemma Ideal.isIdempotentElem_of_pure (I : Ideal R) [I.Pure] : IsIdempotentElem I := by
   simp [IsIdempotentElem, ← Ideal.inf_eq_mul_of_pure]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma Ideal.Pure.of_isIdempotentElem {I : Ideal R} (h : I.FG) (h' : IsIdempotentElem I) :
     I.Pure := by
   rw [Ideal.isIdempotentElem_iff_of_fg _ h] at h'
@@ -112,7 +111,7 @@ lemma Ideal.le_ker_atPrime_of_forall_exists_eq_mul {I : Ideal R}
 
 lemma Ideal.ker_piRingHom_atPrime_eq_of_pure (I : Ideal R) [I.Pure] :
     RingHom.ker
-      (Pi.ringHom fun p : zeroLocus (I : Set R) ↦
+      (RingHom.pi fun p : zeroLocus (I : Set R) ↦
         algebraMap R (Localization.AtPrime p.val.asIdeal)) = I := by
   refine le_antisymm ?_ fun x hx ↦ ?_
   · rw [Pi.ker_ringHom]
@@ -121,9 +120,9 @@ lemma Ideal.ker_piRingHom_atPrime_eq_of_pure (I : Ideal R) [I.Pure] :
     exact fun i hi hle ↦ iInf_le_of_le ⟨⟨i, hi⟩, hle⟩ le_rfl
   · rw [RingHom.mem_ker]
     ext p
-    rw [Pi.ringHom_apply, Pi.zero_apply]
+    rw [RingHom.pi_apply, Pi.zero_apply]
     exact Ideal.le_ker_atPrime_of_forall_exists_eq_mul
-      (fun x hx ↦ Ideal.exists_eq_mul_of_pure hx) p.2 hx
+      (fun x hx ↦ Ideal.exists_eq_mul_of_pure hx) p.property hx
 
 @[stacks 04PT]
 lemma Ideal.zeroLocus_inj_of_pure {I J : Ideal R} [I.Pure] [J.Pure] :

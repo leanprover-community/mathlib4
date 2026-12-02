@@ -5,12 +5,9 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.Filtered.Final
-public import Mathlib.CategoryTheory.Limits.Shapes.WideEqualizers
 public import Mathlib.CategoryTheory.Comma.CardinalArrow
-public import Mathlib.SetTheory.Cardinal.Cofinality
-public import Mathlib.SetTheory.Cardinal.HasCardinalLT
-public import Mathlib.SetTheory.Cardinal.Arithmetic
+public import Mathlib.CategoryTheory.Filtered.FinallySmall
+public import Mathlib.CategoryTheory.Limits.Shapes.WideEqualizers
 
 /-! # κ-filtered category
 
@@ -25,8 +22,8 @@ A preordered type `J` is a `κ`-filtered category (i.e. `κ`-directed set)
 if any subset of `J` of cardinality `< κ` has an upper bound.
 
 ## References
-* [Adámek, J. and Rosický, J., *Locally presentable and accessible categories*][Adamek_Rosicky_1994]
 
+* [Adámek, J. and Rosický, J., *Locally presentable and accessible categories*][Adamek_Rosicky_1994]
 -/
 
 @[expose] public section
@@ -53,6 +50,14 @@ lemma hasCardinalLT_arrow_walkingParallelFamily {T : Type u}
     hasCardinalLT_option_iff _ _ hκ] using hT
 
 namespace IsCardinalFiltered
+
+instance (priority := low) (κ : Cardinal.{w}) [Fact κ.IsRegular]
+    (J : Type*) [Category* J] [Subsingleton J] [Nonempty J] [Quiver.IsThin J] :
+    IsCardinalFiltered J κ where
+  nonempty_cocone F _ :=
+    ⟨Cocone.mk (Classical.arbitrary _)
+      { app _ := eqToHom (by subsingleton)
+        naturality _ _ _ := by subsingleton }⟩
 
 variable {J : Type u} [Category.{v} J] {κ : Cardinal.{w}} [hκ : Fact κ.IsRegular]
   [IsCardinalFiltered J κ]
@@ -94,6 +99,11 @@ this is a choice of map `S k ⟶ max S hS` for any `k : K`. -/
 noncomputable def toMax (k : K) :
     S k ⟶ max S hS :=
   (cocone (κ := κ) (Discrete.functor S) (by simpa using hS)).ι.app ⟨k⟩
+
+include hS in
+lemma exists_max :
+    ∃ (j : J), Nonempty (∀ (k : K), S k ⟶ j) :=
+  ⟨max S hS, ⟨toMax S hS⟩⟩
 
 end max
 
@@ -151,15 +161,10 @@ lemma isFiltered_of_isCardinalFiltered (J : Type u) [Category.{v} J]
     infer_instance
   exact ⟨cocone F hA⟩
 
-@[deprecated (since := "2025-10-07")] alias isFiltered_of_isCardinalDirected :=
-  isFiltered_of_isCardinalFiltered
-
 lemma IsCardinalFiltered.nonempty (J : Type u) [Category.{v} J]
     (κ : Cardinal.{w}) [hκ : Fact κ.IsRegular] [IsCardinalFiltered J κ] : Nonempty J :=
   have := isFiltered_of_isCardinalFiltered J κ
   IsFiltered.nonempty
-
-attribute [local instance] Cardinal.fact_isRegular_aleph0
 
 lemma isCardinalFiltered_aleph0_iff (J : Type u) [Category.{v} J] :
     IsCardinalFiltered J Cardinal.aleph0.{w} ↔ IsFiltered J := by
@@ -190,15 +195,16 @@ lemma isCardinalFiltered_preorder (J : Type w) [Preorder J]
 instance (κ : Cardinal.{w}) [hκ : Fact κ.IsRegular] :
     IsCardinalFiltered κ.ord.ToType κ :=
   isCardinalFiltered_preorder _ _ (fun ι f hs ↦ by
-    have h : Function.Surjective (fun i ↦ (⟨f i, i, rfl⟩ : Set.range f)) := fun _ ↦ by aesop
     contrapose! hs
     rw [← hκ.out.cof_ord, ← Ordinal.cof_toType]
-    refine (Order.cof_le fun j ↦ ?_).trans (Cardinal.mk_le_of_surjective h)
+    refine (Order.cof_le fun j ↦ ?_).trans
+      (Cardinal.mk_le_of_surjective (Set.rangeFactorization_surjective (f := f)))
     obtain ⟨k, hk⟩ := hs j
     exact ⟨_, Set.mem_range_self k, hk.le⟩)
 
 open IsCardinalFiltered
 
+set_option backward.defeqAttrib.useBackward true in
 instance isCardinalFiltered_under
     (J : Type u) [Category.{v} J] (κ : Cardinal.{w}) [Fact κ.IsRegular]
     [IsCardinalFiltered J κ] (j₀ : J) : IsCardinalFiltered (Under j₀) κ where
@@ -244,7 +250,7 @@ instance isCardinalFiltered_pi {ι : Type u'} (J : ι → Type u) [∀ i, Catego
         ι.app X i := (c i).ι.app X
         ι.naturality {X Y} f := by
           ext i
-          simpa using (c i).ι.naturality f }⟩
+          simpa using! (c i).ι.naturality f }⟩
 
 section
 
@@ -279,8 +285,8 @@ lemma isCardinalFiltered_iff_aux₂ {ι : Type w} {j : ι → J} {k : J}
 
 variable (J κ) in
 /-- A category is `κ`-filtered iff
-1) any family of objects of cardinality `< κ` admits a map towards a common object, and
-2) any family of morphisms `j ⟶ k` of cardinality `< κ` (between *fixed* objects
+1. any family of objects of cardinality `< κ` admits a map towards a common object, and
+2. any family of morphisms `j ⟶ k` of cardinality `< κ` (between *fixed* objects
    `j` and `k`) can be coequalized by a suitable morphism `k ⟶ l`.
 -/
 lemma isCardinalFiltered_iff :
@@ -301,6 +307,24 @@ lemma isCardinalFiltered_iff :
     pt := l
     ι.app i := a i ≫ b
     ι.naturality _ _ f := by simpa using hb (Arrow.mk f) }⟩
+
+/-- Same as `isCardinalFiltered_iff`, but for the second condition involving
+coequalizing morphisms, we assume that the index type `ι` is nonempty. -/
+lemma isCardinalFiltered_iff' :
+    IsCardinalFiltered J κ ↔
+      (∀ ⦃ι : Type w⦄ (j : ι → J) (_ : HasCardinalLT ι κ),
+        ∃ (k : J), ∀ (i : ι), Nonempty (j i ⟶ k)) ∧
+      ∀ ⦃ι : Type w⦄ ⦃j k : J⦄ (f : ι → (j ⟶ k)) (_ : HasCardinalLT ι κ) (_ : Nonempty ι),
+        ∃ (l : J) (a : k ⟶ l) (b : j ⟶ l), ∀ (i : ι), f i ≫ a = b := by
+  rw [isCardinalFiltered_iff]
+  refine ⟨fun h ↦ ⟨h.1, by tauto⟩, fun ⟨h₁, h₂⟩ ↦ ⟨h₁, fun ι j k f hι ↦ ?_⟩⟩
+  by_cases hι' : Nonempty ι
+  · exact h₂ f hι hι'
+  · obtain ⟨l, hl⟩ := h₁ (fun (x : ULift.{w} (Fin 2)) ↦ match x with
+      | ULift.up 0 => j
+      | ULift.up 1 => k)
+      (hasCardinalLT_of_finite _ _ (Cardinal.IsRegular.aleph0_le Fact.out))
+    exact ⟨l, (hl ⟨1⟩).some, (hl ⟨0⟩).some, by tauto⟩
 
 end
 
@@ -354,5 +378,46 @@ lemma isCardinalFiltered_of_hasTerminal (J : Type u) [Category.{v} J]
     [HasTerminal J] (κ : Cardinal.{w}) [Fact κ.IsRegular] :
     IsCardinalFiltered J κ :=
   terminalIsTerminal.isCardinalFiltered _
+
+open IsCardinalFiltered in
+lemma ObjectProperty.isCardinalFiltered {C : Type*} [Category* C] (P : ObjectProperty C)
+    (κ : Cardinal.{w}) [Fact κ.IsRegular] [IsCardinalFiltered C κ]
+    (hP : P.ι.Final := by infer_instance) :
+    IsCardinalFiltered P.FullSubcategory κ := by
+  have := isFiltered_of_isCardinalFiltered C κ
+  rw [ObjectProperty.final_ι_iff_of_isFilteredOrEmpty] at hP
+  rw [isCardinalFiltered_iff]
+  refine ⟨fun ι X hι ↦ ?_, fun ι X Y f hι ↦ ?_⟩
+  · let X' (i : ι) := (X i).obj
+    obtain ⟨Y, hY, ⟨f⟩⟩ := hP (max X' hι)
+    exact ⟨⟨Y, hY⟩, fun i ↦ ⟨ObjectProperty.homMk (toMax X' hι i ≫ f)⟩⟩
+  · let f' (i : ι) : X.obj ⟶ Y.obj := (f i).hom
+    obtain ⟨Z, hZ, ⟨g⟩⟩ := hP (coeq f' hι)
+    refine ⟨⟨Z, hZ⟩, ObjectProperty.homMk (coeqHom f' hι ≫ g),
+      ObjectProperty.homMk (toCoeq f' hι ≫ g), fun i ↦ ?_⟩
+    ext
+    dsimp
+    rw [coeq_condition_assoc f' hι i]
+
+lemma finallySmall_iff_of_isCardinalFiltered
+    (J : Type*) [Category* J] [LocallySmall.{w} J] (κ : Cardinal.{w}) [Fact κ.IsRegular]
+    [IsCardinalFiltered J κ] :
+    FinallySmall.{w} J ↔ ∃ (P : ObjectProperty J), ObjectProperty.Small.{w} P ∧
+      P.ι.Final := by
+  have := isFiltered_of_isCardinalFiltered J κ
+  rw [finallySmall_iff_of_isFiltered]
+
+lemma isCardinalFiltered_and_finallySmall_iff
+    (J : Type*) [Category* J] [LocallySmall.{w} J] (κ : Cardinal.{w}) [Fact κ.IsRegular] :
+    IsCardinalFiltered J κ ∧ FinallySmall.{w} J ↔
+      ∃ (J₀ : Type w) (_ : SmallCategory J₀) (_ : IsCardinalFiltered J₀ κ)
+        (F : J₀ ⥤ J), F.Final := by
+  refine ⟨fun ⟨_, _⟩ ↦ ?_,
+    fun ⟨J₀, _, _, F, _⟩ ↦ ⟨IsCardinalFiltered.of_final F κ, .mk' F⟩⟩
+  obtain ⟨P, _, hP⟩ := (finallySmall_iff_of_isCardinalFiltered J κ).1 inferInstance
+  let e := equivSmallModel.{w} P.FullSubcategory
+  have := P.isCardinalFiltered κ
+  exact ⟨SmallModel.{w} P.FullSubcategory, inferInstance,
+    IsCardinalFiltered.of_equivalence _ e, e.inverse ⋙ P.ι, inferInstance⟩
 
 end CategoryTheory
