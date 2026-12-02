@@ -212,7 +212,6 @@ end AddMonoidWithOne
 
 section Semiring
 
-/-- Any semiring with an exponential characteristic is nontrivial. -/
 theorem ExpChar.nontrivial (R : Type*) [Semiring R] (p : ℕ) [ExpChar R p] : Nontrivial R := by
   rcases ‹ExpChar R p› with _ | h
   · infer_instance
