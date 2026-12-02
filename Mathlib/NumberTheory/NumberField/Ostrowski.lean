@@ -29,15 +29,15 @@ into `ℂ`.
 - `NumberField.exists_heightOneSpectrum_equiv_adicAbv`: A nontrivial non-archimedean absolute value
   on a number field is equivalent to the `v`-adic absolute value `adicAbv K v` for a unique
   `v : HeightOneSpectrum (𝓞 K)`.
-- `NumberField.exists_finitePlace_equiv`: A nontrivial non-archimedean absolute value on a number
-  field is equivalent to a unique finite place `w : FinitePlace K`.
+- `NumberField.existsUnique_finitePlace_isEquiv`: A nontrivial non-archimedean absolute value on a
+  number field is equivalent to a unique finite place `w : FinitePlace K`.
 - `NumberField.existsUnique_infinitePlace_isEquiv`: every archimedean absolute value on a number
   field `K` is equivalent to the absolute value of a unique infinite place of `K`.
 - `NumberField.exists_complexEmbedding_rpow_eq`: every archimedean absolute value `v` on a number
   field `K` is of the form `v x = ‖σ x‖ ^ t` for some embedding `σ : K →+* ℂ` and some `0 < t`.
-- `NumberField.equiv_infinitePlace_or_finitePlace`: every nontrivial absolute value on a number
-  field `K` is equivalent to the absolute value of a unique infinite place or of a unique finite
-  place of `K`.
+- `NumberField.existsUnique_infinitePlace_or_finitePlace_isEquiv`: every nontrivial absolute value
+  on a number field `K` is equivalent to the absolute value of a unique infinite place or of a
+  unique finite place of `K`.
 
 ## References
 
@@ -49,6 +49,7 @@ absolute value, number field, Ostrowski's Theorem
 -/
 
 @[expose] public section
+
 section Non_archimedean
 
 /-!
@@ -185,10 +186,13 @@ theorem exists_heightOneSpectrum_equiv_adicAbv :
 
 /-- **Ostrowski's Theorem, non-archimedean case** A nontrivial non-archimedean absolute value on a
 number field is equivalent to a unique finite place. -/
-theorem exists_finitePlace_equiv : ∃! w : FinitePlace K, f ≈ w.val := by
+theorem existsUnique_finitePlace_isEquiv : ∃! w : FinitePlace K, f ≈ w.val := by
   refine FinitePlace.equivHeightOneSpectrum.symm.existsUnique_congr_right.mp ?_
   convert exists_heightOneSpectrum_equiv_adicAbv hfna hf_nontriv using 4
   exact AbsoluteValue.ext (FinitePlace.norm_embedding _)
+
+@[deprecated (since := "2026-12-02")]
+alias exists_finitePlace_equiv := existsUnique_finitePlace_isEquiv
 
 end NumberField
 
@@ -197,8 +201,8 @@ end Non_archimedean
 /-!
 ### The archimedean case
 
-Every nontrivial archimedean absolute value on `K` is equivalent to the absolute value associated to
-a complex embedding. -/
+Every archimedean absolute value on `K` is equivalent to the absolute value associated to a complex
+embedding. -/
 
 namespace NumberField
 
@@ -208,7 +212,8 @@ section Archimedean
 
 open Polynomial in
 /-- For an absolute value `v` whose restriction to `ℚ` is equivalent to the usual absolute value,
-`v x` is uniformly bounded when all complex conjugates of `x` lie in the closed unit disk. -/
+`v x` is uniformly bounded when the images of `x` under all complex embeddings lie in the closed
+unit disk. -/
 lemma bddAbove_image_of_norm_le_one {v : AbsoluteValue K ℝ}
     (hQ : v.under ℚ ≈ Rat.AbsoluteValue.real) :
     BddAbove (v '' {x | ∀ σ : K →+* ℂ, ‖σ x‖ ≤ 1}) := by
@@ -228,12 +233,12 @@ lemma bddAbove_image_of_norm_le_one {v : AbsoluteValue K ℝ}
       -WithAbs.algEquiv_symm_apply, ← WithAbs.algEquiv_symm_apply (R := ℚ),
       aeval_algHom_apply]
   -- The polynomial is monic, so Cauchy's root bound is at most `v C + 1`.
-  have hb := hm.cauchyBound_le (B := ⟨v C, v.nonneg _⟩) fun i _ ↦ hc i
-  exact (NNReal.coe_lt_coe.mpr ((hr.norm_lt_cauchyBound hm.ne_zero).trans_le hb)).le
+  have hb := hm.cauchyBound_le (B := ⟨_, v.nonneg C⟩) fun i _ ↦ hc i
+  exact mod_cast ((hr.norm_lt_cauchyBound hm.ne_zero).trans_le hb).le
 
 /-- Every archimedean absolute value on a number field is equivalent to the absolute value
 associated to a complex embedding. -/
-theorem exists_infinitePlace_isEquiv (v : AbsoluteValue K ℝ) (hv : ¬ IsNonarchimedean v) :
+theorem exists_infinitePlace_isEquiv {v : AbsoluteValue K ℝ} (hv : ¬ IsNonarchimedean v) :
     ∃ w : InfinitePlace K, v ≈ w.val := by
   have hQ := Rat.AbsoluteValue.under_isEquiv_real_of_not_isNonarchimedean hv
   have hv₁ : v.IsNontrivial := ⟨2, two_ne_zero, ne_of_gt <| by
@@ -255,17 +260,17 @@ theorem exists_infinitePlace_isEquiv (v : AbsoluteValue K ℝ) (hv : ¬ IsNonarc
 
 /-- **Ostrowski's Theorem, archimedean case**: every archimedean absolute value on a number
 field `K` is equivalent to the absolute value of a unique infinite place of `K`. -/
-theorem existsUnique_infinitePlace_isEquiv (v : AbsoluteValue K ℝ) (hv : ¬ IsNonarchimedean v) :
+theorem existsUnique_infinitePlace_isEquiv {v : AbsoluteValue K ℝ} (hv : ¬ IsNonarchimedean v) :
     ∃! w : InfinitePlace K, v ≈ w.val := by
-  obtain ⟨w, hw⟩ := exists_infinitePlace_isEquiv v hv
+  obtain ⟨w, hw⟩ := exists_infinitePlace_isEquiv hv
   -- Two candidates are equivalent through `v`; equivalent infinite places are equal.
   exact ⟨w, hw, fun w' hw' ↦ InfinitePlace.eq_iff_isEquiv.mpr (hw'.symm.trans hw)⟩
 
 /-- **Ostrowski's Theorem, archimedean case**: every archimedean absolute value `v` on a number
-  field `K` is of the form `v x = ‖σ x‖ ^ t` for some embedding `σ : K →+* ℂ` and some `0 < t`. -/
-theorem exists_complexEmbedding_rpow_eq (v : AbsoluteValue K ℝ) (hv : ¬ IsNonarchimedean v) :
-    ∃ σ : K →+* ℂ, ∃ (t : ℝ), 0 < t ∧ ∀ x : K, v x = ‖σ x‖ ^ t := by
-  obtain ⟨w, hw⟩ := exists_infinitePlace_isEquiv v hv
+field `K` is of the form `v x = ‖σ x‖ ^ t` for some embedding `σ : K →+* ℂ` and some `0 < t`. -/
+theorem exists_complexEmbedding_rpow_eq {v : AbsoluteValue K ℝ} (hv : ¬ IsNonarchimedean v) :
+    ∃ σ : K →+* ℂ, ∃ t : ℝ, 0 < t ∧ ∀ x : K, v x = ‖σ x‖ ^ t := by
+  obtain ⟨w, hw⟩ := exists_infinitePlace_isEquiv hv
   obtain ⟨t, ht, h⟩ := AbsoluteValue.isEquiv_iff_exists_rpow_eq.mp hw.symm
   refine ⟨w.embedding, t, ht, fun x ↦ ?_⟩
   grind [InfinitePlace.norm_embedding_eq, InfinitePlace.coe_apply]
@@ -276,13 +281,14 @@ end Archimedean
 ### The main result
 -/
 
-/-- **Ostrowski's Theorem**: every nontrivial absolute value (with values in `ℝ`) on a number
-field `K` is equivalent to the absolute value of a unique infinite place of `K` or to the absolute
-value of a unique finite place of `K`. -/
-theorem equiv_infinitePlace_or_finitePlace (v : AbsoluteValue K ℝ) (hv : v.IsNontrivial) :
+/-- **Ostrowski's Theorem**: every nontrivial absolute value on a number field `K` is equivalent to
+the absolute value of a unique infinite place of `K` or to the absolute value of a unique finite
+place of `K`. -/
+theorem existsUnique_infinitePlace_or_finitePlace_isEquiv {v : AbsoluteValue K ℝ}
+    (hv : v.IsNontrivial) :
     (∃! w : InfinitePlace K, v ≈ w.val) ∨ ∃! w : FinitePlace K, v ≈ w.val := by
   by_cases hna : IsNonarchimedean v
-  · exact .inr <| exists_finitePlace_equiv hna hv
-  · exact .inl <| existsUnique_infinitePlace_isEquiv v hna
+  · exact .inr <| existsUnique_finitePlace_isEquiv hna hv
+  · exact .inl <| existsUnique_infinitePlace_isEquiv hna
 
 end NumberField
