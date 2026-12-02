@@ -15,6 +15,7 @@ open System hiding SearchPath
 
 /--
 The `HashMemo` contains all information `Cache` needs about the modules:
+
 * the name
 * its imports
 * the file's hash (in `hashMap` and `cache`)
@@ -47,6 +48,7 @@ partial def insertDeps (hashMap : ModuleHashMap) (mod : Name) (hashMemo : HashMe
 
 /--
 Filters the `hashMap` of a `HashMemo` so that it only contains key/value pairs such that every key:
+
 * Belongs to the given list of module names or
 * Corresponds to a module that's imported (transitively or not) by
   some module in the list module names
@@ -87,6 +89,7 @@ def hashFileContents (contents : String) : UInt64 :=
 
 /--
 Computes the root hash, which mixes the hashes of the content of:
+
 * `lakefile.lean`
 * `lean-toolchain`
 * `lake-manifest.json`
@@ -105,6 +108,7 @@ def getRootHash : CacheM UInt64 := do
 
 /--
 Computes the hash of a file, which mixes:
+
 * The root hash
 * The hash of its relative path (inside its package directory)
 * The hash of its content
