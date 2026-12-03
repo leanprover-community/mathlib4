@@ -21,8 +21,6 @@ namespace Mathlib.Tactic.Widget.Penrose
 
 /-- The Penrose domain program for commutative diagrams. -/
 def commutativeDsl : String := r#"
--- This is a Penrose (https://penrose.cs.cmu.edu/) domain file for commutative diagrams.
-
 -- Any subclass can be the endpoint of a k-cell.
 type Targettable
 
@@ -72,8 +70,6 @@ set_option linter.style.longLine false in
 set_option linter.longDeclaration false in
 /-- The Penrose style program for commutative diagrams. -/
 def commutativeSty : String := r#"
--- This is a Penrose (https://penrose.cs.cmu.edu/) style file for commutative diagrams.
-
 const {
     -- Minimum size of a row/column in the object grid.
     gridMinSize = 50
@@ -361,8 +357,6 @@ where f := MakeCell(A, B); IsEmbedding(f) {
 
 /-- The Penrose substance program for a commutative triangle. -/
 def triangleSub : String := r#"
--- This is a Penrose (https://penrose.cs.cmu.edu/) substance file describing a triangle commutative diagram.
-
 Object A,B,C
 Cell f := MakeCell(A,B)
 Cell g := MakeCell(B,C)
@@ -380,8 +374,6 @@ AutoLabel All
 
 /-- The Penrose substance program for a commutative square. -/
 def squareSub : String := r#"
--- This is a Penrose (https://penrose.cs.cmu.edu/) substance file describing a square commutative diagram.
-
 Object A,B,C,D
 Cell f := MakeCell(A,B)
 Cell g := MakeCell(B,C)

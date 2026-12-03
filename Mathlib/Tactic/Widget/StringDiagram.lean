@@ -284,10 +284,10 @@ def mkStringDiagram (nodes : List (List Node)) (strands : List (List Strand)) :
       addConstructor "Mor1" s.toPenroseVar
         "MakeString" [s.startPoint.toPenroseVar, s.endPoint.toPenroseVar]
 
-/-- Penrose dsl file for string diagrams. -/
+/-- The Penrose domain program for string diagrams. -/
 def dsl := Penrose.monoidalDsl
 
-/-- Penrose sty file for string diagrams. -/
+/-- The Penrose style program for string diagrams. -/
 def sty := Penrose.monoidalSty
 
 /-- The kind of the context. -/
