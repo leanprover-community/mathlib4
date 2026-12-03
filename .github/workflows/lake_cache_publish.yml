@@ -351,13 +351,16 @@ jobs:
           EOF
           printf 'import Mathlib\n' > Downstream.lean
 
-      - name: Install Lean
-        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
-        with:
-          lake-package-directory: downstream
-          auto-config: false
-          use-github-cache: false
-          use-mathlib-cache: false
+      # lean-action requires a lake-manifest.json, which `lake update` writes
+      # only later. elan installs the toolchain of `lean-toolchain` on the
+      # first `lake` call.
+      - name: Install elan
+        env:
+          ELAN_COMMIT: 3cc76985a1becb3c03cd65c1c5007e6f186ae474 # v4.4.0
+        run: |
+          curl -fsSL --retry 5 "https://raw.githubusercontent.com/leanprover/elan/${ELAN_COMMIT}/elan-init.sh" \
+            | sh -s -- -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: lake update
         working-directory: downstream
