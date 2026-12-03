@@ -11,6 +11,9 @@ public import Mathlib.Data.Nat.Prime.Defs
 import Mathlib.Algebra.BigOperators.Associated
 import Mathlib.Tactic.Zify
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Factorial with big operators
 
@@ -21,7 +24,6 @@ While in terms of semantics they could be in the `Basic.lean` file, importing
 -/
 
 public section
-
 
 open Finset Nat
 
