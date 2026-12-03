@@ -60,7 +60,6 @@ deprecated_module "Use Mathlib.Algebra.Module.Lattice" (since := "2026-11-23")
 
 @[expose] public section
 
-
 noncomputable section
 
 namespace ZSpan
