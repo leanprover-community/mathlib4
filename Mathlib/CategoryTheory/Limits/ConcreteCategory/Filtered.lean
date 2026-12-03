@@ -60,9 +60,9 @@ variable {J : Type v} {C : Type u} [Category.{v} J] [Category C]
 
 variable {F} in
 lemma IsColimit.eq_pairwise_of_finite {t : Cocone F} (ht : IsColimit t) {α : Type v} [Finite α]
-  (jf : α → J) (xf : (a : α) → ToType (F.obj (jf a)))
-  (hx : ∀ a b, t.ι.app (jf a) (xf a) = t.ι.app (jf b) (xf b))
-  : ∃ (k : _) (ff : (a : α) → (jf a ⟶ k)), ∀ a b, F.map (ff a) (xf a) = F.map (ff b) (xf b) :=
+    (jf : α → J) (xf : (a : α) → ToType (F.obj (jf a)))
+    (hx : ∀ a b, t.ι.app (jf a) (xf a) = t.ι.app (jf b) (xf b)) :
+    ∃ (k : J) (ff : (a : α) → (jf a ⟶ k)), ∀ a b, F.map (ff a) (xf a) = F.map (ff b) (xf b) :=
   Types.FilteredColimit.IsColimit_eq_pairwise_of_finite (isColimitOfPreserves (forget C) ht) jf _ hx
 end
 

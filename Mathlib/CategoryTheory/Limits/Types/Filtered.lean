@@ -185,9 +185,9 @@ variable {F} [J_filtered : IsFiltered J]
 
 open Fin ConcreteCategory in
 lemma IsColimit_eq_pairwise_fin {t : Cocone F} (ht : IsColimit t) {n : ℕ} (jf : Fin n → J)
-  (xf : (a : Fin n) → F.obj (jf a)) (hx : ∀ a b, t.ι.app (jf a) (xf a) = t.ι.app (jf b) (xf b))
-  : ∃ (k : _) (ff : (a : Fin n) → (jf a ⟶ k)), ∀ a b, F.map (ff a) (xf a) = F.map (ff b) (xf b)
-  := by
+    (xf : (a : Fin n) → F.obj (jf a)) (hx : ∀ a b, t.ι.app (jf a) (xf a) = t.ι.app (jf b) (xf b)) :
+    ∃ (k : J) (ff : (a : Fin n) → (jf a ⟶ k)), ∀ a b, F.map (ff a) (xf a) = F.map (ff b) (xf b)
+    := by
   induction n with | zero => _ | succ n ih => _
   · have : ∀ a, False := fun a => (exists_fin_zero.mp (⟨a, True.intro⟩ : ∃ a', True))
     exact ⟨J_filtered.nonempty.some, (fun a => (this a).elim), (fun a => (this a).elim)⟩
@@ -206,7 +206,7 @@ lemma IsColimit_eq_pairwise_fin {t : Cocone F} (ht : IsColimit t) {n : ℕ} (jf 
     intro i j
     dsimp [jf', xf']
     apply hx
-  choose k' ff' hk' using ih jf' xf' this
+  obtain ⟨k', ff', hk'⟩ := ih jf' xf' this
   -- apply isColimit_eq_iff to k' and the last element of α
   let a₀' : Fin n := ⟨0, n_ge_zero⟩
   let x₀' : F.obj k' := F.map (ff' a₀') (xf' a₀')
@@ -217,7 +217,7 @@ lemma IsColimit_eq_pairwise_fin {t : Cocone F} (ht : IsColimit t) {n : ℕ} (jf 
       _ = t.ι.app (jf' a₀') (xf' a₀') := by simp only [Functor.const_obj_obj,
         NatTrans.naturality_apply, Functor.const_obj_map, id_apply]
       _ = t.ι.app (jf a₁) (xf a₁) := by apply hx
-  choose k f g hk using (isColimit_eq_iff F ht).mp this
+  obtain ⟨k, f, g, hk⟩ := (isColimit_eq_iff F ht).mp this
   -- define jf a ⟶ k for each a : α
   let ff : (a : Fin (n + 1)) → jf a ⟶ k := fun ⟨a, a_lt⟩ => if h : a = n then
     Fin.mk_eq_mk.mpr h ▸ g
@@ -242,15 +242,15 @@ lemma IsColimit_eq_pairwise_fin {t : Cocone F} (ht : IsColimit t) {n : ℕ} (jf 
   · rfl
 
 lemma IsColimit_eq_pairwise_of_finite {t : Cocone F} (ht : IsColimit t)
-  {α : Type w} [α_finite : Finite α] (jf : α → J) (xf : (a : α) → F.obj (jf a))
-  (hx : ∀ a b, t.ι.app (jf a) (xf a) = t.ι.app (jf b) (xf b))
-  : ∃ (k : _) (ff : (a : α) → (jf a ⟶ k)), ∀ a b, F.map (ff a) (xf a) = F.map (ff b) (xf b) := by
+    {α : Type w} [α_finite : Finite α] (jf : α → J) (xf : (a : α) → F.obj (jf a))
+    (hx : ∀ a b, t.ι.app (jf a) (xf a) = t.ι.app (jf b) (xf b)) :
+    ∃ (k : J) (ff : (a : α) → (jf a ⟶ k)), ∀ a b, F.map (ff a) (xf a) = F.map (ff b) (xf b) := by
   rcases α_finite with @⟨n, iso_fin⟩
   let jf' := jf ∘ iso_fin.symm
   let xf' := fun i => iso_fin.symm i |> xf
   have hx' : ∀ (a b : Fin n), t.ι.app (jf' a) (xf' a) = t.ι.app (jf' b) (xf' b) :=
     by intro a b; apply hx
-  choose k ff' hk' using IsColimit_eq_pairwise_fin ht jf' xf' hx'
+  obtain ⟨k, ff', hk'⟩ := IsColimit_eq_pairwise_fin ht jf' xf' hx'
   let ff : (a : α) → jf a ⟶ k :=
     fun a => eqToHom (congr_arg jf (iso_fin.symm_apply_apply a).symm) ≫ (iso_fin a |> ff')
   use k, ff

@@ -23,8 +23,8 @@ on the cover satisfy not-necessairily unique gluing.
 
 ## Main definition
 
-* `TopCat.Pressheaf.IsConjunctive`: A presheaf is conjunctive with respect to an open cover if for
-  families of compatible sections of that cover it satisfies not-necessairly-unique gluing
+* `TopCat.Pressheaf.IsConjunctive`: A presheaf is conjunctive with respect to a cover if it
+  satisfies not-necessarily-unique gluing forfamilies of sections on that cover.
 
 ## Main results
 
@@ -55,6 +55,8 @@ section Definition
 
 variable {X : TopCat.{v}} (F : Presheaf C X)
 
+/-- A presheaf is conjunctive with respect to a cover if it satisfies not-necessarily-unique gluing
+for families of sections on that cover. -/
 public def IsConjunctive ⦃ι : Type v⦄ (U : ι → Opens X) : Prop :=
   ∀ (sf : ∀ i : ι, ToType (F.obj (op (U i)))),
   IsCompatible F U sf → ∃ s : ToType (F.obj (op (iSup U))), IsGluing F U sf s
@@ -72,18 +74,17 @@ variable {F : Presheaf C X}
 variable [ParacompactSpace X]
 
 private lemma exists_section_presentation_locally_finite (t : CC (F.sheafify.obj (op ⊤))) :
-  ∃ pres : Sheafify.SectionPresentation t, LocallyFinite pres.V := by
-  rcases Sheafify.existsSectionPresentation t with ⟨α, U, U_open, U_cover, s, U_le, t_restrict⟩
+    ∃ pres : Sheafify.SectionPresentation t, LocallyFinite pres.V := by
+  rcases Sheafify.existsSectionPresentation t with ⟨α, U, U_open, U_cover, s, t_restrict⟩
   rcases precise_refinement U U_open U_cover with ⟨V, ⟨V_open, V_cover, V_loc_fin, V_le⟩⟩
   let s' := fun a => (s a) |_ₗ ⟨V a, V_open a⟩ ⟪V_le a⟫
-  refine ⟨⟨α, V, V_open, V_cover, s', ?_, ?_⟩, V_loc_fin⟩
-  · intro a; simp only [coe_top, Set.subset_univ]
+  refine ⟨⟨α, V, V_open, V_cover, s', ?_⟩, V_loc_fin⟩
   intro a
   calc
-    t |_ ⟨V a, V_open a⟩ = (t |_ ⟨U a, U_open a⟩) |_ₗ ⟨V a, V_open a⟩ ⟪V_le a⟫ :=
+    t |_ ⟨V a, V_open a⟩ = t |_ ⟨U a, U_open a⟩ |_ₗ ⟨V a, V_open a⟩ ⟪V_le a⟫ :=
       (restrict_restrict _ _ _).symm
-    _ = (((toSheafify F).app _) (s a)) |_ₗ ⟨V a, V_open a⟩ ⟪V_le a⟫ := by congr 1; apply t_restrict
-    _ = ((toSheafify F).app _) (s' a) := (map_restrict _ _ _).symm
+    _ = (toSheafify F).app _ (s a) |_ₗ ⟨V a, V_open a⟩ ⟪V_le a⟫ := by congr 1; apply t_restrict
+    _ = (toSheafify F).app _ (s' a) := (map_restrict _ _ _).symm
 
 variable [T2Space X]
 
@@ -93,14 +94,14 @@ comparison map to its sheafification is surjective on global sections.
 
 This proof follows [bredon1997] Theorem 6.2.
 -/
-public lemma toSheafify_app_top_surjective
-  (hF : ∀ (ι : Type v) (U : ι → Opens X), iSup U = ⊤ → IsConjunctive F U)
-  (subsingleton_on_bot : Subsingleton (CC (F.obj (op ⊥)))) :
-  Surjective ((toSheafify F).app (op ⊤)) := by
+public lemma surjective_toSheafify_app_top
+    (hF : ∀ (ι : Type v) (U : ι → Opens X), iSup U = ⊤ → IsConjunctive F U)
+    (subsingleton_on_bot : Subsingleton (CC (F.obj (op ⊥)))) :
+    Surjective ((toSheafify F).app (op ⊤)) := by
   classical
   intro t
   rcases exists_section_presentation_locally_finite t with
-    ⟨⟨α, V, V_open, V_cover, sf, V_le, t_restrict⟩, V_loc_fin⟩
+    ⟨⟨α, V, V_open, V_cover, sf, t_restrict⟩, V_loc_fin⟩
   -- apply the shrinking lemma and use it to construct the I-sets
   rcases exists_iUnion_eq_closure_subset V_open V_loc_fin.point_finite V_cover with
     ⟨W, W_cover, W_open, W_closure_le⟩
@@ -121,8 +122,7 @@ public lemma toSheafify_app_top_surjective
     F.germ ⟨V a, V_open _⟩ x (ha |> W_closure_le a) (sf a)
     = F.germ ⟨V b, V_open _⟩ x (hb |> W_closure_le b) (sf b) := by
     intro x a ha b hb
-    exact (⟨α, V, V_open, V_cover, sf, V_le, t_restrict⟩ : Sheafify.SectionPresentation _).s_germ_eq
-      a b x _ _
+    apply (⟨α, V, V_open, V_cover, sf, t_restrict⟩ : Sheafify.SectionPresentation _).s_germ_eq a b x
   have : ∀ x, ∃ (D : _) (D_subset : ∀ a ∈ I x, D ⊆ V a) (D_open : IsOpen D) (D_mem: x ∈ D),
     ∀ a (ha : a ∈ I x) b (hb : b ∈ I x),
     sf a |_ₗ ⟨D, D_open⟩ ⟪D_subset a ha⟫ =
@@ -166,19 +166,19 @@ public lemma toSheafify_app_top_surjective
     rw [Set.mem_iUnion]
     use x; exact N_mem x
   have N_s_agree : ∀x, ∀a (ha : a ∈ I x), ∀ b (hb : b ∈ I x),
-    (sf a) |_ₗ (N_opens x) ⟪N_le_V x a ha⟫ = (sf b) |_ₗ (N_opens x) ⟪N_le_V x b hb⟫ := by
+    sf a |_ₗ N_opens x ⟪N_le_V x a ha⟫ = sf b |_ₗ N_opens x ⟪N_le_V x b hb⟫ := by
     intro x a ha b hb
     have : N x ⊆ V a:= N_le_V x a ha
     have : N x ⊆ V b := N_le_V x b hb
     have : D x ⊆ V a := D_subset x a ha
     have : D x ⊆ V b := D_subset x b hb
     have : N x ⊆ D x := Set.inter_subset_right
-    change (sf a) |_ (N_opens x) = (sf b) |_ (N_opens x)
+    change sf a |_ N_opens x = sf b |_ N_opens x
     calc
-      (sf a) |_ (N_opens x) = ((sf a) |_ ⟨D x, D_open x⟩) |_ (N_opens x) := by
+      sf a |_ N_opens x = sf a |_ ⟨D x, D_open x⟩ |_ N_opens x := by
         symm; apply restrict_restrict
-      _ = ((sf b) |_ ⟨D x, D_open x⟩) |_ (N_opens x) := by congr 1; exact D_restrict x a ha b hb
-      _ = (sf b) |_ (N_opens x) := by apply restrict_restrict
+      _ = sf b |_ ⟨D x, D_open x⟩ |_ N_opens x := by congr 1; exact D_restrict x a ha b hb
+      _ = sf b |_ N_opens x := by apply restrict_restrict
   -- contruct a compatible family from N_opens
   have I_non_empty : ∀ x, ∃ a, a ∈ I x := by
     intro x
@@ -186,7 +186,7 @@ public lemma toSheafify_app_top_surjective
     use a, subset_closure ha
   choose a_chosen a_chosen_mem using fun x => I_non_empty x
   let s_on_N : (x : X) → CC (F.obj (op (N_opens x))) := fun x =>
-    (sf (a_chosen x)) |_ₗ (N_opens x) ⟪N_le_V x (a_chosen x) (a_chosen_mem x)⟫
+    sf (a_chosen x) |_ₗ N_opens x ⟪N_le_V x (a_chosen x) (a_chosen_mem x)⟫
   have : F.IsCompatible N_opens s_on_N := by
     intro x y
     let Nxy := N_opens x ⊓ N_opens y
@@ -195,8 +195,8 @@ public lemma toSheafify_app_top_surjective
     · rw! [h]
       apply subsingleton_on_bot.elim
     simp_rw [← Opens.coe_eq_empty, ← Set.nonempty_iff_ne_empty] at h
-    choose z hz using h
-    choose a ha using I_non_empty z
+    obtain ⟨z, hz⟩ := h
+    obtain ⟨a, ha⟩ := I_non_empty z
     rw [SetLike.mem_coe, Opens.mem_inf] at hz
     have a_mem_Ix := (N_I_le x z hz.1) ha
     have a_mem_Iy := (N_I_le y z hz.2) ha
@@ -207,18 +207,18 @@ public lemma toSheafify_app_top_surjective
     have : N_opens y ≤ ⟨V (a_chosen y), V_open (a_chosen y)⟩ :=
       N_le_V y (a_chosen y) (a_chosen_mem y)
     calc
-      (s_on_N x |_ Nxy) = (sf (a_chosen x)) |_ Nxy := by apply restrict_restrict
-      _ = ((sf (a_chosen x)) |_ (N_opens x)) |_ Nxy := by symm; apply restrict_restrict
-      _ = ((sf a) |_ (N_opens x)) |_ Nxy := by
+      s_on_N x |_ Nxy = sf (a_chosen x) |_ Nxy := by apply restrict_restrict
+      _ = sf (a_chosen x) |_ N_opens x |_ Nxy := by symm; apply restrict_restrict
+      _ = sf a |_ N_opens x |_ Nxy := by
         congr 1
         exact N_s_agree _ _ (a_chosen_mem x) _ a_mem_Ix
-      _ = (sf a) |_ Nxy := by apply restrict_restrict
-      _ = ((sf a) |_ (N_opens y)) |_ Nxy := by symm; apply restrict_restrict
-      _ = ((sf (a_chosen y)) |_ (N_opens y)) |_ Nxy := by
+      _ = sf a |_ Nxy := by apply restrict_restrict
+      _ = sf a |_ N_opens y |_ Nxy := by symm; apply restrict_restrict
+      _ = sf (a_chosen y) |_ N_opens y |_ Nxy := by
         congr 1; symm
         exact N_s_agree _ _ (a_chosen_mem y) _ a_mem_Iy
-      _ = (sf (a_chosen y)) |_ Nxy := by apply restrict_restrict
-      _ = (s_on_N y |_ Nxy) := by symm; apply restrict_restrict
+      _ = sf (a_chosen y) |_ Nxy := by apply restrict_restrict
+      _ = s_on_N y |_ Nxy := by symm; apply restrict_restrict
   -- apply the conjunctivity assumption on F to obtain a global section of F and claim it is an
   -- inverse image of t
   rcases (hF X N_opens N_opens_sup s_on_N this) with s_with_glueing
@@ -227,22 +227,22 @@ public lemma toSheafify_app_top_surjective
   obtain ⟨s, s_glueing⟩ := s_with_glueing
   use s
   --  prove it is an inverse image of t
-  have := Sheaf.eq_of_locally_eq (⟨sheafify F, sheafify_isSheaf F⟩) N_opens
+  have := Sheaf.eq_of_locally_eq (⟨sheafify F, sheafifyIsSheaf F⟩) N_opens
   rw! (castMode := all) [N_opens_sup] at this
   apply this (((toSheafify F).app (op ⊤)) s) t
   intro x
-  change (((toSheafify F).app (op ⊤)) s) |_ (N_opens x) = t |_ (N_opens x)
+  change (toSheafify F).app (op ⊤) s |_ N_opens x = t |_ N_opens x
   have : N_opens x ≤ ⟨V (a_chosen x), V_open _⟩ := N_le_V x (a_chosen x) (a_chosen_mem x)
   calc
-    _ = ((toSheafify F).app (op (N_opens x))) (s |_ (N_opens x)) := (map_restrict _ _ _).symm
+    _ = ((toSheafify F).app (op (N_opens x))) (s |_ N_opens x) := (map_restrict _ _ _).symm
     _ = ((toSheafify F).app (op (N_opens x))) (s_on_N x) := by congr 1; apply s_glueing x
-    _ = ((toSheafify F).app (op (N_opens x))) ((sf (a_chosen x)) |_ (N_opens x)) := by rfl
-    _ = (((toSheafify F).app (op ⟨V (a_chosen x), V_open _⟩)) (sf (a_chosen x))) |_ (N_opens x) :=
+    _ = ((toSheafify F).app (op (N_opens x))) (sf (a_chosen x) |_ N_opens x) := by rfl
+    _ = (((toSheafify F).app (op ⟨V (a_chosen x), V_open _⟩)) (sf (a_chosen x))) |_ N_opens x :=
       map_restrict _ _ _
-    _ = (t |_ ⟨V (a_chosen x), V_open _⟩) |_ (N_opens x) := by
+    _ = (t |_ ⟨V (a_chosen x), V_open _⟩) |_ N_opens x := by
       congr 1; symm
       exact t_restrict (a_chosen x)
-    _ = t |_ (N_opens x) := restrict_restrict _ _ _
+    _ = t |_ N_opens x := restrict_restrict _ _ _
 
 end ParacompactHausdorff
 

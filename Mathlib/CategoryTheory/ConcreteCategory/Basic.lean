@@ -179,7 +179,7 @@ theorem hom_comp {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : (f ≫ g : ToType X �
   simp
 
 lemma eqToHom_apply {α : Type*} (X : α → C) (x : (a : α) → ToType <| X a) {a b : α} (h : a = b) :
-  eqToHom (congr_arg X h) (x a) = x b := by
+    eqToHom (congr_arg X h) (x a) = x b := by
   induction h
   apply id_apply
 

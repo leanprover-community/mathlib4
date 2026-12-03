@@ -99,7 +99,6 @@ variable {D : Type*} [Category* D] [HasWeakSheafify J D]
 noncomputable abbrev sheafify (P : Cᵒᵖ ⥤ D) : Cᵒᵖ ⥤ D :=
   presheafToSheaf J D |>.obj P |>.obj
 
-
 theorem Presheaf.sheafify_isSheaf (P : Cᵒᵖ ⥤ D) : Presheaf.IsSheaf J (sheafify J P) :=
   presheafToSheaf J D |>.obj P |>.property
 
