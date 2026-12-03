@@ -27,36 +27,15 @@ Routh–Hurwitz stability criterion and the counting of complex roots through wi
 
 ## Main results
 
-* `RatFunc.jump_div`: the jump of `q / p` computed from `p` and `q`, for any representation of the
-  rational function as a quotient of polynomials.
-* `RatFunc.jump_eq_zero_of_eval_denom_ne_zero`, `RatFunc.jump_toRatFunc`: there is no jump away
-  from the poles; in particular polynomials have no jumps.
-* `RatFunc.jump_add_toRatFunc`, `RatFunc.cauchyIndex_add_toRatFunc`: adding a polynomial does not
-  change the jump or the Cauchy index. In particular `q / p` can be replaced by `(q % p) / p`
-  (`RatFunc.cauchyIndex_div_mod`).
-* `RatFunc.jump_toRatFunc_mul`: multiplying by a polynomial that does not vanish at `x` multiplies
-  the jump at `x` by the sign of that polynomial at `x`.
+* `RatFunc.jump_div`: the jump of `q / p` at `x`, computed from `p` and `q` for any representation
+  of the rational function as a quotient of polynomials.
 * `RatFunc.jump_derivative_mul_div`: at a root `x` of `p`, the jump of `p' * q / p` is
   `sign (q.eval x)`. This links the Cauchy index to the sign of `q` at the roots of `p`, as needed
   for the Sturm–Tarski theorem.
-* `RatFunc.jump_inv_toRatFunc`: the jump of `1 / p` at `x` is the sign of `p` immediately to the
-  right of `x` if `x` is a root of `p` of odd multiplicity, and `0` otherwise.
-* `RatFunc.jump_div_toRatFunc`, `RatFunc.cauchyIndex_div_toRatFunc`: dividing by a polynomial
-  that does not vanish at `x` multiplies the jump at `x` by the sign of that polynomial at `x`;
-  dividing by a polynomial of constant sign on `(a, b)` multiplies the Cauchy index on `(a, b)` by
-  that sign.
-* `RatFunc.jump_add_jump_inv`, `RatFunc.cauchyIndex_add_cauchyIndex_inv`: the jumps of `f` and
-  `1 / f`, and hence their Cauchy indices, add up to those of `1 / (f.num * f.denom)`.
-* `RatFunc.cauchyIndex_add_jump_add_cauchyIndex`: the Cauchy index is additive on adjacent
-  intervals, counting the jump at the common endpoint.
-* `RatFunc.cauchyIndex_congr_of_eval_denom_ne_zero`: shrinking the interval does not change the
-  Cauchy index, as long as no pole is lost.
-* `RatFunc.two_mul_cauchyIndex_inv_toRatFunc`: the Cauchy index of `1 / p` on `(a, b)` is half
-  the change of sign of `p` between `a` and `b`.
-* `RatFunc.two_mul_cauchyIndex_add_cauchyIndex_inv`: the Cauchy indices of `f` and `1 / f` on
-  `(a, b)` add up to half the change of sign of `f` between `a` and `b`.
-  `RatFunc.two_mul_cauchyIndex_div_add_cauchyIndex_div` states this for an arbitrary quotient
-  `q / p`, as needed for the recursion along a Sturm sequence.
+* `RatFunc.cauchyIndex_div_mod`, `RatFunc.two_mul_cauchyIndex_div_add_cauchyIndex_div`: the Cauchy
+  index of `q / p` only depends on `q` modulo `p`, and the Cauchy indices of `q / p` and `p / q` on
+  `(a, b)` add up to half the change of sign of `p * q` between `a` and `b`. Together these give
+  the recursion along a Sturm sequence.
 
 ## Implementation notes
 
