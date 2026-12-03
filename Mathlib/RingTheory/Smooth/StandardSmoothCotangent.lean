@@ -333,10 +333,6 @@ instance IsStandardSmoothOfRelativeDimension.subsingleton_kaehlerDifferential
   exact Module.subsingleton_of_rank_zero
     (IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential 0)
 
-@[deprecated (since := "2026-05-22")]
-alias IsStandardSmoothOfRelationDimension.subsingleton_kaehlerDifferential :=
-  IsStandardSmoothOfRelativeDimension.subsingleton_kaehlerDifferential
-
 end
 
 instance (priority := 900) [IsStandardSmooth R S] : Smooth R S where
