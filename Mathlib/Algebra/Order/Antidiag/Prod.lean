@@ -224,7 +224,7 @@ theorem filter_snd_eq_antidiagonal (n m : A) [DecidablePred (· = m)] [Decidable
 
 end OrderedSub
 
-instance instAdditive [Mul A] [HasMulAntidiagonal A] : HasAntidiagonal (Additive A) where
+instance [Mul A] [HasMulAntidiagonal A] : HasAntidiagonal (Additive A) where
   antidiagonal n := mulAntidiagonal (A := A) n.toMul
   mem_antidiagonal {n} {p} :=
     mem_mulAntidiagonal (n := n.toMul) (a := (p.1.toMul, p.2.toMul))
@@ -276,7 +276,7 @@ open Multiplicative
 
 variable {A : Type*} [Add A] [HasAntidiagonal A]
 
-instance instMultiplicative : HasMulAntidiagonal (Multiplicative A) where
+instance : HasMulAntidiagonal (Multiplicative A) where
   mulAntidiagonal n := antidiagonal (A := A) n.toAdd
   mem_mulAntidiagonal {n} {p} :=
     mem_antidiagonal (n := n.toAdd) (a := (p.1.toAdd, p.2.toAdd))
