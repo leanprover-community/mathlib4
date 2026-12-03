@@ -11,21 +11,30 @@ import Mathlib.Analysis.SpecialFunctions.Log.Monotone
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-!
-## Solvability
+# Solving the polar equations for the complex Lambert W function
+
+This file solves `w * cexp w = z` in polar coordinates. Writing `w = ρ * cexp (ϕ * I)` with
+`θ = z.arg + k * (2 * π)`, the equation becomes the system `ϕ + ρ * sin ϕ = θ` and
+`ρ * cexp (ρ * cos ϕ) = ‖z‖`. So we define `ρ = solutionNormW := (θ - ϕ) / sin ϕ` and
+`‖z‖ = solutionNormZ := solutionNormW * cexp (solutionNormW * cos ϕ)` and prove that
+this system of equations has a unique solution.
 
 ## Main results
 
-Complex.LambertW.existsUnique_arg_add_im_eq_pi
-Complex.LambertW.existsUnique_arg_add_im_eq
-
-TODO doc
+* `Complex.LambertW.existsUnique_arg_add_im_eq`: for `z = ρ * cexp (θ * I)` with `0 < ρ` and
+  `θ ∈ (-π, π]`, there exists a unique `w` with `w.arg + w.im = θ` such that `w * cexp w = z`.
+* `Complex.LambertW.existsUnique_arg_add_im_eq_pi`: for `z = ρ * cexp (π * I)` with
+  `(rexp 1)⁻¹ < ρ`, there exists a unique `w` in upper half plane with `w.arg + w.im = π` such that
+  `w * cexp w = z`.
 -/
 
 noncomputable section
 
-namespace Real
+open Real Complex Set Filter Topology
 
-open Filter Topology Set
+open scoped ComplexConjugate
+
+namespace Real
 
 variable {x : ℝ}
 
@@ -39,7 +48,7 @@ public theorem existsUnique_mem_Ico_mul_exp_eq_of_mem_Ico (hx : x ∈ Ico (-(rex
 -- TODO : refer to `Real.lambertWNegOne`
 public theorem existsUnique_mem_Iic_mul_exp_eq_of_mem_Ico (hx : x ∈ Ico (-(rexp 1)⁻¹) 0) :
     ∃! t ∈ Iic (-1), t * rexp t = x := by
-  have htend : Tendsto (fun t => t * rexp t) atBot (𝓝 0) := by
+  have htend : Tendsto (fun t : ℝ => t * rexp t) atBot (𝓝 0) := by
     simpa using tendsto_pow_mul_exp_neg_atTop_nhds_zero 1 |>.comp tendsto_neg_atBot_atTop |>.neg
   have hl : atBot ≤ 𝓟 (Iic (-1 : ℝ)) := le_principal_iff.mpr <| Iic_mem_atBot (-1)
   obtain ⟨t, ht, hteq⟩ : ∃ t ∈ Iic (-1), t * rexp t = x :=
@@ -59,11 +68,7 @@ end Real
 
 namespace Complex
 
-open Real Set
-
-open scoped ComplexConjugate
-
-variable {x y z w : ℂ} {i : ℤ}
+variable {x z w : ℂ} {i : ℤ}
 
 -- used in `LambertW/Bijectivity.lean`
 public theorem mem_slitPlane_of_notMem (hz : z ≠ 0) (hz' : z ∉ Iio 0 ×ℂ {0}) :
@@ -92,19 +97,14 @@ theorem arg_mem_Ioo_of_arg_add_im_pos (hw : w ≠ 0)
 
 end Complex
 
-section Solve
-
-open Real Complex ComplexConjugate Set Filter Topology
-
 variable {ρ θ ϕ : ℝ}
 
 namespace Real
 
 theorem tendsto_div_sin_nhdsGT_zero :
     Tendsto (fun u : ℝ => u / sin u) (𝓝[>] 0) (𝓝 1) := by
-  have : Tendsto (slope sin 0) (𝓝[>] 0) (𝓝 (cos 0)) :=
-    (hasDerivAt_iff_tendsto_slope.mp (hasDerivAt_sin 0)).mono_left (nhdsGT_le_nhdsNE 0)
-  simpa [slope_fun_def_field, cos_zero, inv_div] using this.inv₀ (by simp)
+  simpa [slope_fun_def_field, cos_zero, inv_div] using hasDerivAt_iff_tendsto_slope.mp
+    (hasDerivAt_sin 0) |>.mono_left (nhdsGT_le_nhdsNE 0) |>.inv₀ (by simp)
 
 theorem tendsto_mul_exp_neg_div_two_atTop :
     Tendsto (fun r : ℝ => r * rexp (-r / 2)) atTop (𝓝 0) := by
@@ -112,142 +112,140 @@ theorem tendsto_mul_exp_neg_div_two_atTop :
     tendsto_id.atTop_div_const zero_lt_two).const_mul 2 using 2 <;> simp [field]
 
 /-- The aux function to solve the polar equation; its output represents the norm of `w`. -/
-def LambertW.solutionNormWAux (θ : ℝ) : ℝ -> ℝ := fun ϕ => (θ - ϕ) / sin ϕ
+@[reducible]
+def LambertW.solutionNormW (θ : ℝ) : ℝ -> ℝ :=
+  fun ϕ : ℝ => (θ - ϕ) / sin ϕ
 
 /-- The aux function to solve the polar equation; its output represents the norm of `z`. -/
-def LambertW.solutionNormZAux (θ : ℝ) : ℝ -> ℝ := fun ϕ =>
-  solutionNormWAux θ ϕ * rexp (solutionNormWAux θ ϕ * cos ϕ)
+@[reducible]
+def LambertW.solutionNormZ (θ : ℝ) : ℝ -> ℝ :=
+  fun ϕ : ℝ => solutionNormW θ ϕ * rexp (solutionNormW θ ϕ * cos ϕ)
 
 theorem LambertW.sin_pos_of_mem_Ioo_inf_pi (hϕ : ϕ ∈ Ioo 0 (min θ π)) : 0 < sin ϕ :=
   sin_pos_of_pos_of_lt_pi hϕ.1 <| hϕ.2.trans_le inf_le_right
 
-theorem LambertW.continuousOn_solutionNormWAux {s : Set ℝ} (hs : ∀ x ∈ s, sin x ≠ 0) :
-    ContinuousOn (solutionNormWAux θ) s :=
+theorem LambertW.continuousOn_solutionNormW {s : Set ℝ} (hs : ∀ x ∈ s, sin x ≠ 0) :
+    ContinuousOn (solutionNormW θ) s :=
   continuous_const.sub continuous_id |>.continuousOn |>.div continuous_sin.continuousOn hs
 
-theorem LambertW.continuousOn_solutionNormZAux {s : Set ℝ} (hs : ∀ x ∈ s, sin x ≠ 0) :
-    ContinuousOn (solutionNormZAux θ) s :=
-  letI h1 := continuousOn_solutionNormWAux hs
-  h1.mul (h1.mul continuous_cos.continuousOn).rexp
+theorem LambertW.continuousOn_solutionNormZ {s : Set ℝ} (hs : ∀ x ∈ s, sin x ≠ 0) :
+    ContinuousOn (solutionNormZ θ) s :=
+  letI h := continuousOn_solutionNormW hs
+  h.mul (h.mul continuous_cos.continuousOn).rexp
 
-theorem LambertW.hasDerivAt_solutionNormWAux (θ : ℝ) (hs : sin ϕ ≠ 0) :
-    HasDerivAt (solutionNormWAux θ) (-(sin ϕ + (θ - ϕ) * cos ϕ) / sin ϕ ^ 2) ϕ := by
+theorem LambertW.hasDerivAt_solutionNormW (θ : ℝ) (hs : sin ϕ ≠ 0) :
+    HasDerivAt (solutionNormW θ) (-(sin ϕ + (θ - ϕ) * cos ϕ) / sin ϕ ^ 2) ϕ := by
   refine hasDerivAt_id ϕ |>.const_sub θ |>.div (hasDerivAt_sin ϕ) hs |>.congr_deriv ?_
-  simp only [id_eq, field, neg_add, SubNegMonoid.sub_eq_add_neg]
+  simp only [id_eq, neg_add, SubNegMonoid.sub_eq_add_neg, field]
 
-theorem LambertW.deriv_solutionNormWAux {ϕ : ℝ} (hs : sin ϕ ≠ 0) :
-    deriv (solutionNormWAux θ) ϕ = -(sin ϕ + (θ - ϕ) * cos ϕ) / sin ϕ ^ 2 :=
-  hasDerivAt_solutionNormWAux θ hs |>.deriv
+theorem LambertW.deriv_solutionNormW {ϕ : ℝ} (hs : sin ϕ ≠ 0) :
+    deriv (solutionNormW θ) ϕ = -(sin ϕ + (θ - ϕ) * cos ϕ) / sin ϕ ^ 2 :=
+  hasDerivAt_solutionNormW θ hs |>.deriv
 
-theorem LambertW.deriv_solutionNormZAux_neg {ϕ : ℝ} (hϕ : ϕ ∈ Ioo 0 (min θ π)) :
-    deriv (solutionNormZAux θ) ϕ < 0 := by
+theorem LambertW.deriv_solutionNormZ_neg {ϕ : ℝ} (hϕ : ϕ ∈ Ioo 0 (min θ π)) :
+    deriv (solutionNormZ θ) ϕ < 0 := by
   have hs₀ : 0 < sin ϕ := sin_pos_of_mem_Ioo_inf_pi hϕ
-  have : DifferentiableAt ℝ (solutionNormWAux θ) ϕ :=
-    (hasDerivAt_solutionNormWAux θ hs₀.ne').differentiableAt
-  have hderiv : deriv (solutionNormZAux θ) ϕ = -rexp (solutionNormWAux θ ϕ * cos ϕ) *
+  have : DifferentiableAt ℝ (solutionNormW θ) ϕ :=
+    (hasDerivAt_solutionNormW θ hs₀.ne').differentiableAt
+  have hderiv : deriv (solutionNormZ θ) ϕ = -rexp (solutionNormW θ ϕ * cos ϕ) *
       ((sin ϕ + (θ - ϕ) * cos ϕ) ^ 2 / sin ϕ ^ 3 + (θ - ϕ) ^ 2 / sin ϕ) := by
-    unfold solutionNormZAux
     rw [deriv_fun_mul this (by fun_prop), _root_.deriv_exp (by fun_prop),
-      deriv_fun_mul (by fun_prop) differentiableAt_cos, deriv_cos,
-      deriv_solutionNormWAux hs₀.ne',
-      ← div_mul_cancel₀ (solutionNormWAux θ ϕ) hs₀.ne', solutionNormWAux]
+      deriv_fun_mul (by fun_prop) differentiableAt_cos, deriv_cos, deriv_solutionNormW hs₀.ne',
+      ← div_mul_cancel₀ (solutionNormW θ ϕ) hs₀.ne', solutionNormW]
     field_simp
     ring
   rw [hderiv, neg_mul, Left.neg_neg_iff]
   have hθϕ : 0 < θ - ϕ := sub_pos.mpr <| hϕ.right.trans_le inf_le_left
   positivity
 
-theorem LambertW.strictAntiOn_solutionNormZAux :
-    StrictAntiOn (solutionNormZAux θ) (Ioo 0 (min θ π)) :=
+theorem LambertW.strictAntiOn_solutionNormZ :
+    StrictAntiOn (solutionNormZ θ) (Ioo 0 (min θ π)) :=
   strictAntiOn_of_deriv_neg (convex_Ioo 0 (min θ π))
-    (continuousOn_solutionNormZAux fun _ hx => sin_pos_of_mem_Ioo_inf_pi hx |>.ne')
-    fun _ hϕ => deriv_solutionNormZAux_neg (by rwa [interior_Ioo] at hϕ)
+    (continuousOn_solutionNormZ fun _ hx => sin_pos_of_mem_Ioo_inf_pi hx |>.ne')
+    fun _ hϕ => deriv_solutionNormZ_neg (by rwa [interior_Ioo] at hϕ)
 
-theorem LambertW.injOn_solutionNormZAux (θ : ℝ) :
-    InjOn (solutionNormZAux θ) (Ioo 0 (min θ π)) :=
-  strictAntiOn_solutionNormZAux.injOn
+theorem LambertW.injOn_solutionNormZ (θ : ℝ) :
+    InjOn (solutionNormZ θ) (Ioo 0 (min θ π)) :=
+  strictAntiOn_solutionNormZ.injOn
 
-theorem LambertW.tendsto_solutionNormWAux_nhdsGT_zero (hθ : 0 < θ) :
-    Tendsto (solutionNormWAux θ) (𝓝[>] 0) atTop :=
+theorem LambertW.tendsto_solutionNormW_nhdsGT_zero (hθ : 0 < θ) :
+    Tendsto (solutionNormW θ) (𝓝[>] 0) atTop :=
   continuous_const.sub continuous_id |>.tendsto 0 |>.mono_left nhdsWithin_le_nhds
     |>.pos_mul_atTop (sub_pos.mpr hθ) <| tendsto_inv_nhdsGT_zero.comp tendsto_sin_nhdsGT_zero
 
-theorem LambertW.tendsto_solutionNormWAux_nhdsLT_pi (hθ : π < θ) :
-    Tendsto (solutionNormWAux θ) (𝓝[<] π) atTop :=
+theorem LambertW.tendsto_solutionNormW_nhdsLT_pi (hθ : π < θ) :
+    Tendsto (solutionNormW θ) (𝓝[<] π) atTop :=
   continuous_const.sub continuous_id |>.tendsto π |>.mono_left nhdsWithin_le_nhds
     |>.pos_mul_atTop (sub_pos.mpr hθ) <| tendsto_inv_nhdsGT_zero.comp tendsto_sin_nhdsLT_pi
 
-theorem LambertW.tendsto_solutionNormWAux_pi_nhdsLT_pi :
-    Tendsto (solutionNormWAux π) (𝓝[<] π) (𝓝 1) := by
-  unfold solutionNormWAux
+theorem LambertW.tendsto_solutionNormW_pi_nhdsLT_pi :
+    Tendsto (solutionNormW π) (𝓝[<] π) (𝓝 1) := by
   have : Tendsto (fun ϕ : ℝ => π - ϕ) (𝓝[<] π) (𝓝[>] 0) :=
-    sub_self π ▸ le_of_eq (Filter.map_subLeft_nhdsLT (c := π) (a := π))
+    sub_self π ▸ le_of_eq (map_subLeft_nhdsLT (c := π) (a := π))
   simpa [Function.comp_def] using tendsto_div_sin_nhdsGT_zero.comp this
 
-theorem LambertW.tendsto_solutionNormZAux_nhdsGT_zero (hθ : 0 < θ) :
-    Tendsto (solutionNormZAux θ) (𝓝[>] 0) atTop := by
-  refine tendsto_atTop_mono' (𝓝[>] 0) ?_ <| tendsto_solutionNormWAux_nhdsGT_zero hθ
+theorem LambertW.tendsto_solutionNormZ_nhdsGT_zero (hθ : 0 < θ) :
+    Tendsto (solutionNormZ θ) (𝓝[>] 0) atTop := by
+  refine tendsto_atTop_mono' (𝓝[>] 0) ?_ <| tendsto_solutionNormW_nhdsGT_zero hθ
   filter_upwards [Ioo_mem_nhdsGT (a := min θ (π / 2)) (by grind [pi_pos])] with ϕ hϕ
-  have hrϕ : 0 ≤ solutionNormWAux θ ϕ := div_nonneg (by grind) (by grind [sin_pos_of_pos_of_lt_pi])
+  have hrϕ : 0 ≤ solutionNormW θ ϕ := div_nonneg (by grind) (by grind [sin_pos_of_pos_of_lt_pi])
   exact le_mul_of_one_le_right hrϕ <| one_le_exp <| mul_nonneg hrϕ <|
-    cos_pos_of_mem_Ioo ⟨by grind [pi_pos], hϕ.right.trans_le inf_le_right⟩ |>.le
+    cos_pos_of_mem_Ioo ⟨by grind, hϕ.right.trans_le inf_le_right⟩ |>.le
 
-theorem LambertW.tendsto_solutionNormZAux_nhdsLT_self (hθ1 : 0 < θ) (hθ2 : θ < π) :
-    Tendsto (solutionNormZAux θ) (𝓝[<] θ) (𝓝 0) := by
-  have : ContinuousAt (solutionNormZAux θ) θ := by
-    unfold solutionNormZAux solutionNormWAux
+theorem LambertW.tendsto_solutionNormZ_nhdsLT_self (hθ1 : 0 < θ) (hθ2 : θ < π) :
+    Tendsto (solutionNormZ θ) (𝓝[<] θ) (𝓝 0) := by
+  have : ContinuousAt (solutionNormZ θ) θ := by
     fun_prop (disch := exact sin_pos_of_pos_of_lt_pi hθ1 hθ2 |>.ne')
-  simpa [solutionNormZAux, solutionNormWAux] using this.tendsto.mono_left nhdsWithin_le_nhds
+  simpa [solutionNormZ, solutionNormW] using this.tendsto.mono_left nhdsWithin_le_nhds
 
-theorem LambertW.tendsto_solutionNormZAux_nhdsLT_pi (hθ : π < θ) :
-    Tendsto (solutionNormZAux θ) (𝓝[<] π) (𝓝 0) := by
-  apply squeeze_zero' (g := fun ϕ => solutionNormWAux θ ϕ * rexp (-(solutionNormWAux θ ϕ) / 2))
+theorem LambertW.tendsto_solutionNormZ_nhdsLT_pi (hθ : π < θ) :
+    Tendsto (solutionNormZ θ) (𝓝[<] π) (𝓝 0) := by
+  apply squeeze_zero' (g := fun ϕ : ℝ => solutionNormW θ ϕ * rexp (-(solutionNormW θ ϕ) / 2))
   · filter_upwards [Ioo_mem_nhdsLT pi_pos] with x hx using
       mul_nonneg (div_nonneg (by grind) (by grind [sin_pos_of_pos_of_lt_pi])) (exp_nonneg _)
   · -- On `(π - π / 3, π)` we have `cos ϕ ≤ cos (π - π / 3) = -(1 / 2)`;
     -- the point is written as `π - π / 3` (not `2 / 3 * π`) so that `cos_pi_sub` applies.
     filter_upwards [Ioo_mem_nhdsLT (a := π - π / 3) (by grind [pi_pos])] with ϕ hϕ
-    have hr : 0 ≤ solutionNormWAux θ ϕ := div_nonneg (by grind [hϕ.right]) <| le_of_lt <|
-      sin_pos_of_pos_of_lt_pi (by grind [pi_pos, hϕ.left]) hϕ.right
+    have hr : 0 ≤ solutionNormW θ ϕ := div_nonneg (by grind [hϕ.right]) <| le_of_lt <|
+      sin_pos_of_pos_of_lt_pi (by grind [hϕ.left]) hϕ.right
     have hcos : cos ϕ ≤ -(1 / 2) := by
       grw [cos_le_cos_of_nonneg_of_le_pi (by grind) hϕ.right.le hϕ.left.le,
         cos_pi_sub, cos_pi_div_three]
     exact mul_le_mul_of_nonneg_left (exp_le_exp.mpr (by nlinarith)) hr
-  · exact tendsto_mul_exp_neg_div_two_atTop.comp (tendsto_solutionNormWAux_nhdsLT_pi hθ)
+  · exact tendsto_mul_exp_neg_div_two_atTop.comp (tendsto_solutionNormW_nhdsLT_pi hθ)
 
-theorem LambertW.tendsto_solutionNormZAux_nhdsLT_inf_pi (hθ1 : θ ≠ π) (hθ2 : 0 < θ) :
-    Tendsto (solutionNormZAux θ) (𝓝[<] (min θ π)) (𝓝 0) := by
+theorem LambertW.tendsto_solutionNormZ_nhdsLT_inf_pi (hθ1 : θ ≠ π) (hθ2 : 0 < θ) :
+    Tendsto (solutionNormZ θ) (𝓝[<] (min θ π)) (𝓝 0) := by
   rcases le_or_gt π θ with hθ' | hθ'
   · rw [min_eq_right hθ']
-    exact tendsto_solutionNormZAux_nhdsLT_pi <| lt_of_le_of_ne hθ' <| Ne.symm hθ1
-  · simpa [min_eq_left_of_lt hθ'] using tendsto_solutionNormZAux_nhdsLT_self hθ2 hθ'
+    exact tendsto_solutionNormZ_nhdsLT_pi <| lt_of_le_of_ne hθ' <| Ne.symm hθ1
+  · simpa [min_eq_left_of_lt hθ'] using tendsto_solutionNormZ_nhdsLT_self hθ2 hθ'
 
-theorem LambertW.tendsto_solutionNormZAux_pi_nhdsLT_pi :
-    Tendsto (solutionNormZAux π) (𝓝[<] π) (𝓝 (rexp 1)⁻¹) := by
-  unfold solutionNormZAux
-  simpa [exp_neg] using tendsto_solutionNormWAux_pi_nhdsLT_pi.mul <|
-    continuous_exp.tendsto (1 * -1) |>.comp <| tendsto_solutionNormWAux_pi_nhdsLT_pi.mul <|
+theorem LambertW.tendsto_solutionNormZ_pi_nhdsLT_pi :
+    Tendsto (solutionNormZ π) (𝓝[<] π) (𝓝 (rexp 1)⁻¹) := by
+  simpa [exp_neg] using tendsto_solutionNormW_pi_nhdsLT_pi.mul <|
+    continuous_exp.tendsto (1 * -1) |>.comp <| tendsto_solutionNormW_pi_nhdsLT_pi.mul <|
       tendsto_nhds_of_tendsto_nhdsWithin tendsto_cos_nhdsLT_pi
 
-theorem LambertW.existsUnique_solutionNormZAux_pi (hρ : (rexp 1)⁻¹ < ρ) :
-    ∃! ϕ ∈ Ioo 0 π, solutionNormZAux π ϕ = ρ := by
-  obtain ⟨φ, hφ, hφρ⟩ : ∃ φ ∈ Ioo 0 π, solutionNormZAux π φ = ρ :=
+theorem LambertW.existsUnique_solutionNormZ_pi (hρ : (rexp 1)⁻¹ < ρ) :
+    ∃! ϕ ∈ Ioo 0 π, solutionNormZ π ϕ = ρ := by
+  obtain ⟨φ, hφ, hφρ⟩ : ∃ φ ∈ Ioo 0 π, solutionNormZ π φ = ρ :=
     isPreconnected_Ioo.intermediate_value_Ioi
       (le_principal_iff.mpr (Ioo_mem_nhdsLT pi_pos)) (le_principal_iff.mpr (Ioo_mem_nhdsGT pi_pos))
-      (continuousOn_solutionNormZAux fun x hx => sin_pos_of_mem_Ioo hx |>.ne')
-      tendsto_solutionNormZAux_pi_nhdsLT_pi (tendsto_solutionNormZAux_nhdsGT_zero pi_pos) hρ
-  exact ⟨φ, ⟨hφ, hφρ⟩, fun φ' hφ' => (min_self π ▸ injOn_solutionNormZAux π)
+      (continuousOn_solutionNormZ fun x hx => sin_pos_of_mem_Ioo hx |>.ne')
+      tendsto_solutionNormZ_pi_nhdsLT_pi (tendsto_solutionNormZ_nhdsGT_zero pi_pos) hρ
+  exact ⟨φ, ⟨hφ, hφρ⟩, fun φ' hφ' => (min_self π ▸ injOn_solutionNormZ π)
     hφ'.left hφ (hφ'.right.trans hφρ.symm)⟩
 
-theorem LambertW.existsUnique_solutionNormZAux (hθ1 : θ ≠ π) (hθ2 : 0 < θ) (hρ : 0 < ρ) :
-    ∃! ϕ ∈ Ioo 0 (min θ π), solutionNormZAux θ ϕ = ρ := by
-  obtain ⟨ϕ, hϕ⟩ : ∃ ϕ ∈ Ioo 0 (min θ π), solutionNormZAux θ ϕ = ρ :=
+theorem LambertW.existsUnique_solutionNormZ (hθ1 : θ ≠ π) (hθ2 : 0 < θ) (hρ : 0 < ρ) :
+    ∃! ϕ ∈ Ioo 0 (min θ π), solutionNormZ θ ϕ = ρ := by
+  obtain ⟨ϕ, hϕ⟩ : ∃ ϕ ∈ Ioo 0 (min θ π), solutionNormZ θ ϕ = ρ :=
     isPreconnected_Ioo.intermediate_value_Ioi
       (le_principal_iff.mpr <| Ioo_mem_nhdsLT <| lt_min hθ2 pi_pos)
       (le_principal_iff.mpr <| Ioo_mem_nhdsGT <| lt_min hθ2 pi_pos)
-      (continuousOn_solutionNormZAux fun x hx => sin_pos_of_mem_Ioo_inf_pi hx |>.ne')
-      (tendsto_solutionNormZAux_nhdsLT_inf_pi hθ1 hθ2) (tendsto_solutionNormZAux_nhdsGT_zero hθ2) hρ
-  exact ⟨ϕ, hϕ, fun _ hϕ' => by grind [injOn_solutionNormZAux θ, InjOn]⟩
+      (continuousOn_solutionNormZ fun x hx => sin_pos_of_mem_Ioo_inf_pi hx |>.ne')
+      (tendsto_solutionNormZ_nhdsLT_inf_pi hθ1 hθ2) (tendsto_solutionNormZ_nhdsGT_zero hθ2) hρ
+  exact ⟨ϕ, hϕ, fun _ hϕ' => by grind [injOn_solutionNormZ θ, InjOn]⟩
 
 end Real
 
@@ -261,15 +259,15 @@ theorem LambertW.existsUnique_aux (hθ : 0 < θ) (hρ : 0 < ρ)
     (H : ∃! ϕ ∈ Ioo 0 (min θ π), (θ - ϕ) / Real.sin ϕ *
       rexp ((θ - ϕ) / Real.sin ϕ * Real.cos ϕ) = ρ) :
     ∃! w : ℂ, (w.arg ≠ π ∧ w.arg + w.im = θ) ∧ w * cexp w = ρ * cexp (θ * I) := by
-  set r : ℝ → ℝ := fun ϕ => (θ - ϕ) / Real.sin ϕ with hr
+  set r : ℝ → ℝ := LambertW.solutionNormW θ with hr
   obtain ⟨ϕ, ⟨hϕ, hrρ⟩, Huniq⟩ := H
-  have hsin : ∀ ϕ ∈ Ioo 0 (min θ π), 0 < Real.sin ϕ := fun _ hϕ =>
-    Real.sin_pos_of_pos_of_lt_pi hϕ.left <| hϕ.right.trans_le inf_le_right
-  have hsϕ : 0 < Real.sin ϕ := hsin ϕ hϕ
+  have hsin {ϕ : ℝ} (hϕ : ϕ ∈ Ioo 0 (min θ π)) : 0 < Real.sin ϕ :=
+    sin_pos_of_pos_of_lt_pi hϕ.left <| hϕ.right.trans_le inf_le_right
+  have hsϕ : 0 < Real.sin ϕ := hsin hϕ
   have hϕπ : ϕ < π := hϕ.2.trans_le inf_le_right
   have hrsin : r ϕ * Real.sin ϕ = θ - ϕ := div_mul_cancel₀ _ hsϕ.ne'
   have hr₀ : 0 < r ϕ := div_pos (by linarith [hϕ.2.trans_le (inf_le_left (a := θ) (b := π))]) hsϕ
-  have hϕ : ϕ ∈ Ioc (-π) π := ⟨by linarith [pi_pos, hϕ.left], hϕπ.le⟩
+  have hϕ : ϕ ∈ Ioc (-π) π := ⟨by linarith [hϕ.left], hϕπ.le⟩
   refine ⟨r ϕ * cexp (ϕ * I),
     ⟨⟨by simpa only [arg_mul_exp_ofReal_mul_I hr₀ hϕ] using hϕπ.ne, ?_⟩, ?_⟩, ?_⟩
   · rw [arg_mul_exp_ofReal_mul_I hr₀ hϕ, mul_im, ofReal_im, zero_mul, add_zero,
@@ -285,7 +283,8 @@ theorem LambertW.existsUnique_aux (hθ : 0 < θ) (hρ : 0 < ρ)
     have hargmem : w'.arg ∈ Ioo 0 (min θ π) :=
       hw'θ ▸ arg_mem_Ioo_of_arg_add_im_pos hw'₀ hne (hw'θ ▸ hθ)
     have hw'r : ‖w'‖ = r w'.arg := by
-      rwa [hr, eq_div_iff (hsin _ hargmem).ne', norm_mul_sin_arg w', eq_sub_iff_add_eq']
+      rwa [hr, LambertW.solutionNormW, eq_div_iff (hsin hargmem).ne',
+        norm_mul_sin_arg w', eq_sub_iff_add_eq']
     have hρ' : r w'.arg * rexp (r w'.arg * Real.cos w'.arg) = ρ := by
       apply congrArg norm at hw'ρ
       rw [norm_mul, norm_exp, ← norm_mul_cos_arg, hw'r] at hw'ρ
@@ -295,15 +294,15 @@ theorem LambertW.existsUnique_aux (hθ : 0 < θ) (hρ : 0 < ρ)
 theorem LambertW.existsUnique_arg_add_im_eq_of_pos (hθ1 : θ ≠ π) (hθ2 : 0 < θ)
     (hρ : 0 < ρ) : ∃! w : ℂ, w.arg + w.im = θ ∧ w * cexp w = ρ * cexp (θ * I) := by
   refine (existsUnique_congr fun w => and_congr_left fun _ =>
-    and_iff_right_of_imp fun h1 h => ?_).mp <| LambertW.existsUnique_aux hθ2 hρ <|
-      Real.LambertW.existsUnique_solutionNormZAux hθ1 hθ2 hρ
+    and_iff_right_of_imp fun h1 h => ?_).mp <| existsUnique_aux hθ2 hρ <|
+      LambertW.existsUnique_solutionNormZ hθ1 hθ2 hρ
   exact hθ1 <| h1 ▸ arg_add_im_eq_pi_of_arg_eq_pi h
 
 public theorem LambertW.existsUnique_arg_add_im_eq_pi (hρ : (rexp 1)⁻¹ < ρ) :
     ∃! w : ℂ, w.arg + w.im = π ∧ w * cexp w = ρ * cexp (π * I) ∧ w.im > 0 := by
   refine (existsUnique_congr fun w => ⟨fun ⟨⟨hne, h1⟩, h2⟩ => ?_, fun ⟨h1, h2, h3⟩ => ?_⟩).mp <|
     existsUnique_aux pi_pos (inv_pos.mpr (Real.exp_pos 1) |>.trans hρ) <|
-      (min_self π).symm ▸ Real.LambertW.existsUnique_solutionNormZAux_pi hρ
+      (min_self π).symm ▸ LambertW.existsUnique_solutionNormZ_pi hρ
   · exact ⟨h1, h2, by grind [arg_le_pi]⟩
   · exact ⟨⟨by grind, h1⟩, h2⟩
 
@@ -335,5 +334,3 @@ public theorem LambertW.existsUnique_arg_add_im_eq (hθ1 : θ ≠ π) (hθ2 : θ
   · exact existsUnique_arg_add_im_eq_of_pos hθ1 hθ' hρ
 
 end Complex
-
-end Solve
