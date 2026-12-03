@@ -3950,6 +3950,7 @@ public import Mathlib.Computability.RegularExpressions
 public import Mathlib.Computability.StateTransition
 public import Mathlib.Computability.TuringDegree
 public import Mathlib.Computability.TuringMachine.Computable
+public import Mathlib.Computability.TuringMachine.ComputableComp
 public import Mathlib.Computability.TuringMachine.Config
 public import Mathlib.Computability.TuringMachine.PostTuringMachine
 public import Mathlib.Computability.TuringMachine.StackTuringMachine
