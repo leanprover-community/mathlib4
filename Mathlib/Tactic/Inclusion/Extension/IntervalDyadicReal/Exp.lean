@@ -105,9 +105,9 @@ Some relevant precision constants are chosen as follows:
   + `powerBits` is at least `⌈ log₂ N ⌉`.
   + `sizeBits = ⌊ 1.5x ⌋ + 1` (`1.5 > log₂ e`) which bounds the number of bits above 1 for `exp x`.
   + a constant (`8` here) so that the powered interval is narrower than `2 ^ (-prec - 1)`.
-  Rounding it outward to the `2 ^ (-prec - 1)` grid then spans at most two grid steps, so the
-  result has width at most `2 ^ (-prec)`. It also absorbs the roundings in `squareRoundOut`, which
-  add less than four steps of `2 ^ (-precTaylor)` before the amplification.
+    Rounding it outward to the `2 ^ (-prec - 1)` grid then spans at most two grid steps, so the
+    result has width at most `2 ^ (-prec)`. It also absorbs the roundings in `squareRoundOut`, which
+    add less than four steps of `2 ^ (-precTaylor)` before the amplification.
 - `taylorTerms` terms bring the Taylor remainder below `2 ^{-precTaylor}`. Each term shrinks the
   remainder by at least `1 + k` bits due to the `2 ^ (-1 - k)` bound on the exponent, with further
   shrinking from the factorial. It's sufficient for the number of terms `n` to satisfy
