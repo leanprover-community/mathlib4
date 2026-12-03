@@ -40,13 +40,9 @@ public section
 
 open Finset
 
-namespace Matrix
+namespace Matrix.IsFiniteCartan
 
-variable {ι : Type*} [Fintype ι] [DecidableEq ι]
-
-namespace IsFiniteCartan
-
-variable {M : Matrix ι ι ℤ} (hM : M.IsFiniteCartan)
+variable {ι : Type*} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℤ} (hM : M.IsFiniteCartan)
 include hM
 
 /-- **Master inequality.** Let `d` be a positive symmetriser of `M`, so that `xᵀ (D M) x > 0` for
@@ -194,6 +190,4 @@ theorem sum_mul_lt_four_of_notMem {i : ι} {N : Finset ι} (hi : i ∉ N) :
   simpa using hM.path_sum_mul_lt_four (k := 0) (fun _ ↦ i)
     (fun a b _ ↦ Subsingleton.elim (α := Fin 1) a b) (fun i ↦ i.elim0) (N := N) (by simpa using hi)
 
-end IsFiniteCartan
-
-end Matrix
+end Matrix.IsFiniteCartan
