@@ -105,7 +105,11 @@ public def getRootHash : CacheM UInt64 := do
   let hashes ← rootFiles.mapM fun path =>
     hashFileContents <$> IO.FS.readFile (mathlibDepPath / path)
   let listFile := mathlibDepPath / externalInputsFile
-  let embedded ← match parseEmbeddedPaths (← IO.FS.readFile listFile) with
+  -- A Mathlib tree without `externalInputsFile` has no embedded paths: its root hash mixes only
+  -- `rootHashGeneration` and `rootFiles`. CI hashes fork PR trees with master's cache tool, and
+  -- such a tree can lack the file.
+  let embedded ← if !(← listFile.pathExists) then pure #[] else
+    match parseEmbeddedPaths (← IO.FS.readFile listFile) with
     | .ok paths => pure paths
     | .error e => throw <| IO.userError s!"{listFile}: {e}"
   let embeddedHashes ← embedded.toList.mapM fun path => hashEmbeddedFile mathlibDepPath path

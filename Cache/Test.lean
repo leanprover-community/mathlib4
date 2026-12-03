@@ -633,6 +633,9 @@ def test_rootHash_embeddedInputs : IO Unit := do
     write "lean-toolchain" "toolchain"
     write "lake-manifest.json" "manifest"
     write "data/a.txt" "a\n"
+    let noList ← rootHash
+    writeList ""
+    assertTrue "a missing list file is the same as an empty list" ((← rootHash) == noList)
     writeList "\"data/a.txt\""
     let base ← rootHash
     write "data/a.txt" "a\r\n"
