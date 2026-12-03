@@ -6,7 +6,6 @@ Authors: Oliver Nash
 module
 
 public import Mathlib.Algebra.Lie.Nilpotent
-public import Mathlib.Algebra.Lie.Normalizer
 
 /-!
 # Cartan subalgebras
@@ -26,7 +25,6 @@ lie subalgebra, normalizer, idealizer, cartan subalgebra
 -/
 
 @[expose] public section
-
 
 universe u v w w₁ w₂
 
@@ -106,7 +104,7 @@ instance (priority := 500) [Nontrivial L] (H : LieSubalgebra R L) [H.IsCartanSub
   refine (subsingleton_or_nontrivial H).elim (fun inst ↦ False.elim ?_) id
   apply ne_bot_of_isCartanSubalgebra H
   rw [eq_bot_iff]
-  exact fun x hx ↦ congr_arg Subtype.val (Subsingleton.elim (⟨x, hx⟩ : H) 0)
+  exact fun x hx ↦ congr($(Subsingleton.elim (⟨x, hx⟩ : H) 0).val)
 
 end LieSubalgebra
 
