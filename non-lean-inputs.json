@@ -1,0 +1,5 @@
+{
+  "embedded": [
+    "widget/src/penrose"
+  ]
+}

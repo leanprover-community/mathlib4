@@ -141,6 +141,8 @@ Each Lean file's cache is identified by a hash computed from:
    - `lakefile.lean` content
    - `lean-toolchain` content
    - `lake-manifest.json` content
+   - The content of the `embedded` paths in `non-lean-inputs.json` (see
+     [Embedded files](#embedded-files))
    - The Lean compiler's git hash
    - A generation counter (bumped to invalidate all caches)
 
@@ -149,18 +151,17 @@ Each Lean file's cache is identified by a hash computed from:
    - The file's path relative to its package
    - The file's content hash
    - Hashes of all imported files
-   - For a module in `embeddedFiles`, the content of the files that it reads (see
-     [Embedded files](#embedded-files))
 
 This ensures that any change to toolchain, dependencies, or source files produces a different cache key.
 `Cache/KeyInputs.lean` holds the data that these hashes cover.
 
 ### Embedded files
 
-`embeddedFiles` in `Cache/KeyInputs.lean` lists the files outside the Lean sources whose
-content goes into build outputs, for example through `include_str`, with the modules that read
-them. A change to one of these files changes the hash of the modules that read it, and thus of
-the modules that import them. A module that embeds a new file should have that file in this list.
+The `embedded` field of `non-lean-inputs.json` lists the files outside the Lean sources whose
+content goes into build outputs, for example through `include_str`. Each path is relative to the
+repository root, and a directory stands for all files below it. The content of these files goes
+into the root hash. `lakefile.lean` reads the same list, so Lake also rebuilds Mathlib when one
+of these files changes. A module that embeds a new file should have that file in the list.
 
 Files that affect messages only, for example a linter configuration, are not in the list.
 A module from the cache shows the messages of the build that produced it until the module

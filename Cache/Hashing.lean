@@ -37,8 +37,6 @@ public structure HashMemo where
   cache    : Std.HashMap Name (Option UInt64) := ∅
   /-- Stores the hash of the module's content for modules in Mathlib or upstream. -/
   hashMap  : ModuleHashMap := ∅
-  /-- Maps each module in `embeddedFiles` to the hashes of the paths that it reads. -/
-  embeddedFileHashes : Std.HashMap Name (Array UInt64) := ∅
   deriving Inhabited
 
 partial def insertDeps (hashMap : ModuleHashMap) (mod : Name) (hashMemo : HashMemo) :
@@ -88,15 +86,19 @@ def hashFileContents (contents : String) : UInt64 :=
   -- revert potential file transformation by git's `autocrlf`
   hash contents.crlfToLf
 
-/-- Hashes the path `path` of `embeddedFiles` and the relative path and content of each file
-below it. -/
+/-- The `embedded` paths in the content of `nonLeanInputsFile`. -/
+def parseEmbeddedPaths (contents : String) : Except String (Array String) := do
+  (← Json.parse contents).getObjValAs? (Array String) "embedded"
+
+/-- Hashes the `embedded` path `path` of `nonLeanInputsFile` and the relative path and content of
+each file below it. -/
 def hashEmbeddedPath (mathlibDepPath : FilePath) (path : String) : IO UInt64 := do
   let root := mathlibDepPath / path
   let files ←
     if ← root.isDir then
       (← root.walkDir).filterM fun file => return !(← file.isDir)
     else if ← root.pathExists then pure #[root]
-    else throw <| IO.userError s!"`{path}` in `embeddedFiles` does not exist."
+    else throw <| IO.userError s!"{mathlibDepPath / nonLeanInputsFile}: `{path}` does not exist."
   -- The relative path uses `/` on every platform, and the order does not depend on the
   -- order in which the file system lists a directory.
   let rootDepth := root.components.length
@@ -106,25 +108,19 @@ def hashEmbeddedPath (mathlibDepPath : FilePath) (path : String) : IO UInt64 := 
   return hash (path, fileHashes)
 
 /--
-Maps each module in `entries` (in the format of `embeddedFiles`) to the hashes of the paths that
-it reads below the Mathlib source directory `mathlibDepPath`.
+Computes the root hash, which mixes `rootHashGeneration`, the hashes of the content of
+`rootFiles` and the hashes of the `embedded` paths of `nonLeanInputsFile`.
 -/
-def getEmbeddedFileHashes (mathlibDepPath : FilePath) (entries : List (String × List Name)) :
-    IO (Std.HashMap Name (Array UInt64)) := do
-  let mut hashes := ∅
-  for (path, modules) in entries do
-    let pathHash ← hashEmbeddedPath mathlibDepPath path
-    for mod in modules do
-      hashes := hashes.alter mod fun old? => some ((old?.getD #[]).push pathHash)
-  return hashes
-
-/-- Computes the root hash, which mixes `rootHashGeneration` and the hashes of the content of
-`rootFiles`. -/
-def getRootHash : CacheM UInt64 := do
+public def getRootHash : CacheM UInt64 := do
   let mathlibDepPath := (← read).mathlibDepPath
   let hashes ← rootFiles.mapM fun path =>
     hashFileContents <$> IO.FS.readFile (mathlibDepPath / path)
-  return hash (rootHashGeneration :: hashes)
+  let listFile := mathlibDepPath / nonLeanInputsFile
+  let embedded ← match parseEmbeddedPaths (← IO.FS.readFile listFile) with
+    | .ok paths => pure paths
+    | .error e => throw <| IO.userError s!"{listFile}: {e}"
+  let embeddedHashes ← embedded.toList.mapM fun path => hashEmbeddedPath mathlibDepPath path
+  return hash (rootHashGeneration :: hashes ++ embeddedHashes)
 
 /--
 Computes the hash of a file, which mixes:
@@ -132,7 +128,6 @@ Computes the hash of a file, which mixes:
 * The hash of its relative path (inside its package directory)
 * The hash of its content
 * The hashes of the imported files that are part of `Mathlib`
-* For a module in `embeddedFiles`, the hashes of the paths that it reads
 
 Note: we pass `sourceFile` along to avoid searching for it twice
 -/
@@ -171,10 +166,7 @@ partial def getHash (mod : Name) (sourceFile : FilePath) (visited : Std.HashSet 
 
     let rootHash := (← get).rootHash
     let pathHash := hash filePath.components -- TODO: change to `hash mod`
-    -- A module that `embeddedFiles` does not list gets no extra hashes.
-    let embeddedHashes := (← get).embeddedFileHashes.getD mod #[]
-    let fileHash := hash <| rootHash :: pathHash :: hashFileContents content ::
-      importHashes.toList ++ embeddedHashes.toList
+    let fileHash := hash <| rootHash :: pathHash :: hashFileContents content :: importHashes.toList
     modifyGet fun stt =>
       (some fileHash, { stt with
         hashMap := stt.hashMap.insert mod fileHash
@@ -187,16 +179,9 @@ def roots : CacheM <| Array <| Name × FilePath := do
   return rootModules.map fun (mod, file) => (mod, mathlibDepPath / file)
 
 /-- Main API to retrieve the hashes of the Lean files -/
-public def getHashMemo (extraRoots : Std.HashMap Name FilePath)
-    (embeddedFiles : List (String × List Name) := KeyInputs.embeddedFiles) : CacheM HashMemo := do
-  let mathlibDepPath := (← read).mathlibDepPath
-  let embeddedFileHashes ← getEmbeddedFileHashes mathlibDepPath embeddedFiles
+public def getHashMemo (extraRoots : Std.HashMap Name FilePath) : CacheM HashMemo :=
   -- TODO: `Std.HashMap.mapM` seems not to exist yet, so we go via `.toArray`.
-  let memo := (← StateT.run ((extraRoots.insertMany (← roots)).toArray.mapM fun
-    ⟨key, val⟩ => getHash key val) { rootHash := ← getRootHash, embeddedFileHashes }).2
-  for mod in embeddedFileHashes.keys do
-    unless memo.cache.contains mod do
-      throw <| IO.userError s!"`{mod}` in `embeddedFiles` is not a module of Mathlib."
-  return memo
+  return (← StateT.run ((extraRoots.insertMany (← roots)).toArray.mapM fun
+    ⟨key, val⟩ => getHash key val) { rootHash := ← getRootHash }).2
 
 end Cache.Hashing

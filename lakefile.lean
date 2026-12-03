@@ -77,10 +77,30 @@ package mathlib where
 ## Mathlib libraries
 -/
 
+/--
+The files outside the Lean sources whose content goes into Mathlib build outputs (for example
+through `include_str`): the `embedded` paths of `non-lean-inputs.json`. Every Mathlib module
+needs them, so Lake rebuilds Mathlib when one of them changes.
+-/
+target embeddedInputs pkg : Unit := do
+  let listFile := pkg.dir / "non-lean-inputs.json"
+  let json ← IO.ofExcept <| Lean.Json.parse (← IO.FS.readFile listFile)
+  let paths ← IO.ofExcept <| json.getObjValAs? (Array String) "embedded"
+  let jobs ← paths.mapM fun (path : String) => do
+    let file := pkg.dir / path
+    if ← file.isDir then
+      return (fun _ => ()) <$> (← inputDir file (text := true) (filter := fun _ => true))
+    else if ← file.pathExists then
+      return (fun _ => ()) <$> (← inputTextFile file)
+    else
+      error s!"{listFile}: `{path}` does not exist."
+  return Job.mixArray jobs (traceCaption := "embedded inputs")
+
 @[default_target]
 lean_lib Mathlib where
   -- Enforce Mathlib's default linters and style options.
   leanOptions := mathlibLeanOptions
+  needs := #[embeddedInputs]
 
 -- NB. When adding further libraries, check if they should be excluded from Mathlib's `mk_all`
 -- config in `scripts/mk_all.lean`.

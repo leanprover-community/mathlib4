@@ -617,54 +617,39 @@ def test_readLocations : IO Unit := do
     scopeOverride.set savedScope
     IO.FS.removeDirAll dir
 
-/--
-The files in `embeddedFiles` change the hash of the modules that read them and of their
-importers, and of no other module.
--/
-def test_hashMemo_embeddedFiles : IO Unit := do
-  IO.println "module hashes and embedded files:"
+/-- The root hash follows the content of the `embedded` paths of `non-lean-inputs.json`. -/
+def test_rootHash_embeddedInputs : IO Unit := do
+  IO.println "root hash and embedded inputs:"
   let dir ← IO.FS.createTempDir
   try
     let write (path : System.FilePath) (content : String) : IO Unit := do
       if let some parent := (dir / path).parent then IO.FS.createDirAll parent
       IO.FS.writeFile (dir / path) content
-    let ctx : Cache.IO.CacheM.Context := { mathlibDepPath := dir, srcSearchPath := [dir] }
-    -- The hashes of `A` (reads `data`), `B` (imports `A`) and `C` (unrelated).
-    let hashesWith (embeddedFiles : List (String × List Lean.Name)) :
-        IO (Option UInt64 × Option UInt64 × Option UInt64) := do
-      let m ← ReaderT.run (Cache.Hashing.getHashMemo ∅ embeddedFiles) ctx
-      return (m.hashMap[`Mathlib.A]?, m.hashMap[`Mathlib.B]?, m.hashMap[`Mathlib.C]?)
+    let ctx : Cache.IO.CacheM.Context := { mathlibDepPath := dir, srcSearchPath := [] }
+    let rootHash : IO UInt64 := ReaderT.run Cache.Hashing.getRootHash ctx
+    let writeList (paths : String) : IO Unit :=
+      write Cache.KeyInputs.nonLeanInputsFile s!"\{\"embedded\": [{paths}]}"
     write "lakefile.lean" "lakefile"
     write "lean-toolchain" "toolchain"
     write "lake-manifest.json" "manifest"
-    write "Mathlib.lean" "import Mathlib.B\nimport Mathlib.C\n"
-    write "Mathlib/A.lean" "-- A\n"
-    write "Mathlib/B.lean" "import Mathlib.A\n"
-    write "Mathlib/C.lean" "-- C\n"
     write "data/a.txt" "a\n"
-    let noList ← hashesWith []
-    let hashes := hashesWith [("data", [`Mathlib.A])]
-    assertTrue "every module has a hash"
-      (noList.1.isSome && noList.2.1.isSome && noList.2.2.isSome)
-    let base ← hashes
-    assertTrue "the list changes the hash of a listed module and its importers"
-      (base.1 != noList.1 && base.2.1 != noList.2.1)
-    assertTrue "the list does not change the hash of another module" (base.2.2 == noList.2.2)
+    writeList ""
+    let noPaths ← rootHash
+    writeList "\"data\""
+    let base ← rootHash
+    assertTrue "an embedded path changes the root hash" (base != noPaths)
     write "data/a.txt" "a\r\n"
-    assertTrue "line endings of an embedded file do not matter" ((← hashes) == base)
+    assertTrue "line endings of an embedded file do not matter" ((← rootHash) == base)
     write "data/a.txt" "b\n"
-    let edited ← hashes
-    assertTrue "the content of an embedded file changes the hash of its readers and importers"
-      (edited.1 != base.1 && edited.2.1 != base.2.1 && edited.2.2 == base.2.2)
+    let edited ← rootHash
+    assertTrue "the content of an embedded file changes the root hash" (edited != base)
     write "data/sub/b.txt" ""
-    let added ← hashes
-    assertTrue "a new file below an embedded directory changes the hash" (added.1 != edited.1)
+    let added ← rootHash
+    assertTrue "a new file below an embedded directory changes the root hash" (added != edited)
     IO.FS.rename (dir / "data" / "sub" / "b.txt") (dir / "data" / "sub" / "c.txt")
-    assertTrue "the name of an embedded file changes the hash" ((← hashes).1 != added.1)
-    let missingPath ← (hashesWith [("missing", [`Mathlib.A])]).toBaseIO
-    assertTrue "a path that does not exist is an error" (missingPath matches .error _)
-    let missingModule ← (hashesWith [("data", [`Mathlib.Z])]).toBaseIO
-    assertTrue "a module that does not exist is an error" (missingModule matches .error _)
+    assertTrue "the name of an embedded file changes the root hash" ((← rootHash) != added)
+    writeList "\"data\", \"missing\""
+    assertTrue "a path that does not exist is an error" ((← rootHash.toBaseIO) matches .error _)
   finally
     IO.FS.removeDirAll dir
 
@@ -1983,7 +1968,7 @@ def runAll : IO Unit := do
   test_markerProbeURL
   test_getRepoScope
   test_readLocations
-  test_hashMemo_embeddedFiles
+  test_rootHash_embeddedInputs
   test_mathlibGitLookups
   test_shouldWarnNonDefaultScope
   test_getNonDefaultScopeReason

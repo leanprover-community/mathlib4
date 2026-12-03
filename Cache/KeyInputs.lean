@@ -71,19 +71,14 @@ def isPartOfMathlibCache (mod : Name) : Bool := #[
   `Hammer].contains mod.getRoot
 
 /--
-The files outside the Lean sources whose content goes into build outputs (for example through
-`include_str`), with the modules that read them. Each path is relative to the Mathlib source
-directory, uses `/` on every platform, and stands for all files below it if it is a directory.
-The files must be UTF-8 text.
+The file that lists the non-Lean inputs of Mathlib modules, relative to the Mathlib source
+directory. Its `embedded` field lists the files whose content goes into build outputs (for
+example through `include_str`). Each path uses `/` on every platform and stands for all files
+below it if it is a directory. The files must be UTF-8 text.
 
-The hash of a module includes the content of the files that it reads, so a change to one of these
-files reaches the modules that import it as well. A module that embeds a new file should have
-that file in this list.
-
-Files that affect messages only, for example a linter configuration, are not in this list.
-A module from the cache shows the messages of the build that produced it until it builds again.
+The content of the `embedded` files goes into the root hash. `lakefile.lean` reads the same
+file, so that Lake rebuilds Mathlib when one of these files changes.
 -/
-def embeddedFiles : List (String × List Name) := [
-  ("widget/src/penrose", [`Mathlib.Tactic.Widget.CommDiag, `Mathlib.Tactic.Widget.StringDiagram])]
+def nonLeanInputsFile : FilePath := "non-lean-inputs.json"
 
 end Cache.KeyInputs
