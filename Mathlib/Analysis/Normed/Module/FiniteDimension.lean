@@ -148,23 +148,6 @@ theorem AffineEquiv.toAffineEquiv_toContinuousAffineEquiv (f : PE ≃ᵃ[𝕜] P
 theorem AffineEquiv.toContinuousAffineEquiv_symm_apply (f : PE ≃ᴬ[𝕜] PF) :
     toContinuousAffineEquiv.symm f = f.toAffineEquiv := rfl
 
-/-- Reinterpret an affine equivalence as a homeomorphism. -/
-def AffineEquiv.toHomeomorphOfFiniteDimensional (f : PE ≃ᵃ[𝕜] PF) : PE ≃ₜ PF :=
-  (toContinuousAffineEquiv f).toHomeomorph
-
-@[simp]
-theorem AffineEquiv.coe_toHomeomorphOfFiniteDimensional (f : PE ≃ᵃ[𝕜] PF) :
-    ⇑f.toHomeomorphOfFiniteDimensional = f :=
-  rfl
-
-@[simp]
-theorem AffineEquiv.coe_toHomeomorphOfFiniteDimensional_symm (f : PE ≃ᵃ[𝕜] PF) :
-    ⇑f.toHomeomorphOfFiniteDimensional.symm = f.symm :=
-  rfl
-
-attribute [deprecated AffineEquiv.toContinuousAffineEquiv +typeChanged (since := "2026-05-11")]
-  AffineEquiv.toHomeomorphOfFiniteDimensional
-
 /-- An affine map from a finite-dimensional space is automatically Lipschitz. -/
 theorem AffineMap.lipschitzWith_of_finiteDimensional (f : PE →ᵃ[𝕜] PF) :
     ∃ K : ℝ≥0, LipschitzWith K f := by
