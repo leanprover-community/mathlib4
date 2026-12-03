@@ -153,13 +153,14 @@ Each Lean file's cache is identified by a hash computed from:
    - Hashes of all imported files
 
 This ensures that any change to toolchain, dependencies, or source files produces a different cache key.
-`Cache/KeyInputs.lean` holds the data that these hashes cover.
+We define the data that these hashes cover in `Cache/KeyInputs.lean`.
 
 ### Embedded files
 
-The `embedded` field of `external-inputs.json` lists the files outside the Lean sources whose
-content goes into build outputs, for example through `include_str`. Each path names a file,
-relative to the repository root. A module that embeds a new file should have that file in the list.
+In the `embedded` field of `external-inputs.json`, we list the files outside the Lean sources whose
+content goes into build outputs, for example through `include_str`. Each entry is the path of a
+file, relative to the repository root. A module that embeds a new file should have that file in
+the list.
 
 From a cache perspective, we make every Mathlib module depend on these files: the content of the
 `embedded` files goes into the root hash. This aligns with the way we can express this dependency

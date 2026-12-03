@@ -617,7 +617,7 @@ def test_readLocations : IO Unit := do
     scopeOverride.set savedScope
     IO.FS.removeDirAll dir
 
-/-- The root hash follows the content of the `embedded` paths of `external-inputs.json`. -/
+/-- We mix the content of the `embedded` files of `external-inputs.json` into the root hash. -/
 def test_rootHash_embeddedInputs : IO Unit := do
   IO.println "root hash and embedded inputs:"
   let dir ← IO.FS.createTempDir

@@ -10,8 +10,8 @@ public section
 /-!
 # What the cache key covers
 
-The data that decides which modules the cache covers and what goes into their hashes.
-`Cache.Hashing` computes the hashes from it.
+Here we define which modules the cache covers and what goes into their hashes. `Cache.Hashing`
+computes the hashes from these definitions.
 -/
 
 namespace Cache.KeyInputs
@@ -42,9 +42,9 @@ def rootModules : Array (Name × FilePath) := #[(`Mathlib, "Mathlib.lean")]
 
 /--
 Whether the module `mod` belongs to a package whose build outputs the cache stores: Mathlib's
-libraries, Mathlib's dependencies, and packages that PRs add for testing. Hashing follows imports
-only into these packages. A new dependency of Mathlib should be in this list, otherwise its modules
-build locally.
+libraries, Mathlib's dependencies, and packages that PRs add for testing. We hash only the imports
+that belong to these packages. A new dependency of Mathlib should be in this list, otherwise Lake
+builds its modules locally.
 -/
 def isPartOfMathlibCache (mod : Name) : Bool := #[
   `Mathlib,
@@ -74,10 +74,10 @@ def isPartOfMathlibCache (mod : Name) : Bool := #[
   `Hammer].contains mod.getRoot
 
 /--
-The file that lists the external inputs of Mathlib modules (files outside the Lean sources),
-relative to the Mathlib source directory. Its `embedded` field lists the files whose content goes
-into build outputs (for example through `include_str`). Each path names a file and uses `/` on
-every platform. The files must be UTF-8 text.
+The file where we list the external inputs of Mathlib modules (files outside the Lean sources),
+relative to the Mathlib source directory. In its `embedded` field, we list the files whose content
+goes into build outputs (for example through `include_str`). Each entry is the path of a file, with
+`/` as the separator on every platform. The files must be UTF-8 text.
 
 From a cache perspective, we make every Mathlib module depend on these files: the content of the
 `embedded` files goes into the root hash. This aligns with the way we can express this dependency
