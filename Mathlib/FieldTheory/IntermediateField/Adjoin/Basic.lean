@@ -430,7 +430,7 @@ noncomputable def adjoinRootEquivAdjoin (h : IsIntegral F α) :
     AdjoinRoot (minpoly F α) ≃ₐ[F] F⟮α⟯ :=
   AlgEquiv.ofBijective
     (AdjoinRoot.liftAlgHom (minpoly F α) (Algebra.ofId F F⟮α⟯) (AdjoinSimple.gen F α)
-      (rw [Algebra.toRingHom_ofId, ← aeval_def, aeval_gen_minpoly])
+      (by rw [Algebra.toRingHom_ofId, ← aeval_def, aeval_gen_minpoly]))
     (by
       have := Fact.mk (minpoly.irreducible h)
       refine ⟨RingHom.injective _, ?_⟩
