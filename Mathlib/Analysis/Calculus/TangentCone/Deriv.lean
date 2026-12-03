@@ -28,17 +28,17 @@ variable {s : Set E} {x y : E} {γ : ℝ → E} {t₀ : ℝ}
 then the derivative of {lean}`γ` at {lean}`t₀` is contained in the positive tangent cone.
 
 Version for derivatives in a subspace -/
-lemma HasDerivWithinAt.mem_posTangentConeAt (h_diff : HasDerivWithinAt γ y (Ici t₀) t₀)
-    (h₀ : γ t₀ = x) (hs : ∀ᶠ t in 𝓝[>] t₀, γ t ∈ s) :
+lemma HasDerivWithinAt.mem_posTangentConeAt (h : HasDerivWithinAt γ y (Ici t₀) t₀)
+    (ht₀ : γ t₀ = x) (hs : ∀ᶠ t in 𝓝[>] t₀, γ t ∈ s) :
     y ∈ posTangentConeAt s x := by
   apply mem_tangentConeAt_of_seq (𝓝[>] t₀) (fun t ↦ (t - t₀)⁻¹.toNNReal) (γ · - γ t₀)
   · suffices Tendsto (γ · - γ t₀) (𝓝[≥] t₀) (𝓝 0) from
       this.mono_left <| nhdsWithin_mono t₀ (by simp)
-    simpa using h_diff.continuousWithinAt.tendsto.sub (tendsto_const_nhds (x := γ t₀))
+    simpa using h.continuousWithinAt.tendsto.sub (tendsto_const_nhds (x := γ t₀))
   · filter_upwards [hs] with t
-    simp [h₀]
-  · rw [hasDerivWithinAt_iff_tendsto_slope, Ici_sdiff_left] at h_diff
-    apply h_diff.congr'
+    simp [ht₀]
+  · rw [hasDerivWithinAt_iff_tendsto_slope, Ici_sdiff_left] at h
+    apply h.congr'
     filter_upwards [self_mem_nhdsWithin] with t ht
     rw [NNReal.smul_def, Real.coe_toNNReal _ (by simp [ht.le]), slope_def_module]
 
@@ -46,7 +46,7 @@ lemma HasDerivWithinAt.mem_posTangentConeAt (h_diff : HasDerivWithinAt γ y (Ici
 then the derivative of {lean}`γ` at {lean}`t₀` is contained in the positive tangent cone.
 
 Version for derivatives in the entire space -/
-lemma HasDerivAt.mem_posTangentConeAt (hd : HasDerivAt γ y t₀) (h0 : γ t₀ = x)
+lemma HasDerivAt.mem_posTangentConeAt (h : HasDerivAt γ y t₀) (ht₀ : γ t₀ = x)
     (hs : ∀ᶠ t in 𝓝[>] t₀, γ t ∈ s) :
     y ∈ posTangentConeAt s x :=
-  hd.hasDerivWithinAt.mem_posTangentConeAt h0 hs
+  h.hasDerivWithinAt.mem_posTangentConeAt ht₀ hs
