@@ -27,36 +27,6 @@ def LIBDIR : FilePath :=
 def IRDIR : FilePath :=
   ".lake" / "build" / "ir"
 
-/-- Determine if the package `mod` is part of the mathlib cache.
-
-TODO: write a better predicate. -/
-def isPartOfMathlibCache (mod : Name) : Bool := #[
-  `Mathlib,
-  `Batteries,
-  `BatteriesRecycling,
-  `Aesop,
-  `Cli,
-  `ImportGraph,
-  `LeanSearchClient,
-  `Plausible,
-  `Qq,
-  `ProofWidgets,
-  `Archive,
-  `Counterexamples,
-  `Wanted,
-  `MathlibTest,
-  -- Allow PRs to upload oleans for Reap for testing.
-  `Requests,
-  `OpenAIClient,
-  `Reap,
-  -- Allow PRs to upload oleans for Canonical for testing.
-  `Canonical,
-  -- Allow PRs to upload oleans for LeanHammer for testing.
-  `Duper,
-  `Auto,
-  `PremiseSelection,
-  `Hammer].contains mod.getRoot
-
 /-- Target directory for caching -/
 initialize CACHEDIR : FilePath ← do
   match ← IO.getEnv "MATHLIB_CACHE_DIR" with
@@ -145,16 +115,6 @@ def spawnLeanTarDecompress (config : Array Lean.Json) (force : Bool) : IO UInt32
   let (stdin, child) ← child.takeStdin
   stdin.putStr <| Lean.Json.compress <| .arr config
   child.wait
-
-/-- Bump this number to invalidate the cache, in case the existing hashing inputs are insufficient.
-It is not a global counter, and can be reset to 0 as long as the lean githash or lake manifest has
-changed since the last time this counter was touched.
-
-NOTE: making changes to the generated `.ltar` files invalidates them while it *does not* change
-the file hash! This means any such change needs to be accompanied by a change
-to the root hash affecting *all* files
-(e.g. any modification to lakefile, lean-toolchain or manifest). -/
-def rootHashGeneration : UInt64 := 5
 
 /--
 `CacheM` stores the following information:

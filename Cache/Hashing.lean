@@ -6,11 +6,12 @@ Authors: Arthur Paulino, Jon Eugster
 module
 
 public import Cache.IO
+public import Cache.KeyInputs
 import Lean.Elab.ParseImportsFast
 
 namespace Cache.Hashing
 
-open Lean Cache.IO
+open Lean Cache.IO Cache.KeyInputs
 open System hiding SearchPath
 
 /--
@@ -139,22 +140,12 @@ def getEmbeddedFileHashes (mathlibDepPath : FilePath) :
       hashes := hashes.alter mod fun old? => some ((old?.getD #[]).push pathHash)
   return hashes
 
-/--
-Computes the root hash, which mixes the hashes of the content of:
-* `lakefile.lean`
-* `lean-toolchain`
-* `lake-manifest.json`
-
-and the hash of `Lean.githash`.
--/
+/-- Computes the root hash, which mixes `rootHashGeneration` and the hashes of the content of
+`rootFiles`. -/
 def getRootHash : CacheM UInt64 := do
   let mathlibDepPath := (← read).mathlibDepPath
-  let rootFiles : List FilePath := [
-    mathlibDepPath / "lakefile.lean",
-    mathlibDepPath / "lean-toolchain",
-    mathlibDepPath / "lake-manifest.json"]
   let hashes ← rootFiles.mapM fun path =>
-    hashFileContents <$> IO.FS.readFile path
+    hashFileContents <$> IO.FS.readFile (mathlibDepPath / path)
   return hash (rootHashGeneration :: hashes)
 
 /--
@@ -216,7 +207,7 @@ partial def getHash (mod : Name) (sourceFile : FilePath) (visited : Std.HashSet 
 /-- Files to start hashing from. -/
 def roots : CacheM <| Array <| Name × FilePath := do
   let mathlibDepPath := (← read).mathlibDepPath
-  return #[(`Mathlib, (mathlibDepPath / "Mathlib.lean"))]
+  return rootModules.map fun (mod, file) => (mod, mathlibDepPath / file)
 
 /-- Main API to retrieve the hashes of the Lean files -/
 public def getHashMemo (extraRoots : Std.HashMap Name FilePath) : CacheM HashMemo := do
