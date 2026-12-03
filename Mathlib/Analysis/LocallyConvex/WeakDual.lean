@@ -216,7 +216,7 @@ end IsWeak
 weak topology. -/
 noncomputable def leftDualEquiv [TopologicalSpace F] [B.flip.IsWeak] (hl : B.SeparatingLeft) :
     E ≃ₗ[𝕜] StrongDual 𝕜 F :=
-  rightDualEquiv B.flip (flip_separatingRight.mpr hl)
+  rightDualEquiv B.flip (by simpa)
 
 end NontriviallyNormedField
 
