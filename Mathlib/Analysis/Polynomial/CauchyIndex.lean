@@ -148,8 +148,7 @@ theorem jump_add_toRatFunc [IsStrictOrderedRing K] (f : K⟮X⟯) (g : K[X]) :
   have hd := f.denom_ne_zero
   have hf : f + g.toRatFunc =
       (f.num + g * f.denom).toRatFunc / f.denom.toRatFunc := by
-    unfold toRatFunc
-    rw [map_add, map_mul, add_div, mul_div_cancel_right₀ _ (algebraMap_ne_zero hd), num_div_denom]
+    simp [add_div, hd]
   rw [hf, jump_div]
   conv_rhs => rw [← num_div_denom f, jump_div]
   by_cases hx : f.denom.eval x = 0
@@ -170,11 +169,9 @@ sign of `g` at `x`. -/
 theorem jump_toRatFunc_mul [IsStrictOrderedRing K] {g : K[X]} {x : K} (hg : g.eval x ≠ 0)
     (f : K⟮X⟯) :
     jump (g.toRatFunc * f) x = sign (g.eval x) * jump f x := by
-  have hd := f.denom_ne_zero
   have hg0 : g ≠ 0 := by rintro rfl; simp at hg
   have hf : g.toRatFunc * f = (g * f.num).toRatFunc / f.denom.toRatFunc := by
-    unfold toRatFunc
-    rw [map_mul, mul_div_assoc, num_div_denom]
+    simp [mul_div_assoc]
   rw [hf, jump_div]
   conv_rhs => rw [← num_div_denom f, jump_div]
   rcases eq_or_ne f.num 0 with h0 | h0
@@ -226,9 +223,7 @@ multiplicity, and `0` otherwise. -/
 @[simp]
 theorem jump_inv_toRatFunc [IsStrictOrderedRing K] (p : K[X]) (x : K) :
     jump p.toRatFunc⁻¹ x = if Odd (rootMultiplicity x p) then (signRight x p : ℤ) else 0 := by
-  have h := jump_div p (1 : K[X]) x
-  unfold toRatFunc at h
-  rwa [map_one, one_div, mul_one, rootMultiplicity_eq_zero (p := 1) (by simp), Nat.sub_zero] at h
+  simpa [rootMultiplicity_eq_zero] using jump_div p 1 x
 
 /-- Dividing by a polynomial `g` that does not vanish at `x` multiplies the jump at `x` by the
 sign of `g` at `x`. -/
@@ -237,9 +232,7 @@ theorem jump_div_toRatFunc [IsStrictOrderedRing K] {g : K[X]} {x : K} (hg : g.ev
   have hg0 : g ≠ 0 := by rintro rfl; simp at hg
   have h := jump_toRatFunc_mul hg (f / g.toRatFunc)
   rw [mul_div_cancel₀ _ (algebraMap_ne_zero hg0)] at h
-  rcases lt_or_gt_of_ne hg with hlt | hgt
-  · simp_all [sign_neg hlt]
-  · simp_all [sign_pos hgt]
+  rw [h, ← mul_assoc, ← coe_mul, ← sign_mul, sign_pos (mul_self_pos.mpr hg), coe_one, one_mul]
 
 theorem jump_mul [IsStrictOrderedRing K] {g : K⟮X⟯} {x : K} (hn : g.num.eval x ≠ 0)
     (hd : g.denom.eval x ≠ 0) (f : K⟮X⟯) :
@@ -260,11 +253,9 @@ theorem jump_div_add_jump_div [IsStrictOrderedRing K] (p q : K[X]) :
   · simp
   rw [jump_div, jump_div, jump_inv_toRatFunc, rootMultiplicity_mul (mul_ne_zero hp hq),
     mul_comm q p]
-  have (m n : ℕ) (h : m ≤ n) : Odd (n - m) ↔ Odd (m + n) := by
-    rw [Nat.odd_sub h, Nat.odd_add, ← Nat.not_odd_iff_even, ← Nat.not_odd_iff_even]; tauto
   rcases le_total (rootMultiplicity x p) (rootMultiplicity x q) with h | h
-  · simp [Nat.sub_eq_zero_of_le h, this _ _ h]
-  · simp [Nat.sub_eq_zero_of_le h, this _ _ h, add_comm]
+  · simp [Nat.sub_eq_zero_of_le h, Nat.odd_sub h, Nat.odd_add']
+  · simp [Nat.sub_eq_zero_of_le h, Nat.odd_sub h, Nat.odd_add]
 
 /-- The jumps of `f` and of `1 / f` at a point add up to the jump of `1 / (f.num * f.denom)`. -/
 theorem jump_add_jump_inv [IsStrictOrderedRing K] (f : K⟮X⟯) :
@@ -390,9 +381,7 @@ theorem cauchyIndex_div_toRatFunc [IsStrictOrderedRing K] {g : K[X]} {s : SignTy
     cauchyIndex (f / g.toRatFunc) a b = s * cauchyIndex f a b := by
   rcases (Ioo a b).eq_empty_or_nonempty with he | ⟨y, hy⟩
   · simp [cauchyIndex, he]
-  have hgx {x : K} (hx : x ∈ Ioo a b) : g.eval x ≠ 0 := by
-    rw [← sign_ne_zero, hg x hx]
-    exact hs
+  have hgx {x : K} (hx : x ∈ Ioo a b) : g.eval x ≠ 0 := sign_ne_zero.mp (hg x hx ▸ hs)
   have hp : f.denom * g ≠ 0 :=
     mul_ne_zero f.denom_ne_zero (by rintro rfl; exact hgx hy eval_zero)
   -- `f / g = f.num / (f.denom * g)`, so the poles of `f / g` are roots of `f.denom * g`
@@ -441,7 +430,7 @@ theorem two_mul_cauchyIndex_inv_toRatFunc {p : ℝ[X]} {a b : ℝ} (hab : a ≤ 
   have hp0 : p ≠ 0 := by rintro rfl; simp at ha
   -- on an empty interval both sides vanish
   rcases hab.eq_or_lt with rfl | hab
-  · simp [cauchyIndex]
+  · simp [cauchyIndex_of_le]
   by_cases hroot : ∀ x ∈ Ioo a b, p.eval x ≠ 0
   · -- no root in `(a, b)`: no jump, and `p` keeps its sign
     have hIcc : ∀ x ∈ uIcc a b, ¬p.IsRoot x := by
@@ -479,8 +468,7 @@ theorem two_mul_cauchyIndex_inv_toRatFunc {p : ℝ[X]} {a b : ℝ} (hab : a ≤ 
   -- that of `1 / g` up to this sign
   have hfg : ((X - C r) ^ m * g).toRatFunc⁻¹ =
       g.toRatFunc⁻¹ / ((X - C r) ^ m).toRatFunc := by
-    unfold toRatFunc
-    rw [map_mul, mul_inv, div_eq_mul_inv, mul_comm]
+    simp [div_eq_mul_inv, mul_comm]
   have hleft := cauchyIndex_div_toRatFunc (a := a) (b := r) g.toRatFunc⁻¹
     (s := if Odd m then -1 else 1) (by split_ifs <;> decide) fun x hx ↦ hlt hx.2
   have hright := cauchyIndex_div_toRatFunc (a := r) (b := b) g.toRatFunc⁻¹
