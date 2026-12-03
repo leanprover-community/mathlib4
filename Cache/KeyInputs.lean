@@ -84,9 +84,8 @@ file, so that Lake rebuilds Mathlib when one of these files changes.
 
 We make every Mathlib module depend on these files, not only the modules that read them, to align
 with the way we can express this dependency in Lake (only via `needs`, which affects the whole
-library). The root hash gives the cache key the same dependencies, so the `.trace` file in each
-cached module agrees with the trace that Lake computes. These files change rarely, so a full rebuild
-after a change costs little.
+library). The cache key does the same through the root hash, so the cache and Lake agree on which
+modules a change affects. These files change rarely, so a full rebuild after a change costs little.
 
 TODO: if Lake supports `needs` for single modules, add each `embedded` file only to the modules
 that read it, both here and in Lake (also see `embeddedInputs` in `lakefile.lean`).

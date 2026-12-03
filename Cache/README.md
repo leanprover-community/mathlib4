@@ -165,10 +165,9 @@ changes. A module that embeds a new file should have that file in the list.
 
 We make every Mathlib module depend on these files, not only the modules that read them, to align
 with the way we can express this dependency in Lake (only via `needs`, which affects the whole
-library). The cache key follows Lake: each cached module contains the `.trace` file that Lake wrote,
-and Lake rebuilds a module when that trace does not agree with its own. Because the root hash
-includes these files, the two agree for every module. These files change rarely, so the full rebuild
-after a change costs little.
+library). The cache key does the same through the root hash, so the cache and Lake agree on which
+modules a change affects. These files change rarely, so the full rebuild after a change costs
+little.
 
 ### Cache File Format
 
