@@ -265,7 +265,7 @@ instance NonUnitalSubring.nonUnitalSeminormedRing {E : Type*}
     NonUnitalSeminormedRing s :=
   fast_instance%
   { s.seminormedAddCommGroup, s.toNonUnitalRing with
-    norm_mul_le a b := norm_mul_le a.1 b.1 }
+    norm_mul_le a b := norm_mul_le a.val b.val }
 
 /-- A non-unital subalgebra of a non-unital seminormed ring is also a non-unital seminormed ring,
 with the restriction of the norm. -/
@@ -325,7 +325,7 @@ instance Subring.seminormedRing {E : Type*} [SeminormedRing E] (s : Subring E) :
     SeminormedRing s :=
   fast_instance%
   { s.seminormedAddCommGroup, s.toRing with
-    norm_mul_le a b := norm_mul_le a.1 b.1 }
+    norm_mul_le a b := norm_mul_le a.val b.val }
 
 /-- A subalgebra of a seminormed ring is also a seminormed ring, with the restriction of the
 norm. -/
@@ -689,11 +689,11 @@ instance MulOpposite.instNormedCommRing : NormedCommRing αᵐᵒᵖ where
   __ := instNormedRing
   __ := instSeminormedCommRing
 
-/-- The restriction of a power-multiplicative function to a subalgebra is power-multiplicative. -/
+@[deprecated "Use `IsPowMul.comp` instead." (since := "2026-11-18")]
 theorem IsPowMul.restriction {R S : Type*} [CommRing R] [Ring S] [Algebra R S]
     (A : Subalgebra R S) {f : S → ℝ} (hf_pm : IsPowMul f) :
-    IsPowMul fun x : A => f x.val := fun x n hn => by
-  simpa using hf_pm (↑x) hn
+    IsPowMul fun x : A => f x.val :=
+  hf_pm.comp (.ofHom A.val)
 
 end NormedCommRing
 
