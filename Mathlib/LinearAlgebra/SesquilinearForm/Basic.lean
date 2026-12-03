@@ -662,12 +662,12 @@ theorem separatingLeft_iff_injective : B.SeparatingLeft ↔ Function.Injective B
   rw [separatingLeft_iff_linear_nontrivial, injective_iff_map_eq_zero]
 
 attribute [local instance] SMulCommClass.symm in
-theorem separatingRight_iff_injective_flip : B.SeparatingRight ↔ Function.Injective B.flip := by
+theorem separatingRight_iff_flip_injective : B.SeparatingRight ↔ Function.Injective B.flip := by
   rw [← flip_separatingLeft, separatingLeft_iff_injective]
 
 alias ⟨SeparatingLeft.injective, _⟩ := separatingLeft_iff_injective
 
-alias ⟨SeparatingRight.injective_flip, _⟩ := separatingRight_iff_injective_flip
+alias ⟨SeparatingRight.flip_injective, _⟩ := separatingRight_iff_flip_injective
 
 end AddCommGroup
 
