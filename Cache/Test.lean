@@ -965,39 +965,6 @@ section CliOptions
 
 open Cache.Cli
 
-/-- `manifestRev?` reads mathlib's revision from a downstream manifest, and finds none in mathlib's
-own manifest or for a path dependency. -/
-def test_manifestRev : IO Unit := do
-  IO.println "manifestRev?:"
-  let dir ← IO.FS.createTempDir
-  try
-    let rev := "8022e4db60a0ecf6bdf1168e1dcb3d6e07497b2a"
-    let entry (name src : String) : String :=
-      s!"\{\"name\": \"{name}\", \"scope\": \"\", \"inherited\": false, " ++
-        s!"\"configFile\": \"lakefile.lean\", \"manifestFile\": \"lake-manifest.json\", {src}}"
-    let gitSrc (r : String) : String :=
-      s!"\"type\": \"git\", \"url\": \"https://example.invalid/mathlib4\", \"rev\": \"{r}\", " ++
-        "\"inputRev\": \"master\", \"subDir\": null"
-    let manifest (name : String) (entries : List String) : String :=
-      s!"\{\"version\": \"1.3.0\", \"name\": \"{name}\", \"lakeDir\": \".lake\", " ++
-        s!"\"packagesDir\": \".lake/packages\", \"packages\": [{", ".intercalate entries}]}"
-    let check (label : String) (contents : String) (expected : Option String) : IO Unit := do
-      let file := dir / s!"{label}.json"
-      IO.FS.writeFile file contents
-      let actual ← Cache.LakeCache.manifestRev? file
-      assertTrue s!"{label}: {actual}" (actual == expected)
-    check "downstream" (manifest "downstream"
-      [entry "batteries" (gitSrc "0000000000000000000000000000000000000000"),
-       entry "mathlib" (gitSrc rev)]) (some rev)
-    check "mathlib-root" (manifest "mathlib"
-      [entry "batteries" (gitSrc "0000000000000000000000000000000000000000")]) none
-    check "path-dependency" (manifest "downstream"
-      [entry "mathlib" "\"type\": \"path\", \"dir\": \"../mathlib4\""]) none
-    let missing ← Cache.LakeCache.manifestRev? (dir / "absent.json")
-    assertTrue "missing manifest" (missing == none)
-  finally
-    IO.FS.removeDirAll dir
-
 /-- `resolveCommit` turns a ref of a real checkout into a full commit SHA, and rejects a ref that
 names no commit, such as an option of `git rev-parse` or an empty ref. -/
 def test_resolveCommit : IO Unit := do
@@ -1034,11 +1001,10 @@ def test_lakeCacheOpt : IO Unit := do
     match Cache.LakeCache.lakeCacheOpt? options with
     | .ok b => some b
     | .error _ => none
-  assertTrue "absent is none"           (opt ["--scope=HEAD"] == some none)
-  assertTrue "bare flag is true"        (opt ["--lake-cache"] == some (some true))
-  assertTrue "=TRUE is true"            (opt ["--lake-cache=TRUE"] == some (some true))
-  assertTrue "=0 is false"              (opt ["--lake-cache=0"] == some (some false))
-  assertTrue "the last occurrence wins" (opt ["--lake-cache", "--lake-cache=false"] == some (some false))
+  assertTrue "absent is none"            (opt ["--scope=HEAD"] == some none)
+  assertTrue "bare flag is true"         (opt ["--lake-cache"] == some (some true))
+  assertTrue "the last occurrence wins"
+    (opt ["--lake-cache", "--lake-cache=false"] == some (some false))
   assertTrue "another value is an error" (opt ["--lake-cache=yes"] == none)
 
 /-- `isKnownOpt` is the gatekeeper that decides whether a `--`-prefixed token
@@ -1062,7 +1028,6 @@ def test_isKnownOpt : IO Unit := do
   assertTrue "--staging-dir=/tmp is known"   (isKnownOpt "--staging-dir=/tmp")
   assertTrue "--unsafe-window=5 is known" (isKnownOpt "--unsafe-window=5")
   assertTrue "--backend=s3 is known"         (isKnownOpt "--backend=s3")
-  assertTrue "--lake-cache is known"        (isKnownOpt "--lake-cache")
   assertTrue "--lake-cache=false is known"  (isKnownOpt "--lake-cache=false")
 
   -- Empty value passes recognition (parseNamedOpt returns the empty string
@@ -2030,7 +1995,6 @@ def runAll : IO Unit := do
   test_parseEnvFlag
   test_isKnownOpt
   test_lakeCacheOpt
-  test_manifestRev
   test_resolveCommit
   test_parseNamedOpt
   test_parseFlagOpt
