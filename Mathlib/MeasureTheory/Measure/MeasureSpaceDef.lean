@@ -91,7 +91,6 @@ instance Measure.instFunLike [MeasurableSpace α] : FunLike (Measure α) (Set α
   coe μ := μ.toOuterMeasure
   coe_injective | ⟨_, _, _⟩, ⟨_, _, _⟩, h => toOuterMeasure_injective <| DFunLike.coe_injective h
 
-
 instance Measure.instOuterMeasureClass [MeasurableSpace α] : OuterMeasureClass (Measure α) α where
   measure_empty m := measure_empty (μ := m.toOuterMeasure)
   measure_iUnion_nat_le m := m.iUnion_nat
@@ -189,7 +188,7 @@ theorem measure_eq_extend (hs : MeasurableSet s) :
   exact hs
 
 theorem nonempty_of_measure_ne_zero (h : μ s ≠ 0) : s.Nonempty :=
-  nonempty_iff_ne_empty.2 fun h' => h <| h'.symm ▸ measure_empty
+  ne_empty_iff_nonempty.1 fun h' => h <| h'.symm ▸ measure_empty
 
 theorem measure_mono_top (h : s₁ ⊆ s₂) (h₁ : μ s₁ = ∞) : μ s₂ = ∞ :=
   top_unique <| h₁ ▸ measure_mono h
@@ -408,7 +407,6 @@ A function is almost everywhere measurable if it coincides almost everywhere wit
 function. We define this property, called `AEMeasurable f μ`. It's properties are discussed in
 `MeasureTheory.MeasureSpace`.
 -/
-
 
 variable {m : MeasurableSpace α} [MeasurableSpace β] {f g : α → β} {μ : Measure α}
 

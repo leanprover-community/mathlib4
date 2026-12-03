@@ -40,7 +40,6 @@ it is intended for regular use as a filter on `α`.
 
 @[expose] public section
 
-
 open Set Filter
 
 variable {ι α β : Type*}
@@ -76,7 +75,7 @@ def Bornology.ofBounded {α : Type*} (B : Set (Set α))
 
 /-- A constructor for bornologies by specifying the bounded sets,
 and showing that they satisfy the appropriate conditions. -/
-@[simps! cobounded, instance_reducible]
+@[instance_reducible]
 def Bornology.ofBounded' {α : Type*} (B : Set (Set α))
     (empty_mem : ∅ ∈ B)
     (subset_mem : ∀ s₁ ∈ B, ∀ s₂ ⊆ s₁, s₂ ∈ B)
@@ -127,8 +126,7 @@ theorem isBounded_empty : IsBounded (∅ : Set α) := by
   exact univ_mem
 
 theorem nonempty_of_not_isBounded (h : ¬IsBounded s) : s.Nonempty := by
-  rw [nonempty_iff_ne_empty]
-  rintro rfl
+  by_contra! rfl
   exact h isBounded_empty
 
 @[simp]
