@@ -191,13 +191,53 @@ noncomputable def isLimitKernelForkCokernelιAppFunctorToConstObjCokernel
     (fun j ↦ (KernelFork.isLimitMapConeEquiv _ _).symm
       (F.isLimitKernelForkCokernelιAppFunctorToConstObjCokernelMapEvaluationObj j))
 
-noncomputable abbrev gr [LinearOrder J] [PredOrder J]
-    (F : Filtration X J) (j : J) : C :=
-  cokernel (F.diagram.map (homOfLE (Order.pred_le j)))
+section
 
-noncomputable abbrev πGr [LinearOrder J] [PredOrder J]
-    (F : Filtration X J) (j : J) : F.obj j ⟶ F.gr j :=
+variable [LinearOrder J] [PredOrder J] (G : Filtration X J)
+
+@[expose, implicit_reducible]
+noncomputable def gr (j : J) : C :=
+  cokernel (G.diagram.map (homOfLE (Order.pred_le j)))
+
+@[expose]
+noncomputable def πGr (j : J) : G.obj j ⟶ G.gr j :=
   cokernel.π _
+deriving Epi
+
+@[reassoc]
+lemma map_πGr_eq_zero (i j : J) (hij : i ≤ Order.pred j := by grind) :
+    G.diagram.map (homOfLE (hij.trans (Order.pred_le j)))  ≫ G.πGr j = 0 := by
+  rw [← homOfLE_comp hij (Order.pred_le j), Functor.map_comp]
+  simp [πGr]
+
+@[expose, simps, implicit_reducible]
+noncomputable def shortComplexGr (i j : J) (hij : i ≤ Order.pred j := by grind) :
+    ShortComplex C where
+  X₁ := G.obj i
+  X₂ := G.obj j
+  X₃ := G.gr j
+  f := G.diagram.map (homOfLE (hij.trans (Order.pred_le j)))
+  g := G.πGr j
+  zero := G.map_πGr_eq_zero i j hij
+
+instance (i j : J) (hij : i ≤ Order.pred j) :
+    Mono (G.shortComplexGr i j hij).f := by
+  dsimp
+  infer_instance
+
+instance (i j : J) (hij : i ≤ Order.pred j) :
+    Epi (G.shortComplexGr i j hij).g := by
+  dsimp
+  infer_instance
+
+lemma shortExact_shortComplexGr {X : A}
+    (F : Filtration X J) (i j : J) (hij : Order.pred j = i := by grind) :
+    (F.shortComplexGr i j (by rw [hij])).ShortExact where
+  exact := by
+    subst hij
+    exact ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel _)
+
+end
 
 section
 
@@ -272,13 +312,14 @@ noncomputable def quotientShortComplexFunctor
 
 section
 
-variable [Preorder J] [PredOrder J] (j : J)
+variable [LinearOrder J] [PredOrder J] (j : J)
 
 noncomputable abbrev grFunctor : FilteredObject C J ⥤ C :=
   quotientFunctor (homOfLE (Order.pred_le j))
 
-noncomputable abbrev gr (F : FilteredObject C J) (j : J) : C :=
-  (grFunctor j).obj F
+@[expose, implicit_reducible]
+noncomputable def gr (F : FilteredObject C J) (j : J) : C :=
+  F.filtration.gr j
 
 lemma isZero_gr_of_isMin (F : FilteredObject C J) (j : J) (hj : IsMin j) :
     IsZero (F.gr j) := by
@@ -299,12 +340,6 @@ lemma Hom.isIso_mapGr_of_isMin
 noncomputable abbrev πGr (F : FilteredObject C J) (j : J) : F.filtration.obj j ⟶ F.gr j :=
   cokernel.π _
 
-@[reassoc]
-lemma map_πGr_eq_zero (F : FilteredObject C J) (i j : J) (hij : i ≤ Order.pred j := by grind) :
-    F.filtration.diagram.map (homOfLE (hij.trans (Order.pred_le j))) ≫ F.πGr j = 0 := by
-  rw [← homOfLE_comp hij (Order.pred_le j), Functor.map_comp]
-  simp
-
 @[expose, simps, implicit_reducible]
 noncomputable def shortComplexGr
     (F : FilteredObject C J) (i j : J) (hij : i ≤ Order.pred j := by grind) :
@@ -314,7 +349,7 @@ noncomputable def shortComplexGr
   X₃ := F.gr j
   f := F.filtration.diagram.map (homOfLE (hij.trans (Order.pred_le j)))
   g := F.πGr j
-  zero := F.map_πGr_eq_zero i j hij
+  zero := by exact F.filtration.map_πGr_eq_zero i j hij
 
 instance (F : FilteredObject C J) (i j : J) (hij : i ≤ Order.pred j) :
     Mono (F.shortComplexGr i j hij).f := by
@@ -326,11 +361,10 @@ instance (F : FilteredObject C J) (i j : J) (hij : i ≤ Order.pred j) :
   dsimp
   infer_instance
 
-lemma shortExact_shortComplexGr (F : FilteredObject A J) (i j : J) (hij : Order.pred j = i) :
-    (F.shortComplexGr i j (by rw [hij])).ShortExact where
-  exact := by
-    subst hij
-    exact ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel _)
+lemma shortExact_shortComplexGr
+    (F : FilteredObject A J) (i j : J) (hij : Order.pred j = i := by grind) :
+    (F.shortComplexGr i j (by rw [hij])).ShortExact :=
+  F.filtration.shortExact_shortComplexGr i j hij
 
 end
 

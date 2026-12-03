@@ -265,14 +265,14 @@ class CollapsesAt [PredOrder J] (F : Filtration X J) (j : J) : Prop where
 attribute [instance] CollapsesAt.isIso_ι_app
 
 lemma isZero_obj_of_collapsesAt
-    [HasZeroMorphisms C] [HasCokernels C] [PredOrder J] (F : Filtration X J) (i j : J)
+    [HasZeroMorphisms C] [PredOrder J] (F : Filtration X J) (i j : J)
     [F.CollapsesAt j]
     (hij : i < j := by lia) :
     IsZero (F.diagram.obj i) :=
   F.isZero_obj_of_hom (homOfLE (Order.le_pred_of_lt hij)) (CollapsesAt.isZero_obj_pred F j)
 
 lemma isIso_ι_app_of_collapsesAt
-    [HasZeroMorphisms C] [HasCokernels C] [PredOrder J] (F : Filtration X J) (i j : J)
+    [PredOrder J] (F : Filtration X J) (i j : J)
     [F.CollapsesAt i] (hij : i ≤ j := by lia) :
     IsIso (F.ι.app j) :=
   have := CollapsesAt.isIso_ι_app F i
@@ -296,21 +296,33 @@ lemma IsBounded.of_collapsesAt [PredOrder J] (F : Filtration X J) (j : J)
   exists_isIso_ι_app := ⟨j, inferInstance⟩
 
 class CollapsesAsSESAt [PredOrder J] (F : Filtration X J) (i j : J) : Prop where
-  lt : i < j
-  not_isMin (F i j) : ¬ IsMin j
+  not_isMin (F i j) : ¬ IsMin i
+  lt (F i j) : i < j
   isZero_obj_pred (F i j) : IsZero (F.obj (Order.pred i))
   isIso_map (F i j) : IsIso (F.diagram.map (homOfLE (Order.le_pred_of_lt lt)))
   isIso_ι_app (F i j) : IsIso (F.ι.app j)
 
+lemma not_isMin_of_collapsesAsSESAt
+    [PredOrder J] (F : Filtration X J) (i j : J)
+    [F.CollapsesAsSESAt i j] :
+    ¬ IsMin i :=
+  CollapsesAsSESAt.not_isMin F i j
+
+lemma lt_of_collapsesAsSESAt
+    [PredOrder J] (F : Filtration X J) (i j : J)
+    [F.CollapsesAsSESAt i j] :
+    i < j :=
+  CollapsesAsSESAt.lt F i j
+
 lemma isZero_obj_of_collapsesAsSESAt
-    [HasZeroMorphisms C] [HasCokernels C] [PredOrder J] (F : Filtration X J) (i j k : J)
+    [HasZeroMorphisms C] [PredOrder J] (F : Filtration X J) (i j k : J)
     [F.CollapsesAsSESAt j k] (hij : i < j := by lia) :
     IsZero (F.diagram.obj i) :=
   F.isZero_obj_of_hom (homOfLE (Order.le_pred_of_lt hij)) (CollapsesAsSESAt.isZero_obj_pred F j k)
 
 lemma isIso_ι_app_of_collapsesAsSESAt
-    [HasZeroMorphisms C] [HasCokernels C] [PredOrder J] (F : Filtration X J) (i j k : J)
-    [F.CollapsesAsSESAt i j] (hjk : j ≤ k := by lia) :
+    [PredOrder J] (F : Filtration X J) (i j k : J)
+    [F.CollapsesAsSESAt i j] (hjk : j ≤ k := by grind) :
     IsIso (F.ι.app k) :=
   have := CollapsesAsSESAt.isIso_ι_app F i j
   F.isIso_ι_app_of_hom  (homOfLE hjk)
@@ -320,6 +332,16 @@ lemma isZero_gr_of_collapsesAsSESAt_of_lt
     [F.CollapsesAsSESAt j k] (hij : i < j := by lia) :
     IsZero (F.gr i) :=
   (F.isZero_obj_of_collapsesAsSESAt i j k).of_epi (F.πGr i)
+
+lemma isIso_map_collapsesAsSESAt_of_le_of_lt
+    [PredOrder J] (F : Filtration X J) (i j k l : J)
+    [F.CollapsesAsSESAt i l]
+    (hij : i ≤ j := by lia) (hjk : j ≤ k := by lia) (hkl : k < l := by lia) :
+    IsIso (F.diagram.map (homOfLE hjk)) := by
+  replace hkl : k ≤ Order.pred l := Order.le_pred_of_lt hkl
+  exact F.isIso_map_of_fac_right (homOfLE hjk) (homOfLE hkl) _
+    (F.isIso_map_of_fac_left (homOfLE hij) (homOfLE (hjk.trans hkl)) _
+      (CollapsesAsSESAt.isIso_map F i l) rfl) rfl
 
 lemma isZero_gr_of_collapsesAsSESAt_of_lt_of_lt
     [HasZeroMorphisms C] [HasCokernels C] [PredOrder J] (F : Filtration X J) (i j k : J)
@@ -351,6 +373,70 @@ lemma isZero_gr_of_collapsesAsSESAt
     · exact F.isZero_gr_of_collapsesAsSESAt_of_lt_of_lt i k j
     · tauto
     · exact F.isZero_gr_of_collapsesAsSESAt_of_gt i j k
+
+lemma isIso_πGr_of_collapsesAsSESAt
+    [HasZeroMorphisms C] [HasCokernels C] [PredOrder J] (F : Filtration X J) (i j : J)
+    [F.CollapsesAsSESAt i j] :
+    IsIso (F.πGr i) :=
+  cokernel.π_of_zero
+    ((F.isZero_obj_of_collapsesAsSESAt _ i j
+      (Order.pred_lt_iff_not_isMin.mpr (F.not_isMin_of_collapsesAsSESAt i j))).eq_of_src ..)
+
+section
+
+variable [HasZeroMorphisms C] [HasCokernels C] [PredOrder J]
+  (F : Filtration X J) (i j : J) [F.CollapsesAsSESAt i j]
+
+@[expose, simps X₁ X₂ X₃, simps -isSimp f g, implicit_reducible]
+noncomputable def shortComplexOfCollapsesAsSESAt : ShortComplex C where
+  X₁ := F.gr i
+  X₂ := X
+  X₃ := F.gr j
+  f :=
+    haveI := F.isIso_πGr_of_collapsesAsSESAt i j
+    inv (F.πGr i) ≫ F.ι.app i
+  g :=
+    haveI := F.isIso_ι_app_of_collapsesAsSESAt i j j
+    inv (F.ι.app j) ≫ F.πGr j
+  zero := by
+    simp only [← cancel_epi (F.πGr i), Category.assoc, IsIso.hom_inv_id_assoc,
+      ← F.w (homOfLE (F.lt_of_collapsesAsSESAt i j).le), comp_zero]
+    exact F.map_πGr_eq_zero i j (Order.le_pred_of_lt (F.lt_of_collapsesAsSESAt i j))
+
+@[reassoc (attr := simp)]
+lemma πGr_shortComplexOfCollapsesAsSESAt_f :
+    F.πGr i ≫ (F.shortComplexOfCollapsesAsSESAt i j).f = F.ι.app i := by
+  simp [shortComplexOfCollapsesAsSESAt_f]
+
+@[reassoc (attr := simp)]
+lemma ι_app_shortComplexOfCollapsesAsSESAt_g :
+    F.ι.app j ≫ (F.shortComplexOfCollapsesAsSESAt i j).g = F.πGr j := by
+  simp [shortComplexOfCollapsesAsSESAt_g]
+
+instance : Mono (F.shortComplexOfCollapsesAsSESAt i j).f := by
+  rw [shortComplexOfCollapsesAsSESAt_f]
+  infer_instance
+
+instance : Epi (F.shortComplexOfCollapsesAsSESAt i j).g := by
+  rw [shortComplexOfCollapsesAsSESAt_g]
+  infer_instance
+
+end
+
+lemma shortExact_shortComplexOfCollapsesAsSESAt [Abelian C] [PredOrder J]
+    (F : Filtration X J) (i j : J) [F.CollapsesAsSESAt i j] :
+    (F.shortComplexOfCollapsesAsSESAt i j).ShortExact := by
+  refine ShortComplex.shortExact_of_iso ?_ (F.shortExact_shortComplexGr _ j rfl)
+  have hij := F.lt_of_collapsesAsSESAt i j
+  have hij' := Order.le_pred_of_lt hij
+  have := F.isIso_ι_app_of_collapsesAsSESAt i j j
+  have := F.isIso_πGr_of_collapsesAsSESAt i j
+  have := F.isIso_map_collapsesAsSESAt_of_le_of_lt i i (Order.pred j) j (by rfl)
+    (Order.le_pred_of_lt hij) (
+      Order.pred_lt_iff_not_isMin.mpr (not_isMin_iff.2 ⟨i, hij⟩))
+  exact ShortComplex.isoMk ((asIso (F.diagram.map (homOfLE hij'))).symm ≪≫
+    asIso (F.πGr i)) (asIso (F.ι.app j)) (Iso.refl _)
+    (by simp [dsimp% πGr_shortComplexOfCollapsesAsSESAt_f])
 
 end Filtration
 
@@ -474,7 +560,8 @@ lemma isZero_of_isZero_gr
   let Z : FilteredObject C J := FilteredObject.const.obj 0
   have : Z.IsStronglyConvergent := .of_isZero (isZero_zero C)
   have := Hom.isIso_of_isIso_mapGr (0 : F ⟶ Z)
-    (fun j hj ↦ IsZero.isIso (h j hj) (Functor.map_isZero _ (isZero_const_obj_zero C J)) _)
+    (fun j hj ↦ IsZero.isIso (h j hj) (Functor.map_isZero (grFunctor j)
+      (isZero_const_obj_zero C J)) _)
   exact IsZero.of_mono (0 : F ⟶ Z) (isZero_const_obj_zero C J)
 
 end FilteredObject
