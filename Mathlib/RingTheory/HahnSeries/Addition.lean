@@ -18,6 +18,7 @@ further structure on `R⟦Γ⟧`.  When `R` has an addition operation, `R⟦Γ�
 coefficients.
 
 ## Main Definitions
+
 * If `R` is a (commutative) additive monoid or group, then so is `R⟦Γ⟧`.
 
 ## References
@@ -26,7 +27,6 @@ coefficients.
 -/
 
 @[expose] public section
-
 
 open Finset Function
 

@@ -14,6 +14,7 @@ public import Mathlib.Order.Ideal
 This file defines partial isomorphisms between first-order structures.
 
 ## Main Definitions
+
 - `FirstOrder.Language.PartialEquiv` is defined so that `L.PartialEquiv M N`, annotated
   `M ≃ₚ[L] N`, is the type of equivalences between substructures of `M` and `N`. These can be
   ordered, with an order that is defined here in terms of a commutative square, but could also be
@@ -26,6 +27,7 @@ This file defines partial isomorphisms between first-order structures.
   element `m : M` in its domain.
 
 ## Main Results
+
 - `FirstOrder.Language.embedding_from_cg` shows that if structures `M` and `N` form an equivalence
   pair with `M` countably-generated, then any finite-generated partial equivalence between them
   can be extended to an embedding `M ↪[L] N`.
@@ -422,8 +424,9 @@ def FGEquiv.symm (f : L.FGEquiv M N) : L.FGEquiv N M :=
 
 lemma isExtensionPair_iff_cod : L.IsExtensionPair M N ↔
     ∀ (f : L.FGEquiv N M) (m : M), ∃ g, m ∈ g.val.cod ∧ f ≤ g := by
-  refine Iff.intro ?_ ?_ <;>
-  · intro h f m
+  refine Iff.intro ?_ ?_
+  all_goals
+    intro h f m
     obtain ⟨g, h1, h2⟩ := h f.symm m
     exact ⟨g.symm, h1, monotone_symm h2⟩
 
@@ -482,7 +485,7 @@ theorem embedding_from_cg (M_cg : Structure.CG L M) (g : L.FGEquiv M N)
   let D : X → Order.Cofinal (FGEquiv L M N) := fun x ↦ H.definedAtLeft x
   let S : ℕ →o M ≃ₚ[L] N :=
     ⟨Subtype.val ∘ (Order.sequenceOfCofinals g D),
-      (Subtype.mono_coe _).comp (Order.sequenceOfCofinals.monotone _ _)⟩
+      (Subtype.val_monotone _).comp (Order.sequenceOfCofinals.monotone _ _)⟩
   let F := DirectLimit.partialEquivLimit S
   have _ : X ⊆ F.dom := by
     intro x hx
@@ -511,7 +514,7 @@ theorem equiv_between_cg (M_cg : Structure.CG L M) (N_cg : Structure.CG L N)
     Sum.recOn p (fun x ↦ ext_dom.definedAtLeft x) (fun y ↦ ext_cod.definedAtRight y)
   let S : ℕ →o M ≃ₚ[L] N :=
     ⟨Subtype.val ∘ (Order.sequenceOfCofinals g D),
-      (Subtype.mono_coe _).comp (Order.sequenceOfCofinals.monotone _ _)⟩
+      (Subtype.val_monotone _).comp (Order.sequenceOfCofinals.monotone _ _)⟩
   let F := @DirectLimit.partialEquivLimit L M N _ _ ℕ _ _ _ S
   have _ : X ⊆ F.dom := by
     intro x hx
