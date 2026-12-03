@@ -67,7 +67,7 @@ section MonoidHom
 
 variable [MulOne F] [∀ a, MulOneClass (β a)] [IsOneApply F] [IsMulApply F]
 
-variable (F α β) in
+variable (F) in
 /-- Coercion as a monoid homomorphism. -/
 @[to_additive
 /-- Coercion as an additive monoid homomorphism. -/]
@@ -77,16 +77,16 @@ def coeMonoidHom : F →* (a : α) → β a where
   map_mul' := coe_mul
 
 @[to_additive (attr := simp)]
-theorem coeMonoidHom_apply (f : F) : coeMonoidHom F α β f = f := rfl
+theorem coeMonoidHom_apply (f : F) : coeMonoidHom F f = f := rfl
 
 @[to_additive (attr := norm_cast)]
-theorem coe_coeMonoidHom : (coeMonoidHom F α β : F → (a : α) → β a) = DFunLike.coe := rfl
+theorem coe_coeMonoidHom : (coeMonoidHom F : F → (a : α) → β a) = DFunLike.coe := rfl
 
 @[to_additive (attr := norm_cast)]
-theorem toMulHom_coeMonoidHom : (coeMonoidHom F α β : F →ₙ* (a : α) → β a) = coeMulHom F α β := rfl
+theorem toMulHom_coeMonoidHom : (coeMonoidHom F : F →ₙ* (a : α) → β a) = coeMulHom F α β := rfl
 
 @[to_additive]
-theorem coeMonoidHom_injective : Function.Injective (coeMonoidHom F α β) := by
+theorem coeMonoidHom_injective : Function.Injective (coeMonoidHom F) := by
   rw [coe_coeMonoidHom]
   exact DFunLike.coe_injective
 
@@ -94,7 +94,7 @@ variable (F) in
 /-- Evaluation as a monoid homomorphism. -/
 @[to_additive (attr := simps!)
 /-- Evaluation as an additive monoid homomorphism. -/]
-def evalMonoidHom (x : α) : F →* β x := (Pi.evalMonoidHom _ x).comp (coeMonoidHom F α β)
+def evalMonoidHom (x : α) : F →* β x := (Pi.evalMonoidHom _ x).comp (coeMonoidHom F)
 
 @[to_additive (attr := simp)]
 theorem toMulHom_evalMonoidHom (x : α) : (evalMonoidHom F x : F →ₙ* β x) = evalMulHom F x := rfl
@@ -104,6 +104,18 @@ end MonoidHom
 end CoercionHom
 
 section GroupInstances
+
+/-- A `FunLike` type that satisfies `(f ^ n) x = f x ^ n` has unique roots
+if `β` has unique roots. -/
+@[to_additive /-- A `FunLike` type that satisfies `(n • f) x = n • f x` has unique div
+if `β` has unique div. -/]
+protected abbrev hasUniqueRoots [Monoid F] [∀ a, Monoid (β a)] [∀ a, HasUniqueRoots (β a)]
+    [IsPowApply ℕ F] :
+    HasUniqueRoots F where
+  pow_left_injective n hn a b h := by
+    refine DFunLike.ext _ _ fun x ↦ ?_
+    apply pow_left_injective hn
+    simp_rw [← pow_apply, h]
 
 variable [Mul F]
 
@@ -310,7 +322,7 @@ section TorsionFree
 torsion-free. -/]
 protected theorem isMulTorsionFree [∀ a, Monoid (β a)] [Monoid F] [IsOneApply F] [IsMulApply F]
     [∀ a, IsMulTorsionFree (β a)] : IsMulTorsionFree F :=
-  DFunLike.coe_injective.isMulTorsionFree (coeMonoidHom F α β)
+  DFunLike.coe_injective.isMulTorsionFree (coeMonoidHom F)
 
 end TorsionFree
 
