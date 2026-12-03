@@ -175,11 +175,12 @@ private lemma absNorm_mul_finprod_finitePlace_eq_one_aux [Nonempty ι] (hx : ∀
   have hx' : ⨆ i, span {x i} ≠ ⊥ :=
     iSup_eq_bot.not.mpr <| not_forall.mpr ⟨Classical.ofNonempty, H _⟩
   rw [span_range_eq_iSup, ← finprod_finitePlace_pow_multiplicity hx',
-    map_finprod _ <| hasFiniteMulSupport_fun_pow_multiplicity hx' (·), Nat.cast_finprod',
+    map_finprod _ <| hasFiniteMulSupport_fun_pow_multiplicity (⨆ i, span {x i}) (·),
+    Nat.cast_finprod',
     ← finprod_mul_distrib ?hf <| .iSup (FinitePlace.hasFiniteMulSupport <| mod_cast hx ·)]
   case hf =>
     simp only [map_pow, Nat.cast_pow]
-    exact hasFiniteMulSupport_fun_pow_multiplicity hx' fun v ↦ (v.absNorm : ℝ)
+    exact hasFiniteMulSupport_fun_pow_multiplicity (⨆ i, span {x i}) fun v ↦ (v.absNorm : ℝ)
   refine finprod_eq_one_of_forall_eq_one fun v ↦ ?_
   have hn := absNorm_eq_zero_iff.not.mpr v.maximalIdeal.ne_bot
   have h {m : ℕ} : (0 : ℝ) < ↑(absNorm v.maximalIdeal.asIdeal ^ m) := by positivity
@@ -449,15 +450,14 @@ open Lean.Meta Qq
 
 /-- Extension for the `positivity` tactic: `Height.totalWeight` is positive for number fields. -/
 @[positivity Height.totalWeight _]
-meta def evalHeightTotalWeight : PositivityExt where eval {u α} _ pα? e :=
-  match pα? with | none => pure .none | some _ => do
+meta def evalHeightTotalWeight : PositivityExt where eval {u α} _ _ e := do
   match u, α, e with
   | 0, ~q(ℕ), ~q(@Height.totalWeight $K $KF $KA) =>
     -- Check whether there is a `NumberField` instance for `$K` around.
     match ← trySynthInstanceQ q(NumberField $K) with
     | .some _inst =>
       assertInstancesCommute
-      return .positive q(NumberField.totalWeight_pos $K)
+      return .nonzero q((NumberField.totalWeight_pos $K).ne')
     | _ => throwError "field in Height.totalWeight not known to be a number field"
   | _, _, _ => throwError "not Height.totalWeight"
 

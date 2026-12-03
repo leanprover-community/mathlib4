@@ -41,9 +41,7 @@ refined properties of the Gamma function using these relations.
 
 @[expose] public section
 
-
 noncomputable section
-
 
 open Filter intervalIntegral Set Real MeasureTheory
 
@@ -52,7 +50,6 @@ open scoped Nat Topology Real
 section BetaIntegral
 
 /-! ## The Beta function -/
-
 
 namespace Complex
 
@@ -83,7 +80,7 @@ theorem betaIntegral_convergent {u v : ℂ} (hu : 0 < re u) (hv : 0 < re v) :
   convert ((betaIntegral_convergent_left hv u).comp_add_right 1).symm using 1
   · ext1 x
     conv_lhs => rw [mul_comm]
-    congr 2 <;> · push_cast; ring
+    congr 2 <;> push_cast <;> ring
   · norm_num
   · simp
 
@@ -114,9 +111,9 @@ theorem betaIntegral_scaled (s t : ℂ) {a : ℝ} (ha : 0 < a) :
   refine setIntegral_congr_fun measurableSet_Ioc fun x hx => ?_
   rw [mul_mul_mul_comm]
   congr 1
-  · rw [← mul_cpow_ofReal_nonneg ha.le (div_pos hx.1 ha).le, ofReal_div, mul_div_cancel₀ _ ha']
+  · rw [← ofReal_mul_cpow ha.le, ofReal_div, mul_div_cancel₀ _ ha']
   · rw [(by norm_cast : (1 : ℂ) - ↑(x / a) = ↑(1 - x / a)), ←
-      mul_cpow_ofReal_nonneg ha.le (sub_nonneg.mpr <| (div_le_one ha).mpr hx.2)]
+      ofReal_mul_cpow ha.le]
     push_cast
     rw [mul_sub, mul_one, mul_div_cancel₀ _ ha']
 
@@ -222,7 +219,6 @@ section LimitFormula
 
 /-! ## The Euler limit formula -/
 
-
 namespace Complex
 
 /-- The sequence with `n`-th term `n ^ s * n! / (s * (s + 1) * ... * (s + n))`, for complex `s`.
@@ -263,10 +259,7 @@ theorem GammaSeq_eq_approx_Gamma_integral {s : ℂ} (hs : 0 < re s) {n : ℕ} (h
   have A : (n : ℂ) ^ s = (n : ℂ) ^ (s - 1) * n := by
     conv_lhs => rw [(by ring : s = s - 1 + 1), cpow_add _ _ hn']
     simp
-  have B : ((x : ℂ) * ↑n) ^ (s - 1) = (x : ℂ) ^ (s - 1) * (n : ℂ) ^ (s - 1) := by
-    rw [← ofReal_natCast,
-      mul_cpow_ofReal_nonneg hx.1.le (Nat.cast_pos.mpr (Nat.pos_of_ne_zero hn)).le]
-  rw [A, B, cpow_natCast]; ring
+  rw [A, mul_natCast_cpow, cpow_natCast]; ring
 
 /-- The main technical lemma for `GammaSeq_tendsto_Gamma`, expressing the integral defining the
 Gamma function for `0 < re s` as the limit of a sequence of integrals over finite intervals. -/
@@ -367,7 +360,6 @@ end LimitFormula
 section GammaReflection
 
 /-! ## The reflection formula -/
-
 
 namespace Complex
 
@@ -530,7 +522,6 @@ We show that the reciprocal Gamma function `1 / Γ(s)` is entire. These lemmas s
 case at least) mathlib's conventions for division by zero do actually give a mathematically useful
 answer! (These results are useful in the theory of zeta and L-functions.) -/
 
-
 /-- A reformulation of the Gamma recurrence relation which is true for `s = 0` as well. -/
 theorem one_div_Gamma_eq_self_mul_one_div_Gamma_add_one (s : ℂ) :
     (Gamma s)⁻¹ = s * (Gamma (s + 1))⁻¹ := by
@@ -573,7 +564,6 @@ We prove the doubling formula for arbitrary real or complex arguments, by analyt
 the positive real case. (Knowing that `Γ⁻¹` is analytic everywhere makes this much simpler, since we
 do not have to do any special-case handling for the poles of `Γ`.)
 -/
-
 
 namespace Complex
 
