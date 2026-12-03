@@ -411,8 +411,7 @@ theorem changeOrigin_eval_of_finite (p : FormalMultilinearSeries 𝕜 E F) {n : 
     have (m) (hm : m ∉ Finset.range n) : changeOriginSeries p k m (fun _ ↦ x) = 0 := by
       rw [Finset.mem_range, not_lt] at hm
       rw [changeOriginSeries_finite_of_finite _ hn _ (le_add_of_le_right hm), _root_.zero_apply]
-    rw [changeOrigin, FormalMultilinearSeries.sum,
-      ContinuousMultilinearMap.tsum_eval (summable_of_ne_finset_zero this)]
+    rw [changeOrigin, FormalMultilinearSeries.sum, tsum_apply (summable_of_ne_finset_zero this)]
     refine (summable_of_ne_finset_zero (s := Finset.range n) fun m hm ↦ ?_).hasSum.sigma_of_hasSum
       (hfkl k) (summable_of_hasFiniteSupport <| finsupp.preimage sigma_mk_injective.injOn)
     rw [this m hm, _root_.zero_apply]
