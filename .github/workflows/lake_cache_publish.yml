@@ -2,8 +2,8 @@ name: Publish Lake cache
 
 # Publishes Lake's cache for every master commit that "continuous integration"
 # built, to the bucket that https://lakecache.mathlib.org serves.
-# `lake exe cache put --lake-cache` and `lake exe cache get --lake-cache` (`Cache/Lake.lean`)
-# define the layout:
+# `lake exe cache put --lake-cache` and `lake exe cache get --lake-cache`
+# (`Cache/Lake.lean`) define the layout:
 #   revisions/mathlib4/<name>/<toolchain-slug>/<mathlib-sha>/<package-rev>.jsonl
 #   artifacts/mathlib4/<name>/<toolchain-slug>/<content-hash>.art
 # `<name>` is mathlib or a package of its manifest.
@@ -26,7 +26,7 @@ name: Publish Lake cache
 # A dispatch from a `ci-dev/*` branch publishes the branch head to a scratch
 # area instead, with the branch's copy of this file. The scratch area is a
 # separate bucket that nothing reads by default and that deletes its objects
-# after a few days, so its credential is worth nothing to an attacker. Use it
+# after 7 days, so its credential is worth nothing to an attacker. Use it
 # to test changes to this workflow or to `Cache/Lake.lean` before they reach
 # master. The branch head should differ from a master commit only outside
 # `Mathlib/`, so that the legacy cache hydrates its build.
@@ -93,8 +93,8 @@ jobs:
         shell: landrun --rox /usr --ro /etc/timezone --rw /dev --rox /home/lean/.elan --rox /home/lean/actions-runner/_work --rox /home/lean/.cache/mathlib/ --rw pr-branch/.lake/ --env PATH --env HOME --env GITHUB_OUTPUT --env CI --env LAKE_CACHE_DIR --env LAKE_NO_CACHE --env LAKE_ARTIFACT_CACHE -- bash -euxo pipefail {0}
     steps:
       # For a tag push, `head_branch` is the tag name, so also check that the
-      # commit is on the master branch. A dispatch publishes to the scratch
-      # area, which `consume` must read.
+      # commit is on the master branch. A dispatch needs the read URL of the
+      # scratch area, because `consume` reads what it publishes.
       - name: Check the built commit
         shell: bash
         env:
@@ -167,6 +167,7 @@ jobs:
             || echo "::warning::warm start from ${ANCESTOR:0:12} failed; Lake packs every module"
 
       # The dependency names, for the landrun steps below, which have no `jq`.
+      # The staging directory must exist before a landrun step can write it.
       - name: Prepare the dependency list and staging directory
         shell: bash
         run: |
@@ -281,7 +282,7 @@ jobs:
           echo "$dir" >> "$GITHUB_PATH"
           ./curl --version
 
-      - name: build the cache tool
+      - name: Build the cache tool
         run: lake build cache
 
       - name: Mint R2 credentials
@@ -323,7 +324,8 @@ jobs:
       MATHLIB_USE_LAKE_CACHE: 1
       # Empty selects production.
       MATHLIB_LAKE_CACHE_GET_URL: ${{ github.event_name == 'workflow_dispatch' && vars.MATHLIB_LAKE_CACHE_SCRATCH_GET_URL || '' }}
-      # `lake update` skips mathlib's post-update hook; the next step runs it.
+      # `lake update` skips mathlib's post-update hook, which runs `cache get`.
+      # A later step runs `lake exe cache get` itself.
       MATHLIB_NO_CACHE_ON_UPDATE: 1
     steps:
       - name: Create the project
@@ -378,8 +380,9 @@ jobs:
             exit 1
           fi
 
-  # A failed run leaves a master commit without a published cache, or with one that a project that
-  # requires mathlib cannot use. A dispatch to the scratch area reports nothing.
+  # A failed run leaves a master commit without a published cache, or with one
+  # that a project that requires mathlib cannot use. A dispatch to the scratch
+  # area reports nothing.
   report_failure:
     name: Report failure
     needs: [stage, publish, consume]
