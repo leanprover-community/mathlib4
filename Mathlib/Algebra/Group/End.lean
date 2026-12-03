@@ -564,6 +564,10 @@ variable {f g : Perm α} {x y : α}
 theorem isSwapOf_def : f.IsSwapOf x y ↔
     x ≠ y ∧ f x = y ∧ f y = x ∧ ∀ {z}, z ≠ x → z ≠ y → f z = z := Iff.rfl
 
+instance [DecidableEq α] [Decidable (∀ {z}, z ≠ x → z ≠ y → f z = z)] :
+    Decidable (f.IsSwapOf x y) :=
+  decidable_of_iff (x ≠ y ∧ f x = y ∧ f y = x ∧ ∀ z, z ≠ x → z ≠ y → f z = z) isSwapOf_def
+
 /-- A permutation fixing everything outside `{x, y}` is either the identity or the swap of `x`
 and `y`. -/
 theorem eq_one_or_isSwapOf (h : ∀ {z}, z ≠ x → z ≠ y → f z = z) : f = 1 ∨ f.IsSwapOf x y :=
@@ -599,8 +603,15 @@ theorem congr {f' x' y'} (h : f.IsSwapOf x y) (hf : f = f') (hx : x = x') (hy : 
 @[grind =>] theorem apply_of_ne_of_ne (h : f.IsSwapOf x y) {z : α} :
     z ≠ x → z ≠ y → f z = z := h.right.right.right
 
+theorem apply_of_apply_ne_of_apply_ne (h : f.IsSwapOf x y) {z : α} :
+    f z ≠ x → f z ≠ y → f z = z := (f.injective <| h.apply_of_ne_of_ne · ·)
+
 @[grind =>] protected theorem symm (h : f.IsSwapOf x y) : f.IsSwapOf y x :=
   ⟨h.ne.symm, h.apply_right, h.apply_left, flip h.apply_of_ne_of_ne⟩
+
+theorem eq_left_or_eq_right_or_apply_eq (h : f.IsSwapOf x y) (z) : z = x ∨ z = y ∨ f z = z := by
+  rw [← or_assoc, or_iff_not_imp_left, not_or, and_imp]
+  exact h.apply_of_ne_of_ne
 
 theorem comm : f.IsSwapOf x y ↔ f.IsSwapOf y x := ⟨IsSwapOf.symm, IsSwapOf.symm⟩
 
@@ -608,23 +619,34 @@ instance {f : Perm α} : Std.Symm f.IsSwapOf := ⟨@IsSwapOf.symm α f⟩
 
 @[simp] theorem not_isSwapOf_self : ¬ f.IsSwapOf x x := fun h => h.ne rfl
 
-@[grind =>]
-theorem apply_eq_left_iff (h : f.IsSwapOf x y) {z : α} : f z = x ↔ z = y := by
-  rcases eq_or_ne z x with rfl | hzx <;> grind
+instance {f : Perm α} : Std.Irrefl f.IsSwapOf := ⟨@not_isSwapOf_self α f⟩
 
 @[grind =>]
-theorem apply_eq_right_iff (h : f.IsSwapOf x y) {z : α} : f z = y ↔ z = x := by
-  rcases eq_or_ne z y with rfl | hzy <;> grind
+theorem apply_eq_left_iff (h : f.IsSwapOf x y) {z : α} : f z = x ↔ z = y :=
+  h.apply_right ▸ f.injective.eq_iff
+
+theorem apply_ne_left_iff (h : f.IsSwapOf x y) {z : α} : f z ≠ x ↔ z ≠ y :=
+  h.apply_right ▸ f.injective.ne_iff
+
+@[grind =>]
+theorem apply_eq_right_iff (h : f.IsSwapOf x y) {z : α} : f z = y ↔ z = x :=
+  h.apply_left ▸ f.injective.eq_iff
+
+theorem apply_ne_right_iff (h : f.IsSwapOf x y) {z : α} : f z ≠ y ↔ z ≠ x :=
+  h.apply_left ▸ f.injective.ne_iff
 
 theorem apply_eq_self_iff (h : f.IsSwapOf x y) {z : α} : f z = z ↔ z ≠ x ∧ z ≠ y := by grind
+theorem apply_ne_self_iff (h : f.IsSwapOf x y) {z : α} : f z ≠ z ↔ z = x ∨ z = y := by grind
 
 theorem apply_eq (h : f.IsSwapOf x y) {z w : α} : f z = w ↔
     (z = x ∧ w = y) ∨ (z = y ∧ w = x) ∨
     (z ≠ x ∧ z ≠ y ∧ z = w) := by grind
 
-theorem apply_ne_self_iff (h : f.IsSwapOf x y) {z : α} : f z ≠ z ↔ z = x ∨ z = y := by grind
-
-@[simp] theorem apply_apply (h : f.IsSwapOf x y) {z : α} : f (f z) = z := by grind
+@[simp] theorem apply_apply (h : f.IsSwapOf x y) {z : α} : f (f z) = z := by
+  rcases h.eq_left_or_eq_right_or_apply_eq z with (rfl | rfl | hz)
+  · rw [h.apply_left, h.apply_right]
+  · rw [h.apply_right, h.apply_left]
+  · rw [hz, hz]
 
 theorem involutive (h : f.IsSwapOf x y) : Function.Involutive f := fun _ => h.apply_apply
 
@@ -688,9 +710,9 @@ theorem conj (σ : Perm α) (h : g.IsSwapOf x y) :
     (σ * g * σ⁻¹).IsSwapOf (σ x) (σ y) :=
   h.map_of_equiv (by simp)
 
-theorem mul_mul {z : α} (hg : g.IsSwapOf y z) (hf : f.IsSwapOf x y) (hxz : x ≠ z) :
+theorem mul_mul {z : α} (hf : f.IsSwapOf x y) (hg : g.IsSwapOf y z) (hxz : x ≠ z) :
     (g * f * g).IsSwapOf z x :=
-  (hf.conj g).symm.congr (by rw [hg.inv_eq]) hg.apply_left (hg.apply_of_ne_of_ne hf.ne hxz)
+  (hf.conj g).symm.congr (congrArg _ hg.inv_eq) hg.apply_left (hg.apply_of_ne_of_ne hf.ne hxz)
 
 @[grind =>]
 theorem commute_iff {c d : α} (hf : f.IsSwapOf x y) (hg : g.IsSwapOf c d) :
