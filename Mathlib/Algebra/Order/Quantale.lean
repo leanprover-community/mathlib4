@@ -176,226 +176,231 @@ lemma mul_rightMulResidual {α : Type*} [Semigroup α] [PartialOrder α] [HasMul
     {a b c : α} : a * b ⇨ᵣ c = b ⇨ᵣ a ⇨ᵣ c :=
   eq_of_forall_le_iff <| by simp [le_rightMulResidual_iff, mul_assoc]
 
-variable {α : Type*} [Mul α] [PartialOrder α] [HasMulResidual α]
-
-@[to_additive (attr := simp)]
-lemma mul_bot [OrderBot α] {a : α} : a * ⊥ = ⊥ := (mul_right_gc a).l_bot
-
-@[to_additive (attr := simp)]
-lemma bot_mul [OrderBot α] {a : α} : ⊥ * a = ⊥ := (mul_left_gc a).l_bot
-
-instance (priority := 90) [OrderBot α] : OrderTop α where
-  top := ⊥ ⇨ₗ ⊥
-  le_top := by simp [le_leftMulResidual_iff, mul_bot]
-
 @[to_additive]
-lemma bot_leftMulResidual [BoundedOrder α] {a : α} : ⊥ ⇨ₗ a = ⊤ := by
-  simp [eq_top_iff, le_leftMulResidual_iff, mul_bot]
+lemma leftMulResidual_rightMulResidual_assoc {α : Type*} [Semigroup α] [PartialOrder α]
+    [HasMulResidual α] {a b c : α} : a ⇨ₗ b ⇨ᵣ c = b ⇨ᵣ a ⇨ₗ c :=
+  eq_of_forall_le_iff <| by simp [le_leftMulResidual_iff, le_rightMulResidual_iff, mul_assoc]
 
-@[to_additive]
-lemma bot_rightMulResidual [BoundedOrder α] {a : α} : ⊥ ⇨ᵣ a = ⊤ := by
-  simp [eq_top_iff, le_rightMulResidual_iff, bot_mul]
+-- variable {α : Type*} [Mul α] [PartialOrder α] [HasMulResidual α]
 
-@[to_additive]
-lemma leftMulResidual_top [OrderTop α] {a : α} : a ⇨ₗ ⊤ = ⊤ := (mul_left_gc a).u_top
+-- @[to_additive (attr := simp)]
+-- lemma mul_bot [OrderBot α] {a : α} : a * ⊥ = ⊥ := (mul_right_gc a).l_bot
 
-@[to_additive]
-lemma rightMulResidual_top [OrderTop α] {a : α} : a ⇨ᵣ ⊤ = ⊤ := (mul_right_gc a).u_top
+-- @[to_additive (attr := simp)]
+-- lemma bot_mul [OrderBot α] {a : α} : ⊥ * a = ⊥ := (mul_left_gc a).l_bot
 
-@[to_additive]
-lemma mul_sup {α : Type*} [Mul α] [SemilatticeSup α] [HasMulResidual α] {a b c : α} :
-  a * (b ⊔ c) = a * b ⊔ a * c := (mul_right_gc a).l_sup
+-- instance (priority := 90) [OrderBot α] : OrderTop α where
+--   top := ⊥ ⇨ₗ ⊥
+--   le_top := by simp [le_leftMulResidual_iff, mul_bot]
 
-@[to_additive]
-lemma sup_mul {α : Type*} [Mul α] [SemilatticeSup α] [HasMulResidual α] {a b c : α} :
-  (a ⊔ b) * c = a * c ⊔ b * c := (mul_left_gc c).l_sup
+-- @[to_additive]
+-- lemma bot_leftMulResidual [BoundedOrder α] {a : α} : ⊥ ⇨ₗ a = ⊤ := by
+--   simp [eq_top_iff, le_leftMulResidual_iff, mul_bot]
 
-@[to_additive]
-lemma leftMulResidual_inf {α : Type*} [Mul α] [SemilatticeInf α] [HasMulResidual α] {a b c : α} :
-  a ⇨ₗ b ⊓ c = (a ⇨ₗ b) ⊓ (a ⇨ₗ c) := (mul_left_gc a).u_inf
+-- @[to_additive]
+-- lemma bot_rightMulResidual [BoundedOrder α] {a : α} : ⊥ ⇨ᵣ a = ⊤ := by
+--   simp [eq_top_iff, le_rightMulResidual_iff, bot_mul]
 
-@[to_additive]
-lemma rightMulResidual_inf {α : Type*} [Mul α] [SemilatticeInf α] [HasMulResidual α] {a b c : α} :
-  a ⇨ᵣ b ⊓ c = (a ⇨ᵣ b) ⊓ (a ⇨ᵣ c) := (mul_right_gc a).u_inf
+-- @[to_additive]
+-- lemma leftMulResidual_top [OrderTop α] {a : α} : a ⇨ₗ ⊤ = ⊤ := (mul_left_gc a).u_top
 
-@[to_additive]
-lemma sup_leftMulResidual {α : Type*} [Mul α] [Lattice α] [HasMulResidual α] {a b c : α} :
-    a ⊔ b ⇨ₗ c = (a ⇨ₗ c) ⊓ (b ⇨ₗ c) :=
-  eq_of_forall_le_iff <| by simp [le_leftMulResidual_iff, mul_sup]
+-- @[to_additive]
+-- lemma rightMulResidual_top [OrderTop α] {a : α} : a ⇨ᵣ ⊤ = ⊤ := (mul_right_gc a).u_top
 
-@[to_additive]
-lemma sup_rightMulResidual {α : Type*} [Mul α] [Lattice α] [HasMulResidual α] {a b c : α} :
-    a ⊔ b ⇨ᵣ c = (a ⇨ᵣ c) ⊓ (b ⇨ᵣ c) :=
-  eq_of_forall_le_iff <| by simp [le_rightMulResidual_iff, sup_mul]
+-- @[to_additive]
+-- lemma mul_sup {α : Type*} [Mul α] [SemilatticeSup α] [HasMulResidual α] {a b c : α} :
+--   a * (b ⊔ c) = a * b ⊔ a * c := (mul_right_gc a).l_sup
 
-variable {ι α : Type*} [Mul α] [CompleteLattice α] [HasMulResidual α]
+-- @[to_additive]
+-- lemma sup_mul {α : Type*} [Mul α] [SemilatticeSup α] [HasMulResidual α] {a b c : α} :
+--   (a ⊔ b) * c = a * c ⊔ b * c := (mul_left_gc c).l_sup
 
-@[to_additive]
-lemma mul_sSup {a : α} {s : Set α} : a * sSup s = ⨆ b ∈ s, a * b := (mul_right_gc a).l_sSup
+-- @[to_additive]
+-- lemma leftMulResidual_inf {α : Type*} [Mul α] [SemilatticeInf α] [HasMulResidual α] {a b c : α} :
+--   a ⇨ₗ b ⊓ c = (a ⇨ₗ b) ⊓ (a ⇨ₗ c) := (mul_left_gc a).u_inf
 
-@[to_additive]
-lemma sSup_mul {a : α} {s : Set α} : sSup s * a = ⨆ b ∈ s, b * a := (mul_left_gc a).l_sSup
+-- @[to_additive]
+-- lemma rightMulResidual_inf {α : Type*} [Mul α] [SemilatticeInf α] [HasMulResidual α] {a b c : α} :
+--   a ⇨ᵣ b ⊓ c = (a ⇨ᵣ b) ⊓ (a ⇨ᵣ c) := (mul_right_gc a).u_inf
 
-@[to_additive]
-lemma mul_iSup {a : α} {f : ι → α} : a * ⨆ i, f i = ⨆ i, a * f i := (mul_right_gc a).l_iSup
+-- @[to_additive]
+-- lemma sup_leftMulResidual {α : Type*} [Mul α] [Lattice α] [HasMulResidual α] {a b c : α} :
+--     a ⊔ b ⇨ₗ c = (a ⇨ₗ c) ⊓ (b ⇨ₗ c) :=
+--   eq_of_forall_le_iff <| by simp [le_leftMulResidual_iff, mul_sup]
 
-@[to_additive]
-lemma iSup_mul {a : α} {f : ι → α} : (⨆ i, f i) * a = ⨆ i, f i * a := (mul_left_gc a).l_iSup
+-- @[to_additive]
+-- lemma sup_rightMulResidual {α : Type*} [Mul α] [Lattice α] [HasMulResidual α] {a b c : α} :
+--     a ⊔ b ⇨ᵣ c = (a ⇨ᵣ c) ⊓ (b ⇨ᵣ c) :=
+--   eq_of_forall_le_iff <| by simp [le_rightMulResidual_iff, sup_mul]
 
-@[to_additive]
-lemma leftMulResidual_sInf {a : α} {s : Set α} : a ⇨ₗ sInf s = ⨅ b ∈ s, a ⇨ₗ b :=
-  (mul_left_gc a).u_sInf
+-- variable {ι α : Type*} [Mul α] [CompleteLattice α] [HasMulResidual α]
 
-@[to_additive]
-lemma rightMulResidual_sInf {a : α} {s : Set α} : a ⇨ᵣ sInf s = ⨅ b ∈ s, a ⇨ᵣ b :=
-  (mul_right_gc a).u_sInf
+-- @[to_additive]
+-- lemma mul_sSup {a : α} {s : Set α} : a * sSup s = ⨆ b ∈ s, a * b := (mul_right_gc a).l_sSup
 
-@[to_additive]
-lemma leftMulResidual_iInf {a : α} {f : ι → α} : a ⇨ₗ ⨅ i, f i = ⨅ i, a ⇨ₗ f i :=
-  (mul_left_gc a).u_iInf
+-- @[to_additive]
+-- lemma sSup_mul {a : α} {s : Set α} : sSup s * a = ⨆ b ∈ s, b * a := (mul_left_gc a).l_sSup
 
-@[to_additive]
-lemma rightMulResidual_iInf {a : α} {f : ι → α} : a ⇨ᵣ ⨅ i, f i = ⨅ i, a ⇨ᵣ f i :=
-  (mul_right_gc a).u_iInf
+-- @[to_additive]
+-- lemma mul_iSup {a : α} {f : ι → α} : a * ⨆ i, f i = ⨆ i, a * f i := (mul_right_gc a).l_iSup
 
-@[to_additive]
-lemma sSup_leftMulResidual {a : α} {s : Set α} : sSup s ⇨ₗ a = ⨅ b ∈ s, b ⇨ₗ a :=
-  eq_of_forall_le_iff <| by simp [le_leftMulResidual_iff, mul_sSup]
+-- @[to_additive]
+-- lemma iSup_mul {a : α} {f : ι → α} : (⨆ i, f i) * a = ⨆ i, f i * a := (mul_left_gc a).l_iSup
 
-@[to_additive]
-lemma sSup_rightMulResidual {a : α} {s : Set α} : sSup s ⇨ᵣ a = ⨅ b ∈ s, b ⇨ᵣ a :=
-  eq_of_forall_le_iff <| by simp [le_rightMulResidual_iff, sSup_mul]
+-- @[to_additive]
+-- lemma leftMulResidual_sInf {a : α} {s : Set α} : a ⇨ₗ sInf s = ⨅ b ∈ s, a ⇨ₗ b :=
+--   (mul_left_gc a).u_sInf
 
-@[to_additive]
-lemma iSup_leftMulResidual {a : α} {f : ι → α} : (⨆ i, f i) ⇨ₗ a = ⨅ i, f i ⇨ₗ a :=
-  eq_of_forall_le_iff <| by simp [le_leftMulResidual_iff, mul_iSup]
+-- @[to_additive]
+-- lemma rightMulResidual_sInf {a : α} {s : Set α} : a ⇨ᵣ sInf s = ⨅ b ∈ s, a ⇨ᵣ b :=
+--   (mul_right_gc a).u_sInf
 
-@[to_additive]
-lemma iSup_rightMulResidual {a : α} {f : ι → α} : (⨆ i, f i) ⇨ᵣ a = ⨅ i, f i ⇨ᵣ a :=
-  eq_of_forall_le_iff <| by simp [le_rightMulResidual_iff, iSup_mul]
+-- @[to_additive]
+-- lemma leftMulResidual_iInf {a : α} {f : ι → α} : a ⇨ₗ ⨅ i, f i = ⨅ i, a ⇨ₗ f i :=
+--   (mul_left_gc a).u_iInf
 
-omit [HasMulResidual α] in
-@[to_additive]
-private lemma le_sSup_mul_right_le_iff {a b c : α}
-  (hdist : ∀ (a : α) (s : Set α), sSup s * a = ⨆ b ∈ s, b * a) :
-  a ≤ sSup {d | d * b ≤ c} ↔ a * b ≤ c := by
-  refine ⟨fun h ↦ ?_, (le_sSup ·)⟩
-  trans sSup {d | d * b ≤ c} * b
-  · rw [← sup_of_le_right h, ← sSup_pair, hdist, ← sSup_image]
-    simp
-  · simp [hdist]
+-- @[to_additive]
+-- lemma rightMulResidual_iInf {a : α} {f : ι → α} : a ⇨ᵣ ⨅ i, f i = ⨅ i, a ⇨ᵣ f i :=
+--   (mul_right_gc a).u_iInf
 
-omit [HasMulResidual α] in
-@[to_additive]
-private lemma le_sSup_mul_left_le_iff {a b c : α}
-  (hdist : ∀ (a : α) (s : Set α), a * sSup s = ⨆ b ∈ s, a * b) :
-  a ≤ sSup {d | b * d ≤ c} ↔ b * a ≤ c := by
-  refine ⟨fun h ↦ ?_, (le_sSup ·)⟩
-  trans b * sSup {d | b * d ≤ c}
-  · rw [← sup_of_le_right h, ← sSup_pair, hdist, ← sSup_image]
-    simp
-  · simp [hdist]
+-- @[to_additive]
+-- lemma sSup_leftMulResidual {a : α} {s : Set α} : sSup s ⇨ₗ a = ⨅ b ∈ s, b ⇨ₗ a :=
+--   eq_of_forall_le_iff <| by simp [le_leftMulResidual_iff, mul_sSup]
 
-@[to_additive]
-lemma leftMulResidual_eq_sSup {a b : α} : a ⇨ₗ b = sSup {c | c * a ≤ b} := by
-  apply eq_of_forall_le_iff
-  grind [le_leftMulResidual_iff, le_sSup_mul_right_le_iff, sSup_mul]
+-- @[to_additive]
+-- lemma sSup_rightMulResidual {a : α} {s : Set α} : sSup s ⇨ᵣ a = ⨅ b ∈ s, b ⇨ᵣ a :=
+--   eq_of_forall_le_iff <| by simp [le_rightMulResidual_iff, sSup_mul]
 
-@[to_additive]
-lemma rightMulResidual_eq_sSup {a b : α} : a ⇨ᵣ b = sSup {c | a * c ≤ b} := by
-  apply eq_of_forall_le_iff
-  grind [le_rightMulResidual_iff, le_sSup_mul_left_le_iff, mul_sSup]
+-- @[to_additive]
+-- lemma iSup_leftMulResidual {a : α} {f : ι → α} : (⨆ i, f i) ⇨ₗ a = ⨅ i, f i ⇨ₗ a :=
+--   eq_of_forall_le_iff <| by simp [le_leftMulResidual_iff, mul_iSup]
 
-/-- Construct multiplicative residuals on a complete lattice equipped with a multiplication
-distributing over `sSup`. -/
-@[to_additive (attr := implicit_reducible) /-- Construct additive residuals on a complete lattice
-equipped with an addition distributing over `sSup`. -/]
-protected def ofSSupDistrib {α : Type*} [Mul α] [CompleteLattice α]
-    (hl : ∀ (a : α) (s : Set α), a * sSup s = ⨆ b ∈ s, a * b)
-    (hr : ∀ (a : α) (s : Set α), sSup s * a = ⨆ b ∈ s, b * a) : HasMulResidual α where
-  leftMulResidual a b := sSup {c | c * a ≤ b}
-  le_leftMulResidual_iff := private_decl% (le_sSup_mul_right_le_iff hr)
-  rightMulResidual a b := sSup {c | a * c ≤ b}
-  le_rightMulResidual_iff := private_decl% (le_sSup_mul_left_le_iff hl)
+-- @[to_additive]
+-- lemma iSup_rightMulResidual {a : α} {f : ι → α} : (⨆ i, f i) ⇨ᵣ a = ⨅ i, f i ⇨ᵣ a :=
+--   eq_of_forall_le_iff <| by simp [le_rightMulResidual_iff, iSup_mul]
 
-end HasMulResidual
+-- omit [HasMulResidual α] in
+-- @[to_additive]
+-- private lemma le_sSup_mul_right_le_iff {a b c : α}
+--   (hdist : ∀ (a : α) (s : Set α), sSup s * a = ⨆ b ∈ s, b * a) :
+--   a ≤ sSup {d | d * b ≤ c} ↔ a * b ≤ c := by
+--   refine ⟨fun h ↦ ?_, (le_sSup ·)⟩
+--   trans sSup {d | d * b ≤ c} * b
+--   · rw [← sup_of_le_right h, ← sSup_pair, hdist, ← sSup_image]
+--     simp
+--   · simp [hdist]
 
-/-- An additive quantale is an additive semigroup distributing over a complete lattice. -/
-@[deprecated "use `HasAddResidual` via `HasAddResidual.ofSSupDistrib` instead"
-  (since := "2026-11-29")]
-class IsAddQuantale (α : Type*) [AddSemigroup α] [CompleteLattice α] where
-  /-- Addition is distributive over join in a quantale -/
-  protected add_sSup_distrib (x : α) (s : Set α) : x + sSup s = ⨆ y ∈ s, x + y
-  /-- Addition is distributive over join in a quantale -/
-  protected sSup_add_distrib (s : Set α) (y : α) : sSup s + y = ⨆ x ∈ s, x + y
+-- omit [HasMulResidual α] in
+-- @[to_additive]
+-- private lemma le_sSup_mul_left_le_iff {a b c : α}
+--   (hdist : ∀ (a : α) (s : Set α), a * sSup s = ⨆ b ∈ s, a * b) :
+--   a ≤ sSup {d | b * d ≤ c} ↔ b * a ≤ c := by
+--   refine ⟨fun h ↦ ?_, (le_sSup ·)⟩
+--   trans b * sSup {d | b * d ≤ c}
+--   · rw [← sup_of_le_right h, ← sSup_pair, hdist, ← sSup_image]
+--     simp
+--   · simp [hdist]
 
-/-- A quantale is a semigroup distributing over a complete lattice. -/
-@[to_additive (attr := deprecated "use `HasMulResidual` via `HasMulResidual.ofSSupDistrib` instead"
-  (since := "2026-11-29"))]
-class IsQuantale (α : Type*) [Semigroup α] [CompleteLattice α] where
-  /-- Multiplication is distributive over join in a quantale -/
-  protected mul_sSup_distrib (x : α) (s : Set α) : x * sSup s = ⨆ y ∈ s, x * y
-  /-- Multiplication is distributive over join in a quantale -/
-  protected sSup_mul_distrib (s : Set α) (y : α) : sSup s * y = ⨆ x ∈ s, x * y
+-- @[to_additive]
+-- lemma leftMulResidual_eq_sSup {a b : α} : a ⇨ₗ b = sSup {c | c * a ≤ b} := by
+--   apply eq_of_forall_le_iff
+--   grind [le_leftMulResidual_iff, le_sSup_mul_right_le_iff, sSup_mul]
 
-variable {α ι : Type*} [Semigroup α] [CompleteLattice α] [HasMulResidual α]
-variable {x y z : α} {s : Set α} {f : ι → α}
+-- @[to_additive]
+-- lemma rightMulResidual_eq_sSup {a b : α} : a ⇨ᵣ b = sSup {c | a * c ≤ b} := by
+--   apply eq_of_forall_le_iff
+--   grind [le_rightMulResidual_iff, le_sSup_mul_left_le_iff, mul_sSup]
 
-@[to_additive (attr := deprecated HasMulResidual.mul_sSup +typeChanged (since := "2026-11-29"))]
-theorem mul_sSup_distrib : x * sSup s = ⨆ y ∈ s, x * y := HasMulResidual.mul_sSup
+-- /-- Construct multiplicative residuals on a complete lattice equipped with a multiplication
+-- distributing over `sSup`. -/
+-- @[to_additive (attr := implicit_reducible) /-- Construct additive residuals on a complete lattice
+-- equipped with an addition distributing over `sSup`. -/]
+-- protected def ofSSupDistrib {α : Type*} [Mul α] [CompleteLattice α]
+--     (hl : ∀ (a : α) (s : Set α), a * sSup s = ⨆ b ∈ s, a * b)
+--     (hr : ∀ (a : α) (s : Set α), sSup s * a = ⨆ b ∈ s, b * a) : HasMulResidual α where
+--   leftMulResidual a b := sSup {c | c * a ≤ b}
+--   le_leftMulResidual_iff := private_decl% (le_sSup_mul_right_le_iff hr)
+--   rightMulResidual a b := sSup {c | a * c ≤ b}
+--   le_rightMulResidual_iff := private_decl% (le_sSup_mul_left_le_iff hl)
 
-@[to_additive (attr := deprecated HasMulResidual.sSup_mul +typeChanged (since := "2026-11-29"))]
-theorem sSup_mul_distrib : sSup s * x = ⨆ y ∈ s, y * x := HasMulResidual.sSup_mul
+-- end HasMulResidual
 
-namespace Quantale
+-- /-- An additive quantale is an additive semigroup distributing over a complete lattice. -/
+-- @[deprecated "use `HasAddResidual` via `HasAddResidual.ofSSupDistrib` instead"
+--   (since := "2026-11-29")]
+-- class IsAddQuantale (α : Type*) [AddSemigroup α] [CompleteLattice α] where
+--   /-- Addition is distributive over join in a quantale -/
+--   protected add_sSup_distrib (x : α) (s : Set α) : x + sSup s = ⨆ y ∈ s, x + y
+--   /-- Addition is distributive over join in a quantale -/
+--   protected sSup_add_distrib (s : Set α) (y : α) : sSup s + y = ⨆ x ∈ s, x + y
 
-open HasMulResidual
+-- /-- A quantale is a semigroup distributing over a complete lattice. -/
+-- @[to_additive (attr := deprecated "use `HasMulResidual` via `HasMulResidual.ofSSupDistrib` instead"
+--   (since := "2026-11-29"))]
+-- class IsQuantale (α : Type*) [Semigroup α] [CompleteLattice α] where
+--   /-- Multiplication is distributive over join in a quantale -/
+--   protected mul_sSup_distrib (x : α) (s : Set α) : x * sSup s = ⨆ y ∈ s, x * y
+--   /-- Multiplication is distributive over join in a quantale -/
+--   protected sSup_mul_distrib (s : Set α) (y : α) : sSup s * y = ⨆ x ∈ s, x * y
 
-/-- Left- and right-residuation operators on a quantale are similar to the Heyting
-operator on complete lattices, but for a non-commutative logic.
-I.e. `x ≤ y ⇨ₗ z ↔ x * y ≤ z` or alternatively `x ⇨ₗ y = sSup { z | z * x ≤ y }`. -/
-@[to_additive
-(attr := deprecated leftMulResidual +typeChanged (since := "2026-11-29"))
-/-- Left- and right- residuation operators on an additive quantale are similar
-to the Heyting operator on complete lattices, but for a non-commutative logic.
-I.e. `x ≤ y ⇨ₗ z ↔ x + y ≤ z` or alternatively `x ⇨ₗ y = sSup { z | z + x ≤ y }`. -/]
-def leftMulResiduation (x y : α) := leftMulResidual x y
+-- variable {α ι : Type*} [Semigroup α] [CompleteLattice α] [HasMulResidual α]
+-- variable {x y z : α} {s : Set α} {f : ι → α}
 
-/-- Left- and right- residuation operators on a quantale are similar to the Heyting
-operator on complete lattices, but for a non-commutative logic.
-I.e. `x ≤ y ⇨ᵣ z ↔ y * x ≤ z` or alternatively `x ⇨ₗ y = sSup { z | x * z ≤ y }`. -/
-@[to_additive
-(attr := deprecated rightMulResidual +typeChanged (since := "2026-11-29"))
-/-- Left- and right- residuation operators on an additive quantale are similar
-to the Heyting operator on complete lattices, but for a non-commutative logic.
-I.e. `x ≤ y ⇨ᵣ z ↔ y + x ≤ z` or alternatively `x ⇨ₗ y = sSup { z | x + z ≤ y }`." -/]
-def rightMulResiduation (x y : α) := rightMulResidual x y
+-- @[to_additive (attr := deprecated HasMulResidual.mul_sSup +typeChanged (since := "2026-11-29"))]
+-- theorem mul_sSup_distrib : x * sSup s = ⨆ y ∈ s, x * y := HasMulResidual.mul_sSup
 
-@[to_additive (attr := deprecated mul_iSup +typeChanged (since := "2026-11-29"))]
-theorem mul_iSup_distrib : x * ⨆ i, f i = ⨆ i, x * f i := mul_iSup
+-- @[to_additive (attr := deprecated HasMulResidual.sSup_mul +typeChanged (since := "2026-11-29"))]
+-- theorem sSup_mul_distrib : sSup s * x = ⨆ y ∈ s, y * x := HasMulResidual.sSup_mul
 
-@[to_additive (attr := deprecated iSup_mul +typeChanged (since := "2026-11-29"))]
-theorem iSup_mul_distrib : (⨆ i, f i) * x = ⨆ i, f i * x := iSup_mul
+-- namespace Quantale
 
-@[to_additive (attr := deprecated mul_sup +typeChanged (since := "2026-11-29"))]
-theorem mul_sup_distrib : x * (y ⊔ z) = (x * y) ⊔ (x * z) := mul_sup
+-- open HasMulResidual
 
-@[to_additive (attr := deprecated sup_mul +typeChanged (since := "2026-11-29"))]
-theorem sup_mul_distrib : (x ⊔ y) * z = (x * z) ⊔ (y * z) := sup_mul
+-- /-- Left- and right-residuation operators on a quantale are similar to the Heyting
+-- operator on complete lattices, but for a non-commutative logic.
+-- I.e. `x ≤ y ⇨ₗ z ↔ x * y ≤ z` or alternatively `x ⇨ₗ y = sSup { z | z * x ≤ y }`. -/
+-- @[to_additive
+-- (attr := deprecated leftMulResidual +typeChanged (since := "2026-11-29"))
+-- /-- Left- and right- residuation operators on an additive quantale are similar
+-- to the Heyting operator on complete lattices, but for a non-commutative logic.
+-- I.e. `x ≤ y ⇨ₗ z ↔ x + y ≤ z` or alternatively `x ⇨ₗ y = sSup { z | z + x ≤ y }`. -/]
+-- def leftMulResiduation (x y : α) := leftMulResidual x y
 
-@[to_additive (attr := deprecated le_leftMulResidual_iff +typeChanged (since := "2026-11-29"))]
-theorem leftMulResiduation_le_iff_mul_le : x ≤ y ⇨ₗ z ↔ x * y ≤ z := le_leftMulResidual_iff
+-- /-- Left- and right- residuation operators on a quantale are similar to the Heyting
+-- operator on complete lattices, but for a non-commutative logic.
+-- I.e. `x ≤ y ⇨ᵣ z ↔ y * x ≤ z` or alternatively `x ⇨ₗ y = sSup { z | x * z ≤ y }`. -/
+-- @[to_additive
+-- (attr := deprecated rightMulResidual +typeChanged (since := "2026-11-29"))
+-- /-- Left- and right- residuation operators on an additive quantale are similar
+-- to the Heyting operator on complete lattices, but for a non-commutative logic.
+-- I.e. `x ≤ y ⇨ᵣ z ↔ y + x ≤ z` or alternatively `x ⇨ₗ y = sSup { z | x + z ≤ y }`." -/]
+-- def rightMulResiduation (x y : α) := rightMulResidual x y
 
-@[to_additive (attr := deprecated le_rightMulResidual_iff +typeChanged (since := "2026-11-29"))]
-theorem rightMulResiduation_le_iff_mul_le : x ≤ y ⇨ᵣ z ↔ y * x ≤ z := le_rightMulResidual_iff
+-- @[to_additive (attr := deprecated mul_iSup +typeChanged (since := "2026-11-29"))]
+-- theorem mul_iSup_distrib : x * ⨆ i, f i = ⨆ i, x * f i := mul_iSup
 
-section Zero
+-- @[to_additive (attr := deprecated iSup_mul +typeChanged (since := "2026-11-29"))]
+-- theorem iSup_mul_distrib : (⨆ i, f i) * x = ⨆ i, f i * x := iSup_mul
 
-@[to_additive (attr := deprecated HasMulResidual.bot_mul +typeChanged (since := "2026-11-29"))]
-theorem bot_mul : ⊥ * x = ⊥ := HasMulResidual.bot_mul
+-- @[to_additive (attr := deprecated mul_sup +typeChanged (since := "2026-11-29"))]
+-- theorem mul_sup_distrib : x * (y ⊔ z) = (x * y) ⊔ (x * z) := mul_sup
 
-@[to_additive (attr := deprecated HasMulResidual.mul_bot +typeChanged (since := "2026-11-29"))]
-theorem mul_bot : x * ⊥ = ⊥ := HasMulResidual.mul_bot
-end Zero
+-- @[to_additive (attr := deprecated sup_mul +typeChanged (since := "2026-11-29"))]
+-- theorem sup_mul_distrib : (x ⊔ y) * z = (x * z) ⊔ (y * z) := sup_mul
 
-end Quantale
+-- @[to_additive (attr := deprecated le_leftMulResidual_iff +typeChanged (since := "2026-11-29"))]
+-- theorem leftMulResiduation_le_iff_mul_le : x ≤ y ⇨ₗ z ↔ x * y ≤ z := le_leftMulResidual_iff
+
+-- @[to_additive (attr := deprecated le_rightMulResidual_iff +typeChanged (since := "2026-11-29"))]
+-- theorem rightMulResiduation_le_iff_mul_le : x ≤ y ⇨ᵣ z ↔ y * x ≤ z := le_rightMulResidual_iff
+
+-- section Zero
+
+-- @[to_additive (attr := deprecated HasMulResidual.bot_mul +typeChanged (since := "2026-11-29"))]
+-- theorem bot_mul : ⊥ * x = ⊥ := HasMulResidual.bot_mul
+
+-- @[to_additive (attr := deprecated HasMulResidual.mul_bot +typeChanged (since := "2026-11-29"))]
+-- theorem mul_bot : x * ⊥ = ⊥ := HasMulResidual.mul_bot
+-- end Zero
+
+-- end Quantale
