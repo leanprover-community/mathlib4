@@ -88,7 +88,7 @@ theorem extendSubmatrix_apply_congr_left {X Y : Matrix o p α} {i : o} (h : X i 
 
 variable {eₙ eₘ A} in
 theorem extendSubmatrix_apply_congr_right {X Y : Matrix o p α} {j : p}
-    (h : ∀ i, X i j = Y i j) (i : o) :
+    (h : X.col j = Y.col j) (i : o) :
     extendSubmatrix eₙ eₘ A X i j = extendSubmatrix eₙ eₘ A Y i j :=
   extendSubmatrix_apply_congr (h i)
 
