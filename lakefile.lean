@@ -79,13 +79,13 @@ package mathlib where
 
 /--
 The files outside the Lean sources whose content goes into Mathlib build outputs (for example
-through `include_str`): the `embedded` paths of `non-lean-inputs.json`. Lake adds `needs` to all
+through `include_str`): the `embedded` paths of `external-inputs.json`. Lake adds `needs` to all
 modules of a library, so every Mathlib module needs these files, not only the modules that read
-them. Lake rebuilds Mathlib when one of them changes. `Cache.KeyInputs.nonLeanInputsFile` explains
-why the cache key does the same.
+them. Lake rebuilds Mathlib when one of them changes. `Cache.KeyInputs.externalInputsFile`
+explains why the cache key does the same.
 -/
 target embeddedInputs pkg : Unit := do
-  let listFile := pkg.dir / "non-lean-inputs.json"
+  let listFile := pkg.dir / "external-inputs.json"
   let json ← IO.ofExcept <| Lean.Json.parse (← IO.FS.readFile listFile)
   let paths ← IO.ofExcept <| json.getObjValAs? (Array String) "embedded"
   let jobs ← paths.mapM fun (path : String) => do

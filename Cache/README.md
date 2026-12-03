@@ -141,7 +141,7 @@ Each Lean file's cache is identified by a hash computed from:
    - `lakefile.lean` content
    - `lean-toolchain` content
    - `lake-manifest.json` content
-   - The content of the `embedded` paths in `non-lean-inputs.json` (see
+   - The content of the `embedded` paths in `external-inputs.json` (see
      [Embedded files](#embedded-files))
    - The Lean compiler's git hash
    - A generation counter (bumped to invalidate all caches)
@@ -157,7 +157,7 @@ This ensures that any change to toolchain, dependencies, or source files produce
 
 ### Embedded files
 
-The `embedded` field of `non-lean-inputs.json` lists the files outside the Lean sources whose
+The `embedded` field of `external-inputs.json` lists the files outside the Lean sources whose
 content goes into build outputs, for example through `include_str`. Each path names a file,
 relative to the repository root. The content of these files goes into the root hash.
 `lakefile.lean` reads the same list, so Lake also rebuilds Mathlib when one of these files

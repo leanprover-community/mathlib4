@@ -71,10 +71,10 @@ def isPartOfMathlibCache (mod : Name) : Bool := #[
   `Hammer].contains mod.getRoot
 
 /--
-The file that lists the non-Lean inputs of Mathlib modules, relative to the Mathlib source
-directory. Its `embedded` field lists the files whose content goes into build outputs (for
-example through `include_str`). Each path names a file and uses `/` on every platform.
-The files must be UTF-8 text.
+The file that lists the external inputs of Mathlib modules (files outside the Lean sources),
+relative to the Mathlib source directory. Its `embedded` field lists the files whose content goes
+into build outputs (for example through `include_str`). Each path names a file and uses `/` on
+every platform. The files must be UTF-8 text.
 
 The content of the `embedded` files goes into the root hash. `lakefile.lean` reads the same
 file, so that Lake rebuilds Mathlib when one of these files changes.
@@ -85,6 +85,6 @@ gives the cache key the same dependencies, so the `.trace` file in each cached m
 the trace that Lake computes. These files change rarely, so a full rebuild after a change costs
 little.
 -/
-def nonLeanInputsFile : FilePath := "non-lean-inputs.json"
+def externalInputsFile : FilePath := "external-inputs.json"
 
 end Cache.KeyInputs

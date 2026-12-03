@@ -86,26 +86,26 @@ def hashFileContents (contents : String) : UInt64 :=
   -- revert potential file transformation by git's `autocrlf`
   hash contents.crlfToLf
 
-/-- The `embedded` paths in the content of `nonLeanInputsFile`. -/
+/-- The `embedded` paths in the content of `externalInputsFile`. -/
 def parseEmbeddedPaths (contents : String) : Except String (Array String) := do
   (← Json.parse contents).getObjValAs? (Array String) "embedded"
 
-/-- Hashes the `embedded` path `path` of `nonLeanInputsFile` and the content of its file. -/
+/-- Hashes the `embedded` path `path` of `externalInputsFile` and the content of its file. -/
 def hashEmbeddedFile (mathlibDepPath : FilePath) (path : String) : IO UInt64 := do
   let file := mathlibDepPath / path
   unless (← file.pathExists) && !(← file.isDir) do
-    throw <| IO.userError s!"{mathlibDepPath / nonLeanInputsFile}: `{path}` is not a file."
+    throw <| IO.userError s!"{mathlibDepPath / externalInputsFile}: `{path}` is not a file."
   return hash (path, hashFileContents (← IO.FS.readFile file))
 
 /--
 Computes the root hash, which mixes `rootHashGeneration`, the hashes of the content of
-`rootFiles` and the hashes of the `embedded` paths of `nonLeanInputsFile`.
+`rootFiles` and the hashes of the `embedded` paths of `externalInputsFile`.
 -/
 public def getRootHash : CacheM UInt64 := do
   let mathlibDepPath := (← read).mathlibDepPath
   let hashes ← rootFiles.mapM fun path =>
     hashFileContents <$> IO.FS.readFile (mathlibDepPath / path)
-  let listFile := mathlibDepPath / nonLeanInputsFile
+  let listFile := mathlibDepPath / externalInputsFile
   let embedded ← match parseEmbeddedPaths (← IO.FS.readFile listFile) with
     | .ok paths => pure paths
     | .error e => throw <| IO.userError s!"{listFile}: {e}"

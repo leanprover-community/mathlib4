@@ -617,7 +617,7 @@ def test_readLocations : IO Unit := do
     scopeOverride.set savedScope
     IO.FS.removeDirAll dir
 
-/-- The root hash follows the content of the `embedded` paths of `non-lean-inputs.json`. -/
+/-- The root hash follows the content of the `embedded` paths of `external-inputs.json`. -/
 def test_rootHash_embeddedInputs : IO Unit := do
   IO.println "root hash and embedded inputs:"
   let dir ← IO.FS.createTempDir
@@ -628,7 +628,7 @@ def test_rootHash_embeddedInputs : IO Unit := do
     let ctx : Cache.IO.CacheM.Context := { mathlibDepPath := dir, srcSearchPath := [] }
     let rootHash : IO UInt64 := ReaderT.run Cache.Hashing.getRootHash ctx
     let writeList (paths : String) : IO Unit :=
-      write Cache.KeyInputs.nonLeanInputsFile s!"\{\"embedded\": [{paths}]}"
+      write Cache.KeyInputs.externalInputsFile s!"\{\"embedded\": [{paths}]}"
     write "lakefile.lean" "lakefile"
     write "lean-toolchain" "toolchain"
     write "lake-manifest.json" "manifest"
