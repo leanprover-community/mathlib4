@@ -613,7 +613,7 @@ theorem eq_left_or_eq_right_or_apply_eq (h : f.IsSwapOf x y) (z) : z = x ∨ z =
   rw [← or_assoc, or_iff_not_imp_left, not_or, and_imp]
   exact h.apply_of_ne_of_ne
 
-theorem comm : f.IsSwapOf x y ↔ f.IsSwapOf y x := ⟨IsSwapOf.symm, IsSwapOf.symm⟩
+theorem _root_.isSwapOf_comm : f.IsSwapOf x y ↔ f.IsSwapOf y x := ⟨IsSwapOf.symm, IsSwapOf.symm⟩
 
 instance {f : Perm α} : Std.Symm f.IsSwapOf := ⟨@IsSwapOf.symm α f⟩
 
@@ -641,6 +641,12 @@ theorem apply_ne_self_iff (h : f.IsSwapOf x y) {z : α} : f z ≠ z ↔ z = x �
 theorem apply_eq (h : f.IsSwapOf x y) {z w : α} : f z = w ↔
     (z = x ∧ w = y) ∨ (z = y ∧ w = x) ∨
     (z ≠ x ∧ z ≠ y ∧ z = w) := by grind
+
+theorem isSwapOf_apply {z : α} (h : f.IsSwapOf x y) (hz : f z ≠ z) : f.IsSwapOf z (f z) := by
+  rw [h.apply_ne_self_iff] at hz
+  rcases hz with rfl | rfl
+  · rwa [h.apply_left]
+  · rwa [h.apply_right, isSwapOf_comm]
 
 theorem apply_apply (h : f.IsSwapOf x y) {z : α} : f (f z) = z := by
   rcases h.eq_left_or_eq_right_or_apply_eq z with (rfl | rfl | hz)
@@ -716,9 +722,21 @@ theorem mul_mul {z : α} (hf : f.IsSwapOf x y) (hg : g.IsSwapOf y z) (hxz : x �
   (hf.conj g).symm.congr (congrArg _ hg.inv_eq) hg.apply_left (hg.apply_of_ne_of_ne hf.ne hxz)
 
 theorem commute_iff {c d : α} (hf : f.IsSwapOf x y) (hg : g.IsSwapOf c d) :
-    Commute f g ↔ x ≠ c ∧ x ≠ d ∧ y ≠ c ∧ y ≠ d ∨ x = c ∧ y = d ∨ x = d ∧ y = c := by
-  rw [commute_iff_eq, ← mul_inv_eq_iff_eq_mul]
-  grind [hg.conj f]
+    Commute f g ↔ x ≠ c ∧ x ≠ d ∧ y ≠ c ∧ y ≠ d ∨ f = g := by
+  rw [commute_iff_eq, ← mul_inv_eq_iff_eq_mul, (hg.conj f).eq_iff hg, hf.eq_iff hg]
+  grind
+
+/-- The product of two swaps is never a swap. -/
+theorem not_isSwapOf_mul {a b c d : α} (hf : f.IsSwapOf x y) (hg : g.IsSwapOf c d) :
+    ¬ (f * g).IsSwapOf a b := fun h => by
+  have hc : Commute f g := by
+    rw [commute_iff_eq, ← h.inv_eq, mul_inv_rev, hf.inv_eq, hg.inv_eq]
+  rcases (hf.commute_iff hg).1 hc with ⟨hxc, hxd, -, hyd⟩ | hfg
+  · have : (f * g) x = y := by rw [mul_apply, hg.apply_of_ne_of_ne hxc hxd, hf.apply_left]
+    have : (f * g) c = d := by
+      rw [mul_apply, hg.apply_left, hf.apply_of_ne_of_ne (Ne.symm hxd) (Ne.symm hyd)]
+    grind
+  · exact h.ne_one (hfg ▸ hf.pow_two_eq_one)
 
 theorem ofSubtype_coe {p : α → Prop} [DecidablePred p] {x y : Subtype p}
     {f : Perm (Subtype p)} (h : f.IsSwapOf x y) : f.ofSubtype.IsSwapOf ↑x ↑y :=
@@ -839,6 +857,10 @@ theorem inv (h : f.IsSwap) : f⁻¹.IsSwap := h.inv_eq ▸ h
 
 theorem conj (σ : Perm α) (h : f.IsSwap) : (σ * f * σ⁻¹).IsSwap :=
   let ⟨_, _, h⟩ := h; (h.conj σ).isSwap
+
+/-- The product of two swaps is never a swap. -/
+theorem not_isSwap_mul {g : Perm α} (hf : f.IsSwap) (hg : g.IsSwap) : ¬ (f * g).IsSwap :=
+  fun ⟨_, _, h⟩ => let ⟨_, _, hf⟩ := hf; let ⟨_, _, hg⟩ := hg; hf.not_isSwapOf_mul hg h
 
 theorem ofSubtype {p : α → Prop} [DecidablePred p] {f : Perm (Subtype p)}
     (h : f.IsSwap) : f.ofSubtype.IsSwap :=
