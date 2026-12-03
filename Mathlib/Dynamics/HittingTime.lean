@@ -302,10 +302,9 @@ lemma hittingBtwn_end_monotone [ConditionallyCompleteLinearOrder ι]
 lemma hittingBtwn_eq_hittingBtwn_of_exists [ConditionallyCompleteLinearOrder ι] {t₂ : ι}
     (h : t₁ ≤ t₂) (hvisit : ∃ t ∈ Icc t₀ t₁, f t ∈ A) :
     hittingBtwn f A t₀ t₁ = hittingBtwn f A t₀ t₂ := by
-  refine le_antisymm (hittingBtwn_end_monotone f A t₀ h) ?_
+  apply le_antisymm (hittingBtwn_end_monotone f A t₀ h)
   rw [hittingBtwn_eq_sInf_of_exists hvisit]
-  refine le_csInf hvisit ?_
-  rintro s ⟨⟨hs, _⟩, hA⟩
+  refine le_csInf hvisit fun s ⟨⟨hs, _⟩, hA⟩ ↦ ?_
   exact hittingBtwn_le_of_mem' hs hA
 
 lemma hittingBtwn_start_monotone [ConditionallyCompleteLattice ι] (f : ι → E) (A : Set E) (t₁ : ι) :
