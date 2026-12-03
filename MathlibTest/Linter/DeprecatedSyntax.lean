@@ -178,6 +178,23 @@ example : 1 + 1 = 2 := by decide (config := { native := true, kernel := false })
 
 set_option linter.style.native false
 
+set_option linter.style.includeStr true
+/--
+warning: Using `include_str` is not allowed in mathlib.
+
+Note: The Mathlib cache and Lake track only the Lean sources of a module. After a change to the file that `include_str` reads, `lake exe cache get` gives the old build outputs of the module, and `lake build` does not rebuild it.
+
+Hint: Define the content of the file as a string literal in a Lean file, as in `Mathlib/Tactic/Widget/Penrose`.
+
+Note: This linter can be disabled with `set_option linter.style.includeStr false`
+-/
+#guard_msgs in
+def includeStrTest : String := include_str "DeprecatedSyntax.lean"
+
+set_option linter.style.includeStr false in
+-- This is quiet because `linter.style.includeStr` is false.
+def includeStrQuiet : String := include_str "DeprecatedSyntax.lean"
+
 set_option linter.style.maxHeartbeats true
 /--
 warning: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
