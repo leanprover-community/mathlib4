@@ -305,6 +305,8 @@ example (a b c d : ℝ) : a + -b + -c + -d = 0 := by
 
 section ClosedNatTerms
 
+/-- `4294967296 = 2 ^ 32` exceeds a 32-bit unsigned integer, so the kernel's `reduce_nat`
+immediately rejects `Nat.pow` instead of hanging if an instance mismatch forces evaluation. -/
 private def big : ℕ := 2 ^ 4294967296
 private def big₂ : ℕ := 3 ^ 4294967296
 
