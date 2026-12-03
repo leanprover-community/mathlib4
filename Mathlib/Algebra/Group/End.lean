@@ -606,7 +606,7 @@ theorem congr {f' x' y'} (h : f.IsSwapOf x y) (hf : f = f') (hx : x = x') (hy : 
 theorem apply_of_apply_ne_of_apply_ne (h : f.IsSwapOf x y) {z : α} :
     f z ≠ x → f z ≠ y → f z = z := (f.injective <| h.apply_of_ne_of_ne · ·)
 
-@[grind =>] protected theorem symm (h : f.IsSwapOf x y) : f.IsSwapOf y x :=
+protected theorem symm (h : f.IsSwapOf x y) : f.IsSwapOf y x :=
   ⟨h.ne.symm, h.apply_right, h.apply_left, flip h.apply_of_ne_of_ne⟩
 
 theorem eq_left_or_eq_right_or_apply_eq (h : f.IsSwapOf x y) (z) : z = x ∨ z = y ∨ f z = z := by
@@ -642,7 +642,7 @@ theorem apply_eq (h : f.IsSwapOf x y) {z w : α} : f z = w ↔
     (z = x ∧ w = y) ∨ (z = y ∧ w = x) ∨
     (z ≠ x ∧ z ≠ y ∧ z = w) := by grind
 
-@[simp] theorem apply_apply (h : f.IsSwapOf x y) {z : α} : f (f z) = z := by
+theorem apply_apply (h : f.IsSwapOf x y) {z : α} : f (f z) = z := by
   rcases h.eq_left_or_eq_right_or_apply_eq z with (rfl | rfl | hz)
   · rw [h.apply_left, h.apply_right]
   · rw [h.apply_right, h.apply_left]
@@ -661,18 +661,20 @@ theorem inv (h : f.IsSwapOf x y) : f⁻¹.IsSwapOf x y := h.inv_eq ▸ h
 @[grind →] theorem ne_one (h : f.IsSwapOf x y) : f ≠ 1 := by
   rintro rfl; exact h.ne (by simpa using h.apply_left)
 
-@[grind →]
 theorem mul_apply_self (hf : f.IsSwapOf x (g x)) : (f * g) x = x := hf.apply_right
 
-@[grind →]
+grind_pattern mul_apply_self => (f * g) x, f.IsSwapOf x (g x)
+
 theorem mul_apply_of_apply_eq (hf : f.IsSwapOf x (g x)) {z : α} (hz : g z = x) :
     (f * g) z = g x := hz ▸ hf.apply_left
 
-@[grind →]
+grind_pattern mul_apply_of_apply_eq => (f * g) z, f.IsSwapOf x (g x)
+
 theorem mul_apply_of_ne (hf : f.IsSwapOf x (g x)) {z : α} (h1 : g z ≠ x) (h2 : z ≠ x) :
     (f * g) z = g z := hf.apply_of_ne_of_ne h1 (g.injective.ne h2)
 
-@[grind →]
+grind_pattern mul_apply_of_ne => (f * g) z, f.IsSwapOf x (g x)
+
 theorem eq_iff {c d : α} (hf : f.IsSwapOf x y) (hg : g.IsSwapOf c d) :
     f = g ↔ x = c ∧ y = d ∨ x = d ∧ y = c := by grind
 
@@ -707,14 +709,12 @@ theorem of_map {β : Type*} {ι : α → β} (hι : ι.Injective) {g : Perm β}
     fun hzx hzy => hι <| by rw [← hg, h.apply_of_ne_of_ne (hι.ne hzx) (hι.ne hzy)]⟩
 
 theorem conj (σ : Perm α) (h : g.IsSwapOf x y) :
-    (σ * g * σ⁻¹).IsSwapOf (σ x) (σ y) :=
-  h.map_of_equiv (by simp)
+    (σ * g * σ⁻¹).IsSwapOf (σ x) (σ y) := h.map_of_equiv (by simp)
 
 theorem mul_mul {z : α} (hf : f.IsSwapOf x y) (hg : g.IsSwapOf y z) (hxz : x ≠ z) :
     (g * f * g).IsSwapOf z x :=
   (hf.conj g).symm.congr (congrArg _ hg.inv_eq) hg.apply_left (hg.apply_of_ne_of_ne hf.ne hxz)
 
-@[grind =>]
 theorem commute_iff {c d : α} (hf : f.IsSwapOf x y) (hg : g.IsSwapOf c d) :
     Commute f g ↔ x ≠ c ∧ x ≠ d ∧ y ≠ c ∧ y ≠ d ∨ x = c ∧ y = d ∨ x = d ∧ y = c := by
   rw [commute_iff_eq, ← mul_inv_eq_iff_eq_mul]
