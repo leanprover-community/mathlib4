@@ -226,40 +226,23 @@ theorem commProb_le_index_center :
 /-- A finite group with commuting probability greater than `5 / 8` is commutative. -/
 theorem isMulCommutative_of_five_eighths_lt_commProb (h : 5 / 8 < commProb G) :
     IsMulCommutative G := by
-  classical
-  have := Fintype.ofFinite G
   by_contra hG
   -- `G ⧸ center G` is not cyclic, so `center G` has index at least `4`.
-  have hZ : 4 * Nat.card (center G) ≤ Nat.card G := by
-    rw [← (center G).card_mul_index, mul_comm]
-    refine Nat.mul_le_mul_left _ (not_lt.mp fun hi ↦ hG ?_)
+  have hi : 4 ≤ (center G).index := not_lt.mp fun hi ↦ hG <| by
     suffices IsCyclic (G ⧸ center G) from isMulCommutative_of_isCyclic_quotient_center_self G
     have := (center G).index_pos
     interval_cases hZ : (center G).index
     · exact isCyclic_of_card_dvd_prime (p := 2) (by rw [← index_eq_card, hZ]; exact one_dvd 2)
     · exact isCyclic_of_card_dvd_prime (p := 2) (by rw [← index_eq_card, hZ])
     · exact isCyclic_of_card_dvd_prime (p := 3) (by rw [← index_eq_card, hZ])
-  -- Index of each centralizer is `= 1` for central elements, and `≥ 2` otherwise.
-  have hC (g : G) :
-      2 * Nat.card (centralizer {g}) ≤ Nat.card G + if g ∈ center G then Nat.card G else 0 := by
-    split_ifs with hg
-    · rw [centralizer_eq_top_iff_subset.mpr (Set.singleton_subset_iff.mpr hg), card_top]
-      omega
-    · rw [← (centralizer {g}).card_mul_index, mul_comm, add_zero]
-      exact Nat.mul_le_mul_left _ (one_lt_index_of_ne_top fun h ↦
-        hg (centralizer_eq_top_iff_subset.mp h (Set.mem_singleton g)))
-  have hsum : 2 * ∑ g : G, Nat.card (centralizer {g}) ≤
-      Nat.card G * Nat.card G + Nat.card G * Nat.card (center G) := by
-    rw [Finset.mul_sum]
-    refine (Finset.sum_le_sum fun g _ ↦ hC g).trans_eq ?_
-    simp [Finset.sum_add_distrib, Finset.sum_ite, Nat.card_eq_fintype_card, Fintype.card_subtype,
-      mul_comm]
-  have key : 8 * ∑ g : G, Nat.card (centralizer {g}) ≤ 5 * Nat.card G ^ 2 := by nlinarith
-  rw [commProb_eq_sum_card_centralizer,
-    lt_div_iff₀ (pow_pos (Nat.cast_pos.mpr Finite.card_pos) 2)] at h
-  have : ((8 * ∑ g : G, Nat.card (centralizer {g}) : ℕ) : ℚ) ≤ (5 * Nat.card G ^ 2 : ℕ) := by
-    exact_mod_cast key
-  push_cast at this h
+  have hp : 2 ≤ (Nat.card G).minFac := (Nat.minFac_prime (by
+    have := Nat.le_of_dvd Nat.card_pos (center G).index_dvd_card; omega)).two_le
+  refine h.not_ge (commProb_le_index_center.trans ?_)
+  have hi : (4 : ℚ) ≤ (center G).index := by exact_mod_cast hi
+  have hp : (2 : ℚ) ≤ (Nat.card G).minFac := by exact_mod_cast hp
+  rw [div_le_iff₀ (by positivity)]
+  have : ((Nat.card G).minFac - 1 : ℚ) / (center G).index ≤ ((Nat.card G).minFac - 1) / 4 :=
+    div_le_div_of_nonneg_left (by linarith) (by norm_num) hi
   linarith
 
 /-- A finite group is commutative if and only if its commuting probability is greater than
@@ -270,44 +253,18 @@ theorem five_eighths_lt_commProb_iff : 5 / 8 < commProb G ↔ IsMulCommutative G
 /-- A nontrivial finite group with trivial center has commuting probability at most `1 / 2`. -/
 theorem commProb_le_one_half_of_center_eq_bot [Nontrivial G] (hZ : center G = ⊥) :
     commProb G ≤ 1 / 2 := by
-  classical
-  have := Fintype.ofFinite G
-  have hn : 1 < Nat.card G := Finite.one_lt_card
-  have hp : 2 ≤ (Nat.card G).minFac := (Nat.minFac_prime hn.ne').two_le
-  -- Every nontrivial element has a centralizer of index at least `(Nat.card G).minFac`.
-  have hC (g : G) : (Nat.card G).minFac * Nat.card (centralizer {g}) ≤
-      Nat.card G + if g = 1 then (Nat.card G).minFac * Nat.card G - Nat.card G else 0 := by
-    split_ifs with hg
-    · rw [hg, centralizer_eq_top_iff_subset.mpr (by simp), card_top]
-      omega
-    · have : centralizer {g} ≠ ⊤ := fun h ↦
-        hg (mem_bot.mp (hZ ▸ centralizer_eq_top_iff_subset.mp h (Set.mem_singleton g)))
-      have hi := Nat.minFac_le_of_dvd (one_lt_index_of_ne_top this) (index_dvd_card _)
-      refine (Nat.mul_le_mul_right _ hi).trans_eq ?_
-      rw [mul_comm, card_mul_index, add_zero]
-  have hsum : (Nat.card G).minFac * ∑ g : G, Nat.card (centralizer {g}) ≤
-      Nat.card G * Nat.card G + ((Nat.card G).minFac * Nat.card G - Nat.card G) := by
-    rw [Finset.mul_sum]
-    refine (Finset.sum_le_sum fun g _ ↦ hC g).trans_eq ?_
-    simp [Finset.sum_add_distrib, Nat.card_eq_fintype_card]
-  -- The sum of the centralizer orders is `Nat.card G * Nat.card (ConjClasses G)`.
-  have hS : ∑ g : G, Nat.card (centralizer {g}) = Nat.card G * Nat.card (ConjClasses G) := by
-    have hG : (0 : ℚ) < Nat.card G := Nat.cast_pos.mpr Nat.card_pos
-    have h := (commProb_def' G).symm.trans (commProb_eq_sum_card_centralizer G)
-    rw [div_eq_div_iff hG.ne' (by positivity)] at h
-    have h : Nat.card (ConjClasses G) * Nat.card G ^ 2 =
-        (∑ g : G, Nat.card (centralizer {g})) * Nat.card G := by exact_mod_cast h
-    exact Nat.eq_of_mul_eq_mul_right Nat.card_pos (by rw [← h]; ring)
-  rw [hS] at hsum
+  have h := commProb_le_index_center (G := G)
+  rw [hZ, index_bot, commProb_def'] at h
   set n := Nat.card G
   set k := Nat.card (ConjClasses G)
   set p := n.minFac
+  have hn : 1 < n := Finite.one_lt_card
+  have hp : 2 ≤ p := (Nat.minFac_prime hn.ne').two_le
   have hk : p * k + 1 ≤ n + p := by
-    refine Nat.le_of_mul_le_mul_left ?_ (by omega : 0 < n)
-    have : n ≤ p * n := Nat.le_mul_of_pos_left n (by omega)
-    have e1 : n * (p * k + 1) = p * (n * k) + n := by ring
-    have e2 : n * (n + p) = n * n + p * n := by ring
-    omega
+    have hn : (0 : ℚ) < n := by positivity
+    have hp : (0 : ℚ) < p := by positivity
+    rw [div_le_div_iff₀ hn hp, add_mul, div_mul_cancel₀ _ hn.ne'] at h
+    exact_mod_cast (by linarith : (p * k + 1 : ℚ) ≤ n + p)
   rw [commProb_def', div_le_iff₀ (Nat.cast_pos.mpr (by omega))]
   by_contra! hlt
   have hlt : n < 2 * k := by exact_mod_cast (by linarith : (n : ℚ) < 2 * k)
