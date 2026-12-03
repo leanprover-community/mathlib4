@@ -820,6 +820,10 @@ theorem toSubmodule_bot : (⊥ : NonUnitalSubalgebra R A).toSubmodule = ⊥ := b
   ext
   simp only [mem_bot, NonUnitalSubalgebra.mem_toSubmodule, Submodule.mem_bot]
 
+-- This lemma isn't simp because `NonUnitalSubalgebra.toSubmodule` is reducible.
+theorem toSubmodule_eq_bot {S : NonUnitalSubalgebra R A} : S.toSubmodule = ⊥ ↔ S = ⊥ :=
+  NonUnitalSubalgebra.toSubmodule_injective.eq_iff' toSubmodule_bot
+
 @[simp, norm_cast]
 theorem coe_bot : ((⊥ : NonUnitalSubalgebra R A) : Set A) = {0} := by
   simp [Set.ext_iff, NonUnitalAlgebra.mem_bot]
@@ -962,7 +966,7 @@ instance _root_.NonUnitalAlgHom.subsingleton [Subsingleton (NonUnitalSubalgebra 
         Subsingleton.elim (⊤ : NonUnitalSubalgebra R A) ⊥ ▸ mem_top
       (mem_bot.mp this).symm ▸ (map_zero f).trans (map_zero g).symm⟩
 
-section SuprLift
+section iSupLift
 
 variable {ι : Sort*}
 
@@ -1057,7 +1061,7 @@ theorem iSupLift_of_mem {i : ι} (x : T) (hx : (x : A) ∈ K i) :
   dsimp [iSupLift]
   apply Set.iUnionLift_of_mem
 
-end SuprLift
+end iSupLift
 
 end NonAssoc
 

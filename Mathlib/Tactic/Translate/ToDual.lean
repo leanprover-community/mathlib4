@@ -300,6 +300,10 @@ def abbreviationDict : Std.HashMap String String := .ofList [
   ("leftColim", "RightLim"),
   ("rightColim", "LeftLim"),
   ("colimUnder", "LimUnder"),
+  ("convexOn", "ConcaveOn"),
+  ("concaveOn", "ConvexOn"),
+  ("quasiconvexOn", "QuasiconcaveOn"),
+  ("quasiconcaveOn", "QuasiconvexOn"),
 
   -- Revert translations if they should not happen in certain word combinations:
   ("neTop", "NeBot"),
