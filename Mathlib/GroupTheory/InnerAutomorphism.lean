@@ -58,7 +58,7 @@ theorem conj_mem_inner (g : G) : conj g ∈ inner G := ⟨g, rfl⟩
 /-- The inner automorphism group is normal in the full automorphism group. -/
 @[to_additive /-- The inner automorphism group is normal in the full automorphism group. -/]
 instance normal_inner : (inner G).Normal where
-  conj_mem _ := by rintro ⟨g, rfl⟩ h; simpa [conj_conj] using conj_mem_inner (h g)
+  conj_mem _ := fun ⟨g, hg⟩ h ↦ by simpa [← hg, conj_conj] using conj_mem_inner (h g)
 
 @[to_additive]
 theorem inner_eq_bot_iff : inner G = ⊥ ↔ IsMulCommutative G :=
