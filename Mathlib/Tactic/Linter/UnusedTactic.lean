@@ -240,6 +240,15 @@ partial def getTactics (ignoreTacticKinds : NameHashSet)
         args.forM (stop := last) (getTactics ignoreTacticKinds tactics convs)
         getTactics ignoreTacticKinds tactics convs args[last]
 
+/-- `getNames mctx` extracts the names of all the local declarations implied by the
+`MetavarContext` `mctx`. -/
+@[deprecated "This was only used for the `swap_var` special case, which is now deprecated."
+  (since := "2026-12-03")]
+def getNames (mctx : MetavarContext) : List Name :=
+  let lcts := mctx.decls.toList.map (MetavarDecl.lctx ∘ Prod.snd)
+  let locDecls := (lcts.map (PersistentArray.toList ∘ LocalContext.decls)).flatten.reduceOption
+  locDecls.map LocalDecl.userName
+
 /--
 For each `TacticInfo` in the info tree that corresponds to a tactic syntax:
 - If the tactic is used, erase it from the set of tactics.
