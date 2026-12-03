@@ -287,8 +287,7 @@ lemma hasSum_mahlerSeries (ha : Tendsto a atTop (𝓝 0)) :
 /-- Evaluation of a Mahler series is just the pointwise sum. -/
 lemma mahlerSeries_apply (ha : Tendsto a atTop (𝓝 0)) (x : ℤ_[p]) :
     mahlerSeries a x = ∑' n, mahler n x • a n := by
-  simp only [mahlerSeries, ← ContinuousMap.tsum_apply (hasSum_mahlerSeries ha).summable,
-    mahlerTerm_apply]
+  simp only [mahlerSeries, tsum_apply (hasSum_mahlerSeries ha).summable, mahlerTerm_apply]
 
 /--
 The value of a Mahler series at a natural number `n` is given by the finite sum of the first `m`

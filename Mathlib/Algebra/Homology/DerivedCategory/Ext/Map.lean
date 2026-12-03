@@ -37,7 +37,7 @@ where `F` is an exact functor between abelian categories.
 * `comp_mapExactFunctor`: compatibility with the composition of two exact functors
 
 * `mapExactFunctor_comp_mk₀_natTransApp`: compatibility with a natural
-transformation between two exact functors
+  transformation between two exact functors
 -/
 
 @[expose] public section
