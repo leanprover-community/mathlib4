@@ -38,6 +38,18 @@ public section
 
 variable {𝕜 E F : Type*}
 
+lemma Balanced.ofReal_norm_mem_iff [RCLike 𝕜] {s : Set 𝕜} (hs : Balanced 𝕜 s) {z : 𝕜} :
+    (‖z‖ : 𝕜) ∈ s ↔ z ∈ s := by
+  simpa using hs.smul_mem_iff (x := (1 : 𝕜)) (a := (‖z‖ : 𝕜)) (b := z) (by simp)
+
+lemma Balanced.preimage_ofReal_norm [RCLike 𝕜] {s : Set 𝕜} (hs : Balanced 𝕜 s) :
+    (fun z : 𝕜 ↦ (‖z‖ : 𝕜)) ⁻¹' s = s :=
+  Set.ext fun _ ↦ hs.ofReal_norm_mem_iff
+
+lemma Balanced.forall_ofReal_norm [RCLike 𝕜] {s : Set 𝕜} (hs : Balanced 𝕜 s)
+    {P : 𝕜 → Prop} (h : ∀ z ∈ s, P z) : ∀ z ∈ s, P ‖z‖ :=
+  fun _ hz ↦ h _ (hs.ofReal_norm_mem_iff.mpr hz)
+
 namespace LinearMap
 
 section NontriviallyNormedField
@@ -65,7 +77,6 @@ section LocallyConvex
 variable [Module ℝ E] [IsScalarTower ℝ 𝕜 E] [TopologicalSpace E] [IsTopologicalAddGroup E]
   [ContinuousSMul 𝕜 E] [LocallyConvexSpace ℝ E]
 
-open scoped ComplexConjugate in
 /-- The **Bipolar Theorem**: let `E` be a locally convex space over `𝕜` and
 `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜` a bilinear form such that the continuous linear functionals on `E` are
 exactly the maps `(B · y)` for `y : F`. Then the bipolar of a nonempty set `s : Set E` is its
@@ -77,32 +88,23 @@ theorem flip_polar_polar_of_range_flip (hB : range B.flip = range (topDualPairin
   have := hs.to_subtype
   refine subset_antisymm (fun x hx ↦ ?_) <| closedAbsConvexHull_min (subset_bipolar B s)
     (absConvex_polar _) <| LinearMap.isClosed_polar (fun y ↦ ?_) _
-  swap
+  · by_contra hx'
+    obtain ⟨f, u, hfu, hux⟩ := RCLike.geometric_hahn_banach_closed_point (𝕜 := 𝕜)
+      (convex_RCLike_iff_convex_real.mp absConvex_convexClosedHull.2)
+      isClosed_closedAbsConvexHull hx'
+    have hu : 0 < u := by
+      simpa using hfu 0 (absConvexHull_subset_closedAbsConvexHull zero_mem_absConvexHull)
+    obtain ⟨y, hy⟩ : topDualPairing 𝕜 E f ∈ range B.flip := hB ▸ mem_range_self _ f
+    have key (a : E) : ‖B a ((u : 𝕜)⁻¹ • y)‖ ≤ 1 ↔ ‖f a‖ ≤ u := by
+      simpa [abs_of_pos hu, inv_mul_le_one₀ hu] using congr(‖(u : 𝕜)⁻¹ * $hy a‖ ≤ 1)
+    have hfu' := (absConvex_convexClosedHull.1.image (f : E →ₗ[𝕜] 𝕜)).forall_ofReal_norm
+      (P := (RCLike.re · < u)) (by simpa using hfu)
+    have := hx _ fun a ha ↦ (key a).mpr <| by
+      simpa using (hfu' _ ⟨a, subset_closedAbsConvexHull ha, rfl⟩).le
+    rw [flip_apply, key] at this
+    exact (hux.trans_le (RCLike.re_le_norm _)).not_ge this
   · obtain ⟨f, hf⟩ : B.flip y ∈ range (topDualPairing 𝕜 E) := hB ▸ mem_range_self _ y
-    rw [← hf]
-    exact f.continuous
-  by_contra hx'
-  obtain ⟨f, u, hfu, hux⟩ := RCLike.geometric_hahn_banach_closed_point (𝕜 := 𝕜)
-    (convex_RCLike_iff_convex_real.mp absConvex_convexClosedHull.2) isClosed_closedAbsConvexHull hx'
-  have hu : 0 < u := by
-    simpa using hfu 0 (absConvexHull_subset_closedAbsConvexHull zero_mem_absConvexHull)
-  have hfu' (a : E) (ha : a ∈ closedAbsConvexHull 𝕜 s) : ‖f a‖ < u := by
-    have hc : ‖(conj (f a) / ‖f a‖ : 𝕜)‖ ≤ 1 := by
-      rw [norm_div, RCLike.norm_conj, norm_algebraMap', norm_norm]
-      exact div_self_le_one _
-    have := hfu _ (balanced_iff_smul_mem.mp absConvex_convexClosedHull.1 hc ha)
-    rwa [map_smul, smul_eq_mul, mul_comm, ← mul_div_assoc, RCLike.mul_conj, sq,
-      mul_self_div_self, RCLike.ofReal_re] at this
-  obtain ⟨y, hy⟩ : topDualPairing 𝕜 E f ∈ range B.flip := hB ▸ mem_range_self _ f
-  have key (a : E) : ‖B a ((u : 𝕜)⁻¹ • y)‖ = u⁻¹ * ‖f a‖ := by
-    rw [map_smul, smul_eq_mul, norm_mul, norm_inv, RCLike.norm_ofReal, abs_of_pos hu]
-    simpa using congr(u⁻¹ * ‖$hy a‖)
-  have hy_mem : (u : 𝕜)⁻¹ • y ∈ B.polar s := fun a ha ↦ by
-    rw [key, inv_mul_le_one₀ hu]
-    exact (hfu' a (subset_closedAbsConvexHull ha)).le
-  have := hx _ hy_mem
-  rw [flip_apply, key, inv_mul_le_one₀ hu] at this
-  exact (hux.trans_le (RCLike.re_le_norm _)).not_ge this
+    exact hf ▸ f.continuous
 
 /-- The **Bipolar Theorem** for a compatible dual pair. -/
 theorem IsCompatibleDual.flip_polar_polar [hB : B.IsCompatibleDual] {s : Set E}
