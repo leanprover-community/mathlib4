@@ -36,7 +36,7 @@ Taking `S` to be a single node gives Humphreys' step (4); taking `S` to be a pat
   §11.4
 -/
 
-@[expose] public section
+public section
 
 open Finset
 
