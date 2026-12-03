@@ -7,6 +7,7 @@ module
 
 public meta import Mathlib.Data.List.Defs
 public meta import Mathlib.Tactic.CategoryTheory.Coherence.Normalize
+public meta import Mathlib.Tactic.Widget.Penrose.Monoidal
 public meta import ProofWidgets.Component.HtmlDisplay
 public meta import ProofWidgets.Component.Panel.Basic
 public meta import ProofWidgets.Component.PenroseDiagram
@@ -284,12 +285,10 @@ def mkStringDiagram (nodes : List (List Node)) (strands : List (List Strand)) :
         "MakeString" [s.startPoint.toPenroseVar, s.endPoint.toPenroseVar]
 
 /-- Penrose dsl file for string diagrams. -/
-def dsl :=
-  include_str ".."/".."/".."/"widget"/"src"/"penrose"/"monoidal.dsl"
+def dsl := Penrose.monoidalDsl
 
 /-- Penrose sty file for string diagrams. -/
-def sty :=
-  include_str ".."/".."/".."/"widget"/"src"/"penrose"/"monoidal.sty"
+def sty := Penrose.monoidalSty
 
 /-- The kind of the context. -/
 inductive Kind where
