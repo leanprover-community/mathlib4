@@ -163,10 +163,10 @@ relative to the repository root. The content of these files goes into the root h
 `lakefile.lean` reads the same list, so Lake also rebuilds Mathlib when one of these files
 changes. A module that embeds a new file should have that file in the list.
 
-We make every Mathlib module depend on these files, not only the modules that read them, by
-including them in the root hash. This aligns with the way we can express this dependency in Lake
-(only via `needs`, which affects the whole library). These files change rarely, so the full rebuild
-after a change costs little.
+From a cache perspective, we make every Mathlib module depend on these files, not only the modules
+that read them. This aligns with the way we can express this dependency in Lake (only via `needs`,
+which affects the whole library). These files change rarely, so the full rebuild after a change
+costs little.
 
 ### Cache File Format
 
