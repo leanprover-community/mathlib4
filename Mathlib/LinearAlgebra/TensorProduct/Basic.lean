@@ -336,8 +336,8 @@ def mapOfCompatibleSMul : M ⊗[A] N →ₗ[S] M ⊗[R] N where
     | add _ _ _ _ => simp_all
     | tmul _ _ => simp [smul_tmul']
 
-@[simp] theorem mapOfCompatibleSMul_tmul (m n) : mapOfCompatibleSMul R A S M N (m ⊗ₜ n) = m ⊗ₜ n
-    := rfl
+@[simp] theorem mapOfCompatibleSMul_tmul (m n) : mapOfCompatibleSMul R A S M N (m ⊗ₜ n) = m ⊗ₜ n :=
+  rfl
 
 @[simp] lemma toAddHom_mapOfCompatibleSMul :
     mapOfCompatibleSMul R A S M N = mapOfCompatibleSMulAddHom R A M N := rfl
