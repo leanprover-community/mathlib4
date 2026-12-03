@@ -23,7 +23,7 @@ open Filter Set Topology NNReal
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {s : Set E} {x y : E} {γ : ℝ → E} {t₀ : ℝ}
 
-/-- If a curve {lean}`γ` is contained in a set {lean}`s` for {lit}`t₀ + ε` and {lean}`γ t₀ = x`,
+/-- If a curve {lean}`γ` is contained in a set {lean}`s` for {lean}`𝓝[>] t₀` and {lean}`γ t₀ = x`,
 then the derivative of {lean}`γ` at {lean}`t₀` is contained in the positive tangent cone.
 
 Version for continuity and derivatives in a subspace -/
@@ -41,7 +41,7 @@ lemma HasDerivWithinAt.mem_posTangentConeAt (h_cont : ContinuousWithinAt γ (Ici
     filter_upwards [self_mem_nhdsWithin] with t ht
     rw [NNReal.smul_def, Real.coe_toNNReal _ (by simp [ht.le]), slope_def_module]
 
-/-- If a curve {lean}`γ` is contained in a set {lean}`s` for {lit}`t₀ + ε` and {lean}`γ t₀ = x`,
+/-- If a curve {lean}`γ` is contained in a set {lean}`s` for {lean}`𝓝[>] t₀` and {lean}`γ t₀ = x`,
 then the derivative of {lean}`γ` at {lean}`t₀` is contained in the positive tangent cone.
 
 Version for continuity and derivatives in the entire space -/
