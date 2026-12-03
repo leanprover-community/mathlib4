@@ -86,7 +86,7 @@ instance (priority := 100) EsakiaHomClass.toPseudoEpimorphismClass [TopologicalS
   { ‹EsakiaHomClass F α β› with
     map_rel := ContinuousOrderHomClass.map_monotone }
 
-/-- Turn a bundled morphism with a `PseudoEpimorphismClass` instance into a `PseudoEpimorphism` -/
+/-- Turn a bundled morphism with a `PseudoEpimorphismClass` instance into a `PseudoEpimorphism`. -/
 def PseudoEpimorphism.ofClass [Preorder α] [Preorder β] [PseudoEpimorphismClass F α β] (f : F) :
     PseudoEpimorphism α β :=
   { (f : α →o β) with exists_map_eq_of_map_le' := exists_map_eq_of_map_le f }
