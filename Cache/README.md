@@ -159,14 +159,12 @@ This ensures that any change to toolchain, dependencies, or source files produce
 
 The `embedded` field of `external-inputs.json` lists the files outside the Lean sources whose
 content goes into build outputs, for example through `include_str`. Each path names a file,
-relative to the repository root. The content of these files goes into the root hash.
-`lakefile.lean` reads the same list, so Lake also rebuilds Mathlib when one of these files
-changes. A module that embeds a new file should have that file in the list.
+relative to the repository root. A module that embeds a new file should have that file in the list.
 
-From a cache perspective, we make every Mathlib module depend on these files, not only the modules
-that read them. This aligns with the way we can express this dependency in Lake (only via `needs`,
-which affects the whole library). These files change rarely, so the full rebuild after a change
-costs little.
+From a cache perspective, we make every Mathlib module depend on these files: the content of the
+`embedded` files goes into the root hash. This aligns with the way we can express this dependency
+in Lake (only via `needs`, which affects the whole library: see how `lakefile.lean` processes this
+same list).
 
 ### Cache File Format
 
