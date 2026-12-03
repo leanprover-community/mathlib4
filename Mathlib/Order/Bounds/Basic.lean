@@ -585,8 +585,8 @@ theorem bddBelow_iff_subset_Ici : BddBelow s ↔ ∃ a, s ⊆ Ici a :=
 
 @[to_dual none]
 theorem bddBelow_bddAbove_iff_subset_Icc : BddBelow s ∧ BddAbove s ↔ ∃ a b, s ⊆ Icc a b := by
-  simp [Ici_inter_Iic.symm, subset_inter_iff, bddBelow_iff_subset_Ici,
-    bddAbove_iff_subset_Iic, exists_and_left, exists_and_right]
+  simp [Ici_inter_Iic.symm, bddBelow_iff_subset_Ici, bddAbove_iff_subset_Iic, exists_and_left,
+    exists_and_right]
 
 /-!
 #### Univ
@@ -645,7 +645,7 @@ theorem isGLB_empty [OrderTop α] : IsGLB ∅ (⊤ : α) :=
 
 @[to_dual]
 theorem IsLUB.nonempty [NoBotOrder α] (hs : IsLUB s a) : s.Nonempty :=
-  nonempty_iff_ne_empty.2 fun h =>
+  ne_empty_iff_nonempty.1 fun h =>
     not_isBot a fun _ => hs.right <| by rw [h, upperBounds_empty]; exact mem_univ _
 
 @[to_dual]
@@ -737,6 +737,11 @@ theorem exists_isLUB_iff_isLUB_sSup [OrderSupSet α] {s : Set α} :
     (∃ a, IsLUB s a) ↔ IsLUB s (sSup s) :=
   ⟨fun ⟨_, h⟩ ↦ h.isLUB_sSup, fun h ↦ ⟨_, h⟩⟩
 
+@[to_dual]
+theorem exists_isBot_iff_isBot_sSup_empty [OrderSupSet α] :
+    (∃ a : α, IsBot a) ↔ IsBot (sSup (∅ : Set α)) := by
+  simpa only [isLUB_empty_iff] using exists_isLUB_iff_isLUB_sSup (s := ∅)
+
 /-- Constructs an `OrderInfSet` from an `OrderSupSet` by defining the infimum of a set as the
 supremum of its lower bounds. -/
 @[to_dual
@@ -762,11 +767,17 @@ noncomputable def OrderSupSet.choose (d : α) :
 
 /-- Noncomputably constructs a "supremum" for an arbitrary set using the axiom of choice
 such that it is the actual supremum of the set if one exists, the bottom element if the supremum
-doesn't exist but a bottom element does, and the default value `d` if neither exists. -/
+doesn't exist but a bottom element does, and the default value `d` if neither exists.
+
+The junk value satisfies `sSup s = sSup ∅` for any set `s` without a supremum, which is the same
+as the convention of `ConditionallyCompleteLinearOrder`. -/
 @[to_dual (attr := instance_reducible)
 /-- Noncomputably constructs an "infimum" for an arbitrary set using the axiom of choice
 such that it is the actual infimum of the set if one exists, the top element if the infimum
-doesn't exist but a top element does, and the default value `d` if neither exists. -/]
+doesn't exist but a top element does, and the default value `d` if neither exists.
+
+The junk value satisfies `sInf s = sInf ∅` for any set `s` without an infimum, which is the same
+as the convention of `ConditionallyCompleteLinearOrder`. -/]
 noncomputable def OrderSupSet.chooseBot (d : α) : OrderSupSet α :=
   .choose ((OrderSupSet.choose d).sSup ∅)
 
@@ -894,6 +905,11 @@ theorem IsLUB.sSup_eq {s : Set α} {a : α} (h : IsLUB s a) :
 theorem IsLUB.iSup_eq {f : ι → α} {a : α} (h : IsLUB (.range f) a) :
     iSup f = a :=
   h.sSup_eq
+
+@[to_dual]
+theorem IsLUB.iSup_set_eq {s : Set β} {f : β → α} (H : IsLUB (f '' s) a) :
+    ⨆ i : s, f i = a :=
+  (image_eq_range f s ▸ H).sSup_eq
 
 @[to_dual (attr := simp)]
 theorem sSup_singleton {a : α} : sSup {a} = a :=

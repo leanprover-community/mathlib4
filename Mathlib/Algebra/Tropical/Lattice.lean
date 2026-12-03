@@ -6,11 +6,14 @@ Authors: Yakov Pechersky
 module
 
 public import Mathlib.Algebra.Tropical.Basic
-public import Mathlib.Order.Bounds.OrderIso
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
-/-!
+import Mathlib.Order.Bounds.OrderIso
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-!
 # Order on tropical algebraic structure
 
 This file defines the orders induced on tropical algebraic structures by the underlying type.
@@ -25,7 +28,6 @@ This file defines the orders induced on tropical algebraic structures by the und
 
 The order induced is the definitionally equal underlying order, which makes the proofs and
 constructions quicker to implement.
-
 -/
 
 public section
@@ -59,17 +61,22 @@ instance [SupSet R] : SupSet (MinTropical R) where sSup s := trop (sSup (untrop 
 instance [InfSet R] : InfSet (MinTropical R) where sInf s := trop (sInf (untrop '' s))
 
 @[to_dual]
-instance [ConditionallyCompleteLattice R] :
-    ConditionallyCompleteLattice (MinTropical R) where
+instance [Preorder R] [OrderSupSet R] : OrderSupSet (MinTropical R) where
   isLUB_sSup_of_isLUB _ _ hx := by
     rw [← tropOrderIso.symm.isLUB_image'] at hx ⊢
     exact hx.isLUB_sSup
+
+@[to_dual]
+instance [Preorder R] [OrderInfSet R] : OrderInfSet (MinTropical R) where
   isGLB_sInf_of_isGLB _ _ hx := by
     rw [← tropOrderIso.symm.isGLB_image'] at hx ⊢
     exact hx.isGLB_sInf
-  exists_isLUB_cond s hn hb := ⟨sSup s,
+
+@[to_dual]
+instance [ConditionallyCompleteLattice R] : ConditionallyCompleteLattice (MinTropical R) where
+  exists_isLUB_of_nonempty_bddAbove s hn hb := ⟨sSup s,
     .of_image untrop_le_iff <| isLUB_csSup (hn.image _) (untrop_monotone.map_bddAbove hb)⟩
-  exists_isGLB_cond s hn hb := ⟨sInf s,
+  exists_isGLB_of_nonempty_bddBelow s hn hb := ⟨sInf s,
     .of_image untrop_le_iff <| isGLB_csInf (hn.image _) (untrop_monotone.map_bddBelow hb)⟩
 
 instance [ConditionallyCompleteLinearOrder R] : ConditionallyCompleteLinearOrder (MinTropical R) :=

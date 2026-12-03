@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.ConditionallyCompleteLattice.Defs
 public import Mathlib.Order.Int.LeastGreatest
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `ℤ` forms a conditionally complete linear order
 
@@ -23,9 +26,6 @@ open Int
 noncomputable section
 
 namespace Int
-
-instance : NoBotOrder ℤ := ⟨fun x ↦ ⟨x - 1, (Int.sub_one_lt_of_le le_rfl).not_ge⟩⟩
-instance : NoTopOrder ℤ := ⟨fun x ↦ ⟨x + 1, (Int.lt_add_one_of_le le_rfl).not_ge⟩⟩
 
 open scoped Classical in
 instance : ConditionallyCompleteLinearOrder ℤ where
@@ -45,9 +45,9 @@ instance : ConditionallyCompleteLinearOrder ℤ where
   isGLB_sInf_of_isGLB s _ h := by
     rw [dite_eq_left ⟨h.nonempty, h.bddBelow⟩]
     exact (isLeast_coe_leastOfBdd _ _ h.nonempty).isGLB
-  exists_isLUB_cond _ hn hb :=
+  exists_isLUB_of_nonempty_bddAbove _ hn hb :=
     ⟨greatestOfBdd hb.choose hb.choose_spec hn, (isGreatest_coe_greatestOfBdd _ _ hn).isLUB⟩
-  exists_isGLB_cond _ hn hb :=
+  exists_isGLB_of_nonempty_bddBelow _ hn hb :=
     ⟨leastOfBdd hb.choose hb.choose_spec hn, (isLeast_coe_leastOfBdd _ _ hn).isGLB⟩
   csSup_of_not_bddAbove := fun s hs ↦ by simp [hs]
   csInf_of_not_bddBelow := fun s hs ↦ by simp [hs]
@@ -81,11 +81,11 @@ theorem csInf_of_not_bddBelow {s : Set ℤ} (h : ¬BddBelow s) : sInf s = 0 :=
   dite_eq_right (by simp [h])
 
 theorem csSup_mem {s : Set ℤ} (h1 : s.Nonempty) (h2 : BddAbove s) : sSup s ∈ s := by
-  convert (greatestOfBdd _ (Classical.choose_spec h2) h1).2.1
+  convert (greatestOfBdd _ (Classical.choose_spec h2) h1).property.1
   exact dite_eq_left ⟨h1, h2⟩
 
 theorem csInf_mem {s : Set ℤ} (h1 : s.Nonempty) (h2 : BddBelow s) : sInf s ∈ s := by
-  convert (leastOfBdd _ (Classical.choose_spec h2) h1).2.1
+  convert (leastOfBdd _ (Classical.choose_spec h2) h1).property.1
   exact dite_eq_left ⟨h1, h2⟩
 
 end Int
