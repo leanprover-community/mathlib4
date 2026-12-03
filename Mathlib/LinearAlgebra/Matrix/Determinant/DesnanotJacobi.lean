@@ -55,16 +55,18 @@ private lemma mul_desnanotAux_apply (M : Matrix (Fin (n + 2)) (Fin (n + 2)) R)
       if j = 0 then if i = 0 then M.det else 0
       else if j = Fin.last (n + 1) then if i = Fin.last (n + 1) then M.det else 0
       else M i j := by
-  simp only [desnanotAux, mul_apply]
+  simp only [desnanotAux, Matrix.mul_apply]
   rcases eq_or_ne j 0 with rfl | hj0
-  · simpa only [smul_eq_mul, smul_apply, one_apply, mul_boole]
+  · simpa only [Matrix.mul_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, mul_boole,
+      ite_true]
       using congr_fun (congr_fun (mul_adjugate M) i) 0
   rcases eq_or_ne j (Fin.last (n + 1)) with rfl | hjk
-  · simpa only [smul_eq_mul, smul_apply, one_apply, mul_boole]
+  · simpa only [Matrix.mul_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, mul_boole,
+      hj0, ite_false, ite_true]
       using congr_fun (congr_fun (mul_adjugate M) i) (Fin.last (n + 1))
   simp only [hj0, hjk, mul_ite, mul_one, mul_zero, ite_false]
-  rw [sum_eq_single j (fun b _ hbj ↦ if_neg hbj) (fun hj ↦ (hj (mem_univ j)).elim),
-    if_pos rfl]
+  rw [sum_eq_single j (fun b _ hbj ↦ ite_eq_right hbj) (fun hj ↦ (hj (mem_univ j)).elim),
+    ite_eq_left rfl]
 
 /-- Determinant of `M * desnanotAux M`: cofactor-expand along columns `0` and last to
 peel off two factors of `det M`. -/

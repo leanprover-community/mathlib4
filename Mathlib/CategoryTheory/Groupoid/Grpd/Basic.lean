@@ -5,8 +5,11 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.CategoryTheory.SingleObj
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
+public import Mathlib.CategoryTheory.SingleObj
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Category of groupoids
@@ -33,8 +36,8 @@ universe v u
 namespace CategoryTheory
 
 -- intended to be used with explicit universe parameters
+set_option linter.checkUnivs false in
 /-- Category of groupoids -/
-@[nolint checkUnivs]
 def Grpd :=
   Bundled Groupoid.{v, u}
 
@@ -42,7 +45,6 @@ namespace Grpd
 
 instance : Inhabited Grpd :=
   ⟨Bundled.of (SingleObj PUnit)⟩
-
 
 instance str' (C : Grpd.{v, u}) : Groupoid.{v, u} C.α :=
   C.str
@@ -53,6 +55,11 @@ instance : CoeSort Grpd Type* :=
 /-- Construct a bundled `Grpd` from the underlying type and the typeclass `Groupoid`. -/
 def of (C : Type u) [Groupoid.{v} C] : Grpd.{v, u} :=
   Bundled.of C
+
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `CategoryTheory.Grpd.of X` as `↧X`. -/
+@[app_delab CategoryTheory.Grpd.of]
+meta def delabOf : Delab := CategoryTheory.delabOf
 
 @[simp]
 theorem coe_of (C : Type u) [Groupoid C] : (of C : Type u) = C :=
@@ -75,7 +82,7 @@ def objects : Grpd.{v, u} ⥤ Type u where
 
 /-- Forgetting functor to `Cat` -/
 def forgetToCat : Grpd.{v, u} ⥤ Cat.{v, u} where
-  obj C := Cat.of C
+  obj C := ↧C
   map := Functor.toCatHom
 
 instance (X : Grpd) : Groupoid (Grpd.forgetToCat.obj X) := inferInstanceAs (Groupoid X)

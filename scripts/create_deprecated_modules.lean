@@ -5,9 +5,12 @@ Authors: Damiano Testa
 -/
 
 --import Mathlib.Init
-import Mathlib.Tactic.Linter.DeprecatedModule
-import Std.Time.Zoned
-import Lean.Meta.Tactic.TryThis
+module
+
+meta import Std.Time.Format
+meta import Std.Time.Zoned
+public meta import Lean.Meta.Tactic.TryThis
+public meta import Lean.Elab.Command
 -- a comment here to test `keepTrailing
 
 /-!
@@ -15,6 +18,8 @@ import Lean.Meta.Tactic.TryThis
 
 This file defines the lean script for creating a deprecated module.
 -/
+
+meta section
 
 open Lean Elab Command
 
@@ -50,9 +55,19 @@ It returns just the imports of `fileContent`, including trailing comments if `ke
 -/
 def getHeader (fname fileContent : String) (keepTrailing : Bool) : IO String := do
   let (stx, _) ← Parser.parseHeader (Parser.mkInputContext fileContent fname)
-  let stx := if keepTrailing then stx.raw else stx.raw.unsetTrailing
-  let some substring := stx.getSubstring? | throw <| .userError "No substring: we have a problem!"
-  return substring.toString
+  -- The first argument is a module token (if any).
+  let isModule := !(stx.raw.getArg 0).getArgs.isEmpty
+  let imports := stx.raw.getArg 2  -- extract just the imports list
+  let imports := if keepTrailing then imports else imports.unsetTrailing
+  -- Use `withLeading := false` to exclude leading comments (e.g. copyright header) that the
+  -- parser now attaches to the first token (see leanprover/lean4#12662).
+  let some substring := imports.getSubstring? (withLeading := false) |
+    throw <| .userError "No substring: we have a problem!"
+  -- This implementation is geared for to create a deprecated module:
+  -- since imports there are unused by definition, we need to tell shake to keep them.
+  -- For a general-purpose implementation, whether to add the `--keep-all` flag
+  -- should be made configurable.
+  return (if isModule then "module -- shake: keep-all\n\n" else "") ++ substring.toString
 
 /--
 `getHeaderFromFileName fname keepTrailing` is similar to `getHeader`, except that it assumes that
@@ -81,7 +96,7 @@ def mkDeprecationWithDate (date : String)
 def mkDeprecation (customMessage : Option String := some "Auto-generated deprecation") :
     CommandElabM Format := do
   -- Get the current date in UTC: we don't want this to depend on the user computer's time zone.
-  let date := s!"{(← Std.Time.DateTime.now (tz := .UTC)).toPlainDate}"
+  let date := s!"{(Std.Time.DateTime.ofTimestamp (← Std.Time.Timestamp.now) .UTC).toPlainDate}"
   mkDeprecationWithDate date customMessage
 
 /--
@@ -157,6 +172,8 @@ def mkRenamesDict (percent : Nat := 100) : IO (Std.HashMap String String) := do
           and a similarity percentage.\nFull git line: '{git}'"
       continue
     let some pctNat := (pct.drop 1).toNat? | continue
+    -- We skip renames of files in `MathlibTest`.
+    if oldName.startsWith "MathlibTest/" then continue
     -- This looks like a rename with a similarity index at least as big as our threshold:
     -- we add the rename to our dictionary.
     if percent ≤ pctNat then
@@ -229,10 +246,11 @@ def deprecateFilePath (fname : String) (rename comment : Option String) :
   -- Retrieve the final version of the file, before it was deleted.
   let file ← runCmd s!"git show {modifiedHash}:{fname}"
   -- Generate a module deprecation for the file `fname`.
-  let fileHeader := ← match rename with
+  -- As mathlib uses the module system, it is fine to always generate a module.
+  let fileHeader ← match rename with
     | some rename => do
       let modName := mkModName rename
-      pure s!"import {modName}"
+      pure s!"module -- shake: keep-all\n\npublic import {modName}"
     | none => getHeader fname file false
   let deprecatedFile := s!"{fileHeader.trimAsciiEnd}\n\n{deprecation.pretty.trimAsciiEnd}\n"
   msgs := msgs.push <| .trace {cls := `Deprecation} m!"{fname}" #[m!"\n{deprecatedFile}"]
@@ -372,19 +390,15 @@ replaced by the suggestion, which means that you can click on multiple suggestio
 the deprecations later on.
 -/
 
--- #find_deleted_files 0
+#find_deleted_files 500 10%
 
 /--
-info: /-
-Copyright (c) 2025 Damiano Testa. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Damiano Testa
--/
+info: module -- shake: keep-all
 
---import Mathlib.Init
-import Mathlib.Tactic.Linter.DeprecatedModule
-import Std.Time.Zoned
-import Lean.Meta.Tactic.TryThis
+meta import Std.Time.Format
+meta import Std.Time.Zoned
+public meta import Lean.Meta.Tactic.TryThis
+public meta import Lean.Elab.Command
 -/
 #guard_msgs in
 run_cmd
@@ -393,16 +407,12 @@ run_cmd
   logInfo head
 
 /--
-info: /-
-Copyright (c) 2025 Damiano Testa. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Damiano Testa
--/
+info: module -- shake: keep-all
 
---import Mathlib.Init
-import Mathlib.Tactic.Linter.DeprecatedModule
-import Std.Time.Zoned
-import Lean.Meta.Tactic.TryThis
+meta import Std.Time.Format
+meta import Std.Time.Zoned
+public meta import Lean.Meta.Tactic.TryThis
+public meta import Lean.Elab.Command
 -- a comment here to test `keepTrailing
 -/
 #guard_msgs in

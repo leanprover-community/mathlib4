@@ -10,6 +10,7 @@ public import Mathlib.Algebra.Group.Hom.Basic
 public import Mathlib.Algebra.Order.Group.Unbundled.Basic
 public import Mathlib.Algebra.Order.Monoid.OrderDual
 public import Mathlib.Order.Hom.Basic
+
 /-!
 # Ordered monoid and group homomorphisms
 
@@ -67,7 +68,7 @@ variable {F α β γ δ : Type*}
 
 section AddMonoid
 
-/-- `α →+o β` is the type of monotone functions `α → β` that preserve the `OrderedAddCommMonoid`
+/-- `α →+o β` is the type of monotone functions `α → β` that preserve the ordered additive monoid
 structure.
 
 `OrderAddMonoidHom` is also used for ordered group homomorphisms.
@@ -83,7 +84,7 @@ structure OrderAddMonoidHom (α β : Type*) [Preorder α] [Preorder β] [AddZero
 /-- Infix notation for `OrderAddMonoidHom`. -/
 infixr:25 " →+o " => OrderAddMonoidHom
 
-/-- `α ≃+o β` is the type of monotone isomorphisms `α ≃ β` that preserve the `OrderedAddCommMonoid`
+/-- `α ≃+o β` is the type of isomorphisms `α ≃ β` that preserve the ordered additive monoid
 structure.
 
 `OrderAddMonoidIso` is also used for ordered group isomorphisms.
@@ -104,7 +105,7 @@ end AddMonoid
 
 section Monoid
 
-/-- `α →*o β` is the type of functions `α → β` that preserve the `OrderedCommMonoid` structure.
+/-- `α →*o β` is the type of functions `α → β` that preserve the ordered monoid structure.
 
 `OrderMonoidHom` is also used for ordered group homomorphisms.
 
@@ -123,23 +124,18 @@ infixr:25 " →*o " => OrderMonoidHom
 variable [Preorder α] [Preorder β] [MulOneClass α] [MulOneClass β] [FunLike F α β]
 
 /-- Turn an element of a type `F` satisfying `OrderHomClass F α β` and `MonoidHomClass F α β`
-into an actual `OrderMonoidHom`. This is declared as the default coercion from `F` to `α →*o β`. -/
-@[to_additive (attr := coe)
+into an actual `OrderMonoidHom`. -/
+@[to_additive
   /-- Turn an element of a type `F` satisfying `OrderHomClass F α β` and `AddMonoidHomClass F α β`
-  into an actual `OrderAddMonoidHom`.
-  This is declared as the default coercion from `F` to `α →+o β`. -/]
-def OrderMonoidHomClass.toOrderMonoidHom [OrderHomClass F α β] [MonoidHomClass F α β] (f : F) :
+  into an actual `OrderAddMonoidHom`. -/]
+def OrderMonoidHom.ofClass [OrderHomClass F α β] [MonoidHomClass F α β] (f : F) :
     α →*o β :=
   { (f : α →* β) with monotone' := OrderHomClass.monotone f }
 
-/-- Any type satisfying `OrderMonoidHomClass` can be cast into `OrderMonoidHom` via
-  `OrderMonoidHomClass.toOrderMonoidHom`. -/
-@[to_additive /-- Any type satisfying `OrderAddMonoidHomClass` can be cast into `OrderAddMonoidHom`
-  via `OrderAddMonoidHomClass.toOrderAddMonoidHom`. -/]
-instance [OrderHomClass F α β] [MonoidHomClass F α β] : CoeTC F (α →*o β) :=
-  ⟨OrderMonoidHomClass.toOrderMonoidHom⟩
+@[to_additive (attr := deprecated (since := "2026-11-26"))]
+alias OrderMonoidHomClass.toOrderMonoidHom := OrderMonoidHom.ofClass
 
-/-- `α ≃*o β` is the type of isomorphisms `α ≃ β` that preserve the `OrderedCommMonoid` structure.
+/-- `α ≃*o β` is the type of isomorphisms `α ≃ β` that preserve the ordered monoid structure.
 
 `OrderMonoidIso` is also used for ordered group isomorphisms.
 
@@ -156,22 +152,17 @@ structure OrderMonoidIso (α β : Type*) [Preorder α] [Preorder β] [Mul α] [M
 infixr:25 " ≃*o " => OrderMonoidIso
 
 /-- Turn an element of a type `F` satisfying `OrderIsoClass F α β` and `MulEquivClass F α β`
-into an actual `OrderMonoidIso`. This is declared as the default coercion from `F` to `α ≃*o β`. -/
-@[to_additive (attr := coe)
+into an actual `OrderMonoidIso` -/
+@[to_additive
   /-- Turn an element of a type `F` satisfying `OrderIsoClass F α β` and `AddEquivClass F α β`
-  into an actual `OrderAddMonoidIso`.
-  This is declared as the default coercion from `F` to `α ≃+o β`. -/]
-def OrderMonoidIsoClass.toOrderMonoidIso [EquivLike F α β] [OrderIsoClass F α β]
-    [MulEquivClass F α β] (f : F) :
-    α ≃*o β :=
+  into an actual `OrderAddMonoidIso`. -/]
+def OrderMonoidIso.ofClass {α β : Type*} [Preorder α] [Preorder β] [Mul α] [Mul β] [EquivLike F α β]
+    [OrderIsoClass F α β] [MulEquivClass F α β] (f : F) : α ≃*o β :=
   { (f : α ≃* β) with map_le_map_iff' := OrderIsoClass.map_le_map_iff f }
 
-/-- Any type satisfying `OrderMonoidIsoClass` can be cast into `OrderMonoidIso` via
-  `OrderMonoidIsoClass.toOrderMonoidIso`. -/
-@[to_additive /-- Any type satisfying `OrderAddMonoidIsoClass` can be cast into `OrderAddMonoidIso`
-  via `OrderAddMonoidIsoClass.toOrderAddMonoidIso`. -/]
-instance [EquivLike F α β] [OrderIsoClass F α β] [MulEquivClass F α β] : CoeTC F (α ≃*o β) :=
-  ⟨OrderMonoidIsoClass.toOrderMonoidIso⟩
+@[to_additive (attr := deprecated (since := "2026-11-26"))] alias
+    OrderMonoidIsoClass.toOrderMonoidIso :=
+  OrderMonoidIso.ofClass
 
 end Monoid
 
@@ -267,10 +258,10 @@ section Preorder
 variable [Preorder α] [Preorder β] [Preorder γ] [Preorder δ] [MulOneClass α] [MulOneClass β]
   [MulOneClass γ] [MulOneClass δ] {f g : α →*o β}
 
-@[to_additive]
+@[to_additive (attr := macro_inline)]
 instance : FunLike (α →*o β) α β where
   coe f := f.toFun
-  coe_injective' f g h := by
+  coe_injective f g h := by
     obtain ⟨⟨⟨_, _⟩⟩, _⟩ := f
     obtain ⟨⟨⟨_, _⟩⟩, _⟩ := g
     congr
@@ -286,6 +277,10 @@ instance : OrderHomClass (α →*o β) α β where
 instance : MonoidHomClass (α →*o β) α β where
   map_mul f := f.map_mul'
   map_one f := f.map_one'
+
+@[to_additive (attr := simp)]
+protected theorem coe_ofClass [FunLike F α β] [OrderHomClass F α β] [MonoidHomClass F α β]
+    (f : F) : ⇑(ofClass f) = f := rfl
 
 -- Other lemmas should be accessed through the `FunLike` API
 @[to_additive (attr := ext)]
@@ -310,17 +305,22 @@ theorem mk_coe (f : α →*o β) (h) : OrderMonoidHom.mk (f : α →* β) h = f 
 def toOrderHom (f : α →*o β) : α →o β :=
   { f with }
 
-@[to_additive (attr := simp)]
-theorem coe_monoidHom (f : α →*o β) : ((f : α →* β) : α → β) = f :=
+-- `nolint` needed while this uses `MonoidHom.ofClass`
+@[to_additive (attr := simp, nolint simpNF)]
+theorem coe_toMonoidHom (f : α →*o β) : ((f : α →* β) : α → β) = f :=
   rfl
 
-@[to_additive (attr := simp)]
+@[to_additive (attr := deprecated (since := "2026-09-15"))]
+alias coe_monoidHom := coe_toMonoidHom
+
+-- `nolint` needed while this uses `OrderHom.ofClass`
+@[to_additive (attr := simp, nolint simpNF)]
 theorem coe_orderHom (f : α →*o β) : ((f : α →o β) : α → β) = f :=
   rfl
 
 @[to_additive]
 theorem toMonoidHom_injective : Injective (toMonoidHom : _ → α →* β) := fun f g h =>
-  ext <| by convert! DFunLike.ext_iff.1 h using 0
+  ext <| by convert DFunLike.ext_iff.1 h using 0
 
 @[to_additive]
 theorem toOrderHom_injective : Injective (toOrderHom : _ → α →o β) := fun f g h =>
@@ -372,9 +372,12 @@ theorem comp_apply (f : β →*o γ) (g : α →*o β) (a : α) : (f.comp g) a =
   rfl
 
 @[to_additive]
-theorem coe_comp_monoidHom (f : β →*o γ) (g : α →*o β) :
+theorem toMonoidHom_comp (f : β →*o γ) (g : α →*o β) :
     (f.comp g : α →* γ) = (f : β →* γ).comp g :=
   rfl
+
+@[to_additive (attr := deprecated (since := "2026-09-15"))]
+alias coe_comp_monoidHom := toMonoidHom_comp
 
 @[to_additive]
 theorem coe_comp_orderHom (f : β →*o γ) (g : α →*o β) :
@@ -496,7 +499,7 @@ section Preorder
 variable [Preorder α] [Preorder β] [Preorder γ] [Preorder δ] [Mul α] [Mul β]
   [Mul γ] [Mul δ] {f g : α ≃*o β}
 
-@[to_additive]
+@[to_additive (attr := macro_inline)]
 instance : EquivLike (α ≃*o β) α β where
   coe f := f.toFun
   inv f := f.invFun
@@ -514,6 +517,10 @@ instance : OrderIsoClass (α ≃*o β) α β where
 @[to_additive]
 instance : MulEquivClass (α ≃*o β) α β where
   map_mul f := map_mul f.toMulEquiv
+
+@[to_additive (attr := simp)]
+protected theorem coe_ofClass [EquivLike F α β] [OrderIsoClass F α β] [MulEquivClass F α β]
+    (f : F) : ⇑(ofClass f) = f := rfl
 
 -- Other lemmas should be accessed through the `FunLike` API
 @[to_additive (attr := ext)]
@@ -542,13 +549,14 @@ def toOrderIso (f : α ≃*o β) : α ≃o β :=
 theorem coe_mulEquiv (f : α ≃*o β) : ((f : α ≃* β) : α → β) = f :=
   rfl
 
-@[to_additive (attr := simp)]
+-- `nolint` needed while this uses `OrderHom.ofClass`
+@[to_additive (attr := simp, nolint simpNF)]
 theorem coe_orderIso (f : α ≃*o β) : ((f : α →o β) : α → β) = f :=
   rfl
 
 @[to_additive]
 theorem toMulEquiv_injective : Injective (toMulEquiv : _ → α ≃* β) := fun f g h =>
-  ext <| by convert! DFunLike.ext_iff.1 h using 0
+  ext <| by convert DFunLike.ext_iff.1 h using 0
 
 @[to_additive]
 theorem toOrderIso_injective : Injective (toOrderIso : _ → α ≃o β) := fun f g h =>
@@ -590,8 +598,13 @@ theorem coe_trans_mulEquiv (f : α ≃*o β) (g : β ≃*o γ) :
   rfl
 
 @[to_additive]
+theorem toOrderIso_trans (f : α ≃*o β) (g : β ≃*o γ) :
+    (f.trans g).toOrderIso = f.toOrderIso.trans g.toOrderIso :=
+  rfl
+
+@[to_additive (attr := deprecated toOrderIso_trans +typeChanged (since := "2026-11-29"))]
 theorem coe_trans_orderIso (f : α ≃*o β) (g : β ≃*o γ) :
-    (f.trans g : α ≃o γ) = (f : α ≃o β).trans g :=
+    OrderIso.ofClass (f.trans g) = (OrderIso.ofClass f).trans (.ofClass g) :=
   rfl
 
 @[to_additive (attr := simp)]
@@ -621,9 +634,12 @@ theorem cancel_left {g : α ≃*o β} {f₁ f₂ : β ≃*o γ} (hg : Function.S
 theorem toMulEquiv_eq_coe (f : α ≃*o β) : f.toMulEquiv = f :=
   rfl
 
-@[to_additive (attr := simp)]
-theorem toOrderIso_eq_coe (f : α ≃*o β) : f.toOrderIso = f :=
+@[to_additive]
+theorem toOrderIso_eq_ofClass (f : α ≃*o β) : f.toOrderIso = .ofClass f :=
   rfl
+
+@[to_additive (attr := deprecated (since := "2026-11-26"))] alias toOrderIso_eq_coe :=
+  toOrderIso_eq_ofClass
 
 /-- The inverse of an isomorphism is an isomorphism. -/
 @[to_additive (attr := symm) /-- The inverse of an order isomorphism is an order isomorphism. -/]
@@ -687,16 +703,16 @@ theorem self_comp_symm (e : α ≃*o β) : e ∘ e.symm = id :=
   funext e.apply_symm_apply
 
 @[to_additive]
-theorem apply_eq_iff_symm_apply (e : α ≃*o β) {x : α} {y : β} : e x = y ↔ x = e.symm y :=
-  e.toEquiv.apply_eq_iff_eq_symm_apply
-
-@[to_additive]
 theorem symm_apply_eq (e : α ≃*o β) {x y} : e.symm x = y ↔ x = e y :=
   e.toEquiv.symm_apply_eq
 
 @[to_additive]
 theorem eq_symm_apply (e : α ≃*o β) {x y} : y = e.symm x ↔ e y = x :=
   e.toEquiv.eq_symm_apply
+
+@[to_additive (attr := deprecated eq_symm_apply +typeChanged (since := "2026-07-26"))]
+theorem apply_eq_iff_symm_apply (e : α ≃*o β) {x : α} {y : β} : e x = y ↔ x = e.symm y :=
+  e.eq_symm_apply.symm
 
 @[to_additive]
 theorem eq_comp_symm (e : α ≃*o β) (f : β → α) (g : α → α) :
@@ -736,7 +752,7 @@ protected lemma strictMono : StrictMono f :=
 protected lemma strictMono_symm : StrictMono f.symm :=
   strictMono_of_le_iff_le <| fun a b ↦ by
     rw [← map_le_map_iff f]
-    convert! Iff.rfl <;>
+    convert Iff.rfl <;>
     exact f.toEquiv.apply_symm_apply _
 
 end Preorder

@@ -23,9 +23,11 @@ satisfies the same condition (i.e. its "underlying" lax functor is strictly
 unitary).
 
 ## References
+
 - [Kerodon, section 2.2.2.4](https://kerodon.net/tag/008G)
 
-## TODOs
+## TODO
+
 * Define lax-composable (resp. pseudo-composable) arrows as strictly unitary
   lax (resp. pseudo-) functors out of `LocallyDiscrete Fin n`.
 * Define identity-component oplax natural transformations ("icons") between
@@ -33,7 +35,6 @@ unitary).
   bicategories, strictly unitary pseudofunctors and icons.
 * Construct the Duskin nerve of a bicategory using lax-composable arrows
 * Construct the 2-nerve of a bicategory using pseudo-composable arrows
-
 -/
 
 @[expose] public section
@@ -59,7 +60,6 @@ lax functor `F` from `B` to `C` such that the structure 2-morphism
 structure StrictlyUnitaryLaxFunctor extends B ⥤ᴸ C where
   map_id (X : B) : map (𝟙 X) = 𝟙 (obj X) := by rfl_cat
   mapId_eq_eqToHom (X : B) : (mapId X) = eqToHom (map_id X).symm := by cat_disch
-
 
 /-- A helper structure that bundles the necessary data to
 construct a `StrictlyUnitaryLaxFunctor` without specifying the redundant
@@ -142,7 +142,7 @@ instance mapId_isIso (F : StrictlyUnitaryLaxFunctor B C) (x : B) :
 to an isomorphism when `F` is strictly unitary. -/
 @[simps]
 def mapIdIso (F : StrictlyUnitaryLaxFunctor B C) (x : B) :
-   𝟙 (F.obj x) ≅ F.map (𝟙 x) where
+    𝟙 (F.obj x) ≅ F.map (𝟙 x) where
   hom := F.mapId x
   inv := eqToHom (F.map_id x)
   hom_inv_id := by simp [F.mapId_eq_eqToHom]
@@ -156,6 +156,7 @@ def id : StrictlyUnitaryLaxFunctor B B where
   map_id _ := rfl
   mapId_eq_eqToHom _ := rfl
 
+set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- Composition of `StrictlyUnitaryLaxFunctor`. -/
 @[simps!]
@@ -171,6 +172,7 @@ def comp (F : StrictlyUnitaryLaxFunctor B C)
 section
 attribute [local ext] StrictlyUnitaryLaxFunctor
 
+set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- Composition of `StrictlyUnitaryLaxFunctor` is strictly right unitary -/
 lemma comp_id (F : StrictlyUnitaryLaxFunctor B C) :
@@ -178,10 +180,11 @@ lemma comp_id (F : StrictlyUnitaryLaxFunctor B C) :
   ext
   · simp
   all_goals
-  · rw [heq_iff_eq]
+    rw [heq_iff_eq]
     ext
     simp
 
+set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- Composition of `StrictlyUnitaryLaxFunctor` is strictly left unitary -/
 lemma id_comp (F : StrictlyUnitaryLaxFunctor B C) :
@@ -189,10 +192,11 @@ lemma id_comp (F : StrictlyUnitaryLaxFunctor B C) :
   ext
   · simp
   all_goals
-  · rw [heq_iff_eq]
+    rw [heq_iff_eq]
     ext
     simp
 
+set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- Composition of `StrictlyUnitaryLaxFunctor` is strictly associative -/
 lemma comp_assoc {E : Type u₄} [Bicategory.{w₄, v₄} E]
@@ -202,7 +206,7 @@ lemma comp_assoc {E : Type u₄} [Bicategory.{w₄, v₄} E]
   ext
   · simp
   all_goals
-  · rw [heq_iff_eq]
+    rw [heq_iff_eq]
     ext
     simp
 
@@ -299,7 +303,6 @@ def mk' (S : StrictlyUnitaryPseudofunctorCore B C) :
   map₂_whisker_right η f := by
     simpa using S.map₂_whisker_right η f
 
-set_option backward.isDefEq.respectTransparency false in
 /-- By forgetting the inverse to `mapComp`, a `StrictlyUnitaryPseudofunctor`
 is a `StrictlyUnitaryLaxFunctor`. -/
 def toStrictlyUnitaryLaxFunctor (F : StrictlyUnitaryPseudofunctor B C) :
@@ -345,6 +348,7 @@ def id : StrictlyUnitaryPseudofunctor B B where
   map_id _ := rfl
   mapId_eq_eqToIso _ := rfl
 
+set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- Composition of `StrictlyUnitaryPseudofunctor`. -/
 @[simps!]

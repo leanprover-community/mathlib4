@@ -5,8 +5,8 @@ Authors: Robin Carlier
 -/
 module
 
-public import Mathlib.CategoryTheory.PathCategory.Basic
 public import Mathlib.CategoryTheory.MorphismProperty.Composition
+public import Mathlib.CategoryTheory.PathCategory.Basic
 
 /-!
 # Properties of morphisms in a path category.
@@ -15,11 +15,10 @@ We provide a formulation of induction principles for morphisms in a path categor
 `MorphismProperty`. This file is separate from `Mathlib/CategoryTheory/PathCategory/Basic.lean` in
 order to reduce transitive imports.
 
-We also define a morpism property `W.paths : MorphismProperty (Paths C)` for any
+We also define a morphism property `W.paths : MorphismProperty (Paths C)` for any
 `W : MorphismProperty C`, consisting of all paths in `C` that consist only of morphisms in `W`. -/
 
 @[expose] public section
-
 
 universe v₁ u₁
 
@@ -172,13 +171,13 @@ lemma paths_le_inverseImage (W : MorphismProperty C) [W.IsMultiplicative] :
 instance (W : MorphismProperty C) : IsMultiplicative (W.paths.strictMap (pathComposition C)) where
   id_mem X := W.paths.map_mem_strictMap (pathComposition C) _ (W.paths.id_mem X)
   comp_mem := fun _ _ ⟨hp⟩ ⟨hq⟩ ↦ by
-    simpa using W.paths.map_mem_strictMap (pathComposition C) _ <| W.paths.comp_mem _ _ hp hq
+    simpa using! W.paths.map_mem_strictMap (pathComposition C) _ <| W.paths.comp_mem _ _ hp hq
 
 lemma multiplicativeClosure_eq_strictMap_paths (W : MorphismProperty C) :
     W.multiplicativeClosure = W.paths.strictMap (pathComposition C) := by
   refine le_antisymm ?_ fun _ _ _ ⟨h⟩ ↦ ?_
   · refine (W.multiplicativeClosure_le_iff _).2 fun X Y f hf ↦ ?_
-    simpa using W.paths.map_mem_strictMap (pathComposition C) f.toPath (by simpa)
+    simpa using! W.paths.map_mem_strictMap (pathComposition C) f.toPath (by simpa)
   · exact composePath_mem _ <| monotone_paths W.le_multiplicativeClosure _ h
 
 end CategoryTheory.MorphismProperty

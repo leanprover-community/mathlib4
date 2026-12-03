@@ -52,14 +52,12 @@ since there is no well-behaved measure on the domain of `f`.
 ## TODO
 
 * Define the marginal function for functions taking values in a Banach space.
-
 -/
 
 @[expose] public section
 
-
 open scoped ENNReal
-open Set Function Equiv Finset
+open Function Equiv Finset
 
 noncomputable section
 
@@ -83,8 +81,8 @@ def lmarginal (μ : ∀ i, Measure (X i)) (s : Finset δ) (f : (∀ i, X i) → 
 @[inherit_doc]
 notation "∫⋯∫⁻_" s ", " f " ∂" μ:70 => lmarginal μ s f
 
-@[inherit_doc]
-notation "∫⋯∫⁻_" s ", " f => lmarginal (fun _ ↦ volume) s f
+@[inherit_doc lmarginal]
+notation3 "∫⋯∫⁻_" s ", " f => lmarginal (fun _ ↦ volume) s f
 
 variable (μ)
 

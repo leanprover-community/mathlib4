@@ -5,10 +5,14 @@ Authors: Damiano Testa
 -/
 module
 
-public import Mathlib.RingTheory.Polynomial.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
+# `Spec R[X] → Spec R` is an open map
+
 The morphism `Spec R[x] --> Spec R` induced by the natural inclusion `R --> R[x]` is an open map.
 
 The main result is the first part of the statement of Lemma 00FB in the Stacks Project.
@@ -18,15 +22,13 @@ https://stacks.math.columbia.edu/tag/00FB
 
 @[expose] public section
 
-
-open Ideal Polynomial PrimeSpectrum Set
+open AddMonoidAlgebra Ideal Polynomial PrimeSpectrum Set
 
 namespace AlgebraicGeometry
 
 namespace Polynomial
 
 variable {R : Type*} [CommRing R] {f : R[X]}
-
 
 /-- Given a polynomial `f ∈ R[x]`, `imageOfDf` is the subset of `Spec R` where at least one
 of the coefficients of `f` does not vanish.  Lemma `imageOfDf_eq_comap_C_compl_zeroLocus`
@@ -36,7 +38,7 @@ def imageOfDf (f : R[X]) : Set (PrimeSpectrum R) :=
   { p : PrimeSpectrum R | ∃ i : ℕ, coeff f i ∉ p.asIdeal }
 
 theorem isOpen_imageOfDf : IsOpen (imageOfDf f) := by
-  rw [imageOfDf, setOf_exists fun i (x : PrimeSpectrum R) => coeff f i ∉ x.asIdeal]
+  rw [imageOfDf, ofPred_exists fun i (x : PrimeSpectrum R) => coeff f i ∉ x.asIdeal]
   exact isOpen_iUnion fun i => isOpen_basicOpen
 
 /-- If a point of `Spec R[x]` is not contained in the vanishing set of `f`, then its image in
@@ -57,7 +59,7 @@ theorem imageOfDf_eq_comap_C_compl_zeroLocus :
     obtain ⟨i, hi⟩ := hx
     exact fun a => hi (mem_map_C_iff.mp a i)
   · ext x
-    refine ⟨fun h => ?_, fun h => subset_span (mem_image_of_mem C.1 h)⟩
+    refine ⟨fun h => ?_, fun h => subset_span (mem_image_of_mem C.toMonoidHom h)⟩
     rw [← @coeff_C_zero R x _]
     exact mem_map_C_iff.mp h 0
   · rintro ⟨xli, complement, rfl⟩

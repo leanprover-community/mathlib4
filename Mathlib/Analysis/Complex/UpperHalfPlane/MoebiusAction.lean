@@ -6,7 +6,7 @@ Authors: Alex Kontorovich, Heather Macbeth, Marc Masdeu
 module
 
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
-public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
 
 /-!
@@ -47,7 +47,7 @@ theorem linear_ne_zero_of_im {cd : Fin 2 → ℝ} {z : ℂ} (hz : z.im ≠ 0) (h
     -- we will need this twice
     apply_fun Complex.im at h
     simpa only [Complex.add_im, Complex.mul_im, Complex.ofReal_im, zero_mul, add_zero,
-      Complex.zero_im, mul_eq_zero, hz, or_false] using h
+      Complex.zero_im, mul_eq_zero, hz, or_false] using! h
   simp only [this, zero_mul, Complex.ofReal_zero, zero_add, Complex.ofReal_eq_zero] at h
   ext i
   fin_cases i <;> assumption
@@ -76,7 +76,7 @@ lemma denom_cocycle (g h : GL (Fin 2) ℝ) {z : ℂ} (hz : z.im ≠ 0) :
     denom (g * h) z = denom g (num h z / denom h z) * denom h z := by
   change _ = (_ * (_ / _) + _) * _
   field_simp [denom_ne_zero_of_im h hz]
-  simp only [denom, Units.val_mul, mul_apply, Fin.sum_univ_succ, Finset.univ_unique,
+  simp only [denom, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_succ, Finset.univ_unique,
     Fin.default_eq_zero, Finset.sum_singleton, Fin.succ_zero_eq_one, Complex.ofReal_add,
     Complex.ofReal_mul, num]
   ring
@@ -85,7 +85,7 @@ lemma moebius_im (g : GL (Fin 2) ℝ) (z : ℂ) :
     (num g z / denom g z).im = g.det.val * z.im / Complex.normSq (denom g z) := by
   simp only [num, denom, Complex.div_im, Complex.add_im, Complex.mul_im, Complex.ofReal_re,
     Complex.ofReal_im, zero_mul, add_zero, Complex.add_re, Complex.mul_re, sub_zero, ← sub_div,
-    GeneralLinearGroup.val_det_apply, g.1.det_fin_two]
+    GeneralLinearGroup.val_det_apply, g.val.det_fin_two]
   ring
 
 /-- Automorphism of `ℂ`: the identity if `0 < det g` and conjugation otherwise. -/
@@ -146,7 +146,7 @@ lemma smulAux'_im (g : GL (Fin 2) ℝ) (z : ℂ) :
   split_ifs with h <;>
   [rw [abs_of_pos h]; rw [abs_of_nonpos (not_lt.mp h)]] <;>
   simpa only [Complex.conjCAE_apply, Complex.star_def, Complex.conj_im,
-    neg_mul, neg_div, neg_inj] using moebius_im g z
+    neg_mul, neg_div, neg_inj] using! moebius_im g z
 
 /-- Fractional linear transformation, also known as the Moebius transformation -/
 def smulAux (g : GL (Fin 2) ℝ) (z : ℍ) : ℍ :=
@@ -156,20 +156,14 @@ def smulAux (g : GL (Fin 2) ℝ) (z : ℍ) : ℍ :=
 
 lemma denom_cocycle' (g h : GL (Fin 2) ℝ) (z : ℍ) :
     denom (g * h) z = σ h (denom g (smulAux h z)) * denom h z := by
-  simp only [smulAux, smulAux', coe_mk, map_div₀, σ_num, σ_denom, σ_sq]
-  change _ = (_ * (_ / _) + _) * _
-  field_simp [denom_ne_zero h z]
-  simp only [denom, Units.val_mul, mul_apply, Fin.sum_univ_succ, Finset.univ_unique,
-    Fin.default_eq_zero, Finset.sum_singleton, Fin.succ_zero_eq_one, Complex.ofReal_add,
-    Complex.ofReal_mul, num]
-  ring
+  simpa [smulAux, smulAux', denom, σ_sq] using denom_cocycle g h z.im_ne_zero
 
 theorem mul_smul' (g h : GL (Fin 2) ℝ) (z : ℍ) :
     smulAux (g * h) z = smulAux g (smulAux h z) := by
   ext : 1
   simp only [smulAux, coe_mk, smulAux', map_div₀, σ_num, σ_denom, σ_mul]
   generalize hu : σ g (σ h z) = u
-  have hu : u.im ≠ 0 := by simpa only [← hu, σ_im_ne_zero] using z.im_ne_zero
+  have hu : u.im ≠ 0 := by simpa only [← hu, σ_im_ne_zero] using! z.im_ne_zero
   have hu' : (num h u / denom h u).im ≠ 0 := by
     rw [moebius_im]
     exact div_ne_zero (mul_ne_zero h.det_ne_zero hu) (normSq_denom_ne_zero _ hu)
@@ -178,7 +172,7 @@ theorem mul_smul' (g h : GL (Fin 2) ℝ) (z : ℍ) :
   conv_rhs => rw [num]
   rw [mul_div, div_add' _ _ _ (denom_ne_zero_of_im _ hu), div_mul_eq_mul_div]
   congr 1
-  simp only [num, denom, Units.val_mul, mul_apply, Fin.sum_univ_succ,
+  simp only [num, denom, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_succ,
     Finset.univ_unique, Fin.default_eq_zero, Finset.sum_singleton, Fin.succ_zero_eq_one,
     Complex.ofReal_add, Complex.ofReal_mul]
   ring
@@ -198,7 +192,7 @@ lemma coe_smul (g : GL (Fin 2) ℝ) (z : ℍ) :
 lemma coe_smul_of_det_pos {g : GL (Fin 2) ℝ} (hg : 0 < g.det.val) (z : ℍ) :
     ↑(g • z) = num g z / denom g z := by
   change smulAux' g z = _
-  rw [smulAux', σ, if_pos hg, ContinuousAlgEquiv.refl_apply, num, denom]
+  rw [smulAux', σ, ite_eq_left hg, ContinuousAlgEquiv.refl_apply, num, denom]
 
 lemma denom_cocycle_σ (g h : GL (Fin 2) ℝ) (z : ℍ) :
     denom (g * h) z = σ h (denom g ↑(h • z)) * denom h z :=
@@ -303,18 +297,15 @@ theorem specialLinearGroup_apply {R : Type*} [CommRing R] [Algebra R ℝ] (g : S
       (coe_specialLinearGroup_apply g z ▸ (g • z).im_pos) := by
   ext; simp [coe_specialLinearGroup_apply]
 
-/- these next few lemmas are *not* flagged `@simp` because of the constructors on the RHS;
+/-! these next few lemmas are *not* flagged `@simp` because of the constructors on the RHS;
 instead we use the versions with coercions to `ℂ` as simp lemmas instead. -/
+
 theorem modular_S_smul (z : ℍ) :
     ModularGroup.S • z = mk (-z : ℂ)⁻¹ z.im_inv_neg_coe_pos := by
-  rw [specialLinearGroup_apply]
-  simp [ModularGroup.S, neg_div, inv_neg]
+  simp [specialLinearGroup_apply, neg_div]
 
 theorem modular_T_zpow_smul (z : ℍ) (n : ℤ) : ModularGroup.T ^ n • z = (n : ℝ) +ᵥ z := by
-  rw [UpperHalfPlane.ext_iff, coe_vadd, add_comm, coe_specialLinearGroup_apply]
-  simp [ModularGroup.coe_T_zpow,
-    of_apply, cons_val_zero, Complex.ofReal_one, one_mul, cons_val_one,
-    zero_mul, zero_add, div_one]
+  simp [UpperHalfPlane.ext_iff, add_comm, coe_specialLinearGroup_apply, ModularGroup.coe_T_zpow]
 
 theorem modular_T_smul (z : ℍ) : ModularGroup.T • z = (1 : ℝ) +ᵥ z := by
   simpa only [zpow_one, Int.cast_one] using modular_T_zpow_smul z 1
@@ -323,9 +314,9 @@ theorem exists_SL2_smul_eq_of_apply_zero_one_eq_zero (g : SL(2, ℝ)) (hc : g 1 
     ∃ (u : { x : ℝ // 0 < x }) (v : ℝ), (g • · : ℍ → ℍ) = (v +ᵥ ·) ∘ (u • ·) := by
   obtain ⟨a, b, ha, rfl⟩ := g.fin_two_exists_eq_mk_of_apply_zero_one_eq_zero hc
   refine ⟨⟨_, mul_self_pos.mpr ha⟩, b * a, ?_⟩
-  ext1 ⟨z, hz⟩; ext1
-  suffices ↑a * z * a + b * a = b * a + a * a * z by simpa [specialLinearGroup_apply, add_mul]
-  ring
+  ext
+  simp [specialLinearGroup_apply]
+  grind
 
 theorem exists_SL2_smul_eq_of_apply_zero_one_ne_zero (g : SL(2, ℝ)) (hc : g 1 0 ≠ 0) :
     ∃ (u : { x : ℝ // 0 < x }) (v w : ℝ),
@@ -333,13 +324,13 @@ theorem exists_SL2_smul_eq_of_apply_zero_one_ne_zero (g : SL(2, ℝ)) (hc : g 1 
         (w +ᵥ ·) ∘ (ModularGroup.S • · : ℍ → ℍ) ∘ (v +ᵥ · : ℍ → ℍ) ∘ (u • · : ℍ → ℍ) := by
   have h_denom (z : ℍ) := denom_ne_zero g z
   induction g using Matrix.SpecialLinearGroup.fin_two_induction with | _ a b c d h => ?_
-  replace hc : c ≠ 0 := by simpa using hc
+  replace hc : c ≠ 0 := by simpa using! hc
   refine ⟨⟨_, mul_self_pos.mpr hc⟩, c * d, a / c, ?_⟩
   ext1 ⟨z, hz⟩; ext1
   suffices (↑a * z + b) / (↑c * z + d) = a / c - (c * d + ↑c * ↑c * z)⁻¹ by
     simpa [modular_S_smul, coe_specialLinearGroup_apply]
   replace hc : (c : ℂ) ≠ 0 := by norm_cast
-  replace h_denom : ↑c * z + d ≠ 0 := by simpa using h_denom ⟨z, hz⟩
+  replace h_denom : ↑c * z + d ≠ 0 := by simpa using! h_denom ⟨z, hz⟩
   replace h : (a * d - b * c : ℂ) = (1 : ℂ) := by norm_cast
   grind
 
@@ -358,11 +349,11 @@ lemma toSL2R_apply (z : ℍ) : z.toSL2R =
 
 @[simp] lemma coe_toSL2R (z : ℍ) : z.toSL2R = !![√z.im, z.re / √z.im; 0, 1 / √z.im] := (rfl)
 
-@[simp] lemma toSL2R_smul_I (z : ℍ) : z.toSL2R • I = z := by
+@[simp] lemma toSL2R_smul_I (z : ℍ) : z.toSL2R • .I = z := by
   have : √z.im ≠ (0 : ℂ) := by simpa [Real.sqrt_ne_zero'] using z.im_pos
   ext
   suffices z.re / √z.im + √z.im * Complex.I = z * (↑√z.im)⁻¹ by
-    rw [coe_specialLinearGroup_apply, div_eq_iff (mod_cast denom_ne_zero z.toSL2R I)]
+    rw [coe_specialLinearGroup_apply, div_eq_iff (mod_cast denom_ne_zero z.toSL2R .I)]
     simpa [add_comm]
   rw [div_add' (hc := this), mul_right_comm, ← Complex.ofReal_mul, ← Real.sqrt_mul z.im_pos.le,
     Real.sqrt_mul_self z.im_pos.le, re_add_im, div_eq_mul_inv]
@@ -402,68 +393,15 @@ lemma denom_J_mul (g : GL (Fin 2) ℝ) (τ : ℂ) : denom (J * g) τ = denom g �
 
 end J
 
+lemma upperRightHom_smul (r : ℝ) (τ : ℍ) :
+    GeneralLinearGroup.upperRightHom r • τ = r +ᵥ τ := by
+  ext
+  simp [coe_smul, coe_vadd, σ, num, denom, add_comm]
+
 end UpperHalfPlane
 
 namespace ModularGroup -- results specific to `SL(2, ℤ)`
 -- TODO: Move these elsewhere, maybe somewhere in the algebra or number theory hierarchies?
-
-section ModularScalarTowers
-
-/-- Canonical embedding of `SL(2, ℤ)` into `GL(2, ℝ)⁺`. -/
-@[deprecated "use GL(2, ℝ)" (since := "2026-04-29")]
-def coe (g : SL(2, ℤ)) : GL(2, ℝ)⁺ := ((g : SL(2, ℝ)) : GL(2, ℝ)⁺)
-
-set_option linter.deprecated false in
-@[deprecated "use GL(2, ℝ)" (since := "2026-04-29")]
-lemma coe_inj (a b : SL(2, ℤ)) : coe a = coe b ↔ a = b := by
-  refine ⟨fun h ↦ a.ext b fun i j ↦ ?_, congr_arg _⟩
-  simp only [Subtype.ext_iff, GeneralLinearGroup.ext_iff] at h
-  simpa [coe] using h i j
-
-/-- Canonical embedding of `SL(2, ℤ)` into `GL(2, ℝ)⁺`, bundled as a group hom. -/
-@[deprecated "use GL(2, ℝ)" (since := "2026-04-29")]
-def coeHom : SL(2, ℤ) →* GL(2, ℝ)⁺ := toGLPos.comp <| map <| Int.castRingHom _
-
-set_option linter.deprecated false in
-@[deprecated "use GL(2, ℝ)" (since := "2026-04-29")]
-lemma coeHom_apply (g : SL(2, ℤ)) : coeHom g = coe g := rfl
-
-set_option linter.deprecated false in
-@[deprecated "use GL(2, ℝ)" (since := "2026-04-29")]
-theorem coe_apply_complex {g : SL(2, ℤ)} {i j : Fin 2} :
-    (Units.val <| Subtype.val <| coe g) i j = (Subtype.val g i j : ℂ) :=
-  rfl
-
-set_option linter.deprecated false in
-@[deprecated "use GL(2, ℝ)" (since := "2026-04-29")]
-theorem det_coe {g : SL(2, ℤ)} : det (Units.val <| Subtype.val <| coe g) = 1 := by
-  simp only [SpecialLinearGroup.coe_GLPos_coe_GL_coe_matrix, SpecialLinearGroup.det_coe, coe]
-
-set_option linter.deprecated false in
-@[deprecated "use GL(2, ℝ)" (since := "2026-04-29")]
-lemma coe_one : coe 1 = 1 := by
-  simp only [coe, map_one]
-
-/-- Multiplication action of `SL(2, ℤ)` on `GL(2, ℝ)⁺`. -/
-@[reducible, deprecated "use GL(2, ℝ)" (since := "2026-04-29")]
-def SLOnGLPos : SMul SL(2, ℤ) GL(2, ℝ)⁺ :=
-  ⟨fun s g => s * g⟩
-
-attribute [local instance] SLOnGLPos
-
-@[deprecated "use GL(2, ℝ)" (since := "2026-04-29")]
-theorem SLOnGLPos_smul_apply (s : SL(2, ℤ)) (g : GL(2, ℝ)⁺) (z : ℍ) :
-    (s • g) • z = ((s : GL(2, ℝ)⁺) * g) • z :=
-  rfl
-
-set_option linter.deprecated false in
-@[deprecated "use GL(2, ℝ)" (since := "2026-04-29")]
-lemma SL_to_GL_tower : IsScalarTower SL(2, ℤ) GL(2, ℝ)⁺ ℍ where
-  smul_assoc s g z := by
-    simp only [SLOnGLPos_smul_apply]
-    apply mul_smul'
-
-end ModularScalarTowers
 
 section SLModularAction
 

@@ -6,7 +6,6 @@ Authors: Kim Morrison, Bhavik Mehta
 module
 
 public import Mathlib.CategoryTheory.Discrete.Basic
-public import Mathlib.Data.ULift
 
 /-!
 # The category `Discrete PUnit`
@@ -17,7 +16,6 @@ and construct the equivalence `(Discrete PUnit ⥤ C) ≌ C`.
 -/
 
 @[expose] public section
-
 
 universe w v u
 
@@ -74,16 +72,17 @@ theorem equiv_punit_iff_unique :
       exact hx ≫ hy
     suffices sub : Subsingleton (x ⟶ y) from uniqueOfSubsingleton f
     have : ∀ z, z = h.unit.app x ≫ (h.functor ⋙ h.inverse).map z ≫ h.unitInv.app y := by
-      simp
+      #adaptation_note /-- Since nightly-2026-10-21, `Discrete.functor_map_id` applies in more
+      situations, which makes Lean simplify away `z` from the right hand side. -/
+      simp [-Discrete.functor_map_id]
     apply Subsingleton.intro
     intro a b
     rw [this a, this b]
     simp only [Functor.comp_map]
     congr 3
-    apply ULift.ext
     simp [eq_iff_true_of_subsingleton]
   · rintro ⟨⟨p⟩, h⟩
-    haveI := fun x y => (h x y).some
+    have := fun x y => (h x y).some
     refine
       Nonempty.intro
         (CategoryTheory.Equivalence.mk ((Functor.const _).obj ⟨⟨⟩⟩)

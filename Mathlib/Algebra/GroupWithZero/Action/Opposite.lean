@@ -6,9 +6,7 @@ Authors: Eric Wieser
 module
 
 public import Mathlib.Algebra.Group.Action.Faithful
-public import Mathlib.Algebra.Group.Action.Opposite
 public import Mathlib.Algebra.GroupWithZero.Action.Defs
-public import Mathlib.Algebra.GroupWithZero.NeZero
 
 /-!
 # Scalar actions on and by `Mᵐᵒᵖ`
@@ -17,7 +15,7 @@ This file defines the actions on the opposite type `SMul R Mᵐᵒᵖ`, and acti
 type, `SMul Rᵐᵒᵖ M`.
 
 Note that `MulOpposite.smul` is provided in an earlier file as it is needed to
-provide the `AddMonoid.nsmul` and `AddCommGroup.zsmul` fields.
+provide the `NSMul.nsmul` and `ZSMul.zsmul` fields.
 
 ## Notation
 
@@ -42,17 +40,21 @@ Actions on the opposite type just act on the underlying type.
 
 namespace MulOpposite
 
-instance instSMulZeroClass [AddMonoid α] [SMulZeroClass M α] : SMulZeroClass M αᵐᵒᵖ where
+instance instSMulZeroClass [Zero α] [SMulZeroClass M α] : SMulZeroClass M αᵐᵒᵖ where
   smul_zero _ := unop_injective <| smul_zero _
 
-instance instSMulWithZero [MonoidWithZero M] [AddMonoid α] [SMulWithZero M α] :
+instance instSMulWithZero [Zero M] [Zero α] [SMulWithZero M α] :
     SMulWithZero M αᵐᵒᵖ where
   zero_smul _ := unop_injective <| zero_smul _ _
 
-instance instMulActionWithZero [MonoidWithZero M] [AddMonoid α] [MulActionWithZero M α] :
+instance instMulActionWithZero [MonoidWithZero M] [Zero α] [MulActionWithZero M α] :
     MulActionWithZero M αᵐᵒᵖ where
   smul_zero _ := unop_injective <| smul_zero _
   zero_smul _ := unop_injective <| zero_smul _ _
+
+instance instDistribSMul [AddZeroClass α] [DistribSMul M α] : DistribSMul M αᵐᵒᵖ where
+  smul_add _ _ _ := unop_injective <| smul_add _ _ _
+  smul_zero _ := unop_injective <| smul_zero _
 
 instance instDistribMulAction [Monoid M] [AddMonoid α] [DistribMulAction M α] :
     DistribMulAction M αᵐᵒᵖ where
@@ -65,7 +67,6 @@ instance instMulDistribMulAction [Monoid M] [Monoid α] [MulDistribMulAction M �
   smul_one _ := unop_injective <| smul_one _
 
 end MulOpposite
-
 
 /-! ### Actions _by_ the opposite type (right actions)
 

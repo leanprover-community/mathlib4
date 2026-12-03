@@ -5,28 +5,27 @@ Authors: Simon Hudon, Kim Morrison
 -/
 module
 
-public import Mathlib.CategoryTheory.EqToHom
-public import Mathlib.CategoryTheory.NatIso
 public import Mathlib.CategoryTheory.Products.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Categories of indexed families of objects.
 
 We define the pointwise category structure on indexed families of objects in a category
 (and also the dependent generalization).
-
 -/
 
 @[expose] public section
 
 namespace CategoryTheory
 
-open Functor
+open CategoryTheory.Functor
 
 universe w₀ w₁ w₂ v₁ v₂ v₃ u₁ u₂ u₃
 
 variable {I : Type w₀} {J : Type w₁} (C : I → Type u₁) [∀ i, Category.{v₁} (C i)]
-
 
 /-- `pi C` gives the Cartesian product of an indexed family of categories.
 -/
@@ -53,7 +52,7 @@ lemma ext {X Y : ∀ i, C i} {f g : X ⟶ Y} (w : ∀ i, f i = g i) : f = g :=
 /--
 The evaluation functor at `i : I`, sending an `I`-indexed family of objects to the object over `i`.
 -/
-@[simps]
+@[simps, implicit_reducible]
 def eval (i : I) : (∀ i, C i) ⥤ C i where
   obj f := f i
   map α := α i
@@ -67,14 +66,13 @@ instance (f : J → I) : (j : J) → Category ((C ∘ f) j) :=
 
 /-- Pull back an `I`-indexed family of objects to a `J`-indexed family, along a function `J → I`.
 -/
-@[simps]
+@[simps, implicit_reducible]
 def comap (h : J → I) : (∀ i, C i) ⥤ (∀ j, C (h j)) where
   obj f i := f (h i)
   map α i := α (h i)
 
 variable (I)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The natural isomorphism between
 pulling back a grading along the identity function,
 and the identity functor. -/
@@ -88,7 +86,6 @@ example (g : J → I) : (j : J) → Category (C (g j)) := by infer_instance
 variable {I}
 variable {K : Type w₂}
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The natural isomorphism comparing between
 pulling back along two successive functions, and
 pulling back along their composition
@@ -117,6 +114,7 @@ instance sumElimCategory : ∀ s : I ⊕ J, Category.{v₁} (Sum.elim C D s)
   | Sum.inl i => inferInstanceAs <| Category (C i)
   | Sum.inr j => inferInstanceAs <| Category (D j)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The bifunctor combining an `I`-indexed family of objects with a `J`-indexed family of objects
 to obtain an `I ⊕ J`-indexed family of objects.
 -/
@@ -177,14 +175,14 @@ variable {D : I → Type u₂} [∀ i, Category.{v₂} (D i)] {A : Type u₃} [C
 
 /-- Assemble an `I`-indexed family of functors into a functor between the pi types.
 -/
-@[simps]
+@[simps, implicit_reducible]
 def pi (F : ∀ i, C i ⥤ D i) : (∀ i, C i) ⥤ ∀ i, D i where
   obj f i := (F i).obj (f i)
   map α i := (F i).map (α i)
 
 /-- Similar to `pi`, but all functors come from the same category `A`
 -/
-@[simps]
+@[simps, implicit_reducible]
 def pi' (f : ∀ i, A ⥤ C i) : A ⥤ ∀ i, C i where
   obj a i := (f i).obj a
   map h i := (f i).map h
@@ -265,7 +263,6 @@ def pi (e : ∀ i, F i ≅ G i) : Functor.pi F ≅ Functor.pi G where
   hom := NatTrans.pi (fun i => (e i).hom)
   inv := NatTrans.pi (fun i => (e i).inv)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Assemble an `I`-indexed family of natural isomorphisms into a single natural isomorphism.
 -/
 @[simps]
@@ -310,7 +307,7 @@ def Pi.eqToEquivalenceFunctorIso (f : J → I) {i' j' : J} (h : i' = j') :
 attribute [local simp] eqToHom_map
 
 /-- Reindexing a family of categories gives equivalent `Pi` categories. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def Pi.equivalenceOfEquiv (e : J ≃ I) :
     (∀ j, C (e j)) ≌ (∀ i, C i) where
   functor := pi' (fun i => Pi.eval _ (e.symm i) ⋙
@@ -327,7 +324,7 @@ noncomputable def Pi.equivalenceOfEquiv (e : J ≃ I) :
     (leftUnitor _).symm)
 
 /-- A product of categories indexed by `Option J` identifies to a binary product. -/
-@[simps]
+@[simps, implicit_reducible]
 def Pi.optionEquivalence (C' : Option J → Type u₁) [∀ i, Category.{v₁} (C' i)] :
     (∀ i, C' i) ≌ C' none × (∀ (j : J), C' (some j)) where
   functor := Functor.prod' (Pi.eval C' none)
@@ -347,7 +344,7 @@ variable {D : I → Type u₂} [∀ i, Category.{v₂} (D i)]
 
 /-- Assemble an `I`-indexed family of equivalences of categories
 into a single equivalence. -/
-@[simps]
+@[simps, implicit_reducible]
 def pi (E : ∀ i, C i ≌ D i) : (∀ i, C i) ≌ (∀ i, D i) where
   functor := Functor.pi (fun i => (E i).functor)
   inverse := Functor.pi (fun i => (E i).inverse)

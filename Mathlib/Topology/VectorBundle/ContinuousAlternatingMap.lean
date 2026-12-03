@@ -5,8 +5,8 @@ Authors: Yury Kudryashov, Heather Macbeth, Floris van Doorn
 -/
 module
 
-public import Mathlib.Topology.VectorBundle.Basic
 public import Mathlib.Analysis.Normed.Module.Alternating.Basic
+public import Mathlib.Topology.VectorBundle.Basic
 
 /-!
 # The vector bundle of continuous alternating multilinear maps
@@ -25,7 +25,6 @@ norm-topology on the model fiber `F₁ [⋀^ι]→L[𝕜] F₂` using the `Vecto
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -87,7 +86,19 @@ theorem inCoordinates_eq {x₀ x : B₁} {y₀ y : B₂} {ϕ : E₁ x [⋀^ι]�
         |>.compContinuousAlternatingMap ϕ |>.compContinuousLinearMap
           (((trivializationAt F₁ E₁ x₀).continuousLinearEquivAt 𝕜 x hx).symm : F₁ →L[𝕜] E₁ x)) := by
   ext
-  simp [inCoordinates, *]
+  simp [inCoordinates, *, Function.comp_def]
+
+/-- Rewrite `ContinuousAlternatingMap.inCoordinates` using a continuous linear equivalence in the
+target, assuming only that the point belongs to the base set in the target.
+Useful when `ι` is empty and the source is therefore irrelevant. -/
+theorem inCoordinates_eq_of_mem_baseSet₂ {x₀ x : B₁} {y₀ y : B₂} {ϕ : E₁ x [⋀^ι]→L[𝕜] E₂ y}
+    (hy : y ∈ (trivializationAt F₂ E₂ y₀).baseSet) :
+    inCoordinates F₁ F₂ x₀ x y₀ y ϕ =
+      (((trivializationAt F₂ E₂ y₀).continuousLinearEquivAt 𝕜 y hy : E₂ y →L[𝕜] F₂)
+        |>.compContinuousAlternatingMap ϕ |>.compContinuousLinearMap
+          ((trivializationAt F₁ E₁ x₀).symmL 𝕜 x : F₁ →L[𝕜] E₁ x)) := by
+  ext
+  simp [inCoordinates, *, Function.comp_def]
 
 end ContinuousAlternatingMap
 
@@ -153,8 +164,8 @@ trivialization, after the bundle of continuous semilinear maps is equipped with 
 topological vector bundle structure. -/
 def continuousAlternatingMap :
     Pretrivialization (F₁ [⋀^ι]→L[𝕜] F₂) (π (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x)) where
-  toFun p := ⟨p.1, (e₂.continuousLinearMapAt 𝕜 p.1).compContinuousAlternatingMap <|
-    p.2.compContinuousLinearMap <| e₁.symmL 𝕜 p.1⟩
+  toFun p := ⟨p.proj, (e₂.continuousLinearMapAt 𝕜 p.proj).compContinuousAlternatingMap <|
+    p.snd.compContinuousLinearMap <| e₁.symmL 𝕜 p.proj⟩
   invFun p := ⟨p.1, (e₂.symmL 𝕜 p.1).compContinuousAlternatingMap <|
     p.2.compContinuousLinearMap <| e₁.continuousLinearMapAt 𝕜 p.1⟩
   source := Bundle.TotalSpace.proj ⁻¹' (e₁.baseSet ∩ e₂.baseSet)
@@ -188,8 +199,8 @@ instance continuousAlternatingMap.isLinear
 theorem continuousAlternatingMap_apply
     (p : TotalSpace (F₁ [⋀^ι]→L[𝕜] F₂) fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x) :
     continuousAlternatingMap 𝕜 ι e₁ e₂ p =
-      ⟨p.1, (e₂.continuousLinearMapAt 𝕜 p.1).compContinuousAlternatingMap <|
-        p.2.compContinuousLinearMap <| e₁.symmL 𝕜 p.1⟩ :=
+      ⟨p.proj, (e₂.continuousLinearMapAt 𝕜 p.proj).compContinuousAlternatingMap <|
+        p.snd.compContinuousLinearMap <| e₁.symmL 𝕜 p.proj⟩ :=
   rfl
 
 theorem continuousAlternatingMap_symm_apply (p : B × (F₁ [⋀^ι]→L[𝕜] F₂)) :
@@ -277,7 +288,8 @@ def vectorPrebundle :
         (mem_baseSet_trivializationAt _ _ _)
     convert! (L₁.continuousAlternatingMapCongr L₂).toHomeomorph.isInducing
     ext f
-    simp [Trivialization.linearMapAt_def_of_mem _ (mem_baseSet_trivializationAt _ _ _), L₁, L₂]
+    simp [Trivialization.linearMapAt_def_of_mem _ (mem_baseSet_trivializationAt _ _ _), L₁, L₂,
+      Function.comp_def, mem_baseSet_trivializationAt]
 
 /-- Topology on the total space of the continuous `σ`-semilinear maps between two "normable" vector
 bundles over the same base. -/
@@ -341,8 +353,8 @@ theorem baseSet_continuousAlternatingMap :
 theorem continuousAlternatingMap_apply
     (p : TotalSpace (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x)) :
     e₁.continuousAlternatingMap 𝕜 ι e₂ p =
-      ⟨p.1, (e₂.continuousLinearMapAt 𝕜 p.1 : _ →L[𝕜] _) |>.compContinuousAlternatingMap p.2
-        |>.compContinuousLinearMap (e₁.symmL 𝕜 p.1 : F₁ →L[𝕜] E₁ p.1)⟩ :=
+      ⟨p.proj, (e₂.continuousLinearMapAt 𝕜 p.proj : _ →L[𝕜] _) |>.compContinuousAlternatingMap p.snd
+        |>.compContinuousLinearMap (e₁.symmL 𝕜 p.proj : F₁ →L[𝕜] E₁ p.proj)⟩ :=
   rfl
 
 end Bundle.Trivialization
@@ -374,7 +386,7 @@ theorem trivializationAt_continuousAlternatingMap (x₀ : B) :
 theorem trivializationAt_continuousAlternatingMap_apply (x₀ : B)
     (x : TotalSpace (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x)) :
     trivializationAt (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x) x₀ x =
-      ⟨x.1, inCoordinates F₁ F₂ x₀ x.1 x₀ x.1 x.2⟩ :=
+      ⟨x.proj, inCoordinates F₁ F₂ x₀ x.proj x₀ x.proj x.snd⟩ :=
   rfl
 
 @[simp, mfld_simps]
@@ -420,21 +432,22 @@ variable [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E�
 
 variable {X : Type*} [TopologicalSpace X] {s : Set X} {x₀ : X}
 
-
 theorem continuousWithinAt_continuousAlternatingMap_bundle
     (f : X → TotalSpace (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x)) :
     ContinuousWithinAt f s x₀ ↔
-      ContinuousWithinAt (fun x ↦ (f x).1) s x₀ ∧
+      ContinuousWithinAt (fun x ↦ (f x).proj) s x₀ ∧
         ContinuousWithinAt
-          (fun x ↦ inCoordinates F₁ F₂ (f x₀).1 (f x).1 (f x₀).1 (f x).1 (f x).2) s x₀ :=
+          (fun x ↦
+            inCoordinates F₁ F₂ (f x₀).proj (f x).proj (f x₀).proj (f x).proj (f x).snd) s x₀ :=
   FiberBundle.continuousWithinAt_totalSpace ..
 
 theorem continuousAt_continuousAlternatingMap_bundle
     (f : X → TotalSpace (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x)) :
     ContinuousAt f x₀ ↔
-      ContinuousAt (fun x ↦ (f x).1) x₀ ∧
+      ContinuousAt (fun x ↦ (f x).proj) x₀ ∧
         ContinuousAt
-          (fun x ↦ inCoordinates F₁ F₂ (f x₀).1 (f x).1 (f x₀).1 (f x).1 (f x).2) x₀ :=
+          (fun x ↦
+            inCoordinates F₁ F₂ (f x₀).proj (f x).proj (f x₀).proj (f x).proj (f x).snd) x₀ :=
   FiberBundle.continuousAt_totalSpace ..
 
 end Continuity

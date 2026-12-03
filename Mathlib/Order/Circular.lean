@@ -5,8 +5,9 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Order.Lattice
 public import Mathlib.Tactic.Order
+
+import Mathlib.Order.Lattice
 
 /-!
 # Circular order hierarchy
@@ -52,7 +53,7 @@ Some concrete circular orders one encounters in the wild are `ZMod n` for `0 < n
 * `Set.cIcc`: Closed-closed circular interval.
 * `Set.cIoo`: Open-open circular interval.
 
-## Notes
+## Implementation notes
 
 There's an unsolved diamond on `OrderDual α` here. The instances `LE α → Btw αᵒᵈ` and
 `LT α → SBtw αᵒᵈ` can each be inferred in two ways:
@@ -155,7 +156,6 @@ export CircularOrder (btw_total)
 
 /-! ### Circular preorders -/
 
-
 section CircularPreorder
 
 variable {α : Type*} [CircularPreorder α]
@@ -243,7 +243,6 @@ end CircularPreorder
 
 /-! ### Circular partial orders -/
 
-
 section CircularPartialOrder
 
 variable {α : Type*} [CircularPartialOrder α]
@@ -256,7 +255,6 @@ theorem Btw.btw.antisymm {a b c : α} (h : btw a b c) : btw c b a → a = b ∨ 
 end CircularPartialOrder
 
 /-! ### Circular orders -/
-
 
 section CircularOrder
 
@@ -290,7 +288,6 @@ theorem btw_iff_not_sbtw {a b c : α} : btw a b c ↔ ¬sbtw c b a :=
 end CircularOrder
 
 /-! ### Circular intervals -/
-
 
 namespace Set
 
@@ -328,18 +325,17 @@ theorem right_mem_cIcc (a b : α) : b ∈ cIcc a b :=
 
 theorem compl_cIcc {a b : α} : (cIcc a b)ᶜ = cIoo b a := by
   ext
-  rw [Set.mem_cIoo, sbtw_iff_not_btw, cIcc, mem_compl_iff, mem_setOf]
+  rw [Set.mem_cIoo, sbtw_iff_not_btw, cIcc, mem_compl_iff, mem_ofPred]
 
 theorem compl_cIoo {a b : α} : (cIoo a b)ᶜ = cIcc b a := by
   ext
-  rw [Set.mem_cIcc, btw_iff_not_sbtw, cIoo, mem_compl_iff, mem_setOf]
+  rw [Set.mem_cIcc, btw_iff_not_sbtw, cIoo, mem_compl_iff, mem_ofPred]
 
 end CircularOrder
 
 end Set
 
 /-! ### Circularizing instances -/
-
 
 /-- The betweenness relation obtained from "looping around" `≤`.
 See note [reducible non-instances]. -/
@@ -416,7 +412,6 @@ abbrev LinearOrder.toCircularOrder (α : Type*) [LinearOrder α] : CircularOrder
       · exact Or.inr (Or.inr <| Or.inl ⟨hba, hac⟩) }
 
 /-! ### Dual constructions -/
-
 
 namespace OrderDual
 

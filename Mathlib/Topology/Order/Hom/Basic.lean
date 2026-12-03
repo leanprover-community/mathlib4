@@ -29,7 +29,6 @@ be satisfied by itself and all stricter types.
 
 @[expose] public section
 
-
 open Function
 
 variable {F α β γ δ : Type*}
@@ -76,7 +75,6 @@ instance : CoeTC F (α →Co β) :=
 end ContinuousOrderHomClass
 /-! ### Top homomorphisms -/
 
-
 namespace ContinuousOrderHom
 
 variable [TopologicalSpace α] [Preorder α] [TopologicalSpace β]
@@ -89,9 +87,10 @@ variable [Preorder β] [TopologicalSpace γ] [Preorder γ] [TopologicalSpace δ]
 def toContinuousMap (f : α →Co β) : C(α, β) :=
   { f with }
 
+@[macro_inline]
 instance instFunLike : FunLike (α →Co β) α β where
   coe f := f.toFun
-  coe_injective' f g h := by
+  coe_injective f g h := by
     obtain ⟨⟨_, _⟩, _⟩ := f
     obtain ⟨⟨_, _⟩, _⟩ := g
     congr

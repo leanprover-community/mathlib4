@@ -49,7 +49,6 @@ def extendRight : IntermediateField K M := F.map (Algebra.algHom K L M)
 /-- The isomorphism between `F` and its image `F.extendRight M` in `M`. -/
 noncomputable def extendRightEquiv : F ≃ₐ[K] (F.extendRight M) := F.equivMap (Algebra.algHom K L M)
 
-@[simp]
 theorem algebraMap_extendRightEquiv (a : F) :
     algebraMap (F.extendRight M) M (extendRightEquiv F M a) = algebraMap F M a := rfl
 
@@ -87,7 +86,7 @@ noncomputable instance algebra : Algebra S (F.extendRight M) where
   algebraMap := (algebraMap S M).codRestrict (F.extendRight M).toSubalgebra (algebraMap_mem F M ·)
   commutes' _ _ := Subtype.ext <| by simp [Algebra.commutes]
   smul_def' s x := Subtype.ext <| by
-    convert_to s • (x : M) = _
+    convert_to! s • (x : M) = _
     rw [MulMemClass.coe_mul, RingHom.codRestrict_apply, ← Algebra.smul_def]
 
 -- Check there is no diamond
@@ -117,7 +116,6 @@ noncomputable def _root_.IntermediateField.extendRightEquiv' : F ≃ₐ[S] (F.ex
 theorem coe_extendRightEquiv' (a : F) :
     (extendRightEquiv' F M S a : M) = algebraMap F M a := rfl
 
-@[simp]
 theorem algebraMap_extendRightEquiv' (a : F) :
     algebraMap (F.extendRight M) M (extendRightEquiv' F M S a) = algebraMap F M a := rfl
 

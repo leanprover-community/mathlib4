@@ -5,7 +5,7 @@ Authors: Eric Wieser
 -/
 module
 
-public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.NumberTheory.Zsqrtd.Basic
 
 /-!
@@ -16,7 +16,6 @@ It is in a separate file to avoid pulling in all of `Data.Real` into `Data.Zsqrt
 -/
 
 @[expose] public section
-
 
 namespace Zsqrtd
 

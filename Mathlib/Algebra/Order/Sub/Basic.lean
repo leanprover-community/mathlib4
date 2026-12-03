@@ -5,11 +5,10 @@ Authors: Floris van Doorn
 -/
 module
 
-public import Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+public import Mathlib.Algebra.Group.Even
 public import Mathlib.Algebra.Order.Monoid.Canonical.Defs
 public import Mathlib.Algebra.Order.Sub.Unbundled.Basic
-public import Mathlib.Algebra.Group.Equiv.Basic
-public import Mathlib.Algebra.Group.Even
+
 /-!
 # Lemmas about subtraction in unbundled canonically ordered monoids
 -/
@@ -78,7 +77,6 @@ end AddLECancellable
 
 /-! #### Lemmas where addition is order-reflecting. -/
 
-
 section Contra
 
 variable [AddLeftReflectLE α]
@@ -106,7 +104,6 @@ end Contra
 end CanonicallyOrderedAddCommMonoid
 
 /-! ### Lemmas in a linearly canonically ordered monoid. -/
-
 
 section CanonicallyLinearOrderedAddCommMonoid
 
@@ -177,7 +174,6 @@ end Contra
 
 /-! ### Lemmas about `max` and `min`. -/
 
-
 theorem tsub_add_eq_max : a - b + b = max a b := by
   rcases le_total a b with h | h
   · rw [max_eq_right h, tsub_eq_zero_of_le h, zero_add]
@@ -191,7 +187,7 @@ theorem tsub_add_min : a - b + min a b = a := by
   rw [← tsub_min, @tsub_add_cancel_of_le]
   apply min_le_left
 
--- `Odd.tsub` requires `CanonicallyLinearOrderedSemiring`, which we don't have
+-- TODO: Should we introduce `Odd.tsub`? It will probably only be used by `ℕ`.
 lemma Even.tsub [AddLeftReflectLE α] {m n : α} (hm : Even m) (hn : Even n) :
     Even (m - n) := by
   obtain ⟨a, rfl⟩ := hm

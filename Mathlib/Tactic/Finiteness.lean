@@ -45,7 +45,6 @@ public meta section
 open Aesop.BuiltinRules in
 attribute [aesop (rule_sets := [finiteness]) safe -50] assumption intros
 
-set_option linter.unusedTactic false in
 add_aesop_rules safe tactic (rule_sets := [finiteness]) (by positivity)
 
 /-- `finiteness` proves goals of the form `*** < ∞` and (equivalently) `*** ≠ ∞` in the extended
@@ -58,6 +57,7 @@ lemma or rule added to the `finiteness` ruleset, except that all `simp` rules ar
 This tactic is extensible. By adding more rules, `finiteness` can prove more goals. For example:
 * `@[aesop (rule_sets := [finiteness]) safe 50] lemma ...`
 * `add_aesop_rules safe tactic (rule_sets := [finiteness]) (by ...)`
+
 (Note that a `simp` rule cannot be added this way, since all `simp` rules are disabled.)
 
 * `finiteness (clause)` customizes the `aesop` call using the given clause. See `aesop`
@@ -93,7 +93,6 @@ macro_rules
 | `(tactic| finiteness? $c:Aesop.tactic_clause* [$h,*]) =>
   `(tactic| · ($[have := $h];*); finiteness? $c*)
 
-
 @[tactic_alt finiteness]
 syntax (name := finiteness_nonterminal)
 "finiteness_nonterminal" Aesop.tactic_clause* (ppSpace "[" term,* "]")? : tactic
@@ -110,7 +109,7 @@ macro_rules
   `(tactic| · ($[have := $h];*); finiteness_nonterminal $c*)
 
 /-!
- We register `finiteness` with the `hint` tactic.
- -/
+We register `finiteness` with the `hint` tactic.
+-/
 register_hint 1000 finiteness
 register_try?_tactic (priority := 1000) finiteness

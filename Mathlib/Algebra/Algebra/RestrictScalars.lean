@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Algebra.Tower
 
 /-!
-
 # The `RestrictScalars` type alias
 
 See the documentation attached to the `RestrictScalars` definition for advice on how and when to
@@ -43,7 +42,6 @@ refer to restricting the scalar type in a bundled type, such as from `A →ₗ[R
 -/
 
 @[expose] public section
-
 
 variable (R S M A : Type*)
 
@@ -128,7 +126,7 @@ theorem IsScalarTower.restrictScalars [Module S M] :
 /-- This instance is only relevant when `RestrictScalars.moduleOrig` is available as an instance.
 -/
 instance RestrictScalars.isScalarTower [Module S M] : IsScalarTower R S (RestrictScalars R S M) :=
-   IsScalarTower.restrictScalars R S M
+  IsScalarTower.restrictScalars R S M
 
 end
 
