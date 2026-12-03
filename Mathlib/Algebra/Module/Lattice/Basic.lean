@@ -35,7 +35,7 @@ We do not require a lattice to be full. See `Submodule.IsFullLattice` for full l
 - `Submodule.IsLattice.inf_left`, `Submodule.IsLattice.inf_right`: over a
   Noetherian ring, the intersection of a lattice with a submodule is a lattice.
 
-## Future work
+## TODO
 
 In the fraction field setting with `V = ι → K` for finite `ι`, scaling a lattice by a unit of `K`
 again gives a lattice, which yields a homothety relation. For `R` a DVR and `ι = Fin 2`, the
@@ -60,7 +60,7 @@ variable {R : Type*} [CommRing R]
 namespace Submodule
 
 /-- An `R`-submodule `M` of an `A`-module `V` is a lattice if it is finitely generated and every
-`R`-linearly independent subset of `M` is `A`-linearly independent. If `A is a field, this is
+`R`-linearly independent subset of `M` is `A`-linearly independent. If `A` is a field, this is
 equivalent to the `R`-rank of `M` being equal to the `A`-rank of its `A`-span, see
 `Submodule.IsLattice.iff_fg_and_finrank_span_eq_finrank`.
 
