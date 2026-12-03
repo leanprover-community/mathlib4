@@ -50,7 +50,6 @@ variable (A B C G H : Type*) [Monoid A] [Monoid B] [Monoid C] [CommGroup G] [Gro
   [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace C]
   [TopologicalSpace G] [TopologicalSpace H] [IsTopologicalGroup G] [IsTopologicalGroup H]
 
--- open Additive in
 /-- The Pontryagin dual of `A` is the group of continuous homomorphism `A → Circle`. -/
 @[to_additive AddPontryaginDual
 /-- The additive Pontryagin dual of `A` is the group of continuous additive homomorphisms
