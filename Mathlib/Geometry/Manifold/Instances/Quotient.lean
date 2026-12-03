@@ -17,6 +17,8 @@ This file contains results about quotients of manifolds by group actions.
 
 ## Main results
 
+* `MulAction.contMDiffTransitions_quotientMk`: if the action is `C^n`, the quotient map
+  `M → orbitRel.Quotient G M` satisfies `ContMDiffTransitions`.
 * `MulAction.instChartedSpaceQuotient`: a choice of charted space structure on the quotient of a
   charted space by a free, properly discontinuous group action.
 * `MulAction.isManifold_quotient_of_contMDiffConstSMul`: if, additionally, the action is `C^n`,
@@ -24,7 +26,9 @@ This file contains results about quotients of manifolds by group actions.
 
 ## TODO
 
-* if the action is free, properly discontinuous and `C^n`, the projection `M → M⧸G` is `C^n`.
+* if the action is free, properly discontinuous and `C^n`, the projection
+  `M → orbitRel.Quotient G M` is `C^n`. This will follow from the corresponding TODO in
+  `Mathlib.Geometry.Manifold.ContMDiffTransitions`.
 
 ## Tags
 
