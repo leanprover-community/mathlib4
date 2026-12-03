@@ -84,8 +84,8 @@ modules of a library, so every Mathlib module needs these files, not only the mo
 them. Lake rebuilds Mathlib when one of them changes. `Cache.KeyInputs.externalInputsFile`
 explains why the cache key does the same.
 
-TODO: if Lake supports `needs` for single modules, follow the TODO of
-`Cache.KeyInputs.externalInputsFile`.
+TODO: if Lake supports `needs` for single modules, add each file only to the modules that read it,
+both here and in the cache key (also see `Cache.KeyInputs.externalInputsFile`).
 -/
 target embeddedInputs pkg : Unit := do
   let listFile := pkg.dir / "external-inputs.json"

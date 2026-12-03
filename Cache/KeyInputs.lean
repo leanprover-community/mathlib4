@@ -88,10 +88,8 @@ gives the cache key the same dependencies, so the `.trace` file in each cached m
 the trace that Lake computes. These files change rarely, so a full rebuild after a change costs
 little.
 
-TODO: if Lake supports `needs` for single modules, map each `embedded` file to the modules that
-read it. Then use the mapping in both `lakefile.lean` and the hashes of those modules, in place of
-the root hash. The two must change together, so that the `.trace` files in the cache agree with
-Lake.
+TODO: if Lake supports `needs` for single modules, add each `embedded` file only to the modules
+that read it, both here and in Lake (also see `embeddedInputs` in `lakefile.lean`).
 -/
 def externalInputsFile : FilePath := "external-inputs.json"
 
