@@ -138,30 +138,40 @@ def runLogger (x : LoggerIO α) (cfg : LogConfig := {}) : IO α := do
 
 /-- Runs `x`, Lake's download of the `total` artifacts of the package `name`, and throws if it
 fails. Lake logs each downloaded artifact at the level `info`. A progress line replaces these log
-entries, in the format of the progress line of the legacy cache. Lake's warnings and errors pass
-through. -/
+entries, in the format of the progress line of the legacy cache. It updates every 100 ms in a
+terminal and every 5 s otherwise, because a CI log shows each update on a separate line. Lake's
+warnings and errors pass through. -/
 def downloadWithProgress (name : String) (total : Nat) (x : LoggerIO α) : IO α := do
+  let stdout ← IO.getStdout
   let clearLine := if (← IO.getEnv "TERM").isSome then "\x1b[K" else ""
+  let interval := if ← stdout.isTty then 100 else 5000
   let passThrough : MonadLog BaseIO ← ({ outLv := .warning } : LogConfig).getLogger
   let done ← IO.mkRef 0
-  let last ← IO.mkRef 0
+  let last ← IO.mkRef (← IO.monoMsNow)
+  -- Whether a progress line without a line break is on the screen.
+  let lineOpen ← IO.mkRef false
   let logger : MonadLog BaseIO := ⟨fun e => do
     if e.level matches .info && (e.message.splitOn "downloaded artifact").length > 1 then
       let n ← done.modifyGet fun n => (n + 1, n + 1)
       let now ← IO.monoMsNow
-      if now - (← last.get) ≥ 100 then
+      if now - (← last.get) ≥ interval then
         last.set now
+        lineOpen.set true
         discard <| (do
-          IO.print s!"\r{name}: downloaded {n}/{total} artifacts{clearLine}"
-          (← IO.getStdout).flush).toBaseIO
+          stdout.putStr s!"\r{name}: downloaded {n}/{total} artifacts{clearLine}"
+          stdout.flush).toBaseIO
     else
-      if (← done.get) > 0 then
-        discard <| (do IO.println ""; (← IO.getStdout).flush).toBaseIO
+      if ← lineOpen.get then
+        lineOpen.set false
+        discard <| (do stdout.putStrLn ""; stdout.flush).toBaseIO
       passThrough.logEntry e⟩
-  let .ok a ← (x.run logger).toBaseIO
-    | IO.println ""
+  let result ← (x.run logger).toBaseIO
+  let downloaded ← done.get
+  let .ok a := result
+    | if ← lineOpen.get then stdout.putStrLn ""
       throw <| IO.userError "the Lake cache operation failed"
-  IO.println s!"\r{name}: {total} artifacts in Lake's cache{clearLine}"
+  stdout.putStrLn
+    s!"\r{name}: {total} artifacts in Lake's cache ({downloaded} downloaded){clearLine}"
   return a
 
 /-- The packages that `dir` stages: each subdirectory with an `outputs.jsonl`, by name, mathlib
