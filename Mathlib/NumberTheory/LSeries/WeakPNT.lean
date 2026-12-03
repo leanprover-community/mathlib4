@@ -271,7 +271,8 @@ private theorem tendsto_one_add_mobius_div :
       sum_range_le n := ?_
       continuousOn := ?_
       eqOn s hs := (?_ : _ = _ - 1 / (s - 1)) }
-  · grw [← (abs_le.mp ArithmeticFunction.abs_moebius_le_one).1]
+  · change (0 : ℝ) ≤ 1 + (μ n : ℝ)
+    grw [← (abs_le.mp ArithmeticFunction.abs_moebius_le_one).1]
     simp
   · calc
       _ ≤ ∑ _ ∈ _, (2 : ℝ) := Finset.sum_le_sum fun i _ ↦ (by
