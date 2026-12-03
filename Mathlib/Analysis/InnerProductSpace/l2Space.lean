@@ -562,9 +562,6 @@ protected theorem hasSum_orthogonalProjectionOnto {U : Submodule 𝕜 E} [Comple
   simpa only [b.repr_apply_apply, inner_orthogonalProjectionOnto_eq_of_mem_left] using
     b.hasSum_repr (U.orthogonalProjectionOnto x)
 
-@[deprecated (since := "2026-05-05")] alias hasSum_orthogonalProjection :=
-  HilbertBasis.hasSum_orthogonalProjectionOnto
-
 theorem finite_spans_dense [DecidableEq E] (b : HilbertBasis ι 𝕜 E) :
     (⨆ J : Finset ι, span 𝕜 (J.image b : Set E)).topologicalClosure = ⊤ :=
   eq_top_iff.mpr <| b.dense_span.ge.trans (by
@@ -572,6 +569,14 @@ theorem finite_spans_dense [DecidableEq E] (b : HilbertBasis ι 𝕜 E) :
     exact topologicalClosure_mono (span_mono <| Set.range_subset_iff.mpr fun i =>
       Set.mem_iUnion_of_mem {i} <| Finset.mem_coe.mpr <| Finset.mem_image_of_mem _ <|
       Finset.mem_singleton_self i))
+
+/-- In finite dimensions, the cardinality of a Hilbert basis is the dimension of the vector space.
+
+Note that because of junk value alignment the finite-dimensionality assumption is not present (the
+LHS and RHS are both `0` in infinite dimensions). -/
+protected theorem finrank_eq_natCard (b : HilbertBasis ι 𝕜 E) : Module.finrank 𝕜 E = Nat.card ι :=
+  b.orthonormal.linearIndependent.finrank_eq_natCard_of_dense <|
+    Submodule.dense_iff_topologicalClosure_eq_top.mpr b.dense_span
 
 variable [CompleteSpace E]
 
