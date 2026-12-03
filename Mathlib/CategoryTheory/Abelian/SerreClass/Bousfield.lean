@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Abelian.SerreClass.MorphismProperty
 public import Mathlib.CategoryTheory.Localization.Bousfield
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bousfield localizations with respect to Serre classes
 
@@ -19,16 +22,15 @@ is the localization of `C` with respect to the Serre class
 `G.kernel` consisting of the objects in `D`
 that are sent to a zero object by `G`.
 (We also translate this in terms of a left Bousfield localization.)
-
 -/
 
-@[expose] public section
+public section
 
 namespace CategoryTheory
 
 open Localization Limits MorphismProperty
 
-variable {C D : Type*} [Category C] [Category D]
+variable {C D : Type*} [Category* C] [Category* D]
   [Abelian C] [Abelian D] (G : D ⥤ C)
   [PreservesFiniteLimits G] [PreservesFiniteColimits G]
 
@@ -47,10 +49,10 @@ lemma isoModSerre_kernel_eq_inverseImage_isomorphisms :
 
 variable {G}
 
-lemma isoModSerre_kernel_eq_leftBousfield_W_of_rightAdjoint
+lemma isoModSerre_kernel_eq_isLocal_of_rightAdjoint
     {F : C ⥤ D} (adj : G ⊣ F) [F.Full] [F.Faithful] :
-    G.kernel.isoModSerre = LeftBousfield.W (· ∈ Set.range F.obj) := by
-  rw [LeftBousfield.W_eq_inverseImage_isomorphisms adj,
+    G.kernel.isoModSerre = ObjectProperty.isLocal (· ∈ Set.range F.obj) := by
+  rw [ObjectProperty.isLocal_eq_inverseImage_isomorphisms adj,
     isoModSerre_kernel_eq_inverseImage_isomorphisms]
 
 lemma isLocalization_isoModSerre_kernel_of_leftAdjoint

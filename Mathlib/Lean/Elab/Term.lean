@@ -1,12 +1,16 @@
 /-
 Copyright (c) 2023 Kyle Miller. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Kyle Miller
+Authors: Kyle Miller, Thomas R. Murrills
 -/
 module
 
 public import Mathlib.Init
-public import Lean.Elab.Term
+
+meta import Lean.Elab.Term
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Additions to `Lean.Elab.Term`

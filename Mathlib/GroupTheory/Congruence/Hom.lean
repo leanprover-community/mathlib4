@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.Hom.Defs
 public import Mathlib.GroupTheory.Congruence.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Congruence relations and homomorphisms
 
@@ -28,7 +31,6 @@ quotient monoid
 
 @[expose] public section
 
-
 variable (M : Type*) {N : Type*} {P : Type*}
 
 open Function Setoid
@@ -40,19 +42,19 @@ namespace Con
 section Mul
 variable {F} [Mul M] [Mul N] [Mul P] [FunLike F M N] [MulHomClass F M N]
 
-
 /-- The natural homomorphism from a magma to its quotient by a congruence relation. -/
 @[to_additive (attr := simps) /-- The natural homomorphism from an additive magma to its quotient by
 an additive congruence relation. -/]
 def mkMulHom (c : Con M) : MulHom M c.Quotient where
   toFun := (↑)
   map_mul' _ _ := rfl
+
 /-- The kernel of a multiplicative homomorphism as a congruence relation. -/
 @[to_additive /-- The kernel of an additive homomorphism as an additive congruence relation. -/]
 def ker (f : F) : Con M where
   toSetoid := Setoid.ker f
   mul' h1 h2 := by
-    dsimp [Setoid.ker, onFun] at *
+    dsimp +instances [Setoid.ker, onFun] at *
     rw [map_mul, h1, h2, map_mul]
 
 @[to_additive (attr := norm_cast)]
@@ -64,6 +66,7 @@ theorem ker_coeMulHom (f : F) : ker (f : MulHom M N) = ker f := rfl
 theorem ker_rel (f : F) {x y} : ker f x y ↔ f x = f y :=
   Iff.rfl
 
+/-- The kernel of the quotient map induced by a congruence relation `c` equals `c`. -/
 @[to_additive (attr := simp) /-- The kernel of the quotient map induced by an additive congruence
 relation `c` equals `c`. -/]
 theorem ker_mkMulHom_eq (c : Con M) : ker (mkMulHom c) = c :=
@@ -107,7 +110,7 @@ the order-preserving bijection between the set of additive congruence relations 
 the additive congruence relations on the quotient of `M` by `c`. -/]
 def correspondence {c : Con M} : { d // c ≤ d } ≃o Con c.Quotient where
   toFun d :=
-    d.1.mapOfSurjective (mkMulHom c) (by rw [Con.ker_mkMulHom_eq]; exact d.2) <|
+    d.val.mapOfSurjective (mkMulHom c) (by rw [Con.ker_mkMulHom_eq]; exact d.property)
       Quotient.mk_surjective
   invFun d :=
     ⟨comap ((↑) : M → c.Quotient) (fun _ _ => rfl) d, fun x y h =>
@@ -116,18 +119,20 @@ def correspondence {c : Con M} : { d // c ≤ d } ≃o Con c.Quotient where
     Subtype.ext_iff.2 <|
       ext fun x y =>
         ⟨fun ⟨a, b, H, hx, hy⟩ =>
-          d.1.trans (d.1.symm <| d.2 <| c.eq.1 hx) <| d.1.trans H <| d.2 <| c.eq.1 hy,
+          d.val.trans (d.val.symm <| d.property <| c.eq.1 hx) <|
+            d.val.trans H <| d.property <| c.eq.1 hy,
           fun h => ⟨_, _, h, rfl, rfl⟩⟩
   right_inv d :=
-    ext fun x y =>
-      ⟨fun ⟨_, _, H, hx, hy⟩ =>
-        hx ▸ hy ▸ H,
-        Con.induction_on₂ x y fun w z h => ⟨w, z, h, rfl, rfl⟩⟩
+    Con.ext fun x y ↦ by
+      refine ⟨?_, Con.induction_on₂ x y fun w z h => ⟨w, z, h, rfl, rfl⟩⟩
+      rintro ⟨a, b, H, rfl, rfl⟩
+      exact H
   map_rel_iff' {s t} := by
     constructor
     · intro h x y hs
       rcases h ⟨x, y, hs, rfl, rfl⟩ with ⟨a, b, ht, hx, hy⟩
-      exact t.1.trans (t.1.symm <| t.2 <| c.eq.1 hx) (t.1.trans ht (t.2 <| c.eq.1 hy))
+      exact t.val.trans (t.val.symm <| t.property <| c.eq.1 hx)
+        (t.val.trans ht (t.property <| c.eq.1 hy))
     · exact Relation.map_mono
 
 end Mul
@@ -181,6 +186,7 @@ theorem comap_eq {f : N →* M} : comap f f.map_mul c = ker (c.mk'.comp f) :=
 
 variable (c) (f : M →* P)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The homomorphism on the quotient of a monoid by a congruence relation `c` induced by a
 homomorphism constant on `c`'s equivalence classes. -/
 @[to_additive /-- The homomorphism on the quotient of an `AddMonoid` by an additive congruence
@@ -258,7 +264,7 @@ relation on `M` whose induced map from the quotient of `M` to `P` is injective. 
 is the unique additive congruence relation on `M` whose induced map from the quotient of `M`
 to `P` is injective. -/]
 theorem ker_eq_lift_of_injective (H : c ≤ ker f) (h : Injective (c.lift f H)) : ker f = c :=
-  toSetoid_inj <| Setoid.ker_eq_lift_of_injective f H h
+  toSetoid_injective <| Setoid.ker_eq_lift_of_injective f H h
 
 variable {c}
 
@@ -282,7 +288,7 @@ theorem kerLift_mk (x : M) : kerLift f x = f x :=
 @[to_additive /-- An `AddMonoid` homomorphism `f` induces an injective homomorphism on the quotient
 by `f`'s kernel. -/]
 theorem kerLift_injective (f : M →* P) : Injective (kerLift f) := fun x y =>
-  Quotient.inductionOn₂' x y fun _ _ => (ker f).eq.2
+  Quotient.inductionOn₂ x y fun _ _ => (ker f).eq.2
 
 /-- Given congruence relations `c, d` on a monoid such that `d` contains `c`, `d`'s quotient
 map induces a homomorphism from the quotient by `c` to the quotient by `d`. -/

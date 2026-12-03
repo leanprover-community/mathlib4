@@ -1,15 +1,17 @@
 /-
 Copyright (c) 2020 Fox Thomson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Fox Thomson, Martin Dvorak
+Authors: Fox Thomson, Martin Dvorak, Rudy Peterson
 -/
 module
 
 public import Mathlib.Algebra.Order.Kleene
-public import Mathlib.Algebra.Ring.Hom.Defs
-public import Mathlib.Data.Set.Lattice
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Set.Lattice.Image
 public import Mathlib.Tactic.DeriveFintype
-import Mathlib.Data.Fintype.Sum
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Languages
@@ -34,6 +36,8 @@ with respect to other language operations.
 * `l∗`: Kleene star – language of strings consisting of arbitrarily many members of `l`
   concatenated together. Note that this notation uses the Unicode asterisk operator `∗`, as opposed
   to the more common ASCII asterisk `*`.
+* `lᶜ`: complement, language of strings `x` such that `x ∉ l`
+* `l ⊓ m`: intersection of languages `l` and `m`
 
 ## Main definitions
 
@@ -46,13 +50,13 @@ with respect to other language operations.
 * `Language.self_eq_mul_add_iff`: Arden's lemma – if a language `l` satisfies the equation
   `l = m * l + n`, and `m` doesn't contain the empty string,
   then `l` is the language `m∗ * n`
-
 -/
 
 @[expose] public section
 
+open List Set
 
-open List Set Computability
+open scoped Computability
 
 universe v
 
@@ -61,14 +65,13 @@ variable {α β γ : Type*}
 /-- A language is a set of strings over an alphabet. -/
 def Language (α) :=
   Set (List α)
+deriving CompleteAtomicBooleanAlgebra
 
 namespace Language
 
 instance : Membership (List α) (Language α) := ⟨Set.Mem⟩
 instance : Singleton (List α) (Language α) := ⟨Set.singleton⟩
 instance : Insert (List α) (Language α) := ⟨Set.insert⟩
-instance instCompleteAtomicBooleanAlgebra : CompleteAtomicBooleanAlgebra (Language α) :=
-  Set.instCompleteAtomicBooleanAlgebra
 
 variable {l m : Language α} {a b x : List α}
 
@@ -125,8 +128,6 @@ theorem ext {l m : Language α} (h : ∀ (x : List α), x ∈ l ↔ x ∈ m) : l
 theorem notMem_zero (x : List α) : x ∉ (0 : Language α) :=
   id
 
-@[deprecated (since := "2025-05-23")] alias not_mem_zero := notMem_zero
-
 @[simp]
 theorem mem_one (x : List α) : x ∈ (1 : Language α) ↔ x = [] := by rfl
 
@@ -157,6 +158,7 @@ theorem nil_mem_kstar (l : Language α) : [] ∈ l∗ :=
 instance : OrderedSub (Language α) where
   tsub_le_iff_right _ _ _ := sdiff_le_iff'
 
+set_option backward.isDefEq.respectTransparency false in
 instance instSemiring : Semiring (Language α) where
   add_assoc := union_assoc
   zero_add := empty_union
@@ -186,9 +188,11 @@ def map (f : α → β) : Language α →+* Language β where
   map_add' := image_union _
   map_mul' _ _ := image_image2_distrib <| fun _ _ => map_append
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem map_id (l : Language α) : map id l = l := by simp [map]
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem map_map (g : β → γ) (f : α → β) (l : Language α) : map g (map f l) = map (g ∘ f) l := by
   simp [map, image_image]
@@ -217,10 +221,6 @@ instance : MulLeftMono (Language α) where
 instance : MulRightMono (Language α) where
   elim _ _ _ := image2_subset_right
 
-@[deprecated mul_le_mul' (since := "2025-10-26")]
-theorem le_mul_congr {l₁ l₂ m₁ m₂ : Language α} : l₁ ≤ m₁ → l₂ ≤ m₂ → l₁ * l₂ ≤ m₁ * m₂ :=
-  mul_le_mul'
-
 theorem mem_iSup {ι : Sort v} {l : ι → Language α} {x : List α} : (x ∈ ⨆ i, l i) ↔ ∃ i, x ∈ l i :=
   mem_iUnion
 
@@ -242,11 +242,11 @@ theorem add_iSup {ι : Sort v} [Nonempty ι] (l : ι → Language α) (m : Langu
 
 theorem iSup_sub {ι : Sort v} (l : ι → Language α) (m : Language α) :
     (⨆ i, l i) - m = ⨆ i, l i - m :=
-  iUnion_diff _ _
+  iUnion_sdiff _ _
 
 theorem sub_iSup {ι : Sort v} [Nonempty ι] (l : ι → Language α) (m : Language α) :
     (m - ⨆ i, l i) = ⨅ i, m - l i :=
-  diff_iUnion _ _
+  sdiff_iUnion _ _
 
 theorem mem_pow {l : Language α} {x : List α} {n : ℕ} :
     x ∈ l ^ n ↔ ∃ S : List (List α), x = S.flatten ∧ S.length = n ∧ ∀ y ∈ S, y ∈ l := by
@@ -284,32 +284,23 @@ theorem one_add_self_mul_kstar_eq_kstar (l : Language α) : 1 + l * l∗ = l∗ 
 theorem one_add_kstar_mul_self_eq_kstar (l : Language α) : 1 + l∗ * l = l∗ := by
   rw [mul_self_kstar_comm, one_add_self_mul_kstar_eq_kstar]
 
-instance : KleeneAlgebra (Language α) :=
-  { instSemiring, instCompleteAtomicBooleanAlgebra with
-    kstar := fun L ↦ L∗,
-    one_le_kstar := fun a _ hl ↦ ⟨[], hl, by simp⟩,
-    mul_kstar_le_kstar := fun a ↦ (one_add_self_mul_kstar_eq_kstar a).le.trans' le_sup_right,
-    kstar_mul_le_kstar := fun a ↦ (one_add_kstar_mul_self_eq_kstar a).le.trans' le_sup_right,
-    kstar_mul_le_self := fun l m h ↦ by
-      rw [kstar_eq_iSup_pow, iSup_mul]
-      refine iSup_le (fun n ↦ ?_)
-      induction n with
-      | zero => simp
-      | succ n ih =>
-        rw [pow_succ, mul_assoc (l^n) l m]
-        exact le_trans (mul_le_mul_left' h _) ih,
-    mul_kstar_le_self := fun l m h ↦ by
-      rw [kstar_eq_iSup_pow, mul_iSup]
-      refine iSup_le (fun n ↦ ?_)
-      induction n with
-      | zero => simp
-      | succ n ih =>
-        rw [pow_succ, ← mul_assoc m (l^n) l]
-        exact le_trans (mul_le_mul_right' ih _) h }
-
-@[deprecated add_le_add (since := "2025-10-26")]
-theorem le_add_congr {l₁ l₂ m₁ m₂ : Language α} : l₁ ≤ m₁ → l₂ ≤ m₂ → l₁ + l₂ ≤ m₁ + m₂ :=
-  add_le_add
+instance : KleeneAlgebra (Language α) where
+  __ : OrderBot (Language α) := inferInstance
+  one_le_kstar a _ hl := ⟨[], hl, by simp⟩
+  mul_kstar_le_kstar a := (one_add_self_mul_kstar_eq_kstar a).le.trans' le_sup_right
+  kstar_mul_le_kstar a := (one_add_kstar_mul_self_eq_kstar a).le.trans' le_sup_right
+  kstar_mul_le_self l m h := by
+    rw [kstar_eq_iSup_pow, iSup_mul]
+    refine iSup_le fun n ↦ ?_
+    induction n with
+    | zero => simp
+    | succ n ih => grw [pow_succ, mul_assoc, h, ih]
+  mul_kstar_le_self l m h := by
+    rw [kstar_eq_iSup_pow, mul_iSup]
+    refine iSup_le fun n ↦ ?_
+    induction n with
+    | zero => simp
+    | succ n ih => grw [pow_succ, ← mul_assoc m (l ^ n) l, ih, h]
 
 /-- **Arden's lemma** -/
 theorem self_eq_mul_add_iff {l m n : Language α} (hm : [] ∉ m) : l = m * l + n ↔ l = m∗ * n where
@@ -376,6 +367,7 @@ lemma reverse_reverse (l : Language α) : l.reverse.reverse = l := reverse_invol
 @[simp]
 lemma reverse_add (l m : Language α) : (l + m).reverse = l.reverse + m.reverse := rfl
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma reverse_mul (l m : Language α) : (l * m).reverse = m.reverse * l.reverse := by
   simp only [mul_def, reverse_eq_image, image2_image_left, image2_image_right, image_image2,
@@ -409,15 +401,11 @@ lemma reverse_pow (l : Language α) (n : ℕ) : (l ^ n).reverse = l.reverse ^ n 
 lemma reverse_kstar (l : Language α) : l∗.reverse = l.reverse∗ := by
   simp only [kstar_eq_iSup_pow, reverse_iSup, reverse_pow]
 
+@[simp]
+lemma mem_inf {x : List α} {l m : Language α} : x ∈ l ⊓ m ↔ x ∈ l ∧ x ∈ m := by
+  apply Set.mem_inter_iff
+
+lemma compl_compl (l : Language α) : lᶜᶜ = l :=
+  _root_.compl_compl l
+
 end Language
-
-/-- Symbols for use by all kinds of grammars. -/
-inductive Symbol (T N : Type*)
-  /-- Terminal symbols (of the same type as the language) -/
-  | terminal (t : T) : Symbol T N
-  /-- Nonterminal symbols (must not be present when the word being generated is finalized) -/
-  | nonterminal (n : N) : Symbol T N
-deriving
-  DecidableEq, Repr, Fintype
-
-attribute [nolint docBlame] Symbol.proxyType Symbol.proxyTypeEquiv

@@ -5,7 +5,10 @@ Authors: Sébastien Gouëzel, Mario Carneiro
 -/
 module
 
-public meta import Mathlib.Tactic.Nontriviality.Core
+public import Mathlib.Tactic.Nontriviality.Core
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # The `nontriviality` tactic. -/
 

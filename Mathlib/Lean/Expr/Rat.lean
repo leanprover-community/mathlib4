@@ -5,9 +5,12 @@ Authors: Mario Carneiro, Kim Morrison
 -/
 module
 
-public import Mathlib.Init
-public import Batteries.Tactic.Alias
 public import Lean.ToExpr
+
+import Mathlib.Init
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Additional operations on Expr and rational numbers
@@ -21,11 +24,6 @@ This file defines some operations involving `Expr` and rational numbers.
 -/
 
 public section
-
-open Lean in
-instance : ToExpr Rat where
-  toExpr q := mkApp2 (.const ``mkRat []) (toExpr q.num) (toExpr q.den)
-  toTypeExpr := .const ``Rat [0]
 
 namespace Lean.Expr
 
@@ -49,6 +47,7 @@ def rat? (e : Expr) : Option Rat := do
 
 /--
 Test if an expression represents an explicit number written in normal form:
+
 * A "natural number in normal form" is an expression `OfNat.ofNat n`, even if it is not of type `ℕ`,
   as long as `n` is a literal.
 * An "integer in normal form" is an expression which is either a natural number in number form,

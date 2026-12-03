@@ -5,12 +5,9 @@ Authors: Antoine Chambert-Loir
 -/
 module
 
-public import Mathlib.Data.Finsupp.Lex
-public import Mathlib.Data.Finsupp.MonomialOrder
-public import Mathlib.Data.Finsupp.WellFounded
-public import Mathlib.Data.List.TFAE
-public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import Mathlib.RingTheory.MvPolynomial.MonomialOrder
+
+import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 
 /-! # Division algorithm with respect to monomial orders
 
@@ -19,16 +16,16 @@ Let `R` be a commutative ring, `σ` a type of indeterminates and `m : MonomialOr
 a monomial ordering on `σ →₀ ℕ`.
 
 Consider a family of polynomials `b : ι → MvPolynomial σ R` with invertible leading coefficients
-(with respect to `m`) : we assume `hb : ∀ i, IsUnit (m.leadingCoeff (b i))`).
+(with respect to `m`): we assume `hb : ∀ i, IsUnit (m.leadingCoeff (b i))`.
 
 * `MonomialOrder.div hb f` furnishes
   - a finitely supported family `g : ι →₀ MvPolynomial σ R`
   - and a “remainder” `r : MvPolynomial σ R`
-such that the three properties hold:
-  (1) One has `f = ∑ (g i) * (b i) + r`
-  (2) For every `i`, `m.degree ((g i) * (b i)` is less than or equal to that of `f`
-  (3) For every `i`, every monomial in the support of `r` is strictly smaller
-    than the leading term of `b i`,
+    such that the three properties hold:
+    1. One has `f = ∑ (g i) * (b i) + r`
+    2. For every `i`, `m.degree ((g i) * (b i)` is less than or equal to that of `f`
+    3. For every `i`, every monomial in the support of `r` is strictly smaller
+       than the leading term of `b i`,
 
 The proof is done by induction, using two standard constructions
 
@@ -41,9 +38,9 @@ The proof is done by induction, using two standard constructions
 
 * `MonomialOrder.div_single` is the variant of `MonomialOrder.div` for a single polynomial.
 
+## References
 
-## Reference : [Becker-Weispfenning1993]
-
+[Becker-Weispfenning1993]
 -/
 
 @[expose] public section
@@ -96,16 +93,16 @@ theorem degree_reduce_lt {f b : MvPolynomial σ R} (hb : IsUnit (m.leadingCoeff 
       m.degree ((monomial (m.degree f - m.degree b)) (hb.unit⁻¹ * m.leadingCoeff f)) +
         m.degree b := by
     classical
-    rw [degree_monomial, if_neg]
+    rw [degree_monomial, ite_eq_right]
     · ext d
       rw [tsub_add_cancel_of_le hbf]
     · simp only [Units.mul_right_eq_zero, leadingCoeff_eq_zero_iff]
       intro hf0
       apply hf
       simp [hf0]
-  have H' : coeff (m.degree f) (m.reduce hb f) = 0 := by
-    simp only [reduce, coeff_sub, sub_eq_zero]
-    nth_rewrite 2 [H]
+  have H' : (m.reduce hb f).coeff (m.degree f) = 0 := by
+    simp only [reduce, AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply, sub_eq_zero]
+    nth_rewrite 3 [H]
     rw [coeff_mul_of_degree_add (m := m), leadingCoeff_monomial, mul_comm, ← mul_assoc,
       IsUnit.mul_val_inv, one_mul, ← leadingCoeff]
   rw [lt_iff_le_and_ne]
@@ -146,7 +143,7 @@ theorem div {ι : Type*} {b : ι → MvPolynomial σ R}
         simp only [hj, hb0, Finsupp.single_eq_same, zero_add]
         apply le_of_eq
         simp only [EmbeddingLike.apply_eq_iff_eq]
-        apply degree_smul (Units.isRegular _)
+        apply degree_smul_of_isRegular (Units.isRegular _)
       · simp only [Finsupp.single_eq_of_ne hj, mul_zero, degree_zero, map_zero]
         apply bot_le
     · simp
@@ -187,10 +184,10 @@ theorem div {ι : Type*} {b : ι → MvPolynomial σ R}
     · exact H'.2.2
   · suffices ∃ (g' : ι →₀ MvPolynomial σ R), ∃ r',
         (m.subLTerm f = Finsupp.linearCombination (MvPolynomial σ R) b g' + r') ∧
-        (∀ i, m.degree ((b  i) * (g' i)) ≼[m] m.degree (m.subLTerm f)) ∧
+        (∀ i, m.degree ((b i) * (g' i)) ≼[m] m.degree (m.subLTerm f)) ∧
         (∀ c ∈ r'.support, ∀ i, ¬ m.degree (b i) ≤ c) by
       obtain ⟨g', r', H'⟩ := this
-      use g', r' +  monomial (m.degree f) (m.leadingCoeff f)
+      use g', r' + monomial (m.degree f) (m.leadingCoeff f)
       constructor
       · simp [← add_assoc, ← H'.1, subLTerm]
       constructor
@@ -209,16 +206,22 @@ theorem div {ι : Type*} {b : ι → MvPolynomial σ R}
       simp only [Finsupp.coe_zero, Pi.zero_apply, mul_zero, degree_zero, map_zero]
       exact bot_le
     · exact (div hb) (m.subLTerm f)
-termination_by WellFounded.wrap
-  ((isWellFounded_iff m.syn fun x x_1 ↦ x < x_1).mp m.wf) (m.toSyn (m.degree f))
+termination_by WellFounded.wrap m.wellFoundedLT_syn (m.toSyn (m.degree f))
 decreasing_by
-· exact deg_reduce
-· apply degree_sub_LTerm_lt
-  intro hf0
-  apply hf'0
-  simp only [subLTerm, sub_eq_zero]
-  nth_rewrite 1 [eq_C_of_degree_eq_zero hf0, hf0]
-  simp
+  · exact deg_reduce
+  · apply degree_sub_LTerm_lt
+    intro hf0
+    apply hf'0
+    simp only [subLTerm, sub_eq_zero]
+    nth_rewrite 1 [eq_C_of_degree_eq_zero hf0, hf0]
+    simp
+
+/-!
+Module doc as workaround for a parser error that prevents using `set_option`
+after a `decreasing_by` block with focus dots.
+
+See https://github.com/leanprover/lean4/issues/12573
+-/
 
 /-- Division by a *set* of multivariate polynomials
 whose leading coefficients are invertible with respect to a monomial order -/
@@ -245,10 +248,22 @@ theorem div_single {b : MvPolynomial σ R}
   simp only [Set.mem_singleton_iff, forall_eq] at h2
   simp only at h1
   refine ⟨q, r, ?_, h1, h2⟩
-  rw [hgr]
-  simp only [Finsupp.linearCombination, Finsupp.coe_lsum, LinearMap.coe_smulRight, LinearMap.id_coe,
-    id_eq, smul_eq_mul, add_left_inj]
-  rw [Finsupp.sum_eq_single ⟨b, by simp⟩ _ (by simp)]
-  simp +contextual
+  simp [Finsupp.linearCombination, Finsupp.sum_eq_single (⟨b, by simp⟩ : ({b} : Set _)), q, hgr]
+
+theorem div_single_of_isWeightedHomogeneous {M : Type*} [AddCommMonoid M] [PartialOrder M]
+    [CanonicallyOrderedAdd M] [Sub M] [OrderedSub M] [AddLeftReflectLE M] {w : σ → M} {i n : M}
+    {b f : MvPolynomial σ R} (hb : IsUnit (m.leadingCoeff b)) (hbi : b.IsWeightedHomogeneous w i)
+    (hf : f.IsWeightedHomogeneous w n) (hin : i ≤ n) :
+    ∃ g r : MvPolynomial σ R, g.IsWeightedHomogeneous w (n - i) ∧ r.IsWeightedHomogeneous w n ∧
+      f = g * b + r ∧ ∀ c ∈ r.support, ¬m.degree b ≤ c := by
+  classical
+  obtain ⟨g, r, hgr, -, hr⟩ := m.div_single hb f
+  apply_fun weightedHomogeneousComponent w n at hgr
+  rw [hf.weightedHomogeneousComponent_same, map_add,
+    weightedHomogeneousComponent_mul_of_isWeightedHomogeneous_right hbi hin] at hgr
+  refine ⟨_, _, weightedHomogeneousComponent_isWeightedHomogeneous (n - i) g,
+    weightedHomogeneousComponent_isWeightedHomogeneous n r, hgr, fun c hc ↦ ?_⟩
+  rw [support_weightedHomogeneousComponent, Finset.mem_filter] at hc
+  exact hr c hc.1
 
 end MonomialOrder

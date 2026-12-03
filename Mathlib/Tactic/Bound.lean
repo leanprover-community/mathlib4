@@ -7,12 +7,12 @@ module
 
 public meta import Aesop
 public meta import Mathlib.Tactic.Bound.Attribute
-public meta import Mathlib.Tactic.Lemma
-public meta import Mathlib.Tactic.Linarith.Frontend
 public meta import Mathlib.Tactic.NormNum.Core
+public import Mathlib.Tactic.Bound.Attribute
+public import Mathlib.Tactic.Linarith.Frontend
 
 /-!
-## The `bound` tactic
+# The `bound` tactic
 
 `bound` is an `aesop` wrapper that proves inequalities by straightforward recursion on structure,
 assuming that intermediate terms are nonnegative or positive as needed.  It also has some support
@@ -30,7 +30,7 @@ them via `have` before calling `bound`.
 
 See `MathlibTest/Bound/bound.lean` for tests.
 
-### Calc usage
+## Calc usage
 
 Since `bound` requires the inequality proof to exactly match the structure of the expression, it is
 often useful to iterate between `bound` and `rw / simp` using `calc`.  Here is an example:
@@ -46,7 +46,7 @@ lemma le_sqr_add {c z : ℂ} (cz : abs c ≤ abs z) (z3 : 3 ≤ abs z) :
     _ ≥ 2 * abs z := by bound
 ```
 
-### Aesop rules
+## Aesop rules
 
 `bound` uses threes types of aesop rules: `apply`, `forward`, and closing `tactic`s.  To register a
 lemma as an `apply` rule, tag it with `@[bound]`.  It will be automatically converted into either a
@@ -67,7 +67,7 @@ inequalities.  Another example is `HasFPowerSeriesOnBall.r_pos`, so that `bound`
 power series present in the context have positive radius of convergence.  Custom `@[bound_forward]`
 rules that similarly expose inequalities inside structures are often useful.
 
-### Guessing apply rules
+## Guessing apply rules
 
 There are several cases where there are two standard ways to recurse down an inequality, and it is
 not obvious which is correct without more information.  For example, `a ≤ min b c` is registered as
@@ -82,14 +82,14 @@ Currently the two types of guessing rules are
 1. `min` and `max` rules, for both `≤` and `<`
 2. `pow` and `rpow` monotonicity rules which branch on `1 ≤ a` or `a ≤ 1`.
 
-### Closing tactics
+## Closing tactics
 
 We close numerical goals with `norm_num` and `linarith`.
 -/
 
 public meta section
 
-open Lean Elab Meta Term Mathlib.Tactic Syntax
+open Lean Mathlib.Tactic
 open Lean.Elab.Tactic (liftMetaTactic liftMetaTactic' TacticM getMainGoal)
 
 namespace Mathlib.Tactic.Bound
@@ -179,11 +179,11 @@ end Guessing
 /-!
 ### Closing tactics
 
-TODO: Kim Morrison noted that we could check for `ℕ` or `ℤ` and try `omega` as well.
+TODO: Kim Morrison noted that we could check for `ℕ` or `ℤ` and try `lia` as well.
 -/
 
 /-- Close numerical goals with `norm_num` -/
-def boundNormNum : Aesop.RuleTac :=
+meta def boundNormNum : Aesop.RuleTac :=
   Aesop.SingleRuleTac.toRuleTac fun i => do
     let tac := do Mathlib.Meta.NormNum.elabNormNum .missing .missing .missing
     let goals ← Lean.Elab.Tactic.run i.goal tac |>.run'
@@ -192,7 +192,7 @@ def boundNormNum : Aesop.RuleTac :=
 attribute [aesop unsafe 10% tactic (rule_sets := [Bound])] boundNormNum
 
 /-- Close numerical and other goals with `linarith` -/
-def boundLinarith : Aesop.RuleTac :=
+meta def boundLinarith : Aesop.RuleTac :=
   Aesop.SingleRuleTac.toRuleTac fun i => do
     Linarith.linarith false [] {} i.goal
     return (#[], none, some .hundred)
@@ -204,7 +204,8 @@ attribute [aesop unsafe 5% tactic (rule_sets := [Bound])] boundLinarith
 
 /-- Aesop configuration for `bound` -/
 def boundConfig : Aesop.Options := {
-  enableSimp := false
+  enableSimp := false,
+  terminal := true
 }
 
 end Mathlib.Tactic.Bound
@@ -239,7 +240,7 @@ by turning the goal into `b * c ≤ a * c`, then using `mul_le_mul_of_nonneg_rig
 contains lemmas for goals of the form `1 ≤ x, 1 < x, x ≤ 1, x < 1`.  Conversely, `gcongr` can prove
 inequalities for more types of relations, supports all `positivity` functionality, and is likely
 faster since it is more specialized (not built atop `aesop`). -/
-syntax "bound " (" [" term,* "]")? : tactic
+syntax "bound" (" [" term,* "]")? : tactic
 
 -- Plain `bound` elaboration, with no hypotheses
 elab_rules : tactic
@@ -258,3 +259,4 @@ We register `bound` with the `hint` tactic.
 -/
 
 register_hint 70 bound
+register_try?_tactic (priority := 70) bound

@@ -5,17 +5,17 @@ Authors: Kim Morrison, Nicolò Cavalleri
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Pi
-public import Mathlib.Algebra.Order.Group.Lattice
 public import Mathlib.Topology.ContinuousMap.Algebra
 public import Mathlib.Topology.ContinuousMap.Ordered
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Continuous maps as a lattice ordered group
 -/
 
-@[expose] public section
-
+public section
 
 /-!
 We now provide formulas for `f ⊓ g` and `f ⊔ g`, where `f g : C(α, β)`,
@@ -29,12 +29,12 @@ variable {β : Type*} [TopologicalSpace β]
 
 section Lattice
 
-/-! `C(α, β)`is a lattice ordered group -/
+/-! `C(α, β)` is a lattice ordered group. -/
 
 @[to_additive]
 instance [PartialOrder β] [CommMonoid β] [IsOrderedMonoid β] [ContinuousMul β] :
     IsOrderedMonoid C(α, β) where
-  mul_le_mul_left _ _ hfg c x := mul_le_mul_left' (hfg x) (c x)
+  mul_le_mul_left _ _ hfg c x := mul_le_mul_left (hfg x) (c x)
 
 variable [Group β] [IsTopologicalGroup β] [Lattice β] [TopologicalLattice β]
 

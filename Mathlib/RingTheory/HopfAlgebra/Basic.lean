@@ -5,7 +5,8 @@ Authors: Ali Ramsey
 -/
 module
 
-public import Mathlib.RingTheory.Bialgebra.Basic
+public import Mathlib.RingTheory.Bialgebra.Equiv
+public import Mathlib.RingTheory.Coalgebra.Convolution
 
 /-!
 # Hopf algebras
@@ -17,15 +18,20 @@ In this file we define `HopfAlgebra`, and provide instances for:
 ## Main definitions
 
 * `HopfAlgebra R A` : the Hopf algebra structure on an `R`-bialgebra `A`.
-* `HopfAlgebra.antipode` : The `R`-linear map `A →ₗ[R] A`.
+* `HopfAlgebra.antipode` : the `R`-linear map `A →ₗ[R] A`.
+* `HopfAlgebra.ofConvInverse` : construct a Hopf algebra from a two-sided convolution inverse
+  of the identity.
+* `HopfAlgebra.ofAlgHom` : the same for commutative `A`, with `AlgHom` hypotheses.
+* `BialgEquiv.hopfAlgebra` : transfer a Hopf algebra structure along a bialgebra isomorphism.
+
+## Main results
+
+* `HopfAlgebra.antipode_one` : the antipode of the unit is the unit.
+* `HopfAlgebra.antipode_mul` : the antipode is an antihomomorphism: `S(ab) = S(b)S(a)`.
 
 ## TODO
 
-* Uniqueness of Hopf algebra structure on a bialgebra (i.e. if the algebra and coalgebra structures
-  agree then the antipodes must also agree).
-
-* `antipode 1 = 1` and `antipode (a * b) = antipode b * antipode a`, so in particular if `A` is
-  commutative then `antipode` is an algebra homomorphism.
+* If `A` is commutative then `antipode` is an algebra homomorphism.
 
 * If `A` is commutative then `antipode` is necessarily a bijection and its square is
   the identity.
@@ -38,11 +44,9 @@ so we could deduce the facts here from an equivalence `HopfAlgCat R ≌ Hopf (Mo
 * <https://en.wikipedia.org/wiki/Hopf_algebra>
 
 * [C. Kassel, *Quantum Groups* (§III.3)][Kassel1995]
-
-
 -/
 
-@[expose] public section
+public section
 
 open Bialgebra
 
@@ -70,19 +74,20 @@ namespace HopfAlgebra
 
 export HopfAlgebraStruct (antipode)
 
-variable {R : Type u} {A : Type v} [CommSemiring R] [Semiring A] [HopfAlgebra R A] {a : A}
+variable {R : Type u} {A : Type v} {ι : Type*} [CommSemiring R] [Semiring A] [HopfAlgebra R A]
+  {a : A}
 
 @[simp]
 theorem mul_antipode_rTensor_comul_apply (a : A) :
     LinearMap.mul' R A ((antipode R).rTensor A (Coalgebra.comul a)) =
     algebraMap R A (Coalgebra.counit a) :=
-  LinearMap.congr_fun mul_antipode_rTensor_comul a
+  congr($mul_antipode_rTensor_comul a)
 
 @[simp]
 theorem mul_antipode_lTensor_comul_apply (a : A) :
     LinearMap.mul' R A ((antipode R).lTensor A (Coalgebra.comul a)) =
     algebraMap R A (Coalgebra.counit a) :=
-  LinearMap.congr_fun mul_antipode_lTensor_comul a
+  congr($mul_antipode_lTensor_comul a)
 
 @[simp]
 theorem antipode_one :
@@ -91,28 +96,22 @@ theorem antipode_one :
 
 open Coalgebra
 
-lemma sum_antipode_mul_eq_algebraMap_counit (repr : Repr R a) :
+lemma sum_antipode_mul_eq_algebraMap_counit (repr : Repr R a ι) :
     ∑ i ∈ repr.index, antipode R (repr.left i) * repr.right i =
       algebraMap R A (counit a) := by
   simpa [← repr.eq, map_sum] using congr($(mul_antipode_rTensor_comul (R := R)) a)
 
-@[deprecated (since := "2025-05-29")]
-alias sum_antipode_mul_eq := sum_antipode_mul_eq_algebraMap_counit
-
-lemma sum_mul_antipode_eq_algebraMap_counit (repr : Repr R a) :
+lemma sum_mul_antipode_eq_algebraMap_counit (repr : Repr R a ι) :
     ∑ i ∈ repr.index, repr.left i * antipode R (repr.right i) =
       algebraMap R A (counit a) := by
   simpa [← repr.eq, map_sum] using congr($(mul_antipode_lTensor_comul (R := R)) a)
 
-@[deprecated (since := "2025-05-29")]
-alias sum_mul_antipode_eq := sum_mul_antipode_eq_algebraMap_counit
-
-lemma sum_antipode_mul_eq_smul (repr : Repr R a) :
+lemma sum_antipode_mul_eq_smul (repr : Repr R a ι) :
     ∑ i ∈ repr.index, antipode R (repr.left i) * repr.right i =
       counit (R := R) a • 1 := by
   rw [sum_antipode_mul_eq_algebraMap_counit, Algebra.smul_def, mul_one]
 
-lemma sum_mul_antipode_eq_smul (repr : Repr R a) :
+lemma sum_mul_antipode_eq_smul (repr : Repr R a ι) :
     ∑ i ∈ repr.index, repr.left i * antipode R (repr.right i) =
       counit (R := R) a • 1 := by
   rw [sum_mul_antipode_eq_algebraMap_counit, Algebra.smul_def, mul_one]
@@ -128,6 +127,29 @@ lemma sum_mul_antipode_eq_smul (repr : Repr R a) :
   ext; exact counit_antipode _
 
 end HopfAlgebra
+
+namespace BialgEquiv
+variable {R A B : Type*} [CommSemiring R] [Semiring A] [Semiring B] [Bialgebra R A]
+  [HopfAlgebra R B]
+
+open Coalgebra HopfAlgebra
+
+/-- Transfer a Hopf algebra structure along an isomorphism of bialgebras. -/
+@[instance_reducible]
+def hopfAlgebra (e : A ≃ₐc[R] B) : HopfAlgebra R A where
+  antipode := (e.symm : B ≃ₗ[R] A).toLinearMap ∘ₗ antipode R ∘ₗ (e : A ≃ₗ[R] B).toLinearMap
+  mul_antipode_rTensor_comul := by
+    ext a
+    refine EquivLike.injective e ?_
+    simpa [← (ℛ R a).eq, AlgHomClass.commutes] using
+      sum_antipode_mul_eq_algebraMap_counit <| (ℛ R a).induced e.toCoalgHom
+  mul_antipode_lTensor_comul := by
+    ext a
+    refine EquivLike.injective e ?_
+    simpa [← (ℛ R a).eq, AlgHomClass.commutes] using
+      sum_mul_antipode_eq_algebraMap_counit <| (ℛ R a).induced e.toCoalgHom
+
+end BialgEquiv
 
 namespace CommSemiring
 
@@ -145,3 +167,40 @@ instance toHopfAlgebra : HopfAlgebra R R where
 theorem antipode_eq_id : antipode R (A := R) = .id := rfl
 
 end CommSemiring
+
+namespace HopfAlgebra
+
+variable {R A : Type*}
+
+open Coalgebra WithConv LinearMap
+
+/-- Upgrade a bialgebra to a Hopf algebra by specifying a convolution inverse of the identity. -/
+abbrev ofConvInverse [CommSemiring R] [Semiring A] [Bialgebra R A]
+    (antipode : A →ₗ[R] A)
+    (antipode_convMul_id : toConv antipode * toConv LinearMap.id = 1)
+    (id_convMul_antipode : toConv LinearMap.id * toConv antipode = 1) :
+    HopfAlgebra R A where
+  antipode := antipode
+  mul_antipode_rTensor_comul := by simpa using! congr(($antipode_convMul_id).ofConv)
+  mul_antipode_lTensor_comul := by simpa using! congr(($id_convMul_antipode).ofConv)
+
+/-- Upgrade a commutative bialgebra to a Hopf algebra by specifying the antipode `A →ₐ[R] A`
+with appropriate conditions. -/
+abbrev ofAlgHom [CommSemiring R] [CommSemiring A] [Bialgebra R A]
+    (antipode : A →ₐ[R] A)
+    (mul_antipode_rTensor_comul :
+      ((Algebra.TensorProduct.lift antipode (.id R A) fun _ ↦ Commute.all _).comp
+        (Bialgebra.comulAlgHom R A)) = (Algebra.ofId R A).comp (Bialgebra.counitAlgHom R A))
+    (mul_antipode_lTensor_comul :
+      (Algebra.TensorProduct.lift (.id R A) antipode fun _ _ ↦ Commute.all _ _).comp
+        (Bialgebra.comulAlgHom R A) = (Algebra.ofId R A).comp (Bialgebra.counitAlgHom R A)) :
+    HopfAlgebra R A :=
+  ofConvInverse antipode.toLinearMap
+    (WithConv.ext <| by
+      simpa [← Algebra.TensorProduct.lmul'_comp_map]
+        using! congr(($mul_antipode_rTensor_comul).toLinearMap))
+    (WithConv.ext <| by
+      simpa [← Algebra.TensorProduct.lmul'_comp_map]
+        using! congr(($mul_antipode_lTensor_comul).toLinearMap))
+
+end HopfAlgebra

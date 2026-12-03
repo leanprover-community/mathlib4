@@ -5,10 +5,12 @@ Authors: Jovan Gerbscheid
 -/
 module
 
-public import Mathlib.Lean.Meta.RefinedDiscrTree.Lookup
 public import Mathlib.Lean.Meta.RefinedDiscrTree.Initialize
+public import Mathlib.Lean.Meta.RefinedDiscrTree.Lookup
 
 /-!
+# Refined discrimination trees
+
 A discrimination tree for the purpose of unifying local expressions with library results.
 
 This data structure is based on `Lean.Meta.DiscrTree` and `Lean.Meta.LazyDiscrTree`,
@@ -58,17 +60,15 @@ and includes many more features.
   Depending on the configuration, β-reduction and ζ-reduction may be disabled, so the resulting
   applied lambda expressions or let-expressions are indexed by `Key.opaque`.
 
-
 ## Lazy computation
 
 To encode an `Expr` as a sequence of `Key`s, we start with a `LazyEntry` and
-we have a incremental evaluation function of type
+we have an incremental evaluation function of type
 `LazyEntry → MetaM (Option (List (Key × LazyEntry)))`, which computes the next keys
 and lazy entries, or returns `none` if the last key has been reached already.
 
-The `RefinedDiscrTree` then stores these `LazyEntries` at its leafs, and evaluates them
+The `RefinedDiscrTree` then stores these `LazyEntries` at its leaves, and evaluates them
 only if the lookup algorithm reaches this leaf.
-
 
 ## Alternative optimizations
 
@@ -81,10 +81,10 @@ data-structure linearly, since copies of the data structure must regularly be st
 environment. For `fun_prop` this is not a serious problem since it doesn't have that many
 different lemmas anyways.
 
-#### Future work:
+### Future work
+
 Make a version of `RefinedDiscrTree` that is optimal for tactics like `simp` and
 `fun_prop`. This would mean using a persistent data structure, and possibly a non-lazy structure.
-
 
 ## Matching vs Unification
 
@@ -94,9 +94,9 @@ Most applications use matching, and the only common use case where unification i
 type class search. Since the intended applications of the `RefinedDiscrTree` currently use
 matching, the lookup algorithm is most optimized for matching.
 
-#### Future work:
-Improve the unification lookup.
+### Future work
 
+Improve the unification lookup.
 -/
 
 public section
@@ -107,7 +107,7 @@ variable {α : Type}
 
 /-- Creates the core context used for initializing a tree using the current context. -/
 private def withTreeCtx (ctx : Core.Context) : Core.Context :=
-  { ctx with maxHeartbeats := 0, diag := getDiag ctx.options }
+  { ctx with maxHeartbeats := 0 }
 
 /-- Returns candidates from all imported modules that match the expression. -/
 def findImportMatches
@@ -119,15 +119,13 @@ def findImportMatches
   setNGen ngen
   let _ : Inhabited (IO.Ref (Option (RefinedDiscrTree α))) := ⟨← IO.mkRef none⟩
   let ref := EnvExtension.getState ext (← getEnv)
-  -- empty the reference `ref`, so that the reference count stays 1
-  let importTree? ← ref.modifyGet fun tree? => (tree?, none)
-  let importTree ← importTree?.getDM do
+  let importTree ← (← ref.get).getDM do
     profileitM Exception  "RefinedDiscrTree import initialization" (← getOptions) <|
       withTheReader Core.Context withTreeCtx <|
         createImportedDiscrTree cNGen (← getEnv) addEntry constantsPerTask capacityPerTask
   let (importCandidates, importTree) ← getMatch importTree ty false false
   ref.set (some importTree)
-  MonadExcept.ofExcept importCandidates
+  return importCandidates
 
 /-- Returns candidates from this module that match the expression. -/
 def findModuleMatches (moduleRef : ModuleDiscrTreeRef α) (ty : Expr) : MetaM (MatchResult α) := do
@@ -135,7 +133,7 @@ def findModuleMatches (moduleRef : ModuleDiscrTreeRef α) (ty : Expr) : MetaM (M
     let discrTree ← moduleRef.ref.get
     let (localCandidates, localTree) ← getMatch discrTree ty false false
     moduleRef.ref.set localTree
-    MonadExcept.ofExcept localCandidates
+    return localCandidates
 
 /--
 `findMatches` combines `findImportMatches` and `findModuleMatches`.

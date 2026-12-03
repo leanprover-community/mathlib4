@@ -5,9 +5,7 @@ Authors: Joseph Myers
 -/
 module
 
-public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-public import Mathlib.Geometry.Euclidean.Projection
-public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Euclidean.Sphere.PolePolar
 
 /-!
 # Tangency for spheres.
@@ -15,9 +13,6 @@ public import Mathlib.Geometry.Euclidean.Sphere.Basic
 This file defines notions of spheres being tangent to affine subspaces and other spheres.
 
 ## Main definitions
-
-* `EuclideanGeometry.Sphere.orthRadius`: the affine subspace orthogonal to the radius vector at
-  a point (the tangent space, if that point lies in the sphere).
 
 * `EuclideanGeometry.Sphere.IsTangentAt`: the property of an affine subspace being tangent to a
   sphere at a given point.
@@ -48,108 +43,20 @@ This file defines notions of spheres being tangent to affine subspaces and other
 * `EuclideanGeometry.Sphere.IsExtTangent`: the property of two spheres being externally tangent.
 
 * `EuclideanGeometry.Sphere.IsIntTangent`: the property of two spheres being internally tangent.
-
 -/
 
 @[expose] public section
-
 
 namespace EuclideanGeometry
 
 namespace Sphere
 
-open AffineSubspace RealInnerProductSpace
-open scoped Affine
+open AffineSubspace
+
+open scoped RealInnerProductSpace Affine
 
 variable {V P : Type*}
 variable [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P]
-
-/-- The affine subspace orthogonal to the radius vector of the sphere `s` at the point `p` (in
-the typical cases, `p` lies in `s` and this is the tangent space). -/
-def orthRadius (s : Sphere P) (p : P) : AffineSubspace ℝ P := .mk' p (ℝ ∙ (p -ᵥ s.center))ᗮ
-
-lemma self_mem_orthRadius (s : Sphere P) (p : P) : p ∈ s.orthRadius p :=
-  self_mem_mk' _ _
-
-lemma mem_orthRadius_iff_inner_left {s : Sphere P} {p x : P} :
-    x ∈ s.orthRadius p ↔ ⟪x -ᵥ p, p -ᵥ s.center⟫ = 0 := by
-  rw [orthRadius, mem_mk', Submodule.mem_orthogonal_singleton_iff_inner_left]
-
-lemma mem_orthRadius_iff_inner_right {s : Sphere P} {p x : P} :
-    x ∈ s.orthRadius p ↔ ⟪p -ᵥ s.center, x -ᵥ p⟫ = 0 := by
-  rw [mem_orthRadius_iff_inner_left, inner_eq_zero_symm]
-
-@[simp] lemma direction_orthRadius (s : Sphere P) (p : P) :
-    (s.orthRadius p).direction = (ℝ ∙ (p -ᵥ s.center))ᗮ := by
-  rw [orthRadius, direction_mk']
-
-@[simp] lemma orthRadius_center (s : Sphere P) : s.orthRadius s.center = ⊤ := by
-  simp [orthRadius]
-
-@[simp] lemma center_mem_orthRadius_iff {s : Sphere P} {p : P} :
-    s.center ∈ s.orthRadius p ↔ p = s.center := by
-  rw [mem_orthRadius_iff_inner_left, ← neg_vsub_eq_vsub_rev, inner_neg_left]
-  simp
-
-lemma orthRadius_le_orthRadius_iff {s : Sphere P} {p q : P} :
-    s.orthRadius p ≤ s.orthRadius q ↔ p = q ∨ q = s.center := by
-  refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
-  · have h' := direction_le h
-    simp only [direction_orthRadius] at h'
-    have h'' := Submodule.orthogonal_le h'
-    simp only [Submodule.orthogonal_orthogonal, Submodule.span_singleton_le_iff_mem,
-      Submodule.mem_span_singleton] at h''
-    rcases h'' with ⟨r, hr⟩
-    have hp : p ∈ s.orthRadius q := h (s.self_mem_orthRadius p)
-    rw [mem_orthRadius_iff_inner_left, ← vsub_sub_vsub_cancel_right p q s.center, ← hr,
-      inner_sub_left, real_inner_smul_left, real_inner_smul_right, ← mul_assoc, ← sub_mul,
-      mul_eq_zero] at hp
-    rcases hp with hp | hp
-    · nth_rw 1 [← one_mul r] at hp
-      rw [← sub_mul, mul_eq_zero] at hp
-      rcases hp with hp | rfl
-      · rw [sub_eq_zero] at hp
-        rw [← hp, one_smul, vsub_left_cancel_iff] at hr
-        exact .inl hr
-      · rw [zero_smul, eq_comm, vsub_eq_zero_iff_eq] at hr
-        exact .inr hr
-    · simp only [inner_self_eq_zero, vsub_eq_zero_iff_eq] at hp
-      rw [hp, vsub_self, smul_zero, eq_comm, vsub_eq_zero_iff_eq] at hr
-      exact .inr hr
-  · rcases h with rfl | rfl <;> simp
-
-@[simp] lemma orthRadius_eq_orthRadius_iff {s : Sphere P} {p q : P} :
-    s.orthRadius p = s.orthRadius q ↔ p = q := by
-  refine ⟨fun h ↦ ?_, fun h ↦ h ▸ rfl⟩
-  have hpq := orthRadius_le_orthRadius_iff.1 h.le
-  have hqp := orthRadius_le_orthRadius_iff.1 h.symm.le
-  grind
-
-lemma finrank_orthRadius [FiniteDimensional ℝ V] {s : Sphere P} {p : P} (hp : p ≠ s.center) :
-    Module.finrank ℝ (s.orthRadius p).direction + 1 = Module.finrank ℝ V := by
-  rw [orthRadius, add_comm, direction_mk']
-  convert (ℝ ∙ (p -ᵥ s.center)).finrank_add_finrank_orthogonal
-  exact (finrank_span_singleton (vsub_ne_zero.2 hp)).symm
-
-lemma orthRadius_map {s : Sphere P} (p : P) {f : P ≃ᵃⁱ[ℝ] P} (h : f s.center = s.center) :
-    (s.orthRadius p).map f.toAffineMap = s.orthRadius (f p) := by
-  rw [orthRadius, map_mk', orthRadius]
-  convert rfl using 2
-  convert (Submodule.map_orthogonal (ℝ ∙ (p -ᵥ s.center)) f.linearIsometryEquiv).symm
-  simp [Submodule.map_span, Set.image_singleton, h]
-
-lemma direction_orthRadius_le_iff {s : Sphere P} {p q : P} :
-    (s.orthRadius p).direction ≤ (s.orthRadius q).direction ↔
-      ∃ r : ℝ, q -ᵥ s.center = r • (p -ᵥ s.center) := by
-  simp [Submodule.orthogonal_le_orthogonal_iff, Submodule.mem_span_singleton, eq_comm]
-
-lemma orthRadius_parallel_orthRadius_iff {s : Sphere P} {p q : P} :
-    s.orthRadius p ∥ s.orthRadius q ↔ ∃ r : ℝ, r ≠ 0 ∧ q -ᵥ s.center = r • (p -ᵥ s.center) := by
-  simp only [orthRadius, parallel_iff_direction_eq_and_eq_bot_iff_eq_bot, direction_mk',
-    Submodule.orthogonalComplement_eq_orthogonalComplement,
-    Submodule.span_singleton_eq_span_singleton, ← coe_eq_bot_iff,
-    ← Set.not_nonempty_iff_eq_empty, mk'_nonempty, not_true_eq_false, and_true]
-  exact ⟨fun ⟨r, h⟩ ↦ ⟨r, r.ne_zero, h.symm⟩, fun ⟨r, hr, h⟩ ↦ ⟨.mk0 r hr, h.symm⟩⟩
 
 /-- The affine subspace `as` is tangent to the sphere `s` at the point `p`. -/
 structure IsTangentAt (s : Sphere P) (p : P) (as : AffineSubspace ℝ P) : Prop where
@@ -192,11 +99,7 @@ lemma IsTangentAt.dist_sq_eq_of_mem {s : Sphere P} {p q : P} {as : AffineSubspac
     (h : s.IsTangentAt p as) (hq : q ∈ as) :
     (dist q s.center) ^ 2 = s.radius ^ 2 + (dist q p) ^ 2 := by
   rw [← h.mem_sphere]
-  simp_rw [dist_eq_norm_vsub, pow_two]
-  rw [← vsub_add_vsub_cancel q p s.center]
-  conv_rhs => rw [add_comm]
-  rw [norm_add_sq_eq_norm_sq_add_norm_sq_iff_real_inner_eq_zero]
-  exact h.inner_left_eq_zero_of_mem hq
+  exact s.dist_sq_eq_of_mem_orthRadius (mem_of_le_of_mem h.le_orthRadius hq)
 
 lemma IsTangentAt.mem_and_mem_iff_eq {s : Sphere P} {p q : P} {as : AffineSubspace ℝ P}
     (h : s.IsTangentAt p as) : (q ∈ s ∧ q ∈ as) ↔ q = p := by
@@ -222,6 +125,13 @@ lemma IsTangentAt.dist_eq_of_mem_of_mem {s : Sphere P} {p₁ p₂ q : P}
   have h2 := dist_sq_eq_of_mem h₂ hq_mem₂
   rwa [h1, add_left_cancel_iff, sq_eq_sq₀ dist_nonneg dist_nonneg] at h2
 
+lemma IsTangentAt.radius_lt_dist_center {s : Sphere P} {as : AffineSubspace ℝ P} {p q : P}
+    (h : s.IsTangentAt p as) (hq : q ∈ as) (hqp : q ≠ p) : s.radius < dist q s.center := by
+  suffices s.radius ^ 2 < dist q s.center ^ 2 by
+    simpa [sq_lt_sq, abs_of_nonneg (s.radius_nonneg_of_mem h.mem_sphere)] using this
+  rw [h.dist_sq_eq_of_mem hq]
+  simp [hqp]
+
 lemma IsTangentAt.eq_orthRadius_of_finrank_add_one_eq {s : Sphere P} {as : AffineSubspace ℝ P}
     {p : P} (ht : s.IsTangentAt p as) (hr : s.radius ≠ 0)
     (hfr : Module.finrank ℝ as.direction + 1 = Module.finrank ℝ V) : as = s.orthRadius p := by
@@ -231,6 +141,10 @@ lemma IsTangentAt.eq_orthRadius_of_finrank_add_one_eq {s : Sphere P} {as : Affin
   exact eq_of_direction_eq_of_nonempty_of_le
     (Submodule.eq_of_le_of_finrank_eq (direction_le ht.le_orthRadius) hfr) ⟨p, ht.mem_space⟩
     ht.le_orthRadius
+
+lemma IsTangentAt.mem_polar_of_mem {s : Sphere P} {p₁ p₂ : P} {as : AffineSubspace ℝ P}
+    (h : s.IsTangentAt p₂ as) (hp₁ : p₁ ∈ as) : p₂ ∈ s.polar p₁ :=
+  mem_polar_of_mem_of_mem_orthRadius h.mem_sphere (mem_of_le_of_mem h.le_orthRadius hp₁)
 
 /-- The affine subspace `as` is tangent to the sphere `s` at some point. -/
 def IsTangent (s : Sphere P) (as : AffineSubspace ℝ P) : Prop :=
@@ -281,7 +195,7 @@ lemma dist_orthogonalProjection_eq_radius_iff_isTangentAt {s : Sphere P} {as : A
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · refine ⟨?_, orthogonalProjection_mem _, fun p hp ↦ ?_⟩
     · rwa [mem_sphere']
-    · rw [SetLike.mem_coe, mem_orthRadius_iff_inner_left]
+    · rw [mem_orthRadius_iff_inner_left]
       exact orthogonalProjection_vsub_mem_direction_orthogonal as s.center _
         (vsub_orthogonalProjection_mem_direction s.center hp)
   · rw [dist_orthogonalProjection_eq_infDist, h.isTangent.infDist_eq_radius]
@@ -347,7 +261,9 @@ lemma IsTangentAt.eq_orthogonalProjection {s : Sphere P} {p : P} {as : AffineSub
   rwa [isTangent_iff_isTangentAt_orthogonalProjection] at h'
 
 /-- The set of all maximal tangent spaces to the sphere `s`. -/
-def tangentSet (s : Sphere P) : Set (AffineSubspace ℝ P) :=
+-- Note: `Set` has no computational content, but Lean still attempts to compile it.
+-- See https://github.com/leanprover/lean4/issues/14084.
+noncomputable def tangentSet (s : Sphere P) : Set (AffineSubspace ℝ P) :=
   s.orthRadius '' s
 
 lemma mem_tangentSet_iff {as : AffineSubspace ℝ P} {s : Sphere P} :
@@ -379,8 +295,59 @@ lemma isTangent_of_mem_tangentsFrom {as : AffineSubspace ℝ P} {s : Sphere P} {
     (h : as ∈ s.tangentsFrom p) : s.IsTangent as :=
   isTangent_of_mem_tangentSet h.1
 
+lemma tangentsFrom_eq_image_orthRadius_inter_polar {s : Sphere P} {p : P} (hp : p ≠ s.center) :
+    s.tangentsFrom p = s.orthRadius '' (s ∩ s.polar p) := by
+  ext as
+  rw [tangentsFrom, tangentSet, Set.mem_ofPred, Set.image_inter s.orthRadius_injective,
+    Set.mem_inter_iff, and_congr_right_iff]
+  rintro ⟨p₂, hp₂, rfl⟩
+  rw [s.orthRadius_injective.mem_set_image]
+  exact mem_orthRadius_iff_mem_polar_of_mem hp hp₂
+
+lemma orthRadius_mem_tangentsFrom_iff_mem_and_mem_polar {s : Sphere P} {p₁ p₂ : P}
+    (hp₁ : p₁ ≠ s.center) : s.orthRadius p₂ ∈ s.tangentsFrom p₁ ↔ p₂ ∈ s ∧ p₂ ∈ s.polar p₁ := by
+  rw [tangentsFrom_eq_image_orthRadius_inter_polar hp₁, s.orthRadius_injective.mem_set_image]
+  simp
+
+lemma tangentsFrom_eq_empty_of_dist_lt_radius {s : Sphere P} {p : P}
+    (hp : dist p s.center < s.radius) : s.tangentsFrom p = ∅ := by
+  ext as
+  rw [tangentsFrom, tangentSet]
+  simp only [Set.mem_image, Metric.mem_sphere, mem_coe', Set.mem_ofPred_eq, Set.mem_empty_iff_false,
+    iff_false, not_and, forall_exists_index, and_imp]
+  rintro p' hp' rfl hpm
+  exact (isTangent_orthRadius_iff_mem.2 hp').radius_le_dist_center hpm |>.not_gt hp
+
+lemma tangentsFrom_eq_singleton_orthRadius_of_mem {s : Sphere P} {p : P} (hp : p ∈ s) :
+    s.tangentsFrom p = {s.orthRadius p} := by
+  by_cases hr : s.radius = 0
+  · ext as
+    rw [mem_sphere, hr, dist_eq_zero] at hp
+    simp +contextual [tangentsFrom, tangentSet, hp, hr]
+  have hpc : p ≠ s.center := by
+    rintro rfl
+    simp_all
+  rw [tangentsFrom_eq_image_orthRadius_inter_polar hpc,
+    (polar_eq_orthRadius_self_iff (radius_nonneg_of_mem hp)).2 (.inl hp), ← Set.image_singleton]
+  congr
+  ext p'
+  simp only [Set.mem_inter_iff, Metric.mem_sphere, mem_coe', SetLike.mem_coe, Set.mem_singleton_iff]
+  constructor
+  · exact fun ⟨hp', hp'p⟩ ↦ (isTangentAt_orthRadius_iff_mem.2 hp).eq_of_mem_of_mem hp' hp'p
+  · rintro rfl
+    simp [hp]
+
+lemma ncard_tangentsFrom_eq_two_of_radius_lt_dist [Fact (Module.finrank ℝ V = 2)] {s : Sphere P}
+    (hs : 0 < s.radius) {p : P} (hp : s.radius < dist p s.center) :
+    (s.tangentsFrom p).ncard = 2 := by
+  rw [tangentsFrom_eq_image_orthRadius_inter_polar (fun h ↦ by rw [h, dist_self] at hp; grind),
+    Set.ncard_image_of_injective _ s.orthRadius_injective,
+    ncard_inter_polar_eq_two_of_radius_lt_dist hs hp]
+
 /-- The set of all maximal common tangent spaces to the spheres `s₁` and `s₂`. -/
-def commonTangents (s₁ s₂ : Sphere P) : Set (AffineSubspace ℝ P) :=
+-- Note: `Set` has no computational content, but Lean still attempts to compile it.
+-- See https://github.com/leanprover/lean4/issues/14084.
+noncomputable def commonTangents (s₁ s₂ : Sphere P) : Set (AffineSubspace ℝ P) :=
   s₁.tangentSet ∩ s₂.tangentSet
 
 lemma mem_commonTangents_iff {as : AffineSubspace ℝ P} {s₁ s₂ : Sphere P} :

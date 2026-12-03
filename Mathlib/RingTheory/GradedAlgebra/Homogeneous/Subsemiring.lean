@@ -5,8 +5,10 @@ Authors: Jujian Zhang, Fangming Li
 -/
 module
 
-public import Mathlib.Algebra.DirectSum.Decomposition
 public import Mathlib.RingTheory.GradedAlgebra.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Homogeneous subsemirings of a graded semiring
@@ -46,9 +48,16 @@ theorem toSubsemiring_injective :
     (toSubsemiring : HomogeneousSubsemiring 𝒜 → Subsemiring A).Injective :=
   fun ⟨x, hx⟩ ⟨y, hy⟩ => fun (h : x = y) => by simp [h]
 
+@[simp]
+theorem toSubsemiring_inj {S T : HomogeneousSubsemiring 𝒜} :
+    S.toSubsemiring = T.toSubsemiring ↔ S = T :=
+  toSubsemiring_injective.eq_iff
+
 instance setLike : SetLike (HomogeneousSubsemiring 𝒜) A where
   coe x := x.carrier
-  coe_injective' _ _ h := toSubsemiring_injective <| SetLike.coe_injective h
+  coe_injective _ _ h := toSubsemiring_injective <| SetLike.coe_injective h
+
+instance : PartialOrder (HomogeneousSubsemiring 𝒜) := .ofSetLike (HomogeneousSubsemiring 𝒜)
 
 theorem isHomogeneous (R : HomogeneousSubsemiring 𝒜) :
     IsHomogeneous 𝒜 R := R.is_homogeneous'
@@ -66,7 +75,7 @@ theorem ext {R S : HomogeneousSubsemiring 𝒜}
 
 theorem ext' {R S : HomogeneousSubsemiring 𝒜}
     (h : ∀ i, ∀ a ∈ 𝒜 i, a ∈ R ↔ a ∈ S) : R = S :=
-  AddSubmonoidClass.IsHomogeneous.ext R.2 S.2 h
+  AddSubmonoidClass.IsHomogeneous.ext R.is_homogeneous' S.is_homogeneous' h
 
 @[simp high]
 theorem mem_iff {R : HomogeneousSubsemiring 𝒜} {a} :
@@ -88,18 +97,20 @@ theorem IsHomogeneous.subsemiringClosure {s : Set A}
   | mul x y _ _ h₁ h₂ =>
     classical
     rw [decompose_mul, DirectSum.mul_eq_dfinsuppSum]
-    rw [DFinsupp.sum_apply, DFinsupp.sum, AddSubmonoidClass.coe_finset_sum]
+    rw [DFinsupp.sum_apply, DFinsupp.sum, AddSubmonoidClass.coe_finsetSum]
     refine sum_mem fun j _ ↦ ?_
-    rw [DFinsupp.sum_apply, DFinsupp.sum, AddSubmonoidClass.coe_finset_sum]
+    rw [DFinsupp.sum_apply, DFinsupp.sum, AddSubmonoidClass.coe_finsetSum]
     refine sum_mem fun k _ ↦ ?_
     obtain rfl | h := eq_or_ne i (j + k) <;> simp [of_eq_of_ne, mul_mem, *]
 
 theorem IsHomogeneous.subsemiringClosure_of_isHomogeneousElem {s : Set A}
     (h : ∀ x ∈ s, IsHomogeneousElem 𝒜 x) :
-    IsHomogeneous 𝒜 (Subsemiring.closure s) :=
-  Subsemiring.closure_insert_zero s ▸ IsHomogeneous.subsemiringClosure fun i x hx ↦
-    hx.elim (by subst ·; simp) fun hx ↦ by
-    obtain ⟨j, hj⟩ := h x hx
+    IsHomogeneous 𝒜 (Subsemiring.closure s) := by
+  rw [← Subsemiring.closure_insert_zero s]
+  refine IsHomogeneous.subsemiringClosure fun i x hx ↦ ?_
+  obtain rfl | hx := mem_insert_iff.mp hx
+  · simp
+  · obtain ⟨j, hj⟩ := h x hx
     obtain rfl | h := eq_or_ne i j <;> simp [decompose_of_mem _ hj, of_eq_of_ne, *]
 
 end HomogeneousDef
@@ -111,7 +122,7 @@ homogeneous subsemiring contained in `R`. -/
 def Subsemiring.homogeneousCore : HomogeneousSubsemiring 𝒜 where
   __ := Subsemiring.closure ((↑) '' (((↑) : Subtype (IsHomogeneousElem 𝒜) → A) ⁻¹' R))
   is_homogeneous' := IsHomogeneous.subsemiringClosure_of_isHomogeneousElem fun x ↦ by
-    rintro ⟨x, _, rfl⟩; exact x.2
+    rintro ⟨x, _, rfl⟩; exact x.property
 
 theorem Subsemiring.homogeneousCore_mono : Monotone (Subsemiring.homogeneousCore 𝒜) :=
   fun _ _ h => Subsemiring.closure_mono <| Set.image_mono <| fun _ ↦ @h _
@@ -128,7 +139,7 @@ theorem Subsemiring.isHomogeneous_iff_forall_subset :
   Iff.rfl
 
 theorem Subsemiring.isHomogeneous_iff_subset_iInter :
-    SetLike.IsHomogeneous 𝒜 R ↔ (R : Set A) ⊆ ⋂ i, GradedRing.proj 𝒜 i ⁻¹' R :=
-  subset_iInter_iff.symm
+    SetLike.IsHomogeneous 𝒜 R ↔ (R : Set A) ⊆ ⋂ i, GradedRing.proj 𝒜 i ⁻¹' R := by
+  simp [Subsemiring.isHomogeneous_iff_forall_subset]
 
 end IsHomogeneousSubsemiringDefs

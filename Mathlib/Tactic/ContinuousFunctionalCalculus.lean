@@ -5,12 +5,14 @@ Authors: Jireh Loreaux
 -/
 module
 
-public meta import Mathlib.Tactic.Core
-public meta import Mathlib.Tactic.FunProp
 public meta import Aesop
 
-/-!
+import Mathlib.Tactic.FunProp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-!
 # Tactics for the continuous functional calculus
 
 At the moment, these tactics are just wrappers, but potentially they could be more sophisticated.
@@ -38,7 +40,7 @@ macro_rules
   | `(tactic| cfc_cont_tac) =>
     `(tactic| try (first
       | fun_prop (disch := aesop (config := {warnOnNonterminal := false})
-          (rule_sets := [$(Lean.mkIdent `CStarAlgebra):ident]))
+                             (rule_sets := [$(Lean.mkIdent `CStarAlgebra):ident]))
       | assumption))
 
 /-- A tactic used to automatically discharge goals relating to the non-unital continuous functional

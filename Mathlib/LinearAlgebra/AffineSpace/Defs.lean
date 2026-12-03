@@ -5,7 +5,10 @@ Authors: Joseph Myers
 -/
 module
 
-public import Mathlib.Algebra.AddTorsor.Defs
+public import Mathlib.Algebra.Torsor.Defs
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Affine space
@@ -39,7 +42,7 @@ Some key definitions are not yet present.
   coordinates, with appropriate proofs of existence when `k` is a field.
 -/
 
-@[expose] public section
+public section
 
 assert_not_exists MonoidWithZero
 

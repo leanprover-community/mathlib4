@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.Action.Defs
 public import Mathlib.Algebra.Group.TypeTags.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Additive and Multiplicative for group actions
 
@@ -16,13 +19,13 @@ public import Mathlib.Algebra.Group.TypeTags.Basic
 group action
 -/
 
-@[expose] public section
+public section
 
 assert_not_exists MonoidWithZero MonoidHom
 
 open Function (Injective Surjective)
 
-variable {M α β γ : Type*}
+variable {α β γ : Type*}
 
 section
 
@@ -43,12 +46,12 @@ instance Multiplicative.smul [VAdd α β] : SMul (Multiplicative α) β where sm
 
 instance Additive.addAction [Monoid α] [MulAction α β] : AddAction (Additive α) β where
   zero_vadd := MulAction.one_smul
-  add_vadd := MulAction.mul_smul (α := α)
+  add_vadd := mul_smul (α := α)
 
 instance Multiplicative.mulAction [AddMonoid α] [AddAction α β] :
     MulAction (Multiplicative α) β where
   one_smul := AddAction.zero_vadd
-  mul_smul := AddAction.add_vadd (G := α)
+  mul_smul := add_vadd (G := α)
 
 instance Additive.vaddCommClass [SMul α γ] [SMul β γ] [SMulCommClass α β γ] :
     VAddCommClass (Additive α) (Additive β) γ :=

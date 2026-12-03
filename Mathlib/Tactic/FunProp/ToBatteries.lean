@@ -8,7 +8,7 @@ module
 public import Mathlib.Init
 
 /-!
-## `funProp` missing function from standard library
+# `funProp` missing function from standard library
 -/
 
 public meta section
@@ -83,7 +83,7 @@ def mkProdProj (x : Expr) (i : Nat) (n : Nat) : MetaM Expr := do
   | 0, _ => mkAppM ``Prod.fst #[x]
   | i'+1, n'+1 => mkProdProj (← withTransparency .all <| mkAppM ``Prod.snd #[x]) i' n'
 
-/-- For an element of a product type(of size`n`) `xs` create an array of all possible projections
+/-- For an element of a product type (of size `n`) `xs` create an array of all possible projections
 i.e. `#[xs.1, xs.2.1, xs.2.2.1, ..., xs.2..2]` -/
 def mkProdSplitElem (xs : Expr) (n : Nat) : MetaM (Array Expr) :=
   (Array.range n)
@@ -101,7 +101,6 @@ def mkUncurryFun (n : Nat) (f : Expr) : MetaM Expr := do
     withLocalDecl (.mkSimple xProdName) default xProdType fun xProd ↦ do
       let xs' ← mkProdSplitElem xProd n
       mkLambdaFVars #[xProd] (← mkAppM' f xs').headBeta
-
 
 /-- Eta expand `f` in only one variable and reduce in others.
 
@@ -155,7 +154,6 @@ let y := a * a; a + y + b
 def headBetaThroughLet (e : Expr) : Expr :=
   let f := e.getAppFn
   if f.isHeadBetaTargetFn true then betaThroughLet f e.getAppArgs else e
-
 
 end Meta.FunProp
 

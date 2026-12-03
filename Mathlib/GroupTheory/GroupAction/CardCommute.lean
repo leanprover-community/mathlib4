@@ -6,14 +6,19 @@ Authors: Chris Hughes, Thomas Browning
 module
 
 public import Mathlib.Algebra.Group.ConjFinite
-public import Mathlib.GroupTheory.Coset.Card
 public import Mathlib.GroupTheory.GroupAction.Quotient
+
+import Mathlib.GroupTheory.Coset.Card
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Properties of group actions involving quotient groups
 
 This file proves cardinality properties of group actions which use the quotient group construction,
 notably
+
 * the class formula `MulAction.card_eq_sum_card_group_div_card_stabilizer'`
 * `card_comm_eq_card_conjClasses_mul_card`
 
@@ -24,7 +29,7 @@ prove these cardinality properties.
 These lemmas are separate because they require the development of cardinals.
 -/
 
-@[expose] public section
+public section
 
 variable {α β : Type*}
 
@@ -66,6 +71,7 @@ theorem card_eq_sum_card_group_div_card_stabilizer [Fintype α] [Fintype β] [Fi
 
 end MulAction
 
+set_option backward.isDefEq.respectTransparency false in
 instance instInfiniteProdSubtypeCommute [Mul α] [Infinite α] :
     Infinite { p : α × α // Commute p.1 p.2 } :=
   Infinite.of_injective (fun a => ⟨⟨a, a⟩, rfl⟩) (by intro; simp)

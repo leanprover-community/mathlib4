@@ -5,10 +5,11 @@ Authors: Lucas Allen, Kim Morrison
 -/
 module
 
-public meta import Mathlib.Tactic.Conv
+public meta import Lean.Elab.Tactic.Conv.Basic
+public import Mathlib.Init
 
 /-!
-## Introduce the `apply_congr` conv mode tactic.
+# The `apply_congr` conv mode tactic
 
 `apply_congr` will apply congruence lemmas inside `conv` mode.
 It is particularly useful when the automatically generated congruence lemmas
@@ -18,7 +19,7 @@ rewriting inside the operand of a `Finset.sum`.
 
 public meta section
 
-open Lean Expr Parser.Tactic Elab Command Elab.Tactic Meta Conv
+open Lean Expr Parser.Tactic Elab Elab.Tactic Meta Conv
 
 /--
 Apply a congruence lemma inside `conv` mode.

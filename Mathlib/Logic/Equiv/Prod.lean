@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Tactic.Contrapose
-public import Mathlib.Data.Prod.PProd
+public import Mathlib.Util.CompileInductive
 
 /-!
 # Equivalence between product types
@@ -79,6 +79,14 @@ theorem prodCongr_symm {α₁ α₂ β₁ β₂} (e₁ : α₁ ≃ α₂) (e₂ 
     (prodCongr e₁ e₂).symm = prodCongr e₁.symm e₂.symm :=
   rfl
 
+@[simp]
+lemma prodCongr_refl_refl {α β} : prodCongr (.refl α) (.refl β) = .refl (α × β) := rfl
+
+@[simp]
+lemma prodCongr_trans_prodCongr {α₁ α₂ α₃ β₁ β₂ β₃} (e₁ : α₁ ≃ α₂) (e₂ : β₁ ≃ β₂)
+    (e₁' : α₂ ≃ α₃) (e₂' : β₂ ≃ β₃) :
+    (prodCongr e₁ e₂).trans (prodCongr e₁' e₂') = prodCongr (e₁.trans e₁') (e₂.trans e₂') := rfl
+
 /-- Type product is commutative up to an equivalence: `α × β ≃ β × α`. This is `Prod.swap` as an
 equivalence. -/
 def prodComm (α β) : α × β ≃ β × α where
@@ -96,6 +104,12 @@ theorem prodComm_apply {α β} (x : α × β) : prodComm α β x = x.swap :=
 @[simp, grind =]
 theorem prodComm_symm (α β) : (prodComm α β).symm = prodComm β α :=
   rfl
+
+@[simp]
+theorem prodComm_trans_prodComm (α β) : (prodComm α β).trans (prodComm β α) = .refl _ := rfl
+
+lemma prodComm_trans_prodCongr {α₁ α₂ β₁ β₂} (e₁ : α₁ ≃ α₂) (e₂ : β₁ ≃ β₂) :
+    (prodComm α₁ β₁).trans (prodCongr e₂ e₁) = (prodCongr e₁ e₂).trans (prodComm α₂ β₂) := rfl
 
 /-- Type product is associative up to an equivalence. -/
 @[simps (attr := grind =)]
@@ -138,41 +152,49 @@ def punitProd (α) : PUnit × α ≃ α :=
     _ ≃ α := prodPUnit _
 
 /-- `PUnit` is a right identity for dependent type product up to an equivalence. -/
-@[simps (attr := grind =)]
+@[simps (attr := grind =), implicit_reducible]
 def sigmaPUnit (α) : (_ : α) × PUnit ≃ α where
   toFun := fun p => p.1
   invFun := fun a => ⟨a, PUnit.unit⟩
 
+section Unique
+variable {α β : Type*} [Unique β]
+
+variable (α β) in
 /-- Any `Unique` type is a right identity for type product up to equivalence. -/
-def prodUnique (α β) [Unique β] : α × β ≃ α :=
-  ((Equiv.refl α).prodCongr <| equivPUnit.{_, 1} β).trans <| prodPUnit α
+def prodUnique : α × β ≃ α := ((Equiv.refl α).prodCongr <| equivPUnit.{_, 1} β).trans <| prodPUnit α
 
-@[simp]
-theorem coe_prodUnique {α β} [Unique β] : (⇑(prodUnique α β) : α × β → α) = Prod.fst :=
-  rfl
-
-theorem prodUnique_apply {α β} [Unique β] (x : α × β) : prodUnique α β x = x.1 :=
-  rfl
-
-@[simp]
-theorem prodUnique_symm_apply {α β} [Unique β] (x : α) : (prodUnique α β).symm x = (x, default) :=
-  rfl
-
+variable (α β) in
 /-- Any `Unique` type is a left identity for type product up to equivalence. -/
-def uniqueProd (α β) [Unique β] : β × α ≃ α :=
-  ((equivPUnit.{_, 1} β).prodCongr <| Equiv.refl α).trans <| punitProd α
+def uniqueProd : β × α ≃ α := ((equivPUnit.{_, 1} β).prodCongr <| .refl α).trans <| punitProd α
+
+@[simp] lemma coe_prodUnique : ⇑(prodUnique α β) = Prod.fst := rfl
+@[simp] lemma coe_uniqueProd : ⇑(uniqueProd α β) = Prod.snd := rfl
+
+@[grind =] lemma prodUnique_apply (x : α × β) : prodUnique α β x = x.1 := rfl
+@[grind =] lemma uniqueProd_apply (x : β × α) : uniqueProd α β x = x.2 := rfl
+
+@[simp, grind =]
+lemma prodUnique_symm_apply (x : α) : (prodUnique α β).symm x = (x, default) := rfl
+
+@[simp, grind =]
+lemma uniqueProd_symm_apply (x : α) : (uniqueProd α β).symm x = (default, x) := rfl
 
 @[simp]
-theorem coe_uniqueProd {α β} [Unique β] : (⇑(uniqueProd α β) : β × α → α) = Prod.snd :=
-  rfl
-
-theorem uniqueProd_apply {α β} [Unique β] (x : β × α) : uniqueProd α β x = x.2 :=
-  rfl
+lemma prodComm_trans_prodUnique : (prodComm β α).trans (prodUnique α β) = uniqueProd α β := rfl
 
 @[simp]
-theorem uniqueProd_symm_apply {α β} [Unique β] (x : α) :
-    (uniqueProd α β).symm x = (default, x) :=
-  rfl
+lemma prodComm_trans_uniqueProd : (prodComm α β).trans (uniqueProd α β) = prodUnique α β := rfl
+
+@[simp]
+lemma symm_prodUnique_trans_prodComm :
+    (prodUnique α β).symm.trans (prodComm α β) = (uniqueProd α β).symm := rfl
+
+@[simp]
+lemma symm_uniqueProd_trans_prodComm :
+    (uniqueProd α β).symm.trans (prodComm β α) = (prodUnique α β).symm := rfl
+
+end Unique
 
 /-- Any family of `Unique` types is a right identity for dependent type product up to
 equivalence. -/
@@ -233,6 +255,7 @@ variable {α₁ α₂ β₁ β₂ : Type*} (e : α₁ → β₁ ≃ β₂)
 
 /-- A family of equivalences `∀ (a : α₁), β₁ ≃ β₂` generates an equivalence
 between `β₁ × α₁` and `β₂ × α₁`. -/
+@[simps apply_fst apply_snd]
 def prodCongrLeft : β₁ × α₁ ≃ β₂ × α₁ where
   toFun ab := ⟨e ab.2 ab.1, ab.2⟩
   invFun ab := ⟨(e ab.2).symm ab.1, ab.2⟩
@@ -244,12 +267,13 @@ theorem prodCongrLeft_apply (b : β₁) (a : α₁) : prodCongrLeft e (b, a) = (
   rfl
 
 theorem prodCongr_refl_right (e : β₁ ≃ β₂) :
-    prodCongr e (Equiv.refl α₁) = prodCongrLeft fun _ => e := by
-  ext ⟨a, b⟩ : 1
-  simp
+    prodCongr e (Equiv.refl α₁) = prodCongrLeft fun _ ↦ e := rfl
+
+@[simp] lemma prodCongrLeft_symm : (prodCongrLeft e).symm = prodCongrLeft (.symm ∘ e) := rfl
 
 /-- A family of equivalences `∀ (a : α₁), β₁ ≃ β₂` generates an equivalence
 between `α₁ × β₁` and `α₁ × β₂`. -/
+@[simps apply_fst apply_snd]
 def prodCongrRight : α₁ × β₁ ≃ α₁ × β₂ where
   toFun ab := ⟨ab.1, e ab.1 ab.2⟩
   invFun ab := ⟨ab.1, (e ab.1).symm ab.2⟩
@@ -261,9 +285,9 @@ theorem prodCongrRight_apply (a : α₁) (b : β₁) : prodCongrRight e (a, b) =
   rfl
 
 theorem prodCongr_refl_left (e : β₁ ≃ β₂) :
-    prodCongr (Equiv.refl α₁) e = prodCongrRight fun _ => e := by
-  ext ⟨a, b⟩ : 1
-  simp
+    prodCongr (Equiv.refl α₁) e = prodCongrRight fun _ ↦ e := rfl
+
+@[simp] lemma prodCongrRight_symm : (prodCongrRight e).symm = prodCongrRight (.symm ∘ e) := rfl
 
 @[simp]
 theorem prodCongrLeft_trans_prodComm :
@@ -316,11 +340,11 @@ def prodExtendRight : Perm (α₁ × β₁) where
 
 @[simp]
 theorem prodExtendRight_apply_eq (b : β₁) : prodExtendRight a e (a, b) = (a, e b) :=
-  if_pos rfl
+  ite_eq_left rfl
 
 theorem prodExtendRight_apply_ne {a a' : α₁} (h : a' ≠ a) (b : β₁) :
     prodExtendRight a e (a', b) = (a', b) :=
-  if_neg h
+  ite_eq_right h
 
 theorem eq_of_prodExtendRight_ne {e : Perm β₁} {a a' : α₁} {b : β₁}
     (h : prodExtendRight a e (a', b) ≠ (a', b)) : a' = a := by
@@ -441,24 +465,31 @@ section
 
 open Subtype
 
+/-- A subtype of a `Sigma`-type defined by componentwise conditions
+is equivalent to a `Sigma`-type of subtypes. -/
+def subtypeSigmaEquivSigma {α} {β : α → Type*} {p : α → Prop} {q : (i : α) → β i → Prop} :
+    { c : Σ i : α, β i // p c.1 ∧ q c.1 c.2 } ≃ Σ i : { a // p a }, { b // q i b } where
+  toFun := fun x => ⟨⟨x.val.1, x.property.1⟩, ⟨x.val.2, x.property.2⟩⟩
+  invFun := fun x => ⟨⟨x.1.val, x.2.val⟩, ⟨x.1.property, x.2.property⟩⟩
+
 /-- A subtype of a product defined by componentwise conditions
 is equivalent to a product of subtypes. -/
 def subtypeProdEquivProd {α β} {p : α → Prop} {q : β → Prop} :
     { c : α × β // p c.1 ∧ q c.2 } ≃ { a // p a } × { b // q b } where
-  toFun := fun x => ⟨⟨x.1.1, x.2.1⟩, ⟨x.1.2, x.2.2⟩⟩
-  invFun := fun x => ⟨⟨x.1.1, x.2.1⟩, ⟨x.1.2, x.2.2⟩⟩
+  toFun := fun x => ⟨⟨x.val.1, x.property.1⟩, ⟨x.val.2, x.property.2⟩⟩
+  invFun := fun x => ⟨⟨x.1.val, x.2.val⟩, ⟨x.1.property, x.2.property⟩⟩
 
 /-- A subtype of a `Prod` that depends only on the first component is equivalent to the
 corresponding subtype of the first type times the second type. -/
 def prodSubtypeFstEquivSubtypeProd {α β} {p : α → Prop} :
     {s : α × β // p s.1} ≃ {a // p a} × β where
-  toFun x := ⟨⟨x.1.1, x.2⟩, x.1.2⟩
-  invFun x := ⟨⟨x.1.1, x.2⟩, x.1.2⟩
+  toFun x := ⟨⟨x.val.1, x.property⟩, x.val.2⟩
+  invFun x := ⟨⟨x.1.val, x.2⟩, x.1.property⟩
 
 /-- A subtype of a `Prod` is equivalent to a sigma type whose fibers are subtypes. -/
 def subtypeProdEquivSigmaSubtype {α β} (p : α → β → Prop) :
     { x : α × β // p x.1 x.2 } ≃ Σ a, { b : β // p a b } where
-  toFun x := ⟨x.1.1, x.1.2, x.property⟩
+  toFun x := ⟨x.val.1, x.val.2, x.property⟩
   invFun x := ⟨⟨x.1, x.2⟩, x.2.property⟩
 
 /-- The type `∀ (i : α), β i` can be split as a product by separating the indices in `α`
@@ -500,3 +531,29 @@ def subsingletonProdSelfEquiv {α} [Subsingleton α] : α × α ≃ α where
   invFun a := (a, a)
   left_inv _ := Subsingleton.elim _ _
   right_inv _ := Subsingleton.elim _ _
+
+section
+
+variable {α β : Type*} (a : α) (b : β)
+
+/-- `(1 + α) × β = β + α × β` -/
+def optionProdEquiv : Option α × β ≃ β ⊕ α × β where
+  toFun x := x.1.casesOn (.inl x.2) (fun a ↦ .inr (a, x.2))
+  invFun x := x.casesOn (.mk none) (.map some id)
+  left_inv
+  | (none, _) => rfl
+  | (some _, _) => rfl
+  right_inv
+  | .inl _ => rfl
+  | .inr (_, _) => rfl
+
+@[simp] lemma optionProdEquiv_mk_none : optionProdEquiv (α := α) (.none, b) = .inl b := rfl
+
+@[simp] lemma optionProdEquiv_mk_some : optionProdEquiv (.some a, b) = .inr (a, b) := rfl
+
+@[simp] lemma optionProdEquiv_symm_inl : optionProdEquiv (α := α).symm (.inl b) = (.none, b) := rfl
+
+@[simp] lemma optionProdEquiv_symm_inr (p : α × β) :
+  optionProdEquiv.symm (.inr p) = p.map some id := rfl
+
+end

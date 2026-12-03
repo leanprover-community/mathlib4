@@ -5,15 +5,16 @@ Authors: Yael Dillies
 -/
 module
 
-public import Batteries.Tactic.Init
 public import Mathlib.Tactic.ToAdditive
-public import Mathlib.Tactic.Lemma
-public import Mathlib.Tactic.TypeStar
-public import Mathlib.Util.AssertExists
+
+import Batteries.Tactic.Init
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Lemmas about inequalities with `1`. -/
 
-@[expose] public section
+public section
 
 assert_not_exists Monoid
 

@@ -31,7 +31,6 @@ defined in `Mathlib/Algebra/Ring/Action/Invariant.lean`.
 ## Tags
 
 group action
-
 -/
 
 @[expose] public section
@@ -49,27 +48,19 @@ Two key axioms are `g • (x + y) = (g • x) + (g • y)` and `g • (x * y) = 
 A typical use case is the action of a Galois group $Gal(L/K)$ on the field `L`.
 -/
 class MulSemiringAction (M : Type u) (R : Type v) [Monoid M] [Semiring R] extends
-  DistribMulAction M R where
-  /-- Multiplying `1` by a scalar gives `1` -/
-  smul_one : ∀ g : M, (g • (1 : R) : R) = 1
-  /-- Scalar multiplication distributes across multiplication -/
-  smul_mul : ∀ (g : M) (x y : R), g • (x * y) = g • x * g • y
+  DistribMulAction M R, MulDistribMulAction M R where
+
+attribute [instance 100] MulSemiringAction.toMulDistribMulAction
 
 section Semiring
 
 variable (M N : Type*) [Monoid M] [Monoid N]
 variable (R : Type v) [Semiring R]
 
--- note we could not use `extends` since these typeclasses are made with `old_structure_cmd`
-instance (priority := 100) MulSemiringAction.toMulDistribMulAction
-    (M R) {_ : Monoid M} {_ : Semiring R} [h : MulSemiringAction M R] :
-    MulDistribMulAction M R :=
-  { h with }
-
 /-- Each element of the monoid defines a semiring homomorphism. -/
 @[simps!]
 def MulSemiringAction.toRingHom [MulSemiringAction M R] (x : M) : R →+* R :=
-  { MulDistribMulAction.toMonoidHom R x, DistribMulAction.toAddMonoidHom R x with }
+  { MulDistribMulAction.toMonoidHom R x, DistribSMul.toAddMonoidHom R x with }
 
 theorem toRingHom_injective [MulSemiringAction M R] [FaithfulSMul M R] :
     Function.Injective (MulSemiringAction.toRingHom M R) := fun _ _ h =>
@@ -79,11 +70,11 @@ theorem toRingHom_injective [MulSemiringAction M R] [FaithfulSMul M R] :
 
 This generalizes `Function.End.applyMulAction`. -/
 instance RingHom.applyMulSemiringAction : MulSemiringAction (R →+* R) R where
-  smul := (· <| ·)
+  smul := (· ·)
   smul_one := map_one
   smul_mul := map_mul
-  smul_zero := RingHom.map_zero
-  smul_add := RingHom.map_add
+  smul_zero := map_zero
+  smul_add := map_add
   one_smul _ := rfl
   mul_smul _ _ _ := rfl
 

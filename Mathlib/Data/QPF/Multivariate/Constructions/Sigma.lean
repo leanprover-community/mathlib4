@@ -5,15 +5,16 @@ Authors: Simon Hudon
 -/
 module
 
-public import Mathlib.Data.PFunctor.Multivariate.Basic
 public import Mathlib.Data.QPF.Multivariate.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Dependent product and sum of QPFs are QPFs
 -/
 
 @[expose] public section
-
 
 universe u
 
@@ -45,7 +46,6 @@ namespace Sigma
 instance [∀ α, MvFunctor <| F α] : MvFunctor (Sigma F) where
   map := fun f ⟨a, x⟩ => ⟨a, f <$$> x⟩
 
-
 variable [∀ α, MvQPF <| F α]
 
 /-- polynomial functor representation of a dependent sum -/
@@ -62,6 +62,7 @@ protected def repr ⦃α⦄ : Sigma F α → Sigma.P F α
     let x := MvQPF.repr f
     ⟨⟨a, x.1⟩, x.2⟩
 
+set_option backward.isDefEq.respectTransparency false in
 instance : MvQPF (Sigma F) where
   P := Sigma.P F
   abs {α} := @Sigma.abs _ _ F _ α
@@ -90,11 +91,14 @@ protected def abs ⦃α⦄ : Pi.P F α → Pi F α
 protected def repr ⦃α⦄ : Pi F α → Pi.P F α
   | f => ⟨fun a => (MvQPF.repr (f a)).1, fun _i a => (MvQPF.repr (f _)).2 _ a.2⟩
 
+set_option backward.isDefEq.respectTransparency false in
 instance : MvQPF (Pi F) where
   P := Pi.P F
   abs := @Pi.abs _ _ F _
   repr := @Pi.repr _ _ F _
-  abs_repr := by rintro α f; simp only [Pi.abs, Pi.repr, Sigma.eta, abs_repr]
+  abs_repr := by
+    rintro α f
+    simp +instances only [Pi.abs, Pi.repr, Sigma.eta, abs_repr]
   abs_map := by rintro α β f ⟨x, g⟩; simp only [Pi.abs, (· <$$> ·), ← abs_map]; rfl
 
 end Pi

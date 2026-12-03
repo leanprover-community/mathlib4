@@ -5,8 +5,11 @@ Authors: Chris Hughes, Kim Morrison, Johan Commelin
 -/
 module
 
-public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Fin.Embedding
+public import Mathlib.Data.Finset.Card
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Finsets in `Fin n`
@@ -20,7 +23,6 @@ A few constructions for Finsets in `Fin n`.
 
 @[expose] public section
 
-
 variable {n : ℕ}
 
 namespace Finset
@@ -28,7 +30,7 @@ namespace Finset
 /-- Given a Finset `s` of `ℕ` contained in `{0,..., n-1}`, the corresponding Finset in `Fin n`
 is `s.attachFin h` where `h` is a proof that all elements of `s` are less than `n`. -/
 def attachFin (s : Finset ℕ) {n : ℕ} (h : ∀ m ∈ s, m < n) : Finset (Fin n) :=
-  ⟨s.1.pmap (fun a ha ↦ ⟨a, ha⟩) h, s.nodup.pmap fun _ _ _ _ ↦ Fin.val_eq_of_eq⟩
+  ⟨s.val.pmap (fun a ha ↦ ⟨a, ha⟩) h, s.nodup.pmap fun _ _ _ _ ↦ Fin.val_eq_of_eq⟩
 
 @[simp]
 theorem mem_attachFin {s : Finset ℕ} (h : ∀ m ∈ s, m < n) {a : Fin n} :
@@ -77,7 +79,5 @@ lemma attachFin_ssubset_attachFin_iff {s t : Finset ℕ} (hs : ∀ m ∈ s, m < 
 @[mono, gcongr]
 lemma attachFin_ssubset_attachFin {s t : Finset ℕ} (hst : s ⊂ t) (ht : ∀ m ∈ t, m < n) :
     s.attachFin (fun m hm ↦ ht m (hst.subset hm)) ⊂ t.attachFin ht := by simpa
-
-set_option linter.deprecated false
 
 end Finset

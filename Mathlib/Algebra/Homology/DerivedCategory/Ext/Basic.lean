@@ -35,7 +35,6 @@ Then, for `C := Sheaf X.etale AddCommGrpCat.{u}`, we will have
 `Category.{u + 1} C`, but `HasExt.{u} C` will hold
 (as `C` has enough injectives). Then, the `Ext` groups between étale
 sheaves over `X` shall be in `Type u`.
-
 -/
 
 @[expose] public section
@@ -52,7 +51,7 @@ open Localization Limits ZeroObject DerivedCategory Pretriangulated
 
 /-- The property that morphisms between single complexes in arbitrary degrees are `w`-small
 in the derived category. -/
-abbrev HasExt : Prop :=
+@[reducible] def HasExt : Prop :=
   ∀ (X Y : C), HasSmallLocalizedShiftedHom.{w} (HomologicalComplex.quasiIso C (ComplexShape.up ℤ)) ℤ
     ((CochainComplex.singleFunctor C 0).obj X) ((CochainComplex.singleFunctor C 0).obj Y)
 
@@ -79,19 +78,34 @@ lemma hasExt_iff [HasDerivedCategory.{w'} C] :
       rw [← cancel_mono ((Q.commShiftIso b).inv.app _),
         ← cancel_epi ((Q.commShiftIso a).hom.app _)]
       have : (((CochainComplex.singleFunctor C 0).obj X)⟦a⟧).IsStrictlyLE (-a) :=
-        CochainComplex.isStrictlyLE_shift _ 0 _ _ (by cutsat)
+        CochainComplex.isStrictlyLE_shift _ 0 _ _ (by lia)
       have : (((CochainComplex.singleFunctor C 0).obj Y)⟦b⟧).IsStrictlyGE (-b) :=
-        CochainComplex.isStrictlyGE_shift _ 0 _ _ (by cutsat)
+        CochainComplex.isStrictlyGE_shift _ 0 _ _ (by lia)
       apply (subsingleton_hom_of_isStrictlyLE_of_isStrictlyGE _ _ (-a) (-b) (by
-        cutsat)).elim
+        lia)).elim
 
 lemma hasExt_of_hasDerivedCategory [HasDerivedCategory.{w} C] : HasExt.{w} C := by
   rw [hasExt_iff.{w}]
   infer_instance
 
 lemma HasExt.standard : HasExt.{max u v} C := by
-  letI := HasDerivedCategory.standard
+  let := HasDerivedCategory.standard
   exact hasExt_of_hasDerivedCategory _
+
+instance [HasExt.{w} C] (X Y : C) (a b : ℤ) [HasDerivedCategory.{w'} C] :
+    Small.{w} ((singleFunctor C a).obj X ⟶ (singleFunctor C b).obj Y) := by
+  have (a b : ℤ) :
+      Small.{w} (((singleFunctor C 0).obj X)⟦a⟧ ⟶ ((singleFunctor C 0).obj Y)⟦b⟧) :=
+    (hasSmallLocalizedShiftedHom_iff.{w}
+      (W := (HomologicalComplex.quasiIso C (ComplexShape.up ℤ))) (M := ℤ)
+      (X := (CochainComplex.singleFunctor C 0).obj X)
+      (Y := (CochainComplex.singleFunctor C 0).obj Y) Q).1 inferInstance a b
+  exact small_of_injective
+    (β := ((singleFunctor C 0).obj X)⟦-a⟧ ⟶ ((singleFunctor C 0).obj Y)⟦-b⟧)
+    (f := fun φ ↦
+      ((singleFunctors C).shiftIso (-a) a 0 (by simp)).hom.app X ≫ φ ≫
+        ((singleFunctors C).shiftIso (-b) b 0 (by simp)).inv.app Y)
+    (fun φ₁ φ₂ h ↦ by simpa using h)
 
 variable {C}
 
@@ -99,7 +113,7 @@ variable [HasExt.{w} C]
 
 namespace Abelian
 
-/-- A Ext-group in an abelian category `C`, defined as a `Type w` when `[HasExt.{w} C]`. -/
+/-- An Ext-group in an abelian category `C`, defined as a `Type w` when `[HasExt.{w} C]`. -/
 def Ext (X Y : C) (n : ℕ) : Type w :=
   SmallShiftedHom.{w} (HomologicalComplex.quasiIso C (ComplexShape.up ℤ))
     ((CochainComplex.singleFunctor C 0).obj X)
@@ -112,13 +126,13 @@ variable {X Y Z T : C}
 /-- The composition of `Ext`. -/
 noncomputable def comp {a b : ℕ} (α : Ext X Y a) (β : Ext Y Z b) {c : ℕ} (h : a + b = c) :
     Ext X Z c :=
-  SmallShiftedHom.comp α β (by cutsat)
+  SmallShiftedHom.comp α β (by lia)
 
 lemma comp_assoc {a₁ a₂ a₃ a₁₂ a₂₃ a : ℕ} (α : Ext X Y a₁) (β : Ext Y Z a₂) (γ : Ext Z T a₃)
     (h₁₂ : a₁ + a₂ = a₁₂) (h₂₃ : a₂ + a₃ = a₂₃) (h : a₁ + a₂ + a₃ = a) :
-    (α.comp β h₁₂).comp γ (show a₁₂ + a₃ = a by cutsat) =
-      α.comp (β.comp γ h₂₃) (by cutsat) :=
-  SmallShiftedHom.comp_assoc _ _ _ _ _ _ (by cutsat)
+    (α.comp β h₁₂).comp γ (show a₁₂ + a₃ = a by lia) =
+      α.comp (β.comp γ h₂₃) (by lia) :=
+  SmallShiftedHom.comp_assoc _ _ _ _ _ _ (by lia)
 
 @[simp]
 lemma comp_assoc_of_second_deg_zero
@@ -126,7 +140,7 @@ lemma comp_assoc_of_second_deg_zero
     (h₁₃ : a₁ + a₃ = a₁₃) :
     (α.comp β (add_zero _)).comp γ h₁₃ = α.comp (β.comp γ (zero_add _)) h₁₃ := by
   apply comp_assoc
-  cutsat
+  lia
 
 @[simp]
 lemma comp_assoc_of_third_deg_zero
@@ -134,7 +148,7 @@ lemma comp_assoc_of_third_deg_zero
     (h₁₂ : a₁ + a₂ = a₁₂) :
     (α.comp β h₁₂).comp γ (add_zero _) = α.comp (β.comp γ (add_zero _)) h₁₂ := by
   apply comp_assoc
-  cutsat
+  lia
 
 section
 
@@ -154,7 +168,7 @@ noncomputable abbrev hom {a : ℕ} (α : Ext X Y a) :
 
 @[simp]
 lemma comp_hom {a b : ℕ} (α : Ext X Y a) (β : Ext Y Z b) {c : ℕ} (h : a + b = c) :
-    (α.comp β h).hom = α.hom.comp β.hom (by cutsat) := by
+    (α.comp β h).hom = α.hom.comp β.hom (by lia) := by
   apply SmallShiftedHom.equiv_comp
 
 @[ext]
@@ -175,19 +189,18 @@ lemma mk₀_hom [HasDerivedCategory.{w'} C] (f : X ⟶ Y) :
 @[simp]
 lemma mk₀_comp_mk₀ (f : X ⟶ Y) (g : Y ⟶ Z) :
     (mk₀ f).comp (mk₀ g) (zero_add 0) = mk₀ (f ≫ g) := by
-  letI := HasDerivedCategory.standard C; ext; simp
+  let := HasDerivedCategory.standard C; ext; simp
 
 @[simp]
 lemma mk₀_comp_mk₀_assoc (f : X ⟶ Y) (g : Y ⟶ Z) {n : ℕ} (α : Ext Z T n) :
     (mk₀ f).comp ((mk₀ g).comp α (zero_add n)) (zero_add n) =
       (mk₀ (f ≫ g)).comp α (zero_add n) := by
   rw [← mk₀_comp_mk₀, comp_assoc]
-  cutsat
-
+  lia
 
 variable (X Y) in
 lemma mk₀_bijective : Function.Bijective (mk₀ (X := X) (Y := Y)) := by
-  letI := HasDerivedCategory.standard C
+  let := HasDerivedCategory.standard C
   have h : (singleFunctor C 0).FullyFaithful := Functor.FullyFaithful.ofFullyFaithful _
   let e : (X ⟶ Y) ≃ Ext X Y 0 :=
     (h.homEquiv.trans (ShiftedHom.homEquiv _ (by simp))).trans homEquiv.symm
@@ -251,51 +264,51 @@ private lemma zero_hom' : (0 : Ext X Y n).hom' = 0 :=
 @[simp]
 lemma add_comp (α₁ α₂ : Ext X Y n) {m : ℕ} (β : Ext Y Z m) {p : ℕ} (h : n + m = p) :
     (α₁ + α₂).comp β h = α₁.comp β h + α₂.comp β h := by
-  letI := HasDerivedCategory.standard C; ext; simp [this, add_hom']
+  let := HasDerivedCategory.standard C; ext; simp [this, add_hom']
 
 @[simp]
 lemma comp_add (α : Ext X Y n) {m : ℕ} (β₁ β₂ : Ext Y Z m) {p : ℕ} (h : n + m = p) :
     α.comp (β₁ + β₂) h = α.comp β₁ h + α.comp β₂ h := by
-  letI := HasDerivedCategory.standard C; ext; simp [this, add_hom']
+  let := HasDerivedCategory.standard C; ext; simp [this, add_hom']
 
 @[simp]
 lemma neg_comp (α : Ext X Y n) {m : ℕ} (β : Ext Y Z m) {p : ℕ} (h : n + m = p) :
     (-α).comp β h = -α.comp β h := by
-  letI := HasDerivedCategory.standard C; ext; simp [this, neg_hom']
+  let := HasDerivedCategory.standard C; ext; simp [this, neg_hom']
 
 @[simp]
 lemma comp_neg (α : Ext X Y n) {m : ℕ} (β : Ext Y Z m) {p : ℕ} (h : n + m = p) :
     α.comp (-β) h = -α.comp β h := by
-  letI := HasDerivedCategory.standard C; ext; simp [this, neg_hom']
+  let := HasDerivedCategory.standard C; ext; simp [this, neg_hom']
 
 variable (X n) in
 @[simp]
 lemma zero_comp {m : ℕ} (β : Ext Y Z m) (p : ℕ) (h : n + m = p) :
     (0 : Ext X Y n).comp β h = 0 := by
-  letI := HasDerivedCategory.standard C; ext; simp [this, zero_hom']
+  let := HasDerivedCategory.standard C; ext; simp [this, zero_hom']
 
 @[simp]
 lemma comp_zero (α : Ext X Y n) (Z : C) (m : ℕ) (p : ℕ) (h : n + m = p) :
     α.comp (0 : Ext Y Z m) h = 0 := by
-  letI := HasDerivedCategory.standard C; ext; simp [this, zero_hom']
+  let := HasDerivedCategory.standard C; ext; simp [this, zero_hom']
 
 @[simp]
 lemma mk₀_id_comp (α : Ext X Y n) :
     (mk₀ (𝟙 X)).comp α (zero_add n) = α := by
-  letI := HasDerivedCategory.standard C; ext; simp
+  let := HasDerivedCategory.standard C; ext; simp
 
 @[simp]
 lemma comp_mk₀_id (α : Ext X Y n) :
     α.comp (mk₀ (𝟙 Y)) (add_zero n) = α := by
-  letI := HasDerivedCategory.standard C; ext; simp
+  let := HasDerivedCategory.standard C; ext; simp
 
 variable (X Y) in
 @[simp]
 lemma mk₀_zero : mk₀ (0 : X ⟶ Y) = 0 := by
-  letI := HasDerivedCategory.standard C; ext; simp [zero_hom']
+  let := HasDerivedCategory.standard C; ext; simp [zero_hom']
 
 lemma mk₀_add (f g : X ⟶ Y) : mk₀ (f + g) = mk₀ f + mk₀ g := by
-  letI := HasDerivedCategory.standard C; ext; simp [add_hom', ShiftedHom.mk₀]
+  let := HasDerivedCategory.standard C; ext; simp [add_hom', ShiftedHom.mk₀]
 
 /-- The additive bijection `Ext X Y 0 ≃+ (X ⟶ Y)`. -/
 @[simps! symm_apply]
@@ -308,6 +321,16 @@ lemma mk₀_addEquiv₀_apply (f : Ext X Y 0) :
     mk₀ (addEquiv₀ f) = f :=
   addEquiv₀.left_inv f
 
+@[simp]
+lemma mk₀_eq_zero_iff {M N : C} (f : M ⟶ N) :
+    Ext.mk₀ f = 0 ↔ f = 0 :=
+  Ext.addEquiv₀.symm.map_eq_zero_iff (x := f)
+
+@[simp]
+lemma mk₀_neg (f : X ⟶ Y) :
+    mk₀ (-f) = -mk₀ f := by
+  let := HasDerivedCategory.standard C; ext; simp [neg_hom']
+
 section
 
 attribute [local instance] preservesBinaryBiproducts_of_preservesBiproducts in
@@ -315,7 +338,7 @@ lemma biprod_ext {X₁ X₂ : C} {α β : Ext (X₁ ⊞ X₂) Y n}
     (h₁ : (mk₀ biprod.inl).comp α (zero_add n) = (mk₀ biprod.inl).comp β (zero_add n))
     (h₂ : (mk₀ biprod.inr).comp α (zero_add n) = (mk₀ biprod.inr).comp β (zero_add n)) :
     α = β := by
-  letI := HasDerivedCategory.standard C
+  let := HasDerivedCategory.standard C
   rw [Ext.ext_iff] at h₁ h₂ ⊢
   simp only [comp_hom, mk₀_hom, ShiftedHom.mk₀_comp] at h₁ h₂
   apply BinaryCofan.IsColimit.hom_ext
@@ -391,17 +414,17 @@ noncomputable abbrev precomp (α : Ext X Y n) (Z : C) {a b : ℕ} (h : n + a = b
 end Ext
 
 /-- Auxiliary definition for `extFunctor`. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def extFunctorObj (X : C) (n : ℕ) : C ⥤ AddCommGrpCat.{w} where
-  obj Y := AddCommGrpCat.of (Ext X Y n)
+  obj Y := ↧(Ext X Y n)
   map f := AddCommGrpCat.ofHom ((Ext.mk₀ f).postcomp _ (add_zero n))
   map_comp f f' := by
     ext α
-    dsimp [AddCommGrpCat.ofHom]
-    rw [← Ext.mk₀_comp_mk₀]
+    dsimp
+    simp only [Ext.bilinearComp_apply_apply, ← Ext.mk₀_comp_mk₀]
     symm
     apply Ext.comp_assoc
-    omega
+    lia
 
 /-- The functor `Cᵒᵖ ⥤ C ⥤ AddCommGrpCat` which sends `X : C` and `Y : C`
 to `Ext X Y n`. -/
@@ -414,9 +437,10 @@ noncomputable def extFunctor (n : ℕ) : Cᵒᵖ ⥤ C ⥤ AddCommGrpCat.{w} whe
       naturality := fun {Y₁ Y₂} g ↦ by
         ext α
         dsimp
+        simp only [AddMonoidHom.mk'_apply, Ext.bilinearComp_apply_apply]
         symm
         apply Ext.comp_assoc
-        all_goals omega }
+        lia }
   map_comp {X₁ X₂ X₃} f f' := by
     ext Y α
     simp
@@ -456,7 +480,7 @@ noncomputable def Ext.biproductAddEquiv {J : Type*} [Fintype J] {X : J → C} {c
     simp only [Ext.comp_sum, ← comp_assoc_of_second_deg_zero, mk₀_comp_mk₀]
     rw [Finset.sum_eq_single i _ (by simp), bicone_ι_π_self, mk₀_id_comp]
     intro _ _ hij
-    rw [c.ι_π, dif_neg hij.symm, mk₀_zero, zero_comp]
+    rw [c.ι_π, dite_eq_right hij.symm, mk₀_zero, zero_comp]
   map_add' _ _ := by
     simp only [comp_add, Pi.add_def]
 
@@ -473,11 +497,34 @@ noncomputable def Ext.addEquivBiproduct (X : C) {J : Type*} [Fintype J] {Y : J �
     simp only [Ext.sum_comp, comp_assoc_of_second_deg_zero, mk₀_comp_mk₀]
     rw [Finset.sum_eq_single i _ (by simp), bicone_ι_π_self, comp_mk₀_id]
     intro _ _ hij
-    rw [c.ι_π, dif_neg hij, mk₀_zero, comp_zero]
+    rw [c.ι_π, dite_eq_right hij, mk₀_zero, comp_zero]
   map_add' _ _ := by
     simp only [add_comp, Pi.add_def]
 
 end biproduct
+
+/-- `Ext` commutes with binary biproducts on the first variable. -/
+@[simps apply_fst apply_snd, simps -isSimp symm_apply]
+noncomputable def Ext.biprodAddEquiv {X₁ X₂ Y : C} {n : ℕ} :
+    Ext (X₁ ⊞ X₂) Y n ≃+ Ext X₁ Y n × Ext X₂ Y n where
+  toFun e := ⟨(mk₀ biprod.inl).comp e (zero_add n), (mk₀ biprod.inr).comp e (zero_add n)⟩
+  invFun e := (mk₀ biprod.fst).comp e.1 (zero_add n) + (mk₀ biprod.snd).comp e.2 (zero_add n)
+  left_inv _ := by
+    simp only [mk₀_comp_mk₀_assoc, ← add_comp, ← mk₀_add, biprod.total, mk₀_id_comp]
+  right_inv _ := by simp
+  map_add' := by simp
+
+/-- `Ext` commutes with binary biproducts on the second variable. -/
+@[simps apply_fst apply_snd, simps -isSimp symm_apply]
+noncomputable def Ext.addEquivBiprod {X : C} {Y₁ Y₂ : C} {n : ℕ} :
+    Ext X (Y₁ ⊞ Y₂) n ≃+ Ext X Y₁ n × Ext X Y₂ n where
+  toFun e := ⟨e.comp (mk₀ biprod.fst) (add_zero n), e.comp (mk₀ biprod.snd) (add_zero n)⟩
+  invFun e := e.1.comp (mk₀ biprod.inl) (add_zero n) + e.2.comp (mk₀ biprod.inr) (add_zero n)
+  left_inv e := by
+    simp only [comp_assoc_of_second_deg_zero, mk₀_comp_mk₀, ← comp_add, ← mk₀_add,
+      biprod.total, comp_mk₀_id]
+  right_inv _ := by simp
+  map_add' := by simp
 
 section ChangeOfUniverse
 
@@ -504,7 +551,7 @@ open Abelian
 variable (C) in
 lemma hasExt_iff_small_ext :
     HasExt.{w'} C ↔ ∀ (X Y : C) (n : ℕ), Small.{w'} (Ext.{w} X Y n) := by
-  letI := HasDerivedCategory.standard C
+  let := HasDerivedCategory.standard C
   simp only [hasExt_iff, small_congr Ext.homEquiv]
   constructor
   · intro h X Y n

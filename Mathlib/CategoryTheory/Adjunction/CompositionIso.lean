@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Adjunction.Mates
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Compatibilities for left adjoints from compatibilities satisfied by right adjoints
 
@@ -21,24 +24,34 @@ the behaviour with respect to composition of the pullback functors on presheaves
 of modules, by reducing these definitions and properties to the (obvious) case of the
 pushforward functors. Similar results are obtained for sheaves of modules
 in `Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous`.
-
 -/
 
 @[expose] public section
 
 namespace CategoryTheory
 
-variable {C₀ C₁ C₂ C₃ : Type*} [Category C₀] [Category C₁] [Category C₂] [Category C₃]
+variable {C₀ C₁ C₂ C₃ : Type*} [Category* C₀] [Category* C₁] [Category* C₂] [Category* C₃]
 
-open Functor
+open CategoryTheory.Functor
 
 namespace Adjunction
+
+section
+
+variable {F : C₀ ⥤ C₀} {G : C₀ ⥤ C₀} (adj : F ⊣ G) (e : G ≅ 𝟭 C₀)
 
 /-- If a right adjoint functor is isomorphic to the identity functor,
 so is the left adjoint. -/
 @[simps! -isSimp]
 def leftAdjointIdIso {F : C₀ ⥤ C₀} {G : C₀ ⥤ C₀} (adj : F ⊣ G) (e : G ≅ 𝟭 C₀) :
     F ≅ 𝟭 C₀ := (conjugateIsoEquiv .id adj).symm e.symm
+
+@[simp]
+lemma conjugateEquiv_leftAdjointIdIso_hom :
+    conjugateEquiv .id adj (leftAdjointIdIso adj e).hom = e.inv := by
+  simp [leftAdjointIdIso]
+
+end
 
 section
 
@@ -66,6 +79,13 @@ lemma leftAdjointCompIso_hom (e₀₁₂ : G₂₁ ⋙ G₁₀ ≅ G₂₀) :
     (leftAdjointCompIso adj₀₁ adj₁₂ adj₀₂ e₀₁₂).hom =
       leftAdjointCompNatTrans adj₀₁ adj₁₂ adj₀₂ e₀₁₂.inv :=
   rfl
+
+@[simp]
+lemma conjugateEquiv_leftAdjointCompIso_inv (e₀₁₂ : G₂₁ ⋙ G₁₀ ≅ G₂₀) :
+    conjugateEquiv (adj₀₁.comp adj₁₂) adj₀₂
+      (leftAdjointCompIso adj₀₁ adj₁₂ adj₀₂ e₀₁₂).inv = e₀₁₂.hom := by
+  dsimp only [leftAdjointCompIso]
+  simp
 
 end
 
@@ -158,9 +178,7 @@ lemma leftAdjointCompIso_assoc
         isoWhiskerRight (leftAdjointCompIso adj₀₁ adj₁₂ adj₀₂ e₀₁₂) F₂₃ ≪≫
           leftAdjointCompIso adj₀₂ adj₂₃ adj₀₃ e₀₂₃ := by
   ext : 1
-  dsimp [leftAdjointCompIso_hom]
-  exact leftAdjointCompNatTrans_assoc _ _ _ _ _ _ _ _ _ _
-    (by simpa using congr_arg Iso.inv h)
+  exact leftAdjointCompNatTrans_assoc _ _ _ _ _ _ _ _ _ _ (by simpa using congr($(h).inv))
 
 end
 

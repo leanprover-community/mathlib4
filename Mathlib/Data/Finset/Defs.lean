@@ -5,10 +5,9 @@ Authors: Leonardo de Moura, Jeremy Avigad, Minchao Wu, Mario Carneiro
 -/
 module
 
-public import Aesop
+public import Mathlib.Basic.SetLike.Basic
 public import Mathlib.Data.Multiset.Defs
 public import Mathlib.Data.Set.Pairwise.Basic
-public import Mathlib.Data.SetLike.Basic
 public import Mathlib.Order.Hom.Basic
 
 /-!
@@ -31,7 +30,7 @@ Finsets give a basic foundation for defining finite sums and products over types
   2. `∏ i ∈ (s : Finset α), f i`.
 
 Lean refers to these operations as big operators.
-More information can be found in `Mathlib/Algebra/BigOperators/Group/Finset.lean`.
+More information can be found in `Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean`.
 
 Finsets are directly used to define fintypes in Lean.
 A `Fintype α` instance for a type `α` consists of a universal `Finset α` containing every term of
@@ -50,14 +49,11 @@ Most constructions involving `Finset`s have been split off to their own files.
 * `Finset`: Defines a type for the finite subsets of `α`.
   Constructing a `Finset` requires two pieces of data: `val`, a `Multiset α` of elements,
   and `nodup`, a proof that `val` has no duplicates.
-* `Finset.instMembershipFinset`: Defines membership `a ∈ (s : Finset α)`.
-* `Finset.instSetLike`: Provides a coercion `s : Finset α` to `s : Set α`.
-* `Finset.instCoeSortFinsetType`: Coerce `s : Finset α` to the type of all `x ∈ s`.
+* `a ∈ (s : Finset α)` is defined through coercion to `Set α`.
 
 ## Tags
 
 finite sets, finset
-
 -/
 
 @[expose] public section
@@ -70,10 +66,11 @@ open Multiset Subtype Function
 
 universe u
 
-variable {α : Type*} {β : Type*} {γ : Type*}
+variable {α : Type*} {β : Type*}
 
 /-- `Finset α` is the type of finite sets of elements of `α`. It is implemented
   as a multiset (a list up to permutation) which has no duplicate elements. -/
+@[use_set_notation_for_order, to_dual_dont_translate]
 structure Finset (α : Type*) where
   /-- The underlying multiset -/
   val : Multiset α
@@ -85,31 +82,32 @@ instance Multiset.canLiftFinset {α} : CanLift (Multiset α) (Finset α) Finset.
 
 namespace Finset
 
-theorem eq_of_veq : ∀ {s t : Finset α}, s.1 = t.1 → s = t
+theorem eq_of_veq : ∀ {s t : Finset α}, s.val = t.val → s = t
   | ⟨s, _⟩, ⟨t, _⟩, h => by cases h; rfl
 
 theorem val_injective : Injective (val : Finset α → Multiset α) := fun _ _ => eq_of_veq
 
 @[simp]
-theorem val_inj {s t : Finset α} : s.1 = t.1 ↔ s = t :=
+theorem val_inj {s t : Finset α} : s.val = t.val ↔ s = t :=
   val_injective.eq_iff
 
 instance decidableEq [DecidableEq α] : DecidableEq (Finset α)
   | _, _ => decidable_of_iff _ val_inj
 
-/-! ### membership -/
+/-! ### set coercion -/
 
+/-- Convert a finset to a set in the natural way. -/
+instance : SetLike (Finset α) α where
+  coe s := {a | a ∈ s.val}
+  coe_injective s₁ s₂ h := (val_inj.symm.trans <| s₁.nodup.ext s₂.nodup).2 <| Set.ext_iff.mp h
 
-instance : Membership α (Finset α) :=
-  ⟨fun s a => a ∈ s.1⟩
-
-theorem mem_def {a : α} {s : Finset α} : a ∈ s ↔ a ∈ s.1 :=
+theorem mem_def {a : α} {s : Finset α} : a ∈ s ↔ a ∈ s.val :=
   Iff.rfl
 
 -- If https://github.com/leanprover/lean4/issues/2678 is resolved-
 -- this can be changed back to an `Iff`, but for now we would like `dsimp` to use it.
 @[simp, grind =]
-theorem mem_val {a : α} {s : Finset α} : (a ∈ s.1) = (a ∈ s) := rfl
+theorem mem_val {a : α} {s : Finset α} : (a ∈ s.val) = (a ∈ s) := rfl
 
 @[simp, grind =]
 theorem mem_mk {a : α} {s nd} : a ∈ @Finset.mk α s nd ↔ a ∈ s :=
@@ -118,30 +116,22 @@ theorem mem_mk {a : α} {s nd} : a ∈ @Finset.mk α s nd ↔ a ∈ s :=
 instance decidableMem [_h : DecidableEq α] (a : α) (s : Finset α) : Decidable (a ∈ s) :=
   Multiset.decidableMem _ _
 
-@[simp] lemma forall_mem_not_eq {s : Finset α} {a : α} : (∀ b ∈ s, ¬ a = b) ↔ a ∉ s := by aesop
-@[simp] lemma forall_mem_not_eq' {s : Finset α} {a : α} : (∀ b ∈ s, ¬ b = a) ↔ a ∉ s := by aesop
+@[simp] lemma forall_mem_not_eq {s : Finset α} {a : α} : (∀ b ∈ s, ¬ a = b) ↔ a ∉ s := by grind
+@[simp] lemma forall_mem_not_eq' {s : Finset α} {a : α} : (∀ b ∈ s, ¬ b = a) ↔ a ∉ s := by grind
 
-/-! ### set coercion -/
-
-/-- Convert a finset to a set in the natural way. -/
-instance : SetLike (Finset α) α where
-  coe s := {a | a ∈ s}
-  coe_injective' s₁ s₂ h := (val_inj.symm.trans <| s₁.nodup.ext s₂.nodup).2 <| Set.ext_iff.mp h
-
-/-- Convert a finset to a set in the natural way. -/
-@[deprecated SetLike.coe (since := "2025-10-22")]
-abbrev toSet (s : Finset α) : Set α := s
+instance : PartialOrder (Finset α) := .ofSetLike (Finset α)
 
 @[norm_cast, grind =]
 theorem mem_coe {a : α} {s : Finset α} : a ∈ (s : Set α) ↔ a ∈ (s : Finset α) :=
   Iff.rfl
 
-@[simp]
-theorem setOf_mem {α} {s : Finset α} : { a | a ∈ s } = s :=
+theorem setOfPred_mem {α} {s : Finset α} : { a | a ∈ s } = s :=
   rfl
 
+@[deprecated (since := "2026-07-09")] alias setOf_mem := setOfPred_mem
+
 theorem coe_mem {s : Finset α} (x : (s : Set α)) : ↑x ∈ s :=
-  x.2
+  x.property
 
 theorem mk_coe {s : Finset α} (x : (s : Set α)) {h} : (⟨x, h⟩ : (s : Set α)) = x :=
   Subtype.coe_eta _ _
@@ -159,10 +149,10 @@ theorem ext {s₁ s₂ : Finset α} (h : ∀ a, a ∈ s₁ ↔ a ∈ s₂) : s�
 theorem coe_inj {s₁ s₂ : Finset α} : (s₁ : Set α) = s₂ ↔ s₁ = s₂ :=
   SetLike.coe_set_eq
 
+@[grind inj]
 theorem coe_injective {α} : Injective ((↑) : Finset α → Set α) := fun _s _t => coe_inj.1
 
 /-! ### type coercion -/
-
 
 protected theorem forall_coe {α : Type*} (s : Finset α) (p : s → Prop) :
     (∀ x : s, p x) ↔ ∀ (x : α) (h : x ∈ s), p ⟨x, h⟩ :=
@@ -189,43 +179,11 @@ theorem coe_sort_coe (s : Finset α) : ((s : Set α) : Sort _) = s :=
 
 /-! ### Subset and strict subset relations -/
 
-
 section Subset
 
 variable {s t : Finset α}
 
-instance : HasSubset (Finset α) :=
-  ⟨fun s t => ∀ ⦃a⦄, a ∈ s → a ∈ t⟩
-
-instance : HasSSubset (Finset α) :=
-  ⟨fun s t => s ⊆ t ∧ ¬t ⊆ s⟩
-
-instance partialOrder : PartialOrder (Finset α) := inferInstance
-
-theorem subset_of_le : s ≤ t → s ⊆ t := id
-
-instance : IsRefl (Finset α) (· ⊆ ·) :=
-  inferInstanceAs <| IsRefl (Finset α) (· ≤ ·)
-
-instance : IsTrans (Finset α) (· ⊆ ·) :=
-  inferInstanceAs <|  IsTrans (Finset α) (· ≤ ·)
-
-instance : IsAntisymm (Finset α) (· ⊆ ·) :=
-  inferInstanceAs <| IsAntisymm (Finset α) (· ≤ ·)
-
-instance : IsIrrefl (Finset α) (· ⊂ ·) :=
-  inferInstanceAs <| IsIrrefl (Finset α) (· < ·)
-
-instance : IsTrans (Finset α) (· ⊂ ·) :=
-  inferInstanceAs <| IsTrans (Finset α) (· < ·)
-
-instance : IsAsymm (Finset α) (· ⊂ ·) :=
-  inferInstanceAs <| IsAsymm (Finset α) (· < ·)
-
-instance : IsNonstrictStrictOrder (Finset α) (· ⊆ ·) (· ⊂ ·) :=
-  ⟨fun _ _ => Iff.rfl⟩
-
-theorem subset_def : s ⊆ t ↔ s.1 ⊆ t.1 :=
+theorem subset_def : s ⊆ t ↔ s.val ⊆ t.val :=
   Iff.rfl
 
 theorem ssubset_def : s ⊂ t ↔ s ⊆ t ∧ ¬t ⊆ s :=
@@ -246,16 +204,15 @@ theorem Subset.trans {s₁ s₂ s₃ : Finset α} : s₁ ⊆ s₂ → s₂ ⊆ s
 theorem Superset.trans {s₁ s₂ s₃ : Finset α} : s₁ ⊇ s₂ → s₂ ⊇ s₃ → s₁ ⊇ s₃ := fun h' h =>
   Subset.trans h h'
 
-@[gcongr]
 theorem mem_of_subset {s₁ s₂ : Finset α} {a : α} : s₁ ⊆ s₂ → a ∈ s₁ → a ∈ s₂ :=
   Multiset.mem_of_subset
 
 theorem notMem_mono {s t : Finset α} (h : s ⊆ t) {a : α} : a ∉ t → a ∉ s :=
   mt <| @h _
 
-@[deprecated (since := "2025-05-23")] alias not_mem_mono := notMem_mono
+alias notMem_subset := notMem_mono
 
-alias not_mem_subset := not_mem_mono
+@[deprecated (since := "2026-09-28")] alias not_mem_subset := notMem_subset
 
 theorem Subset.antisymm {s₁ s₂ : Finset α} (H₁ : s₁ ⊆ s₂) (H₂ : s₂ ⊆ s₁) : s₁ = s₂ :=
   ext fun a => ⟨@H₁ a, @H₂ a⟩
@@ -264,41 +221,28 @@ theorem Subset.antisymm {s₁ s₂ : Finset α} (H₁ : s₁ ⊆ s₂) (H₂ : s
 theorem subset_iff {s₁ s₂ : Finset α} : s₁ ⊆ s₂ ↔ ∀ ⦃x⦄, x ∈ s₁ → x ∈ s₂ :=
   Iff.rfl
 
-@[norm_cast]
+theorem subset_iff_notMem : s ⊆ t ↔ ∀ ⦃a⦄, a ∉ t → a ∉ s := by
+  simp only [subset_iff, not_imp_not]
+
+@[norm_cast, gcongr]
 theorem coe_subset {s₁ s₂ : Finset α} : (s₁ : Set α) ⊆ s₂ ↔ s₁ ⊆ s₂ :=
   Iff.rfl
 
-@[gcongr] protected alias ⟨_, GCongr.coe_subset_coe⟩ := coe_subset
-
 @[simp]
-theorem val_le_iff {s₁ s₂ : Finset α} : s₁.1 ≤ s₂.1 ↔ s₁ ⊆ s₂ :=
-  le_iff_subset s₁.2
+theorem val_le_iff {s₁ s₂ : Finset α} : s₁.val ≤ s₂.val ↔ s₁ ⊆ s₂ :=
+  le_iff_subset s₁.nodup
 
 theorem Subset.antisymm_iff {s₁ s₂ : Finset α} : s₁ = s₂ ↔ s₁ ⊆ s₂ ∧ s₂ ⊆ s₁ :=
   le_antisymm_iff
 
 theorem not_subset : ¬s ⊆ t ↔ ∃ x ∈ s, x ∉ t := by simp only [← coe_subset, Set.not_subset, mem_coe]
 
-@[simp]
-theorem le_eq_subset : ((· ≤ ·) : Finset α → Finset α → Prop) = (· ⊆ ·) :=
-  rfl
-
-@[simp]
-theorem lt_eq_subset : ((· < ·) : Finset α → Finset α → Prop) = (· ⊂ ·) :=
-  rfl
-
-theorem le_iff_subset {s₁ s₂ : Finset α} : s₁ ≤ s₂ ↔ s₁ ⊆ s₂ :=
-  Iff.rfl
-
-theorem lt_iff_ssubset {s₁ s₂ : Finset α} : s₁ < s₂ ↔ s₁ ⊂ s₂ :=
-  Iff.rfl
-
 @[norm_cast]
 theorem coe_ssubset {s₁ s₂ : Finset α} : (s₁ : Set α) ⊂ s₂ ↔ s₁ ⊂ s₂ := by
   simp
 
 @[simp]
-theorem val_lt_iff {s₁ s₂ : Finset α} : s₁.1 < s₂.1 ↔ s₁ ⊂ s₂ :=
+theorem val_lt_iff {s₁ s₂ : Finset α} : s₁.val < s₂.val ↔ s₁ ⊂ s₂ :=
   and_congr val_le_iff <| not_congr val_le_iff
 
 lemma val_strictMono : StrictMono (val : Finset α → Multiset α) := fun _ _ ↦ val_lt_iff.2
@@ -321,7 +265,7 @@ theorem ssubset_of_subset_of_ssubset {s₁ s₂ s₃ : Finset α} (hs₁s₂ : s
 theorem exists_of_ssubset {s₁ s₂ : Finset α} (h : s₁ ⊂ s₂) : ∃ x ∈ s₂, x ∉ s₁ :=
   Set.exists_of_ssubset h
 
-instance isWellFounded_ssubset : IsWellFounded (Finset α) (· ⊂ ·) :=
+instance isWellFounded_ssubset : @WellFounded (Finset α) (· ⊂ ·) :=
   Subrelation.isWellFounded (InvImage _ _) val_lt_iff.2
 
 instance wellFoundedLT : WellFoundedLT (Finset α) :=
@@ -333,7 +277,6 @@ end Subset
 attribute [local trans] Subset.trans Superset.trans
 
 /-! ### Order embedding from `Finset α` to `Set α` -/
-
 
 /-- Coercion to `Set α` as an `OrderEmbedding`. -/
 def coeEmb : Finset α ↪o Set α :=
@@ -390,7 +333,7 @@ end Finset
 
 namespace List
 
-variable [DecidableEq α] {a : α} {f : α → β} {s : Finset α} {t : Set β} {t' : Finset β}
+variable [DecidableEq α] {f : α → β} {s : Finset α} {t : Set β} {t' : Finset β}
 
 instance [DecidablePred (· ∈ t)] : Decidable (Set.MapsTo f s t) :=
   inferInstanceAs (Decidable (∀ x ∈ s, f x ∈ t))

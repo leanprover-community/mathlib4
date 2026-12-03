@@ -8,18 +8,20 @@ module
 public import Mathlib.CategoryTheory.Localization.Predicate
 public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Localization of natural transformations to preadditive categories
-
 -/
 
-@[expose] public section
+public section
 
 namespace CategoryTheory
 
 open Limits
 
-variable {C D E : Type*} [Category C] [Category D] [Category E]
+variable {C D E : Type*} [Category* C] [Category* D] [Category* E]
 
 namespace Localization
 

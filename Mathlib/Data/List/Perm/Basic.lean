@@ -6,10 +6,13 @@ Authors: Leonardo de Moura, Jeremy Avigad, Mario Carneiro
 module
 
 public import Batteries.Data.List.Perm
-public import Mathlib.Logic.Relation
-public import Mathlib.Order.RelClasses
 public import Mathlib.Data.List.Forall2
 public import Mathlib.Data.List.InsertIdx
+public import Mathlib.Logic.OpClass
+public import Mathlib.Logic.Relation
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # List Permutations
@@ -21,10 +24,10 @@ This file develops theory about the `List.Perm` relation.
 The notation `~` is used for permutation equivalence.
 -/
 
-@[expose] public section
+public section
 
 -- Make sure we don't import algebra
-assert_not_exists Monoid
+assert_not_exists Monoid Preorder
 
 open Nat
 
@@ -38,7 +41,14 @@ lemma perm_rfl : l ~ l := Perm.refl _
 attribute [symm] Perm.symm
 attribute [trans] Perm.trans
 
-instance : IsSymm (List α) Perm := ⟨fun _ _ ↦ .symm⟩
+instance : IsEquiv (List α) Perm where
+  refl := .refl
+  symm _ _ := .symm
+  trans _ _ _ := .trans
+
+instance : IsPreorder (List α) Subperm where
+  refl := .refl
+  trans _ _ _ := .trans
 
 theorem Perm.subset_congr_left {l₁ l₂ l₃ : List α} (h : l₁ ~ l₂) : l₁ ⊆ l₃ ↔ l₂ ⊆ l₃ :=
   ⟨h.symm.subset.trans, h.subset.trans⟩
@@ -48,7 +58,7 @@ theorem Perm.subset_congr_right {l₁ l₂ l₃ : List α} (h : l₁ ~ l₂) : l
 
 theorem set_perm_cons_eraseIdx {n : ℕ} (h : n < l.length) (a : α) :
     l.set n a ~ a :: l.eraseIdx n := by
-  rw [← insertIdx_eraseIdx_self h.ne]
+  rw [← insertIdx_eraseIdx_self (Nat.ne_of_lt h)]
   apply perm_insertIdx
   rw [length_eraseIdx_of_lt h]
   exact Nat.le_sub_one_of_lt h
@@ -56,6 +66,11 @@ theorem set_perm_cons_eraseIdx {n : ℕ} (h : n < l.length) (a : α) :
 theorem getElem_cons_eraseIdx_perm {n : ℕ} (h : n < l.length) :
     l[n] :: l.eraseIdx n ~ l := by
   simpa [h] using (set_perm_cons_eraseIdx h l[n]).symm
+
+theorem insertIdx_eraseIdx_getElem_perm {m n : ℕ} (hm : m < l.length)
+    (hn : n ≤ (l.eraseIdx m).length) :
+    (l.eraseIdx m).insertIdx n l[m] ~ l :=
+  (perm_insertIdx _ _ hn).trans (getElem_cons_eraseIdx_perm hm)
 
 theorem perm_insertIdx_iff_of_le {l₁ l₂ : List α} {m n : ℕ} (hm : m ≤ l₁.length)
     (hn : n ≤ l₂.length) (a : α) : l₁.insertIdx m a ~ l₂.insertIdx n a ↔ l₁ ~ l₂ := by
@@ -67,7 +82,7 @@ alias ⟨_, Perm.insertIdx_of_le⟩ := perm_insertIdx_iff_of_le
 theorem perm_insertIdx_iff {l₁ l₂ : List α} {n : ℕ} {a : α} :
     l₁.insertIdx n a ~ l₂.insertIdx n a ↔ l₁ ~ l₂ := by
   wlog hle : length l₁ ≤ length l₂ generalizing l₁ l₂
-  · rw [perm_comm, this (le_of_not_ge hle), perm_comm]
+  · rw [perm_comm, this (Nat.le_of_not_ge hle), perm_comm]
   cases Nat.lt_or_ge (length l₁) n with
   | inl hn₁ =>
     rw [insertIdx_of_length_lt hn₁]
@@ -77,10 +92,10 @@ theorem perm_insertIdx_iff {l₁ l₂ : List α} {n : ℕ} {a : α} :
       apply iff_of_false
       · intro h
         rw [h.length_eq] at hn₁
-        exact (hn₁.trans_le hn₂).not_ge (length_le_length_insertIdx ..)
-      · exact fun h ↦ (hn₁.trans_le hn₂).not_ge h.length_eq.ge
+        grind
+      · grind [Perm.length_eq]
   | inr hn₁ =>
-    exact perm_insertIdx_iff_of_le hn₁ (le_trans hn₁ hle) _
+    exact perm_insertIdx_iff_of_le hn₁ (Nat.le_trans hn₁ hle) _
 
 @[gcongr]
 protected theorem Perm.insertIdx {l₁ l₂ : List α} (h : l₁ ~ l₂) (n : ℕ) (a : α) :
@@ -165,8 +180,8 @@ end Rel
 lemma count_eq_count_filter_add [DecidableEq α] (P : α → Prop) [DecidablePred P]
     (l : List α) (a : α) :
     count a l = count a (l.filter P) + count a (l.filter (¬ P ·)) := by
-  convert countP_eq_countP_filter_add l _ P
-  simp only [decide_not]
+  unfold count
+  simpa only [decide_not] using countP_eq_countP_filter_add l _ P
 
 theorem Perm.foldl_eq {f : β → α → β} {l₁ l₂ : List α} [rcomm : RightCommutative f] (p : l₁ ~ l₂) :
     ∀ b, foldl f b l₁ = foldl f b l₂ :=

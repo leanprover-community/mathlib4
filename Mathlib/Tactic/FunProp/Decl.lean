@@ -8,17 +8,15 @@ module
 public import Mathlib.Init
 
 /-!
-## `funProp` environment extension that stores all registered function properties
+# `funProp` environment extension that stores all registered function properties
 -/
 
 public meta section
-
 
 namespace Mathlib
 open Lean Meta
 
 namespace Meta.FunProp
-
 
 /-- Basic information about function property
 
@@ -51,7 +49,7 @@ initialize funPropDeclsExt : FunPropDeclsExt ←
     name := by exact decl_name%
     initial := {}
     addEntry := fun d e =>
-      {d with decls := d.decls.insertCore e.path e}
+      {d with decls := d.decls.insertKeyValue e.path e}
   }
 
 /-- Register new function property. -/
@@ -87,7 +85,6 @@ def addFunPropDecl (declName : Name) : MetaM Unit := do
   trace[Meta.Tactic.fun_prop.attr]
     "added new function property `{declName}`\nlook up pattern is `{path}`"
 
-
 /-- Is `e` a function property statement? If yes return function property declaration and
 the function it talks about. -/
 def getFunProp? (e : Expr) : MetaM (Option (FunPropDecl × Expr)) := do
@@ -111,7 +108,7 @@ def getFunProp? (e : Expr) : MetaM (Option (FunPropDecl × Expr)) := do
 /-- Is `e` a function property statement? -/
 def isFunProp (e : Expr) : MetaM Bool := do return (← getFunProp? e).isSome
 
-/-- Is `e` a `fun_prop` goal? For example `∀ y z, Continuous fun x => f x y z` -/
+/-- Is `e` a `fun_prop` goal? For example `∀ y z, Continuous fun x ↦ f x y z` -/
 def isFunPropGoal (e : Expr) : MetaM Bool := do
   forallTelescope e fun _ b =>
   return (← getFunProp? b).isSome
@@ -122,34 +119,31 @@ def getFunPropDecl? (e : Expr) : MetaM (Option FunPropDecl) := do
   | some (decl, _) => return decl
   | none => return none
 
-
 /-- Returns function `f` from `e = P f` and `P` is function property. -/
 def getFunPropFun? (e : Expr) : MetaM (Option Expr) := do
   match ← getFunProp? e with
   | some (_, f) => return f
   | none => return none
 
-
 open Elab Term in
 /-- Turn tactic syntax into a discharger function. -/
 def tacticToDischarge (tacticCode : TSyntax `tactic) : Expr → MetaM (Option Expr) := fun e =>
   withTraceNode `Meta.Tactic.fun_prop
-    (fun r => do pure s!"[{ExceptToEmoji.toEmoji r}] discharging: {← ppExpr e}") do
+    (fun _ => do pure s!"discharging: {← ppExpr e}") do
     let mvar ← mkFreshExprSyntheticOpaqueMVar e `funProp.discharger
     let runTac? : TermElabM (Option Expr) :=
       try
-        withoutModifyingStateWithInfoAndMessages do
-          instantiateMVarDeclMVars mvar.mvarId!
+        instantiateMVarDeclMVars mvar.mvarId!
 
-          let _ ←
-            withSynthesize (postpone := .no) do
-              Tactic.run mvar.mvarId! (Tactic.evalTactic tacticCode *> Tactic.pruneSolvedGoals)
+        let _ ←
+          withSynthesize (postpone := .no) do
+            Tactic.run mvar.mvarId! (Tactic.evalTactic tacticCode *> Tactic.pruneSolvedGoals)
 
-          let result ← instantiateMVars mvar
-          if result.hasExprMVar then
-            return none
-          else
-            return some result
+        let result ← instantiateMVars mvar
+        if result.hasExprMVar then
+          return none
+        else
+          return some result
       catch _ =>
         return none
     let (result?, _) ← runTac?.run {} {}

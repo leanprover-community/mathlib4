@@ -5,10 +5,14 @@ Authors: Mario Carneiro
 -/
 module
 
+public import Mathlib.Logic.Embedding.Set
 public import Mathlib.Order.Directed
 public import Mathlib.Order.RelIso.Basic
-public import Mathlib.Logic.Embedding.Set
-public import Mathlib.Logic.Equiv.Set
+
+import Mathlib.Logic.Equiv.Set
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Interactions between relation homomorphisms and sets
@@ -18,7 +22,6 @@ in files further down the import graph.
 -/
 
 @[expose] public section
-
 
 open Function
 
@@ -64,7 +67,7 @@ def Subrel (r : α → α → Prop) (p : α → Prop) : Subtype p → Subtype p 
   Subtype.val ⁻¹'o r
 
 @[simp]
-theorem subrel_val (r : α → α → Prop) (p : α → Prop) {a b} : Subrel r p a b ↔ r a.1 b.1 :=
+theorem subrel_val (r : α → α → Prop) (p : α → Prop) {a b} : Subrel r p a b ↔ r a.val b.val :=
   Iff.rfl
 
 namespace Subrel
@@ -74,7 +77,7 @@ protected def relEmbedding (r : α → α → Prop) (p : α → Prop) : Subrel r
   ⟨Embedding.subtype _, Iff.rfl⟩
 
 @[simp]
-theorem relEmbedding_apply (r : α → α → Prop) (p a) : Subrel.relEmbedding r p a = a.1 :=
+theorem relEmbedding_apply (r : α → α → Prop) (p a) : Subrel.relEmbedding r p a = a.val :=
   rfl
 
 /-- `Set.inclusion` as a relation embedding. -/
@@ -89,26 +92,26 @@ theorem coe_inclusionEmbedding (r : α → α → Prop) {s t : Set α} (h : s �
     (Subrel.inclusionEmbedding r h : s → t) = Set.inclusion h :=
   rfl
 
-instance (r : α → α → Prop) [IsRefl α r] (p : α → Prop) : IsRefl _ (Subrel r p) :=
-  ⟨fun x => @IsRefl.refl α r _ x⟩
+instance (r : α → α → Prop) [Std.Refl r] (p : α → Prop) : Std.Refl (Subrel r p) :=
+  ⟨fun x => Std.Refl.refl (r := r) x⟩
 
-instance (r : α → α → Prop) [IsSymm α r] (p : α → Prop) : IsSymm _ (Subrel r p) :=
-  ⟨fun x y => @IsSymm.symm α r _ x y⟩
+instance (r : α → α → Prop) [Std.Symm r] (p : α → Prop) : Std.Symm (Subrel r p) :=
+  ⟨fun x y => Std.Symm.symm (r := r) x y⟩
 
-instance (r : α → α → Prop) [IsAsymm α r] (p : α → Prop) : IsAsymm _ (Subrel r p) :=
-  ⟨fun x y => @IsAsymm.asymm α r _ x y⟩
+instance (r : α → α → Prop) [Std.Asymm r] (p : α → Prop) : Std.Asymm (Subrel r p) :=
+  ⟨fun x y => Std.Asymm.asymm (r := r) x y⟩
 
 instance (r : α → α → Prop) [IsTrans α r] (p : α → Prop) : IsTrans _ (Subrel r p) :=
-  ⟨fun x y z => @IsTrans.trans α r _ x y z⟩
+  ⟨fun x y z => IsTrans.trans (r := r) x y z⟩
 
-instance (r : α → α → Prop) [IsIrrefl α r] (p : α → Prop) : IsIrrefl _ (Subrel r p) :=
-  ⟨fun x => @IsIrrefl.irrefl α r _ x⟩
+instance (r : α → α → Prop) [Std.Irrefl r] (p : α → Prop) : Std.Irrefl (Subrel r p) :=
+  ⟨fun x => Std.Irrefl.irrefl (r := r) x⟩
 
-instance (r : α → α → Prop) [IsTrichotomous α r] (p : α → Prop) : IsTrichotomous _ (Subrel r p) :=
-  ⟨fun x y => by rw [Subtype.ext_iff]; exact @IsTrichotomous.trichotomous α r _ x y⟩
+instance (r : α → α → Prop) [Std.Trichotomous r] (p : α → Prop) : Std.Trichotomous (Subrel r p) :=
+  ⟨fun x y => by rw [Subtype.ext_iff]; exact @Std.Trichotomous.trichotomous α r _ x y⟩
 
-instance (r : α → α → Prop) [IsWellFounded α r] (p : α → Prop) : IsWellFounded _ (Subrel r p) :=
-  (Subrel.relEmbedding r p).isWellFounded
+instance (r : α → α → Prop) [WellFounded r] (p : α → Prop) : WellFounded (Subrel r p) :=
+  (Subrel.relEmbedding r p).wellFounded'
 
 instance (r : α → α → Prop) [IsPreorder α r] (p : α → Prop) : IsPreorder _ (Subrel r p) where
 instance (r : α → α → Prop) [IsStrictOrder α r] (p : α → Prop) : IsStrictOrder _ (Subrel r p) where
@@ -143,8 +146,8 @@ theorem RelIso.preimage_eq_image_symm (e : r ≃r s) (t : Set β) : e ⁻¹' t =
 end image
 
 theorem Acc.of_subrel {r : α → α → Prop} [IsTrans α r] {b : α} (a : { a // r a b })
-    (h : Acc (Subrel r (r · b)) a) : Acc r a.1 :=
-  h.recOn fun a _ IH ↦ ⟨_, fun _ hb ↦ IH ⟨_, _root_.trans hb a.2⟩ hb⟩
+    (h : Acc (Subrel r (r · b)) a) : Acc r a.val :=
+  h.recOn fun a _ IH ↦ ⟨_, fun _ hb ↦ IH ⟨_, _root_.trans hb a.property⟩ hb⟩
 
 /-- A relation `r` is well-founded iff every downward-interval `{ a | r a b }` of it is
 well-founded. -/

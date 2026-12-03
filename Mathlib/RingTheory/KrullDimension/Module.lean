@@ -8,14 +8,15 @@ module
 public import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 public import Mathlib.RingTheory.Spectrum.Prime.Module
 
-/-!
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
+/-!
 # Krull Dimension of Module
 
-In this file we define `Module.supportDim R M` for a `R`-module `M` as
+In this file we define `Module.supportDim R M` for an `R`-module `M` as
 the krull dimension of its support. It is equal to the krull dimension of `R / Ann M` when
 `M` is finitely generated.
-
 -/
 
 @[expose] public section
@@ -68,12 +69,12 @@ lemma supportDim_quotient_eq_ringKrullDim (I : Ideal R) :
 
 lemma supportDim_le_of_injective (f : M →ₗ[R] N) (h : Function.Injective f) :
     supportDim R M ≤ supportDim R N :=
-  krullDim_le_of_strictMono (fun a ↦ ⟨a.1, Module.support_subset_of_injective f h a.2⟩)
+  krullDim_le_of_strictMono (fun a ↦ ⟨a.val, Module.support_subset_of_injective f h a.property⟩)
     (fun {_ _} lt ↦ lt)
 
 lemma supportDim_le_of_surjective (f : M →ₗ[R] N) (h : Function.Surjective f) :
     supportDim R N ≤ supportDim R M :=
-  krullDim_le_of_strictMono (fun a ↦ ⟨a.1, Module.support_subset_of_surjective f h a.2⟩)
+  krullDim_le_of_strictMono (fun a ↦ ⟨a.val, Module.support_subset_of_surjective f h a.property⟩)
     (fun {_ _} lt ↦ lt)
 
 lemma supportDim_eq_of_equiv (e : M ≃ₗ[R] N) :
@@ -93,13 +94,13 @@ lemma support_of_supportDim_eq_zero [IsLocalRing R]
   apply le_antisymm
   · intro p hp
     by_contra nmem
-    simp only [Set.mem_singleton_iff] at nmem
+    push _ ∈ _ at nmem
     have : p < ⟨maximalIdeal R, IsMaximal.isPrime' (maximalIdeal R)⟩ :=
       lt_of_le_of_ne (IsLocalRing.le_maximalIdeal IsPrime.ne_top') nmem
     have : Module.supportDim R N > 0 := by
       simp only [Module.supportDim, gt_iff_lt, Order.krullDim_pos_iff, Subtype.exists,
         Subtype.mk_lt_mk, exists_prop]
       use p
-      simpa [hp] using ⟨_, IsLocalRing.closedPoint_mem_support R N, this⟩
+      simpa [hp] using! ⟨_, IsLocalRing.closedPoint_mem_support R N, this⟩
     exact (ne_of_lt this) dim.symm
-  · simpa using IsLocalRing.closedPoint_mem_support R N
+  · simpa using! IsLocalRing.closedPoint_mem_support R N

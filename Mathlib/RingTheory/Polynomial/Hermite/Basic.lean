@@ -33,14 +33,13 @@ This file defines `Polynomial.hermite n`, the `n`th probabilists' Hermite polyno
 ## References
 
 * [Hermite Polynomials](https://en.wikipedia.org/wiki/Hermite_polynomials)
-
 -/
 
 @[expose] public section
 
 noncomputable section
 
-open Polynomial
+open AddMonoidAlgebra Polynomial
 
 namespace Polynomial
 
@@ -68,7 +67,6 @@ theorem hermite_one : hermite 1 = X := by
   simp only [map_one, mul_one, derivative_one, sub_zero]
 
 /-! ### Lemmas about `Polynomial.coeff` -/
-
 
 section coeff
 
@@ -186,7 +184,7 @@ theorem coeff_hermite_of_even_add {n k : ℕ} (hnk : Even (n + k)) :
   rcases le_or_gt k n with h_le | h_lt
   · rw [Nat.even_add, ← Nat.even_sub h_le] at hnk
     obtain ⟨m, hm⟩ := hnk
-    rw [(by cutsat : n = 2 * m + k),
+    rw [(by lia : n = 2 * m + k),
       Nat.add_sub_cancel, Nat.mul_div_cancel_left _ (Nat.succ_pos 1), coeff_hermite_explicit]
   · simp [Nat.choose_eq_zero_of_lt h_lt, coeff_hermite_of_lt h_lt]
 

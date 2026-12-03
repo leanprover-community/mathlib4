@@ -6,10 +6,8 @@ Authors: Martin Dvorak, Kyle Miller, Eric Wieser
 module
 
 public import Mathlib.Algebra.Lie.Basic
-public import Mathlib.LinearAlgebra.BilinearMap
-public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+public import Mathlib.GroupTheory.GroupAction.Ring
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-public import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-!
 # Cross products
@@ -40,7 +38,6 @@ cross product
 
 @[expose] public section
 
-
 open Matrix
 
 variable {R : Type*} [CommRing R]
@@ -61,21 +58,6 @@ def crossProduct : (Fin 3 → R) →ₗ[R] (Fin 3 → R) →ₗ[R] Fin 3 → R :
     simp_rw [smul_vec3, Pi.smul_apply, smul_sub, mul_smul_comm]
 
 @[inherit_doc] scoped[Matrix] infixl:74 " ⨯₃ " => crossProduct
-
-namespace Matrix
-/-- A deprecated notation for `⨯₃`. -/
-@[deprecated «term_⨯₃_» (since := "2025-07-11")]
-scoped syntax:74 (name := _root_.«term_×₃_») term:74 " ×₃ " term:75 : term
-end Matrix
-
-open Lean Elab Meta.Tactic Term in
-@[term_elab Matrix._root_.«term_×₃_», inherit_doc «term_×₃_»]
-meta def elabDeprecatedCross : TermElab
-| `($x ×₃%$tk $y) => fun ty? => do
-  logWarningAt tk <| .tagged ``Linter.deprecatedAttr <| m!"The ×₃ notation has been deprecated"
-  TryThis.addSuggestion tk { suggestion := "⨯₃" }
-  elabTerm (← `($x ⨯₃ $y)) ty?
-| _ => fun _ => throwUnsupportedSyntax
 
 theorem cross_apply (a b : Fin 3 → R) :
     a ⨯₃ b = ![a 1 * b 2 - a 2 * b 1, a 2 * b 0 - a 0 * b 2, a 0 * b 1 - a 1 * b 0] := rfl
@@ -114,6 +96,7 @@ theorem triple_product_permutation (u v w : Fin 3 → R) : u ⬝ᵥ v ⨯₃ w =
   dsimp only [Matrix.cons_val]
   ring
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The triple product of `u`, `v`, and `w` is equal to the determinant of the matrix
 with those vectors as its rows. -/
 theorem triple_product_eq_det (u v w : Fin 3 → R) : u ⬝ᵥ v ⨯₃ w = Matrix.det ![u, v, w] := by
@@ -140,11 +123,12 @@ theorem leibniz_cross (u v w : Fin 3 → R) : u ⨯₃ (v ⨯₃ w) = u ⨯₃ v
 /-- The three-dimensional vectors together with the operations + and ⨯₃ form a Lie ring.
 Note we do not make this an instance as a conflicting one already exists
 via `LieRing.ofAssociativeRing`. -/
+@[instance_reducible]
 def Cross.lieRing : LieRing (Fin 3 → R) :=
   { Pi.addCommGroup with
     bracket := fun u v => u ⨯₃ v
     add_lie := LinearMap.map_add₂ _
-    lie_add := fun _ => LinearMap.map_add _
+    lie_add := fun _ => map_add _
     lie_self := cross_self
     leibniz_lie := leibniz_cross }
 
@@ -171,7 +155,7 @@ lemma crossProduct_ne_zero_iff_linearIndependent {F : Type*} [Field F] {v w : Fi
   constructor
   · rw [LinearIndependent.pair_iff' hv, not_forall_not]
     rintro ⟨a, rfl⟩
-    rw [LinearMap.map_smul, cross_self, smul_zero]
+    rw [map_smul, cross_self, smul_zero]
   have hv' : v = ![v 0, v 1, v 2] := by simp [← List.ofFn_inj]
   have hw' : w = ![w 0, w 1, w 2] := by simp [← List.ofFn_inj]
   intro h1 h2
@@ -189,8 +173,9 @@ theorem cross_cross_eq_smul_sub_smul (u v w : Fin 3 → R) :
     u ⨯₃ v ⨯₃ w = (u ⬝ᵥ w) • v - (v ⬝ᵥ w) • u := by
   simp_rw [cross_apply, vec3_dotProduct]
   ext i
-  fin_cases i <;>
-  · simp only [Fin.isValue, Nat.succ_eq_add_one, Nat.reduceAdd, Fin.reduceFinMk, cons_val,
+  fin_cases i
+  all_goals
+    simp only [Fin.isValue, Nat.succ_eq_add_one, Nat.reduceAdd, Fin.reduceFinMk, cons_val,
       Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
     ring
 
@@ -199,7 +184,8 @@ theorem cross_cross_eq_smul_sub_smul' (u v w : Fin 3 → R) :
     u ⨯₃ (v ⨯₃ w) = (u ⬝ᵥ w) • v - (v ⬝ᵥ u) • w := by
   simp_rw [cross_apply, vec3_dotProduct]
   ext i
-  fin_cases i <;>
-  · simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, cons_val, cons_val_one,
+  fin_cases i
+  all_goals
+    simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, cons_val, cons_val_one,
       cons_val_zero, Fin.reduceFinMk, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
     ring

@@ -6,7 +6,10 @@ Authors: Kyle Miller, Gabriel Ebner, Yuyang Zhao
 module
 
 public meta import Lean.Meta.Tactic.Delta
-public meta import Mathlib.Lean.Expr.Basic
+public import Mathlib.Init
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Term elaborators for reduction

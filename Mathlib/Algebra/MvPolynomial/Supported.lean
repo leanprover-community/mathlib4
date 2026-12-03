@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Variables
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Polynomials supported by a set of variables
 
@@ -19,11 +22,11 @@ This file contains the definition and lemmas about `MvPolynomial.supported`.
   This subalgebra is isomorphic to `MvPolynomial s R`.
 
 ## Tags
+
 variables, polynomial, vars
 -/
 
 @[expose] public section
-
 
 universe u v w
 
@@ -43,7 +46,7 @@ noncomputable def supported (s : Set σ) : Subalgebra R (MvPolynomial σ R) :=
 open Algebra
 
 theorem supported_eq_range_rename (s : Set σ) : supported R s = (rename ((↑) : s → σ)).range := by
-  rw [supported, Set.image_eq_range, adjoin_range_eq_range_aeval, rename]
+  rw [supported, Set.image_eq_range, adjoin_range_eq_range_aeval, rename_eq_aeval]
   congr
 
 /-- The isomorphism between the subalgebra of polynomials supported by `s` and
@@ -60,8 +63,9 @@ theorem supportedEquivMvPolynomial_symm_C (s : Set σ) (x : R) :
 
 @[simp]
 theorem supportedEquivMvPolynomial_symm_X (s : Set σ) (i : s) :
-    (↑((supportedEquivMvPolynomial s).symm (X i : MvPolynomial s R)) : MvPolynomial σ R) = X ↑i :=
-  by simp [supportedEquivMvPolynomial]
+    (↑((supportedEquivMvPolynomial s).symm (X i : MvPolynomial s R)) : MvPolynomial σ R) =
+      X ↑i := by
+  simp [supportedEquivMvPolynomial]
 
 variable {s t : Set σ}
 

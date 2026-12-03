@@ -5,13 +5,14 @@ Authors: Bjørn Kjos-Hanssen, Oliver Nash
 -/
 module
 
-public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Topology.Compactification.OnePoint.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
-
 # One-point compactification of Euclidean space is homeomorphic to the sphere.
-
 -/
 
 @[expose] public section
@@ -37,11 +38,12 @@ def onePointEquivSphereOfFinrankEq {ι V : Type*} [Fintype ι]
     (h : finrank ℝ V + 1 = Fintype.card ι) :
     OnePoint V ≃ₜ sphere (0 : EuclideanSpace ℝ ι) 1 := by
   classical
-  have : Nonempty ι := Fintype.card_pos_iff.mp <| by cutsat
+  have : Nonempty ι := Fintype.card_pos_iff.mp <| by lia
   let v : EuclideanSpace ℝ ι := .single (Classical.arbitrary ι) 1
   have hv : ‖v‖ = 1 := by simp [v]
   have hv₀ : v ≠ 0 := fun contra ↦ by simp [contra] at hv
   have : Fact (finrank ℝ (EuclideanSpace ℝ ι) = finrank ℝ V + 1) := ⟨by simp [h]⟩
   have hV : finrank ℝ V = finrank ℝ (ℝ ∙ v)ᗮ := (finrank_orthogonal_span_singleton hv₀).symm
-  letI e : V ≃ₜ (ℝ ∙ v)ᗮ := (FiniteDimensional.nonempty_continuousLinearEquiv_of_finrank_eq hV).some
+  letI e : V ≃ₜ (ℝ ∙ v)ᗮ :=
+    (FiniteDimensional.nonempty_continuousLinearEquiv_of_finrank_eq hV).some.toHomeomorph
   exact e.onePointCongr.trans <| onePointHyperplaneHomeoUnitSphere hv

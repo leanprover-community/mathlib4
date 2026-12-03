@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Topology.ContinuousMap.CocompactMap
 public import Mathlib.Topology.MetricSpace.Bounded
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cocompact maps in normed groups
 
@@ -19,14 +22,13 @@ This file gives a characterization of cocompact maps in terms of norm estimates.
 * `CocompactMapClass.norm_le`: Every cocompact map satisfies a norm estimate
 * `ContinuousMapClass.toCocompactMapClass_of_norm`: Conversely, this norm estimate implies that a
   map is cocompact.
-
 -/
 
-@[expose] public section
+public section
 
 open Filter Metric
 
-variable {𝕜 E F 𝓕 : Type*}
+variable {E F 𝓕 : Type*}
 variable [NormedAddCommGroup E] [NormedAddCommGroup F]
 variable {f : 𝓕}
 
@@ -38,7 +40,7 @@ theorem CocompactMapClass.norm_le [ProperSpace F] [FunLike 𝓕 E F] [CocompactM
   rcases closedBall_compl_subset_of_mem_cocompact h 0 with ⟨r, hr⟩
   use r
   intro x hx
-  suffices x ∈ f⁻¹' (Metric.closedBall 0 ε)ᶜ by simp_all
+  suffices x ∈ f ⁻¹' (Metric.closedBall 0 ε)ᶜ by simp_all
   apply hr
   simp [hx]
 

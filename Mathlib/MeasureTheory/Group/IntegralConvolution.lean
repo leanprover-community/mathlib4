@@ -5,8 +5,10 @@ Authors: Rémy Degenne
 -/
 module
 
-public import Mathlib.MeasureTheory.Group.Convolution
 public import Mathlib.MeasureTheory.Integral.Prod
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Bochner integrals of convolutions
@@ -25,7 +27,7 @@ integrals over there.
   `∫ x, f x ∂(μ ∗ₘ ν) = ∫ x, ∫ y, f (x + y) ∂ν ∂μ`.
 -/
 
-@[expose] public section
+public section
 
 namespace MeasureTheory
 

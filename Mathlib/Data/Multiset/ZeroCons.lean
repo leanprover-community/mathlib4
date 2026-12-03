@@ -40,14 +40,13 @@ assert_not_exists Monoid OrderHom
 
 universe v
 
-open List Subtype Nat Function
+open List Subtype Nat
 
 variable {α : Type*} {β : Type v} {γ : Type*}
 
 namespace Multiset
 
 /-! ### Empty multiset -/
-
 
 /-- `0 : Multiset α` is the empty set -/
 protected def zero : Multiset α :=
@@ -181,7 +180,7 @@ theorem mem_cons_self (a : α) (s : Multiset α) : a ∈ a ::ₘ s :=
 
 theorem forall_mem_cons {p : α → Prop} {a : α} {s : Multiset α} :
     (∀ x ∈ a ::ₘ s, p x) ↔ p a ∧ ∀ x ∈ s, p x :=
-  Quotient.inductionOn' s fun _ => List.forall_mem_cons
+  Quotient.inductionOn s fun _ => List.forall_mem_cons
 
 theorem exists_cons_of_mem {s : Multiset α} {a : α} : a ∈ s → ∃ t, s = a ::ₘ t :=
   Quot.inductionOn s fun l (h : a ∈ l) =>
@@ -192,23 +191,17 @@ theorem exists_cons_of_mem {s : Multiset α} {a : α} : a ∈ s → ∃ t, s = a
 theorem notMem_zero (a : α) : a ∉ (0 : Multiset α) :=
   List.not_mem_nil
 
-@[deprecated (since := "2025-05-23")] alias not_mem_zero := notMem_zero
-
 theorem eq_zero_of_forall_notMem {s : Multiset α} : (∀ x, x ∉ s) → s = 0 :=
   Quot.inductionOn s fun l H => by rw [eq_nil_iff_forall_not_mem.mpr H]; rfl
-
-@[deprecated (since := "2025-05-23")] alias eq_zero_of_forall_not_mem := eq_zero_of_forall_notMem
 
 theorem eq_zero_iff_forall_notMem {s : Multiset α} : s = 0 ↔ ∀ a, a ∉ s :=
   ⟨fun h => h.symm ▸ fun _ => notMem_zero _, eq_zero_of_forall_notMem⟩
 
-@[deprecated (since := "2025-05-23")] alias eq_zero_iff_forall_not_mem := eq_zero_iff_forall_notMem
+theorem ne_zero_iff_exists_mem {s : Multiset α} : s ≠ 0 ↔ ∃ a, a ∈ s := by
+  contrapose!
+  exact eq_zero_iff_forall_notMem
 
-theorem exists_mem_of_ne_zero {s : Multiset α} : s ≠ 0 → ∃ a : α, a ∈ s :=
-  Quot.inductionOn s fun l hl =>
-    match l, hl with
-    | [], h => False.elim <| h rfl
-    | a :: l, _ => ⟨a, by simp⟩
+alias ⟨exists_mem_of_ne_zero, _⟩ := ne_zero_iff_exists_mem
 
 theorem empty_or_exists_mem (s : Multiset α) : s = 0 ∨ ∃ a, a ∈ s :=
   or_iff_not_imp_left.mpr Multiset.exists_mem_of_ne_zero
@@ -224,7 +217,7 @@ theorem cons_ne_zero {a : α} {m : Multiset α} : a ::ₘ m ≠ 0 :=
 
 theorem cons_eq_cons {a b : α} {as bs : Multiset α} :
     a ::ₘ as = b ::ₘ bs ↔ a = b ∧ as = bs ∨ a ≠ b ∧ ∃ cs, as = b ::ₘ cs ∧ bs = a ::ₘ cs := by
-  haveI : DecidableEq α := Classical.decEq α
+  have : DecidableEq α := Classical.decEq α
   constructor
   · intro eq
     by_cases h : a = b
@@ -246,7 +239,6 @@ theorem cons_eq_cons {a b : α} {as bs : Multiset α} :
 end Mem
 
 /-! ### Singleton -/
-
 
 instance : Singleton α (Multiset α) :=
   ⟨fun a => a ::ₘ 0⟩
@@ -289,7 +281,6 @@ theorem pair_comm (x y : α) : ({x, y} : Multiset α) = {y, x} :=
 
 /-! ### `Multiset.Subset` -/
 
-
 section Subset
 variable {s : Multiset α} {a : α}
 
@@ -314,7 +305,8 @@ theorem eq_zero_of_subset_zero {s : Multiset α} (h : s ⊆ 0) : s = 0 :=
 @[simp] lemma subset_zero : s ⊆ 0 ↔ s = 0 :=
   ⟨eq_zero_of_subset_zero, fun xeq => xeq.symm ▸ Subset.refl 0⟩
 
-@[simp] lemma zero_ssubset : 0 ⊂ s ↔ s ≠ 0 := by simp [ssubset_iff_subset_not_subset]
+@[simp] lemma zero_ssubset : 0 ⊂ s ↔ s ≠ 0 := by
+  simp [(right_iff_left_not_left : 0 ⊂ s ↔ 0 ⊆ s ∧ ¬s ⊆ 0)]
 
 @[simp] lemma singleton_subset : {a} ⊆ s ↔ a ∈ s := by simp [subset_iff]
 
@@ -380,16 +372,12 @@ theorem le_cons_of_notMem (m : a ∉ s) : s ≤ a ::ₘ t ↔ s ≤ t := by
   rcases append_of_mem m₂ with ⟨r₁, r₂, rfl⟩
   exact
     perm_middle.subperm_left.2
-      ((subperm_cons _).2 <| ((sublist_or_mem_of_sublist s).resolve_right m₁).subperm)
-
-@[deprecated (since := "2025-05-23")] alias le_cons_of_not_mem := le_cons_of_notMem
+      ((subperm_cons _).2 ((sublist_or_mem_of_sublist s).resolve_right m₁).subperm)
 
 theorem cons_le_of_notMem (hs : a ∉ s) : a ::ₘ s ≤ t ↔ a ∈ t ∧ s ≤ t := by
   apply Iff.intro (fun h ↦ ⟨subset_of_le h (mem_cons_self a s), le_trans (le_cons_self s a) h⟩)
   rintro ⟨h₁, h₂⟩; rcases exists_cons_of_mem h₁ with ⟨_, rfl⟩
   exact cons_le_cons _ ((le_cons_of_notMem hs).mp h₂)
-
-@[deprecated (since := "2025-05-23")] alias cons_le_of_not_mem := cons_le_of_notMem
 
 @[simp]
 theorem singleton_ne_zero (a : α) : ({a} : Multiset α) ≠ 0 :=
@@ -405,7 +393,7 @@ theorem singleton_le {a : α} {s : Multiset α} : {a} ≤ s ↔ a ∈ s :=
     e.symm ▸ cons_le_cons _ (zero_le _)⟩
 
 @[simp] lemma le_singleton : s ≤ {a} ↔ s = 0 ∨ s = {a} :=
-  Quot.induction_on s fun l ↦ by simp only [← coe_singleton, quot_mk_to_coe'', coe_le,
+  Quot.induction_on s fun l ↦ by simp only [← coe_singleton, quot_mk_to_coe', coe_le,
     coe_eq_zero, coe_eq_coe, perm_singleton, subperm_singleton_iff]
 
 @[simp] lemma lt_singleton : s < {a} ↔ s = 0 := by
@@ -476,6 +464,11 @@ theorem card_eq_four {s : Multiset α} : card s = 4 ↔ ∃ x y z w, s = {x, y, 
         Exists.imp fun _b => Exists.imp fun _c => Exists.imp fun _d => congr_arg _,
     fun ⟨_a, _b, _c, _d, e⟩ => e.symm ▸ rfl⟩
 
+theorem card_eq_succ_iff {s : Multiset α} {n : ℕ} :
+    card s = n + 1 ↔ ∃ a t, a ::ₘ t = s ∧ card t = n := by
+  refine ⟨?_, by aesop⟩
+  induction s using Multiset.induction generalizing n with aesop
+
 /-! ### Map for partial functions -/
 
 @[simp]
@@ -527,8 +520,7 @@ theorem rel_eq {s t : Multiset α} : Rel (· = ·) s t ↔ s = t := by
   constructor
   · intro h
     induction h <;> simp [*]
-  · intro h
-    subst h
+  · rintro rfl
     exact rel_eq_refl
 
 theorem Rel.mono {r p : α → β → Prop} {s t} (hst : Rel r s t)
@@ -556,10 +548,8 @@ theorem rel_cons_left {a as bs} :
     induction h generalizing as with
     | zero => simp at hm
     | @cons a' b as' bs ha'b h ih =>
-      rcases cons_eq_cons.1 hm with (⟨eq₁, eq₂⟩ | ⟨_h, cs, eq₁, eq₂⟩)
-      · subst eq₁
-        subst eq₂
-        exact ⟨b, bs, ha'b, h, rfl⟩
+      rcases cons_eq_cons.1 hm with (⟨rfl, rfl⟩ | ⟨_h, cs, eq₁, eq₂⟩)
+      · exact ⟨b, bs, ha'b, h, rfl⟩
       · rcases ih eq₂.symm with ⟨b', bs', h₁, h₂, eq⟩
         exact ⟨b', b ::ₘ bs', h₁, eq₁.symm ▸ Rel.cons ha'b h₂, eq.symm ▸ cons_swap _ _ _⟩
   · exact fun ⟨b, bs', hab, h, Eq⟩ => Eq.symm ▸ Rel.cons hab h
@@ -634,8 +624,6 @@ theorem Nodup.of_cons (h : Nodup (a ::ₘ s)) : Nodup s :=
 
 theorem Nodup.notMem (h : Nodup (a ::ₘ s)) : a ∉ s :=
   (nodup_cons.1 h).1
-
-@[deprecated (since := "2025-05-23")] alias Nodup.not_mem := Nodup.notMem
 
 end Nodup
 

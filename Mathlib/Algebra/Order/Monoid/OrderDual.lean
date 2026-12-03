@@ -5,30 +5,30 @@ Authors: Jeremy Avigad, Leonardo de Moura, Mario Carneiro, Johannes Hölzl
 -/
 module
 
-public import Mathlib.Algebra.Order.Group.Synonym
-public import Mathlib.Algebra.Order.Monoid.Unbundled.OrderDual
 public import Mathlib.Algebra.Order.Monoid.Defs
+public import Mathlib.Algebra.Order.Monoid.Unbundled.OrderDual
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Ordered monoid structures on the order dual. -/
 
-@[expose] public section
+public section
 
 universe u
 
 variable {α : Type u}
 
-open Function
-
 namespace OrderDual
 
 @[to_additive]
-instance isOrderedMonoid [CommMonoid α] [PartialOrder α] [IsOrderedMonoid α] :
-    IsOrderedMonoid αᵒᵈ :=
-  { mul_le_mul_left := fun _ _ h c => mul_le_mul_left' h c }
+instance isOrderedMonoid [CommMonoid α] [Preorder α] [IsOrderedMonoid α] :
+    IsOrderedMonoid αᵒᵈ where
+  mul_le_mul_left _ _ h c := mul_le_mul_left h c
 
 @[to_additive]
-instance isOrderedCancelMonoid [CommMonoid α] [PartialOrder α] [IsOrderedCancelMonoid α] :
-    IsOrderedCancelMonoid αᵒᵈ :=
-  { le_of_mul_le_mul_left := fun _ _ _ : α => le_of_mul_le_mul_left' }
+instance isOrderedCancelMonoid [CommMonoid α] [Preorder α] [IsOrderedCancelMonoid α] :
+    IsOrderedCancelMonoid αᵒᵈ where
+  le_of_mul_le_mul_left _ _ _ := le_of_mul_le_mul_left'
 
 end OrderDual

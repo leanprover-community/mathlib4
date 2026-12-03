@@ -6,6 +6,7 @@ Authors: Salvatore Mercuri
 module
 
 public import Mathlib.Topology.Algebra.Algebra
+public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
 /-!
 # Isomorphisms of topological algebras
@@ -34,7 +35,6 @@ are also topological spaces.
 @[expose] public section
 
 open scoped Topology
-
 
 /--
 `ContinuousAlgEquiv R A B`, with notation `A ≃A[R] B`, is the type of bijections
@@ -74,8 +74,10 @@ def toContinuousAlgHom (e : A ≃A[R] B) : A →A[R] B where
   __ := e.toAlgHom
   cont := e.continuous_toFun
 
-instance coe : Coe (A ≃A[R] B) (A →A[R] B) := ⟨toContinuousAlgHom⟩
+instance : CoeOut (A ≃A[R] B) (A →A[R] B) where coe := toContinuousAlgHom
+instance : CoeOut (A ≃A[R] B) (A ≃ₐ[R] B) where coe := toAlgEquiv
 
+@[macro_inline]
 instance equivLike : EquivLike (A ≃A[R] B) A B where
   coe f := f.toFun
   inv f := f.invFun
@@ -91,11 +93,13 @@ instance equivLike : EquivLike (A ≃A[R] B) A B where
 instance continuousAlgEquivClass : ContinuousAlgEquivClass (A ≃A[R] B) R A B where
   map_add f := f.map_add'
   map_mul f := f.map_mul'
-  commutes f := f.commutes'
+  map_smulₛₗ f := f.map_smul'
   map_continuous := continuous_toFun
   inv_continuous := continuous_invFun
 
 theorem coe_apply (e : A ≃A[R] B) (a : A) : (e : A →A[R] B) a = e a := rfl
+
+@[simp] theorem coe_mk (e : A ≃ₐ[R] B) (he he') : ⇑(mk e he he') = e := rfl
 
 @[simp]
 theorem coe_coe (e : A ≃A[R] B) : ⇑(e : A →A[R] B) = e := rfl
@@ -117,6 +121,29 @@ theorem coe_inj {f g : A ≃A[R] B} : (f : A →A[R] B) = g ↔ f = g :=
 
 @[simp]
 theorem coe_toAlgEquiv (e : A ≃A[R] B) : ⇑e.toAlgEquiv = e := rfl
+
+/-- The natural coercion from a continuous algebra isomorphism
+to a continuous linear isomorphism. -/
+@[coe]
+def toContinuousLinearEquiv (e : A ≃A[R] B) : A ≃L[R] B :=
+  { e with __ := e.toLinearEquiv }
+
+instance : Coe (A ≃A[R] B) (A ≃L[R] B) := ⟨toContinuousLinearEquiv⟩
+
+@[simp] theorem coeCLE_apply (e : A ≃A[R] B) (a : A) : (e : A ≃L[R] B) a = e a := rfl
+
+@[simp] theorem coe_coeCLE (e : A ≃A[R] B) : ⇑(e : A ≃L[R] B) = e := rfl
+
+theorem toContinuousLinearEquiv_apply (e : A ≃A[R] B) (a : A) :
+    e.toContinuousLinearEquiv a = e a := rfl
+
+theorem toContinuousLinearMap_toContinuousLinearEquiv_eq (e : A ≃A[R] B) :
+    e.toContinuousLinearEquiv.toContinuousLinearMap
+    = e.toContinuousAlgHom.toContinuousLinearMap := rfl
+
+theorem toContinuousLinearEquiv_toLinearEquiv_eq (e : A ≃A[R] B) :
+    e.toContinuousLinearEquiv.toLinearEquiv
+    = e.toAlgEquiv.toLinearEquiv := rfl
 
 theorem isOpenMap (e : A ≃A[R] B) : IsOpenMap e :=
   e.toHomeomorph.isOpenMap
@@ -177,7 +204,13 @@ theorem refl_apply (a : A) : refl R A a = a := rfl
 theorem coe_refl : refl R A = ContinuousAlgHom.id R A := rfl
 
 @[simp]
+theorem coeCLE_refl : (refl R A).toContinuousLinearEquiv = ContinuousLinearEquiv.refl R A := rfl
+
+@[simp]
 theorem coe_refl' : ⇑(refl R A) = id := rfl
+
+theorem refl_toContinuousLinearEquiv :
+    (refl R A).toContinuousLinearEquiv = .refl R A := rfl
 
 variable {R A}
 
@@ -190,18 +223,18 @@ def symm (e : A ≃A[R] B) : B ≃A[R] A where
 
 @[simp]
 theorem apply_symm_apply (e : A ≃A[R] B) (b : B) : e (e.symm b) = b :=
-  e.1.right_inv b
+  e.toAlgEquiv.right_inv b
 
 @[simp]
 theorem symm_apply_apply (e : A ≃A[R] B) (a : A) : e.symm (e a) = a :=
-  e.1.left_inv a
+  e.toAlgEquiv.left_inv a
 
 @[simp]
-theorem symm_image_image (e : A ≃A[R] B) (S : Set A) : e.symm '' (e '' S) = S :=
+theorem symm_image_image (e : A ≃A[R] B) (S : Set A) : e.symm '' e '' S = S :=
   e.toEquiv.symm_image_image S
 
 @[simp]
-theorem image_symm_image (e : A ≃A[R] B) (S : Set B) : e '' (e.symm '' S) = S :=
+theorem image_symm_image (e : A ≃A[R] B) (S : Set B) : e '' e.symm '' S = S :=
   e.symm.symm_image_image S
 
 @[simp]
@@ -209,6 +242,10 @@ theorem symm_toAlgEquiv (e : A ≃A[R] B) : e.symm.toAlgEquiv = e.toAlgEquiv.sym
 
 @[simp]
 theorem symm_toHomeomorph (e : A ≃A[R] B) : e.symm.toHomeomorph = e.toHomeomorph.symm := rfl
+
+@[simp]
+theorem toContinuousLinearEquiv_symm (e : A ≃A[R] B) :
+    e.symm.toContinuousLinearEquiv = e.toContinuousLinearEquiv.symm := rfl
 
 theorem symm_map_nhds_eq (e : A ≃A[R] B) (a : A) : Filter.map e.symm (𝓝 (e a)) = 𝓝 a :=
   e.toHomeomorph.symm_map_nhds_eq a
@@ -224,6 +261,11 @@ def trans (e₁ : A ≃A[R] B) (e₂ : B ≃A[R] C) : A ≃A[R] C where
 theorem trans_toAlgEquiv (e₁ : A ≃A[R] B) (e₂ : B ≃A[R] C) :
     (e₁.trans e₂).toAlgEquiv = e₁.toAlgEquiv.trans e₂.toAlgEquiv :=
   rfl
+
+@[simp]
+theorem trans_toContinuousLinearEquiv (e₁ : A ≃A[R] B) (e₂ : B ≃A[R] C) :
+    (e₁.trans e₂).toContinuousLinearEquiv
+    = e₁.toContinuousLinearEquiv.trans e₂.toContinuousLinearEquiv := rfl
 
 @[simp]
 theorem trans_apply (e₁ : A ≃A[R] B) (e₂ : B ≃A[R] C) (a : A) :
@@ -250,12 +292,12 @@ theorem coe_symm_comp_coe (e : A ≃A[R] B) :
   ContinuousAlgHom.ext e.symm_apply_apply
 
 @[simp]
-theorem symm_comp_self (e : A ≃A[R] B) : (e.symm : B → A) ∘ e = id := by
-  exact funext <| e.symm_apply_apply
+theorem symm_comp_self (e : A ≃A[R] B) : (e.symm : B → A) ∘ e = id :=
+  funext e.symm_apply_apply
 
 @[simp]
 theorem self_comp_symm (e : A ≃A[R] B) : (e : A → B) ∘ e.symm = id :=
-  funext <| e.apply_symm_apply
+  funext e.apply_symm_apply
 
 @[simp]
 theorem symm_symm (e : A ≃A[R] B) : e.symm.symm = e := rfl
@@ -281,11 +323,11 @@ theorem image_symm_eq_preimage (e : A ≃A[R] B) (S : Set B) : e.symm '' S = e �
   rw [e.symm.image_eq_preimage_symm, e.symm_symm]
 
 @[simp]
-theorem symm_preimage_preimage (e : A ≃A[R] B) (S : Set B) : e.symm ⁻¹' (e ⁻¹' S) = S :=
+theorem symm_preimage_preimage (e : A ≃A[R] B) (S : Set B) : e.symm ⁻¹' e ⁻¹' S = S :=
   e.toEquiv.symm_preimage_preimage S
 
 @[simp]
-theorem preimage_symm_preimage (e : A ≃A[R] B) (S : Set A) : e ⁻¹' (e.symm ⁻¹' S) = S :=
+theorem preimage_symm_preimage (e : A ≃A[R] B) (S : Set A) : e ⁻¹' e.symm ⁻¹' S = S :=
   e.symm.symm_preimage_preimage S
 
 theorem isUniformEmbedding {E₁ E₂ : Type*} [UniformSpace E₁] [UniformSpace E₂] [Ring E₁]
@@ -301,5 +343,28 @@ theorem _root_.AlgEquiv.isUniformEmbedding {E₁ E₂ : Type*} [UniformSpace E�
   ContinuousAlgEquiv.isUniformEmbedding { e with
     continuous_toFun := h₁
     continuous_invFun := by dsimp; fun_prop }
+
+theorem surjective (e : A ≃A[R] B) : Function.Surjective e := e.toAlgEquiv.surjective
+
+/-- `Equiv.cast (congrArg _ h)` as a continuous algebra equiv.
+
+Note that unlike `Equiv.cast`, this takes an equality of indices rather than an equality of types,
+to avoid having to deal with an equality of the algebraic structure itself. -/
+def cast {ι : Type*} {A : ι → Type*} [(i : ι) → Semiring (A i)] [(i : ι) → Algebra R (A i)]
+    [(i : ι) → TopologicalSpace (A i)] {i j : ι} (h : i = j) :
+    A i ≃A[R] A j where
+  __ := AlgEquiv.cast h
+  continuous_toFun := by cases h; exact continuous_id
+  continuous_invFun := by cases h; exact continuous_id
+
+@[simp]
+theorem cast_apply {ι : Type*} {A : ι → Type*} [(i : ι) → Semiring (A i)]
+    [(i : ι) → Algebra R (A i)] [(i : ι) → TopologicalSpace (A i)] {i j : ι} (h : i = j) (x : A i) :
+    cast (R := R) h x = Equiv.cast (congrArg A h) x := rfl
+
+@[simp]
+theorem cast_symm_apply {ι : Type*} {A : ι → Type*} [(i : ι) → Semiring (A i)]
+    [(i : ι) → Algebra R (A i)] [(i : ι) → TopologicalSpace (A i)] {i j : ι} (h : i = j)
+    (x : A j) : (cast (R := R) h).symm x = Equiv.cast (congrArg A h.symm) x := rfl
 
 end ContinuousAlgEquiv

@@ -8,15 +8,17 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 public import Mathlib.LinearAlgebra.Semisimple
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Semisimple operators on inner product spaces
 
 This file is a place to gather results related to semisimplicity of linear operators on inner
 product spaces.
-
 -/
 
-@[expose] public section
+public section
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 

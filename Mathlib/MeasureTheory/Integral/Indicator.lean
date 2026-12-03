@@ -5,8 +5,12 @@ Authors: Kalle Kytölä
 -/
 module
 
-public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
 public import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
+
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Results about indicator functions, their integrals, and measures
@@ -28,13 +32,15 @@ moved out of `Mathlib/MeasureTheory/Integral/Lebesgue/Basic.lean`, and the lemma
 be moved to, e.g., `Mathlib/MeasureTheory/Constructions/BorelSpace/Metrizable.lean`.
 -/
 
-@[expose] public section
+public section
 
 namespace MeasureTheory
 
 section TendstoIndicator
 
-open Set Filter ENNReal Topology
+open Set Filter ENNReal
+
+open scoped Topology
 
 variable {α : Type*} [MeasurableSpace α] {A : Set α}
 variable {ι : Type*} (L : Filter ι) [IsCountablyGenerated L] {As : ι → Set α}
@@ -53,7 +59,7 @@ lemma tendsto_measure_of_ae_tendsto_indicator {μ : Measure α} (A_mble : Measur
           (Eventually.of_forall ?_) ?_ ?_ ?_
   · exact fun i ↦ Measurable.indicator measurable_const (As_mble i)
   · filter_upwards [As_le_B] with i hi
-    exact Eventually.of_forall (fun x ↦ indicator_le_indicator_of_subset hi (by simp) x)
+    exact Eventually.of_forall fun x ↦ by grw [hi]
   · rwa [← lintegral_indicator_one B_mble] at B_finmeas
   · simpa only [Pi.one_def, tendsto_indicator_const_apply_iff_eventually] using h_lim
 

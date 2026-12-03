@@ -22,13 +22,11 @@ Given a list `l`,
   if `α` does not have decidable equality, then
   there is a bijection `List.Nodup.getBijectionOfForallMemList`;
 
-* if `l` is sorted w.r.t. `(<)`, then `List.Sorted.getIso` is the same bijection reinterpreted
+* if `l` is sorted w.r.t. `(<)`, then `List.SortedLT.getIso` is the same bijection reinterpreted
   as an `OrderIso`.
-
 -/
 
 @[expose] public section
-
 
 namespace List
 
@@ -54,7 +52,7 @@ the set of elements of `l`. -/
 @[simps]
 def getEquiv (l : List α) (H : Nodup l) : Fin (length l) ≃ { x // x ∈ l } where
   toFun i := ⟨get l i, get_mem _ _⟩
-  invFun x := ⟨idxOf (↑x) l, idxOf_lt_length_iff.2 x.2⟩
+  invFun x := ⟨idxOf (↑x) l, idxOf_lt_length_iff.2 x.property⟩
   left_inv i := by simp only [List.get_idxOf, Fin.eta, H]
   right_inv x := by simp
 
@@ -67,10 +65,12 @@ def getEquivOfForallMemList (l : List α) (nd : l.Nodup) (h : ∀ x : α, x ∈ 
     Fin l.length ≃ α where
   toFun i := l.get i
   invFun a := ⟨_, idxOf_lt_length_iff.2 (h a)⟩
-  left_inv i := by simp [List.idxOf_getElem, nd]
+  left_inv i := by simp [nd]
   right_inv a := by simp
 
 end Nodup
+
+section Sorted
 
 /-- Alternative phrasing of `List.Nodup.getEquivOfForallMemList` using `List.count`. -/
 @[simps!]
@@ -79,30 +79,24 @@ def getEquivOfForallCountEqOne [DecidableEq α] (l : List α) (h : ∀ x, l.coun
   Nodup.getEquivOfForallMemList _ (List.nodup_iff_count_eq_one.mpr fun _ _ ↦ h _)
     fun _ ↦ List.count_pos_iff.mp <| h _ ▸ Nat.one_pos
 
-namespace Sorted
-
 variable [Preorder α] {l : List α}
-
-theorem get_mono (h : l.Sorted (· ≤ ·)) : Monotone l.get := fun _ _ => h.rel_get_of_le
-
-theorem get_strictMono (h : l.Sorted (· < ·)) : StrictMono l.get := fun _ _ => h.rel_get_of_lt
 
 variable [DecidableEq α]
 
 /-- If `l` is a list sorted w.r.t. `(<)`, then `List.get` defines an order isomorphism between
 `Fin (length l)` and the set of elements of `l`. -/
-def getIso (l : List α) (H : Sorted (· < ·) l) : Fin (length l) ≃o { x // x ∈ l } where
-  toEquiv := H.nodup.getEquiv l
-  map_rel_iff' := H.get_strictMono.le_iff_le
+def SortedLT.getIso (l : List α) (H : SortedLT l) : Fin (length l) ≃o { x // x ∈ l } where
+  toEquiv := H.pairwise.nodup.getEquiv l
+  map_rel_iff' := H.strictMono_get.le_iff_le
 
-variable (H : Sorted (· < ·) l) {x : { x // x ∈ l }} {i : Fin l.length}
+variable (H : SortedLT l) {x : { x // x ∈ l }} {i : Fin l.length}
 
 @[simp]
-theorem coe_getIso_apply : (H.getIso l i : α) = get l i :=
+theorem SortedLT.coe_getIso_apply : (H.getIso l i : α) = get l i :=
   rfl
 
 @[simp]
-theorem coe_getIso_symm_apply : ((H.getIso l).symm x : ℕ) = idxOf (↑x) l :=
+theorem SortedLT.coe_getIso_symm_apply : ((H.getIso l).symm x : ℕ) = idxOf (↑x) l :=
   rfl
 
 end Sorted
@@ -123,7 +117,6 @@ theorem sublist_of_orderEmbedding_getElem?_eq {l l' : List α} (f : ℕ ↪o ℕ
   obtain ⟨w, h⟩ := this
   let f' : ℕ ↪o ℕ :=
     OrderEmbedding.ofMapLEIff (fun i => f (i + 1) - (f 0 + 1)) fun a b => by
-      dsimp only
       rw [Nat.sub_le_sub_iff_right, OrderEmbedding.le_iff_le, Nat.succ_le_succ_iff]
       rw [Nat.succ_le_iff, OrderEmbedding.lt_iff_lt]
       exact b.succ_pos
@@ -138,6 +131,7 @@ theorem sublist_of_orderEmbedding_getElem?_eq {l l' : List α} (f : ℕ ↪o ℕ
   rw [List.singleton_sublist, ← h, l'.getElem_take' _ (Nat.lt_succ_self _)]
   exact List.getElem_mem _
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- A `l : List α` is `Sublist l l'` for `l' : List α` iff
 there is `f`, an order-preserving embedding of `ℕ` into `ℕ` such that
 any element of `l` found at index `ix` can be found at index `f ix` in `l'`.
@@ -152,7 +146,7 @@ theorem sublist_iff_exists_orderEmbedding_getElem?_eq {l l' : List α} :
       obtain ⟨f, hf⟩ := IH
       refine ⟨f.trans (OrderEmbedding.ofStrictMono (· + 1) fun _ => by simp), ?_⟩
       simpa using hf
-    | cons₂ _ _ IH =>
+    | cons_cons _ _ IH =>
       obtain ⟨f, hf⟩ := IH
       refine
         ⟨OrderEmbedding.ofMapLEIff (fun ix : ℕ => if ix = 0 then 0 else (f ix.pred).succ) ?_, ?_⟩
@@ -184,7 +178,7 @@ theorem sublist_iff_exists_fin_orderEmbedding_get_eq {l l' : List α} :
     · simp
     · intro i
       apply Option.some_injective
-      simpa [getElem?_eq_getElem i.2, getElem?_eq_getElem (h i.2)] using hf i
+      simpa [getElem?_eq_getElem i.isLt, getElem?_eq_getElem (h i.isLt)] using hf i
   · rintro ⟨f, hf⟩
     refine
       ⟨OrderEmbedding.ofStrictMono (fun i => if hi : i < l.length then f ⟨i, hi⟩ else i + l'.length)
@@ -194,17 +188,10 @@ theorem sublist_iff_exists_fin_orderEmbedding_get_eq {l l' : List α} :
       dsimp only
       split_ifs with hi hj hj
       · rwa [Fin.val_fin_lt, f.lt_iff_lt]
-      · cutsat
+      · lia
       · exact absurd (h.trans hj) hi
       · simpa using h
-    · intro i
-      simp only [OrderEmbedding.coe_ofStrictMono]
-      split_ifs with hi
-      · specialize hf ⟨i, hi⟩
-        simp_all
-      · rw [getElem?_eq_none_iff.mpr, getElem?_eq_none_iff.mpr]
-        · simp
-        · simpa using hi
+    · grind
 
 /-- An element `x : α` of `l : List α` is a duplicate iff it can be found
 at two distinct indices `n m : ℕ` inside the list `l`.

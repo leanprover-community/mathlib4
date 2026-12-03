@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Data.Finset.Grade
 public import Mathlib.Data.Finset.Sups
-public import Mathlib.Logic.Function.Iterate
 
 /-!
 # Shadows
@@ -45,7 +44,6 @@ shadow, set family
 
 @[expose] public section
 
-
 open Finset Nat
 
 variable {α : Type*}
@@ -62,9 +60,9 @@ elements from any set in `𝒜`. -/
 def shadow (𝒜 : Finset (Finset α)) : Finset (Finset α) :=
   𝒜.sup fun s => s.image (erase s)
 
-@[inherit_doc] scoped[FinsetFamily] notation:max "∂ " => Finset.shadow
+@[inherit_doc] scoped[FinsetFamily] notation:max "∂" => Finset.shadow
 
-open FinsetFamily
+open scoped FinsetFamily
 
 /-- The shadow of the empty set is empty. -/
 @[simp]
@@ -83,7 +81,7 @@ theorem shadow_singleton (a : α) : ∂ {{a}} = {∅} := by
   simp [shadow]
 
 /-- The shadow is monotone. -/
-@[mono]
+@[gcongr, mono]
 theorem shadow_monotone : Monotone (shadow : Finset (Finset α) → Finset (Finset α)) := fun _ _ =>
   sup_mono
 
@@ -165,7 +163,7 @@ lemma _root_.Set.Sized.shadow_iterate (h𝒜 : (𝒜 : Set (Finset α)).Sized r)
 theorem sized_shadow_iff (h : ∅ ∉ 𝒜) :
     (∂ 𝒜 : Set (Finset α)).Sized r ↔ (𝒜 : Set (Finset α)).Sized (r + 1) := by
   refine ⟨fun h𝒜 s hs => ?_, Set.Sized.shadow⟩
-  obtain ⟨a, ha⟩ := nonempty_iff_ne_empty.2 (ne_of_mem_of_not_mem hs h)
+  obtain ⟨a, ha⟩ := ne_empty_iff_nonempty.1 (ne_of_mem_of_not_mem hs h)
   rw [← h𝒜 (erase_mem_shadow hs ha), card_erase_add_one ha]
 
 /-- Being in the shadow of `𝒜` means we have a superset in `𝒜`. -/
@@ -175,7 +173,7 @@ lemma exists_subset_of_mem_shadow (hs : t ∈ ∂ 𝒜) : ∃ s ∈ 𝒜, t ⊆ 
 
 end Shadow
 
-open FinsetFamily
+open scoped FinsetFamily
 
 section UpShadow
 
@@ -195,7 +193,7 @@ theorem upShadow_empty : ∂⁺ (∅ : Finset (Finset α)) = ∅ :=
   rfl
 
 /-- The upper shadow is monotone. -/
-@[mono]
+@[gcongr, mono]
 theorem upShadow_monotone : Monotone (upShadow : Finset (Finset α) → Finset (Finset α)) :=
   fun _ _ => sup_mono
 
@@ -296,7 +294,7 @@ theorem mem_upShadow_iff_exists_mem_card_add :
       rfl
     · rintro ⟨t, ht, hts, hcard⟩
       obtain ⟨u, htu, hus, hu⟩ := Finset.exists_subsuperset_card_eq hts (Nat.le_add_right _ 1)
-        (by cutsat)
+        (by lia)
       refine ⟨u, mem_upShadow_iff_exists_mem_card_add_one.2 ⟨t, ht, htu, hu⟩, hus, ?_⟩
       rw [hu, ← hcard, add_right_comm]
       rfl

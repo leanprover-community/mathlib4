@@ -26,8 +26,7 @@ As opposed to `List.inter`, `List.bagInter` copes well with multiplicity. For ex
 `bagInter [0, 1, 2, 3, 2, 1, 0] [1, 0, 1, 4, 3] = [0, 1, 3, 1]`.
 -/
 
-@[expose] public section
-
+public section
 
 open Nat
 
@@ -37,18 +36,18 @@ variable {α : Type*} {l₁ l₂ : List α} {p : α → Prop} {a : α}
 
 /-! ### `Disjoint` -/
 
-
 section Disjoint
 
-@[symm]
-theorem Disjoint.symm (d : Disjoint l₁ l₂) : Disjoint l₂ l₁ := fun _ i₂ i₁ => d i₁ i₂
+@[symm] alias Disjoint.symm := disjoint_symm
+
+instance : Std.Symm (α := List α) Disjoint where
+  symm _ _ := .symm
 
 end Disjoint
 
 variable [DecidableEq α]
 
 /-! ### `union` -/
-
 
 section Union
 
@@ -96,7 +95,6 @@ end Union
 
 /-! ### `inter` -/
 
-
 section Inter
 
 @[simp, grind =]
@@ -116,8 +114,6 @@ theorem inter_cons (l₁ : List α) :
     (a :: l₁) ∩ l₂ = if a ∈ l₂ then a :: l₁ ∩ l₂ else l₁ ∩ l₂ := by
   split_ifs <;> simp_all
 
-@[deprecated (since := "2025-05-23")] alias inter_cons_of_not_mem := inter_cons_of_notMem
-
 @[simp, grind =]
 theorem inter_nil' (l : List α) : l ∩ [] = [] := by
   induction l with grind
@@ -131,7 +127,7 @@ theorem mem_inter_of_mem_of_mem (h₁ : a ∈ l₁) (h₂ : a ∈ l₂) : a ∈ 
   mem_filter_of_mem h₁ <| by simpa using h₂
 
 theorem inter_subset_left {l₁ l₂ : List α} : l₁ ∩ l₂ ⊆ l₁ :=
-  filter_subset' _
+  filter_subset_self _
 
 theorem inter_subset_right {l₁ l₂ : List α} : l₁ ∩ l₂ ⊆ l₂ := fun _ => mem_of_mem_inter_right
 
@@ -153,16 +149,23 @@ theorem forall_mem_inter_of_forall_right (l₁ : List α) (h : ∀ x ∈ l₂, p
   BAll.imp_left (fun _ => mem_of_mem_inter_right) h
 
 @[simp]
-theorem inter_reverse {xs ys : List α} : xs.inter ys.reverse = xs.inter ys := by
-  simp only [List.inter, elem_eq_mem, mem_reverse]
+theorem inter_reverse {xs ys : List α} : xs ∩ ys.reverse = xs ∩ ys := by
+  simp only [List.inter_def, elem_eq_mem, mem_reverse]
 
 theorem Subset.inter_eq_left {xs ys : List α} (h : xs ⊆ ys) : xs ∩ ys = xs :=
   List.filter_eq_self.mpr fun _ ha => elem_eq_true_of_mem (h ha)
 
+theorem Sublist.inter_left {l₁ l₂ l₃ : List α} (h : l₂.Sublist l₃) :
+    (l₁ ∩ l₂).Sublist (l₁ ∩ l₃) := by
+  grind [inter_def, monotone_filter_right]
+
+theorem Sublist.inter_right {l₁ l₂ l₃ : List α} (h : l₁.Sublist l₂) :
+    (l₁ ∩ l₃).Sublist (l₂ ∩ l₃) := by
+  grind [inter_def]
+
 end Inter
 
 /-! ### `bagInter` -/
-
 
 section BagInter
 
@@ -173,19 +176,28 @@ theorem nil_bagInter (l : List α) : [].bagInter l = [] := by cases l <;> rfl
 theorem bagInter_nil (l : List α) : l.bagInter [] = [] := by cases l <;> rfl
 
 @[simp]
-theorem cons_bagInter_of_pos (l₁ : List α) (h : a ∈ l₂) :
+theorem cons_bagInter_of_mem (l₁ : List α) (h : a ∈ l₂) :
     (a :: l₁).bagInter l₂ = a :: l₁.bagInter (l₂.erase a) := by
   cases l₂ with grind [List.bagInter]
 
 @[simp]
-theorem cons_bagInter_of_neg (l₁ : List α) (h : a ∉ l₂) :
+theorem cons_bagInter_of_notMem (l₁ : List α) (h : a ∉ l₂) :
     (a :: l₁).bagInter l₂ = l₁.bagInter l₂ := by
   cases l₂ with grind [List.bagInter]
 
+@[deprecated (since := "2026-09-28")] alias cons_bagInter_of_not_mem := cons_bagInter_of_notMem
+
 @[grind =]
-theorem cons_bagInteger :
+theorem cons_bagInter :
     (a :: l₁).bagInter l₂ = if a ∈ l₂ then a :: l₁.bagInter (l₂.erase a) else l₁.bagInter l₂ := by
   split_ifs <;> simp_all
+
+@[simp]
+theorem bagInter_cons_of_notMem (l₂ : List α) (h : a ∉ l₁) :
+    l₁.bagInter (a :: l₂) = l₁.bagInter l₂ := by
+  induction l₁ generalizing l₂ <;> grind
+
+@[deprecated (since := "2026-09-28")] alias bagInter_cons_of_not_mem := bagInter_cons_of_notMem
 
 @[simp]
 theorem mem_bagInter {a : α} {l₁ l₂ : List α} : a ∈ l₁.bagInter l₂ ↔ a ∈ l₁ ∧ a ∈ l₂ := by
@@ -194,10 +206,30 @@ theorem mem_bagInter {a : α} {l₁ l₂ : List α} : a ∈ l₁.bagInter l₂ �
 @[simp]
 theorem count_bagInter {a : α} {l₁ l₂ : List α} :
     count a (l₁.bagInter l₂) = min (count a l₁) (count a l₂) := by
-  fun_induction List.bagInter with grind [count_pos_iff]
+  fun_induction List.bagInter with grind
 
 theorem bagInter_sublist_left {l₁ l₂ : List α} : l₁.bagInter l₂ <+ l₁ := by
   fun_induction List.bagInter with grind
+
+theorem singleton_bagInter (a : α) : [a].bagInter l₁ = if a ∈ l₁ then [a] else [] := by
+  grind
+
+theorem bagInter_singleton (a : α) : l₁.bagInter [a] = if a ∈ l₁ then [a] else [] := by
+  induction l₁ <;> grind
+
+@[simp]
+theorem bagInter_erase_of_notMem (h : a ∉ l₁) :
+    l₁.bagInter (l₂.erase a) = l₁.bagInter l₂ := by
+  induction l₁ generalizing l₂ <;> grind
+
+@[deprecated (since := "2026-09-28")] alias bagInter_erase_of_not_mem := bagInter_erase_of_notMem
+
+@[simp]
+theorem erase_bagInter_of_notMem (h : a ∉ l₂) :
+    (l₁.erase a).bagInter l₂ = l₁.bagInter l₂ := by
+  induction l₁ generalizing l₂ <;> grind
+
+@[deprecated (since := "2026-09-28")] alias erase_bagInter_of_not_mem := erase_bagInter_of_notMem
 
 theorem bagInter_nil_iff_inter_nil : ∀ l₁ l₂ : List α, l₁.bagInter l₂ = [] ↔ l₁ ∩ l₂ = []
   | [], l₂ => by simp
@@ -205,6 +237,26 @@ theorem bagInter_nil_iff_inter_nil : ∀ l₁ l₂ : List α, l₁.bagInter l₂
     by_cases h : b ∈ l₂
     · simp [h]
     · simpa [h] using bagInter_nil_iff_inter_nil l₁ l₂
+
+@[simp]
+theorem bagInter_eq_nil_iff_disjoint : l₁.bagInter l₂ = [] ↔ l₁.Disjoint l₂ :=
+  (bagInter_nil_iff_inter_nil _ _).trans inter_eq_nil_iff_disjoint
+
+theorem Nodup.bagInter_right (h : l₁.Nodup) : (l₁.bagInter l₂).Nodup :=
+  nodup_iff_count.mpr fun x ↦ (by grind [List.count_bagInter])
+
+theorem Nodup.bagInter_left (h : l₂.Nodup) : (l₁.bagInter l₂).Nodup :=
+  nodup_iff_count.mpr fun x ↦ (by grind [List.count_bagInter])
+
+theorem Sublist.bagInter_inter : (l₁.bagInter l₂).Sublist (l₁ ∩ l₂) := by
+  induction l₁ generalizing l₂ with
+  | nil => simp
+  | cons _ _ ih =>
+    rw [cons_bagInter]
+    split
+    · rw [inter_cons_of_mem _ (by assumption), cons_sublist_cons]
+      exact ih.trans <| Sublist.inter_left (by grind [erase_sublist])
+    · simp_all
 
 end BagInter
 

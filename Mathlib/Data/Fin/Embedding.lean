@@ -12,7 +12,7 @@ public import Mathlib.Logic.Embedding.Basic
 # Embeddings of `Fin n`
 
 `Fin n` is the type whose elements are natural numbers smaller than `n`.
-This file defines embeddings between `Fin n` and other types,
+This file defines embeddings between `Fin n` and other types.
 
 ## Main definitions
 
@@ -24,7 +24,6 @@ This file defines embeddings between `Fin n` and other types,
 * `Fin.addNatEmb m i` : `Fin.addNat` as an `Embedding`, add `m` on `i` on the right,
   generalizes `Fin.succ`;
 * `Fin.natAddEmb n i` : `Fin.natAdd` as an `Embedding`, adds `n` on `i` on the left;
-
 -/
 
 @[expose] public section
@@ -89,7 +88,7 @@ lemma nonempty_embedding_iff : Nonempty (Fin n ↪ Fin m) ↔ n ≤ m := by
   | zero => exact m.zero_le
   | succ n ihn =>
     obtain ⟨e⟩ := h
-    rcases exists_eq_succ_of_ne_zero (pos_iff_nonempty.2 (Nonempty.map e inferInstance)).ne'
+    rcases exists_eq_succ_of_ne_zero (Nat.ne_of_gt (pos_iff_nonempty.2 ⟨e 0⟩))
       with ⟨m, rfl⟩
     refine Nat.succ_le_succ <| ihn ⟨?_⟩
     refine ⟨fun i ↦ (e.setValue 0 0 i.succ).pred (mt e.setValue_eq_iff.1 i.succ_ne_zero),
@@ -97,7 +96,7 @@ lemma nonempty_embedding_iff : Nonempty (Fin n ↪ Fin m) ↔ n ≤ m := by
     simpa only [pred_inj, EmbeddingLike.apply_eq_iff_eq, succ_inj] using h
 
 lemma equiv_iff_eq : Nonempty (Fin m ≃ Fin n) ↔ m = n :=
-  ⟨fun ⟨e⟩ ↦ le_antisymm (nonempty_embedding_iff.1 ⟨e⟩) (nonempty_embedding_iff.1 ⟨e.symm⟩),
+  ⟨fun ⟨e⟩ ↦ Nat.le_antisymm (nonempty_embedding_iff.1 ⟨e⟩) (nonempty_embedding_iff.1 ⟨e.symm⟩),
     fun h ↦ h ▸ ⟨.refl _⟩⟩
 
 /-- `Fin.castAdd` as an `Embedding`, `castAddEmb m i` embeds `i : Fin n` in `Fin (n+m)`.
@@ -140,20 +139,24 @@ def succAboveEmb (p : Fin (n + 1)) : Fin n ↪ Fin (n + 1) := ⟨p.succAbove, su
 
 @[simp, norm_cast] lemma coe_succAboveEmb (p : Fin (n + 1)) : p.succAboveEmb = p.succAbove := rfl
 
-/-- `Fin.natAdd_castLEEmb` as an `Embedding` from `Fin n` to `Fin m`, by appending the former
-at the end of the latter.
-`natAdd_castLEEmb hmn i` maps `i : Fin m` to `i + (m - n) : Fin n` by adding `m - n` to `i` -/
+/-- `Fin.natAddCastLEEmb` is an `Embedding` that views `Fin n` as a suffix of `Fin m` when `n ≤ m`.
+It maps `i : Fin n` to `i + (m - n) : Fin m`. -/
 @[simps!]
-def natAdd_castLEEmb (hmn : n ≤ m) : Fin n ↪ Fin m :=
-  (addNatEmb (m - n)).trans (finCongr (by cutsat)).toEmbedding
+def natAddCastLEEmb (hmn : n ≤ m) : Fin n ↪ Fin m :=
+  (addNatEmb (m - n)).trans (finCongr (by lia)).toEmbedding
 
-lemma range_natAdd_castLEEmb {n m : ℕ} (hmn : n ≤ m) :
-    Set.range (natAdd_castLEEmb hmn) = {i | m - n ≤ i.1} := by
-  simp only [natAdd_castLEEmb, Nat.sub_le_iff_le_add]
+@[deprecated (since := "2026-11-06")] alias natAdd_castLEEmb := natAddCastLEEmb
+@[deprecated (since := "2026-11-06")] alias natAdd_castLEEmb_apply_val := natAddCastLEEmb_apply_val
+
+lemma range_natAddCastLEEmb {n m : ℕ} (hmn : n ≤ m) :
+    Set.range (natAddCastLEEmb hmn) = {i | m - n ≤ i.val} := by
+  simp only [natAddCastLEEmb, Nat.sub_le_iff_le_add]
   ext y
-  exact ⟨fun ⟨x, hx⟩ ↦ by simp [← hx]; cutsat,
+  exact ⟨fun ⟨x, hx⟩ ↦ by simp [← hx]; lia,
     fun xin ↦ ⟨subNat (m - n) (y.cast (Nat.add_sub_of_le hmn).symm)
     (Nat.sub_le_of_le_add xin), by simp⟩⟩
+
+@[deprecated (since := "2026-11-08")] alias range_natAdd_castLEEmb := range_natAddCastLEEmb
 
 end SuccAbove
 

@@ -8,17 +8,17 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Measurability of arctan
-
 -/
 
-@[expose] public section
-
+public section
 
 namespace Real
 
-@[measurability]
 theorem measurable_arctan : Measurable arctan :=
   continuous_arctan.measurable
 
@@ -30,7 +30,7 @@ open Real
 
 variable {α : Type*} {m : MeasurableSpace α} {f : α → ℝ}
 
-@[measurability, fun_prop]
+@[fun_prop]
 theorem Measurable.arctan (hf : Measurable f) : Measurable fun x => arctan (f x) :=
   measurable_arctan.comp hf
 

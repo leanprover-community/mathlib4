@@ -6,8 +6,12 @@ Authors: Damiano Testa
 module
 
 public import Mathlib.Algebra.Algebra.Basic
-public import Mathlib.Algebra.Order.Ring.Abs
 public import Mathlib.Algebra.Polynomial.EraseLead
+
+import Mathlib.Algebra.Order.Ring.Abs
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Denominators of evaluation of polynomials at ratios
@@ -20,8 +24,7 @@ the image of the homomorphism `i`.
 
 @[expose] public section
 
-
-open Polynomial Finset
+open Polynomial
 
 open Polynomial
 
@@ -43,13 +46,13 @@ def DenomsClearable (a b : R) (N : ℕ) (f : R[X]) (i : R →+* K) : Prop :=
 
 theorem denomsClearable_zero (N : ℕ) (a : R) (bu : bi * i b = 1) : DenomsClearable a b N 0 i :=
   ⟨0, bi, bu, by
-    simp only [eval_zero, RingHom.map_zero, mul_zero, Polynomial.map_zero]⟩
+    simp only [eval_zero, map_zero, mul_zero, Polynomial.map_zero]⟩
 
 theorem denomsClearable_C_mul_X_pow {N : ℕ} (a : R) (bu : bi * i b = 1) {n : ℕ} (r : R)
     (nN : n ≤ N) : DenomsClearable a b N (C r * X ^ n) i := by
   refine ⟨r * a ^ n * b ^ (N - n), bi, bu, ?_⟩
   rw [C_mul_X_pow_eq_monomial, map_monomial, ← C_mul_X_pow_eq_monomial, eval_mul, eval_pow, eval_C]
-  rw [RingHom.map_mul, RingHom.map_mul, RingHom.map_pow, RingHom.map_pow, eval_X, mul_comm]
+  rw [map_mul, map_mul, map_pow, map_pow, eval_X, mul_comm]
   rw [← tsub_add_cancel_of_le nN]
   conv_lhs => rw [← mul_one (i a), ← bu]
   simp [mul_assoc, mul_comm, mul_left_comm, pow_add, mul_pow]
@@ -58,7 +61,7 @@ theorem DenomsClearable.add {N : ℕ} {f g : R[X]} :
     DenomsClearable a b N f i → DenomsClearable a b N g i → DenomsClearable a b N (f + g) i :=
   fun ⟨Df, bf, bfu, Hf⟩ ⟨Dg, bg, bgu, Hg⟩ =>
   ⟨Df + Dg, bf, bfu, by
-    rw [RingHom.map_add, Polynomial.map_add, eval_add, mul_add, Hf, Hg]
+    rw [map_add, Polynomial.map_add, eval_add, mul_add, Hf, Hg]
     congr
     refine @inv_unique K _ (i b) bg bf ?_ ?_ <;> rwa [mul_comm]⟩
 
@@ -93,7 +96,7 @@ theorem one_le_pow_mul_abs_eval_div {K : Type*} [Field K] [LinearOrder K] [IsStr
         rw [eq_intCast, one_div_mul_cancel]
         rw [Int.cast_ne_zero]
         exact b0.ne.symm)
-  obtain Fa := congr_arg abs hF
+  obtain Fa := congr(abs $hF)
   rw [eq_one_div_of_mul_eq_one_left bu, eq_intCast, eq_intCast, abs_mul] at Fa
   rw [abs_of_pos (pow_pos (Int.cast_pos.mpr b0) _ : 0 < (b : K) ^ _), one_div, eq_intCast] at Fa
   rw [div_eq_mul_inv, ← Fa, ← Int.cast_abs, ← Int.cast_one, Int.cast_le]

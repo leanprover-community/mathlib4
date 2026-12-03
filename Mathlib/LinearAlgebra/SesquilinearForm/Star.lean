@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sesquilinear forms over a star ring
 
@@ -14,7 +17,7 @@ This file provides some properties about sesquilinear forms `M →ₗ⋆[R] M �
 `StarRing`.
 -/
 
-@[expose] public section
+public section
 
 open Module LinearMap
 
@@ -32,8 +35,8 @@ lemma LinearMap.isSymm_iff_basis {ι : Type*} (b : Basis ι R M) :
     obtain ⟨fy, ty, iy, -, hy⟩ := Submodule.mem_span_iff_exists_finset_subset.1
       (by simp : y ∈ Submodule.span R (Set.range b))
     rw [← hx, ← hy]
-    simp only [map_sum, LinearMap.map_smulₛₗ, starRingEnd_apply, map_smul, coeFn_sum,
-      Finset.sum_apply, smul_apply, smul_eq_mul, Finset.mul_sum, map_mul, star_star]
+    simp only [map_sum, LinearMap.map_smulₛₗ, starRingEnd_apply, map_smul, coe_sum,
+      Finset.sum_apply, LinearMap.smul_apply, smul_eq_mul, Finset.mul_sum, map_mul, star_star]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl (fun b₁ h₁ ↦ Finset.sum_congr rfl fun b₂ h₂ ↦ ?_)
     rw [mul_left_comm]
@@ -58,7 +61,7 @@ variable {R : Type*} [CommRing R] [StarRing R] [PartialOrder R] [Module R M]
 
 lemma LinearMap.isPosSemidef_iff_posSemidef_toMatrix :
     B.IsPosSemidef ↔ (toMatrix₂ b b B).PosSemidef := by
-  rw [isPosSemidef_def, Matrix.PosSemidef]
+  rw [isPosSemidef_def, Matrix.posSemidef_iff_dotProduct_mulVec]
   apply and_congr (B.isSymm_iff_isHermitian_toMatrix b)
   rw [isNonneg_def]
   refine ⟨fun h x ↦ ?_, fun h x ↦ ?_⟩

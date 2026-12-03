@@ -7,14 +7,18 @@ module
 
 public import Mathlib.Algebra.Homology.LeftResolution.Transport
 public import Mathlib.CategoryTheory.Idempotents.FunctorExtension
-public import Mathlib.CategoryTheory.MorphismProperty.Retract
+
+import Mathlib.CategoryTheory.MorphismProperty.Retract
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Left resolutions which preserve the zero object
 
 The structure `LeftResolution` allows to define a functorial
 resolution of an object (see `LeftResolution.chainComplexFunctor`
-in the file `Algebra.Homology.LeftResolution.Basic`). In
+in the file `Mathlib/Algebra/Homology/LeftResolution/Basic.lean`). In
 order to extend this resolution to complexes, we not only
 need the functoriality but also that zero morphisms
 are sent to zero. In this file, given `ι : C ⥤ A`,
@@ -31,14 +35,13 @@ on the elements of `M`. Then, `Λ.reduced.F.obj M` will be obtained
 from the free `R`-module on `M` by factoring out the direct factor
 corresponding to the submodule spanned by the generator corresponding
 to `0 : M` (TODO).
-
 -/
 
 @[expose] public section
 
 namespace CategoryTheory.Abelian
 
-variable {A C : Type*} [Category C] [Category A] {ι : C ⥤ A}
+variable {A C : Type*} [Category* C] [Category* A] {ι : C ⥤ A}
   (Λ : LeftResolution ι)
 
 open Idempotents Limits MorphismProperty
@@ -48,14 +51,14 @@ namespace LeftResolution
 variable [Preadditive C] [Preadditive A] [ι.Additive]
 
 /-- Auxiliary definition for `LeftResolution.karoubi`. -/
-@[simps]
+@[simps, implicit_reducible]
 def karoubi.F' : A ⥤ Karoubi C where
   obj X := ⟨Λ.F.obj X, 𝟙 _ - Λ.F.map 0, by simp [← Functor.map_comp]⟩
   map {X Y} f := ⟨Λ.F.map f - Λ.F.map 0, by simp [← Functor.map_comp]⟩
   map_comp _ _ := by simp [← Functor.map_comp]
 
 /-- Auxiliary definition for `LeftResolution.karoubi`. -/
-@[simps!]
+@[simps!, implicit_reducible]
 def karoubi.F : Karoubi A ⥤ Karoubi C := (functorExtension₁ A C).obj (karoubi.F' Λ)
 
 instance : (karoubi.F Λ).PreservesZeroMorphisms where
@@ -99,7 +102,7 @@ instance (X : Karoubi A) : Epi ((karoubi.π Λ).app X) :=
 /-- Given `ι : C ⥤ A`, this is the extension of `Λ : LeftResolution ι` to
 `LeftResolution ((functorExtension₂ C A).obj ι)`, where
 `(functorExtension₂ C A).obj ι : Karoubi C ⥤ Karoubi A` is the extension of `ι`. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def karoubi : LeftResolution ((functorExtension₂ C A).obj ι) where
   F := karoubi.F Λ
   π := karoubi.π Λ

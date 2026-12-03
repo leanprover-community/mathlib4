@@ -5,16 +5,17 @@ Authors: Parikshit Khanna, Jeremy Avigad, Leonardo de Moura, Floris van Doorn, M
 -/
 module
 
-public import Mathlib.Data.Nat.Notation
-public import Mathlib.Control.Functor
-public import Mathlib.Data.SProd
-public import Mathlib.Util.CompileInductive
-public import Batteries.Tactic.Lint.Basic
 public import Batteries.Data.List.Basic
 public import Batteries.Logic
+public import Mathlib.Basic.SProd
+public import Mathlib.Control.Functor
+public import Mathlib.Data.Nat.Notation
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
-## Definitions on lists
+# Definitions on lists
 
 This file contains various definitions on lists. It does not contain
 proofs about these definitions, those are contained in other files in `Data.List`
@@ -24,7 +25,7 @@ proofs about these definitions, those are contained in other files in `Data.List
 
 namespace List
 
-open Function Nat
+open Nat
 
 universe u v w x
 
@@ -38,7 +39,7 @@ instance [DecidableEq α] : SDiff (List α) :=
 def getI [Inhabited α] (l : List α) (n : Nat) : α :=
   getD l n default
 
-/-- The head of a list, or the default element of the type is the list is `nil`. -/
+/-- The head of a list, or the default element of the type if the list is `nil`. -/
 def headI [Inhabited α] : List α → α
   | [] => default
   | (a :: _) => a
@@ -115,7 +116,6 @@ def foldrIdxM {α β} (f : ℕ → α → β → m β) (b : β) (as : List α) :
 
 end foldIdxM
 
-
 section mapIdxM
 
 -- This could be relaxed to `Applicative` but is `Monad` to match `List.mapIdxM`.
@@ -147,11 +147,14 @@ section Permutations
 `(ys ++ ts, (insert_left ys t ts).map f ++ r)`, where `insert_left ys t ts` (not explicitly
 defined) is the list of lists of the form `insert_nth n t (ys ++ ts)` for `0 ≤ n < length ys`.
 
+```
     permutations_aux2 10 [4, 5, 6] [] [1, 2, 3] id =
       ([1, 2, 3, 4, 5, 6],
        [[10, 1, 2, 3, 4, 5, 6],
         [1, 10, 2, 3, 4, 5, 6],
-        [1, 2, 10, 3, 4, 5, 6]]) -/
+        [1, 2, 10, 3, 4, 5, 6]])
+```
+-/
 def permutationsAux2 (t : α) (ts : List α) (r : List β) : List α → (List α → β) → List α × List β
   | [], _ => (ts, r)
   | y :: ys, f =>
@@ -167,7 +170,7 @@ def permutationsAux.rec {C : List α → List α → Sort v} (H0 : ∀ is, C [] 
   | t :: ts, is =>
       H1 t ts is (permutationsAux.rec H0 H1 ts (t :: is)) (permutationsAux.rec H0 H1 is [])
   termination_by ts is => (length ts + length is, length ts)
-  decreasing_by all_goals (simp_wf; omega)
+  decreasing_by all_goals grind
 
 /-- An auxiliary function for defining `permutations`. `permutationsAux ts is` is the set of all
 permutations of `is ++ ts` that do not fix `ts`. -/
@@ -177,9 +180,12 @@ def permutationsAux : List α → List α → List (List α) :=
 
 /-- List of all permutations of `l`.
 
+```
      permutations [1, 2, 3] =
        [[1, 2, 3], [2, 1, 3], [3, 2, 1],
-        [2, 3, 1], [3, 1, 2], [1, 3, 2]] -/
+        [2, 3, 1], [3, 1, 2], [1, 3, 2]]
+```
+-/
 def permutations (l : List α) : List (List α) :=
   l :: permutationsAux l []
 
@@ -190,10 +196,13 @@ which plays roughly the same role in `permutations`.
 Note that `(permutationsAux2 t [] [] ts id).2` is similar to this function, but skips the last
 position:
 
+```
     permutations'Aux 10 [1, 2, 3] =
       [[10, 1, 2, 3], [1, 10, 2, 3], [1, 2, 10, 3], [1, 2, 3, 10]]
     (permutationsAux2 10 [] [] [1, 2, 3] id).2 =
-      [[10, 1, 2, 3], [1, 10, 2, 3], [1, 2, 10, 3]] -/
+      [[10, 1, 2, 3], [1, 10, 2, 3], [1, 2, 10, 3]]
+```
+-/
 @[simp]
 def permutations'Aux (t : α) : List α → List (List α)
   | [] => [[t]]
@@ -203,9 +212,12 @@ def permutations'Aux (t : α) : List α → List (List α)
 simpler definitional equations. The permutations are in a different order,
 but are equal up to permutation, as shown by `List.permutations_perm_permutations'`.
 
+```
      permutations [1, 2, 3] =
        [[1, 2, 3], [2, 1, 3], [2, 3, 1],
-        [1, 3, 2], [3, 1, 2], [3, 2, 1]] -/
+        [1, 3, 2], [3, 1, 2], [3, 2, 1]]
+```
+-/
 @[simp]
 def permutations' : List α → List (List α)
   | [] => [[]]
@@ -228,9 +240,13 @@ instance instSProd : SProd (List α) (List β) (List (α × β)) where
   sprod := List.product
 
 /-- `dedup l` removes duplicates from `l` (taking only the last occurrence).
-  Defined as `pwFilter (≠)`.
+Defined as `pwFilter (≠)`.
 
-     dedup [1, 0, 2, 2, 1] = [0, 2, 1] -/
+See also `eraseDups` which keeps the first occurrence instead:
+```
+dedup [2, 0, 1, 0, 2, 0] = [1, 2, 0]
+eraseDups [2, 0, 1, 0, 2, 0] = [2, 0, 1]
+``` -/
 def dedup [DecidableEq α] : List α → List α :=
   pwFilter (· ≠ ·)
 
@@ -326,7 +342,6 @@ map₂Right' prod.mk [1, 2] ['a'] = ([(some 1, 'a')], [2])
 def map₂Right' (f : Option α → β → γ) (as : List α) (bs : List β) : List γ × List α :=
   map₂Left' (flip f) bs as
 
-
 /-- Left-biased version of `List.map₂`. `map₂Left f as bs` applies `f` to each pair
 `aᵢ ∈ as` and `bᵢ ∈ bs`. If `bs` is shorter than `as`, `f` is applied to `none`
 for the remaining `aᵢ`.
@@ -365,7 +380,6 @@ def map₂Right (f : Option α → β → γ) (as : List α) (bs : List β) : Li
 -/
 def mapAsyncChunked {α β} (f : α → β) (xs : List α) (chunk_size := 1024) : List β :=
   ((xs.toChunks chunk_size).map fun xs => Task.spawn fun _ => List.map f xs).flatMap Task.get
-
 
 /-!
 We add some n-ary versions of `List.zipWith` for functions with more than two arguments.
@@ -467,5 +481,12 @@ theorem length_mapAccumr₂ :
   | _, [], [], _ => rfl
 
 end MapAccumr
+
+section consecutivePairs
+
+/-- `consecutivePairs [a, b, c, d]` is `[(a, b), (b, c), (c, d)]`. -/
+abbrev consecutivePairs (l : List α) : List (α × α) := l.zip l.tail
+
+end consecutivePairs
 
 end List

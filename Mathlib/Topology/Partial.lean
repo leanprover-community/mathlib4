@@ -17,10 +17,9 @@ In this file we prove properties of `Filter.PTendsto` etc. in topological spaces
 
 @[expose] public section
 
-
 open Filter
 
-open Topology
+open scoped Topology
 
 variable {X Y : Type*} [TopologicalSpace X]
 
@@ -44,7 +43,6 @@ theorem ptendsto'_nhds {f : Y →. X} {l : Filter Y} {x : X} :
 
 /-! ### Continuity and partial functions -/
 
-
 variable [TopologicalSpace Y]
 
 /-- Continuity of a partial function -/
@@ -66,7 +64,7 @@ theorem pcontinuous_iff' {f : X →. Y} :
   rintro x ⟨y, ys, fxy⟩ t
   rw [mem_principal]
   intro (h : f.preimage s ⊆ t)
-  apply mem_of_superset _ h
+  grw [← h]
   have h' : ∀ s ∈ 𝓝 y, f.preimage s ∈ 𝓝 x := by
     intro s hs
     have : PTendsto' f (𝓝 x) (𝓝 y) := hf fxy

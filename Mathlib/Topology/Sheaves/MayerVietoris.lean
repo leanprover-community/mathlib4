@@ -7,20 +7,22 @@ module
 
 public import Mathlib.CategoryTheory.Sites.MayerVietorisSquare
 public import Mathlib.CategoryTheory.Sites.Spaces
-public import Mathlib.CategoryTheory.Functor.ReflectsIso.Balanced
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Mayer-Vietoris squares
 
 Given two open subsets `U` and `V` of a topological space `T`,
 we construct the associated Mayer-Vietoris square:
+
 ```
 U ⊓ V --->   U
   |          |
   v          v
   V   ---> U ⊔ V
 ```
-
 -/
 
 @[expose] public section
@@ -32,8 +34,6 @@ namespace Opens
 open CategoryTheory Limits TopologicalSpace
 
 variable {T : Type u} [TopologicalSpace T]
-
-attribute [local instance] Types.instFunLike Types.instConcreteCategory
 
 /-- A square consisting of opens `X₂ ⊓ X₃`, `X₂`, `X₃` and `X₂ ⊔ X₃` is
 a Mayer-Vietoris square. -/

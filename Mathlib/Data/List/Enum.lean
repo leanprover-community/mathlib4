@@ -7,11 +7,14 @@ module
 
 public import Mathlib.Data.List.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Properties of `List.enum`
 -/
 
-@[expose] public section
+public section
 
 namespace List
 

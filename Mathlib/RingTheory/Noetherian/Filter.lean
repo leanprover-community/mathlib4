@@ -26,15 +26,13 @@ Let `R` be a ring and let `M` be an `R`-module.
 ## Tags
 
 Noetherian, noetherian, Noetherian ring, Noetherian module, noetherian ring, noetherian module
-
 -/
 
-@[expose] public section
+public section
 
+open Filter
 
-open Set Filter Pointwise
-
-open IsNoetherian Submodule Function
+open IsNoetherian Submodule
 
 section Semiring
 

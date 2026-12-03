@@ -5,23 +5,22 @@ Authors: Yury Kudryashov, Patrick Massot
 -/
 module
 
-public import Mathlib.Algebra.Group.Basic
-public import Mathlib.Data.Set.Function
-public import Mathlib.Order.Interval.Set.Basic
 public import Mathlib.Algebra.Order.Monoid.Defs
 public import Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+public import Mathlib.Order.Interval.Set.Basic
+
+import Mathlib.Data.Set.Function
 
 /-!
 # Images of intervals under `(+ d)`
 
 The lemmas in this file state that addition maps intervals bijectively. The typeclass
 `ExistsAddOfLE` is defined specifically to make them work when combined with
-`OrderedCancelAddCommMonoid`; the lemmas below therefore apply to all
-`OrderedAddCommGroup`, but also to `ℕ` and `ℝ≥0`, which are not groups.
+`IsOrderedCancelAddMonoid`; the lemmas below therefore apply to all ordered groups,
+but also to `ℕ` and `ℝ≥0`, which are not groups.
 -/
 
-@[expose] public section
-
+public section
 
 namespace Set
 
@@ -60,7 +59,6 @@ theorem Ico_add_bij : BijOn (· + d) (Ico a b) (Ico (a + d) (b + d)) := by
 ### Images under `x ↦ x + a`
 -/
 
-
 @[simp]
 theorem image_add_const_Ici : (fun x => x + a) '' Ici b = Ici (b + a) :=
   (Ici_add_bij _ _).image_eq
@@ -88,7 +86,6 @@ theorem image_add_const_Ioo : (fun x => x + a) '' Ioo b c = Ioo (b + a) (c + a) 
 /-!
 ### Images under `x ↦ a + x`
 -/
-
 
 @[simp]
 theorem image_const_add_Ici : (fun x => a + x) '' Ici b = Ici (a + b) := by

@@ -5,9 +5,12 @@ Authors: Damiano Testa
 -/
 module
 
-public import Mathlib.Init
-public meta import Lean.Elab.ElabRules
 public meta import Lean.DocString
+public import Mathlib.Init
+
+set_option doc.verso true
+set_option doc.verso.module false
+set_option doc.verso.suggestions false
 
 /-!
 # `extend_doc` command

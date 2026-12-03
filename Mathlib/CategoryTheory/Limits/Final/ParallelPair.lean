@@ -6,8 +6,11 @@ Authors: Dagur Asgeirsson, Joël Riou
 module
 
 public import Mathlib.CategoryTheory.Limits.Final
-/-!
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-!
 # Conditions for `parallelPair` to be initial
 
 In this file we give sufficient conditions on a category `C` and parallel morphisms `f g : X ⟶ Y`
@@ -18,11 +21,11 @@ parallel morphisms out of `X` factor through the parallel pair `f`, `g`
 (`h₂ : ∀ ⦃Z : C⦄ (i j : X ⟶ Z), ∃ (a : Y ⟶ Z), i = f ≫ a ∧ j = g ≫ a`).
 -/
 
-@[expose] public section
+public section
 
 namespace CategoryTheory.Limits
 
-variable {C : Type*} [Category C]
+variable {C : Type*} [Category* C]
 
 open WalkingParallelPair WalkingParallelPairHom CostructuredArrow
 

@@ -6,7 +6,9 @@ Authors: Mario Carneiro, Heather Macbeth
 module
 
 public import Mathlib.Init
-public meta import Batteries.Tactic.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Environment extension for the forward-reasoning part of the `gcongr` tactic

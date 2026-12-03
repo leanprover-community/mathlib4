@@ -8,10 +8,14 @@ module
 public import Mathlib.GroupTheory.Nilpotent
 public import Mathlib.Order.Radical
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Frattini subgroup
 
 We give the definition of the Frattini subgroup of a group, and three elementary results:
+
 * The Frattini subgroup is characteristic.
 * If every subgroup of a group is contained in a maximal subgroup, then
   the Frattini subgroup consists of the non-generating elements of the group.
@@ -57,7 +61,7 @@ theorem frattini_nongenerating [IsCoatomic (Subgroup G)] {K : Subgroup G}
 /-- When `G` is finite, the Frattini subgroup is nilpotent. -/
 theorem frattini_nilpotent [Finite G] : Group.IsNilpotent (frattini G) := by
   -- We use the characterisation of nilpotency in terms of all Sylow subgroups being normal.
-  have q := (isNilpotent_of_finite_tfae (G := frattini G)).out 0 3
+  have q := (Group.isNilpotent_of_finite_tfae (G := frattini G)).out 1 4
   rw [q]; clear q
   -- Consider each prime `p` and Sylow `p`-subgroup `P` of `frattini G`.
   intro p p_prime P

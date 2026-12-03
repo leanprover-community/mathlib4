@@ -15,13 +15,11 @@ In this file we define the type of clopen upper sets.
 
 @[expose] public section
 
-
 open Set TopologicalSpace
 
 variable {α : Type*} [TopologicalSpace α] [LE α]
 
 /-! ### Compact open sets -/
-
 
 /-- The type of clopen upper sets of a topological space. -/
 structure ClopenUpperSet (α : Type*) [TopologicalSpace α] [LE α] extends Clopens α where
@@ -31,10 +29,12 @@ namespace ClopenUpperSet
 
 instance : SetLike (ClopenUpperSet α) α where
   coe s := s.carrier
-  coe_injective' s t h := by
+  coe_injective s t h := by
     obtain ⟨⟨_, _⟩, _⟩ := s
     obtain ⟨⟨_, _⟩, _⟩ := t
     congr
+
+instance : PartialOrder (ClopenUpperSet α) := .ofSetLike (ClopenUpperSet α)
 
 /-- See Note [custom simps projection]. -/
 def Simps.coe (s : ClopenUpperSet α) : Set α := s
@@ -73,7 +73,7 @@ instance : Bot (ClopenUpperSet α) :=
   ⟨⟨⊥, isUpperSet_empty⟩⟩
 
 instance : Lattice (ClopenUpperSet α) :=
-  SetLike.coe_injective.lattice _ (fun _ _ => rfl) fun _ _ => rfl
+  SetLike.coe_injective.lattice _ .rfl .rfl (fun _ _ ↦ rfl) fun _ _ ↦ rfl
 
 instance : BoundedOrder (ClopenUpperSet α) :=
   BoundedOrder.lift ((↑) : _ → Set α) (fun _ _ => id) rfl rfl

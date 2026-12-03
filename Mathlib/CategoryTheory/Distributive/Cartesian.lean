@@ -10,7 +10,6 @@ public import Mathlib.CategoryTheory.Limits.MonoCoprod
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 
 /-!
-
 # Distributive categories
 
 ## Main definitions
@@ -19,7 +18,7 @@ A category `C` with finite products and binary coproducts is called distributive
 canonical distributivity morphism `(X ⨯ Y) ⨿ (X ⨯ Z) ⟶ X ⨯ (Y ⨿ Z)` is an isomorphism
 for all objects `X`, `Y`, and `Z` in `C`.
 
-## Implementation Details
+## Implementation notes
 
 A Cartesian distributive category is defined as a Cartesian monoidal category which is
 monoidal distributive.
@@ -27,7 +26,6 @@ monoidal distributive.
 ## Main results
 
 - The coproduct coprojections are monic in a Cartesian distributive category.
-
 
 ## TODO
 
@@ -42,7 +40,7 @@ monoidal distributive.
 - [Carboni et al, Introduction to extensive and distributive categories][CARBONI1993145]
 -/
 
-@[expose] public section
+public section
 
 universe v v₂ u u₂
 
@@ -54,7 +52,7 @@ open Category Limits MonoidalCategory Distributive CartesianMonoidalCategory
 
 variable (C : Type u) [Category.{v} C] [CartesianMonoidalCategory C] [HasBinaryCoproducts C]
 
-/-- A category `C` with finite products is Cartesian distributive if is monoidal distributive
+/-- A category `C` with finite products is Cartesian distributive if it is monoidal distributive
 with respect to the Cartesian monoidal structure. -/
 abbrev IsCartesianDistributive :=
   IsMonoidalDistrib C

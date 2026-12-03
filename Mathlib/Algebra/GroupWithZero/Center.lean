@@ -8,11 +8,14 @@ module
 public import Mathlib.Algebra.Group.Center
 public import Mathlib.Algebra.GroupWithZero.Units.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Center of a group with zero
 -/
 
-@[expose] public section
+public section
 
 assert_not_exists RelIso Finset Ring Subsemigroup
 

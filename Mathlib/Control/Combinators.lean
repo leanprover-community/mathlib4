@@ -5,7 +5,11 @@ Authors: Jeremy Avigad, Leonardo de Moura
 -/
 module
 
-public import Mathlib.Init
+import Mathlib.Init
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monad combinators, as in Haskell's Control.Monad.
 -/
@@ -24,7 +28,3 @@ respectively. -/
 def condM {m : Type → Type} [Monad m] {α : Type} (mbool : m Bool) (tm fm : m α) : m α := do
   let b ← mbool
   cond b tm fm
-
-namespace Monad
-
-end Monad

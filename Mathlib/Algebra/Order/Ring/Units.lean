@@ -8,9 +8,12 @@ module
 public import Mathlib.Algebra.Ring.Subring.Units
 public import Mathlib.GroupTheory.Index
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Lemmas about units of ordered rings -/
 
-@[expose] public section
+public section
 
 lemma Units.index_posSubgroup (R : Type*) [Ring R] [LinearOrder R] [IsStrictOrderedRing R] :
     (posSubgroup R).index = 2 := by

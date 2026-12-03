@@ -7,17 +7,20 @@ module
 
 public import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Adjunctions between additive functors.
 
 This provides some results and constructions for adjunctions between functors on
 preadditive categories:
+
 * If one of the adjoint functors is additive, so is the other.
 * If one of the adjoint functors is additive, the equivalence `Adjunction.homEquiv` lifts to
   an additive equivalence `Adjunction.homAddEquiv`.
 * We also give a version of this additive equivalence as an isomorphism of `preadditiveYoneda`
   functors (analogous to `Adjunction.compYonedaIso`), in `Adjunction.compPreadditiveYonedaIso`.
-
 -/
 
 @[expose] public section
@@ -28,12 +31,13 @@ namespace CategoryTheory
 
 namespace Adjunction
 
-open CategoryTheory Category Functor
+open CategoryTheory CategoryTheory.Functor
 
 variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D] [Preadditive C]
   [Preadditive D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
 
 include adj
+
 lemma right_adjoint_additive [F.Additive] : G.Additive where
   map_add {X Y} f g := (adj.homEquiv _ _).symm.injective (by simp [homEquiv_counit])
 
@@ -76,7 +80,7 @@ lemma homAddEquiv_sub (X : C) (Y : D) (f f' : F.obj X ⟶ Y) :
 
 @[simp]
 lemma homAddEquiv_neg (X : C) (Y : D) (f : F.obj X ⟶ Y) :
-    adj.homEquiv X Y (- f) = - adj.homEquiv X Y f := map_neg (adj.homAddEquiv X Y) _
+    adj.homEquiv X Y (-f) = - adj.homEquiv X Y f := map_neg (adj.homAddEquiv X Y) _
 
 @[simp]
 lemma homAddEquiv_symm_zero (X : C) (Y : D) :
@@ -94,7 +98,7 @@ lemma homAddEquiv_symm_sub (X : C) (Y : D) (f f' : X ⟶ G.obj Y) :
 
 @[simp]
 lemma homAddEquiv_symm_neg (X : C) (Y : D) (f : X ⟶ G.obj Y) :
-    (adj.homEquiv X Y).symm (- f) = - (adj.homEquiv X Y).symm f :=
+    (adj.homEquiv X Y).symm (-f) = - (adj.homEquiv X Y).symm f :=
   map_neg (adj.homAddEquiv X Y).symm _
 
 open Opposite in

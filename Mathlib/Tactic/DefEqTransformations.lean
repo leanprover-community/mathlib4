@@ -5,7 +5,8 @@ Authors: Kyle Miller
 -/
 module
 
-public meta import Mathlib.Tactic.Basic
+public meta import Lean.Elab.Tactic.Conv.Basic
+public import Mathlib.Init
 
 /-! # Tactics that transform types into definitionally equal types
 
@@ -75,7 +76,6 @@ def runDefEqTactic (m : Option FVarId → Expr → MetaM Expr)
 def runDefEqConvTactic (m : Expr → MetaM Expr) : TacticM Unit := withMainContext do
   Conv.changeLhs <| ← m (← instantiateMVars <| ← Conv.getLhs)
 
-
 /-! ### `whnf` -/
 
 /--
@@ -87,7 +87,6 @@ may contain subexpressions which have not been reduced.
 -/
 elab "whnf" loc?:(ppSpace Parser.Tactic.location)? : tactic =>
   runDefEqTactic (checkDefEq := false) (fun _ => whnf) loc? "whnf"
-
 
 /-! ### `beta_reduce` -/
 
@@ -105,7 +104,6 @@ elab (name := betaReduceStx) "beta_reduce" loc?:(ppSpace Parser.Tactic.location)
 @[inherit_doc betaReduceStx]
 elab "beta_reduce" : conv => runDefEqConvTactic (Core.betaReduce ·)
 
-
 /-! ### `reduce` -/
 
 /--
@@ -116,7 +114,6 @@ This does the same transformation as the `#reduce` command.
 -/
 elab "reduce" loc?:(ppSpace Parser.Tactic.location)? : tactic =>
   runDefEqTactic (fun _ e => reduce e (skipTypes := false) (skipProofs := false)) loc? "reduce"
-
 
 /-! ### `unfold_let` -/
 
@@ -174,7 +171,6 @@ elab_rules : conv
   | `(conv| refold_let $hs:term*) => do
     runDefEqConvTactic (refoldFVars (← getFVarIds hs) none)
 
-
 /-! ### `unfold_projs` -/
 
 /-- Recursively unfold all the projection applications for class instances. -/
@@ -194,7 +190,6 @@ elab (name := unfoldProjsStx) "unfold_projs" loc?:(ppSpace Parser.Tactic.locatio
 
 @[inherit_doc unfoldProjsStx]
 elab "unfold_projs" : conv => runDefEqConvTactic unfoldProjs
-
 
 /-! ### `eta_reduce` -/
 
@@ -217,30 +212,50 @@ elab (name := etaReduceStx) "eta_reduce" loc?:(ppSpace Parser.Tactic.location)? 
 @[inherit_doc etaReduceStx]
 elab "eta_reduce" : conv => runDefEqConvTactic etaReduceAll
 
-
 /-! ### `eta_expand` -/
 
 /-- Eta expand every sub-expression in the given expression.
 
 As a side-effect, beta reduces any pre-existing instances of eta expanded terms. -/
 partial def etaExpandAll (e : Expr) : MetaM Expr := do
-  let betaOrApp (f : Expr) (args : Array Expr) : Expr :=
-    if f.etaExpanded?.isSome then f.beta args else mkAppN f args
-  let expand (e : Expr) : MetaM Expr := do
-    if e.isLambda then
-      return e
+  if e.isLambda then
+    expandSubterms e
+  else
+    forallTelescopeReducing (← inferType e) fun xs _ => do
+      let e := mkAppN (e.instantiate xs) xs
+      mkLambdaFVars xs (← expandSubterms e)
+where
+  expandSubterms
+  | .forallE n t b bi =>
+    return .forallE n
+      (← etaExpandAll t)
+      (← withLocalDecl n bi t fun x => (·.abstract #[x]) <$> etaExpandAll (b.instantiate1 x))
+      bi
+  | .lam n t b bi =>
+    return .lam n
+      (← etaExpandAll t)
+      (← withLocalDecl n bi t fun x => (·.abstract #[x]) <$> etaExpandAll (b.instantiate1 x))
+      bi
+  | .letE n t v b ndep =>
+    return .letE n
+      (← etaExpandAll t)
+      (← etaExpandAll v)
+      (← withLetDecl n t v (nondep := ndep) fun x =>
+        (·.abstract #[x]) <$> etaExpandAll (b.instantiate1 x))
+      ndep
+  | e@(.app ..) =>
+    let f := e.getAppFn
+    let args := e.getAppArgs
+    if f.etaExpandedStrict?.isSome then
+      expandSubterms (f.beta args)
     else
-      forallTelescopeReducing (← inferType e) fun xs _ => do
-        mkLambdaFVars xs (betaOrApp e xs)
-  transform e
-    (pre := fun node => do
-      if node.isApp then
-        let f ← etaExpandAll node.getAppFn
-        let args ← node.getAppArgs.mapM etaExpandAll
-        .done <$> expand (betaOrApp f args)
-      else
-        pure .continue)
-    (post := (.done <$> expand ·))
+      -- We use `expandSubterms` for `f` to avoid creating a beta-redex
+      return mkAppN (← expandSubterms f) (← args.mapM etaExpandAll)
+  | .mdata d e =>
+    return .mdata d (← etaExpandAll e)
+  | .proj n i e =>
+    return .proj n i (← etaExpandAll e)
+  | e => return e
 
 /--
 `eta_expand at loc` eta expands all sub-expressions at the given location.
@@ -258,7 +273,6 @@ elab (name := etaExpandStx) "eta_expand" loc?:(ppSpace Parser.Tactic.location)? 
 
 @[inherit_doc etaExpandStx]
 elab "eta_expand" : conv => runDefEqConvTactic etaExpandAll
-
 
 /-! ### `eta_struct` -/
 
@@ -287,7 +301,7 @@ def etaStruct? (e : Expr) (tryWhnfR : Bool := true) : MetaM (Option Expr) := do
   let .const f _ := e.getAppFn | return none
   let some (ConstantInfo.ctorInfo fVal) := (← getEnv).find? f | return none
   unless 0 < fVal.numFields && e.getAppNumArgs == fVal.numParams + fVal.numFields do return none
-  unless isStructureLike (← getEnv) fVal.induct do return none
+  unless isStructure (← getEnv) fVal.induct do return none
   let args := e.getAppArgs
   let mut x? ← findProj fVal args pure
   if tryWhnfR then

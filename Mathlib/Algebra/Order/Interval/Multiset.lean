@@ -8,13 +8,16 @@ module
 public import Mathlib.Algebra.Order.Interval.Finset.Basic
 public import Mathlib.Order.Interval.Multiset
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Algebraic properties of multiset intervals
 
 This file provides results about the interaction of algebra with `Multiset.Ixx`.
 -/
 
-@[expose] public section
+public section
 
 variable {α : Type*}
 

@@ -6,7 +6,8 @@ Authors: Jireh Loreaux
 module
 
 public import Mathlib.Topology.MetricSpace.Antilipschitz
-public import Mathlib.Topology.MetricSpace.Lipschitz
+
+import Mathlib.Topology.MetricSpace.Lipschitz
 
 /-! # Bilipschitz equivalence
 
@@ -29,13 +30,13 @@ choose to use these convenience lemmas. This encourages good hygiene in the deve
 synonyms.
 -/
 
-@[expose] public section
+public section
 
 open NNReal
 
 section Uniformity
 
-open Uniformity
+open scoped Uniformity
 
 variable {α β : Type*} [PseudoEMetricSpace α] [PseudoEMetricSpace β]
 variable {K₁ K₂ : ℝ≥0} {f : α → β}
@@ -75,7 +76,6 @@ with the bornology on `α`. -/
 lemma bornology_eq_of_bilipschitz (hf₁ : AntilipschitzWith K₁ f) (hf₂ : LipschitzWith K₂ f) :
     @cobounded _ (induced f) = cobounded α :=
   le_antisymm hf₂.comap_cobounded_le hf₁.tendsto_cobounded.le_comap
-
 
 /-- If `f : α → β` is bilipschitz, then the pullback of the bornology on `β` through `f` agrees
 with the bornology on `α`.

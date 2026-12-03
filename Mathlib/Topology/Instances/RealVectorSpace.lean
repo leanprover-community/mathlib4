@@ -5,9 +5,11 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Topology.Algebra.Module.Equiv
+public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 public import Mathlib.Topology.Instances.Rat
-public import Mathlib.Algebra.Module.Rat
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Continuous additive maps are `ℝ`-linear
@@ -18,7 +20,6 @@ over `ℝ` is `ℝ`-linear
 
 @[expose] public section
 
-
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousSMul ℝ E]
   {F : Type*} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [ContinuousSMul ℝ F] [T2Space F]
 
@@ -26,8 +27,8 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [Conti
 theorem map_real_smul {G} [FunLike G E F] [AddMonoidHomClass G E F] (f : G) (hf : Continuous f)
     (c : ℝ) (x : E) :
     f (c • x) = c • f x :=
-  suffices (fun c : ℝ => f (c • x)) = fun c : ℝ => c • f x from congr_fun this c
-  Rat.isDenseEmbedding_coe_real.dense.equalizer (hf.comp <| continuous_id.smul continuous_const)
+  suffices (fun c : ℝ => f (c • x)) = fun c : ℝ => c • f x from congr($this c)
+  Rat.isDenseEmbedding_coe_real.dense.equalizer (by fun_prop)
     (continuous_id.smul continuous_const) (funext fun r => map_ratCast_smul f ℝ ℝ r x)
 
 namespace AddMonoidHom

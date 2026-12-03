@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Category.Bipointed
 public import Mathlib.Order.Category.PartOrd
 public import Mathlib.Order.Hom.Bounded
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of bounded orders
 
@@ -16,7 +19,6 @@ This defines `BddOrd`, the category of bounded orders.
 -/
 
 @[expose] public section
-
 
 universe u v
 
@@ -42,10 +44,15 @@ instance : CoeSort BddOrd Type* :=
 abbrev of (X : Type*) [PartialOrder X] [BoundedOrder X] : BddOrd where
   carrier := X
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `BddOrd.of X` as `↧X`. -/
+@[app_delab BddOrd.of]
+meta def delabOf : Delab := CategoryTheory.delabOf
+
 /-- The type of morphisms in `BddOrd R`. -/
 @[ext]
 structure Hom (X Y : BddOrd.{u}) where
-  private mk ::
+  _mkInternal ::
   /-- The underlying `BoundedOrderHom`. -/
   hom' : BoundedOrderHom X Y
 
@@ -56,7 +63,7 @@ instance : Category BddOrd.{u} where
 
 instance : ConcreteCategory BddOrd (BoundedOrderHom · ·) where
   hom := Hom.hom'
-  ofHom := Hom.mk
+  ofHom := Hom._mkInternal
 
 /-- Turn a morphism in `BddOrd` back into a `BoundedOrderHom`. -/
 abbrev Hom.hom {X Y : BddOrd.{u}} (f : Hom X Y) :=
@@ -78,15 +85,12 @@ initialize_simps_projections Hom (hom' → hom)
 The results below duplicate the `ConcreteCategory` simp lemmas, but we can keep them for `dsimp`.
 -/
 
-@[simp]
 lemma coe_id {X : BddOrd} : (𝟙 X : X → X) = id := rfl
 
-@[simp]
 lemma coe_comp {X Y Z : BddOrd} {f : X ⟶ Y} {g : Y ⟶ Z} : (f ≫ g : X → Z) = g ∘ f := rfl
 
-@[simp]
 lemma forget_map {X Y : BddOrd} (f : X ⟶ Y) :
-    (forget BddOrd).map f = f := rfl
+    (forget BddOrd).map f = (f : _ → _) := rfl
 
 @[ext]
 lemma ext {X Y : BddOrd} {f g : X ⟶ Y} (w : ∀ x : X, f x = g x) : f = g :=
@@ -166,8 +170,8 @@ def dual : BddOrd ⥤ BddOrd where
 /-- Constructs an equivalence between bounded orders from an order isomorphism between them. -/
 @[simps]
 def Iso.mk {α β : BddOrd.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toBoundedOrderHom
+  inv := ofHom e.symm.toBoundedOrderHom
   hom_inv_id := by ext; exact e.symm_apply_apply _
   inv_hom_id := by ext; exact e.apply_symm_apply _
 

@@ -8,11 +8,14 @@ module
 public import Mathlib.Analysis.Analytic.Linear
 public import Mathlib.Analysis.Normed.Lp.PiLp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Analyticity on `WithLp`
 -/
 
-@[expose] public section
+public section
 
 open WithLp
 

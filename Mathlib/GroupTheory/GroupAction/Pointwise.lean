@@ -7,9 +7,10 @@ Authors: Nathaniel Thomas, Jeremy Avigad, Johannes Hölzl, Mario Carneiro, Anne 
 module
 
 public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
-public import Mathlib.Data.Set.Function
 public import Mathlib.GroupTheory.GroupAction.Hom
-public import Mathlib.Algebra.Group.Units.Hom
+
+import Mathlib.Algebra.Group.Units.Hom
+import Mathlib.Data.Set.Function
 
 /-!
 # Pointwise actions of equivariant maps
@@ -22,19 +23,17 @@ public import Mathlib.Algebra.Group.Units.Hom
   It requires that `c` acts surjectively and `σ c` acts injectively and
   is provided with specific versions:
   - `preimage_smul_setₛₗ_of_isUnit_isUnit` when `c` and `σ c` are units
-  - `IsUnit.preimage_smul_setₛₗ` when `σ` belongs to a `MonoidHomClass`and `c` is a unit
+  - `IsUnit.preimage_smul_setₛₗ` when `σ` belongs to a `MonoidHomClass` and `c` is a unit
   - `MonoidHom.preimage_smul_setₛₗ` when `σ` is a `MonoidHom` and `c` is a unit
   - `Group.preimage_smul_setₛₗ` : when the types of `c` and `σ c` are groups.
 
 - `image_smul_set`, `preimage_smul_set` and `Group.preimage_smul_set` are
   the variants when `σ` is the identity.
-
 -/
 
-@[expose] public section
+public section
 
 open Function Set Pointwise
-
 
 section MulActionSemiHomClass
 
@@ -80,7 +79,7 @@ section Monoid
 
 variable {M N F : Type*} {α β : Type*} {σ : M → N} [Monoid M] [Monoid N]
   [MulAction M α] [MulAction N β] [FunLike F α β] [MulActionSemiHomClass F σ α β]
-  {f : F} {s : Set α} {t : Set β} {c : M}
+  {f : F} {t : Set β} {c : M}
 
 /-- `preimage_smul_setₛₗ` when both scalars act by unit -/
 @[to_additive]

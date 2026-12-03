@@ -5,7 +5,7 @@ Authors: Michael Stoll
 -/
 module
 
-public meta import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 
 /-!
 # A `norm_num` extension for Jacobi and Legendre symbols
@@ -46,8 +46,7 @@ where we encode the residue classes mod 2, mod 4, or mod 8 by using hypotheses l
 are the ones occurring in the use of QR above.
 -/
 
-public meta section
-
+public section
 
 section Lemmas
 
@@ -63,7 +62,6 @@ def jacobiSymNat (a b : ℕ) : ℤ :=
 We repeat part of the API for `jacobiSym` with `NormNum.jacobiSymNat` and without implicit
 arguments, in a form that is suitable for constructing proofs in `norm_num`.
 -/
-
 
 /-- Base cases: `b = 0`, `b = 1`, `a = 0`, `a = 1`. -/
 theorem jacobiSymNat.zero_right (a : ℕ) : jacobiSymNat a 0 = 1 := by
@@ -116,7 +114,7 @@ theorem jacobiSymNat.odd_even (a b c : ℕ) (r : ℤ) (ha : a % 2 = 1) (hb : b %
     decide
   rcases eq_or_ne c 0 with (rfl | hc')
   · rw [← hr, Nat.eq_zero_of_dvd_of_div_eq_zero (Nat.dvd_of_mod_eq_zero hb) hc]
-  · haveI : NeZero c := ⟨hc'⟩
+  · have : NeZero c := ⟨hc'⟩
     -- for `jacobiSym.mul_right`
     rwa [← Nat.mod_add_div b 2, hb, hc, Nat.zero_add, jacobiSymNat, jacobiSym.mul_right,
       ← jacobiSym.legendreSym.to_jacobiSym, ha', one_mul]
@@ -133,25 +131,25 @@ We give one version for each of the four odd residue classes mod `8`. -/
 theorem jacobiSymNat.even_odd₁ (a b c : ℕ) (r : ℤ) (ha : a % 2 = 0) (hb : b % 8 = 1)
     (hc : a / 2 = c) (hr : jacobiSymNat c b = r) : jacobiSymNat a b = r := by
   simp only [jacobiSymNat, ← hr, ← hc, Int.natCast_ediv, Nat.cast_ofNat]
-  rw [← jacobiSym.even_odd (mod_cast ha), if_neg (by simp [hb])]
+  rw [← jacobiSym.even_odd (mod_cast ha), ite_eq_right (by simp [hb])]
   rw [← Nat.mod_mod_of_dvd, hb]; simp
 
 theorem jacobiSymNat.even_odd₇ (a b c : ℕ) (r : ℤ) (ha : a % 2 = 0) (hb : b % 8 = 7)
     (hc : a / 2 = c) (hr : jacobiSymNat c b = r) : jacobiSymNat a b = r := by
   simp only [jacobiSymNat, ← hr, ← hc, Int.natCast_ediv, Nat.cast_ofNat]
-  rw [← jacobiSym.even_odd (mod_cast ha), if_neg (by simp [hb])]
+  rw [← jacobiSym.even_odd (mod_cast ha), ite_eq_right (by simp [hb])]
   rw [← Nat.mod_mod_of_dvd, hb]; simp
 
 theorem jacobiSymNat.even_odd₃ (a b c : ℕ) (r : ℤ) (ha : a % 2 = 0) (hb : b % 8 = 3)
     (hc : a / 2 = c) (hr : jacobiSymNat c b = r) : jacobiSymNat a b = -r := by
   simp only [jacobiSymNat, ← hr, ← hc, Int.natCast_ediv, Nat.cast_ofNat]
-  rw [← jacobiSym.even_odd (mod_cast ha), if_pos (by simp [hb])]
+  rw [← jacobiSym.even_odd (mod_cast ha), ite_eq_left (by simp [hb])]
   rw [← Nat.mod_mod_of_dvd, hb]; simp
 
 theorem jacobiSymNat.even_odd₅ (a b c : ℕ) (r : ℤ) (ha : a % 2 = 0) (hb : b % 8 = 5)
     (hc : a / 2 = c) (hr : jacobiSymNat c b = r) : jacobiSymNat a b = -r := by
   simp only [jacobiSymNat, ← hr, ← hc, Int.natCast_ediv, Nat.cast_ofNat]
-  rw [← jacobiSym.even_odd (mod_cast ha), if_pos (by simp [hb])]
+  rw [← jacobiSym.even_odd (mod_cast ha), ite_eq_left (by simp [hb])]
   rw [← Nat.mod_mod_of_dvd, hb]; simp
 
 /-- Use quadratic reciprocity to reduce to smaller `b`. -/
@@ -187,10 +185,11 @@ theorem isInt_jacobiSymNat : {a na : ℕ} → {b nb : ℕ} → {r : ℤ} →
     IsNat a na → IsNat b nb → jacobiSymNat na nb = r → IsInt (jacobiSymNat a b) r
   | _, _, _, _, _, ⟨rfl⟩, ⟨rfl⟩, rfl => ⟨rfl⟩
 
-
 end Mathlib.Meta.NormNum
 
 end Lemmas
+
+meta section
 
 section Evaluation
 
@@ -201,13 +200,12 @@ The following functions recursively evaluate a Jacobi symbol and construct the
 corresponding proof term.
 -/
 
-
 namespace Mathlib.Meta.NormNum
 
 open Lean Elab Tactic Qq
 
 -- TODO: redefined here for reduction; should this be special-handled in quote4?
-private meta def mkRawIntLit' (n : ℤ) : Q(ℤ) :=
+private def mkRawIntLit' (n : ℤ) : Q(ℤ) :=
   let lit : Q(ℕ) := .lit <| .natVal n.natAbs
   if 0 ≤ n then q(.ofNat $lit) else q(.negOfNat $lit)
 
@@ -357,7 +355,6 @@ section Tactic
 /-!
 ### The `norm_num` plug-in
 -/
-
 
 namespace Tactic
 

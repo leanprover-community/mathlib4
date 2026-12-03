@@ -8,6 +8,8 @@ module
 public import Mathlib.Control.Applicative
 public import Mathlib.Control.Traversable.Basic
 
+import Mathlib.Tactic.Attr.Register
+
 /-!
 # Traversing collections
 
@@ -20,7 +22,6 @@ Inspired by [The Essence of the Iterator Pattern][gibbons2009].
 -/
 
 @[expose] public section
-
 
 universe u
 

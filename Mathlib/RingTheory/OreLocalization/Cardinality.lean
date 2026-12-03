@@ -8,13 +8,16 @@ module
 public import Mathlib.GroupTheory.OreLocalization.Cardinality
 public import Mathlib.RingTheory.OreLocalization.Ring
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cardinality of Ore localizations of rings
 
 This file contains some results on cardinality of Ore localizations of rings.
 -/
 
-@[expose] public section
+public section
 
 universe u
 

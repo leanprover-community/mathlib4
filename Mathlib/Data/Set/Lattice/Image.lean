@@ -5,8 +5,7 @@ Authors: Jeremy Avigad, Leonardo de Moura, Johannes Hölzl, Mario Carneiro
 -/
 module
 
-public import Mathlib.Data.Set.Lattice
-public import Mathlib.Tactic.Monotonicity.Attr
+public import Mathlib.Data.Set.Lattice.Bounded
 
 /-!
 # The set lattice and (pre)images of functions
@@ -37,7 +36,7 @@ In lemma names,
 * `⋂₀`: `Set.sInter`
 -/
 
-@[expose] public section
+public section
 
 open Function Set
 
@@ -117,16 +116,16 @@ section Function
 @[simp]
 theorem mapsTo_sUnion {S : Set (Set α)} {t : Set β} {f : α → β} :
     MapsTo f (⋃₀ S) t ↔ ∀ s ∈ S, MapsTo f s t :=
-  sUnion_subset_iff
+  mapsTo_iff_subset_preimage.trans sUnion_subset_iff
 
 @[simp]
 theorem mapsTo_iUnion {s : ι → Set α} {t : Set β} {f : α → β} :
     MapsTo f (⋃ i, s i) t ↔ ∀ i, MapsTo f (s i) t :=
-  iUnion_subset_iff
+  mapsTo_iff_subset_preimage.trans iUnion_subset_iff
 
 theorem mapsTo_iUnion₂ {s : ∀ i, κ i → Set α} {t : Set β} {f : α → β} :
     MapsTo f (⋃ (i) (j), s i j) t ↔ ∀ i j, MapsTo f (s i j) t :=
-  iUnion₂_subset_iff
+  mapsTo_iff_subset_preimage.trans iUnion₂_subset_iff
 
 theorem mapsTo_iUnion_iUnion {s : ι → Set α} {t : ι → Set β} {f : α → β}
     (H : ∀ i, MapsTo f (s i) (t i)) : MapsTo f (⋃ i, s i) (⋃ i, t i) :=
@@ -139,7 +138,7 @@ theorem mapsTo_iUnion₂_iUnion₂ {s : ∀ i, κ i → Set α} {t : ∀ i, κ i
 @[simp]
 theorem mapsTo_sInter {s : Set α} {T : Set (Set β)} {f : α → β} :
     MapsTo f s (⋂₀ T) ↔ ∀ t ∈ T, MapsTo f s t :=
-  forall₂_swap
+  forall₂_comm
 
 @[simp]
 theorem mapsTo_iInter {s : Set α} {t : ι → Set β} {f : α → β} :
@@ -179,7 +178,6 @@ theorem image2_sInter_left_subset (S : Set (Set α)) (t : Set β) (f : α → β
 
 /-! ### `restrictPreimage` -/
 
-
 section
 
 open Function
@@ -212,7 +210,6 @@ end
 
 /-! ### `InjOn` -/
 
-
 theorem InjOn.image_iInter_eq [Nonempty ι] {s : ι → Set α} {f : α → β} (h : InjOn f (⋃ i, s i)) :
     (f '' ⋂ i, s i) = ⋂ i, f '' s i := by
   inhabit ι
@@ -231,7 +228,7 @@ theorem InjOn.image_biInter_eq {p : ι → Prop} {s : ∀ i, p i → Set α} (hp
     {f : α → β} (h : InjOn f (⋃ (i) (hi), s i hi)) :
     (f '' ⋂ (i) (hi), s i hi) = ⋂ (i) (hi), f '' s i hi := by
   simp only [iInter, iInf_subtype']
-  haveI : Nonempty { i // p i } := nonempty_subtype.2 hp
+  have : Nonempty { i // p i } := nonempty_subtype.2 hp
   apply InjOn.image_iInter_eq
   simpa only [iUnion, iSup_subtype'] using h
 
@@ -253,7 +250,6 @@ theorem inj_on_iUnion_of_directed {s : ι → Set α} (hs : Directed (· ⊆ ·)
   exact hf k (hi hx) (hj hy) hxy
 
 /-! ### `SurjOn` -/
-
 
 theorem surjOn_sUnion {s : Set α} {T : Set (Set β)} {f : α → β} (H : ∀ t ∈ T, SurjOn f s t) :
     SurjOn f s (⋃₀ T) := fun _ ⟨t, ht, hx⟩ => H t ht hx
@@ -286,7 +282,6 @@ theorem surjOn_iInter_iInter [Nonempty ι] {s : ι → Set α} {t : ι → Set �
 
 /-! ### `BijOn` -/
 
-
 theorem bijOn_iUnion {s : ι → Set α} {t : ι → Set β} {f : α → β} (H : ∀ i, BijOn f (s i) (t i))
     (Hinj : InjOn f (⋃ i, s i)) : BijOn f (⋃ i, s i) (⋃ i, t i) :=
   ⟨mapsTo_iUnion_iUnion fun i => (H i).mapsTo, Hinj, surjOn_iUnion_iUnion fun i => (H i).surjOn⟩
@@ -309,12 +304,11 @@ end Function
 
 /-! ### `image`, `preimage` -/
 
-
 section Image
 
 theorem image_iUnion {f : α → β} {s : ι → Set α} : (f '' ⋃ i, s i) = ⋃ i, f '' s i := by
   ext1 x
-  simp only [mem_image, mem_iUnion, ← exists_and_right, exists_swap (α := α)]
+  simp only [mem_image, mem_iUnion, ← exists_and_right, exists_comm (α := α)]
 
 theorem image_iUnion₂ (f : α → β) (s : ∀ i, κ i → Set α) :
     (f '' ⋃ (i) (j), s i j) = ⋃ (i) (j), f '' s i j := by simp_rw [image_iUnion]
@@ -472,6 +466,11 @@ lemma biUnion_prod {α β γ} (s : Set α) (t : Set β) (f : α → Set γ) (g :
 lemma biUnion_prod' (s : Set β) (t : Set γ) (f : β × γ → Set α) :
     ⋃ x ∈ s ×ˢ t, f x = ⋃ (i ∈ s) (j ∈ t), f (i, j) :=
   biSup_prod
+
+theorem iInter_prod_iInter (s : ι → Set α) (t : ι → Set β) :
+    (⋂ i, s i) ×ˢ ⋂ i, t i = ⋂ i, s i ×ˢ t i := by
+  ext
+  simp [forall_and]
 
 theorem sInter_prod_sInter_subset (S : Set (Set α)) (T : Set (Set β)) :
     ⋂₀ S ×ˢ ⋂₀ T ⊆ ⋂ r ∈ S ×ˢ T, r.1 ×ˢ r.2 :=

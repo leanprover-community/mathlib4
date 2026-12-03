@@ -5,10 +5,11 @@ Authors: Johan Commelin, Reid Barton, Bhavik Mehta
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Creates
-public import Mathlib.CategoryTheory.Comma.Over.Basic
-public import Mathlib.CategoryTheory.IsConnected
 public import Mathlib.CategoryTheory.Filtered.Final
+public import Mathlib.CategoryTheory.Limits.Preserves.Creates.Opposites
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Connected limits in the over category
@@ -30,7 +31,7 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits
 
 variable {J : Type u'} [Category.{v'} J]
-variable {C : Type u} [Category.{v} C] {D : Type*} [Category D] {K : C ⥤ D}
+variable {C : Type u} [Category.{v} C] {D : Type*} [Category* D] {K : C ⥤ D}
 variable {X : C}
 
 namespace CategoryTheory.CostructuredArrow
@@ -48,7 +49,7 @@ def natTransInCostructuredArrow {B : D} (F : J ⥤ CostructuredArrow K B) :
 /-- (Implementation) Given a cone in the base category, raise it to a cone in
 `CostructuredArrow K B`. Note this is where the connected assumption is used.
 -/
-@[simps]
+@[simps, implicit_reducible]
 def raiseCone [IsConnected J] {B : D} {F : J ⥤ CostructuredArrow K B}
     (c : Cone (F ⋙ CostructuredArrow.proj K B)) :
     Cone F where
@@ -58,7 +59,7 @@ def raiseCone [IsConnected J] {B : D} {F : J ⥤ CostructuredArrow K B}
     let z : (Functor.const J).obj (K.obj c.pt) ⟶ _ :=
       (CategoryTheory.Functor.constComp J c.pt K).inv ≫ Functor.whiskerRight c.π K ≫
         natTransInCostructuredArrow F
-    convert (nat_trans_from_is_connected z j (Classical.arbitrary J)) <;> simp [z]
+    convert! (nat_trans_from_is_connected z j (Classical.arbitrary J)) <;> simp [z]
   π.naturality X Y f := by
     apply CommaMorphism.ext
     · simpa using (c.w f).symm
@@ -95,10 +96,7 @@ instance [IsConnected J] {B : D} : CreatesLimitsOfShape J (CostructuredArrow.pro
 instance [IsConnected J] {B : D} : PreservesLimitsOfShape J (CostructuredArrow.proj K B) where
   preservesLimit.preserves hc := ⟨{
     lift s := (CostructuredArrow.proj K B).map (hc.lift (CreatesConnected.raiseCone s))
-    fac _ _ := by
-      rw [Functor.mapCone_π_app, ← Functor.map_comp, hc.fac,
-        CreatesConnected.raiseCone_π_app, CostructuredArrow.proj_map,
-        CostructuredArrow.homMk_left _ _]
+    fac s j := congr($(hc.fac (CreatesConnected.raiseCone s) j).left)
     uniq s m fac :=
       congrArg (CostructuredArrow.proj K B).map (hc.uniq (CreatesConnected.raiseCone s)
         (CostructuredArrow.homMk m (by simp [← fac])) fun j =>
@@ -112,6 +110,28 @@ instance hasLimitsOfShape_of_isConnected {B : D} [IsConnected J] [HasLimitsOfSha
 
 end CostructuredArrow
 
+namespace StructuredArrow
+
+/-- The projection from `StructuredArrow K B` to `C` creates any connected colimit. -/
+instance [IsConnected J] {B : D} : CreatesColimitsOfShape J (StructuredArrow.proj B K) :=
+  letI : CreatesLimitsOfShape Jᵒᵖ (proj B K).op :=
+    inferInstanceAs <| CreatesLimitsOfShape Jᵒᵖ <|
+      (structuredArrowOpEquivalence K B).functor ⋙ CostructuredArrow.proj K.op (.op B)
+  createsColimitsOfShapeOfOp _ _
+
+/-- The forgetful functor from `StructuredArrow K B` preserves any connected colimit. -/
+instance [IsConnected J] {B : D} : PreservesColimitsOfShape J (StructuredArrow.proj B K) := by
+  have : PreservesLimitsOfShape Jᵒᵖ (proj B K).op :=
+    inferInstanceAs <| PreservesLimitsOfShape Jᵒᵖ <|
+      (structuredArrowOpEquivalence K B).functor ⋙ CostructuredArrow.proj K.op (.op B)
+  apply preservesColimitsOfShape_of_op
+
+instance {B : D} [IsConnected J] [HasColimitsOfShape J C] :
+    HasColimitsOfShape J (StructuredArrow B K) where
+  has_colimit F := hasColimit_of_created F (StructuredArrow.proj B K)
+
+end StructuredArrow
+
 namespace Over
 
 /-- The forgetful functor from the over category creates any connected limit. -/
@@ -119,16 +139,10 @@ instance createsLimitsOfShapeForgetOfIsConnected [IsConnected J] {B : C} :
     CreatesLimitsOfShape J (forget B) :=
   inferInstanceAs <| CreatesLimitsOfShape J (CostructuredArrow.proj _ _)
 
-@[deprecated (since := "2025-09-29")]
-noncomputable alias forgetCreatesConnectedLimits := createsLimitsOfShapeForgetOfIsConnected
-
 /-- The forgetful functor from the over category preserves any connected limit. -/
 instance preservesLimitsOfShape_forget_of_isConnected [IsConnected J] {B : C} :
     PreservesLimitsOfShape J (forget B) :=
   inferInstanceAs <| PreservesLimitsOfShape J (CostructuredArrow.proj _ _)
-
-@[deprecated (since := "2025-09-29")]
-alias forgetPreservesConnectedLimits := preservesLimitsOfShape_forget_of_isConnected
 
 /-- The over category has any connected limit which the original category has. -/
 instance hasLimitsOfShape_of_isConnected {B : C} [IsConnected J] [HasLimitsOfShape J C] :
@@ -137,7 +151,7 @@ instance hasLimitsOfShape_of_isConnected {B : C} [IsConnected J] [HasLimitsOfSha
 
 /-- The functor taking a cone over `F` to a cone over `Over.post F : Over i ⥤ Over (F.obj i)`.
 This takes limit cones to limit cones when `J` is cofiltered. See `isLimitConePost` -/
-@[simps]
+@[simps, implicit_reducible]
 def conePost (F : J ⥤ C) (i : J) : Cone F ⥤ Cone (Over.post (X := i) F) where
   obj c := { pt := Over.mk (c.π.app i), π := { app X := Over.homMk (c.π.app X.left) } }
   map f := { hom := Over.homMk f.hom }
@@ -145,8 +159,8 @@ def conePost (F : J ⥤ C) (i : J) : Cone F ⥤ Cone (Over.post (X := i) F) wher
 /-- `conePost` is compatible with the forgetful functors on over categories. -/
 @[simps!]
 def conePostIso (F : J ⥤ C) (i : J) :
-    conePost F i ⋙ Cones.functoriality _ (Over.forget (F.obj i)) ≅
-      Cones.whiskering (Over.forget _) := .refl _
+    conePost F i ⋙ Cone.functoriality _ (Over.forget (F.obj i)) ≅
+      Cone.whiskering (Over.forget _) := .refl _
 
 attribute [local instance] IsCofiltered.isConnected in
 /-- The functor taking a cone over `F` to a cone over `Over.post F : Over i ⥤ Over (F.obj i)`
@@ -157,4 +171,39 @@ def isLimitConePost [IsCofilteredOrEmpty J] {F : J ⥤ C} {c : Cone F} (i : J) (
   isLimitOfReflects (Over.forget _)
     ((Functor.Initial.isLimitWhiskerEquiv (Over.forget i) c).symm hc)
 
-end CategoryTheory.Over
+end Over
+
+instance {B : D} [IsConnected J] [HasLimitsOfShape J C] [PreservesLimitsOfShape J K] :
+    PreservesLimitsOfShape J (CostructuredArrow.toOver K B) where
+  preservesLimit {D} := by
+    have : PreservesLimit D (CostructuredArrow.toOver K B ⋙ Over.forget B) :=
+      inferInstanceAs <| PreservesLimit D (CostructuredArrow.proj K B ⋙ K)
+    exact Limits.preservesLimit_of_reflects_of_preserves _ (Over.forget B)
+
+namespace Under
+
+/-- The forgetful functor from the under category creates any connected limit. -/
+instance createsColimitsOfShapeForgetOfIsConnected [IsConnected J] {B : C} :
+    CreatesColimitsOfShape J (forget B) :=
+  inferInstanceAs <| CreatesColimitsOfShape J (StructuredArrow.proj _ _)
+
+/-- The forgetful functor from the under category preserves any connected limit. -/
+instance preservesColimitsOfShape_forget_of_isConnected [IsConnected J] {B : C} :
+    PreservesColimitsOfShape J (forget B) :=
+  inferInstanceAs <| PreservesColimitsOfShape J (StructuredArrow.proj _ _)
+
+/-- The under category has any connected limit which the original category has. -/
+instance hasColimitsOfShape_of_isConnected {B : C} [IsConnected J] [HasColimitsOfShape J C] :
+    HasColimitsOfShape J (Under B) where
+  has_colimit F := hasColimit_of_created F (forget B)
+
+end Under
+
+instance {B : D} [IsConnected J] [HasColimitsOfShape J C] [PreservesColimitsOfShape J K] :
+    PreservesColimitsOfShape J (StructuredArrow.toUnder B K) where
+  preservesColimit {D} := by
+    have : PreservesColimit D (StructuredArrow.toUnder B K ⋙ Under.forget B) :=
+      inferInstanceAs <| PreservesColimit D (StructuredArrow.proj B K ⋙ K)
+    exact Limits.preservesColimit_of_reflects_of_preserves _ (Under.forget B)
+
+end CategoryTheory

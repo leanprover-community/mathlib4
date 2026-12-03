@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Covering.DensityTheorem
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Covering theorems for Lebesgue measure in one dimension
 
@@ -16,8 +19,7 @@ in `DensityTheorem.lean`. In this file, we expand the API for this theory in one
 by showing that intervals belong to the relevant Vitali family.
 -/
 
-@[expose] public section
-
+public section
 
 open Set MeasureTheory IsUnifLocDoublingMeasure Filter
 

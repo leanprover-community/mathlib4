@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.CategoryTheory.Monoidal.Preadditive
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Linear monoidal categories
 
@@ -15,8 +18,7 @@ A monoidal category is `MonoidalLinear R` if it is monoidal preadditive and
 tensor product of morphisms is `R`-linear in both factors.
 -/
 
-@[expose] public section
-
+public section
 
 namespace CategoryTheory
 
@@ -25,7 +27,7 @@ open CategoryTheory.Limits
 open CategoryTheory.MonoidalCategory
 
 variable (R : Type*) [Semiring R]
-variable (C : Type*) [Category C] [Preadditive C] [Linear R C]
+variable (C : Type*) [Category* C] [Preadditive C] [Linear R C]
 variable [MonoidalCategory C]
 
 /-- A category is `MonoidalLinear R` if tensoring is `R`-linear in both factors.
@@ -51,7 +53,7 @@ instance tensoringRight_linear (X : C) : ((tensoringRight C).obj X).Linear R whe
 
 /-- A faithful linear monoidal functor to a linear monoidal category
 ensures that the domain is linear monoidal. -/
-theorem MonoidalLinear.ofFaithful {D : Type*} [Category D] [Preadditive D] [Linear R D]
+theorem MonoidalLinear.ofFaithful {D : Type*} [Category* D] [Preadditive D] [Linear R D]
     [MonoidalCategory D] [MonoidalPreadditive D] (F : D ⥤ C) [F.Monoidal] [F.Faithful]
     [F.Linear R] : MonoidalLinear R D :=
   { whiskerLeft_smul := by
@@ -64,7 +66,5 @@ theorem MonoidalLinear.ofFaithful {D : Type*} [Category D] [Preadditive D] [Line
       apply F.map_injective
       rw [Functor.Monoidal.map_whiskerRight]
       simp }
-
-@[deprecated (since := "2025-10-17")] alias monoidalLinearOfFaithful := MonoidalLinear.ofFaithful
 
 end CategoryTheory

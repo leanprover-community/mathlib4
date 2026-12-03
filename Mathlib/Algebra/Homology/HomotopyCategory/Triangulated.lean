@@ -6,14 +6,11 @@ Authors: Joël Riou
 module
 
 public import Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated
-public import Mathlib.CategoryTheory.Triangulated.Triangulated
-public import Mathlib.CategoryTheory.ComposableArrows.Basic
 
-/-! The triangulated structure on the homotopy category of complexes
+/-! # The triangulated structure on the homotopy category of complexes
 
 In this file, we show that for any additive category `C`,
 the pretriangulated category `HomotopyCategory C (ComplexShape.up ℤ)` is triangulated.
-
 -/
 
 @[expose] public section
@@ -36,7 +33,7 @@ open HomComplex mappingCone
 /-- Given two composable morphisms `f : X₁ ⟶ X₂` and `g : X₂ ⟶ X₃` in the category
 of cochain complexes, this is the canonical triangle
 `mappingCone f ⟶ mappingCone (f ≫ g) ⟶ mappingCone g ⟶ (mappingCone f)⟦1⟧`. -/
-@[simps! mor₁ mor₂ mor₃ obj₁ obj₂ obj₃]
+@[implicit_reducible, simps! mor₁ mor₂ mor₃ obj₁ obj₂ obj₃]
 noncomputable def mappingConeCompTriangle : Triangle (CochainComplex C ℤ) :=
   Triangle.mk (map f (f ≫ g) (𝟙 X₁) g (by rw [id_comp]))
     (map (f ≫ g) g f (𝟙 X₃) (by rw [comp_id]))
@@ -47,6 +44,7 @@ of cochain complexes, this is the canonical triangle
 `mappingCone f ⟶ mappingCone (f ≫ g) ⟶ mappingCone g ⟶ (mappingCone f)⟦1⟧`
 in the homotopy category. It is a distinguished triangle,
 see `HomotopyCategory.mappingConeCompTriangleh_distinguished`. -/
+@[implicit_reducible]
 noncomputable def mappingConeCompTriangleh :
     Triangle (HomotopyCategory C (ComplexShape.up ℤ)) :=
   (HomotopyCategory.quotient _ _).mapTriangle.obj (mappingConeCompTriangle f g)
@@ -62,7 +60,7 @@ lemma mappingConeCompTriangle_mor₃_naturality {Y₁ Y₂ Y₃ : CochainComplex
   -- the following list of lemmas was obtained by doing simp? [ext_from_iff _ (n + 1) _ rfl]
   simp only [Int.reduceNeg, Fin.isValue, assoc, inr_f_desc_f, HomologicalComplex.comp_f,
     ext_from_iff _ (n + 1) _ rfl, inl_v_desc_f_assoc, Cochain.zero_cochain_comp_v, Cochain.ofHom_v,
-    inl_v_triangle_mor₃_f_assoc, triangle_obj₁, shiftFunctor_obj_X', shiftFunctor_obj_X,
+    inl_v_triangle_mor₃_f_assoc, triangle_obj₁, shiftFunctor_obj_X',
     shiftFunctorObjXIso, HomologicalComplex.XIsoOfEq_rfl, Iso.refl_inv, Preadditive.neg_comp,
     id_comp, Preadditive.comp_neg, inr_f_desc_f_assoc, inr_f_triangle_mor₃_f_assoc, zero_comp,
     comp_zero, and_self]
@@ -70,7 +68,7 @@ lemma mappingConeCompTriangle_mor₃_naturality {Y₁ Y₂ Y₃ : CochainComplex
 namespace MappingConeCompHomotopyEquiv
 
 /-- Given two composable morphisms `f` and `g` in the category of cochain complexes, this
-is the canonical morphism (which is an homotopy equivalence) from `mappingCone g` to
+is the canonical morphism (which is a homotopy equivalence) from `mappingCone g` to
 the mapping cone of the morphism `mappingCone f ⟶ mappingCone (f ≫ g)`. -/
 noncomputable def hom :
     mappingCone g ⟶ mappingCone (mappingConeCompTriangle f g).mor₁ :=
@@ -78,10 +76,10 @@ noncomputable def hom :
     (descCochain _ 0 (Cochain.ofHom (inr (f ≫ g))) (neg_add_cancel 1)) (by
       ext p _ rfl
       dsimp [mappingConeCompTriangle, map]
-      simp [ext_from_iff _ _ _ rfl, inl_v_d_assoc _ (p+1) p (p+2) (by cutsat) (by cutsat)])
+      simp [ext_from_iff _ _ _ rfl, inl_v_d_assoc _ (p + 1) p (p + 2) (by lia) (by lia)])
 
 /-- Given two composable morphisms `f` and `g` in the category of cochain complexes, this
-is the canonical morphism (which is an homotopy equivalence) from the mapping cone of
+is the canonical morphism (which is a homotopy equivalence) from the mapping cone of
 the morphism `mappingCone f ⟶ mappingCone (f ≫ g)` to `mappingCone g`. -/
 noncomputable def inv : mappingCone (mappingConeCompTriangle f g).mor₁ ⟶ mappingCone g :=
   desc _ ((snd f).comp (inl g) (zero_add (-1)))
@@ -89,7 +87,8 @@ noncomputable def inv : mappingCone (mappingConeCompTriangle f g).mor₁ ⟶ map
       ext p
       rw [ext_from_iff _ (p + 1) _ rfl, ext_to_iff _ _ (p + 1) rfl]
       simp [map, δ_zero_cochain_comp,
-        Cochain.comp_v _ _ (add_neg_cancel 1) p (p+1) p (by cutsat) (by cutsat)])
+        Cochain.comp_v _ _ (add_neg_cancel 1) p (p + 1) p (by lia) (by lia)])
+
 @[reassoc (attr := simp)]
 lemma hom_inv_id : hom f g ≫ inv f g = 𝟙 _ := by
   ext n
@@ -100,7 +99,7 @@ this is the `homotopyInvHomId` field of the homotopy equivalence
 `mappingConeCompHomotopyEquiv f g` between `mappingCone g` and the mapping cone of
 the morphism `mappingCone f ⟶ mappingCone (f ≫ g)`. -/
 noncomputable def homotopyInvHomId : Homotopy (inv f g ≫ hom f g) (𝟙 _) :=
-  (Cochain.equivHomotopy _ _).symm ⟨-((snd _).comp ((fst (f ≫ g)).1.comp
+  (Cochain.equivHomotopy _ _).symm ⟨-((snd _).comp ((fst (f ≫ g)).val.comp
     ((inl f).comp (inl _) (by decide)) (show 1 + (-2) = -1 by decide)) (zero_add (-1))), by
       rw [δ_neg, δ_zero_cochain_comp _ _ _ (neg_add_cancel 1),
         Int.negOnePow_neg, Int.negOnePow_one, Units.neg_smul, one_smul,
@@ -113,14 +112,14 @@ noncomputable def homotopyInvHomId : Homotopy (inv f g ≫ hom f g) (𝟙 _) :=
         Cochain.neg_comp, neg_neg]
       ext n
       rw [ext_from_iff _ (n + 1) n rfl, ext_from_iff _ (n + 1) n rfl,
-        ext_from_iff _ (n + 2) (n + 1) (by cutsat)]
+        ext_from_iff _ (n + 2) (n + 1) (by lia)]
       dsimp [hom, inv]
       simp [ext_to_iff _ n (n + 1) rfl, map, Cochain.comp_v _ _
-          (add_neg_cancel 1) n (n + 1) n (by cutsat) (by cutsat),
+          (add_neg_cancel 1) n (n + 1) n (by lia) (by lia),
         Cochain.comp_v _ _ (show 1 + -2 = -1 by decide) (n + 1) (n + 2) n
-          (by cutsat) (by cutsat),
+          (by lia) (by lia),
         Cochain.comp_v _ _ (show (-1) + -1 = -2 by decide) (n + 2) (n + 1) n
-          (by cutsat) (by cutsat)]⟩
+          (by lia) (by lia)]⟩
 
 end MappingConeCompHomotopyEquiv
 
@@ -153,7 +152,7 @@ lemma mappingConeCompHomotopyEquiv_comm₂ :
       (triangle (mappingConeCompTriangle f g).mor₁).mor₃ =
       (mappingConeCompTriangle f g).mor₃ := by
   ext n
-  simp [map, mappingConeCompHomotopyEquiv, MappingConeCompHomotopyEquiv.hom,
+  simp [mappingConeCompHomotopyEquiv, MappingConeCompHomotopyEquiv.hom,
     lift_f _ _ _ _ _ (n + 1) rfl, ext_from_iff _ (n + 1) _ rfl]
 
 @[reassoc (attr := simp)]

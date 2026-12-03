@@ -8,24 +8,24 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialObject.Basic
 public import Mathlib.CategoryTheory.Idempotents.FunctorCategories
 
-/-!
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
+/-!
 # Idempotent completeness of categories of simplicial objects
 
 In this file, we provide an instance expressing that `SimplicialObject C`
 and `CosimplicialObject C` are idempotent complete categories when the
 category `C` is.
-
 -/
 
-@[expose] public section
-
+public section
 
 namespace CategoryTheory
 
 namespace Idempotents
 
-variable {C : Type*} [Category C] [IsIdempotentComplete C]
+variable {C : Type*} [Category* C] [IsIdempotentComplete C]
 
 instance : IsIdempotentComplete (SimplicialObject C) :=
   Idempotents.functor_category_isIdempotentComplete _ _

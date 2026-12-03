@@ -5,10 +5,12 @@ Authors: Simon Hudon
 -/
 module
 
-public import Mathlib.Data.Option.Defs
-public import Mathlib.Control.Functor
 public import Batteries.Data.List.Basic
 public import Mathlib.Control.Basic
+public import Mathlib.Control.Functor
+public import Mathlib.Data.Option.Defs
+
+import Mathlib.Tactic.Attr.Register
 
 /-!
 # Traversable type class
@@ -34,6 +36,7 @@ For more on how to use traversable, consider the Haskell tutorial:
 <https://en.wikibooks.org/wiki/Haskell/Traversable>
 
 ## Main definitions
+
 * `Traversable` type class - exposes the `traverse` function
 * `sequence` - based on `traverse`,
   turns a collection of effects into an effect returning a collection
@@ -117,10 +120,7 @@ theorem coe_inj ⦃η η' : ApplicativeTransformation F G⦄ (h : (η : ∀ α, 
 
 @[ext]
 theorem ext ⦃η η' : ApplicativeTransformation F G⦄ (h : ∀ (α : Type u) (x : F α), η x = η' x) :
-    η = η' := by
-  apply coe_inj
-  ext1 α
-  exact funext (h α)
+    η = η' := coe_inj (by grind)
 
 section Preserves
 

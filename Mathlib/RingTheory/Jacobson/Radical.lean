@@ -5,10 +5,11 @@ Authors: Junyan Xu
 -/
 module
 
-public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.RingTheory.Finiteness.Basic
 public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
+
+import Mathlib.LinearAlgebra.Quotient.Basic
 
 /-!
 # Jacobson radical of modules and rings
@@ -22,7 +23,8 @@ intersection of all maximal submodules of `M`.
 an `R`-module, which is equal to the intersection of all maximal left ideals of `R`. It turns out
 it is in fact a two-sided ideal, and equals the intersection of all maximal right ideals of `R`.
 
-## Reference
+## References
+
 * [F. Lorenz, *Algebra: Volume II: Fields with Structure, Algebras and Advanced Topics*][Lorenz2008]
 -/
 
@@ -37,7 +39,7 @@ open Submodule
 variable (R R₂ M M₂ : Type*) [Ring R] [Ring R₂]
 variable [AddCommGroup M] [Module R M] [AddCommGroup M₂] [Module R₂ M₂]
 variable {τ₁₂ : R →+* R₂} [RingHomSurjective τ₁₂]
-variable {F : Type*} [FunLike F M M₂] [SemilinearMapClass F τ₁₂ M M₂] (f : F)
+variable (f : M →ₛₗ[τ₁₂] M₂)
 
 /-- The Jacobson radical of an `R`-module `M` is the infimum of all maximal submodules in `M`. -/
 def jacobson : Submodule R M :=
@@ -48,18 +50,17 @@ variable {R R₂ M M₂}
 theorem le_comap_jacobson : jacobson R M ≤ comap f (jacobson R₂ M₂) := by
   conv_rhs => rw [jacobson, sInf_eq_iInf', comap_iInf]
   refine le_iInf_iff.mpr fun S m hm ↦ ?_
-  obtain h | h := isCoatom_comap_or_eq_top f S.2
+  obtain h | h := isCoatom_comap_or_eq_top f S.property
   · exact mem_sInf.mp hm _ h
   · simpa only [h] using mem_top
 
 theorem map_jacobson_le : map f (jacobson R M) ≤ jacobson R₂ M₂ :=
   map_le_iff_le_comap.mpr (le_comap_jacobson f)
 
-include τ₁₂ in
 theorem jacobson_eq_bot_of_injective (inj : Function.Injective f) (h : jacobson R₂ M₂ = ⊥) :
     jacobson R M = ⊥ :=
   le_bot_iff.mp <| (le_comap_jacobson f).trans <| by
-    simp_rw [h, comap_bot, ((LinearMapClass.ker_eq_bot _).mpr inj).le]
+    simp_rw [h, comap_bot, (LinearMap.ker_eq_bot.mpr inj).le]
 
 variable {f}
 
@@ -69,7 +70,7 @@ theorem map_jacobson_of_ker_le (surj : Function.Surjective f)
   le_antisymm (map_jacobson_le f) <| by
     rw [jacobson, sInf_eq_iInf'] at le
     conv_rhs => rw [jacobson, sInf_eq_iInf', map_iInf_of_ker_le surj le]
-    exact le_iInf fun m ↦ sInf_le (isCoatom_map_of_ker_le surj (le_iInf_iff.mp le m) m.2)
+    exact le_iInf fun m ↦ sInf_le (isCoatom_map_of_ker_le surj (le_iInf_iff.mp le m) m.property)
 
 theorem comap_jacobson_of_ker_le (surj : Function.Surjective f)
     (le : LinearMap.ker f ≤ jacobson R M) :
@@ -78,11 +79,11 @@ theorem comap_jacobson_of_ker_le (surj : Function.Surjective f)
 
 theorem map_jacobson_of_bijective (hf : Function.Bijective f) :
     map f (jacobson R M) = jacobson R₂ M₂ :=
-  map_jacobson_of_ker_le hf.2 <| by simp_rw [(LinearMapClass.ker_eq_bot _).mpr hf.1, bot_le]
+  map_jacobson_of_ker_le hf.2 <| by simp_rw [LinearMap.ker_eq_bot.mpr hf.1, bot_le]
 
 theorem comap_jacobson_of_bijective (hf : Function.Bijective f) :
     comap f (jacobson R₂ M₂) = jacobson R M :=
-  comap_jacobson_of_ker_le hf.2 <| by simp_rw [(LinearMapClass.ker_eq_bot _).mpr hf.1, bot_le]
+  comap_jacobson_of_ker_le hf.2 <| by simp_rw [LinearMap.ker_eq_bot.mpr hf.1, bot_le]
 
 theorem jacobson_quotient_of_le {N : Submodule R M} (le : N ≤ jacobson R M) :
     jacobson R (M ⧸ N) = map N.mkQ (jacobson R M) :=
@@ -100,7 +101,7 @@ theorem jacobson_quotient_jacobson : jacobson R (M ⧸ jacobson R M) = ⊥ := by
 
 theorem jacobson_lt_top [Nontrivial M] [IsCoatomic (Submodule R M)] : jacobson R M < ⊤ := by
   obtain ⟨m, hm, -⟩ := (eq_top_or_exists_le_coatom (⊥ : Submodule R M)).resolve_left bot_ne_top
-  exact (sInf_le <| Set.mem_setOf.mpr hm).trans_lt hm.1.lt_top
+  exact (sInf_le <| Set.mem_ofPred.mpr hm).trans_lt hm.1.lt_top
 
 example [Nontrivial M] [Module.Finite R M] : jacobson R M < ⊤ := jacobson_lt_top R M
 
@@ -109,7 +110,7 @@ variable {ι} (M : ι → Type*) [∀ i, AddCommGroup (M i)] [∀ i, Module R (M
 theorem jacobson_pi_le : jacobson R (Π i, M i) ≤ Submodule.pi Set.univ (jacobson R <| M ·) := by
   simp_rw [← iInf_comap_proj, jacobson, sInf_eq_iInf', comap_iInf, le_iInf_iff]
   intro i m
-  exact iInf_le_of_le ⟨_, (isCoatom_comap_iff <| LinearMap.proj_surjective i).mpr m.2⟩ le_rfl
+  exact iInf_le_of_le ⟨_, (isCoatom_comap_iff <| LinearMap.proj_surjective i).mpr m.property⟩ le_rfl
 
 /-- A product of modules with trivial Jacobson radical (e.g. simple modules) also has trivial
 Jacobson radical. -/
@@ -126,7 +127,6 @@ variable (M : Type*) [AddCommGroup M] [Module R M]
 namespace Ring
 
 /-- The Jacobson radical of a ring `R` is the Jacobson radical of `R` as an `R`-module. -/
--- TODO: replace all `Ideal.jacobson ⊥` by this.
 abbrev jacobson : Ideal R := Module.jacobson R R
 
 theorem jacobson_eq_sInf_isMaximal : jacobson R = sInf {I : Ideal R | I.IsMaximal} := by
@@ -136,6 +136,10 @@ instance : (jacobson R).IsTwoSided :=
   ⟨fun b ha ↦ Module.le_comap_jacobson (f := LinearMap.toSpanSingleton R R b) ha⟩
 
 variable {R R₂}
+
+lemma jacobson_le_of_isMaximal (m : Ideal R) [m.IsMaximal] : jacobson R ≤ m := by
+  rw [Ring.jacobson_eq_sInf_isMaximal]
+  exact sInf_le ‹_›
 
 theorem le_comap_jacobson : jacobson R ≤ Ideal.comap f (jacobson R₂) :=
   Module.le_comap_jacobson f.toSemilinearMap

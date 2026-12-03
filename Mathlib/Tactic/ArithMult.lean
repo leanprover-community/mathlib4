@@ -5,14 +5,15 @@ Authors: Arend Mellendijk
 -/
 module
 
-public meta import Mathlib.Tactic.Basic
-public meta import Mathlib.Tactic.ArithMult.Init
+public import Mathlib.Tactic.ArithMult.Init
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Multiplicativity
 
-We define the arith_mult tactic using aesop
-
+We define the `arith_mult` tactic using aesop
 -/
 
 public meta section
@@ -35,7 +36,7 @@ macro (name := arith_mult) "arith_mult" c:Aesop.tactic_clause* : tactic =>
       applyHypsTransparency := .default,
       introsTransparency? := some .reducible,
       enableSimp := false } )
-  (rule_sets := [$(Lean.mkIdent `IsMultiplicative):ident])})
+      (rule_sets := [$(Lean.mkIdent `IsMultiplicative):ident]) })
 
 /--
 `arith_mult` solves goals of the form `IsMultiplicative f` for `f : ArithmeticFunction R`

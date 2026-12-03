@@ -12,7 +12,7 @@ public import Mathlib.Order.Filter.AtTopBot.Ring
 # Convergence to ±infinity in linear ordered (semi)fields
 -/
 
-@[expose] public section
+public section
 
 namespace Filter
 
@@ -107,7 +107,6 @@ theorem map_div_atTop_eq (k : α) (hk : 0 < k) : map (fun a => a / k) atTop = at
     fun b _ => (by rw [mul_div_assoc, mul_div_cancel₀]; exact ne_of_gt hk)
 
 end LinearOrderedSemifield
-
 
 section LinearOrderedField
 

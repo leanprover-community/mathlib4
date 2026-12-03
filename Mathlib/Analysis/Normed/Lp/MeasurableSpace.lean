@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Measurable space structure on `WithLp`
 
@@ -26,10 +29,10 @@ namespace WithLp
 instance measurableSpace : MeasurableSpace (WithLp p X) :=
   MeasurableSpace.comap ofLp inferInstance
 
-@[fun_prop, measurability]
+@[fun_prop]
 lemma measurable_ofLp : Measurable (@ofLp p X) := comap_measurable _
 
-@[fun_prop, measurability]
+@[fun_prop]
 lemma measurable_toLp : Measurable (@toLp p X) := fun s hs ↦ by
   obtain ⟨t, ht, rfl⟩ := hs
   simpa [Set.preimage_preimage]

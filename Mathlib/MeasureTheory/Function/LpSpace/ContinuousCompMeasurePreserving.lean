@@ -6,7 +6,11 @@ Authors: Yury Kudryashov
 module
 
 public import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
-public import Mathlib.MeasureTheory.Measure.ContinuousPreimage
+
+import Mathlib.MeasureTheory.Measure.ContinuousPreimage
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Continuity of `MeasureTheory.Lp.compMeasurePreserving`
@@ -23,7 +27,7 @@ defined on `MeasureTheory.Lp E p ν × {f : C(X, Y) // MeasurePreserving f μ ν
 Finally, we provide dot notation convenience lemmas.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set MeasureTheory
 open scoped ENNReal Topology symmDiff
@@ -31,7 +35,7 @@ open scoped ENNReal Topology symmDiff
 variable {X Y : Type*}
   [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] [R1Space X]
   [TopologicalSpace Y] [MeasurableSpace Y] [BorelSpace Y] [R1Space Y]
-  {μ : Measure X} {ν : Measure Y} [μ.InnerRegularCompactLTTop] [G : IsLocallyFiniteMeasure ν]
+  {μ : Measure X} {ν : Measure Y} [μ.InnerRegularCompactLTTop] [IsLocallyFiniteMeasure ν]
 
 namespace MeasureTheory
 namespace Lp
@@ -49,19 +53,21 @@ and a measure-preserving continuous function `f : C(X, Y)`
 is continuous in both variables. -/
 theorem compMeasurePreserving_continuous (hp : p ≠ ∞) :
     Continuous fun gf : Lp E p ν × {f : C(X, Y) // MeasurePreserving f μ ν} ↦
-      compMeasurePreserving gf.2.1 gf.2.2 gf.1 := by
-  have hp₀ : p ≠ 0 := (one_pos.trans_le Fact.out).ne'
+      compMeasurePreserving gf.2.val gf.2.property gf.1 := by
   refine continuous_prod_of_dense_continuous_lipschitzWith _ 1
-    (MeasureTheory.Lp.simpleFunc.dense hp) ?_ fun f ↦ (isometry_compMeasurePreserving f.2).lipschitz
+    (MeasureTheory.Lp.simpleFunc.dense hp) ?_ fun f ↦
+      (isometry_compMeasurePreserving f.property).lipschitzWith
   intro f hf
   lift f to Lp.simpleFunc E p ν using hf
-  induction f using Lp.simpleFunc.induction hp₀ hp with
+  induction f using Lp.simpleFunc.induction hp with
   | add hfp hgp _ ihf ihg => exact ihf.add ihg
   | @indicatorConst c s hs hνs =>
     dsimp only [Lp.simpleFunc.coe_indicatorConst, Lp.indicatorConstLp_compMeasurePreserving]
-    refine continuous_indicatorConstLp_set hp fun f ↦ ?_
-    apply tendsto_measure_symmDiff_preimage_nhds_zero continuousAt_subtype_val _ f.2
-      hs.nullMeasurableSet (by simp only [hp, false_or] at hνs; exact hνs)
+    refine continuous_indicatorConstLp_set (hμs := fun f ↦ ?_) hp fun f ↦ ?_
+    · rw [f.property.measure_preimage hs.nullMeasurableSet]
+      exact hνs.ne
+    apply tendsto_measure_symmDiff_preimage_nhds_zero continuousAt_subtypeVal _ f.property
+      hs.nullMeasurableSet hνs.ne
     exact .of_forall Subtype.property
 
 end Lp
@@ -80,7 +86,7 @@ theorem Filter.Tendsto.compMeasurePreservingLp {α : Type*} {l : Filter α}
   replace hg : Tendsto (fun a ↦ ⟨g a, hgm a⟩ : α → {g : C(X, Y) // MeasurePreserving g μ ν})
       l (𝓝 ⟨g₀, hgm₀⟩) :=
     tendsto_subtype_rng.2 hg
-  convert this.comp (hf.prodMk_nhds hg)
+  convert! this.comp (hf.prodMk_nhds hg)
 
 variable {Z : Type*} [TopologicalSpace Z] {f : Z → Lp E p ν} {g : Z → C(X, Y)} {s : Set Z} {z : Z}
 

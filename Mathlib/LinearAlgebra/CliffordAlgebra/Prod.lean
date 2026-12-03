@@ -6,8 +6,8 @@ Authors: Eric Wieser
 module
 
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Grading
-public import Mathlib.LinearAlgebra.TensorProduct.Graded.Internal
 public import Mathlib.LinearAlgebra.QuadraticForm.Prod
+public import Mathlib.LinearAlgebra.TensorProduct.Graded.Internal
 
 /-!
 # Clifford algebras of a direct sum of two vector spaces
@@ -15,7 +15,7 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Prod
 We show that the Clifford algebra of a direct sum is the graded tensor product of the Clifford
 algebras, as `CliffordAlgebra.equivProd`.
 
-## Main definitions:
+## Main definitions
 
 * `CliffordAlgebra.equivProd : CliffordAlgebra (Q₁.prod Q₂) ≃ₐ[R] (evenOdd Q₁ ᵍ⊗[R] evenOdd Q₂)`
 
@@ -23,7 +23,6 @@ algebras, as `CliffordAlgebra.equivProd`.
 
 Introduce morphisms and equivalences of graded algebras, and upgrade `CliffordAlgebra.equivProd`
 to a graded algebra equivalence.
-
 -/
 
 @[expose] public section
@@ -38,7 +37,6 @@ variable (Q₁ : QuadraticForm R M₁) (Q₂ : QuadraticForm R M₂) (Qₙ : Qua
 open scoped TensorProduct
 
 namespace CliffordAlgebra
-
 
 section map_mul_map
 
@@ -155,9 +153,9 @@ lemma toProd_one_tmul_ι (m₂ : M₂) : toProd Q₁ Q₂ (1 ᵍ⊗ₜ ι _ m₂
 lemma toProd_comp_ofProd : (toProd Q₁ Q₂).comp (ofProd Q₁ Q₂) = AlgHom.id _ _ := by
   ext m <;> dsimp
   · rw [ofProd_ι_mk, map_add, toProd_one_tmul_ι, toProd_ι_tmul_one, Prod.mk_zero_zero,
-      LinearMap.map_zero, add_zero]
+      map_zero, add_zero]
   · rw [ofProd_ι_mk, map_add, toProd_one_tmul_ι, toProd_ι_tmul_one, Prod.mk_zero_zero,
-      LinearMap.map_zero, zero_add]
+      map_zero, zero_add]
 
 lemma ofProd_comp_toProd : (ofProd Q₁ Q₂).comp (toProd Q₁ Q₂) = AlgHom.id _ _ := by
   ext <;> simp

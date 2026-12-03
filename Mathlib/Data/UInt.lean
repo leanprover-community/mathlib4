@@ -5,16 +5,15 @@ Authors: Mario Carneiro
 -/
 module
 
-public import Mathlib.Init
-public import Mathlib.Algebra.Ring.InjSurj
-public import Mathlib.Data.ZMod.Defs
 public import Mathlib.Data.BitVec
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Adds Mathlib specific instances to the `UIntX` data types.
 
-The `CommRing` instances (and the `NatCast` and `IntCast` instances from which they is built) are
+The `CommRing` instances (and the `NatCast` and `IntCast` instances from which they are built) are
 scoped in the `UIntX.CommRing` namespace, rather than available globally. As a result, the `ring`
 tactic will not work on `UIntX` types without `open scoped UIntX.Ring`.
 
@@ -28,6 +27,7 @@ cautious here.
 
 @[expose] public section
 
+set_option linter.style.emptyLine false in
 -- these theorems are fragile, so do them first
 set_option hygiene false in
 run_cmd
@@ -72,6 +72,7 @@ run_cmd
     end $typeName
   ))
 
+set_option linter.style.emptyLine false in
 -- Note that these construct no new data, so cannot form diamonds with core.
 set_option hygiene false in
 run_cmd

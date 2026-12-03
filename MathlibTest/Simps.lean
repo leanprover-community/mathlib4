@@ -1,24 +1,26 @@
-import Mathlib.Algebra.Group.Defs
-import Mathlib.Tactic.Simps.Basic
-import Mathlib.Lean.Exception
-import Mathlib.Logic.Equiv.Defs
-import Mathlib.Data.Prod.Basic
-import Mathlib.Tactic.Common
+module
+
+public meta import Mathlib.Lean.Exception
+public import Mathlib.Algebra.Group.Defs
+public import Mathlib.Algebra.Notation.Defs
+public import Mathlib.Data.Prod.Basic
+public import Mathlib.Logic.Equiv.Defs
+public import Mathlib.Tactic.Common
+public import Mathlib.Tactic.Simps
+
+@[expose] public section
 
 -- set_option trace.simps.debug true
 -- set_option trace.simps.verbose true
 -- set_option pp.universes true
 set_option autoImplicit true
--- A few times, fields in this file are manually aligned. While there is some consensus this
--- is not desired, it's not important enough to change right now.
-set_option linter.style.commandStart false
+set_option backward.defeqAttrib.useBackward true
 
 open Lean Meta Elab Term Command Simps
 
 /-- Tests whether `declName` has the `@[simp]` attribute in `env`. -/
-def hasSimpAttribute (env : Environment) (declName : Name) : Bool :=
+meta def hasSimpAttribute (env : Environment) (declName : Name) : Bool :=
   simpExtension.getState env |>.lemmaNames.contains <| .decl declName
-
 
 structure Foo1 : Type where
   Projone : Nat
@@ -32,7 +34,7 @@ initialize_simps_projections Foo1 (Projone → toNat, two → toBool, three → 
 
 run_cmd liftTermElabM do
   let env ← getEnv
-  let state := ((Simps.structureExt.getState env).find? `Foo1).get!
+  let state := (Simps.structureExt.find? env `Foo1).get!
   guard <| state.1 == []
   guard <| state.2.map (·.1) == #[`toNat, `toBool, `coe, `four, `five]
   liftMetaM <| guard (← isDefEq (state.2[0]!.2) (← elabTerm (← `(Foo1.Projone)) none))
@@ -49,7 +51,6 @@ def Foo2.Simps.elim (α : Type _) : Foo2 α → α × α := fun x ↦ (x.elim.1,
 
 initialize_simps_projections Foo2
 
-
 /--
 trace: [simps.verbose] The projections for this structure have already been initialized by a previous invocation of `initialize_simps_projections` or `@[simps]`.
     Generated projections for Foo2:
@@ -58,12 +59,11 @@ trace: [simps.verbose] The projections for this structure have already been init
 #guard_msgs in
 initialize_simps_projections Foo2
 
-
 @[simps]
 def Foo2.foo2 : Foo2 Nat := ⟨(0, 0)⟩
 
 -- run_cmd do
---   logInfo m!"{Simps.structureExt.getState (← getEnv) |>.find? `Foo2 |>.get!}"
+--   logInfo m!"{Simps.structureExt.find? (← getEnv) `Foo2 |>.get!}"
 
 structure Left (α : Type _) extends Foo2 α where
   moreData1 : Nat
@@ -78,7 +78,7 @@ initialize_simps_projections Right (elim → newProjection, -otherData, +toFoo2)
 
 run_cmd liftTermElabM do
   let env ← getEnv
-  let state := ((Simps.structureExt.getState env).find? `Right).get!
+  let state := (Simps.structureExt.find? env `Right).get!
   -- logInfo m!"{state}"
   guard <| state.1 == [`u, `v]
   guard <| state.2.map (·.1) == #[`toFoo2, `otherData, `newProjection]
@@ -86,9 +86,9 @@ run_cmd liftTermElabM do
   guard <| state.2.map (·.4) == #[true, false, true]
   guard <| state.2.map (·.5) == #[false, false, false]
 
-structure Top (α β : Type _) extends Left α, Right α β
+structure Top' (α β : Type _) extends Left α, Right α β
 
-initialize_simps_projections Top
+initialize_simps_projections Top'
 
 structure NewTop (α β : Type _) extends Right α β, Left α
 
@@ -103,7 +103,6 @@ class Something (α : Type _) where
 
 instance {α : Type _} [Something α] : Add α :=
   ⟨fun x y ↦ Something.op x y y⟩
-
 
 initialize_simps_projections Something
 
@@ -333,7 +332,6 @@ run_cmd liftTermElabM do
   guard <| env.find? `let3_snd |>.isSome
   guard <| env.find? `let4_snd |>.isSome
 
-
 namespace specify
 -- todo: error when naming arguments
 @[simps fst] def specify1 : ℕ × ℕ × ℕ := (1, 2, 3)
@@ -357,29 +355,43 @@ run_cmd liftTermElabM do
     #[`specify.specify4_snd_snd, `specify.specify4_snd]
   guard <| simpsAttr.getParam? env `specify.specify5 ==
     #[`specify.specify5_fst, `specify.specify5_snd]
-  _ ← successIfFail <| simpsTac .missing `specify.specify1 {} [("fst_fst", .missing)]
---     "Invalid simp lemma specify.specify1_fst_fst.
--- Projection fst doesn't exist, because target is not a structure."
-  _ ← successIfFail <| simpsTac .missing `specify.specify1 {} [("foo_fst", .missing)]
---     "Invalid simp lemma specify.specify1_foo_fst. Structure prod does not have projection foo.
--- The known projections are:
---   [fst, snd]
--- You can also see this information by running
---   `initialize_simps_projections? prod`.
--- Note: these projection names might not correspond to the projection names of the structure."
-  _ ← successIfFail <| simpsTac .missing `specify.specify1 {} [("snd_bar", .missing)]
---     "Invalid simp lemma specify.specify1_snd_bar. Structure prod does not have projection bar.
--- The known projections are:
---   [fst, snd]
--- You can also see this information by running
---   `initialize_simps_projections? prod`.
--- Note: these projection names might not correspond to the projection names of the structure."
-  _ ← successIfFail <| simpsTac .missing `specify.specify5 { rhsMd := .default, simpRhs := true }
-    [("snd_snd", .missing)]
---     "Invalid simp lemma specify.specify5_snd_snd.
--- The given definition is not a constructor application:
---   Classical.choice specify.specify5._proof_1"
 
+/--
+error: Invalid simp lemma failure1_fst_bar.
+Projection bar doesn't exist, because target Nat is not a structure.
+-/
+#guard_msgs in
+@[simps fst_bar] def failure1 : ℕ × ℕ × ℕ := (1, 2, 3)
+
+/--
+error: Invalid simp lemma failure2_foo_fst. Structure Prod does not have projection foo.
+The known projections are:
+  [fst, snd]
+You can also see this information by running
+  `initialize_simps_projections? Prod`.
+Note: these projection names might be customly defined for `simps`, and could differ from the projection names of the structure.
+-/
+#guard_msgs in
+@[simps foo_fst] def failure2 : ℕ × ℕ × ℕ := (1, 2, 3)
+
+/--
+error: Invalid simp lemma failure3_snd_bar. Structure Prod does not have projection bar.
+The known projections are:
+  [fst, snd]
+You can also see this information by running
+  `initialize_simps_projections? Prod`.
+Note: these projection names might be customly defined for `simps`, and could differ from the projection names of the structure.
+-/
+#guard_msgs in
+@[simps snd_bar] def failure3 : ℕ × ℕ × ℕ := (1, 2, 3)
+
+/--
+error: Invalid simp lemma specify5_snd_snd.
+The given definition is not a constructor application:
+  Classical.choice specify.specify5._proof_1
+-/
+#guard_msgs in
+@[simps! snd_snd] noncomputable def specify5 : ℕ × ℕ × ℕ := (1, Classical.choice ⟨(2, 3)⟩)
 
 /- We also eta-reduce if we explicitly specify the projection. -/
 attribute [simps extra] test
@@ -393,7 +405,6 @@ example {α} {b : Bool} {x} (h : (⟨3, 5⟩ : MyProd _ _) = x) : (@test α).ext
   f.invFun ∘ g.invFun,
   (by intro x; simp [Equiv'.left_inv _ _]),
   (by intro x; simp [Equiv'.right_inv _ _])⟩
-
 
 example {α β γ : Type} (f : α ≃ β) (g : β ≃ γ) (x : α) {z : γ} (h : g.toFun (f.toFun x) = z) :
   (f.trans g).toFun x = z := by
@@ -409,7 +420,6 @@ example (n : ℕ) : myNatEquiv.toFun (myNatEquiv.toFun <| myNatEquiv.invFun n) =
 
 @[simps +simpRhs] def succeed_without_simplification_possible : ℕ ≃ ℕ :=
   ⟨fun n ↦ n, fun n ↦ n, by intro n; rfl, by intro n; rfl⟩
-
 
 /- test that we don't recursively take projections of `prod` and `PProd` -/
 @[simps] def pprodEquivProd2 : PProd ℕ ℕ ≃ ℕ × ℕ :=
@@ -490,7 +500,12 @@ structure Prefunctor (C : Type u) [CategoryStruct C] (D : Type v) [CategoryStruc
   /-- The action of a (pre)functor on edges/arrows/morphisms. -/
   map : ∀ {X Y : C}, (X ⟶ Y) → (obj X ⟶ obj Y)
 
-@[simps]
+/--
+trace: [simps] Adding `IdentityPreunctor_obj` :
+      ∀ (x : Type u), IdentityPreunctor.obj x = 5
+-/
+#guard_msgs in
+@[simps?]
 def IdentityPreunctor : Prefunctor (Type u) Nat where
   obj _ := 5
   map _ := ⟨⟨rfl⟩⟩
@@ -589,7 +604,7 @@ end BSemigroup
 class ExtendingStuff (G : Type u) extends Mul G, Zero G, Neg G, HasSubset G where
   new_axiom : ∀ x : G, x * - 0 ⊆ - x
 
-@[simps!] def bar : ExtendingStuff ℕ :=
+@[simps!, instance_reducible] def bar : ExtendingStuff ℕ :=
   { neg := Nat.succ
     Subset := fun _ _ ↦ True
     new_axiom := fun _ ↦ trivial }
@@ -602,7 +617,7 @@ end
 class new_ExtendingStuff (G : Type u) extends Mul G, Zero G, Neg G, HasSubset G where
   new_axiom : ∀ x : G, x * - 0 ⊆ - x
 
-@[simps!] def new_bar : new_ExtendingStuff ℕ :=
+@[simps!, instance_reducible] def new_bar : new_ExtendingStuff ℕ :=
   { neg := Nat.succ
     Subset := fun _ _ ↦ True
     new_axiom := fun _ ↦ trivial }
@@ -611,7 +626,6 @@ section
 attribute [local instance] new_bar
 example (x : ℕ) : x * - 0 ⊆ - x := by simp
 end
-
 
 end coercing
 
@@ -836,6 +850,76 @@ example {α β γ δ : Type _} (x : α) (e₁ : α ≃ β) (e₂ : γ ≃ δ) (z
 
 end PrefixProjectionNames
 
+namespace DsimpLhs
+
+structure Functor where
+  obj : Type → Type
+  map {X Y : Type} (f : X → Y) : obj X → obj Y
+
+structure NatIso (F G : Functor) where
+  app (X : Type) : Equiv (F.obj X) (G.obj X)
+  naturality {X Y : Type} (f : X → Y) : G.map f ∘ app X = app Y ∘ F.map f
+
+def NatIso.refl (F : Functor) : NatIso F F where
+  app X := Equiv.refl _
+  naturality := by simp
+
+abbrev Functor.const (X : Type) : Functor where
+  obj _ := X
+  map _ := id
+
+abbrev Functor.id : Functor where
+  obj X := X
+  map f := f
+
+abbrev Functor.comp (F G : Functor) : Functor where
+  obj X := G.obj (F.obj X)
+  map f := G.map (F.map f)
+
+@[simps!]
+def iso (X : Type) : NatIso (Functor.id.comp (.const X)) (.const X) := NatIso.refl _
+
+set_option pp.explicit true in
+/-- info: DsimpLhs.iso_app_apply (X X✝ : Type) (a : (Functor.id.comp (Functor.const X)).obj X✝) :
+  @Eq ((Functor.id.comp (Functor.const X)).obj X✝)
+    (@DFunLike.coe (Equiv ((Functor.id.comp (Functor.const X)).obj X✝) ((Functor.id.comp (Functor.const X)).obj X✝))
+      ((Functor.id.comp (Functor.const X)).obj X✝) (fun x => (Functor.id.comp (Functor.const X)).obj X✝)
+      (@EquivLike.toFunLike
+        (Equiv ((Functor.id.comp (Functor.const X)).obj X✝) ((Functor.id.comp (Functor.const X)).obj X✝))
+        ((Functor.id.comp (Functor.const X)).obj X✝) ((Functor.id.comp (Functor.const X)).obj X✝)
+        (@Equiv.instEquivLike ((Functor.id.comp (Functor.const X)).obj X✝)
+          ((Functor.id.comp (Functor.const X)).obj X✝)))
+      (@NatIso.app (Functor.id.comp (Functor.const X)) (Functor.const X) (iso X) X✝) a)
+    a -/
+#guard_msgs in
+#check iso_app_apply
+
+@[simps! +dsimpLhs]
+def iso' (X : Type) : NatIso (Functor.id.comp (.const X)) (.const X) := NatIso.refl _
+
+set_option pp.explicit true in
+/-- info: DsimpLhs.iso'_app_apply (X X✝ : Type) (a : (Functor.id.comp (Functor.const X)).obj X✝) :
+  @Eq ((Functor.id.comp (Functor.const X)).obj X✝)
+    (@DFunLike.coe (Equiv X X) X (fun x => X)
+      (@EquivLike.toFunLike
+        (Equiv ((Functor.id.comp (Functor.const X)).obj X✝) ((Functor.id.comp (Functor.const X)).obj X✝))
+        ((Functor.id.comp (Functor.const X)).obj X✝) ((Functor.id.comp (Functor.const X)).obj X✝)
+        (@Equiv.instEquivLike ((Functor.id.comp (Functor.const X)).obj X✝)
+          ((Functor.id.comp (Functor.const X)).obj X✝)))
+      (@NatIso.app (Functor.id.comp (Functor.const X)) (Functor.const X) (iso' X) X✝) a)
+    a -/
+#guard_msgs in
+#check iso'_app_apply
+
+example (n : Nat) : (iso Nat).app Nat n = n := by
+  dsimp only
+  fail_if_success simp
+  rfl
+
+example (n : Nat) : (iso' Nat).app Nat n = n := by
+  simp
+
+end DsimpLhs
 
 -- test transparency setting
 structure SetPlus (α : Type) where
@@ -909,6 +993,7 @@ instance has_PropClass (n : ℕ) : PropClass n := ⟨trivial⟩
 structure NeedsPropClass (n : ℕ) [PropClass n] where
   (t : True)
 
+set_option linter.defProp false in
 @[simps] def test_PropClass : NeedsPropClass 1 :=
   { t := trivial }
 
@@ -1054,7 +1139,6 @@ example {α : Type} (x z : α) (h : x = z) : (foo α).symm x = z := by
     P_toFun  := fun _ _ h ↦ h
     P_invFun := fun _ _ h ↦ h }
 
-
 example {α : Type} (x z : α) (h : foo.rfl x = z) : (foo2 α).toEquiv' x = z := by
   dsimp only [foo2_toEquiv']
   guard_target = foo.rfl x = z
@@ -1179,6 +1263,7 @@ initialize_simps_projections AddHomPlus2 (-myMul, myMul_toFun_toFun → mul)
 
 attribute [ext] Equiv'
 
+set_option warn.classDefReducibility false in
 @[simps]
 def thing (h : Bool ≃ (Bool ≃ Bool)) : AddHomPlus2 (fun _ : ℕ ↦ Bool) :=
   { myMul :=
@@ -1234,7 +1319,6 @@ class Artificial (n : Nat) where
 
 initialize_simps_projections Artificial
 
-
 namespace UnderScoreDigit
 
 /-!
@@ -1274,3 +1358,34 @@ example : foo.1 = 2 := by
   rfl
 
 end Grind
+
+def MyNat := Nat
+
+def MyNat.zero : MyNat := Nat.zero
+
+structure MyNatStruct where
+  n : MyNat
+
+@[simps]
+def zero : MyNatStruct where
+  n := MyNat.zero
+
+-- Verify that the equality type is not reduced from `MyNat` to `Nat`:
+set_option pp.explicit true in
+/-- info: zero_n : @Eq MyNat zero.n MyNat.zero -/
+#guard_msgs in
+#check zero_n
+
+section SMul
+/-! Check that we have initialized `simps` correctly for `smul`/`vadd`. -/
+@[simps] instance smul_bool : SMul Bool Bool where
+  smul _ b := b
+
+example (b₁ b₂ : Bool) : b₁ • b₂ = b₂ := by simp
+
+@[simps] instance vadd_bool : VAdd Bool Bool where
+  vadd b _ := b
+
+example (b₁ b₂ : Bool) : b₁ +ᵥ b₂ = b₁ := by simp
+
+end SMul
