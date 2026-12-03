@@ -54,12 +54,13 @@ def Transcendental (x : A) : Prop :=
 
 variable {R}
 
+@[simp]
 theorem not_isAlgebraic_iff {x : A} : ¬ IsAlgebraic R x ↔ Transcendental R x := by
   rfl
 
 @[simp]
 theorem not_transcendental_iff {x : A} : ¬ Transcendental R x ↔ IsAlgebraic R x := by
-  simp [Transcendental]
+  simp [← not_isAlgebraic_iff]
 
 /-- An element `x` is transcendental over `R` if and only if for any polynomial `p`,
 `Polynomial.aeval x p = 0` implies `p = 0`. This is similar to `algebraicIndependent_iff`. -/
@@ -96,7 +97,7 @@ lemma Algebra.transcendental_def : Algebra.Transcendental R A ↔ ∃ x : A, Tra
 
 theorem Algebra.transcendental_iff_not_isAlgebraic :
     Algebra.Transcendental R A ↔ ¬ Algebra.IsAlgebraic R A := by
-  simp [isAlgebraic_def, transcendental_def, Transcendental]
+  simp [isAlgebraic_def, transcendental_def]
 
 /-- A subalgebra is algebraic if and only if it is algebraic as an algebra. -/
 theorem Subalgebra.isAlgebraic_iff (S : Subalgebra R A) :
