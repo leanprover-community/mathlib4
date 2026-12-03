@@ -50,7 +50,7 @@ namespace IsCompatibleDual
 
 /-- A linear equivalence between `F` and the strong dual of `E` which is implemented by `B`
 constitutes a compatible dual system. The converse also holds when `B.flip` is injective, see
-`LinearMap.IsCompatibleDual.equiv` and `isCompatibleDual_and_injective_flip_iff`. -/
+`LinearMap.IsCompatibleDual.equiv` and `isCompatibleDual_and_flip_injective_iff`. -/
 lemma of_linearEquiv (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜) (e : F ≃ₗ[𝕜] StrongDual 𝕜 E)
     (he : ∀ x y, e y x = B x y) : B.IsCompatibleDual where
   range_flip := by
@@ -113,7 +113,7 @@ instance : B.flip.flip.IsCompatibleDual := hB
 
 end IsCompatibleDual
 
-lemma isCompatibleDual_and_injective_flip_iff (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜) :
+lemma isCompatibleDual_and_flip_injective_iff (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜) :
     B.IsCompatibleDual ∧ Function.Injective B.flip ↔
       ∃ e : F ≃ₗ[𝕜] StrongDual 𝕜 E, ∀ x y, e y x = B x y := by
   refine ⟨fun ⟨_, h⟩ ↦ ⟨IsCompatibleDual.equiv B h, fun _ _ ↦ rfl⟩, fun ⟨e, he⟩ ↦ ?_⟩

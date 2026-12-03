@@ -64,6 +64,31 @@ lemma coe_scalar [Semiring R] (u : Rˣ) : ↑(scalar n u) = Matrix.scalar n u.va
 
 end CoeFnInstance
 
+/-- Coordinatewise units embed in the general linear group as diagonal matrices. -/
+protected def diagonal [Semiring R] : (n → Rˣ) →* GL n R :=
+  (Units.map (Matrix.diagonalRingHom n R).toMonoidHom).comp
+    MulEquiv.piUnits.symm.toMonoidHom
+
+@[simp]
+lemma coe_diagonal_apply [Semiring R] (u : n → Rˣ) :
+    (GeneralLinearGroup.diagonal u : Matrix n n R) = Matrix.diagonal fun i ↦ (u i : R) :=
+  rfl
+
+@[simp]
+lemma coe_diagonal_apply_apply [Semiring R] (u : n → Rˣ) (i j : n) :
+    (GeneralLinearGroup.diagonal u i j : R) = if i = j then (u i : R) else 0 := rfl
+
+lemma diagonal_injective [Semiring R] :
+    Function.Injective (GeneralLinearGroup.diagonal : (n → Rˣ) → GL n R) := by
+  intro u v h
+  ext i
+  simpa using congr($h i i)
+
+@[simp]
+lemma diagonal_inj [Semiring R] {u v : n → Rˣ} :
+    GeneralLinearGroup.diagonal u = GeneralLinearGroup.diagonal v ↔ u = v :=
+  diagonal_injective.eq_iff
+
 variable [CommRing R]
 
 section DistribMulAction
