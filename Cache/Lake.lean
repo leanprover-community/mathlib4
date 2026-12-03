@@ -151,7 +151,7 @@ def downloadWithProgress (name : String) (total : Nat) (x : LoggerIO α) : IO α
   -- Whether a progress line without a line break is on the screen.
   let lineOpen ← IO.mkRef false
   let logger : MonadLog BaseIO := ⟨fun e => do
-    if e.level matches .info && (e.message.splitOn "downloaded artifact").length > 1 then
+    if e.level matches .info && e.message.contains "downloaded artifact" then
       let n ← done.modifyGet fun n => (n + 1, n + 1)
       let now ← IO.monoMsNow
       if now - (← last.get) ≥ interval then
@@ -181,8 +181,8 @@ def stagedPackages (dir : FilePath) : IO (Array (String × FilePath)) := do
   for entry in ← dir.readDir do
     if (← entry.path.isDir) && (← (entry.path / stagedOutputsFile).pathExists) then
       pkgs := pkgs.push (entry.fileName, entry.path)
-  let sorted := pkgs.qsort (·.1 < ·.1)
-  return sorted.filter (·.1 != mathlibName) ++ sorted.filter (·.1 == mathlibName)
+  let (mathlib, deps) := pkgs.partition (·.1 == mathlibName)
+  return deps.qsort (·.1 < ·.1) ++ mathlib
 
 /-- The packages of mathlib's workspace and their revisions: mathlib at `commit`, and every Git
 package of the manifest of the mathlib checkout of `CacheM` at the revision that it pins. -/
@@ -218,7 +218,7 @@ def put (stagingDir : FilePath) (target : Target) : CacheM Unit := do
   if pkgs.isEmpty then
     throw <| IO.userError s!"{stagingDir} stages no package: no subdirectory has an \
       {stagedOutputsFile}"
-  let revs := Std.HashMap.ofList (← packageRevs target.rev).toList
+  let revs := Std.HashMap.ofArray (← packageRevs target.rev)
   for (name, _) in pkgs do
     unless revs.contains name do
       throw <| IO.userError s!"{stagingDir / name}: {name} is not a Git package of mathlib's \
@@ -345,10 +345,9 @@ def runIfSelected (args options : List String) : CacheM Bool := do
     | .error msg =>
       IO.eprintln msg
       IO.Process.exit 1
-  let enabled ← match override? with
-    | some value => pure value
-    | none => pure <| lakeCommands.contains (args.headD "") &&
-        (← getEnvFlag lakeEnvVar (ifUnset := false))
+  let enabled ← override?.getDM do
+    return lakeCommands.contains (args.headD "") &&
+      (← getEnvFlag lakeEnvVar (ifUnset := false))
   unless enabled do return false
   let viaEnv := override?.isNone
   let fail {α} (msg : String) : CacheM α := do
