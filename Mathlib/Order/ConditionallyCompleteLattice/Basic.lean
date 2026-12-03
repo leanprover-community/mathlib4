@@ -244,6 +244,15 @@ theorem csSup_eq_of_is_forall_le_of_forall_le_imp_ge (hs : s.Nonempty) (h_is_ub 
 
 end ConditionallyCompleteLattice
 
+@[to_dual WithBot.coe_csSup_le]
+lemma WithTop.le_coe_csInf [ConditionallyCompleteLattice α] {s : Set α}
+    {a : WithTop α} (hs : s.Nonempty) (h : ∀ b ∈ s, a ≤ (b : WithTop α)) :
+    a ≤ (sInf s : α) := by
+  obtain ⟨b, hb⟩ := hs
+  obtain ⟨a, rfl, _⟩ := WithTop.le_coe_iff.mp (h b hb)
+  simp only [WithTop.coe_le_coe] at h ⊢
+  exact le_csInf ⟨b, hb⟩ h
+
 instance Pi.conditionallyCompleteLattice {ι : Type*} {α : ι → Type*}
     [∀ i, ConditionallyCompleteLattice (α i)] : ConditionallyCompleteLattice (∀ i, α i) where
   isLUB_csSup _ hn hb := isLUB_pi.mpr fun _ ↦ by

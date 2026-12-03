@@ -5,7 +5,7 @@ Authors: Kexing Ying, Rémy Degenne, David Ledvinka
 -/
 module
 
-public import Mathlib.Order.ConditionallyCompleteLattice.WithTop
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 /-!
 # Hitting times of paths
@@ -168,35 +168,42 @@ lemma hittingBtwn_mem_Icc [ConditionallyCompleteLattice ι]
     (h : t₀ ≤ t₁) : hittingBtwn f A t₀ t₁ ∈ Icc t₀ t₁ :=
   ⟨start_le_hittingBtwn h, hittingBtwn_le f A t₀ t₁⟩
 
-lemma hittingBtwn_mem_set [ConditionallyCompleteLinearOrder ι] [WellFoundedLT ι]
+lemma hittingBtwn_mem [ConditionallyCompleteLinearOrder ι] [WellFoundedLT ι]
     (h : ∃ t ∈ Icc t₀ t₁, f t ∈ A) : f (hittingBtwn f A t₀ t₁) ∈ A := by
-  have hs := csInf_mem (s := Icc t₀ t₁ ∩ f ⁻¹' A) h
-  rw [hittingBtwn_eq_sInf_of_mem hs.1.1 hs.1.2 hs.2]
-  exact hs.2
+  obtain ⟨⟨ht₀, ht₁⟩, hA⟩ := csInf_mem (s := Icc t₀ t₁ ∩ f ⁻¹' A) h
+  rw [hittingBtwn_eq_sInf_of_mem ht₀ ht₁ hA]
+  exact hA
 
-lemma hittingAfter_mem_set [ConditionallyCompleteLinearOrder ι] [WellFoundedLT ι]
+lemma hittingAfter_mem [ConditionallyCompleteLinearOrder ι] [WellFoundedLT ι]
     (h : ∃ t, t₀ ≤ t ∧ f t ∈ A) : f (hittingAfter f A t₀).untopA ∈ A := by
   have hs := csInf_mem (s := {t | t₀ ≤ t ∧ f t ∈ A}) h
   rw [hittingAfter_eq_sInf_of_mem hs.1 hs.2]
   exact hs.2
 
-lemma hittingBtwn_mem_set_of_hittingBtwn_lt [ConditionallyCompleteLinearOrder ι] [WellFoundedLT ι]
+lemma hittingBtwn_mem_of_hittingBtwn_lt [ConditionallyCompleteLinearOrder ι] [WellFoundedLT ι]
     (h : hittingBtwn f A t₀ t₁ < t₁) : f (hittingBtwn f A t₀ t₁) ∈ A := by
   by_cases hvisit : ∃ s ∈ Icc t₀ t₁, f s ∈ A
-  · exact hittingBtwn_mem_set hvisit
+  · exact hittingBtwn_mem hvisit
   · rw [hittingBtwn_def, ite_eq_right hvisit] at h
     simp at h
 
-lemma hittingAfter_mem_set_of_ne_top [ConditionallyCompleteLinearOrder ι] [WellFoundedLT ι]
+lemma hittingAfter_mem_of_ne_top [ConditionallyCompleteLinearOrder ι] [WellFoundedLT ι]
     (h : hittingAfter f A t₀ ≠ ⊤) : f (hittingAfter f A t₀).untopA ∈ A := by
   simp only [ne_eq, hittingAfter_eq_top_iff, not_forall, not_not] at h
   obtain ⟨t, ht, hA⟩ := h
-  exact hittingAfter_mem_set ⟨t, ht, hA⟩
+  exact hittingAfter_mem ⟨t, ht, hA⟩
 
 lemma hittingBtwn_le_of_mem [ConditionallyCompleteLattice ι]
     (ht₀ : t₀ ≤ t) (ht₁ : t ≤ t₁) (hA : f t ∈ A) : hittingBtwn f A t₀ t₁ ≤ t := by
   rw [hittingBtwn_eq_sInf_of_mem ht₀ ht₁ hA]
   exact csInf_le bddBelow_Icc.inter_of_left ⟨⟨ht₀, ht₁⟩, hA⟩
+
+/-- A version of `hittingBtwn_le_of_mem` for linear orders without the endpoint bound. -/
+lemma hittingBtwn_le_of_mem' [ConditionallyCompleteLinearOrder ι]
+    (ht₀ : t₀ ≤ t) (hA : f t ∈ A) : hittingBtwn f A t₀ t₁ ≤ t := by
+  rcases le_total t t₁ with ht₁ | ht₁
+  · exact hittingBtwn_le_of_mem ht₀ ht₁ hA
+  · exact (hittingBtwn_le f A t₀ t₁).trans ht₁
 
 lemma hittingAfter_le_of_mem [ConditionallyCompleteLattice ι]
     (ht : t₀ ≤ t) (hA : f t ∈ A) : hittingAfter f A t₀ ≤ t := by
@@ -239,11 +246,9 @@ lemma hittingBtwn_le_iff_of_exists [ConditionallyCompleteLinearOrder ι] [WellFo
     (hvisit : ∃ t ∈ Icc t₀ t₁, f t ∈ A) : hittingBtwn f A t₀ t₁ ≤ t ↔ ∃ s ∈ Icc t₀ t, f s ∈ A := by
   constructor
   · intro h
-    exact ⟨_, ⟨start_le_hittingBtwn_of_exists hvisit, h⟩, hittingBtwn_mem_set hvisit⟩
-  · rintro ⟨s, hs, hA⟩
-    rcases le_total s t₁ with hst | hst
-    · exact (hittingBtwn_le_of_mem hs.1 hst hA).trans hs.2
-    · exact (hittingBtwn_le f A t₀ t₁).trans (hst.trans hs.2)
+    exact ⟨_, ⟨start_le_hittingBtwn_of_exists hvisit, h⟩, hittingBtwn_mem hvisit⟩
+  · rintro ⟨s, ⟨hs₀, hst⟩, hA⟩
+    exact (hittingBtwn_le_of_mem' hs₀ hA).trans hst
 
 lemma hittingAfter_le_iff [ConditionallyCompleteLinearOrder ι] [WellFoundedLT ι] :
     hittingAfter f A t₀ ≤ t ↔ ∃ s ∈ Icc t₀ t, f s ∈ A := by
@@ -276,18 +281,6 @@ lemma hittingAfter_lt_iff [ConditionallyCompleteLinearOrder ι] :
   simp only [not_forall, not_le, exists_prop, WithTop.coe_lt_coe, mem_Ico]
   grind
 
-lemma hittingBtwn_eq_hittingBtwn_of_exists [ConditionallyCompleteLinearOrder ι] {t₂ : ι}
-    (h : t₁ ≤ t₂) (hvisit : ∃ t ∈ Icc t₀ t₁, f t ∈ A) :
-    hittingBtwn f A t₀ t₁ = hittingBtwn f A t₀ t₂ := by
-  apply le_antisymm
-  · refine le_hittingBtwn ((hittingBtwn_le f A t₀ t₁).trans h) fun s hs hA ↦ ?_
-    rcases le_total s t₁ with hst | hst
-    · exact hittingBtwn_le_of_mem hs.1 hst hA
-    · exact (hittingBtwn_le f A t₀ t₁).trans hst
-  · obtain ⟨s, hs, hA⟩ := hvisit
-    apply le_hittingBtwn ((hittingBtwn_le_of_mem hs.1 (hs.2.trans h) hA).trans hs.2)
-    exact fun _ ht hA ↦ hittingBtwn_le_of_mem ht.1 (ht.2.trans h) hA
-
 lemma hittingBtwn_set_antitone [ConditionallyCompleteLattice ι] (f : ι → E) (t₀ t₁ : ι) :
     Antitone (fun A ↦ hittingBtwn f A t₀ t₁) := by
   intro A B hAB
@@ -302,10 +295,18 @@ lemma hittingAfter_set_antitone [ConditionallyCompleteLattice ι] (f : ι → E)
 lemma hittingBtwn_end_monotone [ConditionallyCompleteLinearOrder ι]
     (f : ι → E) (A : Set E) (t₀ : ι) : Monotone (fun t₁ ↦ hittingBtwn f A t₀ t₁) := by
   intro t₁ t₂ h
-  refine le_hittingBtwn ((hittingBtwn_le f A t₀ t₁).trans h) fun s hs hA ↦ ?_
-  rcases le_total s t₁ with hst | hst
-  · exact hittingBtwn_le_of_mem hs.1 hst hA
-  · exact (hittingBtwn_le f A t₀ t₁).trans hst
+  refine le_hittingBtwn ((hittingBtwn_le f A t₀ t₁).trans h) ?_
+  rintro s ⟨hs, _⟩ hA
+  exact hittingBtwn_le_of_mem' hs hA
+
+lemma hittingBtwn_eq_hittingBtwn_of_exists [ConditionallyCompleteLinearOrder ι] {t₂ : ι}
+    (h : t₁ ≤ t₂) (hvisit : ∃ t ∈ Icc t₀ t₁, f t ∈ A) :
+    hittingBtwn f A t₀ t₁ = hittingBtwn f A t₀ t₂ := by
+  refine le_antisymm (hittingBtwn_end_monotone f A t₀ h) ?_
+  rw [hittingBtwn_eq_sInf_of_exists hvisit]
+  refine le_csInf hvisit ?_
+  rintro s ⟨⟨hs, _⟩, hA⟩
+  exact hittingBtwn_le_of_mem' hs hA
 
 lemma hittingBtwn_start_monotone [ConditionallyCompleteLattice ι] (f : ι → E) (A : Set E) (t₁ : ι) :
     Monotone (fun t₀ ↦ hittingBtwn f A t₀ t₁) := by

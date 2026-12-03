@@ -60,7 +60,7 @@ theorem Adapted.isStoppingTime_hittingAfter [ConditionallyCompleteLinearOrder ι
 theorem stoppedValue_hittingBtwn_mem [ConditionallyCompleteLinearOrder ι] [WellFoundedLT ι]
     {u : ι → Ω → β} {s : Set β} {n m : ι} {ω : Ω} (h : ∃ j ∈ Set.Icc n m, u j ω ∈ s) :
     stoppedValue u (fun ω ↦ (hittingBtwn (u · ω) s n m : ι)) ω ∈ s :=
-  hittingBtwn_mem_set h
+  hittingBtwn_mem h
 
 /-- The hitting time of a discrete process with the starting time indexed by a stopping time
 is a stopping time. -/
@@ -212,26 +212,26 @@ theorem le_hittingBtwn_of_exists {m : ι} (h_exists : ∃ j ∈ Set.Icc n m, u j
 theorem hittingBtwn_mem_Icc {m : ι} (hnm : n ≤ m) (ω : Ω) : hittingBtwn u s n m ω ∈ Set.Icc n m :=
   (u · ω).hittingBtwn_mem_Icc hnm
 
-@[deprecated Function.hittingBtwn_mem_set +typeChanged (since := "2026-11-08")]
+@[deprecated Function.hittingBtwn_mem +typeChanged (since := "2026-11-08")]
 theorem hittingBtwn_mem_set [WellFoundedLT ι] {m : ι} (h_exists : ∃ j ∈ Set.Icc n m, u j ω ∈ s) :
     u (hittingBtwn u s n m ω) ω ∈ s :=
-  (u · ω).hittingBtwn_mem_set h_exists
+  (u · ω).hittingBtwn_mem h_exists
 
-@[deprecated Function.hittingAfter_mem_set +typeChanged (since := "2026-11-08")]
+@[deprecated Function.hittingAfter_mem +typeChanged (since := "2026-11-08")]
 lemma hittingAfter_mem_set [WellFoundedLT ι] (h_exists : ∃ j, n ≤ j ∧ u j ω ∈ s) :
     u (hittingAfter u s n ω).untopA ω ∈ s :=
-  (u · ω).hittingAfter_mem_set h_exists
+  (u · ω).hittingAfter_mem h_exists
 
-@[deprecated Function.hittingBtwn_mem_set_of_hittingBtwn_lt +typeChanged (since := "2026-11-08")]
+@[deprecated Function.hittingBtwn_mem_of_hittingBtwn_lt +typeChanged (since := "2026-11-08")]
 theorem hittingBtwn_mem_set_of_hittingBtwn_lt [WellFoundedLT ι] {m : ι}
     (hl : hittingBtwn u s n m ω < m) :
     u (hittingBtwn u s n m ω) ω ∈ s :=
-  (u · ω).hittingBtwn_mem_set_of_hittingBtwn_lt hl
+  (u · ω).hittingBtwn_mem_of_hittingBtwn_lt hl
 
-@[deprecated Function.hittingAfter_mem_set_of_ne_top +typeChanged (since := "2026-11-08")]
+@[deprecated Function.hittingAfter_mem_of_ne_top +typeChanged (since := "2026-11-08")]
 lemma hittingAfter_mem_set_of_ne_top [WellFoundedLT ι] (hl : hittingAfter u s n ω ≠ ⊤) :
     u (hittingAfter u s n ω).untopA ω ∈ s :=
-  (u · ω).hittingAfter_mem_set_of_ne_top hl
+  (u · ω).hittingAfter_mem_of_ne_top hl
 
 @[deprecated Function.hittingBtwn_le_of_mem +typeChanged (since := "2026-11-08")]
 theorem hittingBtwn_le_of_mem {m : ι} (hin : n ≤ i) (him : i ≤ m) (his : u i ω ∈ s) :
