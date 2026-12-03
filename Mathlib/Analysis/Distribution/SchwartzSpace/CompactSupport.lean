@@ -11,6 +11,9 @@ import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Compactly supported functions are dense in Schwartz space
 
@@ -22,7 +25,6 @@ multiplying a Schwartz function by a rescaled smooth cutoff.
 * `SchwartzMap.tendsto_smulLeftCLM_comp_smul`: if `g` is Schwartz function and equal to `1` at `0`,
   then `(fun x ↦ g (ε • x)) • f → f` in the Schwartz topology as `ε → 0`.
 * `SchwartzMap.dense_hasCompactSupport`: compactly supported Schwartz functions are dense.
-
 -/
 
 public noncomputable section

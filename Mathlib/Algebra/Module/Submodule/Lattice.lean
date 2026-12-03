@@ -20,12 +20,10 @@ This file defines the lattice structure on submodules, `Submodule.CompleteLattic
 defined as `{0}` and `⊓` defined as intersection of the underlying carrier.
 If `p` and `q` are submodules of a module, `p ≤ q` means that `p ⊆ q`.
 
-
 ## Implementation notes
 
 This structure should match the `AddSubmonoid.CompleteLattice` structure, and we should try
 to unify the APIs where possible.
-
 -/
 
 @[expose] public section
@@ -66,6 +64,15 @@ theorem bot_toAddSubmonoid : (⊥ : Submodule R M).toAddSubmonoid = ⊥ :=
 @[simp]
 lemma bot_toAddSubgroup {R M} [Ring R] [AddCommGroup M] [Module R M] :
     (⊥ : Submodule R M).toAddSubgroup = ⊥ := rfl
+
+@[simp]
+lemma toAddSubmonoid_eq_bot {p : Submodule R M} : p.toAddSubmonoid = ⊥ ↔ p = ⊥ :=
+  toAddSubmonoid_injective.eq_iff' bot_toAddSubmonoid
+
+@[simp]
+lemma toAddSubgroup_eq_bot {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
+    {p : Submodule R M} : p.toAddSubgroup = ⊥ ↔ p = ⊥ :=
+  toAddSubgroup_injective.eq_iff' bot_toAddSubgroup
 
 variable (R) in
 @[simp]
@@ -147,6 +154,10 @@ theorem top_toAddSubmonoid : (⊤ : Submodule R M).toAddSubmonoid = ⊤ :=
 @[simp]
 lemma top_toAddSubgroup {R M : Type*} [Ring R] [AddCommGroup M] [Module R M] :
     (⊤ : Submodule R M).toAddSubgroup = ⊤ := rfl
+
+@[simp]
+lemma toAddSubmonoid_eq_top {p : Submodule R M} : p.toAddSubmonoid = ⊤ ↔ p = ⊤ :=
+  toAddSubmonoid_injective.eq_iff' top_toAddSubmonoid
 
 @[simp]
 lemma toAddSubgroup_eq_top {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
@@ -279,7 +290,6 @@ theorem sum_mem_biSup {ι : Type*} {s : Finset ι} {f : ι → M} {p : ι → Su
 
 /-! Note that `Submodule.mem_iSup` is provided in `Mathlib/LinearAlgebra/Span/Defs.lean`. -/
 
-
 theorem mem_sSup_of_mem {S : Set (Submodule R M)} {s : Submodule R M} (hs : s ∈ S) :
     ∀ {x : M}, x ∈ s → x ∈ sSup S := by
   have := le_sSup hs
@@ -350,11 +360,11 @@ theorem eq_zero_of_coe_mem_of_disjoint (hpq : Disjoint p q) {a : p} (ha : (a : M
 
 theorem mem_right_iff_eq_zero_of_disjoint {p p' : Submodule R M} (h : Disjoint p p') {x : p} :
     (x : M) ∈ p' ↔ x = 0 :=
-  ⟨fun hx => coe_eq_zero.1 <| disjoint_def.1 h x x.2 hx, fun h => h.symm ▸ p'.zero_mem⟩
+  ⟨fun hx => coe_eq_zero.1 <| disjoint_def.1 h x x.property hx, fun h => h.symm ▸ p'.zero_mem⟩
 
 theorem mem_left_iff_eq_zero_of_disjoint {p p' : Submodule R M} (h : Disjoint p p') {x : p'} :
     (x : M) ∈ p ↔ x = 0 :=
-  ⟨fun hx => coe_eq_zero.1 <| disjoint_def.1 h x hx x.2, fun h => h.symm ▸ p.zero_mem⟩
+  ⟨fun hx => coe_eq_zero.1 <| disjoint_def.1 h x hx x.property, fun h => h.symm ▸ p.zero_mem⟩
 
 /-- Version of `AddSubgroup.disjoint_iff_add_eq_zero` for submodules. -/
 theorem disjoint_iff_add_eq_zero {M R : Type*} [Ring R] [AddCommGroup M] [Module R M]
