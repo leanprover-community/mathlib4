@@ -392,7 +392,6 @@ end ConditionallyCompleteLinearOrder
 In this case we have `Sup ∅ = ⊥`, so we can drop some `Nonempty`/`Set.Nonempty` assumptions.
 -/
 
-
 section ConditionallyCompleteLinearOrderBot
 
 @[to_dual (attr := deprecated (since := "2026-10-27"))] alias csInf_univ := sInf_univ

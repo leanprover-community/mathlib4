@@ -41,7 +41,6 @@ integer numbers, least element, greatest element
 
 @[expose] public section
 
-
 namespace Int
 
 -- shortcut instances
