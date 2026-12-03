@@ -139,6 +139,13 @@ theorem LinearIndepOn.map_injOn (hv : LinearIndepOn R v s) (f : M →ₗ[R] M')
     (hf_inj : Set.InjOn f (span R (v '' s))) : LinearIndepOn R (f ∘ v) s :=
   (f.linearIndepOn_iff_of_injOn hf_inj).mpr hv
 
+/-- A family of vectors in a submodule is linearly independent iff it is linearly independent
+    in the ambient space. -/
+theorem Submodule.linearIndependent_iff_subtype_comp (p : Submodule R M) {v : ι → p} :
+    LinearIndependent R v ↔ LinearIndependent R (Subtype.val ∘ v) :=
+  (LinearMap.linearIndependent_iff_of_injOn p.subtype
+    (Set.injOn_of_injective <| Submodule.subtype_injective p)).symm
+
 theorem LinearIndepOn.comp_of_image {s : Set ι'} {f : ι' → ι} (h : LinearIndepOn R v (f '' s))
     (hf : InjOn f s) : LinearIndepOn R (v ∘ f) s :=
   LinearIndependent.comp h _ (Equiv.Set.imageOfInjOn _ _ hf).injective
@@ -336,6 +343,12 @@ theorem le_of_span_le_span [Nontrivial R] {s t u : Set M} (hl : LinearIndepOn R 
 theorem span_le_span_iff [Nontrivial R] {s t u : Set M} (hl : LinearIndependent R ((↑) : u → M))
     (hsu : s ⊆ u) (htu : t ⊆ u) : span R s ≤ span R t ↔ s ⊆ t :=
   ⟨le_of_span_le_span hl hsu htu, span_mono⟩
+
+/-- A linear independent family with values in a submodule `p` gives a linear independent family in
+    the module `↥p`. -/
+theorem Submodule.linearIndependent_subtype_coind (p : Submodule R M) (h : ∀ i : ι, v i ∈ p) :
+    LinearIndependent R v ↔ LinearIndependent R (Subtype.coind v h : ι → p) := by
+  rw [Submodule.linearIndependent_iff_subtype_comp p, Subtype.val_comp_coind]
 
 end Semiring
 
