@@ -167,11 +167,12 @@ jobs:
             || echo "::warning::warm start from ${ANCESTOR:0:12} failed; Lake packs every module"
 
       # The dependency names, for the landrun steps below, which have no `jq`.
-      - name: List the dependencies
+      - name: Prepare the dependency list and staging directory
         shell: bash
         run: |
           jq -r '.packages[] | select(.type == "git") | .name' pr-branch/lake-manifest.json \
             > pr-branch/.lake/lake-deps.txt
+          mkdir -p lake-cache-staging
 
       # `-o` records mathlib's mappings. Hydrated modules are up to date, so
       # Lake only saves their outputs to its artifact cache. `--package` makes
@@ -191,10 +192,6 @@ jobs:
             mods="$(lake query "@$name:defaultModules" | sed 's/^/+/')"
             lake build $mods --package="$name" -o ".lake/lake-outputs/$name.jsonl"
           done < .lake/lake-deps.txt
-
-      - name: Create the staging directory
-        shell: bash
-        run: mkdir -p lake-cache-staging
 
       # One directory per package, the input layout of `cache put --lake-cache`.
       - name: Stage the packages
@@ -285,9 +282,7 @@ jobs:
           ./curl --version
 
       - name: build the cache tool
-        run: |
-          lake build cache
-          echo "CACHE_BIN=$PWD/.lake/build/bin/cache" >> "$GITHUB_ENV"
+        run: lake build cache
 
       - name: Mint R2 credentials
         id: mint-r2
@@ -305,7 +300,7 @@ jobs:
           MATHLIB_CACHE_S3_REGION: auto
           MATHLIB_LAKE_CACHE_PUT_URL: ${{ secrets.MATHLIB_LAKE_CACHE_R2_PUT_URL }}
         run: |
-          lake env "$CACHE_BIN" put --lake-cache --staging-dir="$RUNNER_TEMP/lake-cache-staging"
+          lake env .lake/build/bin/cache put --lake-cache --staging-dir="$RUNNER_TEMP/lake-cache-staging"
 
   # A project that requires mathlib at the published commit, built as a user
   # builds it: `lake exe cache get` with Lake's defaults, then `lake build`.
