@@ -734,7 +734,7 @@ theorem not_isSwapOf_mul {a b c d : α} (hf : f.IsSwapOf x y) (hg : g.IsSwapOf c
   rcases (hf.commute_iff hg).1 hc with ⟨hxc, hxd, -, hyd⟩ | hfg
   · have : (f * g) x = y := by rw [mul_apply, hg.apply_of_ne_of_ne hxc hxd, hf.apply_left]
     have : (f * g) c = d := by
-      rw [mul_apply, hg.apply_left, hf.apply_of_ne_of_ne (Ne.symm hxd) (Ne.symm hyd)]
+      rw [mul_apply, hg.apply_left, hf.apply_of_ne_of_ne hxd.symm hyd.symm]
     grind
   · exact h.ne_one (hfg ▸ hf.pow_two_eq_one)
 
