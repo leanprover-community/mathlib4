@@ -79,13 +79,10 @@ relative to the Mathlib source directory. Its `embedded` field lists the files w
 into build outputs (for example through `include_str`). Each path names a file and uses `/` on
 every platform. The files must be UTF-8 text.
 
-The content of the `embedded` files goes into the root hash. `lakefile.lean` reads the same
-file, so that Lake rebuilds Mathlib when one of these files changes.
-
-From a cache perspective, we make every Mathlib module depend on these files, not only the modules
-that read them. This aligns with the way we can express this dependency in Lake (only via `needs`,
-which affects the whole library). These files change rarely, so a full rebuild after a change costs
-little.
+From a cache perspective, we make every Mathlib module depend on these files: the content of the
+`embedded` files goes into the root hash. This aligns with the way we can express this dependency
+in Lake (only via `needs`, which affects the whole library: see how `lakefile.lean` processes this
+same list).
 
 TODO: if Lake supports `needs` for single modules, add each `embedded` file only to the modules
 that read it, both here and in Lake (also see `embeddedInputs` in `lakefile.lean`).
