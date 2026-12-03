@@ -107,6 +107,17 @@ class GeneralizedCoheytingAlgebra (α : Type*) extends Lattice α, OrderBot α, 
   /-- `(· \ a)` is left adjoint to `(· ⊔ a)` -/
   sdiff_le_iff (a b c : α) : a \ b ≤ c ↔ a ≤ b ⊔ c
 
+to_dual_for GeneralizedHeytingAlgebra.le_himp_iff := by
+  rw [self.sdiff_le_iff, sup_comm]
+to_dual_for GeneralizedCoheytingAlgebra.sdiff_le_iff := by
+  rw [self.le_himp_iff, inf_comm]
+to_dual_for GeneralizedHeytingAlgebra.mk :=
+  { sdiff_le_iff a b c := by
+      rw [le_himp_iff, sup_comm] }
+to_dual_for GeneralizedCoheytingAlgebra.mk :=
+  { le_himp_iff a b c := by
+      rw [sdiff_le_iff, inf_comm] }
+
 /-- A Heyting algebra is a bounded lattice with an additional binary operation `⇨` called Heyting
 implication such that `(a ⇨ ·)` is right adjoint to `(a ⊓ ·)`. -/
 class HeytingAlgebra (α : Type*) extends GeneralizedHeytingAlgebra α, OrderBot α, Compl α where
@@ -119,17 +130,6 @@ such that `(· \ a)` is left adjoint to `(· ⊔ a)`. -/
 class CoheytingAlgebra (α : Type*) extends GeneralizedCoheytingAlgebra α, OrderTop α, HNot α where
   /-- `⊤ \ a` is `￢a` -/
   top_sdiff (a : α) : ⊤ \ a = ￢a
-
-to_dual_for GeneralizedHeytingAlgebra.le_himp_iff := by
-  rw [self.sdiff_le_iff, sup_comm]
-to_dual_for GeneralizedCoheytingAlgebra.sdiff_le_iff := by
-  rw [self.le_himp_iff, inf_comm]
-to_dual_for GeneralizedHeytingAlgebra.mk :=
-  { sdiff_le_iff a b c := by
-      rw [le_himp_iff, sup_comm] }
-to_dual_for GeneralizedCoheytingAlgebra.mk :=
-  { le_himp_iff a b c := by
-      rw [sdiff_le_iff, inf_comm] }
 
 /-- A bi-Heyting algebra is a Heyting algebra that is also a co-Heyting algebra. -/
 class BiheytingAlgebra (α : Type*) extends HeytingAlgebra α, CoheytingAlgebra α where
