@@ -300,7 +300,8 @@ def get (target : Target) (force := false) : CacheM Unit := do
         Note: the Lake cache holds the master commits that mathlib CI publishes, for the \
         toolchain that mathlib pins.\n\
         Hint: for another commit, run `lake exe cache get` without `--lake-cache`."
-    -- `pkgs` starts with mathlib, so no directory exists before mathlib's revision file is found.
+    -- `pkgs` starts with mathlib, so `get` creates directories only after it finds mathlib's
+    -- revision file.
     if let some dep := deps.find? (·.prettyName == name) then
       if let .git (subDir? := subDir?) .. := dep.src then
         let pkgDir := pkgsDir / dep.dirName
@@ -333,9 +334,11 @@ def lakeCacheOpt? (options : List String) : Except String (Option Bool) :=
     | "0" | "false" => .ok (some false)
     | _ => .error s!"The option '{o}' takes 1, true, 0 or false."
 
-/-- Runs a command on Lake's cache when `--lake-cache` or `MATHLIB_USE_LAKE_CACHE` selects it.
-Returns `false` when the caller should use the legacy cache. An explicit option overrides the
-variable. `--scope=REF` selects the mathlib commit, and `put` requires `--staging-dir=DIR`. -/
+/-- Runs a command of `cache` on Lake's cache and returns `true` when `--lake-cache` or
+`MATHLIB_USE_LAKE_CACHE` selects it. Otherwise returns `false`, and the caller uses the legacy
+cache. The option overrides the variable. `--scope=REF` selects the mathlib commit, and `put`
+needs `--staging-dir=DIR`. Exits with code 1 on an invalid option or command, and when the
+command fails. -/
 def runIfSelected (args options : List String) : CacheM Bool := do
   let override? ← match lakeCacheOpt? options with
     | .ok value => pure value
