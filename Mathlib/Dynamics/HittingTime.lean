@@ -193,16 +193,15 @@ lemma hittingAfter_mem_of_ne_top [ConditionallyCompleteLinearOrder ι] [WellFoun
   obtain ⟨t, ht, hA⟩ := h
   exact hittingAfter_mem ⟨t, ht, hA⟩
 
-lemma hittingBtwn_le_of_mem [ConditionallyCompleteLattice ι]
+lemma hittingBtwn_le_of_mem' [ConditionallyCompleteLattice ι]
     (ht₀ : t₀ ≤ t) (ht₁ : t ≤ t₁) (hA : f t ∈ A) : hittingBtwn f A t₀ t₁ ≤ t := by
   rw [hittingBtwn_eq_sInf_of_mem ht₀ ht₁ hA]
   exact csInf_le bddBelow_Icc.inter_of_left ⟨⟨ht₀, ht₁⟩, hA⟩
 
-/-- A version of `hittingBtwn_le_of_mem` for linear orders without the endpoint bound. -/
-lemma hittingBtwn_le_of_mem' [ConditionallyCompleteLinearOrder ι]
+lemma hittingBtwn_le_of_mem [ConditionallyCompleteLinearOrder ι]
     (ht₀ : t₀ ≤ t) (hA : f t ∈ A) : hittingBtwn f A t₀ t₁ ≤ t := by
   rcases le_total t t₁ with ht₁ | ht₁
-  · exact hittingBtwn_le_of_mem ht₀ ht₁ hA
+  · exact hittingBtwn_le_of_mem' ht₀ ht₁ hA
   · exact (hittingBtwn_le f A t₀ t₁).trans ht₁
 
 lemma hittingAfter_le_of_mem [ConditionallyCompleteLattice ι]
@@ -216,7 +215,7 @@ lemma le_hittingBtwn_iff [ConditionallyCompleteLattice ι] :
   intro h
   refine ⟨h.trans (hittingBtwn_le f A t₀ t₁), ?_⟩
   intro s hs hA
-  exact h.trans (hittingBtwn_le_of_mem hs.1 hs.2 hA)
+  exact h.trans (hittingBtwn_le_of_mem' hs.1 hs.2 hA)
 
 lemma le_hittingAfter_iff [ConditionallyCompleteLattice ι] {t : WithTop ι} :
     t ≤ hittingAfter f A t₀ ↔ ∀ s, t₀ ≤ s → f s ∈ A → t ≤ s :=
@@ -224,7 +223,7 @@ lemma le_hittingAfter_iff [ConditionallyCompleteLattice ι] {t : WithTop ι} :
 
 lemma hittingBtwn_eq_start [ConditionallyCompleteLattice ι]
     (h : t₀ ≤ t₁) (hA : f t₀ ∈ A) : hittingBtwn f A t₀ t₁ = t₀ :=
-  le_antisymm (hittingBtwn_le_of_mem le_rfl h hA) (start_le_hittingBtwn h)
+  le_antisymm (hittingBtwn_le_of_mem' le_rfl h hA) (start_le_hittingBtwn h)
 
 lemma hittingAfter_eq_start [ConditionallyCompleteLattice ι]
     (h : f t₀ ∈ A) : hittingAfter f A t₀ = t₀ :=
@@ -248,7 +247,7 @@ lemma hittingBtwn_le_iff_of_exists [ConditionallyCompleteLinearOrder ι] [WellFo
   · intro h
     exact ⟨_, ⟨start_le_hittingBtwn_of_exists hvisit, h⟩, hittingBtwn_mem hvisit⟩
   · rintro ⟨s, ⟨hs₀, hst⟩, hA⟩
-    exact (hittingBtwn_le_of_mem' hs₀ hA).trans hst
+    exact (hittingBtwn_le_of_mem hs₀ hA).trans hst
 
 lemma hittingAfter_le_iff [ConditionallyCompleteLinearOrder ι] [WellFoundedLT ι] :
     hittingAfter f A t₀ ≤ t ↔ ∃ s ∈ Icc t₀ t, f s ∈ A := by
@@ -285,7 +284,7 @@ lemma hittingBtwn_set_antitone [ConditionallyCompleteLattice ι] (f : ι → E) 
     Antitone (fun A ↦ hittingBtwn f A t₀ t₁) := by
   intro A B hAB
   apply le_hittingBtwn (hittingBtwn_le f B t₀ t₁)
-  exact fun _ ht hA ↦ hittingBtwn_le_of_mem ht.1 ht.2 (hAB hA)
+  exact fun _ ht hA ↦ hittingBtwn_le_of_mem' ht.1 ht.2 (hAB hA)
 
 lemma hittingAfter_set_antitone [ConditionallyCompleteLattice ι] (f : ι → E) (t₀ : ι) :
     Antitone (fun A ↦ hittingAfter f A t₀) := by
@@ -297,7 +296,7 @@ lemma hittingBtwn_end_monotone [ConditionallyCompleteLinearOrder ι]
   intro t₁ t₂ h
   refine le_hittingBtwn ((hittingBtwn_le f A t₀ t₁).trans h) ?_
   rintro s ⟨hs, _⟩ hA
-  exact hittingBtwn_le_of_mem' hs hA
+  exact hittingBtwn_le_of_mem hs hA
 
 lemma hittingBtwn_eq_hittingBtwn_of_exists [ConditionallyCompleteLinearOrder ι] {t₂ : ι}
     (h : t₁ ≤ t₂) (hvisit : ∃ t ∈ Icc t₀ t₁, f t ∈ A) :
@@ -306,13 +305,13 @@ lemma hittingBtwn_eq_hittingBtwn_of_exists [ConditionallyCompleteLinearOrder ι]
   · exact hittingBtwn_end_monotone f A t₀ h
   rw [hittingBtwn_eq_sInf_of_exists hvisit]
   refine le_csInf hvisit fun s ⟨⟨hs, _⟩, hA⟩ ↦ ?_
-  exact hittingBtwn_le_of_mem' hs hA
+  exact hittingBtwn_le_of_mem hs hA
 
 lemma hittingBtwn_start_monotone [ConditionallyCompleteLattice ι] (f : ι → E) (A : Set E) (t₁ : ι) :
     Monotone (fun t₀ ↦ hittingBtwn f A t₀ t₁) := by
   intro t₀ t₀' h
   apply le_hittingBtwn (hittingBtwn_le f A t₀ t₁)
-  exact fun _ ht hA ↦ hittingBtwn_le_of_mem (h.trans ht.1) ht.2 hA
+  exact fun _ ht hA ↦ hittingBtwn_le_of_mem' (h.trans ht.1) ht.2 hA
 
 lemma hittingAfter_start_monotone [ConditionallyCompleteLattice ι] (f : ι → E) (A : Set E) :
     Monotone (fun t₀ ↦ hittingAfter f A t₀) := by

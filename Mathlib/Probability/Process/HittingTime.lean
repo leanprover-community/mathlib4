@@ -233,10 +233,10 @@ lemma hittingAfter_mem_set_of_ne_top [WellFoundedLT ι] (hl : hittingAfter u s n
     u (hittingAfter u s n ω).untopA ω ∈ s :=
   (u · ω).hittingAfter_mem_of_ne_top hl
 
-@[deprecated Function.hittingBtwn_le_of_mem +typeChanged (since := "2026-11-08")]
+@[deprecated Function.hittingBtwn_le_of_mem' +typeChanged (since := "2026-11-08")]
 theorem hittingBtwn_le_of_mem {m : ι} (hin : n ≤ i) (him : i ≤ m) (his : u i ω ∈ s) :
     hittingBtwn u s n m ω ≤ i :=
-  (u · ω).hittingBtwn_le_of_mem hin him his
+  (u · ω).hittingBtwn_le_of_mem' hin him his
 
 @[deprecated Function.hittingAfter_le_of_mem +typeChanged (since := "2026-11-08")]
 lemma hittingAfter_le_of_mem (hin : n ≤ i) (his : u i ω ∈ s) :
