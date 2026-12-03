@@ -1026,6 +1026,21 @@ def test_resolveCommit : IO Unit := do
   finally
     IO.FS.removeDirAll dir
 
+/-- `--lake-cache` reads as a boolean option, and its last occurrence wins, so a later
+`--lake-cache=false` turns off an earlier `--lake-cache`. -/
+def test_lakeCacheOpt : IO Unit := do
+  IO.println "lakeCacheOpt?:"
+  let opt (options : List String) : Option (Option Bool) :=
+    match Cache.LakeCache.lakeCacheOpt? options with
+    | .ok b => some b
+    | .error _ => none
+  assertTrue "absent is none"           (opt ["--scope=HEAD"] == some none)
+  assertTrue "bare flag is true"        (opt ["--lake-cache"] == some (some true))
+  assertTrue "=TRUE is true"            (opt ["--lake-cache=TRUE"] == some (some true))
+  assertTrue "=0 is false"              (opt ["--lake-cache=0"] == some (some false))
+  assertTrue "the last occurrence wins" (opt ["--lake-cache", "--lake-cache=false"] == some (some false))
+  assertTrue "another value is an error" (opt ["--lake-cache=yes"] == none)
+
 /-- `isKnownOpt` is the gatekeeper that decides whether a `--`-prefixed token
 in the command line is a recognized option or a typo. Unknown options error
 out with a help message rather than being silently ignored — important so a
@@ -1047,7 +1062,8 @@ def test_isKnownOpt : IO Unit := do
   assertTrue "--staging-dir=/tmp is known"   (isKnownOpt "--staging-dir=/tmp")
   assertTrue "--unsafe-window=5 is known" (isKnownOpt "--unsafe-window=5")
   assertTrue "--backend=s3 is known"         (isKnownOpt "--backend=s3")
-  assertTrue "--lake is known"               (isKnownOpt "--lake")
+  assertTrue "--lake-cache is known"        (isKnownOpt "--lake-cache")
+  assertTrue "--lake-cache=false is known"  (isKnownOpt "--lake-cache=false")
 
   -- Empty value passes recognition (parseNamedOpt returns the empty string
   -- for these — callers decide whether to treat that as an error).
@@ -2015,6 +2031,7 @@ def runAll : IO Unit := do
   test_headIsAncestorOfMaster_gitFallback
   test_parseEnvFlag
   test_isKnownOpt
+  test_lakeCacheOpt
   test_manifestRev
   test_resolveCommit
   test_parseNamedOpt

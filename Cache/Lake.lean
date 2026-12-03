@@ -14,9 +14,9 @@ import Cache.Env
 /-!
 # Lake's cache, keyed by the mathlib commit
 
-`cache put --lake` and `cache get --lake` transfer the outputs of mathlib and of the packages in
-its manifest in the format of Lake's cache (`lake cache`). Every package has an artifact scope, and
-a revision scope for each mathlib commit:
+`cache put --lake-cache` and `cache get --lake-cache` transfer the outputs of mathlib and of the
+packages in its manifest in the format of Lake's cache (`lake cache`). Every package has an artifact
+scope, and a revision scope for each mathlib commit:
 
     artifacts/mathlib4/<name>/<toolchain-slug>/<content-hash>.art
     revisions/mathlib4/<name>/<toolchain-slug>/<mathlib-commit>/<package-revision>.jsonl
@@ -126,7 +126,7 @@ def resolveTarget (scope? : Option String) : CacheM Target := do
         pure rev
       | none => resolveCommit "HEAD"
   let toolchain ← try IO.FS.readFile "lean-toolchain" catch _ =>
-    throw <| IO.userError "`--lake` needs the file lean-toolchain in the current directory.\n\
+    throw <| IO.userError "`--lake-cache` needs the file lean-toolchain in the current directory.\n\
       Note: run the command in the root directory of the workspace."
   return { rev, slug := toolchainSlug toolchain }
 
@@ -210,7 +210,7 @@ mathlib's manifest, which gives its revision (`packageRevs`).
 -/
 def put (stagingDir : FilePath) (target : Target) : CacheM Unit := do
   let some root := normalizeBaseURL (← IO.getEnv "MATHLIB_LAKE_CACHE_PUT_URL")
-    | throw <| IO.userError "`cache put --lake` needs MATHLIB_LAKE_CACHE_PUT_URL."
+    | throw <| IO.userError "`cache put --lake-cache` needs MATHLIB_LAKE_CACHE_PUT_URL."
   discard (IO.ofExcept (s3EndpointSplit root))
   let signArgs := s3CurlArgs (← getS3Auth) (← getS3Region)
   discard <| validateCurl (upload := true)
@@ -290,9 +290,9 @@ cache or from a local build. Path dependencies get no directory.
 def get (target : Target) (force := false) : CacheM Unit := do
   let root := (normalizeBaseURL (← IO.getEnv "MATHLIB_LAKE_CACHE_GET_URL")).getD defaultGetURL
   let some cacheDir ← getEnvNonEmpty "LAKE_CACHE_DIR"
-    | throw <| IO.userError "`cache get --lake` needs LAKE_CACHE_DIR.\n\
+    | throw <| IO.userError "`cache get --lake-cache` needs LAKE_CACHE_DIR.\n\
         Note: `lake exe` and `lake env` set it to the Lake cache of the workspace.\n\
-        Hint: run `lake exe cache get --lake`."
+        Hint: run `lake exe cache get --lake-cache`."
   let cache : Lake.Cache := ⟨cacheDir⟩
   let service := CacheService.downloadService s!"{root}/artifacts" s!"{root}/revisions"
   let quiet : LogConfig := { outLv := .warning }
@@ -319,7 +319,7 @@ def get (target : Target) (force := false) : CacheM Unit := do
         and toolchain {target.slug}.\n\
         Note: the Lake cache holds the master commits that mathlib CI publishes, for the \
         toolchain that mathlib pins.\n\
-        Hint: for another commit, run `lake exe cache get` without `--lake`."
+        Hint: for another commit, run `lake exe cache get` without `--lake-cache`."
     -- `pkgs` starts with mathlib, so no directory exists before mathlib's revision file is found.
     if let some (some dep) := deps[name]? then
       IO.FS.createDirAll dep.buildDir
@@ -331,18 +331,37 @@ def get (target : Target) (force := false) : CacheM Unit := do
     let descrs ← runLogger map.collectOutputDescrs
     downloadWithProgress name descrs.size (service.downloadArtifacts descrs cache artScope force)
 
-/-- The environment variable that selects `--lake` for `get`, `get!` and `put`. -/
-def lakeEnvVar : String := "MATHLIB_CACHE_LAKE"
+/-- The environment variable that selects `--lake-cache` for `get`, `get!` and `put`. -/
+def lakeEnvVar : String := "MATHLIB_USE_LAKE_CACHE"
 
-/-- The commands that accept `--lake`. -/
+/-- The commands that accept `--lake-cache`. -/
 def lakeCommands : List String := ["get", "get!", "put"]
 
-/-- Whether `cache` runs `command` on Lake's cache: `--lake` is in `options`, or `command` accepts
-`--lake` and `MATHLIB_CACHE_LAKE` is on. -/
+/-- The value of the option `--lake-cache` in `options`, from its last occurrence: `--lake-cache`
+is `true`, and `--lake-cache=V` takes `1`, `true`, `0` or `false`, in any case. `none` when the
+option is absent. -/
+def lakeCacheOpt? (options : List String) : Except String (Option Bool) :=
+  match options.findRev? fun o => o == "--lake-cache" || o.startsWith "--lake-cache=" with
+  | none => .ok none
+  | some "--lake-cache" => .ok (some true)
+  | some o =>
+    match (o.drop "--lake-cache=".length).toString.toLower with
+    | "1" | "true" => .ok (some true)
+    | "0" | "false" => .ok (some false)
+    | _ => .error s!"The option '{o}' takes 1, true, 0 or false."
+
+/-- Whether `cache` runs `command` on Lake's cache. The option `--lake-cache` decides when it is
+present, so `--lake-cache=false` overrides `MATHLIB_USE_LAKE_CACHE`. Otherwise, `command` must
+accept `--lake-cache` and `MATHLIB_USE_LAKE_CACHE` must be on. Exits with code 1 on an invalid
+value of the option. -/
 def selected (command : String) (options : List String) : IO Bool := do
-  if Cli.parseFlagOpt "lake" options then
-    return true
-  return lakeCommands.contains command && (← getEnvFlag lakeEnvVar (ifUnset := false))
+  match lakeCacheOpt? options with
+  | .error msg =>
+    IO.eprintln msg
+    IO.Process.exit 1
+  | .ok (some b) => return b
+  | .ok none =>
+    return lakeCommands.contains command && (← getEnvFlag lakeEnvVar (ifUnset := false))
 
 /--
 Runs a command of `cache` on Lake's cache. `args` are the positional arguments and `options` the
@@ -350,30 +369,31 @@ Runs a command of `cache` on Lake's cache. `args` are the positional arguments a
 `put` uploads the staging directory of `--staging-dir=DIR`.
 -/
 def main (args options : List String) : CacheM Unit := do
-  let viaEnv := !Cli.parseFlagOpt "lake" options
+  let viaEnv := lakeCacheOpt? options matches .ok none
   let fail {α} (msg : String) : CacheM α := do
     IO.eprintln msg
     if viaEnv then
-      IO.eprintln s!"Note: {lakeEnvVar} selects `--lake` for {", ".intercalate lakeCommands}."
+      IO.eprintln s!"Note: {lakeEnvVar} selects `--lake-cache` for {", ".intercalate lakeCommands}."
     IO.Process.exit 1
   for o in options do
-    unless o == "--lake" || o.startsWith "--scope=" || o.startsWith "--staging-dir=" do
-      fail s!"The option '{o}' does not work with `--lake`.\n\
-        Note: `--lake` accepts `--scope=REF` and `--staging-dir=DIR`."
+    unless o == "--lake-cache" || o.startsWith "--lake-cache=" || o.startsWith "--scope=" ||
+        o.startsWith "--staging-dir=" do
+      fail s!"The option '{o}' does not work with `--lake-cache`.\n\
+        Note: `--lake-cache` accepts `--scope=REF` and `--staging-dir=DIR`."
   let run : Target → CacheM Unit ← match args with
     | ["get"] => pure (get ·)
     | ["get!"] => pure (get · (force := true))
     | ["put"] =>
       let some dir ← Cli.parseNamedOpt "staging-dir" options
-        | fail "`cache put --lake` needs `--staging-dir=DIR`."
+        | fail "`cache put --lake-cache` needs `--staging-dir=DIR`."
       pure (put dir ·)
     | "get" :: _ | "get!" :: _ =>
-      fail "`cache get --lake` takes no module or file arguments.\n\
-        Note: `--lake` downloads the outputs of every package of mathlib's workspace."
+      fail "`cache get --lake-cache` takes no module or file arguments.\n\
+        Note: `--lake-cache` downloads the outputs of every package of mathlib's workspace."
     | cmd :: _ =>
-      fail s!"The command '{cmd}' does not work with `--lake`.\n\
-        Note: `--lake` works with {", ".intercalate lakeCommands}."
-    | [] => fail "`--lake` needs a command."
+      fail s!"The command '{cmd}' does not work with `--lake-cache`.\n\
+        Note: `--lake-cache` works with {", ".intercalate lakeCommands}."
+    | [] => fail "`--lake-cache` needs a command."
   try
     run (← resolveTarget (← Cli.parseNamedOpt "scope" options))
   catch e =>
