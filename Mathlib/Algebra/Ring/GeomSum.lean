@@ -361,9 +361,8 @@ theorem dvd_sub_pow_of_dvd_sub {p : ℕ} {a b : R} (h : (p : R) ∣ a - b) (k : 
   induction k with
   | zero => simp [h]
   | succ k ih =>
-    grw [pow_succ p, pow_mul, pow_mul, ← geom_sum₂_mul, pow_succ', mul_dvd_mul ?_ ih]
-    apply dvd_geom_sum₂_self
-    grw [← sub_dvd_pow_sub_pow, h]
+    grw [pow_succ p, pow_mul, pow_mul, ← geom_sum₂_mul, ← dvd_geom_sum₂_self, pow_succ', ih]
+    grw [dvd_pow_self (p : R) k.add_one_ne_zero, ih]
 
 end CommRing
 
