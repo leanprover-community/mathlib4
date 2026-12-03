@@ -618,8 +618,8 @@ def test_readLocations : IO Unit := do
     IO.FS.removeDirAll dir
 
 /--
-The files in `Cache/embedded-files.json` change the hash of the modules that read them and of
-their importers, and of no other module.
+The files in `embeddedFiles` change the hash of the modules that read them and of their
+importers, and of no other module.
 -/
 def test_hashMemo_embeddedFiles : IO Unit := do
   IO.println "module hashes and embedded files:"
@@ -629,10 +629,10 @@ def test_hashMemo_embeddedFiles : IO Unit := do
       if let some parent := (dir / path).parent then IO.FS.createDirAll parent
       IO.FS.writeFile (dir / path) content
     let ctx : Cache.IO.CacheM.Context := { mathlibDepPath := dir, srcSearchPath := [dir] }
-    let memo := ReaderT.run (Cache.Hashing.getHashMemo ∅) ctx
     -- The hashes of `A` (reads `data`), `B` (imports `A`) and `C` (unrelated).
-    let hashes : IO (Option UInt64 × Option UInt64 × Option UInt64) := do
-      let m ← memo
+    let hashesWith (embeddedFiles : List (String × List Lean.Name)) :
+        IO (Option UInt64 × Option UInt64 × Option UInt64) := do
+      let m ← ReaderT.run (Cache.Hashing.getHashMemo ∅ embeddedFiles) ctx
       return (m.hashMap[`Mathlib.A]?, m.hashMap[`Mathlib.B]?, m.hashMap[`Mathlib.C]?)
     write "lakefile.lean" "lakefile"
     write "lean-toolchain" "toolchain"
@@ -642,10 +642,10 @@ def test_hashMemo_embeddedFiles : IO Unit := do
     write "Mathlib/B.lean" "import Mathlib.A\n"
     write "Mathlib/C.lean" "-- C\n"
     write "data/a.txt" "a\n"
-    let noList ← hashes
+    let noList ← hashesWith []
+    let hashes := hashesWith [("data", [`Mathlib.A])]
     assertTrue "every module has a hash"
       (noList.1.isSome && noList.2.1.isSome && noList.2.2.isSome)
-    write Cache.Hashing.embeddedFilesFile "{\"data\": [\"Mathlib.A\"]}"
     let base ← hashes
     assertTrue "the list changes the hash of a listed module and its importers"
       (base.1 != noList.1 && base.2.1 != noList.2.1)
@@ -661,11 +661,10 @@ def test_hashMemo_embeddedFiles : IO Unit := do
     assertTrue "a new file below an embedded directory changes the hash" (added.1 != edited.1)
     IO.FS.rename (dir / "data" / "sub" / "b.txt") (dir / "data" / "sub" / "c.txt")
     assertTrue "the name of an embedded file changes the hash" ((← hashes).1 != added.1)
-    write Cache.Hashing.embeddedFilesFile
-      "{\"data\": [\"Mathlib.A\"], \"missing\": [\"Mathlib.A\"]}"
-    assertTrue "a path that does not exist is an error" ((← hashes.toBaseIO) matches .error _)
-    write Cache.Hashing.embeddedFilesFile "{\"data\": [\"Mathlib.Z\"]}"
-    assertTrue "a module that does not exist is an error" ((← hashes.toBaseIO) matches .error _)
+    let missingPath ← (hashesWith [("missing", [`Mathlib.A])]).toBaseIO
+    assertTrue "a path that does not exist is an error" (missingPath matches .error _)
+    let missingModule ← (hashesWith [("data", [`Mathlib.Z])]).toBaseIO
+    assertTrue "a module that does not exist is an error" (missingModule matches .error _)
   finally
     IO.FS.removeDirAll dir
 

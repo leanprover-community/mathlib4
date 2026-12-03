@@ -149,20 +149,18 @@ Each Lean file's cache is identified by a hash computed from:
    - The file's path relative to its package
    - The file's content hash
    - Hashes of all imported files
-   - For a module in `Cache/embedded-files.json`, the content of the files that it reads (see
+   - For a module in `embeddedFiles`, the content of the files that it reads (see
      [Embedded files](#embedded-files))
 
 This ensures that any change to toolchain, dependencies, or source files produces a different cache key.
+`Cache/KeyInputs.lean` holds the data that these hashes cover.
 
 ### Embedded files
 
-`Cache/embedded-files.json` maps each file outside the Lean sources whose content goes into
-build outputs, for example through `include_str`, to the modules that read it. Each path is
-relative to the repository root, and a directory stands for all files below it. The files
-should be UTF-8 text. A change to one of these files changes the hash of the modules that
-read it, and thus of the modules that import them.
-
-A module that embeds a new file should have that file in this list.
+`embeddedFiles` in `Cache/KeyInputs.lean` lists the files outside the Lean sources whose
+content goes into build outputs, for example through `include_str`, with the modules that read
+them. A change to one of these files changes the hash of the modules that read it, and thus of
+the modules that import them. A module that embeds a new file should have that file in this list.
 
 Files that affect messages only, for example a linter configuration, are not in the list.
 A module from the cache shows the messages of the build that produced it until the module

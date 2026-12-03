@@ -37,7 +37,7 @@ public structure HashMemo where
   cache    : Std.HashMap Name (Option UInt64) := ∅
   /-- Stores the hash of the module's content for modules in Mathlib or upstream. -/
   hashMap  : ModuleHashMap := ∅
-  /-- Maps each module in `embeddedFilesFile` to the hashes of the paths that it reads. -/
+  /-- Maps each module in `embeddedFiles` to the hashes of the paths that it reads. -/
   embeddedFileHashes : Std.HashMap Name (Array UInt64) := ∅
   deriving Inhabited
 
@@ -88,32 +88,15 @@ def hashFileContents (contents : String) : UInt64 :=
   -- revert potential file transformation by git's `autocrlf`
   hash contents.crlfToLf
 
-/--
-The file that maps each file whose content goes into build outputs (for example through
-`include_str`) to the modules that read it, relative to the Mathlib source directory.
-`Cache/README.md` describes its format.
--/
-public def embeddedFilesFile : FilePath := "Cache" / "embedded-files.json"
-
-/-- The entries of the content of `embeddedFilesFile`, in the order of their paths. -/
-def parseEmbeddedFiles (contents : String) : Except String (List (String × Array Name)) := do
-  let entries ← (← Json.parse contents).getObj?
-  entries.toList.mapM fun (path, modules) => do
-    let modules ← fromJson? (α := Array String) modules
-    if modules.isEmpty then throw s!"`{path}` has no modules."
-    return (path, modules.map String.toName)
-
-/--
-Hashes the path `path` of `embeddedFilesFile` and the relative path and content of each file
-below it. The files must be UTF-8 text.
--/
+/-- Hashes the path `path` of `embeddedFiles` and the relative path and content of each file
+below it. -/
 def hashEmbeddedPath (mathlibDepPath : FilePath) (path : String) : IO UInt64 := do
   let root := mathlibDepPath / path
   let files ←
     if ← root.isDir then
       (← root.walkDir).filterM fun file => return !(← file.isDir)
     else if ← root.pathExists then pure #[root]
-    else throw <| IO.userError s!"{mathlibDepPath / embeddedFilesFile}: `{path}` does not exist."
+    else throw <| IO.userError s!"`{path}` in `embeddedFiles` does not exist."
   -- The relative path uses `/` on every platform, and the order does not depend on the
   -- order in which the file system lists a directory.
   let rootDepth := root.components.length
@@ -123,16 +106,11 @@ def hashEmbeddedPath (mathlibDepPath : FilePath) (path : String) : IO UInt64 := 
   return hash (path, fileHashes)
 
 /--
-Maps each module in `embeddedFilesFile` of the Mathlib source directory `mathlibDepPath` to the
-hashes of the paths that it reads.
+Maps each module in `entries` (in the format of `embeddedFiles`) to the hashes of the paths that
+it reads below the Mathlib source directory `mathlibDepPath`.
 -/
-def getEmbeddedFileHashes (mathlibDepPath : FilePath) :
+def getEmbeddedFileHashes (mathlibDepPath : FilePath) (entries : List (String × List Name)) :
     IO (Std.HashMap Name (Array UInt64)) := do
-  let listFile := mathlibDepPath / embeddedFilesFile
-  unless ← listFile.pathExists do return ∅
-  let entries ← match parseEmbeddedFiles (← IO.FS.readFile listFile) with
-    | .ok entries => pure entries
-    | .error e => throw <| IO.userError s!"{listFile}: {e}"
   let mut hashes := ∅
   for (path, modules) in entries do
     let pathHash ← hashEmbeddedPath mathlibDepPath path
@@ -154,7 +132,7 @@ Computes the hash of a file, which mixes:
 * The hash of its relative path (inside its package directory)
 * The hash of its content
 * The hashes of the imported files that are part of `Mathlib`
-* For a module in `embeddedFilesFile`, the hashes of the paths that it reads
+* For a module in `embeddedFiles`, the hashes of the paths that it reads
 
 Note: we pass `sourceFile` along to avoid searching for it twice
 -/
@@ -193,8 +171,7 @@ partial def getHash (mod : Name) (sourceFile : FilePath) (visited : Std.HashSet 
 
     let rootHash := (← get).rootHash
     let pathHash := hash filePath.components -- TODO: change to `hash mod`
-    -- A module that `embeddedFilesFile` does not list gets no extra hashes, so its hash does not
-    -- depend on that file.
+    -- A module that `embeddedFiles` does not list gets no extra hashes.
     let embeddedHashes := (← get).embeddedFileHashes.getD mod #[]
     let fileHash := hash <| rootHash :: pathHash :: hashFileContents content ::
       importHashes.toList ++ embeddedHashes.toList
@@ -210,16 +187,16 @@ def roots : CacheM <| Array <| Name × FilePath := do
   return rootModules.map fun (mod, file) => (mod, mathlibDepPath / file)
 
 /-- Main API to retrieve the hashes of the Lean files -/
-public def getHashMemo (extraRoots : Std.HashMap Name FilePath) : CacheM HashMemo := do
+public def getHashMemo (extraRoots : Std.HashMap Name FilePath)
+    (embeddedFiles : List (String × List Name) := KeyInputs.embeddedFiles) : CacheM HashMemo := do
   let mathlibDepPath := (← read).mathlibDepPath
-  let embeddedFileHashes ← getEmbeddedFileHashes mathlibDepPath
+  let embeddedFileHashes ← getEmbeddedFileHashes mathlibDepPath embeddedFiles
   -- TODO: `Std.HashMap.mapM` seems not to exist yet, so we go via `.toArray`.
   let memo := (← StateT.run ((extraRoots.insertMany (← roots)).toArray.mapM fun
     ⟨key, val⟩ => getHash key val) { rootHash := ← getRootHash, embeddedFileHashes }).2
   for mod in embeddedFileHashes.keys do
     unless memo.cache.contains mod do
-      throw <| IO.userError
-        s!"{mathlibDepPath / embeddedFilesFile}: `{mod}` is not a module of Mathlib."
+      throw <| IO.userError s!"`{mod}` in `embeddedFiles` is not a module of Mathlib."
   return memo
 
 end Cache.Hashing
