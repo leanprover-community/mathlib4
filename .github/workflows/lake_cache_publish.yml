@@ -17,8 +17,8 @@ name: Publish Lake cache
 # `publish` job uploads the staged set with a short-lived credential from the
 # cache broker. The `consume` job then builds a project that requires mathlib
 # at the published commit, on Linux, macOS and Windows, and fails if `lake
-# build` compiles any module outside the project after `lake exe cache get`. When a job fails on
-# master, `report_failure` posts to Zulip.
+# build` compiles any module outside the project after `lake exe cache get`.
+# When a job fails on master, `report_failure` posts to Zulip.
 #
 # A completed run of "continuous integration" on master publishes to
 # production. Only master's copy of this file runs for it, on master commits.
