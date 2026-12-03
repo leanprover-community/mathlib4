@@ -1052,9 +1052,9 @@ theorem tendsto_integral [SecondCountableTopologyEither X E] (g : T) (hμ : Tend
 theorem tendsto_integral_of_compactSpace [CompactSpace X] (g : T') (hμ : Tendsto μs F (𝓝 ν)) :
     Tendsto (fun i ↦ ∫ x, g x ∂(μs i)) F (𝓝 (∫ x, g x ∂ν)) :=
   tendsto_integral_of_aestronglyMeasurable
-    (ContinuousMap.equivBoundedOfCompact X E (g : C(X, E))) hμ
-    (fun _ ↦ (g : C(X, E)).continuous.aestronglyMeasurable_of_compactSpace)
-    (g : C(X, E)).continuous.aestronglyMeasurable_of_compactSpace
+    (ContinuousMap.equivBoundedOfCompact X E (ContinuousMap.ofClass g)) hμ
+    (fun _ ↦ (ContinuousMap.ofClass g).continuous.aestronglyMeasurable_of_compactSpace)
+    (ContinuousMap.ofClass g).continuous.aestronglyMeasurable_of_compactSpace
 
 theorem tendsto_integral_of_continuous_of_norm_le [SecondCountableTopologyEither X E]
     (C : ℝ) {f : X → E} (hf : Continuous f) (h'f : ∀ x, ‖f x‖ ≤ C) (hμ : Tendsto μs F (𝓝 ν)) :
