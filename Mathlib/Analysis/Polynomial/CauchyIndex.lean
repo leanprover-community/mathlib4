@@ -159,6 +159,24 @@ theorem jump_toRatFunc_mul [IsStrictOrderedRing K] {g : K[X]} {x : K} (hg : g.ev
     mul_left_comm f.denom g f.num, signRight_mul, signRight_of_eval_ne_zero hg]
   split_ifs <;> simp
 
+/-- Dividing by a polynomial `g` that does not vanish at `x` multiplies the jump at `x` by the
+sign of `g` at `x`. -/
+theorem jump_div_toRatFunc [IsStrictOrderedRing K] {g : K[X]} {x : K} (hg : g.eval x ≠ 0)
+    (f : K⟮X⟯) : jump (f / g.toRatFunc) x = sign (g.eval x) * jump f x := by
+  have hg0 : g ≠ 0 := by rintro rfl; simp at hg
+  have h := jump_toRatFunc_mul hg (f / g.toRatFunc)
+  rw [mul_div_cancel₀ _ (algebraMap_ne_zero hg0)] at h
+  rw [h, ← mul_assoc, ← coe_mul, ← sign_mul, sign_pos (mul_self_pos.mpr hg), coe_one, one_mul]
+
+/-- Multiplying by a rational function `g` with neither a zero nor a pole at `x` multiplies the
+jump at `x` by the sign of `g` at `x`. -/
+theorem jump_mul [IsStrictOrderedRing K] {g : K⟮X⟯} {x : K} (hn : g.num.eval x ≠ 0)
+    (hd : g.denom.eval x ≠ 0) (f : K⟮X⟯) :
+    jump (g * f) x = sign (g.num.eval x * g.denom.eval x) * jump f x := by
+  rw [← num_div_denom g, div_mul_eq_mul_div, jump_div_toRatFunc hd, jump_toRatFunc_mul hn,
+    num_div_denom, sign_mul, coe_mul]
+  ring
+
 /-- Scaling by a constant `c` scales the jump by `sign c`. -/
 theorem jump_smul [IsStrictOrderedRing K] (c : K) (f : K⟮X⟯) :
     jump (c • f) = (sign c : ℤ) • jump f := by
@@ -203,22 +221,6 @@ multiplicity, and `0` otherwise. -/
 theorem jump_inv_toRatFunc [IsStrictOrderedRing K] (p : K[X]) (x : K) :
     jump p.toRatFunc⁻¹ x = if Odd (rootMultiplicity x p) then (signRight x p : ℤ) else 0 := by
   simpa [rootMultiplicity_eq_zero] using jump_div p 1 x
-
-/-- Dividing by a polynomial `g` that does not vanish at `x` multiplies the jump at `x` by the
-sign of `g` at `x`. -/
-theorem jump_div_toRatFunc [IsStrictOrderedRing K] {g : K[X]} {x : K} (hg : g.eval x ≠ 0)
-    (f : K⟮X⟯) : jump (f / g.toRatFunc) x = sign (g.eval x) * jump f x := by
-  have hg0 : g ≠ 0 := by rintro rfl; simp at hg
-  have h := jump_toRatFunc_mul hg (f / g.toRatFunc)
-  rw [mul_div_cancel₀ _ (algebraMap_ne_zero hg0)] at h
-  rw [h, ← mul_assoc, ← coe_mul, ← sign_mul, sign_pos (mul_self_pos.mpr hg), coe_one, one_mul]
-
-theorem jump_mul [IsStrictOrderedRing K] {g : K⟮X⟯} {x : K} (hn : g.num.eval x ≠ 0)
-    (hd : g.denom.eval x ≠ 0) (f : K⟮X⟯) :
-    jump (g * f) x = sign (g.num.eval x * g.denom.eval x) * jump f x := by
-  rw [← num_div_denom g, div_mul_eq_mul_div, jump_div_toRatFunc hd, jump_toRatFunc_mul hn,
-    num_div_denom, sign_mul, coe_mul]
-  ring
 
 /-- The jumps of `q / p` and of `p / q` at a point add up to the jump of `1 / (p * q)`. -/
 theorem jump_div_add_jump_div [IsStrictOrderedRing K] (p q : K[X]) :
