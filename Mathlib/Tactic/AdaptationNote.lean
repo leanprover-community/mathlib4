@@ -11,6 +11,9 @@ public meta import Lean.Meta.TryThis
 -- this file has a valid copyright header and module docstring.
 public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Adaptation notes
 
@@ -69,7 +72,6 @@ def adaptationNoteTermElab : Elab.Term.TermElab
     reportAdaptationNote (fun s => (⟨s⟩ : Term))
     Elab.Term.elabTerm t expectedType?
   | _ => fun _ => Elab.throwUnsupportedSyntax
-
 
 #adaptation_note /-- This is a test -/
 

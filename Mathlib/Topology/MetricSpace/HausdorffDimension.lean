@@ -87,7 +87,6 @@ Hausdorff measure, Hausdorff dimension, dimension
 
 @[expose] public section
 
-
 open scoped MeasureTheory ENNReal NNReal Topology
 
 open MeasureTheory MeasureTheory.Measure Set TopologicalSpace Module Filter
@@ -101,7 +100,6 @@ variable {ι X Y : Type*} [EMetricSpace X] [EMetricSpace Y]
 /-!
 ### Basic properties
 -/
-
 
 section Measurable
 
@@ -230,7 +228,6 @@ alias Finset.dimH_zero := dimH_coe_finset
 ### Hausdorff dimension as the supremum of local Hausdorff dimensions
 -/
 
-
 section
 
 variable [SecondCountableTopology X]
@@ -250,7 +247,7 @@ theorem exists_mem_nhdsWithin_lt_dimH_of_lt_dimH {s : Set X} {r : ℝ≥0∞} (h
 /-- In an (extended) metric space with second countable topology, the Hausdorff dimension
 of a set `s` is the supremum over `x ∈ s` of the limit superiors of `dimH t` along
 `(𝓝[s] x).smallSets`. -/
-theorem bsupr_limsup_dimH (s : Set X) : ⨆ x ∈ s, limsup dimH (𝓝[s] x).smallSets = dimH s := by
+theorem biSup_limsup_dimH (s : Set X) : ⨆ x ∈ s, limsup dimH (𝓝[s] x).smallSets = dimH s := by
   refine le_antisymm (iSup₂_le fun x _ => ?_) ?_
   · refine limsup_le_of_le isCobounded_le_of_bot ?_
     exact eventually_smallSets.2 ⟨s, self_mem_nhdsWithin, fun t => dimH_mono⟩
@@ -260,6 +257,8 @@ theorem bsupr_limsup_dimH (s : Set X) : ⨆ x ∈ s, limsup dimH (𝓝[s] x).sma
     rcases eventually_smallSets.1 hb with ⟨t, htx, ht⟩
     exact (hxr t htx).le.trans (ht t Subset.rfl)
 
+@[deprecated (since := "2026-12-01")] alias bsupr_limsup_dimH := biSup_limsup_dimH
+
 /-- In an (extended) metric space with second countable topology, the Hausdorff dimension
 of a set `s` is the supremum over all `x` of the limit superiors of `dimH t` along
 `(𝓝[s] x).smallSets`. -/
@@ -267,14 +266,13 @@ theorem iSup_limsup_dimH (s : Set X) : ⨆ x, limsup dimH (𝓝[s] x).smallSets 
   refine le_antisymm (iSup_le fun x => ?_) ?_
   · refine limsup_le_of_le isCobounded_le_of_bot ?_
     exact eventually_smallSets.2 ⟨s, self_mem_nhdsWithin, fun t => dimH_mono⟩
-  · rw [← bsupr_limsup_dimH]; exact iSup₂_le_iSup _ _
+  · rw [← biSup_limsup_dimH]; exact iSup₂_le_iSup _ _
 
 end
 
 /-!
 ### Hausdorff dimension and Hölder continuity
 -/
-
 
 variable {C K r : ℝ≥0} {f : X → Y} {s : Set X}
 
@@ -335,7 +333,6 @@ theorem dimH_range_le_of_locally_holder_on [SecondCountableTopology X] {r : ℝ�
 ### Hausdorff dimension and Lipschitz continuity
 -/
 
-
 /-- If `f : X → Y` is Lipschitz continuous on `s`, then `dimH (f '' s) ≤ dimH s`. -/
 theorem LipschitzOnWith.dimH_image_le (h : LipschitzOnWith K f s) : dimH (f '' s) ≤ dimH s := by
   simpa using h.holderOnWith.dimH_image_le zero_lt_one
@@ -392,7 +389,6 @@ end AntilipschitzWith
 ### Isometries preserve Hausdorff dimension
 -/
 
-
 theorem Isometry.dimH_image (hf : Isometry f) (s : Set X) : dimH (f '' s) = dimH s :=
   le_antisymm (hf.lipschitzWith.dimH_image_le _) (hf.antilipschitzWith.le_dimH_image _)
 
@@ -433,7 +429,6 @@ end ContinuousLinearEquiv
 /-!
 ### Hausdorff dimension in a real vector space
 -/
-
 
 namespace Real
 
@@ -483,7 +478,7 @@ theorem Convex.dimH_eq_finrank_vectorSpan {s : Set E} (hcvx : Convex ℝ s) (hne
     (⟨hne.some, subset_affineSpan ℝ s hne.some_mem⟩ : affineSpan ℝ s)
   have hs_eq : s = (↑) '' ((↑) ⁻¹' s : Set (affineSpan ℝ s)) :=
     (image_preimage_eq_of_subset <| (subset_affineSpan ℝ s).trans Subtype.range_coe.superset).symm
-  rw [hs_eq, isometry_subtype_coe.dimH_image, ← φ.isometry.dimH_image,
+  rw [hs_eq, isometry_subtypeVal.dimH_image, ← φ.isometry.dimH_image,
       Real.dimH_of_nonempty_interior, direction_affineSpan ℝ s, ← hs_eq]
   simp_rw [← AffineIsometryEquiv.coe_toHomeomorph, ← φ.toHomeomorph.image_interior, image_nonempty]
   simpa [intrinsicInterior] using (intrinsicInterior_nonempty hcvx).mpr hne
@@ -526,7 +521,7 @@ end Real
 theorem dense_compl_of_dimH_lt_finrank {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {s : Set E} (hs : dimH s < finrank ℝ E) : Dense sᶜ := by
   have : FiniteDimensional ℝ E := .of_finrank_pos <| by simpa using zero_le.trans_lt hs
-  refine fun x => mem_closure_iff_nhds.2 fun t ht => nonempty_iff_ne_empty.2 fun he => hs.not_ge ?_
+  refine fun x => mem_closure_iff_nhds.2 fun t ht => ne_empty_iff_nonempty.1 fun he => hs.not_ge ?_
   rw [← sdiff_eq, sdiff_eq_empty] at he
   rw [← Real.dimH_of_mem_nhds ht]
   exact dimH_mono he
@@ -580,7 +575,7 @@ theorem DifferentiableOn.hausdorffMeasure_image_eq_zero [MeasurableSpace E] [Bor
 theorem DifferentiableOn.dimH_image_le (hf : DifferentiableOn 𝕜 f t) :
     dimH (f '' t) ≤ dimH t := by
   borelize E F
-  simpa [dimH_eq_iInf] using biInf_mono (fun r ↦ hf.hausdorffMeasure_image_eq_zero r.2)
+  simpa [dimH_eq_iInf] using biInf_mono (fun r ↦ hf.hausdorffMeasure_image_eq_zero r.property)
 
 variable [NormedSpace ℝ E] [NormedSpace ℝ F]
 
@@ -626,14 +621,14 @@ theorem ContDiff.dimH_range_le (h : ContDiff ℝ 1 f) : dimH (range f) ≤ finra
 
 @[deprecated DifferentiableOn.dense_compl_image_of_dimH_lt_finrank +typeChanged
   (since := "2026-08-03")]
-theorem ContDiffOn.dense_compl_image_of_dimH_lt_finrank [FiniteDimensional ℝ F]
+theorem ContDiffOn.dense_compl_image_of_dimH_lt_finrank
     (h : ContDiffOn ℝ 1 f s) (hc : Convex ℝ s) (ht : t ⊆ s)
     (htF : dimH t < finrank ℝ F) : Dense (f '' t)ᶜ :=
   dense_compl_of_dimH_lt_finrank <| (h.dimH_image_le hc ht).trans_lt htF
 
 @[deprecated Differentiable.dense_compl_range_of_finrank_lt_finrank +typeChanged
   (since := "2026-08-03")]
-theorem ContDiff.dense_compl_range_of_finrank_lt_finrank [FiniteDimensional ℝ F]
+theorem ContDiff.dense_compl_range_of_finrank_lt_finrank
     (h : ContDiff ℝ 1 f) (hEF : finrank ℝ E < finrank ℝ F) : Dense (range f)ᶜ :=
   dense_compl_of_dimH_lt_finrank <| h.dimH_range_le.trans_lt <| Nat.cast_lt.2 hEF
 
@@ -648,6 +643,3 @@ theorem dimH_orthogonalProjectionOnto_le {𝕜 E : Type*} [RCLike 𝕜]
     (K : Submodule 𝕜 E) [K.HasOrthogonalProjection] (s : Set E) :
     dimH (K.orthogonalProjectionOnto '' s) ≤ dimH s :=
   K.lipschitzWith_orthogonalProjectionOnto.dimH_image_le s
-
-@[deprecated (since := "2026-05-05")] alias dimH_orthogonalProjection_le :=
-  dimH_orthogonalProjectionOnto_le

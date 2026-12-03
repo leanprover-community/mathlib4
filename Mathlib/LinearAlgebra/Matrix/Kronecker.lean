@@ -37,11 +37,9 @@ These require `open Kronecker`:
 * `A ⊗ₖ B` for `kroneckerMap (*) A B`. Lemmas about this notation use the token `kronecker`.
 * `A ⊗ₖₜ B` and `A ⊗ₖₜ[R] B` for `kroneckerMap (⊗ₜ) A B`.
   Lemmas about this notation use the token `kroneckerTMul`.
-
 -/
 
 @[expose] public section
-
 
 namespace Matrix
 open scoped RightActions
@@ -263,7 +261,6 @@ end KroneckerMap
 
 /-! ### Specialization to `Matrix.kroneckerMap (*)` -/
 
-
 section Kronecker
 
 open Matrix
@@ -279,7 +276,6 @@ scoped[Kronecker] infixl:100 " ⊗ₖ " => Matrix.kroneckerMap (· * ·)
 
 open scoped Kronecker
 
-@[simp]
 theorem kronecker_apply [Mul α] (A : Matrix l m α) (B : Matrix n p α) (i₁ i₂ j₁ j₂) :
     (A ⊗ₖ B) (i₁, i₂) (j₁, j₂) = A i₁ j₁ * B i₂ j₂ :=
   rfl
@@ -291,7 +287,6 @@ def kroneckerBilinear [CommSemiring R] [Semiring α] [Algebra R α] :
 
 /-! What follows is a copy, in order, of every `Matrix.kroneckerMap` lemma above that has
 hypotheses which can be filled by properties of `*`. -/
-
 
 theorem zero_kronecker [MulZeroClass α] (B : Matrix n p α) : (0 : Matrix l m α) ⊗ₖ B = 0 :=
   kroneckerMap_zero_left _ zero_mul B
@@ -417,7 +412,6 @@ end Kronecker
 
 /-! ### Specialization to `Matrix.kroneckerMap (⊗ₜ)` -/
 
-
 section KroneckerTmul
 
 variable (R)
@@ -446,7 +440,6 @@ scoped[Kronecker] infixl:100 " ⊗ₖₜ " => Matrix.kroneckerMap (TensorProduct
 
 open scoped Kronecker
 
-@[simp]
 theorem kroneckerTMul_apply (A : Matrix l m α) (B : Matrix n p β) (i₁ i₂ j₁ j₂) :
     (A ⊗ₖₜ B) (i₁, i₂) (j₁, j₂) = A i₁ j₁ ⊗ₜ[R] B i₂ j₂ :=
   rfl
@@ -464,7 +457,6 @@ theorem kroneckerTMulBilinear_apply [Semiring S] [Module S α] [SMulCommClass R 
 
 /-! What follows is a copy, in order, of every `Matrix.kroneckerMap` lemma above that has
 hypotheses which can be filled by properties of `⊗ₜ`. -/
-
 
 theorem zero_kroneckerTMul (B : Matrix n p β) : (0 : Matrix l m α) ⊗ₖₜ[R] B = 0 :=
   kroneckerMap_zero_left _ (zero_tmul α) B

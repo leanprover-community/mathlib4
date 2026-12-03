@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Finset.Union
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite sets in `Option α`
 
@@ -29,7 +32,6 @@ finset, option
 open scoped Finset
 
 @[expose] public section
-
 
 variable {α β : Type*}
 
@@ -77,7 +79,7 @@ theorem some_mem_insertNone {s : Finset α} {a : α} : some a ∈ insertNone s �
 
 lemma none_mem_insertNone {s : Finset α} : none ∈ insertNone s := by simp
 
-@[aesop safe apply (rule_sets := [finsetNonempty])]
+@[simp]
 lemma insertNone_nonempty {s : Finset α} : insertNone s |>.Nonempty := ⟨none, none_mem_insertNone⟩
 
 @[simp]
