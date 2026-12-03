@@ -725,6 +725,10 @@ theorem range_sdiff_zero {n : ℕ} : range (n + 1) \ {0} = (range n).image Nat.s
     rw [range_add_one, image_insert, ← hk, insert_sdiff_of_notMem]
     simp
 
+theorem subset_range_iff [DecidableEq β] {t : Finset β} {f : α → β} :
+    ↑t ⊆ Set.range f ↔ ∃ s', Finset.image f s' = t := by
+  simp [← Set.image_univ, Finset.subset_set_image_iff]
+
 end Finset
 
 theorem Multiset.toFinset_map [DecidableEq α] [DecidableEq β] (f : α → β) (m : Multiset α) :
