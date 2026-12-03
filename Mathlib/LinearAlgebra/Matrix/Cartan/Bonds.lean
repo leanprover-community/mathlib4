@@ -8,6 +8,7 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
 
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.LinearAlgebra.Matrix.ZMatrix
 
 /-!
 # Bonds in finite Cartan matrices
@@ -47,16 +48,6 @@ namespace IsGeneralizedCartan
 
 variable (hM : M.IsGeneralizedCartan)
 include hM
-
-lemma mul_mulVec_le [Fintype ι] {w : ι → ℤ} (hw : ∀ i, w i ≤ 0) (i : ι) :
-    w i * (M *ᵥ w) i ≤ 2 * w i ^ 2 := by
-  classical
-  rw [mulVec, dotProduct, mul_sum, ← add_sum_erase _ _ (mem_univ i), hM.diag]
-  have : ∑ k ∈ univ.erase i, w i * (M i k * w k) ≤ 0 :=
-    sum_nonpos fun k hk ↦ by
-      nlinarith [hM.offDiag_nonpos i k (ne_of_mem_erase hk).symm,
-        mul_nonneg_of_nonpos_of_nonpos (hw i) (hw k)]
-  nlinarith
 
 /-- A simple bond: `Mᵢⱼ Mⱼᵢ = 1` exactly when `Mᵢⱼ = Mⱼᵢ = -1`. -/
 lemma mul_eq_one_iff {i j : ι} :
@@ -139,9 +130,10 @@ theorem sum_mul_lt_four [Fintype ι] {d : ι → ℤ} (hd : (diagonal d * M).Pos
     exact sum_congr rfl fun j _ ↦ by ring
   have hww : w ⬝ᵥ B *ᵥ w ≤ 2 * X := by
     rw [dotProduct_diagonal_mul_mulVec]
-    calc ∑ i, d i * (w i * (M *ᵥ w) i) ≤ ∑ i, d i * (2 * w i ^ 2) :=
-          sum_le_sum fun i _ ↦ mul_le_mul_of_nonneg_left (hM.mul_mulVec_le hw i) (hdpos i).le
-      _ = 2 * X := by simp [w, X, mul_sum, ite_pow, sum_ite_mem, mul_left_comm]
+    calc ∑ i, d i * (w i * (M *ᵥ w) i) ≤ ∑ i, d i * (M i i * w i ^ 2) :=
+          sum_le_sum fun i _ ↦
+            mul_le_mul_of_nonneg_left (mul_mulVec_le hM.offDiag_nonpos hw i) (hdpos i).le
+      _ = 2 * X := by simp [hM.diag, w, X, mul_sum, ite_pow, sum_ite_mem, mul_left_comm]
   have hpos := hd.dotProduct_mulVec_pos (x := (2 : ℤ) • e - w) fun h ↦ by
     simpa [e, w, hs₀, disjoint_left.mp hSN hs₀] using congrFun h s₀
   simp only [star_trivial, mulVec_sub, mulVec_smul, sub_dotProduct, dotProduct_sub,
