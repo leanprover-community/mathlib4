@@ -19,4 +19,3 @@ variable {α : Type*}
 
 instance PartialOrder.partialOrder : PartialOrder (PartialOrder α) :=
   PartialOrder.lift (fun p : PartialOrder α ↦ p.le) (by intro _ _ h; dsimp at h; ext _ _; rw [h])
-
