@@ -17,7 +17,8 @@ name: Publish Lake cache
 # `publish` job uploads the staged set with a short-lived credential from the
 # cache broker. The `consume` job then builds a project that requires mathlib
 # at the published commit, on Linux, macOS and Windows, and fails if `lake
-# build` compiles any module outside the project after `lake exe cache get`.
+# build` compiles any module outside the project after `lake exe cache get`. When a job fails on
+# master, `report_failure` posts to Zulip.
 #
 # A completed run of "continuous integration" on master publishes to
 # production. Only master's copy of this file runs for it, on master commits.
@@ -381,3 +382,24 @@ jobs:
             printf '%s\n' "${rebuilt}"
             exit 1
           fi
+
+  # A failed run leaves a master commit without a published cache, or with one that a project that
+  # requires mathlib cannot use. A dispatch to the scratch area reports nothing.
+  report_failure:
+    name: Report failure
+    needs: [stage, publish, consume]
+    if: failure() && github.event_name == 'workflow_run'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Post failure message on Zulip
+        uses: zulip/github-actions-zulip/send-message@f675f2b4eb2a95fae974215476dcb7ad8dfeff6b # v2.0.2
+        with:
+          api-key: ${{ secrets.ZULIP_API_KEY }}
+          email: 'github-mathlib4-bot@leanprover.zulipchat.com'
+          organization-url: 'https://leanprover.zulipchat.com'
+          to: 'nightly-testing-mathlib'
+          type: 'stream'
+          topic: 'Lake cache publish failure'
+          content: |
+            ❌ Lake cache publish [failed](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) on ${{ env.BUILT_SHA }}
