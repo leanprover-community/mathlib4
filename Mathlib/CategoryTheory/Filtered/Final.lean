@@ -485,7 +485,6 @@ section Pi
 
 variable {α : Type u₁} {I : α → Type u₂} [∀ s, Category.{v₂} (I s)]
 
-set_option backward.defeqAttrib.useBackward true in
 open IsFiltered in
 instance final_eval [∀ s, IsFiltered (I s)] (s : α) : (Pi.eval I s).Final := by
   classical
@@ -499,7 +498,6 @@ instance final_eval [∀ s, IsFiltered (I s)] (s : α) : (Pi.eval I s).Final := 
     rw [Function.update_self]
     simpa using coeq_condition _ _
 
-set_option backward.defeqAttrib.useBackward true in
 open IsCofiltered in
 instance initial_eval [∀ s, IsCofiltered (I s)] (s : α) : (Pi.eval I s).Initial := by
   classical
