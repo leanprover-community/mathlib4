@@ -274,7 +274,6 @@ The rules for `HypothesisOp`s are:
   occur in `I`, but it may not occur in the source hypothesis or `e`.
 * All remaining theorem arguments must be determined by matching the theorem or by typeclass
   synthesis.
-
 -/
 
 public meta section
@@ -332,7 +331,6 @@ An inclusion family is declared using `registerInclusionFamily` and can be exten
 `inclusion_op` and `hypothesis_op` attributes.
 The `core` family provides reasoning about logical operators `∧`, `∨`, `¬` and `=`. This family
 is recommended to be included by default.
-
 
 * `inclusion [fam₁, x := e]` sets the parameter named `x` to the value of the term `e`.
   All the families in an `inclusion` call can access this parameter.

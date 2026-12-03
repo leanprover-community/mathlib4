@@ -26,7 +26,7 @@ and `‖f' z‖ ≤ 2 * R * M / (R - ‖z - c‖) ^ 2`.
 * `Complex.BorelCaratheodory.norm_le_of_re_le` bounds `f` given a bound on its real part.
 * `Complex.BorelCaratheodory.norm_deriv_le_of_re_le_of_eq_zero` bounds `f'` given a bound on `re f`.
 
-## Implementation Notes
+## Implementation notes
 
 We first estimate all the derivatives of `f` at `c` using an identity for them
 using circle averages. The estimates for `f` and `f'` then follow from Taylor series expansions.

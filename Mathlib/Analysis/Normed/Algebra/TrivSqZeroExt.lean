@@ -46,11 +46,9 @@ we could keep the collection of instances behind an `open scoped`.
   `(exp x).snd = ∫ t in 0..1, exp (t • x.fst) • op (exp ((1 - t) • x.fst)) • x.snd`
   ([Physics.SE](https://physics.stackexchange.com/a/41671/185147), and
   https://link.springer.com/chapter/10.1007/978-3-540-44953-9_2).
-
 -/
 
 public section
-
 
 variable (𝕜 : Type*) {S R M : Type*}
 
@@ -316,7 +314,6 @@ instance instL1NormedAlgebra : NormedAlgebra 𝕜 (tsze R M) where
   norm_smul_le := _root_.norm_smul_le
 
 end Algebra
-
 
 end Normed
 
