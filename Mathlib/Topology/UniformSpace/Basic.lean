@@ -536,9 +536,6 @@ theorem uniformContinuous_iff_le_comap {α β} {uα : UniformSpace α} {uβ : Un
     {f : α → β} : UniformContinuous f ↔ uα ≤ uβ.comap f :=
   Filter.map_le_iff_le_comap
 
-@[deprecated (since := "2026-05-23")]
-alias uniformContinuous_iff := uniformContinuous_iff_le_comap
-
 theorem le_iff_uniformContinuous_id {u v : UniformSpace α} :
     u ≤ v ↔ @UniformContinuous _ _ u v id := by
   rw [uniformContinuous_iff_le_comap, UniformSpace.comap_id, id]
