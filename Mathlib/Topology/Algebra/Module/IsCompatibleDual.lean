@@ -124,9 +124,6 @@ lemma isCompatibleDual_and_flip_injective_iff (B : E →ₗ[𝕜] F →ₗ[𝕜]
 instance : (topDualPairing 𝕜 E).flip.IsCompatibleDual :=
   .of_linearEquiv _ (.refl 𝕜 _) fun _ _ ↦ rfl
 
-lemma topDualPairing_injective : Function.Injective (topDualPairing 𝕜 E) :=
-  fun _ _ h ↦ ContinuousLinearMap.ext fun x ↦ congr($h x)
-
 @[simp]
 lemma IsCompatibleDual.equiv_flip_topDualPairing :
     equiv (topDualPairing 𝕜 E).flip topDualPairing_injective = .refl 𝕜 _ :=
