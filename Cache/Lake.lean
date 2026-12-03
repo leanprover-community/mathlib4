@@ -130,9 +130,9 @@ def resolveTarget (scope? : Option String) : CacheM Target := do
       Note: run the command in the root directory of the workspace."
   return { rev, slug := toolchainSlug toolchain }
 
-/-- Runs a Lake logging action, and throws if it fails. -/
-def runLogger (x : LoggerIO α) : IO α := do
-  let some a ← x.toBaseIO
+/-- Runs a Lake logging action with the log configuration `cfg`, and throws if it fails. -/
+def runLogger (x : LoggerIO α) (cfg : LogConfig := {}) : IO α := do
+  let some a ← x.toBaseIO cfg
     | throw <| IO.userError "the Lake cache operation failed"
   return a
 
@@ -241,7 +241,8 @@ The download root is `MATHLIB_LAKE_CACHE_GET_URL`, `defaultGetURL` when it is em
 `revisions/<name>/<mathlib-commit>/<package-revision>.jsonl` in its cache. A missing revision file
 of mathlib is an error. A missing revision file of a dependency is a warning, and that dependency
 builds from source. With `force := true`, `get` downloads the revision files and the artifacts
-again, also when Lake's cache holds them.
+again, also when Lake's cache holds them. Lake logs each download at the level `info`; `get` shows
+only Lake's warnings and errors, and one line for each package.
 
 When the workspace pins a package of mathlib's manifest at another revision, or takes it from a
 local directory, Lake builds that package and the packages that import it from source, and `get`
@@ -260,6 +261,7 @@ def get (target : Target) (force := false) : CacheM Unit := do
         Hint: run `lake exe cache get --lake`."
   let cache : Lake.Cache := ⟨cacheDir⟩
   let service := CacheService.downloadService s!"{root}/artifacts" s!"{root}/revisions"
+  let quiet : LogConfig := { outLv := .warning }
   let deps ← workspaceDeps
   let pkgs ← packageRevs target.rev
   for (name, rev) in pkgs do
@@ -275,8 +277,9 @@ def get (target : Target) (force := false) : CacheM Unit := do
   for (name, rev) in pkgs do
     let artScope := CacheServiceScope.ofString (artifactScope name target.slug)
     let revScope := CacheServiceScope.ofString (revisionScope name target.slug target.rev)
-    let map? ← runLogger <|
+    let map? ← runLogger (
         service.downloadRevisionOutputs? rev cache s!"{name}/{target.rev}" revScope (force := force)
+      ) quiet
     if map?.isNone && name == mathlibName then
       throw <| IO.userError s!"The Lake cache has no outputs of mathlib for commit {target.rev} \
         and toolchain {target.slug}.\n\
@@ -291,7 +294,9 @@ def get (target : Target) (force := false) : CacheM Unit := do
           {target.rev}; {name} builds from source."
         continue
     cache.writeMap name map (remoteScope? := some artScope)
-    runLogger (do service.downloadArtifacts (← map.collectOutputDescrs) cache artScope force)
+    let descrs ← runLogger map.collectOutputDescrs
+    runLogger (service.downloadArtifacts descrs cache artScope force) quiet
+    IO.println s!"{name}: {descrs.size} artifacts in Lake's cache"
 
 /-- The environment variable that selects `--lake` for `get`, `get!` and `put`. -/
 def lakeEnvVar : String := "MATHLIB_CACHE_LAKE"
