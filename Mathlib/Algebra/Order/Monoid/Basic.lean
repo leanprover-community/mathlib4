@@ -81,14 +81,8 @@ def OrderEmbedding.mulRight {α : Type*} [Mul α] [LinearOrder α]
     [MulRightStrictMono α] (m : α) : α ↪o α :=
   OrderEmbedding.ofStrictMono (fun n => n * m) mul_left_strictMono
 
-namespace PartialOrder.DiscreteOrder
-
-variable {α : Type*} [p : PartialOrder α] [hd : PartialOrder.IsDiscreteOrder α]
-
-/-- Addition preserves the discrete order. -/
-instance isOrderedAddMonoid [AddCommMonoid α] : IsOrderedAddMonoid α where
+instance IsDiscreteOrder.toIsOrderedAddMonoid {M : Type*} [p : PartialOrder M]
+    [IsDiscreteOrder M] [AddCommMonoid M] : IsOrderedAddMonoid M where
   add_le_add_left _ _ h _ := by
-    rw [eq_bot (p := p)] at h ⊢
+    rw [PartialOrder.DiscreteOrder.eq_bot (p := p)] at h ⊢
     congr
-
-end PartialOrder.DiscreteOrder

@@ -61,28 +61,28 @@ lemma sup_eq_half_smul_add_add_abs_sub' (x y : M) : x ⊔ y = (2⁻¹ : 𝕜) �
 
 end DivisionSemiring
 
-namespace PartialOrder.DiscreteOrder
+section
+open PartialOrder.DiscreteOrder (eq_bot)
 
-variable {α : Type*} [p : PartialOrder α] [hd : PartialOrder.IsDiscreteOrder α]
+variable {R M : Type*} [Preorder R] [p : PartialOrder M] [IsDiscreteOrder M]
 
-/-- Scalar multiplication preserves the discrete order. -/
-instance posSMulMono (R : Type*) [Zero R] [Preorder R] [SMul R α] : PosSMulMono R α := by
+instance IsDiscreteOrder.toPosSMulMono [Zero R] [SMul R M] : PosSMulMono R M := by
   constructor
   intro a ha b1 b2 hb
   rw [eq_bot (p := p)] at hb ⊢
   congr
 
-instance sMulPosMono (R : Type*) [Preorder R] [Monoid R] [AddMonoid α] [DistribMulAction R α] :
-    SMulPosMono R α := by
+instance IsDiscreteOrder.toSMulPosMono [Monoid R] [AddMonoid M] [DistribMulAction R M] :
+    SMulPosMono R M := by
   constructor
   intro b hb a1 a2 ha
   rw [eq_bot (p := p)] at hb ⊢
   rw [← hb, smul_zero, smul_zero]
   congr
 
-instance isOrderedModule (R : Type*) [Zero R] [Preorder R] [Monoid R]
-    [AddMonoid α] [DistribMulAction R α] : IsOrderedModule R α where
+instance IsDiscreteOrder.toIsOrderedModule [Zero R] [Monoid R]
+    [AddMonoid M] [DistribMulAction R M] : IsOrderedModule R M where
   toPosSMulMono := inferInstance
   toSMulPosMono := inferInstance
 
-end PartialOrder.DiscreteOrder
+end
