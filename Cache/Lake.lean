@@ -23,9 +23,9 @@ a revision scope for each mathlib commit:
 
 `<package-revision>` is the revision of the package that mathlib's manifest pins, and the mathlib
 commit for mathlib. `put` uploads with the S3 credentials of `cache put` (`getS3Auth`), which can
-include a session token. `get` calls the Lake functions that `lake cache get` calls, with these
-scopes. `Cache/README.md` explains the layout, the keying of the dependencies, and the Lake changes
-that would replace this module.
+include a session token. `get` calls the Lake functions of `lake cache get` with these scopes.
+`Cache/README.md` explains the layout, the keying of the dependencies, and the Lake changes that
+would replace this module.
 -/
 
 public section
@@ -137,10 +137,10 @@ def runLogger (x : LoggerIO α) (cfg : LogConfig := {}) : IO α := do
   return a
 
 /-- Runs `x`, Lake's download of the `total` artifacts of the package `name`, and throws if it
-fails. Lake logs each downloaded artifact at the level `info`. A progress line replaces these log
-entries, in the format of the progress line of the legacy cache. It updates every 100 ms in a
-terminal and every 5 s otherwise, because a CI log shows each update on a separate line. Lake's
-warnings and errors pass through. -/
+fails. Lake logs each downloaded artifact at the level `info`. One progress line replaces these
+entries and ends with the number of downloads. The line updates every 100 ms in a terminal and
+every 5 s otherwise, because a CI log shows each update on a separate line. Lake's warnings and
+errors pass through. -/
 def downloadWithProgress (name : String) (total : Nat) (x : LoggerIO α) : IO α := do
   let stdout ← IO.getStdout
   let clearLine := if (← IO.getEnv "TERM").isSome then "\x1b[K" else ""
@@ -228,8 +228,9 @@ def put (stagingDir : FilePath) (target : Target) : CacheM Unit := do
     let scope := artifactScope name target.slug
     let map ← runLogger (CacheMap.load (dir / stagedOutputsFile) (platformIndependent := true))
     let descrs ← runLogger map.collectOutputDescrs
-    -- An uploaded artifact is never overwritten, and Lake rejects a download whose content does
-    -- not match its hash. So a wrong upload would fail every later `get` that needs it.
+    -- The upload skips an artifact that the bucket holds (`overwrite := false`), and Lake rejects
+    -- a download whose content does not match its hash. A wrong upload would therefore fail every
+    -- later `get` that needs the artifact.
     let uploads ← descrs.mapM fun descr => do
       let file := dir / descr.relPath
       unless ← file.pathExists do
@@ -269,27 +270,22 @@ def workspaceDeps : IO (Std.HashMap String (Option WorkspaceDep)) := do
       | .path .. => none
 
 /--
-Downloads the revision file and the artifacts of every package into Lake's cache for the
-workspace in the current directory: `LAKE_CACHE_DIR`, which `lake exe` and `lake env` set to that
-cache. Lake chooses the directory, for example a cache of the toolchain under elan, so `get` fails
-when `LAKE_CACHE_DIR` is empty or unset.
-The download root is `MATHLIB_LAKE_CACHE_GET_URL`, `defaultGetURL` when it is empty or unset.
+Downloads the revision file and the artifacts of every package of `packageRevs` into
+`LAKE_CACHE_DIR`. `lake exe` and `lake env` set it to the Lake cache of the workspace, which Lake
+chooses (under elan, a cache of the toolchain), so `get` fails when it is empty or unset. The
+download root is `MATHLIB_LAKE_CACHE_GET_URL`, or `defaultGetURL` when it is empty or unset.
 
-`get` downloads the packages of `packageRevs`. Lake keeps the local copy of a revision file at
+Lake keeps the local copy of a revision file at
 `revisions/<name>/<mathlib-commit>/<package-revision>.jsonl` in its cache. A missing revision file
 of mathlib is an error. A missing revision file of a dependency is a warning, and that dependency
 builds from source. With `force := true`, `get` downloads the revision files and the artifacts
-again, also when Lake's cache holds them. `get` shows a progress line for each package
-(`downloadWithProgress`) in place of Lake's log entry for each artifact.
-
-When the workspace pins a package of mathlib's manifest at another revision, or takes it from a
-local directory, Lake builds that package and the packages that import it from source, and `get`
-warns.
+again. `get` warns when the workspace pins a package of mathlib's manifest at another revision, or
+takes it from a local directory: Lake then builds that package and its importers from source.
 
 Lake can download the build archive of a dependency from Reservoir or from a GitHub release when
 the dependency has no build directory. After it finds mathlib's revision file, `get` creates the
-build directory of every Git package of mathlib's workspace, so Lake builds these packages only
-from Lake's cache and from source. It does not create directories in path dependencies.
+build directory of every Git package of mathlib's workspace, so the outputs come only from Lake's
+cache or from a local build. Path dependencies get no directory.
 -/
 def get (target : Target) (force := false) : CacheM Unit := do
   let root := (normalizeBaseURL (← IO.getEnv "MATHLIB_LAKE_CACHE_GET_URL")).getD defaultGetURL

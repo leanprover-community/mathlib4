@@ -35,7 +35,8 @@ failures without the argument list (`showArgsOnError := false`).
 def uploadPutArgs (signArgs : Array String) (overwrite : Bool) : Array String :=
   if overwrite then signArgs else signArgs ++ #["-H", "If-None-Match: *"]
 
-/-- A value of a curl config file, in double quotes, so that it may contain spaces. -/
+/-- A value of a curl config file, in double quotes and escaped, so that it can contain spaces and
+quotes. -/
 def curlConfigQuote (value : String) : String :=
   "\"" ++ (value.replace "\\" "\\\\" |>.replace "\"" "\\\"") ++ "\""
 

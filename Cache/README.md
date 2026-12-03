@@ -143,11 +143,11 @@ lake exe cache get --lake
 lake build
 ```
 
-- `--scope=REF` selects the mathlib commit. The default is the revision of mathlib that your `lake-manifest.json` pins, or the `HEAD` commit of a mathlib checkout. The revisions of the dependencies always come from the manifest of the mathlib checkout, so `--scope` should name the checked-out commit, or an earlier commit with the same manifest. In a project that requires mathlib, `--scope` should be a full commit SHA: Git resolves any other ref in Lake's copy of mathlib, whose branches can be out of date.
+- `--scope=REF` selects the mathlib commit. The default is the revision of mathlib that your `lake-manifest.json` pins, or the `HEAD` commit of a mathlib checkout. The revisions of the dependencies come from the manifest of the mathlib checkout, so `--scope` should name the checked-out commit, or an earlier commit with the same manifest. In a project that requires mathlib, `--scope` should be a full commit SHA, because Git resolves any other ref in Lake's copy of mathlib, whose branches can be out of date.
 - If your workspace pins a package of mathlib's manifest at another revision, or takes it from a local directory, Lake builds that package and every package that imports it, mathlib included, from source. `get --lake` warns about this.
-- `get! --lake` downloads the revision files and the artifacts again, also when Lake's cache holds them.
+- `get! --lake` downloads the revision files and the artifacts again.
 - `MATHLIB_CACHE_LAKE=1` selects `--lake` for `get`, `get!` and `put`. With it, the `lake update` hook of mathlib also reads Lake's cache.
-- The cache directory is `LAKE_CACHE_DIR`, which `lake exe` sets to the Lake cache of the workspace. Under elan, this is a cache of the toolchain, not a directory of the workspace. Run the command through `lake exe`.
+- Run the command through `lake exe`, which sets `LAKE_CACHE_DIR` to the Lake cache of the workspace. Under elan, this is a cache of the toolchain, not a directory of the workspace.
 - `get --lake` takes no module or file arguments.
 
 Lake's cache holds the builds of master commits, which mathlib CI publishes to `https://lakecache.mathlib.org`. For any other commit, such as a pull request branch, use `lake exe cache get` without `--lake`. The `.ltar` cache that the other sections describe serves work on mathlib itself.
@@ -165,7 +165,7 @@ revisions/mathlib4/<name>/<toolchain-slug>/<mathlib-commit>/<package-revision>.j
 
 A mathlib commit fixes the revision of every package in its manifest, and mathlib CI builds all these packages together. The outputs of a dependency depend on the packages that it imports, not only on its own revision. For example, two mathlib commits can pin one Aesop revision against two Batteries revisions, and the two builds of Aesop then differ.
 
-For this reason, every package has a revision scope for each mathlib commit, and the revision file in it has the name of the package's own revision. A revision file holds the outputs of exactly one build. The artifact scope has no mathlib commit, so an artifact with identical content is stored once for each package and toolchain. Lake keeps its local copy of a revision file at `revisions/<name>/<mathlib-commit>/<package-revision>.jsonl`, without the toolchain.
+For this reason, every package has a revision scope for each mathlib commit, and the revision file in it has the name of the package's own revision. A revision file holds the outputs of exactly one build. The artifact scope has no mathlib commit, so an artifact with identical content is stored once for each package and toolchain.
 
 - A missing revision file of mathlib makes `get --lake` fail. A missing revision file of a dependency gives a warning, and that package builds from source.
 - `put --lake`, which only mathlib CI runs, uploads all artifacts first and the revision files last, with mathlib's file at the end. A reader that finds a revision file therefore finds its artifacts.
@@ -186,7 +186,7 @@ Each change makes one decision of the wrapper part of Lake. With all of them, `g
 
 - Key the revision file of a dependency by the build that contains it. Lake could put a digest of the workspace configuration in the revision path, as the wrapper puts the mathlib commit in the revision scope, or look up every package of the workspace by the revision of the root package. The command line would also need a revision scope apart from the artifact scope.
 - Put the toolchain in the path of a revision file for a verbatim scope too, as for a repository scope.
-- Put the build key and the toolchain in the local revision path. Lake keeps a downloaded revision file at `revisions/<package>/<rev>.jsonl` and reuses it unless `--force-download` is set, so this path must identify one build. The wrapper passes a local scope that includes the mathlib commit.
+- Put the build key and the toolchain in the local revision path. Lake keeps a downloaded revision file at `revisions/<package>/<rev>.jsonl` and reuses it unless `--force-download` is set, so this path must identify one build. The wrapper passes the local scope `<name>/<mathlib-commit>`.
 - Sign uploads with a session token, for short-lived credentials.
 - Skip the Reservoir or GitHub release download for a package when Lake's cache holds its outputs.
 
