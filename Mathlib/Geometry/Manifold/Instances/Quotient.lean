@@ -41,24 +41,16 @@ open scoped ContDiff
 
 namespace MulAction
 
-variable {M : Type*} [TopologicalSpace M]
+variable
+  {M : Type*} [TopologicalSpace M]
   {G : Type*} [Group G] [MulAction G M]
   {H : Type*} [TopologicalSpace H] [ChartedSpace H M]
-
-section ContMDiffConstSMul
-
-/-!
-## `C^n` transitions of the quotient map
--/
-
-variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+  {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {I : ModelWithCorners 𝕜 E H} {n : ℕ∞ω} [ContMDiffConstSMul I n G M]
 
-/-- For a group action such that the scalar multiplication `fun p : M ↦ g • p` is `C^n`, the
-quotient map `M → orbitRel.Quotient G M` satisfies `ContMDiffTransitions`. -/
-@[to_additive /-- For an additive group action such that the translation `fun p : M ↦ g +ᵥ p` is
-`C^n`, the quotient map `M → orbitRel.Quotient G M` satisfies `ContMDiffTransitions`. -/]
+/-- The quotient map of a group of is `C^n` homeomorphisms satisfies `ContMDiffTransitions`. -/
+@[to_additive]
 lemma contMDiffTransitions_quotientMk :
     ContMDiffTransitions I n (Quotient.mk (orbitRel G M)) := by
   intro x y hxy
@@ -67,46 +59,24 @@ lemma contMDiffTransitions_quotientMk :
   ext z
   simp
 
-end ContMDiffConstSMul
-
-section ProperlyDiscontinuousSMul
-
-/-!
-## Charted space structure on quotient by a group
--/
-
 variable [ProperlyDiscontinuousSMul G M] [ContinuousConstSMul G M] [IsCancelSMul G M]
   [T2Space M] [LocallyCompactSpace M]
 
-/-- The induced charted space structure on the quotient of a charted space by a free, properly
+/-- The charted space structure induced on the quotient of a charted space by a free, properly
 discontinuous group action. -/
-@[to_additive /-- The induced charted space structure on the quotient of a charted space by a free,
-properly discontinuous additive group action. -/]
+@[to_additive]
 instance instChartedSpaceQuotient : ChartedSpace H (orbitRel.Quotient G M) :=
   isLocalHomeomorph_quotientMk_of_properlyDiscontinuousSMul.chartedSpaceOfRightInverse
     Quotient.out_eq
 
-/-!
-## Smooth manifold structure on quotient by a smooth action
--/
+variable [IsManifold I n M]
 
-variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
-  {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
-  {I : ModelWithCorners 𝕜 E H} {n : ℕ∞ω} [IsManifold I n M]
-
-variable (I) in
-/-- The quotient of a `C^n` manifold by a free, properly discontinuous group action such that the
-scalar multiplication `fun p : M ↦ g • p` is `C^n` is itself a `C^n` manifold, for the charts of
-`MulAction.instChartedSpaceQuotient`. -/
-@[to_additive /-- The quotient of a `C^n` manifold by a free, properly discontinuous additive group
-action such that the translation `fun p : M ↦ g +ᵥ p` is `C^n` is itself a `C^n` manifold, for the
-charts of `AddAction.instChartedSpaceQuotient`. -/]
-instance isManifold_quotient_of_contMDiffConstSMul [ContMDiffConstSMul I n G M] :
-    IsManifold I n (orbitRel.Quotient G M) :=
+/-- The quotient of a `C^n` manifold by a group of `C^n` homeomorphisms is a `C^n` manifold,
+provided the group action is free and properly discontinuous. -/
+@[to_additive]
+instance : IsManifold I n (orbitRel.Quotient G M) :=
   isLocalHomeomorph_quotientMk_of_properlyDiscontinuousSMul.isManifold_of_rightInverse
     Quotient.out_eq contMDiffTransitions_quotientMk
-
-end ProperlyDiscontinuousSMul
 
 end MulAction
 
