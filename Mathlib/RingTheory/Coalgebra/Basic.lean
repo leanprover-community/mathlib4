@@ -89,10 +89,6 @@ namespace Coalgebra
 variable {R : Type u} {A : Type v} {ι : Type*} {κ Λ : ι → Type*}
 variable [CommSemiring R] [AddCommMonoid A] [Module R A] [Coalgebra R A] {a : A}
 
-/-- The indexing type of a representation of `comul a` -/
-@[nolint unusedArguments, deprecated "The indexing type is now unbundled" (since := "2026-05-31")]
-protected abbrev Repr.ι (_repr : Repr R a ι) : Type _ := ι
-
 @[simp]
 theorem coassoc_apply (a : A) :
     TensorProduct.assoc R A A A (comul.rTensor A (comul a)) = comul.lTensor A (comul a) :=
@@ -286,15 +282,16 @@ instance instCoalgebra : Coalgebra R (A × B) where
         ← rTensor_comp_lTensor, comp_assoc, lTensor_counit_comp_comul, rTensor_comp_flip_mk]
   coassoc := by
     dsimp +instances only [instCoalgebraStruct]
-    ext x : 2 <;> dsimp only [comp_apply, LinearEquiv.coe_coe, coe_inl, coe_inr, coprod_apply]
+    ext x : 2 <;> dsimp only [comp_apply, LinearEquiv.coe_toLinearMap, coe_inl, coe_inr,
+      coprod_apply]
     · simp only [map_zero, add_zero]
       simp_rw [← comp_apply, ← comp_assoc, rTensor_comp_map, lTensor_comp_map, coprod_inl,
         ← map_comp_rTensor, ← map_comp_lTensor, comp_assoc, ← coassoc, ← comp_assoc,
-        TensorProduct.map_map_comp_assoc_eq, comp_apply, LinearEquiv.coe_coe]
+        TensorProduct.map_map_comp_assoc_eq, comp_apply, LinearEquiv.coe_toLinearMap]
     · simp only [map_zero, zero_add]
       simp_rw [← comp_apply, ← comp_assoc, rTensor_comp_map, lTensor_comp_map, coprod_inr,
         ← map_comp_rTensor, ← map_comp_lTensor, comp_assoc, ← coassoc, ← comp_assoc,
-        TensorProduct.map_map_comp_assoc_eq, comp_apply, LinearEquiv.coe_coe]
+        TensorProduct.map_map_comp_assoc_eq, comp_apply, LinearEquiv.coe_toLinearMap]
 
 instance [IsCocomm R A] [IsCocomm R B] : IsCocomm R (A × B) where
   comm_comp_comul := by ext <;> simp [← TensorProduct.map_comm]

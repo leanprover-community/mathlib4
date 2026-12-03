@@ -5,9 +5,10 @@ Authors: Michael Stoll
 -/
 module
 
-public import Mathlib.Data.ZMod.Units
 public import Mathlib.FieldTheory.Finite.Trace
 public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
+
+import Mathlib.Data.ZMod.Units
 
 /-!
 # Additive characters of finite rings and fields
@@ -132,7 +133,6 @@ section ZModChar
 variable {C : Type v} [CommMonoid C]
 
 section ZModCharDef
-
 
 /-- We can define an additive character on `ZMod n` when we have an `n`th root of unity `ζ : C`. -/
 def zmodChar (n : ℕ) [NeZero n] {ζ : C} (hζ : ζ ^ n = 1) : AddChar (ZMod n) C where
