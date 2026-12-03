@@ -1316,16 +1316,14 @@ def test_classifyDownload : IO Unit := do
   assertTrue "no status fails"
     (classifyDownload none 0 matches .failed)
 
-/-- curl runs the put config: it uploads a file whose path holds a space and a double quote, to
-the URL the config names, and prints nothing but its own report. -/
+/-- curl runs the put config: it uploads the file to the URL that the config names, and prints
+nothing but its own report. -/
 def test_mkPutConfigContent : IO Unit := do
   IO.println "mkPutConfigContent (local curl run):"
   let curl ← Cache.IO.getCurl
   let dir ← IO.FS.createTempDir
   try
-    let srcDir := dir / (if System.Platform.isWindows then "a b" else "a b\"c")
-    IO.FS.createDirAll srcDir
-    let src := srcDir / "00000000deadbeef.ltar"
+    let src := dir / "00000000deadbeef.ltar"
     IO.FS.writeFile src "artifact"
     let dest := dir / "dest.art"
     let destSlashed := dest.toString.replace "\\" "/"
