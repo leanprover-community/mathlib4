@@ -109,7 +109,6 @@ private lemma path_bonds_lt_four_addLeaf_B (hu : u.val + 2 ≤ n)
     (h : (addLeaf (B n) u a b).IsFiniteCartan) :
     a * b + 2 + (if u.val = 0 then 0 else 1) < 4 := by
   let f : Fin (n - 2 - u + 1) → Fin (n + 1) := fun t ↦ (⟨u + t, by lia⟩ : Fin n).castSucc
-  have hf : Function.Injective f := fun s t hst ↦ by simpa [f, Fin.ext_iff] using hst
   have hadj (t : Fin (n - 2 - u)) : addLeaf (B n) u a b (f t.castSucc) (f t.succ) *
       addLeaf (B n) u a b (f t.succ) (f t.castSucc) = 1 := by
     simp only [f, addLeaf_castSucc_castSucc]
@@ -134,7 +133,7 @@ private lemma path_bonds_lt_four_addLeaf_B (hu : u.val + 2 ≤ n)
   have hlast : Fin.last n ∉ Set.range f := fun ⟨t, ht⟩ ↦ Fin.castSucc_ne_last _ ht
   by_cases hu0 : u.val = 0
   -- `u = 0`: the leaf and `n - 1` leave the path
-  · have := h.path_bonds_lt_four f hf hadj
+  · have := h.path_bonds_lt_four f hadj
       [(0, Fin.last n), (Fin.last _, (⟨n - 1, by lia⟩ : Fin n).castSucc)]
       (by simp [-Fin.castSucc_mk, (Fin.castSucc_ne_last _).symm])
       (by
@@ -149,7 +148,7 @@ private lemma path_bonds_lt_four_addLeaf_B (hu : u.val + 2 ≤ n)
       simp only [f, addLeaf_castSucc_castSucc]
       rw [mul_comm, B_mul_of_val_add_one_eq (by simp; lia)]
       simp; lia
-    have := h.path_bonds_lt_four f hf hadj
+    have := h.path_bonds_lt_four f hadj
       [(0, (⟨u - 1, by lia⟩ : Fin n).castSucc), (0, Fin.last n),
         (Fin.last _, (⟨n - 1, by lia⟩ : Fin n).castSucc)]
       (by simp [-Fin.castSucc_mk, Fin.castSucc_ne_last, (Fin.castSucc_ne_last _).symm]; lia)
