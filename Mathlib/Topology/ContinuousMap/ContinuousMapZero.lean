@@ -156,13 +156,16 @@ lemma toContinuousMap_id {s : Set R} [Fact (0 ∈ s)] :
   rfl
 
 /-- A `ZeroHom` on a discrete space `X`, as an element of `C(X, R)₀`. -/
-def ofDiscrete [DiscreteTopology X] (f : ZeroHom X R) : C(X, R)₀ where
-  toFun := f
-  continuous_toFun := continuous_of_discreteTopology
-  map_zero' := map_zero f
+def ofDiscrete [DiscreteTopology X] : ZeroHom X R ≃ C(X, R)₀ where
+  toFun f := ⟨⟨f, continuous_of_discreteTopology⟩, map_zero f⟩
+  invFun f := ⟨f, map_zero f⟩
 
 @[simp]
 lemma coe_ofDiscrete [DiscreteTopology X] (f : ZeroHom X R) : ⇑(ofDiscrete f) = f :=
+  rfl
+
+@[simp]
+lemma coe_ofDiscrete_symm [DiscreteTopology X] (f : C(X, R)₀) : ⇑(ofDiscrete.symm f) = f :=
   rfl
 
 end Basic
