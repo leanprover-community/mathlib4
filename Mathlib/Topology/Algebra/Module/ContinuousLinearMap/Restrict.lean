@@ -80,7 +80,8 @@ theorem toLinearMap_inclusionL {p q : Submodule R M} (h : p ≤ q) :
 theorem coe_inclusionL {p q : Submodule R M} (h : p ≤ q) (x : p) : (inclusionL h x : M) = x :=
   rfl
 
-theorem inclusionL_apply {p q : Submodule R M} (h : p ≤ q) (x : p) : inclusionL h x = ⟨x, h x.2⟩ :=
+theorem inclusionL_apply {p q : Submodule R M} (h : p ≤ q) (x : p) :
+    inclusionL h x = ⟨x, h x.property⟩ :=
   rfl
 
 end Semiring
