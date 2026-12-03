@@ -341,7 +341,7 @@ def tacticPasteString (tac : TSyntax `tactic) (column : Nat) : CoreM String := d
   return (← PrettyPrinter.ppTactic tac).pretty 100 indent column
 
 /--
-Given tactic syntax `tac`, compute the text edit that will paste it into the editor.
+Compute the text edit that will paste tactic `tac` into the editor.
 Return the range that should be replaced, and the new text that will replace it.
 
 - If the goal comes from some existing tactic syntax, align the inserted tactic with this syntax.
@@ -358,47 +358,47 @@ def mkInsertion (tac : TSyntax `tactic) : ClickSuggestionsM (Lsp.Range × String
       pure tac
     else
       `(tactic| on_goal $(Syntax.mkNatLit (onGoal + 1)):num => $tac:tactic)
-  let stx := match goalsAt.tacticInfo.stx with
+  let sourceStx := match goalsAt.tacticInfo.stx with
     |`(by%$tk $[$tacs]*) =>
-      if h : tacs.size = 0 then tk else if goalsAt.useAfter then tacs.back else tacs[0]
-    | stx => stx
+      if _ : tacs.size = 0 then tk else if goalsAt.useAfter then tacs.back else tacs[0]
+    | sourceStx => sourceStx
   let tacFocused ←
     -- Focus with a `·` if there are multiple goals, or the previous tactic is also a `·`.
-    if onGoal = 0 && (1 < numGoals || stx.isOfKind ``cdot) then
+    if onGoal = 0 && (1 < numGoals || sourceStx.isOfKind ``cdot) then
       `(tactic| · $tac:tactic)
     else
       pure tac
-  if let some range := stx.getRange? then
+  if let some range := sourceStx.getRange? then
     let range := fileMap.utf8RangeToLspRange range
     -- If the goal comes from a `by` that the cursor is on, then add a space after the `by`.
     -- Ideally we would add a newline, but it is hard to determine the right indentation level.
-    if stx matches .atom _ "by" then
+    if sourceStx matches .atom _ "by" then
       if cursorPos ≤ range.end then
         let tactic ← tacticPasteString tac (range.end.character + 1)
         return (⟨range.end, range.end⟩, " " ++ tactic)
-    -- If the goal comes from a `tactic` syntax, then align the inserted tactic with it.
+    -- If the source syntax has kind `tactic`, then align the inserted tactic with it.
     let stxCategories := (Parser.parserExtension.getState (← getEnv)).categories
-    if (stxCategories.find! `tactic).kinds.contains stx.getKind then
+    if (stxCategories.find! `tactic).kinds.contains sourceStx.getKind then
       let column := range.start.character
       -- `useAfter` determines whether `tac` should go before or after the existing tactic syntax.
       if goalsAt.useAfter then
         -- Try merging `tac` at the end of the existing tactic syntax.
-        if let some tac ← mergeTactics? ⟨stx⟩ tac then
+        if let some tac ← mergeTactics? ⟨sourceStx⟩ tac then
           return (range, ← tacticPasteString tac column)
         let tactic ← tacticPasteString tacFocused column
         return (⟨range.end, range.end⟩, "\n" ++ .replicate column ' ' ++ tactic)
       else
         -- Try merging `tac` at the start of the existing tactic syntax.
-        if let some tac ← mergeTactics? tac ⟨stx⟩ then
+        if let some tac ← mergeTactics? tac ⟨sourceStx⟩ then
           return (range, ← tacticPasteString tac column)
         let tactic ← tacticPasteString tacFocused column
         return (⟨range.start, range.start⟩, tactic ++ "\n" ++ .replicate column ' ')
   return (⟨cursorPos, cursorPos⟩, ← tacticPasteString tacFocused cursorPos.character)
 
 /--
-Return the new cursor position, given the old one and the range that is being replaced.
-If the cursor is below the replaced range, this preserves the relative position.
-Otherwise, the cursor comes at the end of the inserted text.
+Determine where to place the cursor after replacing `range` with `newText`.
+If the cursor is below the range, preserve the relative position.
+Otherwise, put the cursor at the end of the inserted text.
 -/
 def newCursorPos (current : Lsp.Position) (range : Lsp.Range) (newText : String) : Lsp.Position :=
   let endPos := range.start.advance newText.toRawSubstring

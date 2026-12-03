@@ -55,6 +55,7 @@ local macro "#test" tac:term:max pos:term:max s:str : command =>
   `(command| run_meta testInsertionLogic $tac $pos $s)
 
 -- The inserted tactic respects the 100 character line lenght limit:
+
 /--
 info: example : 1 + 1 = 2 ∧ True := by
   ∣
@@ -74,6 +75,7 @@ example : 1 + 1 = 2 ∧ True := by
 
 
 -- A focus dot is added if there are multiple goals or if the previous tactic was a `·`:
+
 /--
 info: example : 1 = 1 ∧ 1 = 1 := by
   constructor∣
@@ -110,6 +112,7 @@ example : 1 = 1 ∧ 1 = 1 := by
 
 
 -- Subsequent rewriting tactics are merged, on the left and on the right.
+
 /--
 info: example : 1 + 1 = 2 ∧ True := by
   ∣rw [Nat.add_comm]
@@ -188,6 +191,8 @@ example : 1 + 1 = 2 ∧ True := by
 
 
 -- Test the heuristic for where to insert and where to put the cursor afterwards.
+-- This only fails when the cursor is strictly before the first tactic in the `by` block,
+-- because the associated syntax is the `by`, which doesn't tell us where the other tactics are.
 /--
 info: example : 1 + 1 = 2 := by∣
   skip
