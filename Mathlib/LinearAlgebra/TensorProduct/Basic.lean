@@ -315,11 +315,11 @@ in `mapOfCompatibleSMul` below. -/
 def mapOfCompatibleSMulAddMonoidHom : M ⊗[A] N →+ M ⊗[R] N where
   __ :=
     lift (σ₁₂ := RingHom.id A)
-    { toFun := fun m ↦
+    { toFun m :=
       { __ := mk R M N m
-        map_smul' := fun _ _ ↦ (smul_tmul _ _ _).symm }
-      map_add' := fun _ _ ↦ by simp; rfl
-      map_smul' := fun _ _ ↦ rfl }
+        map_smul' _ _ := (smul_tmul _ _ _).symm }
+      map_add' _ _ := by simp; rfl
+      map_smul' _ _ := rfl }
   map_zero' := rfl
 
 @[simp] theorem mapOfCompatibleSMulAddHom_tmul (m n) :
