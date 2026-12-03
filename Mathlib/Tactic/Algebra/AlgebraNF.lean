@@ -27,16 +27,20 @@ namespace Mathlib.Tactic.Algebra
   Used by `cleanup`. -/
 def cleanupSMul (cfg : RingNF.Config) (r : Simp.Result) : MetaM Simp.Result := do
   let thms : SimpTheorems := {}
-  let thms ← [``add_zero, ``add_assoc_rev, ``_root_.mul_one, ``mul_assoc_rev, ``_root_.pow_one,
-    ``mul_neg, ``add_neg, ``one_smul, ``mul_smul_comm, ``Algebra.algebraMap_eq_smul_one
+  let thms ← [``RingNF.add_zero_cs, ``RingNF.add_assoc_rev, ``RingNF.mul_one_cs,
+    ``RingNF.mul_assoc_rev, ``RingNF.pow_one_cs, ``RingNF.mul_neg, ``RingNF.add_neg,
+    ``one_smul, ``mul_smul_comm, ``Algebra.algebraMap_eq_smul_one
     ].foldlM (·.addConst ·) thms
-  let thms ← [``nat_rawCast_0, ``nat_rawCast_1, ``nat_rawCast_2, ``int_rawCast_neg,
-      ``nnrat_rawCast, ``rat_rawCast_neg].foldlM (·.addConst · (post := false)) thms
+  let thms ← [``RingNF.pow_rawCast_1, ``RingNF.nat_rawCast_0, ``RingNF.nat_rawCast_1,
+    ``RingNF.nat_rawCast_2, ``RingNF.int_rawCast_neg, ``RingNF.nnrat_rawCast,
+    ``RingNF.rat_rawCast_neg].foldlM (·.addConst · (post := false)) thms
   let ctx ← Simp.mkContext { zetaDelta := cfg.zetaDelta }
     (simpTheorems := #[thms])
     (congrTheorems := ← getSimpCongrTheorems)
+  let methods := { Lean.Meta.Simp.mkDefaultMethodsCore {} with
+    pre := Simp.andThen RingNF.rawCastNat2Simproc (Simp.preDefault #[]) }
   pure <| ←
-    r.mkEqTrans (← Simp.main r.expr ctx (methods := Lean.Meta.Simp.mkDefaultMethodsCore {})).1
+    r.mkEqTrans (← Simp.main r.expr ctx (methods := methods)).1
 
 /-- Turn scalar multiplication by an explicit constant in `R` into multiplication in `A`.
 

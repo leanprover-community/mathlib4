@@ -1299,16 +1299,16 @@ def isAtomOrDerivable
 
 end
 
-/-- If `e` is `@op t₁ t₂ t₃ inst a b` with `inst` syntactically different from, yet definitionally
-equal to, `stdInst`, return `some inst`. Used so `eval` bridges instance-path differences without
-forcing the kernel to reduce closed operands. -/
-private def diffBinOpInst (e : Expr) (op : Lean.Name) (t₁ t₂ t₃ a b stdInst : Expr) :
+/-- If `e` reduces to `@op t₁ t₂ t₃ inst a b` with `inst` syntactically different from, yet
+definitionally equal to, `stdInst`, return `some inst`. Used so `eval` bridges instance-path
+differences without forcing the kernel to reduce closed operands. -/
+private def diffBinOpInst (e : Expr) (op : Lean.Name) (a b stdInst : Expr) :
     MetaM (Option Expr) := do
   let e' := e.consumeMData
-  if e'.isAppOfArity op 6 && e'.getArg! 0 == t₁ && e'.getArg! 1 == t₂ &&
-      e'.getArg! 2 == t₃ && e'.getArg! 4 == a && e'.getArg! 5 == b then
+  if e'.isAppOfArity op 6 && (e'.getArg! 4).consumeMData == a.consumeMData &&
+      (e'.getArg! 5).consumeMData == b.consumeMData then
     let inst := e'.getArg! 3
-    if inst != stdInst && (← isDefEq inst stdInst) then
+    if inst != stdInst && (← withNewMCtxDepth <| isDefEq inst stdInst) then
       return some inst
   return none
 
@@ -1332,7 +1332,8 @@ partial def eval {u : Lean.Level}
   let els := do
     try rc.derive e
     catch _ => evalAtom rc rcℕ e
-  let .const n _ := (← withReducible <| whnf e).getAppFn | els
+  let e' ← withReducible <| whnf e
+  let .const n _ := e'.getAppFn | els
   match n, c.rα, c.dsα with
   | ``HAdd.hAdd, _, _ | ``Add.add, _, _ => match e with
     | ~q($a + $b) =>
@@ -1340,7 +1341,7 @@ partial def eval {u : Lean.Level}
       let ⟨_, vb, pb⟩ ← eval rc c b
       let ⟨c, vc, p⟩ ← evalAdd rc rcℕ va vb
       if let some (inst : Q(HAdd $α $α $α)) ←
-          diffBinOpInst e ``HAdd.hAdd α α α a b q(@instHAdd $α _) then
+          diffBinOpInst e' ``HAdd.hAdd a b q(@instHAdd $α _) then
         have : $inst =Q @instHAdd $α inferInstance := ⟨⟩
         have : $e =Q @HAdd.hAdd $α $α $α $inst $a $b := ⟨⟩
         return ⟨c, vc, q(hAdd_congr $pa $pb $p (inst := $inst) rfl)⟩
@@ -1352,7 +1353,7 @@ partial def eval {u : Lean.Level}
       let ⟨_, vb, pb⟩ ← eval rc c b
       let ⟨c, vc, p⟩ ← evalMul rc rcℕ va vb
       if let some (inst : Q(HMul $α $α $α)) ←
-          diffBinOpInst e ``HMul.hMul α α α a b q(@instHMul $α _) then
+          diffBinOpInst e' ``HMul.hMul a b q(@instHMul $α _) then
         have : $inst =Q @instHMul $α inferInstance := ⟨⟩
         have : $e =Q @HMul.hMul $α $α $α $inst $a $b := ⟨⟩
         return ⟨c, vc, q(hMul_congr $pa $pb $p (inst := $inst) rfl)⟩
@@ -1375,7 +1376,7 @@ partial def eval {u : Lean.Level}
       let vb' := vb.toExSumNat
       let ⟨c, vc, p⟩ ← evalPow rc rcℕ va vb'
       if let some (inst : Q(HPow $α ℕ $α)) ←
-          diffBinOpInst e ``HPow.hPow α q(ℕ) α a b q(@instHPow $α ℕ _) then
+          diffBinOpInst e' ``HPow.hPow a b q(@instHPow $α ℕ _) then
         have : $inst =Q @instHPow $α ℕ inferInstance := ⟨⟩
         have : $e =Q @HPow.hPow $α ℕ $α $inst $a $b := ⟨⟩
         return ⟨c, vc, q(hPow_congr $pa $pb $p (inst := $inst) rfl)⟩

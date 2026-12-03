@@ -303,31 +303,55 @@ example (a b c d : ℝ) : a + -b + -c + -d = 0 := by
   trace_state
   exact test_sorry
 
-/-!
-Regression tests for issue #44873: `ring` must not force the kernel to reduce closed `ℕ` terms
-(in particular in exponents) via instance-path mismatches.
--/
 section ClosedNatTerms
 
-private def slow : ℕ → ℕ
-  | 0 => 1
-  | n + 1 => slow n + slow n
+private def big : ℕ := 2 ^ 4294967296
+private def big₂ : ℕ := 3 ^ 4294967296
 
-private def big : ℕ := slow 30
+private abbrev MyNat := ℕ
+@[reducible] private def altAdd : HAdd ℕ ℕ ℕ := ⟨Nat.add⟩
+@[reducible] private def altMul : HMul ℕ ℕ ℕ := ⟨Nat.mul⟩
+@[reducible] private def altPow : HPow ℕ ℕ ℕ := ⟨Nat.pow⟩
+@[reducible] private def altRPow {R : Type} [CommSemiring R] : HPow R ℕ R := ⟨(· ^ ·)⟩
+private abbrev myPow {R : Type} [CommSemiring R] (x : R) (n : ℕ) : R :=
+  @HPow.hPow R ℕ R altRPow x n
 
-example : big = big := by ring
+example : big + 0 = big := by ring
 example : big + big = 2 * big := by ring
 example {R : Type} [CommRing R] (x : R) : big • x = big • x := by ring
+example {R : Type} [CommRing R] (x : R) : (big + big) • x = (2 * big) • x := by ring
 example {R : Type} [CommRing R] (x : R) : x ^ big = x ^ big := by ring
 example {R : Type} [CommRing R] (x : R) : x ^ big * x ^ big = x ^ (2 * big) := by ring
 example {R : Type} [CommRing R] (x : R) : (x ^ big) ^ big = x ^ (big * big) := by ring
 example {R : Type} [CommRing R] : (0 : R) ^ (big + 1) = 0 := by ring
+example {R : Type} [CommSemiring R] : (0 : R) ^ (big + 2) = 0 := by ring
+example {R : Type} [CommSemiring R] : (0 : R) ^ ((big + 1) ^ big) = 0 := by ring
+example {R : Type} [CommSemiring R] : (0 : R) ^ ((big + (big + 1) ^ big) ^ big) = 0 := by ring
 example {R : Type} [CommRing R] (x y : R) : (x + y) ^ (2 * big) = ((x + y) ^ big) ^ 2 := by ring
 example {R : Type} [CommRing R] (x : R) : x ^ (big + big) = x ^ (2 * big) := by ring
 example {R : Type} [CommRing R] (x : R) : x ^ (big ^ 2) = x ^ (big * big) := by ring
 example {R : Type} [CommRing R] (x : R) :
     x ^ (big ^ big) * x ^ (big ^ big) = x ^ (2 * big ^ big) := by ring
+example {R : Type} [CommSemiring R] (x : R) :
+    x ^ (big + big₂) = x ^ big * x ^ big₂ := by ring
+example {R : Type} [CommSemiring R] (x : R) :
+    (x ^ big) ^ big₂ = (x ^ big₂) ^ big := by ring
+example {R : Type} [CommSemiring R] (x : R) :
+    x ^ (@HAdd.hAdd ℕ ℕ ℕ altAdd big big) = x ^ (@HMul.hMul ℕ ℕ ℕ altMul 2 big) := by ring
+example {R : Type} [CommSemiring R] (x : R) :
+    x ^ (@HPow.hPow ℕ ℕ ℕ altPow big 2) = x ^ (big * big) := by ring
+example {R : Type} [CommSemiring R] (x : R) :
+    x ^ (@HAdd.hAdd MyNat MyNat MyNat (@instHAdd MyNat instAddNat) big big) =
+      x ^ (2 * big) := by ring
+example {R : Type} [CommSemiring R] (x : R) : myPow x (big + big) = x ^ (2 * big) := by ring
 example {K : Type} [Field K] (x : K) : (x ^ big)⁻¹ = x⁻¹ ^ big := by ring
 example (x : ℕ+) : x ^ big * x ^ big = x ^ (2 * big) := by ring
+example {R : Type} [CommRing R] (x : R) : x ^ big * x ^ big = x ^ (2 * big) := by ring_nf
+example {R : Type} [CommRing R] (f : R → R) (x : R) :
+    f (x ^ big * x ^ big) = f (x ^ (2 * big)) := by ring1_nf
+example {R : Type} [CommRing R] (P : R → Prop) (x : R) (h : P (x ^ (2 * big))) :
+    P (x ^ big * x ^ big) := by
+  ring_nf at h ⊢
+  exact h
 
 end ClosedNatTerms
