@@ -349,8 +349,12 @@ example {R : Type} [CommSemiring R] (x : R) : myPow x (big + big) = x ^ (2 * big
 example {K : Type} [Field K] (x : K) : (x ^ big)⁻¹ = x⁻¹ ^ big := by ring
 example (x : ℕ+) : x ^ big * x ^ big = x ^ (2 * big) := by ring
 example {R : Type} [CommRing R] (x : R) : x ^ big * x ^ big = x ^ (2 * big) := by ring_nf
+example {R : Type} [CommRing R] (x : R) : x ^ big * x ^ big = x ^ (big * 2) := by ring_nf
+example {R : Type} [CommRing R] (x : R) : (x ^ big) ^ big = x ^ (big ^ 2) := by ring_nf
 example {R : Type} [CommRing R] (f : R → R) (x : R) :
     f (x ^ big * x ^ big) = f (x ^ (2 * big)) := by ring1_nf
+example {R : Type} [CommRing R] (f : R → R) (x : R) :
+    f (x ^ big * x ^ big) = f (x ^ (big * 2)) := by ring1_nf
 example {R : Type} [CommRing R] (P : R → Prop) (x : R) (h : P (x ^ (2 * big))) :
     P (x ^ big * x ^ big) := by
   ring_nf at h ⊢

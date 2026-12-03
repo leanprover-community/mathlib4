@@ -82,7 +82,7 @@ def onSubexpressions (eval : Expr → AtomM Simp.Result) (parent : Expr)
         guard <| root || parent != e -- recursion guard
         let r' ← eval e rctx s
         let r ← nctx.simp r'
-        if ← withReducible <| isDefEq r.expr e then return .done { expr := r.expr }
+        if r.expr.cleanupAnnotations == e.cleanupAnnotations then return .done { expr := r.expr }
         pure (.done r)
       catch _ => pure .continue
     let post := Simp.postDefault #[]
