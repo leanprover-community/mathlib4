@@ -234,4 +234,19 @@ for types equipped with the discrete order. -/
 class IsDiscreteOrder (α : Type*) [p : PartialOrder α] where
   le_eq {a b : α} : a ≤ b → a = b
 
+namespace IsDiscreteOrder
+
+theorem ge_eq {α : Type*} [PartialOrder α] [h : IsDiscreteOrder α]
+    {a b : α} (hab : b ≤ a) : a = b :=
+  (h.le_eq hab).symm
+
+attribute [to_dual existing ge_eq] IsDiscreteOrder.le_eq
+
+@[to_dual ge_iff_eq]
+theorem le_iff_eq {α : Type*} [PartialOrder α] [h : IsDiscreteOrder α]
+    {a b : α} : a ≤ b ↔ a = b :=
+  ⟨ h.le_eq , le_of_eq ⟩
+
+end IsDiscreteOrder
+
 end PartialOrder

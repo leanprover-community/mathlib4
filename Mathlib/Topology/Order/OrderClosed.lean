@@ -761,38 +761,27 @@ instance Pi.orderClosedTopology' [Preorder β] [TopologicalSpace β] [OrderClose
 
 namespace PartialOrder.DiscreteOrder
 
-variable {α : Type*} [p : PartialOrder α] [hd : PartialOrder.IsDiscreteOrder α]
+variable {α : Type*} [p : PartialOrder α] [hd : IsDiscreteOrder α]
 
-/-- Principal upper sets in the discrete order are singletons. -/
+@[to_dual]
 theorem Ici_eq_singleton (a : α) : Set.Ici a = {a} := by
   ext x
   rw [Set.mem_Ici, Set.mem_singleton_iff]
-  rw [eq_bot (p := p)]
+  rw [hd.le_iff_eq]
   exact eq_comm
 
-/-- Principal lower sets in the discrete order are singletons. -/
-theorem Iic_eq_singleton (a : α) : Set.Iic a = {a} := by
-  ext x
-  rw [Set.mem_Iic, Set.mem_singleton_iff]
-  rw [eq_bot (p := p)]
-  exact Iff.rfl
-
-instance [TopologicalSpace α] [T1Space α] : ClosedIciTopology α := by
+@[to_dual]
+instance IsDiscreteOrder.toClosedIciTopology [TopologicalSpace α] [T1Space α] :
+    ClosedIciTopology α := by
   constructor
   intro a
   rw [Ici_eq_singleton a]
   exact isClosed_singleton
 
-instance [TopologicalSpace α] [T1Space α] : ClosedIicTopology α := by
+instance IsDiscreteOrder.toOrderClosedTopology [TopologicalSpace α] [ht2 : T2Space α] :
+    OrderClosedTopology α := by
   constructor
-  intro a
-  rw [Iic_eq_singleton a]
-  exact isClosed_singleton
-
-instance [TopologicalSpace α] [ht2 : T2Space α] : OrderClosedTopology α := by
-  constructor
-  rw [eq_bot (p := p)]
-  simp_rw [bot_le_iff_eq]
+  simp_rw [hd.le_iff_eq]
   exact t2_iff_isClosed_diagonal.mp ht2
 
 end PartialOrder.DiscreteOrder
