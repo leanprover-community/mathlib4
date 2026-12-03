@@ -588,8 +588,7 @@ lemma preNormEDS_odd (m : ℤ) : preNormEDS b c d (2 * m + 1) =
 
 /-- The auxiliary sequence for the 2-complement sequence `Wᶜ₂ : ℤ → R` for a normalised EDS
 `W : ℤ → R`, with initial values `W(0) = 0`, `W(1) = 1`, `W(2) = b`, `W(3) = c`, and `W(4) = d * b`.
-
-This is defined in terms of `preNormEDS`. -/
+Note that this is defined in terms of `preNormEDS`. -/
 def preComplEDS₂ (k : ℤ) : R :=
   preNormEDS (b ^ 4) c d (k - 1) ^ 2 * preNormEDS (b ^ 4) c d (k + 2) * if Even k then 1 else b
 
