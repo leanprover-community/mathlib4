@@ -458,9 +458,11 @@ variable {G G' : Type*} [Group G] [Group G']
 
 open Subgroup MonoidHom in
 /-- If `f : G → G'` satisfies `f.ker ≤ H` and both `f.range` and `H` are finitely generated,
-then so is `G`. -/
+then so is `G`. This implies that `G` is finitely generated when there exists a short exact
+sequence `G'' → G → G' → 1` with `G'` and `G''` finitely generated. -/
 @[to_additive /-- If `f : G → G'` satisfies `f.ker ≤ H` and both `f.range` and `H` are finitely
-generated, then so is `G`. -/]
+generated, then so is `G`. This implies that `G` is finitely generated when there exists a short
+exact sequence `G'' → G → G' → 0` with `G'` and `G''` finitely generated. -/]
 theorem IsMulFG.of_ker_le {H : Subgroup G} (f : G →* G') (h : f.ker ≤ H) [IsMulFG H]
     [IsMulFG f.range] :
     IsMulFG G := by
