@@ -5,8 +5,10 @@ Authors: Emlis
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Log.Monotone
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+
+import Mathlib.Analysis.SpecialFunctions.Log.Monotone
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-!
 ## Solvability
@@ -20,6 +22,40 @@ TODO doc
 -/
 
 noncomputable section
+
+namespace Real
+
+open Filter Topology Set
+
+variable {x : ℝ}
+
+public theorem existsUnique_mem_Ico_mul_exp_eq_of_mem_Ico (hx : x ∈ Ico (-(rexp 1)⁻¹) 0) :
+    ∃! t ∈ Ico (-1) 0, t * rexp t = x := by
+  obtain ⟨t, ht, hteq⟩ : ∃ t ∈ Icc (-1) 0, t * rexp t = x :=
+    intermediate_value_Icc (by norm_num) (by fun_prop) ⟨by grind [exp_neg], by simpa using hx.2.le⟩
+  exact ⟨t, ⟨⟨ht.left, by grind⟩, hteq⟩, fun y hy => exp_injective (mul_log_strictMonoOn.injOn
+    (exp_le_exp.mpr hy.left.left) (exp_le_exp.mpr ht.left) (by grind [log_exp]))⟩
+
+-- TODO : refer to `Real.lambertWNegOne`
+public theorem existsUnique_mem_Iic_mul_exp_eq_of_mem_Ico (hx : x ∈ Ico (-(rexp 1)⁻¹) 0) :
+    ∃! t ∈ Iic (-1), t * rexp t = x := by
+  have htend : Tendsto (fun t => t * rexp t) atBot (𝓝 0) := by
+    simpa using tendsto_pow_mul_exp_neg_atTop_nhds_zero 1 |>.comp tendsto_neg_atBot_atTop |>.neg
+  have hl : atBot ≤ 𝓟 (Iic (-1 : ℝ)) := le_principal_iff.mpr <| Iic_mem_atBot (-1)
+  obtain ⟨t, ht, hteq⟩ : ∃ t ∈ Iic (-1), t * rexp t = x :=
+    isPreconnected_Iic.intermediate_value_Ico le_rfl hl (by fun_prop) htend (by grind [exp_neg])
+  exact ⟨t, ⟨ht, hteq⟩, fun y hy => exp_injective <| mul_log_strictAntiOn.injOn
+    ⟨exp_nonneg y, exp_le_exp.mpr hy.left⟩ ⟨exp_nonneg t, exp_le_exp.mpr ht⟩ (by grind [log_exp])⟩
+
+theorem existsUnique_nonneg_mul_exp_eq_of_nonneg (hx : 0 ≤ x) : ∃! t ≥ 0, t * rexp t = x := by
+  obtain ⟨t, ht, hteq⟩ : ∃ t ∈ Ici 0, t * rexp t = x :=
+    isPreconnected_Ici (a := (0 : ℝ)) |>.intermediate_value_Ici le_rfl
+      (le_principal_iff.mpr <| Ici_mem_atTop 0) (by fun_prop)
+      (tendsto_id.atTop_mul_atTop₀ tendsto_exp_atTop) (by grind)
+  exact ⟨t, ⟨ht, hteq⟩, fun u ⟨hu, rfl⟩ => exp_injective <| mul_log_strictMonoOn.injOn
+    (exp_le_exp.mpr (by grind)) (exp_le_exp.mpr (by grind)) (by grind [log_exp])⟩
+
+end Real
 
 namespace Complex
 
@@ -288,14 +324,7 @@ public theorem LambertW.existsUnique_arg_add_im_eq (hθ1 : θ ≠ π) (hθ2 : θ
         simp [← exp_conj, conj_ofReal, conj_I]
       rw [← H, conj_conj]
   · rw [ofReal_zero, zero_mul, exp_zero, mul_one]
-    obtain ⟨x, hx, H⟩ : ∃! t ≥ 0, t * rexp t = ρ := by
-      obtain ⟨t, ht, hteq⟩ : ∃ t ∈ Ici 0, t * rexp t = ρ :=
-        isPreconnected_Ici (a := (0 : ℝ)) |>.intermediate_value_Ici le_rfl
-          (le_principal_iff.mpr <| Ici_mem_atTop 0) (by fun_prop)
-          (tendsto_id.atTop_mul_atTop₀ tendsto_exp_atTop) (by grind)
-      exact ⟨t, ⟨ht, hteq⟩, fun u ⟨hu, rfl⟩ => exp_injective (mul_log_strictMonoOn.injOn
-        (exp_le_exp.mpr (by grind)) (exp_le_exp.mpr (by grind))
-        (by rw [Real.log_exp, Real.log_exp, mul_comm, mul_comm (rexp t), hteq]))⟩
+    obtain ⟨x, hx, H⟩ : ∃! t ≥ 0, t * rexp t = ρ := existsUnique_nonneg_mul_exp_eq_of_nonneg hρ.le
     refine ⟨x, ⟨by simp [arg_eq_zero_iff, hx.left],
       Complex.ext (by simp [exp_ofReal_re, hx]) (by simp)⟩, fun x' ⟨hx'1, hx'2⟩ => ?_⟩
     have him : x'.im = 0 := by grind [arg_neg_iff]
