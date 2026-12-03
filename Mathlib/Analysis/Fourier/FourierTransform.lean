@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Analysis.Fourier.Notation
-public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.InnerProductSpace.NormDet
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
@@ -458,19 +458,20 @@ lemma fourier_comp_linearIsometry (A : W ≃ₗᵢ[ℝ] V) (f : V → E) (w : W)
   simp only [fourier_eq, ← A.inner_map_map, Function.comp_apply,
     ← MeasurePreserving.integral_comp A.measurePreserving A.toHomeomorph.measurableEmbedding]
 
-/-- Precomposing with a linear automorphism `A` rescales the Fourier transform by `|det A|⁻¹` and
-precomposes it with the adjoint of `A⁻¹`. -/
-theorem fourier_comp_linearEquiv (A : V ≃ₗ[ℝ] V) (f : V → E) (w : V) :
-    𝓕 (f ∘ A) w = |A.toLinearMap.det|⁻¹ • 𝓕 f (A.symm.adjoint w) := by
+/-- Equivariance of Fourier transform under linear isomorphism:
+`A : W ≃ₗ[ℝ] V` rescales the Fourier transform by `(LinearMap.normDet A)⁻¹` and precomposes it
+with the adjoint of `A⁻¹`. -/
+theorem fourier_comp_linearEquiv (A : W ≃ₗ[ℝ] V) (f : V → E) (w : W) :
+    𝓕 (f ∘ A) w = A.toLinearMap.normDet⁻¹ • 𝓕 f (A.symm.adjoint w) := by
   have hemb : MeasurableEmbedding A := A.toContinuousLinearEquiv.toHomeomorph.measurableEmbedding
-  repeat rw [fourier_eq']
-  set g : V → E := fun v ↦
-    Complex.exp ((-2 * π * ⟪v, A.symm.adjoint w⟫ : ℝ) * Complex.I) • f v with hg
-  have hcomp (x : V) : Complex.exp ((-2 * π * ⟪x, w⟫ : ℝ) * Complex.I) • (f ∘ A) x = g (A x) := by
-    simp [hg, LinearMap.adjoint_inner_right]
-  simp_rw [hcomp, ← hemb.integral_map g, ← LinearEquiv.coe_toLinearMap,
-    Measure.map_linearMap_addHaar_eq_smul_addHaar volume A.isUnit_det'.ne_zero,
-    integral_smul_measure, ENNReal.toReal_ofReal (abs_nonneg _), abs_inv]
+  rw [fourier_eq, fourier_eq, ← ENNReal.toReal_ofReal (inv_nonneg.2 A.normDet_pos.le),
+    ← integral_smul_measure, ← A.map_volume_eq_smul_volume, hemb.integral_map]
+  simp [LinearMap.adjoint_inner_right]
+
+/-- The case `W = V` of `Real.fourier_comp_linearEquiv`. -/
+theorem fourier_comp_linearEquiv' (A : V ≃ₗ[ℝ] V) (f : V → E) (w : V) :
+    𝓕 (f ∘ A) w = |A.toLinearMap.det|⁻¹ • 𝓕 f (A.symm.adjoint w) := by
+  rw [← LinearMap.normDet_eq_abs_det, fourier_comp_linearEquiv]
 
 lemma fourierInv_eq_fourier_neg (f : V → E) (w : V) :
     𝓕⁻ f w = 𝓕 f (-w) := by
