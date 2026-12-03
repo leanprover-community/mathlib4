@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Order.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bounded monotone sequences converge
 
@@ -58,11 +61,11 @@ class InfConvergenceClass (α : Type*) [Preorder α] [TopologicalSpace α] : Pro
 
 instance OrderDual.supConvergenceClass [Preorder α] [TopologicalSpace α] [InfConvergenceClass α] :
     SupConvergenceClass αᵒᵈ :=
-  ⟨‹InfConvergenceClass α›.1⟩
+  ⟨‹InfConvergenceClass α›.tendsto_coe_atBot_isGLB⟩
 
 instance OrderDual.infConvergenceClass [Preorder α] [TopologicalSpace α] [SupConvergenceClass α] :
     InfConvergenceClass αᵒᵈ :=
-  ⟨‹SupConvergenceClass α›.1⟩
+  ⟨‹SupConvergenceClass α›.tendsto_coe_atTop_isLUB⟩
 
 -- see Note [lower instance priority]
 instance (priority := 100) LinearOrder.supConvergenceClass [TopologicalSpace α] [LinearOrder α]
@@ -71,7 +74,7 @@ instance (priority := 100) LinearOrder.supConvergenceClass [TopologicalSpace α]
   · rcases ha.exists_between hb with ⟨c, hcs, bc, bca⟩
     lift c to s using hcs
     exact (eventually_ge_atTop c).mono fun x hx => bc.trans_le hx
-  · exact Eventually.of_forall fun x => (ha.1 x.2).trans_lt hb
+  · exact Eventually.of_forall fun x => (ha.1 x.property).trans_lt hb
 
 -- see Note [lower instance priority]
 instance (priority := 100) LinearOrder.infConvergenceClass [TopologicalSpace α] [LinearOrder α]
@@ -90,7 +93,7 @@ theorem tendsto_atTop_isLUB (h_mono : Monotone f) (ha : IsLUB (Set.range f) a) :
     Tendsto f atTop (𝓝 a) := by
   suffices Tendsto (rangeFactorization f) atTop atTop from
     (SupConvergenceClass.tendsto_coe_atTop_isLUB _ _ ha).comp this
-  exact h_mono.rangeFactorization.tendsto_atTop_atTop fun b => b.2.imp fun a ha => ha.ge
+  exact h_mono.rangeFactorization.tendsto_atTop_atTop fun b => b.property.imp fun a ha => ha.ge
 
 theorem tendsto_atBot_isLUB (h_anti : Antitone f) (ha : IsLUB (Set.range f) a) :
     Tendsto f atBot (𝓝 a) := by convert! tendsto_atTop_isLUB h_anti.dual_left ha using 1
@@ -131,7 +134,7 @@ end ConditionallyCompletePartialOrder
 section ConditionallyCompleteLattice
 
 theorem tendsto_finsetSup_ciSup {ι} [ConditionallyCompleteLattice α] [OrderBot α]
-    [SupConvergenceClass α] [Nonempty ι] {a : ι → α} (ha : BddAbove (range a)) :
+    [SupConvergenceClass α] {a : ι → α} (ha : BddAbove (range a)) :
     Tendsto (fun F : Finset ι => F.sup a) atTop (𝓝 (⨆ i, a i)) := by
   simpa [ciSup_eq_ciSup_finset ha] using
     tendsto_atTop_ciSup (Finset.monotone_sup a) ha.range_finsetSup
@@ -157,7 +160,7 @@ end ConditionallyCompletePartialOrder
 section ConditionallyCompleteLattice
 
 theorem tendsto_finsetInf_ciInf {ι} [ConditionallyCompleteLattice α] [OrderTop α]
-    [InfConvergenceClass α] [Nonempty ι] {a : ι → α} (ha : BddBelow (range a)) :
+    [InfConvergenceClass α] {a : ι → α} (ha : BddBelow (range a)) :
     Tendsto (fun F : Finset ι => F.inf a) atTop (𝓝 (⨅ i, a i)) :=
   tendsto_finsetSup_ciSup (α := αᵒᵈ) ha
 
@@ -173,9 +176,8 @@ theorem tendsto_atTop_iSup (h_mono : Monotone f) : Tendsto f atTop (𝓝 (⨆ i,
   tendsto_atTop_ciSup h_mono (OrderTop.bddAbove _)
 
 theorem tendsto_finsetSup_iSup {ι} (a : ι → α) :
-    Tendsto (fun F : Finset ι => F.sup a) atTop (𝓝 (⨆ i, a i)) := by
-  simpa [Finset.sup_eq_iSup, ← iSup_eq_iSup_finset a] using
-    tendsto_atTop_iSup (Finset.monotone_sup a)
+    Tendsto (fun F : Finset ι => F.sup a) atTop (𝓝 (⨆ i, a i)) :=
+  tendsto_finsetSup_ciSup (OrderTop.bddAbove _)
 
 theorem tendsto_atBot_iSup (h_anti : Antitone f) : Tendsto f atBot (𝓝 (⨆ i, f i)) :=
   tendsto_atBot_ciSup h_anti (OrderTop.bddAbove _)
