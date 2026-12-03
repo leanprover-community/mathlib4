@@ -37,7 +37,7 @@ Taking `S` to be a single node gives Humphreys' step (4); taking `S` to be a pat
 
 public section
 
-open Finset Function
+open Finset
 
 namespace Matrix
 
@@ -70,8 +70,9 @@ variable [DecidableEq ι]
 
 /-- Adding a node joined to `S` by a bond does not increase the sum of the entries on `S`: the new
 cross terms contribute at most `-2`, which cancels the new diagonal entry `2`. -/
-lemma sum_insert_le {S : Finset ι} {x s : ι} (hx : x ∉ S) (hs : s ∈ S) (h : M s x ≠ 0) :
+lemma sum_insert_le {S : Finset ι} {x s : ι} (hs : s ∈ S) (h : M s x ≠ 0) :
     ∑ i ∈ insert x S, ∑ j ∈ insert x S, M i j ≤ ∑ i ∈ S, ∑ j ∈ S, M i j := by
+  by_cases hx : x ∈ S; · simp [insert_eq_of_mem hx]
   have hxs (t : ι) (ht : t ∈ S) : t ≠ x := ne_of_mem_of_not_mem ht hx
   have h₁ : M s x ≤ -1 := by
     have := hM.offDiag_nonpos s x (hxs s hs)
@@ -91,7 +92,7 @@ lemma sum_insert_le {S : Finset ι} {x s : ι} (hx : x ∉ S) (hs : s ∈ S) (h 
 
 /-- The entries of `M` on a path `f 0, …, f k` sum to at most `2`: add the nodes one at a time,
 each joined to the previous one. -/
-lemma sum_path_le {k : ℕ} (f : Fin (k + 1) → ι) (hf : Injective f)
+lemma sum_path_le {k : ℕ} (f : Fin (k + 1) → ι)
     (hadj : ∀ i : Fin k, M (f i.castSucc) (f i.succ) ≠ 0) :
     ∑ i ∈ univ.image f, ∑ j ∈ univ.image f, M i j ≤ 2 := by
   induction k with
@@ -99,12 +100,10 @@ lemma sum_path_le {k : ℕ} (f : Fin (k + 1) → ι) (hf : Injective f)
   | succ k ih =>
     have himg : univ.image f = insert (f (Fin.last (k + 1))) (univ.image (f ∘ Fin.castSucc)) := by
       ext x; simp [Fin.exists_fin_succ', or_comm, eq_comm]
-    have hnot : f (Fin.last (k + 1)) ∉ univ.image (f ∘ Fin.castSucc) := by
-      simp [hf.eq_iff, Fin.castSucc_ne_last]
     rw [himg]
-    refine (hM.sum_insert_le hnot (s := f (Fin.last k).castSucc) (by simp)
+    refine (hM.sum_insert_le (s := f (Fin.last k).castSucc) (by simp)
       (by simpa using hadj (Fin.last k))).trans ?_
-    exact ih _ (hf.comp (Fin.castSucc_injective _)) fun i ↦ by simpa using hadj i.castSucc
+    exact ih _ fun i ↦ by simpa using hadj i.castSucc
 
 /-- **Master inequality.** Let `d` be a positive symmetriser of `M`, so that `xᵀ (D M) x > 0` for
 `x ≠ 0`. If `d` is constant on the set `S`, the entries of `M` on `S` sum to at most `2`
@@ -118,10 +117,7 @@ theorem sum_mul_lt_four [Fintype ι] {d : ι → ℤ} (hd : (diagonal d * M).Pos
   rcases S.eq_empty_or_nonempty with rfl | ⟨s₀, hs₀⟩; · simp
   have hsym (i j : ι) : d i * M i j = d j * M j i := by simpa using hd.isHermitian.apply j i
   have hne {s j : ι} (hs : s ∈ S) (hj : j ∈ N) : s ≠ j := disjoint_iff_ne.mp hSN s hs j hj
-  have hdpos (i : ι) : 0 < d i := by
-    have := hd.diag_pos (i := i)
-    simp only [diagonal_mul, hM.diag] at this
-    lia
+  have hdpos (i : ι) : 0 < d i := by simpa [diagonal_mul, hM.diag] using hd.diag_pos (i := i)
   set e : ι → ℤ := fun k ↦ if k ∈ S then 1 else 0
   set γ := M *ᵥ e
   have hγ (j : ι) : γ j = ∑ s ∈ S, M j s := by simp [γ, e, mulVec, dotProduct]
@@ -163,7 +159,8 @@ theorem sum_mul_lt_four [Fintype ι] {d : ι → ℤ} (hd : (diagonal d * M).Pos
           refine sum_congr rfl fun s hs ↦ ?_
           rw [← hc s hs, ← mul_assoc, hsym]; ring
       _ ≤ d j * γ j ^ 2 := mul_le_mul_of_nonneg_left hsq (hdpos j).le
-  nlinarith
+  refine lt_of_mul_lt_mul_left ?_ hc0.le
+  linarith [mul_le_mul_of_nonneg_left hq hc0.le]
 
 end IsGeneralizedCartan
 
@@ -174,7 +171,7 @@ include hM
 
 /-- Fewer than four bonds leave a path `f 0, …, f k` of simple bonds. A simple bond forces equal
 symmetriser entries at its ends, so the symmetriser is constant on the path. -/
-theorem path_sum_mul_lt_four {k : ℕ} (f : Fin (k + 1) → ι) (hf : Injective f)
+theorem path_sum_mul_lt_four {k : ℕ} (f : Fin (k + 1) → ι)
     (hadj : ∀ i : Fin k, M (f i.castSucc) (f i.succ) * M (f i.succ) (f i.castSucc) = 1)
     {N : Finset ι} (hN : Disjoint (univ.image f) N) :
     ∑ j ∈ N, ∑ s ∈ univ.image f, M s j * M j s < 4 := by
@@ -189,7 +186,7 @@ theorem path_sum_mul_lt_four {k : ℕ} (f : Fin (k + 1) → ι) (hf : Injective 
       rw [h₁, h₂] at this
       lia
   exact hM.sum_mul_lt_four hd hN (by simpa using hc)
-    (hM.sum_path_le f hf fun i ↦ left_ne_zero_of_mul_eq_one (hadj i))
+    (hM.sum_path_le f fun i ↦ left_ne_zero_of_mul_eq_one (hadj i))
 
 /-- **Step (4) of Humphreys.** A node carries fewer than four bonds in total. -/
 theorem sum_mul_lt_four_of_notMem {i : ι} {N : Finset ι} (hi : i ∉ N) :
