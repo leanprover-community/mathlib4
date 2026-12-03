@@ -27,6 +27,8 @@ open scoped Topology
 section binary
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+--variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+--variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 variable {E : Type*} [AddCommGroup E] [TopologicalSpace E] [Module 𝕜 E]
 variable {F : Type*} [AddCommGroup F] [TopologicalSpace F] [Module 𝕜 F] [ContinuousAdd F]
   [ContinuousSMul 𝕜 F]
