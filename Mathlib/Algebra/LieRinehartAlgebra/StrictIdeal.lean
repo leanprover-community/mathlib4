@@ -17,11 +17,11 @@ This can be defined independently of `R` and of most Lie-Rinehart algebra axioms
 ## Main definitions/statements
 
 * We define `StrictLieRinehartIdeal` to be an `A`-submodule of `L` forming an ideal under the Lie
-bracket, and acting trivially on `A`.
+  bracket, and acting trivially on `A`.
 
 * The inverse image of a strict Lie-Rinehart ideal under a Lie-Rinehart algebra homomorphism over
-`f : L₁ →ₗ⁅.id R A⁆ L₂` is a strict Lie-Rinehart ideal. In particular the kernel of such an `f`
-is a strict ideal.
+  `f : L₁ →ₗ⁅.id R A⁆ L₂` is a strict Lie-Rinehart ideal. In particular the kernel of such an `f`
+  is a strict ideal.
 
 ## Remark on strictness
 

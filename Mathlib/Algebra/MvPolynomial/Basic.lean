@@ -631,9 +631,6 @@ theorem coeff_X [DecidableEq σ] (i : σ) (m) :
     (X i : MvPolynomial σ R).coeff m = if Finsupp.single i 1 = m then 1 else 0 := by
   rw [← coeff_X_pow, pow_one]
 
-@[deprecated (since := "2026-05-25")]
-alias coeff_X' := coeff_X
-
 @[simp]
 theorem coeff_X_same (i : σ) :
     (X i : MvPolynomial σ R).coeff (Finsupp.single i 1) = 1 := by
