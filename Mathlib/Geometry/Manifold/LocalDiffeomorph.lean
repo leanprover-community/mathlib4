@@ -173,8 +173,8 @@ def OpenPartialHomeomorph.toPartialDiffeomorph (e : OpenPartialHomeomorph M N)
   toPartialEquiv := e.toPartialEquiv
   open_source := e.open_source
   open_target := e.open_target
-  contMDiffOn_toFun := ContMDiffOn.mono he fun _ a_1 ↦ a_1
-  contMDiffOn_invFun := ContMDiffOn.mono he' fun _ a_1 ↦ a_1
+  contMDiffOn_toFun := ContMDiffOn.mono he (Subset.refl _)
+  contMDiffOn_invFun := ContMDiffOn.mono he' (Subset.refl _)
 
 lemma OpenPartialHomeomorph.isLocalDiffeomorphAt (e : OpenPartialHomeomorph M N)
     (he : CMDiff[e.source] n e) (he' : CMDiff[e.target] n e.symm) {x : M} (hx : x ∈ e.source) :
