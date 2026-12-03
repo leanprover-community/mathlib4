@@ -153,7 +153,7 @@ theorem exists_image_ball_eq_ball_of_denseRange {v : ι → X} (hv : DenseRange 
     let w : ι → ball (0 : X) 1 := fun i ↦ Homeomorph.unitBall (v i)
     have hw : DenseRange w := Homeomorph.unitBall.surjective.denseRange.comp
       hv Homeomorph.unitBall.continuous
-    have hle (i : ι) : ‖(w i : X)‖ ≤ 1 := (mem_ball_zero_iff.1 (w i).2).le
+    have hle (i : ι) : ‖(w i : X)‖ ≤ 1 := (mem_ball_zero_iff.1 (w i).property).le
     let x : ℓ^∞(ι, X) := ⟨fun i ↦ w i, memℓp_infty ⟨1, forall_mem_range.2 hle⟩⟩
     have hd : ball (0 : X) 1 ⊆ closure (range x) := by
       have := Subtype.dense_iff.1 hw
