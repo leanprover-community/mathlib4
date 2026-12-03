@@ -11,6 +11,11 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 # Domains and ranges of the complex Lambert W function
 
 This file defines the domains and ranges of the complex Lambert W function on each branch.
+
+## References
+
+* [R. M. Corless, G. H. Gonnet, D. E. G. Hare, D. J. Jeffrey and D. E. Knuth, *On the Lambert W
+  function*][corless1996]
 -/
 
 noncomputable section
