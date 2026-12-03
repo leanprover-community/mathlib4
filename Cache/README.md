@@ -141,8 +141,6 @@ Each Lean file's cache is identified by a hash computed from:
    - `lakefile.lean` content
    - `lean-toolchain` content
    - `lake-manifest.json` content
-   - The content of the `key` paths in `Cache/build-inputs.json` (see
-     [Build inputs outside the Lean sources](#build-inputs-outside-the-lean-sources))
    - The Lean compiler's git hash
    - A generation counter (bumped to invalidate all caches)
 
@@ -151,23 +149,24 @@ Each Lean file's cache is identified by a hash computed from:
    - The file's path relative to its package
    - The file's content hash
    - Hashes of all imported files
+   - For a module in `Cache/embedded-files.json`, the content of the files that it reads (see
+     [Embedded files](#embedded-files))
 
 This ensures that any change to toolchain, dependencies, or source files produces a different cache key.
 
-### Build inputs outside the Lean sources
+### Embedded files
 
-`Cache/build-inputs.json` lists the files outside the Lean sources that Mathlib modules
-read while they elaborate. Each path is relative to the repository root, and a directory
-stands for all files below it. The file has two lists:
+`Cache/embedded-files.json` maps each file outside the Lean sources whose content goes into
+build outputs, for example through `include_str`, to the modules that read it. Each path is
+relative to the repository root, and a directory stands for all files below it. The files
+should be UTF-8 text. A change to one of these files changes the hash of the modules that
+read it, and thus of the modules that import them.
 
-- `key`: the content goes into build outputs, for example through `include_str`. These
-  paths are part of the root hash, so a change to one of them invalidates the cache of
-  every module. The files should be UTF-8 text.
-- `read`: the content affects messages only, for example a linter configuration. These
-  paths are not part of the cache key.
+A module that embeds a new file should have that file in this list.
 
-A module that reads a new file during elaboration should have that file in one of the
-two lists.
+Files that affect messages only, for example a linter configuration, are not in the list.
+A module from the cache shows the messages of the build that produced it until the module
+builds again.
 
 ### Cache File Format
 

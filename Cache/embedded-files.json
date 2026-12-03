@@ -1,0 +1,6 @@
+{
+  "widget/src/penrose": [
+    "Mathlib.Tactic.Widget.CommDiag",
+    "Mathlib.Tactic.Widget.StringDiagram"
+  ]
+}
