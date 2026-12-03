@@ -5,9 +5,9 @@ Authors: Kim Morrison, Nicolò Cavalleri
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Pi
+public import Mathlib.Algebra.Algebra.FunLike
 public import Mathlib.Algebra.Algebra.Subalgebra.Basic
-public import Mathlib.Topology.Algebra.InfiniteSum.Basic
+public import Mathlib.Topology.Algebra.InfiniteSum.ContinuousEval
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.Topology.UniformSpace.CompactConvergence
 
@@ -54,13 +54,12 @@ variable [TopologicalSpace α] [TopologicalSpace β] [TopologicalSpace γ]
 instance instMul [Mul β] [ContinuousMul β] : Mul C(α, β) :=
   ⟨fun f g => ⟨f * g, continuous_mul.comp (f.continuous.prodMk g.continuous :)⟩⟩
 
-@[to_additive (attr := norm_cast, simp)]
-theorem coe_mul [Mul β] [ContinuousMul β] (f g : C(α, β)) : ⇑(f * g) = f * g :=
-  rfl
+@[to_additive]
+instance [Mul β] [ContinuousMul β] : IsMulApply C(α, β) where
 
-@[to_additive (attr := simp)]
-theorem mul_apply [Mul β] [ContinuousMul β] (f g : C(α, β)) (x : α) : (f * g) x = f x * g x :=
-  rfl
+@[to_additive (attr := deprecated (since := "2026-11-29"))] alias coe_mul := FunLike.coe_mul
+
+@[to_additive (attr := deprecated (since := "2026-11-29"))] protected alias mul_apply := mul_apply
 
 @[to_additive (attr := simp)]
 theorem mul_comp [Mul γ] [ContinuousMul γ] (f₁ f₂ : C(β, γ)) (g : C(α, β)) :
@@ -73,13 +72,12 @@ theorem mul_comp [Mul γ] [ContinuousMul γ] (f₁ f₂ : C(β, γ)) (g : C(α, 
 instance [One β] : One C(α, β) :=
   ⟨const α 1⟩
 
-@[to_additive (attr := norm_cast, simp)]
-theorem coe_one [One β] : ⇑(1 : C(α, β)) = 1 :=
-  rfl
+@[to_additive]
+instance [One β] : IsOneApply C(α, β) where
 
-@[to_additive (attr := simp)]
-theorem one_apply [One β] (x : α) : (1 : C(α, β)) x = 1 :=
-  rfl
+@[to_additive (attr := deprecated (since := "2026-11-29"))] alias coe_one := FunLike.coe_one
+
+@[to_additive (attr := deprecated (since := "2026-11-29"))] protected alias one_apply := one_apply
 
 @[to_additive (attr := simp)]
 theorem one_comp [One γ] (g : C(α, β)) : (1 : C(β, γ)).comp g = 1 :=
@@ -96,26 +94,22 @@ theorem const_one [One β] : const α (1 : β) = 1 := rfl
 instance [NatCast β] : NatCast C(α, β) :=
   ⟨fun n => ContinuousMap.const _ n⟩
 
-@[simp, norm_cast]
-theorem coe_natCast [NatCast β] (n : ℕ) : ((n : C(α, β)) : α → β) = n :=
-  rfl
+instance [NatCast β] : IsNatCastApply C(α, β) where
 
-@[simp]
-theorem natCast_apply [NatCast β] (n : ℕ) (x : α) : (n : C(α, β)) x = n :=
-  rfl
+@[deprecated (since := "2026-11-29")] alias coe_natCast := FunLike.coe_natCast
+
+@[deprecated (since := "2026-11-29")] alias natCast_apply := natCast_apply_eq_const
 
 /-! ### `Int.cast` -/
 
 instance [IntCast β] : IntCast C(α, β) :=
   ⟨fun n => ContinuousMap.const _ n⟩
 
-@[simp, norm_cast]
-theorem coe_intCast [IntCast β] (n : ℤ) : ((n : C(α, β)) : α → β) = n :=
-  rfl
+instance [IntCast β] : IsIntCastApply C(α, β) where
 
-@[simp]
-theorem intCast_apply [IntCast β] (n : ℤ) (x : α) : (n : C(α, β)) x = n :=
-  rfl
+@[deprecated (since := "2026-11-29")] alias coe_intCast := FunLike.coe_intCast
+
+@[deprecated (since := "2026-11-29")] alias intCast_apply := intCast_apply_eq_const
 
 /-! ### `nsmul` and `pow` -/
 
@@ -123,18 +117,13 @@ theorem intCast_apply [IntCast β] (n : ℤ) (x : α) : (n : C(α, β)) x = n :=
 instance instPow [Monoid β] [ContinuousMul β] : Pow C(α, β) ℕ :=
   ⟨fun f n => ⟨(⇑f) ^ n, f.continuous.pow n⟩⟩
 
-@[to_additive (attr := norm_cast) (reorder := 7 8)]
-theorem coe_pow [Monoid β] [ContinuousMul β] (f : C(α, β)) (n : ℕ) : ⇑(f ^ n) = (⇑f) ^ n :=
-  rfl
+@[to_additive]
+instance [Monoid β] [ContinuousMul β] : IsPowApply ℕ C(α, β) where
 
-@[to_additive (attr := norm_cast)]
-theorem pow_apply [Monoid β] [ContinuousMul β] (f : C(α, β)) (n : ℕ) (x : α) :
-    (f ^ n) x = f x ^ n :=
-  rfl
+@[to_additive (attr := deprecated (since := "2026-11-29")) (reorder := f n)] alias coe_pow :=
+  FunLike.coe_pow
 
--- Don't make auto-generated `coe_nsmul` and `nsmul_apply` simp, as the linter complains they're
--- redundant w.r.t. `coe_smul`
-attribute [simp] coe_pow pow_apply
+@[to_additive (attr := deprecated (since := "2026-11-29"))] protected alias pow_apply := pow_apply
 
 @[to_additive]
 theorem pow_comp [Monoid γ] [ContinuousMul γ] (f : C(β, γ)) (n : ℕ) (g : C(α, β)) :
@@ -149,13 +138,12 @@ attribute [simp] pow_comp
 @[to_additive]
 instance [Inv β] [ContinuousInv β] : Inv C(α, β) where inv f := ⟨f⁻¹, f.continuous.inv⟩
 
-@[to_additive (attr := simp)]
-theorem coe_inv [Inv β] [ContinuousInv β] (f : C(α, β)) : ⇑f⁻¹ = (⇑f)⁻¹ :=
-  rfl
+@[to_additive]
+instance [Inv β] [ContinuousInv β] : IsInvApply C(α, β) where
 
-@[to_additive (attr := simp)]
-theorem inv_apply [Inv β] [ContinuousInv β] (f : C(α, β)) (x : α) : f⁻¹ x = (f x)⁻¹ :=
-  rfl
+@[to_additive (attr := deprecated (since := "2026-11-29"))] alias coe_inv := FunLike.coe_inv
+
+@[to_additive (attr := deprecated (since := "2026-11-29"))] protected alias inv_apply := inv_apply
 
 @[to_additive (attr := simp)]
 theorem inv_comp [Inv γ] [ContinuousInv γ] (f : C(β, γ)) (g : C(α, β)) :
@@ -168,13 +156,12 @@ theorem inv_comp [Inv γ] [ContinuousInv γ] (f : C(β, γ)) (g : C(α, β)) :
 instance [Div β] [ContinuousDiv β] : Div C(α, β) where
   div f g := ⟨f / g, f.continuous.div' g.continuous⟩
 
-@[to_additive (attr := norm_cast, simp)]
-theorem coe_div [Div β] [ContinuousDiv β] (f g : C(α, β)) : ⇑(f / g) = f / g :=
-  rfl
+@[to_additive]
+instance [Div β] [ContinuousDiv β] : IsDivApply C(α, β) where
 
-@[to_additive (attr := simp)]
-theorem div_apply [Div β] [ContinuousDiv β] (f g : C(α, β)) (x : α) : (f / g) x = f x / g x :=
-  rfl
+@[to_additive (attr := deprecated (since := "2026-11-29"))] alias coe_div := FunLike.coe_div
+
+@[to_additive (attr := deprecated (since := "2026-11-29"))] protected alias div_apply := div_apply
 
 @[to_additive (attr := simp)]
 theorem div_comp [Div γ] [ContinuousDiv γ] (f g : C(β, γ)) (h : C(α, β)) :
@@ -187,18 +174,13 @@ theorem div_comp [Div γ] [ContinuousDiv γ] (f g : C(β, γ)) (h : C(α, β)) :
 instance instZPow [Group β] [IsTopologicalGroup β] : Pow C(α, β) ℤ where
   pow f z := ⟨(⇑f) ^ z, f.continuous.zpow z⟩
 
-@[to_additive (attr := norm_cast) (reorder := 7 8)]
-theorem coe_zpow [Group β] [IsTopologicalGroup β] (f : C(α, β)) (z : ℤ) : ⇑(f ^ z) = (⇑f) ^ z :=
-  rfl
-
 @[to_additive]
-theorem zpow_apply [Group β] [IsTopologicalGroup β] (f : C(α, β)) (z : ℤ) (x : α) :
-    (f ^ z) x = f x ^ z :=
-  rfl
+instance [Group β] [IsTopologicalGroup β] : IsPowApply ℤ C(α, β) where
 
--- Don't make auto-generated `coe_zsmul` and `zsmul_apply` simp as the linter complains they're
--- redundant w.r.t. `coe_smul`
-attribute [simp] coe_zpow zpow_apply
+@[to_additive (attr := deprecated (since := "2026-11-29")) (reorder := f n)] alias coe_zpow :=
+  FunLike.coe_pow
+
+@[to_additive (attr := deprecated (since := "2026-11-29"))] alias zpow_apply := pow_apply
 
 @[to_additive]
 theorem zpow_comp [Group γ] [IsTopologicalGroup γ] (f : C(β, γ)) (z : ℤ) (g : C(α, β)) :
@@ -242,36 +224,33 @@ namespace ContinuousMap
 variable {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
 
 @[to_additive]
-instance [Semigroup β] [ContinuousMul β] : Semigroup C(α, β) := fast_instance%
-  coe_injective.semigroup _ coe_mul
+instance [Semigroup β] [ContinuousMul β] : Semigroup C(α, β) := fast_instance% FunLike.semigroup
 
 @[to_additive]
 instance [CommSemigroup β] [ContinuousMul β] : CommSemigroup C(α, β) := fast_instance%
-  coe_injective.commSemigroup _ coe_mul
+  FunLike.commSemigroup
 
 @[to_additive]
 instance [MulOneClass β] [ContinuousMul β] : MulOneClass C(α, β) := fast_instance%
-  coe_injective.mulOneClass _ coe_one coe_mul
+  FunLike.mulOneClass
 
 instance [MulZeroClass β] [ContinuousMul β] : MulZeroClass C(α, β) := fast_instance%
-  coe_injective.mulZeroClass _ coe_zero coe_mul
+  FunLike.mulZeroClass
 
 instance [SemigroupWithZero β] [ContinuousMul β] : SemigroupWithZero C(α, β) := fast_instance%
-  coe_injective.semigroupWithZero _ coe_zero coe_mul
+  FunLike.semigroupWithZero
 
 @[to_additive]
-instance [Monoid β] [ContinuousMul β] : Monoid C(α, β) := fast_instance%
-  coe_injective.monoid _ coe_one coe_mul coe_pow
+instance [Monoid β] [ContinuousMul β] : Monoid C(α, β) := fast_instance% FunLike.monoid
 
 instance [MonoidWithZero β] [ContinuousMul β] : MonoidWithZero C(α, β) := fast_instance%
-  coe_injective.monoidWithZero _ coe_zero coe_one coe_mul coe_pow
+  FunLike.monoidWithZero
 
 @[to_additive]
-instance [CommMonoid β] [ContinuousMul β] : CommMonoid C(α, β) := fast_instance%
-  coe_injective.commMonoid _ coe_one coe_mul coe_pow
+instance [CommMonoid β] [ContinuousMul β] : CommMonoid C(α, β) := fast_instance% FunLike.commMonoid
 
 instance [CommMonoidWithZero β] [ContinuousMul β] : CommMonoidWithZero C(α, β) := fast_instance%
-  coe_injective.commMonoidWithZero _ coe_zero coe_one coe_mul coe_pow
+  FunLike.commMonoidWithZero
 
 @[to_additive]
 instance [LocallyCompactSpace α] [Mul β] [ContinuousMul β] : ContinuousMul C(α, β) :=
@@ -283,13 +262,8 @@ instance [LocallyCompactSpace α] [Mul β] [ContinuousMul β] : ContinuousMul C(
       continuous_eval.comp (continuous_snd.prodMap continuous_id)
     exact h1.mul h2⟩
 
-/-- Coercion to a function as a `MonoidHom`. Similar to `MonoidHom.coeFn`. -/
-@[to_additive (attr := simps)
-  /-- Coercion to a function as an `AddMonoidHom`. Similar to `AddMonoidHom.coeFn`. -/]
-def coeFnMonoidHom [Monoid β] [ContinuousMul β] : C(α, β) →* α → β where
-  toFun f := f
-  map_one' := coe_one
-  map_mul' := coe_mul
+@[to_additive (attr := deprecated (since := "2026-11-29"))] alias coeFnMonoidHom :=
+  FunLike.coeMonoidHom
 
 variable (α) in
 /-- Composition on the left by a (continuous) homomorphism of topological monoids, as a
@@ -313,23 +287,16 @@ def compMonoidHom' {γ : Type*} [TopologicalSpace γ] [MulOneClass γ] [Continuo
   map_one' := one_comp g
   map_mul' f₁ f₂ := mul_comp f₁ f₂ g
 
-@[to_additive (attr := simp)]
-theorem coe_prod [CommMonoid β] [ContinuousMul β] {ι : Type*} (s : Finset ι) (f : ι → C(α, β)) :
-    ⇑(∏ i ∈ s, f i) = ∏ i ∈ s, (f i : α → β) :=
-  map_prod coeFnMonoidHom f s
+@[to_additive (attr := deprecated (since := "2026-11-29"))] alias coe_prod := FunLike.coe_prod
+
+@[to_additive (attr := deprecated (since := "2026-11-29"))] protected alias prod_apply := prod_apply
 
 @[to_additive]
-theorem prod_apply [CommMonoid β] [ContinuousMul β] {ι : Type*} (s : Finset ι) (f : ι → C(α, β))
-    (a : α) : (∏ i ∈ s, f i) a = ∏ i ∈ s, f i a := by simp
-
-@[to_additive]
-instance [Group β] [IsTopologicalGroup β] : Group C(α, β) := fast_instance%
-  coe_injective.group _ coe_one coe_mul coe_inv coe_div coe_pow coe_zpow
+instance [Group β] [IsTopologicalGroup β] : Group C(α, β) := fast_instance% FunLike.group
 
 @[to_additive]
 instance instCommGroupContinuousMap [CommGroup β] [IsTopologicalGroup β] :
-    CommGroup C(α, β) := fast_instance%
-  coe_injective.commGroup _ coe_one coe_mul coe_inv coe_div coe_pow coe_zpow
+    CommGroup C(α, β) := fast_instance% FunLike.commGroup
 
 @[to_additive]
 instance [CommGroup β] [IsTopologicalGroup β] : IsTopologicalGroup C(α, β) where
@@ -353,25 +320,20 @@ instance [CommGroup β] [IsTopologicalGroup β] : IsTopologicalGroup C(α, β) w
       uniformContinuous_inv.comp_tendstoUniformlyOn
         (tendsto_iff_forall_isCompact_tendstoUniformlyOn.mp Filter.tendsto_id K hK)
 
-/-- If an infinite product of functions in `C(α, β)` converges to `g`
-(for the compact-open topology), then the pointwise product converges to `g x` for all `x ∈ α`. -/
-@[to_additive
-  /-- If an infinite sum of functions in `C(α, β)` converges to `g` (for the compact-open topology),
-then the pointwise sum converges to `g x` for all `x ∈ α`. -/]
-theorem hasProd_apply {γ : Type*} [CommMonoid β] [ContinuousMul β]
+@[to_additive (attr := deprecated hasProd_apply +typeChanged (since := "2026-11-30"))]
+protected theorem hasProd_apply {γ : Type*} [CommMonoid β] [ContinuousMul β]
     {f : γ → C(α, β)} {g : C(α, β)} {L : SummationFilter γ} (hf : HasProd f g L) (x : α) :
-    HasProd (fun i : γ => f i x) (g x) L := by
-  let ev : C(α, β) →* β := (Pi.evalMonoidHom _ x).comp coeFnMonoidHom
-  exact hf.map ev (continuous_eval_const x)
+    HasProd (fun i : γ => f i x) (g x) L :=
+  hf.map (FunLike.evalMonoidHom C(α, β) x) (continuous_eval_const x)
 
-@[to_additive]
-theorem multipliable_apply [CommMonoid β] [ContinuousMul β] {γ : Type*} {f : γ → C(α, β)}
+@[to_additive (attr := deprecated multipliable_apply +typeChanged (since := "2026-11-30"))]
+protected theorem multipliable_apply [CommMonoid β] [ContinuousMul β] {γ : Type*} {f : γ → C(α, β)}
     {L : SummationFilter γ} (hf : Multipliable f L) (x : α) : Multipliable (fun i : γ ↦ f i x) L :=
   (hasProd_apply hf.hasProd x).multipliable
 
-@[to_additive]
-theorem tprod_apply [T2Space β] [CommMonoid β] [ContinuousMul β] {γ : Type*} {f : γ → C(α, β)}
-    {L : SummationFilter γ} (hf : Multipliable f L) [L.NeBot] (x : α) :
+@[to_additive (attr := deprecated tprod_apply +typeChanged (since := "2026-11-30"))]
+protected theorem tprod_apply [T2Space β] [CommMonoid β] [ContinuousMul β] {γ : Type*}
+    {f : γ → C(α, β)} {L : SummationFilter γ} (hf : Multipliable f L) [L.NeBot] (x : α) :
     ∏'[L] i : γ, f i x = (∏'[L] i : γ, f i) x :=
   (hasProd_apply hf.hasProd x).tprod_eq
 
@@ -406,61 +368,46 @@ namespace ContinuousMap
 
 instance {α : Type*} {β : Type*} [TopologicalSpace α] [TopologicalSpace β]
     [NonUnitalNonAssocSemiring β] [IsTopologicalSemiring β] : NonUnitalNonAssocSemiring C(α, β) :=
-  fast_instance%
-  coe_injective.nonUnitalNonAssocSemiring _ coe_zero coe_add coe_mul coe_nsmul
+  fast_instance% FunLike.nonUnitalNonAssocSemiring
 
 instance {α : Type*} {β : Type*} [TopologicalSpace α] [TopologicalSpace β] [NonUnitalSemiring β]
     [IsTopologicalSemiring β] : NonUnitalSemiring C(α, β) := fast_instance%
-  coe_injective.nonUnitalSemiring _ coe_zero coe_add coe_mul coe_nsmul
+  FunLike.nonUnitalSemiring
 
 instance {α : Type*} {β : Type*} [TopologicalSpace α] [TopologicalSpace β] [AddMonoidWithOne β]
-    [ContinuousAdd β] : AddMonoidWithOne C(α, β) := fast_instance%
-  coe_injective.addMonoidWithOne _ coe_zero coe_one coe_add coe_nsmul coe_natCast
+    [ContinuousAdd β] : AddMonoidWithOne C(α, β) := fast_instance% FunLike.addMonoidWithOne
 
 instance {α : Type*} {β : Type*} [TopologicalSpace α] [TopologicalSpace β] [NonAssocSemiring β]
-    [IsTopologicalSemiring β] : NonAssocSemiring C(α, β) := fast_instance%
-  coe_injective.nonAssocSemiring _ coe_zero coe_one coe_add coe_mul coe_nsmul coe_natCast
+    [IsTopologicalSemiring β] : NonAssocSemiring C(α, β) := fast_instance% FunLike.nonAssocSemiring
 
 instance {α : Type*} {β : Type*} [TopologicalSpace α] [TopologicalSpace β] [Semiring β]
-    [IsTopologicalSemiring β] : Semiring C(α, β) := fast_instance%
-  coe_injective.semiring _ coe_zero coe_one coe_add coe_mul coe_nsmul coe_pow coe_natCast
+    [IsTopologicalSemiring β] : Semiring C(α, β) := fast_instance% FunLike.semiring
 
 instance {α : Type*} {β : Type*} [TopologicalSpace α] [TopologicalSpace β]
     [NonUnitalNonAssocRing β] [IsTopologicalRing β] : NonUnitalNonAssocRing C(α, β) :=
-  fast_instance%
-  coe_injective.nonUnitalNonAssocRing _ coe_zero coe_add coe_mul coe_neg coe_sub coe_nsmul coe_zsmul
+  fast_instance% FunLike.nonUnitalNonAssocRing
 
 instance {α : Type*} {β : Type*} [TopologicalSpace α] [TopologicalSpace β] [NonUnitalRing β]
-    [IsTopologicalRing β] : NonUnitalRing C(α, β) := fast_instance%
-  coe_injective.nonUnitalRing _ coe_zero coe_add coe_mul coe_neg coe_sub coe_nsmul coe_zsmul
+    [IsTopologicalRing β] : NonUnitalRing C(α, β) := fast_instance% FunLike.nonUnitalRing
 
 instance {α : Type*} {β : Type*} [TopologicalSpace α] [TopologicalSpace β] [NonAssocRing β]
-    [IsTopologicalRing β] : NonAssocRing C(α, β) := fast_instance%
-  coe_injective.nonAssocRing _ coe_zero coe_one coe_add coe_mul coe_neg coe_sub coe_nsmul coe_zsmul
-    coe_natCast coe_intCast
+    [IsTopologicalRing β] : NonAssocRing C(α, β) := fast_instance% FunLike.nonAssocRing
 
 instance instRing {α : Type*} {β : Type*} [TopologicalSpace α] [TopologicalSpace β] [Ring β]
-    [IsTopologicalRing β] : Ring C(α, β) := fast_instance%
-  coe_injective.ring _ coe_zero coe_one coe_add coe_mul coe_neg coe_sub coe_nsmul coe_zsmul coe_pow
-    coe_natCast coe_intCast
+    [IsTopologicalRing β] : Ring C(α, β) := fast_instance% FunLike.ring
 
 instance {α : Type*} {β : Type*} [TopologicalSpace α] [TopologicalSpace β]
     [NonUnitalCommSemiring β] [IsTopologicalSemiring β] : NonUnitalCommSemiring C(α, β) :=
-  fast_instance%
-  coe_injective.nonUnitalCommSemiring _ coe_zero coe_add coe_mul coe_nsmul
+  fast_instance% FunLike.nonUnitalCommSemiring
 
 instance {α : Type*} {β : Type*} [TopologicalSpace α] [TopologicalSpace β] [CommSemiring β]
-    [IsTopologicalSemiring β] : CommSemiring C(α, β) := fast_instance%
-  coe_injective.commSemiring _ coe_zero coe_one coe_add coe_mul coe_nsmul coe_pow coe_natCast
+    [IsTopologicalSemiring β] : CommSemiring C(α, β) := fast_instance% FunLike.commSemiring
 
 instance {α : Type*} {β : Type*} [TopologicalSpace α] [TopologicalSpace β] [NonUnitalCommRing β]
-    [IsTopologicalRing β] : NonUnitalCommRing C(α, β) := fast_instance%
-  coe_injective.nonUnitalCommRing _ coe_zero coe_add coe_mul coe_neg coe_sub coe_nsmul coe_zsmul
+    [IsTopologicalRing β] : NonUnitalCommRing C(α, β) := fast_instance% FunLike.nonUnitalCommRing
 
 instance {α : Type*} {β : Type*} [TopologicalSpace α] [TopologicalSpace β] [CommRing β]
-    [IsTopologicalRing β] : CommRing C(α, β) := fast_instance%
-  coe_injective.commRing _ coe_zero coe_one coe_add coe_mul coe_neg coe_sub coe_nsmul coe_zsmul
-    coe_pow coe_natCast coe_intCast
+    [IsTopologicalRing β] : CommRing C(α, β) := fast_instance% FunLike.commRing
 
 instance {α : Type*} {β : Type*} [TopologicalSpace α] [TopologicalSpace β] [LocallyCompactSpace α]
     [NonUnitalSemiring β] [IsTopologicalSemiring β] : IsTopologicalSemiring C(α, β) where
@@ -478,11 +425,16 @@ protected def _root_.RingHom.compLeftContinuous (α : Type*) {β : Type*} {γ : 
   { g.toMonoidHom.compLeftContinuous α hg, g.toAddMonoidHom.compLeftContinuous α hg with }
 
 /-- Coercion to a function as a `RingHom`. -/
-@[simps!]
+@[deprecated FunLike.coeRingHom +typeChanged (since := "2026-11-29")]
 def coeFnRingHom {α : Type*} {β : Type*} [TopologicalSpace α] [TopologicalSpace β] [Semiring β]
     [IsTopologicalSemiring β] : C(α, β) →+* α → β :=
-  { (coeFnMonoidHom : C(α, β) →* _),
-    (coeFnAddMonoidHom : C(α, β) →+ _) with }
+  { (FunLike.coeMonoidHom _ _ _ : C(α, β) →* _),
+    (FunLike.coeAddMonoidHom _ _ _ : C(α, β) →+ _) with }
+
+@[deprecated FunLike.coeRingHom_apply +typeChanged (since := "2026-11-29")]
+lemma coeFnRingHom_apply {α : Type*} {β : Type*} [TopologicalSpace α] [TopologicalSpace β]
+    [Semiring β] [IsTopologicalSemiring β] (f : C(α, β)) (a : α) :
+  coeFnRingHom f a = f a := rfl
 
 end ContinuousMap
 
@@ -522,6 +474,13 @@ instance instSMul [SMul R M] [ContinuousConstSMul R M] : SMul R C(α, M) :=
   ⟨fun r f => ⟨r • ⇑f, f.continuous.const_smul r⟩⟩
 
 @[to_additive]
+instance [SMul R M] [ContinuousConstSMul R M] : IsSMulApply R C(α, M) where
+
+@[to_additive (attr := deprecated (since := "2026-11-29"))] alias coe_smul := FunLike.coe_smul
+
+@[to_additive (attr := deprecated (since := "2026-11-29"))] protected alias smul_apply := smul_apply
+
+@[to_additive]
 instance [SMul R M] [ContinuousConstSMul R M] : ContinuousConstSMul R C(α, M) where
   continuous_const_smul r := continuous_postcomp ⟨_, continuous_const_smul r⟩
 
@@ -530,15 +489,6 @@ instance [TopologicalSpace R] [SMul R M] [ContinuousSMul R M] :
     ContinuousSMul R C(α, M) :=
   ⟨(continuous_postcomp ⟨_, continuous_smul⟩).comp continuous_prodMk_const⟩
 
-@[to_additive (attr := simp, norm_cast)]
-theorem coe_smul [SMul R M] [ContinuousConstSMul R M] (c : R) (f : C(α, M)) : ⇑(c • f) = c • ⇑f :=
-  rfl
-
-@[to_additive]
-theorem smul_apply [SMul R M] [ContinuousConstSMul R M] (c : R) (f : C(α, M)) (a : α) :
-    (c • f) a = c • f a :=
-  rfl
-
 @[to_additive (attr := simp)]
 theorem smul_comp [SMul R M] [ContinuousConstSMul R M] (r : R) (f : C(β, M)) (g : C(α, β)) :
     (r • f).comp g = r • f.comp g :=
@@ -546,15 +496,13 @@ theorem smul_comp [SMul R M] [ContinuousConstSMul R M] (r : R) (f : C(β, M)) (g
 
 @[to_additive]
 instance [SMul R M] [ContinuousConstSMul R M] [SMul R₁ M] [ContinuousConstSMul R₁ M]
-    [SMulCommClass R R₁ M] : SMulCommClass R R₁ C(α, M) where
-  smul_comm _ _ _ := ext fun _ => smul_comm _ _ _
+    [SMulCommClass R R₁ M] : SMulCommClass R R₁ C(α, M) := FunLike.smulCommClass
 
 instance [SMul R M] [ContinuousConstSMul R M] [SMul R₁ M] [ContinuousConstSMul R₁ M] [SMul R R₁]
-    [IsScalarTower R R₁ M] : IsScalarTower R R₁ C(α, M) where
-  smul_assoc _ _ _ := ext fun _ => smul_assoc _ _ _
+    [IsScalarTower R R₁ M] : IsScalarTower R R₁ C(α, M) := FunLike.isScalarTower
 
 instance [SMul R M] [SMul Rᵐᵒᵖ M] [ContinuousConstSMul R M] [IsCentralScalar R M] :
-    IsCentralScalar R C(α, M) where op_smul_eq_smul _ _ := ext fun _ => op_smul_eq_smul _ _
+    IsCentralScalar R C(α, M) := FunLike.isCentralScalar
 
 instance [SMul R M] [ContinuousConstSMul R M] [Mul M] [ContinuousMul M] [IsScalarTower R M M] :
     IsScalarTower R C(α, M) C(α, M) where
@@ -569,18 +517,17 @@ instance [SMul R M] [ContinuousConstSMul R M] [Mul M] [ContinuousMul M] [SMulCom
   smul_comm _ _ _ := ext fun _ => smul_comm (_ : M) ..
 
 instance [Monoid R] [MulAction R M] [ContinuousConstSMul R M] : MulAction R C(α, M) :=
-  fast_instance% Function.Injective.mulAction _ coe_injective coe_smul
+  fast_instance% FunLike.mulAction
 
 instance [Monoid R] [AddMonoid M] [DistribMulAction R M] [ContinuousAdd M]
     [ContinuousConstSMul R M] : DistribMulAction R C(α, M) := fast_instance%
-  Function.Injective.distribMulAction coeFnAddMonoidHom coe_injective coe_smul
+  FunLike.distribMulAction
 
 variable [Semiring R] [AddCommMonoid M] [AddCommMonoid M₂]
 variable [ContinuousAdd M] [Module R M] [ContinuousConstSMul R M]
 variable [ContinuousAdd M₂] [Module R M₂] [ContinuousConstSMul R M₂]
 
-instance module : Module R C(α, M) := fast_instance%
-  Function.Injective.module R coeFnAddMonoidHom coe_injective coe_smul
+instance module : Module R C(α, M) := fast_instance% FunLike.module
 
 variable (R)
 
@@ -601,19 +548,23 @@ def _root_.ContinuousLinearMap.const (α : Type*) [TopologicalSpace α] : M →L
   map_smul' _ _ := rfl
 
 /-- Coercion to a function as a `LinearMap`. -/
-@[simps]
+@[deprecated FunLike.coeLinearMap +typeChanged (since := "2026-11-29")]
 def coeFnLinearMap : C(α, M) →ₗ[R] α → M :=
-  { (coeFnAddMonoidHom : C(α, M) →+ _) with
-    map_smul' := coe_smul }
+  { (FunLike.coeAddMonoidHom _ _ _ : C(α, M) →+ _) with
+    map_smul' := FunLike.coe_smul }
+
+@[deprecated FunLike.coeLinearMap_apply +typeChanged (since := "2026-11-29")]
+lemma coeFnLinearMap_apply (f : C(α, M)) (a : α) : coeFnLinearMap R f a = f a := rfl
 
 /-- Coercion to a function as a `ContinuousLinearMap`. -/
 @[simps! apply]
 def coeFnCLM : C(α, M) →L[R] α → M where
-  __ := coeFnLinearMap R
+  __ := FunLike.coeLinearMap R C(α, M)
   cont := continuous_coeFun
 
 @[simp]
-lemma toLinearMap_coeFnCLM : (coeFnCLM R (α := α) (M := M)).toLinearMap = coeFnLinearMap R := rfl
+lemma toLinearMap_coeFnCLM :
+    (coeFnCLM R (α := α) (M := M)).toLinearMap = FunLike.coeLinearMap R C(α, M) := rfl
 
 variable (M) in
 /-- Composition on the right by a continuous map, as a `ContinuousLinearMap`. -/
@@ -710,10 +661,13 @@ theorem ContinuousMap.compRightAlgHom_continuous {α β : Type*} [TopologicalSpa
 variable {A}
 
 /-- Coercion to a function as an `AlgHom`. -/
-@[simps!]
+@[deprecated FunLike.coeAlgHom +typeChanged (since := "2026-11-29")]
 def ContinuousMap.coeFnAlgHom : C(α, A) →ₐ[R] α → A :=
   { (ContinuousMap.coeFnRingHom : C(α, A) →+* _) with
     commutes' := fun _ => rfl }
+
+@[deprecated FunLike.coeAlgHom +typeChanged (since := "2026-11-29")]
+lemma ContinuousMap.coeFnAlgHom_apply (f : C(α, A)) (a : α) : coeFnAlgHom R f a = f a := rfl
 
 variable {R}
 
@@ -729,7 +683,7 @@ theorem Subalgebra.separatesPoints_monotone :
   rcases m with ⟨f, ⟨m, rfl⟩⟩
   exact ⟨_, ⟨f, ⟨r m, rfl⟩⟩, w⟩
 
-@[simp]
+@[deprecated algebraMap_apply +typeChanged (since := "2026-11-29")]
 protected theorem ContinuousMap.algebraMap_apply (k : R) (a : α) :
     algebraMap R C(α, A) k a = k • (1 : A) := by
   rw [Algebra.algebraMap_eq_smul_one]
@@ -789,7 +743,7 @@ instance ContinuousMap.subsingleton_subalgebra (α : Type*) [TopologicalSpace α
       ext f
       have h : f = algebraMap R C(α, R) (f default) := by
         ext x'
-        simp only [mul_one, smul_eq_mul, ContinuousMap.algebraMap_apply]
+        simp only [algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply]
         congr
         simp [eq_iff_true_of_subsingleton]
       rw [h]

@@ -392,9 +392,6 @@ theorem support_subset_support_append_left {V : Type u} {G : SimpleGraph V} {u v
     (p : G.Walk u v) (q : G.Walk v w) : p.support ⊆ (p.append q).support :=
   support_prefix_support_append p q |>.subset
 
-@[deprecated (since := "2026-05-25")]
-alias subset_support_append_left := support_subset_support_append_left
-
 theorem support_suffix_support_append {V : Type u} {G : SimpleGraph V} {u v w : V}
     (p : G.Walk u v) (q : G.Walk v w) : q.support <:+ (p.append q).support := by
   simp [support_append_eq_support_dropLast_append]
@@ -403,9 +400,6 @@ theorem support_suffix_support_append {V : Type u} {G : SimpleGraph V} {u v w : 
 theorem support_subset_support_append_right {V : Type u} {G : SimpleGraph V} {u v w : V}
     (p : G.Walk u v) (q : G.Walk v w) : q.support ⊆ (p.append q).support :=
   support_suffix_support_append p q |>.subset
-
-@[deprecated (since := "2026-05-25")]
-alias subset_support_append_right := support_subset_support_append_right
 
 theorem coe_support_append {u v w : V} (p : G.Walk u v) (p' : G.Walk v w) :
     ((p.append p').support : Multiset V) = {u} + p.support.tail + p'.support.tail := by
@@ -625,8 +619,6 @@ lemma nil_take_iff (p : G.Walk u v) (n : ℕ) : (p.take n).Nil ↔ p.Nil ∨ n =
 lemma support_take {u v} (p : G.Walk u v) (n : ℕ) :
     (p.take n).support = p.support.take (n + 1) := by
   induction p generalizing n <;> cases n <;> simp [*, take]
-
-@[deprecated (since := "2026-05-20")] alias take_support_eq_support_take_succ := support_take
 
 @[simp]
 lemma take_take (p : G.Walk u v) (n m : ℕ) :
