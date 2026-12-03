@@ -6,7 +6,7 @@ open Lake DSL
 ## Mathlib dependencies on upstream projects
 -/
 
-require "leanprover-community" / "batteries" from git "https://github.com/fgdorais/batteries" @ "0b2197b92fb262540d68e73a899e6432a075767a"
+require "leanprover-community" / "batteries" from git "https://github.com/fgdorais/batteries" @ "83eb711a4e4bf6d738aadd2c849388bdc5bc3d98"
 require "leanprover-community" / "Qq" @ git "master"
 
 require "leanprover-community" / "aesop" @ git "master"
