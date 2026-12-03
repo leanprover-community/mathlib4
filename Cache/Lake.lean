@@ -136,6 +136,34 @@ def runLogger (x : LoggerIO α) (cfg : LogConfig := {}) : IO α := do
     | throw <| IO.userError "the Lake cache operation failed"
   return a
 
+/-- Runs `x`, Lake's download of the `total` artifacts of the package `name`, and throws if it
+fails. Lake logs each downloaded artifact at the level `info`. A progress line replaces these log
+entries, in the format of the progress line of the legacy cache. Lake's warnings and errors pass
+through. -/
+def downloadWithProgress (name : String) (total : Nat) (x : LoggerIO α) : IO α := do
+  let clearLine := if (← IO.getEnv "TERM").isSome then "\x1b[K" else ""
+  let passThrough : MonadLog BaseIO ← ({ outLv := .warning } : LogConfig).getLogger
+  let done ← IO.mkRef 0
+  let last ← IO.mkRef 0
+  let logger : MonadLog BaseIO := ⟨fun e => do
+    if e.level matches .info && (e.message.splitOn "downloaded artifact").length > 1 then
+      let n ← done.modifyGet fun n => (n + 1, n + 1)
+      let now ← IO.monoMsNow
+      if now - (← last.get) ≥ 100 then
+        last.set now
+        discard <| (do
+          IO.print s!"\r{name}: downloaded {n}/{total} artifacts{clearLine}"
+          (← IO.getStdout).flush).toBaseIO
+    else
+      if (← done.get) > 0 then
+        discard <| (do IO.println ""; (← IO.getStdout).flush).toBaseIO
+      passThrough.logEntry e⟩
+  let .ok a ← (x.run logger).toBaseIO
+    | IO.println ""
+      throw <| IO.userError "the Lake cache operation failed"
+  IO.println s!"\r{name}: {total} artifacts in Lake's cache{clearLine}"
+  return a
+
 /-- The packages that `dir` stages: each subdirectory with an `outputs.jsonl`, by name, mathlib
 last. -/
 def stagedPackages (dir : FilePath) : IO (Array (String × FilePath)) := do
@@ -241,8 +269,8 @@ The download root is `MATHLIB_LAKE_CACHE_GET_URL`, `defaultGetURL` when it is em
 `revisions/<name>/<mathlib-commit>/<package-revision>.jsonl` in its cache. A missing revision file
 of mathlib is an error. A missing revision file of a dependency is a warning, and that dependency
 builds from source. With `force := true`, `get` downloads the revision files and the artifacts
-again, also when Lake's cache holds them. Lake logs each download at the level `info`; `get` shows
-only Lake's warnings and errors, and one line for each package.
+again, also when Lake's cache holds them. `get` shows a progress line for each package
+(`downloadWithProgress`) in place of Lake's log entry for each artifact.
 
 When the workspace pins a package of mathlib's manifest at another revision, or takes it from a
 local directory, Lake builds that package and the packages that import it from source, and `get`
@@ -295,8 +323,7 @@ def get (target : Target) (force := false) : CacheM Unit := do
         continue
     cache.writeMap name map (remoteScope? := some artScope)
     let descrs ← runLogger map.collectOutputDescrs
-    runLogger (service.downloadArtifacts descrs cache artScope force) quiet
-    IO.println s!"{name}: {descrs.size} artifacts in Lake's cache"
+    downloadWithProgress name descrs.size (service.downloadArtifacts descrs cache artScope force)
 
 /-- The environment variable that selects `--lake` for `get`, `get!` and `put`. -/
 def lakeEnvVar : String := "MATHLIB_CACHE_LAKE"
