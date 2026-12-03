@@ -50,9 +50,9 @@ namespace BoundedVariationOn
 /-- The Stieltjes function associated to a bounded variation function. It is given by
 the variation of the function `f.rightLim` from a fixed base point.
 Using right limits ensures the right continuity, which is used to construct Stieltjes measures. -/
-@[simps] noncomputable def stieltjesFunctionRightLim
+@[simps -fullyApplied] noncomputable def stieltjesFunctionRightLim
     (hf : BoundedVariationOn f univ) (x₀ : α) : StieltjesFunction α where
-  toFun x := variationOnFromTo f.rightLim univ x₀ x
+  toFun := variationOnFromTo f.rightLim univ x₀
   mono' := by
     rw [← monotoneOn_univ]
     exact variationOnFromTo.monotoneOn hf.rightLim.locallyBoundedVariationOn (mem_univ _)
@@ -311,7 +311,7 @@ private lemma variationAux_Ioc_le (hf : BoundedVariationOn f univ) {a b : α} (h
     · simp [not_lt.mpr (h.choose_spec a)]
     · simp
   have hα : Nonempty α := ⟨a⟩
-  simp only [variationAux, measureAux, hα, ↓reduceDIte, stieltjesFunctionRightLim, add_apply,
+  simp only [variationAux, measureAux, hα, ↓reduceDIte, stieltjesFunctionRightLim_apply, add_apply,
     StieltjesFunction.measure_Ioc, this, add_zero, ge_iff_le]
   rw [← variationOnFromTo.add hf.rightLim.locallyBoundedVariationOn (mem_univ hα.some) (mem_univ a)
     (mem_univ b), add_sub_cancel_left, variationOnFromTo.eq_of_le _ _ h, univ_inter,
@@ -370,7 +370,7 @@ private lemma variationAux_singleton (hf : BoundedVariationOn f univ) {a : α} :
       simp [this]
     · simp
   simp [measureAux, hα, this, variationOnFromTo.leftLim_eq hf.rightLim, dist_eq_norm_sub,
-    leftLim_rightLim (hf.tendsto_leftLim _), stieltjesFunctionRightLim]
+    leftLim_rightLim (hf.tendsto_leftLim _), stieltjesFunctionRightLim_apply]
 
 private lemma variationAux_eq_variation_vectorMeasure (hf : BoundedVariationOn f univ) :
     hf.variationAux = hf.vectorMeasure.variation := by
