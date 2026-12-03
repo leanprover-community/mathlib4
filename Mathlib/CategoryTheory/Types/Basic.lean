@@ -159,10 +159,8 @@ lemma ofHom_eq {X Y : Type u} (f : X ⟶ Y) : ofHom f = f :=
 @[simp high]
 lemma hom_ofHom {X Y : Type u} (f : X → Y) : Hom.hom (ofHom f) = Fun.mk f := rfl
 
-@[simp]
 lemma ofHom_hom {X Y : Type u} (f : X ⟶ Y) : ofHom (Hom.hom f) = f := rfl
 
-@[simp]
 lemma ofHom_apply {X Y : Type u} (f : X → Y) (x : X) :
     (↾f) x = f x :=
   rfl
@@ -445,6 +443,12 @@ theorem isSplitEpi_iff_surjective {X Y : Type u} (f : X ⟶ Y) :
     IsSplitEpi f ↔ Function.Surjective f :=
   Iff.intro (fun _ => surjective_of_epi _)
     fun hf => (by simp only [(epi_iff_surjective f).mpr hf, isSplitEpi_of_epi])
+
+theorem isSplitMono_iff_injective {X Y : Type u} [Nonempty X] (f : X ⟶ Y) :
+    IsSplitMono f ↔ Function.Injective f := by
+  refine ⟨fun _ ↦ injective_of_mono f, fun hf ↦ ?_⟩
+  obtain ⟨g, hg⟩ := hf.hasLeftInverse
+  exact IsSplitMono.mk' { retraction := ↾g }
 
 end CategoryTheory
 

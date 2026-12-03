@@ -20,7 +20,7 @@ import Mathlib.Algebra.Order.Group.Nat
 import Mathlib.Tactic.Bound.Init
 
 /-!
-## `Plausible`: generators for functions
+# `Plausible`: generators for functions
 
 This file defines `Sampleable` instances for `ℤ → ℤ` injective functions.
 
@@ -318,7 +318,6 @@ protected def shrinkPerm {α : Type} [DecidableEq α] :
     let n ← (sliceSizes k).force
     let i ← List.finRange <| k / n
     pure <| Perm.slice (i * n) n xs
-
 
 /-- Shrink an injective function slicing a segment in the middle of the domain and removing
 the corresponding elements in the codomain, hence maintaining the property that

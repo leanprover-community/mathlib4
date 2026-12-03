@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.Ideal.Maps
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ideals in product rings
 
@@ -17,7 +20,6 @@ product `I × J`, viewed as an ideal of `R × S`. In `ideal_prod_eq` we show tha
 -/
 
 @[expose] public section
-
 
 universe u v
 
