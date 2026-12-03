@@ -92,10 +92,9 @@ def parseEmbeddedPaths (contents : String) : Except String (Array String) := do
 
 /-- Hashes the `embedded` path `path` of `externalInputsFile` and the content of its file. -/
 def hashEmbeddedFile (mathlibDepPath : FilePath) (path : String) : IO UInt64 := do
-  let file := mathlibDepPath / path
-  unless (← file.pathExists) && !(← file.isDir) do
-    throw <| IO.userError s!"{mathlibDepPath / externalInputsFile}: `{path}` is not a file."
-  return hash (path, hashFileContents (← IO.FS.readFile file))
+  let contents ← try IO.FS.readFile (mathlibDepPath / path) catch e =>
+    throw <| IO.userError s!"{mathlibDepPath / externalInputsFile}: `{path}`: {e}"
+  return hash (path, hashFileContents contents)
 
 /--
 Computes the root hash, which mixes `rootHashGeneration`, the hashes of the content of

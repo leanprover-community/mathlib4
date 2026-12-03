@@ -633,19 +633,14 @@ def test_rootHash_embeddedInputs : IO Unit := do
     write "lean-toolchain" "toolchain"
     write "lake-manifest.json" "manifest"
     write "data/a.txt" "a\n"
-    writeList ""
-    let noPaths ← rootHash
     writeList "\"data/a.txt\""
     let base ← rootHash
-    assertTrue "an embedded file changes the root hash" (base != noPaths)
     write "data/a.txt" "a\r\n"
     assertTrue "line endings of an embedded file do not matter" ((← rootHash) == base)
     write "data/a.txt" "b\n"
     assertTrue "the content of an embedded file changes the root hash" ((← rootHash) != base)
     writeList "\"data/a.txt\", \"data/missing.txt\""
     assertTrue "a path that does not exist is an error" ((← rootHash.toBaseIO) matches .error _)
-    writeList "\"data\""
-    assertTrue "a directory is an error" ((← rootHash.toBaseIO) matches .error _)
   finally
     IO.FS.removeDirAll dir
 

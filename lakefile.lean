@@ -91,11 +91,7 @@ target embeddedInputs pkg : Unit := do
   let listFile := pkg.dir / "external-inputs.json"
   let json ← IO.ofExcept <| Lean.Json.parse (← IO.FS.readFile listFile)
   let paths ← IO.ofExcept <| json.getObjValAs? (Array String) "embedded"
-  let jobs ← paths.mapM fun (path : String) => do
-    let file := pkg.dir / path
-    unless (← file.pathExists) && !(← file.isDir) do
-      error s!"{listFile}: `{path}` is not a file."
-    inputTextFile file
+  let jobs ← paths.mapM fun (path : String) => inputTextFile (pkg.dir / path)
   return Job.mixArray jobs (traceCaption := "embedded inputs")
 
 @[default_target]
