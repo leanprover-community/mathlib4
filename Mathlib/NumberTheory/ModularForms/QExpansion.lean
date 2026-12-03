@@ -341,9 +341,8 @@ lemma qExpansion_coeff_eq_intervalIntegral {f : ℍ → ℂ} (hh : 0 < h)
   -- now just complex exponential arithmetic to finish
   simp_rw [deriv_circleMap, this, show u + t * I = τ by rfl,
     show ⟨↑τ, τ.coe_im_pos⟩ = τ by rfl, eq_cuspFunction _ hh.ne' hfper, smul_eq_mul, pow_succ]
-  field_simp [(show 𝕢 h τ ≠ 0 from Complex.exp_ne_zero _), Real.pi_ne_zero, NeZero.ne]
   push_cast
-  ring
+  field_simp [(show 𝕢 h τ ≠ 0 from Complex.exp_ne_zero _), Real.pi_ne_zero, NeZero.ne]
 
 theorem exp_decay_sub_atImInfty {f : ℍ → ℂ} (hh : 0 < h)
     (hfper : Periodic (f ∘ ofComplex) h) (hfhol : MDiff f) (hfbdd : IsBoundedAtImInfty f) :
@@ -739,34 +738,6 @@ lemma hasSum_qExpansion (hh : 0 < h) {k : ℤ} [ModularFormClass F Γ k]
   τ.hasSum_qExpansion hh (periodic_comp_ofComplex f hΓ) (holo f) (bdd_at_infty f)
 
 end ModularForm
-
-namespace ModularFormClass
-
-@[deprecated (since := "2026-05-05")]
-protected alias cuspFunction_smul := ModularForm.cuspFunction_smul
-
-@[deprecated (since := "2026-05-05")]
-protected alias cuspFunction_neg := ModularForm.cuspFunction_neg
-
-@[deprecated (since := "2026-05-05")]
-protected alias cuspFunction_add := ModularForm.cuspFunction_add
-
-@[deprecated (since := "2026-05-05")]
-protected alias cuspFunction_sub := ModularForm.cuspFunction_sub
-
-@[deprecated (since := "2026-05-05")]
-protected alias qExpansion_smul := ModularForm.qExpansion_smul
-
-@[deprecated (since := "2026-05-05")]
-protected alias qExpansion_neg := ModularForm.qExpansion_neg
-
-@[deprecated (since := "2026-05-05")]
-protected alias qExpansion_add := ModularForm.qExpansion_add
-
-@[deprecated (since := "2026-05-05")]
-protected alias qExpansion_sub := ModularForm.qExpansion_sub
-
-end ModularFormClass
 
 end ring
 

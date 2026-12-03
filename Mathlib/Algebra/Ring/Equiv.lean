@@ -49,7 +49,6 @@ assert_not_exists Field Fintype
 
 variable {F α β R S S' : Type*}
 
-
 /-- makes a `NonUnitalRingHom` from the bijective inverse of a `NonUnitalRingHom` -/
 @[simps] def NonUnitalRingHom.inverse
     [NonUnitalNonAssocSemiring R] [NonUnitalNonAssocSemiring S]
@@ -638,8 +637,6 @@ in higher generality -/
 theorem toRingHom_refl : (RingEquiv.refl R : R →+* R) = RingHom.id R :=
   rfl
 
-@[deprecated (since := "2026-05-05")] alias coe_ringHom_refl := toRingHom_refl
-
 @[simp]
 theorem toMonoidHom_trans [NonAssocSemiring S'] (e₁ : R ≃+* S) (e₂ : S ≃+* S') :
     (e₁.trans e₂ : R →* S') = (e₂ : S →* S').comp ↑e₁ :=
@@ -663,8 +660,6 @@ in higher generality -/
 theorem toRingHom_trans [NonAssocSemiring S'] (e₁ : R ≃+* S) (e₂ : S ≃+* S') :
     (e₁.trans e₂ : R →+* S') = (e₂ : S →+* S').comp ↑e₁ :=
   rfl
-
-@[deprecated (since := "2026-05-05")] alias coe_ringHom_trans := toRingHom_trans
 
 end Semiring
 
@@ -788,8 +783,6 @@ theorem symm_comp (e : R ≃+* S) : (e.symm : S →+* R).comp (e : R →+* S) = 
 theorem toRingHom_inj_iff {R S : Type*} [NonAssocSemiring R] [NonAssocSemiring S]
     (f g : R ≃+* S) : f = g ↔ (f : R →+* S) = g :=
   ⟨fun h => by rw [h], fun h => ext <| RingHom.ext_iff.mp h⟩
-
-@[deprecated (since := "2026-05-05")] alias coe_ringHom_inj_iff := toRingHom_inj_iff
 
 -- TODO : rename lemma
 /-- The two paths coercion can take to a `NonUnitalRingEquiv` are equivalent -/
@@ -954,9 +947,6 @@ theorem toRingHom_ofRingHom (f : R →+* S) (g : S →+* R) (h₁ h₂) : ofRing
 @[simp]
 theorem ofRingHom_toRingHom (f : R ≃+* S) (g : S →+* R) (h₁ h₂) : ofRingHom (↑f) g h₁ h₂ = f :=
   ext fun _ ↦ rfl
-
-@[deprecated (since := "2026-05-05")] alias coe_ringHom_ofRingHom := toRingHom_ofRingHom
-@[deprecated (since := "2026-05-05")] alias ofRingHom_coe_ringHom := ofRingHom_toRingHom
 
 @[simp]
 theorem ofRingHom_symm (f : R →+* S) (g : S →+* R) (h₁ h₂) :

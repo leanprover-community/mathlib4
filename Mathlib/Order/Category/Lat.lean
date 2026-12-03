@@ -154,8 +154,8 @@ instance hasForgetToPartOrd : HasForget₂ Lat PartOrd where
 /-- Constructs an isomorphism of lattices from an order isomorphism between them. -/
 @[simps]
 def Iso.mk {α β : Lat.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toLatticeHom
+  inv := ofHom e.symm.toLatticeHom
 
 /-- `OrderDual` as a functor. -/
 @[simps map]

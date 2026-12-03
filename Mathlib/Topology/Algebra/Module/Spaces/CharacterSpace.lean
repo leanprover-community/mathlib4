@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Algebra.Spectrum.Basic
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
 public import Mathlib.Topology.ContinuousMap.Algebra
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Character space of a topological algebra
 
@@ -17,7 +20,6 @@ are also algebra homomorphisms. This space is used in the Gelfand transform, whi
 isomorphism between a commutative C⋆-algebra and continuous functions on the character space
 of the algebra. This, in turn, is used to construct the continuous functional calculus on
 C⋆-algebras.
-
 
 ## Implementation notes
 
@@ -33,7 +35,6 @@ character space, Gelfand transform, functional calculus
 -/
 
 @[expose] public section
-
 
 namespace WeakDual
 
@@ -221,10 +222,10 @@ noncomputable def gelfandTransform : A →ₐ[𝕜] C(characterSpace 𝕜 A, �
   toFun a :=
     { toFun := fun φ => φ a
       continuous_toFun := continuous_eval continuous_induced_dom a }
-  map_one' := by ext a; simp only [coe_mk, coe_one, Pi.one_apply, map_one a]
-  map_mul' a b := by ext; simp only [map_mul, coe_mk, coe_mul, Pi.mul_apply]
-  map_zero' := by ext; simp only [map_zero, coe_mk, coe_zero, Pi.zero_apply]
-  map_add' a b := by ext; simp only [map_add, coe_mk, coe_add, Pi.add_apply]
+  map_one' := by ext a; simp
+  map_mul' a b := by ext; simp
+  map_zero' := by ext; simp
+  map_add' a b := by ext; simp
   commutes' k := by ext; simp [AlgHomClass.commutes]
 
 end GelfandTransform
