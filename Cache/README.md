@@ -163,6 +163,13 @@ repository root, and a directory stands for all files below it. The content of t
 into the root hash. `lakefile.lean` reads the same list, so Lake also rebuilds Mathlib when one
 of these files changes. A module that embeds a new file should have that file in the list.
 
+Every Mathlib module depends on these files, not only the modules that read them. Lake adds a
+dependency (`needs`) to all modules of a library and cannot add one to a single module. The
+cache key follows Lake: each cached module contains the `.trace` file that Lake wrote, and Lake
+rebuilds a module when that trace does not agree with its own. Because the root hash includes
+these files, the two agree for every module. These files change rarely, so the full rebuild
+after a change costs little.
+
 Files that affect messages only, for example a linter configuration, are not in the list.
 A module from the cache shows the messages of the build that produced it until the module
 builds again.
