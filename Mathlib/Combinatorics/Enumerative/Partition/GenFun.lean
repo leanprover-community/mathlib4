@@ -20,7 +20,7 @@ $$
 where $P_n$ is all partitions of $n$, $\#i$ is the count of $i$ in the partition $p$.
 We give the definition `Nat.Partition.genFun` using the first equation, and prove the second
 equation in `Nat.Partition.hasProd_genFun` (with shifted indices). To avoid nested infinite
-expression, the termss in the second equation are defined as `Nat.Partition.genFunTerm`, and its
+expression, the terms in the second equation are defined as `Nat.Partition.genFunTerm`, and its
 equivalence to the infinite sum is shown at `Nat.Partition.hasSum_genFunTerm`.
 
 This generating function can be specialized to
