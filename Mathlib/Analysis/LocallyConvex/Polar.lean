@@ -26,7 +26,7 @@ any bilinear form `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜`, where `𝕜` is a no
 
 * `LinearMap.polar_eq_iInter`: The polar as an intersection.
 * `LinearMap.subset_bipolar`: The polar is a subset of the bipolar.
-* `LinearMap.isClosed_polar`: The polar is closed in the weak topology induced by `B.flip`.
+* `LinearMap.isClosed_polar`: The polar is closed in any topology compatible with `B.flip`.
 
 ## References
 
@@ -69,31 +69,24 @@ variable {B} in
 topology induced by `B.flip` (i.e., for each `x : E`, `B x` is continuous), then the polar (under
 `B`) of any set `s : Set E` is closed.
 
-See also `LinearMap.IsWeak.isClosed_polar` and `LinearMap.IsCompatibleDual.isClosed_polar`. -/
-theorem isClosed_polar [TopologicalSpace F] (hB : ∀ x, Continuous (B x)) (s : Set E) :
-    IsClosed (B.polar s) := by
+See also `LinearMap.isClosed_polar`. -/
+theorem isClosed_polar_of_continuous [TopologicalSpace F] (hB : ∀ x, Continuous (B x))
+    (s : Set E) : IsClosed (B.polar s) := by
   rw [polar_eq_biInter_preimage]
   exact isClosed_biInter fun x _ ↦ Metric.isClosed_closedBall.preimage (hB x)
-
-/-- For a bilinear form `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜`, if `B.flip` induces the weak topology on `F`,
-then the polar (under `B`) of any set `s : Set E` is closed.
-
-See also `LinearMap.isClosed_polar` and `LinearMap.IsCompatibleDual.isClosed_polar`. -/
-theorem IsWeak.isClosed_polar [TopologicalSpace F] [B.flip.IsWeak] (s : Set E) :
-    IsClosed (B.polar s) :=
-  LinearMap.isClosed_polar (IsWeak.continuous_eval B.flip) s
 
 /-- For a bilinear form `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜`, if `B.flip` induces a compatible dual system,
 then the polar (under `B`) of any set `s : Set E` is closed.
 
-See also `LinearMap.isClosed_polar` and `LinearMap.IsWeak.isClosed_polar`. -/
-theorem IsCompatibleDual.isClosed_polar [TopologicalSpace F] [B.flip.IsCompatibleDual]
-    (s : Set E) : IsClosed (B.polar s) :=
-  LinearMap.isClosed_polar (IsCompatibleDual.continuous_eval B.flip) s
+See also `LinearMap.isClosed_polar_of_continuous`. -/
+theorem isClosed_polar [TopologicalSpace F] [B.flip.IsCompatibleDual] (s : Set E) :
+    IsClosed (B.polar s) :=
+  isClosed_polar_of_continuous (IsCompatibleDual.continuous_eval B.flip) s
 
-@[deprecated IsWeak.isClosed_polar +typeChanged (since := "2026-12-02")]
+@[deprecated isClosed_polar_of_continuous +typeChanged (since := "2026-12-02")]
 theorem polar_isClosed (s : Set E) : IsClosed (X := WeakBilin B.flip) (B.polar s) :=
-  IsWeak.isClosed_polar (WeakBilin.pairing B.flip).flip s
+  isClosed_polar_of_continuous (B := (WeakBilin.pairing B.flip).flip)
+    (IsWeak.continuous_eval (WeakBilin.pairing B.flip)) s
 
 @[simp]
 theorem zero_mem_polar (s : Set E) : (0 : F) ∈ B.polar s := fun _ _ => by
