@@ -27,10 +27,11 @@ namespace Mathlib.Tactic.Algebra
   Used by `cleanup`. -/
 def cleanupSMul (cfg : RingNF.Config) (r : Simp.Result) : MetaM Simp.Result := do
   let thms : SimpTheorems := {}
-  let thms ← [``RingNF.add_zero_cs, ``RingNF.add_assoc_rev, ``RingNF.mul_one_cs,
-    ``RingNF.mul_assoc_rev, ``RingNF.pow_one_cs, ``RingNF.mul_neg, ``RingNF.add_neg,
-    ``one_smul, ``mul_smul_comm, ``Algebra.algebraMap_eq_smul_one
-    ].foldlM (·.addConst ·) thms
+  let thms ← [``add_zero, ``RingNF.add_assoc_rev, ``_root_.mul_one, ``RingNF.mul_assoc_rev,
+    ``_root_.pow_one, ``RingNF.mul_neg, ``RingNF.add_neg, ``one_smul, ``mul_smul_comm,
+    ``Algebra.algebraMap_eq_smul_one].foldlM (·.addConst ·) thms
+  let thms ← [``RingNF.add_zero_cs, ``RingNF.mul_one_cs, ``RingNF.pow_one_cs
+    ].foldlM (·.addConst · (prio := 2000)) thms
   let thms ← [``RingNF.pow_rawCast_1, ``RingNF.nat_rawCast_0, ``RingNF.nat_rawCast_1,
     ``RingNF.nat_rawCast_2, ``RingNF.int_rawCast_neg, ``RingNF.nnrat_rawCast,
     ``RingNF.rat_rawCast_neg].foldlM (·.addConst · (post := false)) thms

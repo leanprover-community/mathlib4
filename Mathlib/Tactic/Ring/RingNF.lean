@@ -143,8 +143,10 @@ def cleanup (cfg : RingNF.Config) (r : Simp.Result) : MetaM Simp.Result := do
   | .raw => pure r
   | .SOP => do
     let thms : SimpTheorems := {}
-    let thms ← [``add_zero_cs, ``mul_one_cs, ``pow_one_cs, ``mul_neg, ``add_neg
+    let thms ← [``add_zero, ``_root_.mul_one, ``_root_.pow_one, ``mul_neg, ``add_neg
       ].foldlM (·.addConst ·) thms
+    let thms ← [``add_zero_cs, ``mul_one_cs, ``pow_one_cs
+      ].foldlM (·.addConst · (prio := 2000)) thms
     let thms ← [``pow_rawCast_1, ``nat_rawCast_0, ``nat_rawCast_1, ``nat_rawCast_2,
       ``int_rawCast_neg, ``nnrat_rawCast, ``rat_rawCast_neg, ``add_assoc_rev, ``mul_assoc_rev
       ].foldlM (·.addConst · (post := false)) thms

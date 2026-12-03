@@ -353,5 +353,8 @@ example {R : Type} [CommRing R] (P : R → Prop) (x : R) (h : P (x ^ (2 * big)))
     P (x ^ big * x ^ big) := by
   ring_nf at h ⊢
   exact h
+example {R : Type} [CommRing R] (u : ℤˣ) (x t1 t0 : R) :
+    2 * -x * (-(((u * 1 : ℤˣ) : ℤ) : R) * t1) - ((u : ℤ) : R) * t0 =
+      (((u * 1 : ℤˣ) : ℤ) : R) * (2 * x * t1 - t0) := by ring_nf
 
 end ClosedNatTerms
