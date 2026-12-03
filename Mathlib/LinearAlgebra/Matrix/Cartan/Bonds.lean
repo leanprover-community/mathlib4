@@ -46,15 +46,15 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℤ} (hM :
 include hM
 
 /-- **Master inequality.** Let `d` be a positive symmetriser of `M`, so that `xᵀ (D M) x > 0` for
-`x ≠ 0`. If `d` is constant on the non-empty set `S`, the entries of `M` on `S` sum to at most `2`
+`x ≠ 0`. If `d` is constant on the set `S`, the entries of `M` on `S` sum to at most `2`
 and `N` is disjoint from `S`, then the bonds between `S` and `N` number fewer than four.
 
 With `γⱼ = ∑_{s ∈ S} Mⱼₛ`, expanding the positivity of the form at `2 · 1_S - ∑_{j ∈ N} γⱼ eⱼ` gives
 `∑_{j ∈ N} dⱼ γⱼ² < 4 d_S`, and `dⱼ γⱼ² ≥ d_S ∑_{s ∈ S} Mₛⱼ Mⱼₛ`. -/
 theorem sum_mul_lt_four {d : ι → ℤ} (hd : (diagonal d * M).PosDef) {S N : Finset ι} {c : ℤ}
-    (hS : S.Nonempty) (hSN : Disjoint S N) (hc : ∀ s ∈ S, d s = c)
-    (hq : ∑ s ∈ S, ∑ t ∈ S, M s t ≤ 2) :
+    (hSN : Disjoint S N) (hc : ∀ s ∈ S, d s = c) (hq : ∑ s ∈ S, ∑ t ∈ S, M s t ≤ 2) :
     ∑ j ∈ N, ∑ s ∈ S, M s j * M j s < 4 := by
+  rcases S.eq_empty_or_nonempty with rfl | hS; · simp
   have hsym (i j : ι) : d i * M i j = d j * M j i := by simpa using hd.isHermitian.apply j i
   have hne {s j : ι} (hs : s ∈ S) (hj : j ∈ N) : s ≠ j := disjoint_iff_ne.mp hSN s hs j hj
   have hdpos (i : ι) : 0 < d i := by
@@ -182,7 +182,7 @@ theorem path_sum_mul_lt_four {k : ℕ} (f : Fin (k + 1) → ι) (hf : Function.I
       have := hsym (f i.castSucc) (f i.succ)
       rw [h₁, h₂] at this
       lia
-  exact hM.sum_mul_lt_four hd (by simp) hN (by simpa using hc) (hM.sum_path_le f hf hadj)
+  exact hM.sum_mul_lt_four hd hN (by simpa using hc) (hM.sum_path_le f hf hadj)
 
 /-- **Step (4) of Humphreys.** A node carries fewer than four bonds in total. -/
 theorem sum_mul_lt_four_of_notMem {i : ι} {N : Finset ι} (hi : i ∉ N) :
