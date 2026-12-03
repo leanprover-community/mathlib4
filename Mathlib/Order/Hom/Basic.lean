@@ -115,7 +115,10 @@ infixl:25 " ≃o " => OrderIso
 @[macro_inline]
 instance (α β : Type*) [LE α] [LE β] : FunLike (α ↪o β) α β := RelEmbedding.instFunLike
 @[macro_inline]
-instance (α β : Type*) [LE α] [LE β] : FunLike (α ≃o β) α β := RelIso.instFunLike
+instance (α β : Type*) [LE α] [LE β] : EquivLike (α ≃o β) α β := RelIso.instEquivLike
+@[macro_inline]
+instance (α β : Type*) [LE α] [LE β] : FunLike (α ≃o β) α β :=
+  (instEquivLikeOrderIso α β).toFunLike
 
 section
 
@@ -141,18 +144,12 @@ export OrderIsoClass (map_le_map_iff)
 
 attribute [simp] map_le_map_iff
 
-/-- Turn an element of a type `F` satisfying `OrderIsoClass F α β` into an actual
-`OrderIso`. This is declared as the default coercion from `F` to `α ≃o β`. -/
-@[coe]
+/-- Turn an element of a type `F` satisfying `OrderIsoClass F α β` into an actual `OrderIso`. -/
 def OrderIso.ofClass [LE α] [LE β] [EquivLike F α β] [OrderIsoClass F α β] (f : F) :
     α ≃o β :=
   { EquivLike.toEquiv f with map_rel_iff' := map_le_map_iff f }
 
 @[deprecated (since := "2026-09-02")] alias OrderIsoClass.toOrderIso := OrderIso.ofClass
-
-/-- Any type satisfying `OrderIsoClass` can be cast into `OrderIso` via `OrderIso.ofClass`. -/
-instance [LE α] [LE β] [EquivLike F α β] [OrderIsoClass F α β] : CoeTC F (α ≃o β) :=
-  ⟨.ofClass⟩
 
 -- See note [lower instance priority]
 instance (priority := 100) OrderIsoClass.toOrderHomClass [LE α] [LE β]
@@ -482,7 +479,7 @@ def piIso : (α →o ∀ i, π i) ≃o ∀ i, α →o π i where
   map_rel_iff' := forall_comm
 
 /-- `Subtype.val` as a bundled monotone function. -/
-@[simps -fullyApplied]
+@[simps -fullyApplied, implicit_reducible]
 def Subtype.val (p : α → Prop) : Subtype p →o α :=
   ⟨_root_.Subtype.val, fun _ _ h => h⟩
 
@@ -492,6 +489,17 @@ def _root_.Subtype.orderEmbedding {p q : α → Prop} (h : ∀ a, p a → q a) :
     {x // p x} ↪o {x // q x} :=
   { Subtype.impEmbedding _ _ h with
     map_rel_iff' := by aesop }
+
+/-- `Equiv.subtypeEquivRight` as an order isomorphism. -/
+@[simps! apply_coe toEquiv]
+def _root_.Subtype.orderIso {p q : α → Prop} (h : ∀ a, p a ↔ q a) :
+    {x // p x} ≃o {x // q x} :=
+  { Equiv.subtypeEquivRight h with
+    __ := Subtype.orderEmbedding (h · |>.mp) }
+
+@[simp]
+theorem _root_.Subtype.symm_orderIso {p q : α → Prop} (h : ∀ a, p a ↔ q a) :
+    (Subtype.orderIso h).symm = Subtype.orderIso (h · |>.symm) := rfl
 
 /-- There is a unique monotone map from a subsingleton to itself. -/
 instance unique [Subsingleton α] : Unique (α →o α) where
@@ -782,6 +790,11 @@ instance : EquivLike (α ≃o β) α β :=
 instance : OrderIsoClass (α ≃o β) α β where
   map_le_map_iff f _ _ := f.map_rel_iff'
 
+@[simp]
+protected theorem coe_ofClass [EquivLike F α β] [OrderIsoClass F α β] (f : F) :
+    ⇑(ofClass f) = f := rfl
+
+@[simp]
 theorem toFun_eq_coe {f : α ≃o β} : f.toFun = f :=
   rfl
 
