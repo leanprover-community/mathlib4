@@ -6,6 +6,7 @@ Authors: Pepa Montero
 module
 
 public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.ContMDiff.Basic
@@ -222,6 +223,19 @@ theorem contMDiffOn_localInverseAt_rightInverse
   refine (hf.contMDiffAt_of_contMDiffAt_comp hg ?_).contMDiffWithinAt
   simpa using (hf.contMDiffOn_localInverseAt_symm_trans h (g y) x).contMDiffAt <|
     (OpenPartialHomeomorph.open_source _).mem_nhds (by simpa [hg y] using hy)
+
+theorem localDiffeomorph
+    (h : ContMDiffTransitions I n f) :
+    letI : ChartedSpace H M' := hf.chartedSpaceOfRightInverse hg
+    IsLocalDiffeomorph I I n f := by
+  let : ChartedSpace H M' := hf.chartedSpaceOfRightInverse hg
+  intro x
+  suffices IsLocalDiffeomorphAt I I n (hf.localInverseAt x).symm x by
+    rwa [hf.localInverseAt_symm] at this
+  refine OpenPartialHomeomorph.isLocalDiffeomorphAt I I n (hf.localInverseAt x).symm ?_ ?_ ?_
+  · simpa using (contMDiff_of_rightInverse hf hg h).contMDiffOn
+  · simpa using contMDiffOn_localInverseAt_rightInverse hf hg h x
+  · simp
 
 end IsLocalHomeomorph
 
