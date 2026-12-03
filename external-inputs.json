@@ -6,5 +6,10 @@
     "widget/src/penrose/monoidal.sty",
     "widget/src/penrose/square.sub",
     "widget/src/penrose/triangle.sub"
+  ],
+  "read": [
+    "docs/references.bib",
+    "scripts/forbiddenDirs.json",
+    "scripts/nolints_prime_decls.txt"
   ]
 }

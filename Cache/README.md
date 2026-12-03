@@ -170,6 +170,15 @@ rebuilds a module when that trace does not agree with its own. Because the root 
 these files, the two agree for every module. These files change rarely, so the full rebuild
 after a change costs little.
 
+### Other files that modules read
+
+The `read` field of `external-inputs.json` lists the other files outside the Lean sources that
+modules read while they elaborate, for example the data of a linter. Their content does not go
+into build outputs, so the cache key does not cover them. In a CI build, `lean` can read the
+`embedded` and `read` files and no other file outside the Lean sources and the build outputs
+(see [SECURITY.md](SECURITY.md)). A module that reads a new file should have that file in one
+of the two lists.
+
 ### Cache File Format
 
 Cache files use the `.ltar` format (Lean tar), handled by [leantar](https://github.com/digama0/leangz). Each `.ltar` contains:

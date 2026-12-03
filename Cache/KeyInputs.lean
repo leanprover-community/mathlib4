@@ -84,6 +84,11 @@ Every Mathlib module depends on these files, not only the modules that read them
 gives the cache key the same dependencies, so the `.trace` file in each cached module agrees with
 the trace that Lake computes. These files change rarely, so a full rebuild after a change costs
 little.
+
+The `read` field lists the other files that modules read while they elaborate, for example the
+data of a linter. Their content does not go into build outputs, and the cache key does not cover
+them. In CI, `lean` can read the `embedded` and `read` files and no other file outside the Lean
+sources and the build outputs (see `Cache/SECURITY.md`).
 -/
 def externalInputsFile : FilePath := "external-inputs.json"
 
