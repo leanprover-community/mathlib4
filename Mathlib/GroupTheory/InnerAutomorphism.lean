@@ -53,20 +53,20 @@ variable {G : Type*} [Group G]
 theorem mem_inner_iff {f : MulAut G} : f ∈ inner G ↔ ∃ g : G, conj g = f := MonoidHom.mem_range
 
 @[to_additive]
-theorem conj_mem_inner {g : G} : conj g ∈ inner G := ⟨g, rfl⟩
+theorem conj_mem_inner (g : G) : conj g ∈ inner G := ⟨g, rfl⟩
 
 /-- The inner automorphism group is normal in the full automorphism group. -/
 @[to_additive /-- The inner automorphism group is normal in the full automorphism group. -/]
 instance normal_inner : (inner G).Normal where
-  conj_mem _ := fun ⟨g, hg⟩ h ↦ hg ▸ ⟨h g, (conj_conj h g).symm⟩
+  conj_mem _ := by rintro ⟨g, rfl⟩ h; simpa [conj_conj] using conj_mem_inner (h g)
 
 @[to_additive]
 theorem inner_eq_bot_iff : inner G = ⊥ ↔ IsMulCommutative G :=
   MonoidHom.range_eq_bot_iff.trans conj_eq_one_iff
 
 @[to_additive (attr := simp)]
-theorem inner_eq_bot [IsMulCommutative G] : inner G = ⊥ := by
-  simpa [inner_eq_bot_iff]
+theorem inner_eq_bot [IsMulCommutative G] : inner G = ⊥ :=
+  inner_eq_bot_iff.mpr ‹_›
 
 variable {H : Type*} [Group H]
 

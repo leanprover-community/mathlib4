@@ -644,11 +644,11 @@ theorem mem_comm_iff (nH : H.Normal) {a b : G} : a * b ∈ H ↔ b * a ∈ H :=
 
 @[to_additive (attr := simp)]
 theorem conj_mem_iff [hH : H.Normal] (n g : G) : g * n * g⁻¹ ∈ H ↔ n ∈ H := by
-  rw [mul_assoc, hH.mem_comm_iff, inv_mul_cancel_right]
+  rw [hH.mem_comm_iff, inv_mul_cancel_left]
 
 @[to_additive (attr := simp)]
 theorem conj_inv_mem_iff [hH : H.Normal] (n g : G) : g⁻¹ * n * g ∈ H ↔ n ∈ H := by
-  rw [mul_assoc, hH.mem_comm_iff, mul_inv_cancel_right]
+  rw [hH.mem_comm_iff, mul_inv_cancel_left]
 
 end Normal
 

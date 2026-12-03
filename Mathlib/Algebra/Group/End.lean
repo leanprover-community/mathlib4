@@ -712,13 +712,15 @@ def toPerm : MulAut M →* Equiv.Perm M where
   map_one' := rfl
   map_mul' _ _ := rfl
 
+variable [Group G]
+
 /-- Group conjugation, `MulAut.conj g h = g * h * g⁻¹`, as a monoid homomorphism
 mapping multiplication in `G` into multiplication in the automorphism group `MulAut G`.
 See also the type `ConjAct G` for any group `G`, which has a `MulAction (ConjAct G) G` instance
 where `conj G` acts on `G` by conjugation. -/
 @[to_additive /-- Group conjugation, `AddAut.addConj g h = g + h + -g`, as an additive homomorphism
 mapping addition in `G` into addition in the additive automorphism group `AddAut G`. -/]
-def conj [Group G] : G →* MulAut G where
+def conj : G →* MulAut G where
   toFun g :=
     { toFun h := g * h * g⁻¹
       invFun h := g⁻¹ * h * g
@@ -729,36 +731,35 @@ def conj [Group G] : G →* MulAut G where
   map_one' := by ext; simp
 
 @[to_additive (attr := simp)]
-theorem conj_apply [Group G] (g h : G) : conj g h = g * h * g⁻¹ :=
+theorem conj_apply (g h : G) : conj g h = g * h * g⁻¹ :=
   rfl
 
 @[to_additive (attr := simp)]
-theorem conj_symm_apply [Group G] (g h : G) : (conj g).symm h = g⁻¹ * h * g :=
+theorem conj_symm_apply (g h : G) : (conj g).symm h = g⁻¹ * h * g :=
   rfl
 
 @[to_additive]
-theorem conj_inv_apply [Group G] (g h : G) : (conj g)⁻¹ h = g⁻¹ * h * g :=
+theorem conj_inv_apply (g h : G) : (conj g)⁻¹ h = g⁻¹ * h * g :=
   rfl
 
 @[to_additive]
-theorem conj_conj [Group G] (f : MulAut G) (g : G) : f * conj g * f⁻¹ = conj (f g) := by ext; simp
+theorem conj_conj (f : MulAut G) (g : G) : f * conj g * f⁻¹ = conj (f g) := by ext; simp
 
 @[to_additive]
-theorem conj_apply_conj [Group G] (f : MulAut G) (g : G) : conj f (conj g) = conj (f g) :=
+theorem conj_apply_conj (f : MulAut G) (g : G) : conj f (conj g) = conj (f g) :=
   conj_conj f g
 
 @[to_additive]
-theorem conj_eq_one_iff [Group G] : conj (G := G) = 1 ↔ IsMulCommutative G := by
-  simp only [DFunLike.ext_iff, MonoidHom.one_apply, conj_apply, one_apply, mul_inv_eq_iff_eq_mul,
-    isMulCommutative_iff]
+theorem conj_eq_one_iff : conj (G := G) = 1 ↔ IsMulCommutative G := by
+  simp [DFunLike.ext_iff, mul_inv_eq_iff_eq_mul, isMulCommutative_iff]
 
 @[to_additive (attr := simp)]
-theorem conj_eq_one [Group G] [IsMulCommutative G] : conj (G := G) = 1 := by
-  simpa only [conj_eq_one_iff]
+theorem conj_eq_one [IsMulCommutative G] : conj (G := G) = 1 :=
+  conj_eq_one_iff.mpr ‹_›
 
 /-- Isomorphic groups have isomorphic automorphism groups. -/
 @[to_additive (attr := simps) /-- Isomorphic groups have isomorphic automorphism groups. -/]
-def congr [Group G] {H : Type*} [Group H] (ϕ : G ≃* H) :
+def congr {H : Type*} [Group H] (ϕ : G ≃* H) :
     MulAut G ≃* MulAut H where
   toFun f := ϕ.symm.trans (f.trans ϕ)
   invFun f := ϕ.trans (f.trans ϕ.symm)
@@ -767,11 +768,11 @@ def congr [Group G] {H : Type*} [Group H] (ϕ : G ≃* H) :
   map_mul' := by simp [DFunLike.ext_iff]
 
 @[to_additive]
-theorem congr_conj [Group G] {H} [Group H] (e : G ≃* H) (g : G) :
+theorem congr_conj {H} [Group H] (e : G ≃* H) (g : G) :
     MulAut.congr e (conj g) = conj (e g) := by ext; simp
 
 @[to_additive]
-theorem congr_comp_conj [Group G] {H} [Group H] (e : G ≃* H) :
+theorem congr_comp_conj {H} [Group H] (e : G ≃* H) :
     (MulAut.congr e : MulAut G →* MulAut H).comp conj = conj.comp e :=
   MonoidHom.ext (congr_conj e)
 
