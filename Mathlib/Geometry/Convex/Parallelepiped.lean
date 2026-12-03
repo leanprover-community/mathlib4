@@ -57,7 +57,8 @@ theorem LinearIndependent.sum_smul_mem_parallelepiped_iff {v : ι → E}
     ∑ i, t i • v i ∈ parallelepiped K v ↔ t ∈ Icc 0 1 := by
   refine ⟨fun h ↦ ?_, fun ht ↦ ⟨t, ht, rfl⟩⟩
   obtain ⟨t', ht', hsum⟩ := (mem_parallelepiped_iff v _).mp h
-  exact funext (Fintype.linearIndependent_iffₛ.mp hv _ _ hsum) ▸ ht'
+  convert ht'
+  exact funext (Fintype.linearIndependent_iffₛ.mp hv _ _ hsum)
 
 theorem parallelepiped_basis_eq (b : Basis ι K E) :
     parallelepiped K b = {x | ∀ i, b.repr x i ∈ Set.Icc 0 1} := by
