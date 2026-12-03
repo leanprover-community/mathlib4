@@ -218,7 +218,7 @@ theorem forget_map {U V : Over X} {f : U ⟶ V} : (forget X).map f = f.left :=
   rfl
 
 /-- The natural cocone over the forgetful functor `Over X ⥤ T` with cocone point `X`. -/
-@[to_dual (attr := simps)
+@[to_dual (attr := simps, implicit_reducible)
 /-- The natural cone over the forgetful functor `Under X ⥤ T` with cone point `X`. -/]
 def forgetCocone (X : T) : Limits.Cocone (forget X) :=
   { pt := X
@@ -321,7 +321,7 @@ lemma mapCongr_rfl {X Y : T} (f : X ⟶ Y) :
 
 variable (T) in
 /-- The functor defined by the over categories -/
-@[simps] def mapFunctor : T ⥤ Cat where
+@[simps, implicit_reducible] def mapFunctor : T ⥤ Cat where
   obj X := ↧(Over X)
   map f := (map f).toCatHom
   map_id X := congr($(mapId_eq X).toCatHom)
@@ -423,13 +423,13 @@ section IteratedSlice
 variable (f : Over X)
 
 /-- Given f : Y ⟶ X, this is the obvious functor from (T/X)/f to T/Y -/
-@[simps]
+@[simps, implicit_reducible]
 def iteratedSliceForward : Over f ⥤ Over f.left where
   obj α := Over.mk α.hom.left
   map κ := Over.homMk κ.left.left (by dsimp; rw [← Over.w κ]; rfl)
 
 /-- Given f : Y ⟶ X, this is the obvious functor from T/Y to (T/X)/f -/
-@[simps]
+@[simps, implicit_reducible]
 def iteratedSliceBackward : Over f.left ⥤ Over f where
   obj g := mk (homMk g.hom : mk (g.hom ≫ f.hom) ⟶ f)
   map α := homMk (homMk α.left (w_assoc α f.hom)) (OverMorphism.ext (w α))
@@ -438,10 +438,8 @@ theorem iteratedSliceBackward_forget (f : Over X) :
     iteratedSliceBackward f ⋙ Over.forget f = Over.map f.hom :=
   rfl
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- Given f : Y ⟶ X, we have an equivalence between (T/X)/f and T/Y -/
-@[simps]
+@[simps, implicit_reducible]
 def iteratedSliceEquiv : Over f ≌ Over f.left where
   functor := iteratedSliceForward f
   inverse := iteratedSliceBackward f
@@ -464,7 +462,6 @@ def iteratedSliceForwardNaturalityIso {g : Over X} (p : f ⟶ g) :
     iteratedSliceForward f ⋙ Over.map p.left ≅ Over.map p ⋙ iteratedSliceForward g :=
   Iso.refl _
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The natural isomorphism relating the functor `Over.map p` to the functor `Over.map p.left`,
 mediated by the underlying functor of the iterated slice equivalence.
 Note that `iteratedSliceForward` can in fact be considered as a natural transformation from the
@@ -578,7 +575,7 @@ instance isRightAdjoint_post {Y : D} {G : D ⥤ T} [G.IsRightAdjoint] :
   ⟨_, ⟨postAdjunctionRight (Adjunction.ofIsRightAdjoint G)⟩⟩
 
 /-- An equivalence of categories induces an equivalence on over categories. -/
-@[to_dual (attr := simps)
+@[to_dual (attr := simps, implicit_reducible)
 /-- An equivalence of categories induces an equivalence on under categories. -/]
 def postEquiv (F : T ≌ D) : Over X ≌ Over (F.functor.obj X) where
   functor := Over.post F.functor
@@ -597,7 +594,7 @@ open Limits
 
 variable {X} in
 /-- If `X : T` is terminal, then the over category of `X` is equivalent to `T`. -/
-@[to_dual (attr := simps)
+@[to_dual (attr := simps, implicit_reducible)
 /-- If `X : T` is initial, then the under category of `X` is equivalent to `T`. -/]
 def equivalenceOfIsTerminal (hX : IsTerminal X) : Over X ≌ T where
   functor := forget X
@@ -607,25 +604,22 @@ def equivalenceOfIsTerminal (hX : IsTerminal X) : Over X ≌ T where
 
 /-- The induced functor to `Over X` from a functor `J ⥤ C` and natural maps `sᵢ : X ⟶ Dᵢ`.
 For the converse direction see `CategoryTheory.WithTerminal.commaFromOver`. -/
-@[to_dual (attr := simps)
+@[to_dual (attr := simps, implicit_reducible)
 /-- The induced functor to `Under X` from a functor `J ⥤ C` and natural maps `sᵢ : X ⟶ Dᵢ`. -/]
 protected def lift {J : Type*} [Category* J] (D : J ⥤ T) {X : T} (s : D ⟶ (Functor.const J).obj X) :
     J ⥤ Over X where
   obj j := mk (s.app j)
   map f := homMk (D.map f) (by simp)
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- The induced cone on `Over X` on the lifted functor. -/
-@[to_dual (attr := simps) /-- The induced cocone on `Under X` from on the lifted functor. -/]
+@[to_dual (attr := simps, implicit_reducible)
+/-- The induced cocone on `Under X` from on the lifted functor. -/]
 def liftCone {J : Type*} [Category* J] (D : J ⥤ T) {X : T} (s : D ⟶ (Functor.const J).obj X)
     (c : Cone D) (p : c.pt ⟶ X) (hp : ∀ j, c.π.app j ≫ s.app j = p) :
     Cone (Over.lift D s) where
   pt := mk p
   π.app j := homMk (c.π.app j)
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- The lifted cone on `Over X` is a limit cone if the original cone was limiting
 and `J` is nonempty. -/
 @[to_dual
@@ -653,7 +647,7 @@ end Over
 Restrict a cone to the diagram over `j`. This preserves being limiting if the forgetful functor
 `Over j ⥤ J` is initial (see `CategoryTheory.Limits.IsLimit.overPost`).
 -/
-@[to_dual (attr := simps)
+@[to_dual (attr := simps, implicit_reducible)
 /--
 Restrict a cocone to the diagram under `j`. This preserves being colimiting if the forgetful functor
 `Over j ⥤ J` is final (see `CategoryTheory.Limits.IsColimit.underPost`).
@@ -668,7 +662,7 @@ namespace CostructuredArrow
 
 /-- Reinterpreting an `F`-costructured arrow `F.obj d ⟶ X` as an arrow over `X` induces a functor
     `CostructuredArrow F X ⥤ Over X`. -/
-@[to_dual (attr := simps! obj_hom) (reorder := F X)
+@[to_dual (attr := simps! obj_hom, implicit_reducible) (reorder := F X)
 /-- Reinterpreting an `F`-structured arrow `X ⟶ F.obj d` as an arrow under `X` induces a functor
     `StructuredArrow X F ⥤ Under X`.
 -/, simps! obj_left map_left]
@@ -701,17 +695,15 @@ namespace costructuredArrowToOverEquivalence
 
 variable (F : D ⥤ T) {X : T} (Y : Over X)
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- Auxiliary definition for `costructuredArrowToOverEquivalence`. -/
-@[simps]
+@[simps, implicit_reducible]
 def functor : CostructuredArrow (toOver F X) Y ⥤ CostructuredArrow F Y.left where
   obj Z := CostructuredArrow.mk Z.hom.left
   map f :=
     CostructuredArrow.homMk f.left.left (by rw [← CostructuredArrow.w f]; dsimp)
 
 /-- Auxiliary definition for `costructuredArrowToOverEquivalence`. -/
-@[simps]
+@[simps, implicit_reducible]
 def inverse : CostructuredArrow F Y.left ⥤ CostructuredArrow (toOver F X) Y where
   obj Z :=
     CostructuredArrow.mk (Y := CostructuredArrow.mk (Z.hom ≫ Y.hom))
@@ -723,18 +715,16 @@ def inverse : CostructuredArrow F Y.left ⥤ CostructuredArrow (toOver F X) Y wh
 
 end costructuredArrowToOverEquivalence
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- A category of costructured arrows for a functor `toOver F X` identifies
 to a category of costructured arrows for `F`. -/
+@[simps, implicit_reducible]
 def costructuredArrowToOverEquivalence (F : D ⥤ T) {X : T} (Y : Over X) :
     CostructuredArrow (toOver F X) Y ≌ CostructuredArrow F Y.left where
   functor := costructuredArrowToOverEquivalence.functor F Y
   inverse := costructuredArrowToOverEquivalence.inverse F Y
   unitIso :=
     NatIso.ofComponents (fun f ↦
-      CostructuredArrow.isoMk (CostructuredArrow.isoMk (Iso.refl _)
-        (by simpa using f.hom.w)))
+      CostructuredArrow.isoMk (CostructuredArrow.isoMk (Iso.refl _)))
   counitIso := Iso.refl _
 
 end CostructuredArrow
@@ -762,7 +752,7 @@ variable {S : Type u₂} [Category.{v₂} S]
 /-- Given `X : T`, to upgrade a functor `F : S ⥤ T` to a functor `S ⥤ Over X`, it suffices to
     provide maps `F.obj Y ⟶ X` for all `Y` making the obvious triangles involving all `F.map g`
     commute. -/
-@[to_dual (attr := simps!)
+@[to_dual (attr := simps!, implicit_reducible)
 /-- Given `X : T`, to upgrade a functor `F : S ⥤ T` to a functor `S ⥤ Under X`, it suffices to
     provide maps `X ⟶ F.obj Y` for all `Y` making the obvious triangles involving all `F.map g`
     commute. -/]
@@ -788,10 +778,9 @@ end Functor
 
 namespace StructuredArrow
 
-set_option backward.defeqAttrib.useBackward true in
 /-- A functor from the structured arrow category on the projection functor for any structured
 arrow category. -/
-@[to_dual (attr := simps!) ofCostructuredArrowProjEquivalence.functor
+@[to_dual (attr := simps!, implicit_reducible) ofCostructuredArrowProjEquivalence.functor
 /-- A functor from the costructured arrow category on the projection functor for any costructured
 arrow category. -/]
 def ofStructuredArrowProjEquivalence.functor (F : D ⥤ T) (Y : T) (X : D) :
@@ -801,9 +790,8 @@ def ofStructuredArrowProjEquivalence.functor (F : D ⥤ T) (Y : T) (X : D) :
       (fun g => by exact g.hom) (fun m => by have := m.w; cat_disch)) _ _
     (fun f => f.right.hom) (by simp)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The inverse functor of `ofStructuredArrowProjEquivalence.functor`. -/
-@[to_dual (attr := simps!) ofCostructuredArrowProjEquivalence.inverse
+@[to_dual (attr := simps!, implicit_reducible) ofCostructuredArrowProjEquivalence.inverse
 /-- The inverse functor of `ofCostructuredArrowProjEquivalence.functor`. -/]
 def ofStructuredArrowProjEquivalence.inverse (F : D ⥤ T) (Y : T) (X : D) :
     StructuredArrow Y (Under.forget X ⋙ F) ⥤ StructuredArrow X (StructuredArrow.proj Y F) :=
@@ -812,11 +800,9 @@ def ofStructuredArrowProjEquivalence.inverse (F : D ⥤ T) (Y : T) (X : D) :
       (fun g => by exact g.hom) (fun m => by have := m.w; cat_disch)) _ _
     (fun f => f.right.hom) (by simp)
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- Characterization of the structured arrow category on the projection functor of any
 structured arrow category. -/
-@[to_dual
+@[to_dual (attr := simps, implicit_reducible)
 /-- Characterization of the costructured arrow category on the projection functor of any
 costructured arrow category. -/]
 def ofStructuredArrowProjEquivalence (F : D ⥤ T) (Y : T) (X : D) :
@@ -826,10 +812,9 @@ def ofStructuredArrowProjEquivalence (F : D ⥤ T) (Y : T) (X : D) :
   unitIso := NatIso.ofComponents (fun _ => Iso.refl _) (by simp)
   counitIso := NatIso.ofComponents (fun _ => Iso.refl _) (by cat_disch)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The canonical functor from the structured arrow category on the diagonal functor
 `T ⥤ T × T` to the structured arrow category on `Under.forget`. -/
-@[to_dual (attr := simps!)
+@[to_dual (attr := simps!, implicit_reducible)
 /-- The canonical functor from the costructured arrow category on the diagonal functor
 `T ⥤ T × T` to the costructured arrow category on `Over.forget`. -/]
 def ofDiagEquivalence.functor (X : T × T) :
@@ -840,17 +825,15 @@ def ofDiagEquivalence.functor (X : T × T) :
     (fun f ↦ f.hom.2) (fun g ↦ by simp [← w g])
 
 /-- The inverse functor of `ofDiagEquivalence.functor`. -/
-@[to_dual (attr := simps!)
+@[to_dual (attr := simps!, implicit_reducible)
 /-- The inverse functor of `ofDiagEquivalence.functor`. -/]
 def ofDiagEquivalence.inverse (X : T × T) :
     StructuredArrow X.2 (Under.forget X.1) ⥤ StructuredArrow X (Functor.diag _) :=
   Functor.toStructuredArrow (StructuredArrow.proj _ _ ⋙ Under.forget _) _ _
     (fun f => (f.right.hom, f.hom)) (fun m => by have := m.w; cat_disch)
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- Characterization of the structured arrow category on the diagonal functor `T ⥤ T × T`. -/
-@[to_dual ofDiagEquivalence
+@[to_dual (attr := simps, implicit_reducible) ofDiagEquivalence
 /-- Characterization of the costructured arrow category on the diagonal functor `T ⥤ T × T`. -/]
 def ofDiagEquivalence (X : T × T) :
     StructuredArrow X (Functor.diag _) ≌ StructuredArrow X.2 (Under.forget X.1) where
@@ -861,7 +844,7 @@ def ofDiagEquivalence (X : T × T) :
 
 /-- A version of `StructuredArrow.ofDiagEquivalence` with the roles of the first and second
 projection swapped. -/
-@[to_dual ofDiagEquivalence'
+@[to_dual (attr := simps!, implicit_reducible) ofDiagEquivalence'
 /-- A version of `CostructuredArrow.ofDiagEquivalence` with the roles of the first and second
 projection swapped. -/]
 def ofDiagEquivalence' (X : T × T) :
@@ -875,7 +858,7 @@ section CommaFst
 variable {C : Type u₃} [Category.{v₃} C] (F : C ⥤ T) (G : D ⥤ T)
 
 /-- The functor used to define the equivalence `ofCommaFstEquivalence`. -/
-@[to_dual (attr := simps)
+@[to_dual (attr := simps, implicit_reducible)
 /-- The functor used to define the equivalence `ofCommaFstEquivalence`. -/]
 def ofCommaFstEquivalenceFunctor (c : C) :
     StructuredArrow c (Comma.fst F G) ⥤ Comma (Under.forget c ⋙ F) G where
@@ -883,19 +866,17 @@ def ofCommaFstEquivalenceFunctor (c : C) :
   map f := ⟨Under.homMk f.right.left (by simp [dsimp% f.w]), f.right.right, by simp⟩
 
 /-- The inverse functor used to define the equivalence `ofCommaFstEquivalence`. -/
-@[to_dual (attr := simps!)
+@[to_dual (attr := simps!, implicit_reducible)
 /-- The inverse functor used to define the equivalence `ofCommaFstEquivalence`. -/]
 def ofCommaFstEquivalenceInverse (c : C) :
     Comma (Under.forget c ⋙ F) G ⥤ StructuredArrow c (Comma.fst F G) :=
   Functor.toStructuredArrow (Comma.preLeft (Under.forget c) F G) _ _
-    (fun Y => Y.left.hom) (fun _ => by simp)
+    (fun Y => Y.left.hom) (by simp)
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- There is a canonical equivalence between the structured arrow category with domain `c` on
 the functor `Comma.fst F G : Comma F G ⥤ F` and the comma category over
 `Under.forget c ⋙ F : Under c ⥤ T` and `G`. -/
-@[to_dual (attr := simps)
+@[to_dual (attr := simps, implicit_reducible)
 /-- There is a canonical equivalence between the costructured arrow category with codomain `c` on
 the functor `Comma.fst F G : Comma F G ⥤ F` and the comma category over
 `Over.forget c ⋙ F : Over c ⥤ T` and `G`. -/]
@@ -923,7 +904,7 @@ open Opposite
 variable (X : T)
 
 /-- The canonical equivalence between over and under categories by reversing structure arrows. -/
-@[to_dual (attr := simps)
+@[to_dual (attr := simps, implicit_reducible)
 /-- The canonical equivalence between under and over categories by reversing structure arrows. -/]
 def Over.opEquivOpUnder : Over (op X) ≌ (Under X)ᵒᵖ where
   functor.obj Y := ⟨Under.mk Y.hom.unop⟩
