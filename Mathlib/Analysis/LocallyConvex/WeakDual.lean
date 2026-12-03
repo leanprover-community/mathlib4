@@ -192,23 +192,21 @@ theorem dualEmbedding_surjective : Function.Surjective (IsWeak.eval B) := fun f 
       using hB.eq_induced ▸ f.continuous.le_induced
   simpa
 
-theorem IsWeak.range_flip : range B.flip = range (topDualPairing 𝕜 E) := by
-  ext g
-  constructor
-  · rintro ⟨y, rfl⟩
-    exact ⟨IsWeak.eval B y, rfl⟩
-  · rintro ⟨f, rfl⟩
-    obtain ⟨y, rfl⟩ := dualEmbedding_surjective B f
-    exact ⟨y, rfl⟩
+instance IsWeak.isCompatibleDual : B.IsCompatibleDual where
+  range_flip := by
+    ext g
+    constructor
+    · rintro ⟨y, rfl⟩
+      exact ⟨IsWeak.eval B y, rfl⟩
+    · rintro ⟨f, rfl⟩
+      obtain ⟨y, rfl⟩ := dualEmbedding_surjective B f
+      exact ⟨y, rfl⟩
 
 /-- When `B` is right-separating, `F` is linearly equivalent to the strong dual of `E` with the
 weak topology. -/
 noncomputable def rightDualEquiv (hr : B.SeparatingRight) : F ≃ₗ[𝕜] StrongDual 𝕜 E :=
   .ofBijective (IsWeak.eval B)
     ⟨dualEmbedding_injective_of_separatingRight B hr, dualEmbedding_surjective B⟩
-
-lemma IsWeak.isCompatibleDual (hr : B.SeparatingRight) : B.IsCompatibleDual :=
-  .of_linearEquiv B (rightDualEquiv B hr) fun _ _ ↦ rfl
 
 end IsWeak
 
