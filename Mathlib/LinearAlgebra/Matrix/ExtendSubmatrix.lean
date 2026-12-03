@@ -90,7 +90,7 @@ variable {eₙ eₘ A} in
 theorem extendSubmatrix_apply_congr_right {X Y : Matrix o p α} {j : p}
     (h : X.col j = Y.col j) (i : o) :
     extendSubmatrix eₙ eₘ A X i j = extendSubmatrix eₙ eₘ A Y i j :=
-  extendSubmatrix_apply_congr (h i)
+  extendSubmatrix_apply_congr (congr_fun h i)
 
 theorem extendSubmatrix_map {β : Type*} (f : α → β) :
     (extendSubmatrix eₙ eₘ A B).map f = extendSubmatrix eₙ eₘ (A.map f) (B.map f) := by
@@ -154,11 +154,9 @@ theorem extendSubmatrix_comm_of_disjoint_right (eₖ : k → o) {eₗ : l → p}
   by_cases hj : j ∈ Set.range eₘ
   · have hl : j ∉ Set.range eₗ := Set.disjoint_left.mp h hj
     rw [extendSubmatrix_apply_of_notMem_right hl]
-    exact extendSubmatrix_apply_congr_right
-      (fun _ ↦ extendSubmatrix_apply_of_notMem_right hl) _
+    exact extendSubmatrix_apply_congr (extendSubmatrix_apply_of_notMem_right hl)
   · rw [extendSubmatrix_apply_of_notMem_right hj]
-    exact extendSubmatrix_apply_congr_right
-      (fun _ ↦ (extendSubmatrix_apply_of_notMem_right hj).symm) _
+    refine extendSubmatrix_apply_congr (extendSubmatrix_apply_of_notMem_right hj).symm
 
 variable {eₙ eₘ A B} in
 theorem extendSubmatrix_eq_self_iff (hₙ : Injective eₙ) (hₘ : Injective eₘ) :
@@ -330,7 +328,7 @@ theorem extendSubmatrix_updateCol_of_notMem [DecidableEq p] {j : p} (hj : j ∉ 
   · subst hy
     simp [hj]
   · rw [updateCol_ne hy]
-    exact extendSubmatrix_apply_congr_right (fun _ ↦ updateCol_ne hy) _
+    exact extendSubmatrix_apply_congr (updateCol_ne hy)
 
 variable {eₙ} in
 theorem updateRow_extendSubmatrix [DecidableEq n] [DecidableEq o] (hₙ : Injective eₙ) (a : n)
