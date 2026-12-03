@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2024 Pieter Cuijpers. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Pieter Cuijpers
+Authors: Pieter Cuijpers, Thomas Waring
 -/
 module
 
@@ -135,20 +135,28 @@ instance (priority := 90) : MulRightMono α where
   elim a _ _ h := (mul_left_gc a).monotone_l h
 
 @[to_additive (attr := gcongr)]
+lemma leftMulResidual_mono {a b c d : α} (hab : a ≤ b) (hcd : c ≤ d) : b ⇨ₗ c ≤ a ⇨ₗ d := by
+  grw [le_leftMulResidual_iff, hab, ← hcd, ← le_leftMulResidual_iff]
+
+@[to_additive (attr := gcongr)]
+lemma rightMulResidual_mono {a b c d : α} (hab : a ≤ b) (hcd : c ≤ d) : b ⇨ᵣ c ≤ a ⇨ᵣ d := by
+  grw [le_rightMulResidual_iff, hab, ← hcd, ← le_rightMulResidual_iff]
+
+@[to_additive]
 lemma leftMulResidual_mono_right {a b c : α} (h : b ≤ c) : a ⇨ₗ b ≤ a ⇨ₗ c :=
-  (mul_left_gc a).monotone_u h
+  leftMulResidual_mono le_rfl h
 
-@[to_additive (attr := gcongr)]
+@[to_additive]
 lemma rightMulResidual_mono_right {a b c : α} (h : b ≤ c) : a ⇨ᵣ b ≤ a ⇨ᵣ c :=
-  (mul_right_gc a).monotone_u h
+  rightMulResidual_mono le_rfl h
 
-@[to_additive (attr := gcongr)]
-lemma leftMulResidual_anti_left {a b c : α} (h : a ≤ b) : b ⇨ₗ c ≤ a ⇨ₗ c := by
-  grw [le_leftMulResidual_iff, h, ← le_leftMulResidual_iff]
+@[to_additive]
+lemma leftMulResidual_anti_left {a b c : α} (h : a ≤ b) : b ⇨ₗ c ≤ a ⇨ₗ c :=
+  leftMulResidual_mono h le_rfl
 
-@[to_additive (attr := gcongr)]
-lemma rightMulResidual_anti_left {a b c : α} (h : a ≤ b) : b ⇨ᵣ c ≤ a ⇨ᵣ c := by
-  grw [le_rightMulResidual_iff, h, ← le_rightMulResidual_iff]
+@[to_additive]
+lemma rightMulResidual_anti_left {a b c : α} (h : a ≤ b) : b ⇨ᵣ c ≤ a ⇨ᵣ c :=
+  rightMulResidual_mono h le_rfl
 
 @[to_additive]
 lemma one_leftMulResidual {α : Type*} [MulOneClass α] [PartialOrder α] [HasMulResidual α] {a : α} :
