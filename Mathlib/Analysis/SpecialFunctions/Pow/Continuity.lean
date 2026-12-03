@@ -460,6 +460,7 @@ theorem continuous_rpow_const {y : ℝ} : Continuous fun a : ℝ≥0∞ ↦ a ^ 
   · exact (orderIsoRpow y h).toHomeomorph.continuous
 
 /-- `fun x : ℝ≥0∞ ↦ x ^ y` as a homeomorphism when `y : ℝ` is non-zero. -/
+@[expose, simps!]
 noncomputable def rpowHomeomorph {y : ℝ} (h : y ≠ 0) : ℝ≥0∞ ≃ₜ ℝ≥0∞ where
   toFun := fun x ↦ x ^ y
   invFun := fun x ↦ x ^ y⁻¹
