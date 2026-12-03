@@ -17,8 +17,8 @@ matrix has entries `-√(Mᵢⱼ Mⱼᵢ) / 2`. This file proves the inequality 
 without leaving `ℤ`: instead of unit vectors it uses the positive definite integer form
 `xᵀ (D M) x`, where `D` is a positive diagonal symmetriser of `M`.
 
-> If `S` is a path joined by simple bonds and `N` is disjoint from `S`, then the numbers of bonds
-> `Mₛⱼ Mⱼₛ` between `S` and `N` add up to less than `4`.
+If `S` is a path joined by simple bonds and `N` is disjoint from `S`, then the numbers of bonds
+`Mₛⱼ Mⱼₛ` between `S` and `N` add up to less than `4`.
 
 Taking `S` to be a single node gives Humphreys' step (4); taking `S` to be a path gives his steps
 (6) and (7) without having to contract the path.
@@ -32,13 +32,12 @@ Taking `S` to be a single node gives Humphreys' step (4); taking `S` to be a pat
 
 ## References
 
-* [J. Humphreys, *Introduction to Lie Algebras and Representation Theory*][humphreys1972]
-  §11.4
+* [J. Humphreys, *Introduction to Lie Algebras and Representation Theory*][humphreys1972] §11.4
 -/
 
 public section
 
-open Finset
+open Finset Function
 
 namespace Matrix.IsFiniteCartan
 
@@ -151,7 +150,7 @@ lemma sum_insert_le {S : Finset ι} {x s : ι} (hx : x ∉ S) (hs : s ∈ S)
 
 /-- The entries of `M` on a path `f 0, …, f k` of simple bonds sum to at most `2`: add the nodes one
 at a time, each joined to the previous one. -/
-lemma sum_path_le {k : ℕ} (f : Fin (k + 1) → ι) (hf : Function.Injective f)
+lemma sum_path_le {k : ℕ} (f : Fin (k + 1) → ι) (hf : Injective f)
     (hadj : ∀ i : Fin k, M (f i.castSucc) (f i.succ) * M (f i.succ) (f i.castSucc) = 1) :
     ∑ i ∈ univ.image f, ∑ j ∈ univ.image f, M i j ≤ 2 := by
   induction k with
@@ -168,7 +167,7 @@ lemma sum_path_le {k : ℕ} (f : Fin (k + 1) → ι) (hf : Function.Injective f)
 
 /-- Fewer than four bonds leave a path `f 0, …, f k` of simple bonds. A simple bond forces equal
 symmetriser entries at its ends, so the symmetriser is constant on the path. -/
-theorem path_sum_mul_lt_four {k : ℕ} (f : Fin (k + 1) → ι) (hf : Function.Injective f)
+theorem path_sum_mul_lt_four {k : ℕ} (f : Fin (k + 1) → ι) (hf : Injective f)
     (hadj : ∀ i : Fin k, M (f i.castSucc) (f i.succ) * M (f i.succ) (f i.castSucc) = 1)
     {N : Finset ι} (hN : Disjoint (univ.image f) N) :
     ∑ j ∈ N, ∑ s ∈ univ.image f, M s j * M j s < 4 := by
