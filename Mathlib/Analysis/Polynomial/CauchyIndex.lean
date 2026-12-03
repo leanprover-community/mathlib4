@@ -105,7 +105,7 @@ theorem jump_eq_zero_of_eval_denom_ne_zero {f : K⟮X⟯} {x : K} (h : f.denom.e
 
 @[simp]
 theorem jump_toRatFunc (p : K[X]) : jump p.toRatFunc = 0 :=
-  funext fun _ => jump_eq_zero_of_eval_denom_ne_zero (by simp)
+  funext fun _ ↦ jump_eq_zero_of_eval_denom_ne_zero (by simp)
 
 @[simp]
 theorem jump_zero : jump (0 : K⟮X⟯) = 0 := by
@@ -283,11 +283,11 @@ def cauchyIndex (f : K⟮X⟯) (a b : K) : ℤ :=
 denominator. -/
 theorem cauchyIndex_eq_sum {f : K⟮X⟯} {p : K[X]} {a b : K} (hp : p ≠ 0) (h : f.denom ∣ p) :
     f.cauchyIndex a b = ∑ x ∈ p.roots.toFinset with x ∈ Ioo a b, f.jump x := by
-  refine Finset.sum_subset (fun x hx => ?_) (fun x hx hx' => ?_)
+  refine Finset.sum_subset (fun x hx ↦ ?_) (fun x hx hx' ↦ ?_)
   · rw [Finset.mem_filter, Multiset.mem_toFinset, mem_roots'] at hx ⊢
     exact ⟨⟨hp, eval_eq_zero_of_dvd_of_eval_eq_zero h hx.1.2⟩, hx.2⟩
   · rw [Finset.mem_filter, Multiset.mem_toFinset, mem_roots'] at hx hx'
-    exact jump_eq_zero_of_eval_denom_ne_zero fun h0 => hx' ⟨⟨f.denom_ne_zero, h0⟩, hx.2⟩
+    exact jump_eq_zero_of_eval_denom_ne_zero fun h0 ↦ hx' ⟨⟨f.denom_ne_zero, h0⟩, hx.2⟩
 
 /-- The Cauchy index of `q / p` is the sum of its jumps at the roots of `p`. -/
 theorem cauchyIndex_div (p q : K[X]) (a b : K) :
@@ -299,7 +299,7 @@ theorem cauchyIndex_div (p q : K[X]) (a b : K) :
 
 @[simp]
 theorem cauchyIndex_toRatFunc (p : K[X]) : cauchyIndex p.toRatFunc = 0 :=
-  funext₂ fun _ _ => Finset.sum_eq_zero fun x _ => congr_fun (jump_toRatFunc p) x
+  funext₂ fun _ _ ↦ Finset.sum_eq_zero fun x _ ↦ congr_fun (jump_toRatFunc p) x
 
 @[simp]
 theorem cauchyIndex_zero : cauchyIndex (0 : K⟮X⟯) = 0 := by
@@ -354,8 +354,7 @@ theorem cauchyIndex_neg [IsStrictOrderedRing K] (f : K⟮X⟯) :
 /-- The Cauchy index vanishes on an interval without poles. -/
 theorem cauchyIndex_eq_zero_of_forall_eval_denom_ne_zero {f : K⟮X⟯} {a b : K}
     (h : ∀ x ∈ Ioo a b, f.denom.eval x ≠ 0) : cauchyIndex f a b = 0 :=
-  Finset.sum_eq_zero fun x hx =>
-    jump_eq_zero_of_eval_denom_ne_zero (h x (Finset.mem_filter.mp hx).2)
+  Finset.sum_eq_zero fun x hx ↦ jump_eq_zero_of_eval_denom_ne_zero (h x (Finset.mem_filter.mp hx).2)
 
 /-- The Cauchy index is additive on adjacent intervals, counting the jump at the common
 endpoint. -/
@@ -367,7 +366,7 @@ theorem cauchyIndex_add_jump_add_cauchyIndex (f : K⟮X⟯) {a r b : K} (hIoo : 
     · simp
     · exact jump_eq_zero_of_eval_denom_ne_zero fun h0 ↦ h (by simp [f.denom_ne_zero, h0])
   simp only [cauchyIndex, hr, Finset.sum_filter, ← Finset.sum_add_distrib]
-  refine (Finset.sum_congr rfl fun x _ => ?_).symm
+  refine (Finset.sum_congr rfl fun x _ ↦ ?_).symm
   rcases lt_trichotomy x r with h | rfl | h
   · simp [h, h.ne, h.not_gt, h.trans hIoo.2]
   · simp [hIoo]
@@ -378,9 +377,9 @@ theorem cauchyIndex_congr_of_eval_denom_ne_zero {f : K⟮X⟯} {a₁ a₂ b₁ b
     (hab : Ioo a₂ b₂ ⊆ Ioo a₁ b₁) (hfa : ∀ x ∈ Ioc a₁ a₂, f.denom.eval x ≠ 0)
     (hfb : ∀ x ∈ Ico b₂ b₁, f.denom.eval x ≠ 0) :
     cauchyIndex f a₁ b₁ = cauchyIndex f a₂ b₂ := by
-  refine Finset.sum_congr (Finset.filter_congr fun x hx => ?_) fun _ _ => rfl
+  refine Finset.sum_congr (Finset.filter_congr fun x hx ↦ ?_) fun _ _ ↦ rfl
   have hx0 : f.denom.eval x = 0 := (mem_roots'.mp (Multiset.mem_toFinset.mp hx)).2
-  refine ⟨fun hx' => ⟨?_, ?_⟩, fun hx' => hab hx'⟩
+  refine ⟨fun hx' ↦ ⟨?_, ?_⟩, fun hx' ↦ hab hx'⟩
   · exact lt_of_not_ge fun hxa ↦ hfa x ⟨hx'.1, hxa⟩ hx0
   · exact lt_of_not_ge fun hxb ↦ hfb x ⟨hxb, hx'.2⟩ hx0
 
@@ -401,7 +400,7 @@ theorem cauchyIndex_div_toRatFunc [IsStrictOrderedRing K] {g : K[X]} {s : SignTy
     have h := denom_div_dvd f.num (f.denom * g)
     rwa [map_mul, ← div_div, num_div_denom] at h
   rw [cauchyIndex_eq_sum hp hd, cauchyIndex_eq_sum hp (dvd_mul_right _ _), Finset.mul_sum]
-  refine Finset.sum_congr rfl fun x hx => ?_
+  refine Finset.sum_congr rfl fun x hx ↦ ?_
   rw [Finset.mem_filter] at hx
   rw [jump_div_toRatFunc (hgx hx.2), hg x hx.2]
 
@@ -421,7 +420,7 @@ theorem cauchyIndex_div_add_cauchyIndex_div [IsStrictOrderedRing K] (p q : K[X])
   rw [cauchyIndex_eq_sum hpq ((denom_div_dvd q p).trans (dvd_mul_right p q)),
     cauchyIndex_eq_sum hpq ((denom_div_dvd p q).trans (dvd_mul_left q p)),
     cauchyIndex_eq_sum hpq (denom_inv_algebraMap_dvd _), ← Finset.sum_add_distrib]
-  exact Finset.sum_congr rfl fun x _ => congr_fun (jump_div_add_jump_div p q) x
+  exact Finset.sum_congr rfl fun x _ ↦ congr_fun (jump_div_add_jump_div p q) x
 
 /-- The Cauchy indices of `f` and `1 / f` add up to the Cauchy index of
 `1 / (f.num * f.denom)`. -/
@@ -448,7 +447,7 @@ theorem two_mul_cauchyIndex_inv_toRatFunc {p : ℝ[X]} {a b : ℝ} (hab : a ≤ 
     have hIcc : ∀ x ∈ uIcc a b, ¬p.IsRoot x := by
       grind [mem_uIcc, IsRoot.def]
     rw [sign_eval_eq_of_forall_ne_zero hIcc, sub_self,
-      cauchyIndex_eq_zero_of_forall_eval_denom_ne_zero fun x hx h0 =>
+      cauchyIndex_eq_zero_of_forall_eval_denom_ne_zero fun x hx h0 ↦
         hroot x hx (eval_eq_zero_of_dvd_of_eval_eq_zero (denom_inv_algebraMap_dvd p) h0),
       mul_zero]
   -- otherwise split `(a, b)` at a root `r` and factor it out: `p = (X - C r) ^ m * g`
@@ -458,7 +457,7 @@ theorem two_mul_cauchyIndex_inv_toRatFunc {p : ℝ[X]} {a b : ℝ} (hab : a ≤ 
   have hm : 0 < rootMultiplicity r p := (rootMultiplicity_pos hp0).mpr hr
   generalize rootMultiplicity r p = m at hpg hm
   subst hpg
-  have hgr : g.eval r ≠ 0 := fun h => hg (dvd_iff_isRoot.mpr h)
+  have hgr : g.eval r ≠ 0 := fun h ↦ hg (dvd_iff_isRoot.mpr h)
   have hg0 : g ≠ 0 := by rintro rfl; simp at hgr
   have hga : g.eval a ≠ 0 := by rintro h; simp [h] at ha
   have hgb : g.eval b ≠ 0 := by rintro h; simp [h] at hb
@@ -483,9 +482,9 @@ theorem two_mul_cauchyIndex_inv_toRatFunc {p : ℝ[X]} {a b : ℝ} (hab : a ≤ 
     unfold toRatFunc
     rw [map_mul, mul_inv, div_eq_mul_inv, mul_comm]
   have hleft := cauchyIndex_div_toRatFunc (a := a) (b := r) g.toRatFunc⁻¹
-    (s := if Odd m then -1 else 1) (by split_ifs <;> decide) fun x hx => hlt hx.2
+    (s := if Odd m then -1 else 1) (by split_ifs <;> decide) fun x hx ↦ hlt hx.2
   have hright := cauchyIndex_div_toRatFunc (a := r) (b := b) g.toRatFunc⁻¹
-    one_ne_zero fun x hx => hgt hx.1
+    one_ne_zero fun x hx ↦ hgt hx.1
   -- at `r`, the jump is `sign (g.eval r)` if `m` is odd and `0` otherwise
   have hjump : jump ((X - C r) ^ m * g).toRatFunc⁻¹ r =
       if Odd m then (sign (g.eval r) : ℤ) else 0 := by
