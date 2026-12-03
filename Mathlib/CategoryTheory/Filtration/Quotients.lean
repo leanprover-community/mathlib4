@@ -327,18 +327,38 @@ lemma isZero_gr_of_isMin (F : FilteredObject C J) (j : J) (hj : IsMin j) :
     ⟨homOfLE (Order.le_pred_iff_isMin.mpr hj), by simp⟩
   exact isZero_quotientFunctor_obj ..
 
-noncomputable abbrev Hom.mapGr
+@[expose]
+noncomputable def Hom.mapGr
     {F G : FilteredObject C J} (f : F ⟶ G) (j : J) :
     F.gr j ⟶ G.gr j :=
   (grFunctor j).map f
+
+@[simp]
+lemma Hom.mapGr_id (F : FilteredObject C J) (j : J) :
+    Hom.mapGr (𝟙 F) j = 𝟙 _ :=
+  (grFunctor j).map_id _
+
+@[reassoc (attr := simp)]
+lemma Hom.mapGr_comp
+    {F G H : FilteredObject C J} (f : F ⟶ G) (g : G ⟶ H) (j : J) :
+    (f ≫ g).mapGr j = f.mapGr j ≫ g.mapGr j :=
+  (grFunctor j).map_comp f g
+
 
 lemma Hom.isIso_mapGr_of_isMin
     {F G : FilteredObject C J} (f : F ⟶ G) (j : J) (hj : IsMin j) :
     IsIso (f.mapGr j) :=
   IsZero.isIso (F.isZero_gr_of_isMin j hj) (G.isZero_gr_of_isMin j hj) _
 
-noncomputable abbrev πGr (F : FilteredObject C J) (j : J) : F.filtration.obj j ⟶ F.gr j :=
+@[expose]
+noncomputable def πGr (F : FilteredObject C J) (j : J) : F.filtration.obj j ⟶ F.gr j :=
   cokernel.π _
+deriving Epi
+
+@[reassoc]
+lemma map_πGr_eq_zero (F : FilteredObject C J) (i j : J) (hij : i ≤ Order.pred j := by grind) :
+    dsimp% F.filtration.diagram.map (homOfLE (hij.trans (Order.pred_le j))) ≫ F.πGr j = 0 :=
+  F.filtration.map_πGr_eq_zero i j
 
 @[expose, simps, implicit_reducible]
 noncomputable def shortComplexGr

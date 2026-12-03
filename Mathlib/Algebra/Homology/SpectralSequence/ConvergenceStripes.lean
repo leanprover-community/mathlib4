@@ -90,7 +90,7 @@ lemma map_π_eq_zero (i j : α n) (pq : ι) (hij : i < j)
     (hpq : s.position n j (not_isMin_of_lt hij) = pq) :
     F.filtration.diagram.map (homOfLE hij.le) ≫
       h.π j pq (not_isMin_of_lt hij) hpq = 0 := by
-  simp [π, dsimp% F.map_πGr_eq_zero_assoc i j (Order.le_pred_of_lt hij)]
+  simp [π, F.map_πGr_eq_zero_assoc i j (Order.le_pred_of_lt hij)]
 
 @[simps, implicit_reducible]
 noncomputable def shortComplex (i j : α n) (pq : ι) (hij : i < j)
@@ -150,9 +150,7 @@ lemma comp {f : E ⟶ E'} {g : F ⟶ F'} (φ : IsHom h h' f g)
     IsHom h h'' (f ≫ f') (g ≫ g') where
   comm_grIso_hom i pq hi hpq := by
     have := h'.hasPageInfinityAt pq (by aesop)
-    simp only [Functor.map_comp, Category.assoc,
-      ψ.comm_grIso_hom, φ.comm_grIso_hom_assoc,
-      Hom.mapPageInfinity_comp]
+    simp [ψ.comm_grIso_hom, φ.comm_grIso_hom_assoc]
 
 section
 
