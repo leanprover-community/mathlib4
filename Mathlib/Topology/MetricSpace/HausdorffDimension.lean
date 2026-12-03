@@ -87,7 +87,6 @@ Hausdorff measure, Hausdorff dimension, dimension
 
 @[expose] public section
 
-
 open scoped MeasureTheory ENNReal NNReal Topology
 
 open MeasureTheory MeasureTheory.Measure Set TopologicalSpace Module Filter
@@ -101,7 +100,6 @@ variable {ι X Y : Type*} [EMetricSpace X] [EMetricSpace Y]
 /-!
 ### Basic properties
 -/
-
 
 section Measurable
 
@@ -230,7 +228,6 @@ alias Finset.dimH_zero := dimH_coe_finset
 ### Hausdorff dimension as the supremum of local Hausdorff dimensions
 -/
 
-
 section
 
 variable [SecondCountableTopology X]
@@ -250,7 +247,7 @@ theorem exists_mem_nhdsWithin_lt_dimH_of_lt_dimH {s : Set X} {r : ℝ≥0∞} (h
 /-- In an (extended) metric space with second countable topology, the Hausdorff dimension
 of a set `s` is the supremum over `x ∈ s` of the limit superiors of `dimH t` along
 `(𝓝[s] x).smallSets`. -/
-theorem bsupr_limsup_dimH (s : Set X) : ⨆ x ∈ s, limsup dimH (𝓝[s] x).smallSets = dimH s := by
+theorem biSup_limsup_dimH (s : Set X) : ⨆ x ∈ s, limsup dimH (𝓝[s] x).smallSets = dimH s := by
   refine le_antisymm (iSup₂_le fun x _ => ?_) ?_
   · refine limsup_le_of_le isCobounded_le_of_bot ?_
     exact eventually_smallSets.2 ⟨s, self_mem_nhdsWithin, fun t => dimH_mono⟩
@@ -260,6 +257,8 @@ theorem bsupr_limsup_dimH (s : Set X) : ⨆ x ∈ s, limsup dimH (𝓝[s] x).sma
     rcases eventually_smallSets.1 hb with ⟨t, htx, ht⟩
     exact (hxr t htx).le.trans (ht t Subset.rfl)
 
+@[deprecated (since := "2026-12-01")] alias bsupr_limsup_dimH := biSup_limsup_dimH
+
 /-- In an (extended) metric space with second countable topology, the Hausdorff dimension
 of a set `s` is the supremum over all `x` of the limit superiors of `dimH t` along
 `(𝓝[s] x).smallSets`. -/
@@ -267,14 +266,13 @@ theorem iSup_limsup_dimH (s : Set X) : ⨆ x, limsup dimH (𝓝[s] x).smallSets 
   refine le_antisymm (iSup_le fun x => ?_) ?_
   · refine limsup_le_of_le isCobounded_le_of_bot ?_
     exact eventually_smallSets.2 ⟨s, self_mem_nhdsWithin, fun t => dimH_mono⟩
-  · rw [← bsupr_limsup_dimH]; exact iSup₂_le_iSup _ _
+  · rw [← biSup_limsup_dimH]; exact iSup₂_le_iSup _ _
 
 end
 
 /-!
 ### Hausdorff dimension and Hölder continuity
 -/
-
 
 variable {C K r : ℝ≥0} {f : X → Y} {s : Set X}
 
@@ -335,7 +333,6 @@ theorem dimH_range_le_of_locally_holder_on [SecondCountableTopology X] {r : ℝ�
 ### Hausdorff dimension and Lipschitz continuity
 -/
 
-
 /-- If `f : X → Y` is Lipschitz continuous on `s`, then `dimH (f '' s) ≤ dimH s`. -/
 theorem LipschitzOnWith.dimH_image_le (h : LipschitzOnWith K f s) : dimH (f '' s) ≤ dimH s := by
   simpa using h.holderOnWith.dimH_image_le zero_lt_one
@@ -392,7 +389,6 @@ end AntilipschitzWith
 ### Isometries preserve Hausdorff dimension
 -/
 
-
 theorem Isometry.dimH_image (hf : Isometry f) (s : Set X) : dimH (f '' s) = dimH s :=
   le_antisymm (hf.lipschitzWith.dimH_image_le _) (hf.antilipschitzWith.le_dimH_image _)
 
@@ -433,7 +429,6 @@ end ContinuousLinearEquiv
 /-!
 ### Hausdorff dimension in a real vector space
 -/
-
 
 namespace Real
 

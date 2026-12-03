@@ -50,6 +50,7 @@ group.
 * `Rack.oppositeRack` gives the rack with the action replaced by its inverse.
 
 ## Main statements
+
 * `Rack.EnvelGroup` is left adjoint to `Quandle.Conj` (`toEnvelGroup.map`).
   The universality statements are `toEnvelGroup.univ` and `toEnvelGroup.univ_uniq`.
 
@@ -86,7 +87,6 @@ rack, quandle
 -/
 
 @[expose] public section
-
 
 open MulOpposite
 
@@ -512,7 +512,6 @@ Note: `Type`-valued relations are not common.  The fact it is
 `Type`-valued is what makes `toEnvelGroup.mapAux.well_def` have
 well-founded recursion.
 -/
-
 
 /-- Free generators of the enveloping group.
 -/
