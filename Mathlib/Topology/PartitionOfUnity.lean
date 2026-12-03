@@ -5,12 +5,11 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Finprod
-public import Mathlib.Topology.ContinuousMap.Algebra
 public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.ShrinkingLemma
-public import Mathlib.Topology.UrysohnsLemma
 public import Mathlib.Topology.ContinuousMap.Ordered
+public import Mathlib.Topology.UrysohnsLemma
+
+import Mathlib.Topology.ShrinkingLemma
 
 /-!
 # Continuous partition of unity
@@ -353,7 +352,7 @@ protected def single (i : ι) (s : Set X) : BumpCovering ι X s where
     simp [hx]
   nonneg' := le_update_iff.2 ⟨fun _ => zero_le_one, fun _ _ => le_rfl⟩
   le_one' := update_le_iff.2 ⟨le_rfl, fun _ _ _ => zero_le_one⟩
-  eventuallyEq_one' x _ := ⟨i, by rw [Pi.single_eq_same, ContinuousMap.coe_one]⟩
+  eventuallyEq_one' x _ := ⟨i, by rw [Pi.single_eq_same, FunLike.coe_one]⟩
 
 open scoped Classical in
 @[simp]
@@ -506,7 +505,7 @@ theorem toPOUFun_zero_of_zero {i : ι} {x : X} (h : f i x = 0) : f.toPOUFun i x 
   rw [toPOUFun, h, zero_mul]
 
 theorem support_toPOUFun_subset (i : ι) : support (f.toPOUFun i) ⊆ support (f i) :=
-  fun _ => mt <| f.toPOUFun_zero_of_zero
+  fun _ => mt f.toPOUFun_zero_of_zero
 
 open scoped Classical in
 theorem toPOUFun_eq_mul_prod (i : ι) (x : X) (t : Finset ι)
@@ -531,7 +530,7 @@ theorem sum_toPOUFun_eq (x : X) : ∑ᶠ i, f.toPOUFun i x = 1 - ∏ᶠ i, (1 - 
   rw [finsum_eq_sum_of_support_subset _ A, finprod_eq_prod_of_mulSupport_subset _ B,
     Finset.prod_one_sub_ordered, sub_sub_cancel]
   refine Finset.sum_congr rfl fun i _ => ?_
-  convert! f.toPOUFun_eq_mul_prod _ _ _ fun j _ hj => _
+  convert f.toPOUFun_eq_mul_prod _ _ _ fun j _ hj => _
   rwa [Finite.mem_toFinset]
 
 open scoped Classical in
@@ -540,7 +539,7 @@ theorem exists_finset_toPOUFun_eventuallyEq (i : ι) (x : X) : ∃ t : Finset ι
   rcases f.locallyFinite x with ⟨U, hU, hf⟩
   use hf.toFinset
   filter_upwards [hU] with y hyU
-  simp only [ContinuousMap.coe_prod, Pi.mul_apply, Finset.prod_apply]
+  simp only [Pi.mul_apply, _root_.prod_apply, sub_apply, one_apply]
   apply toPOUFun_eq_mul_prod
   intro j _ hj
   exact hf.mem_toFinset.2 ⟨y, ⟨hj, hyU⟩⟩

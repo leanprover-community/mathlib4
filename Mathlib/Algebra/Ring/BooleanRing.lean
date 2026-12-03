@@ -9,8 +9,9 @@ public import Mathlib.Algebra.Group.Idempotent
 public import Mathlib.Algebra.Ring.Equiv
 public import Mathlib.Algebra.Ring.PUnit
 public import Mathlib.Order.Hom.BoundedLattice
-public import Mathlib.Tactic.Abel
 public import Mathlib.Tactic.Ring
+
+import Mathlib.Tactic.Abel
 
 /-!
 # Boolean rings
@@ -115,7 +116,6 @@ instance : BooleanRing PUnit :=
   ⟨fun _ => Subsingleton.elim _ _⟩
 
 /-! ### Turning a Boolean ring into a Boolean algebra -/
-
 
 section RingToAlgebra
 
@@ -334,7 +334,6 @@ end RingToAlgebra
 
 /-! ### Turning a Boolean algebra into a Boolean ring -/
 
-
 section AlgebraToRing
 
 /-- Type synonym to view a Boolean ring as a Boolean algebra. -/
@@ -517,7 +516,6 @@ theorem BoundedLatticeHom.asBoolRing_comp (g : BoundedLatticeHom β γ) (f : Bou
 end AlgebraToRing
 
 /-! ### Equivalence between Boolean rings and Boolean algebras -/
-
 
 /-- Order isomorphism between `α` considered as a Boolean ring considered as a Boolean algebra and
 `α`. -/

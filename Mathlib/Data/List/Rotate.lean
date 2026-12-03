@@ -5,9 +5,11 @@ Authors: Chris Hughes, Yakov Pechersky
 -/
 module
 
-public import Mathlib.Data.List.Nodup
 public import Mathlib.Data.List.Infix
+public import Mathlib.Data.List.TFAE
 public import Mathlib.Data.Quot
+
+import Mathlib.Data.List.Nodup
 
 /-!
 # List rotation
@@ -25,7 +27,6 @@ rotated, rotation, permutation, cycle
 -/
 
 @[expose] public section
-
 
 universe u
 
@@ -168,6 +169,18 @@ theorem nodup_rotate {l : List α} {n : ℕ} : Nodup (l.rotate n) ↔ Nodup l :=
   (rotate_perm l n).nodup_iff
 
 @[simp]
+theorem tfae_rotate {l : List Prop} {n : ℕ} : TFAE (l.rotate n) ↔ TFAE l :=
+  (rotate_perm l n).tfae_iff
+
+alias ⟨TFAE.of_rotate, TFAE.rotate⟩ := tfae_rotate
+
+@[simp]
+theorem tfae_rotate' {l : List Prop} {n : ℕ} : TFAE (l.rotate' n) ↔ TFAE l := by
+  rw [← rotate_eq_rotate', tfae_rotate]
+
+alias ⟨TFAE.of_rotate', TFAE.rotate'⟩ := tfae_rotate'
+
+@[simp]
 theorem rotate_eq_nil_iff {l : List α} {n : ℕ} : l.rotate n = [] ↔ l = [] := by
   induction n generalizing l with
   | zero => simp
@@ -242,7 +255,7 @@ theorem getElem_eq_getElem_rotate (l : List α) (n : ℕ) (k : Nat) (hk : k < l.
     l[k] = ((l.rotate n)[(l.length - n % l.length + k) % l.length]'
       ((Nat.mod_lt _ (k.zero_le.trans_lt hk)).trans_eq (length_rotate _ _).symm)) := by
   rw [getElem_rotate]
-  refine congr_arg l.get (Fin.eq_of_val_eq ?_)
+  congrm l.get $(Fin.eq_of_val_eq ?_)
   simp only [mod_add_mod]
   rw [← add_mod_mod, Nat.add_right_comm, Nat.sub_add_cancel, add_mod_left, mod_eq_of_lt]
   exacts [hk, (mod_lt _ (k.zero_le.trans_lt hk)).le]
@@ -252,7 +265,7 @@ theorem getElem_eq_getElem_rotate (l : List α) (n : ℕ) (k : Nat) (hk : k < l.
 from right to left. -/
 theorem get_eq_get_rotate (l : List α) (n : ℕ) (k : Fin l.length) :
     l.get k = (l.rotate n).get ⟨(l.length - n % l.length + k) % l.length,
-      (Nat.mod_lt _ (k.1.zero_le.trans_lt k.2)).trans_eq (length_rotate _ _).symm⟩ := by
+      (Nat.mod_lt _ (k.val.zero_le.trans_lt k.isLt)).trans_eq (length_rotate _ _).symm⟩ := by
   simpa using getElem_eq_getElem_rotate _ _ _ _
 
 theorem rotate_eq_self_iff_eq_replicate [hα : Nonempty α] :
@@ -339,7 +352,7 @@ theorem Nodup.rotate_congr {l : List α} (hl : l.Nodup) (hn : l ≠ []) (i j : �
     (h : l.rotate i = l.rotate j) : i % l.length = j % l.length := by
   rw [← rotate_mod l i, ← rotate_mod l j] at h
   simpa only [head?_rotate, mod_lt, length_pos_of_ne_nil hn, getElem?_eq_getElem, Option.some_inj,
-    hl.getElem_inj_iff, Fin.ext_iff] using congr_arg head? h
+    hl.getElem_inj_iff, Fin.ext_iff] using congr(head? $h)
 
 theorem Nodup.rotate_congr_iff {l : List α} (hl : l.Nodup) {i j : ℕ} :
     l.rotate i = l.rotate j ↔ i % l.length = j % l.length ∨ l = [] := by
@@ -413,6 +426,9 @@ theorem IsRotated.perm (h : l ~r l') : l ~ l' :=
 theorem IsRotated.nodup_iff (h : l ~r l') : Nodup l ↔ Nodup l' :=
   h.perm.nodup_iff
 
+theorem IsRotated.tfae_iff {l l' : List Prop} (h : l ~r l') : TFAE l ↔ TFAE l' :=
+  h.perm.tfae_iff
+
 theorem IsRotated.mem_iff (h : l ~r l') {a : α} : a ∈ l ↔ a ∈ l' :=
   h.perm.mem_iff
 
@@ -443,9 +459,10 @@ theorem IsRotated.reverse (h : l ~r l') : l.reverse ~r l'.reverse := by
   exact ⟨_, (reverse_rotate _ _).symm⟩
 
 theorem isRotated_reverse_comm_iff : l.reverse ~r l' ↔ l ~r l'.reverse := by
-  constructor <;>
-    · intro h
-      simpa using h.reverse
+  constructor
+  all_goals
+    intro h
+    simpa using h.reverse
 
 @[simp]
 theorem isRotated_reverse_iff : l.reverse ~r l'.reverse ↔ l ~r l' := by
@@ -541,7 +558,7 @@ theorem length_cyclicPermutations_of_ne_nil (l : List α) (h : l ≠ []) :
 
 @[simp]
 theorem cyclicPermutations_ne_nil : ∀ l : List α, cyclicPermutations l ≠ []
-  | a::l, h => by simpa using congr_arg length h
+  | a::l, h => by simpa using congr(length $h)
 
 @[simp]
 theorem getElem_cyclicPermutations (l : List α) (n : Nat) (h : n < length (cyclicPermutations l)) :
@@ -568,7 +585,7 @@ theorem head?_cyclicPermutations (l : List α) : (cyclicPermutations l).head? = 
   rw [head?_eq_some_head (cyclicPermutations_ne_nil l), head_cyclicPermutations]
 
 theorem cyclicPermutations_injective : Function.Injective (@cyclicPermutations α) := fun l l' h ↦ by
-  simpa using congr_arg head? h
+  simpa using congr(head? $h)
 
 @[simp]
 theorem cyclicPermutations_inj {l l' : List α} :
