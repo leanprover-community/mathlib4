@@ -311,6 +311,14 @@ theorem IsCyclic.unique_zpow_zmod (ha : ∀ x : α, x ∈ zpowers a) (x : α) :
       Nat.card_eq_fintype_card, ← ZMod.intCast_eq_intCast_iff] at hy
     simp [hy]
 
+@[to_additive]
+theorem IsCyclic.prod_range_orderOf {M : Type*} [CommMonoid M] (ha : ∀ x : α, x ∈ zpowers a)
+    (f : α → M) : ∏ i ∈ range (orderOf a), f (a ^ i) = ∏ x, f x := by
+  rw [← Fin.prod_univ_eq_prod_range]
+  simpa only [Equiv.trans_apply, Equiv.subtypeUnivEquiv_apply, finEquivZPowers_apply] using
+    (((finEquivZPowers (isOfFinOrder_of_finite a)).trans
+      (Equiv.subtypeUnivEquiv ha)).prod_comp f)
+
 variable [DecidableEq α]
 
 @[to_additive]
