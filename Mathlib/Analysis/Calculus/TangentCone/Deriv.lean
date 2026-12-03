@@ -13,7 +13,6 @@ set_option doc.verso true
 
 In this file we provide a characterization of the positive tangent cone in terms of the derivative
 of curves.
-
 -/
 
 @[expose] public section
@@ -45,7 +44,7 @@ lemma HasDerivWithinAt.mem_posTangentConeAt (h_diff : HasDerivWithinAt γ y (Ici
 then the derivative of {lean}`γ` at {lean}`t₀` is contained in the positive tangent cone.
 
 Version for derivatives in the entire space -/
-lemma HasDerivAt.mem_posTangentConeAt (hd : HasDerivAt γ y t₀)
-    (h0 : γ t₀ = x) (hs : ∀ᶠ t in 𝓝[>] t₀, γ t ∈ s) :
+lemma HasDerivAt.mem_posTangentConeAt (hd : HasDerivAt γ y t₀) (h0 : γ t₀ = x)
+    (hs : ∀ᶠ t in 𝓝[>] t₀, γ t ∈ s) :
     y ∈ posTangentConeAt s x :=
   hd.hasDerivWithinAt.mem_posTangentConeAt h0 hs
