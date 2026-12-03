@@ -92,7 +92,6 @@ theorem opNorm_mulLeftRight_le :
     ‖mulLeftRight 𝕜 R‖ ≤ 1 :=
   opNorm_le_bound _ zero_le_one fun x => (one_mul ‖x‖).symm ▸ opNorm_mulLeftRight_apply_le 𝕜 R x
 
-
 /-- This is a mixin class for non-unital normed algebras which states that the left-regular
 representation of the algebra on itself is isometric. Every unital normed algebra with `‖1‖ = 1` is
 a regular normed algebra (see `NormedAlgebra.instRegularNormedAlgebra`). In addition, so is every
@@ -168,12 +167,6 @@ lemma toSpanSingletonLIE_apply (x : E) : toSpanSingletonLIE 𝕜 E x = toSpanSin
 @[simp] lemma toContinuousLinearEquiv_toSpanSingletonLIE :
     (toSpanSingletonLIE 𝕜 E).toContinuousLinearEquiv = toSpanSingletonCLE := rfl
 
-@[deprecated "Use the reverse of `toSpanSingletonLE`." (since := "2026-05-21")]
-alias ring_lmap_equiv_selfₗ := toSpanSingletonLE
-
-@[deprecated "Use the reverse of `toSpanSingletonLIE`." (since := "2026-05-21")]
-alias ring_lmap_equiv_self := toSpanSingletonLIE
-
 end RingEquiv
 
 end MultiplicationLinear
@@ -209,7 +202,7 @@ theorem opNorm_lsmul_apply_le (x : R) : ‖(lsmul 𝕜 R x : E →L[𝕜] E)‖ 
   ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg x) fun y => norm_smul_le x y
 
 theorem opNNNorm_lsmul_apply_le (x : R) : ‖(lsmul 𝕜 R x : E →L[𝕜] E)‖₊ ≤ ‖x‖₊ :=
-  ContinuousLinearMap.opNNNorm_le_bound _ _ fun y => nnnorm_smul_le x y
+  ContinuousLinearMap.opNNNorm_le_bound _ _ fun y => nnNorm_smul_le x y
 
 /-- The norm of `lsmul` is at most 1 in any semi-normed group. -/
 theorem opNorm_lsmul_le : ‖(lsmul 𝕜 R : R →L[𝕜] E →L[𝕜] E)‖ ≤ 1 :=
@@ -220,7 +213,7 @@ theorem opNNNorm_lsmul_le : ‖(lsmul 𝕜 R : R →L[𝕜] E →L[𝕜] E)‖�
   simpa using opNorm_lsmul_le
 
 theorem opENorm_lsmul_le : ‖(lsmul 𝕜 R : R →L[𝕜] E →L[𝕜] E)‖ₑ ≤ 1 := by
-  rw [enorm_eq_nnnorm]
+  rw [eNorm_eq_nnNorm]
   simpa using opNNNorm_lsmul_le
 
 end SMulLinear
@@ -251,7 +244,7 @@ theorem opNNNorm_mul : ‖mul 𝕜 R‖₊ = 1 :=
 
 @[simp]
 theorem opENorm_mul : ‖mul 𝕜 R‖ₑ = 1 := by
-  simp [enorm_eq_nnnorm]
+  simp [eNorm_eq_nnNorm]
 
 end
 
@@ -277,7 +270,7 @@ theorem opNNNorm_lsmul [NormedDivisionRing R] [NormedAlgebra 𝕜 R] [Module R E
 @[simp]
 theorem opENorm_lsmul [NormedDivisionRing R] [NormedAlgebra 𝕜 R] [Module R E] [NormSMulClass R E]
     [IsScalarTower 𝕜 R E] [Nontrivial E] : ‖(lsmul 𝕜 R : R →L[𝕜] E →L[𝕜] E)‖ₑ = 1 := by
-  simp [enorm_eq_nnnorm]
+  simp [eNorm_eq_nnNorm]
 
 /-- The norm of `lsmul x` equals `‖x‖` in any nontrivial normed group.
 
@@ -303,7 +296,7 @@ theorem opNNNorm_lsmul_apply [NormedDivisionRing R] [NormedAlgebra 𝕜 R] [Modu
 theorem opENorm_lsmul_apply [NormedDivisionRing R] [NormedAlgebra 𝕜 R] [Module R E]
     [NormSMulClass R E] [IsScalarTower 𝕜 R E] [Nontrivial E] {a : R} :
     ‖(lsmul 𝕜 R a : E →L[𝕜] E)‖ₑ = ‖a‖ₑ := by
-  simp [enorm_eq_nnnorm]
+  simp [eNorm_eq_nnNorm]
 
 end ContinuousLinearMap
 

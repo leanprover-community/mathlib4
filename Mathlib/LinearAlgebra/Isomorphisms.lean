@@ -14,7 +14,6 @@ public import Mathlib.LinearAlgebra.Quotient.Card
 * The Noether's first, second, and third isomorphism theorems for modules are proved as
   `LinearMap.quotKerEquivRange`, `LinearMap.quotientInfEquivSupQuotient` and
   `Submodule.quotientQuotientEquivQuotient`.
-
 -/
 
 @[expose] public section
@@ -136,7 +135,6 @@ theorem quotientInfEquivSupQuotient_symm_apply_left (p p' : Submodule R M) (x : 
       Submodule.Quotient.mk ⟨x, hx⟩ :=
   (LinearEquiv.symm_apply_eq _).2 <| by
     rw [quotientInfEquivSupQuotient_apply_mk, inclusion_apply]
-
 
 theorem quotientInfEquivSupQuotient_symm_apply_eq_zero_iff {p p' : Submodule R M} {x : ↥(p ⊔ p')} :
     (quotientInfEquivSupQuotient p p').symm (Submodule.Quotient.mk x) = 0 ↔ (x : M) ∈ p' :=

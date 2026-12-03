@@ -11,8 +11,9 @@ public import Mathlib.Combinatorics.SimpleGraph.Walk.Subwalks
 # Decomposing walks
 
 ## Main definitions
-- `takeUntil`: The path obtained by taking edges of an existing path until a given vertex.
-- `dropUntil`: The path obtained by dropping edges of an existing path until a given vertex.
+
+- `takeUntil`: The walk obtained by taking edges of an existing walk until a given vertex.
+- `dropUntil`: The walk obtained by dropping edges of an existing walk until a given vertex.
 - `rotate`: Rotate a loop walk such that it is centered at the given vertex.
 -/
 
@@ -30,7 +31,7 @@ section WalkDecomp
 
 variable [DecidableEq V]
 
-/-- Given a vertex in the support of a path, give the path up until (and including) that vertex. -/
+/-- Given a vertex in the support of a walk, give the walk up until (and including) that vertex. -/
 def takeUntil {v w : V} : ∀ (p : G.Walk v w) (u : V), u ∈ p.support → G.Walk v u
   | nil, u, h => by rw [mem_support_nil_iff.mp h]
   | cons r p, u, h =>
@@ -72,8 +73,8 @@ lemma length_takeUntil (p : G.Walk u v) (h : w ∈ p.support) :
     (p.takeUntil w h).length = p.support.idxOf w := by
   simp [takeUntil_eq_take, Nat.le_iff_lt_add_one, ← length_support, List.idxOf_lt_length_of_mem h]
 
-/-- Given a vertex in the support of a path, give the path from (and including) that vertex to
-the end. In other words, drop vertices from the front of a path until (and not including)
+/-- Given a vertex in the support of a walk, give the walk from (and including) that vertex to
+the end. In other words, drop vertices from the front of a walk until (and not including)
 that vertex. -/
 def dropUntil {v w : V} : ∀ (p : G.Walk v w) (u : V), u ∈ p.support → G.Walk u w
   | nil, u, h => by rw [mem_support_nil_iff.mp h]
@@ -194,9 +195,6 @@ theorem support_takeUntil_subset_support (p : G.Walk v w) (h : u ∈ p.support) 
     (p.takeUntil u h).support ⊆ p.support :=
   p.support_takeUntil_prefix_support h |>.subset
 
-@[deprecated (since := "2026-05-25")]
-alias support_takeUntil_subset := support_takeUntil_subset_support
-
 theorem support_dropUntil_suffix_support (p : G.Walk v w) (h : u ∈ p.support) :
     (p.dropUntil u h).support <:+ p.support := by
   grw [dropUntil_eq_drop, support_copy, drop_support_eq_support_drop_min, List.drop_suffix]
@@ -204,9 +202,6 @@ theorem support_dropUntil_suffix_support (p : G.Walk v w) (h : u ∈ p.support) 
 theorem support_dropUntil_subset_support (p : G.Walk v w) (h : u ∈ p.support) :
     (p.dropUntil u h).support ⊆ p.support :=
   p.support_dropUntil_suffix_support h |>.subset
-
-@[deprecated (since := "2026-05-25")]
-alias support_dropUntil_subset := support_dropUntil_subset_support
 
 theorem darts_takeUntil_prefix_darts (p : G.Walk v w) (h : u ∈ p.support) :
     (p.takeUntil u h).darts <+: p.darts := by
@@ -216,8 +211,6 @@ theorem darts_takeUntil_subset_darts (p : G.Walk v w) (h : u ∈ p.support) :
     (p.takeUntil u h).darts ⊆ p.darts :=
   p.darts_takeUntil_prefix_darts h |>.subset
 
-@[deprecated (since := "2026-05-25")] alias darts_takeUntil_subset := darts_takeUntil_subset_darts
-
 theorem darts_dropUntil_suffix_darts (p : G.Walk v w) (h : u ∈ p.support) :
     (p.dropUntil u h).darts <:+ p.darts := by
   grw [dropUntil_eq_drop, darts_copy, darts_drop, List.drop_suffix]
@@ -225,8 +218,6 @@ theorem darts_dropUntil_suffix_darts (p : G.Walk v w) (h : u ∈ p.support) :
 theorem darts_dropUntil_subset_darts (p : G.Walk v w) (h : u ∈ p.support) :
     (p.dropUntil u h).darts ⊆ p.darts :=
   p.darts_dropUntil_suffix_darts h |>.subset
-
-@[deprecated (since := "2026-05-25")] alias darts_dropUntil_subset := darts_dropUntil_subset_darts
 
 theorem edges_takeUntil_prefix_edges (p : G.Walk v w) (h : u ∈ p.support) :
     (p.takeUntil u h).edges <+: p.edges :=
@@ -236,8 +227,6 @@ theorem edges_takeUntil_subset_edges (p : G.Walk v w) (h : u ∈ p.support) :
     (p.takeUntil u h).edges ⊆ p.edges :=
   p.edges_takeUntil_prefix_edges h |>.subset
 
-@[deprecated (since := "2026-05-25")] alias edges_takeUntil_subset := edges_takeUntil_subset_edges
-
 theorem edges_dropUntil_suffix_edges (p : G.Walk v w) (h : u ∈ p.support) :
     (p.dropUntil u h).edges <:+ p.edges :=
   p.darts_dropUntil_suffix_darts h |>.map _
@@ -246,19 +235,13 @@ theorem edges_dropUntil_subset_edges (p : G.Walk v w) (h : u ∈ p.support) :
     (p.dropUntil u h).edges ⊆ p.edges :=
   p.edges_dropUntil_suffix_edges h |>.subset
 
-@[deprecated (since := "2026-05-25")] alias edges_dropUntil_subset := edges_dropUntil_subset_edges
-
 theorem length_takeUntil_le_length {u v w : V} (p : G.Walk v w) (h : u ∈ p.support) :
     (p.takeUntil u h).length ≤ p.length := by
   simpa using p.darts_takeUntil_prefix_darts h |>.length_le
 
-@[deprecated (since := "2026-05-25")] alias length_takeUntil_le := length_takeUntil_le_length
-
 theorem length_dropUntil_le_length {u v w : V} (p : G.Walk v w) (h : u ∈ p.support) :
     (p.dropUntil u h).length ≤ p.length := by
   simpa using p.darts_dropUntil_suffix_darts h |>.length_le
-
-@[deprecated (since := "2026-05-25")] alias length_dropUntil_le := length_dropUntil_le_length
 
 lemma takeUntil_append_of_mem_left {x : V} (p : G.Walk u v) (q : G.Walk v w) (hx : x ∈ p.support) :
     (p.append q).takeUntil x (support_subset_support_append_left _ _ hx) = p.takeUntil _ hx := by
@@ -303,8 +286,6 @@ lemma length_takeUntil_lt_length {u v w : V} {p : G.Walk v w} (h : u ∈ p.suppo
   exact fun hl ↦ huw (by simpa using (hl ▸ getVert_takeUntil h (by rfl) :
     (p.takeUntil u h).getVert (p.takeUntil u h).length = p.getVert p.length))
 
-@[deprecated (since := "2026-05-25")] alias length_takeUntil_lt := length_takeUntil_lt_length
-
 lemma length_dropUntil_lt_length {u v w : V} {p : G.Walk v w} (h : u ∈ p.support) (huv : u ≠ v) :
     (p.dropUntil u h).length < p.length := by
   grind [length_dropUntil, cons_tail_support]
@@ -321,10 +302,10 @@ lemma notMem_support_takeUntil_support_takeUntil_subset {p : G.Walk u v} {x : V}
   rw [← takeUntil_takeUntil p hw hx]
   intro hw'
   have h1 : (((p.takeUntil w hw).takeUntil x hx).takeUntil w hw').length
-      < ((p.takeUntil w hw).takeUntil x hx).length := by
-    exact length_takeUntil_lt_length _ h.symm
-  have h2 : ((p.takeUntil w hw).takeUntil x hx).length < (p.takeUntil w hw).length := by
-    exact length_takeUntil_lt_length _ h
+      < ((p.takeUntil w hw).takeUntil x hx).length :=
+    length_takeUntil_lt_length _ h.symm
+  have h2 : ((p.takeUntil w hw).takeUntil x hx).length < (p.takeUntil w hw).length :=
+    length_takeUntil_lt_length _ h
   simp only [takeUntil_takeUntil] at h1 h2
   lia
 
@@ -358,9 +339,6 @@ theorem rotate_edges (c : G.Walk v v) (u : V) (h) : (c.rotate u h).edges ~r c.ed
 @[simp]
 theorem nil_rotate {c : G.Walk v v} (h) : (c.rotate u h).Nil ↔ c.Nil := by
   simp [← length_eq_zero_iff]
-
-@[deprecated nil_rotate +typeChanged (since := "2026-05-11")]
-lemma rotate_eq_nil {c : G.Walk v v} (h) : c.rotate u h = nil ↔ c = nil := by simp
 
 end WalkDecomp
 

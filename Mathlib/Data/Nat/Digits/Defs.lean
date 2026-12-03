@@ -5,8 +5,8 @@ Authors: Kim Morrison, Shing Tak Lam, Mario Carneiro
 -/
 module
 
-public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 
 import all Init.Data.Repr  -- for exposing `toDigitsCore`
 
@@ -267,7 +267,6 @@ theorem ofDigits_one (L : List ℕ) : ofDigits 1 L = L.sum := by
 
 This section contains various lemmas of properties relating to `digits` and `ofDigits`.
 -/
-
 
 theorem digits_eq_nil_iff_eq_zero {b n : ℕ} : digits b n = [] ↔ n = 0 := by
   constructor
