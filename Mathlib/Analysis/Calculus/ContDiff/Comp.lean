@@ -239,40 +239,30 @@ theorem ContDiff.comp_contDiffAt {g : F → G} {f : E → F} (x : E) (hg : ContD
 
 theorem iteratedFDerivWithin_comp_of_eventually_mem {t : Set F}
     (hg : ContDiffWithinAt 𝕜 n g t (f x)) (hf : ContDiffWithinAt 𝕜 n f s x)
-    (ht : UniqueDiffNear 𝕜 t (f x)) (hs : UniqueDiffNear 𝕜 s x) (hxs : x ∈ s)
+    (ht : UniqueDiffNear 𝕜 t (f x)) (hs : UniqueDiffNear 𝕜 s x)
     (hst : ∀ᶠ y in 𝓝[s] x, f y ∈ t) {i : ℕ} (hi : i ≤ n) :
     iteratedFDerivWithin 𝕜 i (g ∘ f) s x =
       (ftaylorSeriesWithin 𝕜 g t (f x)).taylorComp (ftaylorSeriesWithin 𝕜 f s x) i := by
-  obtain ⟨u, hxu, huo, hfu, hgu⟩ : ∃ u, x ∈ u ∧ IsOpen u ∧
-      HasFTaylorSeriesUpToOn i f (ftaylorSeriesWithin 𝕜 f s) (s ∩ u) ∧
-      HasFTaylorSeriesUpToOn i g (ftaylorSeriesWithin 𝕜 g t) (f '' (s ∩ u)) := by
-    have hf_tendsto : Tendsto f (𝓝[s] x) (𝓝[t] (f x)) :=
-      tendsto_nhdsWithin_iff.mpr ⟨hf.continuousWithinAt, hst⟩
-    have H₁ : ∀ᶠ u in (𝓝[s] x).smallSets,
-        HasFTaylorSeriesUpToOn i f (ftaylorSeriesWithin 𝕜 f s) u :=
-      hf.eventually_hasFTaylorSeriesUpToOn hs hi
-    have H₂ : ∀ᶠ u in (𝓝[s] x).smallSets,
-        HasFTaylorSeriesUpToOn i g (ftaylorSeriesWithin 𝕜 g t) (f '' u) :=
-      hf_tendsto.image_smallSets.eventually (hg.eventually_hasFTaylorSeriesUpToOn ht hi)
-    rcases (nhdsWithin_basis_open _ _).smallSets.eventually_iff.mp (H₁.and H₂)
-      with ⟨u, ⟨hxu, huo⟩, hu⟩
-    exact ⟨u, hxu, huo, hu (by simp [inter_comm])⟩
-  obtain ⟨U, hUo, hxU, hsU⟩ := hs.exists_isOpen_uniqueDiffOn
-  rw [insert_eq_of_mem hxs] at hsU
-  have hsub : s ∩ (U ∩ u) ⊆ s ∩ u := inter_subset_inter_right _ inter_subset_right
-  have hsUu : UniqueDiffOn 𝕜 (s ∩ (U ∩ u)) := by
-    rw [← inter_assoc]
-    exact hsU.inter huo
-  exact .symm <| ((hgu.mono (image_mono hsub)).comp (hfu.mono hsub) (mapsTo_image _ _))
-    |>.eq_iteratedFDerivWithin_of_uniqueDiffOn le_rfl hsUu ⟨hxs, hxU, hxu⟩
-    |>.trans <| iteratedFDerivWithin_inter_open (hUo.inter huo) ⟨hxU, hxu⟩
+  rw [← iteratedFDerivWithin_insert, ← ftaylorSeriesWithin_insert (s := s),
+    ← ftaylorSeriesWithin_insert (s := t)]
+  rw [← contDiffWithinAt_insert_self] at hf hg
+  have hf_tendsto : Tendsto f (𝓝[insert x s] x) (𝓝[insert (f x) t] (f x)) :=
+    tendsto_nhdsWithin_iff.mpr ⟨hf.continuousWithinAt, by simpa using hst.mono fun _ ↦ .inr⟩
+  obtain ⟨u, hu, hfu, hgu⟩ : ∃ u ∈ 𝓝[insert x s] x,
+      HasFTaylorSeriesUpToOn i f (ftaylorSeriesWithin 𝕜 f (insert x s)) u ∧
+      HasFTaylorSeriesUpToOn i g (ftaylorSeriesWithin 𝕜 g (insert (f x) t)) (f '' u) :=
+    eventually_smallSets.mp ((hf.eventually_hasFTaylorSeriesUpToOn hs.insert hi).and <|
+      hf_tendsto.image_smallSets.eventually (hg.eventually_hasFTaylorSeriesUpToOn ht.insert hi))
+      |>.imp fun _ ⟨hu, H⟩ ↦ ⟨hu, H _ Subset.rfl⟩
+  exact (hgu.comp hfu (mapsTo_image _ _)).iteratedFDerivWithin_eq_of_uniqueDiffNear le_rfl hu
+    hs.insert (mem_of_mem_nhdsWithin (mem_insert _ _) hu)
 
 theorem iteratedFDerivWithin_comp {t : Set F} (hg : ContDiffWithinAt 𝕜 n g t (f x))
     (hf : ContDiffWithinAt 𝕜 n f s x) (ht : UniqueDiffNear 𝕜 t (f x)) (hs : UniqueDiffNear 𝕜 s x)
-    (hx : x ∈ s) (hst : MapsTo f s t) {i : ℕ} (hi : i ≤ n) :
+    (hst : MapsTo f s t) {i : ℕ} (hi : i ≤ n) :
     iteratedFDerivWithin 𝕜 i (g ∘ f) s x =
       (ftaylorSeriesWithin 𝕜 g t (f x)).taylorComp (ftaylorSeriesWithin 𝕜 f s x) i :=
-  iteratedFDerivWithin_comp_of_eventually_mem hg hf ht hs hx (eventually_mem_nhdsWithin.mono hst) hi
+  iteratedFDerivWithin_comp_of_eventually_mem hg hf ht hs (eventually_mem_nhdsWithin.mono hst) hi
 
 theorem iteratedFDeriv_comp (hg : ContDiffAt 𝕜 n g (f x)) (hf : ContDiffAt 𝕜 n f x)
     {i : ℕ} (hi : i ≤ n) :
@@ -280,7 +270,7 @@ theorem iteratedFDeriv_comp (hg : ContDiffAt 𝕜 n g (f x)) (hf : ContDiffAt �
       (ftaylorSeries 𝕜 g (f x)).taylorComp (ftaylorSeries 𝕜 f x) i := by
   simp only [← iteratedFDerivWithin_univ, ← ftaylorSeriesWithin_univ]
   exact iteratedFDerivWithin_comp hg.contDiffWithinAt hf.contDiffWithinAt
-    .univ .univ (mem_univ _) (mapsTo_univ _ _) hi
+    .univ .univ (mapsTo_univ _ _) hi
 
 /-!
 ### Smoothness of projections
