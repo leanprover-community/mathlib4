@@ -466,12 +466,11 @@ exact sequence `G'' → G → G' → 0` with `G'` and `G''` finitely generated. 
 theorem IsMulFG.of_ker_le {H : Subgroup G} (f : G →* G') (h : f.ker ≤ H) [IsMulFG H]
     [IsMulFG f.range] :
     IsMulFG G := by
-  obtain ⟨t, ht⟩ := Group.exists_of_isMulFG f.range
-  have hf := f.rangeRestrict_surjective
-  have : Codisjoint (closure <| Function.surjInv hf '' t) H := by
-    refine .mono_right (f.ker_rangeRestrict.trans_le h) (map_eq_range_iff.mp ?_)
-    simp [map_closure, Set.image_image, Function.surjInv_eq hf, ht, range_eq_top.mpr hf]
-  exact isMulFG_top_iff.mp (this.eq_top ▸ inferInstance)
+  classical
+  obtain ⟨t, ht⟩ := exists_of_isMulFG f.range
+  obtain ⟨s, rfl⟩ := Finset.subset_range_iff.mp (ht ▸ subset_closure)
+  grw [Finset.coe_image, ← map_closure, map_eq_range_iff, h] at ht
+  exact isMulFG_top_iff.mp (ht.eq_top ▸ inferInstance)
 
 @[to_additive]
 theorem IsMulFG.of_subgroup_quotient (H : Subgroup G) [H.Normal] [IsMulFG H] [IsMulFG (G ⧸ H)] :
