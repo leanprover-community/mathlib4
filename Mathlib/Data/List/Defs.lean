@@ -39,7 +39,7 @@ instance [DecidableEq α] : SDiff (List α) :=
 def getI [Inhabited α] (l : List α) (n : Nat) : α :=
   getD l n default
 
-/-- The head of a list, or the default element of the type is the list is `nil`. -/
+/-- The head of a list, or the default element of the type if the list is `nil`. -/
 def headI [Inhabited α] : List α → α
   | [] => default
   | (a :: _) => a
