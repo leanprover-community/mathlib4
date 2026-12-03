@@ -35,8 +35,7 @@ lemma HasDerivWithinAt.mem_posTangentConeAt (h_cont : ContinuousOn γ (Ici t₀)
   · rw [hasDerivWithinAt_iff_tendsto_slope, Ici_sdiff_left] at h_diff
     apply h_diff.congr'
     filter_upwards [self_mem_nhdsWithin] with t ht
-    rw [NNReal.smul_def, Real.coe_toNNReal _ (by simp [ht.le])]
-    simp [slope]
+    rw [NNReal.smul_def, Real.coe_toNNReal _ (by simp [ht.le]), slope_def_module]
 
 /-- If a curve `γ` is fully contained in a set `s` for all positive times and `γ t₀ = x`, then
 the derivative of `γ` at `t₀` is contained in the positive tangent cone. -/
