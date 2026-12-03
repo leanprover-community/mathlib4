@@ -167,12 +167,6 @@ lemma toSpanSingletonLIE_apply (x : E) : toSpanSingletonLIE 𝕜 E x = toSpanSin
 @[simp] lemma toContinuousLinearEquiv_toSpanSingletonLIE :
     (toSpanSingletonLIE 𝕜 E).toContinuousLinearEquiv = toSpanSingletonCLE := rfl
 
-@[deprecated "Use the reverse of `toSpanSingletonLE`." (since := "2026-05-21")]
-alias ring_lmap_equiv_selfₗ := toSpanSingletonLE
-
-@[deprecated "Use the reverse of `toSpanSingletonLIE`." (since := "2026-05-21")]
-alias ring_lmap_equiv_self := toSpanSingletonLIE
-
 end RingEquiv
 
 end MultiplicationLinear
