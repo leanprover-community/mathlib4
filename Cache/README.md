@@ -163,11 +163,11 @@ relative to the repository root. The content of these files goes into the root h
 `lakefile.lean` reads the same list, so Lake also rebuilds Mathlib when one of these files
 changes. A module that embeds a new file should have that file in the list.
 
-We make every Mathlib module depend on these files, not only the modules that read them. Lake
-adds a dependency (`needs`) to all modules of a library and cannot add one to a single module. The
-cache key follows Lake: each cached module contains the `.trace` file that Lake wrote, and Lake
-rebuilds a module when that trace does not agree with its own. Because the root hash includes
-these files, the two agree for every module. These files change rarely, so the full rebuild
+We make every Mathlib module depend on these files, not only the modules that read them, to align
+with the way we can express this dependency in Lake (only via `needs`, which affects the whole
+library). The cache key follows Lake: each cached module contains the `.trace` file that Lake wrote,
+and Lake rebuilds a module when that trace does not agree with its own. Because the root hash
+includes these files, the two agree for every module. These files change rarely, so the full rebuild
 after a change costs little.
 
 ### Cache File Format
