@@ -239,12 +239,11 @@ theorem ContinuousLinearMap.iteratedFDerivWithin_comp_left {f : E → F} (g : F 
     (hf : ContDiffWithinAt 𝕜 n f s x) (hs : UniqueDiffNear 𝕜 s x) {i : ℕ} (hi : i ≤ n) :
     iteratedFDerivWithin 𝕜 i (g ∘ f) s x =
       g.compContinuousMultilinearMap (iteratedFDerivWithin 𝕜 i f s x) := by
-  rcases (nhdsWithin_basis_open x (insert x s)).smallSets.eventually_iff.mp
-    (hf.eventually_insert_hasFTaylorSeriesUpToOn hs hi) with ⟨u, ⟨hxu, huo⟩, hu⟩
-  refine hu (mem_powerset subset_rfl) |>.continuousLinearMap_comp g
-    |>.iteratedFDerivWithin_eq_of_uniqueDiffNear le_rfl ?_ hs ⟨hxu, mem_insert _ _⟩
-  grw [← subset_insert, inter_comm]
-  exact inter_mem_nhdsWithin _ <| huo.mem_nhds hxu
+  obtain ⟨t, ⟨hxt, hts⟩, hft⟩ :
+      ∃ t, (x ∈ t ∧ t ∈ 𝓝[s] x) ∧ HasFTaylorSeriesUpToOn i f (ftaylorSeriesWithin 𝕜 f s) t := by
+    simpa using (hf.eventually_insert_hasFTaylorSeriesUpToOn hs hi).exists_mem_of_smallSets
+  exact hft.continuousLinearMap_comp g
+    |>.iteratedFDerivWithin_eq_of_uniqueDiffNear le_rfl hts hs hxt
 
 /-- The iterated derivative of the composition with a linear map on the left is
 obtained by applying the linear map to the iterated derivative. -/

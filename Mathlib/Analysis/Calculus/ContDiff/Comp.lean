@@ -243,19 +243,17 @@ theorem iteratedFDerivWithin_comp_of_eventually_mem {t : Set F}
     (hst : ∀ᶠ y in 𝓝[s] x, f y ∈ t) {i : ℕ} (hi : i ≤ n) :
     iteratedFDerivWithin 𝕜 i (g ∘ f) s x =
       (ftaylorSeriesWithin 𝕜 g t (f x)).taylorComp (ftaylorSeriesWithin 𝕜 f s x) i := by
-  rw [← iteratedFDerivWithin_insert, ← ftaylorSeriesWithin_insert (s := s),
-    ← ftaylorSeriesWithin_insert (s := t)]
-  rw [← contDiffWithinAt_insert_self] at hf hg
   have hf_tendsto : Tendsto f (𝓝[insert x s] x) (𝓝[insert (f x) t] (f x)) :=
-    tendsto_nhdsWithin_iff.mpr ⟨hf.continuousWithinAt, by simpa using hst.mono fun _ ↦ .inr⟩
-  obtain ⟨u, hu, hfu, hgu⟩ : ∃ u ∈ 𝓝[insert x s] x,
-      HasFTaylorSeriesUpToOn i f (ftaylorSeriesWithin 𝕜 f (insert x s)) u ∧
-      HasFTaylorSeriesUpToOn i g (ftaylorSeriesWithin 𝕜 g (insert (f x) t)) (f '' u) :=
-    eventually_smallSets.mp ((hf.eventually_hasFTaylorSeriesUpToOn hs.insert hi).and <|
-      hf_tendsto.image_smallSets.eventually (hg.eventually_hasFTaylorSeriesUpToOn ht.insert hi))
-      |>.imp fun _ ⟨hu, H⟩ ↦ ⟨hu, H _ Subset.rfl⟩
-  exact (hgu.comp hfu (mapsTo_image _ _)).iteratedFDerivWithin_eq_of_uniqueDiffNear le_rfl hu
-    hs.insert (mem_of_mem_nhdsWithin (mem_insert _ _) hu)
+    tendsto_nhdsWithin_iff.mpr ⟨hf.continuousWithinAt.insert.tendsto, by
+      simpa using hst.mono fun _ ↦ Or.inr⟩
+  obtain ⟨u, ⟨hxu, hus⟩, hfu, hgu⟩ : ∃ u, (x ∈ u ∧ u ∈ 𝓝[s] x) ∧
+      HasFTaylorSeriesUpToOn i f (ftaylorSeriesWithin 𝕜 f s) u ∧
+      HasFTaylorSeriesUpToOn i g (ftaylorSeriesWithin 𝕜 g t) (f '' u) := by
+    simpa using ((hf.eventually_insert_hasFTaylorSeriesUpToOn hs hi).and <|
+      hf_tendsto.image_smallSets.eventually
+        (hg.eventually_insert_hasFTaylorSeriesUpToOn ht hi)).exists_mem_of_smallSets
+  exact (hgu.comp hfu (mapsTo_image _ _)).iteratedFDerivWithin_eq_of_uniqueDiffNear le_rfl hus
+    hs hxu
 
 theorem iteratedFDerivWithin_comp {t : Set F} (hg : ContDiffWithinAt 𝕜 n g t (f x))
     (hf : ContDiffWithinAt 𝕜 n f s x) (ht : UniqueDiffNear 𝕜 t (f x)) (hs : UniqueDiffNear 𝕜 s x)

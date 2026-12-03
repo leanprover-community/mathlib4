@@ -213,15 +213,12 @@ The iterated derivative of the sum of two functions is the sum of the iterated d
     (hg : ContDiffWithinAt 𝕜 i g s x) (hu : UniqueDiffNear 𝕜 s x) :
     iteratedFDerivWithin 𝕜 i (f + g) s x =
       iteratedFDerivWithin 𝕜 i f s x + iteratedFDerivWithin 𝕜 i g s x := by
-  rcases (nhdsWithin_basis_open _ _).smallSets.eventually_iff.mp <|
-    (hf.eventually_insert_hasFTaylorSeriesUpToOn hu le_rfl).and
-    (hg.eventually_insert_hasFTaylorSeriesUpToOn hu le_rfl)
-    with ⟨U, ⟨hxU, hUo⟩, hU⟩
-  specialize hU (mem_powerset subset_rfl)
-  refine hU.left.add hU.right |>.iteratedFDerivWithin_eq_of_uniqueDiffNear le_rfl ?_ hu
-    ⟨hxU, mem_insert _ _⟩
-  grw [← subset_insert, inter_comm]
-  exact inter_mem_nhdsWithin _ <| hUo.mem_nhds hxU
+  obtain ⟨t, ⟨hxt, hts⟩, hft, hgt⟩ : ∃ t, (x ∈ t ∧ t ∈ 𝓝[s] x) ∧
+      HasFTaylorSeriesUpToOn i f (ftaylorSeriesWithin 𝕜 f s) t ∧
+      HasFTaylorSeriesUpToOn i g (ftaylorSeriesWithin 𝕜 g s) t := by
+    simpa using ((hf.eventually_insert_hasFTaylorSeriesUpToOn hu le_rfl).and
+      (hg.eventually_insert_hasFTaylorSeriesUpToOn hu le_rfl)).exists_mem_of_smallSets
+  exact hft.add hgt |>.iteratedFDerivWithin_eq_of_uniqueDiffNear le_rfl hts hu hxt
 
 @[to_fun] theorem iteratedFDeriv_add_apply {i : ℕ} {f g : E → F}
     (hf : ContDiffAt 𝕜 i f x) (hg : ContDiffAt 𝕜 i g x) :
