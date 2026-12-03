@@ -35,8 +35,8 @@ structures.
 ## References
 
 For the Flypitch project:
-- [J. Han, F. van Doorn, *A formal proof of the independence of the continuum hypothesis*]
-  [flypitch_cpp]
+- [J. Han, F. van Doorn, *A formal proof of the independence of the continuum
+  hypothesis*][flypitch_cpp]
 - [J. Han, F. van Doorn, *A formalization of forcing and the unprovability of
   the continuum hypothesis*][flypitch_itp]
 -/
@@ -50,7 +50,6 @@ open Cardinal
 namespace FirstOrder
 
 /-! ### Languages and Structures -/
-
 
 -- intended to be used with explicit universe parameters
 set_option linter.checkUnivs false in
@@ -171,7 +170,6 @@ def Inhabited.trivialStructure {α : Type*} [Inhabited α] : L.Structure α :=
 
 /-! ### Maps -/
 
-
 /-- A homomorphism between first-order structures is a function that commutes with the
   interpretations of functions and maps tuples in one structure where a given relation is true to
   tuples in the second structure where that relation is still true. -/
@@ -277,6 +275,7 @@ attribute [inherit_doc FirstOrder.Language.Hom.map_rel'] FirstOrder.Language.Emb
 
 namespace Hom
 
+@[macro_inline]
 instance instFunLike : FunLike (M →[L] N) M N where
   coe := Hom.toFun
   coe_injective f g h := by cases f; cases g; cases h; rfl
@@ -361,6 +360,7 @@ end Hom
 
 namespace Embedding
 
+@[macro_inline]
 instance funLike : FunLike (M ↪[L] N) M N where
   coe f := f.toFun
   coe_injective f g h := by
@@ -472,7 +472,7 @@ theorem comp_assoc (f : M ↪[L] N) (g : N ↪[L] P) (h : P ↪[L] Q) :
 theorem comp_injective (h : N ↪[L] P) :
     Function.Injective (h.comp : (M ↪[L] N) → (M ↪[L] P)) := by
   intro f g hfg
-  ext x; exact h.injective (DFunLike.congr_fun hfg x)
+  ext x; exact h.injective congr($hfg x)
 
 @[simp]
 theorem comp_inj (h : N ↪[L] P) (f g : M ↪[L] N) : h.comp f = h.comp g ↔ f = g :=
@@ -481,7 +481,7 @@ theorem comp_inj (h : N ↪[L] P) (f g : M ↪[L] N) : h.comp f = h.comp g ↔ f
 theorem toHom_comp_injective (h : N ↪[L] P) :
     Function.Injective (h.toHom.comp : (M →[L] N) → (M →[L] P)) := by
   intro f g hfg
-  ext x; exact h.injective (DFunLike.congr_fun hfg x)
+  ext x; exact h.injective congr($hfg x)
 
 @[simp]
 theorem toHom_comp_inj (h : N ↪[L] P) (f g : M →[L] N) : h.toHom.comp f = h.toHom.comp g ↔ f = g :=
@@ -511,6 +511,7 @@ end Embedding
 
 namespace Equiv
 
+@[macro_inline]
 instance : EquivLike (M ≃[L] N) M N where
   coe f := f.toFun
   inv f := f.invFun
@@ -592,7 +593,7 @@ theorem coe_toEmbedding (f : M ≃[L] N) : (f.toEmbedding : M → N) = (f : M �
   rfl
 
 theorem injective_toEmbedding : Function.Injective (toEmbedding : (M ≃[L] N) → M ↪[L] N) := by
-  intro _ _ h; apply DFunLike.coe_injective; exact congr_arg (DFunLike.coe ∘ Embedding.toHom) h
+  intro _ _ h; apply DFunLike.coe_injective; congrm (DFunLike.coe ∘ Embedding.toHom) $h
 
 theorem coe_injective : @Function.Injective (M ≃[L] N) (M → N) (↑) :=
   DFunLike.coe_injective
@@ -662,7 +663,7 @@ theorem comp_assoc (f : M ≃[L] N) (g : N ≃[L] P) (h : P ≃[L] Q) :
 theorem injective_comp (h : N ≃[L] P) :
     Function.Injective (h.comp : (M ≃[L] N) → (M ≃[L] P)) := by
   intro f g hfg
-  ext x; exact h.injective (congr_fun (congr_arg DFunLike.coe hfg) x)
+  ext x; exact h.injective congr($hfg x)
 
 @[simp]
 theorem comp_toHom (hnp : N ≃[L] P) (hmn : M ≃[L] N) :
@@ -709,7 +710,7 @@ theorem comp_symm (f : M ≃[L] N) (g : N ≃[L] P) : (g.comp f).symm = f.symm.c
 theorem comp_right_injective (h : M ≃[L] N) :
     Function.Injective (fun f ↦ f.comp h : (N ≃[L] P) → (M ≃[L] P)) := by
   intro f g hfg
-  convert! (congr_arg (fun r : (M ≃[L] P) ↦ r.comp h.symm) hfg) <;>
+  convert (congr_arg (fun r : (M ≃[L] P) ↦ r.comp h.symm) hfg) <;>
     rw [comp_assoc, self_comp_symm, comp_refl]
 
 @[simp]
@@ -753,7 +754,6 @@ theorem relMap_sumInl {n : ℕ} (R : L₁.Relations n) :
 theorem relMap_sumInr {n : ℕ} (R : L₂.Relations n) :
     @RelMap (L₁.sum L₂) S _ n (Sum.inr R) = RelMap R :=
   rfl
-
 
 end SumStructure
 

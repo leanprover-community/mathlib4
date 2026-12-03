@@ -55,11 +55,11 @@ def app {F G : C ⥤ D} (α : F ≅ G) (X : C) :
 
 attribute [to_dual existing app_inv] app_hom
 
-@[reassoc +to_dual (attr := simp), grind =]
+@[map (attr := reassoc +to_dual (attr := simp)), grind =]
 theorem hom_inv_id_app {F G : C ⥤ D} (α : F ≅ G) (X : C) :
     α.hom.app X ≫ α.inv.app X = 𝟙 (F.obj X) := by cat_disch
 
-@[reassoc +to_dual (attr := simp), grind =]
+@[map (attr := reassoc +to_dual (attr := simp)), grind =]
 theorem inv_hom_id_app {F G : C ⥤ D} (α : F ≅ G) (X : C) :
     α.inv.app X ≫ α.hom.app X = 𝟙 (G.obj X) := by cat_disch
 
@@ -110,7 +110,6 @@ isomorphisms would apply.)
 In the future, we should consider a redesign that changes this simp normal form,
 but for now it breaks too many proofs.
 -/
-
 
 variable (α : F ≅ G)
 
@@ -183,7 +182,7 @@ def ofComponents (app : ∀ X : C, F.obj X ≅ G.obj X)
   inv :=
     { app := fun X => (app X).inv,
       naturality := fun X Y f => by
-        have h := congr_arg (fun f => (app X).inv ≫ f ≫ (app Y).inv) (naturality f).symm
+        have h := congr((app X).inv ≫ $((naturality f).symm) ≫ (app Y).inv)
         simp only [Iso.inv_hom_id_assoc, Iso.hom_inv_id, assoc, comp_id] at h
         exact h }
 
@@ -194,6 +193,7 @@ theorem ofComponents.app (app' : ∀ X : C, F.obj X ≅ G.obj X) (naturality) (X
 -- Making this an instance would cause a typeclass inference loop with `isIso_app_of_isIso`.
 /-- A natural transformation is an isomorphism if all its components are isomorphisms.
 -/
+@[to_dual self]
 theorem isIso_of_isIso_app (α : F ⟶ G) [∀ X : C, IsIso (α.app X)] : IsIso α :=
   (ofComponents (fun X => asIso (α.app X)) (by simp)).isIso_hom
 

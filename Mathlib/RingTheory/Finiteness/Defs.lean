@@ -5,11 +5,11 @@ Authors: Johan Commelin
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Hom
-public import Mathlib.Data.Set.Finite.Lemmas
 public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.RingTheory.Ideal.Span
 public import Mathlib.Tactic.Algebraize
+
+import Mathlib.Data.Set.Finite.Lemmas
 
 /-!
 # Finiteness conditions in commutative algebra
@@ -24,6 +24,10 @@ In this file we define a notion of finiteness that is common in commutative alge
 - `Module.Finite`, `RingHom.Finite`, `AlgHom.Finite`
   all of these express that some object is finitely generated *as module* over some base ring.
 
+## TODO
+
+Redefine `Submodule.FG` to be in terms of `Module.FG` (rather than the other way around) to match
+finite generation in the group theory folder.
 -/
 
 @[expose] public section
@@ -48,14 +52,14 @@ theorem fg_def {N : Submodule R M} : N.FG ↔ ∃ S : Set M, S.Finite ∧ span R
   have := h.exists_finset_coe
   tauto
 
-theorem fg_iff_addSubmonoid_fg (P : Submodule ℕ M) : P.FG ↔ P.toAddSubmonoid.FG :=
-  ⟨fun ⟨S, hS⟩ => ⟨S, by simpa [← span_nat_eq_addSubmonoidClosure]⟩,
-    fun ⟨S, hS⟩ => ⟨S, by simpa [← span_nat_eq_addSubmonoidClosure] using hS⟩⟩
+theorem fg_iff_addSubmonoid_fg (P : Submodule ℕ M) : P.FG ↔ IsAddFG P.toAddSubmonoid := by
+  simp_rw [fg_def, ← toAddSubmonoid_inj, span_nat_eq_addSubmonoidClosure,
+    AddSubmonoid.isAddFG_iff_finite]
 
 theorem fg_iff_addSubgroup_fg {G : Type*} [AddCommGroup G] (P : Submodule ℤ G) :
-    P.FG ↔ P.toAddSubgroup.FG :=
-  ⟨fun ⟨S, hS⟩ => ⟨S, by simpa [← span_int_eq_addSubgroupClosure]⟩,
-    fun ⟨S, hS⟩ => ⟨S, by simpa [← span_int_eq_addSubgroupClosure] using hS⟩⟩
+    P.FG ↔ IsAddFG P.toAddSubgroup := by
+  simp_rw [fg_def, ← toAddSubgroup_inj, span_int_eq_addSubgroupClosure,
+    AddSubgroup.isAddFG_iff_finite]
 
 theorem fg_iff_exists_fin_generating_family {N : Submodule R M} :
     N.FG ↔ ∃ (n : ℕ) (s : Fin n → M), span R (range s) = N := by
@@ -75,7 +79,7 @@ lemma fg_iff_exists_finite_generating_family {A : Type u} [Semiring A] {M : Type
   · intro hN
     obtain ⟨n, f, h⟩ := fg_iff_exists_fin_generating_family.mp hN
     refine ⟨ULift (Fin n), inferInstance, f ∘ ULift.down, ?_⟩
-    convert! h
+    convert h
     ext
     simp
   · rintro ⟨G, _, g, hg⟩
@@ -133,13 +137,13 @@ namespace Finite
 
 open Submodule Set
 
-theorem iff_addMonoid_fg {M : Type*} [AddCommMonoid M] : Module.Finite ℕ M ↔ AddMonoid.FG M :=
-  ⟨fun h => AddMonoid.fg_def.mpr <| (fg_iff_addSubmonoid_fg ⊤).mp h.fg_top,
-    fun h => of_fg_top <| (fg_iff_addSubmonoid_fg ⊤).mpr (AddMonoid.fg_def.mp h)⟩
+theorem iff_addMonoid_fg {M : Type*} [AddCommMonoid M] : Module.Finite ℕ M ↔ IsAddFG M :=
+  .trans ⟨fun h ↦ h.fg_top, fun h ↦ of_fg_top h⟩
+    ((fg_iff_addSubmonoid_fg ⊤).trans AddSubmonoid.isAddFG_top_iff)
 
-theorem iff_addGroup_fg {G : Type*} [AddCommGroup G] : Module.Finite ℤ G ↔ AddGroup.FG G :=
-  ⟨fun h => AddGroup.fg_def.mpr <| (fg_iff_addSubgroup_fg ⊤).mp h.fg_top,
-    fun h => of_fg_top <| (fg_iff_addSubgroup_fg ⊤).mpr (AddGroup.fg_def.mp h)⟩
+theorem iff_addGroup_fg {G : Type*} [AddCommGroup G] : Module.Finite ℤ G ↔ IsAddFG G :=
+  .trans ⟨fun h ↦ h.fg_top, fun h ↦ of_fg_top h⟩
+    ((fg_iff_addSubgroup_fg ⊤).trans AddSubgroup.isAddFG_top_iff)
 
 variable {R M N}
 
@@ -151,13 +155,13 @@ end Finite
 
 end Module
 
-instance AddMonoid.FG.to_moduleFinite_nat {M : Type*} [AddCommMonoid M] [FG M] :
+instance AddMonoid.FG.to_moduleFinite_nat {M : Type*} [AddCommMonoid M] [IsAddFG M] :
     Module.Finite ℕ M :=
   Module.Finite.iff_addMonoid_fg.mpr ‹_›
 
-instance AddMonoid.FG.to_moduleFinite_int {G : Type*} [AddCommGroup G] [FG G] :
+instance AddMonoid.FG.to_moduleFinite_int {G : Type*} [AddCommGroup G] [IsAddFG G] :
     Module.Finite ℤ G :=
-  Module.Finite.iff_addGroup_fg.mpr <| AddGroup.fg_iff_addMonoid_fg.mpr ‹_›
+  Module.Finite.iff_addGroup_fg.mpr ‹_›
 
 end ModuleAndAlgebra
 
