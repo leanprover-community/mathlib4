@@ -70,11 +70,11 @@ theorem exists_finset_convexHull (hP : IsPolytope R P) :
 
 theorem exists_finite_convexHull (hP : IsPolytope R P) :
     ∃ t : Set X, Set.Finite t ∧ convexHull R t = P := by
-  let ⟨t, h⟩ := hP
+  let ⟨t, h⟩ := hP.exists_finset_convexHull
   exact ⟨t, by simp [h]⟩
 
 lemma isConvexSet (hP : IsPolytope R P) : IsConvexSet R P := by
-  obtain ⟨_, rfl⟩ := hP
+  obtain ⟨_, rfl⟩ := hP.exists_finset_convexHull
   exact .convexHull
 
 @[simp] protected lemma empty : IsPolytope R (∅ : Set X) := by
@@ -91,8 +91,8 @@ lemma convexHull_of_finite {v : Set X} (hv : v.Finite) :
 
 lemma convexHull_union (h₁ : IsPolytope R P₁) (h₂ : IsPolytope R P₂) :
     IsPolytope R (convexHull R (P₁ ∪ P₂)) := by classical
-  obtain ⟨v₁, rfl⟩ := h₁
-  obtain ⟨v₂, rfl⟩ := h₂
+  obtain ⟨v₁, rfl⟩ := h₁.exists_finset_convexHull
+  obtain ⟨v₂, rfl⟩ := h₂.exists_finset_convexHull
   use v₁ ∪ v₂
   simp [convexHull_union_convexHull, convexHull_convexHull_union]
 
@@ -116,7 +116,7 @@ variable [ConvexSpace R Y] {f : X → Y}
 
 protected lemma image (hf : IsAffineMap R f) (hP : IsPolytope R P) :
     IsPolytope R (f '' P) := by classical
-  obtain ⟨v, rfl⟩ := hP
+  obtain ⟨v, rfl⟩ := hP.exists_finset_convexHull
   use v.image f
   simpa [Eq.comm] using hf.image_convexHull v
 
