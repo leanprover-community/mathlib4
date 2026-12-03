@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.TensorProduct.Maps
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ring Homomorphisms surjective on stalks
 
@@ -189,7 +192,6 @@ lemma SurjectiveOnStalks.baseChange' [Algebra R T] [Algebra R S]
     (surjectiveOnStalks_of_surjective (Algebra.TensorProduct.comm R T S).surjective).comp
       (hf.baseChange (S := T))
         -- Subsumed by `RingHom.SurjectiveOnStalks.tensorProductMap`.
-
 
 -- Subsumed by `RingHom.SurjectiveOnStalks.tensorProductMap`.
 private lemma SurjectiveOnStalks.tensorProductMap_id

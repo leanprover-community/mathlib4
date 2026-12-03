@@ -11,7 +11,6 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 public import Mathlib.LinearAlgebra.Ray
 public import Mathlib.Tactic.CrossRefAttribute
 
-
 /-!
 # Segments in vector spaces
 
@@ -450,7 +449,6 @@ end LinearOrderedField
 Relates `segment`, `openSegment` and `Set.Icc`, `Set.Ico`, `Set.Ioc`, `Set.Ioo`
 -/
 
-
 section OrderedSemiring
 
 variable [Semiring 𝕜] [PartialOrder 𝕜]
@@ -505,6 +503,7 @@ theorem Convex.min_le_combo (x y : E) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b
     min x y ≤ a • x + b • y :=
   (segment_subset_uIcc x y ⟨_, _, ha, hb, hab, rfl⟩).1
 
+@[to_dual existing (dont_translate := 𝕜) min_le_combo]
 theorem Convex.combo_le_max (x y : E) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
     a • x + b • y ≤ max x y :=
   (segment_subset_uIcc x y ⟨_, _, ha, hb, hab, rfl⟩).2
