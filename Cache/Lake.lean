@@ -247,28 +247,6 @@ def put (stagingDir : FilePath) (target : Target) : CacheM Unit := do
       #[(dir / stagedOutputsFile, revisionURL root scope revs[name]!)] config (overwrite := true)
       (signArgs ++ #["-H", s!"Content-Type: {CacheService.mapContentType}"])
 
-/-- A Git dependency in the manifest of the workspace in the current directory: the revision that
-the manifest pins and the build directory of the package. -/
-structure WorkspaceDep where
-  rev : String
-  buildDir : FilePath
-
-/-- The dependencies in the manifest of the workspace in the current directory, by package name:
-the Git dependencies with their revision and build directory, and `none` for a path dependency,
-which is a directory that the user manages. The build directory is the default `.lake/build`,
-which every package of mathlib's workspace uses. -/
-def workspaceDeps : IO (Std.HashMap String (Option WorkspaceDep)) := do
-  let some manifest ← Lake.Manifest.load? "lake-manifest.json"
-    | return {}
-  let pkgsDir := manifest.packagesDir?.getD defaultPackagesDir
-  return manifest.packages.foldl (init := {}) fun deps entry =>
-    deps.insert entry.dirName <| match entry.src with
-      | .git (rev := rev) (subDir? := subDir?) .. =>
-        let pkgDir := pkgsDir / entry.dirName
-        let pkgDir := match subDir? with | some subDir => pkgDir / subDir | none => pkgDir
-        some { rev, buildDir := pkgDir / defaultBuildDir }
-      | .path .. => none
-
 /--
 Downloads the revision file and the artifacts of every package of `packageRevs` into
 `LAKE_CACHE_DIR`. `lake exe` and `lake env` set it to the Lake cache of the workspace, which Lake
@@ -296,15 +274,17 @@ def get (target : Target) (force := false) : CacheM Unit := do
   let cache : Lake.Cache := ⟨cacheDir⟩
   let service := CacheService.downloadService s!"{root}/artifacts" s!"{root}/revisions"
   let quiet : LogConfig := { outLv := .warning }
-  let deps ← workspaceDeps
+  let workspace ← Lake.Manifest.load? "lake-manifest.json"
+  let deps := workspace.map (·.packages) |>.getD #[]
+  let pkgsDir := (workspace.bind (·.packagesDir?)).getD defaultPackagesDir
   let pkgs ← packageRevs target.rev
   for (name, rev) in pkgs do
-    match deps[name]? with
-    | some (some dep) =>
-      unless dep.rev == rev || name == mathlibName do
-        IO.eprintln s!"Warning: the workspace pins {name} at {dep.rev}, and mathlib's manifest \
+    match (deps.find? (·.prettyName == name)).map (fun entry : Lake.PackageEntry => entry.src) with
+    | some (.git (rev := actualRev) ..) =>
+      unless actualRev == rev || name == mathlibName do
+        IO.eprintln s!"Warning: the workspace pins {name} at {actualRev}, and mathlib's manifest \
           pins it at {rev}. Lake builds {name} and the packages that import it from source."
-    | some none =>
+    | some (.path ..) =>
       IO.eprintln s!"Warning: the workspace takes {name} from a local directory. Lake builds \
         {name} and the packages that import it from source."
     | none => pure ()
@@ -321,8 +301,11 @@ def get (target : Target) (force := false) : CacheM Unit := do
         toolchain that mathlib pins.\n\
         Hint: for another commit, run `lake exe cache get` without `--lake-cache`."
     -- `pkgs` starts with mathlib, so no directory exists before mathlib's revision file is found.
-    if let some (some dep) := deps[name]? then
-      IO.FS.createDirAll dep.buildDir
+    if let some dep := deps.find? (·.prettyName == name) then
+      if let .git (subDir? := subDir?) .. := dep.src then
+        let pkgDir := pkgsDir / dep.dirName
+        let pkgDir := subDir?.map (pkgDir / ·) |>.getD pkgDir
+        IO.FS.createDirAll (pkgDir / defaultBuildDir)
     let some map := map?
       | IO.eprintln s!"Warning: the Lake cache has no outputs of {name} for commit \
           {target.rev}; {name} builds from source."
@@ -350,26 +333,21 @@ def lakeCacheOpt? (options : List String) : Except String (Option Bool) :=
     | "0" | "false" => .ok (some false)
     | _ => .error s!"The option '{o}' takes 1, true, 0 or false."
 
-/-- Whether `cache` runs `command` on Lake's cache. The option `--lake-cache` decides when it is
-present, so `--lake-cache=false` overrides `MATHLIB_USE_LAKE_CACHE`. Otherwise, `command` must
-accept `--lake-cache` and `MATHLIB_USE_LAKE_CACHE` must be on. Exits with code 1 on an invalid
-value of the option. -/
-def selected (command : String) (options : List String) : IO Bool := do
-  match lakeCacheOpt? options with
-  | .error msg =>
-    IO.eprintln msg
-    IO.Process.exit 1
-  | .ok (some b) => return b
-  | .ok none =>
-    return lakeCommands.contains command && (← getEnvFlag lakeEnvVar (ifUnset := false))
-
-/--
-Runs a command of `cache` on Lake's cache. `args` are the positional arguments and `options` the
-`--` options of the command line. `--scope=REF` selects the mathlib commit (`resolveTarget`).
-`put` uploads the staging directory of `--staging-dir=DIR`.
--/
-def main (args options : List String) : CacheM Unit := do
-  let viaEnv := lakeCacheOpt? options matches .ok none
+/-- Runs a command on Lake's cache when `--lake-cache` or `MATHLIB_USE_LAKE_CACHE` selects it.
+Returns `false` when the caller should use the legacy cache. An explicit option overrides the
+variable. `--scope=REF` selects the mathlib commit, and `put` requires `--staging-dir=DIR`. -/
+def runIfSelected (args options : List String) : CacheM Bool := do
+  let override? ← match lakeCacheOpt? options with
+    | .ok value => pure value
+    | .error msg =>
+      IO.eprintln msg
+      IO.Process.exit 1
+  let enabled ← match override? with
+    | some value => pure value
+    | none => pure <| lakeCommands.contains (args.headD "") &&
+        (← getEnvFlag lakeEnvVar (ifUnset := false))
+  unless enabled do return false
+  let viaEnv := override?.isNone
   let fail {α} (msg : String) : CacheM α := do
     IO.eprintln msg
     if viaEnv then
@@ -396,6 +374,7 @@ def main (args options : List String) : CacheM Unit := do
     | [] => fail "`--lake-cache` needs a command."
   try
     run (← resolveTarget (← Cli.parseNamedOpt "scope" options))
+    return true
   catch e =>
     IO.eprintln e
     IO.Process.exit 1

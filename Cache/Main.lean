@@ -139,9 +139,7 @@ def main (args : List String) : IO Unit := do
       Process.exit 1
 
   -- Lake's cache needs neither the options below nor the hash memo, so it dispatches here.
-  if ← LakeCache.selected (args.headD "") options then
-    LakeCache.main args options
-    return
+  if ← LakeCache.runIfSelected args options then return
 
   if ← getEnvFlag "MATHLIB_CACHE_DEBUG_USE_LEGACY" (ifUnset := false) then
     IO.eprintln "Warning: MATHLIB_CACHE_DEBUG_USE_LEGACY is retired; \
