@@ -651,6 +651,26 @@ alias eval_separatingRight := SeparatingRight.eval
 
 end SMulCommClass
 
+section AddCommGroup
+
+variable {S₁ S₂ : Type*} [Semiring S₁] [Semiring S₂] [Semiring R₁] [Semiring R₂]
+  [AddCommMonoid M] [Module S₁ M] [Module S₂ M] [SMulCommClass S₂ S₁ M]
+  [AddCommGroup M₁] [Module R₁ M₁] [AddCommGroup M₂] [Module R₂ M₂]
+  {I₁ : R₁ →+* S₁} {I₂ : R₂ →+* S₂} {B : M₁ →ₛₗ[I₁] M₂ →ₛₗ[I₂] M}
+
+theorem separatingLeft_iff_injective : B.SeparatingLeft ↔ Function.Injective B := by
+  rw [separatingLeft_iff_linear_nontrivial, injective_iff_map_eq_zero]
+
+attribute [local instance] SMulCommClass.symm in
+theorem separatingRight_iff_injective_flip : B.SeparatingRight ↔ Function.Injective B.flip := by
+  rw [← flip_separatingLeft, separatingLeft_iff_injective]
+
+alias ⟨SeparatingLeft.injective, _⟩ := separatingLeft_iff_injective
+
+alias ⟨SeparatingRight.injective_flip, _⟩ := separatingRight_iff_injective_flip
+
+end AddCommGroup
+
 section CommRing
 
 variable [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup M₁] [Module R M₁]
