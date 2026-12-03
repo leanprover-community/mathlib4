@@ -13,8 +13,15 @@ import Mathlib.Topology.Algebra.Group.Compact
 /-!
 # Haar measure
 
-In this file we prove the existence of Haar measure for a locally compact Hausdorff topological
-group.
+In this file we prove the existence of Haar measure for a weakly locally compact topological group.
+
+In Mathlib, `WeaklyLocallyCompactSpace` means that every point has a compact neighborhood, while
+`LocallyCompactSpace` means that every neighborhood of every point contains a compact neighborhood
+of that point. The weak notion is the definition of a locally compact space in the literature. For
+topological groups these two notions are equivalent: a topological group is regular, hence R₁, and
+a weakly locally compact R₁ space is locally compact. The existence and uniqueness results for the
+Haar measure in the literature usually assume that the group is Hausdorff, but this assumption is
+actually not needed, so we work with the weak notion below.
 
 We follow the write-up by Jonathan Gleason, *Existence and Uniqueness of Haar Measure*.
 This is essentially the same argument as in
@@ -36,23 +43,25 @@ Note that `μ` need not coincide with `h` on compact sets, according to
 where `ᵒ` denotes the interior.
 
 We also give a form of uniqueness of Haar measure, for σ-finite measures on second-countable
-locally compact groups. For more involved statements not assuming second-countability, see
+weakly locally compact groups. For more involved statements not assuming second-countability, see
 the file `Mathlib/MeasureTheory/Measure/Haar/Unique.lean`.
 
 ## Main Declarations
 
-* `haarMeasure`: the Haar measure on a locally compact Hausdorff group. This is a left invariant
-  regular measure. It takes as argument a compact set of the group (with non-empty interior),
-  and is normalized so that the measure of the given set is 1.
+* `haarMeasure`: for a topological group `G` with a Borel measurable space, and a compact set
+  `K₀` with nonempty interior (such a `K₀` exists iff `G` is weakly locally compact), the Haar
+  measure on `G`, normalized so that `haarMeasure K₀ K₀ = 1`. This is a left invariant regular
+  measure.
 * `haarMeasure_self`: the Haar measure is normalized.
 * `isMulLeftInvariant_haarMeasure`: the Haar measure is left invariant.
 * `regular_haarMeasure`: the Haar measure is a regular measure.
 * `isHaarMeasure_haarMeasure`: the Haar measure satisfies the `IsHaarMeasure` typeclass, i.e.,
   it is invariant and gives finite mass to compact sets and positive mass to nonempty open sets.
-* `haar` : some choice of a Haar measure, on a locally compact Hausdorff group, constructed as
-  `haarMeasure K` where `K` is some arbitrary choice of a compact set with nonempty interior.
-* `haarMeasure_unique`: Every σ-finite left invariant measure on a second-countable locally compact
-  Hausdorff group is a scalar multiple of the Haar measure.
+* `haar`: for a weakly locally compact topological group `G` with a Borel measurable space, some
+  choice of a Haar measure on `G`, constructed as `haarMeasure K` for an arbitrary compact set `K`
+  with nonempty interior.
+* `haarMeasure_unique`: Every σ-finite left invariant measure on a second-countable weakly locally
+  compact group is a scalar multiple of the Haar measure.
 
 ## References
 
@@ -510,10 +519,13 @@ open haar
 
 variable [TopologicalSpace G] [IsTopologicalGroup G] [MeasurableSpace G] [BorelSpace G]
 
-/-- The Haar measure on the locally compact group `G`, scaled so that `haarMeasure K₀ K₀ = 1`. -/
+/-- The Haar measure on a topological group `G` with a Borel measurable space, determined by a
+compact set `K₀` with nonempty interior (such a `K₀` exists iff `G` is weakly locally compact), and
+scaled so that `haarMeasure K₀ K₀ = 1`. -/
 @[to_additive
-/-- The Haar measure on the locally compact additive group `G`, scaled so that
-`addHaarMeasure K₀ K₀ = 1`. -/]
+/-- The Haar measure on a topological additive group `G` with a Borel measurable space, determined
+by a compact set `K₀` with nonempty interior (such a `K₀` exists iff `G` is weakly locally compact),
+and scaled so that `haarMeasure K₀ K₀ = 1`. -/]
 noncomputable def haarMeasure (K₀ : PositiveCompacts G) : Measure G :=
   ((haarContent K₀).measure K₀)⁻¹ • (haarContent K₀).measure
 
@@ -555,8 +567,13 @@ instance regular_haarMeasure {K₀ : PositiveCompacts G} : (haarMeasure K₀).Re
 theorem haarMeasure_closure_self {K₀ : PositiveCompacts G} : haarMeasure K₀ (closure K₀) = 1 := by
   rw [K₀.isCompact.measure_closure, haarMeasure_self]
 
-/-- The Haar measure is sigma-finite in a second countable group. -/
-@[to_additive /-- The additive Haar measure is sigma-finite in a second countable group. -/]
+/-- The Haar measure is sigma-finite in a second-countable weakly locally compact group. For a
+topological group, weak local compactness is equivalent to the existence of a compact set `K₀`
+with nonempty interior, which is how the assumption appears below. -/
+@[to_additive
+/-- The additive Haar measure is sigma-finite in a second-countable weakly locally compact additive
+group. For a topological additive group, weak local compactness is equivalent to the existence of a
+compact set `K₀` with nonempty interior, which is how the assumption appears below. -/]
 instance sigmaFinite_haarMeasure [SecondCountableTopology G] {K₀ : PositiveCompacts G} :
     SigmaFinite (haarMeasure K₀) := by
   have : LocallyCompactSpace G := K₀.locallyCompactSpace_of_group; infer_instance
@@ -573,10 +590,12 @@ instance isHaarMeasure_haarMeasure (K₀ : PositiveCompacts G) : IsHaarMeasure (
   · simp only [haarMeasure_self]; exact one_ne_zero
   · simp only [haarMeasure_self, ne_eq, ENNReal.one_ne_top, not_false_eq_true]
 
-/-- `haar` is some choice of a Haar measure, on a locally compact group. -/
+/-- `haar` is some choice of a Haar measure on a weakly locally compact topological group `G`
+with a Borel measurable space. -/
 @[to_additive
-/-- `addHaar` is some choice of a Haar measure, on a locally compact additive group. -/]
-noncomputable abbrev haar [LocallyCompactSpace G] : Measure G :=
+/-- `addHaar` is some choice of a Haar measure on a weakly locally compact topological additive
+group `G` with a Borel measurable space. -/]
+noncomputable abbrev haar [WeaklyLocallyCompactSpace G] : Measure G :=
   haarMeasure <| Classical.arbitrary _
 
 /-! Steinhaus theorem: if `E` has positive measure, then `E / E` contains a neighborhood of zero.
@@ -590,7 +609,7 @@ open scoped Pointwise
 
 @[to_additive]
 private lemma steinhaus_mul_aux (μ : Measure G) [IsHaarMeasure μ] [μ.InnerRegularCompactLTTop]
-    [LocallyCompactSpace G] (E : Set G) (hE : MeasurableSet E)
+    [WeaklyLocallyCompactSpace G] (E : Set G) (hE : MeasurableSet E)
     (hEapprox : ∃ K ⊆ E, IsCompact K ∧ 0 < μ K) : E / E ∈ 𝓝 (1 : G) := by
   /- For any measure `μ` and set `E` containing a compact set `K` of positive measure, there exists
   a neighborhood `V` of the identity such that `v • K \ K` has small measure for all `v ∈ V`, say
@@ -609,30 +628,30 @@ private lemma steinhaus_mul_aux (μ : Measure G) [IsHaarMeasure μ] [μ.InnerReg
 
 /-- **Steinhaus Theorem** for finite mass sets.
 
-In any locally compact group `G` with a Haar measure `μ` that's inner regular on finite measure
-sets, for any measurable set `E` of finite positive measure, the set `E / E` is a neighbourhood of
-`1`. -/
+In any weakly locally compact group `G` with a Haar measure `μ` that's inner regular on finite
+measure sets, for any measurable set `E` of finite positive measure, the set `E / E` is a
+neighbourhood of `1`. -/
 @[to_additive
 /-- **Steinhaus Theorem** for finite mass sets.
 
-In any locally compact group `G` with a Haar measure `μ` that's inner regular on finite measure
-sets, for any measurable set `E` of finite positive measure, the set `E - E` is a neighbourhood of
-`0`. -/]
+In any weakly locally compact group `G` with a Haar measure `μ` that's inner regular on finite
+measure sets, for any measurable set `E` of finite positive measure, the set `E - E` is a
+neighbourhood of `0`. -/]
 theorem div_mem_nhds_one_of_haar_pos_ne_top (μ : Measure G) [IsHaarMeasure μ]
-    [LocallyCompactSpace G] [μ.InnerRegularCompactLTTop] (E : Set G) (hE : MeasurableSet E)
+    [WeaklyLocallyCompactSpace G] [μ.InnerRegularCompactLTTop] (E : Set G) (hE : MeasurableSet E)
     (hEpos : 0 < μ E) (hEfin : μ E ≠ ∞) : E / E ∈ 𝓝 (1 : G) :=
   steinhaus_mul_aux μ E hE <| hE.exists_lt_isCompact_of_ne_top hEfin hEpos
 
 /-- **Steinhaus Theorem**.
 
-In any locally compact group `G` with an inner regular Haar measure `μ`,
+In any weakly locally compact group `G` with an inner regular Haar measure `μ`,
 for any measurable set `E` of positive measure, the set `E / E` is a neighbourhood of `1`. -/
 @[to_additive
 /-- **Steinhaus Theorem**.
 
-In any locally compact group `G` with an inner regular Haar measure `μ`,
+In any weakly locally compact group `G` with an inner regular Haar measure `μ`,
 for any measurable set `E` of positive measure, the set `E - E` is a neighbourhood of `0`. -/]
-theorem div_mem_nhds_one_of_haar_pos (μ : Measure G) [IsHaarMeasure μ] [LocallyCompactSpace G]
+theorem div_mem_nhds_one_of_haar_pos (μ : Measure G) [IsHaarMeasure μ] [WeaklyLocallyCompactSpace G]
     [InnerRegular μ] (E : Set G) (hE : MeasurableSet E) (hEpos : 0 < μ E) :
     E / E ∈ 𝓝 (1 : G) := steinhaus_mul_aux μ E hE <| hE.exists_lt_isCompact hEpos
 
@@ -649,15 +668,19 @@ see the file `Mathlib/MeasureTheory/Measure/Haar/Unique.lean`.
 
 variable [SecondCountableTopology G]
 
-/-- **Uniqueness of left-invariant measures**: In a second-countable locally compact group, any
-  σ-finite left-invariant measure is a scalar multiple of the Haar measure.
+/-- **Uniqueness of left-invariant measures**: In a second-countable weakly locally compact group,
+  any σ-finite left-invariant measure is a scalar multiple of the Haar measure. For a topological
+  group, weak local compactness is equivalent to the existence of a compact set `K₀` with nonempty
+  interior, which is how the assumption appears in the statement below.
   This is slightly weaker than assuming that `μ` is a Haar measure (in particular we don't require
   `μ ≠ 0`).
   See also `isMulLeftInvariant_eq_smul_of_regular`
   for a statement not assuming second-countability. -/
 @[to_additive
-/-- **Uniqueness of left-invariant measures**: In a second-countable locally compact additive group,
-  any σ-finite left-invariant measure is a scalar multiple of the additive Haar measure.
+/-- **Uniqueness of left-invariant measures**: In a second-countable weakly locally compact additive
+  group, any σ-finite left-invariant measure is a scalar multiple of the additive Haar measure. For
+  a topological additive group, weak local compactness is equivalent to the existence of a compact
+  set `K₀` with nonempty interior, which is how the assumption appears in the statement below.
   This is slightly weaker than assuming that `μ` is an additive Haar measure (in particular we don't
   require `μ ≠ 0`).
   See also `isAddLeftInvariant_eq_smul_of_regular`
@@ -679,7 +702,7 @@ theorem haarMeasure_eq_iff (K₀ : PositiveCompacts G) (μ : Measure G) [SigmaFi
     haarMeasure K₀ = μ ↔ μ K₀ = 1 :=
   ⟨fun h => h.symm ▸ haarMeasure_self, fun h => by rw [haarMeasure_unique μ K₀, h, one_smul]⟩
 
-example [LocallyCompactSpace G] (μ : Measure G) [IsHaarMeasure μ] (K₀ : PositiveCompacts G) :
+example [WeaklyLocallyCompactSpace G] (μ : Measure G) [IsHaarMeasure μ] (K₀ : PositiveCompacts G) :
     μ = μ K₀.toCompacts • haarMeasure K₀ :=
   haarMeasure_unique μ K₀
 
