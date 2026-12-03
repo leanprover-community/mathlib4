@@ -334,13 +334,9 @@ theorem cauchyIndex_add_jump_add_cauchyIndex (f : K⟮X⟯) {a r b : K} (hr : r 
     rw [Finset.filter_eq']
     split_ifs with h
     · simp
-    · exact jump_eq_zero_of_eval_denom_ne_zero fun h0 ↦ h (by simp [f.denom_ne_zero, h0])
+    · exact jump_eq_zero_of_eval_denom_ne_zero <| by simpa [f.denom_ne_zero] using h
   simp only [cauchyIndex, hjump, Finset.sum_filter, ← Finset.sum_add_distrib]
-  refine (Finset.sum_congr rfl fun x _ ↦ ?_).symm
-  rcases lt_trichotomy x r with h | rfl | h
-  · simp [h, h.ne, h.not_gt, h.trans hr.2]
-  · simp [hr]
-  · simp [h, h.ne', h.not_gt, hr.1.trans h]
+  exact (Finset.sum_congr rfl fun x _ ↦ by grind).symm
 
 /-- Shrinking the interval does not change the Cauchy index, as long as no pole is lost. -/
 theorem cauchyIndex_congr_of_eval_denom_ne_zero {f : K⟮X⟯} {a₁ a₂ b₁ b₂ : K}
@@ -349,9 +345,7 @@ theorem cauchyIndex_congr_of_eval_denom_ne_zero {f : K⟮X⟯} {a₁ a₂ b₁ b
     cauchyIndex f a₁ b₁ = cauchyIndex f a₂ b₂ := by
   refine Finset.sum_congr (Finset.filter_congr fun x hx ↦ ?_) fun _ _ ↦ rfl
   have hx0 : f.denom.eval x = 0 := (mem_roots'.mp (Multiset.mem_toFinset.mp hx)).2
-  refine ⟨fun hx' ↦ ⟨?_, ?_⟩, fun hx' ↦ hab hx'⟩
-  · exact lt_of_not_ge fun hxa ↦ hfa x ⟨hx'.1, hxa⟩ hx0
-  · exact lt_of_not_ge fun hxb ↦ hfb x ⟨hxb, hx'.2⟩ hx0
+  grind
 
 /-- Dividing by a polynomial `g` of constant sign `s` on `(a, b)` multiplies the Cauchy index on
 `(a, b)` by `s`. -/
@@ -369,8 +363,7 @@ theorem cauchyIndex_div_toRatFunc [IsStrictOrderedRing K] {g : K[X]} {s : SignTy
     mul_ne_zero f.denom_ne_zero (by rintro rfl; exact hgx hy eval_zero)
   -- `f / g = f.num / (f.denom * g)`, so the poles of `f / g` are roots of `f.denom * g`
   have hd : (f / g.toRatFunc).denom ∣ f.denom * g := by
-    have h := denom_div_dvd f.num (f.denom * g)
-    rwa [map_mul, ← div_div, num_div_denom] at h
+    simpa [← div_div] using denom_div_dvd f.num (f.denom * g)
   rw [cauchyIndex_eq_sum hp hd, cauchyIndex_eq_sum hp (dvd_mul_right _ _), Finset.mul_sum]
   refine Finset.sum_congr rfl fun x hx ↦ ?_
   rw [Finset.mem_filter] at hx
@@ -413,9 +406,6 @@ theorem two_mul_cauchyIndex_inv_toRatFunc {p : ℝ[X]} {a b : ℝ} (hab : a ≤ 
   induction hn : p.natDegree using Nat.strong_induction_on generalizing p a b with
   | _ n ih =>
   have hp0 : p ≠ 0 := by rintro rfl; simp at ha
-  -- on an empty interval both sides vanish
-  rcases hab.eq_or_lt with rfl | hab
-  · simp [cauchyIndex_eq_zero_of_le]
   by_cases hroot : ∀ x ∈ Ioo a b, p.eval x ≠ 0
   · -- no root in `(a, b)`: no jump, and `p` keeps its sign
     have hIcc : ∀ x ∈ uIcc a b, ¬p.IsRoot x := by
@@ -431,10 +421,10 @@ theorem two_mul_cauchyIndex_inv_toRatFunc {p : ℝ[X]} {a b : ℝ} (hab : a ≤ 
   have hm : 0 < rootMultiplicity r p := (rootMultiplicity_pos hp0).mpr hr
   generalize rootMultiplicity r p = m at hpg hm
   subst hpg
-  have hgr : g.eval r ≠ 0 := fun h ↦ hg (dvd_iff_isRoot.mpr h)
-  have hg0 : g ≠ 0 := by rintro rfl; simp at hgr
-  have hga : g.eval a ≠ 0 := by rintro h; simp [h] at ha
-  have hgb : g.eval b ≠ 0 := by rintro h; simp [h] at hb
+  have hg0 : g ≠ 0 := right_ne_zero_of_mul hp0
+  have hgr : g.eval r ≠ 0 := fun h ↦ hg <| dvd_iff_isRoot.mpr h
+  have hga : g.eval a ≠ 0 := fun h ↦ ha <| by simp [h]
+  have hgb : g.eval b ≠ 0 := fun h ↦ hb <| by simp [h]
   have hdeg : g.natDegree < n := by
     rw [← hn, natDegree_mul (pow_ne_zero _ (X_sub_C_ne_zero r)) hg0, natDegree_pow,
       natDegree_X_sub_C]
@@ -442,13 +432,9 @@ theorem two_mul_cauchyIndex_inv_toRatFunc {p : ℝ[X]} {a b : ℝ} (hab : a ≤ 
   -- the sign of `(x - r) ^ m` on each side of `r`
   have hlt {x : ℝ} (hx : x < r) :
       sign (((X - C r) ^ m).eval x) = if Odd m then -1 else 1 := by
-    rw [eval_pow, eval_sub, eval_X, eval_C]
-    split_ifs with hodd
-    · exact sign_neg (hodd.pow_neg (sub_neg.mpr hx))
-    · exact sign_pos ((Nat.not_odd_iff_even.mp hodd).pow_pos (sub_ne_zero.mpr hx.ne))
+    simp [sign_pow, sign_neg (sub_neg.mpr hx), neg_one_pow_eq_ite, ← Nat.not_even_iff_odd]
   have hgt {x : ℝ} (hx : r < x) : sign (((X - C r) ^ m).eval x) = 1 := by
-    rw [eval_pow, eval_sub, eval_X, eval_C]
-    exact sign_pos (pow_pos (sub_pos.mpr hx) m)
+    simp [sign_pow, sign_pos (sub_pos.mpr hx)]
   -- `1 / p = (1 / g) / (X - C r) ^ m`, so on each side of `r` the Cauchy index of `1 / p` is
   -- that of `1 / g` up to this sign
   have hfg : ((X - C r) ^ m * g).toRatFunc⁻¹ =
