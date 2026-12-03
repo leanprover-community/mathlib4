@@ -73,39 +73,39 @@ theorem sum_mul_lt_four {d : ι → ℤ} (hd : (diagonal d * M).PosDef) {S N : F
     refine fun h ↦ absurd (congrFun h s) ?_
     simp [u, w, hs, disjoint_left.mp hSN hs]
   have hpos := hd.dotProduct_mulVec_pos hx
-  rw [star_trivial, dot_mulVec_eq_sum_sum, sum_comm] at hpos
-  have huu : ∑ i, ∑ j, u i * B i j * u j = 4 * c * ∑ s ∈ S, ∑ t ∈ S, M s t := by
+  rw [star_trivial, dot_mulVec_eq_sum_sum] at hpos
+  have huu : ∑ j, ∑ i, u i * B i j * u j = 4 * c * ∑ s ∈ S, ∑ t ∈ S, M s t := by
     simp only [u, ite_mul, mul_ite, zero_mul, mul_zero, sum_ite_mem, univ_inter, sum_ite_irrel,
       sum_const_zero, hB, mul_sum]
-    exact sum_congr rfl fun s hs ↦ sum_congr rfl fun t _ ↦ by rw [hc s hs]; ring
+    exact sum_congr rfl fun s hs ↦ sum_congr rfl fun t _ ↦ by rw [hsym, hc s hs]; ring
   have hcol (j : ι) : ∑ s ∈ S, B s j = d j * γ j := by
     simp only [hB, γ, mul_sum, hsym]
-  have huw : ∑ i, ∑ j, u i * B i j * w j = 2 * ∑ j ∈ N, d j * γ j ^ 2 := by
+  have huw : ∑ j, ∑ i, u i * B i j * w j = 2 * ∑ j ∈ N, d j * γ j ^ 2 := by
     simp only [u, w, ite_mul, mul_ite, zero_mul, mul_zero, sum_ite_mem, univ_inter,
       sum_ite_irrel, sum_const_zero]
-    rw [sum_comm, mul_sum]
+    rw [mul_sum]
     refine sum_congr rfl fun j _ ↦ ?_
     rw [← sum_mul, ← mul_sum, hcol]; ring
-  have hwu : ∑ i, ∑ j, w i * B i j * u j = 2 * ∑ j ∈ N, d j * γ j ^ 2 := by
+  have hwu : ∑ j, ∑ i, w i * B i j * u j = 2 * ∑ j ∈ N, d j * γ j ^ 2 := by
     rw [← huw, sum_comm]
     refine sum_congr rfl fun i _ ↦ sum_congr rfl fun j _ ↦ ?_
     rw [hB, hB, hsym]; ring
-  have hww : ∑ i, ∑ j, w i * B i j * w j ≤ 2 * ∑ j ∈ N, d j * γ j ^ 2 := by
+  have hww : ∑ j, ∑ i, w i * B i j * w j ≤ 2 * ∑ j ∈ N, d j * γ j ^ 2 := by
     simp only [w, ite_mul, mul_ite, zero_mul, mul_zero, sum_ite_mem, univ_inter, sum_ite_irrel,
       sum_const_zero, mul_sum]
-    refine sum_le_sum fun i hi ↦ ?_
-    rw [← add_sum_erase _ _ hi, hB, hM.diag]
-    have : ∑ j ∈ N.erase i, γ i * B i j * γ j ≤ 0 := by
-      refine sum_nonpos fun j hj ↦ ?_
-      have hij : i ≠ j := (ne_of_mem_erase hj).symm
-      have := mul_nonneg_of_nonpos_of_nonpos (hγ i hi) (hγ j (mem_of_mem_erase hj))
+    refine sum_le_sum fun j hj ↦ ?_
+    rw [← add_sum_erase _ _ hj, hB, hM.diag]
+    have : ∑ i ∈ N.erase j, γ i * B i j * γ j ≤ 0 := by
+      refine sum_nonpos fun i hi ↦ ?_
+      have hij : i ≠ j := ne_of_mem_erase hi
+      have := mul_nonneg_of_nonpos_of_nonpos (hγ i (mem_of_mem_erase hi)) (hγ j hj)
       rw [hB, show γ i * (d i * M i j) * γ j = γ i * γ j * (d i * M i j) by ring]
       exact mul_nonpos_of_nonneg_of_nonpos this
         (mul_nonpos_of_nonneg_of_nonpos (hdpos i).le (hM.offDiag_nonpos i j hij))
     nlinarith
-  have hexp : ∑ i, ∑ j, (u - w) i * B i j * (u - w) j =
-      ∑ i, ∑ j, u i * B i j * u j - ∑ i, ∑ j, u i * B i j * w j -
-        ∑ i, ∑ j, w i * B i j * u j + ∑ i, ∑ j, w i * B i j * w j := by
+  have hexp : ∑ j, ∑ i, (u - w) i * B i j * (u - w) j =
+      ∑ j, ∑ i, u i * B i j * u j - ∑ j, ∑ i, u i * B i j * w j -
+        ∑ j, ∑ i, w i * B i j * u j + ∑ j, ∑ i, w i * B i j * w j := by
     simp only [Pi.sub_apply, sub_mul, mul_sub, sum_sub_distrib]
     ring
   obtain ⟨s₀, hs₀⟩ := hS
