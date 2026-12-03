@@ -5,16 +5,23 @@ Authors: Emlis
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Log.Monotone
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+
+import Mathlib.Analysis.SpecialFunctions.Log.Monotone
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-!
+## Solvability
+
+## Main results
+
+Complex.LambertW.existsUnique_arg_add_im_eq_pi
+Complex.LambertW.existsUnique_arg_add_im_eq
+
 TODO doc
 -/
 
 noncomputable section
-
-section LambertWAux
 
 namespace Real
 
@@ -41,12 +48,12 @@ public theorem existsUnique_mem_Iic_mul_exp_eq_of_mem_Ico (hx : x ∈ Ico (-(rex
     ⟨exp_nonneg y, exp_le_exp.mpr hy.left⟩ ⟨exp_nonneg t, exp_le_exp.mpr ht⟩ (by grind [log_exp])⟩
 
 theorem existsUnique_nonneg_mul_exp_eq_of_nonneg (hx : 0 ≤ x) : ∃! t ≥ 0, t * rexp t = x := by
-  obtain ⟨t, ht, hteq⟩ : ∃ t ∈ Icc 0 (x + 1), t * rexp t = x :=
-    intermediate_value_Icc (by positivity) (by fun_prop)
-      ⟨by simpa, by nlinarith [one_le_exp (show 0 ≤ x + 1 by positivity)]⟩
-  exact ⟨t, ⟨ht.1, hteq⟩, fun u hu => exp_injective (mul_log_strictMonoOn.injOn
-    (exp_le_exp.mpr (by linarith [hu.1])) (exp_le_exp.mpr (by linarith [ht.1]))
-    (by rw [log_exp, log_exp, mul_comm (exp u) u, hu.2, mul_comm (exp t) t, ← hteq]))⟩
+  obtain ⟨t, ht, hteq⟩ : ∃ t ∈ Ici 0, t * rexp t = x :=
+    isPreconnected_Ici (a := (0 : ℝ)) |>.intermediate_value_Ici le_rfl
+      (le_principal_iff.mpr <| Ici_mem_atTop 0) (by fun_prop)
+      (tendsto_id.atTop_mul_atTop₀ tendsto_exp_atTop) (by grind)
+  exact ⟨t, ⟨ht, hteq⟩, fun u ⟨hu, rfl⟩ => exp_injective <| mul_log_strictMonoOn.injOn
+    (exp_le_exp.mpr (by grind)) (exp_le_exp.mpr (by grind)) (by grind [log_exp])⟩
 
 end Real
 
@@ -58,9 +65,7 @@ open scoped ComplexConjugate
 
 variable {x y z w : ℂ} {i : ℤ}
 
-public theorem arg_add_im_eq_pi_of_arg_eq_pi (h : x.arg = π) : x.arg + x.im = π := by
-  simpa [(arg_eq_pi_iff.mp h).right]
-
+-- used in `LambertW/Bijectivity.lean`
 public theorem mem_slitPlane_of_notMem (hz : z ≠ 0) (hz' : z ∉ Iio 0 ×ℂ {0}) :
     z ∈ Complex.slitPlane := by
   contrapose hz
@@ -68,6 +73,10 @@ public theorem mem_slitPlane_of_notMem (hz : z ≠ 0) (hz' : z ∉ Iio 0 ×ℂ {
   apply Complex.ext ?_ hz.right
   grind [zero_re]
 
+theorem arg_add_im_eq_pi_of_arg_eq_pi (h : x.arg = π) : x.arg + x.im = π := by
+  simpa [(arg_eq_pi_iff.mp h).right]
+
+-- used in `Complex.LambertW.im_pos_of_arg_add_im_eq_pi_of_mul_exp_mem`
 public theorem arg_pos_of_arg_add_im_pos (h : 0 < w.arg + w.im) : 0 < w.arg := by
   rcases lt_trichotomy w.arg 0 with h | h | h
   · linarith [arg_neg_iff.mp h]
@@ -80,75 +89,6 @@ theorem arg_mem_Ioo_of_arg_add_im_pos (hw : w ≠ 0)
   have harg₀ : 0 < w.arg := arg_pos_of_arg_add_im_pos hA
   refine ⟨harg₀, lt_min ?_ harg⟩
   nlinarith [norm_mul_sin_arg w, Real.sin_pos_of_pos_of_lt_pi harg₀ harg, norm_pos_iff.mpr hw]
-
-theorem add_log_im : (x + x.log).im = x.arg + x.im := by
-  simp [log, add_comm]
-
-public theorem arg_mul_exp_eq_of_mem (hx : x ≠ 0)
-    (h : x.arg + x.im ∈ Ioc ((2 * i - 1) * π) ((2 * i + 1) * π)) :
-    (x * cexp x).arg = x.arg + x.im - i * (2 * π) := by
-  rw [arg_mul_eq_toIocMod hx (exp_ne_zero x), arg_exp, ← self_sub_toIocDiv_zsmul (b := x.im),
-    ← add_sub_assoc, toIocMod_sub_zsmul, toIocMod_eq_iff]
-  exact ⟨by grind [pi_pos], i, by ring⟩
-
-public theorem mul_exp_mem_of_arg_add_im_eq
-    (hw : w.arg + w.im ∈ Ioc ((2 * i - 1) * π) ((2 * i + 1) * π))
-    (hz : w * cexp w ∈ Iio 0 ×ℂ {0}) : w.arg + w.im = (2 * i + 1) * π := by
-  grind [arg_mul_exp_eq_of_mem (fun h => by simp [h, mem_reProdIm] at hz) hw, arg_eq_pi_iff.mpr hz]
-
-public theorem mul_exp_eq_of_arg_add_im_eq (hx : x ≠ 0) (h : x.arg + x.im = (2 * i + 1) * π) :
-    x * cexp x = -rexp (x + log x).re := by
-  nth_rw 1 [← exp_log hx, ← exp_add, ← add_comm]
-  apply Complex.ext
-  · rw [exp_re, add_log_im, h, add_mul, one_mul, mul_comm 2, mul_assoc]
-    rw_mod_cast [Real.cos_int_mul_two_pi_add_pi i]
-    rw [mul_neg_one]
-  · rw_mod_cast [exp_im, add_log_im, h, Real.sin_int_mul_pi (2 * i + 1), mul_zero]
-
-/-- If `w.arg + w.im = π` and `w * exp w ∈ [-(exp 1)⁻¹, 0)`, then `w` is real. -/
-public theorem im_eq_zero_of_arg_add_im_eq_pi_of_mul_exp_mem {w : ℂ}
-    (hw1 : w.arg + w.im = π) (hw2 : w * cexp w ∈ Ico (-(rexp 1)⁻¹) 0 ×ℂ {0}) : w.im = 0 := by
-  obtain ⟨hzre1, hzre2⟩ : (w * cexp w).re ∈ Ico (-(rexp 1)⁻¹) 0 := hw2.left
-  have hw₀ : w ≠ 0 := fun hw => by simp [hw] at hzre2
-  by_contra nh
-  -- if `w.im ≠ 0`, we can get `0 < w.im < π` and calculating the norm of
-  -- `z` gives `‖w * cexp w‖ = w.im / sin w.im * rexp (-w.im * cot w.im)`
-  -- which is strictly greater than `(rexp 1)⁻¹`, contradicting `hw2`.
-  -- the proof below shows `- w.im * cot w.im + log (w.im / sin w.im) > -1 + 0` instead.
-  obtain ⟨nh, harg⟩ : 0 < w.im ∧ w.im = π - w.arg := by grind [arg_le_pi w]
-  have hnormsin : ‖w‖ * Real.sin w.im = w.im := by simp [norm_mul_sin_arg, harg]
-  have hsin : 0 < Real.sin w.im := by nlinarith [hnormsin, norm_pos_iff.mpr hw₀]
-  have hnorm : ‖w‖ = w.im / Real.sin w.im := by rwa [eq_div_iff hsin.ne']
-  have hnormcos : ‖w‖ * -Real.cos w.im = w.re := by simp [norm_mul_cos_arg, harg]
-  have him1 : w.im < π := by
-    by_contra! hc
-    have : Real.sin (w.im - 2 * π) ≤ 0 := Real.sin_nonpos_of_nonpos_of_neg_pi_le
-      (by linarith [neg_pi_lt_arg w]) (by linarith)
-    grind [Real.sin_sub_two_pi]
-  have him2 : w.im * Real.cos w.im < Real.sin w.im := by
-    rcases lt_or_ge w.im (π / 2) with h | h
-    · have hc : 0 < Real.cos w.im := Real.cos_pos_of_mem_Ioo ⟨by linarith [pi_pos], h⟩
-      simpa [Real.tan_eq_sin_div_cos, hc.ne'] using mul_lt_mul_of_pos_right (Real.lt_tan nh h) hc
-    · grw [Real.cos_nonpos_of_pi_div_two_le_of_le h (by linarith [pi_pos]), mul_zero, hsin]
-  have H : -1 < (w + log w).re := by
-    rw [add_re, log_re, ← hnormcos, hnorm]
-    have h1 : -1 < -(w.im * Real.cos w.im / Real.sin w.im) :=
-      neg_lt_neg <| div_lt_one hsin |>.mpr him2
-    have h2 : 0 < Real.log ‖w‖ :=
-      Real.log_pos (by simpa [hnorm, one_lt_div hsin] using Real.sin_lt nh)
-    linear_combination (norm := (field_simp; ring_nf)) h1 + h2
-    nth_rw 3 [← hnormsin]
-    simp [field, hsin.ne']
-  rw [mul_exp_eq_of_arg_add_im_eq (i := 0) hw₀ (by grind), neg_re, ofReal_re,
-    ← Real.exp_neg, neg_le_neg_iff] at hzre1
-  exact False.elim <| H.not_ge <| Real.exp_le_exp.mp hzre1
-
-public theorem im_eq_zero_of_arg_add_im_eq_neg_pi_of_mul_exp_mem
-    (hw1 : w.arg + w.im = -π) (hw2 : w * cexp w ∈ Ico (-(rexp 1)⁻¹) 0 ×ℂ {0}) : w.im = 0 := by
-  rw [← neg_eq_zero, ← conj_im]
-  apply im_eq_zero_of_arg_add_im_eq_pi_of_mul_exp_mem ?_ ?_
-  · rw [conj_im, arg_conj, ite_eq_right (by grind [pi_pos, arg_eq_pi_iff]), ← neg_add, hw1, neg_neg]
-  · simp_all [mem_reProdIm, exp_conj, ← map_mul]
 
 end Complex
 
@@ -171,10 +111,10 @@ theorem tendsto_mul_exp_neg_div_two_atTop :
   convert (tendsto_pow_mul_exp_neg_atTop_nhds_zero 1 |>.comp <|
     tendsto_id.atTop_div_const zero_lt_two).const_mul 2 using 2 <;> simp [field]
 
-/-- The aux function to solve polar equation; its output represents the norm of `w`. -/
+/-- The aux function to solve the polar equation; its output represents the norm of `w`. -/
 def LambertW.solutionNormWAux (θ : ℝ) : ℝ -> ℝ := fun ϕ => (θ - ϕ) / sin ϕ
 
-/-- The aux function to solve polar equation; its output represents the norm of `z`. -/
+/-- The aux function to solve the polar equation; its output represents the norm of `z`. -/
 def LambertW.solutionNormZAux (θ : ℝ) : ℝ -> ℝ := fun ϕ =>
   solutionNormWAux θ ϕ * rexp (solutionNormWAux θ ϕ * cos ϕ)
 
@@ -385,7 +325,7 @@ public theorem LambertW.existsUnique_arg_add_im_eq (hθ1 : θ ≠ π) (hθ2 : θ
       rw [← H, conj_conj]
   · rw [ofReal_zero, zero_mul, exp_zero, mul_one]
     obtain ⟨x, hx, H⟩ : ∃! t ≥ 0, t * rexp t = ρ := existsUnique_nonneg_mul_exp_eq_of_nonneg hρ.le
-    refine ⟨x, ⟨by simp [arg_eq_zero_iff, hx.left.le],
+    refine ⟨x, ⟨by simp [arg_eq_zero_iff, hx.left],
       Complex.ext (by simp [exp_ofReal_re, hx]) (by simp)⟩, fun x' ⟨hx'1, hx'2⟩ => ?_⟩
     have him : x'.im = 0 := by grind [arg_neg_iff]
     rw [Complex.ext (z := x') (w := x'.re) rfl him] at hx'2 ⊢
@@ -397,5 +337,3 @@ public theorem LambertW.existsUnique_arg_add_im_eq (hθ1 : θ ≠ π) (hθ2 : θ
 end Complex
 
 end Solve
-
-end LambertWAux
