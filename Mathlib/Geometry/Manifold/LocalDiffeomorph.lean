@@ -167,6 +167,22 @@ lemma PartialDiffeomorph.isLocalDiffeomorphAt (φ : PartialDiffeomorph I J M N n
     {x : M} (hx : x ∈ φ.source) : IsLocalDiffeomorphAt I J n φ x :=
   ⟨φ, hx, Set.eqOn_refl _ _⟩
 
+def OpenPartialHomeomorph.toPartialDiffeomorph (e : OpenPartialHomeomorph M N)
+    (he : CMDiff[e.source] n e) (he' : CMDiff[e.target] n e.symm) :
+    PartialDiffeomorph I J M N n where
+  toPartialEquiv := e.toPartialEquiv
+  open_source := e.open_source
+  open_target := e.open_target
+  contMDiffOn_toFun x h := ContMDiffWithinAt.mono (he x h) fun _ a_1 ↦ a_1
+  contMDiffOn_invFun x h := ContMDiffWithinAt.mono (he' x h) fun _ a_1 ↦ a_1
+
+lemma OpenPartialHomeomorph.isLocalDiffeomorphAt (e : OpenPartialHomeomorph M N)
+    (he : CMDiff[e.source] n e) (he' : CMDiff[e.target] n e.symm) {x : M} (hx : x ∈ e.source) :
+    IsLocalDiffeomorphAt I J n e x := by
+  refine ⟨e.toPartialDiffeomorph I J n he he', ?_, ?_⟩
+  · simpa only [toPartialDiffeomorph]
+  · simp [toPartialDiffeomorph, graphOn_inj.mp rfl]
+
 namespace IsLocalDiffeomorphAt
 
 variable {f : M → N} {x : M}
