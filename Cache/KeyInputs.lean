@@ -82,8 +82,8 @@ every platform. The files must be UTF-8 text.
 The content of the `embedded` files goes into the root hash. `lakefile.lean` reads the same
 file, so that Lake rebuilds Mathlib when one of these files changes.
 
-Every Mathlib module depends on these files, not only the modules that read them. Lake adds
-`needs` to all modules of a library and cannot add a dependency to one module. The root hash
+We make every Mathlib module depend on these files, not only the modules that read them. Lake
+adds `needs` to all modules of a library and cannot add a dependency to one module. The root hash
 gives the cache key the same dependencies, so the `.trace` file in each cached module agrees with
 the trace that Lake computes. These files change rarely, so a full rebuild after a change costs
 little.
