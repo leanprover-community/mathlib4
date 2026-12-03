@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Data.Nat.Cast.Order.Basic
 public import Mathlib.Data.Nat.Choose.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Inequalities for binomial coefficients
 
@@ -23,7 +26,6 @@ bounds `n^r/r^r ≤ n.choose r ≤ e^r n^r/r^r` in the future.
 -/
 
 public section
-
 
 open Nat
 

@@ -10,9 +10,9 @@ public import Mathlib.NumberTheory.Chebyshev
 public import Mathlib.NumberTheory.Harmonic.ZetaAsymp
 public import Mathlib.NumberTheory.LSeries.Dirichlet
 public import Mathlib.NumberTheory.LSeries.PrimesInAP
-public import Mathlib.NumberTheory.LSeries.WienerIkehara
 
 import Mathlib.NumberTheory.LSeries.Linearity
+import Mathlib.NumberTheory.LSeries.WienerIkehara
 
 /-!
 # The weak prime number theorem
@@ -50,16 +50,15 @@ Chebyshev functions `Chebyshev.psi` and `Chebyshev.theta`.
 ## Future directions
 
 * Versions of `Nat.eventually_exists_prime_mem_Ioc` and `Nat.eventually_exists_prime_mem_Ioc_sub`
-for arithmetic progressions
+  for arithmetic progressions
 * Versions of `Mertens.tendsto_M_div_atTop` / `Mertens.isLittleO_M_id` in arithmetic progressions
 * Versions of `Mertens.tendsto_M_div_atTop` / `Mertens.isLittleO_M_id` for the Liouville function
 * Showing that the nth prime is asymptotic to `n * log n`
-* Showing that `μ n / n` sums conditionally to zero (this might not be easy to establish just from
-the Wiener-Ikehara theorem)
+* Showing that `μ n / n` sums conditionally to zero (this might not be easy to establish just
+  from the Wiener-Ikehara theorem)
 
 Note though that all the results here could eventually be superseded by other approaches to the
 prime number theorem with stronger error terms.
-
 -/
 
 public section
@@ -75,10 +74,11 @@ theorem ArithmeticFunction.vonMangoldt.tendsto_sum_residueClass_div_atTop {q : �
     {a : ZMod q} (ha : IsUnit a) :
     Tendsto (fun x : ℝ ↦ (∑ n ∈ Icc 0 ⌊x⌋₊, residueClass a n) / x) atTop (𝓝 (φ q)⁻¹) :=
   WienerIkehara.tendsto_sum_div (C := log 4 + 4) (G := LFunctionResidueClassAux a)
-    (fun N ↦ (sum_le_sum fun i _ ↦ residueClass_le a i).trans (sum_range_vonMangoldt_le N))
-    (continuousOn_LFunctionResidueClassAux a)
-    (fun s hs ↦ by rw [eqOn_LFunctionResidueClassAux ha hs]; push_cast; ring)
-    (residueClass_nonneg a)
+    { nonneg := residueClass_nonneg a
+      sum_range_le N :=
+        (sum_le_sum fun i _ ↦ residueClass_le a i).trans (sum_range_vonMangoldt_le N)
+      continuousOn := continuousOn_LFunctionResidueClassAux a
+      eqOn s hs := by rw [eqOn_LFunctionResidueClassAux ha hs]; push_cast; ring }
 
 /-- **The prime number theorem in arithmetic progressions**, von Mangoldt form.  For `a` coprime
 to `q`, the von Mangoldt function summed over `n ≤ x` with `n ≡ a [MOD q]` grows like
@@ -265,8 +265,14 @@ open scoped ArithmeticFunction.Moebius
 
 private theorem tendsto_one_add_mobius_div :
     Tendsto (fun x : ℝ ↦ (∑ n ∈ Icc 0 ⌊x⌋₊, ((1 : ℝ) + μ n)) / x) atTop (𝓝 1) := by
-  refine WienerIkehara.tendsto_sum_div (G := fun s ↦ riemannZeta₀ s + (s - 1) * (riemannZeta₁ s)⁻¹)
-      (C := 2) (fun n ↦ ?_) ?_ (fun s hs ↦ (?_ : _ = _ - 1 / (s - 1))) (fun n ↦ ?_)
+  refine WienerIkehara.tendsto_sum_div (C := 2)
+      (G := fun s ↦ riemannZeta₀ s + (s - 1) * (riemannZeta₁ s)⁻¹)
+    { nonneg := fun n ↦ ?_
+      sum_range_le n := ?_
+      continuousOn := ?_
+      eqOn s hs := (?_ : _ = _ - 1 / (s - 1)) }
+  · grw [← (abs_le.mp ArithmeticFunction.abs_moebius_le_one).1]
+    simp
   · calc
       _ ≤ ∑ _ ∈ _, (2 : ℝ) := Finset.sum_le_sum fun i _ ↦ (by
         grw [(abs_le.mp ArithmeticFunction.abs_moebius_le_one).2]; norm_num)
@@ -280,8 +286,6 @@ private theorem tendsto_one_add_mobius_div :
       grind [inv_riemannZeta_eq_sub_mul_of_ne_one, riemannZeta_eq_inv_sub_add]
     · exact LSeriesSummable_of_bounded_of_one_lt_re (m := 1) (by simp) hs
     · exact ArithmeticFunction.LSeriesSummable_moebius_iff.mpr hs
-  · grw [← (abs_le.mp ArithmeticFunction.abs_moebius_le_one).1]
-    simp
 
 /-- The **Möbius form of the prime number theorem**: `M x / x → 0`.
 
