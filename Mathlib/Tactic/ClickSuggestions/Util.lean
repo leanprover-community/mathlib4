@@ -17,7 +17,7 @@ public import Mathlib.Tactic.NthRewrite
 public import Mathlib.Tactic.SimpRw
 
 /-!
-# Various utilities used in `#click_suggestions`
+# Various utilities used in `click_suggestions`
 -/
 
 public meta section
@@ -83,10 +83,10 @@ def tacticToHtml (tac : TSyntax `tactic) : MetaM ProofWidgets.Html := do
 
 end
 
-/-- Let `#click_suggestions` show the candidate lemmas that failed to apply. -/
+/-- Let `click_suggestions` show the candidate lemmas that failed to apply. -/
 register_option click_suggestions.debug : Bool := {
   defValue := false
-  descr := "let `#click_suggestions` show the candidate lemmas that failed to apply"
+  descr := "let `click_suggestions` show the candidate lemmas that failed to apply"
 }
 
 /-- A global constant or a free variable. Library search can return either. -/
@@ -180,7 +180,7 @@ structure Context where
   /-- The position of the selected subexpression. -/
   pos : SubExpr.Pos
 
-/-- The monad used in `#click_suggestions`. -/
+/-- The monad used in `click_suggestions`. -/
 abbrev ClickSuggestionsM := ReaderT Context <| ReaderT (IO.Ref State) MetaM
 
 instance : MonadStateOf State ClickSuggestionsM where

@@ -13,7 +13,7 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 /-!
-# Support for `rw` suggestions in `#click_suggestions`
+# Support for `rw` suggestions in `click_suggestions`
 -/
 
 public meta section

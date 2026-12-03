@@ -4,19 +4,13 @@ public import Mathlib
 import all Mathlib.Tactic.ClickSuggestions.FindPremises
 
 /-!
-# Benchmarking `#click_suggestions`
+# Benchmarking `click_suggestions`
 
 Measure how long it takes to initialize the discrimination trees.
 
 Interestingly, initializing all 4 discrimination trees at the same time is significantly faster
 than initializing them one by one, due to the cost of looping through the environment,
 and of telescoping the type of each declaration.
-
-There is a trade-off between two design decisions:
-1. Build all discrimination trees at the time of writing `#click_suggestions`
-2. Build only the discrimination trees that are needed for any given selection.
-
-(1) takes less time overall, but more time upfront. Currently, we use (2).
 -/
 
 meta section
