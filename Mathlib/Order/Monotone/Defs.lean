@@ -47,7 +47,6 @@ decreasing, strictly decreasing
 
 assert_not_exists Nat.instLinearOrder Int.instLinearOrder
 
-
 open Function
 
 universe u v w
@@ -110,6 +109,12 @@ to_dual_insert_cast StrictAntiOn := by grind only
 
 end MonotoneDef
 
+/-- `σ` is *stable* for `f` if it breaks ties by increasing index: among elements with equal
+`f`-value, `σ` preserves their order. This property does not use the order on the codomain of `f`,
+only its equality, so it is unchanged by reversing that order. -/
+def IsStable {α γ : Type*} [Preorder α] (f : α → γ) (σ : α → α) : Prop :=
+  ∀ ⦃i j⦄, i ≤ j → f (σ i) = f (σ j) → σ i ≤ σ j
+
 section Decidable
 
 variable [Preorder α] [Preorder β] {f : α → β} {s : Set α}
@@ -135,7 +140,6 @@ instance [i : Decidable (∀ a ∈ s, ∀ b ∈ s, a < b → f b < f a)] :
 end Decidable
 
 /-! ### Monotonicity in function spaces -/
-
 
 section Preorder
 
@@ -167,7 +171,6 @@ theorem Function.monotone_eval {ι : Type u} {α : ι → Type v} [∀ i, Preord
     Monotone (Function.eval i : (∀ i, α i) → α i) := fun _ _ H ↦ H i
 
 /-! ### Monotonicity hierarchy -/
-
 
 section Preorder
 
@@ -257,13 +260,13 @@ theorem antitone_iff_forall_lt : Antitone f ↔ ∀ ⦃a b⦄, a < b → f b ≤
 theorem monotoneOn_iff_forall_lt :
     MonotoneOn f s ↔ ∀ ⦃a⦄ (_ : a ∈ s) ⦃b⦄ (_ : b ∈ s), a < b → f a ≤ f b :=
   ⟨fun hf _ ha _ hb h ↦ hf ha hb h.le,
-   fun hf _ ha _ hb h ↦ h.eq_or_lt.elim (fun H ↦ (congr_arg _ H).le) (hf ha hb)⟩
+   fun hf _ ha _ hb ↦ map_le_of_lt_imp_le_of_le (hf ha hb)⟩
 
 @[to_dual none]
 theorem antitoneOn_iff_forall_lt :
     AntitoneOn f s ↔ ∀ ⦃a⦄ (_ : a ∈ s) ⦃b⦄ (_ : b ∈ s), a < b → f b ≤ f a :=
   ⟨fun hf _ ha _ hb h ↦ hf ha hb h.le,
-   fun hf _ ha _ hb h ↦ h.eq_or_lt.elim (fun H ↦ (congr_arg _ H).ge) (hf ha hb)⟩
+   fun hf _ ha _ hb ↦ map_le_of_gt_imp_le_of_ge (hf ha hb)⟩
 
 -- `Preorder α` isn't strong enough: if the preorder on `α` is an equivalence relation,
 -- then `StrictMono f` is vacuously true.
@@ -283,33 +286,37 @@ end PartialOrder
 
 /-! ### Monotonicity from and to subsingletons -/
 
-
 namespace Subsingleton
 
 variable [Preorder α] [Preorder β]
 
+@[nontriviality]
 protected theorem monotone [Subsingleton α] (f : α → β) : Monotone f :=
   fun _ _ _ ↦ (congr_arg _ <| Subsingleton.elim _ _).le
 
+@[nontriviality]
 protected theorem antitone [Subsingleton α] (f : α → β) : Antitone f :=
   fun _ _ _ ↦ (congr_arg _ <| Subsingleton.elim _ _).le
 
+@[nontriviality]
 theorem monotone' [Subsingleton β] (f : α → β) : Monotone f :=
   fun _ _ _ ↦ (Subsingleton.elim _ _).le
 
+@[nontriviality]
 theorem antitone' [Subsingleton β] (f : α → β) : Antitone f :=
   fun _ _ _ ↦ (Subsingleton.elim _ _).le
 
+@[nontriviality]
 protected theorem strictMono [Subsingleton α] (f : α → β) : StrictMono f :=
   fun _ _ h ↦ (h.ne <| Subsingleton.elim _ _).elim
 
+@[nontriviality]
 protected theorem strictAnti [Subsingleton α] (f : α → β) : StrictAnti f :=
   fun _ _ h ↦ (h.ne <| Subsingleton.elim _ _).elim
 
 end Subsingleton
 
 /-! ### Miscellaneous monotonicity results -/
-
 
 theorem monotone_id [Preorder α] : Monotone (id : α → α) := fun _ _ ↦ id
 
@@ -352,7 +359,6 @@ theorem Function.Injective.of_eq_imp_le [PartialOrder α] {f : α → β}
   fun _ _ hxy ↦ h hxy |>.antisymm <| h hxy.symm
 
 /-! ### Monotonicity under composition -/
-
 
 section Composition
 
@@ -450,7 +456,6 @@ end Composition
 
 /-! ### Monotonicity in linear orders  -/
 
-
 section LinearOrder
 
 variable [LinearOrder α]
@@ -481,20 +486,28 @@ end Preorder
 
 end LinearOrder
 
-theorem Subtype.mono_coe [Preorder α] (p : α → Prop) : Monotone ((↑) : Subtype p → α) :=
+theorem Subtype.val_monotone [Preorder α] (p : α → Prop) : Monotone ((↑) : Subtype p → α) :=
   fun _ _ ↦ id
 
-lemma Set.mono_coe [Preorder α] (A : Set α) :
-    Monotone (fun (a : A) ↦ a.val) :=
-  Subtype.mono_coe _
+@[deprecated (since := "2026-11-26")] alias Subtype.mono_coe := Subtype.val_monotone
 
-theorem Subtype.strictMono_coe [Preorder α] (p : α → Prop) :
+lemma Set.subtypeVal_monotone [Preorder α] (A : Set α) :
+    Monotone (fun (a : A) ↦ a.val) :=
+  Subtype.val_monotone _
+
+@[deprecated (since := "2026-11-26")] alias Set.mono_coe := Set.subtypeVal_monotone
+
+theorem Subtype.val_strictMono [Preorder α] (p : α → Prop) :
     StrictMono ((↑) : Subtype p → α) :=
   fun _ _ ↦ id
 
-theorem Set.strictMono_coe [Preorder α] (A : Set α) :
+@[deprecated (since := "2026-11-26")] alias Subtype.strictMono_coe := Subtype.val_strictMono
+
+theorem Set.subtypeVal_strictMono [Preorder α] (A : Set α) :
     StrictMono (fun (a : A) ↦ a.val) :=
-  Subtype.strictMono_coe _
+  Subtype.val_strictMono _
+
+@[deprecated (since := "2026-11-26")] alias Set.strictMono_coe := Set.subtypeVal_strictMono
 
 section Preorder
 

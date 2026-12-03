@@ -8,7 +8,6 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
 public import Mathlib.Analysis.InnerProductSpace.Symmetric
 public import Mathlib.Analysis.RCLike.Lemmas
-public import Mathlib.Topology.Algebra.Module.Complement
 
 /-!
 # The orthogonal projection
@@ -27,8 +26,10 @@ Basic API for `orthogonalProjectionOnto` and `starProjection` is developed.
 ## References
 
 The orthogonal projection construction is adapted from
-* [Clément & Martin, *The Lax-Milgram Theorem. A detailed proof to be formalized in Coq*]
-* [Clément & Martin, *A Coq formal proof of the Lax–Milgram theorem*]
+* [F. Clément, V. Martin, *The Lax-Milgram Theorem. A detailed proof to be formalized in
+  Coq*][clementmartin2016]
+* [S. Boldo, F. Clément, F. Faissole, V. Martin, M. Mayero, *A Coq formal proof of the
+  Lax–Milgram theorem*][boldoetal2017]
 
 The Coq code is available at the following address: <http://www.lri.fr/~sboldo/elfic/index.html>
 -/
@@ -120,10 +121,6 @@ variable [K.HasOrthogonalProjection]
 /-- The orthogonal projection onto a subspace. -/
 def orthogonalProjectionOnto : E →L[𝕜] K := K.projectionOntoL Kᗮ K.isTopCompl_orthogonal
 
-/-- The orthogonal projection onto a subspace. -/
-@[deprecated orthogonalProjectionOnto (since := "2026-05-05")] abbrev orthogonalProjection :
-    E →L[𝕜] K := K.orthogonalProjectionOnto
-
 variable {K}
 
 /-- The orthogonal projection onto a subspace as a map from the full space to itself,
@@ -149,9 +146,6 @@ lemma starProjection_apply (U : Submodule 𝕜 E) [U.HasOrthogonalProjection] (v
 @[simp]
 lemma coe_orthogonalProjectionOnto_apply (U : Submodule 𝕜 E) [U.HasOrthogonalProjection] (v : E) :
      U.orthogonalProjectionOnto v = U.starProjection v := rfl
-
-@[deprecated (since := "2026-05-05")]
-alias coe_orthogonalProjection_apply := coe_orthogonalProjectionOnto_apply
 
 @[simp]
 lemma starProjection_apply_mem (U : Submodule 𝕜 E) [U.HasOrthogonalProjection] (x : E) :
@@ -204,15 +198,12 @@ theorem eq_starProjection_of_mem_orthogonal' {u v z : E}
 theorem starProjection_orthogonal_val (u : E) :
     Kᗮ.starProjection u = u - K.starProjection u :=
   eq_starProjection_of_mem_orthogonal' (sub_starProjection_mem_orthogonal _)
-    (K.le_orthogonal_orthogonal (K.orthogonalProjectionOnto u).2) <| (sub_add_cancel _ _).symm
+    (K.le_orthogonal_orthogonal (K.orthogonalProjectionOnto u).property) (sub_add_cancel _ _).symm
 
 theorem orthogonalProjectionOnto_orthogonal (u : E) :
     Kᗮ.orthogonalProjectionOnto u =
       ⟨u - K.starProjection u, sub_starProjection_mem_orthogonal _⟩ :=
   Subtype.ext <| starProjection_orthogonal_val _
-
-@[deprecated (since := "2026-05-05")]
-alias orthogonalProjection_orthogonal := orthogonalProjectionOnto_orthogonal
 
 lemma starProjection_orthogonal (U : Submodule 𝕜 E) [U.HasOrthogonalProjection] :
     Uᗮ.starProjection = ContinuousLinearMap.id 𝕜 E - U.starProjection := by
@@ -230,15 +221,64 @@ theorem starProjection_minimal {U : Submodule 𝕜 E} [U.HasOrthogonalProjection
   rw [starProjection_apply, U.norm_eq_iInf_iff_inner_eq_zero (Submodule.coe_mem _)]
   exact starProjection_inner_eq_zero _
 
+/-- The distance from `y` to its orthogonal projection onto `U` equals the distance to that
+subspace as given by `Metric.infDist`. -/
+theorem dist_starProjection_eq_infDist
+    (U : Submodule 𝕜 E) [U.HasOrthogonalProjection] (y : E) :
+    dist y (U.starProjection y) = Metric.infDist y U := by
+  simp [Metric.infDist_eq_iInf, U.starProjection_minimal, dist_eq_norm]
+
+/-- The nonnegative distance from `y` to its orthogonal projection onto `U` equals the
+nonnegative distance to that subspace as given by `Metric.infNndist`. -/
+theorem nnDist_starProjection_eq_infNndist
+    (U : Submodule 𝕜 E) [U.HasOrthogonalProjection] (y : E) :
+    nnDist y (U.starProjection y) = Metric.infNndist y U := by
+  ext; simp [dist_starProjection_eq_infDist, ← Metric.coe_infNndist]
+
+@[deprecated (since := "2026-11-07")]
+alias nndist_starProjection_eq_infNndist := nnDist_starProjection_eq_infNndist
+
+/-- The extended distance from `y` to its orthogonal projection onto `U` equals the extended
+distance to that subspace as given by `Metric.infEDist`. -/
+theorem edist_starProjection_eq_infEDist
+    (U : Submodule 𝕜 E) [U.HasOrthogonalProjection] (y : E) :
+    edist y (U.starProjection y) = Metric.infEDist y U := by
+  rw [edist_dist, dist_starProjection_eq_infDist, Metric.infDist,
+    ENNReal.ofReal_toReal (Metric.infEDist_ne_top U.nonempty)]
+
+/-- The norm of the orthogonal projection of `y` onto `U` equals the distance to the orthogonal
+complement of `U` as given by `Metric.infDist`. -/
+theorem norm_starProjection_eq_infDist
+    (U : Submodule 𝕜 E) [U.HasOrthogonalProjection] (y : E) :
+    ‖U.starProjection y‖ = Metric.infDist y Uᗮ := by
+  simp [← Uᗮ.dist_starProjection_eq_infDist y]
+
+/-- The nonnegative norm of the orthogonal projection of `y` onto `U` equals the nonnegative
+distance to the orthogonal complement of `U` as given by `Metric.infNndist`. -/
+theorem nnNorm_starProjection_eq_infNNDist
+    (U : Submodule 𝕜 E) [U.HasOrthogonalProjection] (y : E) :
+    ‖U.starProjection y‖₊ = Metric.infNndist y Uᗮ := by
+  simp [← nnDist_starProjection_eq_infNndist, nnDist_eq_nnNorm]
+
+@[deprecated (since := "2026-10-31")]
+alias nnnorm_starProjection_eq_infNndist := nnNorm_starProjection_eq_infNNDist
+
+/-- The extended norm of the orthogonal projection of `y` onto `U` equals the extended distance
+to the orthogonal complement of `U` as given by `Metric.infEDist`. -/
+theorem eNorm_starProjection_eq_infEDist
+    (U : Submodule 𝕜 E) [U.HasOrthogonalProjection] (y : E) :
+    ‖U.starProjection y‖ₑ = Metric.infEDist y Uᗮ := by
+  simp [← Uᗮ.edist_starProjection_eq_infEDist y, eDist_eq_eNorm_sub]
+
+@[deprecated (since := "2026-11-06")]
+alias enorm_starProjection_eq_infEDist := eNorm_starProjection_eq_infEDist
+
 /-- The orthogonal projection sends elements of `K` to themselves. -/
 @[simp]
 theorem orthogonalProjectionOnto_mem_subspace_eq_self (v : K) :
     K.orthogonalProjectionOnto v = v := by
   ext
   apply eq_starProjection_of_mem_of_inner_eq_zero <;> simp
-
-@[deprecated (since := "2026-05-05")]
-alias orthogonalProjection_mem_subspace_eq_self := orthogonalProjectionOnto_mem_subspace_eq_self
 
 @[simp]
 theorem starProjection_mem_subspace_eq_self (v : K) :
@@ -279,14 +319,9 @@ theorem orthogonalProjectionOnto_eq_zero_iff {v : E} :
     exact sub_starProjection_mem_orthogonal (K := K) v
   · simpa
 
-@[deprecated (since := "2026-05-05")]
-alias orthogonalProjection_eq_zero_iff := orthogonalProjectionOnto_eq_zero_iff
-
 @[simp]
 theorem ker_orthogonalProjectionOnto : K.orthogonalProjectionOnto.ker = Kᗮ := by
   ext; exact orthogonalProjectionOnto_eq_zero_iff
-
-@[deprecated (since := "2026-05-05")] alias ker_orthogonalProjection := ker_orthogonalProjectionOnto
 
 open ContinuousLinearMap in
 @[simp]
@@ -325,8 +360,6 @@ theorem starProjection_map_apply {E E' : Type*} [NormedAddCommGroup E]
 @[simp]
 theorem orthogonalProjectionOnto_bot : (⊥ : Submodule 𝕜 E).orthogonalProjectionOnto = 0 := by ext
 
-@[deprecated (since := "2026-05-05")] alias orthogonalProjection_bot := orthogonalProjectionOnto_bot
-
 @[simp]
 lemma starProjection_bot : (⊥ : Submodule 𝕜 E).starProjection = 0 := by
   rw [starProjection, orthogonalProjectionOnto_bot, ContinuousLinearMap.comp_zero]
@@ -338,18 +371,12 @@ theorem orthogonalProjectionOnto_norm_le : ‖K.orthogonalProjectionOnto‖ ≤ 
   refine K.orthogonalProjectionOnto.opNorm_le_bound zero_le_one ?_
   simp [orthogonalProjectionOnto, projectionOntoL, norm_projection_orthogonal_le]
 
-@[deprecated (since := "2026-05-05")]
-alias orthogonalProjection_norm_le := orthogonalProjectionOnto_norm_le
-
 theorem starProjection_norm_le : ‖K.starProjection‖ ≤ 1 :=
   K.orthogonalProjectionOnto_norm_le
 
 theorem norm_orthogonalProjectionOnto_apply {v : E} (hv : v ∈ K) :
     ‖orthogonalProjectionOnto K v‖ = ‖v‖ :=
   congr(‖$(K.starProjection_eq_self_iff.mpr hv)‖)
-
-@[deprecated (since := "2026-05-05")]
-alias norm_orthogonalProjection_apply := norm_orthogonalProjectionOnto_apply
 
 theorem norm_starProjection_apply {v : E} (hv : v ∈ K) :
     ‖K.starProjection v‖ = ‖v‖ :=
@@ -363,9 +390,6 @@ theorem norm_orthogonalProjectionOnto_apply_le (v : E) :
   _ ≤ 1 * ‖v‖ := by gcongr; exact orthogonalProjectionOnto_norm_le K
   _ = _ := by simp
 
-@[deprecated (since := "2026-05-05")]
-alias norm_orthogonalProjection_apply_le := norm_orthogonalProjectionOnto_apply_le
-
 theorem norm_starProjection_apply_le (v : E) :
     ‖K.starProjection v‖ ≤ ‖v‖ := K.norm_orthogonalProjectionOnto_apply_le v
 
@@ -373,9 +397,6 @@ theorem norm_starProjection_apply_le (v : E) :
 theorem lipschitzWith_orthogonalProjectionOnto :
     LipschitzWith 1 (orthogonalProjectionOnto K) :=
   ContinuousLinearMap.lipschitzWith_of_opNorm_le K.orthogonalProjectionOnto_norm_le
-
-@[deprecated (since := "2026-05-05")]
-alias lipschitzWith_orthogonalProjection := lipschitzWith_orthogonalProjectionOnto
 
 theorem lipschitzWith_starProjection :
     LipschitzWith 1 K.starProjection :=
@@ -388,9 +409,6 @@ theorem norm_orthogonalProjectionOnto (hK : K ≠ ⊥) :
   obtain ⟨x, hxK, hx_ne_zero⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hK
   simpa [K.norm_orthogonalProjectionOnto_apply hxK, norm_eq_zero, hx_ne_zero]
     using K.orthogonalProjectionOnto.ratio_le_opNorm x
-
-@[deprecated (since := "2026-05-05")]
-alias norm_orthogonalProjection := norm_orthogonalProjectionOnto
 
 theorem norm_starProjection (hK : K ≠ ⊥) :
     ‖K.starProjection‖ = 1 :=
@@ -419,7 +437,7 @@ theorem starProjection_singleton {v : E} (w : E) :
     (((‖v‖ ^ 2 : ℝ) : 𝕜)⁻¹ * ((‖v‖ ^ 2 : ℝ) : 𝕜)) • (𝕜 ∙ v).starProjection w =
       (((‖v‖ ^ 2 : ℝ) : 𝕜)⁻¹ * ⟪v, w⟫) • v := by
     simp [mul_smul, smul_starProjection_singleton 𝕜 w, -map_pow]
-  convert! key using 1 <;> match_scalars <;> field_simp [hv']
+  convert key using 1 <;> match_scalars <;> field_simp [hv']
 
 /-- Formula for orthogonal projection onto a single unit vector. -/
 theorem starProjection_unit_singleton {v : E} (hv : ‖v‖ = 1) (w : E) :
@@ -442,17 +460,10 @@ theorem orthogonalProjectionOnto_apply_of_mem_orthogonal
     [K.HasOrthogonalProjection] {v : E} (hv : v ∈ Kᗮ) : K.orthogonalProjectionOnto v = 0 :=
   orthogonalProjectionOnto_eq_zero_iff.mpr hv
 
-@[deprecated (since := "2026-05-06")] alias
-orthogonalProjection_mem_subspace_orthogonalComplement_eq_zero :=
-  orthogonalProjectionOnto_apply_of_mem_orthogonal
-
 /-- The projection into `U` from an orthogonal submodule `V` is the zero map. -/
 theorem IsOrtho.orthogonalProjectionOnto_comp_subtypeL {U V : Submodule 𝕜 E}
     [U.HasOrthogonalProjection] (h : U ⟂ V) : U.orthogonalProjectionOnto ∘L V.subtypeL = 0 := by
   ext v; simp [orthogonalProjectionOnto_apply_of_mem_orthogonal <| h.symm v.prop]
-
-@[deprecated (since := "2026-05-05")]
-alias IsOrtho.orthogonalProjection_comp_subtypeL := IsOrtho.orthogonalProjectionOnto_comp_subtypeL
 
 theorem IsOrtho.starProjection_comp_starProjection {U V : Submodule 𝕜 E}
     [U.HasOrthogonalProjection] [V.HasOrthogonalProjection] (h : U ⟂ V) :
@@ -466,12 +477,8 @@ theorem orthogonalProjectionOnto_comp_subtypeL_eq_zero_iff {U V : Submodule 𝕜
     [U.HasOrthogonalProjection] : U.orthogonalProjectionOnto ∘L V.subtypeL = 0 ↔ U ⟂ V := by
   refine ⟨fun h u hu v hv ↦ ?_, Submodule.IsOrtho.orthogonalProjectionOnto_comp_subtypeL⟩
   convert starProjection_inner_eq_zero v u hu
-  have : U.orthogonalProjectionOnto v = 0 := DFunLike.congr_fun h (⟨_, hv⟩ : V)
+  have : U.orthogonalProjectionOnto v = 0 := congr($h ⟨_, hv⟩)
   rw [starProjection_apply, this, Submodule.coe_zero, sub_zero]
-
-@[deprecated (since := "2026-05-05")]
-alias orthogonalProjection_comp_subtypeL_eq_zero_iff :=
-  orthogonalProjectionOnto_comp_subtypeL_eq_zero_iff
 
 /-- `U.starProjection ∘ V.starProjection = 0` iff `U` and `V` are pairwise orthogonal. -/
 theorem starProjection_comp_starProjection_eq_zero_iff {U V : Submodule 𝕜 E}
@@ -489,9 +496,6 @@ theorem orthogonalProjectionOnto_orthogonal_apply_eq_zero
     [Kᗮ.HasOrthogonalProjection] {v : E} (hv : v ∈ K) : Kᗮ.orthogonalProjectionOnto v = 0 :=
   orthogonalProjectionOnto_apply_of_mem_orthogonal (K.le_orthogonal_orthogonal hv)
 
-@[deprecated (since := "2026-05-06")] alias orthogonalProjection_orthogonal_apply_eq_zero :=
-  orthogonalProjectionOnto_orthogonal_apply_eq_zero
-
 theorem starProjection_orthogonal_apply_eq_zero
     [Kᗮ.HasOrthogonalProjection] {v : E} (hv : v ∈ K) :
     Kᗮ.starProjection v = 0 := by
@@ -506,9 +510,6 @@ theorem orthogonalProjectionOnto_starProjection_of_le {U V : Submodule 𝕜 E}
     simpa only [sub_eq_zero, map_sub] using
       orthogonalProjectionOnto_apply_of_mem_orthogonal
         (Submodule.orthogonal_le h (sub_starProjection_mem_orthogonal x))
-
-@[deprecated (since := "2026-05-05")]
-alias orthogonalProjection_starProjection_of_le := orthogonalProjectionOnto_starProjection_of_le
 
 theorem starProjection_comp_starProjection_of_le {U V : Submodule 𝕜 E}
     [U.HasOrthogonalProjection] [V.HasOrthogonalProjection] (h : U ≤ V) :
@@ -528,17 +529,13 @@ theorem _root_.LinearMap.IsSymmetricProjection.hasOrthogonalProjection_range
     (range p).HasOrthogonalProjection :=
   ⟨fun v => ⟨p v, by
     simp [hp.isIdempotentElem.isSymmetric_iff_orthogonal_range.mp hp.isSymmetric,
-      ← Module.End.mul_apply, hp.isIdempotentElem.eq]⟩⟩
+      ← mul_apply_eq_comp, hp.isIdempotentElem.eq]⟩⟩
 
 /-- The orthogonal projection onto `(𝕜 ∙ v)ᗮ` of `v` is zero. -/
 theorem orthogonalProjectionOnto_orthogonalComplement_singleton_eq_zero (v : E) :
     (𝕜 ∙ v)ᗮ.orthogonalProjectionOnto v = 0 :=
   orthogonalProjectionOnto_orthogonal_apply_eq_zero
     (Submodule.mem_span_singleton_self v)
-
-@[deprecated (since := "2026-05-05")]
-alias orthogonalProjection_orthogonalComplement_singleton_eq_zero :=
-  orthogonalProjectionOnto_orthogonalComplement_singleton_eq_zero
 
 theorem starProjection_orthogonalComplement_singleton_eq_zero (v : E) :
     (𝕜 ∙ v)ᗮ.starProjection v = 0 := by
@@ -560,7 +557,8 @@ theorem norm_sq_eq_add_norm_sq_projection (x : E) (S : Submodule 𝕜 E) [S.HasO
     _ = ‖S.orthogonalProjectionOnto x‖ ^ 2 + ‖Sᗮ.orthogonalProjectionOnto x‖ ^ 2 := by
       simp only [sq]
       exact norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ <|
-        (S.mem_orthogonal _).1 (Sᗮ.orthogonalProjectionOnto x).2 _ (S.orthogonalProjectionOnto x).2
+        (S.mem_orthogonal _).1 (Sᗮ.orthogonalProjectionOnto x).property _
+          (S.orthogonalProjectionOnto x).property
 
 theorem norm_sq_eq_add_norm_sq_starProjection (x : E) (S : Submodule 𝕜 E)
     [S.HasOrthogonalProjection] :
@@ -592,17 +590,11 @@ theorem inner_orthogonalProjectionOnto_eq_of_mem_right [K.HasOrthogonalProjectio
       rw [starProjection_inner_eq_zero _ _ (Submodule.coe_mem _), add_zero]
     _ = ⟪v, u⟫ := by rw [← inner_add_left, add_sub_cancel]
 
-@[deprecated (since := "2026-05-05")]
-alias inner_orthogonalProjection_eq_of_mem_right := inner_orthogonalProjectionOnto_eq_of_mem_right
-
 -- The priority should be higher than `Submodule.coe_inner`.
 @[simp high]
 theorem inner_orthogonalProjectionOnto_eq_of_mem_left [K.HasOrthogonalProjection] (u : K) (v : E) :
     ⟪u, K.orthogonalProjectionOnto v⟫ = ⟪(u : E), v⟫ := by
   rw [← inner_conj_symm, ← inner_conj_symm (u : E), inner_orthogonalProjectionOnto_eq_of_mem_right]
-
-@[deprecated (since := "2026-05-05")]
-alias inner_orthogonalProjection_eq_of_mem_left := inner_orthogonalProjectionOnto_eq_of_mem_left
 
 variable (K)
 
@@ -661,7 +653,7 @@ lemma re_inner_starProjection_eq_normSq [K.HasOrthogonalProjection] (v : E) :
     ← mul_sub_one, show (2 : ℝ) - 1 = 1 by norm_num, mul_one, sub_eq_iff_eq_add', norm_sub_rev]
   simpa [sq, add_comm] using K.norm_sq_eq_add_norm_sq_starProjection v
 
-@[deprecated norm_sq_eq_add_norm_sq_starProjection (since := "2026-06-10")]
+@[deprecated norm_sq_eq_add_norm_sq_starProjection +typeChanged (since := "2026-06-10")]
 theorem orthogonalProjectionFn_norm_sq [K.HasOrthogonalProjection] (v : E) :
     ‖v‖ * ‖v‖ = ‖v - K.orthogonalProjectionFn v‖ * ‖v - K.orthogonalProjectionFn v‖ +
       ‖K.orthogonalProjectionFn v‖ * ‖K.orthogonalProjectionFn v‖ := by

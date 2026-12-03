@@ -5,7 +5,6 @@ Authors: Aaron Anderson
 -/
 module
 
-public import Mathlib.Algebra.Notation.Support
 public import Mathlib.Algebra.Order.Monoid.Unbundled.WithTop
 public import Mathlib.Data.Finsupp.Defs
 public import Mathlib.Order.WellFoundedSet
@@ -41,7 +40,6 @@ in the file `Mathlib/RingTheory/LaurentSeries.lean`.
 -/
 
 @[expose] public section
-
 
 open Function
 

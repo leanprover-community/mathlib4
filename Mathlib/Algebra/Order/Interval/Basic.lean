@@ -5,23 +5,21 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Algebra.Ring.Prod
+public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.Order.Ring.Canonical
+public import Mathlib.Algebra.Ring.Prod
 public import Mathlib.Order.Interval.Basic
 public import Mathlib.Tactic.Positivity.Core
-public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 
 /-!
 # Interval arithmetic
 
 This file defines arithmetic operations on intervals and prove their correctness. Note that this is
-full precision operations. The essentials of float operations can be found
-in `Data.FP.Basic`. We have not yet integrated these with the rest of the library.
+full precision operations.
 -/
 
 @[expose] public section
-
 
 open Function Set
 
@@ -32,7 +30,6 @@ universe u
 variable {ι α : Type*}
 
 /-! ### One/zero -/
-
 
 section One
 
@@ -123,7 +120,6 @@ end One
 
 Note that this multiplication does not apply to `ℚ` or `ℝ`.
 -/
-
 
 section Mul
 
@@ -312,7 +308,6 @@ is not a thing and probably should not become one).
 However, this means that we can't use `to_additive` in this section.
 -/
 
-
 section Sub
 
 variable [Preorder α] [AddCommSemigroup α] [Sub α] [OrderedSub α] [AddLeftMono α]
@@ -370,7 +365,6 @@ end Sub
 Note that this division does not apply to `ℚ` or `ℝ`.
 -/
 
-
 section Div
 
 variable [Preorder α] [CommGroup α] [MulLeftMono α]
@@ -423,7 +417,6 @@ end Interval
 end Div
 
 /-! ### Negation/inversion -/
-
 
 section Inv
 
@@ -533,30 +526,30 @@ instance subtractionCommMonoid {α : Type u}
     [AddCommGroup α] [PartialOrder α] [IsOrderedAddMonoid α] :
     SubtractionCommMonoid (Interval α) where
   sub_eq_add_neg := by
-    rintro (_ | s) (_ | t) <;> first | rfl | exact congr_arg WithBot.some (sub_eq_add_neg _ _)
-  neg_neg := by rintro (_ | s) <;> first | rfl | exact congr_arg WithBot.some (neg_neg _)
+    rintro (_ | s) (_ | t) <;> first | rfl | congrm WithBot.some $(sub_eq_add_neg ..)
+  neg_neg := by rintro (_ | s) <;> first | rfl | congrm WithBot.some $(neg_neg _)
   neg_add_rev := by
-    rintro (_ | s) (_ | t) <;> first | rfl | exact congr_arg WithBot.some (neg_add_rev _ _)
+    rintro (_ | s) (_ | t) <;> first | rfl | congrm WithBot.some $(neg_add_rev ..)
   neg_eq_of_add := by
     rintro (_ | s) (_ | t) h <;>
       first
         | cases h
-        | exact congr_arg WithBot.some (neg_eq_of_add_eq_zero_right <| WithBot.coe_injective h)
+        | congrm WithBot.some $(neg_eq_of_add_eq_zero_right <| WithBot.coe_injective h)
   -- TODO: use a better defeq
   zsmul := zsmulRec
 
 @[to_additive existing Interval.subtractionCommMonoid]
 instance divisionCommMonoid : DivisionCommMonoid (Interval α) where
   div_eq_mul_inv := by
-    rintro (_ | s) (_ | t) <;> first | rfl | exact congr_arg WithBot.some (div_eq_mul_inv _ _)
-  inv_inv := by rintro (_ | s) <;> first | rfl | exact congr_arg WithBot.some (inv_inv _)
+    rintro (_ | s) (_ | t) <;> first | rfl | congrm WithBot.some $(div_eq_mul_inv ..)
+  inv_inv := by rintro (_ | s) <;> first | rfl | congrm WithBot.some $(inv_inv _)
   mul_inv_rev := by
-    rintro (_ | s) (_ | t) <;> first | rfl | exact congr_arg WithBot.some (mul_inv_rev _ _)
+    rintro (_ | s) (_ | t) <;> first | rfl | congrm WithBot.some $(mul_inv_rev ..)
   inv_eq_of_mul := by
     rintro (_ | s) (_ | t) h <;>
       first
         | cases h
-        | exact congr_arg WithBot.some (inv_eq_of_mul_eq_one_right <| WithBot.coe_injective h)
+        | congrm WithBot.some $(inv_eq_of_mul_eq_one_right <| WithBot.coe_injective h)
 
 end Interval
 
