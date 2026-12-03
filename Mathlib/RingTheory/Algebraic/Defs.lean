@@ -59,7 +59,7 @@ theorem not_isAlgebraic_iff {x : A} : ¬ IsAlgebraic R x ↔ Transcendental R x 
   .rfl
 
 @[simp]
-theorem not_transcendental_iff_isAlgberaic {x : A} : ¬ Transcendental R x ↔ IsAlgebraic R x := by
+theorem not_transcendental_iff {x : A} : ¬ Transcendental R x ↔ IsAlgebraic R x := by
   simp [Transcendental]
 
 /-- An element `x` is transcendental over `R` if and only if for any polynomial `p`,
