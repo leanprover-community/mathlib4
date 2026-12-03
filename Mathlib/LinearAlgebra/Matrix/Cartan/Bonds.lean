@@ -46,18 +46,8 @@ variable {ι : Type*} {M : Matrix ι ι ℤ}
 
 namespace IsGeneralizedCartan
 
-variable (hM : M.IsGeneralizedCartan)
+variable [DecidableEq ι] (hM : M.IsGeneralizedCartan)
 include hM
-
-/-- A simple bond: `Mᵢⱼ Mⱼᵢ = 1` exactly when `Mᵢⱼ = Mⱼᵢ = -1`. -/
-lemma mul_eq_one_iff {i j : ι} :
-    M i j * M j i = 1 ↔ M i j = -1 ∧ M j i = -1 := by
-  refine ⟨fun h ↦ ?_, fun ⟨h₁, h₂⟩ ↦ by simp [h₁, h₂]⟩
-  have hij : i ≠ j := by rintro rfl; simp [hM.diag] at h
-  have := hM.offDiag_nonpos i j hij
-  rcases Int.eq_one_or_neg_one_of_mul_eq_one' h with h' | h' <;> lia
-
-variable [DecidableEq ι]
 
 /-- Adding a node joined to `S` by a bond does not increase the sum of the entries on `S`: the new
 cross terms contribute at most `-2`, which cancels the new diagonal entry `2`. -/
