@@ -50,7 +50,7 @@ end LinearEquiv
 
 section SeminormedGroup
 variable {G H : Type*} [MeasurableSpace G] [Group G] [TopologicalSpace G]
-  [IsTopologicalGroup G] [BorelSpace G] [LocallyCompactSpace G]
+  [IsTopologicalGroup G] [BorelSpace G] [WeaklyLocallyCompactSpace G]
   [MeasurableSpace H] [SeminormedGroup H] [OpensMeasurableSpace H]
 
 -- TODO: This could be streamlined by proving that inner regular measures always exist
@@ -76,10 +76,10 @@ lemma _root_.MonoidHom.exists_nhds_isBounded (f : G →* H) (hf : Measurable f) 
 
 end SeminormedGroup
 
-/-- A Borel-measurable group hom from a locally compact normed group to a real normed space is
-continuous. -/
+/-- A Borel-measurable group hom from a weakly locally compact normed group to a real normed space
+is continuous. -/
 lemma AddMonoidHom.continuous_of_measurable {G H : Type*}
-    [SeminormedAddCommGroup G] [MeasurableSpace G] [BorelSpace G] [LocallyCompactSpace G]
+    [SeminormedAddCommGroup G] [MeasurableSpace G] [BorelSpace G] [WeaklyLocallyCompactSpace G]
     [SeminormedAddCommGroup H] [MeasurableSpace H] [OpensMeasurableSpace H] [NormedSpace ℝ H]
     (f : G →+ H) (hf : Measurable f) : Continuous f :=
   let ⟨_s, hs, hbdd⟩ := f.exists_nhds_isBounded hf 0; f.continuous_of_isBounded_nhds_zero hs hbdd
