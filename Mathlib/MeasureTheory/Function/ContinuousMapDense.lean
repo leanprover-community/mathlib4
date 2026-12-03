@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 import Mathlib.Topology.UrysohnsLemma
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Approximation in Lᵖ by continuous functions
 
@@ -34,8 +37,8 @@ compact assumption and give only approximation by a bounded continuous function.
 
 * `MeasureTheory.Lp.boundedContinuousFunction_dense`: The subgroup
   `MeasureTheory.Lp.boundedContinuousFunction` of `Lp E p μ`, the additive subgroup of
-  `Lp E p μ` consisting of equivalence classes containing a continuous representative, is dense in
-  `Lp E p μ`.
+  `Lp E p μ` consisting of equivalence classes containing a bounded continuous representative,
+  is dense in `Lp E p μ`.
 * `BoundedContinuousFunction.toLp_denseRange`: For finite-measure `μ`, the continuous linear
   map `BoundedContinuousFunction.toLp p μ 𝕜` from `α →ᵇ E` to `Lp E p μ` has dense range.
 * `ContinuousMap.toLp_denseRange`: For compact `α` and finite-measure `μ`, the continuous linear
@@ -120,15 +123,13 @@ theorem exists_continuous_eLpNorm_sub_le_of_closed [μ.OuterRegular] (hp : p ≠
     simp only [hgv hx, Pi.zero_apply, zero_smul]
   have gc_mem : MemLp (fun x => g x • c) p μ := by
     refine MemLp.smul ?_ (memLp_top_const _) (p := p) (q := ∞)
-    have hv : MeasurableSet v := u_open.measurableSet.inter V_open.measurableSet
-    have : eLpNorm (v.indicator fun _x => (1 : ℝ)) p μ < ∞ :=
-      (eLpNorm_indicator_const_le _ _ hv.nullMeasurableSet).trans_lt <| by
-        simp [lt_top_iff_ne_top, hμv.ne]
-    refine (eLpNorm_mono g.continuous.aestronglyMeasurable fun x => ?_).trans_lt this
-    by_cases hx : x ∈ v
-    · simp only [hx, abs_of_nonneg (hg_range x).1, (hg_range x).2, Real.norm_eq_abs,
-        indicator_of_mem, CStarRing.norm_one]
-    · simp only [hgv hx, Pi.zero_apply, Real.norm_eq_abs, abs_zero, abs_nonneg]
+    refine MemLp.mono' (g := v.indicator fun _x ↦ (1 : ℝ)) ?_ g.continuous.aestronglyMeasurable ?_
+    · refine memLp_indicator_const p ?_ 1 (.inr hμv.ne)
+      exact (u_open.measurableSet.inter V_open.measurableSet).nullMeasurableSet
+    · filter_upwards with x
+      by_cases hx : x ∈ v
+      · simp [abs_of_nonneg (hg_range x).1, hx, (hg_range x).2]
+      · simp [hgv hx, Set.indicator_nonneg]
   refine ⟨fun x ↦ g x • c, by fun_prop,
     (eLpNorm_mono (gc_mem.aestronglyMeasurable.sub
       (aestronglyMeasurable_const.indicator s_closed.measurableSet)) gc_bd).trans ?_, gc_bd0,
@@ -184,7 +185,6 @@ theorem MemLp.exists_hasCompactSupport_eLpNorm_sub_le
   contrapose hx
   exact interior_subset (f_support hx)
 
-
 /-- In a locally compact space, any function in `ℒp` can be approximated by compactly supported
 continuous functions when `0 < p < ∞`, version in terms of `∫`. -/
 theorem MemLp.exists_hasCompactSupport_integral_rpow_sub_le
@@ -206,7 +206,6 @@ theorem MemLp.exists_hasCompactSupport_integral_rpow_sub_le
     Real.rpow_le_rpow_iff _ hε.le (inv_pos.2 hp)] at hg
   positivity
 
-
 /-- In a locally compact space, any integrable function can be approximated by compactly supported
 continuous functions, version in terms of `∫⁻`. -/
 theorem Integrable.exists_hasCompactSupport_lintegral_sub_le
@@ -218,7 +217,7 @@ theorem Integrable.exists_hasCompactSupport_lintegral_sub_le
     (memLp_one_iff_integrable.2 hf).exists_hasCompactSupport_eLpNorm_sub_le
       ENNReal.one_ne_top hε
   exact ⟨g, hg_support, by
-    rwa [eLpNorm_one_eq_lintegral_enorm
+    rwa [eLpNorm_one_eq_lintegral_eNorm
       ((memLp_one_iff_integrable.2 hf).sub hg_mem).aestronglyMeasurable] at hg,
     hg_cont, memLp_one_iff_integrable.1 hg_mem⟩
 
@@ -303,7 +302,7 @@ theorem Integrable.exists_boundedContinuous_lintegral_sub_le [μ.WeaklyRegular] 
   obtain ⟨g, hg, hg_mem⟩ := (memLp_one_iff_integrable.2 hf).exists_boundedContinuous_eLpNorm_sub_le
     ENNReal.one_ne_top hε
   exact ⟨g, by
-    rwa [eLpNorm_one_eq_lintegral_enorm
+    rwa [eLpNorm_one_eq_lintegral_eNorm
       ((memLp_one_iff_integrable.2 hf).sub hg_mem).aestronglyMeasurable] at hg,
     memLp_one_iff_integrable.1 hg_mem⟩
 
@@ -320,7 +319,7 @@ namespace Lp
 
 variable (E μ)
 
-/-- A function in `Lp` can be approximated in `Lp` by continuous functions. -/
+/-- A function in `Lp` can be approximated in `Lp` by bounded continuous functions. -/
 theorem boundedContinuousFunction_dense [SecondCountableTopologyEither α E] [Fact (1 ≤ p)]
     (hp : p ≠ ∞) [μ.WeaklyRegular] :
     Dense (boundedContinuousFunction E p μ : Set (Lp E p μ)) := by
@@ -332,7 +331,7 @@ theorem boundedContinuousFunction_dense [SecondCountableTopologyEither α E] [Fa
   refine ⟨g_mem.toLp _, ⟨g, rfl⟩, ?_⟩
   rwa [Metric.mem_closedEBall', ← Lp.toLp_coeFn f (Lp.memLp f), Lp.edist_toLp_toLp]
 
-/-- A function in `Lp` can be approximated in `Lp` by continuous functions. -/
+/-- The closure of the subgroup of bounded continuous functions is all of `Lp`. -/
 theorem boundedContinuousFunction_topologicalClosure [SecondCountableTopologyEither α E]
     [Fact (1 ≤ p)] (hp : p ≠ ∞) [μ.WeaklyRegular] :
     (boundedContinuousFunction E p μ).topologicalClosure = ⊤ :=

@@ -280,6 +280,10 @@ theorem Interval.abs_mem [Zero α] [Neg α] [LinearOrder α] [AddCommGroup β]
     |x| ∈ I.abs.map f := by
   fun_cases Interval.abs with grind [Interval.Ici, abs_le']
 
+theorem Interval.abs_lb_nonneg {α : Type*} [AddGroup α] [LinearOrder α] [AddLeftMono α]
+    (I : Interval α) : 0 ≤ I.abs.lb := by
+  grind [Interval.abs, Interval.Ici, neg_nonneg]
+
 /-- Subtract one interval from another. -/
 def Interval.sub [Sub α] (I J : Interval α) : Interval α where
   lb := match I.lb, J.ub with
@@ -411,12 +415,12 @@ theorem Interval.pow_mem [Pow α ℕ] [Zero α] [One α] [Neg α] [LinearOrder �
   · obtain ⟨ub, hub, hub0⟩ := WithTop.le_coe_iff.mp hneg
     have hub0 : f ub ≤ 0 := by simpa [map_zero] using f.monotone hub0
     constructor
-    · simpa [hub, Interval.map, WithBot.some_eq_coe, map_pow] using
+    · simpa [hub, Interval.map, WithBot.optionSome_eq_some, map_pow] using
         hn.pow_le_pow_of_nonpos hub0 (hu _ hub)
     · cases h : I.lb with
       | bot => exact le_top
       | coe lb =>
-        simpa [Interval.map, WithTop.some_eq_coe, map_pow] using
+        simpa [Interval.map, WithTop.optionSome_eq_some, map_pow] using
           hn.pow_le_pow_of_nonpos ((hu _ hub).trans hub0) (hl _ h)
   · constructor
     · simpa [Interval.map, map_zero] using hn.pow_nonneg x
