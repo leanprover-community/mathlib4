@@ -16,7 +16,6 @@ This file defines homomorphisms of monoids with zero.
 We also define coercion to a function, and usual operations: composition, identity homomorphism,
 pointwise multiplication and pointwise inversion.
 
-
 ## Notation
 
 * `→*₀`: `MonoidWithZeroHom`, the type of bundled `MonoidWithZero` homs. Also use for
@@ -49,6 +48,24 @@ lemma of_injective {f : F} (hf : Injective f) [NeZero a] : NeZero (f a) :=
   ⟨by rw [← ZeroHomClass.map_zero f]; exact hf.ne NeZero.out⟩
 
 end NeZero
+
+namespace ZeroHom
+
+variable {M N P : Type*}
+
+/-- Given two zero-preserving morphisms `f`, `g` to a `MulZeroClass`,
+`f * g` is the zero-preserving morphism sending `x` to `f x * g x`. -/
+instance [Zero M] [MulZeroClass N] : Mul (ZeroHom M N) where
+  mul f g :=
+    { toFun m := f m * g m
+      map_zero' := by simp }
+
+instance [Zero M] [MulZeroClass N] : IsMulApply (ZeroHom M N) where
+
+theorem mul_comp [Zero M] [Zero N] [MulZeroClass P] (g₁ g₂ : ZeroHom N P) (f : ZeroHom M N) :
+    (g₁ * g₂).comp f = g₁.comp f * g₂.comp f := rfl
+
+end ZeroHom
 
 variable {F α β γ δ M₀ : Type*} [MulZeroOneClass α] [MulZeroOneClass β] [MulZeroOneClass γ]
   [MulZeroOneClass δ]
@@ -134,9 +151,9 @@ lemma toMonoidHom_coe (f : α →*₀ β) : f.toMonoidHom.toFun = f := rfl
 
 end Coes
 
-/-- Copy of a `MonoidHom` with a new `toFun` equal to the old one. Useful to fix
+/-- Copy of a `MonoidWithZeroHom` with a new `toFun` equal to the old one. Useful to fix
 definitional equalities. -/
-protected def copy (f : α →*₀ β) (f' : α → β) (h : f' = f) : α →* β :=
+protected def copy (f : α →*₀ β) (f' : α → β) (h : f' = f) : α →*₀ β :=
   { f.toZeroHom.copy f' h, f.toMonoidHom.copy f' h with }
 
 @[simp]

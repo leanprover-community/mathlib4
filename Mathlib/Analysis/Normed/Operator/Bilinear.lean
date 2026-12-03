@@ -12,7 +12,6 @@ public import Mathlib.Analysis.Normed.Operator.NNNorm
 
 This file contains lemmas concerning operator norm as applied to bilinear maps `E × F → G`,
 interpreted as linear maps `E → F → G` as usual (and similarly for semilinear variants).
-
 -/
 
 @[expose] public section
@@ -484,38 +483,19 @@ theorem nnNorm_smulRight_apply (c : StrongDual 𝕜 E) (f : Fₗ) : ‖smulRight
 variable [IsTopologicalAddGroup Fₗ']
 variable (𝕜 E' Fₗ')
 
-/-- `ContinuousLinearMap.smulRight` as a trilinear map:
-`smulRightLₗ (c : StrongDual 𝕜 E) (f : F) (x : E) = c x • f`.
-Do not use: use instead `smulRightL` which outputs a continuous trilinear map. -/
-@[simps! apply_apply]
-def smulRightLₗ : StrongDual 𝕜 E' →ₗ[𝕜] Fₗ' →ₗ[𝕜] E' →L[𝕜] Fₗ' where
-  toFun := smulRightₗ
-  map_add' := fun c₁ c₂ => by
-    ext x
-    simp only [add_smul, coe_smulRightₗ, add_apply, smulRight_apply, LinearMap.add_apply]
-  map_smul' := fun m c => by
-    ext x
-    simp [smul_smul]
-
-private lemma exists_eq_smulRightLₗ :
-    ∃ g : StrongDual 𝕜 E' →L[𝕜] Fₗ' →L[𝕜] E' →L[𝕜] Fₗ',
-      ∀ a b, smulRightLₗ 𝕜 E' Fₗ' a b = g a b := by
-  let : SeminormedAddCommGroup E' := IsNormableSpace.toSeminormedAddCommGroup 𝕜 E'
-  let : NormedSpace 𝕜 E' := IsNormableSpace.toNormedSpace 𝕜 E'
-  let : SeminormedAddCommGroup Fₗ' := IsNormableSpace.toSeminormedAddCommGroup 𝕜 Fₗ'
-  let : NormedSpace 𝕜 Fₗ' := IsNormableSpace.toNormedSpace 𝕜 Fₗ'
-  exact ⟨LinearMap.mkContinuous₂ (smulRightLₗ 𝕜 E' Fₗ') 1
-    fun c x => by simp only [smulRightLₗ, coe_smulRightₗ, one_mul, norm_smulRight_apply,
-      LinearMap.coe_mk, AddHom.coe_mk, le_refl], fun a b ↦ rfl⟩
-
 /-- `ContinuousLinearMap.smulRight` as a continuous trilinear map:
 `smulRightL (c : StrongDual 𝕜 E) (f : F) (x : E) = c x • f`.
 
+This is an abbreviation of `ContinuousLinearMap.smulRightL`, which works for arbitrary scalars
+instead of `StrongDual`.
+
 This is also known as a rank-one operator.
 See also `InnerProductSpace.rankOne` for the rank-one operator on Hilbert spaces. -/
-@[simps! apply_apply]
-def smulRightL : StrongDual 𝕜 E' →L[𝕜] Fₗ' →L[𝕜] E' →L[𝕜] Fₗ' :=
-  (smulRightLₗ 𝕜 E' Fₗ').mkContinuous₂OfExists (by exact exists_eq_smulRightLₗ 𝕜 E' Fₗ')
+protected abbrev _root_.StrongDual.smulRightL : StrongDual 𝕜 E' →L[𝕜] Fₗ' →L[𝕜] E' →L[𝕜] Fₗ' :=
+  .smulRightL 𝕜 𝕜 𝕜 E' Fₗ'
+
+@[deprecated (since := "2026-11-12")] alias smulRightLₗ := StrongDual.smulRightL
+@[deprecated (since := "2026-11-12")] alias smulRightLₗ_apply_apply := smulRightL_apply_apply
 
 end ContinuousLinearMap
 
@@ -525,30 +505,26 @@ section Restrict
 
 namespace ContinuousLinearMap
 
-variable {𝕜' : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜'] [NormedAlgebra 𝕜 𝕜']
-  [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedSpace 𝕜' E] [IsScalarTower 𝕜 𝕜' E]
-  [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedSpace 𝕜' F] [IsScalarTower 𝕜 𝕜' F]
-  [SeminormedAddCommGroup G] [NormedSpace 𝕜 G] [NormedSpace 𝕜' G] [IsScalarTower 𝕜 𝕜' G]
+variable {𝕜' 𝕝 𝕝' : Type*}
+  [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜']
+  [NontriviallyNormedField 𝕝] [NontriviallyNormedField 𝕝']
+  [NormedAlgebra 𝕜 𝕜'] [NormedAlgebra 𝕝 𝕝'] [NormedAlgebra 𝕝' 𝕜'] [NormedAlgebra 𝕝 𝕜]
+  [NormedAlgebra 𝕝 𝕜']
+  [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [SeminormedAddCommGroup G]
+  [NormedSpace 𝕜 E] [NormedSpace 𝕝 E]
+  [NormedSpace 𝕜' F] [NormedSpace 𝕝' F]
+  [NormedSpace 𝕜 G] [NormedSpace 𝕜' G] [NormedSpace 𝕝 G] [NormedSpace 𝕝' G]
+  [IsScalarTower 𝕝 𝕜 E] [IsScalarTower 𝕝' 𝕜' F] [IsScalarTower 𝕜 𝕜' G] [IsScalarTower 𝕝 𝕝' G]
+  [IsScalarTower 𝕝 𝕜 G] [IsScalarTower 𝕝 𝕜' G] [IsScalarTower 𝕝' 𝕜' G]
+
+variable (B : E →L[𝕜] F →L[𝕜'] G) (x : E) (y : F)
 
 variable (𝕜) in
-/-- Convenience function for restricting the linearity of a bilinear map. -/
-def bilinearRestrictScalars (B : E →L[𝕜'] F →L[𝕜'] G) : E →L[𝕜] F →L[𝕜] G :=
-  (restrictScalarsL 𝕜' F G 𝕜 𝕜).comp (B.restrictScalars 𝕜)
-
-variable (B : E →L[𝕜'] F →L[𝕜'] G) (x : E) (y : F)
-
-theorem bilinearRestrictScalars_eq_restrictScalarsL_comp_restrictScalars :
-    B.bilinearRestrictScalars 𝕜 = (restrictScalarsL 𝕜' F G 𝕜 𝕜).comp (B.restrictScalars 𝕜) := rfl
-
-theorem bilinearRestrictScalars_eq_restrictScalars_restrictScalarsL_comp :
-    B.bilinearRestrictScalars 𝕜 = restrictScalars 𝕜 ((restrictScalarsL 𝕜' F G 𝕜 𝕜').comp B) := rfl
-
-variable (𝕜) in
-@[simp]
-theorem bilinearRestrictScalars_apply_apply : (B.bilinearRestrictScalars 𝕜) x y = B x y := rfl
+@[deprecated bilinearRestrictScalars_apply +typeChanged (since := "2026-11-24")]
+theorem bilinearRestrictScalars_apply_apply : (B.bilinearRestrictScalars 𝕝 𝕝') x y = B x y := rfl
 
 @[simp]
-theorem norm_bilinearRestrictScalars : ‖B.bilinearRestrictScalars 𝕜‖ = ‖B‖ := rfl
+theorem norm_bilinearRestrictScalars : ‖B.bilinearRestrictScalars 𝕝 𝕝'‖ = ‖B‖ := rfl
 
 end ContinuousLinearMap
 

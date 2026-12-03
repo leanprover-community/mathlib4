@@ -8,6 +8,9 @@ module
 public import Mathlib.FieldTheory.IntermediateField.Basic
 public import Mathlib.RingTheory.PowerBasis
 
+import Mathlib.Algebra.GroupWithZero.Action.Regular
+import Mathlib.FieldTheory.Minpoly.Finite
+
 /-!
 # Separable polynomials
 
@@ -21,11 +24,9 @@ properties about separable polynomials here.
   over `K` is separable.
 * `Algebra.IsSeparable K L`: `L` is separable over `K` iff every element in `L` is separable
   over `K`.
-
 -/
 
 @[expose] public section
-
 
 universe u v w
 
@@ -321,7 +322,7 @@ theorem separable_prod_X_sub_C_iff' {ι : Sort _} {f : ι → F} {s : Finset ι}
       separable_prod'
         (fun x _hx y _hy hxy =>
           @pairwise_coprime_X_sub_C _ _ { x // x ∈ s } (fun x => f x)
-            (fun x y hxy => Subtype.ext <| H x.1 x.2 y.1 y.2 hxy) _ _ hxy)
+            (fun x y hxy => Subtype.ext <| H x.val x.property y.val y.property hxy) _ _ hxy)
         fun _ _ => separable_X_sub_C⟩
 
 theorem separable_prod_X_sub_C_iff {ι : Sort _} [Fintype ι] {f : ι → F} :
@@ -402,7 +403,7 @@ theorem unique_separable_of_irreducible {f : F[X]} (hf : Irreducible f) (hp : 0 
   · rw [isUnit_iff] at h
     rcases h with ⟨r, hr, rfl⟩
     simp_rw [expand_C] at hf
-    exact absurd (isUnit_C.2 hr) hf.1
+    exact absurd (isUnit_C.2 hr) hf.not_isUnit
   · rw [add_zero, pow_zero, expand_one]
     constructor <;> rfl
 
@@ -505,11 +506,20 @@ theorem exists_finset_of_splits (i : F →+* K) {f : F[X]} (sep : Separable f)
 
 end Splits
 
-theorem _root_.Irreducible.separable [CharZero F] {f : F[X]} (hf : Irreducible f) :
+theorem _root_.Irreducible.separable_of_natCast_natDegree_ne_zero {f : F[X]} (hf : Irreducible f)
+    (h : (f.natDegree : F) ≠ 0) :
     f.Separable := by
-  rw [separable_iff_derivative_ne_zero hf, Ne, ← degree_eq_bot, degree_derivative]
-  · rintro ⟨⟩
-  exact hf.natDegree_pos.ne'
+  have h : IsSMulRegular F f.natDegree := by simp [isSMulRegular_iff_right_eq_zero_of_smul, h]
+  simp [separable_iff_derivative_ne_zero hf, ← degree_eq_bot.ne,
+    degree_derivative_of_isSMulRegular h]
+
+theorem _root_.Irreducible.separable_of_not_dvd {f : F[X]} (hf : Irreducible f)
+    (h : ¬ ringChar F ∣ f.natDegree) : f.Separable :=
+  hf.separable_of_natCast_natDegree_ne_zero <| (ringChar.spec F _).not.mpr h
+
+theorem _root_.Irreducible.separable [CharZero F] {f : F[X]} (hf : Irreducible f) :
+    f.Separable :=
+  hf.separable_of_natCast_natDegree_ne_zero (by simpa using hf.natDegree_pos.ne')
 
 end Field
 
@@ -651,16 +661,57 @@ theorem isSeparable_algebraMap (x : F) : IsSeparable F (algebraMap F K x) :=
 instance Algebra.isSeparable_self : Algebra.IsSeparable F F :=
   ⟨isSeparable_algebraMap⟩
 
-variable [IsDomain K] [Algebra.IsIntegral F K] [CharZero F]
+variable [IsDomain K]
 
-theorem IsSeparable.of_integral (x : K) : IsSeparable F x :=
-  (minpoly.irreducible <| Algebra.IsIntegral.isIntegral x).separable
+variable {F} in
+theorem IsSeparable.of_isIntegral_of_natCast_natDegree_ne_zero {x : K} (hx : IsIntegral F x)
+    (h : ((minpoly F x).natDegree : F) ≠ 0) : IsSeparable F x :=
+  (minpoly.irreducible hx).separable_of_natCast_natDegree_ne_zero h
+
+variable {F} in
+theorem IsSeparable.of_isIntegral_of_not_dvd {x : K} (hx : IsIntegral F x)
+    (h : ¬ ringChar F ∣ (minpoly F x).natDegree) : IsSeparable F x :=
+  (minpoly.irreducible hx).separable_of_not_dvd h
+
+theorem IsSeparable.of_algebraIsIntegral_of_natCast_natDegree_ne_zero [Algebra.IsIntegral F K]
+    {x : K} (h : ((minpoly F x).natDegree : F) ≠ 0) : IsSeparable F x :=
+  .of_isIntegral_of_natCast_natDegree_ne_zero (Algebra.IsIntegral.isIntegral x) h
+
+theorem IsSeparable.of_algebraIsIntegral_of_not_dvd [Algebra.IsIntegral F K] {x : K}
+    (h : ¬ ringChar F ∣ (minpoly F x).natDegree) : IsSeparable F x :=
+  .of_isIntegral_of_not_dvd (Algebra.IsIntegral.isIntegral x) h
+
+theorem Algebra.IsSeparable.of_isIntegral_of_finrank_lt [Algebra.IsIntegral F K] [Module.Finite F K]
+    (h : Module.finrank F K < ringChar F) :
+    Algebra.IsSeparable F K where
+  isSeparable' x := .of_algebraIsIntegral_of_not_dvd _ <| by
+    apply Nat.not_dvd_of_pos_of_lt (minpoly.natDegree_pos <| IsIntegral.isIntegral x)
+    grw [minpoly.natDegree_le, h]
+
+theorem Algebra.IsSeparable.of_isIntegral_of_rank_lt [Algebra.IsIntegral F K]
+    (h : Module.rank F K < ringChar F) :
+    Algebra.IsSeparable F K := by
+  have : Module.Finite F K := Module.finite_of_rank_lt_nat h
+  exact of_isIntegral_of_finrank_lt _ (Module.finrank_lt_of_rank_lt h)
+
+section CharZero
+variable [CharZero F]
+
+variable {F} in
+theorem IsSeparable.of_isIntegral {x : K} (hx : IsIntegral F x) : IsSeparable F x :=
+  (minpoly.irreducible hx).separable
+
+theorem IsSeparable.of_integral [Algebra.IsIntegral F K] (x : K) : IsSeparable F x :=
+  .of_isIntegral (Algebra.IsIntegral.isIntegral x)
 
 -- See note [lower instance priority]
 variable (K) in
 /-- An integral field extension in characteristic 0 is separable. -/
-protected instance (priority := 100) Algebra.IsSeparable.of_integral : Algebra.IsSeparable F K :=
+protected instance (priority := 100) Algebra.IsSeparable.of_integral [Algebra.IsIntegral F K] :
+    Algebra.IsSeparable F K :=
   ⟨_root_.IsSeparable.of_integral _⟩
+
+end CharZero
 
 end IsIntegral
 
@@ -729,10 +780,8 @@ lemma IsSeparable.of_equiv_equiv {x : B₁} (h : IsSeparable A₁ x) : IsSeparab
         smul_def' := fun _ _ ↦ rfl }
   haveI : IsScalarTower A₁ A₂ B₁ := IsScalarTower.of_algebraMap_eq <| fun x ↦
       (algebraMap A₁ B₁).congr_arg <| id ((e₁.symm_apply_apply x).symm)
-  let e : B₁ ≃ₐ[A₂] B₂ :=
-    { e₂ with
-      commutes' := fun x ↦ by
-        simpa [RingHom.algebraMap_toAlgebra] using! congr($he.symm (e₁.symm x)) }
+  let e : B₁ ≃ₐ[A₂] B₂ := .ofCommutes e₂ fun x ↦ by
+    simpa [RingHom.algebraMap_toAlgebra] using! congr($he.symm (e₁.symm x))
   (AlgEquiv.isSeparable_iff e).mpr <| IsSeparable.tower_top A₂ h
 
 lemma Algebra.IsSeparable.of_equiv_equiv [Algebra.IsSeparable A₁ B₁] : Algebra.IsSeparable A₂ B₂ :=
