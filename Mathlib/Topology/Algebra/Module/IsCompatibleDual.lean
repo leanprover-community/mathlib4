@@ -27,8 +27,10 @@ We choose to implement `IsCompatibleDual` as a `Prop`-valued class instead of ca
 the inverse (i.e., the map `StrongDual 𝕜 E →ₗ[𝕜] F`). This avoids entirely any potential instance
 diamonds (e.g., `B.IsCompatibleDual` and `B.flip.flip.IsCompatibleDual`).
 
-Injectivity of `B.flip` is not part of `IsCompatibleDual`, since it does not depend on the topology
-of `E`. It is assumed separately where needed, e.g., in `LinearMap.IsCompatibleDual.equiv`.
+In the literature, `B.flip` is often assumed to be injective (or rather, that `B` is separating).
+However, we opt not to include this as part of the definition for several reasons.
+First and foremost, most of the results involving `IsCompatibleDual` don't actually require
+this assumption, and moreover, when we need it, we can nevertheless assume it separately.
 -/
 
 public section
