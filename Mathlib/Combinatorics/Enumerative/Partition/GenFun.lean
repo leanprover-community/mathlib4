@@ -20,8 +20,8 @@ $$
 where $P_n$ is all partitions of $n$, $\#i$ is the count of $i$ in the partition $p$.
 We give the definition `Nat.Partition.genFun` using the first equation, and prove the second
 equation in `Nat.Partition.hasProd_genFun` (with shifted indices). To avoid nested infinite
-expression, the factors in the second equation is defined as `Nat.Partition.genFunFactor`, and its
-equivalence to the infinite sum is shown at `Nat.Partition.hasSum_genFunFactor`.
+expression, the termss in the second equation are defined as `Nat.Partition.genFunTerm`, and its
+equivalence to the infinite sum is shown at `Nat.Partition.hasSum_genFunTerm`.
 
 This generating function can be specialized to
 * When $f(i, c) = 1$, this is the generating function for partition function $p(n)$
@@ -55,7 +55,7 @@ multiplied within one `n.Partition`, and summed among all `n.Partition` for a fi
 each `n` is assigned a value, which we use as the coefficients of the power series.
 
 See the module docstring of `Combinatorics.Enumerative.Partition.GenFun` for more details. -/
-noncomputable def genFun (f : ℕ → ℕ → R) : R⟦X⟧ :=
+def genFun (f : ℕ → ℕ → R) : R⟦X⟧ :=
   PowerSeries.mk fun n ↦ ∑ p : n.Partition, p.parts.toFinsupp.prod f
 
 @[simp]
@@ -77,51 +77,51 @@ theorem tendsto_order_genFun_term_atTop_nhds_top (f : ℕ → ℕ → R) (i : �
   norm_cast
   grind
 
-/-- Factor for part $i$ of the generating function associated with character $f(i, c)$ for partition
+/-- Term for part $i$ of the generating function associated with character $f(i, c)$ for partition
 functions. -/
-noncomputable def genFunFactor (f : ℕ → ℕ → R) (i : ℕ) : R⟦X⟧ :=
+def genFunTerm (f : ℕ → ℕ → R) (i : ℕ) : R⟦X⟧ :=
   PowerSeries.mk fun n ↦ if n ≠ 0 ∧ i ∣ n then f i (n / i) else 0
 
 @[simp]
-theorem constantCoeff_genFunFactor (f : ℕ → ℕ → R) (i : ℕ) :
-    (genFunFactor f i).constantCoeff = 0 := by
-  simp [genFunFactor]
+theorem constantCoeff_genFunTerm (f : ℕ → ℕ → R) (i : ℕ) :
+    (genFunTerm f i).constantCoeff = 0 := by
+  simp [genFunTerm]
 
 @[simp]
-theorem coeff_genFunFactor (f : ℕ → ℕ → R) {i j : ℕ} (hi : i ≠ 0) (hj : j ≠ 0) :
-    (genFunFactor f i).coeff (j * i) = f i j := by
-  simp [genFunFactor, hi, hj]
+theorem coeff_genFunTerm (f : ℕ → ℕ → R) {i j : ℕ} (hi : i ≠ 0) (hj : j ≠ 0) :
+    (genFunTerm f i).coeff (j * i) = f i j := by
+  simp [genFunTerm, hi, hj]
 
 @[simp]
-theorem coeff_genFunFactor_self (f : ℕ → ℕ → R) {i : ℕ} (hi : i ≠ 0) :
-    (genFunFactor f i).coeff i = f i 1 := by
-  simpa using coeff_genFunFactor f hi (one_ne_zero)
+theorem coeff_genFunTerm_self (f : ℕ → ℕ → R) {i : ℕ} (hi : i ≠ 0) :
+    (genFunTerm f i).coeff i = f i 1 := by
+  simpa using coeff_genFunTerm f hi (one_ne_zero)
 
-theorem dvd_of_coeff_genFunFactor_ne_zero {f : ℕ → ℕ → R} {i n : ℕ}
-    (h : (genFunFactor f i).coeff n ≠ 0) : i ∣ n := by
-  simp_all [genFunFactor]
+theorem dvd_of_coeff_genFunTerm_ne_zero {f : ℕ → ℕ → R} {i n : ℕ}
+    (h : (genFunTerm f i).coeff n ≠ 0) : i ∣ n := by
+  simp_all [genFunTerm]
+
+theorem coeff_genFunTerm_eq_zero_of_not_dvd {f : ℕ → ℕ → R} {i n : ℕ} (h : ¬ i ∣ n) :
+    (genFunTerm f i).coeff n = 0 :=
+  Not.imp_symm dvd_of_coeff_genFunTerm_ne_zero h
 
 private theorem aux_prod_f_eq_prod_coeff (f : ℕ → ℕ → R) {n : ℕ} (p : Partition n) {s : Finset ℕ}
     (hs : Icc 1 n ⊆ s) :
-    p.parts.toFinsupp.prod f = ∏ i ∈ s, coeff (p.toFinsuppAntidiag i) (1 + genFunFactor f i) := by
-  simp_rw [Finsupp.prod, Multiset.toFinsupp_support, Multiset.toFinsupp_apply]
-  refine prod_subset_one_on_sdiff ?_ (fun i hi ↦ ?_) (fun i hi ↦ ?_)
-  · grind
-  · rw [mem_sdiff, Multiset.mem_toFinset] at hi
-    simp [hi.2]
-  · rw [Multiset.mem_toFinset] at hi
-    simp [(p.parts_pos hi).ne.symm, Multiset.count_ne_zero.mpr hi]
+    p.parts.toFinsupp.prod f = ∏ i ∈ s, coeff (p.toFinsuppAntidiag i) (1 + genFunTerm f i) := by
+  rw [Finsupp.prod, Multiset.toFinsupp_support]
+  refine prod_subset_one_on_sdiff (by grind) (by simp_all) fun i hi ↦ ?_
+  simp_all [(p.parts_pos (Multiset.mem_toFinset.mp hi)).ne']
 
 private theorem aux_dvd_of_coeff_ne_zero {f : ℕ → ℕ → R} {d : ℕ} {s : Finset ℕ}
     {g : ℕ →₀ ℕ} (hg : g ∈ s.finsuppAntidiag d) (hcoeff : ∀ i ∈ s, (coeff (g i))
-    (1 + genFunFactor f i) ≠ 0) (x : ℕ) :
+    (1 + genFunTerm f i) ≠ 0) (x : ℕ) :
     x ∣ g x := by
   by_cases hx : x ∈ s
   · by_cases hgx : g x = 0
     · simp [hgx]
     specialize hcoeff x hx
     simp only [map_add, coeff_one, hgx, ↓reduceIte, zero_add] at hcoeff
-    exact dvd_of_coeff_genFunFactor_ne_zero hcoeff
+    exact dvd_of_coeff_genFunTerm_ne_zero hcoeff
   · suffices g x = 0 by simp [this]
     contrapose! hx
     exact mem_of_subset (mem_finsuppAntidiag.mp hg).2 <| by simpa using hx
@@ -129,8 +129,8 @@ private theorem aux_dvd_of_coeff_ne_zero {f : ℕ → ℕ → R} {d : ℕ} {s : 
 private theorem aux_prod_coeff_eq_zero_of_notMem_range (f : ℕ → ℕ → R) {d : ℕ} {s : Finset ℕ}
     (hs0 : 0 ∉ s) {g : ℕ →₀ ℕ} (hg : g ∈ s.finsuppAntidiag d)
     (hg' : g ∉ Set.range (toFinsuppAntidiag (n := d))) :
-    ∏ i ∈ s, (1 + genFunFactor f i).coeff (g i) = 0 := by
-  suffices ∃ i ∈ s, (1 + genFunFactor f i).coeff (g i) = 0 by
+    ∏ i ∈ s, (1 + genFunTerm f i).coeff (g i) = 0 := by
+  suffices ∃ i ∈ s, (1 + genFunTerm f i).coeff (g i) = 0 by
     obtain ⟨i, hi, hi'⟩ := this
     exact prod_eq_zero hi hi'
   contrapose! hg' with hprod
@@ -152,34 +152,31 @@ private theorem aux_prod_coeff_eq_zero_of_notMem_range (f : ℕ → ℕ → R) {
 
 variable [TopologicalSpace R]
 
-theorem hasSum_genFunFactor (f : ℕ → ℕ → R) {i : ℕ} (hi : i ≠ 0) :
-    HasSum (fun j ↦ (f i (j + 1) • (X : R⟦X⟧) ^ (i * (j + 1)))) (genFunFactor f i) := by
+theorem hasSum_genFunTerm (f : ℕ → ℕ → R) {i : ℕ} (hi : i ≠ 0) :
+    HasSum (fun j ↦ f i (j + 1) • (X : R⟦X⟧) ^ (i * (j + 1))) (genFunTerm f i) := by
   have hinj : Function.Injective (fun j ↦ i * (j + 1)) :=
     (mul_right_injective₀ hi).comp (add_left_injective 1)
-  convert! (hinj.hasSum_iff ?_).mpr (genFunFactor f i).hasSum_of_monomials_self with j
-  · simp [genFunFactor, hi, monomial_eq_C_mul_X_pow, smul_eq_C_mul]
+  convert! (hinj.hasSum_iff ?_).mpr (genFunTerm f i).hasSum_of_monomials_self with j
+  · simp [genFunTerm, hi, monomial_eq_C_mul_X_pow, smul_eq_C_mul]
   intro n h
-  suffices ¬(n ≠ 0 ∧ i ∣ n) by simp [genFunFactor, this]
-  contrapose h
-  obtain ⟨h0, k, rfl⟩ := h
-  have : k ≠ 0 := fun h ↦ by simp [h] at h0
-  obtain ⟨j, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero this
-  simp
+  suffices ¬(n ≠ 0 ∧ i ∣ n) by simp [genFunTerm, this]
+  rintro ⟨_, k, rfl⟩
+  exact h ⟨k - 1, by grind⟩
 
 theorem summable_genFun_term (f : ℕ → ℕ → R) (i : ℕ) :
     Summable fun j ↦ f (i + 1) (j + 1) • (X : R⟦X⟧) ^ ((i + 1) * (j + 1)) :=
-  (hasSum_genFunFactor f (by simp)).summable
+  (hasSum_genFunTerm f (by simp)).summable
 
 theorem summable_genFun_term' (f : ℕ → ℕ → R) {i : ℕ} (hi : i ≠ 0) :
     Summable fun j ↦ f i (j + 1) • (X : R⟦X⟧) ^ (i * (j + 1)) :=
-  (hasSum_genFunFactor f hi).summable
+  (hasSum_genFunTerm f hi).summable
 
 theorem hasProd_genFun (f : ℕ → ℕ → R) :
-    HasProd (fun i ↦ 1 + genFunFactor f (i + 1)) (genFun f) := by
+    HasProd (fun i ↦ 1 + genFunTerm f (i + 1)) (genFun f) := by
   rw [HasProd, WithPiTopology.tendsto_iff_coeff_tendsto]
   refine fun d ↦ tendsto_atTop_of_eventually_const (fun s (hs : s ≥ range d) ↦ ?_)
-  have : ∏ i ∈ s, (1 + genFunFactor f (i + 1)) =
-    ∏ i ∈ s.map (addRightEmbedding 1), (1 + genFunFactor f i) := by simp
+  have : ∏ i ∈ s, (1 + genFunTerm f (i + 1)) =
+    ∏ i ∈ s.map (addRightEmbedding 1), (1 + genFunTerm f i) := by simp
   rw [this]
   have hs : Icc 1 d ⊆ s.map (addRightEmbedding 1) := by
     intro i
@@ -193,21 +190,27 @@ theorem hasProd_genFun (f : ℕ → ℕ → R) :
   · exact fun g hg hg' ↦ aux_prod_coeff_eq_zero_of_notMem_range f (by simp) hg (by simpa using hg')
   · exact fun p _ ↦ aux_prod_f_eq_prod_coeff f p hs
 
-theorem multipliable_one_add_genFunFactor (f : ℕ → ℕ → R) :
-    Multipliable fun i ↦ 1 + genFunFactor f (i + 1) :=
+theorem multipliable_one_add_genFunTerm (f : ℕ → ℕ → R) :
+    Multipliable fun i ↦ 1 + genFunTerm f (i + 1) :=
   (hasProd_genFun f).multipliable
 
-@[deprecated (since := "2026-08-30")] alias multipliable_genFun := multipliable_one_add_genFunFactor
+@[deprecated (since := "2026-08-30")] alias multipliable_genFun := multipliable_one_add_genFunTerm
 
 variable [T2Space R]
 
+theorem genFunTerm_eq_tsum (f : ℕ → ℕ → R) {i : ℕ} (hi : i ≠ 0) :
+    genFunTerm f i = ∑' j, f i (j + 1) • (X : R⟦X⟧) ^ (i * (j + 1)) :=
+  (hasSum_genFunTerm f hi).tsum_eq.symm
+
+/-- Expanded form of `Nat.Partition.hasProd_genFun`. This will be deprecated once downstream usage
+is refactored. -/
 theorem hasProd_genFun' (f : ℕ → ℕ → R) :
     HasProd (fun i ↦ 1 + ∑' j, f (i + 1) (j + 1) • X ^ ((i + 1) * (j + 1))) (genFun f) := by
-  convert hasProd_genFun f with i
-  exact (hasSum_genFunFactor f (by simp)).tsum_eq
+  convert ← hasProd_genFun f with i
+  exact genFunTerm_eq_tsum f (by simp)
 
 theorem genFun_eq_tprod (f : ℕ → ℕ → R) :
-    genFun f = ∏' i, (1 + genFunFactor f (i + 1)) :=
+    genFun f = ∏' i, (1 + genFunTerm f (i + 1)) :=
   (hasProd_genFun f).tprod_eq.symm
 
 end Nat.Partition
