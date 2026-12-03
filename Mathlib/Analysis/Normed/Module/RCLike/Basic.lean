@@ -134,7 +134,7 @@ lemma StrongDual.exists_lt_re_apply_of_lt_opNorm (φ : StrongDual 𝕜 E) {r : �
   obtain ⟨x, hx, hφx⟩ := φ.exists_lt_apply_of_lt_opNorm hr
   obtain ⟨y, hy, hφy⟩ := (balanced_ball_zero.image (φ : E →ₗ[𝕜] 𝕜)).ofReal_norm_mem_iff.mpr
     ⟨x, by simpa using hx, rfl⟩
-  exact ⟨y, by simpa using hy, by rwa [show φ y = ‖φ x‖ from hφy, RCLike.ofReal_re]⟩
+  exact ⟨y, by simpa using hy, by rwa [← ContinuousLinearMap.coe_coe, hφy, RCLike.ofReal_re]⟩
 
 variable (𝕜)
 include 𝕜 in
