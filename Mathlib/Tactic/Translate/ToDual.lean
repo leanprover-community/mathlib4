@@ -300,6 +300,10 @@ def abbreviationDict : Std.HashMap String String := .ofList [
   ("leftColim", "RightLim"),
   ("rightColim", "LeftLim"),
   ("colimUnder", "LimUnder"),
+  ("convexOn", "ConcaveOn"),
+  ("concaveOn", "ConvexOn"),
+  ("quasiconvexOn", "QuasiconcaveOn"),
+  ("quasiconcaveOn", "QuasiconvexOn"),
 
   -- Revert translations if they should not happen in certain word combinations:
   ("neTop", "NeBot"),
@@ -313,7 +317,6 @@ def abbreviationDict : Std.HashMap String String := .ofList [
 @[inherit_doc GuessName.GuessNameExt]
 initialize guessNameExt : GuessName.GuessNameExt ←
   GuessName.registerGuessNameExt { nameDict, abbreviationDict }
-
 
 /-- The bundle of environment extensions for `to_dual` -/
 def data : TranslateData where

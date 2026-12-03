@@ -115,7 +115,10 @@ infixl:25 " ≃o " => OrderIso
 @[macro_inline]
 instance (α β : Type*) [LE α] [LE β] : FunLike (α ↪o β) α β := RelEmbedding.instFunLike
 @[macro_inline]
-instance (α β : Type*) [LE α] [LE β] : FunLike (α ≃o β) α β := RelIso.instFunLike
+instance (α β : Type*) [LE α] [LE β] : EquivLike (α ≃o β) α β := RelIso.instEquivLike
+@[macro_inline]
+instance (α β : Type*) [LE α] [LE β] : FunLike (α ≃o β) α β :=
+  (instEquivLikeOrderIso α β).toFunLike
 
 section
 
@@ -486,6 +489,17 @@ def _root_.Subtype.orderEmbedding {p q : α → Prop} (h : ∀ a, p a → q a) :
     {x // p x} ↪o {x // q x} :=
   { Subtype.impEmbedding _ _ h with
     map_rel_iff' := by aesop }
+
+/-- `Equiv.subtypeEquivRight` as an order isomorphism. -/
+@[simps! apply_coe toEquiv]
+def _root_.Subtype.orderIso {p q : α → Prop} (h : ∀ a, p a ↔ q a) :
+    {x // p x} ≃o {x // q x} :=
+  { Equiv.subtypeEquivRight h with
+    __ := Subtype.orderEmbedding (h · |>.mp) }
+
+@[simp]
+theorem _root_.Subtype.symm_orderIso {p q : α → Prop} (h : ∀ a, p a ↔ q a) :
+    (Subtype.orderIso h).symm = Subtype.orderIso (h · |>.symm) := rfl
 
 /-- There is a unique monotone map from a subsingleton to itself. -/
 instance unique [Subsingleton α] : Unique (α →o α) where
