@@ -29,19 +29,19 @@ Routh–Hurwitz stability criterion and the counting of complex roots through wi
 
 * `RatFunc.jump_div`: the jump of `q / p` computed from `p` and `q`, for any representation of the
   rational function as a quotient of polynomials.
-* `RatFunc.jump_eq_zero_of_eval_denom_ne_zero`, `RatFunc.jump_algebraMap`: there is no jump away
+* `RatFunc.jump_eq_zero_of_eval_denom_ne_zero`, `RatFunc.jump_toRatFunc`: there is no jump away
   from the poles; in particular polynomials have no jumps.
-* `RatFunc.jump_add_algebraMap`, `RatFunc.cauchyIndex_add_algebraMap`: adding a polynomial does not
+* `RatFunc.jump_add_toRatFunc`, `RatFunc.cauchyIndex_add_toRatFunc`: adding a polynomial does not
   change the jump or the Cauchy index. In particular `q / p` can be replaced by `(q % p) / p`
   (`RatFunc.cauchyIndex_div_mod`).
-* `RatFunc.jump_algebraMap_mul`: multiplying by a polynomial that does not vanish at `x` multiplies
+* `RatFunc.jump_toRatFunc_mul`: multiplying by a polynomial that does not vanish at `x` multiplies
   the jump at `x` by the sign of that polynomial at `x`.
 * `RatFunc.jump_derivative_mul_div`: at a root `x` of `p`, the jump of `p' * q / p` is
   `sign (q.eval x)`. This links the Cauchy index to the sign of `q` at the roots of `p`, as needed
   for the Sturm–Tarski theorem.
-* `RatFunc.jump_inv_algebraMap`: the jump of `1 / p` at `x` is the sign of `p` immediately to the
+* `RatFunc.jump_inv_toRatFunc`: the jump of `1 / p` at `x` is the sign of `p` immediately to the
   right of `x` if `x` is a root of `p` of odd multiplicity, and `0` otherwise.
-* `RatFunc.jump_div_algebraMap`, `RatFunc.cauchyIndex_div_algebraMap`: dividing by a polynomial
+* `RatFunc.jump_div_toRatFunc`, `RatFunc.cauchyIndex_div_toRatFunc`: dividing by a polynomial
   that does not vanish at `x` multiplies the jump at `x` by the sign of that polynomial at `x`;
   dividing by a polynomial of constant sign on `(a, b)` multiplies the Cauchy index on `(a, b)` by
   that sign.
@@ -51,7 +51,7 @@ Routh–Hurwitz stability criterion and the counting of complex roots through wi
   intervals, counting the jump at the common endpoint.
 * `RatFunc.cauchyIndex_congr_of_eval_denom_ne_zero`: shrinking the interval does not change the
   Cauchy index, as long as no pole is lost.
-* `RatFunc.two_mul_cauchyIndex_inv_algebraMap`: the Cauchy index of `1 / p` on `(a, b)` is half
+* `RatFunc.two_mul_cauchyIndex_inv_toRatFunc`: the Cauchy index of `1 / p` on `(a, b)` is half
   the change of sign of `p` between `a` and `b`.
 * `RatFunc.two_mul_cauchyIndex_add_cauchyIndex_inv`: the Cauchy indices of `f` and `1 / f` on
   `(a, b)` add up to half the change of sign of `f` between `a` and `b`.
@@ -104,12 +104,12 @@ theorem jump_eq_zero_of_eval_denom_ne_zero {f : K⟮X⟯} {x : K} (h : f.denom.e
   simp [jump, rootMultiplicity_eq_zero h]
 
 @[simp]
-theorem jump_algebraMap (p : K[X]) (x : K) : jump p.toRatFunc x = 0 :=
+theorem jump_toRatFunc (p : K[X]) (x : K) : jump p.toRatFunc x = 0 :=
   jump_eq_zero_of_eval_denom_ne_zero (by simp)
 
 @[simp]
 theorem jump_zero (x : K) : jump 0 x = 0 := by
-  simpa using jump_algebraMap 0 x
+  simpa using jump_toRatFunc 0 x
 
 /-- The jump of `q / p` at `x`, computed from any representation of the rational function as a
 quotient of polynomials.
@@ -142,7 +142,7 @@ theorem jump_div [IsStrictOrderedRing K] (p q : K[X]) (x : K) :
 
 /-- Adding a polynomial does not change the jump. -/
 @[simp]
-theorem jump_add_algebraMap [IsStrictOrderedRing K] (f : K⟮X⟯) (g : K[X]) (x : K) :
+theorem jump_add_toRatFunc [IsStrictOrderedRing K] (f : K⟮X⟯) (g : K[X]) (x : K) :
     jump (f + g.toRatFunc) x = jump f x := by
   have hd := f.denom_ne_zero
   have hf : f + g.toRatFunc =
@@ -160,13 +160,13 @@ theorem jump_add_algebraMap [IsStrictOrderedRing K] (f : K⟮X⟯) (g : K[X]) (x
   · simp [rootMultiplicity_eq_zero hx]
 
 @[simp]
-theorem jump_algebraMap_add [IsStrictOrderedRing K] (f : K⟮X⟯) (g : K[X]) (x : K) :
+theorem jump_toRatFunc_add [IsStrictOrderedRing K] (f : K⟮X⟯) (g : K[X]) (x : K) :
     jump (g.toRatFunc + f) x = jump f x := by
-  rw [add_comm, jump_add_algebraMap]
+  rw [add_comm, jump_add_toRatFunc]
 
 /-- Multiplying by a polynomial `g` that does not vanish at `x` multiplies the jump at `x` by the
 sign of `g` at `x`. -/
-theorem jump_algebraMap_mul [IsStrictOrderedRing K] {g : K[X]} {x : K} (hg : g.eval x ≠ 0)
+theorem jump_toRatFunc_mul [IsStrictOrderedRing K] {g : K[X]} {x : K} (hg : g.eval x ≠ 0)
     (f : K⟮X⟯) :
     jump (g.toRatFunc * f) x = sign (g.eval x) * jump f x := by
   have hd := f.denom_ne_zero
@@ -188,7 +188,7 @@ theorem jump_smul [IsStrictOrderedRing K] (c : K) (f : K⟮X⟯) (x : K) :
   rcases eq_or_ne c 0 with rfl | hc
   · simp
   rw [Algebra.smul_def, IsScalarTower.algebraMap_apply K K[X] K⟮X⟯, Polynomial.algebraMap_eq,
-    jump_algebraMap_mul (by simpa using hc), eval_C]
+    jump_toRatFunc_mul (by simpa using hc), eval_C]
 
 @[simp]
 theorem jump_neg [IsStrictOrderedRing K] (f : K⟮X⟯) (x : K) : jump (-f) x = -jump f x := by
@@ -221,7 +221,7 @@ theorem jump_derivative_mul_div [IsStrictOrderedRing K] {p : K[X]} {x : K}
 /-- The jump of `1 / p` at `x`: the sign of `p` to the right of `x` if `x` is a root of `p` of odd
 multiplicity, and `0` otherwise. -/
 @[simp]
-theorem jump_inv_algebraMap [IsStrictOrderedRing K] (p : K[X]) (x : K) :
+theorem jump_inv_toRatFunc [IsStrictOrderedRing K] (p : K[X]) (x : K) :
     jump p.toRatFunc⁻¹ x =
       if Odd (rootMultiplicity x p) then (signRight x p : ℤ) else 0 := by
   have h := jump_div p (1 : K[X]) x
@@ -230,10 +230,10 @@ theorem jump_inv_algebraMap [IsStrictOrderedRing K] (p : K[X]) (x : K) :
 
 /-- Dividing by a polynomial `g` that does not vanish at `x` multiplies the jump at `x` by the
 sign of `g` at `x`. -/
-theorem jump_div_algebraMap [IsStrictOrderedRing K] {g : K[X]} {x : K} (hg : g.eval x ≠ 0)
+theorem jump_div_toRatFunc [IsStrictOrderedRing K] {g : K[X]} {x : K} (hg : g.eval x ≠ 0)
     (f : K⟮X⟯) : jump (f / g.toRatFunc) x = sign (g.eval x) * jump f x := by
   have hg0 : g ≠ 0 := by rintro rfl; simp at hg
-  have h := jump_algebraMap_mul hg (f / g.toRatFunc)
+  have h := jump_toRatFunc_mul hg (f / g.toRatFunc)
   rw [mul_div_cancel₀ _ (algebraMap_ne_zero hg0)] at h
   rcases lt_or_gt_of_ne hg with hlt | hgt
   · simp_all [sign_neg hlt]
@@ -242,19 +242,19 @@ theorem jump_div_algebraMap [IsStrictOrderedRing K] {g : K[X]} {x : K} (hg : g.e
 theorem jump_mul [IsStrictOrderedRing K] {g : K⟮X⟯} {x : K} (hn : g.num.eval x ≠ 0)
     (hd : g.denom.eval x ≠ 0) (f : K⟮X⟯) :
     jump (g * f) x = sign (g.num.eval x * g.denom.eval x) * jump f x := by
-  rw [← num_div_denom g, div_mul_eq_mul_div, jump_div_algebraMap hd, jump_algebraMap_mul hn,
+  rw [← num_div_denom g, div_mul_eq_mul_div, jump_div_toRatFunc hd, jump_toRatFunc_mul hn,
     num_div_denom, sign_mul, coe_mul]
   ring
 
 /-- The jumps of `q / p` and of `p / q` at `x` add up to the jump of `1 / (p * q)`. -/
 theorem jump_div_add_jump_div [IsStrictOrderedRing K] (p q : K[X]) (x : K) :
-    jump (algebraMap _ _ q / algebraMap _ _ p) x + jump (algebraMap _ _ p / algebraMap _ _ q) x =
-      jump (algebraMap K[X] K⟮X⟯ (p * q))⁻¹ x := by
+    jump (q.toRatFunc / p.toRatFunc) x + jump (p.toRatFunc / q.toRatFunc) x =
+      jump (p * q).toRatFunc⁻¹ x := by
   rcases eq_or_ne p 0 with rfl | hp
   · simp
   rcases eq_or_ne q 0 with rfl | hq
   · simp
-  rw [jump_div, jump_div, jump_inv_algebraMap, rootMultiplicity_mul (mul_ne_zero hp hq),
+  rw [jump_div, jump_div, jump_inv_toRatFunc, rootMultiplicity_mul (mul_ne_zero hp hq),
     mul_comm q p]
   have (m n : ℕ) (h : m ≤ n) : Odd (n - m) ↔ Odd (m + n) := by
     rw [Nat.odd_sub h, Nat.odd_add, ← Nat.not_odd_iff_even, ← Nat.not_odd_iff_even]; tauto
@@ -264,7 +264,7 @@ theorem jump_div_add_jump_div [IsStrictOrderedRing K] (p q : K[X]) (x : K) :
 
 /-- The jumps of `f` and of `1 / f` at `x` add up to the jump of `1 / (f.num * f.denom)`. -/
 theorem jump_add_jump_inv [IsStrictOrderedRing K] (f : K⟮X⟯) (x : K) :
-    jump f x + jump f⁻¹ x = jump (algebraMap K[X] K⟮X⟯ (f.num * f.denom))⁻¹ x := by
+    jump f x + jump f⁻¹ x = jump (f.num * f.denom).toRatFunc⁻¹ x := by
   have := jump_div_add_jump_div f.denom f.num x
   rwa [num_div_denom, ← inv_div, num_div_denom, mul_comm] at this
 
@@ -294,12 +294,12 @@ theorem cauchyIndex_div (p q : K[X]) (a b : K) :
   exact cauchyIndex_eq_sum hp (denom_div_dvd q p)
 
 @[simp]
-theorem cauchyIndex_algebraMap (p : K[X]) (a b : K) : cauchyIndex p.toRatFunc a b = 0 :=
-  Finset.sum_eq_zero fun x _ => jump_algebraMap p x
+theorem cauchyIndex_toRatFunc (p : K[X]) (a b : K) : cauchyIndex p.toRatFunc a b = 0 :=
+  Finset.sum_eq_zero fun x _ => jump_toRatFunc p x
 
 @[simp]
 theorem cauchyIndex_zero (a b : K) : cauchyIndex 0 a b = 0 := by
-  simpa using cauchyIndex_algebraMap 0 a b
+  simpa using cauchyIndex_toRatFunc 0 a b
 
 /-- The Cauchy index on an empty interval is zero. -/
 theorem cauchyIndex_of_le (f : K⟮X⟯) {a b : K} (h : b ≤ a) : cauchyIndex f a b = 0 := by
@@ -307,17 +307,17 @@ theorem cauchyIndex_of_le (f : K⟮X⟯) {a b : K} (h : b ≤ a) : cauchyIndex f
 
 /-- Adding a polynomial does not change the Cauchy index. -/
 @[simp]
-theorem cauchyIndex_add_algebraMap [IsStrictOrderedRing K] (f : K⟮X⟯) (g : K[X]) (a b : K) :
+theorem cauchyIndex_add_toRatFunc [IsStrictOrderedRing K] (f : K⟮X⟯) (g : K[X]) (a b : K) :
     cauchyIndex (f + g.toRatFunc) a b = cauchyIndex f a b := by
   have h : (f + g.toRatFunc).denom ∣ f.denom := by
     simpa using denom_add_dvd f g.toRatFunc
   rw [cauchyIndex_eq_sum f.denom_ne_zero h, cauchyIndex]
-  simp only [jump_add_algebraMap]
+  simp only [jump_add_toRatFunc]
 
 @[simp]
-theorem cauchyIndex_algebraMap_add [IsStrictOrderedRing K] (f : K⟮X⟯) (g : K[X]) (a b : K) :
+theorem cauchyIndex_toRatFunc_add [IsStrictOrderedRing K] (f : K⟮X⟯) (g : K[X]) (a b : K) :
     cauchyIndex (g.toRatFunc + f) a b = cauchyIndex f a b := by
-  rw [add_comm, cauchyIndex_add_algebraMap]
+  rw [add_comm, cauchyIndex_add_toRatFunc]
 
 /-- The Cauchy index of `q / p` only depends on `q` modulo `p`. -/
 theorem cauchyIndex_div_mod [IsStrictOrderedRing K] (p q : K[X]) (a b : K) :
@@ -325,7 +325,7 @@ theorem cauchyIndex_div_mod [IsStrictOrderedRing K] (p q : K[X]) (a b : K) :
       cauchyIndex ((q % p).toRatFunc / p.toRatFunc) a b := by
   rcases eq_or_ne p 0 with rfl | hp
   · simp
-  conv_rhs => rw [← cauchyIndex_add_algebraMap _ (q / p)]
+  conv_rhs => rw [← cauchyIndex_add_toRatFunc _ (q / p)]
   rw [div_add' _ _ _ (algebraMap_ne_zero hp), ← map_mul, ← map_add, EuclideanDomain.mod_add_div']
 
 /-- Scaling by a constant `c` scales the Cauchy index by `sign c`. -/
@@ -380,7 +380,7 @@ theorem cauchyIndex_congr_of_eval_denom_ne_zero {f : K⟮X⟯} {a₁ a₂ b₁ b
 
 /-- Dividing by a polynomial `g` of constant sign `s` on `(a, b)` multiplies the Cauchy index on
 `(a, b)` by `s`. -/
-theorem cauchyIndex_div_algebraMap [IsStrictOrderedRing K] {g : K[X]} {s : SignType} {a b : K}
+theorem cauchyIndex_div_toRatFunc [IsStrictOrderedRing K] {g : K[X]} {s : SignType} {a b : K}
     (f : K⟮X⟯) (hs : s ≠ 0) (hg : ∀ x ∈ Ioo a b, sign (g.eval x) = s) :
     cauchyIndex (f / g.toRatFunc) a b = s * cauchyIndex f a b := by
   rcases (Ioo a b).eq_empty_or_nonempty with he | ⟨y, hy⟩
@@ -397,7 +397,7 @@ theorem cauchyIndex_div_algebraMap [IsStrictOrderedRing K] {g : K[X]} {s : SignT
   rw [cauchyIndex_eq_sum hp hd, cauchyIndex_eq_sum hp (dvd_mul_right _ _), Finset.mul_sum]
   refine Finset.sum_congr rfl fun x hx => ?_
   rw [Finset.mem_filter] at hx
-  rw [jump_div_algebraMap (hgx hx.2), hg x hx.2]
+  rw [jump_div_toRatFunc (hgx hx.2), hg x hx.2]
 
 /-! ### The Cauchy index of a rational function and of its inverse -/
 
@@ -427,7 +427,7 @@ section Real
 
 /-- The Cauchy index of `1 / p` on `(a, b)` is half the change of sign of `p` between `a` and
 `b`. -/
-theorem two_mul_cauchyIndex_inv_algebraMap {p : ℝ[X]} {a b : ℝ} (hab : a ≤ b)
+theorem two_mul_cauchyIndex_inv_toRatFunc {p : ℝ[X]} {a b : ℝ} (hab : a ≤ b)
     (ha : p.eval a ≠ 0) (hb : p.eval b ≠ 0) :
     2 * cauchyIndex p.toRatFunc⁻¹ a b = sign (p.eval b) - sign (p.eval a) := by
   induction hn : p.natDegree using Nat.strong_induction_on generalizing p a b with
@@ -475,14 +475,14 @@ theorem two_mul_cauchyIndex_inv_algebraMap {p : ℝ[X]} {a b : ℝ} (hab : a ≤
       g.toRatFunc⁻¹ / ((X - C r) ^ m).toRatFunc := by
     unfold toRatFunc
     rw [map_mul, mul_inv, div_eq_mul_inv, mul_comm]
-  have hleft := cauchyIndex_div_algebraMap (a := a) (b := r) g.toRatFunc⁻¹
+  have hleft := cauchyIndex_div_toRatFunc (a := a) (b := r) g.toRatFunc⁻¹
     (s := if Odd m then -1 else 1) (by split_ifs <;> decide) fun x hx => hlt hx.2
-  have hright := cauchyIndex_div_algebraMap (a := r) (b := b) g.toRatFunc⁻¹
+  have hright := cauchyIndex_div_toRatFunc (a := r) (b := b) g.toRatFunc⁻¹
     one_ne_zero fun x hx => hgt hx.1
   -- at `r`, the jump is `sign (g.eval r)` if `m` is odd and `0` otherwise
   have hjump : jump ((X - C r) ^ m * g).toRatFunc⁻¹ r =
       if Odd m then (sign (g.eval r) : ℤ) else 0 := by
-    rw [jump_inv_algebraMap, rootMultiplicity_mul hp0, rootMultiplicity_X_sub_C_pow,
+    rw [jump_inv_toRatFunc, rootMultiplicity_mul hp0, rootMultiplicity_X_sub_C_pow,
       rootMultiplicity_eq_zero hgr, add_zero, signRight_mul, signRight_X_sub_C_pow,
       signRight_of_eval_ne_zero hgr, one_mul]
   have ihl := ih _ hdeg har.le hga hgr rfl
@@ -499,7 +499,7 @@ theorem two_mul_cauchyIndex_add_cauchyIndex_inv {f : ℝ⟮X⟯} {a b : ℝ} (ha
     2 * (cauchyIndex f a b + cauchyIndex f⁻¹ a b) =
       sign ((f.num * f.denom).eval b) - sign ((f.num * f.denom).eval a) := by
   rw [cauchyIndex_add_cauchyIndex_inv]
-  exact two_mul_cauchyIndex_inv_algebraMap hab (by simp [hna, hda]) (by simp [hnb, hdb])
+  exact two_mul_cauchyIndex_inv_toRatFunc hab (by simp [hna, hda]) (by simp [hnb, hdb])
 
 /-- The Cauchy indices of `q / p` and `p / q` on `(a, b)` add up to half the change of sign of
 `p * q` between `a` and `b`, for any polynomials `p` and `q` not vanishing at `a` and `b`. -/
@@ -510,7 +510,7 @@ theorem two_mul_cauchyIndex_div_add_cauchyIndex_div {p q : ℝ[X]} {a b : ℝ} (
       cauchyIndex (p.toRatFunc / q.toRatFunc) a b) =
       sign ((p * q).eval b) - sign ((p * q).eval a) := by
   rw [cauchyIndex_div_add_cauchyIndex_div]
-  exact two_mul_cauchyIndex_inv_algebraMap hab (by simp [hpa, hqa]) (by simp [hpb, hqb])
+  exact two_mul_cauchyIndex_inv_toRatFunc hab (by simp [hpa, hqa]) (by simp [hpb, hqb])
 
 end Real
 
