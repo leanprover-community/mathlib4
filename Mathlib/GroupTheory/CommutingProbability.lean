@@ -39,6 +39,8 @@ This file introduces the commuting probability of finite groups.
 ## TODO
 
 * Neumann's theorem.
+* The upper bound `commProb G ≤ (1 + 3 / Nat.card (commutator G)) / 4`, which implies both the
+  `5 / 8` bound and the `1 / 2` bound for groups with trivial center.
 -/
 
 @[expose] public section
