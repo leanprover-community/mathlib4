@@ -270,6 +270,8 @@ theorem iteratedFDeriv_comp (hg : ContDiffAt ğ•œ n g (f x)) (hf : ContDiffAt ğ
   exact iteratedFDerivWithin_comp hg.contDiffWithinAt hf.contDiffWithinAt
     .univ .univ (mapsTo_univ _ _) hi
 
+end comp
+
 /-!
 ### Smoothness of projections
 -/
