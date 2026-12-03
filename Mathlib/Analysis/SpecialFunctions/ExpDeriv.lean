@@ -83,6 +83,16 @@ namespace Complex
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra 𝕜 ℂ]
 
+/-- `Complex.exp` is analytic over any subfield `𝕜` of `ℂ`, e.g. over `ℝ`. -/
+@[fun_prop]
+theorem analyticOnNhd_exp {u : Set ℂ} : AnalyticOnNhd 𝕜 exp u :=
+  analyticOnNhd_cexp.restrictScalars
+
+/-- `Complex.exp` is analytic over any subfield `𝕜` of `ℂ`, e.g. over `ℝ`. -/
+@[fun_prop]
+theorem analyticAt_exp {z : ℂ} : AnalyticAt 𝕜 exp z :=
+  analyticAt_cexp.restrictScalars
+
 /-- The complex exponential is everywhere differentiable, with the derivative `exp x`. -/
 theorem hasDerivAt_exp (x : ℂ) : HasDerivAt exp (exp x) x := by
   rw [hasDerivAt_iff_isLittleO_nhds_zero]
