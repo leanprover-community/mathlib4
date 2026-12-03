@@ -114,9 +114,8 @@ lemma isLUB_ulift [Preorder α] [SupSet α] {s : Set (ULift α)} {a : ULift α} 
 universe u v in
 instance {α : Type v} [CompletePartialOrder α] : CompletePartialOrder (ULift.{u, v} α) where
   lubOfDirected s hs := by
-    rw [isLUB_ulift, down_sSup]
     have : up ⁻¹' s = down '' s := Equiv.ulift.image_eq_preimage_symm _ |>.symm
-    rw [this]
+    rw [isLUB_ulift, down_sSup, this]
     refine (hs.mono_comp fun _ _ => ULift.down_le.{v}.1).isLUB_sSup
 
 end ULift
