@@ -45,7 +45,6 @@ over `FreeGroup.Red.Step`.
 For the additive version we introduce the same relation under a different name so that we can
 distinguish the quotient types more easily.
 
-
 ## Tags
 
 free group, Newman's diamond lemma, Church-Rosser theorem
@@ -475,7 +474,7 @@ theorem quot_lift_mk (β : Type v) (f : List (α × Bool) → β)
     (H : ∀ L₁ L₂, Red.Step L₁ L₂ → f L₁ = f L₂) : Quot.lift f H (mk L) = f L :=
   rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 theorem quot_liftOn_mk (β : Type v) (f : List (α × Bool) → β)
     (H : ∀ L₁ L₂, Red.Step L₁ L₂ → f L₁ = f L₂) : Quot.liftOn (mk L) f H = f L :=
   rfl

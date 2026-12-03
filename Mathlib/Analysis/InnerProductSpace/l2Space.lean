@@ -82,7 +82,7 @@ We also define a *predicate* `IsHilbertSum 𝕜 G V`, where `V : Π i, G i →�
 
 * `exists_hilbertBasis`: A Hilbert space admits a Hilbert basis.
 
-## Keywords
+## Tags
 
 Hilbert space, Hilbert sum, l2, Hilbert basis, unitary equivalence, isometric isomorphism
 -/
@@ -101,7 +101,6 @@ variable {G : ι → Type*} [∀ i, NormedAddCommGroup (G i)] [∀ i, InnerProdu
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
 /-! ### Inner product space structure on `lp G 2` -/
-
 
 namespace lp
 
@@ -173,7 +172,6 @@ theorem inner_single_right [DecidableEq ι] (i : ι) (a : G i) (f : lp G 2) :
 end lp
 
 /-! ### Identification of a general Hilbert space `E` with a Hilbert sum -/
-
 
 namespace OrthogonalFamily
 
@@ -365,7 +363,6 @@ theorem Submodule.isHilbertSumOrthogonal (K : Submodule 𝕜 E) [hK : CompleteSp
 end IsHilbertSum
 
 /-! ### Hilbert bases -/
-
 
 section
 
@@ -575,6 +572,14 @@ theorem finite_spans_dense [DecidableEq E] (b : HilbertBasis ι 𝕜 E) :
     exact topologicalClosure_mono (span_mono <| Set.range_subset_iff.mpr fun i =>
       Set.mem_iUnion_of_mem {i} <| Finset.mem_coe.mpr <| Finset.mem_image_of_mem _ <|
       Finset.mem_singleton_self i))
+
+/-- In finite dimensions, the cardinality of a Hilbert basis is the dimension of the vector space.
+
+Note that because of junk value alignment the finite-dimensionality assumption is not present (the
+LHS and RHS are both `0` in infinite dimensions). -/
+protected theorem finrank_eq_natCard (b : HilbertBasis ι 𝕜 E) : Module.finrank 𝕜 E = Nat.card ι :=
+  b.orthonormal.linearIndependent.finrank_eq_natCard_of_dense <|
+    Submodule.dense_iff_topologicalClosure_eq_top.mpr b.dense_span
 
 variable [CompleteSpace E]
 
