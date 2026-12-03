@@ -5,6 +5,7 @@ Authors: David Ang
 -/
 module
 
+public import Mathlib.Algebra.Group.Submonoid.DistribMulAction
 public import Mathlib.Algebra.GroupWithZero.Action.Defs
 public import Mathlib.GroupTheory.GroupAction.Defs
 
@@ -37,7 +38,22 @@ lemma FixedPoints.mem_fixedPoints_of_mem_addSubmonoid {a : α} (ha : a ∈ addSu
     a ∈ MulAction.fixedPoints M α :=
   MulAction.mem_fixedPoints.mpr ((mem_addSubmonoid M α a).mp ha)
 
+variable {M α} in
+lemma FixedPoints.addSubmonoid_le_addSubmonoid_submonoid (S : Submonoid M) :
+    addSubmonoid M α ≤ addSubmonoid S α :=
+  fun a ha ↦ (mem_addSubmonoid S α a).mpr fun s ↦ (mem_addSubmonoid M α a).mp ha s
+
 end AddMonoid
+
+section Monoid
+variable [Monoid α] [MulDistribMulAction M α]
+
+variable {M α} in
+lemma FixedPoints.submonoid_le_submonoid_submonoid (S : Submonoid M) :
+    submonoid M α ≤ submonoid S α :=
+  fun a ha ↦ (mem_submonoid S α a).mpr fun s ↦ (mem_submonoid M α a).mp ha s
+
+end Monoid
 
 section AddGroup
 variable [AddGroup α] [DistribMulAction M α]
@@ -55,5 +71,10 @@ lemma FixedPoints.mem_addSubgroup (a : α) : a ∈ FixedPoints.addSubgroup M α 
 lemma FixedPoints.addSubgroup_toAddSubmonoid :
     (FixedPoints.addSubgroup M α).toAddSubmonoid = addSubmonoid M α :=
   rfl
+
+variable {M α} in
+lemma FixedPoints.addSubgroup_le_addSubgroup_submonoid (S : Submonoid M) :
+    addSubgroup M α ≤ addSubgroup S α :=
+  fun a ha ↦ (mem_addSubgroup S α a).mpr fun s ↦ (mem_addSubgroup M α a).mp ha s
 
 end AddGroup

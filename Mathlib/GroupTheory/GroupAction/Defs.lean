@@ -143,6 +143,11 @@ theorem mem_fixedPoints' {a : α} : a ∈ fixedPoints M α ↔ ∀ a', a' ∈ or
     hm ▸ h m,
     fun h _ => h _ (mem_orbit _ _)⟩
 
+@[to_additive]
+theorem fixedPoints_subset_fixedPoints_submonoid (S : Submonoid M) :
+    fixedPoints M α ⊆ fixedPoints S α :=
+  fun _ ha s ↦ ha s
+
 end FixedPoints
 
 section Stabilizers
