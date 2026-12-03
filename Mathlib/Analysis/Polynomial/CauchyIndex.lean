@@ -53,7 +53,7 @@ of a polynomial at the endpoints of the interval rely on the intermediate value 
 polynomials (`Polynomial.sign_eval_eq_of_forall_ne_zero`) and are stated over `ℝ`. We could also
 state them over a field with `ConditionallyCompleteLinearOrder`, `Field`, `TopologicalSpace`,
 `OrderTopology` and `IsStrictOrderedRing`, but any type satisfying these type classes is uniquely
-isomorphic to ℝ. These lemmas should generalise to real closed fields.
+isomorphic to `ℝ`. These lemmas should generalise to real closed fields.
 
 ## References
 
@@ -124,10 +124,8 @@ theorem jump_div [IsStrictOrderedRing K] (p q : K[X]) (x : K) :
 theorem jump_add_toRatFunc [IsStrictOrderedRing K] (f : K⟮X⟯) (g : K[X]) :
     jump (f + g.toRatFunc) = jump f := by
   ext x
-  have hd := f.denom_ne_zero
-  have hf : f + g.toRatFunc =
-      (f.num + g * f.denom).toRatFunc / f.denom.toRatFunc := by
-    simp [add_div, hd]
+  have hf : f + g.toRatFunc = (f.num + g * f.denom).toRatFunc / f.denom.toRatFunc := by
+    simp [add_div, f.denom_ne_zero]
   rw [hf, jump_div]
   conv_rhs => rw [← num_div_denom f, jump_div]
   by_cases hx : f.denom.eval x = 0
@@ -213,7 +211,7 @@ theorem jump_derivative_mul_div [IsStrictOrderedRing K] {p : K[X]} {x : K}
   · simp [Nat.sub_eq_zero_of_le ((rootMultiplicity_pos hq).mpr hq0), hq0]
   · simp [rootMultiplicity_eq_zero hq0, signRight_of_eval_ne_zero hq0]
 
-/-! ### The `jump` of the inverse of a polynomial -/
+/-! ### The `jump` of an inverse -/
 
 /-- The jump of `1 / p` at `x`: the sign of `p` to the right of `x` if `x` is a root of `p` of odd
 multiplicity, and `0` otherwise. -/
@@ -278,7 +276,7 @@ theorem cauchyIndex_zero : cauchyIndex (0 : K⟮X⟯) = 0 := by
   simpa using cauchyIndex_toRatFunc (0 : K[X])
 
 /-- The Cauchy index on an empty interval is zero. -/
-theorem cauchyIndex_of_le (f : K⟮X⟯) {a b : K} (h : b ≤ a) : cauchyIndex f a b = 0 := by
+theorem cauchyIndex_eq_zero_of_le (f : K⟮X⟯) {a b : K} (h : b ≤ a) : cauchyIndex f a b = 0 := by
   simp [cauchyIndex, Ioo_eq_empty_of_le h]
 
 /-- Adding a polynomial does not change the Cauchy index. -/
@@ -330,19 +328,19 @@ theorem cauchyIndex_eq_zero_of_forall_eval_denom_ne_zero {f : K⟮X⟯} {a b : K
 
 /-- The Cauchy index is additive on adjacent intervals, counting the jump at the common
 endpoint. -/
-theorem cauchyIndex_add_jump_add_cauchyIndex (f : K⟮X⟯) {a r b : K} (hIoo : r ∈ Ioo a b) :
+theorem cauchyIndex_add_jump_add_cauchyIndex (f : K⟮X⟯) {a r b : K} (hr : r ∈ Ioo a b) :
     cauchyIndex f a r + jump f r + cauchyIndex f r b = cauchyIndex f a b := by
-  have hr : jump f r = ∑ x ∈ f.denom.roots.toFinset with x = r, jump f x := by
+  have hjump : jump f r = ∑ x ∈ f.denom.roots.toFinset with x = r, jump f x := by
     rw [Finset.filter_eq']
     split_ifs with h
     · simp
     · exact jump_eq_zero_of_eval_denom_ne_zero fun h0 ↦ h (by simp [f.denom_ne_zero, h0])
-  simp only [cauchyIndex, hr, Finset.sum_filter, ← Finset.sum_add_distrib]
+  simp only [cauchyIndex, hjump, Finset.sum_filter, ← Finset.sum_add_distrib]
   refine (Finset.sum_congr rfl fun x _ ↦ ?_).symm
   rcases lt_trichotomy x r with h | rfl | h
-  · simp [h, h.ne, h.not_gt, h.trans hIoo.2]
-  · simp [hIoo]
-  · simp [h, h.ne', h.not_gt, hIoo.1.trans h]
+  · simp [h, h.ne, h.not_gt, h.trans hr.2]
+  · simp [hr]
+  · simp [h, h.ne', h.not_gt, hr.1.trans h]
 
 /-- Shrinking the interval does not change the Cauchy index, as long as no pole is lost. -/
 theorem cauchyIndex_congr_of_eval_denom_ne_zero {f : K⟮X⟯} {a₁ a₂ b₁ b₂ : K}
@@ -358,10 +356,14 @@ theorem cauchyIndex_congr_of_eval_denom_ne_zero {f : K⟮X⟯} {a₁ a₂ b₁ b
 /-- Dividing by a polynomial `g` of constant sign `s` on `(a, b)` multiplies the Cauchy index on
 `(a, b)` by `s`. -/
 theorem cauchyIndex_div_toRatFunc [IsStrictOrderedRing K] {g : K[X]} {s : SignType} {a b : K}
-    (f : K⟮X⟯) (hs : s ≠ 0) (hg : ∀ x ∈ Ioo a b, sign (g.eval x) = s) :
+    (f : K⟮X⟯) (hg : ∀ x ∈ Ioo a b, sign (g.eval x) = s) :
     cauchyIndex (f / g.toRatFunc) a b = s * cauchyIndex f a b := by
   rcases (Ioo a b).eq_empty_or_nonempty with he | ⟨y, hy⟩
   · simp [cauchyIndex, he]
+  rcases eq_or_ne s 0 with rfl | hs
+  · have : g = 0 := eq_zero_of_infinite_isRoot g <|
+      (Ioo_infinite (hy.1.trans hy.2)).mono fun x hx ↦ by simpa using hg x hx
+    simp [this]
   have hgx {x : K} (hx : x ∈ Ioo a b) : g.eval x ≠ 0 := sign_ne_zero.mp (hg x hx ▸ hs)
   have hp : f.denom * g ≠ 0 :=
     mul_ne_zero f.denom_ne_zero (by rintro rfl; exact hgx hy eval_zero)
@@ -399,6 +401,8 @@ theorem cauchyIndex_add_cauchyIndex_inv [IsStrictOrderedRing K] (f : K⟮X⟯) :
   have := cauchyIndex_div_add_cauchyIndex_div f.denom f.num
   rwa [num_div_denom, ← inv_div, num_div_denom, mul_comm] at this
 
+/-! ### Computing the Cauchy index from signs at the endpoints -/
+
 section Real
 
 /-- The Cauchy index of `1 / p` on `(a, b)` is half the change of sign of `p` between `a` and
@@ -411,7 +415,7 @@ theorem two_mul_cauchyIndex_inv_toRatFunc {p : ℝ[X]} {a b : ℝ} (hab : a ≤ 
   have hp0 : p ≠ 0 := by rintro rfl; simp at ha
   -- on an empty interval both sides vanish
   rcases hab.eq_or_lt with rfl | hab
-  · simp [cauchyIndex_of_le]
+  · simp [cauchyIndex_eq_zero_of_le]
   by_cases hroot : ∀ x ∈ Ioo a b, p.eval x ≠ 0
   · -- no root in `(a, b)`: no jump, and `p` keeps its sign
     have hIcc : ∀ x ∈ uIcc a b, ¬p.IsRoot x := by
@@ -450,10 +454,8 @@ theorem two_mul_cauchyIndex_inv_toRatFunc {p : ℝ[X]} {a b : ℝ} (hab : a ≤ 
   have hfg : ((X - C r) ^ m * g).toRatFunc⁻¹ =
       g.toRatFunc⁻¹ / ((X - C r) ^ m).toRatFunc := by
     simp [div_eq_mul_inv, mul_comm]
-  have hleft := cauchyIndex_div_toRatFunc (a := a) (b := r) g.toRatFunc⁻¹
-    (s := if Odd m then -1 else 1) (by split_ifs <;> decide) fun x hx ↦ hlt hx.2
-  have hright := cauchyIndex_div_toRatFunc (a := r) (b := b) g.toRatFunc⁻¹
-    one_ne_zero fun x hx ↦ hgt hx.1
+  have hleft := cauchyIndex_div_toRatFunc (a := a) (b := r) g.toRatFunc⁻¹ fun x hx ↦ hlt hx.2
+  have hright := cauchyIndex_div_toRatFunc (a := r) (b := b) g.toRatFunc⁻¹ fun x hx ↦ hgt hx.1
   -- at `r`, the jump is `sign (g.eval r)` if `m` is odd and `0` otherwise
   have hjump : jump ((X - C r) ^ m * g).toRatFunc⁻¹ r =
       if Odd m then (sign (g.eval r) : ℤ) else 0 := by
