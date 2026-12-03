@@ -194,8 +194,9 @@ theorem path_sum_mul_lt_four {k : ℕ} (f : Fin (k + 1) → ι) (hf : Injective 
 /-- **Step (4) of Humphreys.** A node carries fewer than four bonds in total. -/
 theorem sum_mul_lt_four_of_notMem {i : ι} {N : Finset ι} (hi : i ∉ N) :
     ∑ j ∈ N, M i j * M j i < 4 := by
-  simpa using hM.path_sum_mul_lt_four (k := 0) (fun _ ↦ i)
-    (fun a b _ ↦ Subsingleton.elim (α := Fin 1) a b) (fun i ↦ i.elim0) (N := N) (by simpa using hi)
+  obtain ⟨d, -, hd⟩ := hM.exists_posDef
+  simpa using hM.sum_mul_lt_four hd (S := {i}) (disjoint_singleton_left.mpr hi) (c := d i)
+    (by simp) (by simp [hM.diag])
 
 end IsFiniteCartan
 
