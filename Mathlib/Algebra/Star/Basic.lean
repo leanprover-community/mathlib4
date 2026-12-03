@@ -74,6 +74,7 @@ class InvolutiveStar (R : Type u) extends Star R where
 
 export InvolutiveStar (star_involutive)
 
+@[simp]
 theorem star_ite [Star R] (P : Prop) [Decidable P] (a b : R) :
     star (if P then a else b) = if P then star a else star b :=
   apply_ite star P a b

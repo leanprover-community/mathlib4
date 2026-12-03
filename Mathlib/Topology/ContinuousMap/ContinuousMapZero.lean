@@ -442,7 +442,7 @@ noncomputable def ofFun : (X → R) →⋆ₙₐ[R] C(X, R)₀ where
   map_zero' := by ext x; simp
   map_add' f g := by ext x; simp [update_apply, ite_add_ite]
   map_mul' f g := by ext x; simp +contextual [update_apply]
-  map_star' f := by ext; simp [update_apply, star_ite]
+  map_star' f := by ext; simp [update_apply]
 
 @[simp]
 lemma ofFun_apply (f : X → R) (x : X) :
