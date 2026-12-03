@@ -18,11 +18,12 @@ of curves.
 
 open Filter Set Topology NNReal
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {s : Set E} {x y y' : E}
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable {s : Set E} {x y : E} {γ : ℝ → E} {t₀ : ℝ}
 
 /-- If a curve `γ` is fully contained in a set `s` for all positive times and `γ t₀ = x`, then
 the derivative of `γ` at `t₀` is contained in the positive tangent cone. -/
-lemma HasDerivWithinAt.mem_posTangentConeAt {γ : ℝ → E} {t₀ : ℝ} (h_cont : ContinuousOn γ (Ici t₀))
+lemma HasDerivWithinAt.mem_posTangentConeAt (h_cont : ContinuousOn γ (Ici t₀))
     (h_diff : HasDerivWithinAt γ y (Ici t₀) t₀) (h₀ : γ t₀ = x) (hs : ∀ᶠ t in 𝓝[>] t₀, γ t ∈ s) :
     y ∈ posTangentConeAt s x := by
   apply mem_tangentConeAt_of_seq (𝓝[>] (t₀ : ℝ)) (fun t ↦ (t - t₀)⁻¹ |>.toNNReal) (γ · - γ t₀)
@@ -39,7 +40,7 @@ lemma HasDerivWithinAt.mem_posTangentConeAt {γ : ℝ → E} {t₀ : ℝ} (h_con
 
 /-- If a curve `γ` is fully contained in a set `s` for all positive times and `γ t₀ = x`, then
 the derivative of `γ` at `t₀` is contained in the positive tangent cone. -/
-lemma HasDerivAt.mem_posTangentConeAt {γ : ℝ → E} {t₀ : ℝ} (hc : Continuous γ)
-    (hd : HasDerivAt γ y t₀) (h0 : γ t₀ = x) (hs : ∀ᶠ t in 𝓝[>] t₀, γ t ∈ s) :
+lemma HasDerivAt.mem_posTangentConeAt (hc : Continuous γ) (hd : HasDerivAt γ y t₀) (h0 : γ t₀ = x)
+    (hs : ∀ᶠ t in 𝓝[>] t₀, γ t ∈ s) :
     y ∈ posTangentConeAt s x :=
   hd.hasDerivWithinAt.mem_posTangentConeAt hc.continuousOn h0 hs
