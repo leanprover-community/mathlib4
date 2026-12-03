@@ -13,6 +13,8 @@ set_option doc.verso true
 
 In this file we provide a characterization of the positive tangent cone in terms of the derivative
 of curves.
+
+TODO: Hannah Scholz is working on the converse.
 -/
 
 @[expose] public section
