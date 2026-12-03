@@ -323,10 +323,13 @@ instance (K : Compacts α) : IsCodirectedOrder K.openNhds where
   directed U1 U2 := ⟨⟨U1.val ⊓ U2.val, Set.subset_inter U1.property U2.property⟩,
   ⟨Subtype.mk_le_mk.2 inf_le_left, Subtype.mk_le_mk.2 inf_le_right⟩⟩
 
-instance (K : Compacts α) : Top K.openNhds := ⟨⊤, Set.subset_univ _⟩
--- in particular `K.openNhds` is not empty and thus the induced category is cofiltered
+instance (K : Compacts α) : OrderTop K.openNhds where
+  top := ⟨⊤, Set.subset_univ _⟩
+  le_top _ := Subtype.mk_le_mk.2 le_top
 
-instance : Bot (⊥ : Compacts α).openNhds := ⟨⊥, fun _ h ↦ h⟩
+instance : OrderBot (⊥ : Compacts α).openNhds where
+  bot := ⟨⊥, fun _ h ↦ h⟩
+  bot_le _ := Subtype.mk_le_mk.2 bot_le
 
 /-- The opens neighbourhood of a compact subset that are relatively compact -/
 def openRcNhds (K : Compacts α) : Set (Opens α) :=
@@ -386,8 +389,9 @@ instance (U : Opens α) : IsDirectedOrder U.compactsInside where
   directed K1 K2 := ⟨⟨K1.val ⊔ K2.val,Set.union_subset K1.property K2.property⟩,
     ⟨Subtype.mk_le_mk.2 le_sup_left, Subtype.mk_le_mk.2  le_sup_right⟩⟩
 
-instance (U : Opens α) : Bot U.compactsInside := ⟨⊥, Set.empty_subset _⟩
--- in particular `K.openNhds` is not empty and thus the induced category is cofiltered
+instance (U : Opens α) : OrderBot U.compactsInside where
+  bot := ⟨⊥, Set.empty_subset _⟩
+  bot_le _ := Subtype.mk_le_mk.2 bot_le
 
 /-- For `K` a compact subset inside an open subset `U`, `U` has a structure of open neighbourhood
 of `K` -/
