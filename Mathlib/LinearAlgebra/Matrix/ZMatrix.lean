@@ -22,11 +22,20 @@ are examples of Z-matrices.
 
 namespace Matrix
 
+variable {ι R : Type*} [Fintype ι] [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+  {A : Matrix ι ι R}
+
+public lemma mul_mulVec_le (hA : ∀ i j, i ≠ j → A i j ≤ 0) {v : ι → R} (hv : ∀ i, v i ≤ 0) (i : ι) :
+    v i * (A *ᵥ v) i ≤ A i i * v i ^ 2 := by
+  classical
+  rw [mulVec, dotProduct, Finset.mul_sum, ← Finset.add_sum_erase _ _ (Finset.mem_univ i)]
+  refine (add_le_of_nonpos_right (Finset.sum_nonpos fun k hk ↦ ?_)).trans_eq (by ring)
+  nlinarith [hA i k (Finset.ne_of_mem_erase hk).symm, mul_nonneg_of_nonpos_of_nonpos (hv i) (hv k)]
+
 open Module.End
 
-variable {ι R : Type*} [Fintype ι] [DecidableEq ι]
-  [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [StarRing R] [TrivialStar R]
-  (A : Matrix ι ι R) (d : ι → R) (hA : (diagonal d * A).PosDef) (hD : ∀ i, 0 < d i)
+variable [DecidableEq ι] [StarRing R] [TrivialStar R]
+  (d : ι → R) (hA : (diagonal d * A).PosDef) (hD : ∀ i, 0 < d i)
 
 include hA hD
 
@@ -62,7 +71,7 @@ public lemma lt_two_mul_of_mul_diagonal_posDef_of_for_le_of_hasEigen
   have hq₁ : Q ≤ q := by
     rw [Q_def, q_def, ← mulVec_mulVec, dotProduct_mulVec, dotProduct, Finset.mul_sum]
     refine Finset.sum_le_sum fun i _ ↦ ?_
-    have h₀ : 0 ≤ ρ - μ := by grind [diag_pos_of_mul_diagonal_posDef A d hA hD hρ.nonempty.some]
+    have h₀ : 0 ≤ ρ - μ := by grind [diag_pos_of_mul_diagonal_posDef d hA hD hρ.nonempty.some]
     have h₁ : μ ≤ ρ - μ := by grind
     have h₂ : 0 ≤ d i := (hD i).le
     have h₃ : (ρ - μ) * |v i| ≤ (N *ᵥ |v|) i := by
