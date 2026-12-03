@@ -158,6 +158,19 @@ theorem IsLocalExtrOn.not_nhds_le_map [TopologicalSpace β] (hf : IsLocalExtrOn 
     [NeBot (𝓝[<] f a)] [NeBot (𝓝[>] f a)] : ¬𝓝 (f a) ≤ map f (𝓝[s] a) :=
   hf.elim (fun h => h.not_nhds_le_map) fun h => h.not_nhds_le_map
 
+/-- An open map cannot have a local minimum on a set at an interior point. -/
+@[to_dual /-- An open map cannot have a local maximum on a set at an interior point. -/]
+theorem IsLocalMinOn.notMem_interior_of_isOpenMap [TopologicalSpace β] (h : IsLocalMinOn f s a)
+    (hf : IsOpenMap f) [NeBot (𝓝[<] f a)] : a ∉ interior s := fun hi ↦
+  h.not_nhds_le_map <|
+    (nhdsWithin_eq_nhds.mpr (mem_interior_iff_mem_nhds.mp hi)).symm ▸ hf.nhds_le a
+
+/-- An open map cannot have a local extremum on a set at an interior point. -/
+theorem IsLocalExtrOn.notMem_interior_of_isOpenMap [TopologicalSpace β]
+    (h : IsLocalExtrOn f s a) (hf : IsOpenMap f) [NeBot (𝓝[<] f a)] [NeBot (𝓝[>] f a)] :
+    a ∉ interior s :=
+  h.elim (·.notMem_interior_of_isOpenMap hf) (·.notMem_interior_of_isOpenMap hf)
+
 /-! ### Constant -/
 
 @[to_dual]
