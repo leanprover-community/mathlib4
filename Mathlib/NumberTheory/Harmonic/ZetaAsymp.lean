@@ -8,6 +8,7 @@ module
 public import Mathlib.NumberTheory.Harmonic.GammaDeriv
 public import Mathlib.NumberTheory.LSeries.Dirichlet
 
+import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.Calculus.Deriv.Star
 import Mathlib.Analysis.Normed.Module.Connected
 
@@ -67,9 +68,6 @@ noncomputable def termSum (s : ℝ) (N : ℕ) : ℝ := ∑ n ∈ Finset.range N,
 
 /-- Topological sum of `term`s. -/
 noncomputable def termTSum (s : ℝ) : ℝ := ∑' n, term (n + 1) s
-
-@[deprecated (since := "2026-05-27")] alias term_sum := termSum
-@[deprecated (since := "2026-05-27")] alias term_tsum := termTSum
 
 lemma term_nonneg (n : ℕ) (s : ℝ) : 0 ≤ term n s := by
   rw [term, intervalIntegral.integral_of_le (by simp)]
@@ -139,8 +137,6 @@ lemma termSum_one (N : ℕ) : termSum 1 N = log (N + 1) - harmonic (N + 1) + 1 :
       term_one (by positivity : 0 < N + 1)]
     push_cast
     ring_nf
-
-@[deprecated (since := "2026-05-27")] alias term_sum_one := termSum_one
 
 /-- The topological sum of `ZetaAsymptotics.term (n + 1) 1` over all `n : ℕ` is `1 - γ`. This is
 proved by directly evaluating the sum of the first `N` terms and using the limit definition of `γ`.
@@ -216,8 +212,6 @@ lemma termSum_of_lt (N : ℕ) {s : ℝ} (hs : 1 < s) :
       congr 1
       ring_nf
 
-@[deprecated (since := "2026-05-27")] alias term_sum_of_lt := termSum_of_lt
-
 /-- For `1 < s`, the topological sum of `ZetaAsymptotics.term (n + 1) s` over all `n : ℕ` is
 `1 / (s - 1) - ζ s / s`.
 -/
@@ -252,8 +246,6 @@ lemma termTSum_of_lt {s : ℝ} (hs : 1 < s) :
           rw [rpow_sub_one, ← div_mul, div_one, mul_comm, one_div, inv_rpow, ← div_eq_mul_inv]
           · norm_cast
           all_goals positivity
-
-@[deprecated (since := "2026-05-27")] alias term_tsum_of_lt := termTSum_of_lt
 
 /-- Reformulation of `ZetaAsymptotics.termTSum_of_lt` which is useful for some computations
 below. -/
@@ -311,8 +303,6 @@ lemma continuousOn_termTSum : ContinuousOn termTSum (Ici 1) := by
   · rw [intervalIntegral.integral_of_le (by linarith)]
     refine setIntegral_nonneg measurableSet_Ioc (fun x hx ↦ div_nonneg ?_ (rpow_nonneg ?_ _))
     all_goals linarith [hx.1]
-
-@[deprecated (since := "2026-05-27")] alias continuousOn_term_tsum := continuousOn_termTSum
 
 /-- First version of the limit formula, with a limit over real numbers tending to 1 from above. -/
 lemma tendsto_riemannZeta_sub_one_div_nhds_right :
