@@ -45,7 +45,6 @@ private lemma not_isFiniteCartan_addLeaf_E_two {n : ℕ} {u : Fin n} {a b : ℤ}
     (hab : (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ))) :
     ¬ (addLeaf (E n) u a b).IsFiniteCartan := fun h ↦ by
   have := h.path_bonds_lt_four ![Fin.castSucc ⟨2, by lia⟩, Fin.castSucc ⟨3, by lia⟩]
-    (injective_pair_iff_ne.mpr (by simp [Fin.ext_iff]))
     (by simp [-Fin.castSucc_mk, E])
     [(0, Fin.castSucc ⟨0, by lia⟩), (0, Fin.last n), (1, Fin.castSucc ⟨1, by lia⟩),
       (1, Fin.castSucc ⟨4, by lia⟩)]
@@ -61,7 +60,6 @@ private lemma not_isFiniteCartan_addLeaf_E_long_arm {n : ℕ} {u : Fin n} {a b :
     (hab : (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ))) :
     ¬ (addLeaf (E n) u a b).IsFiniteCartan := fun h ↦ by
   have := h.path_bonds_lt_four (k := u - 3) (fun t ↦ Fin.castSucc ⟨3 + t, by lia⟩)
-    (fun s t hst ↦ by simpa [Fin.ext_iff] using hst)
     (fun t ↦ by simp [-Fin.castSucc_mk, E, Fin.ext_iff]; lia)
     [(0, Fin.castSucc ⟨1, by lia⟩), (0, Fin.castSucc ⟨2, by lia⟩),
       (Fin.last _, Fin.castSucc ⟨u + 1, by lia⟩), (Fin.last _, Fin.last n)]
@@ -78,7 +76,6 @@ private lemma not_isFiniteCartan_addLeaf_E_zero_of_two_le_mul {n : ℕ} {u : Fin
     ¬ (addLeaf (E n) u a b).IsFiniteCartan := fun h ↦ by
   have := h.path_bonds_lt_four
     ![Fin.castSucc ⟨0, by lia⟩, Fin.castSucc ⟨2, by lia⟩, Fin.castSucc ⟨3, by lia⟩]
-    (fun i j hij ↦ by fin_cases i <;> fin_cases j <;> simp_all [Fin.ext_iff])
     (by simp [Fin.forall_fin_two, -Fin.castSucc_mk, E])
     [(0, Fin.last n), (2, Fin.castSucc ⟨1, by lia⟩), (2, Fin.castSucc ⟨4, by lia⟩)]
     (by simp [Fin.ext_iff, List.nodup_cons]; lia)
@@ -91,7 +88,6 @@ private lemma not_isFiniteCartan_addLeaf_E_one_of_two_le_mul {n : ℕ} {u : Fin 
     (hn : 6 ≤ n) (hu : u.val = 1) (hm : 2 ≤ a * b) :
     ¬ (addLeaf (E n) u a b).IsFiniteCartan := fun h ↦ by
   have := h.path_bonds_lt_four ![Fin.castSucc ⟨1, by lia⟩, Fin.castSucc ⟨3, by lia⟩]
-    (injective_pair_iff_ne.mpr (by simp [Fin.ext_iff]))
     (by simp [-Fin.castSucc_mk, E])
     [(0, Fin.last n), (1, Fin.castSucc ⟨2, by lia⟩), (1, Fin.castSucc ⟨4, by lia⟩)]
     (by simp [Fin.ext_iff, List.nodup_cons]; lia)
@@ -105,7 +101,6 @@ private lemma not_isFiniteCartan_addLeaf_E_last_of_two_le_mul {n : ℕ} {u : Fin
     (hn : 6 ≤ n) (hu : u.val + 1 = n) (hm : 2 ≤ a * b) :
     ¬ (addLeaf (E n) u a b).IsFiniteCartan := fun h ↦ by
   have := h.path_bonds_lt_four (k := u - 3) (fun t ↦ Fin.castSucc ⟨3 + t, by lia⟩)
-    (fun s t hst ↦ by simpa [Fin.ext_iff] using hst)
     (fun t ↦ by simp [-Fin.castSucc_mk, E, Fin.ext_iff]; lia)
     [(0, Fin.castSucc ⟨1, by lia⟩), (0, Fin.castSucc ⟨2, by lia⟩), (Fin.last _, Fin.last n)]
     (by simp [Fin.ext_iff, List.nodup_cons]; lia)
