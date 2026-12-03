@@ -55,8 +55,8 @@ def Transcendental (x : A) : Prop :=
 variable {R}
 
 @[simp]
-theorem not_isAlgebraic_iff {x : A} : ¬ IsAlgebraic R x ↔ Transcendental R x := by
-  rfl
+theorem not_isAlgebraic_iff {x : A} : ¬ IsAlgebraic R x ↔ Transcendental R x :=
+  .rfl
 
 @[simp]
 theorem not_transcendental_iff {x : A} : ¬ Transcendental R x ↔ IsAlgebraic R x := by
