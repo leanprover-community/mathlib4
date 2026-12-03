@@ -40,9 +40,12 @@ directory.
 -/
 def rootModules : Array (Name × FilePath) := #[(`Mathlib, "Mathlib.lean")]
 
-/-- Determine if the package `mod` is part of the mathlib cache.
-
-TODO: write a better predicate. -/
+/--
+Whether the module `mod` belongs to a package whose build outputs the cache stores: Mathlib's
+libraries, Mathlib's dependencies, and packages that PRs add for testing. Hashing follows imports
+only into these packages. A new dependency of Mathlib should be in this list, otherwise its modules
+build locally.
+-/
 def isPartOfMathlibCache (mod : Name) : Bool := #[
   `Mathlib,
   `Batteries,
@@ -84,6 +87,11 @@ Every Mathlib module depends on these files, not only the modules that read them
 gives the cache key the same dependencies, so the `.trace` file in each cached module agrees with
 the trace that Lake computes. These files change rarely, so a full rebuild after a change costs
 little.
+
+TODO: when Lake supports `needs` for single modules, map each `embedded` file to the modules that
+read it. Then use the mapping in both `lakefile.lean` and the hashes of those modules, in place of
+the root hash. The two must change together, so that the `.trace` files in the cache agree with
+Lake.
 -/
 def externalInputsFile : FilePath := "external-inputs.json"
 
