@@ -11,6 +11,11 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 # Domains and ranges of the complex Lambert W function
 
 This file defines the domains and ranges of the complex Lambert W function on each branch.
+
+## References
+
+* [R. M. Corless, G. H. Gonnet, D. E. G. Hare, D. J. Jeffrey and D. E. Knuth, *On the Lambert W
+  function*][corless1996]
 -/
 
 noncomputable section
@@ -151,8 +156,7 @@ theorem eq_of_mem_range_of_mem_range {i j : ℤ}
     have := toIocDiv_eq_iff two_pi_pos (a := -π) (b := w.arg + w.im) (n := j) |>.mpr
     grind
 
-/-- See also `Complex.LambertW.index`, `Complex.eq_lambertW_index_of_eq_mul_exp` and
-`Complex.eq_index_of_mem_lambertW`. -/
+-- TODO : refer to `Complex.LambertW.index`
 public theorem existsUnique_mem_range_of_ne_neg_one (hw : w ≠ -1) :
     ∃! k : ℤ, w ∈ range k := by
   obtain ⟨k, hk⟩ : ∃ k, w ∈ range k := mem_iUnion.mp <| eq_univ_iff_forall.mp iUnion_range w
