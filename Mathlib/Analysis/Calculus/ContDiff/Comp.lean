@@ -698,7 +698,7 @@ theorem ContDiffWithinAt.iteratedFDerivWithin_right {i : ℕ} (hf : ContDiffWith
     ContDiffWithinAt 𝕜 m (iteratedFDerivWithin 𝕜 i f s) s x₀ := by
   induction i generalizing m with
   | zero =>
-    simp only [CharP.cast_eq_zero, add_zero] at hmn
+    simp only [Nat.cast_zero, add_zero] at hmn
     exact (hf.of_le hmn).continuousLinearMap_comp
       ((continuousMultilinearCurryFin0 𝕜 E F).symm : _ →L[𝕜] E [×0]→L[𝕜] F)
   | succ i hi =>
@@ -840,11 +840,6 @@ theorem ContDiffWithinAt.continuousWithinAt_fderivWithin
 theorem ContDiffAt.continuousAt_fderiv (hf : ContDiffAt 𝕜 n f x) (hn : n ≠ 0) :
     ContinuousAt (fderiv 𝕜 f) x :=
   hf.fderiv_right (m := 0) (by simpa [ENat.one_le_iff_ne_zero_withTop]) |>.continuousAt
-
-theorem ContDiffWithinAt.continuousWithinAt_iteratedFDerivWithin {k : ℕ}
-    (hf : ContDiffWithinAt 𝕜 n f s x) (hs : UniqueDiffNear 𝕜 s x) (hk : k ≤ n) :
-    ContinuousWithinAt (iteratedFDerivWithin 𝕜 k f s) s x :=
-  hf.iteratedFDerivWithin_right (m := 0) hs (by simpa) |>.continuousWithinAt
 
 theorem ContinuousOn.continuousOn_iteratedFDerivWithin {k : ℕ}
     (hf : ContDiffOn 𝕜 n f s) (hs : UniqueDiffOn 𝕜 s) (hk : k ≤ n) :

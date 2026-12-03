@@ -73,6 +73,12 @@ theorem UniqueDiffNear.eventually (h : UniqueDiffNear 𝕜 s x) :
     ∀ᶠ y in 𝓝[s] x, UniqueDiffNear 𝕜 s y :=
   h.eventually_insert'.filter_mono <| by gcongr; apply subset_insert
 
+protected theorem UniqueDiffNear.insert (h : UniqueDiffNear 𝕜 s x) :
+    UniqueDiffNear 𝕜 (insert x s) x where
+  eventually_insert := by
+    rw [insert_idem]
+    exact h.eventually_insert.mono fun y hy ↦ hy.mono (subset_insert _ _)
+
 variable [ContinuousAdd E]
 
 theorem UniqueDiffNear.exists_uniqueDiffOn_subset (h : UniqueDiffNear 𝕜 s x) (ht : t ∈ 𝓝[s] x) :
