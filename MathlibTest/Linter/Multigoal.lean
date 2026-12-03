@@ -132,6 +132,12 @@ example (p : Bool) (f : False) {h : 0 = 0} : 0 = 0 ∧ 0 = 1 := by
   assumption'
   all_goals cases f
 
+-- `any_goals`/`all_goals` can act on multiple goals
+example : 1 = 1 ∧ True ∧ True := by
+  constructor
+  any_goals rfl
+  all_goals trivial
+
 -- `·` is ignored.
 example : True ∧ True := by
   constructor
