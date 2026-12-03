@@ -58,6 +58,8 @@ more complicated than necessary. See for example the proof of
 We then specialize these lemmas to various use cases involving intervals, which are frequent
 in analysis. In particular,
 
+- `MeasureTheory.hasDerivWithinAt_integral_Ioi` and `MeasureTheory.hasDerivAt_integral_Ioi`
+  give versions of FTC-1 for an integral over `(x, +∞)` as a function of its lower limit.
 - `MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto` is a version of FTC-2 on the interval
   `(a, +∞)`, giving the formula `∫ x in (a, +∞), g' x = l - g a` if `g'` is integrable and
   `g` tends to `l` at `+∞`.
@@ -76,6 +78,8 @@ the corresponding versions of integration by parts.
 -/
 
 public section
+
+set_option linter.style.longFile 1700
 
 open MeasureTheory Filter Set TopologicalSpace Topology
 open scoped ENNReal NNReal
@@ -736,6 +740,33 @@ section IoiFTC
 variable {E : Type*} {f f' : ℝ → E} {g g' : ℝ → ℝ} {a l : ℝ} {m : E} [NormedAddCommGroup E]
   [NormedSpace ℝ E]
 
+/-- The integral over `(x, +∞)` as a function of its lower limit has right derivative `-f x`
+when `f` is integrable on `(x, +∞)` and right-continuous at `x`. -/
+theorem hasDerivWithinAt_integral_Ioi [CompleteSpace E] {x : ℝ} (hf : IntegrableOn f (Ioi x))
+    (hcont : ContinuousWithinAt f (Ici x) x) :
+    HasDerivWithinAt (fun y ↦ ∫ t in Ioi y, f t) (-f x) (Ici x) x := by
+  have hm := AEStronglyMeasurable.stronglyMeasurableAtFilter_of_mem hf.aestronglyMeasurable
+    (self_mem_nhdsWithin (s := Ioi x) (a := x))
+  refine ((intervalIntegral.integral_hasDerivWithinAt_left (b := x)
+    IntervalIntegrable.refl hm (hcont.mono Ioi_subset_Ici_self)).add_const
+      (∫ t in Ioi x, f t)).congr_of_mem ?_ self_mem_Ici
+  intro y hy
+  exact eq_add_of_sub_eq
+    (intervalIntegral.integral_Ioi_sub_Ioi' (hf.mono_set (Ioi_subset_Ioi hy)) hf)
+
+/-- The integral over `(x, +∞)` as a function of its lower limit has derivative `-f x`
+when `f` is continuous at `x` and integrable on `(a, +∞)` for some `a < x`. -/
+theorem hasDerivAt_integral_Ioi [CompleteSpace E] {x : ℝ} (hax : a < x)
+    (hf : IntegrableOn f (Ioi a)) (hcont : ContinuousAt f x) :
+    HasDerivAt (fun y ↦ ∫ t in Ioi y, f t) (-f x) x := by
+  have hm := AEStronglyMeasurable.stronglyMeasurableAtFilter_of_mem hf.aestronglyMeasurable
+    (Ioi_mem_nhds hax)
+  refine ((intervalIntegral.integral_hasDerivAt_left (b := x) IntervalIntegrable.refl
+    hm hcont).add_const (∫ t in Ioi x, f t)).congr_of_eventuallyEq ?_
+  filter_upwards [Ioi_mem_nhds hax] with y hy
+  exact eq_add_of_sub_eq (intervalIntegral.integral_Ioi_sub_Ioi'
+    (hf.mono_set (Ioi_subset_Ioi hy.le)) (hf.mono_set (Ioi_subset_Ioi hax.le)))
+
 /-- If the derivative of a function defined on the real line is integrable close to `+∞`, then
 the function has a limit at `+∞`. -/
 theorem tendsto_limUnder_of_hasDerivAt_of_integrableOn_Ioi [CompleteSpace E]
@@ -955,6 +986,32 @@ section IicFTC
 
 variable {E : Type*} {f f' : ℝ → E} {a : ℝ} {m : E} [NormedAddCommGroup E]
   [NormedSpace ℝ E]
+
+/-- The integral over `(-∞, x]` as a function of its upper limit has left derivative `f x`
+when `f` is integrable on `(-∞, x]` and left-continuous at `x`. -/
+theorem hasDerivWithinAt_integral_Iic [CompleteSpace E] {x : ℝ} (hf : IntegrableOn f (Iic x))
+    (hcont : ContinuousWithinAt f (Iic x) x) :
+    HasDerivWithinAt (fun y ↦ ∫ t in Iic y, f t) (f x) (Iic x) x := by
+  have hm := AEStronglyMeasurable.stronglyMeasurableAtFilter_of_mem hf.aestronglyMeasurable
+    (self_mem_nhdsWithin (s := Iic x) (a := x))
+  refine ((intervalIntegral.integral_hasDerivWithinAt_right (a := x)
+    IntervalIntegrable.refl hm hcont).add_const (∫ t in Iic x, f t)).congr_of_mem ?_ self_mem_Iic
+  intro y hy
+  exact eq_add_of_sub_eq
+    (intervalIntegral.integral_Iic_sub_Iic hf (hf.mono_set (Iic_subset_Iic.mpr hy)))
+
+/-- The integral over `(-∞, x]` as a function of its upper limit has derivative `f x`
+when `f` is continuous at `x` and integrable on `(-∞, a]` for some `x < a`. -/
+theorem hasDerivAt_integral_Iic [CompleteSpace E] {x : ℝ} (hxa : x < a)
+    (hf : IntegrableOn f (Iic a)) (hcont : ContinuousAt f x) :
+    HasDerivAt (fun y ↦ ∫ t in Iic y, f t) (f x) x := by
+  have hm := AEStronglyMeasurable.stronglyMeasurableAtFilter_of_mem hf.aestronglyMeasurable
+    (Iic_mem_nhds hxa)
+  refine ((intervalIntegral.integral_hasDerivAt_right (a := x) IntervalIntegrable.refl
+    hm hcont).add_const (∫ t in Iic x, f t)).congr_of_eventuallyEq ?_
+  filter_upwards [Iic_mem_nhds hxa] with y hy
+  exact eq_add_of_sub_eq (intervalIntegral.integral_Iic_sub_Iic
+    (hf.mono_set (Iic_subset_Iic.mpr hxa.le)) (hf.mono_set (Iic_subset_Iic.mpr hy)))
 
 /-- If the derivative of a function defined on the real line is integrable close to `-∞`, then
 the function has a limit at `-∞`. -/
