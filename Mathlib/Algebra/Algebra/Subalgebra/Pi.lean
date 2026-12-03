@@ -52,3 +52,5 @@ protected theorem center_pi : center R (Π i, S i) = pi .univ fun i ↦ center R
   SetLike.coe_injective Set.center_pi
 
 end Subalgebra
+
+-- ci-dev test: this comment makes the modules that import this file build again.
