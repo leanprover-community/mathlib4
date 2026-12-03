@@ -125,7 +125,7 @@ theorem cos_mem {x : ℝ} {I : Interval Dyadic} (hx : x ∈ I) (prec : ℕ) :
     obtain ⟨h0a, hay, hyb, hb1⟩ : 0 ≤ (a >>> k).toReal ∧ (a >>> k).toReal ≤ |x| / 2 ^ k ∧
         |x| / 2 ^ k ≤ (b >>> k).toReal ∧ (b >>> k).toReal ≤ 1 := by
       obtain ⟨hax, hxb⟩ := (mem_mk_coe |x| a b).mp (hJ ▸ abs_mem hx)
-      have ha : 0 ≤ a.toReal := by simpa [Dyadic.toReal, WithBot.some_eq_coe] using
+      have ha : 0 ≤ a.toReal := by simpa [Dyadic.toReal, WithBot.optionSome_eq_some] using
         (Interval.abs_lb_nonneg _).trans_eq (congrArg Interval.lb hJ)
       have hb : b.toReal ≤ 2 ^ k := by
         rw [Dyadic.toReal]

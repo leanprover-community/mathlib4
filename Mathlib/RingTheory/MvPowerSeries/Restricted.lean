@@ -20,11 +20,11 @@ Tate algebras when `c` = 1).
 
 Specifically we define the predicate:
 * `IsRestricted` : a multivariate power series over a normed ring `R` is restricted for a
-tuple `c` if `‖coeff t f‖ * ∏ i ∈ t.support, c i ^ t i → 0` under the cofinite filter.
+  tuple `c` if `‖coeff t f‖ * ∏ i ∈ t.support, c i ^ t i → 0` under the cofinite filter.
 
 And then promote it to a type:
 * `Restricted`: the set of restricted multivariate power series over a normed ring `R` for a tuple
-`c`.
+  `c`.
 
 When `R` is an ultrametric (non-archimedean) normed ring we have the following key properties:
 * `MvPowerSeries.instRingRestricted`: `Restricted R c` is a ring
