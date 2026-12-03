@@ -44,11 +44,6 @@ namespace Matrix
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-omit [DecidableEq ι] in
-private lemma dotProduct_mulVec_self_eq_sum (A : Matrix ι ι ℤ) (x : ι → ℤ) :
-    x ⬝ᵥ (A *ᵥ x) = ∑ i, ∑ j, x i * A i j * x j := by
-  simp [dotProduct, mulVec, mul_sum, mul_assoc]
-
 namespace IsFiniteCartan
 
 variable {M : Matrix ι ι ℤ} (hM : M.IsFiniteCartan)
@@ -82,7 +77,7 @@ theorem sum_mul_lt_four {d : ι → ℤ} (hd : (diagonal d * M).PosDef) {S N : F
     refine fun h ↦ absurd (congrFun h s) ?_
     simp [u, w, hs, disjoint_left.mp hSN hs]
   have hpos := hd.dotProduct_mulVec_pos hx
-  rw [star_trivial, dotProduct_mulVec_self_eq_sum] at hpos
+  rw [star_trivial, dot_mulVec_eq_sum_sum, sum_comm] at hpos
   have huu : ∑ i, ∑ j, u i * B i j * u j = 4 * c * ∑ s ∈ S, ∑ t ∈ S, M s t := by
     simp only [u, ite_mul, mul_ite, zero_mul, mul_zero, sum_ite_mem, univ_inter, sum_ite_irrel,
       sum_const_zero, hB, mul_sum]
