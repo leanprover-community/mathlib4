@@ -686,10 +686,11 @@ off its range. -/
 theorem map {β : Type*} {ι : α → β} (hι : ι.Injective) {g : Perm β}
     (hg : ∀ z, g (ι z) = ι (f z)) (hfix : ∀ z ∉ Set.range ι, g z = z)
     (h : f.IsSwapOf x y) : g.IsSwapOf (ι x) (ι y) := by
-  refine ⟨hι.ne h.ne, by rw [hg, h.apply_left], by rw [hg, h.apply_right],
-    fun {z} hzx hzy => by_cases (fun hz => ?_) (hfix z)⟩
-  obtain ⟨w, rfl⟩ := hz
-  exact (hg w).trans (congrArg ι (h.apply_of_ne_of_ne ((congrArg ι).mt hzx) ((congrArg ι).mt hzy)))
+  refine ⟨hι.ne h.ne, by rw [hg, h.apply_left], by rw [hg, h.apply_right], fun {z} hzx hzy => ?_⟩
+  by_cases hz : z ∈ Set.range ι
+  · obtain ⟨w, rfl⟩ := hz
+    rw [hg, h.apply_of_ne_of_ne (ne_of_apply_ne ι hzx) (ne_of_apply_ne ι hzy)]
+  · exact hfix z hz
 
 theorem map_of_bijective {β : Type*} {ι : α → β} (hι : ι.Bijective) {g : Perm β}
     (hg : ∀ z, g (ι z) = ι (f z)) (h : f.IsSwapOf x y) : g.IsSwapOf (ι x) (ι y) :=
@@ -702,9 +703,8 @@ theorem map_of_equiv {β : Type*} {ι : α ≃ β} {g : Perm β}
 /-- Pull a swap back along an injective map `ι`  that intertwines `f` with `g`. -/
 theorem of_map {β : Type*} {ι : α → β} (hι : ι.Injective) {g : Perm β}
     (hg : ∀ z, g (ι z) = ι (f z)) (h : g.IsSwapOf (ι x) (ι y)) : f.IsSwapOf x y :=
-  ⟨fun e => h.ne (congrArg ι e), hι ((hg x).symm.trans h.apply_left),
-    hι ((hg y).symm.trans h.apply_right), fun {z} hzx hzy => hι ((hg z).symm.trans
-      (h.apply_of_ne_of_ne (fun e => hzx (hι e)) (fun e => hzy (hι e))))⟩
+  ⟨ne_of_apply_ne ι h.ne, hι <| by rw [← hg, h.apply_left], hι <| by rw [← hg, h.apply_right],
+    fun hzx hzy => hι <| by rw [← hg, h.apply_of_ne_of_ne (hι.ne hzx) (hι.ne hzy)]⟩
 
 theorem conj (σ : Perm α) (h : g.IsSwapOf x y) :
     (σ * g * σ⁻¹).IsSwapOf (σ x) (σ y) :=
@@ -755,19 +755,29 @@ end DecidableEq
 
 end IsSwapOf
 
+theorem isSwapOf_congr_iff {f' x' y'} (hf : f = f') (hx : x = x') (hy : y = y') :
+    f.IsSwapOf x y ↔ f'.IsSwapOf x' y' := hf ▸ hx ▸ hy ▸ Iff.rfl
+
 @[simp] theorem isSwapOf_inv_iff : f⁻¹.IsSwapOf x y ↔ f.IsSwapOf x y :=
-  ⟨fun h => inv_inv f ▸ h.inv, IsSwapOf.inv⟩
+  ⟨IsSwapOf.inv, IsSwapOf.inv⟩
+
+theorem isSwapOf_iff_of_equiv {β : Type*} (ι : α ≃ β) {g : Perm β}
+    (hg : ∀ z, g (ι z) = ι (f z)) : g.IsSwapOf (ι x) (ι y) ↔ f.IsSwapOf x y :=
+  ⟨IsSwapOf.of_map ι.injective hg, IsSwapOf.map_of_equiv hg⟩
+
+@[simp] theorem isSwapOf_permCongr_iff {β : Type*} (ι : α ≃ β) {a b : β} :
+    (ι.permCongr f).IsSwapOf a b ↔ f.IsSwapOf (ι.symm a) (ι.symm b) :=
+  (isSwapOf_congr_iff rfl (by simp) (by simp)).trans (isSwapOf_iff_of_equiv ι (by simp))
 
 @[simp]
 theorem isSwapOf_conj_iff (σ : Perm α) :
-    (σ * g * σ⁻¹).IsSwapOf x y ↔ g.IsSwapOf (σ⁻¹ x) (σ⁻¹ y) :=
-  ⟨fun h => h.map_of_equiv (by simp), fun h => by simpa using h.conj σ⟩
+    (σ * f * σ⁻¹).IsSwapOf x y ↔ f.IsSwapOf (σ⁻¹ x) (σ⁻¹ y) := isSwapOf_permCongr_iff σ
 
 alias ⟨IsSwapOf.of_conj, _⟩ := isSwapOf_conj_iff
 
 @[simp]
 theorem isSwapOf_inv_conj_iff (σ : Perm α) :
-    (σ⁻¹ * g * σ).IsSwapOf x y ↔ g.IsSwapOf (σ x) (σ y) := by simpa using isSwapOf_conj_iff σ⁻¹
+    (σ⁻¹ * f * σ).IsSwapOf x y ↔ f.IsSwapOf (σ x) (σ y) := isSwapOf_conj_iff σ⁻¹
 
 alias ⟨IsSwapOf.of_inv_conj, _⟩ := isSwapOf_inv_conj_iff
 
