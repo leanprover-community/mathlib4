@@ -616,7 +616,7 @@ lemma preComplEDS₂_four : preComplEDS₂ b c d 4 = c ^ 2 * preNormEDS (b ^ 4) 
 @[simp]
 lemma preComplEDS₂_neg (k : ℤ) : preComplEDS₂ b c d (-k) = -preNormEDS (b ^ 4) c d (k - 2) *
     preNormEDS (b ^ 4) c d (k + 1) ^ 2 * if Even k then 1 else b := by
-  grind [preComplEDS₂, preNormEDS_neg (b ^ 4) c d <| k + 1, preNormEDS_neg (b ^ 4) c d <| k - 2]
+  grind [preComplEDS₂, preNormEDS_neg (b ^ 4) c d <| -_]
 
 /-- The 2-complement sequence `Wᶜ₂ : ℤ → R` for a normalised EDS `W : ℤ → R` that witnesses
 `W(k) ∣ W(2 * k)`. In other words, `W(k) * Wᶜ₂(k) = W(2 * k)` for all `k ∈ ℤ`.
@@ -648,7 +648,7 @@ lemma complEDS₂_four : complEDS₂ b c d 4 =
 
 @[simp]
 lemma complEDS₂_neg (k : ℤ) : complEDS₂ b c d (-k) = complEDS₂ b c d k := by
-  simp [complEDS₂, add_comm]
+  grind only [complEDS₂]
 
 lemma preNormEDS_mul_complEDS₂ (k : ℤ) : preNormEDS (b ^ 4) c d k * complEDS₂ b c d k =
     preNormEDS (b ^ 4) c d (2 * k) * if Even k then 1 else b := by
@@ -709,7 +709,7 @@ lemma preComplEDS₂_mul_b (k : ℤ) :
 lemma complEDS₂_mul_b (k : ℤ) : complEDS₂ b c d k * b =
     normEDS b c d (k - 1) ^ 2 * normEDS b c d (k + 2) -
       normEDS b c d (k - 2) * normEDS b c d (k + 1) ^ 2 := by
-  grind [complEDS₂, preComplEDS₂_mul_b, normEDS_neg b c d <| k + 1, normEDS_neg b c d <| k - 2]
+  grind only [complEDS₂, preComplEDS₂_mul_b, normEDS_neg b c d <| -_]
 
 lemma normEDS_even (m : ℤ) : normEDS b c d (2 * m) * b =
     normEDS b c d (m - 1) ^ 2 * normEDS b c d m * normEDS b c d (m + 2) -
