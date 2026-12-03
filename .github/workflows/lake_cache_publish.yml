@@ -52,6 +52,9 @@ on:
     branches: [master]
     types: [completed]
   workflow_dispatch:
+  # Test branch only: registers the workflow, so that it can be dispatched. All jobs skip on a push.
+  push:
+    branches: [ci-dev/lake-cache-scratch]
 
 # No concurrency group: every master commit gets its own revision files, and
 # concurrent runs write disjoint revision files and identical artifacts.
