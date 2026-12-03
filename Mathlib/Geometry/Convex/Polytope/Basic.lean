@@ -32,8 +32,8 @@ polytopes are polyhedra. The converse holds for bounded polyhedra. Both implicat
 hold in more general modules.
 
 Future PRs will define extreme points for convex sets and prove that, in vector spaces, a
-polytope is the convex hull of its extreme points. At this point one should prefer to use
-these theorems over `exists_finset_convexHull`.
+polytope is the convex hull of its extreme points. Once implemented, one should prefer using
+the new theorems over `exists_finset_convexHull`.
 
 ## References
 
