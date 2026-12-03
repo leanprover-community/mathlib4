@@ -73,8 +73,8 @@ def isPartOfMathlibCache (mod : Name) : Bool := #[
 /--
 The file that lists the non-Lean inputs of Mathlib modules, relative to the Mathlib source
 directory. Its `embedded` field lists the files whose content goes into build outputs (for
-example through `include_str`). Each path uses `/` on every platform and stands for all files
-below it if it is a directory. The files must be UTF-8 text.
+example through `include_str`). Each path names a file and uses `/` on every platform.
+The files must be UTF-8 text.
 
 The content of the `embedded` files goes into the root hash. `lakefile.lean` reads the same
 file, so that Lake rebuilds Mathlib when one of these files changes.

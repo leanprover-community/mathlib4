@@ -635,21 +635,17 @@ def test_rootHash_embeddedInputs : IO Unit := do
     write "data/a.txt" "a\n"
     writeList ""
     let noPaths ← rootHash
-    writeList "\"data\""
+    writeList "\"data/a.txt\""
     let base ← rootHash
-    assertTrue "an embedded path changes the root hash" (base != noPaths)
+    assertTrue "an embedded file changes the root hash" (base != noPaths)
     write "data/a.txt" "a\r\n"
     assertTrue "line endings of an embedded file do not matter" ((← rootHash) == base)
     write "data/a.txt" "b\n"
-    let edited ← rootHash
-    assertTrue "the content of an embedded file changes the root hash" (edited != base)
-    write "data/sub/b.txt" ""
-    let added ← rootHash
-    assertTrue "a new file below an embedded directory changes the root hash" (added != edited)
-    IO.FS.rename (dir / "data" / "sub" / "b.txt") (dir / "data" / "sub" / "c.txt")
-    assertTrue "the name of an embedded file changes the root hash" ((← rootHash) != added)
-    writeList "\"data\", \"missing\""
+    assertTrue "the content of an embedded file changes the root hash" ((← rootHash) != base)
+    writeList "\"data/a.txt\", \"data/missing.txt\""
     assertTrue "a path that does not exist is an error" ((← rootHash.toBaseIO) matches .error _)
+    writeList "\"data\""
+    assertTrue "a directory is an error" ((← rootHash.toBaseIO) matches .error _)
   finally
     IO.FS.removeDirAll dir
 

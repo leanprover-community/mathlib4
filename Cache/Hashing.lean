@@ -90,22 +90,12 @@ def hashFileContents (contents : String) : UInt64 :=
 def parseEmbeddedPaths (contents : String) : Except String (Array String) := do
   (← Json.parse contents).getObjValAs? (Array String) "embedded"
 
-/-- Hashes the `embedded` path `path` of `nonLeanInputsFile` and the relative path and content of
-each file below it. -/
-def hashEmbeddedPath (mathlibDepPath : FilePath) (path : String) : IO UInt64 := do
-  let root := mathlibDepPath / path
-  let files ←
-    if ← root.isDir then
-      (← root.walkDir).filterM fun file => return !(← file.isDir)
-    else if ← root.pathExists then pure #[root]
-    else throw <| IO.userError s!"{mathlibDepPath / nonLeanInputsFile}: `{path}` does not exist."
-  -- The relative path uses `/` on every platform, and the order does not depend on the
-  -- order in which the file system lists a directory.
-  let rootDepth := root.components.length
-  let relative := files.map fun file => ("/".intercalate (file.components.drop rootDepth), file)
-  let fileHashes ← (relative.qsort (·.1 < ·.1)).toList.mapM fun (rel, file) =>
-    return hash (rel, hashFileContents (← IO.FS.readFile file))
-  return hash (path, fileHashes)
+/-- Hashes the `embedded` path `path` of `nonLeanInputsFile` and the content of its file. -/
+def hashEmbeddedFile (mathlibDepPath : FilePath) (path : String) : IO UInt64 := do
+  let file := mathlibDepPath / path
+  unless (← file.pathExists) && !(← file.isDir) do
+    throw <| IO.userError s!"{mathlibDepPath / nonLeanInputsFile}: `{path}` is not a file."
+  return hash (path, hashFileContents (← IO.FS.readFile file))
 
 /--
 Computes the root hash, which mixes `rootHashGeneration`, the hashes of the content of
@@ -119,7 +109,7 @@ public def getRootHash : CacheM UInt64 := do
   let embedded ← match parseEmbeddedPaths (← IO.FS.readFile listFile) with
     | .ok paths => pure paths
     | .error e => throw <| IO.userError s!"{listFile}: {e}"
-  let embeddedHashes ← embedded.toList.mapM fun path => hashEmbeddedPath mathlibDepPath path
+  let embeddedHashes ← embedded.toList.mapM fun path => hashEmbeddedFile mathlibDepPath path
   return hash (rootHashGeneration :: hashes ++ embeddedHashes)
 
 /--

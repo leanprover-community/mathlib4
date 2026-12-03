@@ -158,10 +158,10 @@ This ensures that any change to toolchain, dependencies, or source files produce
 ### Embedded files
 
 The `embedded` field of `non-lean-inputs.json` lists the files outside the Lean sources whose
-content goes into build outputs, for example through `include_str`. Each path is relative to the
-repository root, and a directory stands for all files below it. The content of these files goes
-into the root hash. `lakefile.lean` reads the same list, so Lake also rebuilds Mathlib when one
-of these files changes. A module that embeds a new file should have that file in the list.
+content goes into build outputs, for example through `include_str`. Each path names a file,
+relative to the repository root. The content of these files goes into the root hash.
+`lakefile.lean` reads the same list, so Lake also rebuilds Mathlib when one of these files
+changes. A module that embeds a new file should have that file in the list.
 
 Every Mathlib module depends on these files, not only the modules that read them. Lake adds a
 dependency (`needs`) to all modules of a library and cannot add one to a single module. The

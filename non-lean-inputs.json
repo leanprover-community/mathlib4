@@ -1,5 +1,10 @@
 {
   "embedded": [
-    "widget/src/penrose"
+    "widget/src/penrose/commutative.dsl",
+    "widget/src/penrose/commutative.sty",
+    "widget/src/penrose/monoidal.dsl",
+    "widget/src/penrose/monoidal.sty",
+    "widget/src/penrose/square.sub",
+    "widget/src/penrose/triangle.sub"
   ]
 }

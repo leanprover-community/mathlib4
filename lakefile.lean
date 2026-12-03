@@ -90,12 +90,9 @@ target embeddedInputs pkg : Unit := do
   let paths ← IO.ofExcept <| json.getObjValAs? (Array String) "embedded"
   let jobs ← paths.mapM fun (path : String) => do
     let file := pkg.dir / path
-    if ← file.isDir then
-      return (fun _ => ()) <$> (← inputDir file (text := true) (filter := fun _ => true))
-    else if ← file.pathExists then
-      return (fun _ => ()) <$> (← inputTextFile file)
-    else
-      error s!"{listFile}: `{path}` does not exist."
+    unless (← file.pathExists) && !(← file.isDir) do
+      error s!"{listFile}: `{path}` is not a file."
+    inputTextFile file
   return Job.mixArray jobs (traceCaption := "embedded inputs")
 
 @[default_target]
