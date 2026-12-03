@@ -198,50 +198,54 @@ structure SectionPresentation {F : Presheaf C X} {U : Opens X}
   /-- Index type for the open cover. -/
   α : Type v
   /-- The open cover. -/
-  V : α → Set X
-  /-- Each set in the open cover is open. -/
-  V_open : ∀ a, IsOpen (V a)
+  V : α → Opens X
   /-- The open cover covers U. -/
-  V_cover : ⋃ a, V a = U.carrier
+  V_cover : iSup V = U
   /-- A section on each open of the open cover -/
-  s : (a : α) → CC (F.obj (op ⟨V a, V_open a⟩))
+  s : (a : α) → V a |> op |> F.obj |> CC
   /-- The image of each s a in the sheafification is the restriction of t. -/
-  t_restrict : ∀ a, t |_ₗ ⟨V a, V_open a⟩ ⟪by
-    change V a ≤ U.carrier
-    rw[← V_cover]
+  t_restrict : ∀ a, t |_ₗ  V a ⟪by rw [← V_cover]; apply le_iSup⟫ = (toSheafify F).app _ (s a)
+
+namespace SectionPresentation
+
+variable {F : Presheaf C X} {U : Opens X} {t : CC ((sheafify F).obj (op U))}
+  (pres : SectionPresentation t)
+
+lemma V_le : ∀ a, pres.V a ≤ U := by
     intro a
-    apply Set.subset_iUnion
-    ⟫ = (toSheafify F).app _ (s a)
+    conv => rhs; rw [← pres.V_cover]
+    apply le_iSup
 
-lemma SectionPresentation.V_le {F : Presheaf C X} {U : Opens X} {t : CC ((sheafify F).obj (op U))}
-    (pres : SectionPresentation t) : ∀ a, pres.V a ≤ U := by
-  rw [Opens.coe_mk, ← pres.V_cover]
-  exact fun a => Set.subset_iUnion _ _
+/-- The open cover as a family of sets. -/
+def V_sets : pres.α → Set X := fun a => pres.V a
 
-/-- The open cover as a family of `Opens`. -/
-def SectionPresentation.V_opens {F : Presheaf C X} {U : Opens X} {t : CC ((sheafify F).obj (op U))}
-    (pres : SectionPresentation t) : pres.α → Opens X :=
-  fun a => ⟨pres.V a, pres.V_open a⟩
+lemma V_sets_open : ∀ a, IsOpen (pres.V_sets a) := fun _ => Opens.is_open' _
+
+lemma V_sets_cover : ⋃ a, pres.V_sets a = U := by
+  simp only [V_sets]
+  rw [← Opens.coe_iSup, Opens.coe_inj]
+  exact pres.V_cover
+
+end SectionPresentation
 
 variable [Limits.HasColimits C] [Limits.HasLimits C]
 
 lemma SectionPresentation.s_germ_eq {F : Presheaf C X} {U : Opens X}
     {t : CC ((sheafify F).obj (op U))} (pres : SectionPresentation t) (a b : pres.α)
     (x : X) (x_mem_Va : x ∈ pres.V a) (x_mem_Vb : x ∈ pres.V b) :
-    F.germ (pres.V_opens a) x x_mem_Va (pres.s a) = F.germ (pres.V_opens b) x x_mem_Vb (pres.s b)
+    F.germ (pres.V a) x x_mem_Va (pres.s a) = F.germ (pres.V b) x x_mem_Vb (pres.s b)
     := by
-  let Vab := pres.V_opens a ⊓ pres.V_opens b
+  let Vab := pres.V a ⊓ pres.V b
   have x_mem_Vab : x ∈ Vab := Opens.mem_inf.mpr ⟨x_mem_Va, x_mem_Vb⟩
-  have : Vab ≤ U := inf_le_left.trans (pres.V_le a)
-  have : pres.V_opens a ≤ U := pres.V_le a
-  have : pres.V_opens b ≤ U := pres.V_le b
+  have : pres.V a ≤ U := pres.V_le a
+  have : pres.V b ≤ U := pres.V_le b
   have : ((toSheafify F).app (op Vab)) (pres.s a |_ Vab)
     = ((toSheafify F).app (op Vab)) (pres.s b |_ Vab) := by
       calc
-        _ = ((toSheafify F).app (op (pres.V_opens a))) (pres.s a) |_ Vab := by apply map_restrict
-        _ = t |_ pres.V_opens a |_ Vab := by congr 1; symm; apply pres.t_restrict
-        _ = t |_ pres.V_opens b |_ Vab := by simp only [restrict_restrict]
-        _ = ((toSheafify F).app (op (pres.V_opens b))) (pres.s b) |_ Vab := by
+        _ = ((toSheafify F).app (op (pres.V a))) (pres.s a) |_ Vab := by apply map_restrict
+        _ = t |_ pres.V a |_ Vab := by congr 1; symm; apply pres.t_restrict
+        _ = t |_ pres.V b |_ Vab := by simp only [restrict_restrict]
+        _ = ((toSheafify F).app (op (pres.V b))) (pres.s b) |_ Vab := by
           congr 1; apply pres.t_restrict
         _ = ((toSheafify F).app (op Vab)) (pres.s b |_ Vab) := by symm; apply map_restrict
   have : F.germ Vab x x_mem_Vab (pres.s a |_ Vab) = F.germ Vab x x_mem_Vab (pres.s b |_ Vab)
@@ -261,13 +265,12 @@ instance existsSectionPresentation {F : Presheaf C X} {U : Opens X}
   choose W W_le hW using this U t
   have x_mem := fun x hx ↦ (hW x hx).2
   choose s hs using fun x hx ↦ (hW x hx).1
-  refine ⟨?α, ?V, ?V_open, ?V_cover, ?s, ?t_restrict⟩
+  refine ⟨?α, ?V, ?V_cover, ?s, ?t_restrict⟩
   · exact U.carrier.Elem
   · exact fun ⟨x, hx⟩ => W x hx
-  · intro a; apply Opens.isOpen
   · ext x
-    rw [Set.mem_iUnion]
-    simp only [Opens.carrier_eq_coe, SetLike.coe_sort_coe, SetLike.mem_coe, Subtype.exists]
+    simp only [Opens.carrier_eq_coe, SetLike.coe_sort_coe, Opens.iSup_mk, Opens.coe_mk,
+      Set.mem_iUnion, SetLike.mem_coe, Subtype.exists]
     constructor
     · rintro ⟨y, ⟨y_mem, hx⟩⟩
       exact (W_le y _) hx
