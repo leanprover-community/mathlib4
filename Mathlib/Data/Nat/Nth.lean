@@ -46,7 +46,6 @@ Future work should address how lemmas that use these should be written.
 
 @[expose] public section
 
-
 open Finset
 
 namespace Nat
@@ -66,7 +65,6 @@ variable {p}
 /-!
 ### Lemmas about `Nat.nth` on a finite set
 -/
-
 
 theorem nth_of_card_le (hf : (Set.ofPred p).Finite) {n : ℕ} (hn : #hf.toFinset ≤ n) :
     nth p n = 0 := by rw [nth, dite_eq_left hf, List.getD_eq_default]; rwa [Finset.length_sort]
@@ -143,7 +141,7 @@ theorem nth_eq_orderIsoOfNat (hf : (Set.ofPred p).Infinite) :
 
 theorem nth_strictMono (hf : (Set.ofPred p).Infinite) : StrictMono (nth p) := by
   rw [nth_eq_orderIsoOfNat hf]
-  exact (Subtype.strictMono_coe _).comp (OrderIso.strictMono _)
+  exact (Subtype.val_strictMono _).comp (OrderIso.strictMono _)
 
 theorem nth_injective (hf : (Set.ofPred p).Infinite) : Function.Injective (nth p) :=
   (nth_strictMono hf).injective

@@ -30,7 +30,6 @@ additive Haar measure on a finite-dimensional real vector space.
 
 @[expose] public section
 
-
 assert_not_exists MeasureTheory.integral
 
 noncomputable section
@@ -44,7 +43,6 @@ open scoped ENNReal NNReal Topology
 /-!
 ### Definition of the Lebesgue measure and lengths of intervals
 -/
-
 
 namespace Real
 
@@ -61,7 +59,7 @@ theorem volume_eq_stieltjes_id : (volume : Measure ℝ) = StieltjesFunction.id.m
             sub_sub_sub_cancel_right, StieltjesFunction.measure_Ioo, StieltjesFunction.id_leftLim,
             StieltjesFunction.id_apply, id, preimage_const_add_Ioo]⟩
   have A : StieltjesFunction.id.measure (stdOrthonormalBasis ℝ ℝ).toBasis.parallelepiped = 1 := by
-    change StieltjesFunction.id.measure (parallelepiped (stdOrthonormalBasis ℝ ℝ)) = 1
+    change StieltjesFunction.id.measure (parallelepiped ℝ (stdOrthonormalBasis ℝ ℝ)) = 1
     rcases parallelepiped_orthonormalBasis_one_dim (stdOrthonormalBasis ℝ ℝ) with (H | H) <;>
       simp only [H, StieltjesFunction.measure_Icc, StieltjesFunction.id_apply, id, tsub_zero,
         StieltjesFunction.id_leftLim, sub_neg_eq_add, zero_add, ENNReal.ofReal_one]
@@ -232,7 +230,6 @@ theorem _root_.Filter.Eventually.volume_pos_of_nhds_real {p : ℝ → Prop} {a :
 ### Volume of a box in `ℝⁿ`
 -/
 
-
 theorem volume_Icc_pi {a b : ι → ℝ} : volume (Icc a b) = ∏ i, ENNReal.ofReal (b i - a i) := by
   rw [← pi_univ_Icc, volume_pi_pi]
   simp only [Real.volume_Icc]
@@ -303,7 +300,6 @@ theorem volume_pi_le_diam_pow (s : Set (ι → ℝ)) : volume s ≤ ediam s ^ Fi
 ### Images of the Lebesgue measure under multiplication in ℝ
 -/
 
-
 theorem smul_map_volume_mul_left {a : ℝ} (h : a ≠ 0) :
     ENNReal.ofReal |a| • Measure.map (a * ·) volume = volume := by
   refine (Real.measure_ext_Ioo_rat fun p q => ?_).symm
@@ -349,7 +345,6 @@ theorem volume_preimage_mul_right {a : ℝ} (h : a ≠ 0) (s : Set ℝ) :
 /-!
 ### Images of the Lebesgue measure under translation/linear maps in ℝⁿ
 -/
-
 
 open Matrix
 
