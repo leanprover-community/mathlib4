@@ -50,6 +50,14 @@ normalised such that `W(1) = 1`, in which case it can be characterised completel
 with initial values `W(0) = 0`, `W(1) = 1`, `W(2) = b`, `W(3) = c`, and `W(4) = d * b` for some
 `b, c, d ∈ R`. This will be called the *canonical example of a normalised EDS* in this file.
 
+An elliptic net `W` is a *Somos-4 sequence*, defined by the relation `ER(n, 2, 1, 0) = 0` for all
+`n ∈ ℤ`. By induction, the expression `N(n) / D(n)` is an invariant of `n ∈ ℤ`, where the
+*invariant numerator* is `N(n) := W(n)³W(2)² + W(n - 1)²W(n + 2)W(1)² + W(n - 2)W(n + 1)²W(1)²` and
+the *invariant denominator* is `D(n) := W(n - 1)W(n)W(n + 1)`. When `W` is the canonical normalised
+EDS, by considering `n` modulo `2` and `3`, clearly `N(n)` is divisible by `W(2)` and `D(n)` is
+divisible by `W(2)W(3)`. In this context, the *invariant numerator* and the *invariant denominator*
+will instead refer to their quotients `N(n) / W(2)` and `D(n) / W(2)W(3)` respectively.
+
 Some examples of EDSs include
 * the identity sequence,
 * certain terms of Lucas sequences, and
@@ -60,6 +68,8 @@ Some examples of EDSs include
 * `IsEllipticNet.atom`: the elliptic atom `Wₐ(a, b)` indexed by `ℤ`.
 * `IsEllipticNet.atomRel`: the elliptic relator `ERₐ(a, b, c, d)` indexed by `ℤ`.
 * `IsEllipticNet.rel`: the elliptic relator `ER(p, q, r, s)` indexed by `ℤ`.
+* `IsEllipticNet.invariantNum`: the invariant numerator `N(n)` indexed by `ℤ`.
+* `IsEllipticNet.invariantDen`: the invariant denominator `D(n)` indexed by `ℤ`.
 * `IsEllipticNet`: a sequence indexed by `ℤ` is an elliptic net.
 * `IsEllipticSequence`: a sequence indexed by `ℤ` is an elliptic sequence.
 * `IsEllipticDvdSequence`: a sequence indexed by `ℤ` is an EDS.
@@ -70,12 +80,16 @@ Some examples of EDSs include
 * `normEDS`: the canonical example of a normalised EDS indexed by `ℤ`.
 * `complEDS'`: the complement sequence for a normalised EDS indexed by `ℕ`.
 * `complEDS`: the complement sequence for a normalised EDS indexed by `ℤ`.
+* `EllipticSequence.invariantNum`: the invariant numerator for a normalised EDS indexed by `ℤ`.
+* `EllipticSequence.invariantDen`: the invariant denominator for a normalised EDS indexed by `ℤ`.
 
 ## Main statements
 
+* `IsEllipticNet.invariant_eq`: a sequence satisfying `IsEllipticSequence` has an invariant.
 * `IsEllipticDvdSequence.normEDS`: `normEDS` satisfies `IsEllipticDvdSequence`.
 * `IsEllipticDvdSequence.eq_smul_normEDS`: a sequence satisfying `IsEllipticDvdSequence` is a
   scalar multiple of `normEDS`.
+* `EllipticSequence.invariant_eq`: `normEDS` has an invariant.
 
 ## Implementation notes
 
@@ -361,6 +375,30 @@ lemma rel_odd (m : ℤ) : rel W (m + 1) m 1 0 =
 lemma map_rel (p q r s : ℤ) : f (rel W p q r s) = rel (f ∘ W) p q r s := by
   simp_rw [rel, map_add, map_sub, map_mul, Function.comp]
 
+/-- The invariant numerator `N(n)` of an elliptic net. -/
+def invariantNum (n : ℤ) : R :=
+  W n ^ 3 * W 2 ^ 2 + W (n - 1) ^ 2 * W (n + 2) * W 1 ^ 2 + W (n - 2) * W (n + 1) ^ 2 * W 1 ^ 2
+
+variable {W} in
+@[simp]
+lemma invariantNum_neg (neg : W.Odd) (n : ℤ) : invariantNum W (-n) = -invariantNum W n := by
+  grind only [invariantNum, Function.Odd]
+
+lemma map_invariantNum (n : ℤ) : f (invariantNum W n) = invariantNum (f ∘ W) n := by
+  simp [invariantNum]
+
+/-- The invariant denominator `D(n)` of an elliptic net. -/
+def invariantDen (n : ℤ) : R :=
+  W (n - 1) * W n * W (n + 1)
+
+variable {W} in
+@[simp]
+lemma invariantDen_neg (neg : W.Odd) (n : ℤ) : invariantDen W (-n) = -invariantDen W n := by
+  grind only [invariantDen, Function.Odd]
+
+lemma map_invariantDen (n : ℤ) : f (invariantDen W n) = invariantDen (f ∘ W) n := by
+  simp [invariantDen]
+
 end IsEllipticNet
 
 /-- The proposition that a sequence indexed by `ℤ` is an elliptic net. -/
@@ -401,6 +439,12 @@ theorem of_even_odd (neg : W.Odd) (one : W 1 ∈ R⁰) (two : W 2 ∈ R⁰)
     IsEllipticNet W := fun _ _ _ _ ↦ by
   simp_rw [rel_eq] at *
   apply atomRel_of_even_odd <;> grind
+
+lemma invariant_eq (h : IsEllipticNet W) (m n : ℤ) :
+    invariantNum W m * invariantDen W n = invariantDen W m * invariantNum W n := by
+  simp_rw [invariantNum, invariantDen]
+  grind (ringSteps := 1000000) only [rel, h n m 1 0, h n m 1 1, h (n - 1) (m - 1) 1 1,
+    h (m + 1) m (m - 1) (n - m)]
 
 end IsEllipticNet
 
@@ -1013,3 +1057,84 @@ theorem IsDvdSequence.normEDS : IsDvdSequence <| normEDS b c d :=
 /-- The canonical normalised EDS is an elliptic divisibility sequence. -/
 theorem IsEllipticDvdSequence.normEDS : IsEllipticDvdSequence <| normEDS b c d :=
   ⟨IsEllipticSequence.normEDS b c d, IsDvdSequence.normEDS b c d⟩
+
+namespace EllipticSequence
+
+/-- The invariant numerator `(W(n)^3 * b^2 + W(n - 1)^2 * W(n + 2) + W(n - 2) * W(n + 1)^2) / b`
+of a normalised EDS `W` with initial values `W(0) = 0`, `W(1) = 1`, `W(2) = b`, `W(3) = c`, and
+`W(4) = d * b`. Note that this is defined in terms of `normEDS` and `preComplEDS₂`. -/
+def invariantNum (n : ℤ) : R :=
+  normEDS b c d n ^ 3 * b + preComplEDS₂ b c d n - preComplEDS₂ b c d (-n)
+
+@[simp]
+lemma invariantNum_zero : invariantNum b c d 0 = 0 := by
+  simp [invariantNum]
+
+@[simp]
+lemma invariantNum_one : invariantNum b c d 1 = 0 := by
+  simp [invariantNum]
+
+@[simp]
+lemma invariantNum_two : invariantNum b c d 2 = b ^ 4 + d := by
+  simp [invariantNum, pow_succ]
+
+@[simp]
+lemma invariantNum_neg (n : ℤ) : invariantNum b c d (-n) = -invariantNum b c d n := by
+  grind only [invariantNum, normEDS_neg]
+
+@[simp]
+lemma map_invariantNum (n : ℤ) : f (invariantNum b c d n) = invariantNum (f b) (f c) (f d) n := by
+  simp [invariantNum, apply_ite f]
+
+lemma invariantNum_mul_b (n : ℤ) :
+    invariantNum b c d n * b = IsEllipticNet.invariantNum (normEDS b c d) n := by
+  grind only [invariantNum, IsEllipticNet.invariantNum, preComplEDS₂_mul_b, normEDS_one,
+    normEDS_two, normEDS_neg b c d <| -_]
+
+/-- The invariant denominator `W(n - 1) * W(n) * W(n + 1) / (b * c)` of a normalised EDS `W` with
+initial values `W(0) = 0`, `W(1) = 1`, `W(2) = b`, `W(3) = c`, and `W(4) = d * b`. Note that this is
+defined in terms of `complEDS`. -/
+def invariantDen (n : ℤ) : R :=
+  letI W (m : ℤ) : R := complEDS b c d (m.gcd 6) (m / m.gcd 6) *
+    if 6 ∣ m then complEDS b c d 1 5 - d ^ 2 else 1
+  W (n - 1) * W n * W (n + 1) * if Even n then 1 else b
+
+@[simp]
+lemma invariantDen_zero : invariantDen b c d 0 = 0 := by
+  simp [invariantDen]
+
+@[simp]
+lemma invariantDen_one : invariantDen b c d 1 = 0 := by
+  simp [invariantDen]
+
+@[simp]
+lemma invariantDen_two : invariantDen b c d 2 = 1 := by
+  simp [invariantDen, Int.gcd_eq_natAbs_gcd_natAbs]
+
+@[simp]
+lemma invariantDen_neg (n : ℤ) : invariantDen b c d (-n) = -invariantDen b c d n := by
+  grind [invariantDen, Int.neg_gcd.symm, Int.gcd_dvd_left, Int.neg_ediv, complEDS_neg b c d _ <| -_]
+
+@[simp]
+lemma map_invariantDen (n : ℤ) : f (invariantDen b c d n) = invariantDen (f b) (f c) (f d) n := by
+  simp [invariantDen, apply_ite f]
+
+lemma invariantDen_mul_b_mul_c (n : ℤ) :
+    invariantDen b c d n * b * c = IsEllipticNet.invariantDen (normEDS b c d) n := by
+  induction n using Int.negInduction with
+  | nat n =>
+    rw [invariantDen, IsEllipticNet.invariantDen, ← n.div_add_mod 6]
+    rcases h : n % 6 with _ | _ | _ | _ | _ | _ | _ <;> grind only [normEDS, normEDS_one b c d,
+      normEDS_two b c d, normEDS_three b c d, normEDS_mul_complEDS₂ (k := 3), normEDS_mul_complEDS,
+      complEDS₂_three, Int.gcd_add_left_left_of_dvd, Int.gcd_mul_right_left, Int.even_iff]
+  | neg ih => simp [ih, IsEllipticNet.invariantDen_neg <| normEDS_neg b c d]
+
+open MvPolynomial in
+lemma invariant_eq (n : ℤ) : invariantNum b c d n = invariantDen b c d n * (b ^ 4 + d) := by
+  let N (n : ℤ) : MvPolynomial (Fin 3) ℤ := invariantNum (X 0) (X 1) (X 2) n
+  let D (n : ℤ) : MvPolynomial (Fin 3) ℤ := invariantDen (X 0) (X 1) (X 2) n
+  suffices h : N n * D 2 = D n * N 2 by simpa [N, D] using congr(aeval ![b, c, d] $h)
+  exact mul_right_cancel₀ (b := X 0 * X 1 * X 0) (by simp) <| by grind only
+    [invariantNum_mul_b, invariantDen_mul_b_mul_c, IsEllipticNet.normEDS _ _ _ |>.invariant_eq]
+
+end EllipticSequence
