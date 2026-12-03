@@ -312,7 +312,7 @@ and if the A-action on `M ⊗[R] N` can switch between the two factors, then the
 canonical group homomorphism from `M ⊗[A] N` to `M ⊗[R] N`. A version of this containing the
 compatibility with any ring acting on `M` in a way compatible with the `R` and `A` actions is given
 in `mapOfCompatibleSMul` below. -/
-def mapOfCompatibleSMulAddHom : M ⊗[A] N →ₙ+ M ⊗[R] N where
+def mapOfCompatibleSMulAddMonoidHom : M ⊗[A] N →+ M ⊗[R] N where
   __ :=
     lift (σ₁₂ := RingHom.id A)
     { toFun := fun m ↦
