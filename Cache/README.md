@@ -170,10 +170,6 @@ rebuilds a module when that trace does not agree with its own. Because the root 
 these files, the two agree for every module. These files change rarely, so the full rebuild
 after a change costs little.
 
-Files that affect messages only, for example a linter configuration, are not in the list.
-A module from the cache shows the messages of the build that produced it until the module
-builds again.
-
 ### Cache File Format
 
 Cache files use the `.ltar` format (Lean tar), handled by [leantar](https://github.com/digama0/leangz). Each `.ltar` contains:
