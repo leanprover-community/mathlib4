@@ -320,9 +320,10 @@ def mapOfCompatibleSMulAddMonoidHom : M ⊗[A] N →+ M ⊗[R] N where
         map_smul' := fun _ _ ↦ (smul_tmul _ _ _).symm }
       map_add' := fun _ _ ↦ by simp; rfl
       map_smul' := fun _ _ ↦ rfl }
+  map_zero' := rfl
 
 @[simp] theorem mapOfCompatibleSMulAddHom_tmul (m n) :
-    mapOfCompatibleSMulAddHom R A M N (m ⊗ₜ n) = m ⊗ₜ n := rfl
+    mapOfCompatibleSMulAddMonoidHom R A M N (m ⊗ₜ n) = m ⊗ₜ n := rfl
 
 set_option backward.isDefEq.respectTransparency false in
 /-- If M and N are both R- and A-modules and their actions on them commute,
@@ -330,7 +331,7 @@ and if the A-action on `M ⊗[R] N` can switch between the two factors, then the
 canonical S-linear map from `M ⊗[A] N` to `M ⊗[R] N`,
 where `S` is any other ring acting on `M` and whose action commutes with the `A` and `R`-actions. -/
 def mapOfCompatibleSMul : M ⊗[A] N →ₗ[S] M ⊗[R] N where
-  __ := mapOfCompatibleSMulAddHom R A M N
+  __ := mapOfCompatibleSMulAddMonoidHom R A M N
   map_smul' _ x := by
     induction x with
     | add _ _ _ _ => simp_all
@@ -340,7 +341,7 @@ def mapOfCompatibleSMul : M ⊗[A] N →ₗ[S] M ⊗[R] N where
   rfl
 
 @[simp] lemma toAddHom_mapOfCompatibleSMul :
-    mapOfCompatibleSMul R A S M N = mapOfCompatibleSMulAddHom R A M N := rfl
+    mapOfCompatibleSMul R A S M N = mapOfCompatibleSMulAddMonoidHom R A M N := rfl
 
 /-- The map `mapOfCompatibleSMul` is surjective. Its kernel is characterized by the Lemma
 `TensorProduct.AlgebraTensorModule.ker_mapOfCompatibleSMul`. -/
