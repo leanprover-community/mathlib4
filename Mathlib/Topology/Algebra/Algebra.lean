@@ -28,7 +28,6 @@ algebra homomorphisms between the topological `R`-algebras `A` and `B` is denote
 
 See also `ContinuousAlgEquiv R A B`, denoted by `A ≃A[R] B`, for the type of isomorphisms between
 the topological `R`-algebras `A` and `B`.
-
 -/
 
 @[expose] public section
@@ -174,10 +173,10 @@ theorem coe_mk' (f : A →ₐ[R] B) (h) : (mk f h : A → B) = f := rfl
 theorem coe_coe (f : A →A[R] B) : ⇑(f : A →ₐ[R] B) = f := rfl
 
 instance : ContinuousMapClass (A →A[R] B) A B where
-  map_continuous f := f.2
+  map_continuous f := f.cont
 
 @[fun_prop]
-protected theorem continuous (f : A →A[R] B) : Continuous f := f.2
+protected theorem continuous (f : A →A[R] B) : Continuous f := f.cont
 
 protected theorem uniformContinuous {E₁ E₂ : Type*} [UniformSpace E₁] [UniformSpace E₂]
     [Ring E₁] [Ring E₂] [Algebra R E₁] [Algebra R E₂] [IsUniformAddGroup E₁]
@@ -339,7 +338,7 @@ variable {B : Type*} [Semiring B] [TopologicalSpace B] [Algebra R A] [Algebra R 
 
 /-- Composition of continuous algebra homomorphisms. -/
 def comp (g : B →A[R] C) (f : A →A[R] B) : A →A[R] C :=
-  ⟨(g : B →ₐ[R] C).comp (f : A →ₐ[R] B), g.2.comp f.2⟩
+  ⟨(g : B →ₐ[R] C).comp (f : A →ₐ[R] B), g.cont.comp f.cont⟩
 
 @[simp, norm_cast]
 theorem coe_comp (h : B →A[R] C) (f : A →A[R] B) :
@@ -399,7 +398,7 @@ variable {B : Type*} [Semiring B] [TopologicalSpace B] [Algebra R A] [Algebra R 
 /-- The Cartesian product of two continuous algebra morphisms as a continuous algebra morphism. -/
 protected def prod (f₁ : A →A[R] B) (f₂ : A →A[R] C) :
     A →A[R] B × C :=
-  ⟨(f₁ : A →ₐ[R] B).prod f₂, f₁.2.prodMk f₂.2⟩
+  ⟨(f₁ : A →ₐ[R] B).prod f₂, f₁.cont.prodMk f₂.cont⟩
 
 @[simp, norm_cast]
 theorem coe_prod (f₁ : A →A[R] B) (f₂ : A →A[R] C) :
@@ -466,7 +465,6 @@ def prodMap {D : Type*} [Semiring D] [TopologicalSpace D] [Algebra R D] (f₁ : 
     (f₂ : C →A[R] D) : A × C →A[R] B × D :=
   (f₁.comp (fst R A C)).prod (f₂.comp (snd R A C))
 
-
 @[simp, norm_cast]
 theorem coe_prodMap {D : Type*} [Semiring D] [TopologicalSpace D] [Algebra R D] (f₁ : A →A[R] B)
     (f₂ : C →A[R] D) :
@@ -522,7 +520,7 @@ theorem coe_rangeRestrict (f : A →A[R] B) :
 
 /-- `Subalgebra.val` as a `ContinuousAlgHom`. -/
 def _root_.Subalgebra.valA (p : Subalgebra R A) : p →A[R] A where
-  cont := continuous_subtype_val
+  cont := continuous_subtypeVal
   toAlgHom := p.val
 
 @[simp, norm_cast]
@@ -546,7 +544,6 @@ end subalgebra
 
 section Ring
 
-
 variable {S : Type*} [Ring S] [TopologicalSpace S] [Algebra R S] {B : Type*} [Ring B]
   [TopologicalSpace B] [Algebra R B]
 
@@ -555,7 +552,6 @@ protected theorem map_neg (f : S →A[R] B) (x : S) : f (-x) = -f x := map_neg f
 protected theorem map_sub (f : S →A[R] B) (x y : S) : f (x - y) = f x - f y := map_sub f x y
 
 end Ring
-
 
 section RestrictScalars
 

@@ -73,7 +73,7 @@ theorem parallelepiped_basisFun (ι : Type*) [Fintype ι] :
     (Pi.basisFun ℝ ι).parallelepiped = TopologicalSpace.PositiveCompacts.piIcc01 ι :=
   SetLike.coe_injective <| by
     refine Eq.trans ?_ ((uIcc_of_le ?_).trans (Set.pi_univ_Icc _ _).symm)
-    · classical convert! parallelepiped_single (ι := ι) 1
+    · classical convert! parallelepiped_single (K := ℝ) (ι := ι) 1
     · exact zero_le_one
 
 /-- A parallelepiped can be expressed on the standard basis. -/
@@ -95,7 +95,7 @@ theorem map_addHaar {ι E F : Type*} [Fintype ι] [NormedAddCommGroup E] [Normed
     map f b.addHaar = (b.map f.toLinearEquiv).addHaar := by
   rw [eq_comm, Basis.addHaar_eq_iff, Measure.map_apply f.continuous.measurable
     (PositiveCompacts.isCompact _).measurableSet, Basis.coe_parallelepiped, Basis.coe_map,
-    ← addHaar_self b, ← f.toEquiv.preimage_image (_root_.parallelepiped ⇑b)]
+    ← addHaar_self b, ← f.toEquiv.preimage_image (_root_.parallelepiped ℝ ⇑b)]
   have := image_parallelepiped f.toLinearMap (⇑b : ι → E)
   simp_all
 
@@ -242,9 +242,9 @@ theorem map_linearMap_addHaar_eq_smul_addHaar {f : E →ₗ[ℝ] E} (hf : Linear
   rw [← gdet] at hf ⊢
   have fg : f = (e.symm : (ι → ℝ) →ₗ[ℝ] E).comp (g.comp (e : E →ₗ[ℝ] ι → ℝ)) := by
     ext x
-    simp only [LinearEquiv.coe_coe, Function.comp_apply, LinearMap.coe_comp,
+    simp only [LinearEquiv.coe_toLinearMap, Function.comp_apply, LinearMap.coe_comp,
       LinearEquiv.symm_apply_apply, hg]
-  simp only [fg, LinearEquiv.coe_coe, LinearMap.coe_comp]
+  simp only [fg, LinearEquiv.coe_toLinearMap, LinearMap.coe_comp]
   have Ce : Continuous e := (e : E →ₗ[ℝ] ι → ℝ).continuous_of_finiteDimensional
   have Cg : Continuous g := LinearMap.continuous_of_finiteDimensional g
   have Cesymm : Continuous e.symm := (e.symm : (ι → ℝ) →ₗ[ℝ] E).continuous_of_finiteDimensional
@@ -332,7 +332,6 @@ theorem ContinuousLinearMap.quasiMeasurePreserving (f : E →L[ℝ] E) (hf : f.d
 ### Basic properties of Haar measures on real vector spaces
 -/
 
-
 theorem map_addHaar_smul {r : ℝ} (hr : r ≠ 0) :
     Measure.map (r • ·) μ = ENNReal.ofReal (abs (r ^ finrank ℝ E)⁻¹) • μ := by
   let f : E →ₗ[ℝ] E := r • (1 : E →ₗ[ℝ] E)
@@ -387,7 +386,7 @@ variable {μ} {s : Set E}
 
 -- Note: We might want to rename this once we acquire the lemma corresponding to
 -- `MeasurableSet.const_smul`
-theorem NullMeasurableSet.const_smul (hs : NullMeasurableSet s μ) (r : ℝ) :
+theorem _root_.MeasureTheory.NullMeasurableSet.const_smul (hs : NullMeasurableSet s μ) (r : ℝ) :
     NullMeasurableSet (r • s) μ := by
   obtain rfl | hs' := s.eq_empty_or_nonempty
   · simp
@@ -397,6 +396,10 @@ theorem NullMeasurableSet.const_smul (hs : NullMeasurableSet s μ) (r : ℝ) :
   refine ⟨_, ht.const_smul_of_ne_zero hr, ?_⟩
   rw [← measure_symmDiff_eq_zero_iff] at hst ⊢
   rw [← smul_set_symmDiff₀ hr, addHaar_smul μ, hst, mul_zero]
+
+@[deprecated (since := "2026-11-13")]
+alias _root_.MeasureTheory.Measure.NullMeasurableSet.const_smul :=
+  _root_.MeasureTheory.NullMeasurableSet.const_smul
 
 variable (μ)
 
@@ -411,7 +414,6 @@ theorem addHaar_image_homothety (x : E) (r : ℝ) (s : Set E) :
 
 /-! We don't need to state `map_addHaar_neg` here, because it has already been proved for
 general Haar measures on general commutative groups. -/
-
 
 /-! ### Measure of balls -/
 
@@ -565,9 +567,9 @@ variable {ι G : Type*} [Fintype ι] [DecidableEq ι] [NormedAddCommGroup G] [No
   [MeasurableSpace G] [BorelSpace G]
 
 theorem addHaar_parallelepiped (b : Basis ι ℝ G) (v : ι → G) :
-    b.addHaar (parallelepiped v) = ENNReal.ofReal |b.det v| := by
+    b.addHaar (parallelepiped ℝ v) = ENNReal.ofReal |b.det v| := by
   have : FiniteDimensional ℝ G := b.finiteDimensional_of_finite
-  have A : parallelepiped v = b.constr ℕ v '' parallelepiped b := by
+  have A : parallelepiped ℝ v = b.constr ℕ v '' parallelepiped ℝ b := by
     rw [image_parallelepiped]
     exact congr_arg _ <| funext fun i ↦ (b.constr_basis ℕ v i).symm
   rw [A, addHaar_image_linearMap, b.addHaar_self, mul_one, ← LinearMap.det_toMatrix b,
@@ -583,7 +585,7 @@ as it can be zero, but it is always locally finite and translation invariant. -/
   ‖ω (finBasisOfFinrankEq ℝ G _i.out)‖₊ • (finBasisOfFinrankEq ℝ G _i.out).addHaar
 
 theorem _root_.AlternatingMap.measure_parallelepiped (ω : G [⋀^Fin n]→ₗ[ℝ] ℝ)
-    (v : Fin n → G) : ω.measure (parallelepiped v) = ENNReal.ofReal |ω v| := by
+    (v : Fin n → G) : ω.measure (parallelepiped ℝ v) = ENNReal.ofReal |ω v| := by
   conv_rhs => rw [ω.eq_smul_basis_det (finBasisOfFinrankEq ℝ G _i.out)]
   simp only [addHaar_parallelepiped, AlternatingMap.measure, ENNReal.smul_def,
     smul_apply, smul_eq_mul, abs_mul, ENNReal.ofReal_mul (abs_nonneg _),
@@ -648,7 +650,7 @@ theorem tendsto_addHaar_inter_smul_zero_of_density_zero_aux1 (s : Set E) (x : E)
         μ (s ∩ ({x} + r • t)) / μ (closedBall x r) * (μ (closedBall x r) / μ ({x} + r • u)))
       (𝓝[>] 0) (𝓝 (0 * (μ (closedBall x 1) / μ ({x} + u)))) := by
     apply ENNReal.Tendsto.mul A _ B (Or.inr ENNReal.zero_ne_top)
-    simp [ENNReal.div_eq_top, h'u, measure_closedBall_lt_top.ne]
+    simp [h'u, measure_closedBall_lt_top.ne]
   simp only [zero_mul] at C
   apply C.congr' _
   filter_upwards [self_mem_nhdsWithin]

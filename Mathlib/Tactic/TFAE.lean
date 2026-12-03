@@ -162,7 +162,6 @@ example : TFAE [P, Q, R] := by
 -/
 syntax (name := tfaeFinish) "tfae_finish" : tactic
 
-
 /-! ### Setup -/
 
 open List Lean Meta Expr Elab Tactic Mathlib.Tactic Qq
@@ -344,7 +343,6 @@ end Mathlib.Tactic.TFAE
 
 This syntax and its implementation, which behaves like "Mathlib `have`" is deprecated; we preserve
 it here to provide graceful deprecation behavior.
-
 -/
 
 /-- Re-enables "goal-style" syntax for `tfae_have` when `true`. -/

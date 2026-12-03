@@ -10,7 +10,6 @@ public import Mathlib.Order.Monotone.Basic
 
 /-!
 # Monotone functions on bounded orders
-
 -/
 
 public section
@@ -53,7 +52,6 @@ section Logic
 /-!
 #### In this section we prove some properties about monotone and antitone operations on `Prop`
 -/
-
 
 section Preorder
 

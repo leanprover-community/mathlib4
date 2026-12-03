@@ -32,11 +32,9 @@ To prove something for an arbitrary integrable function, a useful theorem is
 ## Tags
 
 integrable
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -65,9 +63,9 @@ scoped notation "Integrable[" mα "]" => @Integrable _ _ _ _ mα
 theorem memLp_one_iff_integrable {f : α → ε} : MemLp f 1 μ ↔ Integrable f μ := by
   refine ⟨fun hf ↦ ⟨hf.aestronglyMeasurable, ?_⟩, fun ⟨hfm, hfi⟩ ↦ ?_⟩
   · rw [hasFiniteIntegral_iff_eNorm, ← eLpNorm_one_eq_lintegral_eNorm hf.aestronglyMeasurable]
-    exact hf
-  · rw [MemLp, eLpNorm_one_eq_lintegral_eNorm hfm, ← hasFiniteIntegral_iff_eNorm]
-    exact hfi
+    rwa [memLp_iff_eLpNorm_of_pos (by simp)] at hf
+  · rwa [memLp_iff_eLpNorm_of_pos (by simp), eLpNorm_one_eq_lintegral_eNorm hfm,
+      ← hasFiniteIntegral_iff_eNorm]
 
 @[fun_prop]
 theorem Integrable.aestronglyMeasurable {f : α → ε} (hf : Integrable f μ) :
@@ -292,7 +290,7 @@ theorem Integrable.of_measure_le_smul {ε} [TopologicalSpace ε] [ESeminormedAdd
 theorem Integrable.add_measure [PseudoMetrizableSpace ε]
     {f : α → ε} (hμ : Integrable f μ) (hν : Integrable f ν) :
     Integrable f (μ + ν) := by
-  simp_rw [← memLp_one_iff_integrable, memLp_iff] at hμ hν ⊢
+  simp_rw [← memLp_one_iff_integrable, memLp_iff_eLpNorm_of_pos zero_lt_one] at hμ hν ⊢
   rw [eLpNorm_one_add_measure, ENNReal.add_lt_top]
   simp [hμ, hν]
 
@@ -609,12 +607,12 @@ theorem Integrable.essSup_smul {R : Type*} [NormedRing R] [Module R β] [IsBound
     {f : α → β} (hf : Integrable f μ) {g : α → R}
     (g_aestronglyMeasurable : AEStronglyMeasurable g μ) (ess_sup_g : essSup (‖g ·‖ₑ) μ ≠ ∞) :
     Integrable (fun x : α => g x • f x) μ := by
-  rw [← memLp_one_iff_integrable] at *
+  rw [← memLp_one_iff_integrable, memLp_iff_eLpNorm_of_pos zero_lt_one] at *
   have hg' : eLpNorm g ∞ μ ≠ ∞ := by rwa [eLpNorm_exponent_top g_aestronglyMeasurable]
   calc
     eLpNorm (fun x : α => g x • f x) 1 μ ≤ _ := by
       simpa using! MeasureTheory.eLpNorm_smul_le_mul_eLpNorm_of_pos (p := ∞) (q := 1) zero_lt_one
-    _ < ∞ := ENNReal.mul_lt_top hg'.lt_top hf
+    _ < ∞ := by finiteness
 
 /-- Hölder's inequality for integrable functions: the scalar multiplication of an integrable
 scalar-valued function by a vector-value function with finite essential supremum is integrable. -/
@@ -622,12 +620,12 @@ theorem Integrable.smul_essSup {𝕜 : Type*} [NormedRing 𝕜] [MulActionWithZe
     [IsBoundedSMul 𝕜 β] {f : α → 𝕜} (hf : Integrable f μ) {g : α → β}
     (g_aestronglyMeasurable : AEStronglyMeasurable g μ) (ess_sup_g : essSup (‖g ·‖ₑ) μ ≠ ∞) :
     Integrable (fun x : α => f x • g x) μ := by
-  rw [← memLp_one_iff_integrable] at *
+  rw [← memLp_one_iff_integrable, memLp_iff_eLpNorm_of_pos zero_lt_one] at *
   have hg' : eLpNorm g ∞ μ ≠ ∞ := by rwa [eLpNorm_exponent_top g_aestronglyMeasurable]
   calc
     eLpNorm (fun x : α => f x • g x) 1 μ ≤ _ := by
       simpa using! MeasureTheory.eLpNorm_smul_le_mul_eLpNorm_of_pos (p := 1) (q := ∞) zero_lt_one
-    _ < ∞ := ENNReal.mul_lt_top hf hg'.lt_top
+    _ < ∞ := by finiteness
 
 theorem integrable_eNorm_iff {f : α → ε} (hf : AEStronglyMeasurable f μ) :
     Integrable (‖f ·‖ₑ) μ ↔ Integrable f μ := by
@@ -689,11 +687,7 @@ theorem Integrable.measure_eNorm_ge_lt_top {E : Type*} [TopologicalSpace E] [Con
     μ { x | ε ≤ ‖f x‖ₑ } < ∞ := by
   refine meas_ge_le_mul_pow_eLpNorm_eNorm μ one_ne_zero one_ne_top hε.ne' (by simp [hε'])
     |>.trans_lt ?_
-  apply ENNReal.mul_lt_top
-  · simpa only [ENNReal.toReal_one, ENNReal.rpow_one, ENNReal.inv_lt_top, ENNReal.ofReal_pos]
-      using hε
-  · simpa only [ENNReal.toReal_one, ENNReal.rpow_one] using
-      (memLp_one_iff_integrable.2 hf).eLpNorm_lt_top
+  finiteness [(memLp_one_iff_integrable.2 hf).eLpNorm_lt_top]
 
 @[deprecated (since := "2026-11-06")]
 alias Integrable.measure_enorm_ge_lt_top := Integrable.measure_eNorm_ge_lt_top
@@ -906,7 +900,7 @@ noncomputable def withDensitySMulLI {f : α → ℝ≥0} (f_meas : Measurable f)
     rcases eq_or_ne (f x) 0 with (hx | hx)
     · simp only [hx, zero_smul, add_zero]
     · rw [h'' _, Pi.add_apply, smul_add]
-      simpa only [Ne, ENNReal.coe_eq_zero] using hx
+      simpa
   map_smul' := by
     intro r u
     ext1
@@ -919,7 +913,7 @@ noncomputable def withDensitySMulLI {f : α → ℝ≥0} (f_meas : Measurable f)
     rcases eq_or_ne (f x) 0 with (hx | hx)
     · simp only [hx, zero_smul, smul_zero]
     · rw [h _, smul_comm, Pi.smul_apply]
-      simpa only [Ne, ENNReal.coe_eq_zero] using hx
+      simpa
   norm_map' := by
     intro u
     change ‖(memL1_smul_of_L1_withDensity f_meas u).toLp (fun x => f x • u x)‖ = ‖u‖
@@ -949,7 +943,7 @@ theorem mem_L1_toReal_of_lintegral_ne_top {f : α → ℝ≥0∞} (hfm : AEMeasu
     (hfi : ∫⁻ x, f x ∂μ ≠ ∞) : MemLp (fun x ↦ (f x).toReal) 1 μ := by
   have hfm' : AEStronglyMeasurable (fun x ↦ (f x).toReal) μ :=
     (AEMeasurable.ennreal_toReal hfm).aestronglyMeasurable
-  rw [memLp_iff, eLpNorm_one_eq_lintegral_eNorm hfm']
+  rw [memLp_iff_eLpNorm_of_pos zero_lt_one, eLpNorm_one_eq_lintegral_eNorm hfm']
   exact hasFiniteIntegral_toReal_of_lintegral_ne_top hfi
 
 theorem integrable_toReal_of_lintegral_ne_top {f : α → ℝ≥0∞} (hfm : AEMeasurable f μ)
@@ -958,21 +952,18 @@ theorem integrable_toReal_of_lintegral_ne_top {f : α → ℝ≥0∞} (hfm : AEM
 
 lemma integrable_toReal_iff {f : α → ℝ≥0∞} (hf : AEMeasurable f μ) (hf_ne_top : ∀ᵐ x ∂μ, f x ≠ ∞) :
     Integrable (fun x ↦ (f x).toReal) μ ↔ ∫⁻ x, f x ∂μ ≠ ∞ := by
-  rw [Integrable, hasFiniteIntegral_toReal_iff hf_ne_top]
-  simp only [hf.ennreal_toReal.aestronglyMeasurable, ne_eq, true_and]
+  simp [Integrable, hasFiniteIntegral_toReal_iff hf_ne_top, hf.ennreal_toReal.aestronglyMeasurable]
 
 lemma lintegral_ofReal_ne_top_iff_integrable {f : α → ℝ}
     (hfm : AEStronglyMeasurable f μ) (hf : 0 ≤ᵐ[μ] f) :
     ∫⁻ a, ENNReal.ofReal (f a) ∂μ ≠ ∞ ↔ Integrable f μ := by
-  rw [Integrable, hasFiniteIntegral_iff_ofReal hf]
-  simp [hfm]
+  simp [Integrable, hasFiniteIntegral_iff_ofReal hf, hfm]
 
 end ENNReal
 
 section PosPart
 
 /-! ### Lemmas used for defining the positive part of an `L¹` function -/
-
 
 @[fun_prop]
 theorem Integrable.pos_part {f : α → ℝ} (hf : Integrable f μ) :
