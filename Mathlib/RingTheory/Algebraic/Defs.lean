@@ -58,7 +58,7 @@ variable {R}
 theorem not_isAlgebraic_iff {x : A} : ¬ IsAlgebraic R x ↔ Transcendental R x :=
   .rfl
 
-@[simp]
+@[simp, push]
 theorem not_transcendental_iff {x : A} : ¬ Transcendental R x ↔ IsAlgebraic R x := by
   simp [← not_isAlgebraic_iff]
 
