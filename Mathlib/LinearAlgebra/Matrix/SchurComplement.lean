@@ -26,11 +26,9 @@ Compare with `Matrix.invertibleOfFromBlocks₁₁Invertible`.
 * `Matrix.isUnit_fromBlocks_zero₂₁`, `Matrix.isUnit_fromBlocks_zero₁₂`: invertibility of a
   block triangular matrix.
 * `Matrix.det_one_add_mul_comm`: the **Weinstein–Aronszajn identity**.
-
 -/
 
 @[expose] public section
-
 
 variable {l m n α : Type*}
 
@@ -71,7 +69,6 @@ section Triangular
 
 /-! #### Block triangular matrices -/
 
-
 /-- An upper-block-triangular matrix is invertible if its diagonal is. -/
 @[instance_reducible]
 def fromBlocksZero₂₁Invertible (A : Matrix m m α) (B : Matrix m n α) (D : Matrix n n α)
@@ -96,13 +93,13 @@ theorem invOf_fromBlocks_zero₂₁_eq (A : Matrix m m α) (B : Matrix m n α) (
     [Invertible A] [Invertible D] [Invertible (fromBlocks A B 0 D)] :
     ⅟(fromBlocks A B 0 D) = fromBlocks (⅟A) (-(⅟A * B * ⅟D)) 0 (⅟D) := by
   let := fromBlocksZero₂₁Invertible A B D
-  convert! (rfl : ⅟(fromBlocks A B 0 D) = _)
+  convert (rfl : ⅟(fromBlocks A B 0 D) = _)
 
 theorem invOf_fromBlocks_zero₁₂_eq (A : Matrix m m α) (C : Matrix n m α) (D : Matrix n n α)
     [Invertible A] [Invertible D] [Invertible (fromBlocks A 0 C D)] :
     ⅟(fromBlocks A 0 C D) = fromBlocks (⅟A) 0 (-(⅟D * C * ⅟A)) (⅟D) := by
   let := fromBlocksZero₁₂Invertible A C D
-  convert! (rfl : ⅟(fromBlocks A 0 C D) = _)
+  convert (rfl : ⅟(fromBlocks A 0 C D) = _)
 
 /-- Both diagonal entries of an invertible upper-block-triangular matrix are invertible (by reading
 off the diagonal entries of the inverse). -/
@@ -220,11 +217,9 @@ end Triangular
 
 /-! ### 2×2 block matrices -/
 
-
 section Block
 
 /-! #### General 2×2 block matrices -/
-
 
 /-- A block matrix is invertible if the bottom right corner and the corresponding Schur complement
 is. -/
@@ -233,7 +228,7 @@ def fromBlocks₂₂Invertible (A : Matrix m m α) (B : Matrix m n α) (C : Matr
     (D : Matrix n n α) [Invertible D] [Invertible (A - B * ⅟D * C)] :
     Invertible (fromBlocks A B C D) := by
   -- factor `fromBlocks` via `fromBlocks_eq_of_invertible₂₂`, and state the inverse we expect
-  convert!
+  convert
     Invertible.copy' _ _
       (fromBlocks (⅟(A - B * ⅟D * C)) (-(⅟(A - B * ⅟D * C) * B * ⅟D))
         (-(⅟D * C * ⅟(A - B * ⅟D * C))) (⅟D + ⅟D * C * ⅟(A - B * ⅟D * C) * B * ⅟D))
@@ -289,7 +284,7 @@ theorem invOf_fromBlocks₁₁_eq (A : Matrix m m α) (B : Matrix m n α) (C : M
       fromBlocks (⅟A + ⅟A * B * ⅟(D - C * ⅟A * B) * C * ⅟A) (-(⅟A * B * ⅟(D - C * ⅟A * B)))
         (-(⅟(D - C * ⅟A * B) * C * ⅟A)) (⅟(D - C * ⅟A * B)) := by
   let := fromBlocks₁₁Invertible A B C D
-  convert! (rfl : ⅟(fromBlocks A B C D) = _)
+  convert (rfl : ⅟(fromBlocks A B C D) = _)
 
 /-- If a block matrix is invertible and so is its bottom left element, then so is the corresponding
 Schur complement. -/
@@ -360,7 +355,6 @@ theorem isUnit_fromBlocks_iff_of_invertible₁₁ {A : Matrix m m α} {B : Matri
 end Block
 
 /-! ### Lemmas about `Matrix.det` -/
-
 
 section Det
 

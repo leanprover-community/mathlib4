@@ -6,9 +6,14 @@ Authors: Shing Tak Lam, Frédéric Dupuis
 module
 
 public import Mathlib.Algebra.Algebra.Spectrum.Basic
-public import Mathlib.Tactic.ContinuousFunctionalCalculus
 public import Mathlib.Algebra.Star.MonoidHom
+public import Mathlib.Algebra.Star.Pi
+public import Mathlib.Algebra.Star.Prod
 public import Mathlib.Algebra.Star.StarProjection
+public import Mathlib.Tactic.ContinuousFunctionalCalculus
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Unitary elements of a star monoid
@@ -25,7 +30,6 @@ unitary
 -/
 
 @[expose] public section
-
 
 /-- In a \*-monoid, `unitary R` is the submonoid consisting of all the elements `U` of
 `R` such that `star U * U = 1` and `U * star U = 1`.
@@ -208,6 +212,49 @@ end Monoid
 
 end Unitary
 
+namespace Prod
+variable {R S : Type*} [Monoid R] [Monoid S] [StarMul R] [StarMul S]
+
+lemma mem_unitary_iff {p : R × S} : p ∈ unitary (R × S) ↔ p.1 ∈ unitary R ∧ p.2 ∈ unitary S := by
+  simp [Unitary.mem_iff, Prod.ext_iff, and_and_and_comm]
+
+variable (R S) in
+lemma unitary_eq : unitary (R × S) = (unitary R).prod (unitary S) :=
+  Submonoid.ext fun _ => mem_unitary_iff
+
+end Prod
+
+namespace Pi
+variable {ι} {R : ι → Type*} [Π i, Monoid (R i)] [Π i, StarMul (R i)]
+
+lemma mem_unitary_iff {p : Π i, R i} : p ∈ unitary (Π i, R i) ↔ ∀ i, p i ∈ unitary (R i) := by
+  simp [Unitary.mem_iff, funext_iff, forall_and]
+
+variable (R) in
+lemma unitary_eq : unitary (Π i, R i) = .pi .univ fun i => unitary (R i) := by
+  ext
+  simp [mem_unitary_iff, Submonoid.mem_pi]
+
+@[simp]
+lemma const_mem_unitary_iff {R : Type*} [Nonempty ι] [Monoid R] [StarMul R] {r : R} :
+    Function.const ι r ∈ unitary (ι → R) ↔ r ∈ unitary R := by
+  simp [mem_unitary_iff]
+
+end Pi
+
+namespace MulOpposite
+variable {R : Type*} [Monoid R] [StarMul R]
+
+lemma mem_unitary_iff {p : Rᵐᵒᵖ} : p ∈ unitary Rᵐᵒᵖ ↔ p.unop ∈ unitary R := by
+  simp [Unitary.mem_iff, ← MulOpposite.unop_inj, and_comm]
+
+variable (R) in
+lemma unitary_eq : unitary Rᵐᵒᵖ = (unitary R).op := by
+  ext
+  simp [mem_unitary_iff]
+
+end MulOpposite
+
 section Group
 
 variable {G : Type*} [Group G] [StarMul G]
@@ -312,7 +359,6 @@ def map (f : R →⋆* S) : unitary R →⋆* unitary S where
 @[simp]
 lemma coe_map (f : R →⋆* S) (x : unitary R) : map f x = f x := rfl
 
-@[simp]
 lemma coe_map_star (f : R →⋆* S) (x : unitary R) : map f (star x) = f (star x) := rfl
 
 @[simp]

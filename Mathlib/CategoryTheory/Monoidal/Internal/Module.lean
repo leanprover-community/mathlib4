@@ -5,10 +5,14 @@ Authors: Kim Morrison
 -/
 module
 
-public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 public import Mathlib.Algebra.Category.AlgCat.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 public import Mathlib.CategoryTheory.Monoidal.Mon
+
 import Mathlib.Tactic.SuppressCompilation
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # `Mon (ModuleCat R) ≌ AlgCat R`
@@ -22,7 +26,6 @@ Moreover, this equivalence is compatible with the forgetful functors to `ModuleC
 @[expose] public section
 
 suppress_compilation
-
 
 universe v u
 
@@ -57,11 +60,11 @@ def MonObj.toRing (A : ModuleCat.{u} R) [MonObj A] : Ring A :=
     mul_assoc := fun x y z => by
       convert! congr($(ModuleCat.hom_ext_iff.mp (mul_assoc A)) (x ⊗ₜ y ⊗ₜ z))
     left_distrib := fun x y z => by
-      convert! μ[A].hom.map_add (x ⊗ₜ y) (x ⊗ₜ z)
+      convert μ[A].hom.map_add (x ⊗ₜ y) (x ⊗ₜ z)
       rw [← TensorProduct.tmul_add]
       rfl
     right_distrib := fun x y z => by
-      convert! μ[A].hom.map_add (x ⊗ₜ z) (y ⊗ₜ z)
+      convert μ[A].hom.map_add (x ⊗ₜ z) (y ⊗ₜ z)
       rw [← TensorProduct.add_tmul]
       rfl
     zero_mul := fun x => show μ[A] _ = 0 by

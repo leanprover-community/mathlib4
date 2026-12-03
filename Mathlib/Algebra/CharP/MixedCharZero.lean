@@ -11,6 +11,7 @@ public import Mathlib.Algebra.IsPrimePow
 public import Mathlib.RingTheory.Ideal.Maximal
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
 public import Mathlib.RingTheory.LocalRing.Defs
+
 import Mathlib.Algebra.CharP.LocalRing
 
 /-!
@@ -47,7 +48,7 @@ characteristic case for convenience:
 - `split_by_characteristic_domain` : In a domain we can assume that `p` is prime.
 - `split_by_characteristic_localRing` : In a local ring we can assume that `p` is a prime power.
 
-## Implementation Notes
+## Implementation notes
 
 We use the terms `EqualCharZero` and `AlgebraRat` despite there not being any such definitions
 in mathlib.
@@ -125,7 +126,7 @@ lemma reduce_to_maximal_ideal {p : ℕ} (hp : Nat.Prime p) :
     · exact hM_max
     · cases CharP.exists (R ⧸ M) with
       | intro r hr =>
-        convert! hr
+        convert hr
         have r_dvd_p : r ∣ p := by
           rw [← CharP.cast_eq_zero_iff (R ⧸ M) r p]
           convert! congr(Ideal.Quotient.factor hM_ge $(CharP.cast_eq_zero (R ⧸ I) p))

@@ -38,7 +38,6 @@ This is the first submodule appearing in Goursat's lemma. See `Subgroup.goursat`
 def goursatFst : Submodule R M :=
   (LinearMap.ker <| (LinearMap.snd R M N).comp L.subtype).map ((LinearMap.fst R M N).comp L.subtype)
 
-
 variable (L) in
 /-- For `L` a subgroup of `M × N`, `L.goursatSnd` is the kernel of the projection map `L → M`,
 considered as a subgroup of `N`.
@@ -109,11 +108,11 @@ lemma goursat : ∃ (M' : Submodule R M) (N' : Submodule R N) (M'' : Submodule R
   let L' : Submodule R (M' × N') := LinearMap.range (P.prod Q)
   have hL₁' : Surjective (Prod.fst ∘ L'.subtype) := by
     simp only [← coe_fst (R := R), ← coe_comp, ← range_eq_top, LinearMap.range_comp, range_subtype]
-    simpa only [L', ← LinearMap.range_comp, fst_prod, range_eq_top] using
+    simpa only [L', ← LinearMap.range_comp, LinearMap.fst_comp_prod, range_eq_top] using
       (LinearMap.fst ..).submoduleMap_surjective L
   have hL₂' : Surjective (Prod.snd ∘ L'.subtype) := by
     simp only [← coe_snd (R := R), ← coe_comp, ← range_eq_top, LinearMap.range_comp, range_subtype]
-    simpa only [L', ← LinearMap.range_comp, snd_prod, range_eq_top] using
+    simpa only [L', ← LinearMap.range_comp, LinearMap.snd_comp_prod, range_eq_top] using
       (LinearMap.snd ..).submoduleMap_surjective L
   obtain ⟨e, he⟩ := goursat_surjective hL₁' hL₂'
   use M', N', L'.goursatFst, L'.goursatSnd, e
@@ -130,7 +129,7 @@ lemma goursat : ∃ (M' : Submodule R M) (N' : Submodule R N) (M'' : Submodule R
       Subtype.exists, Prod.exists, LinearMap.prodMap_apply, subtype_apply, Prod.mk.injEq,
       snd_apply, fst_apply, Subtype.ext_iff, submoduleMap_coe_apply]
       grind
-  · convert! goursatFst_prod_goursatSnd_le (range <| P.prod Q)
+  · convert goursatFst_prod_goursatSnd_le (range <| P.prod Q)
     simp only [ker_prodMap, ker_mkQ, Submodule.ext_iff]
     grind
 

@@ -15,8 +15,8 @@ The pretriangulated structure on `Cᵒᵖ` was constructed in the file
 that `Cᵒᵖ` is triangulated if `C` is triangulated.
 
 ## References
-* [Jean-Louis Verdier, *Des catégories dérivées des catégories abéliennes*][verdier1996]
 
+* [Jean-Louis Verdier, *Des catégories dérivées des catégories abéliennes*][verdier1996]
 -/
 
 public section
@@ -32,7 +32,6 @@ variable (C : Type*) [Category* C] [HasShift C ℤ] [HasZeroObject C] [Preadditi
 
 namespace Opposite
 
-set_option backward.defeqAttrib.useBackward true in
 scoped instance [IsTriangulated C] : IsTriangulated Cᵒᵖ where
   octahedron_axiom := by
     intro X₁ X₂ X₃ Z₁₂ Z₂₃ Z₁₃ u₁₂ u₂₃ u₁₃ comm v₁₂ w₁₂ h₁₂ v₂₃ w₂₃ h₂₃ v₁₃ w₁₃ h₁₃
@@ -53,7 +52,7 @@ scoped instance [IsTriangulated C] : IsTriangulated Cᵒᵖ where
       exact congr($(Functor.map_injective _ congr($(eq₂).unop)).op).symm
     · have := op_distinguished _ o.mem
       dsimp at this
-      convert! this using 2
+      convert this using 2
       rw [Category.assoc, Functor.map_comp, Functor.map_comp,
         ← opShiftFunctorEquivalence_counitIso_hom_app_shift,
         ← opShiftFunctorEquivalence_counitIso_inv_naturality_assoc, Iso.inv_hom_id_app_assoc]

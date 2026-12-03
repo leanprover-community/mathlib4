@@ -5,10 +5,9 @@ Authors: Martin Winter
 -/
 module
 
-public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 public import Mathlib.Geometry.Convex.ConvexSpace.AffineSpace
 public import Mathlib.Geometry.Convex.Hull
-public import Mathlib.Algebra.Group.Pointwise.Finset.Scalar
+public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 
 /-!
 # Convex polytopes
@@ -24,12 +23,17 @@ This file introduces convex polytopes as V-polytopes and proves basic facts abou
 * The term "polytope" usually refers to the object defined via the V-representation (convex hull
   of finitely many points), whereas the object defined via the H-representation (intersection of
   finitely many halfspaces) is referred to as "polyhedron".
-* We decided to not implement bundled polytopes until a clear usecase comes up.
+* We decided to not implement bundled polytopes until a clear use case comes up.
 
 ## TODO
 
 Future PRs will define polyhedra (using H-representations) and prove that, in vector spaces,
-polytopes are polyhedra.
+polytopes are polyhedra. The converse holds for bounded polyhedra. Both implications do not
+hold in more general modules.
+
+Future PRs will define extreme points for convex sets and prove that, in vector spaces, a
+polytope is the convex hull of its extreme points. At this point one should prefer to use
+these theorems over `exists_finset_convexHull`.
 
 ## References
 
@@ -62,7 +66,6 @@ section Semiring
 
 variable [Semiring R] [PartialOrder R] [IsStrictOrderedRing R]
 variable [ConvexSpace R X]
-
 variable {P P₁ P₂ : Set X}
 
 theorem exists_finset_convexHull (hP : IsPolytope R P) :

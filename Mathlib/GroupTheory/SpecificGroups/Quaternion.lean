@@ -38,11 +38,9 @@ inconvenient to carry around this condition we define `QuaternionGroup` also for
 ## TODO
 
 Show that `QuaternionGroup 2 ≃* (Quaternion ℤ)ˣ`.
-
 -/
 
 @[expose] public section
-
 
 /-- The (generalised) quaternion group `QuaternionGroup n` of order `4n`. It can be defined by the
 presentation $\langle a, x | a^{2n} = 1, x^2 = a^n, x^{-1}ax=a^{-1}\rangle$. We write `a i` for
@@ -261,9 +259,9 @@ theorem exponent : Monoid.exponent (QuaternionGroup n) = 2 * lcm n 2 := by
     · rw [← orderOf_dvd_iff_pow_eq_one, orderOf_xa]
       exact dvd_lcm_right (2 * n) 4
   · apply lcm_dvd
-    · convert! Monoid.order_dvd_exponent (a 1)
+    · convert Monoid.order_dvd_exponent (a 1)
       exact orderOf_a_one.symm
-    · convert! Monoid.order_dvd_exponent (xa (0 : ZMod (2 * n)))
+    · convert Monoid.order_dvd_exponent (xa (0 : ZMod (2 * n)))
       exact (orderOf_xa 0).symm
 
 end QuaternionGroup

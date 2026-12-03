@@ -9,6 +9,7 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
 public import Mathlib.LinearAlgebra.Matrix.Invertible
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
+public import Mathlib.RingTheory.Artinian.Module
 
 /-!
 # Nonsingular inverses
@@ -53,7 +54,6 @@ matrix inverse, cramer, cramer's rule, adjugate
 
 @[expose] public section
 
-
 namespace Matrix
 
 universe u u' v
@@ -64,7 +64,6 @@ open Matrix Equiv Equiv.Perm Finset
 open scoped Ring
 
 /-! ### Matrices are `Invertible` iff their determinants are -/
-
 
 section Invertible
 
@@ -82,7 +81,7 @@ def invertibleOfDetInvertible [Invertible A.det] : Invertible A where
 
 theorem invOf_eq [Invertible A.det] [Invertible A] : ⅟A = ⅟A.det • A.adjugate := by
   let := invertibleOfDetInvertible A
-  convert! (rfl : ⅟A = _)
+  convert (rfl : ⅟A = _)
 
 /-- `A.det` is invertible if `A` has a left inverse. -/
 @[instance_reducible]
@@ -105,7 +104,7 @@ def detInvertibleOfInvertible [Invertible A] : Invertible A.det :=
 
 theorem det_invOf [Invertible A] [Invertible A.det] : (⅟A).det = ⅟A.det := by
   let := detInvertibleOfInvertible A
-  convert! (rfl : _ = ⅟A.det)
+  convert (rfl : _ = ⅟A.det)
 
 /-- Together `Matrix.detInvertibleOfInvertible` and `Matrix.invertibleOfDetInvertible` form an
 equivalence, although both sides of the equiv are subsingleton anyway. -/
@@ -129,7 +128,6 @@ theorem isUnits_det_units (A : (Matrix n n α)ˣ) : IsUnit (A : Matrix n n α).d
   isUnit_iff_isUnit_det _ |>.mp A.isUnit
 
 /-! #### Variants of the statements above with `IsUnit` -/
-
 
 theorem isUnit_det_of_invertible [Invertible A] : IsUnit A.det :=
   @isUnit_of_invertible _ _ _ (detInvertibleOfInvertible A)
@@ -160,7 +158,6 @@ theorem isUnit_det_transpose (h : IsUnit A.det) : IsUnit Aᵀ.det := by
   exact h
 
 /-! ### A noncomputable `Inv` instance  -/
-
 
 /-- The inverse of a square matrix, when it is invertible (and zero otherwise). -/
 noncomputable instance inv : Inv (Matrix n n α) :=
@@ -359,14 +356,20 @@ theorem mulVec_injective_iff_isUnit {A : Matrix m m K} :
   rw [← isUnit_transpose, ← vecMul_injective_iff_isUnit]
   simp_rw [vecMul_transpose]
 
-theorem linearIndependent_rows_iff_isUnit {A : Matrix m m K} :
-    LinearIndependent K A.row ↔ IsUnit A := by
-  rw [← col_transpose, ← mulVec_injective_iff, ← coe_mulVecLin, mulVecLin_transpose,
-    ← vecMul_injective_iff_isUnit, coe_vecMulLinear]
+theorem linearIndependent_row_iff_isUnit {R : Type*} [Ring R] [IsArtinianRing R]
+    {A : Matrix m m R} : LinearIndependent R A.row ↔ IsUnit A := by
+  rw [IsArtinianRing.isUnit_iff_isRightRegular, isRightRegular_iff_vecMul_injective,
+    vecMul_injective_iff]
 
-theorem linearIndependent_cols_iff_isUnit {A : Matrix m m K} :
-    LinearIndependent K A.col ↔ IsUnit A := by
-  rw [← row_transpose, linearIndependent_rows_iff_isUnit, isUnit_transpose]
+@[deprecated (since := "2026-09-21")] alias linearIndependent_rows_iff_isUnit :=
+  linearIndependent_row_iff_isUnit
+
+theorem linearIndependent_col_iff_isUnit [IsArtinianRing R] {A : Matrix m m R} :
+    LinearIndependent R A.col ↔ IsUnit A := by
+  rw [← row_transpose, linearIndependent_row_iff_isUnit, isUnit_transpose]
+
+@[deprecated (since := "2026-09-21")] alias linearIndependent_cols_iff_isUnit :=
+  linearIndependent_col_iff_isUnit
 
 theorem vecMul_surjective_of_invertible (A : Matrix m m R) [Invertible A] :
     Function.Surjective A.vecMul :=
@@ -384,13 +387,19 @@ theorem mulVec_injective_of_invertible (A : Matrix m m K) [Invertible A] :
     Function.Injective A.mulVec :=
   mulVec_injective_iff_isUnit.2 <| isUnit_of_invertible A
 
-theorem linearIndependent_rows_of_invertible (A : Matrix m m K) [Invertible A] :
-    LinearIndependent K A.row :=
-  linearIndependent_rows_iff_isUnit.2 <| isUnit_of_invertible A
+theorem linearIndependent_row_of_invertible {R : Type*} [Ring R] [IsArtinianRing R]
+    (A : Matrix m m R) [Invertible A] : LinearIndependent R A.row :=
+  linearIndependent_row_iff_isUnit.2 <| isUnit_of_invertible A
 
-theorem linearIndependent_cols_of_invertible (A : Matrix m m K) [Invertible A] :
-    LinearIndependent K A.col :=
-  linearIndependent_cols_iff_isUnit.2 <| isUnit_of_invertible A
+@[deprecated (since := "2026-09-21")] alias linearIndependent_rows_of_invertible :=
+  linearIndependent_row_of_invertible
+
+theorem linearIndependent_col_of_invertible [IsArtinianRing R] (A : Matrix m m R) [Invertible A] :
+    LinearIndependent R A.col :=
+  linearIndependent_col_iff_isUnit.2 <| isUnit_of_invertible A
+
+@[deprecated (since := "2026-09-21")] alias linearIndependent_cols_of_invertible :=
+  linearIndependent_col_of_invertible
 
 end vecMul
 
@@ -474,8 +483,10 @@ theorem right_inv_eq_right_inv (h : A * B = 1) (g : A * C = 1) : B = C := by
   rw [← inv_eq_right_inv h, ← inv_eq_right_inv g]
 
 /-- The right inverse of matrix A equals the left inverse of A when they exist. -/
-theorem right_inv_eq_left_inv (h : A * B = 1) (g : C * A = 1) : B = C := by
-  rw [← inv_eq_right_inv h, ← inv_eq_left_inv g]
+theorem right_inv_eq_left_inv {m n α : Type*}
+    [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n] [Semiring α]
+    {A : Matrix m n α} {B C : Matrix n m α} (h : A * B = 1) (g : C * A = 1) : B = C := by
+  rw [← Matrix.one_mul B, ← g, Matrix.mul_assoc, h, Matrix.mul_one]
 
 theorem inv_inj (h : A⁻¹ = B⁻¹) (h' : IsUnit A.det) : A = B := by
   refine left_inv_eq_left_inv (mul_nonsing_inv _ h') ?_
@@ -668,7 +679,6 @@ Note that the simp-normal form of `Matrix.reindex` is `Matrix.submatrix`, so we 
 results about only the latter.
 -/
 
-
 section Submatrix
 
 variable [Fintype m]
@@ -688,7 +698,7 @@ def invertibleOfSubmatrixEquivInvertible (A : Matrix m m α) (e₁ e₂ : n ≃ 
   invertibleOfRightInverse _ ((⅟(A.submatrix e₁ e₂)).submatrix e₂.symm e₁.symm) <| by
     have : A = (A.submatrix e₁ e₂).submatrix e₁.symm e₂.symm := by simp
     conv in _ * _ =>
-      congr
+      enter [1]
       rw [this]
     rw [Matrix.submatrix_mul_equiv, mul_invOf_self, submatrix_one_equiv]
 
@@ -756,9 +766,7 @@ theorem inv_kronecker [Fintype m] [DecidableEq m]
   · apply inv_eq_right_inv
     rw [← mul_kronecker_mul, ← one_kronecker_one, mul_nonsing_inv _ hA, mul_nonsing_inv _ hB]
 
-
 /-! ### More results about determinants -/
-
 
 section Det
 
@@ -775,7 +783,6 @@ theorem det_conj' {M : Matrix m m α} (h : IsUnit M) (N : Matrix m m α) :
 end Det
 
 /-! ### More results about traces -/
-
 
 section trace
 
