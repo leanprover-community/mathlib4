@@ -62,23 +62,20 @@ lemma sup_eq_half_smul_add_add_abs_sub' (x y : M) : x ⊔ y = (2⁻¹ : 𝕜) �
 end DivisionSemiring
 
 section
-open PartialOrder.DiscreteOrder (eq_bot)
 
-variable {R M : Type*} [Preorder R] [p : PartialOrder M] [IsDiscreteOrder M]
+variable {R M : Type*} [Preorder R] [p : PartialOrder M] [hd : IsDiscreteOrder M]
 
 instance IsDiscreteOrder.toPosSMulMono [Zero R] [SMul R M] : PosSMulMono R M := by
   constructor
   intro a ha b1 b2 hb
-  rw [eq_bot (p := p)] at hb ⊢
-  congr
+  rw [hd.le_eq hb]
 
 instance IsDiscreteOrder.toSMulPosMono [Monoid R] [AddMonoid M] [DistribMulAction R M] :
     SMulPosMono R M := by
   constructor
   intro b hb a1 a2 ha
-  rw [eq_bot (p := p)] at hb ⊢
-  rw [← hb, smul_zero, smul_zero]
-  congr
+  rw [← hd.le_eq hb]
+  rw [smul_zero, smul_zero]
 
 instance IsDiscreteOrder.toIsOrderedModule [Zero R] [Monoid R]
     [AddMonoid M] [DistribMulAction R M] : IsOrderedModule R M where

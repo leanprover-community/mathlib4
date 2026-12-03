@@ -229,4 +229,9 @@ lemma lt_or_eq_of_le : a ≤ b → a < b ∨ a = b := open scoped Classical in D
 @[to_dual le_iff_lt_or_eq']
 lemma le_iff_lt_or_eq : a ≤ b ↔ a < b ∨ a = b := open scoped Classical in Decidable.le_iff_lt_or_eq
 
+/-- This typeclass allows automatic deduction of order properties
+for types equipped with the discrete order. -/
+class IsDiscreteOrder (α : Type*) [p : PartialOrder α] : Prop where
+  le_eq {a : α} {b : α} : a ≤ b → a = b
+
 end PartialOrder

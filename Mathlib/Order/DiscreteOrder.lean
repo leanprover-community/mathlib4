@@ -37,21 +37,8 @@ instance orderBot : OrderBot (PartialOrder α) where
 @[simp] theorem bot_le_iff_eq {x y : α} : (⊥ : PartialOrder α).le x y ↔ x = y :=
   Iff.rfl
 
-instance (α : Type*) : @IsDiscreteOrder α ⊥ :=
+instance orderBot.IsDiscreteOrder : @IsDiscreteOrder α ⊥ :=
   @IsDiscreteOrder.mk α (⊥ : PartialOrder α)
-    (by rw [IsBot.isMin_iff]; exact orderBot.bot_le)
-
-namespace DiscreteOrder
-
-variable [p : PartialOrder α] [d : IsDiscreteOrder α]
-
-theorem eq_bot : p = ⊥ :=
-  (IsBot.isMin_iff orderBot.bot_le).mp d.isMin
-
-theorem le_iff_eq (a b : α) : a ≤ b ↔ a = b := by
-  rw [eq_bot (p := p)]
-  exact bot_le_iff_eq
-
-end DiscreteOrder
+    (by intro a b hab; exact hab)
 
 end PartialOrder
