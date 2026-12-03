@@ -26,7 +26,7 @@ Taking `S` to be a single node gives Humphreys' step (4); taking `S` to be a pat
 
 ## Main results
 
-* `Matrix.IsGeneralizedCartan.sum_mul_lt_four`: the inequality for a set on which the symmetriser is
+* `Matrix.IsFiniteCartan.sum_mul_lt_four`: the inequality for a set on which the symmetriser is
   constant.
 * `Matrix.IsFiniteCartan.path_sum_mul_lt_four`: the inequality for a path of simple bonds.
 * `Matrix.IsFiniteCartan.sum_mul_lt_four_of_notMem`: a node carries fewer than four bonds.
@@ -86,14 +86,21 @@ lemma sum_path_le {k : ℕ} (f : Fin (k + 1) → ι)
       (by simpa using hadj (Fin.last k))).trans ?_
     exact ih _ fun i ↦ by simpa using hadj i.castSucc
 
+end IsGeneralizedCartan
+
+namespace IsFiniteCartan
+
+variable [Fintype ι] [DecidableEq ι] (hM : M.IsFiniteCartan)
+include hM
+
 /-- **Master inequality.** Let `d` be a positive symmetriser of `M`, so that `xᵀ (D M) x > 0` for
 `x ≠ 0`. If `d` is constant on the set `S`, the entries of `M` on `S` sum to at most `2`
 and `N` is disjoint from `S`, then the bonds between `S` and `N` number fewer than four.
 
 With `γⱼ = ∑_{s ∈ S} Mⱼₛ`, expanding the positivity of the form at `2 · 1_S - ∑_{j ∈ N} γⱼ eⱼ` gives
 `∑_{j ∈ N} dⱼ γⱼ² < 4 d_S`, and `dⱼ γⱼ² ≥ d_S ∑_{s ∈ S} Mₛⱼ Mⱼₛ`. -/
-theorem sum_mul_lt_four [Fintype ι] {d : ι → ℤ} (hd : (diagonal d * M).PosDef) {S N : Finset ι}
-    {c : ℤ} (hSN : Disjoint S N) (hc : ∀ s ∈ S, d s = c) (hq : ∑ s ∈ S, ∑ t ∈ S, M s t ≤ 2) :
+theorem sum_mul_lt_four {d : ι → ℤ} (hd : (diagonal d * M).PosDef) {S N : Finset ι} {c : ℤ}
+    (hSN : Disjoint S N) (hc : ∀ s ∈ S, d s = c) (hq : ∑ s ∈ S, ∑ t ∈ S, M s t ≤ 2) :
     ∑ j ∈ N, ∑ s ∈ S, M s j * M j s < 4 := by
   rcases S.eq_empty_or_nonempty with rfl | ⟨s₀, hs₀⟩; · simp
   have hsym (i j : ι) : d i * M i j = d j * M j i := by simpa using hd.isHermitian.apply j i
@@ -143,13 +150,6 @@ theorem sum_mul_lt_four [Fintype ι] {d : ι → ℤ} (hd : (diagonal d * M).Pos
       _ ≤ d j * γ j ^ 2 := mul_le_mul_of_nonneg_left hsq (hdpos j).le
   refine lt_of_mul_lt_mul_left ?_ hc0.le
   linarith [mul_le_mul_of_nonneg_left hq hc0.le]
-
-end IsGeneralizedCartan
-
-namespace IsFiniteCartan
-
-variable [Fintype ι] [DecidableEq ι] (hM : M.IsFiniteCartan)
-include hM
 
 /-- Fewer than four bonds leave a path `f 0, …, f k` of simple bonds. A simple bond forces equal
 symmetriser entries at its ends, so the symmetriser is constant on the path. -/
