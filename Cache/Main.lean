@@ -72,8 +72,10 @@ Options:
   --lake-cache       (get, get!, put) Transfer mathlib and its dependencies in
                      the format of Lake's cache, for the mathlib commit of
                      --scope (default: the revision of mathlib that
-                     lake-manifest.json pins, else HEAD). `get --lake-cache`
-                     takes no ARGS; `get! --lake-cache` downloads again.
+                     lake-manifest.json pins, else HEAD). With ARGS,
+                     `get --lake-cache` writes only the mappings, and
+                     `lake build` downloads the artifacts that it needs.
+                     `get! --lake-cache` downloads again.
                      `put --lake-cache` needs --staging-dir= and is internal to
                      mathlib CI. Accepts only --scope= and --staging-dir=.
                      --lake-cache=false turns it off, also when

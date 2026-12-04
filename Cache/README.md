@@ -148,7 +148,7 @@ lake build
 - `get! --lake-cache` downloads the revision files and the artifacts again.
 - `MATHLIB_USE_LAKE_CACHE=1` selects `--lake-cache` for `get`, `get!` and `put`. With it, the `lake update` hook of mathlib also reads Lake's cache. `--lake-cache=false` overrides it for one command.
 - Run the command through `lake exe`, which sets `LAKE_CACHE_DIR` to the Lake cache of the workspace. Under elan, this is a cache of the toolchain, not a directory of the workspace.
-- `get --lake-cache` takes no module or file arguments.
+- `get --lake-cache` with module or file arguments, such as `lake exe cache get --lake-cache MyProject.Basic`, writes only the mappings of Lake's cache. `lake build MyProject.Basic` then downloads the artifacts of the modules that it builds, from the `mathlib-lakecache` service that mathlib's lakefile declares. Lake downloads these artifacts one at a time, so for a whole build `get --lake-cache` without arguments is faster.
 
 Lake's cache holds the builds of master commits, which mathlib CI publishes to `https://lakecache.mathlib.org`. For any other commit, such as a pull request branch, use `lake exe cache get` without `--lake-cache`. The `.ltar` cache that the other sections describe serves work on mathlib itself.
 

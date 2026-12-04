@@ -61,6 +61,11 @@ def revisionScope (name slug commit : String) : String :=
 /-- The default download root of `get`. Mathlib CI publishes to it. -/
 def defaultGetURL : String := "https://lakecache.mathlib.org"
 
+/-- The cache service that mathlib's lakefile declares for the artifacts under `defaultGetURL`.
+The mappings that `get` writes name it, so `lake build` downloads an artifact that Lake's cache
+does not have. -/
+def serviceName : String := "mathlib-lakecache"
+
 /-- The URL of an artifact under `root`. Lake names every remote artifact `<hash>.art`, whatever
 the extension of the local file. -/
 def artifactURL (root scope : String) (descr : ArtifactDescr) : String :=
@@ -263,12 +268,17 @@ and the artifacts again. `get` warns when the workspace pins a package of mathli
 another revision, or takes it from a local directory: Lake then builds that package and its
 importers from source.
 
+With `mappingsOnly := true`, `get` writes the mappings and downloads no artifact. `lake build` then
+downloads the artifacts of the modules that it builds, from the service `serviceName` that
+mathlib's lakefile declares. That service reads `defaultGetURL`, also when
+`MATHLIB_LAKE_CACHE_GET_URL` is set.
+
 Lake can download the build archive of a dependency from Reservoir or from a GitHub release when
 the dependency has no build directory. After it finds mathlib's revision file, `get` creates the
 build directory of every Git package of mathlib's workspace, so the outputs come only from Lake's
 cache or from a local build. Path dependencies get no directory.
 -/
-def get (target : Target) (force := false) : CacheM Unit := do
+def get (target : Target) (force := false) (mappingsOnly := false) : CacheM Unit := do
   let root := (normalizeBaseURL (← IO.getEnv "MATHLIB_LAKE_CACHE_GET_URL")).getD defaultGetURL
   let some cacheDir ← getEnvNonEmpty "LAKE_CACHE_DIR"
     | throw <| IO.userError "`cache get --lake-cache` needs LAKE_CACHE_DIR.\n\
@@ -315,9 +325,14 @@ def get (target : Target) (force := false) : CacheM Unit := do
       | IO.eprintln s!"Warning: the Lake cache has no outputs of {name} for commit \
           {target.rev}; {name} builds from source."
         continue
-    cache.writeMap name map (remoteScope? := some artScope)
+    cache.writeMap name map (service? := some (.ofString serviceName))
+      (remoteScope? := some artScope)
+    if mappingsOnly then continue
     let descrs ← runLogger map.collectOutputDescrs
     downloadWithProgress name descrs.size (service.downloadArtifacts descrs cache artScope force)
+  if mappingsOnly then
+    IO.println "Lake's cache has the mappings of mathlib and its dependencies. `lake build` \
+      downloads the artifacts of the modules that it builds."
 
 /-- The environment variable that selects `--lake-cache` for `get`, `get!` and `put`. -/
 def lakeEnvVar : String := "MATHLIB_USE_LAKE_CACHE"
@@ -341,8 +356,8 @@ def lakeCacheOpt? (options : List String) : Except String (Option Bool) :=
 /-- Runs a command of `cache` on Lake's cache and returns `true` when `--lake-cache` or
 `MATHLIB_USE_LAKE_CACHE` selects it. Otherwise returns `false`, and the caller uses the legacy
 cache. The option overrides the variable. `--scope=REF` selects the mathlib commit, and `put`
-needs `--staging-dir=DIR`. Exits with code 1 on an invalid option or command, and when the
-command fails. -/
+needs `--staging-dir=DIR`. With module or file arguments, `get` writes only the mappings. Exits
+with code 1 on an invalid option or command, and when the command fails. -/
 def runIfSelected (args options : List String) : CacheM Bool := do
   let override? ← match lakeCacheOpt? options with
     | .ok value => pure value
@@ -371,9 +386,9 @@ def runIfSelected (args options : List String) : CacheM Bool := do
       let some dir ← Cli.parseNamedOpt "staging-dir" options
         | fail "`cache put --lake-cache` needs `--staging-dir=DIR`."
       pure (put dir ·)
-    | "get" :: _ | "get!" :: _ =>
-      fail "`cache get --lake-cache` takes no module or file arguments.\n\
-        Note: `--lake-cache` downloads the outputs of every package of mathlib's workspace."
+    -- Lake selects the artifacts of the modules: `lake build` downloads the ones that it needs.
+    | "get" :: _ => pure (get · (mappingsOnly := true))
+    | "get!" :: _ => pure (get · (force := true) (mappingsOnly := true))
     | cmd :: _ =>
       fail s!"The command '{cmd}' does not work with `--lake-cache`.\n\
         Note: `--lake-cache` works with {", ".intercalate lakeCommands}."
