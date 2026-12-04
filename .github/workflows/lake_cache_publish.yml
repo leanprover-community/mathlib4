@@ -16,8 +16,9 @@ name: Publish Lake cache
 # published ancestor limits the packing to the modules that changed. The
 # `publish` job uploads the staged set with a short-lived credential from the
 # cache broker. The `consume` job then builds a project that requires mathlib
-# at the published commit, on Linux, macOS and Windows, and fails if `lake
-# build` compiles any module outside the project after `lake exe cache get`.
+# at the published commit, on Linux, macOS and Windows. It fails if `lake
+# build` compiles any module outside the project, first after `lake exe cache
+# get Partial` (only the mappings) and then after `lake exe cache get`.
 # When a job fails on master, `report_failure` posts to Zulip.
 #
 # A completed run of "continuous integration" on master publishes to
@@ -346,8 +347,12 @@ jobs:
 
           [[lean_lib]]
           name = "Downstream"
+
+          [[lean_lib]]
+          name = "Partial"
           EOF
           printf 'import Mathlib\n' > Downstream.lean
+          printf 'import Mathlib.Data.Nat.Basic\n' > Partial.lean
 
       # lean-action requires a lake-manifest.json, which `lake update` writes
       # only later. elan installs the toolchain of `lean-toolchain` on the
@@ -363,6 +368,25 @@ jobs:
       - name: lake update
         working-directory: downstream
         run: lake update --keep-toolchain
+
+      # With a module argument, `cache get` writes only the mappings, and
+      # `lake build` downloads the artifacts of the modules that it builds.
+      - name: lake exe cache get Partial
+        working-directory: downstream
+        run: lake exe cache get Partial
+
+      - name: lake build Partial
+        working-directory: downstream
+        run: |
+          set -o pipefail
+          lake build Partial 2>&1 | tee partial.log
+          echo "Fetched: $(grep -cE '\] Fetched ' partial.log || true)"
+          rebuilt="$(grep -E '\] Built ' partial.log | grep -v '\] Built Partial' || true)"
+          if [ -n "${rebuilt}" ]; then
+            echo "::error::lake build Partial compiled $(printf '%s\n' "${rebuilt}" | wc -l | tr -d ' ') module(s) outside the project after lake exe cache get Partial:"
+            printf '%s\n' "${rebuilt}"
+            exit 1
+          fi
 
       - name: lake exe cache get
         working-directory: downstream
