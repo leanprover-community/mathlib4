@@ -291,27 +291,29 @@ lemma trace_comp_cycle' (f : M →ₗ[R] N) (g : N →ₗ[R] P) (h : P →ₗ[R]
   rw [trace_comp_comm', ← comp_assoc]
 
 @[simp]
-theorem trace_conj' (f : M →ₗ[R] M) (e : M ≃ₗ[R] N) : trace R N (e.conj f) = trace R M f := by
+theorem trace_conj (f : M →ₗ[R] M) (e : M ≃ₗ[R] N) : trace R N (e.conj f) = trace R M f := by
   classical
   by_cases hM : ∃ s : Finset M, Nonempty (Basis s R M)
-  · obtain ⟨s, ⟨b⟩⟩ := hM
+  · let b := hM.choose_spec.some
     have := Module.Finite.of_basis b
     have := (Module.free_def R M).mpr ⟨_, ⟨b⟩⟩
     have := Module.Finite.of_basis (b.map e)
     have := (Module.free_def R N).mpr ⟨_, ⟨(b.map e).reindex (e.toEquiv.image _)⟩⟩
-    rw [e.conj_apply, trace_comp_comm', ← comp_assoc, LinearEquiv.comp_coe,
-      LinearEquiv.self_trans_symm, LinearEquiv.refl_toLinearMap, id_comp]
+    simp [e.conj_apply, trace_comp_comm', ← comp_assoc]
   · rw [trace, trace, dite_eq_right hM, dite_eq_right ?_, LinearMap.zero_apply,
       LinearMap.zero_apply]
     rintro ⟨s, ⟨b⟩⟩
     exact hM ⟨s.image e.symm, ⟨(b.map e.symm).reindex
       ((e.symm.toEquiv.image s).trans (Set.equivOfEq Finset.coe_image.symm))⟩⟩
 
+@[deprecated (since := "2026-12-04")]
+alias trace_conj' := trace_conj
+
 @[simp] theorem trace_map {K V W : Type*} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup W]
     [Module K W] {F : Type*} [EquivLike F (End K V) (End K W)] [AlgEquivClass F K _ _]
     (f : F) (x : End K V) : (f x).trace K W = x.trace K V :=
   have ⟨_, h⟩ := (AlgEquiv.ofClass f).eq_linearEquivConjAlgEquiv
-  (by simpa using congr($h x)) ▸ trace_conj' _ _
+  (by simpa using congr($h x)) ▸ trace_conj _ _
 
 @[simp] theorem _root_.Matrix.trace_map {K m n : Type*} [Field K] [Fintype m] [Fintype n]
     {F : Type*} [EquivLike F (Matrix m m K) (Matrix n n K)]
@@ -330,7 +332,7 @@ theorem trace_conj' (f : M →ₗ[R] M) (e : M ≃ₗ[R] N) : trace R N (e.conj 
 theorem IsProj.trace {p : Submodule R M} {f : M →ₗ[R] M} (h : IsProj p f) [Module.Free R p]
     [Module.Finite R p] [Module.Free R (ker f)] [Module.Finite R (ker f)] :
     trace R M f = (finrank R p : R) := by
-  rw [h.eq_conj_prodMap, trace_conj', trace_prodMap', trace_id, map_zero, add_zero]
+  rw [h.eq_conj_prodMap, trace_conj, trace_prodMap', trace_id, map_zero, add_zero]
 
 open LinearMap in
 /-- An idempotent endomorphism of a module over a characteristic-zero commutative ring
