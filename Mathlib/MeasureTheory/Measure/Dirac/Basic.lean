@@ -169,7 +169,7 @@ theorem ae_eq_dirac [MeasurableSingletonClass α] {a : α} (f : α → δ) :
     f =ᵐ[dirac a] const α (f a) := by simp [Filter.EventuallyEq]
 
 /-- A property that holds `dirac a`-almost everywhere holds at `a`. No measurability assumption is
-  needed. -/
+needed. -/
 theorem pure_le_ae_dirac (a : α) : pure a ≤ ae (dirac a) := fun s hs ↦ by
   by_contra h
   have h1 := dirac_apply_of_mem (a := a) (s := sᶜ) h
