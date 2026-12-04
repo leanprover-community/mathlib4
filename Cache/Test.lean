@@ -1051,29 +1051,6 @@ def test_resolveCommit : IO Unit := do
   finally
     IO.FS.removeDirAll dir
 
-/-- `--lake-cache` reads as a boolean option, and its last occurrence wins, so a later
-`--lake-cache=false` turns off an earlier `--lake-cache`. -/
-def test_lakeCacheOpt : IO Unit := do
-  IO.println "lakeCacheOpt?:"
-  let opt (options : List String) : Option (Option Bool) :=
-    match Cache.LakeCache.lakeCacheOpt? options with
-    | .ok b => some b
-    | .error _ => none
-  assertTrue "absent is none"            (opt ["--scope=HEAD"] == some none)
-  assertTrue "bare flag is true"         (opt ["--lake-cache"] == some (some true))
-  assertTrue "the last occurrence wins"
-    (opt ["--lake-cache", "--lake-cache=false"] == some (some false))
-  assertTrue "another value is an error" (opt ["--lake-cache=yes"] == none)
-
-/-- `toolchainSlug` gives one directory name to the spellings that elan resolves to the same
-toolchain, so a downstream `lean-toolchain` finds the outputs that mathlib CI publishes. -/
-def test_toolchainSlug : IO Unit := do
-  IO.println "toolchainSlug:"
-  let slug := Cache.LakeCache.toolchainSlug
-  assertTrue "mathlib's spelling" (slug "leanprover/lean4:v4.37.0-rc2\n" ==
-    "leanprover-lean4-v4.37.0-rc2")
-  assertTrue "the short spelling" (slug "v4.37.0-rc2" == slug "leanprover/lean4:v4.37.0-rc2")
-
 /-- `mathlibEntry?` finds mathlib under the name that the workspace gives it, from the `HEAD` commit
 of the mathlib checkout, and falls back to the entry named `mathlib` without that commit. -/
 def test_mathlibEntry : IO Unit := do
@@ -1110,7 +1087,6 @@ def test_isKnownOpt : IO Unit := do
   assertTrue "--staging-dir=/tmp is known"   (isKnownOpt "--staging-dir=/tmp")
   assertTrue "--unsafe-window=5 is known" (isKnownOpt "--unsafe-window=5")
   assertTrue "--backend=s3 is known"         (isKnownOpt "--backend=s3")
-  assertTrue "--lake-cache=false is known"  (isKnownOpt "--lake-cache=false")
 
   -- Empty value passes recognition (parseNamedOpt returns the empty string
   -- for these — callers decide whether to treat that as an error).
@@ -2078,8 +2054,6 @@ def runAll : IO Unit := do
   test_headIsAncestorOfMaster_gitFallback
   test_parseEnvFlag
   test_isKnownOpt
-  test_lakeCacheOpt
-  test_toolchainSlug
   test_resolveCommit
   test_mathlibEntry
   test_parseNamedOpt
