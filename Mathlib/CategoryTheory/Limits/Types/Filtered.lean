@@ -179,7 +179,7 @@ section
 variable {F} [J_filtered : IsFiltered J]
 
 open Fin ConcreteCategory in
-lemma IsColimit_eq_pairwise_fin {t : Cocone F} (ht : IsColimit t) {n : ℕ} (jf : Fin n → J)
+lemma isColimit_eq_pairwise_fin {t : Cocone F} (ht : IsColimit t) {n : ℕ} (jf : Fin n → J)
     (xf : (a : Fin n) → F.obj (jf a)) (hx : ∀ a b, t.ι.app (jf a) (xf a) = t.ι.app (jf b) (xf b)) :
     ∃ (k : J) (ff : (a : Fin n) → (jf a ⟶ k)), ∀ a b, F.map (ff a) (xf a) = F.map (ff b) (xf b)
     := by
@@ -236,7 +236,7 @@ lemma IsColimit_eq_pairwise_fin {t : Cocone F} (ht : IsColimit t) {n : ℕ} (jf 
     apply hk'
   · rfl
 
-lemma IsColimit_eq_pairwise_of_finite {t : Cocone F} (ht : IsColimit t)
+lemma isColimit_eq_pairwise_of_finite {t : Cocone F} (ht : IsColimit t)
     {α : Type w} [α_finite : Finite α] (jf : α → J) (xf : (a : α) → F.obj (jf a))
     (hx : ∀ a b, t.ι.app (jf a) (xf a) = t.ι.app (jf b) (xf b)) :
     ∃ (k : J) (ff : (a : α) → (jf a ⟶ k)), ∀ a b, F.map (ff a) (xf a) = F.map (ff b) (xf b) := by
@@ -245,7 +245,7 @@ lemma IsColimit_eq_pairwise_of_finite {t : Cocone F} (ht : IsColimit t)
   let xf' := fun i => iso_fin.symm i |> xf
   have hx' : ∀ (a b : Fin n), t.ι.app (jf' a) (xf' a) = t.ι.app (jf' b) (xf' b) :=
     by intro a b; apply hx
-  obtain ⟨k, ff', hk'⟩ := IsColimit_eq_pairwise_fin ht jf' xf' hx'
+  obtain ⟨k, ff', hk'⟩ := isColimit_eq_pairwise_fin ht jf' xf' hx'
   let ff : (a : α) → jf a ⟶ k :=
     fun a => eqToHom (congr_arg jf (iso_fin.symm_apply_apply a).symm) ≫ (iso_fin a |> ff')
   use k, ff

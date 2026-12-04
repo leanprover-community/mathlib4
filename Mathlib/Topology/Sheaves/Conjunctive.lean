@@ -71,9 +71,9 @@ variable {F : Presheaf C X}
 variable [ParacompactSpace X]
 
 private lemma exists_section_presentation_locally_finite (t : CC (F.sheafify.obj (op ⊤))) :
-    ∃ pres : Sheafify.SectionPresentation t, LocallyFinite pres.V_sets := by
+    ∃ pres : Sheafify.SectionPresentation t, LocallyFinite pres.VSets := by
   rcases Sheafify.existsSectionPresentation t with ⟨pres⟩
-  rcases precise_refinement pres.V_sets pres.V_sets_open pres.V_sets_cover with
+  rcases precise_refinement pres.VSets pres.V_sets_open pres.V_sets_cover with
     ⟨W_sets, ⟨W_sets_open, W_sets_cover, W_loc_fin, W_le⟩⟩
   let W : pres.α → Opens X := fun a => ⟨W_sets a, W_sets_open a⟩
   let s' := fun a => (pres.s a) |_ₗ W a ⟪W_le a⟫
@@ -104,7 +104,7 @@ public lemma surjective_toSheafify_app_top
   rcases exists_section_presentation_locally_finite t with ⟨pres, V_loc_fin⟩
   let α := pres.α
   let V := pres.V
-  let V_sets := pres.V_sets
+  let V_sets := pres.VSets
   let sf := pres.s
   -- apply the shrinking lemma and use it to construct the I-sets
   rcases exists_iUnion_eq_closure_subset pres.V_sets_open V_loc_fin.point_finite pres.V_sets_cover

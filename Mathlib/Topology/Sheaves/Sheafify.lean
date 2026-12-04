@@ -217,12 +217,12 @@ lemma V_le : ∀ a, pres.V a ≤ U := by
     apply le_iSup
 
 /-- The open cover as a family of sets. -/
-def V_sets : pres.α → Set X := fun a => pres.V a
+def VSets : pres.α → Set X := fun a => pres.V a
 
-lemma V_sets_open : ∀ a, IsOpen (pres.V_sets a) := fun _ => Opens.is_open' _
+lemma V_sets_open : ∀ a, IsOpen (pres.VSets a) := fun _ => Opens.is_open' _
 
-lemma V_sets_cover : ⋃ a, pres.V_sets a = U := by
-  simp only [V_sets]
+lemma V_sets_cover : ⋃ a, pres.VSets a = U := by
+  simp only [VSets]
   rw [← Opens.coe_iSup, Opens.coe_inj]
   exact pres.V_cover
 
