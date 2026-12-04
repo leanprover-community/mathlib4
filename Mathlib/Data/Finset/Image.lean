@@ -30,7 +30,6 @@ choosing between `insert` and `Finset.cons`, or between `Finset.union` and `Fins
 * `Finset.filterMap` Given a function `f : α → Option β`, `s.filterMap f` is the
   image finset in `β`, filtering out `none`s.
 * `Finset.subtype`: `s.subtype p` is the finset of `Subtype p` whose elements belong to `s`.
-* `Finset.fin`:`s.fin n` is the finset of all elements of `s` less than `n`.
 -/
 
 @[expose] public section
