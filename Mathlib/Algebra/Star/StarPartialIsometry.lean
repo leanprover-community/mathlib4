@@ -50,6 +50,11 @@ variable (R) in
 @[simp] protected lemma one [MulOneClass R] [StarMul R] : IsStarPartialIsometry (1 : R) :=
   (IsStarProjection.one R).isStarPartialIsometry
 
+protected lemma map {S : Type*} [Mul R] [Star R] [Mul S] [Star S]
+    {F : Type*} [FunLike F R S] [StarHomClass F R S] [MulHomClass F R S]
+    (hx : IsStarPartialIsometry x) (f : F) : IsStarPartialIsometry (f x) := by
+  simp [isStarPartialIsometry_iff, ← map_star, ← map_mul, hx.mul_star_mul_self]
+
 section Semigroup
 variable [Semigroup R] [StarMul R]
 
