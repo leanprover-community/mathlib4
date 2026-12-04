@@ -13,4 +13,4 @@ sources of a module. A module can read a separate file with `include_str`, but a
 that file, `lake exe cache get` gives the old build outputs of the module, and `lake build` does not
 rebuild it. A new Penrose program should also be a string literal in a module of this directory.
 
-`examples.md` holds example substance programs for commutative diagrams. No module reads it.
+`examples.md` holds example substance programs for commutative diagrams.
