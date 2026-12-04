@@ -75,7 +75,7 @@ theorem StronglyAdapted.isStoppingTime_leastGT [ConditionallyCompleteLinearOrder
 lemma leastGT_lt_iff [ConditionallyCompleteLinearOrder ι] [OrderBot ι] [Preorder β]
     {f : ι → Ω → β} {r : β} {t : ι} {ω : Ω} :
     leastGT f r ω < t ↔ ∃ s < t, r < f s ω := by
-  simp [leastGT, (f · ω).hittingAfter_lt_iff]
+  simp [leastGT, Function.hittingAfter_lt_iff]
 
 /-- The stopped process of `f` above `r` is the process that is equal to `f` until `leastGE f r`
 (the first time `f` passes above `r`), and then is constant afterwards. -/
@@ -147,7 +147,7 @@ theorem Submartingale.exists_tendsto_of_abs_bddAbove_aux [IsFiniteMeasure μ]
     exact lt_of_le_of_lt ((mem_upperBounds.1 hωb.some_mem) _ ⟨n, rfl⟩) hi
   have heq : ∀ n, stoppedAbove f i n ω = f n ω := by
     intro n
-    rw [stoppedAbove, stoppedProcess, leastGE, (f · ω).hittingAfter_eq_top_iff.mpr]
+    rw [stoppedAbove, stoppedProcess, leastGE, Function.hittingAfter_eq_top_iff.mpr]
     · simp only [le_top, inf_of_le_left]
       congr
     · simp [hib]

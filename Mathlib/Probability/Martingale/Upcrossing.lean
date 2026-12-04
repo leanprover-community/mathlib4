@@ -182,14 +182,14 @@ variable {a b : ℝ} {f : ι → Ω → ℝ} {N : ι} {n m : ℕ} {ω : Ω}
 theorem upperCrossingTime_le : upperCrossingTime a b f N n ω ≤ N := by
   cases n
   · simp only [upperCrossingTime_zero, Pi.bot_apply, bot_le]
-  · simp only [upperCrossingTime_succ, (f · ω).hittingBtwn_le]
+  · simp only [upperCrossingTime_succ, Function.hittingBtwn_le]
 
 @[simp]
 theorem upperCrossingTime_zero' : upperCrossingTime a b f ⊥ n ω = ⊥ :=
   eq_bot_iff.2 upperCrossingTime_le
 
 theorem lowerCrossingTime_le : lowerCrossingTime a b f N n ω ≤ N := by
-  simp only [lowerCrossingTime, (f · ω).hittingBtwn_le]
+  simp only [lowerCrossingTime, Function.hittingBtwn_le]
 
 theorem upperCrossingTime_le_lowerCrossingTime :
     upperCrossingTime a b f N n ω ≤ lowerCrossingTime a b f N n ω := by
@@ -455,14 +455,14 @@ theorem crossing_eq_crossing_of_lowerCrossingTime_lt {M : ℕ} (hNM : N ≤ M)
     simp only [upperCrossingTime_zero, bot_eq_zero',
       lowerCrossingTime_zero, true_and, eq_comm]
     refine (f · ω).hittingBtwn_eq_hittingBtwn_of_exists hNM ?_
-    rw [lowerCrossingTime, (f · ω).hittingBtwn_lt_iff] at h
+    rw [lowerCrossingTime, Function.hittingBtwn_lt_iff] at h
     · obtain ⟨j, hj₁, hj₂⟩ := h
       exact ⟨j, ⟨hj₁.1, hj₁.2.le⟩, hj₂⟩
     · exact le_rfl
   | succ k ih =>
     specialize ih (by grw [← h, ← le_self_add]) (by grw [← h', ← le_self_add])
     have : upperCrossingTime a b f M k.succ ω = upperCrossingTime a b f N k.succ ω := by
-      rw [upperCrossingTime_succ_eq, (f · ω).hittingBtwn_lt_iff] at h'
+      rw [upperCrossingTime_succ_eq, Function.hittingBtwn_lt_iff] at h'
       · simp only [upperCrossingTime_succ_eq]
         obtain ⟨j, hj₁, hj₂⟩ := h'
         rw [eq_comm, ih.2]
@@ -471,7 +471,7 @@ theorem crossing_eq_crossing_of_lowerCrossingTime_lt {M : ℕ} (hNM : N ≤ M)
     refine ⟨this, ?_⟩
     simp only [lowerCrossingTime, eq_comm, this, Nat.succ_eq_add_one]
     refine (f · ω).hittingBtwn_eq_hittingBtwn_of_exists hNM ?_
-    rw [lowerCrossingTime, (f · ω).hittingBtwn_lt_iff le_rfl] at h
+    rw [lowerCrossingTime, Function.hittingBtwn_lt_iff le_rfl] at h
     obtain ⟨j, hj₁, hj₂⟩ := h
     exact ⟨j, ⟨hj₁.1, hj₁.2.le⟩, hj₂⟩
 
@@ -484,7 +484,7 @@ theorem crossing_eq_crossing_of_upperCrossingTime_lt {M : ℕ} (hNM : N ≤ M)
   refine ⟨?_, this⟩
   rw [upperCrossingTime_succ_eq, upperCrossingTime_succ_eq, eq_comm, this]
   refine (f · ω).hittingBtwn_eq_hittingBtwn_of_exists hNM ?_
-  rw [upperCrossingTime_succ_eq, (f · ω).hittingBtwn_lt_iff] at h
+  rw [upperCrossingTime_succ_eq, Function.hittingBtwn_lt_iff] at h
   · obtain ⟨j, hj₁, hj₂⟩ := h
     exact ⟨j, ⟨hj₁.1, hj₁.2.le⟩, hj₂⟩
   · exact le_rfl
@@ -509,9 +509,9 @@ theorem upcrossingsBefore_lt_of_exists_upcrossing (hab : a < b) {N₁ N₂ : ℕ
     (hN₁' : f N₁ ω < a) (hN₂ : N₁ ≤ N₂) (hN₂' : b < f N₂ ω) :
     upcrossingsBefore a b f N ω < upcrossingsBefore a b f (N₂ + 1) ω := by
   refine lt_of_lt_of_le (Nat.lt_succ_self _) (le_csSup (upperCrossingTime_lt_bddAbove hab) ?_)
-  rw [Set.mem_ofPred_eq, upperCrossingTime_succ_eq, (f · ω).hittingBtwn_lt_iff le_rfl]
+  rw [Set.mem_ofPred_eq, upperCrossingTime_succ_eq, Function.hittingBtwn_lt_iff le_rfl]
   refine ⟨N₂, ⟨?_, Nat.lt_succ_self _⟩, hN₂'.le⟩
-  rw [lowerCrossingTime, (f · ω).hittingBtwn_le_iff_of_lt (Nat.lt_succ_self _)]
+  rw [lowerCrossingTime, Function.hittingBtwn_le_iff_of_lt (Nat.lt_succ_self _)]
   refine ⟨N₁, ⟨le_trans ?_ hN₁, hN₂⟩, hN₁'.le⟩
   by_cases! hN : 0 < N
   · have : upperCrossingTime a b f N (upcrossingsBefore a b f N ω) ω < N :=

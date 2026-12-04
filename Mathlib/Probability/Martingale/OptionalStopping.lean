@@ -184,7 +184,7 @@ theorem maximal_ineq [IsFiniteMeasure μ] (hsub : Submartingale f 𝒢 μ) (hnon
           (hsub.stronglyMeasurable n).measurable.le (𝒢.le n)).aemeasurable aemeasurable_const
       rw [Set.mem_ofPred_eq] at hω
       have : (f · ω).hittingBtwn {y : ℝ | ε ≤ y} 0 n = n := by
-        simp only [(f · ω).hittingBtwn_def, Set.mem_ofPred_eq, ite_eq_right_iff,
+        simp only [Function.hittingBtwn_def, Set.mem_ofPred_eq, ite_eq_right_iff,
           forall_exists_index, and_imp]
         intro m hm hεm
         exact False.elim
@@ -216,7 +216,7 @@ theorem maximal_ineq [IsFiniteMeasure μ] (hsub : Submartingale f 𝒢 μ) (hnon
       refine hsub.expected_stoppedValue_mono
         (hsub.stronglyAdapted.adapted.isStoppingTime_hittingBtwn measurableSet_Ici)
         (isStoppingTime_const _ _) (fun ω ↦ ?_) (fun _ ↦ le_rfl)
-      simp [(f · ω).hittingBtwn_le]
+      simp [Function.hittingBtwn_le]
 
 end Maximal
 
