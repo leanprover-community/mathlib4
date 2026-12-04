@@ -7,7 +7,10 @@ module
 
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Data.Matrix.Reflection
 public import Mathlib.LinearAlgebra.Matrix.Array
+
+meta import Mathlib.Data.Fin.VecNotation
 
 /-!
 # Operations on array-backed matrix literals
@@ -19,6 +22,9 @@ operations directly on `!![...]` literals without converting them to nested vect
 Matrix multiplication is deliberately excluded: eagerly expanding it is liable to produce large
 expressions. Use a dedicated normalization tactic or a dimension-specific theorem instead. We do
 however provide lemmas evaluating a single entry of a product with an array-backed factor.
+
+The simproc `Matrix.ofVecConsToOfArray` rewrites matrices written as `Matrix.of ![![…], …]` to
+`!![…]` literals, so that lemmas about `!![…]` literals apply to them after `simp`.
 -/
 
 public section
@@ -213,5 +219,60 @@ theorem mul_ofArray_apply {l : Type*} [Mul α] [AddCommMonoid α]
     (B * ofArray A hA) i j = ∑ k, B i k * A[Fin.mkDivMod k j] := by
   rw [Matrix.mul_apply]
   simp
+
+/-- The array-backed matrix of `arr` is the eta expansion of the matrix with entries
+`arr[Fin.mkDivMod i j]`. For a literal `arr`, the kernel can compute the right-hand side to a
+`Matrix.of ![![…], …]` literal, without unfolding `Matrix.ofArray`. -/
+theorem ofArray_eq_etaExpand (arr : Array α) (h : arr.size = m * n) :
+    ofArray arr h = etaExpand (of fun i j => arr[Fin.mkDivMod i j]) := by
+  rw [etaExpand_eq]
+  ext i j
+  simp
+
+open Lean Meta Qq in
+/-- Rewrite `Matrix.of ![![a₁₁, …, a₁ₙ], …, ![aₘ₁, …, aₘₙ]]` to `!![a₁₁, …, a₁ₙ; …; aₘ₁, …, aₘₙ]`,
+for numerals `m` and `n` with `m > 0`.
+
+A matrix with a row `r` which is not a literal is left alone: writing `r` as `r 0, …, r (n - 1)`
+would turn its entries `r j`, for a variable `j`, into terms which `simp` cannot simplify. -/
+simproc ofVecConsToOfArray (Matrix.of _) := fun e => do
+  let_expr DFunLike.coe _ _ _ _ _ v := e | return .continue
+  let_expr Matrix finM finN R := ← inferType e | return .continue
+  let_expr Fin mE := finM | return .continue
+  let_expr Fin nE := finN | return .continue
+  -- The dimensions may be `Nat.succ` expressions, as in the type of `![a, b]`.
+  let some m ← (evalNat mE).run | return .continue
+  let some n ← (evalNat nE).run | return .continue
+  let (mE, nE) := (mkNatLit m, mkNatLit n)
+  let (rows, _, _) ← matchVecConsPrefix mE v
+  unless 0 < m && rows.length == m do return .continue
+  let mut entries : Array Expr := #[]
+  for row in rows do
+    let (es, _, _) ← matchVecConsPrefix nE row
+    unless es.length == n do return .continue
+    entries := entries ++ es.toArray
+  let u ← getDecLevel R
+  let arr ← mkArrayLit R entries.toList
+  let ofArr := mkAppN (mkConst ``Matrix.ofArray [u]) #[R, mE, nE, arr]
+  -- The size proof is `Eq.refl (m * n)`, as for `array_lit_size_eq%`: the kernel checks it.
+  let hType := (← inferType ofArr).bindingDomain!
+  let_expr Eq _ _ mn := hType | return .continue
+  let h ← mkExpectedTypeHint (← mkEqRefl mn) hType
+  let ofArrH := mkApp ofArr h
+  -- The proof goes through the explicit literal `L = of ![![a₁₁, …], …]`, so that the kernel only
+  -- ever compares a computed eta expansion with `L`.
+  have α : Q(Type u) := R
+  let elems := entries
+  let rowsL : Q(Fin $m → Fin $n → $α) :=
+    PiFin.mkLiteralQ (u := u) (n := m) (α := q(Fin $n → $α)) fun i =>
+      PiFin.mkLiteralQ (u := u) (α := α) (n := n) fun j => (elems[i.val * n + j.val]! : Q($α))
+  let L : Q(Matrix (Fin $m) (Fin $n) $α) := q(Matrix.of $rowsL)
+  -- `e = L`: the kernel computes `etaExpand e`.
+  let pf₁ ← mkExpectedTypeHint (← mkEqSymm (← mkAppM ``Matrix.etaExpand_eq #[e])) (← mkEq e L)
+  -- `L = ofArray arr h`: the kernel computes the right-hand side of `ofArray_eq_etaExpand`.
+  let pf₂ ← mkExpectedTypeHint
+    (← mkEqSymm (mkAppN (mkConst ``ofArray_eq_etaExpand [u]) #[R, mE, nE, arr, h]))
+    (← mkEq L ofArrH)
+  return .visit { expr := ofArrH, proof? := ← mkEqTrans pf₁ pf₂ }
 
 end Matrix

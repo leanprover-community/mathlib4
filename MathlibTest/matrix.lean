@@ -174,6 +174,51 @@ example : #[1, 2, 3].size = 4 := array_lit_size_eq%
 
 end large_literals
 
+/-! Test that `simp` rewrites `of ![![…], …]` to `!![…]`. -/
+section ofVecConsToOfArray
+
+variable (a b c d e f g h i : ℤ)
+
+-- the simproc alone produces exactly the term that `!![…]` elaborates to
+example : of ![![a, b], ![c, d]] = !![a, b; c, d] := by simp only [ofVecConsToOfArray]
+
+example : of ![![a, b], ![c, d]] = !![a, b; c, d] := by simp
+example : of ![![a, b, c], ![d, e, f], ![g, h, i]] = !![a, b, c; d, e, f; g, h, i] := by simp
+example : of ![![a, b, c]] = !![a, b, c] := by simp
+example : of ![![a], ![b], ![c]] = !![a; b; c] := by simp
+example : (of ![![], ![]] : Matrix (Fin 2) (Fin 0) ℤ) = !![;;] := by simp
+
+-- lemmas about `!![…]` apply after `simp`, or after `simp only` with the simproc and then `rw`
+example : det (of ![![a, b], ![c, d]]) = a * d - b * c := by simp [det_fin_two_of]
+example : det (of ![![a, b], ![c, d]]) = a * d - b * c := by
+  simp only [ofVecConsToOfArray]
+  rw [det_fin_two_of]
+
+example : of ![![a, b], ![c, d]] * of ![![a, b], ![c, d]] = !![a, b; c, d] * !![a, b; c, d] := by
+  simp
+
+-- `of` applied to anything other than a literal of literal rows is left alone
+example (A : Fin 2 → Fin 2 → ℤ) (P : Matrix (Fin 2) (Fin 2) ℤ → Prop) (hP : P (of A)) :
+    P (of A) := by
+  fail_if_success simp only [ofVecConsToOfArray]
+  exact hP
+example (r : Fin 2 → ℤ) (rs : Fin 1 → Fin 2 → ℤ) (P : Matrix (Fin 2) (Fin 2) ℤ → Prop)
+    (hP : P (of (vecCons r rs))) : P (of (vecCons r rs)) := by
+  fail_if_success simp only [ofVecConsToOfArray]
+  exact hP
+example (cd : Fin 2 → ℤ) (P : Matrix (Fin 2) (Fin 2) ℤ → Prop) (hP : P (of ![![a, b], cd])) :
+    P (of ![![a, b], cd]) := by
+  fail_if_success simp only [ofVecConsToOfArray]
+  exact hP
+
+-- entries are still computed, including those of a row which is not a literal
+example : of ![![a, b], ![c, d]] 1 0 = c := by simp
+example (cd : Fin 2 → ℤ) (j : Fin 2) : let A := of ![![a, b], cd]; A 1 j = cd j := by
+  intro A
+  simp [A]
+
+end ofVecConsToOfArray
+
 variable {α β : Type} [Semiring α] [Ring β]
 
 example {a a' b b' c c' d d' : α} :
