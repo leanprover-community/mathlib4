@@ -311,13 +311,7 @@ theorem IsCyclic.unique_zpow_zmod (ha : ∀ x : α, x ∈ zpowers a) (x : α) :
       Nat.card_eq_fintype_card, ← ZMod.intCast_eq_intCast_iff] at hy
     simp [hy]
 
-@[to_additive]
-theorem IsCyclic.prod_range_orderOf {M : Type*} [CommMonoid M] (ha : ∀ x : α, x ∈ zpowers a)
-    (f : α → M) : ∏ i ∈ range (orderOf a), f (a ^ i) = ∏ x, f x := by
-  rw [← Fin.prod_univ_eq_prod_range]
-  simpa only [Equiv.trans_apply, Equiv.subtypeUnivEquiv_apply, finEquivZPowers_apply] using
-    (((finEquivZPowers (isOfFinOrder_of_finite a)).trans
-      (Equiv.subtypeUnivEquiv ha)).prod_comp f)
+section
 
 variable [DecidableEq α]
 
@@ -330,6 +324,16 @@ theorem IsCyclic.image_range_orderOf (ha : ∀ x : α, x ∈ zpowers a) :
 theorem IsCyclic.image_range_card (ha : ∀ x : α, x ∈ zpowers a) :
     Finset.image (fun i => a ^ i) (range (Nat.card α)) = univ := by
   rw [← orderOf_eq_card_of_forall_mem_zpowers ha, IsCyclic.image_range_orderOf ha]
+
+end
+
+@[to_additive]
+theorem prod_range_orderOf_of_forall_mem_zpowers {M : Type*} [CommMonoid M]
+    (ha : ∀ x : α, x ∈ zpowers a) (f : α → M) :
+    ∏ i ∈ range (orderOf a), f (a ^ i) = ∏ x, f x := by
+  classical
+  rw [← IsCyclic.image_range_orderOf ha, Finset.prod_image]
+  simpa using pow_injOn_Iio_orderOf
 
 @[to_additive]
 lemma IsCyclic.ext [Finite G] [IsCyclic G] {d : ℕ} {a b : ZMod d}
