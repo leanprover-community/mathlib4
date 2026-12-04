@@ -177,8 +177,6 @@ theorem toOrderMonoidWithZeroHom_eq_ofClass (f : α →+*o β) :
 theorem coe_toRingHom (f : α →+*o β) : ⇑(f : α →+* β) = f :=
   rfl
 
-@[deprecated (since := "2026-05-05")] alias coe_coe_ringHom := coe_toRingHom
-
 @[simp]
 theorem coe_toOrderAddMonoidHom (f : α →+*o β) : ⇑f.toOrderAddMonoidHom = f :=
   rfl
@@ -194,8 +192,6 @@ theorem coe_coe_orderMonoidWithZeroHom (f : α →+*o β) : ⇑(.ofClass f : α 
 @[norm_cast]
 theorem toRingHom_apply (f : α →+*o β) (a : α) : (f : α →+* β) a = f a :=
   rfl
-
-@[deprecated (since := "2026-05-05")] alias coe_ringHom_apply := toRingHom_apply
 
 @[deprecated OrderAddMonoidHom.coe_ofClass +typeChanged (since := "2026-11-26")]
 theorem coe_orderAddMonoidHom_apply (f : α →+*o β) (a : α) : (.ofClass f : α →+o β) a = f a :=
@@ -240,8 +236,6 @@ theorem id_apply (a : α) : OrderRingHom.id α a = a :=
 @[simp]
 theorem toRingHom_id : (OrderRingHom.id α : α →+* α) = RingHom.id α :=
   rfl
-
-@[deprecated (since := "2026-05-05")] alias coe_ringHom_id := toRingHom_id
 
 @[simp]
 theorem toOrderAddMonoidHom_id : (OrderRingHom.id α).toOrderAddMonoidHom = OrderAddMonoidHom.id α :=
@@ -386,8 +380,6 @@ theorem refl_apply (x : α) : OrderRingIso.refl α x = x := by
 @[simp]
 theorem toRingEquiv_refl : (OrderRingIso.refl α : α ≃+* α) = RingEquiv.refl α :=
   rfl
-
-@[deprecated (since := "2026-05-05")] alias coe_ringEquiv_refl := toRingEquiv_refl
 
 @[simp]
 theorem toOrderIso_refl : (OrderRingIso.refl α).toOrderIso = OrderIso.refl α :=
