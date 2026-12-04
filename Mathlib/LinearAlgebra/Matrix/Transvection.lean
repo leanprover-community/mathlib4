@@ -323,11 +323,8 @@ The list of these operations is recorded in `listTransvecCol M` and `listTransve
 analyze inductively how these operations affect the coefficients in the last row and the last
 column to conclude that they have the desired effect.
 
-This step works over any commutative ring, as long as the last coefficient is a unit
-(`exists_isTwoBlockDiagonal_of_isUnit`). Over a field, a matrix whose last row and column are not
-already zero can be given a nonzero, hence invertible, last coefficient by one row or column
-operation, and one concludes the reduction by induction on the size of the matrices, through a
-suitable reindexing to identify any fintype with `Fin r ⊕ Unit`.
+Once this is done, one concludes the reduction by induction on the size
+of the matrices, through a suitable reindexing to identify any fintype with `Fin r ⊕ Unit`.
 -/
 
 
