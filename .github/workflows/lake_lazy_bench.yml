@@ -31,6 +31,8 @@ jobs:
       MATHLIB_LAKE_CACHE_GET_URL: ${{ vars.MATHLIB_LAKE_CACHE_SCRATCH_GET_URL }}
       MATHLIB_NO_CACHE_ON_UPDATE: 1
       MATHLIB_SHA: ${{ inputs.mathlib_sha }}
+      # The patched Lake runs outside elan, so it does not find the toolchain's cache directory.
+      LAKE_CACHE_DIR: ${{ github.workspace }}/lakecache
     steps:
       - name: Check out the patch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
