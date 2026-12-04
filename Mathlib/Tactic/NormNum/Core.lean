@@ -5,14 +5,14 @@ Authors: Mario Carneiro
 -/
 module
 
+public meta import Lean.Elab.Tactic.Try  -- shake: keep (`register_try?_tactic` command dependency)
 public meta import Lean.Meta.Tactic.Try.Collect
 public meta import Mathlib.Lean.Expr.Rat
 public meta import Mathlib.Util.Qq
-public import Lean.Elab.Tactic.Try  -- shake: keep (`register_try?_tactic` command dependency)
 public import Mathlib.Tactic.NormNum.Result
 
 /-!
-## `norm_num` core functionality
+# `norm_num` core functionality
 
 This file sets up the `norm_num` tactic and the `@[norm_num]` attribute,
 which allow for plugging in new normalization functionality around a simp-based driver.

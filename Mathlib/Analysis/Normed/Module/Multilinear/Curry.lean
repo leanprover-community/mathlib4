@@ -52,7 +52,6 @@ We use the following type variables in this file:
 * `G`, `G'` : normed vector spaces over `𝕜`.
 -/
 
-
 universe u v v' wE wE₁ wE' wEi wG wG'
 
 variable {𝕜 : Type u} {ι : Type v} {ι' : Type v'} {n : ℕ} {E : ι → Type wE}
@@ -93,7 +92,6 @@ theorem ContinuousMultilinearMap.norm_map_snoc_le (f : ContinuousMultilinearMap 
   simpa [prod_univ_castSucc, mul_assoc] using f.le_opNorm (snoc m x)
 
 /-! #### Left currying -/
-
 
 /-- Given a continuous linear map `f` from `E 0` to continuous multilinear maps on `n` variables,
 construct the corresponding continuous multilinear map on `n+1` variables obtained by concatenating
@@ -188,14 +186,13 @@ theorem ContinuousLinearMap.uncurryLeft_norm
 
 /-! #### Right currying -/
 
-
 /-- Given a continuous linear map `f` from continuous multilinear maps on `n` variables to
 continuous linear maps on `E 0`, construct the corresponding continuous multilinear map on `n+1`
 variables obtained by concatenating the variables, given by `m ↦ f (init m) (m (last n))`. -/
 def ContinuousMultilinearMap.uncurryRight
     (f : ContinuousMultilinearMap 𝕜 (fun i : Fin n => Ei <| castSucc i) (Ei (last n) →L[𝕜] G)) :
     ContinuousMultilinearMap 𝕜 Ei G :=
-  let f' : MultilinearMap 𝕜 (fun i : Fin n => Ei <| castSucc i) (Ei (last n) →ₗ[𝕜] G) :=
+  let f' : (Π i : Fin n, Ei <| castSucc i) →ₘₗ[𝕜] Ei (last n) →ₗ[𝕜] G :=
     (ContinuousLinearMap.coeLM 𝕜).compMultilinearMap f.toMultilinearMap
   f'.uncurryRight.mkContinuous ‖f‖ fun m => f.norm_map_init_le m
 
@@ -211,7 +208,7 @@ a continuous multilinear map in `n` variables into continuous linear maps, given
 `m ↦ (x ↦ f (snoc m x))`. -/
 def ContinuousMultilinearMap.curryRight (f : ContinuousMultilinearMap 𝕜 Ei G) :
     ContinuousMultilinearMap 𝕜 (fun i : Fin n => Ei <| castSucc i) (Ei (last n) →L[𝕜] G) :=
-  let f' : MultilinearMap 𝕜 (fun i : Fin n => Ei <| castSucc i) (Ei (last n) →L[𝕜] G) :=
+  let f' : (Π i : Fin n, Ei <| castSucc i) →ₘₗ[𝕜] Ei (last n) →L[𝕜] G :=
     { toFun := fun m =>
         (f.toMultilinearMap.curryRight m).mkContinuous (‖f‖ * ∏ i, ‖m i‖) fun x =>
           f.norm_map_snoc_le m x
@@ -405,43 +402,7 @@ Therefore, the space of continuous multilinear maps on `(Fin 0) → G` with valu
 isomorphic (and even isometric) to `E₂`. As this is the zeroth step in the construction of iterated
 derivatives, we register this isomorphism. -/
 
-
 section
-
-/-- Associating to a continuous multilinear map in `0` variables the unique value it takes. -/
-def ContinuousMultilinearMap.curry0 (f : ContinuousMultilinearMap 𝕜 (fun _ : Fin 0 => G) G') :
-    G' :=
-  f 0
-
-variable (𝕜 G) in
-/-- Associating to an element `x` of a vector space `E₂` the continuous multilinear map in `0`
-variables taking the (unique) value `x` -/
-def ContinuousMultilinearMap.uncurry0 (x : G') : G [×0]→L[𝕜] G' :=
-  ContinuousMultilinearMap.constOfIsEmpty 𝕜 _ x
-
-variable (𝕜) in
-@[simp]
-theorem ContinuousMultilinearMap.uncurry0_apply (x : G') (m : Fin 0 → G) :
-    ContinuousMultilinearMap.uncurry0 𝕜 G x m = x :=
-  rfl
-
-@[simp]
-theorem ContinuousMultilinearMap.curry0_apply (f : G [×0]→L[𝕜] G') : f.curry0 = f 0 :=
-  rfl
-
-@[simp]
-theorem ContinuousMultilinearMap.apply_zero_uncurry0 (f : G [×0]→L[𝕜] G') {x : Fin 0 → G} :
-    ContinuousMultilinearMap.uncurry0 𝕜 G (f x) = f := by
-  ext m
-  simp [Subsingleton.elim x m]
-
-theorem ContinuousMultilinearMap.uncurry0_curry0 (f : G [×0]→L[𝕜] G') :
-    ContinuousMultilinearMap.uncurry0 𝕜 G f.curry0 = f := by simp
-
-variable (𝕜 G) in
-theorem ContinuousMultilinearMap.curry0_uncurry0 (x : G') :
-    (ContinuousMultilinearMap.uncurry0 𝕜 G x).curry0 = x :=
-  rfl
 
 variable (𝕜 G) in
 @[simp]
@@ -460,9 +421,12 @@ theorem ContinuousMultilinearMap.fin0_apply_norm (f : G [×0]→L[𝕜] G') {x :
   simpa [-Matrix.zero_empty] using this
 
 @[simp]
-theorem ContinuousMultilinearMap.fin0_apply_enorm (f : G [×0]→L[𝕜] G') {x : Fin 0 → G} :
+theorem ContinuousMultilinearMap.fin0_apply_eNorm (f : G [×0]→L[𝕜] G') {x : Fin 0 → G} :
     ‖f x‖ₑ = ‖f‖ₑ := by
   simp_rw [← ofReal_norm, fin0_apply_norm]
+
+@[deprecated (since := "2026-11-06")]
+alias ContinuousMultilinearMap.fin0_apply_enorm := ContinuousMultilinearMap.fin0_apply_eNorm
 
 theorem ContinuousMultilinearMap.curry0_norm (f : G [×0]→L[𝕜] G') : ‖f.curry0‖ = ‖f‖ := by simp
 
@@ -501,7 +465,6 @@ theorem continuousMultilinearCurryFin0_symm_apply_apply (x : G') (v : Fin 0 → 
 end
 
 /-! #### With 1 variable -/
-
 
 variable (𝕜 G G')
 
@@ -641,7 +604,6 @@ theorem curryFinFinset_symm_apply_piecewise_const (hk : #s = k) (hl : #sᶜ = l)
       f (fun _ => x) fun _ => y :=
   MultilinearMap.curryFinFinset_symm_apply_piecewise_const hk hl _ x y
 
-@[simp]
 theorem curryFinFinset_symm_apply_const (hk : #s = k) (hl : #sᶜ = l)
     (f : G [×k]→L[𝕜] G [×l]→L[𝕜] G') (x : G) :
     ((curryFinFinset 𝕜 G G' hk hl).symm f fun _ => x) = f (fun _ => x) fun _ => x :=

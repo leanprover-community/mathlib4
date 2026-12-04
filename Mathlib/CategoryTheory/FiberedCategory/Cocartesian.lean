@@ -32,7 +32,6 @@ intended to be used for constructing instances of this class. To use the univers
 generally recommended to use the lemma `IsStronglyCocartesian.universal_property` instead. The
 difference between the two is that the latter is more flexible with respect to non-definitional
 equalities.
-
 -/
 
 @[expose] public section
@@ -203,7 +202,6 @@ instance map_isHomLift : IsHomLift p g (map p f φ hf' φ') :=
 @[reassoc (attr := simp)]
 lemma fac : φ ≫ (map p f φ hf' φ') = φ' :=
   (Classical.choose_spec <| universal_property p f φ _ _ hf' φ').1.2
-
 
 /-- Given a diagram
 ```
