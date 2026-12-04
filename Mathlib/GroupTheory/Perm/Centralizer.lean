@@ -238,7 +238,7 @@ theorem injective : Function.Injective a := by
   intro c d h
   rw [← Subtype.coe_inj]
   apply g.cycleFactorsFinset_pairwise_disjoint.eq c.prop d.prop
-  simp only [Perm.disjoint_iff_forall_apply_eq_or_apply_eq, not_forall, not_or]
+  simp only [Perm.disjoint_def, not_forall, not_or]
   use a c
   conv_rhs => rw [h]
   simp only [← Perm.mem_supportFinset_iff, a.mem_supportFinset_self c, a.mem_supportFinset_self d,

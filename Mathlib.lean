@@ -5087,6 +5087,7 @@ public import Mathlib.GroupTheory.Perm.Cycle.Concrete
 public import Mathlib.GroupTheory.Perm.Cycle.Factors
 public import Mathlib.GroupTheory.Perm.Cycle.PossibleTypes
 public import Mathlib.GroupTheory.Perm.Cycle.Type
+public import Mathlib.GroupTheory.Perm.Disjoint
 public import Mathlib.GroupTheory.Perm.DomMulAct
 public import Mathlib.GroupTheory.Perm.Fin
 public import Mathlib.GroupTheory.Perm.Finite

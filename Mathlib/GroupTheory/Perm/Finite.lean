@@ -155,7 +155,7 @@ nonrec theorem Disjoint.orderOf {σ τ : Perm α} (hστ : Perm.Disjoint σ τ) 
 
 theorem Disjoint.extendDomain {p : β → Prop} [DecidablePred p] (f : α ≃ Subtype p)
     {σ τ : Perm α} (h : σ.Disjoint τ) : (σ.extendDomain f).Disjoint (τ.extendDomain f) := by
-  refine disjoint_iff_forall_apply_eq_or_apply_eq.mpr fun b => ?_
+  refine disjoint_def.mpr fun b => ?_
   by_cases pb : p b
   · refine (h.apply_eq_or_apply_eq (f.symm ⟨b, pb⟩)).imp ?_ ?_
     all_goals
@@ -222,7 +222,7 @@ variable [DecidableEq α]
 lemma disjoint_ofSubtype_of_memFixedPoints_self {g : Perm α}
     (u : Perm (Function.fixedPoints g)) :
     Perm.Disjoint (ofSubtype u) g := by
-  rw [disjoint_iff_forall_apply_eq_or_apply_eq]
+  rw [disjoint_def]
   intro x
   by_cases hx : x ∈ Function.fixedPoints g
   · right; exact hx
