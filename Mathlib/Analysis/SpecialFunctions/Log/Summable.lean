@@ -146,12 +146,12 @@ lemma Finset.norm_prod_one_add_sub_one_le (t : Finset ι) (f : ι → R) :
       show (1 + f x) * ∏ i ∈ t, (1 + f i) - 1 =
         (∏ i ∈ t, (1 + f i) - 1) + f x * ∏ x ∈ t, (1 + f x) by ring]
     refine (norm_add_le_of_le IH (norm_mul_le _ _)).trans ?_
-    generalize h : Real.exp (∑ i ∈ t, ‖f i‖) = A at ⊢ IH
+    set A := Real.exp (∑ i ∈ t, ‖f i‖)
     rw [sub_add_eq_add_sub, sub_le_sub_iff_right]
     transitivity A + ‖f x‖ * A
     · grw [norm_le_norm_sub_add (∏ x ∈ t, (1 + f x)) 1, IH, norm_one, sub_add_cancel]
     rw [← one_add_mul, add_comm]
-    exact mul_le_mul_of_nonneg_right (Real.add_one_le_exp _) (h ▸ Real.exp_nonneg _)
+    grw [Real.add_one_le_exp]
 
 lemma prod_vanishing_of_summable_norm (hf : Summable fun i ↦ ‖f i‖) {ε : ℝ} (hε : 0 < ε) :
     ∃ s₂, ∀ t, Disjoint t s₂ → ‖∏ i ∈ t, (1 + f i) - 1‖ < ε := by
