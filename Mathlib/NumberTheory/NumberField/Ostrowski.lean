@@ -230,9 +230,8 @@ lemma bddAbove_image_of_norm_le_one {v : AbsoluteValue K ℝ}
       ← Rat.norm_cast_real] using Embeddings.coeff_bdd_of_norm_le hx i
   -- The minimal polynomial vanishes at `x`; transport this root to `WithAbs v`.
   have hr : p.IsRoot (WithAbs.toAbs v x) := by
-    simp [p, IsRoot, eval_map, ← aeval_def,
-      -WithAbs.algEquiv_symm_apply, ← WithAbs.algEquiv_symm_apply (R := ℚ),
-      aeval_algHom_apply]
+    simp [p, IsRoot, eval_map, ← aeval_def, -WithAbs.algEquiv_symm_apply,
+      ← WithAbs.algEquiv_symm_apply (R := ℚ), aeval_algHom_apply]
   -- The polynomial is monic, so Cauchy's root bound is at most `v C + 1`.
   have hb := hm.cauchyBound_le (B := ⟨_, v.nonneg C⟩) fun i _ ↦ hc i
   exact mod_cast ((hr.norm_lt_cauchyBound hm.ne_zero).trans_le hb).le
