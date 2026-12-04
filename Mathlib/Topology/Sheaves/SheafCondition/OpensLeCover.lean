@@ -29,11 +29,11 @@ sheaf condition. This result will be used to further connect to other sheaf cond
 like `pairwise_intersections` and `equalizer_products`.
 
 ## References
+
 * This is the definition Lurie uses in [Spectral Algebraic Geometry][LurieSAG].
 -/
 
 @[expose] public section
-
 
 universe w
 
@@ -81,7 +81,7 @@ end OpensLeCover
 -/
 def opensLeCoverCocone : Cocone (ObjectProperty.ι _ : OpensLeCover U ⥤ Opens X) where
   pt := iSup U
-  ι := { app := fun V : OpensLeCover U => V.homToIndex ≫ Opens.leSupr U _ }
+  ι := { app := fun V : OpensLeCover U => V.homToIndex ≫ Opens.leISup U _ }
 
 end SheafCondition
 

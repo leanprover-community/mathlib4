@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.Adjoin.Field
 
 import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Splitting fields
 
@@ -168,7 +171,7 @@ theorem IntermediateField.splits_iff_mem (h : (p.map (algebraMap K L)).Splits) :
   refine ⟨?_, IntermediateField.splits_of_splits h⟩
   intro hF
   rw [← hF.image_rootSet F.val, Set.forall_mem_image]
-  exact fun x _ ↦ x.2
+  exact fun x _ ↦ x.property
 
 theorem IsIntegral.mem_intermediateField_of_minpoly_splits {x : L} (int : IsIntegral K x)
     {F : IntermediateField K L} (h : Splits ((minpoly K x).map (algebraMap K F))) : x ∈ F := by
@@ -177,7 +180,7 @@ theorem IsIntegral.mem_intermediateField_of_minpoly_splits {x : L} (int : IsInte
 /-- Characterize `IsSplittingField` with `IntermediateField.adjoin` instead of `Algebra.adjoin`. -/
 theorem isSplittingField_iff_intermediateField : p.IsSplittingField K L ↔
     (p.map (algebraMap K L)).Splits ∧ IntermediateField.adjoin K (p.rootSet L) = ⊤ := by
-  rw [← IntermediateField.toSubalgebra_injective.eq_iff,
+  rw [← IntermediateField.toSubalgebra_eq_top,
       IntermediateField.adjoin_toSubalgebra_of_isAlgebraic fun _ ↦ isAlgebraic_of_mem_rootSet]
   exact ⟨fun ⟨spl, adj⟩ ↦ ⟨spl, adj⟩, fun ⟨spl, adj⟩ ↦ ⟨spl, adj⟩⟩
 

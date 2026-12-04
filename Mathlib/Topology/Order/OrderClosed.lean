@@ -194,8 +194,7 @@ theorem iSup_eq_of_forall_le_of_tendsto {ι : Type*} {F : Filter ι} [Filter.NeB
     [ConditionallyCompleteLattice α] [TopologicalSpace α] [ClosedIicTopology α]
     {a : α} {f : ι → α} (hle : ∀ i, f i ≤ a) (hlim : Filter.Tendsto f F (𝓝 a)) :
     ⨆ i, f i = a :=
-  have := F.nonempty_of_neBot
-  (IsLUB.range_of_tendsto hle hlim).ciSup_eq
+  (IsLUB.range_of_tendsto hle hlim).iSup_eq
 
 @[to_dual]
 theorem iUnion_Iic_eq_Iio_of_lt_of_tendsto {ι : Type*} {F : Filter ι} [F.NeBot]
@@ -409,7 +408,7 @@ namespace Subtype
 -- todo: add `OrderEmbedding.orderClosedTopology`
 instance {p : α → Prop} : OrderClosedTopology (Subtype p) :=
   have : Continuous fun p : Subtype p × Subtype p => ((p.fst : α), (p.snd : α)) :=
-    continuous_subtype_val.prodMap continuous_subtype_val
+    continuous_subtypeVal.prodMap continuous_subtypeVal
   OrderClosedTopology.mk (t.isClosed_le'.preimage this)
 
 end Subtype
@@ -551,10 +550,18 @@ end Preorder
 
 section PartialOrder
 
-variable [TopologicalSpace α] [PartialOrder α] [t : OrderClosedTopology α]
+variable [TopologicalSpace α] [PartialOrder α]
 
 -- see Note [lower instance priority]
-instance (priority := 90) OrderClosedTopology.to_t2Space : T2Space α :=
+@[to_dual]
+instance (priority := 90) ClosedIicTopology.to_t0Space [ClosedIicTopology α] : T0Space α where
+  t0 x y h := by
+    apply le_antisymm
+    · simpa using h.mem_closed_iff (isClosed_Iic y)
+    · simpa using h.mem_closed_iff (isClosed_Iic x)
+
+-- see Note [lower instance priority]
+instance (priority := 90) OrderClosedTopology.to_t2Space [t : OrderClosedTopology α] : T2Space α :=
   t2_iff_isClosed_diagonal.2 <| by
     simpa only [diagonal, le_antisymm_iff] using!
       t.isClosed_le'.inter (isClosed_le continuous_snd continuous_fst)
