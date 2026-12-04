@@ -155,8 +155,9 @@ This ensures that any change to toolchain, dependencies, or source files produce
 ### Files outside the Lean sources
 
 The cache key covers the Lean sources of a module and no other file. The build outputs of a
-module should not depend on the content of another file: a module should not use `include_str`
-on a file outside the Lean sources.
+module should thus not depend on the content of another file. For example, after a change to a
+file that a module reads with `include_str`, `lake exe cache get` gives the old build outputs
+of that module.
 
 `Cache/unkeyed-inputs.json` lists the files outside the Lean sources that modules read while
 they elaborate, for example the data of a linter. Their content changes messages only. In a CI
