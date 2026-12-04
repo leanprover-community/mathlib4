@@ -12,6 +12,8 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.Matrix.Transvection
 public import Mathlib.RingTheory.RootsOfUnity.Basic
 
+import Mathlib.LinearAlgebra.Matrix.Notation.Lemmas
+
 /-!
 # The Special Linear group $SL(n, R)$
 

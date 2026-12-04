@@ -5,7 +5,7 @@ Authors: Rao Xiaojia
 -/
 module
 
-public meta import Mathlib.LinearAlgebra.Matrix.Notation -- shake: keep (!![] elaboration)
+public meta import Mathlib.LinearAlgebra.Matrix.Notation.Basic -- shake: keep (!![] elaboration)
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Data.Matrix.Reflection -- shake: keep (Qq dependency)
 

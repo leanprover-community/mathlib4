@@ -8,6 +8,8 @@ module
 public import Mathlib.FieldTheory.SplittingField.Construction
 public import Mathlib.RingTheory.Polynomial.DegreeLT
 
+import Mathlib.LinearAlgebra.Matrix.VecNotation
+
 /-!
 # Resultant of two polynomials
 

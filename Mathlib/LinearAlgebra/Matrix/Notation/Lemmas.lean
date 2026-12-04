@@ -10,11 +10,11 @@ public import Mathlib.LinearAlgebra.Matrix.Notation.Operations
 public import Mathlib.LinearAlgebra.Matrix.VecNotation -- shake: keep
 
 /-!
-# Matrix notation
+# Lemmas about matrix notation
 
-This is the compatibility entry point for finite matrix notation. It provides the array-backed
-`!![...]` notation and operation simp lemmas, the legacy vector-notation simp API, and lemmas for
-small matrix literals.
+This file provides lemmas about small matrices written using `!![...]` notation, such as
+`Matrix.eta_fin_two` and `Matrix.mul_fin_two`. It also imports the notation itself, the simp lemmas
+for operations on matrix literals, and the simp lemmas for vector notation.
 -/
 
 public section

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.WittVector.IsPoly
 
+import Mathlib.LinearAlgebra.Matrix.VecNotation
+
 /-!
 # `init` and `tail`
 

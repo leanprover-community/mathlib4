@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Disc
 
+import Mathlib.LinearAlgebra.Matrix.Notation.Lemmas
+
 /-!
 # Classification of elements of `GL (Fin 2) R`
 

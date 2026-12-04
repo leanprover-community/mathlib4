@@ -5,7 +5,8 @@ Authors: Newell Jensen, Mitchell Lee
 -/
 module
 
-public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.LinearAlgebra.Matrix.Notation.Basic
+public import Mathlib.LinearAlgebra.Matrix.Notation.Operations -- shake: keep (!![] simp lemmas)
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 
 /-!
