@@ -95,7 +95,7 @@ theorem card_support_eq_two {f : Perm α} : #f.support = 2 ↔ IsSwap f := by
   · obtain ⟨x, y, hxy, rfl⟩ := h
     exact card_support_swap hxy
 
-theorem Disjoint.card_support_mul (h : Disjoint f g) :
+theorem Disjoint.card_support_mul (h : f.Disjoint g) :
     #(f * g).support = #f.support + #g.support := by
   rw [← Finset.card_union_of_disjoint]
   · congr
@@ -103,7 +103,8 @@ theorem Disjoint.card_support_mul (h : Disjoint f g) :
     simp [h.support_mul]
   · simpa using h.disjoint_support
 
-theorem card_support_prod_list_of_pairwise_disjoint {l : List (Perm α)} (h : l.Pairwise Disjoint) :
+theorem card_support_prod_list_of_pairwise_disjoint {l : List (Perm α)}
+    (h : l.Pairwise Perm.Disjoint) :
     #l.prod.support = (l.map (card ∘ support)).sum := by
   induction l with
   | nil => exact card_support_eq_zero.mpr rfl
