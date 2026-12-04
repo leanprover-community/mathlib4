@@ -34,6 +34,20 @@ variable {A : Type*} [NonUnitalRing A] [StarRing A] [TopologicalSpace A]
 
 namespace IsStarOrtho
 
+private lemma cfcₙ_left_aux {𝕜 : Type*} [RCLike 𝕜] {p : A → Prop} [Module 𝕜 A]
+    [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [NonUnitalContinuousFunctionalCalculus 𝕜 A p]
+    (f : 𝕜 → 𝕜) (h : a ⋆⟂ b) (h' : p a → star a ⋆⟂ b) : cfcₙ f a ⋆⟂ b := by
+  refine cfcₙ_cases (· ⋆⟂ b) a f (by simp) fun hf hf0 ha ↦ ?_
+  have := isCompact_iff_compactSpace.mp <|
+    NonUnitalContinuousFunctionalCalculus.isCompact_quasispectrum (R := 𝕜) (p := p) a
+  constructor
+  · refine ContinuousMapZero.nonUnitalStarAlgHom_apply_mul_eq_zero _ _
+      (by simpa using h.mul_star_eq_zero) ?_ (cfcₙHom_continuous ha) _
+    simpa [map_star] using (h' ha).mul_star_eq_zero
+  · refine ContinuousMapZero.mul_nonUnitalStarAlgHom_apply_eq_zero _ _
+      (by simpa using h.star_mul_eq_zero) ?_ (cfcₙHom_continuous ha) _
+    simpa [map_star] using (h' ha).star_mul_eq_zero
+
 section Complex
 
 variable [Module ℂ A] [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [IsProperStar A]
@@ -41,17 +55,7 @@ variable [Module ℂ A] [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [IsPrope
 
 /-- If `a` is normal and `a ⋆⟂ b`, then `cfcₙ f a ⋆⟂ b`. -/
 lemma cfcₙ_complex_left (f : ℂ → ℂ) (h : a ⋆⟂ b) : cfcₙ f a ⋆⟂ b := by
-  refine cfcₙ_cases (· ⋆⟂ b) a f (by simp) fun hf hf0 ha ↦ ?_
-  have := isCompact_iff_compactSpace.mp <|
-    NonUnitalContinuousFunctionalCalculus.isCompact_quasispectrum (R := ℂ) (p := IsStarNormal) a
-  have h' := h.star_left_of_isStarNormal ha
-  constructor
-  · refine ContinuousMapZero.nonUnitalStarAlgHom_apply_mul_eq_zero _ _
-      (by simpa using h.mul_star_eq_zero) ?_ (cfcₙHom_continuous ha) _
-    simpa [map_star] using h'.mul_star_eq_zero
-  · refine ContinuousMapZero.mul_nonUnitalStarAlgHom_apply_eq_zero _ _
-      (by simpa using h.star_mul_eq_zero) ?_ (cfcₙHom_continuous ha) _
-    simpa [map_star] using h'.star_mul_eq_zero
+  exact h.cfcₙ_left_aux f fun ha ↦ h.star_left_of_isStarNormal ha
 
 /-- If `b` is normal and `a ⋆⟂ b`, then `a ⋆⟂ cfcₙ f b`. -/
 lemma cfcₙ_complex_right (f : ℂ → ℂ) (h : a ⋆⟂ b) : a ⋆⟂ cfcₙ f b :=
@@ -66,16 +70,7 @@ variable [Module ℝ A] [IsScalarTower ℝ A A] [SMulCommClass ℝ A A]
 
 /-- If `a` is selfadjoint and `a ⋆⟂ b`, then `cfcₙ f a ⋆⟂ b`. -/
 lemma cfcₙ_real_left (f : ℝ → ℝ) (h : a ⋆⟂ b) : cfcₙ f a ⋆⟂ b := by
-  refine cfcₙ_cases (· ⋆⟂ b) a f (by simp) fun hf hf0 ha ↦ ?_
-  have := isCompact_iff_compactSpace.mp <|
-    NonUnitalContinuousFunctionalCalculus.isCompact_quasispectrum (R := ℝ) (p := IsSelfAdjoint) a
-  constructor
-  · refine ContinuousMapZero.nonUnitalStarAlgHom_apply_mul_eq_zero _ _ ?_ ?_
-      (cfcₙHom_continuous ha) _
-    all_goals simpa [map_star, cfcₙHom_id ha, ha.star_eq] using h.mul_star_eq_zero
-  · refine ContinuousMapZero.mul_nonUnitalStarAlgHom_apply_eq_zero _ _ ?_ ?_
-      (cfcₙHom_continuous ha) _
-    all_goals simpa [map_star, cfcₙHom_id ha, ha.star_eq] using h.star_mul_eq_zero
+  exact h.cfcₙ_left_aux f fun ha ↦ by rwa [ha.star_eq]
 
 /-- If `b` is selfadjoint and `a ⋆⟂ b`, then `a ⋆⟂ cfcₙ f b`. -/
 lemma cfcₙ_real_right (f : ℝ → ℝ) (h : a ⋆⟂ b) : a ⋆⟂ cfcₙ f b :=
