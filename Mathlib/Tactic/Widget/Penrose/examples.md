@@ -1,10 +1,14 @@
+# Example Penrose programs
+
+These Penrose substance programs describe example commutative diagrams. They use the domain and
+style programs in `Commutative.lean`.
+
+```text
 /*
 Copyright (c) 2022 Wojciech Nawrocki. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wojciech Nawrocki
 */
-
--- This is a Penrose (https://penrose.cs.cmu.edu/) substance file with example commutative diagrams.
 
 -- Product
 Object X,Y,Z,W
@@ -175,3 +179,4 @@ Label Y "A^I"
 Label HG "t"
 Label DH "\epsilon"
 Label CG "\epsilon"
+```
