@@ -825,7 +825,7 @@ section toOrderHom
 
 variable {α β : Type*} [Preorder α] [Preorder β]
 
-/-- Reinterpret an order isomorphism as an order embedding. -/
+/-- Reinterpret an order isomorphism as an order homomorphism. -/
 def toOrderHom (e : α ≃o β) : α →o β := .ofClass e
 
 @[simp]
