@@ -192,11 +192,11 @@ def getDeprecatedSyntax : Syntax → Array (SyntaxNodeKind × Syntax × MessageD
         it could quite possibly be used to prove `{.ofConstName ``False}`.")
     | ``Lean.includeStr =>
       rargs.push (kind, stx, m!"Using `include_str` is not allowed in mathlib.\
-        {.note m!"The Mathlib cache and Lake track only the Lean sources of a module. After a \
-          change to the file that `include_str` reads, `lake exe cache get` gives the old build \
-          outputs of the module, and `lake build` does not rebuild it."}\
-        {.hint' m!"Define the content of the file as a string literal in a Lean file, as in \
-          `Mathlib/Tactic/Widget/Penrose`."}")
+        {.note m!"The cache only tracks the Lean sources of a module. After a change to a file \
+          read with `include_str`, `cache get` would give stale outputs for that module, and \
+          `lake build` would not rebuild it."}\
+        {.hint' m!"Define the content of the file as a string literal in a Lean file and use that \
+          constant instead."}")
     | ``Lean.Parser.Command.in =>
       match getSetOptionMaxHeartbeatsComment stx with
       | none => rargs

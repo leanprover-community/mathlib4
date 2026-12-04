@@ -182,9 +182,9 @@ set_option linter.style.includeStr true
 /--
 warning: Using `include_str` is not allowed in mathlib.
 
-Note: The Mathlib cache and Lake track only the Lean sources of a module. After a change to the file that `include_str` reads, `lake exe cache get` gives the old build outputs of the module, and `lake build` does not rebuild it.
+Note: The cache only tracks the Lean sources of a module. After a change to a file read with `include_str`, `cache get` would give stale outputs for that module, and `lake build` would not rebuild it.
 
-Hint: Define the content of the file as a string literal in a Lean file, as in `Mathlib/Tactic/Widget/Penrose`.
+Hint: Define the content of the file as a string literal in a Lean file and use that constant instead.
 
 Note: This linter can be disabled with `set_option linter.style.includeStr false`
 -/
