@@ -307,8 +307,8 @@ lemma relPosition_mk_mk (g g' : G) :
 @[simp]
 lemma relPosition_smul (g : G) (c : G ⧸ H₁) (d : G ⧸ H₂) :
     relPosition (g • c) d = relPosition c (g⁻¹ • d) := by
-  rw [← QuotientGroup.out_eq' c, ← QuotientGroup.out_eq' d, MulAction.Quotient.smul_mk,
-    MulAction.Quotient.smul_mk, relPosition_mk_mk, relPosition_mk_mk]
+  rw [← c.out_eq, ← d.out_eq, MulAction.Quotient.smul_mk, MulAction.Quotient.smul_mk,
+    relPosition_mk_mk, relPosition_mk_mk]
   simp [mul_assoc]
 
 end relPosition
