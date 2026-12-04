@@ -692,9 +692,8 @@ where finally
     calc
       _ ≤ ‖x‖ ^ k * (‖B‖ * ∑ i ∈ Finset.range (n + 1), n.choose i * ‖iteratedFDeriv ℝ i f x‖ *
           ‖iteratedFDeriv ℝ (n - i) g x‖) := by
-        simp_rw [← B.bilinearRestrictScalars_apply_apply ℝ]
         gcongr
-        exact (B.bilinearRestrictScalars ℝ).norm_iteratedFDeriv_le_of_bilinear (f.smooth ⊤) hg.1 x
+        exact (B.bilinearRestrictScalars ℝ ℝ).norm_iteratedFDeriv_le_of_bilinear (f.smooth ⊤) hg.1 x
           (mod_cast le_top)
       _ ≤ (1 + ‖x‖) ^ k * (‖B‖ * ∑ i ∈ Finset.range (n + 1), n.choose (n / 2) *
           ‖iteratedFDeriv ℝ i f x‖ * (C * (1 + ‖x‖) ^ l)) := by
