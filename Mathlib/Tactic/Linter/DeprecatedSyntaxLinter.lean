@@ -32,8 +32,8 @@ The `native_decide` tactic is not allowed in mathlib, as it trusts the entire Le
 (and not just the Lean kernel). Because the latter is large and complicated, at present it is
 probably possible to prove `False` using `native_decide`.
 
-The `include_str` term is not allowed in mathlib, as the Mathlib cache and Lake would not track the
-file that it reads.
+The `include_str` term elaborator is not allowed in mathlib, as the Mathlib cache and Lake would
+not track the file that it reads.
 
 This linter is an incentive to discourage uses of such deprecated syntax, without being a ban.
 It is not inherently limited to tactics.
@@ -97,11 +97,11 @@ public register_option linter.style.native : Bool := {
 }
 
 /-- The option `linter.style.includeStr` of the deprecated syntax linter flags usages of the
-`include_str` term, which is disallowed in mathlib: the Mathlib cache and Lake would not track the
-file that it reads. -/
+`include_str` term elaborator, which is disallowed in mathlib: the Mathlib cache and Lake would not
+track the file that it reads. -/
 public register_option linter.style.includeStr : Bool := {
   defValue := false
-  descr := "enable the include_str linter"
+  descr := "enable the `include_str` linter"
 }
 
 /-- Deprecated in favor of `linter.style.native`. -/
@@ -191,10 +191,11 @@ def getDeprecatedSyntax : Syntax → Array (SyntaxNodeKind × Syntax × MessageD
         because it trusts the entire Lean compiler (not just the Lean kernel), \
         it could quite possibly be used to prove `{.ofConstName ``False}`.")
     | ``Lean.includeStr =>
-      rargs.push (kind, stx, m!"Using `include_str` is not allowed in mathlib.\
-        {.note m!"The cache only tracks the Lean sources of a module. After a change to a file \
-          read with `include_str`, `cache get` would give stale outputs for that module, and \
-          `lake build` would not rebuild it."}\
+      rargs.push (kind, stx, m!"Using `include_str` is not allowed in mathlib.\n\n\
+        This is because the cache and Lake only track the Lean imports of any given module. \
+        If the module reads a file via `include_str` and that file is changed, \
+        `cache get` gives stale outputs for the module, and `lake build` fails to detect that the \
+        module should be rebuilt.\
         {.hint' m!"Define the content of the file as a string literal in a Lean file and use that \
           constant instead."}")
     | ``Lean.Parser.Command.in =>

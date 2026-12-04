@@ -182,18 +182,18 @@ set_option linter.style.includeStr true
 /--
 warning: Using `include_str` is not allowed in mathlib.
 
-Note: The cache only tracks the Lean sources of a module. After a change to a file read with `include_str`, `cache get` would give stale outputs for that module, and `lake build` would not rebuild it.
+This is because the cache and Lake only track the Lean imports of any given module. If the module reads a file via `include_str` and that file is changed, `cache get` gives stale outputs for the module, and `lake build` fails to detect that the module should be rebuilt.
 
 Hint: Define the content of the file as a string literal in a Lean file and use that constant instead.
 
 Note: This linter can be disabled with `set_option linter.style.includeStr false`
 -/
 #guard_msgs in
-def includeStrTest : String := include_str "DeprecatedSyntax.lean"
+example : String := include_str "DeprecatedSyntax.lean"
 
 set_option linter.style.includeStr false in
 -- This is quiet because `linter.style.includeStr` is false.
-def includeStrQuiet : String := include_str "DeprecatedSyntax.lean"
+example : String := include_str "DeprecatedSyntax.lean"
 
 set_option linter.style.maxHeartbeats true
 /--
