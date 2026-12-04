@@ -105,8 +105,7 @@ theorem coeff_coe_mul_classSumBasis_zero
     (x * classSumBasis F R K c : R[K]).coeff 0 =
       (classSumBasis F R K).repr x (-c) * c.carrier.ncard := by
   rw [coe_classSumBasis, mul_sum, AddMonoidAlgebra.coeff_sum]
-  simp only [Finsupp.coe_finsetSum, Finset.sum_apply,
-    AddMonoidAlgebra.coeff_mul_single_apply, zero_add, mul_one]
+  simp only [sum_apply, AddMonoidAlgebra.coeff_mul_single_apply, zero_add, mul_one]
   classical
   calc
     _ = ∑ a ∈ c.carrier, (classSumBasis F R K).repr x (-c) := by

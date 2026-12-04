@@ -230,16 +230,6 @@ theorem map_finsuppProd [Zero M] [CommMonoid N] [CommMonoid P] {H : Type*}
     (h : H) (f : α →₀ M) (g : α → M → N) : h (f.prod g) = f.prod fun a b => h (g a b) :=
   map_prod h _ _
 
-@[to_additive]
-theorem MonoidHom.coe_finsuppProd [Zero β] [MulOneClass N] [CommMonoid P] (f : α →₀ β)
-    (g : α → β → N →* P) : ⇑(f.prod g) = f.prod fun i fi => ⇑(g i fi) :=
-  MonoidHom.coe_finsetProd _ _
-
-@[to_additive (attr := simp)]
-theorem MonoidHom.finsuppProd_apply [Zero β] [MulOneClass N] [CommMonoid P] (f : α →₀ β)
-    (g : α → β → N →* P) (x : N) : f.prod g x = f.prod fun i fi => g i fi x :=
-  MonoidHom.finsetProd_apply _ _ _
-
 namespace Finsupp
 
 theorem single_multiset_sum [AddCommMonoid M] (s : Multiset M) (a : α) :
@@ -263,29 +253,54 @@ theorem prod_neg_index [SubtractionMonoid G] [CommMonoid M] {g : α →₀ G} {h
     (h0 : ∀ a, h a 0 = 1) : (-g).prod h = g.prod fun a b => h a (-b) :=
   prod_mapRange_index h0
 
+@[deprecated sum_apply +typeChanged (since := "2026-10-27")]
 theorem finsetSum_apply [AddCommMonoid N] (S : Finset ι) (f : ι → α →₀ N) (a : α) :
     (∑ i ∈ S, f i) a = ∑ i ∈ S, f i a :=
   map_sum (applyAddHom a) _ _
 
-@[simp]
-theorem sum_apply [Zero M] [AddCommMonoid N] {f : α →₀ M} {g : α → M → β →₀ N} {a₂ : β} :
-    (f.sum g) a₂ = f.sum fun a₁ b => g a₁ b a₂ :=
-  finsetSum_apply _ _ _
+@[to_additive (attr := simp)]
+protected theorem prod_apply {A B F : Type*} [Zero A] [CommMonoid B] [CommMonoid F] [FunLike F γ B]
+    [IsOneApply F] [IsMulApply F] (g : ι →₀ A) (k : ι → A → F) (x : γ) :
+    (g.prod k) x = g.prod fun i a ↦ k i a x :=
+  prod_apply _ _ _
 
-@[simp, norm_cast] theorem coe_finsetSum [AddCommMonoid N] (S : Finset ι) (f : ι → α →₀ N) :
+@[deprecated FunLike.coe_sum +typeChanged (since := "2026-10-27")]
+theorem coe_finsetSum [AddCommMonoid N] (S : Finset ι) (f : ι → α →₀ N) :
     ⇑(∑ i ∈ S, f i) = ∑ i ∈ S, ⇑(f i) :=
   map_sum (coeFnAddHom : (α →₀ N) →+ _) _ _
 
-@[simp, norm_cast] theorem coe_sum [Zero M] [AddCommMonoid N] (f : α →₀ M) (g : α → M → β →₀ N) :
-    ⇑(f.sum g) = f.sum fun a₁ b => ⇑(g a₁ b) :=
-  coe_finsetSum _ _
+@[to_additive (attr := simp, norm_cast)] theorem coe_prod {A B F : Type*} [Zero A] [CommMonoid B]
+    [CommMonoid F] [FunLike F γ B] [IsOneApply F] [IsMulApply F] (g : ι →₀ A) (k : ι → A → F) :
+    ⇑(g.prod k) = g.prod fun a₁ b => ⇑(k a₁ b) :=
+  FunLike.coe_prod _ _
+
+@[deprecated coe_sum +typeChanged (since := "2026-12-02")]
+theorem _root_.AddMonoidHom.coe_finsuppSum [Zero β] [AddZeroClass N] [AddCommMonoid P] (f : α →₀ β)
+    (g : α → β → N →+ P) : ⇑(f.sum g) = f.sum fun i fi => ⇑(g i fi) :=
+  AddMonoidHom.coe_finsetSum _ _
+
+@[to_additive existing, deprecated coe_prod +typeChanged (since := "2026-12-02")]
+theorem _root_.MonoidHom.coe_finsuppProd [Zero β] [MulOneClass N] [CommMonoid P] (f : α →₀ β)
+    (g : α → β → N →* P) : ⇑(f.prod g) = f.prod fun i fi => ⇑(g i fi) :=
+  MonoidHom.coe_finsetProd _ _
+
+@[deprecated Finsupp.prod_apply +typeChanged (since := "2026-12-02")]
+theorem _root_.AddMonoidHom.finsuppSum_apply [Zero β] [AddZeroClass N] [AddCommMonoid P]
+    (f : α →₀ β) (g : α → β → N →+ P) (x : N) : f.sum g x = f.sum fun i fi => g i fi x :=
+  AddMonoidHom.finsetSum_apply _ _ _
+
+@[to_additive existing, deprecated Finsupp.sum_apply +typeChanged (since := "2026-12-02")]
+theorem _root_.MonoidHom.finsuppProd_apply [Zero β] [MulOneClass N] [CommMonoid P] (f : α →₀ β)
+    (g : α → β → N →* P) (x : N) : f.prod g x = f.prod fun i fi => g i fi x :=
+  MonoidHom.finsetProd_apply _ _ _
 
 theorem support_sum [DecidableEq β] [Zero M] [AddCommMonoid N] {f : α →₀ M} {g : α → M → β →₀ N} :
     (f.sum g).support ⊆ f.support.biUnion fun a => (g a (f a)).support := by
   have : ∀ c, (f.sum fun a b => g a b c) ≠ 0 → ∃ a, f a ≠ 0 ∧ ¬(g a (f a)) c = 0 := fun a₁ h =>
     let ⟨a, ha, ne⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
     ⟨a, mem_support_iff.mp ha, ne⟩
-  simpa only [Finset.subset_iff, mem_support_iff, Finset.mem_biUnion, sum_apply, exists_prop]
+  simpa only [Finset.subset_iff, mem_support_iff, Finset.mem_biUnion, Finsupp.sum_apply,
+    exists_prop]
 
 theorem support_finsetSum [DecidableEq β] [AddCommMonoid M] {s : Finset α} {f : α → β →₀ M} :
     (Finset.sum s f).support ⊆ s.biUnion fun x => (f x).support := by
@@ -418,7 +433,7 @@ theorem univ_sum_single [Fintype α] [AddCommMonoid M] (f : α →₀ M) :
     ∑ a : α, single a (f a) = f := by
   classical
   refine DFunLike.coe_injective ?_
-  simp_rw [coe_finsetSum, single_eq_pi_single, Finset.univ_sum_single]
+  simp_rw [FunLike.coe_sum, single_eq_pi_single, Finset.univ_sum_single]
 
 @[simp]
 theorem univ_sum_single_apply [AddCommMonoid M] [Fintype α] (i : α) (m : M) :
@@ -592,17 +607,14 @@ lemma prod_mul_eq_prod_mul_of_exists [Zero M] [CommMonoid N]
 
 end Finsupp
 
+@[deprecated sum_apply +typeChanged (since := "2026-11-30")]
 theorem Finset.sum_apply' : (∑ k ∈ s, f k) i = ∑ k ∈ s, f k i :=
-  map_sum (Finsupp.applyAddHom i) f s
+  sum_apply _ _ _
 
 theorem Finsupp.sum_apply' : g.sum k x = g.sum fun i b => k i b x :=
   Finset.sum_apply _ _ _
 
-/-- Version of `Finsupp.sum_apply'` that applies in large generality to linear combinations
-of functions in any `FunLike` type on which addition is defined pointwise.
-
-At the time of writing Mathlib does not have a typeclass to express the condition
-that addition on a `FunLike` type is pointwise; hence this is asserted via explicit hypotheses. -/
+@[deprecated Finsupp.sum_apply +typeChanged (since := "2026-11-30")]
 theorem Finsupp.sum_apply'' {A F : Type*} [AddZeroClass A] [AddCommMonoid F] [FunLike F γ B]
     (g : ι →₀ A) (k : ι → A → F) (x : γ)
     (h0 : (0 : F) x = 0) (hadd : ∀ (f g : F), (f + g : F) x = f x + g x) :
