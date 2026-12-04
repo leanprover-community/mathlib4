@@ -146,6 +146,22 @@ lemma DiagramWithUniqueTerminal.ext {D₁ D₂ : DiagramWithUniqueTerminal J κ}
   obtain rfl : h₁ = h₂ := by subsingleton
   rfl
 
+instance countable_diagramWithUniqueTerminal [Countable J] [∀ i j : J, Countable (i ⟶ j)] :
+    Countable (DiagramWithUniqueTerminal J .aleph0) := by
+  have : Countable (Arrow J) := Countable.of_equiv _ (Arrow.equivSigma J).symm
+  refine Function.Injective.countable
+    (f := fun D : DiagramWithUniqueTerminal J .aleph0 ↦
+      ((Set.finite_coe_iff.1 ((hasCardinalLT_aleph0_iff _).1 D.hW)).toFinset,
+        (Set.finite_coe_iff (s := Set.ofPred D.P) |>.1
+          ((hasCardinalLT_aleph0_iff _).1 D.hP)).toFinset))
+    fun D₁ D₂ h ↦ ?_
+  rw [Prod.mk.injEq] at h
+  ext : 1
+  · ext i j f
+    simpa [MorphismProperty.arrow_mk_mem_toSet_iff] using Finset.ext_iff.1 h.1 (Arrow.mk f)
+  · ext i
+    simpa [Set.mem_ofPred] using Finset.ext_iff.1 h.2 i
+
 instance : PartialOrder (DiagramWithUniqueTerminal J κ) where
   le D₁ D₂ := D₁.W ≤ D₂.W ∧ D₁.P ≤ D₂.P
   le_refl _ := ⟨by rfl, by rfl⟩
@@ -511,26 +527,6 @@ lemma aux :
 
 end exists_cardinal_directed
 
-instance exists_cardinal_directed.countable_diagramWithUniqueTerminal
-    (J : Type w) [SmallCategory J] [Countable J] [∀ i j : J, Countable (i ⟶ j)] :
-    Countable (exists_cardinal_directed.DiagramWithUniqueTerminal J .aleph0) := by
-  have : Countable (Arrow J) :=
-    Function.Injective.countable
-      (f := fun f : Arrow J ↦ (⟨(f.left, f.right), f.hom⟩ : Σ p : J × J, p.1 ⟶ p.2))
-      fun ⟨_, _, _⟩ ⟨_, _, _⟩ h ↦ by cases h; rfl
-  refine Function.Injective.countable
-    (f := fun D : exists_cardinal_directed.DiagramWithUniqueTerminal J .aleph0 ↦
-      ((Set.finite_coe_iff.1 ((hasCardinalLT_aleph0_iff _).1 D.hW)).toFinset,
-        (Set.finite_coe_iff (s := Set.ofPred D.P) |>.1
-          ((hasCardinalLT_aleph0_iff _).1 D.hP)).toFinset))
-    fun D₁ D₂ h ↦ ?_
-  rw [Prod.mk.injEq] at h
-  ext : 1
-  · ext i j f
-    simpa [MorphismProperty.arrow_mk_mem_toSet_iff] using Finset.ext_iff.1 h.1 (Arrow.mk f)
-  · ext i
-    simpa [Set.mem_ofPred] using Finset.ext_iff.1 h.2 i
-
 /-!
 The previous lemma `IsCardinalFiltered.exists_cardinal_directed.aux`
 is the particular case of the main lemma
@@ -568,34 +564,26 @@ lemma IsFiltered.exists_directed
   have : IsFiltered α := by rwa [← isCardinalFiltered_aleph0_iff.{w}]
   exact ⟨α, _, IsFiltered.isDirectedOrder _, nonempty, F, inferInstance⟩
 
-/-- If `J` is a filtered category with countably many objects and morphisms, then there exists
+/-- If `J` is a small filtered category with countably many objects and morphisms, then there exists
 a countable nonempty directed partially ordered type `α` and a final functor `F : α ⥤ J`. -/
-lemma IsFiltered.exists_directed_countable
-    (J : Type u) [Category.{v} J] [IsFiltered J]
+lemma IsFiltered.exists_directed_countable_of_small
+    (J : Type) [SmallCategory J] [IsFiltered J]
     [Countable J] [∀ i j : J, Countable (i ⟶ j)] :
     ∃ (α : Type) (_ : PartialOrder α) (_ : Countable α)
       (_ : IsDirected α (· ≤ ·)) (_ : Nonempty α) (F : α ⥤ J), F.Final := by
-  have : LocallySmall.{0} J := ⟨fun _ _ ↦ inferInstance⟩
-  let e := (Shrink.equivalence.{0} J).trans (ShrinkHoms.equivalence.{0} (Shrink.{0} J))
-  let J' : Type := ShrinkHoms.{0} (Shrink.{0} J)
-  have : IsFiltered J' := IsFiltered.of_equivalence e
-  have : Countable J' := Countable.of_equiv J (equivShrink.{0} J)
-  have (i j : J') : Countable (i ⟶ j) :=
-    Countable.of_equiv (e.inverse.obj i ⟶ e.inverse.obj j)
-      (Functor.FullyFaithful.ofFullyFaithful e.inverse).homEquiv.symm
-  have (i j : J' × ℕ) : Countable (i ⟶ j) :=
+  have (i j : J × ℕ) : Countable (i ⟶ j) :=
     inferInstanceAs (Countable ((i.1 ⟶ j.1) × (i.2 ⟶ j.2)))
-  have : IsCardinalFiltered (J' × ℕ) .aleph0 :=
+  have : IsCardinalFiltered (J × ℕ) .aleph0 :=
     (isCardinalFiltered_aleph0_iff.{0} _).2 inferInstance
-  have hJ' : ∀ (x : J' × ℕ), ∃ (y : J' × ℕ) (_ : x ⟶ y), IsEmpty (y ⟶ x) := fun ⟨j, n⟩ ↦
+  have hJ : ∀ (x : J × ℕ), ∃ (y : J × ℕ) (_ : x ⟶ y), IsEmpty (y ⟶ x) := fun ⟨j, n⟩ ↦
     ⟨⟨j, n + 1⟩, (𝟙 _, homOfLE (Nat.le_succ n)),
       ⟨fun ⟨_, f⟩ ↦ Nat.not_succ_le_self n (leOfHom f)⟩⟩
-  have := IsCardinalFiltered.exists_cardinal_directed.isCardinalFiltered (J' × ℕ) .aleph0 hJ'
+  have := IsCardinalFiltered.exists_cardinal_directed.isCardinalFiltered (J × ℕ) .aleph0 hJ
   have : IsFiltered _ := (isCardinalFiltered_aleph0_iff.{0} _).1 this
-  have := IsCardinalFiltered.exists_cardinal_directed.final_functor (J' × ℕ) .aleph0 hJ'
+  have := IsCardinalFiltered.exists_cardinal_directed.final_functor (J × ℕ) .aleph0 hJ
   exact ⟨_, _, inferInstance, IsFiltered.isDirectedOrder _, nonempty,
-    IsCardinalFiltered.exists_cardinal_directed.functor (J' × ℕ) .aleph0 ⋙
-      Prod.fst J' ℕ ⋙ e.inverse, inferInstance⟩
+    IsCardinalFiltered.exists_cardinal_directed.functor (J × ℕ) .aleph0 ⋙
+      Prod.fst J ℕ, inferInstance⟩
 
 /-- If `J` is a (small) cofiltered category, then there exists a nonempty codirected partially
 ordered type `α` and an initial functor `F : α ⥤ J`. -/
@@ -606,20 +594,6 @@ lemma IsCofiltered.exists_codirected
       (F : α ⥤ J), F.Initial := by
   obtain ⟨α, _, _, _, F, _⟩ := IsFiltered.exists_directed Jᵒᵖ
   exact ⟨αᵒᵈ, _, inferInstance, inferInstance,
-    (orderDualEquivalence α).functor ⋙ F.leftOp, inferInstance⟩
-
-/-- If `J` is a cofiltered category with countably many objects and morphisms, then there exists
-a countable nonempty codirected partially ordered type `α` and an initial functor `F : α ⥤ J`. -/
-lemma IsCofiltered.exists_codirected_countable
-    (J : Type u) [Category.{v} J] [IsCofiltered J]
-    [Countable J] [∀ i j : J, Countable (i ⟶ j)] :
-    ∃ (α : Type) (_ : PartialOrder α) (_ : Countable α)
-      (_ : IsCodirectedOrder α) (_ : Nonempty α) (F : α ⥤ J), F.Initial := by
-  have : Countable Jᵒᵖ := Countable.of_equiv J Opposite.equivToOpposite
-  have (i j : Jᵒᵖ) : Countable (i ⟶ j) :=
-    Countable.of_equiv (j.unop ⟶ i.unop) (opEquiv i j).symm
-  obtain ⟨α, _, _, _, _, F, _⟩ := IsFiltered.exists_directed_countable Jᵒᵖ
-  exact ⟨αᵒᵈ, _, inferInstanceAs (Countable α), inferInstance, inferInstance,
     (orderDualEquivalence α).functor ⋙ F.leftOp, inferInstance⟩
 
 end CategoryTheory
