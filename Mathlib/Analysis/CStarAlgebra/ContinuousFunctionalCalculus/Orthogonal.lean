@@ -93,7 +93,7 @@ lemma cfcₙ_nnReal_left (f : ℝ≥0 → ℝ≥0) (h : a ⋆⟂ b) : cfcₙ f a
 
 /-- If `b` is nonnegative and `a ⋆⟂ b`, then `a ⋆⟂ cfcₙ f b`. -/
 lemma cfcₙ_nnReal_right (f : ℝ≥0 → ℝ≥0) (h : a ⋆⟂ b) : a ⋆⟂ cfcₙ f b :=
-  (h.symm.cfcₙ_nnreal_left f).symm
+  (h.symm.cfcₙ_nnReal_left f).symm
 
 open CFC
 
