@@ -24,7 +24,7 @@ V-polytopes. It proves basic facts about them.
 
 ## Implementation notes
 
-In the mathematical literature, there are two common representation for polytopes, known as V-
+In the mathematical literature, there are two common representations for polytopes, known as V-
 and the H-representation. The V-representation describes a polytope as the convex hull of finitely
 many points (which need not be in convex position, i.e. the set of generators needs not be minimal).
 The H-representation describes a polytope as the bounded intersection of finitely many closed
@@ -40,7 +40,7 @@ In vector spaces over linearly ordered fields the *Krein-Milman theorem* states 
 can be written as the convex hull of its vertices (or extreme points). Note that the generators in
 the definition of `IsPolytope` are not necessarily the vertices, but may have convex dependencies.
 
-We decided to not implement bundled polytopes until a clear use case comes up.
+We decided not to implement bundled polytopes until a clear use case comes up.
 
 ## TODO
 
