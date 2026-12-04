@@ -433,7 +433,7 @@ theorem toTopHom_comp (f : BoundedOrderHom β γ) (g : BoundedOrderHom α β) :
     (f.comp g).toTopHom = f.toTopHom.comp g.toTopHom :=
   rfl
 
-@[deprecated toTopHom_comp +typeChanged (since := "2026-12-03")]
+@[to_dual (attr := deprecated toTopHom_comp +typeChanged (since := "2026-12-03"))]
 theorem coe_comp_topHom (f : BoundedOrderHom β γ) (g : BoundedOrderHom α β) :
     TopHom.ofClass (f.comp g) = (TopHom.ofClass f).comp (.ofClass g) :=
   rfl
