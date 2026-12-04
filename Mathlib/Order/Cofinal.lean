@@ -5,14 +5,14 @@ Authors: Violeta Hernández Palacios
 -/
 module
 
-public import Mathlib.Order.Bounds.Defs
 public import Mathlib.Order.Directed
-public import Mathlib.Order.GaloisConnection.Defs
 public import Mathlib.Order.Hom.Basic
 public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Order.SetNotation
 
 import Mathlib.Data.Set.Lattice.Indexed
+import Mathlib.Order.Bounds.Defs
+import Mathlib.Order.GaloisConnection.Defs
 
 /-!
 # Cofinal sets
@@ -81,7 +81,7 @@ theorem IsCofinal.image {f : α → β} {s : Set α} (hs : IsCofinal s)
 /-- A cofinal subset of a cofinal subset is cofinal. -/
 theorem IsCofinal.trans {s : Set α} {t : Set s} (hs : IsCofinal s) (ht : IsCofinal t) :
     IsCofinal (Subtype.val '' t) :=
-  ht.image (Subtype.mono_coe _) (by simpa)
+  ht.image (Subtype.val_monotone _) (by simpa)
 
 theorem GaloisConnection.isCofinal_range {f : β → α} {g : α → β} (h : GaloisConnection f g) :
     IsCofinal (range g) :=
