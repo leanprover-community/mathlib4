@@ -33,12 +33,18 @@ are more commonly referred to as "polyhedra".
 
 In vector spaces over linearly ordered fields the *Minkowski-Weyl theorem* states that a polytope
 has both a V- and an H-representation. Our setting is more general, working in any convex space
-over a strictly ordered semiring. In this context, polytopes should be understood as the finitely
-generated sub-objects of `ConvexSpace`. Here, an H-representation might not exist.
+over a strictly ordered semiring. Here, an H-representation might not exist. This generality
+permits working with polytopes over ℤ (lattice polytopes) or the tropical semiring (tropical
+polytopes).
 
 In vector spaces over linearly ordered fields the *Krein-Milman theorem* states that a polytope
 can be written as the convex hull of its vertices (or extreme points). Note that the generators in
 the definition of `IsPolytope` are not necessarily the vertices, but may have convex dependencies.
+
+The implementaiton is provided in `ConvexSpace` as these encode the least structure necessary
+to state the definition. Polytopes appear naturally in this setting as the finitely generated
+sub-objects. This generality will later ease the formalizations of abstract convex spaces and
+anti-metroids.
 
 We decided not to implement bundled polytopes until a clear use case comes up.
 
