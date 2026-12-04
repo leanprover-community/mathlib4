@@ -193,10 +193,10 @@ lemma bonds_lt_four (i : ι) (l : List ι) (hl : (i :: l).Nodup) :
 
 /-- Fewer than four bonds leave the path `f 0, …, f k` of simple bonds. Each entry `(t, j)` of `l`
 is an index `j` off the path together with the position `t` of the path index it is joined to. -/
-lemma path_bonds_lt_four {k : ℕ} (f : Fin (k + 1) → ι)
+lemma path_bonds_lt_four {k : ℕ} (f : Fin (k + 1) → ι) (hf : Function.Injective f)
     (hadj : ∀ i : Fin k, M (f i.castSucc) (f i.succ) * M (f i.succ) (f i.castSucc) = 1)
-    (l : List (Fin (k + 1) × ι)) (hl : (l.map Prod.snd).Nodup)
-    (hoff : ∀ p ∈ l, p.2 ∉ Set.range f) :
+    (l : List (Fin (k + 1) × ι))
+    (hl : (l.map Prod.snd).Nodup) (hoff : ∀ p ∈ l, p.2 ∉ Set.range f) :
     (l.map fun p ↦ M (f p.1) p.2 * M p.2 (f p.1)).sum < 4 := by
   set S := univ.image f
   set T : ι → ℤ := fun j ↦ ∑ s ∈ S, M s j * M j s
@@ -212,7 +212,7 @@ lemma path_bonds_lt_four {k : ℕ} (f : Fin (k + 1) → ι)
       ≤ (l.map fun p ↦ T p.2).sum := List.sum_le_sum hle
     _ = ∑ j ∈ (l.map Prod.snd).toFinset, T j := by
         rw [List.sum_toFinset _ hl, List.map_map]; rfl
-    _ < 4 := hM.path_sum_mul_lt_four f hadj hSN
+    _ < 4 := hM.path_sum_mul_lt_four f hf hadj hSN
 
 /-- A principal submatrix of a finite Cartan matrix has no non-zero null vector, since its
 determinant is positive. This rules out the affine diagrams. -/
