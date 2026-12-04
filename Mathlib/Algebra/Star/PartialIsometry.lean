@@ -13,7 +13,7 @@ set_option doc.verso.suggestions false
 /-! # Partial isometries on ⋆-rings
 
 In this file we define partial isometries on ⋆-rings.
-An element `x` is *partial isometry* (`IsPartialIsometry`) when `x * star x * x = x`.
+An element `x` is a *partial isometry* (`IsPartialIsometry`) when `x * star x * x = x`.
 
 In a ⋆-ring with a proper star, a partial isometry is equivalent to `star x * x`
 being a star projection.
@@ -22,7 +22,7 @@ See `isPartialIsometry_tfae` for a list of equivalences. -/
 
 public section
 
-/-- An element `x` is a partial isometry when `x * star x * x = x`.
+/-- An element `x` is a *partial isometry* when `x * star x * x = x`.
 
 This is equivalent to `star x * x` being a star projection
 (see `isPartialIsometry_iff_isStarProjection_star_mul_self` and `isPartialIsometry_tfae`). -/
