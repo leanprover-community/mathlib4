@@ -38,21 +38,11 @@ def MulHom.pi {γ : Type*} [Mul γ] (g : ∀ i, γ →ₙ* f i) : γ →ₙ* ∀
   toFun x i := g i x
   map_mul' x y := funext fun i => (g i).map_mul x y
 
-@[to_additive (attr := deprecated (since := "2026-05-29"))] alias Pi.mulHom := MulHom.pi
-
-@[to_additive (attr := deprecated (since := "2026-05-29"))] alias Pi.mulHom_apply := MulHom.pi_apply
-
 @[to_additive]
 theorem MulHom.pi_injective {γ : Type*} [Nonempty I] [Mul γ] (g : ∀ i, γ →ₙ* f i)
     (hg : ∀ i, Function.Injective (g i)) : Function.Injective (MulHom.pi g) := fun _ _ h =>
   let ⟨i⟩ := ‹Nonempty I›
   hg i ((funext_iff.mp h :) i)
-
-@[to_additive (attr := deprecated (since := "2026-05-29"))]
-alias MulHom.injective_pi := MulHom.pi_injective
-
-@[to_additive (attr := deprecated (since := "2026-05-29"))]
-alias Pi.mulHom_injective := MulHom.pi_injective
 
 variable (f)
 
@@ -110,22 +100,11 @@ def MonoidHom.pi {γ : Type*} [MulOneClass γ] (g : ∀ i, γ →* f i) :
     toFun := fun x i => g i x
     map_one' := funext fun i => (g i).map_one }
 
-@[to_additive (attr := deprecated (since := "2026-05-29"))] alias Pi.monoidHom := MonoidHom.pi
-
-@[to_additive (attr := deprecated (since := "2026-05-29"))]
-alias Pi.monoidHom_apply := MonoidHom.pi_apply
-
 @[to_additive]
 theorem MonoidHom.pi_injective {γ : Type*} [Nonempty I] [MulOneClass γ]
     (g : ∀ i, γ →* f i) (hg : ∀ i, Function.Injective (g i)) :
     Function.Injective (MonoidHom.pi g) :=
   MulHom.pi_injective (fun i => (g i).toMulHom) hg
-
-@[to_additive (attr := deprecated (since := "2026-05-29"))]
-alias MonoidHom.injective_pi := MonoidHom.pi_injective
-
-@[to_additive (attr := deprecated (since := "2026-05-29"))]
-alias Pi.monoidHom_injective := MonoidHom.pi_injective
 
 variable (f)
 
