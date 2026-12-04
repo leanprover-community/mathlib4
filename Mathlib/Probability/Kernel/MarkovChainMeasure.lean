@@ -69,6 +69,7 @@ instance (μ : Measure E) [IsProbabilityMeasure μ] (P : Kernel E E) [IsMarkovKe
 
 variable (μ : Measure E) (P : Kernel E E) [IsMarkovKernel P]
 
+@[simp]
 lemma markovChainMeasure_map_eval_zero : (P.markovChainMeasure μ).map (fun x ↦ x 0) = μ := by
   rw [markovChainMeasure_def, map_eval_zero_trajMeasure]
 
