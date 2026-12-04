@@ -322,7 +322,7 @@ def mapOfCompatibleSMulAddMonoidHom : M ⊗[A] N →+ M ⊗[R] N where
       map_smul' _ _ := rfl }
   map_zero' := rfl
 
-@[simp] theorem mapOfCompatibleSMulAddHom_tmul (m n) :
+@[simp] theorem mapOfCompatibleSMulAddMonoidHom_tmul (m n) :
     mapOfCompatibleSMulAddMonoidHom R A M N (m ⊗ₜ n) = m ⊗ₜ n := rfl
 
 set_option backward.isDefEq.respectTransparency false in
