@@ -35,6 +35,7 @@ relations with prime and perfect numbers.
 * `Nat.Prime.deficient`: All prime natural numbers are deficient.
 * `Nat.infinite_deficient`: There are infinitely many deficient numbers.
 * `Nat.Prime.deficient_pow`: Any natural number power of a prime is deficient.
+* `Nat.Pseudoperfect.of_dvd`: Any nonzero multiple of a pseudoperfect number is pseudoperfect.
 
 ## Implementation notes
 
@@ -225,6 +226,33 @@ theorem Abundant.mul_left (h : Abundant n) (hm : m ≠ 0) : Abundant (m * n) := 
   have hn : n ≠ 0 := by grind [not_abundant_zero]
   have hmn : m * n ≠ 0 := mul_ne_zero hm hn
   exact Abundant.of_dvd h (Nat.dvd_mul_left n m) hmn
+
+/-- Any nonzero multiple of a pseudoperfect number is pseudoperfect: if the proper divisors in `s`
+sum to `m`, then the proper divisors `d * k`, `d ∈ s`, sum to `m * k`. -/
+theorem Pseudoperfect.of_dvd (h : Pseudoperfect m) (hd : m ∣ n) (hn : n ≠ 0) :
+    Pseudoperfect n := by
+  obtain ⟨-, s, hs, hsum⟩ := h
+  obtain ⟨k, rfl⟩ := hd
+  have hk : k ≠ 0 := right_ne_zero_of_mul hn
+  refine ⟨Nat.pos_of_ne_zero hn, s.image (· * k), ?_, ?_⟩
+  · intro x hx
+    obtain ⟨i, hi, rfl⟩ := mem_image.mp hx
+    obtain ⟨hdvd, hlt⟩ := mem_properDivisors.mp (hs hi)
+    exact mem_properDivisors.mpr
+      ⟨mul_dvd_mul_right hdvd k, mul_lt_mul_of_pos_right hlt (Nat.pos_of_ne_zero hk)⟩
+  · calc ∑ i ∈ s.image (· * k), i = ∑ i ∈ s, i * k :=
+          sum_image (f := fun i ↦ i) (mul_left_injective₀ hk).injOn
+      _ = m * k := by rw [← sum_mul, hsum]
+
+theorem Pseudoperfect.mul_left (h : Pseudoperfect n) (hm : m ≠ 0) : Pseudoperfect (m * n) :=
+  h.of_dvd (Nat.dvd_mul_left n m) (mul_ne_zero hm h.1.ne')
+
+theorem Pseudoperfect.mul_right (h : Pseudoperfect n) (hm : m ≠ 0) : Pseudoperfect (n * m) :=
+  h.of_dvd (Nat.dvd_mul_right n m) (mul_ne_zero h.1.ne' hm)
+
+/-- No divisor of a weird number is pseudoperfect. -/
+theorem Weird.not_pseudoperfect_of_dvd (h : Weird n) (hd : m ∣ n) : ¬ Pseudoperfect m :=
+  fun hm ↦ h.2 (hm.of_dvd hd h.pos.ne')
 
 theorem infinite_even_abundant : {n : ℕ | Even n ∧ n.Abundant}.Infinite := by
   rw [Set.infinite_iff_exists_gt]
