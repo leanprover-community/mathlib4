@@ -5,7 +5,7 @@ Authors: Monica Omar, Jireh Loreaux, Jon Bannon
 -/
 module
 
-public import Mathlib.Algebra.Star.PartialIsometry
+public import Mathlib.Algebra.Star.StarPartialIsometry
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 public import Mathlib.Analysis.CStarAlgebra.Unitary.Maps
 public import Mathlib.Analysis.Convex.Strict.Extreme
@@ -49,7 +49,7 @@ theorem isStarPartialIsometry_of_mem_extremePoints_unitClosedBall {a : A}
     (ha : a ∈ extremePoints ℝ (closedBall 0 1)) : IsStarPartialIsometry a := by
   /- Suppose `a` is an extreme point of the closed unit ball. Then we want to show that
   `a * star a * a = a`. It suffices to show `a * |a| = a`. -/
-  rw [isPartialIsometry_iff]
+  rw [isStarPartialIsometry_iff]
   let := spectralOrder A
   have := spectralOrderedRing A
   suffices a * abs a = a by grind [abs_mul_abs]
