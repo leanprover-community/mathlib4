@@ -308,6 +308,18 @@ lemma toList_fromListIsChain (l : List α) (l_ne_nil : l ≠ []) (hl : l.IsChain
     (fromListIsChain l l_ne_nil hl).toList = l :=
   Subtype.ext_iff.mp <| RelSeries.Equiv.right_inv ⟨l, ⟨l_ne_nil, hl⟩⟩
 
+@[simp]
+lemma toFinset_fromListIsChain [DecidableEq α]
+    (l : List α) (l_ne_nil : l ≠ []) (hl : l.IsChain (· ~[r] ·)) :
+    (fromListIsChain l l_ne_nil hl).toFinset = l.toFinset := by
+  simp [← toFinset_toList]
+
+@[simp]
+lemma setRange_fromListIsChain [DecidableEq α]
+    (l : List α) (l_ne_nil : l ≠ []) (hl : l.IsChain (· ~[r] ·)) :
+    Set.range (fromListIsChain l l_ne_nil hl) = l.toFinset := by
+  simp [← coe_toFinset_eq_setRange]
+
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma head_fromListIsChain (l : List α) (l_ne_nil : l ≠ []) (hl : l.IsChain (· ~[r] ·)) :
