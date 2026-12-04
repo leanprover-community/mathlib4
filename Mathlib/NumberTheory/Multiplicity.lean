@@ -28,7 +28,6 @@ This file contains results in number theory relating to multiplicity.
 
 public section
 
-
 open Ideal Ideal.Quotient Finset
 
 variable {R : Type*} {n : ℕ}
@@ -36,20 +35,6 @@ variable {R : Type*} {n : ℕ}
 section CommRing
 
 variable [CommRing R] {a b x y : R}
-
-theorem dvd_geom_sum₂_iff_of_dvd_sub {x y p : R} (h : p ∣ x - y) :
-    (p ∣ ∑ i ∈ range n, x ^ i * y ^ (n - 1 - i)) ↔ p ∣ n * y ^ (n - 1) := by
-  rw [← mem_span_singleton, ← Ideal.Quotient.eq] at h
-  simp only [← mem_span_singleton, ← eq_zero_iff_mem, RingHom.map_geom_sum₂, h, geom_sum₂_self,
-    map_mul, map_pow, map_natCast]
-
-theorem dvd_geom_sum₂_iff_of_dvd_sub' {x y p : R} (h : p ∣ x - y) :
-    (p ∣ ∑ i ∈ range n, x ^ i * y ^ (n - 1 - i)) ↔ p ∣ n * x ^ (n - 1) := by
-  rw [geom_sum₂_comm, dvd_geom_sum₂_iff_of_dvd_sub]; simpa using h.neg_right
-
-theorem dvd_geom_sum₂_self {x y : R} (h : ↑n ∣ x - y) :
-    ↑n ∣ ∑ i ∈ range n, x ^ i * y ^ (n - 1 - i) :=
-  (dvd_geom_sum₂_iff_of_dvd_sub h).mpr (dvd_mul_right _ _)
 
 theorem sq_dvd_add_pow_sub_sub (p x : R) (n : ℕ) :
     p ^ 2 ∣ (x + p) ^ n - x ^ (n - 1) * p * n - x ^ n := by
@@ -340,57 +325,70 @@ theorem Nat.two_pow_sub_pow {x y : ℕ} (hxy : 2 ∣ x - y) (hx : ¬2 ∣ x) {n 
       Nat.sub_eq_zero_iff_le.mpr (pow_le_pow_left' hyx n), emultiplicity_zero_right,
       top_add, add_top]
 
-namespace padicValNat
+namespace Nat
 
 variable {x y : ℕ}
 
-theorem pow_two_sub_pow (hyx : y < x) (hxy : 2 ∣ x - y) (hx : ¬2 ∣ x) {n : ℕ} (hn : n ≠ 0)
-    (hneven : Even n) :
-    padicValNat 2 (x ^ n - y ^ n) + 1 =
-      padicValNat 2 (x + y) + padicValNat 2 (x - y) + padicValNat 2 n := by
+theorem multiplicity_pow_two_sub_pow (hyx : y < x) (hxy : 2 ∣ x - y) (hx : ¬2 ∣ x) {n : ℕ}
+    (hn : n ≠ 0) (hneven : Even n) :
+    multiplicity 2 (x ^ n - y ^ n) + 1 =
+      multiplicity 2 (x + y) + multiplicity 2 (x - y) + multiplicity 2 n := by
   simp only [← Nat.cast_inj (R := ℕ∞), Nat.cast_add]
-  iterate 4 rw [padicValNat_eq_emultiplicity]
+  iterate 4 rw [multiplicity_eq_emultiplicity]
   · exact Nat.two_pow_sub_pow hxy hx hneven
   · exact hn
   · exact Nat.sub_ne_zero_of_lt hyx
   · lia
   · simp [← Nat.pos_iff_ne_zero, tsub_pos_iff_lt, Nat.pow_lt_pow_left hyx hn]
 
-theorem pow_two_sub_one {x n : ℕ} (h1x : 1 < x) (hx : ¬2 ∣ x) (hn : n ≠ 0) (hneven : Even n) :
-    padicValNat 2 (x ^ n - 1) + 1 = padicValNat 2 (x + 1) +
-    padicValNat 2 (x - 1) + padicValNat 2 n := by
-  simpa using pow_two_sub_pow h1x (by grind) hx hn hneven
+theorem multiplicity_pow_two_sub_one {x n : ℕ} (h1x : 1 < x) (hx : ¬2 ∣ x) (hn : n ≠ 0)
+    (hneven : Even n) : multiplicity 2 (x ^ n - 1) + 1 =
+      multiplicity 2 (x + 1) + multiplicity 2 (x - 1) + multiplicity 2 n := by
+  simpa using multiplicity_pow_two_sub_pow h1x (by grind) hx hn hneven
 
-lemma pow_two_sub_one_ge (h1x : 1 < x) (hx : ¬2 ∣ x) (hn : n ≠ 0) (hneven : Even n) :
-    padicValNat 2 n + 2 ≤ padicValNat 2 (x ^ n - 1) := by
-  have : padicValNat 2 ((x + 1) * (x - 1)) ≥ 3 := by
-    refine (padicValNat_dvd_iff_le (by grind [mul_ne_zero])).mp ?_
+lemma multiplicity_pow_two_sub_one_ge (h1x : 1 < x) (hx : ¬2 ∣ x) (hn : n ≠ 0) (hneven : Even n) :
+    multiplicity 2 n + 2 ≤ multiplicity 2 (x ^ n - 1) := by
+  have : multiplicity 2 ((x + 1) * (x - 1)) ≥ 3 := by
+    refine (multiplicity_dvd_iff_le (by grind [mul_ne_zero])).mp ?_
     simp [← Nat.pow_two_sub_pow_two x 1]
     grind [Nat.eight_dvd_sq_sub_one_of_odd]
-  have := pow_two_sub_one h1x hx hn hneven
-  grind [← padicValNat.mul]
+  have := multiplicity_pow_two_sub_one h1x hx hn hneven
+  grind [← multiplicity_mul]
 
 variable {p : ℕ} [hp : Fact p.Prime] (hp1 : Odd p)
 include hp hp1
 
-theorem pow_sub_pow (hyx : y < x) (hxy : p ∣ x - y) (hx : ¬p ∣ x) {n : ℕ} (hn : n ≠ 0) :
-    padicValNat p (x ^ n - y ^ n) = padicValNat p (x - y) + padicValNat p n := by
+theorem multiplicity_pow_sub_pow (hyx : y < x) (hxy : p ∣ x - y) (hx : ¬p ∣ x) {n : ℕ}
+    (hn : n ≠ 0) : multiplicity p (x ^ n - y ^ n) = multiplicity p (x - y) + multiplicity p n := by
   rw [← Nat.cast_inj (R := ℕ∞), Nat.cast_add]
-  iterate 3 rw [padicValNat_eq_emultiplicity]
+  iterate 3 rw [multiplicity_eq_emultiplicity]
   · exact Nat.emultiplicity_pow_sub_pow hp.out hp1 hxy hx n
   · exact hn
   · exact Nat.sub_ne_zero_of_lt hyx
   · exact Nat.sub_ne_zero_of_lt (Nat.pow_lt_pow_left hyx hn)
 
-theorem pow_add_pow (hxy : p ∣ x + y) (hx : ¬p ∣ x) {n : ℕ} (hn : Odd n) :
-    padicValNat p (x ^ n + y ^ n) = padicValNat p (x + y) + padicValNat p n := by
+theorem multiplicity_pow_add_pow (hxy : p ∣ x + y) (hx : ¬p ∣ x) {n : ℕ} (hn : Odd n) :
+    multiplicity p (x ^ n + y ^ n) = multiplicity p (x + y) + multiplicity p n := by
   rcases y with - | y
   · contradiction
   rw [← Nat.cast_inj (R := ℕ∞), Nat.cast_add]
-  iterate 3 rw [padicValNat_eq_emultiplicity]
+  iterate 3 rw [multiplicity_eq_emultiplicity]
   · exact Nat.emultiplicity_pow_add_pow hp.out hp1 hxy hx hn
   · exact (Odd.pos hn).ne'
   · simp
   · exact (Nat.lt_add_left _ (pow_pos y.succ_pos _)).ne'
 
-end padicValNat
+end Nat
+
+@[deprecated (since := "2026-10-28")] alias padicValNat.pow_two_sub_pow :=
+  Nat.multiplicity_pow_two_sub_pow
+
+@[deprecated (since := "2026-10-28")] alias padicValNat.pow_two_sub_one :=
+  Nat.multiplicity_pow_two_sub_one
+
+@[deprecated (since := "2026-10-28")] alias padicValNat.pow_two_sub_one_ge :=
+  Nat.multiplicity_pow_two_sub_one_ge
+
+@[deprecated (since := "2026-10-28")] alias padicValNat.pow_sub_pow := Nat.multiplicity_pow_sub_pow
+
+@[deprecated (since := "2026-10-28")] alias padicValNat.pow_add_pow := Nat.multiplicity_pow_add_pow

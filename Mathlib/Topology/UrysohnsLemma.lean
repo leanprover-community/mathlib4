@@ -5,13 +5,14 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Algebra.Order.Group.Indicator
 public import Mathlib.Analysis.Normed.Affine.AddTorsor
 public import Mathlib.Analysis.Normed.Group.FunctionSeries
 public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.LinearAlgebra.AffineSpace.Ordered
-public import Mathlib.Topology.Algebra.Affine
 public import Mathlib.Topology.ContinuousMap.Algebra
+
+import Mathlib.Algebra.Order.Group.Indicator
+import Mathlib.LinearAlgebra.AffineSpace.Ordered
+import Mathlib.Topology.Algebra.Affine
 
 /-!
 # Urysohn's lemma
@@ -83,7 +84,6 @@ Urysohn's lemma, normal topological space, locally compact topological space
 
 @[expose] public noncomputable section
 
-
 variable {X : Type*} [TopologicalSpace X]
 
 open Set Filter TopologicalSpace Filter
@@ -91,7 +91,6 @@ open Set Filter TopologicalSpace Filter
 open scoped Topology Pointwise
 
 namespace Urysohns
-
 
 /--
 An auxiliary type for the proof of Urysohn's lemma: a pair of a closed set `C` and its open
@@ -385,10 +384,10 @@ theorem exists_continuous_zero_one_of_isCompact' [RegularSpace X] [LocallyCompac
   use 1 - g
   refine ⟨?_, ?_, ?_⟩
   · intro x hx
-    simp only [ContinuousMap.sub_apply, ContinuousMap.one_apply, Pi.zero_apply]
+    simp only [sub_apply, one_apply, Pi.zero_apply]
     exact sub_eq_zero_of_eq (hgt.symm hx)
   · intro x hx
-    simp only [ContinuousMap.sub_apply, ContinuousMap.one_apply, Pi.one_apply, sub_eq_self]
+    simp only [sub_apply, one_apply, Pi.one_apply, sub_eq_self]
     exact hgs hx
   · intro x
     simpa [and_comm] using hicc x
@@ -450,9 +449,9 @@ theorem exists_continuous_one_zero_of_isCompact_of_isGδ [RegularSpace X] [Local
   have hgmc : EqOn g 0 mᶜ := by
     intro x hx
     have B n : f n x = 0 := by
-      have : mᶜ ⊆ (U n ∩ interior m)ᶜ := by
-        simpa using inter_subset_right.trans interior_subset
-      exact fm n (this hx)
+      apply fm n
+      grw [inter_subset_right, interior_subset]
+      exact hx
     simp [g, B]
   have I n x : u n * f n x ≤ u n := mul_le_of_le_one_right (u_pos n).le (f_range n x).2
   have S x : Summable (fun n ↦ u n * f n x) := Summable.of_nonneg_of_le

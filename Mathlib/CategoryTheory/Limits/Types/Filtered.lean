@@ -14,7 +14,6 @@ public import Mathlib.CategoryTheory.Limits.Types.Colimits
 We give a characterisation of the equality in filtered colimits in `Type` as a
 lemma `CategoryTheory.Limits.Types.FilteredColimit.colimit_eq_iff`:
 `colimit.ι F i xi = colimit.ι F j xj ↔ ∃ k (f : i ⟶ k) (g : j ⟶ k), F.map f xi = F.map g xj`.
-
 -/
 
 @[expose] public section
@@ -54,7 +53,6 @@ theorem eqvGen_colimitTypeRel_of_rel (x y : Σ j, F.obj j) :
     · exact (Relation.EqvGen.rel _ _ ⟨f, rfl⟩)
     · exact (Relation.EqvGen.symm _ _ (Relation.EqvGen.rel _ _ ⟨g, h⟩))
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Recognizing filtered colimits of types. -/
 noncomputable def isColimitOf (t : Cocone F) (hsurj : ∀ x : t.pt, ∃ i xi, x = t.ι.app i xi)
     (hinj :
@@ -90,7 +88,6 @@ The underlying reason is that there is one corner case where `respectTransparenc
 The intended fix is to get rid of the outer `respectTransparency false`. After that, the inner
 `respectTransparency true` is redundant and can be removed, too.
 -/
-set_option backward.defeqAttrib.useBackward true in
 /-- Recognizing filtered colimits of types. The injectivity condition here is
 slightly easier to check as compared to `isColimitOf`. -/
 noncomputable def isColimitOf' (t : Cocone F) (hsurj : ∀ x : t.pt, ∃ i xi, x = t.ι.app i xi)
@@ -98,8 +95,7 @@ noncomputable def isColimitOf' (t : Cocone F) (hsurj : ∀ x : t.pt, ∃ i xi, x
     IsColimit t :=
   isColimitOf _ _ hsurj (fun i j xi xj h ↦ by
     obtain ⟨k, g, hg⟩ := hinj (IsFiltered.max i j) (F.map (IsFiltered.leftToMax i j) xi)
-      (F.map (IsFiltered.rightToMax i j) xj)
-      (by set_option backward.isDefEq.respectTransparency true in simp_all)
+      (F.map (IsFiltered.rightToMax i j) xj) (by simpa)
     exact ⟨k, IsFiltered.leftToMax i j ≫ g, IsFiltered.rightToMax i j ≫ g, by simpa using hg⟩)
 
 protected theorem rel_equiv : _root_.Equivalence (FilteredColimit.Rel.{v, u} F) where
@@ -126,8 +122,6 @@ protected theorem rel_eq_eqvGen_colimitTypeRel :
   · rw [← (FilteredColimit.rel_equiv F).eqvGen_iff]
     exact Relation.EqvGen.mono (rel_of_colimitTypeRel F) _ _
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 theorem colimit_eq_iff_aux [HasColimit F] {i j : J} {xi : F.obj i} {xj : F.obj j} :
     (colimitCocone F).ι.app i xi = (colimitCocone F).ι.app j xj ↔
       FilteredColimit.Rel.{v, u} F ⟨i, xi⟩ ⟨j, xj⟩ := by

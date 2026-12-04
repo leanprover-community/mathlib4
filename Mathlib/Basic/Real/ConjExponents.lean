@@ -265,30 +265,36 @@ protected lemma symm : q.HolderTriple p r where
   right_pos := h.left_pos
 
 theorem pos : 0 < p := h.left_pos
+@[deprecated zero_le +typeChanged (since := "2026-11-04")]
 theorem nonneg : 0 ≤ p := h.pos.le
 theorem ne_zero : p ≠ 0 := h.pos.ne'
 protected lemma inv_pos : 0 < p⁻¹ := inv_pos.2 h.pos
+@[deprecated zero_le +typeChanged (since := "2026-11-04")]
 protected lemma inv_nonneg : 0 ≤ p⁻¹ := h.inv_pos.le
 protected lemma inv_ne_zero : p⁻¹ ≠ 0 := h.inv_pos.ne'
 theorem one_div_pos : 0 < 1 / p := _root_.one_div_pos.2 h.pos
+@[deprecated zero_le +typeChanged (since := "2026-11-04")]
 theorem one_div_nonneg : 0 ≤ 1 / p := le_of_lt h.one_div_pos
 theorem one_div_ne_zero : 1 / p ≠ 0 := ne_of_gt h.one_div_pos
 
 /-- For `r`, instead of `p` -/
 theorem pos' : 0 < r := inv_pos.mp <| h.inv_add_inv_eq_inv ▸ add_pos h.inv_pos h.symm.inv_pos
 /-- For `r`, instead of `p` -/
+@[deprecated zero_le +typeChanged (since := "2026-11-04")]
 theorem nonneg' : 0 ≤ r := h.pos'.le
 /-- For `r`, instead of `p` -/
 theorem ne_zero' : r ≠ 0 := h.pos'.ne'
 /-- For `r`, instead of `p` -/
 protected lemma inv_pos' : 0 < r⁻¹ := inv_pos.2 h.pos'
 /-- For `r`, instead of `p` -/
+@[deprecated zero_le +typeChanged (since := "2026-11-04")]
 protected lemma inv_nonneg' : 0 ≤ r⁻¹ := h.inv_pos'.le
 /-- For `r`, instead of `p` -/
 protected lemma inv_ne_zero' : r⁻¹ ≠ 0 := h.inv_pos'.ne'
 /-- For `r`, instead of `p` -/
 theorem one_div_pos' : 0 < 1 / r := _root_.one_div_pos.2 h.pos'
 /-- For `r`, instead of `p` -/
+@[deprecated zero_le +typeChanged (since := "2026-11-04")]
 theorem one_div_nonneg' : 0 ≤ 1 / r := le_of_lt h.one_div_pos'
 /-- For `r`, instead of `p` -/
 theorem one_div_ne_zero' : 1 / r ≠ 0 := ne_of_gt h.one_div_pos'
@@ -298,15 +304,15 @@ theorem one_div_ne_zero' : 1 / r ≠ 0 := ne_of_gt h.one_div_pos'
 theorem all_pos : 0 < p ∧ 0 < q ∧ 0 < r := ⟨h.pos, h.symm.pos, h.pos'⟩
 
 lemma inv_eq : r⁻¹ = p⁻¹ + q⁻¹ := h.inv_add_inv_eq_inv.symm
-lemma one_div_add_one_div : 1 / p + 1 / q = 1 / r := by exact_mod_cast h.coe.one_div_add_one_div
+lemma one_div_add_one_div : 1 / p + 1 / q = 1 / r := mod_cast h.coe.one_div_add_one_div
 lemma one_div_eq : 1 / r = 1 / p + 1 / q := h.one_div_add_one_div.symm
-lemma inv_inv_add_inv : (p⁻¹ + q⁻¹)⁻¹ = r := by exact_mod_cast h.coe.inv_inv_add_inv
+lemma inv_inv_add_inv : (p⁻¹ + q⁻¹)⁻¹ = r := mod_cast h.coe.inv_inv_add_inv
 
 protected lemma inv_lt_inv : p⁻¹ < r⁻¹ := h.coe.inv_lt_inv
 lemma lt : r < p := h.coe.lt
 lemma inv_sub_inv_eq_inv : r⁻¹ - q⁻¹ = p⁻¹ := by
   have := h.symm.inv_lt_inv.le
-  exact_mod_cast h.coe.inv_sub_inv_eq_inv
+  exact mod_cast h.coe.inv_sub_inv_eq_inv
 
 lemma holderConjugate_div_div : (p / r).HolderConjugate (q / r) where
   inv_add_inv_eq_inv := by
@@ -359,7 +365,7 @@ end
 
 lemma _root_.NNReal.holderConjugate_iff : p.HolderConjugate q ↔ 1 < p ∧ p⁻¹ + q⁻¹ = 1 := by
   rw [← holderConjugate_coe_iff, Real.holderConjugate_iff, ← coe_one]
-  exact_mod_cast Iff.rfl
+  exact mod_cast Iff.rfl
 
 protected lemma inv_inv (ha : 0 < a) (hb : 0 < b) (hab : a + b = 1) : a⁻¹.HolderConjugate b⁻¹ where
   inv_add_inv_eq_inv := by simpa using hab
@@ -377,9 +383,9 @@ end HolderConjugate
 lemma holderConjugate_comm : p.HolderConjugate q ↔ q.HolderConjugate p := ⟨.symm, .symm⟩
 
 lemma holderConjugate_iff_eq_conjExponent (hp : 1 < p) : p.HolderConjugate q ↔ q = p / (p - 1) := by
-  rw [← holderConjugate_coe_iff, Real.holderConjugate_iff_eq_conjExponent (by exact_mod_cast hp),
+  rw [← holderConjugate_coe_iff, Real.holderConjugate_iff_eq_conjExponent (mod_cast hp),
     ← coe_one, ← NNReal.coe_sub hp.le]
-  exact_mod_cast Iff.rfl
+  exact mod_cast Iff.rfl
 
 lemma HolderConjugate.conjExponent (h : 1 < p) : p.HolderConjugate (conjExponent p) :=
   (holderConjugate_iff_eq_conjExponent h).2 rfl
@@ -410,7 +416,6 @@ lemma coe_conjExponent {p : ℝ≥0} (hp : 1 < p) : p.conjExponent = conjExponen
   field_simp [(tsub_pos_of_lt hp).ne']
   rw [tsub_add_cancel_of_le hp.le]
 
-
 variable {a b p q r : ℝ≥0∞}
 
 @[simp, norm_cast]
@@ -424,11 +429,11 @@ lemma holderTriple_coe_iff {p q r : ℝ≥0} (hr : r ≠ 0) :
         rintro rfl
         apply hr
         exact_mod_cast (coe_zero ▸ h).unique _ _ r 0
-    exact ⟨by exact_mod_cast h.inv_add_inv_eq_inv, hp.bot_lt, hq.bot_lt⟩
+    exact ⟨mod_cast h.inv_add_inv_eq_inv, hp.bot_lt, hq.bot_lt⟩
   · rw [holderTriple_iff]
     have hp := h.ne_zero
     have hq := h.symm.ne_zero
-    exact_mod_cast h.inv_add_inv_eq_inv
+    exact mod_cast h.inv_add_inv_eq_inv
 
 alias ⟨_, _root_.NNReal.HolderTriple.coe_ennreal⟩ := holderTriple_coe_iff
 
@@ -520,7 +525,7 @@ lemma toNNReal_iff (hp : 1 < p.toNNReal) :
     NNReal.HolderConjugate p.toNNReal q.toNNReal ↔ HolderConjugate p q := by
   simp_rw [← NNReal.holderTriple_coe_iff, coe_toNNReal_eq_toReal]
   apply toReal_iff ?_
-  all_goals simpa [← coe_toNNReal_eq_toReal]
+  simpa [← coe_toNNReal_eq_toReal]
 
 lemma toNNReal (hp : 1 < p.toNNReal) [HolderConjugate p q] :
     NNReal.HolderConjugate p.toNNReal q.toNNReal :=
