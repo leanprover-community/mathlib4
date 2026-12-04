@@ -8,13 +8,14 @@ module
 public import Mathlib.Data.Subtype
 public import Mathlib.Order.Defs.LinearOrder
 public import Mathlib.Order.Defs.Prop
-public import Mathlib.Order.Notation
 public import Mathlib.Tactic.Convert
 public import Mathlib.Tactic.FastInstance
 public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.Inhabit
 public import Mathlib.Tactic.SimpRw
 public import Mathlib.Tactic.Spread
+
+import Mathlib.Order.Notation
 
 /-!
 # Basic definitions about `≤` and `<`
@@ -56,7 +57,6 @@ preorder, order, partial order, poset, linear order, chain
 -/
 
 @[expose] public section
-
 
 open Function
 
@@ -514,7 +514,6 @@ lemma LinearOrder.ext_lt {A B : LinearOrder α} (H : ∀ x y : α, (haveI := A; 
 
 /-! ### `Compl` -/
 
-
 instance Prop.instCompl : Compl Prop :=
   ⟨Not⟩
 
@@ -821,7 +820,6 @@ abbrev LinearOrder.liftWithOrd' [LinearOrder β] [Ord α] (f : α → β)
 
 /-! ### Subtype of an order -/
 
-
 namespace Subtype
 
 @[simp, gcongr, to_dual self]
@@ -872,7 +870,6 @@ end Subtype
 The lexicographic order is defined in `Order.Prod.Lex.Basic`, and the instances are available via
 the type synonym `α ×ₗ β = α × β`.
 -/
-
 
 namespace Prod
 section LE
@@ -983,7 +980,6 @@ to_dual_for DenselyOrdered.mk := ⟨by simpa [and_comm] using forall_comm.mp den
 @[to_dual exists_between']
 theorem exists_between [LT α] [DenselyOrdered α] {a₁ a₂ : α} : a₁ < a₂ → ∃ a, a₁ < a ∧ a < a₂ :=
   DenselyOrdered.dense _ _
-
 
 /-- Any ordered subsingleton is densely ordered. Not an instance to avoid a heavy subsingleton
 typeclass search. -/

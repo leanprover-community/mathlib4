@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Dirac.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Probability mass functions
 
@@ -32,7 +35,6 @@ probability mass function, discrete probability measure
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
