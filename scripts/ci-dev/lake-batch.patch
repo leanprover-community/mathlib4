@@ -1,73 +1,198 @@
 diff --git a/Lake/Build/Common.lean b/Lake/Build/Common.lean
-index 5cfa82c..cb88d01 100644
+index 5cfa82c..3131326 100644
 --- a/Lake/Build/Common.lean
 +++ b/Lake/Build/Common.lean
-@@ -611,7 +611,7 @@ public def resolveArtifact
+@@ -611,7 +611,13 @@ public def resolveArtifact
            downloaded artifact {descr.hash}\
            \n  local path: {path}\
            \n  remote URL: {url}"
 -        liftM <| downloadArtifactCore descr.hash url path
-+        liftM <| downloadArtifactLazy descr.hash url path
++        createParentDirs path
++        let fetched ← id do
++          let some fetcher := (← getBuildContext).artifactFetcher?
++            | return false
++          IO.wait (← fetcher.fetch descr.hash url path)
++        unless fetched do
++          liftM <| downloadArtifactCore descr.hash url path
          let r := {read := true, write := false, execution := exe}
          if let .error e ← IO.setAccessRights path ⟨r, r, r⟩ |>.toBaseIO then
            logWarning s!"could not mark downloaded artifact read-only: {e}"
+diff --git a/Lake/Build/Context.lean b/Lake/Build/Context.lean
+index 9cda07e..1f16eb0 100644
+--- a/Lake/Build/Context.lean
++++ b/Lake/Build/Context.lean
+@@ -105,6 +105,8 @@ public structure BuildContext extends BuildConfig, Context where
+    Only the build monitor should set this token: reporting assumes that a counted failure exists when the token is set.
+   -/
+   cancelTk? : Option IO.CancelToken := none
++  /-- Downloads artifacts on demand in batches. If `none`, each artifact is downloaded on its own. -/
++  artifactFetcher? : Option ArtifactFetcher := none
+ 
+ /-- A transformer to equip a monad with a `BuildContext`. -/
+ public abbrev BuildT := ReaderT BuildContext
+diff --git a/Lake/Build/Run.lean b/Lake/Build/Run.lean
+index 9b9c876..c84bfbb 100644
+--- a/Lake/Build/Run.lean
++++ b/Lake/Build/Run.lean
+@@ -363,6 +363,9 @@ def mkBuildContext
+     else
+       return none
+   registeredJobs := jobs
++  artifactFetcher? := ← id do
++    -- EXPERIMENT ONLY: `LAKE_BATCH_LAZY=0` selects the stock path
++    if (← IO.getEnv "LAKE_BATCH_LAZY") == some "0" then pure none else some <$> ArtifactFetcher.new
+   leanTrace := .ofHash (pureHash ws.lakeEnv.leanGithash)
+     s!"Lean {Lean.versionStringCore}, commit {ws.lakeEnv.leanGithash}"
+   cancelTk?
+@@ -395,6 +398,8 @@ def Workspace.startBuild
+ def finalizeBuild
+   (cfg : BuildConfig) (bctx : BuildContext) (mctx : MonitorContext) (result : BuildResult α)
+ : IO α := do
++  if let some fetcher := bctx.artifactFetcher? then
++    fetcher.close
+   reportResult cfg mctx.out result
+   if let some outputsFile := cfg.outputsFile? then
+     bctx.saveOutputs (logger := mctx.logger) mctx.out outputsFile
+@@ -450,6 +455,8 @@ public def Workspace.checkNoBuild
+   let bctx ← mkBuildContext ws cfg jobs
+   let job ← startBuild bctx build
+   let result ← monitorBuild mctx job
++  if let some fetcher := bctx.artifactFetcher? then
++    fetcher.close
+   return result.isOk -- `isOk` means no failures, and thus no `--no-build` failures
+ 
+ /-- Run a build function in the Workspace's context and await the result. -/
 diff --git a/Lake/Config/Cache.lean b/Lake/Config/Cache.lean
-index 33cfa9e..2602ed4 100644
+index 33cfa9e..b389db1 100644
 --- a/Lake/Config/Cache.lean
 +++ b/Lake/Config/Cache.lean
-@@ -1361,3 +1361,55 @@ public def Internal.noOutputs
+@@ -19,6 +19,7 @@ import Lake.Util.Reservoir
+ import Lake.Util.JsonObject
+ import Lake.Util.IO
+ import Std.Data.HashSet.Basic
++import Std.Sync.Channel
+ import Init.Data.Range.Polymorphic.Iterators
+ import Init.System.Platform
+ import Init.Data.String.Lemmas
+@@ -882,6 +883,8 @@ structure TransferConfig where
+   key : String := ""
+   /-- Whether this is the batch's last attempt, after which failures are not retried. -/
+   finalAttempt : Bool := true
++  /-- Runs when the download with this index in `infos` is complete and its artifact is in place. -/
++  onDownload : Nat → BaseIO Unit := fun _ => pure ()
+ 
+ structure TransferState where
+   didError : Bool := false
+@@ -1002,6 +1005,7 @@ where
+                 logError (artifactWriteFailed extraPath e)
+                 modify ({· with didError := true})
+           recordSuccess i
++          cfg.onDownload i
+       | .error (.noFileOrDirectory ..) =>
+         handleFailure i info true (.ok code) out line
+       | .error e =>
+@@ -1361,3 +1365,104 @@ public def Internal.noOutputs
      else s!"in {maxRevs} revisions from HEAD"
    let remoteCaption := Internal.remoteCaption service remoteScope
    s!"{remoteCaption}no outputs found {revisions}"
 +
-+/-! ## Batched lazy downloads (prototype)
++/-! ## On-Demand Artifact Fetcher -/
 +
-+A build job that needs a missing artifact queues a request and waits on a promise. A dedicated
-+thread collects the requests for `lazyBatchWindow` ms, downloads them with one `curl --parallel`
-+(`transferArtifacts`), and resolves the promises. `LAKE_BATCH_LAZY=0` restores the download of one
-+artifact per `curl` process. `LAKE_BATCH_DEBUG` logs the size of each batch. -/
-+
-+structure LazyDownload where
++/-- An on-demand download and the promise of its outcome. -/
++structure FetchRequest where
 +  info : CacheService.TransferInfo
 +  done : IO.Promise Bool
 +
-+initialize lazyDownloadQueue : IO.Ref (Array LazyDownload) ← IO.mkRef #[]
-+initialize lazyDownloaderStarted : IO.Ref Bool ← IO.mkRef false
++/--
++Downloads the artifacts that the jobs of one build request on demand.
 +
-+def lazyBatchWindow : UInt32 := 20
++Requests go through a channel to a fixed set of workers. A worker waits for a request, takes the
++other queued requests up to `maxBatchSize`, downloads them with one `curl` process, and waits
++again. Thus, requests that arrive while all workers are busy share the next batch. A worker holds
++a thread only while it downloads.
 +
-+partial def lazyDownloaderLoop (debug : Bool) : IO Unit := do
-+  IO.sleep lazyBatchWindow
-+  let batch ← lazyDownloadQueue.modifyGet fun q => (q, #[])
-+  if batch.isEmpty then
-+    -- Stop, so that the process can exit. A request that arrives after the stop starts a new
-+    -- loop; a request that arrived before it is picked up here.
-+    lazyDownloaderStarted.set false
-+    if (← lazyDownloadQueue.get).isEmpty then return
-+    if ← lazyDownloaderStarted.modifyGet (fun s => (s, true)) then return
-+  else
-+    let dict := batch.foldl (init := CacheService.TransferDict.empty) fun d r =>
-+      d.addIfNew r.info.url r.info.hash r.info.path
-+    let start ← IO.monoMsNow
-+    discard <| (CacheService.transferArtifacts
-+      {remoteCaption := "", infos := dict.infos, kind := .get}).toBaseIO {outLv := .warning}
-+    if debug then
-+      IO.eprintln s!"[lazy batch] {batch.size} requests, {dict.infos.size} transfers, \
-+        {(← IO.monoMsNow) - start} ms"
-+    for r in batch do
-+      r.done.resolve (← r.info.path.pathExists)
-+  lazyDownloaderLoop debug
++**For internal use only.**
++-/
++public structure ArtifactFetcher where
++  private mk ::
++    private requests : Std.CloseableChannel FetchRequest
++    /-- The outcome of each request that is not complete, by artifact path. -/
++    private active : IO.Ref (Std.HashMap FilePath (Task Bool))
++    private debug : Bool -- EXPERIMENT ONLY
 +
-+/-- **For internal use only.** Downloads an artifact through the batched lazy downloader. Falls
-+back to `downloadArtifactCore` when batching is off or the batch did not produce the file. -/
-+public def downloadArtifactLazy (hash : Hash) (url : String) (path : FilePath) : LogIO Unit := do
-+  if (← IO.getEnv "LAKE_BATCH_LAZY") == some "0" then
-+    return ← downloadArtifactCore hash url path
-+  if let some dir := path.parent then IO.FS.createDirAll dir
++namespace ArtifactFetcher
++
++/-- The number of workers. Each worker runs one `curl` process at a time. -/
++def maxWorkers : Nat := 8
++
++/-- The maximum number of downloads in one batch. This is the default of `curl --parallel-max`. -/
++def maxBatchSize : Nat := 50
++
++partial def work (self : ArtifactFetcher) : BaseIO (Task Unit) := do
++  BaseIO.bindTask (prio := .dedicated) (← self.requests.recv) fun
++    | none => return .pure ()
++    | some first => do
++      let mut batch := #[first]
++      while batch.size < maxBatchSize do
++        let some req ← self.requests.tryRecv | break
++        batch := batch.push req
++      let resolve (i : Nat) (ok : Bool) : BaseIO Unit := do
++        if let some req := batch[i]? then
++          unless (← req.done.isResolved) do
++            self.active.modify (·.erase req.info.path)
++            req.done.resolve ok
++      let start ← IO.monoMsNow
++      let cfg : CacheService.TransferConfig := {
++        kind := .get, remoteCaption := "", infos := batch.map (·.info)
++        finalAttempt := false, onDownload := (resolve · true)
++      }
++      discard <| (CacheService.runTransferAttempt cfg).run?'
++      let mut failed := 0
++      for h : i in [0:batch.size] do
++        unless (← batch[i].done.isResolved) do
++          failed := failed + 1
++          resolve i false
++      if self.debug then -- EXPERIMENT ONLY
++        IO.eprintln s!"[fetch batch] {batch.size} requests, {failed} failed, \
++          {(← IO.monoMsNow) - start} ms" |>.catchExceptions fun _ => pure ()
++      self.work
++
++/-- Creates a fetcher and starts its workers. -/
++public def new : BaseIO ArtifactFetcher := do
++  let self : ArtifactFetcher := {
++    requests := ← Std.CloseableChannel.new
++    active := ← IO.mkRef {}
++    debug := (← IO.getEnv "LAKE_FETCH_DEBUG").isSome -- EXPERIMENT ONLY
++  }
++  -- EXPERIMENT ONLY: `LAKE_FETCH_WORKERS` overrides `maxWorkers`
++  let workers := (← IO.getEnv "LAKE_FETCH_WORKERS").bind (·.toNat?) |>.getD maxWorkers
++  for _ in [0:workers] do
++    discard self.work
++  return self
++
++/--
++Requests the download of an artifact to `path`. The task returns whether the artifact is in place.
++A request for a path with a download in progress shares its outcome.
++-/
++public def fetch
++  (self : ArtifactFetcher) (hash : Hash) (url : String) (path : FilePath)
++: BaseIO (Task Bool) := do
 +  let done ← IO.Promise.new
-+  lazyDownloadQueue.modify (·.push {info := {url, hash, path}, done})
-+  unless ← lazyDownloaderStarted.modifyGet (fun s => (s, true)) do
-+    let debug := (← IO.getEnv "LAKE_BATCH_DEBUG").isSome
-+    discard <| IO.asTask (lazyDownloaderLoop debug) .dedicated
-+  if ← IO.wait done.result! then return
-+  downloadArtifactCore hash url path
++  let (task, isNew) ← self.active.modifyGet fun active =>
++    if let some task := active[path]? then
++      ((task, false), active)
++    else
++      let task := done.resultD false
++      ((task, true), active.insert path task)
++  if isNew then
++    unless (← self.requests.trySend {info := {url, hash, path}, done}) do
++      -- The fetcher is closed
++      self.active.modify (·.erase path)
++      done.resolve false
++  return task
++
++/-- Stops the workers. Later requests fail. -/
++public def close (self : ArtifactFetcher) : BaseIO Unit :=
++  discard self.requests.close.toBaseIO
++
++end ArtifactFetcher

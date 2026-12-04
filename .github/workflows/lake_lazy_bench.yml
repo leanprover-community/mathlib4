@@ -1,5 +1,6 @@
 # ci-dev only: times Lake's lazy fetch of mathlib's artifacts, with stock Lake
-# and with Lake patched to batch the lazy downloads (scripts/ci-dev/lake-batch.patch).
+# and with Lake patched to batch the lazy downloads (scripts/ci-dev/lake-batch.patch)
+# with 4, 8 and 16 download workers.
 name: Lake lazy fetch benchmark
 
 on:
@@ -18,13 +19,13 @@ permissions:
 jobs:
   bench:
     if: github.event_name == 'workflow_dispatch'
-    name: ${{ matrix.lake }} lake, ${{ matrix.target }}
+    name: ${{ matrix.workers == 0 && 'stock lake' || format('{0} workers', matrix.workers) }}, ${{ matrix.target }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        lake: [stock, batched]
+        workers: [0, 4, 8, 16]
         target: [Partial, Downstream]
     env:
       MATHLIB_USE_LAKE_CACHE: 1
@@ -79,7 +80,7 @@ jobs:
         run: lake update --keep-toolchain
 
       - name: Build the patched Lake
-        if: matrix.lake == 'batched'
+        if: matrix.workers != 0
         working-directory: downstream
         run: |
           src="$(lean --print-prefix)/src/lean/lake"
@@ -101,7 +102,8 @@ jobs:
       - name: lake build ${{ matrix.target }}
         working-directory: downstream
         env:
-          LAKE_BATCH_DEBUG: 1
+          LAKE_FETCH_DEBUG: 1
+          LAKE_FETCH_WORKERS: ${{ matrix.workers }}
         run: |
           set -o pipefail
           lake="${LAKE_BIN:-lake}"
@@ -110,14 +112,14 @@ jobs:
           end=$(date +%s)
           fetched=$(grep -cE '\] Fetched ' build.log || true)
           built=$(grep -E '\] Built ' build.log | grep -vcE '\] Built (Downstream|Partial)' || true)
-          batches=$(grep -c '^\[lazy batch\]' build.log || true)
+          batches=$(grep -c '^\[fetch batch\]' build.log || true)
           {
-            echo "### ${{ matrix.lake }} lake, ${{ matrix.target }}"
+            echo "### ${{ matrix.workers }} workers (0 = stock), ${{ matrix.target }}"
             echo "- lake build: $((end - start)) s"
             echo "- fetched: ${fetched}, built outside the project: ${built}"
             echo "- batches: ${batches}"
           } | tee -a "$GITHUB_STEP_SUMMARY"
           if [ "${batches}" -gt 0 ]; then
-            awk '/^\[lazy batch\]/ {n++; r+=$3; if ($3>m) m=$3} END {printf "- requests per batch: mean %.1f, max %d\n", r/n, m}' build.log \
+            awk '/^\[fetch batch\]/ {n++; r+=$3; f+=$5; t+=$7; if ($3>m) m=$3} END {printf "- requests per batch: mean %.1f, max %d; failed: %d; time in batches: %d ms\n", r/n, m, f, t}' build.log \
               | tee -a "$GITHUB_STEP_SUMMARY"
           fi
