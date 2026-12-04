@@ -8000,6 +8000,8 @@ public import Mathlib.Tactic.Widget.CongrM
 public import Mathlib.Tactic.Widget.Conv
 public import Mathlib.Tactic.Widget.GCongr
 public import Mathlib.Tactic.Widget.LibraryRewrite
+public import Mathlib.Tactic.Widget.Penrose.Commutative
+public import Mathlib.Tactic.Widget.Penrose.Monoidal
 public import Mathlib.Tactic.Widget.SelectInsertParamsClass
 public import Mathlib.Tactic.Widget.SelectPanelUtils
 public import Mathlib.Tactic.Widget.StringDiagram
