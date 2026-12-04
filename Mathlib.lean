@@ -6330,7 +6330,6 @@ public import Mathlib.Order.CountableSupClosed
 public import Mathlib.Order.Cover
 public import Mathlib.Order.Defs.Lattice
 public import Mathlib.Order.Defs.LinearOrder
-public import Mathlib.Order.Defs.OrderOnOrders
 public import Mathlib.Order.Defs.PartialOrder
 public import Mathlib.Order.Defs.Prop
 public import Mathlib.Order.Defs.Unbundled
