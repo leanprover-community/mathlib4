@@ -28,17 +28,19 @@ In the mathematical literature, there are two common representation for polytope
 and the H-representation. The V-representation describes a polytope as the convex hull of finitely
 many points (which need not be in convex position, i.e. the set of generators needs not be minimal).
 The H-representation describes a polytope as the bounded intersection of finitely many closed
-halfspaces. Without boundedness assumption this intersection is more commonly referred to as a
-"polyhedron".
+halfspaces. Without boundedness assumption sets that can be represented via such an intersection
+are more commonly referred to as "polyhedra".
 
 In vector spaces over linearly ordered fields the *Minkowski-Weyl theorem* states that a polytope
 has both a V- and an H-representation. Our setting is more general, working in any convex space
 over a strictly ordered semiring. In this context, polytopes should be understood as the finitely
 generated sub-objects of `ConvexSpace`. Here, an H-representation might not exist.
 
-In vector spaces over linearly ordered fields the *Krein-Milmayn theorem* states that a polytope
-can be written as the convex hull of its vertices (or extree points). Note that the generators in
+In vector spaces over linearly ordered fields the *Krein-Milman theorem* states that a polytope
+can be written as the convex hull of its vertices (or extreme points). Note that the generators in
 the definition of `IsPolytope` are not necessarily the vertices, but may have convex dependencies.
+
+We decided to not implement bundled polytopes until a clear use case comes up.
 
 ## TODO
 
@@ -46,7 +48,6 @@ the definition of `IsPolytope` are not necessarily the vertices, but may have co
 * Implement extreme points (vertices) and prove that every polytope is the convex hull of its
   finitely many extreme points (Krein-Milman theorem). Once implemented, one should prefer using
   with vertices as opposed to the generators provided by `exists_finset_convexHull`.
-* We decided to not implement bundled polytopes until a clear use case comes up.
 
 ## References
 
