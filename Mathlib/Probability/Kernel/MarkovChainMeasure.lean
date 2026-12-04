@@ -57,7 +57,7 @@ noncomputable def markovChainMeasure (μ : Measure E) (P : Kernel E E) [IsMarkov
     Measure (ℕ → E) := trajMeasure μ P.markovTransitionFamily
 
 lemma markovChainMeasure_def (μ : Measure E) (P : Kernel E E) [IsMarkovKernel P] :
-    markovChainMeasure μ P = trajMeasure μ (P.markovTransitionFamily) := rfl
+    markovChainMeasure μ P = trajMeasure μ P.markovTransitionFamily := rfl
 
 instance (μ : Measure E) [SFinite μ] (P : Kernel E E) [IsMarkovKernel P] :
     SFinite (P.markovChainMeasure μ) :=
