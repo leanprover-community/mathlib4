@@ -1,0 +1,67 @@
+diff --git a/Lake/Build/Common.lean b/Lake/Build/Common.lean
+index 5cfa82c..cb88d01 100644
+--- a/Lake/Build/Common.lean
++++ b/Lake/Build/Common.lean
+@@ -611,7 +611,7 @@ public def resolveArtifact
+           downloaded artifact {descr.hash}\
+           \n  local path: {path}\
+           \n  remote URL: {url}"
+-        liftM <| downloadArtifactCore descr.hash url path
++        liftM <| downloadArtifactLazy descr.hash url path
+         let r := {read := true, write := false, execution := exe}
+         if let .error e ← IO.setAccessRights path ⟨r, r, r⟩ |>.toBaseIO then
+           logWarning s!"could not mark downloaded artifact read-only: {e}"
+diff --git a/Lake/Config/Cache.lean b/Lake/Config/Cache.lean
+index 33cfa9e..44a9590 100644
+--- a/Lake/Config/Cache.lean
++++ b/Lake/Config/Cache.lean
+@@ -1361,3 +1361,49 @@ public def Internal.noOutputs
+     else s!"in {maxRevs} revisions from HEAD"
+   let remoteCaption := Internal.remoteCaption service remoteScope
+   s!"{remoteCaption}no outputs found {revisions}"
++
++/-! ## Batched lazy downloads (prototype)
++
++A build job that needs a missing artifact queues a request and waits on a promise. A dedicated
++thread collects the requests for `lazyBatchWindow` ms, downloads them with one `curl --parallel`
++(`transferArtifacts`), and resolves the promises. `LAKE_BATCH_LAZY=0` restores the download of one
++artifact per `curl` process. `LAKE_BATCH_DEBUG` logs the size of each batch. -/
++
++structure LazyDownload where
++  info : CacheService.TransferInfo
++  done : IO.Promise Bool
++
++initialize lazyDownloadQueue : IO.Ref (Array LazyDownload) ← IO.mkRef #[]
++initialize lazyDownloaderStarted : IO.Ref Bool ← IO.mkRef false
++
++def lazyBatchWindow : UInt32 := 20
++
++partial def lazyDownloaderLoop (debug : Bool) : IO Unit := do
++  IO.sleep lazyBatchWindow
++  let batch ← lazyDownloadQueue.modifyGet fun q => (q, #[])
++  unless batch.isEmpty do
++    let dict := batch.foldl (init := CacheService.TransferDict.empty) fun d r =>
++      d.addIfNew r.info.url r.info.hash r.info.path
++    let start ← IO.monoMsNow
++    discard <| (CacheService.transferArtifacts
++      {remoteCaption := "", infos := dict.infos, kind := .get}).toBaseIO {outLv := .warning}
++    if debug then
++      IO.eprintln s!"[lazy batch] {batch.size} requests, {dict.infos.size} transfers, \
++        {(← IO.monoMsNow) - start} ms"
++    for r in batch do
++      r.done.resolve (← r.info.path.pathExists)
++  lazyDownloaderLoop debug
++
++/-- **For internal use only.** Downloads an artifact through the batched lazy downloader. Falls
++back to `downloadArtifactCore` when batching is off or the batch did not produce the file. -/
++public def downloadArtifactLazy (hash : Hash) (url : String) (path : FilePath) : LogIO Unit := do
++  if (← IO.getEnv "LAKE_BATCH_LAZY") == some "0" then
++    return ← downloadArtifactCore hash url path
++  if let some dir := path.parent then IO.FS.createDirAll dir
++  let done ← IO.Promise.new
++  lazyDownloadQueue.modify (·.push {info := {url, hash, path}, done})
++  unless ← lazyDownloaderStarted.modifyGet (fun s => (s, true)) do
++    let debug := (← IO.getEnv "LAKE_BATCH_DEBUG").isSome
++    discard <| IO.asTask (lazyDownloaderLoop debug) .dedicated
++  if ← IO.wait done.result! then return
++  downloadArtifactCore hash url path

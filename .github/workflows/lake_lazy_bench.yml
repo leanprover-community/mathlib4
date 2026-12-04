@@ -1,0 +1,121 @@
+# ci-dev only: times Lake's lazy fetch of mathlib's artifacts, with stock Lake
+# and with Lake patched to batch the lazy downloads (scripts/ci-dev/lake-batch.patch).
+name: Lake lazy fetch benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      mathlib_sha:
+        description: A mathlib commit that the scratch area has published
+        required: true
+  # Registers the workflow so that it can be dispatched. All jobs skip on a push.
+  push:
+    branches: [ci-dev/lake-cache-scratch]
+
+permissions:
+  contents: read
+
+jobs:
+  bench:
+    if: github.event_name == 'workflow_dispatch'
+    name: ${{ matrix.lake }} lake, ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        lake: [stock, batched]
+        target: [Partial, Downstream]
+    env:
+      MATHLIB_USE_LAKE_CACHE: 1
+      MATHLIB_LAKE_CACHE_GET_URL: ${{ vars.MATHLIB_LAKE_CACHE_SCRATCH_GET_URL }}
+      MATHLIB_NO_CACHE_ON_UPDATE: 1
+      MATHLIB_SHA: ${{ inputs.mathlib_sha }}
+    steps:
+      - name: Check out the patch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: scripts/ci-dev
+          path: bench
+          persist-credentials: false
+
+      - name: Create the project
+        run: |
+          mkdir downstream
+          cd downstream
+          curl -fsSL --retry 5 -o lean-toolchain \
+            "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${MATHLIB_SHA}/lean-toolchain"
+          cat > lakefile.toml <<EOF
+          name = "downstream"
+          defaultTargets = ["Downstream"]
+
+          [[require]]
+          name = "mathlib"
+          scope = "leanprover-community"
+          git = "https://github.com/${GITHUB_REPOSITORY}"
+          rev = "${MATHLIB_SHA}"
+
+          [[lean_lib]]
+          name = "Downstream"
+
+          [[lean_lib]]
+          name = "Partial"
+          EOF
+          printf 'import Mathlib\n' > Downstream.lean
+          printf 'import Mathlib.Data.Nat.Basic\n' > Partial.lean
+
+      - name: Install elan
+        env:
+          ELAN_COMMIT: 3cc76985a1becb3c03cd65c1c5007e6f186ae474 # v4.4.0
+        run: |
+          curl -fsSL --retry 5 "https://raw.githubusercontent.com/leanprover/elan/${ELAN_COMMIT}/elan-init.sh" \
+            | sh -s -- -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: lake update
+        working-directory: downstream
+        run: lake update --keep-toolchain
+
+      - name: Build the patched Lake
+        if: matrix.lake == 'batched'
+        working-directory: downstream
+        run: |
+          src="$(lean --print-prefix)/src/lean/lake"
+          mkdir "$RUNNER_TEMP/lake-batch"
+          cd "$RUNNER_TEMP/lake-batch"
+          cp -R "$src/Lake" "$src/Lake.lean" "$src/LakeMain.lean" .
+          cp "$GITHUB_WORKSPACE/bench/scripts/ci-dev/lake-batch-lakefile.toml" lakefile.toml
+          cp "$GITHUB_WORKSPACE/downstream/lean-toolchain" .
+          git apply "$GITHUB_WORKSPACE/bench/scripts/ci-dev/lake-batch.patch"
+          lake build lake
+          echo "LAKE_BIN=$RUNNER_TEMP/lake-batch/.lake/build/bin/lake" >> "$GITHUB_ENV"
+
+      # A module argument writes only the mappings, so `lake build` fetches
+      # every artifact lazily.
+      - name: lake exe cache get (mappings only)
+        working-directory: downstream
+        run: lake exe cache get ${{ matrix.target }}
+
+      - name: lake build ${{ matrix.target }}
+        working-directory: downstream
+        env:
+          LAKE_BATCH_DEBUG: 1
+        run: |
+          set -o pipefail
+          lake="${LAKE_BIN:-lake}"
+          start=$(date +%s)
+          "$lake" build ${{ matrix.target }} 2>&1 | tee build.log
+          end=$(date +%s)
+          fetched=$(grep -cE '\] Fetched ' build.log || true)
+          built=$(grep -E '\] Built ' build.log | grep -vcE '\] Built (Downstream|Partial)' || true)
+          batches=$(grep -c '^\[lazy batch\]' build.log || true)
+          {
+            echo "### ${{ matrix.lake }} lake, ${{ matrix.target }}"
+            echo "- lake build: $((end - start)) s"
+            echo "- fetched: ${fetched}, built outside the project: ${built}"
+            echo "- batches: ${batches}"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "${batches}" -gt 0 ]; then
+            awk '/^\[lazy batch\]/ {n++; r+=$3; if ($3>m) m=$3} END {printf "- requests per batch: mean %.1f, max %d\n", r/n, m}' build.log \
+              | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
