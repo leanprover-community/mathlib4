@@ -52,8 +52,8 @@ theorem IsQuadraticExtension.exists_algEquiv_quadraticAlgebra :
     ∃ (a b : R), Nonempty (A ≃ₐ[R] QuadraticAlgebra R a b) := by
   have : Nontrivial A := Module.nontrivial_of_finrank_pos
     (by rw [IsQuadraticExtension.finrank_eq_two R A]; norm_num)
-  obtain ⟨e, he⟩ := Module.Free.isUnimodular_one.exists_basis_zero_eq
-    (IsQuadraticExtension.finrank_eq_two R A)
+  obtain ⟨e, he⟩ := Module.Free.isUnimodular_one.exists_basis_zero_eq <|
+    Module.finBasisOfFinrankEq R A <| IsQuadraticExtension.finrank_eq_two R A
   refine ⟨-Algebra.norm R (e 1), Algebra.trace R A (e 1),
     ⟨(AlgEquiv.ofBijective (QuadraticAlgebra.lift ⟨(e 1), ?_⟩) ?_).symm⟩⟩
   · simpa [← sq, ← Algebra.algebraMap_eq_smul_one, neg_add_eq_sub]
