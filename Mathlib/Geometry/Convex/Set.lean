@@ -166,7 +166,7 @@ If your map has a nice section and care about definitional equality of the resul
 use `ConvexSpace.ofInjectiveSection` instead. -/
 noncomputable def ConvexSpace.ofInjective (f : X → Y) (hf : f.Injective)
     (hfrange : IsConvexSet R (range f)) : ConvexSpace R X :=
-  .ofInjectiveSection f hf (fun y ↦ y.2.choose) (fun y ↦ y.2.choose_spec) hfrange
+  .ofInjectiveSection f hf (fun y ↦ y.property.choose) (fun y ↦ y.property.choose_spec) hfrange
 
 omit [ConvexSpace R X] in
 lemma isAffineMap_ofInjective (f : X → Y) (hf : f.Injective) (hfrange : IsConvexSet R (range f)) :
@@ -177,8 +177,8 @@ lemma isAffineMap_ofInjective (f : X → Y) (hf : f.Injective) (hfrange : IsConv
 /-- A convex subset of a convex space is a convex space. -/
 @[expose, implicit_reducible]
 def ConvexSpace.subtype (s : Set X) (hs : IsConvexSet R s) : ConvexSpace R s :=
-  .ofInjectiveSection _ Subtype.val_injective (fun y ↦ ⟨y.1, by simpa using y.2⟩) (by simp) <|
-    by simpa
+  .ofInjectiveSection _ Subtype.val_injective (fun y ↦ ⟨y.val, by simpa using y.property⟩)
+    (by simp) <| by simpa
 
 lemma isAffineMap_subtypeVal (s : Set X) (hs : IsConvexSet R s) :
     letI : ConvexSpace R s := .subtype s hs
