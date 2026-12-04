@@ -12,28 +12,41 @@ public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 /-!
 # Convex polytopes
 
-This file introduces convex polytopes as V-polytopes and proves basic facts about them.
+This file introduces convex polytopes as finitely generated convex sets, or equivalently, as
+V-polytopes. It proves basic facts about them.
 
 ## Main declarations
 
 * `IsPolytope`: states that a set is the convex hull of finitely many points.
+* `IsPolytope.exists_finset_convexHull`: gives access to the finitely many points whose convex hull
+  is the polytope.
+* `IsPolytope.image`: the image of a polytope under an affine map is a polytope
 
 ## Implementation notes
 
-* The term "polytope" usually refers to the object defined via the V-representation (convex hull
-  of finitely many points), whereas the object defined via the H-representation (intersection of
-  finitely many halfspaces) is referred to as "polyhedron".
-* We decided to not implement bundled polytopes until a clear use case comes up.
+In the mathematical literature, there are two common representation for polytopes, known as V-
+and the H-representation. The V-representation describes a polytope as the convex hull of finitely
+many points (which need not be in convex position, i.e. the set of generators needs not be minimal).
+The H-representation describes a polytope as the bounded intersection of finitely many closed
+halfspaces. Without boundedness assumption this intersection is more commonly referred to as a
+"polyhedron".
+
+In vector spaces over linearly ordered fields the *Minkowski-Weyl theorem* states that a polytope
+has both a V- and an H-representation. Our setting is more general, working in any convex space
+over a strictly ordered semiring. In this context, polytopes should be understood as the finitely
+generated sub-objects of `ConvexSpace`. Here, an H-representation might not exist.
+
+In vector spaces over linearly ordered fields the *Krein-Milmayn theorem* states that a polytope
+can be written as the convex hull of its vertices (or extree points). Note that the generators in
+the definition of `IsPolytope` are not necessarily the vertices, but may have convex dependencies.
 
 ## TODO
 
-Future PRs will define polyhedra (using H-representations) and prove that, in vector spaces,
-polytopes are polyhedra. The converse holds for bounded polyhedra. Both implications do not
-hold in more general modules.
-
-Future PRs will define extreme points for convex sets and prove that, in vector spaces, a
-polytope is the convex hull of its extreme points. Once implemented, one should prefer using
-the new theorems over `exists_finset_convexHull`.
+* Implement polyhedra (H-representation) and prove the Minkowski-Weyl theorem.
+* Implement extreme points (vertices) and prove that every polytope is the convex hull of its
+  finitely many extreme points (Krein-Milman theorem). Once implemented, one should prefer using
+  with vertices as opposed to the generators provided by `exists_finset_convexHull`.
+* We decided to not implement bundled polytopes until a clear use case comes up.
 
 ## References
 
@@ -68,9 +81,13 @@ variable [Semiring R] [PartialOrder R] [IsStrictOrderedRing R]
 variable [ConvexSpace R X]
 variable {P P₁ P₂ : Set X}
 
+/-- A polytope is the convex hull of finitely many points. Note that this set of generators may not
+be minimal. -/
 theorem exists_finset_convexHull (hP : IsPolytope R P) :
     ∃ t : Finset X, convexHull R t = P := hP
 
+/-- A polytope is the convex hull of finitely many points. Note that this set of generators may not
+be minimal. -/
 theorem exists_finite_convexHull (hP : IsPolytope R P) :
     ∃ t : Set X, Set.Finite t ∧ convexHull R t = P := by
   let ⟨t, h⟩ := hP.exists_finset_convexHull
