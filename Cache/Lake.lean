@@ -24,8 +24,9 @@ scope, and a revision scope for each mathlib commit:
 `<package-revision>` is the revision of the package that mathlib's manifest pins, and the mathlib
 commit for mathlib. `put` uploads with the S3 credentials of `cache put` (`getS3Auth`), which can
 include a session token. `get` calls the Lake functions of `lake cache get` with these scopes.
-`Cache/README.md` explains the layout, the keying of the dependencies, and the Lake changes that
-would replace this module.
+
+The outputs of a dependency depend on the packages that it imports, so the revision scope of every
+package contains the mathlib commit. A revision file thus holds the outputs of exactly one build.
 -/
 
 public section
