@@ -157,7 +157,7 @@ jobs:
 
       - name: Warm start from the nearest published ancestor
         if: ${{ steps.ancestor.outputs.sha != '' }}
-        shell: landrun --unrestricted-network --rox /usr --rox /etc --rw /dev --rox /home/lean/.elan --rox /home/lean/actions-runner/_work --rw pr-branch/.lake/ --env PATH --env HOME --env CI --env LEAN_SRC_PATH --env TRUSTED_LEAN_PREFIX --env LAKE_CACHE_DIR -- bash -euxo pipefail {0}
+        shell: landrun --unrestricted-network --rox /usr --rox /etc --rw /dev --rox /home/lean/.elan --rox /home/lean/actions-runner/_work --rw pr-branch/.lake/ --env PATH --env HOME --env CI --env LEAN_SRC_PATH --env TRUSTED_LEAN_PREFIX --env LAKE_CACHE_DIR --env ANCESTOR -- bash -euxo pipefail {0}
         env:
           ANCESTOR: ${{ steps.ancestor.outputs.sha }}
         run: |
