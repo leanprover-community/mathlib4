@@ -795,7 +795,7 @@ lemma map_frestrictLe_trajMeasure_compProd_eq_map_trajMeasure [SFinite μ₀] {a
   rw [map_frestrictLe_trajMeasure, Measure.compProd_eq_comp_prod,
     Measure.bind_bind (by fun_prop) (by fun_prop), trajMeasure,
     Measure.map_bind (by fun_prop) (by fun_prop)]
-  simp [← Measure.compProd_eq_comp_prod, partialTraj_compProd_eq_map_traj zero_le]
+  simp [← Measure.compProd_eq_comp_prod, partialTraj_compProd_eq_map_traj]
 
 variable [IsProbabilityMeasure μ₀]
 
