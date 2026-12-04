@@ -238,6 +238,10 @@ example {a b c d x y : α} :
   !![a, b; c, d] *ᵥ ![x, y] = ![a * x + b * y, c * x + d * y] := by
   simp
 
+example {a b c d x y : α} :
+  ![x, y] ᵥ* !![a, b; c, d] = ![x * a + y * c, x * b + y * d] := by
+  simp
+
 example {a b c d : α} : submatrix !![a, b; c, d] ![1, 0] ![0] = !![c; a] := by
   simp
 

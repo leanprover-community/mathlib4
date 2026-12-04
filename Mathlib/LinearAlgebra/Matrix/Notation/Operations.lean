@@ -206,6 +206,15 @@ theorem mulVec_ofArray [NonUnitalNonAssocSemiring α] (A : Array α) (hA : A.siz
   ext i
   simp [literalFinVec_eq, mulVec, dotProduct]
 
+/-- The product of a vector and an array-backed matrix, which `simp` evaluates to vector notation
+when `n` is a numeral. -/
+@[simp]
+theorem vecMul_ofArray [NonUnitalNonAssocSemiring α] (v : Fin m → α) (A : Array α)
+    (hA : A.size = m * n) :
+    v ᵥ* ofArray A hA = literalFinVec n fun j => ∑ i, v i * A[Fin.mkDivMod i j] := by
+  ext j
+  simp [literalFinVec_eq, vecMul, dotProduct]
+
 @[simp]
 theorem ofArray_mul_apply {o : Type*} [Mul α] [AddCommMonoid α] (A : Array α)
     (hA : A.size = m * n) (B : Matrix (Fin n) o α) (i : Fin m) (j : o) :
