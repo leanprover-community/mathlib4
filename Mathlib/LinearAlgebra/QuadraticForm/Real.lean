@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.CharP.Invertible
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Basic.Sign.Basic
-public import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
 public import Mathlib.LinearAlgebra.QuadraticForm.Radical
 
 import Mathlib.Algebra.Order.BigOperators.Expect
