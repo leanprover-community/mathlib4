@@ -18,17 +18,17 @@ matrix has entries `-√(Mᵢⱼ Mⱼᵢ) / 2`. This file proves the inequality 
 without leaving `ℤ`: instead of unit vectors it uses the positive definite integer form
 `xᵀ (D M) x`, where `D` is a positive diagonal symmetriser of `M`.
 
-If `S` is a path joined by simple bonds and `N` is disjoint from `S`, then the numbers of bonds
-`Mₛⱼ Mⱼₛ` between `S` and `N` add up to less than `4`.
+If `s` is a path joined by simple bonds and `t` is disjoint from `s`, then the numbers of bonds
+`Mᵢⱼ Mⱼᵢ` between `s` and `t` add up to less than `4`.
 
-Taking `S` to be a single node gives Humphreys' step (4); taking `S` to be a path gives his steps
+Taking `s` to be a single node gives Humphreys' step (4); taking `s` to be a path gives his steps
 (6) and (7) without having to contract the path.
 
 ## Main results
 
 * `Matrix.IsFiniteCartan.sum_mul_lt_four`: the inequality for a set on which the symmetriser is
   constant.
-* `Matrix.IsFiniteCartan.path_sum_mul_lt_four`: the inequality for a path of simple bonds.
+* `Matrix.IsFiniteCartan.sum_mul_lt_four_of_path`: the inequality for a path of simple bonds.
 * `Matrix.IsFiniteCartan.sum_mul_lt_four_of_notMem`: a node carries fewer than four bonds.
 
 ## References
@@ -38,7 +38,7 @@ Taking `S` to be a single node gives Humphreys' step (4); taking `S` to be a pat
 
 public section
 
-open Finset
+open Finset Function
 
 namespace Matrix
 
@@ -46,45 +46,33 @@ variable {ι : Type*} {M : Matrix ι ι ℤ}
 
 namespace IsGeneralizedCartan
 
-variable [DecidableEq ι] (hM : M.IsGeneralizedCartan)
+variable (hM : M.IsGeneralizedCartan)
 include hM
 
-/-- Adding a node joined to `S` by a bond does not increase the sum of the entries on `S`: the new
-cross terms contribute at most `-2`, which cancels the new diagonal entry `2`. -/
-lemma sum_insert_le {S : Finset ι} {x s : ι} (hs : s ∈ S) (h : M s x ≠ 0) :
-    ∑ i ∈ insert x S, ∑ j ∈ insert x S, M i j ≤ ∑ i ∈ S, ∑ j ∈ S, M i j := by
-  by_cases hx : x ∈ S; · simp [insert_eq_of_mem hx]
-  have hxs (t : ι) (ht : t ∈ S) : t ≠ x := ne_of_mem_of_not_mem ht hx
-  have h₁ : M s x ≤ -1 := by
-    have := hM.offDiag_nonpos s x (hxs s hs)
-    lia
-  have h₂ : M x s ≤ -1 := by
-    have := hM.offDiag_nonpos x s (hxs s hs).symm
-    have := (hM.zero_comm s x).not.mp h
-    lia
-  have hc₁ : ∑ t ∈ S, M t x ≤ M s x := by
-    simpa using sum_le_sum_of_subset_of_nonpos (singleton_subset_iff.mpr hs)
-      fun t ht _ ↦ hM.offDiag_nonpos t x (hxs t ht)
-  have hc₂ : ∑ t ∈ S, M x t ≤ M x s := by
-    simpa using sum_le_sum_of_subset_of_nonpos (singleton_subset_iff.mpr hs)
-      fun t ht _ ↦ hM.offDiag_nonpos x t (hxs t ht).symm
-  simp only [sum_insert hx, hM.diag, sum_add_distrib]
-  linarith
+/-- Given a submatrix of a (generalized) Cartan matrix, the sum over entries does not increase if we
+add a node connected to it. -/
+lemma sum_insert_le [DecidableEq ι] {s : Finset ι} {k : ι} (hk : ∃ l ∈ s, M l k ≠ 0) :
+    ∑ i ∈ insert k s, ∑ j ∈ insert k s, M i j ≤ ∑ i ∈ s, ∑ j ∈ s, M i j := by
+  obtain ⟨l, hl, h⟩ := hk
+  by_cases hk : k ∈ s; · simp [insert_eq_of_mem hk]
+  have hlk : M l k < 0 := (hM.offDiag_nonpos l k (ne_of_mem_of_not_mem hl hk)).lt_of_ne h
+  have : ∑ j ∈ s, M k j ≤ M k l := sum_le_apply_of_mem hM.offDiag_nonpos hk hl
+  have : ∑ i ∈ s, M i k ≤ M l k := sum_le_apply_of_mem hM.transpose.offDiag_nonpos hk hl
+  simp only [sum_insert hk, hM.diag, sum_add_distrib]
+  linarith [hM.lt_zero_comm.mp hlk]
 
-/-- The entries of `M` on a path `f 0, …, f k` sum to at most `2`: add the nodes one at a time,
-each joined to the previous one. -/
-lemma sum_path_le {k : ℕ} (f : Fin (k + 1) → ι)
-    (hadj : ∀ i : Fin k, M (f i.castSucc) (f i.succ) ≠ 0) :
-    ∑ i ∈ univ.image f, ∑ j ∈ univ.image f, M i j ≤ 2 := by
-  induction k with
+lemma sum_path_le {n : ℕ} (f : Fin (n + 1) → ι) (hf : Injective f)
+    (hadj : ∀ i : Fin n, M (f i.castSucc) (f i.succ) ≠ 0) :
+    ∑ i, ∑ j, M (f i) (f j) ≤ 2 := by
+  classical
+  suffices ∑ i ∈ univ.image f, ∑ j ∈ univ.image f, M i j ≤ 2 by simpa [sum_image hf.injOn]
+  clear hf
+  induction n with
   | zero => simp [hM.diag]
   | succ k ih =>
-    have himg : univ.image f = insert (f (Fin.last (k + 1))) (univ.image (f ∘ Fin.castSucc)) := by
-      ext x; simp [Fin.exists_fin_succ', or_comm, eq_comm]
-    rw [himg]
-    refine (hM.sum_insert_le (s := f (Fin.last k).castSucc) (by simp)
-      (by simpa using hadj (Fin.last k))).trans ?_
-    exact ih _ fun i ↦ by simpa using hadj i.castSucc
+    rw [Fin.univ_castSuccEmb, cons_eq_insert, image_insert, map_eq_image, image_image]
+    exact (hM.sum_insert_le ⟨_, mem_image_of_mem _ (mem_univ (Fin.last k)), hadj _⟩).trans
+      (ih _ fun i ↦ hadj i.castSucc)
 
 end IsGeneralizedCartan
 
@@ -93,89 +81,67 @@ namespace IsFiniteCartan
 variable [Fintype ι] [DecidableEq ι] (hM : M.IsFiniteCartan)
 include hM
 
-/-- **Master inequality.** Let `d` be a positive symmetriser of `M`, so that `xᵀ (D M) x > 0` for
-`x ≠ 0`. If `d` is constant on the set `S`, the entries of `M` on `S` sum to at most `2`
-and `N` is disjoint from `S`, then the bonds between `S` and `N` number fewer than four.
-
-With `γⱼ = ∑_{s ∈ S} Mⱼₛ`, expanding the positivity of the form at `2 · 1_S - ∑_{j ∈ N} γⱼ eⱼ` gives
-`∑_{j ∈ N} dⱼ γⱼ² < 4 d_S`, and `dⱼ γⱼ² ≥ d_S ∑_{s ∈ S} Mₛⱼ Mⱼₛ`. -/
-theorem sum_mul_lt_four {d : ι → ℤ} (hd : (diagonal d * M).PosDef) {S N : Finset ι} {c : ℤ}
-    (hSN : Disjoint S N) (hc : ∀ s ∈ S, d s = c) (hq : ∑ s ∈ S, ∑ t ∈ S, M s t ≤ 2) :
-    ∑ j ∈ N, ∑ s ∈ S, M s j * M j s < 4 := by
-  rcases S.eq_empty_or_nonempty with rfl | ⟨s₀, hs₀⟩; · simp
-  have hsym (i j : ι) : d i * M i j = d j * M j i := by simpa using hd.isHermitian.apply j i
-  have hne {s j : ι} (hs : s ∈ S) (hj : j ∈ N) : s ≠ j := disjoint_iff_ne.mp hSN s hs j hj
-  have hdpos (i : ι) : 0 < d i := by simpa [diagonal_mul, hM.diag] using hd.diag_pos (i := i)
-  set e : ι → ℤ := fun k ↦ if k ∈ S then 1 else 0
-  set γ := M *ᵥ e
-  have hγ (j : ι) : γ j = ∑ s ∈ S, M j s := by simp [γ, e, mulVec, dotProduct]
-  set w : ι → ℤ := fun k ↦ if k ∈ N then γ k else 0
-  have hw (i : ι) : w i ≤ 0 := by
-    by_cases hi : i ∈ N
-    · simpa [w, hi, hγ] using sum_nonpos fun s hs ↦ hM.offDiag_nonpos i s (hne hs hi).symm
-    · simp [w, hi]
+/-- This is the inequality behind steps (4), (6) and (7) of [humphreys1972] §11.4. -/
+theorem sum_mul_lt_four {d : ι → ℤ} (hd : (diagonal d * M).PosDef) {s t : Finset ι}
+    (hst : Disjoint s t) (hc : d.IsConstOn s) (hq : ∑ i ∈ s, ∑ j ∈ s, M i j ≤ 2) :
+    ∑ i ∈ t, ∑ j ∈ s, M j i * M i j < 4 := by
+  rcases s.eq_empty_or_nonempty with rfl | ⟨i₀, hi₀⟩; · simp
+  have hsym := isSymm_diagonal_mul_iff.mp hd.isHermitian.isSymm
+  have hd₀ (i : ι) : 0 < d i := by simpa [diagonal_mul, hM.diag] using hd.diag_pos (i := i)
+  have hne {i j : ι} (hi : i ∈ s) (hj : j ∈ t) : i ≠ j := disjoint_iff_ne.mp hst i hi j hj
+  set γ : ι → ℤ := fun j ↦ ∑ i ∈ s, M j i
+  set e : ι → ℤ := fun k ↦ if k ∈ s then 1 else 0
+  set w : ι → ℤ := fun k ↦ if k ∈ t then γ k else 0
+  set X := ∑ j ∈ t, d j * γ j ^ 2
   set B := diagonal d * M
-  have hBe : B *ᵥ e = fun i ↦ d i * γ i := by
-    ext i; simp [B, γ, ← mulVec_mulVec, mulVec_diagonal]
-  set X := ∑ j ∈ N, d j * γ j ^ 2
-  have hee : e ⬝ᵥ B *ᵥ e = c * ∑ s ∈ S, ∑ t ∈ S, M s t := by
-    simp only [hBe, dotProduct, e, ite_mul, one_mul, zero_mul, sum_ite_mem, univ_inter]
-    rw [mul_sum]
-    exact sum_congr rfl fun s hs ↦ by rw [hc s hs, hγ]
-  have hwe : w ⬝ᵥ B *ᵥ e = X := by
-    simp only [hBe, dotProduct, w, ite_mul, zero_mul, sum_ite_mem, univ_inter, X]
-    exact sum_congr rfl fun j _ ↦ by ring
+  have hBe : B *ᵥ e = d * γ := by ext; simp [B, e, γ, mulVec, dotProduct, mul_sum]
+  have hee : e ⬝ᵥ B *ᵥ e = d i₀ * ∑ i ∈ s, ∑ j ∈ s, M i j := by
+    simp only [hBe, dotProduct, e, Pi.mul_apply, boole_mul, sum_ite_mem, univ_inter, mul_sum]
+    exact sum_congr rfl fun i hi ↦ by rw [hc.eq hi hi₀, ← mul_sum]
+  have hwe : w ⬝ᵥ B *ᵥ e = X := by simp [hBe, dotProduct, w, X, sq, mul_left_comm]
+  have hw (i : ι) : w i ≤ 0 := by
+    by_cases hi : i ∈ t
+    · simpa [w, hi, γ] using sum_nonpos fun s hs ↦ hM.offDiag_nonpos i s (hne hs hi).symm
+    · simp [w, hi]
   have hww : w ⬝ᵥ B *ᵥ w ≤ 2 * X := by
-    rw [dotProduct_diagonal_mul_mulVec]
-    calc ∑ i, d i * (w i * (M *ᵥ w) i) ≤ ∑ i, d i * (M i i * w i ^ 2) :=
-          sum_le_sum fun i _ ↦
-            mul_le_mul_of_nonneg_left (mul_mulVec_le hM.offDiag_nonpos hw i) (hdpos i).le
-      _ = 2 * X := by simp [hM.diag, w, X, mul_sum, ite_pow, sum_ite_mem, mul_left_comm]
+    refine (dotProduct_mulVec_le (fun i j hij ↦ ?_) hw).trans_eq ?_
+    · simpa [B] using mul_nonpos_of_nonneg_of_nonpos (hd₀ i).le (hM.offDiag_nonpos i j hij)
+    · simp [B, hM.diag, w, X, mul_sum, ite_pow, mul_left_comm, mul_assoc]
   have hpos := hd.dotProduct_mulVec_pos (x := (2 : ℤ) • e - w) fun h ↦ by
-    simpa [e, w, hs₀, disjoint_left.mp hSN hs₀] using congrFun h s₀
+    simpa [e, w, hi₀, disjoint_left.mp hst hi₀] using congrFun h i₀
   simp only [star_trivial, mulVec_sub, mulVec_smul, sub_dotProduct, dotProduct_sub,
-    smul_dotProduct, dotProduct_smul, smul_eq_mul] at hpos
-  rw [hd.isHermitian.isSymm.dotProduct_mulVec_comm (x := e) (y := w), hee, hwe] at hpos
-  have hc0 : 0 < c := hc s₀ hs₀ ▸ hdpos s₀
-  have hbond : c * ∑ j ∈ N, ∑ s ∈ S, M s j * M j s ≤ X := by
+    smul_dotProduct, dotProduct_smul, smul_eq_mul,
+    hd.isHermitian.isSymm.dotProduct_mulVec_comm (x := e) (y := w), hee, hwe] at hpos
+  have hbond : d i₀ * ∑ j ∈ t, ∑ i ∈ s, M i j * M j i ≤ X := by
     rw [mul_sum]
     refine sum_le_sum fun j hj ↦ ?_
-    have hsq := sum_sq_le_sq_sum_of_nonneg (s := S) (f := fun s ↦ -M j s)
-      fun s hs ↦ neg_nonneg.mpr (hM.offDiag_nonpos j s (hne hs hj).symm)
-    simp only [neg_sq, sum_neg_distrib, ← hγ] at hsq
-    calc c * ∑ s ∈ S, M s j * M j s = d j * ∑ s ∈ S, M j s ^ 2 := by
-          rw [mul_sum, mul_sum]
-          refine sum_congr rfl fun s hs ↦ ?_
-          rw [← hc s hs, ← mul_assoc, hsym]; ring
-      _ ≤ d j * γ j ^ 2 := mul_le_mul_of_nonneg_left hsq (hdpos j).le
-  refine lt_of_mul_lt_mul_left ?_ hc0.le
-  linarith [mul_le_mul_of_nonneg_left hq hc0.le]
+    have := sum_sq_le_sq_sum_of_nonneg (s := s) (f := (-M j ·)) fun i hi ↦
+      neg_nonneg.mpr (hM.offDiag_nonpos j i (hne hi hj).symm)
+    calc d i₀ * ∑ i ∈ s, M i j * M j i = d j * ∑ i ∈ s, M j i ^ 2 := by
+          simp only [mul_sum]
+          exact sum_congr rfl fun i hi ↦ by rw [← hc.eq hi hi₀, ← mul_assoc, hsym]; ring
+      _ ≤ d j * γ j ^ 2 := mul_le_mul_of_nonneg_left (by simpa [γ] using this) (hd₀ j).le
+  exact lt_of_mul_lt_mul_left (by linarith [mul_le_mul_of_nonneg_left hq (hd₀ i₀).le]) (hd₀ i₀).le
 
-/-- Fewer than four bonds leave a path `f 0, …, f k` of simple bonds. A simple bond forces equal
-symmetriser entries at its ends, so the symmetriser is constant on the path. -/
-theorem path_sum_mul_lt_four {k : ℕ} (f : Fin (k + 1) → ι)
-    (hadj : ∀ i : Fin k, M (f i.castSucc) (f i.succ) * M (f i.succ) (f i.castSucc) = 1)
-    {N : Finset ι} (hN : Disjoint (univ.image f) N) :
-    ∑ j ∈ N, ∑ s ∈ univ.image f, M s j * M j s < 4 := by
+theorem sum_mul_lt_four_of_path {n : ℕ} (f : Fin (n + 1) → ι) (hf : Injective f)
+    (h : ∀ i : Fin n, M (f i.castSucc) (f i.succ) * M (f i.succ) (f i.castSucc) = 1)
+    {s : Finset ι} (hs : ∀ i, f i ∉ s) :
+    ∑ j ∈ s, ∑ i, M (f i) j * M j (f i) < 4 := by
   obtain ⟨d, -, hd⟩ := hM.exists_posDef
-  have hsym (i j : ι) : d i * M i j = d j * M j i := by simpa using hd.isHermitian.apply j i
-  have hc (i : Fin (k + 1)) : d (f i) = d (f 0) := by
-    induction i using Fin.induction with
-    | zero => rfl
-    | succ i ih =>
-      obtain ⟨h₁, h₂⟩ := hM.mul_eq_one_iff.mp (hadj i)
-      have := hsym (f i.castSucc) (f i.succ)
-      rw [h₁, h₂] at this
-      lia
-  exact hM.sum_mul_lt_four hd hN (by simpa using hc)
-    (hM.sum_path_le f fun i ↦ left_ne_zero_of_mul_eq_one (hadj i))
+  have hsym := isSymm_diagonal_mul_iff.mp hd.isHermitian.isSymm
+  have hc : IsConst (d ∘ f) := Fin.isConst_iff_eq_succ.mpr fun i ↦ by
+    grind [hsym (f i.castSucc) (f i.succ), hM.mul_eq_one_iff.mp (h i)]
+  simpa only [sum_image hf.injOn] using hM.sum_mul_lt_four hd (s := univ.image f) (t := s)
+    (by simpa [disjoint_left]) (.of_forall_eq _ (by simpa using (hc.eq · 0)))
+    (by simpa only [sum_image hf.injOn] using
+      hM.sum_path_le f hf fun i ↦ left_ne_zero_of_mul_eq_one (h i))
 
-/-- **Step (4) of Humphreys.** A node carries fewer than four bonds in total. -/
-theorem sum_mul_lt_four_of_notMem {i : ι} {N : Finset ι} (hi : i ∉ N) :
-    ∑ j ∈ N, M i j * M j i < 4 := by
+/-- This is step (4) of [humphreys1972] §11.4. -/
+theorem sum_mul_lt_four_of_notMem {i : ι} {s : Finset ι} (hi : i ∉ s) :
+    ∑ j ∈ s, M i j * M j i < 4 := by
   obtain ⟨d, -, hd⟩ := hM.exists_posDef
-  simpa using hM.sum_mul_lt_four hd (S := {i}) (disjoint_singleton_left.mpr hi) (c := d i)
-    (by simp) (by simp [hM.diag])
+  simpa using hM.sum_mul_lt_four hd (s := {i}) (disjoint_singleton_left.mpr hi) (by simp)
+    (by simp [hM.diag])
 
 end IsFiniteCartan
 
