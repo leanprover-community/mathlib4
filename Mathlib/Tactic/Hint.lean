@@ -6,7 +6,7 @@ Authors: Kim Morrison
 module
 
 public meta import Batteries.Control.Nondet.Basic
-public import Batteries.Linter.UnreachableTactic
+public meta import Batteries.Linter.UnreachableTactic
 public import Mathlib.Tactic.Basic
 
 /-!

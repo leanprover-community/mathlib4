@@ -5,12 +5,12 @@ Authors: Jovan Gerbscheid
 -/
 module
 
+public meta import Batteries.Tactic.PermuteGoals
 public meta import Lean.PrettyPrinter.Delaborator.Builtins
 public meta import Lean.Server.Utils
 public meta import Mathlib.Data.String.Defs
 public meta import ProofWidgets.Component.MakeEditLink
 public meta import ProofWidgets.Component.RefreshComponent
-public import Batteries.Tactic.PermuteGoals
 public import Mathlib.Tactic.DepRewrite
 public import Mathlib.Tactic.GRewrite
 public import Mathlib.Tactic.NthRewrite

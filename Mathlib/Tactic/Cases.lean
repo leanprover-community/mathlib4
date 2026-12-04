@@ -10,7 +10,7 @@ public meta import Batteries.Lean.Expr
 public meta import Lean.Elab.Tactic.Induction
 public import Mathlib.Init
 
-import all Lean.Elab.Tactic.Induction -- for `getElimNameInfo`
+meta import all Lean.Elab.Tactic.Induction -- for `getElimNameInfo`
 
 /-!
 # Backward compatible implementation of lean 3 `cases` tactic

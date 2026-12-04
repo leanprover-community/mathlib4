@@ -12,7 +12,7 @@ public import Mathlib.Data.Option.Defs
 public import Mathlib.Logic.Function.Basic
 public import Mathlib.Logic.Relator
 
-import Batteries.Linter.Simp
+meta import Batteries.Linter.Simp
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

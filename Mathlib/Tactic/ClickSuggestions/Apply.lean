@@ -8,7 +8,7 @@ module
 public meta import Mathlib.Tactic.ClickSuggestions.Util
 public import Mathlib.Tactic.ClickSuggestions.SectionState
 
-import all Lean.Meta.Tactic.Apply
+meta import all Lean.Meta.Tactic.Apply
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
