@@ -22,7 +22,7 @@ import Mathlib.Analysis.PSeriesComplex
 
 Note that mathematically `ζ(s)` is undefined at `s = 1`, while `Λ(s)` is undefined at both `s = 0`
 and `s = 1`. Our construction assigns some values at these points; for exact formulae involving the
-Euler-Mascheroni constant see `riemannZeta_one` and `completedRiemannZeta_one`.
+Euler-Mascheroni constant see `riemannZeta_one`, `completedRiemannZeta_one` and related theorems.
 
 ## Main results
 
