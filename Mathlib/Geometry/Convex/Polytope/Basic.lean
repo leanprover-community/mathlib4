@@ -41,10 +41,10 @@ In vector spaces over linearly ordered fields the *Krein-Milman theorem* states 
 can be written as the convex hull of its vertices (or extreme points). Note that the generators in
 the definition of `IsPolytope` are not necessarily the vertices, but may have convex dependencies.
 
-The implementaiton is provided in `ConvexSpace` as these encode the least structure necessary
+The implementation is provided in `ConvexSpace` as these encode the least structure necessary
 to state the definition. Polytopes appear naturally in this setting as the finitely generated
 sub-objects. This generality will later ease the formalizations of abstract convex spaces and
-anti-metroids.
+anti-matroids.
 
 We decided not to implement bundled polytopes until a clear use case comes up.
 
