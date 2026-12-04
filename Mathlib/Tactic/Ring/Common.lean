@@ -369,40 +369,70 @@ variable (rc : RingCompute bt sα) (rcℕ : RingCompute btℕ sℕ)
 mutual
 
 /-- Cast `ExBaseNat` to `ExBase btℕ sℕ`. -/
-def ExBaseNat.toExBase {e : Q(ℕ)} : ExBaseNat e → ExBase btℕ sℕ e
+def ExBaseNat.toExBase' {e : Q(ℕ)} : ExBaseNat e → ExBase btℕ sℕ e
   | .atom id => .atom id
-  | .sum v => .sum v.toExSum
+  | .sum v => .sum v.toExSum'
 
 /-- Cast `ExProdNat` to `ExProd btℕ sℕ`. -/
-def ExProdNat.toExProd {e : Q(ℕ)} : ExProdNat e → ExProd btℕ sℕ e
+def ExProdNat.toExProd' {e : Q(ℕ)} : ExProdNat e → ExProd btℕ sℕ e
   | .const value => .const value
-  | .mul vx ve vt => .mul vx.toExBase ve vt.toExProd
+  | .mul vx ve vt => .mul vx.toExBase' ve vt.toExProd'
 
 /-- Cast `ExSumNat` to `ExSum btℕ sℕ`. -/
-def ExSumNat.toExSum {e : Q(ℕ)} : ExSumNat e → ExSum btℕ sℕ e
+def ExSumNat.toExSum' {e : Q(ℕ)} : ExSumNat e → ExSum btℕ sℕ e
   | .zero => .zero
-  | .add va vb => .add va.toExProd vb.toExSum
+  | .add va vb => .add va.toExProd' vb.toExSum'
 
 end
 
 mutual
 
 /-- Cast `ExBase btℕ sℕ` to `ExBaseNat`. -/
-def ExBase.toExBaseNat {e : Q(ℕ)} : ExBase btℕ sℕ e → ExBaseNat e
+def ExBase.toExBaseNat' {e : Q(ℕ)} : ExBase btℕ sℕ e → ExBaseNat e
   | .atom id => .atom id
-  | .sum v => .sum v.toExSumNat
+  | .sum v => .sum v.toExSumNat'
 
 /-- Cast `ExProd btℕ sℕ` to `ExProdNat`. -/
-def ExProd.toExProdNat {e : Q(ℕ)} : ExProd btℕ sℕ e → ExProdNat e
+def ExProd.toExProdNat' {e : Q(ℕ)} : ExProd btℕ sℕ e → ExProdNat e
   | .const value => .const value
-  | .mul vx ve vt => .mul vx.toExBaseNat ve vt.toExProdNat
+  | .mul vx ve vt => .mul vx.toExBaseNat' ve vt.toExProdNat'
 
 /-- Cast `ExSum btℕ sℕ` to `ExSumNat`. -/
-def ExSum.toExSumNat {e : Q(ℕ)} : ExSum btℕ sℕ e → ExSumNat e
+def ExSum.toExSumNat' {e : Q(ℕ)} : ExSum btℕ sℕ e → ExSumNat e
   | .zero => .zero
-  | .add va vb => .add va.toExProdNat vb.toExSumNat
+  | .add va vb => .add va.toExProdNat' vb.toExSumNat'
 
 end
+
+/-- Compatibility wrapper for the index-preserving `ExBaseNat.toExBase'`. -/
+@[deprecated ExBaseNat.toExBase' +typeChanged (since := "2026-12-04")]
+def ExBaseNat.toExBase (e : Q(ℕ)) (v : ExBaseNat e) : Σ e', ExBase btℕ sℕ e' :=
+  ⟨e, v.toExBase'⟩
+
+/-- Compatibility wrapper for the index-preserving `ExProdNat.toExProd'`. -/
+@[deprecated ExProdNat.toExProd' +typeChanged (since := "2026-12-04")]
+def ExProdNat.toExProd (e : Q(ℕ)) (v : ExProdNat e) : Σ e', ExProd btℕ sℕ e' :=
+  ⟨e, v.toExProd'⟩
+
+/-- Compatibility wrapper for the index-preserving `ExSumNat.toExSum'`. -/
+@[deprecated ExSumNat.toExSum' +typeChanged (since := "2026-12-04")]
+def ExSumNat.toExSum (e : Q(ℕ)) (v : ExSumNat e) : Σ e', ExSum btℕ sℕ e' :=
+  ⟨e, v.toExSum'⟩
+
+/-- Compatibility wrapper for the index-preserving `ExBase.toExBaseNat'`. -/
+@[deprecated ExBase.toExBaseNat' +typeChanged (since := "2026-12-04")]
+def ExBase.toExBaseNat (e : Q(ℕ)) (v : ExBase btℕ sℕ e) : Σ e', ExBaseNat e' :=
+  ⟨e, v.toExBaseNat'⟩
+
+/-- Compatibility wrapper for the index-preserving `ExProd.toExProdNat'`. -/
+@[deprecated ExProd.toExProdNat' +typeChanged (since := "2026-12-04")]
+def ExProd.toExProdNat (e : Q(ℕ)) (v : ExProd btℕ sℕ e) : Σ e', ExProdNat e' :=
+  ⟨e, v.toExProdNat'⟩
+
+/-- Compatibility wrapper for the index-preserving `ExSum.toExSumNat'`. -/
+@[deprecated ExSum.toExSumNat' +typeChanged (since := "2026-12-04")]
+def ExSum.toExSumNat (e : Q(ℕ)) (v : ExSum btℕ sℕ e) : Σ e', ExSumNat e' :=
+  ⟨e, v.toExSumNat'⟩
 
 section
 
@@ -438,7 +468,7 @@ partial def ExProd.eq
     {a b : Q($α)} :
     ExProd bt sα a → ExProd bt sα b → Bool
   | .const i, .const j => rc.eq i j
-  | .mul a₁ a₂ a₃, .mul b₁ b₂ b₃ => a₁.eq rc b₁ && a₂.toExProd.eq rcℕ b₂.toExProd && a₃.eq rc b₃
+  | .mul a₁ a₂ a₃, .mul b₁ b₂ b₃ => a₁.eq rc b₁ && a₂.toExProd'.eq rcℕ b₂.toExProd' && a₃.eq rc b₃
   | _, _ => false
 
 @[inherit_doc ExBase.eq]
@@ -473,7 +503,7 @@ partial def ExProd.cmp {u : Lean.Level} {α : Q(Type u)} {bt} {sα : Q(CommSemir
     ExProd bt sα a → ExProd bt sα b → Ordering
   | .const i, .const j => rc.compare i j
   | .mul a₁ a₂ a₃, .mul b₁ b₂ b₃ =>
-    (a₁.cmp rc b₁).then (a₂.toExProd.cmp rcℕ b₂.toExProd) |>.then (a₃.cmp rc b₃)
+    (a₁.cmp rc b₁).then (a₂.toExProd'.cmp rcℕ b₂.toExProd') |>.then (a₃.cmp rc b₃)
   | .const _, .mul .. => .lt
   | .mul .., .const _ => .gt
 
@@ -545,7 +575,7 @@ def evalAddOverlap {a b : Q($α)} (va : ExProd bt sα a) (vb : ExProd bt sα b) 
       assumeInstancesCommute
       pure <| .nonzero ⟨_, .const zc, q($pf)⟩
   | .mul (x := a₁) (e := a₂) va₁ va₂ va₃, .mul (x := b₁) (e := b₂) vb₁ vb₂ vb₃ => do
-    guard (va₁.eq rcℕ rc vb₁ && va₂.toExProd.eq rcℕ rcℕ vb₂.toExProd)
+    guard (va₁.eq rcℕ rc vb₁ && va₂.toExProd'.eq rcℕ rcℕ vb₂.toExProd')
     have : $a₁ =Q $b₁ := ⟨⟩; have : $a₂ =Q $b₂ := ⟨⟩
     match ← evalAddOverlap va₃ vb₃ with
     | .zero p => pure <| .zero q(add_overlap_pf_zero $a₁ $a₂ $p)
@@ -647,13 +677,13 @@ partial def evalMulProd {a b : Q($α)} (va : ExProd bt sα a) (vb : ExProd bt s�
     return ⟨_, .mul vb₁ vb₂ vc, q(mul_pf_right $b₁ $b₂ $pc)⟩
   | .mul (x := xa) (e := ea) vxa vea va₂, .mul (x := xb) (e := eb) vxb veb vb₂ => do
     have va := .mul vxa vea va₂; have vb := .mul vxb veb vb₂ -- FIXME: why does `va@(...)` fail?
-    let vea' := vea.toExProd
-    let veb' := veb.toExProd
+    let vea' := vea.toExProd'
+    let veb' := veb.toExProd'
     if vxa.eq rcℕ rc vxb then
       have : $xa =Q $xb := ⟨⟩
       if let some (.nonzero ⟨_, vec', pec⟩) ← (evalAddOverlap rcℕ rcℕ vea' veb').run then
         let ⟨_, vc, pc⟩ ← evalMulProd va₂ vb₂
-        let vec := vec'.toExProdNat
+        let vec := vec'.toExProdNat'
         return ⟨_, .mul vxa vec vc, q(mul_pp_pf_overlap $xa $pec $pc rfl)⟩
     if let .lt := (vxa.cmp rcℕ rc vxb).then (vea'.cmp rcℕ rcℕ veb') then
       let ⟨_, vc, pc⟩ ← evalMulProd va₂ vb
@@ -946,10 +976,10 @@ def evalPowProd {a : Q($α)} {b : Q(ℕ)} (va : ExProd bt sα a) (vb : ExProdNat
         let ⟨_, zc, pc⟩ ← rc.pow za vb
         return ⟨_, .const zc, q($pc)⟩
     | .mul vxa₁ (e := ea₁) vea₁ va₂ => do
-      let vea₁' := vea₁.toExProd
-      let vb' := vb.toExProd
+      let vea₁' := vea₁.toExProd'
+      let vb' := vb.toExProd'
       let ⟨_, vc₁, pc₁⟩ ← evalMulProd rcℕ rcℕ vea₁' vb'
-      let vc₁' := vc₁.toExProdNat
+      let vc₁' := vc₁.toExProdNat'
       let ⟨_, vc₂, pc₂⟩ ← evalPowProd va₂ vb
       let ⟨_, vc₃, pc₃⟩ := vxa₁.toProd rc vc₁'
       let ⟨_, vd, pd⟩ ← evalMulProd rc rcℕ vc₃ vc₂
@@ -1374,7 +1404,7 @@ partial def eval {u : Lean.Level}
     | ~q($a ^ $b) =>
       let ⟨_, va, pa⟩ ← eval rc c a
       let ⟨_, vb, pb⟩ ← eval rcℕ .nat b
-      let vb' := vb.toExSumNat
+      let vb' := vb.toExSumNat'
       let ⟨c, vc, p⟩ ← evalPow rc rcℕ va vb'
       if let some (inst : Q(HPow $α ℕ $α)) ←
           diffBinOpInst e' ``HPow.hPow a b q(@instHPow $α ℕ _) then
