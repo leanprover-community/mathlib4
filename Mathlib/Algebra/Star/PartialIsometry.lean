@@ -15,7 +15,7 @@ set_option doc.verso.suggestions false
 In this file we define partial isometries on ⋆-rings.
 An element `x` is a *partial isometry* (`IsPartialIsometry`) when `x * star x * x = x`.
 
-In a ⋆-ring with a proper star, a partial isometry is equivalent to `star x * x`
+In a ⋆-ring with a proper star, a partial isometry `x` is equivalent to `star x * x`
 being a star projection.
 This is of course equivalent to `star x * x` being an idempotent.
 See `isPartialIsometry_tfae` for a list of equivalences. -/
@@ -31,8 +31,9 @@ def IsPartialIsometry {R : Type*} [Mul R] [Star R] (x : R) : Prop := x * star x 
 lemma isPartialIsometry_iff {R : Type*} [Mul R] [Star R] {x : R} :
     IsPartialIsometry x ↔ x * star x * x = x := .rfl
 
-namespace IsPartialIsometry
 variable {R : Type*} {x : R}
+
+namespace IsPartialIsometry
 
 lemma mul_star_mul_self [Mul R] [Star R] (h : IsPartialIsometry x) : x * star x * x = x := h
 
@@ -89,17 +90,19 @@ lemma of_mem_unitary [StarMul R] (hx : x ∈ unitary R) :
   of_star_mul_self_eq_one (Unitary.mem_iff.mp hx).1
 
 end Monoid
+end IsPartialIsometry
 
-lemma _root_.isPartialIsometry_iff_isStarProjection_star_mul_self
-    [NonUnitalRing R] [StarRing R] [IsProperStar R] :
+section IsProperStar
+variable [NonUnitalRing R] [StarRing R] [IsProperStar R]
+
+lemma isPartialIsometry_iff_isStarProjection_star_mul_self :
     IsPartialIsometry x ↔ IsStarProjection (star x * x) := by
-  refine ⟨isStarProjection_star_mul_self, fun hx ↦ ?_⟩
+  refine ⟨IsPartialIsometry.isStarProjection_star_mul_self, fun hx ↦ ?_⟩
   rw [isPartialIsometry_iff, ← sub_eq_zero, ← star_mul_self_eq_zero]
   simp [sub_mul, mul_sub, ← mul_assoc]
   grind [hx.isIdempotentElem.eq]
 
-lemma _root_.isPartialIsometry_iff_isStarProjection_mul_star_self
-    [NonUnitalRing R] [StarRing R] [IsProperStar R] {x : R} :
+lemma isPartialIsometry_iff_isStarProjection_mul_star_self :
     IsPartialIsometry x ↔ IsStarProjection (x * star x) := by
   simpa using isPartialIsometry_iff_isStarProjection_star_mul_self (x := star x)
 
@@ -112,7 +115,7 @@ lemma _root_.isPartialIsometry_iff_isStarProjection_mul_star_self
 6. `x * star x` is a star projection,
 7. `star x * x` is an idempotent,
 8. `x * star x` is an idempotent. -/
-lemma isPartialIsometry_tfae [NonUnitalRing R] [StarRing R] [IsProperStar R] {x : R} :
+lemma isPartialIsometry_tfae :
     List.TFAE
       [ IsPartialIsometry x,
         IsPartialIsometry (star x),
@@ -131,9 +134,8 @@ lemma isPartialIsometry_tfae [NonUnitalRing R] [StarRing R] [IsProperStar R] {x 
   tfae_have 6 ↔ 8 := by simp [isStarProjection_iff]
   tfae_finish
 
-lemma _root_.isIdempotentElem_star_mul_self_iff_isIdempotentElem_self_mul_star
-    [NonUnitalRing R] [StarRing R] [IsProperStar R] :
+lemma isIdempotentElem_star_mul_self_iff_isIdempotentElem_self_mul_star :
     IsIdempotentElem (star x * x) ↔ IsIdempotentElem (x * star x) :=
   isPartialIsometry_tfae.out 7 8
 
-end IsPartialIsometry
+end IsProperStar
