@@ -56,7 +56,7 @@ noncomputable def leastGT [Preorder ι] [OrderBot ι] [InfSet ι] [Preorder β]
     (f : ι → Ω → β) (r : β) : Ω → WithTop ι :=
   hittingAfter f (Set.Ioi r) ⊥
 
-theorem StronglyAdapted.isStoppingTime_leastGE [ConditionallyCompleteLinearOrderBot ι]
+theorem StronglyAdapted.isStoppingTime_leastGE [ConditionallyCompleteLinearOrder ι] [OrderBot ι]
     {ℱ : Filtration ι m0} [WellFoundedLT ι] [Countable ι] [TopologicalSpace β]
     [Preorder β] [ClosedIciTopology β] [TopologicalSpace.PseudoMetrizableSpace β]
     [MeasurableSpace β] [BorelSpace β]
@@ -64,7 +64,7 @@ theorem StronglyAdapted.isStoppingTime_leastGE [ConditionallyCompleteLinearOrder
     IsStoppingTime ℱ (leastGE f r) :=
   hf.adapted.isStoppingTime_hittingAfter measurableSet_Ici
 
-theorem StronglyAdapted.isStoppingTime_leastGT [ConditionallyCompleteLinearOrderBot ι]
+theorem StronglyAdapted.isStoppingTime_leastGT [ConditionallyCompleteLinearOrder ι] [OrderBot ι]
     {ℱ : Filtration ι m0} [WellFoundedLT ι] [Countable ι] [TopologicalSpace β]
     [LinearOrder β] [ClosedIicTopology β] [TopologicalSpace.PseudoMetrizableSpace β]
     [MeasurableSpace β] [BorelSpace β]
