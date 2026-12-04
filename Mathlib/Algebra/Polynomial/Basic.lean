@@ -517,20 +517,20 @@ theorem coeff_one {n : ℕ} : coeff (1 : R[X]) n = if n = 0 then 1 else 0 := by
 @[deprecated coeff_one_zero +typeChanged (since := "2026-10-25")]
 protected theorem coeff_one_zero : coeff (1 : R[X]) 0 = 1 := by simp
 
-@[simp, deprecated "this is subsumed by the `simp` lemma `coeff_X`" (since := "2026-11-19")]
+@[deprecated "this is subsumed by the `simp` lemma `coeff_X`" (since := "2026-11-19")]
 lemma coeff_X_zero : coeff (X : R[X]) 0 = 0 := by simp [X]
-@[simp, deprecated "this is subsumed by the `simp` lemma `coeff_X`" (since := "2026-11-19")]
+@[deprecated "this is subsumed by the `simp` lemma `coeff_X`" (since := "2026-11-19")]
 lemma coeff_X_one : coeff (X : R[X]) 1 = 1 := by simp [X]
 
 theorem coeff_monomial_succ : coeff (monomial (n + 1) a) 0 = 0 := by simp
 
 @[simp]
-theorem coeff_X : coeff (X : R[X]) n = if n = 1 then 1 else 0 := by
+theorem coeff_X : coeff (X : R[X]) n = if 1 = n then 1 else 0 := by
   simp [X, Finsupp.single_apply]
 
 
 theorem coeff_X_of_ne_one {n : ℕ} (hn : n ≠ 1) : coeff (X : R[X]) n = 0 := by
-  simp [hn]
+  simp [hn.symm]
 
 @[simp, grind =]
 theorem mem_support_iff : n ∈ p.support ↔ p.coeff n ≠ 0 := by
