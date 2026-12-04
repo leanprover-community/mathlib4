@@ -157,7 +157,7 @@ lemma toContinuousMap_id {s : Set R} [Fact (0 ∈ s)] :
 
 /-- `ZeroHom`s on a discrete space `X` are equivalent to elements of `C(X, R)₀`. -/
 def ofZeroHom [DiscreteTopology X] : ZeroHom X R ≃ C(X, R)₀ where
-  toFun f := ⟨⟨f, continuous_of_discreteTopology⟩, map_zero f⟩
+  toFun f := { f with }
   invFun f := ⟨f, map_zero f⟩
 
 @[simp]
