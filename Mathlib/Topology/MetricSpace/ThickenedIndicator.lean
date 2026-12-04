@@ -171,7 +171,7 @@ def thickenedIndicator {δ : ℝ} (δ_pos : 0 < δ) (E : Set α) : α →ᵇ ℝ
     apply (abs_sub _ _).trans
     rw [NNReal.abs_eq, NNReal.abs_eq, ← one_add_one_eq_two]
     have key := @thickenedIndicatorAux_le_one _ _ δ E
-    apply add_le_add
+    gcongr
     all_goals
       norm_cast
       exact (toNNReal_le_toNNReal (lt_of_le_of_lt (key _) one_lt_top).ne one_ne_top).mpr (key _)
