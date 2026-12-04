@@ -42,6 +42,7 @@ counterparts in [Chou1994].
   given an (injective) graph homomorphism.
 
 ## Tags
+
 trails, paths, circuits, cycles
 -/
 
@@ -114,7 +115,8 @@ lemma IsCircuit.not_nil {p : G.Walk v v} (hp : IsCircuit p) : ¬ p.Nil := (hp.ne
 
 theorem isCycle_def {u : V} (p : G.Walk u u) :
     p.IsCycle ↔ p.IsTrail ∧ p ≠ nil ∧ p.support.tail.Nodup :=
-  Iff.intro (fun h => ⟨h.1.1, h.1.2, h.2⟩) fun h => ⟨⟨h.1, h.2.1⟩, h.2.2⟩
+  Iff.intro (fun h => ⟨h.isCircuit.isTrail, h.isCircuit.ne_nil, h.support_nodup⟩) fun h =>
+    ⟨⟨h.1, h.2.1⟩, h.2.2⟩
 
 @[simp]
 theorem isCycle_copy {u u'} (p : G.Walk u u) (hu : u = u') :
@@ -406,7 +408,7 @@ lemma isCycle_reverse {p : G.Walk u u} : p.reverse.IsCycle ↔ p.IsCycle where
 
 lemma IsCycle.isPath_of_append_right {p : G.Walk u v} {q : G.Walk v u} (h : ¬ p.Nil)
     (hcyc : (p.append q).IsCycle) : q.IsPath := by
-  have := hcyc.2
+  have := hcyc.support_nodup
   rw [tail_support_append, List.nodup_append'] at this
   rw [isPath_def, ← cons_tail_support, List.nodup_cons]
   exact ⟨this.2.2 (p.end_mem_tail_support h), this.2.1⟩
@@ -812,7 +814,6 @@ theorem cons_isCycle {u v : V} (p : G.Path v u) (h : G.Adj u v)
 
 end Path
 
-
 /-! ### Walks to paths -/
 
 namespace Walk
@@ -953,13 +954,9 @@ theorem support_bypass_sublist_support (p : G.Walk u v) : p.bypass.support <+ p.
 theorem support_bypass_subset_support (p : G.Walk u v) : p.bypass.support ⊆ p.support :=
   p.support_bypass_sublist_support.subset
 
-@[deprecated (since := "2026-05-25")] alias support_bypass_subset := support_bypass_subset_support
-
 theorem support_toPath_subset_support (p : G.Walk u v) :
     (p.toPath : G.Walk u v).support ⊆ p.support :=
   p.support_bypass_subset_support
-
-@[deprecated (since := "2026-05-25")] alias support_toPath_subset := support_toPath_subset_support
 
 open List in
 theorem darts_bypass_sublist_darts (p : G.Walk u v) : p.bypass.darts <+ p.darts := by
@@ -974,8 +971,6 @@ theorem darts_bypass_sublist_darts (p : G.Walk u v) : p.bypass.darts <+ p.darts 
 theorem darts_bypass_subset_darts (p : G.Walk u v) : p.bypass.darts ⊆ p.darts :=
   p.darts_bypass_sublist_darts.subset
 
-@[deprecated (since := "2026-05-25")] alias darts_bypass_subset := darts_bypass_subset_darts
-
 open List in
 theorem edges_bypass_sublist_edges (p : G.Walk u v) : p.bypass.edges <+ p.edges :=
   p.darts_bypass_sublist_darts.map _
@@ -983,12 +978,8 @@ theorem edges_bypass_sublist_edges (p : G.Walk u v) : p.bypass.edges <+ p.edges 
 theorem edges_bypass_subset_edges (p : G.Walk u v) : p.bypass.edges ⊆ p.edges :=
   p.edges_bypass_sublist_edges.subset
 
-@[deprecated (since := "2026-05-25")] alias edges_bypass_subset := edges_bypass_subset_edges
-
 theorem length_bypass_le_length (p : G.Walk u v) : p.bypass.length ≤ p.length := by
   simpa using p.darts_bypass_sublist_darts.length_le
-
-@[deprecated (since := "2026-05-25")] alias length_bypass_le := length_bypass_le_length
 
 @[simp]
 lemma length_le_bypass_length_iff (p : G.Walk u v) :
@@ -998,9 +989,6 @@ lemma length_le_bypass_length_iff (p : G.Walk u v) :
 
 @[deprecated (since := "2026-06-18")]
 alias bypass_eq_self_of_length_le_length_bypass := length_le_bypass_length_iff
-
-@[deprecated (since := "2026-05-25")]
-alias bypass_eq_self_of_length_le := length_le_bypass_length_iff
 
 @[simp]
 lemma bypass_cons_nil (hadj : G.Adj u v) : (cons hadj nil).bypass = cons hadj nil := by
@@ -1021,12 +1009,8 @@ theorem bypass_eq_self_iff_isPath {p : G.Walk u v} : p.bypass = p ↔ p.IsPath :
 theorem darts_toPath_subset_darts (p : G.Walk u v) : (p.toPath : G.Walk u v).darts ⊆ p.darts :=
   p.darts_bypass_subset_darts
 
-@[deprecated (since := "2026-05-25")] alias darts_toPath_subset := darts_toPath_subset_darts
-
 theorem edges_toPath_subset_edges (p : G.Walk u v) : (p.toPath : G.Walk u v).edges ⊆ p.edges :=
   p.edges_bypass_subset_edges
-
-@[deprecated (since := "2026-05-25")] alias edges_toPath_subset := edges_toPath_subset_edges
 
 /-- Bypass repeated vertices like `Walk.bypass`, except the starting vertex.
 
@@ -1055,9 +1039,6 @@ theorem edges_cycleBypass_sublist_edges : ∀ (w : G.Walk v v), w.cycleBypass.ed
 
 lemma edges_cycleBypass_subset_edges (w : G.Walk v v) : w.cycleBypass.edges ⊆ w.edges :=
   w.edges_cycleBypass_sublist_edges.subset
-
-@[deprecated (since := "2026-05-25")]
-alias edges_cycleBypass_subset := edges_cycleBypass_subset_edges
 
 lemma length_cycleBypass_le_length (w : G.Walk v v) : w.cycleBypass.length ≤ w.length := by
   simpa using w.darts_cycleBypass_sublist_darts.length_le

@@ -20,6 +20,7 @@ import Mathlib.Algebra.Regular.Basic
 This file defines vector and matrix multiplication
 
 ## Main definitions
+
 * `dotProduct`: the dot product between two vectors
 * `Matrix.mul`: multiplication of two matrices
 * `Matrix.mulVec`: multiplication of a matrix with a vector
@@ -148,6 +149,18 @@ theorem dotProduct_comp_equiv_symm (e : n ≃ m) : u ⬝ᵥ x ∘ e.symm = u ∘
 theorem comp_equiv_dotProduct_comp_equiv (e : m ≃ n) : x ∘ e ⬝ᵥ y ∘ e = x ⬝ᵥ y := by
   simp [← dotProduct_comp_equiv_symm, Function.comp_def _ e.symm]
 
+/-- Extending the left argument with zeros is the same as slicing the right argument. -/
+@[simp]
+theorem extend_zero_dotProduct {s : m → n} (hs : Function.Injective s) (u : m → α) (x : n → α) :
+    s.extend u 0 ⬝ᵥ x = u ⬝ᵥ (x ∘ s) :=
+  (Fintype.sum_of_injective s hs _ _ (by simp +contextual) (by simp [hs.extend_apply])).symm
+
+/-- Extending the right argument with zeros is the same as slicing the left argument. -/
+@[simp]
+theorem dotProduct_extend_zero {s : n → m} (hs : Function.Injective s) (u : m → α) (x : n → α) :
+    u ⬝ᵥ s.extend x 0 = (u ∘ s) ⬝ᵥ x :=
+  (Fintype.sum_of_injective s hs _ _ (by simp +contextual) (by simp [hs.extend_apply])).symm
+
 theorem dotProduct_sum {ι : Type*} (u : m → α) (s : Finset ι) (v : ι → (m → α)) :
     u ⬝ᵥ ∑ i ∈ s, v i = ∑ i ∈ s, u ⬝ᵥ v i := by
   simp only [dotProduct, Finset.sum_apply, Finset.mul_sum]
@@ -169,7 +182,6 @@ theorem diagonal_dotProduct (i : m) : diagonal v i ⬝ᵥ w = v i * w i := by
   have : ∀ j ≠ i, diagonal v i j * w j = 0 := fun j hij => by
     simp [diagonal_apply_ne' _ hij]
   convert! Finset.sum_eq_single i (fun j _ => this j) _ using 1 <;> simp
-
 
 @[simp]
 theorem dotProduct_diagonal (i : m) : v ⬝ᵥ diagonal w i = v i * w i := by
@@ -322,8 +334,9 @@ theorem two_mul_expl {R : Type*} [NonUnitalNonAssocSemiring R] (A B : Matrix (Fi
     (A * B) 0 1 = A 0 0 * B 0 1 + A 0 1 * B 1 1 ∧
     (A * B) 1 0 = A 1 0 * B 0 0 + A 1 1 * B 1 0 ∧
     (A * B) 1 1 = A 1 0 * B 0 1 + A 1 1 * B 1 1 := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;>
-  · rw [Matrix.mul_apply, Finset.sum_fin_eq_sum_range, Finset.sum_range_succ, Finset.sum_range_succ]
+  refine ⟨?_, ?_, ?_, ?_⟩
+  all_goals
+    rw [Matrix.mul_apply, Finset.sum_fin_eq_sum_range, Finset.sum_range_succ, Finset.sum_range_succ]
     simp
 
 section AddCommMonoid
@@ -611,7 +624,7 @@ theorem IsStablyFiniteRing.of_injective [FunLike F R S] [RingHomClass F R S] (f 
 
 theorem RingEquiv.isStablyFiniteRing_iff [EquivLike F R S] [RingEquivClass F R S] (f : F) :
     IsStablyFiniteRing R ↔ IsStablyFiniteRing S where
-  mp _ := .of_injective _ (RingEquivClass.toRingEquiv f).symm.injective
+  mp _ := .of_injective _ (ofClass f).symm.injective
   mpr _ := .of_injective f (EquivLike.injective f)
 
 instance (priority := low) [SetLike F R] [SubsemiringClass F R] (S : F) [IsStablyFiniteRing R] :
@@ -859,6 +872,16 @@ theorem vecMul_smul [Fintype m] [DistribSMul R α] [SMulCommClass R α α]
   exact dotProduct_smul _ _ _
 
 @[simp]
+theorem mulVec_extend_zero [Fintype n] [Fintype o] {c : o → n} (hc : Function.Injective c)
+    (M : Matrix m n α) (w : o → α) : M *ᵥ c.extend w 0 = M.submatrix id c *ᵥ w :=
+  funext fun _ ↦ dotProduct_extend_zero hc _ _
+
+@[simp]
+theorem extend_zero_vecMul [Fintype m] [Fintype o] {r : o → m} (hr : Function.Injective r)
+    (v : o → α) (M : Matrix m n α) : r.extend v 0 ᵥ* M = v ᵥ* M.submatrix r id :=
+  funext fun _ ↦ extend_zero_dotProduct hr _ _
+
+@[simp]
 theorem mulVec_single [Fintype n] [DecidableEq n] [NonUnitalNonAssocSemiring R] (M : Matrix m n R)
     (j : n) (x : R) : M *ᵥ Pi.single j x = MulOpposite.op x • M.col j :=
   funext fun _ => dotProduct_single _ _ _
@@ -1052,7 +1075,6 @@ theorem natCast_mulVec (x : ℕ) (v : m → α) : x *ᵥ v = (x : α) • v :=
 @[simp]
 theorem vecMul_natCast (x : ℕ) (v : m → α) : v ᵥ* x = MulOpposite.op (x : α) • v :=
   vecMul_diagonal_const _ _
-
 
 @[simp]
 theorem ofNat_mulVec (x : ℕ) [x.AtLeastTwo] (v : m → α) :
