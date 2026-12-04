@@ -186,6 +186,16 @@ theorem _root_.Submodule.coe_orthogonalBilin_eq_polar (S : Submodule 𝕜 E) :
     (S.orthogonalBilin B : Set F) = B.polar S :=
   (B.polar_subMulAction S).symm
 
+@[simp] lemma polar_span {S : Type*} [SetLike S E] [SMulMemClass S 𝕜 E] (m : S) :
+    B.polar (Submodule.span 𝕜 (m : Set E)) = B.polar m := by
+  rw [← Submodule.coe_orthogonalBilin_eq_polar]
+  ext; simp [polar_subMulAction]
+
+lemma _root_.Submodule.coe_orthogonalBilin_span_eq_polar {S : Type*} [SetLike S E]
+    [SMulMemClass S 𝕜 E] (m : S) :
+    ((Submodule.span 𝕜 (m : Set E)).orthogonalBilin B : Set F) = B.polar m := by
+  simp [Submodule.coe_orthogonalBilin_eq_polar]
+
 /-- The polar of a set closed under scalar multiplication as a submodule -/
 @[deprecated Submodule.orthogonalBilin +typeChanged (since := "2026-12-03")]
 def polarSubmodule {S : Type*} [SetLike S E] [SMulMemClass S 𝕜 E] (m : S) : Submodule 𝕜 F :=
