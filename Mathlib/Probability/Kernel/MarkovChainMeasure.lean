@@ -39,9 +39,8 @@ variable {E : Type*} [MeasurableSpace E]
 /-- `markovTransitionFamily P n` is the transition kernel from the history of the
 first `n+1`-steps `x : Finset.Iic n → E` of a Markov chain with transition kernel `P`,
 to the next step. It is defined by `markovTransitionFamily P n x = P (x n)`. -/
-def markovTransitionFamily (P : Kernel E E) (n : ℕ) : Kernel (Finset.Iic n → E) E where
-  toFun x := P (x ⟨n, by grind⟩)
-  measurable' := by fun_prop
+def markovTransitionFamily (P : Kernel E E) (n : ℕ) : Kernel (Finset.Iic n → E) E :=
+  P.comap (fun x ↦ x ⟨n, by grind⟩) (by fun_prop)
 
 @[simp]
 lemma markovTransitionFamily_apply (P : Kernel E E) (n : ℕ) (x : Finset.Iic n → E) :
