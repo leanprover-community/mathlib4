@@ -361,3 +361,14 @@ initialize
   }
 
 end Mathlib.Meta.SetNotationForOrder
+
+/-!
+### Chains
+
+`a ⊆ b ⊆ c` means `a ⊆ b ∧ b ⊆ c`, and likewise for `⊂`, `⊇`, and `⊃`.
+-/
+
+register_chain_rel "⊆"
+register_chain_rel "⊂"
+register_chain_rel "⊇"
+register_chain_rel "⊃"
