@@ -51,7 +51,6 @@ ideal, cofinal, dense, countable, generic
 
 @[expose] public section
 
-
 open Function Set
 
 namespace Order
@@ -104,6 +103,10 @@ theorem toLowerSet_injective : Injective (toLowerSet : Ideal P → LowerSet P) :
   cases s
   cases t
   congr
+
+@[simp]
+theorem toLowerSet_inj : s.toLowerSet = t.toLowerSet ↔ s = t :=
+  toLowerSet_injective.eq_iff
 
 instance : SetLike (Ideal P) P where
   coe s := s.carrier
@@ -206,6 +209,10 @@ instance : OrderTop (Ideal P) where
 @[simp]
 theorem top_toLowerSet : (⊤ : Ideal P).toLowerSet = ⊤ :=
   rfl
+
+@[simp]
+theorem toLowerSet_eq_top {s : Ideal P} : s.toLowerSet = ⊤ ↔ s = ⊤ :=
+  toLowerSet_injective.eq_iff' top_toLowerSet
 
 @[simp]
 theorem coe_top : ((⊤ : Ideal P) : Set P) = univ :=
