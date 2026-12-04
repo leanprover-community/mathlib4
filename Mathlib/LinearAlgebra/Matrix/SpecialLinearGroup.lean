@@ -548,8 +548,8 @@ lemma exists_SL2_col {a b : R} (hab : IsCoprime a b) (j : Fin 2) :
     ∃ g : SL(2, R), g 0 j = a ∧ g 1 j = b := by
   obtain ⟨u, v, h⟩ := hab
   refine match j with
-    | 0 => ⟨⟨!![a, -v; b, u], ?_⟩, by simp, by simp⟩
-    | 1 => ⟨⟨!![v, a; -u, b], ?_⟩, by simp, by simp⟩
+    | 0 => ⟨⟨!![a, -v; b, u], ?_⟩, rfl, rfl⟩
+    | 1 => ⟨⟨!![v, a; -u, b], ?_⟩, rfl, rfl⟩
   all_goals
     rw [Matrix.det_fin_two_of, ← h]
     ring
@@ -560,8 +560,8 @@ lemma exists_SL2_row {a b : R} (hab : IsCoprime a b) (i : Fin 2) :
     ∃ g : SL(2, R), g i 0 = a ∧ g i 1 = b := by
   obtain ⟨u, v, h⟩ := hab
   refine match i with
-    | 0 => ⟨⟨!![a, b; -v, u], ?_⟩, by simp, by simp⟩
-    | 1 => ⟨⟨!![v, -u; a, b], ?_⟩, by simp, by simp⟩
+    | 0 => ⟨⟨!![a, b; -v, u], ?_⟩, rfl, rfl⟩
+    | 1 => ⟨⟨!![v, -u; a, b], ?_⟩, rfl, rfl⟩
   all_goals
     rw [Matrix.det_fin_two_of, ← h]
     ring
@@ -943,9 +943,7 @@ def T : SL(2, ℤ) := .mk !![1, 1; 0, 1] (by simp [det_fin_two_of])
 theorem coe_S : ↑S = !![0, -1; 1, 0] :=
   rfl
 
-lemma S_inv : S⁻¹ = -S := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [coe_inv]
+lemma S_inv : S⁻¹ = -S := by decide
 
 @[simp]
 theorem coe_T : ↑T = (!![1, 1; 0, 1] : Matrix _ _ ℤ) :=
@@ -969,8 +967,8 @@ theorem T_pow_mul_apply_one (n : ℤ) (g : SL(2, ℤ)) : (T ^ n * g) 1 = g 1 := 
   simp [coe_T_zpow]
 
 @[simp]
-theorem T_mul_apply_one (g : SL(2, ℤ)) : (T * g) 1 = g 1 := by
-  simpa using T_pow_mul_apply_one 1 g
+theorem T_mul_apply_one (g : SL(2, ℤ)) : (T * g) 1 = g 1 :=
+  T_pow_mul_apply_one 1 _
 
 @[simp]
 theorem T_inv_mul_apply_one (g : SL(2, ℤ)) : (T⁻¹ * g) 1 = g 1 := by
@@ -978,10 +976,10 @@ theorem T_inv_mul_apply_one (g : SL(2, ℤ)) : (T⁻¹ * g) 1 = g 1 := by
 
 lemma S_mul_S_eq : S * S = -1 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp
+  fin_cases i <;> fin_cases j <;> rfl
 
 lemma T_S_rel : S • S • S • T • S • T • S = T⁻¹ := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp
+  fin_cases i <;> fin_cases j <;> rfl
 
 end ModularGroup

@@ -202,12 +202,12 @@ lemma reduce_mem_reps {m : ℤ} (hm : m ≠ 0) (A : Δ m) : reduce A ∈ reps m 
       simp only [smul_def, coe_T_zpow]
       suffices A.val 1 0 = 0 ∧ n * A.val 1 0 < A.val 0 0 ∧
           n * A.val 1 1 ≤ A.val 0 1 ∧ |A.val 0 1 + -(n * A.val 1 1)| < |A.val 1 1| by
-        simpa [reps]
+        simpa [reps, vecMul]
       simp_all only [mul_comm n, zero_mul, ← sub_eq_add_neg, ← h2,
         Fin.isValue, and_true]
     · suffices A.val 0 0 < 0 ∧ -A.val 0 1 / A.val 1 1 * A.val 1 1 ≤ -A.val 0 1 ∧
           |-A.val 0 1 + -(-A.val 0 1 / A.val 1 1 * A.val 1 1)| < |A.val 1 1| by
-        simpa [reps, reduce_of_not_pos h h1, smul_def, coe_T_zpow, h]
+        simpa [reps, reduce_of_not_pos h h1, smul_def, vecHead, vecTail, coe_T_zpow, vecMul, h]
       refine ⟨?_, Int.ediv_mul_le _ hd, ?_⟩
       · rw [Int.lt_iff_le_and_ne]
         exact ⟨not_lt.mp h1, A_a_ne_zero h hm⟩

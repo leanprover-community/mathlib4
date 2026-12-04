@@ -85,8 +85,11 @@ namespace Matrix
 
 variable {R : Type*}
 
-/-- Construct a matrix from an array in row-major ordering. -/
-def ofArray {m n : ℕ} (A : Array R) (hA : A.size = m * n) : Matrix (Fin m) (Fin n) R :=
+/-- Construct a matrix from an array in row-major ordering.
+
+This is exposed so that `rfl` and `decide` can compute the entries of `!![...]` literals, which
+are built using it. -/
+@[expose] def ofArray {m n : ℕ} (A : Array R) (hA : A.size = m * n) : Matrix (Fin m) (Fin n) R :=
   fun i j => A[Fin.mkDivMod i j]
 
 @[simp]

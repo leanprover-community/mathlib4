@@ -21,10 +21,12 @@ Parsers matching `!![…]` matrix literal expressions into their dimensions, ele
 and entry expressions, for tactics evaluating functions of a concrete matrix.
 
 The tactics using this parser compute with literals of the form `Matrix.of ![![…], …]`, built from
-`Matrix.vecCons` chains, since the kernel can check facts about their entries by reduction. The
-`!![…]` notation elaborates to an array-backed `Matrix.ofArray` term instead, whose entries do not
-reduce definitionally. `ofArrayLitsToVecCons?` rewrites such literals into the `vecCons` form, and
-`withVecConsLits` adapts a simproc to perform this rewrite first.
+`Matrix.vecCons` chains: their proofs are definitional hints relating such literals to the
+certificates they compute. The `!![…]` notation elaborates to an array-backed `Matrix.ofArray` term
+instead. Its entries reduce to the same values, but the two terms are only equal entrywise, not
+definitionally, so the hints do not apply to it directly. `ofArrayLitsToVecCons?` rewrites such
+literals into the `vecCons` form, and `withVecConsLits` adapts a simproc to perform this rewrite
+first.
 
 TODO: read the array-backed form directly, rather than converting it to the `vecCons` form.
 

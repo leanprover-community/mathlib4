@@ -261,17 +261,17 @@ theorem trace_fin_three (A : Matrix (Fin 3) (Fin 3) R) : trace A = A 0 0 + A 1 1
   rfl
 
 @[simp]
-theorem trace_fin_one_of (a : R) : trace !![a] = a := by
-  simp [trace_fin_one]
+theorem trace_fin_one_of (a : R) : trace !![a] = a :=
+  trace_fin_one _
 
 @[simp]
-theorem trace_fin_two_of (a b c d : R) : trace !![a, b; c, d] = a + d := by
-  simp [trace_fin_two]
+theorem trace_fin_two_of (a b c d : R) : trace !![a, b; c, d] = a + d :=
+  trace_fin_two _
 
 @[simp]
 theorem trace_fin_three_of (a b c d e f g h i : R) :
-    trace !![a, b, c; d, e, f; g, h, i] = a + e + i := by
-  simp [trace_fin_three]
+    trace !![a, b, c; d, e, f; g, h, i] = a + e + i :=
+  trace_fin_three _
 
 end Fin
 

@@ -478,7 +478,7 @@ private lemma cases_c_zero (hz : z ∈ 𝒟) (hg : g • z ∈ 𝒟) (hc : g 1 0
   have hgz : g = T ^ b := by
     ext i j
     rw [coe_T_zpow]
-    fin_cases i <;> fin_cases j <;> simp [ha, hc, hd, b]
+    fin_cases i <;> fin_cases j <;> tauto
   have hre : (g • z).re = b + z.re := by
     rw [hgz, ← coe_re, coe_T_zpow_smul_eq, add_re, coe_re, intCast_re, add_comm]
   have := (abs_sub_abs_le_abs_add ..).trans (hre ▸ hg.2)
@@ -521,7 +521,7 @@ private lemma cases_c_one_d_zero (hz : z ∈ 𝒟) (hg : g • z ∈ 𝒟) (hg' 
     ext i j
     simp only [coe_mul, coe_S, coe_T_zpow, Matrix.mul_fin_two, mul_zero, mul_one, zero_add,
       one_mul, add_zero, zero_mul]
-    fin_cases i <;> fin_cases j <;> simp [hb, hc, hd]
+    fin_cases i <;> fin_cases j <;> tauto
   rw [hg', mul_smul] at hg
   have hSre : re (S • z) = -z.re := by
     rw [modular_S_smul, ← coe_re, coe_mk, inv_re, normSq_eq_norm_sq, norm_neg, hz', one_pow,
@@ -555,7 +555,7 @@ private lemma case_c_one_d_one (hz : z ∈ 𝒟) (hg : g • z ∈ 𝒟) (hg' : 
     rw [coe_mul, coe_mul, coe_T_zpow, coe_S, coe_T, mul_fin_two, mul_fin_two]
     ring_nf
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [hc, hd]
+    fin_cases i <;> fin_cases j <;> [tauto; simp; tauto; tauto]
     grind [g.property, det_fin_two]
   rw [hgeq]
   obtain ⟨hnorm, hre⟩ : normSq z = 1 ∧ z.re = -1 / 2 := by
@@ -594,7 +594,8 @@ private lemma case_c_one_d_neg_one (hz : z ∈ 𝒟) (hg : g • z ∈ 𝒟) (hg
     rw [coe_mul, coe_mul, coe_T_zpow, coe_S, ← zpow_neg_one, coe_T_zpow, mul_fin_two, mul_fin_two]
     ring_nf
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [hc, hd, this]
+    fin_cases i <;> fin_cases j <;> [tauto; skip; tauto; tauto]
+    simp [this]
     ring_nf
   have hnorm : ‖(z : ℂ) - 1‖ ≤ 1 := by
     convert hg' using 2
@@ -656,25 +657,19 @@ private lemma serreTheorem_im_eq (hz : z ∈ 𝒟) (hg : g • z ∈ 𝒟) : (g 
     · rcases cases_c_one_d_zero hz hg hden hc hd with
         ⟨rfl, hnm⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
       · simp [normSq_eq_norm_sq, denom, hnm]
-      · rw [show T⁻¹ * S = .mk !![-1, -1; 1, 0] (by simp) from
-          Subtype.ext <| by simp [coe_S, mul_fin_two]]
+      · rw [show T⁻¹ * S = .mk !![-1, -1; 1, 0] (by simp) by decide]
         norm_num [ρ, denom, ← pow_two, div_pow]
-      · rw [show T * S = .mk !![1, -1; 1, 0] (by simp) from
-          Subtype.ext <| by simp [coe_S, mul_fin_two]]
+      · rw [show T * S = .mk !![1, -1; 1, 0] (by simp) by decide]
         norm_num [ρ, denom, normSq, ← pow_two, div_pow]
     · rcases case_c_one_d_one hz hg hden hc hd with ⟨(rfl | rfl), rfl⟩
-      · rw [show S * T = .mk !![0, -1; 1, 1] (by simp) from
-          Subtype.ext <| by simp [coe_S, mul_fin_two]]
+      · rw [show S * T = .mk !![0, -1; 1, 1] (by simp) by decide]
         norm_num [ρ, denom, normSq, ← pow_two, div_pow]
-      · rw [show T * S * T = .mk !![1, 0; 1, 1] (by simp) from
-          Subtype.ext <| by simp [coe_S, mul_fin_two]]
+      · rw [show T * S * T = .mk !![1, 0; 1, 1] (by simp) by decide]
         norm_num [ρ, denom, normSq, ← pow_two, div_pow]
     · rcases case_c_one_d_neg_one hz hg hden hc hd with ⟨(rfl | rfl), rfl⟩
-      · rw [show S * T⁻¹ = .mk !![0, -1; 1, -1] (by simp) from
-          Subtype.ext <| by simp [coe_S, mul_fin_two]]
+      · rw [show S * T⁻¹ = .mk !![0, -1; 1, -1] (by simp) by decide]
         norm_num [ρ, denom, normSq, ← pow_two, div_pow]
-      · rw [show T⁻¹ * S * T⁻¹ = .mk !![-1, 0; 1, -1] (by simp) from
-          Subtype.ext <| by simp [coe_S, mul_fin_two]]
+      · rw [show T⁻¹ * S * T⁻¹ = .mk !![-1, 0; 1, -1] (by simp) by decide]
         norm_num [ρ, denom, normSq, ← pow_two, div_pow]
 
 /-- Classify the `z` and `g` with `z ∈ 𝒟` and `g • z ∈ 𝒟`. -/

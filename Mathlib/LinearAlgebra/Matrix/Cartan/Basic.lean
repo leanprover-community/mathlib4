@@ -74,7 +74,7 @@ lemma E_six_eq :
              -1,  0,  2, -1,  0,  0;
               0, -1, -1,  2, -1,  0;
               0,  0,  0, -1,  2, -1;
-              0,  0,  0,  0, -1,  2] := by rw [Matrix.ofArray_eq_of_getD]; decide
+              0,  0,  0,  0, -1,  2] := by decide
 
 /-- Deprecated alias for `E 6`. -/
 @[deprecated "Use `E 6` instead" (since := "2026-07-29")]
@@ -88,7 +88,7 @@ lemma E_seven_eq :
               0, -1, -1,  2, -1,  0,  0;
               0,  0,  0, -1,  2, -1,  0;
               0,  0,  0,  0, -1,  2, -1;
-              0,  0,  0,  0,  0, -1,  2] := by rw [Matrix.ofArray_eq_of_getD]; decide
+              0,  0,  0,  0,  0, -1,  2] := by decide
 
 /-- Deprecated alias for `E 7`. -/
 @[deprecated "Use `E 7` instead" (since := "2026-07-29")]
@@ -103,7 +103,7 @@ lemma E_eight_eq :
               0,  0,  0, -1,  2, -1,  0,  0;
               0,  0,  0,  0, -1,  2, -1,  0;
               0,  0,  0,  0,  0, -1,  2, -1;
-              0,  0,  0,  0,  0,  0, -1,  2] := by rw [Matrix.ofArray_eq_of_getD]; decide
+              0,  0,  0,  0,  0,  0, -1,  2] := by decide
 
 /-- Deprecated alias for `E 8`. -/
 @[deprecated "Use `E 8` instead" (since := "2026-07-29")]
@@ -232,14 +232,14 @@ theorem D_submatrix_swap_zero_one [n.AtLeastTwo] :
 
 /-! ### Small cases -/
 
-theorem A_one : A 1 = !![2] := by rw [Matrix.ofArray_eq_of_getD]; decide
+theorem A_one : A 1 = !![2] := by decide
 
 theorem A_two : A 2 = !![ 2, -1;
-                         -1,  2] := by rw [Matrix.ofArray_eq_of_getD]; decide
+                         -1,  2] := by decide
 
 theorem A_three : A 3 = !![ 2, -1,  0;
                            -1,  2, -1;
-                            0, -1,  2] := by rw [Matrix.ofArray_eq_of_getD]; decide
+                            0, -1,  2] := by decide
 
 theorem B_one : B 1 = A 1 := by decide
 
@@ -248,24 +248,24 @@ theorem C_one : C 1 = A 1 := by decide
 theorem D_one : D 1 = A 1 := by decide
 
 theorem D_two : D 2 = !![2, 0;
-                         0, 2] := by rw [Matrix.ofArray_eq_of_getD]; decide
+                         0, 2] := by decide
 
 theorem B_two : B 2 = !![ 2, -2;
-                         -1,  2] := by rw [Matrix.ofArray_eq_of_getD]; decide
+                         -1,  2] := by decide
 
 theorem C_two : C 2 = !![ 2, -1;
-                         -2,  2] := by rw [Matrix.ofArray_eq_of_getD]; decide
+                         -2,  2] := by decide
 
 theorem D_three : D 3 = !![ 2,  0, -1;
                             0,  2, -1;
-                           -1, -1,  2] := by rw [Matrix.ofArray_eq_of_getD]; decide
+                           -1, -1,  2] := by decide
 
 theorem D_three' : (D 3).reindex c[1, 2] c[1, 2] = A 3 := by decide
 
 theorem D_four : D 4 = !![ 2,  0, -1,  0;
                            0,  2, -1,  0;
                           -1, -1,  2, -1;
-                           0,  0, -1,  2] := by rw [Matrix.ofArray_eq_of_getD]; decide
+                           0,  0, -1,  2] := by decide
 
 /-! ### Exceptional matrix diagonal entries -/
 
@@ -281,9 +281,9 @@ theorem E₇_diag (i : Fin 7) : E 7 i i = 2 := E_diag 7 i
 @[deprecated "Use `E_diag` instead" (since := "2026-08-11")]
 theorem E₈_diag (i : Fin 8) : E 8 i i = 2 := E_diag 8 i
 
-@[simp] theorem F₄_diag (i : Fin 4) : F₄ i i = 2 := by fin_cases i <;> simp [F₄]
+@[simp] theorem F₄_diag (i : Fin 4) : F₄ i i = 2 := by fin_cases i <;> decide
 
-@[simp] theorem G₂_diag (i : Fin 2) : G₂ i i = 2 := by fin_cases i <;> simp [G₂]
+@[simp] theorem G₂_diag (i : Fin 2) : G₂ i i = 2 := by fin_cases i <;> decide
 
 /-! ### Exceptional matrix off-diagonal entries -/
 
@@ -338,13 +338,9 @@ theorem E₈_isSymm : (E 8).IsSymm := E_isSymm 8
 
 /-! ### Exceptional matrix determinants -/
 
-theorem G₂_det : G₂.det = 1 := by
-  rw [G₂, Matrix.ofArray_eq_of_getD]
-  decide
+theorem G₂_det : G₂.det = 1 := by decide
 
-theorem F₄_det : F₄.det = 1 := by
-  rw [F₄, Matrix.ofArray_eq_of_getD]
-  decide
+theorem F₄_det : F₄.det = 1 := by decide
 
 /-- Append a new node to the end of a path-like Dynkin diagram: `M` occupies the top-left block
 and the new node (index `Fin.last`) is joined to the previous final node by a `-1` edge. -/
@@ -417,7 +413,7 @@ theorem E_det {n : ℕ} (hn : 3 ≤ n) : (E n).det = 9 - n := by
           0,  2,  0, -1,  0;
          -1,  0,  2, -1,  0;
           0, -1, -1,  2, -1;
-          0,  0,  0, -1,  2] := by rw [Matrix.ofArray_eq_of_getD]; decide
+          0,  0,  0, -1,  2] := by decide
     simp [this, norm_det]
   | more n hn hn1 => rw [det_E_add_two (n + 4) (by lia)]; grind
 
@@ -484,13 +480,9 @@ theorem isSimplyLaced_E₈ : IsSimplyLaced (E 8) := isSimplyLaced_E 8
 /-! The Cartan matrices F₄ and G₂ are not simply laced because they contain
 off-diagonal entries that are neither 0 nor -1. -/
 
-theorem not_isSimplyLaced_F₄ : ¬ IsSimplyLaced F₄ := by
-  rw [F₄, Matrix.ofArray_eq_of_getD]
-  decide
+theorem not_isSimplyLaced_F₄ : ¬ IsSimplyLaced F₄ := by decide
 
-theorem not_isSimplyLaced_G₂ : ¬ IsSimplyLaced G₂ := by
-  rw [G₂, Matrix.ofArray_eq_of_getD]
-  decide
+theorem not_isSimplyLaced_G₂ : ¬ IsSimplyLaced G₂ := by decide
 
 theorem isIndecomposable_E_six : (E 6).IsIndecomposable := by
   simp only [E_six_eq, reduceIsIndecomposable]

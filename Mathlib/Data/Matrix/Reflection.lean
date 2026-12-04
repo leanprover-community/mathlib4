@@ -20,7 +20,9 @@ defining `Matrix.etaExpand A` to be equal to the RHS definitionally, and then pr
 `A = eta_expand A`.
 
 Note that the `!![a, b; c, d]` notation elaborates to an array-backed `Matrix.ofArray` term rather
-than to nested `vecCons` chains, so these definitions do not unfold definitionally on it.
+than to nested `vecCons` chains. Such a term is not definitionally equal to the corresponding
+`Matrix.of ![![a, b], ![c, d]]`, so the lemmas in this file cannot prove equations whose right-hand
+side is a `!![...]` literal.
 
 The definitions in this file should normally not be used directly; the intent is for the
 corresponding `*_eq` lemmas to be used in a place where they are definitionally unfolded.

@@ -27,7 +27,8 @@ theorem Algebra.leftMulMatrix_complex (z : ℂ) :
 
 theorem Algebra.trace_complex_apply (z : ℂ) : Algebra.trace ℝ ℂ z = 2 * z.re := by
   rw [Algebra.trace_eq_matrix_trace Complex.basisOneI, Algebra.leftMulMatrix_complex,
-    Matrix.trace_fin_two_of, two_mul]
+    Matrix.trace_fin_two]
+  exact (two_mul _).symm
 
 theorem Algebra.norm_complex_apply (z : ℂ) : Algebra.norm ℝ z = Complex.normSq z := by
   rw [Algebra.norm_eq_matrix_det Complex.basisOneI, Algebra.leftMulMatrix_complex,
