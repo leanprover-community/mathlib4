@@ -19,14 +19,14 @@ kernel by the formula:
 It has several uses in the study of Markov chains and Markov kernels, for example:
 
 * When `Kernel E E` is embedded into a space of linear operators on functions `E → α`, via
-`κ f x := ∫ y, f y ∂ κ x` the resolvent of `κ` is mapped to the resolvent in the
-operator theoretic sense (up to a change of parameter and rescaling).
+  `κ f x := ∫ y, f y ∂ κ x` the resolvent of `κ` is mapped to the resolvent in the
+  operator theoretic sense (up to a change of parameter and rescaling).
 
 * For `0 < q < 1`, `(1 - q) • κ.resolvent q` is the transition kernel of a Markov chain with
-transition kernel `κ` if instead its steps were sampled at a geometrically distributed time.
+  transition kernel `κ` if instead its steps were sampled at a geometrically distributed time.
 
 * When `q = 1` and `A : Set E`, `κ.resolvent q x A` is the expected occupation time of `A`
-for a Markov chain starting at `x` with transition kernel `κ`.
+  for a Markov chain starting at `x` with transition kernel `κ`.
 
 * For `q ≠ 0`, `κ` is `φ`-irreducible iff `φ ≪ κ.resolvent q x` for every `x`.
 
