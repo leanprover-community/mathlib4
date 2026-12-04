@@ -294,15 +294,33 @@ theorem IsSelfAdjoint.norm_pow_two_pow {x : E} (hx : IsSelfAdjoint x) (n : ℕ) 
 
 end SelfAdjoint
 
-theorem IsStarProjection.norm_le [NonUnitalNormedRing E] [StarRing E] [CStarRing E]
-    (e : E) (he : IsStarProjection e) : ‖e‖ ≤ 1 := by
-  suffices ‖e‖ * (‖e‖ - 1) = 0 by grind [sub_eq_zero]
+section StarProjectionIsometry
+variable [NonUnitalNormedRing E] [StarRing E] [CStarRing E] {e : E}
+
+lemma IsStarProjection.eq_zero_or_norm_eq_one (he : IsStarProjection e) :
+    e = 0 ∨ ‖e‖ = 1 := by
+  suffices ‖e‖ * (‖e‖ - 1) = 0 by grind [sub_eq_zero, norm_eq_zero]
   simp [mul_sub, ← CStarRing.norm_star_mul_self, he.isSelfAdjoint.star_eq, he.isIdempotentElem.eq]
 
-lemma IsStarPartialIsometry.norm_le [NonUnitalNormedRing E] [StarRing E] [CStarRing E] {x : E}
-    (hx : IsStarPartialIsometry x) : ‖x‖ ≤ 1 := by
-  rw [← sq_le_one_iff₀ (norm_nonneg x), sq, ← CStarRing.norm_star_mul_self]
-  exact hx.isStarProjection_star_mul_self.norm_le
+lemma IsStarProjection.norm_le (he : IsStarProjection e) : ‖e‖ ≤ 1 := by
+  grind [he.eq_zero_or_norm_eq_one, norm_eq_zero]
+
+lemma IsStarProjection.norm_eq_one_iff (he : IsStarProjection e) : ‖e‖ = 1 ↔ e ≠ 0 := by
+  grind [he.eq_zero_or_norm_eq_one, norm_eq_zero]
+
+lemma IsStarPartialIsometry.eq_zero_or_norm_eq_one (he : IsStarPartialIsometry e) :
+    e = 0 ∨ ‖e‖ = 1 := by
+  rw [← norm_eq_zero, ← sq_eq_sq₀ (norm_nonneg e) le_rfl, ← sq_eq_sq₀ (norm_nonneg e) zero_le_one,
+    sq, ← CStarRing.norm_star_mul_self, zero_pow two_ne_zero, one_pow, norm_eq_zero]
+  exact he.isStarProjection_star_mul_self.eq_zero_or_norm_eq_one
+
+lemma IsStarPartialIsometry.norm_le (hx : IsStarPartialIsometry e) : ‖e‖ ≤ 1 := by
+  grind [IsStarPartialIsometry.eq_zero_or_norm_eq_one, norm_eq_zero]
+
+lemma IsStarPartialIsometry.norm_eq_one_iff (he : IsStarPartialIsometry e) : ‖e‖ = 1 ↔ e ≠ 0 := by
+  grind [he.eq_zero_or_norm_eq_one, norm_eq_zero]
+
+end StarProjectionIsometry
 
 section starₗᵢ
 
