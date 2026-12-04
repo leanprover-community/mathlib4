@@ -192,6 +192,16 @@ local notation3 "#" n => Fin.mk n (by decide)
 -- Since proofs are not matched, this also applies to proofs not produced by the tactic block.
 /-- info: fun h ↦ #1 : 1 < 5 → Fin 5 -/
 #guard_msgs in #check fun h : 1 < 5 => (Fin.mk 1 h : Fin 5)
+
+-- In particular, this does not round-trip, since `decide` cannot prove `n < 5`.
+/-- info: fun n h ↦ #n : (n : ℕ) → n < 5 → Fin 5 -/
+#guard_msgs in #check fun (n : ℕ) (h : n < 5) => (Fin.mk n h : Fin 5)
+
+-- Setting `pp.proofs` turns this off, so that proofs are not hidden by the notation.
+/-- info: fun n h ↦ ⟨n, h⟩ : (n : ℕ) → n < 5 → Fin 5 -/
+#guard_msgs in
+set_option pp.proofs true in
+#check fun (n : ℕ) (h : n < 5) => (Fin.mk n h : Fin 5)
 end
 
 section

@@ -193,6 +193,13 @@ def natLitMatcher (n : Nat) : Matcher := fun s => do
   guard <| (← getExpr).rawNatLit? == n
   return s
 
+/-- Matcher for a proof, which is not inspected at all since proofs are irrelevant.
+Since the proof is then not displayed, this fails when `pp.proofs` is set, similarly to how
+proofs are not elided as `⋯` in that case. -/
+def matchProof : Matcher := fun s => do
+  guard !(← getPPOption getPPProofs)
+  return s
+
 /-- Matches applications. -/
 def matchApp (matchFun matchArg : Matcher) : Matcher := fun s => do
   guard (← getExpr).isApp
@@ -324,7 +331,7 @@ partial def exprToMatcher (boundFVars : Std.HashMap FVarId Name)
           matcher ← ``(matchApp $matcher pure)
         else if ← isProof arg then
           -- By proof irrelevance, there is no need to match proofs.
-          matcher ← ``(matchApp $matcher pure)
+          matcher ← ``(matchApp $matcher matchProof)
         else
           let (_, matchArg) ← exprToMatcher boundFVars localFVars arg
           matcher ← ``(matchApp $matcher $matchArg)
