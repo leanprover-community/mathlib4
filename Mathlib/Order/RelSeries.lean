@@ -1067,12 +1067,6 @@ lemma ofOrderEmbedding_apply_last :
   convert (RelSeries.apply_last _).symm
   simp [ofOrderEmbedding_apply_apply, Finset.max'_eq_iff, ← OrderIso.symm_apply_le, Fin.le_last]
 
-instance (priority := low) {α} [LinearOrder α] [Infinite α] : InfiniteDimensionalOrder α where
-  exists_relSeries_with_length n := by
-    have ⟨emb⟩ := nonempty_orderEmbedding_of_finite_infinite (Fin (n + 1)) α
-    use LTSeries.ofOrderEmbedding emb
-    simp [LTSeries.ofOrderEmbedding_apply_length]
-
 end LinearOrder
 
 section Fintype
