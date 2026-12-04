@@ -180,16 +180,7 @@ lemma CotangentSpace.fst_compEquiv :
   intro i
   apply Q.cotangentSpaceBasis.repr.injective
   ext j
-  simp only [compEquiv, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
-    ofComp_val, LinearEquiv.trans_apply, Basis.repr_self, LinearMap.fst_apply,
-    repr_CotangentSpaceMap]
-  obtain (i | i) := i <;>
-    simp only [Basis.repr_symm_apply, Finsupp.linearCombination_single, Basis.prod_apply,
-      LinearMap.coe_inl, LinearMap.coe_inr, Sum.elim_inl, Function.comp_apply, one_smul,
-      Basis.repr_self, Finsupp.single_apply, pderiv_X, Pi.single_apply,
-      Sum.elim_inr, Function.comp_apply, Basis.baseChange_apply, one_smul,
-      MonoidWithZeroHom.map_ite_one_zero, map_zero, Finsupp.coe_zero, Pi.zero_apply, derivation_C,
-      eq_comm]
+  obtain i | i := i <;> simp [compEquiv, Finsupp.single_apply, Pi.single_apply, eq_comm]
 
 lemma CotangentSpace.fst_compEquiv_apply (x) :
     (compEquiv Q P x).1 = Extension.CotangentSpace.map (Q.ofComp P).toExtensionHom x :=
