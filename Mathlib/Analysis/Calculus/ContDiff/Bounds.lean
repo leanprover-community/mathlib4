@@ -174,20 +174,20 @@ theorem ContinuousLinearMap.norm_iteratedFDerivWithin_le_of_bilinear (B : E →L
   have Nfu : ∀ i, ‖iteratedFDerivWithin 𝕜 i fu su xu‖ = ‖iteratedFDerivWithin 𝕜 i f s x‖ := by
     intro i
     rw [LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_left _ _ (hsu.uniqueDiffNear hxu)]
-    rw [LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_right _ _ hs, xu_x]
-    rwa [← xu_x] at hx
+    rw [LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_right _ _
+      (hs.uniqueDiffNear (by rwa [xu_x])), xu_x]
   have Ngu : ∀ i, ‖iteratedFDerivWithin 𝕜 i gu su xu‖ = ‖iteratedFDerivWithin 𝕜 i g s x‖ := by
     intro i
     rw [LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_left _ _ (hsu.uniqueDiffNear hxu)]
-    rw [LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_right _ _ hs, xu_x]
-    rwa [← xu_x] at hx
+    rw [LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_right _ _
+      (hs.uniqueDiffNear (by rwa [xu_x])), xu_x]
   have NBu :
     ‖iteratedFDerivWithin 𝕜 n (fun y => Bu (fu y) (gu y)) su xu‖ =
       ‖iteratedFDerivWithin 𝕜 n (fun y => B (f y) (g y)) s x‖ := by
     rw [Bu_eq]
     rw [LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_left _ _ (hsu.uniqueDiffNear hxu)]
-    rw [LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_right _ _ hs, xu_x]
-    rwa [← xu_x] at hx
+    rw [LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_right _ _
+      (hs.uniqueDiffNear (by rwa [xu_x])), xu_x]
   -- state the bound for the lifted objects, and deduce the original bound from it.
   have : ‖iteratedFDerivWithin 𝕜 n (fun y => Bu (fu y) (gu y)) su xu‖ ≤
       ‖Bu‖ * ∑ i ∈ Finset.range (n + 1), (n.choose i : ℝ) * ‖iteratedFDerivWithin 𝕜 i fu su xu‖ *
@@ -475,9 +475,8 @@ theorem norm_iteratedFDerivWithin_comp_le {g : F → G} {f : E → F} {n : ℕ} 
   have Ngu : ∀ i,
       ‖iteratedFDerivWithin 𝕜 i gu tu (fu x)‖ = ‖iteratedFDerivWithin 𝕜 i g t (f x)‖ := fun i ↦ by
     rw [LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_left _ _ (htu.uniqueDiffNear (hstu hx))]
-    rw [LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_right _ _ ht, Ffu]
-    rw [Ffu]
-    exact hst hx
+    rw [LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_right _ _
+      (ht.uniqueDiffNear (by rw [Ffu]; exact hst hx)), Ffu]
   simp_rw [← Ngu] at hC
   have Nfgu :
       ‖iteratedFDerivWithin 𝕜 n (g ∘ f) s x‖ = ‖iteratedFDerivWithin 𝕜 n (gu ∘ fu) s x‖ := by

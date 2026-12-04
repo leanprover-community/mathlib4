@@ -429,7 +429,7 @@ theorem ContinuousLinearMap.iteratedFDerivWithin_comp_right {f : E → F} (g : G
 /-- The iterated derivative within a set of the composition with a linear equiv on the right is
 obtained by composing the iterated derivative with the linear equiv. -/
 theorem ContinuousLinearEquiv.iteratedFDerivWithin_comp_right (g : G ≃L[𝕜] E) (f : E → F)
-    (hs : UniqueDiffOn 𝕜 s) {x : G} (hx : g x ∈ s) (i : ℕ) :
+    {x : G} (hs : UniqueDiffNear 𝕜 s (g x)) (i : ℕ) :
     iteratedFDerivWithin 𝕜 i (f ∘ g) (g ⁻¹' s) x =
       (iteratedFDerivWithin 𝕜 i f s (g x)).compContinuousLinearMap fun _ => g := by
   induction i generalizing x with ext1 m
@@ -439,16 +439,19 @@ theorem ContinuousLinearEquiv.iteratedFDerivWithin_comp_right (g : G ≃L[𝕜] 
   | succ i IH =>
     simp only [ContinuousMultilinearMap.compContinuousLinearMap_apply,
       ContinuousLinearEquiv.coe_coe, iteratedFDerivWithin_succ_apply_left]
+    have hs' : UniqueDiffNear 𝕜 (g ⁻¹' s) x := g.uniqueDiffNear_preimage_iff.2 hs
     have : fderivWithin 𝕜 (iteratedFDerivWithin 𝕜 i (f ∘ g) (g ⁻¹' s)) (g ⁻¹' s) x =
         fderivWithin 𝕜
           (ContinuousLinearEquiv.continuousMultilinearMapCongrLeft _ (fun _x : Fin i => g) ∘
-            (iteratedFDerivWithin 𝕜 i f s ∘ g)) (g ⁻¹' s) x :=
-      fderivWithin_congr' (@IH) hx
-    rw [this, ContinuousLinearEquiv.comp_fderivWithin _ (g.uniqueDiffOn_preimage_iff.2 hs x hx)]
+            (iteratedFDerivWithin 𝕜 i f s ∘ g)) (g ⁻¹' s) x := by
+      refine Filter.EventuallyEq.fderivWithin_eq ?_ (IH hs)
+      filter_upwards [hs'.eventually] with y hy
+      exact IH (g.uniqueDiffNear_preimage_iff.1 hy)
+    rw [this, ContinuousLinearEquiv.comp_fderivWithin _ hs'.uniqueDiffWithinAt]
     simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
       ContinuousLinearEquiv.continuousMultilinearMapCongrLeft_apply,
       ContinuousMultilinearMap.compContinuousLinearMap_apply]
-    rw [ContinuousLinearEquiv.comp_right_fderivWithin _ (g.uniqueDiffOn_preimage_iff.2 hs x hx),
+    rw [ContinuousLinearEquiv.comp_right_fderivWithin _ hs'.uniqueDiffWithinAt,
       ContinuousLinearMap.comp_apply, coe_coe, tail_def, tail_def]
 
 /-- The iterated derivative of the composition with a linear map on the right is
@@ -464,11 +467,11 @@ theorem ContinuousLinearMap.iteratedFDeriv_comp_right (g : G →L[𝕜] E) {f : 
 /-- Composition with a linear isometry on the right preserves the norm of the iterated derivative
 within a set. -/
 theorem LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_right (g : G ≃ₗᵢ[𝕜] E) (f : E → F)
-    (hs : UniqueDiffOn 𝕜 s) {x : G} (hx : g x ∈ s) (i : ℕ) :
+    {x : G} (hs : UniqueDiffNear 𝕜 s (g x)) (i : ℕ) :
     ‖iteratedFDerivWithin 𝕜 i (f ∘ g) (g ⁻¹' s) x‖ = ‖iteratedFDerivWithin 𝕜 i f s (g x)‖ := by
   have : iteratedFDerivWithin 𝕜 i (f ∘ g) (g ⁻¹' s) x =
       (iteratedFDerivWithin 𝕜 i f s (g x)).compContinuousLinearMap fun _ => g :=
-    g.toContinuousLinearEquiv.iteratedFDerivWithin_comp_right f hs hx i
+    g.toContinuousLinearEquiv.iteratedFDerivWithin_comp_right f hs i
   rw [this, ContinuousMultilinearMap.norm_compContinuous_linearIsometryEquiv]
 
 /-- Composition with a linear isometry on the right preserves the norm of the iterated derivative
@@ -476,7 +479,7 @@ within a set. -/
 theorem LinearIsometryEquiv.norm_iteratedFDeriv_comp_right (g : G ≃ₗᵢ[𝕜] E) (f : E → F) (x : G)
     (i : ℕ) : ‖iteratedFDeriv 𝕜 i (f ∘ g) x‖ = ‖iteratedFDeriv 𝕜 i f (g x)‖ := by
   simp only [← iteratedFDerivWithin_univ]
-  apply g.norm_iteratedFDerivWithin_comp_right f uniqueDiffOn_univ (mem_univ (g x)) i
+  apply g.norm_iteratedFDerivWithin_comp_right f .univ i
 
 /-- Composition by continuous linear equivs on the right respects higher differentiability at a
 point in a domain. -/

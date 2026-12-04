@@ -130,7 +130,8 @@ protected theorem ContMDiffWithinAt.mfderivWithin {x₀ : N} {f : N → M → M'
       · ext y; simp; tauto
       · simp
     · exact hg'.2
-    · exact UniqueMDiffOn.uniqueDiffOn_target_inter h'u (g x₀)
+    · refine (UniqueMDiffOn.uniqueDiffOn_target_inter h'u (g x₀)).uniqueDiffNear ?_
+      simp [hu hx₀]
   -- reformulate the previous point as `C^n` in the manifold sense (but still for a map between
   -- vector spaces)
   have : CMDiffAt[t'] m

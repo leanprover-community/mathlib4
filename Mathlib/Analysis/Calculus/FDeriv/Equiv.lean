@@ -6,6 +6,7 @@ Authors: Jeremy Avigad, Sébastien Gouëzel, Yury Kudryashov
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Linear
+public import Mathlib.Analysis.Calculus.UniqueDiffNear
 
 import Mathlib.Analysis.Calculus.FDeriv.Add
 
@@ -448,6 +449,39 @@ theorem ContinuousLinearEquiv.uniqueDiffOn_image_iff (e : E ≃L[𝕜] F) :
 theorem ContinuousLinearEquiv.uniqueDiffOn_preimage_iff (e : F ≃L[𝕜] E) :
     UniqueDiffOn 𝕜 (e ⁻¹' s) ↔ UniqueDiffOn 𝕜 s := by
   rw [← e.image_symm_eq_preimage, e.symm.uniqueDiffOn_image_iff]
+
+theorem ContinuousLinearEquiv.uniqueDiffWithinAt_image (e : E ≃L[𝕜] F)
+    (h : UniqueDiffWithinAt 𝕜 s x) : UniqueDiffWithinAt 𝕜 (e '' s) (e x) :=
+  e.hasFDerivWithinAt.uniqueDiffWithinAt_of_continuousLinearEquiv e h
+
+@[simp]
+theorem ContinuousLinearEquiv.uniqueDiffWithinAt_preimage_iff (e : F ≃L[𝕜] E) {y : F} :
+    UniqueDiffWithinAt 𝕜 (e ⁻¹' s) y ↔ UniqueDiffWithinAt 𝕜 s (e y) := by
+  refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
+  · simpa [e.surjective.image_preimage] using e.uniqueDiffWithinAt_image h
+  · simpa [e.image_symm_eq_preimage] using e.symm.uniqueDiffWithinAt_image h
+
+@[simp]
+theorem ContinuousLinearEquiv.uniqueDiffWithinAt_image_iff (e : E ≃L[𝕜] F) :
+    UniqueDiffWithinAt 𝕜 (e '' s) (e x) ↔ UniqueDiffWithinAt 𝕜 s x := by
+  rw [← e.symm_symm, ContinuousLinearEquiv.image_symm_eq_preimage,
+    uniqueDiffWithinAt_preimage_iff]
+  simp
+
+@[simp]
+theorem ContinuousLinearEquiv.uniqueDiffNear_preimage_iff (e : F ≃L[𝕜] E) {y : F} :
+    UniqueDiffNear 𝕜 (e ⁻¹' s) y ↔ UniqueDiffNear 𝕜 s (e y) := by
+  simp only [uniqueDiffNear_iff_eventually_insert, uniqueDiffWithinAt_preimage_iff]
+  have := e.toHomeomorph.isEmbedding.map_nhdsWithin_eq (insert y (e ⁻¹' s)) y
+  simp only [ContinuousLinearEquiv.coe_toHomeomorph] at this
+  rw [← Filter.eventually_map (m := e) (P := fun z ↦ UniqueDiffWithinAt 𝕜 s z), this]
+  simp [image_insert_eq, e.surjective.image_preimage]
+
+@[simp]
+theorem ContinuousLinearEquiv.uniqueDiffNear_image_iff (e : E ≃L[𝕜] F) :
+    UniqueDiffNear 𝕜 (e '' s) (e x) ↔ UniqueDiffNear 𝕜 s x := by
+  rw [← e.symm_symm, ContinuousLinearEquiv.image_symm_eq_preimage, uniqueDiffNear_preimage_iff]
+  simp
 
 protected theorem UniqueDiffWithinAt.smul (h : UniqueDiffWithinAt 𝕜 s x)
     {G : Type*} [GroupWithZero G] [DistribMulAction G E] [ContinuousConstSMul G E]
