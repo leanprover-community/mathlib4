@@ -6,7 +6,7 @@ open Lake DSL
 ## Mathlib dependencies on upstream projects
 -/
 
-require "leanprover-community" / "batteries" from git "https://github.com/felixpernegger/batteries" @ "054c08963a01b677230df5166a1c404f6e794127"
+require "leanprover-community" / "batteries" from git "https://github.com/felixpernegger/batteries" @ "d9e2139ad696945ccacde29c7d9e68227b082029"
 require "leanprover-community" / "Qq" @ git "master"
 
 require "leanprover-community" / "aesop" @ git "master"
@@ -82,8 +82,8 @@ lean_lib Mathlib where
   -- Enforce Mathlib's default linters and style options.
   leanOptions := mathlibLeanOptions
 
--- NB. When adding further libraries, check if they should be excluded from `getLeanLibs` in
--- `scripts/mk_all.lean`.
+-- NB. When adding further libraries, check if they should be excluded from Mathlib's `mk_all`
+-- config in `scripts/mk_all.lean`.
 lean_lib Cache where
   globs := #[`Cache.+]
   -- The `Cache` modules do not use the module system, but they import each other and thus
@@ -152,8 +152,6 @@ lean_exe «check-yaml» where
 
 /-- `lake exe mk_all` constructs the files containing all imports for a project. -/
 lean_exe mk_all where
-  -- TODO: modulise this script, so remove the need for this option
-  allowNonModules := true
   srcDir := "scripts"
   supportInterpreter := true
 

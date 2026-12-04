@@ -5,9 +5,10 @@ Authors: Kim Morrison, Justus Springer
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.ConcreteCategory.Filtered
 public import Mathlib.Topology.Category.TopCat.OpenNhds
 public import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
+
+import Mathlib.CategoryTheory.Limits.ConcreteCategory.Filtered
 
 /-!
 # Stalks
@@ -429,8 +430,6 @@ theorem exists_germ_eq (F : X.Presheaf C) {x : X} (t : ToType (stalk.{v, u} F x)
   obtain ⟨V, m⟩ := U
   intro s e
   exact ⟨V, m, s, e⟩
-
-@[deprecated (since := "2026-05-16")] alias germ_exist := exists_germ_eq
 
 /-- A version of `exists_germ_eq` that provides a section
 over a subset of a given open neighborhood. -/
