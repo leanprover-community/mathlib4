@@ -210,7 +210,7 @@ noncomputable def basisKaehlerOfIsCompl {κ : Type*} {f : κ → ι}
     ext i j
     simp only [Function.comp_apply, Basis.repr_self, Finsupp.linearEquivFunOnFinite_apply,
       Pi.basisFun_apply]
-    simp [Finsupp.single_eq_pi_single]
+    simp [Finsupp.coe_single]
   · exact hcompl.codisjoint
 
 @[simp]
@@ -332,10 +332,6 @@ instance IsStandardSmoothOfRelativeDimension.subsingleton_kaehlerDifferential
   have : IsStandardSmooth R S := IsStandardSmoothOfRelativeDimension.isStandardSmooth 0
   exact Module.subsingleton_of_rank_zero
     (IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential 0)
-
-@[deprecated (since := "2026-05-22")]
-alias IsStandardSmoothOfRelationDimension.subsingleton_kaehlerDifferential :=
-  IsStandardSmoothOfRelativeDimension.subsingleton_kaehlerDifferential
 
 end
 
