@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2018 Chris Hughes. All rights reserved.
+Copyright (c) 2018 Chris Hughes (c) 2026 Kry10. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Chris Hughes, Aaron Anderson, Yakov Pechersky
+Authors: Chris Hughes, Aaron Anderson, Yakov Pechersky, Wrenna Robson
 -/
 module
 
