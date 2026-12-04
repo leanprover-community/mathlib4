@@ -152,24 +152,21 @@ theorem halfOpenParallelepiped_of_isEmpty [IsEmpty ι] (v : ι → E) :
     halfOpenParallelepiped K v = {0} := by
   simp [halfOpenParallelepiped, univ_eq_empty_iff.mpr]
 
-theorem sum_smul_mem_halfOpenParallelepiped (v : ι → E) {t : ι → K}
-    (ht : ∀ i, t i ∈ Ico (0 : K) 1) : ∑ i, t i • v i ∈ halfOpenParallelepiped K v :=
-  (mem_halfOpenParallelepiped_iff v _).mpr ⟨t, ht, rfl⟩
-
 /-- For linearly independent `v`, a linear combination of `v` lies in the half-open parallelepiped
 spanned by `v` if and only if all its coefficients lie in `[0, 1)`. -/
 theorem LinearIndependent.sum_smul_mem_halfOpenParallelepiped_iff {v : ι → E}
     (hv : LinearIndependent K v) {t : ι → K} :
     ∑ i, t i • v i ∈ halfOpenParallelepiped K v ↔ ∀ i, t i ∈ Ico (0 : K) 1 := by
-  refine ⟨fun h ↦ ?_, sum_smul_mem_halfOpenParallelepiped v⟩
+  refine ⟨fun h i ↦ ?_, fun ht ↦ (mem_halfOpenParallelepiped_iff v _).mpr ⟨t, ht, rfl⟩⟩
   obtain ⟨t', ht', hsum⟩ := (mem_halfOpenParallelepiped_iff v _).mp h
-  exact fun i ↦ Fintype.linearIndependent_iffₛ.mp hv _ _ hsum i ▸ ht' i
+  convert ht' i
+  exact Fintype.linearIndependent_iffₛ.mp hv _ _ hsum i
 
 theorem halfOpenParallelepiped_basis_eq (b : Basis ι K E) :
     halfOpenParallelepiped K b = {x | ∀ i, b.repr x i ∈ Ico 0 1} := by
-  ext x
-  conv_lhs => rw [← b.sum_repr x]
-  exact b.linearIndependent.sum_smul_mem_halfOpenParallelepiped_iff
+  rw [halfOpenParallelepiped, ← funext b.equivFun_symm_apply, LinearEquiv.image_symm_eq_preimage]
+  ext
+  simp [forall_and]
 
 theorem halfOpenParallelepiped_basisFun :
     halfOpenParallelepiped K (Pi.basisFun K ι) = univ.pi fun _ ↦ Ico 0 1 := by
