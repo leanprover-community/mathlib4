@@ -92,10 +92,9 @@ def parseEmbeddedPaths (contents : String) : Except String (Array String) := do
 
 /-- Hashes the `embedded` path `path` of `externalInputsFile` and the content of its file. -/
 def hashEmbeddedFile (mathlibDepPath : FilePath) (path : String) : IO UInt64 := do
-  let file := mathlibDepPath / path
-  unless (← file.pathExists) && !(← file.isDir) do
-    throw <| IO.userError s!"{mathlibDepPath / externalInputsFile}: `{path}` is not a file."
-  return hash (path, hashFileContents (← IO.FS.readFile file))
+  let contents ← try IO.FS.readFile (mathlibDepPath / path) catch e =>
+    throw <| IO.userError s!"{mathlibDepPath / externalInputsFile}: `{path}`: {e}"
+  return hash (path, hashFileContents contents)
 
 /--
 Computes the root hash, which mixes `rootHashGeneration`, the hashes of the content of
@@ -106,7 +105,11 @@ public def getRootHash : CacheM UInt64 := do
   let hashes ← rootFiles.mapM fun path =>
     hashFileContents <$> IO.FS.readFile (mathlibDepPath / path)
   let listFile := mathlibDepPath / externalInputsFile
-  let embedded ← match parseEmbeddedPaths (← IO.FS.readFile listFile) with
+  -- For a Mathlib tree without `externalInputsFile`, we mix only `rootHashGeneration` and
+  -- `rootFiles` into the root hash. CI hashes fork PR trees with master's cache tool, and such a
+  -- tree can lack the file.
+  let embedded ← if !(← listFile.pathExists) then pure #[] else
+    match parseEmbeddedPaths (← IO.FS.readFile listFile) with
     | .ok paths => pure paths
     | .error e => throw <| IO.userError s!"{listFile}: {e}"
   let embeddedHashes ← embedded.toList.mapM fun path => hashEmbeddedFile mathlibDepPath path

@@ -10,8 +10,8 @@ public section
 /-!
 # What the cache key covers
 
-The data that decides which modules the cache covers and what goes into their hashes.
-`Cache.Hashing` computes the hashes from it.
+Here we define which modules the cache covers and what goes into their hashes. `Cache.Hashing`
+computes the hashes from these definitions.
 -/
 
 namespace Cache.KeyInputs
@@ -40,9 +40,12 @@ directory.
 -/
 def rootModules : Array (Name × FilePath) := #[(`Mathlib, "Mathlib.lean")]
 
-/-- Determine if the package `mod` is part of the mathlib cache.
-
-TODO: write a better predicate. -/
+/--
+Whether the module `mod` belongs to a package whose build outputs the cache stores: Mathlib's
+libraries, Mathlib's dependencies, and packages that PRs add for testing. We hash only the imports
+that belong to these packages. A new dependency of Mathlib should be in this list, otherwise Lake
+builds its modules locally.
+-/
 def isPartOfMathlibCache (mod : Name) : Bool := #[
   `Mathlib,
   `Batteries,
@@ -71,24 +74,23 @@ def isPartOfMathlibCache (mod : Name) : Bool := #[
   `Hammer].contains mod.getRoot
 
 /--
-The file that lists the external inputs of Mathlib modules (files outside the Lean sources),
-relative to the Mathlib source directory. Its `embedded` field lists the files whose content goes
-into build outputs (for example through `include_str`). Each path names a file and uses `/` on
-every platform. The files must be UTF-8 text.
+The file where we list the external inputs of Mathlib modules (files outside the Lean sources),
+relative to the Mathlib source directory. In its `embedded` field, we list the files whose content
+goes into build outputs (for example through `include_str`). Each entry is the path of a file, with
+`/` as the separator on every platform. The files must be UTF-8 text.
 
-The content of the `embedded` files goes into the root hash. `lakefile.lean` reads the same
-file, so that Lake rebuilds Mathlib when one of these files changes.
+From a cache perspective, we make every Mathlib module depend on these files: the content of the
+`embedded` files goes into the root hash. This aligns with the way we can express this dependency
+in Lake (only via `needs`, which affects the whole library: see how `lakefile.lean` processes this
+same list).
 
-Every Mathlib module depends on these files, not only the modules that read them. Lake adds
-`needs` to all modules of a library and cannot add a dependency to one module. The root hash
-gives the cache key the same dependencies, so the `.trace` file in each cached module agrees with
-the trace that Lake computes. These files change rarely, so a full rebuild after a change costs
-little.
+TODO: if Lake supports `needs` for single modules, add each `embedded` file only to the modules
+that read it, both here and in Lake (also see `embeddedInputs` in `lakefile.lean`).
 
-The `read` field lists the other files that modules read while they elaborate, for example the
-data of a linter. Their content does not go into build outputs, and the cache key does not cover
-them. In CI, `lean` can read the `embedded` and `read` files and no other file outside the Lean
-sources and the build outputs (see `Cache/SECURITY.md`).
+In its `read` field, we list the other files that modules read while they elaborate, for example
+the data of a linter. Their content does not go into build outputs, and the cache key does not
+cover them. In CI, `lean` can read the `embedded` and `read` files and no other file outside the
+Lean sources and the build outputs (see `Cache/SECURITY.md`).
 -/
 def externalInputsFile : FilePath := "external-inputs.json"
 
