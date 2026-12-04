@@ -156,8 +156,16 @@ lemma isStarPartialIsometry_tfae :
   tfae_have 6 ↔ 8 := by simp [isStarProjection_iff]
   tfae_finish
 
-lemma isIdempotentElem_star_mul_self_iff_isIdempotentElem_self_mul_star :
+lemma isStarProjection_star_mul_self_iff_isStarProjection_mul_star_self :
+    IsStarProjection (star x * x) ↔ IsStarProjection (x * star x) :=
+  isStarPartialIsometry_tfae.out 5 6
+
+lemma isIdempotentElem_star_mul_self_iff_isIdempotentElem_mul_star_self :
     IsIdempotentElem (star x * x) ↔ IsIdempotentElem (x * star x) :=
   isStarPartialIsometry_tfae.out 7 8
+
+@[deprecated (since := "2026-12-04")] alias
+  isIdempotentElem_star_mul_self_iff_isIdempotentElem_self_mul_star :=
+  isIdempotentElem_star_mul_self_iff_isIdempotentElem_mul_star_self
 
 end IsProperStar

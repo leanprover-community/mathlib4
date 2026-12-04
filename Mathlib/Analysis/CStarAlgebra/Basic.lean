@@ -310,9 +310,8 @@ lemma IsStarProjection.norm_eq_one_iff (he : IsStarProjection e) : ‖e‖ = 1 �
 
 lemma IsStarPartialIsometry.eq_zero_or_norm_eq_one (he : IsStarPartialIsometry e) :
     e = 0 ∨ ‖e‖ = 1 := by
-  rw [← norm_eq_zero, ← sq_eq_sq₀ (norm_nonneg e) le_rfl, ← sq_eq_sq₀ (norm_nonneg e) zero_le_one,
-    sq, ← CStarRing.norm_star_mul_self, zero_pow two_ne_zero, one_pow, norm_eq_zero]
-  exact he.isStarProjection_star_mul_self.eq_zero_or_norm_eq_one
+  grind [star_mul_self_eq_zero, CStarRing.norm_star_mul_self, sq_eq_one_iff, norm_nonneg,
+    he.isStarProjection_star_mul_self.eq_zero_or_norm_eq_one]
 
 lemma IsStarPartialIsometry.norm_le (hx : IsStarPartialIsometry e) : ‖e‖ ≤ 1 := by
   grind [IsStarPartialIsometry.eq_zero_or_norm_eq_one, norm_eq_zero]
