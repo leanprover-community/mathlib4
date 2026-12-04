@@ -40,14 +40,12 @@ def divisor [IsIntegral X] [IsLocallyNoetherian X] (f : X.functionField) :
   supportLocallyFiniteWithinDomain' z _ := by
     by_cases hf : f = 0
     · exact ⟨⊤, Filter.univ_mem, by simp [hf]⟩
-    obtain ⟨U, hU, g, hUne, hgf, hg⟩ := exists_isUnit_germ_eq X f hf
-    obtain ⟨W, hW, hfin⟩ := exists_mem_nhds_finite_coheight_one_of_closure_ne_univ
-      (by
-        rw [U.2.isClosed_compl.closure_eq]
-        exact compl_ne_univ.mpr ((Scheme.Opens.nonempty_iff _).mp hUne)) z
-    refine ⟨W, hW, hfin.subset (fun x ⟨hxW, hxsup⟩ ↦ ⟨hxW, fun a ↦ hxsup ?_, ?_⟩)⟩
-    · rw [← hgf]; exact ord_of_isUnit hg a
-    · by_contra h; exact hxsup (ord_eq_zero_of_coheight_neq_one h f)
+    obtain ⟨U, -, g, hU, rfl, hg⟩ := exists_isUnit_germ_eq X f hf
+    obtain ⟨W, hW, hfin⟩ := exists_mem_nhds_finite_coheight_one_of_closure_ne_univ (Z := Uᶜ)
+      (by simpa [U.isOpen.interior_eq, ← Opens.ne_bot_iff_nonempty] using hU) z
+    refine ⟨W, hW, hfin.subset fun x ⟨hxW, hx⟩ ↦ ⟨hxW, fun hxU ↦ hx (ord_of_isUnit hg hxU), ?_⟩⟩
+    by_contra h
+    exact hx (ord_eq_zero_of_coheight_neq_one h _)
 
 @[simp]
 lemma divisor_apply [IsIntegral X] [IsLocallyNoetherian X] (f : X.functionField)
