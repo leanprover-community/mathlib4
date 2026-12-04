@@ -141,8 +141,6 @@ Each Lean file's cache is identified by a hash computed from:
    - `lakefile.lean` content
    - `lean-toolchain` content
    - `lake-manifest.json` content
-   - The content of the `embedded` paths in `external-inputs.json` (see
-     [Embedded files](#embedded-files))
    - The Lean compiler's git hash
    - A generation counter (bumped to invalidate all caches)
 
@@ -153,28 +151,18 @@ Each Lean file's cache is identified by a hash computed from:
    - Hashes of all imported files
 
 This ensures that any change to toolchain, dependencies, or source files produces a different cache key.
-We define the data that these hashes cover in `Cache/KeyInputs.lean`.
 
-### Embedded files
+### Files outside the Lean sources
 
-In the `embedded` field of `external-inputs.json`, we list the files outside the Lean sources whose
-content goes into build outputs, for example through `include_str`. Each entry is the path of a
-file, relative to the repository root. A module that embeds a new file should have that file in
-the list.
+The cache key covers the Lean sources of a module and no other file. The build outputs of a
+module should not depend on the content of another file: a module should not use `include_str`
+on a file outside the Lean sources.
 
-From a cache perspective, we make every Mathlib module depend on these files: the content of the
-`embedded` files goes into the root hash. This aligns with the way we can express this dependency
-in Lake (only via `needs`, which affects the whole library: see how `lakefile.lean` processes this
-same list).
-
-### Other files that modules read
-
-The `read` field of `external-inputs.json` lists the other files outside the Lean sources that
-modules read while they elaborate, for example the data of a linter. Their content does not go
-into build outputs, so the cache key does not cover them. In a CI build, `lean` can read the
-`embedded` and `read` files and no other file outside the Lean sources and the build outputs
-(see [SECURITY.md](SECURITY.md)). A module that reads a new file should have that file in one
-of the two lists.
+`Cache/unkeyed-inputs.json` lists the files outside the Lean sources that modules read while
+they elaborate, for example the data of a linter. Their content changes messages only. In a CI
+build, `lean` can read these files and no other file outside the Lean sources and the build
+outputs (see [SECURITY.md](SECURITY.md)). A module that reads a new file should have that file
+in the list.
 
 ### Cache File Format
 

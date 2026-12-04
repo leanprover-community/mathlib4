@@ -617,33 +617,6 @@ def test_readLocations : IO Unit := do
     scopeOverride.set savedScope
     IO.FS.removeDirAll dir
 
-/-- We mix the content of the `embedded` files of `external-inputs.json` into the root hash. -/
-def test_rootHash_embeddedInputs : IO Unit := do
-  IO.println "root hash and embedded inputs:"
-  let dir ← IO.FS.createTempDir
-  try
-    let write (path : System.FilePath) (content : String) : IO Unit := do
-      if let some parent := (dir / path).parent then IO.FS.createDirAll parent
-      IO.FS.writeFile (dir / path) content
-    let ctx : Cache.IO.CacheM.Context := { mathlibDepPath := dir, srcSearchPath := [] }
-    let rootHash : IO UInt64 := ReaderT.run Cache.Hashing.getRootHash ctx
-    let writeList (paths : String) : IO Unit :=
-      write Cache.KeyInputs.externalInputsFile s!"\{\"embedded\": [{paths}]}"
-    write "lakefile.lean" "lakefile"
-    write "lean-toolchain" "toolchain"
-    write "lake-manifest.json" "manifest"
-    write "data/a.txt" "a\n"
-    writeList "\"data/a.txt\""
-    let base ← rootHash
-    write "data/a.txt" "a\r\n"
-    assertTrue "line endings of an embedded file do not matter" ((← rootHash) == base)
-    write "data/a.txt" "b\n"
-    assertTrue "the content of an embedded file changes the root hash" ((← rootHash) != base)
-    writeList "\"data/a.txt\", \"data/missing.txt\""
-    assertTrue "a path that does not exist is an error" ((← rootHash.toBaseIO) matches .error _)
-  finally
-    IO.FS.removeDirAll dir
-
 /-- Scope refs and default fork reads use Mathlib's HEAD, even from a downstream checkout. -/
 def test_mathlibGitLookups : IO Unit := do
   IO.println "Mathlib Git lookup context:"
@@ -1959,7 +1932,6 @@ def runAll : IO Unit := do
   test_markerProbeURL
   test_getRepoScope
   test_readLocations
-  test_rootHash_embeddedInputs
   test_mathlibGitLookups
   test_shouldWarnNonDefaultScope
   test_getNonDefaultScopeReason

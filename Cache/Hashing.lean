@@ -6,12 +6,11 @@ Authors: Arthur Paulino, Jon Eugster
 module
 
 public import Cache.IO
-public import Cache.KeyInputs
 import Lean.Elab.ParseImportsFast
 
 namespace Cache.Hashing
 
-open Lean Cache.IO Cache.KeyInputs
+open Lean Cache.IO
 open System hiding SearchPath
 
 /--
@@ -86,34 +85,23 @@ def hashFileContents (contents : String) : UInt64 :=
   -- revert potential file transformation by git's `autocrlf`
   hash contents.crlfToLf
 
-/-- The `embedded` paths in the content of `externalInputsFile`. -/
-def parseEmbeddedPaths (contents : String) : Except String (Array String) := do
-  (← Json.parse contents).getObjValAs? (Array String) "embedded"
-
-/-- Hashes the `embedded` path `path` of `externalInputsFile` and the content of its file. -/
-def hashEmbeddedFile (mathlibDepPath : FilePath) (path : String) : IO UInt64 := do
-  let contents ← try IO.FS.readFile (mathlibDepPath / path) catch e =>
-    throw <| IO.userError s!"{mathlibDepPath / externalInputsFile}: `{path}`: {e}"
-  return hash (path, hashFileContents contents)
-
 /--
-Computes the root hash, which mixes `rootHashGeneration`, the hashes of the content of
-`rootFiles` and the hashes of the `embedded` paths of `externalInputsFile`.
+Computes the root hash, which mixes the hashes of the content of:
+* `lakefile.lean`
+* `lean-toolchain`
+* `lake-manifest.json`
+
+and the hash of `Lean.githash`.
 -/
-public def getRootHash : CacheM UInt64 := do
+def getRootHash : CacheM UInt64 := do
   let mathlibDepPath := (← read).mathlibDepPath
+  let rootFiles : List FilePath := [
+    mathlibDepPath / "lakefile.lean",
+    mathlibDepPath / "lean-toolchain",
+    mathlibDepPath / "lake-manifest.json"]
   let hashes ← rootFiles.mapM fun path =>
-    hashFileContents <$> IO.FS.readFile (mathlibDepPath / path)
-  let listFile := mathlibDepPath / externalInputsFile
-  -- For a Mathlib tree without `externalInputsFile`, we mix only `rootHashGeneration` and
-  -- `rootFiles` into the root hash. CI hashes fork PR trees with master's cache tool, and such a
-  -- tree can lack the file.
-  let embedded ← if !(← listFile.pathExists) then pure #[] else
-    match parseEmbeddedPaths (← IO.FS.readFile listFile) with
-    | .ok paths => pure paths
-    | .error e => throw <| IO.userError s!"{listFile}: {e}"
-  let embeddedHashes ← embedded.toList.mapM fun path => hashEmbeddedFile mathlibDepPath path
-  return hash (rootHashGeneration :: hashes ++ embeddedHashes)
+    hashFileContents <$> IO.FS.readFile path
+  return hash (rootHashGeneration :: hashes)
 
 /--
 Computes the hash of a file, which mixes:
@@ -169,7 +157,7 @@ partial def getHash (mod : Name) (sourceFile : FilePath) (visited : Std.HashSet 
 /-- Files to start hashing from. -/
 def roots : CacheM <| Array <| Name × FilePath := do
   let mathlibDepPath := (← read).mathlibDepPath
-  return rootModules.map fun (mod, file) => (mod, mathlibDepPath / file)
+  return #[(`Mathlib, (mathlibDepPath / "Mathlib.lean"))]
 
 /-- Main API to retrieve the hashes of the Lean files -/
 public def getHashMemo (extraRoots : Std.HashMap Name FilePath) : CacheM HashMemo :=

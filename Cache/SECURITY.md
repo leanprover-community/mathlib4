@@ -84,9 +84,9 @@ target branch's and bypassing the partitioning below.
 Inside that sandbox, each `lean` process of the build runs in a nested sandbox of
 its own. It can write one private directory only, and the build installs the
 module's outputs from there. Code that runs while a module elaborates can thus
-change the build outputs of that module only. When `external-inputs.json` has a
-`read` field, `lean` can read the toolchain, the build outputs, the library sources
-and the `embedded` and `read` paths of that file, and nothing else in the checkout.
+change the build outputs of that module only. When the checkout has
+`Cache/unkeyed-inputs.json`, `lean` can read the toolchain, the build outputs, the
+library sources and the paths in that file, and nothing else in the checkout.
 
 ### 4. Hash partitioning
 
