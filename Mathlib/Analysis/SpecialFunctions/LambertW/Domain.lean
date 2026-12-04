@@ -63,7 +63,7 @@ def range (k : ℤ) : Set ℂ := match k with
 
 private theorem arg_add_im_of_mem (hw : w ∈ Iic (-1) ×ℂ {0}) : w.arg + w.im = π := by
   have : w.arg = π := arg_eq_pi_iff.mpr ⟨hw.left.trans_lt neg_one_lt_zero, hw.right⟩
-  simpa [(arg_eq_pi_iff.mp <| this).right]
+  simpa [arg_eq_pi_iff.mp this |>.right]
 
 theorem mem_domain_zero : z ∈ domain 0 := trivial
 
