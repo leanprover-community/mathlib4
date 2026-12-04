@@ -75,23 +75,6 @@ def artifactURL (root scope : String) (descr : ArtifactDescr) : String :=
 def revisionURL (root scope rev : String) : String :=
   s!"{root}/revisions/{scope}/{rev}.jsonl"
 
-/-- The mathlib commit and the toolchain slug that select the revision files. -/
-structure Target where
-  rev : String
-  slug : String
-
-/-- The revision of mathlib that the manifest `manifestFile` pins: the `rev` of its Git entry named
-`mathlib`. `none` when the manifest is missing or has no such entry, as in mathlib's own
-manifest. -/
-def manifestRev? (manifestFile : FilePath := "lake-manifest.json") : IO (Option String) := do
-  let some manifest ← Lake.Manifest.load? manifestFile
-    | return none
-  for entry in manifest.packages do
-    if entry.prettyName == mathlibName then
-      if let .git (rev := rev) .. := entry.src then
-        return some rev
-  return none
-
 /-- Whether `s` is a full commit SHA in lower case. Only such a value goes into a URL or a local
 path. -/
 def isCommitSha (s : String) : Bool :=
@@ -109,33 +92,60 @@ def resolveCommit (ref : String) : CacheM String := do
     throw <| IO.userError s!"'{ref}' names no commit of the mathlib checkout."
   return sha
 
+/-- The mathlib commit and the toolchain slug that select the revision files. -/
+structure Target where
+  rev : String
+  slug : String
+  /-- The name of mathlib in the workspace manifest. Lake keeps the mappings of a package under
+  the name that the workspace gives it. -/
+  name : String := mathlibName
+
+/-- The name and the revision of the Git entry of mathlib in the manifest entries `entries`. A
+workspace can require mathlib under any name, so the entry is the one that pins `head?`, the `HEAD`
+commit of the mathlib checkout. Without `head?`, or when no entry pins it, the entry is the one
+named `mathlib`. `none` when no entry matches, as in mathlib's own manifest. -/
+def mathlibEntry? (entries : Array PackageEntry) (head? : Option String) :
+    Option (String × String) :=
+  let gitEntries := entries.filterMap fun entry =>
+    match entry.src with
+    | .git (rev := rev) .. => some (entry.prettyName, rev)
+    | .path .. => none
+  (head?.bind fun head => gitEntries.find? (·.2 == head)) <|>
+    gitEntries.find? (·.1 == mathlibName)
+
 /--
 Resolves the target. The mathlib commit is:
 
 * `scope?` when it is a full commit SHA in lower case;
 * `scope?` resolved by git to a commit of the mathlib checkout of `CacheM`, for any other ref;
-* without `scope?`, the revision that the manifest of the workspace in the current directory pins
-  (`manifestRev?`), so a project that requires mathlib needs no Git repository;
+* without `scope?`, the revision of mathlib's entry in the manifest of the workspace in the current
+  directory (`mathlibEntry?`);
 * otherwise, the `HEAD` commit of the mathlib checkout.
+
+The name of mathlib is the name of that entry, else `mathlib`. The `HEAD` commit that selects the
+entry is best effort: when git cannot read the checkout, the entry named `mathlib` is mathlib's, so
+a project that requires mathlib under that name needs no Git repository.
 
 The toolchain slug comes from the `lean-toolchain` of the workspace in the current directory, which
 names the toolchain that builds with the outputs.
 -/
 def resolveTarget (scope? : Option String) : CacheM Target := do
-  let rev ← match scope? with
-    | some ref => if isCommitSha ref then pure ref else resolveCommit ref
-    | none => do
-      match ← manifestRev? with
-      | some rev =>
-        unless isCommitSha rev do
-          throw <| IO.userError s!"lake-manifest.json pins mathlib at '{rev}', which is not a \
-            full commit SHA."
-        pure rev
-      | none => resolveCommit "HEAD"
+  let head? ← try some <$> resolveCommit "HEAD" catch _ => pure none
+  let entries := (← Lake.Manifest.load? "lake-manifest.json").map (·.packages) |>.getD #[]
+  let entry? := mathlibEntry? entries head?
+  let rev ← match scope?, entry?, head? with
+    | some ref, _, _ => if isCommitSha ref then pure ref else resolveCommit ref
+    | none, some (_, rev), _ =>
+      unless isCommitSha rev do
+        throw <| IO.userError s!"lake-manifest.json pins mathlib at '{rev}', which is not a \
+          full commit SHA."
+      pure rev
+    | none, none, some head => pure head
+    | none, none, none => resolveCommit "HEAD"
   let toolchain ← try IO.FS.readFile "lean-toolchain" catch _ =>
     throw <| IO.userError "`--lake-cache` needs the file lean-toolchain in the current directory.\n\
       Note: run the command in the root directory of the workspace."
-  return { rev, slug := toolchainSlug toolchain }
+  return { rev, slug := toolchainSlug toolchain, name := entry?.map (·.1) |>.getD mathlibName }
 
 /-- Runs a Lake logging action with the log configuration `cfg`, and throws if it fails. -/
 def runLogger (x : LoggerIO α) (cfg : LogConfig := {}) : IO α := do
@@ -261,12 +271,13 @@ chooses (under elan, a cache of the toolchain), so `get` fails when it is empty 
 download root is `MATHLIB_LAKE_CACHE_GET_URL`, or `defaultGetURL` when it is empty or unset.
 
 Lake keeps the local copy of a revision file at
-`revisions/<name>/<toolchain-slug>/<mathlib-commit>/<package-revision>.jsonl` in its cache. A
-missing revision file of mathlib is an error. A missing revision file of a dependency is a warning,
-and that dependency builds from source. With `force := true`, `get` downloads the revision files
-and the artifacts again. `get` warns when the workspace pins a package of mathlib's manifest at
-another revision, or takes it from a local directory: Lake then builds that package and its
-importers from source.
+`revisions/<name>/<toolchain-slug>/<mathlib-commit>/<package-revision>.jsonl` in its cache. `get`
+writes the mappings of mathlib under `target.name`, the name that the workspace gives mathlib,
+because `lake build` reads them there. A missing revision file of mathlib is an error. A missing
+revision file of a dependency is a warning, and that dependency builds from source. With
+`force := true`, `get` downloads the revision files and the artifacts again. `get` warns when the
+workspace pins a package of mathlib's manifest at another revision, or takes it from a local
+directory: Lake then builds that package and its importers from source.
 
 With `mappingsOnly := true`, `get` writes the mappings and downloads no artifact. `lake build` then
 downloads the artifacts of the modules that it builds, from the service `serviceName` that
@@ -291,8 +302,11 @@ def get (target : Target) (force := false) (mappingsOnly := false) : CacheM Unit
   let deps := workspace.map (·.packages) |>.getD #[]
   let pkgsDir := (workspace.bind (·.packagesDir?)).getD defaultPackagesDir
   let pkgs ← packageRevs target.rev
+  -- The name of a package of `packageRevs` in the workspace manifest.
+  let wsName (name : String) := if name == mathlibName then target.name else name
   for (name, rev) in pkgs do
-    match (deps.find? (·.prettyName == name)).map (fun entry : Lake.PackageEntry => entry.src) with
+    match (deps.find? (·.prettyName == wsName name)).map
+        (fun entry : Lake.PackageEntry => entry.src) with
     | some (.git (rev := actualRev) ..) =>
       unless actualRev == rev || name == mathlibName do
         IO.eprintln s!"Warning: the workspace pins {name} at {actualRev}, and mathlib's manifest \
@@ -316,7 +330,7 @@ def get (target : Target) (force := false) (mappingsOnly := false) : CacheM Unit
         Hint: for another commit, run `lake exe cache get` without `--lake-cache`."
     -- `pkgs` starts with mathlib, so `get` creates directories only after it finds mathlib's
     -- revision file.
-    if let some dep := deps.find? (·.prettyName == name) then
+    if let some dep := deps.find? (·.prettyName == wsName name) then
       if let .git (subDir? := subDir?) .. := dep.src then
         let pkgDir := pkgsDir / dep.dirName
         let pkgDir := subDir?.map (pkgDir / ·) |>.getD pkgDir
@@ -325,7 +339,7 @@ def get (target : Target) (force := false) (mappingsOnly := false) : CacheM Unit
       | IO.eprintln s!"Warning: the Lake cache has no outputs of {name} for commit \
           {target.rev}; {name} builds from source."
         continue
-    cache.writeMap name map (service? := some (.ofString serviceName))
+    cache.writeMap (wsName name) map (service? := some (.ofString serviceName))
       (remoteScope? := some artScope)
     if mappingsOnly then continue
     let descrs ← runLogger map.collectOutputDescrs

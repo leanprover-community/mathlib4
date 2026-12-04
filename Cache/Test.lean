@@ -1074,6 +1074,21 @@ def test_toolchainSlug : IO Unit := do
     "leanprover-lean4-v4.37.0-rc2")
   assertTrue "the short spelling" (slug "v4.37.0-rc2" == slug "leanprover/lean4:v4.37.0-rc2")
 
+/-- `mathlibEntry?` finds mathlib under the name that the workspace gives it, from the `HEAD` commit
+of the mathlib checkout, and falls back to the entry named `mathlib` without that commit. -/
+def test_mathlibEntry : IO Unit := do
+  IO.println "mathlibEntry?:"
+  let head := String.ofList (List.replicate 40 'a')
+  let other := String.ofList (List.replicate 40 'b')
+  let entry (name rev : String) : Lake.PackageEntry :=
+    { name := .mkSimple name, inherited := false
+      src := .git "https://example.invalid" rev none none }
+  let entries := #[entry "mathlib" other, entry "mathlib4" head]
+  let find := Cache.LakeCache.mathlibEntry?
+  assertTrue "the entry that pins HEAD" (find entries (some head) == some ("mathlib4", head))
+  assertTrue "without HEAD, the entry named mathlib" (find entries none == some ("mathlib", other))
+  assertTrue "no entry" (find #[entry "batteries" other] (some head) == none)
+
 /-- `isKnownOpt` is the gatekeeper that decides whether a `--`-prefixed token
 in the command line is a recognized option or a typo. Unknown options error
 out with a help message rather than being silently ignored — important so a
@@ -2066,6 +2081,7 @@ def runAll : IO Unit := do
   test_lakeCacheOpt
   test_toolchainSlug
   test_resolveCommit
+  test_mathlibEntry
   test_parseNamedOpt
   test_parseFlagOpt
   test_curlFollowRedirectArgs
