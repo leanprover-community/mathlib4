@@ -91,7 +91,8 @@ This notation implements some special cases:
 * `!![]` is the 0×0 matrix
 
 Under the hood, `!![a, b, c; d, e, f]` is syntax for
-`Matrix.ofArray #[a, b, c, d, e, f] rfl`.
+`Matrix.ofArray #[a, b, c, d, e, f] array_lit_size_eq%`, where `array_lit_size_eq%` proves that the
+array has size `2 * 3`.
 -/
 syntax (name := matrixNotation)
   "!![" ppRealGroup(sepBy1(ppGroup(term,+,?), ";", "; ", allowTrailingSep)) "]" : term
@@ -101,6 +102,43 @@ syntax (name := matrixNotationRx0) "!![" ";"+ "]" : term
 
 @[inherit_doc matrixNotation]
 syntax (name := matrixNotation0xC) "!![" ","* "]" : term
+
+/-- The elements of a list literal, unfolding the `let`s that the elaborator inserts into list
+literals with more than 32 elements. -/
+meta partial def listLitElems? (e : Expr) : Option (List Expr) :=
+  match e.consumeMData with
+  | .letE _ _ v b _ => listLitElems? (b.instantiate1 v)
+  | e =>
+    if e.isAppOfArity ``List.nil 1 then some []
+    else if e.isAppOfArity ``List.cons 3 then
+      (listLitElems? e.appArg!).map (e.appFn!.appArg! :: ·)
+    else none
+
+/-- `array_lit_size_eq%` proves a goal of the form `#[a₁, …, aₖ].size = e`, where `e` is a closed
+natural number expression which evaluates to `k`, such as `m * n` for numerals `m` and `n`. The
+`!![...]` notation uses it to prove that its array of entries has the right size.
+
+Proving such a goal by `rfl` makes the elaborator unfold `List.length` one entry at a time, which
+exceeds the default maximum recursion depth once the array has more than 250 entries. Instead,
+`array_lit_size_eq%` counts the entries directly, and returns `Eq.refl e` with the goal as a type
+hint: the elaborator does not check this proof, but the kernel does. For goals of any other form, it
+falls back to `rfl`. -/
+syntax (name := arrayLitSizeEq) "array_lit_size_eq%" : term
+
+/-- Elaborator for `array_lit_size_eq%`. -/
+@[term_elab arrayLitSizeEq]
+meta def elabArrayLitSizeEq : TermElab := fun _ expectedType? => do
+  let fallback := elabTerm (mkIdent ``rfl) expectedType?
+  let some expectedType := expectedType? | fallback
+  let expectedType ← instantiateMVars expectedType
+  let_expr Eq _ lhs rhs := expectedType | fallback
+  let_expr Array.size _ arr := lhs.consumeMData | fallback
+  let_expr List.toArray _ l := arr.consumeMData | fallback
+  let some elems := listLitElems? l | fallback
+  let some k ← (evalNat rhs).run | fallback
+  unless elems.length = k do
+    throwError "array literal has {elems.length} entries, but should have {k}"
+  mkExpectedTypeHint (← mkEqRefl rhs) expectedType
 
 macro_rules
   | `(!![$[$[$rows],*];*]) => do
@@ -112,11 +150,11 @@ macro_rules
           Rows must be of equal length; this row has {row.size} items, \
           the previous rows have {n}"
     let elems := rows.flatten
-    `(@Matrix.ofArray _ $(quote m) $(quote n) #[$elems,*] rfl)
+    `(@Matrix.ofArray _ $(quote m) $(quote n) #[$elems,*] array_lit_size_eq%)
   | `(!![$[;%$semicolons]*]) =>
-    `(@Matrix.ofArray _ $(quote semicolons.size) 0 #[] rfl)
+    `(@Matrix.ofArray _ $(quote semicolons.size) 0 #[] array_lit_size_eq%)
   | `(!![$[,%$commas]*]) =>
-    `(@Matrix.ofArray _ 0 $(quote commas.size) #[] rfl)
+    `(@Matrix.ofArray _ 0 $(quote commas.size) #[] array_lit_size_eq%)
 
 /-- Delaborate entries supplied in row-major ordering into the `!![]` notation. -/
 private meta def delabArrayMatrixNotation (m n : Nat) (elems : Array Term) : DelabM Term := do
@@ -132,17 +170,6 @@ private meta def delabArrayMatrixNotation (m n : Nat) (elems : Array Term) : Del
     let rows : Array (Array Term) := (List.finRange m).toArray.map fun i =>
       (List.finRange n).toArray.map fun j => elems[i.val * n + j.val]!
     `(!![$[$[$rows],*];*])
-
-/-- The elements of a list literal, unfolding the `let`s that the elaborator inserts into list
-literals with more than 32 elements. -/
-meta partial def listLitElems? (e : Expr) : Option (List Expr) :=
-  match e.consumeMData with
-  | .letE _ _ v b _ => listLitElems? (b.instantiate1 v)
-  | e =>
-    if e.isAppOfArity ``List.nil 1 then some []
-    else if e.isAppOfArity ``List.cons 3 then
-      (listLitElems? e.appArg!).map (e.appFn!.appArg! :: ·)
-    else none
 
 /-- Delaborate the elements of the current array literal one at a time. This handles literals with
 more than 32 elements: these contain `let`s, and are too deep to delaborate as `#[...]`. -/
