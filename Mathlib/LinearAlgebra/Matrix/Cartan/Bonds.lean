@@ -99,10 +99,11 @@ and `N` is disjoint from `S`, then the bonds between `S` and `N` number fewer th
 
 With `γⱼ = ∑_{s ∈ S} Mⱼₛ`, expanding the positivity of the form at `2 · 1_S - ∑_{j ∈ N} γⱼ eⱼ` gives
 `∑_{j ∈ N} dⱼ γⱼ² < 4 d_S`, and `dⱼ γⱼ² ≥ d_S ∑_{s ∈ S} Mₛⱼ Mⱼₛ`. -/
-theorem sum_mul_lt_four {d : ι → ℤ} (hd : (diagonal d * M).PosDef) {S N : Finset ι} {c : ℤ}
-    (hSN : Disjoint S N) (hc : ∀ s ∈ S, d s = c) (hq : ∑ s ∈ S, ∑ t ∈ S, M s t ≤ 2) :
+theorem sum_mul_lt_four {d : ι → ℤ} (hd : (diagonal d * M).PosDef) {S N : Finset ι}
+    (hSN : Disjoint S N) (hc : d.IsConstOn S) (hq : ∑ s ∈ S, ∑ t ∈ S, M s t ≤ 2) :
     ∑ j ∈ N, ∑ s ∈ S, M s j * M j s < 4 := by
   rcases S.eq_empty_or_nonempty with rfl | ⟨s₀, hs₀⟩; · simp
+  obtain ⟨c, hc⟩ : ∃ c, ∀ s ∈ S, d s = c := ⟨d s₀, fun s hs ↦ hc hs hs₀⟩
   have hsym (i j : ι) : d i * M i j = d j * M j i := by simpa using hd.isHermitian.apply j i
   have hne {s j : ι} (hs : s ∈ S) (hj : j ∈ N) : s ≠ j := disjoint_iff_ne.mp hSN s hs j hj
   have hdpos (i : ι) : 0 < d i := by simpa [diagonal_mul, hM.diag] using hd.diag_pos (i := i)
@@ -167,15 +168,15 @@ theorem path_sum_mul_lt_four {k : ℕ} (f : Fin (k + 1) → ι)
       have := hsym (f i.castSucc) (f i.succ)
       rw [h₁, h₂] at this
       lia
-  exact hM.sum_mul_lt_four hd hN (by simpa using hc)
+  exact hM.sum_mul_lt_four hd hN (.of_forall_eq (d (f 0)) (by simpa using hc))
     (hM.sum_path_le f fun i ↦ left_ne_zero_of_mul_eq_one (hadj i))
 
 /-- **Step (4) of Humphreys.** A node carries fewer than four bonds in total. -/
 theorem sum_mul_lt_four_of_notMem {i : ι} {N : Finset ι} (hi : i ∉ N) :
     ∑ j ∈ N, M i j * M j i < 4 := by
   obtain ⟨d, -, hd⟩ := hM.exists_posDef
-  simpa using hM.sum_mul_lt_four hd (S := {i}) (disjoint_singleton_left.mpr hi) (c := d i)
-    (by simp) (by simp [hM.diag])
+  simpa using hM.sum_mul_lt_four hd (S := {i}) (disjoint_singleton_left.mpr hi) (by simp)
+    (by simp [hM.diag])
 
 end IsFiniteCartan
 
