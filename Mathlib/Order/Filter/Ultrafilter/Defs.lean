@@ -286,7 +286,7 @@ theorem toFilter_curry (f : Ultrafilter α) (g : Ultrafilter β) :
     (f.curry g : Filter (α × β)) = .curry f g :=
   rfl
 
-theorem mem_curry {f : Ultrafilter α} {g : Ultrafilter β} {s : Set (α × β)} :
+theorem mem_curry_iff {f : Ultrafilter α} {g : Ultrafilter β} {s : Set (α × β)} :
     s ∈ f.curry g ↔ ∀ᶠ a in f, ∀ᶠ b in g, (a, b) ∈ s :=
   .rfl
 
