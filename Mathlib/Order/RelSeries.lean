@@ -220,7 +220,7 @@ theorem finite_setRange (p : RelSeries r) : (Set.range p).Finite :=
 
 @[simp] theorem apply_mem {i} : s i ∈ s := Set.mem_range_self _
 
-@[simp] theorem toList_toFinset [DecidableEq α] : s.toList.toFinset = s.toFinset := by ext; simp
+@[simp] theorem toFinset_toList [DecidableEq α] : s.toList.toFinset = s.toFinset := by ext; simp
 
 theorem subsingleton_of_length_eq_zero (hs : s.length = 0) : (Set.range s).Subsingleton := by
   rintro - ⟨i, rfl⟩ - ⟨j, rfl⟩
