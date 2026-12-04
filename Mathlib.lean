@@ -2415,6 +2415,7 @@ public import Mathlib.Analysis.Normed.Unbundled.SmoothingSeminorm
 public import Mathlib.Analysis.Normed.Unbundled.SpectralNorm
 public import Mathlib.Analysis.ODE.Basic
 public import Mathlib.Analysis.ODE.Dirichlet
+public import Mathlib.Analysis.ODE.DirichletMonotone
 public import Mathlib.Analysis.ODE.DiscreteGronwall
 public import Mathlib.Analysis.ODE.ExistUnique
 public import Mathlib.Analysis.ODE.Gronwall
