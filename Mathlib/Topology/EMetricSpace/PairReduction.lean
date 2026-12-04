@@ -118,9 +118,9 @@ lemma exists_radius_le (t : T) (V : Finset T) (ha : 1 < a) (c : ℝ≥0∞) :
   cases a with
     | top => exact ⟨1, by simp⟩
     | coe a =>
-    obtain ⟨r, hr⟩ := pow_unbounded_of_one_lt (#V : ℝ≥0) (mod_cast ha)
-    refine ⟨r + 1, le_add_self, mod_cast ?_⟩
-    grw [V.card_filter_le, hr.le, pow_le_pow_right₀ (mod_cast ha.le) r.le_succ]
+      obtain ⟨r, hr⟩ := pow_unbounded_of_one_lt (#V : ℝ≥0) (mod_cast ha)
+      refine ⟨r + 1, le_add_self, mod_cast ?_⟩
+      grw [V.card_filter_le, hr.le, pow_le_pow_right₀ (mod_cast ha.le) r.le_succ]
 
 /-- The log-size radius of `t` in `V` is the smallest natural number n greater than zero such that
 `|{x ∈ V | d(t, x) ≤ nc}| ≤ aⁿ`. -/
