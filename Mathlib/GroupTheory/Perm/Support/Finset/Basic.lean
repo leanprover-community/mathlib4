@@ -158,12 +158,12 @@ theorem pow_eq_on_of_mem_supportFinset (h : ∀ x ∈ f.supportFinset ∩ g.supp
     ∀ x ∈ f.supportFinset ∩ g.supportFinset, (f ^ k) x = (g ^ k) x := by
   simpa using pow_eq_on_of_mem_support (by simpa using h) k
 
-theorem disjoint_iff_disjoint_supportFinset : f.Disjoint g ↔
-    _root_.Disjoint f.supportFinset g.supportFinset := by
+theorem disjoint_iff_disjoint_supportFinset :
+    f.Disjoint g ↔ _root_.Disjoint f.supportFinset g.supportFinset := by
   simp [← disjoint_coe, disjoint_iff_disjoint_support]
 
-theorem Disjoint.disjoint_supportFinset
-    (h : f.Disjoint g) : _root_.Disjoint f.supportFinset g.supportFinset :=
+theorem Disjoint.disjoint_supportFinset (h : f.Disjoint g) :
+    _root_.Disjoint f.supportFinset g.supportFinset :=
   disjoint_iff_disjoint_supportFinset.1 h
 
 theorem Disjoint.supportFinset_mul (h : f.Disjoint g) :
@@ -174,8 +174,8 @@ theorem supportFinset_prod_of_pairwise_disjoint (l : List (Perm α)) (h : l.Pair
     l.prod.supportFinset = (l.map supportFinset).foldr (· ∪ ·) ⊥ := by
   simpa [← coe_inj, coe_foldr_union_map] using support_prod_of_pairwise_disjoint l h
 
-theorem supportFinset_prod_subset (l : List (Perm α)) : l.prod.supportFinset ⊆
-    (l.map supportFinset).foldr (· ∪ ·) ⊥ := by
+theorem supportFinset_prod_subset (l : List (Perm α)) :
+    l.prod.supportFinset ⊆ (l.map supportFinset).foldr (· ∪ ·) ⊥ := by
   simpa [← l.prod.supportFinset.coe_subset, coe_foldr_union_map] using support_prod_subset l
 
 @[deprecated (since := "2026-11-16")] alias support_prod_le := supportFinset_prod_subset

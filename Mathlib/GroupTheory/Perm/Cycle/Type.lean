@@ -660,7 +660,7 @@ theorem _root_.card_supportFinset_eq_three_iff : #σ.supportFinset = 3 ↔ σ.Is
   cases this (two_le_of_mem_cycleType (mem_of_mem_erase hm)) (two_le_of_mem_cycleType hn) h
 
 @[deprecated (since := "2026-11-16")] alias _root_.card_support_eq_three_iff :=
-    _root_.card_supportFinset_eq_three_iff
+    card_supportFinset_eq_three_iff
 
 theorem isCycle (h : IsThreeCycle σ) : IsCycle σ := by
   rw [← card_cycleType_eq_one, h.cycleType, card_singleton]
