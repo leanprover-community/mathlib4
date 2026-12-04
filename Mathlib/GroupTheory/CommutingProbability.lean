@@ -252,37 +252,34 @@ theorem isMulCommutative_of_five_eighths_lt_commProb (h : 5 / 8 < commProb G) :
 theorem five_eighths_lt_commProb_iff : 5 / 8 < commProb G ↔ IsMulCommutative G :=
   ⟨isMulCommutative_of_five_eighths_lt_commProb, fun _ ↦ by rw [commProb_eq_one]; norm_num⟩
 
-/-- A nontrivial finite group with trivial center has commuting probability at most `1 / 2`. -/
-theorem commProb_le_one_half_of_center_eq_bot [Nontrivial G] (hZ : center G = ⊥) :
-    commProb G ≤ 1 / 2 := by
-  have h := commProb_le_index_center (G := G)
-  rw [hZ, index_bot, commProb_def'] at h
-  set n := Nat.card G
-  set k := Nat.card (ConjClasses G)
-  set p := n.minFac
-  have hn : 1 < n := Finite.one_lt_card
-  have hp : 2 ≤ p := (Nat.minFac_prime hn.ne').two_le
-  have hk : p * k + 1 ≤ n + p := by
-    have hn : (0 : ℚ) < n := by positivity
-    have hp : (0 : ℚ) < p := by positivity
-    rw [div_le_div_iff₀ hn hp, add_mul, div_mul_cancel₀ _ hn.ne'] at h
-    exact_mod_cast (by linarith : (p * k + 1 : ℚ) ≤ n + p)
-  rw [commProb_def', div_le_iff₀ (Nat.cast_pos.mpr (by omega))]
-  by_contra! hlt
-  have hlt : n < 2 * k := by exact_mod_cast (by linarith : (n : ℚ) < 2 * k)
-  rcases hp.eq_or_lt with h2 | h3
-  · obtain ⟨m, hm⟩ : 2 ∣ n := h2 ▸ Nat.minFac_dvd n
-    rw [← h2] at hk
-    omega
-  · nlinarith [Nat.mul_le_mul_left p hlt, Nat.mul_le_mul (by omega : 3 ≤ p) (by omega : 2 ≤ n)]
-
 /-- A finite group with commuting probability greater than `1 / 2` is nilpotent. -/
 theorem isNilpotent_of_one_half_lt_commProb (h : 1 / 2 < commProb G) : IsNilpotent G := by
   induction hn : Nat.card G using Nat.strong_induction_on generalizing G with
   | _ n ih =>
   rcases subsingleton_or_nontrivial G with hG | hG
   · infer_instance
-  have hZ : center G ≠ ⊥ := fun hZ ↦ h.not_ge (commProb_le_one_half_of_center_eq_bot hZ)
+  -- A group with trivial center has commuting probability at most `1 / 2`.
+  have hZ : center G ≠ ⊥ := by
+    intro hZ
+    have hc := commProb_le_index_center (G := G)
+    rw [hZ, index_bot, commProb_def'] at hc
+    set m := Nat.card G
+    set k := Nat.card (ConjClasses G)
+    set p := m.minFac
+    have hm : 1 < m := Finite.one_lt_card
+    have hp : 2 ≤ p := (Nat.minFac_prime hm.ne').two_le
+    have hk : p * k + 1 ≤ m + p := by
+      have hm : (0 : ℚ) < m := by positivity
+      have hp : (0 : ℚ) < p := by positivity
+      rw [div_le_div_iff₀ hm hp, add_mul, div_mul_cancel₀ _ hm.ne'] at hc
+      exact_mod_cast (by linarith : (p * k + 1 : ℚ) ≤ m + p)
+    rw [commProb_def', lt_div_iff₀ (Nat.cast_pos.mpr (by omega))] at h
+    have hlt : m < 2 * k := by exact_mod_cast (by linarith : (m : ℚ) < 2 * k)
+    rcases hp.eq_or_lt with h2 | h3
+    · obtain ⟨j, hj⟩ : 2 ∣ m := h2 ▸ Nat.minFac_dvd m
+      rw [← h2] at hk
+      omega
+    · nlinarith [Nat.mul_le_mul_left p hlt, Nat.mul_le_mul (by omega : 3 ≤ p) (by omega : 2 ≤ m)]
   refine of_quotient_center_nilpotent
     (ih _ ?_ (h.trans_le (center G).commProb_le_commProb_quotient) rfl)
   rw [← hn, (center G).card_eq_card_quotient_mul_card_subgroup]
