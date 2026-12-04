@@ -13,7 +13,7 @@ public import Mathlib.Probability.Process.Stopping
 
 This file contains results about the hitting times of stochastic processes. The definitions of
 hitting times and their deterministic properties are in `Mathlib/Dynamics/HittingTime.lean`.
-For a process `u : ι → Ω → β`, its hitting after time is
+For a process `u : ι → Ω → β`, its hitting after time `s` is
 `fun ω ↦ Function.hittingAfter (u · ω) s n`.
 
 ## Main results
