@@ -424,8 +424,13 @@ theorem comp_apply (f : BoundedOrderHom β γ) (g : BoundedOrderHom α β) (a : 
   rfl
 
 @[simp]
-theorem coe_comp_orderHom (f : BoundedOrderHom β γ) (g : BoundedOrderHom α β) :
+theorem toOrderHom_comp (f : BoundedOrderHom β γ) (g : BoundedOrderHom α β) :
     (f.comp g).toOrderHom = f.toOrderHom.comp g.toOrderHom :=
+  rfl
+
+@[deprecated toOrderHom_comp +typeChanged (since := "2026-12-04")]
+theorem coe_comp_orderHom (f : BoundedOrderHom β γ) (g : BoundedOrderHom α β) :
+    OrderHom.ofClass (f.comp g) = (OrderHom.ofClass f).comp (.ofClass g) :=
   rfl
 
 @[to_dual (attr := simp)]

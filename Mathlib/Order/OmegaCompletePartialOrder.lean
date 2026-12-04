@@ -518,7 +518,7 @@ protected lemma ωScottContinuous (f : α →𝒄 β) : ωScottContinuous f :=
 -- Not a `simp` lemma because in many cases projection is simpler than a generic coercion
 theorem toOrderHom_eq_ofClass (f : α →𝒄 β) : f.toOrderHom = .ofClass f := rfl
 
-@[deprecated (since := "2026-11-27")] alias toOrderHom_eq_coe := toOrderHom_eq_ofClass
+@[deprecated (since := "2026-12-04")] alias toOrderHom_eq_coe := toOrderHom_eq_ofClass
 
 @[simp] theorem coe_mk (f : α →o β) (hf) : ⇑(mk f hf) = f := rfl
 
@@ -630,7 +630,7 @@ theorem id_comp (f : β →𝒄 γ) : id.comp f = f := rfl
 theorem comp_assoc (f : γ →𝒄 δ) (g : β →𝒄 γ) (h : α →𝒄 β) : f.comp (g.comp h) = (f.comp g).comp h :=
   rfl
 
-@[deprecated OrderHom.coe_ofClass +typeChanged (since := "2026-11-27")]
+@[deprecated OrderHom.coe_ofClass +typeChanged (since := "2026-12-04")]
 theorem coe_apply (a : α) (f : α →𝒄 β) : (.ofClass f : α →o β) a = f a :=
   rfl
 
@@ -776,8 +776,8 @@ theorem ωSup_iterate_mem_fixedPoint (h : x ≤ f x) :
   · apply ωSup_le
     rintro (_ | n)
     · apply le_trans h
-      change ((iterateChain f.toOrderHom x h).map f.toOrderHom) 0 ≤
-        ωSup ((iterateChain f.toOrderHom x h).map f.toOrderHom)
+      change ((iterateChain f.toOrderHom x h).map f.toOrderHom) 0
+        ≤ ωSup ((iterateChain f.toOrderHom x h).map f.toOrderHom)
       apply le_ωSup
     · have : iterateChain f.toOrderHom x h (n.succ) =
           (iterateChain f.toOrderHom x h).map f.toOrderHom n :=

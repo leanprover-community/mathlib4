@@ -165,7 +165,7 @@ theorem coe_id : ⇑(PseudoEpimorphism.id α) = id := rfl
 @[simp, norm_cast]
 theorem toOrderHom_id : (PseudoEpimorphism.id α).toOrderHom = OrderHom.id := rfl
 
-@[deprecated toOrderHom_id +typeChanged (since := "2026-12-01")]
+@[deprecated toOrderHom_id +typeChanged (since := "2026-12-04")]
 theorem coe_id_orderHom : OrderHom.ofClass (PseudoEpimorphism.id α) = OrderHom.id := rfl
 
 variable {α}
@@ -188,7 +188,7 @@ theorem coe_comp (g : PseudoEpimorphism β γ) (f : PseudoEpimorphism α β) :
 theorem toOrderHom_comp (g : PseudoEpimorphism β γ) (f : PseudoEpimorphism α β) :
     (g.comp f).toOrderHom = g.toOrderHom.comp f.toOrderHom := rfl
 
-@[deprecated toOrderHom_comp +typeChanged (since := "2026-12-01")]
+@[deprecated toOrderHom_comp +typeChanged (since := "2026-12-04")]
 theorem coe_comp_orderHom (g : PseudoEpimorphism β γ) (f : PseudoEpimorphism α β) :
     OrderHom.ofClass (g.comp f) = (OrderHom.ofClass g).comp (.ofClass f) := rfl
 

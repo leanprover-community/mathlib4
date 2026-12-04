@@ -252,7 +252,7 @@ theorem ext (f g : α →o β) (h : (f : α → β) = g) : f = g :=
 
 @[simp] theorem coe_eq (f : α →o β) : .ofClass f = f := rfl
 
-@[deprecated (since := "2026-11-27")] alias _root_.OrderHomClass.coe_coe := OrderHom.coe_ofClass
+@[deprecated (since := "2026-12-04")] alias _root_.OrderHomClass.coe_coe := OrderHom.coe_ofClass
 
 /-- One can lift an unbundled monotone function to a bundled one. -/
 protected instance canLift : CanLift (α → β) (α →o β) (↑) Monotone where

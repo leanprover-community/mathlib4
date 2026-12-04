@@ -316,7 +316,7 @@ alias coe_monoidHom := coe_toMonoidHom
 @[to_additive (attr := simp)]
 theorem coe_toOrderHom (f : α →*o β) : ⇑f.toOrderHom = f := rfl
 
-@[to_additive (attr := deprecated OrderHom.coe_ofClass +typeChanged (since := "2026-11-27"))]
+@[to_additive (attr := deprecated OrderHom.coe_ofClass +typeChanged (since := "2026-12-04"))]
 theorem coe_orderHom (f : α →*o β) : ((.ofClass f : α →o β) : α → β) = f :=
   rfl
 
@@ -382,8 +382,13 @@ theorem toMonoidHom_comp (f : β →*o γ) (g : α →*o β) :
 alias coe_comp_monoidHom := toMonoidHom_comp
 
 @[to_additive]
-theorem coe_comp_orderHom (f : β →*o γ) (g : α →*o β) :
+theorem toOrderHom_comp (f : β →*o γ) (g : α →*o β) :
     (f.comp g).toOrderHom = f.toOrderHom.comp g.toOrderHom :=
+  rfl
+
+@[to_additive (attr := deprecated toOrderHom_comp +typeChanged (since := "2026-12-04"))]
+theorem coe_comp_orderHom (f : β →*o γ) (g : α →*o β) :
+    OrderHom.ofClass (f.comp g) = (OrderHom.ofClass f).comp (.ofClass g) :=
   rfl
 
 @[to_additive (attr := simp)]
@@ -477,7 +482,7 @@ theorem toMonoidHom_eq_coe (f : α →*o β) : f.toMonoidHom = f :=
 theorem toOrderHom_eq_ofClass (f : α →*o β) : f.toOrderHom = .ofClass f :=
   rfl
 
-@[to_additive (attr := deprecated (since := "2026-11-27"))] alias toOrderHom_eq_coe :=
+@[to_additive (attr := deprecated (since := "2026-12-04"))] alias toOrderHom_eq_coe :=
   toOrderHom_eq_ofClass
 
 end OrderedCommMonoid
@@ -557,7 +562,7 @@ theorem coe_mulEquiv (f : α ≃*o β) : ((f : α ≃* β) : α → β) = f :=
 @[simp]
 theorem coe_toOrderIso (f : α ≃*o β) : ⇑f.toOrderIso = f := rfl
 
-@[to_additive (attr := deprecated OrderIso.coe_ofClass +typeChanged (since := "2026-11-27"))]
+@[to_additive (attr := deprecated OrderIso.coe_ofClass +typeChanged (since := "2026-12-04"))]
 theorem coe_orderIso (f : α ≃*o β) : ((.ofClass f : α ≃o β) : α → β) = f :=
   rfl
 
