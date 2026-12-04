@@ -26,11 +26,9 @@ Formalize Karush-Kuhn-Tucker theorem
 ## Tags
 
 lagrange multiplier, local extremum
-
 -/
 
 public section
-
 
 open Filter Set
 
