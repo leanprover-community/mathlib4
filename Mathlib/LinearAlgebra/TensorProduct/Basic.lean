@@ -340,7 +340,7 @@ def mapOfCompatibleSMul : M ⊗[A] N →ₗ[S] M ⊗[R] N where
 @[simp] theorem mapOfCompatibleSMul_tmul (m n) : mapOfCompatibleSMul R A S M N (m ⊗ₜ n) = m ⊗ₜ n :=
   rfl
 
-@[simp] lemma toAddHom_mapOfCompatibleSMul :
+@[simp] lemma toAddMonoidHom_mapOfCompatibleSMul :
     mapOfCompatibleSMul R A S M N = mapOfCompatibleSMulAddMonoidHom R A M N := rfl
 
 /-- The map `mapOfCompatibleSMul` is surjective. Its kernel is characterized by the Lemma
