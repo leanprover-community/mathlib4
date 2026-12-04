@@ -215,6 +215,9 @@ theorem toFinset_def (s : RelSeries r) [DecidableEq α] : s.toFinset = Finset.un
 
 @[simp] theorem coe_toFinset_eq_setRange : (s.toFinset : Set α) = Set.range s := by ext; simp
 
+theorem finite_setRange (p : RelSeries r) : (Set.range p).Finite :=
+  coe_toFinset_eq_setRange ▸ p.toFinset.finite_toSet
+
 @[simp] theorem apply_mem {i} : s i ∈ s := Set.mem_range_self _
 
 @[simp] theorem toList_toFinset [DecidableEq α] : s.toList.toFinset = s.toFinset := by ext; simp
