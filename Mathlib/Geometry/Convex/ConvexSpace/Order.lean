@@ -37,7 +37,7 @@ section ConvexSpace
 variable [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] [ConvexSpace R X]
 
 instance : ConvexSpace R Xᵒᵈ :=
-  .ofInjectiveSection OrderDual.ofDual OrderDual.ofDual.injective (fun y ↦ .toDual y.1)
+  .ofInjectiveSection OrderDual.ofDual OrderDual.ofDual.injective (fun y ↦ .toDual y.val)
     (by simp) (by simp)
 
 @[simp]
@@ -128,7 +128,7 @@ variable [IsStrictOrderedRing R]
   classical simp [mass_eq_finsuppSum, sum_mapDomain_index]
 
 @[gcongr] lemma mass_mono (w : StdSimplex R X) (hst : s ⊆ t) : w.mass s ≤ w.mass t := by
-  classical rw [mass_eq_sum, mass_eq_sum]; gcongr; simp
+  classical rw [mass_eq_sum, mass_eq_sum]; gcongr
 
 @[simp] lemma mass_le_one : w.mass s ≤ 1 := by
   rw [← mass_add_mass_compl]; exact le_add_of_nonneg_right (mass_nonneg ..)
@@ -188,8 +188,7 @@ instance instPartialOrder : PartialOrder (StdSimplex R X) where
     have key {s : Set X} (hs : IsUpperSet s) : w₁.mass s = w₂.mass s := (h₁₂ hs).antisymm (h₂₁ hs)
     ext x
     have h := w₁.mass_Ici_eq_weights_add_mass_Ioi x
-    rw [key (isUpperSet_Ici x), key (isUpperSet_Ioi x),
-      w₂.mass_Ici_eq_weights_add_mass_Ioi x] at h
+    rw [key (.Ici x), key (.Ioi x), w₂.mass_Ici_eq_weights_add_mass_Ioi x] at h
     exact (add_right_cancel h).symm
 
 lemma le_iff_forall_isUpperSet :
@@ -207,15 +206,15 @@ lemma mass_mono_of_isLowerSet (hw : w₁ ≤ w₂) (hst : s ⊆ t) (ht : IsLower
     w₂.mass s ≤ w₁.mass t := by grw [hst, le_iff_forall_isLowerSet.1 hw ht]
 
 @[gcongr] lemma mass_Ici_mono (hw : w₁ ≤ w₂) : w₁.mass (Ici x) ≤ w₂.mass (Ici x) := by
-  gcongr; exact isUpperSet_Ici _
+  gcongr; exact .Ici _
 
 @[gcongr] lemma mass_Iic_mono (hw : w₁ ≤ w₂) : w₂.mass (Iic x) ≤ w₁.mass (Iic x) :=
-  mass_mono_of_isLowerSet hw .rfl <| isLowerSet_Iic _
+  mass_mono_of_isLowerSet hw .rfl <| .Iic _
 
 lemma mass_strictMono :
     StrictMono fun (w : StdSimplex R X) (s : UpperSet X) ↦ w.mass (s : Set X) := by
   intro w₁ w₂ h
-  refine lt_of_le_of_ne (fun s ↦ le_iff_forall_isUpperSet.1 h.le s.2) fun hmass ↦ h.ne ?_
+  refine lt_of_le_of_ne (fun s ↦ le_iff_forall_isUpperSet.1 h.le s.upper) fun hmass ↦ h.ne ?_
   exact le_antisymm h.le <| le_iff_forall_isUpperSet.2 fun s hs ↦ (congrFun hmass ⟨s, hs⟩).ge
 
 /-- If `w₁ ≤ w₂` and `w₁` puts all of its mass on an upper set `s`, then so does `w₂`. -/
@@ -229,12 +228,12 @@ lemma mass_eq_one_of_ge (hs : IsLowerSet s) (h : w₁ ≤ w₂) (h₂ : w₂.mas
 lemma forall_le_of_le (h : w₁ ≤ w₂) (h₁ : ∀ ⦃y⦄, w₁.weights y ≠ 0 → x ≤ y) :
     ∀ ⦃y⦄, w₂.weights y ≠ 0 → x ≤ y := by
   rw [← mass_Ici_eq_one_iff] at h₁ ⊢
-  exact mass_eq_one_of_le (isUpperSet_Ici x) h h₁
+  exact mass_eq_one_of_le (.Ici x) h h₁
 
 lemma forall_ge_of_le (h : w₁ ≤ w₂) (h₂ : ∀ ⦃y⦄, w₂.weights y ≠ 0 → y ≤ x) :
     ∀ ⦃y⦄, w₁.weights y ≠ 0 → y ≤ x := by
   rw [← mass_Iic_eq_one_iff] at h₂ ⊢
-  exact mass_eq_one_of_ge (isLowerSet_Iic x) h h₂
+  exact mass_eq_one_of_ge (.Iic x) h h₂
 
 lemma monotone_map {w : StdSimplex R I} : Monotone (w.map : (I → X) → StdSimplex R X) := by
   intro f g hfg s hs; rw [mass_map, mass_map]; gcongr; exact fun i hi ↦ hs (hfg i) hi
@@ -247,7 +246,7 @@ lemma map_le_map {w : StdSimplex R I} {f g : I → X} (hfg : f ≤ g) : w.map f 
 lemma single_le_single_iff : (single x : StdSimplex R X) ≤ single y ↔ x ≤ y := by
   classical
   simpa [le_iff_forall_isUpperSet, apply_ite, ite_apply, zero_lt_one.not_ge, not_imp_not]
-    using ⟨fun h ↦ by simpa using h (isUpperSet_Ici x), fun hxy s hs ↦ hs hxy⟩
+    using ⟨fun h ↦ by simpa using h (.Ici x), fun hxy s hs ↦ hs hxy⟩
 
 @[gcongr, to_dual self] alias ⟨_, single_mono⟩ := single_le_single_iff
 
