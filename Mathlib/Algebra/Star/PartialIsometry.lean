@@ -179,4 +179,39 @@ lemma isIdempotentElem_star_mul_self_iff_isIdempotentElem_mul_star_self :
   isIdempotentElem_star_mul_self_iff_isIdempotentElem_self_mul_star :=
   isIdempotentElem_star_mul_self_iff_isIdempotentElem_mul_star_self
 
+lemma isStarProjection_iff_isIdempotentElem_and_isStarPartialIsometry {p : R} :
+    IsStarProjection p ↔ IsIdempotentElem p ∧ IsStarPartialIsometry p := by
+  refine ⟨fun h ↦ ⟨h.isIdempotentElem, h.isStarPartialIsometry⟩, fun ⟨hp₁, hp₂⟩ ↦ ?_⟩
+  rw [isStarProjection_iff_star_mul_self_eq_self, ← sub_eq_zero, ← star_mul_self_eq_zero]
+  simp only [star_sub, star_mul, star_star, mul_sub, ← mul_assoc, sub_mul,
+    hp₂.star_mul_mul_star_self]
+  simp [← star_mul, hp₁.eq, mul_assoc]
+
+lemma isStarProjection_iff_isIdempotentElem_and_isStarNormal {p : R} :
+    IsStarProjection p ↔ IsIdempotentElem p ∧ IsStarNormal p := by
+  refine ⟨fun h ↦ ⟨h.isIdempotentElem, h.isStarNormal⟩, fun ⟨hp₁, hp₂⟩ ↦ ?_⟩
+  rw [isStarProjection_iff_star_mul_self_eq_self, ← sub_eq_zero, ← star_mul_self_eq_zero]
+  simp [sub_mul, mul_sub]
+  grind [IsIdempotentElem.eq]
+
+lemma IsIdempotentElem.isStarProjection_tfae {p : R} (hp : IsIdempotentElem p) :
+    List.TFAE
+      [ IsStarProjection p,
+        IsSelfAdjoint p,
+        IsStarNormal p,
+        IsStarPartialIsometry p ] := by
+  tfae_have 1 ↔ 2 := by simp [isStarProjection_iff, hp]
+  tfae_have 1 ↔ 3 := by simp [isStarProjection_iff_isIdempotentElem_and_isStarNormal, hp]
+  tfae_have 1 ↔ 4 := by simp [isStarProjection_iff_isIdempotentElem_and_isStarPartialIsometry, hp]
+  tfae_finish
+
+lemma IsIdempotentElem.isSelfAdjoint_iff_isStarNormal {p : R} (hp : IsIdempotentElem p) :
+    IsSelfAdjoint p ↔ IsStarNormal p := hp.isStarProjection_tfae.out 2 3
+
+lemma IsIdempotentElem.isSelfAdjoint_iff_isStarPartialIsometry {p : R} (hp : IsIdempotentElem p) :
+    IsSelfAdjoint p ↔ IsStarPartialIsometry p := hp.isStarProjection_tfae.out 2 4
+
+lemma IsIdempotentElem.isStarNormal_iff_isStarPartialIsometry {p : R} (hp : IsIdempotentElem p) :
+    IsStarNormal p ↔ IsStarPartialIsometry p := hp.isStarProjection_tfae.out 3 4
+
 end IsProperStar
