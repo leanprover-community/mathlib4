@@ -35,7 +35,7 @@ lemma isStarProjection_iff_quasispectrum_subset_and_isSelfAdjoint [Module ℝ A]
 
 section Normal
 variable [Module ℂ A] [IsScalarTower ℂ A A] [SMulCommClass ℂ A A]
-  [NonUnitalContinuousFunctionalCalculus ℂ A IsStarNormal]
+  [NonUnitalContinuousFunctionalCalculus ℂ A IsStarNormal] [IsProperStar A]
 
 theorem isStarProjection_iff_quasispectrum_subset_and_isStarNormal {p : A} :
     IsStarProjection p ↔ quasispectrum ℂ p ⊆ {0, 1} ∧ IsStarNormal p :=
@@ -55,7 +55,7 @@ lemma isStarProjection_iff_spectrum_subset_and_isSelfAdjoint [Algebra ℝ A]
     and_congr_left_iff.mpr fun h ↦ isIdempotentElem_iff_spectrum_subset ℝ p h
 
 theorem isStarProjection_iff_spectrum_subset_and_isStarNormal [Algebra ℂ A]
-    [NonUnitalContinuousFunctionalCalculus ℂ A IsStarNormal] {p : A} :
+    [NonUnitalContinuousFunctionalCalculus ℂ A IsStarNormal] [IsProperStar A] {p : A} :
     IsStarProjection p ↔ spectrum ℂ p ⊆ {0, 1} ∧ IsStarNormal p :=
   isStarProjection_iff_isIdempotentElem_and_isStarNormal (p := p).eq ▸
     and_congr_left_iff.mpr fun h ↦ isIdempotentElem_iff_spectrum_subset ℂ p h
