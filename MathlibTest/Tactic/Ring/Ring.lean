@@ -363,6 +363,19 @@ example {R : Type} [CommRing R] (u : ℤˣ) (x t1 t0 : R) :
     2 * -x * (-(((u * 1 : ℤˣ) : ℤ) : R) * t1) - ((u : ℤ) : R) * t0 =
       (((u * 1 : ℤˣ) : ℤ) : R) * (2 * x * t1 - t0) := by ring_nf
 
+private def keepLast (_ n : ℕ) := n
+
+-- Both atom orders and nested identity wrappers must avoid reducing `big`.
+example : big + id big = 2 * big := by ring!
+example : id big + big = 2 * big := by ring!
+example : keepLast 7 (id (big + big)) = 2 * big := by ring!
+example (P : ℕ → Prop) (h : P (2 * big)) : P (id (big + big)) := by
+  ring_nf! at h ⊢
+  exact h
+example (n : ℕ) : n + big + id big = n + 2 * big := by ring!
+example {R : Type} [CommSemiring R] (x : R) :
+    x ^ (big + id big) = x ^ (2 * big) := by ring!
+
 -- The two occurrences of the same atom have different syntax.
 example {R : Type} [CommSemiring R] (x : R) :
     x ^ (big + (let k := big; k)) = x ^ (2 * big) := by ring

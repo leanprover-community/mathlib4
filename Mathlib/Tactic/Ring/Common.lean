@@ -1244,21 +1244,15 @@ def evalDiv {a b : Q($α)} (rα : Q(Semifield $α)) (czα : Option Q(CharZero $�
   assumeInstancesCommute
   pure ⟨d, vd, q(div_pf $pc $pd)⟩
 
+theorem binOp_congr {α β γ : Type*} {f g : α → β → γ} {a a' : α} {b b' : β} {c : γ}
+    (hf : f = g) (ha : a = a') (hb : b = b') (hc : g a' b' = c) : f a b = c := by
+  subst_vars; rfl
+
 theorem add_congr (_ : a = a') (_ : b = b') (_ : a' + b' = c) : (a + b : R) = c := by
   subst_vars; rfl
 
-theorem hAdd_congr (_ : a = a') (_ : b = b') (_ : a' + b' = c)
-    {inst : HAdd R R R} (hinst : inst = @instHAdd R inferInstance) :
-    @HAdd.hAdd R R R inst a b = c := by
-  subst hinst; subst_vars; rfl
-
 theorem mul_congr (_ : a = a') (_ : b = b') (_ : a' * b' = c) : (a * b : R) = c := by
   subst_vars; rfl
-
-theorem hMul_congr (_ : a = a') (_ : b = b') (_ : a' * b' = c)
-    {inst : HMul R R R} (hinst : inst = @instHMul R inferInstance) :
-    @HMul.hMul R R R inst a b = c := by
-  subst hinst; subst_vars; rfl
 
 theorem nsmul_congr {a a' : ℕ} (_ : (a : ℕ) = a') (_ : b = b') (_ : a' • b' = c) :
     (a • (b : R)) = c := by
@@ -1271,11 +1265,6 @@ theorem zsmul_congr {R} [CommRing R] {b b' c : R} {a a' : ℤ} (_ : (a : ℤ) = 
 
 theorem pow_congr {b b' : ℕ} (_ : a = a') (_ : b = b')
     (_ : a' ^ b' = c) : (a ^ b : R) = c := by subst_vars; rfl
-
-theorem hPow_congr {b b' : ℕ} (_ : a = a') (_ : b = b') (_ : a' ^ b' = c)
-    {inst : HPow R ℕ R} (hinst : inst = @instHPow R ℕ inferInstance) :
-    @HPow.hPow R ℕ R inst a b = c := by
-  subst hinst; subst_vars; rfl
 
 theorem neg_congr {R} [CommRing R] {a a' b : R} (_ : a = a')
     (_ : -a' = b) : (-a : R) = b := by subst_vars; rfl
@@ -1299,6 +1288,23 @@ theorem smul_congr {R α : Type*} [CommSemiring α] [SMul R α]
 /-- A precomputed `Cache` for `ℕ`. -/
 def Cache.nat : Cache sℕ := { rα := none, dsα := none, czα := some q(inferInstance) }
 
+/-- Recognize a fully applied transparent wrapper `fun ... x => x` around a closed argument.
+Prove equality of the functions before applying them, so the kernel need not reduce `x`. -/
+private def unwrapId? (e : Q($α)) (red : Lean.Meta.TransparencyMode) :
+    MetaM (Option ((x : Q($α)) × Q($e = $x))) := do
+  let .app f x := e.consumeMData | return none
+  if x.hasFVar || x.hasMVar then return none
+  let .const n _ := f.getAppFn | return none
+  let info@(.defnInfo d) ← Lean.getConstInfo n | return none
+  unless d.value.getLambdaBody == .bvar 0 && d.value.getNumHeadLambdas == f.getAppNumArgs + 1 do
+    return none
+  unless ← withTransparency red <| canUnfold info do return none
+  have f : Q($α → $α) := f
+  have x : Q($α) := x
+  have : $e =Q $f $x := ⟨⟩
+  have : $f =Q fun x : $α => x := ⟨⟩
+  return some ⟨x, q(congrFun (show $f = (fun x : $α => x) from rfl) $x)⟩
+
 /-- Checks whether `e` would be processed by `eval` as a ring expression,
 or otherwise if it is an atom or something simplifiable via `norm_num`.
 
@@ -1313,7 +1319,9 @@ Returns:
 -- Note this is not the same as whether the result of `eval` is an atom. (e.g. consider `x + 0`.)
 def isAtomOrDerivable
     (c : Cache sα) (e : Q($α)) : AtomM (Option (Option (Result (ExSum bt sα) e))) := do
-  let els := try
+  let els := do
+    if (← unwrapId? e (← read).red).isSome then return none
+    try
       pure <| some <| some (← rc.derive e)
     catch _ => pure (some none)
   let .const n _ := (← withReducible <| whnf e).getAppFn | els
@@ -1330,18 +1338,20 @@ def isAtomOrDerivable
 
 end
 
-/-- If `e` reduces to `@op t₁ t₂ t₃ inst a b` with `inst` syntactically different from, yet
-definitionally equal to, `stdInst`, return `some inst`. Used so `eval` bridges instance-path
-differences without forcing the kernel to reduce closed operands. -/
-private def diffBinOpInst (e : Expr) (op : Lean.Name) (a b stdInst : Expr) :
-    MetaM (Option Expr) := do
-  let e' := e.consumeMData
-  if e'.isAppOfArity op 6 && (e'.getArg! 4).consumeMData == a.consumeMData &&
-      (e'.getArg! 5).consumeMData == b.consumeMData then
-    let inst := e'.getArg! 3
-    if inst != stdInst && (← withNewMCtxDepth <| isDefEq inst stdInst) then
-      return some inst
-  return none
+/-- Bridge equal operation instances at the function level, before applying their operands.
+For the usual instance the caller can use its smaller, operation-specific congruence proof. -/
+private def binOpCongr? {v : Lean.Level} {β : Q(Type v)} {a a' c : Q($α)} {b b' : Q($β)}
+    (e : Q($α)) (reduced : Expr) (op : Q($α → $β → $α)) (pa : Q($a = $a')) (pb : Q($b = $b'))
+    (p : Q($op $a' $b' = $c)) : MetaM (Option Q($e = $c)) := do
+  let .app (.app f lhs) rhs := reduced.consumeMData | return none
+  if f == op then return none
+  unless f.isAppOfArity op.getAppFn.constName! 4 && lhs.consumeMData == a.consumeMData &&
+      rhs.consumeMData == b.consumeMData do return none
+  unless ← withNewMCtxDepth <| isDefEq f.appArg! op.appArg! do return none
+  have f : Q($α → $β → $α) := f
+  have : $f =Q $op := ⟨⟩
+  have : $e =Q $f $a $b := ⟨⟩
+  return some q(binOp_congr (f := $f) (g := $op) rfl $pa $pb $p)
 
 variable (rcℕ : RingCompute btℕ sℕ) in
 
@@ -1361,6 +1371,9 @@ partial def eval {u : Lean.Level}
     {α : Q(Type u)} {bt : Q($α) → Type} {sα : Q(CommSemiring $α)} (rc : RingCompute bt sα)
     (c : Cache sα) (e : Q($α)) : AtomM (Result (ExSum bt sα) e) := Lean.withIncRecDepth do
   let els := do
+    if let some ⟨x, hx⟩ ← unwrapId? e (← read).red then
+      let ⟨y, vy, hy⟩ ← eval rc c x
+      return ⟨y, vy, q(Eq.trans $hx $hy)⟩
     try rc.derive e
     catch _ => evalAtom rc rcℕ e
   let e' ← withReducible <| whnf e
@@ -1371,24 +1384,16 @@ partial def eval {u : Lean.Level}
       let ⟨_, va, pa⟩ ← eval rc c a
       let ⟨_, vb, pb⟩ ← eval rc c b
       let ⟨c, vc, p⟩ ← evalAdd rc rcℕ va vb
-      if let some (inst : Q(HAdd $α $α $α)) ←
-          diffBinOpInst e' ``HAdd.hAdd a b q(@instHAdd $α _) then
-        have : $inst =Q @instHAdd $α inferInstance := ⟨⟩
-        have : $e =Q @HAdd.hAdd $α $α $α $inst $a $b := ⟨⟩
-        return ⟨c, vc, q(hAdd_congr $pa $pb $p (inst := $inst) rfl)⟩
-      pure ⟨c, vc, q(add_congr $pa $pb $p)⟩
+      let bridge ← binOpCongr? e e' q(@HAdd.hAdd $α $α $α _) pa pb p
+      pure ⟨c, vc, bridge.getD q(add_congr $pa $pb $p)⟩
     | _ => els
   | ``HMul.hMul, _, _ | ``Mul.mul, _, _ => match e with
     | ~q($a * $b) =>
       let ⟨_, va, pa⟩ ← eval rc c a
       let ⟨_, vb, pb⟩ ← eval rc c b
       let ⟨c, vc, p⟩ ← evalMul rc rcℕ va vb
-      if let some (inst : Q(HMul $α $α $α)) ←
-          diffBinOpInst e' ``HMul.hMul a b q(@instHMul $α _) then
-        have : $inst =Q @instHMul $α inferInstance := ⟨⟩
-        have : $e =Q @HMul.hMul $α $α $α $inst $a $b := ⟨⟩
-        return ⟨c, vc, q(hMul_congr $pa $pb $p (inst := $inst) rfl)⟩
-      pure ⟨c, vc, q(mul_congr $pa $pb $p)⟩
+      let bridge ← binOpCongr? e e' q(@HMul.hMul $α $α $α _) pa pb p
+      pure ⟨c, vc, bridge.getD q(mul_congr $pa $pb $p)⟩
     | _ => els
   | ``HSMul.hSMul, _, _ | ``SMul.smul, _, _ => match e with
     | ~q(@HSMul.hSMul $R _ _ (@instHSMul _ _ $inst) $r $a) =>
@@ -1406,12 +1411,8 @@ partial def eval {u : Lean.Level}
       let ⟨_, vb, pb⟩ ← eval rcℕ .nat b
       let vb' := vb.toExSumNat'
       let ⟨c, vc, p⟩ ← evalPow rc rcℕ va vb'
-      if let some (inst : Q(HPow $α ℕ $α)) ←
-          diffBinOpInst e' ``HPow.hPow a b q(@instHPow $α ℕ _) then
-        have : $inst =Q @instHPow $α ℕ inferInstance := ⟨⟩
-        have : $e =Q @HPow.hPow $α ℕ $α $inst $a $b := ⟨⟩
-        return ⟨c, vc, q(hPow_congr $pa $pb $p (inst := $inst) rfl)⟩
-      pure ⟨c, vc, q(pow_congr $pa $pb $p)⟩
+      let bridge ← binOpCongr? e e' q(@HPow.hPow $α ℕ $α _) pa pb p
+      pure ⟨c, vc, bridge.getD q(pow_congr $pa $pb $p)⟩
     | _ => els
   | ``Neg.neg, some rα, _ => match e with
     | ~q(-$a) =>

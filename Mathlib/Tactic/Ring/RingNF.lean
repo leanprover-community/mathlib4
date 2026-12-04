@@ -100,42 +100,24 @@ theorem add_neg {R} [Ring R] (a b : R) : a + -b = a - b := (sub_eq_add_neg ..).s
 theorem nat_rawCast_0 : (Nat.rawCast 0 : R) = 0 := by simp
 theorem nat_rawCast_1 : (Nat.rawCast 1 : R) = 1 := by simp
 theorem nat_rawCast_2 [Nat.AtLeastTwo n] : (Nat.rawCast n : R) = OfNat.ofNat n := rfl
-theorem sNat_rawCast_2 [h : Nat.AtLeastTwo n] :
-    @Nat.rawCast ℕ (@AddCommMonoidWithOne.toAddMonoidWithOne ℕ
-      (@NonAssocSemiring.toAddCommMonoidWithOne ℕ
-        (@Semiring.toNonAssocSemiring ℕ (@CommSemiring.toSemiring ℕ Nat.instCommSemiring)))) n =
-      @OfNat.ofNat ℕ n (@instOfNatAtLeastTwo ℕ n
-        (@AddMonoidWithOne.toNatCast ℕ (@AddCommMonoidWithOne.toAddMonoidWithOne ℕ
-          (@NonAssocSemiring.toAddCommMonoidWithOne ℕ
-            (@Semiring.toNonAssocSemiring ℕ (@CommSemiring.toSemiring ℕ Nat.instCommSemiring)))))
-        h) :=
-  Eq.symm rfl
 theorem int_rawCast_neg {R} [Ring R] : (Int.rawCast (.negOfNat n) : R) = -Nat.rawCast n := by simp
 theorem nnrat_rawCast {R} [DivisionSemiring R] :
     (NNRat.rawCast n d : R) = Nat.rawCast n / Nat.rawCast d := by simp
 theorem rat_rawCast_neg {R} [DivisionRing R] :
     (Rat.rawCast (.negOfNat n) d : R) = Int.rawCast (.negOfNat n) / Nat.rawCast d := by simp
 
-private def sNatAMWOInst : Expr :=
-  q(@AddCommMonoidWithOne.toAddMonoidWithOne ℕ
-    (@NonAssocSemiring.toAddCommMonoidWithOne ℕ
-      (@Semiring.toNonAssocSemiring ℕ (@CommSemiring.toSemiring ℕ Nat.instCommSemiring))))
-
 /-- Simproc rewriting `@Nat.rawCast ℕ _ n` (`n ≥ 2`) with an explicit proof so `simp` does not rely
 on kernel definitional equality on sibling closed `ℕ` operands. -/
 def rawCastNat2Simproc : Simp.Simproc := fun e => do
   let e' := e.consumeMData
-  if e'.isAppOfArity ``Nat.rawCast 3 && e'.getArg! 1 == sNatAMWOInst then
+  if e'.isAppOfArity ``Nat.rawCast 3 &&
+      e'.getArg! 1 == Common.instAddMonoidWithOneOfCS Common.sℕ then
     have n : Q(ℕ) := e'.getArg! 2
     let some k := n.rawNatLit? | return .continue
     if k ≥ 2 then
       let h ← synthInstanceQ q(Nat.AtLeastTwo $n)
-      let rhs : Q(ℕ) := q(@OfNat.ofNat ℕ $n (@instOfNatAtLeastTwo ℕ $n
-        (@AddMonoidWithOne.toNatCast ℕ (@AddCommMonoidWithOne.toAddMonoidWithOne ℕ
-          (@NonAssocSemiring.toAddCommMonoidWithOne ℕ
-            (@Semiring.toNonAssocSemiring ℕ (@CommSemiring.toSemiring ℕ Nat.instCommSemiring)))))
-        $h))
-      return .done { expr := rhs, proof? := some q(@sNat_rawCast_2 $n $h) }
+      let pf := q(@nat_rawCast_2 ℕ Nat.instCommSemiring $n $h)
+      return .done { expr := (← inferType pf).appArg!, proof? := some pf }
   return .continue
 
 /-- A cleanup routine, which simplifies normalized polynomials to a more human-friendly format. -/
