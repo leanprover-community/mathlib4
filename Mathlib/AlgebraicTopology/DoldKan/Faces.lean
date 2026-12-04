@@ -5,8 +5,8 @@ Authors: Joël Riou
 -/
 module
 
+public meta import Mathlib.Tactic.Ring
 public import Mathlib.AlgebraicTopology.DoldKan.Homotopies
-public import Mathlib.Tactic.Ring
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

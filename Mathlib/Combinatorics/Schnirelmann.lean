@@ -10,8 +10,8 @@ public import Mathlib.Data.Nat.ModEq
 public import Mathlib.Data.Nat.Prime.Defs
 public import Mathlib.Order.Interval.Finset.Nat
 
+meta import Mathlib.Tactic.Rify
 import Mathlib.Order.ConditionallyCompleteLattice.Indexed
-import Mathlib.Tactic.Rify
 
 /-!
 # Schnirelmann density

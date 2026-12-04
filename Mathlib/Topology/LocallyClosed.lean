@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.NhdsWithin
 
-import Mathlib.Tactic.TFAE
+meta import Mathlib.Tactic.TFAE
 
 /-!
 # Locally closed sets

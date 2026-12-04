@@ -5,9 +5,9 @@ Authors: Antoine Labelle, Rémi Bottinelli
 -/
 module
 
+public meta import Mathlib.Tactic.Common
 public import Mathlib.Combinatorics.Quiver.Symmetric
 public import Mathlib.Logic.Equiv.Sum
-public import Mathlib.Tactic.Common
 
 import Mathlib.Combinatorics.Quiver.Cast
 import Mathlib.Data.Sum.Basic

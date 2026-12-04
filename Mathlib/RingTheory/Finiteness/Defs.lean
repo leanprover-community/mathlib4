@@ -5,9 +5,9 @@ Authors: Johan Commelin
 -/
 module
 
+public meta import Mathlib.Tactic.Algebraize
 public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.RingTheory.Ideal.Span
-public import Mathlib.Tactic.Algebraize
 
 import Mathlib.Data.Set.Finite.Lemmas
 

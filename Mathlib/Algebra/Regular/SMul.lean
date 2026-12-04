@@ -5,11 +5,11 @@ Authors: Damiano Testa
 -/
 module
 
+public meta import Mathlib.Tactic.Push
 public import Mathlib.Algebra.Group.Action.Defs
 public import Mathlib.Algebra.Group.Basic
 public import Mathlib.Algebra.Group.Units.Defs
 public import Mathlib.Tactic.Convert
-public import Mathlib.Tactic.Push
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

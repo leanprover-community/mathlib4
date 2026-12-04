@@ -8,10 +8,10 @@ module
 public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 
+meta import Mathlib.Tactic.NormNum
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.LinearAlgebra.TensorProduct.Pi
 import Mathlib.RingTheory.Localization.Module
-import Mathlib.Tactic.NormNum
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

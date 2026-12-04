@@ -6,6 +6,7 @@ Authors: Calle Sönne
 module
 
 public import Mathlib.CategoryTheory.Bicategory.Functor.StrictlyUnitary
+public import Mathlib.CategoryTheory.Bicategory.Strict.Basic
 
 /-!
 # Strict pseudofunctors

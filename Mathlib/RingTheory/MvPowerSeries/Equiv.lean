@@ -5,11 +5,11 @@ Authors: Bingyu Xia, Wenrong Zou
 -/
 module
 
+public meta import Mathlib.Tactic.ContinuousFunctionalCalculus
 public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import Mathlib.RingTheory.MvPolynomial.Ideal
 public import Mathlib.RingTheory.MvPowerSeries.Rename
 public import Mathlib.RingTheory.PowerSeries.Substitution
-public import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 import Mathlib.RingTheory.PowerSeries.Ideal
 

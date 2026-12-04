@@ -8,7 +8,7 @@ module
 public import Mathlib.Combinatorics.Additive.AP.Three.Behrend
 public import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
 
-import Mathlib.Tactic.Qify
+meta import Mathlib.Tactic.Qify
 
 /-!
 # The Ruzsa-Szemerédi problem

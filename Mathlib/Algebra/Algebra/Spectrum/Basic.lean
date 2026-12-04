@@ -5,11 +5,11 @@ Authors: Jireh Loreaux
 -/
 module
 
+public meta import Mathlib.Tactic.NoncommRing
 public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 public import Mathlib.Algebra.Star.Pointwise
 public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.RingTheory.Ideal.Nonunits
-public import Mathlib.Tactic.NoncommRing
 
 /-!
 # Spectrum of an element in an algebra

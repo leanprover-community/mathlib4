@@ -5,8 +5,8 @@ Authors: David Kurniadi Angdinata
 -/
 module
 
+public meta import Mathlib.Tactic.IntervalCases
 public import Mathlib.Algebra.Polynomial.Splits
-public import Mathlib.Tactic.IntervalCases
 
 /-!
 # Cubics and discriminants

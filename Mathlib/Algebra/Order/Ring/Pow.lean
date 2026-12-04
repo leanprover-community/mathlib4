@@ -5,8 +5,8 @@ Authors: Yury Kudryashov
 -/
 module
 
+public meta import Mathlib.Tactic.Abel
 public import Mathlib.Data.Nat.Cast.Order.Ring
-public import Mathlib.Tactic.Abel
 
 /-! # Bernoulli's inequality
 

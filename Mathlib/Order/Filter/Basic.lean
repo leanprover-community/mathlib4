@@ -5,10 +5,10 @@ Authors: Johannes Hölzl, Jeremy Avigad
 -/
 module
 
+public meta import Mathlib.Tactic.ToFun
 public import Mathlib.Algebra.Group.Pi.Basic
 public import Mathlib.Data.Set.Lattice.Bounded
 public import Mathlib.Order.Filter.Defs
-public import Mathlib.Tactic.ToFun
 
 /-!
 # Theory of filters on sets

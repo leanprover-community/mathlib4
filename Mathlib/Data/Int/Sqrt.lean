@@ -5,8 +5,8 @@ Authors: Kenny Lau
 -/
 module
 
+public meta import Mathlib.Tactic.Common
 public import Mathlib.Data.Nat.Sqrt
-public import Mathlib.Tactic.Common
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

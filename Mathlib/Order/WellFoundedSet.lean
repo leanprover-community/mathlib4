@@ -5,11 +5,11 @@ Authors: Aaron Anderson
 -/
 module
 
+public meta import Mathlib.Tactic.TFAE
 public import Mathlib.Order.Prod.Lex.Basic
 public import Mathlib.Order.RelIso.Set
 public import Mathlib.Order.Sigma.Lex
 public import Mathlib.Order.WellQuasiOrder
-public import Mathlib.Tactic.TFAE
 
 /-!
 # Well-founded sets

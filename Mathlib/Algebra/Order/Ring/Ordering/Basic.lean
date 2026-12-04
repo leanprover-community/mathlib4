@@ -7,10 +7,10 @@ module
 
 public import Mathlib.Algebra.Order.Ring.Ordering.Defs
 
+meta import Mathlib.Tactic.FieldSimp
+meta import Mathlib.Tactic.LinearCombination
+meta import Mathlib.Tactic.Ring
 import Mathlib.Algebra.Field.IsField
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
 
 /-!
 # Ring orderings

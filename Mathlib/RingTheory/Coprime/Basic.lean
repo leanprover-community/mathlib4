@@ -5,9 +5,9 @@ Authors: Kenny Lau, Ken Lee, Chris Hughes
 -/
 module
 
+public meta import Mathlib.Tactic.Ring
 public import Mathlib.Algebra.Group.Action.Units
 public import Mathlib.Algebra.GroupWithZero.Associated
-public import Mathlib.Tactic.Ring
 
 import Mathlib.Algebra.Group.Nat.Units
 import Mathlib.Algebra.Ring.Divisibility.Basic

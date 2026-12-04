@@ -7,8 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Reindex
 
+meta import Mathlib.Tactic.Field
 import Mathlib.GroupTheory.GroupAction.Ring
-import Mathlib.Tactic.Field
 
 /-!
 # Transvections

@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Basic.ENNReal.Holder
 
-import Mathlib.Tactic.LinearCombination
+meta import Mathlib.Tactic.LinearCombination
 
 /-!
 # Real conjugate exponents

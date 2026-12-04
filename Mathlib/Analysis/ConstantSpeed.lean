@@ -7,9 +7,9 @@ module
 
 public import Mathlib.Topology.EMetricSpace.VariationOnFromTo
 
+meta import Mathlib.Tactic.ContinuousFunctionalCalculus
 import Mathlib.Algebra.Order.BigOperators.Expect
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-!
 # Constant speed

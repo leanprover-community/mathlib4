@@ -5,6 +5,7 @@ Authors: Frédéric Dupuis
 -/
 module
 
+public meta import Mathlib.Tactic.LinearCombination
 public import Mathlib.Algebra.Algebra.IsSimpleRing
 public import Mathlib.Algebra.BigOperators.Balance
 public import Mathlib.Algebra.Order.BigOperators.Expect
@@ -14,7 +15,6 @@ public import Mathlib.Analysis.Normed.Group.RadialFunction
 public import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
 public import Mathlib.Analysis.Normed.Ring.Finite
 public import Mathlib.Analysis.Real.Sqrt
-public import Mathlib.Tactic.LinearCombination
 
 /-!
 # `RCLike`: a typeclass for ℝ or ℂ

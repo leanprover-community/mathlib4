@@ -9,7 +9,7 @@ public import Mathlib.Algebra.ContinuedFractions.Computation.CorrectnessTerminat
 public import Mathlib.Algebra.ContinuedFractions.Determinant
 public import Mathlib.Data.Nat.Fib.Basic
 
-import Mathlib.Tactic.Monotonicity
+meta import Mathlib.Tactic.Monotonicity
 
 /-!
 # Approximations for Continued Fraction Computations (`GenContFract.of`)

@@ -7,7 +7,7 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 
-import Mathlib.Tactic.Abel
+meta import Mathlib.Tactic.Abel
 
 /-! # Extra lemmas about invertible matrices
 

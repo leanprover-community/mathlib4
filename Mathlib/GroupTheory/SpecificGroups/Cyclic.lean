@@ -5,16 +5,16 @@ Authors: Johannes Hölzl
 -/
 module
 
+public meta import Mathlib.Tactic.IntervalCases
 public import Mathlib.Data.Nat.Totient
 public import Mathlib.Data.ZMod.Aut
 public import Mathlib.GroupTheory.Exponent
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
 public import Mathlib.GroupTheory.Subgroup.Simple
-public import Mathlib.Tactic.IntervalCases
 
+meta import Mathlib.Tactic.Group
 import Mathlib.Algebra.Group.TypeTags.Finite
 import Mathlib.Algebra.Order.Hom.TypeTags
-import Mathlib.Tactic.Group
 
 /-!
 # Further properties of cyclic groups

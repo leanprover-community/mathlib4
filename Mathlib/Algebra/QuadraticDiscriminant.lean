@@ -5,11 +5,11 @@ Authors: Zhouhang Zhou
 -/
 module
 
-public import Mathlib.Tactic.Linarith.Frontend
+public meta import Mathlib.Tactic.Linarith.Frontend
 
+meta import Mathlib.Tactic.Field
+meta import Mathlib.Tactic.LinearCombination
 import Mathlib.Order.Filter.AtTopBot.Field
-import Mathlib.Tactic.Field
-import Mathlib.Tactic.LinearCombination
 
 /-!
 # Quadratic discriminants and roots of a quadratic

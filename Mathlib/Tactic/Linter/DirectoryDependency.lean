@@ -254,6 +254,9 @@ def allowedImportDirs : NamePrefixRel := .ofArray #[
   (`Mathlib.Logic, `Mathlib.Algebra.Notation),
   (`Mathlib.Logic, `Mathlib.Algebra.NeZero),
   (`Mathlib.Logic, `Mathlib.Algebra.Order),
+  -- Only contains library notes. `Mathlib.Basic.Nontrivial.Defs` imports it for a docstring
+  -- reference, and it is loaded through `meta` imports of tactics.
+  (`Mathlib.Logic, `Mathlib.Algebra.HierarchyDesign),
   (`Mathlib.Logic, `Mathlib.Data),
   -- TODO: this next dependency should be made more fine-grained.
   (`Mathlib.Logic, `Mathlib.Order),

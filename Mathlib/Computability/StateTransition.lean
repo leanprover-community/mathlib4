@@ -8,7 +8,7 @@ module
 public import Mathlib.Algebra.Order.Group.Nat
 public import Mathlib.Data.PFun
 
-import Mathlib.Tactic.Common
+meta import Mathlib.Tactic.Common
 import Mathlib.Tactic.SetLike
 
 set_option doc.verso true

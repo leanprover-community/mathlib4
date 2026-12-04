@@ -8,11 +8,11 @@ module
 public import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
 public import Mathlib.RingTheory.Finiteness.Defs
 
+meta import Mathlib.Tactic.Module
 import Mathlib.Algebra.Module.Submodule.EqLocus
 import Mathlib.Algebra.Module.TransferInstance
 import Mathlib.RingTheory.Finiteness.Basic
 import Mathlib.RingTheory.Finiteness.Prod
-import Mathlib.Tactic.Module
 
 /-!
 # Homogenization of an affine space

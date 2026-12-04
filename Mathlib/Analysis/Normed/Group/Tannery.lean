@@ -8,9 +8,9 @@ module
 public import Mathlib.Analysis.Normed.Ring.Basic
 public import Mathlib.Analysis.Real.Sqrt
 
+meta import Mathlib.Tactic.ContinuousFunctionalCalculus
 import Mathlib.Algebra.Order.BigOperators.Expect
 import Mathlib.Analysis.Normed.Group.InfiniteSum
-import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-!
 # Tannery's theorem

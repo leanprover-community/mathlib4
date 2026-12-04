@@ -5,8 +5,9 @@ Authors: Tim Baumann, Stephen Morgan, Kim Morrison, Floris van Doorn
 -/
 module
 
-public import Mathlib.Tactic.CategoryTheory.Map
-public import Mathlib.Tactic.CategoryTheory.Reassoc
+public meta import Mathlib.Tactic.CategoryTheory.Map
+public meta import Mathlib.Tactic.CategoryTheory.Reassoc
+public import Mathlib.Logic.Equiv.Defs
 
 /-!
 # Isomorphisms

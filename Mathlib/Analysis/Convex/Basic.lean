@@ -5,12 +5,12 @@ Authors: Alexander Bentkamp, Yury Kudryashov, Yaël Dillies
 -/
 module
 
+public meta import Mathlib.Tactic.Field
 public import Mathlib.Analysis.Convex.Star
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
-public import Mathlib.Tactic.Field
 
+meta import Mathlib.Tactic.NoncommRing
 import Mathlib.Algebra.Ring.Action.Pointwise.Set
-import Mathlib.Tactic.NoncommRing
 
 /-!
 # Convex sets

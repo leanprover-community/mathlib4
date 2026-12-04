@@ -5,9 +5,9 @@ Authors: Johannes Hölzl, Mario Carneiro
 -/
 module
 
+public meta import Mathlib.Tactic.Common
 public import Mathlib.Algebra.Group.Defs
 public import Mathlib.Data.Rat.Init
-public import Mathlib.Tactic.Common
 
 import Mathlib.Data.Nat.Basic
 import Mathlib.Order.Basic

@@ -5,9 +5,9 @@ Authors: Bhavik Mehta
 -/
 module
 
+public meta import Mathlib.Tactic.ToAdditive
 public import Mathlib.Basic.Finite.Defs
 public import Mathlib.Data.Finset.Defs
-public import Mathlib.Tactic.ToAdditive
 
 import Mathlib.Topology.Compactness.Compact
 

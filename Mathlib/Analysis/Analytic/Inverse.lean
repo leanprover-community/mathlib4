@@ -5,8 +5,8 @@ Authors: Sébastien Gouëzel
 -/
 module
 
+public meta import Mathlib.Tactic.Positivity
 public import Mathlib.Analysis.Analytic.Composition
-public import Mathlib.Tactic.Positivity
 
 import Mathlib.Analysis.Analytic.Linear
 

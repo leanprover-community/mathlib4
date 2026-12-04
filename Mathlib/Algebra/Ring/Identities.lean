@@ -5,7 +5,7 @@ Authors: Bryan Gin-ge Chen, Kevin Lacker
 -/
 module
 
-public import Mathlib.Tactic.Ring
+public meta import Mathlib.Tactic.Ring
 
 /-!
 # Identities

@@ -8,7 +8,7 @@ module
 public import Mathlib.RingTheory.PowerSeries.Inverse
 public import Mathlib.RingTheory.PowerSeries.Substitution
 
-import Mathlib.Tactic.Ring.NamePowerVars
+meta import Mathlib.Tactic.Ring.NamePowerVars
 
 /-! # Exponential module of a commutative ring
 

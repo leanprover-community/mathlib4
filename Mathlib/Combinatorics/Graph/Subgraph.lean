@@ -5,8 +5,8 @@ Authors: Peter Nelson, Jun Kwon
 -/
 module
 
+public meta import Mathlib.Tactic.TFAE
 public import Mathlib.Combinatorics.Graph.Basic
-public import Mathlib.Tactic.TFAE
 
 /-!
 # Subgraphs of multigraphs

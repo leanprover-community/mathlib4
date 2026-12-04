@@ -8,7 +8,7 @@ module
 public import Mathlib.Algebra.Ring.Idempotent
 public import Mathlib.Analysis.Normed.Group.Basic
 
-import Mathlib.Tactic.NoncommRing
+meta import Mathlib.Tactic.NoncommRing
 
 /-!
 # M-structure

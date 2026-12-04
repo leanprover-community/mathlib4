@@ -9,7 +9,7 @@ public import Mathlib.Algebra.Group.Nat.Defs
 public import Mathlib.Algebra.Homology.ComplexShape
 public import Mathlib.Algebra.Ring.Int.Defs
 
-import Mathlib.Tactic.Push
+meta import Mathlib.Tactic.Push
 
 /-! # Embeddings of complex shapes
 

@@ -7,9 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.HaarToSphere
 
+meta import Mathlib.Tactic.MoveAdd
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.Layercake
-import Mathlib.Tactic.MoveAdd
 
 /-!
 # The integral of the real power of a nonnegative function

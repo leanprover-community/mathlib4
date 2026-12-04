@@ -5,14 +5,14 @@ Authors: Joseph Myers
 -/
 module
 
+public meta import Mathlib.Tactic.LinearCombination
+public meta import Mathlib.Tactic.ModuleNF
+public meta import Mathlib.Tactic.Positivity.Basic
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.NoZeroSMulDivisors.Basic
 public import Mathlib.Algebra.Order.Algebra
 public import Mathlib.Algebra.Ring.Subring.Units
 public import Mathlib.LinearAlgebra.LinearIndependent.Defs
-public import Mathlib.Tactic.LinearCombination
-public import Mathlib.Tactic.ModuleNF
-public import Mathlib.Tactic.Positivity.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

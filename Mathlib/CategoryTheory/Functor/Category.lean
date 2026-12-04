@@ -5,8 +5,10 @@ Authors: Tim Baumann, Stephen Morgan, Kim Morrison, Floris van Doorn
 -/
 module
 
+public import Mathlib.CategoryTheory.Functor.Basic
 public import Mathlib.CategoryTheory.Iso
 public import Mathlib.CategoryTheory.NatTrans
+public import Mathlib.Combinatorics.Quiver.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

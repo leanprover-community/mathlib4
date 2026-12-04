@@ -5,9 +5,9 @@ Authors: Josha Dekker
 -/
 module
 
+public meta import Mathlib.Tactic.NormNum
 public import Mathlib.Order.Filter.CountableInter
 public import Mathlib.SetTheory.Cardinal.Regular
-public import Mathlib.Tactic.NormNum
 
 import Mathlib.Order.Filter.Finite
 

@@ -7,8 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
+meta import Mathlib.Tactic.Positivity.Finset
 import Mathlib.Analysis.RCLike.Lemmas
-import Mathlib.Tactic.Positivity.Finset
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

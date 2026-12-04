@@ -7,8 +7,8 @@ Authors: Chris Hughes, Abhimanyu Pallavi Sudhir, Jean Lo, Calle Sönne, Sébasti
 module
 
 public meta import Mathlib.Data.Nat.NthRoot.Defs
+public meta import Mathlib.Tactic.Rify
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic.Rify
 
 import Mathlib.Tactic.Basify.Attr
 

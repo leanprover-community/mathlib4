@@ -5,9 +5,9 @@ Authors: Simon Hudon
 -/
 module
 
+public meta import Mathlib.Tactic.Common
 public import Mathlib.Control.Basic
 public import Mathlib.Control.Functor
-public import Mathlib.Tactic.Common
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

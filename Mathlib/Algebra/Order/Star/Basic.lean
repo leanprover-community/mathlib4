@@ -5,13 +5,13 @@ Authors: Kim Morrison
 -/
 module
 
+public meta import Mathlib.Tactic.ContinuousFunctionalCalculus
 public import Mathlib.Algebra.Group.Submonoid.Membership
 public import Mathlib.Algebra.Order.Group.Nat
 public import Mathlib.Algebra.Order.Group.Opposite
 public import Mathlib.Algebra.Order.Module.Defs
 public import Mathlib.Algebra.Star.StarProjection
 public import Mathlib.Algebra.Star.StarRingHom
-public import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-! # Star ordered rings
 

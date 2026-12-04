@@ -8,9 +8,9 @@ module
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Combinatorics.SimpleGraph.CompleteMultipartite
 
+meta import Mathlib.Tactic.LinearCombination
 import Mathlib.Combinatorics.Pigeonhole
 import Mathlib.Combinatorics.SimpleGraph.Bipartite
-import Mathlib.Tactic.LinearCombination
 
 /-!
 # The Erdős-Stone-Simonovits theorem

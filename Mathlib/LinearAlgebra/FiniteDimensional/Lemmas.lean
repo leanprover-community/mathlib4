@@ -5,10 +5,10 @@ Authors: Chris Hughes
 -/
 module
 
+public meta import Mathlib.Tactic.IntervalCases
 public import Mathlib.LinearAlgebra.Dimension.DivisionRing
 public import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-public import Mathlib.Tactic.IntervalCases
 
 /-!
 # Finite-dimensional vector spaces

@@ -5,10 +5,10 @@ Authors: Mario Carneiro, Vasilii Nesterov
 -/
 module
 
+public meta import Mathlib.Tactic.ENatToNat
 public import Mathlib.Data.Seq.Defs
-public import Mathlib.Tactic.ENatToNat
 
-import Mathlib.Tactic.ApplyFun
+meta import Mathlib.Tactic.ApplyFun
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

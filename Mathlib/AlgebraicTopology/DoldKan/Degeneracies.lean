@@ -5,8 +5,8 @@ Authors: Joël Riou
 -/
 module
 
+public meta import Mathlib.Tactic.Linarith
 public import Mathlib.AlgebraicTopology.DoldKan.Decomposition
-public import Mathlib.Tactic.Linarith
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -9,7 +9,7 @@ public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Algebra.Polynomial.Div
 public import Mathlib.RingTheory.Coprime.Basic
 
-import Mathlib.Tactic.ComputeDegree
+meta import Mathlib.Tactic.ComputeDegree
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

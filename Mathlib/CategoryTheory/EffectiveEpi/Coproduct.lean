@@ -8,7 +8,7 @@ module
 public import Mathlib.CategoryTheory.EffectiveEpi.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 
-import Mathlib.Tactic.ApplyFun
+meta import Mathlib.Tactic.ApplyFun
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

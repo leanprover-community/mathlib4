@@ -8,8 +8,8 @@ module
 public import Mathlib.Algebra.Order.Floor.Semiring
 public import Mathlib.Order.Filter.AtTopBot.Finite
 
+meta import Mathlib.Tactic.Positivity.Basic
 import Mathlib.Algebra.Order.Ring.Abs
-import Mathlib.Tactic.Positivity.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

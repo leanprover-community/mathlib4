@@ -8,8 +8,8 @@ module
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Data.Nat.Prime.Defs
 
+meta import Mathlib.Tactic.Zify
 import Mathlib.Algebra.BigOperators.Associated
-import Mathlib.Tactic.Zify
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -8,9 +8,9 @@ module
 public import Mathlib.Algebra.ContinuedFractions.Computation.Translations
 public import Mathlib.Order.Filter.AtTopBot.Basic
 
+meta import Mathlib.Tactic.Ring
 import Mathlib.Algebra.ContinuedFractions.ContinuantsRecurrence
 import Mathlib.Algebra.ContinuedFractions.TerminatedStable
-import Mathlib.Tactic.Ring
 
 /-!
 # Correctness of Terminating Continued Fraction Computations (`GenContFract.of`)

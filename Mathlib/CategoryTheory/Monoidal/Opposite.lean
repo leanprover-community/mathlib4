@@ -5,9 +5,9 @@ Authors: Kim Morrison
 -/
 module
 
+public meta import Mathlib.Tactic.CategoryTheory.CancelIso
+public meta import Mathlib.Tactic.CategoryTheory.Monoidal.PureCoherence
 public import Mathlib.CategoryTheory.Monoidal.Functor
-public import Mathlib.Tactic.CategoryTheory.CancelIso
-public import Mathlib.Tactic.CategoryTheory.Monoidal.PureCoherence
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

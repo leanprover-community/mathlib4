@@ -5,9 +5,9 @@ Authors: Kenny Lau
 -/
 module
 
+public meta import Mathlib.Tactic.Algebraize
 public import Mathlib.Algebra.Polynomial.Degree.Defs
 public import Mathlib.Algebra.Polynomial.Eval.Defs
-public import Mathlib.Tactic.Algebraize
 
 /-!
 # Integral closure of a subring.

@@ -5,8 +5,8 @@ Authors: Mantas Bakšys, Yaël Dillies
 -/
 module
 
+public meta import Mathlib.Tactic.Positivity
 public import Mathlib.Algebra.Order.Rearrangement
-public import Mathlib.Tactic.Positivity
 
 import Mathlib.Algebra.BigOperators.Module
 import Mathlib.Algebra.Order.Monovary

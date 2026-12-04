@@ -5,12 +5,12 @@ Authors: Chris Hughes, Patrick Stevens
 -/
 module
 
+public meta import Mathlib.Tactic.Linarith
+public meta import Mathlib.Tactic.Ring
 public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Algebra.BigOperators.NatAntidiagonal
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Ring
 
 /-!
 # Sums of binomial coefficients

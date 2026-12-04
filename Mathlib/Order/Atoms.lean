@@ -5,9 +5,9 @@ Authors: Aaron Anderson
 -/
 module
 
+public meta import Mathlib.Tactic.Nontriviality.Core
 public import Mathlib.Order.ModularLattice
 public import Mathlib.Order.SuccPred.Basic
-public import Mathlib.Tactic.Nontriviality.Core
 
 import Mathlib.Order.ConditionallyCompletePartialOrder.Indexed
 

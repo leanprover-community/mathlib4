@@ -5,13 +5,13 @@ Authors: Bryan Gin-ge Chen, Yaël Dillies
 -/
 module
 
+public meta import Mathlib.Tactic.Ring
 public import Mathlib.Algebra.Group.Idempotent
 public import Mathlib.Algebra.Ring.Equiv
 public import Mathlib.Algebra.Ring.PUnit
 public import Mathlib.Order.Hom.BoundedLattice
-public import Mathlib.Tactic.Ring
 
-import Mathlib.Tactic.Abel
+meta import Mathlib.Tactic.Abel
 
 /-!
 # Boolean rings

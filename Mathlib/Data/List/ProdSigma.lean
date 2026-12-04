@@ -5,8 +5,8 @@ Authors: Leonardo de Moura, Mario Carneiro
 -/
 module
 
+public meta import Mathlib.Tactic.Common
 public import Mathlib.Data.List.Defs
-public import Mathlib.Tactic.Common
 
 import Mathlib.Tactic.Attr.Core
 

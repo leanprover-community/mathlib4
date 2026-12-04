@@ -5,9 +5,9 @@ Authors: Yakov Pechersky
 -/
 module
 
+public meta import Mathlib.Tactic.ComputeDegree
 public import Mathlib.Algebra.Polynomial.BigOperators
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-public import Mathlib.Tactic.ComputeDegree
 
 /-!
 # Matrices of polynomials and polynomials of matrices

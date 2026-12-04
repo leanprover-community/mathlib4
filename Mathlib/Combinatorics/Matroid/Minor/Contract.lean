@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Combinatorics.Matroid.Minor.Delete
 
-import Mathlib.Tactic.TautoSet
+meta import Mathlib.Tactic.TautoSet
 
 /-!
 # Matroid Contraction

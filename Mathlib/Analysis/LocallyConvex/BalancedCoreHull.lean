@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Analysis.LocallyConvex.Basic
 
-import Mathlib.Tactic.Bound
+meta import Mathlib.Tactic.Bound
 
 /-!
 # Balanced Core and Balanced Hull

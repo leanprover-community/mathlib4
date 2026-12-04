@@ -8,7 +8,7 @@ module
 public import Mathlib.Algebra.QuadraticAlgebra.Basic
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 
-import Mathlib.Tactic.ComputeDegree
+meta import Mathlib.Tactic.ComputeDegree
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -9,7 +9,7 @@ public import Mathlib.Algebra.Order.Monoid.Canonical.Defs
 public import Mathlib.Algebra.Order.Sub.Unbundled.Basic
 public import Mathlib.Order.Interval.Set.Defs
 
-import Mathlib.Tactic.Common
+meta import Mathlib.Tactic.Common
 import Mathlib.Tactic.SetLike
 
 set_option doc.verso true

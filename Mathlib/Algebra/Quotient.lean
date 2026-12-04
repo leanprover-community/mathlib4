@@ -5,7 +5,7 @@ Authors: Anne Baanen
 -/
 module
 
-public import Mathlib.Tactic.Common
+public meta import Mathlib.Tactic.Common
 
 /-!
 # Algebraic quotients

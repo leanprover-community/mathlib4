@@ -8,9 +8,9 @@ module
 public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.SetTheory.Cardinal.Order
 
+meta import Mathlib.Tactic.NormNum
 import Mathlib.Algebra.MonoidAlgebra.Cardinal
 import Mathlib.Data.Finsupp.Fintype
-import Mathlib.Tactic.NormNum
 
 /-!
 # Cardinality of Multivariate Polynomial Ring

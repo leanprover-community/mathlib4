@@ -5,10 +5,10 @@ Authors: Chris Hughes, Abhimanyu Pallavi Sudhir
 -/
 module
 
+public meta import Mathlib.Tactic.NormNum.BigOperators
+public meta import Mathlib.Tactic.NormNum.NatFactorial
 public import Mathlib.Algebra.Order.Star.Basic
 public import Mathlib.Analysis.Complex.Norm
-public import Mathlib.Tactic.NormNum.BigOperators
-public import Mathlib.Tactic.NormNum.NatFactorial
 
 import Mathlib.Algebra.CharP.Defs
 import Mathlib.Algebra.Order.CauSeq.BigOperators

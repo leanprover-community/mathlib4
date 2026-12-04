@@ -5,9 +5,9 @@ Authors: Joël Riou
 -/
 module
 
+public meta import Mathlib.Tactic.Linarith
 public import Mathlib.Algebra.Homology.HomotopyCategory.Shift
 public import Mathlib.Algebra.Homology.TotalComplex
-public import Mathlib.Tactic.Linarith
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

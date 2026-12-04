@@ -7,6 +7,7 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.LocallyDiscrete
 public import Mathlib.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
+public import Mathlib.CategoryTheory.Category.Cat
 
 /-!
 # The Grothendieck and CoGrothendieck constructions

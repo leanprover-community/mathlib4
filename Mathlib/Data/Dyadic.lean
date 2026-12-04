@@ -5,7 +5,7 @@ Authors: David Ledvinka
 -/
 module
 
-public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Init
+public meta import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Init
 
 deprecated_module
   "The material in this module is internal to the `Inclusion` tactic, \

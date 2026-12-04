@@ -5,7 +5,7 @@ Authors: Johannes Hölzl, Mario Carneiro, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Tactic.Order
+public meta import Mathlib.Tactic.Order
 public import Mathlib.Topology.Order.IsLUB
 
 set_option doc.verso true

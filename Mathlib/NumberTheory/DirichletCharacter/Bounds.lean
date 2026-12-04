@@ -8,11 +8,11 @@ module
 public import Mathlib.Analysis.Normed.Field.Basic
 public import Mathlib.NumberTheory.DirichletCharacter.Basic
 
+meta import Mathlib.Tactic.ContinuousFunctionalCalculus
+meta import Mathlib.Tactic.NormNum.GCD
+meta import Mathlib.Tactic.Positivity
 import Mathlib.Data.Nat.Totient
 import Mathlib.Data.Sym.Sym2
-import Mathlib.Tactic.ContinuousFunctionalCalculus
-import Mathlib.Tactic.NormNum.GCD
-import Mathlib.Tactic.Positivity
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

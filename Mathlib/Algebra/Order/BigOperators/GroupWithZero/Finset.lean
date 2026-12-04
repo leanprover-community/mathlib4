@@ -5,9 +5,9 @@ Authors: Michael Stoll, Floris van Doorn
 -/
 module
 
+public meta import Mathlib.Tactic.NormNum.Inv
+public meta import Mathlib.Tactic.NormNum.Pow
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Tactic.NormNum.Inv
-public import Mathlib.Tactic.NormNum.Pow
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

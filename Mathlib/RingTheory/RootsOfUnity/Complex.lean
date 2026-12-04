@@ -5,12 +5,12 @@ Authors: Johan Commelin, Snir Broshi
 -/
 module
 
+public meta import Mathlib.Tactic.Rify
 public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 public import Mathlib.RingTheory.Int.Basic
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-public import Mathlib.Tactic.Rify
 
-import Mathlib.Tactic.Qify
+meta import Mathlib.Tactic.Qify
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

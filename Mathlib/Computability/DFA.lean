@@ -5,8 +5,8 @@ Authors: Fox Thomson, Chris Wong, Rudy Peterson
 -/
 module
 
+public meta import Mathlib.Tactic.NormNum
 public import Mathlib.Computability.Language
-public import Mathlib.Tactic.NormNum
 
 import Mathlib.Basic.Countable.Small
 import Mathlib.Data.Fintype.Pigeonhole

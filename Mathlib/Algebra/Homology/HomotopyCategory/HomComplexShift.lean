@@ -5,10 +5,10 @@ Authors: Joël Riou
 -/
 module
 
+public meta import Mathlib.Tactic.Linarith
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
 public import Mathlib.Algebra.Homology.HomotopyCategory.Shift
 public import Mathlib.CategoryTheory.Shift.ShiftedHom
-public import Mathlib.Tactic.Linarith
 
 import Mathlib.Algebra.Module.Equiv.Basic
 

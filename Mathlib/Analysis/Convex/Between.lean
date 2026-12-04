@@ -9,8 +9,8 @@ public import Mathlib.Algebra.CharP.Invertible
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 
+meta import Mathlib.Tactic.Bound
 import Mathlib.Algebra.Order.Interval.Set.Group
-import Mathlib.Tactic.Bound
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

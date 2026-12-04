@@ -5,8 +5,8 @@ Authors: Yuma Mizuno, Calle Sönne, Robin Carlier
 -/
 module
 
+public meta import Mathlib.Tactic.CategoryTheory.Bicategory.Basic
 public import Mathlib.CategoryTheory.Bicategory.Functor.Lax
-public import Mathlib.Tactic.CategoryTheory.Bicategory.Basic
 
 /-!
 # Transformations between lax functors

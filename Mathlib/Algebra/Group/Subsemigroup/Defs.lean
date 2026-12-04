@@ -6,10 +6,10 @@ Amelia Livingston, Yury Kudryashov, Yakov Pechersky
 -/
 module
 
+public meta import Mathlib.Tactic.GrindAttrs
 public import Mathlib.Algebra.Group.Hom.Defs
 public import Mathlib.Algebra.Group.InjSurj
 public import Mathlib.Basic.SetLike.Basic
-public import Mathlib.Tactic.GrindAttrs
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

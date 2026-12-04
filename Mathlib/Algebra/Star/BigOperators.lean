@@ -5,9 +5,9 @@ Authors: Eric Wieser
 -/
 module
 
+public meta import Mathlib.Tactic.ContinuousFunctionalCalculus
 public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import Mathlib.Algebra.Star.SelfAdjoint
-public import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-! # Big-operators lemmas about `star` algebraic operations
 

@@ -6,6 +6,7 @@ Authors: Calle Sönne
 module
 
 public import Mathlib.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
+public import Mathlib.CategoryTheory.Products.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

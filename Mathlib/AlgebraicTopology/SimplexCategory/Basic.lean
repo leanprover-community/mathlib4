@@ -5,11 +5,11 @@ Authors: Johan Commelin, Kim Morrison, Adam Topaz, Joël Riou
 -/
 module
 
+public meta import Mathlib.Tactic.FinCases
+public meta import Mathlib.Tactic.NormNum
 public import Mathlib.AlgebraicTopology.SimplexCategory.Defs
 public import Mathlib.Data.Fintype.Sort
 public import Mathlib.Order.Category.NonemptyFinLinOrd
-public import Mathlib.Tactic.FinCases
-public import Mathlib.Tactic.NormNum
 
 /-! # Basic properties of the simplex category
 

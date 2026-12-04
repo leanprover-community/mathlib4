@@ -5,11 +5,11 @@ Authors: Newell Jensen, Mitchell Lee, Óscar Álvarez
 -/
 module
 
+public meta import Mathlib.Tactic.Ring
 public import Mathlib.GroupTheory.Coxeter.Matrix
 public import Mathlib.GroupTheory.PresentedGroup
-public import Mathlib.Tactic.Ring
 
-import Mathlib.Tactic.NormNum.DivMod
+meta import Mathlib.Tactic.NormNum.DivMod
 
 /-!
 # Coxeter groups and Coxeter systems

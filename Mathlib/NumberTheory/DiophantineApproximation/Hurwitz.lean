@@ -7,7 +7,7 @@ module
 
 public import Mathlib.NumberTheory.Real.Irrational
 
-import Mathlib.Tactic.LinearCombination
+meta import Mathlib.Tactic.LinearCombination
 
 /-!
 # Hurwitz's Theorem in Diophantine Approximation

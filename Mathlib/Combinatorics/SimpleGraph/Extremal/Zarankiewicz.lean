@@ -8,9 +8,9 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Bipartite
 public import Mathlib.Combinatorics.SimpleGraph.Extremal.Basic
 
+meta import Mathlib.Tactic.Rify
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Tactic.Rify
 
 /-!
 # The Zarankiewicz function

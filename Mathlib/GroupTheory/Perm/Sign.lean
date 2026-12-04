@@ -5,6 +5,7 @@ Authors: Chris Hughes
 -/
 module
 
+public meta import Mathlib.Tactic.NormNum.Ineq
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Algebra.Group.Conj
 public import Mathlib.Algebra.Group.Subgroup.Lattice
@@ -16,7 +17,6 @@ public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Data.Fintype.Sum
 public import Mathlib.Data.Int.Order.Units
 public import Mathlib.Logic.Equiv.Fintype
-public import Mathlib.Tactic.NormNum.Ineq
 
 import Mathlib.Algebra.Group.Submonoid.BigOperators
 

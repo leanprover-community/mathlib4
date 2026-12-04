@@ -5,8 +5,8 @@ Authors: Yaël Dillies, Bhavik Mehta
 -/
 module
 
+public meta import Mathlib.Tactic.Positivity
 public import Mathlib.Combinatorics.SimpleGraph.Clique
-public import Mathlib.Tactic.Positivity
 
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import Mathlib.Data.Nat.Choose.Bounds

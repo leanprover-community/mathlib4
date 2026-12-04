@@ -5,10 +5,10 @@ Authors: Dagur Asgeirsson
 -/
 module
 
+public meta import Mathlib.Tactic.TFAE
 public import Mathlib.CategoryTheory.Adjunction.Restrict
 public import Mathlib.CategoryTheory.Monoidal.Braided.Opposite
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
-public import Mathlib.Tactic.TFAE
 
 import Mathlib.CategoryTheory.Monad.Adjunction
 
