@@ -27,6 +27,9 @@ namespace MeasureTheory.Measure
 variable {α β γ : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {mγ : MeasurableSpace γ}
   {μ ν : Measure α} {κ η : Kernel α β}
 
+@[simp]
+lemma one_comp : (1 : Kernel α α) ∘ₘ μ = μ := id_comp
+
 lemma comp_assoc {η : Kernel β γ} : η ∘ₘ (κ ∘ₘ μ) = (η ∘ₖ κ) ∘ₘ μ :=
   Measure.bind_bind κ.aemeasurable η.aemeasurable
 

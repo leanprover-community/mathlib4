@@ -24,7 +24,7 @@ X (n + 1) | X 0, …, X n ∼ P (X n)
 
 ## Main results
 
-* `ProbabilityTheory.Kernel.markovChainMeasure_map_eval`: the coordinate of a Markov chain
+* `ProbabilityTheory.Kernel.map_eval_markovChainMeasure`: the coordinate of a Markov chain
   at time `n` has law `(P ^ n) ∘ₘ μ`.
 -/
 
@@ -47,52 +47,62 @@ lemma markovTransitionFamily_apply (P : Kernel E E) (n : ℕ) (x : Finset.Iic n 
     P.markovTransitionFamily n x = P (x ⟨n, Finset.mem_Iic.mpr le_rfl⟩) := rfl
 
 instance (P : Kernel E E) [IsMarkovKernel P] (n : ℕ) :
-    IsMarkovKernel (P.markovTransitionFamily n) where
-  isProbabilityMeasure x :=
-    inferInstanceAs (IsProbabilityMeasure (P (x ⟨n, by grind⟩)))
+    IsMarkovKernel (P.markovTransitionFamily n) := by
+  rw [markovTransitionFamily]
+  infer_instance
 
+open scoped Classical in
 /-- `P.markovChainMeasure μ` is the distribution of the trajectories `ℕ → E` of a Markov chain
-with state space `E`, transition kernel `P` and starting distribution `μ`. -/
-noncomputable def markovChainMeasure (μ : Measure E) (P : Kernel E E) [IsMarkovKernel P] :
-    Measure (ℕ → E) := trajMeasure μ P.markovTransitionFamily
+with state space `E`, transition kernel `P` and starting distribution `μ`. It is defined to be zero
+when `P` is not a Markov kernel. -/
+noncomputable def markovChainMeasure (μ : Measure E) (P : Kernel E E) : Measure (ℕ → E) :=
+  if _ : IsMarkovKernel P then trajMeasure μ P.markovTransitionFamily else 0
 
 lemma markovChainMeasure_def (μ : Measure E) (P : Kernel E E) [IsMarkovKernel P] :
-    markovChainMeasure μ P = trajMeasure μ P.markovTransitionFamily := rfl
+    markovChainMeasure μ P = trajMeasure μ P.markovTransitionFamily := by
+  simp [markovChainMeasure, ‹IsMarkovKernel P›]
 
-instance (μ : Measure E) [SFinite μ] (P : Kernel E E) [IsMarkovKernel P] :
-    SFinite (P.markovChainMeasure μ) :=
-  inferInstanceAs (SFinite (trajMeasure (X := fun _ ↦ E) μ P.markovTransitionFamily))
+lemma markovChainMeasure_undef (μ : Measure E) (P : Kernel E E)
+    (hP : ¬ IsMarkovKernel P) : markovChainMeasure μ P = 0 := by
+  simp [markovChainMeasure, hP]
+
+instance (μ : Measure E) [SFinite μ] (P : Kernel E E) :
+    SFinite (P.markovChainMeasure μ) := by
+  classical
+  unfold markovChainMeasure
+  split_ifs <;> infer_instance
 
 instance (μ : Measure E) [IsProbabilityMeasure μ] (P : Kernel E E) [IsMarkovKernel P] :
-    IsProbabilityMeasure (P.markovChainMeasure μ) :=
-  inferInstanceAs (IsProbabilityMeasure (trajMeasure (X := fun _ ↦ E) μ P.markovTransitionFamily))
+    IsProbabilityMeasure (P.markovChainMeasure μ) := by
+  rw [markovChainMeasure_def]
+  infer_instance
 
 variable (μ : Measure E) (P : Kernel E E) [IsMarkovKernel P]
 
 @[simp]
-lemma markovChainMeasure_map_eval_zero : (P.markovChainMeasure μ).map (fun x ↦ x 0) = μ := by
+lemma map_eval_zero_markovChainMeasure : (P.markovChainMeasure μ).map (fun x ↦ x 0) = μ := by
   rw [markovChainMeasure_def, map_eval_zero_trajMeasure]
 
 variable [SFinite μ]
 
-lemma markovChainMeasure_map_frestrictLe_compProd (n : ℕ) :
+lemma map_frestrictLe_markovChainMeasure_compProd (n : ℕ) :
     (markovChainMeasure μ P).map (frestrictLe n) ⊗ₘ P.markovTransitionFamily n =
       (markovChainMeasure μ P).map (fun x ↦ (frestrictLe n x, x (n + 1))) := by
   simp [markovChainMeasure_def, map_frestrictLe_trajMeasure_compProd_eq_map_trajMeasure]
 
-lemma markovChainMeasure_map_eval_succ (n : ℕ) :
+lemma map_eval_succ_markovChainMeasure (n : ℕ) :
     (markovChainMeasure μ P).map (fun x ↦ x (n + 1)) =
       P ∘ₘ (markovChainMeasure μ P).map (fun x ↦ x n) := by
   rw [Measure.bind_map (measurable_pi_apply n).aemeasurable P.aemeasurable]
   simpa (disch := fun_prop) [Measure.snd_map_prodMk, Measure.bind_map] using
-    congrArg Measure.snd (markovChainMeasure_map_frestrictLe_compProd μ P n).symm
+    congrArg Measure.snd (map_frestrictLe_markovChainMeasure_compProd μ P n).symm
 
-lemma markovChainMeasure_map_eval (n : ℕ) :
+lemma map_eval_markovChainMeasure (n : ℕ) :
     (markovChainMeasure μ P).map (fun x ↦ x n) = (P ^ n) ∘ₘ μ := by
   induction n with
-  | zero => exact (markovChainMeasure_map_eval_zero μ P).trans Measure.id_comp.symm
+  | zero => simp
   | succ n ih =>
-    rw [markovChainMeasure_map_eval_succ, ih, pow_succ']
+    rw [map_eval_succ_markovChainMeasure, ih, pow_succ']
     exact Measure.comp_assoc
 
 end ProbabilityTheory.Kernel
