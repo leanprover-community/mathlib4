@@ -40,9 +40,11 @@ def mathlibName : String := "mathlib"
 /-- The file that `lake cache stage` writes in a staging directory. -/
 def stagedOutputsFile : FilePath := "outputs.jsonl"
 
-/-- The directory name of a toolchain: every character outside `A-Za-z0-9._-` becomes `-`. -/
+/-- The directory name of a toolchain. Lake's `normalizeToolchain` gives one name to the spellings
+that elan resolves to the same toolchain, such as `v4.37.0` and `leanprover/lean4:v4.37.0`. Then
+every character outside `A-Za-z0-9._-` becomes `-`. -/
 def toolchainSlug (toolchain : String) : String :=
-  toolchain.trimAscii.copy.map fun c =>
+  (normalizeToolchain toolchain.trimAscii.copy).map fun c =>
     if c.isAlphanum || c == '.' || c == '_' || c == '-' then c else '-'
 
 /-- The first component of every scope. -/
@@ -254,11 +256,12 @@ chooses (under elan, a cache of the toolchain), so `get` fails when it is empty 
 download root is `MATHLIB_LAKE_CACHE_GET_URL`, or `defaultGetURL` when it is empty or unset.
 
 Lake keeps the local copy of a revision file at
-`revisions/<name>/<mathlib-commit>/<package-revision>.jsonl` in its cache. A missing revision file
-of mathlib is an error. A missing revision file of a dependency is a warning, and that dependency
-builds from source. With `force := true`, `get` downloads the revision files and the artifacts
-again. `get` warns when the workspace pins a package of mathlib's manifest at another revision, or
-takes it from a local directory: Lake then builds that package and its importers from source.
+`revisions/<name>/<toolchain-slug>/<mathlib-commit>/<package-revision>.jsonl` in its cache. A
+missing revision file of mathlib is an error. A missing revision file of a dependency is a warning,
+and that dependency builds from source. With `force := true`, `get` downloads the revision files
+and the artifacts again. `get` warns when the workspace pins a package of mathlib's manifest at
+another revision, or takes it from a local directory: Lake then builds that package and its
+importers from source.
 
 Lake can download the build archive of a dependency from Reservoir or from a GitHub release when
 the dependency has no build directory. After it finds mathlib's revision file, `get` creates the
@@ -291,8 +294,9 @@ def get (target : Target) (force := false) : CacheM Unit := do
   for (name, rev) in pkgs do
     let artScope := CacheServiceScope.ofString (artifactScope name target.slug)
     let revScope := CacheServiceScope.ofString (revisionScope name target.slug target.rev)
+    let localScope := s!"{name}/{target.slug}/{target.rev}"
     let map? ← runLogger (
-        service.downloadRevisionOutputs? rev cache s!"{name}/{target.rev}" revScope (force := force)
+        service.downloadRevisionOutputs? rev cache localScope revScope (force := force)
       ) quiet
     if map?.isNone && name == mathlibName then
       throw <| IO.userError s!"The Lake cache has no outputs of mathlib for commit {target.rev} \

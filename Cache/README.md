@@ -187,7 +187,7 @@ Each change makes one decision of the wrapper part of Lake. With all of them, `g
 - Let a package name the download service of its dependencies. A dependency that sets no `downloadCacheService` gets the default service, which mathlib cannot change.
 - Key the revision file of a dependency by the build that contains it. Lake could put a digest of the workspace configuration in the revision path, as the wrapper puts the mathlib commit in the revision scope, or look up every package of the workspace by the revision of the root package. The command line would also need a revision scope apart from the artifact scope.
 - Put the toolchain in the path of a revision file for a verbatim scope too, as for a repository scope.
-- Put the build key and the toolchain in the local revision path. Lake keeps a downloaded revision file at `revisions/<package>/<rev>.jsonl` and reuses it unless `--force-download` is set, so this path must identify one build. The wrapper passes the local scope `<name>/<mathlib-commit>`.
+- Put the build key and the toolchain in the local revision path. Lake keeps a downloaded revision file at `revisions/<package>/<rev>.jsonl` and reuses it unless `--force-download` is set, so this path must identify one build. The wrapper passes the local scope `<name>/<toolchain-slug>/<mathlib-commit>`.
 - Sign uploads with a session token, for short-lived credentials.
 - Skip the Reservoir or GitHub release download for a package when Lake's cache holds its outputs.
 

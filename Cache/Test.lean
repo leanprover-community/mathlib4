@@ -1007,6 +1007,15 @@ def test_lakeCacheOpt : IO Unit := do
     (opt ["--lake-cache", "--lake-cache=false"] == some (some false))
   assertTrue "another value is an error" (opt ["--lake-cache=yes"] == none)
 
+/-- `toolchainSlug` gives one directory name to the spellings that elan resolves to the same
+toolchain, so a downstream `lean-toolchain` finds the outputs that mathlib CI publishes. -/
+def test_toolchainSlug : IO Unit := do
+  IO.println "toolchainSlug:"
+  let slug := Cache.LakeCache.toolchainSlug
+  assertTrue "mathlib's spelling" (slug "leanprover/lean4:v4.37.0-rc2\n" ==
+    "leanprover-lean4-v4.37.0-rc2")
+  assertTrue "the short spelling" (slug "v4.37.0-rc2" == slug "leanprover/lean4:v4.37.0-rc2")
+
 /-- `isKnownOpt` is the gatekeeper that decides whether a `--`-prefixed token
 in the command line is a recognized option or a typo. Unknown options error
 out with a help message rather than being silently ignored — important so a
@@ -1995,6 +2004,7 @@ def runAll : IO Unit := do
   test_parseEnvFlag
   test_isKnownOpt
   test_lakeCacheOpt
+  test_toolchainSlug
   test_resolveCommit
   test_parseNamedOpt
   test_parseFlagOpt
