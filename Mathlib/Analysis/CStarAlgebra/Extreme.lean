@@ -22,6 +22,8 @@ This file contains results on the extreme points of the closed unit ball in (uni
 
 ## Main results
 
+* `isStarPartialIsometry_of_mem_extremePoints_unitClosedBall`: In a C⋆-algebra, an extreme point of
+  the closed unit ball is a star partial isometry.
 * `CStarAlgebra.isUnital_iff`: a C⋆-algebra is unital iff the extreme points of the closed unit ball
   is nonempty.
 * `isStarProjection_iff_mem_extremePoints_setOfPred_nonneg_inter_unitClosedBall`: the star
@@ -43,8 +45,8 @@ open Set Metric CStarAlgebra Unitization CFC ComplexOrder
 
 variable {A : Type*} [NonUnitalCStarAlgebra A]
 
-theorem isPartialIsometry_of_mem_extremePoints_unitClosedBall {a : A}
-    (ha : a ∈ extremePoints ℝ (closedBall 0 1)) : IsPartialIsometry a := by
+theorem isStarPartialIsometry_of_mem_extremePoints_unitClosedBall {a : A}
+    (ha : a ∈ extremePoints ℝ (closedBall 0 1)) : IsStarPartialIsometry a := by
   /- Suppose `a` is an extreme point of the closed unit ball. Then we want to show that
   `a * star a * a = a`. It suffices to show `a * |a| = a`. -/
   rw [isPartialIsometry_iff]
@@ -75,7 +77,7 @@ theorem isPartialIsometry_of_mem_extremePoints_unitClosedBall {a : A}
         rw [Real.norm_of_nonneg] <;> nlinarith [quasispectrum_nonneg_of_nonneg _ (by simp) _ hx]
 
 attribute [local grind .] IsSelfAdjoint.star_mul_self IsIdempotentElem IsSelfAdjoint.mul_star_self
-  IsPartialIsometry.mul_star_mul_self
+  IsStarPartialIsometry.mul_star_mul_self
 attribute [local grind] IsStarProjection
 
 /-- If `x` is an extreme point in the closed unit ball of a C⋆-algebra `A`,
@@ -95,7 +97,7 @@ private theorem eq_zero_of_mem_extremePoints_unitClosedBall ⦃x : A⦄
     simpa [← smul_sub, ← smul_add, mul_smul_comm, smul_mul_assoc, norm_smul, inv_mul_le_one] using
       this hx (‖b - b * (star x * x) - (x * star x) * b + (x * star x) * b * (star x * x)‖⁻¹ • b)
   set a := b - b * (star x * x) - (x * star x) * b + (x * star x) * b * (star x * x) with hb
-  have hP := isPartialIsometry_of_mem_extremePoints_unitClosedBall hx
+  have hP := isStarPartialIsometry_of_mem_extremePoints_unitClosedBall hx
   set p := star x * x with hp
   /- Notice that `x = q * x * p`, and `star x = p * star x * q` formally yield
   `star x * (1 - q) * b * (1 - p) = 0` with the above abusive notation. By substituting for `a` in

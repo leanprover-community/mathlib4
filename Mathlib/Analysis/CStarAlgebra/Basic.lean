@@ -299,8 +299,8 @@ theorem IsStarProjection.norm_le [NonUnitalNormedRing E] [StarRing E] [CStarRing
   suffices ‖e‖ * (‖e‖ - 1) = 0 by grind [sub_eq_zero]
   simp [mul_sub, ← CStarRing.norm_star_mul_self, he.isSelfAdjoint.star_eq, he.isIdempotentElem.eq]
 
-lemma IsPartialIsometry.norm_le [NonUnitalNormedRing E] [StarRing E] [CStarRing E] {x : E}
-    (hx : IsPartialIsometry x) : ‖x‖ ≤ 1 := by
+lemma IsStarPartialIsometry.norm_le [NonUnitalNormedRing E] [StarRing E] [CStarRing E] {x : E}
+    (hx : IsStarPartialIsometry x) : ‖x‖ ≤ 1 := by
   rw [← sq_le_one_iff₀ (norm_nonneg x), sq, ← CStarRing.norm_star_mul_self]
   exact hx.isStarProjection_star_mul_self.norm_le
 
