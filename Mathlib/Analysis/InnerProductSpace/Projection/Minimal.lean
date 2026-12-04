@@ -183,26 +183,12 @@ theorem norm_eq_iInf_iff_real_inner_le_zero {K : Set F} (h : Convex ℝ K) {u : 
           θ * (θ * ‖w - v‖ ^ 2 - 2 * ⟪u - v, w - v⟫_ℝ) := by ring
       rw [eq₂] at this
       exact le_of_sub_nonneg (nonneg_of_mul_nonneg_right this hθ₁)
-    by_cases hq : q = 0
-    · rw [hq] at this
-      have : p ≤ 0 := by
-        have := this (1 : ℝ) (by simp) (by simp)
-        linarith
-      exact this
-    · have q_pos : 0 < q := lt_of_le_of_ne (sq_nonneg _) fun h ↦ hq h.symm
-      by_contra hp
-      rw [not_le] at hp
-      let θ := min (1 : ℝ) (p / q)
-      have eq₁ : θ * q ≤ p :=
-        calc
-          θ * q ≤ p / q * q := mul_le_mul_of_nonneg_right (min_le_right _ _) (sq_nonneg _)
-          _ = p := div_mul_cancel₀ _ hq
-      have : 2 * p ≤ p :=
-        calc
-          2 * p ≤ θ * q :=
-            this θ (lt_min (by simp) (div_pos hp q_pos)) (by simp [θ])
-          _ ≤ p := eq₁
-      linarith
+    have hlim : Tendsto (· * q) (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+      simpa using ((tendsto_id (x := 𝓝 (0 : ℝ))).mul_const q).mono_left nhdsWithin_le_nhds
+    have : 2 * p ≤ 0 := by
+      refine ge_of_tendsto hlim ?_
+      filter_upwards [Ioc_mem_nhdsGT one_pos] with θ hθ using this θ hθ.1 hθ.2
+    linarith
   · intro h
     apply le_antisymm
     · apply le_ciInf
