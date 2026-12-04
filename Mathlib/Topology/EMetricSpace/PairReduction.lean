@@ -115,12 +115,12 @@ namespace PairReduction
 
 lemma exists_radius_le (t : T) (V : Finset T) (ha : 1 < a) (c : ℝ≥0∞) :
     ∃ r : ℕ, 1 ≤ r ∧ #(V.filter fun x ↦ edist t x ≤ r * c) ≤ a ^ r := by
-  obtain ⟨r, hr⟩ : ∃ r : ℕ, (#V : ℝ≥0∞) < a ^ r := by
-    cases a with
+  cases a with
     | top => exact ⟨1, by simp⟩
-    | coe a => exact (pow_unbounded_of_one_lt (#V : ℝ≥0) ((mod_cast ha))).imp fun _ h ↦ mod_cast h
-  refine ⟨r + 1, le_add_self, ?_⟩
-  exact le_trans (mod_cast V.card_filter_le _) (hr.le.trans (pow_le_pow_right₀ ha.le r.le_succ))
+    | coe a =>
+    obtain ⟨r, hr⟩ := pow_unbounded_of_one_lt (#V : ℝ≥0) (mod_cast ha)
+    refine ⟨r + 1, le_add_self, mod_cast ?_⟩
+    grw [V.card_filter_le, hr.le, pow_le_pow_right₀ (mod_cast ha.le) r.le_succ]
 
 /-- The log-size radius of `t` in `V` is the smallest natural number n greater than zero such that
 `|{x ∈ V | d(t, x) ≤ nc}| ≤ aⁿ`. -/
