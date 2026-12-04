@@ -15,7 +15,8 @@ set_option doc.verso.suggestions false
 In this file we define partial isometries on ⋆-rings.
 An element `x` is *partial isometry* (`IsPartialIsometry`) when `x * star x * x = x`.
 
-A partial isometry is equivalent to `star x * x` being a star projection.
+In a ⋆-ring with a proper star, a partial isometry is equivalent to `star x * x`
+being a star projection.
 This is of course equivalent to `star x * x` being an idempotent.
 See `isPartialIsometry_tfae` for a list of equivalences. -/
 
@@ -24,8 +25,7 @@ public section
 /-- An element `x` is a partial isometry when `x * star x * x = x`.
 
 This is equivalent to `star x * x` being a star projection
-(see `isPartialIsometry_iff_isStarProjection_star_mul_self`
-and `isPartialIsometry_tfae`). -/
+(see `isPartialIsometry_iff_isStarProjection_star_mul_self` and `isPartialIsometry_tfae`). -/
 def IsPartialIsometry {R : Type*} [Mul R] [Star R] (x : R) : Prop := x * star x * x = x
 
 lemma isPartialIsometry_iff {R : Type*} [Mul R] [Star R] {x : R} :
@@ -36,17 +36,17 @@ variable {R : Type*} {x : R}
 
 lemma mul_star_mul_self [Mul R] [Star R] (h : IsPartialIsometry x) : x * star x * x = x := h
 
+protected lemma _root_.IsStarProjection.isPartialIsometry [Mul R] [Star R]
+    (hx : IsStarProjection x) : IsPartialIsometry x := by
+  simp [isPartialIsometry_iff, hx.isSelfAdjoint.star_eq, hx.isIdempotentElem.eq]
+
 variable (R) in
 @[simp] protected lemma zero [MulZeroClass R] [Star R] : IsPartialIsometry (0 : R) := by
   simp [isPartialIsometry_iff]
 
 variable (R) in
-@[simp] protected lemma one [NonAssocSemiring R] [StarRing R] : IsPartialIsometry (1 : R) := by
-  simp [isPartialIsometry_iff]
-
-protected lemma _root_.IsStarProjection.isPartialIsometry [Mul R] [Star R]
-    (hx : IsStarProjection x) : IsPartialIsometry x := by
-  simp [isPartialIsometry_iff, hx.isSelfAdjoint.star_eq, hx.isIdempotentElem.eq]
+@[simp] protected lemma one [MulOneClass R] [StarMul R] : IsPartialIsometry (1 : R) :=
+  (IsStarProjection.one R).isPartialIsometry
 
 section Semigroup
 variable [Semigroup R] [StarMul R]
@@ -90,12 +90,6 @@ lemma of_mem_unitary [StarMul R] (hx : x ∈ unitary R) :
 
 end Monoid
 
-@[simp] lemma _root_.isStarProjection_star_iff [Mul R] [StarMul R] :
-    IsStarProjection (star x) ↔ IsStarProjection x := by
-  simp [isStarProjection_iff, IsIdempotentElem, ← star_mul]
-
-alias ⟨_, _root_.IsStarProjection.star⟩ := isStarProjection_star_iff
-
 lemma _root_.isPartialIsometry_iff_isStarProjection_star_mul_self
     [NonUnitalRing R] [StarRing R] [IsProperStar R] :
     IsPartialIsometry x ↔ IsStarProjection (star x * x) := by
@@ -137,7 +131,7 @@ lemma isPartialIsometry_tfae [NonUnitalRing R] [StarRing R] [IsProperStar R] {x 
   tfae_have 6 ↔ 8 := by simp [isStarProjection_iff]
   tfae_finish
 
-lemma isIdempotentElem_star_mul_self_iff_isIdempotentElem_self_mul_star
+lemma _root_.isIdempotentElem_star_mul_self_iff_isIdempotentElem_self_mul_star
     [NonUnitalRing R] [StarRing R] [IsProperStar R] :
     IsIdempotentElem (star x * x) ↔ IsIdempotentElem (x * star x) :=
   isPartialIsometry_tfae.out 7 8
