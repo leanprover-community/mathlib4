@@ -12,10 +12,10 @@ index 5cfa82c..cb88d01 100644
          if let .error e ← IO.setAccessRights path ⟨r, r, r⟩ |>.toBaseIO then
            logWarning s!"could not mark downloaded artifact read-only: {e}"
 diff --git a/Lake/Config/Cache.lean b/Lake/Config/Cache.lean
-index 33cfa9e..44a9590 100644
+index 33cfa9e..2602ed4 100644
 --- a/Lake/Config/Cache.lean
 +++ b/Lake/Config/Cache.lean
-@@ -1361,3 +1361,49 @@ public def Internal.noOutputs
+@@ -1361,3 +1361,55 @@ public def Internal.noOutputs
      else s!"in {maxRevs} revisions from HEAD"
    let remoteCaption := Internal.remoteCaption service remoteScope
    s!"{remoteCaption}no outputs found {revisions}"
@@ -39,7 +39,13 @@ index 33cfa9e..44a9590 100644
 +partial def lazyDownloaderLoop (debug : Bool) : IO Unit := do
 +  IO.sleep lazyBatchWindow
 +  let batch ← lazyDownloadQueue.modifyGet fun q => (q, #[])
-+  unless batch.isEmpty do
++  if batch.isEmpty then
++    -- Stop, so that the process can exit. A request that arrives after the stop starts a new
++    -- loop; a request that arrived before it is picked up here.
++    lazyDownloaderStarted.set false
++    if (← lazyDownloadQueue.get).isEmpty then return
++    if ← lazyDownloaderStarted.modifyGet (fun s => (s, true)) then return
++  else
 +    let dict := batch.foldl (init := CacheService.TransferDict.empty) fun d r =>
 +      d.addIfNew r.info.url r.info.hash r.info.path
 +    let start ← IO.monoMsNow

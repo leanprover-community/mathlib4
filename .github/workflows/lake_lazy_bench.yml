@@ -87,7 +87,7 @@ jobs:
           cp "$GITHUB_WORKSPACE/bench/scripts/ci-dev/lake-batch-lakefile.toml" lakefile.toml
           cp "$GITHUB_WORKSPACE/downstream/lean-toolchain" .
           git apply "$GITHUB_WORKSPACE/bench/scripts/ci-dev/lake-batch.patch"
-          lake build lake
+          lake build Lake lake
           echo "LAKE_BIN=$RUNNER_TEMP/lake-batch/.lake/build/bin/lake" >> "$GITHUB_ENV"
 
       # A module argument writes only the mappings, so `lake build` fetches
