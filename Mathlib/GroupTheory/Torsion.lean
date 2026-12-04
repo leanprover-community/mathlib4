@@ -43,7 +43,6 @@ periodic group, aperiodic group, torsion subgroup, torsion abelian group
 
 @[expose] public section
 
-
 variable {G H : Type*}
 
 section
@@ -513,7 +512,7 @@ open CommGroup (torsion)
 
 /-- Quotienting a group by its torsion subgroup yields a group with unique roots. In particular,
 it is torsion-free. -/
-@[to_additive _root_.QuotientAddGroup.instHasUniqueDiv
+@[to_additive
 /-- Quotienting an additive group by its torsion additive subgroup yields an additive group with
 unique divisibility. In particular, it is torsion-free. -/]
 instance _root_.QuotientGroup.instHasUniqueRoots : HasUniqueRoots <| G ⧸ torsion G := by
