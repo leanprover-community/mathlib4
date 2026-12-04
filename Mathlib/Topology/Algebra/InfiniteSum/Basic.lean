@@ -771,10 +771,14 @@ protected theorem Multipliable.tprod_union_of_disjoint {s t : Set β} (hd : Disj
   (hs.hasProd.mul_disjoint hd ht.hasProd).tprod_eq
 
 @[to_additive]
-protected theorem Multipliable.tprod_finset_bUnion_disjoint {ι} {s : Finset ι} {t : ι → Set β}
+protected theorem Multipliable.tprod_finset_biUnion_disjoint {ι} {s : Finset ι} {t : ι → Set β}
     (hd : (s : Set ι).Pairwise (Disjoint on t)) (hf : ∀ i ∈ s, Multipliable (f ∘ (↑) : t i → α)) :
     ∏' x : ⋃ i ∈ s, t i, f x = ∏ i ∈ s, ∏' x : t i, f x :=
   (hasProd_prod_disjoint _ hd fun i hi ↦ (hf i hi).hasProd).tprod_eq
+
+@[to_additive (attr := deprecated (since := "2026-12-01"))]
+protected alias Multipliable.tprod_finset_bUnion_disjoint :=
+  Multipliable.tprod_finset_biUnion_disjoint
 
 end ContinuousMul
 

@@ -387,7 +387,7 @@ theorem iIndepFun.indepFun_set (S T : Set ι) (hST : Disjoint S T)
     grind
   replace hf_Indep := hf_Indep.congr η_eq
   rw [iIndepFun_iff_measure_inter_preimage_eq_mul] at hf_Indep
-  have h_Inter_inter :
+  have h_biInter_inter :
     ((⋂ i ∈ s', f i ⁻¹' sets_s' i) ∩ ⋂ i ∈ t', f i ⁻¹' sets_t' i) =
       ⋂ i ∈ ((s'.image (↑)) ∪ (t'.image (↑))), f i ⁻¹' (sets_s' i ∩ sets_t' i) := by
     ext1 x
@@ -408,7 +408,7 @@ theorem iIndepFun.indepFun_set (S T : Set ι) (hST : Disjoint S T)
     with a h_indepS h_indepT h_indepST
   rw [Finset.set_biInter_finset_image, Finset.prod_image (by simp)] at h_indepS
   rw [Finset.set_biInter_finset_image, Finset.prod_image (by simp)] at h_indepT
-  rw [h_eq_inter_S, h_eq_inter_T, h_indepS, h_indepT, h_Inter_inter, h_indepST,
+  rw [h_eq_inter_S, h_eq_inter_T, h_indepS, h_indepT, h_biInter_inter, h_indepST,
     Finset.prod_union, Finset.prod_image (by simp), Finset.prod_image (by simp)]
   · congr 1
     · refine Finset.prod_congr rfl fun i hi => ?_

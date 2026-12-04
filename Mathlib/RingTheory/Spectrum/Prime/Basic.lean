@@ -327,8 +327,10 @@ theorem zeroLocus_iUnion₂ {ι : Sort*} {κ : (i : ι) → Sort*} (s : ∀ i, �
     zeroLocus (⋃ (i) (j), s i j) = ⋂ (i) (j), zeroLocus (s i j) :=
   (gc_set R).l_iSup₂
 
-theorem zeroLocus_bUnion (s : Set (Set R)) :
+theorem zeroLocus_biUnion (s : Set (Set R)) :
     zeroLocus (⋃ s' ∈ s, s' : Set R) = ⋂ s' ∈ s, zeroLocus s' := by simp only [zeroLocus_iUnion]
+
+@[deprecated (since := "2026-12-01")] alias zeroLocus_bUnion := zeroLocus_biUnion
 
 theorem vanishingIdeal_iUnion {ι : Sort*} (t : ι → Set (PrimeSpectrum R)) :
     vanishingIdeal (⋃ i, t i) = ⨅ i, vanishingIdeal (t i) :=

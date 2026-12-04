@@ -630,24 +630,33 @@ theorem isPWO_sup [Preorder α] (s : Finset ι) {f : ι → Set α} :
   s.partiallyWellOrderedOn_sup
 
 @[simp]
-theorem wellFoundedOn_bUnion [IsStrictOrder α r] (s : Finset ι) {f : ι → Set α} :
+theorem wellFoundedOn_biUnion [IsStrictOrder α r] (s : Finset ι) {f : ι → Set α} :
     (⋃ i ∈ s, f i).WellFoundedOn r ↔ ∀ i ∈ s, (f i).WellFoundedOn r := by
   simpa only [Finset.sup_eq_iSup] using! s.wellFoundedOn_sup
 
+@[deprecated (since := "2026-12-01")] alias wellFoundedOn_bUnion := wellFoundedOn_biUnion
+
 @[simp]
-theorem partiallyWellOrderedOn_bUnion (s : Finset ι) {f : ι → Set α} :
+theorem partiallyWellOrderedOn_biUnion (s : Finset ι) {f : ι → Set α} :
     (⋃ i ∈ s, f i).PartiallyWellOrderedOn r ↔ ∀ i ∈ s, (f i).PartiallyWellOrderedOn r := by
   simpa only [Finset.sup_eq_iSup] using! s.partiallyWellOrderedOn_sup
 
-@[simp]
-theorem isWF_bUnion [Preorder α] (s : Finset ι) {f : ι → Set α} :
-    (⋃ i ∈ s, f i).IsWF ↔ ∀ i ∈ s, (f i).IsWF :=
-  s.wellFoundedOn_bUnion
+@[deprecated (since := "2026-12-01")]
+alias partiallyWellOrderedOn_bUnion := partiallyWellOrderedOn_biUnion
 
 @[simp]
-theorem isPWO_bUnion [Preorder α] (s : Finset ι) {f : ι → Set α} :
+theorem isWF_biUnion [Preorder α] (s : Finset ι) {f : ι → Set α} :
+    (⋃ i ∈ s, f i).IsWF ↔ ∀ i ∈ s, (f i).IsWF :=
+  s.wellFoundedOn_biUnion
+
+@[deprecated (since := "2026-12-01")] alias isWF_bUnion := isWF_biUnion
+
+@[simp]
+theorem isPWO_biUnion [Preorder α] (s : Finset ι) {f : ι → Set α} :
     (⋃ i ∈ s, f i).IsPWO ↔ ∀ i ∈ s, (f i).IsPWO :=
-  s.partiallyWellOrderedOn_bUnion
+  s.partiallyWellOrderedOn_biUnion
+
+@[deprecated (since := "2026-12-01")] alias isPWO_bUnion := isPWO_biUnion
 
 end Finset
 

@@ -521,8 +521,8 @@ The actual statement
 - uses `BoxIntegral.IntegrationParams.MemBaseSet` instead of “subordinate to `r`” to
   account for additional requirements like being a Henstock partition or having a bounded
   distortion;
-- takes an extra argument `π₀ : prepartition I` and an assumption `π.Union = π₀.Union` instead of
-  using `π.to_prepartition`.
+- takes an extra argument `π₀ : Prepartition I` and an assumption `π.iUnion = π₀.iUnion` instead of
+  using `π.toPrepartition`.
 -/
 theorem dist_integralSum_sum_integral_le_of_memBaseSet_of_iUnion_eq (h : Integrable I l f vol)
     (h0 : 0 < ε) (hπ : l.MemBaseSet I c (h.convergenceR ε c) π) {π₀ : Prepartition I}
@@ -587,7 +587,7 @@ theorem dist_integralSum_sum_integral_le_of_memBaseSet (h : Integrable I l f vol
     dist (integralSum f vol π) (∑ J ∈ π.boxes, integral J l f vol) ≤ ε :=
   h.dist_integralSum_sum_integral_le_of_memBaseSet_of_iUnion_eq h0 hπ rfl
 
-/-- Integral sum of `f` over a tagged prepartition `π` such that `π.Union = π₀.Union` tends to the
+/-- Integral sum of `f` over a tagged prepartition `π` such that `π.iUnion = π₀.iUnion` tends to the
 sum of integrals of `f` over the boxes of `π₀`. -/
 theorem tendsto_integralSum_sum_integral (h : Integrable I l f vol) (π₀ : Prepartition I) :
     Tendsto (integralSum f vol) (l.toFilteriUnion I π₀)

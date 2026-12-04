@@ -579,7 +579,7 @@ variable [PartialOrder Γ] [AddCommMonoid R]
 def ofFinsupp (f : α →₀ R⟦Γ⟧) : SummableFamily Γ R α where
   toFun := f
   isPWO_iUnion_support' := by
-    apply (f.support.isPWO_bUnion.2 fun a _ => (f a).isPWO_support).mono
+    apply (f.support.isPWO_biUnion.2 fun a _ => (f a).isPWO_support).mono
     refine Set.iUnion_subset_iff.2 fun a g hg => ?_
     have haf : a ∈ f.support := by
       rw [Finsupp.mem_support_iff, ← support_nonempty_iff]

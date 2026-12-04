@@ -229,9 +229,11 @@ theorem zeroLocus_iUnion {γ : Sort*} (s : γ → Set A) :
     zeroLocus 𝒜 (⋃ i, s i) = ⋂ i, zeroLocus 𝒜 (s i) :=
   (gc_set 𝒜).l_iSup
 
-theorem zeroLocus_bUnion (s : Set (Set A)) :
+theorem zeroLocus_biUnion (s : Set (Set A)) :
     zeroLocus 𝒜 (⋃ s' ∈ s, s' : Set A) = ⋂ s' ∈ s, zeroLocus 𝒜 s' := by
   simp only [zeroLocus_iUnion]
+
+@[deprecated (since := "2026-12-01")] alias zeroLocus_bUnion := zeroLocus_biUnion
 
 theorem vanishingIdeal_iUnion {γ : Sort*} (t : γ → Set (ProjectiveSpectrum 𝒜)) :
     vanishingIdeal (⋃ i, t i) = ⨅ i, vanishingIdeal (t i) :=

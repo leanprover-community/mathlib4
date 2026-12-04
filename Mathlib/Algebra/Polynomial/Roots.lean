@@ -636,7 +636,7 @@ theorem rootSet_map [CommRing S] (p : S[X]) [Algebra S T] [Algebra T R] [Algebra
 
 /-- The set of roots of all polynomials of bounded degree and having coefficients in a finite set
 is finite. -/
-theorem bUnion_roots_finite {R S : Type*} [Semiring R] [CommRing S] [IsDomain S] [DecidableEq S]
+theorem biUnion_roots_finite {R S : Type*} [Semiring R] [CommRing S] [IsDomain S] [DecidableEq S]
     (m : R →+* S) (d : ℕ) {U : Set R} (h : U.Finite) :
     (⋃ (f : R[X]) (_ : f.natDegree ≤ d ∧ ∀ i, f.coeff i ∈ U),
         ((f.map m).roots.toFinset : Set S)).Finite :=
@@ -651,6 +651,8 @@ theorem bUnion_roots_finite {R S : Type*} [Semiring R] [CommRing S] [IsDomain S]
       · refine fun x hx y hy hxy => (ext_iff_natDegree_le hx.1 hy.1).2 fun i hi => ?_
         exact id congr($hxy ⟨i, Nat.lt_succ_of_le hi⟩))
     fun _ _ => Finset.finite_toSet _
+
+@[deprecated (since := "2026-12-01")] alias bUnion_roots_finite := biUnion_roots_finite
 
 /-- A version of `mem_rootSet` that requires the polynomial to be non-zero after mapping
 instead of requiring it to be non-zero and `Module.IsTorsionFree`. -/

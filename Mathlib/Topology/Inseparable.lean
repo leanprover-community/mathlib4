@@ -318,15 +318,24 @@ lemma stableUnderGeneralization_iInter {ι : Sort*} (S : ι → Set X)
     (H : ∀ i, StableUnderGeneralization (S i)) : StableUnderGeneralization (⋂ i, S i) :=
   isUpperSet_iInter H
 
-lemma Union_closure_singleton_eq_iff {s : Set X} :
+lemma biUnion_closure_singleton_eq_iff {s : Set X} :
     (⋃ x ∈ s, closure {x}) = s ↔ StableUnderSpecialization s :=
   show _ ↔ IsLowerSet s by simp only [closure_singleton_eq_Iic, ← lowerClosure_eq, coe_lowerClosure]
 
-lemma stableUnderSpecialization_iff_Union_eq {s : Set X} :
-    StableUnderSpecialization s ↔ (⋃ x ∈ s, closure {x}) = s :=
-  Union_closure_singleton_eq_iff.symm
+@[deprecated (since := "2026-12-01")]
+alias Union_closure_singleton_eq_iff := biUnion_closure_singleton_eq_iff
 
-alias ⟨StableUnderSpecialization.Union_eq, _⟩ := stableUnderSpecialization_iff_Union_eq
+lemma stableUnderSpecialization_iff_biUnion_eq {s : Set X} :
+    StableUnderSpecialization s ↔ (⋃ x ∈ s, closure {x}) = s :=
+  biUnion_closure_singleton_eq_iff.symm
+
+@[deprecated (since := "2026-12-01")]
+alias stableUnderSpecialization_iff_Union_eq := stableUnderSpecialization_iff_biUnion_eq
+
+alias ⟨StableUnderSpecialization.biUnion_eq, _⟩ := stableUnderSpecialization_iff_biUnion_eq
+
+@[deprecated (since := "2026-12-01")]
+alias StableUnderSpecialization.Union_eq := StableUnderSpecialization.biUnion_eq
 
 /-- A set is stable under specialization iff it is a union of closed sets. -/
 lemma stableUnderSpecialization_iff_exists_sUnion_eq {s : Set X} :
@@ -334,7 +343,7 @@ lemma stableUnderSpecialization_iff_exists_sUnion_eq {s : Set X} :
   refine ⟨fun H ↦ ⟨(fun x : X ↦ closure {x}) '' s, ?_, ?_⟩, fun ⟨S, hS, e⟩ ↦ e ▸
     stableUnderSpecialization_sUnion S (fun x hx ↦ (hS x hx).stableUnderSpecialization)⟩
   · rintro _ ⟨_, _, rfl⟩; exact isClosed_closure
-  · conv_rhs => rw [← H.Union_eq]
+  · conv_rhs => rw [← H.biUnion_eq]
     simp
 
 /-- A set is stable under generalization iff it is an intersection of open sets. -/

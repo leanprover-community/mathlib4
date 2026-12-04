@@ -100,11 +100,13 @@ theorem cardinal_iInter_mem {s : ι → Set α} (hic : #ι < c) :
   apply (cardinal_sInter_mem (lt_of_le_of_lt Cardinal.mk_range_le hic)).trans
   exact forall_mem_range
 
-theorem cardinal_bInter_mem {S : Set ι} (hS : #S < c)
+theorem cardinal_biInter_mem {S : Set ι} (hS : #S < c)
     {s : ∀ i ∈ S, Set α} :
     (⋂ i, ⋂ hi : i ∈ S, s i ‹_›) ∈ l ↔ ∀ i, ∀ hi : i ∈ S, s i ‹_› ∈ l := by
   rw [biInter_eq_iInter]
   exact (cardinal_iInter_mem hS).trans Subtype.forall
+
+@[deprecated (since := "2026-12-01")] alias cardinal_bInter_mem := cardinal_biInter_mem
 
 theorem eventually_cardinal_forall {p : α → ι → Prop} (hic : #ι < c) :
     (∀ᶠ x in l, ∀ i, p x i) ↔ ∀ i, ∀ᶠ x in l, p x i := by
@@ -115,7 +117,7 @@ theorem eventually_cardinal_ball {S : Set ι} (hS : #S < c)
     {p : α → ∀ i ∈ S, Prop} :
     (∀ᶠ x in l, ∀ i hi, p x i hi) ↔ ∀ i hi, ∀ᶠ x in l, p x i hi := by
   simp only [Filter.Eventually, ofPred_forall]
-  exact cardinal_bInter_mem hS
+  exact cardinal_biInter_mem hS
 
 theorem EventuallySubset.cardinal_iUnion {s t : ι → Set α} (hic : #ι < c)
     (h : ∀ i, s i ≤ᶠ[l] t i) : ⋃ i, s i ≤ᶠ[l] ⋃ i, t i :=
@@ -127,17 +129,23 @@ theorem EventuallyEqSet.cardinal_iUnion {s t : ι → Set α} (hic : #ι < c)
   (EventuallySubset.cardinal_iUnion hic fun i => (h i).subset).antisymm
     (EventuallySubset.cardinal_iUnion hic fun i => (h i).symm.subset)
 
-theorem EventuallySubset.cardinal_bUnion {S : Set ι} (hS : #S < c)
+theorem EventuallySubset.cardinal_biUnion {S : Set ι} (hS : #S < c)
     {s t : ∀ i ∈ S, Set α} (h : ∀ i hi, s i hi ≤ᶠ[l] t i hi) :
     ⋃ i ∈ S, s i ‹_› ≤ᶠ[l] ⋃ i ∈ S, t i ‹_› := by
   simp only [biUnion_eq_iUnion]
   exact EventuallySubset.cardinal_iUnion hS fun i => h i i.property
 
-theorem EventuallyEqSet.cardinal_bUnion {S : Set ι} (hS : #S < c)
+@[deprecated (since := "2026-12-01")]
+alias EventuallySubset.cardinal_bUnion := EventuallySubset.cardinal_biUnion
+
+theorem EventuallyEqSet.cardinal_biUnion {S : Set ι} (hS : #S < c)
     {s t : ∀ i ∈ S, Set α} (h : ∀ i hi, s i hi =ᶠ[l] t i hi) :
     ⋃ i ∈ S, s i ‹_› =ᶠ[l] ⋃ i ∈ S, t i ‹_› :=
-  (EventuallySubset.cardinal_bUnion hS fun i hi => (h i hi).subset).antisymm
-    (EventuallySubset.cardinal_bUnion hS fun i hi => (h i hi).symm.subset)
+  (EventuallySubset.cardinal_biUnion hS fun i hi => (h i hi).subset).antisymm
+    (EventuallySubset.cardinal_biUnion hS fun i hi => (h i hi).symm.subset)
+
+@[deprecated (since := "2026-12-01")]
+alias EventuallyEqSet.cardinal_bUnion := EventuallyEqSet.cardinal_biUnion
 
 theorem EventuallySubset.cardinal_iInter {s t : ι → Set α} (hic : #ι < c)
     (h : ∀ i, s i ≤ᶠ[l] t i) : ⋂ i, s i ≤ᶠ[l] ⋂ i, t i :=
@@ -149,34 +157,40 @@ theorem EventuallyEqSet.cardinal_iInter {s t : ι → Set α} (hic : #ι < c)
   (EventuallySubset.cardinal_iInter hic fun i => (h i).subset).antisymm
     (EventuallySubset.cardinal_iInter hic fun i => (h i).symm.subset)
 
-theorem EventuallySubset.cardinal_bInter {S : Set ι} (hS : #S < c)
+theorem EventuallySubset.cardinal_biInter {S : Set ι} (hS : #S < c)
     {s t : ∀ i ∈ S, Set α} (h : ∀ i hi, s i hi ≤ᶠ[l] t i hi) :
     ⋂ i ∈ S, s i ‹_› ≤ᶠ[l] ⋂ i ∈ S, t i ‹_› := by
   simp only [biInter_eq_iInter]
   exact EventuallySubset.cardinal_iInter hS fun i => h i i.property
 
-theorem EventuallyEqSet.cardinal_bInter {S : Set ι} (hS : #S < c)
+@[deprecated (since := "2026-12-01")]
+alias EventuallySubset.cardinal_bInter := EventuallySubset.cardinal_biInter
+
+theorem EventuallyEqSet.cardinal_biInter {S : Set ι} (hS : #S < c)
     {s t : ∀ i ∈ S, Set α} (h : ∀ i hi, s i hi =ᶠ[l] t i hi) :
     ⋂ i ∈ S, s i ‹_› =ᶠ[l] ⋂ i ∈ S, t i ‹_› :=
-  (EventuallySubset.cardinal_bInter hS fun i hi => (h i hi).subset).antisymm
-    (EventuallySubset.cardinal_bInter hS fun i hi => (h i hi).symm.subset)
+  (EventuallySubset.cardinal_biInter hS fun i hi => (h i hi).subset).antisymm
+    (EventuallySubset.cardinal_biInter hS fun i hi => (h i hi).symm.subset)
+
+@[deprecated (since := "2026-12-01")]
+alias EventuallyEqSet.cardinal_bInter := EventuallyEqSet.cardinal_biInter
 
 @[deprecated (since := "2026-08-14")]
 alias EventuallyLE.cardinal_iUnion := EventuallySubset.cardinal_iUnion
 @[deprecated (since := "2026-08-14")]
 alias EventuallyEq.cardinal_iUnion := EventuallyEqSet.cardinal_iUnion
 @[deprecated (since := "2026-08-14")]
-alias EventuallyLE.cardinal_bUnion := EventuallySubset.cardinal_bUnion
+alias EventuallyLE.cardinal_bUnion := EventuallySubset.cardinal_biUnion
 @[deprecated (since := "2026-08-14")]
-alias EventuallyEq.cardinal_bUnion := EventuallyEqSet.cardinal_bUnion
+alias EventuallyEq.cardinal_bUnion := EventuallyEqSet.cardinal_biUnion
 @[deprecated (since := "2026-08-14")]
 alias EventuallyLE.cardinal_iInter := EventuallySubset.cardinal_iInter
 @[deprecated (since := "2026-08-14")]
 alias EventuallyEq.cardinal_iInter := EventuallyEqSet.cardinal_iInter
 @[deprecated (since := "2026-08-14")]
-alias EventuallyLE.cardinal_bInter := EventuallySubset.cardinal_bInter
+alias EventuallyLE.cardinal_bInter := EventuallySubset.cardinal_biInter
 @[deprecated (since := "2026-08-14")]
-alias EventuallyEq.cardinal_bInter := EventuallyEqSet.cardinal_bInter
+alias EventuallyEq.cardinal_bInter := EventuallyEqSet.cardinal_biInter
 
 /-- Construct a filter with cardinal `c` intersection property. This constructor deduces
 `Filter.univ_sets` and `Filter.inter_sets` from the cardinal `c` intersection property. -/
@@ -250,14 +264,14 @@ instance (l : Filter β) [CardinalInterFilter l c] (f : α → β) :
     CardinalInterFilter (comap f l) c := by
   refine ⟨fun S hSc hS => ?_⟩
   choose! t htl ht using hS
-  refine ⟨_, (cardinal_bInter_mem hSc).2 htl, ?_⟩
+  refine ⟨_, (cardinal_biInter_mem hSc).2 htl, ?_⟩
   simpa [preimage_iInter] using iInter₂_mono ht
 
 instance (l : Filter α) [CardinalInterFilter l c] (f : α → β) :
     CardinalInterFilter (map f l) c := by
   refine ⟨fun S hSc hS => ?_⟩
   simp only [mem_map, sInter_eq_biInter, preimage_iInter₂] at hS ⊢
-  exact (cardinal_bInter_mem hSc).2 hS
+  exact (cardinal_biInter_mem hSc).2 hS
 
 /-- Infimum of two `CardinalInterFilter`s is a `CardinalInterFilter`. This is useful, e.g.,
 to automatically get an instance for `residual α ⊓ 𝓟 s`. -/
@@ -265,8 +279,8 @@ instance cardinalInterFilter_inf_eq (l₁ l₂ : Filter α) [CardinalInterFilter
     [CardinalInterFilter l₂ c] : CardinalInterFilter (l₁ ⊓ l₂) c := by
   refine ⟨fun S hSc hS => ?_⟩
   choose s hs t ht hst using hS
-  replace hs : (⋂ i ∈ S, s i ‹_›) ∈ l₁ := (cardinal_bInter_mem hSc).2 hs
-  replace ht : (⋂ i ∈ S, t i ‹_›) ∈ l₂ := (cardinal_bInter_mem hSc).2 ht
+  replace hs : (⋂ i ∈ S, s i ‹_›) ∈ l₁ := (cardinal_biInter_mem hSc).2 hs
+  replace ht : (⋂ i ∈ S, t i ‹_›) ∈ l₂ := (cardinal_biInter_mem hSc).2 ht
   refine mem_of_superset (inter_mem_inf hs ht) (subset_sInter fun i hi => ?_)
   rw [hst i hi]
   apply inter_subset_inter <;> exact iInter_subset_of_subset i (iInter_subset _ _)

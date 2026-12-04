@@ -337,10 +337,10 @@ theorem piContent_tendsto_zero {A : ℕ → Set (Π i, X i)} (A_mem : ∀ n, A n
 σ-subadditive. -/
 theorem isSigmaSubadditive_piContent : (piContent μ).IsSigmaSubadditive := by
   refine isSigmaSubadditive_of_addContent_iUnion_eq_tsum
-    isSetRing_measurableCylinders (fun f hf hf_Union hf' ↦ ?_)
+    isSetRing_measurableCylinders (fun f hf hf_iUnion hf' ↦ ?_)
   exact addContent_iUnion_eq_sum_of_tendsto_zero isSetRing_measurableCylinders
     (piContent μ) (fun s hs ↦ projectiveFamilyContent_ne_top _)
-    (fun _ ↦ piContent_tendsto_zero μ) hf hf_Union hf'
+    (fun _ ↦ piContent_tendsto_zero μ) hf hf_iUnion hf'
 
 namespace Measure
 
