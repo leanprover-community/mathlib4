@@ -47,6 +47,8 @@ structure EsakiaHom (α β : Type*) [TopologicalSpace α] [Preorder α] [Topolog
   [Preorder β] extends α →Co β where
   exists_map_eq_of_map_le' ⦃a : α⦄ ⦃b : β⦄ : toFun a ≤ b → ∃ c, a ≤ c ∧ toFun c = b
 
+attribute [coe] EsakiaHom.toContinuousOrderHom
+
 section
 
 /-- `PseudoEpimorphismClass F α β` states that `F` is a type of `⊔`-preserving morphisms.
@@ -94,7 +96,7 @@ def PseudoEpimorphism.ofClass [Preorder α] [Preorder β] [PseudoEpimorphismClas
 /-- Turn a bundled morphism with an `EsakiaHomClass` instance into an `EsakiaHomClass`. -/
 def EsakiaHom.ofClass [TopologicalSpace α] [Preorder α] [TopologicalSpace β] [Preorder β]
     [EsakiaHomClass F α β] (f : F) : EsakiaHom α β :=
-  { (f : α →Co β) with exists_map_eq_of_map_le' := exists_map_eq_of_map_le f }
+  { ContinuousOrderHom.ofClass f with exists_map_eq_of_map_le' := exists_map_eq_of_map_le f }
 
 end Hom
 
@@ -285,7 +287,12 @@ variable {α}
 theorem id_apply (a : α) : EsakiaHom.id α a = a := rfl
 
 @[simp, norm_cast]
-theorem coe_id_continuousOrderHom : (EsakiaHom.id α : α →Co α) = ContinuousOrderHom.id α := rfl
+theorem toContinuousOrderHom_id :
+    (EsakiaHom.id α).toContinuousOrderHom = ContinuousOrderHom.id α := rfl
+
+@[deprecated toContinuousOrderHom_id +typeChanged (since := "2026-12-01")]
+theorem coe_id_continuousOrderHom :
+    ContinuousOrderHom.ofClass (EsakiaHom.id α) = ContinuousOrderHom.id α := rfl
 
 /-- Composition of `EsakiaHom`s as an `EsakiaHom`. -/
 def comp (g : EsakiaHom β γ) (f : EsakiaHom α β) : EsakiaHom α γ :=
@@ -295,8 +302,12 @@ def comp (g : EsakiaHom β γ) (f : EsakiaHom α β) : EsakiaHom α γ :=
     exact ⟨b, h₂, rfl⟩⟩
 
 @[simp]
+theorem toContinuousOrderHom_comp (g : EsakiaHom β γ) (f : EsakiaHom α β) :
+    (g.comp f).toContinuousOrderHom = g.toContinuousOrderHom.comp f.toContinuousOrderHom := rfl
+
+@[deprecated toContinuousOrderHom_comp +typeChanged (since := "2026-12-01")]
 theorem coe_comp_continuousOrderHom (g : EsakiaHom β γ) (f : EsakiaHom α β) :
-    (g.comp f : α →Co γ) = (g : β →Co γ).comp f := rfl
+    ContinuousOrderHom.ofClass (g.comp f) = (ContinuousOrderHom.ofClass g).comp (.ofClass f) := rfl
 
 @[simp]
 theorem toPseudoEpimorphism_comp (g : EsakiaHom β γ) (f : EsakiaHom α β) :
