@@ -35,7 +35,7 @@ variable {f g h : Perm α}
 unseal Perm.Disjoint in @[grind =]
 theorem disjoint_def : f.Disjoint g ↔ ∀ x : α, f x = x ∨ g x = x := Iff.rfl
 
-@[deprecated (since := "2026-11-17")] alias disjoint_iff_eq_or_eq := disjoint_def
+@[deprecated (since := "2026-12-04")] alias disjoint_iff_eq_or_eq := disjoint_def
 
 theorem Disjoint.apply_eq_or_apply_eq (h : f.Disjoint g) (x : α) : f x = x ∨ g x = x := by grind
 

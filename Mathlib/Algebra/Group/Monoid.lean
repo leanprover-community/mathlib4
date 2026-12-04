@@ -586,7 +586,7 @@ TODO: Generalize this definition to semigroups once we have the `PNat` action. -
 class HasUniqueRoots (M : Type*) [Monoid M] where
   pow_left_injective ⦃n : ℕ⦄ (hn : n ≠ 0) : Injective fun a : M ↦ a ^ n
 
-attribute [to_additive existing HasUniqueDiv] HasUniqueRoots
+attribute [to_additive existing] HasUniqueRoots
 attribute [to_additive existing] hasUniqueRoots_iff
 export HasUniqueRoots (pow_left_injective)
 
