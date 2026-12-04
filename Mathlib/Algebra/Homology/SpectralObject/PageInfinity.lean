@@ -155,14 +155,12 @@ lemma spectralSequenceHasEdgeEpiAt_iff (pq : κ) (r : ℤ) (hr : r₀ ≤ r := b
           (fourδ₁Toδ₀' i₀' i₀ i₁ i₂ i₃ (data.i₀_le' rfl hr pq hi₀' hi₀)
             (data.le₀₁' r hr pq hi₀ hi₁) (data.le₁₂' pq hi₁ hi₂)
             (data.le₂₃' r hr pq hi₂ hi₃)) n₀ n₁ n₂ hn₁ hn₂) := by
-  constructor
-  · intro h pq' hpq n₀ n₁ n₂ hn₁ hn₂ hn₁' i₀' i₀ i₁ i₂ i₃ hi₀' hi₀ hi₁ hi₂ hi₃
-    rw [← X.spectralSequence_page_d_eq_zero_iff_isIso₁ data r _ rfl hr pq pq' hpq
+  refine ⟨fun h pq' hpq n₀ n₁ n₂ hn₁ hn₂ hn₁' i₀' i₀ i₁ i₂ i₃ hi₀' hi₀ hi₁ hi₂ hi₃ ↦ ?_,
+    fun h ↦ ⟨hr, fun pq' ↦ ?_⟩⟩
+  · rw [← X.spectralSequence_page_d_eq_zero_iff_isIso₁ data r _ rfl hr pq pq' hpq
       n₀ n₁ n₂ hn₁ hn₂ hn₁' i₀' i₀ i₁ i₂ i₃ hi₀' hi₀ hi₁ hi₂ hi₃]
     apply (X.spectralSequence data).d_eq_zero_of_hasEdgeEpiAt
-  · intro h
-    refine ⟨hr, fun pq' ↦ ?_⟩
-    by_cases hpq : (c r).Rel pq pq'
+  · by_cases hpq : (c r).Rel pq pq'
     · rw [X.spectralSequence_page_d_eq_zero_iff_isIso₁ data r _ rfl hr pq pq' hpq
         (data.deg pq - 1) (data.deg pq) (data.deg pq + 1) (by simp) rfl rfl _ _ _ _ _
         rfl rfl rfl rfl rfl]
@@ -203,14 +201,12 @@ lemma spectralSequenceHasEdgeMonoAt_iff (pq : κ) (r : ℤ) (hr : r₀ ≤ r) :
           (fourδ₄Toδ₃' i₀ i₁ i₂ i₃ i₃'
             (data.le₀₁' r hr pq hi₀ hi₁) (data.le₁₂' pq hi₁ hi₂)
             (data.le₂₃' r hr pq hi₂ hi₃) (data.le₃₃' rfl hr pq hi₃ hi₃')) n₀ n₁ n₂ hn₁ hn₂) := by
-  constructor
-  · intro h pq' hpq n₀ n₁ n₂ hn₁ hn₂ hn₁' i₀ i₁ i₂ i₃ i₃' hi₀ hi₁ hi₂ hi₃ hi₃'
-    rw [← X.spectralSequence_page_d_eq_zero_iff_isIso₂ data r _ rfl hr pq' pq hpq
+  refine ⟨fun h pq' hpq n₀ n₁ n₂ hn₁ hn₂ hn₁' i₀ i₁ i₂ i₃ i₃' hi₀ hi₁ hi₂ hi₃ hi₃' ↦ ?_,
+    fun h ↦ ⟨hr, fun pq' ↦ ?_⟩⟩
+  · rw [← X.spectralSequence_page_d_eq_zero_iff_isIso₂ data r _ rfl hr pq' pq hpq
       n₀ n₁ n₂ hn₁ hn₂ hn₁' i₀ i₁ i₂ i₃ i₃' hi₀ hi₁ hi₂ hi₃ hi₃']
     apply (X.spectralSequence data).d_eq_zero_of_hasEdgeMonoAt
-  · intro h
-    refine ⟨hr, fun pq' ↦ ?_⟩
-    by_cases hpq : (c r).Rel pq' pq
+  · by_cases hpq : (c r).Rel pq' pq
     · rw [X.spectralSequence_page_d_eq_zero_iff_isIso₂ data r _ rfl hr pq' pq hpq
         (data.deg pq - 1) (data.deg pq) (data.deg pq + 1) (by simp) rfl rfl _ _ _ _ _
         rfl rfl rfl rfl rfl]
@@ -283,14 +279,13 @@ lemma spectralSequence_edgeEpiStep_compatibility
       i₀ i₁ i₂ i₃ hi₀ hi₁ hi₂ hi₃  n₀ n₁ n₂ hn₁' hn₁ hn₂).hom ≫
     X.mapFourδ₄Toδ₃' i₀ i₁ i₂ i₃ i₃' _ _ _
       (data.le₃₃' hrr' hr pq hi₃ hi₃') n₀ n₁ n₂ hn₁ hn₂ := by
-  rw [← X.spectralSequenceHomologyData_right_p data r r' hrr' hr _ pq _ rfl rfl
+  simp [← X.spectralSequenceHomologyData_right_p data r r' hrr' hr _ pq _ rfl rfl
     i₀' i₀ i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃'  n₀ n₁ n₂ hn₁' hn₁,
     ← ((X.spectralSequence data).edgeEpiStep_ι_compatibility r r' _ pq _ rfl rfl),
     reassoc_of% X.spectralSequence_iso_inv data r r' hrr' hr _ pq _ rfl rfl i₀' i₀ i₁ i₂ i₃ i₃'
     hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁', Iso.inv_hom_id_assoc,
     X.spectralSequenceHomologyData_right_homologyIso_eq_left_homologyIso data r r' hrr' hr
     _ pq _ rfl rfl i₀' i₀ i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂]
-  simp
 
 lemma hasPageInfinityAt (r : ℤ) (hr : r₀ ≤ r) (pq : κ)
     (n₀ n₂ : ℤ) (hn₀ : n₀ = data.deg pq - 1) (hn₂ : n₂ = data.deg pq + 1)
@@ -413,25 +408,25 @@ variable (n₀ n₁ n₂ : ℤ) (hn₁ : n₀ + 1 = n₁) (hn₂ : n₁ + 1 = n�
   (isZero₀ : IsZero ((X.H n₂).obj (mk₁ (homOfLE bot_le : ⊥ ⟶ i₀))))
   (isZero₃ : IsZero ((X.H n₀).obj (mk₁ (homOfLE le_top : i₃ ⟶ ⊤))))
 
-noncomputable def EIsoPageInfinity :
-    X.E (homOfLE hi₀₁) (homOfLE hi₁₂) (homOfLE hi₂₃) n₀ n₁ n₂ hn₁ hn₂ ≅
-      X.pageInfinity n₀ n₁ n₂ hn₁ hn₂ i₁ i₂ hi₁₂ :=
-  (X.isoMapFourδ₁Toδ₀' ⊥ i₀ i₁ i₂ i₃ bot_le hi₀₁ hi₁₂ hi₂₃ n₀ n₁ n₂ isZero₀ hn₁ hn₂).symm ≪≫
-    X.isoMapFourδ₄Toδ₃' ⊥ i₁ i₂ i₃ ⊤ bot_le hi₁₂ hi₂₃ le_top n₀ n₁ n₂ isZero₃ hn₁ hn₂
+noncomputable def pageInfinityIsoE :
+    X.pageInfinity n₀ n₁ n₂ hn₁ hn₂ i₁ i₂ hi₁₂ ≅
+    X.E (homOfLE hi₀₁) (homOfLE hi₁₂) (homOfLE hi₂₃) n₀ n₁ n₂ hn₁ hn₂ :=
+  (X.isoMapFourδ₄Toδ₃' ⊥ i₁ i₂ i₃ ⊤ bot_le hi₁₂ hi₂₃ le_top n₀ n₁ n₂ isZero₃ hn₁ hn₂).symm ≪≫
+  X.isoMapFourδ₁Toδ₀' ⊥ i₀ i₁ i₂ i₃ bot_le hi₀₁ hi₁₂ hi₂₃ n₀ n₁ n₂ isZero₀ hn₁ hn₂
 
 @[reassoc (attr := simp)]
-lemma EMapFourδ₁Toδ₀'_EObjIsoPageInfinity_hom :
+lemma mapFourδ₁Toδ₀'_pageInfinityIsoE_inv :
     X.mapFourδ₁Toδ₀' ⊥ i₀ i₁ i₂ i₃ bot_le hi₀₁ hi₁₂ hi₂₃ n₀ n₁ n₂ hn₁ hn₂ ≫
-      (X.EIsoPageInfinity n₀ n₁ n₂ hn₁ hn₂ i₀ i₁ i₂ i₃ hi₀₁ hi₁₂ hi₂₃ isZero₀ isZero₃).hom =
+      (X.pageInfinityIsoE n₀ n₁ n₂ hn₁ hn₂ i₀ i₁ i₂ i₃ hi₀₁ hi₁₂ hi₂₃ isZero₀ isZero₃).inv =
     X.mapFourδ₄Toδ₃' ⊥ i₁ i₂ i₃ ⊤ bot_le hi₁₂ hi₂₃ le_top n₀ n₁ n₂ hn₁ hn₂ := by
-  simp [EIsoPageInfinity]
+  simp [pageInfinityIsoE]
 
 @[reassoc (attr := simp)]
-lemma EMapFourδ₄Toδ₃'_EObjIsoPageInfinity_inv :
+lemma mapFourδ₄Toδ₃'_pageInfinityIsoE_inv :
     X.mapFourδ₄Toδ₃' ⊥ i₁ i₂ i₃ ⊤ bot_le hi₁₂ hi₂₃ le_top n₀ n₁ n₂ hn₁ hn₂ ≫
-    (X.EIsoPageInfinity n₀ n₁ n₂ hn₁ hn₂ i₀ i₁ i₂ i₃ hi₀₁ hi₁₂ hi₂₃ isZero₀ isZero₃).inv =
+    (X.pageInfinityIsoE n₀ n₁ n₂ hn₁ hn₂ i₀ i₁ i₂ i₃ hi₀₁ hi₁₂ hi₂₃ isZero₀ isZero₃).hom =
     X.mapFourδ₁Toδ₀' ⊥ i₀ i₁ i₂ i₃ bot_le hi₀₁ hi₁₂ hi₂₃ n₀ n₁ n₂ hn₁ hn₂ := by
-  simp [EIsoPageInfinity]
+  simp [pageInfinityIsoE]
 
 end
 
@@ -457,14 +452,11 @@ variable [hpq : X.StationaryAt data pq]
 omit [OrderBot ι] [OrderTop ι] [X.HasSpectralSequence data] in
 lemma nonempty_stationarySet :
     (X.stationarySet data pq).Nonempty :=
-  ⟨max hpq.exists_isZero₀.choose hpq.exists_isZero₃.choose, by
-    constructor
-    · intro i j hij hj
-      exact hpq.exists_isZero₀.choose_spec i j hij
-        (hj.trans (data.antitone_i₀ _ _ _ (by lia) (by simp)))
-    · intro i j hij hi
-      exact hpq.exists_isZero₃.choose_spec i j hij
-        ((data.monotone_i₃ _ _ _ (by lia) (by simp)).trans hi)⟩
+  ⟨max hpq.exists_isZero₀.choose hpq.exists_isZero₃.choose,
+    ⟨fun i j hij hj ↦ hpq.exists_isZero₀.choose_spec i j hij
+      (hj.trans (data.antitone_i₀ _ _ _ (by lia) (by simp))),
+    fun i j hij hi ↦ hpq.exists_isZero₃.choose_spec i j hij
+      ((data.monotone_i₃ _ _ _ (by lia) (by simp)).trans hi)⟩⟩
 
 @[no_expose]
 noncomputable def stationaryPage : ℤ :=
@@ -511,6 +503,7 @@ section
 
 variable (n₀ n₁ n₂ : ℤ) (hn₁ : n₀ + 1 = n₁) (hn₂ : n₁ + 1 = n₂) (hn₁' : n₁ = data.deg pq)
 
+@[no_expose]
 noncomputable def spectralSequencePageInfinityIso
     (i₁ i₂ : ι) (hi₁ : i₁ = data.i₁ pq) (hi₂ : i₂ = data.i₂ pq) :
     (X.spectralSequence data).pageInfinity pq ≅ X.pageInfinity n₀ n₁ n₂ hn₁ hn₂ i₁ i₂
@@ -518,9 +511,9 @@ noncomputable def spectralSequencePageInfinityIso
   ((X.spectralSequence data).pageInfinityIso pq (X.stationaryPage data pq)).symm ≪≫
     X.spectralSequencePageXIso _ _ (X.le₀_stationaryPage data pq) pq
       _ i₁ i₂ _ rfl hi₁ hi₂ rfl n₀ n₁ n₂ hn₁' hn₁ hn₂ ≪≫
-    X.EIsoPageInfinity n₀ n₁ n₂ hn₁ hn₂ _ _ _ _ _ _ _
+    (X.pageInfinityIsoE n₀ n₁ n₂ hn₁ hn₂ _ _ _ _ _ _ _
       (X.stationaryPage_isZero₀ data pq n₂ (by lia) _ _ _ (by rfl))
-      (X.stationaryPage_isZero₃ data pq n₀ (by lia) _ _ _ (by rfl))
+      (X.stationaryPage_isZero₃ data pq n₀ (by lia) _ _ _ (by rfl))).symm
 
 @[reassoc]
 lemma spectralSequencePageInfinityIso_hom
@@ -531,9 +524,9 @@ lemma spectralSequencePageInfinityIso_hom
   ((X.spectralSequence data).pageInfinityIso pq (X.stationaryPage data pq)).inv ≫
     (X.spectralSequencePageXIso data _ (X.le₀_stationaryPage data pq) pq
       i₀ i₁ i₂ i₃ hi₀ hi₁ hi₂ hi₃ n₀ n₁ n₂ hn₁' hn₁ hn₂).hom ≫
-    (X.EIsoPageInfinity n₀ n₁ n₂ hn₁ hn₂ _ _ _ _ _ _ _
+    (X.pageInfinityIsoE n₀ n₁ n₂ hn₁ hn₂ _ _ _ _ _ _ _
       (X.stationaryPage_isZero₀ data pq n₂ (by lia) _ _ _ (by rw [hi₀]))
-      (X.stationaryPage_isZero₃ data pq n₀ (by lia) _ _ _ (by rw [hi₃]))).hom := by
+      (X.stationaryPage_isZero₃ data pq n₀ (by lia) _ _ _ (by rw [hi₃]))).inv := by
   subst hi₀ hi₃
   rfl
 
