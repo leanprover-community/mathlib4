@@ -54,7 +54,7 @@ instance (P : Kernel E E) [IsMarkovKernel P] (n : ℕ) :
 /-- `P.markovChainMeasure μ` is the distribution of the trajectories `ℕ → E` of a Markov chain
 with state space `E`, transition kernel `P` and starting distribution `μ`. -/
 noncomputable def markovChainMeasure (μ : Measure E) (P : Kernel E E) [IsMarkovKernel P] :
-    Measure (ℕ → E) := trajMeasure μ (P.markovTransitionFamily)
+    Measure (ℕ → E) := trajMeasure μ P.markovTransitionFamily
 
 lemma markovChainMeasure_def (μ : Measure E) (P : Kernel E E) [IsMarkovKernel P] :
     markovChainMeasure μ P = trajMeasure μ (P.markovTransitionFamily) := rfl
