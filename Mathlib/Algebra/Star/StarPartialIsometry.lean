@@ -55,6 +55,12 @@ protected lemma map {S : Type*} [Mul R] [Star R] [Mul S] [Star S]
     (hx : IsStarPartialIsometry x) (f : F) : IsStarPartialIsometry (f x) := by
   simp [isStarPartialIsometry_iff, ← map_star, ← map_mul, hx.mul_star_mul_self]
 
+@[simp] lemma _root_.isStarPartialIsometry_neg_iff [NonUnitalNonAssocRing R] [StarAddMonoid R] :
+    IsStarPartialIsometry (-x) ↔ IsStarPartialIsometry x := by
+  simp [isStarPartialIsometry_iff, star_neg, neg_mul]
+
+protected alias ⟨_, neg⟩ := isStarPartialIsometry_neg_iff
+
 section Semigroup
 variable [Semigroup R] [StarMul R]
 
@@ -80,6 +86,11 @@ lemma isStarProjection_mul_star_self (hx : IsStarPartialIsometry x) :
 
 end Semigroup
 
+lemma mul_eq_zero_iff [SemigroupWithZero R] [Star R] (hx : IsStarPartialIsometry x) {y : R} :
+    x * y = 0 ↔ star x * x * y = 0 := by
+  refine ⟨fun h ↦ by simp [mul_assoc, h], fun h ↦ ?_⟩
+  simpa [← mul_assoc, hx.mul_star_mul_self] using congr(x * $h)
+
 section Monoid
 variable [Monoid R]
 
@@ -94,6 +105,11 @@ lemma of_mul_star_self_eq_one [Star R] (hx : x * star x = 1) :
 lemma of_mem_unitary [StarMul R] (hx : x ∈ unitary R) :
     IsStarPartialIsometry x :=
   of_star_mul_self_eq_one (Unitary.mem_iff.mp hx).1
+
+lemma _root_.mem_unitary_iff_isStarPartialIsometry_and_isUnit [StarMul R] :
+    x ∈ unitary R ↔ IsStarPartialIsometry x ∧ IsUnit x := by
+  refine ⟨fun h ↦ ⟨.of_mem_unitary h, isUnit_of_mem_unitary h⟩, fun ⟨hx, hu⟩ ↦ ?_⟩
+  rw [hu.mem_unitary_iff_star_mul_self, ← hu.mul_eq_left, ← mul_assoc, hx.mul_star_mul_self]
 
 end Monoid
 end IsStarPartialIsometry
