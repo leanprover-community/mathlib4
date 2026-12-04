@@ -683,6 +683,17 @@ theorem MonoidHom.copy_eq {_ : MulOne M} {_ : MulOne N} (f : M →* N) (f' : M �
     (h : f' = f) : f.copy f' h = f :=
   DFunLike.ext' h
 
+/-- A function `f : M → N` as a `OneHom` by setting its value at `1` to `1`. -/
+@[to_additive /-- A function `f : M → N` as a `ZeroHom` by setting its value at `0` to `0`. -/]
+def OneHom.ofFun [One M] [One N] [DecidableEq M] (f : M → N) : OneHom M N where
+  toFun := Function.update f 1 1
+  map_one' := Function.update_self ..
+
+@[to_additive (attr := simp)]
+theorem OneHom.coe_ofFun [One M] [One N] [DecidableEq M] (f : M → N) :
+    ⇑(OneHom.ofFun f) = Function.update f 1 1 :=
+  rfl
+
 @[to_additive]
 protected theorem OneHom.map_one [One M] [One N] (f : OneHom M N) : f 1 = 1 :=
   f.map_one'
