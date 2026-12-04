@@ -1384,6 +1384,7 @@ public import Mathlib.Algebra.Star.MonoidHom
 public import Mathlib.Algebra.Star.NonUnitalSubalgebra
 public import Mathlib.Algebra.Star.NonUnitalSubsemiring
 public import Mathlib.Algebra.Star.Orthogonal
+public import Mathlib.Algebra.Star.PartialIsometry
 public import Mathlib.Algebra.Star.Pi
 public import Mathlib.Algebra.Star.Pointwise
 public import Mathlib.Algebra.Star.Prod
@@ -1391,7 +1392,6 @@ public import Mathlib.Algebra.Star.Rat
 public import Mathlib.Algebra.Star.RingQuot
 public import Mathlib.Algebra.Star.SelfAdjoint
 public import Mathlib.Algebra.Star.StarAlgHom
-public import Mathlib.Algebra.Star.StarPartialIsometry
 public import Mathlib.Algebra.Star.StarProjection
 public import Mathlib.Algebra.Star.StarRingHom
 public import Mathlib.Algebra.Star.Subalgebra

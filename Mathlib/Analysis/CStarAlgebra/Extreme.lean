@@ -5,7 +5,7 @@ Authors: Monica Omar, Jireh Loreaux, Jon Bannon
 -/
 module
 
-public import Mathlib.Algebra.Star.StarPartialIsometry
+public import Mathlib.Algebra.Star.PartialIsometry
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 public import Mathlib.Analysis.CStarAlgebra.Unitary.Maps
 public import Mathlib.Analysis.Convex.Strict.Extreme
