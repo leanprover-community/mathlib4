@@ -236,13 +236,14 @@ theorem quadraticChar_card_sqrts (hF : ringChar F ≠ 2) (a : F) :
       simpa [s, isSquare_iff_exists_sq, eq_comm] using h
 
 open Finset in
-/-- The number of solutions to `x^2 = f x` is determined by the sum of the quadratic characters. -/
-theorem quadraticChar_card_sqrts_eq_fun {ι : Type*} [Fintype ι] (hF : ringChar F ≠ 2) (f : ι → F) :
-    #{(x, y) : ι × F | y ^ 2 = f x}.toFinset = Fintype.card ι + ∑ x, quadraticChar F (f x) := by
-  have h : #{(x, y) : ι × F | y ^ 2 = f x}.toFinset = ∑ x, #{y : F | y ^ 2 = f x}.toFinset := by
-    simp_rw [Set.toFinset_ofPred, card_filter, Fintype.sum_prod_type]
-  simp_rw [h, Nat.cast_sum, quadraticChar_card_sqrts hF]
-  simp [sum_add_distrib, add_comm]
+/-- The number of pairs `(x, y)` with `y ^ 2 = f x` is determined by the sum of the values of the
+quadratic character on `f`. -/
+theorem quadraticChar_card_sqrts_comp {ι : Type*} [Fintype ι] (hF : ringChar F ≠ 2) (f : ι → F) :
+    #{(x, y) : ι × F | y ^ 2 = f x} = ∑ x, quadraticChar F (f x) + Fintype.card ι := by
+  have h (x : ι) : #{y : F | y ^ 2 = f x} = quadraticChar F (f x) + 1 := by
+    simpa using quadraticChar_card_sqrts hF (f x)
+  rw [card_filter, Fintype.sum_prod_type]
+  simp [h, sum_add_distrib]
 
 /-- The sum over the values of the quadratic character is zero when the characteristic is odd. -/
 theorem quadraticChar_sum_zero (hF : ringChar F ≠ 2) : ∑ a : F, quadraticChar F a = 0 :=
