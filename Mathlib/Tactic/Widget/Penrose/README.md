@@ -12,5 +12,3 @@ We define these programs in Lean files because the Mathlib cache and Lake track 
 sources of a module. A module can read a separate file with `include_str`, but after a change to
 that file, `lake exe cache get` gives the old build outputs of the module, and `lake build` does not
 rebuild it. A new Penrose program should also be a string literal in a module of this directory.
-
-`examples.md` holds example substance programs for commutative diagrams.
