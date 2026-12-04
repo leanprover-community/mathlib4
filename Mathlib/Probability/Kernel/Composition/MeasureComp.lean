@@ -107,8 +107,7 @@ lemma compProd_eq_comp_prod (μ : Measure α) [SFinite μ] (κ : Kernel α β) [
   rw [compProd, Kernel.compProd_prodMkLeft_eq_comp]
   rfl
 
-/-- The composition-product as a `bind`: in do-notation,
-`μ ⊗ₘ κ = do let a ← μ; let b ← κ a; return (a, b)`. -/
+/-- The composition-product as a `bind`. -/
 lemma compProd_eq_bind_prodMk (μ : Measure α) [SFinite μ] (κ : Kernel α β) [IsSFiniteKernel κ] :
     μ ⊗ₘ κ = μ.bind fun a ↦ (κ a).map (Prod.mk a) := by
   rw [compProd_eq_comp_prod]
