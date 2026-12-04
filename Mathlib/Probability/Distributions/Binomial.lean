@@ -6,6 +6,7 @@ Authors: Yaël Dillies, Etienne Marion
 module
 
 public import Mathlib.Probability.Distributions.SetBernoulli
+public import Mathlib.Probability.Moments.Variance
 
 import Mathlib.MeasureTheory.MeasurableSpace.NCard
 import Mathlib.Order.Interval.Set.Nat
@@ -196,5 +197,62 @@ theorem integral_of_hasLaw_binomial (hX : HasLaw X Bin(ℝ, n, p) P) : P[X] = p.
       rw [mul_assoc, Finset.mul_sum (a := (n : ℝ) + 1)]
       group
     _ = p * (n + 1) := by grind [add_pow p.val (1 - p) n, one_pow]
+
+/-- Size-biasing identity for binomial weights `w_l(k) = (l choose k) r^k (1 - r)^(l - k)`:
+`∑ₖ w_{l+1}(k) k f(k) = (l + 1) r ∑ₖ w_l(k) f(k + 1)`. -/
+private lemma sum_choose_mul_pow_mul_natCast_mul (l : ℕ) (r : ℝ) (f : ℕ → ℝ) :
+    ∑ k ∈ Finset.range (l + 2), (l + 1).choose k * r ^ k * (1 - r) ^ (l + 1 - k) * (k * f k) =
+      (l + 1) * r *
+        ∑ k ∈ Finset.range (l + 1), l.choose k * r ^ k * (1 - r) ^ (l - k) * f (k + 1) := by
+  rw [Finset.sum_range_succ', Finset.mul_sum]
+  simp only [Nat.cast_zero, zero_mul, mul_zero, add_zero, Nat.add_sub_add_right]
+  refine Finset.sum_congr rfl fun k _ ↦ ?_
+  have h : ((l + 1).choose (k + 1) : ℝ) * (k + 1) = (l + 1) * l.choose k := by
+    exact_mod_cast (Nat.add_one_mul_choose_eq l k).symm
+  push_cast
+  linear_combination (r ^ (k + 1) * (1 - r) ^ (l - k) * f (k + 1)) * h
+
+private lemma sum_choose_mul_pow (l : ℕ) (r : ℝ) :
+    ∑ k ∈ Finset.range (l + 1), l.choose k * r ^ k * (1 - r) ^ (l - k) = 1 := by
+  have := (add_pow r (1 - r) l).symm
+  simp only [add_sub_cancel, one_pow] at this
+  exact (Finset.sum_congr rfl fun k _ ↦ by ring).trans this
+
+private lemma sum_choose_mul_pow_mul_natCast (l : ℕ) (r : ℝ) :
+    ∑ k ∈ Finset.range (l + 1), l.choose k * r ^ k * (1 - r) ^ (l - k) * k = l * r := by
+  cases l with
+  | zero => simp
+  | succ l =>
+    have := sum_choose_mul_pow_mul_natCast_mul l r fun _ ↦ 1
+    simp only [mul_one] at this
+    rw [this, sum_choose_mul_pow]
+    push_cast
+    ring
+
+private lemma sum_choose_mul_pow_mul_natCast_sq (l : ℕ) (r : ℝ) :
+    ∑ k ∈ Finset.range (l + 1), l.choose k * r ^ k * (1 - r) ^ (l - k) * k ^ 2 =
+      l * r * ((l - 1) * r + 1) := by
+  cases l with
+  | zero => simp
+  | succ l =>
+    have := sum_choose_mul_pow_mul_natCast_mul l r fun k ↦ k
+    simp only [← sq] at this
+    rw [this]
+    simp only [Nat.cast_add, Nat.cast_one, mul_add, mul_one, Finset.sum_add_distrib,
+      sum_choose_mul_pow_mul_natCast, sum_choose_mul_pow]
+    ring
+
+/-- **Variance of a binomial random variable**.
+
+The variance of a binomial random variable with parameters `n` and `p` is `p(1 - p)n`. -/
+theorem variance_of_hasLaw_binomial (hX : HasLaw X Bin(ℝ, n, p) P) :
+    Var[X; P] = p * (1 - p) * n := by
+  rw [← variance_id_map hX.aemeasurable, hX.map_eq]
+  have hmem : MemLp id 2 Bin(ℝ, n, p) :=
+    (memLp_two_iff_integrable_sq aestronglyMeasurable_id).2 (integrable_map_cast_binomial _)
+  rw [variance_eq_sub hmem]
+  simp only [integral_map_cast_binomial, ← Nat.range_succ_eq_Iic, Pi.pow_apply, id, smul_eq_mul,
+    sum_choose_mul_pow_mul_natCast_sq, sum_choose_mul_pow_mul_natCast]
+  ring
 
 end ProbabilityTheory
