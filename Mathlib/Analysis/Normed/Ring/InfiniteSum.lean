@@ -5,9 +5,10 @@ Authors: Anatole Dedecker
 -/
 module
 
+public import Mathlib.Analysis.Normed.Ring.Lemmas
+
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Topology.Algebra.InfiniteSum.Real
-public import Mathlib.Analysis.Normed.Ring.Lemmas
 
 /-! # Multiplying two infinite sums in a normed ring
 
@@ -21,7 +22,6 @@ We first establish results about arbitrary index types, `ι` and `ι'`, and then
 -/
 
 public section
-
 
 variable {R : Type*} {ι : Type*} {ι' : Type*} [NormedRing R]
 

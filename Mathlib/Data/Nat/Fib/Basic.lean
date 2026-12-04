@@ -5,12 +5,12 @@ Authors: Kevin Kappelmann, Kyle Miller, Mario Carneiro
 -/
 module
 
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Finset.NatAntidiagonal
-public import Mathlib.Data.Nat.GCD.Basic
 public import Mathlib.Data.Nat.DvdSequence
+public import Mathlib.Data.Nat.GCD.Basic
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Zify
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 /-!
 # Fibonacci numbers
@@ -44,15 +44,13 @@ Fibonacci numbers, Fibonacci sequence
 
 namespace Nat
 
-
-
 /-- Implementation of the Fibonacci sequence satisfying
 `fib 0 = 0, fib 1 = 1, fib (n + 2) = fib n + fib (n + 1)`.
 
 *Note:* We use a stream iterator for better performance when compared to the naive recursive
 implementation.
 -/
-@[pp_nodot]
+@[pp_nodot, oeis A000045]
 def fib (n : ℕ) : ℕ :=
   ((fun p : ℕ × ℕ => (p.snd, p.fst + p.snd))^[n] (0, 1)).fst
 
