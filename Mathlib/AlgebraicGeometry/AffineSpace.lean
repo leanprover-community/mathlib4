@@ -378,7 +378,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 instance smoothOfRelativeDimension [Finite n] :
     SmoothOfRelativeDimension (Nat.card n) (𝔸(n; S) ↘ S) :=
   MorphismProperty.pullback_fst _ _ <| by
-  have := (specULiftZIsTerminal.{u}).isIso terminalIsTerminal (terminal.from _)
+  have := specULiftZIsTerminal.{u}.isIso terminalIsTerminal (terminal.from _)
   rw [← terminal.comp_from (Spec.map (CommRingCat.ofHom C)),
     MorphismProperty.cancel_right_of_respectsIso (P := @SmoothOfRelativeDimension _),
     HasRingHomProperty.Spec_iff (P := @SmoothOfRelativeDimension _)]
