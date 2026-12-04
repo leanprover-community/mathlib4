@@ -63,6 +63,12 @@ theorem UniqueDiffOn.uniqueDiffNear (h : UniqueDiffOn 𝕜 s) (hx : x ∈ s) :
     UniqueDiffNear 𝕜 s x :=
   .of_uniqueDiffWithinAt_of_eventually (h _ hx) <| eventually_mem_nhdsWithin.mono h
 
+/-- If `s` has the unique differentiability property near `x` over a semiring `𝕜`,
+then it has the same property over a larger semiring `𝕜'`. -/
+theorem UniqueDiffNear.mono_field {𝕜' : Type*} [Semiring 𝕜'] [SMul 𝕜 𝕜'] [Module 𝕜' E]
+    [IsScalarTower 𝕜 𝕜' E] (h : UniqueDiffNear 𝕜 s x) : UniqueDiffNear 𝕜' s x :=
+  ⟨h.eventually_insert.mono fun _ hy ↦ hy.mono_field⟩
+
 theorem eventually_insert_uniqueDiffNear :
     (∀ᶠ y in 𝓝[insert x s] x, UniqueDiffNear 𝕜 s y) ↔ UniqueDiffNear 𝕜 s x := by
   simp [uniqueDiffNear_iff_eventually_insert]

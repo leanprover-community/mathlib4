@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 
+import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
 
 set_option doc.verso true
@@ -50,32 +51,15 @@ derivative within `s` with respect to `𝕜` equals scalar restriction of the `n
 derivative within `s` with respect to `𝕜'`.
 -/
 theorem ContDiffWithinAt.restrictScalars_iteratedFDerivWithin_eventuallyEq
-    (h : ContDiffWithinAt 𝕜' n f s x) (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) :
+    (h : ContDiffWithinAt 𝕜' n f s x) (hs : UniqueDiffNear 𝕜 s x) :
     (restrictScalars 𝕜) ∘ (iteratedFDerivWithin 𝕜' n f s)
       =ᶠ[𝓝[s] x] iteratedFDerivWithin 𝕜 n f s := by
-  induction n with
-  | zero =>
-    filter_upwards with a
-    ext m
-    simp
-  | succ n hn =>
-    have t₀ := h.of_le (Nat.cast_le.mpr (n.le_add_right 1))
-    have t₁ : ∀ᶠ (y : E) in 𝓝[s] x, ContDiffWithinAt 𝕜' (↑(n + 1)) f s y := by
-      nth_rw 2 [← s.insert_eq_of_mem hx]
-      apply h.eventually (by simp)
-    filter_upwards [eventually_eventually_nhdsWithin.2 (hn t₀), t₁,
-      eventually_mem_nhdsWithin (a := x) (s := s)] with a h₁a h₃a h₄a
-    rw [← Filter.EventuallyEq] at h₁a
-    ext m
-    simp only [Function.comp_apply, coe_restrictScalars, iteratedFDerivWithin_succ_apply_left]
-    rw [← (h₁a.fderivWithin' (by tauto)).eq_of_nhdsWithin h₄a,
-      fderivWithin_restrictScalars_comp]
-    · simp
-    · apply h₃a.differentiableWithinAt_iteratedFDerivWithin
-      · rw [Nat.cast_lt]
-        simp
-      · exact (hs.mono_field (𝕜 := 𝕜)).uniqueDiffNear h₄a
-    apply hs a h₄a
+  obtain ⟨u, hu, p, hp⟩ := h n le_rfl
+  rw [mem_nhdsWithin_insert] at hu
+  filter_upwards [hp.iteratedFDerivWithin_eventuallyEq_of_uniqueDiffNear le_rfl hu.2 hs.mono_field,
+    (hp.restrictScalars 𝕜).iteratedFDerivWithin_eventuallyEq_of_uniqueDiffNear le_rfl hu.2 hs]
+    with y hy₁ hy₂
+  simp [*]
 
 /--
 If `f` is `n` times continuously differentiable at `x`, then the `n`th iterated Fréchet derivative
@@ -84,9 +68,8 @@ to `𝕜'`.
 -/
 theorem ContDiffAt.restrictScalars_iteratedFDeriv_eventuallyEq (h : ContDiffAt 𝕜' n f x) :
     (restrictScalars 𝕜) ∘ (iteratedFDeriv 𝕜' n f) =ᶠ[𝓝 x] iteratedFDeriv 𝕜 n f := by
-  have h' : ContDiffWithinAt 𝕜' n f Set.univ x := h
-  convert (h'.restrictScalars_iteratedFDerivWithin_eventuallyEq _ trivial)
-  <;> simp [iteratedFDerivWithin_univ.symm, uniqueDiffOn_univ]
+  simpa [iteratedFDerivWithin_univ] using
+    h.contDiffWithinAt.restrictScalars_iteratedFDerivWithin_eventuallyEq (𝕜 := 𝕜) .univ
 
 /--
 If `f` is `n` times continuously differentiable at `x`, then the `n`th iterated Fréchet derivative
