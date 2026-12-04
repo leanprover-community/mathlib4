@@ -216,8 +216,8 @@ theorem two_le_length_toList_iff_mem_supportFinset {p : Perm α} {x : α} :
 @[deprecated (since := "2026-11-16")] alias two_le_length_toList_iff_mem_support :=
     two_le_length_toList_iff_mem_supportFinset
 
-theorem length_toList_pos_of_mem_supportFinset (h : x ∈ p.supportFinset) : 0 < length
-    (toList p x) :=
+theorem length_toList_pos_of_mem_supportFinset (h : x ∈ p.supportFinset) :
+    0 < length (toList p x) :=
   zero_lt_two.trans_le (two_le_length_toList_iff_mem_supportFinset.mpr h)
 
 @[deprecated (since := "2026-11-16")] alias length_toList_pos_of_mem_support :=

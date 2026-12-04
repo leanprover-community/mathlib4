@@ -473,8 +473,8 @@ theorem IsCycle.of_pow {n : ℕ} (h1 : IsCycle (f ^ n))
   exact ⟨n * i, by rwa [zpow_mul]⟩
 
 -- The lemma `supportFinset_zpow_subset` is relevant. It means that `h2` is equivalent to
--- `σ.supportFinset = (σ ^ n).supportFinset`, as well as to
--- `#σ.supportFinset ≤ #(σ ^ n).supportFinset`.
+-- `f.supportFinset = (f ^ n).supportFinset`, as well as to
+-- `#f.supportFinset ≤ #(f ^ n).supportFinset`.
 theorem IsCycle.of_zpow {n : ℤ} (h1 : IsCycle (f ^ n))
     (h2 : f.supportFinset ⊆ (f ^ n).supportFinset) :
     IsCycle f := by
@@ -487,7 +487,7 @@ theorem nodup_of_pairwise_disjoint_cycles {l : List (Perm β)} (h1 : ∀ f ∈ l
     (h2 : l.Pairwise Disjoint) : l.Nodup :=
   nodup_of_pairwise_disjoint (fun h => (h1 1 h).ne_one rfl) h2
 
-/-- Unlike `support_congr`, which assumes that `∀ (x ∈ g.supportFinset), f x = g x`, here
+/-- Unlike `supportFinset_congr`, which assumes that `∀ (x ∈ g.supportFinset), f x = g x`, here
 we have the weaker assumption that `∀ (x ∈ f.supportFinset), f x = g x`. -/
 theorem IsCycle.supportFinset_congr (hf : IsCycle f) (hg : IsCycle g)
     (h : f.supportFinset ⊆ g.supportFinset)
