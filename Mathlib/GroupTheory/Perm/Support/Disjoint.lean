@@ -156,6 +156,10 @@ theorem Disjoint.pow_disjoint_pow {σ τ : Perm α} (hστ : σ.Disjoint τ) (m 
 theorem disjoint_swap_swap [DecidableEq α] {x y z t : α} (h : [x, y, z, t].Nodup) :
     (swap x y).Disjoint (swap z t) := by grind
 
+theorem Disjoint.extendDomain {β} {p : β → Prop} [DecidablePred p] (f : α ≃ Subtype p)
+    {σ τ : Perm α} (h : σ.Disjoint τ) : (σ.extendDomain f).Disjoint (τ.extendDomain f) := by
+  grind [extendDomain_apply_subtype, extendDomain_apply_not_subtype]
+
 end Disjoint
 
 end Equiv.Perm
