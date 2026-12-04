@@ -198,21 +198,17 @@ lemma path_bonds_lt_four {k : ℕ} (f : Fin (k + 1) → ι) (hf : Function.Injec
     (l : List (Fin (k + 1) × ι))
     (hl : (l.map Prod.snd).Nodup) (hoff : ∀ p ∈ l, p.2 ∉ Set.range f) :
     (l.map fun p ↦ M (f p.1) p.2 * M p.2 (f p.1)).sum < 4 := by
-  set S := univ.image f
-  set T : ι → ℤ := fun j ↦ ∑ s ∈ S, M s j * M j s
-  have hSN : Disjoint S (l.map Prod.snd).toFinset := by
-    simp only [S, disjoint_left, mem_image, mem_univ, true_and, List.mem_toFinset, List.mem_map]
-    rintro _ ⟨i, rfl⟩ ⟨p, hp, h⟩
-    exact hoff p hp ⟨i, h.symm⟩
-  have hle : ∀ p ∈ l, M (f p.1) p.2 * M p.2 (f p.1) ≤ T p.2 := fun p hp ↦
-    single_le_sum (f := fun s ↦ M s p.2 * M p.2 s)
-      (fun s _ ↦ hM.mul_nonneg_of_ne s p.2)
-      (mem_image_of_mem f (mem_univ _))
+  set T : ι → ℤ := fun j ↦ ∑ i, M (f i) j * M j (f i)
+  have hle : ∀ p ∈ l, M (f p.1) p.2 * M p.2 (f p.1) ≤ T p.2 := fun p _ ↦
+    single_le_sum (f := fun i ↦ M (f i) p.2 * M p.2 (f i))
+      (fun i _ ↦ hM.mul_nonneg_of_ne (f i) p.2) (mem_univ p.1)
   calc (l.map fun p ↦ M (f p.1) p.2 * M p.2 (f p.1)).sum
       ≤ (l.map fun p ↦ T p.2).sum := List.sum_le_sum hle
     _ = ∑ j ∈ (l.map Prod.snd).toFinset, T j := by
         rw [List.sum_toFinset _ hl, List.map_map]; rfl
-    _ < 4 := hM.path_sum_mul_lt_four f hf hadj hSN
+    _ < 4 := hM.sum_mul_lt_four_of_path f hf hadj fun i hi ↦ by
+        obtain ⟨p, hp, h⟩ := List.mem_map.mp (List.mem_toFinset.mp hi)
+        exact hoff p hp ⟨i, h.symm⟩
 
 /-- A principal submatrix of a finite Cartan matrix has no non-zero null vector, since its
 determinant is positive. This rules out the affine diagrams. -/
