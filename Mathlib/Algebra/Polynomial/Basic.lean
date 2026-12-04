@@ -533,8 +533,6 @@ theorem coeff_C_apply : coeff (C a) n = ite (n = 0) a 0 := by
 
 theorem coeff_C_of_ne_zero (h : n ≠ 0) : (C a).coeff n = 0 := by simp [coeff_C, h]
 
-@[deprecated (since := "2026-05-20")] alias coeff_C_ne_zero := coeff_C_of_ne_zero
-
 lemma coeff_C_succ {r : R} {n : ℕ} : coeff (C r) (n + 1) = 0 := by simp
 
 theorem coeff_natCast_ite : (Nat.cast m : R[X]).coeff n = ite (n = 0) m 0 := by
