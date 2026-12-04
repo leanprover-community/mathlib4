@@ -5,13 +5,14 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Algebra.Order.Group.Indicator
 public import Mathlib.Analysis.Normed.Affine.AddTorsor
 public import Mathlib.Analysis.Normed.Group.FunctionSeries
 public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.LinearAlgebra.AffineSpace.Ordered
-public import Mathlib.Topology.Algebra.Affine
 public import Mathlib.Topology.ContinuousMap.Algebra
+
+import Mathlib.Algebra.Order.Group.Indicator
+import Mathlib.LinearAlgebra.AffineSpace.Ordered
+import Mathlib.Topology.Algebra.Affine
 
 /-!
 # Urysohn's lemma
@@ -83,7 +84,6 @@ Urysohn's lemma, normal topological space, locally compact topological space
 
 @[expose] public noncomputable section
 
-
 variable {X : Type*} [TopologicalSpace X]
 
 open Set Filter TopologicalSpace Filter
@@ -91,7 +91,6 @@ open Set Filter TopologicalSpace Filter
 open scoped Topology Pointwise
 
 namespace Urysohns
-
 
 /--
 An auxiliary type for the proof of Urysohn's lemma: a pair of a closed set `C` and its open
@@ -385,10 +384,10 @@ theorem exists_continuous_zero_one_of_isCompact' [RegularSpace X] [LocallyCompac
   use 1 - g
   refine ⟨?_, ?_, ?_⟩
   · intro x hx
-    simp only [ContinuousMap.sub_apply, ContinuousMap.one_apply, Pi.zero_apply]
+    simp only [sub_apply, one_apply, Pi.zero_apply]
     exact sub_eq_zero_of_eq (hgt.symm hx)
   · intro x hx
-    simp only [ContinuousMap.sub_apply, ContinuousMap.one_apply, Pi.one_apply, sub_eq_self]
+    simp only [sub_apply, one_apply, Pi.one_apply, sub_eq_self]
     exact hgs hx
   · intro x
     simpa [and_comm] using hicc x

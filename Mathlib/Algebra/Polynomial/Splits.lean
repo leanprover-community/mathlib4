@@ -18,7 +18,6 @@ A polynomial `f : R[X]` splits if it is a product of constant and monic linear p
 
 * `Polynomial.Splits f`: A predicate on a polynomial `f` saying that `f` is a product of
   constant and monic linear polynomials.
-
 -/
 
 @[expose] public section
@@ -294,6 +293,11 @@ theorem eval_rootOfSplits (hf : f.Splits) (hfd : f.degree ≠ 0) :
 
 theorem Splits.comp_X_sub_C (hf : f.Splits) (a : R) : (f.comp (X - C a)).Splits :=
   hf.comp_of_natDegree_le_one_of_monic (natDegree_sub_C.trans_le natDegree_X_le) (monic_X_sub_C a)
+
+@[simp]
+lemma splits_taylor_iff {p : R[X]} (r : R) : (p.taylor r).Splits ↔ p.Splits := by
+  refine ⟨fun h ↦ ?_, fun h ↦ Splits.taylor h r⟩
+  simpa [taylor_taylor] using h.taylor (-r)
 
 variable [IsDomain R]
 
