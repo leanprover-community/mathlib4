@@ -197,10 +197,11 @@ theorem CC_comp_zero : ∀ y, (Linear_CC' C hsC ho) ((πs C o) y) = 0 := by
   intro y
   ext x
   dsimp [Linear_CC', Linear_CC'₀, Linear_CC'₁]
-  simp only [sub_apply, zero_apply, sub_eq_zero]
+  simp only [sub_apply, LocallyConstant.comapₗ_apply_apply, ContinuousMap.coe_mk, πs_apply_apply,
+    zero_apply, sub_eq_zero]
   congr 1
   ext i
-  dsimp [CC'₀, CC'₁, ProjRestrict, Proj]
+  dsimp [CC'₁, ProjRestrict, CC'₀]
   apply if_ctx_congr Iff.rfl _ (fun _ ↦ rfl)
   simp only [SwapTrue, ite_eq_right_iff]
   intro h₁ h₂
