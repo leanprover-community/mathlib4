@@ -168,18 +168,29 @@ theorem ae_eq_dirac' [MeasurableSingletonClass β] {a : α} {f : α → β} (hf 
 theorem ae_eq_dirac [MeasurableSingletonClass α] {a : α} (f : α → δ) :
     f =ᵐ[dirac a] const α (f a) := by simp [Filter.EventuallyEq]
 
+/-- A property that holds `dirac a`-almost everywhere holds at `a`. No measurability assumption is
+  needed. -/
+theorem pure_le_ae_dirac (a : α) : pure a ≤ ae (dirac a) := fun s hs ↦ by
+  by_contra h
+  have h1 := dirac_apply_of_mem (a := a) (s := sᶜ) h
+  rw [mem_ae_iff.1 hs] at h1
+  exact zero_ne_one h1
+
+/-- The image of `dirac a` under an almost everywhere measurable map. -/
+theorem Measure.map_dirac₀ {a : α} {f : α → β} (hf : AEMeasurable f (dirac a)) :
+    (dirac a).map f = dirac (f a) := by
+  rw [map_congr hf.ae_eq_mk, map_dirac' hf.measurable_mk,
+    show f a = hf.mk f a from pure_le_ae_dirac a hf.ae_eq_mk]
+
 @[fun_prop]
 lemma aemeasurable_dirac [MeasurableSingletonClass α] {a : α} {f : α → β} :
     AEMeasurable f (Measure.dirac a) :=
   ⟨fun _ ↦ f a, measurable_const, ae_eq_dirac f⟩
 
 @[simp]
-theorem Measure.map_dirac [MeasurableSingletonClass α] [MeasurableSingletonClass β]
-    {f : α → β} (a : α) : (dirac a).map f = dirac (f a) := by
-  classical
-  ext s hs
-  rw [map_apply_of_aemeasurable (by fun_prop) hs]
-  simp [indicator_apply]
+theorem Measure.map_dirac [MeasurableSingletonClass α] {f : α → β} (a : α) :
+    (dirac a).map f = dirac (f a) :=
+  map_dirac₀ aemeasurable_dirac
 
 instance Measure.dirac.isProbabilityMeasure {x : α} : IsProbabilityMeasure (dirac x) :=
   ⟨dirac_apply_of_mem <| mem_univ x⟩
