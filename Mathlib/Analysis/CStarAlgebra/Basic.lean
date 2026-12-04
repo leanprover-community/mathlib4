@@ -5,6 +5,7 @@ Authors: Frédéric Dupuis
 -/
 module
 
+public import Mathlib.Algebra.Star.PartialIsometry
 public import Mathlib.Algebra.Star.Subalgebra
 public import Mathlib.Algebra.Star.Unitary
 public import Mathlib.Analysis.Normed.Group.Hom
@@ -297,6 +298,11 @@ theorem IsStarProjection.norm_le [NonUnitalNormedRing E] [StarRing E] [CStarRing
     (e : E) (he : IsStarProjection e) : ‖e‖ ≤ 1 := by
   suffices ‖e‖ * (‖e‖ - 1) = 0 by grind [sub_eq_zero]
   simp [mul_sub, ← CStarRing.norm_star_mul_self, he.isSelfAdjoint.star_eq, he.isIdempotentElem.eq]
+
+lemma IsPartialIsometry.norm_le [NonUnitalNormedRing E] [StarRing E] [CStarRing E] {x : E}
+    (hx : IsPartialIsometry x) : ‖x‖ ≤ 1 := by
+  rw [← sq_le_one_iff₀ (norm_nonneg x), sq, ← CStarRing.norm_star_mul_self]
+  exact hx.isStarProjection_star_mul_self.norm_le
 
 section starₗᵢ
 
