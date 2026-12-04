@@ -226,6 +226,15 @@ theorem toAddSubmonoid_injective :
     Function.Injective (toAddSubmonoid : Subsemiring R → AddSubmonoid R)
   | _, _, h => ext (SetLike.ext_iff.mp h :)
 
+@[simp]
+theorem toSubmonoid_inj {S₁ S₂ : Subsemiring R} : S₁.toSubmonoid = S₂.toSubmonoid ↔ S₁ = S₂ :=
+  toSubmonoid_injective.eq_iff
+
+-- Not `@[simp]` since `simp` can already prove it.
+theorem toAddSubmonoid_inj {S₁ S₂ : Subsemiring R} :
+    S₁.toAddSubmonoid = S₂.toAddSubmonoid ↔ S₁ = S₂ :=
+  toAddSubmonoid_injective.eq_iff
+
 lemma toNonUnitalSubsemiring_injective :
     Function.Injective (toNonUnitalSubsemiring : Subsemiring R → _) :=
   fun S₁ S₂ h => SetLike.ext'_iff.2
@@ -392,7 +401,6 @@ theorem coe_inf (p p' : Subsemiring R) : ((p ⊓ p' : Subsemiring R) : Set R) = 
 @[simp]
 theorem mem_inf {p p' : Subsemiring R} {x : R} : x ∈ p ⊓ p' ↔ x ∈ p ∧ x ∈ p' :=
   Iff.rfl
-
 
 end Subsemiring
 
