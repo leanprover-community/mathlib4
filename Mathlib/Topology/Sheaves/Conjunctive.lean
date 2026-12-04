@@ -189,7 +189,7 @@ public lemma surjective_toSheafify_app_top
     by_cases h : Nxy = ⊥
     · rw! [h]
       apply subsingleton_on_bot.elim
-    simp_rw [← Opens.coe_eq_empty, ← Set.nonempty_iff_ne_empty] at h
+    simp_rw [← Opens.coe_eq_empty, Set.ne_empty_iff_nonempty] at h
     obtain ⟨z, hz⟩ := h
     obtain ⟨a, ha⟩ := I_non_empty z
     rw [SetLike.mem_coe, Opens.mem_inf] at hz
