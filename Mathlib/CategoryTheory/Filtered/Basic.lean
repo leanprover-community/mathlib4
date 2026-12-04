@@ -63,7 +63,6 @@ This is shown in `Mathlib/CategoryTheory/Limits/Filtered.lean`.
 
 public section
 
-
 open Function
 
 -- declare the `v`'s first; see `CategoryTheory.Category` for an explanation

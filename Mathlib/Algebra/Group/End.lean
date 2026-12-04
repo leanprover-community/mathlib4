@@ -178,53 +178,7 @@ theorem zpow_apply_comm {α : Type*} (σ : Perm α) (m n : ℤ) {x : α} :
 
 end PowApply
 
-/-! Lemmas about mixing `Perm` with `Equiv`. Because we have multiple ways to express
-`Equiv.refl`, `Equiv.symm`, and `Equiv.trans`, we want simp lemmas for every combination.
-The assumption made here is that if you're using the group structure, you want to preserve it after
-simp. -/
-
-@[deprecated "use `pull_end` simpset instead" (since := "2026-05-13")]
-theorem trans_one {α : Sort*} {β : Type*} (e : α ≃ β) : e.trans (1 : Perm β) = e :=
-  Equiv.trans_refl e
-
-@[deprecated "use `pull_end` simpset instead" (since := "2026-05-13")]
-theorem mul_refl (e : Perm α) : e * Equiv.refl α = e :=
-  Equiv.trans_refl e
-
-@[deprecated "use `pull_end` simpset instead" (since := "2026-05-13")]
-theorem one_symm : (1 : Perm α).symm = 1 :=
-  rfl
-
-@[deprecated "use `pull_end` simpset instead" (since := "2026-05-13")]
-theorem refl_inv : (Equiv.refl α : Perm α)⁻¹ = 1 :=
-  rfl
-
-@[deprecated "use `pull_end` simpset instead" (since := "2026-05-13")]
-theorem one_trans {α : Type*} {β : Sort*} (e : α ≃ β) : (1 : Perm α).trans e = e :=
-  rfl
-
-@[deprecated "use `pull_end` simpset instead" (since := "2026-05-13")]
-theorem refl_mul (e : Perm α) : Equiv.refl α * e = e :=
-  rfl
-
-@[deprecated "use `pull_end` simpset instead" (since := "2026-05-13")]
-theorem inv_trans_self (e : Perm α) : e⁻¹.trans e = 1 :=
-  Equiv.symm_trans_self e
-
-@[deprecated "use `pull_end` simpset instead" (since := "2026-05-13")]
-theorem mul_symm (e : Perm α) : e * e.symm = 1 :=
-  Equiv.symm_trans_self e
-
-@[deprecated "use `pull_end` simpset instead" (since := "2026-05-13")]
-theorem self_trans_inv (e : Perm α) : e.trans e⁻¹ = 1 :=
-  Equiv.self_trans_symm e
-
-@[deprecated "use `pull_end` simpset instead" (since := "2026-05-13")]
-theorem symm_mul (e : Perm α) : e.symm * e = 1 :=
-  Equiv.self_trans_symm e
-
 /-! Lemmas about `Equiv.Perm.sumCongr` re-expressed via the group structure. -/
-
 
 @[simp]
 theorem sumCongr_mul {α β : Type*} (e : Perm α) (f : Perm β) (g : Perm α) (h : Perm β) :
@@ -268,7 +222,6 @@ theorem sumCongr_one_swap {α β : Type*} [DecidableEq α] [DecidableEq β] (i j
   sumCongr_refl_swap i j
 
 /-! Lemmas about `Equiv.Perm.sigmaCongrRight` re-expressed via the group structure. -/
-
 
 @[simp]
 theorem sigmaCongrRight_mul {α : Type*} {β : α → Type*} (F : ∀ a, Perm (β a))
@@ -355,7 +308,6 @@ lemma _root_.Equiv.permCongrHom_coe (e : α ≃ β) : ⇑e.permCongrHom = ⇑e.p
 section ExtendDomain
 
 /-! Lemmas about `Equiv.Perm.extendDomain` re-expressed via the group structure. -/
-
 
 variable (e : Perm α) {p : β → Prop} [DecidablePred p] (f : α ≃ Subtype p)
 
@@ -825,34 +777,11 @@ namespace AddAut
 
 variable (A) [Add A]
 
-@[deprecated (since := "2026-05-26")] alias coe_mul := coe_add
-@[deprecated (since := "2026-05-26")] alias coe_one := coe_zero
-@[deprecated (since := "2026-05-26")] alias coe_inv := coe_neg
-@[deprecated (since := "2026-05-26")] alias mul_def := add_def
-@[deprecated (since := "2026-05-26")] alias one_def := zero_def
-@[deprecated (since := "2026-05-26")] alias inv_def := neg_def
-@[deprecated (since := "2026-05-26")] alias mul_apply := add_apply
-@[deprecated (since := "2026-05-26")] alias one_apply := zero_apply
-@[deprecated (since := "2026-05-26")] alias inv_symm := neg_symm
-@[deprecated (since := "2026-05-26")] alias symm_inv := symm_neg
-@[deprecated (since := "2026-05-26")] alias inv_apply := neg_apply
-@[deprecated (since := "2026-05-26")] alias inv_apply_self := neg_apply_self
-@[deprecated (since := "2026-05-26")] alias apply_inv_self := apply_neg_self
-
 /-- Monoid hom from the group of multiplicative automorphisms to the group of permutations. -/
 def toPerm : AddAut A →+ Additive (Equiv.Perm A) where
   toFun := AddEquiv.toEquiv
   map_zero' := rfl
   map_add' _ _ := rfl
-
-@[deprecated (since := "2026-05-26")] alias conj := addConj
-@[deprecated (since := "2026-05-26")] alias conj_apply := addConj_apply
-@[deprecated (since := "2026-05-26")] alias conj_symm_apply := addConj_symm_apply
-@[deprecated (since := "2026-05-26")] alias conj_inv_apply := addConj_neg_apply
-
-@[deprecated "use `addConj_neg_apply` instead" (since := "2026-05-26")]
-theorem neg_conj_apply [AddGroup G] (g h : G) : (-addConj g) h = -g + h + g := by
-  simp
 
 end AddAut
 
