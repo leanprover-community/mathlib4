@@ -126,13 +126,10 @@ lemma sInf_singleton_top : sInf ({⊤} : Set (WithTop α)) = ⊤ := sInf_eq_top_
 @[to_dual (attr := simp)]
 lemma sInf_of_not_bddBelow (h : ¬BddBelow s) : sInf s = ⊤ := sInf_eq_top_iff.2 <| .inr h
 
+@[to_dual (attr := deprecated (since := "2026-10-27"))] protected alias sSup_empty := sSup_empty
+
 end InfSet
 end LE
-
-variable [PartialOrder α] [OrderSupSet α] [OrderBot α] in
-@[to_dual (attr := simp)]
-protected lemma sSup_empty : (sSup ∅ : WithTop α) = ⊥ := by
-  rw [sSup_eq (by simp) (by simp), preimage_empty, _root_.sSup_empty, coe_bot]
 
 section Preorder
 
@@ -257,13 +254,11 @@ instance instCompleteLattice [OrderBot α] : CompleteLattice (WithTop α) where
   __ : BoundedOrder (WithTop α) := inferInstance
   isLUB_sSup S := by
     obtain rfl | hS := S.eq_empty_or_nonempty
-    · rw [WithTop.sSup_empty]
-      exact isLUB_empty
+    · simp
     · exact isLUB_csSup hS (OrderTop.bddAbove S)
   isGLB_sInf S := by
     obtain rfl | hS := S.eq_empty_or_nonempty
-    · rw [WithTop.sInf_empty]
-      exact isGLB_empty
+    · simp
     · exact isGLB_csInf hS (OrderBot.bddBelow S)
 
 @[to_dual]
