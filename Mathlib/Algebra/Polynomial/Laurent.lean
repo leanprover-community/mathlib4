@@ -156,7 +156,7 @@ is no `ℤ`-power defined on `R[T;T⁻¹]`.  Using that `T` is a unit introduces
 For these reasons, the definition of `T` is as a sequence. -/
 def T (n : ℤ) : R[T;T⁻¹] := .single n 1
 
-@[simp] lemma T_apply (m n : ℤ) : (T n : R[T;T⁻¹]).coeff m = if n = m then 1 else 0 :=
+@[simp] lemma T_apply (m n : ℤ) : (T n : R[T;T⁻¹]).coeff m = if m = n then 1 else 0 :=
   Finsupp.single_apply
 
 @[simp]
