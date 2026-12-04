@@ -32,7 +32,7 @@ The `native_decide` tactic is not allowed in mathlib, as it trusts the entire Le
 (and not just the Lean kernel). Because the latter is large and complicated, at present it is
 probably possible to prove `False` using `native_decide`.
 
-The `include_str` term is not allowed in mathlib, as the Mathlib cache and Lake do not track the
+The `include_str` term is not allowed in mathlib, as the Mathlib cache and Lake would not track the
 file that it reads.
 
 This linter is an incentive to discourage uses of such deprecated syntax, without being a ban.
@@ -97,7 +97,7 @@ public register_option linter.style.native : Bool := {
 }
 
 /-- The option `linter.style.includeStr` of the deprecated syntax linter flags usages of the
-`include_str` term, which is disallowed in mathlib: the Mathlib cache and Lake do not track the
+`include_str` term, which is disallowed in mathlib: the Mathlib cache and Lake would not track the
 file that it reads. -/
 public register_option linter.style.includeStr : Bool := {
   defValue := false
@@ -225,7 +225,7 @@ replacement syntax. For each individual case, linting can be turned on or off se
 * `admit`, superseded by `sorry` (controlled by `linter.style.admit`)
 * `native_decide` and any config setting `+native`, which trust the Lean compiler
   (controlled by `linter.style.native`)
-* `include_str`, which reads a file that the Mathlib cache and Lake do not track
+* `include_str`, which reads a file that the Mathlib cache and Lake would not track
   (controlled by `linter.style.includeStr`)
 * `set_option maxHeartbeats`, should contain an explanatory comment
   (controlled by `linter.style.maxHeartbeats`)
