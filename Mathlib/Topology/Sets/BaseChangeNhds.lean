@@ -50,7 +50,7 @@ lemma baseChangeCompactsInside_comp {U V W : Opens α} (h : U ⟶ V) (k : V ⟶ 
 lemma baseChangeCompactsInside_id {U : Opens α} (K : U.compactsInside) :
   baseChangeCompactsInside (𝟙 U) K = K := by rfl
 
-@[deprecated "typo in namming" (since := "2026-12-04")] alias baseChangeOpenNhds_id  :=
+@[deprecated (since := "2026-12-04")] alias baseChangeOpenNhds_id  :=
   baseChangeCompactsInside_id
 
 end Opens
