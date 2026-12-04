@@ -198,7 +198,7 @@ theorem extendedHom_eq_one_of_forall_isPrincipal
     (h : ∀ I : (Ideal A), (I.map (algebraMap A B)).IsPrincipal) : extendedHom A B = 1 := by
   ext x
   obtain ⟨I, rfl⟩ := ClassGroup.mk0_surjective x
-  rw [extendedHom_mk0, MonoidHom.one_apply]
+  rw [extendedHom_mk0, one_apply]
   exact (ClassGroup.mk0_eq_one_iff (extendedIdeal A B I).property).mpr (by simpa using h I)
 
 end DedekindDomain

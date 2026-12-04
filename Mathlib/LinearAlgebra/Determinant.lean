@@ -271,7 +271,7 @@ theorem det_zero [Module.Free A M] :
   simp only [← zero_smul A (1 : M →ₗ[A] M), det_smul, mul_one, map_one]
 
 theorem det_eq_one_of_not_module_finite (h : ¬Module.Finite R M) (f : M →ₗ[R] M) : f.det = 1 := by
-  rw [LinearMap.det, dite_eq_right, MonoidHom.one_apply]
+  rw [LinearMap.det, dite_eq_right, one_apply]
   exact fun ⟨_, ⟨b⟩⟩ ↦ h (Module.Finite.of_basis b)
 
 @[nontriviality]
@@ -309,7 +309,7 @@ theorem det_conj {N : Type*} [AddCommGroup N] [Module A N] (f : M →ₗ[A] M) (
         contrapose H
         rcases H with ⟨s, ⟨b⟩⟩
         exact ⟨_, ⟨(b.map e.symm).reindexFinsetRange⟩⟩
-      simp only [coe_det, H, H', MonoidHom.one_apply, dite_eq_right, not_false_eq_true]
+      simp [coe_det, H, H']
 
 /-- If a linear map is invertible, so is its determinant. -/
 theorem isUnit_det {A : Type*} [CommRing A] [Module A M] (f : M →ₗ[A] M) (hf : IsUnit f) :
@@ -397,7 +397,7 @@ theorem det_pi [Module.Free R M] [Module.Finite R M] (f : ι → M →ₗ[R] M) 
       LinearMap.toMatrix_apply', LinearMap.coe_proj, Function.eval, Pi.single_apply]
     split_ifs with h
     · rw [h]
-    · simp only [map_zero, Finsupp.coe_zero, Pi.zero_apply]
+    · simp
   rw [this, Matrix.det_blockDiagonal]
 
 end LinearMap
@@ -589,8 +589,7 @@ multilinear map. -/
 nonrec def det : M [⋀^ι]→ₗ[R] R where
   toMultilinearMap :=
     MultilinearMap.mk' (fun v ↦ det (e.toMatrix v))
-      (fun v i x y ↦ by
-        simp only [e.toMatrix_update, map_add, Finsupp.coe_add, det_updateCol_add])
+      (fun v i x y ↦ by simp [e.toMatrix_update, det_updateCol_add])
       (fun u i c x ↦ by
         simp only [e.toMatrix_update, smul_eq_mul, map_smul]
         apply det_updateCol_smul)
