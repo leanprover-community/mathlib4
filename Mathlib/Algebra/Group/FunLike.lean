@@ -15,7 +15,7 @@ In this file we define various instances related to groups for `FunLike` types.
 
 For example given a `FunLike F α β` with `IsMulApply F` and `Semigroup β`, then `F` is naturally
 a semigroup. Note that currently, these are not registered as instances, but only `abbrev`s to
-avoid long typeclass searches.
+avoid long typeclass searches. See note [IsApply classes].
 
 Moreover, we define the homomorphism `FunLike.coeMulHom : F →* (a : α) → β a` that acts by coercion.
 This definition is mainly needed to define a module instance on `F`.
@@ -106,6 +106,13 @@ end CoercionHom
 section GroupInstances
 
 variable [Mul F]
+
+/-- A `FunLike` type that satisfies `(f * g) x = f x * g x` is a commutative magma if `β` is a
+commutative magma. -/
+@[to_additive /-- A `FunLike` type that satisfies `(f + g) x = f x + g x` is a commutative additive
+magma if `β` is a commutative additive magma. -/]
+protected abbrev commMagma [∀ a, CommMagma (β a)] [IsMulApply F] : CommMagma F :=
+  DFunLike.coe_injective.commMagma (fun (f : F) ↦ (f : (a : α) → β a)) coe_mul
 
 /-- A `FunLike` type that satisfies `(f * g) x = f x * g x` is a semigroup if `β` is a semigroup. -/
 @[to_additive /-- A `FunLike` type that satisfies `(f + g) x = f x + g x` is an additive semigroup
@@ -244,7 +251,7 @@ protected abbrev invOneClass [∀ a, InvOneClass (β a)] [IsOneApply F] [IsInvAp
 variable [Div F] [Pow F ℤ]
 
 /-- A `FunLike` type is a `DivInvMonoid` if `β` is a `DivInvMonoid`. -/
-@[to_additive subNegMonoid /-- A `FunLike` type is a `SubNegMonoid` if `β` is a `SubNegMonoid`. -/]
+@[to_additive /-- A `FunLike` type is a `SubNegMonoid` if `β` is a `SubNegMonoid`. -/]
 protected abbrev divInvMonoid [∀ a, DivInvMonoid (β a)] [IsOneApply F] [IsMulApply F]
     [IsInvApply F] [IsDivApply F] [IsPowApply ℕ F] [IsPowApply ℤ F] :
     DivInvMonoid F :=

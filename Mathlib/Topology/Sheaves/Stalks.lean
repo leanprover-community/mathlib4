@@ -431,8 +431,6 @@ theorem exists_germ_eq (F : X.Presheaf C) {x : X} (t : ToType (stalk.{v, u} F x)
   intro s e
   exact ⟨V, m, s, e⟩
 
-@[deprecated (since := "2026-05-16")] alias germ_exist := exists_germ_eq
-
 /-- A version of `exists_germ_eq` that provides a section
 over a subset of a given open neighborhood. -/
 theorem exists_le_germ_eq (F : X.Presheaf C) {x : X} (t : ToType (stalk.{v, u} F x))

@@ -17,7 +17,7 @@ There are two different variants: either the multiplication is given by composit
 pointwise multiplication.
 
 Note that currently, these are not registered as instances, but only `abbrev`s to avoid long
-typeclass searches.
+typeclass searches. See note [IsApply classes].
 -/
 
 public section
@@ -122,7 +122,21 @@ end Comp
 
 section PointwiseMul
 
-variable [DFunLike F α β] [Zero F] [One F] [Add F] [Neg F] [Sub F] [Mul F] [SMul ℕ F] [SMul ℤ F]
+variable [DFunLike F α β] [Add F] [Mul F]
+
+/-- A `FunLike` type with `(f * g) x = f x * g x` has left distributivity if `β` does. -/
+protected theorem leftDistribClass [∀ a, Mul (β a)] [∀ a, Add (β a)]
+    [∀ a, LeftDistribClass (β a)] [IsAddApply F] [IsMulApply F] :
+    LeftDistribClass F where
+  left_distrib _ _ _ := DFunLike.ext _ _ fun _ ↦ by simp [left_distrib]
+
+/-- A `FunLike` type with `(f * g) x = f x * g x` has right distributivity if `β` does. -/
+protected theorem rightDistribClass [∀ a, Mul (β a)] [∀ a, Add (β a)]
+    [∀ a, RightDistribClass (β a)] [IsAddApply F] [IsMulApply F] :
+    RightDistribClass F where
+  right_distrib _ _ _ := DFunLike.ext _ _ fun _ ↦ by simp [right_distrib]
+
+variable [Zero F] [One F] [Neg F] [Sub F] [SMul ℕ F] [SMul ℤ F]
   [Pow F ℕ] [NatCast F] [IntCast F]
 
 /-- A `FunLike` type with `(f * g) x = f x * g x` is a `Distrib` if `β` is a `Distrib`. -/
@@ -145,6 +159,14 @@ protected abbrev addMonoidWithOne [∀ a, AddMonoidWithOne (β a)] [IsZeroApply 
   DFunLike.coe_injective.addMonoidWithOne (fun (f : F) ↦ (f : (a : α) → β a)) coe_zero coe_one
     coe_add coe_smul coe_natCast
 
+/-- A `FunLike` type with `(f * g) x = f x * g x` is an `AddCommMonoidWithOne` if `β` is an
+`AddCommMonoidWithOne`. -/
+protected abbrev addCommMonoidWithOne [∀ a, AddCommMonoidWithOne (β a)] [IsZeroApply F]
+    [IsOneApply F] [IsAddApply F] [IsSMulApply ℕ F] [IsNatCastApply F] :
+    AddCommMonoidWithOne F :=
+  DFunLike.coe_injective.addCommMonoidWithOne (fun (f : F) ↦ (f : (a : α) → β a)) coe_zero coe_one
+    coe_add coe_smul coe_natCast
+
 /-- A `FunLike` type with `(f * g) x = f x * g x` is an `AddGroupWithOne` if `β` is an
 `AddGroupWithOne`. -/
 protected abbrev addGroupWithOne [∀ a, AddGroupWithOne (β a)] [IsZeroApply F] [IsOneApply F]
@@ -154,12 +176,29 @@ protected abbrev addGroupWithOne [∀ a, AddGroupWithOne (β a)] [IsZeroApply F]
   DFunLike.coe_injective.addGroupWithOne (fun (f : F) ↦ (f : (a : α) → β a)) coe_zero coe_one
     coe_add coe_neg coe_sub coe_smul coe_smul coe_natCast coe_intCast
 
+/-- A `FunLike` type with `(f * g) x = f x * g x` is an `AddCommGroupWithOne` if `β` is an
+`AddCommGroupWithOne`. -/
+protected abbrev addCommGroupWithOne [∀ a, AddCommGroupWithOne (β a)] [IsZeroApply F]
+    [IsOneApply F] [IsAddApply F] [IsNegApply F] [IsSubApply F] [IsSMulApply ℕ F]
+    [IsSMulApply ℤ F] [IsNatCastApply F] [IsIntCastApply F] :
+    AddCommGroupWithOne F :=
+  DFunLike.coe_injective.addCommGroupWithOne (fun (f : F) ↦ (f : (a : α) → β a)) coe_zero coe_one
+    coe_add coe_neg coe_sub coe_smul coe_smul coe_natCast coe_intCast
+
 /-- A `FunLike` type with `(f * g) x = f x * g x` is a `NonUnitalNonAssocSemiring` if `β` is a
 `NonUnitalNonAssocSemiring`. -/
 protected abbrev nonUnitalNonAssocSemiring [∀ a, NonUnitalNonAssocSemiring (β a)] [IsZeroApply F]
     [IsAddApply F] [IsMulApply F] [IsSMulApply ℕ F] :
     NonUnitalNonAssocSemiring F :=
   DFunLike.coe_injective.nonUnitalNonAssocSemiring (fun (f : F) ↦ (f : (a : α) → β a)) coe_zero
+    coe_add coe_mul coe_smul
+
+/-- A `FunLike` type with `(f * g) x = f x * g x` is a `NonUnitalNonAssocCommSemiring` if `β` is a
+`NonUnitalNonAssocCommSemiring`. -/
+protected abbrev nonUnitalNonAssocCommSemiring [∀ a, NonUnitalNonAssocCommSemiring (β a)]
+    [IsZeroApply F] [IsAddApply F] [IsMulApply F] [IsSMulApply ℕ F] :
+    NonUnitalNonAssocCommSemiring F :=
+  DFunLike.coe_injective.nonUnitalNonAssocCommSemiring (fun (f : F) ↦ (f : (a : α) → β a)) coe_zero
     coe_add coe_mul coe_smul
 
 /-- A `FunLike` type with `(f * g) x = f x * g x` is a `NonUnitalSemiring` if `β` is a
@@ -176,6 +215,14 @@ protected abbrev nonAssocSemiring [∀ a, NonAssocSemiring (β a)] [IsZeroApply 
     [IsAddApply F] [IsMulApply F] [IsSMulApply ℕ F] [IsNatCastApply F] :
     NonAssocSemiring F :=
   DFunLike.coe_injective.nonAssocSemiring (fun (f : F) ↦ (f : (a : α) → β a)) coe_zero coe_one
+    coe_add coe_mul coe_smul coe_natCast
+
+/-- A `FunLike` type with `(f * g) x = f x * g x` is a `NonAssocCommSemiring` if `β` is a
+`NonAssocCommSemiring`. -/
+protected abbrev nonAssocCommSemiring [∀ a, NonAssocCommSemiring (β a)] [IsZeroApply F]
+    [IsOneApply F] [IsAddApply F] [IsMulApply F] [IsSMulApply ℕ F] [IsNatCastApply F] :
+    NonAssocCommSemiring F :=
+  DFunLike.coe_injective.nonAssocCommSemiring (fun (f : F) ↦ (f : (a : α) → β a)) coe_zero coe_one
     coe_add coe_mul coe_smul coe_natCast
 
 /-- A `FunLike` type with `(f * g) x = f x * g x` is a `Semiring` if `β` is a `Semiring`. -/
@@ -210,6 +257,15 @@ protected abbrev nonUnitalNonAssocRing [∀ a, NonUnitalNonAssocRing (β a)] [Is
   DFunLike.coe_injective.nonUnitalNonAssocRing (fun (f : F) ↦ (f : (a : α) → β a)) coe_zero coe_add
     coe_mul coe_neg coe_sub coe_smul coe_smul
 
+/-- A `FunLike` type with `(f * g) x = f x * g x` is a `NonUnitalNonAssocCommRing` if `β` is a
+`NonUnitalNonAssocCommRing`. -/
+protected abbrev nonUnitalNonAssocCommRing [∀ a, NonUnitalNonAssocCommRing (β a)] [IsZeroApply F]
+    [IsAddApply F] [IsMulApply F] [IsNegApply F] [IsSubApply F]
+    [IsSMulApply ℕ F] [IsSMulApply ℤ F] :
+    NonUnitalNonAssocCommRing F :=
+  DFunLike.coe_injective.nonUnitalNonAssocCommRing (fun (f : F) ↦ (f : (a : α) → β a)) coe_zero
+    coe_add coe_mul coe_neg coe_sub coe_smul coe_smul
+
 /-- A `FunLike` type with `(f * g) x = f x * g x` is a `NonUnitalRing` if `β` is a
 `NonUnitalRing`. -/
 protected abbrev nonUnitalRing [∀ a, NonUnitalRing (β a)] [IsZeroApply F]
@@ -227,6 +283,15 @@ protected abbrev nonAssocRing [∀ a, NonAssocRing (β a)] [IsZeroApply F] [IsOn
     NonAssocRing F :=
   DFunLike.coe_injective.nonAssocRing (fun (f : F) ↦ (f : (a : α) → β a)) coe_zero coe_one coe_add
     coe_mul coe_neg coe_sub coe_smul coe_smul coe_natCast coe_intCast
+
+/-- A `FunLike` type with `(f * g) x = f x * g x` is a `NonAssocCommRing` if `β` is a
+`NonAssocCommRing`. -/
+protected abbrev nonAssocCommRing [∀ a, NonAssocCommRing (β a)] [IsZeroApply F] [IsOneApply F]
+    [IsAddApply F] [IsMulApply F] [IsNegApply F] [IsSubApply F]
+    [IsSMulApply ℕ F] [IsSMulApply ℤ F] [IsNatCastApply F] [IsIntCastApply F] :
+    NonAssocCommRing F :=
+  DFunLike.coe_injective.nonAssocCommRing (fun (f : F) ↦ (f : (a : α) → β a)) coe_zero coe_one
+    coe_add coe_mul coe_neg coe_sub coe_smul coe_smul coe_natCast coe_intCast
 
 /-- A `FunLike` type with `(f * g) x = f x * g x` is a `Ring` if `β` is a `Ring`. -/
 protected abbrev ring [∀ a, Ring (β a)] [IsZeroApply F] [IsOneApply F]
@@ -256,33 +321,5 @@ protected abbrev commRing [∀ a, CommRing (β a)] [IsZeroApply F] [IsOneApply F
     coe_mul coe_neg coe_sub coe_smul coe_smul coe_pow coe_natCast coe_intCast
 
 end PointwiseMul
-
-section SMulSelf
-
-variable [Semiring R] [SMul R F] [NonUnitalNonAssocSemiring F]
-  [∀ a, NonUnitalNonAssocSemiring (β a)]
-  [∀ a, SMul R (β a)]
-
-variable [DFunLike F α β] [IsMulApply F] [IsSMulApply R F]
-
-/-- A `FunLike` type with `(f * g) x = f x * g x` is an `R`-scalar tower if `β` is an `R`-scalar
-tower. -/
-protected abbrev isScalarTowerSelf [∀ a, IsScalarTower R (β a) (β a)] : IsScalarTower R F F where
-  smul_assoc r f g := by
-    apply DFunLike.ext
-    intro x
-    simp only [smul_eq_mul, mul_apply, smul_apply]
-    rw [← smul_eq_mul, ← smul_eq_mul, smul_assoc]
-
-/-- A `FunLike` type with `(f * g) x = f x * g x` has commutative `R`-scalar multiplication if `β`
-has commutative `R`-scalar multiplication. -/
-protected abbrev smulCommClassSelf [∀ a, SMulCommClass R (β a) (β a)] : SMulCommClass R F F where
-  smul_comm r f g := by
-    apply DFunLike.ext
-    intro x
-    simp only [smul_eq_mul, mul_apply, smul_apply]
-    rw [← smul_eq_mul, ← smul_eq_mul, smul_comm]
-
-end SMulSelf
 
 end FunLike
