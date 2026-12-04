@@ -156,16 +156,16 @@ lemma toContinuousMap_id {s : Set R} [Fact (0 ∈ s)] :
   rfl
 
 /-- `ZeroHom`s on a discrete space `X` are equivalent to elements of `C(X, R)₀`. -/
-def ofDiscrete [DiscreteTopology X] : ZeroHom X R ≃ C(X, R)₀ where
+def ofZeroHom [DiscreteTopology X] : ZeroHom X R ≃ C(X, R)₀ where
   toFun f := ⟨⟨f, continuous_of_discreteTopology⟩, map_zero f⟩
   invFun f := ⟨f, map_zero f⟩
 
 @[simp]
-lemma coe_ofDiscrete [DiscreteTopology X] (f : ZeroHom X R) : ⇑(ofDiscrete f) = f :=
+lemma coe_ofZeroHom [DiscreteTopology X] (f : ZeroHom X R) : ⇑(ofZeroHom f) = f :=
   rfl
 
 @[simp]
-lemma coe_ofDiscrete_symm [DiscreteTopology X] (f : C(X, R)₀) : ⇑(ofDiscrete.symm f) = f :=
+lemma coe_ofZeroHom_symm [DiscreteTopology X] (f : C(X, R)₀) : ⇑(ofZeroHom.symm f) = f :=
   rfl
 
 end Basic
@@ -437,7 +437,7 @@ value at `0` to `0`, bundled as a non-unital star algebra homomorphism.
 Since `C(X, R)₀` is designed to be used only with the non-unital continuous functional calculus,
 we only provide the bundling as a `NonUnitalStarAlgHom`. -/
 noncomputable def ofFun : (X → R) →⋆ₙₐ[R] C(X, R)₀ where
-  toFun f := ofDiscrete (ZeroHom.ofFun f)
+  toFun f := ofZeroHom (ZeroHom.ofFun f)
   map_smul' c f := by ext x; simp [update_apply]
   map_zero' := by ext x; simp
   map_add' f g := by ext x; simp [update_apply, ite_add_ite]
