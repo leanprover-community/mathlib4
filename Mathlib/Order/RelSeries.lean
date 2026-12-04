@@ -222,6 +222,11 @@ theorem finite_setRange (p : RelSeries r) : (Set.range p).Finite :=
 
 @[simp] theorem toFinset_toList [DecidableEq α] : s.toList.toFinset = s.toFinset := by ext; simp
 
+@[simp] theorem card_toFinset_eq_length_iff :
+    s.toFinset.card = s.length + 1 ↔ Function.Injective s := by
+  classical
+  simp [s.toFinset_def, Finset.card_fin (s.length + 1) ▸ Finset.univ.card_image_iff (f := s)]
+
 theorem subsingleton_of_length_eq_zero (hs : s.length = 0) : (Set.range s).Subsingleton := by
   rintro - ⟨i, rfl⟩ - ⟨j, rfl⟩
   congr!
