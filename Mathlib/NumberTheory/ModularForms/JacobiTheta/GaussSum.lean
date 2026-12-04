@@ -6,6 +6,7 @@ Authors: Antonio Machuca
 module
 
 public import Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable
+
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
