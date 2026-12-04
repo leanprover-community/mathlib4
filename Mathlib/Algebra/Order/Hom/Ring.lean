@@ -51,12 +51,13 @@ you should parametrize over `(F : Type*) [OrderRingHomClass F α β] (f : F)`.
 
 When you extend this structure, make sure to extend `OrderRingHomClass`. -/
 structure OrderRingHom (α β : Type*) [NonAssocSemiring α] [Preorder α] [NonAssocSemiring β]
-  [Preorder β] extends α →+* β where
-  /-- The proposition that the function preserves the order. -/
-  monotone' : Monotone toFun
+  [Preorder β] extends α →+* β, α →o β where
 
 /-- Reinterpret an ordered ring homomorphism as a ring homomorphism. -/
 add_decl_doc OrderRingHom.toRingHom
+
+/-- Reinterpret an ordered ring homomorphism as an order homomorphism. -/
+add_decl_doc OrderRingHom.toOrderHom
 
 @[inherit_doc]
 infixl:25 " →+*o " => OrderRingHom
@@ -156,9 +157,11 @@ theorem ext {f g : α →+*o β} (h : ∀ a, f a = g a) : f = g :=
 theorem toRingHom_eq_coe (f : α →+*o β) : f.toRingHom = f :=
   RingHom.ext fun _ => rfl
 
-@[simp]
-theorem toOrderAddMonoidHom_eq_coe (f : α →+*o β) : f.toOrderAddMonoidHom = f :=
+theorem toOrderAddMonoidHom_eq_ofClass (f : α →+*o β) : f.toOrderAddMonoidHom = .ofClass f :=
   rfl
+
+@[deprecated (since := "2026-11-26")] alias toOrderAddMonoidHom_eq_coe :=
+  toOrderAddMonoidHom_eq_ofClass
 
 @[simp]
 theorem coe_toOrderMonoidWithZeroHom (f : α →+*o β) :
@@ -175,10 +178,12 @@ theorem toOrderMonoidWithZeroHom_eq_ofClass (f : α →+*o β) :
 theorem coe_toRingHom (f : α →+*o β) : ⇑(f : α →+* β) = f :=
   rfl
 
-@[deprecated (since := "2026-05-05")] alias coe_coe_ringHom := coe_toRingHom
-
 @[simp]
-theorem coe_coe_orderAddMonoidHom (f : α →+*o β) : ⇑(f : α →+o β) = f :=
+theorem coe_toOrderAddMonoidHom (f : α →+*o β) : ⇑f.toOrderAddMonoidHom = f :=
+  rfl
+
+@[deprecated OrderAddMonoidHom.coe_ofClass +typeChanged (since := "2026-11-26")]
+theorem coe_coe_orderAddMonoidHom (f : α →+*o β) : ⇑(.ofClass f : α →+o β) = f :=
   rfl
 
 @[deprecated OrderMonoidWithZeroHom.coe_ofClass +typeChanged (since := "2026-11-26")]
@@ -189,10 +194,8 @@ theorem coe_coe_orderMonoidWithZeroHom (f : α →+*o β) : ⇑(.ofClass f : α 
 theorem toRingHom_apply (f : α →+*o β) (a : α) : (f : α →+* β) a = f a :=
   rfl
 
-@[deprecated (since := "2026-05-05")] alias coe_ringHom_apply := toRingHom_apply
-
-@[norm_cast]
-theorem coe_orderAddMonoidHom_apply (f : α →+*o β) (a : α) : (f : α →+o β) a = f a :=
+@[deprecated OrderAddMonoidHom.coe_ofClass +typeChanged (since := "2026-11-26")]
+theorem coe_orderAddMonoidHom_apply (f : α →+*o β) (a : α) : (.ofClass f : α →+o β) a = f a :=
   rfl
 
 @[deprecated OrderMonoidWithZeroHom.coe_ofClass +typeChanged (since := "2026-11-27")]
@@ -235,11 +238,11 @@ theorem id_apply (a : α) : OrderRingHom.id α a = a :=
 theorem toRingHom_id : (OrderRingHom.id α : α →+* α) = RingHom.id α :=
   rfl
 
-@[deprecated (since := "2026-05-05")] alias coe_ringHom_id := toRingHom_id
-
 @[simp]
-theorem coe_orderAddMonoidHom_id : (OrderRingHom.id α : α →+o α) = OrderAddMonoidHom.id α :=
+theorem toOrderAddMonoidHom_id : (OrderRingHom.id α).toOrderAddMonoidHom = OrderAddMonoidHom.id α :=
   rfl
+
+@[deprecated (since := "2026-11-26")] alias coe_orderAddMonoidHom_id := toOrderAddMonoidHom_id
 
 @[simp]
 theorem toOrderMonoidWithZeroHom_id :
@@ -297,7 +300,6 @@ end OrderRingHom
 
 /-! ### Ordered ring isomorphisms -/
 
-
 namespace OrderRingIso
 
 section LE
@@ -349,16 +351,17 @@ theorem coe_mk (e : α ≃+* β) (h) : ⇑(⟨e, h⟩ : α ≃+*o β) = e :=
 theorem mk_coe (e : α ≃+*o β) (h) : (⟨e, h⟩ : α ≃+*o β) = e :=
   ext fun _ => rfl
 
-@[simp]
-theorem toOrderIso_eq_coe (f : α ≃+*o β) : f.toOrderIso = f :=
+theorem toOrderIso_eq_ofClass (f : α ≃+*o β) : f.toOrderIso = .ofClass f :=
   OrderIso.ext rfl
+
+@[deprecated (since := "2026-11-26")] alias toOrderIso_eq_coe := toOrderIso_eq_ofClass
 
 @[simp]
 theorem coe_toRingEquiv (f : α ≃+*o β) : ⇑(f : α ≃+* β) = f :=
   rfl
 
 @[simp, norm_cast]
-theorem coe_toOrderIso (f : α ≃+*o β) : DFunLike.coe (f : α ≃o β) = f :=
+theorem coe_toOrderIso (f : α ≃+*o β) : DFunLike.coe f.toOrderIso = f :=
   rfl
 
 variable (α)
@@ -379,11 +382,11 @@ theorem refl_apply (x : α) : OrderRingIso.refl α x = x := by
 theorem toRingEquiv_refl : (OrderRingIso.refl α : α ≃+* α) = RingEquiv.refl α :=
   rfl
 
-@[deprecated (since := "2026-05-05")] alias coe_ringEquiv_refl := toRingEquiv_refl
-
 @[simp]
-theorem coe_orderIso_refl : (OrderRingIso.refl α : α ≃o α) = OrderIso.refl α :=
+theorem toOrderIso_refl : (OrderRingIso.refl α).toOrderIso = OrderIso.refl α :=
   rfl
+
+@[deprecated (since := "2026-11-26")] alias coe_orderIso_refl := toOrderIso_refl
 
 variable {α}
 

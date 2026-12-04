@@ -35,10 +35,11 @@ instead favor the coercion `(↑) : C(X, R)₀ → C(X, R)` available from the i
 `ContinuousMapClass`. All the instances on `C(X, R)₀` from `C(X, R)` passes through this coercion,
 not the structure projection. Of course, the two are definitionally equal, but not reducibly so. -/
 structure ContinuousMapZero (X R : Type*) [Zero X] [Zero R] [TopologicalSpace X]
-    [TopologicalSpace R] extends C(X, R) where
-  map_zero' : toContinuousMap 0 = 0
+    [TopologicalSpace R] extends C(X, R), ZeroHom X R where
 
 namespace ContinuousMapZero
+
+attribute [nolint docBlame] toZeroHom
 
 @[inherit_doc]
 scoped notation "C(" X ", " R ")₀" => ContinuousMapZero X R
@@ -81,20 +82,37 @@ lemma coe_toContinuousMap (f : C(X, R)₀) : ⇑f.toContinuousMap = f := rfl
 lemma toContinuousMap_injective : Injective (toContinuousMap : C(X, R)₀ → C(X, R)) :=
   fun _ _ h ↦ congr(.mk $h _)
 
+lemma toZeroHom_injective : Injective (toZeroHom : C(X, R)₀ → ZeroHom X R) :=
+  fun _ _ h ↦ ext fun x ↦ congr($h x)
+
 lemma range_toContinuousMap :
     range (toContinuousMap : C(X, R)₀ → C(X, R)) = {f : C(X, R) | f 0 = 0} :=
   Set.ext fun f ↦ ⟨fun ⟨f', hf'⟩ ↦ hf' ▸ map_zero f', fun hf ↦ ⟨⟨f, hf⟩, rfl⟩⟩
 
+lemma range_toZeroHom :
+    range (toZeroHom : C(X, R)₀ → ZeroHom X R) = {f : ZeroHom X R | Continuous f} :=
+  Set.ext fun f ↦ ⟨fun ⟨f', hf'⟩ ↦ hf' ▸ f'.continuous, fun hf ↦ ⟨⟨⟨f, hf⟩, f.map_zero⟩, rfl⟩⟩
+
 /-- Composition of continuous maps which map zero to zero. -/
 def comp (g : C(Y, R)₀) (f : C(X, Y)₀) : C(X, R)₀ where
   toContinuousMap := g.toContinuousMap.comp f.toContinuousMap
-  map_zero' := show g (f 0) = 0 from map_zero f ▸ map_zero g
+  __ := g.toZeroHom.comp f.toZeroHom
 
 @[simp]
 lemma comp_apply (g : C(Y, R)₀) (f : C(X, Y)₀) (x : X) : g.comp f x = g (f x) := rfl
 
 @[simp]
 theorem coe_comp (g : C(Y, R)₀) (f : C(X, Y)₀) : g.comp f = g ∘ f := rfl
+
+@[simp]
+lemma toContinuousMap_comp (g : C(Y, R)₀) (f : C(X, Y)₀) :
+    (g.comp f).toContinuousMap = g.toContinuousMap.comp f.toContinuousMap :=
+  rfl
+
+@[simp]
+lemma toZeroHom_comp (g : C(Y, R)₀) (f : C(X, Y)₀) :
+    (g.comp f).toZeroHom = g.toZeroHom.comp f.toZeroHom :=
+  rfl
 
 instance instPartialOrder [PartialOrder R] : PartialOrder C(X, R)₀ := fast_instance%
   .lift _ DFunLike.coe_injective
