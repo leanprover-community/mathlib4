@@ -11,12 +11,43 @@ public import Mathlib.Probability.Kernel.Composition.Comp
 /-!
 # Resolvent kernel
 
-This file defines the (unnormalized) resolvent kernel of a kernel and its basic API.
+Given a kernel `κ : Kernel E E` and `q : ℝ≥0∞` we define the (unnormalized) resolvent
+kernel by the formula:
+
+`κ.resolvent q = ∑ n : ℕ, qⁿ • κⁿ`
+
+It has several uses in the study of Markov chains and Markov kernels, for example:
+
+* When `Kernel E E` is embedded into a space of linear operators on functions `E → α`, via
+`κ f x := ∫ y, f y ∂ κ x` the resolvent of `κ` is mapped to the resolvent in the
+operator theoretic sense (up to a change of parameter and rescaling).
+
+* For `0 < q < 1`, `(1 - q) • κ.resolvent q` is the transition kernel of a Markov chain with
+transition kernel `κ` if instead its steps were sampled at a geometrically distributed time.
+
+* When `q = 1` and `A : Set E`, `κ.resolvent q x A` is the expected occupation time of `A`
+for a Markov chain starting at `x` with transition kernel `κ`.
+
+* For `q ≠ 0`, `κ` is `φ`-irreducible iff `φ ≪ κ.resolvent q x` for every `x`.
 
 ## Main definitions
 
 * `ProbabilityTheory.Kernel.resolvent`: for a kernel `κ : Kernel E E` and `q : ℝ≥0∞`,
   the kernel `κ.resolvent q = ∑ n, qⁿ • κⁿ`.
+
+## Implementation Details
+
+Many textbooks on Markov chain theory (including the reference) define the resolvent
+kernel by the normalized formula:
+
+`(1 - q) • ∑ n, qⁿ • κⁿ`, for `0 < q < 1`,
+
+but we use the unnormalized formula since it is more general (making sense for `q ≥ 1`) and many
+uses do not require normalization, while when `q ∈ (0,1)` it is easy to normalize when necessary.
+
+## References
+
+* [Meyn, S.P. and Tweedie, R.L., *Markov Chains and Stochastic Stability*][meyntweedie1993]
 -/
 
 @[expose] public section
