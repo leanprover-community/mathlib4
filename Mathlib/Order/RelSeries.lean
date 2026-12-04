@@ -827,14 +827,14 @@ lemma last_drop (p : RelSeries r) (i : Fin (p.length + 1)) : (p.drop i).last = p
   congr
   lia
 
-lemma exists_of_set [Std.Trichotomous (· ~[r] ·)] {s : Set α} (hs' : s.Finite)
-    (hs : s.Nonempty) : ∃ p : RelSeries r, p.toFun.Injective ∧ {l | l ∈ p} = s := by
+lemma exists_of_finset [Std.Trichotomous (· ~[r] ·)] (s : Finset α) (hs : s.Nonempty) :
+    ∃ p : RelSeries r, p.toFun.Injective ∧ p.toFinset = s := by
   classical
   use fromListIsChain
-    (hs'.toFinset.toList.insertionSort (· ~[r] ·)) (by simpa [List.ne_nil_iff_length_pos])
-    (hs'.toFinset.toList.isChain_insertionSort' (r := (· ~[r] ·)) hs'.toFinset.nodup_toList)
-  simp [← coe_toFinset_toList_eq, List.toFinset_eq_of_perm _ _ <| List.perm_insertionSort ..,
-    List.Perm.nodup (List.perm_insertionSort ..).symm hs'.toFinset.nodup_toList]
+    (s.toList.insertionSort (· ~[r] ·)) (by simpa [List.ne_nil_iff_length_pos])
+    (s.toList.isChain_insertionSort' (r := (· ~[r] ·)) s.nodup_toList)
+  simp [List.toFinset_eq_of_perm _ _ <| List.perm_insertionSort ..,
+    List.Perm.nodup (List.perm_insertionSort ..).symm s.nodup_toList]
 
 end RelSeries
 
@@ -907,12 +907,9 @@ abbrev InfiniteDimensionalOrder (γ : Type*) [Preorder γ] :=
 
 instance [Infinite α] [Std.Trichotomous (· ~[r] ·)] : r.InfiniteDimensional where
   exists_relSeries_with_length n := open RelSeries in by
-    classical
     obtain ⟨s, hs⟩ := Infinite.exists_subset_card_eq α (n + 1)
-    obtain ⟨p, h⟩ := exists_of_set (r := r) s.finite_toSet (by simp [← Finset.card_pos, hs])
-    rw [← nodup_toList_iff_injective_toFun, ← coe_toFinset_toList_eq, SetLike.coe_set_eq] at h
-    rw [← h.2, p.toList.toFinset_card_of_nodup h.1, p.length_toList] at hs
-    grind
+    obtain ⟨p, h, rfl⟩ := exists_of_finset (r := r) s (by simp [← Finset.card_pos, hs])
+    grind [card_toFinset_eq_length_iff]
 
 instance [Nonempty α] [r.IsRefl] : r.InfiniteDimensional where
   exists_relSeries_with_length n := ⟨⟨n, fun i ↦ Nonempty.some ‹_›, fun i ↦ r.refl _⟩, rfl⟩
