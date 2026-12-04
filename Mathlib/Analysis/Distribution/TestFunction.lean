@@ -781,7 +781,7 @@ section smul
 variable (F₁ Ω) in
 open scoped Classical in
 /-- The map `f ↦ (x ↦ g x • f x)` as a continuous `𝕜`-linear map on test functions,
-where `g` is a C^n function. -/
+where `g` is a C^n function. Takes junk value 0 if `g` is not C^n. -/
 noncomputable def smulLeftCLM (n : ℕ∞) (g : E → 𝕜) : 𝓓^{n}(Ω, F₁) →L[𝕜] 𝓓^{n}(Ω, F₁) :=
   if hg : ContDiff ℝ n g then
     bilinLeftCLM (ContinuousLinearMap.lsmul 𝕜 𝕜).flip hg
