@@ -8,6 +8,7 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+import Mathlib.Geometry.Manifold.ContMDiff.Basic
 import Mathlib.Geometry.Manifold.Notation
 
 /-!
@@ -20,7 +21,7 @@ Pushing the charts of `M` forward along `f` gives a charted space structure
 inverse of `f` at `g y : M`, followed by the chart of `M` at `g y`.
 
 This file shows that, for this structure, if `f` satisfies a certain condition
-`ContMDiffTransitions I n f`, then `M'` is a `C^n` manifold.
+`ContMDiffTransitions I n f`, then `M'` is a `C^n` manifold and `f` is `C^n`.
 
 ## Main definitions
 
@@ -33,6 +34,10 @@ This file shows that, for this structure, if `f` satisfies a certain condition
   `ContMDiffTransitions I n f` holds, then `M'` is a `C^n` manifold for the charted space
   structure `hf.chartedSpaceOfRightInverse hg`.
 * `IsLocalHomeomorph.isManifold`: the same for a surjective `f`, with the charted space
+  structure `hf.chartedSpace hf'`.
+* `IsLocalHomeomorph.contMDiff_of_rightInverse`: if `ContMDiffTransitions I n f` holds, then `f`
+  is `C^n` for the charted space structure `hf.chartedSpaceOfRightInverse hg`.
+* `IsLocalHomeomorph.contMDiff`: the same for a surjective `f`, with the charted space
   structure `hf.chartedSpace hf'`.
 
 ## TODO
@@ -86,8 +91,8 @@ lemma contMDiffOn_localInverseAt_symm_trans
     simpa [τ] using hf.apply_localInverseAt_of_mem (by simpa using hz.2)
   intro z hz
   -- Let `τ` be a transition map between `x : M` and `y`.
-  -- At each `z ∈ τ.source`, the hypothesis `h` exhibits a `C^n` map `σ` near `z` mapping `f (τ z)`
-  -- to `f z`. We show that `σ` and `τ` coincide near `x`.
+  -- At each `z ∈ τ.source`, the hypothesis `h` exhibits a `C^n` map `σ` near `z` mapping `z`
+  -- to `τ z`. We show that `σ` and `τ` coincide near `z`.
   obtain ⟨σ, hσz, hσ, hfσ⟩ := h (hτ hz).symm
   refine (hσ.congr_of_eventuallyEq ?_).contMDiffWithinAt
   have ht : (hf.localInverseAt y).target ∈ 𝓝 (σ z) :=
@@ -100,8 +105,7 @@ lemma contMDiffOn_localInverseAt_symm_trans
 
 /-- If `M` is a `C^n` manifold, `f : M → M'` is a local homeomorphism and
 `ContMDiffTransitions I n f` holds, `M'` is a `C^n` manifold for the charts
-`hf.chartedSpaceOfRightInverse hg` pushed forward from `M`.
--/
+`hf.chartedSpaceOfRightInverse hg` pushed forward from `M`. -/
 theorem isManifold_of_rightInverse [IsManifold I n M]
     (hf : IsLocalHomeomorph f) (hg : Function.RightInverse g f) (h : ContMDiffTransitions I n f) :
     letI : ChartedSpace H M' := hf.chartedSpaceOfRightInverse hg
@@ -124,6 +128,54 @@ theorem isManifold [IsManifold I n M]
     letI : ChartedSpace H M' := hf.chartedSpace hf'
     IsManifold I n M' :=
   hf.isManifold_of_rightInverse _ h
+
+/-! ### Smoothness of `f` -/
+
+/-- If `f : M → M'` is a local homeomorphism with right inverse `g`, then `f` is `C^n` at `g y`
+for the charts `hf.chartedSpaceOfRightInverse hg` pushed forward from `M`. -/
+lemma contMDiffAt_of_rightInverse
+    (hf : IsLocalHomeomorph f) (hg : Function.RightInverse g f) (y : M') :
+    letI : ChartedSpace H M' := hf.chartedSpaceOfRightInverse hg
+    CMDiffAt n f (g y) := by
+  let : ChartedSpace H M' := hf.chartedSpaceOfRightInverse hg
+  suffices CMDiffAt n (hf.localInverseAt (g y)).symm (g y) by rwa [hf.localInverseAt_symm] at this
+  rw [contMDiffAt_iff]
+  refine ⟨OpenPartialHomeomorph.continuousAt _ (by simp), ?_⟩
+  -- The chart of `M'` at `y` is `hf.localInverseAt (g y)` followed by the chart of `M` at `g y`.
+  -- So in the charts at `g y` and `y`, the map `(hf.localInverseAt (g y)).symm` is the identity
+  -- on the target of `extChartAt I y`.
+  rw [show (hf.localInverseAt (g y)).symm (g y) = y by simpa using hg y]
+  refine contDiffWithinAt_id.congr_of_eventuallyEq_of_mem ?_ (Set.mem_range_self _)
+  have hgy : extChartAt I (g y) (g y) ∈ (extChartAt I y).target := by
+    have := mem_extChartAt_target (I := I) y
+    change extChartAt I (g y) (hf.localInverseAt (g y) y) ∈ _ at this
+    rwa [show hf.localInverseAt (g y) y = g y by
+      simpa [hg y] using hf.localInverseAt_apply_self (x := g y)] at this
+  filter_upwards [extChartAt_target_mem_nhdsWithin_of_mem hgy] with z hz
+  exact (extChartAt I y).right_inv hz
+
+/-- If `f : M → M'` is a local homeomorphism with right inverse `g` and
+`ContMDiffTransitions I n f` holds, then `f` is `C^n` for the charts
+`hf.chartedSpaceOfRightInverse hg` pushed forward from `M`. -/
+theorem contMDiff_of_rightInverse
+    (hf : IsLocalHomeomorph f) (hg : Function.RightInverse g f) (h : ContMDiffTransitions I n f) :
+    letI : ChartedSpace H M' := hf.chartedSpaceOfRightInverse hg
+    CMDiff n f := by
+  let : ChartedSpace H M' := hf.chartedSpaceOfRightInverse hg
+  intro x
+  obtain ⟨σ, hσx, hσ, hfσ⟩ := h (hg (f x)).symm
+  refine ContMDiffAt.congr_of_eventuallyEq ?_ hfσ.symm
+  refine ContMDiffAt.comp x ?_ hσ
+  rw [hσx]
+  exact hf.contMDiffAt_of_rightInverse hg (f x)
+
+/-- If `f : M → M'` is a surjective local homeomorphism and `ContMDiffTransitions I n f` holds,
+then `f` is `C^n` for the charts `hf.chartedSpace hf'` pushed forward from `M`. -/
+theorem contMDiff
+    (hf : IsLocalHomeomorph f) (hf' : f.Surjective) (h : ContMDiffTransitions I n f) :
+    letI : ChartedSpace H M' := hf.chartedSpace hf'
+    CMDiff n f :=
+  hf.contMDiff_of_rightInverse _ h
 
 end IsLocalHomeomorph
 
