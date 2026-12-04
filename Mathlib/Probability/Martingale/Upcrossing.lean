@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Probability.Martingale.Basic
 public import Mathlib.Probability.Notation
-public import Mathlib.Probability.Process.HittingTime
+public import Mathlib.Probability.Process.HittingTime.Basic
 
 import Mathlib.Tactic.AdaptationNote
 
@@ -182,14 +182,14 @@ variable {a b : ℝ} {f : ι → Ω → ℝ} {N : ι} {n m : ℕ} {ω : Ω}
 theorem upperCrossingTime_le : upperCrossingTime a b f N n ω ≤ N := by
   cases n
   · simp only [upperCrossingTime_zero, Pi.bot_apply, bot_le]
-  · simp only [upperCrossingTime_succ, Function.hittingBtwn_le]
+  · simp only [upperCrossingTime_succ, hittingBtwn_le]
 
 @[simp]
 theorem upperCrossingTime_zero' : upperCrossingTime a b f ⊥ n ω = ⊥ :=
   eq_bot_iff.2 upperCrossingTime_le
 
 theorem lowerCrossingTime_le : lowerCrossingTime a b f N n ω ≤ N := by
-  simp only [lowerCrossingTime, Function.hittingBtwn_le]
+  simp only [lowerCrossingTime, hittingBtwn_le]
 
 theorem upperCrossingTime_le_lowerCrossingTime :
     upperCrossingTime a b f N n ω ≤ lowerCrossingTime a b f N n ω := by
@@ -221,13 +221,13 @@ variable {a b : ℝ} {f : ℕ → Ω → ℝ} {N : ℕ} {n m : ℕ} {ω : Ω}
 theorem stoppedValue_lowerCrossingTime (h : lowerCrossingTime a b f N n ω ≠ N) :
     stoppedValue f (fun ω ↦ (lowerCrossingTime a b f N n ω : ℕ)) ω ≤ a := by
   obtain ⟨j, hj₁, hj₂⟩ :=
-    ((f · ω).hittingBtwn_le_iff_of_lt (lt_of_le_of_ne lowerCrossingTime_le h)).1 le_rfl
+    (hittingBtwn_le_iff_of_lt (lt_of_le_of_ne lowerCrossingTime_le h)).1 le_rfl
   exact stoppedValue_hittingBtwn_mem ⟨j, ⟨hj₁.1, le_trans hj₁.2 lowerCrossingTime_le⟩, hj₂⟩
 
 theorem stoppedValue_upperCrossingTime (h : upperCrossingTime a b f N (n + 1) ω ≠ N) :
     b ≤ stoppedValue f (fun ω ↦ (upperCrossingTime a b f N (n + 1) ω : ℕ)) ω := by
   obtain ⟨j, hj₁, hj₂⟩ :=
-    ((f · ω).hittingBtwn_le_iff_of_lt (lt_of_le_of_ne upperCrossingTime_le h)).1 le_rfl
+    (hittingBtwn_le_iff_of_lt (lt_of_le_of_ne upperCrossingTime_le h)).1 le_rfl
   exact stoppedValue_hittingBtwn_mem ⟨j, ⟨hj₁.1, le_trans hj₁.2 upperCrossingTime_le⟩, hj₂⟩
 
 theorem upperCrossingTime_lt_lowerCrossingTime (hab : a < b)
@@ -454,24 +454,24 @@ theorem crossing_eq_crossing_of_lowerCrossingTime_lt {M : ℕ} (hNM : N ≤ M)
   | zero =>
     simp only [upperCrossingTime_zero, bot_eq_zero',
       lowerCrossingTime_zero, true_and, eq_comm]
-    refine (f · ω).hittingBtwn_eq_hittingBtwn_of_exists hNM ?_
-    rw [lowerCrossingTime, Function.hittingBtwn_lt_iff] at h
+    refine hittingBtwn_eq_hittingBtwn_of_exists hNM ?_
+    rw [lowerCrossingTime, hittingBtwn_lt_iff] at h
     · obtain ⟨j, hj₁, hj₂⟩ := h
       exact ⟨j, ⟨hj₁.1, hj₁.2.le⟩, hj₂⟩
     · exact le_rfl
   | succ k ih =>
     specialize ih (by grw [← h, ← le_self_add]) (by grw [← h', ← le_self_add])
     have : upperCrossingTime a b f M k.succ ω = upperCrossingTime a b f N k.succ ω := by
-      rw [upperCrossingTime_succ_eq, Function.hittingBtwn_lt_iff] at h'
+      rw [upperCrossingTime_succ_eq, hittingBtwn_lt_iff] at h'
       · simp only [upperCrossingTime_succ_eq]
         obtain ⟨j, hj₁, hj₂⟩ := h'
         rw [eq_comm, ih.2]
-        exact (f · ω).hittingBtwn_eq_hittingBtwn_of_exists hNM ⟨j, ⟨hj₁.1, hj₁.2.le⟩, hj₂⟩
+        exact hittingBtwn_eq_hittingBtwn_of_exists hNM ⟨j, ⟨hj₁.1, hj₁.2.le⟩, hj₂⟩
       · exact le_rfl
     refine ⟨this, ?_⟩
     simp only [lowerCrossingTime, eq_comm, this, Nat.succ_eq_add_one]
-    refine (f · ω).hittingBtwn_eq_hittingBtwn_of_exists hNM ?_
-    rw [lowerCrossingTime, Function.hittingBtwn_lt_iff le_rfl] at h
+    refine hittingBtwn_eq_hittingBtwn_of_exists hNM ?_
+    rw [lowerCrossingTime, hittingBtwn_lt_iff le_rfl] at h
     obtain ⟨j, hj₁, hj₂⟩ := h
     exact ⟨j, ⟨hj₁.1, hj₁.2.le⟩, hj₂⟩
 
@@ -483,8 +483,8 @@ theorem crossing_eq_crossing_of_upperCrossingTime_lt {M : ℕ} (hNM : N ≤ M)
     (lt_of_le_of_lt lowerCrossingTime_le_upperCrossingTime_succ h)).2
   refine ⟨?_, this⟩
   rw [upperCrossingTime_succ_eq, upperCrossingTime_succ_eq, eq_comm, this]
-  refine (f · ω).hittingBtwn_eq_hittingBtwn_of_exists hNM ?_
-  rw [upperCrossingTime_succ_eq, Function.hittingBtwn_lt_iff] at h
+  refine hittingBtwn_eq_hittingBtwn_of_exists hNM ?_
+  rw [upperCrossingTime_succ_eq, hittingBtwn_lt_iff] at h
   · obtain ⟨j, hj₁, hj₂⟩ := h
     exact ⟨j, ⟨hj₁.1, hj₁.2.le⟩, hj₂⟩
   · exact le_rfl
@@ -509,9 +509,9 @@ theorem upcrossingsBefore_lt_of_exists_upcrossing (hab : a < b) {N₁ N₂ : ℕ
     (hN₁' : f N₁ ω < a) (hN₂ : N₁ ≤ N₂) (hN₂' : b < f N₂ ω) :
     upcrossingsBefore a b f N ω < upcrossingsBefore a b f (N₂ + 1) ω := by
   refine lt_of_lt_of_le (Nat.lt_succ_self _) (le_csSup (upperCrossingTime_lt_bddAbove hab) ?_)
-  rw [Set.mem_ofPred_eq, upperCrossingTime_succ_eq, Function.hittingBtwn_lt_iff le_rfl]
+  rw [Set.mem_ofPred_eq, upperCrossingTime_succ_eq, hittingBtwn_lt_iff le_rfl]
   refine ⟨N₂, ⟨?_, Nat.lt_succ_self _⟩, hN₂'.le⟩
-  rw [lowerCrossingTime, Function.hittingBtwn_le_iff_of_lt (Nat.lt_succ_self _)]
+  rw [lowerCrossingTime, hittingBtwn_le_iff_of_lt (Nat.lt_succ_self _)]
   refine ⟨N₁, ⟨le_trans ?_ hN₁, hN₂⟩, hN₁'.le⟩
   by_cases! hN : 0 < N
   · have : upperCrossingTime a b f N (upcrossingsBefore a b f N ω) ω < N :=
@@ -629,14 +629,14 @@ theorem crossing_pos_eq (hab : a < b) :
   induction n with
   | zero =>
     refine ⟨rfl, ?_⟩
-    simp +unfoldPartialApp only [lowerCrossingTime_zero, Function.hittingBtwn_def,
+    simp +unfoldPartialApp only [lowerCrossingTime_zero, hittingBtwn_def,
       Set.preimage, Set.mem_Icc, Set.mem_Iic]
     simp_all
   | succ k ih =>
     have : upperCrossingTime 0 (b - a) (fun n ω => (f n ω - a)⁺) N (k + 1) =
         upperCrossingTime a b f N (k + 1) := by
       ext ω
-      simp only [upperCrossingTime_succ_eq, ← ih.2, Function.hittingBtwn_def, Set.preimage,
+      simp only [upperCrossingTime_succ_eq, ← ih.2, hittingBtwn_def, Set.preimage,
         Set.mem_Ici, tsub_le_iff_right]
       split_ifs with h₁ h₂ h₂
       · simp_rw [← sub_le_iff_le_add, hf ω]
@@ -647,7 +647,7 @@ theorem crossing_pos_eq (hab : a < b) :
       · rfl
     refine ⟨this, ?_⟩
     ext ω
-    simp only [lowerCrossingTime, this, Function.hittingBtwn_def, Set.preimage, Set.mem_Iic]
+    simp only [lowerCrossingTime, this, hittingBtwn_def, Set.preimage, Set.mem_Iic]
     split_ifs with h₁ h₂ h₂
     · simp_rw [hf' ω]
     · refine False.elim (h₂ ?_)

@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Probability.Martingale.Basic
 public import Mathlib.Probability.Notation
-public import Mathlib.Probability.Process.HittingTime
+public import Mathlib.Probability.Process.HittingTime.Basic
 
 /-! # Optional stopping theorem (fair game theorem)
 
@@ -27,6 +27,8 @@ This file also contains Doob's maximal inequality: given a non-negative submarti
 -/
 
 public section
+
+open Function
 
 open scoped NNReal ENNReal MeasureTheory ProbabilityTheory
 
@@ -184,7 +186,7 @@ theorem maximal_ineq [IsFiniteMeasure μ] (hsub : Submartingale f 𝒢 μ) (hnon
           (hsub.stronglyMeasurable n).measurable.le (𝒢.le n)).aemeasurable aemeasurable_const
       rw [Set.mem_ofPred_eq] at hω
       have : (f · ω).hittingBtwn {y : ℝ | ε ≤ y} 0 n = n := by
-        simp only [Function.hittingBtwn_def, Set.mem_ofPred_eq, ite_eq_right_iff,
+        simp only [hittingBtwn_def, Set.mem_ofPred_eq, ite_eq_right_iff,
           forall_exists_index, and_imp]
         intro m hm hεm
         exact False.elim
@@ -216,7 +218,7 @@ theorem maximal_ineq [IsFiniteMeasure μ] (hsub : Submartingale f 𝒢 μ) (hnon
       refine hsub.expected_stoppedValue_mono
         (hsub.stronglyAdapted.adapted.isStoppingTime_hittingBtwn measurableSet_Ici)
         (isStoppingTime_const _ _) (fun ω ↦ ?_) (fun _ ↦ le_rfl)
-      simp [Function.hittingBtwn_le]
+      simp [hittingBtwn_le]
 
 end Maximal
 
