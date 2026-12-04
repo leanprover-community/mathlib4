@@ -36,7 +36,7 @@ theorem not_isFiniteCartan_addLeaf_F₄ (u : Fin 4) {a b : ℤ}
     · exact h.mulVec_ne_zero (f := ![4, 0, 1, 2, 3]) (by decide) (x := ![1, 2, 3, 2, 1])
         (by decide) (by decide)
     -- u = 0, multiple bond: path 0, 1 has bonds with last (at 0) and 2 (at 1)
-    · have := h.path_bonds_lt_four ![0, 1] (by simp [addLeaf, F₄]) [(0, 4), (1, 2)]
+    · have := h.path_bonds_lt_four ![0, 1] (by decide) (by simp [addLeaf, F₄]) [(0, 4), (1, 2)]
         (by decide) (by decide)
       simp [addLeaf, F₄] at this
       lia
@@ -53,7 +53,7 @@ theorem not_isFiniteCartan_addLeaf_F₄ (u : Fin 4) {a b : ℤ}
     · exact h.mulVec_ne_zero (f := ![0, 1, 2, 3, 4]) (by decide) (x := ![2, 4, 3, 2, 1])
         (by decide) (by decide)
     -- u = 3, multiple bond: path 2, 3 has bonds with 1 (at 2) and last (at 3)
-    · have := h.path_bonds_lt_four ![2, 3] (by simp [addLeaf, F₄]) [(0, 1), (1, 4)]
+    · have := h.path_bonds_lt_four ![2, 3] (by decide) (by simp [addLeaf, F₄]) [(0, 1), (1, 4)]
         (by decide) (by decide)
       simp [addLeaf, F₄] at this
       lia
