@@ -7,6 +7,7 @@ module
 
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
+public import Mathlib.LinearAlgebra.QuadraticForm.Radical
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -50,18 +51,18 @@ noncomputable def isometryEquivSumSquaresUnits [DecidableEq K] (w : ι → Kˣ) 
 is equivalent to the sum of squares, i.e. `weightedSumSquares` with weight `fun (i : ι) => 1`. -/
 theorem equivalent_weightedSumSquares_of_isAlgClosed [Invertible (2 : K)] {M : Type*}
     [AddCommGroup M] [Module K M]
-    [FiniteDimensional K M] (Q : QuadraticForm K M) (hQ : (associated Q).SeparatingLeft) :
+    [FiniteDimensional K M] (Q : QuadraticForm K M) (hQ : Q.Nondegenerate) :
     Equivalent Q (weightedSumSquares K (1 : Fin (Module.finrank K M) → K)) :=
   open scoped Classical in
-  let ⟨w, ⟨hw₁⟩⟩ := Q.equivalent_weightedSumSquares_units_of_nondegenerate' hQ
+  let ⟨w, ⟨hw₁⟩⟩ := Q.equivalent_weightedSumSquares_units_of_nondegenerate hQ
   ⟨hw₁.trans (isometryEquivSumSquaresUnits w)⟩
 
 /-- All nondegenerate quadratic forms on an algebraically closed field of characteristic not equal
 to 2 are equivalent. -/
 theorem equivalent_of_isAlgClosed [Invertible (2 : K)] {M : Type*} [AddCommGroup M] [Module K M]
     [FiniteDimensional K M] (Q₁ Q₂ : QuadraticForm K M)
-    (hQ₁ : (associated Q₁).SeparatingLeft)
-    (hQ₂ : (associated Q₂).SeparatingLeft) : Equivalent Q₁ Q₂ :=
+    (hQ₁ : Q₁.Nondegenerate)
+    (hQ₂ : Q₂.Nondegenerate) : Equivalent Q₁ Q₂ :=
   (Q₁.equivalent_weightedSumSquares_of_isAlgClosed hQ₁).trans
   (Q₂.equivalent_weightedSumSquares_of_isAlgClosed hQ₂).symm
 
