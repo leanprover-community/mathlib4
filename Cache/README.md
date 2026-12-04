@@ -159,7 +159,7 @@ artifacts/mathlib4/<name>/<toolchain-slug>/<content-hash>.art
 revisions/mathlib4/<name>/<toolchain-slug>/<mathlib-commit>/<package-revision>.jsonl
 ```
 
-`<name>` is `mathlib` or the name of a package in mathlib's manifest. `<package-revision>` is the revision of the package that mathlib's manifest pins, and the mathlib commit for mathlib itself. `<toolchain-slug>` is the `lean-toolchain` of the workspace, with every character outside `A-Za-z0-9._-` replaced by `-`.
+`<name>` is `mathlib` or the name of a package in mathlib's manifest. `<package-revision>` is the revision of the package that mathlib's manifest pins, and the mathlib commit for mathlib itself. `<toolchain-slug>` is the `lean-toolchain` of the workspace in Lake's normal form (`leanprover/lean4:v4.37.0` for `v4.37.0`), with every character outside `A-Za-z0-9._-` replaced by `-`.
 
 ### Dependencies
 
