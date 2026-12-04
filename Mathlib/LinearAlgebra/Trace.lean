@@ -46,28 +46,17 @@ variable (b : Basis ι R M) (c : Basis κ R M)
 
 /-- The trace of an endomorphism given a basis. -/
 def traceAux : (M →ₗ[R] M) →ₗ[R] R :=
-  Matrix.traceLinearMap ι R R ∘ₗ ↑(LinearMap.toMatrix b b)
+  Matrix.traceLinearMap ι R R ∘ₗ toMatrix b b
 
--- Can't be `simp` because it would cause a loop.
+@[simp]
 theorem traceAux_def (b : Basis ι R M) (f : M →ₗ[R] M) :
-    traceAux R b f = Matrix.trace (LinearMap.toMatrix b b f) :=
-  rfl
+    traceAux R b f = (toMatrix b b f).trace := rfl
 
-theorem traceAux_eq : traceAux R b = traceAux R c :=
-  LinearMap.ext fun f =>
-    calc
-      Matrix.trace (LinearMap.toMatrix b b f) =
-          Matrix.trace (LinearMap.toMatrix b b ((LinearMap.id.comp f).comp LinearMap.id)) := by
-        rw [LinearMap.id_comp, LinearMap.comp_id]
-      _ = Matrix.trace (LinearMap.toMatrix c b LinearMap.id * LinearMap.toMatrix c c f *
-          LinearMap.toMatrix b c LinearMap.id) := by
-        rw [LinearMap.toMatrix_comp _ c, LinearMap.toMatrix_comp _ c]
-      _ = Matrix.trace (LinearMap.toMatrix c c f * LinearMap.toMatrix b c LinearMap.id *
-          LinearMap.toMatrix c b LinearMap.id) := by
-        rw [Matrix.mul_assoc, Matrix.trace_mul_comm]
-      _ = Matrix.trace (LinearMap.toMatrix c c ((f.comp LinearMap.id).comp LinearMap.id)) := by
-        rw [LinearMap.toMatrix_comp _ b, LinearMap.toMatrix_comp _ c]
-      _ = Matrix.trace (LinearMap.toMatrix c c f) := by rw [LinearMap.comp_id, LinearMap.comp_id]
+theorem traceAux_eq : traceAux R b = traceAux R c := by
+  ext f
+  trans (toMatrix c b id * toMatrix c c f * toMatrix b c id).trace
+  · simp [← toMatrix_comp]
+  · simp [Matrix.trace_mul_comm _ (toMatrix b c id), ← Matrix.mul_assoc, ← toMatrix_comp c _ c]
 
 variable (M) in
 open scoped Classical in
@@ -79,26 +68,24 @@ open scoped Classical in
 /-- Auxiliary lemma for `trace_eq_matrix_trace`. -/
 theorem trace_eq_matrix_trace_of_finset {s : Finset M} (b : Basis s R M) (f : M →ₗ[R] M) :
     trace R M f = Matrix.trace (LinearMap.toMatrix b b f) := by
-  have : ∃ s : Finset M, Nonempty (Basis s R M) := ⟨s, ⟨b⟩⟩
-  rw [trace, dite_eq_left this, ← traceAux_def]
-  congr 1
-  apply traceAux_eq
+  rw [trace, dite_eq_left ⟨s, ⟨b⟩⟩, ← traceAux_def]
+  exact LinearMap.congr_fun (traceAux_eq R _ b) f
 
 theorem trace_eq_matrix_trace (f : M →ₗ[R] M) :
     trace R M f = Matrix.trace (LinearMap.toMatrix b b f) := by
   classical
-  rw [trace_eq_matrix_trace_of_finset R b.reindexFinsetRange, ← traceAux_def, ← traceAux_def,
+  simp_rw [trace_eq_matrix_trace_of_finset R b.reindexFinsetRange, ← traceAux_def,
     traceAux_eq R b b.reindexFinsetRange]
 
 variable {R} in
 @[simp] theorem _root_.Matrix.trace_toLin_eq (A : Matrix ι ι R) (b : Basis ι R M) :
-    LinearMap.trace R _ (Matrix.toLin b b A) = A.trace := by
+    trace R _ (Matrix.toLin b b A) = A.trace := by
   simp [trace_eq_matrix_trace R b]
 
 omit [DecidableEq ι] in
 variable {R} in
 @[simp] theorem _root_.Matrix.trace_mulVecLin_eq (A : Matrix ι ι R) :
-    LinearMap.trace R _ A.mulVecLin = A.trace :=
+    trace R _ A.mulVecLin = A.trace :=
   by classical exact A.trace_toLin_eq (Pi.basisFun R ι)
 
 variable {R} in
@@ -110,36 +97,49 @@ theorem _root_.Matrix.trace_toLin'_eq (A : Matrix ι ι R) :
 theorem trace_mul_comm (f g : M →ₗ[R] M) : trace R M (f * g) = trace R M (g * f) := by
   classical
   by_cases H : ∃ s : Finset M, Nonempty (Basis s R M)
-  · let ⟨s, ⟨b⟩⟩ := H
-    simp_rw [trace_eq_matrix_trace R b, LinearMap.toMatrix_mul]
-    apply Matrix.trace_mul_comm
-  · rw [trace, dite_eq_right H, LinearMap.zero_apply, LinearMap.zero_apply]
+  · simpa [trace_eq_matrix_trace R H.choose_spec.some, toMatrix_mul] using Matrix.trace_mul_comm _ _
+  · simp [trace, dite_eq_right H]
 
 lemma trace_mul_cycle (f g h : M →ₗ[R] M) :
     trace R M (f * g * h) = trace R M (h * f * g) := by
-  rw [LinearMap.trace_mul_comm, ← mul_assoc]
+  rw [trace_mul_comm, ← mul_assoc]
 
 lemma trace_mul_cycle' (f g h : M →ₗ[R] M) :
     trace R M (f * (g * h)) = trace R M (h * (f * g)) := by
-  rw [← mul_assoc, LinearMap.trace_mul_comm]
+  rw [← mul_assoc, trace_mul_comm]
 
 lemma trace_lie_mul_eq {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     (f g h : M →ₗ[R] M) : trace R M (⁅f, g⁆ * h) = trace R M (f * ⁅g, h⁆) := by
-  simp only [Ring.lie_def, sub_mul, mul_sub, map_sub, mul_assoc]
-  rw [trace_mul_comm R g (f * h), mul_assoc]
+  simp_rw [Ring.lie_def, sub_mul, mul_sub, map_sub, ← mul_assoc, trace_mul_cycle R f h g]
 
-/-- The trace of an endomorphism is invariant under conjugation -/
+/-- The trace of an endomorphism is invariant under conjugation by an element of `GL(M)` -/
 @[simp]
-theorem trace_conj (g : M →ₗ[R] M) (f : (M →ₗ[R] M)ˣ) :
-    trace R M (↑f * g * ↑f⁻¹) = trace R M g := by
-  rw [trace_mul_comm]
-  simp
+theorem trace_mul_mul_inv (g : M →ₗ[R] M) (f : (M →ₗ[R] M)ˣ) :
+    trace R M (f * g * f⁻¹) = trace R M g := by
+  simp [trace_mul_cycle R f g]
+
+/-- The trace of an endomorphism is invariant under conjugation by an element of `GL(M)` -/
+@[simp]
+theorem trace_mul_mul_inv' (g : M →ₗ[R] M) (f : (M →ₗ[R] M)ˣ) :
+    trace R M (f * (g * f⁻¹)) = trace R M g := by
+  simp [← mul_assoc]
+
+/-- The trace of an endomorphism is invariant under conjugation by an element of `GL(M)` -/
+@[simp]
+theorem trace_inv_mul_mul (g : M →ₗ[R] M) (f : (M →ₗ[R] M)ˣ) :
+    trace R M (f⁻¹ * g * f) = trace R M g := by
+  simp [trace_mul_cycle]
+
+/-- The trace of an endomorphism is invariant under conjugation by an element of `GL(M)` -/
+@[simp]
+theorem trace_inv_mul_mul' (g : M →ₗ[R] M) (f : (M →ₗ[R] M)ˣ) :
+    trace R M (f⁻¹ * (g * f)) = trace R M g := by
+  simp [← mul_assoc]
 
 @[simp]
 lemma trace_lie {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] (f g : Module.End R M) :
     trace R M ⁅f, g⁆ = 0 := by
-  rw [Ring.lie_def, map_sub, trace_mul_comm]
-  exact sub_self _
+  simp [Ring.lie_def, trace_mul_comm]
 
 end
 
