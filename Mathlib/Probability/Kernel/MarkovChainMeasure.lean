@@ -20,7 +20,7 @@ X (n + 1) | X 0, …, X n ∼ P (X n)
 ## Main definitions
 
 * `ProbabilityTheory.Kernel.markovChainMeasure`: the distribution of the trajectories `ℕ → E` of a
-Markov chain with state space `E`, transition kernel `P` and starting distribution `μ`.
+  Markov chain with state space `E`, transition kernel `P` and starting distribution `μ`.
 
 ## Main results
 
