@@ -13,6 +13,8 @@ public import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 
+import Mathlib.Analysis.Analytic.Uniqueness
+import Mathlib.Analysis.Calculus.DSlope
 import Mathlib.Analysis.Real.Cardinality
 
 /-!
@@ -100,7 +102,7 @@ differentiability at all but countably many points of the set mentioned below.
   in a disc in terms of circle integrals of `f z / (z - w) ^ (n + 1)` around the boundary circle,
   together with the specialization to the centre of the disc.
 
-## Implementation details
+## Implementation notes
 
 The proof of the Cauchy integral formula in this file is based on a very general version of the
 divergence theorem, see `MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable`

@@ -5,10 +5,11 @@ Authors: Patrick Massot
 -/
 module
 
-public import Mathlib.Topology.Algebra.UniformField
 public import Mathlib.Topology.Algebra.ValuativeRel.Completion
-public import Mathlib.Topology.Algebra.ValuativeRel.ValuativeTopology
-public import Mathlib.Topology.Algebra.WithZeroTopology
+
+import Mathlib.Topology.Algebra.UniformField
+import Mathlib.Topology.Algebra.ValuativeRel.ValuativeTopology
+import Mathlib.Topology.Algebra.WithZeroTopology
 
 /-!
 # Valued fields and their completions
@@ -31,7 +32,6 @@ Then we extend the valuation given on `K` to a valuation on `hat K`.
 -/
 
 @[expose] public section
-
 
 open Filter Set
 

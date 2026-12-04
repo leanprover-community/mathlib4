@@ -7,10 +7,14 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.GroupWithZero.Associated
+public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Order.SuccPred.ENat
 
 import Mathlib.Algebra.Ring.Divisibility.Basic
 import Mathlib.Algebra.Ring.Int.Defs
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Multiplicity of a divisor
@@ -368,6 +372,17 @@ theorem FiniteMultiplicity.exists_eq_pow_mul_and_not_dvd (hfin : FiniteMultiplic
   rw [hk, ← mul_assoc, ← _root_.pow_succ] at hc
   have h₁ : a ^ (multiplicity a b + 1) ∣ b := ⟨k, hc⟩
   exact (hfin.multiplicity_eq_iff.1 (by simp)).2 h₁
+
+variable (a) in
+theorem pow_inf'_multiplicity_dvd {ι : Type*} {s : Finset ι} (hsNe : s.Nonempty)
+    (f : ι → α) {i : ι} (hi : i ∈ s) : a ^ (s.inf' hsNe fun j ↦ multiplicity a (f j)) ∣ f i :=
+  pow_dvd_of_le_multiplicity (Finset.inf'_le _ hi)
+
+theorem exists_not_pow_inf'_multiplicity_succ_dvd {ι : Type*} {s : Finset ι}
+    (hsNe : s.Nonempty) {f : ι → α} (hf : ∀ i ∈ s, FiniteMultiplicity a (f i)) :
+    ∃ j ∈ s, ¬a ^ ((s.inf' hsNe fun i ↦ multiplicity a (f i)) + 1) ∣ f j := by
+  obtain ⟨j, hjs, hj⟩ := Finset.exists_mem_eq_inf' hsNe fun i ↦ multiplicity a (f i)
+  exact ⟨j, hjs, hj ▸ (hf j hjs).not_pow_dvd_of_multiplicity_lt (lt_add_one _)⟩
 
 theorem emultiplicity_le_emultiplicity_iff {c d : β} :
     emultiplicity a b ≤ emultiplicity c d ↔ ∀ n : ℕ, a ^ n ∣ b → c ^ n ∣ d := by classical
@@ -812,6 +827,15 @@ theorem emultiplicity_pow_self_of_prime {p : α} (hp : Prime p) (n : ℕ) :
 theorem multiplicity_pow_self_of_prime {p : α} (hp : Prime p) (n : ℕ) :
     multiplicity p (p ^ n) = n :=
   multiplicity_pow_self hp.ne_zero hp.not_isUnit n
+
+lemma multiplicity_map_eq_mul [Monoid β] {a : α} {b c : β}
+    (ha : Prime a) (hbc : FiniteMultiplicity b c)
+    (f : β →* α) (hf : ∀ x, a ∣ f x → b ∣ x) :
+    multiplicity a (f c) = multiplicity a (f b) * multiplicity b c := by
+  obtain ⟨x, hbc, hx⟩ := hbc.exists_eq_pow_mul_and_not_dvd
+  conv_lhs => rw [hbc]
+  simp [multiplicity, emultiplicity_mul ha, emultiplicity_pow ha,
+    emultiplicity_eq_zero.mpr (mt (hf x) hx), mul_comm]
 
 end CancelCommMonoidWithZero
 
