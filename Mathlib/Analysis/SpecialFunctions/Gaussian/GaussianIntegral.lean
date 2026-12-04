@@ -109,7 +109,7 @@ theorem integrable_rpow_mul_exp_neg_mul_sq {b : ℝ} (hb : 0 < b) {s : ℝ} (hs 
     filter_upwards [ae_restrict_mem this] with x hx
     have h'x : 0 ≤ x := le_of_lt hx
     rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (exp_pos _).le]
-    apply mul_le_mul_of_nonneg_right _ (exp_pos _).le
+    gcongr
     simpa [abs_of_nonneg h'x] using abs_rpow_le_abs_rpow (-x) s
 
 theorem integrable_exp_neg_mul_sq {b : ℝ} (hb : 0 < b) :

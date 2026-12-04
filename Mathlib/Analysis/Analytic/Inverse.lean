@@ -586,7 +586,7 @@ lemma HasFPowerSeriesAt.tendsto_partialSum_prod_of_comp
             ‖compAlongComposition q p c‖ * ∏ _j : Fin n, ‖y‖ := by
           apply ContinuousMultilinearMap.le_opNorm
         _ ≤ ‖compAlongComposition q p c‖ * (r1 : ℝ) ^ n := by
-          apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
+          gcongr
           rw [Finset.prod_const, Finset.card_fin]
           gcongr
           rw [Metric.mem_eball, edist_zero_right] at hy

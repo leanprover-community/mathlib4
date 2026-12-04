@@ -186,7 +186,7 @@ lemma multipliable_one_add_of_summable [CompleteSpace R]
       show ε / 2 = r₁ * (ε / (2 * r₁)) by field]
     apply (norm_mul_le _ _).trans_lt
     refine lt_of_le_of_lt (b := r₁ * ‖∏ x ∈ b \ s, (1 + f x) - 1‖) ?_ ?_
-    · refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
+    · gcongr
       exact (Finset.norm_prod_le _ _).trans (hs₁ _ subset_union_left)
     · refine mul_lt_mul_of_pos_left (hs₂ _ ?_) hr₁
       simp [s, sdiff_union_distrib, disjoint_iff_inter_eq_empty]
