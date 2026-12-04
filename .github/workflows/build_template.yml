@@ -33,6 +33,13 @@ on:
         type: boolean
         required: false
         default: false
+      shared_cache_scope:
+        # Let a `forks` upload go to the shared scope of its repo when the build is
+        # eligible (see the `upload_cache` job). Set by callers whose cache writer
+        # credentials cover that scope.
+        type: boolean
+        required: false
+        default: false
 
 env:
   # Disable Lake's automatic fetching of cloud builds.
@@ -874,6 +881,35 @@ jobs:
       - name: wait for the artifact download
         wait: download_staging
 
+      # A `forks` upload goes to the per-commit scope that the dispatch set, or to
+      # the shared scope of the repo, which every later commit of the repo reads.
+      # This step selects the shared scope when the two files below are the same
+      # in the built commit and in this trusted checkout:
+      # * `lakefile.lean`: Lake then ran no code of the built commit outside the
+      #   module sandbox of the build job.
+      # * `Cache/unkeyed-inputs.json`: the module sandbox then let `lean` read the
+      #   Lean sources and the files in the trusted list only.
+      # In every other case, also when a file cannot be fetched, the upload keeps
+      # the per-commit scope.
+      - name: select the upload scope
+        if: ${{ inputs.shared_cache_scope && env.MATHLIB_CACHE_PRIMARY == 'forks' }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          BUILT_REF: ${{ inputs.pr_branch_ref }}
+        run: |
+          same_as_trusted() {
+            gh api -X GET "repos/$REPO/contents/$1" -f ref="$BUILT_REF" \
+              -H "Accept: application/vnd.github.raw" | cmp -s - "$1"
+          }
+          if same_as_trusted lakefile.lean && same_as_trusted Cache/unkeyed-inputs.json; then
+            echo "MATHLIB_CACHE_REPO_SCOPE=shared" >> "$GITHUB_ENV"
+            echo "upload scope: shared"
+          else
+            echo "upload scope: $MATHLIB_CACHE_REPO_SCOPE"
+          fi
+
       # Upload the staged set to R2. `master` writes the public cache bucket,
       # flat. `forks` writes the developer cache bucket in the container's
       # layout, which the cache resolver serves. The mint action returns
@@ -904,7 +940,8 @@ jobs:
           # The developer cache bucket, `https://<endpoint>/<bucket>`. The container
           # write puts `{base}/mathlib4-forks/f/{repo}/{sha}/{hash}.ltar` under it,
           # with the completeness marker `{base}/mathlib4-forks/m/{repo}/{sha}`, for
-          # the per-commit scope the dispatch sets.
+          # the per-commit scope the dispatch sets. For the shared scope, the write
+          # puts `{base}/mathlib4-forks/f/{repo}/shared/{hash}.ltar` and no marker.
           DEVELOPER_PUT_BASE_URL: ${{ secrets.MATHLIB_CACHE_R2_DEVELOPER_PUT_BASE_URL }}
         run: |
           # $MATHLIB_CACHE_PRIMARY is the container the dispatch selected.
