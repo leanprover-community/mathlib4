@@ -142,12 +142,4 @@ lemma isIdempotentElem_star_mul_self_iff_isIdempotentElem_self_mul_star
     IsIdempotentElem (star x * x) ↔ IsIdempotentElem (x * star x) :=
   isPartialIsometry_tfae.out 7 8
 
----
-
--- open ContinuousLinearMap in
--- example
---     {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
---     {T : E →L[𝕜] E} : IsPartialIsometry T ↔ ∀ x ∈ T.kerᗮ, ‖T x‖ = ‖x‖ := by
---   sorry
-
 end IsPartialIsometry
