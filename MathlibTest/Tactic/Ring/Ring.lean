@@ -363,4 +363,17 @@ example {R : Type} [CommRing R] (u : ℤˣ) (x t1 t0 : R) :
     2 * -x * (-(((u * 1 : ℤˣ) : ℤ) : R) * t1) - ((u : ℤ) : R) * t0 =
       (((u * 1 : ℤˣ) : ℤ) : R) * (2 * x * t1 - t0) := by ring_nf
 
+-- The two occurrences of the same atom have different syntax.
+example {R : Type} [CommSemiring R] (x : R) :
+    x ^ (big + (let k := big; k)) = x ^ (2 * big) := by ring
+example {R : Type} [CommSemiring R] (x : R) :
+    x ^ (big + (let k := big; k)) = x ^ (2 * big) := by ring_nf
+
+-- Cleanup also visits casts inside user atoms. Their arguments can be variables.
+local notation "rawN" => @Nat.rawCast ℕ
+  (@AddCommMonoidWithOne.toAddMonoidWithOne ℕ
+    (@NonAssocSemiring.toAddCommMonoidWithOne ℕ
+      (@Semiring.toNonAssocSemiring ℕ (@CommSemiring.toSemiring ℕ Nat.instCommSemiring))))
+example (n : ℕ) (f : ℕ → ℕ) : f (rawN n) + 0 = f (rawN n) := by ring_nf
+
 end ClosedNatTerms

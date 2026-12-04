@@ -1126,7 +1126,8 @@ def evalAtom (e : Q($α)) : AtomM (Result (ExSum bt sα) e) := do
   pure ⟨_, vc, match r.proof? with
   | none =>
     have : $e =Q $e' := ⟨⟩
-    q(atom_pf $e $pf_one $pb)
+    if e == a' then q(atom_pf $e $pf_one $pb) else
+      q(atom_pf' (show $e = $a' from rfl) $pf_one $pb)
   | some (p : Q($e = $a')) =>
     q(atom_pf' $p $pf_one $pb)⟩
 

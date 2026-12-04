@@ -127,7 +127,8 @@ def rawCastNat2Simproc : Simp.Simproc := fun e => do
   let e' := e.consumeMData
   if e'.isAppOfArity ``Nat.rawCast 3 && e'.getArg! 1 == sNatAMWOInst then
     have n : Q(ℕ) := e'.getArg! 2
-    if n.natLit! ≥ 2 then
+    let some k := n.rawNatLit? | return .continue
+    if k ≥ 2 then
       let h ← synthInstanceQ q(Nat.AtLeastTwo $n)
       let rhs : Q(ℕ) := q(@OfNat.ofNat ℕ $n (@instOfNatAtLeastTwo ℕ $n
         (@AddMonoidWithOne.toNatCast ℕ (@AddCommMonoidWithOne.toAddMonoidWithOne ℕ
