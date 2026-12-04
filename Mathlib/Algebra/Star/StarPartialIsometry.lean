@@ -50,10 +50,24 @@ variable (R) in
 @[simp] protected lemma one [MulOneClass R] [StarMul R] : IsStarPartialIsometry (1 : R) :=
   (IsStarProjection.one R).isStarPartialIsometry
 
-protected lemma map {S : Type*} [Mul R] [Star R] [Mul S] [Star S]
+section
+
+variable {S : Type*} [Mul R] [Star R] [Mul S] [Star S]
     {F : Type*} [FunLike F R S] [StarHomClass F R S] [MulHomClass F R S]
-    (hx : IsStarPartialIsometry x) (f : F) : IsStarPartialIsometry (f x) := by
+
+protected lemma map (hx : IsStarPartialIsometry x) (f : F) :
+    IsStarPartialIsometry (f x) := by
   simp [isStarPartialIsometry_iff, ← map_star, ← map_mul, hx.mul_star_mul_self]
+
+lemma of_map (f : F) (hf : Function.Injective f) (hx : IsStarPartialIsometry (f x)) :
+    IsStarPartialIsometry x :=
+  hf <| by simpa [map_mul, map_star] using hx.mul_star_mul_self
+
+lemma _root_.Function.Injective.isStarPartialIsometry_iff (f : F) (hf : Function.Injective f) :
+    IsStarPartialIsometry (f x) ↔ IsStarPartialIsometry x :=
+  ⟨fun h ↦ h.of_map f hf, fun h ↦ h.map f⟩
+
+end
 
 @[simp] lemma _root_.isStarPartialIsometry_neg_iff [NonUnitalNonAssocRing R] [StarAddMonoid R] :
     IsStarPartialIsometry (-x) ↔ IsStarPartialIsometry x := by
