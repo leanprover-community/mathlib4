@@ -592,7 +592,6 @@ Future: this could be generalised to functions into additive torsors over abelia
 noncomputable def mvfderiv (g : M → F) :
     Π x : M, TangentSpace% x →L[𝕜] F :=
   fun x ↦ (NormedSpace.fromTangentSpace <| g x).toContinuousLinearMap ∘L (mfderiv% g x)
-@[deprecated (since := "2026-05-17")] alias extDerivFun := mvfderiv
 
 namespace Manifold
 open scoped Bundle Manifold ContDiff
@@ -655,7 +654,6 @@ lemma mvfderivWithin_zero {s : Set M} : d[s] (0 : M → F) x = 0 :=
 
 @[simp]
 lemma mvfderiv_zero {x : M} : d% (0 : M → F) x = 0 :=  mvfderiv_const 0
-@[deprecated (since := "2026-05-17")] alias extDerivFun_zero := mvfderiv_zero
 
 @[simp, to_fun mvfderivWithin_fun_add]
 lemma mvfderivWithin_add {g g' : M → F} {x : M}
@@ -669,7 +667,6 @@ lemma mvfderiv_add {g g' : M → F} {x : M} (hg : MDiffAt g x) (hg' : MDiffAt g'
     d% (g + g') x = d% g x + d% g' x := by
   simp [mvfderiv, mfderiv_add hg hg']
   rfl
-@[deprecated (since := "2026-05-17")] alias extDerivFun_add := mvfderiv_add
 
 @[simp, to_fun mvfderivWithin_fun_sub]
 lemma mvfderivWithin_sub {g g' : M → F} {x : M}

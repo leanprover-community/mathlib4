@@ -536,9 +536,6 @@ theorem uniformContinuous_iff_le_comap {α β} {uα : UniformSpace α} {uβ : Un
     {f : α → β} : UniformContinuous f ↔ uα ≤ uβ.comap f :=
   Filter.map_le_iff_le_comap
 
-@[deprecated (since := "2026-05-23")]
-alias uniformContinuous_iff := uniformContinuous_iff_le_comap
-
 theorem le_iff_uniformContinuous_id {u v : UniformSpace α} :
     u ≤ v ↔ @UniformContinuous _ _ u v id := by
   rw [uniformContinuous_iff_le_comap, UniformSpace.comap_id, id]
@@ -694,7 +691,7 @@ instance ULift.uniformSpace [UniformSpace α] : UniformSpace (ULift α) :=
 instance OrderDual.instUniformSpace [UniformSpace α] : UniformSpace (αᵒᵈ) :=
   ‹UniformSpace α›
 
-section UniformContinuousInfi
+section UniformContinuousIInf
 
 -- TODO: add an `iff` lemma?
 theorem UniformContinuous.inf_rng {f : α → β} {u₁ : UniformSpace α} {u₂ u₃ : UniformSpace β}
@@ -733,7 +730,7 @@ theorem uniformContinuous_iInf_rng {f : α → β} {u₁ : UniformSpace α} {u�
   delta UniformContinuous
   rw [iInf_uniformity, tendsto_iInf]
 
-end UniformContinuousInfi
+end UniformContinuousIInf
 
 /-- A uniform space with the discrete uniformity has the discrete topology. -/
 theorem discreteTopology_of_discrete_uniformity [hα : UniformSpace α]
