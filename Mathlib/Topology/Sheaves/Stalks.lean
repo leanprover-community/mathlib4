@@ -458,7 +458,7 @@ theorem germ_eq_finite (F : X.Presheaf C) {α : Type v} [Finite α] (U : α → 
     ∀ a b, F.map (iW a).op (sf a) = F.map (iW b).op (sf b) := by
   obtain ⟨k, ff, hk⟩ := (colimit.isColimit ((OpenNhds.inclusion x).op ⋙ F)).eq_pairwise_of_finite
     (fun a => op ⟨(U a), (mU a)⟩) sf h
-  exact ⟨(unop k).1, (unop k).2, fun a => (ff a).unop, hk⟩
+  exact ⟨(unop k).val, (unop k).property, fun a => (ff a).unop, hk⟩
 
 set_option backward.isDefEq.respectTransparency.types false in
 theorem stalkFunctor_map_injective_of_app_injective {F G : Presheaf C X} {f : F ⟶ G}

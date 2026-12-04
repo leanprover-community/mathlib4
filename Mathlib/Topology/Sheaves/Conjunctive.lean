@@ -6,11 +6,8 @@ Authors: Koen Bresters
 
 module
 
-public import Mathlib.Logic.Function.Defs
-public import Mathlib.Data.Set.Finite.Basic
-public import Mathlib.Topology.Sheaves.AddCommGrpCat
-public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.Compactness.Paracompact
+public import Mathlib.Topology.Sheaves.AddCommGrpCat
 public import Mathlib.Topology.Sheaves.Sheafify
 
 import Mathlib.Topology.ShrinkingLemma

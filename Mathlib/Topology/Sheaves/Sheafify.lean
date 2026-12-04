@@ -88,8 +88,8 @@ sending each section to its germs.
 -/
 @[deprecated "Use `toSheafify` instead, which is derived from the general site-theoretic
 definition." (since := "2026-12-03")]
-def toSheafify' : F ⟶ F.sheafify'.1 where
-  app U := ↾fun f ↦ ⟨fun x => F.germ _ x x.2 f, PrelocalPredicate.sheafifyOf
+def toSheafify' : F ⟶ F.sheafify'.obj where
+  app U := ↾fun f ↦ ⟨fun x => F.germ _ x x.property f, PrelocalPredicate.sheafifyOf
     ⟨f, fun x => rfl⟩⟩
   naturality U U' f := by
     ext x
