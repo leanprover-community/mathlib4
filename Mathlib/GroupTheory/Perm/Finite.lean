@@ -153,17 +153,6 @@ nonrec theorem Disjoint.orderOf {σ τ : Perm α} (hστ : Perm.Disjoint σ τ) 
       (orderOf_dvd_of_pow_eq_one ((h (orderOf (σ * τ))).mp (pow_orderOf_eq_one (σ * τ))).1)
       (orderOf_dvd_of_pow_eq_one ((h (orderOf (σ * τ))).mp (pow_orderOf_eq_one (σ * τ))).2))
 
-theorem Disjoint.extendDomain {p : β → Prop} [DecidablePred p] (f : α ≃ Subtype p)
-    {σ τ : Perm α} (h : σ.Disjoint τ) : (σ.extendDomain f).Disjoint (τ.extendDomain f) := by
-  refine disjoint_def.mpr fun b => ?_
-  by_cases pb : p b
-  · refine (h.apply_eq_or_apply_eq (f.symm ⟨b, pb⟩)).imp ?_ ?_
-    all_goals
-      intro h
-      rw [extendDomain_apply_subtype _ _ pb, h, apply_symm_apply, Subtype.coe_mk]
-  · left
-    rw [extendDomain_apply_not_subtype _ _ pb]
-
 theorem Disjoint.isConj_mul [Finite α] {σ τ π ρ : Perm α} (hc1 : IsConj σ π)
     (hc2 : IsConj τ ρ) (hd1 : σ.Disjoint τ) (hd2 : π.Disjoint ρ) : IsConj (σ * τ) (π * ρ) := by
   classical
