@@ -17,9 +17,9 @@ set_option doc.verso.suggestions false
 
 `Mathlib.Topology.Algebra.Projectivization` gives `ℙ K V` the quotient topology. This file shows:
 
-* `Projectivization.compactSpace`: `ℙ 𝕜 V` is compact when `V` is a finite-dimensional normed
-  space over a locally compact nontrivially normed field `𝕜`, being the continuous image of a
-  compact annulus.
+* `Projectivization.compactSpace`: `ℙ 𝕜 V` is compact when `V` is a finite-dimensional Hausdorff
+  topological vector space over a locally compact nontrivially normed field `𝕜`, being the
+  continuous image of a compact annulus in `𝕜ⁿ ≃L[𝕜] V`.
 * `Projectivization.mk_eq_mk_iff_forall_dual`, `Projectivization.t2Space`: `ℙ K V` is Hausdorff
   when continuous linear forms separate points of `V`, because `[u] = [v]` iff
   `f u * g v = f v * g u` for all continuous linear forms `f, g`, a closed condition.
@@ -35,25 +35,28 @@ namespace Projectivization
 
 section Compact
 
-variable {𝕜 V : Type*} [NontriviallyNormedField 𝕜] [LocallyCompactSpace 𝕜] [NormedAddCommGroup V]
-  [NormedSpace 𝕜 V] [FiniteDimensional 𝕜 V]
+variable {𝕜 V : Type*} [NontriviallyNormedField 𝕜] [LocallyCompactSpace 𝕜] [AddCommGroup V]
+  [Module 𝕜 V] [TopologicalSpace V] [IsTopologicalAddGroup V] [ContinuousSMul 𝕜 V] [T2Space V]
+  [FiniteDimensional 𝕜 V]
 
-/-- Projective space of a finite-dimensional normed space over a locally compact field is
-compact. -/
+/-- Projective space of a finite-dimensional Hausdorff topological vector space over a locally
+compact field is compact. -/
 instance compactSpace : CompactSpace (ℙ 𝕜 V) := by
-  have := FiniteDimensional.proper 𝕜 V
+  have := ProperSpace.of_locallyCompactSpace 𝕜 (E := 𝕜)
+  let W := Fin (Module.finrank 𝕜 V) → 𝕜
+  let e : W ≃L[𝕜] V := (LinearEquiv.ofFinrankEq W V (by simp [W])).toContinuousLinearEquiv
   obtain ⟨c, hc⟩ := NormedField.exists_one_lt_norm 𝕜
-  let S : Set V := Metric.closedBall 0 1 ∩ {x | ‖c‖⁻¹ ≤ ‖x‖}
+  let S : Set W := Metric.closedBall 0 1 ∩ {x | ‖c‖⁻¹ ≤ ‖x‖}
   have : CompactSpace S := isCompact_iff_compactSpace.1 <|
     (isCompact_closedBall 0 1).inter_right (isClosed_le (by fun_prop) (by fun_prop))
-  have h0 (v : S) : v.val ≠ 0 :=
-    norm_pos_iff.1 <| (inv_pos.2 <| one_pos.trans hc).trans_le v.property.2
-  refine Function.Surjective.compactSpace (f := fun v : S ↦ mk 𝕜 v.val (h0 v)) (by fun_prop)
+  have h0 (w : S) : e w ≠ 0 := e.map_ne_zero_iff.2 <|
+    norm_pos_iff.1 <| (inv_pos.2 <| one_pos.trans hc).trans_le w.property.2
+  refine Function.Surjective.compactSpace (f := fun w : S ↦ mk 𝕜 (e w) (h0 w)) (by fun_prop)
     fun p ↦ ?_
   induction p using ind with | h v hv
-  obtain ⟨d, -, h1, h2, -⟩ := rescale_to_shell hc one_pos hv
-  exact ⟨⟨d • v, mem_closedBall_zero_iff.2 h1.le, by simpa using h2⟩,
-    (mk_eq_mk_iff' 𝕜 _ _ _ hv).2 ⟨d, rfl⟩⟩
+  obtain ⟨d, -, h1, h2, -⟩ := rescale_to_shell hc one_pos (e.symm.map_ne_zero_iff.2 hv)
+  exact ⟨⟨d • e.symm v, mem_closedBall_zero_iff.2 h1.le, by simpa using h2⟩,
+    (mk_eq_mk_iff' 𝕜 _ _ _ hv).2 ⟨d, by simp⟩⟩
 
 end Compact
 
@@ -75,7 +78,7 @@ theorem mk_eq_mk_iff_forall_dual {u v : V} (hu : u ≠ 0) (hv : v ≠ 0) :
   linear_combination -h f g
 
 /-- Projective space is Hausdorff when continuous linear forms separate points. -/
-instance t2Space [IsTopologicalRing K] [T2Space K] [ContinuousConstSMul K V] : T2Space (ℙ K V) := by
+instance t2Space [ContinuousMul K] [T2Space K] [ContinuousConstSMul K V] : T2Space (ℙ K V) := by
   rw [t2Space_iff_of_isOpenQuotientMap isOpenQuotientMap_mk']
   simp_rw [mk'_eq_mk, mk_eq_mk_iff_forall_dual, ofPred_forall]
   exact isClosed_iInter fun f ↦ isClosed_iInter fun g ↦ isClosed_eq (by fun_prop) (by fun_prop)
