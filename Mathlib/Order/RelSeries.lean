@@ -12,6 +12,7 @@ public import Mathlib.Basic.Rel
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.Logic.Function.Const
 
 import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Data.List.Sort
@@ -125,11 +126,11 @@ def fromListIsChain (x : List α) (x_ne_nil : x ≠ []) (hx : x.IsChain (· ~[r]
 corresponds to each other. -/
 protected def Equiv : RelSeries r ≃ {x : List α | x ≠ [] ∧ x.IsChain (· ~[r] ·)} where
   toFun x := ⟨_, x.toList_ne_nil, x.isChain_toList⟩
-  invFun x := fromListIsChain _ x.2.1 x.2.2
+  invFun x := fromListIsChain _ x.property.1 x.property.2
   left_inv x := ext (by simp [toList]) <| by ext; dsimp; apply List.get_ofFn
   right_inv x := by
     refine Subtype.ext (List.ext_get ?_ fun n hn1 _ => by dsimp; apply List.get_ofFn)
-    have := Nat.succ_pred_eq_of_pos <| List.length_pos_iff.mpr x.2.1
+    have := Nat.succ_pred_eq_of_pos <| List.length_pos_iff.mpr x.property.1
     simp_all [toList]
 
 lemma toList_injective : Function.Injective (RelSeries.toList (r := r)) :=
@@ -193,33 +194,82 @@ instance membership : Membership α (RelSeries r) :=
 
 theorem mem_def : x ∈ s ↔ x ∈ Set.range s := Iff.rfl
 
+@[simp] theorem mem_mk {n f step} : x ∈ RelSeries.mk (r := r) n f step ↔ x ∈ Set.range f := by
+  simp [mem_def]
+
+-- To simplified `x ∈ Set.range s` (which is simplified to `∃ y, s y = x` firstly) into `x ∈ s`.
+@[simp] theorem exists_apply_eq_iff : (∃ y, s y = x) ↔ x ∈ s := by simp [mem_def]
+
 @[simp] theorem mem_toList : x ∈ s.toList ↔ x ∈ s := by
   rw [RelSeries.toList, List.mem_ofFn', RelSeries.mem_def]
 
-theorem subsingleton_of_length_eq_zero (hs : s.length = 0) : {x | x ∈ s}.Subsingleton := by
+/-- Every relation series gives a finite set. -/
+noncomputable def toFinset (s : RelSeries r) : Finset α :=
+  letI := Classical.decEq α; Finset.univ.image s
+
+theorem toFinset_def (s : RelSeries r) [DecidableEq α] : s.toFinset = Finset.univ.image s := by
+  grind [toFinset]
+
+@[simp] theorem mem_toFinset_iff_mem : x ∈ s.toFinset ↔ x ∈ s := by classical simp [toFinset_def]
+
+@[simp] theorem ofPred_mem_eq_setRange : {l | l ∈ s} = Set.range s := by ext; simp
+
+@[simp] theorem coe_toFinset_eq_setRange : (s.toFinset : Set α) = Set.range s := by ext; simp
+
+theorem finite_setRange (p : RelSeries r) : (Set.range p).Finite :=
+  coe_toFinset_eq_setRange ▸ p.toFinset.finite_toSet
+
+@[simp] theorem apply_mem {i} : s i ∈ s := Set.mem_range_self _
+
+@[simp] theorem toFinset_toList [DecidableEq α] : s.toList.toFinset = s.toFinset := by ext; simp
+
+@[simp] theorem card_toFinset_eq_length_iff :
+    s.toFinset.card = s.length + 1 ↔ Function.Injective s := by
+  classical
+  simp [s.toFinset_def, Finset.card_fin (s.length + 1) ▸ Finset.univ.card_image_iff (f := s)]
+
+theorem subsingleton_of_length_eq_zero (hs : s.length = 0) : (Set.range s).Subsingleton := by
   rintro - ⟨i, rfl⟩ - ⟨j, rfl⟩
   congr!
   exact finCongr (by rw [hs, zero_add]) |>.injective <| Subsingleton.elim (α := Fin 1) _ _
 
-theorem length_ne_zero_of_nontrivial (h : {x | x ∈ s}.Nontrivial) : s.length ≠ 0 :=
+theorem length_ne_zero_of_nontrivial (h : (Set.range s).Nontrivial) : s.length ≠ 0 :=
   fun hs ↦ h.not_subsingleton <| subsingleton_of_length_eq_zero hs
 
-theorem length_pos_of_nontrivial (h : {x | x ∈ s}.Nontrivial) : 0 < s.length :=
+theorem length_ne_zero_of_nontrivial_toFinset (h : s.toFinset.Nontrivial) : s.length ≠ 0 :=
+  length_ne_zero_of_nontrivial <| by simpa [← coe_toFinset_eq_setRange] using h
+
+theorem length_pos_of_nontrivial (h : (Set.range s).Nontrivial) : 0 < s.length :=
   Nat.pos_iff_ne_zero.mpr <| length_ne_zero_of_nontrivial h
 
-theorem length_ne_zero [r.IsIrrefl] : s.length ≠ 0 ↔ {x | x ∈ s}.Nontrivial := by
-  refine ⟨fun h ↦ ⟨s 0, by simp [mem_def], s 1, by simp [mem_def],
+theorem length_pos_of_nontrivial_toFinset (h : s.toFinset.Nontrivial) : 0 < s.length :=
+  length_pos_of_nontrivial <| by simpa [← coe_toFinset_eq_setRange] using h
+
+theorem length_ne_zero [r.IsIrrefl] : s.length ≠ 0 ↔ (Set.range s).Nontrivial := by
+  refine ⟨fun h ↦ ⟨s 0, by simp, s 1, by simp,
     fun rid ↦ r.irrefl (s 0) ?_⟩, length_ne_zero_of_nontrivial⟩
   nth_rw 2 [rid]
   convert! s.step ⟨0, by lia⟩
   ext
   simpa [Nat.pos_iff_ne_zero]
 
-theorem length_pos [r.IsIrrefl] : 0 < s.length ↔ {x | x ∈ s}.Nontrivial :=
+theorem length_ne_zero' [r.IsIrrefl] : s.length ≠ 0 ↔ s.toFinset.Nontrivial := by
+  simp [length_ne_zero, ← coe_toFinset_eq_setRange]
+
+@[simp] theorem nontrivial_toFinset_iff [r.IsIrrefl] : s.toFinset.Nontrivial ↔ s.length ≠ 0 :=
+  length_ne_zero'.symm
+
+theorem length_pos [r.IsIrrefl] : 0 < s.length ↔ (Set.range s).Nontrivial :=
   Nat.pos_iff_ne_zero.trans length_ne_zero
 
-lemma length_eq_zero [r.IsIrrefl] : s.length = 0 ↔ {x | x ∈ s}.Subsingleton := by
+theorem length_pos' [r.IsIrrefl] : 0 < s.length ↔ s.toFinset.Nontrivial := by
+  simp [length_pos, ← coe_toFinset_eq_setRange]
+
+lemma length_eq_zero [r.IsIrrefl] : s.length = 0 ↔ (Set.range s).Subsingleton := by
   rw [← not_ne_iff, length_ne_zero, Set.not_nontrivial_iff]
+
+@[simp] theorem isConst_iff [r.IsIrrefl] : Function.IsConst s ↔ s.length = 0 := by
+  simp [length_eq_zero]
 
 /-- Start of a series, i.e. for `a₀ -r→ a₁ -r→ ... -r→ aₙ`, its head is `a₀`.
 
@@ -264,6 +314,18 @@ lemma toList_fromListIsChain (l : List α) (l_ne_nil : l ≠ []) (hl : l.IsChain
     (fromListIsChain l l_ne_nil hl).toList = l :=
   Subtype.ext_iff.mp <| RelSeries.Equiv.right_inv ⟨l, ⟨l_ne_nil, hl⟩⟩
 
+@[simp]
+lemma toFinset_fromListIsChain [DecidableEq α]
+    (l : List α) (l_ne_nil : l ≠ []) (hl : l.IsChain (· ~[r] ·)) :
+    (fromListIsChain l l_ne_nil hl).toFinset = l.toFinset := by
+  simp [← toFinset_toList]
+
+@[simp]
+lemma setRange_fromListIsChain [DecidableEq α]
+    (l : List α) (l_ne_nil : l ≠ []) (hl : l.IsChain (· ~[r] ·)) :
+    Set.range (fromListIsChain l l_ne_nil hl) = l.toFinset := by
+  simp [← coe_toFinset_eq_setRange]
+
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma head_fromListIsChain (l : List α) (l_ne_nil : l ≠ []) (hl : l.IsChain (· ~[r] ·)) :
@@ -275,10 +337,8 @@ lemma getLast_toList (p : RelSeries r) : p.toList.getLast (by simp [toList]) = p
   grind [length_toList, last, Fin.last, toList_getElem]
 
 @[simp]
-lemma nodup_toList_iff_injective_toFun (p : RelSeries r) : p.toList.Nodup ↔ p.toFun.Injective := by
-  rw [List.nodup_iff_injective_get, Function.Injective, Function.Injective,
-    Function.Surjective.forall₂ (f := finCongr p.length_toList) (Equiv.surjective _)]
-  simp [Fin.cast, Fin.val_eq_val]
+lemma nodup_toList_iff_injective_toFun (p : RelSeries r) : p.toList.Nodup ↔ p.toFun.Injective :=
+  List.nodup_ofFn
 
 @[simp]
 lemma injective_toFun_fromListIsChain_iff_nodup
@@ -286,18 +346,6 @@ lemma injective_toFun_fromListIsChain_iff_nodup
     (fromListIsChain x x_ne_nil hx).toFun.Injective ↔ x.Nodup := by
   rw [Iff.comm]
   simpa using (fromListIsChain x x_ne_nil hx).nodup_toList_iff_injective_toFun
-
-lemma coe_toFinset_toList_eq [DecidableEq α] (p : RelSeries r) :
-    p.toList.toFinset = {l | l ∈ p} := by simp
-
-lemma finite_ofPred_mem (p : RelSeries r) : {l | l ∈ p}.Finite := by
-    classical
-    simp [← p.coe_toFinset_toList_eq, -List.coe_toFinset]
-
-lemma toFinset_toList_eq [DecidableEq α] (p : RelSeries r) :
-    p.toList.toFinset = Set.Finite.toFinset (s := {l | l ∈ p}) p.finite_ofPred_mem := by
-  ext
-  simp
 
 end
 
@@ -315,21 +363,21 @@ def append (p q : RelSeries r) (connect : p.last ~[r] q.head) : RelSeries r wher
   step i := by
     obtain hi | rfl | hi :=
       lt_trichotomy i (Fin.castLE (by lia) (Fin.last _ : Fin (p.length + 1)))
-    · convert p.step ⟨i.1, hi⟩ <;> convert! Fin.append_left p q _ <;> rfl
+    · convert p.step ⟨i.val, hi⟩ <;> convert! Fin.append_left p q _ <;> rfl
     · convert connect
       · convert! Fin.append_left p q _
       · convert! Fin.append_right p q _; rfl
     · set x := _; set y := _
       change Fin.append p q x ~[r] Fin.append p q y
       have hx : x = Fin.natAdd _ ⟨i - (p.length + 1), Nat.sub_lt_left_of_lt_add hi <|
-          i.2.trans <| by lia⟩ := by
+          i.isLt.trans <| by lia⟩ := by
         ext; dsimp [x, y]; rw [Nat.add_sub_cancel']; exact hi
       have hy : y = Fin.natAdd _ ⟨i - p.length, Nat.sub_lt_left_of_lt_add (le_of_lt hi)
-          (by exact i.2)⟩ := by
+          (by exact i.isLt)⟩ := by
         ext
         dsimp
         conv_rhs => rw [Nat.add_comm p.length 1, add_assoc,
-          Nat.add_sub_cancel' <| le_of_lt (show p.length < i.1 from hi), add_comm]
+          Nat.add_sub_cancel' <| le_of_lt (show p.length < i.val from hi), add_comm]
         rfl
       rw [hx, Fin.append_right, hy, Fin.append_right]
       convert! q.step ⟨i - (p.length + 1), Nat.sub_lt_left_of_lt_add hi <| by lia⟩
@@ -440,8 +488,8 @@ def reverse (p : RelSeries r) : RelSeries r.inv where
   toFun := p ∘ Fin.rev
   step i := by
     rw [Function.comp_apply, Function.comp_apply, SetRel.mem_inv]
-    have hi : i.1 + 1 ≤ p.length := by lia
-    convert p.step ⟨p.length - (i.1 + 1), Nat.sub_lt_self (by lia) hi⟩
+    have hi : i.val + 1 ≤ p.length := by lia
+    convert p.step ⟨p.length - (i.val + 1), Nat.sub_lt_self (by lia) hi⟩
     · ext; simp
     · ext
       simp only [Fin.val_rev, Fin.val_castSucc, Fin.val_succ]
@@ -545,7 +593,7 @@ lemma mem_snoc {p : RelSeries r} {newLast : α} {rel : p.last ~[r] newLast} {x :
   simp only [snoc, append, mem_def, Set.mem_range]
   constructor
   · rintro ⟨i, rfl⟩
-    exact Fin.lastCases (Or.inr <| Fin.append_right _ _ 0) (fun i => Or.inl ⟨⟨i.1, i.2⟩,
+    exact Fin.lastCases (Or.inr <| Fin.append_right _ _ 0) (fun i => Or.inl ⟨⟨i.val, i.isLt⟩,
       (Fin.append_left _ _ _).symm⟩) i
   · intro h
     rcases h with (⟨i, rfl⟩ | rfl)
@@ -559,7 +607,7 @@ If a series `a₀ -r→ a₁ -r→ ...` has positive length, then `a₁ -r→ ..
 def tail (p : RelSeries r) (len_pos : p.length ≠ 0) : RelSeries r where
   length := p.length - 1
   toFun := Fin.tail p ∘ (Fin.cast <| Nat.succ_pred_eq_of_pos <| Nat.pos_of_ne_zero len_pos)
-  step i := p.step ⟨i.1 + 1, Nat.lt_pred_iff.mp i.2⟩
+  step i := p.step ⟨i.val + 1, Nat.lt_pred_iff.mp i.isLt⟩
 
 @[simp] lemma head_tail (p : RelSeries r) (len_pos : p.length ≠ 0) :
     (p.tail len_pos).head = p 1 := by
@@ -638,8 +686,8 @@ another series -/
 @[simps]
 def eraseLast (p : RelSeries r) : RelSeries r where
   length := p.length - 1
-  toFun i := p ⟨i, lt_of_lt_of_le i.2 (Nat.succ_le_succ (Nat.sub_le _ _))⟩
-  step i := p.step ⟨i, lt_of_lt_of_le i.2 (Nat.sub_le _ _)⟩
+  toFun i := p ⟨i, lt_of_lt_of_le i.isLt (Nat.succ_le_succ (Nat.sub_le _ _))⟩
+  step i := p.step ⟨i, lt_of_lt_of_le i.isLt (Nat.sub_le _ _)⟩
 
 @[simp] lemma head_eraseLast (p : RelSeries r) : p.eraseLast.head = p.head := rfl
 
@@ -766,7 +814,7 @@ def drop (p : RelSeries r) (i : Fin (p.length + 1)) : RelSeries r where
   length := p.length - i
   toFun := fun ⟨j, h⟩ => p.toFun ⟨j+i, by lia⟩
   step := fun ⟨j, h⟩ => by
-    convert! p.step ⟨j + i.1, by lia⟩
+    convert! p.step ⟨j + i.val, by lia⟩
     simp only [Fin.succ_mk]; lia
 
 @[simp]
@@ -899,6 +947,17 @@ lemma nonempty_of_finiteDimensionalOrder [FiniteDimensionalOrder α] : Nonempty 
   obtain ⟨p, _⟩ := (SetRel.finiteDimensional_iff _).mp ‹_›
   exact ⟨p 0⟩
 
+/-- This is not an instance because it causes a significant slowdown in typeclass synthesis
+via `Submodule`s `IsArtinian → IsNoetherian → FiniteDimensionalOrder` instance. -/
+lemma _root_.FiniteDimensionalOrder.wellFoundedLT [FiniteDimensionalOrder α] : WellFoundedLT α :=
+  SetRel.IsWellFounded.of_finiteDimensional {(a, b) : α × α | a < b}
+
+/-- This is not an instance because it causes a significant slowdown in typeclass synthesis
+via `Submodule`s `IsArtinian → IsNoetherian → FiniteDimensionalOrder` instance. -/
+@[to_dual existing]
+lemma _root_.FiniteDimensionalOrder.wellFoundedGT [FiniteDimensionalOrder α] : WellFoundedGT α :=
+  SetRel.IsWellFounded.inv_of_finiteDimensional {(a, b) : α × α | a < b}
+
 variable {α}
 
 lemma longestOf_is_longest [FiniteDimensionalOrder α] (x : LTSeries α) :
@@ -928,14 +987,14 @@ def mk (length : ℕ) (toFun : Fin (length + 1) → α) (strictMono : StrictMono
     LTSeries α where
   length := length
   toFun := toFun
-  step i := strictMono <| lt_add_one i.1
+  step i := strictMono <| lt_add_one i.val
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- An injection from the type of strictly monotone functions with limited length to `LTSeries`. -/
 def injStrictMono (n : ℕ) :
     {f : (l : Fin n) × (Fin (l + 1) → α) // StrictMono f.2} ↪ LTSeries α where
-  toFun f := mk f.1.1 f.1.2 f.2
+  toFun f := mk f.val.1 f.val.2 f.property
   inj' f g e := by
     obtain ⟨⟨lf, f⟩, mf⟩ := f
     obtain ⟨⟨lg, g⟩, mg⟩ := g
@@ -1013,7 +1072,7 @@ theorem exists_relSeries_covBy
       on_goal 2 => rw [eq_comm] at eq
       all_goals
         rw [Fin.snoc_castSucc] at eq
-        obtain rfl : m = 0 := by simpa [t₃] using! (congr_arg Fin.val eq).trans_lt (i j).2
+        obtain rfl : m = 0 := by simpa [t₃] using! (congr_arg Fin.val eq).trans_lt (i j).isLt
         cases (h (.last _)).ne' (h₂.symm.trans h₁)
     · refine funext (Fin.lastCases ?_ fun j ↦ ?_)
       · convert! h₂; simpa using! RelSeries.last_smash ..
