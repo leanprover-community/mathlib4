@@ -75,7 +75,7 @@ export HeytingHomClass (map_himp)
 /-- Turn a bundled morphism with a `HeytingHomClass` instance into a `HeytingHom`. -/
 def HeytingHom.ofClass [HeytingAlgebra α] [HeytingAlgebra β] [FunLike F α β] [HeytingHomClass F α β]
     (f : F) : HeytingHom α β :=
-  { LatticeHom.ofClass f, (f : BotHom α β) with map_himp' := map_himp f }
+  { LatticeHom.ofClass f, BotHom.ofClass f with map_himp' := map_himp f }
 
 /-- `CoheytingHomClass F α β` states that `F` is a type of co-Heyting homomorphisms.
 
@@ -91,7 +91,7 @@ export CoheytingHomClass (map_sdiff)
 /-- Turn a bundled morphism with a `CoheytingHomClass` instance into a `CoheytingHom`. -/
 def CoheytingHom.ofClass [CoheytingAlgebra α] [CoheytingAlgebra β] [FunLike F α β]
     [CoheytingHomClass F α β] (f : F) : CoheytingHom α β :=
-  { LatticeHom.ofClass f, (f : TopHom α β) with map_sdiff' := map_sdiff f }
+  { LatticeHom.ofClass f, TopHom.ofClass f with map_sdiff' := map_sdiff f }
 
 /-- `BiheytingHomClass F α β` states that `F` is a type of bi-Heyting homomorphisms.
 
