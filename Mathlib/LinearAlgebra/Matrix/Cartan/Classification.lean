@@ -32,7 +32,7 @@ We induct on the number of indices and remove one index at a time.
 3. For each listed `K` we go through the possible positions `u` and bonds `(a, b)` (files
    `Classification/TypeA.lean`, …, `Classification/Exceptional.lean`). Each result is either
    again in the list, or it is ruled out by one of two tests:
-   * the *master inequality* (`Matrix.IsFiniteCartan.path_sum_mul_lt_four`, used through
+   * the *master inequality* (`Matrix.IsFiniteCartan.sum_mul_lt_four_of_path`, used through
      `Matrix.IsFiniteCartan.bonds_lt_four` and `Matrix.IsFiniteCartan.path_bonds_lt_four`): the
      bonds leaving a path of simple bonds number fewer than four (this handles too many bonds at
      an index, two branch points, two double bonds, and a branch point together with a double
