@@ -9,6 +9,7 @@ public meta import ImportGraph.Imports.Pretty
 public meta import Lean.Linter.Basic
 public meta import Std.Sync.Mutex
 public import Mathlib.Tactic.Linter.DirectoryDependency
+public import Mathlib.Tactic.Linter.RuntimeLean
 public import Std.Sync.Mutex
 
 /-!
@@ -285,7 +286,8 @@ def headerTestFiles : NameSet := .ofList [
   `MathlibTest.Linter.Header.ImportFormat,
   `MathlibTest.Linter.Header.ImportFormatOff,
   `MathlibTest.Linter.Header.Verso,
-  `MathlibTest.DirectoryDependencyLinter.Test]
+  `MathlibTest.DirectoryDependencyLinter.Test,
+  `MathlibTest.RuntimeLeanLinter]
 
 /-- Check the `Syntax` `imports` for broad imports:
 `Mathlib.Tactic`, any import starting with `Lake`, or `Mathlib.Tactic.{Have,Replace}`.
@@ -416,6 +418,8 @@ def headerLinter (stx : Syntax) : CommandElabM Unit := do
   if errors.size > 0 then
     Linter.logLint linter.directoryDependency (importRefs.back?.elim headerStx (·.stx)) <|
       m!"\n\n".joinSep errors.toList
+  for (stx, msg) in ← runtimeLeanCheck mainModule (importRefs.map fun i ↦ (i.toImport, i.stx)) do
+    Linter.logLint linter.runtimeLean stx msg
   -- Report any errors about the copyright line.
   if mainModule != `Mathlib.Init && mainModule != `Mathlib.Tactic then
     let expectedLicense := linter.style.header.license.get (← getOptions)
