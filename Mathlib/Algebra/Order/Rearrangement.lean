@@ -177,7 +177,7 @@ theorem MonovaryOn.sum_smul_comp_perm_eq_sum_smul_iff (hfg : MonovaryOn f g s)
   refine ⟨not_imp_not.1 fun h ↦ ?_, fun h ↦ (hfg.sum_smul_comp_perm_le_sum_smul hσ).antisymm <| by
     simpa using h.sum_smul_comp_perm_le_sum_smul
       (show {x | σ.symm x ≠ x} ⊆ s by
-        rwa [← Perm.support_def, Perm.support_symm, Perm.support_def])⟩
+      rwa [← Perm.support_def, Perm.support_symm, Perm.support_def])⟩
   rw [MonovaryOn] at h
   push Not at h
   obtain ⟨x, hx, y, hy, hgxy, hfxy⟩ := h

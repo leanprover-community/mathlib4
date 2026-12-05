@@ -6,6 +6,7 @@ Authors: Chris Hughes, Aaron Anderson, Yakov Pechersky
 module
 
 public import Mathlib.Data.Fintype.Sets
+public import Mathlib.GroupTheory.Perm.Support.Basic
 public import Mathlib.GroupTheory.Perm.Support.Disjoint
 
 /-!
@@ -45,7 +46,7 @@ theorem notMem_supportFinset_iff {x : α} : x ∉ f.supportFinset ↔ f x = x :=
 @[deprecated (since := "2026-11-16")] alias notMem_support := notMem_supportFinset_iff
 
 theorem coe_supportFinset_eq_support (f : Perm α) :
-    (f.supportFinset : Set α) = { x | f x ≠ x } := by
+    (f.supportFinset : Set α) = f.support := by
   ext
   simp
 

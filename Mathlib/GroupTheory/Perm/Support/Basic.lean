@@ -35,14 +35,13 @@ namespace Equiv.Perm
 variable {α : Type*}
 
 /-- The `Set` of nonfixed points of a permutation. -/
-@[irreducible] def support (f : Perm α) : Set α := {x | f x ≠ x}
+def support (f : Perm α) : Set α := {x | f x ≠ x}
 
 section Support
 
 variable {f g : Perm α} {s : Set α}
 
-unseal support in @[grind =, simp]
-theorem mem_support_iff {x : α} : x ∈ f.support ↔ f x ≠ x := Set.mem_ofPred
+@[grind =, simp] theorem mem_support_iff {x : α} : x ∈ f.support ↔ f x ≠ x := Set.mem_ofPred
 
 theorem apply_ne_of_mem_support {x} (h : x ∈ f.support) : f x ≠ x := by grind
 theorem mem_support_of_apply_ne {x} (h : f x ≠ x) : x ∈ f.support := by grind
@@ -119,7 +118,7 @@ theorem support_eq_pair_iff_eq_swap {x y} [DecidableEq α] : f.support = {x, y} 
 /-- If `g` and `c` commute, then `g` stabilizes the support of `c`. -/
 theorem mem_support_iff_of_commute {g c : Perm α} (hgc : Commute g c) (x : α) :
     g x ∈ c.support ↔ x ∈ c.support := by
-  simp only [mem_support_iff, ne_eq, Equiv.congr_fun hgc.symm x, g.apply_eq_iff_eq]
+  rw [mem_support_iff, mem_support_iff, ← mul_apply, hgc.symm.eq, mul_apply, g.injective.ne_iff]
 
 theorem support_congr (h : f.support ⊆ g.support) (h' : ∀ x ∈ g.support, f x = g x) : f = g := by
   grind
