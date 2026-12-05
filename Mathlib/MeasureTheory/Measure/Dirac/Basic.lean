@@ -35,17 +35,6 @@ namespace MeasureTheory
 namespace Measure
 
 @[simp]
-theorem map_dirac₀ {f : α → β} (hf : AEMeasurable f (dirac a)) :
-    (dirac a).map f = dirac (f a) := by
-  classical
-  ext s hs
-  simp [map_apply_of_aemeasurable hf hs, dirac_apply₀ _ (hf.nullMeasurable hs), hs, Set.indicator]
-
-@[simp]
-theorem map_dirac' {f : α → β} (hf : Measurable f) (a : α) : (dirac a).map f = dirac (f a) :=
-  map_dirac₀ hf.aemeasurable
-
-@[simp]
 lemma map_const (μ : Measure α) (c : β) : μ.map (fun _ ↦ c) = (μ Set.univ) • dirac c := by
   ext s hs
   simp only [smul_apply, dirac_apply' _ hs, smul_eq_mul]
@@ -177,7 +166,7 @@ theorem ae_dirac_eq' (ha : MeasurableSet {a}) : ae (dirac a) = pure a := by
 
 @[simp]
 theorem ae_dirac_eq [MeasurableSingletonClass α] (a : α) : ae (dirac a) = pure a :=
-  ae_dirac_eq₀ (measurableSet_singleton a)
+  ae_dirac_eq' (measurableSet_singleton a)
 
 theorem ae_eq_dirac₀ {f : α → β} (hf : AEMeasurable f (dirac a)) (hfa : MeasurableSet {f a}) :
     f =ᵐ[dirac a] const α (f a) :=
@@ -193,21 +182,33 @@ theorem ae_eq_dirac [MeasurableSingletonClass α] {a : α} (f : α → δ) :
 lemma nullMeasurableSet_dirac' (ha : MeasurableSet {a}) :
     NullMeasurableSet s (dirac a) := by
   refine ⟨{x : α | a ∈ s}, .const _, ?_⟩
-  simp [Filter.EventuallyEqSet, ae_dirac_eq₀ ha]
+  simp [Filter.EventuallyEqSet, ae_dirac_eq' ha]
 
 lemma nullMeasurableSet_dirac [MeasurableSingletonClass α] :
     NullMeasurableSet s (dirac a) :=
-  nullMeasurableSet_dirac₀ (measurableSet_singleton a)
+  nullMeasurableSet_dirac' (measurableSet_singleton a)
 
 @[fun_prop]
 lemma aemeasurable_dirac' {a : α} (ha : MeasurableSet {a}) {f : α → β} :
     AEMeasurable f (dirac a) :=
-  ⟨fun _ ↦ f a, measurable_const, by simp [Filter.EventuallyEq, ae_dirac_eq₀ ha]⟩
+  ⟨fun _ ↦ f a, measurable_const, by simp [Filter.EventuallyEq, ae_dirac_eq' ha]⟩
 
 @[fun_prop]
 lemma aemeasurable_dirac [MeasurableSingletonClass α] {a : α} {f : α → β} :
     AEMeasurable f (dirac a) :=
-  aemeasurable_dirac₀ (measurableSet_singleton a)
+  aemeasurable_dirac' (measurableSet_singleton a)
+
+@[simp]
+theorem Measure.map_dirac₀ {f : α → β} (hf : AEMeasurable f (dirac a)) :
+    (dirac a).map f = dirac (f a) := by
+  classical
+  ext s hs
+  simp [map_apply_of_aemeasurable hf hs, dirac_apply₀ _ (hf.nullMeasurable hs), hs, Set.indicator]
+
+@[simp]
+theorem Measure.map_dirac' {f : α → β} (hf : Measurable f) (a : α) :
+    (dirac a).map f = dirac (f a) :=
+  map_dirac₀ hf.aemeasurable
 
 @[simp]
 theorem Measure.map_dirac [MeasurableSingletonClass α]
