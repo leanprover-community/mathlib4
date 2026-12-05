@@ -79,6 +79,16 @@ theorem map_center_eq {F} [EquivLike F G H] [MulEquivClass F G H] (f : F) :
     map f (center G) = center H :=
   SetLike.coe_injective (Set.image_center_eq f)
 
+@[to_additive (attr := simp)]
+theorem _root_.MulAut.conj_apply_eq_one_iff_mem_center (g : G) :
+    MulAut.conj g = 1 ↔ g ∈ center G := by
+  simp [MulAut.conj_apply_eq_one_iff g, mem_center_iff]
+
+/-- The kernel of the conjugation homomorphism `MulAut.conj` is the center. -/
+@[to_additive (attr := simp)
+/-- The kernel of the conjugation homomorphism `AddAut.addConj` is the center. -/]
+theorem ker_conj : (MulAut.conj (G := G)).ker = center G := Subgroup.ext (by simp [mem_center_iff])
+
 @[to_additive]
 instance centerCharacteristic : (center G).Characteristic := by
   refine characteristic_iff_comap_le.mpr fun ϕ g hg => ?_
