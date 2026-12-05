@@ -190,7 +190,7 @@ theorem ae_eq_dirac' [MeasurableSingletonClass β] {a : α} {f : α → β} (hf 
 theorem ae_eq_dirac [MeasurableSingletonClass α] {a : α} (f : α → δ) :
     f =ᵐ[dirac a] const α (f a) := by simp [Filter.EventuallyEq]
 
-lemma nullMeasurableSet_dirac₀ (ha : MeasurableSet {a}) :
+lemma nullMeasurableSet_dirac' (ha : MeasurableSet {a}) :
     NullMeasurableSet s (dirac a) := by
   refine ⟨{x : α | a ∈ s}, .const _, ?_⟩
   simp [Filter.EventuallyEqSet, ae_dirac_eq₀ ha]
