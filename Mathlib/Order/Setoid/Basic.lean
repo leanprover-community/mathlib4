@@ -278,6 +278,10 @@ theorem injOn_mk_collapse (s : Set α) : Set.InjOn (Quotient.mk (collapse s)) s�
   simp [Set.InjOn, Quotient.eq]
   grind
 
+theorem isConst_on_mk_collapse (s : Set α) : Function.IsConstOn (Quotient.mk (collapse s)) s := by
+  simp only [Function.IsConstOn, Quotient.eq, collapse_iff]
+  grind
+
 open scoped Classical in
 theorem preimage_image_mk_collapse (s t : Set α) :
     Quotient.mk (collapse s) ⁻¹' (Quotient.mk (collapse s) '' t) =
