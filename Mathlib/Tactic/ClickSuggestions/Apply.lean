@@ -14,7 +14,7 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 /-!
-# Support for `apply` suggestions in `#click_suggestions`
+# Support for `apply` suggestions in `click_suggestions`
 -/
 
 public meta section

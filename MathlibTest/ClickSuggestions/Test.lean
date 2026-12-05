@@ -14,12 +14,10 @@ import Mathlib.SetTheory.ZFC.Basic
 import Mathlib.Algebra.Lie.OfAssociative
 
 /-!
-This file tests some basic features of `#click_suggestions`
+This file tests some basic features of `click_suggestions`
 -/
 
 set_option linter.all false
-
-#click_suggestions
 
 set_option click_suggestions.debug true
 
