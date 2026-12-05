@@ -5,6 +5,7 @@ Authors: Kexing Ying, Rémy Degenne
 -/
 module
 
+public import Mathlib.Dynamics.HittingTime
 public import Mathlib.Probability.Process.StoppedValue
 
 /-!
@@ -60,12 +61,7 @@ theorem stoppedValue_hittingBtwn_mem [ConditionallyCompleteLinearOrder ι] [Well
     [Zero β] [TopologicalSpace β] (𝓕 : Filtration ι mΩ) (P : Measure Ω)
     {u : ι → Ω → β} {s : Set β} {n m : ι} {ω : Ω} (h : ∃ j ∈ Set.Icc n m, u j ω ∈ s) :
     𝓕.stoppedValue u (fun ω ↦ (hittingBtwn (u · ω) s n m : ι)) P ω ∈ s := by
-  simp only [hittingBtwn, Set.mem_Icc, ite_eq_left h, WithTop.coe_inj,
-    Filtration.stoppedValue_of_eq_coe]
-  obtain ⟨j, hj₁, hj₂⟩ := h
-  have : sInf (Set.Icc n m ∩ {i | u i ω ∈ s}) ∈ Set.Icc n m ∩ {i | u i ω ∈ s} :=
-    csInf_mem (Set.nonempty_of_mem ⟨hj₁, hj₂⟩)
-  exact this.2
+  simpa using hittingBtwn_mem h
 
 /-- The hitting time of a discrete process with the starting time indexed by a stopping time
 is a stopping time. -/
