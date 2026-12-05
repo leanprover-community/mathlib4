@@ -8,6 +8,7 @@ module
 public meta import Lean.Elab.Command
 public meta import Lean.Elab.Term
 public meta import Lean.Parser.Extension
+public meta import Lean.PrettyPrinter.Parenthesizer
 -- Import this linter explicitly to ensure that
 -- this file has a valid copyright header and module docstring.
 public import Mathlib.Tactic.Linter.Header  -- shake: keep
@@ -58,13 +59,34 @@ syntax " <= " : chainRelOp
 syntax " >= " : chainRelOp
 syntax " ∈ " : chainRelOp
 
+/-- Parse a syntax category, skipping the antiquotation parser.
+Inside a quotation, `$x` would otherwise be accepted as any category. -/
+def categoryParserNoAntiquot (catName : Name) : Parser where
+  fn := fun c s =>
+    let categories := (parserExtension.getState c.env).categories
+    match getCategory categories catName with
+    | some cat => leadingParserAux catName cat.tables cat.behavior c s
+    | none => s.mkUnexpectedError s!"unknown parser category '{catName}'"
+
+@[combinator_formatter categoryParserNoAntiquot]
+def categoryParserNoAntiquot.formatter (catName : Name) : PrettyPrinter.Formatter :=
+  PrettyPrinter.Formatter.categoryParser.formatter catName
+
+@[combinator_parenthesizer categoryParserNoAntiquot]
+def categoryParserNoAntiquot.parenthesizer (catName : Name) : PrettyPrinter.Parenthesizer :=
+  PrettyPrinter.Parenthesizer.categoryParser.parenthesizer catName 0
+
+/-- A chain operator. Antiquotations are not operators. -/
+def chainRelToken : Parser :=
+  categoryParserNoAntiquot `chainRelOp
+
 /-- `a < b ≤ c`, and longer mixes of chainable relations, expands to a conjunction.
 This parser requires at least two relations. -/
 -- `atomic` fails without consuming tokens when there is no second relation, so that error does not
 -- outrun a successful one-relation parse. Low priority yields to notations of the same span,
 -- such as `a < m > b`.
 syntax:50 (name := chainRel) (priority := low)
-  term:51 atomic(chainRelOp term:51 (chainRelOp term:51)+) : term
+  term:51 atomic(chainRelToken term:51 (chainRelToken term:51)+) : term
 
 namespace Mathlib.Util.ChainRel
 
