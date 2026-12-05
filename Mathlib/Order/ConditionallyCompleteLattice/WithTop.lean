@@ -283,8 +283,8 @@ gives a conditionally complete lattice -/
 gives a conditionally complete lattice -/]
 instance WithTop.conditionallyCompleteLattice {α : Type*}
     [ConditionallyCompleteLattice α] : ConditionallyCompleteLattice (WithTop α) where
-  isLUB_csSup _ hS _ := WithTop.isLUB_sSup' hS
-  isGLB_csInf _ _ hS := WithTop.isGLB_sInf' hS
+  exists_isLUB_of_nonempty_bddAbove _ hS _ := ⟨_, WithTop.isLUB_sSup' hS⟩
+  exists_isGLB_of_nonempty_bddBelow _ _ hS := ⟨_, WithTop.isGLB_sInf' hS⟩
 
 @[to_dual]
 instance [CompleteLattice α] : CompleteLattice (WithTop α) where
@@ -315,7 +315,6 @@ instance [ConditionallyCompleteLinearOrder α] :
   toDecidableLT := inferInstance
   csSup_of_not_bddAbove s h := by simp [h]
   csInf_of_not_bddBelow s := absurd <| OrderBot.bddBelow s
-  csSup_empty := WithBot.sSup_empty
 
 open scoped Classical in
 @[to_dual WithBot.WithTop.completeLattice]
@@ -349,8 +348,6 @@ instance WithBot.WithTop.completeLinearOrder {α : Type*}
   __ := linearOrder.toBiheytingAlgebra
 
 end WithTopBot
-
-@[deprecated (since := "2026-05-04")] alias WithBot.ciSup_empty := WithBot.iSup_empty
 
 @[to_dual]
 theorem WithBot.coe_biSup {ι : Type*} {s : Set ι} (hs : s.Nonempty)
