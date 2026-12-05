@@ -26,7 +26,8 @@ We induct on the number of indices and remove one index at a time.
 
 1. Some index `v` is a *leaf*: it is joined to exactly one other index `u`
    (`Matrix.IsFiniteCartan.exists_ne_and_apply_ne_zero_and`). Removing a leaf does not disconnect
-   the Dynkin diagram (`SimpleGraph.Connected.induce_compl_singleton_of_degree_eq_one`), so by
+   the Dynkin diagram `Matrix.dynkinGraph`
+   (`SimpleGraph.Connected.induce_compl_singleton_of_degree_eq_one`), so by
    induction the rest of the matrix is one of the listed matrices `K`.
 2. Our matrix is then `addLeaf K u a b` after relabelling, where `a = M u v` and `b = M v u`.
 3. For each listed `K` we go through the possible positions `u` and bonds `(a, b)` (files
@@ -64,40 +65,52 @@ namespace Matrix
 
 variable {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
+/-! ### The Dynkin diagram -/
+
+/-- The Dynkin diagram of `M`, forgetting the multiplicities of the bonds: distinct indices `i` and
+`j` are adjacent if `M i j ≠ 0` or `M j i ≠ 0`. -/
+def dynkinGraph (M : Matrix ι ι ℤ) : SimpleGraph ι := .fromRel fun i j ↦ M i j ≠ 0
+
+omit [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] in
+lemma dynkinGraph_submatrix {M : Matrix ι ι ℤ} {f : κ → ι} (hf : Injective f) :
+    (M.submatrix f f).dynkinGraph = M.dynkinGraph.comap f := by
+  ext i j
+  simp [dynkinGraph, hf.ne_iff]
+
+namespace IsGeneralizedCartan
+
+variable {M : Matrix ι ι ℤ} (hM : M.IsGeneralizedCartan)
+include hM
+
+omit [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] in
+lemma dynkinGraph_adj {i j : ι} : M.dynkinGraph.Adj i j ↔ i ≠ j ∧ M i j ≠ 0 := by
+  simp [dynkinGraph, hM.zero_comm j i]
+
+omit [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] in
+/-- A generalized Cartan matrix is indecomposable if and only if its Dynkin diagram is
+connected. -/
+lemma isIndecomposable_iff_connected [Finite ι] [Nonempty ι] :
+    M.IsIndecomposable ↔ M.dynkinGraph.Connected := by
+  rw [isIndecomposable_iff_reflTransGen, SimpleGraph.connected_iff, and_iff_left ‹_›]
+  refine ⟨fun h i j ↦ ?_, fun h i j ↦ ?_⟩
+  · rw [SimpleGraph.reachable_iff_reflTransGen]
+    induction h i j with
+    | refl => rfl
+    | @tail b c _ hbc ih =>
+      by_cases hb : b = c
+      · exact hb ▸ ih
+      · exact ih.tail (hM.dynkinGraph_adj.mpr ⟨hb, hbc⟩)
+  · exact Relation.ReflTransGen.mono (fun _ _ h ↦ (hM.dynkinGraph_adj.mp h).2) _ _
+      ((SimpleGraph.reachable_iff_reflTransGen i j).mp (h i j))
+
+end IsGeneralizedCartan
+
 /-! ### The induction -/
 
 namespace IsFiniteCartan
 
 variable {M : Matrix ι ι ℤ} (hM : M.IsFiniteCartan)
 include hM
-
-omit hM [Fintype ι] [DecidableEq ι] in
-/-- The Dynkin diagram of an indecomposable finite Cartan matrix is connected. -/
-lemma connected_fromRel [Finite ι] (hM' : M.IsIndecomposable) [Nonempty ι] :
-    (SimpleGraph.fromRel fun i j ↦ M i j ≠ 0).Connected := by
-  rw [isIndecomposable_iff_reflTransGen] at hM'
-  refine { preconnected := fun i j ↦ ?_ }
-  rw [SimpleGraph.reachable_iff_reflTransGen]
-  induction hM' i j with
-  | refl => rfl
-  | @tail b c _ hbc ih =>
-    by_cases h : b = c
-    · exact h ▸ ih
-    · exact ih.tail ((SimpleGraph.fromRel_adj _ _ _).mpr ⟨h, .inl hbc⟩)
-
-/-- Removing a node that does not disconnect the Dynkin diagram leaves an indecomposable
-matrix. -/
-lemma isIndecomposable_submatrix {v : ι}
-    (hv : ((SimpleGraph.fromRel fun i j ↦ M i j ≠ 0).induce {v}ᶜ).Connected) :
-    (M.submatrix ((↑) : ({v}ᶜ : Set ι) → ι) (↑)).IsIndecomposable := by
-  rw [isIndecomposable_iff_reflTransGen]
-  intro i j
-  refine Relation.ReflTransGen.mono (fun x y hxy ↦ ?_) _ _
-    ((SimpleGraph.reachable_iff_reflTransGen i j).mp (hv.preconnected i j))
-  simp only [SimpleGraph.induce_adj, SimpleGraph.fromRel_adj] at hxy
-  obtain ⟨-, h | h⟩ := hxy
-  · exact h
-  · simpa [hM.zero_comm] using h
 
 /-- If `v` is a leaf with neighbour `u` and the rest of the matrix is the listed matrix `K`, then
 our matrix is `addLeaf K u a b` after relabelling. -/
@@ -176,13 +189,15 @@ theorem IsFiniteCartan.hasDynkinType (n : ℕ) :
     rw [← hM.zero_comm]
     exact not_not.mp fun h ↦ hwu (hleaf w hwv h)
   classical
-  have hG := connected_fromRel hM'
+  have hG := hM.isIndecomposable_iff_connected.mp hM'
   have hv := hG.induce_compl_singleton_of_degree_eq_one (v := v) <| by
     rw [SimpleGraph.degree_eq_one_iff_existsUnique_adj]
-    refine ⟨u, by simp [SimpleGraph.fromRel_adj, hvu, hvu'], fun w hw ↦ ?_⟩
-    simp only [SimpleGraph.fromRel_adj] at hw
-    exact hleaf w hw.1.symm <| hw.2.elim id fun h ↦ by rwa [Ne, hM.zero_comm]
-  have hX' := hM.isIndecomposable_submatrix hv
+    refine ⟨u, hM.dynkinGraph_adj.mpr ⟨hvu, hvu'⟩, fun w hw ↦ ?_⟩
+    exact hleaf w (hM.dynkinGraph_adj.mp hw).1.symm (hM.dynkinGraph_adj.mp hw).2
+  have := hv.nonempty
+  have hX' := (hM.submatrix Subtype.val_injective).isIndecomposable_iff_connected.mpr <| by
+    rw [dynkinGraph_submatrix Subtype.val_injective]
+    exact hv
   have hL : Fintype.card ({v}ᶜ : Set ι) = n - 1 := by
     rw [Fintype.card_compl_set]
     simp [hn]
