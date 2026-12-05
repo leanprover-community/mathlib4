@@ -65,19 +65,20 @@ section
 
 variable {R M : Type*} [Preorder R] [p : PartialOrder M] [hd : IsDiscreteOrder M]
 
-instance IsDiscreteOrder.toPosSMulMono [Zero R] [SMul R M] : PosSMulMono R M := by
+instance (priority := low) IsDiscreteOrder.toPosSMulMono
+    [Zero R] [SMul R M] : PosSMulMono R M := by
   constructor
   intro a ha b1 b2 hb
   rw [hd.eq_of_le hb]
 
-instance IsDiscreteOrder.toSMulPosMono [Monoid R] [AddMonoid M] [DistribMulAction R M] :
-    SMulPosMono R M := by
+instance (priority := low) IsDiscreteOrder.toSMulPosMono
+    [Monoid R] [AddMonoid M] [DistribMulAction R M] : SMulPosMono R M := by
   constructor
   intro b hb a1 a2 ha
   rw [← hd.eq_of_le hb]
   rw [smul_zero, smul_zero]
 
-instance IsDiscreteOrder.toIsOrderedModule [Zero R] [Monoid R]
+instance (priority := low) IsDiscreteOrder.toIsOrderedModule [Zero R] [Monoid R]
     [AddMonoid M] [DistribMulAction R M] : IsOrderedModule R M where
   toPosSMulMono := inferInstance
   toSMulPosMono := inferInstance
