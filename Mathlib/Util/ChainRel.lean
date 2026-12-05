@@ -170,6 +170,8 @@ elab "register_chain_rel " atomStx:str : command => do
   match runParserCategory (← getEnv) `chainRelOp atom with
   | .ok _ => throwError "`{atom}` is already a chainable relation."
   | .error _ => pure ()
+  -- No code spans here: the docstring is elaborated at the call site, and Verso would otherwise
+  -- treat the whole `register_chain_rel` command as the code element.
   elabCommand (← `(command|
-    /-- This symbol may appear in a relation chain, as in `a < b ≤ c`. -/
+    /-- This symbol may appear in a relation chain. -/
     syntax $(Syntax.mkStrLit atom):str : chainRelOp))
