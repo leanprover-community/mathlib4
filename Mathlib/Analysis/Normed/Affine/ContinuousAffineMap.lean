@@ -43,13 +43,14 @@ submultiplicative: for a composition of maps, we have only `‖f.comp g‖ ≤ �
 
 namespace ContinuousAffineMap
 
-variable {𝕜 R V W W₂ Q X : Type*}
+variable {𝕜 R V W W₂ P Q X : Type*}
 
 section Seminormed
 
 variable [SeminormedAddCommGroup V] [SeminormedAddCommGroup W] [SeminormedAddCommGroup W₂]
 variable [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 V] [NormedSpace 𝕜 W] [NormedSpace 𝕜 W₂]
-variable [PseudoMetricSpace Q] [NormedAddTorsor W Q] [TopologicalSpace X]
+variable [PseudoMetricSpace P] [NormedAddTorsor V P] [PseudoMetricSpace Q] [NormedAddTorsor W Q]
+  [TopologicalSpace X]
 
 variable (f : V →ᴬ[𝕜] W)
 
@@ -107,31 +108,6 @@ instance : ContinuousEval (P →ᴬ[𝕜] Q) P Q where
       ext; simp
     rw [this]
     fun_prop
-
-@[fun_prop]
-theorem _root_.ContinuousWithinAt.continuousAffineMap_apply {f : X → V →ᴬ[𝕜] W} {g : X → V}
-    {s : Set X} {x : X} (hf : ContinuousWithinAt f s x) (hg : ContinuousWithinAt g s x) :
-    ContinuousWithinAt (fun x ↦ f x (g x)) s x := by
-  change ContinuousWithinAt ((fun q : (V →ᴬ[𝕜] W) × V ↦ q.1 q.2) ∘ (fun x ↦ (f x, g x))) s x
-  exact (Continuous.continuousAt (by fun_prop)).comp_continuousWithinAt (hf.prodMk hg)
-
-@[fun_prop]
-theorem _root_.ContinuousOn.continuousAffineMap_apply {f : X → V →ᴬ[𝕜] W} {g : X → V} {s : Set X}
-    (hf : ContinuousOn f s) (hg : ContinuousOn g s) :
-    ContinuousOn (fun x ↦ f x (g x)) s :=
-  fun x hx ↦ (hf x hx).continuousAffineMap_apply (hg x hx)
-
-@[fun_prop]
-theorem _root_.ContinuousAt.continuousAffineMap_apply {f : X → V →ᴬ[𝕜] W} {g : X → V} {x : X}
-    (hf : ContinuousAt f x) (hg : ContinuousAt g x) : ContinuousAt (fun x ↦ f x (g x)) x := by
-  simp only [← continuousWithinAt_univ] at hf hg ⊢
-  exact hf.continuousAffineMap_apply hg
-
-@[fun_prop]
-theorem _root_.Continuous.continuousAffineMap_apply {f : X → V →ᴬ[𝕜] W} {g : X → V}
-    (hf : Continuous f) (hg : Continuous g) : Continuous (fun x ↦ f x (g x)) := by
-  simp only [← continuousOn_univ] at hf hg ⊢
-  exact hf.continuousAffineMap_apply hg
 
 variable (𝕜 R V W) [Ring R] [Module R W] [ContinuousConstSMul R W] [SMulCommClass 𝕜 R W]
 
