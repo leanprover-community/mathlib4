@@ -316,7 +316,7 @@ theorem trace_linearEquivConj (f : M →ₗ[R] M) (e : M ≃ₗ[R] N) :
     exact hM ⟨s.image e.symm, ⟨(b.map e.symm).reindex
       ((e.symm.toEquiv.image s).trans (Set.equivOfEq Finset.coe_image.symm))⟩⟩
 
-@[deprecated (since := "2026-12-04")]
+@[deprecated (since := "2026-12-05")]
 alias trace_conj' := trace_linearEquivConj
 
 @[simp] theorem trace_map {K V W : Type*} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup W]
