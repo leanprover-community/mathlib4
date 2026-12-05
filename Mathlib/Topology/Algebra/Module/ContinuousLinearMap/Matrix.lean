@@ -34,7 +34,7 @@ variable {m n R M : Type*}
 variable (n R M) in
 /-- {name}`Matrix.diag` as a continuous linear map. -/
 def diagContinuousLinearMap :
-    (Matrix n n M) →L[R] n → M where
+    Matrix n n M →L[R] n → M where
   __ := Matrix.diagLinearMap n R M
 
 @[norm_cast, simp]
