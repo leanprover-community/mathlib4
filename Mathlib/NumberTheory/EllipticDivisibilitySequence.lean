@@ -50,6 +50,14 @@ normalised such that `W(1) = 1`, in which case it can be characterised completel
 with initial values `W(0) = 0`, `W(1) = 1`, `W(2) = b`, `W(3) = c`, and `W(4) = d * b` for some
 `b, c, d ∈ R`. This will be called the *canonical example of a normalised EDS* in this file.
 
+An elliptic net `W` is a *Somos-4 sequence*, defined by the relation `ER(n, 2, 1, 0) = 0` for all
+`n ∈ ℤ`. By induction, the expression `N(n) / D(n)` is an invariant of `n ∈ ℤ`, where the
+*invariant numerator* is `N(n) := W(n)³W(2)² + W(n - 1)²W(n + 2)W(1)² + W(n - 2)W(n + 1)²W(1)²` and
+the *invariant denominator* is `D(n) := W(n - 1)W(n)W(n + 1)`. When `W` is the canonical normalised
+EDS, by considering `n` modulo `2` and `3`, clearly `N(n)` is divisible by `W(2)` and `D(n)` is
+divisible by `W(2)W(3)`. In this context, the *invariant numerator* and the *invariant denominator*
+will instead refer to their quotients `N(n) / W(2)` and `D(n) / W(2)W(3)` respectively.
+
 Some examples of EDSs include
 * the identity sequence,
 * certain terms of Lucas sequences, and
@@ -60,21 +68,28 @@ Some examples of EDSs include
 * `IsEllipticNet.atom`: the elliptic atom `Wₐ(a, b)` indexed by `ℤ`.
 * `IsEllipticNet.atomRel`: the elliptic relator `ERₐ(a, b, c, d)` indexed by `ℤ`.
 * `IsEllipticNet.rel`: the elliptic relator `ER(p, q, r, s)` indexed by `ℤ`.
+* `IsEllipticNet.invariantNum`: the invariant numerator `N(n)` indexed by `ℤ`.
+* `IsEllipticNet.invariantDen`: the invariant denominator `D(n)` indexed by `ℤ`.
 * `IsEllipticNet`: a sequence indexed by `ℤ` is an elliptic net.
 * `IsEllipticSequence`: a sequence indexed by `ℤ` is an elliptic sequence.
 * `IsEllipticDvdSequence`: a sequence indexed by `ℤ` is an EDS.
 * `preNormEDS'`: the auxiliary sequence for a normalised EDS indexed by `ℕ`.
 * `preNormEDS`: the auxiliary sequence for a normalised EDS indexed by `ℤ`.
-* `complEDS₂`: the 2-complement sequence for a normalised EDS indexed by `ℕ`.
+* `preComplEDS₂`: the auxiliary sequence for the 2-complement sequence indexed by `ℤ`.
+* `complEDS₂`: the 2-complement sequence for a normalised EDS indexed by `ℤ`.
 * `normEDS`: the canonical example of a normalised EDS indexed by `ℤ`.
 * `complEDS'`: the complement sequence for a normalised EDS indexed by `ℕ`.
 * `complEDS`: the complement sequence for a normalised EDS indexed by `ℤ`.
+* `EllipticSequence.invariantNum`: the invariant numerator for a normalised EDS indexed by `ℤ`.
+* `EllipticSequence.invariantDen`: the invariant denominator for a normalised EDS indexed by `ℤ`.
 
 ## Main statements
 
+* `IsEllipticNet.invariant_eq`: a sequence satisfying `IsEllipticSequence` has an invariant.
 * `IsEllipticDvdSequence.normEDS`: `normEDS` satisfies `IsEllipticDvdSequence`.
 * `IsEllipticDvdSequence.eq_smul_normEDS`: a sequence satisfying `IsEllipticDvdSequence` is a
   scalar multiple of `normEDS`.
+* `EllipticSequence.invariant_eq`: `normEDS` has an invariant.
 
 ## Implementation notes
 
@@ -360,6 +375,30 @@ lemma rel_odd (m : ℤ) : rel W (m + 1) m 1 0 =
 lemma map_rel (p q r s : ℤ) : f (rel W p q r s) = rel (f ∘ W) p q r s := by
   simp_rw [rel, map_add, map_sub, map_mul, Function.comp]
 
+/-- The invariant numerator `N(n)` of an elliptic net. -/
+def invariantNum (n : ℤ) : R :=
+  W n ^ 3 * W 2 ^ 2 + W (n - 1) ^ 2 * W (n + 2) * W 1 ^ 2 + W (n - 2) * W (n + 1) ^ 2 * W 1 ^ 2
+
+variable {W} in
+@[simp]
+lemma invariantNum_neg (neg : W.Odd) (n : ℤ) : invariantNum W (-n) = -invariantNum W n := by
+  grind only [invariantNum, Function.Odd]
+
+lemma map_invariantNum (n : ℤ) : f (invariantNum W n) = invariantNum (f ∘ W) n := by
+  simp [invariantNum]
+
+/-- The invariant denominator `D(n)` of an elliptic net. -/
+def invariantDen (n : ℤ) : R :=
+  W (n - 1) * W n * W (n + 1)
+
+variable {W} in
+@[simp]
+lemma invariantDen_neg (neg : W.Odd) (n : ℤ) : invariantDen W (-n) = -invariantDen W n := by
+  grind only [invariantDen, Function.Odd]
+
+lemma map_invariantDen (n : ℤ) : f (invariantDen W n) = invariantDen (f ∘ W) n := by
+  simp [invariantDen]
+
 end IsEllipticNet
 
 /-- The proposition that a sequence indexed by `ℤ` is an elliptic net. -/
@@ -401,6 +440,12 @@ theorem of_even_odd (neg : W.Odd) (one : W 1 ∈ R⁰) (two : W 2 ∈ R⁰)
   simp_rw [rel_eq] at *
   apply atomRel_of_even_odd <;> grind
 
+lemma invariant_eq (h : IsEllipticNet W) (m n : ℤ) :
+    invariantNum W m * invariantDen W n = invariantDen W m * invariantNum W n := by
+  simp_rw [invariantNum, invariantDen]
+  grind (ringSteps := 1000000) only [rel, h n m 1 0, h n m 1 1, h (n - 1) (m - 1) 1 1,
+    h (m + 1) m (m - 1) (n - m)]
+
 end IsEllipticNet
 
 namespace IsEllipticSequence
@@ -423,8 +468,8 @@ protected lemma zero (h : IsEllipticSequence W) (two : W 2 ∈ R⁰) : W 0 = 0 :
 
 /-- An elliptic sequence is an odd function. -/
 protected lemma neg (h : IsEllipticSequence W) (one : W 1 ∈ R⁰) (two : W 2 ∈ R⁰) : W.Odd := by
-  refine fun m ↦ eq_neg_of_add_eq_zero_left ?_
-  rcases m.even_or_odd' with ⟨m, rfl | rfl⟩ <;> apply pow_mem (mul_mem one two) 3 |>.right <;>
+  refine fun n ↦ eq_neg_of_add_eq_zero_left ?_
+  rcases n.even_or_odd' with ⟨m, rfl | rfl⟩ <;> apply pow_mem (mul_mem one two) 3 |>.right <;>
   grind only [rel, h (1 - m) (1 + m) 2, h (1 + m) (1 - m) 2, h (-m) (m + 1) 1, h (1 + m) (-m) 1]
 
 lemma isEllipticNet (h : IsEllipticSequence W) (one : W 1 ∈ R⁰) (two : W 2 ∈ R⁰) :
@@ -585,13 +630,43 @@ lemma preNormEDS_odd (m : ℤ) : preNormEDS b c d (2 * m + 1) =
       show -(m + 1 : ℤ) + 1 = -m by ring1, preNormEDS_neg, even_neg, Int.even_add_one, ite_not, ih]
     ring1
 
+/-- The auxiliary sequence for the 2-complement sequence `Wᶜ₂ : ℤ → R` for a normalised EDS
+`W : ℤ → R`, with initial values `W(0) = 0`, `W(1) = 1`, `W(2) = b`, `W(3) = c`, and `W(4) = d * b`.
+Note that this is defined in terms of `preNormEDS`. -/
+def preComplEDS₂ (k : ℤ) : R :=
+  preNormEDS (b ^ 4) c d (k - 1) ^ 2 * preNormEDS (b ^ 4) c d (k + 2) * if Even k then 1 else b
+
+@[simp]
+lemma preComplEDS₂_zero : preComplEDS₂ b c d 0 = 1 := by
+  simp [preComplEDS₂]
+
+@[simp]
+lemma preComplEDS₂_one : preComplEDS₂ b c d 1 = 0 := by
+  simp [preComplEDS₂]
+
+@[simp]
+lemma preComplEDS₂_two : preComplEDS₂ b c d 2 = d := by
+  simp [preComplEDS₂]
+
+@[simp]
+lemma preComplEDS₂_three : preComplEDS₂ b c d 3 = preNormEDS (b ^ 4) c d 5 * b := by
+  simp [preComplEDS₂, Int.odd_iff]
+
+@[simp]
+lemma preComplEDS₂_four : preComplEDS₂ b c d 4 = c ^ 2 * preNormEDS (b ^ 4) c d 6 := by
+  simp [preComplEDS₂, Int.odd_iff]
+
+@[simp]
+lemma preComplEDS₂_neg (k : ℤ) : preComplEDS₂ b c d (-k) = -preNormEDS (b ^ 4) c d (k - 2) *
+    preNormEDS (b ^ 4) c d (k + 1) ^ 2 * if Even k then 1 else b := by
+  grind [preComplEDS₂, preNormEDS_neg (b ^ 4) c d <| -_]
+
 /-- The 2-complement sequence `Wᶜ₂ : ℤ → R` for a normalised EDS `W : ℤ → R` that witnesses
 `W(k) ∣ W(2 * k)`. In other words, `W(k) * Wᶜ₂(k) = W(2 * k)` for all `k ∈ ℤ`.
 
-This is defined in terms of `preNormEDS`. -/
+This is defined in terms of `preComplEDS₂`. -/
 def complEDS₂ (k : ℤ) : R :=
-  (preNormEDS (b ^ 4) c d (k - 1) ^ 2 * preNormEDS (b ^ 4) c d (k + 2) -
-    preNormEDS (b ^ 4) c d (k - 2) * preNormEDS (b ^ 4) c d (k + 1) ^ 2) * if Even k then 1 else b
+  preComplEDS₂ b c d k + preComplEDS₂ b c d (-k)
 
 @[simp]
 lemma complEDS₂_zero : complEDS₂ b c d 0 = 2 := by
@@ -607,22 +682,20 @@ lemma complEDS₂_two : complEDS₂ b c d 2 = d := by
 
 @[simp]
 lemma complEDS₂_three : complEDS₂ b c d 3 = preNormEDS (b ^ 4) c d 5 * b - d ^ 2 * b := by
-  simp [complEDS₂, ite_eq_right (by decide : ¬Even (3 : ℤ)), sub_mul]
+  simp [complEDS₂, sub_eq_add_neg, Int.odd_iff]
 
 @[simp]
 lemma complEDS₂_four : complEDS₂ b c d 4 =
     c ^ 2 * preNormEDS (b ^ 4) c d 6 - preNormEDS (b ^ 4) c d 5 ^ 2 := by
-  simp [complEDS₂, ite_eq_left (by decide : Even (4 : ℤ))]
+  simp [complEDS₂, sub_eq_add_neg, Int.odd_iff]
 
 @[simp]
 lemma complEDS₂_neg (k : ℤ) : complEDS₂ b c d (-k) = complEDS₂ b c d k := by
-  simp_rw [complEDS₂, ← neg_add', ← sub_neg_eq_add, ← neg_sub', preNormEDS_neg, even_neg]
-  ring1
+  grind only [complEDS₂]
 
 lemma preNormEDS_mul_complEDS₂ (k : ℤ) : preNormEDS (b ^ 4) c d k * complEDS₂ b c d k =
     preNormEDS (b ^ 4) c d (2 * k) * if Even k then 1 else b := by
-  rw [complEDS₂, preNormEDS_even]
-  ring1
+  grind only [complEDS₂, preComplEDS₂, preComplEDS₂_neg, preNormEDS_even]
 
 end PreNormEDS
 
@@ -654,11 +727,11 @@ lemma normEDS_two : normEDS b c d 2 = b := by
 
 @[simp]
 lemma normEDS_three : normEDS b c d 3 = c := by
-  simp [normEDS, show ¬Even (3 : ℤ) by decide]
+  simp [normEDS, Int.odd_iff]
 
 @[simp]
 lemma normEDS_four : normEDS b c d 4 = d * b := by
-  simp [normEDS, show ¬Odd (4 : ℤ) by decide]
+  simp [normEDS, Int.odd_iff]
 
 @[simp]
 lemma normEDS_neg (n : ℤ) : normEDS b c d (-n) = -normEDS b c d n := by
@@ -672,25 +745,24 @@ lemma normEDS_mul_complEDS₂ (k : ℤ) :
 lemma normEDS_dvd_normEDS_two_mul (k : ℤ) : normEDS b c d k ∣ normEDS b c d (2 * k) :=
   ⟨complEDS₂ .., (normEDS_mul_complEDS₂ ..).symm⟩
 
+lemma preComplEDS₂_mul_b (k : ℤ) :
+    preComplEDS₂ b c d k * b = normEDS b c d (k - 1) ^ 2 * normEDS b c d (k + 2) := by
+  grind [preComplEDS₂, normEDS]
+
 lemma complEDS₂_mul_b (k : ℤ) : complEDS₂ b c d k * b =
     normEDS b c d (k - 1) ^ 2 * normEDS b c d (k + 2) -
       normEDS b c d (k - 2) * normEDS b c d (k + 1) ^ 2 := by
-  simp_rw [complEDS₂, normEDS, Int.even_add, Int.even_sub, even_two, iff_true, Int.not_even_one,
-    iff_false]
-  split_ifs <;> ring1
+  grind only [complEDS₂, preComplEDS₂_mul_b, normEDS_neg b c d <| -_]
 
 lemma normEDS_even (m : ℤ) : normEDS b c d (2 * m) * b =
     normEDS b c d (m - 1) ^ 2 * normEDS b c d m * normEDS b c d (m + 2) -
       normEDS b c d (m - 2) * normEDS b c d m * normEDS b c d (m + 1) ^ 2 := by
-  rw [← normEDS_mul_complEDS₂, mul_assoc, complEDS₂_mul_b]
-  ring1
+  grind [normEDS, preNormEDS_even]
 
 lemma normEDS_odd (m : ℤ) : normEDS b c d (2 * m + 1) =
     normEDS b c d (m + 2) * normEDS b c d m ^ 3 -
       normEDS b c d (m - 1) * normEDS b c d (m + 1) ^ 3 := by
-  simp_rw [normEDS, preNormEDS_odd, ite_eq_right m.not_even_two_mul_add_one, Int.even_add,
-    Int.even_sub, even_two, iff_true, Int.not_even_one, iff_false]
-  split_ifs <;> ring1
+  grind [normEDS, preNormEDS_odd]
 
 lemma normEDS_atomRel_even (m : ℤ) :
     IsEllipticNet.atomRel (normEDS b c d) (2 * m + 2) (2 * m - 2) 2 0 = 0 := by
@@ -755,8 +827,8 @@ def complEDS' : ℕ → R
   | (n + 2) => let m := n / 2 + 1
     if hn : Even n then complEDS' m * complEDS₂ b c d (m * k) else
       have : m + 1 < n + 2 := by grind
-      complEDS' m ^ 2 * normEDS b c d ((m + 1) * k + 1) * normEDS b c d ((m + 1) * k - 1) -
-        complEDS' (m + 1) ^ 2 * normEDS b c d (m * k + 1) * normEDS b c d (m * k - 1)
+      complEDS' m ^ 2 * normEDS b c d ((m + 1) * k - 1) * normEDS b c d ((m + 1) * k + 1) -
+        complEDS' (m + 1) ^ 2 * normEDS b c d (m * k - 1) * normEDS b c d (m * k + 1)
 
 @[simp]
 lemma complEDS'_zero : complEDS' b c d k 0 = 0 := by
@@ -772,10 +844,10 @@ lemma complEDS'_even (m : ℕ) : complEDS' b c d k (2 * (m + 1)) =
     m.mul_div_cancel_left two_pos, Nat.cast_succ]
 
 lemma complEDS'_odd (m : ℕ) : complEDS' b c d k (2 * (m + 1) + 1) =
-    complEDS' b c d k (m + 1) ^ 2
-        * normEDS b c d ((m + 2) * k + 1) * normEDS b c d ((m + 2) * k - 1) -
-      complEDS' b c d k (m + 2) ^ 2
-          * normEDS b c d ((m + 1) * k + 1) * normEDS b c d ((m + 1) * k - 1) := by
+    complEDS' b c d k (m + 1) ^ 2 *
+        normEDS b c d ((m + 2) * k - 1) * normEDS b c d ((m + 2) * k + 1) -
+      complEDS' b c d k (m + 2) ^ 2 *
+        normEDS b c d ((m + 1) * k - 1) * normEDS b c d ((m + 1) * k + 1) := by
   rw [show 2 * (m + 1) + 1 = 2 * m + 3 by rfl, complEDS', dite_eq_right m.not_even_two_mul_add_one]
   simp [Nat.mul_add_div two_pos, add_assoc]
 
@@ -815,8 +887,8 @@ lemma complEDS_even (m : ℤ) :
   | neg ih => simp_rw [mul_neg, complEDS_neg, ih, neg_mul, complEDS₂_neg]
 
 lemma complEDS_odd (m : ℤ) : complEDS b c d k (2 * m + 1) =
-    complEDS b c d k m ^ 2 * normEDS b c d ((m + 1) * k + 1) * normEDS b c d ((m + 1) * k - 1) -
-      complEDS b c d k (m + 1) ^ 2 * normEDS b c d (m * k + 1) * normEDS b c d (m * k - 1) := by
+    complEDS b c d k m ^ 2 * normEDS b c d ((m + 1) * k - 1) * normEDS b c d ((m + 1) * k + 1) -
+      complEDS b c d k (m + 1) ^ 2 * normEDS b c d (m * k - 1) * normEDS b c d (m * k + 1) := by
   induction m using Int.negInduction with
   | nat m =>
     rcases m with _ | _
@@ -880,7 +952,11 @@ lemma map_preNormEDS (n : ℤ) : f (preNormEDS b c d n) = preNormEDS (f b) (f c)
   simp [preNormEDS]
 
 @[simp]
-lemma map_complEDS₂ (n : ℤ) : f (complEDS₂ b c d n) = complEDS₂ (f b) (f c) (f d) n := by
+lemma map_preComplEDS₂ (k : ℤ) : f (preComplEDS₂ b c d k) = preComplEDS₂ (f b) (f c) (f d) k := by
+  simp [preComplEDS₂, apply_ite f]
+
+@[simp]
+lemma map_complEDS₂ (k : ℤ) : f (complEDS₂ b c d k) = complEDS₂ (f b) (f c) (f d) k := by
   simp [complEDS₂, apply_ite f]
 
 @[simp]
@@ -944,8 +1020,8 @@ lemma normEDS_two_three_two (n : ℤ) : normEDS 2 3 2 n = n :=
     simp [IsEllipticSequence.normEDS, IsEllipticSequence.id]) n
 
 @[simp]
-lemma complEDS₂_two_three_two (n : ℤ) : complEDS₂ (2 : ℤ) 3 2 n = 2 := by
-  grind only [complEDS₂_mul_b (2 : ℤ) 3 2 n, normEDS_two_three_two]
+lemma complEDS₂_two_three_two (k : ℤ) : complEDS₂ (2 : ℤ) 3 2 k = 2 := by
+  grind only [complEDS₂_mul_b (2 : ℤ) 3 2 k, normEDS_two_three_two]
 
 @[simp]
 lemma complEDS'_two_three_two (k : ℤ) (n : ℕ) : complEDS' (2 : ℤ) 3 2 k n = n := by
@@ -957,21 +1033,21 @@ lemma complEDS_two_three_two (k n : ℤ) : complEDS 2 3 2 k n = n := by
   simpa [complEDS] using n.sign_mul_natAbs
 
 open MvPolynomial in
-lemma normEDS_mul_complEDS (m n : ℤ) :
-    normEDS b c d m * complEDS b c d m n = normEDS b c d (n * m) := by
-  let N (m : ℤ) : MvPolynomial (Fin 3) ℤ := normEDS (X 0) (X 1) (X 2) m
-  suffices hN : N m * complEDS (X 0) (X 1) (X 2) m n = N (n * m) by
+lemma normEDS_mul_complEDS (k n : ℤ) :
+    normEDS b c d k * complEDS b c d k n = normEDS b c d (n * k) := by
+  let N (n : ℤ) : MvPolynomial (Fin 3) ℤ := normEDS (X 0) (X 1) (X 2) n
+  suffices hN : N k * complEDS (X 0) (X 1) (X 2) k n = N (n * k) by
     simpa [N] using congr(aeval ![b, c, d] $hN)
-  by_cases hm : m = 0
-  · simp [N, hm]
+  by_cases hk : k = 0
+  · simp [N, hk]
   induction n using Int.negInduction with
   | nat n => induction n using complEDSRec with
     | zero | one => simp [N]
     | even => rw [Nat.cast_mul, Nat.cast_ofNat, complEDS_even]; grind only [normEDS_mul_complEDS₂]
-    | odd k ih₁ ih₂ =>
-      apply mul_left_cancel₀ (a := N m) fun h ↦ hm <| by simpa [N] using congr(eval ![2, 3, 2] $h)
-      grind [complEDS_odd _ _ _ m <| k + 1, normEDS_one, IsEllipticNet.rel,
-        IsEllipticSequence.normEDS (@X ℤ _ _ (0 : Fin 3)) (X 1) (X 2) ((k + 2) * m) ((k + 1) * m) 1]
+    | odd m ih₁ ih₂ =>
+      apply mul_left_cancel₀ (a := N k) fun h ↦ hk <| by simpa [N] using congr(eval ![2, 3, 2] $h)
+      grind [complEDS_odd _ _ _ k <| m + 1, normEDS_one, IsEllipticNet.rel,
+        IsEllipticSequence.normEDS (@X ℤ _ _ (0 : Fin 3)) (X 1) (X 2) ((m + 2) * k) ((m + 1) * k) 1]
   | neg h n => simpa [N] using h n
 
 /-- The canonical normalised EDS is a divisibility sequence. -/
@@ -981,3 +1057,84 @@ theorem IsDvdSequence.normEDS : IsDvdSequence <| normEDS b c d :=
 /-- The canonical normalised EDS is an elliptic divisibility sequence. -/
 theorem IsEllipticDvdSequence.normEDS : IsEllipticDvdSequence <| normEDS b c d :=
   ⟨IsEllipticSequence.normEDS b c d, IsDvdSequence.normEDS b c d⟩
+
+namespace EllipticSequence
+
+/-- The invariant numerator `(W(n)^3 * b^2 + W(n - 1)^2 * W(n + 2) + W(n - 2) * W(n + 1)^2) / b`
+of a normalised EDS `W` with initial values `W(0) = 0`, `W(1) = 1`, `W(2) = b`, `W(3) = c`, and
+`W(4) = d * b`. Note that this is defined in terms of `normEDS` and `preComplEDS₂`. -/
+def invariantNum (n : ℤ) : R :=
+  normEDS b c d n ^ 3 * b + preComplEDS₂ b c d n - preComplEDS₂ b c d (-n)
+
+@[simp]
+lemma invariantNum_zero : invariantNum b c d 0 = 0 := by
+  simp [invariantNum]
+
+@[simp]
+lemma invariantNum_one : invariantNum b c d 1 = 0 := by
+  simp [invariantNum]
+
+@[simp]
+lemma invariantNum_two : invariantNum b c d 2 = b ^ 4 + d := by
+  simp [invariantNum, pow_succ]
+
+@[simp]
+lemma invariantNum_neg (n : ℤ) : invariantNum b c d (-n) = -invariantNum b c d n := by
+  grind only [invariantNum, normEDS_neg]
+
+@[simp]
+lemma map_invariantNum (n : ℤ) : f (invariantNum b c d n) = invariantNum (f b) (f c) (f d) n := by
+  simp [invariantNum, apply_ite f]
+
+lemma invariantNum_mul_b (n : ℤ) :
+    invariantNum b c d n * b = IsEllipticNet.invariantNum (normEDS b c d) n := by
+  grind only [invariantNum, IsEllipticNet.invariantNum, preComplEDS₂_mul_b, normEDS_one,
+    normEDS_two, normEDS_neg b c d <| -_]
+
+/-- The invariant denominator `W(n - 1) * W(n) * W(n + 1) / (b * c)` of a normalised EDS `W` with
+initial values `W(0) = 0`, `W(1) = 1`, `W(2) = b`, `W(3) = c`, and `W(4) = d * b`. Note that this is
+defined in terms of `complEDS`. -/
+def invariantDen (n : ℤ) : R :=
+  letI W (m : ℤ) : R := complEDS b c d (m.gcd 6) (m / m.gcd 6) *
+    if 6 ∣ m then complEDS b c d 1 5 - d ^ 2 else 1
+  W (n - 1) * W n * W (n + 1) * if Even n then 1 else b
+
+@[simp]
+lemma invariantDen_zero : invariantDen b c d 0 = 0 := by
+  simp [invariantDen]
+
+@[simp]
+lemma invariantDen_one : invariantDen b c d 1 = 0 := by
+  simp [invariantDen]
+
+@[simp]
+lemma invariantDen_two : invariantDen b c d 2 = 1 := by
+  simp [invariantDen, Int.gcd_eq_natAbs_gcd_natAbs]
+
+@[simp]
+lemma invariantDen_neg (n : ℤ) : invariantDen b c d (-n) = -invariantDen b c d n := by
+  grind [invariantDen, Int.neg_gcd.symm, Int.gcd_dvd_left, Int.neg_ediv, complEDS_neg b c d _ <| -_]
+
+@[simp]
+lemma map_invariantDen (n : ℤ) : f (invariantDen b c d n) = invariantDen (f b) (f c) (f d) n := by
+  simp [invariantDen, apply_ite f]
+
+lemma invariantDen_mul_b_mul_c (n : ℤ) :
+    invariantDen b c d n * b * c = IsEllipticNet.invariantDen (normEDS b c d) n := by
+  induction n using Int.negInduction with
+  | nat n =>
+    rw [invariantDen, IsEllipticNet.invariantDen, ← n.div_add_mod 6]
+    rcases h : n % 6 with _ | _ | _ | _ | _ | _ | _ <;> grind only [normEDS, normEDS_one b c d,
+      normEDS_two b c d, normEDS_three b c d, normEDS_mul_complEDS₂ (k := 3), normEDS_mul_complEDS,
+      complEDS₂_three, Int.gcd_add_left_left_of_dvd, Int.gcd_mul_right_left, Int.even_iff]
+  | neg ih => simp [ih, IsEllipticNet.invariantDen_neg <| normEDS_neg b c d]
+
+open MvPolynomial in
+lemma invariant_eq (n : ℤ) : invariantNum b c d n = invariantDen b c d n * (b ^ 4 + d) := by
+  let N (n : ℤ) : MvPolynomial (Fin 3) ℤ := invariantNum (X 0) (X 1) (X 2) n
+  let D (n : ℤ) : MvPolynomial (Fin 3) ℤ := invariantDen (X 0) (X 1) (X 2) n
+  suffices h : N n * D 2 = D n * N 2 by simpa [N, D] using congr(aeval ![b, c, d] $h)
+  exact mul_right_cancel₀ (b := X 0 * X 1 * X 0) (by simp) <| by grind only
+    [invariantNum_mul_b, invariantDen_mul_b_mul_c, IsEllipticNet.normEDS _ _ _ |>.invariant_eq]
+
+end EllipticSequence
