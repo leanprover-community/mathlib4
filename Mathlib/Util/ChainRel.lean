@@ -183,7 +183,8 @@ private def registerChainRelImpl (atomStx : TSyntax `str) (prio? : Option Nat) :
     syntax $(Syntax.mkStrLit atom):str : chainRelOp))
   let some prio := prio? | return
   -- A fresh syntax kind: `syntax (name := …)` cannot reuse `chainRel`.
-  let kind := `chainRel |>.str s!"p{prio}_{atom.hash}"
+  -- No underscore: `defsWithUnderscore` rejects the generated syntax kind.
+  let kind := `chainRel |>.str s!"prio{prio}h{atom.hash}"
   let kindId := mkIdent kind
   elabCommand (← `(command|
     /-- This symbol starts a relation chain at a custom priority. -/
