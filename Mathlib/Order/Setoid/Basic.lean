@@ -320,6 +320,12 @@ theorem collapse_mono : Monotone (collapse (α := α)) := by
   intro
   grind [collapse_le_iff, collapse_iff]
 
+theorem collapse_strictMonoOn : StrictMonoOn (collapse (α := α)) {s | s.Nonempty} := by
+  rintro s ⟨a, ha⟩ t - st
+  refine (collapse_mono st.le).lt_of_not_ge fun h ↦ ?_
+  obtain ⟨c, hct, hcs⟩ := Set.exists_of_ssubset st
+  grind [collapse_le_iff.mp h a (st.le ha) c hct, collapse_iff]
+
 @[simp]
 theorem collapse_eq_bot_iff (s : Set α) :
     collapse s = ⊥ ↔ s.Subsingleton := by
