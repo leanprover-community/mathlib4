@@ -40,7 +40,7 @@ namespace MvPowerSeries
 
 open MvPolynomial Finsupp
 
-variable {σ τ R : Type*}
+variable {σ τ R S : Type*}
 
 section Semiring
 
@@ -71,7 +71,7 @@ end Semiring
 
 section CommSemiring
 
-variable [CommSemiring R]
+variable [CommSemiring R] [CommSemiring S]
 
 private theorem pderivFun_coe {i : σ} (f : MvPolynomial σ R) :
     (f : MvPowerSeries σ R).pderivFun i = f.pderiv i := by
@@ -131,6 +131,11 @@ theorem coeff_pderiv {i : σ} (f : MvPowerSeries σ R) (n : σ →₀ ℕ) :
 theorem pderiv_coe {i : σ} (f : MvPolynomial σ R) :
     pderiv i (f : MvPowerSeries σ R) = MvPolynomial.pderiv i f := pderivFun_coe f
 
+theorem pderiv_map {φ : R →+* S} {f : MvPowerSeries σ R} {i : σ} :
+    pderiv i (map φ f) = map φ (pderiv i f) := by
+  ext n
+  simp [coeff_pderiv]
+
 @[simp]
 theorem pderiv_X_self {i : σ} : pderiv i (X i) = (1 : MvPowerSeries σ R) := by
   classical
@@ -160,32 +165,16 @@ theorem pderiv_pow {i : σ} (g : MvPowerSeries σ R) (n : ℕ) :
     pderiv i (g ^ n) = n * g ^ (n - 1) * pderiv i g := by
   rw [Derivation.leibniz_pow, smul_eq_mul, nsmul_eq_mul, mul_assoc]
 
-theorem pderiv_map {S} [CommSemiring S] {φ : R →+* S} {f : MvPowerSeries σ R} {i : σ} :
-    pderiv i (map φ f) = map φ (pderiv i f) := by
-  ext n
-  simp [coeff_pderiv]
-
 /-- Renaming the variables along an injective map commutes with partial differentiation. -/
 lemma pderiv_rename {f : σ → τ} (hf : Function.Injective f) [Filter.TendstoCofinite f]
     (x : σ) (p : MvPowerSeries σ R) :
     pderiv (f x) (rename f p) = rename f (pderiv x p) := by
-  classical
+  obtain ⟨e, rfl⟩ : ∃ e : σ ↪ τ, e = f := ⟨⟨f, hf⟩, rfl⟩
   ext n
-  rw [coeff_pderiv, coeff_rename, coeff_rename, Finset.sum_mul]
-  have hle {y : σ →₀ ℕ} (hy : mapDomain f y = n + single (f x) 1) : single x 1 ≤ y := by
-    simp [← mapDomain_apply_of_injective hf y x, hy]
-  refine Finset.sum_nbij' (· - single x 1) (· + single x 1) ?_ ?_ ?_ ?_ ?_
-  · intro y hy
-    simp only [Set.Finite.mem_toFinset, Set.mem_preimage, Set.mem_singleton_iff] at hy ⊢
-    rw [← add_right_cancel_iff (a := single (f x) 1), ← mapDomain_single (f := f),
-      ← mapDomain_add, tsub_add_cancel_of_le (hle hy), hy, mapDomain_single]
-  · simp [mapDomain_add]
-  · simp +contextual [tsub_add_cancel_of_le, hle]
-  · simp
-  · intro y hy
-    simp only [Set.Finite.mem_toFinset, Set.mem_preimage, Set.mem_singleton_iff] at hy
-    simp [coeff_pderiv, tsub_add_cancel_of_le (hle hy), Finsupp.tsub_apply,
-      ← mapDomain_apply_of_injective hf y x, hy]
+  by_cases hn : n ∈ Set.range (mapDomain e)
+  · obtain ⟨m, rfl⟩ := hn
+    simp [coeff_pderiv, ← embDomain_eq_mapDomain, ← embDomain_single, ← embDomain_add]
+  · simp_all [coeff_pderiv, coeff_rename_eq_zero, mem_range_mapDomain_iff _ hf]
 
 end CommSemiring
 
