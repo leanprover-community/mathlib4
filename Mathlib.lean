@@ -5093,6 +5093,7 @@ public import Mathlib.GroupTheory.Perm.Cycle.Concrete
 public import Mathlib.GroupTheory.Perm.Cycle.Factors
 public import Mathlib.GroupTheory.Perm.Cycle.PossibleTypes
 public import Mathlib.GroupTheory.Perm.Cycle.Type
+public import Mathlib.GroupTheory.Perm.Disjoint
 public import Mathlib.GroupTheory.Perm.DomMulAct
 public import Mathlib.GroupTheory.Perm.Fin
 public import Mathlib.GroupTheory.Perm.Finite
@@ -5103,6 +5104,7 @@ public import Mathlib.GroupTheory.Perm.Sign
 public import Mathlib.GroupTheory.Perm.Subgroup
 public import Mathlib.GroupTheory.Perm.Support
 public import Mathlib.GroupTheory.Perm.Support.Basic
+public import Mathlib.GroupTheory.Perm.Support.Card
 public import Mathlib.GroupTheory.Perm.Support.Disjoint
 public import Mathlib.GroupTheory.Perm.Support.Finset.Basic
 public import Mathlib.GroupTheory.Perm.Support.Finset.Card

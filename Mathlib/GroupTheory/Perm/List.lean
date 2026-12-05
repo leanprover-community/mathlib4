@@ -5,10 +5,11 @@ Authors: Yakov Pechersky
 -/
 module
 
-public import Mathlib.GroupTheory.Perm.Support.Basic
-public import Mathlib.GroupTheory.Perm.Support.Finset.Card
+public import Mathlib.Data.List.Rotate
+public import Mathlib.GroupTheory.Perm.Support.Finset.Basic
 
 import Mathlib.Algebra.Order.Group.Nat
+import Mathlib.Data.Finset.Card
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -18,7 +19,7 @@ set_option doc.verso.suggestions false
 
 A list `l : List α` can be interpreted as an `Equiv.Perm α` where each element in the list
 is permuted to the next one, defined as `formPerm`. When we have that `Nodup l`,
-we prove that `Equiv.Perm.support (formPerm l) = l.toFinset`, and that
+we prove that `Equiv.Perm.supportFinset (formPerm l) = l.toFinset`, and that
 `formPerm l` is rotationally invariant, in `formPerm_rotate`.
 
 When there are duplicate elements in `l`, how and in what arrangement with respect to the other
@@ -47,7 +48,7 @@ open Equiv Equiv.Perm
 
 /-- A list `l : List α` can be interpreted as an `Equiv.Perm α` where each element in the list
 is permuted to the next one, defined as `formPerm`. When we have that `Nodup l`,
-we prove that `Equiv.Perm.support (formPerm l) = l.toFinset`, and that
+we prove that `Equiv.Perm.supportFinset (formPerm l) = l.toFinset`, and that
 `formPerm l` is rotationally invariant, in `formPerm_rotate`.
 -/
 def formPerm : Equiv.Perm α :=
@@ -84,20 +85,28 @@ theorem zipWith_swap_prod_support' (l l' : List α) :
     { x | (zipWith Equiv.swap l l').prod x ≠ x } ≤ l.toFinset ⊔ l'.toFinset := fun _ h ↦ by
   simpa using mem_or_mem_of_zipWith_swap_prod_ne h
 
-theorem zipWith_swap_prod_support [Fintype α] (l l' : List α) :
-    (zipWith Equiv.swap l l').prod.support ≤ l.toFinset ⊔ l'.toFinset := by
+theorem zipWith_swap_prod_supportFinset [Fintype α] (l l' : List α) :
+    (zipWith Equiv.swap l l').prod.supportFinset ≤ l.toFinset ⊔ l'.toFinset := by
   intro x hx
   have hx' : x ∈ { x | (zipWith Equiv.swap l l').prod x ≠ x } := by simpa using hx
   simpa using zipWith_swap_prod_support' _ _ hx'
 
-theorem support_formPerm_le' : { x | formPerm l x ≠ x } ≤ l.toFinset := by
-  refine (zipWith_swap_prod_support' l l.tail).trans ?_
-  simpa [Finset.subset_iff] using! tail_subset l
+@[deprecated (since := "2026-11-16")] alias zipWith_swap_prod_support :=
+    zipWith_swap_prod_supportFinset
 
-theorem support_formPerm_le [Fintype α] : support (formPerm l) ≤ l.toFinset := by
+theorem support_formPerm_subset : (formPerm l).support ⊆ {x | x ∈ l} :=
+  support_subset_of_forall_apply_ne_mem fun _ h ↦ by
+    simpa [or_iff_left_of_imp mem_of_mem_tail] using mem_or_mem_of_zipWith_swap_prod_ne h
+
+@[deprecated support_formPerm_subset +typeChanged (since := "2026-11-30")]
+theorem support_formPerm_le' : { x | formPerm l x ≠ x } ≤ l.toFinset := fun _ h ↦ by
+  simpa using support_formPerm_subset l (mem_support_of_apply_ne h)
+
+theorem supportFinset_formPerm_subset [Fintype α] : supportFinset (formPerm l) ⊆ l.toFinset := by
   intro x hx
-  have hx' : x ∈ { x | formPerm l x ≠ x } := by simpa using hx
-  simpa using support_formPerm_le' _ hx'
+  simpa using support_formPerm_subset l (by simpa using hx)
+
+@[deprecated (since := "2026-11-16")] alias support_formPerm_le := supportFinset_formPerm_subset
 
 variable {l} {x : α}
 
@@ -198,7 +207,7 @@ theorem formPerm_apply_getElem (xs : List α) (w : Nodup xs) (i : ℕ) (h : i < 
 theorem support_formPerm_of_nodup' (l : List α) (h : Nodup l) (h' : ∀ x : α, l ≠ [x]) :
     { x | formPerm l x ≠ x } = l.toFinset := by
   apply _root_.le_antisymm
-  · exact support_formPerm_le' l
+  · exact fun _ h ↦ by simpa using support_formPerm_subset l (mem_support_of_apply_ne h)
   · intro x hx
     simp only [Finset.mem_coe, mem_toFinset] at hx
     obtain ⟨n, hn, rfl⟩ := getElem_of_mem hx
@@ -212,9 +221,14 @@ theorem support_formPerm_of_nodup' (l : List α) (h : Nodup l) (h' : ∀ x : α,
       rw [← length_eq_one_iff, ← hn', (Fin.mk.inj_iff.mp h).symm]
     · simp [Nat.mod_eq_of_lt hn'] at h
 
-theorem support_formPerm_of_nodup [Fintype α] (l : List α) (h : Nodup l) (h' : ∀ x : α, l ≠ [x]) :
-    support (formPerm l) = l.toFinset := by
-  rw [← Finset.coe_inj, coe_support_eq_set_support, support_formPerm_of_nodup' _ h h']
+theorem supportFinset_formPerm_of_nodup [Fintype α] (l : List α) (h : Nodup l)
+    (h' : ∀ x : α, l ≠ [x]) :
+    supportFinset (formPerm l) = l.toFinset := by
+  rw [← Finset.coe_inj, coe_supportFinset_eq_support, ← support_formPerm_of_nodup' _ h h']
+  ext; simp
+
+@[deprecated (since := "2026-11-16")] alias support_formPerm_of_nodup :=
+    supportFinset_formPerm_of_nodup
 
 theorem formPerm_rotate_one (l : List α) (h : Nodup l) : formPerm (l.rotate 1) = formPerm l := by
   have h' : Nodup (l.rotate 1) := by simpa using h
@@ -279,7 +293,7 @@ theorem formPerm_ext_iff {x y x' y' : α} {l l' : List α} (hd : Nodup (x :: y :
       simp only [mem_cons, nodup_cons] at hd'
       push Not at hd'
       exact hd'.left.left.symm
-    simpa using support_formPerm_le' _ this
+    simpa using support_formPerm_subset _ (mem_support_of_apply_ne this)
   obtain ⟨⟨n, hn⟩, hx'⟩ := get_of_mem hx
   have hl : (x :: y :: l).length = (x' :: y' :: l').length := by
     rw [← dedup_eq_self.mpr hd, ← dedup_eq_self.mpr hd', ← card_toFinset, ← card_toFinset]
@@ -357,10 +371,8 @@ theorem form_perm_zpow_apply_mem_imp_mem (l : List α) (x : α) (hx : x ∈ l) (
     (formPerm l ^ n) x ∈ l := by
   by_cases h : (l.formPerm ^ n) x = x
   · simpa [h] using hx
-  · have h : x ∈ { x | (l.formPerm ^ n) x ≠ x } := h
-    rw [← set_support_apply_mem] at h
-    replace h := set_support_zpow_subset _ _ h
-    simpa using support_formPerm_le' _ h
+  · have h' := support_zpow_subset n (apply_mem_support.mpr (mem_support_of_apply_ne h))
+    simpa using support_formPerm_subset _ h'
 
 theorem formPerm_pow_length_eq_one_of_nodup (hl : Nodup l) : formPerm l ^ length l = 1 := by
   ext x
@@ -370,8 +382,8 @@ theorem formPerm_pow_length_eq_one_of_nodup (hl : Nodup l) : formPerm l ^ length
   · have : x ∉ { x | (l.formPerm ^ l.length) x ≠ x } := by
       intro H
       refine hx ?_
-      replace H := set_support_zpow_subset l.formPerm l.length H
-      simpa using support_formPerm_le' _ H
+      replace H := support_pow_subset (f := l.formPerm) l.length (mem_support_of_apply_ne H)
+      simpa using support_formPerm_subset _ H
     simpa using this
 
 end FormPerm

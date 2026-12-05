@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2018 Chris Hughes. All rights reserved.
+Copyright (c) 2018 Chris Hughes (c) 2026 Kry10. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Chris Hughes, Aaron Anderson, Yakov Pechersky
+Authors: Chris Hughes, Aaron Anderson, Yakov Pechersky, Wrenna Robson
 -/
 module
 
@@ -11,12 +11,22 @@ public import Mathlib.GroupTheory.Perm.Support.Disjoint
 /-!
 # The support of a permutation as a `Finset`
 
+The main theory of the support of a permutation is developed for the `Set`-valued
+`Equiv.Perm.support`.
+
+This file provides the `Finset`-valued version for a `Fintype` with decidable equality, and
+transfers the `Set` API to it along `Equiv.Perm.coe_supportFinset_eq_support`.
+
 ## Main definitions
 
 In the following, `f g : Equiv.Perm α`, where `α` is a `Fintype` with decidable equality.
 
-* `Equiv.Perm.support`: the `Finset` of elements `x : α` that are not fixed by `f`.
-  Two permutations `f` and `g` are `Disjoint` iff their `support`s are disjoint.
+* `Equiv.Perm.supportFinset`: the `Finset` of elements `x : α` that are not fixed by `f`.
+  Two permutations `f` and `g` are `Disjoint` iff their `supportFinset`s are disjoint.
+
+## Main statements
+
+* `Equiv.Perm.coe_supportFinset_eq_support`: `(f.supportFinset : Set α) = f.support`.
 -/
 
 public section
@@ -27,283 +37,232 @@ namespace Equiv.Perm
 
 variable {α : Type*}
 
-section support
+section supportFinset
 
 variable [DecidableEq α] [Fintype α] {f g : Perm α}
 
 /-- The `Finset` of nonfixed points of a permutation. -/
-@[expose] def support (f : Perm α) : Finset α := {x | f x ≠ x}
+@[expose] def supportFinset (f : Perm α) : Finset α := {x | f x ≠ x}
 
 @[simp]
-theorem mem_support {x : α} : x ∈ f.support ↔ f x ≠ x := by
-  rw [support, mem_filter, and_iff_right (mem_univ x)]
+theorem mem_supportFinset_iff {x : α} : x ∈ f.supportFinset ↔ f x ≠ x := by
+  rw [supportFinset, mem_filter, and_iff_right (mem_univ x)]
 
-theorem notMem_support {x : α} : x ∉ f.support ↔ f x = x := by simp
+@[deprecated (since := "2026-11-16")] alias mem_support := mem_supportFinset_iff
 
-theorem coe_support_eq_set_support (f : Perm α) : (f.support : Set α) = { x | f x ≠ x } := by
-  ext
-  simp
+theorem notMem_supportFinset_iff {x : α} : x ∉ f.supportFinset ↔ f x = x := by simp
 
-@[simp]
-theorem support_eq_empty_iff {σ : Perm α} : σ.support = ∅ ↔ σ = 1 := by
-  simp_rw [Finset.ext_iff, mem_support, Finset.notMem_empty, iff_false, not_not,
-    Equiv.Perm.ext_iff, one_apply]
+@[deprecated (since := "2026-11-16")] alias notMem_support := notMem_supportFinset_iff
 
-@[simp]
-theorem support_one : (1 : Perm α).support = ∅ := by rw [support_eq_empty_iff]
+@[norm_cast]
+theorem coe_supportFinset_eq_support (f : Perm α) :
+    (f.supportFinset : Set α) = f.support := by ext; simp
 
-@[simp]
-theorem support_refl : support (Equiv.refl α) = ∅ :=
-  support_one
+attribute [local simp] coe_supportFinset_eq_support
 
-theorem support_congr (h : f.support ⊆ g.support) (h' : ∀ x ∈ g.support, f x = g x) : f = g := by
-  grind [notMem_support]
-
-/-- If g and c commute, then g stabilizes the support of c -/
-theorem mem_support_iff_of_commute {g c : Perm α} (hgc : Commute g c) (x : α) :
-    g x ∈ c.support ↔ x ∈ c.support := by
-  simp only [mem_support, not_iff_not, ← mul_apply]
-  rw [← hgc, mul_apply, Equiv.apply_eq_iff_eq]
-
-theorem support_mul_le (f g : Perm α) : (f * g).support ≤ f.support ∪ g.support := fun x => by
-  rw [mem_union, mem_support, mem_support, mem_support, mul_apply, ← not_and_or, not_imp_not]
-  rintro ⟨hf, hg⟩
-  rw [hg, hf]
-
-theorem exists_mem_support_of_mem_support_prod {l : List (Perm α)} {x : α}
-    (hx : x ∈ l.prod.support) : ∃ f : Perm α, f ∈ l ∧ x ∈ f.support := by
-  contrapose! hx
-  simp_rw [mem_support, not_not] at hx ⊢
-  induction l with
-  | nil => rfl
-  | cons f l ih =>
-    rw [List.prod_cons, mul_apply, ih, hx]
-    · simp only [List.mem_cons, true_or]
-    grind
-
-theorem support_pow_le (σ : Perm α) (n : ℕ) : (σ ^ n).support ≤ σ.support := fun _ h1 =>
-  mem_support.mpr fun h2 => mem_support.mp h1 (pow_apply_eq_self_of_apply_eq_self h2 n)
+@[deprecated (since := "2026-11-16")] alias coe_support_eq_set_support :=
+  coe_supportFinset_eq_support
 
 @[simp]
-theorem support_inv (σ : Perm α) : support σ⁻¹ = σ.support := by
-  simp_rw [Finset.ext_iff, mem_support, not_iff_not, inv_eq_iff_eq.trans eq_comm, imp_true_iff]
+theorem supportFinset_one : (1 : Perm α).supportFinset = ∅ := by simp [← coe_inj]
 
-theorem apply_mem_support {x : α} : f x ∈ f.support ↔ x ∈ f.support := by
-  rw [mem_support, mem_support, Ne, Ne, apply_eq_iff_eq]
+@[simp]
+theorem supportFinset_refl : supportFinset (Equiv.refl α) = ∅ := supportFinset_one
 
-/-- The support of a permutation is invariant -/
-theorem isInvariant_of_support_le {c : Perm α} {s : Finset α} (hcs : c.support ≤ s) (x : α) :
-    c x ∈ s ↔ x ∈ s := by
-  by_cases hx' : x ∈ c.support
-  · simp only [hcs hx', hcs (apply_mem_support.mpr hx')]
-  · rw [notMem_support.mp hx']
+@[simp]
+theorem supportFinset_inv (σ : Perm α) : supportFinset σ⁻¹ = σ.supportFinset := by simp [← coe_inj]
+
+theorem apply_mem_supportFinset {x : α} : f x ∈ f.supportFinset ↔ x ∈ f.supportFinset := by simp
+
+theorem apply_inv_mem_supportFinset {x : α} :
+    f⁻¹ x ∈ f.supportFinset ↔ x ∈ f.supportFinset := by simpa using f.apply_inv_mem_support
+
+@[simp]
+theorem supportFinset_eq_empty_iff : f.supportFinset = ∅ ↔ f = 1 := coe_inj.symm.trans <| by simp
+
+@[simp]
+theorem supportFinset_nonempty_iff : f.supportFinset.Nonempty ↔ f ≠ 1 := by
+  simp [← coe_nonempty, support_nonempty_iff]
+
+theorem supportFinset_ne_singleton {x} : f.supportFinset ≠ {x} := by
+  simpa [← coe_inj] using support_ne_singleton
+
+theorem supportFinset_eq_pair_iff {x y : α} : f.supportFinset = {x, y} ↔ x ≠ y ∧ f x = y ∧
+    f y = x ∧ (∀ {z}, z ≠ x → z ≠ y → f z = z) := by simp [← coe_inj, support_eq_pair_iff]
+
+theorem exists_pair_mem_supportFinset_ne (hf : f ≠ 1) :
+    ∃ x ∈ f.supportFinset, ∃ y ∈ f.supportFinset, x ≠ y := by
+  simpa using exists_pair_mem_support_ne hf
+
+theorem exists_mem_supportFinset_ne (hf : f ≠ 1) (a : α) : ∃ b ∈ f.supportFinset, a ≠ b := by
+  simpa using exists_mem_support_ne hf a
+
+theorem mem_supportFinset_iff_of_commute {g c : Perm α} (hgc : Commute g c) (x : α) :
+    g x ∈ c.supportFinset ↔ x ∈ c.supportFinset := by
+  simpa using mem_support_iff_of_commute hgc x
+
+theorem supportFinset_congr (h : f.supportFinset ⊆ g.supportFinset)
+    (h' : ∀ x ∈ g.supportFinset, f x = g x) : f = g :=
+  support_congr (by simpa using coe_subset.2 h) fun x hx => h' x (by simpa using hx)
+
+theorem supportFinset_pow_subset (σ : Perm α) (n : ℕ) :
+    (σ ^ n).supportFinset ⊆ σ.supportFinset := by simpa [← coe_subset] using support_pow_subset n
+
+@[deprecated (since := "2026-11-16")] alias support_pow_le := supportFinset_pow_subset
+
+theorem supportFinset_mul_subset (f g : Perm α) :
+    (f * g).supportFinset ⊆ f.supportFinset ∪ g.supportFinset := by
+  simpa [← coe_subset] using support_mul_subset f g
+
+@[deprecated (since := "2026-11-16")] alias support_mul_le := supportFinset_mul_subset
+
+theorem exists_mem_supportFinset_of_mem_supportFinset_prod {l : List (Perm α)} {x : α}
+    (hx : x ∈ l.prod.supportFinset) : ∃ f : Perm α, f ∈ l ∧ x ∈ f.supportFinset := by
+  simpa using exists_mem_support_of_mem_support_prod (by simpa using hx)
+
+theorem isInvariant_of_supportFinset_subset {c : Perm α} {s : Finset α} (hcs : c.supportFinset ⊆ s)
+    (x : α) : c x ∈ s ↔ x ∈ s :=
+  isInvariant_of_support_subset (by simpa using coe_subset.2 hcs) x
+
+@[deprecated (since := "2026-11-16")] alias isInvariant_of_support_le :=
+    isInvariant_of_supportFinset_subset
 
 /-- A permutation c is the extension of a restriction of g to s
   iff its support is contained in s and its restriction is that of g -/
-lemma ofSubtype_eq_iff {g c : Equiv.Perm α} {s : Finset α}
+lemma ofSubtype_subtypePerm_eq_iff_supportFinset_subset {g c : Equiv.Perm α} {s : Finset α}
     (hg : ∀ x, g x ∈ s ↔ x ∈ s) :
-    ofSubtype (g.subtypePerm hg) = c ↔
-      c.support ≤ s ∧
+    ofSubtype (g.subtypePerm hg) = c ↔ c.supportFinset ⊆ s ∧
       ∀ (hc' : ∀ x, c x ∈ s ↔ x ∈ s), c.subtypePerm hc' = g.subtypePerm hg := by
-  simp only [Equiv.ext_iff, subtypePerm_apply, Subtype.mk.injEq, Subtype.forall]
-  constructor
-  · intro h
-    constructor
-    · intro a ha
-      by_contra ha'
-      rw [mem_support, ← h a, ofSubtype_apply_of_not_mem (p := (· ∈ s)) _ ha'] at ha
-      exact ha rfl
-    · intro _ a ha
-      rw [← h a, ofSubtype_apply_of_mem (p := (· ∈ s)) _ ha, subtypePerm_apply]
-  · rintro ⟨hc, h⟩ a
-    specialize h (isInvariant_of_support_le hc)
-    by_cases ha : a ∈ s
-    · rw [h a ha, ofSubtype_apply_of_mem (p := (· ∈ s)) _ ha, subtypePerm_apply]
-    · rw [ofSubtype_apply_of_not_mem (p := (· ∈ s)) _ ha, eq_comm, ← notMem_support]
-      exact Finset.notMem_mono hc ha
+  simp [← coe_subset, ofSubtype_subtypePerm_eq_iff_support_subset hg]
 
-theorem support_ofSubtype {p : α → Prop} [DecidablePred p] (u : Perm (Subtype p)) :
-    (ofSubtype u).support = u.support.map (Function.Embedding.subtype p) := by
-  ext x
-  simp only [mem_support, ne_eq, Finset.mem_map, Function.Embedding.coe_subtype, Subtype.exists,
-    exists_and_right, exists_eq_right, not_iff_comm, not_exists, not_not]
-  by_cases hx : p x
-  · simp only [forall_prop_of_true hx, ofSubtype_apply_of_mem u hx, ← Subtype.coe_inj]
-  · simp only [forall_prop_of_false hx, ofSubtype_apply_of_not_mem u hx]
+@[deprecated (since := "2026-11-16")] alias ofSubtype_eq_iff :=
+    ofSubtype_subtypePerm_eq_iff_supportFinset_subset
 
-theorem mem_support_ofSubtype {p : α → Prop} [DecidablePred p] (x : α) (u : Perm (Subtype p)) :
-    x ∈ (ofSubtype u).support ↔ ∃ (hx : p x), ⟨x, hx⟩ ∈ u.support := by
-  simp [support_ofSubtype]
+theorem supportFinset_ofSubtype {p : α → Prop} [DecidablePred p] (u : Perm (Subtype p)) :
+    (ofSubtype u).supportFinset = u.supportFinset.map (Function.Embedding.subtype p) := by
+  simpa [← coe_inj] using support_ofSubtype u
 
-theorem pow_apply_mem_support {n : ℕ} {x : α} : (f ^ n) x ∈ f.support ↔ x ∈ f.support := by
-  simp only [mem_support, ne_eq, apply_pow_apply_eq_iff]
+theorem mem_supportFinset_ofSubtype {p : α → Prop} [DecidablePred p] (x : α)
+    (u : Perm (Subtype p)) :
+    x ∈ (ofSubtype u).supportFinset ↔ ∃ (hx : p x), ⟨x, hx⟩ ∈ u.supportFinset := by
+  simpa using mem_support_ofSubtype x u
 
-theorem zpow_apply_mem_support {n : ℤ} {x : α} : (f ^ n) x ∈ f.support ↔ x ∈ f.support := by
-  simp only [mem_support, ne_eq, apply_zpow_apply_eq_iff]
+theorem pow_apply_mem_supportFinset {n : ℕ} {x : α} :
+    (f ^ n) x ∈ f.supportFinset ↔ x ∈ f.supportFinset := by simp
 
-theorem pow_eq_on_of_mem_support (h : ∀ x ∈ f.support ∩ g.support, f x = g x) (k : ℕ) :
-    ∀ x ∈ f.support ∩ g.support, (f ^ k) x = (g ^ k) x := by
-  induction k with
-  | zero => simp
-  | succ k hk =>
-    intro x hx
-    rw [pow_succ, mul_apply, pow_succ, mul_apply, h _ hx, hk]
-    rwa [mem_inter, apply_mem_support, ← h _ hx, apply_mem_support, ← mem_inter]
+theorem zpow_apply_mem_supportFinset {n : ℤ} {x : α} :
+    (f ^ n) x ∈ f.supportFinset ↔ x ∈ f.supportFinset := by simp
 
-theorem disjoint_iff_disjoint_support : Disjoint f g ↔ _root_.Disjoint f.support g.support := by
-  simp [disjoint_iff_eq_or_eq, disjoint_iff, disjoint_iff, Finset.ext_iff,
-    imp_iff_not_or]
+theorem pow_eq_on_of_mem_supportFinset (h : ∀ x ∈ f.supportFinset ∩ g.supportFinset, f x = g x)
+    (k : ℕ) :
+    ∀ x ∈ f.supportFinset ∩ g.supportFinset, (f ^ k) x = (g ^ k) x := by
+  simpa using pow_eq_on_of_mem_support (by simpa using h) k
 
-theorem Disjoint.disjoint_support (h : Disjoint f g) : _root_.Disjoint f.support g.support :=
-  disjoint_iff_disjoint_support.1 h
+theorem disjoint_iff_disjoint_supportFinset :
+    f.Disjoint g ↔ _root_.Disjoint f.supportFinset g.supportFinset := by
+  simp [← disjoint_coe, disjoint_iff_disjoint_support]
 
-theorem Disjoint.support_mul (h : Disjoint f g) : (f * g).support = f.support ∪ g.support := by
-  refine le_antisymm (support_mul_le _ _) fun a => ?_
-  rw [mem_union, mem_support, mem_support, mem_support, mul_apply, ← not_and_or, not_imp_not]
-  exact
-    (h a).elim (fun hf h => ⟨hf, f.apply_eq_iff_eq.mp (h.trans hf.symm)⟩) fun hg h =>
-      ⟨congr(f $hg).symm.trans h, hg⟩
+theorem Disjoint.disjoint_supportFinset (h : f.Disjoint g) :
+    _root_.Disjoint f.supportFinset g.supportFinset :=
+  disjoint_iff_disjoint_supportFinset.1 h
 
-theorem support_prod_of_pairwise_disjoint (l : List (Perm α)) (h : l.Pairwise Disjoint) :
-    l.prod.support = (l.map support).foldr (· ∪ ·) ⊥ := by
-  induction l with
-  | nil => simp
-  | cons hd tl hl =>
-    rw [List.pairwise_cons] at h
-    have : Disjoint hd tl.prod := disjoint_prod_right _ h.left
-    simp [this.support_mul, hl h.right]
+theorem Disjoint.supportFinset_mul (h : f.Disjoint g) :
+    (f * g).supportFinset = f.supportFinset ∪ g.supportFinset := by
+  simpa [← coe_inj] using h.support_mul
 
-theorem support_prod_le (l : List (Perm α)) : l.prod.support ≤ (l.map support).foldr (· ∪ ·) ⊥ := by
-  induction l with
-  | nil => simp
-  | cons hd tl hl =>
-    rw [List.prod_cons, List.map_cons, List.foldr_cons]
-    refine (support_mul_le hd tl.prod).trans ?_
-    exact sup_le_sup le_rfl hl
+theorem supportFinset_prod_of_pairwise_disjoint (l : List (Perm α)) (h : l.Pairwise Perm.Disjoint) :
+    l.prod.supportFinset = (l.map supportFinset).foldr (· ∪ ·) ⊥ := by
+  simpa [← coe_inj, coe_foldr_union_map] using support_prod_of_pairwise_disjoint l h
 
-theorem support_zpow_le (σ : Perm α) (n : ℤ) : (σ ^ n).support ≤ σ.support := fun _ h1 =>
-  mem_support.mpr fun h2 => mem_support.mp h1 (zpow_apply_eq_self_of_apply_eq_self h2 n)
+theorem supportFinset_prod_subset (l : List (Perm α)) :
+    l.prod.supportFinset ⊆ (l.map supportFinset).foldr (· ∪ ·) ⊥ := by
+  simpa [← l.prod.supportFinset.coe_subset, coe_foldr_union_map] using support_prod_subset l
+
+@[deprecated (since := "2026-11-16")] alias support_prod_le := supportFinset_prod_subset
+
+theorem supportFinset_zpow_subset (σ : Perm α) (n : ℤ) :
+    (σ ^ n).supportFinset ⊆ σ.supportFinset := by
+  simpa [← coe_subset] using support_zpow_subset n
+
+@[deprecated (since := "2026-11-16")] alias support_zpow_le := supportFinset_zpow_subset
 
 @[simp]
-theorem support_swap {x y : α} (h : x ≠ y) : support (swap x y) = {x, y} := by
-  grind [support]
+theorem supportFinset_swap {x y : α} (h : x ≠ y) : supportFinset (swap x y) = {x, y} := by
+  simp [h, ← coe_inj]
 
-theorem support_swap_iff (x y : α) : support (swap x y) = {x, y} ↔ x ≠ y := by
-  refine ⟨fun h => ?_, fun h => support_swap h⟩
-  rintro rfl
-  simp [Finset.ext_iff] at h
+theorem supportFinset_swap_iff (x y : α) : supportFinset (swap x y) = {x, y} ↔ x ≠ y := by
+  simp [← coe_inj, support_swap_iff]
 
-theorem support_swap_mul_swap {x y z : α} (h : List.Nodup [x, y, z]) :
-    support (swap x y * swap y z) = {x, y, z} := by
-  simp only [List.not_mem_nil, and_true, List.mem_cons, not_false_iff, List.nodup_cons,
-    and_self_iff, List.nodup_nil] at h
-  push Not at h
-  apply le_antisymm
-  · convert support_mul_le (swap x y) (swap y z) using 1
-    rw [support_swap h.left.left, support_swap h.right.left]
-    simp [-Finset.union_singleton]
-  · intro
-    simp only [mem_insert, mem_singleton]
-    rintro (rfl | rfl | rfl | _) <;>
-      simp [swap_apply_of_ne_of_ne, h.left.left, h.left.left.symm, h.left.right.symm,
-        h.left.right.left.symm, h.right.left.symm]
+theorem supportFinset_swap_mul_swap {x y z : α} (h : List.Nodup [x, y, z]) :
+    supportFinset (swap x y * swap y z) = {x, y, z} := by
+  simpa [← coe_inj] using support_swap_mul_swap h
 
-theorem support_swap_mul_ge_support_sdiff (f : Perm α) (x y : α) :
-    f.support \ {x, y} ≤ (swap x y * f).support := by
-  intro
-  simp only [and_imp, Perm.coe_mul, Function.comp_apply, Ne, mem_support, mem_insert, mem_sdiff,
-    mem_singleton]
-  push Not
-  rintro ha ⟨hx, hy⟩ H
-  rw [swap_apply_eq_iff, swap_apply_of_ne_of_ne hx hy] at H
-  exact ha H
+theorem supportFinset_sdiff_subset_supportFinset_swap_mul (f : Perm α) (x y : α) :
+    f.supportFinset \ {x, y} ⊆ (swap x y * f).supportFinset := by
+  simpa [← coe_subset] using support_sdiff_subset_support_swap_mul f x y
+
+@[deprecated (since := "2026-11-16")] alias support_swap_mul_ge_support_sdiff :=
+    supportFinset_sdiff_subset_supportFinset_swap_mul
 
 @[deprecated (since := "2026-06-03")]
-alias support_swap_mul_ge_support_diff := support_swap_mul_ge_support_sdiff
+alias support_swap_mul_ge_support_diff := supportFinset_sdiff_subset_supportFinset_swap_mul
 
-theorem support_swap_mul_eq (f : Perm α) (x : α) (h : f (f x) ≠ x) :
-    (swap x (f x) * f).support = f.support \ {x} := by
-  by_cases hx : f x = x
-  · simp [hx, sdiff_singleton_eq_erase, notMem_support.mpr hx, erase_eq_of_notMem, pull_end]
-  ext z
-  by_cases hzx : z = x
-  · simp [hzx]
-  by_cases hzf : z = f x
-  · simp [hzf, hx, h, swap_apply_of_ne_of_ne]
-  by_cases hzfx : f z = x
-  · simp [Ne.symm hzx, hzx, Ne.symm hzf, hzfx]
-  · simp [hzx, hzfx, f.injective.ne hzx, swap_apply_of_ne_of_ne]
+theorem supportFinset_swap_mul_eq (f : Perm α) (x : α) (h : f (f x) ≠ x) :
+    (swap x (f x) * f).supportFinset = f.supportFinset \ {x} := by
+  simpa [← coe_inj] using support_swap_mul_eq f x h
 
-theorem mem_support_swap_mul_imp_mem_support_ne {x y : α} (hy : y ∈ support (swap x (f x) * f)) :
-    y ∈ support f ∧ y ≠ x := by
-  simp only [mem_support, swap_apply_def, mul_apply, f.injective.eq_iff] at *
-  grind
+theorem mem_supportFinset_swap_mul_imp_mem_supportFinset_ne {x y : α}
+    (hy : y ∈ supportFinset (swap x (f x) * f)) :
+    y ∈ supportFinset f ∧ y ≠ x := by
+  simpa using mem_support_swap_mul_imp_mem_support_ne (by simpa using hy)
 
-theorem Disjoint.mem_imp (h : Disjoint f g) {x : α} (hx : x ∈ f.support) : x ∉ g.support :=
-  disjoint_left.mp h.disjoint_support hx
+theorem eq_on_supportFinset_mem_disjoint {l : List (Perm α)} (h : f ∈ l)
+    (hl : l.Pairwise Perm.Disjoint) :
+    ∀ x ∈ f.supportFinset, f x = l.prod x := by
+  simpa using eq_on_support_mem_disjoint h hl
 
-theorem eq_on_support_mem_disjoint {l : List (Perm α)} (h : f ∈ l) (hl : l.Pairwise Disjoint) :
-    ∀ x ∈ f.support, f x = l.prod x := by
-  induction l with
-  | nil => simp at h
-  | cons hd tl IH =>
-    intro x hx
-    rw [List.pairwise_cons] at hl
-    rw [List.mem_cons] at h
-    rcases h with (rfl | h)
-    · rw [List.prod_cons, mul_apply,
-        notMem_support.mp ((disjoint_prod_right tl hl.left).mem_imp hx)]
-    · rw [List.prod_cons, mul_apply, ← IH h hl.right _ hx, eq_comm, ← notMem_support]
-      refine (hl.left _ h).symm.mem_imp ?_
-      simpa using hx
+theorem Disjoint.mono_supportFinset {x y : Perm α} (h : f.Disjoint g)
+    (hf : x.supportFinset ⊆ f.supportFinset)
+    (hg : y.supportFinset ⊆ g.supportFinset) : x.Disjoint y :=
+  h.mono (by simpa using coe_subset.2 hf) (by simpa using coe_subset.2 hg)
 
-theorem Disjoint.mono {x y : Perm α} (h : Disjoint f g) (hf : x.support ≤ f.support)
-    (hg : y.support ≤ g.support) : Disjoint x y := by
-  rw [disjoint_iff_disjoint_support] at h ⊢
-  exact h.mono hf hg
+theorem supportFinset_subset_prod_of_mem {l : List (Perm α)} (h : f ∈ l)
+    (hl : l.Pairwise Perm.Disjoint) :
+    f.supportFinset ⊆ l.prod.supportFinset := by
+  simpa [← coe_subset] using support_subset_prod_of_mem h hl
 
-theorem support_le_prod_of_mem {l : List (Perm α)} (h : f ∈ l) (hl : l.Pairwise Disjoint) :
-    f.support ≤ l.prod.support := by
-  intro x hx
-  rwa [mem_support, ← eq_on_support_mem_disjoint h hl _ hx, ← mem_support]
+@[deprecated (since := "2026-11-16")] alias support_le_prod_of_mem :=
+    supportFinset_subset_prod_of_mem
 
 section ExtendDomain
 
 variable {β : Type*} [DecidableEq β] [Fintype β] {p : β → Prop} [DecidablePred p]
 
 @[simp]
-theorem support_extend_domain (f : α ≃ Subtype p) {g : Perm α} :
-    support (g.extendDomain f) = g.support.map f.asEmbedding := by
-  ext b
-  simp only [mem_map, Ne,
-    mem_support]
-  by_cases pb : p b
-  · rw [extendDomain_apply_subtype _ _ pb]
-    grind [asEmbedding_apply]
-  · rw [extendDomain_apply_not_subtype _ _ pb]
-    simp only [not_exists, false_iff, not_and, not_true]
-    rintro a _ rfl
-    exact pb (Subtype.prop _)
+theorem supportFinset_extend_domain (f : α ≃ Subtype p) {g : Perm α} :
+    supportFinset (g.extendDomain f) = g.supportFinset.map f.asEmbedding := by
+  simp [← coe_inj]
 
 end ExtendDomain
 
-end support
-
-@[simp]
-theorem support_subtypePerm [DecidableEq α] {s : Finset α} (f : Perm α) (h) :
-    (f.subtypePerm h : Perm s).support = ({x | f x ≠ x} : Finset s) := by
-  ext; simp [Subtype.ext_iff]
-
 section Conjugation
 
-variable [Fintype α] [DecidableEq α] {σ τ : Perm α}
+@[simp]
+theorem supportFinset_conj : (f * g * f⁻¹).supportFinset = g.supportFinset.map f.toEmbedding := by
+  simp [← coe_inj]
 
 @[simp]
-theorem support_conj : (σ * τ * σ⁻¹).support = τ.support.map σ.toEmbedding := by
-  ext
-  simp only [mem_map_equiv, Perm.coe_mul, Function.comp_apply, Ne, Perm.mem_support,
-    Equiv.eq_symm_apply, inv_def]
+theorem supportFinset_conj_inv :
+    (f⁻¹ * g * f).supportFinset = g.supportFinset.map f⁻¹.toEmbedding := by
+  simp [← coe_inj]
 
 end Conjugation
+
+end supportFinset
+
+@[simp]
+theorem supportFinset_subtypePerm [DecidableEq α] {s : Finset α} (f : Perm α) (h) :
+    (f.subtypePerm h : Perm s).supportFinset = ({x | f x ≠ x} : Finset s) := by
+  ext; simp [Subtype.ext_iff]
 
 end Equiv.Perm

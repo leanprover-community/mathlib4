@@ -9,132 +9,132 @@ public import Mathlib.Data.Fintype.Card
 public import Mathlib.GroupTheory.Perm.Support.Finset.Basic
 
 /-!
-# Cardinality of the support of a permutation
+# Cardinality of the `Finset`-valued support of a permutation
+
+This file studies the cardinality of `Equiv.Perm.supportFinset`. The results mirror those for
+the `Set`-valued `Equiv.Perm.support` in `Mathlib/GroupTheory/Perm/Support/Card.lean`, but are
+proved directly, so that this file does not depend on `Set.encard` or `Set.ncard`.
 
 ## Main statements
 
 In the following, `f g : Equiv.Perm α`, where `α` is a `Fintype` with decidable equality.
 
+* `Equiv.Perm.card_supportFinset_le_one`: `#f.supportFinset ≤ 1` iff `f = 1`. In particular, the
+  support of `f ≠ 1` has at least two elements (`Equiv.Perm.two_le_card_supportFinset_of_ne_one`).
+* `Equiv.Perm.card_supportFinset_eq_two`: `#f.supportFinset = 2` iff `f` is a swap.
+* `Equiv.Perm.Disjoint.card_supportFinset_mul`: the support of a product of disjoint permutations
+  has cardinality the sum of the cardinalities.
 * `Equiv.Perm.fixed_point_card_lt_of_ne_one f` says that `f` has
   strictly less than `Fintype.card α - 1` fixed points, unless `f = 1`.
-  (Equivalently, `f.support` has at least 2 elements.)
 -/
+
+assert_not_exists Set.encard Set.ncard Finset.noncommProd
 
 public section
 
-open Equiv Finset Function
+open Finset
 
 namespace Equiv.Perm
 
-variable {α : Type*}
+variable {α : Type*} [DecidableEq α] [Fintype α] {f g : Perm α}
 
-section support
+theorem card_supportFinset_eq_zero : #f.supportFinset = 0 ↔ f = 1 := by
+  rw [Finset.card_eq_zero, supportFinset_eq_empty_iff]
 
-variable [DecidableEq α] [Fintype α] {f g : Perm α}
+@[deprecated (since := "2026-11-16")] alias card_support_eq_zero := card_supportFinset_eq_zero
 
-section ExtendDomain
+theorem card_supportFinset_ne_one (f : Perm α) : #f.supportFinset ≠ 1 := by
+  simp [Finset.card_eq_one, supportFinset_ne_singleton]
 
-variable {β : Type*} [DecidableEq β] [Fintype β] {p : β → Prop} [DecidablePred p]
-
-theorem card_support_extend_domain (f : α ≃ Subtype p) {g : Perm α} :
-    #(g.extendDomain f).support = #g.support := by simp
-
-end ExtendDomain
-
-section Card
-
-theorem card_support_eq_zero {f : Perm α} : #f.support = 0 ↔ f = 1 := by
-  rw [Finset.card_eq_zero, support_eq_empty_iff]
-
-theorem one_lt_card_support_of_ne_one {f : Perm α} (h : f ≠ 1) : 1 < #f.support := by
-  simp_rw [one_lt_card_iff, mem_support, ← not_or]
-  contrapose! h
-  ext a
-  specialize h (f a) a
-  rwa [apply_eq_iff_eq, or_self_iff, or_self_iff] at h
-
-theorem card_support_ne_one (f : Perm α) : #f.support ≠ 1 := by
-  by_cases h : f = 1
-  · exact ne_of_eq_of_ne (card_support_eq_zero.mpr h) zero_ne_one
-  · exact ne_of_gt (one_lt_card_support_of_ne_one h)
+@[deprecated (since := "2026-11-16")] alias card_support_ne_one := card_supportFinset_ne_one
 
 @[simp]
-theorem card_support_le_one {f : Perm α} : #f.support ≤ 1 ↔ f = 1 := by
-  rw [le_iff_lt_or_eq, Nat.lt_succ_iff, Nat.le_zero, card_support_eq_zero, or_iff_not_imp_right,
-    imp_iff_right f.card_support_ne_one]
+theorem card_supportFinset_le_one : #f.supportFinset ≤ 1 ↔ f = 1 := by
+  rw [Nat.le_one_iff_eq_zero_or_eq_one, card_supportFinset_eq_zero]
+  exact or_iff_left (card_supportFinset_ne_one f)
 
-theorem two_le_card_support_of_ne_one {f : Perm α} (h : f ≠ 1) : 2 ≤ #f.support :=
-  one_lt_card_support_of_ne_one h
-
-theorem card_support_swap_mul {f : Perm α} {x : α} (hx : f x ≠ x) :
-    #(swap x (f x) * f).support < #f.support :=
-  Finset.card_lt_card
-    ⟨fun _ hz => (mem_support_swap_mul_imp_mem_support_ne hz).left, fun h =>
-      absurd (h (mem_support.2 hx)) (mt mem_support.1 (by simp))⟩
-
-theorem card_support_swap {x y : α} (hxy : x ≠ y) : #(swap x y).support = 2 :=
-  show #(swap x y).support = #⟨x ::ₘ y ::ₘ 0, by simp [hxy]⟩ from
-    congr(card $(by simp [support_swap hxy, *, Finset.ext_iff]))
+@[deprecated (since := "2026-11-16")] alias card_support_le_one := card_supportFinset_le_one
 
 @[simp]
-theorem card_support_eq_two {f : Perm α} : #f.support = 2 ↔ IsSwap f := by
-  constructor <;> intro h
-  · obtain ⟨x, t, hmem, hins, ht⟩ := card_eq_succ.1 h
-    obtain ⟨y, rfl⟩ := card_eq_one.1 ht
-    rw [mem_singleton] at hmem
-    refine ⟨x, y, hmem, ?_⟩
-    ext a
-    have key : ∀ b, f b ≠ b ↔ _ := fun b => by rw [← mem_support, ← hins, mem_insert, mem_singleton]
-    by_cases ha : f a = a
-    · have ha' := not_or.mp (mt (key a).mpr (not_not.mpr ha))
-      rw [ha, swap_apply_of_ne_of_ne ha'.1 ha'.2]
-    · have ha' := (key (f a)).mp (mt f.apply_eq_iff_eq.mp ha)
-      obtain rfl | rfl := (key a).mp ha
-      · rw [Or.resolve_left ha' ha, swap_apply_left]
-      · rw [Or.resolve_right ha' ha, swap_apply_right]
-  · obtain ⟨x, y, hxy, rfl⟩ := h
-    exact card_support_swap hxy
+theorem one_lt_card_supportFinset_iff : 1 < #f.supportFinset ↔ f ≠ 1 := by
+  rw [← not_le, card_supportFinset_le_one]
 
-theorem Disjoint.card_support_mul (h : Disjoint f g) :
-    #(f * g).support = #f.support + #g.support := by
-  rw [← Finset.card_union_of_disjoint]
-  · congr
-    ext
-    simp [h.support_mul]
-  · simpa using h.disjoint_support
+theorem one_lt_card_supportFinset_of_ne_one (h : f ≠ 1) : 1 < #f.supportFinset :=
+  one_lt_card_supportFinset_iff.mpr h
 
-theorem card_support_prod_list_of_pairwise_disjoint {l : List (Perm α)} (h : l.Pairwise Disjoint) :
-    #l.prod.support = (l.map (card ∘ support)).sum := by
-  induction l with
-  | nil => exact card_support_eq_zero.mpr rfl
-  | cons a t ih =>
-    obtain ⟨ha, ht⟩ := List.pairwise_cons.1 h
-    rw [List.prod_cons, List.map_cons, List.sum_cons, ← ih ht]
-    exact (disjoint_prod_right _ ha).card_support_mul
+@[deprecated (since := "2026-11-16")] alias one_lt_card_support_of_ne_one :=
+    one_lt_card_supportFinset_of_ne_one
 
-end Card
+theorem two_le_card_supportFinset_iff : 2 ≤ #f.supportFinset ↔ f ≠ 1 :=
+  Nat.add_one_le_iff.trans one_lt_card_supportFinset_iff
 
-end support
+theorem two_le_card_supportFinset_of_ne_one (h : f ≠ 1) : 2 ≤ #f.supportFinset :=
+  two_le_card_supportFinset_iff.mpr h
 
-section FixedPoints
+@[deprecated (since := "2026-11-16")] alias two_le_card_support_of_ne_one :=
+    two_le_card_supportFinset_of_ne_one
 
-/-!
-### Fixed points
--/
+@[simp]
+theorem card_supportFinset_eq_two : #f.supportFinset = 2 ↔ IsSwap f := by
+  simp_rw [Finset.card_eq_two, ne_eq, supportFinset_eq_pair_iff, ← and_assoc, and_self,
+    and_assoc, isSwap_iff_exists_apply]
 
-theorem fixed_point_card_lt_of_ne_one [DecidableEq α] [Fintype α] {σ : Perm α} (h : σ ≠ 1) :
-    #{x | σ x = x} < Fintype.card α - 1 := by
-  rw [Nat.lt_sub_iff_add_lt, ← Nat.lt_sub_iff_add_lt', ← Finset.card_compl, Finset.compl_filter]
-  exact one_lt_card_support_of_ne_one h
+@[deprecated (since := "2026-11-16")] alias card_support_eq_two := card_supportFinset_eq_two
 
-end FixedPoints
+theorem card_supportFinset_swap {x y : α} (hxy : x ≠ y) : #(swap x y).supportFinset = 2 := by
+  rw [supportFinset_swap hxy, card_pair hxy]
 
-section Conjugation
+@[deprecated (since := "2026-11-16")] alias card_support_swap := card_supportFinset_swap
 
-variable [Fintype α] [DecidableEq α] {σ τ : Perm α}
+theorem Disjoint.card_supportFinset_mul (h : f.Disjoint g) :
+    #(f * g).supportFinset = #f.supportFinset + #g.supportFinset := by
+  rw [h.supportFinset_mul, card_union_of_disjoint h.disjoint_supportFinset]
 
-theorem card_support_conj : #(σ * τ * σ⁻¹).support = #τ.support := by simp
+@[deprecated (since := "2026-11-16")] alias Disjoint.card_support_mul :=
+    Disjoint.card_supportFinset_mul
 
-end Conjugation
+theorem card_supportFinset_prod_list_of_pairwise_disjoint {l : List (Perm α)}
+    (h : l.Pairwise Perm.Disjoint) :
+    #l.prod.supportFinset = (l.map (card ∘ supportFinset)).sum := by
+  induction h with
+  | nil => simp
+  | cons ha hl IH =>
+    rw [List.prod_cons, List.map_cons, List.sum_cons, ← IH]
+    exact (disjoint_prod_right _ ha).card_supportFinset_mul
+
+@[deprecated (since := "2026-11-16")] alias card_support_prod_list_of_pairwise_disjoint :=
+    card_supportFinset_prod_list_of_pairwise_disjoint
+
+theorem card_supportFinset_conj : #(f * g * f⁻¹).supportFinset = #g.supportFinset := by
+  rw [supportFinset_conj, card_map]
+
+@[deprecated (since := "2026-11-16")] alias card_support_conj := card_supportFinset_conj
+
+theorem card_supportFinset_extend_domain {β : Type*} [DecidableEq β] [Fintype β] {p : β → Prop}
+    [DecidablePred p] (e : α ≃ Subtype p) :
+    #(g.extendDomain e).supportFinset = #g.supportFinset := by
+  rw [supportFinset_extend_domain, card_map]
+
+@[deprecated (since := "2026-11-16")] alias card_support_extend_domain :=
+    card_supportFinset_extend_domain
+
+theorem card_supportFinset_swap_mul {x : α} (hx : f x ≠ x) :
+    #(swap x (f x) * f).supportFinset < #f.supportFinset :=
+  have h : (swap x (f x) * f).supportFinset ⊆ f.supportFinset := fun _ hz =>
+    (mem_supportFinset_swap_mul_imp_mem_supportFinset_ne hz).left
+  card_lt_card ⟨h, fun h =>
+    absurd (h (mem_supportFinset_iff.2 hx)) (mt mem_supportFinset_iff.1 (by simp))⟩
+
+@[deprecated (since := "2026-11-16")] alias card_support_swap_mul := card_supportFinset_swap_mul
+
+theorem fixed_point_card_add_two_le_of_ne_one (h : f ≠ 1) :
+    #{x | f x = x} + 2 ≤ Fintype.card α := by
+  have hc : #{x | f x = x} = #f.supportFinsetᶜ := by congr 1; ext; simp [mem_supportFinset_iff]
+  rw [hc, Nat.add_comm, ← card_add_card_compl f.supportFinset]
+  exact Nat.add_le_add_right (two_le_card_supportFinset_of_ne_one h) _
+
+theorem fixed_point_card_lt_of_ne_one (h : f ≠ 1) : #{x | f x = x} < Fintype.card α - 1 := by
+  have := fixed_point_card_add_two_le_of_ne_one h
+  omega
 
 end Equiv.Perm
