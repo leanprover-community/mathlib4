@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Algebra.Group.Submonoid.BigOperators
+public import Mathlib.Algebra.Group.Submonoid.Membership
 public import Mathlib.Data.Set.Finite.Range
 public import Mathlib.SetTheory.Cardinal.NatCard
 
@@ -276,3 +277,47 @@ lemma _root_.Fintype.card_coeSort_range [Fintype G] [DecidableEq N] {f : G →* 
   Set.card_range_of_injective hf
 
 end MonoidHom
+
+section Powers
+
+variable {α : Type*} [Monoid α] {a : α}
+
+@[to_additive]
+lemma pow_injOn_Iic_of_forall_lt_ne {n : ℕ} (h : ∀ k < n, a ^ k ≠ a ^ n) :
+    Set.InjOn (a ^ ·) (.Iic n) := by
+  intro i hi j hj hij
+  rw [Set.mem_Iic] at hi hj
+  wlog hlt : i < j generalizing i j
+  · exact le_antisymm (not_lt.mp fun hji ↦ hji.ne (this hj hi hij.symm hji)) (not_lt.mp hlt)
+  refine (h (n - (j - i)) (by omega) ?_).elim
+  rw [show n - (j - i) = n - j + i by omega, pow_add, show a ^ i = a ^ j from hij, ← pow_add,
+    Nat.sub_add_cancel hj]
+
+@[to_additive]
+theorem surjOn_pow_Iio_card [Finite α] (a : α) :
+    Set.SurjOn (a ^ ·) (.Iio (Nat.card α)) (Submonoid.powers a) := by
+  classical
+  intro x hx
+  have := Fintype.ofFinite α
+  have hinj := pow_injOn_Iic_of_forall_lt_ne (a := a) (n := Nat.find hx)
+    fun k hk h ↦ Nat.find_min hx hk (h.trans (Nat.find_spec hx))
+  have hcard : Nat.find hx + 1 ≤ Nat.card α := by
+    simpa only [Fintype.card_fin, Nat.card_eq_fintype_card] using Fintype.card_le_of_injective
+      (fun k : Fin (Nat.find hx + 1) ↦ a ^ (k : ℕ))
+      (fun i j h ↦ Fin.ext (hinj (Nat.le_of_lt_succ i.isLt) (Nat.le_of_lt_succ j.isLt) h))
+  exact ⟨Nat.find hx, hcard, Nat.find_spec hx⟩
+
+@[to_additive]
+theorem bijOn_pow_Iio_card_of_powers_eq_top [Finite α] (ha : Submonoid.powers a = ⊤) :
+    Set.BijOn (a ^ ·) (.Iio (Nat.card α)) .univ := by
+  have := Fintype.ofFinite α
+  have hsurj : Function.Surjective fun k : Fin (Nat.card α) ↦ a ^ (k : ℕ) := fun x ↦ by
+    obtain ⟨n, hn, rfl⟩ := surjOn_pow_Iio_card a (ha.ge (Submonoid.mem_top x))
+    exact ⟨⟨n, hn⟩, rfl⟩
+  have hbij := (Fintype.bijective_iff_surjective_and_card _).mpr
+    ⟨hsurj, by simp [Nat.card_eq_fintype_card]⟩
+  exact ⟨Set.mapsTo_univ _ _,
+    fun i hi j hj hij ↦ congrArg Fin.val (hbij.injective (a₁ := ⟨i, hi⟩) (a₂ := ⟨j, hj⟩) hij),
+    fun x _ ↦ let ⟨k, hk⟩ := hbij.surjective x; ⟨k, k.isLt, hk⟩⟩
+
+end Powers

@@ -8,8 +8,6 @@ module
 public import Mathlib.Data.ZMod.QuotientGroup
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 
-import Mathlib.Algebra.Group.Submonoid.Finite
-
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
