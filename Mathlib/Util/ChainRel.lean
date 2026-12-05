@@ -50,13 +50,21 @@ open Lean Elab Term Command Parser
 /-- A relation symbol that may appear in a chain such as `a < b ≤ c`. -/
 declare_syntax_cat chainRelOp
 
+/-- `<` may appear in a relation chain. -/
 syntax " < " : chainRelOp
+/-- `≤` may appear in a relation chain. -/
 syntax " ≤ " : chainRelOp
+/-- `>` may appear in a relation chain. -/
 syntax " > " : chainRelOp
+/-- `≥` may appear in a relation chain. -/
 syntax " ≥ " : chainRelOp
+/-- `=` may appear in a relation chain. -/
 syntax " = " : chainRelOp
+/-- `<=` may appear in a relation chain. -/
 syntax " <= " : chainRelOp
+/-- `>=` may appear in a relation chain. -/
 syntax " >= " : chainRelOp
+/-- `∈` may appear in a relation chain. -/
 syntax " ∈ " : chainRelOp
 
 /-- Parse a syntax category, skipping the antiquotation parser.
@@ -88,8 +96,9 @@ This parser requires at least two relations. -/
 syntax:50 (name := chainRel) (priority := low)
   term:51 atomic(chainRelToken term:51 (chainRelToken term:51)+) : term
 
--- The `∈` notation parses its right-hand side at precedence 50, so `a ∈ b ∈ c` is one span for
--- both parsers. This copy has a higher priority and only matches `∈`.
+/-- `a ∈ b ∈ c` expands to `a ∈ b ∧ b ∈ c`.
+The built-in `∈` notation parses its right-hand side at precedence 50, so this parser has a higher
+priority and only matches `∈`. -/
 syntax:50 (name := chainRelMem) (priority := default + 1)
   term:51 atomic(" ∈ " term:51 (" ∈ " term:51)+) : term
 
@@ -161,4 +170,6 @@ elab "register_chain_rel " atomStx:str : command => do
   match runParserCategory (← getEnv) `chainRelOp atom with
   | .ok _ => throwError "`{atom}` is already a chainable relation."
   | .error _ => pure ()
-  elabCommand (← `(command| syntax $(Syntax.mkStrLit atom):str : chainRelOp))
+  elabCommand (← `(command|
+    /-- This symbol may appear in a relation chain, as in `a < b ≤ c`. -/
+    syntax $(Syntax.mkStrLit atom):str : chainRelOp))
