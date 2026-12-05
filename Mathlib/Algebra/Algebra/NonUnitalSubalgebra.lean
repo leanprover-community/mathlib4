@@ -143,7 +143,6 @@ theorem coe_toNonUnitalSubsemiring (S : NonUnitalSubalgebra R A) :
 theorem mem_toSubmodule (S : NonUnitalSubalgebra R A) {x} : x ∈ S.toSubmodule ↔ x ∈ S :=
   Iff.rfl
 
-@[simp]
 theorem coe_toSubmodule (S : NonUnitalSubalgebra R A) : (↑S.toSubmodule : Set A) = S :=
   rfl
 
@@ -186,7 +185,6 @@ theorem mem_toNonUnitalSubring {S : NonUnitalSubalgebra R A} {x} :
     x ∈ S.toNonUnitalSubring ↔ x ∈ S :=
   Iff.rfl
 
-@[simp]
 theorem coe_toNonUnitalSubring (S : NonUnitalSubalgebra R A) :
     (↑S.toNonUnitalSubring : Set A) = S :=
   rfl
@@ -205,7 +203,6 @@ section
 
 /-! `NonUnitalSubalgebra`s inherit structure from their `NonUnitalSubsemiring` / `Semiring`
 coercions. -/
-
 
 instance toNonUnitalNonAssocSemiring [CommSemiring R] [NonUnitalNonAssocSemiring A] [Module R A]
     (S : NonUnitalSubalgebra R A) : NonUnitalNonAssocSemiring S :=
@@ -310,7 +307,6 @@ protected theorem coe_sub {R : Type u} {A : Type v} [CommRing R] [Ring A] [Algeb
     {S : NonUnitalSubalgebra R A} (x y : S) : (↑(x - y) : A) = ↑x - ↑y :=
   rfl
 
-@[simp, norm_cast]
 theorem coe_smul [SMul R' R] [SMul R' A] [IsScalarTower R' R A] (r : R') (x : S) :
     ↑(r • x) = r • (x : A) :=
   rfl
@@ -571,7 +567,7 @@ theorem adjoin_toSubmodule (s : Set A) :
 theorem subset_adjoin {s : Set A} : s ⊆ adjoin R s :=
   NonUnitalSubsemiring.subset_closure.trans Submodule.subset_span
 
-@[aesop 80% (rule_sets := [SetLike])]
+@[aesop 80% (rule_sets := [SetLike]), membership .]
 theorem mem_adjoin_of_mem {s : Set A} {x : A} (hx : x ∈ s) : x ∈ adjoin R s := subset_adjoin R hx
 
 @[simp]
@@ -735,11 +731,11 @@ theorem toNonUnitalSubring_eq_top {R A : Type*} [CommRing R] [Ring A] [Algebra R
   simp [← SetLike.coe_set_eq]
 
 theorem mem_sup_left {S T : NonUnitalSubalgebra R A} : ∀ {x : A}, x ∈ S → x ∈ S ⊔ T := by
-  rw [← IsConcreteLE.le_iff]
+  rw [← le_iff_mem_imp_mem]
   exact le_sup_left
 
 theorem mem_sup_right {S T : NonUnitalSubalgebra R A} : ∀ {x : A}, x ∈ T → x ∈ S ⊔ T := by
-  rw [← IsConcreteLE.le_iff]
+  rw [← le_iff_mem_imp_mem]
   exact le_sup_right
 
 theorem mul_mem_sup {S T : NonUnitalSubalgebra R A} {x y : A} (hx : x ∈ S) (hy : y ∈ T) :
@@ -823,6 +819,10 @@ theorem mem_bot {x : A} : x ∈ (⊥ : NonUnitalSubalgebra R A) ↔ x = 0 :=
 theorem toSubmodule_bot : (⊥ : NonUnitalSubalgebra R A).toSubmodule = ⊥ := by
   ext
   simp only [mem_bot, NonUnitalSubalgebra.mem_toSubmodule, Submodule.mem_bot]
+
+-- This lemma isn't simp because `NonUnitalSubalgebra.toSubmodule` is reducible.
+theorem toSubmodule_eq_bot {S : NonUnitalSubalgebra R A} : S.toSubmodule = ⊥ ↔ S = ⊥ :=
+  NonUnitalSubalgebra.toSubmodule_injective.eq_iff' toSubmodule_bot
 
 @[simp, norm_cast]
 theorem coe_bot : ((⊥ : NonUnitalSubalgebra R A) : Set A) = {0} := by
@@ -919,7 +919,6 @@ theorem prod_inf_prod {S T : NonUnitalSubalgebra R A} {S₁ T₁ : NonUnitalSuba
 
 end Prod
 
-
 /-- The map `S → T` when `S` is a non-unital subalgebra contained in the non-unital subalgebra `T`.
 
 This is the non-unital subalgebra version of `Submodule.inclusion`, or `Subring.inclusion` -/
@@ -967,7 +966,7 @@ instance _root_.NonUnitalAlgHom.subsingleton [Subsingleton (NonUnitalSubalgebra 
         Subsingleton.elim (⊤ : NonUnitalSubalgebra R A) ⊥ ▸ mem_top
       (mem_bot.mp this).symm ▸ (map_zero f).trans (map_zero g).symm⟩
 
-section SuprLift
+section iSupLift
 
 variable {ι : Sort*}
 
@@ -1029,7 +1028,7 @@ noncomputable def iSupLift [Nonempty ι] (K : ι → NonUnitalSubalgebra R A) (d
           dsimp
           apply Set.iUnionLift_unary (coe_iSup_of_directed dir) _ (fun _ x => r • x)
             (fun _ _ => rfl)
-          all_goals simp }
+          simp }
 
 variable [Nonempty ι] {K : ι → NonUnitalSubalgebra R A} {dir : Directed (· ≤ ·) K}
   {f : ∀ i, K i →ₙₐ[R] B} {hf : ∀ (i j : ι) (h : K i ≤ K j), f i = (f j).comp (inclusion h)}
@@ -1062,7 +1061,7 @@ theorem iSupLift_of_mem {i : ι} (x : T) (hx : (x : A) ∈ K i) :
   dsimp [iSupLift]
   apply Set.iUnionLift_of_mem
 
-end SuprLift
+end iSupLift
 
 end NonAssoc
 

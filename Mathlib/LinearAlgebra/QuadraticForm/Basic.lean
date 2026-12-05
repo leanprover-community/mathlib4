@@ -7,7 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
-public import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
+
+import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
 
 /-!
 # Quadratic maps
@@ -405,7 +406,7 @@ instance : SMul S (QuadraticMap R M N) :=
         letI := SMulCommClass.symm S R N
         ⟨a • B, by simp [h]⟩ }⟩
 
-instance : IsSMulApply S (QuadraticMap R M N) M N where
+instance : IsSMulApply S (QuadraticMap R M N) where
 
 @[deprecated (since := "2026-07-27")] alias coeFn_smul := FunLike.coe_smul
 
@@ -424,7 +425,7 @@ instance : Zero (QuadraticMap R M N) :=
       toFun_smul := fun a _ => by simp only [smul_zero]
       exists_companion' := ⟨0, fun _ _ => by simp only [add_zero, LinearMap.zero_apply]⟩ }⟩
 
-instance : IsZeroApply (QuadraticMap R M N) M N where
+instance : IsZeroApply (QuadraticMap R M N) where
 
 @[deprecated (since := "2026-07-27")] alias coeFn_zero := FunLike.coe_zero
 
@@ -443,7 +444,7 @@ instance : Add (QuadraticMap R M N) :=
         ⟨B + B', fun x y => by
           simp_rw [Pi.add_apply, h, h', LinearMap.add_apply, add_add_add_comm]⟩ }⟩
 
-instance : IsAddApply (QuadraticMap R M N) M N where
+instance : IsAddApply (QuadraticMap R M N) where
 
 @[deprecated (since := "2026-07-27")] alias coeFn_add := FunLike.coe_add
 
@@ -458,7 +459,7 @@ instance : AddCommMonoid (QuadraticMap R M N) := fast_instance% FunLike.addCommM
 /-- Evaluation on a particular element of the module `M` is an additive map on quadratic maps. -/
 @[simps! apply]
 def evalAddMonoidHom (m : M) : QuadraticMap R M N →+ N :=
-  (Pi.evalAddMonoidHom _ m).comp (FunLike.coeAddMonoidHom _ _ _)
+  (Pi.evalAddMonoidHom _ m).comp (FunLike.coeAddMonoidHom _ _ fun _ ↦ N)
 
 @[deprecated (since := "2026-07-27")] alias coeFn_sum := FunLike.coe_sum
 
@@ -484,7 +485,7 @@ instance : Neg (QuadraticMap R M N) :=
         let ⟨B, h⟩ := Q.exists_companion
         ⟨-B, fun x y => by simp_rw [Pi.neg_apply, h, LinearMap.neg_apply, neg_add]⟩ }⟩
 
-instance : IsNegApply (QuadraticMap R M N) M N where
+instance : IsNegApply (QuadraticMap R M N) where
 
 @[deprecated (since := "2026-07-27")] alias coeFn_neg := FunLike.coe_neg
 
@@ -493,7 +494,7 @@ instance : IsNegApply (QuadraticMap R M N) M N where
 instance : Sub (QuadraticMap R M N) :=
   ⟨fun Q Q' => (Q + -Q').copy (Q - Q') (sub_eq_add_neg _ _)⟩
 
-instance : IsSubApply (QuadraticMap R M N) M N where
+instance : IsSubApply (QuadraticMap R M N) where
 
 @[deprecated (since := "2026-07-27")] alias coeFn_sub := FunLike.coe_sub
 
@@ -755,8 +756,8 @@ theorem toQuadraticMap_sub (B₁ B₂ : BilinMap R M N) :
   rfl
 
 theorem polar_toQuadraticMap (x y : M) : polar (toQuadraticMap B) x y = B x y + B y x := by
-  simp only [polar, toQuadraticMap_apply, map_add, add_apply, add_assoc, add_comm (B y x) _,
-    add_sub_cancel_left, sub_eq_add_neg _ (B y y), add_neg_cancel_left]
+  simp only [polar, toQuadraticMap_apply, map_add, LinearMap.add_apply, add_assoc,
+    add_comm (B y x) _, add_sub_cancel_left, sub_eq_add_neg _ (B y y), add_neg_cancel_left]
 
 theorem polarBilin_toQuadraticMap : polarBilin (toQuadraticMap B) = B + flip B :=
   LinearMap.ext₂ polar_toQuadraticMap
@@ -818,12 +819,10 @@ instance [Invertible (2 : R)] : Invertible (2 : Module.End R M) where
     (1 : Module.End R M)
   invOf_mul_self := by
     ext m
-    dsimp [Submonoid.smul_def]
-    rw [← ofNat_smul_eq_nsmul R, invOf_smul_smul (2 : R) m]
+    simp [Submonoid.smul_def, ← ofNat_smul_eq_nsmul R]
   mul_invOf_self := by
     ext m
-    dsimp [Submonoid.smul_def]
-    rw [← ofNat_smul_eq_nsmul R, smul_invOf_smul (2 : R) m]
+    simp [Submonoid.smul_def, ← ofNat_smul_eq_nsmul R]
 
 /-- If `2` is invertible in `R`, then applying the inverse of `2` in `End R M` to an element
 of `M` is the same as multiplying by the inverse of `2` in `R`. -/
@@ -865,7 +864,7 @@ set_option backward.defeqAttrib.useBackward true in
 @[simp] theorem two_nsmul_associated : 2 • associatedHom S Q = Q.polarBilin := by
   ext
   dsimp [associated_apply]
-  rw [← LinearMap.smul_apply, nsmul_eq_mul, Nat.cast_ofNat, mul_invOf_self', Module.End.one_apply,
+  rw [← LinearMap.smul_apply, nsmul_eq_mul, Nat.cast_ofNat, mul_invOf_self', one_apply_eq_self,
     polar]
 
 theorem associated_isSymm (Q : QuadraticMap R M N) (x y : M) :
@@ -1092,7 +1091,6 @@ variable {Q₂ : QuadraticMap R₂ M N}
 def PosDef (Q₂ : QuadraticMap R₂ M N) : Prop :=
   ∀ x, x ≠ 0 → 0 < Q₂ x
 
-
 theorem PosDef.smul {R} [CommSemiring R] [PartialOrder R]
     [Module R M] [Module R N] [PosSMulStrictMono R N]
     {Q : QuadraticMap R M N} (h : PosDef Q) {a : R} (a_pos : 0 < a) : PosDef (a • Q) :=
@@ -1156,8 +1154,6 @@ variable [CommRing R] [AddCommMonoid M] [Module R M]
 def Matrix.toQuadraticForm' (M : Matrix n n R) : QuadraticForm R (n → R) :=
   LinearMap.BilinMap.toQuadraticMap (Matrix.toLinearMap₂' R M)
 
-@[deprecated (since := "2026-05-15")] alias Matrix.toQuadraticMap' := Matrix.toQuadraticForm'
-
 variable [Invertible (2 : R)]
 
 namespace QuadraticForm
@@ -1188,14 +1184,6 @@ theorem toMatrix'_comp (Q : QuadraticForm R (m → R)) (f : (n → R) →ₗ[R] 
     QuadraticForm.toMatrix' (Q.comp f) =
       (LinearMap.toMatrix' f)ᵀ * Q.toMatrix' * (LinearMap.toMatrix' f) := by
   simp only [QuadraticMap.associated_comp, LinearMap.toMatrix₂'_compl₁₂, toMatrix']
-
-@[deprecated (since := "2026-05-15")] alias QuadraticMap.toMatrix' := QuadraticForm.toMatrix'
-@[deprecated (since := "2026-05-15")] alias QuadraticMap.toMatrix'_smul :=
-  QuadraticForm.toMatrix'_smul
-@[deprecated (since := "2026-05-15")] alias QuadraticMap.isSymm_toMatrix' :=
-  QuadraticForm.isSymm_toMatrix'
-@[deprecated (since := "2026-05-15")] alias QuadraticMap.toMatrix'_comp :=
-  QuadraticForm.toMatrix'_comp
 
 end Rn
 section Basis
@@ -1252,12 +1240,6 @@ theorem discr'_smul (a : R) : (a • Q).discr' = a ^ Fintype.card n * Q.discr' :
 theorem discr'_comp (f : (n → R) →ₗ[R] n → R) :
     QuadraticForm.discr' (Q.comp f) = f.toMatrix'.det * f.toMatrix'.det * Q.discr' := by
   simp [mul_left_comm, toMatrix'_comp, mul_comm, discr']
-
-@[deprecated (since := "2026-05-15")] alias QuadraticMap.discr := QuadraticForm.discr'
-@[deprecated (since := "2026-05-15")] alias QuadraticMap.discr_smul :=
-  QuadraticForm.discr'_smul
-@[deprecated (since := "2026-05-15")] alias QuadraticMap.discr_comp :=
-  QuadraticForm.discr'_comp
 
 end Rn
 
@@ -1362,7 +1344,7 @@ theorem exists_orthogonal_basis [hK : Invertible (2 : K)] {B : LinearMap.BilinFo
         intro y
         refine ⟨-B x y / B x x, fun z hz => ?_⟩
         obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.1 hz
-        rw [map_smul, smul_apply, map_add, map_smul, smul_eq_mul, smul_eq_mul,
+        rw [map_smul, LinearMap.smul_apply, map_add, map_smul, smul_eq_mul, smul_eq_mul,
           div_mul_cancel₀ _ hx, add_neg_cancel, mul_zero])
   refine ⟨b, ?_⟩
   rw [Basis.coe_mkFinCons]

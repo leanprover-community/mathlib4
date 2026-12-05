@@ -25,51 +25,6 @@ open Function OrderDual Set
 
 variable {α β γ : Type*} {ι : Sort*} {κ : ι → Sort*}
 
-section
-
-/-!
-Extension of `iSup` and `iInf` from a preorder `α` to `WithTop α` and `WithBot α`
--/
-
-variable [Preorder α]
-
-@[to_dual]
-theorem WithTop.iInf_empty [IsEmpty ι] [InfSet α] (f : ι → WithTop α) :
-    ⨅ i, f i = ⊤ := by
-  simp
-
-@[to_dual (attr := norm_cast)]
-theorem WithTop.coe_iInf [Nonempty ι] [InfSet α] {f : ι → α} (hf : BddBelow (range f)) :
-    ↑(⨅ i, f i) = (⨅ i, f i : WithTop α) := by
-  rw [iInf, iInf, WithTop.coe_sInf' (range_nonempty f) hf, ← range_comp, Function.comp_def]
-
-@[to_dual (attr := norm_cast)]
-theorem WithTop.coe_iSup [SupSet α] (f : ι → α) (h : BddAbove (Set.range f)) :
-    ↑(⨆ i, f i) = (⨆ i, f i : WithTop α) := by
-  rw [iSup, iSup, WithTop.coe_sSup' h, ← range_comp, Function.comp_def]
-
-@[deprecated (since := "2026-05-04")] alias WithBot.ciSup_empty := WithBot.iSup_empty
-
-@[to_dual]
-theorem WithBot.coe_biSup {ι : Type*} {s : Set ι} (hs : s.Nonempty)
-    {α : Type*} [CompleteLattice α] (f : ι → α) :
-    ⨆ i ∈ s, f i = ⨆ i ∈ s, (f i : WithBot α) := by
-  rcases hs with ⟨j, hj⟩
-  have : Nonempty ι := Nonempty.intro j
-  refine le_antisymm ((WithBot.coe_iSup (OrderTop.bddAbove _)).trans_le <|
-    iSup_le_iff.mpr fun i ↦ ?_) <| iSup_le_iff.mpr <| fun _ ↦ iSup_le_iff.mpr <|
-      fun hi ↦ WithBot.coe_le_coe.mpr (le_biSup _ hi)
-  by_cases h : i ∈ s
-  · simpa only [iSup_pos h] using by apply le_biSup _ h
-  · simpa only [iSup_neg h] using le_trans (by simp) (le_biSup _ hj)
-
-@[to_dual]
-theorem WithBot.coe_biInf {ι : Type*} {s : Set ι} {α : Type*} [CompleteLattice α] (f : ι → α) :
-    ⨅ i ∈ s, f i = ⨅ i ∈ s, (f i : WithBot α) := by
-  simp [coe_iInf]
-
-end
-
 section ConditionallyCompleteLattice
 
 variable [ConditionallyCompleteLattice α] {a b : α}
@@ -95,14 +50,14 @@ theorem ciSup_set_le_iff {ι : Type*} {s : Set ι} {f : ι → α} {a : α} (hs 
     (hf : BddAbove (f '' s)) : ⨆ i : s, f i ≤ a ↔ ∀ i ∈ s, f i ≤ a :=
   (isLUB_le_iff <| isLUB_ciSup_set hf hs).trans forall_mem_image
 
-@[to_dual]
-theorem IsLUB.ciSup_eq [Nonempty ι] {f : ι → α} (H : IsLUB (range f) a) : ⨆ i, f i = a :=
-  H.csSup_eq (range_nonempty f)
+@[to_dual (attr := deprecated IsLUB.iSup_eq +typeChanged (since := "2026-11-18"))]
+theorem IsLUB.ciSup_eq {f : ι → α} (H : IsLUB (range f) a) : ⨆ i, f i = a :=
+  H.iSup_eq
 
-@[to_dual]
-theorem IsLUB.ciSup_set_eq {s : Set β} {f : β → α} (H : IsLUB (f '' s) a) (Hne : s.Nonempty) :
+@[to_dual (attr := deprecated IsLUB.iSup_set_eq +typeChanged (since := "2026-11-18"))]
+theorem IsLUB.ciSup_set_eq {s : Set β} {f : β → α} (H : IsLUB (f '' s) a) (_Hne : s.Nonempty) :
     ⨆ i : s, f i = a :=
-  IsLUB.csSup_eq (image_eq_range f s ▸ H) (image_eq_range f s ▸ Hne.image f)
+  H.iSup_set_eq
 
 /-- The indexed supremum of a function is bounded above by a uniform bound -/
 @[to_dual le_ciInf /-- The indexed infimum of a function is bounded below by a uniform bound -/]
@@ -125,9 +80,11 @@ theorem le_ciSup_of_le {f : ι → α} (H : BddAbove (range f)) (c : ι) (h : a 
   le_trans h (le_ciSup H c)
 
 @[to_dual]
-theorem ciSup_extend_le [Nonempty β] {f : ι → β} {g : ι → α} (hg : BddAbove (range g)) {j : β → α}
+theorem ciSup_extend_le {f : ι → β} {g : ι → α} (hg : BddAbove (range g)) {j : β → α}
     (hj : BddAbove (range j)) :
     iSup (extend f g j) ≤ iSup g ⊔ iSup j := by
+  rcases isEmpty_or_nonempty β with hβ | hβ
+  · simp [iSup, Set.range_eq_empty]
   refine ciSup_le fun i ↦ ?_
   classical aesop (add simp [le_sup_of_le_left, le_sup_of_le_right, Function.extend_def, le_ciSup])
 
@@ -262,19 +219,11 @@ theorem cbiSup_eq_ciSup_subtype {p : ι → Prop} {f : ∀ i, p i → α}
     ⨆ (i) (h), f i h = ⨆ x : Subtype p, f x x.property :=
   (ciSup_subtype (f := fun x => f x.val x.property) hf hf').symm
 
-@[deprecated (since := "2026-04-04")] alias ciSup_subtype' := cbiSup_eq_ciSup_subtype
-
-@[deprecated (since := "2026-04-04")] alias ciInf_subtype' := cbiInf_eq_ciInf_subtype
-
 @[to_dual]
 theorem ciSup_subtype_fun {ι} {s : Set ι} {f : ι → α}
     (hf : BddAbove (Set.range fun i : s ↦ f i)) (hf' : sSup ∅ ≤ ⨆ i : s, f i) :
     ⨆ i : s, f i = ⨆ (t : ι) (_ : t ∈ s), f t :=
   ciSup_subtype hf hf'
-
-@[deprecated (since := "2026-04-04")] alias ciSup_subtype'' := ciSup_subtype_fun
-
-@[deprecated (since := "2026-04-04")] alias ciInf_subtype'' := ciInf_subtype_fun
 
 @[to_dual]
 theorem csSup_image {s : Set β} {f : β → α}
@@ -408,8 +357,6 @@ theorem cbiSup_eq_of_not_forall {p : ι → Prop} {f : Subtype p → α} (hp : �
 theorem ciSup_eq_top_of_top_mem [OrderTop α] {f : ι → α} (hs : ⊤ ∈ range f) : iSup f = ⊤ :=
   csSup_eq_top_of_top_mem hs
 
-@[deprecated (since := "2026-04-05")] alias ciInf_eq_top_of_top_mem := ciSup_eq_top_of_top_mem
-
 variable [WellFoundedLT α]
 
 theorem ciInf_mem [Nonempty ι] (f : ι → α) : iInf f ∈ range f :=
@@ -432,16 +379,16 @@ end ConditionallyCompleteLinearOrder
 In this case we have `Sup ∅ = ⊥`, so we can drop some `Nonempty`/`Set.Nonempty` assumptions.
 -/
 
-
 section ConditionallyCompleteLinearOrderBot
 
 variable [ConditionallyCompleteLinearOrderBot α] {f : ι → α} {a : α}
 
-theorem ciSup_of_empty [IsEmpty ι] (f : ι → α) : ⨆ i, f i = ⊥ := by
-  simp
+@[deprecated iSup_of_empty +typeChanged (since := "2026-11-18")]
+theorem ciSup_of_empty [IsEmpty ι] (f : ι → α) : ⨆ i, f i = ⊥ := iSup_of_empty _
 
+@[deprecated iSup_of_empty +typeChanged (since := "2026-11-18")]
 theorem ciSup_false (f : False → α) : ⨆ i, f i = ⊥ :=
-  ciSup_of_empty f
+  iSup_of_empty f
 
 theorem le_ciSup_iff' {s : ι → α} {a : α} (h : BddAbove (range s)) :
     a ≤ iSup s ↔ ∀ b, (∀ i, s i ≤ b) → a ≤ b := by simp [iSup, h, le_csSup_iff', upperBounds]
@@ -465,8 +412,8 @@ theorem ciSup_le' {f : ι → α} {a : α} (h : ∀ i, f i ≤ a) : ⨆ i, f i �
 theorem ciSup₂_le' {f : ∀ i, κ i → α} (h : ∀ i j, f i j ≤ a) : ⨆ (i) (j), f i j ≤ a :=
   ciSup_le' fun i ↦ ciSup_le' <| h i
 
-@[simp]
-theorem ciSup_bot : ⨆ _ : ι, (⊥ : α) = ⊥ := le_bot_iff.mp (ciSup_le' fun _ ↦ bot_le)
+@[deprecated iSup_bot +typeChanged (since := "2026-10-27")]
+theorem ciSup_bot : ⨆ _ : ι, (⊥ : α) = ⊥ := iSup_bot
 
 /-- In conditionally complete orders with a bottom element, the nonempty condition can be omitted
 from `lt_ciSup_iff`. -/
@@ -485,8 +432,6 @@ theorem exists_lt_of_lt_ciSup₂' {f : ∀ i, κ i → α} (h : a < ⨆ (i) (j),
 theorem ciSup_mono_of_forall_exists' {ι'} {f : ι → α} {g : ι' → α} (hg : BddAbove <| range g)
     (h : ∀ i, ∃ i', f i ≤ g i') : ⨆ i, f i ≤ ⨆ i', g i' :=
   ciSup_le' fun i ↦ h i |>.elim <| le_ciSup_of_le hg
-
-@[deprecated (since := "2026-05-03")] alias ciSup_mono' := ciSup_mono_of_forall_exists'
 
 theorem ciSup_exists {p : ι → Prop} {f : Exists p → α} : ⨆ ih, f ih = ⨆ (i) (h), f ⟨i, h⟩ := by
   refine le_antisymm ciSup_exists_le <| ciSup₂_le' fun i hi ↦ ?_
@@ -514,13 +459,13 @@ end ConditionallyCompleteLinearOrderBot
 
 namespace GaloisConnection
 
-variable [ConditionallyCompleteLattice α] [ConditionallyCompleteLattice β] [Nonempty ι] {l : α → β}
+variable [ConditionallyCompleteLattice α] [PartialOrder β] [OrderSupSet β] [Nonempty ι] {l : α → β}
   {u : β → α}
 
 @[to_dual u_csInf]
 theorem l_csSup (gc : GaloisConnection l u) {s : Set α} (hne : s.Nonempty) (hbdd : BddAbove s) :
 l (sSup s) = ⨆ x : s, l x :=
-Eq.symm <| IsLUB.ciSup_set_eq (gc.isLUB_l_image <| isLUB_csSup hne hbdd) hne
+Eq.symm <| IsLUB.iSup_set_eq (gc.isLUB_l_image <| isLUB_csSup hne hbdd)
 
 @[to_dual u_csInf']
 theorem l_csSup' (gc : GaloisConnection l u) {s : Set α} (hne : s.Nonempty) (hbdd : BddAbove s) :
@@ -542,7 +487,7 @@ end GaloisConnection
 namespace OrderIso
 
 section ConditionallyCompleteLattice
-variable [ConditionallyCompleteLattice α] [ConditionallyCompleteLattice β] [Nonempty ι]
+variable [ConditionallyCompleteLattice α] [PartialOrder β] [OrderSupSet β] [Nonempty ι]
 
 @[to_dual]
 theorem map_csSup (e : α ≃o β) {s : Set α} (hne : s.Nonempty) (hbdd : BddAbove s) :
@@ -581,28 +526,3 @@ lemma map_ciSup' (e : α ≃o β) (f : ι → α) : e (⨆ i, f i) = ⨆ i, e (f
 
 end ConditionallyCompleteLinearOrderBot
 end OrderIso
-
-section WithTopBot
-
-namespace WithTop
-variable [ConditionallyCompleteLinearOrderBot α] {f : ι → α}
-
-lemma iSup_coe_eq_top : ⨆ x, (f x : WithTop α) = ⊤ ↔ ¬BddAbove (range f) := by
-  rw [iSup_eq_top, not_bddAbove_iff]
-  refine ⟨fun hf r => ?_, fun hf a ha => ?_⟩
-  · rcases hf r (WithTop.coe_lt_top r) with ⟨i, hi⟩
-    exact ⟨f i, ⟨i, rfl⟩, WithTop.coe_lt_coe.mp hi⟩
-  · rcases hf (a.untop ha.ne) with ⟨-, ⟨i, rfl⟩, hi⟩
-    exact ⟨i, by simpa only [WithTop.coe_untop _ ha.ne] using WithTop.coe_lt_coe.mpr hi⟩
-
-lemma iSup_coe_lt_top : ⨆ x, (f x : WithTop α) < ⊤ ↔ BddAbove (range f) :=
-  lt_top_iff_ne_top.trans iSup_coe_eq_top.not_left
-
-lemma iInf_coe_eq_top : ⨅ x, (f x : WithTop α) = ⊤ ↔ IsEmpty ι := by simp [isEmpty_iff]
-
-lemma iInf_coe_lt_top : ⨅ i, (f i : WithTop α) < ⊤ ↔ Nonempty ι := by
-  rw [lt_top_iff_ne_top, Ne, iInf_coe_eq_top, not_isEmpty_iff]
-
-end WithTop
-
-end WithTopBot

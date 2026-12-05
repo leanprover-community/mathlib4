@@ -12,6 +12,9 @@ public import Mathlib.Algebra.Star.Prod
 public import Mathlib.Algebra.Star.StarProjection
 public import Mathlib.Tactic.ContinuousFunctionalCalculus
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unitary elements of a star monoid
 
@@ -27,7 +30,6 @@ unitary
 -/
 
 @[expose] public section
-
 
 /-- In a \*-monoid, `unitary R` is the submonoid consisting of all the elements `U` of
 `R` such that `star U * U = 1` and `U * star U = 1`.
@@ -143,6 +145,9 @@ alias ⟨_, _root_.IsUnit.mem_unitary_of_star_mul_self⟩ := IsUnit.mem_unitary_
 alias ⟨_, _root_.IsUnit.mem_unitary_of_mul_star_self⟩ := IsUnit.mem_unitary_iff_mul_star_self
 
 theorem isUnit_coe {U : unitary R} : IsUnit (U : R) := (Unitary.toUnits _).isUnit
+
+lemma _root_.isUnit_of_mem_unitary {U : R} (hU : U ∈ unitary R) : IsUnit U :=
+  isUnit_coe (U := ⟨U, hU⟩)
 
 /-- For unitary `U` in a star-monoid `R`, `x * U = y * U` if and only if `x = y`
 for all `x` and `y` in `R`. -/
@@ -357,7 +362,6 @@ def map (f : R →⋆* S) : unitary R →⋆* unitary S where
 @[simp]
 lemma coe_map (f : R →⋆* S) (x : unitary R) : map f x = f x := rfl
 
-@[simp]
 lemma coe_map_star (f : R →⋆* S) (x : unitary R) : map f (star x) = f (star x) := rfl
 
 @[simp]

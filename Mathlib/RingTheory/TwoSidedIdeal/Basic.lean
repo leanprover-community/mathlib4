@@ -20,7 +20,6 @@ In this file, for any `Ring R`, we reinterpret `I : RingCon R` as a two-sided-id
 * `TwoSidedIdeal.setLike`: Every `I : TwoSidedIdeal R` can be interpreted as a set of `R` where
   `x ∈ I` if and only if `I.ringCon x 0`.
 * `TwoSidedIdeal.addCommGroup`: Every `I : TwoSidedIdeal R` is an abelian group.
-
 -/
 
 @[expose] public section
@@ -45,7 +44,7 @@ namespace TwoSidedIdeal
 
 section NonUnitalNonAssocRing
 
-variable {R : Type*} [NonUnitalNonAssocRing R] (I : TwoSidedIdeal R)
+variable {R : Type*} [NonUnitalNonAssocRing R] (I J : TwoSidedIdeal R)
 
 instance [Nontrivial R] : Nontrivial (TwoSidedIdeal R) := by
   obtain ⟨I, J, h⟩ : Nontrivial (RingCon R) := inferInstance
@@ -111,6 +110,16 @@ def orderIsoRingCon : TwoSidedIdeal R ≃o RingCon R where
 
 lemma ringCon_injective : Function.Injective (TwoSidedIdeal.ringCon (R := R)) := by
   rintro ⟨x⟩ ⟨y⟩ rfl; rfl
+
+variable {I J} in
+@[simp] lemma ringCon_inj : I.ringCon = J.ringCon ↔ I = J := ringCon_injective.eq_iff
+
+lemma ofRingCon_injective : Function.Injective (ofRingCon : RingCon R → TwoSidedIdeal R) :=
+  fun _ _ h ↦ congr(($h).ringCon)
+
+-- Not `@[simp]` since `simp` can prove it via `ofRingCon.injEq`.
+lemma ofRingCon_inj {c d : RingCon R} : ofRingCon c = ofRingCon d ↔ c = d :=
+  ofRingCon_injective.eq_iff
 
 lemma ringCon_le_iff {I J : TwoSidedIdeal R} : I ≤ J ↔ I.ringCon ≤ J.ringCon :=
   orderIsoRingCon.map_rel_iff.symm
@@ -193,20 +202,22 @@ instance : SMulMemClass (TwoSidedIdeal R) R R where
 -- This is not an instance, because together with the instance above,
 -- it violates the `outParam` of `SMulMemClass`.
 -- See: https://github.com/leanprover-community/mathlib4/pull/40718
-theorem instSMulMemClassMulOpposite : SMulMemClass (TwoSidedIdeal R) Rᵐᵒᵖ R where
+theorem smulMemClass_mulOpposite : SMulMemClass (TwoSidedIdeal R) Rᵐᵒᵖ R where
   smul_mem _ _ h := TwoSidedIdeal.mul_mem_right _ _ _ h
 
-instance : Add I where add x y := ⟨x.1 + y.1, I.add_mem x.2 y.2⟩
+@[deprecated (since := "2026-11-05")] alias instSMulMemClassMulOpposite := smulMemClass_mulOpposite
+
+instance : Add I where add x y := ⟨x.val + y.val, I.add_mem x.property y.property⟩
 
 instance : Zero I where zero := ⟨0, I.zero_mem⟩
 
-instance : SMul ℕ I where smul n x := ⟨n • x.1, I.nsmul_mem n x.2⟩
+instance : SMul ℕ I where smul n x := ⟨n • x.val, I.nsmul_mem n x.property⟩
 
-instance : Neg I where neg x := ⟨-x.1, I.neg_mem x.2⟩
+instance : Neg I where neg x := ⟨-x.val, I.neg_mem x.property⟩
 
-instance : Sub I where sub x y := ⟨x.1 - y.1, I.sub_mem x.2 y.2⟩
+instance : Sub I where sub x y := ⟨x.val - y.val, I.sub_mem x.property y.property⟩
 
-instance : SMul ℤ I where smul n x := ⟨n • x.1, I.zsmul_mem n x.2⟩
+instance : SMul ℤ I where smul n x := ⟨n • x.val, I.zsmul_mem n x.property⟩
 
 instance addCommGroup : AddCommGroup I :=
   Function.Injective.addCommGroup _ Subtype.coe_injective
@@ -232,7 +243,6 @@ lemma mem_op_iff {I : TwoSidedIdeal R} {x : Rᵐᵒᵖ} : x ∈ I.op ↔ x.unop 
 lemma coe_op {I : TwoSidedIdeal R} : (I.op : Set Rᵐᵒᵖ) = MulOpposite.unop ⁻¹' I :=
   Set.ext fun _ => mem_op_iff
 
-
 /-- If `I` is a two-sided ideal of `Rᵐᵒᵖ`, then `{x.unop | x ∈ I}` is a two-sided ideal in `R`. -/
 @[simps]
 def unop (I : TwoSidedIdeal Rᵐᵒᵖ) : TwoSidedIdeal R where
@@ -254,6 +264,26 @@ def opOrderIso : TwoSidedIdeal R ≃o TwoSidedIdeal Rᵐᵒᵖ where
   toFun := op
   invFun := unop
   map_rel_iff' {I' J'} := by simpa [ringCon_le_iff] using RingCon.opOrderIso.map_rel_iff
+
+@[simp] lemma unop_op (I : TwoSidedIdeal R) : I.op.unop = I := by ext; simp
+
+@[simp] lemma op_unop (I : TwoSidedIdeal Rᵐᵒᵖ) : I.unop.op = I := by ext; simp
+
+lemma op_injective : Function.Injective (op : TwoSidedIdeal R → TwoSidedIdeal Rᵐᵒᵖ) :=
+  Function.LeftInverse.injective unop_op
+
+lemma unop_injective : Function.Injective (unop : TwoSidedIdeal Rᵐᵒᵖ → TwoSidedIdeal R) :=
+  Function.LeftInverse.injective op_unop
+
+@[simp] lemma op_inj {I J : TwoSidedIdeal R} : I.op = J.op ↔ I = J := op_injective.eq_iff
+
+@[simp] lemma unop_inj {I J : TwoSidedIdeal Rᵐᵒᵖ} : I.unop = J.unop ↔ I = J :=
+  unop_injective.eq_iff
+
+@[simp] lemma op_le_op {I J : TwoSidedIdeal R} : I.op ≤ J.op ↔ I ≤ J := opOrderIso.le_iff_le
+
+@[simp] lemma unop_le_unop {I J : TwoSidedIdeal Rᵐᵒᵖ} : I.unop ≤ J.unop ↔ I ≤ J :=
+  opOrderIso.symm.le_iff_le
 
 end NonUnitalNonAssocRing
 

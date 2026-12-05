@@ -10,7 +10,6 @@ public import Mathlib.Algebra.Order.Monoid.Submonoid
 public import Mathlib.Algebra.Order.Nonneg.Module
 public import Mathlib.Geometry.Convex.Cone.Basic
 
-
 /-!
 # Pointed cones
 
@@ -18,7 +17,6 @@ A *pointed cone* is defined to be a submodule of a module where the scalars are 
 nonnegative. This is equivalent to saying that, as a set, a pointed cone is a convex cone which
 contains `0`. This is a bundled version of `ConvexCone.Pointed`. We choose the submodule definition
 as it allows us to use the `Module` API to work with convex cones.
-
 -/
 
 @[expose] public section
@@ -49,7 +47,7 @@ variable [Semiring R] [PartialOrder R] [IsOrderedRing R] [AddCommMonoid E] [Modu
 
 instance : Coe (Submodule R E) (PointedCone R E) := ⟨ofSubmodule⟩
 
-@[simp] lemma coe_ofSubmodule (S : Submodule R E) : (ofSubmodule S : Set E) = S := rfl
+lemma coe_ofSubmodule (S : Submodule R E) : (ofSubmodule S : Set E) = S := rfl
 
 lemma mem_ofSubmodule_iff {S : Submodule R E} {x : E} : x ∈ (S : PointedCone R E) ↔ x ∈ S := .rfl
 
@@ -114,6 +112,10 @@ instance : Coe (PointedCone R E) (ConvexCone R E) where
 theorem toConvexCone_injective : Injective ((↑) : PointedCone R E → ConvexCone R E) :=
   fun _ _ => by simp [toConvexCone]
 
+@[simp, norm_cast]
+theorem toConvexCone_inj : (C₁ : ConvexCone R E) = C₂ ↔ C₁ = C₂ :=
+  toConvexCone_injective.eq_iff
+
 @[simp]
 theorem pointed_toConvexCone (C : PointedCone R E) : (C : ConvexCone R E).Pointed := by
   simp [toConvexCone, ConvexCone.Pointed]
@@ -124,7 +126,7 @@ theorem pointed_toConvexCone (C : PointedCone R E) : (C : ConvexCone R E).Pointe
 
 lemma convex (C : PointedCone R E) : Convex R (C : Set E) := C.toConvexCone.convex
 
-@[aesop 90% (rule_sets := [SetLike])]
+@[aesop 90% (rule_sets := [SetLike]), membership .]
 nonrec lemma smul_mem (C : PointedCone R E) (hr : 0 ≤ r) (hx : x ∈ C) : r • x ∈ C :=
   C.smul_mem ⟨r, hr⟩ hx
 
@@ -197,7 +199,8 @@ lemma mem_hull_set {s : Set E} : x ∈ hull R s ↔
   rw [mem_span_set]
   constructor
   · rintro ⟨c, hc, rfl⟩
-    exact ⟨⟨c.support, Subtype.val ∘ c, by simp [← Subtype.val_inj]⟩, hc, fun y ↦ (c y).2, rfl⟩
+    exact ⟨⟨c.support, Subtype.val ∘ c, by simp [← Subtype.val_inj]⟩, hc,
+      fun y ↦ (c y).property, rfl⟩
   · rintro ⟨c, hc, hc₀, rfl⟩
     exact ⟨⟨c.support, fun y ↦ ⟨c y, hc₀ _⟩, by simp⟩, hc, rfl⟩
 
@@ -218,11 +221,11 @@ meta def hull.unexpander : Lean.PrettyPrinter.Unexpander
 lemma mem_hull_singleton {x y : E} :
     y ∈ R ∙₊ x ↔ ∃ r : R, 0 ≤ r ∧ r • x = y := by
   rw [mem_span_singleton]
-  exact ⟨fun ⟨r, hr⟩ ↦ ⟨r.1, r.2, hr⟩, fun ⟨r, hr0, hr⟩ ↦ ⟨⟨r, hr0⟩, hr⟩⟩
+  exact ⟨fun ⟨r, hr⟩ ↦ ⟨r.val, r.property, hr⟩, fun ⟨r, hr0, hr⟩ ↦ ⟨⟨r, hr0⟩, hr⟩⟩
 
 theorem le_hull_singleton_iff {C : PointedCone R E} {x : E} :
     C ≤ R ∙₊ x ↔ ∀ y ∈ C, ∃ r : R, 0 ≤ r ∧ r • x = y := by
-  simp_rw [IsConcreteLE.le_iff, mem_hull_singleton]
+  simp_rw [le_iff_mem_imp_mem, mem_hull_singleton]
 
 end Definitions
 
@@ -234,7 +237,6 @@ variable [AddCommMonoid F] [Module R F]
 variable [AddCommMonoid G] [Module R G]
 
 /-!
-
 ## Maps between pointed cones
 
 There is already a definition of maps between submodules, `Submodule.map`. In our case, these maps
@@ -242,7 +244,6 @@ are induced from linear maps between the ambient modules that are linear over no
 Such maps are unlikely to be of any use in practice. So, we construct some API to define maps
 between pointed cones induced from linear maps between the ambient modules that are linear over
 *all* scalars.
-
 -/
 
 /-- The image of a pointed cone under an `R`-linear map is a pointed cone. -/

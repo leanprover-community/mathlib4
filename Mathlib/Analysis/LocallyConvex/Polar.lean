@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.Normed.Field.Lemmas
 public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
+public import Mathlib.Topology.Algebra.Module.IsCompatibleDual
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakBilin
 
 /-!
@@ -25,7 +26,7 @@ any bilinear form `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜`, where `𝕜` is a no
 
 * `LinearMap.polar_eq_iInter`: The polar as an intersection.
 * `LinearMap.subset_bipolar`: The polar is a subset of the bipolar.
-* `LinearMap.polar_isClosed`: The polar is closed in the weak topology induced by `B.flip`.
+* `LinearMap.isClosed_polar`: The polar is closed in any topology compatible with `B.flip`.
 
 ## References
 
@@ -47,7 +48,6 @@ section NormedRing
 variable [NormedCommRing 𝕜] [AddCommMonoid E] [AddCommMonoid F]
 variable [Module 𝕜 E] [Module 𝕜 F]
 
-
 variable (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜)
 
 /-- The (absolute) polar of `s : Set E` is given by the set of all `y : F` such that `‖B x y‖ ≤ 1`
@@ -64,11 +64,29 @@ theorem polar_mem (s : Set E) (y : F) (hy : y ∈ B.polar s) : ∀ x ∈ s, ‖B
 theorem polar_eq_biInter_preimage (s : Set E) :
     B.polar s = ⋂ x ∈ s, ((B x) ⁻¹' Metric.closedBall (0 : 𝕜) 1) := by aesop
 
--- TODO: this theorem is abusing defeq between F and WeakBilin B.flip
-theorem polar_isClosed (s : Set E) : IsClosed (X := WeakBilin B.flip) (B.polar s) := by
+variable {B} in
+/-- For a bilinear form `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜`, if the topology on `F` is stronger than the weak
+topology induced by `B.flip` (i.e., for each `x : E`, `B x` is continuous), then the polar (under
+`B`) of any set `s : Set E` is closed.
+
+See also `LinearMap.isClosed_polar`. -/
+theorem isClosed_polar_of_continuous [TopologicalSpace F] (hB : ∀ x, Continuous (B x))
+    (s : Set E) : IsClosed (B.polar s) := by
   rw [polar_eq_biInter_preimage]
-  exact isClosed_biInter
-    fun _ _ ↦ Metric.isClosed_closedBall.preimage (WeakBilin.eval_continuous B.flip _)
+  exact isClosed_biInter fun x _ ↦ Metric.isClosed_closedBall.preimage (hB x)
+
+/-- For a bilinear form `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜`, if `B.flip` induces a compatible dual system,
+then the polar (under `B`) of any set `s : Set E` is closed.
+
+See also `LinearMap.isClosed_polar_of_continuous`. -/
+theorem isClosed_polar [TopologicalSpace F] [B.flip.IsCompatibleDual] (s : Set E) :
+    IsClosed (B.polar s) :=
+  isClosed_polar_of_continuous (IsCompatibleDual.continuous_eval B.flip) s
+
+@[deprecated isClosed_polar_of_continuous +typeChanged (since := "2026-12-02")]
+theorem polar_isClosed (s : Set E) : IsClosed (X := WeakBilin B.flip) (B.polar s) :=
+  isClosed_polar_of_continuous (B := (WeakBilin.pairing B.flip).flip)
+    (IsWeak.continuous_eval (WeakBilin.pairing B.flip)) s
 
 @[simp]
 theorem zero_mem_polar (s : Set E) : (0 : F) ∈ B.polar s := fun _ _ => by
@@ -113,7 +131,8 @@ theorem mem_polar_singleton {x : E} (y : F) : y ∈ B.polar {x} ↔ ‖B x y‖ 
   simp only [polar_singleton, Set.mem_ofPred_eq]
 
 theorem polar_zero : B.polar ({0} : Set E) = Set.univ := by
-  simp only [polar_singleton, map_zero, zero_apply, norm_zero, zero_le_one, Set.ofPred_true]
+  simp only [polar_singleton, map_zero, LinearMap.zero_apply, norm_zero, zero_le_one,
+    Set.ofPred_true]
 
 theorem subset_bipolar (s : Set E) : s ⊆ B.flip.polar (B.polar s) := fun x hx y hy => by
   rw [B.flip_apply]
@@ -136,7 +155,6 @@ section NontriviallyNormedField
 
 variable [NontriviallyNormedField 𝕜] [AddCommMonoid E] [AddCommMonoid F]
 variable [Module 𝕜 E] [Module 𝕜 F]
-
 
 variable (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜)
 
@@ -218,7 +236,7 @@ alias polarSubmodule_eq_setOf := polarSubmodule_eq_setOfPred
 
 lemma mem_polarSubmodule {S : Type*} [SetLike S E] [SMulMemClass S 𝕜 E] (m : S)
     (y : StrongDual 𝕜 E) : y ∈ polarSubmodule 𝕜 m ↔ ∀ x ∈ m, y x = 0 :=
-  propext_iff.mp congr($(polarSubmodule_eq_setOfPred 𝕜 m) y)
+  Set.ext_iff.mp (polarSubmodule_eq_setOfPred 𝕜 m) y
 
 @[simp]
 theorem zero_mem_polar (s : Set E) : (0 : StrongDual 𝕜 E) ∈ polar 𝕜 s :=
