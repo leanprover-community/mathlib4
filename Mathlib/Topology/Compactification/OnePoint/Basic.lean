@@ -637,13 +637,13 @@ end Homeomorph
 /-- A concrete counterexample shows that `Continuous.homeoOfEquivCompactToT2`
 cannot be generalized from `T2Space` to `T1Space`.
 
-Let `α = OnePoint ℕ` be the one-point compactification of `ℕ`, and let `β` be the same space
-`OnePoint ℕ` with the cofinite topology.  Then `α` is compact, `β` is T1, and the identity map
-`id : α → β` is a continuous equivalence that is not a homeomorphism.
+Let `X = OnePoint ℕ` be the one-point compactification of `ℕ`, and let `Y` be the same space
+`OnePoint ℕ` with the cofinite topology.  Then `X` is compact, `Y` is T1, and the identity map
+`id : X → Y` is a continuous equivalence that is not a homeomorphism.
 -/
 theorem Continuous.homeoOfEquivCompactToT2.t1_counterexample :
-    ∃ (α β : Type) (_ : TopologicalSpace α) (_ : TopologicalSpace β),
-      CompactSpace α ∧ T1Space β ∧ ∃ f : α ≃ β, Continuous f ∧ ¬Continuous f.symm :=
+    ∃ (X Y : Type) (_ : TopologicalSpace X) (_ : TopologicalSpace Y),
+      CompactSpace X ∧ T1Space Y ∧ ∃ f : X ≃ Y, Continuous f ∧ ¬Continuous f.symm :=
   ⟨OnePoint ℕ, CofiniteTopology (OnePoint ℕ), inferInstance, inferInstance, inferInstance,
     inferInstance, CofiniteTopology.of, CofiniteTopology.continuous_of,
     OnePoint.not_continuous_cofiniteTopology_of_symm⟩

@@ -36,127 +36,127 @@ open scoped Filter Topology
 /-!
 ### Compactness of a closed interval
 
-In this section we define a typeclass `CompactIccSpace α` saying that all closed intervals in `α`
+In this section we define a typeclass `CompactIccSpace X` saying that all closed intervals in `X`
 are compact. Then we provide an instance for a `ConditionallyCompleteLinearOrder` and prove that
-the product (both `α × β` and an indexed product) of spaces with this property inherits the
+the product (both `X × β` and an indexed product) of spaces with this property inherits the
 property.
 
 We also prove some simple lemmas about spaces with this property.
 -/
 
-/-- This typeclass says that all closed intervals in `α` are compact. This is true for all
+/-- This typeclass says that all closed intervals in `X` are compact. This is true for all
 conditionally complete linear orders with order topology and products (finite or infinite)
 of such spaces. -/
-class CompactIccSpace (α : Type*) [TopologicalSpace α] [Preorder α] : Prop where
+class CompactIccSpace (X : Type*) [TopologicalSpace X] [Preorder X] : Prop where
   /-- A closed interval `Set.Icc a b` is a compact set for all `a` and `b`. -/
-  isCompact_Icc : ∀ {a b : α}, IsCompact (Icc a b)
+  isCompact_Icc : ∀ {a b : X}, IsCompact (Icc a b)
 
 export CompactIccSpace (isCompact_Icc)
 attribute [compactness .] isCompact_Icc
 
-variable {α : Type*}
+variable {X : Type*}
 
 -- TODO: make it the definition
-lemma CompactIccSpace.mk' [TopologicalSpace α] [Preorder α]
-    (h : ∀ {a b : α}, a ≤ b → IsCompact (Icc a b)) : CompactIccSpace α where
+lemma CompactIccSpace.mk' [TopologicalSpace X] [Preorder X]
+    (h : ∀ {a b : X}, a ≤ b → IsCompact (Icc a b)) : CompactIccSpace X where
   isCompact_Icc {a b} := by_cases h fun hab => by rw [Icc_eq_empty hab]; exact isCompact_empty
 
 -- TODO: drop one `'`
-lemma CompactIccSpace.mk'' [TopologicalSpace α] [PartialOrder α]
-    (h : ∀ {a b : α}, a < b → IsCompact (Icc a b)) : CompactIccSpace α :=
+lemma CompactIccSpace.mk'' [TopologicalSpace X] [PartialOrder X]
+    (h : ∀ {a b : X}, a < b → IsCompact (Icc a b)) : CompactIccSpace X :=
   .mk' fun hab => hab.eq_or_lt.elim (by rintro rfl; simp) h
 
-instance [TopologicalSpace α] [Preorder α] [CompactIccSpace α] : CompactIccSpace (αᵒᵈ) where
+instance [TopologicalSpace X] [Preorder X] [CompactIccSpace X] : CompactIccSpace (Xᵒᵈ) where
   isCompact_Icc := by
     intro a b
-    convert! isCompact_Icc (α := α) (a := b) (b := a) using 1
-    exact Icc_toDual (α := α)
+    convert! isCompact_Icc (X := X) (a := b) (b := a) using 1
+    exact Icc_toDual (α := X)
 
 /-- A closed interval in a conditionally complete linear order is compact. -/
-instance (priority := 100) ConditionallyCompleteLinearOrder.toCompactIccSpace (α : Type*)
-    [ConditionallyCompleteLinearOrder α] [TopologicalSpace α] [OrderTopology α] :
-    CompactIccSpace α := ⟨fun {_ _} ↦ ConditionallyCompleteLinearOrder.isCompact_Icc _ _⟩
+instance (priority := 100) ConditionallyCompleteLinearOrder.toCompactIccSpace (X : Type*)
+    [ConditionallyCompleteLinearOrder X] [TopologicalSpace X] [OrderTopology X] :
+    CompactIccSpace X := ⟨fun {_ _} ↦ ConditionallyCompleteLinearOrder.isCompact_Icc _ _⟩
 
-instance {ι : Type*} {α : ι → Type*} [∀ i, Preorder (α i)] [∀ i, TopologicalSpace (α i)]
-    [∀ i, CompactIccSpace (α i)] : CompactIccSpace (∀ i, α i) :=
+instance {ι : Type*} {X : ι → Type*} [∀ i, Preorder (X i)] [∀ i, TopologicalSpace (X i)]
+    [∀ i, CompactIccSpace (X i)] : CompactIccSpace (∀ i, X i) :=
   ⟨fun {a b} => (pi_univ_Icc a b ▸ isCompact_univ_pi) fun _ => isCompact_Icc⟩
 
-instance Pi.compact_Icc_space' {α β : Type*} [Preorder β] [TopologicalSpace β]
-    [CompactIccSpace β] : CompactIccSpace (α → β) :=
+instance Pi.compact_Icc_space' {α X : Type*} [Preorder X] [TopologicalSpace X]
+    [CompactIccSpace X] : CompactIccSpace (α → X) :=
   inferInstance
 
-instance {α β : Type*} [Preorder α] [TopologicalSpace α] [CompactIccSpace α] [Preorder β]
-    [TopologicalSpace β] [CompactIccSpace β] : CompactIccSpace (α × β) :=
+instance {X Y : Type*} [Preorder X] [TopologicalSpace X] [CompactIccSpace X] [Preorder Y]
+    [TopologicalSpace Y] [CompactIccSpace Y] : CompactIccSpace (X × Y) :=
   ⟨fun {a b} => (Icc_prod_eq a b).symm ▸ isCompact_Icc.prod isCompact_Icc⟩
 
 /-- An unordered closed interval is compact. -/
 @[compactness .]
-theorem isCompact_uIcc {α : Type*} [LinearOrder α] [TopologicalSpace α] [CompactIccSpace α]
-    {a b : α} : IsCompact (uIcc a b) :=
+theorem isCompact_uIcc {X : Type*} [LinearOrder X] [TopologicalSpace X] [CompactIccSpace X]
+    {a b : X} : IsCompact (uIcc a b) :=
   isCompact_Icc
 
 section OrderClosed
 
-variable [TopologicalSpace α] [Preorder α] [OrderClosedTopology α] [CompactIccSpace α]
+variable [TopologicalSpace X] [Preorder X] [OrderClosedTopology X] [CompactIccSpace X]
 
 @[compactness .]
-lemma isCompact_closure_Ioc {a b : α} : IsCompact (closure (Ioc a b)) :=
+lemma isCompact_closure_Ioc {a b : X} : IsCompact (closure (Ioc a b)) :=
   isCompact_Icc.of_isClosed_subset isClosed_closure <|
     closure_minimal Ioc_subset_Icc_self isClosed_Icc
 
 @[compactness .]
-lemma isCompact_closure_Ico {a b : α} : IsCompact (closure (Ico a b)) :=
+lemma isCompact_closure_Ico {a b : X} : IsCompact (closure (Ico a b)) :=
   isCompact_Icc.of_isClosed_subset isClosed_closure <|
     closure_minimal Ico_subset_Icc_self isClosed_Icc
 
 @[compactness .]
-lemma isCompact_closure_Ioo {a b : α} : IsCompact (closure (Ioo a b)) :=
+lemma isCompact_closure_Ioo {a b : X} : IsCompact (closure (Ioo a b)) :=
   isCompact_Icc.of_isClosed_subset isClosed_closure <|
     closure_minimal Ioo_subset_Icc_self isClosed_Icc
 
 end OrderClosed
 
 @[compactness .]
-lemma isCompact_closure_uIoc [TopologicalSpace α] [LinearOrder α] [OrderClosedTopology α]
-    [CompactIccSpace α] {a b : α} : IsCompact (closure (uIoc a b)) :=
+lemma isCompact_closure_uIoc [TopologicalSpace X] [LinearOrder X] [OrderClosedTopology X]
+    [CompactIccSpace X] {a b : X} : IsCompact (closure (uIoc a b)) :=
   isCompact_uIcc.of_isClosed_subset isClosed_closure <|
     closure_minimal uIoc_subset_uIcc isClosed_Icc
 
 -- See note [lower instance priority]
 /-- A complete linear order is a compact space.
 
-We do not register an instance for a `[CompactIccSpace α]` because this would only add instances
+We do not register an instance for a `[CompactIccSpace X]` because this would only add instances
 for products (indexed or not) of complete linear orders, and we have instances with higher priority
 that cover these cases. -/
-instance (priority := 100) compactSpace_of_completeLinearOrder {α : Type*} [CompleteLinearOrder α]
-    [TopologicalSpace α] [OrderTopology α] : CompactSpace α :=
+instance (priority := 100) compactSpace_of_completeLinearOrder {X : Type*} [CompleteLinearOrder X]
+    [TopologicalSpace X] [OrderTopology X] : CompactSpace X :=
   ⟨by simp only [← Icc_bot_top, isCompact_Icc]⟩
 
 section
 
-variable {α : Type*} [Preorder α] [TopologicalSpace α] [CompactIccSpace α]
+variable {X : Type*} [Preorder X] [TopologicalSpace X] [CompactIccSpace X]
 
-instance compactSpace_Icc (a b : α) : CompactSpace (Icc a b) :=
+instance compactSpace_Icc (a b : X) : CompactSpace (Icc a b) :=
   isCompact_iff_compactSpace.mp isCompact_Icc
 
 end
 
 section openIntervals
-variable {α : Type*} [LinearOrder α] [TopologicalSpace α] [OrderTopology α] [DenselyOrdered α]
+variable {X : Type*} [LinearOrder X] [TopologicalSpace X] [OrderTopology X] [DenselyOrdered X]
 
 /-- `Set.Ico a b` is only compact if it is empty. -/
 @[simp]
-theorem isCompact_Ico_iff {a b : α} : IsCompact (Set.Ico a b) ↔ b ≤ a :=
+theorem isCompact_Ico_iff {a b : X} : IsCompact (Set.Ico a b) ↔ b ≤ a :=
   ⟨fun h => isClosed_Ico_iff.mp h.isClosed, by simp_all⟩
 
 /-- `Set.Ioc a b` is only compact if it is empty. -/
 @[simp]
-theorem isCompact_Ioc_iff {a b : α} : IsCompact (Set.Ioc a b) ↔ b ≤ a :=
+theorem isCompact_Ioc_iff {a b : X} : IsCompact (Set.Ioc a b) ↔ b ≤ a :=
   ⟨fun h => isClosed_Ioc_iff.mp h.isClosed, by simp_all⟩
 
 /-- `Set.Ioo a b` is only compact if it is empty. -/
 @[simp]
-theorem isCompact_Ioo_iff {a b : α} : IsCompact (Set.Ioo a b) ↔ b ≤ a :=
+theorem isCompact_Ioo_iff {a b : X} : IsCompact (Set.Ioo a b) ↔ b ≤ a :=
   ⟨fun h => isClosed_Ioo_iff.mp h.isClosed, by simp_all⟩
 
 end openIntervals
@@ -167,7 +167,7 @@ end openIntervals
 
 section LinearOrder
 
-variable {α β : Type*} [LinearOrder α] [TopologicalSpace α] [TopologicalSpace β]
+variable {α X : Type*} [LinearOrder α] [TopologicalSpace α] [TopologicalSpace X]
 
 theorem IsCompact.exists_isLeast [ClosedIicTopology α] {s : Set α} (hs : IsCompact s)
     (ne_s : s.Nonempty) : ∃ x, IsLeast s x := by
@@ -251,16 +251,16 @@ theorem cocompact_eq_atTop [NoMaxOrder α] [OrderBot α]
   cocompact_le_atTop.antisymm atTop_le_cocompact
 
 /-- The **extreme value theorem**: a continuous function realizes its minimum on a compact set. -/
-theorem IsCompact.exists_isMinOn [ClosedIicTopology α] {s : Set β} (hs : IsCompact s)
-    (ne_s : s.Nonempty) {f : β → α} (hf : ContinuousOn f s) : ∃ x ∈ s, IsMinOn f s x := by
+theorem IsCompact.exists_isMinOn [ClosedIicTopology α] {s : Set X} (hs : IsCompact s)
+    (ne_s : s.Nonempty) {f : X → α} (hf : ContinuousOn f s) : ∃ x ∈ s, IsMinOn f s x := by
   rcases (hs.image_of_continuousOn hf).exists_isLeast (ne_s.image f) with ⟨_, ⟨x, hxs, rfl⟩, hx⟩
   refine ⟨x, hxs, forall_mem_image.1 (fun _ hb => hx <| mem_image_of_mem f ?_)⟩
   rwa [(image_id' s).symm]
 
 /-- If a continuous function lies strictly above `a` on a compact set,
   it has a lower bound strictly above `a`. -/
-theorem IsCompact.exists_forall_le' [ClosedIicTopology α] [NoMaxOrder α] {f : β → α}
-    {s : Set β} (hs : IsCompact s) (hf : ContinuousOn f s) {a : α} (hf' : ∀ b ∈ s, a < f b) :
+theorem IsCompact.exists_forall_le' [ClosedIicTopology α] [NoMaxOrder α] {f : X → α}
+    {s : Set X} (hs : IsCompact s) (hf : ContinuousOn f s) {a : α} (hf' : ∀ b ∈ s, a < f b) :
     ∃ a', a < a' ∧ ∀ b ∈ s, a' ≤ f b := by
   rcases s.eq_empty_or_nonempty with (rfl | hs')
   · obtain ⟨a', ha'⟩ := exists_gt a
@@ -269,15 +269,15 @@ theorem IsCompact.exists_forall_le' [ClosedIicTopology α] [NoMaxOrder α] {f : 
     exact ⟨f x, hf' x hx, hx'⟩
 
 /-- The **extreme value theorem**: a continuous function realizes its maximum on a compact set. -/
-theorem IsCompact.exists_isMaxOn [ClosedIciTopology α] {s : Set β} (hs : IsCompact s)
-    (ne_s : s.Nonempty) {f : β → α} (hf : ContinuousOn f s) : ∃ x ∈ s, IsMaxOn f s x :=
+theorem IsCompact.exists_isMaxOn [ClosedIciTopology α] {s : Set X} (hs : IsCompact s)
+    (ne_s : s.Nonempty) {f : X → α} (hf : ContinuousOn f s) : ∃ x ∈ s, IsMaxOn f s x :=
   IsCompact.exists_isMinOn (α := αᵒᵈ) hs ne_s hf
 
 /-- The **extreme value theorem**: if a function `f` is continuous on a closed set `s` and it is
 larger than a value in its image away from compact sets, then it has a minimum on this set. -/
-theorem ContinuousOn.exists_isMinOn' [ClosedIicTopology α] {s : Set β} {f : β → α}
-    (hf : ContinuousOn f s) (hsc : IsClosed s) {x₀ : β} (h₀ : x₀ ∈ s)
-    (hc : ∀ᶠ x in cocompact β ⊓ 𝓟 s, f x₀ ≤ f x) : ∃ x ∈ s, IsMinOn f s x := by
+theorem ContinuousOn.exists_isMinOn' [ClosedIicTopology α] {s : Set X} {f : X → α}
+    (hf : ContinuousOn f s) (hsc : IsClosed s) {x₀ : X} (h₀ : x₀ ∈ s)
+    (hc : ∀ᶠ x in cocompact X ⊓ 𝓟 s, f x₀ ≤ f x) : ∃ x ∈ s, IsMinOn f s x := by
   rcases (hasBasis_cocompact.inf_principal _).eventually_iff.1 hc with ⟨K, hK, hKf⟩
   have hsub : insert x₀ (K ∩ s) ⊆ s := insert_subset_iff.2 ⟨h₀, inter_subset_right⟩
   obtain ⟨x, hx, hxf⟩ : ∃ x ∈ insert x₀ (K ∩ s), ∀ y ∈ insert x₀ (K ∩ s), f x ≤ f y :=
@@ -288,52 +288,52 @@ theorem ContinuousOn.exists_isMinOn' [ClosedIicTopology α] {s : Set β} {f : β
 
 /-- The **extreme value theorem**: if a function `f` is continuous on a closed set `s` and it is
 smaller than a value in its image away from compact sets, then it has a maximum on this set. -/
-theorem ContinuousOn.exists_isMaxOn' [ClosedIciTopology α] {s : Set β} {f : β → α}
-    (hf : ContinuousOn f s) (hsc : IsClosed s) {x₀ : β} (h₀ : x₀ ∈ s)
-    (hc : ∀ᶠ x in cocompact β ⊓ 𝓟 s, f x ≤ f x₀) : ∃ x ∈ s, IsMaxOn f s x :=
+theorem ContinuousOn.exists_isMaxOn' [ClosedIciTopology α] {s : Set X} {f : X → α}
+    (hf : ContinuousOn f s) (hsc : IsClosed s) {x₀ : X} (h₀ : x₀ ∈ s)
+    (hc : ∀ᶠ x in cocompact X ⊓ 𝓟 s, f x ≤ f x₀) : ∃ x ∈ s, IsMaxOn f s x :=
   ContinuousOn.exists_isMinOn' (α := αᵒᵈ) hf hsc h₀ hc
 
 /-- The **extreme value theorem**: if a continuous function `f` is larger than a value in its range
 away from compact sets, then it has a global minimum. -/
-theorem Continuous.exists_forall_le' [ClosedIicTopology α] {f : β → α} (hf : Continuous f)
-    (x₀ : β) (h : ∀ᶠ x in cocompact β, f x₀ ≤ f x) : ∃ x : β, ∀ y : β, f x ≤ f y :=
+theorem Continuous.exists_forall_le' [ClosedIicTopology α] {f : X → α} (hf : Continuous f)
+    (x₀ : X) (h : ∀ᶠ x in cocompact X, f x₀ ≤ f x) : ∃ x : X, ∀ y : X, f x ≤ f y :=
   let ⟨x, _, hx⟩ := hf.continuousOn.exists_isMinOn' isClosed_univ (mem_univ x₀)
     (by rwa [principal_univ, inf_top_eq])
   ⟨x, fun y => hx (mem_univ y)⟩
 
 /-- The **extreme value theorem**: if a continuous function `f` is smaller than a value in its range
 away from compact sets, then it has a global maximum. -/
-theorem Continuous.exists_forall_ge' [ClosedIciTopology α] {f : β → α} (hf : Continuous f)
-    (x₀ : β) (h : ∀ᶠ x in cocompact β, f x ≤ f x₀) : ∃ x : β, ∀ y : β, f y ≤ f x :=
+theorem Continuous.exists_forall_ge' [ClosedIciTopology α] {f : X → α} (hf : Continuous f)
+    (x₀ : X) (h : ∀ᶠ x in cocompact X, f x ≤ f x₀) : ∃ x : X, ∀ y : X, f y ≤ f x :=
   Continuous.exists_forall_le' (α := αᵒᵈ) hf x₀ h
 
 /-- The **extreme value theorem**: if a continuous function `f` tends to infinity away from compact
 sets, then it has a global minimum. -/
-theorem Continuous.exists_forall_le [ClosedIicTopology α] [Nonempty β] {f : β → α}
-    (hf : Continuous f) (hlim : Tendsto f (cocompact β) atTop) : ∃ x, ∀ y, f x ≤ f y := by
-  inhabit β
+theorem Continuous.exists_forall_le [ClosedIicTopology α] [Nonempty X] {f : X → α}
+    (hf : Continuous f) (hlim : Tendsto f (cocompact X) atTop) : ∃ x, ∀ y, f x ≤ f y := by
+  inhabit X
   exact hf.exists_forall_le' default (hlim.eventually <| eventually_ge_atTop _)
 
 /-- The **extreme value theorem**: if a continuous function `f` tends to negative infinity away from
 compact sets, then it has a global maximum. -/
-theorem Continuous.exists_forall_ge [ClosedIciTopology α] [Nonempty β] {f : β → α}
-    (hf : Continuous f) (hlim : Tendsto f (cocompact β) atBot) : ∃ x, ∀ y, f y ≤ f x :=
+theorem Continuous.exists_forall_ge [ClosedIciTopology α] [Nonempty X] {f : X → α}
+    (hf : Continuous f) (hlim : Tendsto f (cocompact X) atBot) : ∃ x, ∀ y, f y ≤ f x :=
   Continuous.exists_forall_le (α := αᵒᵈ) hf hlim
 
 /-- A continuous function with compact support has a global minimum. -/
 @[to_additive /-- A continuous function with compact support has a global minimum. -/]
-theorem Continuous.exists_forall_le_of_hasCompactMulSupport [ClosedIicTopology α] [Nonempty β]
-    [One α] {f : β → α} (hf : Continuous f) (h : HasCompactMulSupport f) :
-    ∃ x : β, ∀ y : β, f x ≤ f y := by
+theorem Continuous.exists_forall_le_of_hasCompactMulSupport [ClosedIicTopology α] [Nonempty X]
+    [One α] {f : X → α} (hf : Continuous f) (h : HasCompactMulSupport f) :
+    ∃ x : X, ∀ y : X, f x ≤ f y := by
   obtain ⟨_, ⟨x, rfl⟩, hx⟩ := (h.isCompact_range hf).exists_isLeast (range_nonempty _)
   rw [mem_lowerBounds, forall_mem_range] at hx
   exact ⟨x, hx⟩
 
 /-- A continuous function with compact support has a global maximum. -/
 @[to_additive /-- A continuous function with compact support has a global maximum. -/]
-theorem Continuous.exists_forall_ge_of_hasCompactMulSupport [ClosedIciTopology α] [Nonempty β]
-    [One α] {f : β → α} (hf : Continuous f) (h : HasCompactMulSupport f) :
-    ∃ x : β, ∀ y : β, f y ≤ f x :=
+theorem Continuous.exists_forall_ge_of_hasCompactMulSupport [ClosedIciTopology α] [Nonempty X]
+    [One α] {f : X → α} (hf : Continuous f) (h : HasCompactMulSupport f) :
+    ∃ x : X, ∀ y : X, f y ≤ f x :=
   Continuous.exists_forall_le_of_hasCompactMulSupport (α := αᵒᵈ) hf h
 
 /-- A compact set is bounded below -/
@@ -350,36 +350,36 @@ theorem IsCompact.bddAbove [ClosedIciTopology α] [Nonempty α] {s : Set α} (hs
   IsCompact.bddBelow (α := αᵒᵈ) hs
 
 /-- A continuous function is bounded below on a compact set. -/
-theorem IsCompact.bddBelow_image [ClosedIicTopology α] [Nonempty α] {f : β → α} {K : Set β}
+theorem IsCompact.bddBelow_image [ClosedIicTopology α] [Nonempty α] {f : X → α} {K : Set X}
     (hK : IsCompact K) (hf : ContinuousOn f K) : BddBelow (f '' K) :=
   (hK.image_of_continuousOn hf).bddBelow
 
 /-- A continuous function is bounded above on a compact set. -/
-theorem IsCompact.bddAbove_image [ClosedIciTopology α] [Nonempty α] {f : β → α} {K : Set β}
+theorem IsCompact.bddAbove_image [ClosedIciTopology α] [Nonempty α] {f : X → α} {K : Set X}
     (hK : IsCompact K) (hf : ContinuousOn f K) : BddAbove (f '' K) :=
   IsCompact.bddBelow_image (α := αᵒᵈ) hK hf
 
 /-- A continuous function with compact support is bounded below. -/
 @[to_additive /-- A continuous function with compact support is bounded below. -/]
 theorem Continuous.bddBelow_range_of_hasCompactMulSupport [ClosedIicTopology α] [One α]
-    {f : β → α} (hf : Continuous f) (h : HasCompactMulSupport f) : BddBelow (range f) :=
+    {f : X → α} (hf : Continuous f) (h : HasCompactMulSupport f) : BddBelow (range f) :=
   (h.isCompact_range hf).bddBelow
 
 /-- A continuous function with compact support is bounded above. -/
 @[to_additive /-- A continuous function with compact support is bounded above. -/]
 theorem Continuous.bddAbove_range_of_hasCompactMulSupport [ClosedIciTopology α] [One α]
-    {f : β → α} (hf : Continuous f) (h : HasCompactMulSupport f) : BddAbove (range f) :=
+    {f : X → α} (hf : Continuous f) (h : HasCompactMulSupport f) : BddAbove (range f) :=
   Continuous.bddBelow_range_of_hasCompactMulSupport (α := αᵒᵈ) hf h
 
 end LinearOrder
 
 section ConditionallyCompleteLinearOrder
 
-variable {α β : Type*} [ConditionallyCompleteLinearOrder α]
-  [TopologicalSpace α] [TopologicalSpace β]
+variable {X Y : Type*} [ConditionallyCompleteLinearOrder X]
+  [TopologicalSpace X] [TopologicalSpace Y]
 
-theorem IsCompact.sSup_lt_iff_of_continuous [ClosedIciTopology α] {f : β → α} {K : Set β}
-    (hK : IsCompact K) (h0K : K.Nonempty) (hf : ContinuousOn f K) (y : α) :
+theorem IsCompact.sSup_lt_iff_of_continuous [ClosedIciTopology X] {f : Y → X} {K : Set Y}
+    (hK : IsCompact K) (h0K : K.Nonempty) (hf : ContinuousOn f K) (y : X) :
     sSup (f '' K) < y ↔ ∀ x ∈ K, f x < y := by
   refine ⟨fun h x hx => (le_csSup (hK.bddAbove_image hf) <| mem_image_of_mem f hx).trans_lt h,
     fun h => ?_⟩
@@ -387,10 +387,10 @@ theorem IsCompact.sSup_lt_iff_of_continuous [ClosedIciTopology α] {f : β → �
   refine (csSup_le (h0K.image f) ?_).trans_lt (h x hx)
   rintro _ ⟨x', hx', rfl⟩; exact h2x hx'
 
-theorem IsCompact.lt_sInf_iff_of_continuous [ClosedIicTopology α] {f : β → α} {K : Set β}
-    (hK : IsCompact K) (h0K : K.Nonempty) (hf : ContinuousOn f K) (y : α) :
+theorem IsCompact.lt_sInf_iff_of_continuous [ClosedIicTopology X] {f : Y → X} {K : Set Y}
+    (hK : IsCompact K) (h0K : K.Nonempty) (hf : ContinuousOn f K) (y : X) :
     y < sInf (f '' K) ↔ ∀ x ∈ K, y < f x :=
-  IsCompact.sSup_lt_iff_of_continuous (α := αᵒᵈ) hK h0K hf y
+  IsCompact.sSup_lt_iff_of_continuous (X := Xᵒᵈ) hK h0K hf y
 
 end ConditionallyCompleteLinearOrder
 
@@ -400,107 +400,107 @@ end ConditionallyCompleteLinearOrder
 
 section InfSup
 
-variable {α β : Type*} [ConditionallyCompleteLinearOrder α] [TopologicalSpace α]
-  [TopologicalSpace β]
+variable {X Y : Type*} [ConditionallyCompleteLinearOrder X] [TopologicalSpace X]
+  [TopologicalSpace Y]
 
-theorem IsCompact.sInf_mem [ClosedIicTopology α] {s : Set α} (hs : IsCompact s)
+theorem IsCompact.sInf_mem [ClosedIicTopology X] {s : Set X} (hs : IsCompact s)
     (ne_s : s.Nonempty) : sInf s ∈ s :=
   let ⟨_a, ha⟩ := hs.exists_isLeast ne_s
   ha.csInf_mem
 
-theorem IsCompact.sSup_mem [ClosedIciTopology α] {s : Set α} (hs : IsCompact s)
+theorem IsCompact.sSup_mem [ClosedIciTopology X] {s : Set X} (hs : IsCompact s)
     (ne_s : s.Nonempty) : sSup s ∈ s :=
-  IsCompact.sInf_mem (α := αᵒᵈ) hs ne_s
+  IsCompact.sInf_mem (X := Xᵒᵈ) hs ne_s
 
-theorem IsCompact.isGLB_sInf [ClosedIicTopology α] {s : Set α} (hs : IsCompact s)
+theorem IsCompact.isGLB_sInf [ClosedIicTopology X] {s : Set X} (hs : IsCompact s)
     (ne_s : s.Nonempty) : IsGLB s (sInf s) :=
   isGLB_csInf ne_s hs.bddBelow
 
-theorem IsCompact.isLUB_sSup [ClosedIciTopology α] {s : Set α} (hs : IsCompact s)
+theorem IsCompact.isLUB_sSup [ClosedIciTopology X] {s : Set X} (hs : IsCompact s)
     (ne_s : s.Nonempty) : IsLUB s (sSup s) :=
-  IsCompact.isGLB_sInf (α := αᵒᵈ) hs ne_s
+  IsCompact.isGLB_sInf (X := Xᵒᵈ) hs ne_s
 
-theorem IsCompact.isLeast_sInf [ClosedIicTopology α] {s : Set α} (hs : IsCompact s)
+theorem IsCompact.isLeast_sInf [ClosedIicTopology X] {s : Set X} (hs : IsCompact s)
     (ne_s : s.Nonempty) : IsLeast s (sInf s) :=
   ⟨hs.sInf_mem ne_s, (hs.isGLB_sInf ne_s).1⟩
 
-theorem IsCompact.isGreatest_sSup [ClosedIciTopology α] {s : Set α} (hs : IsCompact s)
+theorem IsCompact.isGreatest_sSup [ClosedIciTopology X] {s : Set X} (hs : IsCompact s)
     (ne_s : s.Nonempty) : IsGreatest s (sSup s) :=
-  IsCompact.isLeast_sInf (α := αᵒᵈ) hs ne_s
+  IsCompact.isLeast_sInf (X := Xᵒᵈ) hs ne_s
 
-theorem IsCompact.exists_sInf_image_eq_and_le [ClosedIicTopology α] {s : Set β}
-    (hs : IsCompact s) (ne_s : s.Nonempty) {f : β → α} (hf : ContinuousOn f s) :
+theorem IsCompact.exists_sInf_image_eq_and_le [ClosedIicTopology X] {s : Set Y}
+    (hs : IsCompact s) (ne_s : s.Nonempty) {f : Y → X} (hf : ContinuousOn f s) :
     ∃ x ∈ s, sInf (f '' s) = f x ∧ ∀ y ∈ s, f x ≤ f y :=
   let ⟨x, hxs, hx⟩ := (hs.image_of_continuousOn hf).sInf_mem (ne_s.image f)
   ⟨x, hxs, hx.symm, fun _y hy =>
     hx.trans_le <| csInf_le (hs.image_of_continuousOn hf).bddBelow <| mem_image_of_mem f hy⟩
 
-theorem IsCompact.exists_sSup_image_eq_and_ge [ClosedIciTopology α] {s : Set β}
-    (hs : IsCompact s) (ne_s : s.Nonempty) {f : β → α} (hf : ContinuousOn f s) :
+theorem IsCompact.exists_sSup_image_eq_and_ge [ClosedIciTopology X] {s : Set Y}
+    (hs : IsCompact s) (ne_s : s.Nonempty) {f : Y → X} (hf : ContinuousOn f s) :
     ∃ x ∈ s, sSup (f '' s) = f x ∧ ∀ y ∈ s, f y ≤ f x :=
-  IsCompact.exists_sInf_image_eq_and_le (α := αᵒᵈ) hs ne_s hf
+  IsCompact.exists_sInf_image_eq_and_le (X := Xᵒᵈ) hs ne_s hf
 
-theorem IsCompact.exists_sInf_image_eq [ClosedIicTopology α] {s : Set β} (hs : IsCompact s)
-    (ne_s : s.Nonempty) {f : β → α} (hf : ContinuousOn f s) : ∃ x ∈ s, sInf (f '' s) = f x :=
+theorem IsCompact.exists_sInf_image_eq [ClosedIicTopology X] {s : Set Y} (hs : IsCompact s)
+    (ne_s : s.Nonempty) {f : Y → X} (hf : ContinuousOn f s) : ∃ x ∈ s, sInf (f '' s) = f x :=
   let ⟨x, hxs, hx, _⟩ := hs.exists_sInf_image_eq_and_le ne_s hf
   ⟨x, hxs, hx⟩
 
-theorem IsCompact.exists_sSup_image_eq [ClosedIciTopology α] {s : Set β} (hs : IsCompact s)
-    (ne_s : s.Nonempty) : ∀ {f : β → α}, ContinuousOn f s → ∃ x ∈ s, sSup (f '' s) = f x :=
-  IsCompact.exists_sInf_image_eq (α := αᵒᵈ) hs ne_s
+theorem IsCompact.exists_sSup_image_eq [ClosedIciTopology X] {s : Set Y} (hs : IsCompact s)
+    (ne_s : s.Nonempty) : ∀ {f : Y → X}, ContinuousOn f s → ∃ x ∈ s, sSup (f '' s) = f x :=
+  IsCompact.exists_sInf_image_eq (X := Xᵒᵈ) hs ne_s
 
 end InfSup
 
 section ExistsExtr
 
-variable {α β : Type*} [LinearOrder α] [TopologicalSpace α] [TopologicalSpace β]
+variable {X Y : Type*} [LinearOrder X] [TopologicalSpace X] [TopologicalSpace Y]
 
-theorem IsCompact.exists_isMinOn_mem_subset [ClosedIicTopology α] {f : β → α} {s t : Set β}
-    {z : β} (ht : IsCompact t) (hf : ContinuousOn f t) (hz : z ∈ t)
+theorem IsCompact.exists_isMinOn_mem_subset [ClosedIicTopology X] {f : Y → X} {s t : Set Y}
+    {z : Y} (ht : IsCompact t) (hf : ContinuousOn f t) (hz : z ∈ t)
     (hfz : ∀ z' ∈ t \ s, f z < f z') : ∃ x ∈ s, IsMinOn f t x :=
   let ⟨x, hxt, hfx⟩ := ht.exists_isMinOn ⟨z, hz⟩ hf
   ⟨x, by_contra fun hxs => (hfz x ⟨hxt, hxs⟩).not_ge (hfx hz), hfx⟩
 
-theorem IsCompact.exists_isMaxOn_mem_subset [ClosedIciTopology α] {f : β → α} {s t : Set β}
-    {z : β} (ht : IsCompact t) (hf : ContinuousOn f t) (hz : z ∈ t)
+theorem IsCompact.exists_isMaxOn_mem_subset [ClosedIciTopology X] {f : Y → X} {s t : Set Y}
+    {z : Y} (ht : IsCompact t) (hf : ContinuousOn f t) (hz : z ∈ t)
     (hfz : ∀ z' ∈ t \ s, f z' < f z) : ∃ x ∈ s, IsMaxOn f t x :=
   let ⟨x, hxt, hfx⟩ := ht.exists_isMaxOn ⟨z, hz⟩ hf
   ⟨x, by_contra fun hxs => (hfz x ⟨hxt, hxs⟩).not_ge (hfx hz), hfx⟩
 
 -- TODO: we could assume `t ∈ 𝓝ˢ s` (a.k.a. `s ⊆ interior t`) instead of `s ⊆ t` and `IsOpen s`.
-theorem IsCompact.exists_isLocalMin_mem_open [ClosedIicTopology α] {f : β → α} {s t : Set β}
-    {z : β} (ht : IsCompact t) (hst : s ⊆ t) (hf : ContinuousOn f t) (hz : z ∈ t)
+theorem IsCompact.exists_isLocalMin_mem_open [ClosedIicTopology X] {f : Y → X} {s t : Set Y}
+    {z : Y} (ht : IsCompact t) (hst : s ⊆ t) (hf : ContinuousOn f t) (hz : z ∈ t)
     (hfz : ∀ z' ∈ t \ s, f z < f z') (hs : IsOpen s) : ∃ x ∈ s, IsLocalMin f x :=
   let ⟨x, hxs, h⟩ := ht.exists_isMinOn_mem_subset hf hz hfz
   ⟨x, hxs, h.isLocalMin <| mem_nhds_iff.2 ⟨s, hst, hs, hxs⟩⟩
 
-theorem IsCompact.exists_isLocalMax_mem_open [ClosedIciTopology α] {f : β → α} {s t : Set β}
-    {z : β} (ht : IsCompact t) (hst : s ⊆ t) (hf : ContinuousOn f t) (hz : z ∈ t)
+theorem IsCompact.exists_isLocalMax_mem_open [ClosedIciTopology X] {f : Y → X} {s t : Set Y}
+    {z : Y} (ht : IsCompact t) (hst : s ⊆ t) (hf : ContinuousOn f t) (hz : z ∈ t)
     (hfz : ∀ z' ∈ t \ s, f z' < f z) (hs : IsOpen s) : ∃ x ∈ s, IsLocalMax f x :=
   let ⟨x, hxs, h⟩ := ht.exists_isMaxOn_mem_subset hf hz hfz
   ⟨x, hxs, h.isLocalMax <| mem_nhds_iff.2 ⟨s, hst, hs, hxs⟩⟩
 
 end ExistsExtr
 
-variable {α β γ : Type*} [ConditionallyCompleteLinearOrder α] [TopologicalSpace α]
-  [OrderTopology α] [TopologicalSpace β] [TopologicalSpace γ]
+variable {X Y Z : Type*} [ConditionallyCompleteLinearOrder X] [TopologicalSpace X]
+  [OrderTopology X] [TopologicalSpace Y] [TopologicalSpace Z]
 
-theorem eq_Icc_of_connected_compact {s : Set α} (h₁ : IsConnected s) (h₂ : IsCompact s) :
+theorem eq_Icc_of_connected_compact {s : Set X} (h₁ : IsConnected s) (h₂ : IsCompact s) :
     s = Icc (sInf s) (sSup s) :=
   eq_Icc_csInf_csSup_of_connected_bdd_closed h₁ h₂.bddBelow h₂.bddAbove h₂.isClosed
 
-/-- If `f : γ → β → α` is a function that is continuous as a function on `γ × β`, `α` is a
-conditionally complete linear order, and `K : Set β` is a compact set, then
+/-- If `f : Z → Y → X` is a function that is continuous as a function on `Z × Y`, `X` is a
+conditionally complete linear order, and `K : Set Y` is a compact set, then
 `fun x ↦ sSup (f x '' K)` is a continuous function. -/
 /- TODO: generalize. The following version seems to be true:
 ```
-theorem IsCompact.tendsto_sSup {f : γ → β → α} {g : β → α} {K : Set β} {l : Filter γ}
+theorem IsCompact.tendsto_sSup {f : Z → Y → X} {g : Y → X} {K : Set Y} {l : Filter Z}
     (hK : IsCompact K) (hf : ∀ y ∈ K, Tendsto ↿f (l ×ˢ 𝓝[K] y) (𝓝 (g y)))
     (hgc : ContinuousOn g K) :
     Tendsto (fun x => sSup (f x '' K)) l (𝓝 (sSup (g '' K))) := _
 ```
 Moreover, it seems that `hgc` follows from `hf` (Yury Kudryashov). -/
-theorem IsCompact.continuous_sSup {f : γ → β → α} {K : Set β} (hK : IsCompact K)
+theorem IsCompact.continuous_sSup {f : Z → Y → X} {K : Set Y} (hK : IsCompact K)
     (hf : Continuous ↿f) : Continuous fun x => sSup (f x '' K) := by
   rcases eq_empty_or_nonempty K with (rfl | h0K)
   · simp_rw [image_empty]
@@ -517,7 +517,7 @@ theorem IsCompact.continuous_sSup {f : γ → β → α} {K : Set β} (hK : IsCo
   · refine (this.1 z hz).mono fun x' hx' =>
       hx'.trans_le <| le_csSup ?_ <| mem_image_of_mem (f x') hyK
     exact hK.bddAbove_image (hf.comp <| .prodMk_right x').continuousOn
-  · have h : ({x} : Set γ) ×ˢ K ⊆ ↿f ⁻¹' Iio z := by
+  · have h : ({x} : Set Z) ×ˢ K ⊆ ↿f ⁻¹' Iio z := by
       rintro ⟨x', y'⟩ ⟨(rfl : x' = x), hy'⟩
       exact (hy y' hy').trans_lt hz
     obtain ⟨u, v, hu, _, hxu, hKv, huv⟩ :=
@@ -527,9 +527,9 @@ theorem IsCompact.continuous_sSup {f : γ → β → α} {K : Set β} (hK : IsCo
         (show Continuous (f x') from hf.comp <| .prodMk_right x').continuousOn]
     exact fun y' hy' => huv (mk_mem_prod hx' (hKv hy'))
 
-theorem IsCompact.continuous_sInf {f : γ → β → α} {K : Set β} (hK : IsCompact K)
+theorem IsCompact.continuous_sInf {f : Z → Y → X} {K : Set Y} (hK : IsCompact K)
     (hf : Continuous ↿f) : Continuous fun x => sInf (f x '' K) :=
-  IsCompact.continuous_sSup (α := αᵒᵈ) hK hf
+  IsCompact.continuous_sSup (X := Xᵒᵈ) hK hf
 
 namespace ContinuousOn
 
@@ -537,8 +537,8 @@ namespace ContinuousOn
 ### Image of a closed interval
 -/
 
-variable [DenselyOrdered α] [ConditionallyCompleteLinearOrder β] [OrderTopology β] {f : α → β}
-  {a b c : α}
+variable [DenselyOrdered X] [ConditionallyCompleteLinearOrder Y] [OrderTopology Y] {f : X → Y}
+  {a b c : X}
 
 open scoped Interval
 

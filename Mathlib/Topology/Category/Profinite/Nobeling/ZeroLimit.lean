@@ -57,7 +57,7 @@ theorem Products.lt_nil_empty {I} [LinearOrder I] : { m : Products I | m < Produ
   refine ⟨fun h ↦ ?_, by tauto⟩
   simp only [Set.mem_ofPred_eq, lt_iff_lex_lt, nil, List.not_lex_nil] at h
 
-instance {α : Type*} [TopologicalSpace α] [Nonempty α] : Nontrivial (LocallyConstant α ℤ) :=
+instance {X : Type*} [TopologicalSpace X] [Nonempty X] : Nontrivial (LocallyConstant X ℤ) :=
   ⟨0, 1, ne_of_apply_ne DFunLike.coe <| (Function.const_injective (β := ℤ)).ne zero_ne_one⟩
 
 set_option backward.isDefEq.respectTransparency.types false in
@@ -95,7 +95,7 @@ instance : Unique { l // Products.isGood ({fun _ ↦ false} : Set (I → Bool)) 
     rw [Products.span_nil_eq_top]
     exact Submodule.mem_top
 
-instance (α : Type*) [TopologicalSpace α] : HasUniqueDiv (LocallyConstant α ℤ) :=
+instance (X : Type*) [TopologicalSpace X] : HasUniqueDiv (LocallyConstant X ℤ) :=
   LocallyConstant.coe_injective.hasUniqueDiv LocallyConstant.coeFnAddMonoidHom
 
 theorem GoodProducts.linearIndependentSingleton {I} [LinearOrder I] :

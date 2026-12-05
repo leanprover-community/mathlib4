@@ -24,21 +24,21 @@ open Set BoundedContinuousFunction
 section CompactlySupported
 
 /-- The two-sided ideal of compactly supported functions. -/
-noncomputable def compactlySupported (α γ : Type*) [TopologicalSpace α] [NonUnitalNormedRing γ] :
-    TwoSidedIdeal (α →ᵇ γ) :=
+noncomputable def compactlySupported (X γ : Type*) [TopologicalSpace X] [NonUnitalNormedRing γ] :
+    TwoSidedIdeal (X →ᵇ γ) :=
   .mk' {z | HasCompactSupport z} .zero .add .neg .mul_left .mul_right
 
-variable {α γ : Type*} [TopologicalSpace α] [NonUnitalNormedRing γ]
+variable {X γ : Type*} [TopologicalSpace X] [NonUnitalNormedRing γ]
 
 @[inherit_doc]
 scoped[BoundedContinuousFunction] notation
-  "C_cb(" α ", " γ ")" => compactlySupported α γ
+  "C_cb(" X ", " γ ")" => compactlySupported X γ
 
-lemma mem_compactlySupported {f : α →ᵇ γ} :
-    f ∈ C_cb(α, γ) ↔ HasCompactSupport f :=
-  TwoSidedIdeal.mem_mk' {z : α →ᵇ γ | HasCompactSupport z} .zero .add .neg .mul_left .mul_right f
+lemma mem_compactlySupported {f : X →ᵇ γ} :
+    f ∈ C_cb(X, γ) ↔ HasCompactSupport f :=
+  TwoSidedIdeal.mem_mk' {z : X →ᵇ γ | HasCompactSupport z} .zero .add .neg .mul_left .mul_right f
 
-lemma exist_norm_eq [c : Nonempty α] {f : α →ᵇ γ} (h : f ∈ C_cb(α, γ)) : ∃ (x : α),
+lemma exist_norm_eq [c : Nonempty X] {f : X →ᵇ γ} (h : f ∈ C_cb(X, γ)) : ∃ (x : X),
     ‖f x‖ = ‖f‖ := by
   by_cases hs : (tsupport f).Nonempty
   · obtain ⟨x, _, hmax⟩ := mem_compactlySupported.mp h |>.exists_isMaxOn hs <|
@@ -48,43 +48,43 @@ lemma exist_norm_eq [c : Nonempty α] {f : α →ᵇ γ} (h : f ∈ C_cb(α, γ)
     · exact hmax hy
     · simp [image_eq_zero_of_notMem_tsupport hy]
   · suffices f = 0 by simp [this]
-    rwa [not_nonempty_iff_eq_empty, tsupport_eq_empty_iff, ← FunLike.coe_zero (F := α →ᵇ γ),
+    rwa [not_nonempty_iff_eq_empty, tsupport_eq_empty_iff, ← FunLike.coe_zero (F := X →ᵇ γ),
       ← DFunLike.ext'_iff] at hs
 
-theorem norm_lt_iff_of_compactlySupported {f : α →ᵇ γ} (h : f ∈ C_cb(α, γ)) {M : ℝ}
-    (M0 : 0 < M) : ‖f‖ < M ↔ ∀ (x : α), ‖f x‖ < M := by
+theorem norm_lt_iff_of_compactlySupported {f : X →ᵇ γ} (h : f ∈ C_cb(X, γ)) {M : ℝ}
+    (M0 : 0 < M) : ‖f‖ < M ↔ ∀ (x : X), ‖f x‖ < M := by
   refine ⟨fun hn x ↦ lt_of_le_of_lt (norm_coe_le_norm f x) hn, ?_⟩
-  obtain (he | he) := isEmpty_or_nonempty α
+  obtain (he | he) := isEmpty_or_nonempty X
   · simpa
   · obtain ⟨x, hx⟩ := exist_norm_eq h
     exact fun h ↦ hx ▸ h x
 
-theorem norm_lt_iff_of_nonempty_compactlySupported [c : Nonempty α] {f : α →ᵇ γ}
-    (h : f ∈ C_cb(α, γ)) {M : ℝ} : ‖f‖ < M ↔ ∀ (x : α), ‖f x‖ < M := by
+theorem norm_lt_iff_of_nonempty_compactlySupported [c : Nonempty X] {f : X →ᵇ γ}
+    (h : f ∈ C_cb(X, γ)) {M : ℝ} : ‖f‖ < M ↔ ∀ (x : X), ‖f x‖ < M := by
   obtain (hM | hM) := lt_or_ge 0 M
   · exact norm_lt_iff_of_compactlySupported h hM
   · exact ⟨fun h ↦ False.elim <| (h.trans_le hM).not_ge (by positivity),
-      fun h ↦ False.elim <| (h (Classical.arbitrary α) |>.trans_le hM).not_ge (by positivity)⟩
+      fun h ↦ False.elim <| (h (Classical.arbitrary X) |>.trans_le hM).not_ge (by positivity)⟩
 
-theorem compactlySupported_eq_top_of_isCompact (h : IsCompact (Set.univ : Set α)) :
-    C_cb(α, γ) = ⊤ :=
+theorem compactlySupported_eq_top_of_isCompact (h : IsCompact (Set.univ : Set X)) :
+    C_cb(X, γ) = ⊤ :=
   eq_top_iff.mpr fun _ _ ↦ h.of_isClosed_subset (isClosed_tsupport _) (subset_univ _)
 
-/- This is intentionally not marked `@[simp]` to prevent Lean looking for a `CompactSpace α`
-instance every time it sees `C_cb(α, γ)`. -/
-theorem compactlySupported_eq_top [CompactSpace α] : C_cb(α, γ) = ⊤ :=
+/- This is intentionally not marked `@[simp]` to prevent Lean looking for a `CompactSpace X`
+instance every time it sees `C_cb(X, γ)`. -/
+theorem compactlySupported_eq_top [CompactSpace X] : C_cb(X, γ) = ⊤ :=
   compactlySupported_eq_top_of_isCompact CompactSpace.isCompact_univ
 
 theorem compactlySupported_eq_top_iff [Nontrivial γ] :
-    C_cb(α, γ) = ⊤ ↔ IsCompact (Set.univ : Set α) := by
+    C_cb(X, γ) = ⊤ ↔ IsCompact (Set.univ : Set X) := by
   refine ⟨fun h ↦ ?_, compactlySupported_eq_top_of_isCompact⟩
   obtain ⟨x, hx⟩ := exists_ne (0 : γ)
   simpa [tsupport, Function.support_const hx]
-    using (mem_compactlySupported (f := const α x).mp (by simp [h])).isCompact
+    using (mem_compactlySupported (f := const X x).mp (by simp [h])).isCompact
 
 /-- A compactly supported continuous function is automatically bounded. This constructor gives
-an object of `α →ᵇ γ` from `g : α → γ` and these assumptions. -/
-def ofCompactSupport (g : α → γ) (hg₁ : Continuous g) (hg₂ : HasCompactSupport g) : α →ᵇ γ where
+an object of `X →ᵇ γ` from `g : X → γ` and these assumptions. -/
+def ofCompactSupport (g : X → γ) (hg₁ : Continuous g) (hg₂ : HasCompactSupport g) : X →ᵇ γ where
   toFun := g
   continuous_toFun := hg₁
   map_bounded' := by
@@ -96,12 +96,12 @@ def ofCompactSupport (g : α → γ) (hg₁ : Continuous g) (hg₂ : HasCompactS
       · exact isMaxOn_iff.mp hmax x hx
       · simp [image_eq_zero_of_notMem_tsupport hx]
 
-lemma ofCompactSupport_mem (g : α → γ) (hg₁ : Continuous g) (hg₂ : HasCompactSupport g) :
-    ofCompactSupport g hg₁ hg₂ ∈ C_cb(α, γ) := mem_compactlySupported.mpr hg₂
+lemma ofCompactSupport_mem (g : X → γ) (hg₁ : Continuous g) (hg₂ : HasCompactSupport g) :
+    ofCompactSupport g hg₁ hg₂ ∈ C_cb(X, γ) := mem_compactlySupported.mpr hg₂
 
-instance : SMul C(α, γ) C_cb(α, γ) where
-  smul := fun (g : C(α, γ)) => (fun (f : C_cb(α, γ)) =>
-    ⟨ofCompactSupport (g * (f : α →ᵇ γ) : α → γ) (by fun_prop)
+instance : SMul C(X, γ) C_cb(X, γ) where
+  smul := fun (g : C(X, γ)) => (fun (f : C_cb(X, γ)) =>
+    ⟨ofCompactSupport (g * (f : X →ᵇ γ) : X → γ) (by fun_prop)
     (HasCompactSupport.mul_left (mem_compactlySupported.mp f.property)), by
       apply mem_compactlySupported.mpr
       rw [ofCompactSupport]

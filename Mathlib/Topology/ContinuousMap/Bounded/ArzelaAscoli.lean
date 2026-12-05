@@ -28,11 +28,11 @@ universe u v
 
 namespace BoundedContinuousFunction
 
-variable {α : Type u} {β : Type v} [TopologicalSpace α] [CompactSpace α] [PseudoMetricSpace β]
+variable {X : Type u} {Y : Type v} [TopologicalSpace X] [CompactSpace X] [PseudoMetricSpace Y]
 
 /-- First version, with pointwise equicontinuity and range in a compact space. -/
-theorem arzela_ascoli₁ [CompactSpace β] (A : Set (α →ᵇ β)) (closed : IsClosed A)
-    (H : Equicontinuous ((↑) : A → α → β)) : IsCompact A := by
+theorem arzela_ascoli₁ [CompactSpace Y] (A : Set (X →ᵇ Y)) (closed : IsClosed A)
+    (H : Equicontinuous ((↑) : A → X → Y)) : IsCompact A := by
   simp_rw [Equicontinuous, Metric.equicontinuousAt_iff_pair] at H
   refine TotallyBounded.isCompact_of_isClosed ?_ closed
   refine totallyBounded_of_finite_discretization fun ε ε0 => ?_
@@ -46,8 +46,8 @@ theorem arzela_ascoli₁ [CompactSpace β] (A : Set (α →ᵇ β)) (closed : Is
     data determine the function up to `ε`, one uses the control on the modulus of
     continuity to extend the closeness on tα to closeness everywhere. -/
   have ε₂0 : ε₂ > 0 := half_pos (half_pos ε₁0)
-  have : ∀ x : α, ∃ U, x ∈ U ∧ IsOpen U ∧
-      ∀ y ∈ U, ∀ z ∈ U, ∀ {f : α →ᵇ β}, f ∈ A → dist (f y) (f z) < ε₂ := fun x =>
+  have : ∀ x : X, ∃ U, x ∈ U ∧ IsOpen U ∧
+      ∀ y ∈ U, ∀ z ∈ U, ∀ {f : X →ᵇ Y}, f ∈ A → dist (f y) (f z) < ε₂ := fun x =>
     let ⟨U, nhdsU, hU⟩ := H x _ ε₂0
     let ⟨V, VU, openV, xV⟩ := _root_.mem_nhds_iff.1 nhdsU
     ⟨V, xV, openV, fun y hy z hz f hf => hU y (VU hy) z (VU hz) ⟨f, hf⟩⟩
@@ -55,16 +55,16 @@ theorem arzela_ascoli₁ [CompactSpace β] (A : Set (α →ᵇ β)) (closed : Is
   /- For all `x`, the set `hU x` is an open set containing `x` on which the elements of `A`
     fluctuate by at most `ε₂`.
     We extract finitely many of these sets that cover the whole space, by compactness. -/
-  obtain ⟨tα : Set α, _, hfin, htα : univ ⊆ ⋃ x ∈ tα, U x⟩ :=
+  obtain ⟨tα : Set X, _, hfin, htα : univ ⊆ ⋃ x ∈ tα, U x⟩ :=
     isCompact_univ.elim_finite_subcover_image (fun x _ => (hU x).2.1) fun x _ =>
       mem_biUnion (mem_univ _) (hU x).1
   rcases hfin.nonempty_fintype with ⟨_⟩
-  obtain ⟨tβ : Set β, _, hfin, htβ : univ ⊆ ⋃ y ∈ tβ, ball y ε₂⟩ :=
-    @finite_cover_balls_of_compact β _ _ isCompact_univ _ ε₂0
+  obtain ⟨tβ : Set Y, _, hfin, htβ : univ ⊆ ⋃ y ∈ tβ, ball y ε₂⟩ :=
+    @finite_cover_balls_of_compact Y _ _ isCompact_univ _ ε₂0
   rcases hfin.nonempty_fintype with ⟨_⟩
   -- Associate to every point `y` in the space a nearby point `F y` in `tβ`
   choose F hF using fun y => show ∃ z ∈ tβ, dist y z < ε₂ by simpa using htβ (mem_univ y)
-  -- `F : β → β`, `hF : ∀ (y : β), F y ∈ tβ ∧ dist y (F y) < ε₂`
+  -- `F : Y → Y`, `hF : ∀ (y : Y), F y ∈ tβ ∧ dist y (F y) < ε₂`
   /- Associate to every function a discrete approximation, mapping each point in `tα`
     to a point in `tβ` close to its true image by the function. -/
   classical
@@ -91,13 +91,13 @@ theorem arzela_ascoli₁ [CompactSpace β] (A : Set (α →ᵇ β)) (closed : Is
     _ = ε₁ := by rw [add_halves, add_halves]
 
 /-- Second version, with pointwise equicontinuity and range in a compact subset. -/
-theorem arzela_ascoli₂ (s : Set β) (hs : IsCompact s) (A : Set (α →ᵇ β)) (closed : IsClosed A)
-    (in_s : ∀ (f : α →ᵇ β) (x : α), f ∈ A → f x ∈ s) (H : Equicontinuous ((↑) : A → α → β)) :
+theorem arzela_ascoli₂ (s : Set Y) (hs : IsCompact s) (A : Set (X →ᵇ Y)) (closed : IsClosed A)
+    (in_s : ∀ (f : X →ᵇ Y) (x : X), f ∈ A → f x ∈ s) (H : Equicontinuous ((↑) : A → X → Y)) :
     IsCompact A := by
   /- This version is deduced from the previous one by restricting to the compact type in the target,
   using compactness there and then lifting everything to the original space. -/
   have M : LipschitzWith 1 Subtype.val := LipschitzWith.subtypeVal s
-  let F : (α →ᵇ s) → α →ᵇ β := comp (↑) M
+  let F : (X →ᵇ s) → X →ᵇ Y := comp (↑) M
   refine IsCompact.of_isClosed_subset ((?_ : IsCompact (F ⁻¹' A)).image (continuous_comp M)) closed
       fun f hf => ?_
   · have : CompactSpace s := isCompact_iff_compactSpace.1 hs
@@ -110,8 +110,8 @@ theorem arzela_ascoli₂ (s : Set β) (hs : IsCompact s) (A : Set (α →ᵇ β)
 
 /-- Third (main) version, with pointwise equicontinuity and range in a compact subset, but
 without closedness. The closure is then compact. -/
-theorem arzela_ascoli [T2Space β] (s : Set β) (hs : IsCompact s) (A : Set (α →ᵇ β))
-    (in_s : ∀ (f : α →ᵇ β) (x : α), f ∈ A → f x ∈ s) (H : Equicontinuous ((↑) : A → α → β)) :
+theorem arzela_ascoli [T2Space Y] (s : Set Y) (hs : IsCompact s) (A : Set (X →ᵇ Y))
+    (in_s : ∀ (f : X →ᵇ Y) (x : X), f ∈ A → f x ∈ s) (H : Equicontinuous ((↑) : A → X → Y)) :
     IsCompact (closure A) :=
   /- This version is deduced from the previous one by checking that the closure of `A`, in
   addition to being closed, still satisfies the properties of compact range and equicontinuity. -/

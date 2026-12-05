@@ -262,7 +262,7 @@ theorem ext_of_forall_lintegral_eq_of_IsFiniteMeasure {Ω : Type*}
   apply ext_of_generate_finite _ ?_ isPiSystem_isClosed
   · exact fun F F_closed ↦ key F_closed
   · exact key isClosed_univ
-  · rw [BorelSpace.measurable_eq (α := Ω), borel_eq_generateFrom_isClosed]
+  · rw [BorelSpace.measurable_eq (X := Ω), borel_eq_generateFrom_isClosed]
 
 /-- Two finite Borel measures are equal if the integrals of all bounded continuous functions with
 respect to both agree. -/

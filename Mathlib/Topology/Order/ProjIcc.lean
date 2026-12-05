@@ -19,14 +19,14 @@ public section
 
 open Set Filter Topology
 
-variable {α β γ : Type*} [LinearOrder α] {a b : α} {h : a ≤ b}
+variable {X Y Z : Type*} [LinearOrder X] {a b : X} {h : a ≤ b}
 
-protected theorem Filter.Tendsto.IccExtend (f : γ → Icc a b → β) {la : Filter α} {lb : Filter β}
-    {lc : Filter γ} (hf : Tendsto ↿f (lc ×ˢ la.map (projIcc a b h)) lb) :
+protected theorem Filter.Tendsto.IccExtend (f : Z → Icc a b → Y) {la : Filter X} {lb : Filter Y}
+    {lc : Filter Z} (hf : Tendsto ↿f (lc ×ˢ la.map (projIcc a b h)) lb) :
     Tendsto (↿(IccExtend h ∘ f)) (lc ×ˢ la) lb :=
   hf.comp <| tendsto_id.prodMap tendsto_map
 
-variable [TopologicalSpace α] [OrderTopology α] [TopologicalSpace β] [TopologicalSpace γ]
+variable [TopologicalSpace X] [OrderTopology X] [TopologicalSpace Y] [TopologicalSpace Z]
 
 @[continuity, fun_prop]
 theorem continuous_projIcc : Continuous (projIcc a b h) := Continuous.subtype_mk (by fun_prop) _
@@ -37,24 +37,24 @@ theorem isQuotientMap_projIcc : IsQuotientMap (projIcc a b h) where
     ⟨fun hs => ⟨_, hs, by ext; simp⟩, fun hs => hs.preimage continuous_projIcc⟩
 
 @[simp]
-theorem continuous_IccExtend_iff {f : Icc a b → β} : Continuous (IccExtend h f) ↔ Continuous f :=
+theorem continuous_IccExtend_iff {f : Icc a b → Y} : Continuous (IccExtend h f) ↔ Continuous f :=
   isQuotientMap_projIcc.continuous_iff.symm
 
 /-- See Note [continuity lemma statement]. -/
 @[fun_prop]
-protected theorem Continuous.IccExtend {f : γ → Icc a b → β} {g : γ → α} (hf : Continuous ↿f)
+protected theorem Continuous.IccExtend {f : Z → Icc a b → Y} {g : Z → X} (hf : Continuous ↿f)
     (hg : Continuous g) : Continuous fun a => IccExtend h (f a) (g a) :=
   show Continuous (↿f ∘ fun x => (x, projIcc a b h (g x)))
   from hf.comp <| continuous_id.prodMk <| continuous_projIcc.comp hg
 
 /-- A useful special case of `Continuous.IccExtend`. -/
 @[continuity, fun_prop]
-protected theorem Continuous.Icc_extend' {f : Icc a b → β} (hf : Continuous f) :
+protected theorem Continuous.Icc_extend' {f : Icc a b → Y} (hf : Continuous f) :
     Continuous (IccExtend h f) :=
   hf.comp continuous_projIcc
 
 @[fun_prop]
-theorem ContinuousAt.IccExtend {x : γ} (f : γ → Icc a b → β) {g : γ → α}
+theorem ContinuousAt.IccExtend {x : Z} (f : Z → Icc a b → Y) {g : Z → X}
     (hf : ContinuousAt ↿f (x, projIcc a b h (g x))) (hg : ContinuousAt g x) :
     ContinuousAt (fun a => IccExtend h (f a) (g a)) x :=
   show ContinuousAt (↿f ∘ fun x => (x, projIcc a b h (g x))) x from

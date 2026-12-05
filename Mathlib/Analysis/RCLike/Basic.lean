@@ -1078,8 +1078,8 @@ end CleanupLemmas
 
 section LinearMaps
 
-variable {α : Type*} {s : Set α} {l : Filter α} {x : α}
-variable {f : α → K} {a : K}
+variable {X : Type*} {s : Set X} {l : Filter X} {x : X}
+variable {f : X → K} {a : K}
 
 section re
 
@@ -1113,7 +1113,7 @@ open Filter in
 theorem _root_.Filter.Tendsto.re (hf : Tendsto f l (𝓝 a)) :
     Tendsto (fun x ↦ re (f x)) l (𝓝 (re a)) := (continuous_re.tendsto _).comp hf
 
-variable [TopologicalSpace α]
+variable [TopologicalSpace X]
 
 theorem _root_.Continuous.re (hf : Continuous f) :
     Continuous (fun x ↦ re (f x)) := continuous_re.comp hf
@@ -1127,8 +1127,8 @@ theorem _root_.ContinuousAt.re (hf : ContinuousAt f x) :
 theorem _root_.ContinuousOn.re (hf : ContinuousOn f s) :
     ContinuousOn (fun x ↦ re (f x)) s := fun x hx ↦ (hf x hx).re
 
-omit [TopologicalSpace α]
-variable [PseudoEMetricSpace α] {s : Set α} {Kf : NNReal}
+omit [TopologicalSpace X]
+variable [PseudoEMetricSpace X] {s : Set X} {Kf : NNReal}
 
 lemma lipschitzWith_one_re : LipschitzWith 1 (re (K := K)) := by
   simpa using AddMonoidHomClass.lipschitz_of_bound reCLM 1 (by simpa using norm_re_le_norm)
@@ -1175,7 +1175,7 @@ open Filter in
 theorem _root_.Filter.Tendsto.im (hf : Tendsto f l (𝓝 a)) :
     Tendsto (fun x ↦ im (f x)) l (𝓝 (im a)) := (continuous_im.tendsto _).comp hf
 
-variable [TopologicalSpace α]
+variable [TopologicalSpace X]
 
 theorem _root_.Continuous.im (hf : Continuous f) :
     Continuous (fun x ↦ im (f x)) := continuous_im.comp hf
@@ -1189,8 +1189,8 @@ theorem _root_.ContinuousAt.im (hf : ContinuousAt f x) :
 theorem _root_.ContinuousOn.im (hf : ContinuousOn f s) :
     ContinuousOn (fun x ↦ im (f x)) s := fun x hx ↦ (hf x hx).im
 
-omit [TopologicalSpace α]
-variable [PseudoEMetricSpace α] {s : Set α} {Kf : NNReal}
+omit [TopologicalSpace X]
+variable [PseudoEMetricSpace X] {s : Set X} {Kf : NNReal}
 
 lemma lipschitzWith_one_im : LipschitzWith 1 (im (K := K)) := by
   simpa using AddMonoidHomClass.lipschitz_of_bound imCLM 1 (by simpa using norm_im_le_norm)
@@ -1250,7 +1250,7 @@ open Filter in
 theorem _root_.Filter.Tendsto.conj (hf : Tendsto f l (𝓝 a)) :
     Tendsto (fun x ↦ conj (f x)) l (𝓝 (conj a)) := (continuous_conj.tendsto _).comp hf
 
-variable [TopologicalSpace α]
+variable [TopologicalSpace X]
 
 theorem _root_.Continuous.conj (hf : Continuous f) :
     Continuous (fun x ↦ conj (f x)) := continuous_conj.comp hf
@@ -1264,8 +1264,8 @@ theorem _root_.ContinuousAt.conj (hf : ContinuousAt f x) :
 theorem _root_.ContinuousOn.conj (hf : ContinuousOn f s) :
     ContinuousOn (fun x ↦ conj (f x)) s := fun x hx ↦ (hf x hx).conj
 
-omit [TopologicalSpace α]
-variable [PseudoEMetricSpace α] {s : Set α} {Kf : NNReal}
+omit [TopologicalSpace X]
+variable [PseudoEMetricSpace X] {s : Set X} {Kf : NNReal}
 
 theorem lipschitzWith_one_conj : LipschitzWith 1 (conj : K → K) := by
   simpa using AddMonoidHomClass.lipschitz_of_bound conj 1 (by simp)
@@ -1323,10 +1323,10 @@ theorem continuous_ofReal : Continuous (ofReal : ℝ → K) :=
   ofRealLI.continuous
 
 open Filter in
-theorem _root_.Filter.Tendsto.ofReal' {a : ℝ} {f : α → ℝ} (hf : Tendsto f l (𝓝 a)) :
+theorem _root_.Filter.Tendsto.ofReal' {a : ℝ} {f : X → ℝ} (hf : Tendsto f l (𝓝 a)) :
     Tendsto (fun x ↦ ((f x) : K)) l (𝓝 ((a : K))) := (continuous_ofReal.tendsto _).comp hf
 
-variable [TopologicalSpace α] {f : α → ℝ}
+variable [TopologicalSpace X] {f : X → ℝ}
 
 theorem _root_.Continuous.ofReal (hf : Continuous f) :
     Continuous (fun x ↦ (f x : K)) := continuous_ofReal.comp hf
@@ -1340,8 +1340,8 @@ theorem _root_.ContinuousAt.ofReal (hf : ContinuousAt f x) :
 theorem _root_.ContinuousOn.ofReal (hf : ContinuousOn f s) :
     ContinuousOn (fun x ↦ (f x : K)) s := fun x hx ↦ (hf x hx).ofReal
 
-omit [TopologicalSpace α]
-variable [PseudoEMetricSpace α] {s : Set α} {Kf : NNReal}
+omit [TopologicalSpace X]
+variable [PseudoEMetricSpace X] {s : Set X} {Kf : NNReal}
 
 theorem lipschitzWith_one_ofReal : LipschitzWith 1 (ofReal : ℝ → K) :=
   ofRealLI.lipschitzWith
@@ -1367,7 +1367,7 @@ theorem _root_.Filter.Tendsto.normSq (hf : Tendsto f l (𝓝 a)) :
     Tendsto (fun x ↦ normSq (f x)) l (𝓝 (normSq a)) :=
   (continuous_normSq.tendsto _).comp hf
 
-variable [TopologicalSpace α]
+variable [TopologicalSpace X]
 
 @[to_fun (attr := continuity, fun_prop)]
 theorem _root_.Continuous.normSq (hf : Continuous f) :

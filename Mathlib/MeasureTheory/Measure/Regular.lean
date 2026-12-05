@@ -237,9 +237,9 @@ theorem exists_subset_lt_add (H : InnerRegularWRT μ p q) (h0 : p ∅) (hU : q U
   · rcases H hU _ (ENNReal.sub_lt_self hμU h₀ hε) with ⟨K, hKU, hKc, hrK⟩
     exact ⟨K, hKU, hKc, ENNReal.lt_add_of_sub_lt_right (Or.inl hμU) hrK⟩
 
-protected theorem map {α β} [MeasurableSpace α] [MeasurableSpace β]
+protected theorem map {α Y} [MeasurableSpace α] [MeasurableSpace Y]
     {μ : Measure α} {pa qa : Set α → Prop}
-    (H : InnerRegularWRT μ pa qa) {f : α → β} (hf : AEMeasurable f μ) {pb qb : Set β → Prop}
+    (H : InnerRegularWRT μ pa qa) {f : α → Y} (hf : AEMeasurable f μ) {pb qb : Set Y → Prop}
     (hAB : ∀ U, qb U → qa (f ⁻¹' U)) (hAB' : ∀ K, pa K → pb (f '' K))
     (hB₂ : ∀ U, qb U → MeasurableSet U) :
     InnerRegularWRT (map f μ) pb qb := by
@@ -249,8 +249,8 @@ protected theorem map {α β} [MeasurableSpace α] [MeasurableSpace β]
   refine ⟨f '' K, image_subset_iff.2 hKU, hAB' _ hKc, ?_⟩
   exact hK.trans_le (le_map_apply_image hf _)
 
-theorem map' {α β} [MeasurableSpace α] [MeasurableSpace β] {μ : Measure α} {pa qa : Set α → Prop}
-    (H : InnerRegularWRT μ pa qa) (f : α ≃ᵐ β) {pb qb : Set β → Prop}
+theorem map' {α Y} [MeasurableSpace α] [MeasurableSpace Y] {μ : Measure α} {pa qa : Set α → Prop}
+    (H : InnerRegularWRT μ pa qa) (f : α ≃ᵐ Y) {pb qb : Set Y → Prop}
     (hAB : ∀ U, qb U → qa (f ⁻¹' U)) (hAB' : ∀ K, pa K → pb (f '' K)) :
     InnerRegularWRT (map f μ) pb qb := by
   intro U hU r hr
@@ -259,9 +259,9 @@ theorem map' {α β} [MeasurableSpace α] [MeasurableSpace β] {μ : Measure α}
   refine ⟨f '' K, image_subset_iff.2 hKU, hAB' _ hKc, ?_⟩
   rwa [f.map_apply, f.preimage_image]
 
-protected theorem comap {α β} [MeasurableSpace α] {mβ : MeasurableSpace β}
-    {μ : Measure β} {pa qa : Set α → Prop} {pb qb : Set β → Prop}
-    (H : InnerRegularWRT μ pb qb) {f : α → β} (hf : MeasurableEmbedding f)
+protected theorem comap {α Y} [MeasurableSpace α] {mβ : MeasurableSpace Y}
+    {μ : Measure Y} {pa qa : Set α → Prop} {pb qb : Set Y → Prop}
+    (H : InnerRegularWRT μ pb qb) {f : α → Y} (hf : MeasurableEmbedding f)
     (hAB : ∀ U, qa U → qb (f '' U)) (hAB' : ∀ K ⊆ range f, pb K → pa (f ⁻¹' K)) :
     (μ.comap f).InnerRegularWRT pa qa := by
   intro U hU r hr
@@ -295,50 +295,50 @@ theorem mono {p' q' : Set α → Prop} (H : InnerRegularWRT μ p q)
 
 end InnerRegularWRT
 
-variable {α β : Type*} [MeasurableSpace α] {μ : Measure α}
+variable {X Y : Type*} [MeasurableSpace X] {μ : Measure X}
 
 section Classes
 
-variable [TopologicalSpace α]
+variable [TopologicalSpace X]
 
 /-- A measure `μ` is outer regular if `μ(A) = inf {μ(U) | A ⊆ U open}` for a measurable set `A`.
 
 This definition implies the same equality for any (not necessarily measurable) set, see
 `Set.measure_eq_iInf_isOpen`. -/
-class OuterRegular (μ : Measure α) : Prop where
+class OuterRegular (μ : Measure X) : Prop where
   protected outerRegular :
-    ∀ ⦃A : Set α⦄, MeasurableSet A → ∀ r > μ A, ∃ U, U ⊇ A ∧ IsOpen U ∧ μ U < r
+    ∀ ⦃A : Set X⦄, MeasurableSet A → ∀ r > μ A, ∃ U, U ⊇ A ∧ IsOpen U ∧ μ U < r
 
 /-- A measure `μ` is regular if
   - it is finite on all compact sets;
   - it is outer regular: `μ(A) = inf {μ(U) | A ⊆ U open}` for `A` measurable;
   - it is inner regular for open sets, using compact sets:
     `μ(U) = sup {μ(K) | K ⊆ U compact}` for `U` open. -/
-class Regular (μ : Measure α) : Prop extends IsFiniteMeasureOnCompacts μ, OuterRegular μ where
+class Regular (μ : Measure X) : Prop extends IsFiniteMeasureOnCompacts μ, OuterRegular μ where
   innerRegular : InnerRegularWRT μ IsCompact IsOpen
 
 /-- A measure `μ` is weakly regular if
   - it is outer regular: `μ(A) = inf {μ(U) | A ⊆ U open}` for `A` measurable;
   - it is inner regular for open sets, using closed sets:
     `μ(U) = sup {μ(F) | F ⊆ U closed}` for `U` open. -/
-class WeaklyRegular (μ : Measure α) : Prop extends OuterRegular μ where
+class WeaklyRegular (μ : Measure X) : Prop extends OuterRegular μ where
   protected innerRegular : InnerRegularWRT μ IsClosed IsOpen
 
 /-- A measure `μ` is inner regular if, for any measurable set `s`, then
 `μ(s) = sup {μ(K) | K ⊆ s compact}`. -/
-class InnerRegular (μ : Measure α) : Prop where
+class InnerRegular (μ : Measure X) : Prop where
   protected innerRegular : InnerRegularWRT μ IsCompact MeasurableSet
 
 /-- A measure `μ` is inner regular for finite measure sets with respect to compact sets:
 for any measurable set `s` with finite measure, then `μ(s) = sup {μ(K) | K ⊆ s compact}`.
 The main interest of this class is that it is satisfied for both natural Haar measures (the
 regular one and the inner regular one). -/
-class InnerRegularCompactLTTop (μ : Measure α) : Prop where
+class InnerRegularCompactLTTop (μ : Measure X) : Prop where
   protected innerRegular : InnerRegularWRT μ IsCompact (fun s ↦ MeasurableSet s ∧ μ s ≠ ∞)
 
 -- see Note [lower instance priority]
 /-- A regular measure is weakly regular in an R₁ space. -/
-instance (priority := 100) Regular.weaklyRegular [R1Space α] [Regular μ] :
+instance (priority := 100) Regular.weaklyRegular [R1Space X] [Regular μ] :
     WeaklyRegular μ where
   innerRegular := fun _U hU r hr ↦
     let ⟨K, KU, K_comp, hK⟩ := Regular.innerRegular hU r hr
@@ -349,14 +349,14 @@ end Classes
 
 namespace OuterRegular
 
-variable [TopologicalSpace α]
+variable [TopologicalSpace X]
 
-instance zero : OuterRegular (0 : Measure α) :=
+instance zero : OuterRegular (0 : Measure X) :=
   ⟨fun A _ _r hr => ⟨univ, subset_univ A, isOpen_univ, hr⟩⟩
 
 /-- Given `r` larger than the measure of a set `A`, there exists an open superset of `A` with
 measure less than `r`. -/
-theorem _root_.Set.exists_isOpen_lt_of_lt [OuterRegular μ] (A : Set α) (r : ℝ≥0∞) (hr : μ A < r) :
+theorem _root_.Set.exists_isOpen_lt_of_lt [OuterRegular μ] (A : Set X) (r : ℝ≥0∞) (hr : μ A < r) :
     ∃ U, U ⊇ A ∧ IsOpen U ∧ μ U < r := by
   rcases OuterRegular.outerRegular (measurableSet_toMeasurable μ A) r
       (by rwa [measure_toMeasurable]) with
@@ -365,24 +365,24 @@ theorem _root_.Set.exists_isOpen_lt_of_lt [OuterRegular μ] (A : Set α) (r : �
 
 /-- For an outer regular measure, the measure of a set is the infimum of the measures of open sets
 containing it. -/
-theorem _root_.Set.measure_eq_iInf_isOpen (A : Set α) (μ : Measure α) [OuterRegular μ] :
-    μ A = ⨅ (U : Set α) (_ : A ⊆ U) (_ : IsOpen U), μ U := by
+theorem _root_.Set.measure_eq_iInf_isOpen (A : Set X) (μ : Measure X) [OuterRegular μ] :
+    μ A = ⨅ (U : Set X) (_ : A ⊆ U) (_ : IsOpen U), μ U := by
   refine le_antisymm (le_iInf₂ fun s hs => le_iInf fun _ => μ.mono hs) ?_
   refine le_of_forall_gt fun r hr => ?_
   simpa only [iInf_lt_iff, exists_prop] using A.exists_isOpen_lt_of_lt r hr
 
-theorem _root_.Set.exists_isOpen_lt_add [OuterRegular μ] (A : Set α) (hA : μ A ≠ ∞) {ε : ℝ≥0∞}
+theorem _root_.Set.exists_isOpen_lt_add [OuterRegular μ] (A : Set X) (hA : μ A ≠ ∞) {ε : ℝ≥0∞}
     (hε : ε ≠ 0) : ∃ U, U ⊇ A ∧ IsOpen U ∧ μ U < μ A + ε :=
   A.exists_isOpen_lt_of_lt _ (ENNReal.lt_add_right hA hε)
 
-theorem _root_.Set.exists_isOpen_le_add (A : Set α) (μ : Measure α) [OuterRegular μ] {ε : ℝ≥0∞}
+theorem _root_.Set.exists_isOpen_le_add (A : Set X) (μ : Measure X) [OuterRegular μ] {ε : ℝ≥0∞}
     (hε : ε ≠ 0) : ∃ U, U ⊇ A ∧ IsOpen U ∧ μ U ≤ μ A + ε := by
   rcases eq_or_ne (μ A) ∞ with (H | H)
   · exact ⟨univ, subset_univ _, isOpen_univ, by simp only [H, _root_.top_add, le_top]⟩
   · rcases A.exists_isOpen_lt_add H hε with ⟨U, AU, U_open, hU⟩
     exact ⟨U, AU, U_open, hU.le⟩
 
-theorem _root_.MeasurableSet.exists_isOpen_sdiff_lt [OuterRegular μ] {A : Set α}
+theorem _root_.MeasurableSet.exists_isOpen_sdiff_lt [OuterRegular μ] {A : Set X}
     (hA : MeasurableSet A) (hA' : μ A ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ U, U ⊇ A ∧ IsOpen U ∧ μ U < ∞ ∧ μ (U \ A) < ε := by
   rcases A.exists_isOpen_lt_add hA' hε with ⟨U, hAU, hUo, hU⟩
@@ -392,8 +392,8 @@ theorem _root_.MeasurableSet.exists_isOpen_sdiff_lt [OuterRegular μ] {A : Set �
 @[deprecated (since := "2026-06-03")]
 alias _root_.MeasurableSet.exists_isOpen_diff_lt := _root_.MeasurableSet.exists_isOpen_sdiff_lt
 
-protected theorem map [OpensMeasurableSpace α] [MeasurableSpace β] [TopologicalSpace β]
-    [BorelSpace β] (f : α ≃ₜ β) (μ : Measure α) [OuterRegular μ] :
+protected theorem map [OpensMeasurableSpace X] [MeasurableSpace Y] [TopologicalSpace Y]
+    [BorelSpace Y] (f : X ≃ₜ Y) (μ : Measure X) [OuterRegular μ] :
     (Measure.map f μ).OuterRegular := by
   refine ⟨fun A hA r hr => ?_⟩
   rw [map_apply f.measurable hA, ← f.image_symm] at hr
@@ -402,8 +402,8 @@ protected theorem map [OpensMeasurableSpace α] [MeasurableSpace β] [Topologica
   refine ⟨f.symm ⁻¹' U, image_subset_iff.1 hAU, this, ?_⟩
   rwa [map_apply f.measurable this.measurableSet, f.preimage_symm, f.preimage_image]
 
-theorem comap' {mβ : MeasurableSpace β} [TopologicalSpace β] (μ : Measure β) [OuterRegular μ]
-    {f : α → β} (f_cont : Continuous f) (f_me : MeasurableEmbedding f) :
+theorem comap' {mβ : MeasurableSpace Y} [TopologicalSpace Y] (μ : Measure Y) [OuterRegular μ]
+    {f : X → Y} (f_cont : Continuous f) (f_me : MeasurableEmbedding f) :
     (μ.comap f).OuterRegular where
   outerRegular A hA r hr := by
     rw [f_me.comap_apply] at hr
@@ -412,11 +412,11 @@ theorem comap' {mβ : MeasurableSpace β} [TopologicalSpace β] (μ : Measure β
     rw [f_me.comap_apply]
     exact (measure_mono (image_preimage_subset _ _)).trans_lt hμU
 
-protected theorem comap [BorelSpace α] {mβ : MeasurableSpace β} [TopologicalSpace β] [BorelSpace β]
-    (μ : Measure β) [OuterRegular μ] (f : α ≃ₜ β) : (μ.comap f).OuterRegular :=
+protected theorem comap [BorelSpace X] {mβ : MeasurableSpace Y} [TopologicalSpace Y] [BorelSpace Y]
+    (μ : Measure Y) [OuterRegular μ] (f : X ≃ₜ Y) : (μ.comap f).OuterRegular :=
   OuterRegular.comap' μ f.continuous f.measurableEmbedding
 
-protected theorem smul (μ : Measure α) [OuterRegular μ] {x : ℝ≥0∞} (hx : x ≠ ∞) :
+protected theorem smul (μ : Measure X) [OuterRegular μ] {x : ℝ≥0∞} (hx : x ≠ ∞) :
     (x • μ).OuterRegular := by
   rcases eq_or_ne x 0 with (rfl | h0)
   · rw [zero_smul]
@@ -425,14 +425,14 @@ protected theorem smul (μ : Measure α) [OuterRegular μ] {x : ℝ≥0∞} (hx 
     rw [smul_apply, A.measure_eq_iInf_isOpen, smul_eq_mul] at hr
     simpa only [ENNReal.mul_iInf_of_ne h0 hx, gt_iff_lt, iInf_lt_iff, exists_prop] using! hr
 
-instance smul_nnreal (μ : Measure α) [OuterRegular μ] (c : ℝ≥0) :
+instance smul_nnreal (μ : Measure X) [OuterRegular μ] (c : ℝ≥0) :
     OuterRegular (c • μ) :=
   OuterRegular.smul μ coe_ne_top
 
 open scoped Function in -- required for scoped `on` notation
 /-- If the restrictions of a measure to countably many open sets covering the space are
 outer regular, then the measure itself is outer regular. -/
-lemma of_restrict [OpensMeasurableSpace α] {μ : Measure α} {s : ℕ → Set α}
+lemma of_restrict [OpensMeasurableSpace X] {μ : Measure X} {s : ℕ → Set X}
     (h : ∀ n, OuterRegular (μ.restrict (s n))) (h' : ∀ n, IsOpen (s n)) (h'' : univ ⊆ ⋃ n, s n) :
     OuterRegular μ := by
   refine ⟨fun A hA r hr => ?_⟩
@@ -440,7 +440,7 @@ lemma of_restrict [OpensMeasurableSpace α] {μ : Measure α} {s : ℕ → Set �
   have hm : ∀ n, MeasurableSet (s n) := fun n => (h' n).measurableSet
   -- Note that `A = ⋃ n, A ∩ disjointed s n`. We replace `A` with this sequence.
   obtain ⟨A, hAm, hAs, hAd, rfl⟩ :
-    ∃ A' : ℕ → Set α,
+    ∃ A' : ℕ → Set X,
       (∀ n, MeasurableSet (A' n)) ∧
         (∀ n, A' n ⊆ s n) ∧ Pairwise (Disjoint on A') ∧ A = ⋃ n, A' n := by
     refine
@@ -470,15 +470,15 @@ lemma of_restrict [OpensMeasurableSpace α] {μ : Measure α} {s : ℕ → Set �
 
 /-- See also `IsCompact.measure_closure` for a version
 that assumes the `σ`-algebra to be the Borel `σ`-algebra but makes no assumptions on `μ`. -/
-lemma measure_closure_eq_of_isCompact [R1Space α] [OuterRegular μ]
-    {k : Set α} (hk : IsCompact k) : μ (closure k) = μ k := by
+lemma measure_closure_eq_of_isCompact [R1Space X] [OuterRegular μ]
+    {k : Set X} (hk : IsCompact k) : μ (closure k) = μ k := by
   apply le_antisymm ?_ (measure_mono subset_closure)
   simp only [measure_eq_iInf_isOpen k, le_iInf_iff]
   intro u ku u_open
   exact measure_mono (hk.closure_subset_of_isOpen u_open ku)
 
 /-- Outer regular measures are determined by values on open sets. -/
-theorem ext_isOpen {ν : Measure α} [OuterRegular μ] [OuterRegular ν]
+theorem ext_isOpen {ν : Measure X} [OuterRegular μ] [OuterRegular ν]
     (hμν : ∀ U, IsOpen U → μ U = ν U) : μ = ν := by
   ext s ms
   rw [Set.measure_eq_iInf_isOpen, Set.measure_eq_iInf_isOpen]
@@ -486,8 +486,8 @@ theorem ext_isOpen {ν : Measure α} [OuterRegular μ] [OuterRegular ν]
   exact hμν t ht2
 
 /-- Outer regular measures are determined by values on bounded open sets. -/
-theorem ext_isOpen_isBounded {α : Type*} [PseudoMetricSpace α] {mα : MeasurableSpace α}
-    {μ ν : Measure α} [OuterRegular μ] [OuterRegular ν]
+theorem ext_isOpen_isBounded {X : Type*} [PseudoMetricSpace X] {mα : MeasurableSpace X}
+    {μ ν : Measure X} [OuterRegular μ] [OuterRegular ν]
     (hμν : ∀ U, IsOpen U → Bornology.IsBounded U → μ U = ν U) : μ = ν := by
   refine ext_isOpen fun U hU ↦ ?_
   obtain ⟨f, hm, hu, hf⟩ := Metric.eq_countable_union_of_isBounded_of_isOpen hU
@@ -499,7 +499,7 @@ end OuterRegular
 /-- If a measure `μ` admits finite spanning open sets such that the restriction of `μ` to each set
 is outer regular, then the original measure is outer regular as well. -/
 protected theorem FiniteSpanningSetsIn.outerRegular
-    [TopologicalSpace α] [OpensMeasurableSpace α] {μ : Measure α}
+    [TopologicalSpace X] [OpensMeasurableSpace X] {μ : Measure X}
     (s : μ.FiniteSpanningSetsIn { U | IsOpen U ∧ OuterRegular (μ.restrict U) }) :
     OuterRegular μ :=
   OuterRegular.of_restrict (s := fun n ↦ s.set n) (fun n ↦ (s.set_mem n).2)
@@ -507,12 +507,12 @@ protected theorem FiniteSpanningSetsIn.outerRegular
 
 namespace InnerRegularWRT
 
-variable {p : Set α → Prop}
+variable {p : Set X → Prop}
 
 /-- If the restrictions of a measure to a monotone sequence of sets covering the space are
 inner regular for some property `p` and all measurable sets, then the measure itself is
 inner regular. -/
-lemma of_restrict {μ : Measure α} {s : ℕ → Set α}
+lemma of_restrict {μ : Measure X} {s : ℕ → Set X}
     (h : ∀ n, InnerRegularWRT (μ.restrict (s n)) p MeasurableSet)
     (hs : univ ⊆ ⋃ n, s n) (hmono : Monotone s) : InnerRegularWRT μ p MeasurableSet := by
   intro F hF r hr
@@ -528,7 +528,7 @@ lemma of_restrict {μ : Measure α} {s : ℕ → Set α}
 /-- If `μ` is inner regular for measurable finite measure sets with respect to some class of sets,
 then its restriction to any set is also inner regular for measurable finite measure sets, with
 respect to the same class of sets. -/
-lemma restrict (h : InnerRegularWRT μ p (fun s ↦ MeasurableSet s ∧ μ s ≠ ∞)) (A : Set α) :
+lemma restrict (h : InnerRegularWRT μ p (fun s ↦ MeasurableSet s ∧ μ s ≠ ∞)) (A : Set X) :
     InnerRegularWRT (μ.restrict A) p (fun s ↦ MeasurableSet s ∧ μ.restrict A s ≠ ∞) := by
   rintro s ⟨s_meas, hs⟩ r hr
   rw [restrict_apply s_meas] at hs
@@ -556,7 +556,7 @@ lemma restrict (h : InnerRegularWRT μ p (fun s ↦ MeasurableSet s ∧ μ s ≠
 then its restriction to any finite measure set is also inner regular for measurable sets with
 respect to the same class of sets. -/
 lemma restrict_of_measure_ne_top (h : InnerRegularWRT μ p (fun s ↦ MeasurableSet s ∧ μ s ≠ ∞))
-    {A : Set α} (hA : μ A ≠ ∞) :
+    {A : Set X} (hA : μ A ≠ ∞) :
     InnerRegularWRT (μ.restrict A) p (fun s ↦ MeasurableSet s) := by
   have : Fact (μ A < ∞) := ⟨hA.lt_top⟩
   exact (restrict h A).trans (of_imp (fun s hs ↦ ⟨hs, measure_ne_top _ _⟩))
@@ -566,7 +566,7 @@ set of finite measure. -/
 lemma of_sigmaFinite [SigmaFinite μ] :
     InnerRegularWRT μ (fun s ↦ MeasurableSet s ∧ μ s ≠ ∞) (fun s ↦ MeasurableSet s) := by
   intro s hs r hr
-  set B : ℕ → Set α := spanningSets μ
+  set B : ℕ → Set X := spanningSets μ
   have hBU : ⋃ n, s ∩ B n = s := by rw [← inter_iUnion, iUnion_spanningSets, inter_univ]
   have : μ s = ⨆ n, μ (s ∩ B n) := by
     rw [← (monotone_const.inter (monotone_spanningSets μ)).measure_iUnion, hBU]
@@ -575,7 +575,7 @@ lemma of_sigmaFinite [SigmaFinite μ] :
   refine ⟨s ∩ B n, inter_subset_left, ⟨hs.inter (measurableSet_spanningSets μ n), ?_⟩, hn⟩
   exact ((measure_mono inter_subset_right).trans_lt (measure_spanningSets_lt_top μ n)).ne
 
-variable [TopologicalSpace α]
+variable [TopologicalSpace X]
 
 /-- If a measure is inner regular (using closed or compact sets) for open sets, then every
 measurable set of finite measure can be approximated by a (closed or compact) subset. -/
@@ -605,7 +605,7 @@ theorem measurableSet_of_isOpen [OuterRegular μ] (H : InnerRegularWRT μ p IsOp
 open Finset in
 /-- In a finite measure space, assume that any open set can be approximated from inside by closed
 sets. Then the measure is weakly regular. -/
-theorem weaklyRegular_of_finite [BorelSpace α] (μ : Measure α) [IsFiniteMeasure μ]
+theorem weaklyRegular_of_finite [BorelSpace X] (μ : Measure X) [IsFiniteMeasure μ]
     (H : InnerRegularWRT μ IsClosed IsOpen) : WeaklyRegular μ := by
   have hfin : ∀ {s}, μ s ≠ ∞ := @(measure_ne_top μ)
   suffices ∀ s, MeasurableSet s → ∀ ε, ε ≠ 0 → ∃ F, F ⊆ s ∧ ∃ U, U ⊇ s ∧
@@ -698,15 +698,15 @@ end InnerRegularWRT
 
 namespace InnerRegular
 
-variable [TopologicalSpace α]
+variable [TopologicalSpace X]
 
 /-- The measure of a measurable set is the supremum of the measures of compact sets it contains. -/
-theorem _root_.MeasurableSet.measure_eq_iSup_isCompact ⦃U : Set α⦄ (hU : MeasurableSet U)
-    (μ : Measure α) [InnerRegular μ] :
-    μ U = ⨆ (K : Set α) (_ : K ⊆ U) (_ : IsCompact K), μ K :=
+theorem _root_.MeasurableSet.measure_eq_iSup_isCompact ⦃U : Set X⦄ (hU : MeasurableSet U)
+    (μ : Measure X) [InnerRegular μ] :
+    μ U = ⨆ (K : Set X) (_ : K ⊆ U) (_ : IsCompact K), μ K :=
   InnerRegular.innerRegular.measure_eq_iSup hU
 
-instance zero : InnerRegular (0 : Measure α) :=
+instance zero : InnerRegular (0 : Measure X) :=
   ⟨fun _ _ _r hr => ⟨∅, empty_subset _, isCompact_empty, hr⟩⟩
 
 instance smul [h : InnerRegular μ] (c : ℝ≥0∞) : InnerRegular (c • μ) :=
@@ -717,7 +717,7 @@ instance smul_nnreal [InnerRegular μ] (c : ℝ≥0) : InnerRegular (c • μ) :
 instance (priority := 100) [InnerRegular μ] : InnerRegularCompactLTTop μ :=
   ⟨fun _s hs r hr ↦ InnerRegular.innerRegular hs.1 r hr⟩
 
-lemma innerRegularWRT_isClosed_isOpen [R1Space α] [OpensMeasurableSpace α] [h : InnerRegular μ] :
+lemma innerRegularWRT_isClosed_isOpen [R1Space X] [OpensMeasurableSpace X] [h : InnerRegular μ] :
     InnerRegularWRT μ IsClosed IsOpen := by
   intro U hU r hr
   rcases h.innerRegular hU.measurableSet r hr with ⟨K, KU, K_comp, hK⟩
@@ -729,23 +729,23 @@ theorem exists_isCompact_not_null [InnerRegular μ] : (∃ K, IsCompact K ∧ μ
     ENNReal.iSup_eq_zero, not_forall, exists_prop, subset_univ, true_and]
 /-- If `μ` is inner regular, then any measurable set can be approximated by a compact subset.
 See also `MeasurableSet.exists_isCompact_lt_add_of_ne_top`. -/
-theorem _root_.MeasurableSet.exists_lt_isCompact [InnerRegular μ] ⦃A : Set α⦄
+theorem _root_.MeasurableSet.exists_lt_isCompact [InnerRegular μ] ⦃A : Set X⦄
     (hA : MeasurableSet A) {r : ℝ≥0∞} (hr : r < μ A) :
     ∃ K, K ⊆ A ∧ IsCompact K ∧ r < μ K :=
   InnerRegular.innerRegular hA _ hr
 
-protected theorem map_of_continuous [BorelSpace α] [MeasurableSpace β] [TopologicalSpace β]
-    [BorelSpace β] [h : InnerRegular μ] {f : α → β} (hf : Continuous f) :
+protected theorem map_of_continuous [BorelSpace X] [MeasurableSpace Y] [TopologicalSpace Y]
+    [BorelSpace Y] [h : InnerRegular μ] {f : X → Y} (hf : Continuous f) :
     InnerRegular (Measure.map f μ) :=
   ⟨InnerRegularWRT.map h.innerRegular hf.aemeasurable (fun _s hs ↦ hf.measurable hs)
     (fun _K hK ↦ hK.image hf) (fun _s hs ↦ hs)⟩
 
-protected theorem map [BorelSpace α] [MeasurableSpace β] [TopologicalSpace β]
-    [BorelSpace β] [InnerRegular μ] (f : α ≃ₜ β) : (Measure.map f μ).InnerRegular :=
+protected theorem map [BorelSpace X] [MeasurableSpace Y] [TopologicalSpace Y]
+    [BorelSpace Y] [InnerRegular μ] (f : X ≃ₜ Y) : (Measure.map f μ).InnerRegular :=
   InnerRegular.map_of_continuous f.continuous
 
-protected theorem map_iff [BorelSpace α] [MeasurableSpace β] [TopologicalSpace β]
-    [BorelSpace β] (f : α ≃ₜ β) :
+protected theorem map_iff [BorelSpace X] [MeasurableSpace Y] [TopologicalSpace Y]
+    [BorelSpace Y] (f : X ≃ₜ Y) :
     InnerRegular (Measure.map f μ) ↔ InnerRegular μ := by
   refine ⟨fun h ↦ ?_, fun h ↦ h.map f⟩
   convert h.map f.symm
@@ -753,21 +753,21 @@ protected theorem map_iff [BorelSpace α] [MeasurableSpace β] [TopologicalSpace
   simp
 
 open Topology in
-protected theorem comap' [BorelSpace α]
-    {mβ : MeasurableSpace β} [TopologicalSpace β] [BorelSpace β]
-    (μ : Measure β) [H : InnerRegular μ] {f : α → β} (hf : IsOpenEmbedding f) :
+protected theorem comap' [BorelSpace X]
+    {mβ : MeasurableSpace Y} [TopologicalSpace Y] [BorelSpace Y]
+    (μ : Measure Y) [H : InnerRegular μ] {f : X → Y} (hf : IsOpenEmbedding f) :
     (μ.comap f).InnerRegular where
   innerRegular :=
     H.innerRegular.comap hf.measurableEmbedding
     (fun _ hU ↦ hf.measurableEmbedding.measurableSet_image' hU)
     (fun _ hKrange hK ↦ hf.isInducing.isCompact_preimage' hK hKrange)
 
-protected theorem comap [BorelSpace α] {mβ : MeasurableSpace β} [TopologicalSpace β] [BorelSpace β]
-    {μ : Measure β} [InnerRegular μ] (f : α ≃ₜ β) :
+protected theorem comap [BorelSpace X] {mβ : MeasurableSpace Y} [TopologicalSpace Y] [BorelSpace Y]
+    {μ : Measure Y} [InnerRegular μ] (f : X ≃ₜ Y) :
     (μ.comap f).InnerRegular :=
   InnerRegular.comap' μ f.isOpenEmbedding
 
-instance {μ ν : Measure α} [InnerRegular μ] [InnerRegular ν] : InnerRegular (μ + ν) := by
+instance {μ ν : Measure X} [InnerRegular μ] [InnerRegular ν] : InnerRegular (μ + ν) := by
   constructor
   intro s hs r hr
   simp only [add_apply] at hr
@@ -787,14 +787,14 @@ instance {μ ν : Measure α} [InnerRegular μ] [InnerRegular ν] : InnerRegular
   simp only [add_apply]
   gcongr <;> simp
 
-instance {ι : Type*} {μ : ι → Measure α} [∀ i, InnerRegular (μ i)] (a : Finset ι) :
+instance {ι : Type*} {μ : ι → Measure X} [∀ i, InnerRegular (μ i)] (a : Finset ι) :
     InnerRegular (∑ i ∈ a, μ i) := by
   classical
   induction a using Finset.induction with
   | empty => simp only [Finset.sum_empty]; infer_instance
   | insert a s ha ih => simp only [ha, not_false_eq_true, Finset.sum_insert]; infer_instance
 
-instance {ι : Type*} {μ : ι → Measure α} [∀ i, InnerRegular (μ i)] :
+instance {ι : Type*} {μ : ι → Measure X} [∀ i, InnerRegular (μ i)] :
     InnerRegular (Measure.sum μ) := by
   constructor
   intro s hs r hr
@@ -813,24 +813,24 @@ end InnerRegular
 
 namespace InnerRegularCompactLTTop
 
-variable [TopologicalSpace α]
+variable [TopologicalSpace X]
 
 /-- If `μ` is inner regular for finite measure sets with respect to compact sets,
 then any measurable set of finite measure can be approximated by a
 compact subset. See also `MeasurableSet.exists_lt_isCompact_of_ne_top`. -/
 theorem _root_.MeasurableSet.exists_isCompact_lt_add [InnerRegularCompactLTTop μ]
-    ⦃A : Set α⦄ (hA : MeasurableSet A) (h'A : μ A ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
+    ⦃A : Set X⦄ (hA : MeasurableSet A) (h'A : μ A ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ K, K ⊆ A ∧ IsCompact K ∧ μ A < μ K + ε :=
   InnerRegularCompactLTTop.innerRegular.exists_subset_lt_add isCompact_empty ⟨hA, h'A⟩ h'A hε
 
 /-- If `μ` is inner regular for finite measure sets with respect to compact sets,
 then any measurable set of finite measure can be approximated by a compact closed subset.
 Compared to `MeasurableSet.exists_isCompact_lt_add`,
-this version additionally assumes that `α` is an R₁ space with Borel σ-algebra.
+this version additionally assumes that `X` is an R₁ space with Borel σ-algebra.
 -/
 theorem _root_.MeasurableSet.exists_isCompact_isClosed_lt_add
-    [InnerRegularCompactLTTop μ] [R1Space α] [BorelSpace α]
-    ⦃A : Set α⦄ (hA : MeasurableSet A) (h'A : μ A ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
+    [InnerRegularCompactLTTop μ] [R1Space X] [BorelSpace X]
+    ⦃A : Set X⦄ (hA : MeasurableSet A) (h'A : μ A ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ K, K ⊆ A ∧ IsCompact K ∧ IsClosed K ∧ μ A < μ K + ε :=
   let ⟨K, hKA, hK, hμK⟩ := hA.exists_isCompact_lt_add h'A hε
   ⟨closure K, hK.closure_subset_measurableSet hA hKA, hK.closure, isClosed_closure,
@@ -840,8 +840,8 @@ theorem _root_.MeasurableSet.exists_isCompact_isClosed_lt_add
 then any measurable set of finite measure can be approximated by a
 compact subset. See also `MeasurableSet.exists_isCompact_lt_add` and
 `MeasurableSet.exists_lt_isCompact_of_ne_top`. -/
-theorem _root_.MeasurableSet.exists_isCompact_sdiff_lt [OpensMeasurableSpace α] [T2Space α]
-    [InnerRegularCompactLTTop μ] ⦃A : Set α⦄ (hA : MeasurableSet A) (h'A : μ A ≠ ∞)
+theorem _root_.MeasurableSet.exists_isCompact_sdiff_lt [OpensMeasurableSpace X] [T2Space X]
+    [InnerRegularCompactLTTop μ] ⦃A : Set X⦄ (hA : MeasurableSet A) (h'A : μ A ≠ ∞)
     {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ K, K ⊆ A ∧ IsCompact K ∧ μ (A \ K) < ε := by
   rcases hA.exists_isCompact_lt_add h'A hε with ⟨K, hKA, hKc, hK⟩
@@ -855,9 +855,9 @@ alias _root_.MeasurableSet.exists_isCompact_diff_lt :=
 /-- If `μ` is inner regular for finite measure sets with respect to compact sets,
 then any measurable set of finite measure can be approximated by a compact closed subset.
 Compared to `MeasurableSet.exists_isCompact_sdiff_lt`,
-this lemma additionally assumes that `α` is an R₁ space with Borel σ-algebra. -/
-theorem _root_.MeasurableSet.exists_isCompact_isClosed_sdiff_lt [BorelSpace α] [R1Space α]
-    [InnerRegularCompactLTTop μ] ⦃A : Set α⦄ (hA : MeasurableSet A) (h'A : μ A ≠ ∞)
+this lemma additionally assumes that `X` is an R₁ space with Borel σ-algebra. -/
+theorem _root_.MeasurableSet.exists_isCompact_isClosed_sdiff_lt [BorelSpace X] [R1Space X]
+    [InnerRegularCompactLTTop μ] ⦃A : Set X⦄ (hA : MeasurableSet A) (h'A : μ A ≠ ∞)
     {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ K, K ⊆ A ∧ IsCompact K ∧ IsClosed K ∧ μ (A \ K) < ε := by
   rcases hA.exists_isCompact_isClosed_lt_add h'A hε with ⟨K, hKA, hKco, hKcl, hK⟩
@@ -871,7 +871,7 @@ alias _root_.MeasurableSet.exists_isCompact_isClosed_diff_lt :=
 /-- If `μ` is inner regular for finite measure sets with respect to compact sets,
 then any measurable set of finite measure can be approximated by a
 compact subset. See also `MeasurableSet.exists_isCompact_lt_add`. -/
-theorem _root_.MeasurableSet.exists_lt_isCompact_of_ne_top [InnerRegularCompactLTTop μ] ⦃A : Set α⦄
+theorem _root_.MeasurableSet.exists_lt_isCompact_of_ne_top [InnerRegularCompactLTTop μ] ⦃A : Set X⦄
     (hA : MeasurableSet A) (h'A : μ A ≠ ∞) {r : ℝ≥0∞} (hr : r < μ A) :
     ∃ K, K ⊆ A ∧ IsCompact K ∧ r < μ K :=
   InnerRegularCompactLTTop.innerRegular ⟨hA, h'A⟩ _ hr
@@ -879,13 +879,13 @@ theorem _root_.MeasurableSet.exists_lt_isCompact_of_ne_top [InnerRegularCompactL
 /-- If `μ` is inner regular for finite measure sets with respect to compact sets,
 any measurable set of finite mass can be approximated from inside by compact sets. -/
 theorem _root_.MeasurableSet.measure_eq_iSup_isCompact_of_ne_top [InnerRegularCompactLTTop μ]
-    ⦃A : Set α⦄ (hA : MeasurableSet A) (h'A : μ A ≠ ∞) :
+    ⦃A : Set X⦄ (hA : MeasurableSet A) (h'A : μ A ≠ ∞) :
     μ A = ⨆ (K) (_ : K ⊆ A) (_ : IsCompact K), μ K :=
   InnerRegularCompactLTTop.innerRegular.measure_eq_iSup ⟨hA, h'A⟩
 
 /-- If `μ` is inner regular for finite measure sets with respect to compact sets, then its
 restriction to any set also is. -/
-instance restrict [h : InnerRegularCompactLTTop μ] (A : Set α) :
+instance restrict [h : InnerRegularCompactLTTop μ] (A : Set X) :
     InnerRegularCompactLTTop (μ.restrict A) :=
   ⟨InnerRegularWRT.restrict h.innerRegular A⟩
 
@@ -895,17 +895,17 @@ instance (priority := 50) [h : InnerRegularCompactLTTop μ] [IsFiniteMeasure μ]
   convert! h.innerRegular with s
   simp [measure_ne_top μ s]
 
-instance (priority := 50) [BorelSpace α] [R1Space α] [InnerRegularCompactLTTop μ]
+instance (priority := 50) [BorelSpace X] [R1Space X] [InnerRegularCompactLTTop μ]
     [IsFiniteMeasure μ] : WeaklyRegular μ :=
   InnerRegular.innerRegularWRT_isClosed_isOpen.weaklyRegular_of_finite _
 
-instance (priority := 50) [BorelSpace α] [R1Space α] [h : InnerRegularCompactLTTop μ]
+instance (priority := 50) [BorelSpace X] [R1Space X] [h : InnerRegularCompactLTTop μ]
     [IsFiniteMeasure μ] : Regular μ where
   innerRegular := InnerRegularWRT.trans h.innerRegular <|
     InnerRegularWRT.of_imp (fun U hU ↦ ⟨hU.measurableSet, measure_ne_top μ U⟩)
 
 protected lemma _root_.IsCompact.exists_isOpen_lt_of_lt [InnerRegularCompactLTTop μ]
-    [IsLocallyFiniteMeasure μ] [R1Space α] [BorelSpace α] {K : Set α}
+    [IsLocallyFiniteMeasure μ] [R1Space X] [BorelSpace X] {K : Set X}
     (hK : IsCompact K) (r : ℝ≥0∞) (hr : μ K < r) :
     ∃ U, K ⊆ U ∧ IsOpen U ∧ μ U < r := by
   rcases hK.exists_open_superset_measure_lt_top μ with ⟨V, hKV, hVo, hμV⟩
@@ -919,8 +919,8 @@ protected lemma _root_.IsCompact.exists_isOpen_lt_of_lt [InnerRegularCompactLTTo
 and is locally finite in an R₁ space,
 then any compact set can be approximated from outside by open sets. -/
 protected lemma _root_.IsCompact.measure_eq_iInf_isOpen [InnerRegularCompactLTTop μ]
-    [IsLocallyFiniteMeasure μ] [R1Space α] [BorelSpace α] {K : Set α} (hK : IsCompact K) :
-    μ K = ⨅ (U : Set α) (_ : K ⊆ U) (_ : IsOpen U), μ U := by
+    [IsLocallyFiniteMeasure μ] [R1Space X] [BorelSpace X] {K : Set X} (hK : IsCompact K) :
+    μ K = ⨅ (U : Set X) (_ : K ⊆ U) (_ : IsOpen U), μ U := by
   apply le_antisymm
   · simp only [le_iInf_iff]
     exact fun U KU _ ↦ measure_mono KU
@@ -928,8 +928,8 @@ protected lemma _root_.IsCompact.measure_eq_iInf_isOpen [InnerRegularCompactLTTo
     simpa only [iInf_lt_iff, exists_prop, exists_and_left] using hK.exists_isOpen_lt_of_lt
 
 protected theorem _root_.IsCompact.exists_isOpen_lt_add [InnerRegularCompactLTTop μ]
-    [IsLocallyFiniteMeasure μ] [R1Space α] [BorelSpace α]
-    {K : Set α} (hK : IsCompact K) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
+    [IsLocallyFiniteMeasure μ] [R1Space X] [BorelSpace X]
+    {K : Set X} (hK : IsCompact K) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ U, K ⊆ U ∧ IsOpen U ∧ μ U < μ K + ε :=
   hK.exists_isOpen_lt_of_lt _ (ENNReal.lt_add_right hK.measure_lt_top.ne hε)
 
@@ -939,8 +939,8 @@ then any measurable set of finite measure can be approximated in measure by an o
 See also `Set.exists_isOpen_lt_of_lt` and `MeasurableSet.exists_isOpen_diff_lt`
 for the case of an outer regular measure. -/
 protected theorem _root_.MeasurableSet.exists_isOpen_symmDiff_lt [InnerRegularCompactLTTop μ]
-    [IsLocallyFiniteMeasure μ] [R1Space α] [BorelSpace α]
-    {s : Set α} (hs : MeasurableSet s) (hμs : μ s ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
+    [IsLocallyFiniteMeasure μ] [R1Space X] [BorelSpace X]
+    {s : Set X} (hs : MeasurableSet s) (hμs : μ s ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ U, IsOpen U ∧ μ U < ∞ ∧ μ (U ∆ s) < ε := by
   have : ε / 2 ≠ 0 := (ENNReal.half_pos hε).ne'
   rcases hs.exists_isCompact_isClosed_sdiff_lt hμs this with ⟨K, hKs, hKco, hKcl, hμK⟩
@@ -961,8 +961,8 @@ then any null measurable set of finite measure can be approximated in measure by
 See also `Set.exists_isOpen_lt_of_lt` and `MeasurableSet.exists_isOpen_diff_lt`
 for the case of an outer regular measure. -/
 protected theorem _root_.MeasureTheory.NullMeasurableSet.exists_isOpen_symmDiff_lt
-    [InnerRegularCompactLTTop μ] [IsLocallyFiniteMeasure μ] [R1Space α] [BorelSpace α]
-    {s : Set α} (hs : NullMeasurableSet s μ) (hμs : μ s ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
+    [InnerRegularCompactLTTop μ] [IsLocallyFiniteMeasure μ] [R1Space X] [BorelSpace X]
+    {s : Set X} (hs : NullMeasurableSet s μ) (hμs : μ s ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ U, IsOpen U ∧ μ U < ∞ ∧ μ (U ∆ s) < ε := by
   rcases hs with ⟨t, htm, hst⟩
   rcases htm.exists_isOpen_symmDiff_lt (by rwa [← measure_congr hst]) hε with ⟨U, hUo, hμU, hUs⟩
@@ -991,8 +991,8 @@ instance smul_nnreal [InnerRegularCompactLTTop μ] (c : ℝ≥0) :
 instance (priority := 80) [InnerRegularCompactLTTop μ] [SigmaFinite μ] : InnerRegular μ :=
   ⟨InnerRegularCompactLTTop.innerRegular.trans InnerRegularWRT.of_sigmaFinite⟩
 
-protected theorem map_of_continuous [BorelSpace α] [MeasurableSpace β] [TopologicalSpace β]
-    [BorelSpace β] [h : InnerRegularCompactLTTop μ] {f : α → β} (hf : Continuous f) :
+protected theorem map_of_continuous [BorelSpace X] [MeasurableSpace Y] [TopologicalSpace Y]
+    [BorelSpace Y] [h : InnerRegularCompactLTTop μ] {f : X → Y} (hf : Continuous f) :
     InnerRegularCompactLTTop (Measure.map f μ) := by
   constructor
   refine InnerRegularWRT.map h.innerRegular hf.aemeasurable ?_ (fun K hK ↦ hK.image hf) ?_
@@ -1007,18 +1007,18 @@ end InnerRegularCompactLTTop
 
 namespace WeaklyRegular
 
-variable [TopologicalSpace α]
+variable [TopologicalSpace X]
 
-instance zero : WeaklyRegular (0 : Measure α) :=
+instance zero : WeaklyRegular (0 : Measure X) :=
   ⟨fun _ _ _r hr => ⟨∅, empty_subset _, isClosed_empty, hr⟩⟩
 
 /-- If `μ` is a weakly regular measure, then any open set can be approximated by a closed subset. -/
-theorem _root_.IsOpen.exists_lt_isClosed [WeaklyRegular μ] ⦃U : Set α⦄ (hU : IsOpen U) {r : ℝ≥0∞}
+theorem _root_.IsOpen.exists_lt_isClosed [WeaklyRegular μ] ⦃U : Set X⦄ (hU : IsOpen U) {r : ℝ≥0∞}
     (hr : r < μ U) : ∃ F, F ⊆ U ∧ IsClosed F ∧ r < μ F :=
   WeaklyRegular.innerRegular hU r hr
 
 /-- If `μ` is a weakly regular measure, then any open set can be approximated by a closed subset. -/
-theorem _root_.IsOpen.measure_eq_iSup_isClosed ⦃U : Set α⦄ (hU : IsOpen U) (μ : Measure α)
+theorem _root_.IsOpen.measure_eq_iSup_isClosed ⦃U : Set X⦄ (hU : IsOpen U) (μ : Measure X)
     [WeaklyRegular μ] : μ U = ⨆ (F) (_ : F ⊆ U) (_ : IsClosed F), μ F :=
   WeaklyRegular.innerRegular.measure_eq_iSup hU
 
@@ -1028,13 +1028,13 @@ theorem innerRegular_measurable [WeaklyRegular μ] :
 
 /-- If `s` is a measurable set, a weakly regular measure `μ` is finite on `s`, and `ε` is a positive
 number, then there exist a closed set `K ⊆ s` such that `μ s < μ K + ε`. -/
-theorem _root_.MeasurableSet.exists_isClosed_lt_add [WeaklyRegular μ] {s : Set α}
+theorem _root_.MeasurableSet.exists_isClosed_lt_add [WeaklyRegular μ] {s : Set X}
     (hs : MeasurableSet s) (hμs : μ s ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ K, K ⊆ s ∧ IsClosed K ∧ μ s < μ K + ε :=
   innerRegular_measurable.exists_subset_lt_add isClosed_empty ⟨hs, hμs⟩ hμs hε
 
-theorem _root_.MeasurableSet.exists_isClosed_sdiff_lt [OpensMeasurableSpace α] [WeaklyRegular μ]
-    ⦃A : Set α⦄ (hA : MeasurableSet A) (h'A : μ A ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
+theorem _root_.MeasurableSet.exists_isClosed_sdiff_lt [OpensMeasurableSpace X] [WeaklyRegular μ]
+    ⦃A : Set X⦄ (hA : MeasurableSet A) (h'A : μ A ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ F, F ⊆ A ∧ IsClosed F ∧ μ (A \ F) < ε := by
   rcases hA.exists_isClosed_lt_add h'A hε with ⟨F, hFA, hFc, hF⟩
   exact ⟨F, hFA, hFc, measure_sdiff_lt_of_lt_add hFc.nullMeasurableSet hFA
@@ -1045,20 +1045,20 @@ alias _root_.MeasurableSet.exists_isClosed_diff_lt := _root_.MeasurableSet.exist
 
 /-- Given a weakly regular measure, any measurable set of finite mass can be approximated from
 inside by closed sets. -/
-theorem _root_.MeasurableSet.exists_lt_isClosed_of_ne_top [WeaklyRegular μ] ⦃A : Set α⦄
+theorem _root_.MeasurableSet.exists_lt_isClosed_of_ne_top [WeaklyRegular μ] ⦃A : Set X⦄
     (hA : MeasurableSet A) (h'A : μ A ≠ ∞) {r : ℝ≥0∞} (hr : r < μ A) :
     ∃ K, K ⊆ A ∧ IsClosed K ∧ r < μ K :=
   innerRegular_measurable ⟨hA, h'A⟩ _ hr
 
 /-- Given a weakly regular measure, any measurable set of finite mass can be approximated from
 inside by closed sets. -/
-theorem _root_.MeasurableSet.measure_eq_iSup_isClosed_of_ne_top [WeaklyRegular μ] ⦃A : Set α⦄
+theorem _root_.MeasurableSet.measure_eq_iSup_isClosed_of_ne_top [WeaklyRegular μ] ⦃A : Set X⦄
     (hA : MeasurableSet A) (h'A : μ A ≠ ∞) : μ A = ⨆ (K) (_ : K ⊆ A) (_ : IsClosed K), μ K :=
   innerRegular_measurable.measure_eq_iSup ⟨hA, h'A⟩
 
 /-- The restriction of a weakly regular measure to a measurable set of finite measure is
 weakly regular. -/
-theorem restrict_of_measure_ne_top [BorelSpace α] [WeaklyRegular μ] {A : Set α}
+theorem restrict_of_measure_ne_top [BorelSpace X] [WeaklyRegular μ] {A : Set X}
     (h'A : μ A ≠ ∞) : WeaklyRegular (μ.restrict A) := by
   have : Fact (μ A < ∞) := ⟨h'A.lt_top⟩
   refine InnerRegularWRT.weaklyRegular_of_finite (μ.restrict A) (fun V V_open r hr ↦ ?_)
@@ -1098,19 +1098,19 @@ end WeaklyRegular
 
 namespace Regular
 
-variable [TopologicalSpace α]
+variable [TopologicalSpace X]
 
-instance zero : Regular (0 : Measure α) :=
+instance zero : Regular (0 : Measure X) :=
   ⟨fun _ _ _r hr => ⟨∅, empty_subset _, isCompact_empty, hr⟩⟩
 
 /-- If `μ` is a regular measure, then any open set can be approximated by a compact subset. -/
-theorem _root_.IsOpen.exists_lt_isCompact [Regular μ] ⦃U : Set α⦄ (hU : IsOpen U) {r : ℝ≥0∞}
+theorem _root_.IsOpen.exists_lt_isCompact [Regular μ] ⦃U : Set X⦄ (hU : IsOpen U) {r : ℝ≥0∞}
     (hr : r < μ U) : ∃ K, K ⊆ U ∧ IsCompact K ∧ r < μ K :=
   Regular.innerRegular hU r hr
 
 /-- The measure of an open set is the supremum of the measures of compact sets it contains. -/
-theorem _root_.IsOpen.measure_eq_iSup_isCompact ⦃U : Set α⦄ (hU : IsOpen U) (μ : Measure α)
-    [Regular μ] : μ U = ⨆ (K : Set α) (_ : K ⊆ U) (_ : IsCompact K), μ K :=
+theorem _root_.IsOpen.measure_eq_iSup_isCompact ⦃U : Set X⦄ (hU : IsOpen U) (μ : Measure X)
+    [Regular μ] : μ U = ⨆ (K : Set X) (_ : K ⊆ U) (_ : IsCompact K), μ K :=
   Regular.innerRegular.measure_eq_iSup hU
 
 theorem exists_isCompact_not_null [Regular μ] : (∃ K, IsCompact K ∧ μ K ≠ 0) ↔ μ ≠ 0 := by
@@ -1122,8 +1122,8 @@ compact subset. See also `MeasurableSet.exists_isCompact_lt_add` and
 instance (priority := 100) [Regular μ] : InnerRegularCompactLTTop μ :=
   ⟨Regular.innerRegular.measurableSet_of_isOpen (fun _ _ hs hU ↦ hs.diff hU)⟩
 
-protected theorem map [BorelSpace α] [MeasurableSpace β] [TopologicalSpace β]
-    [BorelSpace β] [Regular μ] (f : α ≃ₜ β) : (Measure.map f μ).Regular := by
+protected theorem map [BorelSpace X] [MeasurableSpace Y] [TopologicalSpace Y]
+    [BorelSpace Y] [Regular μ] (f : X ≃ₜ Y) : (Measure.map f μ).Regular := by
   have := OuterRegular.map f μ
   have := IsFiniteMeasureOnCompacts.map μ f
   exact
@@ -1131,8 +1131,8 @@ protected theorem map [BorelSpace α] [MeasurableSpace β] [TopologicalSpace β]
         (fun U hU => hU.preimage f.continuous)
         (fun K hK => hK.image f.continuous)⟩
 
-protected theorem map_iff [BorelSpace α] [MeasurableSpace β] [TopologicalSpace β]
-    [BorelSpace β] (f : α ≃ₜ β) :
+protected theorem map_iff [BorelSpace X] [MeasurableSpace Y] [TopologicalSpace Y]
+    [BorelSpace Y] (f : X ≃ₜ Y) :
     Regular (Measure.map f μ) ↔ Regular μ := by
   refine ⟨fun h ↦ ?_, fun h ↦ h.map f⟩
   convert h.map f.symm
@@ -1140,17 +1140,17 @@ protected theorem map_iff [BorelSpace α] [MeasurableSpace β] [TopologicalSpace
   simp
 
 open Topology in
-protected theorem comap' [BorelSpace α]
-    {mβ : MeasurableSpace β} [TopologicalSpace β] [BorelSpace β] (μ : Measure β) [Regular μ]
-    {f : α → β} (hf : IsOpenEmbedding f) : (μ.comap f).Regular := by
+protected theorem comap' [BorelSpace X]
+    {mβ : MeasurableSpace Y} [TopologicalSpace Y] [BorelSpace Y] (μ : Measure Y) [Regular μ]
+    {f : X → Y} (hf : IsOpenEmbedding f) : (μ.comap f).Regular := by
   have := OuterRegular.comap' μ hf.continuous hf.measurableEmbedding
   have := IsFiniteMeasureOnCompacts.comap' μ hf.continuous hf.measurableEmbedding
   exact ⟨InnerRegularWRT.comap Regular.innerRegular hf.measurableEmbedding
     (fun _ hU ↦ hf.isOpen_iff_image_isOpen.mp hU)
     (fun _ hKrange hK ↦ hf.isInducing.isCompact_preimage' hK hKrange)⟩
 
-protected theorem comap [BorelSpace α] {mβ : MeasurableSpace β} [TopologicalSpace β]
-    [BorelSpace β] (μ : Measure β) [Regular μ] (f : α ≃ₜ β) : (μ.comap f).Regular :=
+protected theorem comap [BorelSpace X] {mβ : MeasurableSpace Y} [TopologicalSpace Y]
+    [BorelSpace Y] (μ : Measure Y) [Regular μ] (f : X ≃ₜ Y) : (μ.comap f).Regular :=
   Regular.comap' μ f.isOpenEmbedding
 
 protected theorem smul [Regular μ] {x : ℝ≥0∞} (hx : x ≠ ∞) : (x • μ).Regular := by
@@ -1161,8 +1161,8 @@ protected theorem smul [Regular μ] {x : ℝ≥0∞} (hx : x ≠ ∞) : (x • �
 instance smul_nnreal [Regular μ] (c : ℝ≥0) : Regular (c • μ) := Regular.smul coe_ne_top
 
 /-- The restriction of a regular measure to a set of finite measure is regular. -/
-theorem restrict_of_measure_ne_top [R1Space α] [BorelSpace α] [Regular μ]
-    {A : Set α} (h'A : μ A ≠ ∞) : Regular (μ.restrict A) := by
+theorem restrict_of_measure_ne_top [R1Space X] [BorelSpace X] [Regular μ]
+    {A : Set X} (h'A : μ A ≠ ∞) : Regular (μ.restrict A) := by
   have : WeaklyRegular (μ.restrict A) := WeaklyRegular.restrict_of_measure_ne_top h'A
   constructor
   intro V hV r hr

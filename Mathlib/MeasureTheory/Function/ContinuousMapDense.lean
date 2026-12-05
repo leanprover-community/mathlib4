@@ -17,7 +17,7 @@ set_option doc.verso.suggestions false
 # Approximation in Lᵖ by continuous functions
 
 This file proves that bounded continuous functions are dense in `Lp E p μ`, for `p < ∞`, if the
-domain `α` of the functions is a normal topological space and the measure `μ` is weakly regular.
+domain `X` of the functions is a normal topological space and the measure `μ` is weakly regular.
 It also proves the same results for approximation by continuous functions with compact support
 when the space is locally compact and `μ` is regular.
 
@@ -40,9 +40,9 @@ compact assumption and give only approximation by a bounded continuous function.
   `Lp E p μ` consisting of equivalence classes containing a bounded continuous representative,
   is dense in `Lp E p μ`.
 * `BoundedContinuousFunction.toLp_denseRange`: For finite-measure `μ`, the continuous linear
-  map `BoundedContinuousFunction.toLp p μ 𝕜` from `α →ᵇ E` to `Lp E p μ` has dense range.
-* `ContinuousMap.toLp_denseRange`: For compact `α` and finite-measure `μ`, the continuous linear
-  map `ContinuousMap.toLp p μ 𝕜` from `C(α, E)` to `Lp E p μ` has dense range.
+  map `BoundedContinuousFunction.toLp p μ 𝕜` from `X →ᵇ E` to `Lp E p μ` has dense range.
+* `ContinuousMap.toLp_denseRange`: For compact `X` and finite-measure `μ`, the continuous linear
+  map `ContinuousMap.toLp p μ 𝕜` from `C(X, E)` to `Lp E p μ` has dense range.
 
 Note that for `p = ∞` this result is not true:  the characteristic function of the set `[0, ∞)` in
 `ℝ` cannot be continuously approximated in `L∞`.
@@ -50,7 +50,7 @@ Note that for `p = ∞` this result is not true:  the characteristic function of
 The proof is in three steps.  First, since simple functions are dense in `Lp`, it suffices to prove
 the result for a scalar multiple of a characteristic function of a measurable set `s`. Secondly,
 since the measure `μ` is weakly regular, the set `s` can be approximated above by an open set and
-below by a closed set.  Finally, since the domain `α` is normal, we use Urysohn's lemma to find a
+below by a closed set.  Finally, since the domain `X` is normal, we use Urysohn's lemma to find a
 continuous function interpolating between these two sets.
 
 ## Related results
@@ -67,9 +67,9 @@ open scoped ENNReal NNReal Topology BoundedContinuousFunction
 
 open MeasureTheory TopologicalSpace ContinuousMap Set Bornology
 
-variable {α : Type*} [TopologicalSpace α] [NormalSpace α]
-  [MeasurableSpace α] [BorelSpace α]
-variable {E : Type*} [NormedAddCommGroup E] {μ : Measure α} {p : ℝ≥0∞}
+variable {X : Type*} [TopologicalSpace X] [NormalSpace X]
+  [MeasurableSpace X] [BorelSpace X]
+variable {E : Type*} [NormedAddCommGroup E] {μ : Measure X} {p : ℝ≥0∞}
 
 namespace MeasureTheory
 
@@ -80,19 +80,19 @@ consider two sets `s ⊆ u` which are respectively closed and open with `μ s < 
 Then one may find a continuous function `f` equal to `c` on `s` and to `0` outside of `u`,
 bounded by `‖c‖` everywhere, and such that the `ℒ^p` norm of `f - s.indicator (fun y ↦ c)` is
 arbitrarily small. Additionally, this function `f` belongs to `ℒ^p`. -/
-theorem exists_continuous_eLpNorm_sub_le_of_closed [μ.OuterRegular] (hp : p ≠ ∞) {s u : Set α}
+theorem exists_continuous_eLpNorm_sub_le_of_closed [μ.OuterRegular] (hp : p ≠ ∞) {s u : Set X}
     (s_closed : IsClosed s) (u_open : IsOpen u) (hsu : s ⊆ u) (hs : μ s ≠ ∞) (c : E) {ε : ℝ≥0∞}
     (hε : ε ≠ 0) :
-    ∃ f : α → E,
+    ∃ f : X → E,
       Continuous f ∧
         eLpNorm (fun x => f x - s.indicator (fun _y => c) x) p μ ≤ ε ∧
           (∀ x, ‖f x‖ ≤ ‖c‖) ∧ Function.support f ⊆ u ∧ MemLp f p μ := by
   obtain ⟨η, η_pos, hη⟩ :
-      ∃ η : ℝ≥0, 0 < η ∧ ∀ s : Set α, μ s ≤ η → NullMeasurableSet s μ →
+      ∃ η : ℝ≥0, 0 < η ∧ ∀ s : Set X, μ s ≤ η → NullMeasurableSet s μ →
           eLpNorm (s.indicator fun _x => c) p μ ≤ ε :=
     exists_eLpNorm_indicator_le hp c hε
   have ηpos : (0 : ℝ≥0∞) < η := ENNReal.coe_lt_coe.2 η_pos
-  obtain ⟨V, sV, V_open, h'V, hV⟩ : ∃ (V : Set α), V ⊇ s ∧ IsOpen V ∧ μ V < ∞ ∧ μ (V \ s) < η :=
+  obtain ⟨V, sV, V_open, h'V, hV⟩ : ∃ (V : Set X), V ⊇ s ∧ IsOpen V ∧ μ V < ∞ ∧ μ (V \ s) < η :=
     s_closed.measurableSet.exists_isOpen_sdiff_lt hs ηpos.ne'
   let v := u ∩ V
   have hsv : s ⊆ v := subset_inter hsu sV
@@ -118,7 +118,7 @@ theorem exists_continuous_eLpNorm_sub_le_of_closed [μ.OuterRegular] (hp : p ≠
           Set.indicator_of_mem] using gc_bd0 x
       · simp [hgs hs, hs]
     · simp [hgv hv, show x ∉ s from fun h => hv (hsv h)]
-  have gc_support : (Function.support fun x : α => g x • c) ⊆ v := by
+  have gc_support : (Function.support fun x : X => g x • c) ⊆ v := by
     refine Function.support_subset_iff'.2 fun x hx => ?_
     simp only [hgv hx, Pi.zero_apply, zero_smul]
   have gc_mem : MemLp (fun x => g x • c) p μ := by
@@ -141,11 +141,11 @@ theorem exists_continuous_eLpNorm_sub_le_of_closed [μ.OuterRegular] (hp : p ≠
 /-- In a locally compact space, any function in `ℒp` can be approximated by compactly supported
 continuous functions when `p < ∞`, version in terms of `eLpNorm`. -/
 theorem MemLp.exists_hasCompactSupport_eLpNorm_sub_le
-    [R1Space α] [WeaklyLocallyCompactSpace α] [μ.Regular]
-    (hp : p ≠ ∞) {f : α → E} (hf : MemLp f p μ) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
-    ∃ g : α → E, HasCompactSupport g ∧ eLpNorm (f - g) p μ ≤ ε ∧ Continuous g ∧ MemLp g p μ := by
+    [R1Space X] [WeaklyLocallyCompactSpace X] [μ.Regular]
+    (hp : p ≠ ∞) {f : X → E} (hf : MemLp f p μ) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
+    ∃ g : X → E, HasCompactSupport g ∧ eLpNorm (f - g) p μ ≤ ε ∧ Continuous g ∧ MemLp g p μ := by
   suffices H :
-      ∃ g : α → E, eLpNorm (f - g) p μ ≤ ε ∧ Continuous g ∧ MemLp g p μ ∧ HasCompactSupport g by
+      ∃ g : X → E, eLpNorm (f - g) p μ ≤ ε ∧ Continuous g ∧ MemLp g p μ ∧ HasCompactSupport g by
     rcases H with ⟨g, hg, g_cont, g_mem, g_support⟩
     exact ⟨g, g_support, hg, g_cont, g_mem⟩
   -- It suffices to check that the set of functions we consider approximates characteristic
@@ -161,7 +161,7 @@ theorem MemLp.exists_hasCompactSupport_eLpNorm_sub_le
   intro c t ht htμ ε hε
   rcases exists_Lp_half E μ p hε with ⟨δ, δpos, hδ⟩
   obtain ⟨η, ηpos, hη⟩ :
-      ∃ η : ℝ≥0, 0 < η ∧ ∀ s : Set α, μ s ≤ η → NullMeasurableSet s μ →
+      ∃ η : ℝ≥0, 0 < η ∧ ∀ s : Set X, μ s ≤ η → NullMeasurableSet s μ →
           eLpNorm (s.indicator fun _x => c) p μ ≤ δ :=
     exists_eLpNorm_indicator_le hp c δpos.ne'
   have hη_pos' : (0 : ℝ≥0∞) < η := ENNReal.coe_pos.2 ηpos
@@ -172,7 +172,7 @@ theorem MemLp.exists_hasCompactSupport_eLpNorm_sub_le
   have I1 : eLpNorm ((s.indicator fun _y => c) - t.indicator fun _y => c) p μ ≤ δ := by
     rw [← eLpNorm_neg, neg_sub, ← indicator_sdiff st]
     exact hη _ μs.le (ht.diff s_closed.measurableSet).nullMeasurableSet
-  obtain ⟨k, k_compact, sk⟩ : ∃ k : Set α, IsCompact k ∧ s ⊆ interior k :=
+  obtain ⟨k, k_compact, sk⟩ : ∃ k : Set X, IsCompact k ∧ s ⊆ interior k :=
     exists_compact_superset s_compact
   rcases exists_continuous_eLpNorm_sub_le_of_closed hp s_closed isOpen_interior sk hsμ.ne c δpos.ne'
     with ⟨f, f_cont, I2, _f_bound, f_support, f_mem⟩
@@ -188,9 +188,9 @@ theorem MemLp.exists_hasCompactSupport_eLpNorm_sub_le
 /-- In a locally compact space, any function in `ℒp` can be approximated by compactly supported
 continuous functions when `0 < p < ∞`, version in terms of `∫`. -/
 theorem MemLp.exists_hasCompactSupport_integral_rpow_sub_le
-    [R1Space α] [WeaklyLocallyCompactSpace α] [μ.Regular]
-    {p : ℝ} (hp : 0 < p) {f : α → E} (hf : MemLp f (ENNReal.ofReal p) μ) {ε : ℝ} (hε : 0 < ε) :
-    ∃ g : α → E,
+    [R1Space X] [WeaklyLocallyCompactSpace X] [μ.Regular]
+    {p : ℝ} (hp : 0 < p) {f : X → E} (hf : MemLp f (ENNReal.ofReal p) μ) {ε : ℝ} (hε : 0 < ε) :
+    ∃ g : X → E,
       HasCompactSupport g ∧
         (∫ x, ‖f x - g x‖ ^ p ∂μ) ≤ ε ∧ Continuous g ∧ MemLp g (ENNReal.ofReal p) μ := by
   have I : 0 < ε ^ (1 / p) := Real.rpow_pos_of_pos hε _
@@ -209,9 +209,9 @@ theorem MemLp.exists_hasCompactSupport_integral_rpow_sub_le
 /-- In a locally compact space, any integrable function can be approximated by compactly supported
 continuous functions, version in terms of `∫⁻`. -/
 theorem Integrable.exists_hasCompactSupport_lintegral_sub_le
-    [R1Space α] [WeaklyLocallyCompactSpace α] [μ.Regular]
-    {f : α → E} (hf : Integrable f μ) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
-    ∃ g : α → E,
+    [R1Space X] [WeaklyLocallyCompactSpace X] [μ.Regular]
+    {f : X → E} (hf : Integrable f μ) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
+    ∃ g : X → E,
       HasCompactSupport g ∧ ∫⁻ x, ‖f x - g x‖ₑ ∂μ ≤ ε ∧ Continuous g ∧ Integrable g μ := by
   obtain ⟨g, hg_support, hg, hg_cont, hg_mem⟩ :=
     (memLp_one_iff_integrable.2 hf).exists_hasCompactSupport_eLpNorm_sub_le
@@ -224,9 +224,9 @@ theorem Integrable.exists_hasCompactSupport_lintegral_sub_le
 /-- In a locally compact space, any integrable function can be approximated by compactly supported
 continuous functions, version in terms of `∫`. -/
 theorem Integrable.exists_hasCompactSupport_integral_sub_le
-    [R1Space α] [WeaklyLocallyCompactSpace α] [μ.Regular]
-    {f : α → E} (hf : Integrable f μ) {ε : ℝ} (hε : 0 < ε) :
-    ∃ g : α → E, HasCompactSupport g ∧ (∫ x, ‖f x - g x‖ ∂μ) ≤ ε ∧
+    [R1Space X] [WeaklyLocallyCompactSpace X] [μ.Regular]
+    {f : X → E} (hf : Integrable f μ) {ε : ℝ} (hε : 0 < ε) :
+    ∃ g : X → E, HasCompactSupport g ∧ (∫ x, ‖f x - g x‖ ∂μ) ≤ ε ∧
       Continuous g ∧ Integrable g μ := by
   simp only [← memLp_one_iff_integrable, ← ENNReal.ofReal_one]
     at hf ⊢
@@ -234,11 +234,11 @@ theorem Integrable.exists_hasCompactSupport_integral_sub_le
 
 /-- Any function in `ℒp` can be approximated by bounded continuous functions when `p < ∞`,
 version in terms of `eLpNorm`. -/
-theorem MemLp.exists_boundedContinuous_eLpNorm_sub_le [μ.WeaklyRegular] (hp : p ≠ ∞) {f : α → E}
+theorem MemLp.exists_boundedContinuous_eLpNorm_sub_le [μ.WeaklyRegular] (hp : p ≠ ∞) {f : X → E}
     (hf : MemLp f p μ) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
-    ∃ g : α →ᵇ E, eLpNorm (f - (g : α → E)) p μ ≤ ε ∧ MemLp g p μ := by
+    ∃ g : X →ᵇ E, eLpNorm (f - (g : X → E)) p μ ≤ ε ∧ MemLp g p μ := by
   suffices H :
-      ∃ g : α → E, eLpNorm (f - g) p μ ≤ ε ∧ Continuous g ∧ MemLp g p μ ∧ IsBounded (range g) by
+      ∃ g : X → E, eLpNorm (f - g) p μ ≤ ε ∧ Continuous g ∧ MemLp g p μ ∧ IsBounded (range g) by
     rcases H with ⟨g, hg, g_cont, g_mem, g_bd⟩
     exact ⟨⟨⟨g, g_cont⟩, Metric.isBounded_range_iff.1 g_bd⟩, hg, g_mem⟩
   -- It suffices to check that the set of functions we consider approximates characteristic
@@ -249,15 +249,15 @@ theorem MemLp.exists_boundedContinuous_eLpNorm_sub_le [μ.WeaklyRegular] (hp : p
   -- stability under addition
   · rintro f g ⟨f_cont, f_mem, f_bd⟩ ⟨g_cont, g_mem, g_bd⟩
     refine ⟨f_cont.add g_cont, f_mem.add g_mem, ?_⟩
-    let f' : α →ᵇ E := ⟨⟨f, f_cont⟩, Metric.isBounded_range_iff.1 f_bd⟩
-    let g' : α →ᵇ E := ⟨⟨g, g_cont⟩, Metric.isBounded_range_iff.1 g_bd⟩
+    let f' : X →ᵇ E := ⟨⟨f, f_cont⟩, Metric.isBounded_range_iff.1 f_bd⟩
+    let g' : X →ᵇ E := ⟨⟨g, g_cont⟩, Metric.isBounded_range_iff.1 g_bd⟩
     exact (f' + g').isBounded_range
   -- We are left with approximating characteristic functions.
   -- This follows from `exists_continuous_eLpNorm_sub_le_of_closed`.
   intro c t ht htμ ε hε
   rcases exists_Lp_half E μ p hε with ⟨δ, δpos, hδ⟩
   obtain ⟨η, ηpos, hη⟩ :
-      ∃ η : ℝ≥0, 0 < η ∧ ∀ s : Set α, μ s ≤ η → NullMeasurableSet s μ →
+      ∃ η : ℝ≥0, 0 < η ∧ ∀ s : Set X, μ s ≤ η → NullMeasurableSet s μ →
           eLpNorm (s.indicator fun _x => c) p μ ≤ δ :=
     exists_eLpNorm_indicator_le hp c δpos.ne'
   have hη_pos' : (0 : ℝ≥0∞) < η := ENNReal.coe_pos.2 ηpos
@@ -280,8 +280,8 @@ theorem MemLp.exists_boundedContinuous_eLpNorm_sub_le [μ.WeaklyRegular] (hp : p
 /-- Any function in `ℒp` can be approximated by bounded continuous functions when `0 < p < ∞`,
 version in terms of `∫`. -/
 theorem MemLp.exists_boundedContinuous_integral_rpow_sub_le [μ.WeaklyRegular] {p : ℝ} (hp : 0 < p)
-    {f : α → E} (hf : MemLp f (ENNReal.ofReal p) μ) {ε : ℝ} (hε : 0 < ε) :
-    ∃ g : α →ᵇ E, (∫ x, ‖f x - g x‖ ^ p ∂μ) ≤ ε ∧ MemLp g (ENNReal.ofReal p) μ := by
+    {f : X → E} (hf : MemLp f (ENNReal.ofReal p) μ) {ε : ℝ} (hε : 0 < ε) :
+    ∃ g : X →ᵇ E, (∫ x, ‖f x - g x‖ ^ p ∂μ) ≤ ε ∧ MemLp g (ENNReal.ofReal p) μ := by
   have I : 0 < ε ^ (1 / p) := Real.rpow_pos_of_pos hε _
   have A : ENNReal.ofReal (ε ^ (1 / p)) ≠ 0 := by
     simp only [Ne, ENNReal.ofReal_eq_zero, not_le, I]
@@ -296,9 +296,9 @@ theorem MemLp.exists_boundedContinuous_integral_rpow_sub_le [μ.WeaklyRegular] {
 
 /-- Any integrable function can be approximated by bounded continuous functions,
 version in terms of `∫⁻`. -/
-theorem Integrable.exists_boundedContinuous_lintegral_sub_le [μ.WeaklyRegular] {f : α → E}
+theorem Integrable.exists_boundedContinuous_lintegral_sub_le [μ.WeaklyRegular] {f : X → E}
     (hf : Integrable f μ) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
-    ∃ g : α →ᵇ E, ∫⁻ x, ‖f x - g x‖ₑ ∂μ ≤ ε ∧ Integrable g μ := by
+    ∃ g : X →ᵇ E, ∫⁻ x, ‖f x - g x‖ₑ ∂μ ≤ ε ∧ Integrable g μ := by
   obtain ⟨g, hg, hg_mem⟩ := (memLp_one_iff_integrable.2 hf).exists_boundedContinuous_eLpNorm_sub_le
     ENNReal.one_ne_top hε
   exact ⟨g, by
@@ -308,9 +308,9 @@ theorem Integrable.exists_boundedContinuous_lintegral_sub_le [μ.WeaklyRegular] 
 
 /-- Any integrable function can be approximated by bounded continuous functions,
 version in terms of `∫`. -/
-theorem Integrable.exists_boundedContinuous_integral_sub_le [μ.WeaklyRegular] {f : α → E}
+theorem Integrable.exists_boundedContinuous_integral_sub_le [μ.WeaklyRegular] {f : X → E}
     (hf : Integrable f μ) {ε : ℝ} (hε : 0 < ε) :
-    ∃ g : α →ᵇ E, (∫ x, ‖f x - g x‖ ∂μ) ≤ ε ∧ Integrable g μ := by
+    ∃ g : X →ᵇ E, (∫ x, ‖f x - g x‖ ∂μ) ≤ ε ∧ Integrable g μ := by
   simp only [← memLp_one_iff_integrable, ← ENNReal.ofReal_one]
     at hf ⊢
   simpa using hf.exists_boundedContinuous_integral_rpow_sub_le zero_lt_one hε
@@ -320,19 +320,19 @@ namespace Lp
 variable (E μ)
 
 /-- A function in `Lp` can be approximated in `Lp` by bounded continuous functions. -/
-theorem boundedContinuousFunction_dense [SecondCountableTopologyEither α E] [Fact (1 ≤ p)]
+theorem boundedContinuousFunction_dense [SecondCountableTopologyEither X E] [Fact (1 ≤ p)]
     (hp : p ≠ ∞) [μ.WeaklyRegular] :
     Dense (boundedContinuousFunction E p μ : Set (Lp E p μ)) := by
   intro f
   refine (mem_closure_iff_nhds_basis Metric.nhds_basis_closedEBall).2 fun ε hε ↦ ?_
   obtain ⟨g, hg, g_mem⟩ :
-      ∃ g : α →ᵇ E, eLpNorm ((f : α → E) - (g : α → E)) p μ ≤ ε ∧ MemLp g p μ :=
+      ∃ g : X →ᵇ E, eLpNorm ((f : X → E) - (g : X → E)) p μ ≤ ε ∧ MemLp g p μ :=
     (Lp.memLp f).exists_boundedContinuous_eLpNorm_sub_le hp hε.ne'
   refine ⟨g_mem.toLp _, ⟨g, rfl⟩, ?_⟩
   rwa [Metric.mem_closedEBall', ← Lp.toLp_coeFn f (Lp.memLp f), Lp.edist_toLp_toLp]
 
 /-- The closure of the subgroup of bounded continuous functions is all of `Lp`. -/
-theorem boundedContinuousFunction_topologicalClosure [SecondCountableTopologyEither α E]
+theorem boundedContinuousFunction_topologicalClosure [SecondCountableTopologyEither X E]
     [Fact (1 ≤ p)] (hp : p ≠ ∞) [μ.WeaklyRegular] :
     (boundedContinuousFunction E p μ).topologicalClosure = ⊤ :=
   SetLike.ext' (boundedContinuousFunction_dense E μ hp).closure_eq
@@ -341,7 +341,7 @@ end Lp
 
 end MeasureTheory
 
-variable [SecondCountableTopologyEither α E] [_i : Fact (1 ≤ p)]
+variable [SecondCountableTopologyEither X E] [_i : Fact (1 ≤ p)]
 variable (𝕜 : Type*) [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] [NormedSpace ℝ E]
 
 variable (E) (μ)
@@ -349,7 +349,7 @@ variable (E) (μ)
 namespace BoundedContinuousFunction
 
 theorem toLp_denseRange [μ.WeaklyRegular] [IsFiniteMeasure μ] (hp : p ≠ ∞) :
-    DenseRange (toLp p μ 𝕜 : (α →ᵇ E) →L[𝕜] Lp E p μ) := by
+    DenseRange (toLp p μ 𝕜 : (X →ᵇ E) →L[𝕜] Lp E p μ) := by
   simpa only [← range_toLp p μ (𝕜 := 𝕜)]
     using! MeasureTheory.Lp.boundedContinuousFunction_dense E μ hp
 
@@ -360,8 +360,8 @@ namespace ContinuousMap
 /-- Continuous functions are dense in `MeasureTheory.Lp`, `1 ≤ p < ∞`. This theorem assumes that
 the domain is a compact space because otherwise `ContinuousMap.toLp` is undefined. Use
 `BoundedContinuousFunction.toLp_denseRange` if the domain is not a compact space. -/
-theorem toLp_denseRange [CompactSpace α] [μ.WeaklyRegular] [IsFiniteMeasure μ] (hp : p ≠ ∞) :
-    DenseRange (toLp p μ 𝕜 : C(α, E) →L[𝕜] Lp E p μ) := by
+theorem toLp_denseRange [CompactSpace X] [μ.WeaklyRegular] [IsFiniteMeasure μ] (hp : p ≠ ∞) :
+    DenseRange (toLp p μ 𝕜 : C(X, E) →L[𝕜] Lp E p μ) := by
   refine (BoundedContinuousFunction.toLp_denseRange _ _ 𝕜 hp).mono ?_
   refine range_subset_iff.2 fun f ↦ ?_
   exact ⟨f.toContinuousMap, rfl⟩

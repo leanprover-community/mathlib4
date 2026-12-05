@@ -39,7 +39,7 @@ on intervals.
 * `isGreatest_inter_Icc_of_csSup_mem_of_forall_exists_gt`, `mem_of_csSup_mem_of_forall_exists_gt` :
   purely order-theoretic versions, where closedness is weakened to membership of the supremum.
 * `ContinuousOn.StrictMonoOn_of_InjOn_Ioo` :
-  Every continuous injective `f : (a, b) → δ` is strictly monotone
+  Every continuous injective `f : (a, b) → Y` is strictly monotone
   or antitone (increasing or decreasing).
 
 ## Tags
@@ -65,12 +65,12 @@ statement, including the classical IVT that corresponds to a constant function `
 
 section
 
-variable {X : Type u} {α : Type v} [TopologicalSpace X] [LinearOrder α] [TopologicalSpace α]
-  [OrderClosedTopology α]
+variable {X : Type u} {Y : Type v} [TopologicalSpace X] [LinearOrder Y] [TopologicalSpace Y]
+  [OrderClosedTopology Y]
 
 /-- Intermediate value theorem for two functions: if `f` and `g` are two continuous functions
 on a preconnected space and `f a ≤ g a` and `g b ≤ f b`, then for some `x` we have `f x = g x`. -/
-theorem intermediate_value_univ₂ [PreconnectedSpace X] {a b : X} {f g : X → α} (hf : Continuous f)
+theorem intermediate_value_univ₂ [PreconnectedSpace X] {a b : X} {f g : X → Y} (hf : Continuous f)
     (hg : Continuous g) (ha : f a ≤ g a) (hb : g b ≤ f b) : ∃ x, f x = g x := by
   obtain ⟨x, _, hfg, hgf⟩ : (univ ∩ { x | f x ≤ g x ∧ g x ≤ f x }).Nonempty :=
     isPreconnected_closed_iff.1 PreconnectedSpace.isPreconnected_univ _ _ (isClosed_le hf hg)
@@ -78,12 +78,12 @@ theorem intermediate_value_univ₂ [PreconnectedSpace X] {a b : X} {f g : X → 
   exact ⟨x, le_antisymm hfg hgf⟩
 
 theorem intermediate_value_univ₂_eventually₁ [PreconnectedSpace X] {a : X} {l : Filter X} [NeBot l]
-    {f g : X → α} (hf : Continuous f) (hg : Continuous g) (ha : f a ≤ g a) (he : g ≤ᶠ[l] f) :
+    {f g : X → Y} (hf : Continuous f) (hg : Continuous g) (ha : f a ≤ g a) (he : g ≤ᶠ[l] f) :
     ∃ x, f x = g x :=
   let ⟨_, h⟩ := he.exists; intermediate_value_univ₂ hf hg ha h
 
 theorem intermediate_value_univ₂_eventually₂ [PreconnectedSpace X] {l₁ l₂ : Filter X} [NeBot l₁]
-    [NeBot l₂] {f g : X → α} (hf : Continuous f) (hg : Continuous g) (he₁ : f ≤ᶠ[l₁] g)
+    [NeBot l₂] {f g : X → Y} (hf : Continuous f) (hg : Continuous g) (he₁ : f ≤ᶠ[l₁] g)
     (he₂ : g ≤ᶠ[l₂] f) : ∃ x, f x = g x :=
   let ⟨_, h₁⟩ := he₁.exists
   let ⟨_, h₂⟩ := he₂.exists
@@ -93,16 +93,16 @@ theorem intermediate_value_univ₂_eventually₂ [PreconnectedSpace X] {l₁ l�
 on a preconnected set `s` and for some `a b ∈ s` we have `f a ≤ g a` and `g b ≤ f b`,
 then for some `x ∈ s` we have `f x = g x`. -/
 theorem IsPreconnected.intermediate_value₂ {s : Set X} (hs : IsPreconnected s) {a b : X}
-    (ha : a ∈ s) (hb : b ∈ s) {f g : X → α} (hf : ContinuousOn f s) (hg : ContinuousOn g s)
+    (ha : a ∈ s) (hb : b ∈ s) {f g : X → Y} (hf : ContinuousOn f s) (hg : ContinuousOn g s)
     (ha' : f a ≤ g a) (hb' : g b ≤ f b) : ∃ x ∈ s, f x = g x :=
   let ⟨x, hx⟩ :=
-    @intermediate_value_univ₂ s α _ _ _ _ (Subtype.preconnectedSpace hs) ⟨a, ha⟩ ⟨b, hb⟩ _ _
+    @intermediate_value_univ₂ s Y _ _ _ _ (Subtype.preconnectedSpace hs) ⟨a, ha⟩ ⟨b, hb⟩ _ _
       (continuousOn_iff_continuous_domRestrict.1 hf)
       (continuousOn_iff_continuous_domRestrict.1 hg) ha' hb'
   ⟨x, x.property, hx⟩
 
 theorem IsPreconnected.intermediate_value₂_eventually₁ {s : Set X} (hs : IsPreconnected s) {a : X}
-    {l : Filter X} (ha : a ∈ s) [NeBot l] (hl : l ≤ 𝓟 s) {f g : X → α} (hf : ContinuousOn f s)
+    {l : Filter X} (ha : a ∈ s) [NeBot l] (hl : l ≤ 𝓟 s) {f g : X → Y} (hf : ContinuousOn f s)
     (hg : ContinuousOn g s) (ha' : f a ≤ g a) (he : g ≤ᶠ[l] f) : ∃ x ∈ s, f x = g x := by
   rw [continuousOn_iff_continuous_domRestrict] at hf hg
   obtain ⟨b, h⟩ :=
@@ -111,7 +111,7 @@ theorem IsPreconnected.intermediate_value₂_eventually₁ {s : Set X} (hs : IsP
   exact ⟨b, b.prop, h⟩
 
 theorem IsPreconnected.intermediate_value₂_eventually₂ {s : Set X} (hs : IsPreconnected s)
-    {l₁ l₂ : Filter X} [NeBot l₁] [NeBot l₂] (hl₁ : l₁ ≤ 𝓟 s) (hl₂ : l₂ ≤ 𝓟 s) {f g : X → α}
+    {l₁ l₂ : Filter X} [NeBot l₁] [NeBot l₂] (hl₁ : l₁ ≤ 𝓟 s) (hl₂ : l₂ ≤ 𝓟 s) {f g : X → Y}
     (hf : ContinuousOn f s) (hg : ContinuousOn g s) (he₁ : f ≤ᶠ[l₁] g) (he₂ : g ≤ᶠ[l₂] f) :
     ∃ x ∈ s, f x = g x := by
   rw [continuousOn_iff_continuous_domRestrict] at hf hg
@@ -123,62 +123,62 @@ theorem IsPreconnected.intermediate_value₂_eventually₂ {s : Set X} (hs : IsP
 
 /-- **Intermediate Value Theorem** for continuous functions on connected sets. -/
 theorem IsPreconnected.intermediate_value {s : Set X} (hs : IsPreconnected s) {a b : X} (ha : a ∈ s)
-    (hb : b ∈ s) {f : X → α} (hf : ContinuousOn f s) : Icc (f a) (f b) ⊆ f '' s := fun _x hx =>
+    (hb : b ∈ s) {f : X → Y} (hf : ContinuousOn f s) : Icc (f a) (f b) ⊆ f '' s := fun _x hx =>
   hs.intermediate_value₂ ha hb hf continuousOn_const hx.1 hx.2
 
 theorem IsPreconnected.intermediate_value_Ico {s : Set X} (hs : IsPreconnected s) {a : X}
-    {l : Filter X} (ha : a ∈ s) [NeBot l] (hl : l ≤ 𝓟 s) {f : X → α} (hf : ContinuousOn f s) {v : α}
+    {l : Filter X} (ha : a ∈ s) [NeBot l] (hl : l ≤ 𝓟 s) {f : X → Y} (hf : ContinuousOn f s) {v : Y}
     (ht : Tendsto f l (𝓝 v)) : Ico (f a) v ⊆ f '' s := fun _ h =>
   hs.intermediate_value₂_eventually₁ ha hl hf continuousOn_const h.1 (ht.eventually_const_le h.2)
 
 theorem IsPreconnected.intermediate_value_Ioc {s : Set X} (hs : IsPreconnected s) {a : X}
-    {l : Filter X} (ha : a ∈ s) [NeBot l] (hl : l ≤ 𝓟 s) {f : X → α} (hf : ContinuousOn f s) {v : α}
+    {l : Filter X} (ha : a ∈ s) [NeBot l] (hl : l ≤ 𝓟 s) {f : X → Y} (hf : ContinuousOn f s) {v : Y}
     (ht : Tendsto f l (𝓝 v)) : Ioc v (f a) ⊆ f '' s := fun _ h =>
   (hs.intermediate_value₂_eventually₁ ha hl continuousOn_const hf h.2
     (ht.eventually_le_const h.1)).imp fun _ h => h.imp_right Eq.symm
 
 theorem IsPreconnected.intermediate_value_Ioo {s : Set X} (hs : IsPreconnected s) {l₁ l₂ : Filter X}
-    [NeBot l₁] [NeBot l₂] (hl₁ : l₁ ≤ 𝓟 s) (hl₂ : l₂ ≤ 𝓟 s) {f : X → α} (hf : ContinuousOn f s)
-    {v₁ v₂ : α} (ht₁ : Tendsto f l₁ (𝓝 v₁)) (ht₂ : Tendsto f l₂ (𝓝 v₂)) :
+    [NeBot l₁] [NeBot l₂] (hl₁ : l₁ ≤ 𝓟 s) (hl₂ : l₂ ≤ 𝓟 s) {f : X → Y} (hf : ContinuousOn f s)
+    {v₁ v₂ : Y} (ht₁ : Tendsto f l₁ (𝓝 v₁)) (ht₂ : Tendsto f l₂ (𝓝 v₂)) :
     Ioo v₁ v₂ ⊆ f '' s := fun _ h =>
   hs.intermediate_value₂_eventually₂ hl₁ hl₂ hf continuousOn_const
     (ht₁.eventually_le_const h.1) (ht₂.eventually_const_le h.2)
 
 theorem IsPreconnected.intermediate_value_Ici {s : Set X} (hs : IsPreconnected s) {a : X}
-    {l : Filter X} (ha : a ∈ s) [NeBot l] (hl : l ≤ 𝓟 s) {f : X → α} (hf : ContinuousOn f s)
+    {l : Filter X} (ha : a ∈ s) [NeBot l] (hl : l ≤ 𝓟 s) {f : X → Y} (hf : ContinuousOn f s)
     (ht : Tendsto f l atTop) : Ici (f a) ⊆ f '' s := fun y h =>
   hs.intermediate_value₂_eventually₁ ha hl hf continuousOn_const h (tendsto_atTop.1 ht y)
 
 theorem IsPreconnected.intermediate_value_Iic {s : Set X} (hs : IsPreconnected s) {a : X}
-    {l : Filter X} (ha : a ∈ s) [NeBot l] (hl : l ≤ 𝓟 s) {f : X → α} (hf : ContinuousOn f s)
+    {l : Filter X} (ha : a ∈ s) [NeBot l] (hl : l ≤ 𝓟 s) {f : X → Y} (hf : ContinuousOn f s)
     (ht : Tendsto f l atBot) : Iic (f a) ⊆ f '' s := fun y h =>
   (hs.intermediate_value₂_eventually₁ ha hl continuousOn_const hf h (tendsto_atBot.1 ht y)).imp
     fun _ h => h.imp_right Eq.symm
 
 theorem IsPreconnected.intermediate_value_Ioi {s : Set X} (hs : IsPreconnected s) {l₁ l₂ : Filter X}
-    [NeBot l₁] [NeBot l₂] (hl₁ : l₁ ≤ 𝓟 s) (hl₂ : l₂ ≤ 𝓟 s) {f : X → α} (hf : ContinuousOn f s)
-    {v : α} (ht₁ : Tendsto f l₁ (𝓝 v)) (ht₂ : Tendsto f l₂ atTop) : Ioi v ⊆ f '' s := fun y h =>
+    [NeBot l₁] [NeBot l₂] (hl₁ : l₁ ≤ 𝓟 s) (hl₂ : l₂ ≤ 𝓟 s) {f : X → Y} (hf : ContinuousOn f s)
+    {v : Y} (ht₁ : Tendsto f l₁ (𝓝 v)) (ht₂ : Tendsto f l₂ atTop) : Ioi v ⊆ f '' s := fun y h =>
   hs.intermediate_value₂_eventually₂ hl₁ hl₂ hf continuousOn_const
     (ht₁.eventually_le_const h) (ht₂.eventually_ge_atTop y)
 
 theorem IsPreconnected.intermediate_value_Iio {s : Set X} (hs : IsPreconnected s) {l₁ l₂ : Filter X}
-    [NeBot l₁] [NeBot l₂] (hl₁ : l₁ ≤ 𝓟 s) (hl₂ : l₂ ≤ 𝓟 s) {f : X → α} (hf : ContinuousOn f s)
-    {v : α} (ht₁ : Tendsto f l₁ atBot) (ht₂ : Tendsto f l₂ (𝓝 v)) : Iio v ⊆ f '' s := fun y h =>
+    [NeBot l₁] [NeBot l₂] (hl₁ : l₁ ≤ 𝓟 s) (hl₂ : l₂ ≤ 𝓟 s) {f : X → Y} (hf : ContinuousOn f s)
+    {v : Y} (ht₁ : Tendsto f l₁ atBot) (ht₂ : Tendsto f l₂ (𝓝 v)) : Iio v ⊆ f '' s := fun y h =>
   hs.intermediate_value₂_eventually₂ hl₁ hl₂ hf continuousOn_const (ht₁.eventually_le_atBot y)
     (ht₂.eventually_const_le h)
 
 theorem IsPreconnected.intermediate_value_Iii {s : Set X} (hs : IsPreconnected s) {l₁ l₂ : Filter X}
-    [NeBot l₁] [NeBot l₂] (hl₁ : l₁ ≤ 𝓟 s) (hl₂ : l₂ ≤ 𝓟 s) {f : X → α} (hf : ContinuousOn f s)
+    [NeBot l₁] [NeBot l₂] (hl₁ : l₁ ≤ 𝓟 s) (hl₂ : l₂ ≤ 𝓟 s) {f : X → Y} (hf : ContinuousOn f s)
     (ht₁ : Tendsto f l₁ atBot) (ht₂ : Tendsto f l₂ atTop) : univ ⊆ f '' s := fun y _ =>
   hs.intermediate_value₂_eventually₂ hl₁ hl₂ hf continuousOn_const (ht₁.eventually_le_atBot y)
     (ht₂.eventually_ge_atTop y)
 
 /-- **Intermediate Value Theorem** for continuous functions on connected spaces. -/
-theorem intermediate_value_univ [PreconnectedSpace X] (a b : X) {f : X → α} (hf : Continuous f) :
+theorem intermediate_value_univ [PreconnectedSpace X] (a b : X) {f : X → Y} (hf : Continuous f) :
     Icc (f a) (f b) ⊆ range f := fun _ hx => intermediate_value_univ₂ hf continuous_const hx.1 hx.2
 
 /-- **Intermediate Value Theorem** for continuous functions on connected spaces. -/
-theorem mem_range_of_exists_le_of_exists_ge [PreconnectedSpace X] {c : α} {f : X → α}
+theorem mem_range_of_exists_le_of_exists_ge [PreconnectedSpace X] {c : Y} {f : X → Y}
     (hf : Continuous f) (h₁ : ∃ a, f a ≤ c) (h₂ : ∃ b, c ≤ f b) : c ∈ range f :=
   let ⟨a, ha⟩ := h₁; let ⟨b, hb⟩ := h₂; intermediate_value_univ a b hf ⟨ha, hb⟩
 
@@ -197,21 +197,21 @@ In this section we prove the following results:
 -/
 
 /-- If a preconnected set contains endpoints of an interval, then it includes the whole interval. -/
-theorem IsPreconnected.Icc_subset {s : Set α} (hs : IsPreconnected s) {a b : α} (ha : a ∈ s)
+theorem IsPreconnected.Icc_subset {s : Set Y} (hs : IsPreconnected s) {a b : Y} (ha : a ∈ s)
     (hb : b ∈ s) : Icc a b ⊆ s := by
   simpa only [image_id] using! hs.intermediate_value ha hb continuousOn_id
 
-theorem IsPreconnected.ordConnected {s : Set α} (h : IsPreconnected s) : OrdConnected s :=
+theorem IsPreconnected.ordConnected {s : Set Y} (h : IsPreconnected s) : OrdConnected s :=
   ⟨fun _ hx _ hy => h.Icc_subset hx hy⟩
 
 /-- If a preconnected set contains endpoints of an interval, then it includes the whole interval. -/
-theorem IsConnected.Icc_subset {s : Set α} (hs : IsConnected s) {a b : α} (ha : a ∈ s)
+theorem IsConnected.Icc_subset {s : Set Y} (hs : IsConnected s) {a b : Y} (ha : a ∈ s)
     (hb : b ∈ s) : Icc a b ⊆ s :=
   hs.2.Icc_subset ha hb
 
 /-- If a preconnected set in a linear order space is unbounded below and above, then it is the whole
 space. -/
-theorem IsPreconnected.eq_univ_of_unbounded {s : Set α} (hs : IsPreconnected s) (hb : ¬BddBelow s)
+theorem IsPreconnected.eq_univ_of_unbounded {s : Set Y} (hs : IsPreconnected s) (hb : ¬BddBelow s)
     (ha : ¬BddAbove s) : s = univ := by
   refine eq_univ_of_forall fun x => ?_
   obtain ⟨y, ys, hy⟩ : ∃ y ∈ s, y < x := not_bddBelow_iff.1 hb x
@@ -220,49 +220,49 @@ theorem IsPreconnected.eq_univ_of_unbounded {s : Set α} (hs : IsPreconnected s)
 
 end
 
-variable {α : Type u} [TopologicalSpace α]
+variable {X : Type u} [TopologicalSpace X]
 
-theorem denselyOrdered_of_preconnectedSpace [LinearOrder α] [OrderTopology α]
-    [PreconnectedSpace α] : DenselyOrdered α where
+theorem denselyOrdered_of_preconnectedSpace [LinearOrder X] [OrderTopology X]
+    [PreconnectedSpace X] : DenselyOrdered X where
   dense x y hxy := by
     suffices (Iio y ∩ Ioi x).Nonempty by grind [Set.inter_nonempty_iff_exists_left]
     exact nonempty_inter (isOpen_Iio' y) (isOpen_Ioi' x) (Set.Iio_union_Ioi_of_lt hxy)
       ⟨x, Set.mem_Iio.mpr hxy⟩ ⟨y, Set.mem_Ioi.mpr hxy⟩
 
-variable [ConditionallyCompleteLinearOrder α] [OrderTopology α]
+variable [ConditionallyCompleteLinearOrder X] [OrderTopology X]
 
 /-- A bounded connected subset of a conditionally complete linear order includes the open interval
 `(Inf s, Sup s)`. -/
-theorem IsConnected.Ioo_csInf_csSup_subset {s : Set α} (hs : IsConnected s) (hb : BddBelow s)
+theorem IsConnected.Ioo_csInf_csSup_subset {s : Set X} (hs : IsConnected s) (hb : BddBelow s)
     (ha : BddAbove s) : Ioo (sInf s) (sSup s) ⊆ s := fun _x hx =>
   let ⟨_y, ys, hy⟩ := (isGLB_lt_iff (isGLB_csInf hs.nonempty hb)).1 hx.1
   let ⟨_z, zs, hz⟩ := (lt_isLUB_iff (isLUB_csSup hs.nonempty ha)).1 hx.2
   hs.Icc_subset ys zs ⟨hy.le, hz.le⟩
 
-theorem eq_Icc_csInf_csSup_of_connected_bdd_closed {s : Set α} (hc : IsConnected s)
+theorem eq_Icc_csInf_csSup_of_connected_bdd_closed {s : Set X} (hc : IsConnected s)
     (hb : BddBelow s) (ha : BddAbove s) (hcl : IsClosed s) : s = Icc (sInf s) (sSup s) :=
   (subset_Icc_csInf_csSup hb ha).antisymm <|
     hc.Icc_subset (hcl.csInf_mem hc.nonempty hb) (hcl.csSup_mem hc.nonempty ha)
 
-theorem IsPreconnected.Ioi_csInf_subset {s : Set α} (hs : IsPreconnected s) (hb : BddBelow s)
+theorem IsPreconnected.Ioi_csInf_subset {s : Set X} (hs : IsPreconnected s) (hb : BddBelow s)
     (ha : ¬BddAbove s) : Ioi (sInf s) ⊆ s := fun x hx =>
   have sne : s.Nonempty := nonempty_of_not_bddAbove ha
   let ⟨_y, ys, hy⟩ : ∃ y ∈ s, y < x := (isGLB_lt_iff (isGLB_csInf sne hb)).1 hx
   let ⟨_z, zs, hz⟩ : ∃ z ∈ s, x < z := not_bddAbove_iff.1 ha x
   hs.Icc_subset ys zs ⟨hy.le, hz.le⟩
 
-theorem IsPreconnected.Iio_csSup_subset {s : Set α} (hs : IsPreconnected s) (hb : ¬BddBelow s)
+theorem IsPreconnected.Iio_csSup_subset {s : Set X} (hs : IsPreconnected s) (hb : ¬BddBelow s)
     (ha : BddAbove s) : Iio (sSup s) ⊆ s :=
-  IsPreconnected.Ioi_csInf_subset (α := αᵒᵈ) hs ha hb
+  IsPreconnected.Ioi_csInf_subset (X := Xᵒᵈ) hs ha hb
 
 /-- A preconnected set in a conditionally complete linear order is either one of the intervals
 `[Inf s, Sup s]`, `[Inf s, Sup s)`, `(Inf s, Sup s]`, `(Inf s, Sup s)`, `[Inf s, +∞)`,
 `(Inf s, +∞)`, `(-∞, Sup s]`, `(-∞, Sup s)`, `(-∞, +∞)`, or `∅`. The converse statement requires
-`α` to be densely ordered. -/
-theorem IsPreconnected.mem_intervals {s : Set α} (hs : IsPreconnected s) :
+`X` to be densely ordered. -/
+theorem IsPreconnected.mem_intervals {s : Set X} (hs : IsPreconnected s) :
     s ∈
       ({Icc (sInf s) (sSup s), Ico (sInf s) (sSup s), Ioc (sInf s) (sSup s), Ioo (sInf s) (sSup s),
-          Ici (sInf s), Ioi (sInf s), Iic (sSup s), Iio (sSup s), univ, ∅} : Set (Set α)) := by
+          Ici (sInf s), Ioi (sInf s), Iic (sSup s), Iio (sSup s), univ, ∅} : Set (Set X)) := by
   rcases s.eq_empty_or_nonempty with (rfl | hne)
   · apply_rules [Or.inr, mem_singleton]
   have hs' : IsConnected s := ⟨hne, hs⟩
@@ -285,11 +285,11 @@ theorem IsPreconnected.mem_intervals {s : Set α} (hs : IsPreconnected s) :
     exact Or.inl (hs.eq_univ_of_unbounded hb ha)
 
 /-- A preconnected set is either one of the intervals `Icc`, `Ico`, `Ioc`, `Ioo`, `Ici`, `Ioi`,
-`Iic`, `Iio`, or `univ`, or `∅`. The converse statement requires `α` to be densely ordered. Though
+`Iic`, `Iio`, or `univ`, or `∅`. The converse statement requires `X` to be densely ordered. Though
 one can represent `∅` as `(Inf ∅, Inf ∅)`, we include it into the list of possible cases to improve
 readability. -/
 theorem setOfPred_isPreconnected_subset_of_ordered :
-    { s : Set α | IsPreconnected s } ⊆
+    { s : Set X | IsPreconnected s } ⊆
       -- bounded intervals
       (range (uncurry Icc) ∪ range (uncurry Ico) ∪ range (uncurry Ioc) ∪ range (uncurry Ioo)) ∪
       -- unbounded intervals and `univ`
@@ -309,12 +309,12 @@ In this section we prove that a closed interval (hence, any `OrdConnected` set) 
 conditionally complete linear order is preconnected.
 -/
 
-omit [TopologicalSpace α] [OrderTopology α] in
+omit [TopologicalSpace X] [OrderTopology X] in
 /-- A version of the continuous induction principle `IsClosed.mem_of_ge_of_forall_exists_gt` where
 closedness is weakened to membership of the supremum: if `a ∈ s`, the supremum of `s ∩ [a, b]`
 belongs to `s`, and `s ∩ [a, b)` has no maximal point, then `b` is the greatest element of
 `s ∩ [a, b]`. -/
-theorem isGreatest_inter_Icc_of_csSup_mem_of_forall_exists_gt {a b : α} {s : Set α}
+theorem isGreatest_inter_Icc_of_csSup_mem_of_forall_exists_gt {a b : X} {s : Set X}
     (hs : sSup (s ∩ Icc a b) ∈ s) (ha : a ∈ s) (hab : a ≤ b)
     (hgt : ∀ x ∈ s ∩ Ico a b, (s ∩ Ioc x b).Nonempty) : IsGreatest (s ∩ Icc a b) b := by
   set S := s ∩ Icc a b
@@ -328,18 +328,18 @@ theorem isGreatest_inter_Icc_of_csSup_mem_of_forall_exists_gt {a b : α} {s : Se
   obtain ⟨_, hxs, hx, hxb⟩ := hgt _ ⟨hs.1.1, hs.1.2.1, h⟩
   exact absurd (hs.2 ⟨hxs, hs.1.2.1.trans hx.le, hxb⟩) hx.not_ge
 
-omit [TopologicalSpace α] [OrderTopology α] in
+omit [TopologicalSpace X] [OrderTopology X] in
 /-- A version of the continuous induction principle `IsClosed.mem_of_ge_of_forall_exists_gt` where
 closedness is weakened to membership of the supremum: if `a ∈ s`, the supremum of `s ∩ [a, b]`
 belongs to `s`, and `s ∩ [a, b)` has no maximal point, then `b ∈ s`. -/
-theorem mem_of_csSup_mem_of_forall_exists_gt {a b : α} {s : Set α} (hs : sSup (s ∩ Icc a b) ∈ s)
+theorem mem_of_csSup_mem_of_forall_exists_gt {a b : X} {s : Set X} (hs : sSup (s ∩ Icc a b) ∈ s)
     (ha : a ∈ s) (hab : a ≤ b) (hgt : ∀ x ∈ s ∩ Ico a b, (s ∩ Ioc x b).Nonempty) : b ∈ s :=
   (isGreatest_inter_Icc_of_csSup_mem_of_forall_exists_gt hs ha hab hgt).1.1
 
 /-- A "continuous induction principle" for a closed interval: if a set `s` meets `[a, b]`
 on a closed subset, contains `a`, and the set `s ∩ [a, b)` has no maximal point, then `b` is the
 greatest element of `s ∩ [a, b]`. -/
-theorem IsClosed.isGreatest_inter_Icc_of_forall_exists_gt {a b : α} {s : Set α}
+theorem IsClosed.isGreatest_inter_Icc_of_forall_exists_gt {a b : X} {s : Set X}
     (hs : IsClosed (s ∩ Icc a b)) (ha : a ∈ s) (hab : a ≤ b)
     (hgt : ∀ x ∈ s ∩ Ico a b, (s ∩ Ioc x b).Nonempty) : IsGreatest (s ∩ Icc a b) b :=
   isGreatest_inter_Icc_of_csSup_mem_of_forall_exists_gt
@@ -347,14 +347,14 @@ theorem IsClosed.isGreatest_inter_Icc_of_forall_exists_gt {a b : α} {s : Set α
 
 /-- A "continuous induction principle" for a closed interval: if a set `s` meets `[a, b]`
 on a closed subset, contains `a`, and the set `s ∩ [a, b)` has no maximal point, then `b ∈ s`. -/
-theorem IsClosed.mem_of_ge_of_forall_exists_gt {a b : α} {s : Set α} (hs : IsClosed (s ∩ Icc a b))
+theorem IsClosed.mem_of_ge_of_forall_exists_gt {a b : X} {s : Set X} (hs : IsClosed (s ∩ Icc a b))
     (ha : a ∈ s) (hab : a ≤ b) (hgt : ∀ x ∈ s ∩ Ico a b, (s ∩ Ioc x b).Nonempty) : b ∈ s :=
   (hs.isGreatest_inter_Icc_of_forall_exists_gt ha hab hgt).1.1
 
 /-- A "continuous induction principle" for a closed interval: if a set `s` meets `[a, b]`
 on a closed subset, contains `a`, and for any `a ≤ x < y ≤ b`, `x ∈ s`, the set `s ∩ (x, y]`
 is not empty, then `[a, b] ⊆ s`. -/
-theorem IsClosed.Icc_subset_of_forall_exists_gt {a b : α} {s : Set α} (hs : IsClosed (s ∩ Icc a b))
+theorem IsClosed.Icc_subset_of_forall_exists_gt {a b : X} {s : Set X} (hs : IsClosed (s ∩ Icc a b))
     (ha : a ∈ s) (hgt : ∀ x ∈ s ∩ Ico a b, ∀ y ∈ Ioi x, (s ∩ Ioc x y).Nonempty) : Icc a b ⊆ s := by
   intro y hy
   have : IsClosed (s ∩ Icc a y) := by
@@ -365,7 +365,7 @@ theorem IsClosed.Icc_subset_of_forall_exists_gt {a b : α} {s : Set α} (hs : Is
 
 /-- A "continuous induction principle" for a closed interval: if a set `s` meets `[a, b]`
 on a closed subset, contains `b`, and the set `s ∩ (a, b]` has no minimal point, then `a ∈ s`. -/
-theorem IsClosed.mem_of_ge_of_forall_exists_lt {a b : α} {s : Set α} (hs : IsClosed (s ∩ Icc a b))
+theorem IsClosed.mem_of_ge_of_forall_exists_lt {a b : X} {s : Set X} (hs : IsClosed (s ∩ Icc a b))
     (hb : b ∈ s) (hab : a ≤ b) (hgt : ∀ x ∈ s ∩ Ioc a b, (s ∩ Ico a x).Nonempty) : a ∈ s := by
   suffices OrderDual.toDual a ∈ ofDual ⁻¹' s by aesop
   have : IsClosed (OrderDual.ofDual ⁻¹' (s ∩ Icc a b)) := hs
@@ -377,7 +377,7 @@ theorem IsClosed.mem_of_ge_of_forall_exists_lt {a b : α} {s : Set α} (hs : IsC
 /-- A "continuous induction principle" for a closed interval: if a set `s` meets `[a, b]`
 on a closed subset, contains `b`, and for any `a ≤ y < x ≤ b`, `x ∈ s`, the set `s ∩ [y, x)`
 is not empty, then `[a, b] ⊆ s`. -/
-theorem IsClosed.Icc_subset_of_forall_exists_lt {a b : α} {s : Set α} (hs : IsClosed (s ∩ Icc a b))
+theorem IsClosed.Icc_subset_of_forall_exists_lt {a b : X} {s : Set X} (hs : IsClosed (s ∩ Icc a b))
     (hb : b ∈ s) (hgt : ∀ x ∈ s ∩ Ioc a b, ∀ y ∈ Iio x, (s ∩ Ico y x).Nonempty) : Icc a b ⊆ s := by
   intro y hy
   have : IsClosed (s ∩ Icc y b) := by
@@ -386,12 +386,12 @@ theorem IsClosed.Icc_subset_of_forall_exists_lt {a b : α} {s : Set α} (hs : Is
   exact IsClosed.mem_of_ge_of_forall_exists_lt this hb hy.2 fun x hx ↦
     hgt x ⟨hx.1, Ioc_subset_Ioc_left hy.1 hx.2⟩ y hx.2.1
 
-variable [DenselyOrdered α] {a b : α}
+variable [DenselyOrdered X] {a b : X}
 
 /-- A "continuous induction principle" for a closed interval: if a set `s` meets `[a, b]`
 on a closed subset, contains `a`, and for any `x ∈ [a, b)` such that `[a, x]` is included in `s`,
 the set `s` includes some open neighborhood of `x` within `(x, +∞)`, then `[a, b] ⊆ s`. -/
-lemma IsClosed.Icc_subset_of_forall_mem_nhdsGT_of_Icc_subset {a b : α} {s : Set α}
+lemma IsClosed.Icc_subset_of_forall_mem_nhdsGT_of_Icc_subset {a b : X} {s : Set X}
     (hs : IsClosed (s ∩ Icc a b)) (ha : a ∈ s)
     (h : ∀ t ∈ Ico a b, Icc a t ⊆ s → s ∈ 𝓝[>] t) :
     Icc a b ⊆ s := by
@@ -430,13 +430,13 @@ lemma IsClosed.Icc_subset_of_forall_mem_nhdsGT_of_Icc_subset {a b : α} {s : Set
 /-- A "continuous induction principle" for a closed interval: if a set `s` meets `[a, b]`
 on a closed subset, contains `a`, and for any `x ∈ s ∩ [a, b)` the set `s` includes some open
 neighborhood of `x` within `(x, +∞)`, then `[a, b] ⊆ s`. -/
-theorem IsClosed.Icc_subset_of_forall_mem_nhdsWithin {a b : α} {s : Set α}
+theorem IsClosed.Icc_subset_of_forall_mem_nhdsWithin {a b : X} {s : Set X}
     (hs : IsClosed (s ∩ Icc a b)) (ha : a ∈ s) (hgt : ∀ x ∈ s ∩ Ico a b, s ∈ 𝓝[>] x) :
     Icc a b ⊆ s :=
   hs.Icc_subset_of_forall_mem_nhdsGT_of_Icc_subset ha
     (fun _t ht h't ↦ hgt _ ⟨h't ⟨ht.1, le_rfl⟩, ht⟩)
 
-theorem isPreconnected_Icc_aux (x y : α) (s t : Set α) (hxy : x ≤ y) (hs : IsClosed s)
+theorem isPreconnected_Icc_aux (x y : X) (s t : Set X) (hxy : x ≤ y) (hs : IsClosed s)
     (ht : IsClosed t) (hab : Icc a b ⊆ s ∪ t) (hx : x ∈ Icc a b ∩ s) (hy : y ∈ Icc a b ∩ t) :
     (Icc a b ∩ (s ∩ t)).Nonempty := by
   have xyab : Icc x y ⊆ Icc a b := Icc_subset_Icc hx.1.1 hy.1.2
@@ -468,11 +468,11 @@ theorem isPreconnected_Icc : IsPreconnected (Icc a b) :=
 theorem isPreconnected_uIcc : IsPreconnected ([[a, b]]) :=
   isPreconnected_Icc
 
-theorem Set.OrdConnected.isPreconnected {s : Set α} (h : s.OrdConnected) : IsPreconnected s :=
+theorem Set.OrdConnected.isPreconnected {s : Set X} (h : s.OrdConnected) : IsPreconnected s :=
   isPreconnected_of_forall_pair fun x hx y hy =>
     ⟨[[x, y]], h.uIcc_subset hx hy, left_mem_uIcc, right_mem_uIcc, isPreconnected_uIcc⟩
 
-theorem isPreconnected_iff_ordConnected {s : Set α} : IsPreconnected s ↔ OrdConnected s :=
+theorem isPreconnected_iff_ordConnected {s : Set X} : IsPreconnected s ↔ OrdConnected s :=
   ⟨IsPreconnected.ordConnected, Set.OrdConnected.isPreconnected⟩
 
 theorem isPreconnected_Ici : IsPreconnected (Ici a) :=
@@ -508,10 +508,10 @@ theorem isConnected_Ici : IsConnected (Ici a) :=
 theorem isConnected_Iic : IsConnected (Iic a) :=
   ⟨nonempty_Iic, isPreconnected_Iic⟩
 
-theorem isConnected_Ioi [NoMaxOrder α] : IsConnected (Ioi a) :=
+theorem isConnected_Ioi [NoMaxOrder X] : IsConnected (Ioi a) :=
   ⟨nonempty_Ioi, isPreconnected_Ioi⟩
 
-theorem isConnected_Iio [NoMinOrder α] : IsConnected (Iio a) :=
+theorem isConnected_Iio [NoMinOrder X] : IsConnected (Iio a) :=
   ⟨nonempty_Iio, isPreconnected_Iio⟩
 
 theorem isConnected_Icc (h : a ≤ b) : IsConnected (Icc a b) :=
@@ -532,7 +532,7 @@ theorem isConnected_uIoc (h : a ≠ b) : IsConnected (uIoc a b) :=
 theorem isConnected_Ico (h : a < b) : IsConnected (Ico a b) :=
   ⟨nonempty_Ico.2 h, isPreconnected_Ico⟩
 
-instance (priority := 100) ordered_connected_space : PreconnectedSpace α :=
+instance (priority := 100) ordered_connected_space : PreconnectedSpace X :=
   ⟨ordConnected_univ.isPreconnected⟩
 
 /-- In a dense conditionally complete linear order, the set of preconnected sets is exactly
@@ -540,7 +540,7 @@ the set of the intervals `Icc`, `Ico`, `Ioc`, `Ioo`, `Ici`, `Ioi`, `Iic`, `Iio`,
 or `∅`. Though one can represent `∅` as `(sInf s, sInf s)`, we include it into the list of
 possible cases to improve readability. -/
 theorem setOfPred_isPreconnected_eq_of_ordered :
-    { s : Set α | IsPreconnected s } =
+    { s : Set X | IsPreconnected s } =
       -- bounded intervals
       range (uncurry Icc) ∪ range (uncurry Ico) ∪ range (uncurry Ioc) ∪ range (uncurry Ioo) ∪
       -- unbounded intervals and `univ`
@@ -558,7 +558,7 @@ alias setOf_isPreconnected_eq_of_ordered := setOfPred_isPreconnected_eq_of_order
 /-- This lemma characterizes when a subset `s` of a densely ordered conditionally complete linear
 order is totally disconnected with respect to the order topology: between any two distinct points
 of `s` must lie a point not in `s`. -/
-lemma isTotallyDisconnected_iff_lt {s : Set α} :
+lemma isTotallyDisconnected_iff_lt {s : Set X} :
     IsTotallyDisconnected s ↔ ∀ x ∈ s, ∀ y ∈ s, x < y → ∃ z ∉ s, z ∈ Ioo x y := by
   simp only [IsTotallyDisconnected, isPreconnected_iff_ordConnected, ← not_nontrivial_iff,
     nontrivial_iff_exists_lt, not_exists, not_and]
@@ -575,56 +575,56 @@ In this section we prove several versions of the Intermediate Value Theorem for 
 continuous on an interval.
 -/
 
-variable {δ : Type*} [LinearOrder δ] [TopologicalSpace δ] [OrderClosedTopology δ]
+variable {Y : Type*} [LinearOrder Y] [TopologicalSpace Y] [OrderClosedTopology Y]
 
 /-- **Intermediate Value Theorem** for continuous functions on closed intervals, case
 `f a ≤ t ≤ f b`. -/
 @[wikidata Q245098]
-theorem intermediate_value_Icc {a b : α} (hab : a ≤ b) {f : α → δ} (hf : ContinuousOn f (Icc a b)) :
+theorem intermediate_value_Icc {a b : X} (hab : a ≤ b) {f : X → Y} (hf : ContinuousOn f (Icc a b)) :
     Icc (f a) (f b) ⊆ f '' Icc a b :=
   isPreconnected_Icc.intermediate_value (left_mem_Icc.2 hab) (right_mem_Icc.2 hab) hf
 
 /-- **Intermediate Value Theorem** for continuous functions on closed intervals, case
 `f a ≥ t ≥ f b`. -/
-theorem intermediate_value_Icc' {a b : α} (hab : a ≤ b) {f : α → δ}
+theorem intermediate_value_Icc' {a b : X} (hab : a ≤ b) {f : X → Y}
     (hf : ContinuousOn f (Icc a b)) : Icc (f b) (f a) ⊆ f '' Icc a b :=
   isPreconnected_Icc.intermediate_value (right_mem_Icc.2 hab) (left_mem_Icc.2 hab) hf
 
 /-- **Intermediate Value Theorem** for continuous functions on closed intervals, unordered case. -/
-theorem intermediate_value_uIcc {a b : α} {f : α → δ} (hf : ContinuousOn f [[a, b]]) :
+theorem intermediate_value_uIcc {a b : X} {f : X → Y} (hf : ContinuousOn f [[a, b]]) :
     [[f a, f b]] ⊆ f '' uIcc a b := by
   cases le_total (f a) (f b) <;> simp [*, isPreconnected_uIcc.intermediate_value]
 
-/-- If `f : α → α` is continuous on `[[a, b]]`, `a ≤ f a`, and `f b ≤ b`,
+/-- If `f : X → X` is continuous on `[[a, b]]`, `a ≤ f a`, and `f b ≤ b`,
 then `f` has a fixed point on `[[a, b]]`. -/
-theorem exists_mem_uIcc_isFixedPt {a b : α} {f : α → α} (hf : ContinuousOn f (uIcc a b))
+theorem exists_mem_uIcc_isFixedPt {a b : X} {f : X → X} (hf : ContinuousOn f (uIcc a b))
     (ha : a ≤ f a) (hb : f b ≤ b) : ∃ c ∈ [[a, b]], IsFixedPt f c :=
   isPreconnected_uIcc.intermediate_value₂ right_mem_uIcc left_mem_uIcc hf continuousOn_id hb ha
 
-/-- If `f : α → α` is continuous on `[a, b]`, `a ≤ b`, `a ≤ f a`, and `f b ≤ b`,
+/-- If `f : X → X` is continuous on `[a, b]`, `a ≤ b`, `a ≤ f a`, and `f b ≤ b`,
 then `f` has a fixed point on `[a, b]`.
 
 In particular, if `[a, b]` is forward-invariant under `f`,
 then `f` has a fixed point on `[a, b]`, see `exists_mem_Icc_isFixedPt_of_mapsTo`. -/
-theorem exists_mem_Icc_isFixedPt {a b : α} {f : α → α} (hf : ContinuousOn f (Icc a b))
+theorem exists_mem_Icc_isFixedPt {a b : X} {f : X → X} (hf : ContinuousOn f (Icc a b))
     (hle : a ≤ b) (ha : a ≤ f a) (hb : f b ≤ b) : ∃ c ∈ Icc a b, IsFixedPt f c :=
   isPreconnected_Icc.intermediate_value₂
     (right_mem_Icc.2 hle) (left_mem_Icc.2 hle) hf continuousOn_id hb ha
 
-/-- If a closed interval is forward-invariant under a continuous map `f : α → α`,
+/-- If a closed interval is forward-invariant under a continuous map `f : X → X`,
 then this map has a fixed point on this interval. -/
-theorem exists_mem_Icc_isFixedPt_of_mapsTo {a b : α} {f : α → α} (hf : ContinuousOn f (Icc a b))
+theorem exists_mem_Icc_isFixedPt_of_mapsTo {a b : X} {f : X → X} (hf : ContinuousOn f (Icc a b))
     (hle : a ≤ b) (hmaps : MapsTo f (Icc a b) (Icc a b)) : ∃ c ∈ Icc a b, IsFixedPt f c :=
   exists_mem_Icc_isFixedPt hf hle (hmaps <| left_mem_Icc.2 hle).1 (hmaps <| right_mem_Icc.2 hle).2
 
 /-- Version of `exists_mem_Icc_isFixedPt_of_mapsTo` using `Set.uIcc` -/
-theorem exists_mem_uIcc_isFixedPt_of_mapsTo {a b : α} {f : α → α} (hf : ContinuousOn f (uIcc a b))
+theorem exists_mem_uIcc_isFixedPt_of_mapsTo {a b : X} {f : X → X} (hf : ContinuousOn f (uIcc a b))
     (hmaps : MapsTo f (uIcc a b) (uIcc a b)) : ∃ c ∈ uIcc a b, IsFixedPt f c :=
   exists_mem_Icc_isFixedPt_of_mapsTo hf inf_left_le_sup_left hmaps
 
-/-- If a closed interval is contained in its own image under a continuous map `f : α → α`,
+/-- If a closed interval is contained in its own image under a continuous map `f : X → X`,
 then this map has a fixed point on this interval. -/
-theorem exists_mem_Icc_isFixedPt_of_surjOn {a b : α} {f : α → α} (hf : ContinuousOn f (Icc a b))
+theorem exists_mem_Icc_isFixedPt_of_surjOn {a b : X} {f : X → X} (hf : ContinuousOn f (Icc a b))
     (hle : a ≤ b) (h_surj : SurjOn f (Icc a b) (Icc a b)) : ∃ c ∈ Icc a b, IsFixedPt f c :=
   have ⟨x₀, hx₀⟩ := h_surj (left_mem_Icc.mpr hle)
   have ⟨x₁, hx₁⟩ := h_surj (right_mem_Icc.mpr hle)
@@ -632,39 +632,39 @@ theorem exists_mem_Icc_isFixedPt_of_surjOn {a b : α} {f : α → α} (hf : Cont
     hx₀.1 hx₁.1 hf continuousOn_id (by grind) (by grind)
 
 /-- Version of `exists_mem_Icc_isFixedPt_of_surjOn` using `Set.uIcc` -/
-theorem exists_mem_uIcc_isFixedPt_of_surjOn {a b : α} {f : α → α} (hf : ContinuousOn f (uIcc a b))
+theorem exists_mem_uIcc_isFixedPt_of_surjOn {a b : X} {f : X → X} (hf : ContinuousOn f (uIcc a b))
     (h_surj : SurjOn f (uIcc a b) (uIcc a b)) : ∃ c ∈ uIcc a b, IsFixedPt f c :=
   exists_mem_Icc_isFixedPt_of_surjOn hf inf_left_le_sup_left h_surj
 
-theorem intermediate_value_Ico {a b : α} (hab : a ≤ b) {f : α → δ} (hf : ContinuousOn f (Icc a b)) :
+theorem intermediate_value_Ico {a b : X} (hab : a ≤ b) {f : X → Y} (hf : ContinuousOn f (Icc a b)) :
     Ico (f a) (f b) ⊆ f '' Ico a b :=
   Or.elim (eq_or_lt_of_le hab) (fun he _ h => absurd h.2 (not_lt_of_ge (he ▸ h.1))) fun hlt =>
     @IsPreconnected.intermediate_value_Ico _ _ _ _ _ _ _ isPreconnected_Ico _ _ ⟨refl a, hlt⟩
       (right_nhdsWithin_Ico_neBot hlt) inf_le_right _ (hf.mono Ico_subset_Icc_self) _
       ((hf.continuousWithinAt ⟨hab, refl b⟩).mono Ico_subset_Icc_self)
 
-theorem intermediate_value_Ico' {a b : α} (hab : a ≤ b) {f : α → δ}
+theorem intermediate_value_Ico' {a b : X} (hab : a ≤ b) {f : X → Y}
     (hf : ContinuousOn f (Icc a b)) : Ioc (f b) (f a) ⊆ f '' Ico a b :=
   Or.elim (eq_or_lt_of_le hab) (fun he _ h => absurd h.1 (not_lt_of_ge (he ▸ h.2))) fun hlt =>
     @IsPreconnected.intermediate_value_Ioc _ _ _ _ _ _ _ isPreconnected_Ico _ _ ⟨refl a, hlt⟩
       (right_nhdsWithin_Ico_neBot hlt) inf_le_right _ (hf.mono Ico_subset_Icc_self) _
       ((hf.continuousWithinAt ⟨hab, refl b⟩).mono Ico_subset_Icc_self)
 
-theorem intermediate_value_Ioc {a b : α} (hab : a ≤ b) {f : α → δ} (hf : ContinuousOn f (Icc a b)) :
+theorem intermediate_value_Ioc {a b : X} (hab : a ≤ b) {f : X → Y} (hf : ContinuousOn f (Icc a b)) :
     Ioc (f a) (f b) ⊆ f '' Ioc a b :=
   Or.elim (eq_or_lt_of_le hab) (fun he _ h => absurd h.2 (not_le_of_gt (he ▸ h.1))) fun hlt =>
     @IsPreconnected.intermediate_value_Ioc _ _ _ _ _ _ _ isPreconnected_Ioc _ _ ⟨hlt, refl b⟩
       (left_nhdsWithin_Ioc_neBot hlt) inf_le_right _ (hf.mono Ioc_subset_Icc_self) _
       ((hf.continuousWithinAt ⟨refl a, hab⟩).mono Ioc_subset_Icc_self)
 
-theorem intermediate_value_Ioc' {a b : α} (hab : a ≤ b) {f : α → δ}
+theorem intermediate_value_Ioc' {a b : X} (hab : a ≤ b) {f : X → Y}
     (hf : ContinuousOn f (Icc a b)) : Ico (f b) (f a) ⊆ f '' Ioc a b :=
   Or.elim (eq_or_lt_of_le hab) (fun he _ h => absurd h.1 (not_le_of_gt (he ▸ h.2))) fun hlt =>
     @IsPreconnected.intermediate_value_Ico _ _ _ _ _ _ _ isPreconnected_Ioc _ _ ⟨hlt, refl b⟩
       (left_nhdsWithin_Ioc_neBot hlt) inf_le_right _ (hf.mono Ioc_subset_Icc_self) _
       ((hf.continuousWithinAt ⟨refl a, hab⟩).mono Ioc_subset_Icc_self)
 
-theorem intermediate_value_Ioo {a b : α} (hab : a ≤ b) {f : α → δ} (hf : ContinuousOn f (Icc a b)) :
+theorem intermediate_value_Ioo {a b : X} (hab : a ≤ b) {f : X → Y} (hf : ContinuousOn f (Icc a b)) :
     Ioo (f a) (f b) ⊆ f '' Ioo a b :=
   Or.elim (eq_or_lt_of_le hab) (fun he _ h => absurd h.2 (not_lt_of_gt (he ▸ h.1))) fun hlt =>
     @IsPreconnected.intermediate_value_Ioo _ _ _ _ _ _ _ isPreconnected_Ioo _ _
@@ -673,7 +673,7 @@ theorem intermediate_value_Ioo {a b : α} (hab : a ≤ b) {f : α → δ} (hf : 
       ((hf.continuousWithinAt ⟨refl a, hab⟩).mono Ioo_subset_Icc_self)
       ((hf.continuousWithinAt ⟨hab, refl b⟩).mono Ioo_subset_Icc_self)
 
-theorem intermediate_value_Ioo' {a b : α} (hab : a ≤ b) {f : α → δ}
+theorem intermediate_value_Ioo' {a b : X} (hab : a ≤ b) {f : X → Y}
     (hf : ContinuousOn f (Icc a b)) : Ioo (f b) (f a) ⊆ f '' Ioo a b :=
   Or.elim (eq_or_lt_of_le hab) (fun he _ h => absurd h.1 (not_lt_of_gt (he ▸ h.2))) fun hlt =>
     @IsPreconnected.intermediate_value_Ioo _ _ _ _ _ _ _ isPreconnected_Ioo _ _
@@ -682,45 +682,45 @@ theorem intermediate_value_Ioo' {a b : α} (hab : a ≤ b) {f : α → δ}
       ((hf.continuousWithinAt ⟨hab, refl b⟩).mono Ioo_subset_Icc_self)
       ((hf.continuousWithinAt ⟨refl a, hab⟩).mono Ioo_subset_Icc_self)
 
-theorem intermediate_value_Ici {a : α} {f : α → δ} (hf : ContinuousOn f (Ici a))
+theorem intermediate_value_Ici {a : X} {f : X → Y} (hf : ContinuousOn f (Ici a))
     (htop : Tendsto f atTop atTop) : Ici (f a) ⊆ f '' Ici a :=
   isPreconnected_Ici.intermediate_value_Ici self_mem_Ici
     (le_principal_iff.mpr (Ici_mem_atTop a)) hf htop
 
-theorem intermediate_value_Ici' {a : α} {f : α → δ} (hf : ContinuousOn f (Ici a))
+theorem intermediate_value_Ici' {a : X} {f : X → Y} (hf : ContinuousOn f (Ici a))
     (htop : Tendsto f atTop atBot) : Iic (f a) ⊆ f '' Ici a :=
   isPreconnected_Ici.intermediate_value_Iic self_mem_Ici
     (le_principal_iff.mpr (Ici_mem_atTop a)) hf htop
 
-theorem intermediate_value_Iic {a : α} {f : α → δ} (hf : ContinuousOn f (Iic a))
+theorem intermediate_value_Iic {a : X} {f : X → Y} (hf : ContinuousOn f (Iic a))
     (hbot : Tendsto f atBot atBot) : Iic (f a) ⊆ f '' Iic a :=
   isPreconnected_Iic.intermediate_value_Iic self_mem_Iic
     (le_principal_iff.mpr (Iic_mem_atBot a)) hf hbot
 
-theorem intermediate_value_Iic' {a : α} {f : α → δ} (hf : ContinuousOn f (Iic a))
+theorem intermediate_value_Iic' {a : X} {f : X → Y} (hf : ContinuousOn f (Iic a))
     (hbot : Tendsto f atBot atTop) : Ici (f a) ⊆ f '' Iic a :=
   isPreconnected_Iic.intermediate_value_Ici self_mem_Iic
     (le_principal_iff.mpr (Iic_mem_atBot a)) hf hbot
 
-theorem intermediate_value_Ioi {a : α} {f : α → δ} (hf : ContinuousOn f (Ici a))
+theorem intermediate_value_Ioi {a : X} {f : X → Y} (hf : ContinuousOn f (Ici a))
     (htop : Tendsto f atTop atTop) : Ioi (f a) ⊆ f '' Ioi a := by
   intro y hy
   have := intermediate_value_Ici hf htop (mem_Ici_of_Ioi hy)
   grind
 
-theorem intermediate_value_Ioi' {a : α} {f : α → δ} (hf : ContinuousOn f (Ici a))
+theorem intermediate_value_Ioi' {a : X} {f : X → Y} (hf : ContinuousOn f (Ici a))
     (htop : Tendsto f atTop atBot) : Iio (f a) ⊆ f '' Ioi a := by
   intro y hy
   have := intermediate_value_Ici' hf htop (mem_Iic_of_Iio hy)
   grind
 
-theorem intermediate_value_Iio {a : α} {f : α → δ} (hf : ContinuousOn f (Iic a))
+theorem intermediate_value_Iio {a : X} {f : X → Y} (hf : ContinuousOn f (Iic a))
     (hbot : Tendsto f atBot atBot) : Iio (f a) ⊆ f '' Iio a := by
   intro y hy
   have := intermediate_value_Iic hf hbot (mem_Iic_of_Iio hy)
   grind
 
-theorem intermediate_value_Iio' {a : α} {f : α → δ} (hf : ContinuousOn f (Iic a))
+theorem intermediate_value_Iio' {a : X} {f : X → Y} (hf : ContinuousOn f (Iic a))
     (hbot : Tendsto f atBot atTop) : Ioi (f a) ⊆ f '' Iio a := by
   intro y hy
   have := intermediate_value_Iic' hf hbot (mem_Ici_of_Ioi hy)
@@ -728,54 +728,54 @@ theorem intermediate_value_Iio' {a : α} {f : α → δ} (hf : ContinuousOn f (I
 
 /-- **Intermediate value theorem**: if `f` is continuous on an order-connected set `s` and `a`,
 `b` are two points of this set, then `f` sends `s` to a superset of `Icc (f a) (f b)`. -/
-theorem ContinuousOn.surjOn_Icc {s : Set α} [hs : OrdConnected s] {f : α → δ}
-    (hf : ContinuousOn f s) {a b : α} (ha : a ∈ s) (hb : b ∈ s) : SurjOn f s (Icc (f a) (f b)) :=
+theorem ContinuousOn.surjOn_Icc {s : Set X} [hs : OrdConnected s] {f : X → Y}
+    (hf : ContinuousOn f s) {a b : X} (ha : a ∈ s) (hb : b ∈ s) : SurjOn f s (Icc (f a) (f b)) :=
   hs.isPreconnected.intermediate_value ha hb hf
 
 /-- **Intermediate value theorem**: if `f` is continuous on an order-connected set `s` and `a`,
 `b` are two points of this set, then `f` sends `s` to a superset of `[f a, f b]`. -/
-theorem ContinuousOn.surjOn_uIcc {s : Set α} [hs : OrdConnected s] {f : α → δ}
-    (hf : ContinuousOn f s) {a b : α} (ha : a ∈ s) (hb : b ∈ s) :
+theorem ContinuousOn.surjOn_uIcc {s : Set X} [hs : OrdConnected s] {f : X → Y}
+    (hf : ContinuousOn f s) {a b : X} (ha : a ∈ s) (hb : b ∈ s) :
     SurjOn f s (uIcc (f a) (f b)) := by
   rcases le_total (f a) (f b) with hab | hab <;> simp [hf.surjOn_Icc, *]
 
 /-- A continuous function which tends to `Filter.atTop` along `Filter.atTop` and to `Filter.atBot`
 along `Filter.atBot` is surjective. -/
-theorem Continuous.surjective {f : α → δ} (hf : Continuous f) (h_top : Tendsto f atTop atTop)
+theorem Continuous.surjective {f : X → Y} (hf : Continuous f) (h_top : Tendsto f atTop atTop)
     (h_bot : Tendsto f atBot atBot) : Function.Surjective f := fun p =>
   mem_range_of_exists_le_of_exists_ge hf (h_bot.eventually (eventually_le_atBot p)).exists
     (h_top.eventually (eventually_ge_atTop p)).exists
 
 /-- A continuous function which tends to `Filter.atBot` along `Filter.atTop` and to `Filter.atTop`
 along `Filter.atBot` is surjective. -/
-theorem Continuous.surjective' {f : α → δ} (hf : Continuous f) (h_top : Tendsto f atBot atTop)
+theorem Continuous.surjective' {f : X → Y} (hf : Continuous f) (h_top : Tendsto f atBot atTop)
     (h_bot : Tendsto f atTop atBot) : Function.Surjective f :=
-  Continuous.surjective (α := αᵒᵈ) hf h_top h_bot
+  Continuous.surjective (X := Xᵒᵈ) hf h_top h_bot
 
-/-- If a function `f : α → β` is continuous on a nonempty interval `s`, its restriction to `s`
+/-- If a function `f : X → β` is continuous on a nonempty interval `s`, its restriction to `s`
 tends to `Filter.atBot : Filter β` along `Filter.atBot : Filter ↥s` and tends to
 `Filter.atTop : Filter β` along `Filter.atTop : Filter ↥s`, then the restriction of `f` to `s` is
 surjective. We formulate the conclusion as `Function.surjOn f s Set.univ`. -/
-theorem ContinuousOn.surjOn_of_tendsto {f : α → δ} {s : Set α} [OrdConnected s] (hs : s.Nonempty)
+theorem ContinuousOn.surjOn_of_tendsto {f : X → Y} {s : Set X} [OrdConnected s] (hs : s.Nonempty)
     (hf : ContinuousOn f s) (hbot : Tendsto (fun x : s => f x) atBot atBot)
     (htop : Tendsto (fun x : s => f x) atTop atTop) : SurjOn f s univ :=
   haveI := Classical.inhabited_of_nonempty hs.to_subtype
   surjOn_iff_surjective.2 <| hf.domRestrict.surjective htop hbot
 
-/-- If a function `f : α → β` is continuous on a nonempty interval `s`, its restriction to `s`
+/-- If a function `f : X → β` is continuous on a nonempty interval `s`, its restriction to `s`
 tends to `Filter.atTop : Filter β` along `Filter.atBot : Filter ↥s` and tends to
 `Filter.atBot : Filter β` along `Filter.atTop : Filter ↥s`, then the restriction of `f` to `s` is
 surjective. We formulate the conclusion as `Function.surjOn f s Set.univ`. -/
-theorem ContinuousOn.surjOn_of_tendsto' {f : α → δ} {s : Set α} [OrdConnected s] (hs : s.Nonempty)
+theorem ContinuousOn.surjOn_of_tendsto' {f : X → Y} {s : Set X} [OrdConnected s] (hs : s.Nonempty)
     (hf : ContinuousOn f s) (hbot : Tendsto (fun x : s => f x) atBot atTop)
     (htop : Tendsto (fun x : s => f x) atTop atBot) : SurjOn f s univ :=
-  ContinuousOn.surjOn_of_tendsto (δ := δᵒᵈ) hs hf hbot htop
+  ContinuousOn.surjOn_of_tendsto (Y := Yᵒᵈ) hs hf hbot htop
 
 /-!
 ### Monotonicity of injective continuous functions
 -/
 
-theorem Continuous.strictMono_of_inj_boundedOrder [BoundedOrder α] {f : α → δ}
+theorem Continuous.strictMono_of_inj_boundedOrder [BoundedOrder X] {f : X → Y}
     (hf_c : Continuous f) (hf : f ⊥ ≤ f ⊤) (hf_i : Injective f) : StrictMono f := by
   intro a b hab
   by_contra! h
@@ -793,21 +793,21 @@ theorem Continuous.strictMono_of_inj_boundedOrder [BoundedOrder α] {f : α → 
       have : u = ⊥ := hf_i hu.2
       simp_all
 
-theorem Continuous.strictAnti_of_inj_boundedOrder [BoundedOrder α] {f : α → δ}
+theorem Continuous.strictAnti_of_inj_boundedOrder [BoundedOrder X] {f : X → Y}
     (hf_c : Continuous f) (hf : f ⊤ ≤ f ⊥) (hf_i : Injective f) : StrictAnti f :=
-  hf_c.strictMono_of_inj_boundedOrder (δ := δᵒᵈ) hf hf_i
+  hf_c.strictMono_of_inj_boundedOrder (Y := Yᵒᵈ) hf hf_i
 
-theorem Continuous.strictMono_of_inj_boundedOrder' [BoundedOrder α] {f : α → δ}
+theorem Continuous.strictMono_of_inj_boundedOrder' [BoundedOrder X] {f : X → Y}
     (hf_c : Continuous f) (hf_i : Injective f) : StrictMono f ∨ StrictAnti f :=
   (le_total (f ⊥) (f ⊤)).imp
     (hf_c.strictMono_of_inj_boundedOrder · hf_i)
     (hf_c.strictAnti_of_inj_boundedOrder · hf_i)
 
-/-- Suppose `α` is equipped with a conditionally complete linear dense order and `f : α → δ` is
+/-- Suppose `X` is equipped with a conditionally complete linear dense order and `f : X → Y` is
 continuous and injective. Then `f` is strictly monotone (increasing) if
 it is strictly monotone (increasing) on some closed interval `[a, b]`. -/
-theorem Continuous.strictMonoOn_of_inj_rigidity {f : α → δ}
-    (hf_c : Continuous f) (hf_i : Injective f) {a b : α} (hab : a < b)
+theorem Continuous.strictMonoOn_of_inj_rigidity {f : X → Y}
+    (hf_c : Continuous f) (hf_i : Injective f) {a b : X} (hab : a < b)
     (hf_mono : StrictMonoOn f (Icc a b)) : StrictMono f := by
   intro x y hxy
   let s := min a x
@@ -832,53 +832,53 @@ theorem Continuous.strictMonoOn_of_inj_rigidity {f : α → δ}
   replace : StrictMonoOn f (Icc x y) := StrictMonoOn.mono hf_mono_st this
   exact this (left_mem_Icc.mpr (le_of_lt hxy)) (right_mem_Icc.mpr (le_of_lt hxy)) hxy
 
-/-- Suppose `f : [a, b] → δ` is
+/-- Suppose `f : [a, b] → Y` is
 continuous and injective. Then `f` is strictly monotone (increasing) if `f(a) ≤ f(b)`. -/
-theorem ContinuousOn.strictMonoOn_of_injOn_Icc {a b : α} {f : α → δ}
+theorem ContinuousOn.strictMonoOn_of_injOn_Icc {a b : X} {f : X → Y}
     (hab : a ≤ b) (hfab : f a ≤ f b)
     (hf_c : ContinuousOn f (Icc a b)) (hf_i : InjOn f (Icc a b)) :
     StrictMonoOn f (Icc a b) := by
   have : Fact (a ≤ b) := ⟨hab⟩
   refine StrictMono.of_domRestrict ?_
-  set g : Icc a b → δ := Set.domRestrict (Icc a b) f
+  set g : Icc a b → Y := Set.domRestrict (Icc a b) f
   have hgab : g ⊥ ≤ g ⊤ := by aesop
   exact Continuous.strictMono_of_inj_boundedOrder (f := g) hf_c.domRestrict hgab hf_i.injective
 
-/-- Suppose `f : [a, b] → δ` is
+/-- Suppose `f : [a, b] → Y` is
 continuous and injective. Then `f` is strictly antitone (decreasing) if `f(b) ≤ f(a)`. -/
-theorem ContinuousOn.strictAntiOn_of_injOn_Icc {a b : α} {f : α → δ}
+theorem ContinuousOn.strictAntiOn_of_injOn_Icc {a b : X} {f : X → Y}
     (hab : a ≤ b) (hfab : f b ≤ f a)
     (hf_c : ContinuousOn f (Icc a b)) (hf_i : InjOn f (Icc a b)) :
-    StrictAntiOn f (Icc a b) := ContinuousOn.strictMonoOn_of_injOn_Icc (δ := δᵒᵈ) hab hfab hf_c hf_i
+    StrictAntiOn f (Icc a b) := ContinuousOn.strictMonoOn_of_injOn_Icc (Y := Yᵒᵈ) hab hfab hf_c hf_i
 
-/-- Suppose `f : [a, b] → δ` is continuous and injective. Then `f` is strictly monotone
+/-- Suppose `f : [a, b] → Y` is continuous and injective. Then `f` is strictly monotone
 or antitone (increasing or decreasing). -/
-theorem ContinuousOn.strictMonoOn_of_injOn_Icc' {a b : α} {f : α → δ} (hab : a ≤ b)
+theorem ContinuousOn.strictMonoOn_of_injOn_Icc' {a b : X} {f : X → Y} (hab : a ≤ b)
     (hf_c : ContinuousOn f (Icc a b)) (hf_i : InjOn f (Icc a b)) :
     StrictMonoOn f (Icc a b) ∨ StrictAntiOn f (Icc a b) :=
   (le_total (f a) (f b)).imp
     (ContinuousOn.strictMonoOn_of_injOn_Icc hab · hf_c hf_i)
     (ContinuousOn.strictAntiOn_of_injOn_Icc hab · hf_c hf_i)
 
-/-- Suppose `α` is equipped with a conditionally complete linear dense order and `f : α → δ` is
+/-- Suppose `X` is equipped with a conditionally complete linear dense order and `f : X → Y` is
 continuous and injective. Then `f` is strictly monotone or antitone (increasing or decreasing). -/
-theorem Continuous.strictMono_of_inj {f : α → δ}
+theorem Continuous.strictMono_of_inj {f : X → Y}
     (hf_c : Continuous f) (hf_i : Injective f) : StrictMono f ∨ StrictAnti f := by
-  have H {c d : α} (hcd : c < d) : StrictMono f ∨ StrictAnti f :=
+  have H {c d : X} (hcd : c < d) : StrictMono f ∨ StrictAnti f :=
     (hf_c.continuousOn.strictMonoOn_of_injOn_Icc' hcd.le hf_i.injOn).imp
       (hf_c.strictMonoOn_of_inj_rigidity hf_i hcd)
-      (hf_c.strictMonoOn_of_inj_rigidity (δ := δᵒᵈ) hf_i hcd)
-  nontriviality α
-  obtain ⟨a, b, hab⟩ := exists_pair_lt α
+      (hf_c.strictMonoOn_of_inj_rigidity (Y := Yᵒᵈ) hf_i hcd)
+  nontriviality X
+  obtain ⟨a, b, hab⟩ := exists_pair_lt X
   exact H hab
 
-/-- Every continuous injective `f : (a, b) → δ` is strictly monotone
+/-- Every continuous injective `f : (a, b) → Y` is strictly monotone
 or antitone (increasing or decreasing). -/
-theorem ContinuousOn.strictMonoOn_of_injOn_Ioo {a b : α} {f : α → δ} (hab : a < b)
+theorem ContinuousOn.strictMonoOn_of_injOn_Ioo {a b : X} {f : X → Y} (hab : a < b)
     (hf_c : ContinuousOn f (Ioo a b)) (hf_i : InjOn f (Ioo a b)) :
     StrictMonoOn f (Ioo a b) ∨ StrictAntiOn f (Ioo a b) := by
   have : Inhabited (Ioo a b) := Classical.inhabited_of_nonempty (nonempty_Ioo_subtype hab)
-  let g : Ioo a b → δ := Set.domRestrict (Ioo a b) f
+  let g : Ioo a b → Y := Set.domRestrict (Ioo a b) f
   have : StrictMono g ∨ StrictAnti g :=
     Continuous.strictMono_of_inj hf_c.domRestrict hf_i.injective
   exact this.imp strictMono_domRestrict.mp strictAntiOn_iff_strictAnti.mpr
@@ -887,7 +887,7 @@ theorem ContinuousOn.strictMonoOn_of_injOn_Ioo {a b : α} {f : α → δ} (hab :
 ### Images of continuous monotone functions
 -/
 
-variable {a b : α} {f : α → δ}
+variable {a b : X} {f : X → Y}
 
 theorem ContinuousOn.image_Icc_of_monotoneOn (hab : a ≤ b) (hf : ContinuousOn f (Icc a b))
     (hmono : MonotoneOn f (Icc a b)) : f '' Icc a b = Icc (f a) (f b) :=

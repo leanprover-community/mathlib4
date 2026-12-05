@@ -48,7 +48,7 @@ noncomputable section
 
 open Filter Topology LinearMap
 
-variable {α 𝕜 𝕝 E F : Type*}
+variable {X 𝕜 𝕝 E F : Type*}
 
 /-- The weak star topology is the topology coarsest topology on `E →L[𝕜] 𝕜` such that all
 functionals `fun v => v x` are continuous. -/
@@ -169,7 +169,7 @@ theorem coeFn_continuous : Continuous fun (x : WeakDual 𝕜 E) y => x y :=
   isWeak.coeFn_continuous _
 
 @[fun_prop]
-theorem continuous_eval {α : Type*} [TopologicalSpace α] {f : α → WeakDual 𝕜 E} (hf : Continuous f)
+theorem continuous_eval {X : Type*} [TopologicalSpace X] {f : X → WeakDual 𝕜 E} (hf : Continuous f)
     (y : E) : Continuous fun x ↦ f x y :=
   isWeak.continuous_eval _ y |>.comp hf
 
@@ -178,17 +178,17 @@ theorem eval_continuous (y : E) : Continuous fun x : WeakDual 𝕜 E => x y :=
   continuous_pi_iff.mp coeFn_continuous y
 
 @[fun_prop]
-theorem continuous_of_continuous_eval [TopologicalSpace α] {g : α → WeakDual 𝕜 E}
+theorem continuous_of_continuous_eval [TopologicalSpace X] {g : X → WeakDual 𝕜 E}
     (h : ∀ y, Continuous fun a ↦ g a y) : Continuous g :=
   isWeak.continuous_of_continuous_eval _ h
 
-theorem tendsto_iff_forall_eval_tendsto {l : Filter α} {f : α → WeakDual 𝕜 E}
+theorem tendsto_iff_forall_eval_tendsto {l : Filter X} {f : X → WeakDual 𝕜 E}
     {x : WeakDual 𝕜 E} :
     Tendsto f l (𝓝 x) ↔ ∀ y, Tendsto (fun i ↦ f i y) l (𝓝 (x y)) :=
   isWeak.tendsto_iff_forall_eval_tendsto ContinuousLinearMap.coe_injective
 
 @[deprecated WeakDual.tendsto_iff_forall_eval_tendsto +typeChanged (since := "2026-10-30")]
-theorem _root_.tendsto_iff_forall_eval_tendsto_topDualPairing {l : Filter α} {f : α → WeakDual 𝕜 E}
+theorem _root_.tendsto_iff_forall_eval_tendsto_topDualPairing {l : Filter X} {f : X → WeakDual 𝕜 E}
     {x : WeakDual 𝕜 E} :
     Tendsto f l (𝓝 x) ↔
       ∀ y, Tendsto (fun i => topDualPairing 𝕜 E (f i) y) l (𝓝 (topDualPairing 𝕜 E x y)) :=
@@ -280,7 +280,7 @@ lemma pairing_apply_toWeakSpace_apply (x : E) (f : StrongDual 𝕜 E) :
 instance isWeak : (pairing 𝕜 E).IsWeak where eq_induced := rfl
 
 @[fun_prop]
-theorem continuous_of_continuous_eval [TopologicalSpace α] {x : α → WeakSpace 𝕜 E}
+theorem continuous_of_continuous_eval [TopologicalSpace X] {x : X → WeakSpace 𝕜 E}
     (h : ∀ f : StrongDual 𝕜 E, Continuous fun a ↦ pairing 𝕜 E (x a) f) :
     Continuous x :=
   isWeak.continuous_of_continuous_eval _ h

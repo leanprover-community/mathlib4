@@ -140,8 +140,8 @@ namespace PartialEquiv
 /- This lemma is here in this file, because in `PartialEquiv.basic` it would
 have required to import some topology, and it did not look right. -/
 @[fun_prop]
-lemma Continuous.invFun {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
-    (e : PartialEquiv α β) (he : Continuous e.symm) : Continuous e.invFun := he
+lemma Continuous.invFun {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (e : PartialEquiv X Y) (he : Continuous e.symm) : Continuous e.invFun := he
 
 end PartialEquiv
 
@@ -419,8 +419,8 @@ theorem uniqueDiffOn_preimage {s : Set H} (hs : IsOpen s) :
   rw [inter_comm]
   exact I.uniqueDiffOn.inter (hs.preimage I.continuous_invFun)
 
-theorem uniqueDiffOn_preimage_source {β : Type*} [TopologicalSpace β]
-    {e : OpenPartialHomeomorph H β} : UniqueDiffOn 𝕜 (I.symm ⁻¹' e.source ∩ range I) :=
+theorem uniqueDiffOn_preimage_source {X : Type*} [TopologicalSpace X]
+    {e : OpenPartialHomeomorph H X} : UniqueDiffOn 𝕜 (I.symm ⁻¹' e.source ∩ range I) :=
   I.uniqueDiffOn_preimage e.open_source
 
 theorem uniqueDiffWithinAt_image {x : H} : UniqueDiffWithinAt 𝕜 (range I) (I x) :=

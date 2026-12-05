@@ -21,13 +21,13 @@ public section
 
 open Filter Function Complex Finset
 
-variable {α ι : Type*} {s : Set α} {K : Set α} {u : ι → ℝ}
+variable {X ι : Type*} {s : Set X} {K : Set X} {u : ι → ℝ}
 
 section Complex
 
-variable {f : ι → α → ℂ}
+variable {f : ι → X → ℂ}
 
-lemma TendstoUniformlyOn.comp_cexp {p : Filter ι} {g : α → ℂ}
+lemma TendstoUniformlyOn.comp_cexp {p : Filter ι} {g : X → ℂ}
     (hf : TendstoUniformlyOn f g p K) (hg : BddAbove <| (fun x ↦ (g x).re) '' K) :
     TendstoUniformlyOn (cexp ∘ f ·) (cexp ∘ g) p K := by
   obtain ⟨v, hv⟩ : ∃ v, ∀ x ∈ K, (g x).re ≤ v := hg.imp <| by simp [mem_upperBounds]
@@ -43,7 +43,7 @@ lemma Summable.hasSumUniformlyOn_log_one_add (hu : Summable u)
   filter_upwards [h, hu.tendsto_cofinite_zero.eventually_le_const one_half_pos] with i hi hi' x hx
     using (norm_log_one_add_half_le_self <| (hi x hx).trans hi').trans (by simpa using hi x hx)
 
-lemma Summable.tendstoUniformlyOn_tsum_nat_log_one_add {f : ℕ → α → ℂ} {u : ℕ → ℝ}
+lemma Summable.tendstoUniformlyOn_tsum_nat_log_one_add {f : ℕ → X → ℂ} {u : ℕ → ℝ}
     (hu : Summable u) (h : ∀ᶠ n in atTop, ∀ x ∈ K, ‖f n x‖ ≤ u n) :
     TendstoUniformlyOn (fun n x ↦ ∑ m ∈ Finset.range n, log (1 + f m x))
     (fun x ↦ ∑' n, log (1 + f n x)) atTop K := by
@@ -55,7 +55,7 @@ on each set in `𝔖`, and the functions `f i x` have no zeroes, then  `∏' i, 
 convergent on `𝔖`.
 
 Note that the non-vanishing assumption is really needed here: if this assumption is dropped then
-one obtains a counterexample if `ι = α = ℕ` and `f i x` is `0` if `i = x` and `1` otherwise. -/
+one obtains a counterexample if `ι = X = ℕ` and `f i x` is `0` if `i = x` and `1` otherwise. -/
 lemma hasProdUniformlyOn_of_clog (hf : SummableUniformlyOn (fun i x ↦ log (f i x)) s)
     (hfn : ∀ x ∈ s, ∀ i, f i x ≠ 0)
     (hg : BddAbove <| (fun x ↦ (∑' i, log (f i x)).re) '' s) :
@@ -79,8 +79,8 @@ end Complex
 
 namespace Summable
 
-variable {R : Type*} [NormedCommRing R] [NormOneClass R] [CompleteSpace R] [TopologicalSpace α]
-  {f : ι → α → R}
+variable {R : Type*} [NormedCommRing R] [NormOneClass R] [CompleteSpace R] [TopologicalSpace X]
+  {f : ι → X → R}
 
 /-- If a sequence of continuous functions `f i x` on an open compact `K` have norms eventually
 bounded by a summable function, then `∏' i, (1 + f i x)` is uniformly convergent on `K`. -/
@@ -109,13 +109,13 @@ lemma multipliableUniformlyOn_one_add (hK : IsCompact K) (hu : Summable u)
   ⟨_, hasProdUniformlyOn_one_add hK hu h hcts⟩
 
 /-- This is a version of `hasProdUniformlyOn_one_add` for sequences indexed by `ℕ`. -/
-lemma hasProdUniformlyOn_nat_one_add {f : ℕ → α → R} (hK : IsCompact K) {u : ℕ → ℝ}
+lemma hasProdUniformlyOn_nat_one_add {f : ℕ → X → R} (hK : IsCompact K) {u : ℕ → ℝ}
     (hu : Summable u) (h : ∀ᶠ n in atTop, ∀ x ∈ K, ‖f n x‖ ≤ u n)
     (hcts : ∀ n, ContinuousOn (f n) K) :
     HasProdUniformlyOn (fun n x ↦ 1 + f n x) (fun x ↦ ∏' i, (1 + f i x)) K :=
   hasProdUniformlyOn_one_add hK hu (Nat.cofinite_eq_atTop ▸ h) hcts
 
-lemma multipliableUniformlyOn_nat_one_add {f : ℕ → α → R} (hK : IsCompact K)
+lemma multipliableUniformlyOn_nat_one_add {f : ℕ → X → R} (hK : IsCompact K)
     {u : ℕ → ℝ} (hu : Summable u) (h : ∀ᶠ n in atTop, ∀ x ∈ K, ‖f n x‖ ≤ u n)
     (hcts : ∀ n, ContinuousOn (f n) K) :
     MultipliableUniformlyOn (fun n x ↦ 1 + f n x) K :=
@@ -123,7 +123,7 @@ lemma multipliableUniformlyOn_nat_one_add {f : ℕ → α → R} (hK : IsCompact
 
 section LocallyCompactSpace
 
-variable [LocallyCompactSpace α]
+variable [LocallyCompactSpace X]
 
 /-- If a sequence of continuous functions `f i x` on an open subset `K` have norms eventually
 bounded by a summable function, then `∏' i, (1 + f i x)` is locally uniformly convergent on `K`. -/
@@ -140,13 +140,13 @@ lemma multipliableLocallyUniformlyOn_one_add (hK : IsOpen K) (hu : Summable u)
   ⟨_, hasProdLocallyUniformlyOn_one_add hK hu h hcts⟩
 
 /-- This is a version of `hasProdLocallyUniformlyOn_one_add` for sequences indexed by `ℕ`. -/
-lemma hasProdLocallyUniformlyOn_nat_one_add {f : ℕ → α → R} (hK : IsOpen K) {u : ℕ → ℝ}
+lemma hasProdLocallyUniformlyOn_nat_one_add {f : ℕ → X → R} (hK : IsOpen K) {u : ℕ → ℝ}
     (hu : Summable u) (h : ∀ᶠ n in atTop, ∀ x ∈ K, ‖f n x‖ ≤ u n)
     (hcts : ∀ n, ContinuousOn (f n) K) :
     HasProdLocallyUniformlyOn (fun n x ↦ 1 + f n x) (fun x ↦ ∏' i, (1 + f i x)) K :=
   hasProdLocallyUniformlyOn_one_add hK hu (Nat.cofinite_eq_atTop ▸ h) hcts
 
-lemma multipliableLocallyUniformlyOn_nat_one_add {f : ℕ → α → R} (hK : IsOpen K) {u : ℕ → ℝ}
+lemma multipliableLocallyUniformlyOn_nat_one_add {f : ℕ → X → R} (hK : IsOpen K) {u : ℕ → ℝ}
     (hu : Summable u) (h : ∀ᶠ n in atTop, ∀ x ∈ K, ‖f n x‖ ≤ u n)
     (hcts : ∀ n, ContinuousOn (f n) K) :
     MultipliableLocallyUniformlyOn (fun n x ↦ 1 + f n x) K :=

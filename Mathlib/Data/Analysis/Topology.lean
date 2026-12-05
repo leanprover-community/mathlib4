@@ -44,9 +44,9 @@ structure Ctop (α σ : Type*) where
   inter_mem : ∀ a b x h, x ∈ f (inter a b x h)
   inter_sub : ∀ a b x h, f (inter a b x h) ⊆ f a ∩ f b
 
-variable {α : Type*} {β : Type*} {σ : Type*} {τ : Type*}
+variable {X : Type*} {β : Type*} {σ : Type*} {τ : Type*}
 
-instance : Inhabited (Ctop α (Set α)) :=
+instance : Inhabited (Ctop X (Set X)) :=
   ⟨{  f := id
       top := singleton
       top_mem := mem_singleton
@@ -58,15 +58,15 @@ namespace Ctop
 
 section
 
-variable (F : Ctop α σ)
+variable (F : Ctop X σ)
 
-instance : CoeFun (Ctop α σ) fun _ ↦ σ → Set α :=
+instance : CoeFun (Ctop X σ) fun _ ↦ σ → Set X :=
   ⟨Ctop.f⟩
 
-theorem coe_mk (f T h₁ I h₂ h₃ a) : (@Ctop.mk α σ f T h₁ I h₂ h₃) a = f a := rfl
+theorem coe_mk (f T h₁ I h₂ h₃ a) : (@Ctop.mk X σ f T h₁ I h₂ h₃) a = f a := rfl
 
 /-- Map a Ctop to an equivalent representation type. -/
-def ofEquiv (E : σ ≃ τ) : Ctop α σ → Ctop α τ
+def ofEquiv (E : σ ≃ τ) : Ctop X σ → Ctop X τ
   | ⟨f, T, h₁, I, h₂, h₃⟩ =>
     { f := fun a ↦ f (E.symm a)
       top := fun x ↦ E (T x)
@@ -76,16 +76,16 @@ def ofEquiv (E : σ ≃ τ) : Ctop α σ → Ctop α τ
       inter_sub := fun a b x h ↦ by simpa using h₃ (E.symm a) (E.symm b) x h }
 
 @[simp]
-theorem ofEquiv_val (E : σ ≃ τ) (F : Ctop α σ) (a : τ) : F.ofEquiv E a = F (E.symm a) := by
+theorem ofEquiv_val (E : σ ≃ τ) (F : Ctop X σ) (a : τ) : F.ofEquiv E a = F (E.symm a) := by
   cases F; rfl
 
 end
 
 /-- Every `Ctop` is a topological space. -/
 @[instance_reducible]
-def toTopsp (F : Ctop α σ) : TopologicalSpace α := TopologicalSpace.generateFrom (Set.range F.f)
+def toTopsp (F : Ctop X σ) : TopologicalSpace X := TopologicalSpace.generateFrom (Set.range F.f)
 
-theorem toTopsp_isTopologicalBasis (F : Ctop α σ) :
+theorem toTopsp_isTopologicalBasis (F : Ctop X σ) :
     @TopologicalSpace.IsTopologicalBasis _ F.toTopsp (Set.range F.f) :=
   letI := F.toTopsp
   ⟨fun _u ⟨a, e₁⟩ _v ⟨b, e₂⟩ ↦
@@ -93,7 +93,7 @@ theorem toTopsp_isTopologicalBasis (F : Ctop α σ) :
     eq_univ_iff_forall.2 fun x ↦ ⟨_, ⟨_, rfl⟩, F.top_mem x⟩, rfl⟩
 
 @[simp]
-theorem mem_nhds_toTopsp (F : Ctop α σ) {s : Set α} {a : α} :
+theorem mem_nhds_toTopsp (F : Ctop X σ) {s : Set X} {a : X} :
     s ∈ @nhds _ F.toTopsp a ↔ ∃ b, a ∈ F b ∧ F b ⊆ s :=
   (@TopologicalSpace.IsTopologicalBasis.mem_nhds_iff _ F.toTopsp _ _ _
         F.toTopsp_isTopologicalBasis).trans
@@ -103,35 +103,35 @@ end Ctop
 
 /-- A `Ctop` realizer for the topological space `T` is a `Ctop`
   which generates `T`. -/
-structure Ctop.Realizer (α) [T : TopologicalSpace α] where
+structure Ctop.Realizer (X) [T : TopologicalSpace X] where
   σ : Type*
-  F : Ctop α σ
+  F : Ctop X σ
   eq : F.toTopsp = T
 
 open Ctop
 
 /-- A `Ctop` realizes the topological space it generates. -/
-protected def Ctop.toRealizer (F : Ctop α σ) : @Ctop.Realizer _ F.toTopsp :=
+protected def Ctop.toRealizer (F : Ctop X σ) : @Ctop.Realizer _ F.toTopsp :=
   @Ctop.Realizer.mk _ F.toTopsp σ F rfl
 
-instance (F : Ctop α σ) : Inhabited (@Ctop.Realizer _ F.toTopsp) :=
+instance (F : Ctop X σ) : Inhabited (@Ctop.Realizer _ F.toTopsp) :=
   ⟨F.toRealizer⟩
 
 namespace Ctop.Realizer
 
-protected theorem is_basis [T : TopologicalSpace α] (F : Realizer α) :
+protected theorem is_basis [T : TopologicalSpace X] (F : Realizer X) :
     TopologicalSpace.IsTopologicalBasis (Set.range F.F.f) := by
   have := toTopsp_isTopologicalBasis F.F; rwa [F.eq] at this
 
-protected theorem mem_nhds [T : TopologicalSpace α] (F : Realizer α) {s : Set α} {a : α} :
+protected theorem mem_nhds [T : TopologicalSpace X] (F : Realizer X) {s : Set X} {a : X} :
     s ∈ 𝓝 a ↔ ∃ b, a ∈ F.F b ∧ F.F b ⊆ s := by
   have := @mem_nhds_toTopsp _ _ F.F s a; rwa [F.eq] at this
 
-theorem isOpen_iff [TopologicalSpace α] (F : Realizer α) {s : Set α} :
+theorem isOpen_iff [TopologicalSpace X] (F : Realizer X) {s : Set X} :
     IsOpen s ↔ ∀ a ∈ s, ∃ b, a ∈ F.F b ∧ F.F b ⊆ s :=
   isOpen_iff_mem_nhds.trans <| forall₂_congr fun _a _h ↦ F.mem_nhds
 
-theorem isClosed_iff [TopologicalSpace α] (F : Realizer α) {s : Set α} :
+theorem isClosed_iff [TopologicalSpace X] (F : Realizer X) {s : Set X} :
     IsClosed s ↔ ∀ a, (∀ b, a ∈ F.F b → ∃ z, z ∈ F.F b ∩ s) → a ∈ s :=
   isOpen_compl_iff.symm.trans <|
     F.isOpen_iff.trans <|
@@ -140,28 +140,28 @@ theorem isClosed_iff [TopologicalSpace α] (F : Realizer α) {s : Set α} :
           have := Classical.propDecidable; rw [not_imp_comm]
           simp [not_exists, not_and, not_forall, and_comm]
 
-theorem mem_interior_iff [TopologicalSpace α] (F : Realizer α) {s : Set α} {a : α} :
+theorem mem_interior_iff [TopologicalSpace X] (F : Realizer X) {s : Set X} {a : X} :
     a ∈ interior s ↔ ∃ b, a ∈ F.F b ∧ F.F b ⊆ s :=
   mem_interior_iff_mem_nhds.trans F.mem_nhds
 
-protected theorem isOpen [TopologicalSpace α] (F : Realizer α) (s : F.σ) : IsOpen (F.F s) :=
+protected theorem isOpen [TopologicalSpace X] (F : Realizer X) (s : F.σ) : IsOpen (F.F s) :=
   isOpen_iff_nhds.2 fun a m ↦ by simpa using F.mem_nhds.2 ⟨s, m, Subset.refl _⟩
 
-theorem ext' [T : TopologicalSpace α] {σ : Type*} {F : Ctop α σ}
+theorem ext' [T : TopologicalSpace X] {σ : Type*} {F : Ctop X σ}
     (H : ∀ a s, s ∈ 𝓝 a ↔ ∃ b, a ∈ F b ∧ F b ⊆ s) : F.toTopsp = T := by
   refine TopologicalSpace.ext_nhds fun x ↦ ?_
   ext s
   rw [mem_nhds_toTopsp, H]
 
-theorem ext [T : TopologicalSpace α] {σ : Type*} {F : Ctop α σ} (H₁ : ∀ a, IsOpen (F a))
+theorem ext [T : TopologicalSpace X] {σ : Type*} {F : Ctop X σ} (H₁ : ∀ a, IsOpen (F a))
     (H₂ : ∀ a s, s ∈ 𝓝 a → ∃ b, a ∈ F b ∧ F b ⊆ s) : F.toTopsp = T :=
   ext' fun a s ↦ ⟨H₂ a s, fun ⟨_b, h₁, h₂⟩ ↦ mem_nhds_iff.2 ⟨_, h₂, H₁ _, h₁⟩⟩
 
-variable [TopologicalSpace α]
+variable [TopologicalSpace X]
 
 /-- The topological space realizer made of the open sets. -/
-protected def id : Realizer α :=
-  ⟨{ x : Set α // IsOpen x },
+protected def id : Realizer X :=
+  ⟨{ x : Set X // IsOpen x },
     { f := Subtype.val
       top := fun _ ↦ ⟨univ, isOpen_univ⟩
       top_mem := mem_univ
@@ -173,21 +173,21 @@ protected def id : Realizer α :=
       ⟨⟨t, o⟩, m, h⟩⟩
 
 /-- Replace the representation type of a `Ctop` realizer. -/
-def ofEquiv (F : Realizer α) (E : F.σ ≃ τ) : Realizer α :=
+def ofEquiv (F : Realizer X) (E : F.σ ≃ τ) : Realizer X :=
   ⟨τ, F.F.ofEquiv E,
     ext' fun a s ↦
       F.mem_nhds.trans
         ⟨fun ⟨s, h⟩ ↦ ⟨E s, by simpa using h⟩, fun ⟨t, h⟩ ↦ ⟨E.symm t, by simpa using h⟩⟩⟩
 
 @[simp]
-theorem ofEquiv_σ (F : Realizer α) (E : F.σ ≃ τ) : (F.ofEquiv E).σ = τ := rfl
+theorem ofEquiv_σ (F : Realizer X) (E : F.σ ≃ τ) : (F.ofEquiv E).σ = τ := rfl
 
 @[simp]
-theorem ofEquiv_F (F : Realizer α) (E : F.σ ≃ τ) (s : τ) : (F.ofEquiv E).F s = F.F (E.symm s) := by
+theorem ofEquiv_F (F : Realizer X) (E : F.σ ≃ τ) (s : τ) : (F.ofEquiv E).F s = F.F (E.symm s) := by
   delta ofEquiv; simp
 
 /-- A realizer of the neighborhood of a point. -/
-protected def nhds (F : Realizer α) (a : α) : (𝓝 a).Realizer :=
+protected def nhds (F : Realizer X) (a : X) : (𝓝 a).Realizer :=
   ⟨{ s : F.σ // a ∈ F.F s },
     { f := fun s ↦ F.F s.val
       pt := ⟨_, F.F.top_mem a⟩
@@ -201,12 +201,12 @@ protected def nhds (F : Realizer α) (a : α) : (𝓝 a).Realizer :=
           ⟨⟨s, h⟩, as⟩⟩⟩
 
 @[simp]
-theorem nhds_σ (F : Realizer α) (a : α) : (F.nhds a).σ = { s : F.σ // a ∈ F.F s } := rfl
+theorem nhds_σ (F : Realizer X) (a : X) : (F.nhds a).σ = { s : F.σ // a ∈ F.F s } := rfl
 
 @[simp]
-theorem nhds_F (F : Realizer α) (a : α) (s) : (F.nhds a).F s = F.F s.val := rfl
+theorem nhds_F (F : Realizer X) (a : X) (s) : (F.nhds a).F s = F.F s.val := rfl
 
-theorem tendsto_nhds_iff {m : β → α} {f : Filter β} (F : f.Realizer) (R : Realizer α) {a : α} :
+theorem tendsto_nhds_iff {m : β → X} {f : Filter β} (F : f.Realizer) (R : Realizer X) {a : X} :
     Tendsto m f (𝓝 a) ↔ ∀ t, a ∈ R.F t → ∃ s, ∀ x ∈ F.F s, m x ∈ R.F t :=
   (F.tendsto_iff _ (R.nhds a)).trans Subtype.forall
 
@@ -215,17 +215,17 @@ end Ctop.Realizer
 /-- A `LocallyFinite.Realizer F f` is a realization that `f` is locally finite, namely it is a
 choice of open sets from the basis of `F` such that they intersect only finitely many of the values
 of `f`. -/
-structure LocallyFinite.Realizer [TopologicalSpace α] (F : Ctop.Realizer α) (f : β → Set α) where
+structure LocallyFinite.Realizer [TopologicalSpace X] (F : Ctop.Realizer X) (f : β → Set X) where
   bas : ∀ a, { s // a ∈ F.F s }
-  sets : ∀ x : α, Fintype { i | (f i ∩ F.F (bas x)).Nonempty }
+  sets : ∀ x : X, Fintype { i | (f i ∩ F.F (bas x)).Nonempty }
 
-theorem LocallyFinite.Realizer.to_locallyFinite [TopologicalSpace α] {F : Ctop.Realizer α}
-    {f : β → Set α} (R : LocallyFinite.Realizer F f) : LocallyFinite f := fun a ↦
+theorem LocallyFinite.Realizer.to_locallyFinite [TopologicalSpace X] {F : Ctop.Realizer X}
+    {f : β → Set X} (R : LocallyFinite.Realizer F f) : LocallyFinite f := fun a ↦
   ⟨_, F.mem_nhds.2 ⟨(R.bas a).val, (R.bas a).property, Subset.rfl⟩,
     have := R.sets a; Set.toFinite _⟩
 
-theorem locallyFinite_iff_exists_realizer [TopologicalSpace α] (F : Ctop.Realizer α)
-    {f : β → Set α} : LocallyFinite f ↔ Nonempty (LocallyFinite.Realizer F f) :=
+theorem locallyFinite_iff_exists_realizer [TopologicalSpace X] (F : Ctop.Realizer X)
+    {f : β → Set X} : LocallyFinite f ↔ Nonempty (LocallyFinite.Realizer F f) :=
   ⟨fun h ↦
     let ⟨g, h₁⟩ := Classical.axiom_of_choice h
     let ⟨g₂, h₂⟩ :=
@@ -237,16 +237,16 @@ theorem locallyFinite_iff_exists_realizer [TopologicalSpace α] (F : Ctop.Realiz
         Finite.fintype <| by grw [(h₂ x).2]; exact (h₁ x).2⟩⟩,
     fun ⟨R⟩ ↦ R.to_locallyFinite⟩
 
-instance [TopologicalSpace α] [Finite β] (F : Ctop.Realizer α) (f : β → Set α) :
+instance [TopologicalSpace X] [Finite β] (F : Ctop.Realizer X) (f : β → Set X) :
     Nonempty (LocallyFinite.Realizer F f) :=
   (locallyFinite_iff_exists_realizer _).1 <| locallyFinite_of_finite _
 
 /-- A `Compact.Realizer s` is a realization that `s` is compact, namely it is a
 choice of finite open covers for each set family covering `s`. -/
-def Compact.Realizer [TopologicalSpace α] (s : Set α) :=
-  ∀ {f : Filter α} (F : f.Realizer) (x : F.σ), f ≠ ⊥ → F.F x ⊆ s → { a // a ∈ s ∧ 𝓝 a ⊓ f ≠ ⊥ }
+def Compact.Realizer [TopologicalSpace X] (s : Set X) :=
+  ∀ {f : Filter X} (F : f.Realizer) (x : F.σ), f ≠ ⊥ → F.F x ⊆ s → { a // a ∈ s ∧ 𝓝 a ⊓ f ≠ ⊥ }
 
-instance [TopologicalSpace α] : Inhabited (Compact.Realizer (∅ : Set α)) :=
+instance [TopologicalSpace X] : Inhabited (Compact.Realizer (∅ : Set X)) :=
   ⟨fun {f} F x h hF ↦ by
     suffices f = ⊥ from absurd this h
     rw [← F.eq, eq_bot_iff]

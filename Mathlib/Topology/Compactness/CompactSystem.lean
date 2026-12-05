@@ -174,8 +174,8 @@ theorem isCompactSystem_iff_nonempty_iInter_of_directed (hpi : IsPiSystem S) :
 section IsCompactIsClosed
 
 /-- The set of compact and closed sets is a compact system. -/
-theorem isCompactSystem_isCompact_isClosed (α : Type*) [TopologicalSpace α] :
-    IsCompactSystem {s : Set α | IsCompact s ∧ IsClosed s} := by
+theorem isCompactSystem_isCompact_isClosed (X : Type*) [TopologicalSpace X] :
+    IsCompactSystem {s : Set X | IsCompact s ∧ IsClosed s} := by
   refine IsCompactSystem.of_nonempty_iInter fun C hC_cc h_nonempty ↦ ?_
   rw [← iInter_dissipate]
   refine IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed (Set.dissipate C)
@@ -185,15 +185,15 @@ theorem isCompactSystem_isCompact_isClosed (α : Type*) [TopologicalSpace α] :
   · simpa using (hC_cc 0).1
 
 /-- In a `T2Space` the set of compact sets is a compact system. -/
-theorem isCompactSystem_isCompact (α : Type*) [TopologicalSpace α] [T2Space α] :
-    IsCompactSystem {s : Set α | IsCompact s} := by
-  convert! isCompactSystem_isCompact_isClosed α with s
+theorem isCompactSystem_isCompact (X : Type*) [TopologicalSpace X] [T2Space X] :
+    IsCompactSystem {s : Set X | IsCompact s} := by
+  convert! isCompactSystem_isCompact_isClosed X with s
   simpa using IsCompact.isClosed
 
 /-- The set of sets which are either compact and closed, or `univ`, is a compact system. -/
-theorem isCompactSystem_insert_univ_isCompact_isClosed (α : Type*) [TopologicalSpace α] :
-    IsCompactSystem (insert univ {s : Set α | IsCompact s ∧ IsClosed s}) :=
-  (isCompactSystem_isCompact_isClosed α).insert_univ
+theorem isCompactSystem_insert_univ_isCompact_isClosed (X : Type*) [TopologicalSpace X] :
+    IsCompactSystem (insert univ {s : Set X | IsCompact s ∧ IsClosed s}) :=
+  (isCompactSystem_isCompact_isClosed X).insert_univ
 
 end IsCompactIsClosed
 

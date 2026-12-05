@@ -22,8 +22,8 @@ open Set Topology
 
 universe u v
 
-variable {α : Type u} {β : Type v} {ι : Type*} {X : ι → Type*} [TopologicalSpace α]
-  {s t : Set α}
+variable {X : Type u} {Y : Type v} {ι : Type*} {π : ι → Type*} [TopologicalSpace X]
+  {s t : Set X}
 
 section LocallyConnectedSpace
 
@@ -31,18 +31,18 @@ section LocallyConnectedSpace
 of connected *open* sets. Note that it is equivalent to each point having a basis of connected
 (not necessarily open) sets but in a non-trivial way, so we choose this definition and prove the
 equivalence later in `locallyConnectedSpace_iff_connected_basis`. -/
-class LocallyConnectedSpace (α : Type*) [TopologicalSpace α] : Prop where
+class LocallyConnectedSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- Open connected neighborhoods form a basis of the neighborhoods filter. -/
-  open_connected_basis : ∀ x, (𝓝 x).HasBasis (fun s : Set α => IsOpen s ∧ x ∈ s ∧ IsConnected s) id
+  open_connected_basis : ∀ x, (𝓝 x).HasBasis (fun s : Set X => IsOpen s ∧ x ∈ s ∧ IsConnected s) id
 
 theorem locallyConnectedSpace_iff_hasBasis_isOpen_isConnected :
-    LocallyConnectedSpace α ↔
-      ∀ x, (𝓝 x).HasBasis (fun s : Set α => IsOpen s ∧ x ∈ s ∧ IsConnected s) id :=
+    LocallyConnectedSpace X ↔
+      ∀ x, (𝓝 x).HasBasis (fun s : Set X => IsOpen s ∧ x ∈ s ∧ IsConnected s) id :=
   ⟨@LocallyConnectedSpace.open_connected_basis _ _, LocallyConnectedSpace.mk⟩
 
 theorem locallyConnectedSpace_iff_subsets_isOpen_isConnected :
-    LocallyConnectedSpace α ↔
-      ∀ x, ∀ U ∈ 𝓝 x, ∃ V : Set α, V ⊆ U ∧ IsOpen V ∧ x ∈ V ∧ IsConnected V := by
+    LocallyConnectedSpace X ↔
+      ∀ x, ∀ U ∈ 𝓝 x, ∃ V : Set X, V ⊆ U ∧ IsOpen V ∧ x ∈ V ∧ IsConnected V := by
   simp_rw [locallyConnectedSpace_iff_hasBasis_isOpen_isConnected]
   refine forall_congr' fun _ => ?_
   constructor
@@ -54,37 +54,37 @@ theorem locallyConnectedSpace_iff_subsets_isOpen_isConnected :
       ⟨V, hV, hVU⟩, fun ⟨V, ⟨hV, hxV, _⟩, hVU⟩ => mem_nhds_iff.mpr ⟨V, hVU, hV, hxV⟩⟩⟩
 
 /-- A space with discrete topology is a locally connected space. -/
-instance (priority := 100) DiscreteTopology.toLocallyConnectedSpace (α) [TopologicalSpace α]
-    [DiscreteTopology α] : LocallyConnectedSpace α :=
+instance (priority := 100) DiscreteTopology.toLocallyConnectedSpace (X) [TopologicalSpace X]
+    [DiscreteTopology X] : LocallyConnectedSpace X :=
   locallyConnectedSpace_iff_subsets_isOpen_isConnected.2 fun x _U hU =>
     ⟨{x}, singleton_subset_iff.2 <| mem_of_mem_nhds hU, isOpen_discrete _, rfl,
       isConnected_singleton⟩
 
-theorem connectedComponentIn_mem_nhds [LocallyConnectedSpace α] {F : Set α} {x : α} (h : F ∈ 𝓝 x) :
+theorem connectedComponentIn_mem_nhds [LocallyConnectedSpace X] {F : Set X} {x : X} (h : F ∈ 𝓝 x) :
     connectedComponentIn F x ∈ 𝓝 x := by
   rw [(LocallyConnectedSpace.open_connected_basis x).mem_iff] at h
   rcases h with ⟨s, ⟨h1s, hxs, h2s⟩, hsF⟩
   exact mem_nhds_iff.mpr ⟨s, h2s.isPreconnected.subset_connectedComponentIn hxs hsF, h1s, hxs⟩
 
-protected theorem IsOpen.connectedComponentIn [LocallyConnectedSpace α] {F : Set α} {x : α}
+protected theorem IsOpen.connectedComponentIn [LocallyConnectedSpace X] {F : Set X} {x : X}
     (hF : IsOpen F) : IsOpen (connectedComponentIn F x) := by
   rw [isOpen_iff_mem_nhds]
   intro y hy
   rw [connectedComponentIn_eq hy]
   exact connectedComponentIn_mem_nhds (hF.mem_nhds <| connectedComponentIn_subset F x hy)
 
-theorem isOpen_connectedComponent [LocallyConnectedSpace α] {x : α} :
+theorem isOpen_connectedComponent [LocallyConnectedSpace X] {x : X} :
     IsOpen (connectedComponent x) := by
   rw [← connectedComponentIn_univ]
   exact isOpen_univ.connectedComponentIn
 
-theorem isClopen_connectedComponent [LocallyConnectedSpace α] {x : α} :
+theorem isClopen_connectedComponent [LocallyConnectedSpace X] {x : X} :
     IsClopen (connectedComponent x) :=
   ⟨isClosed_connectedComponent, isOpen_connectedComponent⟩
 
 theorem locallyConnectedSpace_iff_connectedComponentIn_open :
-    LocallyConnectedSpace α ↔
-      ∀ F : Set α, IsOpen F → ∀ x ∈ F, IsOpen (connectedComponentIn F x) := by
+    LocallyConnectedSpace X ↔
+      ∀ F : Set X, IsOpen F → ∀ x ∈ F, IsOpen (connectedComponentIn F x) := by
   constructor
   · intro h
     exact fun F hF x _ => hF.connectedComponentIn
@@ -97,7 +97,7 @@ theorem locallyConnectedSpace_iff_connectedComponentIn_open :
       exact mem_interior_iff_mem_nhds.mpr hU
 
 theorem locallyConnectedSpace_iff_connected_subsets :
-    LocallyConnectedSpace α ↔ ∀ (x : α), ∀ U ∈ 𝓝 x, ∃ V ∈ 𝓝 x, IsPreconnected V ∧ V ⊆ U := by
+    LocallyConnectedSpace X ↔ ∀ (x : X), ∀ U ∈ 𝓝 x, ∃ V ∈ 𝓝 x, IsPreconnected V ∧ V ⊆ U := by
   constructor
   · rw [locallyConnectedSpace_iff_subsets_isOpen_isConnected]
     intro h x U hxU
@@ -110,35 +110,35 @@ theorem locallyConnectedSpace_iff_connected_subsets :
     exact Filter.mem_of_superset hVy (hV.subset_connectedComponentIn (mem_of_mem_nhds hVy) hVU)
 
 theorem locallyConnectedSpace_iff_connected_basis :
-    LocallyConnectedSpace α ↔
-      ∀ x, (𝓝 x).HasBasis (fun s : Set α => s ∈ 𝓝 x ∧ IsPreconnected s) id := by
+    LocallyConnectedSpace X ↔
+      ∀ x, (𝓝 x).HasBasis (fun s : Set X => s ∈ 𝓝 x ∧ IsPreconnected s) id := by
   rw [locallyConnectedSpace_iff_connected_subsets]
   exact forall_congr' fun x => Filter.hasBasis_self.symm
 
-theorem locallyConnectedSpace_of_connected_bases {ι : Type*} (b : α → ι → Set α) (p : α → ι → Prop)
+theorem locallyConnectedSpace_of_connected_bases {ι : Type*} (b : X → ι → Set X) (p : X → ι → Prop)
     (hbasis : ∀ x, (𝓝 x).HasBasis (p x) (b x))
-    (hconnected : ∀ x i, p x i → IsPreconnected (b x i)) : LocallyConnectedSpace α := by
+    (hconnected : ∀ x i, p x i → IsPreconnected (b x i)) : LocallyConnectedSpace X := by
   rw [locallyConnectedSpace_iff_connected_basis]
   exact fun x =>
     (hbasis x).to_hasBasis
       (fun i hi => ⟨b x i, ⟨(hbasis x).mem_of_mem hi, hconnected x i hi⟩, subset_rfl⟩) fun s hs =>
       ⟨(hbasis x).index s hs.1, ⟨(hbasis x).property_index hs.1, (hbasis x).set_index_subset hs.1⟩⟩
 
-theorem TopologicalSpace.IsTopologicalBasis.isOpen_isPreconnected [LocallyConnectedSpace α] :
-    TopologicalSpace.IsTopologicalBasis {s : Set α | IsOpen s ∧ IsPreconnected s} :=
+theorem TopologicalSpace.IsTopologicalBasis.isOpen_isPreconnected [LocallyConnectedSpace X] :
+    TopologicalSpace.IsTopologicalBasis {s : Set X | IsOpen s ∧ IsPreconnected s} :=
   .of_hasBasis_nhds fun x =>
     (LocallyConnectedSpace.open_connected_basis x).congr
       (by grind [IsConnected, Set.Nonempty])
       (fun _ _ => rfl)
 
 theorem locallyConnectedSpace_iff_isTopologicalBasis_isOpen_isPreconnected :
-    LocallyConnectedSpace α ↔
-      TopologicalSpace.IsTopologicalBasis {s : Set α | IsOpen s ∧ IsPreconnected s} where
+    LocallyConnectedSpace X ↔
+      TopologicalSpace.IsTopologicalBasis {s : Set X | IsOpen s ∧ IsPreconnected s} where
   mp _ := .isOpen_isPreconnected
   mpr h := ⟨fun _ => h.nhds_hasBasis.congr (by grind [IsConnected, Set.Nonempty]) (fun _ _ => rfl)⟩
 
-lemma Topology.IsOpenEmbedding.locallyConnectedSpace [LocallyConnectedSpace α] [TopologicalSpace β]
-    {f : β → α} (h : IsOpenEmbedding f) : LocallyConnectedSpace β := by
+lemma Topology.IsOpenEmbedding.locallyConnectedSpace [LocallyConnectedSpace X] [TopologicalSpace Y]
+    {f : Y → X} (h : IsOpenEmbedding f) : LocallyConnectedSpace Y := by
   refine locallyConnectedSpace_of_connected_bases (fun _ s ↦ f ⁻¹' s)
     (fun x s ↦ (IsOpen s ∧ f x ∈ s ∧ IsConnected s) ∧ s ⊆ range f) (fun x ↦ ?_)
     (fun x s hxs ↦ hxs.1.2.2.isPreconnected.preimage_of_isOpenMap h.injective h.isOpenMap hxs.2)
@@ -146,31 +146,31 @@ lemma Topology.IsOpenEmbedding.locallyConnectedSpace [LocallyConnectedSpace α] 
   exact LocallyConnectedSpace.open_connected_basis (f x) |>.restrict_subset
     (h.isOpen_range.mem_nhds <| mem_range_self _) |>.comap _
 
-theorem IsOpen.locallyConnectedSpace [LocallyConnectedSpace α] {U : Set α} (hU : IsOpen U) :
+theorem IsOpen.locallyConnectedSpace [LocallyConnectedSpace X] {U : Set X} (hU : IsOpen U) :
     LocallyConnectedSpace U :=
   hU.isOpenEmbedding_subtypeVal.locallyConnectedSpace
 
 /-- Any topology coinduced by a locally connected topology is locally connected. -/
-theorem Topology.IsCoinducing.locallyConnectedSpace [LocallyConnectedSpace α]
-    [TopologicalSpace β] {f : α → β} (hf : IsCoinducing f) : LocallyConnectedSpace β := by
+theorem Topology.IsCoinducing.locallyConnectedSpace [LocallyConnectedSpace X]
+    [TopologicalSpace Y] {f : X → Y} (hf : IsCoinducing f) : LocallyConnectedSpace Y := by
   refine locallyConnectedSpace_iff_connectedComponentIn_open.2 fun F hF y _ ↦ ?_
   rw [← hf.isOpen_preimage, hf.continuous.continuousOn.preimage_connectedComponentIn]
   exact isOpen_biUnion fun x _ ↦ (hF.preimage hf.continuous).connectedComponentIn
 
 /-- If a space is locally connected, the topology of its connected components is discrete. -/
-instance [LocallyConnectedSpace α] : DiscreteTopology <| ConnectedComponents α := by
+instance [LocallyConnectedSpace X] : DiscreteTopology <| ConnectedComponents X := by
   refine discreteTopology_iff_isOpen_singleton.mpr fun c ↦ ?_
   obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe c
   simp [← ConnectedComponents.isQuotientMap_coe.isOpen_preimage,
     connectedComponents_preimage_singleton, isOpen_connectedComponent]
 
 /-- A locally connected compact space has finitely many connected components. -/
-instance [LocallyConnectedSpace α] [CompactSpace α] : Finite <| ConnectedComponents α :=
+instance [LocallyConnectedSpace X] [CompactSpace X] : Finite <| ConnectedComponents X :=
   finite_of_compact_of_discrete
 
 /-- The product of two locally connected spaces is locally connected. -/
-instance Prod.locallyConnectedSpace [TopologicalSpace β] [LocallyConnectedSpace α]
-    [LocallyConnectedSpace β] : LocallyConnectedSpace (α × β) := by
+instance Prod.locallyConnectedSpace [TopologicalSpace Y] [LocallyConnectedSpace X]
+    [LocallyConnectedSpace Y] : LocallyConnectedSpace (X × Y) := by
   rw [locallyConnectedSpace_iff_connected_subsets]
   rintro ⟨x, y⟩ U hU
   obtain ⟨u, hu, v, hv, huv⟩ := mem_nhds_prod_iff.mp hU
@@ -179,15 +179,15 @@ instance Prod.locallyConnectedSpace [TopologicalSpace β] [LocallyConnectedSpace
     isPreconnected_connectedComponentIn.prod isPreconnected_connectedComponentIn,
     (prod_mono (connectedComponentIn_subset _ _) (connectedComponentIn_subset _ _)).trans huv⟩
 
-/-- If each `X i` is locally connected and all but finitely many are preconnected, then
-`∀ i, X i` is locally connected. -/
-theorem Pi.locallyConnectedSpace_of_finite_not_preconnectedSpace [∀ i, TopologicalSpace (X i)]
-    [∀ i, LocallyConnectedSpace (X i)] (hfinite : {i | ¬PreconnectedSpace (X i)}.Finite) :
-    LocallyConnectedSpace (∀ i, X i) := by
+/-- If each `π i` is locally connected and all but finitely many are preconnected, then
+`∀ i, π i` is locally connected. -/
+theorem Pi.locallyConnectedSpace_of_finite_not_preconnectedSpace [∀ i, TopologicalSpace (π i)]
+    [∀ i, LocallyConnectedSpace (π i)] (hfinite : {i | ¬PreconnectedSpace (π i)}.Finite) :
+    LocallyConnectedSpace (∀ i, π i) := by
   refine locallyConnectedSpace_iff_connected_subsets.2 fun x U hU ↦ ?_
   rw [nhds_pi, Filter.mem_pi] at hU
   obtain ⟨J, hJ, t, ht, htU⟩ := hU
-  let K := J ∪ {i | ¬PreconnectedSpace (X i)}
+  let K := J ∪ {i | ¬PreconnectedSpace (π i)}
   refine ⟨K.pi fun i ↦ connectedComponentIn (t i) (x i),
     set_pi_mem_nhds (hJ.union hfinite) fun i _ ↦ connectedComponentIn_mem_nhds (ht i), ?_,
     fun f hf ↦ htU fun i hiJ ↦ connectedComponentIn_subset _ _ (hf i (mem_union_left _ hiJ))⟩
@@ -198,36 +198,36 @@ theorem Pi.locallyConnectedSpace_of_finite_not_preconnectedSpace [∀ i, Topolog
   · rw [piecewise_eq_of_mem _ _ _ hi]
     exact isPreconnected_connectedComponentIn
   · rw [piecewise_eq_of_notMem _ _ _ hi]
-    have : PreconnectedSpace (X i) := not_not.mp (not_or.1 hi).2
+    have : PreconnectedSpace (π i) := not_not.mp (not_or.1 hi).2
     exact isPreconnected_univ
 
 /-- A finite product of locally connected spaces is locally connected. -/
-instance Pi.locallyConnectedSpace_of_finite [Finite ι] [∀ i, TopologicalSpace (X i)]
-    [∀ i, LocallyConnectedSpace (X i)] : LocallyConnectedSpace (∀ i, X i) :=
+instance Pi.locallyConnectedSpace_of_finite [Finite ι] [∀ i, TopologicalSpace (π i)]
+    [∀ i, LocallyConnectedSpace (π i)] : LocallyConnectedSpace (∀ i, π i) :=
   locallyConnectedSpace_of_finite_not_preconnectedSpace (toFinite _)
 
 /-- A product of preconnected, locally connected spaces is locally connected. Note that an
 arbitrary product of locally connected spaces need not be locally connected, so the
 preconnectedness assumption cannot be dropped entirely (though it can be dropped for finitely
 many factors, see `Pi.locallyConnectedSpace_of_finite_not_preconnectedSpace`). -/
-instance Pi.locallyConnectedSpace [∀ i, TopologicalSpace (X i)]
-    [∀ i, LocallyConnectedSpace (X i)] [∀ i, PreconnectedSpace (X i)] :
-    LocallyConnectedSpace (∀ i, X i) :=
+instance Pi.locallyConnectedSpace [∀ i, TopologicalSpace (π i)]
+    [∀ i, LocallyConnectedSpace (π i)] [∀ i, PreconnectedSpace (π i)] :
+    LocallyConnectedSpace (∀ i, π i) :=
   locallyConnectedSpace_of_finite_not_preconnectedSpace
     (finite_empty.subset fun _ hi ↦ hi inferInstance)
 
 /-- A product of spaces is locally connected iff it is empty, or every factor is locally
 connected and all but finitely many factors are preconnected. -/
-theorem Pi.locallyConnectedSpace_iff [∀ i, TopologicalSpace (X i)] :
-    LocallyConnectedSpace (∀ i, X i) ↔
-      IsEmpty (∀ i, X i) ∨
-        (∀ i, LocallyConnectedSpace (X i)) ∧ {i | ¬PreconnectedSpace (X i)}.Finite := by
+theorem Pi.locallyConnectedSpace_iff [∀ i, TopologicalSpace (π i)] :
+    LocallyConnectedSpace (∀ i, π i) ↔
+      IsEmpty (∀ i, π i) ∨
+        (∀ i, LocallyConnectedSpace (π i)) ∧ {i | ¬PreconnectedSpace (π i)}.Finite := by
   refine ⟨fun h ↦ ?_, ?_⟩
-  · rcases isEmpty_or_nonempty (∀ i, X i) with he | hne
+  · rcases isEmpty_or_nonempty (∀ i, π i) with he | hne
     · exact .inl he
     obtain ⟨x⟩ := hne
     classical
-    have : ∀ i, Nonempty (X i) := Classical.nonempty_pi.mp ⟨x⟩
+    have : ∀ i, Nonempty (π i) := Classical.nonempty_pi.mp ⟨x⟩
     refine .inr ⟨fun i ↦ ((isOpenMap_eval i).isQuotientMap (continuous_apply i)
       (Function.surjective_eval i)).locallyConnectedSpace, ?_⟩
     have hVn : connectedComponent x ∈ 𝓝 x :=
