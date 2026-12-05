@@ -222,12 +222,12 @@ lemma mul_apply [Π i, Mul (R i)] [∀ i, MulMemClass (S i) (R i)]
   rfl
 
 @[to_additive]
-instance {G : Type*} [Π i, SMul G (R i)] [∀ i, SMulMemClass (S i) G (R i)] :
+instance {G : Type*} [Π i, SMul G (R i)] [∀ i, SMulMemClass (S i) G] :
     SMul G (Πʳ i, [R i, B i]_[𝓕]) where
   smul g x := ⟨fun i ↦ g • (x i), x.property.mono fun _ ↦ SMulMemClass.smul_mem g⟩
 
 @[to_additive (attr := simp)]
-lemma smul_apply {G : Type*} [Π i, SMul G (R i)] [∀ i, SMulMemClass (S i) G (R i)] (g : G)
+lemma smul_apply {G : Type*} [Π i, SMul G (R i)] [∀ i, SMulMemClass (S i) G] (g : G)
     (x : Πʳ i, [R i, B i]_[𝓕]) (i : ι) : (g • x) i = g • x i :=
   rfl
 
@@ -312,7 +312,7 @@ def coeMonoidHom [∀ i, Monoid (R i)] [∀ i, SubmonoidClass (S i) (R i)] :
   map_mul' _ _ := rfl
 
 instance {R₀ : Type*} [Semiring R₀] [Π i, AddCommMonoid (R i)] [Π i, Module R₀ (R i)]
-    [∀ i, AddSubmonoidClass (S i) (R i)] [∀ i, SMulMemClass (S i) R₀ (R i)] :
+    [∀ i, AddSubmonoidClass (S i) (R i)] [∀ i, SMulMemClass (S i) R₀] :
   Module R₀ (Πʳ i, [R i, B i]_[𝓕]) :=
   DFunLike.coe_injective.module R₀ (M := Π i, R i) coeAddMonoidHom (fun _ _ ↦ rfl)
 

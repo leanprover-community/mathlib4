@@ -58,7 +58,7 @@ instance instStarRing {S R : Type*} [NonUnitalNonAssocSemiring R] [StarRing R] [
 /-- In a star `R`-module (i.e., `star (r • m) = (star r) • m`) any star-closed subset which is also
 closed under the scalar action by `R` is itself a star `R`-module. -/
 instance instStarModule {S : Type*} (R : Type*) {M : Type*} [Star R] [Star M] [SMul R M]
-    [StarModule R M] [SetLike S M] [SMulMemClass S R M] [StarMemClass S M] (s : S) :
+    [StarModule R M] [SetLike S M] [SMulMemClass S R] [StarMemClass S M] (s : S) :
     StarModule R s where
   star_smul _ _ := Subtype.ext <| star_smul _ _
 
@@ -74,7 +74,7 @@ namespace NonUnitalStarSubalgebraClass
 variable [CommSemiring R] [NonUnitalNonAssocSemiring A]
 variable [Star A] [Module R A]
 variable {S : Type w''} [SetLike S A] [NonUnitalSubsemiringClass S A]
-variable [hSR : SMulMemClass S R A] [StarMemClass S A] (s : S)
+variable [hSR : SMulMemClass S R] [StarMemClass S A] (s : S)
 
 /-- Embedding of a non-unital star subalgebra into the non-unital star algebra. -/
 def subtype (s : S) : s →⋆ₙₐ[R] A :=
@@ -124,7 +124,7 @@ instance : PartialOrder (NonUnitalStarSubalgebra R A) := .ofSetLike (NonUnitalSt
 `NonUnitalSubsemiringClass`, `SMulMemClass` and `StarMemClass`. -/
 @[simps]
 def ofClass {S R A : Type*} [CommSemiring R] [NonUnitalNonAssocSemiring A] [Module R A] [Star A]
-    [SetLike S A] [NonUnitalSubsemiringClass S A] [SMulMemClass S R A] [StarMemClass S A]
+    [SetLike S A] [NonUnitalSubsemiringClass S A] [SMulMemClass S R] [StarMemClass S A]
     (s : S) : NonUnitalStarSubalgebra R A where
   carrier := s
   add_mem' := add_mem
@@ -151,7 +151,7 @@ instance instNonUnitalSubsemiringClass :
   mul_mem {s} := s.mul_mem'
   zero_mem {s} := s.zero_mem'
 
-instance instSMulMemClass : SMulMemClass (NonUnitalStarSubalgebra R A) R A where
+instance instSMulMemClass : SMulMemClass (NonUnitalStarSubalgebra R A) R where
   smul_mem {s} := s.smul_mem'
 
 instance instStarMemClass : StarMemClass (NonUnitalStarSubalgebra R A) A where

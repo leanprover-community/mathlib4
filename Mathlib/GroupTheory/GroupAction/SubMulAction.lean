@@ -39,23 +39,23 @@ universe u u' u'' v
 
 variable {S : Type u'} {T : Type u''} {R : Type u} {M : Type v}
 
-/-- `SMulMemClass S R M` says `S` is a type of subsets `s ≤ M` that are closed under the
+/-- `SMulMemClass S R` says `S` is a type of subsets `s ≤ M` that are closed under the
 scalar action of `R` on `M`.
 
 Note that only `R` is marked as an `outParam` here, since `M` is supplied by the `SetLike`
 class instead.
 -/
-class SMulMemClass (S : Type*) (R : outParam Type*) (M : Type*) [SMul R M] [SetLike S M] :
+class SMulMemClass (S : Type*) (R : outParam Type*) {M : Type*} [SMul R M] [SetLike S M] :
     Prop where
   /-- Multiplication by a scalar on an element of the set remains in the set. -/
   smul_mem : ∀ {s : S} (r : R) {m : M}, m ∈ s → r • m ∈ s
 
-/-- `VAddMemClass S R M` says `S` is a type of subsets `s ≤ M` that are closed under the
+/-- `VAddMemClass S R` says `S` is a type of subsets `s ≤ M` that are closed under the
 additive action of `R` on `M`.
 
 Note that only `R` is marked as an `outParam` here, since `M` is supplied by the `SetLike`
 class instead. -/
-class VAddMemClass (S : Type*) (R : outParam Type*) (M : Type*) [VAdd R M] [SetLike S M] :
+class VAddMemClass (S : Type*) (R : outParam Type*) {M : Type*} [VAdd R M] [SetLike S M] :
     Prop where
   /-- Addition by a scalar with an element of the set remains in the set. -/
   vadd_mem : ∀ {s : S} (r : R) {m : M}, m ∈ s → r +ᵥ m ∈ s
@@ -65,14 +65,14 @@ attribute [to_additive] SMulMemClass
 attribute [aesop 90% (rule_sets := [SetLike]), membership .]
   SMulMemClass.smul_mem VAddMemClass.vadd_mem
 
-/-- Not registered as an instance because `R` is an `outParam` in `SMulMemClass S R M`. -/
+/-- Not registered as an instance because `R` is an `outParam` in `SMulMemClass S R`. -/
 lemma AddSubmonoidClass.nsmulMemClass {S M : Type*} [AddMonoid M] [SetLike S M]
-    [AddSubmonoidClass S M] : SMulMemClass S ℕ M where
+    [AddSubmonoidClass S M] : SMulMemClass S ℕ where
   smul_mem n _x hx := nsmul_mem hx n
 
-/-- Not registered as an instance because `R` is an `outParam` in `SMulMemClass S R M`. -/
+/-- Not registered as an instance because `R` is an `outParam` in `SMulMemClass S R`. -/
 lemma AddSubgroupClass.zsmulMemClass {S M : Type*} [SubNegMonoid M] [SetLike S M]
-    [AddSubgroupClass S M] : SMulMemClass S ℤ M where
+    [AddSubgroupClass S M] : SMulMemClass S ℤ where
   smul_mem n _x hx := zsmul_mem hx n
 
 namespace SetLike
@@ -81,7 +81,7 @@ open SMulMemClass
 
 section SMul
 
-variable [SMul R M] [SetLike S M] [hS : SMulMemClass S R M] (s : S)
+variable [SMul R M] [SetLike S M] [hS : SMulMemClass S R] (s : S)
 
 -- lower priority so other instances are found first
 /-- A subset closed under the scalar action inherits that action. -/
@@ -89,7 +89,7 @@ variable [SMul R M] [SetLike S M] [hS : SMulMemClass S R M] (s : S)
 instance (priority := 50) smul : SMul R s :=
   ⟨fun r x => ⟨r • x.val, smul_mem r x.property⟩⟩
 
-@[to_additive] instance (priority := 50) [SMul T M] [SMulMemClass S T M] [SMulCommClass T R M] :
+@[to_additive] instance (priority := 50) [SMul T M] [SMulMemClass S T] [SMulCommClass T R M] :
     SMulCommClass T R s where
   smul_comm _ _ _ := Subtype.ext (smul_comm ..)
 
@@ -102,8 +102,8 @@ instance (priority := 50) smul : SMul R s :=
 /-- This can't be an instance because Lean wouldn't know how to find `N`, but we can still use
 this to manually derive `SMulMemClass` on specific types. -/
 @[to_additive] theorem _root_.SMulMemClass.ofIsScalarTower (S M N α : Type*) [SetLike S α]
-    [SMul M N] [SMul M α] [Monoid N] [MulAction N α] [SMulMemClass S N α] [IsScalarTower M N α] :
-    SMulMemClass S M α :=
+    [SMul M N] [SMul M α] [Monoid N] [MulAction N α] [SMulMemClass S N] [IsScalarTower M N α] :
+    SMulMemClass S M :=
   { smul_mem := fun m a ha => smul_one_smul N m a ▸ SMulMemClass.smul_mem _ ha }
 
 instance instIsScalarTower [Mul M] [MulMemClass S M] [IsScalarTower R M M]
@@ -128,19 +128,19 @@ theorem smul_def (r : R) (x : s) : r • x = ⟨r • x, smul_mem r x.property�
 
 @[simp]
 theorem forall_smul_mem_iff {R M S : Type*} [Monoid R] [MulAction R M] [SetLike S M]
-    [SMulMemClass S R M] {N : S} {x : M} : (∀ a : R, a • x ∈ N) ↔ x ∈ N :=
+    [SMulMemClass S R] {N : S} {x : M} : (∀ a : R, a • x ∈ N) ↔ x ∈ N :=
   ⟨fun h => by simpa using h 1, fun h a => SMulMemClass.smul_mem a h⟩
 
 open scoped Pointwise in
 @[to_additive]
-theorem smul_subset_self {S R M : Type*} [SetLike S M] [SMul R M] [SMulMemClass S R M]
+theorem smul_subset_self {S R M : Type*} [SetLike S M] [SMul R M] [SMulMemClass S R]
     (r : R) (s : S) : (r • s : Set M) ⊆ s := by
   rintro _ ⟨x, hx, rfl⟩
   simpa using SMulMemClass.smul_mem (r : R) hx
 
 open scoped Pointwise in
 @[to_additive (attr := simp)]
-theorem units_smul {S R M : Type*} [SetLike S M] [Monoid R] [MulAction R M] [SMulMemClass S R M]
+theorem units_smul {S R M : Type*} [SetLike S M] [Monoid R] [MulAction R M] [SMulMemClass S R]
     (s : S) (r : Rˣ) : r • s = (s : Set M) := by
   apply subset_antisymm (smul_subset_self _ s)
   rintro x hx
@@ -151,7 +151,7 @@ end SMul
 section OfTower
 
 variable {N α : Type*} [SetLike S α] [SMul M N] [SMul M α] [Monoid N]
-    [MulAction N α] [SMulMemClass S N α] [IsScalarTower M N α] (s : S)
+    [MulAction N α] [SMulMemClass S N] [IsScalarTower M N α] (s : S)
 
 -- lower priority so other instances are found first
 /-- A subset closed under the scalar action inherits that action. -/
@@ -212,7 +212,7 @@ instance : SetLike (SubMulAction R M) M :=
 @[to_additive] instance : PartialOrder (SubMulAction R M) := .ofSetLike (SubMulAction R M)
 
 @[to_additive]
-instance : SMulMemClass (SubMulAction R M) R M where smul_mem := smul_mem' _
+instance : SMulMemClass (SubMulAction R M) R where smul_mem := smul_mem' _
 
 @[to_additive (attr := simp)]
 theorem mem_carrier {p : SubMulAction R M} {x : M} : x ∈ p.carrier ↔ x ∈ (p : Set M) :=
@@ -329,7 +329,7 @@ end SMul
 namespace SMulMemClass
 
 variable [Monoid R] [MulAction R M] {A : Type*} [SetLike A M]
-variable [hA : SMulMemClass A R M] (S' : A)
+variable [hA : SMulMemClass A R] (S' : A)
 
 -- Prefer subclasses of `MulAction` over `SMulMemClass`.
 /-- A `SubMulAction` of a `MulAction` is a `MulAction`. -/
