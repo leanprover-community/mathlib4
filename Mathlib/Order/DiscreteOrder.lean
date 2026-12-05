@@ -29,7 +29,7 @@ instance orderBot : Bot (PartialOrder α) where
 @[simp] theorem bot_le_iff_eq {x y : α} : (⊥ : PartialOrder α).le x y ↔ x = y :=
   Iff.rfl
 
-instance orderBot.IsDiscreteOrder : @IsDiscreteOrder α ⊥ :=
+instance isDiscreteOrder_bot : @IsDiscreteOrder α ⊥ :=
   @IsDiscreteOrder.mk α (⊥ : PartialOrder α)
     (by intro a b hab; exact hab)
 
