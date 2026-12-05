@@ -60,8 +60,11 @@ syntax " ∈ " : chainRelOp
 
 /-- `a < b ≤ c`, and longer mixes of chainable relations, expands to a conjunction.
 This parser requires at least two relations. -/
-syntax:50 (name := chainRel) (priority := high + 1)
-  term:51 chainRelOp term:51 (chainRelOp term:51)+ : term
+-- `atomic` fails without consuming tokens when there is no second relation, so that error does not
+-- outrun a successful one-relation parse. Low priority yields to notations of the same span,
+-- such as `a < m > b`.
+syntax:50 (name := chainRel) (priority := low)
+  term:51 atomic(chainRelOp term:51 (chainRelOp term:51)+) : term
 
 namespace Mathlib.Util.ChainRel
 

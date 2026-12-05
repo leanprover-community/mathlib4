@@ -26,6 +26,27 @@ import Mathlib.Util.ChainRel
 
 example : 1 < 2 = 2 ≤ 3 > 0 := by decide
 
+-- A following token must not be pulled into a failed chain.
+example : 1 < 2 := by decide
+
+/-- A binary function, so `a < m > b` can denote `m a b`. -/
+def ChainRelTest.constLeft (a _b : Nat) : Nat := a
+
+-- `a < m > b` is its own notation, not the chain `a < m ∧ m > b`.
+local notation a " <" m:51 "> " b => m a b
+
+/-- info: ChainRelTest.constLeft 1 2 : Nat -/
+#guard_msgs in
+#check (1 <ChainRelTest.constLeft> 2)
+
+-- `=Q` is a longer token than `=`.
+local syntax:50 term:51 " =Q " term:51 : term
+local macro_rules | `($a =Q $b) => `($a = $b)
+
+/-- info: 1 = 2 : Prop -/
+#guard_msgs in
+#check (1 =Q 2)
+
 example : ∀ n : Nat, n < n + 1 ≤ n + 2 := by
   intro n
   omega
