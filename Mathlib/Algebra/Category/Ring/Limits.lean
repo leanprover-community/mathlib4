@@ -198,7 +198,10 @@ variable [Small.{u} (Functor.sections (F ⋙ forget CommSemiRingCat))]
 
 instance limitCommSemiring :
     CommSemiring (Types.Small.limitCone.{v, u} (F ⋙ forget CommSemiRingCat.{u})).pt :=
-  inferInstanceAs <| CommSemiring (Shrink (F ⋙ forget CommSemiRingCat.{u}).sections)
+  have : Small.{u} ((F ⋙ forget₂ CommSemiRingCat SemiRingCat.{u}) ⋙ forget SemiRingCat).sections :=
+    inferInstanceAs <| Small.{u} (F ⋙ forget CommSemiRingCat.{u}).sections
+  { SemiRingCat.limitSemiring.{v, u} (F ⋙ forget₂ CommSemiRingCat.{u} SemiRingCat.{u}) with
+    mul_comm := (equivShrink (F ⋙ forget CommSemiRingCat.{u}).sections).symm.commSemiring.mul_comm }
 
 /-- We show that the forgetful functor `CommSemiRingCat ⥤ SemiRingCat` creates limits.
 
@@ -424,7 +427,10 @@ variable [Small.{u} (Functor.sections (F ⋙ forget CommRingCat))]
 
 instance limitCommRing :
     CommRing.{u} (Types.Small.limitCone.{v, u} (F ⋙ forget CommRingCat.{u})).pt :=
-  inferInstanceAs <| CommRing (Shrink (F ⋙ forget CommRingCat.{u}).sections)
+  have : Small.{u} ((F ⋙ forget₂ CommRingCat RingCat.{u}) ⋙ forget RingCat).sections :=
+    inferInstanceAs <| Small.{u} (F ⋙ forget CommRingCat.{u}).sections
+  { RingCat.limitRing.{v, u} (F ⋙ forget₂ CommRingCat.{u} RingCat.{u}) with
+    mul_comm := (equivShrink (F ⋙ forget CommRingCat.{u}).sections).symm.commRing.mul_comm }
 
 /-- We show that the forgetful functor `CommRingCat ⥤ RingCat` creates limits.
 
