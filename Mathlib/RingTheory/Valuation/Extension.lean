@@ -201,8 +201,9 @@ instance instAlgebra_valuationSubring : Algebra K₀ L₀ :=
 lemma coe_algebraMap_valuationSubring_eq (x : K₀) :
     (algebraMap K₀ L₀ x : L) = algebraMap K L (x : K) := rfl
 
-instance instIsScalarTower_valuationSubring : IsScalarTower K₀ K L :=
-  inferInstanceAs (IsScalarTower vK.integer K L)
+@[deprecated "use infer_instance instead" (since := "2026-11-29")]
+theorem instIsScalarTower_valuationSubring : IsScalarTower K₀ K L :=
+  inferInstance
 
 instance instIsScalarTower_valuationSubring' : IsScalarTower K₀ L₀ L :=
   instIsScalarTowerInteger
