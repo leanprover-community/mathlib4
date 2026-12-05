@@ -32,8 +32,8 @@ plus some element `k : R` times `y ^ 2`.
 theorem binom_expansion (f : R[X]) (x y : R) :
     ∃ k, f.eval (x + y) = f.eval x + f.derivative.eval x * y + k * y ^ 2 := by
   have hdvd : y ^ 2 ∣ f.eval (x + y) - (f.eval x + f.derivative.eval x * y) := by
-    rw [eval_eq_sum, eval_eq_sum, derivative_eval]
-    simp only [sum, Finset.sum_mul, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+    rw [eval_eq_sum_coeff, eval_eq_sum_coeff, derivative_eval]
+    simp only [Finsupp.sum, Finset.sum_mul, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
     refine Finset.dvd_sum fun e _ => ?_
     obtain ⟨k, hk⟩ := add_pow_expansion x y e
     exact ⟨f.coeff e * k, by rw [hk]; ring⟩
@@ -44,10 +44,9 @@ theorem binom_expansion (f : R[X]) (x y : R) :
 for some `z` in the ring.
 -/
 theorem eval_sub_factor (f : R[X]) (x y : R) : ∃ z, f.eval x - f.eval y = z * (x - y) := by
-  refine ⟨f.sum fun i r => r * ∑ j ∈ Finset.range i, x ^ j * y ^ (i - 1 - j), ?_⟩
-  delta eval; rw [eval₂_eq_sum, eval₂_eq_sum]
-  simp only [sum, ← Finset.sum_sub_distrib, Finset.sum_mul]
-  dsimp
+  refine ⟨f.coeff.sum fun i r => r * ∑ j ∈ Finset.range i, x ^ j * y ^ (i - 1 - j), ?_⟩
+  rw [eval_eq_sum_coeff, eval_eq_sum_coeff]
+  simp only [Finsupp.sum, ← Finset.sum_sub_distrib, Finset.sum_mul]
   congr with i
   rw [mul_assoc, geom_sum₂_mul x y _, mul_sub]
 
