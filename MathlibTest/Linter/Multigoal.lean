@@ -132,6 +132,12 @@ example (p : Bool) (f : False) {h : 0 = 0} : 0 = 0 ∧ 0 = 1 := by
   assumption'
   all_goals cases f
 
+-- `any_goals`/`all_goals` can act on multiple goals
+example : 1 = 1 ∧ 2 = 2 ∧ True ∧ True := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  any_goals rfl
+  all_goals trivial
+
 -- `·` is ignored.
 example : True ∧ True := by
   constructor
@@ -252,19 +258,6 @@ example (hx : x = 0 ∨ x = 1) : x ≤ 1 := by
       trivial
       trivial
     cases #0bbf
-
--- excluded tactics
-
-example (hx : x = 0 ∨ x = 1) : x ≤ 1 := by
-  grind =>
-    fail_if_success cases #1234
-    finish
-
-example (hx : x = 0 ∨ x = 1) (hy : y = 0 ∨ y = 1) : x ≤ 1 := by
-  grind =>
-    first (cases #4a1c) (cases #0bbf)
-    first (cases #4a1c) (cases #0bbf)
-    first (cases #4a1c) (cases #0bbf)
 
 example (hx : x = 0 ∨ x = 1) (hy : y = 0 ∨ y = 1) : x ≤ 1 := by
   grind =>

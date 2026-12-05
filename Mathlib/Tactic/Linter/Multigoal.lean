@@ -90,6 +90,8 @@ abbrev exclusions : Std.HashSet SyntaxNodeKind := .ofArray #[
     ``Lean.Parser.Tactic.Grind.skip,
     ``Lean.Parser.Tactic.Grind.focus,
     ``Lean.Parser.Tactic.Grind.next,
+    ``Lean.Parser.Tactic.Grind.anyGoals,
+    ``Lean.Parser.Tactic.Grind.allGoals,
     -- re-ordering goals
     `Batteries.Tactic.tacticSwap,
     ``Lean.Parser.Tactic.rotateLeft,
@@ -97,8 +99,9 @@ abbrev exclusions : Std.HashSet SyntaxNodeKind := .ofArray #[
     `Batteries.Tactic.«tacticOn_goal_=>_»,
     `Batteries.Tactic.«tacticPick_goal_»,
     -- tactics that act on multiple goals
-    ``Lean.Parser.Tactic.tacticRepeat_,
     `Mathlib.Tactic.tacticAssumption',
+    ``Lean.Parser.Tactic.anyGoals,
+    ``Lean.Parser.Tactic.allGoals,
     -- tactics that don't do anything
     ``Lean.Parser.Tactic.skip,
     `«tactic#adaptation_note_»,
@@ -108,24 +111,12 @@ abbrev exclusions : Std.HashSet SyntaxNodeKind := .ofArray #[
 /-- The `SyntaxNodeKind`s in `ignoreBranch` correspond to tactics that disable the linter from
 their first application until the corresponding proof branch is closed.
 Reasons for ignoring these tactics include
-* the tactics are *intended* to act on multiple goals, e.g. `repeat`, `any_goals`, `all_goals`, ...
-
-There is some overlap in scope between `exclusions` and `ignoreBranch`.
+* the tactics are *intended* to act on multiple goals, e.g. `repeat`
 -/
 abbrev ignoreBranch : Std.HashSet SyntaxNodeKind := .ofArray #[
-    ``Lean.Parser.Tactic.first,
     ``Lean.Parser.Tactic.tacticRepeat_,
-    ``Lean.Parser.Tactic.repeat',
     ``Lean.Parser.Tactic.tacticIterate____,
-    ``Lean.Parser.Tactic.anyGoals,
-    ``Lean.Parser.Tactic.allGoals,
-    ``Lean.Parser.Tactic.failIfSuccess,
-    ``Lean.Parser.Tactic.Grind.anyGoals,
-    ``Lean.Parser.Tactic.Grind.allGoals,
-    ``Lean.Parser.Tactic.Grind.first,
-    ``Lean.Parser.Tactic.Grind.failIfSuccess,
     ``Lean.Parser.Tactic.Grind.grindRepeat_,
-    `Mathlib.Tactic.successIfFailWithMsg
   ]
 
 /-- `getManyGoals t` returns the syntax nodes of the `InfoTree` `t` corresponding to tactic calls
