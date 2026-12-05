@@ -509,23 +509,27 @@ theorem coeff_monomial_of_ne {m n : ℕ} (c : R) (h : m ≠ n) : (monomial n c).
 theorem coeff_zero (n : ℕ) : coeff (0 : R[X]) n = 0 :=
   rfl
 
-@[aesop simp]
+@[simp]
 theorem coeff_one {n : ℕ} : coeff (1 : R[X]) n = if n = 0 then 1 else 0 := by
   simp [eq_comm, one_def, Finsupp.single_apply]
 
 @[deprecated coeff_one_zero +typeChanged (since := "2026-10-25")]
 protected theorem coeff_one_zero : coeff (1 : R[X]) 0 = 1 := by simp
 
-@[simp] lemma coeff_X_zero : coeff (X : R[X]) 0 = 0 := by simp [X]
-@[simp] lemma coeff_X_one : coeff (X : R[X]) 1 = 1 := by simp [X]
+@[deprecated "this is subsumed by the `simp` lemma `coeff_X`" (since := "2026-11-19")]
+lemma coeff_X_zero : coeff (X : R[X]) 0 = 0 := by simp [X]
+@[deprecated "this is subsumed by the `simp` lemma `coeff_X`" (since := "2026-11-19")]
+lemma coeff_X_one : coeff (X : R[X]) 1 = 1 := by simp [X]
 
 theorem coeff_monomial_succ : coeff (monomial (n + 1) a) 0 = 0 := by simp
 
-@[aesop simp]
-theorem coeff_X : coeff (X : R[X]) n = if 1 = n then 1 else 0 := by simp [X, Finsupp.single_apply]
+@[simp]
+theorem coeff_X : coeff (X : R[X]) n = if 1 = n then 1 else 0 := by
+  simp [X, Finsupp.single_apply]
+
 
 theorem coeff_X_of_ne_one {n : ℕ} (hn : n ≠ 1) : coeff (X : R[X]) n = 0 := by
-  rw [coeff_X, ite_eq_right hn.symm]
+  simp [hn.symm]
 
 @[simp, grind =]
 theorem mem_support_iff : n ∈ p.support ↔ p.coeff n ≠ 0 := by
@@ -534,14 +538,14 @@ theorem mem_support_iff : n ∈ p.support ↔ p.coeff n ≠ 0 := by
 
 theorem notMem_support_iff : n ∉ p.support ↔ p.coeff n = 0 := by simp
 
-@[aesop simp]
-theorem coeff_C : coeff (C a) n = ite (n = 0) a 0 := by
+@[simp]
+theorem coeff_C : coeff (C a) n = if n = 0 then a else 0 := by
   simp [C, monomial, Finsupp.single_apply, eq_comm]
 
 @[simp]
 theorem coeff_C_zero : coeff (C a) 0 = a := by simp [C, monomial]
 
-theorem coeff_C_of_ne_zero (h : n ≠ 0) : (C a).coeff n = 0 := by rw [coeff_C, ite_eq_right h]
+theorem coeff_C_of_ne_zero (h : n ≠ 0) : (C a).coeff n = 0 := by simp [h]
 
 @[simp]
 lemma coeff_C_succ {r : R} {n : ℕ} : coeff (C r) (n + 1) = 0 := by simp [coeff_C]
