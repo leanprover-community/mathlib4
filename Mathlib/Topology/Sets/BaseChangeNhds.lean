@@ -32,6 +32,7 @@ namespace Opens
 
 /-- For `U` an open subset included in a open subset `V`, there is
 a map sending compacts inside `U` to the ones inside `V` -/
+@[implicit_reducible]
 def baseChangeCompactsInside {U V : Opens α} (h : U ⟶ V) : U.compactsInside → V.compactsInside :=
   fun ⟨K, hK⟩ ↦ ⟨K, fun _ hx ↦ Set.mem_of_subset_of_mem (leOfHom h) (hK hx)⟩
 
@@ -46,8 +47,11 @@ lemma baseChangeCompactsInside_comp {U V W : Opens α} (h : U ⟶ V) (k : V ⟶ 
   := by rfl
 
 @[simp]
-lemma baseChangeOpenNhds_id {U : Opens α} (K : U.compactsInside) :
+lemma baseChangeCompactsInside_id {U : Opens α} (K : U.compactsInside) :
   baseChangeCompactsInside (𝟙 U) K = K := by rfl
+
+@[deprecated (since := "2026-12-04")] alias baseChangeOpenNhds_id  :=
+  baseChangeCompactsInside_id
 
 end Opens
 
@@ -55,6 +59,7 @@ namespace Compacts
 
 /-- For `K` a compact subset included in a compact subset `L`, there
 is a map sending open neighbourhoods of `L` to the ones of `K` -/
+@[implicit_reducible]
 def baseChangeOpenNhds {K L : Compacts α} (h : K ⟶ L) : L.openNhds → K.openNhds :=
   fun ⟨U, hU⟩ ↦ ⟨U, fun _ hx ↦ Set.mem_of_subset_of_mem hU (leOfHom h hx)⟩
 
