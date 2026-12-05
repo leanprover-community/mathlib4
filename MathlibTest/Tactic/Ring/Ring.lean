@@ -390,6 +390,28 @@ example : (let _u := 1; @HAdd.hAdd ℕ ℕ ℕ altAdd big big) = 2 * big := by r
 example : (fun x => @HAdd.hAdd ℕ ℕ ℕ altAdd x x) big = 2 * big := by ring!
 example (n : ℕ) : id (n + big) + (n + big) = 2 * (n + big) := by ring!
 
+private abbrev revAdd (a b : ℕ) := b + a
+private abbrev twiceArg (a : ℕ) := a + a
+private def idAlias : ℕ → ℕ := id
+private def idApp (n : ℕ) := id n
+private def firstArg (x _ : ℕ) := x
+
+example : revAdd big big = 2 * big := by ring!
+example : twiceArg big = 2 * big := by ring!
+example : big + idAlias big = 2 * big := by ring!
+example : big + idApp big = 2 * big := by ring!
+example : big + firstArg big 0 = 2 * big := by ring!
+-- Distinct arguments make the order observable for exponentiation and projection.
+private abbrev revPow (n x : ℕ) := x ^ n
+example (x : ℕ) : revPow big x * x = x ^ (big + 1) := by ring_nf!
+example : firstArg big big₂ + big = 2 * big := by ring!
+
+-- A reducible wrapper must still respect the transparency of the inner `id`.
+private abbrev viaId (n : ℕ) := id n
+example : big + viaId big = 2 * big := by
+  fail_if_success ring1
+  ring!
+
 -- The two occurrences of the same atom have different syntax.
 example {R : Type} [CommSemiring R] (x : R) :
     x ^ (big + (let k := big; k)) = x ^ (2 * big) := by ring

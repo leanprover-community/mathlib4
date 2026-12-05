@@ -1296,23 +1296,42 @@ theorem smul_congr {R α : Type*} [CommSemiring α] [SMul R α]
 /-- A precomputed `Cache` for `ℕ`. -/
 def Cache.nat : Cache sℕ := { rα := none, dsα := none, czα := some q(inferInstance) }
 
-/-- Recognize a fully applied transparent wrapper `fun ... x => x` around its last argument.
-Prove equality of the functions before applying them, so the kernel need not reduce `x`. -/
-private def unwrapId? (e : Q($α)) (red : Lean.Meta.TransparencyMode) :
+/-- An addition, multiplication or power whose two operands are wrapper parameters. -/
+private def isParamBinOp (e : Expr) (isParam : Expr → Bool) : Bool :=
+  match e with
+  | .app (.app op a) b =>
+    (op.isAppOfArity ``HAdd.hAdd 4 || op.isAppOfArity ``HMul.hMul 4 ||
+      op.isAppOfArity ``HPow.hPow 4) && isParam a && isParam b
+  | _ => false
+
+/-- Unfold a projection or a binary operation on formal parameters. Prove its equation
+before substituting the actual arguments, which may be expensive closed naturals. -/
+private def unfoldWrapper? (e : Q($α)) (red : Lean.Meta.TransparencyMode) :
     MetaM (Option ((x : Q($α)) × Q($e = $x))) := do
-  let .app f x := e.consumeMData | return none
-  -- Keep the first spelling of variable atoms. Only the aggressive mode peels open expressions.
-  if x.hasMVar || x.isFVar || (red != .default && x.hasFVar) then return none
-  let .const n _ := f.getAppFn | return none
+  let app := e.consumeMData
+  unless app.isApp do return none
+  let f := app.getAppFn
+  let .const n us := f | return none
   let info@(.defnInfo d) ← Lean.getConstInfo n | return none
-  unless d.value.getLambdaBody == .bvar 0 && d.value.getNumHeadLambdas == f.getAppNumArgs + 1 do
-    return none
+  let body := d.value.getLambdaBody
+  unless body.isBVar || body.isAppOf ``id || isParamBinOp body (·.isBVar) do return none
   unless ← withTransparency red <| canUnfold info do return none
-  have f : Q($α → $α) := f
-  have x : Q($α) := x
-  have : $e =Q $f $x := ⟨⟩
-  have : $f =Q fun x : $α => x := ⟨⟩
-  return some ⟨x, q(congrFun (show $f = (fun x : $α => x) from rfl) $x)⟩
+  let args := app.getAppArgs
+  forallBoundedTelescope (← inferType f) (some args.size) fun xs _ => do
+    unless xs.size == args.size do return none
+    let rhs := (d.value.instantiateLevelParams d.levelParams us).beta xs
+    let rhs ← if rhs.isAppOfArity ``id 2 then do
+        unless ← withTransparency red <| canUnfold (← Lean.getConstInfo ``id) do return none
+        pure rhs.appArg!
+      else pure rhs
+    if let some i := xs.idxOf? rhs then
+      let x := args[i]!
+      if x.isFVar || x.hasMVar || (red != .default && x.hasFVar) then return none
+    else
+      unless isParamBinOp rhs xs.contains do return none
+    let eqn ← mkForallFVars xs (← mkEq (Lean.mkAppN f xs) rhs)
+    let pf ← mkLambdaFVars xs (← mkEqRefl rhs)
+    return some ⟨rhs.replaceFVars xs args, Lean.mkAppN (mkExpectedPropHint pf eqn) args⟩
 
 /-- Checks whether `e` would be processed by `eval` as a ring expression,
 or otherwise if it is an atom or something simplifiable via `norm_num`.
@@ -1329,7 +1348,7 @@ Returns:
 def isAtomOrDerivable
     (c : Cache sα) (e : Q($α)) : AtomM (Option (Option (Result (ExSum bt sα) e))) := do
   let els := do
-    if (← unwrapId? e (← read).red).isSome then return none
+    if (← unfoldWrapper? e (← read).red).isSome then return none
     try
       pure <| some <| some (← rc.derive e)
     catch _ => pure (some none)
@@ -1388,14 +1407,18 @@ changes to `eval` should be kept in sync:
 partial def eval {u : Lean.Level}
     {α : Q(Type u)} {bt : Q($α) → Type} {sα : Q(CommSemiring $α)} (rc : RingCompute bt sα)
     (c : Cache sα) (e : Q($α)) : AtomM (Result (ExSum bt sα) e) := Lean.withIncRecDepth do
+  let evalWrapper? := do
+    let some ⟨x, hx⟩ ← unfoldWrapper? e (← read).red | return none
+    let ⟨y, vy, hy⟩ ← eval rc c x
+    return some (⟨y, vy, q(Eq.trans $hx $hy)⟩ : Result (ExSum bt sα) e)
   let els := do
-    if let some ⟨x, hx⟩ ← unwrapId? e (← read).red then
-      let ⟨y, vy, hy⟩ ← eval rc c x
-      return ⟨y, vy, q(Eq.trans $hx $hy)⟩
+    if let some r ← evalWrapper? then return r
     try rc.derive e
     catch _ => evalAtom rc rcℕ e
   let e' ← withReducible <| whnf e
   let .const n _ := e'.getAppFn | els
+  if e != e' && e.getAppFn != e'.getAppFn then
+    if let some r ← evalWrapper? then return r
   match n, c.rα, c.dsα with
   | ``HAdd.hAdd, _, _ | ``Add.add, _, _ => match e with
     | ~q($a + $b) =>
