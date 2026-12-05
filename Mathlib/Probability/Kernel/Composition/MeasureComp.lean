@@ -107,6 +107,14 @@ lemma compProd_eq_comp_prod (μ : Measure α) [SFinite μ] (κ : Kernel α β) [
   rw [compProd, Kernel.compProd_prodMkLeft_eq_comp]
   rfl
 
+/-- The composition-product as a `bind`. -/
+lemma compProd_eq_bind_prodMk (μ : Measure α) [SFinite μ] (κ : Kernel α β) [IsSFiniteKernel κ] :
+    μ ⊗ₘ κ = μ.bind fun a ↦ (κ a).map (Prod.mk a) := by
+  rw [compProd_eq_comp_prod]
+  congr 1
+  funext a
+  rw [Kernel.prod_apply, Kernel.id_apply, dirac_prod]
+
 lemma compProd_id_eq_copy_comp [SFinite μ] : μ ⊗ₘ Kernel.id = Kernel.copy α ∘ₘ μ := by
   rw [compProd_id, Kernel.copy, deterministic_comp_eq_map]
 
