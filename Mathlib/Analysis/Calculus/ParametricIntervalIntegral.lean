@@ -13,7 +13,8 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 # Derivatives of interval integrals depending on parameters
 
 In this file we restate theorems about derivatives of integrals depending on parameters for interval
-integrals. In the real case, we also show that parametric integrals of Cⁿ functions are Cⁿ. -/
+integrals. We also show that parametric integrals of Cⁿ functions are Cⁿ, including Lebesgue
+integrals with Cⁿ endpoints via an affine change of variables. -/
 
 universe u
 
@@ -180,3 +181,41 @@ lemma ContDiff.parametric_intervalIntegral {μ : Measure ℝ} [IsLocallyFiniteMe
     [NormedSpace ℝ H] {f : H × ℝ → E} {a b : ℝ} {n : ℕ∞}
     (hf : ContDiff ℝ n f) : ContDiff ℝ n (fun x ↦ ∫ t in a..b, f (x, t) ∂μ) :=
   contDiffOn_univ.1 <| hf.contDiffOn.parametric_intervalIntegral isOpen_univ
+
+/-- A parametric Lebesgue interval integral with Cⁿ endpoints is Cⁿ if the integrand is Cⁿ
+on the region swept out by the intervals. The endpoints need not be ordered or distinct. -/
+lemma ContDiffOn.parametric_intervalIntegral_of_contDiffOn_endpoints
+    {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup H]
+    [NormedSpace ℝ H] {f : H → ℝ → E} {u : Set H} {a b : H → ℝ} {n : ℕ∞}
+    (hf : ContDiffOn ℝ n f.uncurry {p | p.1 ∈ u ∧ p.2 ∈ [[a p.1, b p.1]]})
+    (hu : IsOpen u) (ha : ContDiffOn ℝ n a u) (hb : ContDiffOn ℝ n b u) :
+    ContDiffOn ℝ n (fun x ↦ ∫ t in a x..b x, f x t) u := by
+  let g (x : H) (t : ℝ) := f x (t * (b x - a x) + a x)
+  have hfst : MapsTo Prod.fst (u ×ˢ [[(0 : ℝ), 1]]) u := fun _ hx ↦ hx.1
+  have ha' := ha.comp contDiff_fst.contDiffOn hfst
+  have hb' := hb.comp contDiff_fst.contDiffOn hfst
+  have hg : ContDiffOn ℝ n g.uncurry (u ×ˢ [[(0 : ℝ), 1]]) := by
+    apply hf.comp (contDiff_fst.contDiffOn.prodMk ((contDiff_snd.contDiffOn.mul
+      (hb'.sub ha')).add ha'))
+    intro p hp
+    refine ⟨hp.1, ?_⟩
+    change p.2 * (b p.1 - a p.1) + a p.1 ∈ [[a p.1, b p.1]]
+    rw [← AffineMap.lineMap_apply_ring']
+    exact (convex_uIcc (𝕜 := ℝ) _ _).lineMap_mem left_mem_uIcc right_mem_uIcc
+      (uIcc_of_le (zero_le_one' ℝ) ▸ hp.2)
+  have h := (hb.sub ha).smul (hg.parametric_intervalIntegral (μ := volume) hu)
+  convert h using 1
+  ext x : 1
+  change (∫ t in a x..b x, f x t) = (b x - a x) • ∫ t in 0..1, g x t
+  simpa only [g, mul_zero, zero_add, mul_one, sub_add_cancel, mul_comm] using
+    (intervalIntegral.smul_integral_comp_mul_add (a := 0) (b := 1) (f x) (b x - a x) (a x)).symm
+
+/-- A parametric Lebesgue interval integral of a Cⁿ function with Cⁿ endpoints is Cⁿ. -/
+lemma ContDiff.parametric_intervalIntegral_of_contDiff_endpoints
+    {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup H]
+    [NormedSpace ℝ H] {f : H × ℝ → E} {a b : H → ℝ} {n : ℕ∞}
+    (hf : ContDiff ℝ n f) (ha : ContDiff ℝ n a) (hb : ContDiff ℝ n b) :
+    ContDiff ℝ n (fun x ↦ ∫ t in a x..b x, f (x, t)) := by
+  apply contDiffOn_univ.1
+  exact .parametric_intervalIntegral_of_contDiffOn_endpoints
+    (f := fun x t ↦ f (x, t)) hf.contDiffOn isOpen_univ ha.contDiffOn hb.contDiffOn
