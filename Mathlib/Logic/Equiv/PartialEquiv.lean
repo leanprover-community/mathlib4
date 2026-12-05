@@ -64,7 +64,6 @@ Each of these implementations has pros and cons.
 
 If a lemma deals with the intersection of a set with either source or target of a `PartialEquiv`,
 then it should use `e.source ∩ s` or `e.target ∩ t`, not `s ∩ e.source` or `t ∩ e.target`.
-
 -/
 
 @[expose] public section
@@ -210,8 +209,6 @@ protected theorem mapsTo : MapsTo e e.source e.target := fun _ => e.map_source
 
 theorem mapsTo_symm : MapsTo e.symm e.target e.source :=
   e.symm.mapsTo
-
-@[deprecated (since := "2026-05-18")] alias symm_mapsTo := mapsTo_symm
 
 protected theorem leftInvOn : LeftInvOn e.symm e e.source := fun _ => e.left_inv
 

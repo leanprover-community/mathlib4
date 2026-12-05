@@ -7,6 +7,10 @@ module
 
 public import Mathlib.Order.Filter.Tendsto
 
+set_option doc.verso true
+set_option doc.verso.module false
+set_option doc.verso.suggestions false
+
 /-!
 # Product and coproduct filters
 
@@ -14,7 +18,7 @@ In this file we prove some basic properties of `f ×ˢ g` and `Filter.coprod f g
 of two filters is the largest filter `l` such that `Filter.Tendsto Prod.fst l f` and
 `Filter.Tendsto Prod.snd l g`.
 
-## Implementation details
+## Implementation notes
 
 The product filter cannot be defined using the monad structure on filters. For example:
 
@@ -29,7 +33,6 @@ s ∈ G  ↔  ∀ i:ℕ, ∃ n, [n..∞] × {i} ⊆ s
 ```
 Now `⋃ i, [i..∞] × {i}` is in `G` but not in `F`.
 As product filter we want to have `F` as result.
-
 -/
 
 public section

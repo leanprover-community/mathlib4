@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 public import Mathlib.Topology.Instances.Rat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Continuous additive maps are `ℝ`-linear
 
@@ -16,7 +19,6 @@ over `ℝ` is `ℝ`-linear
 -/
 
 @[expose] public section
-
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousSMul ℝ E]
   {F : Type*} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [ContinuousSMul ℝ F] [T2Space F]

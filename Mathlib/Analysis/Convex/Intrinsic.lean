@@ -109,7 +109,7 @@ theorem intrinsicClosure_empty : intrinsicClosure 𝕜 (∅ : Set P) = ∅ := by
 
 @[simp]
 theorem intrinsicClosure_nonempty : (intrinsicClosure 𝕜 s).Nonempty ↔ s.Nonempty :=
-  ⟨by simp_rw [nonempty_iff_ne_empty]; rintro h rfl; exact h intrinsicClosure_empty,
+  ⟨by contrapose!; rintro rfl; exact intrinsicClosure_empty,
     Nonempty.mono subset_intrinsicClosure⟩
 
 alias ⟨Set.Nonempty.ofIntrinsicClosure, Set.Nonempty.intrinsicClosure⟩ := intrinsicClosure_nonempty
@@ -132,7 +132,6 @@ theorem intrinsicClosure_singleton (x : P) : intrinsicClosure 𝕜 ({x} : Set P)
 Note that neither `intrinsicInterior` nor `intrinsicFrontier` is monotone.
 -/
 
-
 theorem intrinsicClosure_mono (h : s ⊆ t) : intrinsicClosure 𝕜 s ⊆ intrinsicClosure 𝕜 t := by
   refine image_subset_iff.2 fun x hx => ?_
   refine ⟨Set.inclusion (affineSpan_mono _ h) x, ?_, rfl⟩
@@ -141,13 +140,13 @@ theorem intrinsicClosure_mono (h : s ⊆ t) : intrinsicClosure 𝕜 s ⊆ intrin
 
 theorem interior_subset_intrinsicInterior : interior s ⊆ intrinsicInterior 𝕜 s :=
   fun x hx => ⟨⟨x, subset_affineSpan _ _ <| interior_subset hx⟩,
-    preimage_interior_subset_interior_preimage continuous_subtype_val hx, rfl⟩
+    preimage_interior_subset_interior_preimage continuous_subtypeVal hx, rfl⟩
 
 theorem intrinsicClosure_subset_closure : intrinsicClosure 𝕜 s ⊆ closure s :=
-  image_subset_iff.2 <| continuous_subtype_val.closure_preimage_subset _
+  image_subset_iff.2 <| continuous_subtypeVal.closure_preimage_subset _
 
 theorem intrinsicFrontier_subset_frontier : intrinsicFrontier 𝕜 s ⊆ frontier s :=
-  image_subset_iff.2 <| continuous_subtype_val.frontier_preimage_subset _
+  image_subset_iff.2 <| continuous_subtypeVal.frontier_preimage_subset _
 
 theorem intrinsicClosure_subset_affineSpan : intrinsicClosure 𝕜 s ⊆ affineSpan 𝕜 s :=
   (image_subset_range _ _).trans Subtype.range_coe.subset
@@ -353,15 +352,6 @@ theorem intrinsicClosure_image (φ : P →ᵃⁱ[𝕜] Q) (s : Set P) :
   intrinsicClosure_image_of_homeomorph_affineSpan
     (fun [_] => e.toHomeomorph) (fun [_] => e.toHomeomorph.isHomeomorph) (fun [_] _ => rfl)
 
-@[deprecated intrinsicInterior_image (since := "2026-05-08")]
-alias image_intrinsicInterior := intrinsicInterior_image
-
-@[deprecated intrinsicFrontier_image (since := "2026-05-08")]
-alias image_intrinsicFrontier := intrinsicFrontier_image
-
-@[deprecated intrinsicClosure_image (since := "2026-05-08")]
-alias image_intrinsicClosure := intrinsicClosure_image
-
 end AffineIsometry
 
 namespace AffineEquiv
@@ -406,7 +396,7 @@ theorem intrinsicClosure_eq_closure : intrinsicClosure 𝕜 s = closure s := by
     obtain ⟨y, hyt, hys⟩ := h _ ht hx
     exact ⟨⟨_, subset_affineSpan 𝕜 s hys⟩, hyt, hys⟩
   · by_contra hc
-    obtain ⟨z, hz₁, hz₂⟩ := h _ (affineSpan 𝕜 s).closed_of_finiteDimensional.isOpen_compl hc
+    obtain ⟨z, hz₁, hz₂⟩ := h _ (affineSpan 𝕜 s).isClosed_of_finiteDimensional.isOpen_compl hc
     exact hz₁ (subset_affineSpan 𝕜 s hz₂)
 
 variable {𝕜}
@@ -489,5 +479,5 @@ protected theorem Set.Nonempty.intrinsicInterior (hscv : Convex ℝ s) (hsne : s
 
 theorem intrinsicInterior_nonempty (hs : Convex ℝ s) :
     (intrinsicInterior ℝ s).Nonempty ↔ s.Nonempty :=
-  ⟨by simp_rw [nonempty_iff_ne_empty]; rintro h rfl; exact h intrinsicInterior_empty,
+  ⟨by contrapose!; rintro rfl; exact intrinsicInterior_empty,
     Set.Nonempty.intrinsicInterior hs⟩

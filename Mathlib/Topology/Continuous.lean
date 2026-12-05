@@ -34,7 +34,7 @@ open TopologicalSpace
 -- when topologies are not those provided by instances.
 theorem continuous_def {_ : TopologicalSpace X} {_ : TopologicalSpace Y} {f : X → Y} :
     Continuous f ↔ ∀ s, IsOpen s → IsOpen (f ⁻¹' s) :=
-  ⟨fun hf => hf.1, fun h => ⟨h⟩⟩
+  ⟨fun hf => hf.isOpen_preimage, fun h => ⟨h⟩⟩
 
 variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 variable {f : X → Y} {s : Set X} {x : X} {y : Y}
@@ -275,11 +275,15 @@ theorem DenseRange.closure_range (h : DenseRange f) : closure (range f) = univ :
   h.closure_eq
 
 @[simp]
-lemma denseRange_subtype_val {p : X → Prop} : DenseRange (@Subtype.val _ p) ↔ Dense {x | p x} := by
+lemma denseRange_subtypeVal {p : X → Prop} : DenseRange (@Subtype.val _ p) ↔ Dense {x | p x} := by
   simp [DenseRange]
 
-theorem Dense.denseRange_val (h : Dense s) : DenseRange ((↑) : s → X) :=
-  denseRange_subtype_val.2 h
+theorem Dense.denseRange_subtypeVal (h : Dense s) : DenseRange ((↑) : s → X) :=
+  _root_.denseRange_subtypeVal.2 h
+
+@[deprecated (since := "2026-11-10")] alias denseRange_subtype_val := denseRange_subtypeVal
+@[deprecated (since := "2026-11-10")]
+alias Dense.denseRange_val := Dense.denseRange_subtypeVal
 
 theorem Continuous.range_subset_closure_image_dense {f : X → Y} (hf : Continuous f)
     (hs : Dense s) : range f ⊆ closure (f '' s) := by
@@ -347,20 +351,20 @@ in different definitionally equal ways (omitting some typing information)
 
 However, lemmas with this conclusion are not nice to use in practice because
 1. They confuse the elaborator. The following example fails, because of limitations in the
-  elaboration process.
-  ```
-  variable {M : Type*} [Add M] [TopologicalSpace M] [ContinuousAdd M]
-  example : Continuous (fun x : M ↦ x + x) :=
-    continuous_add.comp _
+   elaboration process.
+   ```
+   variable {M : Type*} [Add M] [TopologicalSpace M] [ContinuousAdd M]
+   example : Continuous (fun x : M ↦ x + x) :=
+     continuous_add.comp _
 
-  -- This example used to fail, but would be accepted if you wrote is as
-  -- `continuous_add.comp (continuous_id.prodMk continuous_id :)`.
-  example : Continuous (fun x : M ↦ x + x) :=
-    continuous_add.comp (continuous_id.prodMk continuous_id)
-  ```
+   -- This example used to fail, but would be accepted if you wrote is as
+   -- `continuous_add.comp (continuous_id.prodMk continuous_id :)`.
+   example : Continuous (fun x : M ↦ x + x) :=
+     continuous_add.comp (continuous_id.prodMk continuous_id)
+   ```
 
 2. If the operation has more than 2 arguments, they are impractical to use, because in your
-  application the arguments in the domain might be in a different order or associated differently.
+   application the arguments in the domain might be in a different order or associated differently.
 
 ### The convenient way
 
