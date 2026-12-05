@@ -33,11 +33,11 @@ public lemma Rat.one_lt_one_div_add_one_div_add_one_div_iff
       (p = 2 ∧ q = 3 ∧ r = 4) ∨
       (p = 2 ∧ q = 3 ∧ r = 5) := by
   refine ⟨fun h ↦ ?_, ?_⟩
-  · have aux (a b c : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hap : a ≤ p) (hbq : b ≤ q)
-        (hcr : c ≤ r) : (1 : ℚ) < 1 / a + 1 / b + 1 / c := h.trans_le <| by gcongr
-    have h₁ := aux 3 3 3
-    have h₂ := aux 2 4 4
-    have h₃ := aux 2 3 6
+  · have aux (a b c : ℕ) (_ : 0 < a) (_ : 0 < b) (_ : 0 < c) (_ : a ≤ p) (_ : b ≤ q) (_ : c ≤ r) :
+        (1 : ℚ) < 1 / a + 1 / b + 1 / c := h.trans_le <| by gcongr
+    have := aux 3 3 3
+    have := aux 2 4 4
+    have := aux 2 3 6
     grind
   · rintro (rfl | ⟨rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩)
     all_goals grind [inv_pos, Nat.cast_pos]
