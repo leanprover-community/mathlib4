@@ -5,7 +5,9 @@ Authors: Yaël Dillies
 -/
 module
 
+public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Algebra.GroupWithZero.Action.Pi
+public import Mathlib.Algebra.Order.Floor.Defs
 public import Mathlib.Algebra.Order.Group.Nat
 public import Mathlib.Algebra.Order.Module.Defs
 public import Mathlib.Algebra.Order.Sub.Basic
@@ -52,7 +54,6 @@ Note in both cases we only allow dividing by positive inputs. We enforce the fol
 ## TODO
 
 * `norm_num` extension
-* Prove `⌈a / b⌉ = a ⌈/⌉ b` when `a, b : ℕ`
 -/
 
 public section
@@ -199,6 +200,14 @@ instance instCeilDiv : CeilDiv ℕ ℕ where
 
 @[simp] lemma floorDiv_eq_div (a b : ℕ) : a ⌊/⌋ b = a / b := rfl
 lemma ceilDiv_eq_add_pred_div (a b : ℕ) : a ⌈/⌉ b = (a + b - 1) / b := rfl
+
+lemma ceil_div_eq_ceilDiv [Semifield α] [LinearOrder α] [IsStrictOrderedRing α] [FloorSemiring α]
+    (a b : ℕ) : ⌈(a : α) / b⌉₊ = a ⌈/⌉ b := by
+  obtain rfl | hb := b.eq_zero_or_pos
+  · rw [cast_zero, div_zero, ceilDiv_zero, ← le_zero, ceil_le, cast_zero]
+  · exact eq_of_forall_ge_iff fun c ↦ by
+      rw [ceil_le, div_le_iff₀' (FloorSemiring.natCast_pos.2 hb), ← cast_mul,
+        FloorSemiring.natCast_le_iff, ceilDiv_le_iff_le_mul hb]
 
 end Nat
 
