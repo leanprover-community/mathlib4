@@ -33,6 +33,7 @@ The deprecations have the effect that downstream files now have to use the fully
 even when the corresponding namespace is `open`ed.
 
 After the deprecations have been removed, the shorter names can be restored:
+
 * In Mathlib.NumberTheory.NumberField.Ideal.KummerDedekind:
   + `Ideal.span_singleton_dvd_span_singleton_iff_dvd` → `span_singleton_dvd_span_singleton_iff_dvd`
      in line 75 (as of 2026-04-17)
