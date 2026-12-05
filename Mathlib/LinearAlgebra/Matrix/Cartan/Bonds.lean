@@ -14,7 +14,7 @@ import Mathlib.LinearAlgebra.Matrix.ZMatrix
 # Bonds in finite Cartan matrices
 
 Humphreys classifies Dynkin diagrams using the unit vectors along the simple roots, whose Gram
-matrix has entries `-√(Mᵢⱼ Mⱼᵢ) / 2`. This file proves the inequality that his argument rests on
+matrix has entries `-√(Mᵢⱼ Mⱼᵢ) / 2`. This file proves the inequality that his argument relies on
 without leaving `ℤ`: instead of unit vectors it uses the positive definite integer form
 `xᵀ (D M) x`, where `D` is a positive diagonal symmetriser of `M`.
 
@@ -29,7 +29,7 @@ Taking `s` to be a single node gives Humphreys' step (4); taking `s` to be a pat
 * `Matrix.IsFiniteCartan.sum_mul_lt_four`: the inequality for a set on which the symmetriser is
   constant.
 * `Matrix.IsFiniteCartan.sum_mul_lt_four_of_path`: the inequality for a path of simple bonds.
-* `Matrix.IsFiniteCartan.sum_mul_lt_four_of_notMem`: a node carries fewer than four bonds.
+* `Matrix.IsFiniteCartan.sum_mul_lt_four_of_notMem`: a node has fewer than four bonds.
 
 ## References
 
