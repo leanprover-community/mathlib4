@@ -11,19 +11,17 @@ import Mathlib.LinearAlgebra.Matrix.Cartan.Classification.TypeA
 import Mathlib.Logic.Equiv.Fin.Rotate
 
 /-!
-# The classification step for types `Bₙ` and `Cₙ`
-
-We show that if attaching a leaf to `Bₙ` gives a finite Cartan matrix, then the result has Dynkin
-type. For `n = 1` it is `A₂`, `B₂`, `C₂` or `G₂`. For `n ≥ 2` the leaf is attached to `0`, giving
-`Bₙ₊₁`, or to `n - 1`, giving `C₃` or `F₄`. The case of `Cₙ` follows by transposition.
+# Attaching a leaf to `Bₙ` or `Cₙ`
 
 In `Bₙ` the indices `0, …, n - 1` form a path, with a double bond between `n - 2` and `n - 1`.
+The case of `Cₙ` follows from the case of `Bₙ` by transposition.
 
 ## Main results
 
-* `Matrix.IsFiniteCartan.hasDynkinType_addLeaf_B`: attaching a leaf to `Bₙ` gives a matrix of
-  Dynkin type whenever it gives a finite Cartan matrix.
-* `Matrix.IsFiniteCartan.hasDynkinType_addLeaf_C`: the same for `Cₙ`.
+* `Matrix.IsFiniteCartan.hasDynkinType_addLeaf_B`: if `addLeaf (B n) u a b` is a finite Cartan
+  matrix, it has Dynkin type.
+* `Matrix.IsFiniteCartan.hasDynkinType_addLeaf_C`: if `addLeaf (C n) u a b` is a finite Cartan
+  matrix, it has Dynkin type.
 -/
 
 public section
@@ -56,8 +54,7 @@ private lemma B_mul_of_val_add_one_eq {i j : Fin n} (h : i.val + 1 = j.val) :
 
 /-! ### Attaching a leaf to `n - 1` -/
 
-/-- Attaching a leaf to `n - 1` by a multiple bond does not give a finite Cartan matrix, since
-`n - 1` would have four bonds. -/
+/-- Attaching a leaf to `n - 1` by a multiple bond does not give a finite Cartan matrix. -/
 private lemma not_isFiniteCartan_addLeaf_B_last_of_two_le_mul (hn : 2 ≤ n) (hu : u.val + 1 = n)
     (hab : 2 ≤ a * b) : ¬ (addLeaf (B n) u a b).IsFiniteCartan := fun h ↦ by
   have := h.bonds_lt_four u.castSucc [(⟨n - 2, by lia⟩ : Fin n).castSucc, Fin.last n]
@@ -69,8 +66,8 @@ private lemma not_isFiniteCartan_addLeaf_B_last_of_two_le_mul (hn : 2 ≤ n) (hu
   split_ifs at this
   lia
 
-/-- If `n ≥ 4`, attaching a leaf to `n - 1` by a simple bond does not give a finite Cartan matrix,
-since the indices `n - 4, …, n - 1` and the leaf form the affine diagram `F₄⁽¹⁾`. -/
+/-- If `n ≥ 4`, then the indices `n - 4, …, n - 1` of `addLeaf (B n) (n - 1) (-1) (-1)` and the
+leaf form `F₄⁽¹⁾`, so it is not a finite Cartan matrix. -/
 private lemma not_isFiniteCartan_addLeaf_B_last_of_four_le (hn : 4 ≤ n) (hu : u.val + 1 = n) :
     ¬ (addLeaf (B n) u (-1) (-1)).IsFiniteCartan := fun h ↦ by
   let f : Fin 5 → Fin (n + 1) :=
@@ -188,8 +185,7 @@ private lemma not_isFiniteCartan_addLeaf_B_interior (hu0 : 0 < u.val) (hu : u.va
 
 /-! ### The induction step -/
 
-/-- Attaching a leaf to `Bₙ` gives a matrix of Dynkin type whenever it gives a finite Cartan
-matrix. -/
+/-- If `addLeaf (B n) u a b` is a finite Cartan matrix, it has Dynkin type. -/
 theorem IsFiniteCartan.hasDynkinType_addLeaf_B (h : (addLeaf (B n) u a b).IsFiniteCartan)
     (hab : (a, b) ∈ bondPairs) :
     (addLeaf (B n) u a b).HasDynkinType := by
@@ -210,8 +206,7 @@ theorem IsFiniteCartan.hasDynkinType_addLeaf_B (h : (addLeaf (B n) u a b).IsFini
   -- leaf at `0 < u ≤ n - 2`
   · exact (not_isFiniteCartan_addLeaf_B_interior hu.1 hu.2 hab h).elim
 
-/-- Attaching a leaf to `Cₙ` gives a matrix of Dynkin type whenever it gives a finite Cartan
-matrix. -/
+/-- If `addLeaf (C n) u a b` is a finite Cartan matrix, it has Dynkin type. -/
 theorem IsFiniteCartan.hasDynkinType_addLeaf_C (h : (addLeaf (C n) u a b).IsFiniteCartan)
     (hab : (a, b) ∈ bondPairs) :
     (addLeaf (C n) u a b).HasDynkinType := by

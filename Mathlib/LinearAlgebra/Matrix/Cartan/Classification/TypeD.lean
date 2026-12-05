@@ -11,19 +11,15 @@ import Mathlib.LinearAlgebra.Matrix.Cartan.Classification.TypeA
 import Mathlib.Tactic.Simproc.IsIndecomposable
 
 /-!
-# The classification step for type `Dₙ`
-
-We show that if attaching a leaf to an indecomposable `Dₙ` gives a finite Cartan matrix, then the
-result has Dynkin type. For `n ≥ 4` it is `Dₙ₊₁`, `E₆`, `E₇` or `E₈`. The cases `n = 1` and
-`n = 3` follow from `D₁ = A₁` and `D₃ ≅ A₃`.
+# Attaching a leaf to `Dₙ`
 
 In `Dₙ` for `n ≥ 4`, the indices `0` and `1` are joined to `2`, and the indices `2, …, n - 1`
-form a path.
+form a path. The cases `n = 1` and `n = 3` reduce to type `A`, as `D₁ = A₁` and `D₃ ≅ A₃`.
 
 ## Main results
 
-* `Matrix.IsFiniteCartan.hasDynkinType_addLeaf_D`: attaching a leaf to an indecomposable `Dₙ`
-  gives a matrix of Dynkin type whenever it gives a finite Cartan matrix.
+* `Matrix.IsFiniteCartan.hasDynkinType_addLeaf_D`: if `Dₙ` is indecomposable and
+  `addLeaf (D n) u a b` is a finite Cartan matrix, it has Dynkin type.
 -/
 
 public section
@@ -41,8 +37,7 @@ private lemma addLeaf_D_last_eq {n : ℕ} (hn : 3 ≤ n) :
   induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
     simp [-Fin.castSucc_mk, D, Fin.ext_iff] <;> split_ifs <;> lia
 
-/-- Attaching a leaf to `n - 1` by a multiple bond does not give a finite Cartan matrix, since the
-path `2, …, n - 1` has bonds to `0`, `1` and the leaf. -/
+/-- Attaching a leaf to `n - 1` by a multiple bond does not give a finite Cartan matrix. -/
 private lemma not_isFiniteCartan_addLeaf_D_last {n : ℕ} (hn : 4 ≤ n) {a b : ℤ}
     (hm : 2 ≤ a * b) : ¬ (addLeaf (D n) ⟨n - 1, by lia⟩ a b).IsFiniteCartan := fun h ↦ by
   have := h.path_bonds_lt_four (k := n - 3) (fun t ↦ (⟨t + 2, by lia⟩ : Fin n).castSucc)
@@ -63,8 +58,7 @@ private lemma not_isFiniteCartan_addLeaf_D_last {n : ℕ} (hn : 4 ≤ n) {a b : 
     Fin.ext_iff, Fin.val_last, Fin.val_zero, ite_eq_left, ite_eq_right] at this
   lia
 
-/-- Attaching a leaf to `u` with `2 ≤ u ≤ n - 2` does not give a finite Cartan matrix, since the
-path `2, …, u` has bonds to `0`, `1`, `u + 1` and the leaf. -/
+/-- Attaching a leaf to `u` with `2 ≤ u ≤ n - 2` does not give a finite Cartan matrix. -/
 private lemma not_isFiniteCartan_addLeaf_D_mid {n u : ℕ} (hu2 : 2 ≤ u) (hu : u + 2 ≤ n)
     {a b : ℤ} (hm : 1 ≤ a * b) : ¬ (addLeaf (D n) ⟨u, by lia⟩ a b).IsFiniteCartan := fun h ↦ by
   have := h.path_bonds_lt_four (k := u - 2) (fun t ↦ (⟨t + 2, by lia⟩ : Fin n).castSucc)
@@ -87,8 +81,7 @@ private lemma not_isFiniteCartan_addLeaf_D_mid {n u : ℕ} (hu2 : 2 ≤ u) (hu :
 
 /-! ### Attaching a leaf to `0` or `1` -/
 
-/-- Attaching a leaf to `1` by a multiple bond does not give a finite Cartan matrix, since the path
-`1, 2` has bonds to the leaf, `0` and `3`. -/
+/-- Attaching a leaf to `1` by a multiple bond does not give a finite Cartan matrix. -/
 private lemma not_isFiniteCartan_addLeaf_D_one_multiple {n : ℕ} (hn : 4 ≤ n) {a b : ℤ}
     (hm : 2 ≤ a * b) : ¬ (addLeaf (D n) ⟨1, by lia⟩ a b).IsFiniteCartan := fun h ↦ by
   have := h.path_bonds_lt_four
@@ -115,8 +108,8 @@ private lemma addLeaf_D_one_submatrix_eq {n : ℕ} (hn : 8 ≤ n) (a b : ℤ) :
       addLeaf_castSucc_castSucc, addLeaf_castSucc_last, addLeaf_last_castSucc] <;>
     simp [D, Fin.ext_iff]; lia
 
-/-- If `n ≥ 8`, attaching a leaf to `1` by a simple bond does not give a finite Cartan matrix, since
-the result contains the affine diagram `E₈⁽¹⁾`. -/
+/-- If `n ≥ 8`, then `addLeaf (D n) 1 (-1) (-1)` contains `E₈⁽¹⁾`, so it is not a finite Cartan
+matrix. -/
 private lemma not_isFiniteCartan_addLeaf_D_one_simple {n : ℕ} (hn : 8 ≤ n) :
     ¬ (addLeaf (D n) ⟨1, by lia⟩ (-1) (-1)).IsFiniteCartan := fun h ↦ by
   have hg : Injective
@@ -130,8 +123,8 @@ private lemma not_isFiniteCartan_addLeaf_D_one_simple {n : ℕ} (hn : 8 ≤ n) :
   exact h8.mulVec_ne_zero injective_id (x := ![3, 4, 6, 5, 4, 3, 2, 1, 2]) (by decide)
     (by decide)
 
-/-- Attaching a leaf to `1` gives `D₅`, `E₆`, `E₇` or `E₈` whenever it gives a finite Cartan
-matrix. -/
+/-- If `addLeaf (D n) 1 a b` is a finite Cartan matrix, it is `D₅`, `E₆`, `E₇` or `E₈` after
+relabelling. -/
 private lemma hasDynkinType_addLeaf_D_one {n : ℕ} (hn : 4 ≤ n) {u : Fin n} (hu : (u : ℕ) = 1)
     {a b : ℤ} (hab : (a, b) ∈ bondPairs) (h : (addLeaf (D n) u a b).IsFiniteCartan) :
     (addLeaf (D n) u a b).HasDynkinType := by
@@ -155,8 +148,8 @@ private lemma hasDynkinType_addLeaf_D_one {n : ℕ} (hn : 4 ≤ n) {u : Fin n} (
 
 /-! ### The induction step -/
 
-/-- Attaching a leaf to an indecomposable `Dₙ` gives a matrix of Dynkin type whenever it gives a
-finite Cartan matrix. The hypothesis `hD` excludes `D₂ = A₁ × A₁`. -/
+/-- If `Dₙ` is indecomposable and `addLeaf (D n) u a b` is a finite Cartan matrix, it has Dynkin
+type. The hypothesis `hD` excludes `D₂ = A₁ × A₁`. -/
 theorem IsFiniteCartan.hasDynkinType_addLeaf_D {n : ℕ} {u : Fin n} {a b : ℤ}
     (h : (addLeaf (D n) u a b).IsFiniteCartan)
     (hab : (a, b) ∈ bondPairs)
