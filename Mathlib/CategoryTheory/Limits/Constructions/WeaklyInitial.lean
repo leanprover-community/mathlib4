@@ -5,8 +5,8 @@ Authors: Bhavik Mehta
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Shapes.WideEqualizers
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
+public import Mathlib.CategoryTheory.Limits.Shapes.WideEqualizers
 
 /-!
 # Constructions related to weakly initial objects
@@ -20,7 +20,6 @@ These are primarily useful to show the General Adjoint Functor Theorem.
 -/
 
 public section
-
 
 universe w v u
 
