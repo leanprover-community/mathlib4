@@ -140,9 +140,8 @@ lemma contMDiffAt_of_rightInverse
   let : ChartedSpace H M' := hf.chartedSpaceOfRightInverse hg
   rw [contMDiffAt_iff, hg y]
   refine ⟨hf.continuous.continuousAt, ?_⟩
-  -- The chart of `M'` at `y` is `hf.localInverseAt (g y)` followed by the chart of `M` at `g y`.
-  -- So in the charts at `g y` and `y`, the map `(hf.localInverseAt (g y)).symm` is the identity
-  -- on the target of `extChartAt I y`.
+  -- The chart of `M'` at `y` is `hf.localInverseAt (g y)` followed by the chart of `M` at `g y`,
+  -- so in the charts at `g y` and `y`, `f` is the identity on the target of `extChartAt I y`.
   have : extChartAt I (g y) (g y) = extChartAt I y y := by
     simp [hf.chartedSpaceOfRightInverse_chartAt hg, hf.localInverseAt_apply_of_eq (hg y)]
   rw [this]
