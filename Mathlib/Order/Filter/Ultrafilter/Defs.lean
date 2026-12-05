@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Filter.Map
 public import Mathlib.Order.ZornAtoms
 
+import Mathlib.Order.Filter.Curry
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -274,6 +276,19 @@ instance instBind : Bind Ultrafilter :=
 instance functor : Functor Ultrafilter where map := @Ultrafilter.map
 
 instance monad : Monad Ultrafilter where map := @Ultrafilter.map
+
+/-- The `Filter.curry` of two ultrafilters is an ultrafilter. -/
+def curry (f : Ultrafilter α) (g : Ultrafilter β) : Ultrafilter (α × β) :=
+  ofComplNotMemIff (Filter.curry f g) <| by simp [mem_curry_iff]
+
+@[simp]
+theorem toFilter_curry (f : Ultrafilter α) (g : Ultrafilter β) :
+    (f.curry g : Filter (α × β)) = .curry f g :=
+  rfl
+
+theorem mem_curry_iff {f : Ultrafilter α} {g : Ultrafilter β} {s : Set (α × β)} :
+    s ∈ f.curry g ↔ ∀ᶠ a in f, ∀ᶠ b in g, (a, b) ∈ s :=
+  .rfl
 
 section
 
