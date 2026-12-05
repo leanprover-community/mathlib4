@@ -26,9 +26,11 @@ A single comparison is unchanged. Parentheses select one comparison, as in `(a <
 ## Notation
 
 * `a < b ≤ c` : `a < b ∧ b ≤ c`, and likewise for longer chains.
-  The built-in symbols are `<`, `≤` (`<=`), `>`, `≥` (`>=`), `=`, and `∈`.
+  The built-in symbols are `<`, `≤` (`<=`), `>`, `≥` (`>=`), and `=`.
 * `register_chain_rel "⊆"` : register an existing binary notation so that
   `a ⊆ b ⊆ c` means `a ⊆ b ∧ b ⊆ c`.
+* `register_chain_rel "∈" (priority := default + 1)` : use a higher priority when the existing
+  notation already consumes a following relation, as `∈` does.
 
 ## Implementation notes
 
@@ -64,8 +66,6 @@ syntax " = " : chainRelOp
 syntax " <= " : chainRelOp
 /-- `>=` may appear in a relation chain. -/
 syntax " >= " : chainRelOp
-/-- `∈` may appear in a relation chain. -/
-syntax " ∈ " : chainRelOp
 
 /-- Parse a syntax category, skipping the antiquotation parser.
 Inside a quotation, `$x` would otherwise be accepted as any category. -/
@@ -95,12 +95,6 @@ This parser requires at least two relations. -/
 -- such as `a < m > b`.
 syntax:50 (name := chainRel) (priority := low)
   term:51 atomic(chainRelToken term:51 (chainRelToken term:51)+) : term
-
-/-- `a ∈ b ∈ c` expands to `a ∈ b ∧ b ∈ c`.
-The built-in `∈` notation parses its right-hand side at precedence 50, so this parser has a higher
-priority and only matches `∈`. -/
-syntax:50 (name := chainRelMem) (priority := default + 1)
-  term:51 atomic(" ∈ " term:51 (" ∈ " term:51)+) : term
 
 namespace Mathlib.Util.ChainRel
 
@@ -150,20 +144,31 @@ where
       throwError "chained relation `{atom}` is not a binary notation:{indentD err}"
 
 /-- Elaborate a relation chain as a right-nested conjunction of its links. -/
-@[term_elab chainRel, term_elab chainRelMem]
+@[term_elab chainRel]
 def elabChainRel : TermElab := fun stx expectedType? => do
   let expanded ← expandChain stx
   withMacroExpansion stx expanded <| elabTerm expanded expectedType?
 
 end Mathlib.Util.ChainRel
 
+/-- Priority clause of `register_chain_rel`. -/
+syntax registerChainRelPrio := " (" "priority" " := " prio ")"
+
 /-- `register_chain_rel "⊆"` registers `⊆` as a chainable relation.
 `a ⊆ b ⊆ c` then means `a ⊆ b ∧ b ⊆ c`.
 
 The argument is the notation symbol. That symbol must already be a binary notation, usually of
 precedence 50, so a tighter operator is not absorbed into the chain.
+`(priority := p)` also installs a parser at priority `p` that starts with this symbol.
+Use it when the existing notation already consumes a following relation.
+The default priority is `low`.
 -/
-elab "register_chain_rel " atomStx:str : command => do
+syntax (name := registerChainRel)
+  "register_chain_rel " str (ppSpace registerChainRelPrio)? : command
+
+/-- Install `atom` as a chain operator, and at `prio?` when that priority is not the default. -/
+private def registerChainRelImpl (atomStx : TSyntax `str) (prio? : Option Nat) :
+    CommandElabM Unit := do
   let atom := atomStx.getString.trimAscii.toString
   if atom.isEmpty then
     throwError "register_chain_rel expects a notation symbol, for example `⊆`"
@@ -175,3 +180,20 @@ elab "register_chain_rel " atomStx:str : command => do
   elabCommand (← `(command|
     /-- This symbol may appear in a relation chain. -/
     syntax $(Syntax.mkStrLit atom):str : chainRelOp))
+  let some prio := prio? | return
+  -- A fresh syntax kind: `syntax (name := …)` cannot reuse `chainRel`.
+  let kind := `chainRel |>.str s!"p{prio}_{atom.hash}"
+  let kindId := mkIdent kind
+  elabCommand (← `(command|
+    /-- This symbol starts a relation chain at a custom priority. -/
+    syntax:50 (name := $kindId) (priority := $(Syntax.mkNumLit (toString prio)):num)
+      term:51 atomic($(Syntax.mkStrLit atom):str term:51 (chainRelToken term:51)+) : term))
+  elabCommand (← `(command|
+    attribute [term_elab $kindId] Mathlib.Util.ChainRel.elabChainRel))
+
+elab_rules : command
+| `(command| register_chain_rel $atom:str) => registerChainRelImpl atom none
+| `(command| register_chain_rel $atom:str (priority := $p:prio)) => do
+  registerChainRelImpl atom (some (← liftMacroM <| evalPrio p))
+
+register_chain_rel "∈" (priority := default + 1)
