@@ -273,6 +273,17 @@ lemma head_fromListIsChain (l : List α) (l_ne_nil : l ≠ []) (hl : l.IsChain (
 lemma getLast_toList (p : RelSeries r) : p.toList.getLast (by simp [toList]) = p.last := by
   grind [length_toList, last, Fin.last, toList_getElem]
 
+@[simp]
+lemma nodup_toList_iff_injective_toFun (p : RelSeries r) : p.toList.Nodup ↔ p.toFun.Injective :=
+  List.nodup_ofFn
+
+@[simp]
+lemma injective_toFun_fromListIsChain_iff_nodup
+    (x : List α) (x_ne_nil : x ≠ []) (hx : x.IsChain (· ~[r] ·)) :
+    (fromListIsChain x x_ne_nil hx).toFun.Injective ↔ x.Nodup := by
+  rw [Iff.comm]
+  simpa using (fromListIsChain x x_ne_nil hx).nodup_toList_iff_injective_toFun
+
 end
 
 variable {r s}
