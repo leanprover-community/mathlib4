@@ -151,8 +151,7 @@ theorem stalkFunctor_map_germ {F G : X.Presheaf C} (U : Opens X) (x : X) (hx : x
 theorem stalkFunctor_map_germ_apply [ConcreteCategory C FC]
     {F G : X.Presheaf C} (U : Opens X) (x : X) (hx : x ∈ U) (f : F ⟶ G) (s) :
     (stalkFunctor C x).map f (F.germ U x hx s) = G.germ U x hx (f.app (op U) s) := by
-  rw [← ConcreteCategory.comp_apply, ← ConcreteCategory.comp_apply,
-    ← stalkFunctor_map_germ U x hx f, ConcreteCategory.comp_apply]
+  rw [← ConcreteCategory.comp_apply, stalkFunctor_map_germ, ConcreteCategory.comp_apply]
 
 -- a variant of `stalkFunctor_map_germ_apply` that makes simpNF happy.
 @[simp]
