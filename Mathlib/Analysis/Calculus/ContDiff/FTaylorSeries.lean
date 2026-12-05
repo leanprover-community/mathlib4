@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Equiv
 public import Mathlib.Analysis.Calculus.FormalMultilinearSeries
+public import Mathlib.Analysis.Calculus.UniqueDiffNear
 
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
@@ -463,54 +464,38 @@ theorem norm_iteratedFDerivWithin_one (f : E → F) (h : UniqueDiffWithinAt 𝕜
     iteratedFDerivWithin_zero_eq_comp, LinearIsometryEquiv.comp_fderivWithin _ h]
   apply (continuousMultilinearCurryFin0 𝕜 E F).symm.toLinearIsometry.norm_toContinuousLinearMap_comp
 
-theorem iteratedFDerivWithin_succ_apply_right {n : ℕ} (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s)
-    (m : Fin (n + 1) → E) :
-    (iteratedFDerivWithin 𝕜 (n + 1) f s x : (Fin (n + 1) → E) → F) m =
-      iteratedFDerivWithin 𝕜 n (fun y => fderivWithin 𝕜 f s y) s x (init m) (m (last n)) := by
-  induction n generalizing x with
-  | zero =>
-    rw [iteratedFDerivWithin_succ_eq_comp_left, iteratedFDerivWithin_zero_eq_comp,
-      iteratedFDerivWithin_zero_apply, Function.comp_apply,
-      LinearIsometryEquiv.comp_fderivWithin _ (hs x hx)]
-    simp
-  | succ n IH =>
-    let I := (continuousMultilinearCurryRightEquiv' 𝕜 n E F).symm
-    have A : ∀ y ∈ s, iteratedFDerivWithin 𝕜 n.succ f s y =
-        (I ∘ iteratedFDerivWithin 𝕜 n (fun y => fderivWithin 𝕜 f s y) s) y := fun y hy ↦ by
-      ext m
-      simp [IH hy m, I]
-    calc
-      (iteratedFDerivWithin 𝕜 (n + 2) f s x : (Fin (n + 2) → E) → F) m =
-          (fderivWithin 𝕜 (iteratedFDerivWithin 𝕜 n.succ f s) s x : E → E [×n + 1]→L[𝕜] F) (m 0)
-            (tail m) := by
-        simp [iteratedFDerivWithin_succ_eq_comp_left]
-      _ = (fderivWithin 𝕜 (I ∘ iteratedFDerivWithin 𝕜 n (fderivWithin 𝕜 f s) s) s x :
-              E → E [×n + 1]→L[𝕜] F) (m 0) (tail m) := by
-        rw [fderivWithin_congr A (A x hx)]
-      _ = (I ∘ fderivWithin 𝕜 (iteratedFDerivWithin 𝕜 n (fderivWithin 𝕜 f s) s) s x :
-              E → E [×n + 1]→L[𝕜] F) (m 0) (tail m) := by
-        simp [LinearIsometryEquiv.comp_fderivWithin _ (hs x hx)]
-      _ = (fderivWithin 𝕜 (iteratedFDerivWithin 𝕜 n (fun y => fderivWithin 𝕜 f s y) s) s x :
-              E → E [×n]→L[𝕜] E →L[𝕜] F) (m 0) (init (tail m)) ((tail m) (last n)) := by
-        simp [I]
-      _ = iteratedFDerivWithin 𝕜 (Nat.succ n) (fun y => fderivWithin 𝕜 f s y) s x (init m)
-            (m (last (n + 1))) := by
-        rw [iteratedFDerivWithin_succ_apply_left, tail_init_eq_init_tail]
-        simp [init, tail]
-
 /-- Writing explicitly the `n+1`-th derivative as the composition of a currying linear equiv,
 and the `n`-th derivative of the derivative. -/
-theorem iteratedFDerivWithin_succ_eq_comp_right {n : ℕ} (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) :
+theorem iteratedFDerivWithin_succ_eq_comp_right {n : ℕ} (hs : UniqueDiffNear 𝕜 s x) :
     iteratedFDerivWithin 𝕜 (n + 1) f s x =
       ((continuousMultilinearCurryRightEquiv' 𝕜 n E F).symm ∘
           iteratedFDerivWithin 𝕜 n (fun y => fderivWithin 𝕜 f s y) s)
         x := by
-  ext m; simp [iteratedFDerivWithin_succ_apply_right hs hx]
+  induction n generalizing x with
+  | zero =>
+    ext
+    simp [iteratedFDerivWithin_succ_eq_comp_left, iteratedFDerivWithin_zero_eq_comp,
+      LinearIsometryEquiv.comp_fderivWithin _ hs.uniqueDiffWithinAt]
+  | succ n ihn =>
+    let I := (continuousMultilinearCurryRightEquiv' 𝕜 n E F).symm
+    have A : iteratedFDerivWithin 𝕜 (n + 1) f s =ᶠ[𝓝[insert x s] x]
+        (I ∘ iteratedFDerivWithin 𝕜 n (fun y => fderivWithin 𝕜 f s y) s) :=
+      hs.eventually_insert'.mono @ihn
+    rw [iteratedFDerivWithin_succ_eq_comp_left, Function.comp_apply, A.fderivWithin_eq_of_insert,
+      I.comp_fderivWithin hs.uniqueDiffWithinAt]
+    ext
+    simp [I, iteratedFDerivWithin_succ_eq_comp_left, Fin.init, Fin.tail, Fin.tail_init_eq_init_tail]
 
-theorem norm_iteratedFDerivWithin_fderivWithin {n : ℕ} (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) :
+theorem iteratedFDerivWithin_succ_apply_right {n : ℕ} (hs : UniqueDiffNear 𝕜 s x)
+    (m : Fin (n + 1) → E) :
+    (iteratedFDerivWithin 𝕜 (n + 1) f s x : (Fin (n + 1) → E) → F) m =
+      iteratedFDerivWithin 𝕜 n (fun y => fderivWithin 𝕜 f s y) s x (init m) (m (last n)) := by
+  simp [iteratedFDerivWithin_succ_eq_comp_right hs]
+
+theorem norm_iteratedFDerivWithin_fderivWithin {n : ℕ} (hs : UniqueDiffNear 𝕜 s x) :
     ‖iteratedFDerivWithin 𝕜 n (fderivWithin 𝕜 f s) s x‖ =
       ‖iteratedFDerivWithin 𝕜 (n + 1) f s x‖ := by
-  rw [iteratedFDerivWithin_succ_eq_comp_right hs hx, comp_apply, LinearIsometryEquiv.norm_map]
+  rw [iteratedFDerivWithin_succ_eq_comp_right hs, comp_apply, LinearIsometryEquiv.norm_map]
 
 @[simp]
 theorem iteratedFDerivWithin_one_apply (h : UniqueDiffWithinAt 𝕜 s x) (m : Fin 1 → E) :
@@ -520,18 +505,17 @@ theorem iteratedFDerivWithin_one_apply (h : UniqueDiffWithinAt 𝕜 s x) (m : Fi
 
 /-- On a set of unique differentiability, the second derivative is obtained by taking the
 derivative of the derivative. -/
-lemma iteratedFDerivWithin_two_apply (f : E → F) {z : E} (hs : UniqueDiffOn 𝕜 s) (hz : z ∈ s)
+lemma iteratedFDerivWithin_two_apply (f : E → F) {z : E} (hs : UniqueDiffNear 𝕜 s z)
     (m : Fin 2 → E) :
     iteratedFDerivWithin 𝕜 2 f s z m = fderivWithin 𝕜 (fderivWithin 𝕜 f s) s z (m 0) (m 1) := by
-  simp only [iteratedFDerivWithin_succ_apply_right hs hz]
-  rfl
+  simp [iteratedFDerivWithin_succ_apply_right hs, Fin.init]
 
 /-- On a set of unique differentiability, the second derivative is obtained by taking the
 derivative of the derivative. -/
-lemma iteratedFDerivWithin_two_apply' (f : E → F) {z : E} (hs : UniqueDiffOn 𝕜 s) (hz : z ∈ s)
+lemma iteratedFDerivWithin_two_apply' (f : E → F) {z : E} (hs : UniqueDiffNear 𝕜 s z)
     (v w : E) :
     iteratedFDerivWithin 𝕜 2 f s z ![v, w] = fderivWithin 𝕜 (fderivWithin 𝕜 f s) s z v w :=
-  iteratedFDerivWithin_two_apply f hs hz _
+  iteratedFDerivWithin_two_apply f hs _
 
 theorem Filter.EventuallyEq.iteratedFDerivWithin' (h : f₁ =ᶠ[𝓝[s] x] f) (ht : t ⊆ s) (n : ℕ) :
     iteratedFDerivWithin 𝕜 n f₁ t =ᶠ[𝓝[s] x] iteratedFDerivWithin 𝕜 n f t := by
@@ -634,22 +618,44 @@ theorem iteratedFDerivWithin_inter_open {n : ℕ} (hu : IsOpen u) (hx : x ∈ u)
     iteratedFDerivWithin 𝕜 n f (s ∩ u) x = iteratedFDerivWithin 𝕜 n f s x :=
   iteratedFDerivWithin_inter (hu.mem_nhds hx)
 
+theorem HasFTaylorSeriesUpToOn.iteratedFDerivWithin_eventuallyEq_of_uniqueDiffNear
+    (h : HasFTaylorSeriesUpToOn n f p s) {m : ℕ} (hmn : m ≤ n) (hst : s ∈ 𝓝[t] x)
+    (ht : UniqueDiffNear 𝕜 t x) : iteratedFDerivWithin 𝕜 m f t =ᶠ[𝓝[t] x] (p · m) := by
+  induction m with
+  | zero =>
+    filter_upwards [hst] with y hy
+    rw [h.zero_eq' hy, iteratedFDerivWithin_zero_eq_comp, comp_apply]
+  | succ m ihm =>
+    have A : m < n := lt_of_lt_of_le (mod_cast lt_add_one m) hmn
+    have B : iteratedFDerivWithin 𝕜 m f t =ᶠ[𝓝[t] x] (p · m) := ihm A.le
+    rw [EventuallyEq, ← eventually_eventually_nhdsWithin] at B
+    rw [← eventually_mem_set, ← eventually_eventually_nhdsWithin] at hst
+    filter_upwards [B, hst, self_mem_nhdsWithin, ht.eventually] with y hy hys hyt htd
+    have C : fderivWithin 𝕜 (p · m) t y = (p y (m + 1)).curryLeft :=
+      h.fderivWithin m A y (hys.self_of_nhdsWithin hyt) |>.mono_of_mem_nhdsWithin hys
+        |>.fderivWithin htd.uniqueDiffWithinAt
+    rw [iteratedFDerivWithin_succ_eq_comp_left, Function.comp_apply,
+      EventuallyEq.fderivWithin_eq_of_mem hy hyt, C]
+    exact ContinuousMultilinearMap.uncurry_curryLeft _
+
+/-- Suppose that `f` has a Taylor series `p` up to order `n` on `s`, `m ≤ n`, `x ∈ s`,
+and `t` is a set that has the unique differentiability property near `x`
+and is a subset of `s` near `t`.
+Then the iterated Fréchet derivative of `f` within `t` at `x` is `p x m`. -/
+theorem HasFTaylorSeriesUpToOn.iteratedFDerivWithin_eq_of_uniqueDiffNear
+    (h : HasFTaylorSeriesUpToOn n f p s) {m : ℕ} (hmn : m ≤ n) (hst : s ∈ 𝓝[t] x)
+    (ht : UniqueDiffNear 𝕜 t x) (hx : x ∈ s) : iteratedFDerivWithin 𝕜 m f t x = p x m := by
+  rw [← iteratedFDerivWithin_insert]
+  refine h.iteratedFDerivWithin_eventuallyEq_of_uniqueDiffNear hmn ?_
+    ht.insert |>.eq_of_nhdsWithin ?_ <;> simp [*]
+
 /-- On a set with unique differentiability, any choice of iterated differential has to coincide
 with the one we have chosen in `iteratedFDerivWithin 𝕜 m f s`. -/
 theorem HasFTaylorSeriesUpToOn.eq_iteratedFDerivWithin_of_uniqueDiffOn
     (h : HasFTaylorSeriesUpToOn n f p s) {m : ℕ} (hmn : m ≤ n) (hs : UniqueDiffOn 𝕜 s)
-    (hx : x ∈ s) : p x m = iteratedFDerivWithin 𝕜 m f s x := by
-  induction m generalizing x with
-  | zero => rw [h.zero_eq' hx, iteratedFDerivWithin_zero_eq_comp, comp_apply]
-  | succ m IH =>
-    have A : m < n := lt_of_lt_of_le (mod_cast lt_add_one m) hmn
-    have :
-      HasFDerivWithinAt (fun y : E => iteratedFDerivWithin 𝕜 m f s y)
-        (ContinuousMultilinearMap.curryLeft (p x (Nat.succ m))) s x :=
-      (h.fderivWithin m A x hx).congr (fun y hy => (IH (le_of_lt A) hy).symm)
-        (IH (le_of_lt A) hx).symm
-    rw [iteratedFDerivWithin_succ_eq_comp_left, Function.comp_apply, this.fderivWithin (hs x hx)]
-    exact (ContinuousMultilinearMap.uncurry_curryLeft _).symm
+    (hx : x ∈ s) : p x m = iteratedFDerivWithin 𝕜 m f s x :=
+  .symm <| h.iteratedFDerivWithin_eq_of_uniqueDiffNear hmn self_mem_nhdsWithin
+    (hs.uniqueDiffNear hx) hx
 
 /-- The iterated derivative commutes with shifting the function by a constant on the left. -/
 lemma iteratedFDerivWithin_comp_add_left' (n : ℕ) (a : E) :
@@ -917,7 +923,7 @@ theorem iteratedFDeriv_succ_apply_right {n : ℕ} (m : Fin (n + 1) → E) :
     (iteratedFDeriv 𝕜 (n + 1) f x : (Fin (n + 1) → E) → F) m =
       iteratedFDeriv 𝕜 n (fun y => fderiv 𝕜 f y) x (init m) (m (last n)) := by
   rw [← iteratedFDerivWithin_univ, ← iteratedFDerivWithin_univ, ← fderivWithin_univ]
-  exact iteratedFDerivWithin_succ_apply_right uniqueDiffOn_univ (mem_univ _) _
+  exact iteratedFDerivWithin_succ_apply_right .univ _
 
 /-- Writing explicitly the `n+1`-th derivative as the composition of a currying linear equiv,
 and the `n`-th derivative of the derivative. -/

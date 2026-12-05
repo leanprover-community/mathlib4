@@ -113,7 +113,7 @@ private theorem curveIntegral_add_curveIntegral_eq_of_hasFDerivWithinAt_off_coun
   -- Note that `d2ψ` is symmetric
   have hd2ψ_symm : ∀ a ∈ Icc 0 1, ∀ x y, d2ψ a x y = d2ψ a y x := by
     intro a ha
-    exact (hcontdiff a ha).isSymmSndFDerivWithinAt (by simp) hunique
+    exact (hcontdiff a ha).isSymmSndFDerivWithinAt (by simp) (hunique.uniqueDiffNear ha)
       (by simp [hinterior, hclosure, ha]) ha
   -- Consider `η a = ω (ψ a) ∘L dψ a`.
   set η : ℝ × ℝ → ℝ × ℝ →L[ℝ] F := fun a ↦ ω (ψ a) ∘L dψ a

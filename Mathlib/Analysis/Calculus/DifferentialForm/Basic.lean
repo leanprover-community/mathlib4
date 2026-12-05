@@ -202,7 +202,7 @@ theorem extDeriv_apply (h : DifferentiableAt 𝕜 ω x) (v : Fin (n + 1) → E) 
 
 /-- The second exterior derivative of a sufficiently smooth differential form is zero. -/
 theorem extDerivWithin_extDerivWithin_apply (hω : ContDiffWithinAt 𝕜 r ω s x)
-    (hr : minSmoothness 𝕜 2 ≤ r) (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ closure (interior s))
+    (hr : minSmoothness 𝕜 2 ≤ r) (hs : UniqueDiffNear 𝕜 s x) (hx : x ∈ closure (interior s))
     (h'x : x ∈ s) : extDerivWithin (extDerivWithin ω s) s x = 0 := calc
   extDerivWithin (extDerivWithin ω s) s x
     = alternatizeUncurryFin (fderivWithin 𝕜 (fun y ↦
@@ -211,10 +211,10 @@ theorem extDerivWithin_extDerivWithin_apply (hω : ContDiffWithinAt 𝕜 r ω s 
         fderivWithin 𝕜 (fderivWithin 𝕜 ω s) s x) := by
     congr 1
     have : DifferentiableWithinAt 𝕜 (fderivWithin 𝕜 ω s) s x := by
-      refine (hω.fderivWithin_right hs ?_ h'x).differentiableWithinAt one_ne_zero
+      refine (hω.fderivWithin_right hs ?_).differentiableWithinAt one_ne_zero
       exact le_minSmoothness.trans hr
     exact alternatizeUncurryFinCLM _ _ _ |>.hasFDerivAt.comp_hasFDerivWithinAt x
-      this.hasFDerivWithinAt |>.fderivWithin (hs.uniqueDiffWithinAt h'x)
+      this.hasFDerivWithinAt |>.fderivWithin hs.uniqueDiffWithinAt
   _ = 0 := alternatizeUncurryFin_alternatizeUncurryFinCLM_comp_of_symmetric <|
     hω.isSymmSndFDerivWithinAt hr hs hx h'x
 
@@ -223,7 +223,8 @@ theorem extDerivWithin_extDerivWithin_eqOn (hω : ContDiffOn 𝕜 r ω s) (hr : 
     (hs : UniqueDiffOn 𝕜 s) :
     EqOn (extDerivWithin (extDerivWithin ω s) s) 0 (s ∩ closure (interior s)) := by
   rintro x ⟨h'x, hx⟩
-  exact extDerivWithin_extDerivWithin_apply (hω.contDiffWithinAt h'x) hr hs hx h'x
+  exact extDerivWithin_extDerivWithin_apply (hω.contDiffWithinAt h'x) hr (hs.uniqueDiffNear h'x)
+    hx h'x
 
 /-- The second exterior derivative of a sufficiently smooth differential form is zero. -/
 theorem extDeriv_extDeriv_apply (hω : ContDiffAt 𝕜 r ω x) (hr : minSmoothness 𝕜 2 ≤ r) :
@@ -239,18 +240,20 @@ theorem extDeriv_extDeriv (h : ContDiff 𝕜 r ω) (hr : minSmoothness 𝕜 2 �
 /-- Exterior derivative within a set commutes with pullback. -/
 theorem extDerivWithin_pullback {ω : F → F [⋀^Fin n]→L[𝕜] G} {f : E → F} {t : Set F}
     (hω : DifferentiableWithinAt 𝕜 ω t (f x)) (hf : ContDiffWithinAt 𝕜 r f s x)
-    (hr : minSmoothness 𝕜 2 ≤ r) (hs : UniqueDiffOn 𝕜 s)
+    (hr : minSmoothness 𝕜 2 ≤ r) (hs : UniqueDiffNear 𝕜 s x)
     (hxc : x ∈ closure (interior s)) (hxs : x ∈ s) (hst : MapsTo f s t) :
     extDerivWithin (fun x ↦ (ω (f x)).compContinuousLinearMap (fderivWithin 𝕜 f s x)) s x =
       (extDerivWithin ω t (f x)).compContinuousLinearMap (fderivWithin 𝕜 f s x) := by
   have hdf : DifferentiableWithinAt 𝕜 f s x :=
     hf.differentiableWithinAt (two_pos.trans_le <| le_minSmoothness.trans hr).ne'
   have hd2f : DifferentiableWithinAt 𝕜 (fderivWithin 𝕜 f s) s x :=
-    (hf.fderivWithin_right hs (le_minSmoothness.trans hr) hxs).differentiableWithinAt one_ne_zero
+    (hf.fderivWithin_right hs
+      (le_minSmoothness.trans hr)).differentiableWithinAt one_ne_zero
   rw [extDerivWithin,
     fderivWithin_continuousAlternatingMapCompContinuousLinearMap (by exact hω.comp x hdf hst) hd2f
-      (hs x hxs),
-    alternatizeUncurryFin_add, fderivWithin_fun_comp _ hω hdf hst (hs x hxs), extDerivWithin,
+      hs.uniqueDiffWithinAt,
+    alternatizeUncurryFin_add, fderivWithin_fun_comp _ hω hdf hst hs.uniqueDiffWithinAt,
+    extDerivWithin,
     alternatizeUncurryFin_fderivCompContinuousLinearMap_eq_zero, add_zero]
   · ext v
     simp +unfoldPartialApp [alternatizeUncurryFin_apply, Fin.removeNth, Function.comp_def]

@@ -447,18 +447,47 @@ theorem ContinuousLinearEquiv.uniqueDiffOn_preimage_iff (e : F ≃L[𝕜] E) :
     UniqueDiffOn 𝕜 (e ⁻¹' s) ↔ UniqueDiffOn 𝕜 s := by
   rw [← e.image_symm_eq_preimage, e.symm.uniqueDiffOn_image_iff]
 
-protected theorem UniqueDiffWithinAt.smul (h : UniqueDiffWithinAt 𝕜 s x)
-    {G : Type*} [GroupWithZero G] [DistribMulAction G E] [ContinuousConstSMul G E]
-    [SMulCommClass G 𝕜 E] {c : G} (hc : c ≠ 0) :
-    UniqueDiffWithinAt 𝕜 (c • s) (c • x) :=
-  (ContinuousLinearEquiv.smulLeft <| Units.mk0 c hc).hasFDerivWithinAt
-    |>.uniqueDiffWithinAt_of_continuousLinearEquiv _ h
+private theorem ContinuousLinearEquiv.uniqueDiffWithinAt_image (e : E ≃L[𝕜] F)
+    (h : UniqueDiffWithinAt 𝕜 s x) : UniqueDiffWithinAt 𝕜 (e '' s) (e x) :=
+  e.hasFDerivWithinAt.uniqueDiffWithinAt_of_continuousLinearEquiv e h
 
+@[simp]
+theorem ContinuousLinearEquiv.uniqueDiffWithinAt_image_iff (e : E ≃L[𝕜] F) {y : F} :
+    UniqueDiffWithinAt 𝕜 (e '' s) y ↔ UniqueDiffWithinAt 𝕜 s (e.symm y) :=
+  ⟨fun h ↦ by simpa using e.symm.uniqueDiffWithinAt_image h, fun h ↦ by
+    simpa using e.uniqueDiffWithinAt_image h⟩
+
+@[simp]
+theorem ContinuousLinearEquiv.uniqueDiffWithinAt_preimage_iff (e : E ≃L[𝕜] F) {s : Set F} :
+    UniqueDiffWithinAt 𝕜 (e ⁻¹' s) x ↔ UniqueDiffWithinAt 𝕜 s (e x) := by
+  simp [← e.image_symm_eq_preimage]
+
+@[simp]
+theorem ContinuousLinearEquiv.uniqueDiffNear_preimage_iff (e : E ≃L[𝕜] F) {s : Set F} :
+    UniqueDiffNear 𝕜 (e ⁻¹' s) x ↔ UniqueDiffNear 𝕜 s (e x) := by
+  rcases e.symm.surjective x with ⟨y, rfl⟩
+  simp only [uniqueDiffNear_iff_eventually_insert, ← e.image_symm_eq_preimage, ← image_insert_eq,
+    ← e.symm.isHomeomorph.isEmbedding.map_nhdsWithin_eq]
+  simp
+
+@[simp]
+theorem ContinuousLinearEquiv.uniqueDiffNear_image_iff (e : E ≃L[𝕜] F) {y : F} :
+    UniqueDiffNear 𝕜 (e '' s) y ↔ UniqueDiffNear 𝕜 s (e.symm y) := by
+  simp [e.image_eq_preimage_symm]
+
+@[simp]
 protected theorem UniqueDiffWithinAt.smul_iff
     {G : Type*} [GroupWithZero G] [DistribMulAction G E] [ContinuousConstSMul G E]
     [SMulCommClass G 𝕜 E] {c : G} (hc : c ≠ 0) :
     UniqueDiffWithinAt 𝕜 (c • s) (c • x) ↔ UniqueDiffWithinAt 𝕜 s x :=
-  ⟨fun h ↦ by simpa [hc] using h.smul (inv_ne_zero hc), (.smul · hc)⟩
+  ContinuousLinearEquiv.smulLeft (Units.mk0 c hc) |>.uniqueDiffWithinAt_image_iff.trans <| by
+    simp [Units.smul_def, hc]
+
+protected theorem UniqueDiffWithinAt.smul (h : UniqueDiffWithinAt 𝕜 s x)
+    {G : Type*} [GroupWithZero G] [DistribMulAction G E] [ContinuousConstSMul G E]
+    [SMulCommClass G 𝕜 E] {c : G} (hc : c ≠ 0) :
+    UniqueDiffWithinAt 𝕜 (c • s) (c • x) :=
+  UniqueDiffWithinAt.smul_iff hc |>.mpr h
 
 end TangentCone
 
