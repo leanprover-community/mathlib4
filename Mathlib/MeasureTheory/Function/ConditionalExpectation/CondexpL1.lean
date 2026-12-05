@@ -433,9 +433,12 @@ theorem condExpL1CLM_lpMeas (f : lpMeas F' ℝ m 1 μ) :
     · refine continuous_induced_dom.comp ?_
       exact LinearIsometryEquiv.continuous _
 
-theorem condExpL1CLM_of_aestronglyMeasurable' (f : α →₁[μ] F') (hfm : AEStronglyMeasurable[m] f μ) :
+theorem condExpL1CLM_of_aestronglyMeasurable (f : α →₁[μ] F') (hfm : AEStronglyMeasurable[m] f μ) :
     condExpL1CLM F' hm μ f = f :=
   condExpL1CLM_lpMeas (⟨f, hfm⟩ : lpMeas F' ℝ m 1 μ)
+
+@[deprecated (since := "2026-11-23")]
+alias condExpL1CLM_of_aestronglyMeasurable' := MeasureTheory.condExpL1CLM_of_aestronglyMeasurable
 
 end CondExpL1CLM
 
@@ -513,12 +516,15 @@ theorem condExpL1_sub (hf : Integrable f μ) (hg : Integrable g μ) :
     condExpL1 hm μ (f - g) = condExpL1 hm μ f - condExpL1 hm μ g :=
   setToFun_sub _ hf hg
 
-theorem condExpL1_of_aestronglyMeasurable' [CompleteSpace F'] (hfm : AEStronglyMeasurable[m] f μ)
+theorem condExpL1_of_aestronglyMeasurable [CompleteSpace F'] (hfm : AEStronglyMeasurable[m] f μ)
     (hfi : Integrable f μ) : condExpL1 hm μ f =ᵐ[μ] f := by
   rw [condExpL1_eq hfi]
   refine EventuallyEq.trans ?_ (Integrable.coeFn_toL1 hfi)
-  rw [condExpL1CLM_of_aestronglyMeasurable']
+  rw [condExpL1CLM_of_aestronglyMeasurable]
   exact hfm.congr hfi.coeFn_toL1.symm
+
+@[deprecated (since := "2026-11-23")]
+alias condExpL1_of_aestronglyMeasurable' := MeasureTheory.condExpL1_of_aestronglyMeasurable
 
 theorem condExpL1_mono {E}
     [NormedAddCommGroup E] [PartialOrder E] [ClosedIciTopology E] [IsOrderedAddMonoid E]
