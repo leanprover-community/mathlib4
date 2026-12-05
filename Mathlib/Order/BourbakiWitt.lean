@@ -6,7 +6,7 @@ Authors: Finn Mortimore
 module
 
 public import Mathlib.Data.Set.Lattice.Bounded
-public import Mathlib.Order.OmegaCompletePartialOrder
+public import Mathlib.Order.CompletePartialOrder
 
 /-!
 # Bourbaki-Witt Theorem
@@ -65,10 +65,10 @@ instance [ChainCompletePartialOrder α] : OmegaCompletePartialOrder α where
   le_ωSup _ i := le_cSup _ _ (mem_range_self i)
   ωSup_le _ _ hx := cSup_le _ _ (fun _ ⟨i, hi⟩ ↦ hi ▸ hx i)
 
-instance [CompleteLattice α] : ChainCompletePartialOrder α where
+instance [CompletePartialOrder α] : ChainCompletePartialOrder α where
   cSup c := sSup c
-  le_cSup _ _ hx := le_sSup hx
-  cSup_le _ _ h := sSup_le h
+  le_cSup c _ := c.isChain'.directedOn.le_sSup
+  cSup_le c _ := c.isChain'.directedOn.sSup_le
 
 variable [ChainCompletePartialOrder α] {x : α} {f : α → α}
 
