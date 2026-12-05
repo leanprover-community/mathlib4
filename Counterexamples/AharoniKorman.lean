@@ -816,7 +816,6 @@ variable {n : ℕ}
 
 lemma R_subset_level : R n C ⊆ level n := Set.sep_subset (level n) _
 
-set_option backward.isDefEq.respectTransparency false in
 /--
 A helper lemma to show `square_subset_R`.  In particular shows that if `C ∩ level n` is finite, the
 set of points `x` such that `x` is at least as large as every element of `C ∩ level n` contains an
