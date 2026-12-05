@@ -521,6 +521,10 @@ theorem coe_map_of_ker_le (r : Setoid α) (f : α → β) (hf : ker f ≤ r) :
       · exact .inl ih1
     · exact ih2
 
+theorem collapse_eq_map_coe (s : Set α) : collapse s = map ⊤ ((↑) : s → α) := by
+  ext
+  simp [coe_map_of_ker_le _ _ le_top, Relation.Map, top_def, or_comm]
+
 /-- Given a surjective function f whose kernel is contained in an equivalence relation r, the
 equivalence relation on f's codomain defined by x ≈ y ↔ the elements of f⁻¹(x) are related to
 the elements of f⁻¹(y) by r. -/
