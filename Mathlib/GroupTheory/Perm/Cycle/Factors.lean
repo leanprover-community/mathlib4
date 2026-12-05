@@ -186,7 +186,7 @@ theorem Disjoint.cycleOf_mul_distrib [DecidableRel f.SameCycle] [DecidableRel g.
     [DecidableRel (f * g).SameCycle] (h : f.Disjoint g) (x : α) :
     (f * g).cycleOf x = f.cycleOf x * g.cycleOf x := by
   classical
-  rcases (disjoint_def.mp h) x with hfx | hgx
+  rcases h.fixed x with hfx | hgx
   · simp [h.commute.eq, cycleOf_mul_of_apply_right_eq_self h.symm.commute, hfx]
   · simp [cycleOf_mul_of_apply_right_eq_self h.commute, hgx]
 
@@ -437,8 +437,7 @@ where
         obtain ⟨hm₁, hm₂, hm₃⟩ := hm
         rw [hfg hx] at hm₁ ⊢
         rw [List.pairwise_cons]
-        refine ⟨?_, fun g' hg' ↦ ?_,
-          fun g' hg' ↦ disjoint_def.mpr fun y ↦ ?_, hm₃⟩
+        refine ⟨?_, fun g' hg' ↦ ?_, fun g' hg' ↦ .intro fun y ↦ ?_, hm₃⟩
         · simp [List.prod_cons, hm₁]
         · exact ((List.mem_cons).1 hg').elim (fun hg' => hg'.symm ▸ isCycle_cycleOf _ hx) (hm₂ g')
         by_contra! ⟨hgy, hg'y⟩
@@ -446,7 +445,7 @@ where
         have hg'm : g' :: m.erase g' ~ m := List.cons_perm_iff_perm_erase.2 ⟨hg', .refl _⟩
         have : ∀ h ∈ m.erase g', Perm.Disjoint g' h :=
           (List.pairwise_cons.1 ((hg'm.pairwise_iff Disjoint.symm).2 hm₃)).1
-        refine hg'y <| ((disjoint_prod_right _ this).apply_eq_or_apply_eq y).resolve_right ?_
+        refine hg'y <| ((disjoint_prod_right _ this).fixed y).resolve_right ?_
         have hsc : SameCycle g⁻¹ x (g y) := by rwa [sameCycle_inv, sameCycle_apply_right]
         rw [disjoint_prod_perm hm₃ hg'm.symm, List.prod_cons, ← eq_inv_mul_iff_mul_eq] at hm₁
         simpa [hm₁, cycleOf_inv, hsc.cycleOf_apply, eq_symm_apply, eq_comm] using hg'y⟩
@@ -729,9 +728,8 @@ theorem Disjoint.cycleFactorsFinset_mul_eq_union {f g : Perm α} (h : Perm.Disjo
     rw [cycleFactorsFinset_noncommProd, cycleFactorsFinset_noncommProd]
 
 theorem disjoint_mul_inv_of_mem_cycleFactorsFinset {f g : Perm α} (h : f ∈ cycleFactorsFinset g) :
-    Perm.Disjoint (g * f⁻¹) f := by
+    Perm.Disjoint (g * f⁻¹) f := .intro fun x => by
   rw [mem_cycleFactorsFinset_iff] at h
-  refine disjoint_def.mpr fun x => ?_
   by_cases hx : f x = x
   · exact Or.inr hx
   left
@@ -886,8 +884,8 @@ theorem cycleFactorsFinset_mul_inv_mem_eq_sdiff [DecidableEq α] [Fintype α] {f
     · rw [hd.commute.eq, union_comm, union_sdiff_distrib, sdiff_singleton_eq_erase,
         erase_eq_of_notMem, mul_assoc, Disjoint.cycleFactorsFinset_mul_eq_union, hσ hf]
       · rw [mem_cycleFactorsFinset_iff] at hf
-        refine disjoint_def.mpr fun x => ?_
-        rcases hd.symm.apply_eq_or_apply_eq x with hx | hx
+        refine .intro fun x => ?_
+        rcases hd.symm.fixed x with hx | hx
         · exact Or.inl hx
         · refine Or.inr ?_
           by_cases hfx : f x = x
@@ -901,8 +899,8 @@ theorem cycleFactorsFinset_mul_inv_mem_eq_sdiff [DecidableEq α] [Fintype α] {f
     · rw [union_sdiff_distrib, sdiff_singleton_eq_erase, erase_eq_of_notMem, mul_assoc,
         Disjoint.cycleFactorsFinset_mul_eq_union, hτ hf]
       · rw [mem_cycleFactorsFinset_iff] at hf
-        refine disjoint_def.mpr fun x => ?_
-        rcases hd.apply_eq_or_apply_eq x with hx | hx
+        refine .intro fun x => ?_
+        rcases hd.fixed x with hx | hx
         · exact Or.inl hx
         · refine Or.inr ?_
           by_cases hfx : f x = x

@@ -56,7 +56,7 @@ theorem Disjoint.support_mul (h : f.Disjoint g) :
   refine le_antisymm (support_mul_subset _ _) fun a => ?_
   rw [Set.mem_union, mem_support_iff, mem_support_iff, mem_support_iff, mul_apply, ← not_and_or,
     not_imp_not]
-  exact (h.apply_eq_or_apply_eq a).elim
+  exact (h.fixed a).elim
     (fun hf h => ⟨hf, f.apply_eq_iff_eq.mp (h.trans hf.symm)⟩)
     fun hg h => ⟨(f.congr_arg hg.symm).trans h, hg⟩
 
@@ -78,7 +78,7 @@ theorem eq_on_support_mem_disjoint {l : List (Perm α)} (h : f ∈ l)
     intro x hx
     rcases List.eq_or_mem_of_mem_cons h with (rfl | h)
     · rw [List.prod_cons, mul_apply,
-        (disjoint_prod_right _ ha).of_apply_left_ne (apply_ne_of_mem_support hx)]
+        (disjoint_prod_right _ ha).apply_right_eq_of_apply_left_ne (apply_ne_of_mem_support hx)]
     · rw [List.prod_cons, mul_apply, ← IH h _ hx, eq_comm, ← notMem_support_iff]
       exact (ha _ h).symm.mem_left_imp <| by simpa using hx
 
