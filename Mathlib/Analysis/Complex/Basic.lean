@@ -703,6 +703,34 @@ lemma _root_.IsCompact.reProdIm {s t : Set ℝ} (hs : IsCompact s) (ht : IsCompa
 
 end Complex
 
+section ContinuousRealPart
+
+instance (priority := 900) ContinuousConstSMul.complexToReal {E : Type*} [TopologicalSpace E]
+    [MulAction ℂ E] [SMul ℝ E] [IsScalarTower ℝ ℂ E] [ContinuousConstSMul ℂ E] :
+    ContinuousConstSMul ℝ E :=
+  IsScalarTower.continuousConstSMul ℝ ℂ E
+
+instance (priority := 900) ContinuousSMul.complexToReal {E : Type*} [TopologicalSpace E]
+    [MulAction ℂ E] [SMul ℝ E] [IsScalarTower ℝ ℂ E] [ContinuousSMul ℂ E] :
+    ContinuousSMul ℝ E :=
+  IsScalarTower.continuousSMul ℂ
+
+open scoped ComplexStarModule
+
+variable {M : Type*} [AddCommGroup M] [StarAddMonoid M] [Module ℂ M] [StarModule ℂ M]
+  [TopologicalSpace M] [ContinuousConstSMul ℂ M] [ContinuousStar M]
+
+@[fun_prop]
+theorem continuous_realPart [ContinuousAdd M] : Continuous (ℜ : M → selfAdjoint M) :=
+  continuous_selfAdjointPart ℝ M
+
+@[fun_prop]
+theorem continuous_imaginaryPart [ContinuousSub M] : Continuous (ℑ : M → selfAdjoint M) := by
+  simp_rw [continuous_induced_rng, Function.comp_def, imaginaryPart_apply_coe]
+  fun_prop
+
+end ContinuousRealPart
+
 section realPart_imaginaryPart
 
 variable {A : Type*} [SeminormedAddCommGroup A] [StarAddMonoid A] [NormedSpace ℂ A] [StarModule ℂ A]
