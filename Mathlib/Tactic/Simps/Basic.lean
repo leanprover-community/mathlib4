@@ -892,6 +892,10 @@ structure Config where
   E.g. if we write `@[simps] def e : α × β ≃ β × α := ...` we will generate `e_apply` and not
   `e_apply_fst`. -/
   notRecursive := [`Prod, `PProd, `Opposite, `PreOpposite, `Set]
+  /-- List of definitions that are never unfolded when computing the right-hand sides of the
+  generated lemmas: neither to find constructor applications (with `rhsMd`), nor by `simp` (with
+  `simpRhs`), nor by `simps!!` to compute generalized projections. -/
+  notUnfold : List Name := []
   /-- Output debug messages. Not used much, use `set_option simps.debug true` instead. -/
   debug := false
   /-- The stem to use for the projection names. If `none`, the default, use the suffix of the
@@ -911,6 +915,12 @@ declare_core_config_elab elabSimpsConfig Config where
       return { cfg with attrs := cfg.attrs ++ extraAttrs }
     | _ =>
       throwErrorAt item.value "Expecting a list of one or more attributes."
+
+/-- Runs `x` without unfolding the definitions in `names` (see `Config.notUnfold`). -/
+def withoutUnfolding {α} (names : List Name) (x : MetaM α) : MetaM α :=
+  if names.isEmpty then x else
+  withCanUnfoldPred (fun cfg info =>
+    if names.contains info.name then pure false else canUnfoldDefault cfg info) x
 
 /-- `instantiateLambdasOrApps es e` instantiates lambdas in `e` by expressions from `es`.
 If the length of `es` is larger than the number of lambdas in `e`,
@@ -1237,7 +1247,7 @@ def simpsTac (ref : Syntax) (nm : Name) (cfg : Config := {})
         else
           let s := nm.lastComponentAsString
           if (← isInstance nm) ∧ s.startsWith "inst" then [] else [s]}
-  MetaM.run' <| addProjections ref d.levelParams
+  MetaM.run' <| withoutUnfolding cfg.notUnfold <| addProjections ref d.levelParams
     nm d.type lhs (d.value! (allowOpaque := true)) #[] (mustBeStr := true) cfg todo []
 
 /-- elaborate the syntax and run `simpsTac`. -/
