@@ -69,7 +69,7 @@ theorem neg_mem (x : K) : x ∈ A → -x ∈ A := A.toSubring.neg_mem
 
 theorem mem_or_inv_mem (x : K) : x ∈ A ∨ x⁻¹ ∈ A := A.mem_or_inv_mem' _
 
-instance : SubringClass (ValuationSubring K) K where
+instance : SubringClass (ValuationSubring K) where
   zero_mem := zero_mem
   add_mem {_} a b := add_mem _ a b
   one_mem := one_mem

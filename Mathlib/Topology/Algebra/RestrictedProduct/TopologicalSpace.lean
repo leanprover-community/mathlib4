@@ -567,7 +567,7 @@ instance {G : Type*} [TopologicalSpace G] [Π i, SMul G (R i)] [∀ i, SMulMemCl
 instance [Π i, Group (R i)] [∀ i, SubgroupClass (S i) (R i)] [∀ i, IsTopologicalGroup (R i)] :
     IsTopologicalGroup (Πʳ i, [R i, B i]_[𝓟 T]) where
 
-instance [Π i, Ring (R i)] [∀ i, SubringClass (S i) (R i)] [∀ i, IsTopologicalRing (R i)] :
+instance [Π i, Ring (R i)] [∀ i, SubringClass (S i)] [∀ i, IsTopologicalRing (R i)] :
     IsTopologicalRing (Πʳ i, [R i, B i]_[𝓟 T]) where
 
 end principal
@@ -608,7 +608,7 @@ instance isTopologicalGroup [Π i, Group (R i)] [∀ i, SubgroupClass (S i) (R i
     [∀ i, IsTopologicalGroup (R i)] :
     IsTopologicalGroup (Πʳ i, [R i, B i]) where
 
-instance isTopologicalRing [Π i, Ring (R i)] [∀ i, SubringClass (S i) (R i)]
+instance isTopologicalRing [Π i, Ring (R i)] [∀ i, SubringClass (S i)]
     [∀ i, IsTopologicalRing (R i)] :
     IsTopologicalRing (Πʳ i, [R i, B i]) where
 

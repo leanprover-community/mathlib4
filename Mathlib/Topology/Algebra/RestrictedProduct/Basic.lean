@@ -271,7 +271,7 @@ lemma zpow_apply [Π i, DivInvMonoid (R i)] [∀ i, SubgroupClass (S i) (R i)]
     (x : Πʳ i, [R i, B i]_[𝓕]) (n : ℤ) (i : ι) : (x ^ n) i = x i ^ n :=
   rfl
 
-instance [Π i, AddMonoidWithOne (R i)] [∀ i, AddSubmonoidWithOneClass (S i) (R i)] :
+instance [Π i, AddMonoidWithOne (R i)] [∀ i, AddSubmonoidWithOneClass (S i)] :
     NatCast (Πʳ i, [R i, B i]_[𝓕]) where
   natCast n := ⟨fun _ ↦ n, .of_forall fun _ ↦ natCast_mem _ n⟩
 
@@ -287,16 +287,16 @@ instance [Π i, CommGroup (R i)] [∀ i, SubgroupClass (S i) (R i)] :
   DFunLike.coe_injective.commGroup _ rfl (fun _ _ ↦ rfl) (fun _ ↦ rfl) (fun _ _ ↦ rfl)
     (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
 
-instance [Π i, Ring (R i)] [∀ i, SubringClass (S i) (R i)] :
+instance [Π i, Ring (R i)] [∀ i, SubringClass (S i)] :
     IntCast (Πʳ i, [R i, B i]_[𝓕]) where
   intCast n := ⟨fun _ ↦ n, .of_forall fun _ ↦ intCast_mem _ n⟩
 
-instance [Π i, Ring (R i)] [∀ i, SubringClass (S i) (R i)] :
+instance [Π i, Ring (R i)] [∀ i, SubringClass (S i)] :
     Ring (Πʳ i, [R i, B i]_[𝓕]) :=
   DFunLike.coe_injective.ring _ rfl rfl (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ ↦ rfl)
     (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ ↦ rfl) (fun _ ↦ rfl)
 
-instance [Π i, CommRing (R i)] [∀ i, SubringClass (S i) (R i)] :
+instance [Π i, CommRing (R i)] [∀ i, SubringClass (S i)] :
     CommRing (Πʳ i, [R i, B i]_[𝓕]) where
   mul_comm _ _ := DFunLike.coe_injective <| funext (fun _ ↦ mul_comm _ _)
 
@@ -343,13 +343,13 @@ lemma evalMonoidHom_apply [Π i, Monoid (R i)] [∀ i, SubmonoidClass (S i) (R i
 /-- `RestrictedProduct.evalRingHom j` is the ring homomorphism from the restricted
 product `Πʳ i, [R i, B i]_[𝓕]` to the component `R j`.
 -/
-def evalRingHom (j : ι) [Π i, Ring (R i)] [∀ i, SubringClass (S i) (R i)] :
+def evalRingHom (j : ι) [Π i, Ring (R i)] [∀ i, SubringClass (S i)] :
     (Πʳ i, [R i, B i]_[𝓕]) →+* R j where
   __ := evalMonoidHom R j
   __ := evalAddMonoidHom R j
 
 @[simp]
-lemma evalRingHom_apply [Π i, Ring (R i)] [∀ i, SubringClass (S i) (R i)]
+lemma evalRingHom_apply [Π i, Ring (R i)] [∀ i, SubringClass (S i)]
     (x : Πʳ i, [R i, B i]_[𝓕]) (j : ι) : evalRingHom R j x = x j :=
   rfl
 
@@ -444,8 +444,8 @@ end monoid
 
 section ring
 
-variable [Π i, Ring (R₁ i)] [Π i, Ring (R₂ i)] [∀ i, SubringClass (S₁ i) (R₁ i)]
-    [∀ i, SubringClass (S₂ i) (R₂ i)] (φ : ∀ j, R₁ (f j) →+* R₂ j)
+variable [Π i, Ring (R₁ i)] [Π i, Ring (R₂ i)] [∀ i, SubringClass (S₁ i)]
+    [∀ i, SubringClass (S₂ i)] (φ : ∀ j, R₁ (f j) →+* R₂ j)
     (hφ : ∀ᶠ j in 𝓕₂, MapsTo (φ j) (B₁ (f j)) (B₂ j))
 
 /--
