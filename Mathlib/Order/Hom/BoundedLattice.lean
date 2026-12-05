@@ -112,7 +112,7 @@ instance (priority := 100) BoundedLatticeHomClass.toBoundedOrderHomClass [Lattic
 @[to_dual /-- Turn a bundled morphism with an `InfTopHomClass` instance into n `InfTopHom`. -/]
 def SupBotHom.ofClass [Max α] [Max β] [Bot α] [Bot β] [SupBotHomClass F α β] (f : F) :
     SupBotHom α β :=
-  { SupHom.ofClass f, (f : BotHom α β) with }
+  { SupHom.ofClass f, BotHom.ofClass f with }
 
 /-- Turn a bundled morphism with a `BoundedLatticeHomClass` instance into a `BoundedLatticeHom`. -/
 def BoundedLatticeHom.ofClass [Lattice α] [Lattice β] [BoundedOrder α] [BoundedOrder β]
@@ -350,10 +350,6 @@ namespace BoundedLatticeHom
 variable [Lattice α] [Lattice β] [Lattice γ] [Lattice δ] [BoundedOrder α] [BoundedOrder β]
   [BoundedOrder γ] [BoundedOrder δ]
 
-/-- Reinterpret a `BoundedLatticeHom` as a `BoundedOrderHom`. -/
-def toBoundedOrderHom (f : BoundedLatticeHom α β) : BoundedOrderHom α β :=
-  { f, (f.toLatticeHom : α →o β) with }
-
 @[macro_inline]
 instance instFunLike : FunLike (BoundedLatticeHom α β) α β where
   coe f := f.toFun
@@ -364,6 +360,9 @@ instance instBoundedLatticeHomClass : BoundedLatticeHomClass (BoundedLatticeHom 
   map_inf f := f.map_inf'
   map_top f := f.map_top'
   map_bot f := f.map_bot'
+
+/-- Reinterpret a `BoundedLatticeHom` as a `BoundedOrderHom`. -/
+def toBoundedOrderHom (f : BoundedLatticeHom α β) : BoundedOrderHom α β := .ofClass f
 
 @[simp]
 protected lemma coe_ofClass [BoundedLatticeHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
