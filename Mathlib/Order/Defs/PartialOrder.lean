@@ -236,16 +236,16 @@ class IsDiscreteOrder (α : Type*) [p : PartialOrder α] where
 
 namespace IsDiscreteOrder
 
-theorem ge_eq {α : Type*} [PartialOrder α] [h : IsDiscreteOrder α]
+theorem ge_eq {α : Type*} [PartialOrder α] [IsDiscreteOrder α]
     {a b : α} (hab : b ≤ a) : a = b :=
-  (h.le_eq hab).symm
+  (le_eq hab).symm
 
 attribute [to_dual existing ge_eq] IsDiscreteOrder.le_eq
 
 @[to_dual ge_iff_eq]
-theorem le_iff_eq {α : Type*} [PartialOrder α] [h : IsDiscreteOrder α]
+theorem le_iff_eq {α : Type*} [PartialOrder α] [IsDiscreteOrder α]
     {a b : α} : a ≤ b ↔ a = b :=
-  ⟨ h.le_eq , le_of_eq ⟩
+  ⟨ le_eq , le_of_eq ⟩
 
 end IsDiscreteOrder
 
