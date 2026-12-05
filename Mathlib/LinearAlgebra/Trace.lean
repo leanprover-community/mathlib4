@@ -104,9 +104,12 @@ lemma trace_mul_cycle (f g h : M →ₗ[R] M) :
     trace R M (f * g * h) = trace R M (h * f * g) := by
   rw [trace_mul_comm, ← mul_assoc]
 
-lemma trace_mul_cycle' (f g h : M →ₗ[R] M) :
+lemma trace_mul_cycle_assoc (f g h : M →ₗ[R] M) :
     trace R M (f * (g * h)) = trace R M (h * (f * g)) := by
   rw [← mul_assoc, trace_mul_comm]
+
+@[deprecated (since := "2026-12-05")]
+alias trace_mul_cycle' := trace_mul_cycle_assoc
 
 lemma trace_lie_mul_eq {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     (f g h : M →ₗ[R] M) : trace R M (⁅f, g⁆ * h) = trace R M (f * ⁅g, h⁆) := by
@@ -120,7 +123,7 @@ theorem trace_mul_mul_inv (g : M →ₗ[R] M) (f : (M →ₗ[R] M)ˣ) :
 
 /-- The trace of an endomorphism is invariant under conjugation by an element of `GL(M)` -/
 @[simp]
-theorem trace_mul_mul_inv' (g : M →ₗ[R] M) (f : (M →ₗ[R] M)ˣ) :
+theorem trace_mul_mul_inv_assoc (g : M →ₗ[R] M) (f : (M →ₗ[R] M)ˣ) :
     trace R M (f * (g * f⁻¹)) = trace R M g := by
   simp [← mul_assoc]
 
@@ -132,7 +135,7 @@ theorem trace_inv_mul_mul (g : M →ₗ[R] M) (f : (M →ₗ[R] M)ˣ) :
 
 /-- The trace of an endomorphism is invariant under conjugation by an element of `GL(M)` -/
 @[simp]
-theorem trace_inv_mul_mul' (g : M →ₗ[R] M) (f : (M →ₗ[R] M)ˣ) :
+theorem trace_inv_mul_mul_assoc (g : M →ₗ[R] M) (f : (M →ₗ[R] M)ˣ) :
     trace R M (f⁻¹ * (g * f)) = trace R M g := by
   simp [← mul_assoc]
 
@@ -286,9 +289,12 @@ lemma trace_comp_cycle (f : M →ₗ[R] N) (g : N →ₗ[R] P) (h : P →ₗ[R] 
   rw [trace_comp_comm', comp_assoc]
 
 variable [Module.Free R M] [Module.Finite R M] [Module.Free R P] [Module.Finite R P] in
-lemma trace_comp_cycle' (f : M →ₗ[R] N) (g : N →ₗ[R] P) (h : P →ₗ[R] M) :
+lemma trace_comp_cycle_assoc (f : M →ₗ[R] N) (g : N →ₗ[R] P) (h : P →ₗ[R] M) :
     trace R P ((g ∘ₗ f) ∘ₗ h) = trace R M ((h ∘ₗ g) ∘ₗ f) := by
   rw [trace_comp_comm', ← comp_assoc]
+
+@[deprecated (since := "2026-12-05")]
+alias trace_comp_cycle' := trace_comp_cycle_assoc
 
 @[simp]
 theorem trace_conj (f : M →ₗ[R] M) (e : M ≃ₗ[R] N) : trace R N (e.conj f) = trace R M f := by
