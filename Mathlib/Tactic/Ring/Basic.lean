@@ -177,17 +177,27 @@ variable {R : Type*} [CommSemiring R] {n : ℕ} {a₁ a₂ a₃ : ℕ} {b₁ b�
 
 /-! ### Scalar multiplication by `ℕ` -/
 
-theorem natCast_nat (n) : ((Nat.rawCast n : ℕ) : R) = Nat.rawCast n := by simp
+theorem natCast_nat (n) {inst : AddMonoidWithOne ℕ}
+    (hinst : inst = Nat.instAddMonoidWithOne) :
+    ((@Nat.rawCast ℕ inst n : ℕ) : R) = Nat.rawCast n := by
+  subst hinst; simp
 
 theorem natCast_mul {a₁ a₃ : ℕ} (a₂) (_ : ((a₁ : ℕ) : R) = b₁)
-    (_ : ((a₃ : ℕ) : R) = b₃) : ((a₁ ^ a₂ * a₃ : ℕ) : R) = b₁ ^ a₂ * b₃ := by
-  subst_vars; simp
+    (_ : ((a₃ : ℕ) : R) = b₃) {instMul : HMul ℕ ℕ ℕ} {instPow : HPow ℕ ℕ ℕ}
+    (hMul : instMul = @instHMul ℕ instMulNat) (hPow : instPow = @instHPow ℕ ℕ inferInstance) :
+    ((@HMul.hMul ℕ ℕ ℕ instMul (@HPow.hPow ℕ ℕ ℕ instPow a₁ a₂) a₃ : ℕ) : R) = b₁ ^ a₂ * b₃ := by
+  subst hMul; subst hPow; subst_vars; simp
 
-theorem natCast_zero : ((0 : ℕ) : R) = 0 := Nat.cast_zero
+theorem natCast_zero {instZero : OfNat ℕ (nat_lit 0)}
+    (hZero : instZero = instOfNatNat (nat_lit 0)) :
+    ((@OfNat.ofNat ℕ (nat_lit 0) instZero : ℕ) : R) = 0 := by
+  subst hZero; exact Nat.cast_zero
 
 theorem natCast_add {a₁ a₂ : ℕ}
-    (_ : ((a₁ : ℕ) : R) = b₁) (_ : ((a₂ : ℕ) : R) = b₂) : ((a₁ + a₂ : ℕ) : R) = b₁ + b₂ := by
-  subst_vars; simp
+    (_ : ((a₁ : ℕ) : R) = b₁) (_ : ((a₂ : ℕ) : R) = b₂)
+    {instAdd : HAdd ℕ ℕ ℕ} (hAdd : instAdd = @instHAdd ℕ instAddNat) :
+    ((@HAdd.hAdd ℕ ℕ ℕ instAdd a₁ a₂ : ℕ) : R) = b₁ + b₂ := by
+  subst hAdd; subst_vars; simp
 
 mutual -- partial only to speed up compilation
 
@@ -215,15 +225,16 @@ partial def ExBase.evalNatCast {a : Q(ℕ)} (va : ExBase sβ a) : AtomM (Result 
 -/
 partial def ExProd.evalNatCast {a : Q(ℕ)} (va : ExProd sβ a) : AtomM (Result (ExProd sα) q($a)) :=
   match va with
-  | .const ⟨c, hc⟩ =>
+  | .const ⟨c, hc⟩ => do
+    assumeInstancesCommute
     have n : Q(ℕ) := a.appArg!
-    have : $a =Q Nat.rawCast $n := ⟨⟩
-    pure ⟨q(Nat.rawCast $n), .const ⟨c, hc⟩, q(natCast_nat (R := $α) $n)⟩
+    have : $a =Q @Nat.rawCast ℕ $(Common.instAddMonoidWithOneOfCS sβ) $n := ⟨⟩
+    pure ⟨q(Nat.rawCast $n), .const ⟨c, hc⟩, q(natCast_nat (R := $α) $n rfl)⟩
   | .mul (e := a₂) va₁ va₂ va₃ => do
     let ⟨_, vb₁, pb₁⟩ ← ExBase.evalNatCast va₁
     let ⟨_, vb₃, pb₃⟩ ← ExProd.evalNatCast va₃
     assumeInstancesCommute
-    pure ⟨_, .mul vb₁ va₂ vb₃, q(natCast_mul $a₂ $pb₁ $pb₃)⟩
+    pure ⟨_, .mul vb₁ va₂ vb₃, q(natCast_mul $a₂ $pb₁ $pb₃ rfl rfl)⟩
 
 /-- Applies `Nat.cast` to a nat polynomial to produce a polynomial in `α`.
 
@@ -233,11 +244,11 @@ partial def ExProd.evalNatCast {a : Q(ℕ)} (va : ExProd sβ a) : AtomM (Result 
 partial def ExSum.evalNatCast {a : Q(ℕ)} (va : ExSum sβ a) : AtomM (Result (ExSum sα) q($a)) := do
   assumeInstancesCommute
   match (dependent := true) va with
-  | .zero => pure ⟨_, .zero, q(natCast_zero (R := $α))⟩
+  | .zero => pure ⟨_, .zero, q(natCast_zero (R := $α) rfl)⟩
   | .add va₁ va₂ => do
     let ⟨_, vb₁, pb₁⟩ ← ExProd.evalNatCast va₁
     let ⟨_, vb₂, pb₂⟩ ← ExSum.evalNatCast va₂
-    pure ⟨_, .add vb₁ vb₂, q(natCast_add $pb₁ $pb₂)⟩
+    pure ⟨_, .add vb₁ vb₂, q(natCast_add $pb₁ $pb₂ rfl)⟩
 
 end
 
