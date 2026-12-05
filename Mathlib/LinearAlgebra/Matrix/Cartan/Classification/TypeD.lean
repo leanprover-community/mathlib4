@@ -28,7 +28,7 @@ path.
 
 public section
 
-open CartanMatrix
+open Function CartanMatrix
 
 namespace Matrix
 
@@ -115,7 +115,7 @@ private lemma addLeaf_D_one_submatrix_eq {n : ℕ} (hn : 8 ≤ n) (a b : ℤ) :
 affine `E₈`. -/
 private lemma not_isFiniteCartan_addLeaf_D_one_simple {n : ℕ} (hn : 8 ≤ n) :
     ¬ (addLeaf (D n) ⟨1, by lia⟩ (-1) (-1)).IsFiniteCartan := fun h ↦ by
-  have hg : Function.Injective
+  have hg : Injective
       (Fin.lastCases (Fin.last n) fun i : Fin 8 ↦ (⟨i, by lia⟩ : Fin n).castSucc) := by
     intro i j hij
     induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
@@ -123,15 +123,13 @@ private lemma not_isFiniteCartan_addLeaf_D_one_simple {n : ℕ} (hn : 8 ≤ n) :
       simp [Fin.ext_iff] at hij ⊢ <;> lia
   have h8 := h.submatrix hg
   rw [addLeaf_D_one_submatrix_eq hn] at h8
-  exact h8.mulVec_ne_zero Function.injective_id (x := ![3, 4, 6, 5, 4, 3, 2, 1, 2]) (by decide)
+  exact h8.mulVec_ne_zero injective_id (x := ![3, 4, 6, 5, 4, 3, 2, 1, 2]) (by decide)
     (by decide)
 
 /-- Leaf at `1`: a multiple bond is excluded; a simple bond gives `D₅`, `E₆`, `E₇`, `E₈` for
 `n = 4, 5, 6, 7` and contains affine `E₈` for `n ≥ 8`. -/
 private lemma hasDynkinType_addLeaf_D_one {n : ℕ} (hn : 4 ≤ n) {u : Fin n} (hu : (u : ℕ) = 1)
-    {a b : ℤ}
-    (hab : (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ)))
-    (h : (addLeaf (D n) u a b).IsFiniteCartan) :
+    {a b : ℤ} (hab : (a, b) ∈ bondPairs) (h : (addLeaf (D n) u a b).IsFiniteCartan) :
     (addLeaf (D n) u a b).HasDynkinType := by
   obtain ⟨rfl, rfl⟩ | hm := eq_neg_one_or_two_le_mul_of_mem hab
   swap
@@ -158,7 +156,7 @@ finite Cartan matrix. The hypothesis `hD` only serves to exclude `D₂`, which i
 nodes. -/
 theorem IsFiniteCartan.hasDynkinType_addLeaf_D {n : ℕ} {u : Fin n} {a b : ℤ}
     (h : (addLeaf (D n) u a b).IsFiniteCartan)
-    (hab : (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ)))
+    (hab : (a, b) ∈ bondPairs)
     (hD : (D n).IsIndecomposable) :
     (addLeaf (D n) u a b).HasDynkinType := by
   obtain rfl | rfl | rfl | rfl | hn : n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 3 ∨ 4 ≤ n := by lia
