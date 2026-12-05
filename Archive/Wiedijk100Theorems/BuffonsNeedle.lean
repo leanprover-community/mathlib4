@@ -29,22 +29,15 @@ vertical line if its projection onto the x-axis contains `0`.
 
 We define a random variable `N : Ω → ℝ` that is `1` if the needle crosses a vertical line, and `0`
 otherwise. This is defined as `fun ω => Set.indicator (needleProjX l (B ω).1 (B ω).2) 1 0`.
-f
-As in many references, the problem is split into two cases, `l ≤ d` (`buffon_short`), and `d ≤ l`
-(`buffon_long`). For both cases, we show that
+
+As in many references, the result is stated in two cases, `l ≤ d` (`buffon_short`), and `d ≤ l`
+(`buffon_long`). We first show that
 ```lean
 ℙ[N] = (d * π) ⁻¹ *
     ∫ θ in 0..π,
       ∫ x in Set.Icc (-d / 2) (d / 2) ∩ Set.Icc (-θ.sin * l / 2) (θ.sin * l / 2), 1
 ```
-In the short case `l ≤ d`, we show that `[-l * θ.sin/2, l * θ.sin/2] ⊆ [-d/2, d/2]`
-(`short_needle_inter_eq`), and therefore the inner integral simplifies to
-```lean
-∫ x in (-θ.sin * l / 2)..(θ.sin * l / 2), 1 = θ.sin * l
-```
-Which then concludes in the short case being `ℙ[N] = (2 * l) / (d * π)`.
-
-In the long case, `l ≤ d` (`buffon_long`), we show the outer integral simplifies to
+Then we show the outer integral simplifies to
 ```lean
 ∫ θ in 0..π, min d (θ.sin * l)
 ```
@@ -60,6 +53,8 @@ We then show the two integrals equal their respective values `l - √(l^2 - d^2)
 ```lean
 ℙ[N] = (2 * l) / (d * π) - 2 / (d * π) * (√(l^2 - d^2) + d * (d / l).arcsin) + 1
 ```
+The computation above does not actually use `d ≤ l`: when `l ≤ d`, we have `(d / l).arcsin = π / 2`
+and `√(l^2 - d^2) = 0` by Mathlib's conventions, so `buffon_short` follows from `buffon_long`.
 
 ## References
 
@@ -188,8 +183,6 @@ needle crossing a line to a double integral.
 ∫ (θ : ℝ) in Set.Icc 0 π,
   ∫ (x : ℝ) in Set.Icc (-d / 2) (d / 2) ∩ Set.Icc (-θ.sin * l / 2) (θ.sin * l / 2), 1
 ```
-The domain of the inner integral is simpler in the short case, where the intersection is
-equal to `Set.Icc (-θ.sin * l / 2) (θ.sin * l / 2)` by `short_needle_inter_eq`.
 -/
 lemma buffon_integral :
     𝔼[N l B] = (d * π)⁻¹ *
@@ -235,6 +228,8 @@ From `buffon_integral`, in both the short and the long case, we have
 With this lemma, in the short case, the inner integral's domain simplifies to
 `Set.Icc (-θ.sin * l / 2) (θ.sin * l / 2)`.
 -/
+@[deprecated "No replacement: `buffon_short` is now derived from `buffon_long`."
+  (since := "2026-12-05")]
 lemma short_needle_inter_eq (h : l ≤ d) (θ : ℝ) :
     Set.Icc (-d / 2) (d / 2) ∩ Set.Icc (-θ.sin * l / 2) (θ.sin * l / 2) =
     Set.Icc (-θ.sin * l / 2) (θ.sin * l / 2) := by
