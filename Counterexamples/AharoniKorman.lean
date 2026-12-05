@@ -71,8 +71,6 @@ aim of reaching a contradiction (as then, no such partition can exist). We may f
 
 @[expose] public section
 
-attribute [aesop 2 simp] Set.subset_def Finset.subset_iff
-
 /-- A type synonym on ℕ³ on which we will construct Hollom's partial order P_5. -/
 @[ext]
 structure Hollom where
