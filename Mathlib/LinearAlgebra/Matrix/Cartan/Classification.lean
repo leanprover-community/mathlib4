@@ -20,27 +20,11 @@ import Mathlib.LinearAlgebra.Matrix.Cartan.Classification.TypeE
 We prove that every indecomposable finite Cartan matrix is, after relabelling its index set, one
 of `Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂`.
 
-## Proof outline
-
-We use induction on the number of indices.
-
-1. Some index `v` is joined to exactly one other index `u`, by
-   `Matrix.IsFiniteCartan.exists_ne_and_apply_ne_zero_and`. Removing `v` does not disconnect the
-   Dynkin diagram `Matrix.dynkinGraph`, by
-   `SimpleGraph.Connected.induce_compl_singleton_of_degree_eq_one`, so by induction the
-   remaining matrix is a relabelling of one of the matrices `K` above.
-2. After relabelling, `M` is `addLeaf K u a b`, where `a = M u v` and `b = M v u`.
-3. For each `K`, the files `Classification/TypeA.lean`, …, `Classification/Exceptional.lean`
-   check all possible `u`, `a` and `b`. Either the result has Dynkin type, or it is not a finite
-   Cartan matrix because
-   * a path of simple bonds has at least four bonds to the other indices, contradicting
-     `Matrix.IsFiniteCartan.sum_mul_lt_four_of_path`, or
-   * it contains one of the affine diagrams `E₆⁽¹⁾`, `E₇⁽¹⁾`, `E₈⁽¹⁾`, `F₄⁽¹⁾`, whose matrices have
-     non-trivial kernel, contradicting `Matrix.IsFiniteCartan.det_pos`.
-
-Unlike [humphreys1972] §11.4, we do not first determine the possible shapes of the Dynkin
-diagram: since `K` is known explicitly at each step, the relabelling is built one index at a
-time.
+The proof is by induction on the number of indices. An indecomposable finite Cartan matrix `M`
+has an index `v` joined to exactly one other index `u`, and removing `v` leaves an indecomposable
+finite Cartan matrix. By induction this is a relabelling of one of the matrices above, say `K`, so
+`M` is a relabelling of `addLeaf K u (M u v) (M v u)`. The files `Classification/TypeA.lean`, …,
+`Classification/Exceptional.lean` treat each `K`.
 
 ## Main results
 
@@ -108,9 +92,9 @@ namespace IsFiniteCartan
 variable {M : Matrix ι ι ℤ} (hM : M.IsFiniteCartan)
 include hM
 
-/-- Let `v` be joined only to `u`, and suppose that removing `v` from `M` gives a relabelling of
-`K`. If attaching a leaf to `K` gives a matrix of Dynkin type whenever it gives a finite Cartan
-matrix, then `M` has Dynkin type. -/
+/-- Suppose that `v` is joined only to `u`, that removing `v` from `M` gives a relabelling of `K`,
+and that every finite Cartan matrix of the form `addLeaf K u' a b` has Dynkin type. Then `M` has
+Dynkin type. -/
 lemma hasDynkinType_of_leaf {u v : ι} (huv : u ≠ v) (hu : M u v ≠ 0)
     (honly : ∀ w, w ≠ v → w ≠ u → M w v = 0) {k : ℕ} {K : Matrix (Fin k) (Fin k) ℤ}
     (e : ({v}ᶜ : Set ι) ≃ Fin k)
