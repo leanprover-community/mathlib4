@@ -790,7 +790,8 @@ theorem sInf_toNonUnitalSubsemiring (S : Set (NonUnitalSubalgebra R A)) :
 
 @[simp, norm_cast]
 theorem coe_iInf {ι : Sort*} {S : ι → NonUnitalSubalgebra R A} :
-    (↑(⨅ i, S i) : Set A) = ⋂ i, S i := by simp [iInf]
+    (↑(⨅ i, S i) : Set A) = ⋂ i, S i := by
+  rw [iInf]; simp
 
 @[simp]
 theorem mem_iInf {ι : Sort*} {S : ι → NonUnitalSubalgebra R A} {x : A} :

@@ -690,7 +690,7 @@ theorem sInf_toSubalgebra (S : Set (StarSubalgebra R A)) :
 
 @[simp, norm_cast]
 theorem coe_iInf {ι : Sort*} {S : ι → StarSubalgebra R A} : (↑(⨅ i, S i) : Set A) = ⋂ i, S i := by
-  simp [iInf]
+  rw [iInf]; simp
 
 @[simp]
 theorem mem_iInf {ι : Sort*} {S : ι → StarSubalgebra R A} {x : A} :

@@ -818,7 +818,8 @@ theorem sInf_toNonUnitalSubalgebra (S : Set (NonUnitalStarSubalgebra R A)) :
 
 @[simp, norm_cast]
 theorem coe_iInf {ι : Sort*} {S : ι → NonUnitalStarSubalgebra R A} :
-    (↑(⨅ i, S i) : Set A) = ⋂ i, S i := by simp [iInf]
+    (↑(⨅ i, S i) : Set A) = ⋂ i, S i := by
+  rw [iInf]; simp
 
 @[simp]
 theorem mem_iInf {ι : Sort*} {S : ι → NonUnitalStarSubalgebra R A} {x : A} :

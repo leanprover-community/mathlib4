@@ -686,7 +686,7 @@ theorem coe_sInf [DecidableLE α] (S : Set (Interval α)) : ↑(sInf S) = ⋂ s 
 
 @[simp, norm_cast]
 theorem coe_iInf [DecidableLE α] (f : ι → Interval α) :
-    ↑(⨅ i, f i) = ⋂ i, (f i : Set α) := by simp [iInf]
+    ↑(⨅ i, f i) = ⋂ i, (f i : Set α) := by rw [iInf]; simp
 
 @[norm_cast]
 theorem coe_iInf₂ [DecidableLE α] (f : ∀ i, κ i → Interval α) :
