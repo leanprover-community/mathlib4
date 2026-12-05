@@ -258,12 +258,12 @@ theorem inv_lt_inv_iff : a⁻¹ < b⁻¹ ↔ b < a := by
 @[to_additive]
 theorem inv_lt : a⁻¹ < b ↔ b⁻¹ < a := by rw [← inv_lt_inv_iff, inv_inv]
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.neg_lt] alias inv_lt' := inv_lt
+@[deprecated (since := "2026-11-22"), to_additive existing neg_lt] alias inv_lt' := inv_lt
 
 @[to_additive]
 theorem lt_inv : a < b⁻¹ ↔ b < a⁻¹ := by rw [← inv_lt_inv_iff, inv_inv]
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.lt_neg] alias lt_inv' := lt_inv
+@[deprecated (since := "2026-11-22"), to_additive existing lt_neg] alias lt_inv' := lt_inv
 
 alias ⟨lt_inv_of_lt_inv, _⟩ := lt_inv
 
@@ -273,7 +273,7 @@ alias ⟨inv_lt_of_inv_lt, _⟩ := inv_lt
 
 attribute [to_additive] inv_lt_of_inv_lt
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.neg_lt_of_neg_lt]
+@[deprecated (since := "2026-11-22"), to_additive existing neg_lt_of_neg_lt]
 alias inv_lt_of_inv_lt' := inv_lt_of_inv_lt
 
 @[to_additive]
@@ -370,7 +370,7 @@ theorem mul_inv_le_iff_le_mul' : a * b⁻¹ ≤ c ↔ a ≤ b * c := by
 theorem mul_inv_le_mul_inv_iff : a * b⁻¹ ≤ c * d⁻¹ ↔ a * d ≤ c * b := by
   rw [mul_comm c, mul_inv_le_inv_mul_iff, mul_comm]
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.add_neg_le_add_neg_iff]
+@[deprecated (since := "2026-11-22"), to_additive existing add_neg_le_add_neg_iff]
 alias mul_inv_le_mul_inv_iff' := mul_inv_le_mul_inv_iff
 
 end LE
@@ -393,7 +393,7 @@ alias mul_inv_lt_iff_le_mul' := mul_inv_lt_iff_le_mul
 theorem mul_inv_lt_mul_inv_iff : a * b⁻¹ < c * d⁻¹ ↔ a * d < c * b := by
   rw [mul_comm c, mul_inv_lt_inv_mul_iff, mul_comm]
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.add_neg_lt_add_neg_iff]
+@[deprecated (since := "2026-11-22"), to_additive existing add_neg_lt_add_neg_iff]
 alias mul_inv_lt_mul_inv_iff' := mul_inv_lt_mul_inv_iff
 
 end LT
@@ -424,7 +424,7 @@ alias inv_lt_one := Left.inv_lt_one_iff
 
 attribute [to_additive neg_lt_zero] inv_lt_one
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.neg_lt_zero]
+@[deprecated (since := "2026-11-22"), to_additive existing neg_lt_zero]
 alias inv_lt_one' := inv_lt_one
 
 alias ⟨inv_of_one_lt_inv, _⟩ := Left.one_lt_inv_iff
@@ -469,21 +469,21 @@ alias inv_le_one := Left.inv_le_one_iff
 
 attribute [to_additive] inv_le_one
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.neg_nonpos]
+@[deprecated (since := "2026-11-22"), to_additive existing neg_nonpos]
 alias inv_le_one' := inv_le_one
 
 alias one_le_inv := Left.one_le_inv_iff
 
 attribute [to_additive neg_nonneg] one_le_inv
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.neg_nonneg]
+@[deprecated (since := "2026-11-22"), to_additive existing neg_nonneg]
 alias one_le_inv' := one_le_inv
 
 alias one_lt_inv := Left.one_lt_inv_iff
 
 attribute [to_additive neg_pos] one_lt_inv
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.neg_pos]
+@[deprecated (since := "2026-11-22"), to_additive existing neg_pos]
 alias one_lt_inv' := one_lt_inv
 
 --  Most of the lemmas that are primed in this section appear in ordered_field.
@@ -504,7 +504,7 @@ theorem div_le_div_iff_right (c : α) : a / c ≤ b / c ↔ a ≤ b := by
 theorem div_le_div_right (h : a ≤ b) (c : α) : a / c ≤ b / c :=
   (div_le_div_iff_right c).2 h
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.sub_le_sub_right]
+@[deprecated (since := "2026-11-22"), to_additive existing sub_le_sub_right]
 alias div_le_div_right' := div_le_div_right
 
 @[to_additive (attr := simp) sub_nonneg]
@@ -555,7 +555,7 @@ theorem div_le_div_iff_left (a : α) : a / b ≤ a / c ↔ c ≤ b := by
 theorem div_le_div_left (h : a ≤ b) (c : α) : c / b ≤ c / a :=
   (div_le_div_iff_left c).2 h
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.sub_le_sub_left]
+@[deprecated (since := "2026-11-22"), to_additive existing sub_le_sub_left]
 alias div_le_div_left' := div_le_div_left
 
 end Left
@@ -576,7 +576,7 @@ additional assumptions. -/
 theorem div_le_div_iff : a / b ≤ c / d ↔ a * d ≤ c * b := by
   simpa only [div_eq_mul_inv] using mul_inv_le_mul_inv_iff
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.sub_le_sub_iff]
+@[deprecated (since := "2026-11-22"), to_additive existing sub_le_sub_iff]
 alias div_le_div_iff' := div_le_div_iff
 
 @[to_additive]
@@ -615,7 +615,7 @@ theorem div_le_div (hab : a ≤ b) (hcd : c ≤ d) : a / d ≤ b / c := by
   rw [div_eq_mul_inv, div_eq_mul_inv, mul_comm b, mul_inv_le_inv_mul_iff, mul_comm]
   exact mul_le_mul' hab hcd
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.sub_le_sub]
+@[deprecated (since := "2026-11-22"), to_additive existing sub_le_sub]
 alias div_le_div'' := div_le_div
 
 end Preorder
@@ -640,7 +640,7 @@ theorem div_lt_div_iff_right (c : α) : a / c < b / c ↔ a < b := by
 theorem div_lt_div_right (h : a < b) (c : α) : a / c < b / c :=
   (div_lt_div_iff_right c).2 h
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.sub_lt_sub_right]
+@[deprecated (since := "2026-11-22"), to_additive existing sub_lt_sub_right]
 alias div_lt_div_right' := div_lt_div_right
 
 @[to_additive (attr := simp) sub_pos]
@@ -689,7 +689,7 @@ theorem inv_lt_div_iff_lt_mul : a⁻¹ < b / c ↔ c < a * b := by
 theorem div_lt_div_left (h : a < b) (c : α) : c / b < c / a :=
   (div_lt_div_iff_left c).2 h
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.sub_lt_sub_left]
+@[deprecated (since := "2026-11-22"), to_additive existing sub_lt_sub_left]
 alias div_lt_div_left' := div_lt_div_left
 
 end Left
@@ -708,7 +708,7 @@ variable [LT α] [MulLeftStrictMono α] {a b c d : α}
 theorem div_lt_div_iff : a / b < c / d ↔ a * d < c * b := by
   simpa only [div_eq_mul_inv] using mul_inv_lt_mul_inv_iff
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.sub_lt_sub_iff]
+@[deprecated (since := "2026-11-22"), to_additive existing sub_lt_sub_iff]
 alias div_lt_div_iff' := div_lt_div_iff
 
 @[to_additive]
@@ -744,7 +744,7 @@ theorem div_lt_div (hab : a < b) (hcd : c < d) : a / d < b / c := by
   rw [div_eq_mul_inv, div_eq_mul_inv, mul_comm b, mul_inv_lt_inv_mul_iff, mul_comm]
   exact mul_lt_mul_of_lt_of_lt hab hcd
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.sub_lt_sub]
+@[deprecated (since := "2026-11-22"), to_additive existing sub_lt_sub]
 alias div_lt_div'' := div_lt_div
 
 end Preorder
@@ -766,7 +766,7 @@ variable [Group α] [LinearOrder α]
 theorem cmp_div_one [MulRightMono α] (a b : α) :
     cmp (a / b) 1 = cmp a b := by rw [← cmp_mul_right _ _ b, one_mul, div_mul_cancel]
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.cmp_sub_zero]
+@[deprecated (since := "2026-11-22"), to_additive existing cmp_sub_zero]
 alias cmp_div_one' := cmp_div_one
 
 variable [MulLeftMono α]

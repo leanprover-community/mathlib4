@@ -54,7 +54,7 @@ theorem Icc_mul_Icc_subset (a b c d : α) : Icc a b * Icc c d ⊆ Icc (a * c) (b
   rintro x ⟨y, ⟨hya, hyb⟩, z, ⟨hzc, hzd⟩, rfl⟩
   exact ⟨mul_le_mul' hya hzc, mul_le_mul' hyb hzd⟩
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.Set.Icc_add_Icc_subset]
+@[deprecated (since := "2026-11-22"), to_additive existing Icc_add_Icc_subset]
 alias Icc_mul_Icc_subset' := Set.Icc_mul_Icc_subset
 
 @[to_additive]
@@ -62,7 +62,7 @@ theorem Iic_mul_Iic_subset (a b : α) : Iic a * Iic b ⊆ Iic (a * b) := by
   rintro x ⟨y, hya, z, hzb, rfl⟩
   exact mul_le_mul' hya hzb
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.Set.Iic_add_Iic_subset]
+@[deprecated (since := "2026-11-22"), to_additive existing Iic_add_Iic_subset]
 alias Iic_mul_Iic_subset' := Set.Iic_mul_Iic_subset
 
 @[to_additive]
@@ -70,7 +70,7 @@ theorem Ici_mul_Ici_subset (a b : α) : Ici a * Ici b ⊆ Ici (a * b) := by
   rintro x ⟨y, hya, z, hzb, rfl⟩
   exact mul_le_mul' hya hzb
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.Set.Ici_add_Ici_subset]
+@[deprecated (since := "2026-11-22"), to_additive existing Ici_add_Ici_subset]
 alias Ici_mul_Ici_subset' := Set.Ici_mul_Ici_subset
 
 end ContravariantLE
@@ -86,7 +86,7 @@ theorem Icc_mul_Ico_subset (a b c d : α) : Icc a b * Ico c d ⊆ Ico (a * c) (b
   rintro x ⟨y, ⟨hya, hyb⟩, z, ⟨hzc, hzd⟩, rfl⟩
   exact ⟨mul_le_mul' hya hzc, mul_lt_mul_of_le_of_lt hyb hzd⟩
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.Set.Icc_add_Ico_subset]
+@[deprecated (since := "2026-11-22"), to_additive existing Icc_add_Ico_subset]
 alias Icc_mul_Ico_subset' := Set.Icc_mul_Ico_subset
 
 @[to_additive]
@@ -96,7 +96,7 @@ theorem Ico_mul_Icc_subset (a b c d : α) : Ico a b * Icc c d ⊆ Ico (a * c) (b
   rintro x ⟨y, ⟨hya, hyb⟩, z, ⟨hzc, hzd⟩, rfl⟩
   exact ⟨mul_le_mul' hya hzc, mul_lt_mul_of_lt_of_le hyb hzd⟩
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.Set.Ico_add_Icc_subset]
+@[deprecated (since := "2026-11-22"), to_additive existing Ico_add_Icc_subset]
 alias Ico_mul_Icc_subset' := Set.Ico_mul_Icc_subset
 
 @[to_additive]
@@ -106,7 +106,7 @@ theorem Ioc_mul_Ico_subset (a b c d : α) : Ioc a b * Ico c d ⊆ Ioo (a * c) (b
   rintro x ⟨y, ⟨hya, hyb⟩, z, ⟨hzc, hzd⟩, rfl⟩
   exact ⟨mul_lt_mul_of_lt_of_le hya hzc, mul_lt_mul_of_le_of_lt hyb hzd⟩
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.Set.Ioc_add_Ico_subset]
+@[deprecated (since := "2026-11-22"), to_additive existing Ioc_add_Ico_subset]
 alias Ioc_mul_Ico_subset' := Set.Ioc_mul_Ico_subset
 
 @[to_additive]
@@ -116,7 +116,7 @@ theorem Ico_mul_Ioc_subset (a b c d : α) : Ico a b * Ioc c d ⊆ Ioo (a * c) (b
   rintro x ⟨y, ⟨hya, hyb⟩, z, ⟨hzc, hzd⟩, rfl⟩
   exact ⟨mul_lt_mul_of_le_of_lt hya hzc, mul_lt_mul_of_lt_of_le hyb hzd⟩
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.Set.Ico_add_Ioc_subset]
+@[deprecated (since := "2026-11-22"), to_additive existing Ico_add_Ioc_subset]
 alias Ico_mul_Ioc_subset' := Set.Ico_mul_Ioc_subset
 
 @[to_additive]
@@ -125,7 +125,7 @@ theorem Iic_mul_Iio_subset (a b : α) : Iic a * Iio b ⊆ Iio (a * b) := by
   rintro x ⟨y, hya, z, hzb, rfl⟩
   exact mul_lt_mul_of_le_of_lt hya hzb
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.Set.Iic_add_Iio_subset]
+@[deprecated (since := "2026-11-22"), to_additive existing Iic_add_Iio_subset]
 alias Iic_mul_Iio_subset' := Set.Iic_mul_Iio_subset
 
 @[to_additive]
@@ -134,7 +134,7 @@ theorem Iio_mul_Iic_subset (a b : α) : Iio a * Iic b ⊆ Iio (a * b) := by
   rintro x ⟨y, hya, z, hzb, rfl⟩
   exact mul_lt_mul_of_lt_of_le hya hzb
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.Set.Iio_add_Iic_subset]
+@[deprecated (since := "2026-11-22"), to_additive existing Iio_add_Iic_subset]
 alias Iio_mul_Iic_subset' := Set.Iio_mul_Iic_subset
 
 @[to_additive]
@@ -143,7 +143,7 @@ theorem Ioi_mul_Ici_subset (a b : α) : Ioi a * Ici b ⊆ Ioi (a * b) := by
   rintro x ⟨y, hya, z, hzb, rfl⟩
   exact mul_lt_mul_of_lt_of_le hya hzb
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.Set.Ioi_add_Ici_subset]
+@[deprecated (since := "2026-11-22"), to_additive existing Ioi_add_Ici_subset]
 alias Ioi_mul_Ici_subset' := Set.Ioi_mul_Ici_subset
 
 @[to_additive]
@@ -152,7 +152,7 @@ theorem Ici_mul_Ioi_subset (a b : α) : Ici a * Ioi b ⊆ Ioi (a * b) := by
   rintro x ⟨y, hya, z, hzb, rfl⟩
   exact mul_lt_mul_of_le_of_lt hya hzb
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.Set.Ici_add_Ioi_subset]
+@[deprecated (since := "2026-11-22"), to_additive existing Ici_add_Ioi_subset]
 alias Ici_mul_Ioi_subset' := Set.Ici_mul_Ioi_subset
 
 end ContravariantLT
@@ -213,7 +213,7 @@ lemma inv_Ioo (a b : α) : (Ioo a b)⁻¹ = Ioo b⁻¹ a⁻¹ := by simp [← Io
 lemma Icc_div_Icc_subset (a b c d : α) : Icc a b / Icc c d ⊆ Icc (a / d) (b / c) := by
   simp only [div_eq_mul_inv, inv_Icc, Icc_mul_Icc_subset]
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.Set.Icc_sub_Icc_subset]
+@[deprecated (since := "2026-11-22"), to_additive existing Icc_sub_Icc_subset]
 alias Icc_div_Icc_subset' := Set.Icc_div_Icc_subset
 
 /-!

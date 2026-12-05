@@ -356,7 +356,7 @@ theorem min_mul_min_le_min_mul_mul : min a c * min b d ≤ min (a * b) (c * d) :
   le_min (mul_le_mul' (min_le_left _ _) <| min_le_left _ _) <|
     mul_le_mul' (min_le_right _ _) <| min_le_right _ _
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.min_add_min_le_min_add_add]
+@[deprecated (since := "2026-11-22"), to_additive existing min_add_min_le_min_add_add]
 alias min_mul_min_le_min_mul_mul' := min_mul_min_le_min_mul_mul
 
 end LinearOrder
@@ -736,7 +736,7 @@ alias Right.one_lt_mul' := lt_mul_of_one_lt_of_lt'
 @[to_additive]
 alias mul_le_one := Left.mul_le_one
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.add_nonpos]
+@[deprecated (since := "2026-11-22"), to_additive existing add_nonpos]
 alias mul_le_one' := mul_le_one
 
 @[to_additive add_neg_of_nonpos_of_neg]
@@ -905,7 +905,7 @@ theorem Monotone.const_mul' [MulLeftMono α] (hf : Monotone f) (a : α) : Monoto
 theorem MonotoneOn.const_mul [MulLeftMono α] (hf : MonotoneOn f s) (a : α) :
     MonotoneOn (fun x => a * f x) s := mul_right_mono.comp_monotoneOn hf
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.MonotoneOn.const_add]
+@[deprecated (since := "2026-11-22"), to_additive existing const_add]
 alias MonotoneOn.const_mul' := MonotoneOn.const_mul
 
 @[to_additive const_add]
@@ -916,7 +916,7 @@ theorem Antitone.const_mul' [MulLeftMono α] (hf : Antitone f) (a : α) : Antito
 theorem AntitoneOn.const_mul [MulLeftMono α] (hf : AntitoneOn f s) (a : α) :
     AntitoneOn (fun x => a * f x) s := mul_right_mono.comp_antitoneOn hf
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.AntitoneOn.const_add]
+@[deprecated (since := "2026-11-22"), to_additive existing const_add]
 alias AntitoneOn.const_mul' := AntitoneOn.const_mul
 
 @[to_additive add_const]
@@ -927,7 +927,7 @@ theorem Monotone.mul_const' [MulRightMono α] (hf : Monotone f) (a : α) :
 theorem MonotoneOn.mul_const [MulRightMono α] (hf : MonotoneOn f s) (a : α) :
     MonotoneOn (fun x => f x * a) s := mul_left_mono.comp_monotoneOn hf
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.MonotoneOn.add_const]
+@[deprecated (since := "2026-11-22"), to_additive existing add_const]
 alias MonotoneOn.mul_const' := MonotoneOn.mul_const
 
 @[to_additive add_const]
@@ -938,7 +938,7 @@ theorem Antitone.mul_const' [MulRightMono α] (hf : Antitone f) (a : α) : Antit
 theorem AntitoneOn.mul_const [MulRightMono α] (hf : AntitoneOn f s) (a : α) :
     AntitoneOn (fun x => f x * a) s := mul_left_mono.comp_antitoneOn hf
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.AntitoneOn.add_const]
+@[deprecated (since := "2026-11-22"), to_additive existing add_const]
 alias AntitoneOn.mul_const' := AntitoneOn.mul_const
 
 /-- The product of two monotone functions is monotone. -/
@@ -967,7 +967,7 @@ protected theorem AntitoneOn.mul [MulLeftMono α]
     AntitoneOn (fun x => f x * g x) s :=
   fun _ hx _ hy h => mul_le_mul' (hf hx hy h) (hg hx hy h)
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.AntitoneOn.add]
+@[deprecated (since := "2026-11-22"), to_additive existing add]
 alias AntitoneOn.mul' := AntitoneOn.mul
 
 section Left
@@ -983,7 +983,7 @@ theorem StrictMonoOn.const_mul (hf : StrictMonoOn f s) (c : α) :
     StrictMonoOn (fun x => c * f x) s :=
   fun _ ha _ hb ab => mul_lt_mul_right (hf ha hb ab) c
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.StrictMonoOn.const_add]
+@[deprecated (since := "2026-11-22"), to_additive existing const_add]
 alias StrictMonoOn.const_mul' := StrictMonoOn.const_mul
 
 @[to_additive const_add]
@@ -995,7 +995,7 @@ theorem StrictAntiOn.const_mul (hf : StrictAntiOn f s) (c : α) :
     StrictAntiOn (fun x => c * f x) s :=
   fun _ ha _ hb ab => mul_lt_mul_right (hf ha hb ab) c
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.StrictAntiOn.const_add]
+@[deprecated (since := "2026-11-22"), to_additive existing const_add]
 alias StrictAntiOn.const_mul' := StrictAntiOn.const_mul
 
 end Left
@@ -1013,7 +1013,7 @@ theorem StrictMonoOn.mul_const (hf : StrictMonoOn f s) (c : α) :
     StrictMonoOn (fun x => f x * c) s :=
   fun _ ha _ hb ab => mul_lt_mul_left (hf ha hb ab) c
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.StrictMonoOn.add_const]
+@[deprecated (since := "2026-11-22"), to_additive existing add_const]
 alias StrictMonoOn.mul_const' := StrictMonoOn.mul_const
 
 @[to_additive add_const]
@@ -1025,7 +1025,7 @@ theorem StrictAntiOn.mul_const (hf : StrictAntiOn f s) (c : α) :
     StrictAntiOn (fun x => f x * c) s :=
   fun _ ha _ hb ab => mul_lt_mul_left (hf ha hb ab) c
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.StrictAntiOn.add_const]
+@[deprecated (since := "2026-11-22"), to_additive existing add_const]
 alias StrictAntiOn.mul_const' := StrictAntiOn.mul_const
 
 end Right
@@ -1044,7 +1044,7 @@ protected theorem StrictMonoOn.mul [MulLeftStrictMono α]
     StrictMonoOn (fun x => f x * g x) s :=
   fun _ ha _ hb ab => mul_lt_mul_of_lt_of_lt (hf ha hb ab) (hg ha hb ab)
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.StrictMonoOn.add]
+@[deprecated (since := "2026-11-22"), to_additive existing add]
 alias StrictMonoOn.mul' := StrictMonoOn.mul
 
 /-- The product of two strictly antitone functions is strictly antitone. -/
@@ -1054,7 +1054,7 @@ protected theorem StrictAnti.mul [MulLeftStrictMono α]
     StrictAnti fun x => f x * g x :=
   fun _ _ ab => mul_lt_mul_of_lt_of_lt (hf ab) (hg ab)
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.StrictAnti.add]
+@[deprecated (since := "2026-11-22"), to_additive existing add]
 alias StrictAnti.mul' := StrictAnti.mul
 
 /-- The product of two strictly antitone functions is strictly antitone. -/
@@ -1064,7 +1064,7 @@ protected theorem StrictAntiOn.mul [MulLeftStrictMono α]
     StrictAntiOn (fun x => f x * g x) s :=
   fun _ ha _ hb ab => mul_lt_mul_of_lt_of_lt (hf ha hb ab) (hg ha hb ab)
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.StrictAntiOn.add]
+@[deprecated (since := "2026-11-22"), to_additive existing add]
 alias StrictAntiOn.mul' := StrictAntiOn.mul
 
 /-- The product of a monotone function and a strictly monotone function is strictly monotone. -/
@@ -1084,7 +1084,7 @@ theorem MonotoneOn.mul_strictMono [MulLeftStrictMono α]
     (hg : StrictMonoOn g s) : StrictMonoOn (fun x => f x * g x) s :=
   fun _ hx _ hy h => mul_lt_mul_of_le_of_lt (hf hx hy h.le) (hg hx hy h)
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.MonotoneOn.add_strictMono]
+@[deprecated (since := "2026-11-22"), to_additive existing add_strictMono]
 alias MonotoneOn.mul_strictMono' := MonotoneOn.mul_strictMono
 
 /-- The product of an antitone function and a strictly antitone function is strictly antitone. -/
@@ -1096,7 +1096,7 @@ theorem Antitone.mul_strictAnti [MulLeftStrictMono α]
     StrictAnti fun x => f x * g x :=
   fun _ _ h => mul_lt_mul_of_le_of_lt (hf h.le) (hg h)
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.Antitone.add_strictAnti]
+@[deprecated (since := "2026-11-22"), to_additive existing add_strictAnti]
 alias Antitone.mul_strictAnti' := Antitone.mul_strictAnti
 
 /-- The product of an antitone function and a strictly antitone function is strictly antitone. -/
@@ -1108,7 +1108,7 @@ theorem AntitoneOn.mul_strictAnti [MulLeftStrictMono α]
     StrictAntiOn (fun x => f x * g x) s :=
   fun _ hx _ hy h => mul_lt_mul_of_le_of_lt (hf hx hy h.le) (hg hx hy h)
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.AntitoneOn.add_strictAnti]
+@[deprecated (since := "2026-11-22"), to_additive existing add_strictAnti]
 alias AntitoneOn.mul_strictAnti' := AntitoneOn.mul_strictAnti
 
 variable [MulLeftMono α] [MulRightStrictMono α]
@@ -1127,7 +1127,7 @@ theorem StrictMonoOn.mul_monotone (hf : StrictMonoOn f s) (hg : MonotoneOn g s) 
     StrictMonoOn (fun x => f x * g x) s :=
   fun _ hx _ hy h => mul_lt_mul_of_lt_of_le (hf hx hy h) (hg hx hy h.le)
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.StrictMonoOn.add_monotone]
+@[deprecated (since := "2026-11-22"), to_additive existing add_monotone]
 alias StrictMonoOn.mul_monotone' := StrictMonoOn.mul_monotone
 
 /-- The product of a strictly antitone function and an antitone function is strictly antitone. -/
@@ -1137,7 +1137,7 @@ theorem StrictAnti.mul_antitone (hf : StrictAnti f) (hg : Antitone g) :
     StrictAnti fun x => f x * g x :=
   fun _ _ h => mul_lt_mul_of_lt_of_le (hf h) (hg h.le)
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.StrictAnti.add_antitone]
+@[deprecated (since := "2026-11-22"), to_additive existing add_antitone]
 alias StrictAnti.mul_antitone' := StrictAnti.mul_antitone
 
 /-- The product of a strictly antitone function and an antitone function is strictly antitone. -/
@@ -1147,7 +1147,7 @@ theorem StrictAntiOn.mul_antitone (hf : StrictAntiOn f s) (hg : AntitoneOn g s) 
     StrictAntiOn (fun x => f x * g x) s :=
   fun _ hx _ hy h => mul_lt_mul_of_lt_of_le (hf hx hy h) (hg hx hy h.le)
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.StrictAntiOn.add_antitone]
+@[deprecated (since := "2026-11-22"), to_additive existing add_antitone]
 alias StrictAntiOn.mul_antitone' := StrictAntiOn.mul_antitone
 
 @[to_additive (attr := simp)]
@@ -1156,7 +1156,7 @@ theorem cmp_mul_left {α : Type*} [Mul α] [LinearOrder α] [MulLeftStrictMono �
     cmp (a * b) (a * c) = cmp b c :=
   (strictMono_id.const_mul' a).cmp_map_eq b c
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.cmp_add_left]
+@[deprecated (since := "2026-11-22"), to_additive existing cmp_add_left]
 alias cmp_mul_left' := cmp_mul_left
 
 @[to_additive (attr := simp)]
@@ -1165,7 +1165,7 @@ theorem cmp_mul_right {α : Type*} [Mul α] [LinearOrder α]
     cmp (a * c) (b * c) = cmp a b :=
   (strictMono_id.mul_const' c).cmp_map_eq a b
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.cmp_add_right]
+@[deprecated (since := "2026-11-22"), to_additive existing cmp_add_right]
 alias cmp_mul_right' := cmp_mul_right
 
 end Mono

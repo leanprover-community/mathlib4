@@ -86,7 +86,7 @@ theorem eq_one_of_inv_eq (h : a⁻¹ = a) : a = 1 :=
     have : a < 1 := by rw [← h]; simpa
     absurd h₁ this.asymm
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.eq_zero_of_neg_eq]
+@[deprecated (since := "2026-11-22"), to_additive existing eq_zero_of_neg_eq]
 alias eq_one_of_inv_eq' := eq_one_of_inv_eq
 
 @[to_additive exists_zero_lt]
@@ -96,7 +96,7 @@ theorem exists_one_lt [Nontrivial α] : ∃ a : α, 1 < a := by
   · exact ⟨y⁻¹, by simpa⟩
   · exact ⟨y, h⟩
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.exists_zero_lt]
+@[deprecated (since := "2026-11-22"), to_additive existing exists_zero_lt]
 alias exists_one_lt' := exists_one_lt
 
 -- see Note [lower instance priority]
@@ -137,14 +137,14 @@ variable [CommGroup α] [PartialOrder α] [IsOrderedMonoid α] {a b : α}
 theorem inv_le_inv : a ≤ b → b⁻¹ ≤ a⁻¹ :=
   inv_le_inv_iff.mpr
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.neg_le_neg]
+@[deprecated (since := "2026-11-22"), to_additive existing neg_le_neg]
 alias inv_le_inv' := inv_le_inv
 
 @[to_additive (attr := gcongr, to_dual self)]
 theorem inv_lt_inv : a < b → b⁻¹ < a⁻¹ :=
   inv_lt_inv_iff.mpr
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.neg_lt_neg]
+@[deprecated (since := "2026-11-22"), to_additive existing neg_lt_neg]
 alias inv_lt_inv' := inv_lt_inv
 
 --  The additive version is also a `linarith` lemma.

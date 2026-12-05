@@ -46,20 +46,20 @@ end
 theorem inv_le : a⁻¹ ≤ b ↔ b⁻¹ ≤ a :=
   (OrderIso.inv α).symm_apply_le
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.neg_le] alias inv_le' := inv_le
+@[deprecated (since := "2026-11-22"), to_additive existing neg_le] alias inv_le' := inv_le
 
 alias ⟨inv_le_of_inv_le, _⟩ := inv_le
 
 attribute [to_additive] inv_le_of_inv_le
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.neg_le_of_neg_le]
+@[deprecated (since := "2026-11-22"), to_additive existing neg_le_of_neg_le]
 alias inv_le_of_inv_le' := inv_le_of_inv_le
 
 @[to_additive]
 theorem le_inv : a ≤ b⁻¹ ↔ b ≤ a⁻¹ :=
   (OrderIso.inv α).le_symm_apply
 
-@[deprecated (since := "2026-11-22"), to_additive existing _root_.le_neg] alias le_inv' := le_inv
+@[deprecated (since := "2026-11-22"), to_additive existing le_neg] alias le_inv' := le_inv
 
 /-- `x ↦ a / x` as an order-reversing equivalence. -/
 @[to_additive (attr := simps!) /-- `x ↦ a - x` as an order-reversing equivalence. -/]
