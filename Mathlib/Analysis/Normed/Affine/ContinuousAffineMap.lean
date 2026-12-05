@@ -100,10 +100,11 @@ theorem norm_comp_le (g : W₂ →ᴬ[𝕜] V) : ‖f.comp g‖ ≤ ‖f‖ * �
       _ ≤ ‖f‖ * ‖g‖ := by grw [f.norm_contLinear_le, g.norm_contLinear_le]
       _ ≤ ‖f‖ * ‖g‖ + ‖f 0‖ := by rw [le_add_iff_nonneg_right]; apply norm_nonneg
 
-instance : ContinuousEval (V →ᴬ[𝕜] W) V W where
+instance : ContinuousEval (P →ᴬ[𝕜] Q) P Q where
   continuous_eval := by
-    have : (fun q : (V →ᴬ[𝕜] W) × V ↦ q.1 q.2) = fun q ↦ q.1.contLinear q.2 + q.1 0 := by
-      ext q; exact congrFun (ContinuousAffineMap.decomp q.1) q.2
+    obtain ⟨p⟩ : Nonempty P := inferInstance
+    have : (fun q : (P →ᴬ[𝕜] Q) × P ↦ q.1 q.2) = fun q ↦ q.1.contLinear (q.2 -ᵥ p) +ᵥ q.1 p := by
+      ext; simp
     rw [this]
     fun_prop
 
