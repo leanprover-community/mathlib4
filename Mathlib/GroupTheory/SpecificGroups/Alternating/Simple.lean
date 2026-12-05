@@ -78,7 +78,8 @@ def iwasawaStructure_two [∀ s : Set α, DecidablePred fun x ↦ x ∈ s] :
     convert! (conj_smul_range_ofSubtype g s).symm
   is_generator := by
     rw [eq_top_iff, ← Equiv.Perm.closure_isSwap, Subgroup.closure_le]
-    rintro g ⟨a, b, hab, rfl⟩
+    rintro g hg
+    obtain ⟨a, b, hab, rfl⟩ := Equiv.Perm.isSwap_iff_exists_swap.1 hg
     apply Subgroup.mem_iSup_of_mem ⟨{a, b}, Finset.card_pair hab⟩
     exact ⟨swap ⟨a, by simp⟩ ⟨b, by simp⟩, Equiv.Perm.ofSubtype_swap_eq _ _⟩
 

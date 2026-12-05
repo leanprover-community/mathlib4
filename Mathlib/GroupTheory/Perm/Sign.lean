@@ -80,7 +80,7 @@ def swapFactorsAux :
       ⟨swap x (f x)::m.val, by
         rw [List.prod_cons, m.property.1, ← mul_assoc, mul_def (swap x (f x)), swap_swap, ← one_def,
           one_mul],
-        fun {_} hg => ((List.mem_cons).1 hg).elim (fun h => ⟨x, f x, hfx, h⟩) (m.property.2 _)⟩
+        fun {_} hg => ((List.mem_cons).1 hg).elim (fun h => h ▸ isSwap_swap hfx) (m.property.2 _)⟩
 
 /-- `swapFactors` represents a permutation as a product of a list of transpositions.
 The representation is nonunique and depends on the linear order structure.
@@ -108,16 +108,19 @@ theorem swap_induction_on [Finite α] {motive : Perm α → Prop} (f : Perm α)
     simp only [one, hl.left.symm, List.prod_nil]
   | cons g l ih =>
     rcases hl.2 g (by simp) with ⟨x, y, hxy⟩
-    rw [← hl.1, List.prod_cons, hxy.2]
-    exact swap_mul _ _ _ hxy.1 (ih _ ⟨rfl, fun v hv => hl.2 _ (List.mem_cons_of_mem _ hv)⟩)
+    rw [← hl.1, List.prod_cons, hxy.eq_swap]
+    exact swap_mul _ _ _ hxy.ne (ih _ ⟨rfl, fun v hv => hl.2 _ (List.mem_cons_of_mem _ hv)⟩)
 
+omit [DecidableEq α] in
 theorem mclosure_isSwap [Finite α] : Submonoid.closure { σ : Perm α | IsSwap σ } = ⊤ := by
+  classical
   cases nonempty_fintype α
   refine top_unique fun x _ ↦ ?_
   obtain ⟨h1, h2⟩ := (truncSwapFactors x).out.prop
   rw [← h1]
   exact Submonoid.list_prod_mem _ fun y hy ↦ Submonoid.subset_closure (h2 y hy)
 
+omit [DecidableEq α] in
 theorem closure_isSwap [Finite α] : Subgroup.closure { σ : Perm α | IsSwap σ } = ⊤ :=
   Subgroup.closure_eq_top_of_mclosure_eq_top mclosure_isSwap
 
@@ -126,7 +129,8 @@ theorem mclosure_swap_castSucc_succ (n : ℕ) :
     Submonoid.closure (Set.range fun i : Fin n ↦ swap i.castSucc i.succ) = ⊤ := by
   apply top_unique
   rw [← mclosure_isSwap, Submonoid.closure_le]
-  rintro _ ⟨i, j, ne, rfl⟩
+  rintro _ h
+  obtain ⟨i, j, ne, rfl⟩ := isSwap_iff_exists_swap.1 h; clear h
   wlog lt : i < j generalizing i j
   · rw [swap_comm]; exact this _ _ ne.symm (ne.lt_or_gt.resolve_left lt)
   induction j using Fin.induction with
@@ -395,7 +399,7 @@ theorem sign_swap' {x y : α} : sign (swap x y) = if x = y then 1 else -1 :=
 
 theorem IsSwap.sign_eq {f : Perm α} (h : f.IsSwap) : sign f = -1 :=
   let ⟨_, _, hxy⟩ := h
-  hxy.2.symm ▸ sign_swap hxy.1
+  hxy.eq_swap ▸ sign_swap hxy.ne
 
 @[simp]
 theorem sign_symm_trans_trans [DecidableEq β] [Fintype β] (f : Perm α) (e : α ≃ β) :
@@ -428,10 +432,12 @@ theorem sign_surjective [Nontrivial α] : Function.Surjective (sign : Perm α �
     ⟨swap x y, by rw [sign_swap hxy, h]⟩
 
 theorem eq_sign_of_surjective_hom {s : Perm α →* ℤˣ} (hs : Surjective s) : s = sign :=
-  have : ∀ {f}, IsSwap f → s f = -1 := fun {f} ⟨x, y, hxy, hxy'⟩ =>
+  have : ∀ {f}, IsSwap f → s f = -1 := fun {f} hf =>
+    let ⟨x, y, hxy, hxy'⟩ := isSwap_iff_exists_swap.1 hf
     hxy'.symm ▸
       by_contradiction fun h => by
-        have : ∀ f, IsSwap f → s f = 1 := fun f ⟨a, b, hab, hab'⟩ => by
+        have : ∀ f, IsSwap f → s f = 1 := fun f hf => by
+          obtain ⟨a, b, hab, hab'⟩ := isSwap_iff_exists_swap.1 hf
           rw [← isConj_iff_eq, ← Or.resolve_right (Int.units_eq_one_or _) h, hab']
           exact s.map_isConj (isConj_swap hab hxy)
         let ⟨g, hg⟩ := hs (-1)
@@ -456,7 +462,7 @@ theorem sign_subtypePerm (f : Perm α) {p : α → Prop} [DecidablePred p] (h₁
   let l := (truncSwapFactors (subtypePerm f h₁)).out
   have hl' : ∀ g' ∈ l.val.map ofSubtype, IsSwap g' := fun g' hg' =>
     let ⟨g, hg⟩ := List.mem_map.1 hg'
-    hg.2 ▸ (l.property.2 _ hg.1).of_subtype_isSwap
+    hg.2 ▸ (l.property.2 _ hg.1).ofSubtype
   have hl'₂ : (l.val.map ofSubtype).prod = f := by
     rw [l.val.prod_hom ofSubtype, l.property.1, ofSubtype_subtypePerm _ h₂]
   conv =>

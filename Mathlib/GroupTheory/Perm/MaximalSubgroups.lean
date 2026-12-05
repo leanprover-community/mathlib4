@@ -152,10 +152,11 @@ theorem stabilizer_ne_top_of_nonempty_of_nonempty_compl
   rw [← hg, Set.mem_smul_set]
   aesop
 
-theorem has_swap_mem_of_lt_stabilizer [DecidableEq α]
+theorem has_swap_mem_of_lt_stabilizer
     (s : Set α) (G : Subgroup (Perm α))
     (hG : stabilizer (Perm α) s < G) :
     ∃ g : Perm α, g.IsSwap ∧ g ∈ G := by
+  classical
   have : ∀ (t : Set α) (_ : 1 < t.encard), ∃ (g : Perm α),
       g.IsSwap ∧ g ∈ stabilizer (Perm α) t := by
     intro t ht

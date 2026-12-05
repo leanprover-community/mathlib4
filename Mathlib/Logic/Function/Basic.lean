@@ -1078,6 +1078,28 @@ lemma symm_apply_eq_iff {α : Sort*} {f : α → α} : Std.Symm (f · = ·) ↔ 
 
 @[deprecated (since := "2026-06-10")] alias symmetric_apply_eq_iff := symm_apply_eq_iff
 
+theorem Injective.eq_id_of_apply_eq_of_ne {α : Sort*} {f : α → α} (hf : Injective f) (x : α)
+    (h : ∀ {z}, z ≠ x → f z = z) : f = id :=
+  funext fun z => (eq_or_ne z x).elim (· ▸ (eq_or_ne (f x) x).elim id (hf <| h ·)) h
+
+theorem Injective.eq_id_or_swap_of_apply_eq_of_ne_of_ne {α : Sort*} {f : α → α}
+    (hf : Injective f) {x y : α} (h : ∀ {z}, z ≠ x → z ≠ y → f z = z) :
+    f = id ∨ x ≠ y ∧ f x = y ∧ f y = x := by
+  refine (eq_or_ne (f x) x).imp (fun hfx => ?_) (fun hfx => ?_)
+  · have hy {z} (hzy : z ≠ y) : f z = z := (eq_or_ne z x).elim (· ▸ hfx) (h · hzy)
+    exact hf.eq_id_of_apply_eq_of_ne y hy
+  · have h' {z} : f z ≠ x → f z ≠ y → ¬ f z ≠ z := (not_not_intro <| hf <| h · ·)
+    have hxy : f x = y := (h' hfx ·).mtr hfx
+    have hfy : f y ≠ y := hxy ▸ hf.ne hfx
+    have hyx : f y = x := (h' · hfy).mtr hfy
+    exact ⟨hfx.symm.trans_eq hxy, hxy, hyx⟩
+
+theorem Injective.involutive_of_apply_eq_of_ne_of_ne {α : Sort*} {f : α → α}
+    (hf : Injective f) {x y : α} (h : ∀ {z}, z ≠ x → z ≠ y → f z = z) : Involutive f :=
+  (hf.eq_id_or_swap_of_apply_eq_of_ne_of_ne h).elim (fun e _ => e ▸ rfl) fun ⟨_, hx, hy⟩ z =>
+    (eq_or_ne z x).elim (· ▸ hx ▸ hy) fun hzx =>
+      (eq_or_ne z y).elim (· ▸ hy ▸ hx) fun hzy => (h hzx hzy).symm ▸ h hzx hzy
+
 /-- The property of a binary function `f : α → β → γ` being injective.
 Mathematically this should be thought of as the corresponding function `α × β → γ` being injective.
 -/
