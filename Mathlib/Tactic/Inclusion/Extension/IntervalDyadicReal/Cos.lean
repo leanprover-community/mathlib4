@@ -103,7 +103,7 @@ The constants are chosen as follows:
 @[expose]
 def cos (I : Interval Dyadic) (prec : ℕ) : Interval Dyadic :=
   match I.abs with
-  | ⟨some a, some b⟩ =>
+  | ⟨.some a, .some b⟩ =>
     if a + 7 < b then Interval.Icc (-1 : Dyadic) 1 else
       let k := Nat.clog 2 ⌈b.toRat⌉₊ + Nat.sqrt prec
       let p := prec + 2 * k + 8
@@ -125,7 +125,7 @@ theorem cos_mem {x : ℝ} {I : Interval Dyadic} (hx : x ∈ I) (prec : ℕ) :
     obtain ⟨h0a, hay, hyb, hb1⟩ : 0 ≤ (a >>> k).toReal ∧ (a >>> k).toReal ≤ |x| / 2 ^ k ∧
         |x| / 2 ^ k ≤ (b >>> k).toReal ∧ (b >>> k).toReal ≤ 1 := by
       obtain ⟨hax, hxb⟩ := (mem_mk_coe |x| a b).mp (hJ ▸ abs_mem hx)
-      have ha : 0 ≤ a.toReal := by simpa [Dyadic.toReal, WithBot.optionSome_eq_some] using
+      have ha : 0 ≤ a.toReal := by simpa [Dyadic.toReal] using
         (Interval.abs_lb_nonneg _).trans_eq (congrArg Interval.lb hJ)
       have hb : b.toReal ≤ 2 ^ k := by
         rw [Dyadic.toReal]
