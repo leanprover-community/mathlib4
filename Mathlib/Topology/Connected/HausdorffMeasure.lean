@@ -148,8 +148,8 @@ theorem IsPreconnected.totallyBounded_of_hausdorffMeasure_lt_top (hs : IsPreconn
       · simp only [Function.onFun]
         suffices h : Disjoint (eball (f i) (ε / 2)) (eball (f j) (ε / 2)) from
           h.mono inter_subset_right inter_subset_right
-        wlog hijlt : i < j generalizing i j
-        · exact (this j hj i hi hij.symm (by grind)).symm
+        wlog hijlt : i < j generalizing i j replacing hij
+        · exact (this j hj i hi (by grind)).symm
         · apply eball_disjoint
           simpa using hf2 i j hijlt
       · measurability
