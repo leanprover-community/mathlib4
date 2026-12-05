@@ -81,6 +81,13 @@ they are being hashed: without it, a malicious build could rewrite a hash input
 (such as the toolchain) between hashing and packing, aligning its keys with a
 target branch's and bypassing the partitioning below.
 
+Inside that sandbox, each `lean` process of the build runs in a nested sandbox of
+its own. It can write one private directory only, and the build installs the
+module's outputs from there. Code that runs while a module elaborates can thus
+change the build outputs of that module only. When the checkout has
+`Cache/unkeyed-inputs.json`, `lean` can read the toolchain, the build outputs, the
+library sources and the paths in that file, and nothing else in the checkout.
+
 ### 4. Hash partitioning
 
 Cache keys derive from the source content, its imports, and the build's
