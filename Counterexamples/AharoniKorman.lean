@@ -69,7 +69,7 @@ aim of reaching a contradiction (as then, no such partition can exist). We may f
   we have a contradiction (`no_spinalMap`), and therefore show that no spinal map exists.
 -/
 
-@[expose] public section
+public section
 
 /-- A type synonym on ℕ³ on which we will construct Hollom's partial order P_5. -/
 @[ext]
@@ -92,7 +92,6 @@ open Hollom
 @[simp] lemma toHollom_ofHollom (x) : toHollom (ofHollom x) = x := rfl
 
 /-- `toHollom` and `ofHollom` as an equivalence. -/
-@[simps]
 def equivHollom : ℕ × ℕ × ℕ ≃ Hollom where
   toFun := toHollom; invFun := ofHollom
 
@@ -211,6 +210,7 @@ lemma induction_on_level {n : ℕ} {p : (x : Hollom) → x ∈ level n → Prop}
 For each `n`, there is an order embedding from ℕ × ℕ (which has the product order) to the Hollom
 partial order.
 -/
+@[expose]
 def embed (n : ℕ) : ℕ × ℕ ↪o Hollom where
   toFun x := h(x.1, x.2, n)
   inj' := by rintro ⟨x1, x2⟩ ⟨y1, y2⟩ hxy; simpa using hxy
@@ -251,7 +251,7 @@ lemma ordConnected_level {n : ℕ} : (level n).OrdConnected := by
   exact le_antisymm (le_of_toHollom_le_toHollom h1) (le_of_toHollom_le_toHollom h2)
 
 /-- The map from `(x, y, n)` to `x + y`. -/
-@[pp_nodot] def line (x : Hollom) : ℕ := (ofHollom x).1 + (ofHollom x).2.1
+@[pp_nodot, expose] def line (x : Hollom) : ℕ := (ofHollom x).1 + (ofHollom x).2.1
 
 @[simp] lemma line_toHollom (x : ℕ × ℕ × ℕ) : line (toHollom x) = x.1 + x.2.1 := rfl
 
