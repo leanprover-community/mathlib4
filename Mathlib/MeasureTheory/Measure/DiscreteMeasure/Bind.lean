@@ -56,7 +56,7 @@ variable {p : ι → ℝ≥0∞} {x : ι → α}
 lemma aemeasurable_dirac_of_discreteMeasure {f : α → β}
     (hf : AEMeasurable f (discreteMeasure p x)) {i : ι} (hi : p i ≠ 0) :
     AEMeasurable f (dirac (x i)) :=
-  (hf.mono_measure (le_sum (fun j ↦ p j • dirac (x j)) i)).mono_ac (absolutelyContinuous_smul hi)
+  hf.mono_ac (dirac_absolutelyContinuous_discreteMeasure hi)
 
 /-- The pushforward of a discrete measure along an a.e.-measurable map. -/
 lemma map_discreteMeasure {g : α → β} (hg : AEMeasurable g (discreteMeasure p x)) :
