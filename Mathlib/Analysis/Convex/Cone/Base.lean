@@ -11,9 +11,6 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 import Mathlib.Analysis.Convex.Cone.Dual
 import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Operator.Bilinear
-import Mathlib.Analysis.Normed.Operator.Completeness
-import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Module
 
 /-!
@@ -33,8 +30,8 @@ is compact.
 ## Main results
 
 * `PointedCone.existsUnique_smul_mem_inter_preimage_one`: the set `↑C ∩ f ⁻¹' {1}` contains
-  exactly one positive multiple of each `x ∈ C` with `0 < f x`. (It is a base of `C`
-  if `f` is positive on the nonzero elements of `C`.)
+  exactly one positive multiple of each `x ∈ C` with `0 < f x`. In particular it is a base of `C`
+  if `f` is positive on the nonzero elements of `C`.
 * `ProperCone.exists_forall_pos_of_isPointed`: a closed salient cone in a separable normed space
   admits a continuous linear functional that is positive on its nonzero elements.
 * `ProperCone.isPointed_iff_exists_forall_pos`: a closed cone in a finite-dimensional space is
@@ -63,7 +60,8 @@ variable {𝕜 E F : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing
   [AddCommGroup E] [Module 𝕜 E] [FunLike F E 𝕜] [LinearMapClass F 𝕜 E 𝕜]
 
 /-- The set `↑C ∩ f ⁻¹' {1}` contains exactly one positive multiple of each element of the cone
-`C` at which the linear functional `f` is positive. -/
+`C` at which the linear functional `f` is positive. In particular it is a base of `C` if `f` is
+positive on the nonzero elements of `C`. -/
 theorem PointedCone.existsUnique_smul_mem_inter_preimage_one (C : PointedCone 𝕜 E) {f : F}
     {x : E} (hx : x ∈ C) (hfx : 0 < f x) : ∃! t : 𝕜, 0 < t ∧ t • x ∈ (C : Set E) ∩ f ⁻¹' {1} := by
   refine ⟨(f x)⁻¹, ⟨inv_pos.mpr hfx, C.smul_mem (inv_pos.mpr hfx).le hx, ?_⟩, fun t ⟨_, _, ht⟩ ↦ ?_⟩

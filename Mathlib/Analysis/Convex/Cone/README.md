@@ -14,3 +14,5 @@ The convex cone topics currently covered are:
 * Farkas' lemma, Hahn-Banach separation, hyperplane separation, double dual of a proper cone
 * M. Riesz extension theorem
 * Closure of cones
+* Bases of cones cut out by positive functionals, compactness of the base of a closed salient
+  cone in finite dimensions
