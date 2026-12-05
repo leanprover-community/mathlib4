@@ -1102,3 +1102,33 @@ theorem exists_eq_smul_of_parallel {p₁ p₂ p₃ p₄ p₅ p₆ : P} (h₂ : p
     exact h₂ h₂₁
 
 end DivisionRing
+
+section
+
+variable {k V : Type*} [Ring k] [AddCommGroup V] [Module k V] {s : Set V}
+
+/-- If a linear functional `f` equals `1` on a nonempty set `s`, then the affine span of `s`
+consists of the elements of the linear span of `s` at which `f` equals `1`. -/
+theorem mem_affineSpan_iff_mem_span_and_apply_eq_one_of_nonempty (f : V →ₗ[k] k)
+    (hf : ∀ x ∈ s, f x = 1) (hs : s.Nonempty) {x : V} :
+    x ∈ affineSpan k s ↔ x ∈ Submodule.span k s ∧ f x = 1 := by
+  obtain ⟨b, hb⟩ := hs
+  have hf' : ∀ y ∈ affineSpan k s, f y = 1 :=
+    (affineSpan_le (Q := .comap f.toAffineMap {1})).2 hf
+  refine ⟨fun hx ↦ ⟨affineSpan_subset_span hx, hf' x hx⟩, fun ⟨hx, hx1⟩ ↦ ?_⟩
+  rw [← Submodule.mem_toAffineSubspace, ← affineSpan_insert_zero, ← affineSpan_insert_affineSpan,
+    AffineSubspace.mem_affineSpan_insert_iff (mem_affineSpan k hb)] at hx
+  obtain ⟨r, y, hy, rfl⟩ := hx
+  obtain rfl : r = 0 := by simpa [hf b hb, hf' y hy] using hx1
+  simpa using hy
+
+/-- Over a nontrivial ring, if a linear functional `f` equals `1` on a set `s`, then the affine
+span of `s` consists of the elements of its linear span at which `f` equals `1`. -/
+theorem mem_affineSpan_iff_mem_span_and_apply_eq_one [Nontrivial k] (f : V →ₗ[k] k)
+    (hf : ∀ x ∈ s, f x = 1) {x : V} :
+    x ∈ affineSpan k s ↔ x ∈ Submodule.span k s ∧ f x = 1 := by
+  rcases s.eq_empty_or_nonempty with rfl | hs
+  · simp +contextual [AffineSubspace.notMem_bot]
+  · exact mem_affineSpan_iff_mem_span_and_apply_eq_one_of_nonempty f hf hs
+
+end
