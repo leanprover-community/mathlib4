@@ -401,8 +401,7 @@ where
         obtain ⟨hm₁, hm₂, hm₃⟩ := hm
         rw [hfg hx] at hm₁ ⊢
         rw [List.pairwise_cons]
-        refine ⟨?_, fun g' hg' ↦ ?_,
-          fun g' hg' ↦ .intro fun y ↦ ?_, hm₃⟩
+        refine ⟨?_, fun g' hg' ↦ ?_, fun g' hg' ↦ .intro fun y ↦ ?_, hm₃⟩
         · simp [List.prod_cons, hm₁]
         · exact ((List.mem_cons).1 hg').elim (fun hg' => hg'.symm ▸ isCycle_cycleOf _ hx) (hm₂ g')
         by_contra! ⟨hgy, hg'y⟩
@@ -681,9 +680,8 @@ theorem Disjoint.cycleFactorsFinset_mul_eq_union {f g : Perm α} (h : Perm.Disjo
     rw [cycleFactorsFinset_noncommProd, cycleFactorsFinset_noncommProd]
 
 theorem disjoint_mul_inv_of_mem_cycleFactorsFinset {f g : Perm α} (h : f ∈ cycleFactorsFinset g) :
-    Perm.Disjoint (g * f⁻¹) f := by
+    Perm.Disjoint (g * f⁻¹) f := .intro fun x => by
   rw [mem_cycleFactorsFinset_iff] at h
-  refine .intro fun x => ?_
   by_cases hx : f x = x
   · exact Or.inr hx
   left
