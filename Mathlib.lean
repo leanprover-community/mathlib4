@@ -112,7 +112,9 @@ public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import Mathlib.Algebra.Category.CommAlgCat.FiniteType
 public import Mathlib.Algebra.Category.CommAlgCat.Monoidal
 public import Mathlib.Algebra.Category.CommBialgCat
+public import Mathlib.Algebra.Category.CommBialgCat.MonoidAlgebra
 public import Mathlib.Algebra.Category.CommHopfAlgCat
+public import Mathlib.Algebra.Category.CommHopfAlgCat.MonoidAlgebra
 public import Mathlib.Algebra.Category.FGModuleCat.Abelian
 public import Mathlib.Algebra.Category.FGModuleCat.Basic
 public import Mathlib.Algebra.Category.FGModuleCat.Colimits

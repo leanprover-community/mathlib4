@@ -230,7 +230,7 @@ lemma ofCoeff_single (m : M) (r : R) : ofCoeff (.single m r) = single m r := rfl
 lemma single_inj : single m₁ r₁ = single m₂ r₂ ↔ m₁ = m₂ ∧ r₁ = r₂ ∨ r₁ = 0 ∧ r₂ = 0 := by
   simp [← coeff_inj, Finsupp.single_eq_single_iff]
 
-@[to_additive]
+@[to_additive (attr := simp)]
 lemma single_left_inj (hr : r ≠ 0) : single m₁ r = single m₂ r ↔ m₁ = m₂ := by simp [single_inj, hr]
 
 @[to_additive (attr := simp)]
