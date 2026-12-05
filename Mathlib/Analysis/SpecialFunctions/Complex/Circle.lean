@@ -442,6 +442,16 @@ theorem homeomorphCircle_apply (hT : T ≠ 0) (x : AddCircle T) :
     homeomorphAddCircle_apply_mk, homeomorphCircle'_apply_mk, toCircle_apply_mk]
   ring_nf
 
+@[simp]
+theorem toCircle_homeomorphCircle_symm_apply (hT : T ≠ 0) (z : Circle) :
+    toCircle ((homeomorphCircle hT).symm z) = z := by
+  rw [← homeomorphCircle_apply hT, Homeomorph.apply_symm_apply]
+
+@[simp]
+theorem homeomorphCircle_symm_toCircle (hT : T ≠ 0) (x : AddCircle T) :
+    (homeomorphCircle hT).symm (toCircle x) = x := by
+  rw [Homeomorph.symm_apply_eq, homeomorphCircle_apply]
+
 end AddCircle
 
 open AddCircle
