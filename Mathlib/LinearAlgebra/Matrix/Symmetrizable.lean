@@ -52,7 +52,7 @@ lemma IsSymm.isSymmetrizable [MonoidWithZero R] (h : M.IsSymm) :
 
 lemma isSymmetrizable_iff [DecidableEq ι] [Fintype ι] [Semiring R] :
     M.IsSymmetrizable ↔ ∃ d : ι → R, (∀ i, d i ∈ nonZeroDivisors R) ∧ (diagonal d * M).IsSymm := by
-  simp only [isSymm_diagonal_mul_iff, IsSymmetrizable]
+  simp_rw [isSymm_diagonal_mul_iff, IsSymmetrizable]
 
 lemma isSymmetrizable_iff' [Field R] [DecidableEq ι] [Fintype ι] (M : Matrix ι ι R) :
     M.IsSymmetrizable ↔ ∃ d : ι → R, IsUnit (diagonal d) ∧ (diagonal d * M).IsSymm := by
@@ -140,7 +140,7 @@ lemma IsSymm.isPosSymmetrizable [Semiring R] [IsDomain R] [PartialOrder R] [Zero
 
 lemma isPosSymmetrizable_iff [DecidableEq ι] [Fintype ι] [Semiring R] [LT R] :
     M.IsPosSymmetrizable ↔ ∃ d : ι → R, (∀ i, 0 < d i) ∧ (diagonal d * M).IsSymm := by
-  simp only [isSymm_diagonal_mul_iff, IsPosSymmetrizable]
+  simp_rw [isSymm_diagonal_mul_iff, IsPosSymmetrizable]
 
 lemma IsPosSymmetrizable.transpose [Finite ι] [CommSemiring R] [IsDomain R] [PartialOrder R]
     [ZeroLEOneClass R] [PosMulStrictMono R] (h : M.IsPosSymmetrizable) :
