@@ -38,7 +38,6 @@ and was ported to mathlib by Kim Morrison.
 
 @[expose] public section
 
-
 universe w' w v₁ v₂ v₃ u₁ u₂ u₃
 
 noncomputable section
@@ -77,7 +76,6 @@ abbrev forget (X : C) : MonoOver X ⥤ Over X :=
 
 instance : CoeOut (MonoOver X) C where coe Y := Y.obj.left
 
-@[simp]
 theorem forget_obj_left {f} : ((forget X).obj f).left = (f : C) :=
   rfl
 
