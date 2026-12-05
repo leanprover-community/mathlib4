@@ -34,13 +34,13 @@ variable {n : ℕ} {u : Fin n} {a b : ℤ}
 
 /-! ### Entries of `Bₙ` -/
 
-/-- The entries of `Bₙ` just above the diagonal are `-2` in the last column and `-1` elsewhere. -/
+/-- The entries of `Bₙ` on the superdiagonal are `-2` in the last column and `-1` elsewhere. -/
 private lemma B_apply_of_val_add_one_eq {i j : Fin n} (h : i.val + 1 = j.val) :
     B n i j = if j.val + 1 = n then -2 else -1 := by
   simp only [B, of_apply, Fin.ext_iff]
   split_ifs <;> lia
 
-/-- The entries of `Bₙ` just below the diagonal are `-1`. -/
+/-- The entries of `Bₙ` on the subdiagonal are `-1`. -/
 private lemma B_apply_of_val_eq_add_one {i j : Fin n} (h : i.val = j.val + 1) : B n i j = -1 := by
   simp only [B, of_apply, Fin.ext_iff]
   split_ifs <;> lia
