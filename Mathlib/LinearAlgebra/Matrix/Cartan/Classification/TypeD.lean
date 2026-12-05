@@ -13,12 +13,12 @@ import Mathlib.Tactic.Simproc.IsIndecomposable
 /-!
 # The classification step for type `Dₙ`
 
-Attaching a leaf to an indecomposable `Dₙ` gives a finite Cartan matrix only if the result has
-Dynkin type: `Dₙ₊₁`, `E₆`, `E₇`, `E₈`, or (since `D₁ = A₁` and `D₃ ≅ A₃`) one of the types arising
-from `A₁` and `A₃`.
+We show that if attaching a leaf to an indecomposable `Dₙ` gives a finite Cartan matrix, then the
+result has Dynkin type. For `n ≥ 4` it is `Dₙ₊₁`, `E₆`, `E₇` or `E₈`. The cases `n = 1` and
+`n = 3` follow from `D₁ = A₁` and `D₃ ≅ A₃`.
 
-In `Dₙ` (`n ≥ 4`) the nodes `0` and `1` are both joined to `2`, and the nodes `2, …, n-1` form a
-path.
+In `Dₙ` for `n ≥ 4`, the indices `0` and `1` are joined to `2`, and the indices `2, …, n - 1`
+form a path.
 
 ## Main results
 
@@ -32,16 +32,17 @@ open Function CartanMatrix
 
 namespace Matrix
 
-/-! ### The leaf at the long end or at an interior node -/
+/-! ### Attaching a leaf to `u ≥ 2` -/
 
-/-- Leaf at the long end `n-1`, simple bond: `Dₙ₊₁`. -/
+/-- Attaching a leaf to `n - 1` by a simple bond gives `Dₙ₊₁`. -/
 private lemma addLeaf_D_last_eq {n : ℕ} (hn : 3 ≤ n) :
     addLeaf (D n) ⟨n - 1, by lia⟩ (-1) (-1) = D (n + 1) := by
   ext i j
   induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
     simp [-Fin.castSucc_mk, D, Fin.ext_iff] <;> split_ifs <;> lia
 
-/-- Leaf at `n-1`, multiple bond: the path `2, …, n-1` has bonds to `0`, `1` and the leaf. -/
+/-- Attaching a leaf to `n - 1` by a multiple bond does not give a finite Cartan matrix, since the
+path `2, …, n - 1` has bonds to `0`, `1` and the leaf. -/
 private lemma not_isFiniteCartan_addLeaf_D_last {n : ℕ} (hn : 4 ≤ n) {a b : ℤ}
     (hm : 2 ≤ a * b) : ¬ (addLeaf (D n) ⟨n - 1, by lia⟩ a b).IsFiniteCartan := fun h ↦ by
   have := h.path_bonds_lt_four (k := n - 3) (fun t ↦ (⟨t + 2, by lia⟩ : Fin n).castSucc)
@@ -62,7 +63,8 @@ private lemma not_isFiniteCartan_addLeaf_D_last {n : ℕ} (hn : 4 ≤ n) {a b : 
     Fin.ext_iff, Fin.val_last, Fin.val_zero, ite_eq_left, ite_eq_right] at this
   lia
 
-/-- Leaf at `2 ≤ u ≤ n-2`: the path `2, …, u` has bonds to `0`, `1`, `u+1` and the leaf. -/
+/-- Attaching a leaf to `u` with `2 ≤ u ≤ n - 2` does not give a finite Cartan matrix, since the
+path `2, …, u` has bonds to `0`, `1`, `u + 1` and the leaf. -/
 private lemma not_isFiniteCartan_addLeaf_D_mid {n u : ℕ} (hu2 : 2 ≤ u) (hu : u + 2 ≤ n)
     {a b : ℤ} (hm : 1 ≤ a * b) : ¬ (addLeaf (D n) ⟨u, by lia⟩ a b).IsFiniteCartan := fun h ↦ by
   have := h.path_bonds_lt_four (k := u - 2) (fun t ↦ (⟨t + 2, by lia⟩ : Fin n).castSucc)
@@ -83,9 +85,10 @@ private lemma not_isFiniteCartan_addLeaf_D_mid {n u : ℕ} (hu2 : 2 ≤ u) (hu :
     Fin.ext_iff, Fin.val_last, Fin.val_zero, add_zero, ite_eq_left, ite_eq_right] at this
   lia
 
-/-! ### The leaf at a short arm -/
+/-! ### Attaching a leaf to `0` or `1` -/
 
-/-- Leaf at `1`, multiple bond: the path `1, 2` has bonds to the leaf, `0` and `3`. -/
+/-- Attaching a leaf to `1` by a multiple bond does not give a finite Cartan matrix, since the path
+`1, 2` has bonds to the leaf, `0` and `3`. -/
 private lemma not_isFiniteCartan_addLeaf_D_one_multiple {n : ℕ} (hn : 4 ≤ n) {a b : ℤ}
     (hm : 2 ≤ a * b) : ¬ (addLeaf (D n) ⟨1, by lia⟩ a b).IsFiniteCartan := fun h ↦ by
   have := h.path_bonds_lt_four
@@ -99,7 +102,8 @@ private lemma not_isFiniteCartan_addLeaf_D_one_multiple {n : ℕ} (hn : 4 ≤ n)
     cons_val_zero, cons_val_one, Fin.ext_iff, ite_eq_left, ite_eq_right] at this
   lia
 
-/-- The nodes `0, …, 7` of `Dₙ` together with a leaf at `1` form `D₈` with a leaf at `1`. -/
+/-- The submatrix of `addLeaf (D n) 1 a b` on the indices `0, …, 7` and the leaf is
+`addLeaf (D 8) 1 a b`. -/
 private lemma addLeaf_D_one_submatrix_eq {n : ℕ} (hn : 8 ≤ n) (a b : ℤ) :
     (addLeaf (D n) ⟨1, by lia⟩ a b).submatrix
       (Fin.lastCases (Fin.last n) fun i : Fin 8 ↦ (⟨i, by lia⟩ : Fin n).castSucc)
@@ -111,8 +115,8 @@ private lemma addLeaf_D_one_submatrix_eq {n : ℕ} (hn : 8 ≤ n) (a b : ℤ) :
       addLeaf_castSucc_castSucc, addLeaf_castSucc_last, addLeaf_last_castSucc] <;>
     simp [D, Fin.ext_iff]; lia
 
-/-- Leaf at `1`, simple bond, `n ≥ 8`: the centre `2` with arms `0`; `1, leaf`; `3, …, 7` is
-affine `E₈`. -/
+/-- If `n ≥ 8`, attaching a leaf to `1` by a simple bond does not give a finite Cartan matrix, since
+the result contains the affine diagram `E₈⁽¹⁾`. -/
 private lemma not_isFiniteCartan_addLeaf_D_one_simple {n : ℕ} (hn : 8 ≤ n) :
     ¬ (addLeaf (D n) ⟨1, by lia⟩ (-1) (-1)).IsFiniteCartan := fun h ↦ by
   have hg : Injective
@@ -126,8 +130,8 @@ private lemma not_isFiniteCartan_addLeaf_D_one_simple {n : ℕ} (hn : 8 ≤ n) :
   exact h8.mulVec_ne_zero injective_id (x := ![3, 4, 6, 5, 4, 3, 2, 1, 2]) (by decide)
     (by decide)
 
-/-- Leaf at `1`: a multiple bond is excluded; a simple bond gives `D₅`, `E₆`, `E₇`, `E₈` for
-`n = 4, 5, 6, 7` and contains affine `E₈` for `n ≥ 8`. -/
+/-- Attaching a leaf to `1` gives `D₅`, `E₆`, `E₇` or `E₈` whenever it gives a finite Cartan
+matrix. -/
 private lemma hasDynkinType_addLeaf_D_one {n : ℕ} (hn : 4 ≤ n) {u : Fin n} (hu : (u : ℕ) = 1)
     {a b : ℤ} (hab : (a, b) ∈ bondPairs) (h : (addLeaf (D n) u a b).IsFiniteCartan) :
     (addLeaf (D n) u a b).HasDynkinType := by
@@ -137,35 +141,34 @@ private lemma hasDynkinType_addLeaf_D_one {n : ℕ} (hn : 4 ≤ n) {u : Fin n} (
     exact (not_isFiniteCartan_addLeaf_D_one_multiple hn hm h).elim
   obtain rfl | rfl | rfl | rfl | hn8 : n = 4 ∨ n = 5 ∨ n = 6 ∨ n = 7 ∨ 8 ≤ n := by lia
   rotate_left 4
-  -- arms `(1, 2, ≥ 5)` contain affine `E₈`
+  -- `E₈⁽¹⁾`
   · obtain rfl : u = ⟨1, by lia⟩ := Fin.ext hu
     exact (not_isFiniteCartan_addLeaf_D_one_simple hn8 h).elim
   all_goals obtain rfl : u = 1 := Fin.ext (by simp [hu])
-  -- arms `(1, 1, 2)` from the centre: `D₅`
+  -- `D₅`
   · exact .of_eq_submatrix (.ofBijective ![0, 3, 2, 1, 4] (by decide)) (by decide)
       (hasDynkinType_D 5)
-  -- arms `(1, 2, 2)`, `(1, 2, 3)`, `(1, 2, 4)`: `E₆`, `E₇`, `E₈`
+  -- `E₆`, `E₇`, `E₈`
   · exact .of_eq_submatrix (finRotate _) (by decide) hasDynkinType_E_six
   · exact .of_eq_submatrix (finRotate _) (by decide) hasDynkinType_E_seven
   · exact .of_eq_submatrix (finRotate _) (by decide) hasDynkinType_E_eight
 
-/-! ### The classification step -/
+/-! ### The induction step -/
 
 /-- Attaching a leaf to an indecomposable `Dₙ` gives a matrix of Dynkin type whenever it gives a
-finite Cartan matrix. The hypothesis `hD` only serves to exclude `D₂`, which is two isolated
-nodes. -/
+finite Cartan matrix. The hypothesis `hD` excludes `D₂ = A₁ × A₁`. -/
 theorem IsFiniteCartan.hasDynkinType_addLeaf_D {n : ℕ} {u : Fin n} {a b : ℤ}
     (h : (addLeaf (D n) u a b).IsFiniteCartan)
     (hab : (a, b) ∈ bondPairs)
     (hD : (D n).IsIndecomposable) :
     (addLeaf (D n) u a b).HasDynkinType := by
   obtain rfl | rfl | rfl | rfl | hn : n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 3 ∨ 4 ≤ n := by lia
-  -- `D₀` has no node to attach to
+  -- `D₀` is empty
   · exact u.elim0
   -- `D₁ = A₁`
   · rw [D_one] at h ⊢
     exact h.hasDynkinType_addLeaf_A hab
-  -- `D₂ = A₁ × A₁` is not indecomposable
+  -- `D₂ = A₁ × A₁`
   · simp only [D_two, reduceIsIndecomposable] at hD
   -- `D₃ ≅ A₃`
   · have h3 : D 3 = (A 3).submatrix c[1, 2] c[1, 2] := by decide
@@ -174,7 +177,7 @@ theorem IsFiniteCartan.hasDynkinType_addLeaf_D {n : ℕ} {u : Fin n} {a b : ℤ}
     exact h.hasDynkinType_addLeaf_A hab
   obtain ⟨u, hu⟩ := u
   obtain hu1 | hu2 : u < 2 ∨ 2 ≤ u := by lia
-  -- leaf at a short arm: by the symmetry swapping `0` and `1`, as for a leaf at `1`
+  -- leaf at `0` or `1`, using the symmetry swapping `0` and `1`
   · have : n.AtLeastTwo := ⟨by lia⟩
     have h1 : ((1 : Fin n) : ℕ) = 1 := by rw [Fin.val_one', Nat.mod_eq_of_lt (by lia)]
     have hσ := D_submatrix_swap_zero_one n
@@ -187,9 +190,9 @@ theorem IsFiniteCartan.hasDynkinType_addLeaf_D {n : ℕ} {u : Fin n} {a b : ℤ}
       exact hasDynkinType_addLeaf_D_one hn rfl hab h
     · exact hasDynkinType_addLeaf_D_one hn rfl hab h
   obtain hmid | rfl : u + 2 ≤ n ∨ u = n - 1 := by lia
-  -- leaf at `2 ≤ u ≤ n-2`: excluded
+  -- leaf at `2 ≤ u ≤ n - 2`
   · exact (not_isFiniteCartan_addLeaf_D_mid hu2 hmid (one_le_mul_of_mem hab) h).elim
-  -- leaf at the long end `n-1`: `Dₙ₊₁` for a simple bond, excluded for a multiple bond
+  -- leaf at `n - 1`
   · obtain ⟨rfl, rfl⟩ | hm := eq_neg_one_or_two_le_mul_of_mem hab
     · rw [addLeaf_D_last_eq (by lia)]
       exact hasDynkinType_D _
