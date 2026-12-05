@@ -354,7 +354,7 @@ theorem bijOn_pow_Iio_card_of_powers_eq_top [Monoid α] [Finite α]
       refine Nat.find_min hx (m := n - (j - i)) (by omega) ?_
       calc a ^ (n - (j - i)) = a ^ (n - j) * a ^ (i : ℕ) := by rw [← pow_add]; congr 1; omega
         _ = a ^ (n - j) * a ^ (j : ℕ) := by rw [hij]
-        _ = a ^ n := by rw [← pow_add, Nat.sub_add_cancel (Nat.le_of_lt_succ j.2)]
+        _ = a ^ n := by rw [← pow_add, Nat.sub_add_cancel (Nat.le_of_lt_succ j.isLt)]
         _ = x := Nat.find_spec hx
     have hn : n < Nat.card α := by
       simpa [Nat.card_eq_fintype_card] using Fintype.card_le_of_injective _ hinj
@@ -362,8 +362,8 @@ theorem bijOn_pow_Iio_card_of_powers_eq_top [Monoid α] [Finite α]
   have hbij := (Fintype.bijective_iff_surjective_and_card _).mpr
     ⟨hsurj, by simp [Nat.card_eq_fintype_card]⟩
   exact ⟨Set.mapsTo_univ _ _,
-    fun i hi j hj hij ↦ congrArg Fin.val (hbij.1 (a₁ := ⟨i, hi⟩) (a₂ := ⟨j, hj⟩) hij),
-    fun x _ ↦ let ⟨k, hk⟩ := hbij.2 x; ⟨k, k.2, hk⟩⟩
+    fun i hi j hj hij ↦ congrArg Fin.val (hbij.injective (a₁ := ⟨i, hi⟩) (a₂ := ⟨j, hj⟩) hij),
+    fun x _ ↦ let ⟨k, hk⟩ := hbij.surjective x; ⟨k, k.isLt, hk⟩⟩
 
 @[to_additive]
 theorem bijOn_pow_Iio_card_of_zpowers_eq_top [Group α] [Finite α]
