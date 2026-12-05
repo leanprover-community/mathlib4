@@ -5,8 +5,8 @@ Authors: Johannes Hölzl, Yury Kudryashov
 -/
 module
 
+public meta import Mathlib.Tactic.Finiteness
 public import Mathlib.Basic.ENNReal.Real
-public import Mathlib.Tactic.Finiteness
 
 import Mathlib.Tactic.Basify.Attr
 

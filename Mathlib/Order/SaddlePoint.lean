@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
-import Mathlib.Tactic.Common
+meta import Mathlib.Tactic.Common
 import Mathlib.Tactic.SetLike
 
 /-!

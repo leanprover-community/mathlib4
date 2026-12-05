@@ -5,7 +5,7 @@ Authors: Jireh Loreaux
 -/
 module
 
-import Mathlib.Tactic.Translate.ToAdditive
+meta import Mathlib.Tactic.Translate.ToAdditive
 
 /-!
 # Notations for operations involving order and algebraic structure

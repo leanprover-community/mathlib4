@@ -8,7 +8,7 @@ module
 public import Mathlib.NumberTheory.Harmonic.Defs
 public import Mathlib.NumberTheory.Padics.PadicNumbers
 
-import Mathlib.Tactic.Positivity
+meta import Mathlib.Tactic.Positivity
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

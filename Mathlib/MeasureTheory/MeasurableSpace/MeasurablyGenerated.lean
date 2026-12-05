@@ -9,9 +9,9 @@ public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import Mathlib.Order.Filter.SmallSets
 public import Mathlib.Order.LiminfLimsup
 
+meta import Mathlib.Tactic.FinCases
 import Mathlib.Order.Filter.AtTopBot.CompleteLattice
 import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
-import Mathlib.Tactic.FinCases
 
 /-!
 # Measurably generated filters

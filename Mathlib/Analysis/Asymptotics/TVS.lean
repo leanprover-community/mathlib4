@@ -8,8 +8,8 @@ module
 public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Analysis.Convex.EGauge
 
+meta import Mathlib.Tactic.Peel
 import Mathlib.Analysis.LocallyConvex.BalancedCoreHull
-import Mathlib.Tactic.Peel
 
 /-!
 # Asymptotics in a Topological Vector Space

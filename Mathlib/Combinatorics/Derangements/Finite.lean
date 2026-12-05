@@ -7,9 +7,9 @@ module
 
 public import Mathlib.Combinatorics.Derangements.Basic
 
+meta import Mathlib.Tactic.Ring
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Tactic.Ring
 
 /-!
 # Derangements on fintypes

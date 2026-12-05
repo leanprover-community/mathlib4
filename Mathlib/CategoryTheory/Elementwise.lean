@@ -5,7 +5,7 @@ Authors: Kim Morrison
 -/
 module
 
-public import Mathlib.Tactic.CategoryTheory.Elementwise
+public meta import Mathlib.Tactic.CategoryTheory.Elementwise
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

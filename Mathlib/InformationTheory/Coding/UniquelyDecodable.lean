@@ -8,8 +8,8 @@ module
 public import Mathlib.Data.Subtype
 public import Mathlib.Util.CompileInductive
 
+meta import Mathlib.Tactic.Push
 import Mathlib.Tactic.Finiteness.Attr
-import Mathlib.Tactic.Push
 
 /-!
 # Uniquely Decodable Codes

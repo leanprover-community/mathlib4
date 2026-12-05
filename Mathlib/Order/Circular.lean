@@ -5,7 +5,7 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Tactic.Order
+public meta import Mathlib.Tactic.Order
 
 import Mathlib.Order.Lattice
 

@@ -7,6 +7,7 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.FunctorBicategory.Pseudo
 public import Mathlib.CategoryTheory.Bicategory.Opposites
+public import Mathlib.CategoryTheory.Category.Cat
 
 /-!
 # 2-Yoneda embedding

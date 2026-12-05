@@ -13,11 +13,11 @@ public import Mathlib.Data.Nat.DvdSequence
 public import Mathlib.Data.Nat.EvenOddRec
 public import Mathlib.GroupTheory.Perm.Sign
 
+meta import Mathlib.Tactic.FinCases
 import Mathlib.Algebra.MvPolynomial.Eval
 import Mathlib.Algebra.Polynomial.Coeff
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.Tactic.FinCases
 
 /-!
 # Elliptic divisibility sequences

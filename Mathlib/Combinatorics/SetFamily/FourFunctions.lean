@@ -5,16 +5,16 @@ Authors: Yaël Dillies
 -/
 module
 
+public meta import Mathlib.Tactic.Ring
 public import Mathlib.Data.Finset.Sups
-public import Mathlib.Tactic.Ring
 
+meta import Mathlib.Tactic.Positivity.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Pi
 import Mathlib.Order.Birkhoff
 import Mathlib.Order.Booleanisation
 import Mathlib.Order.Sublattice
-import Mathlib.Tactic.Positivity.Basic
 
 /-!
 # The four functions theorem and corollaries

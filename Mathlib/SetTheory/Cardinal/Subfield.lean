@@ -8,7 +8,7 @@ module
 public import Mathlib.Algebra.Field.Subfield.Basic
 public import Mathlib.Data.W.Cardinal
 
-import Mathlib.Tactic.FinCases
+meta import Mathlib.Tactic.FinCases
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

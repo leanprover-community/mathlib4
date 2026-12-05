@@ -5,8 +5,8 @@ Authors: Moritz Firsching
 -/
 module
 
+public meta import Mathlib.Tactic.Ring
 public import Mathlib.Algebra.BigOperators.Intervals
-public import Mathlib.Tactic.Ring
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

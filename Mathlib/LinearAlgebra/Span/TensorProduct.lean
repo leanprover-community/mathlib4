@@ -10,12 +10,12 @@ public import Mathlib.Combinatorics.Matroid.Init
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.RingTheory.Flat.Basic
 
+meta import Mathlib.Tactic.NormNum.GCD
+meta import Mathlib.Tactic.Positivity
 import Mathlib.Data.Nat.Totient
 import Mathlib.Data.Sym.Sym2
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.Tactic.NormNum.GCD
-import Mathlib.Tactic.Positivity
 
 /-!
 # The interaction of linear span and tensor product for mixed scalars.

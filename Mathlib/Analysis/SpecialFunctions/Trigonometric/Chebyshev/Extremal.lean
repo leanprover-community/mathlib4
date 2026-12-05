@@ -8,8 +8,8 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 
+meta import Mathlib.Tactic.Positivity
 import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.Tactic.Positivity
 
 /-!
 # Chebyshev polynomials over the reals: some extremal properties

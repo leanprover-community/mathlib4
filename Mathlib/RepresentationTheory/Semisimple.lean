@@ -5,12 +5,12 @@ Authors: Stepan Nesterov
 -/
 module
 
+public meta import Mathlib.Tactic.NormNum.GCD
+public meta import Mathlib.Tactic.Positivity
 public import Mathlib.Data.Nat.Totient
 public import Mathlib.Data.Sym.Sym2
 public import Mathlib.RepresentationTheory.Subrepresentation
 public import Mathlib.RingTheory.SimpleModule.Basic
-public import Mathlib.Tactic.NormNum.GCD
-public import Mathlib.Tactic.Positivity
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Logic.Function.ULift
 public import Mathlib.Order.Basic
+public import Mathlib.Order.Notation
 
 /-! # Ordered structures on `ULift.{v} α`
 

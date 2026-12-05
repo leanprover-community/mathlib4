@@ -5,9 +5,9 @@ Authors: Johannes Hölzl, Edward van de Meent
 -/
 module
 
+public meta import Mathlib.Tactic.Bound
 public import Mathlib.Basic.Real.ENatENNReal
 public import Mathlib.Data.Set.Card
-public import Mathlib.Tactic.Bound
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 
 import Mathlib.Topology.Algebra.InfiniteSum.Order

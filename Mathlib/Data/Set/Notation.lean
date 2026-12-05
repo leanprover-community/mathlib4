@@ -6,8 +6,8 @@ Authors: Peter Nelson
 module
 
 public meta import Mathlib.Lean.Expr.ExtraRecognizers
+public meta import Mathlib.Util.Notation3
 public import Mathlib.Data.Set.Operations
-public import Mathlib.Util.Notation3
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

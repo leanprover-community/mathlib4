@@ -5,12 +5,12 @@ Authors: Johan Commelin
 -/
 module
 
+public meta import Mathlib.Tactic.Contrapose
+public meta import Mathlib.Tactic.Nontriviality
 public import Mathlib.Algebra.Group.Units.Basic
 public import Mathlib.Algebra.GroupWithZero.Basic
 public import Mathlib.Data.Nat.Basic  -- shake: keep (non-recorded `nontrivial` dependency?)
-public import Mathlib.Tactic.Contrapose
 public import Mathlib.Tactic.Convert
-public import Mathlib.Tactic.Nontriviality
 public import Mathlib.Tactic.Spread
 
 set_option doc.verso true

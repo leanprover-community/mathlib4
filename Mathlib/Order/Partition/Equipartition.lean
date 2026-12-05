@@ -10,7 +10,7 @@ public import Mathlib.Data.Set.Equitable
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Order.Partition.Finpartition
 
-import Mathlib.Tactic.ApplyFun
+meta import Mathlib.Tactic.ApplyFun
 
 /-!
 # Finite equipartitions

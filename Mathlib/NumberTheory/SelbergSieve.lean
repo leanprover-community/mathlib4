@@ -8,7 +8,7 @@ module
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 
-import Mathlib.Tactic.FieldSimp
+meta import Mathlib.Tactic.FieldSimp
 
 /-!
 # The Selberg Sieve

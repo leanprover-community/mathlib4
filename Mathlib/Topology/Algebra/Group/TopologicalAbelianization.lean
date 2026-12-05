@@ -8,7 +8,7 @@ module
 public import Mathlib.GroupTheory.Commutator.Basic
 public import Mathlib.Topology.Algebra.Group.Subgroup
 
-import Mathlib.Tactic.Group
+meta import Mathlib.Tactic.Group
 
 /-!
 # The topological abelianization of a group.

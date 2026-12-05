@@ -9,7 +9,7 @@ public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.RingTheory.Ideal.Basic
 public import Mathlib.RingTheory.MvPowerSeries.Basic
 
-import Mathlib.Tactic.MoveAdd
+meta import Mathlib.Tactic.MoveAdd
 
 /-!
 # Formal power series (in one variable)

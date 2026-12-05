@@ -9,8 +9,8 @@ public import Mathlib.Algebra.Algebra.Rat
 public import Mathlib.Algebra.Field.Subfield.Basic
 public import Mathlib.Algebra.Field.ZMod
 
-import Mathlib.Tactic.NormNum.Inv
-import Mathlib.Tactic.NormNum.Pow
+meta import Mathlib.Tactic.NormNum.Inv
+meta import Mathlib.Tactic.NormNum.Pow
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

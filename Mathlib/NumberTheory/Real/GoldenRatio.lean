@@ -5,11 +5,11 @@ Authors: Anatole Dedecker, Alexey Soloyev, Junyan Xu, Kamila Szewczyk
 -/
 module
 
+public meta import Mathlib.Tactic.NormNum.NatFib
+public meta import Mathlib.Tactic.NormNum.Prime
 public import Mathlib.Algebra.LinearRecurrence
 public import Mathlib.Data.Int.Fib.Basic
 public import Mathlib.NumberTheory.Real.Irrational
-public import Mathlib.Tactic.NormNum.NatFib
-public import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # The golden ratio and its conjugate

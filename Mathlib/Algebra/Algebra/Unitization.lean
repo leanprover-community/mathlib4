@@ -10,7 +10,7 @@ public import Mathlib.Algebra.Star.Module
 public import Mathlib.Algebra.Star.NonUnitalSubalgebra
 public import Mathlib.Algebra.Star.StarProjection
 
-import Mathlib.Tactic.Abel
+meta import Mathlib.Tactic.Abel
 
 /-!
 # Unitization of a non-unital algebra

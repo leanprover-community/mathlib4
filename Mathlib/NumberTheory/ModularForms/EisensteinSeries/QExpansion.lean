@@ -5,6 +5,7 @@ Authors: Chris Birkbeck
 -/
 module
 
+public meta import Mathlib.Tactic.NormNum.Parity
 public import Mathlib.Analysis.Complex.SummableUniformlyOn
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
 public import Mathlib.NumberTheory.LSeries.Dirichlet
@@ -12,7 +13,6 @@ public import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
 public import Mathlib.NumberTheory.ModularForms.LevelOne.Basic
 public import Mathlib.NumberTheory.TsumDivisorsAntidiagonal
-public import Mathlib.Tactic.NormNum.Parity
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

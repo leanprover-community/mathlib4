@@ -9,10 +9,10 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.RingTheory.Polynomial.RationalRoot
 
+meta import Mathlib.Tactic.Peel
+meta import Mathlib.Tactic.Qify
+meta import Mathlib.Tactic.Rify
 import Mathlib.Analysis.Complex.IsIntegral
-import Mathlib.Tactic.Peel
-import Mathlib.Tactic.Qify
-import Mathlib.Tactic.Rify
 
 /-! # Niven's Theorem
 

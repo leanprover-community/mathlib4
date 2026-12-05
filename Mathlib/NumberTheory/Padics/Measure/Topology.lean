@@ -8,9 +8,9 @@ module
 public import Mathlib.NumberTheory.Padics.Measure.Basic
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 
+meta import Mathlib.Tactic.ContinuousFunctionalCalculus
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Data.EReal.Inv
-import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

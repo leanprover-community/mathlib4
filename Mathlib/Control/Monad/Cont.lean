@@ -5,7 +5,7 @@ Authors: Simon Hudon
 -/
 module
 
-public import Batteries.Tactic.Congr
+public meta import Batteries.Tactic.Congr
 public import Mathlib.Control.Monad.Writer
 
 import Batteries.Data.Except

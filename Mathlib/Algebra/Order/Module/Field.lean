@@ -5,9 +5,10 @@ Authors: Yaël Dillies
 -/
 module
 
+public meta import Mathlib.Tactic.Positivity.Core
+public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Algebra.NoZeroSMulDivisors.Basic
 public import Mathlib.Algebra.Order.Module.Defs
-public import Mathlib.Tactic.Positivity.Core
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

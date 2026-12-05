@@ -8,7 +8,7 @@ module
 public import Mathlib.Algebra.Module.LinearMap.Defs
 public import Mathlib.Algebra.Module.Prod
 
-import Mathlib.Tactic.Abel
+meta import Mathlib.Tactic.Abel
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

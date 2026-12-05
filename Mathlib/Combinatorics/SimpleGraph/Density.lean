@@ -5,11 +5,11 @@ Authors: Yaël Dillies, Bhavik Mehta
 -/
 module
 
+public meta import Mathlib.Tactic.NormNum
+public meta import Mathlib.Tactic.Positivity
+public meta import Mathlib.Tactic.Ring
 public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import Mathlib.Order.Partition.Finpartition
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Ring
 
 /-!
 # Edge density

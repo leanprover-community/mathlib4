@@ -5,8 +5,8 @@ Authors: Jeremy Avigad, Leonardo de Moura
 -/
 module
 
+public meta import Mathlib.Tactic.GrindAttrs
 public import Mathlib.Data.Set.Disjoint
-public import Mathlib.Tactic.GrindAttrs
 public import Mathlib.Tactic.Simproc.ExistsAndEq
 
 /-!

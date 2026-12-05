@@ -9,7 +9,7 @@ public import Mathlib.Algebra.Group.Action.Pointwise.Finset
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.SetTheory.Cardinal.Finite
 
-import Mathlib.Tactic.Positivity.Finset
+meta import Mathlib.Tactic.Positivity.Finset
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

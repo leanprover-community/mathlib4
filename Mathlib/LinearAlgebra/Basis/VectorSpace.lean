@@ -5,10 +5,10 @@ Authors: Johannes Hölzl, Mario Carneiro, Alexander Bentkamp
 -/
 module
 
+public meta import Mathlib.Tactic.Field
 public import Mathlib.LinearAlgebra.FreeModule.Basic
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 public import Mathlib.LinearAlgebra.Projection
-public import Mathlib.Tactic.Field
 
 import Mathlib.LinearAlgebra.LinearPMap
 

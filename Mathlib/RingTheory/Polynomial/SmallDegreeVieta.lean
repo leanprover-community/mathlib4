@@ -7,7 +7,7 @@ module
 
 public import Mathlib.RingTheory.Polynomial.Vieta
 
-import Mathlib.Tactic.FieldSimp
+meta import Mathlib.Tactic.FieldSimp
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -5,12 +5,12 @@ Authors: Johannes Hölzl, Callum Sutton, Yury Kudryashov
 -/
 module
 
+public meta import Mathlib.Tactic.Common
 public import Mathlib.Algebra.Group.Equiv.TypeTags
 public import Mathlib.Algebra.Group.Pi.Basic
 public import Mathlib.Algebra.Group.Prod
 public import Mathlib.Algebra.Group.Units.Equiv
 public import Mathlib.Data.Set.Basic
-public import Mathlib.Tactic.Common
 
 /-!
 # Monoids of endomorphisms, groups of automorphisms

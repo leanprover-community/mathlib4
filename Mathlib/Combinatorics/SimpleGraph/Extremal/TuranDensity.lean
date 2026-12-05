@@ -8,9 +8,9 @@ module
 public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import Mathlib.Combinatorics.SimpleGraph.Extremal.Basic
 
+meta import Mathlib.Tactic.Bound
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import Mathlib.Data.Nat.Choose.Cast
-import Mathlib.Tactic.Bound
 import Mathlib.Topology.Instances.Real.Lemmas
 
 /-!

@@ -5,7 +5,8 @@ Authors: Kim Morrison
 -/
 module
 
-public import Mathlib.Tactic.Positivity
+public meta import Mathlib.Tactic.Positivity
+public import Mathlib.Algebra.Group.Nat.Defs
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

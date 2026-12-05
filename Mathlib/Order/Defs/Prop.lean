@@ -5,7 +5,7 @@ Authors: Johannes Hölzl, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Tactic.ToDual
+public meta import Mathlib.Tactic.ToDual
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

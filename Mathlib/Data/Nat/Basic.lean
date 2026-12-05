@@ -5,11 +5,11 @@ Authors: Floris van Doorn, Leonardo de Moura, Jeremy Avigad, Mario Carneiro
 -/
 module
 
+public meta import Mathlib.Tactic.GCongr
 public import Mathlib.Basic.Nontrivial.Defs
 public import Mathlib.Data.Nat.Init
 public import Mathlib.Data.Set.Defs
 public import Mathlib.Order.Defs.LinearOrder
-public import Mathlib.Tactic.GCongr
 
 import Mathlib.Basic.Logic.Basic
 

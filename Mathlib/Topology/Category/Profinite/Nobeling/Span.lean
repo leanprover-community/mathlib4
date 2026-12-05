@@ -8,7 +8,7 @@ module
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.Topology.Category.Profinite.Nobeling.Basic
 
-import Mathlib.Tactic.NoncommRing
+meta import Mathlib.Tactic.NoncommRing
 import Mathlib.Topology.Category.Profinite.CofilteredLimit
 
 /-!

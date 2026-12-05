@@ -5,9 +5,9 @@ Authors: Yaël Dillies
 -/
 module
 
+public meta import Mathlib.Tactic.ApplyFun
 public import Mathlib.Order.Hom.BoundedLattice
 public import Mathlib.Order.WithBot
-public import Mathlib.Tactic.ApplyFun
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

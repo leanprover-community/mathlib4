@@ -8,7 +8,7 @@ module
 public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
 public import Mathlib.GroupTheory.FreeGroup.Reduce
 
-import Mathlib.Tactic.Group
+meta import Mathlib.Tactic.Group
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.MetricSpace.Congruence
 
-import Mathlib.Tactic.FinCases
+meta import Mathlib.Tactic.FinCases
 
 /-!
 # Similarities

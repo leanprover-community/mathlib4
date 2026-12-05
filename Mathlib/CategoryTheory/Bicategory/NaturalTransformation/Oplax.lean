@@ -5,8 +5,8 @@ Authors: Yuma Mizuno, Calle Sönne
 -/
 module
 
+public meta import Mathlib.Tactic.CategoryTheory.Bicategory.Basic
 public import Mathlib.CategoryTheory.Bicategory.Functor.Oplax
-public import Mathlib.Tactic.CategoryTheory.Bicategory.Basic
 
 /-!
 # Transformations between oplax functors

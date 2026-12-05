@@ -5,8 +5,8 @@ Authors: Eric Wieser
 -/
 module
 
+meta import Mathlib.Tactic.Common
 import Mathlib.Tactic.Bound.Init
-import Mathlib.Tactic.Common
 import Mathlib.Tactic.Finiteness.Attr
 import Mathlib.Tactic.SetLike
 import Mathlib.Util.CompileInductive

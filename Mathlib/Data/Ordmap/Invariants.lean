@@ -5,10 +5,10 @@ Authors: Mario Carneiro
 -/
 module
 
+public meta import Mathlib.Tactic.Abel
 public import Mathlib.Algebra.Order.Ring.Nat
 public import Mathlib.Data.Nat.Dist
 public import Mathlib.Data.Ordmap.Ordnode
-public import Mathlib.Tactic.Abel
 
 /-!
 # Invariants for the verification of `Ordnode`

@@ -8,8 +8,8 @@ module
 public import Mathlib.Algebra.Group.Indicator
 public import Mathlib.Algebra.Order.Field.Rat
 
+meta import Mathlib.Tactic.Zify
 import Mathlib.Data.Rat.Lemmas
-import Mathlib.Tactic.Zify
 
 /-!
 # Field and action structures on the nonnegative rationals

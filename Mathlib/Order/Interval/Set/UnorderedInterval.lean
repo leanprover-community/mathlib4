@@ -5,13 +5,13 @@ Authors: Zhouhang Zhou
 -/
 module
 
+public meta import Mathlib.Tactic.Common
 public import Mathlib.Data.Set.Order
 public import Mathlib.Order.Bounds.Basic
 public import Mathlib.Order.Interval.Set.Image
 public import Mathlib.Order.Interval.Set.LinearOrder
 public import Mathlib.Order.MinMax
 public import Mathlib.Tactic.Attr.Core
-public import Mathlib.Tactic.Common
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

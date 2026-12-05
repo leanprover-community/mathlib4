@@ -5,12 +5,12 @@ Authors: Yaël Dillies
 -/
 module
 
+public meta import Mathlib.Tactic.Linarith
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Combinatorics.Additive.PluenneckeRuzsa
-public import Mathlib.Tactic.Linarith
 
+meta import Mathlib.Tactic.FinCases
 import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.FinCases
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

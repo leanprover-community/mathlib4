@@ -5,8 +5,8 @@ Authors: Kim Morrison
 -/
 module
 
+public meta import Mathlib.Tactic.Positivity
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-public import Mathlib.Tactic.Positivity
 
 meta import Batteries.Data.Float.Rat  -- shake: keep (for `#eval` sanity check)
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan

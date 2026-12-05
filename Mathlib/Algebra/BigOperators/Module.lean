@@ -5,9 +5,9 @@ Authors: Dylan MacKenzie
 -/
 module
 
+public meta import Mathlib.Tactic.Abel
 public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Algebra.Module.Defs
-public import Mathlib.Tactic.Abel
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

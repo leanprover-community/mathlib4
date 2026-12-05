@@ -5,8 +5,8 @@ Authors: Jeremy Avigad, Leonardo de Moura
 -/
 module
 
+public meta import Mathlib.Tactic.ByContra
 public import Mathlib.Data.Set.Insert
-public import Mathlib.Tactic.ByContra
 
 /-!
 # Subsingleton

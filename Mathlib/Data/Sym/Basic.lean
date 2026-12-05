@@ -5,10 +5,10 @@ Authors: Kyle Miller
 -/
 module
 
+public meta import Mathlib.Tactic.ApplyFun
 public import Mathlib.Algebra.Order.Group.Multiset
 public import Mathlib.Data.Vector.Basic
 public import Mathlib.Order.Setoid.Basic
-public import Mathlib.Tactic.ApplyFun
 
 /-!
 # Symmetric powers

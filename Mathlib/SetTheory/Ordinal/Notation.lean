@@ -8,9 +8,9 @@ module
 public import Mathlib.Data.PNat.Basic
 public import Mathlib.SetTheory.Ordinal.Principal
 
+meta import Mathlib.Tactic.NormNum
 import Mathlib.Algebra.Ring.Divisibility.Basic
 import Mathlib.Data.Ordering.Lemmas
-import Mathlib.Tactic.NormNum
 
 /-!
 # Ordinal notation

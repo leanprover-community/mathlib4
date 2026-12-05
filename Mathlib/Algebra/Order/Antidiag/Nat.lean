@@ -6,10 +6,11 @@ Authors: Arend Mellendijk
 module
 
 public import Mathlib.Algebra.Order.Antidiag.Pi
+public import Mathlib.Data.PNat.Basic
 public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 
+meta import Mathlib.Tactic.FinCases
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.FinCases
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

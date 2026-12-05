@@ -5,10 +5,10 @@ Authors: Dagur Asgeirsson
 -/
 module
 
+public meta import Mathlib.Tactic.CategoryTheory.Coherence
 public import Mathlib.CategoryTheory.Localization.Trifunctor
 public import Mathlib.CategoryTheory.Monoidal.Multifunctor
 public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
-public import Mathlib.Tactic.CategoryTheory.Coherence
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

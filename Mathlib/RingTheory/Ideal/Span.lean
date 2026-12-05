@@ -5,10 +5,10 @@ Authors: Kenny Lau, Chris Hughes, Mario Carneiro
 -/
 module
 
+public meta import Mathlib.Tactic.Ring
 public import Mathlib.Algebra.Ring.Idempotent
 public import Mathlib.LinearAlgebra.Span.Basic
 public import Mathlib.RingTheory.Ideal.Lattice
-public import Mathlib.Tactic.Ring
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

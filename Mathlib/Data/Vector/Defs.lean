@@ -5,9 +5,9 @@ Authors: Leonardo de Moura
 -/
 module
 
+public meta import Mathlib.Tactic.Common
 public import Mathlib.Data.List.Defs
 public import Mathlib.Tactic.Attr.Core
-public import Mathlib.Tactic.Common
 
 /-!
 # The type `List.Vector`

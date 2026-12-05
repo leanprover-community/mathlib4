@@ -5,6 +5,7 @@ Authors: Stephen Morgan, Kim Morrison, Johannes Hölzl, Dagur Asgeirsson
 -/
 module
 
+public import Mathlib.CategoryTheory.ConcreteCategory.Basic
 public import Mathlib.CategoryTheory.Elementwise
 public import Mathlib.CategoryTheory.EpiMono
 

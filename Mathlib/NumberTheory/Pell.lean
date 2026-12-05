@@ -7,9 +7,9 @@ module
 
 public import Mathlib.NumberTheory.Zsqrtd.Basic
 
+meta import Mathlib.Tactic.Qify
 import Mathlib.Data.ZMod.Basic
 import Mathlib.NumberTheory.DiophantineApproximation.Basic
-import Mathlib.Tactic.Qify
 
 /-!
 # Pell's Equation

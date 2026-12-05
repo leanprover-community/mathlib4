@@ -6,8 +6,10 @@ Authors: Johannes Hölzl, Mario Carneiro, Kevin Kappelmann
 module
 
 public meta import Mathlib.Algebra.Order.Round
+public meta import Mathlib.Tactic.Ring
+public import Mathlib.Algebra.Field.Rat
+public import Mathlib.Algebra.Order.Ring.Unbundled.Rat
 public import Mathlib.Algebra.Order.Round
-public import Mathlib.Tactic.Ring
 
 /-!
 # Floor Function for Rational Numbers

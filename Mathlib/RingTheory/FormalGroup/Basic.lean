@@ -7,7 +7,7 @@ module
 
 public import Mathlib.RingTheory.PowerSeries.Substitution
 
-import Mathlib.Tactic.Ring.NamePowerVars
+meta import Mathlib.Tactic.Ring.NamePowerVars
 
 /-! # Formal group laws over commutative ring
 

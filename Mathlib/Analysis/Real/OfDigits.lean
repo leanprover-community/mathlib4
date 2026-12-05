@@ -7,9 +7,9 @@ module
 
 public import Mathlib.Analysis.SpecificLimits.Normed
 
+meta import Mathlib.Tactic.Qify
+meta import Mathlib.Tactic.Rify
 import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Mathlib.Tactic.Qify
-import Mathlib.Tactic.Rify
 
 /-!
 # Representation of reals in positional system

@@ -5,10 +5,10 @@ Authors: Bhavik Mehta
 -/
 module
 
+public meta import Mathlib.Tactic.ApplyFun
 public import Mathlib.CategoryTheory.Limits.Types.Equalizers
 public import Mathlib.CategoryTheory.Limits.Types.Products
 public import Mathlib.CategoryTheory.Sites.IsSheafFor
-public import Mathlib.Tactic.ApplyFun
 
 /-!
 # The equalizer diagram sheaf condition for a presieve

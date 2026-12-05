@@ -5,10 +5,10 @@ Authors: Kexing Ying
 -/
 module
 
+public meta import Mathlib.Tactic.Common
 public import Mathlib.Algebra.Group.Basic
 public import Mathlib.Algebra.Group.Submonoid.Defs
 public import Mathlib.Tactic.Attr.Core
-public import Mathlib.Tactic.Common
 
 import Mathlib.Data.Set.Inclusion
 

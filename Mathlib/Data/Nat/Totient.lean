@@ -5,12 +5,12 @@ Authors: Chris Hughes
 -/
 module
 
+public meta import Mathlib.Tactic.Ring
 public import Mathlib.Algebra.Order.AbsoluteValue.Basic
 public import Mathlib.Data.Nat.Cast.Field
 public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.Data.Nat.Factorization.Induction
 public import Mathlib.Data.Nat.Periodic
-public import Mathlib.Tactic.Ring
 
 import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset

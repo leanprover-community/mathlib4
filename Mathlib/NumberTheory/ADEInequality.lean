@@ -5,12 +5,13 @@ Authors: Johan Commelin
 -/
 module
 
+public meta import Mathlib.Tactic.NormNum
 public import Mathlib.Data.PNat.Interval
-public import Mathlib.Tactic.NormNum
+public import Mathlib.Data.Rat.Defs
 
+meta import Mathlib.Tactic.FinCases
 import Mathlib.Data.Multiset.Sort
 import Mathlib.Data.PNat.Basic
-import Mathlib.Tactic.FinCases
 
 /-!
 # The inequality `p⁻¹ + q⁻¹ + r⁻¹ > 1`

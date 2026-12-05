@@ -7,9 +7,9 @@ module
 
 public import Mathlib.Analysis.Complex.Basic
 
+meta import Mathlib.Tactic.Peel
+meta import Mathlib.Tactic.Positivity
 import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Tactic.Peel
-import Mathlib.Tactic.Positivity
 
 /-!
 # Abel's limit theorem

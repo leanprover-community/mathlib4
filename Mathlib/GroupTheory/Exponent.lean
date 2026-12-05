@@ -5,10 +5,10 @@ Authors: Julian Kuelshammer
 -/
 module
 
+public meta import Mathlib.Tactic.Peel
 public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 public import Mathlib.Data.Nat.Factorization.LCM
 public import Mathlib.GroupTheory.OrderOfElement
-public import Mathlib.Tactic.Peel
 
 /-!
 # Exponent of a group

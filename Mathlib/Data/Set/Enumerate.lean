@@ -8,8 +8,8 @@ module
 public import Mathlib.Data.Set.Insert
 public import Mathlib.Tactic.Attr.Core
 
+meta import Mathlib.Tactic.Common
 import Mathlib.Algebra.Group.Nat.Defs
-import Mathlib.Tactic.Common
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

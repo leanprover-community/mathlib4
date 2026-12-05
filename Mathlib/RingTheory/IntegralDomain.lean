@@ -9,8 +9,8 @@ public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Data.Fintype.Inv
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
+meta import Mathlib.Tactic.FieldSimp
 import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Tactic.FieldSimp
 
 /-!
 # Integral domains

@@ -5,9 +5,9 @@ Authors: Yuma Mizuno
 -/
 module
 
+public meta import Mathlib.Tactic.TFAE
 public import Mathlib.CategoryTheory.Bicategory.Adjunction.Basic
 public import Mathlib.CategoryTheory.Bicategory.Kan.HasKan
-public import Mathlib.Tactic.TFAE
 
 /-!
 # Adjunctions as Kan extensions

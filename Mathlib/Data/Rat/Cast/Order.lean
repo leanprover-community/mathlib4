@@ -5,9 +5,9 @@ Authors: Johannes Hölzl, Mario Carneiro
 -/
 module
 
+public meta import Mathlib.Tactic.Positivity.Core
 public import Mathlib.Algebra.Order.Field.Rat
 public import Mathlib.Data.Rat.Cast.CharZero
-public import Mathlib.Tactic.Positivity.Core
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

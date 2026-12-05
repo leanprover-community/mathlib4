@@ -8,11 +8,11 @@ module
 public import Mathlib.Analysis.Normed.Operator.Banach
 public import Mathlib.Topology.Algebra.Module.Complement
 
+meta import Mathlib.Tactic.ContinuousFunctionalCalculus
+meta import Mathlib.Tactic.NormNum.GCD
 import Mathlib.Algebra.Order.Field.Power
 import Mathlib.Data.Nat.Totient
 import Mathlib.Data.Sym.Sym2
-import Mathlib.Tactic.ContinuousFunctionalCalculus
-import Mathlib.Tactic.NormNum.GCD
 
 /-!
 # Complemented subspaces of Banach spaces

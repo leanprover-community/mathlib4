@@ -8,8 +8,8 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Data.ENat.Lattice
 
+meta import Mathlib.Tactic.ENatToNat
 import Mathlib.SetTheory.Cardinal.NatCard
-import Mathlib.Tactic.ENatToNat
 
 /-!
 # Vertex cover

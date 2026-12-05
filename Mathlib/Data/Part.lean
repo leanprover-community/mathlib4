@@ -6,8 +6,8 @@ Authors: Mario Carneiro, Jeremy Avigad, Simon Hudon
 module
 
 public meta import Aesop
+public meta import Mathlib.Tactic.ToAdditive
 public import Mathlib.Data.Set.Subsingleton
-public import Mathlib.Tactic.ToAdditive
 
 /-!
 # Partial values of a type

@@ -7,12 +7,12 @@ module
 
 public import Mathlib.Analysis.Complex.Trigonometric
 
+meta import Mathlib.Tactic.Positivity
 import Mathlib.Algebra.Order.Algebra
 import Mathlib.Algebra.Order.BigOperators.Expect
 import Mathlib.Algebra.Order.Field.Power
 import Mathlib.Analysis.Complex.Order
 import Mathlib.Data.EReal.Inv
-import Mathlib.Tactic.Positivity
 
 /-!
 # Discrete Grönwall inequality

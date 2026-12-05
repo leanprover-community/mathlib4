@@ -5,8 +5,8 @@ Authors: Damiano Testa, Yuyang Zhao
 -/
 module
 
+public meta import Mathlib.Util.Notation3
 public import Mathlib.Algebra.Order.Monoid.Unbundled.Defs
-public import Mathlib.Util.Notation3
 
 /-!
 # (Strict) monotonicity of multiplication by nonnegative (positive) elements
