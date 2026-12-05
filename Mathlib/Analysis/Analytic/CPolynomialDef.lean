@@ -158,9 +158,8 @@ protected theorem HasFiniteFPowerSeriesOnBall.mono (hf : HasFiniteFPowerSeriesOn
     (r'_pos : 0 < r') (hr : r' ≤ r) : HasFiniteFPowerSeriesOnBall f p x n r' :=
   ⟨hf.toHasFPowerSeriesOnBall.mono r'_pos hr, hf.finite⟩
 
-protected theorem HasFiniteFPowerSeriesAt.congr
-    (hf : HasFiniteFPowerSeriesAt f p x n) (hg : f =ᶠ[𝓝 x] g) :
-    HasFiniteFPowerSeriesAt g p x n :=
+protected theorem HasFiniteFPowerSeriesAt.congr (hf : HasFiniteFPowerSeriesAt f p x n)
+    (hg : f =ᶠ[𝓝 x] g) : HasFiniteFPowerSeriesAt g p x n :=
   Exists.imp (fun _ hg ↦ ⟨hg, hf.finite⟩) (hf.hasFPowerSeriesAt.congr hg)
 
 protected theorem HasFiniteFPowerSeriesAt.eventually (hf : HasFiniteFPowerSeriesAt f p x n) :
