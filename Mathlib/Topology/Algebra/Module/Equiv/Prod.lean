@@ -41,6 +41,8 @@ section prodCongr
 def prodCongr (e : M₁ ≃L[R] M₂) (e' : M₃ ≃L[R] M₄) :
     (M₁ × M₃) ≃L[R] M₂ × M₄ where
   __ := e.toLinearEquiv.prodCongr e'.toLinearEquiv
+  continuous_toFun := by
+    simpa [LinearMap.prodMap, LinearMap.prod] using ⟨e.continuous_toFun, e'.continuous_toFun⟩
 
 @[simp, norm_cast]
 theorem prodCongr_apply (e : M₁ ≃L[R] M₂)
