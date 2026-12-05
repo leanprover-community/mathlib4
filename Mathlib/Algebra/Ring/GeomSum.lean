@@ -340,6 +340,30 @@ theorem sum_range_mul_geometric_add (x : R) (m : ℕ) :
   | zero => simp
   | succ m ih => grind [sum_range_succ, sum_Icc_succ_top]
 
+theorem dvd_geom_sum₂_iff_of_dvd_sub {x y p : R} {n : ℕ} (h : p ∣ x - y) :
+    p ∣ ∑ i ∈ range n, x ^ i * y ^ (n - 1 - i) ↔ p ∣ n * y ^ (n - 1) := by
+  apply dvd_iff_dvd_of_dvd_sub
+  rw [← geom_sum₂_self, ← sum_sub_distrib]
+  refine dvd_sum fun i mi ↦ ?_
+  grw [← sub_mul, ← dvd_mul_right, ← sub_dvd_pow_sub_pow, h]
+
+theorem dvd_geom_sum₂_iff_of_dvd_sub' {x y p : R} {n : ℕ} (h : p ∣ x - y) :
+    p ∣ ∑ i ∈ range n, x ^ i * y ^ (n - 1 - i) ↔ p ∣ n * x ^ (n - 1) := by
+  rw [geom_sum₂_comm, dvd_geom_sum₂_iff_of_dvd_sub]; simpa using h.neg_right
+
+theorem dvd_geom_sum₂_self {x y : R} {n : ℕ} (h : ↑n ∣ x - y) :
+    ↑n ∣ ∑ i ∈ range n, x ^ i * y ^ (n - 1 - i) :=
+  (dvd_geom_sum₂_iff_of_dvd_sub h).mpr (dvd_mul_right ..)
+
+/-- If `p` divides `a - b`, then `p ^ (k + 1)` divides `a ^ p ^ k - b ^ p ^ k`. -/
+theorem dvd_sub_pow_of_dvd_sub {p : ℕ} {a b : R} (h : (p : R) ∣ a - b) (k : ℕ) :
+    (p ^ (k + 1) : R) ∣ a ^ p ^ k - b ^ p ^ k := by
+  induction k with
+  | zero => simp [h]
+  | succ k ih =>
+    grw [pow_succ p, pow_mul, pow_mul, ← geom_sum₂_mul, ← dvd_geom_sum₂_self, pow_succ', ih]
+    grw [dvd_pow_self (p : R) k.add_one_ne_zero, ih]
+
 end CommRing
 
 namespace Nat
