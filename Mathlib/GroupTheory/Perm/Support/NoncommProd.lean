@@ -26,7 +26,7 @@ variable {α : Type*} {g : Perm α}
 theorem disjoint_noncommProd_right {ι : Type*} {k : ι → Perm α} {s : Finset ι}
     (hs : Set.Pairwise s fun i j ↦ Commute (k i) (k j))
     (hg : ∀ i ∈ s, g.Disjoint (k i)) :
-    Disjoint g (s.noncommProd k (hs)) :=
+    g.Disjoint (s.noncommProd k hs) :=
   noncommProd_induction s k hs g.Disjoint (fun _ _ ↦ Disjoint.mul_right) (disjoint_one_right g) hg
 
 section support
@@ -49,14 +49,14 @@ theorem mem_support_of_mem_noncommProd_support {α β : Type*} [DecidableEq β] 
     exact ⟨hs a (s.mem_insert_self a), ih (fun a ha ↦ hs a (Finset.mem_insert_of_mem ha))⟩
 
 theorem support_noncommProd {ι : Type*} {k : ι → Perm α} {s : Finset ι}
-    (hs : Set.Pairwise s fun i j ↦ Disjoint (k i) (k j)) :
+    (hs : Set.Pairwise s fun i j ↦ (k i).Disjoint (k j)) :
     (s.noncommProd k (hs.imp (fun _ _ ↦ Perm.Disjoint.commute))).support =
       s.biUnion fun i ↦ (k i).support := by
   classical
   induction s using Finset.induction_on with
   | empty => simp
   | insert i s hi hrec =>
-    have hs' : (s : Set ι).Pairwise fun i j ↦ Disjoint (k i) (k j) :=
+    have hs' : (s : Set ι).Pairwise fun i j ↦ (k i).Disjoint (k j) :=
       hs.mono (by simp only [Finset.coe_insert, Set.subset_insert])
     rw [Finset.noncommProd_insert_of_notMem _ _ _ _ hi, Finset.biUnion_insert]
     rw [Equiv.Perm.Disjoint.support_mul, hrec hs']

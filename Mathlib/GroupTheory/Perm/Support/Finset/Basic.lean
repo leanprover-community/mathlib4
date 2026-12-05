@@ -150,27 +150,27 @@ theorem pow_eq_on_of_mem_support (h : ∀ x ∈ f.support ∩ g.support, f x = g
     rw [pow_succ, mul_apply, pow_succ, mul_apply, h _ hx, hk]
     rwa [mem_inter, apply_mem_support, ← h _ hx, apply_mem_support, ← mem_inter]
 
-theorem disjoint_iff_disjoint_support : Disjoint f g ↔ _root_.Disjoint f.support g.support := by
-  simp [disjoint_iff_eq_or_eq, disjoint_iff, disjoint_iff, Finset.ext_iff,
+theorem disjoint_iff_disjoint_support : f.Disjoint g ↔ _root_.Disjoint f.support g.support := by
+  simp [disjoint_def, disjoint_iff, Finset.ext_iff,
     imp_iff_not_or]
 
-theorem Disjoint.disjoint_support (h : Disjoint f g) : _root_.Disjoint f.support g.support :=
+theorem Disjoint.disjoint_support (h : f.Disjoint g) : _root_.Disjoint f.support g.support :=
   disjoint_iff_disjoint_support.1 h
 
-theorem Disjoint.support_mul (h : Disjoint f g) : (f * g).support = f.support ∪ g.support := by
+theorem Disjoint.support_mul (h : f.Disjoint g) : (f * g).support = f.support ∪ g.support := by
   refine le_antisymm (support_mul_le _ _) fun a => ?_
   rw [mem_union, mem_support, mem_support, mem_support, mul_apply, ← not_and_or, not_imp_not]
-  exact
-    (h a).elim (fun hf h => ⟨hf, f.apply_eq_iff_eq.mp (h.trans hf.symm)⟩) fun hg h =>
-      ⟨congr(f $hg).symm.trans h, hg⟩
+  exact (h.fixed a).elim
+    (fun hf h => ⟨hf, f.apply_eq_iff_eq.mp (h.trans hf.symm)⟩)
+    fun hg h => ⟨congr(f $hg).symm.trans h, hg⟩
 
-theorem support_prod_of_pairwise_disjoint (l : List (Perm α)) (h : l.Pairwise Disjoint) :
+theorem support_prod_of_pairwise_disjoint (l : List (Perm α)) (h : l.Pairwise Perm.Disjoint) :
     l.prod.support = (l.map support).foldr (· ∪ ·) ⊥ := by
   induction l with
   | nil => simp
   | cons hd tl hl =>
     rw [List.pairwise_cons] at h
-    have : Disjoint hd tl.prod := disjoint_prod_right _ h.left
+    have : hd.Disjoint tl.prod := disjoint_prod_right _ h.left
     simp [this.support_mul, hl h.right]
 
 theorem support_prod_le (l : List (Perm α)) : l.prod.support ≤ (l.map support).foldr (· ∪ ·) ⊥ := by
@@ -239,10 +239,10 @@ theorem mem_support_swap_mul_imp_mem_support_ne {x y : α} (hy : y ∈ support (
   simp only [mem_support, swap_apply_def, mul_apply, f.injective.eq_iff] at *
   grind
 
-theorem Disjoint.mem_imp (h : Disjoint f g) {x : α} (hx : x ∈ f.support) : x ∉ g.support :=
+theorem Disjoint.mem_imp (h : f.Disjoint g) {x : α} (hx : x ∈ f.support) : x ∉ g.support :=
   disjoint_left.mp h.disjoint_support hx
 
-theorem eq_on_support_mem_disjoint {l : List (Perm α)} (h : f ∈ l) (hl : l.Pairwise Disjoint) :
+theorem eq_on_support_mem_disjoint {l : List (Perm α)} (h : f ∈ l) (hl : l.Pairwise Perm.Disjoint) :
     ∀ x ∈ f.support, f x = l.prod x := by
   induction l with
   | nil => simp at h
@@ -257,12 +257,12 @@ theorem eq_on_support_mem_disjoint {l : List (Perm α)} (h : f ∈ l) (hl : l.Pa
       refine (hl.left _ h).symm.mem_imp ?_
       simpa using hx
 
-theorem Disjoint.mono {x y : Perm α} (h : Disjoint f g) (hf : x.support ≤ f.support)
-    (hg : y.support ≤ g.support) : Disjoint x y := by
+theorem Disjoint.mono {x y : Perm α} (h : f.Disjoint g) (hf : x.support ≤ f.support)
+    (hg : y.support ≤ g.support) : x.Disjoint y := by
   rw [disjoint_iff_disjoint_support] at h ⊢
   exact h.mono hf hg
 
-theorem support_le_prod_of_mem {l : List (Perm α)} (h : f ∈ l) (hl : l.Pairwise Disjoint) :
+theorem support_le_prod_of_mem {l : List (Perm α)} (h : f ∈ l) (hl : l.Pairwise Perm.Disjoint) :
     f.support ≤ l.prod.support := by
   intro x hx
   rwa [mem_support, ← eq_on_support_mem_disjoint h hl _ hx, ← mem_support]
