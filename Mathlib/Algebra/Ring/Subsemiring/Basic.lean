@@ -230,22 +230,26 @@ theorem sInf_toAddSubmonoid (s : Set (Subsemiring R)) :
     (sInf s).toAddSubmonoid = ⨅ t ∈ s, Subsemiring.toAddSubmonoid t :=
   mk'_toAddSubmonoid _ _
 
+instance : OrderBot (Subsemiring R) where
+  bot_le := fun s _ hx =>
+    let ⟨n, hn⟩ := mem_bot.1 hx
+    hn ▸ natCast_mem s n
+
+instance : OrderTop (Subsemiring R) where
+  le_top := fun _ _ _ => mem_top _
+
+instance : SemilatticeInf (Subsemiring R) where
+  inf := min
+  inf_le_left := fun _ _ _ => And.left
+  inf_le_right := fun _ _ _ => And.right
+  le_inf := fun _ _ _ h₁ h₂ _ hx => ⟨h₁ hx, h₂ hx⟩
+
 /-- Subsemirings of a semiring form a complete lattice. -/
 instance : CompleteLattice (Subsemiring R) :=
-  { completeLatticeOfInf (Subsemiring R) fun _ =>
-      IsGLB.of_image
-        (fun {s t : Subsemiring R} => show (s : Set R) ⊆ t ↔ s ≤ t from SetLike.coe_subset_coe)
-        isGLB_biInf with
-    bot := ⊥
-    bot_le := fun s _ hx =>
-      let ⟨n, hn⟩ := mem_bot.1 hx
-      hn ▸ natCast_mem s n
-    top := ⊤
-    le_top := fun _ _ _ => mem_top _
-    inf := (· ⊓ ·)
-    inf_le_left := fun _ _ _ => And.left
-    inf_le_right := fun _ _ _ => And.right
-    le_inf := fun _ _ _ h₁ h₂ _ hx => ⟨h₁ hx, h₂ hx⟩ }
+  completeLatticeOfInf (Subsemiring R) fun _ =>
+    IsGLB.of_image
+      (fun {s t : Subsemiring R} => show (s : Set R) ⊆ t ↔ s ≤ t from SetLike.coe_subset_coe)
+      isGLB_biInf
 
 theorem eq_top_iff' (A : Subsemiring R) : A = ⊤ ↔ ∀ x : R, x ∈ A :=
   eq_top_iff.trans ⟨fun h m => h <| mem_top m, fun h m _ => h m⟩

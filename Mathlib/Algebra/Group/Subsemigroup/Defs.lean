@@ -207,6 +207,14 @@ lemma mk_eq_top (carrier : Set M) (mul_mem') : mk carrier mul_mem' = ⊤ ↔ car
 lemma mk_eq_bot (carrier : Set M) (mul_mem') : mk carrier mul_mem' = ⊥ ↔ carrier = ∅ := by
   simp [← SetLike.coe_set_eq]
 
+@[to_additive]
+instance : OrderBot (Subsemigroup M) where
+  bot_le := fun _ _ hx => (notMem_bot hx).elim
+
+@[to_additive]
+instance : OrderTop (Subsemigroup M) where
+  le_top := fun _ x _ => mem_top x
+
 /-- The inf of two subsemigroups is their intersection. -/
 @[to_additive /-- The inf of two `AddSubsemigroup`s is their intersection. -/]
 instance : Min (Subsemigroup M) :=
@@ -221,6 +229,13 @@ theorem coe_inf (p p' : Subsemigroup M) : ((p ⊓ p' : Subsemigroup M) : Set M) 
 @[to_additive (attr := simp)]
 theorem mem_inf {p p' : Subsemigroup M} {x : M} : x ∈ p ⊓ p' ↔ x ∈ p ∧ x ∈ p' :=
   Iff.rfl
+
+@[to_additive]
+instance : SemilatticeInf (Subsemigroup M) where
+  inf := min
+  le_inf := fun _ _ _ ha hb _ hx => ⟨ha hx, hb hx⟩
+  inf_le_left := fun _ _ _ => And.left
+  inf_le_right := fun _ _ _ => And.right
 
 @[to_additive]
 theorem subsingleton_of_subsingleton [Subsingleton (Subsemigroup M)] : Subsingleton M := by

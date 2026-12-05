@@ -360,21 +360,17 @@ instance instStructureGroupoidOrderTop : OrderTop (StructureGroupoid H) where
   top := continuousGroupoid H
   le_top _ _ _ := ⟨trivial, trivial⟩
 
+instance : SemilatticeInf (StructureGroupoid H) where
+  inf := min
+  le_inf := fun _ _ _ h₁₂ h₁₃ _ hm ↦ ⟨h₁₂ hm, h₁₃ hm⟩
+  inf_le_left := fun _ _ _ ↦ And.left
+  inf_le_right := fun _ _ _ ↦ And.right
+
 instance : CompleteLattice (StructureGroupoid H) :=
-  { completeLatticeOfInf _ (by
-      exact fun s =>
-      ⟨fun S Ss F hF => mem_iInter₂.mp hF S Ss,
-      fun T Tl F fT => mem_iInter₂.mpr (fun i his => Tl his fT)⟩) with
-    le := (· ≤ ·)
-    lt := (· < ·)
-    bot := instStructureGroupoidOrderBot.bot
-    bot_le := instStructureGroupoidOrderBot.bot_le
-    top := instStructureGroupoidOrderTop.top
-    le_top := instStructureGroupoidOrderTop.le_top
-    inf := (· ⊓ ·)
-    le_inf := fun _ _ _ h₁₂ h₁₃ _ hm ↦ ⟨h₁₂ hm, h₁₃ hm⟩
-    inf_le_left := fun _ _ _ ↦ And.left
-    inf_le_right := fun _ _ _ ↦ And.right }
+  completeLatticeOfInf _ (by
+    exact fun s =>
+    ⟨fun S Ss F hF => mem_iInter₂.mp hF S Ss,
+    fun T Tl F fT => mem_iInter₂.mpr (fun i his => Tl his fT)⟩)
 
 /-- A groupoid is closed under restriction if it contains all restrictions of its element local
 homeomorphisms to open subsets of the source. -/
