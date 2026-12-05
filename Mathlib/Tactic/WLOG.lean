@@ -53,47 +53,47 @@ structure WLOGResult where
   revertedFVarIds  : Array FVarId
 
 /-- `HType` must be formed in `MkBinding.M`, where we cannot throw custom errors. Instead, we
-return `Except HTypeError _`, where this type describes what went wrong, together with all the data
-needed to produce an error message once we are back in `TacticM`. -/
+run that computation in `ExceptT HTypeError`; this type describes what went wrong, together with all
+the data needed to produce an error message once we are back in `TacticM`. -/
 private inductive HTypeError where
-  /-- The replaced fvars `unreverted` were not among the forward dependencies `reverted` of the
-  generalized ones. -/
-  | unreplaceable (unreverted reverted : Array FVarId) : HTypeError
+  /-- The replaced fvars `notGeneralized` are not among the fvars `generalized` that would be
+  reverted without `replacing`. -/
+  | unreplaceable (notGeneralized generalized : Array FVarId) : HTypeError
   /-- The statement `HSuffix` depended on the replaced fvars `offending`, so it cannot be stated
   once they have been removed from the context. -/
   | illFormed (HSuffix : Expr) (offending : Array FVarId) : HTypeError
 
 private instance : ToMessageData HTypeError where
   toMessageData
-    | .unreplaceable unreverted reverted =>
-      m!"replaced hypotheses{indentD (unreverted.map Expr.fvar).toList}\n\
+    | .unreplaceable notGeneralized generalized =>
+      m!"replaced hypotheses{indentD (notGeneralized.map Expr.fvar).toList}\n\
         were expected to depend on the generalized hypotheses\
-        {indentD (reverted.map Expr.fvar).toList}"
+        {indentD (generalized.map Expr.fvar).toList}"
     | .illFormed HSuffix offending =>
       m!"the statement{indentExpr HSuffix}\n\
         depends on the replaced hypotheses{indentD (offending.map Expr.fvar).toList}"
 
-/-- `wlog goal h P xs ys H` will return two goals: the `hypothesisGoal`, which adds an assumption
-`h : P` to the context of `goal`, and the `reductionGoal`, which requires showing that the case
-`h : ¬ P` can be reduced to the case where `P` holds (typically by symmetry).
+/-- `wlog goal h P generalized replaced H` will return two goals: the `hypothesisGoal`, which adds
+an assumption `h : P` to the context of `goal`, and the `reductionGoal`, which requires showing that
+the case `h : ¬ P` can be reduced to the case where `P` holds (typically by symmetry).
 
 In `reductionGoal`, there will be two additional assumptions:
 - `h : ¬ P`: the assumption that `P` does not hold
 - `H`: which is the statement that in the old context `P` suffices to prove the goal.
   If `H` is `none`, the name `this` is used.
 
-If `xs` is `none`, all hypotheses are reverted to produce the reduction goal's hypothesis `H`.
-Otherwise, the `xs` are elaborated to hypotheses in the context of `goal`, and only those
-hypotheses are reverted (and any that depend on them).
+If `generalized` is `none`, all hypotheses are reverted to produce the reduction goal's hypothesis
+`H`. Otherwise, the `generalized` identifiers are elaborated to hypotheses in the context of `goal`,
+and only those hypotheses are reverted (and any that depend on them).
 
 If `h` is `none`, the hypotheses of types `P` and `¬ P` in both branches will be inaccessible.
 
-The fvars specified by `ys` will be excluded from the type of `H` and from the hypotheses of the
-resulting `hypothesisGoal` as long as they (and their forward dependencies) are among the fvars
-that would be reverted if `ys` were empty. Otherwise, `wlog` fails. -/
+The hypotheses specified by `replaced` (and their forward dependencies) will be excluded from the
+type of `H` and from the context of the resulting `hypothesisGoal`, as long as they are among the
+hypotheses that would be reverted if `replaced` were empty. Otherwise, `wlog` fails. -/
 def _root_.Lean.MVarId.wlog (goal : MVarId) (h : Option Name) (P : Expr)
-    (xs : Option (TSyntaxArray `ident) := none) (ys : TSyntaxArray `ident := #[])
-    (H : Option Name := none) : TacticM WLOGResult := goal.withContext do
+    (generalized : Option (TSyntaxArray `ident)) (replaced : TSyntaxArray `ident)
+    (H : Option Name) : TacticM WLOGResult := goal.withContext do
   goal.checkNotAssigned `wlog
   let H := H.getD `this
   let inaccessible := h.isNone
@@ -101,28 +101,32 @@ def _root_.Lean.MVarId.wlog (goal : MVarId) (h : Option Name) (P : Expr)
   /- Compute the type for H and keep track of the FVarId's reverted in doing so. (Do not modify the
   tactic state.) -/
   let HSuffix := Expr.forallE h P (← goal.getType) .default
-  let gfvars := (← getFVarIdsAt goal xs).map Expr.fvar
-  let rfvars := (← getFVarIdsAt goal ys).map Expr.fvar
+  -- The hypotheses listed by the user (all of them if there is no `generalizing` clause)
+  let generalizedHyps := (← getFVarIdsAt goal generalized).map Expr.fvar
+  let replacedHyps := (← getFVarIdsAt goal replaced).map Expr.fvar
   let lctx := (← goal.getDecl).lctx
-  let (revertedFVars, replacedFVars, HType) ← Lean.ofExcept <| ← liftMkBindingM fun ctx => (do
-    let gf ← collectForwardDeps lctx gfvars
-    let revertedFVars := filterOutImplementationDetails lctx (gf.map Expr.fvarId!)
-    -- Ensure the replaced fvars are among the reverted ones
-    let rf ← collectForwardDeps lctx rfvars
-    let replacedFVars := filterOutImplementationDetails lctx (rf.map Expr.fvarId!)
-    unless replacedFVars.all revertedFVars.contains do
-      let unreverted := replacedFVars.filter (!revertedFVars.contains ·)
-      return (.error (.unreplaceable unreverted revertedFVars) :
-        Except HTypeError (Array FVarId × Array FVarId × Expr))
-    let revertedFVars := revertedFVars.filter (!replacedFVars.contains ·)
+  let (revertedFVars, replacedFVars, HType) ← Lean.ofExcept <| ← liftMkBindingM <|
+      ReaderT.adapt (fun ctx => { preserveOrder := false, quotContext := ctx.quotContext }) <|
+      ExceptT.run (ε := HTypeError) (m := M) do
+    -- What would be reverted without `replacing`: the generalized hypotheses and their dependencies
+    let generalizedFVars := filterOutImplementationDetails lctx <|
+      (← collectForwardDeps lctx generalizedHyps).map Expr.fvarId!
+    -- What gets removed: the replaced hypotheses and their dependencies
+    let replacedFVars := filterOutImplementationDetails lctx <|
+      (← collectForwardDeps lctx replacedHyps).map Expr.fvarId!
+    -- Ensure the replaced fvars are among the generalized ones
+    unless replacedFVars.all generalizedFVars.contains do
+      let notGeneralized := replacedFVars.filter (!generalizedFVars.contains ·)
+      throw (.unreplaceable notGeneralized generalizedFVars)
+    -- What actually gets reverted, i.e., bound in `H`
+    let revertedFVars := generalizedFVars.filter (!replacedFVars.contains ·)
     -- If `HSuffix` depends on a replaced fvar, the type of `H` would be ill-formed.
     if ← dependsOnPred HSuffix replacedFVars.contains then
       let offending ← replacedFVars.filterM <| exprDependsOn HSuffix
-      return .error (.illFormed HSuffix offending)
-    let HType ← withFreshCache do
+      throw (.illFormed HSuffix offending)
+    let HType ← ExceptT.lift <| withFreshCache do
       mkAuxMVarType lctx (revertedFVars.map Expr.fvar) .natural HSuffix (usedLetOnly := false)
-    return .ok (revertedFVars, replacedFVars, HType))
-      { preserveOrder := false, quotContext := ctx.quotContext }
+    return (revertedFVars, replacedFVars, HType)
   /- Set up the goal which will suppose `h`; this begins as a goal with type H (hence HExpr), and h
   is obtained through `introNP` -/
   let HExpr ← mkFreshExprSyntheticOpaqueMVar HType
@@ -153,8 +157,8 @@ def _root_.Lean.MVarId.wlog (goal : MVarId) (h : Option Name) (P : Expr)
   return ⟨reductionGoal, (HFVarId, negHyp), hGoal, hFVar, revertedFVars⟩
 
 /-- The implementation of `wlog` and `wlog!` -/
-def wlogCore (h : TSyntax ``binderIdent) (P : Term) (xs : Option (TSyntaxArray `ident))
-    (ys : Option (TSyntaxArray `ident)) (H : Option (TSyntax `ident))
+def wlogCore (h : TSyntax ``binderIdent) (P : Term) (generalized : Option (TSyntaxArray `ident))
+    (replaced : Option (TSyntaxArray `ident)) (H : Option (TSyntax `ident))
     (pushConfig : Option (TSyntax ``optConfig) := none) : TacticM Unit := do
   withMainContext do
   let H := H.map (·.getId)
@@ -163,7 +167,8 @@ def wlogCore (h : TSyntax ``binderIdent) (P : Term) (xs : Option (TSyntaxArray `
   | _ => none
   let P ← elabType P
   let goal ← getMainGoal
-  let { reductionGoal, hypothesisGoal, reductionFVarIds .. } ← goal.wlog h P xs (ys.getD #[]) H
+  let { reductionGoal, hypothesisGoal, reductionFVarIds .. } ←
+    goal.wlog h P generalized (replaced.getD #[]) H
   replaceMainGoal [reductionGoal, hypothesisGoal]
   if let some cfg := pushConfig then
     reductionGoal.withContext do
@@ -200,9 +205,9 @@ syntax (name := wlog) "wlog " binderIdent " : " term
   (" with " binderIdent)? : tactic
 
 elab_rules : tactic
-| `(tactic| wlog $h:binderIdent : $P:term $[ generalizing $xs*]? $[ replacing $ys*]?
+| `(tactic| wlog $h:binderIdent : $P:term $[ generalizing $generalized*]? $[ replacing $replaced*]?
     $[ with $H:ident]?) =>
-  wlogCore h P xs ys H
+  wlogCore h P generalized replaced H
 
 @[tactic_alt wlog]
 syntax (name := wlog!) "wlog! " optConfig binderIdent " : " term
@@ -210,8 +215,8 @@ syntax (name := wlog!) "wlog! " optConfig binderIdent " : " term
   (" with " binderIdent)? : tactic
 
 elab_rules : tactic
-| `(tactic| wlog! $cfg:optConfig $h:binderIdent : $P:term $[ generalizing $xs*]?
-    $[ replacing $ys*]? $[ with $H:ident]?) =>
-  wlogCore h P xs ys H cfg
+| `(tactic| wlog! $cfg:optConfig $h:binderIdent : $P:term $[ generalizing $generalized*]?
+    $[ replacing $replaced*]? $[ with $H:ident]?) =>
+  wlogCore h P generalized replaced H cfg
 
 end Mathlib.Tactic
