@@ -8,16 +8,12 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Cartan.Classification.Leaf
 
 /-!
-# The classification step for types `F₄` and `G₂`
-
-We show that attaching a leaf to `F₄` or `G₂` never gives a finite Cartan matrix. Either an index
-or a path of two indices has at least four bonds, or the result contains the affine diagram
-`F₄⁽¹⁾`.
+# Attaching a leaf to `F₄` or `G₂`
 
 ## Main results
 
-* `Matrix.not_isFiniteCartan_addLeaf_F₄`: attaching a leaf to `F₄` gives no finite Cartan matrix.
-* `Matrix.not_isFiniteCartan_addLeaf_G₂`: attaching a leaf to `G₂` gives no finite Cartan matrix.
+* `Matrix.not_isFiniteCartan_addLeaf_F₄`: `addLeaf F₄ u a b` is not a finite Cartan matrix.
+* `Matrix.not_isFiniteCartan_addLeaf_G₂`: `addLeaf G₂ u a b` is not a finite Cartan matrix.
 -/
 
 public section
@@ -64,7 +60,7 @@ theorem not_isFiniteCartan_addLeaf_G₂ (u : Fin 2) {a b : ℤ}
     (hab : (a, b) ∈ bondPairs) :
     ¬ (addLeaf G₂ u a b).IsFiniteCartan := by
   intro h
-  -- `u` has a triple bond and the bond to the leaf
+  -- four bonds at `u`
   have := h.bonds_lt_four u.castSucc [(1 - u).castSucc, Fin.last 2] (by fin_cases u <;> decide)
   fin_cases u <;> simp [addLeaf, G₂] at this <;> linarith [one_le_mul_of_mem hab]
 
