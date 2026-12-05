@@ -58,7 +58,7 @@ relabelling `e : ι ≃ Fin n` is built one index at a time.
 
 public section
 
-open Finset CartanMatrix
+open Finset Function CartanMatrix
 
 namespace Matrix
 
@@ -105,8 +105,7 @@ lemma hasDynkinType_of_leaf {u v : ι} (huv : u ≠ v) (hu : M u v ≠ 0)
     (honly : ∀ w, w ≠ v → w ≠ u → M w v = 0) {k : ℕ} {K : Matrix (Fin k) (Fin k) ℤ}
     (e : ({v}ᶜ : Set ι) ≃ Fin k)
     (he : (M.submatrix ((↑) : ({v}ᶜ : Set ι) → ι) (↑)).reindex e e = K)
-    (hstep : ∀ u' a b,
-      (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ)) →
+    (hstep : ∀ u' a b, (a, b) ∈ bondPairs →
       (addLeaf K u' a b).IsFiniteCartan → (addLeaf K u' a b).HasDynkinType) :
     M.HasDynkinType := by
   have hne (j : Fin k) : (e.symm j : ι) ≠ v := (e.symm j).property
@@ -138,7 +137,7 @@ lemma hasDynkinType_of_leaf {u v : ι} (huv : u ≠ v) (hu : M u v ≠ 0)
       · rw [honly _ (hne i) (mt (hiff i).mp h)]
     · simp [hE, hKe]
   exact HasDynkinType.of_reindex E (hME ▸ hstep _ _ _
-    (by simpa [hu] using hM.pair_apply_apply_mem_set huv) (hME ▸ hM.reindex E))
+    (hM.mem_bondPairs huv hu) (hME ▸ hM.reindex E))
 
 omit hM [Fintype κ] [DecidableEq κ] in
 lemma isIndecomposable_of_reindex {k : ℕ} {X : Matrix κ κ ℤ} {K : Matrix (Fin k) (Fin k) ℤ}
@@ -147,8 +146,8 @@ lemma isIndecomposable_of_reindex {k : ℕ} {X : Matrix κ κ ℤ} {K : Matrix (
   rw [isIndecomposable_iff_reflTransGen] at hX ⊢
   intro i j
   have := Relation.ReflTransGen.lift e (p := fun i j ↦ K i j ≠ 0)
-    (fun x y h ↦ by simpa [← he, Function.onFun] using h) _ _ (hX (e.symm i) (e.symm j))
-  simpa [Function.onFun] using this
+    (fun x y h ↦ by simpa [← he, onFun] using h) _ _ (hX (e.symm i) (e.symm j))
+  simpa [onFun] using this
 
 end IsFiniteCartan
 

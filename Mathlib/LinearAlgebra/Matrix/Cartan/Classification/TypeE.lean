@@ -23,7 +23,7 @@ In `E n` the node `3` is the center, with arms `1`, `2 — 0` and `4 — 5 — �
 
 public section
 
-open CartanMatrix
+open Function CartanMatrix
 
 namespace Matrix
 
@@ -32,7 +32,7 @@ namespace Matrix
 /-- `u = 3`, the center: four bonds at the center. -/
 private lemma not_isFiniteCartan_addLeaf_E_three {n : ℕ} {u : Fin n} {a b : ℤ} (hn : 6 ≤ n)
     (hu : u.val = 3)
-    (hab : (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ))) :
+    (hab : (a, b) ∈ bondPairs) :
     ¬ (addLeaf (E n) u a b).IsFiniteCartan := fun h ↦ by
   have := h.bonds_lt_four u.castSucc [Fin.castSucc ⟨1, by lia⟩, Fin.castSucc ⟨2, by lia⟩,
     Fin.castSucc ⟨4, by lia⟩, Fin.last n] (by simp [Fin.ext_iff, List.nodup_cons]; lia)
@@ -42,7 +42,7 @@ private lemma not_isFiniteCartan_addLeaf_E_three {n : ℕ} {u : Fin n} {a b : �
 /-- `u = 2`: the path `2, 3` has four outgoing bonds (to `0`, the leaf, `1` and `4`). -/
 private lemma not_isFiniteCartan_addLeaf_E_two {n : ℕ} {u : Fin n} {a b : ℤ} (hn : 6 ≤ n)
     (hu : u.val = 2)
-    (hab : (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ))) :
+    (hab : (a, b) ∈ bondPairs) :
     ¬ (addLeaf (E n) u a b).IsFiniteCartan := fun h ↦ by
   have := h.path_bonds_lt_four ![Fin.castSucc ⟨2, by lia⟩, Fin.castSucc ⟨3, by lia⟩]
     (injective_pair_iff_ne.mpr (by simp [Fin.ext_iff]))
@@ -58,7 +58,7 @@ private lemma not_isFiniteCartan_addLeaf_E_two {n : ℕ} {u : Fin n} {a b : ℤ}
 leaf). -/
 private lemma not_isFiniteCartan_addLeaf_E_long_arm {n : ℕ} {u : Fin n} {a b : ℤ}
     (hu₁ : 4 ≤ u.val) (hu₂ : u.val + 2 ≤ n)
-    (hab : (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ))) :
+    (hab : (a, b) ∈ bondPairs) :
     ¬ (addLeaf (E n) u a b).IsFiniteCartan := fun h ↦ by
   have := h.path_bonds_lt_four (k := u - 3) (fun t ↦ Fin.castSucc ⟨3 + t, by lia⟩)
     (fun s t hst ↦ by simpa [Fin.ext_iff] using hst)
@@ -125,7 +125,7 @@ private lemma addLeaf_E_six_zero_eq :
 private lemma not_isFiniteCartan_addLeaf_E_zero {n : ℕ} {u : Fin n} (hn : n = 7 ∨ n = 8)
     (hu : u.val = 0) : ¬ (addLeaf (E n) u (-1) (-1)).IsFiniteCartan := fun h ↦ by
   obtain rfl | rfl := hn <;> obtain rfl : u = 0 := Fin.ext hu
-  · exact h.mulVec_ne_zero (f := id) Function.injective_id (x := ![2, 2, 3, 4, 3, 2, 1, 1])
+  · exact h.mulVec_ne_zero (f := id) injective_id (x := ![2, 2, 3, 4, 3, 2, 1, 1])
       (by decide) (by decide)
   · exact h.mulVec_ne_zero (f := ![0, 1, 2, 3, 4, 5, 6, 8]) (by decide)
       (x := ![2, 2, 3, 4, 3, 2, 1, 1]) (by decide) (by decide)
@@ -155,7 +155,7 @@ private lemma addLeaf_E_seven_last_eq :
 /-- `u = 7` in `E₈`, simple bond: affine `E₈`. -/
 private lemma not_isFiniteCartan_addLeaf_E_eight_last :
     ¬ (addLeaf (E 8) 7 (-1) (-1)).IsFiniteCartan := fun h ↦
-  h.mulVec_ne_zero (f := id) Function.injective_id (x := ![2, 3, 4, 6, 5, 4, 3, 2, 1])
+  h.mulVec_ne_zero (f := id) injective_id (x := ![2, 3, 4, 6, 5, 4, 3, 2, 1])
     (by decide) (by decide)
 
 /-! ### The induction step -/
@@ -164,7 +164,7 @@ private lemma not_isFiniteCartan_addLeaf_E_eight_last :
 it gives a finite Cartan matrix. -/
 theorem IsFiniteCartan.hasDynkinType_addLeaf_E {n : ℕ} {u : Fin n} {a b : ℤ}
     (h : (addLeaf (E n) u a b).IsFiniteCartan)
-    (hab : (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ)))
+    (hab : (a, b) ∈ bondPairs)
     (hn : n = 6 ∨ n = 7 ∨ n = 8) :
     (addLeaf (E n) u a b).HasDynkinType := by
   have hn6 : 6 ≤ n := by lia
