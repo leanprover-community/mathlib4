@@ -158,9 +158,10 @@ noncomputable instance : HasShift (Triangle C) ℤ :=
         ext
         all_goals
           dsimp
-          simp only [shiftFunctorAdd'_hom_app_hom₁, mk_obj₁,
-            shiftFunctorAdd'_hom_app_hom₂, mk_obj₂,
-            shiftFunctorAdd'_hom_app_hom₃, mk_obj₃]
+          simp only [shiftFunctorAdd'_hom_app_hom₁,
+            shiftFunctorAdd'_hom_app_hom₂,
+            shiftFunctorAdd'_hom_app_hom₃]
+          dsimp
           rw [← shiftFunctorAdd'_assoc_hom_app a b c _ _ _ rfl rfl (add_assoc a b c)]
           simp [CategoryTheory.shiftFunctorAdd'] }
 

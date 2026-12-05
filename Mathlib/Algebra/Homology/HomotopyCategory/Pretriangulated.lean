@@ -302,7 +302,7 @@ noncomputable def shiftTriangleIso (n : ℤ) :
       smul_zero, lift_f_snd_v, inr_f_snd_v, and_true]
   · ext p
     dsimp
-    simp only [triangle, Triangle.mk_mor₃, Cocycle.homOf_f, Cocycle.rightShift_coe,
+    simp only [triangle, Cocycle.homOf_f, Cocycle.rightShift_coe,
       Cocycle.coe_neg, Cochain.rightShift_neg, Cochain.neg_v, shiftFunctor_obj_X',
       (fst φ).val.rightShift_v 1 0 (zero_add 1) (p + n) (p + n) (add_zero (p + n)) (p + 1 + n)
         (by lia), shiftFunctorObjXIso, shiftFunctorComm_hom_app_f, Preadditive.neg_comp,
@@ -460,18 +460,7 @@ lemma complete_distinguished_triangle_morphism
   have comm₃ := γ.comm₃
   dsimp [γ] at comm₂ comm₃
   simp only [ha', hb'] at comm₂ comm₃
-  refine ⟨γ.hom₃, ?_, ?_⟩
-  -- the following list of lemmas was obtained by doing simpa? [γ] using comm₂
-  · simpa only [triangleCategory_comp, Functor.mapTriangle_obj, triangle_obj₁, triangle_obj₂,
-      triangle_obj₃, triangle_mor₁, triangle_mor₂, TriangleMorphism.comp_hom₃, Triangle.mk_obj₃,
-      trianglehMapOfHomotopy_hom₃, TriangleMorphism.comm₂_assoc, Triangle.mk_obj₂,
-      Triangle.mk_mor₂, assoc, Iso.hom_inv_id_triangle_hom₂, comp_id,
-      Iso.hom_inv_id_triangle_hom₂_assoc, γ] using comm₂
-  -- the following list of lemmas was obtained by doing simpa? [γ] using comm₃
-  · simpa only [triangleCategory_comp, Functor.mapTriangle_obj, triangle_obj₁, triangle_obj₂,
-      triangle_obj₃, triangle_mor₁, triangle_mor₂, TriangleMorphism.comp_hom₃, Triangle.mk_obj₃,
-      trianglehMapOfHomotopy_hom₃, assoc, Triangle.mk_obj₁, Iso.hom_inv_id_triangle_hom₁, comp_id,
-      Iso.hom_inv_id_triangle_hom₁_assoc, γ] using comm₃
+  exact ⟨γ.hom₃, by simpa [γ] using comm₂, by simpa [γ] using comm₃⟩
 
 end Pretriangulated
 
