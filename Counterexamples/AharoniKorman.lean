@@ -207,14 +207,13 @@ lemma induction_on_level {n : ℕ} {p : (x : Hollom) → x ∈ level n → Prop}
   rintro x y _ rfl
   exact h _ _
 
-set_option backward.isDefEq.respectTransparency false in
 /--
 For each `n`, there is an order embedding from ℕ × ℕ (which has the product order) to the Hollom
 partial order.
 -/
 def embed (n : ℕ) : ℕ × ℕ ↪o Hollom where
   toFun x := h(x.1, x.2, n)
-  inj' x := by aesop
+  inj' := by rintro ⟨x1, x2⟩ ⟨y1, y2⟩ hxy; simpa using hxy
   map_rel_iff' := by simp
 
 lemma embed_apply (n : ℕ) (x y : ℕ) : embed n (x, y) = h(x, y, n) := rfl
