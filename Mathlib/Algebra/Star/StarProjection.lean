@@ -106,7 +106,7 @@ lemma one_sub_mul_self [Star R] (hp : IsStarProjection p) : (1 - p) * p = 0 :=
 end NonAssocRing
 
 /-- The sum of star projections is a star projection if their product is `0`. -/
-theorem add [NonUnitalNonAssocSemiring R] [StarRing R]
+protected theorem add [NonUnitalNonAssocSemiring R] [StarRing R]
     (hp : IsStarProjection p) (hq : IsStarProjection q) (hpq : p * q = 0) :
     IsStarProjection (p + q) where
   isSelfAdjoint := hp.isSelfAdjoint.add hq.isSelfAdjoint
@@ -115,11 +115,17 @@ theorem add [NonUnitalNonAssocSemiring R] [StarRing R]
     simpa [hp.isSelfAdjoint.star_eq, hq.isSelfAdjoint.star_eq] using congr(star $hpq)
 
 /-- The product of star projections is a star projection if they commute. -/
-theorem mul [NonUnitalSemiring R] [StarRing R]
+protected theorem mul [NonUnitalSemiring R] [StarRing R]
     (hp : IsStarProjection p) (hq : IsStarProjection q)
     (hpq : Commute p q) : IsStarProjection (p * q) where
   isSelfAdjoint := (IsSelfAdjoint.commute_iff hp.isSelfAdjoint hq.isSelfAdjoint).mp hpq
   isIdempotentElem := hp.isIdempotentElem.mul_of_commute hpq hq.isIdempotentElem
+
+lemma isStarProjection_mul_iff_commute [NonUnitalSemiring R] [StarRing R] (hp : IsStarProjection p)
+    (hq : IsStarProjection q) : IsStarProjection (p * q) ↔ Commute p q := by
+  refine ⟨fun h ↦ ?_, fun h ↦ hp.mul hq h⟩
+  rw [hp.isSelfAdjoint.commute_iff hq.isSelfAdjoint]
+  exact h.isSelfAdjoint
 
 /-- `q - p` is a star projection when `p * q = p`. -/
 theorem sub_of_mul_eq_left [NonUnitalNonAssocRing R] [StarRing R]

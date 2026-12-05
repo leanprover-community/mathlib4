@@ -181,52 +181,64 @@ lemma isIdempotentElem_star_mul_self_iff_isIdempotentElem_mul_star_self :
 
 /-- In a ⋆-ring with a proper star, an element is a star projection if and only if it is
 idempotent and a star partial isometry. -/
-lemma isStarProjection_iff_isIdempotentElem_and_isStarPartialIsometry {p : R} :
-    IsStarProjection p ↔ IsIdempotentElem p ∧ IsStarPartialIsometry p := by
-  refine ⟨fun h ↦ ⟨h.isIdempotentElem, h.isStarPartialIsometry⟩, fun ⟨hp₁, hp₂⟩ ↦ ?_⟩
+lemma isStarProjection_iff_isIdempotentElem_and_isStarPartialIsometry :
+    IsStarProjection x ↔ IsIdempotentElem x ∧ IsStarPartialIsometry x := by
+  refine ⟨fun h ↦ ⟨h.isIdempotentElem, h.isStarPartialIsometry⟩, fun ⟨hx₁, hx₂⟩ ↦ ?_⟩
   rw [isStarProjection_iff_star_mul_self_eq_self, ← sub_eq_zero, ← star_mul_self_eq_zero]
   simp only [star_sub, star_mul, star_star, mul_sub, ← mul_assoc, sub_mul,
-    hp₂.star_mul_mul_star_self]
-  simp [← star_mul, hp₁.eq, mul_assoc]
+    hx₂.star_mul_mul_star_self]
+  simp [← star_mul, hx₁.eq, mul_assoc]
 
 /-- In a ⋆-ring with a proper star, an element is a star projection if and only if it is
 idempotent and normal. -/
-lemma isStarProjection_iff_isIdempotentElem_and_isStarNormal {p : R} :
-    IsStarProjection p ↔ IsIdempotentElem p ∧ IsStarNormal p := by
-  refine ⟨fun h ↦ ⟨h.isIdempotentElem, h.isStarNormal⟩, fun ⟨hp₁, hp₂⟩ ↦ ?_⟩
+lemma isStarProjection_iff_isIdempotentElem_and_isStarNormal :
+    IsStarProjection x ↔ IsIdempotentElem x ∧ IsStarNormal x := by
+  refine ⟨fun h ↦ ⟨h.isIdempotentElem, h.isStarNormal⟩, fun ⟨hx₁, hx₂⟩ ↦ ?_⟩
   rw [isStarProjection_iff_star_mul_self_eq_self, ← sub_eq_zero, ← star_mul_self_eq_zero]
   simp [sub_mul, mul_sub]
   grind [IsIdempotentElem.eq]
 
-/-- Given an element `p` in a ⋆-ring with a proper star, the following are equivalent:
-1. `p` is a star projection,
-2. `p` is self-adjoint,
-3. `p` is normal,
-4. `p` is a star partial isometry. -/
-lemma IsIdempotentElem.isStarProjection_tfae {p : R} (hp : IsIdempotentElem p) :
+/-- Given an element `x` in a ⋆-ring with a proper star, the following are equivalent:
+1. `x` is a star projection,
+2. `x` is self-adjoint,
+3. `x` is normal,
+4. `x` is a star partial isometry. -/
+lemma IsIdempotentElem.isStarProjection_tfae (hx : IsIdempotentElem x) :
     List.TFAE
-      [ IsStarProjection p,
-        IsSelfAdjoint p,
-        IsStarNormal p,
-        IsStarPartialIsometry p ] := by
-  tfae_have 1 ↔ 2 := by simp [isStarProjection_iff, hp]
-  tfae_have 1 ↔ 3 := by simp [isStarProjection_iff_isIdempotentElem_and_isStarNormal, hp]
-  tfae_have 1 ↔ 4 := by simp [isStarProjection_iff_isIdempotentElem_and_isStarPartialIsometry, hp]
+      [ IsStarProjection x,
+        IsSelfAdjoint x,
+        IsStarNormal x,
+        IsStarPartialIsometry x ] := by
+  tfae_have 1 ↔ 2 := by simp [isStarProjection_iff, hx]
+  tfae_have 1 ↔ 3 := by simp [isStarProjection_iff_isIdempotentElem_and_isStarNormal, hx]
+  tfae_have 1 ↔ 4 := by simp [isStarProjection_iff_isIdempotentElem_and_isStarPartialIsometry, hx]
   tfae_finish
 
 /-- In a ⋆-ring with a proper star, idempotent elements are self-adjoint if and only if
 they are normal. -/
-lemma IsIdempotentElem.isSelfAdjoint_iff_isStarNormal {p : R} (hp : IsIdempotentElem p) :
-    IsSelfAdjoint p ↔ IsStarNormal p := hp.isStarProjection_tfae.out 2 3
+lemma IsIdempotentElem.isSelfAdjoint_iff_isStarNormal (hx : IsIdempotentElem x) :
+    IsSelfAdjoint x ↔ IsStarNormal x := hx.isStarProjection_tfae.out 2 3
 
 /-- In a ⋆-ring with a proper star, idempotent elements are self-adjoint if and only if
 they are star partial isometries. -/
-lemma IsIdempotentElem.isSelfAdjoint_iff_isStarPartialIsometry {p : R} (hp : IsIdempotentElem p) :
-    IsSelfAdjoint p ↔ IsStarPartialIsometry p := hp.isStarProjection_tfae.out 2 4
+lemma IsIdempotentElem.isSelfAdjoint_iff_isStarPartialIsometry (hx : IsIdempotentElem x) :
+    IsSelfAdjoint x ↔ IsStarPartialIsometry x := hx.isStarProjection_tfae.out 2 4
 
 /-- In a ⋆-ring with a proper star, idempotent elements are normal if and only if
 they are star partial isometries. -/
-lemma IsIdempotentElem.isStarNormal_iff_isStarPartialIsometry {p : R} (hp : IsIdempotentElem p) :
-    IsStarNormal p ↔ IsStarPartialIsometry p := hp.isStarProjection_tfae.out 3 4
+lemma IsIdempotentElem.isStarNormal_iff_isStarPartialIsometry (hx : IsIdempotentElem x) :
+    IsStarNormal x ↔ IsStarPartialIsometry x := hx.isStarProjection_tfae.out 3 4
+
+lemma IsStarPartialIsometry.isStarPartialIsometry_mul_iff_commute {y : R}
+    (hx : IsStarPartialIsometry x) (hy : IsStarPartialIsometry y) :
+    IsStarPartialIsometry (x * y) ↔ Commute (star x * x) (y * star y) := by
+  refine ⟨fun hxy ↦ ?_, fun h ↦ ?_⟩
+  · suffices IsStarProjection (star x * x * (y * star y)) by
+      rwa [← hx.isStarProjection_star_mul_self.isStarProjection_mul_iff_commute
+        hy.isStarProjection_mul_star_self]
+    rw [isStarProjection_iff_isIdempotentElem_and_isStarPartialIsometry]
+    simp only [isStarPartialIsometry_iff, star_mul, star_star]
+    grind [isStarPartialIsometry_iff, isIdempotentElem_iff, star_mul]
+  · grind [isStarPartialIsometry_iff, star_mul]
 
 end IsProperStar
