@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Group.AddTorsor
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import Mathlib.Topology.Algebra.ContinuousAffineMap.Topology
 
+import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -41,13 +43,13 @@ submultiplicative: for a composition of maps, we have only `‖f.comp g‖ ≤ �
 
 namespace ContinuousAffineMap
 
-variable {𝕜 R V W W₂ Q : Type*}
+variable {𝕜 R V W W₂ Q X : Type*}
 
 section Seminormed
 
 variable [SeminormedAddCommGroup V] [SeminormedAddCommGroup W] [SeminormedAddCommGroup W₂]
 variable [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 V] [NormedSpace 𝕜 W] [NormedSpace 𝕜 W₂]
-variable [PseudoMetricSpace Q] [NormedAddTorsor W Q]
+variable [PseudoMetricSpace Q] [NormedAddTorsor W Q] [TopologicalSpace X]
 
 variable (f : V →ᴬ[𝕜] W)
 
@@ -97,6 +99,38 @@ theorem norm_comp_le (g : W₂ →ᴬ[𝕜] V) : ‖f.comp g‖ ≤ ‖f‖ * �
         (g.comp_contLinear f).symm ▸ f.contLinear.opNorm_comp_le _
       _ ≤ ‖f‖ * ‖g‖ := by grw [f.norm_contLinear_le, g.norm_contLinear_le]
       _ ≤ ‖f‖ * ‖g‖ + ‖f 0‖ := by rw [le_add_iff_nonneg_right]; apply norm_nonneg
+
+instance : ContinuousEval (V →ᴬ[𝕜] W) V W where
+  continuous_eval := by
+    have : (fun q : (V →ᴬ[𝕜] W) × V ↦ q.1 q.2) = fun q ↦ q.1.contLinear q.2 + q.1 0 := by
+      ext q; exact congrFun (ContinuousAffineMap.decomp q.1) q.2
+    rw [this]
+    fun_prop
+
+@[fun_prop]
+theorem _root_.ContinuousWithinAt.continuousAffineMap_apply {f : X → V →ᴬ[𝕜] W} {g : X → V}
+    {s : Set X} {x : X} (hf : ContinuousWithinAt f s x) (hg : ContinuousWithinAt g s x) :
+    ContinuousWithinAt (fun x ↦ f x (g x)) s x := by
+  change ContinuousWithinAt ((fun q : (V →ᴬ[𝕜] W) × V ↦ q.1 q.2) ∘ (fun x ↦ (f x, g x))) s x
+  exact (Continuous.continuousAt (by fun_prop)).comp_continuousWithinAt (hf.prodMk hg)
+
+@[fun_prop]
+theorem _root_.ContinuousOn.continuousAffineMap_apply {f : X → V →ᴬ[𝕜] W} {g : X → V} {s : Set X}
+    (hf : ContinuousOn f s) (hg : ContinuousOn g s) :
+    ContinuousOn (fun x ↦ f x (g x)) s :=
+  fun x hx ↦ (hf x hx).continuousAffineMap_apply (hg x hx)
+
+@[fun_prop]
+theorem _root_.ContinuousAt.continuousAffineMap_apply {f : X → V →ᴬ[𝕜] W} {g : X → V} {x : X}
+    (hf : ContinuousAt f x) (hg : ContinuousAt g x) : ContinuousAt (fun x ↦ f x (g x)) x := by
+  simp only [← continuousWithinAt_univ] at hf hg ⊢
+  exact hf.continuousAffineMap_apply hg
+
+@[fun_prop]
+theorem _root_.Continuous.continuousAffineMap_apply {f : X → V →ᴬ[𝕜] W} {g : X → V}
+    (hf : Continuous f) (hg : Continuous g) : Continuous (fun x ↦ f x (g x)) := by
+  simp only [← continuousOn_univ] at hf hg ⊢
+  exact hf.continuousAffineMap_apply hg
 
 variable (𝕜 R V W) [Ring R] [Module R W] [ContinuousConstSMul R W] [SMulCommClass 𝕜 R W]
 
