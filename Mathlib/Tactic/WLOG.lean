@@ -52,17 +52,26 @@ structure WLOGResult where
   `hypothesisGoal`). -/
   revertedFVarIds  : Array FVarId
 
-/-- `HType` must be formed in `MkBinding.M`, where we cannot throw errors. This type communicates
-either a successful result or various sorts of errors together with any data needed to throw a
-valid error message. -/
-private inductive HTypeResult where
-  /-- An `HType` was successfully produced. -/
-  | ok (HType : Expr) : HTypeResult
-  /-- Error: The replaced fvars were not among the forward dependencies of the generalized ones. -/
-  | unreplaceable : HTypeResult
-  /-- Error: `HSuffix` depended on replaced fvars which were among the forward dependencies of the
-  remaining reverted fvars (once replaced fvars had been removed). -/
-  | illFormed (offending : Array FVarId) : HTypeResult
+/-- `HType` must be formed in `MkBinding.M`, where we cannot throw custom errors. Instead, we
+return `Except HTypeError _`, where this type describes what went wrong, together with all the data
+needed to produce an error message once we are back in `TacticM`. -/
+private inductive HTypeError where
+  /-- The replaced fvars `unreverted` were not among the forward dependencies `reverted` of the
+  generalized ones. -/
+  | unreplaceable (unreverted reverted : Array FVarId) : HTypeError
+  /-- The statement `HSuffix` depended on the replaced fvars `offending`, so it cannot be stated
+  once they have been removed from the context. -/
+  | illFormed (HSuffix : Expr) (offending : Array FVarId) : HTypeError
+
+private instance : ToMessageData HTypeError where
+  toMessageData
+    | .unreplaceable unreverted reverted =>
+      m!"replaced hypotheses{indentD (unreverted.map Expr.fvar).toList}\n\
+        were expected to depend on the generalized hypotheses\
+        {indentD (reverted.map Expr.fvar).toList}"
+    | .illFormed HSuffix offending =>
+      m!"the statement{indentExpr HSuffix}\n\
+        depends on the replaced hypotheses{indentD (offending.map Expr.fvar).toList}"
 
 /-- `wlog goal h P xs ys H` will return two goals: the `hypothesisGoal`, which adds an assumption
 `h : P` to the context of `goal`, and the `reductionGoal`, which requires showing that the case
@@ -95,33 +104,25 @@ def _root_.Lean.MVarId.wlog (goal : MVarId) (h : Option Name) (P : Expr)
   let gfvars := (← getFVarIdsAt goal xs).map Expr.fvar
   let rfvars := (← getFVarIdsAt goal ys).map Expr.fvar
   let lctx := (← goal.getDecl).lctx
-  let (revertedFVars, replacedFVars, HType?) ← liftMkBindingM fun ctx => (do
+  let (revertedFVars, replacedFVars, HType) ← Lean.ofExcept <| ← liftMkBindingM fun ctx => (do
     let gf ← collectForwardDeps lctx gfvars
     let revertedFVars := filterOutImplementationDetails lctx (gf.map Expr.fvarId!)
     -- Ensure the replaced fvars are among the reverted ones
     let rf ← collectForwardDeps lctx rfvars
     let replacedFVars := filterOutImplementationDetails lctx (rf.map Expr.fvarId!)
     unless replacedFVars.all revertedFVars.contains do
-      return (revertedFVars, replacedFVars, HTypeResult.unreplaceable)
+      let unreverted := replacedFVars.filter (!revertedFVars.contains ·)
+      return (.error (.unreplaceable unreverted revertedFVars) :
+        Except HTypeError (Array FVarId × Array FVarId × Expr))
     let revertedFVars := revertedFVars.filter (!replacedFVars.contains ·)
     -- If `HSuffix` depends on a replaced fvar, the type of `H` would be ill-formed.
     if ← dependsOnPred HSuffix replacedFVars.contains then
       let offending ← replacedFVars.filterM <| exprDependsOn HSuffix
-      return (revertedFVars, replacedFVars, .illFormed offending)
+      return .error (.illFormed HSuffix offending)
     let HType ← withFreshCache do
       mkAuxMVarType lctx (revertedFVars.map Expr.fvar) .natural HSuffix (usedLetOnly := false)
-    return (revertedFVars, replacedFVars, .ok HType))
+    return .ok (revertedFVars, replacedFVars, HType))
       { preserveOrder := false, quotContext := ctx.quotContext }
-  let HType ← match HType? with
-    | .ok HType => pure HType
-    | .unreplaceable =>
-      let unrevertedReplaced := replacedFVars.filter (!revertedFVars.contains ·)
-      throwError "replaced hypotheses{indentD (unrevertedReplaced.map Expr.fvar).toList}\n\
-        were expected to depend on the generalized hypotheses\
-        {indentD (revertedFVars.map Expr.fvar).toList}"
-    | .illFormed offending =>
-      throwError "the statement{indentExpr HSuffix}\n\
-        depends on the replaced hypotheses{indentD (offending.map Expr.fvar).toList}"
   /- Set up the goal which will suppose `h`; this begins as a goal with type H (hence HExpr), and h
   is obtained through `introNP` -/
   let HExpr ← mkFreshExprSyntheticOpaqueMVar HType
