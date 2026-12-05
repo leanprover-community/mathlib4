@@ -77,7 +77,7 @@ theorem edist_some_some {a b : X} :
     edist (self := Option.toEDist (α := X)) a b = edist a b := rfl
 
 theorem some_eball (a : X) (r : ENNReal) :
-    Option.some '' Metric.eball a r = Metric.eball (Y := Option X) a r := by
+    Option.some '' Metric.eball a r = Metric.eball (X := Option X) a r := by
   ext x
   constructor <;> intro h
   · obtain ⟨y, yh, yx⟩ := h

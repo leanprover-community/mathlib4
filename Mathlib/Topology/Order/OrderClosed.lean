@@ -690,8 +690,8 @@ theorem Filter.Tendsto.eventually_lt {l : Filter γ} {f g : γ → X} {y z : X} 
     h _ h₁ _ h₂
 
 @[to_dual self (reorder := f g, hf hg)]
-nonrec theorem ContinuousAt.eventually_lt {x₀ : Y} (hf : ContinuousAt f x₀) (hg : ContinuousAt g x₀)
-    (hfg : f x₀ < g x₀) : ∀ᶠ x in 𝓝 x₀, f x < g x :=
+nonrec theorem ContinuousAt.eventually_lt {y₀ : Y} (hf : ContinuousAt f y₀) (hg : ContinuousAt g y₀)
+    (hfg : f y₀ < g y₀) : ∀ᶠ y in 𝓝 y₀, f y < g y :=
   hf.eventually_lt hg hfg
 
 @[to_dual (attr := continuity, fun_prop)]

@@ -124,7 +124,7 @@ open Lean Elab Term Tactic Meta
   `borelize α` replaces the former instance by `borel α`;
 - otherwise, `borelize α` adds instances `borel α : MeasurableSpace α` and `⟨rfl⟩ : BorelSpace α`.
 
-Finally, `borelize α X γ` runs `borelize α; borelize X; borelize γ`.
+Finally, `borelize α β γ` runs `borelize α; borelize β; borelize γ`.
 -/
 syntax "borelize" (ppSpace colGt term:max)* : tactic
 

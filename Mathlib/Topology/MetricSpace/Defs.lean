@@ -18,7 +18,7 @@ and uniform continuity.
 
 ## Main definitions
 
-* `MetricSpace α`: A pseudometric space with the guarantee `dist x y = 0 → x = y`.
+* `MetricSpace X`: A pseudometric space with the guarantee `dist x y = 0 → x = y`.
 * `MetricSpace.ofDistTopology`: Construct a metric space from a compatible topology and distance.
 * `MetricSpace.replaceUniformity`, `MetricSpace.replaceTopology`,
   `MetricSpace.replaceBornology`: Tools to construct a metric space on a type with a pre-existing
@@ -49,8 +49,8 @@ open scoped NNReal Uniformity
 
 universe u v w
 
-variable {Y : Type u} {β : Type v} {X : Type*}
-variable [PseudoMetricSpace Y]
+variable {X : Type u} {β : Type v} {Z : Type*}
+variable [PseudoMetricSpace X]
 
 /-- A metric space is a type endowed with a `ℝ`-valued distance `dist` satisfying
 `dist x y = 0 ↔ x = y`, commutativity `dist x y = dist y x`, and the triangle inequality
@@ -64,7 +64,7 @@ Any metric space is a T1 topological space and a uniform space (see `Topological
 
 We make the uniformity/topology part of the data instead of deriving it from the metric.
 This e.g. ensures that we do not get a diamond when doing
-`[MetricSpace X] [MetricSpace β] : TopologicalSpace (X × β)`:
+`[MetricSpace X] [MetricSpace Y] : TopologicalSpace (X × Y)`:
 The product metric and product topology agree, but not definitionally so.
 See Note [forgetful inheritance]. -/
 @[wikidata Q180953]
@@ -89,67 +89,67 @@ def MetricSpace.ofDistTopology {X : Type u} [TopologicalSpace X] (dist : X → X
   { PseudoMetricSpace.ofDistTopology dist dist_self dist_comm dist_triangle H with
     eq_of_dist_eq_zero := eq_of_dist_eq_zero _ _ }
 
-variable {Z : Type w} [MetricSpace Z]
+variable {Y : Type w} [MetricSpace Y]
 
-theorem eq_of_dist_eq_zero {x y : Z} : dist x y = 0 → x = y :=
+theorem eq_of_dist_eq_zero {x y : Y} : dist x y = 0 → x = y :=
   MetricSpace.eq_of_dist_eq_zero
 
 @[simp]
-theorem dist_eq_zero {x y : Z} : dist x y = 0 ↔ x = y :=
+theorem dist_eq_zero {x y : Y} : dist x y = 0 ↔ x = y :=
   Iff.intro eq_of_dist_eq_zero fun this => this ▸ dist_self _
 
 @[simp]
-theorem zero_eq_dist {x y : Z} : 0 = dist x y ↔ x = y := by rw [eq_comm, dist_eq_zero]
+theorem zero_eq_dist {x y : Y} : 0 = dist x y ↔ x = y := by rw [eq_comm, dist_eq_zero]
 
-theorem dist_ne_zero {x y : Z} : dist x y ≠ 0 ↔ x ≠ y := by
+theorem dist_ne_zero {x y : Y} : dist x y ≠ 0 ↔ x ≠ y := by
   simpa only [not_iff_not] using dist_eq_zero
 
 @[simp]
-theorem dist_le_zero {x y : Z} : dist x y ≤ 0 ↔ x = y := by
+theorem dist_le_zero {x y : Y} : dist x y ≤ 0 ↔ x = y := by
   simpa [le_antisymm_iff, dist_nonneg] using @dist_eq_zero _ _ x y
 
 @[simp]
-theorem dist_pos {x y : Z} : 0 < dist x y ↔ x ≠ y := by
+theorem dist_pos {x y : Y} : 0 < dist x y ↔ x ≠ y := by
   simpa only [not_le] using not_congr dist_le_zero
 
-theorem eq_of_forall_dist_le {x y : Z} (h : ∀ ε > 0, dist x y ≤ ε) : x = y :=
+theorem eq_of_forall_dist_le {x y : Y} (h : ∀ ε > 0, dist x y ≤ ε) : x = y :=
   eq_of_dist_eq_zero (eq_of_le_of_forall_lt_imp_le_of_dense dist_nonneg h)
 
 /-- Deduce the equality of points from the vanishing of the nonnegative distance -/
-theorem eq_of_nnDist_eq_zero {x y : Z} : nnDist x y = 0 → x = y := by
+theorem eq_of_nnDist_eq_zero {x y : Y} : nnDist x y = 0 → x = y := by
   simp only [NNReal.eq_iff, ← dist_nnDist, imp_self, NNReal.coe_zero, dist_eq_zero]
 
 @[deprecated (since := "2026-11-07")] alias eq_of_nndist_eq_zero := eq_of_nnDist_eq_zero
 
 /-- Characterize the equality of points as the vanishing of the nonnegative distance -/
 @[simp]
-theorem nnDist_eq_zero {x y : Z} : nnDist x y = 0 ↔ x = y := by
+theorem nnDist_eq_zero {x y : Y} : nnDist x y = 0 ↔ x = y := by
   simp only [NNReal.eq_iff, ← dist_nnDist, NNReal.coe_zero, dist_eq_zero]
 
 @[deprecated (since := "2026-11-07")] alias nndist_eq_zero := nnDist_eq_zero
 
 @[simp]
-theorem zero_eq_nnDist {x y : Z} : 0 = nnDist x y ↔ x = y := by
+theorem zero_eq_nnDist {x y : Y} : 0 = nnDist x y ↔ x = y := by
   simp only [NNReal.eq_iff, ← dist_nnDist, NNReal.coe_zero, zero_eq_dist]
 
 @[deprecated (since := "2026-11-07")] alias zero_eq_nndist := zero_eq_nnDist
 
 namespace Metric
 
-variable {x : Z}
+variable {x : Y}
 
 @[simp] theorem closedBall_zero : closedBall x 0 = {x} := Set.ext fun _ => dist_le_zero
 
 @[simp] theorem sphere_zero : sphere x 0 = {x} := Set.ext fun _ => dist_eq_zero
 
-theorem subsingleton_closedBall (x : Z) {r : ℝ} (hr : r ≤ 0) : (closedBall x r).Subsingleton := by
+theorem subsingleton_closedBall (x : Y) {r : ℝ} (hr : r ≤ 0) : (closedBall x r).Subsingleton := by
   rcases hr.lt_or_eq with (hr | rfl)
   · rw [closedBall_eq_empty.2 hr]
     exact subsingleton_empty
   · rw [closedBall_zero]
     exact subsingleton_singleton
 
-theorem subsingleton_sphere (x : Z) {r : ℝ} (hr : r ≤ 0) : (sphere x r).Subsingleton :=
+theorem subsingleton_sphere (x : Y) {r : ℝ} (hr : r ≤ 0) : (sphere x r).Subsingleton :=
   (subsingleton_closedBall x hr).anti sphere_subset_closedBall
 
 end Metric
@@ -159,12 +159,12 @@ end Metric
 See Note [forgetful inheritance].
 See Note [reducible non-instances].
 -/
-abbrev MetricSpace.replaceUniformity {Z} [U : UniformSpace Z] (m : MetricSpace Z)
-    (H : 𝓤[U] = 𝓤[PseudoEMetricSpace.toUniformSpace]) : MetricSpace Z where
+abbrev MetricSpace.replaceUniformity {Y} [U : UniformSpace Y] (m : MetricSpace Y)
+    (H : 𝓤[U] = 𝓤[PseudoEMetricSpace.toUniformSpace]) : MetricSpace Y where
   toPseudoMetricSpace := PseudoMetricSpace.replaceUniformity m.toPseudoMetricSpace H
   eq_of_dist_eq_zero := @eq_of_dist_eq_zero _ _
 
-theorem MetricSpace.replaceUniformity_eq {Z} [U : UniformSpace Z] (m : MetricSpace Z)
+theorem MetricSpace.replaceUniformity_eq {Y} [U : UniformSpace Y] (m : MetricSpace Y)
     (H : 𝓤[U] = 𝓤[PseudoEMetricSpace.toUniformSpace]) : m.replaceUniformity H = m := by
   ext; rfl
 
@@ -173,11 +173,11 @@ theorem MetricSpace.replaceUniformity_eq {Z} [U : UniformSpace Z] (m : MetricSpa
 See Note [forgetful inheritance].
 See Note [reducible non-instances].
 -/
-abbrev MetricSpace.replaceTopology {Z} [U : TopologicalSpace Z] (m : MetricSpace Z)
-    (H : U = m.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace) : MetricSpace Z :=
-  @MetricSpace.replaceUniformity Z (m.toUniformSpace.replaceTopology H) m rfl
+abbrev MetricSpace.replaceTopology {Y} [U : TopologicalSpace Y] (m : MetricSpace Y)
+    (H : U = m.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace) : MetricSpace Y :=
+  @MetricSpace.replaceUniformity Y (m.toUniformSpace.replaceTopology H) m rfl
 
-theorem MetricSpace.replaceTopology_eq {Z} [U : TopologicalSpace Z] (m : MetricSpace Z)
+theorem MetricSpace.replaceTopology_eq {Y} [U : TopologicalSpace Y] (m : MetricSpace Y)
     (H : U = m.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace) :
     m.replaceTopology H = m := by
   ext; rfl
@@ -187,11 +187,11 @@ theorem MetricSpace.replaceTopology_eq {Z} [U : TopologicalSpace Z] (m : MetricS
 See Note [forgetful inheritance].
 See Note [reducible non-instances].
 -/
-abbrev MetricSpace.replaceBornology {Y} [B : Bornology Y] (m : MetricSpace Y)
-    (H : ∀ s, @IsBounded _ B s ↔ @IsBounded _ PseudoMetricSpace.toBornology s) : MetricSpace Y :=
+abbrev MetricSpace.replaceBornology {X} [B : Bornology X] (m : MetricSpace X)
+    (H : ∀ s, @IsBounded _ B s ↔ @IsBounded _ PseudoMetricSpace.toBornology s) : MetricSpace X :=
   { PseudoMetricSpace.replaceBornology _ H, m with toBornology := B }
 
-theorem MetricSpace.replaceBornology_eq {Y} [m : MetricSpace Y] [B : Bornology Y]
+theorem MetricSpace.replaceBornology_eq {X} [m : MetricSpace X] [B : Bornology X]
     (H : ∀ s, @IsBounded _ B s ↔ @IsBounded _ PseudoMetricSpace.toBornology s) :
     MetricSpace.replaceBornology _ H = m := by
   ext
@@ -228,23 +228,23 @@ open Additive Multiplicative
 
 section
 
-variable [Dist X]
+variable [Dist Z]
 
-instance : Dist (Additive X) := ‹Dist X›
-instance : Dist (Multiplicative X) := ‹Dist X›
+instance : Dist (Additive Z) := ‹Dist Z›
+instance : Dist (Multiplicative Z) := ‹Dist Z›
 
-@[simp] theorem dist_ofMul (a b : X) : dist (ofMul a) (ofMul b) = dist a b := rfl
+@[simp] theorem dist_ofMul (a b : Z) : dist (ofMul a) (ofMul b) = dist a b := rfl
 
-@[simp] theorem dist_ofAdd (a b : X) : dist (ofAdd a) (ofAdd b) = dist a b := rfl
+@[simp] theorem dist_ofAdd (a b : Z) : dist (ofAdd a) (ofAdd b) = dist a b := rfl
 
-@[simp] theorem dist_toMul (a b : Additive X) : dist a.toMul b.toMul = dist a b := rfl
+@[simp] theorem dist_toMul (a b : Additive Z) : dist a.toMul b.toMul = dist a b := rfl
 
-@[simp] theorem dist_toAdd (a b : Multiplicative X) : dist a.toAdd b.toAdd = dist a b := rfl
+@[simp] theorem dist_toAdd (a b : Multiplicative Z) : dist a.toAdd b.toAdd = dist a b := rfl
 
 end
 
-instance [MetricSpace X] : MetricSpace (Additive X) := ‹MetricSpace X›
-instance [MetricSpace X] : MetricSpace (Multiplicative X) := ‹MetricSpace X›
+instance [MetricSpace Z] : MetricSpace (Additive Z) := ‹MetricSpace Z›
+instance [MetricSpace Z] : MetricSpace (Multiplicative Z) := ‹MetricSpace Z›
 
 /-!
 ### Order dual
@@ -256,14 +256,14 @@ open OrderDual
 
 section
 
-variable [Dist X]
+variable [Dist Z]
 
-instance : Dist Xᵒᵈ := ‹Dist X›
+instance : Dist Zᵒᵈ := ‹Dist Z›
 
-@[simp] theorem dist_toDual (a b : X) : dist (toDual a) (toDual b) = dist a b := rfl
+@[simp] theorem dist_toDual (a b : Z) : dist (toDual a) (toDual b) = dist a b := rfl
 
-@[simp] theorem dist_ofDual (a b : Xᵒᵈ) : dist (ofDual a) (ofDual b) = dist a b := rfl
+@[simp] theorem dist_ofDual (a b : Zᵒᵈ) : dist (ofDual a) (ofDual b) = dist a b := rfl
 
 end
 
-instance [MetricSpace X] : MetricSpace Xᵒᵈ := ‹MetricSpace X›
+instance [MetricSpace Z] : MetricSpace Zᵒᵈ := ‹MetricSpace Z›

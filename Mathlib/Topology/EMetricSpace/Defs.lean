@@ -36,13 +36,13 @@ open Filter Set Topology Set.Notation
 
 universe u v w
 
-variable {Y : Type u} {Z : Type v} {X : Type*}
+variable {X : Type u} {Y : Type v} {W : Type*}
 
 /-- Characterizing uniformities associated to a (generalized) distance function `D`
 in terms of the elements of the uniformity. -/
-theorem uniformity_dist_of_mem_uniformity [LT Z] {U : Filter (Y × Y)} (z : Z)
-    (D : Y → Y → Z) (H : ∀ s, s ∈ U ↔ ∃ ε > z, ∀ {a b : Y}, D a b < ε → (a, b) ∈ s) :
-    U = ⨅ ε > z, 𝓟 { p : Y × Y | D p.1 p.2 < ε } :=
+theorem uniformity_dist_of_mem_uniformity [LT Y] {U : Filter (X × X)} (z : Y)
+    (D : X → X → Y) (H : ∀ s, s ∈ U ↔ ∃ ε > z, ∀ {a b : X}, D a b < ε → (a, b) ∈ s) :
+    U = ⨅ ε > z, 𝓟 { p : X × X | D p.1 p.2 < ε } :=
   HasBasis.eq_biInf ⟨fun s => by simp only [H, subset_def, Prod.forall, mem_ofPred]⟩
 
 open scoped Uniformity Topology Filter NNReal ENNReal Pointwise
@@ -57,32 +57,32 @@ export EDist (edist)
 
 namespace Metric
 
-variable {x y : Y} {ε ε₁ ε₂ : ℝ≥0∞} [EDist Y]
+variable {x y : X} {ε ε₁ ε₂ : ℝ≥0∞} [EDist X]
 
 /-- `Metric.eball x ε` is the set of all points `y` with `edist y x < ε` -/
-def eball (x : Y) (ε : ℝ≥0∞) : Set Y :=
+def eball (x : X) (ε : ℝ≥0∞) : Set X :=
   { y | edist y x < ε }
 
-@[simp] theorem mem_eball {x y : Y} {ε : ℝ≥0∞} : y ∈ eball x ε ↔ edist y x < ε := Iff.rfl
+@[simp] theorem mem_eball {x y : X} {ε : ℝ≥0∞} : y ∈ eball x ε ↔ edist y x < ε := Iff.rfl
 
 @[gcongr]
 theorem eball_subset_eball (h : ε₁ ≤ ε₂) : eball x ε₁ ⊆ eball x ε₂ := fun _y (yx : _ < ε₁) =>
   lt_of_lt_of_le yx h
 
 /-- The points at finite distance from `a`. -/
-def boundedComponent (a : Y) : Set Y := {x | edist a x ≠ ∞}
+def boundedComponent (a : X) : Set X := {x | edist a x ≠ ∞}
 
 @[simp]
-theorem mem_boundedComponent_iff {a x : Y} :
+theorem mem_boundedComponent_iff {a x : X} :
     x ∈ boundedComponent a ↔ edist a x ≠ ∞ := Iff.rfl
 
 end Metric
 
 /-- Creating a uniform space from an extended distance. -/
 @[reducible]
-noncomputable def uniformSpaceOfEDist (edist : Y → Y → ℝ≥0∞) (edist_self : ∀ x : Y, edist x x = 0)
-    (edist_comm : ∀ x y : Y, edist x y = edist y x)
-    (edist_triangle : ∀ x y z : Y, edist x z ≤ edist x y + edist y z) : UniformSpace Y :=
+noncomputable def uniformSpaceOfEDist (edist : X → X → ℝ≥0∞) (edist_self : ∀ x : X, edist x x = 0)
+    (edist_comm : ∀ x y : X, edist x y = edist y x)
+    (edist_triangle : ∀ x y z : X, edist x z ≤ edist x y + edist y z) : UniformSpace X :=
   .ofFun edist edist_self edist_comm edist_triangle fun ε ε0 =>
     ⟨ε / 2, ENNReal.half_pos ε0.ne', fun _ h₁ _ h₂ =>
       (ENNReal.add_lt_add h₁ h₂).trans_eq (ENNReal.add_halves _)⟩
@@ -91,13 +91,13 @@ noncomputable def uniformSpaceOfEDist (edist : Y → Y → ℝ≥0∞) (edist_se
 there is a preexisting topology, for which the neighborhoods can be expressed using the distance,
 and we make sure that the uniform space structure we construct has a topology which is defeq
 to the original one. -/
-@[reducible] noncomputable def uniformSpaceOfEDistOfHasBasis [TopologicalSpace Y]
-    (edist : Y → Y → ℝ≥0∞)
-    (edist_self : ∀ x : Y, edist x x = 0)
-    (edist_comm : ∀ x y : Y, edist x y = edist y x)
-    (edist_triangle : ∀ x y z : Y, edist x z ≤ edist x y + edist y z)
+@[reducible] noncomputable def uniformSpaceOfEDistOfHasBasis [TopologicalSpace X]
+    (edist : X → X → ℝ≥0∞)
+    (edist_self : ∀ x : X, edist x x = 0)
+    (edist_comm : ∀ x y : X, edist x y = edist y x)
+    (edist_triangle : ∀ x y z : X, edist x z ≤ edist x y + edist y z)
     (basis : ∀ x, (𝓝 x).HasBasis (fun c ↦ 0 < c) (fun c ↦ {y | edist x y < c})) :
-    UniformSpace Y :=
+    UniformSpace X :=
   .ofFunOfHasBasis edist edist_self edist_comm edist_triangle (fun ε ε0 =>
     ⟨ε / 2, ENNReal.half_pos ε0.ne', fun _ h₁ _ h₂ =>
       (ENNReal.add_lt_add h₁ h₂).trans_eq (ENNReal.add_halves _)⟩) basis
@@ -115,7 +115,7 @@ Note that a T1 pseudo extended metric space is just an extended metric space.
 
 We make the uniformity/topology part of the data instead of deriving it from the metric. This e.g.
 ensures that we do not get a diamond when doing
-`[PseudoEMetricSpace α] [PseudoEMetricSpace Z] : TopologicalSpace (α × Z)`:
+`[PseudoEMetricSpace X] [PseudoEMetricSpace Y] : TopologicalSpace (X × Y)`:
 The product metric and product topology agree, but not definitionally so.
 See Note [forgetful inheritance]. -/
 class PseudoEMetricSpace (α : Type u) : Type u extends EDist α where
@@ -139,34 +139,34 @@ protected theorem PseudoEMetricSpace.ext {X : Type*} {m m' : PseudoEMetricSpace 
   congr 1
   exact UniformSpace.ext (((show ed = ed' from h) ▸ hU).trans hU'.symm)
 
-variable {x : Y} {s t : Set Y}
+variable {x : X} {s t : Set X}
 
 section
 
 open Metric
 
-variable [PseudoEMetricSpace Y]
+variable [PseudoEMetricSpace X]
 
 /-- Reformulation of the uniform structure in terms of the extended distance -/
-theorem uniformity_pseudoedist : 𝓤 Y = ⨅ ε > 0, 𝓟 { p : Y × Y | edist p.1 p.2 < ε } :=
+theorem uniformity_pseudoedist : 𝓤 X = ⨅ ε > 0, 𝓟 { p : X × X | edist p.1 p.2 < ε } :=
   PseudoEMetricSpace.uniformity_edist
 
 theorem uniformSpace_edist :
-    ‹PseudoEMetricSpace Y›.toUniformSpace =
-      uniformSpaceOfEDist (Y := Y) edist PseudoEMetricSpace.edist_self PseudoEMetricSpace.edist_comm
+    ‹PseudoEMetricSpace X›.toUniformSpace =
+      uniformSpaceOfEDist (X := X) edist PseudoEMetricSpace.edist_self PseudoEMetricSpace.edist_comm
         PseudoEMetricSpace.edist_triangle :=
   UniformSpace.ext uniformity_pseudoedist
 
 theorem uniformity_basis_edist :
-    (𝓤 Y).HasBasis (fun ε : ℝ≥0∞ => 0 < ε) fun ε => { p : Y × Y | edist p.1 p.2 < ε } :=
-  (@uniformSpace_edist Y _).symm ▸ UniformSpace.hasBasis_ofFun ⟨1, one_pos⟩ _ _ _ _ _
+    (𝓤 X).HasBasis (fun ε : ℝ≥0∞ => 0 < ε) fun ε => { p : X × X | edist p.1 p.2 < ε } :=
+  (@uniformSpace_edist X _).symm ▸ UniformSpace.hasBasis_ofFun ⟨1, one_pos⟩ _ _ _ _ _
 
 theorem Metric.nhds_basis_eball : (𝓝 x).HasBasis (fun ε : ℝ≥0∞ => 0 < ε) (Metric.eball x) :=
   nhds_basis_uniformity uniformity_basis_edist
 
 /-- Characterization of the elements of the uniformity in terms of the extended distance -/
-theorem mem_uniformity_edist {s : Set (Y × Y)} :
-    s ∈ 𝓤 Y ↔ ∃ ε > 0, ∀ {a b : Y}, edist a b < ε → (a, b) ∈ s :=
+theorem mem_uniformity_edist {s : Set (X × X)} :
+    s ∈ 𝓤 X ↔ ∃ ε > 0, ∀ {a b : X}, edist a b < ε → (a, b) ∈ s :=
   uniformity_basis_edist.mem_uniformity_iff
 
 theorem EMetric.nhds_eq : 𝓝 x = ⨅ ε > 0, 𝓟 (Metric.eball x ε) :=
@@ -235,16 +235,16 @@ attribute [simp] edist_self
 
 section
 
-variable [TopologicalSpace Y] [WeakPseudoEMetricSpace Y]
+variable [TopologicalSpace X] [WeakPseudoEMetricSpace X]
 
 /-- Triangle inequality for the extended distance -/
-theorem edist_triangle_left (x y z : Y) : edist x y ≤ edist z x + edist z y := by
+theorem edist_triangle_left (x y z : X) : edist x y ≤ edist z x + edist z y := by
   rw [edist_comm z]; apply edist_triangle
 
-theorem edist_triangle_right (x y z : Y) : edist x y ≤ edist x z + edist y z := by
+theorem edist_triangle_right (x y z : X) : edist x y ≤ edist x z + edist y z := by
   rw [edist_comm y]; apply edist_triangle
 
-theorem edist_congr_right {x y z : Y} (h : edist x y = 0) : edist x z = edist y z := by
+theorem edist_congr_right {x y z : X} (h : edist x y = 0) : edist x z = edist y z := by
   apply le_antisymm
   · rw [← zero_add (edist y z), ← h]
     apply edist_triangle
@@ -252,15 +252,15 @@ theorem edist_congr_right {x y z : Y} (h : edist x y = 0) : edist x z = edist y 
     rw [← zero_add (edist x z), ← h]
     apply edist_triangle
 
-theorem edist_congr_left {x y z : Y} (h : edist x y = 0) : edist z x = edist z y := by
+theorem edist_congr_left {x y z : X} (h : edist x y = 0) : edist z x = edist z y := by
   rw [edist_comm z x, edist_comm z y]
   apply edist_congr_right h
 
-theorem edist_congr {w x y z : Y} (hl : edist w x = 0) (hr : edist y z = 0) :
+theorem edist_congr {w x y z : X} (hl : edist w x = 0) (hr : edist y z = 0) :
     edist w y = edist x z :=
   (edist_congr_right hl).trans (edist_congr_left hr)
 
-theorem edist_triangle4 (x y z t : Y) : edist x t ≤ edist x y + edist y z + edist z t := by
+theorem edist_triangle4 (x y z t : X) : edist x t ≤ edist x y + edist y z + edist z t := by
   grw [edist_triangle _ z, edist_triangle]
 
 /-- Make a `PseudoEMetricSpace` from a metric. Warning: the uniformity and topology included herein
@@ -287,16 +287,16 @@ end
 
 section
 
-variable [PseudoEMetricSpace Y]
+variable [PseudoEMetricSpace X]
 
 /-- Given `f : β → ℝ≥0∞`, if `f` sends `{i | p i}` to a set of positive numbers
-accumulating to zero, then `f i`-neighborhoods of the diagonal form a basis of `𝓤 Y`.
+accumulating to zero, then `f i`-neighborhoods of the diagonal form a basis of `𝓤 X`.
 
 For specific bases see `uniformity_basis_edist`, `uniformity_basis_edist'`,
 `uniformity_basis_edist_nnreal`, and `uniformity_basis_edist_inv_nat`. -/
 protected theorem EMetric.mk_uniformity_basis {β : Type*} {p : β → Prop}
     {f : β → ℝ≥0∞} (hf₀ : ∀ x, p x → 0 < f x) (hf : ∀ ε, 0 < ε → ∃ x, p x ∧ f x ≤ ε) :
-    (𝓤 Y).HasBasis p fun x => { p : Y × Y | edist p.1 p.2 < f x } := by
+    (𝓤 X).HasBasis p fun x => { p : X × X | edist p.1 p.2 < f x } := by
   refine ⟨fun s => uniformity_basis_edist.mem_iff.trans ?_⟩
   constructor
   · rintro ⟨ε, ε₀, hε⟩
@@ -305,12 +305,12 @@ protected theorem EMetric.mk_uniformity_basis {β : Type*} {p : β → Prop}
   · exact fun ⟨i, hi, H⟩ => ⟨f i, hf₀ i hi, H⟩
 
 /-- Given `f : β → ℝ≥0∞`, if `f` sends `{i | p i}` to a set of positive numbers
-accumulating to zero, then closed `f i`-neighborhoods of the diagonal form a basis of `𝓤 Y`.
+accumulating to zero, then closed `f i`-neighborhoods of the diagonal form a basis of `𝓤 X`.
 
 For specific bases see `uniformity_basis_edist_le` and `uniformity_basis_edist_le'`. -/
 protected theorem EMetric.mk_uniformity_basis_le {β : Type*} {p : β → Prop} {f : β → ℝ≥0∞}
     (hf₀ : ∀ x, p x → 0 < f x) (hf : ∀ ε, 0 < ε → ∃ x, p x ∧ f x ≤ ε) :
-    (𝓤 Y).HasBasis p fun x => { p : Y × Y | edist p.1 p.2 ≤ f x } := by
+    (𝓤 X).HasBasis p fun x => { p : X × X | edist p.1 p.2 ≤ f x } := by
   refine ⟨fun s => uniformity_basis_edist.mem_iff.trans ?_⟩
   constructor
   · rintro ⟨ε, ε₀, hε⟩
@@ -320,75 +320,75 @@ protected theorem EMetric.mk_uniformity_basis_le {β : Type*} {p : β → Prop} 
   · exact fun ⟨i, hi, H⟩ => ⟨f i, hf₀ i hi, fun x hx => H (le_of_lt hx.out)⟩
 
 theorem uniformity_basis_edist_le :
-    (𝓤 Y).HasBasis (fun ε : ℝ≥0∞ => 0 < ε) fun ε => { p : Y × Y | edist p.1 p.2 ≤ ε } :=
+    (𝓤 X).HasBasis (fun ε : ℝ≥0∞ => 0 < ε) fun ε => { p : X × X | edist p.1 p.2 ≤ ε } :=
   EMetric.mk_uniformity_basis_le (fun _ => id) fun ε ε₀ => ⟨ε, ε₀, le_refl ε⟩
 
 theorem uniformity_basis_edist' (ε' : ℝ≥0∞) (hε' : 0 < ε') :
-    (𝓤 Y).HasBasis (fun ε : ℝ≥0∞ => ε ∈ Ioo 0 ε') fun ε => { p : Y × Y | edist p.1 p.2 < ε } :=
+    (𝓤 X).HasBasis (fun ε : ℝ≥0∞ => ε ∈ Ioo 0 ε') fun ε => { p : X × X | edist p.1 p.2 < ε } :=
   EMetric.mk_uniformity_basis (fun _ => And.left) fun ε ε₀ =>
     let ⟨δ, hδ⟩ := exists_between hε'
     ⟨min ε δ, ⟨lt_min ε₀ hδ.1, lt_of_le_of_lt (min_le_right _ _) hδ.2⟩, min_le_left _ _⟩
 
 theorem uniformity_basis_edist_le' (ε' : ℝ≥0∞) (hε' : 0 < ε') :
-    (𝓤 Y).HasBasis (fun ε : ℝ≥0∞ => ε ∈ Ioo 0 ε') fun ε => { p : Y × Y | edist p.1 p.2 ≤ ε } :=
+    (𝓤 X).HasBasis (fun ε : ℝ≥0∞ => ε ∈ Ioo 0 ε') fun ε => { p : X × X | edist p.1 p.2 ≤ ε } :=
   EMetric.mk_uniformity_basis_le (fun _ => And.left) fun ε ε₀ =>
     let ⟨δ, hδ⟩ := exists_between hε'
     ⟨min ε δ, ⟨lt_min ε₀ hδ.1, lt_of_le_of_lt (min_le_right _ _) hδ.2⟩, min_le_left _ _⟩
 
 theorem uniformity_basis_edist_nnreal :
-    (𝓤 Y).HasBasis (fun ε : ℝ≥0 => 0 < ε) fun ε => { p : Y × Y | edist p.1 p.2 < ε } :=
+    (𝓤 X).HasBasis (fun ε : ℝ≥0 => 0 < ε) fun ε => { p : X × X | edist p.1 p.2 < ε } :=
   EMetric.mk_uniformity_basis (fun _ => ENNReal.coe_pos.2) fun _ε ε₀ =>
     let ⟨δ, hδ⟩ := ENNReal.lt_iff_exists_nnreal_btwn.1 ε₀
     ⟨δ, ENNReal.coe_pos.1 hδ.1, le_of_lt hδ.2⟩
 
 theorem uniformity_basis_edist_nnreal_le :
-    (𝓤 Y).HasBasis (fun ε : ℝ≥0 => 0 < ε) fun ε => { p : Y × Y | edist p.1 p.2 ≤ ε } :=
+    (𝓤 X).HasBasis (fun ε : ℝ≥0 => 0 < ε) fun ε => { p : X × X | edist p.1 p.2 ≤ ε } :=
   EMetric.mk_uniformity_basis_le (fun _ => ENNReal.coe_pos.2) fun _ε ε₀ =>
     let ⟨δ, hδ⟩ := ENNReal.lt_iff_exists_nnreal_btwn.1 ε₀
     ⟨δ, ENNReal.coe_pos.1 hδ.1, le_of_lt hδ.2⟩
 
 theorem uniformity_basis_edist_inv_nat :
-    (𝓤 Y).HasBasis (fun _ => True) fun n : ℕ => { p : Y × Y | edist p.1 p.2 < (↑n)⁻¹ } :=
+    (𝓤 X).HasBasis (fun _ => True) fun n : ℕ => { p : X × X | edist p.1 p.2 < (↑n)⁻¹ } :=
   EMetric.mk_uniformity_basis (fun n _ ↦ ENNReal.inv_pos.2 <| ENNReal.natCast_ne_top n) fun _ε ε₀ ↦
     let ⟨n, hn⟩ := ENNReal.exists_inv_nat_lt (ne_of_gt ε₀)
     ⟨n, trivial, le_of_lt hn⟩
 
 theorem uniformity_basis_edist_inv_two_pow :
-    (𝓤 Y).HasBasis (fun _ => True) fun n : ℕ => { p : Y × Y | edist p.1 p.2 < 2⁻¹ ^ n } :=
+    (𝓤 X).HasBasis (fun _ => True) fun n : ℕ => { p : X × X | edist p.1 p.2 < 2⁻¹ ^ n } :=
   EMetric.mk_uniformity_basis (fun _ _ ↦ ENNReal.pow_pos (ENNReal.inv_pos.2 ENNReal.ofNat_ne_top) _)
     fun _ε ε₀ ↦
     let ⟨n, hn⟩ := ENNReal.exists_inv_two_pow_lt (ne_of_gt ε₀)
     ⟨n, trivial, le_of_lt hn⟩
 
 /-- Fixed size neighborhoods of the diagonal belong to the uniform structure -/
-theorem edist_mem_uniformity {ε : ℝ≥0∞} (ε0 : 0 < ε) : { p : Y × Y | edist p.1 p.2 < ε } ∈ 𝓤 Y :=
+theorem edist_mem_uniformity {ε : ℝ≥0∞} (ε0 : 0 < ε) : { p : X × X | edist p.1 p.2 < ε } ∈ 𝓤 X :=
   mem_uniformity_edist.2 ⟨ε, ε0, id⟩
 
 namespace EMetric
 
-instance (priority := 900) instIsCountablyGeneratedUniformity : IsCountablyGenerated (𝓤 Y) :=
+instance (priority := 900) instIsCountablyGeneratedUniformity : IsCountablyGenerated (𝓤 X) :=
   isCountablyGenerated_of_seq ⟨_, uniformity_basis_edist_inv_nat.eq_iInf⟩
 
 /-- ε-δ characterization of uniform continuity on a set for pseudoemetric spaces -/
-theorem uniformContinuousOn_iff [PseudoEMetricSpace Z] {f : Y → Z} {s : Set Y} :
+theorem uniformContinuousOn_iff [PseudoEMetricSpace Y] {f : X → Y} {s : Set X} :
     UniformContinuousOn f s ↔
       ∀ ε > 0, ∃ δ > 0, ∀ {a}, a ∈ s → ∀ {b}, b ∈ s → edist a b < δ → edist (f a) (f b) < ε :=
   uniformity_basis_edist.uniformContinuousOn_iff uniformity_basis_edist
 
 /-- ε-δ characterization of uniform continuity on pseudoemetric spaces -/
-theorem uniformContinuous_iff [PseudoEMetricSpace Z] {f : Y → Z} :
-    UniformContinuous f ↔ ∀ ε > 0, ∃ δ > 0, ∀ {a b : Y}, edist a b < δ → edist (f a) (f b) < ε :=
+theorem uniformContinuous_iff [PseudoEMetricSpace Y] {f : X → Y} :
+    UniformContinuous f ↔ ∀ ε > 0, ∃ δ > 0, ∀ {a b : X}, edist a b < δ → edist (f a) (f b) < ε :=
   uniformity_basis_edist.uniformContinuous_iff uniformity_basis_edist
 
 /-- Version of `EMetric.uniformContinuousOn_iff` with non-strict inequalities. -/
-theorem uniformContinuousOn_iff_le [PseudoEMetricSpace Z] {f : Y → Z} {s : Set Y} :
+theorem uniformContinuousOn_iff_le [PseudoEMetricSpace Y] {f : X → Y} {s : Set X} :
     UniformContinuousOn f s ↔
       ∀ ε > 0, ∃ δ > 0, ∀ a ∈ s, ∀ b ∈ s, edist a b ≤ δ → edist (f a) (f b) ≤ ε :=
   uniformity_basis_edist_le.uniformContinuousOn_iff uniformity_basis_edist_le
 
 /-- Version of `EMetric.uniformContinuous_iff` with non-strict inequalities. -/
-theorem uniformContinuous_iff_le [PseudoEMetricSpace Z] {f : Y → Z} :
-    UniformContinuous f ↔ ∀ ε > 0, ∃ δ > 0, ∀ ⦃a b : Y⦄, edist a b ≤ δ → edist (f a) (f b) ≤ ε :=
+theorem uniformContinuous_iff_le [PseudoEMetricSpace Y] {f : X → Y} :
+    UniformContinuous f ↔ ∀ ε > 0, ∃ δ > 0, ∀ ⦃a b : X⦄, edist a b ≤ δ → edist (f a) (f b) ≤ ε :=
   uniformity_basis_edist_le.uniformContinuous_iff uniformity_basis_edist_le
 
 end EMetric
@@ -404,19 +404,19 @@ specified uniformity. See Note [forgetful inheritance] explaining why having def
 the right uniformity is often important.
 See note [reducible non-instances].
 -/
-abbrev PseudoEMetricSpace.replaceUniformity {Y} [U : UniformSpace Y] (m : PseudoEMetricSpace Y)
-    (H : 𝓤[U] = 𝓤[PseudoEMetricSpace.toUniformSpace]) : PseudoEMetricSpace Y where
+abbrev PseudoEMetricSpace.replaceUniformity {X} [U : UniformSpace X] (m : PseudoEMetricSpace X)
+    (H : 𝓤[U] = 𝓤[PseudoEMetricSpace.toUniformSpace]) : PseudoEMetricSpace X where
   edist := @edist _ m.toEDist
   edist_self := edist_self
   edist_comm := edist_comm
   edist_triangle := edist_triangle
   toUniformSpace := U
-  uniformity_edist := H.trans (@PseudoEMetricSpace.uniformity_edist Y _)
+  uniformity_edist := H.trans (@PseudoEMetricSpace.uniformity_edist X _)
 
 /-- The extended pseudometric induced by a function taking values in a pseudoemetric space.
 See note [reducible non-instances]. -/
-abbrev PseudoEMetricSpace.induced {Y Z} (f : Y → Z) (m : PseudoEMetricSpace Z) :
-    PseudoEMetricSpace Y where
+abbrev PseudoEMetricSpace.induced {X Y} (f : X → Y) (m : PseudoEMetricSpace Y) :
+    PseudoEMetricSpace X where
   edist x y := edist (f x) (f y)
   edist_self _ := edist_self _
   edist_comm _ _ := edist_comm _ _
@@ -461,16 +461,16 @@ instance {X : Type*} {p : X → Prop} [PseudoEMetricSpace X] : PseudoEMetricSpac
 
 section
 
-variable [TopologicalSpace Y] [WeakPseudoEMetricSpace Y]
+variable [TopologicalSpace X] [WeakPseudoEMetricSpace X]
 
 /-- The extended pseudodistance on a subset of a pseudoemetric space is the restriction of
 the original pseudodistance, by definition. -/
-theorem Subtype.edist_eq {p : Y → Prop} (x y : Subtype p) : edist x y = edist (x : Y) y := rfl
+theorem Subtype.edist_eq {p : X → Prop} (x y : Subtype p) : edist x y = edist (x : X) y := rfl
 
 /-- The extended pseudodistance on a subtype of a pseudoemetric space is the restriction of
 the original pseudodistance, by definition. -/
 @[simp]
-theorem Subtype.edist_mk_mk {p : Y → Prop} {x y : Y} (hx : p x) (hy : p y) :
+theorem Subtype.edist_mk_mk {p : X → Prop} {x y : X} (hx : p x) (hy : p y) :
     edist (⟨x, hx⟩ : Subtype p) ⟨y, hy⟩ = edist x y :=
   rfl
 
@@ -491,25 +491,25 @@ distance, with a topology defeq to the initial one. -/
 
 end
 
-variable {Y : Type*} [PseudoEMetricSpace Y]
+variable {X : Type*} [PseudoEMetricSpace X]
 
 section ULift
 
-instance : PseudoEMetricSpace (ULift Y) :=
+instance : PseudoEMetricSpace (ULift X) :=
   PseudoEMetricSpace.induced ULift.down ‹_›
 
-theorem ULift.edist_eq (x y : ULift Y) : edist x y = edist x.down y.down := rfl
+theorem ULift.edist_eq (x y : ULift X) : edist x y = edist x.down y.down := rfl
 
 @[simp]
-theorem ULift.edist_up_up (x y : Y) : edist (ULift.up x) (ULift.up y) = edist x y := rfl
+theorem ULift.edist_up_up (x y : X) : edist (ULift.up x) (ULift.up y) = edist x y := rfl
 
 end ULift
 
 /-- The product of two pseudoemetric spaces, with the max distance, is an extended
 pseudometric spaces. We make sure that the uniform structure thus constructed is the one
 corresponding to the product of uniform spaces, to avoid diamond problems. -/
-instance Prod.pseudoEMetricSpaceMax [PseudoEMetricSpace Z] :
-    PseudoEMetricSpace (Y × Z) where
+instance Prod.pseudoEMetricSpaceMax [PseudoEMetricSpace Y] :
+    PseudoEMetricSpace (X × Y) where
   edist x y := edist x.1 y.1 ⊔ edist x.2 y.2
   edist_self x := by simp
   edist_comm x y := by simp [edist_comm]
@@ -520,7 +520,7 @@ instance Prod.pseudoEMetricSpaceMax [PseudoEMetricSpace Z] :
     simp [PseudoEMetricSpace.uniformity_edist, ← iInf_inf_eq, ofPred_and]
   toUniformSpace := inferInstance
 
-theorem Prod.edist_eq [PseudoEMetricSpace Z] (x y : Y × Z) :
+theorem Prod.edist_eq [PseudoEMetricSpace Y] (x y : X × Y) :
     edist x y = max (edist x.1 y.1) (edist x.2 y.2) :=
   rfl
 
@@ -634,7 +634,7 @@ theorem nhdsWithin_basis_closedEBall {X : Type*} [PseudoEMetricSpace X] {s : Set
 end Metric
 
 namespace EMetric
-variable {x : Y} {ε : ℝ≥0∞} {s t : Set Y}
+variable {x : X} {ε : ℝ≥0∞} {s t : Set X}
 
 open Metric
 
@@ -642,24 +642,24 @@ open Metric
 theorem mem_closure_iff : x ∈ closure s ↔ ∀ ε > 0, ∃ y ∈ s, edist x y < ε :=
   (mem_closure_iff_nhds_basis nhds_basis_eball).trans <| by simp only [mem_eball, edist_comm x]
 
-lemma dense_iff : Dense s ↔ ∀ (x : Y), ∀ r > 0, (eball x r ∩ s).Nonempty :=
+lemma dense_iff : Dense s ↔ ∀ (x : X), ∀ r > 0, (eball x r ∩ s).Nonempty :=
   forall_congr' fun x => by
     simp only [mem_closure_iff, Set.Nonempty, mem_inter_iff, and_comm, mem_eball']
 
-theorem tendsto_nhds {f : Filter Z} {u : Z → Y} {a : Y} :
+theorem tendsto_nhds {f : Filter Y} {u : Y → X} {a : X} :
     Tendsto u f (𝓝 a) ↔ ∀ ε > 0, ∀ᶠ x in f, edist (u x) a < ε :=
   nhds_basis_eball.tendsto_right_iff
 
-theorem tendsto_atTop [Nonempty Z] [SemilatticeSup Z] {u : Z → Y} {a : Y} :
+theorem tendsto_atTop [Nonempty Y] [SemilatticeSup Y] {u : Y → X} {a : X} :
     Tendsto u atTop (𝓝 a) ↔ ∀ ε > 0, ∃ N, ∀ n ≥ N, edist (u n) a < ε :=
   (atTop_basis.tendsto_iff nhds_basis_eball).trans <| by
     simp only [true_and, mem_Ici, mem_eball]
 
 section
 
-variable [PseudoEMetricSpace Z] {f : Y → Z}
+variable [PseudoEMetricSpace Y] {f : X → Y}
 
-theorem tendsto_nhdsWithin_nhdsWithin {t : Set Z} {a b} :
+theorem tendsto_nhdsWithin_nhdsWithin {t : Set Y} {a b} :
     Tendsto f (𝓝[s] a) (𝓝[t] b) ↔
       ∀ ε > 0, ∃ δ > 0, ∀ ⦃x⦄, x ∈ s → edist x a < δ → f x ∈ t ∧ edist (f x) b < ε :=
   (nhdsWithin_basis_eball.tendsto_iff nhdsWithin_basis_eball).trans <|
@@ -668,7 +668,7 @@ theorem tendsto_nhdsWithin_nhdsWithin {t : Set Z} {a b} :
 
 theorem tendsto_nhdsWithin_nhds {a b} :
     Tendsto f (𝓝[s] a) (𝓝 b) ↔
-      ∀ ε > 0, ∃ δ > 0, ∀ {x : Y}, x ∈ s → edist x a < δ → edist (f x) b < ε := by
+      ∀ ε > 0, ∃ δ > 0, ∀ {x : X}, x ∈ s → edist x a < δ → edist (f x) b < ε := by
   rw [← nhdsWithin_univ b, tendsto_nhdsWithin_nhdsWithin]
   simp only [mem_univ, true_and]
 
@@ -677,12 +677,12 @@ theorem tendsto_nhds_nhds {a b} :
   nhds_basis_eball.tendsto_iff nhds_basis_eball
 
 theorem continuousAt_iff {a} :
-    ContinuousAt f a ↔ ∀ ε > 0, ∃ δ > 0, ∀ ⦃x : Y⦄, edist x a < δ → edist (f x) (f a) < ε := by
+    ContinuousAt f a ↔ ∀ ε > 0, ∃ δ > 0, ∀ ⦃x : X⦄, edist x a < δ → edist (f x) (f a) < ε := by
   rw [ContinuousAt, tendsto_nhds_nhds]
 
 theorem continuousWithinAt_iff {a s} :
     ContinuousWithinAt f s a ↔
-      ∀ ε > 0, ∃ δ > 0, ∀ ⦃x : Y⦄, x ∈ s → edist x a < δ → edist (f x) (f a) < ε := by
+      ∀ ε > 0, ∃ δ > 0, ∀ ⦃x : X⦄, x ∈ s → edist x a < δ → edist (f x) (f a) < ε := by
   rw [ContinuousWithinAt, tendsto_nhdsWithin_nhds]
 
 theorem continuousOn_iff {s} :
@@ -698,7 +698,7 @@ end
 
 section
 
-variable [TopologicalSpace Z] {f : Z → Y}
+variable [TopologicalSpace Y] {f : Y → X}
 
 theorem continuousAt_iff' {b} :
     ContinuousAt f b ↔ ∀ ε > 0, ∀ᶠ x in 𝓝 b, edist (f x) (f b) < ε := by
@@ -721,7 +721,7 @@ end
 end EMetric
 
 namespace Metric
-variable {x : Y} {ε : ℝ≥0∞}
+variable {x : X} {ε : ℝ≥0∞}
 
 theorem isClosed_eball_top : IsClosed (eball x ⊤) :=
   isOpen_compl_iff.1 <| EMetric.isOpen_iff.2 fun _y hy =>
@@ -738,11 +738,11 @@ theorem eball_mem_nhds (ε0 : 0 < ε) : eball x ε ∈ 𝓝 x :=
 theorem closedEBall_mem_nhds (ε0 : 0 < ε) : closedEBall x ε ∈ 𝓝 x :=
   mem_of_superset (eball_mem_nhds x ε0) eball_subset_closedEBall
 
-theorem eball_prod_same [PseudoEMetricSpace Z] (x : Y) (y : Z) (r : ℝ≥0∞) :
+theorem eball_prod_same [PseudoEMetricSpace Y] (x : X) (y : Y) (r : ℝ≥0∞) :
     eball x r ×ˢ eball y r = eball (x, y) r :=
   ext fun z => by simp [Prod.edist_eq]
 
-theorem closedEBall_prod_same [PseudoEMetricSpace Z] (x : Y) (y : Z) (r : ℝ≥0∞) :
+theorem closedEBall_prod_same [PseudoEMetricSpace Y] (x : X) (y : Y) (r : ℝ≥0∞) :
     closedEBall x r ×ˢ closedEBall y r = closedEBall (x, y) r :=
   ext fun z => by simp [Prod.edist_eq]
 
@@ -791,7 +791,7 @@ Any extended metric space is a T1 topological space and a uniform space (see `To
 
 We make the uniformity/topology part of the data instead of deriving it from the metric.
 This e.g. ensures that we do not get a diamond when doing
-`[EMetricSpace X] [EMetricSpace Z] : TopologicalSpace (X × Z)`:
+`[EMetricSpace X] [EMetricSpace Y] : TopologicalSpace (X × Y)`:
 The product metric and product topology agree, but not definitionally so.
 See Note [forgetful inheritance]. -/
 class EMetricSpace (X : Type u) : Type u extends PseudoEMetricSpace X where
@@ -828,28 +828,28 @@ instance EMetricSpace.toWeakEMetricSpace (X : Type u) [EMetricSpace X] :
     WeakEMetricSpace X where
   eq_of_edist_eq_zero := eq_of_edist_eq_zero
 
-variable {W : Type w} [TopologicalSpace W] [WeakEMetricSpace W]
+variable {Z : Type w} [TopologicalSpace Z] [WeakEMetricSpace Z]
 
 export WeakEMetricSpace (eq_of_edist_eq_zero)
 
 /-- Characterize the equality of points by the vanishing of their extended distance -/
 @[simp]
-theorem edist_eq_zero {x y : W} : edist x y = 0 ↔ x = y :=
+theorem edist_eq_zero {x y : Z} : edist x y = 0 ↔ x = y :=
   ⟨eq_of_edist_eq_zero, fun h => h ▸ edist_self _⟩
 
 @[simp]
-theorem zero_eq_edist {x y : W} : 0 = edist x y ↔ x = y := eq_comm.trans edist_eq_zero
+theorem zero_eq_edist {x y : Z} : 0 = edist x y ↔ x = y := eq_comm.trans edist_eq_zero
 
-theorem edist_le_zero {x y : W} : edist x y ≤ 0 ↔ x = y :=
+theorem edist_le_zero {x y : Z} : edist x y ≤ 0 ↔ x = y :=
   nonpos_iff_eq_zero.trans edist_eq_zero
 
 @[simp]
-theorem edist_pos {x y : W} : 0 < edist x y ↔ x ≠ y := by simp [← not_le]
+theorem edist_pos {x y : Z} : 0 < edist x y ↔ x ≠ y := by simp [← not_le]
 
-@[simp] lemma Metric.closedEBall_zero (x : W) : closedEBall x 0 = {x} := by ext; simp
+@[simp] lemma Metric.closedEBall_zero (x : Z) : closedEBall x 0 = {x} := by ext; simp
 
 /-- Two points coincide if their distance is `< ε` for all positive ε -/
-theorem eq_of_forall_edist_le {x y : W} (h : ∀ ε > 0, edist x y ≤ ε) : x = y :=
+theorem eq_of_forall_edist_le {x y : Z} (h : ∀ ε > 0, edist x y ≤ ε) : x = y :=
   eq_of_edist_eq_zero (eq_of_le_of_forall_lt_imp_le_of_dense bot_le h)
 
 /-- Auxiliary function to replace the uniformity on an emetric space with
@@ -859,15 +859,15 @@ specified uniformity. See Note [forgetful inheritance] explaining why having def
 the right uniformity is often important.
 See note [reducible non-instances].
 -/
-abbrev EMetricSpace.replaceUniformity {W} [U : UniformSpace W] (m : EMetricSpace W)
-    (H : 𝓤[U] = 𝓤[PseudoEMetricSpace.toUniformSpace]) : EMetricSpace W where
+abbrev EMetricSpace.replaceUniformity {Z} [U : UniformSpace Z] (m : EMetricSpace Z)
+    (H : 𝓤[U] = 𝓤[PseudoEMetricSpace.toUniformSpace]) : EMetricSpace Z where
   edist := @edist _ m.toEDist
   edist_self := edist_self (τ := m.toUniformSpace.toTopologicalSpace)
   eq_of_edist_eq_zero := @eq_of_edist_eq_zero _ _
   edist_comm := edist_comm (τ := m.toUniformSpace.toTopologicalSpace)
   edist_triangle := edist_triangle (τ := m.toUniformSpace.toTopologicalSpace)
   toUniformSpace := U
-  uniformity_edist := H.trans (@PseudoEMetricSpace.uniformity_edist W _)
+  uniformity_edist := H.trans (@PseudoEMetricSpace.uniformity_edist Z _)
 
 /-- Auxiliary function to replace the topology on an emetric space with
 a topology which is equal to the original one, but maybe not defeq.
@@ -876,8 +876,8 @@ specified topology. See Note [forgetful inheritance] explaining why having defin
 the right topology is often important.
 See note [reducible non-instances].
 -/
-abbrev EMetricSpace.replaceTopology {W} [T : TopologicalSpace W] (m : EMetricSpace W)
-    (H : T = m.toUniformSpace.toTopologicalSpace) : EMetricSpace W where
+abbrev EMetricSpace.replaceTopology {Z} [T : TopologicalSpace Z] (m : EMetricSpace Z)
+    (H : T = m.toUniformSpace.toTopologicalSpace) : EMetricSpace Z where
   edist := @edist _ m.toEDist
   edist_self := edist_self (τ := m.toUniformSpace.toTopologicalSpace)
   eq_of_edist_eq_zero := @eq_of_edist_eq_zero _ _
@@ -888,8 +888,8 @@ abbrev EMetricSpace.replaceTopology {W} [T : TopologicalSpace W] (m : EMetricSpa
 
 /-- The extended metric induced by an injective function taking values in an emetric space.
 See Note [reducible non-instances]. -/
-abbrev EMetricSpace.induced {W Z} (f : W → Z) (hf : Function.Injective f) (m : EMetricSpace Z) :
-    EMetricSpace W :=
+abbrev EMetricSpace.induced {Z Y} (f : Z → Y) (hf : Function.Injective f) (m : EMetricSpace Y) :
+    EMetricSpace Z :=
   { PseudoEMetricSpace.induced f m.toPseudoEMetricSpace with
     eq_of_edist_eq_zero := fun h => hf (edist_eq_zero.1 h) }
 
@@ -906,8 +906,8 @@ instance {X : Type*} [EMetricSpace X] : EMetricSpace (ULift X) :=
   EMetricSpace.induced ULift.down ULift.down_injective ‹_›
 
 /-- Reformulation of the uniform structure in terms of the extended distance -/
-theorem uniformity_edist {W} [EMetricSpace W] :
-    𝓤 W = ⨅ ε > 0, 𝓟 { p : W × W | edist p.1 p.2 < ε } :=
+theorem uniformity_edist {Z} [EMetricSpace Z] :
+    𝓤 Z = ⨅ ε > 0, 𝓟 { p : Z × Z | edist p.1 p.2 < ε } :=
   PseudoEMetricSpace.uniformity_edist
 
 /-!
@@ -920,33 +920,33 @@ open Additive Multiplicative
 
 section
 
-variable [EDist X]
+variable [EDist W]
 
-instance : EDist (Additive X) := ‹EDist X›
-instance : EDist (Multiplicative X) := ‹EDist X›
+instance : EDist (Additive W) := ‹EDist W›
+instance : EDist (Multiplicative W) := ‹EDist W›
 
 @[simp]
-theorem edist_ofMul (a b : X) : edist (ofMul a) (ofMul b) = edist a b :=
+theorem edist_ofMul (a b : W) : edist (ofMul a) (ofMul b) = edist a b :=
   rfl
 
 @[simp]
-theorem edist_ofAdd (a b : X) : edist (ofAdd a) (ofAdd b) = edist a b :=
+theorem edist_ofAdd (a b : W) : edist (ofAdd a) (ofAdd b) = edist a b :=
   rfl
 
 @[simp]
-theorem edist_toMul (a b : Additive X) : edist a.toMul b.toMul = edist a b :=
+theorem edist_toMul (a b : Additive W) : edist a.toMul b.toMul = edist a b :=
   rfl
 
 @[simp]
-theorem edist_toAdd (a b : Multiplicative X) : edist a.toAdd b.toAdd = edist a b :=
+theorem edist_toAdd (a b : Multiplicative W) : edist a.toAdd b.toAdd = edist a b :=
   rfl
 
 end
 
-instance [PseudoEMetricSpace X] : PseudoEMetricSpace (Additive X) := ‹PseudoEMetricSpace X›
-instance [PseudoEMetricSpace X] : PseudoEMetricSpace (Multiplicative X) := ‹PseudoEMetricSpace X›
-instance [EMetricSpace X] : EMetricSpace (Additive X) := ‹EMetricSpace X›
-instance [EMetricSpace X] : EMetricSpace (Multiplicative X) := ‹EMetricSpace X›
+instance [PseudoEMetricSpace W] : PseudoEMetricSpace (Additive W) := ‹PseudoEMetricSpace W›
+instance [PseudoEMetricSpace W] : PseudoEMetricSpace (Multiplicative W) := ‹PseudoEMetricSpace W›
+instance [EMetricSpace W] : EMetricSpace (Additive W) := ‹EMetricSpace W›
+instance [EMetricSpace W] : EMetricSpace (Multiplicative W) := ‹EMetricSpace W›
 
 /-!
 ### Order dual
@@ -958,16 +958,16 @@ open OrderDual
 
 section
 
-variable [EDist X]
+variable [EDist W]
 
-instance : EDist Xᵒᵈ := ‹EDist X›
+instance : EDist Wᵒᵈ := ‹EDist W›
 
 @[simp]
-theorem edist_toDual (a b : X) : edist (toDual a) (toDual b) = edist a b :=
+theorem edist_toDual (a b : W) : edist (toDual a) (toDual b) = edist a b :=
   rfl
 
 @[simp]
-theorem edist_ofDual (a b : Xᵒᵈ) : edist (ofDual a) (ofDual b) = edist a b :=
+theorem edist_ofDual (a b : Wᵒᵈ) : edist (ofDual a) (ofDual b) = edist a b :=
   rfl
 
 end
@@ -990,11 +990,11 @@ instance {X : Type*} {p : X → Prop} [TopologicalSpace X] [WeakEMetricSpace X] 
 
 end
 
-instance [TopologicalSpace X] [WeakPseudoEMetricSpace X] : WeakPseudoEMetricSpace Xᵒᵈ :=
-  ‹WeakPseudoEMetricSpace X›
-instance [TopologicalSpace X] [WeakEMetricSpace X] : WeakEMetricSpace Xᵒᵈ :=
-  ‹WeakEMetricSpace X›
-instance [PseudoEMetricSpace X] : PseudoEMetricSpace Xᵒᵈ :=
-  ‹PseudoEMetricSpace X›
-instance [EMetricSpace X] : EMetricSpace Xᵒᵈ :=
-  ‹EMetricSpace X›
+instance [TopologicalSpace W] [WeakPseudoEMetricSpace W] : WeakPseudoEMetricSpace Wᵒᵈ :=
+  ‹WeakPseudoEMetricSpace W›
+instance [TopologicalSpace W] [WeakEMetricSpace W] : WeakEMetricSpace Wᵒᵈ :=
+  ‹WeakEMetricSpace W›
+instance [PseudoEMetricSpace W] : PseudoEMetricSpace Wᵒᵈ :=
+  ‹PseudoEMetricSpace W›
+instance [EMetricSpace W] : EMetricSpace Wᵒᵈ :=
+  ‹EMetricSpace W›

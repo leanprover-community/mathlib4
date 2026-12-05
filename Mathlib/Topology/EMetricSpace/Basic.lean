@@ -27,14 +27,14 @@ open Set Filter
 
 universe u v w
 
-variable {Y W : Type u} {Z : Type v} {X : Type*}
+variable {X Z : Type u} {Y : Type v} {W : Type*}
 
 open scoped Uniformity Topology NNReal ENNReal Pointwise
 
-variable [TopologicalSpace Y] [WeakPseudoEMetricSpace Y] [PseudoEMetricSpace W]
+variable [TopologicalSpace X] [WeakPseudoEMetricSpace X] [PseudoEMetricSpace Z]
 
 /-- The triangle (polygon) inequality for sequences of points; `Finset.Ico` version. -/
-theorem edist_le_Ico_sum_edist (f : ℕ → Y) {m n} (h : m ≤ n) :
+theorem edist_le_Ico_sum_edist (f : ℕ → X) {m n} (h : m ≤ n) :
     edist (f m) (f n) ≤ ∑ i ∈ Finset.Ico m n, edist (f i) (f (i + 1)) := by
   induction n, h using Nat.le_induction with
   | base => rw [Finset.Ico_self, Finset.sum_empty, edist_self]
@@ -46,13 +46,13 @@ theorem edist_le_Ico_sum_edist (f : ℕ → Y) {m n} (h : m ≤ n) :
         rw [← Finset.insert_Ico_right_eq_Ico_add_one hle, Finset.sum_insert, add_comm]; simp
 
 /-- The triangle (polygon) inequality for sequences of points; `Finset.range` version. -/
-theorem edist_le_range_sum_edist (f : ℕ → Y) (n : ℕ) :
+theorem edist_le_range_sum_edist (f : ℕ → X) (n : ℕ) :
     edist (f 0) (f n) ≤ ∑ i ∈ Finset.range n, edist (f i) (f (i + 1)) :=
   Nat.Ico_zero_eq_range n ▸ edist_le_Ico_sum_edist f (Nat.zero_le n)
 
 /-- A version of `edist_le_Ico_sum_edist` with each intermediate distance replaced
 with an upper estimate. -/
-theorem edist_le_Ico_sum_of_edist_le {f : ℕ → Y} {m n} (hmn : m ≤ n) {d : ℕ → ℝ≥0∞}
+theorem edist_le_Ico_sum_of_edist_le {f : ℕ → X} {m n} (hmn : m ≤ n) {d : ℕ → ℝ≥0∞}
     (hd : ∀ {k}, m ≤ k → k < n → edist (f k) (f (k + 1)) ≤ d k) :
     edist (f m) (f n) ≤ ∑ i ∈ Finset.Ico m n, d i :=
   le_trans (edist_le_Ico_sum_edist f hmn) <|
@@ -60,36 +60,36 @@ theorem edist_le_Ico_sum_of_edist_le {f : ℕ → Y} {m n} (hmn : m ≤ n) {d : 
 
 /-- A version of `edist_le_range_sum_edist` with each intermediate distance replaced
 with an upper estimate. -/
-theorem edist_le_range_sum_of_edist_le {f : ℕ → Y} (n : ℕ) {d : ℕ → ℝ≥0∞}
+theorem edist_le_range_sum_of_edist_le {f : ℕ → X} (n : ℕ) {d : ℕ → ℝ≥0∞}
     (hd : ∀ {k}, k < n → edist (f k) (f (k + 1)) ≤ d k) :
     edist (f 0) (f n) ≤ ∑ i ∈ Finset.range n, d i :=
   Nat.Ico_zero_eq_range n ▸ edist_le_Ico_sum_of_edist_le zero_le fun _ => hd
 
 namespace EMetric
 
-theorem isUniformInducing_iff [PseudoEMetricSpace Z] {f : W → Z} :
+theorem isUniformInducing_iff [PseudoEMetricSpace Y] {f : Z → Y} :
     IsUniformInducing f ↔ UniformContinuous f ∧
-      ∀ δ > 0, ∃ ε > 0, ∀ {a b : W}, edist (f a) (f b) < ε → edist a b < δ :=
+      ∀ δ > 0, ∃ ε > 0, ∀ {a b : Z}, edist (f a) (f b) < ε → edist a b < δ :=
   isUniformInducing_iff'.trans <| Iff.rfl.and <|
     ((uniformity_basis_edist.comap _).le_basis_iff uniformity_basis_edist).trans <| by
       simp only [subset_def, Prod.forall]; rfl
 
 /-- ε-δ characterization of uniform embeddings on pseudoemetric spaces -/
-nonrec theorem isUniformEmbedding_iff [PseudoEMetricSpace Z] {f : W → Z} :
+nonrec theorem isUniformEmbedding_iff [PseudoEMetricSpace Y] {f : Z → Y} :
     IsUniformEmbedding f ↔ Function.Injective f ∧ UniformContinuous f ∧
-      ∀ δ > 0, ∃ ε > 0, ∀ {a b : W}, edist (f a) (f b) < ε → edist a b < δ :=
+      ∀ δ > 0, ∃ ε > 0, ∀ {a b : Z}, edist (f a) (f b) < ε → edist a b < δ :=
   (isUniformEmbedding_iff _).trans <| and_comm.trans <| Iff.rfl.and isUniformInducing_iff
 
 /-- If a map between pseudoemetric spaces is a uniform inducing map then the edistance between `f x`
 and `f y` is controlled in terms of the distance between `x` and `y`. -/
-theorem controlled_of_isUniformInducing [PseudoEMetricSpace Z] {f : W → Z}
+theorem controlled_of_isUniformInducing [PseudoEMetricSpace Y] {f : Z → Y}
     (h : IsUniformInducing f) :
-    (∀ ε > 0, ∃ δ > 0, ∀ {a b : W}, edist a b < δ → edist (f a) (f b) < ε) ∧
-      ∀ δ > 0, ∃ ε > 0, ∀ {a b : W}, edist (f a) (f b) < ε → edist a b < δ :=
+    (∀ ε > 0, ∃ δ > 0, ∀ {a b : Z}, edist a b < δ → edist (f a) (f b) < ε) ∧
+      ∀ δ > 0, ∃ ε > 0, ∀ {a b : Z}, edist (f a) (f b) < ε → edist a b < δ :=
   ⟨uniformContinuous_iff.1 h.uniformContinuous, (isUniformInducing_iff.1 h).2⟩
 
 /-- ε-δ characterization of Cauchy sequences on pseudoemetric spaces -/
-protected theorem cauchy_iff {f : Filter W} :
+protected theorem cauchy_iff {f : Filter Z} :
     Cauchy f ↔ f ≠ ⊥ ∧ ∀ ε > 0, ∃ t ∈ f, ∀ x, x ∈ t → ∀ y, y ∈ t → edist x y < ε := by
   rw [← neBot_iff]; exact uniformity_basis_edist.cauchy_iff
 
@@ -99,20 +99,20 @@ converging. This is often applied for `B N = 2^{-N}`, i.e., with a very fast con
 `0`, which makes it possible to use arguments of converging series, while this is impossible
 to do in general for arbitrary Cauchy sequences. -/
 theorem complete_of_convergent_controlled_sequences (B : ℕ → ℝ≥0∞) (hB : ∀ n, 0 < B n)
-    (H : ∀ u : ℕ → W, (∀ N n m : ℕ, N ≤ n → N ≤ m → edist (u n) (u m) < B N) →
+    (H : ∀ u : ℕ → Z, (∀ N n m : ℕ, N ≤ n → N ≤ m → edist (u n) (u m) < B N) →
       ∃ x, Tendsto u atTop (𝓝 x)) :
-    CompleteSpace W :=
+    CompleteSpace Z :=
   UniformSpace.complete_of_convergent_controlled_sequences
-    (fun n => { p : W × W | edist p.1 p.2 < B n }) (fun n => edist_mem_uniformity <| hB n) H
+    (fun n => { p : Z × Z | edist p.1 p.2 < B n }) (fun n => edist_mem_uniformity <| hB n) H
 
 /-- A sequentially complete pseudoemetric space is complete. -/
 theorem complete_of_cauchySeq_tendsto :
-    (∀ u : ℕ → W, CauchySeq u → ∃ a, Tendsto u atTop (𝓝 a)) → CompleteSpace W :=
+    (∀ u : ℕ → Z, CauchySeq u → ∃ a, Tendsto u atTop (𝓝 a)) → CompleteSpace Z :=
   UniformSpace.complete_of_cauchySeq_tendsto
 
 /-- Expressing locally uniform convergence on a set using `edist`. -/
-theorem tendstoLocallyUniformlyOn_iff {ι : Type*} [TopologicalSpace Z] {F : ι → Z → W} {f : Z → W}
-    {p : Filter ι} {s : Set Z} :
+theorem tendstoLocallyUniformlyOn_iff {ι : Type*} [TopologicalSpace Y] {F : ι → Y → Z} {f : Y → Z}
+    {p : Filter ι} {s : Set Y} :
     TendstoLocallyUniformlyOn F f p s ↔
       ∀ ε > 0, ∀ x ∈ s, ∃ t ∈ 𝓝[s] x, ∀ᶠ n in p, ∀ y ∈ t, edist (f y) (F n y) < ε := by
   refine ⟨fun H ε hε => H _ (edist_mem_uniformity hε), fun H u hu x hx => ?_⟩
@@ -121,22 +121,22 @@ theorem tendstoLocallyUniformlyOn_iff {ι : Type*} [TopologicalSpace Z] {F : ι 
   exact ⟨t, ht, Ht.mono fun n hs x hx => hε (hs x hx)⟩
 
 /-- Expressing uniform convergence on a set using `edist`. -/
-theorem tendstoUniformlyOn_iff {ι : Type*} {F : ι → Z → W} {f : Z → W} {p : Filter ι} {s : Set Z} :
+theorem tendstoUniformlyOn_iff {ι : Type*} {F : ι → Y → Z} {f : Y → Z} {p : Filter ι} {s : Set Y} :
     TendstoUniformlyOn F f p s ↔ ∀ ε > 0, ∀ᶠ n in p, ∀ x ∈ s, edist (f x) (F n x) < ε := by
   refine ⟨fun H ε hε => H _ (edist_mem_uniformity hε), fun H u hu => ?_⟩
   rcases mem_uniformity_edist.1 hu with ⟨ε, εpos, hε⟩
   exact (H ε εpos).mono fun n hs x hx => hε (hs x hx)
 
 /-- Expressing locally uniform convergence using `edist`. -/
-theorem tendstoLocallyUniformly_iff {ι : Type*} [TopologicalSpace Z] {F : ι → Z → W} {f : Z → W}
+theorem tendstoLocallyUniformly_iff {ι : Type*} [TopologicalSpace Y] {F : ι → Y → Z} {f : Y → Z}
     {p : Filter ι} :
     TendstoLocallyUniformly F f p ↔
-      ∀ ε > 0, ∀ x : Z, ∃ t ∈ 𝓝 x, ∀ᶠ n in p, ∀ y ∈ t, edist (f y) (F n y) < ε := by
+      ∀ ε > 0, ∀ x : Y, ∃ t ∈ 𝓝 x, ∀ᶠ n in p, ∀ y ∈ t, edist (f y) (F n y) < ε := by
   simp only [← tendstoLocallyUniformlyOn_univ, tendstoLocallyUniformlyOn_iff, mem_univ,
     forall_const, nhdsWithin_univ]
 
 /-- Expressing uniform convergence using `edist`. -/
-theorem tendstoUniformly_iff {ι : Type*} {F : ι → Z → W} {f : Z → W} {p : Filter ι} :
+theorem tendstoUniformly_iff {ι : Type*} {F : ι → Y → Z} {f : Y → Z} {p : Filter ι} :
     TendstoUniformly F f p ↔ ∀ ε > 0, ∀ᶠ n in p, ∀ x, edist (f x) (F n x) < ε := by
   simp only [← tendstoUniformlyOn_univ, tendstoUniformlyOn_iff, mem_univ, forall_const]
 
@@ -146,9 +146,9 @@ open Metric
 
 namespace EMetric
 
-variable {x y : Y} {ε : ℝ≥0∞} {s t : Set Y}
+variable {x y : X} {ε : ℝ≥0∞} {s t : Set X}
 
-theorem inseparable_iff {x y : W} : Inseparable x y ↔ edist x y = 0 := by
+theorem inseparable_iff {x y : Z} : Inseparable x y ↔ edist x y = 0 := by
   simp [inseparable_iff_mem_closure, mem_closure_iff, edist_comm, forall_gt_iff_le]
 
 alias ⟨_root_.Inseparable.edist_eq_zero, _⟩ := EMetric.inseparable_iff
@@ -161,29 +161,29 @@ alias subsingleton_iff_indiscreteTopology := subsingleton_iff_indiscreteTopology
 
 /-- In a pseudoemetric space, Cauchy sequences are characterized by the fact that, eventually,
 the pseudoedistance between its elements is arbitrarily small -/
-theorem cauchySeq_iff [Nonempty Z] [SemilatticeSup Z] {u : Z → W} :
+theorem cauchySeq_iff [Nonempty Y] [SemilatticeSup Y] {u : Y → Z} :
     CauchySeq u ↔ ∀ ε > 0, ∃ N, ∀ m, N ≤ m → ∀ n, N ≤ n → edist (u m) (u n) < ε :=
   uniformity_basis_edist.cauchySeq_iff
 
 /-- A variation around the emetric characterization of Cauchy sequences -/
-theorem cauchySeq_iff' [Nonempty Z] [SemilatticeSup Z] {u : Z → W} :
+theorem cauchySeq_iff' [Nonempty Y] [SemilatticeSup Y] {u : Y → Z} :
     CauchySeq u ↔ ∀ ε > (0 : ℝ≥0∞), ∃ N, ∀ n ≥ N, edist (u n) (u N) < ε :=
   uniformity_basis_edist.cauchySeq_iff'
 
 /-- A variation of the emetric characterization of Cauchy sequences that deals with
 `ℝ≥0` upper bounds. -/
-theorem cauchySeq_iff_NNReal [Nonempty Z] [SemilatticeSup Z] {u : Z → W} :
+theorem cauchySeq_iff_NNReal [Nonempty Y] [SemilatticeSup Y] {u : Y → Z} :
     CauchySeq u ↔ ∀ ε : ℝ≥0, 0 < ε → ∃ N, ∀ n, N ≤ n → edist (u n) (u N) < ε :=
   uniformity_basis_edist_nnreal.cauchySeq_iff'
 
-theorem totallyBounded_iff {s : Set W} :
-    TotallyBounded s ↔ ∀ ε > 0, ∃ t : Set W, t.Finite ∧ s ⊆ ⋃ y ∈ t, eball y ε :=
+theorem totallyBounded_iff {s : Set Z} :
+    TotallyBounded s ↔ ∀ ε > 0, ∃ t : Set Z, t.Finite ∧ s ⊆ ⋃ y ∈ t, eball y ε :=
   ⟨fun H _ε ε0 => H _ (edist_mem_uniformity ε0), fun H _r ru =>
     let ⟨ε, ε0, hε⟩ := mem_uniformity_edist.1 ru
     let ⟨t, ft, h⟩ := H ε ε0
     ⟨t, ft, h.trans <| iUnion₂_mono fun _ _ _ => hε⟩⟩
 
-theorem totallyBounded_iff' {s : Set W} :
+theorem totallyBounded_iff' {s : Set Z} :
     TotallyBounded s ↔ ∀ ε > 0, ∃ t, t ⊆ s ∧ Set.Finite t ∧ s ⊆ ⋃ y ∈ t, eball y ε :=
   ⟨fun H _ε ε0 => (totallyBounded_iff_subset.1 H) _ (edist_mem_uniformity ε0), fun H _r ru =>
     let ⟨ε, ε0, hε⟩ := mem_uniformity_edist.1 ru
@@ -194,13 +194,13 @@ section Compact
 
 /-- For a set `s` in a weak pseudo emetric space, if for every `ε > 0` there exists a countable
 set that is `ε`-dense in `s`, then there exists a countable subset `t ⊆ s` that is dense in `s`. -/
-theorem subset_countable_closure_of_almost_dense_set (s : Set Y)
-    (hs : ∀ ε > 0, ∃ t : Set Y, t.Countable ∧ s ⊆ ⋃ x ∈ t, Metric.closedEBall x ε) :
+theorem subset_countable_closure_of_almost_dense_set (s : Set X)
+    (hs : ∀ ε > 0, ∃ t : Set X, t.Countable ∧ s ⊆ ⋃ x ∈ t, Metric.closedEBall x ε) :
     ∃ t, t ⊆ s ∧ t.Countable ∧ s ⊆ closure t :=
-  let m : PseudoEMetricSpace Y :=
+  let m : PseudoEMetricSpace X :=
     PseudoEMetricSpace.ofEDist edist edist_self edist_comm edist_triangle
   have hmetric :
-      ∃ t, t ⊆ s ∧ t.Countable ∧ s ⊆ @closure Y m.toUniformSpace.toTopologicalSpace t := by
+      ∃ t, t ⊆ s ∧ t.Countable ∧ s ⊆ @closure X m.toUniformSpace.toTopologicalSpace t := by
     apply UniformSpace.subset_countable_closure_of_almost_dense_set
     intro U hU
     obtain ⟨ε, hε, hεU⟩ := uniformity_basis_edist_le.mem_iff.1 hU
@@ -220,42 +220,42 @@ section SecondCountable
 
 open TopologicalSpace
 
-variable (W) in
+variable (Z) in
 /-- A sigma compact pseudo emetric space has second countable topology. -/
-instance (priority := 90) secondCountable_of_sigmaCompact [SigmaCompactSpace W] :
-    SecondCountableTopology W := by
-  suffices SeparableSpace W by exact UniformSpace.secondCountable_of_separable W
-  choose T _ hTc hsubT using fun n ↦ (isCompact_compactCovering W n).exists_countable_dense_subset
+instance (priority := 90) secondCountable_of_sigmaCompact [SigmaCompactSpace Z] :
+    SecondCountableTopology Z := by
+  suffices SeparableSpace Z by exact UniformSpace.secondCountable_of_separable Z
+  choose T _ hTc hsubT using fun n ↦ (isCompact_compactCovering Z n).exists_countable_dense_subset
   refine ⟨⟨⋃ n, T n, countable_iUnion hTc, fun x => ?_⟩⟩
-  rcases iUnion_eq_univ_iff.1 (iUnion_compactCovering W) x with ⟨n, hn⟩
+  rcases iUnion_eq_univ_iff.1 (iUnion_compactCovering Z) x with ⟨n, hn⟩
   exact closure_mono (subset_iUnion _ n) (hsubT _ hn)
 
 theorem secondCountable_of_almost_dense_set
-    (hs : ∀ ε > 0, ∃ t : Set W, t.Countable ∧ ⋃ x ∈ t, closedEBall x ε = univ) :
-    SecondCountableTopology W := by
-  suffices SeparableSpace W from UniformSpace.secondCountable_of_separable W
-  have : ∀ ε > 0, ∃ t : Set W, Set.Countable t ∧ univ ⊆ ⋃ x ∈ t, closedEBall x ε := by
+    (hs : ∀ ε > 0, ∃ t : Set Z, t.Countable ∧ ⋃ x ∈ t, closedEBall x ε = univ) :
+    SecondCountableTopology Z := by
+  suffices SeparableSpace Z from UniformSpace.secondCountable_of_separable Z
+  have : ∀ ε > 0, ∃ t : Set Z, Set.Countable t ∧ univ ⊆ ⋃ x ∈ t, closedEBall x ε := by
     simpa only [univ_subset_iff] using hs
-  rcases subset_countable_closure_of_almost_dense_set (univ : Set W) this with ⟨t, -, htc, ht⟩
+  rcases subset_countable_closure_of_almost_dense_set (univ : Set Z) this with ⟨t, -, htc, ht⟩
   exact ⟨⟨t, htc, fun x => ht (mem_univ x)⟩⟩
 
 end SecondCountable
 
 end EMetric
 
-variable {W : Type w} [EMetricSpace W]
+variable {Z : Type w} [EMetricSpace Z]
 
 -- see Note [lower instance priority]
 /-- An emetric space is separated -/
-instance (priority := 100) EMetricSpace.instT0Space : T0Space W where
+instance (priority := 100) EMetricSpace.instT0Space : T0Space Z where
   t0 _ _ h := eq_of_edist_eq_zero <| EMetric.inseparable_iff.1 h
 
 /-- A map between emetric spaces is a uniform embedding if and only if the edistance between `f x`
 and `f y` is controlled in terms of the distance between `x` and `y` and conversely. -/
-theorem EMetric.isUniformEmbedding_iff' [PseudoEMetricSpace Z] {f : W → Z} :
+theorem EMetric.isUniformEmbedding_iff' [PseudoEMetricSpace Y] {f : Z → Y} :
     IsUniformEmbedding f ↔
-      (∀ ε > 0, ∃ δ > 0, ∀ {a b : W}, edist a b < δ → edist (f a) (f b) < ε) ∧
-        ∀ δ > 0, ∃ ε > 0, ∀ {a b : W}, edist (f a) (f b) < ε → edist a b < δ := by
+      (∀ ε > 0, ∃ δ > 0, ∀ {a b : Z}, edist a b < δ → edist (f a) (f b) < ε) ∧
+        ∀ δ > 0, ∃ ε > 0, ∀ {a b : Z}, edist (f a) (f b) < ε → edist a b < δ := by
   rw [isUniformEmbedding_iff_isUniformInducing, isUniformInducing_iff, uniformContinuous_iff]
 
 /-- If a `PseudoEMetricSpace` is a T₀ space, then it is an `EMetricSpace`. -/
@@ -268,13 +268,13 @@ abbrev EMetricSpace.ofT0PseudoEMetricSpace (X : Type*) [PseudoEMetricSpace X] [T
 /-- The product of two emetric spaces, with the max distance, is an extended
 metric spaces. We make sure that the uniform structure thus constructed is the one
 corresponding to the product of uniform spaces, to avoid diamond problems. -/
-instance Prod.emetricSpaceMax [EMetricSpace Z] : EMetricSpace (W × Z) :=
+instance Prod.emetricSpaceMax [EMetricSpace Y] : EMetricSpace (Z × Y) :=
   .ofT0PseudoEMetricSpace _
 
 namespace EMetric
 
 /-- A compact set in an emetric space is separable, i.e., it is the closure of a countable set. -/
-theorem countable_closure_of_compact {s : Set W} (hs : IsCompact s) :
+theorem countable_closure_of_compact {s : Set Z} (hs : IsCompact s) :
     ∃ t, t ⊆ s ∧ t.Countable ∧ s = closure t := by
   rcases hs.exists_countable_dense_subset with ⟨t, hts, htc, hsub⟩
   exact ⟨t, hts, htc, hsub.antisymm (closure_minimal hts hs.isClosed)⟩
@@ -285,17 +285,17 @@ end EMetric
 ### Separation quotient
 -/
 
-instance [PseudoEMetricSpace X] : EDist (SeparationQuotient X) where
+instance [PseudoEMetricSpace W] : EDist (SeparationQuotient W) where
   edist := SeparationQuotient.lift₂ edist fun _ _ _ _ hx hy =>
     edist_congr (EMetric.inseparable_iff.1 hx) (EMetric.inseparable_iff.1 hy)
 
-@[simp] theorem SeparationQuotient.edist_mk [PseudoEMetricSpace X] (x y : X) :
+@[simp] theorem SeparationQuotient.edist_mk [PseudoEMetricSpace W] (x y : W) :
     edist (mk x) (mk y) = edist x y :=
   rfl
 
 open SeparationQuotient in
-instance [PseudoEMetricSpace X] : EMetricSpace (SeparationQuotient X) :=
-  @EMetricSpace.ofT0PseudoEMetricSpace (SeparationQuotient X)
+instance [PseudoEMetricSpace W] : EMetricSpace (SeparationQuotient W) :=
+  @EMetricSpace.ofT0PseudoEMetricSpace (SeparationQuotient W)
     { edist_self := surjective_mk.forall.2 edist_self,
       edist_comm := surjective_mk.forall₂.2 edist_comm,
       edist_triangle := surjective_mk.forall₃.2 edist_triangle,
@@ -305,40 +305,40 @@ instance [PseudoEMetricSpace X] : EMetricSpace (SeparationQuotient X) :=
 
 section LebesgueNumberLemma
 
-variable {s : Set W}
+variable {s : Set Z}
 
-theorem lebesgue_number_lemma_of_emetric {ι : Sort*} {c : ι → Set W} (hs : IsCompact s)
+theorem lebesgue_number_lemma_of_emetric {ι : Sort*} {c : ι → Set Z} (hs : IsCompact s)
     (hc₁ : ∀ i, IsOpen (c i)) (hc₂ : s ⊆ ⋃ i, c i) : ∃ δ > 0, ∀ x ∈ s, ∃ i, eball x δ ⊆ c i := by
   simpa only [eball, SetRel.ball, SetRel.inv, preimage_ofPred_eq, mem_ofPred_eq,
     Prod.fst_swap, Prod.snd_swap, edist_comm]
     using uniformity_basis_edist.lebesgue_number_lemma hs hc₁ hc₂
 
-theorem lebesgue_number_lemma_of_emetric_nhds' {c : (x : W) → x ∈ s → Set W} (hs : IsCompact s)
+theorem lebesgue_number_lemma_of_emetric_nhds' {c : (x : Z) → x ∈ s → Set Z} (hs : IsCompact s)
     (hc : ∀ x hx, c x hx ∈ 𝓝 x) : ∃ δ > 0, ∀ x ∈ s, ∃ y : s, eball x δ ⊆ c y y.property := by
   simpa only [eball, SetRel.ball, SetRel.inv, preimage_ofPred_eq, mem_ofPred_eq,
     Prod.fst_swap, Prod.snd_swap, edist_comm]
     using uniformity_basis_edist.lebesgue_number_lemma_nhds' hs hc
 
-theorem lebesgue_number_lemma_of_emetric_nhds {c : W → Set W} (hs : IsCompact s)
+theorem lebesgue_number_lemma_of_emetric_nhds {c : Z → Set Z} (hs : IsCompact s)
     (hc : ∀ x ∈ s, c x ∈ 𝓝 x) : ∃ δ > 0, ∀ x ∈ s, ∃ y, eball x δ ⊆ c y := by
   simpa only [eball, SetRel.ball, SetRel.inv, preimage_ofPred_eq, mem_ofPred_eq,
     Prod.fst_swap, Prod.snd_swap, edist_comm]
     using uniformity_basis_edist.lebesgue_number_lemma_nhds hs hc
 
-theorem lebesgue_number_lemma_of_emetric_nhdsWithin' {c : (x : W) → x ∈ s → Set W}
+theorem lebesgue_number_lemma_of_emetric_nhdsWithin' {c : (x : Z) → x ∈ s → Set Z}
     (hs : IsCompact s) (hc : ∀ x hx, c x hx ∈ 𝓝[s] x) :
     ∃ δ > 0, ∀ x ∈ s, ∃ y : s, eball x δ ∩ s ⊆ c y y.property := by
   simpa only [eball, SetRel.ball, SetRel.inv, preimage_ofPred_eq, mem_ofPred_eq,
     Prod.fst_swap, Prod.snd_swap, edist_comm]
     using uniformity_basis_edist.lebesgue_number_lemma_nhdsWithin' hs hc
 
-theorem lebesgue_number_lemma_of_emetric_nhdsWithin {c : W → Set W} (hs : IsCompact s)
+theorem lebesgue_number_lemma_of_emetric_nhdsWithin {c : Z → Set Z} (hs : IsCompact s)
     (hc : ∀ x ∈ s, c x ∈ 𝓝[s] x) : ∃ δ > 0, ∀ x ∈ s, ∃ y, eball x δ ∩ s ⊆ c y := by
   simpa only [eball, SetRel.ball, SetRel.inv, preimage_ofPred_eq, mem_ofPred_eq,
     Prod.fst_swap, Prod.snd_swap, edist_comm]
     using uniformity_basis_edist.lebesgue_number_lemma_nhdsWithin hs hc
 
-theorem lebesgue_number_lemma_of_emetric_sUnion {c : Set (Set W)} (hs : IsCompact s)
+theorem lebesgue_number_lemma_of_emetric_sUnion {c : Set (Set Z)} (hs : IsCompact s)
     (hc₁ : ∀ t ∈ c, IsOpen t) (hc₂ : s ⊆ ⋃₀ c) : ∃ δ > 0, ∀ x ∈ s, ∃ t ∈ c, eball x δ ⊆ t := by
   rw [sUnion_eq_iUnion] at hc₂; simpa using lebesgue_number_lemma_of_emetric hs (by simpa) hc₂
 

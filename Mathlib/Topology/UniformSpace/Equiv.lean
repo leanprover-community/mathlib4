@@ -140,8 +140,8 @@ lemma toHomeomorph_apply (e : X ≃ᵤ Y) : (e.toHomeomorph : X → Y) = e := rf
 lemma toHomeomorph_symm_apply (e : X ≃ᵤ Y) : (e.toHomeomorph.symm : Y → X) = e.symm := rfl
 
 @[simp]
-theorem apply_symm_apply (h : X ≃ᵤ Y) (x : Y) : h (h.symm x) = x :=
-  h.toEquiv.apply_symm_apply x
+theorem apply_symm_apply (h : X ≃ᵤ Y) (y : Y) : h (h.symm y) = y :=
+  h.toEquiv.apply_symm_apply y
 
 @[simp]
 theorem symm_apply_apply (h : X ≃ᵤ Y) (x : X) : h.symm (h x) = x :=

@@ -513,8 +513,8 @@ theorem preimage_symm (h : X ≃ᵢ Y) : preimage h.symm = image h :=
   (image_eq_preimage_of_inverse h.toEquiv.left_inv h.toEquiv.right_inv).symm
 
 @[simp]
-theorem symm_trans_apply (h₁ : X ≃ᵢ Y) (h₂ : Y ≃ᵢ Z) (x : Z) :
-    (h₁.trans h₂).symm x = h₁.symm (h₂.symm x) :=
+theorem symm_trans_apply (h₁ : X ≃ᵢ Y) (h₂ : Y ≃ᵢ Z) (z : Z) :
+    (h₁.trans h₂).symm z = h₁.symm (h₂.symm z) :=
   rfl
 
 theorem ediam_univ (h : X ≃ᵢ Y) : Metric.ediam (univ : Set X) = Metric.ediam (univ : Set Y) := by
@@ -525,14 +525,14 @@ theorem ediam_preimage (h : X ≃ᵢ Y) (s : Set Y) : Metric.ediam (h ⁻¹' s) 
   rw [← image_symm, ediam_image]
 
 @[simp]
-theorem preimage_eball (h : X ≃ᵢ Y) (x : Y) (r : ℝ≥0∞) :
-    h ⁻¹' Metric.eball x r = Metric.eball (h.symm x) r := by
-  rw [← h.isometry.preimage_eball (h.symm x) r, h.apply_symm_apply]
+theorem preimage_eball (h : X ≃ᵢ Y) (y : Y) (r : ℝ≥0∞) :
+    h ⁻¹' Metric.eball y r = Metric.eball (h.symm y) r := by
+  rw [← h.isometry.preimage_eball (h.symm y) r, h.apply_symm_apply]
 
 @[simp]
-theorem preimage_closedEBall (h : X ≃ᵢ Y) (x : Y) (r : ℝ≥0∞) :
-    h ⁻¹' Metric.closedEBall x r = Metric.closedEBall (h.symm x) r := by
-  rw [← h.isometry.preimage_closedEBall (h.symm x) r, h.apply_symm_apply]
+theorem preimage_closedEBall (h : X ≃ᵢ Y) (y : Y) (r : ℝ≥0∞) :
+    h ⁻¹' Metric.closedEBall y r = Metric.closedEBall (h.symm y) r := by
+  rw [← h.isometry.preimage_closedEBall (h.symm y) r, h.apply_symm_apply]
 
 @[simp]
 theorem image_eball (h : X ≃ᵢ Y) (x : X) (r : ℝ≥0∞) :
@@ -694,19 +694,19 @@ theorem diam_univ : Metric.diam (univ : Set X) = Metric.diam (univ : Set Y) :=
   congr($(h.ediam_univ).toReal)
 
 @[simp]
-theorem preimage_ball (h : X ≃ᵢ Y) (x : Y) (r : ℝ) :
-    h ⁻¹' Metric.ball x r = Metric.ball (h.symm x) r := by
-  rw [← h.isometry.preimage_ball (h.symm x) r, h.apply_symm_apply]
+theorem preimage_ball (h : X ≃ᵢ Y) (y : Y) (r : ℝ) :
+    h ⁻¹' Metric.ball y r = Metric.ball (h.symm y) r := by
+  rw [← h.isometry.preimage_ball (h.symm y) r, h.apply_symm_apply]
 
 @[simp]
-theorem preimage_sphere (h : X ≃ᵢ Y) (x : Y) (r : ℝ) :
-    h ⁻¹' Metric.sphere x r = Metric.sphere (h.symm x) r := by
-  rw [← h.isometry.preimage_sphere (h.symm x) r, h.apply_symm_apply]
+theorem preimage_sphere (h : X ≃ᵢ Y) (y : Y) (r : ℝ) :
+    h ⁻¹' Metric.sphere y r = Metric.sphere (h.symm y) r := by
+  rw [← h.isometry.preimage_sphere (h.symm y) r, h.apply_symm_apply]
 
 @[simp]
-theorem preimage_closedBall (h : X ≃ᵢ Y) (x : Y) (r : ℝ) :
-    h ⁻¹' Metric.closedBall x r = Metric.closedBall (h.symm x) r := by
-  rw [← h.isometry.preimage_closedBall (h.symm x) r, h.apply_symm_apply]
+theorem preimage_closedBall (h : X ≃ᵢ Y) (y : Y) (r : ℝ) :
+    h ⁻¹' Metric.closedBall y r = Metric.closedBall (h.symm y) r := by
+  rw [← h.isometry.preimage_closedBall (h.symm y) r, h.apply_symm_apply]
 
 @[simp]
 theorem image_ball (h : X ≃ᵢ Y) (x : X) (r : ℝ) : h '' Metric.ball x r = Metric.ball (h x) r := by

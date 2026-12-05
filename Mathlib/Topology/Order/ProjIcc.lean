@@ -54,8 +54,8 @@ protected theorem Continuous.Icc_extend' {f : Icc a b → Y} (hf : Continuous f)
   hf.comp continuous_projIcc
 
 @[fun_prop]
-theorem ContinuousAt.IccExtend {x : Z} (f : Z → Icc a b → Y) {g : Z → X}
-    (hf : ContinuousAt ↿f (x, projIcc a b h (g x))) (hg : ContinuousAt g x) :
-    ContinuousAt (fun a => IccExtend h (f a) (g a)) x :=
-  show ContinuousAt (↿f ∘ fun x => (x, projIcc a b h (g x))) x from
+theorem ContinuousAt.IccExtend {z : Z} (f : Z → Icc a b → Y) {g : Z → X}
+    (hf : ContinuousAt ↿f (z, projIcc a b h (g z))) (hg : ContinuousAt g z) :
+    ContinuousAt (fun a => IccExtend h (f a) (g a)) z :=
+  show ContinuousAt (↿f ∘ fun z => (z, projIcc a b h (g z))) z from
     ContinuousAt.comp hf <| continuousAt_id.prodMk <| continuous_projIcc.continuousAt.comp hg

@@ -354,8 +354,8 @@ theorem coe_compContinuous {Y : Type*} [TopologicalSpace Y] (f : X →ᵇ β) (g
     ⇑(f.compContinuous g) = f ∘ g := rfl
 
 @[simp]
-theorem compContinuous_apply {Y : Type*} [TopologicalSpace Y] (f : X →ᵇ β) (g : C(Y, X)) (x : Y) :
-    f.compContinuous g x = f (g x) := rfl
+theorem compContinuous_apply {Y : Type*} [TopologicalSpace Y] (f : X →ᵇ β) (g : C(Y, X)) (y : Y) :
+    f.compContinuous g y = f (g y) := rfl
 
 theorem lipschitz_compContinuous {Y : Type*} [TopologicalSpace Y] (g : C(Y, X)) :
     LipschitzWith 1 fun f : X →ᵇ β => f.compContinuous g :=
@@ -440,8 +440,8 @@ theorem extend_apply (f : X ↪ Y) (g : X →ᵇ β) (h : Y →ᵇ β) (x : X) :
 nonrec theorem extend_comp (f : X ↪ Y) (g : X →ᵇ β) (h : Y →ᵇ β) : extend f g h ∘ f = g :=
   extend_comp f.injective _ _
 
-nonrec theorem extend_apply' {f : X ↪ Y} {x : Y} (hx : x ∉ range f) (g : X →ᵇ β) (h : Y →ᵇ β) :
-    extend f g h x = h x :=
+nonrec theorem extend_apply' {f : X ↪ Y} {y : Y} (hx : y ∉ range f) (g : X →ᵇ β) (h : Y →ᵇ β) :
+    extend f g h y = h y :=
   extend_apply' _ _ _ hx
 
 theorem extend_of_empty [IsEmpty X] (f : X ↪ Y) (g : X →ᵇ β) (h : Y →ᵇ β) : extend f g h = h :=

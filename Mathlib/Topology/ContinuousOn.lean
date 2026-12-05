@@ -709,24 +709,24 @@ theorem ContinuousOn.uncurry_right {f : X → Y → Z} {sα : Set X} {sβ : Set 
 ## Pi
 -/
 
-theorem continuousWithinAt_pi {ι : Type*} {A : ι → Type*} [∀ i, TopologicalSpace (A i)]
-    {f : X → ∀ i, A i} {s : Set X} {x : X} :
+theorem continuousWithinAt_pi {ι : Type*} {π : ι → Type*} [∀ i, TopologicalSpace (π i)]
+    {f : X → ∀ i, π i} {s : Set X} {x : X} :
     ContinuousWithinAt f s x ↔ ∀ i, ContinuousWithinAt (fun y => f y i) s x :=
   tendsto_pi_nhds
 
-theorem continuousOn_pi {ι : Type*} {A : ι → Type*} [∀ i, TopologicalSpace (A i)]
-    {f : X → ∀ i, A i} {s : Set X} : ContinuousOn f s ↔ ∀ i, ContinuousOn (fun y => f y i) s :=
+theorem continuousOn_pi {ι : Type*} {π : ι → Type*} [∀ i, TopologicalSpace (π i)]
+    {f : X → ∀ i, π i} {s : Set X} : ContinuousOn f s ↔ ∀ i, ContinuousOn (fun y => f y i) s :=
   ⟨fun h i x hx => tendsto_pi_nhds.1 (h x hx) i, fun h x hx => tendsto_pi_nhds.2 fun i => h i x hx⟩
 
 @[fun_prop]
-theorem continuousOn_pi' {ι : Type*} {A : ι → Type*} [∀ i, TopologicalSpace (A i)]
-    {f : X → ∀ i, A i} {s : Set X} (hf : ∀ i, ContinuousOn (fun y => f y i) s) :
+theorem continuousOn_pi' {ι : Type*} {π : ι → Type*} [∀ i, TopologicalSpace (π i)]
+    {f : X → ∀ i, π i} {s : Set X} (hf : ∀ i, ContinuousOn (fun y => f y i) s) :
     ContinuousOn f s :=
   continuousOn_pi.2 hf
 
 @[fun_prop]
-theorem continuousOn_apply {ι : Type*} {A : ι → Type*} [∀ i, TopologicalSpace (A i)]
-    (i : ι) (s) : ContinuousOn (fun p : ∀ i, A i => p i) s :=
+theorem continuousOn_apply {ι : Type*} {π : ι → Type*} [∀ i, TopologicalSpace (π i)]
+    (i : ι) (s) : ContinuousOn (fun p : ∀ i, π i => p i) s :=
   Continuous.continuousOn (continuous_apply i)
 
 /-!
@@ -757,15 +757,15 @@ protected theorem ContinuousOn.iterate {f : X → X} {s : Set X} (hcont : Contin
   | (n + 1) => (hcont.iterate hmaps n).comp hcont hmaps
 
 section Fin
-variable {n : ℕ} {A : Fin (n + 1) → Type*} [∀ i, TopologicalSpace (A i)]
+variable {n : ℕ} {π : Fin (n + 1) → Type*} [∀ i, TopologicalSpace (π i)]
 
 theorem ContinuousWithinAt.finCons
-    {f : X → A 0} {g : X → ∀ j : Fin n, A (Fin.succ j)} {a : X} {s : Set X}
+    {f : X → π 0} {g : X → ∀ j : Fin n, π (Fin.succ j)} {a : X} {s : Set X}
     (hf : ContinuousWithinAt f s a) (hg : ContinuousWithinAt g s a) :
     ContinuousWithinAt (fun a => Fin.cons (f a) (g a)) s a :=
   hf.tendsto.finCons hg
 
-theorem ContinuousOn.finCons {f : X → A 0} {s : Set X} {g : X → ∀ j : Fin n, A (Fin.succ j)}
+theorem ContinuousOn.finCons {f : X → π 0} {s : Set X} {g : X → ∀ j : Fin n, π (Fin.succ j)}
     (hf : ContinuousOn f s) (hg : ContinuousOn g s) :
     ContinuousOn (fun a => Fin.cons (f a) (g a)) s := fun a ha =>
   (hf a ha).finCons (hg a ha)
@@ -781,46 +781,46 @@ theorem ContinuousOn.matrixVecCons {f : X → Y} {g : X → Fin n → Y} {s : Se
   (hf a ha).matrixVecCons (hg a ha)
 
 theorem ContinuousWithinAt.finSnoc
-    {f : X → ∀ j : Fin n, A (Fin.castSucc j)} {g : X → A (Fin.last _)} {a : X} {s : Set X}
+    {f : X → ∀ j : Fin n, π (Fin.castSucc j)} {g : X → π (Fin.last _)} {a : X} {s : Set X}
     (hf : ContinuousWithinAt f s a) (hg : ContinuousWithinAt g s a) :
     ContinuousWithinAt (fun a => Fin.snoc (f a) (g a)) s a :=
   hf.tendsto.finSnoc hg
 
 theorem ContinuousOn.finSnoc
-    {f : X → ∀ j : Fin n, A (Fin.castSucc j)} {g : X → A (Fin.last _)} {s : Set X}
+    {f : X → ∀ j : Fin n, π (Fin.castSucc j)} {g : X → π (Fin.last _)} {s : Set X}
     (hf : ContinuousOn f s) (hg : ContinuousOn g s) :
     ContinuousOn (fun a => Fin.snoc (f a) (g a)) s := fun a ha =>
   (hf a ha).finSnoc (hg a ha)
 
 theorem ContinuousWithinAt.finInsertNth
-    (i : Fin (n + 1)) {f : X → A i} {g : X → ∀ j : Fin n, A (i.succAbove j)} {a : X} {s : Set X}
+    (i : Fin (n + 1)) {f : X → π i} {g : X → ∀ j : Fin n, π (i.succAbove j)} {a : X} {s : Set X}
     (hf : ContinuousWithinAt f s a) (hg : ContinuousWithinAt g s a) :
     ContinuousWithinAt (fun a => i.insertNth (f a) (g a)) s a :=
   hf.tendsto.finInsertNth i hg
 
 theorem ContinuousOn.finInsertNth
-    (i : Fin (n + 1)) {f : X → A i} {g : X → ∀ j : Fin n, A (i.succAbove j)} {s : Set X}
+    (i : Fin (n + 1)) {f : X → π i} {g : X → ∀ j : Fin n, π (i.succAbove j)} {s : Set X}
     (hf : ContinuousOn f s) (hg : ContinuousOn g s) :
     ContinuousOn (fun a => i.insertNth (f a) (g a)) s := fun a ha =>
   (hf a ha).finInsertNth i (hg a ha)
 
 end Fin
 
-theorem Set.LeftInvOn.map_nhdsWithin_eq {f : X → Y} {g : Y → X} {x : Y} {s : Set Y}
-    (h : LeftInvOn f g s) (hx : f (g x) = x) (hf : ContinuousWithinAt f (g '' s) (g x))
-    (hg : ContinuousWithinAt g s x) : map g (𝓝[s] x) = 𝓝[g '' s] g x := by
+theorem Set.LeftInvOn.map_nhdsWithin_eq {f : X → Y} {g : Y → X} {y : Y} {s : Set Y}
+    (h : LeftInvOn f g s) (hx : f (g y) = y) (hf : ContinuousWithinAt f (g '' s) (g y))
+    (hg : ContinuousWithinAt g s y) : map g (𝓝[s] y) = 𝓝[g '' s] g y := by
   apply le_antisymm
   · exact hg.tendsto_nhdsWithin (mapsTo_image _ _)
-  · have A : g ∘ f =ᶠ[𝓝[g '' s] g x] id :=
+  · have A : g ∘ f =ᶠ[𝓝[g '' s] g y] id :=
       h.rightInvOn_image.eqOn.eventuallyEq_of_mem self_mem_nhdsWithin
     refine le_map_of_right_inverse A ?_
     simpa only [hx] using hf.tendsto_nhdsWithin (h.mapsTo (surjOn_image _ _))
 
-theorem Function.LeftInverse.map_nhds_eq {f : X → Y} {g : Y → X} {x : Y}
-    (h : Function.LeftInverse f g) (hf : ContinuousWithinAt f (range g) (g x))
-    (hg : ContinuousAt g x) : map g (𝓝 x) = 𝓝[range g] g x := by
+theorem Function.LeftInverse.map_nhds_eq {f : X → Y} {g : Y → X} {y : Y}
+    (h : Function.LeftInverse f g) (hf : ContinuousWithinAt f (range g) (g y))
+    (hg : ContinuousAt g y) : map g (𝓝 y) = 𝓝[range g] g y := by
   simpa only [nhdsWithin_univ, image_univ] using
-    (h.leftInvOn univ).map_nhdsWithin_eq (h x) (by rwa [image_univ]) hg.continuousWithinAt
+    (h.leftInvOn univ).map_nhdsWithin_eq (h y) (by rwa [image_univ]) hg.continuousWithinAt
 
 lemma Topology.IsInducing.continuousWithinAt_iff {f : X → Y} {g : Y → Z} (hg : IsInducing g)
     {s : Set X} {x : X} : ContinuousWithinAt f s x ↔ ContinuousWithinAt (g ∘ f) s x := by

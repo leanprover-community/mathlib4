@@ -14,7 +14,7 @@ import Mathlib.Topology.MetricSpace.Pseudo.Basic
 
 ## Main definitions and results
 
-* `ProperSpace α`: a `PseudoMetricSpace` where all closed balls are compact
+* `ProperSpace X`: a `PseudoMetricSpace` where all closed balls are compact
 
 * `isCompact_sphere`: any sphere in a proper space is compact.
 * `proper_of_compact`: compact spaces are proper.
@@ -29,7 +29,7 @@ open Set Filter
 
 universe u v w
 
-variable {Y : Type u} {β : Type v} {X : Type*}
+variable {X : Type u} {β : Type v} {Z : Type*}
 
 section ProperSpace
 
@@ -59,49 +59,49 @@ instance Metric.sphere.compactSpace {X : Type*} [PseudoMetricSpace X] [ProperSpa
     (x : X) (r : ℝ) : CompactSpace (sphere x r) :=
   isCompact_iff_compactSpace.mp (isCompact_sphere _ _)
 
-variable [PseudoMetricSpace Y]
+variable [PseudoMetricSpace X]
 
 -- see Note [lower instance priority]
 /-- A proper pseudometric space is sigma compact, and therefore second countable. -/
-instance (priority := 100) secondCountable_of_proper [ProperSpace Y] :
-    SecondCountableTopology Y := by
+instance (priority := 100) secondCountable_of_proper [ProperSpace X] :
+    SecondCountableTopology X := by
   -- We already have `sigmaCompactSpace_of_locallyCompact_secondCountable`, so we don't
   -- add an instance for `SigmaCompactSpace`.
-  suffices SigmaCompactSpace Y from EMetric.secondCountable_of_sigmaCompact Y
-  rcases em (Nonempty Y) with (⟨⟨x⟩⟩ | hn)
+  suffices SigmaCompactSpace X from EMetric.secondCountable_of_sigmaCompact X
+  rcases em (Nonempty X) with (⟨⟨x⟩⟩ | hn)
   · exact ⟨⟨fun n => closedBall x n, fun n => isCompact_closedBall _ _, iUnion_closedBall_nat _⟩⟩
   · exact ⟨⟨fun _ => ∅, fun _ => isCompact_empty, iUnion_eq_univ_iff.2 fun x => (hn ⟨x⟩).elim⟩⟩
 
 /-- If all closed balls of large enough radius are compact, then the space is proper. Especially
 useful when the lower bound for the radius is 0. -/
 theorem ProperSpace.of_isCompact_closedBall_of_le (R : ℝ)
-    (h : ∀ x : Y, ∀ r, R ≤ r → IsCompact (closedBall x r)) : ProperSpace Y :=
+    (h : ∀ x : X, ∀ r, R ≤ r → IsCompact (closedBall x r)) : ProperSpace X :=
   ⟨fun x r => IsCompact.of_isClosed_subset (h x (max r R) (le_max_right _ _)) isClosed_closedBall
     (closedBall_subset_closedBall <| le_max_left _ _)⟩
 
 /-- If there exists a sequence of compact closed balls with the same center
 such that the radii tend to infinity, then the space is proper. -/
-theorem ProperSpace.of_seq_closedBall {β : Type*} {l : Filter β} [NeBot l] {x : Y} {r : β → ℝ}
+theorem ProperSpace.of_seq_closedBall {β : Type*} {l : Filter β} [NeBot l] {x : X} {r : β → ℝ}
     (hr : Tendsto r l atTop) (hc : ∀ᶠ i in l, IsCompact (closedBall x (r i))) :
-    ProperSpace Y where
+    ProperSpace X where
   isCompact_closedBall a r :=
     let ⟨_i, hci, hir⟩ := (hc.and <| hr.eventually_ge_atTop <| r + dist a x).exists
     hci.of_isClosed_subset isClosed_closedBall <| closedBall_subset_closedBall' hir
 
 -- A compact pseudometric space is proper
 -- see Note [lower instance priority]
-instance (priority := 100) proper_of_compact [CompactSpace Y] : ProperSpace Y :=
+instance (priority := 100) proper_of_compact [CompactSpace X] : ProperSpace X :=
   ⟨fun _ _ => isClosed_closedBall.isCompact⟩
 
 -- see Note [lower instance priority]
 /-- A proper space is locally compact -/
-instance (priority := 100) locallyCompact_of_proper [ProperSpace Y] : LocallyCompactSpace Y :=
+instance (priority := 100) locallyCompact_of_proper [ProperSpace X] : LocallyCompactSpace X :=
   .of_hasBasis (fun _ => nhds_basis_closedBall) fun _ _ _ =>
     isCompact_closedBall _ _
 
 -- see Note [lower instance priority]
 /-- A proper space is complete -/
-instance (priority := 100) complete_of_proper [ProperSpace Y] : CompleteSpace Y :=
+instance (priority := 100) complete_of_proper [ProperSpace X] : CompleteSpace X :=
   ⟨fun {f} hf => by
     /- We want to show that the Cauchy filter `f` is converging. It suffices to find a closed
       ball (therefore compact by properness) where it is nontrivial. -/
@@ -146,6 +146,6 @@ lemma ProperSpace.of_isClosed {X : Type*} [PseudoMetricSpace X] [ProperSpace X]
 
 end ProperSpace
 
-instance [PseudoMetricSpace X] [ProperSpace X] : ProperSpace (Additive X) := ‹ProperSpace X›
-instance [PseudoMetricSpace X] [ProperSpace X] : ProperSpace (Multiplicative X) := ‹ProperSpace X›
-instance [PseudoMetricSpace X] [ProperSpace X] : ProperSpace Xᵒᵈ := ‹ProperSpace X›
+instance [PseudoMetricSpace Z] [ProperSpace Z] : ProperSpace (Additive Z) := ‹ProperSpace Z›
+instance [PseudoMetricSpace Z] [ProperSpace Z] : ProperSpace (Multiplicative Z) := ‹ProperSpace Z›
+instance [PseudoMetricSpace Z] [ProperSpace Z] : ProperSpace Zᵒᵈ := ‹ProperSpace Z›

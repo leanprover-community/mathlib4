@@ -198,7 +198,7 @@ instance instMetricSpace : MetricSpace (CompleteCopy s) := by
         add_le_add (dist_triangle _ _ _) (dist_triangle (1 / infDist _ _) _ _)
       _ = dist x y + dist y z := add_add_add_comm ..
   · refine ⟨fun h x hx ↦ ?_, fun h ↦ isOpen_iff_mem_nhds.2 fun x hx ↦ ?_⟩
-    · rcases (Metric.isOpen_iff (Y := s)).1 h x hx with ⟨ε, ε0, hε⟩
+    · rcases (Metric.isOpen_iff (X := s)).1 h x hx with ⟨ε, ε0, hε⟩
       exact ⟨ε, ε0, fun y hy ↦ hε <| (dist_comm _ _).trans_lt <| (dist_val_le_dist _ _).trans_lt hy⟩
     · rcases h x hx with ⟨ε, ε0, hε⟩
       simp only [dist_eq, one_div] at hε

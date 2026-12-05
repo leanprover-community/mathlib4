@@ -355,7 +355,7 @@ theorem NormedGroup.nhds_one_basis_norm_lt :
 @[to_additive]
 theorem NormedGroup.uniformity_basis_dist :
     (𝓤 E).HasBasis (fun ε : ℝ => 0 < ε) fun ε => { p : E × E | ‖p.fst⁻¹ * p.snd‖ < ε } := by
-  convert Metric.uniformity_basis_dist (Y := E)
+  convert Metric.uniformity_basis_dist (X := E)
   simp [dist_eq_norm_inv_mul]
 
 open Finset
