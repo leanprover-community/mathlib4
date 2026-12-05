@@ -52,7 +52,7 @@ variable (R) in
 
 section map
 variable {S : Type*} [Mul R] [Star R] [Mul S] [Star S]
-    {F : Type*} [FunLike F R S] [StarHomClass F R S] [MulHomClass F R S]
+    {F : Type*} [FunLike F R S] [StarHomClass F R S] [MulHomClass F]
 
 protected lemma map (hx : IsStarPartialIsometry x) (f : F) :
     IsStarPartialIsometry (f x) := by
