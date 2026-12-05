@@ -38,10 +38,8 @@ Developing the proof in two steps is helpful, since the local ring hypothesis al
 construct the desired `X` in step 1 at the residue field level, and lift back to the ring while
 keeping the upper-left block invertible.
 
-## Further results
-
 The identification of the symplectic group on 2 × 2 matrices with `SL(2, R)` is proved
-in `Mathlib.LinearAlgebra.SymplecticGroup.SpecialLinearGroup`.
+in `Mathlib/LinearAlgebra/SymplecticGroup/SpecialLinearGroup.lean`.
 -/
 
 @[expose] public section
