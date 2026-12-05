@@ -1114,4 +1114,7 @@ theorem topDualPairing_apply (v : E →L[𝕜] 𝕜)
     (x : E) : topDualPairing 𝕜 E v x = v x :=
   rfl
 
+lemma topDualPairing_injective : Function.Injective (topDualPairing 𝕜 E) :=
+  fun _ _ h ↦ ContinuousLinearMap.ext fun x ↦ congr($h x)
+
 end topDualPairing
