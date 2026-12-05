@@ -96,6 +96,17 @@ instance ringSeminormClass : RingSeminormClass (RingSeminorm R) R ℝ where
   map_mul_le_mul f := f.mul_le'
   map_neg_eq_map f := f.neg'
 
+/-- Turn an element of a type `F` satisfying `RingSeminormClass F R ℝ` into an actual
+`RingSeminorm` on `R`. -/
+def ofClass {F : Type*} [FunLike F R ℝ] [RingSeminormClass F R ℝ] (f : F) : RingSeminorm R where
+  __ := AddGroupSeminorm.ofClass f
+  mul_le' := map_mul_le_mul f
+
+@[simp]
+theorem coe_ofClass {F : Type*} [FunLike F R ℝ] [RingSeminormClass F R ℝ] (f : F) :
+    ⇑(ofClass f) = f :=
+  rfl
+
 @[simp]
 theorem toFun_eq_coe (p : RingSeminorm R) : (p.toAddGroupSeminorm : R → ℝ) = p :=
   rfl
@@ -243,6 +254,17 @@ instance ringNormClass : RingNormClass (RingNorm R) R ℝ where
   map_neg_eq_map f := f.neg'
   eq_zero_of_map_eq_zero f := f.eq_zero_of_map_eq_zero' _
 
+/-- Turn an element of a type `F` satisfying `RingNormClass F R ℝ` into an actual
+`RingNorm` on `R`. -/
+def ofClass {F : Type*} [FunLike F R ℝ] [RingNormClass F R ℝ] (f : F) : RingNorm R where
+  __ := RingSeminorm.ofClass f
+  __ := AddGroupNorm.ofClass f
+
+@[simp]
+theorem coe_ofClass {F : Type*} [FunLike F R ℝ] [RingNormClass F R ℝ] (f : F) :
+    ⇑(ofClass f) = f :=
+  rfl
+
 theorem toFun_eq_coe (p : RingNorm R) : p.toFun = p := rfl
 
 @[simp]
@@ -299,6 +321,18 @@ instance mulRingSeminormClass : MulRingSeminormClass (MulRingSeminorm R) R ℝ w
   map_mul f := f.map_mul'
   map_neg_eq_map f := f.neg'
 
+/-- Turn an element of a type `F` satisfying `MulRingSeminormClass F R ℝ` into an actual
+`MulRingSeminorm` on `R`. -/
+def ofClass {F : Type*} [FunLike F R ℝ] [MulRingSeminormClass F R ℝ] (f : F) :
+    MulRingSeminorm R where
+  __ := AddGroupSeminorm.ofClass f
+  __ := MonoidWithZeroHom.ofClass f
+
+@[simp]
+theorem coe_ofClass {F : Type*} [FunLike F R ℝ] [MulRingSeminormClass F R ℝ] (f : F) :
+    ⇑(ofClass f) = f :=
+  rfl
+
 @[simp]
 theorem toFun_eq_coe (p : MulRingSeminorm R) : (p.toAddGroupSeminorm : R → ℝ) = p :=
   rfl
@@ -351,6 +385,18 @@ instance mulRingNormClass : MulRingNormClass (MulRingNorm R) R ℝ where
   map_mul f := f.map_mul'
   map_neg_eq_map f := f.neg'
   eq_zero_of_map_eq_zero f := f.eq_zero_of_map_eq_zero' _
+
+/-- Turn an element of a type `F` satisfying `MulRingNormClass F R ℝ` into an actual
+`MulRingNorm` on `R`. -/
+def ofClass {F : Type*} [FunLike F R ℝ] [MulRingNormClass F R ℝ] (f : F) :
+    MulRingNorm R where
+  __ := MulRingSeminorm.ofClass f
+  __ := AddGroupNorm.ofClass f
+
+@[simp]
+theorem coe_ofClass {F : Type*} [FunLike F R ℝ] [MulRingNormClass F R ℝ] (f : F) :
+    ⇑(ofClass f) = f :=
+  rfl
 
 theorem toFun_eq_coe (p : MulRingNorm R) : p.toFun = p := rfl
 
