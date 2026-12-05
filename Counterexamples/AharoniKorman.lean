@@ -857,7 +857,6 @@ lemma square_subset_above (h : (C ∩ level n).Finite) :
     specialize hab _ _ hfg
     lia
 
-set_option backward.isDefEq.respectTransparency false in
 lemma square_subset_R (h : (C ∩ level n).Finite) :
     ∀ᶠ a in atTop, embed n '' Set.Ici (a, a) ⊆ R n C \ (C ∩ level n) := by
   filter_upwards [square_subset_above h] with a ha
