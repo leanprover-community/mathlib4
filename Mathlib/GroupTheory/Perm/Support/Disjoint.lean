@@ -48,9 +48,9 @@ instance stdSymm : Std.Symm (α := Perm α) Perm.Disjoint where
 
 @[deprecated (since := "2026-06-10")] alias symmetric := stdSymm
 
-theorem of_apply_left_ne (h : f.Disjoint g) {x} (h : f x ≠ x) : g x = x := by grind
+theorem of_apply_left_ne (h : f.Disjoint g) {x} (hf : f x ≠ x) : g x = x := by grind
 
-theorem of_apply_right_ne (h : f.Disjoint g) {x} (h : g x ≠ x) : f x = x := by grind
+theorem of_apply_right_ne (h : f.Disjoint g) {x} (hg : g x ≠ x) : f x = x := by grind
 
 theorem commute (h : f.Disjoint g) : Commute f g := h.elim fun H => Equiv.ext fun x => by
   rcases H x with hf | hg <;> [rcases H (g x); rcases H (f x)] <;> simp_all
@@ -68,7 +68,7 @@ theorem mul_left (hf : f.Disjoint σ) (hg : g.Disjoint σ) : (f * g).Disjoint σ
 theorem mul_right (hf : f.Disjoint g) (hg : f.Disjoint σ) : f.Disjoint (g * σ) :=
   (hf.symm.mul_left hg.symm).symm
 
-theorem conj (H : f.Disjoint g) (σ : Perm α) : (σ * f * σ⁻¹).Disjoint (σ * g * σ⁻¹) := by
+theorem conj (h : f.Disjoint g) (σ : Perm α) : (σ * f * σ⁻¹).Disjoint (σ * g * σ⁻¹) := by
   grind [mul_apply, inv_eq_iff_eq]
 
 theorem apply_apply_eq_iff (h : f.Disjoint g) {x} :
