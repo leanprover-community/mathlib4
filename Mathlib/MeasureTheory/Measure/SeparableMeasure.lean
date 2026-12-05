@@ -232,7 +232,7 @@ theorem Measure.MeasureDense.of_generateFrom_isSetAlgebra_finite [IsFiniteMeasur
                 apply _root_.add_lt_add
                 · rw [measure_sdiff (h_fin := measure_ne_top _ _),
                     toReal_sub_of_le (ha := measure_ne_top _ _)]
-                  · apply lt_of_le_of_lt (sub_le_dist ..)
+                  · apply lt_of_le_of_lt (Real.sub_le_dist ..)
                     simp only [Finset.mem_range, Nat.lt_add_one_iff]
                     exact (dist_comm (α := ℝ) .. ▸ hN N (le_refl N))
                   · exact measure_mono <| iUnion_subset <|
@@ -314,7 +314,7 @@ theorem Measure.MeasureDense.of_generateFrom_isSetAlgebra_sigmaFinite (h𝒜 : I
                     (ne_top_of_le_ne_top hμs (measure_mono (inter_subset_left ..))),
                   lt_ofReal_iff_toReal_lt (sub_ne_top hμs),
                   toReal_sub_of_le (measure_mono (inter_subset_left ..)) hμs]
-                apply lt_of_le_of_lt (sub_le_dist ..)
+                apply lt_of_le_of_lt (Real.sub_le_dist ..)
                 nth_rw 1 [← univ_inter s]
                 rw [inter_comm s, dist_comm, ← T_spanning, iUnion_inter _ T]
                 apply hN N (le_refl _)
