@@ -147,6 +147,9 @@ def ofEquiv (α) {β} [Primcodable α] (e : β ≃ α) : Primcodable β :=
       cases (@decode α _ n) <;>
         simp [encode_ofEquiv] }
 
+instance (priority := 100) isEmpty {α : Type*} [IsEmpty α] : Primcodable α :=
+  ⟨zero⟩
+
 instance empty : Primcodable Empty :=
   ⟨zero⟩
 
