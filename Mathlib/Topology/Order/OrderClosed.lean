@@ -761,13 +761,13 @@ instance Pi.orderClosedTopology' [Preorder β] [TopologicalSpace β] [OrderClose
 
 namespace PartialOrder.DiscreteOrder
 
-variable {α : Type*} [p : PartialOrder α] [hd : IsDiscreteOrder α]
+variable {α : Type*} [PartialOrder α] [IsDiscreteOrder α]
 
 @[to_dual]
 theorem Ici_eq_singleton (a : α) : Set.Ici a = {a} := by
   ext x
   rw [Set.mem_Ici, Set.mem_singleton_iff]
-  rw [hd.le_iff_eq]
+  rw [le_iff_eq]
   exact eq_comm
 
 @[to_dual]
@@ -781,7 +781,7 @@ instance IsDiscreteOrder.toClosedIciTopology [TopologicalSpace α] [T1Space α] 
 instance IsDiscreteOrder.toOrderClosedTopology [TopologicalSpace α] [ht2 : T2Space α] :
     OrderClosedTopology α := by
   constructor
-  simp_rw [hd.le_iff_eq]
+  simp_rw [le_iff_eq]
   exact t2_iff_isClosed_diagonal.mp ht2
 
 end PartialOrder.DiscreteOrder
