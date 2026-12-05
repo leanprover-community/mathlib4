@@ -1,6 +1,6 @@
 module
 
-import Mathlib.Util.ChainRel
+public import Mathlib.Util.ChainRel
 
 /-! Tests for chained relations. -/
 

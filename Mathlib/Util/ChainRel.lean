@@ -88,6 +88,11 @@ This parser requires at least two relations. -/
 syntax:50 (name := chainRel) (priority := low)
   term:51 atomic(chainRelToken term:51 (chainRelToken term:51)+) : term
 
+-- The `∈` notation parses its right-hand side at precedence 50, so `a ∈ b ∈ c` is one span for
+-- both parsers. This copy has a higher priority and only matches `∈`.
+syntax:50 (name := chainRelMem) (priority := default + 1)
+  term:51 atomic(" ∈ " term:51 (" ∈ " term:51)+) : term
+
 namespace Mathlib.Util.ChainRel
 
 /-- Expand a chain into a right-nested conjunction, matching `And`'s associativity. -/
@@ -136,7 +141,7 @@ where
       throwError "chained relation `{atom}` is not a binary notation:{indentD err}"
 
 /-- Elaborate a relation chain as a right-nested conjunction of its links. -/
-@[term_elab chainRel]
+@[term_elab chainRel, term_elab chainRelMem]
 def elabChainRel : TermElab := fun stx expectedType? => do
   let expanded ← expandChain stx
   withMacroExpansion stx expanded <| elabTerm expanded expectedType?
