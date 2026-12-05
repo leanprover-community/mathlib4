@@ -120,7 +120,7 @@ theorem smul_le_stoppedValue_hittingBtwn [IsFiniteMeasure μ] (hsub : Submarting
     intro x hx
     simp_rw [le_sup'_iff, mem_range, Nat.lt_succ_iff] at hx
     refine stoppedValue_hittingBtwn_mem (s := {y : ℝ | ε ≤ y}) ?_
-    simp only [Set.mem_Icc, zero_le, true_and, Set.mem_ofPred_eq]
+    simp only [Set.mem_Icc, zero_le, true_and, Set.mem_ofPred]
     exact
       let ⟨j, hj₁, hj₂⟩ := hx
       ⟨j, hj₁, hj₂⟩
@@ -182,9 +182,9 @@ theorem maximal_ineq [IsFiniteMeasure μ] (hsub : Submartingale f 𝒢 μ) (hnon
         exact hsub.stronglyAdapted.adapted.isStoppingTime_hittingBtwn measurableSet_Ici
       · exact nullMeasurableSet_lt (measurable_range_sup'' fun n _ ↦
           (hsub.stronglyMeasurable n).measurable.le (𝒢.le n)).aemeasurable aemeasurable_const
-      rw [Set.mem_ofPred_eq] at hω
+      rw [Set.mem_ofPred] at hω
       have : (f · ω).hittingBtwn {y : ℝ | ε ≤ y} 0 n = n := by
-        simp only [Function.hittingBtwn_def, Set.mem_ofPred_eq, ite_eq_right_iff,
+        simp only [Function.hittingBtwn_def, Set.mem_ofPred, ite_eq_right_iff,
           forall_exists_index, and_imp]
         intro m hm hεm
         exact False.elim

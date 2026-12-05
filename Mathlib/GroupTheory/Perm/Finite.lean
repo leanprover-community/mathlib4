@@ -305,7 +305,7 @@ theorem mem_range_ofSubtype_iff {p : α → Prop} [DecidablePred p] {g : Perm α
         by
   constructor
   · rintro ⟨k, rfl⟩ x
-    simp only [Finset.mem_coe, mem_supportFinset_ofSubtype, Set.mem_ofPred_eq]
+    simp only [Finset.mem_coe, mem_supportFinset_ofSubtype, Set.mem_ofPred]
     exact fun ⟨hx, _⟩ ↦ hx
   · intro hg
     refine ⟨g.subtypePerm fun x ↦ ?_, ofSubtype_subtypePerm _ fun x hx ↦
