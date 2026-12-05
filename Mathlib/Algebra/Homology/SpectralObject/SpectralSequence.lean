@@ -626,6 +626,30 @@ lemma spectralSequence_iso (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1
   simp [spectralSequencePageXIso, spectralSequence, spectralSequenceHomologyData,
     SpectralSequence.homologyIso, SpectralSequence.homologyIso']
 
+-- @[reassoc] does not work??
+lemma spectralSequence_iso_inv (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
+    ((X.spectralSequence data).iso r r' pq').inv =
+    (X.spectralSequencePageXIso data r'
+      (hr.trans (by rw [← hrr']; exact Int.le.intro 1 rfl)) _ _ _ _ _
+      hi₀' hi₁ hi₂ hi₃' _ _ _ hn₁').hom ≫
+    (X.spectralSequenceHomologyData data r r' hrr' hr pq pq' pq'' hpq hpq' i₀' i₀ i₁ i₂ i₃ i₃'
+      hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁').left.homologyIso.inv ≫
+      (((X.spectralSequence data).page r).homologyIsoSc' pq pq' pq'' hpq hpq').inv := by
+  simp [X.spectralSequence_iso data r r' hrr' hr pq pq' pq'' hpq hpq' i₀' i₀ i₁ i₂ i₃ i₃'
+    hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂]
+
+-- @[reassoc] does not work??
+lemma spectralSequence_iso_hom (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
+    ((X.spectralSequence data).iso r r' pq').hom =
+    (((X.spectralSequence data).page r).homologyIsoSc' pq pq' pq'' hpq hpq').hom ≫
+    (X.spectralSequenceHomologyData data r r' hrr' hr pq pq' pq'' hpq hpq' i₀' i₀ i₁ i₂ i₃ i₃'
+      hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁').left.homologyIso.hom ≫
+    (X.spectralSequencePageXIso data r' (by lia) _ _ _ _ _
+      hi₀' hi₁ hi₂ hi₃' _ _ _ hn₁').inv := by
+  simp [X.spectralSequence_iso data r r' hrr' hr pq pq' pq'' hpq hpq' i₀' i₀ i₁ i₂ i₃ i₃'
+    hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂]
+
+
 end
 
 end
