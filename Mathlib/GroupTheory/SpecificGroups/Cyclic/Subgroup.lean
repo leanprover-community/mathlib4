@@ -335,6 +335,13 @@ lemma IsCyclic.ext [Finite G] [IsCyclic G] {d : ℕ} {a b : ZMod d}
 
 end
 
+@[to_additive]
+theorem bijOn_pow_Iio_card_of_zpowers_eq_top [Finite α] (ha : zpowers a = ⊤) :
+    Set.BijOn (a ^ ·) (.Iio (Nat.card α)) .univ := by
+  apply bijOn_pow_Iio_card_of_powers_eq_top
+  ext x
+  simpa [mem_powers_iff_mem_zpowers] using ha.ge (Subgroup.mem_top x)
+
 end Cyclic
 
 end
