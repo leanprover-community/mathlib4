@@ -10,10 +10,6 @@ public import Mathlib.Order.CompleteLattice.Basic
 
 import Mathlib.Order.GaloisConnection.Basic
 
-
-import Mathlib.Tactic.Widget.LibraryRewrite
-
-
 /-!
 # Equivalence relations
 
