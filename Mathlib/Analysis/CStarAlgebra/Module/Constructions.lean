@@ -19,12 +19,13 @@ For some of the types listed below, the instance is declared on the type synonym
 (with the notation `C⋆ᵐᵒᵈ E`), instead of on `E` itself; we explain the reasoning behind each
 decision below.
 
-1. `A` as a `CStarModule` over itself.
+1. `A` as a `CStarModule` over itself (a scoped instance, see below).
 2. `C⋆ᵐᵒᵈ(A, E × F)` as a `CStarModule` over `A`, when `E` and `F` are themselves `CStarModule`s
   over `A`.
 3. `C⋆ᵐᵒᵈ (A, Π i : ι, E i)` as a `CStarModule` over `A`, when each `E i` is a `CStarModule` over
   `A` and `ι` is a `Fintype`.
-4. `E` as a `CStarModule` over `ℂ`, when `E` is an `InnerProductSpace` over `ℂ`.
+4. `E` as a `CStarModule` over `ℂ`, when `E` is an `InnerProductSpace` over `ℂ` (a scoped
+  instance, see below).
 
 For `E × F` and `Π i : ι, E i`, we are required to declare the instance on a type synonym rather
 than on the product or pi-type itself because the existing norm on these types does not agree with
@@ -40,6 +41,12 @@ C⋆-module in context, say `F`, in which case the arguments must be provided ex
 instance the application of `CStarModule.norm_eq_sqrt_norm_inner_self` in the proof of
 `WithCStarModule.max_le_prod_norm` below). However, we believe that this, hopefully rare,
 inconvenience is outweighed by avoiding translating between type synonyms where possible.
+
+Both instances are scoped in the `WithCStarModule` namespace. As a global instance, the one on an
+inner product space `E` would apply to every complex inner product space, so `inner ℂ x y` would be
+elaborated through `CStarModule.toInner` and the `simp` lemmas about `CStarModule` would rewrite
+ordinary complex inner products. The one on `A` is scoped too, so that `Inner ℂ ℂ` is not found
+through `CStarModule.toInner` under `open scoped ComplexOrder` either.
 
 For more details on the importance of the `WithCStarModule` type synonym, see the module
 documentation for `Analysis.CStarAlgebra.Module.Synonym`.
@@ -58,7 +65,6 @@ the above cases, it is necessary to temporarily instantiate `C⋆ᵐᵒᵈ(A, E)
 `CStarModule.normedAddCommGroup`, show the resulting type is bilipschitz equivalent to `E` via
 `WithCStarModule.equiv` (in the first and last case, this map is actually trivially an isometry),
 and then replace the uniformity and bornology with the correct ones.
-
 -/
 
 @[expose] public section
@@ -75,13 +81,15 @@ section Self
 
 variable [StarOrderedRing A]
 
-/-- Reinterpret a C⋆-algebra `A` as a `CStarModule` over itself. -/
-instance : CStarModule A A where
+/-- Reinterpret a C⋆-algebra `A` as a `CStarModule` over itself, with `⟪x, y⟫_A = y * star x`.
+
+This is a scoped instance: use `open scoped WithCStarModule`. -/
+scoped instance : CStarModule A A where
   inner x y := y * star x
   inner_add_right := add_mul ..
   inner_self_nonneg := mul_star_self_nonneg _
   inner_self := mul_star_self_eq_zero
-  inner_op_smul_right := mul_assoc ..
+  inner_smul_right := mul_assoc ..
   inner_smul_right_complex := smul_mul_assoc ..
   star_inner x y := by simp
   norm_eq_sqrt_norm_inner_self {x} := by
@@ -133,7 +141,7 @@ noncomputable instance : CStarModule A C⋆ᵐᵒᵈ(A, E × F) where
       exact le_add_of_nonneg_right CStarModule.inner_self_nonneg |>.trans_eq h
     · refine inner_self.mp <| le_antisymm ?_ (inner_self_nonneg (A := A))
       exact le_add_of_nonneg_left CStarModule.inner_self_nonneg |>.trans_eq h
-  inner_op_smul_right := by simp [mul_add]
+  inner_smul_right := by simp [mul_add]
   inner_smul_right_complex := by simp [smul_add]
   star_inner x y := by simp
   norm_eq_sqrt_norm_inner_self {x} := by with_reducible_and_instances rfl
@@ -243,7 +251,7 @@ noncomputable instance : CStarModule A C⋆ᵐᵒᵈ(A, Π i, E i) where
     ext i
     refine inner_self.mp <| le_antisymm (le_of_le_of_eq ?_ h) inner_self_nonneg
     exact single_le_sum (fun i _ ↦ CStarModule.inner_self_nonneg (A := A) (x := x i)) (mem_univ _)
-  inner_op_smul_right := by simp [mul_sum]
+  inner_smul_right := by simp [mul_sum]
   inner_smul_right_complex := by simp [smul_sum]
   star_inner x y := by simp
   norm_eq_sqrt_norm_inner_self {x} := by with_reducible_and_instances rfl
@@ -344,32 +352,32 @@ variable {E : Type*}
 variable [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
 open scoped InnerProductSpace in
-/-- Reinterpret an inner product space `E` over `ℂ` as a `CStarModule` over `ℂ`.
+/-- Reinterpret an inner product space `E` over `ℂ` as a `CStarModule` over `ℂ`, with the inner
+product of `E` as its `ℂ`-valued inner product.
 
-Note: this instance requires `SMul ℂᵐᵒᵖ E` and `IsCentralScalar ℂ E` instances to exist on `E`,
-which is unlikely to occur in practice. However, in practice one could either add those instances
-to the type `E` in question, or else supply them to this instance manually, which is reason behind
-the naming of these two instance arguments. -/
-noncomputable instance instCStarModuleComplex : CStarModule ℂ E where
+This is a scoped instance (use `open scoped WithCStarModule`): as a global instance it would apply
+to every complex inner product space. -/
+noncomputable scoped instance instCStarModuleComplex : CStarModule ℂ E where
   inner x y := ⟪x, y⟫_ℂ
   inner_add_right := by simp [_root_.inner_add_right]
   inner_self_nonneg {x} := by
     rw [← inner_self_ofReal_re, RCLike.ofReal_nonneg]
     exact inner_self_nonneg
   inner_self := by simp
-  inner_op_smul_right := by simp [inner_smul_right]
-  inner_smul_right_complex := by simp [inner_smul_right, smul_eq_mul]
+  inner_smul_right := by simp [_root_.inner_smul_right]
+  inner_smul_right_complex := by simp [_root_.inner_smul_right, smul_eq_mul]
   star_inner _ _ := by simp
   norm_eq_sqrt_norm_inner_self {x} := by
     simpa only [← inner_self_re_eq_norm] using norm_eq_sqrt_re_inner x
 
--- Ensures that the two ways to obtain `CStarModule ℂᵐᵒᵖ ℂ` are definitionally equal.
+-- Ensures that the two ways to obtain `CStarModule ℂ ℂ` are definitionally equal.
 example : instCStarModule (A := ℂ) = instCStarModuleComplex := by with_reducible_and_instances rfl
 
-/-- Ensures that the two `Inner ℂ ℂ` instances are definitionally equal. Note that this cannot be at
-reducible and instances transparency because the one from `InnerProductSpace` uses `StarRingEnd`
-whereas `WithCStarModule.instCStarModule.toInner` uses `star` since `A` may not be commutative. -/
-example : (toInner : Inner ℂ ℂ) = WithCStarModule.instCStarModule.toInner := rfl
+/-- Ensures that the two `Inner ℂ ℂ` instances, the one from `InnerProductSpace` and
+`WithCStarModule.instCStarModule.toInner`, are definitionally equal at reducible and instances
+transparency. -/
+example : (InnerProductSpace.toInner : Inner ℂ ℂ) = WithCStarModule.instCStarModule.toInner := by
+  with_reducible_and_instances rfl
 
 end InnerProductSpace
 

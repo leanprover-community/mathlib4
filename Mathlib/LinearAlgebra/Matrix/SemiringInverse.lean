@@ -10,6 +10,7 @@ public import Mathlib.GroupTheory.Perm.Sign
 
 import Mathlib.Algebra.Module.End
 import Mathlib.GroupTheory.Perm.Option
+import Mathlib.GroupTheory.Perm.Support.Finset.Card
 import Mathlib.LinearAlgebra.Matrix.RowCol
 import Mathlib.Tactic.Abel
 
@@ -17,7 +18,6 @@ import Mathlib.Tactic.Abel
 # Nonsingular inverses over semirings
 
 This file proves `A * B = 1 ↔ B * A = 1` for square matrices over a commutative semiring.
-
 -/
 
 @[expose] public section
@@ -319,7 +319,9 @@ lemma detp_option_expand_row_none (A : Matrix (Option n) (Option n) R) :
 
 variable {A B}
 
-theorem isAddUnit_mul {d : n → R} (hAB : A * B = diagonal d) (i j k : n) (hij : i ≠ j) :
+omit [Fintype m] [DecidableEq n] in
+theorem isAddUnit_mul {A : Matrix m n R} {B : Matrix n m R} {d : m → R}
+    (hAB : A * B = diagonal d) (i j : m) (k : n) (hij : i ≠ j) :
     IsAddUnit (A i k * B k j) := by
   revert k
   rw [← IsAddUnit.sum_univ_iff, ← Matrix.mul_apply, hAB, diagonal_apply_ne _ hij]
@@ -357,8 +359,8 @@ theorem isAddUnit_detp_smul_mul_adjp {d : n → R} (hAB : A * B = diagonal d) :
   rw [← hσ.1, ← hτ, ← sign_inv] at h
   replace h := ne_of_apply_ne sign h
   rw [ne_eq, eq_comm, eq_inv_iff_mul_eq_one] at h
-  obtain ⟨l, hl1, hl2⟩ := exists_mem_ne (one_lt_card_support_of_ne_one h) (τ⁻¹ j)
-  rw [mem_support, ne_comm] at hl1
+  obtain ⟨l, hl1, hl2⟩ := exists_mem_ne (one_lt_card_supportFinset_of_ne_one h) (τ⁻¹ j)
+  rw [mem_supportFinset_iff, ne_comm] at hl1
   rw [ne_eq, ← mem_singleton, ← mem_compl] at hl2
   rw [← prod_mul_prod_compl {τ⁻¹ j}, mul_mul_mul_comm, mul_comm, ← smul_eq_mul]
   apply IsAddUnit.smul_right

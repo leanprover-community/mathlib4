@@ -5,11 +5,12 @@ Authors: Nicolò Cavalleri, Andrew Yang
 -/
 module
 
-public import Mathlib.Algebra.Group.Action.FunLike
 public import Mathlib.Algebra.GroupWithZero.Action.FunLike
 public import Mathlib.Algebra.Module.FunLike
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Algebra.Polynomial.Derivative
+
+import Mathlib.Algebra.Group.Action.FunLike
 
 /-!
 # Derivations
@@ -33,7 +34,6 @@ and `Mathlib/RingTheory/Derivation/ToSquareZero.lean` for
 ## Future project
 
 - Generalize derivations into bimodules.
-
 -/
 
 @[expose] public section
@@ -62,7 +62,6 @@ variable {R : Type*} {A : Type*} {B : Type*} {M : Type*}
 variable [CommSemiring R] [CommSemiring A] [CommSemiring B] [AddCommMonoid M]
 variable [Algebra R A] [Algebra R B]
 variable [Module A M] [Module B M] [Module R M]
-
 
 variable (D : Derivation R A M) {D1 D2 : Derivation R A M} (r : R) (a b : A)
 
@@ -220,7 +219,7 @@ variable [Monoid T] [DistribMulAction T M] [SMulCommClass R T M] [SMulCommClass 
 
 instance : SMul S (Derivation R A M) :=
   ⟨fun r D =>
-    { toLinearMap := r • D.1
+    { toLinearMap := r • D.toLinearMap
       map_one_eq_zero' := by rw [LinearMap.smul_apply, coeFn_coe, D.map_one_eq_zero, smul_zero]
       leibniz' := fun a b => by simp only [LinearMap.smul_apply, coeFn_coe, leibniz, smul_add,
         smul_comm r (_ : A) (_ : M)] }⟩
