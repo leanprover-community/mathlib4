@@ -171,7 +171,7 @@ theorem ae_dirac_iff₀ {a : α} {p : α → Prop}
     (∀ᵐ x ∂dirac a, p x) ↔ p a :=
   mem_ae_dirac_iff hp
 
-theorem ae_dirac_eq₀ (ha : MeasurableSet {a}) : ae (dirac a) = pure a := by
+theorem ae_dirac_eq' (ha : MeasurableSet {a}) : ae (dirac a) = pure a := by
   rw [Filter.NeBot.eq_pure_iff (by simp)]
   simp [mem_ae_dirac_iff ha]
 
