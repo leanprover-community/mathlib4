@@ -573,7 +573,7 @@ private def tTransform_candidates {n} {a b : Fin n → K} (ha : Antitone a) (hb 
       (Finset.mem_filter.mpr ⟨mem_univ _, not_le.mp hgt⟩)) (not_le.mpr hil)
   -- Nonemptiness of the `k`-set: otherwise `a = b` below `l`, contradicting the `l`-prefix sum.
   have hne_k : ({i | i < l ∧ a i < b i} : Finset (Fin n)).Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     intro hempty
     have hbelow : ∀ i, i < l → a i = b i := by
       intro i hil
@@ -595,7 +595,7 @@ private def tTransform_candidates {n} {a b : Fin n → K} (ha : Antitone a) (hb 
           ext x; rw [Finset.mem_Iio, Finset.mem_Iic, Order.lt_succ_iff_of_not_isMax hmax]
         have hpref_succ := hpref (Order.succ l)
         rwa [hset] at hpref_succ
-    rw [show Finset.Iic l = insert l (Finset.Iio l) from (Finset.Iio_insert l).symm,
+    rw [show Finset.Iic l = insert l (Finset.Iio l) from (Finset.insert_Iio l).symm,
         Finset.sum_insert (by simp), Finset.sum_insert (by simp), hsum_below] at hIic
     exact absurd hl_mem (not_lt.mpr (by linarith))
   -- `k` : the largest index below `l` with `a < b` (DATA, via `set`).
