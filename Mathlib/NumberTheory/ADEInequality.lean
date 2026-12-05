@@ -36,9 +36,8 @@ public lemma Rat.one_lt_one_div_add_one_div_add_one_div_iff
     have h₂ := aux 2 4 4
     have h₃ := aux 2 3 6
     grind
-  · have : (0 : ℚ) < 1 / r := by simp; lia
-    have : (0 : ℚ) ≤ 1 / q := by simp
-    rintro (rfl | ⟨rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩) <;> grind
+  · rintro (rfl | ⟨rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩)
+    all_goals grind [one_div, inv_nonneg, inv_pos, Nat.cast_pos]
 
 /-! ### Deprecated material -/
 
