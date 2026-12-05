@@ -195,6 +195,13 @@ theorem orthogonal_range (T : E →L[𝕜] F) : T.rangeᗮ = T†.ker := by
   rw [← T†.ker.orthogonal_orthogonal, T†.orthogonal_ker]
   simp
 
+omit [CompleteSpace F] in
+/-- Any continuous linear map `T` factors through the orthogonal projection onto `(ker T)ᗮ`. -/
+theorem apply_starProjection_orthogonal_ker (T : E →L[𝕜] F) (x : E) :
+    T (T.kerᗮ.starProjection x) = T x := by
+  simpa [Submodule.starProjection_orthogonal'] using
+    LinearMap.mem_ker.mp (T.ker.starProjection_apply_mem x)
+
 /-- The fitted value `A x` minimizes the distance to `y` among points in `A.range`
 if and only if the adjoint of `A` sends the residual `y - A x` to zero. -/
 theorem norm_eq_iInf_range_iff_adjoint_apply_eq_zero (A : E →L[𝕜] F) (y : F) (x : E) :
