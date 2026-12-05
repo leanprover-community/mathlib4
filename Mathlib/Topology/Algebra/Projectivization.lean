@@ -6,7 +6,9 @@ Authors: Zayn Blore
 module
 
 public import Mathlib.LinearAlgebra.Projectivization.Basic
+public import Mathlib.Topology.Algebra.GroupWithZero
 public import Mathlib.Topology.Algebra.MulAction
+public import Mathlib.Topology.Separation.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -30,6 +32,10 @@ by units of `K` is continuous on `V`.
   `mk' K` is.
 * `Projectivization.continuous_mk`, `Projectivization.continuous_map`: `Projectivization.mk`
   and `Projectivization.map` are continuous.
+* `Projectivization.affineChart`, `Projectivization.isOpenEmbedding_affineChart`,
+  `Projectivization.affineChartHomeomorph`: the standard affine chart `v ↦ [v : 1]` into
+  `ℙ K (V × K)` is an open embedding onto `{x | x.rep.2 ≠ 0}` and induces a homeomorphism from
+  `V` onto its range.
 -/
 
 @[expose] public section
@@ -85,5 +91,98 @@ theorem isOpenMap_mk' : IsOpenMap (mk' K : {v : V // v ≠ 0} → ℙ K V) := fu
 
 theorem isOpenQuotientMap_mk' : IsOpenQuotientMap (mk' K : {v : V // v ≠ 0} → ℙ K V) :=
   ⟨Quotient.mk''_surjective, continuous_mk', isOpenMap_mk'⟩
+
+end Projectivization
+
+namespace Projectivization
+
+section AffineChart
+
+variable {K V : Type*} [DivisionRing K] [AddCommGroup V] [Module K V]
+
+/-- The affine chart sending `v : V` to `[v : 1]` in `ℙ K (V × K)`. -/
+def affineChart (v : V) : ℙ K (V × K) :=
+  mk K (v, 1) (fun h ↦ one_ne_zero (congrArg Prod.snd h))
+
+private lemma affineChart_eq_mk_iff (v : V) (p : V × K) (hp : p ≠ 0) :
+    affineChart v = mk K p hp ↔ p.snd ≠ 0 ∧ p.snd⁻¹ • p.fst = v := by
+  rw [affineChart, mk_eq_mk_iff']
+  constructor
+  · rintro ⟨a, ha⟩
+    have h₁ : a • p.fst = v := congrArg Prod.fst ha
+    have h₂ : a * p.snd = 1 := congrArg Prod.snd ha
+    have hp₂ : p.snd ≠ 0 := by
+      intro hz
+      rw [hz, mul_zero] at h₂
+      exact zero_ne_one h₂
+    refine ⟨hp₂, ?_⟩
+    rw [← eq_inv_of_mul_eq_one_left h₂]
+    exact h₁
+  · rintro ⟨hp₂, hv⟩
+    refine ⟨p.snd⁻¹, Prod.ext hv ?_⟩
+    exact inv_mul_cancel₀ hp₂
+
+/-- The affine chart `v ↦ [v : 1]` is injective. -/
+theorem affineChart_injective : Function.Injective (affineChart (K := K) (V := V)) := by
+  intro v w hvw
+  have h := (affineChart_eq_mk_iff v (w, 1) _).mp hvw
+  simpa using h.2.symm
+
+/-- The image of `affineChart` consists precisely of lines whose second coordinate is nonzero. -/
+theorem range_affineChart :
+    Set.range (affineChart (K := K) (V := V)) = {x | x.rep.snd ≠ 0} := by
+  ext x
+  rw [← mk_rep x]
+  change (∃ v, affineChart v = mk K x.rep x.rep_ne_zero) ↔
+    (mk K x.rep x.rep_ne_zero).rep.snd ≠ 0
+  have hrep : (mk K x.rep x.rep_ne_zero).rep.snd ≠ 0 ↔ x.rep.snd ≠ 0 := by
+    rw [mk_rep]
+  rw [hrep]
+  simp only [affineChart_eq_mk_iff]
+  exact ⟨fun ⟨_, hp₂, _⟩ ↦ hp₂, fun hp₂ ↦ ⟨_, hp₂, rfl⟩⟩
+
+section Topology
+
+variable [TopologicalSpace K] [TopologicalSpace V]
+
+/-- The affine chart `v ↦ [v : 1]` is continuous. -/
+@[fun_prop]
+theorem continuous_affineChart : Continuous (affineChart (K := K) (V := V)) :=
+  continuous_mk (continuous_id.prodMk continuous_const) _
+
+variable [T1Space K] [ContinuousInv₀ K] [ContinuousSMul K V]
+
+/-- The affine chart `v ↦ [v : 1]` is an open embedding into `ℙ K (V × K)`. -/
+theorem isOpenEmbedding_affineChart :
+    IsOpenEmbedding (affineChart (K := K) (V := V)) := by
+  refine IsOpenEmbedding.of_continuous_injective_isOpenMap
+    continuous_affineChart affineChart_injective fun U hU ↦ ?_
+  let q : {p : V × K // p ≠ 0} → ℙ K (V × K) := mk' K
+  rw [← isQuotientMap_mk'.isOpen_preimage]
+  let D : Set (V × K) := {p | p.snd ≠ 0}
+  let ratio : V × K → V := fun p ↦ p.snd⁻¹ • p.fst
+  have hD : IsOpen D := isOpen_ne.preimage continuous_snd
+  have hratio : ContinuousOn ratio D :=
+    (continuousOn_inv₀.comp continuous_snd.continuousOn fun _ hp ↦ hp).smul
+      continuous_fst.continuousOn
+  have hopen : IsOpen (D ∩ ratio ⁻¹' U) := hratio.isOpen_inter_preimage hD hU
+  have hpre : q ⁻¹' (affineChart '' U) = Subtype.val ⁻¹' (D ∩ ratio ⁻¹' U) := by
+    ext p
+    change (∃ v ∈ U, affineChart v = mk K p.val p.property) ↔
+      p.val.snd ≠ 0 ∧ p.val.snd⁻¹ • p.val.fst ∈ U
+    simp only [affineChart_eq_mk_iff]
+    exact ⟨fun ⟨v, hv, hp₂, h⟩ ↦ ⟨hp₂, h.symm ▸ hv⟩,
+      fun ⟨hp₂, hpU⟩ ↦ ⟨_, hpU, hp₂, rfl⟩⟩
+  rw [hpre]
+  exact hopen.preimage continuous_subtypeVal
+
+/-- The affine chart gives a homeomorphism from `V` onto its range in `ℙ K (V × K)`. -/
+noncomputable def affineChartHomeomorph :
+    V ≃ₜ Set.range (affineChart (K := K) (V := V)) :=
+  isOpenEmbedding_affineChart.isEmbedding.toHomeomorph
+
+end Topology
+
+end AffineChart
 
 end Projectivization
