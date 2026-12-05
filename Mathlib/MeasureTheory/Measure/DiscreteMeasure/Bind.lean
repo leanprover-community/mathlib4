@@ -118,14 +118,6 @@ lemma measurableSet_of_countable_of_singleton (hC : C.Countable)
   rw [← biUnion_of_singleton C]
   exact .biUnion hC hCm
 
-/-- A null-measurable singleton of positive mass is measurable. -/
-lemma measurableSet_singleton_of_nullMeasurableSet {a : α}
-    (h : NullMeasurableSet ({a} : Set α) μ) (ha : μ {a} ≠ 0) : MeasurableSet ({a} : Set α) := by
-  obtain ⟨t, hts, ht, hae⟩ := h.exists_measurable_subset_ae_eq
-  rcases subset_singleton_iff_eq.1 hts with rfl | rfl
-  · exact absurd ((measure_congr hae).symm.trans measure_empty) ha
-  · exact ht
-
 variable (hC : C.Countable) (hCm : ∀ c ∈ C, MeasurableSet ({c} : Set α)) (hμ : μ Cᶜ = 0)
 include hC hCm hμ
 
