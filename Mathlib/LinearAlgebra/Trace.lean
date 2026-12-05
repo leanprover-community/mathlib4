@@ -121,6 +121,9 @@ theorem trace_mul_mul_inv (g : M →ₗ[R] M) (f : (M →ₗ[R] M)ˣ) :
     trace R M (f * g * f⁻¹) = trace R M g := by
   simp [trace_mul_cycle R f g]
 
+@[deprecated (since := "2026-12-05")]
+alias trace_conj := trace_mul_mul_inv
+
 /-- The trace of an endomorphism is invariant under conjugation by an element of `GL(M)` -/
 @[simp]
 theorem trace_mul_mul_inv_assoc (g : M →ₗ[R] M) (f : (M →ₗ[R] M)ˣ) :
@@ -297,7 +300,8 @@ lemma trace_comp_cycle_assoc (f : M →ₗ[R] N) (g : N →ₗ[R] P) (h : P →�
 alias trace_comp_cycle' := trace_comp_cycle_assoc
 
 @[simp]
-theorem trace_conj (f : M →ₗ[R] M) (e : M ≃ₗ[R] N) : trace R N (e.conj f) = trace R M f := by
+theorem trace_linearEquivConj (f : M →ₗ[R] M) (e : M ≃ₗ[R] N) :
+    trace R N (e.conj f) = trace R M f := by
   classical
   by_cases hM : ∃ s : Finset M, Nonempty (Basis s R M)
   · let b := hM.choose_spec.some
@@ -313,13 +317,13 @@ theorem trace_conj (f : M →ₗ[R] M) (e : M ≃ₗ[R] N) : trace R N (e.conj f
       ((e.symm.toEquiv.image s).trans (Set.equivOfEq Finset.coe_image.symm))⟩⟩
 
 @[deprecated (since := "2026-12-04")]
-alias trace_conj' := trace_conj
+alias trace_conj' := trace_linearEquivConj
 
 @[simp] theorem trace_map {K V W : Type*} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup W]
     [Module K W] {F : Type*} [EquivLike F (End K V) (End K W)] [AlgEquivClass F K _ _]
     (f : F) (x : End K V) : (f x).trace K W = x.trace K V :=
   have ⟨_, h⟩ := (AlgEquiv.ofClass f).eq_linearEquivConjAlgEquiv
-  (by simpa using congr($h x)) ▸ trace_conj _ _
+  (by simpa using congr($h x)) ▸ trace_linearEquivConj _ _
 
 @[simp] theorem _root_.Matrix.trace_map {K m n : Type*} [Field K] [Fintype m] [Fintype n]
     {F : Type*} [EquivLike F (Matrix m m K) (Matrix n n K)]
@@ -338,7 +342,7 @@ alias trace_conj' := trace_conj
 theorem IsProj.trace {p : Submodule R M} {f : M →ₗ[R] M} (h : IsProj p f) [Module.Free R p]
     [Module.Finite R p] [Module.Free R (ker f)] [Module.Finite R (ker f)] :
     trace R M f = (finrank R p : R) := by
-  rw [h.eq_conj_prodMap, trace_conj, trace_prodMap', trace_id, map_zero, add_zero]
+  rw [h.eq_conj_prodMap, trace_linearEquivConj, trace_prodMap', trace_id, map_zero, add_zero]
 
 open LinearMap in
 /-- An idempotent endomorphism of a module over a characteristic-zero commutative ring
