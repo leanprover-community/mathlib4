@@ -5,19 +5,20 @@ Authors: Marcin Bugaj
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-public import Mathlib.Algebra.Order.BigOperators.Group.Finset
-public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Data.Fin.Tuple.Sort
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Order.Interval.Finset.Fin
-public import Mathlib.Order.OrderDual
-public import Mathlib.Order.SuccPred.Archimedean
-public import Mathlib.Order.SuccPred.Fin
-public import Mathlib.Order.SuccPred.LinearLocallyFinite
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Ring
-public import Mathlib.Tactic.Tauto
+
+import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Order.SuccPred.Archimedean
+import Mathlib.Order.SuccPred.Fin
+import Mathlib.Tactic.Linarith.Frontend
+import Mathlib.Tactic.Ring.RingNF
 
 /-!
 # Majorization
@@ -911,3 +912,4 @@ lemma majorizes_exists_tStepList {ι} [Fintype ι] (e : ι ≃ Fin (Fintype.card
   ⟨(majorizesTStepList e a b h).1, (majorizesTStepList e a b h).2⟩
 
 end Majorization
+
