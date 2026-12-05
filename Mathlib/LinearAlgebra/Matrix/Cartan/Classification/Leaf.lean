@@ -10,15 +10,12 @@ public import Mathlib.LinearAlgebra.Matrix.Cartan.Bonds
 /-!
 # Attaching a leaf to a Cartan matrix
 
-This file contains the definitions and lemmas used in
-`Mathlib.LinearAlgebra.Matrix.Cartan.Classification`, where a finite Cartan matrix is classified
-by removing an index joined to exactly one other index and attaching it again to one of
-`Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂`.
+Definitions and lemmas for `Mathlib.LinearAlgebra.Matrix.Cartan.Classification`.
 
 ## Main definitions
 
 * `Matrix.HasDynkinType`: `M` is a relabelling of one of `Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂`.
-* `Matrix.addLeaf`: attach a new index to a matrix indexed by `Fin n`.
+* `Matrix.addLeaf`: add an index to a matrix indexed by `Fin n`, joined to a single index.
 * `CartanMatrix.bondPairs`: the possible values of `(M i j, M j i)` when `M i j ≠ 0`.
 
 ## Main results
@@ -216,8 +213,7 @@ lemma path_bonds_lt_four {k : ℕ} (f : Fin (k + 1) → ι) (hf : Injective f)
         obtain ⟨p, hp, h⟩ := List.mem_map.mp (List.mem_toFinset.mp hi)
         exact hoff p hp ⟨i, h.symm⟩
 
-/-- A principal submatrix of a finite Cartan matrix has trivial kernel, since its determinant is
-positive. -/
+/-- A principal submatrix of a finite Cartan matrix has trivial kernel. -/
 lemma mulVec_ne_zero {k : ℕ} {f : Fin k → ι} (hf : Injective f) {x : Fin k → ℤ}
     (hx : x ≠ 0) : M.submatrix f f *ᵥ x ≠ 0 :=
   fun h ↦ hx (eq_zero_of_mulVec_eq_zero (hM.submatrix hf).det_pos.ne' h)
@@ -230,8 +226,8 @@ namespace CartanMatrix
 
 /-! ### Bonds -/
 
-/-- The possible values of `(M i j, M j i)` when `M` is a finite Cartan matrix and `M i j ≠ 0`, see
-`Matrix.IsFiniteCartan.mem_bondPairs`. -/
+/-- The possible values of `(M i j, M j i)` when `M` is a finite Cartan matrix and `M i j ≠ 0`.
+See `Matrix.IsFiniteCartan.mem_bondPairs`. -/
 def bondPairs : Set (ℤ × ℤ) := {(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)}
 
 variable {a b : ℤ}
