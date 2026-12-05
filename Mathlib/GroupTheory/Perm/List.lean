@@ -81,22 +81,24 @@ theorem mem_or_mem_of_zipWith_swap_prod_ne : ∀ {l l' : List α} {x : α},
     else
      (mem_or_mem_of_zipWith_swap_prod_ne h).imp (.tail _) (.tail _)
 
+theorem zipWith_swap_prod_support (l l' : List α) :
+    (zipWith Equiv.swap l l').prod.support ≤ l.toFinset ⊔ l'.toFinset := fun _ h ↦ by
+  simpa using mem_or_mem_of_zipWith_swap_prod_ne (apply_ne_of_mem_support h)
+
+@[deprecated zipWith_swap_prod_support +typeChanged (since := "2026-12-05")]
 theorem zipWith_swap_prod_support' (l l' : List α) :
-    { x | (zipWith Equiv.swap l l').prod x ≠ x } ≤ l.toFinset ⊔ l'.toFinset := fun _ h ↦ by
-  simpa using mem_or_mem_of_zipWith_swap_prod_ne h
+    { x | (zipWith Equiv.swap l l').prod x ≠ x } ≤ l.toFinset ⊔ l'.toFinset := fun _ h ↦
+  zipWith_swap_prod_support l l' (mem_support_of_apply_ne h)
 
 theorem zipWith_swap_prod_supportFinset [Fintype α] (l l' : List α) :
     (zipWith Equiv.swap l l').prod.supportFinset ≤ l.toFinset ⊔ l'.toFinset := by
   intro x hx
-  have hx' : x ∈ { x | (zipWith Equiv.swap l l').prod x ≠ x } := by simpa using hx
-  simpa using zipWith_swap_prod_support' _ _ hx'
+  have hx' : x ∈ (zipWith Equiv.swap l l').prod.support := by simpa using hx
+  simpa using zipWith_swap_prod_support _ _ hx'
 
-@[deprecated (since := "2026-11-16")] alias zipWith_swap_prod_support :=
-    zipWith_swap_prod_supportFinset
-
-theorem support_formPerm_subset : (formPerm l).support ⊆ {x | x ∈ l} :=
-  support_subset_of_forall_apply_ne_mem fun _ h ↦ by
-    simpa [or_iff_left_of_imp mem_of_mem_tail] using mem_or_mem_of_zipWith_swap_prod_ne h
+theorem support_formPerm_subset : (formPerm l).support ⊆ {x | x ∈ l} := by
+  refine (zipWith_swap_prod_support l l.tail).trans ?_
+  simpa using! tail_subset l
 
 @[deprecated support_formPerm_subset +typeChanged (since := "2026-11-30")]
 theorem support_formPerm_le' : { x | formPerm l x ≠ x } ≤ l.toFinset := fun _ h ↦ by
@@ -104,7 +106,8 @@ theorem support_formPerm_le' : { x | formPerm l x ≠ x } ≤ l.toFinset := fun 
 
 theorem supportFinset_formPerm_subset [Fintype α] : supportFinset (formPerm l) ⊆ l.toFinset := by
   intro x hx
-  simpa using support_formPerm_subset l (by simpa using hx)
+  have hx' : x ∈ (formPerm l).support := by simpa using hx
+  simpa using support_formPerm_subset _ hx'
 
 @[deprecated (since := "2026-11-16")] alias support_formPerm_le := supportFinset_formPerm_subset
 
@@ -204,14 +207,13 @@ theorem formPerm_apply_getElem (xs : List α) (w : Nodup xs) (i : ℕ) (h : i < 
       congr
       rw [Nat.mod_eq_of_lt]; simpa [Nat.succ_eq_add_one]
 
-theorem support_formPerm_of_nodup' (l : List α) (h : Nodup l) (h' : ∀ x : α, l ≠ [x]) :
-    { x | formPerm l x ≠ x } = l.toFinset := by
-  apply _root_.le_antisymm
-  · exact fun _ h ↦ by simpa using support_formPerm_subset l (mem_support_of_apply_ne h)
+theorem support_formPerm_of_nodup (l : List α) (h : Nodup l) (h' : ∀ x : α, l ≠ [x]) :
+    (formPerm l).support = {x | x ∈ l} := by
+  apply le_antisymm
+  · exact support_formPerm_subset l
   · intro x hx
-    simp only [Finset.mem_coe, mem_toFinset] at hx
     obtain ⟨n, hn, rfl⟩ := getElem_of_mem hx
-    rw [Set.mem_ofPred_eq, formPerm_apply_getElem _ h]
+    rw [mem_support_iff, formPerm_apply_getElem _ h]
     intro H
     rw [nodup_iff_injective_get, Function.Injective] at h
     specialize h H
@@ -221,14 +223,16 @@ theorem support_formPerm_of_nodup' (l : List α) (h : Nodup l) (h' : ∀ x : α,
       rw [← length_eq_one_iff, ← hn', (Fin.mk.inj_iff.mp h).symm]
     · simp [Nat.mod_eq_of_lt hn'] at h
 
+@[deprecated support_formPerm_of_nodup +typeChanged (since := "2026-12-05")]
+theorem support_formPerm_of_nodup' (l : List α) (h : Nodup l) (h' : ∀ x : α, l ≠ [x]) :
+    { x | formPerm l x ≠ x } = l.toFinset := by
+  rw [coe_toFinset, ← support_formPerm_of_nodup l h h', support_def]
+
 theorem supportFinset_formPerm_of_nodup [Fintype α] (l : List α) (h : Nodup l)
     (h' : ∀ x : α, l ≠ [x]) :
     supportFinset (formPerm l) = l.toFinset := by
-  rw [← Finset.coe_inj, coe_supportFinset_eq_support, ← support_formPerm_of_nodup' _ h h']
-  ext; simp
-
-@[deprecated (since := "2026-11-16")] alias support_formPerm_of_nodup :=
-    supportFinset_formPerm_of_nodup
+  rw [← Finset.coe_inj, coe_supportFinset_eq_support, support_formPerm_of_nodup _ h h',
+    coe_toFinset]
 
 theorem formPerm_rotate_one (l : List α) (h : Nodup l) : formPerm (l.rotate 1) = formPerm l := by
   have h' : Nodup (l.rotate 1) := by simpa using h
@@ -298,9 +302,8 @@ theorem formPerm_ext_iff {x y x' y' : α} {l l' : List α} (hd : Nodup (x :: y :
   have hl : (x :: y :: l).length = (x' :: y' :: l').length := by
     rw [← dedup_eq_self.mpr hd, ← dedup_eq_self.mpr hd', ← card_toFinset, ← card_toFinset]
     congrm Finset.card ?_
-    rw [← Finset.coe_inj, ← support_formPerm_of_nodup' _ hd (by simp), ←
-      support_formPerm_of_nodup' _ hd' (by simp)]
-    simp only [h]
+    rw [← Finset.coe_inj, coe_toFinset, coe_toFinset, ← support_formPerm_of_nodup _ hd (by simp),
+      ← support_formPerm_of_nodup _ hd' (by simp), Equiv.ext h]
   use n
   apply List.ext_getElem
   · rw [length_rotate, hl]
