@@ -20,7 +20,7 @@ is symplectic if and only if its determinant is one.
 ## Main results
 
 * `SymplecticGroup.mem_iff_det_eq_one`: a matrix indexed by `ι ⊕ ι`,
-  where `ι` has a maximum of one element, is symplectic if and only if its determinant is one.
+  where `ι` is a subsingleton type, is symplectic if and only if its determinant is one.
 * `SymplecticGroup.subsingletonEquivSpecialLinear`: for a subsingleton `m`, the symplectic
   group is equivalent to the special linear group on `m ⊕ m`.
 * `SymplecticGroup.finOneEquivSL2`: a group equivalence with $\operatorname{SL}_2(R)$,
