@@ -730,7 +730,7 @@ def ofClass [FunLike F E ℝ] [GroupNormClass F E ℝ] (f : F) : GroupNorm E whe
   __ := GroupSeminorm.ofClass f
   eq_one_of_map_eq_zero' _ := eq_one_of_map_eq_zero f
 
-@[simp]
+@[to_additive (attr := simp)]
 theorem coe_ofClass [FunLike F E ℝ] [GroupNormClass F E ℝ] (f : F) : ⇑(ofClass f) = f :=
   rfl
 
