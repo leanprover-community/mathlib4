@@ -746,12 +746,6 @@ alias HasColimit.isoOfNatIso_ι_inv := HasColimit.ι_isoOfNatIso_inv
 @[deprecated (since := "2026-08-17")]
 alias HasColimit.isoOfNatIso_ι_inv_assoc := HasColimit.ι_isoOfNatIso_inv_assoc
 
-@[deprecated (since := "2026-05-25")]
-alias HasColimit.isoOfEquivalence_hom_π := HasColimit.ι_isoOfEquivalence_hom
-
-@[deprecated (since := "2026-05-25")]
-alias HasColimit.isoOfEquivalence_inv_π := HasColimit.ι_isoOfEquivalence_inv
-
 section ColimFunctor
 
 variable [HasColimitsOfShape J C]
