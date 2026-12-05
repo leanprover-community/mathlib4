@@ -232,12 +232,12 @@ lemma le_iff_lt_or_eq : a ≤ b ↔ a < b ∨ a = b := open scoped Classical in 
 /-- This typeclass allows automatic deduction of order properties
 for types equipped with the discrete order. -/
 class IsDiscreteOrder (α : Type*) [p : PartialOrder α] where
-  eq_of_le {a b : α} : a ≤ b → a = b
+  eq_of_le ⦃a b : α⦄ : a ≤ b → a = b
 
 namespace IsDiscreteOrder
 
 theorem eq_of_ge {α : Type*} [PartialOrder α] [IsDiscreteOrder α]
-    {a b : α} (hab : b ≤ a) : a = b :=
+    ⦃a b : α⦄ (hab : b ≤ a) : a = b :=
   (eq_of_le hab).symm
 
 attribute [to_dual existing eq_of_ge] eq_of_le
@@ -245,7 +245,7 @@ attribute [to_dual existing eq_of_ge] eq_of_le
 @[to_dual ge_iff_eq]
 theorem le_iff_eq {α : Type*} [PartialOrder α] [IsDiscreteOrder α]
     {a b : α} : a ≤ b ↔ a = b :=
-  ⟨ eq_of_le , le_of_eq ⟩
+  ⟨ (by intro hle; exact eq_of_le hle) , le_of_eq ⟩
 
 end IsDiscreteOrder
 
