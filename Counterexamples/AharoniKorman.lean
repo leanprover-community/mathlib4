@@ -213,7 +213,7 @@ partial order.
 @[expose]
 def embed (n : ℕ) : ℕ × ℕ ↪o Hollom where
   toFun x := h(x.1, x.2, n)
-  inj' := by rintro ⟨x1, x2⟩ ⟨y1, y2⟩ hxy; simpa using hxy
+  inj' := by rintro ⟨x₁, x₂⟩ ⟨y₁, y₂⟩ hxy; simpa using hxy
   map_rel_iff' := by simp
 
 lemma embed_apply (n : ℕ) (x y : ℕ) : embed n (x, y) = h(x, y, n) := rfl
