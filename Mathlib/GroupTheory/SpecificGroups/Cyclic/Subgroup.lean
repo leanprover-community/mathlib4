@@ -311,8 +311,6 @@ theorem IsCyclic.unique_zpow_zmod (ha : ∀ x : α, x ∈ zpowers a) (x : α) :
       Nat.card_eq_fintype_card, ← ZMod.intCast_eq_intCast_iff] at hy
     simp [hy]
 
-section
-
 variable [DecidableEq α]
 
 @[to_additive]
@@ -325,16 +323,6 @@ theorem IsCyclic.image_range_card (ha : ∀ x : α, x ∈ zpowers a) :
     Finset.image (fun i => a ^ i) (range (Nat.card α)) = univ := by
   rw [← orderOf_eq_card_of_forall_mem_zpowers ha, IsCyclic.image_range_orderOf ha]
 
-end
-
-@[to_additive]
-theorem prod_range_orderOf_of_forall_mem_zpowers {M : Type*} [CommMonoid M]
-    (ha : ∀ x : α, x ∈ zpowers a) (f : α → M) :
-    ∏ i ∈ range (orderOf a), f (a ^ i) = ∏ x, f x := by
-  classical
-  rw [← IsCyclic.image_range_orderOf ha, Finset.prod_image]
-  simpa using pow_injOn_Iio_orderOf
-
 @[to_additive]
 lemma IsCyclic.ext [Finite G] [IsCyclic G] {d : ℕ} {a b : ZMod d}
     (hGcard : Nat.card G = d) (h : ∀ t : G, t ^ a.val = t ^ b.val) : a = b := by
@@ -346,6 +334,13 @@ lemma IsCyclic.ext [Finite G] [IsCyclic G] {d : ℕ} {a b : ZMod d}
   simpa [ZMod.natCast_val, ZMod.cast_id'] using h
 
 end
+
+@[to_additive]
+theorem pow_bijOn_Iio_orderOf_of_forall_mem_zpowers [Finite α] (ha : ∀ x : α, x ∈ zpowers a) :
+    Set.BijOn (a ^ ·) (Set.Iio (orderOf a)) Set.univ := by
+  refine ⟨Set.mapsTo_univ _ _, pow_injOn_Iio_orderOf, fun x _ ↦ ?_⟩
+  obtain ⟨n, rfl⟩ := mem_powers_iff_mem_zpowers.mpr (ha x)
+  exact ⟨n % orderOf a, Nat.mod_lt _ (isOfFinOrder_of_finite a).orderOf_pos, pow_mod_orderOf _ _⟩
 
 end Cyclic
 
