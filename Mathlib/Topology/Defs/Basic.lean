@@ -45,7 +45,9 @@ other than `Mathlib/Data/Set/Lattice.lean`.
 
 * `IsOpenMap f`: a map is an *open map*, if the image of any open set is an open set.
 * `IsClosedMap f`: a map is a *closed map*, if the image of any closed set is a closed set.
-*  Notation
+
+
+## Notation
 
 We introduce notation `IsOpen[t]`, `IsClosed[t]`, `closure[t]`, `Continuous[t₁, t₂]`
 that allow passing custom topologies to these predicates and functions without using `@`.
