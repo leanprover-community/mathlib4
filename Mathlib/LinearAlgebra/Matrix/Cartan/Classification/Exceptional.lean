@@ -21,13 +21,13 @@ two-node path carries four or more bonds, or the result contains the affine diag
 
 public section
 
-open CartanMatrix
+open Function CartanMatrix
 
 namespace Matrix
 
 /-- Attaching a leaf to `F₄`, with any bond, never gives a finite Cartan matrix. -/
 theorem not_isFiniteCartan_addLeaf_F₄ (u : Fin 4) {a b : ℤ}
-    (hab : (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ))) :
+    (hab : (a, b) ∈ bondPairs) :
     ¬ (addLeaf F₄ u a b).IsFiniteCartan := by
   intro h
   fin_cases u
@@ -60,7 +60,7 @@ theorem not_isFiniteCartan_addLeaf_F₄ (u : Fin 4) {a b : ℤ}
 
 /-- Attaching a leaf to `G₂`, with any bond, never gives a finite Cartan matrix. -/
 theorem not_isFiniteCartan_addLeaf_G₂ (u : Fin 2) {a b : ℤ}
-    (hab : (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ))) :
+    (hab : (a, b) ∈ bondPairs) :
     ¬ (addLeaf G₂ u a b).IsFiniteCartan := by
   intro h
   -- triple bond between 0 and 1, plus the bond from u to last: four bonds at u

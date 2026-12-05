@@ -25,7 +25,7 @@ remaining computations are done by `decide`.
 
 public section
 
-open CartanMatrix
+open Function CartanMatrix
 
 namespace Matrix
 
@@ -40,7 +40,7 @@ private lemma isFiniteCartan_addLeaf_A_window {u : Fin n} {a b : ℤ} {m : ℕ} 
     (addLeaf (A m) k a b).IsFiniteCartan := by
   let g : Fin (m + 1) → Fin (n + 1) :=
     Fin.lastCases (Fin.last n) fun i ↦ (⟨s + i, by lia⟩ : Fin n).castSucc
-  have hg : Function.Injective g := by
+  have hg : Injective g := by
     intro i j hij
     induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
       simp_all [g, Fin.ext_iff] <;> lia
@@ -84,11 +84,10 @@ private lemma not_isFiniteCartan_addLeaf_A_end_triple {u : Fin n} {a b : ℤ} (h
 
 /-- A leaf at an end of the path: `Aₙ₊₁`, `Bₙ₊₁`, `Cₙ₊₁` or `G₂`. -/
 private lemma hasDynkinType_addLeaf_A_end {u : Fin n} {a b : ℤ} (hu : u.val + 1 = n)
-    (hab : (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ)))
-    (h : (addLeaf (A n) u a b).IsFiniteCartan) :
+    (hab : (a, b) ∈ bondPairs) (h : (addLeaf (A n) u a b).IsFiniteCartan) :
     (addLeaf (A n) u a b).HasDynkinType := by
-  simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Prod.mk.injEq] at hab
-  rcases hab with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+  rcases mem_bondPairs_iff.mp hab with
+    ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
   -- single bond: `Aₙ₊₁`
   · exact addLeaf_A_end_eq_A u hu ▸ hasDynkinType_A _
   -- double bond pointing to the leaf: `Cₙ₊₁`
@@ -100,13 +99,13 @@ private lemma hasDynkinType_addLeaf_A_end {u : Fin n} {a b : ℤ} (hu : u.val + 
     · subst hn
       obtain rfl : u = 0 := Subsingleton.elim _ _
       exact .of_eq_submatrix (Equiv.swap 0 1) (by decide) hasDynkinType_G₂
-    · exact absurd h (not_isFiniteCartan_addLeaf_A_end_triple hu hn (by norm_num))
+    · exact (not_isFiniteCartan_addLeaf_A_end_triple hu hn (by norm_num) h).elim
   -- triple bond on two nodes: `G₂`; on more nodes: four bonds at `u`
   · obtain hn | hn : n = 1 ∨ 2 ≤ n := by lia
     · subst hn
       obtain rfl : u = 0 := Subsingleton.elim _ _
       exact .of_eq_submatrix (.refl _) (by decide) hasDynkinType_G₂
-    · exact absurd h (not_isFiniteCartan_addLeaf_A_end_triple hu hn (by norm_num))
+    · exact (not_isFiniteCartan_addLeaf_A_end_triple hu hn (by norm_num) h).elim
 
 /-! ### The leaf at an interior node -/
 
@@ -162,14 +161,14 @@ private lemma hasDynkinType_addLeaf_A_E (u : Fin n) (hu : u.val + 3 = n) (h2 : 2
 private lemma not_isFiniteCartan_addLeaf_A_affine_E8 {u : Fin n} (hu0 : 5 ≤ u.val)
     (hu1 : u.val + 2 < n) : ¬ (addLeaf (A n) u (-1) (-1)).IsFiniteCartan := fun h ↦ by
   refine (isFiniteCartan_addLeaf_A_window (u.val - 5) (5 : Fin 8) (by lia) (by simp; lia)
-    h).mulVec_ne_zero Function.injective_id (x := ![1, 2, 3, 4, 5, 6, 4, 2, 3]) (by decide) ?_
+    h).mulVec_ne_zero injective_id (x := ![1, 2, 3, 4, 5, 6, 4, 2, 3]) (by decide) ?_
   decide
 
 /-- Arms `(1, q, p)` with `3 ≤ q, p` contain affine `E₇`, which has a null vector. -/
 private lemma not_isFiniteCartan_addLeaf_A_affine_E7 {u : Fin n} (hu0 : 3 ≤ u.val)
     (hu1 : u.val + 3 < n) : ¬ (addLeaf (A n) u (-1) (-1)).IsFiniteCartan := fun h ↦ by
   refine (isFiniteCartan_addLeaf_A_window (u.val - 3) (3 : Fin 7) (by lia) (by simp; lia)
-    h).mulVec_ne_zero Function.injective_id (x := ![1, 2, 3, 4, 3, 2, 1, 2]) (by decide) ?_
+    h).mulVec_ne_zero injective_id (x := ![1, 2, 3, 4, 3, 2, 1, 2]) (by decide) ?_
   decide
 
 /-! ### The induction step -/
@@ -178,7 +177,7 @@ private lemma not_isFiniteCartan_addLeaf_A_affine_E7 {u : Fin n} (hu0 : 3 ≤ u.
 matrix. -/
 theorem IsFiniteCartan.hasDynkinType_addLeaf_A {u : Fin n} {a b : ℤ}
     (h : (addLeaf (A n) u a b).IsFiniteCartan)
-    (hab : (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ))) :
+    (hab : (a, b) ∈ bondPairs) :
     (addLeaf (A n) u a b).HasDynkinType := by
   -- by symmetry, the arm `n - 1 - u` beyond `u` is at most the arm `u` before it
   wlog hu : n ≤ 2 * u.val + 1 generalizing u with H
@@ -192,15 +191,15 @@ theorem IsFiniteCartan.hasDynkinType_addLeaf_A {u : Fin n} {a b : ℤ}
   obtain ⟨rfl, rfl⟩ | hm := eq_neg_one_or_two_le_mul_of_mem hab
   swap
   -- `u` is interior with a multiple bond to the leaf: four bonds at `u`
-  · exact absurd h (not_isFiniteCartan_addLeaf_A_interior_multiple (by lia) hint hm)
+  · exact (not_isFiniteCartan_addLeaf_A_interior_multiple (by lia) hint hm h).elim
   -- arms `(1, 1, p)`: `Dₙ₊₁`
   obtain h1 | h2 | h3 : u.val + 2 = n ∨ u.val + 3 = n ∨ u.val + 3 < n := by lia
   · exact .of_eq_submatrix _ (addLeaf_A_penultimate_eq_D u h1) (hasDynkinType_D _)
   -- arms `(1, 2, p)`: `E₆, E₇, E₈` for `p ≤ 4`, contains affine `E₈` for `p ≥ 5`
   · obtain h4 | h5 : u.val < 5 ∨ 5 ≤ u.val := by lia
     · exact hasDynkinType_addLeaf_A_E u h2 (by lia) (by lia)
-    · exact absurd h (not_isFiniteCartan_addLeaf_A_affine_E8 h5 (by lia))
+    · exact (not_isFiniteCartan_addLeaf_A_affine_E8 h5 (by lia) h).elim
   -- arms `(1, q, p)` with `3 ≤ q ≤ p`: contains affine `E₇`
-  · exact absurd h (not_isFiniteCartan_addLeaf_A_affine_E7 (by lia) h3)
+  · exact (not_isFiniteCartan_addLeaf_A_affine_E7 (by lia) h3 h).elim
 
 end Matrix
