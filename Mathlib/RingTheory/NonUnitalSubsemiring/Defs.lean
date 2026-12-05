@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Group.Submonoid.Defs
 public import Mathlib.Algebra.Ring.Hom.Defs
 public import Mathlib.Algebra.Ring.InjSurj
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bundled non-unital subsemirings
 
@@ -28,13 +31,13 @@ variable {R S : Type*} [Mul R] [HasDistribNeg R] [SetLike S R] [MulMemClass S R]
 
 /-- This lemma exists for `aesop`, as `aesop` simplifies `-x * y` to `-(x * y)` before applying
 unsafe rules like `mul_mem`, leading to a dead end in cases where `neg_mem` does not hold. -/
-@[aesop unsafe 80% (rule_sets := [SetLike])]
+@[aesop unsafe 80% (rule_sets := [SetLike]), membership .]
 theorem neg_mul_mem {x y : R} (hx : -x ∈ s) (hy : y ∈ s) : -(x * y) ∈ s := by
   simpa using mul_mem hx hy
 
 /-- This lemma exists for `aesop`, as `aesop` simplifies `x * -y` to `-(x * y)` before applying
 unsafe rules like `mul_mem`, leading to a dead end in cases where `neg_mem` does not hold. -/
-@[aesop unsafe 80% (rule_sets := [SetLike])]
+@[aesop unsafe 80% (rule_sets := [SetLike]), membership .]
 theorem mul_neg_mem {x y : R} (hx : x ∈ s) (hy : -y ∈ s) : -(x * y) ∈ s := by
   simpa using mul_mem hx hy
 
@@ -143,9 +146,15 @@ instance : SetLike (NonUnitalSubsemiring R) R where
   coe s := s.carrier
   coe_injective := SetLike.coe_injective.comp toAddSubmonoid_injective
 
+@[simp] lemma carrier_eq_coe (s : NonUnitalSubsemiring R) : s.carrier = s := rfl
+
 lemma toSubsemigroup_injective :
     Function.Injective (toSubsemigroup : NonUnitalSubsemiring R → Subsemigroup R)
   | _, _, h => SetLike.ext (SetLike.ext_iff.mp h :)
+
+-- Not `@[simp]` since `simp` can already prove it.
+lemma toSubsemigroup_inj {s t : NonUnitalSubsemiring R} :
+    s.toSubsemigroup = t.toSubsemigroup ↔ s = t := by simp
 
 instance : PartialOrder (NonUnitalSubsemiring R) := .ofSetLike (NonUnitalSubsemiring R)
 
@@ -231,7 +240,6 @@ namespace NonUnitalSubsemiring
 variable [NonUnitalNonAssocSemiring S]
 variable (s : NonUnitalSubsemiring R)
 
-@[simp, norm_cast]
 theorem coe_zero : ((0 : s) : R) = (0 : R) :=
   rfl
 
@@ -244,7 +252,6 @@ theorem coe_mul (x y : s) : ((x * y : s) : R) = (x * y : R) :=
   rfl
 
 /-! Note: currently, there are no ordered versions of non-unital rings. -/
-
 
 @[simp high]
 theorem mem_toSubsemigroup {s : NonUnitalSubsemiring R} {x : R} : x ∈ s.toSubsemigroup ↔ x ∈ s :=
@@ -349,6 +356,6 @@ open NonUnitalRingHom NonUnitalSubsemiringClass
 /-- The non-unital ring homomorphism associated to an inclusion of
 non-unital subsemirings. -/
 def inclusion {S T : NonUnitalSubsemiring R} (h : S ≤ T) : S →ₙ+* T :=
-  codRestrict (subtype S) _ fun x => h x.2
+  codRestrict (subtype S) _ fun x => h x.property
 
 end NonUnitalSubsemiring

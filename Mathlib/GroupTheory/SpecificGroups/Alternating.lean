@@ -23,6 +23,7 @@ consisting of the even permutations.
 * `alternatingGroup α` is the alternating group on `α`, defined as a `Subgroup (Perm α)`.
 
 ## Main results
+
 * `alternatingGroup.index_eq_two` shows that the index of the alternating group is two.
 
 * `two_mul_card_alternatingGroup` shows that the alternating group is half as large as
@@ -49,12 +50,12 @@ consisting of the even permutations.
 * The alternating group is a characteristic subgroup of the permutation group.
 
 ## Tags
+
 alternating group permutation simple characteristic index
 
-
 ## TODO
-* Show that `alternatingGroup α` is simple if and only if `Fintype.card α ≠ 4`.
 
+* Show that `alternatingGroup α` is simple if and only if `Fintype.card α ≠ 4`.
 -/
 
 @[expose] public section
@@ -166,7 +167,7 @@ instance normal : (alternatingGroup α).Normal :=
   sign.normal_ker
 
 theorem isConj_of {σ τ : alternatingGroup α} (hc : IsConj (σ : Perm α) (τ : Perm α))
-    (hσ : (σ : Perm α).support.card + 2 ≤ Fintype.card α) : IsConj σ τ := by
+    (hσ : (σ : Perm α).supportFinset.card + 2 ≤ Fintype.card α) : IsConj σ τ := by
   obtain ⟨σ, hσ⟩ := σ
   obtain ⟨τ, hτ⟩ := τ
   obtain ⟨π, hπ⟩ := isConj_iff.1 hc
@@ -175,15 +176,15 @@ theorem isConj_of {σ τ : alternatingGroup α} (hc : IsConj (σ : Perm α) (τ 
   · rw [isConj_iff]
     refine ⟨⟨π, mem_alternatingGroup.mp h⟩, Subtype.val_injective ?_⟩
     simpa only [Subtype.val, Subgroup.coe_mul, coe_inv, coe_mk] using! hπ
-  · have h2 : 2 ≤ σ.supportᶜ.card := by
-      rw [Finset.card_compl, le_tsub_iff_left σ.support.card_le_univ]
+  · have h2 : 2 ≤ σ.supportFinsetᶜ.card := by
+      rw [Finset.card_compl, le_tsub_iff_left σ.supportFinset.card_le_univ]
       exact hσ
     obtain ⟨a, ha, b, hb, ab⟩ := Finset.one_lt_card.1 h2
     refine isConj_iff.2 ⟨⟨π * swap a b, ?_⟩, Subtype.val_injective ?_⟩
     · rw [mem_alternatingGroup, map_mul, h, sign_swap ab, Int.units_mul_self]
     · simp only [← hπ, Subgroup.coe_mul]
       have hd : Disjoint (swap a b) σ := by
-        rw [disjoint_iff_disjoint_support, support_swap ab, Finset.disjoint_insert_left,
+        rw [disjoint_iff_disjoint_supportFinset, supportFinset_swap ab, Finset.disjoint_insert_left,
           Finset.disjoint_singleton_left]
         exact ⟨Finset.mem_compl.1 ha, Finset.mem_compl.1 hb⟩
       simp [mul_assoc, hd.commute.eq]
@@ -192,7 +193,7 @@ theorem isThreeCycle_isConj (h5 : 5 ≤ Nat.card α) {σ τ : alternatingGroup �
     (hσ : IsThreeCycle (σ : Perm α)) (hτ : IsThreeCycle (τ : Perm α)) : IsConj σ τ := by
   simp only [Nat.card_eq_fintype_card] at h5
   exact alternatingGroup.isConj_of (isConj_iff_cycleType_eq.2 (hσ.trans hτ.symm))
-    (by rwa [hσ.card_support])
+    (by rwa [hσ.card_supportFinset])
 
 end alternatingGroup
 
@@ -243,16 +244,17 @@ theorem closure_cycleType_eq_two_two_eq_alternatingGroup (h5 : 5 ≤ Nat.card α
     simp [mem_alternatingGroup, sign_of_cycleType, hg, ← Units.val_inj]
   · rw [← Equiv.Perm.closure_three_cycles_eq_alternating, Subgroup.closure_le]
     intro g hg3
-    obtain ⟨a, ha⟩ := hg3.isCycle.nonempty_support
-    have h_support := hg3.support_eq_iff_mem_support.mpr ha
-    have h_nodup := hg3.nodup_iff_mem_support.mpr ha
-    have : 1 < g.supportᶜ.card := by grind [Finset.card_compl, Nat.card_eq_fintype_card]
+    obtain ⟨a, ha⟩ := hg3.isCycle.nonempty_supportFinset
+    have h_support := hg3.supportFinset_eq_iff_mem_supportFinset.mpr ha
+    have h_nodup := hg3.nodup_iff_mem_supportFinset.mpr ha
+    have : 1 < g.supportFinsetᶜ.card := by grind [Finset.card_compl, Nat.card_eq_fintype_card]
     obtain ⟨b, c, hb, hc, hbc⟩ := Finset.one_lt_card_iff.mp this
     have H : g = (swap a (g a) * (swap b c)) * (swap b c * (swap (g a) (g (g a)))) := by
-      simp [mul_assoc, ← hg3.eq_swap_mul_swap_iff_mem_support.mpr ha]
+      simp [mul_assoc, ← hg3.eq_swap_mul_swap_iff_mem_supportFinset.mpr ha]
     rw [H]
-    apply mul_mem <;>
-    · apply Subgroup.subset_closure
+    apply mul_mem
+    all_goals
+      apply Subgroup.subset_closure
       exact cycleType_swap_mul_swap_of_nodup (by grind [Finset.mem_compl])
 
 theorem cycleType_eq_two_two_subset_alternatingGroup :
@@ -279,13 +281,14 @@ theorem isThreeCycle_sq_of_three_mem_cycleType_five {g : Perm (Fin 5)} (h : 3 �
   rw [hd.commute.eq, ← mul_assoc g']
   suffices hg' : orderOf g' ∣ 2 by
     rw [← pow_two, orderOf_dvd_iff_pow_eq_one.1 hg', one_mul]
-    exact (card_support_eq_three_iff.1 h3).isThreeCycle_sq
+    exact (card_supportFinset_eq_three_iff.1 h3).isThreeCycle_sq
   rw [← lcm_cycleType, Multiset.lcm_dvd]
   intro n hn
-  rw [le_antisymm (two_le_of_mem_cycleType hn) (le_trans (le_card_support_of_mem_cycleType hn) _)]
+  rw [le_antisymm (two_le_of_mem_cycleType hn)
+    (le_trans (le_card_supportFinset_of_mem_cycleType hn) _)]
   apply le_of_add_le_add_left
-  rw [← hd.card_support_mul, h3]
-  exact (c * g').support.card_le_univ
+  rw [← hd.card_supportFinset_mul, h3]
+  exact (c * g').supportFinset.card_le_univ
 
 end Equiv.Perm
 
@@ -313,44 +316,15 @@ theorem nontrivial_of_three_le_card (h3 : 3 ≤ Nat.card α) : Nontrivial (alter
 instance {n : ℕ} : Nontrivial (alternatingGroup (Fin (n + 3))) :=
   nontrivial_of_three_le_card (by simp)
 
-/-- Shows that any non-identity element of $A_5$ whose cycle decomposition consists only of swaps
-  is conjugate to $(04)(13)$. This is used to show that the normal closure of such a permutation
-  in $A_5$ is $A_5$. -/
-@[deprecated "This was an auxilliary lemma for the proof of simplicity of A_5 which has now been
-superceded by `alternatingGroup.isSimpleGroup`." (since := "2026-04-28")]
-theorem isConj_swap_mul_swap_of_cycleType_two {g : Perm (Fin 5)} (ha : g ∈ alternatingGroup (Fin 5))
-    (h1 : g ≠ 1) (h2 : ∀ n, n ∈ cycleType (g : Perm (Fin 5)) → n = 2) :
-    IsConj (swap 0 4 * swap 1 3) g := by
-  have h := g.support.card_le_univ
-  rw [← Multiset.eq_replicate_card] at h2
-  rw [← sum_cycleType, h2, Multiset.sum_replicate, smul_eq_mul] at h
-  have h : Multiset.card g.cycleType ≤ 3 :=
-    le_of_mul_le_mul_right (le_trans h (by norm_num only [card_fin])) (by simp)
-  rw [mem_alternatingGroup, sign_of_cycleType, h2, Multiset.sum_replicate, Multiset.card_replicate,
-    smul_eq_mul, pow_add, pow_mul, Int.units_pow_two, one_mul, neg_one_pow_eq_one_iff_even] at ha
-  swap; · decide
-  rw [isConj_iff_cycleType_eq, h2]
-  interval_cases h_1 : Multiset.card g.cycleType
-  · exact (h1 (card_cycleType_eq_zero.1 h_1)).elim
-  · simp at ha
-  · have h04 : (0 : Fin 5) ≠ 4 := by decide
-    have h13 : (1 : Fin 5) ≠ 3 := by decide
-    rw [Disjoint.cycleType_mul, (isCycle_swap h04).cycleType, (isCycle_swap h13).cycleType,
-      card_support_swap h04, card_support_swap h13]
-    · simp
-    · rw [disjoint_iff_disjoint_support, support_swap h04, support_swap h13]
-      decide
-  · contradiction
-
 theorem center_eq_bot (hα4 : 4 ≤ Nat.card α) :
     Subgroup.center (alternatingGroup α) = ⊥ := by
   rw [eq_bot_iff]
   rintro ⟨g, hg⟩ hg'
   simp only [Subgroup.mem_bot]
-  simp only [← Subtype.coe_inj, Subgroup.coe_one, ← support_eq_empty_iff,
+  simp only [← Subtype.coe_inj, Subgroup.coe_one, ← supportFinset_eq_empty_iff,
     Finset.eq_empty_iff_forall_notMem]
   intro a ha
-  have hab : g a ≠ a := by rw [← mem_support]; exact ha
+  have hab : g a ≠ a := by rw [← mem_supportFinset_iff]; exact ha
   have : 2 ≤ (({a, g a} : Finset α)ᶜ).card := by
     rw [← Nat.add_le_add_iff_left, Finset.card_add_card_compl]
     rw [← Nat.card_eq_fintype_card]
@@ -410,7 +384,7 @@ theorem ofSubtype_inj {s : Finset α} {g h : alternatingGroup s} :
   ofSubtype_injective.eq_iff
 
 theorem coe_ofSubtype (s : Finset α) (k : alternatingGroup s) :
-    (ofSubtype s k : Equiv.Perm α) = Equiv.Perm.ofSubtype k.1 := by
+    (ofSubtype s k : Equiv.Perm α) = Equiv.Perm.ofSubtype k.val := by
   rfl
 
 theorem map_ofSubtype (s : Finset α) :
@@ -430,7 +404,7 @@ theorem range_ofSubtype (s : Finset α) : (ofSubtype s).range =
     range_subtype, subgroupOf_map_subtype, map_ofSubtype]
 
 theorem mem_range_ofSubtype_iff (s : Finset α) (k : alternatingGroup α) :
-    k ∈ (ofSubtype s).range ↔ (k : Perm α).support ⊆ s := by
+    k ∈ (ofSubtype s).range ↔ (k : Perm α).supportFinset ⊆ s := by
   rw [range_ofSubtype, mem_subgroupOf, Perm.mem_range_ofSubtype_iff]
   simp
 
@@ -439,7 +413,7 @@ theorem conj_smul_range_ofSubtype (s : Finset α) (g : alternatingGroup α) :
     MulAut.conj g • (ofSubtype s).range = (ofSubtype (g • s)).range := by
   ext k
   simp_rw [mem_pointwise_smul_iff_inv_smul_mem, mem_range_ofSubtype_iff, ← map_inv,
-    MulAut.smul_def, MulAut.coe_conj_apply, support_conj_eq_smul_support]
+    MulAut.smul_def, MulAut.coe_conj_apply, supportFinset_conj_eq_smul_supportFinset]
   simp [Finset.subset_smul_finset_iff, Subgroup.smul_def]
 
 end alternatingGroup

@@ -17,7 +17,6 @@ In this file we describe the characteristic of `R`-algebras.
 In particular we are interested in the characteristic of free algebras over `R`
 and the fraction field `FractionRing R`.
 
-
 ## Main results
 
 - `charP_of_injective_algebraMap` If `R →+* A` is an injective algebra map
@@ -26,7 +25,6 @@ and the fraction field `FractionRing R`.
 Instances constructed from this result:
 - Any `FreeAlgebra R X` has the same characteristic as `R`.
 - The `FractionRing R` of an integral domain `R` has the same characteristic as `R`.
-
 -/
 
 public section
@@ -47,7 +45,8 @@ theorem CharP.of_ringHom_of_ne_zero [NonAssocSemiring R] [NoZeroDivisors R]
   have H := (CharP.char_is_prime_or_zero R p).resolve_right hp
   obtain ⟨q, hq⟩ := CharP.exists A
   obtain ⟨k, e⟩ := dvd_of_ringHom f p q
-  have := Nat.isUnit_iff.mp ((H.2 e).resolve_left (Nat.isUnit_iff.not.mpr (char_ne_one A q)))
+  have := Nat.isUnit_iff.mp
+    ((H.isUnit_or_isUnit e).resolve_left (Nat.isUnit_iff.not.mpr (char_ne_one A q)))
   rw [this, mul_one] at e
   exact e ▸ hq
 

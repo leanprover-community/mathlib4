@@ -175,7 +175,6 @@ instance Comp.ToFormat : ToFormat Comp :=
 
 /-! ### Parsing into linear form -/
 
-
 /-! ### Control -/
 
 /-- The origin of a `TaggedProof`: the indices of the hypotheses it was derived from. -/

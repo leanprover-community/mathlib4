@@ -3,7 +3,9 @@ Copyright (c) 2024 Damiano Testa. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jon Eugster, Damiano Testa
 -/
-import Lean.Elab.Command
+module
+
+meta import Lean.Elab.Command
 import Cli.Basic
 
 /-!
@@ -47,7 +49,6 @@ Additionally, the script does a few consistency checks:
 - it ensures all paths in specified in `AutoLabel.mathlibLabels` exist
 - It makes sure all subfolders of `Mathlib/` belong to at least one label.
   There is `AutoLabel.mathlibUnlabelled` to add exceptions for this test.
-
 -/
 
 open Lean System

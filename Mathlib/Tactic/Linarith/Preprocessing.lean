@@ -22,7 +22,7 @@ In particular, `linarith` works over comparisons of the form `t R 0`, where `R �
 It assumes that expressions in `t` have integer coefficients and that the type of `t` has
 well-behaved subtraction.
 
-## Implementation details
+## Implementation notes
 
 A `GlobalPreprocessor` is a function `List TaggedProof → MetaM (List TaggedProof)`, where a
 `TaggedProof` is a proof term tagged with the hypotheses it was derived from; see `TaggedProof`.
@@ -84,11 +84,12 @@ open Zify
 or the negation thereof.
 -/
 partial def isNatProp (e : Expr) : MetaM Bool := succeeds do
-  let (_, _, .const ``Nat [], _, _) ← e.ineqOrNotIneq? | failure
+  let (_, _, ty, _, _) ← e.ineqOrNotIneq?
+  let .const ``Nat [] := ty.cleanupAnnotations | failure
 
 /-- If `e` is of the form `((n : ℕ) : C)`, `isNatCoe e` returns `⟨n, C⟩`. -/
 def isNatCoe (e : Expr) : Option (Expr × Expr) :=
-  match e.getAppFnArgs with
+  match e.consumeMData.getAppFnArgs with
   | (``Nat.cast, #[target, _, n]) => some ⟨n, target⟩
   | _ => none
 
@@ -98,7 +99,7 @@ def isNatCoe (e : Expr) : Option (Expr × Expr) :=
 partial def getNatComparisons (e : Expr) : List (Expr × Expr) :=
   match isNatCoe e with
   | some x => [x]
-  | none => match e.getAppFnArgs with
+  | none => match e.consumeMData.getAppFnArgs with
     | (``HAdd.hAdd, #[_, _, _, _, a, b]) => getNatComparisons a ++ getNatComparisons b
     | (``HMul.hMul, #[_, _, _, _, a, b]) => getNatComparisons a ++ getNatComparisons b
     | (``HSub.hSub, #[_, _, _, _, a, b]) => getNatComparisons a ++ getNatComparisons b
@@ -112,8 +113,6 @@ def mkNatCastNonnegProof? (p : Expr × Expr) : MetaM (Option Expr) :=
     catch e => do
       trace[linarith] "Got exception when using cast {e.toMessageData}"
       return none
-
-@[deprecated (since := "2026-05-27")] alias mk_natCast_nonneg_prf := mkNatCastNonnegProof?
 
 /--
 If `h` is an equality or inequality between natural numbers,
@@ -171,8 +170,6 @@ def mkNonstrictIntProof? (pf : Expr) : MetaM (Option Expr) := do
       (← mkAppM ``lt_of_not_ge #[pf])
   | _ => return none
 
-@[deprecated (since := "2026-05-27")] alias mkNonstrictIntProof := mkNonstrictIntProof?
-
 /-- `strengthenStrictInt h` turns a proof `h` of a strict integer inequality `t1 < t2`
 into a proof of `t1 ≤ t2 + 1`. -/
 def strengthenStrictInt : Preprocessor where
@@ -192,8 +189,6 @@ partial def rearrangeComparison? (e : Expr) : MetaM (Option Expr) := do
   | (Ineq.le, _) => try? <| mkAppM ``Linarith.sub_nonpos_of_le #[e]
   | (Ineq.lt, _) => try? <| mkAppM ``Linarith.sub_neg_of_lt #[e]
   | (Ineq.eq, _) => try? <| mkAppM ``sub_eq_zero_of_eq #[e]
-
-@[deprecated (since := "2026-05-27")] alias rearrangeComparison := rearrangeComparison?
 
 /--
 `compWithZero h` takes a proof `h` of an equality, inequality, or negation thereof,
