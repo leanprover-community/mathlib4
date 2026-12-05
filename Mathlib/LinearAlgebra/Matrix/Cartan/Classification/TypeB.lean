@@ -27,7 +27,7 @@ follows by transposition.
 
 public section
 
-open CartanMatrix
+open Function CartanMatrix
 
 namespace Matrix
 
@@ -72,7 +72,7 @@ private lemma not_isFiniteCartan_addLeaf_B_last_of_four_le (hn : 4 ≤ n) (hu : 
     ¬ (addLeaf (B n) u (-1) (-1)).IsFiniteCartan := fun h ↦ by
   let f : Fin 5 → Fin (n + 1) :=
     Fin.lastCases (Fin.last n) fun k : Fin 4 ↦ (⟨n - 4 + k, by lia⟩ : Fin n).castSucc
-  have hf : Function.Injective f := by
+  have hf : Injective f := by
     intro x y hxy
     induction x using Fin.lastCases <;> induction y using Fin.lastCases <;>
       simp only [f, Fin.lastCases_last, Fin.lastCases_castSucc] at hxy <;>
@@ -109,7 +109,7 @@ private lemma path_bonds_lt_four_addLeaf_B (hu : u.val + 2 ≤ n)
     (h : (addLeaf (B n) u a b).IsFiniteCartan) :
     a * b + 2 + (if u.val = 0 then 0 else 1) < 4 := by
   let f : Fin (n - 2 - u + 1) → Fin (n + 1) := fun t ↦ (⟨u + t, by lia⟩ : Fin n).castSucc
-  have hf : Function.Injective f := fun s t hst ↦ by simpa [f, Fin.ext_iff] using hst
+  have hf : Injective f := fun s t hst ↦ by simpa [f, Fin.ext_iff] using hst
   have hadj (t : Fin (n - 2 - u)) : addLeaf (B n) u a b (f t.castSucc) (f t.succ) *
       addLeaf (B n) u a b (f t.succ) (f t.castSucc) = 1 := by
     simp only [f, addLeaf_castSucc_castSucc]
@@ -179,7 +179,7 @@ private lemma addLeaf_B_zero_eq (hn : 2 ≤ n) (hu : u.val = 0) :
 /-- For `0 < u ≤ n - 2`, the path `u, …, n - 2` has the leaf, `u - 1` and the double bond to
 `n - 1` leaving it. -/
 private lemma not_isFiniteCartan_addLeaf_B_interior (hu0 : 0 < u.val) (hu : u.val + 2 ≤ n)
-    (hab : (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ))) :
+    (hab : (a, b) ∈ bondPairs) :
     ¬ (addLeaf (B n) u a b).IsFiniteCartan := fun h ↦ by
   have hp := path_bonds_lt_four_addLeaf_B hu h
   have := one_le_mul_of_mem hab
@@ -190,7 +190,7 @@ private lemma not_isFiniteCartan_addLeaf_B_interior (hu0 : 0 < u.val) (hu : u.va
 /-- Attaching a leaf to `Bₙ` gives a matrix of Dynkin type whenever it gives a finite Cartan
 matrix. -/
 theorem IsFiniteCartan.hasDynkinType_addLeaf_B (h : (addLeaf (B n) u a b).IsFiniteCartan)
-    (hab : (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ))) :
+    (hab : (a, b) ∈ bondPairs) :
     (addLeaf (B n) u a b).HasDynkinType := by
   -- a single index: `B₁ = A₁`
   obtain hn | hn := Nat.lt_or_ge n 2
@@ -212,12 +212,10 @@ theorem IsFiniteCartan.hasDynkinType_addLeaf_B (h : (addLeaf (B n) u a b).IsFini
 /-- Attaching a leaf to `Cₙ` gives a matrix of Dynkin type whenever it gives a finite Cartan
 matrix. This follows from the case of `Bₙ` by transposition. -/
 theorem IsFiniteCartan.hasDynkinType_addLeaf_C (h : (addLeaf (C n) u a b).IsFiniteCartan)
-    (hab : (a, b) ∈ ({(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set (ℤ × ℤ))) :
+    (hab : (a, b) ∈ bondPairs) :
     (addLeaf (C n) u a b).HasDynkinType := by
   rw [← B_transpose, ← addLeaf_transpose] at h ⊢
   rw [IsFiniteCartan.transpose_iff] at h
-  exact (h.hasDynkinType_addLeaf_B <| by
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Prod.mk.injEq] at hab ⊢
-    tauto).transpose
+  exact (h.hasDynkinType_addLeaf_B (swap_mem_bondPairs hab)).transpose
 
 end Matrix
