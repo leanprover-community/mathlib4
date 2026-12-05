@@ -6353,6 +6353,7 @@ public import Mathlib.Order.Defs.Unbundled
 public import Mathlib.Order.DirSupClosed
 public import Mathlib.Order.Directed
 public import Mathlib.Order.DirectedInverseSystem
+public import Mathlib.Order.DiscreteOrder
 public import Mathlib.Order.Disjoint
 public import Mathlib.Order.Disjointed
 public import Mathlib.Order.Extension.Linear

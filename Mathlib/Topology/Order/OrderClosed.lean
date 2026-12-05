@@ -5,6 +5,7 @@ Authors: Johannes Hölzl, Mario Carneiro, Yury Kudryashov
 -/
 module
 
+public import Mathlib.Order.DiscreteOrder
 public import Mathlib.Topology.Order.LeftRight
 public import Mathlib.Topology.Separation.Hausdorff
 
@@ -764,3 +765,30 @@ instance {ι : Type*} {α : ι → Type*} [∀ i, Preorder (α i)] [∀ i, Topol
 instance Pi.orderClosedTopology' [Preorder β] [TopologicalSpace β] [OrderClosedTopology β] :
     OrderClosedTopology (α → β) :=
   inferInstance
+
+namespace PartialOrder.DiscreteOrder
+
+variable {α : Type*} [PartialOrder α] [IsDiscreteOrder α]
+
+@[to_dual]
+theorem Ici_eq_singleton (a : α) : Set.Ici a = {a} := by
+  ext x
+  rw [Set.mem_Ici, Set.mem_singleton_iff]
+  rw [le_iff_eq]
+  exact eq_comm
+
+@[to_dual]
+instance IsDiscreteOrder.toClosedIciTopology [TopologicalSpace α] [T1Space α] :
+    ClosedIciTopology α := by
+  constructor
+  intro a
+  rw [Ici_eq_singleton a]
+  exact isClosed_singleton
+
+instance IsDiscreteOrder.toOrderClosedTopology [TopologicalSpace α] [ht2 : T2Space α] :
+    OrderClosedTopology α := by
+  constructor
+  simp_rw [le_iff_eq]
+  exact t2_iff_isClosed_diagonal.mp ht2
+
+end PartialOrder.DiscreteOrder
