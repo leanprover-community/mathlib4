@@ -148,7 +148,7 @@ lemma traceForm_genWeightSpace_eq [Module.Free R M]
   replace this := congr($this x y)
   rwa [LinearMap.zero_apply, LinearMap.zero_apply, traceForm_apply_apply,
     shiftedGenWeightSpace.toEnd_eq, shiftedGenWeightSpace.toEnd_eq,
-    ← LinearEquiv.conj_comp, LinearMap.trace_conj', LinearMap.comp_sub, LinearMap.sub_comp,
+    ← LinearEquiv.conj_comp, LinearMap.trace_conj, LinearMap.comp_sub, LinearMap.sub_comp,
     LinearMap.sub_comp, map_sub, map_sub, map_sub, LinearMap.comp_smul, LinearMap.smul_comp,
     LinearMap.comp_id, LinearMap.id_comp, map_smul, map_smul,
     trace_toEnd_genWeightSpace, trace_toEnd_genWeightSpace,
