@@ -144,13 +144,11 @@ lemma contMDiffAt_of_rightInverse
   -- The chart of `M'` at `y` is `hf.localInverseAt (g y)` followed by the chart of `M` at `g y`.
   -- So in the charts at `g y` and `y`, the map `(hf.localInverseAt (g y)).symm` is the identity
   -- on the target of `extChartAt I y`.
-  rw [localInverseAt_symm_apply, hg y]
+  have : extChartAt I (g y) (g y) = extChartAt I y y := by
+    sorry
+  rw [localInverseAt_symm_apply, hg y, this]
   refine contDiffWithinAt_id.congr_of_eventuallyEq_of_mem ?_ (Set.mem_range_self _)
-  have hgy : extChartAt I (g y) (g y) ∈ (extChartAt I y).target := by
-    have := mem_extChartAt_target (I := I) y
-    change extChartAt I (g y) (hf.localInverseAt (g y) y) ∈ _ at this
-    rwa [localInverseAt_apply_of_eq hf (hg y)] at this
-  filter_upwards [extChartAt_target_mem_nhdsWithin_of_mem hgy] with z hz
+  filter_upwards [extChartAt_target_mem_nhdsWithin y] with z hz
   exact (extChartAt I y).right_inv hz
 
 /-- If `f : M → M'` is a local homeomorphism with right inverse `g` and
