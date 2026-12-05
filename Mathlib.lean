@@ -2961,6 +2961,7 @@ public import Mathlib.CategoryTheory.GuitartExact.Prod
 public import Mathlib.CategoryTheory.GuitartExact.Quotient
 public import Mathlib.CategoryTheory.GuitartExact.VerticalComposition
 public import Mathlib.CategoryTheory.HomCongr
+public import Mathlib.CategoryTheory.HomOfElement
 public import Mathlib.CategoryTheory.Idempotents.Basic
 public import Mathlib.CategoryTheory.Idempotents.Biproducts
 public import Mathlib.CategoryTheory.Idempotents.FunctorCategories
