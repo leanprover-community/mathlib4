@@ -77,9 +77,9 @@ operation `\` (called `sdiff`, after "set difference") satisfying `(a ⊓ b) ⊔
 This is a generalization of Boolean algebras which applies to `Finset α` for arbitrary
 (not-necessarily-`Fintype`) `α`. -/
 class GeneralizedBooleanAlgebra (α : Type u) extends DistribLattice α, SDiff α, Bot α where
-  /-- For any `a`, `b`, `(a ⊓ b) ⊔ (a / b) = a` -/
+  /-- For any `a`, `b`, `(a ⊓ b) ⊔ (a \ b) = a` -/
   sup_inf_sdiff : ∀ a b : α, a ⊓ b ⊔ a \ b = a
-  /-- For any `a`, `b`, `(a ⊓ b) ⊓ (a / b) = ⊥` -/
+  /-- For any `a`, `b`, `(a ⊓ b) ⊓ (a \ b) = ⊥` -/
   inf_inf_sdiff : ∀ a b : α, a ⊓ b ⊓ a \ b = ⊥
 
 /-!
@@ -91,22 +91,13 @@ class GeneralizedBooleanAlgebra (α : Type u) extends DistribLattice α, SDiff �
 and a Heyting implication `⇨` satisfying `x \ y = x ⊓ yᶜ` and `x ⇨ y = y ⊔ xᶜ`.
 
 This is a generalization of (classical) logic of propositions, or the powerset lattice.
-
-Since `BoundedOrder`, `OrderBot`, and `OrderTop` are mixins that require `LE`
-to be present at define-time, the `extends` mechanism does not work with them.
-Instead, we extend using the underlying `Bot` and `Top` data typeclasses, and replicate the
-order axioms of those classes here. A "forgetful" instance back to `BoundedOrder` is provided.
 -/
 class BooleanAlgebra (α : Type u) extends
-    DistribLattice α, Compl α, SDiff α, HImp α, Top α, Bot α where
+    DistribLattice α, Compl α, SDiff α, HImp α, BoundedOrder α where
   /-- The infimum of `x` and `xᶜ` is at most `⊥` -/
   inf_compl_le_bot : ∀ x : α, x ⊓ xᶜ ≤ ⊥
   /-- The supremum of `x` and `xᶜ` is at least `⊤` -/
   top_le_sup_compl : ∀ x : α, ⊤ ≤ x ⊔ xᶜ
-  /-- `⊤` is the greatest element -/
-  le_top : ∀ a : α, a ≤ ⊤
-  /-- `⊥` is the least element -/
-  bot_le : ∀ a : α, ⊥ ≤ a
   /-- `x \ y` is equal to `x ⊓ yᶜ` -/
   sdiff := fun x y => x ⊓ yᶜ
   /-- `x ⇨ y` is equal to `y ⊔ xᶜ` -/
@@ -117,8 +108,7 @@ class BooleanAlgebra (α : Type u) extends
   himp_eq : ∀ x y : α, x ⇨ y = y ⊔ xᶜ := by aesop
 
 -- see Note [lower instance priority]
-instance (priority := 100) BooleanAlgebra.toBoundedOrder [h : BooleanAlgebra α] : BoundedOrder α :=
-  { h with }
+attribute [instance 100] BooleanAlgebra.toBoundedOrder
 
 instance Prop.instBooleanAlgebra : BooleanAlgebra Prop where
   __ := Prop.instHeytingAlgebra
