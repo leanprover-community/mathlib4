@@ -229,6 +229,12 @@ theorem isHermitian_add_transpose_self (A : Matrix n n α) : (A + Aᴴ).IsHermit
 theorem isHermitian_transpose_add_self (A : Matrix n n α) : (Aᴴ + A).IsHermitian :=
   IsSelfAdjoint.star_add_self A
 
+@[grind .]
+theorem IsHermitian.isSelfAdjoint_trace [Fintype n] {M : Matrix n n α} (h : M.IsHermitian) :
+    IsSelfAdjoint M.trace := by
+  unfold IsSelfAdjoint
+  rw [← trace_conjTranspose, h.eq]
+
 end AddCommMonoid
 
 section AddGroup
