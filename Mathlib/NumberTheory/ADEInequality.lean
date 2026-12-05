@@ -40,7 +40,7 @@ public lemma Rat.one_lt_one_div_add_one_div_add_one_div_iff
     have h₃ := aux 2 3 6
     grind
   · rintro (rfl | ⟨rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩)
-    all_goals grind [one_div, inv_nonneg, inv_pos, Nat.cast_pos]
+    all_goals grind [inv_pos, Nat.cast_pos]
 
 /-! ### Deprecated material -/
 
