@@ -243,11 +243,11 @@ protected theorem continuousWithinAt (e : M₁ ≃SL[σ₁₂] M₂) {s : Set M�
     ContinuousWithinAt (e : M₁ → M₂) s x :=
   e.continuous.continuousWithinAt
 
-theorem comp_continuousOn_iff {α : Type*} [TopologicalSpace α] (e : M₁ ≃SL[σ₁₂] M₂) {f : α → M₁}
-    {s : Set α} : ContinuousOn (e ∘ f) s ↔ ContinuousOn f s :=
+theorem comp_continuousOn_iff {X : Type*} [TopologicalSpace X] (e : M₁ ≃SL[σ₁₂] M₂) {f : X → M₁}
+    {s : Set X} : ContinuousOn (e ∘ f) s ↔ ContinuousOn f s :=
   e.toHomeomorph.comp_continuousOn_iff _ _
 
-theorem comp_continuous_iff {α : Type*} [TopologicalSpace α] (e : M₁ ≃SL[σ₁₂] M₂) {f : α → M₁} :
+theorem comp_continuous_iff {X : Type*} [TopologicalSpace X] (e : M₁ ≃SL[σ₁₂] M₂) {f : X → M₁} :
     Continuous (e ∘ f) ↔ Continuous f :=
   e.toHomeomorph.comp_continuous_iff
 

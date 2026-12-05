@@ -141,7 +141,7 @@ theorem borel_eq_iSup_comap_eval :
   -- so we are done.
   borelize Y
   refine .biInter cQ fun q hq ↦ .preimage measurableSet_closure (.le (le_iSup _ q) ?_)
-  rw [BorelSpace.measurable_eq (α := Y)]
+  rw [BorelSpace.measurable_eq (X := Y)]
   exact comap_measurable _
 
 variable [mY : MeasurableSpace Y] [BorelSpace Y]

@@ -51,7 +51,7 @@ Lawson topology, preorder
 
 open Set TopologicalSpace
 
-variable {α : Type*}
+variable {X : Type*}
 
 namespace Topology
 
@@ -66,43 +66,43 @@ The Lawson topology is defined as the meet of `Topology.lower` and the `Topology
 @[instance_reducible]
 def lawson (α : Type*) [Preorder α] : TopologicalSpace α := lower α ⊓ scott α univ
 
-variable (α) [Preorder α] [TopologicalSpace α]
+variable (X) [Preorder X] [TopologicalSpace X]
 
 /-- Predicate for an ordered topological space to be equipped with its Lawson topology.
 
 The Lawson topology is defined as the meet of `Topology.lower` and the `Topology.scott`.
 -/
 class IsLawson : Prop where
-  topology_eq_lawson : ‹TopologicalSpace α› = lawson α
+  topology_eq_lawson : ‹TopologicalSpace X› = lawson X
 
 end Preorder
 
 namespace IsLawson
 section Preorder
-variable (α) [Preorder α] [TopologicalSpace α] [IsLawson α]
+variable (X) [Preorder X] [TopologicalSpace X] [IsLawson X]
 
 /-- The complements of the upper closures of finite sets intersected with Scott open sets form
 a basis for the lawson topology. -/
-def lawsonBasis := { s : Set α | ∃ t : Set α, t.Finite ∧ ∃ u : Set α, IsOpen[scott α univ] u ∧
+def lawsonBasis := { s : Set X | ∃ t : Set X, t.Finite ∧ ∃ u : Set X, IsOpen[scott X univ] u ∧
       u \ upperClosure t = s }
 
-protected theorem isTopologicalBasis : TopologicalSpace.IsTopologicalBasis (lawsonBasis α) := by
-  have lawsonBasis_image2 : lawsonBasis α =
+protected theorem isTopologicalBasis : TopologicalSpace.IsTopologicalBasis (lawsonBasis X) := by
+  have lawsonBasis_image2 : lawsonBasis X =
       (image2 (fun x x_1 ↦ ⇑WithLower.toLower ⁻¹' x ∩ ⇑WithScott.toScott ⁻¹' x_1)
-        (IsLower.lowerBasis (WithLower α)) {U | IsOpen[scott α univ] U}) := by
+        (IsLower.lowerBasis (WithLower X)) {U | IsOpen[scott X univ] U}) := by
     rw [lawsonBasis, image2, IsLower.lowerBasis]
     simp_rw [sdiff_eq_compl_inter]
     aesop
   rw [lawsonBasis_image2]
   convert!
     IsTopologicalBasis.inf_induced IsLower.isTopologicalBasis
-      (isTopologicalBasis_opens (α := WithScott α)) WithLower.toLower WithScott.toScott
-  rw [@topology_eq_lawson α _ _ _, lawson]
+      (isTopologicalBasis_opens (X := WithScott X)) WithLower.toLower WithScott.toScott
+  rw [@topology_eq_lawson X _ _ _, lawson]
   apply (congrArg₂ min _) _
-  · let _ := lower α
-    exact (@IsLower.withLowerHomeomorph α ‹_› (lower α) ⟨rfl⟩).isInducing.eq_induced
-  · let _ := scott α univ
-    exact (@IsScott.withScottHomeomorph α _ (scott α univ) ⟨rfl⟩).isInducing.eq_induced
+  · let _ := lower X
+    exact (@IsLower.withLowerHomeomorph X ‹_› (lower X) ⟨rfl⟩).isInducing.eq_induced
+  · let _ := scott X univ
+    exact (@IsScott.withScottHomeomorph X _ (scott X univ) ⟨rfl⟩).isInducing.eq_induced
 
 end Preorder
 end IsLawson
@@ -115,104 +115,104 @@ def WithLawson (α : Type*) := α
 namespace WithLawson
 
 /-- `toLawson` is the identity function to the `WithLawson` of a type. -/
-@[match_pattern] def toLawson : α ≃ WithLawson α := Equiv.refl _
+@[match_pattern] def toLawson : X ≃ WithLawson X := Equiv.refl _
 
 /-- `ofLawson` is the identity function from the `WithLawson` of a type. -/
-@[match_pattern] def ofLawson : WithLawson α ≃ α := Equiv.refl _
+@[match_pattern] def ofLawson : WithLawson X ≃ X := Equiv.refl _
 
-@[simp] lemma to_Lawson_symm_eq : (@toLawson α).symm = ofLawson := rfl
-@[simp] lemma of_Lawson_symm_eq : (@ofLawson α).symm = toLawson := rfl
-@[simp] lemma toLawson_ofLawson (a : WithLawson α) : toLawson (ofLawson a) = a := rfl
-@[simp] lemma ofLawson_toLawson (a : α) : ofLawson (toLawson a) = a := rfl
+@[simp] lemma to_Lawson_symm_eq : (@toLawson X).symm = ofLawson := rfl
+@[simp] lemma of_Lawson_symm_eq : (@ofLawson X).symm = toLawson := rfl
+@[simp] lemma toLawson_ofLawson (a : WithLawson X) : toLawson (ofLawson a) = a := rfl
+@[simp] lemma ofLawson_toLawson (a : X) : ofLawson (toLawson a) = a := rfl
 
-lemma toLawson_inj {a b : α} : toLawson a = toLawson b ↔ a = b := Iff.rfl
+lemma toLawson_inj {a b : X} : toLawson a = toLawson b ↔ a = b := Iff.rfl
 
-lemma ofLawson_inj {a b : WithLawson α} : ofLawson a = ofLawson b ↔ a = b := Iff.rfl
+lemma ofLawson_inj {a b : WithLawson X} : ofLawson a = ofLawson b ↔ a = b := Iff.rfl
 
 /-- A recursor for `WithLawson`. Use as `induction x`. -/
 @[elab_as_elim, cases_eliminator, induction_eliminator]
-protected def rec {β : WithLawson α → Sort*}
+protected def rec {β : WithLawson X → Sort*}
     (h : ∀ a, β (toLawson a)) : ∀ a, β a := fun a => h (ofLawson a)
 
-instance [Nonempty α] : Nonempty (WithLawson α) := ‹Nonempty α›
-instance [Inhabited α] : Inhabited (WithLawson α) := ‹Inhabited α›
+instance [Nonempty X] : Nonempty (WithLawson X) := ‹Nonempty X›
+instance [Inhabited X] : Inhabited (WithLawson X) := ‹Inhabited X›
 
-variable [Preorder α]
+variable [Preorder X]
 
-instance instPreorder : Preorder (WithLawson α) := ‹Preorder α›
+instance instPreorder : Preorder (WithLawson X) := ‹Preorder X›
 
-instance instTopologicalSpace : TopologicalSpace (WithLawson α) :=
-  -- fast_instance% lawson α fails
-  letI : TopologicalSpace α := lawson α
-  inferInstanceAs <| TopologicalSpace α
+instance instTopologicalSpace : TopologicalSpace (WithLawson X) :=
+  -- fast_instance% lawson X fails
+  letI : TopologicalSpace X := lawson X
+  inferInstanceAs <| TopologicalSpace X
 
-instance instIsLawson : IsLawson (WithLawson α) := ⟨rfl⟩
+instance instIsLawson : IsLawson (WithLawson X) := ⟨rfl⟩
 
-/-- If `α` is equipped with the Lawson topology, then it is homeomorphic to `WithLawson α`.
+/-- If `X` is equipped with the Lawson topology, then it is homeomorphic to `WithLawson X`.
 -/
-def homeomorph [TopologicalSpace α] [IsLawson α] : WithLawson α ≃ₜ α :=
-  ofLawson.toHomeomorphOfIsInducing ⟨IsLawson.topology_eq_lawson (α := α) ▸ induced_id.symm⟩
+def homeomorph [TopologicalSpace X] [IsLawson X] : WithLawson X ≃ₜ X :=
+  ofLawson.toHomeomorphOfIsInducing ⟨IsLawson.topology_eq_lawson (X := X) ▸ induced_id.symm⟩
 
-theorem isOpen_preimage_ofLawson {S : Set α} :
-    IsOpen (ofLawson ⁻¹' S) ↔ (lawson α).IsOpen S := Iff.rfl
+theorem isOpen_preimage_ofLawson {S : Set X} :
+    IsOpen (ofLawson ⁻¹' S) ↔ (lawson X).IsOpen S := Iff.rfl
 
-theorem isClosed_preimage_ofLawson {S : Set α} :
-    IsClosed (ofLawson ⁻¹' S) ↔ IsClosed[lawson α] S := Iff.rfl
+theorem isClosed_preimage_ofLawson {S : Set X} :
+    IsClosed (ofLawson ⁻¹' S) ↔ IsClosed[lawson X] S := Iff.rfl
 
-theorem isOpen_def {T : Set (WithLawson α)} :
-    IsOpen T ↔ (lawson α).IsOpen (toLawson ⁻¹' T) := Iff.rfl
+theorem isOpen_def {T : Set (WithLawson X)} :
+    IsOpen T ↔ (lawson X).IsOpen (toLawson ⁻¹' T) := Iff.rfl
 
 end WithLawson
 end Lawson
 
 section Preorder
 
-variable [Preorder α]
+variable [Preorder X]
 
-lemma lawson_le_scott : lawson α ≤ scott α univ := inf_le_right
+lemma lawson_le_scott : lawson X ≤ scott X univ := inf_le_right
 
-lemma lawson_le_lower : lawson α ≤ lower α := inf_le_left
+lemma lawson_le_lower : lawson X ≤ lower X := inf_le_left
 
-lemma scottHausdorff_le_lawson : scottHausdorff α univ ≤ lawson α :=
+lemma scottHausdorff_le_lawson : scottHausdorff X univ ≤ lawson X :=
   le_inf scottHausdorff_le_lower scottHausdorff_le_scott
 
-lemma lawsonClosed_of_scottClosed (s : Set α) (h : IsClosed (WithScott.ofScott ⁻¹' s)) :
+lemma lawsonClosed_of_scottClosed (s : Set X) (h : IsClosed (WithScott.ofScott ⁻¹' s)) :
     IsClosed (WithLawson.ofLawson ⁻¹' s) := h.mono lawson_le_scott
 
-lemma lawsonClosed_of_lowerClosed (s : Set α) (h : IsClosed (WithLower.ofLower ⁻¹' s)) :
+lemma lawsonClosed_of_lowerClosed (s : Set X) (h : IsClosed (WithLower.ofLower ⁻¹' s)) :
     IsClosed (WithLawson.ofLawson ⁻¹' s) := h.mono lawson_le_lower
 
 /-- An upper set is Lawson open if and only if it is Scott open -/
-lemma lawsonOpen_iff_scottOpen_of_isUpperSet {s : Set α} (h : IsUpperSet s) :
+lemma lawsonOpen_iff_scottOpen_of_isUpperSet {s : Set X} (h : IsUpperSet s) :
     IsOpen (WithLawson.ofLawson ⁻¹' s) ↔ IsOpen (WithScott.ofScott ⁻¹' s) :=
   ⟨fun hs => IsScott.isOpen_iff_isUpperSet_and_scottHausdorff_open (D := univ).mpr
     ⟨h, (scottHausdorff_le_lawson s) hs⟩, lawson_le_scott _⟩
 
-variable (L : TopologicalSpace α) (S : TopologicalSpace α)
-variable [@IsLawson α _ L] [@IsScott α univ _ S]
+variable (L : TopologicalSpace X) (S : TopologicalSpace X)
+variable [@IsLawson X _ L] [@IsScott X univ _ S]
 
 lemma isLawson_le_isScott : L ≤ S := by
-  rw [@IsScott.topology_eq α univ _ S _, @IsLawson.topology_eq_lawson α _ L _]
+  rw [@IsScott.topology_eq X univ _ S _, @IsLawson.topology_eq_lawson X _ L _]
   exact inf_le_right
 
-lemma scottHausdorff_le_isLawson : scottHausdorff α univ ≤ L := by
-  rw [@IsLawson.topology_eq_lawson α _ L _]
+lemma scottHausdorff_le_isLawson : scottHausdorff X univ ≤ L := by
+  rw [@IsLawson.topology_eq_lawson X _ L _]
   exact scottHausdorff_le_lawson
 
 /-- An upper set is Lawson open if and only if it is Scott open -/
-lemma lawsonOpen_iff_scottOpen_of_isUpperSet' (s : Set α) (h : IsUpperSet s) :
+lemma lawsonOpen_iff_scottOpen_of_isUpperSet' (s : Set X) (h : IsUpperSet s) :
     IsOpen[L] s ↔ IsOpen[S] s := by
-  rw [@IsLawson.topology_eq_lawson α _ L _, @IsScott.topology_eq α univ _ S _]
+  rw [@IsLawson.topology_eq_lawson X _ L _, @IsScott.topology_eq X univ _ S _]
   exact lawsonOpen_iff_scottOpen_of_isUpperSet h
 
-lemma lawsonClosed_iff_scottClosed_of_isLowerSet (s : Set α) (h : IsLowerSet s) :
+lemma lawsonClosed_iff_scottClosed_of_isLowerSet (s : Set X) (h : IsLowerSet s) :
     IsClosed[L] s ↔ IsClosed[S] s := by
   rw [← @isOpen_compl_iff, ← isOpen_compl_iff,
     (lawsonOpen_iff_scottOpen_of_isUpperSet' L S _ (isUpperSet_compl.mpr h))]
 
 include S in
 /-- A lower set is Lawson closed if and only if it is closed under sups of directed sets -/
-lemma lawsonClosed_iff_dirSupClosed_of_isLowerSet (s : Set α) (h : IsLowerSet s) :
+lemma lawsonClosed_iff_dirSupClosed_of_isLowerSet (s : Set X) (h : IsLowerSet s) :
     IsClosed[L] s ↔ DirSupClosed s := by
   rw [lawsonClosed_iff_scottClosed_of_isLowerSet L S _ h,
     @IsScott.isClosed_iff_isLowerSet_and_dirSupClosed]
@@ -221,18 +221,18 @@ lemma lawsonClosed_iff_dirSupClosed_of_isLowerSet (s : Set α) (h : IsLowerSet s
 end Preorder
 
 namespace IsLawson
-variable [PartialOrder α] [TopologicalSpace α] [IsLawson α]
+variable [PartialOrder X] [TopologicalSpace X] [IsLawson X]
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The Lawson topology on a partial order is T₁. -/
 -- see Note [lower instance priority]
-instance (priority := 90) toT1Space : T1Space α where
+instance (priority := 90) toT1Space : T1Space X where
   t1 a := by
     simp +instances only [IsLawson.topology_eq_lawson]
     rw [← (Set.OrdConnected.upperClosure_inter_lowerClosure ordConnected_singleton),
       ← WithLawson.isClosed_preimage_ofLawson, preimage_inter]
-    have h₁ : IsClosed (WithLower.ofLower ⁻¹' (↑(upperClosure {a}) : Set α)) :=
-      IsLower.isClosed_upperClosure (α := WithLower α) (finite_singleton a)
+    have h₁ : IsClosed (WithLower.ofLower ⁻¹' (↑(upperClosure {a}) : Set X)) :=
+      IsLower.isClosed_upperClosure (α := WithLower X) (finite_singleton a)
     apply IsClosed.inter (lawsonClosed_of_lowerClosed _ h₁)
     rw [lowerClosure_singleton, LowerSet.coe_Iic, ← WithLawson.isClosed_preimage_ofLawson]
     exact lawsonClosed_of_scottClosed _ isClosed_Iic

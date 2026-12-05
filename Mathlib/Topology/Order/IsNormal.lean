@@ -24,13 +24,13 @@ public section
 open Set
 
 namespace Order
-variable {α β : Type*}
-  [LinearOrder α] [WellFoundedLT α] [TopologicalSpace α] [OrderTopology α]
-  [LinearOrder β] [WellFoundedLT β] [TopologicalSpace β] [OrderTopology β]
+variable {X Y : Type*}
+  [LinearOrder X] [WellFoundedLT X] [TopologicalSpace X] [OrderTopology X]
+  [LinearOrder Y] [WellFoundedLT Y] [TopologicalSpace Y] [OrderTopology Y]
 
 attribute [local instance]
   WellFoundedLT.toOrderBot WellFoundedLT.conditionallyCompleteLinearOrderBot in
-theorem IsNormal.continuous {f : α → β} (hf : IsNormal f) : Continuous f := by
+theorem IsNormal.continuous {f : X → Y} (hf : IsNormal f) : Continuous f := by
   rw [OrderTopology.continuous_iff]
   refine fun b ↦ ⟨?_, ((IsLowerSet.Iio b).preimage hf.strictMono.monotone).isOpen⟩
   rw [← isClosed_compl_iff, ← Set.preimage_compl, Set.compl_Ioi]
@@ -38,14 +38,14 @@ theorem IsNormal.continuous {f : α → β} (hf : IsNormal f) : Continuous f := 
   · exact ha ▸ isClosed_univ
   · obtain h | h := (f ⁻¹' Iic b).eq_empty_or_nonempty
     · exact h ▸ isClosed_empty
-    · have : Nonempty α := ⟨a⟩
-      have : Nonempty β := ⟨b⟩
+    · have : Nonempty X := ⟨a⟩
+      have : Nonempty Y := ⟨b⟩
       rw [hf.preimage_Iic h (ha ▸ bddAbove_Iio)]
       exact isClosed_Iic
 
 /-- A normal function between well-orders is equivalent to a strictly monotone,
 continuous function. -/
-theorem isNormal_iff_strictMono_and_continuous {f : α → β} :
+theorem isNormal_iff_strictMono_and_continuous {f : X → Y} :
     IsNormal f ↔ StrictMono f ∧ Continuous f where
   mp hf := ⟨hf.strictMono, hf.continuous⟩
   mpr := by

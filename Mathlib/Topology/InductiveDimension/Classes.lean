@@ -172,7 +172,7 @@ theorem ZeroDimensionalSpace.of_hasBasis
 
 instance [DiscreteTopology X] : ZeroDimensionalSpace X := by
   rw [zeroDimensionalSpace_iff_isTopologicalBasis_isClopen]
-  simpa using isTopologicalBasis_opens (α := X)
+  simpa using isTopologicalBasis_opens (X := X)
 
 instance [IndiscreteTopology X] : ZeroDimensionalSpace X := by
   refine ZeroDimensionalSpace.of_hasBasis fun x ↦ ?_

@@ -26,7 +26,7 @@ compact space, this type has nice properties.
 
 universe u v w
 
-variable {F : Type*} {α : Type u} {β : Type v} {γ : Type w} [TopologicalSpace α]
+variable {F : Type*} {X : Type u} {β : Type v} {γ : Type w} [TopologicalSpace X]
 
 open BoundedContinuousFunction Bornology
 
@@ -34,23 +34,23 @@ open scoped Topology
 
 open Filter Metric
 
-/-- `C₀(α, β)` is the type of continuous functions `α → β` which vanish at infinity from a
+/-- `C₀(X, β)` is the type of continuous functions `X → β` which vanish at infinity from a
 topological space to a metric space with a zero element.
 
-When possible, instead of parametrizing results over `(f : C₀(α, β))`,
-you should parametrize over `(F : Type*) [ZeroAtInftyContinuousMapClass F α β] (f : F)`.
+When possible, instead of parametrizing results over `(f : C₀(X, β))`,
+you should parametrize over `(F : Type*) [ZeroAtInftyContinuousMapClass F X β] (f : F)`.
 
 When you extend this structure, make sure to extend `ZeroAtInftyContinuousMapClass`. -/
-structure ZeroAtInftyContinuousMap (α : Type u) (β : Type v) [TopologicalSpace α] [Zero β]
-    [TopologicalSpace β] : Type max u v extends ContinuousMap α β where
+structure ZeroAtInftyContinuousMap (X : Type u) (β : Type v) [TopologicalSpace X] [Zero β]
+    [TopologicalSpace β] : Type max u v extends ContinuousMap X β where
   /-- The function tends to zero along the `cocompact` filter. -/
-  zero_at_infty' : Tendsto toFun (cocompact α) (𝓝 0)
+  zero_at_infty' : Tendsto toFun (cocompact X) (𝓝 0)
 
 @[inherit_doc]
-scoped[ZeroAtInfty] notation (priority := 2000) "C₀(" α ", " β ")" => ZeroAtInftyContinuousMap α β
+scoped[ZeroAtInfty] notation (priority := 2000) "C₀(" X ", " β ")" => ZeroAtInftyContinuousMap X β
 
 @[inherit_doc]
-scoped[ZeroAtInfty] notation α " →C₀ " β => ZeroAtInftyContinuousMap α β
+scoped[ZeroAtInfty] notation X " →C₀ " β => ZeroAtInftyContinuousMap X β
 
 open scoped ZeroAtInfty
 
@@ -71,8 +71,8 @@ export ZeroAtInftyContinuousMapClass (zero_at_infty)
 
 /-- Turn a bundled morphism with a `ZeroAtInftyContinuousMapClass` instance into a
 `ZeroAtInftyContinuousMap`. -/
-def ZeroAtInftyContinuousMap.ofClass [Zero β] [TopologicalSpace β] [FunLike F α β]
-    [ZeroAtInftyContinuousMapClass F α β] (f : F) : α →C₀ β :=
+def ZeroAtInftyContinuousMap.ofClass [Zero β] [TopologicalSpace β] [FunLike F X β]
+    [ZeroAtInftyContinuousMapClass F X β] (f : F) : X →C₀ β :=
   { ContinuousMap.ofClass f with
     zero_at_infty' := zero_at_infty f }
 
@@ -80,17 +80,17 @@ namespace ZeroAtInftyContinuousMap
 
 section Basics
 
-variable [TopologicalSpace β] [Zero β] [FunLike F α β] [ZeroAtInftyContinuousMapClass F α β]
+variable [TopologicalSpace β] [Zero β] [FunLike F X β] [ZeroAtInftyContinuousMapClass F X β]
 
 @[macro_inline]
-instance instFunLike : FunLike C₀(α, β) α β where
+instance instFunLike : FunLike C₀(X, β) X β where
   coe f := f.toFun
   coe_injective f g h := by
     obtain ⟨⟨_, _⟩, _⟩ := f
     obtain ⟨⟨_, _⟩, _⟩ := g
     congr
 
-instance instZeroAtInftyContinuousMapClass : ZeroAtInftyContinuousMapClass C₀(α, β) α β where
+instance instZeroAtInftyContinuousMapClass : ZeroAtInftyContinuousMapClass C₀(X, β) X β where
   map_continuous f := f.continuous_toFun
   zero_at_infty f := f.zero_at_infty'
 
@@ -98,23 +98,23 @@ instance instZeroAtInftyContinuousMapClass : ZeroAtInftyContinuousMapClass C₀(
 protected theorem coe_ofClass (f : F) : ⇑(ofClass f) = f := rfl
 
 @[simp]
-theorem coe_toContinuousMap (f : C₀(α, β)) : (f.toContinuousMap : α → β) = f :=
+theorem coe_toContinuousMap (f : C₀(X, β)) : (f.toContinuousMap : X → β) = f :=
   rfl
 
 @[ext]
-theorem ext {f g : C₀(α, β)} (h : ∀ x, f x = g x) : f = g :=
+theorem ext {f g : C₀(X, β)} (h : ∀ x, f x = g x) : f = g :=
   DFunLike.ext _ _ h
 
 @[simp]
-lemma coe_mk {f : α → β} (hf : Continuous f) (hf' : Tendsto f (cocompact α) (𝓝 0)) :
+lemma coe_mk {f : X → β} (hf : Continuous f) (hf' : Tendsto f (cocompact X) (𝓝 0)) :
     { toFun := f,
       continuous_toFun := hf,
-      zero_at_infty' := hf' : ZeroAtInftyContinuousMap α β } = f :=
+      zero_at_infty' := hf' : ZeroAtInftyContinuousMap X β } = f :=
   rfl
 
 /-- Copy of a `ZeroAtInftyContinuousMap` with a new `toFun` equal to the old one. Useful
 to fix definitional equalities. -/
-protected def copy (f : C₀(α, β)) (f' : α → β) (h : f' = f) : C₀(α, β) where
+protected def copy (f : C₀(X, β)) (f' : X → β) (h : f' = f) : C₀(X, β) where
   toFun := f'
   continuous_toFun := by
     rw [h]
@@ -124,31 +124,31 @@ protected def copy (f : C₀(α, β)) (f' : α → β) (h : f' = f) : C₀(α, �
     exact f.zero_at_infty'
 
 @[simp]
-theorem coe_copy (f : C₀(α, β)) (f' : α → β) (h : f' = f) : ⇑(f.copy f' h) = f' :=
+theorem coe_copy (f : C₀(X, β)) (f' : X → β) (h : f' = f) : ⇑(f.copy f' h) = f' :=
   rfl
 
-theorem copy_eq (f : C₀(α, β)) (f' : α → β) (h : f' = f) : f.copy f' h = f :=
+theorem copy_eq (f : C₀(X, β)) (f' : X → β) (h : f' = f) : f.copy f' h = f :=
   DFunLike.ext' h
 
-theorem eq_of_empty [IsEmpty α] (f g : C₀(α, β)) : f = g :=
+theorem eq_of_empty [IsEmpty X] (f g : C₀(X, β)) : f = g :=
   ext <| IsEmpty.elim ‹_›
 
 /-- A continuous function on a compact space is automatically a continuous function vanishing at
 infinity. -/
 @[simps]
-def ContinuousMap.liftZeroAtInfty [CompactSpace α] : C(α, β) ≃ C₀(α, β) where
+def ContinuousMap.liftZeroAtInfty [CompactSpace X] : C(X, β) ≃ C₀(X, β) where
   toFun f :=
     { toFun := f
       zero_at_infty' := by simp }
   invFun f := f.toContinuousMap
 
-lemma ContinuousMap.liftZeroAtInfty_symm_apply_apply [CompactSpace α] (f : C₀(α, β)) (a : α) :
+lemma ContinuousMap.liftZeroAtInfty_symm_apply_apply [CompactSpace X] (f : C₀(X, β)) (a : X) :
     liftZeroAtInfty.symm f a = f a := rfl
 
 /-- A continuous function on a compact space is automatically a continuous function vanishing at
 infinity. This is not an instance to avoid type class loops. -/
-lemma zeroAtInftyContinuousMapClass.ofCompact {G : Type*} [FunLike G α β]
-    [ContinuousMapClass G α β] [CompactSpace α] : ZeroAtInftyContinuousMapClass G α β where
+lemma zeroAtInftyContinuousMapClass.ofCompact {G : Type*} [FunLike G X β]
+    [ContinuousMapClass G X β] [CompactSpace X] : ZeroAtInftyContinuousMapClass G X β where
   map_continuous := map_continuous
   zero_at_infty := by simp
 
@@ -157,105 +157,105 @@ end Basics
 /-! ### Algebraic structure
 
 Whenever `β` has suitable algebraic structure and a compatible topological structure, then
-`C₀(α, β)` inherits a corresponding algebraic structure. The primary exception to this is that
-`C₀(α, β)` will not have a multiplicative identity.
+`C₀(X, β)` inherits a corresponding algebraic structure. The primary exception to this is that
+`C₀(X, β)` will not have a multiplicative identity.
 -/
 
 section AlgebraicStructure
 
-variable [TopologicalSpace β] (x : α)
+variable [TopologicalSpace β] (x : X)
 
-instance instZero [Zero β] : Zero C₀(α, β) :=
+instance instZero [Zero β] : Zero C₀(X, β) :=
   ⟨⟨0, tendsto_const_nhds⟩⟩
 
-instance [Zero β] : IsZeroApply C₀(α, β) where
+instance [Zero β] : IsZeroApply C₀(X, β) where
 
-instance instInhabited [Zero β] : Inhabited C₀(α, β) :=
+instance instInhabited [Zero β] : Inhabited C₀(X, β) :=
   ⟨0⟩
 
 @[deprecated FunLike.coe_zero +typeChanged (since := "2026-10-20")]
-theorem coe_zero [Zero β] : ⇑(0 : C₀(α, β)) = 0 :=
+theorem coe_zero [Zero β] : ⇑(0 : C₀(X, β)) = 0 :=
   rfl
 
 @[deprecated zero_apply +typeChanged (since := "2026-10-20")]
-protected theorem zero_apply [Zero β] : (0 : C₀(α, β)) x = 0 :=
+protected theorem zero_apply [Zero β] : (0 : C₀(X, β)) x = 0 :=
   rfl
 
-instance instMul [MulZeroClass β] [ContinuousMul β] : Mul C₀(α, β) :=
+instance instMul [MulZeroClass β] [ContinuousMul β] : Mul C₀(X, β) :=
   ⟨fun f g =>
     ⟨f.toContinuousMap * g.toContinuousMap,
       by simpa only [mul_zero] using! (zero_at_infty f).mul (zero_at_infty g)⟩⟩
 
-instance [MulZeroClass β] [ContinuousMul β] : IsMulApply C₀(α, β) where
+instance [MulZeroClass β] [ContinuousMul β] : IsMulApply C₀(X, β) where
 
 @[deprecated FunLike.coe_mul +typeChanged (since := "2026-10-20")]
-theorem coe_mul [MulZeroClass β] [ContinuousMul β] (f g : C₀(α, β)) : ⇑(f * g) = f * g :=
+theorem coe_mul [MulZeroClass β] [ContinuousMul β] (f g : C₀(X, β)) : ⇑(f * g) = f * g :=
   rfl
 
 @[deprecated _root_.mul_apply +typeChanged (since := "2026-10-20")]
 protected
-theorem mul_apply [MulZeroClass β] [ContinuousMul β] (f g : C₀(α, β)) : (f * g) x = f x * g x :=
+theorem mul_apply [MulZeroClass β] [ContinuousMul β] (f g : C₀(X, β)) : (f * g) x = f x * g x :=
   rfl
 
-instance instMulZeroClass [MulZeroClass β] [ContinuousMul β] : MulZeroClass C₀(α, β) :=
+instance instMulZeroClass [MulZeroClass β] [ContinuousMul β] : MulZeroClass C₀(X, β) :=
   fast_instance% FunLike.mulZeroClass
 
 instance instSemigroupWithZero [SemigroupWithZero β] [ContinuousMul β] :
-    SemigroupWithZero C₀(α, β) := fast_instance% FunLike.semigroupWithZero
+    SemigroupWithZero C₀(X, β) := fast_instance% FunLike.semigroupWithZero
 
-instance instAdd [AddZeroClass β] [ContinuousAdd β] : Add C₀(α, β) :=
+instance instAdd [AddZeroClass β] [ContinuousAdd β] : Add C₀(X, β) :=
   ⟨fun f g => ⟨f.toContinuousMap + g.toContinuousMap,
     by simpa only [add_zero] using! (zero_at_infty f).add (zero_at_infty g)⟩⟩
 
-instance [AddZeroClass β] [ContinuousAdd β] : IsAddApply C₀(α, β) where
+instance [AddZeroClass β] [ContinuousAdd β] : IsAddApply C₀(X, β) where
 
 @[deprecated FunLike.coe_add +typeChanged (since := "2026-10-20")]
-theorem coe_add [AddZeroClass β] [ContinuousAdd β] (f g : C₀(α, β)) : ⇑(f + g) = f + g :=
+theorem coe_add [AddZeroClass β] [ContinuousAdd β] (f g : C₀(X, β)) : ⇑(f + g) = f + g :=
   rfl
 
 @[deprecated _root_.add_apply +typeChanged (since := "2026-10-20")]
-theorem add_apply [AddZeroClass β] [ContinuousAdd β] (f g : C₀(α, β)) : (f + g) x = f x + g x :=
+theorem add_apply [AddZeroClass β] [ContinuousAdd β] (f g : C₀(X, β)) : (f + g) x = f x + g x :=
   rfl
 
-instance instAddZeroClass [AddZeroClass β] [ContinuousAdd β] : AddZeroClass C₀(α, β) :=
+instance instAddZeroClass [AddZeroClass β] [ContinuousAdd β] : AddZeroClass C₀(X, β) :=
   fast_instance% FunLike.addZeroClass
 
 instance instSMul [Zero β] {R : Type*} [SMulZeroClass R β] [ContinuousConstSMul R β] :
-    SMul R C₀(α, β) :=
+    SMul R C₀(X, β) :=
   ⟨fun r f => ⟨r • f.toContinuousMap, by simpa [smul_zero] using! (zero_at_infty f).const_smul r⟩⟩
 
 instance [Zero β] {R : Type*} [SMulZeroClass R β] [ContinuousConstSMul R β] :
-    IsSMulApply R C₀(α, β) where
+    IsSMulApply R C₀(X, β) where
 
 @[deprecated FunLike.coe_smul +typeChanged (since := "2026-10-20")]
 theorem coe_smul [Zero β] {R : Type*} [SMulZeroClass R β] [ContinuousConstSMul R β] (r : R)
-    (f : C₀(α, β)) : ⇑(r • f) = r • ⇑f :=
+    (f : C₀(X, β)) : ⇑(r • f) = r • ⇑f :=
   rfl
 
 @[deprecated _root_.smul_apply +typeChanged (since := "2026-10-20")]
 theorem smul_apply [Zero β] {R : Type*} [SMulZeroClass R β] [ContinuousConstSMul R β]
-    (r : R) (f : C₀(α, β)) (x : α) : (r • f) x = r • f x :=
+    (r : R) (f : C₀(X, β)) (x : X) : (r • f) x = r • f x :=
   rfl
 
 section AddMonoid
 
-variable [AddMonoid β] [ContinuousAdd β] (f g : C₀(α, β))
+variable [AddMonoid β] [ContinuousAdd β] (f g : C₀(X, β))
 
-instance instAddMonoid : AddMonoid C₀(α, β) := fast_instance% FunLike.addMonoid
+instance instAddMonoid : AddMonoid C₀(X, β) := fast_instance% FunLike.addMonoid
 
 end AddMonoid
 
-instance instAddCommMonoid [AddCommMonoid β] [ContinuousAdd β] : AddCommMonoid C₀(α, β) :=
+instance instAddCommMonoid [AddCommMonoid β] [ContinuousAdd β] : AddCommMonoid C₀(X, β) :=
   fast_instance% FunLike.addCommMonoid
 
 section AddGroup
 
-variable [AddGroup β] [IsTopologicalAddGroup β] (f g : C₀(α, β))
+variable [AddGroup β] [IsTopologicalAddGroup β] (f g : C₀(X, β))
 
-instance instNeg : Neg C₀(α, β) :=
+instance instNeg : Neg C₀(X, β) :=
   ⟨fun f => ⟨-f.toContinuousMap, by simpa only [neg_zero] using! (zero_at_infty f).neg⟩⟩
 
-instance : IsNegApply C₀(α, β) where
+instance : IsNegApply C₀(X, β) where
 
 @[deprecated FunLike.coe_neg +typeChanged (since := "2026-10-20")]
 theorem coe_neg : ⇑(-f) = -f :=
@@ -265,11 +265,11 @@ theorem coe_neg : ⇑(-f) = -f :=
 theorem neg_apply : (-f) x = -f x :=
   rfl
 
-instance instSub : Sub C₀(α, β) :=
+instance instSub : Sub C₀(X, β) :=
   ⟨fun f g => ⟨f.toContinuousMap - g.toContinuousMap,
     by simpa only [sub_zero] using! (zero_at_infty f).sub (zero_at_infty g)⟩⟩
 
-instance : IsSubApply C₀(α, β) where
+instance : IsSubApply C₀(X, β) where
 
 @[deprecated FunLike.coe_sub +typeChanged (since := "2026-10-20")]
 theorem coe_sub : ⇑(f - g) = f - g :=
@@ -279,60 +279,60 @@ theorem coe_sub : ⇑(f - g) = f - g :=
 theorem sub_apply : (f - g) x = f x - g x :=
   rfl
 
-instance instAddGroup : AddGroup C₀(α, β) := fast_instance% FunLike.addGroup
+instance instAddGroup : AddGroup C₀(X, β) := fast_instance% FunLike.addGroup
 
 end AddGroup
 
-instance instAddCommGroup [AddCommGroup β] [IsTopologicalAddGroup β] : AddCommGroup C₀(α, β) :=
+instance instAddCommGroup [AddCommGroup β] [IsTopologicalAddGroup β] : AddCommGroup C₀(X, β) :=
   fast_instance% FunLike.addCommGroup
 
 instance instIsCentralScalar [Zero β] {R : Type*} [Zero R] [SMulWithZero R β] [SMulWithZero Rᵐᵒᵖ β]
-    [ContinuousConstSMul R β] [IsCentralScalar R β] : IsCentralScalar R C₀(α, β) :=
+    [ContinuousConstSMul R β] [IsCentralScalar R β] : IsCentralScalar R C₀(X, β) :=
   FunLike.isCentralScalar
 
 instance instIsScalarTower' [Zero β] {R S : Type*} [Zero R] [Zero S] [SMulWithZero R β]
     [SMulWithZero S β] [ContinuousConstSMul R β] [ContinuousConstSMul S β] [SMul R S]
-    [IsScalarTower R S β] : IsScalarTower R S C₀(α, β) := FunLike.isScalarTower
+    [IsScalarTower R S β] : IsScalarTower R S C₀(X, β) := FunLike.isScalarTower
 
 instance instSMulCommClass' [Zero β] {R S : Type*} [Zero R] [Zero S] [SMulWithZero R β]
     [SMulWithZero S β] [ContinuousConstSMul R β] [ContinuousConstSMul S β] [SMulCommClass R S β] :
-    SMulCommClass R S C₀(α, β) := FunLike.smulCommClass
+    SMulCommClass R S C₀(X, β) := FunLike.smulCommClass
 
 instance instSMulWithZero [Zero β] {R : Type*} [Zero R] [SMulWithZero R β]
-    [ContinuousConstSMul R β] : SMulWithZero R C₀(α, β) := fast_instance% FunLike.smulWithZero
+    [ContinuousConstSMul R β] : SMulWithZero R C₀(X, β) := fast_instance% FunLike.smulWithZero
 
 instance instMulActionWithZero [Zero β] {R : Type*} [MonoidWithZero R] [MulActionWithZero R β]
-    [ContinuousConstSMul R β] : MulActionWithZero R C₀(α, β) := fast_instance%
+    [ContinuousConstSMul R β] : MulActionWithZero R C₀(X, β) := fast_instance%
   FunLike.mulActionWithZero
 
 instance instModule [AddCommMonoid β] [ContinuousAdd β] {R : Type*} [Semiring R] [Module R β]
-    [ContinuousConstSMul R β] : Module R C₀(α, β) := fast_instance% FunLike.module
+    [ContinuousConstSMul R β] : Module R C₀(X, β) := fast_instance% FunLike.module
 
 instance instNonUnitalNonAssocSemiring [NonUnitalNonAssocSemiring β] [IsTopologicalSemiring β] :
-    NonUnitalNonAssocSemiring C₀(α, β) := fast_instance% FunLike.nonUnitalNonAssocSemiring
+    NonUnitalNonAssocSemiring C₀(X, β) := fast_instance% FunLike.nonUnitalNonAssocSemiring
 
 instance instNonUnitalSemiring [NonUnitalSemiring β] [IsTopologicalSemiring β] :
-    NonUnitalSemiring C₀(α, β) := fast_instance% FunLike.nonUnitalSemiring
+    NonUnitalSemiring C₀(X, β) := fast_instance% FunLike.nonUnitalSemiring
 
 instance instNonUnitalCommSemiring [NonUnitalCommSemiring β] [IsTopologicalSemiring β] :
-    NonUnitalCommSemiring C₀(α, β) := fast_instance% FunLike.nonUnitalCommSemiring
+    NonUnitalCommSemiring C₀(X, β) := fast_instance% FunLike.nonUnitalCommSemiring
 
 instance instNonUnitalNonAssocRing [NonUnitalNonAssocRing β] [IsTopologicalRing β] :
-    NonUnitalNonAssocRing C₀(α, β) := fast_instance% FunLike.nonUnitalNonAssocRing
+    NonUnitalNonAssocRing C₀(X, β) := fast_instance% FunLike.nonUnitalNonAssocRing
 
-instance instNonUnitalRing [NonUnitalRing β] [IsTopologicalRing β] : NonUnitalRing C₀(α, β) :=
+instance instNonUnitalRing [NonUnitalRing β] [IsTopologicalRing β] : NonUnitalRing C₀(X, β) :=
   fast_instance% FunLike.nonUnitalRing
 
 instance instNonUnitalCommRing [NonUnitalCommRing β] [IsTopologicalRing β] :
-    NonUnitalCommRing C₀(α, β) := fast_instance% FunLike.nonUnitalCommRing
+    NonUnitalCommRing C₀(X, β) := fast_instance% FunLike.nonUnitalCommRing
 
 instance instIsScalarTower {R : Type*} [Semiring R] [NonUnitalNonAssocSemiring β]
     [IsTopologicalSemiring β] [Module R β] [ContinuousConstSMul R β] [IsScalarTower R β β] :
-    IsScalarTower R C₀(α, β) C₀(α, β) := FunLike.isScalarTowerSelf
+    IsScalarTower R C₀(X, β) C₀(X, β) := FunLike.isScalarTowerSelf
 
 instance instSMulCommClass {R : Type*} [Semiring R] [NonUnitalNonAssocSemiring β]
     [IsTopologicalSemiring β] [Module R β] [ContinuousConstSMul R β] [SMulCommClass R β β] :
-    SMulCommClass R C₀(α, β) C₀(α, β) := FunLike.smulCommClassSelf
+    SMulCommClass R C₀(X, β) C₀(X, β) := FunLike.smulCommClassSelf
 
 end AlgebraicStructure
 
@@ -348,20 +348,20 @@ end Uniform
 
 /-! ### Metric structure
 
-When `β` is a metric space, then every element of `C₀(α, β)` is bounded, and so there is a natural
-inclusion map `ZeroAtInftyContinuousMap.toBCF : C₀(α, β) → (α →ᵇ β)`. Via this map `C₀(α, β)`
-inherits a metric as the pullback of the metric on `α →ᵇ β`. Moreover, this map has closed range
-in `α →ᵇ β` and consequently `C₀(α, β)` is a complete space whenever `β` is complete.
+When `β` is a metric space, then every element of `C₀(X, β)` is bounded, and so there is a natural
+inclusion map `ZeroAtInftyContinuousMap.toBCF : C₀(X, β) → (X →ᵇ β)`. Via this map `C₀(X, β)`
+inherits a metric as the pullback of the metric on `X →ᵇ β`. Moreover, this map has closed range
+in `X →ᵇ β` and consequently `C₀(X, β)` is a complete space whenever `β` is complete.
 -/
 
 section Metric
 
 open Metric Set
 
-variable [PseudoMetricSpace β] [Zero β] [FunLike F α β] [ZeroAtInftyContinuousMapClass F α β]
+variable [PseudoMetricSpace β] [Zero β] [FunLike F X β] [ZeroAtInftyContinuousMapClass F X β]
 
-protected theorem bounded (f : F) : ∃ C, ∀ x y : α, dist ((f : α → β) x) (f y) ≤ C := by
-  obtain ⟨K : Set α, hK₁, hK₂⟩ := mem_cocompact.mp
+protected theorem bounded (f : F) : ∃ C, ∀ x y : X, dist ((f : X → β) x) (f y) ≤ C := by
+  obtain ⟨K : Set X, hK₁, hK₂⟩ := mem_cocompact.mp
     (tendsto_def.mp (zero_at_infty (f : F)) _ (closedBall_mem_nhds (0 : β) zero_lt_one))
   obtain ⟨C, hC⟩ := (hK₁.image (map_continuous f)).isBounded.subset_closedBall (0 : β)
   refine ⟨max C 1 + max C 1, fun x y => ?_⟩
@@ -373,65 +373,65 @@ protected theorem bounded (f : F) : ∃ C, ∀ x y : α, dist ((f : α → β) x
   exact (dist_triangle (f x) 0 (f y)).trans
     (add_le_add (mem_closedBall.mp <| this x) (mem_closedBall'.mp <| this y))
 
-theorem isBounded_range (f : C₀(α, β)) : IsBounded (range f) :=
+theorem isBounded_range (f : C₀(X, β)) : IsBounded (range f) :=
   isBounded_range_iff.2 (ZeroAtInftyContinuousMap.bounded f)
 
-theorem isBounded_image (f : C₀(α, β)) (s : Set α) : IsBounded (f '' s) :=
+theorem isBounded_image (f : C₀(X, β)) (s : Set X) : IsBounded (f '' s) :=
   f.isBounded_range.subset <| image_subset_range _ _
 
-instance (priority := 100) instBoundedContinuousMapClass : BoundedContinuousMapClass F α β :=
-  { ‹ZeroAtInftyContinuousMapClass F α β› with
+instance (priority := 100) instBoundedContinuousMapClass : BoundedContinuousMapClass F X β :=
+  { ‹ZeroAtInftyContinuousMapClass F X β› with
     map_bounded := fun f => ZeroAtInftyContinuousMap.bounded f }
 
 /-- Construct a bounded continuous function from a continuous function vanishing at infinity. -/
-def toBCF (f : C₀(α, β)) : α →ᵇ β :=
+def toBCF (f : C₀(X, β)) : X →ᵇ β :=
   ⟨f.toContinuousMap, map_bounded f⟩
 
 @[simp]
-lemma toBCF_apply (f : C₀(α, β)) (a : α) : f.toBCF a = f a := rfl
+lemma toBCF_apply (f : C₀(X, β)) (a : X) : f.toBCF a = f a := rfl
 
 section
 
-variable (α) (β)
+variable (X) (β)
 
-theorem toBCF_injective : Function.Injective (toBCF : C₀(α, β) → α →ᵇ β) := fun f g h => by
+theorem toBCF_injective : Function.Injective (toBCF : C₀(X, β) → X →ᵇ β) := fun f g h => by
   ext x
   simpa only using! congr($h x)
 
 end
 
-variable {f g : C₀(α, β)}
+variable {f g : C₀(X, β)}
 
 /-- The type of continuous functions vanishing at infinity, with the uniform distance induced by the
 inclusion `ZeroAtInftyContinuousMap.toBCF`, is a pseudo-metric space. -/
-noncomputable instance instPseudoMetricSpace : PseudoMetricSpace C₀(α, β) := fast_instance%
+noncomputable instance instPseudoMetricSpace : PseudoMetricSpace C₀(X, β) := fast_instance%
   PseudoMetricSpace.induced toBCF inferInstance
 
 /-- The type of continuous functions vanishing at infinity, with the uniform distance induced by the
 inclusion `ZeroAtInftyContinuousMap.toBCF`, is a metric space. -/
 noncomputable instance instMetricSpace {β : Type*} [MetricSpace β] [Zero β] :
-    MetricSpace C₀(α, β) := fast_instance%
-  MetricSpace.induced _ (toBCF_injective α β) inferInstance
+    MetricSpace C₀(X, β) := fast_instance%
+  MetricSpace.induced _ (toBCF_injective X β) inferInstance
 
 @[simp]
-theorem dist_toBCF_eq_dist {f g : C₀(α, β)} : dist f.toBCF g.toBCF = dist f g :=
+theorem dist_toBCF_eq_dist {f g : C₀(X, β)} : dist f.toBCF g.toBCF = dist f g :=
   rfl
 
 open BoundedContinuousFunction
 
-/-- Convergence in the metric on `C₀(α, β)` is uniform convergence. -/
-theorem tendsto_iff_tendstoUniformly {ι : Type*} {F : ι → C₀(α, β)} {f : C₀(α, β)} {l : Filter ι} :
+/-- Convergence in the metric on `C₀(X, β)` is uniform convergence. -/
+theorem tendsto_iff_tendstoUniformly {ι : Type*} {F : ι → C₀(X, β)} {f : C₀(X, β)} {l : Filter ι} :
     Tendsto F l (𝓝 f) ↔ TendstoUniformly (fun i => F i) f l := by
   simpa only [Metric.tendsto_nhds] using!
     @BoundedContinuousFunction.tendsto_iff_tendstoUniformly _ _ _ _ _ (fun i => (F i).toBCF)
       f.toBCF l
 
-theorem isometry_toBCF : Isometry (toBCF : C₀(α, β) → α →ᵇ β) := by tauto
+theorem isometry_toBCF : Isometry (toBCF : C₀(X, β) → X →ᵇ β) := by tauto
 
-theorem isClosed_range_toBCF : IsClosed (range (toBCF : C₀(α, β) → α →ᵇ β)) := by
+theorem isClosed_range_toBCF : IsClosed (range (toBCF : C₀(X, β) → X →ᵇ β)) := by
   refine isClosed_iff_clusterPt.mpr fun f hf => ?_
   rw [clusterPt_principal_iff] at hf
-  have : Tendsto f (cocompact α) (𝓝 0) := by
+  have : Tendsto f (cocompact X) (𝓝 0) := by
     refine Metric.tendsto_nhds.mpr fun ε hε => ?_
     obtain ⟨_, hg, g, rfl⟩ := hf (ball f (ε / 2)) (ball_mem_nhds f <| half_pos hε)
     refine (Metric.tendsto_nhds.mp (zero_at_infty g) (ε / 2) (half_pos hε)).mp
@@ -444,7 +444,7 @@ theorem isClosed_range_toBCF : IsClosed (range (toBCF : C₀(α, β) → α →�
 
 /-- Continuous functions vanishing at infinity taking values in a complete space form a
 complete space. -/
-instance instCompleteSpace [CompleteSpace β] : CompleteSpace C₀(α, β) :=
+instance instCompleteSpace [CompleteSpace β] : CompleteSpace C₀(X, β) :=
   (completeSpace_iff_isComplete_range isometry_toBCF.isUniformInducing).mpr
     isClosed_range_toBCF.isComplete
 
@@ -454,29 +454,29 @@ section Norm
 
 /-! ### Normed space
 
-The norm structure on `C₀(α, β)` is the one induced by the inclusion `toBCF : C₀(α, β) → (α →ᵇ b)`,
-viewed as an additive monoid homomorphism. Then `C₀(α, β)` is naturally a normed space over a normed
+The norm structure on `C₀(X, β)` is the one induced by the inclusion `toBCF : C₀(X, β) → (X →ᵇ b)`,
+viewed as an additive monoid homomorphism. Then `C₀(X, β)` is naturally a normed space over a normed
 field `𝕜` whenever `β` is as well.
 -/
 
 section NormedSpace
 
 noncomputable instance instSeminormedAddCommGroup [SeminormedAddCommGroup β] :
-    SeminormedAddCommGroup C₀(α, β) := fast_instance%
-  SeminormedAddCommGroup.induced _ _ (⟨⟨toBCF, rfl⟩, fun _ _ => rfl⟩ : C₀(α, β) →+ α →ᵇ β)
+    SeminormedAddCommGroup C₀(X, β) := fast_instance%
+  SeminormedAddCommGroup.induced _ _ (⟨⟨toBCF, rfl⟩, fun _ _ => rfl⟩ : C₀(X, β) →+ X →ᵇ β)
 
 noncomputable instance instNormedAddCommGroup [NormedAddCommGroup β] :
-    NormedAddCommGroup C₀(α, β) := fast_instance%
-  NormedAddCommGroup.induced _ _ (⟨⟨toBCF, rfl⟩, fun _ _ => rfl⟩ : C₀(α, β) →+ α →ᵇ β)
-    (toBCF_injective α β)
+    NormedAddCommGroup C₀(X, β) := fast_instance%
+  NormedAddCommGroup.induced _ _ (⟨⟨toBCF, rfl⟩, fun _ _ => rfl⟩ : C₀(X, β) →+ X →ᵇ β)
+    (toBCF_injective X β)
 
 variable [SeminormedAddCommGroup β] {𝕜 : Type*} [NormedField 𝕜] [NormedSpace 𝕜 β]
 
 @[simp]
-theorem norm_toBCF_eq_norm {f : C₀(α, β)} : ‖f.toBCF‖ = ‖f‖ :=
+theorem norm_toBCF_eq_norm {f : C₀(X, β)} : ‖f.toBCF‖ = ‖f‖ :=
   rfl
 
-noncomputable instance : NormedSpace 𝕜 C₀(α, β) where
+noncomputable instance : NormedSpace 𝕜 C₀(X, β) where
   norm_smul_le k f := norm_smul_le k f.toBCF
 
 end NormedSpace
@@ -484,20 +484,20 @@ end NormedSpace
 section NormedRing
 
 noncomputable instance instNonUnitalSeminormedRing [NonUnitalSeminormedRing β] :
-    NonUnitalSeminormedRing C₀(α, β) :=
+    NonUnitalSeminormedRing C₀(X, β) :=
   { instNonUnitalRing, instSeminormedAddCommGroup with
     norm_mul_le f g := norm_mul_le f.toBCF g.toBCF }
 
 noncomputable instance instNonUnitalNormedRing [NonUnitalNormedRing β] :
-    NonUnitalNormedRing C₀(α, β) :=
+    NonUnitalNormedRing C₀(X, β) :=
   { instNonUnitalSeminormedRing, instNormedAddCommGroup with }
 
 noncomputable instance instNonUnitalSeminormedCommRing [NonUnitalSeminormedCommRing β] :
-    NonUnitalSeminormedCommRing C₀(α, β) :=
+    NonUnitalSeminormedCommRing C₀(X, β) :=
   { instNonUnitalSeminormedRing, instNonUnitalCommRing with }
 
 noncomputable instance instNonUnitalNormedCommRing [NonUnitalNormedCommRing β] :
-    NonUnitalNormedCommRing C₀(α, β) :=
+    NonUnitalNormedCommRing C₀(X, β) :=
   { instNonUnitalNormedRing, instNonUnitalCommRing with }
 
 end NormedRing
@@ -508,17 +508,17 @@ section Star
 
 /-! ### Star structure
 
-It is possible to equip `C₀(α, β)` with a pointwise `star` operation whenever there is a continuous
+It is possible to equip `C₀(X, β)` with a pointwise `star` operation whenever there is a continuous
 `star : β → β` for which `star (0 : β) = 0`. We don't have quite this weak a typeclass, but
 `StarAddMonoid` is close enough.
 
-The `StarAddMonoid` and `NormedStarGroup` classes on `C₀(α, β)` are inherited from their
-counterparts on `α →ᵇ β`. Ultimately, when `β` is a C⋆-ring, then so is `C₀(α, β)`.
+The `StarAddMonoid` and `NormedStarGroup` classes on `C₀(X, β)` are inherited from their
+counterparts on `X →ᵇ β`. Ultimately, when `β` is a C⋆-ring, then so is `C₀(X, β)`.
 -/
 
 variable [TopologicalSpace β] [AddMonoid β] [StarAddMonoid β] [ContinuousStar β]
 
-instance instStar : Star C₀(α, β) where
+instance instStar : Star C₀(X, β) where
   star f :=
     { toFun := fun x => star (f x)
       continuous_toFun := (map_continuous f).star
@@ -526,13 +526,13 @@ instance instStar : Star C₀(α, β) where
         simpa only [star_zero] using! (continuous_star.tendsto (0 : β)).comp (zero_at_infty f) }
 
 @[simp]
-theorem coe_star (f : C₀(α, β)) : ⇑(star f) = star (⇑f) :=
+theorem coe_star (f : C₀(X, β)) : ⇑(star f) = star (⇑f) :=
   rfl
 
-theorem star_apply (f : C₀(α, β)) (x : α) : (star f) x = star (f x) :=
+theorem star_apply (f : C₀(X, β)) (x : X) : (star f) x = star (f x) :=
   rfl
 
-instance instStarAddMonoid [ContinuousAdd β] : StarAddMonoid C₀(α, β) where
+instance instStarAddMonoid [ContinuousAdd β] : StarAddMonoid C₀(X, β) where
   star_involutive f := ext fun x => star_star (f x)
   star_add f g := ext fun x => star_add (f x) (g x)
 
@@ -542,7 +542,7 @@ section NormedStar
 
 variable [NormedAddCommGroup β] [StarAddMonoid β] [NormedStarGroup β]
 
-instance instNormedStarGroup : NormedStarGroup C₀(α, β) where
+instance instNormedStarGroup : NormedStarGroup C₀(X, β) where
   norm_star_le f := (norm_star f.toBCF :).le
 
 end NormedStar
@@ -552,7 +552,7 @@ section StarModule
 variable {𝕜 : Type*} [Zero 𝕜] [Star 𝕜] [AddMonoid β] [StarAddMonoid β] [TopologicalSpace β]
   [ContinuousStar β] [SMulWithZero 𝕜 β] [ContinuousConstSMul 𝕜 β] [StarModule 𝕜 β]
 
-instance instStarModule : StarModule 𝕜 C₀(α, β) where
+instance instStarModule : StarModule 𝕜 C₀(X, β) where
   star_smul k f := ext fun x => star_smul k (f x)
 
 end StarModule
@@ -562,7 +562,7 @@ section StarRing
 variable [NonUnitalSemiring β] [StarRing β] [TopologicalSpace β] [ContinuousStar β]
   [IsTopologicalSemiring β]
 
-instance instStarRing : StarRing C₀(α, β) :=
+instance instStarRing : StarRing C₀(X, β) :=
   { ZeroAtInftyContinuousMap.instStarAddMonoid with
     star_mul := fun f g => ext fun x => star_mul (f x) (g x) }
 
@@ -570,7 +570,7 @@ end StarRing
 
 section CStarRing
 
-instance instCStarRing [NonUnitalNormedRing β] [StarRing β] [CStarRing β] : CStarRing C₀(α, β) where
+instance instCStarRing [NonUnitalNormedRing β] [StarRing β] [CStarRing β] : CStarRing C₀(X, β) where
   norm_mul_self_le f := CStarRing.norm_mul_self_le (x := f.toBCF)
 
 end CStarRing
@@ -583,7 +583,7 @@ category of topological spaces with morphisms given by `CocompactMap`s.
 
 variable {δ : Type*} [TopologicalSpace β] [TopologicalSpace γ] [TopologicalSpace δ]
 
-local notation α " →co " β => CocompactMap α β
+local notation X " →co " β => CocompactMap X β
 
 section
 
@@ -604,7 +604,7 @@ theorem comp_id (f : C₀(γ, δ)) : f.comp (CocompactMap.id γ) = f :=
   ext fun _ => rfl
 
 @[simp]
-theorem comp_assoc (f : C₀(γ, δ)) (g : β →co γ) (h : α →co β) :
+theorem comp_assoc (f : C₀(γ, δ)) (g : β →co γ) (h : X →co β) :
     (f.comp g).comp h = f.comp (g.comp h) :=
   rfl
 

@@ -14,11 +14,11 @@ public import Mathlib.Topology.MetricSpace.Bounded
 /-!
 # Lipschitz continuous functions
 
-A map `f : α → β` between two (extended) metric spaces is called *Lipschitz continuous*
+A map `f : X → Y` between two (extended) metric spaces is called *Lipschitz continuous*
 with constant `K ≥ 0` if for all `x, y` we have `edist (f x) (f y) ≤ K * edist x y`.
 For a metric space, the latter inequality is equivalent to `dist (f x) (f y) ≤ K * dist x y`.
 There is also a version asserting this inequality only for `x` and `y` in some set `s`.
-Finally, `f : α → β` is called *locally Lipschitz continuous* if each `x : α` has a neighbourhood
+Finally, `f : X → Y` is called *locally Lipschitz continuous* if each `x : X` has a neighbourhood
 on which `f` is Lipschitz continuous (with some constant).
 
 In this file we specialize various facts about Lipschitz continuous maps
@@ -39,17 +39,17 @@ universe u v w x
 
 open Filter Function Set NNReal ENNReal Bornology
 
-variable {α : Type u} {β : Type v} {γ : Type w} {ι : Type x}
+variable {X : Type u} {Y : Type v} {Z : Type w} {ι : Type x}
 
-theorem lipschitzWith_iff_dist_le_mul [PseudoMetricSpace α] [PseudoMetricSpace β] {K : ℝ≥0}
-    {f : α → β} : LipschitzWith K f ↔ ∀ x y, dist (f x) (f y) ≤ K * dist x y := by
+theorem lipschitzWith_iff_dist_le_mul [PseudoMetricSpace X] [PseudoMetricSpace Y] {K : ℝ≥0}
+    {f : X → Y} : LipschitzWith K f ↔ ∀ x y, dist (f x) (f y) ≤ K * dist x y := by
   simp only [LipschitzWith, eDist_nnDist, dist_nnDist]
   norm_cast
 
 alias ⟨LipschitzWith.dist_le_mul, LipschitzWith.of_dist_le_mul⟩ := lipschitzWith_iff_dist_le_mul
 
-theorem lipschitzOnWith_iff_dist_le_mul [PseudoMetricSpace α] [PseudoMetricSpace β] {K : ℝ≥0}
-    {s : Set α} {f : α → β} :
+theorem lipschitzOnWith_iff_dist_le_mul [PseudoMetricSpace X] [PseudoMetricSpace Y] {K : ℝ≥0}
+    {s : Set X} {f : X → Y} :
     LipschitzOnWith K f s ↔ ∀ x ∈ s, ∀ y ∈ s, dist (f x) (f y) ≤ K * dist x y := by
   simp only [LipschitzOnWith, eDist_nnDist, dist_nnDist]
   norm_cast
@@ -61,8 +61,8 @@ namespace LipschitzWith
 
 section Metric
 
-variable [PseudoMetricSpace α] [PseudoMetricSpace β] [PseudoMetricSpace γ] {K : ℝ≥0} {f : α → β}
-  {x y : α} {r : ℝ}
+variable [PseudoMetricSpace X] [PseudoMetricSpace Y] [PseudoMetricSpace Z] {K : ℝ≥0} {f : X → Y}
+  {x y : X} {r : ℝ}
 
 protected theorem of_dist_le' {K : ℝ} (h : ∀ x y, dist (f x) (f y) ≤ K * dist x y) :
     LipschitzWith (Real.toNNReal K) f :=
@@ -74,28 +74,28 @@ protected theorem mk_one (h : ∀ x y, dist (f x) (f y) ≤ dist x y) : Lipschit
 
 /-- For functions to `ℝ`, it suffices to prove `f x ≤ f y + K * dist x y`; this version
 doesn't assume `0≤K`. -/
-protected theorem of_le_add_mul' {f : α → ℝ} (K : ℝ) (h : ∀ x y, f x ≤ f y + K * dist x y) :
+protected theorem of_le_add_mul' {f : X → ℝ} (K : ℝ) (h : ∀ x y, f x ≤ f y + K * dist x y) :
     LipschitzWith (Real.toNNReal K) f :=
   have I : ∀ x y, f x - f y ≤ K * dist x y := fun x y => sub_le_iff_le_add'.2 (h x y)
   LipschitzWith.of_dist_le' fun x y => abs_sub_le_iff.2 ⟨I x y, dist_comm y x ▸ I y x⟩
 
 /-- For functions to `ℝ`, it suffices to prove `f x ≤ f y + K * dist x y`; this version
 assumes `0≤K`. -/
-protected theorem of_le_add_mul {f : α → ℝ} (K : ℝ≥0) (h : ∀ x y, f x ≤ f y + K * dist x y) :
+protected theorem of_le_add_mul {f : X → ℝ} (K : ℝ≥0) (h : ∀ x y, f x ≤ f y + K * dist x y) :
     LipschitzWith K f := by simpa only [Real.toNNReal_coe] using LipschitzWith.of_le_add_mul' K h
 
-protected theorem of_le_add {f : α → ℝ} (h : ∀ x y, f x ≤ f y + dist x y) : LipschitzWith 1 f :=
+protected theorem of_le_add {f : X → ℝ} (h : ∀ x y, f x ≤ f y + dist x y) : LipschitzWith 1 f :=
   LipschitzWith.of_le_add_mul 1 <| by simpa only [NNReal.coe_one, one_mul]
 
-protected theorem le_add_mul {f : α → ℝ} {K : ℝ≥0} (h : LipschitzWith K f) (x y) :
+protected theorem le_add_mul {f : X → ℝ} {K : ℝ≥0} (h : LipschitzWith K f) (x y) :
     f x ≤ f y + K * dist x y :=
   sub_le_iff_le_add'.1 <| le_trans (le_abs_self _) <| h.dist_le_mul x y
 
-protected theorem iff_le_add_mul {f : α → ℝ} {K : ℝ≥0} :
+protected theorem iff_le_add_mul {f : X → ℝ} {K : ℝ≥0} :
     LipschitzWith K f ↔ ∀ x y, f x ≤ f y + K * dist x y :=
   ⟨LipschitzWith.le_add_mul, LipschitzWith.of_le_add_mul K⟩
 
-theorem nnDist_le (hf : LipschitzWith K f) (x y : α) : nnDist (f x) (f y) ≤ K * nnDist x y :=
+theorem nnDist_le (hf : LipschitzWith K f) (x y : X) : nnDist (f x) (f y) ≤ K * nnDist x y :=
   hf.dist_le_mul x y
 
 @[deprecated (since := "2026-11-07")] alias nndist_le := nnDist_le
@@ -103,7 +103,7 @@ theorem nnDist_le (hf : LipschitzWith K f) (x y : α) : nnDist (f x) (f y) ≤ K
 theorem dist_le_mul_of_le (hf : LipschitzWith K f) (hr : dist x y ≤ r) : dist (f x) (f y) ≤ K * r :=
   (hf.dist_le_mul x y).trans <| by gcongr
 
-theorem mapsTo_closedBall (hf : LipschitzWith K f) (x : α) (r : ℝ) :
+theorem mapsTo_closedBall (hf : LipschitzWith K f) (x : X) (r : ℝ) :
     MapsTo f (Metric.closedBall x r) (Metric.closedBall (f x) (K * r)) := fun _y hy =>
   hf.dist_le_mul_of_le hy
 
@@ -111,12 +111,12 @@ theorem dist_lt_mul_of_lt (hf : LipschitzWith K f) (hK : K ≠ 0) (hr : dist x y
     dist (f x) (f y) < K * r :=
   (hf.dist_le_mul x y).trans_lt <| by gcongr
 
-theorem mapsTo_ball (hf : LipschitzWith K f) (hK : K ≠ 0) (x : α) (r : ℝ) :
+theorem mapsTo_ball (hf : LipschitzWith K f) (hK : K ≠ 0) (x : X) (r : ℝ) :
     MapsTo f (Metric.ball x r) (Metric.ball (f x) (K * r)) := fun _y hy =>
   hf.dist_lt_mul_of_lt hK hy
 
 /-- A Lipschitz continuous map is a locally bounded map. -/
-def toLocallyBoundedMap (f : α → β) (hf : LipschitzWith K f) : LocallyBoundedMap α β :=
+def toLocallyBoundedMap (f : X → Y) (hf : LipschitzWith K f) : LocallyBoundedMap X Y :=
   LocallyBoundedMap.ofMapBounded f fun _s hs =>
     let ⟨C, hC⟩ := Metric.isBounded_iff.1 hs
     Metric.isBounded_iff.2 ⟨K * C, forall_mem_image.2 fun _x hx => forall_mem_image.2 fun _y hy =>
@@ -127,31 +127,31 @@ theorem coe_toLocallyBoundedMap (hf : LipschitzWith K f) : ⇑(hf.toLocallyBound
   rfl
 
 theorem comap_cobounded_le (hf : LipschitzWith K f) :
-    comap f (Bornology.cobounded β) ≤ Bornology.cobounded α :=
+    comap f (Bornology.cobounded Y) ≤ Bornology.cobounded X :=
   (hf.toLocallyBoundedMap f).comap_cobounded_le'
 
 /-- The image of a bounded set under a Lipschitz map is bounded. -/
-theorem isBounded_image (hf : LipschitzWith K f) {s : Set α} (hs : IsBounded s) :
+theorem isBounded_image (hf : LipschitzWith K f) {s : Set X} (hs : IsBounded s) :
     IsBounded (f '' s) :=
   hs.image (toLocallyBoundedMap f hf)
 
-theorem diam_image_le (hf : LipschitzWith K f) (s : Set α) (hs : IsBounded s) :
+theorem diam_image_le (hf : LipschitzWith K f) (s : Set X) (hs : IsBounded s) :
     Metric.diam (f '' s) ≤ K * Metric.diam s :=
   Metric.diam_le_of_forall_dist_le (mul_nonneg K.coe_nonneg Metric.diam_nonneg) <|
     forall_mem_image.2 fun _x hx =>
       forall_mem_image.2 fun _y hy => hf.dist_le_mul_of_le <| Metric.dist_le_diam_of_mem hs hx hy
 
-protected theorem dist_left (y : α) : LipschitzWith 1 (dist · y) :=
+protected theorem dist_left (y : X) : LipschitzWith 1 (dist · y) :=
   LipschitzWith.mk_one fun _ _ => dist_dist_dist_le_left _ _ _
 
-protected theorem dist_right (x : α) : LipschitzWith 1 (dist x) :=
+protected theorem dist_right (x : X) : LipschitzWith 1 (dist x) :=
   LipschitzWith.of_le_add fun _ _ => dist_triangle_right _ _ _
 
-protected theorem dist : LipschitzWith 2 (Function.uncurry <| @dist α _) := by
+protected theorem dist : LipschitzWith 2 (Function.uncurry <| @dist X _) := by
   rw [← one_add_one_eq_two]
   exact LipschitzWith.uncurry LipschitzWith.dist_left LipschitzWith.dist_right
 
-theorem dist_iterate_succ_le_geometric {f : α → α} (hf : LipschitzWith K f) (x n) :
+theorem dist_iterate_succ_le_geometric {f : X → X} (hf : LipschitzWith K f) (x n) :
     dist (f^[n] x) (f^[n + 1] x) ≤ dist x (f x) * (K : ℝ) ^ n := by
   rw [iterate_succ, mul_comm]
   simpa only [NNReal.coe_pow] using! (hf.iterate n).dist_le_mul x (f x)
@@ -178,7 +178,7 @@ end Metric
 
 section EMetric
 
-variable [PseudoEMetricSpace α] {f g : α → ℝ} {Kf Kg : ℝ≥0}
+variable [PseudoEMetricSpace X] {f g : X → ℝ} {Kf Kg : ℝ≥0}
 
 protected theorem max (hf : LipschitzWith Kf f) (hg : LipschitzWith Kg g) :
     LipschitzWith (max Kf Kg) fun x => max (f x) (g x) := by
@@ -218,8 +218,8 @@ namespace LipschitzOnWith
 
 section Metric
 
-variable [PseudoMetricSpace α] [PseudoMetricSpace β] [PseudoMetricSpace γ]
-variable {K : ℝ≥0} {s : Set α} {f : α → β}
+variable [PseudoMetricSpace X] [PseudoMetricSpace Y] [PseudoMetricSpace Z]
+variable {K : ℝ≥0} {s : Set X} {f : X → Y}
 
 protected theorem of_dist_le' {K : ℝ} (h : ∀ x ∈ s, ∀ y ∈ s, dist (f x) (f y) ≤ K * dist x y) :
     LipschitzOnWith (Real.toNNReal K) f s :=
@@ -232,7 +232,7 @@ protected theorem mk_one (h : ∀ x ∈ s, ∀ y ∈ s, dist (f x) (f y) ≤ dis
 
 /-- For functions to `ℝ`, it suffices to prove `f x ≤ f y + K * dist x y`; this version
 doesn't assume `0≤K`. -/
-protected theorem of_le_add_mul' {f : α → ℝ} (K : ℝ)
+protected theorem of_le_add_mul' {f : X → ℝ} (K : ℝ)
     (h : ∀ x ∈ s, ∀ y ∈ s, f x ≤ f y + K * dist x y) : LipschitzOnWith (Real.toNNReal K) f s :=
   have I : ∀ x ∈ s, ∀ y ∈ s, f x - f y ≤ K * dist x y := fun x hx y hy =>
     sub_le_iff_le_add'.2 (h x hx y hy)
@@ -241,23 +241,23 @@ protected theorem of_le_add_mul' {f : α → ℝ} (K : ℝ)
 
 /-- For functions to `ℝ`, it suffices to prove `f x ≤ f y + K * dist x y`; this version
 assumes `0≤K`. -/
-protected theorem of_le_add_mul {f : α → ℝ} (K : ℝ≥0)
+protected theorem of_le_add_mul {f : X → ℝ} (K : ℝ≥0)
     (h : ∀ x ∈ s, ∀ y ∈ s, f x ≤ f y + K * dist x y) : LipschitzOnWith K f s := by
   simpa only [Real.toNNReal_coe] using LipschitzOnWith.of_le_add_mul' K h
 
-protected theorem of_le_add {f : α → ℝ} (h : ∀ x ∈ s, ∀ y ∈ s, f x ≤ f y + dist x y) :
+protected theorem of_le_add {f : X → ℝ} (h : ∀ x ∈ s, ∀ y ∈ s, f x ≤ f y + dist x y) :
     LipschitzOnWith 1 f s :=
   LipschitzOnWith.of_le_add_mul 1 <| by simpa only [NNReal.coe_one, one_mul]
 
-protected theorem le_add_mul {f : α → ℝ} {K : ℝ≥0} (h : LipschitzOnWith K f s) {x : α} (hx : x ∈ s)
-    {y : α} (hy : y ∈ s) : f x ≤ f y + K * dist x y :=
+protected theorem le_add_mul {f : X → ℝ} {K : ℝ≥0} (h : LipschitzOnWith K f s) {x : X} (hx : x ∈ s)
+    {y : X} (hy : y ∈ s) : f x ≤ f y + K * dist x y :=
   sub_le_iff_le_add'.1 <| le_trans (le_abs_self _) <| h.dist_le_mul x hx y hy
 
-protected theorem iff_le_add_mul {f : α → ℝ} {K : ℝ≥0} :
+protected theorem iff_le_add_mul {f : X → ℝ} {K : ℝ≥0} :
     LipschitzOnWith K f s ↔ ∀ x ∈ s, ∀ y ∈ s, f x ≤ f y + K * dist x y :=
   ⟨LipschitzOnWith.le_add_mul, LipschitzOnWith.of_le_add_mul K⟩
 
-theorem isBounded_image2 (f : α → β → γ) {K₁ K₂ : ℝ≥0} {s : Set α} {t : Set β}
+theorem isBounded_image2 (f : X → Y → Z) {K₁ K₂ : ℝ≥0} {s : Set X} {t : Set Y}
     (hs : Bornology.IsBounded s) (ht : Bornology.IsBounded t)
     (hf₁ : ∀ b ∈ t, LipschitzOnWith K₁ (fun a => f a b) s)
     (hf₂ : ∀ a ∈ s, LipschitzOnWith K₂ (f a) t) : Bornology.IsBounded (Set.image2 f s t) :=
@@ -276,7 +276,7 @@ namespace LocallyLipschitz
 
 section Real
 
-variable [PseudoEMetricSpace α] {f g : α → ℝ}
+variable [PseudoEMetricSpace X] {f g : X → ℝ}
 
 /-- The minimum of locally Lipschitz functions is locally Lipschitz. -/
 protected lemma min (hf : LocallyLipschitz f) (hg : LocallyLipschitz g) :
@@ -303,12 +303,12 @@ theorem const_min (hf : LocallyLipschitz f) (a : ℝ) : LocallyLipschitz fun x =
 end Real
 end LocallyLipschitz
 
-variable [PseudoMetricSpace α] [PseudoMetricSpace β] {f : α → β}
+variable [PseudoMetricSpace X] [PseudoMetricSpace Y] {f : X → Y}
 
-/-- A function `f : α → ℝ` which is `K`-Lipschitz on a subset `s` admits a `K`-Lipschitz extension
+/-- A function `f : X → ℝ` which is `K`-Lipschitz on a subset `s` admits a `K`-Lipschitz extension
 to the whole space. -/
-theorem LipschitzOnWith.extend_real {f : α → ℝ} {s : Set α} {K : ℝ≥0} (hf : LipschitzOnWith K f s) :
-    ∃ g : α → ℝ, LipschitzWith K g ∧ EqOn f g s := by
+theorem LipschitzOnWith.extend_real {f : X → ℝ} {s : Set X} {K : ℝ≥0} (hf : LipschitzOnWith K f s) :
+    ∃ g : X → ℝ, LipschitzWith K g ∧ EqOn f g s := by
   /- An extension is given by `g y = Inf {f x + K * dist y x | x ∈ s}`. Taking `x = y`, one has
     `g y ≤ f y` for `y ∈ s`, and the other inequality holds because `f` is `K`-Lipschitz, so that it
     cannot counterbalance the growth of `K * dist y x`. One readily checks from the formula that
@@ -316,8 +316,8 @@ theorem LipschitzOnWith.extend_real {f : α → ℝ} {s : Set α} {K : ℝ≥0} 
   rcases eq_empty_or_nonempty s with (rfl | hs)
   · exact ⟨fun _ => 0, (LipschitzWith.const _).weaken zero_le, eqOn_empty _ _⟩
   have : Nonempty s := by simp only [hs, nonempty_coe_sort]
-  let g := fun y : α => iInf fun x : s => f x + K * dist y x
-  have B : ∀ y : α, BddBelow (range fun x : s => f x + K * dist y x) := fun y => by
+  let g := fun y : X => iInf fun x : s => f x + K * dist y x
+  have B : ∀ y : X, BddBelow (range fun x : s => f x + K * dist y x) := fun y => by
     rcases hs with ⟨z, hz⟩
     refine ⟨f z - K * dist y z, ?_⟩
     rintro w ⟨t, rfl⟩
@@ -340,13 +340,13 @@ theorem LipschitzOnWith.extend_real {f : α → ℝ} {s : Set α} {K : ℝ≥0} 
       gcongr
       apply dist_triangle
 
-/-- A function `f : α → (ι → ℝ)` which is `K`-Lipschitz on a subset `s` admits a `K`-Lipschitz
+/-- A function `f : X → (ι → ℝ)` which is `K`-Lipschitz on a subset `s` admits a `K`-Lipschitz
 extension to the whole space. The same result for the space `ℓ^∞ (ι, ℝ)` over a possibly infinite
 type `ι` is implemented in `LipschitzOnWith.extend_lp_infty`. -/
-theorem LipschitzOnWith.extend_pi [Fintype ι] {f : α → ι → ℝ} {s : Set α}
-    {K : ℝ≥0} (hf : LipschitzOnWith K f s) : ∃ g : α → ι → ℝ, LipschitzWith K g ∧ EqOn f g s := by
-  have : ∀ i, ∃ g : α → ℝ, LipschitzWith K g ∧ EqOn (fun x => f x i) g s := fun i => by
-    have : LipschitzOnWith K (fun x : α => f x i) s :=
+theorem LipschitzOnWith.extend_pi [Fintype ι] {f : X → ι → ℝ} {s : Set X}
+    {K : ℝ≥0} (hf : LipschitzOnWith K f s) : ∃ g : X → ι → ℝ, LipschitzWith K g ∧ EqOn f g s := by
+  have : ∀ i, ∃ g : X → ℝ, LipschitzWith K g ∧ EqOn (fun x => f x i) g s := fun i => by
+    have : LipschitzOnWith K (fun x : X => f x i) s :=
       LipschitzOnWith.of_dist_le_mul fun x hx y hy =>
         (dist_le_pi_dist _ _ i).trans (hf.dist_le_mul x hx y hy)
     exact this.extend_real

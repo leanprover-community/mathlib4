@@ -265,16 +265,16 @@ end L2
 
 section InnerContinuous
 
-variable {α 𝕜 : Type*} [TopologicalSpace α] [MeasurableSpace α] [BorelSpace α] [RCLike 𝕜]
-variable (μ : Measure α) [IsFiniteMeasure μ]
+variable {X 𝕜 : Type*} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] [RCLike 𝕜]
+variable (μ : Measure X) [IsFiniteMeasure μ]
 
 open scoped BoundedContinuousFunction ComplexConjugate
 
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
-/-- For bounded continuous functions `f`, `g` on a finite-measure topological space `α`, the L^2
+/-- For bounded continuous functions `f`, `g` on a finite-measure topological space `X`, the L^2
 inner product is the integral of their pointwise inner product. -/
-theorem BoundedContinuousFunction.inner_toLp (f g : α →ᵇ 𝕜) :
+theorem BoundedContinuousFunction.inner_toLp (f g : X →ᵇ 𝕜) :
     ⟪BoundedContinuousFunction.toLp 2 μ 𝕜 f, BoundedContinuousFunction.toLp 2 μ 𝕜 g⟫ =
       ∫ x, g x * conj (f x) ∂μ := by
   apply integral_congr_ae
@@ -284,11 +284,11 @@ theorem BoundedContinuousFunction.inner_toLp (f g : α →ᵇ 𝕜) :
   rw [hf, hg]
   simp
 
-variable [CompactSpace α]
+variable [CompactSpace X]
 
-/-- For continuous functions `f`, `g` on a compact, finite-measure topological space `α`, the L^2
+/-- For continuous functions `f`, `g` on a compact, finite-measure topological space `X`, the L^2
 inner product is the integral of their pointwise inner product. -/
-theorem ContinuousMap.inner_toLp (f g : C(α, 𝕜)) :
+theorem ContinuousMap.inner_toLp (f g : C(X, 𝕜)) :
     ⟪ContinuousMap.toLp 2 μ 𝕜 f, ContinuousMap.toLp 2 μ 𝕜 g⟫ =
       ∫ x, g x * conj (f x) ∂μ := by
   apply integral_congr_ae

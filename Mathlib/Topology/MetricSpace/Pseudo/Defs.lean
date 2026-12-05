@@ -64,16 +64,16 @@ open scoped ENNReal NNReal Uniformity Topology
 
 universe u v w
 
-variable {α : Type u} {β : Type v} {X ι : Type*}
+variable {Y : Type u} {Z : Type v} {X ι : Type*}
 
 theorem UniformSpace.ofDist_aux (ε : ℝ) (hε : 0 < ε) : ∃ δ > (0 : ℝ), ∀ x < δ, ∀ y < δ, x + y < ε :=
   ⟨ε / 2, half_pos hε, fun _x hx _y hy => add_halves ε ▸ add_lt_add hx hy⟩
 
 /-- Construct a uniform structure from a distance function and metric space axioms -/
 @[instance_reducible]
-def UniformSpace.ofDist (dist : α → α → ℝ) (dist_self : ∀ x : α, dist x x = 0)
-    (dist_comm : ∀ x y : α, dist x y = dist y x)
-    (dist_triangle : ∀ x y z : α, dist x z ≤ dist x y + dist y z) : UniformSpace α :=
+def UniformSpace.ofDist (dist : Y → Y → ℝ) (dist_self : ∀ x : Y, dist x x = 0)
+    (dist_comm : ∀ x y : Y, dist x y = dist y x)
+    (dist_triangle : ∀ x y z : Y, dist x z ≤ dist x y + dist y z) : UniformSpace Y :=
   .ofFun dist dist_self dist_comm dist_triangle ofDist_aux
 
 /-- Construct a bornology from a distance function and metric space axioms. -/
@@ -109,9 +109,9 @@ export Dist (dist)
 -- to avoid instance diamond issues. See Note [forgetful inheritance].
 set_option backward.privateInPublic true in
 /-- This is an internal lemma used inside the default of `PseudoMetricSpace.edist`. -/
-private theorem dist_nonneg' {α} {x y : α} (dist : α → α → ℝ)
-    (dist_self : ∀ x : α, dist x x = 0) (dist_comm : ∀ x y : α, dist x y = dist y x)
-    (dist_triangle : ∀ x y z : α, dist x z ≤ dist x y + dist y z) : 0 ≤ dist x y :=
+private theorem dist_nonneg' {Y} {x y : Y} (dist : Y → Y → ℝ)
+    (dist_self : ∀ x : Y, dist x x = 0) (dist_comm : ∀ x y : Y, dist x y = dist y x)
+    (dist_triangle : ∀ x y z : Y, dist x z ≤ dist x y + dist y z) : 0 ≤ dist x y :=
   have : 0 ≤ 2 * dist x y :=
     calc 0 = dist x x := (dist_self _).symm
     _ ≤ dist x y + dist y x := dist_triangle _ _ _
@@ -133,7 +133,7 @@ Note that a T1 pseudometric space is just a metric space.
 
 We make the uniformity/topology part of the data instead of deriving it from the metric. This e.g.
 ensures that we do not get a diamond when doing
-`[PseudoMetricSpace α] [PseudoMetricSpace β] : TopologicalSpace (α × β)`:
+`[PseudoMetricSpace α] [PseudoMetricSpace Z] : TopologicalSpace (α × Z)`:
 The product metric and product topology agree, but not definitionally so.
 See Note [forgetful inheritance]. -/
 @[wikidata Q1397059]
@@ -153,7 +153,7 @@ class PseudoMetricSpace (α : Type u) : Type u extends Dist α where
 
 /-- Two pseudometric space structures with the same distance function coincide. -/
 @[ext]
-theorem PseudoMetricSpace.ext {α : Type*} {m m' : PseudoMetricSpace α}
+theorem PseudoMetricSpace.ext {X : Type*} {m m' : PseudoMetricSpace X}
     (h : m.toDist = m'.toDist) : m = m' := by
   let d := m.toDist
   obtain ⟨_, _, _, _, hed, _, hU, _, hB⟩ := m
@@ -167,24 +167,24 @@ theorem PseudoMetricSpace.ext {α : Type*} {m m' : PseudoMetricSpace α}
   · ext : 2
     rw [← Filter.mem_sets, ← Filter.mem_sets, hB, hB']
 
-variable [PseudoMetricSpace α]
+variable [PseudoMetricSpace Y]
 
 attribute [instance_reducible, instance]
   PseudoMetricSpace.toUniformSpace PseudoMetricSpace.toBornology
 
 -- see Note [lower instance priority]
-instance (priority := 200) PseudoMetricSpace.toEDist : EDist α :=
+instance (priority := 200) PseudoMetricSpace.toEDist : EDist Y :=
   ⟨PseudoMetricSpace.edist⟩
 
 /-- Construct a pseudo-metric space structure whose underlying topological space structure
 (definitionally) agrees which a pre-existing topology which is compatible with a given distance
 function. -/
 @[instance_reducible]
-def PseudoMetricSpace.ofDistTopology {α : Type u} [TopologicalSpace α] (dist : α → α → ℝ)
-    (dist_self : ∀ x : α, dist x x = 0) (dist_comm : ∀ x y : α, dist x y = dist y x)
-    (dist_triangle : ∀ x y z : α, dist x z ≤ dist x y + dist y z)
-    (H : ∀ s : Set α, IsOpen s ↔ ∀ x ∈ s, ∃ ε > 0, ∀ y, dist x y < ε → y ∈ s) :
-    PseudoMetricSpace α :=
+def PseudoMetricSpace.ofDistTopology {X : Type u} [TopologicalSpace X] (dist : X → X → ℝ)
+    (dist_self : ∀ x : X, dist x x = 0) (dist_comm : ∀ x y : X, dist x y = dist y x)
+    (dist_triangle : ∀ x y z : X, dist x z ≤ dist x y + dist y z)
+    (H : ∀ s : Set X, IsOpen s ↔ ∀ x ∈ s, ∃ ε > 0, ∀ y, dist x y < ε → y ∈ s) :
+    PseudoMetricSpace X :=
   { dist := dist
     dist_self := dist_self
     dist_comm := dist_comm
@@ -199,41 +199,41 @@ def PseudoMetricSpace.ofDistTopology {α : Type u} [TopologicalSpace α] (dist :
     cobounded_sets := rfl }
 
 @[simp]
-theorem dist_self (x : α) : dist x x = 0 :=
+theorem dist_self (x : Y) : dist x x = 0 :=
   PseudoMetricSpace.dist_self x
 
-theorem dist_comm (x y : α) : dist x y = dist y x :=
+theorem dist_comm (x y : Y) : dist x y = dist y x :=
   PseudoMetricSpace.dist_comm x y
 
-theorem edist_dist (x y : α) : edist x y = ENNReal.ofReal (dist x y) :=
+theorem edist_dist (x y : Y) : edist x y = ENNReal.ofReal (dist x y) :=
   PseudoMetricSpace.edist_dist x y
 
 @[bound]
-theorem dist_triangle (x y z : α) : dist x z ≤ dist x y + dist y z :=
+theorem dist_triangle (x y z : Y) : dist x z ≤ dist x y + dist y z :=
   PseudoMetricSpace.dist_triangle x y z
 
-theorem dist_triangle_left (x y z : α) : dist x y ≤ dist z x + dist z y := by
+theorem dist_triangle_left (x y z : Y) : dist x y ≤ dist z x + dist z y := by
   rw [dist_comm z]; apply dist_triangle
 
-theorem dist_triangle_right (x y z : α) : dist x y ≤ dist x z + dist y z := by
+theorem dist_triangle_right (x y z : Y) : dist x y ≤ dist x z + dist y z := by
   rw [dist_comm y]; apply dist_triangle
 
-theorem dist_triangle4 (x y z w : α) : dist x w ≤ dist x y + dist y z + dist z w :=
+theorem dist_triangle4 (x y z w : Y) : dist x w ≤ dist x y + dist y z + dist z w :=
   calc
     dist x w ≤ dist x z + dist z w := dist_triangle x z w
     _ ≤ dist x y + dist y z + dist z w := by gcongr; apply dist_triangle x y z
 
-theorem dist_triangle4_left (x₁ y₁ x₂ y₂ : α) :
+theorem dist_triangle4_left (x₁ y₁ x₂ y₂ : Y) :
     dist x₂ y₂ ≤ dist x₁ y₁ + (dist x₁ x₂ + dist y₁ y₂) := by
   rw [add_left_comm, dist_comm x₁, ← add_assoc]
   apply dist_triangle4
 
-theorem dist_triangle4_right (x₁ y₁ x₂ y₂ : α) :
+theorem dist_triangle4_right (x₁ y₁ x₂ y₂ : Y) :
     dist x₁ y₁ ≤ dist x₁ x₂ + dist y₁ y₂ + dist x₂ y₂ := by
   rw [add_right_comm, dist_comm y₁]
   apply dist_triangle4
 
-theorem dist_triangle8 (a b c d e f g h : α) : dist a h ≤ dist a b + dist b c + dist c d
+theorem dist_triangle8 (a b c d e f g h : Y) : dist a h ≤ dist a b + dist b c + dist c d
     + dist d e + dist e f + dist f g + dist g h := by
   apply le_trans (dist_triangle4 a f g h)
   gcongr
@@ -241,14 +241,14 @@ theorem dist_triangle8 (a b c d e f g h : α) : dist a h ≤ dist a b + dist b c
   gcongr
   exact dist_triangle4 a b c d
 
-theorem swap_dist : Function.swap (@dist α _) = dist := by funext x y; exact dist_comm _ _
+theorem swap_dist : Function.swap (@dist Y _) = dist := by funext x y; exact dist_comm _ _
 
-theorem abs_dist_sub_le (x y z : α) : |dist x z - dist y z| ≤ dist x y :=
+theorem abs_dist_sub_le (x y z : Y) : |dist x z - dist y z| ≤ dist x y :=
   abs_sub_le_iff.2
     ⟨sub_le_iff_le_add.2 (dist_triangle _ _ _), sub_le_iff_le_add.2 (dist_triangle_left _ _ _)⟩
 
 @[simp, bound]
-theorem dist_nonneg {x y : α} : 0 ≤ dist x y :=
+theorem dist_nonneg {x y : Y} : 0 ≤ dist x y :=
   dist_nonneg' dist dist_self dist_comm dist_triangle
 
 namespace Mathlib.Meta.Positivity
@@ -257,20 +257,20 @@ open Lean Qq
 
 /-- Extension for the `positivity` tactic: distances are nonnegative. -/
 @[positivity Dist.dist _ _]
-meta def evalDist : PositivityExt where eval {u α} _zα pα? e :=
+meta def evalDist : PositivityExt where eval {u Y} _zα pα? e :=
   match pα? with | none => pure .none | some _ => do
-  match u, α, e with
-  | 0, ~q(ℝ), ~q(@Dist.dist $β $inst $a $b) =>
-    let _inst ← synthInstanceQ q(PseudoMetricSpace $β)
+  match u, Y, e with
+  | 0, ~q(ℝ), ~q(@Dist.dist $Z $inst $a $b) =>
+    let _inst ← synthInstanceQ q(PseudoMetricSpace $Z)
     assertInstancesCommute
     pure (.nonnegative q(dist_nonneg))
   | _, _, _ => throwError "not dist"
 
 end Mathlib.Meta.Positivity
 
-example {x y : α} : 0 ≤ dist x y := by positivity
+example {x y : Y} : 0 ≤ dist x y := by positivity
 
-@[simp] theorem abs_dist {a b : α} : |dist a b| = dist a b := abs_of_nonneg dist_nonneg
+@[simp] theorem abs_dist {a b : Y} : |dist a b| = dist a b := abs_of_nonneg dist_nonneg
 
 /-- A version of `Dist` that takes value in `ℝ≥0`. -/
 class NNDist (α : Type*) where
@@ -284,114 +284,114 @@ export NNDist (nndist)
 
 -- see Note [lower instance priority]
 /-- Distance as a nonnegative real number. -/
-instance (priority := 100) PseudoMetricSpace.toNNDist : NNDist α :=
+instance (priority := 100) PseudoMetricSpace.toNNDist : NNDist Y :=
   ⟨fun a b => ⟨dist a b, dist_nonneg⟩⟩
 
 /-- Express `dist` in terms of `nnDist` -/
-theorem dist_nnDist (x y : α) : dist x y = nnDist x y := rfl
+theorem dist_nnDist (x y : Y) : dist x y = nnDist x y := rfl
 
 @[deprecated (since := "2026-11-07")] alias dist_nndist := dist_nnDist
 
 @[simp, norm_cast, basify_op]
-theorem coe_nnDist (x y : α) : ↑(nnDist x y) = dist x y := rfl
+theorem coe_nnDist (x y : Y) : ↑(nnDist x y) = dist x y := rfl
 
 @[deprecated (since := "2026-11-07")] alias coe_nndist := coe_nnDist
 
 /-- Express `edist` in terms of `nnDist` -/
-theorem eDist_nnDist (x y : α) : edist x y = nnDist x y := by
+theorem eDist_nnDist (x y : Y) : edist x y = nnDist x y := by
   rw [edist_dist, dist_nnDist, ENNReal.ofReal_coe_nnreal]
 
 @[deprecated (since := "2026-11-07")] alias edist_nndist := eDist_nnDist
 
 /-- Express `nnDist` in terms of `edist` -/
-theorem nnDist_edist (x y : α) : nnDist x y = (edist x y).toNNReal := by
+theorem nnDist_edist (x y : Y) : nnDist x y = (edist x y).toNNReal := by
   simp [eDist_nnDist]
 
 @[deprecated (since := "2026-11-07")] alias nndist_edist := nnDist_edist
 
 @[simp, norm_cast]
-theorem coe_nnreal_ennreal_nnDist (x y : α) : ↑(nnDist x y) = edist x y :=
+theorem coe_nnreal_ennreal_nnDist (x y : Y) : ↑(nnDist x y) = edist x y :=
   (eDist_nnDist x y).symm
 
 @[deprecated (since := "2026-11-07")] alias coe_nnreal_ennreal_nndist := coe_nnreal_ennreal_nnDist
 
 @[simp, norm_cast]
-theorem edist_lt_coe {x y : α} {c : ℝ≥0} : edist x y < c ↔ nnDist x y < c := by
+theorem edist_lt_coe {x y : Y} {c : ℝ≥0} : edist x y < c ↔ nnDist x y < c := by
   rw [eDist_nnDist, ENNReal.coe_lt_coe]
 
 @[simp, norm_cast]
-theorem edist_le_coe {x y : α} {c : ℝ≥0} : edist x y ≤ c ↔ nnDist x y ≤ c := by
+theorem edist_le_coe {x y : Y} {c : ℝ≥0} : edist x y ≤ c ↔ nnDist x y ≤ c := by
   rw [eDist_nnDist, ENNReal.coe_le_coe]
 
 /-- In a pseudometric space, the extended distance is always finite -/
-theorem edist_lt_top {α : Type*} [PseudoMetricSpace α] (x y : α) : edist x y < ⊤ :=
+theorem edist_lt_top {X : Type*} [PseudoMetricSpace X] (x y : X) : edist x y < ⊤ :=
   (edist_dist x y).symm ▸ ENNReal.ofReal_lt_top
 
 /-- In a pseudometric space, the extended distance is always finite -/
 @[aesop (rule_sets := [finiteness]) safe apply, simp]
-theorem edist_ne_top (x y : α) : edist x y ≠ ⊤ :=
+theorem edist_ne_top (x y : Y) : edist x y ≠ ⊤ :=
   (edist_lt_top x y).ne
 
 /-- `nnDist x x` vanishes -/
-@[simp] theorem nnDist_self (a : α) : nnDist a a = 0 := NNReal.coe_eq_zero.1 (dist_self a)
+@[simp] theorem nnDist_self (a : Y) : nnDist a a = 0 := NNReal.coe_eq_zero.1 (dist_self a)
 
 @[deprecated (since := "2026-11-07")] alias nndist_self := nnDist_self
 
 @[simp, norm_cast]
-theorem dist_lt_coe {x y : α} {c : ℝ≥0} : dist x y < c ↔ nnDist x y < c :=
+theorem dist_lt_coe {x y : Y} {c : ℝ≥0} : dist x y < c ↔ nnDist x y < c :=
   Iff.rfl
 
 @[simp, norm_cast]
-theorem dist_le_coe {x y : α} {c : ℝ≥0} : dist x y ≤ c ↔ nnDist x y ≤ c :=
+theorem dist_le_coe {x y : Y} {c : ℝ≥0} : dist x y ≤ c ↔ nnDist x y ≤ c :=
   Iff.rfl
 
 @[simp]
-theorem edist_lt_ofReal {x y : α} {r : ℝ} : edist x y < ENNReal.ofReal r ↔ dist x y < r := by
+theorem edist_lt_ofReal {x y : Y} {r : ℝ} : edist x y < ENNReal.ofReal r ↔ dist x y < r := by
   rw [edist_dist, ENNReal.ofReal_lt_ofReal_iff_of_nonneg dist_nonneg]
 
 @[simp]
-theorem edist_le_ofReal {x y : α} {r : ℝ} (hr : 0 ≤ r) :
+theorem edist_le_ofReal {x y : Y} {r : ℝ} (hr : 0 ≤ r) :
     edist x y ≤ ENNReal.ofReal r ↔ dist x y ≤ r := by
   rw [edist_dist, ENNReal.ofReal_le_ofReal_iff hr]
 
 /-- Express `nnDist` in terms of `dist` -/
-theorem nnDist_dist (x y : α) : nnDist x y = Real.toNNReal (dist x y) := by
+theorem nnDist_dist (x y : Y) : nnDist x y = Real.toNNReal (dist x y) := by
   rw [dist_nnDist, Real.toNNReal_coe]
 
 @[deprecated (since := "2026-11-07")] alias nndist_dist := nnDist_dist
 
-theorem nnDist_comm (x y : α) : nnDist x y = nnDist y x := NNReal.eq <| dist_comm x y
+theorem nnDist_comm (x y : Y) : nnDist x y = nnDist y x := NNReal.eq <| dist_comm x y
 
 @[deprecated (since := "2026-11-07")] alias nndist_comm := nnDist_comm
 
 /-- Triangle inequality for the nonnegative distance -/
-theorem nnDist_triangle (x y z : α) : nnDist x z ≤ nnDist x y + nnDist y z :=
+theorem nnDist_triangle (x y z : Y) : nnDist x z ≤ nnDist x y + nnDist y z :=
   dist_triangle _ _ _
 
 @[deprecated (since := "2026-11-07")] alias nndist_triangle := nnDist_triangle
 
-theorem nnDist_triangle_left (x y z : α) : nnDist x y ≤ nnDist z x + nnDist z y :=
+theorem nnDist_triangle_left (x y z : Y) : nnDist x y ≤ nnDist z x + nnDist z y :=
   dist_triangle_left _ _ _
 
 @[deprecated (since := "2026-11-07")] alias nndist_triangle_left := nnDist_triangle_left
 
-theorem nnDist_triangle_right (x y z : α) : nnDist x y ≤ nnDist x z + nnDist y z :=
+theorem nnDist_triangle_right (x y z : Y) : nnDist x y ≤ nnDist x z + nnDist y z :=
   dist_triangle_right _ _ _
 
 @[deprecated (since := "2026-11-07")] alias nndist_triangle_right := nnDist_triangle_right
 
 /-- Express `dist` in terms of `edist` -/
-theorem dist_edist (x y : α) : dist x y = (edist x y).toReal := by
+theorem dist_edist (x y : Y) : dist x y = (edist x y).toReal := by
   rw [edist_dist, ENNReal.toReal_ofReal dist_nonneg]
 
 namespace Metric
 
 -- instantiate pseudometric space as a topology
-variable {x y z : α} {δ ε ε₁ ε₂ : ℝ} {s : Set α}
+variable {x y z : Y} {δ ε ε₁ ε₂ : ℝ} {s : Set Y}
 
 /-- `ball x ε` is the set of all points `y` with `dist y x < ε` -/
 @[wikidata Q838611]
-def ball (x : α) (ε : ℝ) : Set α :=
+def ball (x : Y) (ε : ℝ) : Set Y :=
   { y | dist y x < ε }
 
 @[simp]
@@ -424,25 +424,25 @@ See also `exists_lt_subset_ball`. -/
 theorem exists_lt_mem_ball_of_mem_ball (h : x ∈ ball y ε) : ∃ ε' < ε, x ∈ ball y ε' := by
   simpa [mem_ball] using exists_between' h
 
-theorem ball_eq_ball (ε : ℝ) (x : α) :
+theorem ball_eq_ball (ε : ℝ) (x : Y) :
     SetRel.ball {p | dist p.2 p.1 < ε} x = Metric.ball x ε := by
   ext
   simp [dist_comm, SetRel.ball]
 
-theorem ball_eq_ball' (ε : ℝ) (x : α) :
+theorem ball_eq_ball' (ε : ℝ) (x : Y) :
     SetRel.ball {p | dist p.1 p.2 < ε} x = Metric.ball x ε :=
   rfl
 
 @[simp]
-theorem iUnion_ball_nat (x : α) : ⋃ n : ℕ, ball x n = univ :=
+theorem iUnion_ball_nat (x : Y) : ⋃ n : ℕ, ball x n = univ :=
   iUnion_eq_univ_iff.2 fun y => exists_nat_gt (dist y x)
 
 @[simp]
-theorem iUnion_ball_nat_succ (x : α) : ⋃ n : ℕ, ball x (n + 1) = univ :=
+theorem iUnion_ball_nat_succ (x : Y) : ⋃ n : ℕ, ball x (n + 1) = univ :=
   iUnion_eq_univ_iff.2 fun y => (exists_nat_gt (dist y x)).imp fun _ h => h.trans (lt_add_one _)
 
 /-- `closedBall x ε` is the set of all points `y` with `dist y x ≤ ε` -/
-def closedBall (x : α) (ε : ℝ) :=
+def closedBall (x : Y) (ε : ℝ) :=
   { y | dist y x ≤ ε }
 
 @[simp] theorem mem_closedBall : y ∈ closedBall x ε ↔ dist y x ≤ ε := Iff.rfl
@@ -453,7 +453,7 @@ theorem nonneg_of_mem_closedBall (hy : y ∈ closedBall x ε) : 0 ≤ ε :=
   dist_nonneg.trans hy
 
 /-- `sphere x ε` is the set of all points `y` with `dist y x = ε` -/
-def sphere (x : α) (ε : ℝ) := { y | dist y x = ε }
+def sphere (x : Y) (ε : ℝ) := { y | dist y x = ε }
 
 @[simp] theorem mem_sphere : y ∈ sphere x ε ↔ dist y x = ε := Iff.rfl
 
@@ -469,18 +469,18 @@ theorem nonneg_of_mem_sphere (hy : y ∈ sphere x ε) : 0 ≤ ε :=
 theorem sphere_eq_empty_of_neg (hε : ε < 0) : sphere x ε = ∅ :=
   Set.eq_empty_iff_forall_notMem.mpr fun _y hy => (nonneg_of_mem_sphere hy).not_gt hε
 
-theorem sphere_eq_empty_of_subsingleton [Subsingleton α] (hε : ε ≠ 0) : sphere x ε = ∅ :=
+theorem sphere_eq_empty_of_subsingleton [Subsingleton Y] (hε : ε ≠ 0) : sphere x ε = ∅ :=
   Set.eq_empty_iff_forall_notMem.mpr fun _ h => ne_of_mem_sphere h hε (Subsingleton.elim _ _)
 
-instance sphere_isEmpty_of_subsingleton [Subsingleton α] [NeZero ε] : IsEmpty (sphere x ε) := by
+instance sphere_isEmpty_of_subsingleton [Subsingleton Y] [NeZero ε] : IsEmpty (sphere x ε) := by
   rw [sphere_eq_empty_of_subsingleton (NeZero.ne ε)]; infer_instance
 
-theorem closedBall_eq_singleton_of_subsingleton [Subsingleton α] (h : 0 ≤ ε) :
+theorem closedBall_eq_singleton_of_subsingleton [Subsingleton Y] (h : 0 ≤ ε) :
     closedBall x ε = {x} := by
   ext x'
   simpa [Subsingleton.allEq x x']
 
-theorem ball_eq_singleton_of_subsingleton [Subsingleton α] (h : 0 < ε) : ball x ε = {x} := by
+theorem ball_eq_singleton_of_subsingleton [Subsingleton Y] (h : 0 < ε) : ball x ε = {x} := by
   ext x'
   simpa [Subsingleton.allEq x x']
 
@@ -615,10 +615,10 @@ theorem dist_lt_add_of_nonempty_ball_inter_ball (h : (ball x ε₁ ∩ ball y ε
     h.mono (inter_subset_inter ball_subset_closedBall Subset.rfl)
 
 @[simp]
-theorem iUnion_closedBall_nat (x : α) : ⋃ n : ℕ, closedBall x n = univ :=
+theorem iUnion_closedBall_nat (x : Y) : ⋃ n : ℕ, closedBall x n = univ :=
   iUnion_eq_univ_iff.2 fun y => exists_nat_ge (dist y x)
 
-theorem iUnion_inter_closedBall_nat (s : Set α) (x : α) : ⋃ n : ℕ, s ∩ closedBall x n = s := by
+theorem iUnion_inter_closedBall_nat (s : Set Y) (x : Y) : ⋃ n : ℕ, s ∩ closedBall x n = s := by
   rw [← inter_iUnion, iUnion_closedBall_nat, inter_univ]
 
 theorem ball_subset (h : dist x y ≤ ε₂ - ε₁) : ball x ε₁ ⊆ ball y ε₂ := fun z zx => by
@@ -633,73 +633,73 @@ theorem exists_ball_subset_ball (h : y ∈ ball x ε) : ∃ ε' > 0, ball y ε' 
 
 /-- If a property holds for all points in closed balls of arbitrarily large radii, then it holds for
 all points. -/
-theorem forall_of_forall_mem_closedBall (p : α → Prop) (x : α)
-    (H : ∃ᶠ R : ℝ in atTop, ∀ y ∈ closedBall x R, p y) (y : α) : p y := by
-  obtain ⟨R, hR, h⟩ : ∃ R ≥ dist y x, ∀ z : α, z ∈ closedBall x R → p z :=
+theorem forall_of_forall_mem_closedBall (p : Y → Prop) (x : Y)
+    (H : ∃ᶠ R : ℝ in atTop, ∀ y ∈ closedBall x R, p y) (y : Y) : p y := by
+  obtain ⟨R, hR, h⟩ : ∃ R ≥ dist y x, ∀ z : Y, z ∈ closedBall x R → p z :=
     frequently_iff.1 H (Ici_mem_atTop (dist y x))
   exact h _ hR
 
 /-- If a property holds for all points in balls of arbitrarily large radii, then it holds for all
 points. -/
-theorem forall_of_forall_mem_ball (p : α → Prop) (x : α)
-    (H : ∃ᶠ R : ℝ in atTop, ∀ y ∈ ball x R, p y) (y : α) : p y := by
-  obtain ⟨R, hR, h⟩ : ∃ R > dist y x, ∀ z : α, z ∈ ball x R → p z :=
+theorem forall_of_forall_mem_ball (p : Y → Prop) (x : Y)
+    (H : ∃ᶠ R : ℝ in atTop, ∀ y ∈ ball x R, p y) (y : Y) : p y := by
+  obtain ⟨R, hR, h⟩ : ∃ R > dist y x, ∀ z : Y, z ∈ ball x R → p z :=
     frequently_iff.1 H (Ioi_mem_atTop (dist y x))
   exact h _ hR
 
-theorem isBounded_iff {s : Set α} :
+theorem isBounded_iff {s : Set Y} :
     IsBounded s ↔ ∃ C : ℝ, ∀ ⦃x⦄, x ∈ s → ∀ ⦃y⦄, y ∈ s → dist x y ≤ C := by
-  rw [isBounded_def, ← Filter.mem_sets, @PseudoMetricSpace.cobounded_sets α, mem_ofPred_eq,
+  rw [isBounded_def, ← Filter.mem_sets, @PseudoMetricSpace.cobounded_sets Y, mem_ofPred_eq,
     compl_compl]
 
-lemma boundedSpace_iff : BoundedSpace α ↔ ∃ C, ∀ a b : α, dist a b ≤ C := by
+lemma boundedSpace_iff : BoundedSpace Y ↔ ∃ C, ∀ a b : Y, dist a b ≤ C := by
   rw [← isBounded_univ, Metric.isBounded_iff]
   simp
 
-theorem isBounded_iff_eventually {s : Set α} :
+theorem isBounded_iff_eventually {s : Set Y} :
     IsBounded s ↔ ∀ᶠ C in atTop, ∀ ⦃x⦄, x ∈ s → ∀ ⦃y⦄, y ∈ s → dist x y ≤ C :=
   isBounded_iff.trans
     ⟨fun ⟨C, h⟩ => eventually_atTop.2 ⟨C, fun _C' hC' _x hx _y hy => (h hx hy).trans hC'⟩,
       Eventually.exists⟩
 
-theorem isBounded_iff_exists_ge {s : Set α} (c : ℝ) :
+theorem isBounded_iff_exists_ge {s : Set Y} (c : ℝ) :
     IsBounded s ↔ ∃ C, c ≤ C ∧ ∀ ⦃x⦄, x ∈ s → ∀ ⦃y⦄, y ∈ s → dist x y ≤ C :=
   ⟨fun h => ((eventually_ge_atTop c).and (isBounded_iff_eventually.1 h)).exists, fun h =>
     isBounded_iff.2 <| h.imp fun _ => And.right⟩
 
-theorem isBounded_iff_nnDist {s : Set α} :
+theorem isBounded_iff_nnDist {s : Set Y} :
     IsBounded s ↔ ∃ C : ℝ≥0, ∀ ⦃x⦄, x ∈ s → ∀ ⦃y⦄, y ∈ s → nnDist x y ≤ C := by
   simp only [isBounded_iff_exists_ge 0, NNReal.exists, ← NNReal.coe_le_coe, ← dist_nnDist,
     NNReal.coe_mk, exists_prop]
 
 @[deprecated (since := "2026-11-07")] alias isBounded_iff_nndist := isBounded_iff_nnDist
 
-lemma boundedSpace_iff_nnDist : BoundedSpace α ↔ ∃ C, ∀ a b : α, nnDist a b ≤ C := by
+lemma boundedSpace_iff_nnDist : BoundedSpace Y ↔ ∃ C, ∀ a b : Y, nnDist a b ≤ C := by
   rw [← isBounded_univ, Metric.isBounded_iff_nnDist]
   simp
 
 @[deprecated (since := "2026-11-07")] alias boundedSpace_iff_nndist := boundedSpace_iff_nnDist
 
-lemma boundedSpace_iff_edist : BoundedSpace α ↔ ∃ C : ℝ≥0, ∀ a b : α, edist a b ≤ C := by
+lemma boundedSpace_iff_edist : BoundedSpace Y ↔ ∃ C : ℝ≥0, ∀ a b : Y, edist a b ≤ C := by
   simp [Metric.boundedSpace_iff_nnDist]
 
 theorem toUniformSpace_eq :
-    ‹PseudoMetricSpace α›.toUniformSpace = .ofDist dist dist_self dist_comm dist_triangle :=
+    ‹PseudoMetricSpace Y›.toUniformSpace = .ofDist dist dist_self dist_comm dist_triangle :=
   UniformSpace.ext PseudoMetricSpace.uniformity_dist
 
 theorem uniformity_basis_dist :
-    (𝓤 α).HasBasis (fun ε : ℝ => 0 < ε) fun ε => { p : α × α | dist p.1 p.2 < ε } := by
+    (𝓤 Y).HasBasis (fun ε : ℝ => 0 < ε) fun ε => { p : Y × Y | dist p.1 p.2 < ε } := by
   rw [toUniformSpace_eq]
   exact UniformSpace.hasBasis_ofFun (exists_gt _) _ _ _ _ _
 
 /-- Given `f : β → ℝ`, if `f` sends `{i | p i}` to a set of positive numbers
-accumulating to zero, then `f i`-neighborhoods of the diagonal form a basis of `𝓤 α`.
+accumulating to zero, then `f i`-neighborhoods of the diagonal form a basis of `𝓤 Y`.
 
 For specific bases see `uniformity_basis_dist`, `uniformity_basis_dist_inv_nat_succ`,
 and `uniformity_basis_dist_inv_nat_pos`. -/
 protected theorem mk_uniformity_basis {β : Type*} {p : β → Prop} {f : β → ℝ}
     (hf₀ : ∀ i, p i → 0 < f i) (hf : ∀ ⦃ε⦄, 0 < ε → ∃ i, p i ∧ f i ≤ ε) :
-    (𝓤 α).HasBasis p fun i => { p : α × α | dist p.1 p.2 < f i } := by
+    (𝓤 Y).HasBasis p fun i => { p : Y × Y | dist p.1 p.2 < f i } := by
   refine ⟨fun s => uniformity_basis_dist.mem_iff.trans ?_⟩
   constructor
   · rintro ⟨ε, ε₀, hε⟩
@@ -708,43 +708,43 @@ protected theorem mk_uniformity_basis {β : Type*} {p : β → Prop} {f : β →
   · exact fun ⟨i, hi, H⟩ => ⟨f i, hf₀ i hi, H⟩
 
 theorem uniformity_basis_dist_rat :
-    (𝓤 α).HasBasis (fun r : ℚ => 0 < r) fun r => { p : α × α | dist p.1 p.2 < r } :=
+    (𝓤 Y).HasBasis (fun r : ℚ => 0 < r) fun r => { p : Y × Y | dist p.1 p.2 < r } :=
   Metric.mk_uniformity_basis (fun _ => Rat.cast_pos.2) fun _ε hε =>
     let ⟨r, hr0, hrε⟩ := exists_rat_btwn hε
     ⟨r, Rat.cast_pos.1 hr0, hrε.le⟩
 
 theorem uniformity_basis_dist_inv_nat_succ :
-    (𝓤 α).HasBasis (fun _ => True) fun n : ℕ => { p : α × α | dist p.1 p.2 < 1 / (↑n + 1) } :=
+    (𝓤 Y).HasBasis (fun _ => True) fun n : ℕ => { p : Y × Y | dist p.1 p.2 < 1 / (↑n + 1) } :=
   Metric.mk_uniformity_basis (fun n _ => div_pos zero_lt_one <| Nat.cast_add_one_pos n) fun _ε ε0 =>
     (exists_nat_one_div_lt ε0).imp fun _n hn => ⟨trivial, le_of_lt hn⟩
 
 theorem uniformity_basis_dist_inv_nat_pos :
-    (𝓤 α).HasBasis (fun n : ℕ => 0 < n) fun n : ℕ => { p : α × α | dist p.1 p.2 < 1 / ↑n } :=
+    (𝓤 Y).HasBasis (fun n : ℕ => 0 < n) fun n : ℕ => { p : Y × Y | dist p.1 p.2 < 1 / ↑n } :=
   Metric.mk_uniformity_basis (fun _ hn => div_pos zero_lt_one <| Nat.cast_pos.2 hn) fun _ ε0 =>
     let ⟨n, hn⟩ := exists_nat_one_div_lt ε0
     ⟨n + 1, Nat.succ_pos n, mod_cast hn.le⟩
 
 theorem uniformity_basis_dist_pow {r : ℝ} (h0 : 0 < r) (h1 : r < 1) :
-    (𝓤 α).HasBasis (fun _ : ℕ => True) fun n : ℕ => { p : α × α | dist p.1 p.2 < r ^ n } :=
+    (𝓤 Y).HasBasis (fun _ : ℕ => True) fun n : ℕ => { p : Y × Y | dist p.1 p.2 < r ^ n } :=
   Metric.mk_uniformity_basis (fun _ _ => pow_pos h0 _) fun _ε ε0 =>
     let ⟨n, hn⟩ := exists_pow_lt_of_lt_one ε0 h1
     ⟨n, trivial, hn.le⟩
 
 theorem uniformity_basis_dist_lt {R : ℝ} (hR : 0 < R) :
-    (𝓤 α).HasBasis (fun r : ℝ => 0 < r ∧ r < R) fun r => { p : α × α | dist p.1 p.2 < r } :=
+    (𝓤 Y).HasBasis (fun r : ℝ => 0 < r ∧ r < R) fun r => { p : Y × Y | dist p.1 p.2 < r } :=
   Metric.mk_uniformity_basis (fun _ => And.left) fun r hr =>
     ⟨min r (R / 2), ⟨lt_min hr (half_pos hR), min_lt_iff.2 <| Or.inr (half_lt_self hR)⟩,
       min_le_left _ _⟩
 
 /-- Given `f : β → ℝ`, if `f` sends `{i | p i}` to a set of positive numbers
 accumulating to zero, then closed neighborhoods of the diagonal of sizes `{f i | p i}`
-form a basis of `𝓤 α`.
+form a basis of `𝓤 Y`.
 
 Currently we have only one specific basis `uniformity_basis_dist_le` based on this constructor.
 More can be easily added if needed in the future. -/
 protected theorem mk_uniformity_basis_le {β : Type*} {p : β → Prop} {f : β → ℝ}
     (hf₀ : ∀ x, p x → 0 < f x) (hf : ∀ ε, 0 < ε → ∃ x, p x ∧ f x ≤ ε) :
-    (𝓤 α).HasBasis p fun x => { p : α × α | dist p.1 p.2 ≤ f x } := by
+    (𝓤 Y).HasBasis p fun x => { p : Y × Y | dist p.1 p.2 ≤ f x } := by
   refine ⟨fun s => uniformity_basis_dist.mem_iff.trans ?_⟩
   constructor
   · rintro ⟨ε, ε₀, hε⟩
@@ -756,48 +756,48 @@ protected theorem mk_uniformity_basis_le {β : Type*} {p : β → Prop} {f : β 
 /-- Constant size closed neighborhoods of the diagonal form a basis
 of the uniformity filter. -/
 theorem uniformity_basis_dist_le :
-    (𝓤 α).HasBasis ((0 : ℝ) < ·) fun ε => { p : α × α | dist p.1 p.2 ≤ ε } :=
+    (𝓤 Y).HasBasis ((0 : ℝ) < ·) fun ε => { p : Y × Y | dist p.1 p.2 ≤ ε } :=
   Metric.mk_uniformity_basis_le (fun _ => id) fun ε ε₀ => ⟨ε, ε₀, le_refl ε⟩
 
 theorem uniformity_basis_dist_le_inv_nat_succ :
-    (𝓤 α).HasBasis (fun _ => True) fun n : ℕ => { p : α × α | dist p.1 p.2 ≤ 1 / (↑n + 1) } :=
+    (𝓤 Y).HasBasis (fun _ => True) fun n : ℕ => { p : Y × Y | dist p.1 p.2 ≤ 1 / (↑n + 1) } :=
   Metric.mk_uniformity_basis_le (fun n _ => div_pos zero_lt_one <| Nat.cast_add_one_pos n)
     fun _ε ε0 => (exists_nat_one_div_lt ε0).imp fun _n hn => ⟨trivial, hn.le⟩
 
 theorem uniformity_basis_dist_le_inv_nat_pos :
-    (𝓤 α).HasBasis (fun n : ℕ => 0 < n) fun n : ℕ => { p : α × α | dist p.1 p.2 ≤ 1 / ↑n } :=
+    (𝓤 Y).HasBasis (fun n : ℕ => 0 < n) fun n : ℕ => { p : Y × Y | dist p.1 p.2 ≤ 1 / ↑n } :=
   Metric.mk_uniformity_basis_le (fun n hn => div_pos zero_lt_one <| Nat.cast_pos.2 hn) fun _ε ε0 =>
     let ⟨n, hn⟩ := exists_nat_one_div_lt ε0
     ⟨n + 1, n.succ_pos, by simpa using hn.le⟩
 
 theorem uniformity_basis_dist_le_pow {r : ℝ} (h0 : 0 < r) (h1 : r < 1) :
-    (𝓤 α).HasBasis (fun _ : ℕ => True) fun n : ℕ => { p : α × α | dist p.1 p.2 ≤ r ^ n } :=
+    (𝓤 Y).HasBasis (fun _ : ℕ => True) fun n : ℕ => { p : Y × Y | dist p.1 p.2 ≤ r ^ n } :=
   Metric.mk_uniformity_basis_le (fun _ _ => pow_pos h0 _) fun _ε ε0 =>
     let ⟨n, hn⟩ := exists_pow_lt_of_lt_one ε0 h1
     ⟨n, trivial, hn.le⟩
 
-theorem mem_uniformity_dist {s : Set (α × α)} :
-    s ∈ 𝓤 α ↔ ∃ ε > 0, ∀ ⦃a b : α⦄, dist a b < ε → (a, b) ∈ s :=
+theorem mem_uniformity_dist {s : Set (Y × Y)} :
+    s ∈ 𝓤 Y ↔ ∃ ε > 0, ∀ ⦃a b : Y⦄, dist a b < ε → (a, b) ∈ s :=
   uniformity_basis_dist.mem_uniformity_iff
 
 /-- A constant size neighborhood of the diagonal is an entourage. -/
-theorem dist_mem_uniformity {ε : ℝ} (ε0 : 0 < ε) : { p : α × α | dist p.1 p.2 < ε } ∈ 𝓤 α :=
+theorem dist_mem_uniformity {ε : ℝ} (ε0 : 0 < ε) : { p : Y × Y | dist p.1 p.2 < ε } ∈ 𝓤 Y :=
   mem_uniformity_dist.2 ⟨ε, ε0, fun _ _ ↦ id⟩
 
-theorem uniformContinuous_iff [PseudoMetricSpace β] {f : α → β} :
-    UniformContinuous f ↔ ∀ ε > 0, ∃ δ > 0, ∀ ⦃a b : α⦄, dist a b < δ → dist (f a) (f b) < ε :=
+theorem uniformContinuous_iff [PseudoMetricSpace Z] {f : Y → Z} :
+    UniformContinuous f ↔ ∀ ε > 0, ∃ δ > 0, ∀ ⦃a b : Y⦄, dist a b < δ → dist (f a) (f b) < ε :=
   uniformity_basis_dist.uniformContinuous_iff uniformity_basis_dist
 
-theorem uniformContinuousOn_iff [PseudoMetricSpace β] {f : α → β} {s : Set α} :
+theorem uniformContinuousOn_iff [PseudoMetricSpace Z] {f : Y → Z} {s : Set Y} :
     UniformContinuousOn f s ↔
       ∀ ε > 0, ∃ δ > 0, ∀ x ∈ s, ∀ y ∈ s, dist x y < δ → dist (f x) (f y) < ε :=
   uniformity_basis_dist.uniformContinuousOn_iff uniformity_basis_dist
 
-theorem uniformContinuous_iff_le [PseudoMetricSpace β] {f : α → β} :
-    UniformContinuous f ↔ ∀ ε > 0, ∃ δ > 0, ∀ ⦃a b : α⦄, dist a b ≤ δ → dist (f a) (f b) ≤ ε :=
+theorem uniformContinuous_iff_le [PseudoMetricSpace Z] {f : Y → Z} :
+    UniformContinuous f ↔ ∀ ε > 0, ∃ δ > 0, ∀ ⦃a b : Y⦄, dist a b ≤ δ → dist (f a) (f b) ≤ ε :=
   uniformity_basis_dist_le.uniformContinuous_iff uniformity_basis_dist_le
 
-theorem uniformContinuousOn_iff_le [PseudoMetricSpace β] {f : α → β} {s : Set α} :
+theorem uniformContinuousOn_iff_le [PseudoMetricSpace Z] {f : Y → Z} {s : Set Y} :
     UniformContinuousOn f s ↔
       ∀ ε > 0, ∃ δ > 0, ∀ x ∈ s, ∀ y ∈ s, dist x y ≤ δ → dist (f x) (f y) ≤ ε :=
   uniformity_basis_dist_le.uniformContinuousOn_iff uniformity_basis_dist_le
@@ -808,17 +808,17 @@ theorem nhds_basis_ball : (𝓝 x).HasBasis (0 < ·) (ball x) :=
 theorem mem_nhds_iff : s ∈ 𝓝 x ↔ ∃ ε > 0, ball x ε ⊆ s :=
   nhds_basis_ball.mem_iff
 
-theorem eventually_nhds_iff {p : α → Prop} :
+theorem eventually_nhds_iff {p : Y → Prop} :
     (∀ᶠ y in 𝓝 x, p y) ↔ ∃ ε > 0, ∀ ⦃y⦄, dist y x < ε → p y :=
   mem_nhds_iff
 
-theorem eventually_nhds_iff_ball {p : α → Prop} :
+theorem eventually_nhds_iff_ball {p : Y → Prop} :
     (∀ᶠ y in 𝓝 x, p y) ↔ ∃ ε > 0, ∀ y ∈ ball x ε, p y :=
   mem_nhds_iff
 
 /-- A version of `Filter.eventually_prod_iff` where the first filter consists of neighborhoods
 in a pseudo-metric space. -/
-theorem eventually_nhds_prod_iff {f : Filter ι} {x₀ : α} {p : α × ι → Prop} :
+theorem eventually_nhds_prod_iff {f : Filter ι} {x₀ : Y} {p : Y × ι → Prop} :
     (∀ᶠ x in 𝓝 x₀ ×ˢ f, p x) ↔ ∃ ε > (0 : ℝ), ∃ pa : ι → Prop, (∀ᶠ i in f, pa i) ∧
       ∀ ⦃x⦄, dist x x₀ < ε → ∀ ⦃i⦄, pa i → p (x, i) := by
   refine (nhds_basis_ball.prod f.basis_sets).eventually_iff.trans ?_
@@ -827,7 +827,7 @@ theorem eventually_nhds_prod_iff {f : Filter ι} {x₀ : α} {p : α × ι → P
 
 /-- A version of `Filter.eventually_prod_iff` where the second filter consists of neighborhoods
 in a pseudo-metric space. -/
-theorem eventually_prod_nhds_iff {f : Filter ι} {x₀ : α} {p : ι × α → Prop} :
+theorem eventually_prod_nhds_iff {f : Filter ι} {x₀ : Y} {p : ι × Y → Prop} :
     (∀ᶠ x in f ×ˢ 𝓝 x₀, p x) ↔ ∃ pa : ι → Prop, (∀ᶠ i in f, pa i) ∧
       ∃ ε > 0, ∀ ⦃i⦄, pa i → ∀ ⦃x⦄, dist x x₀ < ε → p (i, x) := by
   rw [eventually_swap_iff, Metric.eventually_nhds_prod_iff]
@@ -869,76 +869,76 @@ theorem isOpen_iff : IsOpen s ↔ ∀ x ∈ s, ∃ ε > 0, ball x ε ⊆ s := by
 @[simp] theorem isOpen_ball : IsOpen (ball x ε) :=
   isOpen_iff.2 fun _ => exists_ball_subset_ball
 
-theorem ball_mem_nhds (x : α) {ε : ℝ} (ε0 : 0 < ε) : ball x ε ∈ 𝓝 x :=
+theorem ball_mem_nhds (x : Y) {ε : ℝ} (ε0 : 0 < ε) : ball x ε ∈ 𝓝 x :=
   isOpen_ball.mem_nhds (mem_ball_self ε0)
 
-theorem closedBall_mem_nhds (x : α) {ε : ℝ} (ε0 : 0 < ε) : closedBall x ε ∈ 𝓝 x :=
+theorem closedBall_mem_nhds (x : Y) {ε : ℝ} (ε0 : 0 < ε) : closedBall x ε ∈ 𝓝 x :=
   mem_of_superset (ball_mem_nhds x ε0) ball_subset_closedBall
 
-theorem closedBall_mem_nhds_of_mem {x c : α} {ε : ℝ} (h : x ∈ ball c ε) : closedBall c ε ∈ 𝓝 x :=
+theorem closedBall_mem_nhds_of_mem {x c : Y} {ε : ℝ} (h : x ∈ ball c ε) : closedBall c ε ∈ 𝓝 x :=
   mem_of_superset (isOpen_ball.mem_nhds h) ball_subset_closedBall
 
-theorem nhdsWithin_basis_ball {s : Set α} :
+theorem nhdsWithin_basis_ball {s : Set Y} :
     (𝓝[s] x).HasBasis (fun ε : ℝ => 0 < ε) fun ε => ball x ε ∩ s :=
   nhdsWithin_hasBasis nhds_basis_ball s
 
-theorem mem_nhdsWithin_iff {t : Set α} : s ∈ 𝓝[t] x ↔ ∃ ε > 0, ball x ε ∩ t ⊆ s :=
+theorem mem_nhdsWithin_iff {t : Set Y} : s ∈ 𝓝[t] x ↔ ∃ ε > 0, ball x ε ∩ t ⊆ s :=
   nhdsWithin_basis_ball.mem_iff
 
-theorem tendsto_nhdsWithin_nhdsWithin [PseudoMetricSpace β] {t : Set β} {f : α → β} {a b} :
+theorem tendsto_nhdsWithin_nhdsWithin [PseudoMetricSpace Z] {t : Set Z} {f : Y → Z} {a b} :
     Tendsto f (𝓝[s] a) (𝓝[t] b) ↔
-      ∀ ε > 0, ∃ δ > 0, ∀ ⦃x : α⦄, x ∈ s → dist x a < δ → f x ∈ t ∧ dist (f x) b < ε :=
+      ∀ ε > 0, ∃ δ > 0, ∀ ⦃x : Y⦄, x ∈ s → dist x a < δ → f x ∈ t ∧ dist (f x) b < ε :=
   (nhdsWithin_basis_ball.tendsto_iff nhdsWithin_basis_ball).trans <| by
     simp only [inter_comm _ s, inter_comm _ t, mem_inter_iff, and_imp, gt_iff_lt, mem_ball]
 
-theorem tendsto_nhdsWithin_nhds [PseudoMetricSpace β] {f : α → β} {a b} :
+theorem tendsto_nhdsWithin_nhds [PseudoMetricSpace Z] {f : Y → Z} {a b} :
     Tendsto f (𝓝[s] a) (𝓝 b) ↔
-      ∀ ε > 0, ∃ δ > 0, ∀ ⦃x : α⦄, x ∈ s → dist x a < δ → dist (f x) b < ε := by
+      ∀ ε > 0, ∃ δ > 0, ∀ ⦃x : Y⦄, x ∈ s → dist x a < δ → dist (f x) b < ε := by
   rw [← nhdsWithin_univ b, tendsto_nhdsWithin_nhdsWithin]
   simp only [mem_univ, true_and]
 
-theorem tendsto_nhds_nhds [PseudoMetricSpace β] {f : α → β} {a b} :
-    Tendsto f (𝓝 a) (𝓝 b) ↔ ∀ ε > 0, ∃ δ > 0, ∀ ⦃x : α⦄, dist x a < δ → dist (f x) b < ε :=
+theorem tendsto_nhds_nhds [PseudoMetricSpace Z] {f : Y → Z} {a b} :
+    Tendsto f (𝓝 a) (𝓝 b) ↔ ∀ ε > 0, ∃ δ > 0, ∀ ⦃x : Y⦄, dist x a < δ → dist (f x) b < ε :=
   nhds_basis_ball.tendsto_iff nhds_basis_ball
 
-theorem continuousAt_iff [PseudoMetricSpace β] {f : α → β} {a : α} :
-    ContinuousAt f a ↔ ∀ ε > 0, ∃ δ > 0, ∀ ⦃x : α⦄, dist x a < δ → dist (f x) (f a) < ε := by
+theorem continuousAt_iff [PseudoMetricSpace Z] {f : Y → Z} {a : Y} :
+    ContinuousAt f a ↔ ∀ ε > 0, ∃ δ > 0, ∀ ⦃x : Y⦄, dist x a < δ → dist (f x) (f a) < ε := by
   rw [ContinuousAt, tendsto_nhds_nhds]
 
-theorem continuousWithinAt_iff [PseudoMetricSpace β] {f : α → β} {a : α} {s : Set α} :
+theorem continuousWithinAt_iff [PseudoMetricSpace Z] {f : Y → Z} {a : Y} {s : Set Y} :
     ContinuousWithinAt f s a ↔
-      ∀ ε > 0, ∃ δ > 0, ∀ ⦃x : α⦄, x ∈ s → dist x a < δ → dist (f x) (f a) < ε := by
+      ∀ ε > 0, ∃ δ > 0, ∀ ⦃x : Y⦄, x ∈ s → dist x a < δ → dist (f x) (f a) < ε := by
   rw [ContinuousWithinAt, tendsto_nhdsWithin_nhds]
 
-theorem continuousOn_iff [PseudoMetricSpace β] {f : α → β} {s : Set α} :
+theorem continuousOn_iff [PseudoMetricSpace Z] {f : Y → Z} {s : Set Y} :
     ContinuousOn f s ↔ ∀ b ∈ s, ∀ ε > 0, ∃ δ > 0, ∀ a ∈ s, dist a b < δ → dist (f a) (f b) < ε := by
   simp [ContinuousOn, continuousWithinAt_iff]
 
-theorem continuous_iff [PseudoMetricSpace β] {f : α → β} :
+theorem continuous_iff [PseudoMetricSpace Z] {f : Y → Z} :
     Continuous f ↔ ∀ b, ∀ ε > 0, ∃ δ > 0, ∀ a, dist a b < δ → dist (f a) (f b) < ε :=
   continuous_iff_continuousAt.trans <| forall_congr' fun _ => tendsto_nhds_nhds
 
-theorem tendsto_nhds {f : Filter β} {u : β → α} {a : α} :
+theorem tendsto_nhds {f : Filter Z} {u : Z → Y} {a : Y} :
     Tendsto u f (𝓝 a) ↔ ∀ ε > 0, ∀ᶠ x in f, dist (u x) a < ε :=
   nhds_basis_ball.tendsto_right_iff
 
-theorem continuousAt_iff' [TopologicalSpace β] {f : β → α} {b : β} :
+theorem continuousAt_iff' [TopologicalSpace Z] {f : Z → Y} {b : Z} :
     ContinuousAt f b ↔ ∀ ε > 0, ∀ᶠ x in 𝓝 b, dist (f x) (f b) < ε := by
   rw [ContinuousAt, tendsto_nhds]
 
-theorem continuousWithinAt_iff' [TopologicalSpace β] {f : β → α} {b : β} {s : Set β} :
+theorem continuousWithinAt_iff' [TopologicalSpace Z] {f : Z → Y} {b : Z} {s : Set Z} :
     ContinuousWithinAt f s b ↔ ∀ ε > 0, ∀ᶠ x in 𝓝[s] b, dist (f x) (f b) < ε := by
   rw [ContinuousWithinAt, tendsto_nhds]
 
-theorem continuousOn_iff' [TopologicalSpace β] {f : β → α} {s : Set β} :
+theorem continuousOn_iff' [TopologicalSpace Z] {f : Z → Y} {s : Set Z} :
     ContinuousOn f s ↔ ∀ b ∈ s, ∀ ε > 0, ∀ᶠ x in 𝓝[s] b, dist (f x) (f b) < ε := by
   simp [ContinuousOn, continuousWithinAt_iff']
 
-theorem continuous_iff' [TopologicalSpace β] {f : β → α} :
+theorem continuous_iff' [TopologicalSpace Z] {f : Z → Y} :
     Continuous f ↔ ∀ (a), ∀ ε > 0, ∀ᶠ x in 𝓝 a, dist (f x) (f a) < ε :=
   continuous_iff_continuousAt.trans <| forall_congr' fun _ => tendsto_nhds
 
-theorem tendsto_atTop [Nonempty β] [SemilatticeSup β] {u : β → α} {a : α} :
+theorem tendsto_atTop [Nonempty Z] [SemilatticeSup Z] {u : Z → Y} {a : Y} :
     Tendsto u atTop (𝓝 a) ↔ ∀ ε > 0, ∃ N, ∀ n ≥ N, dist (u n) a < ε :=
   (atTop_basis.tendsto_iff nhds_basis_ball).trans <| by
     simp only [true_and, mem_ball, mem_Ici]
@@ -946,29 +946,29 @@ theorem tendsto_atTop [Nonempty β] [SemilatticeSup β] {u : β → α} {a : α}
 /-- A variant of `tendsto_atTop` that
 uses `∃ N, ∀ n > N, ...` rather than `∃ N, ∀ n ≥ N, ...`
 -/
-theorem tendsto_atTop' [Nonempty β] [SemilatticeSup β] [NoMaxOrder β] {u : β → α} {a : α} :
+theorem tendsto_atTop' [Nonempty Z] [SemilatticeSup Z] [NoMaxOrder Z] {u : Z → Y} {a : Y} :
     Tendsto u atTop (𝓝 a) ↔ ∀ ε > 0, ∃ N, ∀ n > N, dist (u n) a < ε :=
   (atTop_basis_Ioi.tendsto_iff nhds_basis_ball).trans <| by
     simp only [true_and, gt_iff_lt, mem_Ioi, mem_ball]
 
-theorem isOpen_singleton_iff {α : Type*} [PseudoMetricSpace α] {x : α} :
-    IsOpen ({x} : Set α) ↔ ∃ ε > 0, ∀ y, dist y x < ε → y = x := by
+theorem isOpen_singleton_iff {X : Type*} [PseudoMetricSpace X] {x : X} :
+    IsOpen ({x} : Set X) ↔ ∃ ε > 0, ∀ y, dist y x < ε → y = x := by
   simp [isOpen_iff, subset_singleton_iff, mem_ball]
 
-theorem _root_.Dense.exists_dist_lt {s : Set α} (hs : Dense s) (x : α) {ε : ℝ} (hε : 0 < ε) :
+theorem _root_.Dense.exists_dist_lt {s : Set Y} (hs : Dense s) (x : Y) {ε : ℝ} (hε : 0 < ε) :
     ∃ y ∈ s, dist x y < ε := by
   have : (ball x ε).Nonempty := by simp [hε]
   simpa only [mem_ball'] using hs.exists_mem_open isOpen_ball this
 
-nonrec theorem _root_.DenseRange.exists_dist_lt {β : Type*} {f : β → α} (hf : DenseRange f) (x : α)
+nonrec theorem _root_.DenseRange.exists_dist_lt {β : Type*} {f : β → Y} (hf : DenseRange f) (x : Y)
     {ε : ℝ} (hε : 0 < ε) : ∃ y, dist x (f y) < ε :=
   exists_range_iff.1 (hf.exists_dist_lt x hε)
 
 /-- (Pseudo) metric space has discrete `UniformSpace` structure
 iff the distances between distinct points are uniformly bounded away from zero. -/
 protected lemma uniformSpace_eq_bot :
-    ‹PseudoMetricSpace α›.toUniformSpace = ⊥ ↔
-      ∃ r : ℝ, 0 < r ∧ Pairwise (r ≤ dist · · : α → α → Prop) := by
+    ‹PseudoMetricSpace Y›.toUniformSpace = ⊥ ↔
+      ∃ r : ℝ, 0 < r ∧ Pairwise (r ≤ dist · · : Y → Y → Prop) := by
   simp only [uniformity_basis_dist.uniformSpace_eq_bot, mem_ofPred_eq, not_lt]
 
 end Metric
@@ -977,17 +977,17 @@ open Metric
 
 /-- If the distances between distinct points in a (pseudo) metric space
 are uniformly bounded away from zero, then the space has discrete topology. -/
-lemma DiscreteTopology.of_forall_le_dist {α} [PseudoMetricSpace α] {r : ℝ} (hpos : 0 < r)
-    (hr : Pairwise (r ≤ dist · · : α → α → Prop)) : DiscreteTopology α :=
+lemma DiscreteTopology.of_forall_le_dist {Y} [PseudoMetricSpace Y] {r : ℝ} (hpos : 0 < r)
+    (hr : Pairwise (r ≤ dist · · : Y → Y → Prop)) : DiscreteTopology Y :=
   ⟨by rw [Metric.uniformSpace_eq_bot.2 ⟨r, hpos, hr⟩, UniformSpace.toTopologicalSpace_bot]⟩
 
 /-! Instantiate a pseudometric space as a pseudoemetric space. Before we can state the instance,
 we need to show that the uniform structure coming from the edistance and the
 distance coincide. -/
 
-theorem Metric.uniformity_edist_aux {α} (d : α → α → ℝ≥0) :
-    ⨅ ε > (0 : ℝ), 𝓟 { p : α × α | ↑(d p.1 p.2) < ε } =
-      ⨅ ε > (0 : ℝ≥0∞), 𝓟 { p : α × α | ↑(d p.1 p.2) < ε } := by
+theorem Metric.uniformity_edist_aux {Y} (d : Y → Y → ℝ≥0) :
+    ⨅ ε > (0 : ℝ), 𝓟 { p : Y × Y | ↑(d p.1 p.2) < ε } =
+      ⨅ ε > (0 : ℝ≥0∞), 𝓟 { p : Y × Y | ↑(d p.1 p.2) < ε } := by
   simp only [le_antisymm_iff, le_iInf_iff, le_principal_iff]
   refine ⟨fun ε hε => ?_, fun ε hε => ?_⟩
   · rcases ENNReal.lt_iff_exists_nnreal_btwn.1 hε with ⟨ε', ε'0, ε'ε⟩
@@ -997,14 +997,14 @@ theorem Metric.uniformity_edist_aux {α} (d : α → α → ℝ≥0) :
     refine mem_iInf_of_mem (ε : ℝ≥0∞) (mem_iInf_of_mem (ENNReal.coe_pos.2 hε) ?_)
     exact fun _ => ENNReal.coe_lt_coe.1
 
-theorem Metric.uniformity_edist : 𝓤 α = ⨅ ε > 0, 𝓟 { p : α × α | edist p.1 p.2 < ε } := by
+theorem Metric.uniformity_edist : 𝓤 Y = ⨅ ε > 0, 𝓟 { p : Y × Y | edist p.1 p.2 < ε } := by
   simp only [PseudoMetricSpace.uniformity_dist, dist_nnDist, eDist_nnDist,
     Metric.uniformity_edist_aux]
 
 -- see Note [lower instance priority]
 /-- A pseudometric space induces a pseudoemetric space -/
-instance (priority := 100) PseudoMetricSpace.toPseudoEMetricSpace : PseudoEMetricSpace α :=
-  { ‹PseudoMetricSpace α› with
+instance (priority := 100) PseudoMetricSpace.toPseudoEMetricSpace : PseudoEMetricSpace Y :=
+  { ‹PseudoMetricSpace Y› with
     edist_self := by simp [edist_dist]
     edist_comm := fun _ _ => by simp only [edist_dist, dist_comm]
     edist_triangle := fun x y z => by
@@ -1015,42 +1015,42 @@ instance (priority := 100) PseudoMetricSpace.toPseudoEMetricSpace : PseudoEMetri
     uniformity_edist := Metric.uniformity_edist }
 
 /-- In a pseudometric space, an open ball of infinite radius is the whole space -/
-theorem Metric.eball_top_eq_univ (x : α) : eball x ∞ = Set.univ :=
+theorem Metric.eball_top_eq_univ (x : Y) : eball x ∞ = Set.univ :=
   Set.eq_univ_iff_forall.mpr fun y => edist_lt_top y x
 
 /-- Balls defined using the distance or the edistance coincide -/
 @[simp]
-theorem Metric.eball_ofReal {x : α} {ε : ℝ} : eball x (.ofReal ε) = ball x ε := by
+theorem Metric.eball_ofReal {x : Y} {ε : ℝ} : eball x (.ofReal ε) = ball x ε := by
   ext y
   simp only [mem_eball, mem_ball, edist_dist]
   exact ENNReal.ofReal_lt_ofReal_iff_of_nonneg dist_nonneg
 
 /-- Balls defined using the distance or the edistance coincide -/
 @[simp]
-theorem Metric.eball_coe {x : α} {ε : ℝ≥0} : eball x ε = ball x ε := by
+theorem Metric.eball_coe {x : Y} {ε : ℝ≥0} : eball x ε = ball x ε := by
   rw [← eball_ofReal]
   simp
 
 /-- Closed balls defined using the distance or the edistance coincide -/
-theorem Metric.closedEBall_ofReal {x : α} {ε : ℝ} (h : 0 ≤ ε) :
+theorem Metric.closedEBall_ofReal {x : Y} {ε : ℝ} (h : 0 ≤ ε) :
     closedEBall x (.ofReal ε) = closedBall x ε := by
   ext y; simp [edist_le_ofReal h]
 
 /-- Closed balls defined using the distance or the edistance coincide -/
 @[simp]
-theorem Metric.closedEBall_coe {x : α} {ε : ℝ≥0} :
+theorem Metric.closedEBall_coe {x : Y} {ε : ℝ≥0} :
     closedEBall x ε = closedBall x ε := by
   rw [← closedEBall_ofReal ε.coe_nonneg, ENNReal.ofReal_coe_nnreal]
 
 /-- Metric ball of radius `r` is a subset of the extended metric ball of radius `ENNReal.ofReal r`.
 
 For `r ≥ 0`, this inclusion is an equality, see `Metric.closedEBall_ofReal`. -/
-theorem Metric.closedBall_subset_closedEBall {x : α} {r : ℝ} :
+theorem Metric.closedBall_subset_closedEBall {x : Y} {r : ℝ} :
     closedBall x r ⊆ closedEBall x (.ofReal r) := by
   simp +contextual [subset_def, edist_dist, ENNReal.ofReal_le_ofReal]
 
 @[simp]
-theorem Metric.eball_top (x : α) : eball x ⊤ = univ :=
+theorem Metric.eball_top (x : Y) : eball x ⊤ = univ :=
   eq_univ_of_forall fun _ => edist_lt_top _ _
 
 /-- Build a new pseudometric space from an old one where the bundled uniform structure is provably
@@ -1058,19 +1058,19 @@ theorem Metric.eball_top (x : α) : eball x ⊤ = univ :=
 See Note [forgetful inheritance].
 See Note [reducible non-instances].
 -/
-abbrev PseudoMetricSpace.replaceUniformity {α} [U : UniformSpace α] (m : PseudoMetricSpace α)
-    (H : 𝓤[U] = 𝓤[PseudoEMetricSpace.toUniformSpace]) : PseudoMetricSpace α :=
+abbrev PseudoMetricSpace.replaceUniformity {Y} [U : UniformSpace Y] (m : PseudoMetricSpace Y)
+    (H : 𝓤[U] = 𝓤[PseudoEMetricSpace.toUniformSpace]) : PseudoMetricSpace Y :=
   { m with
     toUniformSpace := U
     uniformity_dist := H.trans PseudoMetricSpace.uniformity_dist }
 
-theorem PseudoMetricSpace.replaceUniformity_eq {α} [U : UniformSpace α] (m : PseudoMetricSpace α)
+theorem PseudoMetricSpace.replaceUniformity_eq {Y} [U : UniformSpace Y] (m : PseudoMetricSpace Y)
     (H : 𝓤[U] = 𝓤[PseudoEMetricSpace.toUniformSpace]) : m.replaceUniformity H = m := by
   ext
   rfl
 
 -- ensure that the bornology is unchanged when replacing the uniformity.
-example {α} [U : UniformSpace α] (m : PseudoMetricSpace α)
+example {Y} [U : UniformSpace Y] (m : PseudoMetricSpace Y)
     (H : 𝓤[U] = 𝓤[PseudoEMetricSpace.toUniformSpace]) :
     (PseudoMetricSpace.replaceUniformity m H).toBornology = m.toBornology := by
   with_reducible_and_instances rfl
@@ -1114,8 +1114,8 @@ abbrev PseudoEMetricSpace.toPseudoMetricSpaceOfDist {X : Type*} [e : PseudoEMetr
 /-- One gets a pseudometric space from an emetric space if the edistance
 is everywhere finite, by pushing the edistance to reals. We set it up so that the edist and the
 uniformity are defeq in the pseudometric space and the emetric space. -/
-abbrev PseudoEMetricSpace.toPseudoMetricSpace {α : Type u} [PseudoEMetricSpace α]
-    (h : ∀ x y : α, edist x y ≠ ⊤) : PseudoMetricSpace α :=
+abbrev PseudoEMetricSpace.toPseudoMetricSpace {X : Type u} [PseudoEMetricSpace X]
+    (h : ∀ x y : X, edist x y ≠ ⊤) : PseudoMetricSpace X :=
   PseudoEMetricSpace.toPseudoMetricSpaceOfDist (ENNReal.toReal <| edist · ·) (by simp) (by simp [h])
 
 /-- The bounded component of an element forms a pseudometric space. -/
@@ -1132,22 +1132,22 @@ abbrev boundedComponent.pseudoMetricSpace {X : Type*} [PseudoEMetricSpace X] (a 
 See Note [forgetful inheritance].
 See Note [reducible non-instances].
 -/
-abbrev PseudoMetricSpace.replaceBornology {α} [B : Bornology α] (m : PseudoMetricSpace α)
+abbrev PseudoMetricSpace.replaceBornology {Y} [B : Bornology Y] (m : PseudoMetricSpace Y)
     (H : ∀ s, @IsBounded _ B s ↔ @IsBounded _ PseudoMetricSpace.toBornology s) :
-    PseudoMetricSpace α :=
+    PseudoMetricSpace Y :=
   { m with
     toBornology := B
     cobounded_sets := Set.ext <| compl_surjective.forall.2 fun s =>
         (H s).trans <| by rw [isBounded_iff, mem_ofPred_eq, compl_compl] }
 
-theorem PseudoMetricSpace.replaceBornology_eq {α} [m : PseudoMetricSpace α] [B : Bornology α]
+theorem PseudoMetricSpace.replaceBornology_eq {Y} [m : PseudoMetricSpace Y] [B : Bornology Y]
     (H : ∀ s, @IsBounded _ B s ↔ @IsBounded _ PseudoMetricSpace.toBornology s) :
     PseudoMetricSpace.replaceBornology _ H = m := by
   ext
   rfl
 
 -- ensure that the uniformity is unchanged when replacing the bornology.
-example {α} [B : Bornology α] (m : PseudoMetricSpace α)
+example {Y} [B : Bornology Y] (m : PseudoMetricSpace Y)
     (H : ∀ s, @IsBounded _ B s ↔ @IsBounded _ PseudoMetricSpace.toBornology s) :
     (PseudoMetricSpace.replaceBornology m H).toUniformSpace = m.toUniformSpace := by
   with_reducible_and_instances rfl
@@ -1206,60 +1206,60 @@ lemma Real.sphere_eq_pair (x : ℝ) {r : ℝ} (hr : 0 ≤ r) : sphere x r = {x -
   ext; simp [dist_eq]; grind
 
 theorem Metric.uniformity_eq_comap_nhds_zero :
-    𝓤 α = comap (fun p : α × α => dist p.1 p.2) (𝓝 (0 : ℝ)) := by
+    𝓤 Y = comap (fun p : Y × Y => dist p.1 p.2) (𝓝 (0 : ℝ)) := by
   ext s
   simp only [mem_uniformity_dist, (nhds_basis_ball.comap _).mem_iff]
   simp [subset_def, Real.dist_0_eq_abs]
 
-theorem tendsto_uniformity_iff_dist_tendsto_zero {f : ι → α × α} {p : Filter ι} :
-    Tendsto f p (𝓤 α) ↔ Tendsto (fun x => dist (f x).1 (f x).2) p (𝓝 0) := by
+theorem tendsto_uniformity_iff_dist_tendsto_zero {f : ι → Y × Y} {p : Filter ι} :
+    Tendsto f p (𝓤 Y) ↔ Tendsto (fun x => dist (f x).1 (f x).2) p (𝓝 0) := by
   rw [Metric.uniformity_eq_comap_nhds_zero, tendsto_comap_iff, Function.comp_def]
 
-theorem Filter.Tendsto.congr_dist {f₁ f₂ : ι → α} {p : Filter ι} {a : α}
+theorem Filter.Tendsto.congr_dist {f₁ f₂ : ι → Y} {p : Filter ι} {a : Y}
     (h₁ : Tendsto f₁ p (𝓝 a)) (h : Tendsto (fun x => dist (f₁ x) (f₂ x)) p (𝓝 0)) :
     Tendsto f₂ p (𝓝 a) :=
   h₁.congr_uniformity <| tendsto_uniformity_iff_dist_tendsto_zero.2 h
 
 alias tendsto_of_tendsto_of_dist := Filter.Tendsto.congr_dist
 
-theorem tendsto_iff_of_dist {f₁ f₂ : ι → α} {p : Filter ι} {a : α}
+theorem tendsto_iff_of_dist {f₁ f₂ : ι → Y} {p : Filter ι} {a : Y}
     (h : Tendsto (fun x => dist (f₁ x) (f₂ x)) p (𝓝 0)) : Tendsto f₁ p (𝓝 a) ↔ Tendsto f₂ p (𝓝 a) :=
   Uniform.tendsto_congr <| tendsto_uniformity_iff_dist_tendsto_zero.2 h
 
 end Real
 
-theorem PseudoMetricSpace.dist_eq_of_dist_zero (x : α) {y z : α} (h : dist y z = 0) :
+theorem PseudoMetricSpace.dist_eq_of_dist_zero (x : Y) {y z : Y} (h : dist y z = 0) :
     dist x y = dist x z :=
   dist_comm y x ▸ dist_comm z x ▸ sub_eq_zero.1 (abs_nonpos_iff.1 (h ▸ abs_dist_sub_le y z x))
 
-theorem dist_dist_dist_le_left (x y z : α) : dist (dist x z) (dist y z) ≤ dist x y :=
+theorem dist_dist_dist_le_left (x y z : Y) : dist (dist x z) (dist y z) ≤ dist x y :=
   abs_dist_sub_le ..
 
-theorem dist_dist_dist_le_right (x y z : α) : dist (dist x y) (dist x z) ≤ dist y z := by
+theorem dist_dist_dist_le_right (x y z : Y) : dist (dist x y) (dist x z) ≤ dist y z := by
   simpa only [dist_comm x] using dist_dist_dist_le_left y z x
 
-theorem dist_dist_dist_le (x y x' y' : α) : dist (dist x y) (dist x' y') ≤ dist x x' + dist y y' :=
+theorem dist_dist_dist_le (x y x' y' : Y) : dist (dist x y) (dist x' y') ≤ dist x x' + dist y y' :=
   (dist_triangle _ _ _).trans <|
     add_le_add (dist_dist_dist_le_left _ _ _) (dist_dist_dist_le_right _ _ _)
 
-theorem nhds_comap_dist (a : α) : ((𝓝 (0 : ℝ)).comap (dist · a)) = 𝓝 a := by
-  simp only [@nhds_eq_comap_uniformity α, Metric.uniformity_eq_comap_nhds_zero, comap_comap,
+theorem nhds_comap_dist (a : Y) : ((𝓝 (0 : ℝ)).comap (dist · a)) = 𝓝 a := by
+  simp only [@nhds_eq_comap_uniformity Y, Metric.uniformity_eq_comap_nhds_zero, comap_comap,
     Function.comp_def, dist_comm]
 
-theorem tendsto_iff_dist_tendsto_zero {f : β → α} {x : Filter β} {a : α} :
+theorem tendsto_iff_dist_tendsto_zero {f : Z → Y} {x : Filter Z} {a : Y} :
     Tendsto f x (𝓝 a) ↔ Tendsto (fun b => dist (f b) a) x (𝓝 0) := by
   rw [← nhds_comap_dist a, tendsto_comap_iff, Function.comp_def]
 
 namespace Metric
 
-variable {x y : α} {ε : ℝ} {s : Set α}
+variable {x y : Y} {ε : ℝ} {s : Set Y}
 
 /-- If `f` is a positive radius tending to zero, then the sets of pairs with distance less than
 `f i` form a basis of the uniformity. -/
 lemma mk_uniformity_basis_of_tendsto {β : Type*} {p : β → Prop} {f : β → ℝ}
     {l : Filter β} [l.NeBot] (hf₀ : ∀ i, p i → 0 < f i) (hf₁ : ∀ᶠ i in l, p i)
     (hf : Tendsto f l (𝓝 0)) :
-    (𝓤 α).HasBasis p fun i ↦ {x | dist x.1 x.2 < f i} := by
+    (𝓤 Y).HasBasis p fun i ↦ {x | dist x.1 x.2 < f i} := by
   apply Metric.mk_uniformity_basis hf₀
   rw [nhds_basis_closedBall.tendsto_right_iff] at hf
   refine fun ε hε ↦ hf₁.and (hf ε hε) |>.exists.imp fun i ↦ and_imp.mpr fun hp hi ↦ ?_
@@ -1270,39 +1270,39 @@ theorem ball_subset_interior_closedBall : ball x ε ⊆ interior (closedBall x �
   interior_maximal ball_subset_closedBall isOpen_ball
 
 /-- ε-characterization of the closure in pseudometric spaces -/
-theorem mem_closure_iff {s : Set α} {a : α} : a ∈ closure s ↔ ∀ ε > 0, ∃ b ∈ s, dist a b < ε :=
+theorem mem_closure_iff {s : Set Y} {a : Y} : a ∈ closure s ↔ ∀ ε > 0, ∃ b ∈ s, dist a b < ε :=
   (mem_closure_iff_nhds_basis nhds_basis_ball).trans <| by simp only [mem_ball, dist_comm]
 
-theorem mem_closure_range_iff {e : β → α} {a : α} :
-    a ∈ closure (range e) ↔ ∀ ε > 0, ∃ k : β, dist a (e k) < ε := by
+theorem mem_closure_range_iff {e : Z → Y} {a : Y} :
+    a ∈ closure (range e) ↔ ∀ ε > 0, ∃ k : Z, dist a (e k) < ε := by
   simp only [mem_closure_iff, exists_range_iff]
 
-theorem mem_closure_range_iff_nat {e : β → α} {a : α} :
-    a ∈ closure (range e) ↔ ∀ n : ℕ, ∃ k : β, dist a (e k) < 1 / ((n : ℝ) + 1) :=
+theorem mem_closure_range_iff_nat {e : Z → Y} {a : Y} :
+    a ∈ closure (range e) ↔ ∀ n : ℕ, ∃ k : Z, dist a (e k) < 1 / ((n : ℝ) + 1) :=
   (mem_closure_iff_nhds_basis nhds_basis_ball_inv_nat_succ).trans <| by
     simp only [mem_ball, dist_comm, exists_range_iff, forall_const]
 
-theorem mem_of_closed' {s : Set α} (hs : IsClosed s) {a : α} :
+theorem mem_of_closed' {s : Set Y} (hs : IsClosed s) {a : Y} :
     a ∈ s ↔ ∀ ε > 0, ∃ b ∈ s, dist a b < ε := by
   simpa only [hs.closure_eq] using @mem_closure_iff _ _ s a
 
-theorem dense_iff {s : Set α} : Dense s ↔ ∀ x, ∀ r > 0, (ball x r ∩ s).Nonempty :=
+theorem dense_iff {s : Set Y} : Dense s ↔ ∀ x, ∀ r > 0, (ball x r ∩ s).Nonempty :=
   forall_congr' fun x => by
     simp only [mem_closure_iff, Set.Nonempty, mem_inter_iff, mem_ball', and_comm]
 
-theorem dense_iff_iUnion_ball (s : Set α) : Dense s ↔ ∀ r > 0, ⋃ c ∈ s, ball c r = univ := by
+theorem dense_iff_iUnion_ball (s : Set Y) : Dense s ↔ ∀ r > 0, ⋃ c ∈ s, ball c r = univ := by
   simp_rw [eq_univ_iff_forall, mem_iUnion, exists_prop, mem_ball, Dense, mem_closure_iff,
-    forall_comm (α := α)]
+    forall_comm (α := Y)]
 
-theorem denseRange_iff {f : β → α} : DenseRange f ↔ ∀ x, ∀ r > 0, ∃ y, dist x (f y) < r :=
+theorem denseRange_iff {f : Z → Y} : DenseRange f ↔ ∀ x, ∀ r > 0, ∃ y, dist x (f y) < r :=
   forall_congr' fun x => by simp only [mem_closure_iff, exists_range_iff]
 
 end Metric
 
 open Additive Multiplicative
 
-instance : PseudoMetricSpace (Additive α) := ‹_›
-instance : PseudoMetricSpace (Multiplicative α) := ‹_›
+instance : PseudoMetricSpace (Additive Y) := ‹_›
+instance : PseudoMetricSpace (Multiplicative Y) := ‹_›
 
 section
 
@@ -1329,7 +1329,7 @@ end
 
 open OrderDual
 
-instance : PseudoMetricSpace αᵒᵈ := ‹_›
+instance : PseudoMetricSpace Yᵒᵈ := ‹_›
 
 section
 

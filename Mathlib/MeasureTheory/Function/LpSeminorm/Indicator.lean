@@ -242,8 +242,8 @@ protected lemma MemLp.piecewise {f g : α → ε} [DecidablePred (· ∈ s)] (hs
     rw [setLIntegral_congr_fun₀ hs.compl h]
     exact lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top hp_zero hp_top h'g
 
-theorem eLpNorm_indicator_sub_le_of_dist_bdd {β : Type*} [NormedAddCommGroup β]
-    (μ : Measure α := by volume_tac) (hp' : p ≠ ∞) (hs : NullMeasurableSet s μ) {f g : α → β}
+theorem eLpNorm_indicator_sub_le_of_dist_bdd {E : Type*} [NormedAddCommGroup E]
+    (μ : Measure α := by volume_tac) (hp' : p ≠ ∞) (hs : NullMeasurableSet s μ) {f g : α → E}
     {c : ℝ} (hc : 0 ≤ c) (hfgm : AEStronglyMeasurable (s.indicator (f - g)) μ)
     (hf : ∀ x ∈ s, dist (f x) (g x) ≤ c) :
     eLpNorm (s.indicator (f - g)) p μ ≤ ENNReal.ofReal c * μ s ^ (1 / p.toReal) := by
@@ -261,9 +261,9 @@ theorem eLpNorm_indicator_sub_le_of_dist_bdd {β : Type*} [NormedAddCommGroup β
   grw [eLpNorm_mono hfgm this, eLpNorm_indicator_const hs hp hp', ← ofReal_norm,
     Real.norm_eq_abs, abs_of_nonneg hc]
 
-theorem eLpNorm_sub_le_of_dist_bdd {β : Type*} [NormedAddCommGroup β]
+theorem eLpNorm_sub_le_of_dist_bdd {E : Type*} [NormedAddCommGroup E]
     (μ : Measure α := by volume_tac) (hp : p ≠ ⊤) (hs : NullMeasurableSet s μ) {c : ℝ} (hc : 0 ≤ c)
-    {f g : α → β} (hfgm : AEStronglyMeasurable (f - g) μ)
+    {f g : α → E} (hfgm : AEStronglyMeasurable (f - g) μ)
     (h : ∀ x, dist (f x) (g x) ≤ c) (hs₁ : f.support ⊆ s) (hs₂ : g.support ⊆ s) :
     eLpNorm (f - g) p μ ≤ ENNReal.ofReal c * μ s ^ (1 / p.toReal) := by
   have hcm : AEStronglyMeasurable (s.indicator fun _ : α ↦ c) μ :=
@@ -279,8 +279,8 @@ end Indicator
 section UnifTight
 
 /-- A single function that is `MemLp f p μ` is tight with respect to `μ`. -/
-theorem MemLp.exists_eLpNorm_indicator_compl_lt {β : Type*} [NormedAddCommGroup β] (hp_top : p ≠ ∞)
-    {f : α → β} (hf : MemLp f p μ) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
+theorem MemLp.exists_eLpNorm_indicator_compl_lt {E : Type*} [NormedAddCommGroup E] (hp_top : p ≠ ∞)
+    {f : α → E} (hf : MemLp f p μ) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ s : Set α, MeasurableSet s ∧ μ s < ∞ ∧ eLpNorm (sᶜ.indicator f) p μ < ε := by
   rcases eq_or_ne p 0 with rfl | hp₀
   · refine ⟨∅, by simp, by simp, ?_⟩ -- first take care of `p = 0`

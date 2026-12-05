@@ -49,8 +49,8 @@ open scoped NNReal Uniformity
 
 universe u v w
 
-variable {α : Type u} {β : Type v} {X : Type*}
-variable [PseudoMetricSpace α]
+variable {Y : Type u} {β : Type v} {X : Type*}
+variable [PseudoMetricSpace Y]
 
 /-- A metric space is a type endowed with a `ℝ`-valued distance `dist` satisfying
 `dist x y = 0 ↔ x = y`, commutativity `dist x y = dist y x`, and the triangle inequality
@@ -64,16 +64,16 @@ Any metric space is a T1 topological space and a uniform space (see `Topological
 
 We make the uniformity/topology part of the data instead of deriving it from the metric.
 This e.g. ensures that we do not get a diamond when doing
-`[MetricSpace α] [MetricSpace β] : TopologicalSpace (α × β)`:
+`[MetricSpace X] [MetricSpace β] : TopologicalSpace (X × β)`:
 The product metric and product topology agree, but not definitionally so.
 See Note [forgetful inheritance]. -/
 @[wikidata Q180953]
-class MetricSpace (α : Type u) : Type u extends PseudoMetricSpace α where
-  eq_of_dist_eq_zero : ∀ {x y : α}, dist x y = 0 → x = y
+class MetricSpace (X : Type u) : Type u extends PseudoMetricSpace X where
+  eq_of_dist_eq_zero : ∀ {x y : X}, dist x y = 0 → x = y
 
 /-- Two metric space structures with the same distance coincide. -/
 @[ext]
-theorem MetricSpace.ext {α : Type*} {m m' : MetricSpace α} (h : m.toDist = m'.toDist) :
+theorem MetricSpace.ext {X : Type*} {m m' : MetricSpace X} (h : m.toDist = m'.toDist) :
     m = m' := by
   cases m; cases m'; congr; ext1; assumption
 
@@ -81,75 +81,75 @@ theorem MetricSpace.ext {α : Type*} {m m' : MetricSpace α} (h : m.toDist = m'.
 (definitionally) agrees which a pre-existing topology which is compatible with a given distance
 function. -/
 @[instance_reducible]
-def MetricSpace.ofDistTopology {α : Type u} [TopologicalSpace α] (dist : α → α → ℝ)
-    (dist_self : ∀ x : α, dist x x = 0) (dist_comm : ∀ x y : α, dist x y = dist y x)
-    (dist_triangle : ∀ x y z : α, dist x z ≤ dist x y + dist y z)
-    (H : ∀ s : Set α, IsOpen s ↔ ∀ x ∈ s, ∃ ε > 0, ∀ y, dist x y < ε → y ∈ s)
-    (eq_of_dist_eq_zero : ∀ x y : α, dist x y = 0 → x = y) : MetricSpace α :=
+def MetricSpace.ofDistTopology {X : Type u} [TopologicalSpace X] (dist : X → X → ℝ)
+    (dist_self : ∀ x : X, dist x x = 0) (dist_comm : ∀ x y : X, dist x y = dist y x)
+    (dist_triangle : ∀ x y z : X, dist x z ≤ dist x y + dist y z)
+    (H : ∀ s : Set X, IsOpen s ↔ ∀ x ∈ s, ∃ ε > 0, ∀ y, dist x y < ε → y ∈ s)
+    (eq_of_dist_eq_zero : ∀ x y : X, dist x y = 0 → x = y) : MetricSpace X :=
   { PseudoMetricSpace.ofDistTopology dist dist_self dist_comm dist_triangle H with
     eq_of_dist_eq_zero := eq_of_dist_eq_zero _ _ }
 
-variable {γ : Type w} [MetricSpace γ]
+variable {Z : Type w} [MetricSpace Z]
 
-theorem eq_of_dist_eq_zero {x y : γ} : dist x y = 0 → x = y :=
+theorem eq_of_dist_eq_zero {x y : Z} : dist x y = 0 → x = y :=
   MetricSpace.eq_of_dist_eq_zero
 
 @[simp]
-theorem dist_eq_zero {x y : γ} : dist x y = 0 ↔ x = y :=
+theorem dist_eq_zero {x y : Z} : dist x y = 0 ↔ x = y :=
   Iff.intro eq_of_dist_eq_zero fun this => this ▸ dist_self _
 
 @[simp]
-theorem zero_eq_dist {x y : γ} : 0 = dist x y ↔ x = y := by rw [eq_comm, dist_eq_zero]
+theorem zero_eq_dist {x y : Z} : 0 = dist x y ↔ x = y := by rw [eq_comm, dist_eq_zero]
 
-theorem dist_ne_zero {x y : γ} : dist x y ≠ 0 ↔ x ≠ y := by
+theorem dist_ne_zero {x y : Z} : dist x y ≠ 0 ↔ x ≠ y := by
   simpa only [not_iff_not] using dist_eq_zero
 
 @[simp]
-theorem dist_le_zero {x y : γ} : dist x y ≤ 0 ↔ x = y := by
+theorem dist_le_zero {x y : Z} : dist x y ≤ 0 ↔ x = y := by
   simpa [le_antisymm_iff, dist_nonneg] using @dist_eq_zero _ _ x y
 
 @[simp]
-theorem dist_pos {x y : γ} : 0 < dist x y ↔ x ≠ y := by
+theorem dist_pos {x y : Z} : 0 < dist x y ↔ x ≠ y := by
   simpa only [not_le] using not_congr dist_le_zero
 
-theorem eq_of_forall_dist_le {x y : γ} (h : ∀ ε > 0, dist x y ≤ ε) : x = y :=
+theorem eq_of_forall_dist_le {x y : Z} (h : ∀ ε > 0, dist x y ≤ ε) : x = y :=
   eq_of_dist_eq_zero (eq_of_le_of_forall_lt_imp_le_of_dense dist_nonneg h)
 
 /-- Deduce the equality of points from the vanishing of the nonnegative distance -/
-theorem eq_of_nnDist_eq_zero {x y : γ} : nnDist x y = 0 → x = y := by
+theorem eq_of_nnDist_eq_zero {x y : Z} : nnDist x y = 0 → x = y := by
   simp only [NNReal.eq_iff, ← dist_nnDist, imp_self, NNReal.coe_zero, dist_eq_zero]
 
 @[deprecated (since := "2026-11-07")] alias eq_of_nndist_eq_zero := eq_of_nnDist_eq_zero
 
 /-- Characterize the equality of points as the vanishing of the nonnegative distance -/
 @[simp]
-theorem nnDist_eq_zero {x y : γ} : nnDist x y = 0 ↔ x = y := by
+theorem nnDist_eq_zero {x y : Z} : nnDist x y = 0 ↔ x = y := by
   simp only [NNReal.eq_iff, ← dist_nnDist, NNReal.coe_zero, dist_eq_zero]
 
 @[deprecated (since := "2026-11-07")] alias nndist_eq_zero := nnDist_eq_zero
 
 @[simp]
-theorem zero_eq_nnDist {x y : γ} : 0 = nnDist x y ↔ x = y := by
+theorem zero_eq_nnDist {x y : Z} : 0 = nnDist x y ↔ x = y := by
   simp only [NNReal.eq_iff, ← dist_nnDist, NNReal.coe_zero, zero_eq_dist]
 
 @[deprecated (since := "2026-11-07")] alias zero_eq_nndist := zero_eq_nnDist
 
 namespace Metric
 
-variable {x : γ}
+variable {x : Z}
 
 @[simp] theorem closedBall_zero : closedBall x 0 = {x} := Set.ext fun _ => dist_le_zero
 
 @[simp] theorem sphere_zero : sphere x 0 = {x} := Set.ext fun _ => dist_eq_zero
 
-theorem subsingleton_closedBall (x : γ) {r : ℝ} (hr : r ≤ 0) : (closedBall x r).Subsingleton := by
+theorem subsingleton_closedBall (x : Z) {r : ℝ} (hr : r ≤ 0) : (closedBall x r).Subsingleton := by
   rcases hr.lt_or_eq with (hr | rfl)
   · rw [closedBall_eq_empty.2 hr]
     exact subsingleton_empty
   · rw [closedBall_zero]
     exact subsingleton_singleton
 
-theorem subsingleton_sphere (x : γ) {r : ℝ} (hr : r ≤ 0) : (sphere x r).Subsingleton :=
+theorem subsingleton_sphere (x : Z) {r : ℝ} (hr : r ≤ 0) : (sphere x r).Subsingleton :=
   (subsingleton_closedBall x hr).anti sphere_subset_closedBall
 
 end Metric
@@ -159,12 +159,12 @@ end Metric
 See Note [forgetful inheritance].
 See Note [reducible non-instances].
 -/
-abbrev MetricSpace.replaceUniformity {γ} [U : UniformSpace γ] (m : MetricSpace γ)
-    (H : 𝓤[U] = 𝓤[PseudoEMetricSpace.toUniformSpace]) : MetricSpace γ where
+abbrev MetricSpace.replaceUniformity {Z} [U : UniformSpace Z] (m : MetricSpace Z)
+    (H : 𝓤[U] = 𝓤[PseudoEMetricSpace.toUniformSpace]) : MetricSpace Z where
   toPseudoMetricSpace := PseudoMetricSpace.replaceUniformity m.toPseudoMetricSpace H
   eq_of_dist_eq_zero := @eq_of_dist_eq_zero _ _
 
-theorem MetricSpace.replaceUniformity_eq {γ} [U : UniformSpace γ] (m : MetricSpace γ)
+theorem MetricSpace.replaceUniformity_eq {Z} [U : UniformSpace Z] (m : MetricSpace Z)
     (H : 𝓤[U] = 𝓤[PseudoEMetricSpace.toUniformSpace]) : m.replaceUniformity H = m := by
   ext; rfl
 
@@ -173,11 +173,11 @@ theorem MetricSpace.replaceUniformity_eq {γ} [U : UniformSpace γ] (m : MetricS
 See Note [forgetful inheritance].
 See Note [reducible non-instances].
 -/
-abbrev MetricSpace.replaceTopology {γ} [U : TopologicalSpace γ] (m : MetricSpace γ)
-    (H : U = m.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace) : MetricSpace γ :=
-  @MetricSpace.replaceUniformity γ (m.toUniformSpace.replaceTopology H) m rfl
+abbrev MetricSpace.replaceTopology {Z} [U : TopologicalSpace Z] (m : MetricSpace Z)
+    (H : U = m.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace) : MetricSpace Z :=
+  @MetricSpace.replaceUniformity Z (m.toUniformSpace.replaceTopology H) m rfl
 
-theorem MetricSpace.replaceTopology_eq {γ} [U : TopologicalSpace γ] (m : MetricSpace γ)
+theorem MetricSpace.replaceTopology_eq {Z} [U : TopologicalSpace Z] (m : MetricSpace Z)
     (H : U = m.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace) :
     m.replaceTopology H = m := by
   ext; rfl
@@ -187,11 +187,11 @@ theorem MetricSpace.replaceTopology_eq {γ} [U : TopologicalSpace γ] (m : Metri
 See Note [forgetful inheritance].
 See Note [reducible non-instances].
 -/
-abbrev MetricSpace.replaceBornology {α} [B : Bornology α] (m : MetricSpace α)
-    (H : ∀ s, @IsBounded _ B s ↔ @IsBounded _ PseudoMetricSpace.toBornology s) : MetricSpace α :=
+abbrev MetricSpace.replaceBornology {Y} [B : Bornology Y] (m : MetricSpace Y)
+    (H : ∀ s, @IsBounded _ B s ↔ @IsBounded _ PseudoMetricSpace.toBornology s) : MetricSpace Y :=
   { PseudoMetricSpace.replaceBornology _ H, m with toBornology := B }
 
-theorem MetricSpace.replaceBornology_eq {α} [m : MetricSpace α] [B : Bornology α]
+theorem MetricSpace.replaceBornology_eq {Y} [m : MetricSpace Y] [B : Bornology Y]
     (H : ∀ s, @IsBounded _ B s ↔ @IsBounded _ PseudoMetricSpace.toBornology s) :
     MetricSpace.replaceBornology _ H = m := by
   ext

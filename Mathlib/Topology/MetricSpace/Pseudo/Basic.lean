@@ -26,12 +26,12 @@ open scoped ENNReal NNReal Uniformity Topology
 
 universe u v
 
-variable {α : Type u} {β : Type v} {ι : Type*}
+variable {X : Type u} {Y : Type v} {ι : Type*}
 
-variable [PseudoMetricSpace α]
+variable [PseudoMetricSpace X]
 
 /-- The triangle (polygon) inequality for sequences of points; `Finset.Ico` version. -/
-theorem dist_le_Ico_sum_dist (f : ℕ → α) {m n} (h : m ≤ n) :
+theorem dist_le_Ico_sum_dist (f : ℕ → X) {m n} (h : m ≤ n) :
     dist (f m) (f n) ≤ ∑ i ∈ Finset.Ico m n, dist (f i) (f (i + 1)) := by
   induction n, h using Nat.le_induction with
   | base => rw [Finset.Ico_self, Finset.sum_empty, dist_self]
@@ -43,13 +43,13 @@ theorem dist_le_Ico_sum_dist (f : ℕ → α) {m n} (h : m ≤ n) :
         rw [← Finset.insert_Ico_right_eq_Ico_add_one hle, Finset.sum_insert, add_comm]; simp
 
 /-- The triangle (polygon) inequality for sequences of points; `Finset.range` version. -/
-theorem dist_le_range_sum_dist (f : ℕ → α) (n : ℕ) :
+theorem dist_le_range_sum_dist (f : ℕ → X) (n : ℕ) :
     dist (f 0) (f n) ≤ ∑ i ∈ Finset.range n, dist (f i) (f (i + 1)) :=
   Nat.Ico_zero_eq_range n ▸ dist_le_Ico_sum_dist f (Nat.zero_le n)
 
 /-- A version of `dist_le_Ico_sum_dist` with each intermediate distance replaced
 with an upper estimate. -/
-theorem dist_le_Ico_sum_of_dist_le {f : ℕ → α} {m n} (hmn : m ≤ n) {d : ℕ → ℝ}
+theorem dist_le_Ico_sum_of_dist_le {f : ℕ → X} {m n} (hmn : m ≤ n) {d : ℕ → ℝ}
     (hd : ∀ {k}, m ≤ k → k < n → dist (f k) (f (k + 1)) ≤ d k) :
     dist (f m) (f n) ≤ ∑ i ∈ Finset.Ico m n, d i :=
   le_trans (dist_le_Ico_sum_dist f hmn) <|
@@ -57,7 +57,7 @@ theorem dist_le_Ico_sum_of_dist_le {f : ℕ → α} {m n} (hmn : m ≤ n) {d : �
 
 /-- A version of `dist_le_range_sum_dist` with each intermediate distance replaced
 with an upper estimate. -/
-theorem dist_le_range_sum_of_dist_le {f : ℕ → α} (n : ℕ) {d : ℕ → ℝ}
+theorem dist_le_range_sum_of_dist_le {f : ℕ → X} (n : ℕ) {d : ℕ → ℝ}
     (hd : ∀ {k}, k < n → dist (f k) (f (k + 1)) ≤ d k) :
     dist (f 0) (f n) ≤ ∑ i ∈ Finset.range n, d i :=
   Nat.Ico_zero_eq_range n ▸ dist_le_Ico_sum_of_dist_le zero_le fun _ => hd
@@ -66,35 +66,35 @@ namespace Metric
 
 -- instantiate pseudometric space as a topology
 
-nonrec theorem isUniformInducing_iff [PseudoMetricSpace β] {f : α → β} :
+nonrec theorem isUniformInducing_iff [PseudoMetricSpace Y] {f : X → Y} :
     IsUniformInducing f ↔ UniformContinuous f ∧
-      ∀ δ > 0, ∃ ε > 0, ∀ {a b : α}, dist (f a) (f b) < ε → dist a b < δ :=
+      ∀ δ > 0, ∃ ε > 0, ∀ {a b : X}, dist (f a) (f b) < ε → dist a b < δ :=
   isUniformInducing_iff'.trans <| Iff.rfl.and <|
     ((uniformity_basis_dist.comap _).le_basis_iff uniformity_basis_dist).trans <| by
       simp only [subset_def, Prod.forall, gt_iff_lt, preimage_ofPred_eq, Prod.map_apply, mem_ofPred]
 
-nonrec theorem isUniformEmbedding_iff [PseudoMetricSpace β] {f : α → β} :
+nonrec theorem isUniformEmbedding_iff [PseudoMetricSpace Y] {f : X → Y} :
     IsUniformEmbedding f ↔ Function.Injective f ∧ UniformContinuous f ∧
-      ∀ δ > 0, ∃ ε > 0, ∀ {a b : α}, dist (f a) (f b) < ε → dist a b < δ := by
+      ∀ δ > 0, ∃ ε > 0, ∀ {a b : X}, dist (f a) (f b) < ε → dist a b < δ := by
   rw [isUniformEmbedding_iff, and_comm, isUniformInducing_iff]
 
 /-- If a map between pseudometric spaces is a uniform inducing map then the distance between `f x`
 and `f y` is controlled in terms of the distance between `x` and `y`. -/
-theorem controlled_of_isUniformInducing [PseudoMetricSpace β] {f : α → β}
+theorem controlled_of_isUniformInducing [PseudoMetricSpace Y] {f : X → Y}
     (h : IsUniformInducing f) :
-    (∀ ε > 0, ∃ δ > 0, ∀ {a b : α}, dist a b < δ → dist (f a) (f b) < ε) ∧
-      ∀ δ > 0, ∃ ε > 0, ∀ {a b : α}, dist (f a) (f b) < ε → dist a b < δ :=
+    (∀ ε > 0, ∃ δ > 0, ∀ {a b : X}, dist a b < δ → dist (f a) (f b) < ε) ∧
+      ∀ δ > 0, ∃ ε > 0, ∀ {a b : X}, dist (f a) (f b) < ε → dist a b < δ :=
   ⟨uniformContinuous_iff.1 h.uniformContinuous, (isUniformInducing_iff.1 h).2⟩
 
-theorem totallyBounded_iff {s : Set α} :
-    TotallyBounded s ↔ ∀ ε > 0, ∃ t : Set α, t.Finite ∧ s ⊆ ⋃ y ∈ t, ball y ε :=
+theorem totallyBounded_iff {s : Set X} :
+    TotallyBounded s ↔ ∀ ε > 0, ∃ t : Set X, t.Finite ∧ s ⊆ ⋃ y ∈ t, ball y ε :=
   uniformity_basis_dist.totallyBounded_iff
 
 /-- A pseudometric space is totally bounded if one can reconstruct up to any ε>0 any element of the
 space from finitely many data. -/
-theorem totallyBounded_of_finite_discretization {s : Set α}
+theorem totallyBounded_of_finite_discretization {s : Set X}
     (H : ∀ ε > (0 : ℝ),
-        ∃ (β : Type u) (_ : Fintype β) (F : s → β), ∀ x y, F x = F y → dist (x : α) y < ε) :
+        ∃ (β : Type u) (_ : Fintype β) (F : s → β), ∀ x y, F x = F y → dist (x : X) y < ε) :
     TotallyBounded s := by
   rcases s.eq_empty_or_nonempty with hs | hs
   · rw [hs]
@@ -110,23 +110,23 @@ theorem totallyBounded_of_finite_discretization {s : Set α}
   simp only [Set.mem_iUnion, Set.mem_range]
   exact ⟨_, ⟨F ⟨x, xs⟩, rfl⟩, hF _ _ this.symm⟩
 
-theorem finite_approx_of_totallyBounded {s : Set α} (hs : TotallyBounded s) :
+theorem finite_approx_of_totallyBounded {s : Set X} (hs : TotallyBounded s) :
     ∀ ε > 0, ∃ t, t ⊆ s ∧ Set.Finite t ∧ s ⊆ ⋃ y ∈ t, ball y ε := by
   intro ε ε_pos
   rw [totallyBounded_iff_subset] at hs
   exact hs _ (dist_mem_uniformity ε_pos)
 
 /-- Expressing uniform convergence using `dist` -/
-theorem tendstoUniformlyOnFilter_iff {F : ι → β → α} {f : β → α} {p : Filter ι} {p' : Filter β} :
+theorem tendstoUniformlyOnFilter_iff {F : ι → Y → X} {f : Y → X} {p : Filter ι} {p' : Filter Y} :
     TendstoUniformlyOnFilter F f p p' ↔
-      ∀ ε > 0, ∀ᶠ n : ι × β in p ×ˢ p', dist (f n.snd) (F n.fst n.snd) < ε := by
+      ∀ ε > 0, ∀ᶠ n : ι × Y in p ×ˢ p', dist (f n.snd) (F n.fst n.snd) < ε := by
   refine ⟨fun H ε hε => H _ (dist_mem_uniformity hε), fun H u hu => ?_⟩
   rcases mem_uniformity_dist.1 hu with ⟨ε, εpos, hε⟩
   exact (H ε εpos).mono fun n hn => hε hn
 
 /-- Expressing locally uniform convergence on a set using `dist`. -/
-theorem tendstoLocallyUniformlyOn_iff [TopologicalSpace β] {F : ι → β → α} {f : β → α}
-    {p : Filter ι} {s : Set β} :
+theorem tendstoLocallyUniformlyOn_iff [TopologicalSpace Y] {F : ι → Y → X} {f : Y → X}
+    {p : Filter ι} {s : Set Y} :
     TendstoLocallyUniformlyOn F f p s ↔
       ∀ ε > 0, ∀ x ∈ s, ∃ t ∈ 𝓝[s] x, ∀ᶠ n in p, ∀ y ∈ t, dist (f y) (F n y) < ε := by
   refine ⟨fun H ε hε => H _ (dist_mem_uniformity hε), fun H u hu x hx => ?_⟩
@@ -135,41 +135,41 @@ theorem tendstoLocallyUniformlyOn_iff [TopologicalSpace β] {F : ι → β → �
   exact ⟨t, ht, Ht.mono fun n hs x hx => hε (hs x hx)⟩
 
 /-- Expressing uniform convergence on a set using `dist`. -/
-theorem tendstoUniformlyOn_iff {F : ι → β → α} {f : β → α} {p : Filter ι} {s : Set β} :
+theorem tendstoUniformlyOn_iff {F : ι → Y → X} {f : Y → X} {p : Filter ι} {s : Set Y} :
     TendstoUniformlyOn F f p s ↔ ∀ ε > 0, ∀ᶠ n in p, ∀ x ∈ s, dist (f x) (F n x) < ε := by
   refine ⟨fun H ε hε => H _ (dist_mem_uniformity hε), fun H u hu => ?_⟩
   rcases mem_uniformity_dist.1 hu with ⟨ε, εpos, hε⟩
   exact (H ε εpos).mono fun n hs x hx => hε (hs x hx)
 
 /-- Expressing locally uniform convergence using `dist`. -/
-theorem tendstoLocallyUniformly_iff [TopologicalSpace β] {F : ι → β → α} {f : β → α}
+theorem tendstoLocallyUniformly_iff [TopologicalSpace Y] {F : ι → Y → X} {f : Y → X}
     {p : Filter ι} :
     TendstoLocallyUniformly F f p ↔
-      ∀ ε > 0, ∀ x : β, ∃ t ∈ 𝓝 x, ∀ᶠ n in p, ∀ y ∈ t, dist (f y) (F n y) < ε := by
+      ∀ ε > 0, ∀ x : Y, ∃ t ∈ 𝓝 x, ∀ᶠ n in p, ∀ y ∈ t, dist (f y) (F n y) < ε := by
   simp only [← tendstoLocallyUniformlyOn_univ, tendstoLocallyUniformlyOn_iff, nhdsWithin_univ,
     mem_univ, forall_const]
 
 /-- Expressing uniform convergence using `dist`. -/
-theorem tendstoUniformly_iff {F : ι → β → α} {f : β → α} {p : Filter ι} :
+theorem tendstoUniformly_iff {F : ι → Y → X} {f : Y → X} {p : Filter ι} :
     TendstoUniformly F f p ↔ ∀ ε > 0, ∀ᶠ n in p, ∀ x, dist (f x) (F n x) < ε := by
   rw [← tendstoUniformlyOn_univ, tendstoUniformlyOn_iff]
   simp
 
-protected theorem cauchy_iff {f : Filter α} :
+protected theorem cauchy_iff {f : Filter X} :
     Cauchy f ↔ NeBot f ∧ ∀ ε > 0, ∃ t ∈ f, ∀ x ∈ t, ∀ y ∈ t, dist x y < ε :=
   uniformity_basis_dist.cauchy_iff
 
-variable {s : Set α}
+variable {s : Set X}
 
 /-- Given a point `x` in a discrete subset `s` of a pseudometric space, there is an open ball
 centered at `x` and intersecting `s` only at `x`. -/
-theorem exists_ball_inter_eq_singleton_of_mem_discrete (hs : IsDiscrete s) {x : α} (hx : x ∈ s) :
+theorem exists_ball_inter_eq_singleton_of_mem_discrete (hs : IsDiscrete s) {x : X} (hx : x ∈ s) :
     ∃ ε > 0, Metric.ball x ε ∩ s = {x} :=
   nhds_basis_ball.exists_inter_eq_singleton_of_mem_discrete hs hx
 
 /-- Given a point `x` in a discrete subset `s` of a pseudometric space, there is a closed ball
 of positive radius centered at `x` and intersecting `s` only at `x`. -/
-theorem exists_closedBall_inter_eq_singleton_of_discrete (hs : IsDiscrete s) {x : α} (hx : x ∈ s) :
+theorem exists_closedBall_inter_eq_singleton_of_discrete (hs : IsDiscrete s) {x : X} (hx : x ∈ s) :
     ∃ ε > 0, Metric.closedBall x ε ∩ s = {x} :=
   nhds_basis_closedBall.exists_inter_eq_singleton_of_mem_discrete hs hx
 
@@ -177,7 +177,7 @@ end Metric
 
 open Metric
 
-theorem Metric.inseparable_iff_nnDist {x y : α} : Inseparable x y ↔ nnDist x y = 0 := by
+theorem Metric.inseparable_iff_nnDist {x y : X} : Inseparable x y ↔ nnDist x y = 0 := by
   rw [EMetric.inseparable_iff, eDist_nnDist, ENNReal.coe_eq_zero]
 
 @[deprecated (since := "2026-11-07")]
@@ -187,20 +187,20 @@ alias ⟨Inseparable.nnDist_eq_zero, _⟩ := Metric.inseparable_iff_nnDist
 
 @[deprecated (since := "2026-11-07")] alias Inseparable.nndist_eq_zero := Inseparable.nnDist_eq_zero
 
-theorem Metric.inseparable_iff {x y : α} : Inseparable x y ↔ dist x y = 0 := by
+theorem Metric.inseparable_iff {x y : X} : Inseparable x y ↔ dist x y = 0 := by
   rw [Metric.inseparable_iff_nnDist, dist_nnDist, NNReal.coe_eq_zero]
 
 alias ⟨Inseparable.dist_eq_zero, _⟩ := Metric.inseparable_iff
 
 /-- A weaker version of `tendsto_nhds_unique` for `PseudoMetricSpace`. -/
-theorem tendsto_nhds_unique_dist {f : β → α} {l : Filter β} {x y : α} [NeBot l]
+theorem tendsto_nhds_unique_dist {f : Y → X} {l : Filter Y} {x y : X} [NeBot l]
     (ha : Tendsto f l (𝓝 x)) (hb : Tendsto f l (𝓝 y)) : dist x y = 0 :=
   (tendsto_nhds_unique_inseparable ha hb).dist_eq_zero
 
 section Real
 
-theorem cauchySeq_iff_tendsto_dist_atTop_0 [Nonempty β] [SemilatticeSup β] {u : β → α} :
-    CauchySeq u ↔ Tendsto (fun n : β × β => dist (u n.1) (u n.2)) atTop (𝓝 0) := by
+theorem cauchySeq_iff_tendsto_dist_atTop_0 [Nonempty Y] [SemilatticeSup Y] {u : Y → X} :
+    CauchySeq u ↔ Tendsto (fun n : Y × Y => dist (u n.1) (u n.2)) atTop (𝓝 0) := by
   rw [cauchySeq_iff_tendsto, Metric.uniformity_eq_comap_nhds_zero, tendsto_comap_iff,
     Function.comp_def]
   simp_rw [Prod.map_fst, Prod.map_snd]
@@ -210,10 +210,10 @@ end Real
 namespace Topology
 
 /-- The preimage of a separable set by an inducing map is separable. -/
-protected lemma IsInducing.isSeparable_preimage {α : Type*} [TopologicalSpace α]
-    [PseudoMetrizableSpace α] {f : β → α} [TopologicalSpace β]
-    (hf : IsInducing f) {s : Set α} (hs : IsSeparable s) : IsSeparable (f ⁻¹' s) := by
-  let : UniformSpace α := TopologicalSpace.pseudoMetrizableSpaceUniformity α
+protected lemma IsInducing.isSeparable_preimage {X : Type*} [TopologicalSpace X]
+    [PseudoMetrizableSpace X] {f : Y → X} [TopologicalSpace Y]
+    (hf : IsInducing f) {s : Set X} (hs : IsSeparable s) : IsSeparable (f ⁻¹' s) := by
+  let : UniformSpace X := TopologicalSpace.pseudoMetrizableSpaceUniformity X
   have := pseudoMetrizableSpaceUniformity_countably_generated
   have : SeparableSpace s := hs.separableSpace
   have : SecondCountableTopology s := UniformSpace.secondCountable_of_separable _
@@ -222,9 +222,9 @@ protected lemma IsInducing.isSeparable_preimage {α : Type*} [TopologicalSpace �
   have := this.secondCountableTopology
   exact .of_subtype _
 
-protected theorem IsEmbedding.isSeparable_preimage {α : Type*} [TopologicalSpace α]
-    [PseudoMetrizableSpace α] {f : β → α} [TopologicalSpace β]
-    (hf : IsEmbedding f) {s : Set α} (hs : IsSeparable s) : IsSeparable (f ⁻¹' s) :=
+protected theorem IsEmbedding.isSeparable_preimage {X : Type*} [TopologicalSpace X]
+    [PseudoMetrizableSpace X] {f : Y → X} [TopologicalSpace Y]
+    (hf : IsEmbedding f) {s : Set X} (hs : IsSeparable s) : IsSeparable (f ⁻¹' s) :=
   hf.isInducing.isSeparable_preimage hs
 
 end Topology
@@ -236,8 +236,8 @@ section SecondCountable
 /-- A pseudometric space is second countable if, for every `ε > 0`, there is a countable set which
 is `ε`-dense. -/
 theorem secondCountable_of_almost_dense_set
-    (H : ∀ ε > (0 : ℝ), ∃ s : Set α, s.Countable ∧ ∀ x, ∃ y ∈ s, dist x y ≤ ε) :
-    SecondCountableTopology α := by
+    (H : ∀ ε > (0 : ℝ), ∃ s : Set X, s.Countable ∧ ∀ x, ∃ y ∈ s, dist x y ≤ ε) :
+    SecondCountableTopology X := by
   refine EMetric.secondCountable_of_almost_dense_set fun ε ε0 => ?_
   rcases ENNReal.lt_iff_exists_nnreal_btwn.1 ε0 with ⟨ε', ε'0, ε'ε⟩
   choose s hsc y hys hyx using H ε' (mod_cast ε'0)
@@ -272,8 +272,8 @@ lemma exists_finite_cover_balls_of_isCompact_closure (hs : IsCompact (closure s)
 end Compact
 
 /-- If a map is continuous on a separable set `s`, then the image of `s` is also separable. -/
-theorem ContinuousOn.isSeparable_image {α : Type*} [TopologicalSpace α] [PseudoMetrizableSpace α]
-    [TopologicalSpace β] {f : α → β} {s : Set α}
+theorem ContinuousOn.isSeparable_image {X : Type*} [TopologicalSpace X] [PseudoMetrizableSpace X]
+    [TopologicalSpace Y] {f : X → Y} {s : Set X}
     (hf : ContinuousOn f s) (hs : IsSeparable s) : IsSeparable (f '' s) := by
   rw [image_eq_range, ← image_univ]
   exact (isSeparable_univ_iff.2 hs.separableSpace).image hf.domRestrict

@@ -328,8 +328,8 @@ theorem apply_eq_of_dist_lt {x y : ∀ n, E n} {n : ℕ} (h : dist x y < (1 / 2)
 /-- A function to a pseudo-metric-space is `1`-Lipschitz if and only if points in the same cylinder
 of length `n` are sent to points within distance `(1/2)^n`.
 Not expressed using `LipschitzWith` as we don't have a metric space structure -/
-theorem lipschitz_with_one_iff_forall_dist_image_le_of_mem_cylinder {α : Type*}
-    [PseudoMetricSpace α] {f : (∀ n, E n) → α} :
+theorem lipschitz_with_one_iff_forall_dist_image_le_of_mem_cylinder {X : Type*}
+    [PseudoMetricSpace X] {f : (∀ n, E n) → X} :
     (∀ x y : ∀ n, E n, dist (f x) (f y) ≤ dist x y) ↔
       ∀ x y n, y ∈ cylinder x n → dist (f x) (f y) ≤ (1 / 2) ^ n := by
   constructor
@@ -701,21 +701,21 @@ open PiNat
 /-- Any nonempty complete second countable metric space is the continuous image of the
 fundamental space `ℕ → ℕ`. For a version of this theorem in the context of Polish spaces, see
 `exists_nat_nat_continuous_surjective_of_polishSpace`. -/
-theorem exists_nat_nat_continuous_surjective_of_completeSpace (α : Type*) [MetricSpace α]
-    [CompleteSpace α] [SecondCountableTopology α] [Nonempty α] :
-    ∃ f : (ℕ → ℕ) → α, Continuous f ∧ Surjective f := by
+theorem exists_nat_nat_continuous_surjective_of_completeSpace (X : Type*) [MetricSpace X]
+    [CompleteSpace X] [SecondCountableTopology X] [Nonempty X] :
+    ∃ f : (ℕ → ℕ) → X, Continuous f ∧ Surjective f := by
   /- First, we define a surjective map from a closed subset `s` of `ℕ → ℕ`. Then, we compose
     this map with a retraction of `ℕ → ℕ` onto `s` to obtain the desired map.
-    Let us consider a dense sequence `u` in `α`. Then `s` is the set of sequences `xₙ` such that the
+    Let us consider a dense sequence `u` in `X`. Then `s` is the set of sequences `xₙ` such that the
     balls `closedBall (u xₙ) (1/2^n)` have a nonempty intersection. This set is closed,
     and we define `f x` there to be the unique point in the intersection.
     This function is continuous and surjective by design. -/
   let : MetricSpace (ℕ → ℕ) := PiNat.metricSpaceNatNat
   have I0 : (0 : ℝ) < 1 / 2 := by simp
   have I1 : (1 / 2 : ℝ) < 1 := by norm_num
-  rcases exists_dense_seq α with ⟨u, hu⟩
+  rcases exists_dense_seq X with ⟨u, hu⟩
   let s : Set (ℕ → ℕ) := { x | (⋂ n : ℕ, closedBall (u (x n)) ((1 / 2) ^ n)).Nonempty }
-  let g : s → α := fun x => x.property.some
+  let g : s → X := fun x => x.property.some
   have A : ∀ (x : s) (n : ℕ), dist (g x) (u ((x : ℕ → ℕ) n)) ≤ (1 / 2) ^ n := fun x n =>
     (mem_iInter.1 x.property.some_mem n :)
   have g_cont : Continuous g := by

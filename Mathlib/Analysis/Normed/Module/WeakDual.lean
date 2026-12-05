@@ -382,14 +382,14 @@ open scoped NNReal Topology
 namespace WeakDual
 
 -- we shadow the variables for this section because they don't fit with the rest of the file.
-variable {α 𝕜 E F : Type*} [TopologicalSpace α] [RCLike 𝕜]
+variable {X 𝕜 E F : Type*} [TopologicalSpace X] [RCLike 𝕜]
   [AddCommGroup E] [Module 𝕜 E] [AddCommGroup F] [Module 𝕜 F]
 
 /-- A map into `WeakBilin (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜)` over `𝕜` (with `RCLike 𝕜`) is
 continuous if the real parts of all the evaluation maps `a ↦ B (g a) y` are
 continuous for each `y : F`. -/
 theorem _root_.WeakBilin.continuous_of_continuous_eval_re (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜)
-    {g : α → WeakBilin B} (h : ∀ y, Continuous fun a ↦ re (B (g a) y)) :
+    {g : X → WeakBilin B} (h : ∀ y, Continuous fun a ↦ re (B (g a) y)) :
     Continuous g := by
   refine WeakBilin.continuous_of_continuous_eval _ fun x ↦ ?_
   suffices Continuous fun a ↦ (re (B (g a) x) : 𝕜) - re (B (g a) ((I : 𝕜) • x)) * I by simpa
@@ -399,7 +399,7 @@ variable [TopologicalSpace F]
 
 /-- A map into `WeakDual 𝕜 F` over `𝕜` (with `RCLike 𝕜`) is continuous if the real parts of all
 the evaluation maps `a ↦ g a y` are continuous for each `y : F`. -/
-theorem continuous_of_continuous_eval_re {g : α → WeakDual 𝕜 F}
+theorem continuous_of_continuous_eval_re {g : X → WeakDual 𝕜 F}
     (h : ∀ x, Continuous fun a ↦ re (g a x)) :
     Continuous g :=
   WeakBilin.continuous_of_continuous_eval_re _ h

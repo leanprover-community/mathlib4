@@ -25,8 +25,8 @@ open scoped Topology
 
 namespace ContinuousMap
 
-variable {α : Type*} [LinearOrder α] [TopologicalSpace α] [OrderTopology α]
-variable {a b c : α} [Fact (a ≤ b)] [Fact (b ≤ c)]
+variable {X : Type*} [LinearOrder X] [TopologicalSpace X] [OrderTopology X]
+variable {a b c : X} [Fact (a ≤ b)] [Fact (b ≤ c)]
 variable {E : Type*} [TopologicalSpace E]
 
 /-- The embedding into an interval from a sub-interval lying on the left, as a `ContinuousMap`. -/
@@ -37,18 +37,18 @@ def IccInclusionLeft : C(Icc a b, Icc a c) :=
 def IccInclusionRight : C(Icc b c, Icc a c) :=
   .inclusion <| Icc_subset_Icc Fact.out le_rfl
 
-/-- The map `projIcc` from `α` onto an interval in `α`, as a `ContinuousMap`. -/
-def projIccCM : C(α, Icc a b) :=
+/-- The map `projIcc` from `X` onto an interval in `X`, as a `ContinuousMap`. -/
+def projIccCM : C(X, Icc a b) :=
   ⟨projIcc a b Fact.out, continuous_projIcc⟩
 
 /-- The extension operation from continuous maps on an interval to continuous maps on the whole
   type, as a `ContinuousMap`. -/
-def IccExtendCM : C(C(Icc a b, E), C(α, E)) where
+def IccExtendCM : C(C(Icc a b, E), C(X, E)) where
   toFun f := f.comp projIccCM
   continuous_toFun := continuous_precomp projIccCM
 
 @[simp]
-theorem IccExtendCM_of_mem {f : C(Icc a b, E)} {x : α} (hx : x ∈ Icc a b) :
+theorem IccExtendCM_of_mem {f : C(Icc a b, E)} {x : X} (hx : x ∈ Icc a b) :
     IccExtendCM f x = f ⟨x, hx⟩ := by
   simp [IccExtendCM, projIccCM, projIcc, hx.1, hx.2]
 
@@ -58,7 +58,7 @@ map. See `concatCM` for the corresponding map on the subtype of compatible funct
 noncomputable def concat (f : C(Icc a b, E)) (g : C(Icc b c, E)) :
     C(Icc a c, E) := by
   by_cases hb : f ⊤ = g ⊥
-  · let h (t : α) : E := if t ≤ b then IccExtendCM f t else IccExtendCM g t
+  · let h (t : X) : E := if t ≤ b then IccExtendCM f t else IccExtendCM g t
     suffices Continuous h from ⟨fun t => h t, by fun_prop⟩
     apply Continuous.if_le (by fun_prop) (by fun_prop) continuous_id continuous_const
     rintro x rfl

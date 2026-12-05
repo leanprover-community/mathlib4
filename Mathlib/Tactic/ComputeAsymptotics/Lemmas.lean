@@ -37,8 +37,8 @@ open scoped Topology
 
 namespace Tactic.ComputeAsymptotics
 
-variable {α 𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [TopologicalSpace 𝕜]
-  [OrderTopology 𝕜] {l : Filter α} (f : 𝕜 → α) (c : 𝕜)
+variable {X 𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [TopologicalSpace 𝕜]
+  [OrderTopology 𝕜] {l : Filter X} (f : 𝕜 → X) (c : 𝕜)
 
 theorem tendsto_nhdsGT_of_tendsto_atTop (h : Tendsto (fun x ↦ f (c + x⁻¹)) atTop l) :
     Tendsto f (𝓝[>] c) l := by
@@ -57,7 +57,7 @@ theorem tendsto_nhdsNE_of_tendsto_atTop (h_neg : Tendsto (fun x ↦ f (c - x⁻�
   simpa [Tendsto, ← nhdsLT_sup_nhdsGT] using
     ⟨tendsto_nhdsLT_of_tendsto_atTop _ _ h_neg, tendsto_nhdsGT_of_tendsto_atTop _ _ h_pos⟩
 
-theorem tendsto_nhdsNE_of_tendsto_atTop_nhds_of_eq [TopologicalSpace α] {a b : α}
+theorem tendsto_nhdsNE_of_tendsto_atTop_nhds_of_eq [TopologicalSpace X] {a b : X}
     (h_neg : Tendsto (fun x ↦ f (c - x⁻¹)) atTop (𝓝 a))
     (h_pos : Tendsto (fun x ↦ f (c + x⁻¹)) atTop (𝓝 b)) (h_eq : a = b) :
     Tendsto f (𝓝[≠] c) (𝓝 a) := by

@@ -87,8 +87,8 @@ theorem _root_.MeasureTheory.AEStronglyMeasurable.integral_kernel_compProd [Norm
   ⟨fun x => ∫ y, hf.mk f (x, y) ∂η (a, x), hf.stronglyMeasurable_mk.integral_kernel_prod_right'', by
     filter_upwards [ae_ae_of_ae_compProd hf.ae_eq_mk] with _ hx using integral_congr_ae hx⟩
 
-theorem _root_.MeasureTheory.AEStronglyMeasurable.compProd_mk_left {δ : Type*} [TopologicalSpace δ]
-    {f : β × γ → δ} (hf : AEStronglyMeasurable f ((κ ⊗ₖ η) a)) :
+theorem _root_.MeasureTheory.AEStronglyMeasurable.compProd_mk_left {X : Type*} [TopologicalSpace X]
+    {f : β × γ → X} (hf : AEStronglyMeasurable f ((κ ⊗ₖ η) a)) :
     ∀ᵐ x ∂κ a, AEStronglyMeasurable (fun y => f (x, y)) (η (a, x)) := by
   filter_upwards [ae_ae_of_ae_compProd hf.ae_eq_mk] with x hx using
     ⟨fun y => hf.mk f (x, y), hf.stronglyMeasurable_mk.comp_measurable measurable_prodMk_left, hx⟩
@@ -281,8 +281,8 @@ theorem _root_.MeasureTheory.AEStronglyMeasurable.integral_kernel_comp [NormedSp
   ⟨fun x ↦ ∫ y, hf.mk f y ∂η x, hf.stronglyMeasurable_mk.integral_kernel, by
     filter_upwards [ae_ae_of_ae_comp hf.ae_eq_mk] with _ hx using integral_congr_ae hx⟩
 
-theorem _root_.MeasureTheory.AEStronglyMeasurable.comp {δ : Type*} [TopologicalSpace δ]
-    {f : γ → δ} (hf : AEStronglyMeasurable f ((η ∘ₖ κ) a)) :
+theorem _root_.MeasureTheory.AEStronglyMeasurable.comp {X : Type*} [TopologicalSpace X]
+    {f : γ → X} (hf : AEStronglyMeasurable f ((η ∘ₖ κ) a)) :
     ∀ᵐ x ∂κ a, AEStronglyMeasurable f (η x) := by
   filter_upwards [ae_ae_of_ae_comp hf.ae_eq_mk] with x hx using
     ⟨hf.mk f, hf.stronglyMeasurable_mk, hx⟩

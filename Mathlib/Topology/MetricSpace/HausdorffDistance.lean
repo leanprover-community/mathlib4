@@ -62,13 +62,13 @@ open scoped Topology
 
 universe u v w
 
-variable {ι : Sort*} {α : Type u} {β : Type v}
+variable {ι : Sort*} {α : Type u} {X : Type v}
 
 namespace Metric
 
 section InfEDist
 
-variable [PseudoEMetricSpace α] [PseudoEMetricSpace β] {x y : α} {s t : Set α} {Φ : α → β}
+variable [PseudoEMetricSpace α] [PseudoEMetricSpace X] {x y : α} {s t : Set α} {Φ : α → X}
 
 /-! ### Distance of a point to a set as a function into `ℝ≥0∞`. -/
 
@@ -246,7 +246,7 @@ theorem exists_pos_forall_lt_edist (hs : IsCompact s) (ht : IsClosed t) (hst : D
   rcases ENNReal.lt_iff_exists_nnreal_btwn.1 this with ⟨r, h₀, hr⟩
   exact ⟨r, ENNReal.coe_pos.mp h₀, fun y hy z hz => hr.trans_le <| le_infEDist.1 (h hy) z hz⟩
 
-theorem infEDist_prod (x : α × β) (s : Set α) (t : Set β) :
+theorem infEDist_prod (x : α × X) (s : Set α) (t : Set X) :
     infEDist x (s ×ˢ t) = max (infEDist x.1 s) (infEDist x.2 t) := by
   simp_rw +singlePass [infEDist, Prod.edist_eq, iInf_prod, Set.mem_prod, iInf_and, iInf_sup_eq,
     sup_iInf_eq, iInf_sup_eq, sup_iInf_eq]
@@ -257,14 +257,14 @@ end InfEDist
 
 /-- The Hausdorff edistance between two sets is the smallest `r` such that each set
 is contained in the `r`-neighborhood of the other one -/
-@[no_expose] def hausdorffEDist {α : Type u} [PseudoEMetricSpace α] (s t : Set α) : ℝ≥0∞ :=
+@[no_expose] def hausdorffEDist {X : Type u} [PseudoEMetricSpace X] (s t : Set X) : ℝ≥0∞ :=
   (⨆ x ∈ s, infEDist x t) ⊔ ⨆ y ∈ t, infEDist y s
 
 alias hausdorffEDist_def := hausdorffEDist.eq_def
 
 section HausdorffEDist
 
-variable [PseudoEMetricSpace α] [PseudoEMetricSpace β] {x y : α} {s t u : Set α} {Φ : α → β}
+variable [PseudoEMetricSpace α] [PseudoEMetricSpace X] {x y : α} {s t u : Set α} {Φ : α → X}
 
 /-- The Hausdorff edistance of a set to itself vanishes. -/
 @[simp]
@@ -437,7 +437,7 @@ theorem hausdorffEDist_union_le {s₁ s₂ t₁ t₂ : Set α} :
   simp_rw [union_eq_iUnion, sup_eq_iSup]
   convert! hausdorffEDist_iUnion_le with (_ | _)
 
-theorem hausdorffEDist_prod_le {s₁ t₁ : Set α} {s₂ t₂ : Set β} :
+theorem hausdorffEDist_prod_le {s₁ t₁ : Set α} {s₂ t₂ : Set X} :
     hausdorffEDist (s₁ ×ˢ s₂) (t₁ ×ˢ t₂) ≤ max (hausdorffEDist s₁ t₁) (hausdorffEDist s₂ t₂) := by
   refine le_of_forall_ge fun _ _ => ?_
   simp_all only [hausdorffEDist, infEDist_prod, max_le_iff, iSup_le_iff, mem_prod, true_and,
@@ -457,7 +457,7 @@ namespace Metric
 
 section
 
-variable [PseudoMetricSpace α] [PseudoMetricSpace β] {s t u : Set α} {x y : α} {Φ : α → β}
+variable [PseudoMetricSpace α] [PseudoMetricSpace X] {s t u : Set α} {x y : α} {Φ : α → X}
 
 /-! ### Distance of a point to a set as a function into `ℝ`. -/
 

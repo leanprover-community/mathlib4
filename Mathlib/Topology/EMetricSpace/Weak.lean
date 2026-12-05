@@ -43,7 +43,7 @@ open scoped Uniformity Topology NNReal ENNReal Pointwise
 
 universe u
 
-variable {α : Type u} [t : TopologicalSpace α]
+variable {X : Type u} [t : TopologicalSpace X]
 
 section
 
@@ -58,26 +58,26 @@ instance (priority := low) toEDist {α : Type u} [EDist α] : EDist (Option α) 
   | (x : α), none => ∞
   | (x : α), (y : α) => edist x y
 
-variable [m : WeakPseudoEMetricSpace α]
+variable [m : WeakPseudoEMetricSpace X]
 
 @[simp]
-theorem edist_none_none : edist (self := Option.toEDist (α := α))
+theorem edist_none_none : edist (self := Option.toEDist (α := X))
     none none = 0 := rfl
 
 @[simp]
-theorem edist_none_some {a : α} :
-    edist (self := Option.toEDist (α := α)) none a = ⊤ := rfl
+theorem edist_none_some {a : X} :
+    edist (self := Option.toEDist (α := X)) none a = ⊤ := rfl
 
 @[simp]
-theorem edist_some_none {a : α} :
-    edist (self := Option.toEDist (α := α)) a none = ⊤ := rfl
+theorem edist_some_none {a : X} :
+    edist (self := Option.toEDist (α := X)) a none = ⊤ := rfl
 
 @[simp]
-theorem edist_some_some {a b : α} :
-    edist (self := Option.toEDist (α := α)) a b = edist a b := rfl
+theorem edist_some_some {a b : X} :
+    edist (self := Option.toEDist (α := X)) a b = edist a b := rfl
 
-theorem some_eball (a : α) (r : ENNReal) :
-    Option.some '' Metric.eball a r = Metric.eball (α := Option α) a r := by
+theorem some_eball (a : X) (r : ENNReal) :
+    Option.some '' Metric.eball a r = Metric.eball (Y := Option X) a r := by
   ext x
   constructor <;> intro h
   · obtain ⟨y, yh, yx⟩ := h
@@ -85,60 +85,60 @@ theorem some_eball (a : α) (r : ENNReal) :
     simpa
   match x with
   | none => simp at h
-  | (y : α) =>
+  | (y : X) =>
     exact ⟨y, h, rfl⟩
 
-lemma edist_self' {α : Type u} [TopologicalSpace α] (m : WeakPseudoEMetricSpace α) :
-    ∀ x : Option α, edist x x = 0
-  | (_ : α) => by simp
+lemma edist_self' {X : Type u} [TopologicalSpace X] (m : WeakPseudoEMetricSpace X) :
+    ∀ x : Option X, edist x x = 0
+  | (_ : X) => by simp
   | none => rfl
 
-lemma edist_comm' {α : Type u} [TopologicalSpace α] (m : WeakPseudoEMetricSpace α) :
-    ∀ x y : Option α, edist x y = edist y x
-  | (_ : α), (_ : α) => by simp [m.edist_comm]
-  | (_ : α), none => by simp
-  | none, (_ : α) => by simp
+lemma edist_comm' {X : Type u} [TopologicalSpace X] (m : WeakPseudoEMetricSpace X) :
+    ∀ x y : Option X, edist x y = edist y x
+  | (_ : X), (_ : X) => by simp [m.edist_comm]
+  | (_ : X), none => by simp
+  | none, (_ : X) => by simp
   | none, none => by simp
 
-lemma edist_triangle' {α : Type u} [TopologicalSpace α] (m : WeakPseudoEMetricSpace α) :
-    ∀ x y z : Option α, edist x z ≤ edist x y + edist y z
-  | (_ : α), (_ : α), (_ : α) => by simp [m.edist_triangle]
-  | none, (_ : α), (_ : α) => by simp
-  | (_ : α), none, (_ : α) => by simp
-  | none, none, (_ : α) => by simp
-  | (_ : α), (_ : α), none => by simp
-  | none, (_ : α), none => by simp
-  | (_ : α), none, none => by simp
+lemma edist_triangle' {X : Type u} [TopologicalSpace X] (m : WeakPseudoEMetricSpace X) :
+    ∀ x y z : Option X, edist x z ≤ edist x y + edist y z
+  | (_ : X), (_ : X), (_ : X) => by simp [m.edist_triangle]
+  | none, (_ : X), (_ : X) => by simp
+  | (_ : X), none, (_ : X) => by simp
+  | none, none, (_ : X) => by simp
+  | (_ : X), (_ : X), none => by simp
+  | none, (_ : X), none => by simp
+  | (_ : X), none, none => by simp
   | none, none, none => by simp
 
 theorem ball_infty_of_pos {r : ENNReal} (hr : 0 < r) :
-    Metric.eball (none : Option α) r = {none} := by
+    Metric.eball (none : Option X) r = {none} := by
   refine eq_singleton_iff_unique_mem.mpr ⟨Metric.mem_eball.mpr hr, ?_⟩
   intro x
   match x with
-  | (_ : α) => simp
+  | (_ : X) => simp
   | none => tauto
 
-/-- If `some : α → Option α` is an open embedding and `α` is has a weak pseudo extended metric
-structure, the structure extends naturally to `Option α`. -/
-abbrev WeakPseudoEMetricSpace.OfIsOpenEmbedding {α : Type u} [t : TopologicalSpace α]
-    [TopologicalSpace (Option α)] [m : WeakPseudoEMetricSpace α] [inst : EDist (Option α)]
-    (h_edist : inst = Option.toEDist) (h : IsOpenEmbedding (some (α := α))) :
-    WeakPseudoEMetricSpace (Option α) where
+/-- If `some : X → Option X` is an open embedding and `X` is has a weak pseudo extended metric
+structure, the structure extends naturally to `Option X`. -/
+abbrev WeakPseudoEMetricSpace.OfIsOpenEmbedding {X : Type u} [t : TopologicalSpace X]
+    [TopologicalSpace (Option X)] [m : WeakPseudoEMetricSpace X] [inst : EDist (Option X)]
+    (h_edist : inst = Option.toEDist) (h : IsOpenEmbedding (some (α := X))) :
+    WeakPseudoEMetricSpace (Option X) where
   edist := edist
   edist_self := h_edist ▸ edist_self' m
   edist_comm := h_edist ▸ edist_comm' m
   edist_triangle := h_edist ▸ edist_triangle' m
   topology_le s so := by
-    apply (@EMetric.isOpen_iff (Option α) _ (PseudoEMetricSpace.ofEDist edist
+    apply (@EMetric.isOpen_iff (Option X) _ (PseudoEMetricSpace.ofEDist edist
       (h_edist ▸ edist_self' m) (h_edist ▸ edist_comm' m) (h_edist ▸ edist_triangle' m))).mpr
     intro x xs
-    suffices ∃ ε > 0, @Metric.eball (Option α) Option.toEDist x ε ⊆ s by rwa [← h_edist] at this
+    suffices ∃ ε > 0, @Metric.eball (Option X) Option.toEDist x ε ⊆ s by rwa [← h_edist] at this
     match x with
     | none =>
       exact ⟨1, by norm_num, by simpa [ball_infty_of_pos]⟩
-    | (x : α) =>
-      obtain ⟨ε, εp, εt⟩ := (@EMetric.isOpen_iff α _ (PseudoEMetricSpace.ofEDist edist
+    | (x : X) =>
+      obtain ⟨ε, εp, εt⟩ := (@EMetric.isOpen_iff X _ (PseudoEMetricSpace.ofEDist edist
         m.edist_self m.edist_comm m.edist_triangle)).mp
           (m.topology_le _ <| h.continuous.isOpen_preimage s so) x (mem_preimage.mpr xs)
       exact ⟨ε, εp, some_eball x ε ▸ image_subset_iff.mpr εt⟩
@@ -146,14 +146,14 @@ abbrev WeakPseudoEMetricSpace.OfIsOpenEmbedding {α : Type u} [t : TopologicalSp
     intro x r
     rw [h_edist]
     match x with
-    | (x : α) =>
+    | (x : X) =>
       obtain ⟨s', s'o, s's⟩ := m.topology_eq_on_restrict x r
       refine ⟨some '' s', ?_, ?_⟩
       · exact (IsOpenEmbedding.isOpen_iff_image_isOpen h).mp s'o
       ext ⟨y, yh⟩
       match y with
       | none => contradiction
-      | (z : α) =>
+      | (z : X) =>
         apply Set.ext_iff.mp at s's
         simp only [mem_preimage, Subtype.forall, Metric.mem_eball, mem_image] at s's ⊢ yh
         specialize s's z yh
@@ -164,12 +164,12 @@ abbrev WeakPseudoEMetricSpace.OfIsOpenEmbedding {α : Type u} [t : TopologicalSp
       rw [ball_infty_of_pos ENNReal.zero_lt_top]
       exact Subsingleton.discreteTopology
 
-/-- If `some : α → Option α` is an open embedding and `α` is has a weak pseudo extended metric
-structure, the structure extends naturally to `Option α`. -/
-abbrev WeakEMetricSpace.OfIsOpenEmbedding {α : Type u} [t : TopologicalSpace α]
-    [TopologicalSpace (Option α)] [m : WeakEMetricSpace α] [inst : EDist (Option α)]
-    (h_edist : inst = Option.toEDist) (h : IsOpenEmbedding (some (α := α))) :
-    WeakEMetricSpace (Option α) :=
+/-- If `some : X → Option X` is an open embedding and `X` is has a weak pseudo extended metric
+structure, the structure extends naturally to `Option X`. -/
+abbrev WeakEMetricSpace.OfIsOpenEmbedding {X : Type u} [t : TopologicalSpace X]
+    [TopologicalSpace (Option X)] [m : WeakEMetricSpace X] [inst : EDist (Option X)]
+    (h_edist : inst = Option.toEDist) (h : IsOpenEmbedding (some (α := X))) :
+    WeakEMetricSpace (Option X) :=
   { toWeakPseudoEMetricSpace := WeakPseudoEMetricSpace.OfIsOpenEmbedding h_edist h,
     eq_of_edist_eq_zero {x y} xy := by
       rw [congr(@edist _ $h_edist x y)] at xy
@@ -182,68 +182,68 @@ abbrev WeakEMetricSpace.OfIsOpenEmbedding {α : Type u} [t : TopologicalSpace α
 
 end Option
 
-variable [LinearOrder α] [OrderTopology α]
+variable [LinearOrder X] [OrderTopology X]
 
-/-- If `α` has a linear order topology, `some : α → WithTop α` is an open embedding with respect to
+/-- If `X` has a linear order topology, `some : X → WithTop X` is an open embedding with respect to
 the order topologies. -/
 @[to_dual]
-theorem WithTop.isOpenEmbedding_some : IsOpenEmbedding (some (α := α)) :=
-  ⟨WithTop.coe_strictMono.isEmbedding_of_ordConnected (range_coe (α := α) ▸ ordConnected_Iio),
-   range_coe (α := α) ▸ isOpen_Iio' ⊤⟩
+theorem WithTop.isOpenEmbedding_some : IsOpenEmbedding (some (α := X)) :=
+  ⟨WithTop.coe_strictMono.isEmbedding_of_ordConnected (range_coe (α := X) ▸ ordConnected_Iio),
+   range_coe (α := X) ▸ isOpen_Iio' ⊤⟩
 
 @[to_dual]
-instance [EDist α] : EDist (WithTop α) where
+instance [EDist X] : EDist (WithTop X) where
   edist
-  | ⊤, (x : α) => ∞
+  | ⊤, (x : X) => ∞
   | ⊤, ⊤ => 0
-  | (x : α), ⊤ => ∞
-  | (x : α), (y : α) => edist x y
+  | (x : X), ⊤ => ∞
+  | (x : X), (y : X) => edist x y
 
-/-- If `α` has a topology induced by a linear order and is a weak pseudo extended metric space,
-so is `WithTop α` -/
+/-- If `X` has a topology induced by a linear order and is a weak pseudo extended metric space,
+so is `WithTop X` -/
 @[to_dual]
-instance instWeakPseudoEMetricSpaceWithTop [m : WeakPseudoEMetricSpace α] :
-    WeakPseudoEMetricSpace (WithTop α) :=
-  letI : TopologicalSpace (Option α) := TopologicalSpace.instWithTopOfOrderTopology
-  letI : WeakPseudoEMetricSpace (Option α) :=
+instance instWeakPseudoEMetricSpaceWithTop [m : WeakPseudoEMetricSpace X] :
+    WeakPseudoEMetricSpace (WithTop X) :=
+  letI : TopologicalSpace (Option X) := TopologicalSpace.instWithTopOfOrderTopology
+  letI : WeakPseudoEMetricSpace (Option X) :=
     Option.WeakPseudoEMetricSpace.OfIsOpenEmbedding (inst := instEDistWithTop) rfl
     WithTop.isOpenEmbedding_some
-  inferInstanceAs <| WeakPseudoEMetricSpace (Option α)
+  inferInstanceAs <| WeakPseudoEMetricSpace (Option X)
 
-/-- If `α` has a topology induced by a linear order and is a weak extended metric space,
-so is `WithTop α` -/
+/-- If `X` has a topology induced by a linear order and is a weak extended metric space,
+so is `WithTop X` -/
 @[to_dual]
-instance instWeakEMetricSpaceWithTop [m : WeakEMetricSpace α] : WeakEMetricSpace (WithTop α) :=
-  let : TopologicalSpace (Option α) := TopologicalSpace.instWithTopOfOrderTopology
-  let : WeakEMetricSpace (Option α) := Option.WeakEMetricSpace.OfIsOpenEmbedding
+instance instWeakEMetricSpaceWithTop [m : WeakEMetricSpace X] : WeakEMetricSpace (WithTop X) :=
+  let : TopologicalSpace (Option X) := TopologicalSpace.instWithTopOfOrderTopology
+  let : WeakEMetricSpace (Option X) := Option.WeakEMetricSpace.OfIsOpenEmbedding
     (inst := instEDistWithTop) rfl WithTop.isOpenEmbedding_some
-  inferInstanceAs <| WeakEMetricSpace (Option α)
+  inferInstanceAs <| WeakEMetricSpace (Option X)
 
 open scoped OnePoint in
-instance [EDist α] : EDist (OnePoint α) where
+instance [EDist X] : EDist (OnePoint X) where
   edist
-  | ∞, (x : α) => none
+  | ∞, (x : X) => none
   | ∞, ∞ => 0
-  | (x : α), ∞ => none
-  | (x : α), (y : α) => edist x y
+  | (x : X), ∞ => none
+  | (x : X), (y : X) => edist x y
 
 /-- The one point compactification of a weak pseudo extended metric space is again a weak pseudo
 extended metric space. -/
-instance instWeakPseudoEMetricSpaceOnePoint [m : WeakPseudoEMetricSpace α] :
-    WeakPseudoEMetricSpace (OnePoint α) :=
-  let : TopologicalSpace (Option α) := OnePoint.instTopologicalSpace
-  let : WeakPseudoEMetricSpace (Option α) := Option.WeakPseudoEMetricSpace.OfIsOpenEmbedding
+instance instWeakPseudoEMetricSpaceOnePoint [m : WeakPseudoEMetricSpace X] :
+    WeakPseudoEMetricSpace (OnePoint X) :=
+  let : TopologicalSpace (Option X) := OnePoint.instTopologicalSpace
+  let : WeakPseudoEMetricSpace (Option X) := Option.WeakPseudoEMetricSpace.OfIsOpenEmbedding
     (inst := instEDistOnePoint) rfl OnePoint.isOpenEmbedding_coe
-  inferInstanceAs <| WeakPseudoEMetricSpace (Option α)
+  inferInstanceAs <| WeakPseudoEMetricSpace (Option X)
 
 /-- The one point compactification of a weak extended metric space is again a weak extended metric
 space. -/
-instance instWeakEMetricSpaceOnePoint [m : WeakEMetricSpace α] :
-    WeakEMetricSpace (OnePoint α) :=
-  let : TopologicalSpace (Option α) := OnePoint.instTopologicalSpace
-  let : WeakEMetricSpace (Option α) := Option.WeakEMetricSpace.OfIsOpenEmbedding
+instance instWeakEMetricSpaceOnePoint [m : WeakEMetricSpace X] :
+    WeakEMetricSpace (OnePoint X) :=
+  let : TopologicalSpace (Option X) := OnePoint.instTopologicalSpace
+  let : WeakEMetricSpace (Option X) := Option.WeakEMetricSpace.OfIsOpenEmbedding
     (inst := instEDistOnePoint) rfl OnePoint.isOpenEmbedding_coe
-  inferInstanceAs <| WeakEMetricSpace (Option α)
+  inferInstanceAs <| WeakEMetricSpace (Option X)
 
 /-- `ℝ≥0∞` is a weak extended metric space with its usual distance function. -/
 noncomputable instance instWeakEMetricSpaceENNReal : WeakEMetricSpace ℝ≥0∞ :=

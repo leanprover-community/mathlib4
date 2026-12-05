@@ -479,9 +479,9 @@ end CompleteLinearOrder
 
 section DedekindMacNeille
 
-variable {E F β γ : Type*} [LinearOrder β]
+variable {E F Z γ : Type*} [LinearOrder Z]
 
-variable {X : Set E} {Y : Set F} {f : E → F → β}
+variable {X : Set E} {Y : Set F} {f : E → F → Z}
 variable [TopologicalSpace E] [AddCommGroup E] [Module ℝ E]
     [IsTopologicalAddGroup E] [ContinuousSMul ℝ E]
     (ne_X : X.Nonempty) (cX : Convex ℝ X) (kX : IsCompact X)
@@ -494,20 +494,20 @@ variable [TopologicalSpace F] [AddCommGroup F] [Module ℝ F]
   (hfx : ∀ x ∈ X, UpperSemicontinuousOn (fun y : F => f x y) Y)
   (hfx' : ∀ x ∈ X, QuasiconcaveOn ℝ Y fun y => f x y)
 
-/- The following lines essentially assume that `β` has a densely ordered completion.
-(The Dedekind MacNeille completion is not densely ordered unless `β` is.) -/
-variable [TopologicalSpace β] [OrderTopology β]
-variable {γ : Type*} [CompleteLinearOrder γ] [DenselyOrdered γ]
-  [TopologicalSpace γ] [OrderTopology γ]
-  {ι : β ↪o γ} (hι : Continuous ι)
+/- The following lines essentially assume that `Z` has a densely ordered completion.
+(The Dedekind MacNeille completion is not densely ordered unless `Z` is.) -/
+variable [TopologicalSpace Z] [OrderTopology Z]
+variable {W : Type*} [CompleteLinearOrder W] [DenselyOrdered W]
+  [TopologicalSpace W] [OrderTopology W]
+  {ι : Z ↪o W} (hι : Continuous ι)
 
 include ne_X ne_Y cX cY kX kY hfx hfx' hfy hfy' hι in
 /-- The minimax theorem, in the saddle point form,
-when `β` is given a Dedekind-MacNeille completion `ι : β ↪o γ` -/
+when `Z` is given a Dedekind-MacNeille completion `ι : Z ↪o W` -/
 public theorem DMCompletion.exists_isSaddlePointOn :
   ∃ a ∈ X, ∃ b ∈ Y, IsSaddlePointOn X Y f a b := by
   -- Reduce to the cae of EReal-valued functions
-  let φ : E → F → γ := fun x y ↦ ι (f x y)
+  let φ : E → F → W := fun x y ↦ ι (f x y)
   -- suffices : ∃ a ∈ X, ∃ b ∈ Y, IsSaddlePointOn X Y φ a b
   have hφx (x) (hx : x ∈ X) : UpperSemicontinuousOn (fun y ↦ φ x y) Y := by
     convert! Continuous.comp_upperSemicontinuousOn hι (hfx x hx) ι.monotone

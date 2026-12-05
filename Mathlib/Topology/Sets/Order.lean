@@ -17,7 +17,7 @@ In this file we define the type of clopen upper sets.
 
 open Set TopologicalSpace
 
-variable {α : Type*} [TopologicalSpace α] [LE α]
+variable {X : Type*} [TopologicalSpace X] [LE X]
 
 /-! ### Compact open sets -/
 
@@ -27,74 +27,74 @@ structure ClopenUpperSet (α : Type*) [TopologicalSpace α] [LE α] extends Clop
 
 namespace ClopenUpperSet
 
-instance : SetLike (ClopenUpperSet α) α where
+instance : SetLike (ClopenUpperSet X) X where
   coe s := s.carrier
   coe_injective s t h := by
     obtain ⟨⟨_, _⟩, _⟩ := s
     obtain ⟨⟨_, _⟩, _⟩ := t
     congr
 
-instance : PartialOrder (ClopenUpperSet α) := .ofSetLike (ClopenUpperSet α)
+instance : PartialOrder (ClopenUpperSet X) := .ofSetLike (ClopenUpperSet X)
 
 /-- See Note [custom simps projection]. -/
-def Simps.coe (s : ClopenUpperSet α) : Set α := s
+def Simps.coe (s : ClopenUpperSet X) : Set X := s
 
 initialize_simps_projections ClopenUpperSet (carrier → coe, as_prefix coe)
 
-theorem upper (s : ClopenUpperSet α) : IsUpperSet (s : Set α) :=
+theorem upper (s : ClopenUpperSet X) : IsUpperSet (s : Set X) :=
   s.upper'
 
-theorem isClopen (s : ClopenUpperSet α) : IsClopen (s : Set α) :=
+theorem isClopen (s : ClopenUpperSet X) : IsClopen (s : Set X) :=
   s.isClopen'
 
 /-- Reinterpret an upper clopen as an upper set. -/
 @[simps]
-def toUpperSet (s : ClopenUpperSet α) : UpperSet α :=
+def toUpperSet (s : ClopenUpperSet X) : UpperSet X :=
   ⟨s, s.upper⟩
 
 @[ext]
-protected theorem ext {s t : ClopenUpperSet α} (h : (s : Set α) = t) : s = t :=
+protected theorem ext {s t : ClopenUpperSet X} (h : (s : Set X) = t) : s = t :=
   SetLike.ext' h
 
 @[simp]
-theorem coe_mk (s : Clopens α) (h) : (mk s h : Set α) = s :=
+theorem coe_mk (s : Clopens X) (h) : (mk s h : Set X) = s :=
   rfl
 
-instance : Max (ClopenUpperSet α) :=
+instance : Max (ClopenUpperSet X) :=
   ⟨fun s t => ⟨s.toClopens ⊔ t.toClopens, s.upper.union t.upper⟩⟩
 
-instance : Min (ClopenUpperSet α) :=
+instance : Min (ClopenUpperSet X) :=
   ⟨fun s t => ⟨s.toClopens ⊓ t.toClopens, s.upper.inter t.upper⟩⟩
 
-instance : Top (ClopenUpperSet α) :=
+instance : Top (ClopenUpperSet X) :=
   ⟨⟨⊤, isUpperSet_univ⟩⟩
 
-instance : Bot (ClopenUpperSet α) :=
+instance : Bot (ClopenUpperSet X) :=
   ⟨⟨⊥, isUpperSet_empty⟩⟩
 
-instance : Lattice (ClopenUpperSet α) :=
+instance : Lattice (ClopenUpperSet X) :=
   SetLike.coe_injective.lattice _ .rfl .rfl (fun _ _ ↦ rfl) fun _ _ ↦ rfl
 
-instance : BoundedOrder (ClopenUpperSet α) :=
-  BoundedOrder.lift ((↑) : _ → Set α) (fun _ _ => id) rfl rfl
+instance : BoundedOrder (ClopenUpperSet X) :=
+  BoundedOrder.lift ((↑) : _ → Set X) (fun _ _ => id) rfl rfl
 
 @[simp]
-theorem coe_sup (s t : ClopenUpperSet α) : (↑(s ⊔ t) : Set α) = ↑s ∪ ↑t :=
+theorem coe_sup (s t : ClopenUpperSet X) : (↑(s ⊔ t) : Set X) = ↑s ∪ ↑t :=
   rfl
 
 @[simp]
-theorem coe_inf (s t : ClopenUpperSet α) : (↑(s ⊓ t) : Set α) = ↑s ∩ ↑t :=
+theorem coe_inf (s t : ClopenUpperSet X) : (↑(s ⊓ t) : Set X) = ↑s ∩ ↑t :=
   rfl
 
 @[simp]
-theorem coe_top : (↑(⊤ : ClopenUpperSet α) : Set α) = univ :=
+theorem coe_top : (↑(⊤ : ClopenUpperSet X) : Set X) = univ :=
   rfl
 
 @[simp]
-theorem coe_bot : (↑(⊥ : ClopenUpperSet α) : Set α) = ∅ :=
+theorem coe_bot : (↑(⊥ : ClopenUpperSet X) : Set X) = ∅ :=
   rfl
 
-instance : Inhabited (ClopenUpperSet α) :=
+instance : Inhabited (ClopenUpperSet X) :=
   ⟨⊥⟩
 
 end ClopenUpperSet

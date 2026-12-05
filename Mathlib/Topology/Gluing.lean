@@ -346,14 +346,14 @@ def mk' (h : MkCore.{u}) : TopCat.GlueData where
     exact h.cocycle i j k ⟨x, hx⟩ hx'
   f_mono _ _ := (TopCat.mono_iff_injective _).mpr fun _ _ h => Subtype.ext h
 
-variable {α : Type u} [TopologicalSpace α] {J : Type u} (U : J → Opens α)
+variable {X : Type u} [TopologicalSpace X] {J : Type u} (U : J → Opens X)
 
 /-- We may construct a glue data from a family of open sets. -/
 @[simps! toGlueData_J toGlueData_U toGlueData_V toGlueData_t toGlueData_f]
 def ofOpenSubsets : TopCat.GlueData.{u} :=
   mk'.{u}
     { J
-      U := fun i => (Opens.toTopCat ↧α).obj (U i)
+      U := fun i => (Opens.toTopCat ↧X).obj (U i)
       V := fun _ j => (Opens.map <| Opens.inclusion' _).obj (U j)
       t := fun i j => ofHom ⟨fun x => ⟨⟨x.val.val, x.property⟩, x.val.property⟩, by fun_prop⟩
       V_id := fun i => by simp
@@ -361,11 +361,11 @@ def ofOpenSubsets : TopCat.GlueData.{u} :=
       t_inter := fun _ _ _ _ hx => hx
       cocycle := fun _ _ _ _ _ => rfl }
 
-/-- The canonical map from the glue of a family of open subsets `α` into `α`.
+/-- The canonical map from the glue of a family of open subsets `X` into `X`.
 This map is an open embedding (`fromOpenSubsetsGlue_isOpenEmbedding`),
-and its range is `⋃ i, (U i : Set α)` (`range_fromOpenSubsetsGlue`).
+and its range is `⋃ i, (U i : Set X)` (`range_fromOpenSubsetsGlue`).
 -/
-def fromOpenSubsetsGlue : (ofOpenSubsets U).toGlueData.glued ⟶ ↧α :=
+def fromOpenSubsetsGlue : (ofOpenSubsets U).toGlueData.glued ⟶ ↧X :=
   Multicoequalizer.desc _ _ (fun _ => Opens.inclusion' _) (by rintro ⟨i, j⟩; ext x; rfl)
 
 @[simp, elementwise nosimp]
@@ -390,11 +390,11 @@ theorem fromOpenSubsetsGlue_isOpenMap : IsOpenMap (fromOpenSubsetsGlue U) := by
   rw [isOpen_iff_forall_mem_open]
   rintro _ ⟨x, hx, rfl⟩
   obtain ⟨i, ⟨x, hx'⟩, rfl⟩ := (ofOpenSubsets U).ι_jointly_surjective x
-  use fromOpenSubsetsGlue U '' s ∩ Set.range (@Opens.inclusion' ↧α (U i))
+  use fromOpenSubsetsGlue U '' s ∩ Set.range (@Opens.inclusion' ↧X (U i))
   use Set.inter_subset_left
   constructor
   · rw [← Set.image_preimage_eq_inter_range]
-    apply (Opens.isOpenEmbedding (X := ↧α) (U i)).isOpenMap
+    apply (Opens.isOpenEmbedding (X := ↧X) (U i)).isOpenMap
     convert! hs i using 1
     rw [← ι_fromOpenSubsetsGlue, coe_comp, Set.preimage_comp]
     congr! 1
@@ -408,7 +408,7 @@ theorem fromOpenSubsetsGlue_isOpenEmbedding : IsOpenEmbedding (fromOpenSubsetsGl
     (fromOpenSubsetsGlue_injective U) (fromOpenSubsetsGlue_isOpenMap U)
 
 set_option backward.isDefEq.respectTransparency.types false in
-theorem range_fromOpenSubsetsGlue : Set.range (fromOpenSubsetsGlue U) = ⋃ i, (U i : Set α) := by
+theorem range_fromOpenSubsetsGlue : Set.range (fromOpenSubsetsGlue U) = ⋃ i, (U i : Set X) := by
   ext
   constructor
   · rintro ⟨x, rfl⟩
@@ -420,8 +420,8 @@ theorem range_fromOpenSubsetsGlue : Set.range (fromOpenSubsetsGlue U) = ⋃ i, (
     exact ⟨(ofOpenSubsets U).toGlueData.ι i ⟨x, hx⟩, ι_fromOpenSubsetsGlue_apply _ _ _⟩
 
 /-- The gluing of an open cover is homeomorphic to the original space. -/
-def openCoverGlueHomeo (h : ⋃ i, (U i : Set α) = Set.univ) :
-    (ofOpenSubsets U).toGlueData.glued ≃ₜ α :=
+def openCoverGlueHomeo (h : ⋃ i, (U i : Set X) = Set.univ) :
+    (ofOpenSubsets U).toGlueData.glued ≃ₜ X :=
   Equiv.toHomeomorphOfContinuousOpen
     (Equiv.ofBijective (fromOpenSubsetsGlue U)
       ⟨fromOpenSubsetsGlue_injective U,

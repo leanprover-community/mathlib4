@@ -15,7 +15,7 @@ import Mathlib.MeasureTheory.VectorMeasure.Variation.Basic
 /-!
 # Vector valued Stieltjes measure associated to a bounded variation function
 
-Let `α` be a dense linear order with compact segments (e.g. `ℝ` or `ℝ≥0`), and `f : α → E` a
+Let `X` be a dense linear order with compact segments (e.g. `ℝ` or `ℝ≥0`), and `f : X → E` a
 bounded variation function taking values in a complete additive normed group.
 We associate to `f` a vector measure, called `BoundedVariationOn.vectorMeasure`. It gives
 mass `f.rightLim b - f.leftLim a` to the interval `[a, b]` (with similar formulas for
@@ -39,11 +39,11 @@ control its variation on the different kinds of intervals in terms of the `eVari
 open Filter Set MeasureTheory MeasurableSpace
 open scoped symmDiff Topology NNReal ENNReal
 
-variable {α : Type*} [LinearOrder α] [DenselyOrdered α] [TopologicalSpace α] [OrderTopology α]
-  [SecondCountableTopology α] [CompactIccSpace α] [hα : MeasurableSpace α] [BorelSpace α]
+variable {X : Type*} [LinearOrder X] [DenselyOrdered X] [TopologicalSpace X] [OrderTopology X]
+  [SecondCountableTopology X] [CompactIccSpace X] [hα : MeasurableSpace X] [BorelSpace X]
   {E F G : Type*} [NormedAddCommGroup E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedAddCommGroup G]
-  {f : α → E} {a b : α}
+  {f : X → E} {a b : X}
 
 namespace BoundedVariationOn
 
@@ -51,7 +51,7 @@ namespace BoundedVariationOn
 the variation of the function `f.rightLim` from a fixed base point.
 Using right limits ensures the right continuity, which is used to construct Stieltjes measures. -/
 @[simps -fullyApplied] noncomputable def stieltjesFunctionRightLim
-    (hf : BoundedVariationOn f univ) (x₀ : α) : StieltjesFunction α where
+    (hf : BoundedVariationOn f univ) (x₀ : X) : StieltjesFunction X where
   toFun := variationOnFromTo f.rightLim univ x₀
   mono' := by
     rw [← monotoneOn_univ]
@@ -62,11 +62,11 @@ open scoped Classical in
 /-- Auxiliary measure used to construct the vector measure associated to a bounded variation
 function. This is *not* the total variation of this measure in general, as we need to adjust things
 when there is a bot element by adding a Dirac mass there. -/
-private noncomputable def measureAux (hf : BoundedVariationOn f univ) : Measure α :=
-  if h : Nonempty α then (hf.stieltjesFunctionRightLim h.some).measure else 0
+private noncomputable def measureAux (hf : BoundedVariationOn f univ) : Measure X :=
+  if h : Nonempty X then (hf.stieltjesFunctionRightLim h.some).measure else 0
 
 private instance (hf : BoundedVariationOn f univ) : IsFiniteMeasure hf.measureAux := by
-  by_cases h : Nonempty α; swap
+  by_cases h : Nonempty X; swap
   · simp only [BoundedVariationOn.measureAux, h, ↓reduceDIte]
     infer_instance
   simp only [BoundedVariationOn.measureAux, h, ↓reduceDIte]
@@ -79,12 +79,12 @@ mass `f.rightLim v - f.rightLim a` to each open-closed interval `(a, b]`. This i
 measure associated to `f` in general, as we may need to adjust things at the bot element if
 there is one. -/
 private lemma exists_vectorMeasure_le_measureAux (hf : BoundedVariationOn f univ) :
-    ∃ m : VectorMeasure α E, (∀ u v, u ≤ v → m (Set.Ioc u v) = f.rightLim v - f.rightLim u) ∧
+    ∃ m : VectorMeasure X E, (∀ u v, u ≤ v → m (Set.Ioc u v) = f.rightLim v - f.rightLim u) ∧
       m botSet = 0 ∧ ∀ s, ‖m s‖ₑ ≤ hf.measureAux s := by
   /- We will apply the general extension theorem
   `VectorMeasure.exists_extension_of_isSetSemiring_of_le_measure_of_generateFrom`. For this, we
   need to check that the additive content is bounded by the measure `measureAux`. -/
-  rcases isEmpty_or_nonempty α with h'α | h'α
+  rcases isEmpty_or_nonempty X with h'α | h'α
   · exact ⟨0, by simp⟩
   let m := AddContent.onIoc f.rightLim
   have A : ∀ s ∈ {s | ∃ u v, u ≤ v ∧ s = Ioc u v}, ‖m s‖ₑ ≤ hf.measureAux s := by
@@ -100,8 +100,8 @@ private lemma exists_vectorMeasure_le_measureAux (hf : BoundedVariationOn f univ
     rw [← eDist_eq_eNorm_sub]
     exact eVariationOn.edist_le _ (by grind) (by grind)
   have B : hα = generateFrom {s | ∃ u v, u ≤ v ∧ s = Ioc u v} := by
-    borelize α
-    convert borel_eq_generateFrom_Ioc_le α using 2
+    borelize X
+    convert borel_eq_generateFrom_Ioc_le X using 2
     grind only
   rcases VectorMeasure.exists_extension_of_isSetSemiring_of_le_measure_of_generateFrom
     IsSetSemiring.Ioc A B with ⟨m', hm', h'm'⟩
@@ -116,7 +116,7 @@ private lemma exists_vectorMeasure_le_measureAux (hf : BoundedVariationOn f univ
 open scoped Classical in
 /-- The vector measure associated to a bounded variation function `f`, giving mass
 `f.rightLim b - f.leftLim a` to closed intervals `[a, b]`, and similarly for other intervals. -/
-@[no_expose] noncomputable def vectorMeasure (hf : BoundedVariationOn f univ) : VectorMeasure α E :=
+@[no_expose] noncomputable def vectorMeasure (hf : BoundedVariationOn f univ) : VectorMeasure X E :=
   hf.exists_vectorMeasure_le_measureAux.choose +
   (if h : ∃ x, IsBot x then VectorMeasure.dirac h.choose (f.rightLim h.choose - f h.choose) else 0)
 
@@ -126,9 +126,9 @@ open scoped Classical in
   have A : hf.exists_vectorMeasure_le_measureAux.choose (Ioc a b) =
       f.rightLim b - f.rightLim a :=
     hf.exists_vectorMeasure_le_measureAux.choose_spec.1 a b h
-  have B : (if hx : ∃ (x : α), IsBot x then VectorMeasure.dirac hx.choose
+  have B : (if hx : ∃ (x : X), IsBot x then VectorMeasure.dirac hx.choose
       (f.rightLim hx.choose - f hx.choose) else 0) (Ioc a b) = 0 := by
-    by_cases hx : ∃ (x : α), IsBot x
+    by_cases hx : ∃ (x : X), IsBot x
     · simp only [hx, ↓reduceDIte]
       rw [VectorMeasure.dirac_apply_of_notMem]
       simp only [mem_Ioc, not_and_or, not_lt, not_le]
@@ -150,7 +150,7 @@ open scoped Classical in
     · simp [heqa]
   obtain ⟨b, hb⟩ : ∃ b, b < a := by simpa only [IsBot, not_forall, not_le] using ha
   obtain ⟨u, u_mono, u_lt_a, u_lim⟩ :
-      ∃ u : ℕ → α, StrictMono u ∧ (∀ n : ℕ, u n ∈ Ioo b a) ∧ Tendsto u atTop (𝓝 a) :=
+      ∃ u : ℕ → X, StrictMono u ∧ (∀ n : ℕ, u n ∈ Ioo b a) ∧ Tendsto u atTop (𝓝 a) :=
     exists_seq_strictMono_tendsto' hb
   replace u_lt_a n : u n < a := (u_lt_a n).2
   have A : {a} = ⋂ n, Ioc (u n) a := by
@@ -197,12 +197,12 @@ open scoped Classical in
     measurableSet_Ioo, hf.vectorMeasure_Icc le_rfl, hf.vectorMeasure_Ioo h']
   abel
 
-@[simp] theorem vectorMeasure_Ici (hf : BoundedVariationOn f univ) (a : α) :
+@[simp] theorem vectorMeasure_Ici (hf : BoundedVariationOn f univ) (a : X) :
     hf.vectorMeasure (Ici a) = limUnder atTop f - f.leftLim a := by
-  have : Nonempty α := ⟨a⟩
+  have : Nonempty X := ⟨a⟩
   have hlim : Tendsto f atTop (𝓝 (limUnder atTop f)) := hf.tendsto_atTop_limUnder
   obtain ⟨u, u_mono, hu⟩ : ∃ u, Monotone u ∧ Tendsto u atTop atTop :=
-    Filter.exists_seq_monotone_tendsto_atTop_atTop α
+    Filter.exists_seq_monotone_tendsto_atTop_atTop X
   have A : Tendsto (fun n ↦ hf.vectorMeasure (Icc a (u n))) atTop
       (𝓝 (hf.vectorMeasure (Ici a))) := by
     have : Ici a = ⋃ n, Icc a (u n) := by
@@ -225,19 +225,19 @@ open scoped Classical in
     exact (tendsto_rightLim_atTop_of_tendsto hlim).comp hu
   exact tendsto_nhds_unique A B
 
-@[simp] theorem vectorMeasure_Ioi (hf : BoundedVariationOn f univ) (a : α) :
+@[simp] theorem vectorMeasure_Ioi (hf : BoundedVariationOn f univ) (a : X) :
     hf.vectorMeasure (Ioi a) = limUnder atTop f - f.rightLim a := by
   have := hf.vectorMeasure_Ici a
   rw [← Icc_union_Ioi_eq_Ici le_rfl, VectorMeasure.of_union (by simp) measurableSet_Icc
     measurableSet_Ioi, hf.vectorMeasure_Icc le_rfl] at this
   grind
 
-@[simp] theorem vectorMeasure_Iic (hf : BoundedVariationOn f univ) (a : α) :
+@[simp] theorem vectorMeasure_Iic (hf : BoundedVariationOn f univ) (a : X) :
     hf.vectorMeasure (Iic a) = f.rightLim a - limUnder atBot f := by
-  have : Nonempty α := ⟨a⟩
+  have : Nonempty X := ⟨a⟩
   have hlim : Tendsto f atBot (𝓝 (limUnder atBot f)) := hf.tendsto_atBot_limUnder
   obtain ⟨u, u_anti, hu⟩ : ∃ u, Antitone u ∧ Tendsto u atTop atBot :=
-    Filter.exists_seq_antitone_tendsto_atTop_atBot α
+    Filter.exists_seq_antitone_tendsto_atTop_atBot X
   have A : Tendsto (fun n ↦ hf.vectorMeasure (Icc (u n) a)) atTop
       (𝓝 (hf.vectorMeasure (Iic a))) := by
     have : Iic a = ⋃ n, Icc (u n) a := by
@@ -260,7 +260,7 @@ open scoped Classical in
     exact (tendsto_leftLim_atBot_of_tendsto hf.tendsto_atBot_limUnder).comp hu
   exact tendsto_nhds_unique A B
 
-@[simp] theorem vectorMeasure_Iio (hf : BoundedVariationOn f univ) (a : α) :
+@[simp] theorem vectorMeasure_Iio (hf : BoundedVariationOn f univ) (a : X) :
     hf.vectorMeasure (Iio a) = f.leftLim a - limUnder atBot f := by
   have := hf.vectorMeasure_Iic a
   rw [← Iio_union_Icc_eq_Iic le_rfl, VectorMeasure.of_union (by simp) measurableSet_Iio
@@ -269,7 +269,7 @@ open scoped Classical in
 
 @[simp] theorem vectorMeasure_univ (hf : BoundedVariationOn f univ) :
     hf.vectorMeasure univ = limUnder atTop f - limUnder atBot f := by
-  rcases isEmpty_or_nonempty α with hα | hα
+  rcases isEmpty_or_nonempty X with hα | hα
   · simp [eq_empty_of_isEmpty, filter_eq_bot_of_isEmpty]
   rw [← Iio_union_Ici (a := hα.some), VectorMeasure.of_union (by simp) measurableSet_Iio
     measurableSet_Ici, hf.vectorMeasure_Iio, hf.vectorMeasure_Ici]
@@ -279,7 +279,7 @@ open scoped Classical in
 /-- Auxiliary measure, which will be proved to coincide with the variation of the vector measure
 associated to the bounded variation function `f`. Do not use: use instead the properties
 of `hf.vectorMeasure.variation` which are deduced from this equality. -/
-private noncomputable def variationAux (hf : BoundedVariationOn f univ) : Measure α :=
+private noncomputable def variationAux (hf : BoundedVariationOn f univ) : Measure X :=
   hf.measureAux +
   (if h : ∃ x, IsBot x then ‖f.rightLim h.choose - f h.choose‖₊ • Measure.dirac h.choose else 0)
 
@@ -302,7 +302,7 @@ private lemma variation_vectorMeasure_le_variationAux (hf : BoundedVariationOn f
     · by_cases hx : h.choose ∈ s <;> simp [hx, hs]
     · simp
 
-private lemma variationAux_Ioc_le (hf : BoundedVariationOn f univ) {a b : α} (h : a ≤ b) :
+private lemma variationAux_Ioc_le (hf : BoundedVariationOn f univ) {a b : X} (h : a ≤ b) :
     hf.variationAux (Ioc a b) ≤ eVariationOn f.rightLim (Ioc a b) := by
   classical
   have : (if h : ∃ x, IsBot x then ‖Function.rightLim f h.choose - f h.choose‖₊ •
@@ -310,7 +310,7 @@ private lemma variationAux_Ioc_le (hf : BoundedVariationOn f univ) {a b : α} (h
     split_ifs with h
     · simp [not_lt.mpr (h.choose_spec a)]
     · simp
-  have hα : Nonempty α := ⟨a⟩
+  have hα : Nonempty X := ⟨a⟩
   simp only [variationAux, measureAux, hα, ↓reduceDIte, stieltjesFunctionRightLim_apply, add_apply,
     StieltjesFunction.measure_Ioc, this, add_zero, ge_iff_le]
   rw [← variationOnFromTo.add hf.rightLim.locallyBoundedVariationOn (mem_univ hα.some) (mem_univ a)
@@ -319,7 +319,7 @@ private lemma variationAux_Ioc_le (hf : BoundedVariationOn f univ) {a b : α} (h
     eVariationOn.eVariationOn_Ioc_eq_Icc_of_continuousWithinAt
       (continuousWithinAt_rightLim_Ici (hf.tendsto_rightLim a))]
 
-private lemma eVariationOn_Ioc_le_variation (hf : BoundedVariationOn f univ) {a b : α} :
+private lemma eVariationOn_Ioc_le_variation (hf : BoundedVariationOn f univ) {a b : X} :
     eVariationOn f.rightLim (Ioc a b) ≤ hf.vectorMeasure.variation (Ioc a b) := by
   simp only [eVariationOn, iSup_le_iff, Prod.forall, Subtype.forall, mem_Ioc, and_imp,
     eDist_eq_eNorm_sub]
@@ -335,12 +335,12 @@ private lemma eVariationOn_Ioc_le_variation (hf : BoundedVariationOn f univ) {a 
     grind [Monotone]
   _ ≤ hf.vectorMeasure.variation (Ioc a b) := measure_mono (by simp; grind)
 
-private lemma variationAux_Ioc (hf : BoundedVariationOn f univ) {a b : α} (h : a ≤ b) :
+private lemma variationAux_Ioc (hf : BoundedVariationOn f univ) {a b : X} (h : a ≤ b) :
     hf.variationAux (Ioc a b) = hf.vectorMeasure.variation (Ioc a b) :=
   le_antisymm (by grw [variationAux_Ioc_le hf h, eVariationOn_Ioc_le_variation hf])
     (variation_vectorMeasure_le_variationAux _ _)
 
-lemma variation_vectorMeasure_Ioc (hf : BoundedVariationOn f univ) {a b : α} :
+lemma variation_vectorMeasure_Ioc (hf : BoundedVariationOn f univ) {a b : X} :
     hf.vectorMeasure.variation (Ioc a b) = eVariationOn f.rightLim (Ioc a b) := by
   rcases le_or_gt a b with h | h
   · exact le_antisymm (by grw [← variationAux_Ioc hf h, variationAux_Ioc_le hf h])
@@ -348,14 +348,14 @@ lemma variation_vectorMeasure_Ioc (hf : BoundedVariationOn f univ) {a b : α} :
   · have : Ioc a b = ∅ := by grind
     simp [this]
 
-lemma variation_vectorMeasure_singleton (hf : BoundedVariationOn f univ) {a : α} :
+lemma variation_vectorMeasure_singleton (hf : BoundedVariationOn f univ) {a : X} :
     hf.vectorMeasure.variation {a} = ‖f.rightLim a - f.leftLim a‖ₑ := by
   simp
 
-private lemma variationAux_singleton (hf : BoundedVariationOn f univ) {a : α} :
+private lemma variationAux_singleton (hf : BoundedVariationOn f univ) {a : X} :
     hf.variationAux {a} = hf.vectorMeasure.variation {a} := by
   classical
-  have hα : Nonempty α := ⟨a⟩
+  have hα : Nonempty X := ⟨a⟩
   simp only [variationAux, add_apply, variation_apply_singleton, vectorMeasure_singleton]
   by_cases ha : IsBot a
   · have hx : ∃ x, IsBot x := ⟨a, ha⟩
@@ -384,7 +384,7 @@ instance (hf : BoundedVariationOn f univ) : IsFiniteMeasure hf.vectorMeasure.var
   infer_instance
 
 lemma variation_vectorMeasure_Ioo_right
-    (hf : BoundedVariationOn f univ) {a b : α} :
+    (hf : BoundedVariationOn f univ) {a b : X} :
     hf.vectorMeasure.variation (Ioo a b) = eVariationOn f.rightLim (Ioo a b) := by
   rcases le_or_gt b a with hab | hab
   · simp [hab]
@@ -409,7 +409,7 @@ lemma variation_vectorMeasure_Ioo_right
   rwa [B, C, eDist_eq_eNorm_sub, ENNReal.add_left_inj (by simp)] at A
 
 lemma variation_vectorMeasure_Ioo_left
-    (hf : BoundedVariationOn f univ) {a b : α} :
+    (hf : BoundedVariationOn f univ) {a b : X} :
     hf.vectorMeasure.variation (Ioo a b) = eVariationOn f.leftLim (Ioo a b) := by
   rw [variation_vectorMeasure_Ioo_right]
   apply le_antisymm
@@ -428,7 +428,7 @@ lemma variation_vectorMeasure_Ioo_left
     rw [this]
     exact eVariationOn.eVariationOn_leftLim_le isOpen_Ioo
 
-lemma variation_vectorMeasure_Ico (hf : BoundedVariationOn f univ) {a b : α} :
+lemma variation_vectorMeasure_Ico (hf : BoundedVariationOn f univ) {a b : X} :
     hf.vectorMeasure.variation (Ico a b) = eVariationOn f.leftLim (Ico a b) := by
   rcases le_or_gt b a with hab | hab
   · simp [hab]
@@ -450,15 +450,15 @@ lemma variation_vectorMeasure_Ico (hf : BoundedVariationOn f univ) {a b : α} :
       (measurableSet_singleton _), variation_vectorMeasure_singleton]
   rw [A, B, eDist_eq_eNorm_sub, variation_vectorMeasure_Ioo_left]
 
-lemma variation_vectorMeasure_Ioi (hf : BoundedVariationOn f univ) {a : α} :
+lemma variation_vectorMeasure_Ioi (hf : BoundedVariationOn f univ) {a : X} :
     hf.vectorMeasure.variation (Ioi a) = eVariationOn f.rightLim (Ioi a) := by
-  by_cases hb : ∃ (b : α), IsTop b
+  by_cases hb : ∃ (b : X), IsTop b
   · rcases hb with ⟨b, hb⟩
     rw [show Ioi a = Ioc a b by grind [IsTop], variation_vectorMeasure_Ioc]
   apply le_antisymm
-  · have : Nonempty α := ⟨a⟩
+  · have : Nonempty X := ⟨a⟩
     obtain ⟨u, u_mono, hu⟩ : ∃ u, Monotone u ∧ Tendsto u atTop atTop :=
-      Filter.exists_seq_monotone_tendsto_atTop_atTop α
+      Filter.exists_seq_monotone_tendsto_atTop_atTop X
     have A : Tendsto (fun n ↦ hf.vectorMeasure.variation (Ioc a (u n))) atTop
         (𝓝 (hf.vectorMeasure.variation (Ioi a))) := by
       have : Ioi a = ⋃ n, Ioc a (u n) := by
@@ -481,15 +481,15 @@ lemma variation_vectorMeasure_Ioi (hf : BoundedVariationOn f univ) {a : α} :
     rw [← variation_vectorMeasure_Ioo_right hf]
     exact measure_mono Ioo_subset_Ioi_self
 
-lemma variation_vectorMeasure_Iio (hf : BoundedVariationOn f univ) {a : α} :
+lemma variation_vectorMeasure_Iio (hf : BoundedVariationOn f univ) {a : X} :
     hf.vectorMeasure.variation (Iio a) = eVariationOn f.leftLim (Iio a) := by
-  by_cases hb : ∃ (b : α), IsBot b
+  by_cases hb : ∃ (b : X), IsBot b
   · rcases hb with ⟨b, hb⟩
     rw [show Iio a = Ico b a by grind [IsBot], variation_vectorMeasure_Ico]
   apply le_antisymm
-  · have : Nonempty α := ⟨a⟩
+  · have : Nonempty X := ⟨a⟩
     obtain ⟨u, u_mono, hu⟩ : ∃ u, Antitone u ∧ Tendsto u atTop atBot :=
-      Filter.exists_seq_antitone_tendsto_atTop_atBot α
+      Filter.exists_seq_antitone_tendsto_atTop_atBot X
     have A : Tendsto (fun n ↦ hf.vectorMeasure.variation (Ico (u n) a)) atTop
         (𝓝 (hf.vectorMeasure.variation (Iio a))) := by
       have : Iio a = ⋃ n, Ico (u n) a := by
@@ -514,12 +514,12 @@ lemma variation_vectorMeasure_Iio (hf : BoundedVariationOn f univ) {a : α} :
       have : u 0 ≤ u i := u_mono (Nat.zero_le i)
       grind [Monotone]
 
-lemma variation_vectorMeasure_Ioo_le (hf : BoundedVariationOn f univ) {a b : α} :
+lemma variation_vectorMeasure_Ioo_le (hf : BoundedVariationOn f univ) {a b : X} :
     hf.vectorMeasure.variation (Ioo a b) ≤ eVariationOn f (Ioo a b) := by
   rw [variation_vectorMeasure_Ioo_right]
   exact eVariationOn.eVariationOn_rightLim_le isOpen_Ioo
 
-lemma variation_vectorMeasure_Ioc_le (hf : BoundedVariationOn f univ) {a b : α} :
+lemma variation_vectorMeasure_Ioc_le (hf : BoundedVariationOn f univ) {a b : X} :
     hf.vectorMeasure.variation (Ioc a b) ≤
       eVariationOn f (Ioo a b) + ‖f.rightLim b - f.leftLim b‖ₑ := by
   rcases le_or_gt b a with hab | hab
@@ -527,7 +527,7 @@ lemma variation_vectorMeasure_Ioc_le (hf : BoundedVariationOn f univ) {a b : α}
   grw [show Ioc a b = Ioo a b ∪ {b} by grind, measure_union (by grind) (measurableSet_singleton _),
     variation_vectorMeasure_singleton, variation_vectorMeasure_Ioo_le]
 
-lemma variation_vectorMeasure_Ico_le (hf : BoundedVariationOn f univ) {a b : α} :
+lemma variation_vectorMeasure_Ico_le (hf : BoundedVariationOn f univ) {a b : X} :
     hf.vectorMeasure.variation (Ico a b) ≤
       eVariationOn f (Ioo a b) + ‖f.rightLim a - f.leftLim a‖ₑ := by
   rcases le_or_gt b a with hab | hab
@@ -535,7 +535,7 @@ lemma variation_vectorMeasure_Ico_le (hf : BoundedVariationOn f univ) {a b : α}
   grw [show Ico a b = Ioo a b ∪ {a} by grind, measure_union (by grind) (measurableSet_singleton _),
     variation_vectorMeasure_singleton, variation_vectorMeasure_Ioo_le]
 
-lemma variation_vectorMeasure_Icc_le (hf : BoundedVariationOn f univ) {a b : α} :
+lemma variation_vectorMeasure_Icc_le (hf : BoundedVariationOn f univ) {a b : X} :
     hf.vectorMeasure.variation (Icc a b) ≤
       eVariationOn f (Ioo a b) + ‖f.rightLim a - f.leftLim a‖ₑ + ‖f.rightLim b - f.leftLim b‖ₑ := by
   rcases lt_or_ge b a with hab | hab
@@ -543,21 +543,21 @@ lemma variation_vectorMeasure_Icc_le (hf : BoundedVariationOn f univ) {a b : α}
   grw [show Icc a b = Ico a b ∪ {b} by grind, measure_union (by grind) (measurableSet_singleton _),
     variation_vectorMeasure_singleton, variation_vectorMeasure_Ico_le]
 
-lemma variation_vectorMeasure_Ioi_le (hf : BoundedVariationOn f univ) {a : α} :
+lemma variation_vectorMeasure_Ioi_le (hf : BoundedVariationOn f univ) {a : X} :
     hf.vectorMeasure.variation (Ioi a) ≤ eVariationOn f (Ioi a) := by
   grw [variation_vectorMeasure_Ioi, eVariationOn.eVariationOn_rightLim_le isOpen_Ioi]
 
-lemma variation_vectorMeasure_Ici_le (hf : BoundedVariationOn f univ) {a : α} :
+lemma variation_vectorMeasure_Ici_le (hf : BoundedVariationOn f univ) {a : X} :
     hf.vectorMeasure.variation (Ici a) ≤
       eVariationOn f (Ioi a) + ‖f.rightLim a - f.leftLim a‖ₑ := by
   grw [show Ici a = Ioi a ∪ {a} by grind, measure_union (by grind) (measurableSet_singleton _),
     variation_vectorMeasure_singleton, variation_vectorMeasure_Ioi_le]
 
-lemma variation_vectorMeasure_Iio_le (hf : BoundedVariationOn f univ) {a : α} :
+lemma variation_vectorMeasure_Iio_le (hf : BoundedVariationOn f univ) {a : X} :
     hf.vectorMeasure.variation (Iio a) ≤ eVariationOn f (Iio a) := by
   grw [variation_vectorMeasure_Iio, eVariationOn.eVariationOn_leftLim_le isOpen_Iio]
 
-lemma variation_vectorMeasure_Iic_le (hf : BoundedVariationOn f univ) {a : α} :
+lemma variation_vectorMeasure_Iic_le (hf : BoundedVariationOn f univ) {a : X} :
     hf.vectorMeasure.variation (Iic a) ≤
       eVariationOn f (Iio a) + ‖f.rightLim a - f.leftLim a‖ₑ := by
   grw [show Iic a = Iio a ∪ {a} by grind, measure_union (by grind) (measurableSet_singleton _),
@@ -565,7 +565,7 @@ lemma variation_vectorMeasure_Iic_le (hf : BoundedVariationOn f univ) {a : α} :
 
 lemma variation_vectorMeasure_univ_le (hf : BoundedVariationOn f univ) :
     hf.vectorMeasure.variation univ ≤ eVariationOn f univ := by
-  rcases isEmpty_or_nonempty α with hα | ⟨⟨a⟩⟩
+  rcases isEmpty_or_nonempty X with hα | ⟨⟨a⟩⟩
   · simp [univ_eq_empty_iff.2]
   calc hf.vectorMeasure.variation univ
   _ = hf.vectorMeasure.variation (Iio a ∪ {a} ∪ Ioi a) := by simp
