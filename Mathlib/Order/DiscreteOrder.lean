@@ -13,7 +13,7 @@ public import Mathlib.Order.BoundedOrder.Basic
 The bottom partial order `⊥` is the discrete order, which is given by the Eq relation.
 -/
 
-@[expose] public section
+public section
 
 namespace PartialOrder
 
