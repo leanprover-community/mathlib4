@@ -28,15 +28,14 @@ section Disjoint
 
 /-- Two permutations `f` and `g` are `Disjoint` if every element is fixed either by `f`
 or by `g`. -/
-protected structure Disjoint (f g : Perm α) : Prop where
+@[mk_iff disjoint_def] protected structure Disjoint (f g : Perm α) : Prop where
   intro :: fixed : ∀ x, f x = x ∨ g x = x
 
-variable {f g σ : Perm α}
-
-@[grind =] theorem disjoint_def : f.Disjoint g ↔ ∀ x : α, f x = x ∨ g x = x :=
-  ⟨Disjoint.fixed, .intro⟩
+attribute [grind =] disjoint_def
 
 @[deprecated (since := "2026-12-04")] alias disjoint_iff_eq_or_eq := disjoint_def
+
+variable {f g σ : Perm α}
 
 namespace Disjoint
 

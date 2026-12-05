@@ -186,7 +186,7 @@ theorem Disjoint.cycleOf_mul_distrib [DecidableRel f.SameCycle] [DecidableRel g.
     [DecidableRel (f * g).SameCycle] (h : f.Disjoint g) (x : α) :
     (f * g).cycleOf x = f.cycleOf x * g.cycleOf x := by
   classical
-  rcases (disjoint_def.mp h) x with hfx | hgx
+  rcases h.fixed x with hfx | hgx
   · simp [h.commute.eq, cycleOf_mul_of_apply_right_eq_self h.symm.commute, hfx]
   · simp [cycleOf_mul_of_apply_right_eq_self h.commute, hgx]
 
@@ -402,7 +402,7 @@ where
         rw [hfg hx] at hm₁ ⊢
         rw [List.pairwise_cons]
         refine ⟨?_, fun g' hg' ↦ ?_,
-          fun g' hg' ↦ disjoint_def.mpr fun y ↦ ?_, hm₃⟩
+          fun g' hg' ↦ .intro fun y ↦ ?_, hm₃⟩
         · simp [List.prod_cons, hm₁]
         · exact ((List.mem_cons).1 hg').elim (fun hg' => hg'.symm ▸ isCycle_cycleOf _ hx) (hm₂ g')
         by_contra! ⟨hgy, hg'y⟩
@@ -683,7 +683,7 @@ theorem Disjoint.cycleFactorsFinset_mul_eq_union {f g : Perm α} (h : Perm.Disjo
 theorem disjoint_mul_inv_of_mem_cycleFactorsFinset {f g : Perm α} (h : f ∈ cycleFactorsFinset g) :
     Perm.Disjoint (g * f⁻¹) f := by
   rw [mem_cycleFactorsFinset_iff] at h
-  refine disjoint_def.mpr fun x => ?_
+  refine .intro fun x => ?_
   by_cases hx : f x = x
   · exact Or.inr hx
   left
@@ -825,7 +825,7 @@ theorem cycleFactorsFinset_mul_inv_mem_eq_sdiff [DecidableEq α] [Fintype α] {f
     · rw [hd.commute.eq, union_comm, union_sdiff_distrib, sdiff_singleton_eq_erase,
         erase_eq_of_notMem, mul_assoc, Disjoint.cycleFactorsFinset_mul_eq_union, hσ hf]
       · rw [mem_cycleFactorsFinset_iff] at hf
-        refine disjoint_def.mpr fun x => ?_
+        refine .intro fun x => ?_
         rcases hd.symm.fixed x with hx | hx
         · exact Or.inl hx
         · refine Or.inr ?_
@@ -840,7 +840,7 @@ theorem cycleFactorsFinset_mul_inv_mem_eq_sdiff [DecidableEq α] [Fintype α] {f
     · rw [union_sdiff_distrib, sdiff_singleton_eq_erase, erase_eq_of_notMem, mul_assoc,
         Disjoint.cycleFactorsFinset_mul_eq_union, hτ hf]
       · rw [mem_cycleFactorsFinset_iff] at hf
-        refine disjoint_def.mpr fun x => ?_
+        refine .intro fun x => ?_
         rcases hd.fixed x with hx | hx
         · exact Or.inl hx
         · refine Or.inr ?_
