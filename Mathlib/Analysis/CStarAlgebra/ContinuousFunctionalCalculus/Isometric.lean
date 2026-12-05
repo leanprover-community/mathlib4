@@ -473,6 +473,11 @@ The instances for `ℝ` and `ℂ` can be found in
 `Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Basic.lean`, as those require an actual
 `CStarAlgebra` instance on `A`, whereas the one for `ℝ≥0` is simply inherited from an existing
 instance for `ℝ`.
+
+When `A` has a non-unital isometric continuous functional calculus, the `Unitization 𝕜 A` (for
+`𝕜 := ℝ` or `𝕜 := ℂ`) has an isometric continuous functional calculus. This is useful for arguments
+involving the continuous functional calculus where we need to pass to the unitization, but we wish
+to remain agnostic about real or complex C⋆-algebras.
 -/
 
 section Instances
@@ -503,6 +508,51 @@ instance Nonneg.instNonUnitalIsometricContinuousFunctionalCalculus :
     NNReal.isometry_coe le_rfl (fun _ ↦ nonneg_iff_isSelfAdjoint_and_quasispectrumRestricts)
 
 end NonUnital
+
+section Unitization
+
+open ContinuousMapZero Unitization
+
+variable {𝕜 A : Type*} [RCLike 𝕜] [NonUnitalNormedRing A] [StarRing A] [CStarRing A]
+variable [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A]
+variable [StarModule 𝕜 A] {p : A → Prop} {p₁ : Unitization 𝕜 A → Prop}
+variable [NonUnitalContinuousFunctionalCalculus 𝕜 A p]
+
+namespace Unitization
+
+variable [CompleteSpace A]
+
+theorem isometricContinuousFunctionalCalculus (hp₁ : ∀ y : Unitization 𝕜 A, p₁ y ↔ p y.snd) :
+    IsometricContinuousFunctionalCalculus 𝕜 (Unitization 𝕜 A) p₁ where
+  toContinuousFunctionalCalculus := continuousFunctionalCalculus hp₁
+  isometric y hy := by
+    have := continuousFunctionalCalculus hp₁
+    refine AddMonoidHomClass.isometry_of_norm _ fun f ↦ le_antisymm
+      (NonUnitalStarAlgHom.norm_apply_le_of_continuous (𝕜 := 𝕜) _ (cfcHom_continuous hy) f) ?_
+    rw [f.norm_le (by positivity)]
+    exact fun r ↦ spectrum.norm_le_norm_of_mem <| cfcHom_map_spectrum hy f ▸ ⟨r, rfl⟩
+
+end Unitization
+
+section StandardInstances
+
+variable {A : Type*} [NonUnitalNormedRing A] [StarRing A] [CStarRing A] [CompleteSpace A]
+
+instance Unitization.instIsometricContinuousFunctionalCalculusIsStarNormal
+    [NormedSpace ℂ A] [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [StarModule ℂ A]
+    [NonUnitalContinuousFunctionalCalculus ℂ A IsStarNormal] :
+    IsometricContinuousFunctionalCalculus ℂ (Unitization ℂ A) IsStarNormal :=
+  isometricContinuousFunctionalCalculus fun _ ↦ isStarNormal_iff_snd
+
+instance Unitization.instIsometricContinuousFunctionalCalculusIsSelfAdjoint
+    [NormedSpace ℝ A] [IsScalarTower ℝ A A] [SMulCommClass ℝ A A] [StarModule ℝ A]
+    [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] :
+    IsometricContinuousFunctionalCalculus ℝ (Unitization ℝ A) IsSelfAdjoint :=
+  isometricContinuousFunctionalCalculus fun _ ↦ isSelfAdjoint_iff_snd
+
+end StandardInstances
+
+end Unitization
 
 end Instances
 
