@@ -867,11 +867,6 @@ lemma square_subset_R (h : (C ∩ level n).Finite) :
   rintro _ ⟨⟨x, y⟩, hxy, rfl⟩
   exact ⟨⟨by simp [embed], fun b hb ↦ .inr ((ha ⟨_, hxy, rfl⟩).1 _ hb)⟩, (ha ⟨_, hxy, rfl⟩).2⟩
 
-lemma R_sdiff_infinite (h : (C ∩ level n).Finite) : (R n C \ (C ∩ level n)).Infinite := by
-  obtain ⟨a, ha⟩ := (square_subset_R h).exists
-  refine ((Set.Ici_infinite _).image ?_).mono ha
-  aesop (add safe unfold [Set.InjOn])
-
 lemma not_R_hits_same {x : Hollom} (hx : x ∈ R n C) (hx' : x ∉ C ∩ level n) :
     f x ∉ C ∩ level n := by
   intro hfx
@@ -995,11 +990,6 @@ lemma square_subset_S_case_2 (h : (C ∩ level n).Finite) (h' : (C ∩ level (n 
 theorem square_subset_S (h : (C ∩ level n).Finite) :
     ∀ᶠ a in atTop, embed n '' Set.Ici (a, a) ⊆ S n C \ (C ∩ level n) :=
   (C ∩ level (n + 1)).finite_or_infinite.elim (square_subset_S_case_1 h) (square_subset_S_case_2 h)
-
-lemma S_infinite (h : (C ∩ level n).Finite) : (S n C \ (C ∩ level n)).Infinite := by
-  obtain ⟨a, ha⟩ := (square_subset_S h).exists
-  refine ((Set.Ici_infinite _).image ?_).mono ha
-  aesop (add safe unfold Set.InjOn)
 
 /--
 Given `(a, b, n)` which is a lower bound on `C ∩ level n`, and assuming `C ∩ level n` is infinite,
