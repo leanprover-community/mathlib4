@@ -293,6 +293,9 @@ variable (x) in
 @[simp] lemma localInverseAt_symm : (hf.localInverseAt x).symm = f :=
   (hf x).choose_spec.2.symm
 
+lemma localInverseAt_symm_apply (y : X) : (hf.localInverseAt x).symm y = f y := by
+  simp
+
 /-- The point `f x` lies in the source of `localInverseAt x`. -/
 @[grind =>, simp] lemma apply_self_mem_localInverseAt_source :
     f x ∈ (hf.localInverseAt x).source := by
@@ -314,5 +317,8 @@ lemma injOn_localInverseAt_target : (hf.localInverseAt x).target.InjOn f := by
 @[simp] lemma localInverseAt_apply_self : hf.localInverseAt x (f x) = x :=
   hf.injOn_localInverseAt_target (by simp) hf.self_mem_localInverseAt_target <|
     hf.apply_localInverseAt_of_mem hf.apply_self_mem_localInverseAt_source
+
+lemma localInverseAt_apply_of_eq {y : Y} (h : f x = y) : hf.localInverseAt x y = x :=
+  h ▸ hf.localInverseAt_apply_self
 
 end IsLocalHomeomorph
