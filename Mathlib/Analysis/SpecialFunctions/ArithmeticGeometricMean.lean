@@ -36,8 +36,8 @@ lemma sqrt_mul_le_half_add (x y : ℝ≥0) : sqrt (x * y) ≤ (x + y) / 2 := by
 
 /-- The strict AM–GM inequality for two `NNReal`s, with means in canonical form. -/
 lemma sqrt_mul_lt_half_add_of_ne {x y : ℝ≥0} (h : x ≠ y) : sqrt (x * y) < (x + y) / 2 := by
-  wlog hl : y < x generalizing x y
-  · specialize this h.symm (h.gt_or_lt.resolve_left hl)
+  wlog hl : y < x generalizing x y replacing h
+  · specialize this (h.gt_or_lt.resolve_left hl)
     rwa [mul_comm, add_comm]
   have key : 0 < (x - y) ^ 2 := sq_pos_iff.mpr (by rwa [← pos_iff_ne_zero, tsub_pos_iff_lt])
   rw [sq, tsub_mul, mul_tsub, mul_tsub, tsub_tsub_eq_add_tsub_of_le (by gcongr),
@@ -274,18 +274,18 @@ lemma agm_lt_agmSequences_snd_of_ne (hn : x ≠ y) (n : ℕ) : agm x y < (agmSeq
   gcongr
 
 lemma min_lt_agm_of_pos_of_ne (hx : 0 < x) (hy : 0 < y) (hn : x ≠ y) : min x y < agm x y := by
-  wlog h : x < y generalizing x y
-  · simpa [agm_comm, min_comm] using this hy hx hn.symm (hn.gt_or_lt.resolve_right h)
+  wlog h : x < y generalizing x y replacing hn
+  · simpa [agm_comm, min_comm] using this hy hx (hn.gt_or_lt.resolve_right h)
   rw [min_eq_left h.le]
-  refine lt_of_le_of_lt ?_ (agmSequences_fst_lt_agm_of_pos_of_ne hx hy hn 0)
+  refine lt_of_le_of_lt ?_ (agmSequences_fst_lt_agm_of_pos_of_ne hx hy h.ne 0)
   rw [agmSequences_zero]
   exact (le_gm_and_am_le h.le).1
 
 lemma agm_lt_max_of_ne (hn : x ≠ y) : agm x y < max x y := by
-  wlog h : x < y generalizing x y
-  · simpa [agm_comm, max_comm] using this hn.symm (hn.gt_or_lt.resolve_right h)
+  wlog h : x < y generalizing x y replacing hn
+  · simpa [agm_comm, max_comm] using this (hn.gt_or_lt.resolve_right h)
   rw [max_eq_right h.le]
-  apply (agm_lt_agmSequences_snd_of_ne hn 0).trans_le
+  apply (agm_lt_agmSequences_snd_of_ne h.ne 0).trans_le
   rw [agmSequences_zero]
   exact (le_gm_and_am_le h.le).2
 

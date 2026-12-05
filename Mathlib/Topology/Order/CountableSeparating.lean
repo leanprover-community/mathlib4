@@ -41,8 +41,8 @@ instance range_Iio : HasCountableSeparatingOn X (· ∈ range Iio) s := by
   · exact image_subset_range _ _
   · rintro x - y - h
     by_contra! hne
-    wlog hlt : x < y generalizing x y
-    · refine this y x ?_ hne.symm (hne.lt_or_gt.resolve_left hlt)
+    wlog hlt : x < y generalizing x y replacing hne
+    · refine this y x ?_ (hne.lt_or_gt.resolve_left hlt)
       simpa only [iff_comm] using h
     cases (Ioo x y).eq_empty_or_nonempty with
     | inl he =>

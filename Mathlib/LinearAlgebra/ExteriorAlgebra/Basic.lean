@@ -273,9 +273,8 @@ def ιMulti (n : ℕ) : M [⋀^Fin n]→ₗ[R] ExteriorAlgebra R M :=
     map_eq_zero_of_eq' := fun f x y hfxy hxy => by
       dsimp [F]
       clear F
-      wlog h : x < y
-      · exact this R n f y x hfxy.symm hxy.symm (hxy.lt_or_gt.resolve_left h)
-      clear hxy
+      wlog h : x < y replacing hxy
+      · exact this R n f y x hfxy.symm (hxy.lt_or_gt.resolve_left h)
       induction n with
       | zero => exact x.elim0
       | succ n hn =>

@@ -172,8 +172,8 @@ lemma IsPreBrownianReal.hasIndepIncrements (hB : IsPreBrownianReal B P) :
     fun i j hij ↦ ?_
   rw [covariance_fun_sub_fun_sub]
   · simp_rw [hB.covariance_fun_eval]
-    wlog h : i < j generalizing i j
-    · simp_rw [← this j i hij.symm (by grind), min_comm]
+    wlog h : i < j generalizing i j replacing hij
+    · simp_rw [← this j i (by grind), min_comm]
       grind
     have h1 : i.succ ≤ j.succ := Fin.strictMono_succ h |>.le
     have h2 : i.castSucc ≤ j.succ := Fin.le_of_lt h1
