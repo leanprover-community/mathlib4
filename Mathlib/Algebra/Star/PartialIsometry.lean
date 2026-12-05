@@ -18,7 +18,11 @@ An element `x` is a *star partial isometry* (`IsStarPartialIsometry`) when `x * 
 In a ⋆-ring with a proper star, a partial isometry `x` is equivalent to `star x * x`
 being a star projection.
 This is of course equivalent to `star x * x` being an idempotent.
-See `isStarPartialIsometry_tfae` for a list of equivalences. -/
+See `isStarPartialIsometry_tfae` for a list of equivalences.
+
+In a ⋆-ring with a proper star, star projections are precisely idempotent normal elements,
+and also idempotent star partial isometries. See `IsIdempotentElem.isStarProjection_tfae` for a list
+of equivalences for idempotent elements. -/
 
 public section
 

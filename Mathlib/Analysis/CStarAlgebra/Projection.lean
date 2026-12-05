@@ -13,11 +13,6 @@ import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Projection
 # Projections in C⋆-algebras
 
 Here we collect results about projections specific to C⋆-algebras.
-
-## Main results
-
-+ `isStarProjection_iff_isIdempotentElem_and_isStarNormal`: star projections are precisely
-  idempotent normal elements.
 -/
 
 public section
