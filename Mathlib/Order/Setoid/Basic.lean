@@ -331,8 +331,7 @@ theorem collapse_eq_top_iff [h : Nontrivial α] (s : Set α) :
     collapse s = ⊤ ↔ s = Set.univ := by
   simp only [Setoid.ext_iff, collapse_iff, top_def, Pi.top_apply, «Prop».top_eq_true, iff_true,
     Set.ext_iff, Set.mem_univ]
-  refine ⟨fun h' ↦ ?_, by grind⟩
-  intro x
+  refine ⟨fun h' x ↦ ?_, by grind⟩
   obtain ⟨y, hy⟩ := (nontrivial_iff_exists_ne x).mp h
   grind [h' x y]
 
