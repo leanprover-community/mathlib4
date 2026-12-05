@@ -123,28 +123,6 @@ theorem polarBilin_tmul [Invertible (2 : A)] (Q₁ : QuadraticForm A M₁) (Q₂
   rw [smul_comm (_ : A) (_ : ℕ), ← smul_assoc, two_smul _ (_ : A), invOf_two_add_invOf_two,
     one_smul]
 
-variable (A) in
-/-- The base change of a quadratic form. -/
-protected def baseChange (Q : QuadraticForm R M₂) : QuadraticForm A (A ⊗[R] M₂) :=
-  QuadraticForm.tmul (R := R) (A := A) (M₁ := A) (M₂ := M₂) (QuadraticMap.sq (R := A)) Q
-
-@[simp]
-theorem baseChange_tmul (Q : QuadraticForm R M₂) (a : A) (m₂ : M₂) :
-    Q.baseChange A (a ⊗ₜ m₂) = Q m₂ • (a * a) :=
-  tensorDistrib_tmul _ _ _ _
-
-theorem associated_baseChange [Invertible (2 : A)] (Q : QuadraticForm R M₂) :
-    associated (R := A) (Q.baseChange A) = BilinForm.baseChange A (associated (R := R) Q) := by
-  dsimp only [QuadraticForm.baseChange, LinearMap.baseChange]
-  rw [associated_tmul (QuadraticMap.sq (R := A)) Q, associated_sq]
-  exact rfl
-
-theorem polarBilin_baseChange [Invertible (2 : A)] (Q : QuadraticForm R M₂) :
-    polarBilin (Q.baseChange A) = BilinForm.baseChange A (polarBilin Q) := by
-  rw [QuadraticForm.baseChange, BilinForm.baseChange, polarBilin_tmul, BilinForm.tmul,
-    ← map_smul, smul_tmul', ← two_nsmul_associated R, coe_associatedHom, associated_sq,
-    smul_comm, ← smul_assoc, two_smul, invOf_two_add_invOf_two, one_smul]
-
 end QuadraticForm
 
 end InvertibleTwo
@@ -152,9 +130,8 @@ end InvertibleTwo
 set_option backward.defeqAttrib.useBackward true in
 /-- If two quadratic maps from `A ⊗[R] M₂` agree on elements of the form `1 ⊗ m`, they are equal.
 
-In other words, if a base change exists for a quadratic map, it is unique.
-
-Note that unlike `QuadraticForm.baseChange`, this does not need `Invertible (2 : R)`. -/
+In other words, if a base change exists for a quadratic map, it is unique. Existence is
+`QuadraticMap.baseChange`, in `Mathlib.LinearAlgebra.QuadraticForm.BaseChange`. -/
 @[ext]
 theorem baseChange_ext ⦃Q₁ Q₂ : QuadraticMap A (A ⊗[R] M₂) N₁⦄
     (h : ∀ m, Q₁ (1 ⊗ₜ m) = Q₂ (1 ⊗ₜ m)) :
