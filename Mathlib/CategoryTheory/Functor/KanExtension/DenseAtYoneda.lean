@@ -17,15 +17,15 @@ Any presheaf of types is a colimit of representable presheaves.
 This is stated in two ways for each of the variants of the
 Yoneda embedding (`yoneda`, `uliftYoneda` and `shrinkYoneda`):
 * as the fact that for any `P : Cᵒᵖ ⥤ Type _`, there is a colimit
-cocone involving representable presheaves that is indexed by
-the opposite category of the category of elements of `P`,
-see `Functor.Elements.isColimitShrinkYonedaCocone` for the case
-of `shrinkYoneda`.
+  cocone involving representable presheaves that is indexed by
+  the opposite category of the category of elements of `P`,
+  see `Functor.Elements.isColimitShrinkYonedaCocone` for the case
+  of `shrinkYoneda`.
 * when the opposite of the category of elements is replaced by
-categories of costructured arrows for the Yoneda embedding,
-we get definitions like `denseAtShrinkYoneda`, which expresses
-that the Yoneda embedding is a dense functor, a fact which is
-also stated using `Functor.IsDense` instances.
+  categories of costructured arrows for the Yoneda embedding,
+  we get definitions like `denseAtShrinkYoneda`, which expresses
+  that the Yoneda embedding is a dense functor, a fact which is
+  also stated using `Functor.IsDense` instances.
 
 ## References
 

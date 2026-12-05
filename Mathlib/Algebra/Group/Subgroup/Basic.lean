@@ -411,10 +411,6 @@ theorem mem_normalizer_iff_map_conj_eq {H : Subgroup G} {g : G} :
     g ∈ normalizer H ↔ H.map (MulAut.conj g) = H :=
   .trans mem_normalizer_iff_conj_image_eq (.symm SetLike.ext'_iff)
 
-@[deprecated (since := "2026-05-12")]
-alias _root_.AddSubgroup.mem_normalizer_iff_conj_image_eq :=
-  AddSubgroup.mem_normalizer_iff_addConj_image_eq
-
 @[to_additive]
 theorem normalizer_le_normalizer_closure (s : Set G) : normalizer s ≤ normalizer (closure s) := by
   intro g hg
@@ -926,10 +922,13 @@ See `MonoidHom.eq_liftOfRightInverse` for the uniqueness lemma.
 -/
 @[to_additive
       /-- `liftOfRightInverse f f_inv hf g hg` is the unique additive group homomorphism `φ`
+
       * such that `φ.comp f = g` (`AddMonoidHom.liftOfRightInverse_comp`),
       * where `f : G₁ →+ G₂` has a RightInverse `f_inv` (`hf`),
       * and `g : G₂ →+ G₃` satisfies `hg : f.ker ≤ g.ker`.
+
       See `AddMonoidHom.eq_liftOfRightInverse` for the uniqueness lemma.
+
       ```
          G₁.
          |  \

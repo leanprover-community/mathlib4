@@ -53,7 +53,7 @@ lemma NormedSpace.exp_continuousMap_eq (f : C(α, 𝕜)) :
   ext a
   simp_rw [NormedSpace.exp_eq_expSeries_sum (𝔸 := C(α, 𝕜)) 𝕜, FormalMultilinearSeries.sum]
   have h_sum := NormedSpace.expSeries_summable (𝕂 := 𝕜) f
-  simp_rw [← ContinuousMap.tsum_apply h_sum a, NormedSpace.expSeries_apply_eq]
+  simp_rw [tsum_apply h_sum a, NormedSpace.expSeries_apply_eq]
   simp [NormedSpace.exp_eq_tsum 𝕜]
 
 end general_exponential
@@ -106,7 +106,6 @@ lemma complex_exp_eq_normedSpace_exp {a : A} (ha : p a := by cfc_tac) :
   Complex.exp_eq_exp_ℂ ▸ exp_eq_normedSpace_exp ha
 
 end ComplexNormed
-
 
 section real_log
 
