@@ -1094,6 +1094,10 @@ theorem pow_add {b₁ b₂ : ℕ} {d : R} (_ : a ^ b₁ = c₁) (_ : a ^ b₂ = 
     (a : R) ^ @HAdd.hAdd ℕ ℕ ℕ instAdd b₁ b₂ = d := by
   subst hAdd; subst_vars; simp [_root_.pow_add]
 
+/-- Specialize at `Nat.instCommSemiring` to match the addition and zero in a normalized exponent. -/
+theorem apply_add_zero {S T : Type*} [CommSemiring S] {f : S → T} {n : S} {r : T}
+    (h : f n = r) : f (n + 0) = r := by rwa [add_zero]
+
 /-- Exponentiates two polynomials `va, vb`.
 
 * `a ^ 0 = 1`
@@ -1106,6 +1110,10 @@ def evalPow {a : Q($α)} {b : Q(ℕ)} (va : ExSum bt sα a) (vb : ExSumNat b) :
     let ⟨_, one, pf⟩ := rc.one
     assumeInstancesCommute
     return ⟨_, (ExProd.const (one)).toSum, q(pow_zero $a $pf rfl)⟩
+  | .add (a := b₁) vb₁ .zero => do
+    -- The last monomial already gives the result. Computing a zero power would multiply it by one.
+    let ⟨_, vc, pc⟩ ← evalPow₁ rc rcℕ va vb₁
+    return ⟨_, vc, q(@apply_add_zero ℕ $α Nat.instCommSemiring (fun n : ℕ => $a ^ n) $b₁ _ $pc)⟩
   | .add vb₁ vb₂ => do
     let ⟨_, vc₁, pc₁⟩ ← evalPow₁ rc rcℕ va vb₁
     let ⟨_, vc₂, pc₂⟩ ← evalPow va vb₂
