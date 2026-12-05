@@ -178,6 +178,12 @@ lean_exe mathlib_test_executable where
 ## Other configuration
 -/
 
+/-- The artifacts of Lake's cache that mathlib CI publishes. `lake exe cache get --lake-cache`
+(`Cache/Lake.lean`) names this service in the mappings that it writes, so `lake build` downloads
+the artifacts that it needs. -/
+cache_service «mathlib-lakecache» :=
+  CacheService.downloadArtsService "https://lakecache.mathlib.org/artifacts"
+
 /--
 When a package depending on Mathlib updates its dependencies,
 update its toolchain to match Mathlib's and fetch the new cache.
