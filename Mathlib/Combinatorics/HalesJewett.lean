@@ -40,7 +40,10 @@ to `∑ i : ι, v i`, which sends a combinatorial line to a homothetic copy of `
 
 - `Combinatorics.Line.exists_mono_in_high_dimension`: The Hales-Jewett theorem.
 - `Combinatorics.Subspace.exists_mono_in_high_dimension`: The multidimensional Hales-Jewett theorem.
+- `Combinatorics.exists_finset_mono_homothetic_copy`: The finitary homothetic Van der Waerden
+  theorem.
 - `Combinatorics.exists_mono_homothetic_copy`: A generalization of Van der Waerden's theorem.
+- `Combinatorics.exists_mono_homothetic_copy_fin`: The finitary Van der Waerden theorem on `Fin N`.
 
 ## Implementation notes
 
@@ -50,9 +53,6 @@ allows us to work directly with `α`, `Option α`, `(ι → α) → κ`, and `ι
 `Fin (n+1)`, `Fin (c^(n^H))`, and `Fin (H + H')`.
 
 ## TODO
-
-- Prove a finitary version of Van der Waerden's theorem (either by compactness or by modifying the
-  current proof).
 
 - One could reformulate the proof of Hales-Jewett to give explicit upper bounds on the number of
   coordinates needed.
@@ -454,13 +454,18 @@ theorem exists_mono_in_high_dimension (α : Type u) [Finite α] (κ : Type v) [F
 
 end Line
 
-/-- A generalization of Van der Waerden's theorem: if `M` is a finitely colored commutative
-monoid, and `S` is a finite subset, then there exists a monochromatic homothetic copy of `S`. -/
-theorem exists_mono_homothetic_copy {M κ : Type*} [AddCommMonoid M] (S : Finset M) [Finite κ]
-    (C : M → κ) : ∃ a > 0, ∃ (b : M) (c : κ), ∀ s ∈ S, C (a • s + b) = c := by
+/-- A finitary version of Van der Waerden's theorem: if `M` is a commutative monoid, `S` is a
+finite subset, and `κ` is a finite color type, there exists a finite subset `T : Finset M` such that
+every `κ`-coloring of `M` admits a monochromatic nontrivial homothetic copy of `S` contained in `T`.
+-/
+theorem exists_finset_mono_homothetic_copy {M : Type*} (κ : Type*) [AddCommMonoid M]
+    (S : Finset M) [Finite κ] :
+    ∃ T : Finset M, ∀ C : M → κ, ∃ a > 0, ∃ (b : M) (c : κ),
+      (∀ s ∈ S, a • s + b ∈ T) ∧ ∀ s ∈ S, C (a • s + b) = c := by
   classical
   obtain ⟨ι, _inst, hι⟩ := Line.exists_mono_in_high_dimension S κ
-  specialize hι fun v => C <| ∑ i, v i
+  refine ⟨Finset.univ.image fun v : ι → S => ∑ i, (v i : M), fun C => ?_⟩
+  specialize hι fun v => C <| ∑ i, (v i : M)
   obtain ⟨l, c, hl⟩ := hι
   set s : Finset ι := {i | l.idxFun i = none} with hs
   refine ⟨#s, Finset.card_pos.mpr ⟨l.proper.choose, ?_⟩, ∑ i ∈ sᶜ, ((l.idxFun i).map ?_).getD 0,
@@ -468,21 +473,52 @@ theorem exists_mono_homothetic_copy {M κ : Type*} [AddCommMonoid M] (S : Finset
   · rw [hs, Finset.mem_filter]
     exact ⟨Finset.mem_univ _, l.proper.choose_spec⟩
   · exact fun m => m
-  intro x xs
-  rw [← hl ⟨x, xs⟩]
-  clear hl; congr
-  rw [← Finset.sum_add_sum_compl s]
-  congr 1
-  · rw [← Finset.sum_const]
-    apply Finset.sum_congr rfl
-    intro i hi
-    rw [hs, Finset.mem_filter] at hi
-    rw [l.apply_none _ _ hi.right, Subtype.coe_mk]
-  · apply Finset.sum_congr rfl
-    intro i hi
-    rw [hs, Finset.compl_filter, Finset.mem_filter] at hi
-    obtain ⟨y, hy⟩ := Option.ne_none_iff_exists.mp hi.right
-    simp [← hy, Option.map_some, Option.getD]
+  have heq : ∀ x (hx : x ∈ S),
+      #s • x + ∑ i ∈ sᶜ, ((l.idxFun i).map (fun m : S => (m : M))).getD 0 =
+        ∑ i, (l ⟨x, hx⟩ i : M) := by
+    intro x xs
+    rw [← Finset.sum_add_sum_compl s]
+    congr 1
+    · rw [← Finset.sum_const]
+      apply Finset.sum_congr rfl
+      intro i hi
+      rw [hs, Finset.mem_filter] at hi
+      rw [l.apply_none _ _ hi.right, Subtype.coe_mk]
+    · apply Finset.sum_congr rfl
+      intro i hi
+      rw [hs, Finset.compl_filter, Finset.mem_filter] at hi
+      obtain ⟨y, hy⟩ := Option.ne_none_iff_exists.mp hi.right
+      simp [← hy, Option.map_some, Option.getD]
+  refine ⟨fun x hx => Finset.mem_image.mpr ⟨l ⟨x, hx⟩, Finset.mem_univ _, (heq x hx).symm⟩,
+    fun x hx => ?_⟩
+  rw [heq x hx]
+  exact hl ⟨x, hx⟩
+
+/-- A generalization of Van der Waerden's theorem: if `M` is a finitely colored commutative
+monoid, and `S` is a finite subset, then there exists a monochromatic homothetic copy of `S`. -/
+theorem exists_mono_homothetic_copy {M κ : Type*} [AddCommMonoid M] (S : Finset M) [Finite κ]
+    (C : M → κ) : ∃ a > 0, ∃ (b : M) (c : κ), ∀ s ∈ S, C (a • s + b) = c :=
+  let ⟨_, hT⟩ := exists_finset_mono_homothetic_copy κ S
+  let ⟨a, ha, b, c, _, hc⟩ := hT C
+  ⟨a, ha, b, c, hc⟩
+
+/-- Finitary **Van der Waerden's theorem** on `ℕ`: for any finite `S : Finset ℕ` and finite color
+type `κ`, there exists `N > 0` such that every `κ`-coloring of `Fin N` admits a monochromatic
+nontrivial homothetic copy of `S`. -/
+theorem exists_mono_homothetic_copy_fin (S : Finset ℕ) (κ : Type*) [Finite κ] :
+    ∃ N > 0, ∀ C : Fin N → κ, ∃ a > 0, ∃ (b : ℕ) (c : κ),
+      ∀ s ∈ S, ∃ h : a * s + b < N, C ⟨a * s + b, h⟩ = c := by
+  obtain ⟨T, hT⟩ := exists_finset_mono_homothetic_copy κ S
+  refine ⟨(∑ x ∈ T, x) + 1, Nat.succ_pos _, fun C => ?_⟩
+  let C' : ℕ → κ := fun m => if hm : m < (∑ x ∈ T, x) + 1 then C ⟨m, hm⟩ else C ⟨0, Nat.succ_pos _⟩
+  obtain ⟨a, ha, b, c, hmem, hcol⟩ := hT C'
+  refine ⟨a, ha, b, c, fun s hs => ?_⟩
+  have hlt : a * s + b < (∑ x ∈ T, x) + 1 := Nat.lt_succ_of_le <| by
+    rw [← Finset.add_sum_erase T (fun x => x) (Nat.nsmul_eq_mul a s ▸ hmem s hs)]
+    exact Nat.le_add_right _ _
+  refine ⟨hlt, ?_⟩
+  have hcol' : C' (a * s + b) = c := Nat.nsmul_eq_mul a s ▸ hcol s hs
+  simpa [C', hlt] using hcol'
 
 namespace Subspace
 
