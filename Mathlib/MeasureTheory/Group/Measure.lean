@@ -168,6 +168,19 @@ theorem isMulLeftInvariant_map {H : Type*} [MeasurableSpace H] [Mul H] [Measurab
   ext y
   simp only [comp_apply, map_mul]
 
+@[to_additive]
+theorem isMulRightInvariant_map {H : Type*} [MeasurableSpace H] [Mul H] [MeasurableMul H]
+    [IsMulRightInvariant μ] (f : G →ₙ* H) (hf : Measurable f) (h_surj : Surjective f) :
+    IsMulRightInvariant (Measure.map f μ) := by
+  refine ⟨fun h => ?_⟩
+  rw [map_map (measurable_mul_const _) hf]
+  obtain ⟨g, rfl⟩ := h_surj h
+  conv_rhs => rw [← map_mul_right_eq_self μ g]
+  rw [map_map hf (measurable_mul_const _)]
+  congr 2
+  ext y
+  simp only [comp_apply, map_mul]
+
 end MeasurableMul
 
 end Mul
