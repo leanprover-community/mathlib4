@@ -126,7 +126,7 @@ def ext {c c' : Bicone F} (φ : c.pt ≅ c'.pt)
 
 variable (F) in
 /-- A functor `G : C ⥤ D` sends bicones over `F` to bicones over `G.obj ∘ F` functorially. -/
-@[simps]
+@[simps, implicit_reducible]
 def functoriality (G : C ⥤ D) [Functor.PreservesZeroMorphisms G] :
     Bicone F ⥤ Bicone (G.obj ∘ F) where
   obj A :=
@@ -143,7 +143,6 @@ def functoriality (G : C ⥤ D) [Functor.PreservesZeroMorphisms G] :
 
 variable (G : C ⥤ D)
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance functoriality_full [G.PreservesZeroMorphisms] [G.Full] [G.Faithful] :
     (functoriality F G).Full where
   map_surjective t :=
@@ -203,6 +202,7 @@ theorem toCocone_ι_app (B : Bicone F) (j : Discrete J) : B.toCocone.ι.app j = 
 theorem toCocone_ι_app_mk (B : Bicone F) (j : J) : B.toCocone.ι.app ⟨j⟩ = B.ι j := rfl
 
 /-- The retract of a bicone `B` given by `B.ι j` and `B.π j`. -/
+@[simps]
 def retract (B : Bicone F) (j : J) : Retract (F j) B.pt where
   i := B.ι j
   r := B.π j
@@ -872,7 +872,7 @@ variable {K : Type} [Finite K] [HasFiniteBiproducts C] (f : K → C)
 
 /-- The limit cone exhibiting `⨁ Subtype.restrict pᶜ f` as the kernel of
 `biproduct.toSubtype f p` -/
-@[simps]
+@[simps, implicit_reducible]
 def kernelForkBiproductToSubtype (p : K → Prop) :
     LimitCone (parallelPair (biproduct.toSubtype f p) 0) where
   cone :=
@@ -909,7 +909,7 @@ def kernelBiproductToSubtypeIso (p : K → Prop) :
 
 /-- The colimit cocone exhibiting `⨁ Subtype.restrict pᶜ f` as the cokernel of
 `biproduct.fromSubtype f p` -/
-@[simps]
+@[simps, implicit_reducible]
 def cokernelCoforkBiproductFromSubtype (p : K → Prop) :
     ColimitCocone (parallelPair (biproduct.fromSubtype f p) 0) where
   cocone :=
@@ -1050,7 +1050,7 @@ variable {C}
 
 attribute [local simp] eq_iff_true_of_subsingleton in
 /-- The limit bicone for the biproduct over an index type with exactly one term. -/
-@[simps]
+@[simps, implicit_reducible]
 def limitBiconeOfUnique [Unique J] (f : J → C) : LimitBicone f where
   bicone :=
     { pt := f default
