@@ -146,6 +146,9 @@ alias ⟨_, _root_.IsUnit.mem_unitary_of_mul_star_self⟩ := IsUnit.mem_unitary_
 
 theorem isUnit_coe {U : unitary R} : IsUnit (U : R) := (Unitary.toUnits _).isUnit
 
+lemma _root_.isUnit_of_mem_unitary {U : R} (hU : U ∈ unitary R) : IsUnit U :=
+  isUnit_coe (U := ⟨U, hU⟩)
+
 /-- For unitary `U` in a star-monoid `R`, `x * U = y * U` if and only if `x = y`
 for all `x` and `y` in `R`. -/
 protected theorem mul_left_inj {x y : R} (U : unitary R) :
