@@ -316,13 +316,13 @@ theorem collapse_le_ker_iff {s : Set α} {f : α → β} :
     collapse s ≤ ker f ↔ Function.IsConstOn f s := by
   simp [Function.IsConstOn]
 
-theorem collapse_mono : Monotone (collapse (α := α)) := by
+theorem collapse_monotone : Monotone (collapse (α := α)) := by
   intro
   grind [collapse_le_iff, collapse_iff]
 
 theorem collapse_strictMonoOn : StrictMonoOn (collapse (α := α)) {s | s.Nonempty} := by
   rintro s ⟨a, ha⟩ t - st
-  refine (collapse_mono st.le).lt_of_not_ge fun h ↦ ?_
+  refine (collapse_monotone st.le).lt_of_not_ge fun h ↦ ?_
   obtain ⟨c, hct, hcs⟩ := Set.exists_of_ssubset st
   grind [collapse_le_iff.mp h a (st.le ha) c hct, collapse_iff]
 
@@ -337,12 +337,12 @@ theorem collapse_univ : collapse (@Set.univ α) = ⊤ := by
   simp [Setoid.ext_iff]
 
 @[simp]
-theorem collapse_eq_top_iff [h : Nontrivial α] (s : Set α) :
+theorem collapse_eq_top_iff [Nontrivial α] (s : Set α) :
     collapse s = ⊤ ↔ s = Set.univ := by
   simp only [Setoid.ext_iff, collapse_iff, top_def, Pi.top_apply, «Prop».top_eq_true, iff_true,
     Set.ext_iff, Set.mem_univ]
   refine ⟨fun h' x ↦ ?_, by grind⟩
-  obtain ⟨y, hy⟩ := (nontrivial_iff_exists_ne x).mp h
+  obtain ⟨y, hy⟩ := (nontrivial_iff_exists_ne x).mp inferInstance
   grind [h' x y]
 
 end Collapse
