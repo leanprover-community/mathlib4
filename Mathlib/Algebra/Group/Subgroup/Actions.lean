@@ -26,6 +26,14 @@ public section
 namespace Subgroup
 variable {G α β : Type*} [Group G]
 
+/-- This shortcut instance provides a speedup. It takes any `MulAction S α`, not only the one
+coming from `MulAction G α`, so that an action of `S` in the local context is still the one used. -/
+@[to_additive /-- This shortcut instance provides a speedup. It takes any `AddAction S α`, not only
+the one coming from `AddAction G α`, so that an action of `S` in the local context is still the one
+used. -/]
+instance smul (S : Subgroup G) [MulAction S α] : SMul S α :=
+  ‹MulAction S α›.toSMul
+
 section MulAction
 variable [MulAction G α] {S : Subgroup G}
 
