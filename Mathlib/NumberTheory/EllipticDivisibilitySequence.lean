@@ -17,7 +17,6 @@ import Mathlib.Algebra.MvPolynomial.Eval
 import Mathlib.Algebra.Polynomial.Coeff
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.Tactic.FinCases
 
 /-!
 # Elliptic divisibility sequences
@@ -122,46 +121,44 @@ def atom (a b : ℤ) : R :=
 
 @[simp]
 lemma atom_same (a : ℤ) : atom W a a = W a * W 0 := by
-  rw [atom, ← two_mul, Int.mul_tdiv_cancel_left _ two_ne_zero, sub_self, Int.zero_tdiv]
+  grind only [atom]
 
 variable {W} in
 @[simp]
 lemma neg_atom (neg : W.Odd) (a b : ℤ) : -atom W a b = atom W b a := by
-  rw [atom, atom, add_comm, ← neg_sub a, Int.neg_tdiv, neg, mul_neg]
+  grind only [atom, Function.Odd]
 
 variable {W} in
 lemma atom_mul_atom (neg : W.Odd) (a b c d : ℤ) :
     atom W a b * atom W c d = atom W b a * atom W d c := by
-  rw [← neg_atom neg a b, ← neg_atom neg c d, neg_mul_neg]
+  grind only [neg_atom]
 
 variable {W} in
 @[simp]
 lemma atom_neg_left (neg : W.Odd) (a b : ℤ) : atom W (-a) b = atom W a b := by
-  rw [atom, atom, neg_add_eq_sub, ← neg_sub a, ← neg_add', Int.neg_tdiv, neg, Int.neg_tdiv, neg,
-    neg_mul_neg, mul_comm]
+  grind only [atom, neg_atom]
 
 @[simp]
 lemma atom_neg_right (a b : ℤ) : atom W a (-b) = atom W a b := by
-  simp_rw [atom, ← sub_eq_add_neg, sub_neg_eq_add, mul_comm]
+  grind only [atom]
 
 variable {W} in
 @[simp]
 lemma atom_abs_left (neg : W.Odd) (a b : ℤ) : atom W |a| b = atom W a b := by
-  rcases abs_choice a with h | h <;> simp only [h, atom_neg_left neg]
+  grind [atom_neg_left]
 
 @[simp]
 lemma atom_abs_right (a b : ℤ) : atom W a |b| = atom W a b := by
-  rcases abs_choice b with h | h <;> simp only [h, atom_neg_right]
+  grind [atom_neg_right]
 
 lemma atom_even (a b : ℤ) : atom W (2 * a) (2 * b) = W (a + b) * W (a - b) := by
-  simp_rw [atom, ← mul_add, ← mul_sub, Int.mul_tdiv_cancel_left _ two_ne_zero]
+  grind only [atom]
 
 lemma atom_odd (a b : ℤ) : atom W (2 * a + 1) (2 * b + 1) = W (a + b + 1) * W (a - b) := by
-  simp_rw [atom, add_add_add_comm _ (1 : ℤ), ← two_mul, ← mul_add, add_sub_add_comm, sub_self,
-    add_zero, ← mul_sub, Int.mul_tdiv_cancel_left _ two_ne_zero]
+  grind only [atom]
 
 lemma map_atom (a b : ℤ) : f (atom W a b) = atom (f ∘ W) a b := by
-  simp_rw [atom, map_mul, Function.comp]
+  simp [atom]
 
 /-- The elliptic relator `ERₐ(a, b, c, d)` obtained by a change of variables in `ER(p, q, r, s)`
 (see `IsEllipticNet.rel_eq` and `IsEllipticNet.atomRel_eq`). Note that this is defined in terms of
@@ -185,7 +182,7 @@ lemma atomRel_same₁₄ (neg : W.Odd) (a b c : ℤ) : atomRel W a b c a = W a *
 
 @[simp]
 lemma atomRel_same₂₃ (a b c : ℤ) : atomRel W a b b c = W b * W 0 * atom W a c := by
-  grind only [atomRel, atom_same, neg_atom]
+  grind only [atomRel, atom_same]
 
 variable {W} in
 @[simp]
@@ -211,55 +208,55 @@ lemma neg_atomRel₃₄ (neg : W.Odd) (a b c d : ℤ) : -atomRel W a b c d = ato
 variable {W} in
 @[simp]
 lemma atomRel_neg₁ (neg : W.Odd) (a b c d : ℤ) : atomRel W (-a) b c d = atomRel W a b c d := by
-  simp_rw [atomRel, atom_neg_left neg]
+  simp [atomRel, neg]
 
 variable {W} in
 @[simp]
 lemma atomRel_neg₂ (neg : W.Odd) (a b c d : ℤ) : atomRel W a (-b) c d = atomRel W a b c d := by
-  simp_rw [atomRel, atom_neg_left neg, atom_neg_right]
+  simp [atomRel, neg]
 
 variable {W} in
 @[simp]
 lemma atomRel_neg₃ (neg : W.Odd) (a b c d : ℤ) : atomRel W a b (-c) d = atomRel W a b c d := by
-  simp_rw [atomRel, atom_neg_left neg, atom_neg_right]
+  simp [atomRel, neg]
 
 @[simp]
 lemma atomRel_neg₄ (a b c d : ℤ) : atomRel W a b c (-d) = atomRel W a b c d := by
-  simp_rw [atomRel, atom_neg_right]
+  simp [atomRel]
 
 variable {W} in
 lemma atomRel_neg (neg : W.Odd) (a b c d : ℤ) :
     atomRel W (-a) (-b) (-c) (-d) = atomRel W a b c d := by
-  rw [atomRel_neg₁ neg, atomRel_neg₂ neg, atomRel_neg₃ neg, atomRel_neg₄]
+  simp [neg]
 
 variable {W} in
 @[simp]
 lemma atomRel_abs₁ (neg : W.Odd) (a b c d : ℤ) : atomRel W |a| b c d = atomRel W a b c d := by
-  simp_rw [atomRel, atom_abs_left neg]
+  simp [atomRel, neg]
 
 variable {W} in
 @[simp]
 lemma atomRel_abs₂ (neg : W.Odd) (a b c d : ℤ) : atomRel W a |b| c d = atomRel W a b c d := by
-  simp_rw [atomRel, atom_abs_left neg, atom_abs_right]
+  simp [atomRel, neg]
 
 variable {W} in
 @[simp]
 lemma atomRel_abs₃ (neg : W.Odd) (a b c d : ℤ) : atomRel W a b |c| d = atomRel W a b c d := by
-  simp_rw [atomRel, atom_abs_left neg, atom_abs_right]
+  simp [atomRel, neg]
 
 @[simp]
 lemma atomRel_abs₄ (a b c d : ℤ) : atomRel W a b c |d| = atomRel W a b c d := by
-  simp_rw [atomRel, atom_abs_right]
+  simp [atomRel]
 
 variable {W} in
 lemma atomRel_abs (neg : W.Odd) (a b c d : ℤ) : atomRel W |a| |b| |c| |d| = atomRel W a b c d := by
-  rw [atomRel_abs₁ neg, atomRel_abs₂ neg, atomRel_abs₃ neg, atomRel_abs₄]
+  simp [neg]
 
 lemma atomRel_avg_sub {a b c d : ℤ} (parity : [a, b, c, d].Pairwise (· % 2 = · % 2)) :
     atomRel W ((a + b + c + d) / 2 - d) ((a + b + c + d) / 2 - c) ((a + b + c + d) / 2 - b)
       ((a + b + c + d) / 2 - a) = atomRel W a b c d := by
-  simp_rw [add_assoc <| a + b, atomRel, atom, sub_add_sub_comm, ← two_mul]
-  repeat rw [Int.mul_ediv_cancel'] <;> grind
+  simp_rw [atomRel, atom, sub_add_sub_comm, ← two_mul]
+  rw [Int.mul_ediv_cancel'] <;> grind
 
 /-- The even elliptic relator `ERₐ(2 * m + 2, 2 * m - 2, 2, 0)` for all `m ∈ ℤ`. -/
 lemma atomRel_even (m : ℤ) : atomRel W (2 * m + 2) (2 * m - 2) 2 0 = W (2 * m) * W 2 * W 1 ^ 2 -
@@ -280,7 +277,7 @@ lemma atom_mul_atomRel (a b c d e f : ℤ) {u v w x y z : R} (h : u + v + w + x 
     (w + y) * atom W c e * atomRel W a b d f + (w + z) * atom W c f * atomRel W a b d e +
     (x + y) * atom W d e * atomRel W a b c f - (x + z) * atom W d f * atomRel W a b c e +
     (y + z) * atom W e f * atomRel W a b c d = 0 := by
-  simp only [atomRel]
+  simp_rw [atomRel]
   grind only
 
 variable {W} in
@@ -322,7 +319,7 @@ lemma atomRel_of_even_odd (neg : W.Odd) (one : W 1 ∈ R⁰) (two : W 2 ∈ R⁰
     grind [odd (b / 2), atomRel_neg₄ W a b c d, atomRel_avg_sub W (by simp) |>.trans (even (a / 2))]
 
 lemma map_atomRel (a b c d : ℤ) : f (atomRel W a b c d) = atomRel (f ∘ W) a b c d := by
-  simp_rw [atomRel, map_add, map_sub, map_mul, map_atom]
+  simp [atomRel, map_atom]
 
 /-- The elliptic relator `ER(p, q, r, s)` that defines an elliptic net. -/
 def rel (p q r s : ℤ) : R :=
@@ -336,7 +333,7 @@ lemma rel_eq (p q r s : ℤ) : rel W p q r s = atomRel W (2 * p + s) (2 * q + s)
 
 lemma atomRel_two_mul (a b c d : ℤ) :
     atomRel W (2 * a) (2 * b) (2 * c) (2 * d) = rel W (a - d) (b - d) (c - d) (2 * d) := by
-  simp_rw [rel_eq, mul_sub, sub_add_cancel]
+  grind only [rel_eq]
 
 lemma atomRel_eq {a b c d : ℤ} (parity : [a, b, c, d].Pairwise (· % 2 = · % 2)) :
     atomRel W a b c d = rel W ((a - d) / 2) ((b - d) / 2) ((c - d) / 2) d := by
@@ -345,7 +342,7 @@ lemma atomRel_eq {a b c d : ℤ} (parity : [a, b, c, d].Pairwise (· % 2 = · % 
 variable {W} in
 @[simp]
 lemma rel_neg (neg : W.Odd) (p q r s : ℤ) : rel W (-p) (-q) (-r) (-s) = rel W p q r s := by
-  simp_rw [rel_eq, mul_neg, ← neg_add, atomRel_neg neg]
+  grind only [rel, Function.Odd]
 
 /-- The even elliptic relator `ER(m + 1, m - 1, 1, 0)` for all `m ∈ ℤ`. -/
 lemma rel_even (m : ℤ) : rel W (m + 1) (m - 1) 1 0 = W (2 * m) * W 2 * W 1 ^ 2 -
@@ -358,7 +355,7 @@ lemma rel_odd (m : ℤ) : rel W (m + 1) m 1 0 =
   grind only [rel]
 
 lemma map_rel (p q r s : ℤ) : f (rel W p q r s) = rel (f ∘ W) p q r s := by
-  simp_rw [rel, map_add, map_sub, map_mul, Function.comp]
+  simp [rel]
 
 end IsEllipticNet
 
@@ -386,10 +383,10 @@ lemma isEllipticSequence (h : IsEllipticNet W) : IsEllipticSequence W :=
   (h · · · 0)
 
 protected lemma id : IsEllipticNet (id : ℤ → ℤ) :=
-  fun _ _ _ _ ↦ by simp_rw [rel, id_eq]; ring1
+  fun _ _ _ _ ↦ by grind [rel]
 
 protected lemma smul (h : IsEllipticNet W) (x : R) : IsEllipticNet <| x • W :=
-  fun p q r s ↦ by grind [rel, h p q r s, Pi.smul_apply, smul_eq_mul]
+  fun p q r s ↦ by grind only [rel, h p q r s, Pi.smul_apply, smul_eq_mul]
 
 protected lemma comp (h : IsEllipticNet W) (f : F) : IsEllipticNet <| f ∘ W :=
   fun _ _ _ _ ↦ by rw [← map_rel, h, map_zero]
@@ -413,7 +410,7 @@ protected lemma id : IsEllipticSequence (id : ℤ → ℤ) :=
   IsEllipticNet.id.isEllipticSequence
 
 protected lemma smul (h : IsEllipticSequence W) (x : R) : IsEllipticSequence <| x • W :=
-  fun p q r ↦ by grind [rel, h p q r, Pi.smul_apply, smul_eq_mul]
+  fun p q r ↦ by grind only [rel, h p q r, Pi.smul_apply, smul_eq_mul]
 
 protected lemma comp (h : IsEllipticSequence W) (f : F) : IsEllipticSequence <| f ∘ W :=
   fun _ _ _ ↦ by rw [← IsEllipticNet.map_rel, h, map_zero]
@@ -505,15 +502,12 @@ lemma preNormEDS'_four : preNormEDS' b c d 4 = d := by
 lemma preNormEDS'_even (m : ℕ) : preNormEDS' b c d (2 * (m + 3)) =
     preNormEDS' b c d (m + 2) ^ 2 * preNormEDS' b c d (m + 3) * preNormEDS' b c d (m + 5) -
       preNormEDS' b c d (m + 1) * preNormEDS' b c d (m + 3) * preNormEDS' b c d (m + 4) ^ 2 := by
-  rw [show 2 * (m + 3) = 2 * m + 1 + 5 by rfl, preNormEDS',
-    dite_eq_right m.not_even_two_mul_add_one]
-  simp [Nat.mul_add_div two_pos]
+  grind (gen := 3) [preNormEDS']
 
 lemma preNormEDS'_odd (m : ℕ) : preNormEDS' b c d (2 * (m + 2) + 1) =
     preNormEDS' b c d (m + 4) * preNormEDS' b c d (m + 2) ^ 3 * (if Even m then b else 1) -
       preNormEDS' b c d (m + 1) * preNormEDS' b c d (m + 3) ^ 3 * (if Even m then 1 else b) := by
-  rw [show 2 * (m + 2) + 1 = 2 * m + 5 by rfl, preNormEDS', dite_eq_left <| even_two_mul m,
-    m.mul_div_cancel_left two_pos]
+  grind [preNormEDS']
 
 /-- The auxiliary sequence for a normalised EDS `W : ℤ → R`, with initial values
 `W(0) = 0`, `W(1) = 1`, `W(2) = 1`, `W(3) = c`, and `W(4) = d` and extra parameter `b`.
@@ -524,9 +518,7 @@ def preNormEDS (n : ℤ) : R :=
 
 @[simp]
 lemma preNormEDS_ofNat (n : ℕ) : preNormEDS b c d n = preNormEDS' b c d n := by
-  by_cases hn : n = 0
-  · simp [hn, preNormEDS]
-  · simp [preNormEDS, Int.sign_natCast_of_ne_zero hn]
+  by_cases hn : n = 0 <;> simp [hn, preNormEDS, Int.sign_natCast_of_ne_zero]
 
 @[simp]
 lemma preNormEDS_zero : preNormEDS b c d 0 = 0 := by
@@ -559,43 +551,29 @@ lemma preNormEDS_even (m : ℤ) : preNormEDS b c d (2 * m) =
   | nat m =>
     rcases m with _ | _ | _ | m
     on_goal 1 2 3 => simp
-    simp_rw [Nat.cast_succ, Int.add_sub_cancel, show (m : ℤ) + 1 + 1 + 1 = m + 1 + 2 by rfl,
-      Int.add_sub_cancel]
-    norm_cast
-    simpa only [preNormEDS_ofNat] using preNormEDS'_even ..
-  | neg ih m =>
-    simp_rw [mul_neg, ← sub_neg_eq_add, ← neg_sub', ← neg_add', preNormEDS_neg, ih]
-    ring1
+    simpa [← preNormEDS_ofNat, add_assoc, add_sub_assoc] using preNormEDS'_even b c d m
+  | neg ih m => grind only [preNormEDS_neg b c d <| -_]
 
 lemma preNormEDS_odd (m : ℤ) : preNormEDS b c d (2 * m + 1) =
     preNormEDS b c d (m + 2) * preNormEDS b c d m ^ 3 * (if Even m then b else 1) -
       preNormEDS b c d (m - 1) * preNormEDS b c d (m + 1) ^ 3 * (if Even m then 1 else b) := by
   induction m using Int.negInduction with
   | nat m =>
-    rcases m with _ | _ | _
+    rcases m with _ | _ | m
     on_goal 1 2 => simp
-    simp_rw [Nat.cast_succ, Int.add_sub_cancel, Int.even_add_one, not_not, Int.even_natCast]
-    norm_cast
-    simpa only [preNormEDS_ofNat] using preNormEDS'_odd ..
-  | neg ih m =>
-    rcases m with _ | m
-    · simp
-    simp_rw [Nat.cast_succ, show 2 * -(m + 1 : ℤ) + 1 = -(2 * m + 1) by rfl,
-      show -(m + 1 : ℤ) + 2 = -(m - 1) by ring1, show -(m + 1 : ℤ) - 1 = -(m + 2) by rfl,
-      show -(m + 1 : ℤ) + 1 = -m by ring1, preNormEDS_neg, even_neg, Int.even_add_one, ite_not, ih]
-    ring1
+    simpa [← preNormEDS_ofNat, add_assoc, add_sub_assoc] using preNormEDS'_odd b c d m
+  | neg ih m => grind only [ih <| m - 1, preNormEDS_neg b c d <| -_, Int.even_iff]
 
 /-- The 2-complement sequence `Wᶜ₂ : ℤ → R` for a normalised EDS `W : ℤ → R` that witnesses
-`W(k) ∣ W(2 * k)`. In other words, `W(k) * Wᶜ₂(k) = W(2 * k)` for all `k ∈ ℤ`.
-
-This is defined in terms of `preNormEDS`. -/
+`W(k) ∣ W(2 * k)`. In other words, `W(k) * Wᶜ₂(k) = W(2 * k)` for all `k ∈ ℤ`. Note that this is
+defined in terms of `preNormEDS`. -/
 def complEDS₂ (k : ℤ) : R :=
   (preNormEDS (b ^ 4) c d (k - 1) ^ 2 * preNormEDS (b ^ 4) c d (k + 2) -
     preNormEDS (b ^ 4) c d (k - 2) * preNormEDS (b ^ 4) c d (k + 1) ^ 2) * if Even k then 1 else b
 
 @[simp]
 lemma complEDS₂_zero : complEDS₂ b c d 0 = 2 := by
-  simp [complEDS₂, one_add_one_eq_two]
+  norm_num [complEDS₂]
 
 @[simp]
 lemma complEDS₂_one : complEDS₂ b c d 1 = b := by
@@ -628,10 +606,9 @@ end PreNormEDS
 
 section NormEDS
 
-/-- The canonical example of a normalised EDS `W : ℤ → R`, with initial values
-`W(0) = 0`, `W(1) = 1`, `W(2) = b`, `W(3) = c`, and `W(4) = d * b`.
-
-This is defined in terms of `preNormEDS` whose even terms differ by a factor of `b`. -/
+/-- The canonical example of a normalised EDS `W : ℤ → R`, with initial values `W(0) = 0`,
+`W(1) = 1`, `W(2) = b`, `W(3) = c`, and `W(4) = d * b`. Note that this is defined in terms of
+`preNormEDS` whose even terms differ by a factor of `b`. -/
 def normEDS (n : ℤ) : R :=
   preNormEDS (b ^ 4) c d n * if Even n then b else 1
 
@@ -662,12 +639,11 @@ lemma normEDS_four : normEDS b c d 4 = d * b := by
 
 @[simp]
 lemma normEDS_neg (n : ℤ) : normEDS b c d (-n) = -normEDS b c d n := by
-  simp_rw [normEDS, preNormEDS_neg, even_neg, neg_mul]
+  grind [normEDS, preNormEDS_neg]
 
 lemma normEDS_mul_complEDS₂ (k : ℤ) :
     normEDS b c d k * complEDS₂ b c d k = normEDS b c d (2 * k) := by
-  simp_rw [normEDS, mul_right_comm, preNormEDS_mul_complEDS₂, mul_assoc, apply_ite₂, one_mul,
-    mul_one, ite_self, ite_eq_left <| even_two_mul k]
+  grind [normEDS, preNormEDS_mul_complEDS₂]
 
 lemma normEDS_dvd_normEDS_two_mul (k : ℤ) : normEDS b c d k ∣ normEDS b c d (2 * k) :=
   ⟨complEDS₂ .., (normEDS_mul_complEDS₂ ..).symm⟩
@@ -746,9 +722,8 @@ section ComplEDS
 variable (k : ℤ)
 
 /-- The complement sequence `Wᶜ : ℤ × ℕ → R` for a normalised EDS `W : ℤ → R` that witnesses
-`W(k) ∣ W(n * k)`. In other words, `W(k) * Wᶜ(k, n) = W(n * k)` for all `k, n ∈ ℤ`.
-
-This is defined in terms of `normEDS` and agrees with `complEDS₂` when `n = 2`. -/
+`W(k) ∣ W(n * k)`. In other words, `W(k) * Wᶜ(k, n) = W(n * k)` for all `k, n ∈ ℤ`. Note that this
+is defined in terms of `normEDS` and agrees with `complEDS₂` when `n = 2`. -/
 def complEDS' : ℕ → R
   | 0 => 0
   | 1 => 1
@@ -768,16 +743,14 @@ lemma complEDS'_one : complEDS' b c d k 1 = 1 := by
 
 lemma complEDS'_even (m : ℕ) : complEDS' b c d k (2 * (m + 1)) =
     complEDS' b c d k (m + 1) * complEDS₂ b c d ((m + 1) * k) := by
-  rw [show 2 * (m + 1) = 2 * m + 2 by rfl, complEDS', dite_eq_left <| even_two_mul m,
-    m.mul_div_cancel_left two_pos, Nat.cast_succ]
+  grind [complEDS']
 
 lemma complEDS'_odd (m : ℕ) : complEDS' b c d k (2 * (m + 1) + 1) =
     complEDS' b c d k (m + 1) ^ 2
         * normEDS b c d ((m + 2) * k + 1) * normEDS b c d ((m + 2) * k - 1) -
       complEDS' b c d k (m + 2) ^ 2
           * normEDS b c d ((m + 1) * k + 1) * normEDS b c d ((m + 1) * k - 1) := by
-  rw [show 2 * (m + 1) + 1 = 2 * m + 3 by rfl, complEDS', dite_eq_right m.not_even_two_mul_add_one]
-  simp [Nat.mul_add_div two_pos, add_assoc]
+  grind (gen := 2) [complEDS']
 
 /-- The complement sequence `Wᶜ : ℤ × ℤ → R` for a normalised EDS `W : ℤ → R` that witnesses
 `W(k) ∣ W(n * k)`. In other words, `W(k) * Wᶜ(k, n) = W(n * k)` for all `k, n ∈ ℤ`.
@@ -788,9 +761,7 @@ def complEDS (n : ℤ) : R :=
 
 @[simp]
 lemma complEDS_ofNat (n : ℕ) : complEDS b c d k n = complEDS' b c d k n := by
-  by_cases hn : n = 0
-  · simp [hn, complEDS]
-  · simp [complEDS, Int.sign_natCast_of_ne_zero hn]
+  by_cases hn : n = 0 <;> simp [hn, complEDS, Int.sign_natCast_of_ne_zero]
 
 @[simp]
 lemma complEDS_zero : complEDS b c d k 0 = 0 := by
@@ -809,10 +780,9 @@ lemma complEDS_even (m : ℤ) :
   induction m using Int.negInduction with
   | nat m =>
     rcases m with _ | _
-    · simp
-    norm_cast
-    simpa only [complEDS_ofNat] using! complEDS'_even ..
-  | neg ih => simp_rw [mul_neg, complEDS_neg, ih, neg_mul, complEDS₂_neg]
+    on_goal 1 => simp
+    simpa [← complEDS_ofNat] using complEDS'_even ..
+  | neg ih => simp [ih]
 
 lemma complEDS_odd (m : ℤ) : complEDS b c d k (2 * m + 1) =
     complEDS b c d k m ^ 2 * normEDS b c d ((m + 1) * k + 1) * normEDS b c d ((m + 1) * k - 1) -
@@ -820,16 +790,9 @@ lemma complEDS_odd (m : ℤ) : complEDS b c d k (2 * m + 1) =
   induction m using Int.negInduction with
   | nat m =>
     rcases m with _ | _
-    · simp
-    norm_cast
-    simpa only [complEDS_ofNat] using! complEDS'_odd ..
-  | neg ih m =>
-    rcases m with _ | m
-    · simp
-    simp_rw [Nat.cast_succ, show 2 * -(m + 1 : ℤ) + 1 = -(2 * m + 1) by rfl,
-      show (-(m + 1 : ℤ) + 1) = -m by ring1, neg_mul, ← sub_neg_eq_add, ← neg_sub', sub_neg_eq_add,
-      ← neg_add', complEDS_neg, normEDS_neg, ih]
-    ring1
+    on_goal 1 => simp
+    simpa [← complEDS_ofNat, add_assoc] using complEDS'_odd ..
+  | neg ih m => grind only [ih <| m - 1, complEDS_neg b c d k <| -_, normEDS_neg b c d <| -_]
 
 /-- Strong recursion principle for the complement sequence for a normalised EDS: if we have
 * `P 0`, `P 1`,
@@ -865,15 +828,7 @@ section Map
 
 @[simp]
 lemma map_preNormEDS' (n : ℕ) : f (preNormEDS' b c d n) = preNormEDS' (f b) (f c) (f d) n := by
-  induction n using normEDSRec' with
-  | zero => simp
-  | one => simp
-  | two => simp
-  | three => simp
-  | four => simp
-  | _ _ ih =>
-    simp only [preNormEDS'_even, preNormEDS'_odd, apply_ite f, map_pow, map_mul, map_sub, map_one]
-    repeat rw [ih _ <| by linarith only]
+  induction n using normEDSRec' <;> grind [preNormEDS']
 
 @[simp]
 lemma map_preNormEDS (n : ℤ) : f (preNormEDS b c d n) = preNormEDS (f b) (f c) (f d) n := by
@@ -890,12 +845,7 @@ lemma map_normEDS (n : ℤ) : f (normEDS b c d n) = normEDS (f b) (f c) (f d) n 
 @[simp]
 lemma map_complEDS' (k : ℤ) (n : ℕ) :
     f (complEDS' b c d k n) = complEDS' (f b) (f c) (f d) k n := by
-  induction n using complEDSRec' with
-  | zero => simp
-  | one => simp
-  | _ _ ih =>
-    simp only [complEDS'_even, complEDS'_odd, map_normEDS, map_complEDS₂, map_pow, map_mul, map_sub]
-    repeat rw [ih _ <| by linarith only]
+  induction n using complEDSRec' <;> grind [complEDS', map_normEDS, map_complEDS₂]
 
 @[simp]
 lemma map_complEDS (k n : ℤ) : f (complEDS b c d k n) = complEDS (f b) (f c) (f d) k n := by
@@ -909,7 +859,7 @@ protected lemma IsEllipticSequence.ext {V : ℤ → R} (hW : IsEllipticSequence 
     (h3 : W 3 = V 3) (h4 : W 4 = V 4) : W = V :=
   funext fun n ↦ by induction n using Int.negInduction with
   | nat n =>
-    refine normEDSRec (by grind [hW.zero, hV.zero]) h1 h2 h3 h4 (fun m ↦ ?_) (fun m ↦ ?_) n <;>
+    refine normEDSRec (by grind only [hW.zero, hV.zero]) h1 h2 h3 h4 (fun m ↦ ?_) (fun m ↦ ?_) n <;>
       intros <;> refine sub_eq_zero.mp <| pow_mem (mul_mem one two) 3 |>.right _ ?_ <;>
         grind only [IsEllipticNet.rel, hW (m + 4) (m + 2) 1, hV (m + 4) (m + 2) 1,
           hW (m + 3) (m + 2) 1, hV (m + 3) (m + 2) 1]
@@ -932,11 +882,11 @@ variable {W} in
 /-- An elliptic divisibility sequence is a scalar multiple of the canonical normalised EDS. -/
 theorem IsEllipticDvdSequence.eq_smul_normEDS (h : IsEllipticDvdSequence W) (two : W 2 ∈ R⁰) :
     ∃ b c d : R, W = (W 1 • normEDS b c d ·) := by
-  rcases h.right 1 2 ⟨2, by norm_num1⟩, h.right 1 3 ⟨3, by norm_num1⟩, h.right 2 4 ⟨2, by norm_num1⟩
+  rcases h.right 1 2 <| by simp, h.right 1 3 <| by simp, h.right 2 4 <| by simp
     with ⟨⟨b, hb⟩, ⟨c, hc⟩, ⟨d, hd⟩⟩
   exact ⟨b, c, d, h.left.ext (IsEllipticSequence.normEDS b c d |>.smul _)
     (mul_mem_nonZeroDivisors.mp <| hb ▸ two).left two (by simp) (by simp [hb]) (by simp [hc])
-    (by rw [hd, hb, normEDS_four]; ring1)⟩
+    (by simp [hb, hd]; ring1)⟩
 
 @[simp]
 lemma normEDS_two_three_two (n : ℤ) : normEDS 2 3 2 n = n :=
@@ -945,7 +895,7 @@ lemma normEDS_two_three_two (n : ℤ) : normEDS 2 3 2 n = n :=
 
 @[simp]
 lemma complEDS₂_two_three_two (n : ℤ) : complEDS₂ (2 : ℤ) 3 2 n = 2 := by
-  grind only [complEDS₂_mul_b (2 : ℤ) 3 2 n, normEDS_two_three_two]
+  grind only [complEDS₂_mul_b, normEDS_two_three_two]
 
 @[simp]
 lemma complEDS'_two_three_two (k : ℤ) (n : ℕ) : complEDS' (2 : ℤ) 3 2 k n = n := by
@@ -967,10 +917,10 @@ lemma normEDS_mul_complEDS (m n : ℤ) :
   induction n using Int.negInduction with
   | nat n => induction n using complEDSRec with
     | zero | one => simp [N]
-    | even => rw [Nat.cast_mul, Nat.cast_ofNat, complEDS_even]; grind only [normEDS_mul_complEDS₂]
+    | even k => grind only [complEDS_even _ _ _ m <| k + 1, normEDS_mul_complEDS₂]
     | odd k ih₁ ih₂ =>
       apply mul_left_cancel₀ (a := N m) fun h ↦ hm <| by simpa [N] using congr(eval ![2, 3, 2] $h)
-      grind [complEDS_odd _ _ _ m <| k + 1, normEDS_one, IsEllipticNet.rel,
+      grind only [complEDS_odd _ _ _ m <| k + 1, normEDS_one, IsEllipticNet.rel,
         IsEllipticSequence.normEDS (@X ℤ _ _ (0 : Fin 3)) (X 1) (X 2) ((k + 2) * m) ((k + 1) * m) 1]
   | neg h n => simpa [N] using h n
 
