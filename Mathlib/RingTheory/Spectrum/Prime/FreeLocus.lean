@@ -359,8 +359,8 @@ lemma rankAtStalk_tensorProduct (N : Type*) [AddCommGroup N] [Module R N] [Modul
   let e : Localization.AtPrime p.asIdeal ⊗[R] (M ⊗[R] N) ≃ₗ[Localization.AtPrime p.asIdeal]
       (Localization.AtPrime p.asIdeal ⊗[R] M) ⊗[Localization.AtPrime p.asIdeal]
         (Localization.AtPrime p.asIdeal ⊗[R] N) :=
-    (AlgebraTensorModule.assoc _ _ _ _ _ _).symm ≪≫ₗ
-      (AlgebraTensorModule.cancelBaseChange _ _ _ _ _).symm
+    (AlgebraTensorModule.assoc ..).symm ≪≫ₗ
+      (AlgebraTensorModule.cancelBaseChange ..).symm
   rw [rankAtStalk_eq_finrank_tensorProduct, e.finrank_eq, finrank_tensorProduct,
     ← rankAtStalk_eq_finrank_tensorProduct, ← rankAtStalk_eq_finrank_tensorProduct, Pi.mul_apply]
 
@@ -378,7 +378,7 @@ lemma rankAtStalk_eq (p : PrimeSpectrum R) :
   let k := p.asIdeal.ResidueField
   let e : k ⊗[Localization.AtPrime p.asIdeal] (Localization.AtPrime p.asIdeal ⊗[R] M) ≃ₗ[k]
       k ⊗[R] M :=
-    AlgebraTensorModule.cancelBaseChange _ _ _ _ _
+    AlgebraTensorModule.cancelBaseChange ..
   rw [← e.finrank_eq, finrank_baseChange, rankAtStalk_eq_finrank_tensorProduct]
 
 /-- Variant of `Module.rankAtStalk_eq` for better rewriting. -/

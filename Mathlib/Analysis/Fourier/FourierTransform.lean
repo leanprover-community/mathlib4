@@ -342,19 +342,19 @@ theorem fourierIntegral_def (e : AddChar 𝕜 𝕊) (μ : Measure 𝕜) (f : �
 
 theorem fourierIntegral_const_smul (e : AddChar 𝕜 𝕊) (μ : Measure 𝕜) (f : 𝕜 → E) (r : ℂ) :
     fourierIntegral e μ (r • f) = r • fourierIntegral e μ f :=
-  VectorFourier.fourierIntegral_const_smul _ _ _ _ _
+  VectorFourier.fourierIntegral_const_smul ..
 
 /-- The uniform norm of the Fourier transform of `f` is bounded by the `L¹` norm of `f`. -/
 theorem norm_fourierIntegral_le_integral_norm (e : AddChar 𝕜 𝕊) (μ : Measure 𝕜)
     (f : 𝕜 → E) (w : 𝕜) : ‖fourierIntegral e μ f w‖ ≤ ∫ x : 𝕜, ‖f x‖ ∂μ :=
-  VectorFourier.norm_fourierIntegral_le_integral_norm _ _ _ _ _
+  VectorFourier.norm_fourierIntegral_le_integral_norm ..
 
 /-- The Fourier transform converts right-translation into scalar multiplication by a phase
 factor. -/
 theorem fourierIntegral_comp_add_right [MeasurableAdd 𝕜] (e : AddChar 𝕜 𝕊) (μ : Measure 𝕜)
     [μ.IsAddRightInvariant] (f : 𝕜 → E) (v₀ : 𝕜) :
     fourierIntegral e μ (f ∘ fun v ↦ v + v₀) = fun w ↦ e (v₀ * w) • fourierIntegral e μ f w :=
-  VectorFourier.fourierIntegral_comp_add_right _ _ _ _ _
+  VectorFourier.fourierIntegral_comp_add_right ..
 
 end Defs
 

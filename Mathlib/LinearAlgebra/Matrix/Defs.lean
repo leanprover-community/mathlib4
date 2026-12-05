@@ -296,7 +296,7 @@ protected theorem dite_apply (P : Prop) [Decidable P]
 protected theorem ite_apply (P : Prop) [Decidable P]
     (A : Matrix m n α) (B : Matrix m n α) (i : m) (j : n) :
     (if P then A else B) i j = if P then A i j else B i j :=
-  Matrix.dite_apply _ _ _ _ _
+  Matrix.dite_apply ..
 
 end
 

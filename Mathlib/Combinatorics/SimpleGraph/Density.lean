@@ -324,7 +324,7 @@ theorem interedges_biUnion_right (s : Finset α) (t : Finset ι) (f : ι → Fin
 theorem interedges_biUnion (s : Finset ι) (t : Finset κ) (f : ι → Finset α) (g : κ → Finset α) :
     G.interedges (s.biUnion f) (t.biUnion g) =
       (s ×ˢ t).biUnion fun ab ↦ G.interedges (f ab.1) (g ab.2) :=
-  Rel.interedges_biUnion _ _ _ _ _
+  Rel.interedges_biUnion ..
 
 theorem card_interedges_add_card_interedges_compl (h : Disjoint s t) :
     #(G.interedges s t) + #(Gᶜ.interedges s t) = #s * #t := by
