@@ -172,11 +172,11 @@ theorem Disjoint.supportFinset_mul (h : f.Disjoint g) :
 
 theorem supportFinset_prod_of_pairwise_disjoint (l : List (Perm α)) (h : l.Pairwise Perm.Disjoint) :
     l.prod.supportFinset = (l.map supportFinset).foldr (· ∪ ·) ⊥ := by
-  simpa [← coe_inj, coe_foldr_union_map] using support_prod_of_pairwise_disjoint l h
+  simpa [← coe_inj, Function.comp_def] using support_prod_of_pairwise_disjoint l h
 
 theorem supportFinset_prod_subset (l : List (Perm α)) :
     l.prod.supportFinset ⊆ (l.map supportFinset).foldr (· ∪ ·) ⊥ := by
-  simpa [← l.prod.supportFinset.coe_subset, coe_foldr_union_map] using support_prod_subset l
+  simpa [← l.prod.supportFinset.coe_subset, Function.comp_def] using support_prod_subset l
 
 @[deprecated (since := "2026-11-16")] alias support_prod_le := supportFinset_prod_subset
 
