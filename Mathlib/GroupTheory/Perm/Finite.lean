@@ -176,24 +176,24 @@ theorem Disjoint.isConj_mul [Finite α] {σ τ π ρ : Perm α} (hc1 : IsConj σ
     rw [Set.union_apply_left, Set.union_apply_left]
     · simp only [subtypeEquiv_apply, Perm.coe_mul, Sum.map_inl, comp_apply,
         Set.union_symm_apply_left, Subtype.coe_mk, apply_eq_iff_eq, coe_inv]
-      have h := (hd2.apply_eq_or_apply_eq (f x)).resolve_left ?_
+      have h := (hd2.fixed (f x)).resolve_left ?_
       · rw [mul_apply, mul_apply, coe_inv] at h
-        rw [h, symm_apply_apply, (hd1.apply_eq_or_apply_eq x).resolve_left hxσ]
+        rw [h, symm_apply_apply, (hd1.fixed x).resolve_left hxσ]
       · rwa [mul_apply, mul_apply, coe_inv, symm_apply_apply, apply_eq_iff_eq]
     · rwa [Subtype.coe_mk, mem_coe, mem_support]
-    · rwa [Subtype.coe_mk, Perm.mul_apply, (hd1.apply_eq_or_apply_eq x).resolve_left hxσ, mem_coe,
+    · rwa [Subtype.coe_mk, Perm.mul_apply, (hd1.fixed x).resolve_left hxσ, mem_coe,
         apply_mem_support, mem_support]
   · rw [mem_coe, ← apply_mem_support, mem_support] at hxτ
     rw [Set.union_apply_right, Set.union_apply_right]
     · simp only [subtypeEquiv_apply, Perm.coe_mul, Sum.map_inr, comp_apply,
         Set.union_symm_apply_right, Subtype.coe_mk]
-      have h := (hd2.apply_eq_or_apply_eq (g (τ x))).resolve_right ?_
+      have h := (hd2.fixed (g (τ x))).resolve_right ?_
       · rw [mul_apply, mul_apply, coe_inv] at h
         rw [coe_inv, coe_inv, symm_apply_apply, h,
-          (hd1.apply_eq_or_apply_eq (τ x)).resolve_right hxτ]
+          (hd1.fixed (τ x)).resolve_right hxτ]
       · rwa [mul_apply, mul_apply, coe_inv, symm_apply_apply, apply_eq_iff_eq]
     · rwa [Subtype.coe_mk, mem_coe, ← apply_mem_support, mem_support]
-    · rwa [Subtype.coe_mk, Perm.mul_apply, (hd1.apply_eq_or_apply_eq (τ x)).resolve_right hxτ,
+    · rwa [Subtype.coe_mk, Perm.mul_apply, (hd1.fixed (τ x)).resolve_right hxτ,
         mem_coe, mem_support]
 
 theorem apply_mem_fixedPoints_iff_mem_of_mem_centralizer {g p : Perm α}

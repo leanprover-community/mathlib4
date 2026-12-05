@@ -160,7 +160,7 @@ theorem Disjoint.disjoint_support (h : f.Disjoint g) : _root_.Disjoint f.support
 theorem Disjoint.support_mul (h : f.Disjoint g) : (f * g).support = f.support ∪ g.support := by
   refine le_antisymm (support_mul_le _ _) fun a => ?_
   rw [mem_union, mem_support, mem_support, mem_support, mul_apply, ← not_and_or, not_imp_not]
-  exact (h.apply_eq_or_apply_eq a).elim
+  exact (h.fixed a).elim
     (fun hf h => ⟨hf, f.apply_eq_iff_eq.mp (h.trans hf.symm)⟩)
     fun hg h => ⟨congr(f $hg).symm.trans h, hg⟩
 
