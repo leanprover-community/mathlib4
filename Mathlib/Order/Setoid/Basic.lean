@@ -10,6 +10,10 @@ public import Mathlib.Order.CompleteLattice.Basic
 
 import Mathlib.Order.GaloisConnection.Basic
 
+
+import Mathlib.Tactic.Widget.LibraryRewrite
+
+
 /-!
 # Equivalence relations
 
@@ -262,6 +266,81 @@ lemma coe_quotientBotEquiv : ⇑(quotientBotEquiv (α := α)) = Quotient.lift id
 
 @[simp]
 lemma coe_symm_quotientBotEquiv : ⇑(quotientBotEquiv (α := α)).symm = Quotient.mk ⊥ := rfl
+
+section Collapse
+
+/-- The equivalence relation identifying all points of `s` with each other. -/
+def collapse (s : Set α) : Setoid α where
+  r a b := a = b ∨ a ∈ s ∧ b ∈ s
+  iseqv := ⟨by simp, by grind, by grind⟩
+
+@[simp]
+theorem collapse_iff {s : Set α} {a b : α} : collapse s a b ↔ a = b ∨ a ∈ s ∧ b ∈ s :=
+  Iff.rfl
+
+theorem injOn_mk_collapse (s : Set α) : Set.InjOn (Quotient.mk (collapse s)) sᶜ := by
+  simp [Set.InjOn, Quotient.eq]
+  grind
+
+open scoped Classical in
+theorem preimage_image_mk_collapse (s t : Set α) :
+    Quotient.mk (collapse s) ⁻¹' (Quotient.mk (collapse s) '' t) =
+      if Disjoint s t then t else s ∪ t := by
+  grind [Quotient.eq, collapse_iff]
+
+theorem preimage_image_mk_collapse_of_disjoint {s t : Set α} (h : Disjoint s t) :
+    Quotient.mk (collapse s) ⁻¹' (Quotient.mk (collapse s) '' t) = t := by
+  simp [preimage_image_mk_collapse, h]
+
+theorem preimage_image_mk_collapse_of_subset {s t : Set α} (h : s ⊆ t) :
+    Quotient.mk (collapse s) ⁻¹' (Quotient.mk (collapse s) '' t) = t := by
+  simp [preimage_image_mk_collapse, h]
+
+theorem preimage_image_mk_collapse_eq_iff {s t : Set α} :
+    Quotient.mk (collapse s) ⁻¹' (Quotient.mk (collapse s) '' t) = t ↔ Disjoint s t ∨ s ⊆ t := by
+  refine ⟨fun h ↦ ?_, fun h ↦ h.elim (fun h ↦  preimage_image_mk_collapse_of_disjoint h)
+    (fun h ↦ preimage_image_mk_collapse_of_subset h)⟩
+  by_cases st : Disjoint s t
+  · exact Or.inl st
+  · simp_all [preimage_image_mk_collapse]
+
+@[simp]
+theorem collapse_le_iff {s : Set α} {r : Setoid α} : collapse s ≤ r ↔ ∀ a ∈ s, ∀ b ∈ s, r a b := by
+  simp_rw [le_def, collapse_iff]
+  refine ⟨by grind, fun h a b ↦ ?_⟩
+  rcases eq_or_ne a b with rfl | ab
+  · simp
+  · grind
+
+theorem collapse_le_ker_iff {s : Set α} {f : α → β} :
+    collapse s ≤ ker f ↔ Function.IsConstOn f s := by
+  simp [Function.IsConstOn]
+
+theorem collapse_mono : Monotone (collapse (α := α)) := by
+  intro
+  grind [collapse_le_iff, collapse_iff]
+
+@[simp]
+theorem collapse_eq_bot_iff (s : Set α) :
+    collapse s = ⊥ ↔ s.Subsingleton := by
+  simp only [Setoid.ext_iff, collapse_iff, ker_def, or_iff_left_iff_imp, and_imp, Set.Subsingleton]
+  grind
+
+@[simp]
+theorem collapse_univ : collapse (@Set.univ α) = ⊤ := by
+  simp [Setoid.ext_iff]
+
+@[simp]
+theorem collapse_eq_top_iff [h : Nontrivial α] (s : Set α) :
+    collapse s = ⊤ ↔ s = Set.univ := by
+  simp only [Setoid.ext_iff, collapse_iff, top_def, Pi.top_apply, «Prop».top_eq_true, iff_true,
+    Set.ext_iff, Set.mem_univ]
+  refine ⟨fun h' ↦ ?_, by grind⟩
+  intro x
+  obtain ⟨y, hy⟩ := (nontrivial_iff_exists_ne x).mp h
+  grind [h' x y]
+
+end Collapse
 
 section EqvGen
 
