@@ -36,15 +36,6 @@ open scoped Topology
 variable {𝕜 E : Type*} [Semiring 𝕜]
   [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] {s t : Set E} {x y : E}
 
-variable (𝕜) in
-/-- This predicate says that differential within `s` is unique at `x`
-and at all points `y ∈ s` near `x`.
-
-This assumption implies uniqueness of higher order derivatives within `s` at `x`. -/
-@[mk_iff uniqueDiffNear_iff_eventually_insert]
-structure UniqueDiffNear (s : Set E) (x : E) : Prop where of_eventually_insert ::
-  eventually_insert : ∀ᶠ y in 𝓝[insert x s] x, UniqueDiffWithinAt 𝕜 s y
-
 theorem uniqueDiffNear_iff_uniqueDiffWithinAt_and_eventually :
     UniqueDiffNear 𝕜 s x ↔
       UniqueDiffWithinAt 𝕜 s x ∧ ∀ᶠ y in 𝓝[s] x, UniqueDiffWithinAt 𝕜 s y := by
