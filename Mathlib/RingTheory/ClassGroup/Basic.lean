@@ -88,7 +88,8 @@ variable [IsDomain R]
 
 /-- The ideal class group of `R` is the group of invertible fractional ideals
 modulo the principal ideals. -/
-@[wikidata Q912083]
+-- This data wrapper has a private field, which `structureInType` cannot inspect.
+@[wikidata Q912083, nolint structureInType]
 structure ClassGroup where
   private ofQuotient ::
   private toQuotient :
