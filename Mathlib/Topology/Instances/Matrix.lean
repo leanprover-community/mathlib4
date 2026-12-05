@@ -10,6 +10,7 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 public import Mathlib.Topology.Algebra.Ring.Basic
 public import Mathlib.Topology.Algebra.Star
+public import Mathlib.Topology.List
 
 import Mathlib.LinearAlgebra.Matrix.Hermitian
 import Mathlib.Topology.Algebra.InfiniteSum.Constructions
@@ -31,6 +32,7 @@ This file is a place to collect topological results about matrices.
   * `IsCompact.matrix`: the set of matrices with entries in a compact set
     is itself a compact set.
 * Continuity:
+  * `Continuous.matrix_ofArray`: continuity of array-backed matrices, such as `!![...]` literals.
   * `Continuous.matrix_det`: the determinant is continuous over a topological ring.
   * `Continuous.matrix_adjugate`: the adjugate is continuous over a topological ring.
 * Infinite sums
@@ -110,6 +112,45 @@ lemma continuous_matrixOf [TopologicalSpace α] {f : α → m → n → R} :
 
 @[fun_prop]
 alias ⟨_, Continuous.matrixOf⟩ := continuous_matrixOf
+
+section OfArray
+
+/-! The topology on `Array R` is induced from that on `List R`. Together with the continuity of
+`List.cons` and `List.toArray`, these lemmas let `fun_prop` handle `!![...]` literals. -/
+
+variable {r c : ℕ} {A : X → Array R} {h : ∀ x, (A x).size = r * c} {s : Set X} {x : X}
+
+@[fun_prop]
+theorem ContinuousWithinAt.matrix_ofArray (hA : ContinuousWithinAt A s x) :
+    ContinuousWithinAt (fun x => ofArray (A x) (h x)) s x := by
+  refine continuousWithinAt_pi.mpr fun i => continuousWithinAt_pi.mpr fun j => ?_
+  have hk (y : X) : (i : ℕ).mkDivMod j < (A y).size := by
+    rw [h y]
+    exact Nat.mkDivMod_lt_mul_of_lt i.isLt j
+  -- Each entry is a `List.getD` of the underlying list, using the entry at `x` as the default.
+  have key (y : X) : ofArray (A y) (h y) i j =
+      (A y).toList.getD ((i : ℕ).mkDivMod j) ((A x)[(i : ℕ).mkDivMod j]'(hk x)) := by
+    simp [Array.getElem?_eq_getElem (hk y)]
+  simp only [key]
+  exact (List.continuous_getD _ _).continuousAt.comp_continuousWithinAt
+    (Array.continuous_toList.continuousAt.comp_continuousWithinAt hA)
+
+@[fun_prop]
+theorem ContinuousAt.matrix_ofArray (hA : ContinuousAt A x) :
+    ContinuousAt (fun x => ofArray (A x) (h x)) x := by
+  simpa only [continuousWithinAt_univ] using (hA.continuousWithinAt (s := .univ)).matrix_ofArray
+
+@[fun_prop]
+theorem ContinuousOn.matrix_ofArray (hA : ContinuousOn A s) :
+    ContinuousOn (fun x => ofArray (A x) (h x)) s :=
+  fun x hx => (hA x hx).matrix_ofArray
+
+@[continuity, fun_prop]
+theorem Continuous.matrix_ofArray (hA : Continuous A) :
+    Continuous fun x => ofArray (A x) (h x) :=
+  continuous_iff_continuousAt.mpr fun _ => hA.continuousAt.matrix_ofArray
+
+end OfArray
 
 @[continuity, fun_prop]
 theorem Continuous.matrix_map [TopologicalSpace S] {A : X → Matrix m n S} {f : S → R}

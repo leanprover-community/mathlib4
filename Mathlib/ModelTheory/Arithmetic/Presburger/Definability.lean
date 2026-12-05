@@ -10,7 +10,7 @@ public import Mathlib.ModelTheory.Arithmetic.Presburger.Semilinear.Basic
 public import Mathlib.ModelTheory.Definability
 
 import Mathlib.Algebra.Group.Submonoid.Finsupp
-import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.VecNotation
 
 /-!
 # Presburger definability and semilinear sets

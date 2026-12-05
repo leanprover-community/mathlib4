@@ -12,6 +12,8 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.Matrix.Transvection
 public import Mathlib.RingTheory.RootsOfUnity.Basic
 
+import Mathlib.LinearAlgebra.Matrix.Notation.Lemmas
+
 /-!
 # The Special Linear group $SL(n, R)$
 
@@ -962,7 +964,7 @@ theorem coe_T_zpow (n : ℤ) : (T ^ n : SL(2, ℤ)) = !![1, n; 0, 1] := by
 @[simp]
 theorem T_pow_mul_apply_one (n : ℤ) (g : SL(2, ℤ)) : (T ^ n * g) 1 = g 1 := by
   ext j
-  simp [coe_T_zpow, Matrix.vecMul, dotProduct, Fin.sum_univ_succ]
+  simp [coe_T_zpow]
 
 @[simp]
 theorem T_mul_apply_one (g : SL(2, ℤ)) : (T * g) 1 = g 1 :=

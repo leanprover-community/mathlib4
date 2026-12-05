@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.Topology.Algebra.Group.Matrix
 public import Mathlib.Topology.Algebra.ProperAction.CompactlyGenerated
 
+import Mathlib.LinearAlgebra.Matrix.Notation.Lemmas
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 

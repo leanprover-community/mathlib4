@@ -61,7 +61,7 @@ private def normalizeCharpoly {u : Level} (S : Q(Type u)) (r : CharpolyRing S) (
   toRingNF { expr := q(Polynomial.ofCoeffList $cs), proof? := pf }
 
 /-- Core of the `norm_charpoly` simproc -/
-private def normCharpolyCore : Simp.Simproc := fun e => do
+private def normCharpolyCore : Simp.Simproc := Mathlib.Tactic.Matrix.withVecConsLits fun e => do
   let_expr Matrix.charpoly R cR _ _ _ A := e | return .continue
   let A ← instantiateMVars A
   let some (n, _, _, entries) ← Matrix.matchMatrixLit? A

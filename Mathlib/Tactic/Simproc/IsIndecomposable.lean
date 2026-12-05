@@ -255,7 +255,7 @@ def certifyNotIsIndecomposable {u : Level} {α : Q(Type u)} (zα : Q(Zero $α))
     (isClosed_of_isClosedPacked $hc) $hij)
 
 /-- Core of the `Matrix.reduceIsIndecomposable` simproc. -/
-def reduceIsIndecomposableCore : Simp.Simproc := fun e ↦ do
+def reduceIsIndecomposableCore : Simp.Simproc := withVecConsLits fun e ↦ do
   let e ← instantiateMVars e
   let_expr Matrix.IsIndecomposable finN R zR M := e | return .continue
   let_expr Fin nE := finN | return .continue

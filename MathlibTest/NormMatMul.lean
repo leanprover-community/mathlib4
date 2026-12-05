@@ -4,6 +4,7 @@ import Mathlib.Tactic.NormMatMul
 
 import Mathlib.Algebra.Polynomial.Basic
 import Mathlib.Basic.Complex.Basic
+import Mathlib.LinearAlgebra.Matrix.Notation.Lemmas
 import Mathlib.Tactic.Polynomial.Basic
 
 /-! # Tests for the `norm_matmul` simproc -/

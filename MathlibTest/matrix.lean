@@ -9,7 +9,7 @@ public import Lean
 import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Bird.Defs
-import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Notation.Lemmas
 import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 import Mathlib.RingTheory.Polynomial.Basic
 import Mathlib.Tactic.Echelon.Zsqrtd
@@ -118,7 +118,106 @@ section delaborators
 /-- info: !![] : Matrix (Fin 0) (Fin 0) ℕ -/
 #guard_msgs in #check (!![] : Matrix (Fin 0) (Fin 0) ℕ)
 
+-- Literals with more than 32 entries are elaborated with `let`s, which the delaborator unfolds.
+/--
+info: !![1, 2, 3, 4, 5, 6;
+  7, 8, 9, 10, 11, 12;
+  13, 14, 15, 16, 17, 18;
+  19, 20, 21, 22, 23, 24;
+  25, 26, 27, 28, 29, 30;
+  31, 32, 33, 34, 35, 36] : Matrix (Fin 6) (Fin 6) ℕ
+-/
+#guard_msgs in
+#check (!![ 1,  2,  3,  4,  5,  6;
+            7,  8,  9, 10, 11, 12;
+           13, 14, 15, 16, 17, 18;
+           19, 20, 21, 22, 23, 24;
+           25, 26, 27, 28, 29, 30;
+           31, 32, 33, 34, 35, 36] : Matrix (Fin 6) (Fin 6) ℕ)
+
 end delaborators
+
+section large_literals
+
+-- Proving by `rfl` that the array of entries of a `!![...]` literal has the right size exceeds the
+-- default maximum recursion depth once the literal has more than 250 entries.
+example : Matrix (Fin 20) (Fin 20) ℕ := !![
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9;
+    1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0;
+    2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1;
+    3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2;
+    4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3;
+    5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4;
+    6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5;
+    7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6;
+    8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7;
+    9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8;
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9;
+    1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0;
+    2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1;
+    3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2;
+    4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3;
+    5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4;
+    6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5;
+    7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6;
+    8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7;
+    9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8]
+
+example : #[1, 2, 3].size = 1 * 3 := array_lit_size_eq%
+
+-- For goals of any other form, `array_lit_size_eq%` falls back to `rfl`.
+example : (#[1, 2] ++ #[3]).size = 3 := array_lit_size_eq%
+
+/-- error: array literal has 3 entries, but should have 4 -/
+#guard_msgs in
+example : #[1, 2, 3].size = 4 := array_lit_size_eq%
+
+end large_literals
+
+/-! Test that `simp` rewrites `of ![![…], …]` to `!![…]`. -/
+section ofVecConsToOfArray
+
+variable (a b c d e f g h i : ℤ)
+
+-- the simproc alone produces exactly the term that `!![…]` elaborates to
+example : of ![![a, b], ![c, d]] = !![a, b; c, d] := by simp only [ofVecConsToOfArray]
+
+example : of ![![a, b], ![c, d]] = !![a, b; c, d] := by simp
+example : of ![![a, b, c], ![d, e, f], ![g, h, i]] = !![a, b, c; d, e, f; g, h, i] := by simp
+example : of ![![a, b, c]] = !![a, b, c] := by simp
+example : of ![![a], ![b], ![c]] = !![a; b; c] := by simp
+example : (of ![![], ![]] : Matrix (Fin 2) (Fin 0) ℤ) = !![;;] := by simp
+
+-- lemmas about `!![…]` apply after `simp`, or after `simp only` with the simproc and then `rw`
+example : det (of ![![a, b], ![c, d]]) = a * d - b * c := by simp [det_fin_two_of]
+example : det (of ![![a, b], ![c, d]]) = a * d - b * c := by
+  simp only [ofVecConsToOfArray]
+  rw [det_fin_two_of]
+
+example : of ![![a, b], ![c, d]] * of ![![a, b], ![c, d]] = !![a, b; c, d] * !![a, b; c, d] := by
+  simp
+
+-- `of` applied to anything other than a literal of literal rows is left alone
+example (A : Fin 2 → Fin 2 → ℤ) (P : Matrix (Fin 2) (Fin 2) ℤ → Prop) (hP : P (of A)) :
+    P (of A) := by
+  fail_if_success simp only [ofVecConsToOfArray]
+  exact hP
+example (r : Fin 2 → ℤ) (rs : Fin 1 → Fin 2 → ℤ) (P : Matrix (Fin 2) (Fin 2) ℤ → Prop)
+    (hP : P (of (vecCons r rs))) : P (of (vecCons r rs)) := by
+  fail_if_success simp only [ofVecConsToOfArray]
+  exact hP
+example (cd : Fin 2 → ℤ) (P : Matrix (Fin 2) (Fin 2) ℤ → Prop) (hP : P (of ![![a, b], cd])) :
+    P (of ![![a, b], cd]) := by
+  fail_if_success simp only [ofVecConsToOfArray]
+  exact hP
+
+-- entries are still computed, including those of a row which is not a literal
+example : of ![![a, b], ![c, d]] 1 0 = c := by simp
+example (cd : Fin 2 → ℤ) (j : Fin 2) : let A := of ![![a, b], cd]; A 1 j = cd j := by
+  intro A
+  simp [A]
+
+end ofVecConsToOfArray
 
 variable {α β : Type} [Semiring α] [Ring β]
 
@@ -133,45 +232,31 @@ example {a a' b b' c c' d d' : β} :
 example {a a' b b' c c' d d' : α} :
   !![a, b; c, d] * !![a', b'; c', d'] =
     !![a * a' + b * c', a * b' + b * d'; c * a' + d * c', c * b' + d * d'] := by
-  simp
+  simp [mul_fin_two]
 
 example {a b c d x y : α} :
   !![a, b; c, d] *ᵥ ![x, y] = ![a * x + b * y, c * x + d * y] := by
   simp
 
-/-!
-TODO: the below lemmas rely on simp lemmas assuming the indexing numerals are assembled from
-`bit0` and `bit1`, so no longer work in Lean 4
--/
-/-
+example {a b c d x y : α} :
+  ![x, y] ᵥ* !![a, b; c, d] = ![x * a + y * c, x * b + y * d] := by
+  simp
+
 example {a b c d : α} : submatrix !![a, b; c, d] ![1, 0] ![0] = !![c; a] := by
-  ext; simp
--/
+  simp
+
+example {a b c d e f : α} : !![a, b, c; d, e, f]ᵀ = !![a, d; b, e; c, f] := by
+  simp
+
 example {α : Type _} [CommRing α] {a b c d : α} :
     Matrix.det !![a, b; c, d] = a * d - b * c := by
-  simp? [Matrix.det_succ_row_zero, Fin.sum_univ_succ] says
-    simp only [det_succ_row_zero, Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, of_apply,
-      cons_val', cons_val_fin_one, cons_val_zero, det_unique, Fin.default_eq_zero, submatrix_apply,
-      Fin.succ_zero_eq_one, cons_val_one, Fin.sum_univ_succ, Fin.coe_ofNat_eq_mod, Nat.zero_mod,
-      pow_zero, one_mul, Fin.zero_succAbove, Finset.univ_unique, Fin.val_succ, Fin.val_eq_zero,
-      zero_add, pow_one, cons_val_succ, neg_mul, ne_eq, Fin.succ_ne_zero, not_false_eq_true,
-      Fin.succAbove_ne_zero_zero, Finset.sum_neg_distrib, Finset.sum_const, Finset.card_singleton,
-      one_smul]
+  simp [Matrix.det_succ_row_zero, Fin.sum_univ_succ]
   ring
 
 example {α : Type _} [CommRing α] {a b c d e f g h i : α} :
     Matrix.det !![a, b, c; d, e, f; g, h, i] =
       a * e * i - a * f * h - b * d * i + b * f * g + c * d * h - c * e * g := by
-  simp? [Matrix.det_succ_row_zero, Fin.sum_univ_succ] says
-    simp only [det_succ_row_zero, Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, of_apply,
-      cons_val', cons_val_fin_one, cons_val_zero, submatrix_apply, Fin.succ_zero_eq_one,
-      cons_val_one, submatrix_submatrix, det_unique, Fin.default_eq_zero, Function.comp_apply,
-      Fin.succ_one_eq_two, cons_val, Fin.sum_univ_succ, Fin.coe_ofNat_eq_mod, Nat.zero_mod,
-      pow_zero, one_mul, Fin.zero_succAbove, Finset.univ_unique, Fin.val_succ, Fin.val_eq_zero,
-      zero_add, pow_one, neg_mul, ne_eq, Fin.succ_ne_zero, not_false_eq_true,
-      Fin.succAbove_ne_zero_zero, Finset.sum_neg_distrib, Finset.sum_singleton, cons_val_succ,
-      Fin.succ_succAbove_one, even_two, Even.neg_pow, one_pow, Finset.sum_const,
-      Finset.card_singleton, one_smul]
+  simp [Matrix.det_succ_row_zero, Fin.sum_univ_succ]
   ring
 
 example {R : Type*} [Semiring R] {a b c d : R} :
@@ -179,12 +264,12 @@ example {R : Type*} [Semiring R] {a b c d : R} :
   ext i j
   fin_cases i
   fin_cases j
-  simp [Matrix.vecHead, Matrix.vecTail]
+  simp
 
 /- Check that matrix notation works with `row` and `col` -/
 example : Matrix.replicateRow _ ![1, 1] = !![1, 1] := by
   ext i j
-  simp
+  fin_cases j <;> simp
 
 example : Matrix.replicateCol _ ![1, 1] = !![1; 1] := by
   ext i j

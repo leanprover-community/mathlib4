@@ -42,6 +42,6 @@ theorem det_toLinearMap_eq_norm (z : QuadraticAlgebra R a b) :
   ext i
   fin_cases i
     <;> simp
-    <;> ring
+  ring
 
 end QuadraticAlgebra

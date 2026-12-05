@@ -9,6 +9,7 @@ public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.RingTheory.MatrixPolynomialAlgebra
 
 import Mathlib.Algebra.Polynomial.Eval.SMul
+import Mathlib.LinearAlgebra.Matrix.VecNotation
 
 /-!
 # Characteristic polynomials and the Cayley-Hamilton theorem
