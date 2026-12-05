@@ -1288,12 +1288,13 @@ theorem smul_congr {R α : Type*} [CommSemiring α] [SMul R α]
 /-- A precomputed `Cache` for `ℕ`. -/
 def Cache.nat : Cache sℕ := { rα := none, dsα := none, czα := some q(inferInstance) }
 
-/-- Recognize a fully applied transparent wrapper `fun ... x => x` around a closed argument.
+/-- Recognize a fully applied transparent wrapper `fun ... x => x` around its last argument.
 Prove equality of the functions before applying them, so the kernel need not reduce `x`. -/
 private def unwrapId? (e : Q($α)) (red : Lean.Meta.TransparencyMode) :
     MetaM (Option ((x : Q($α)) × Q($e = $x))) := do
   let .app f x := e.consumeMData | return none
-  if x.hasFVar || x.hasMVar then return none
+  -- Keep the first spelling of variable atoms. Only the aggressive mode peels open expressions.
+  if x.hasMVar || x.isFVar || (red != .default && x.hasFVar) then return none
   let .const n _ := f.getAppFn | return none
   let info@(.defnInfo d) ← Lean.getConstInfo n | return none
   unless d.value.getLambdaBody == .bvar 0 && d.value.getNumHeadLambdas == f.getAppNumArgs + 1 do
@@ -1338,20 +1339,29 @@ def isAtomOrDerivable
 
 end
 
-/-- Bridge equal operation instances at the function level, before applying their operands.
+/-- Compare the original binary function with the canonical operation before applying the operands.
 For the usual instance the caller can use its smaller, operation-specific congruence proof. -/
 private def binOpCongr? {v : Lean.Level} {β : Q(Type v)} {a a' c : Q($α)} {b b' : Q($β)}
     (e : Q($α)) (reduced : Expr) (op : Q($α → $β → $α)) (pa : Q($a = $a')) (pb : Q($b = $b'))
     (p : Q($op $a' $b' = $c)) : MetaM (Option Q($e = $c)) := do
-  let .app (.app f lhs) rhs := reduced.consumeMData | return none
-  if f == op then return none
-  unless f.isAppOfArity op.getAppFn.constName! 4 && lhs.consumeMData == a.consumeMData &&
-      rhs.consumeMData == b.consumeMData do return none
-  unless ← withNewMCtxDepth <| isDefEq f.appArg! op.appArg! do return none
-  have f : Q($α → $β → $α) := f
-  have : $f =Q $op := ⟨⟩
-  have : $e =Q $f $a $b := ⟨⟩
-  return some q(binOp_congr (f := $f) (g := $op) rfl $pa $pb $p)
+  let bridge (app : Expr) : MetaM (Option Q($e = $c)) := do
+    let .app (.app f lhs) rhs := app.consumeMData | return none
+    if f == op then return none
+    unless lhs.consumeMData == a.consumeMData && rhs.consumeMData == b.consumeMData do return none
+    let sameOp ← withNewMCtxDepth do
+      if let .app head inst := f then
+        if head == op.appFn! then return ← isDefEq inst op.appArg!
+      unless ← isDefEq (← inferType f) q($α → $β → $α) do return false
+      isDefEq f op
+    unless sameOp do return none
+    have f : Q($α → $β → $α) := f
+    have : $f =Q $op := ⟨⟩
+    have : $e =Q $f $a $b := ⟨⟩
+    return some q(binOp_congr (f := $f) (g := $op) rfl $pa $pb $p)
+  if e == reduced then return ← bridge e
+  if let some proof ← bridge e then return some proof
+  -- Beta and zeta reduction can expose an operation with a noncanonical instance.
+  bridge reduced
 
 variable (rcℕ : RingCompute btℕ sℕ) in
 

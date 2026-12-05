@@ -376,6 +376,20 @@ example (n : ℕ) : n + big + id big = n + 2 * big := by ring!
 example {R : Type} [CommSemiring R] (x : R) :
     x ^ (big + id big) = x ^ (2 * big) := by ring!
 
+private def bigAlias : MyNat := 2 ^ 4294967296
+private abbrev plusNat (a b : ℕ) := a + b
+private abbrev timesNat (a b : ℕ) := a * b
+private abbrev powNat (a b : ℕ) := a ^ b
+
+example (n : ℕ) : n + bigAlias = bigAlias + n := by ring!
+example (n : MyNat) : bigAlias + n = n + bigAlias := by ring!
+example : plusNat big big = 2 * big := by ring!
+example : timesNat big 2 = big + big := by ring!
+example : powNat big 2 = big * big := by ring!
+example : (let _u := 1; @HAdd.hAdd ℕ ℕ ℕ altAdd big big) = 2 * big := by ring!
+example : (fun x => @HAdd.hAdd ℕ ℕ ℕ altAdd x x) big = 2 * big := by ring!
+example (n : ℕ) : id (n + big) + (n + big) = 2 * (n + big) := by ring!
+
 -- The two occurrences of the same atom have different syntax.
 example {R : Type} [CommSemiring R] (x : R) :
     x ^ (big + (let k := big; k)) = x ^ (2 * big) := by ring

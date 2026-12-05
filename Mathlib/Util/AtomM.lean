@@ -63,7 +63,8 @@ def isDefEqSafe (a b : Expr) : MetaM Bool :=
     let (var, t) := if a.isFVar then (a, b) else (b, a)
     if let .fvar x := var then
       if !t.hasFVar && !t.hasMVar then
-        if (← inferType t).isConstOf ``Nat && !(← x.getDecl).isLet (allowNondep := true) then
+        let ty ← whnfR (← inferType t)
+        if ty.isConstOf ``Nat && !(← x.getDecl).isLet (allowNondep := true) then
           return false
     isDefEq a b
   catch _ => pure false
