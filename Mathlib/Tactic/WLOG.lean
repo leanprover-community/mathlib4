@@ -19,6 +19,16 @@ and add a new goal that requires showing that the case `h : ¬ P` can be reduced
 where `P` holds (typically by symmetry). `wlog! h : P` is a variant that will also call `push Not`
 at `h : ¬ P`.
 
+By default, the tactic reverts all variables in the `¬P` branch.
+This can be changed by passing `generalizing x y z`.
+In that case, only `x`, `y`, `z`, and their forward dependencies will be generalized.
+
+With `replacing h₁ h₂` modifier, the tactic drops these hypotheses
+from the branch assuming `h : P`.
+This is useful if `h` obviously implies the hypotheses it replaces.
+The most common case is a call `wlog h : a < b replacing hne`
+in a context with `hne : a ≠ b`.
+
 The new goal will be placed at the top of the goal stack.
 -/
 
