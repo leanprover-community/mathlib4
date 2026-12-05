@@ -168,16 +168,17 @@ theorem norm_setToL1S_le (T : Set α → E →L[ℝ] F) {C : ℝ}
 theorem setToL1S_indicatorConst {T : Set α → E →L[ℝ] F} {s : Set α}
     (h_zero : ∀ s, MeasurableSet s → μ s = 0 → T s = 0) (h_add : FinMeasAdditive μ T)
     (hs : MeasurableSet s) (hμs : μ s < ∞) (x : E) :
-    setToL1S T (simpleFunc.indicatorConst 1 hs hμs.ne x) = T s x := by
+    setToL1S T (simpleFunc.indicatorConst 1 hs (.inr hμs.ne) x) = T s x := by
   have h_empty : T ∅ = 0 := h_zero _ MeasurableSet.empty measure_empty
   rw [setToL1S_eq_setToSimpleFunc]
   refine Eq.trans ?_ (SimpleFunc.setToSimpleFunc_indicator T h_empty hs x)
   refine SimpleFunc.setToSimpleFunc_congr T h_zero h_add (SimpleFunc.integrable _) ?_
-  exact toSimpleFunc_indicatorConst hs hμs.ne x
+  exact toSimpleFunc_indicatorConst hs (.inr hμs.ne) x
 
 theorem setToL1S_const [IsFiniteMeasure μ] {T : Set α → E →L[ℝ] F}
     (h_zero : ∀ s, MeasurableSet s → μ s = 0 → T s = 0) (h_add : FinMeasAdditive μ T) (x : E) :
-    setToL1S T (simpleFunc.indicatorConst 1 MeasurableSet.univ (measure_ne_top μ _) x) = T univ x :=
+    setToL1S T (simpleFunc.indicatorConst 1 MeasurableSet.univ (.inr (measure_ne_top μ _)) x) =
+      T univ x :=
   setToL1S_indicatorConst h_zero h_add MeasurableSet.univ (measure_lt_top _ _) x
 
 section Order
@@ -297,7 +298,8 @@ theorem norm_setToL1SCLM_le' {T : Set α → E →L[ℝ] F} {C : ℝ} (hT : Domi
 
 theorem setToL1SCLM_const [IsFiniteMeasure μ] {T : Set α → E →L[ℝ] F} {C : ℝ}
     (hT : DominatedFinMeasAdditive μ T C) (x : E) :
-    setToL1SCLM α E μ hT (simpleFunc.indicatorConst 1 MeasurableSet.univ (measure_ne_top μ _) x) =
+    setToL1SCLM α E μ hT
+      (simpleFunc.indicatorConst 1 MeasurableSet.univ (.inr (measure_ne_top μ _)) x) =
       T univ x :=
   setToL1S_const (fun _ => hT.eq_zero_of_measure_zero) hT.1 x
 

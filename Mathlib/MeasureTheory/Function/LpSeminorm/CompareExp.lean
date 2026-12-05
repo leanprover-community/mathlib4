@@ -662,7 +662,7 @@ protected lemma MemLp.prod (hf : ∀ i ∈ s, MemLp (f i) (p i) μ) :
   induction s using cons_induction with
   | empty =>
     simp only [prod_empty, sum_empty, ENNReal.inv_zero]
-    exact memLp_top_const 1
+    exact memLp_const 1
   | cons i s hi ih =>
     rw [prod_cons]
     exact (hf i <| mem_cons_self ..).mul (ih <| forall_of_forall_cons hf) (hpqr := ⟨by simp⟩)

@@ -186,13 +186,13 @@ lemma memLp_indicator_iff_restrict {f : α → ε} (hs : NullMeasurableSet s μ)
   simp [MemLp, inhmgELpNorm_indicator_eq_inhmgELpNorm_restrict hs]
 
 lemma memLp_indicator_const (p : ℝ≥0∞) (hs : NullMeasurableSet s μ) (c : E)
-    (hμsc : c = 0 ∨ μ s ≠ ∞) :
+    (hμsc : p = ∞ ∨ μ s ≠ ∞) :
     MemLp (s.indicator fun _ => c) p μ := by
   rw [memLp_indicator_iff_restrict hs]
   obtain rfl | hμ := hμsc
-  · exact MemLp.zero
+  · exact memLp_const c
   · have := Fact.mk hμ.lt_top
-    apply memLp_const
+    exact memLp_const c
 
 lemma eLpNormEssSup_piecewise (f g : α → ε) [DecidablePred (· ∈ s)] (hs : NullMeasurableSet s μ) :
     eLpNormEssSup (s.piecewise f g) μ
