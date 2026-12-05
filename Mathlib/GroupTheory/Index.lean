@@ -543,10 +543,6 @@ lemma disjoint_of_coprime_natCard (h : Nat.card H |>.Coprime <| Nat.card K) : Di
   disjoint_iff.mpr <| card_eq_one.mp <| Nat.eq_one_of_dvd_coprimes h
     (card_dvd_of_le inf_le_left) (card_dvd_of_le inf_le_right)
 
-@[to_additive (attr := deprecated disjoint_of_coprime_natCard +typeChanged (since := "2026-05-28"))]
-lemma inf_eq_bot_of_coprime (h : Nat.Coprime (Nat.card H) (Nat.card K)) : H ⊓ K = ⊥ :=
-  disjoint_iff.mp <| disjoint_of_coprime_natCard h
-
 @[to_additive]
 theorem index_ne_zero_of_finite [hH : Finite (G ⧸ H)] : H.index ≠ 0 := by
   cases nonempty_fintype (G ⧸ H)
@@ -847,10 +843,6 @@ lemma isFiniteRelIndex_of_le_left (L : Subgroup G) [H.IsFiniteRelIndex L] (h : H
     K.IsFiniteRelIndex L := by
   rw [isFiniteRelIndex_iff_finiteIndex] at *
   exact finiteIndex_of_le <| subgroupOf_mono L h
-
-@[deprecated (since := "2026-05-09")] alias isFiniteRelIndex_of_le := isFiniteRelIndex_of_le_left
-@[deprecated (since := "2026-05-09")] alias
-  _root_.AddSubgroup.isFiniteRelIndex_of_le := AddSubgroup.isFiniteRelIndex_of_le_left
 
 variable (H) in
 @[to_additive]

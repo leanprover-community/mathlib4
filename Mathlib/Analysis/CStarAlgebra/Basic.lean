@@ -5,6 +5,7 @@ Authors: Frédéric Dupuis
 -/
 module
 
+public import Mathlib.Algebra.Star.PartialIsometry
 public import Mathlib.Algebra.Star.Subalgebra
 public import Mathlib.Algebra.Star.Unitary
 public import Mathlib.Analysis.Normed.Group.Hom
@@ -293,10 +294,32 @@ theorem IsSelfAdjoint.norm_pow_two_pow {x : E} (hx : IsSelfAdjoint x) (n : ℕ) 
 
 end SelfAdjoint
 
-theorem IsStarProjection.norm_le [NonUnitalNormedRing E] [StarRing E] [CStarRing E]
-    (e : E) (he : IsStarProjection e) : ‖e‖ ≤ 1 := by
-  suffices ‖e‖ * (‖e‖ - 1) = 0 by grind [sub_eq_zero]
+section StarProjectionIsometry
+variable [NonUnitalNormedRing E] [StarRing E] [CStarRing E] {e : E}
+
+lemma IsStarProjection.eq_zero_or_norm_eq_one (he : IsStarProjection e) :
+    e = 0 ∨ ‖e‖ = 1 := by
+  suffices ‖e‖ * (‖e‖ - 1) = 0 by grind [sub_eq_zero, norm_eq_zero]
   simp [mul_sub, ← CStarRing.norm_star_mul_self, he.isSelfAdjoint.star_eq, he.isIdempotentElem.eq]
+
+lemma IsStarProjection.norm_le (he : IsStarProjection e) : ‖e‖ ≤ 1 := by
+  grind [he.eq_zero_or_norm_eq_one, norm_eq_zero]
+
+lemma IsStarProjection.norm_eq_one_iff (he : IsStarProjection e) : ‖e‖ = 1 ↔ e ≠ 0 := by
+  grind [he.eq_zero_or_norm_eq_one, norm_eq_zero]
+
+lemma IsStarPartialIsometry.eq_zero_or_norm_eq_one (he : IsStarPartialIsometry e) :
+    e = 0 ∨ ‖e‖ = 1 := by
+  grind [star_mul_self_eq_zero, CStarRing.norm_star_mul_self, sq_eq_one_iff, norm_nonneg,
+    he.isStarProjection_star_mul_self.eq_zero_or_norm_eq_one]
+
+lemma IsStarPartialIsometry.norm_le (hx : IsStarPartialIsometry e) : ‖e‖ ≤ 1 := by
+  grind [IsStarPartialIsometry.eq_zero_or_norm_eq_one, norm_eq_zero]
+
+lemma IsStarPartialIsometry.norm_eq_one_iff (he : IsStarPartialIsometry e) : ‖e‖ = 1 ↔ e ≠ 0 := by
+  grind [he.eq_zero_or_norm_eq_one, norm_eq_zero]
+
+end StarProjectionIsometry
 
 section starₗᵢ
 
