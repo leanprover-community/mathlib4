@@ -18,6 +18,9 @@ set_option doc.verso.suggestions false
 
 * `LinearMap.charpoly_toMatrix f` : `charpoly f` is the characteristic polynomial of the matrix
   of `f` in any basis.
+* `LinearMap.charpoly_eq_charpoly_restrict_mul_of_isCompl`: the characteristic polynomial
+  of an endomorphism preserving a pair of complementary submodules is the product
+  of the characteristic polynomials of its restrictions.
 -/
 
 public section
