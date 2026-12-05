@@ -488,6 +488,11 @@ theorem div_le_one' : a / b ≤ 1 ↔ a ≤ b := by
 
 alias ⟨le_of_sub_nonpos, sub_nonpos_of_le⟩ := sub_nonpos
 
+attribute [to_dual existing div_le_one'] one_le_div'
+attribute [to_dual existing sub_nonpos] sub_nonneg
+attribute [to_dual existing le_of_sub_nonpos] le_of_sub_nonneg
+attribute [to_dual existing sub_nonpos_of_le] sub_nonneg_of_le
+
 @[to_additive]
 theorem le_div_iff_mul_le : a ≤ c / b ↔ a * b ≤ c := by
   rw [← mul_le_mul_iff_right b, div_eq_mul_inv, inv_mul_cancel_right]
