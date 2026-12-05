@@ -268,8 +268,10 @@ lemma isSelfAdjoint_algebraMap_iff {r : R} (h : Function.Injective (algebraMap R
 
 end algebraMap
 
-theorem IsIdempotentElem.star_iff {R : Type*} [Mul R] [StarMul R] {a : R} :
+@[simp] theorem isIdempotentElem_star_iff {R : Type*} [Mul R] [StarMul R] {a : R} :
     IsIdempotentElem (star a) ↔ IsIdempotentElem a := by
   simp [IsIdempotentElem, ← star_mul]
 
-alias ⟨_, IsIdempotentElem.star⟩ := IsIdempotentElem.star_iff
+@[deprecated (since := "2026-12-04")] alias IsIdempotentElem.star_iff := isIdempotentElem_star_iff
+
+protected alias ⟨_, IsIdempotentElem.star⟩ := isIdempotentElem_star_iff
