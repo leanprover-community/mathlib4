@@ -43,14 +43,13 @@ submultiplicative: for a composition of maps, we have only `‖f.comp g‖ ≤ �
 
 namespace ContinuousAffineMap
 
-variable {𝕜 R V W W₂ P Q X : Type*}
+variable {𝕜 R V W W₂ P Q : Type*}
 
 section Seminormed
 
 variable [SeminormedAddCommGroup V] [SeminormedAddCommGroup W] [SeminormedAddCommGroup W₂]
 variable [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 V] [NormedSpace 𝕜 W] [NormedSpace 𝕜 W₂]
 variable [PseudoMetricSpace P] [NormedAddTorsor V P] [PseudoMetricSpace Q] [NormedAddTorsor W Q]
-  [TopologicalSpace X]
 
 variable (f : V →ᴬ[𝕜] W)
 
