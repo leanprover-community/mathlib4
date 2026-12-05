@@ -151,8 +151,9 @@ def elabChainRel : TermElab := fun stx expectedType? => do
 
 end Mathlib.Util.ChainRel
 
-/-- Priority clause of `register_chain_rel`. -/
-syntax registerChainRelPrio := " (" "priority" " := " prio ")"
+/-- Priority clause of `register_chain_rel`.
+`priority` is non-reserved, so it can still be an identifier. -/
+syntax registerChainRelPrio := " (" &"priority" " := " prio ")"
 
 /-- `register_chain_rel "⊆"` registers `⊆` as a chainable relation.
 `a ⊆ b ⊆ c` then means `a ⊆ b ∧ b ⊆ c`.
