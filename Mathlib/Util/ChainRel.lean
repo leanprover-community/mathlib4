@@ -90,9 +90,6 @@ def chainRelToken : Parser :=
 
 /-- `a < b ≤ c`, and longer mixes of chainable relations, expands to a conjunction.
 This parser requires at least two relations. -/
--- `atomic` fails without consuming tokens when there is no second relation, so that error does not
--- outrun a successful one-relation parse. Low priority yields to notations of the same span,
--- such as `a < m > b`.
 syntax:50 (name := chainRel) (priority := low)
   term:51 atomic(chainRelToken term:51 (chainRelToken term:51)+) : term
 
@@ -135,7 +132,6 @@ where
     | stx => stx
   /-- Rebuild one link using the symbol's existing notation. -/
   mkLink (lhs op rhs : Syntax) : TermElabM Syntax := do
-    -- `MacroM` has no environment, so the link is rebuilt during elaboration.
     let some atom := firstAtom? op | throwError "internal error: chain operator has no token"
     let atom := atom.trimAscii.toString
     match runParserCategory (← getEnv) `term s!"(x {atom} y)" with
@@ -151,8 +147,7 @@ def elabChainRel : TermElab := fun stx expectedType? => do
 
 end Mathlib.Util.ChainRel
 
-/-- Priority clause of `register_chain_rel`.
-`priority` is non-reserved, so it can still be an identifier. -/
+/-- Priority clause of `register_chain_rel`. -/
 syntax registerChainRelPrio := " (" &"priority" " := " prio ")"
 
 /-- `register_chain_rel "⊆"` registers `⊆` as a chainable relation.
@@ -176,14 +171,10 @@ private def registerChainRelImpl (atomStx : TSyntax `str) (prio? : Option Nat) :
   match runParserCategory (← getEnv) `chainRelOp atom with
   | .ok _ => throwError "`{atom}` is already a chainable relation."
   | .error _ => pure ()
-  -- No code spans here: the docstring is elaborated at the call site, and Verso would otherwise
-  -- treat the whole `register_chain_rel` command as the code element.
   elabCommand (← `(command|
     /-- This symbol may appear in a relation chain. -/
     syntax $(Syntax.mkStrLit atom):str : chainRelOp))
   let some prio := prio? | return
-  -- A fresh syntax kind: `syntax (name := …)` cannot reuse `chainRel`.
-  -- No underscore: `defsWithUnderscore` rejects the generated syntax kind.
   let kind := `chainRel |>.str s!"prio{prio}h{atom.hash}"
   let kindId := mkIdent kind
   elabCommand (← `(command|
