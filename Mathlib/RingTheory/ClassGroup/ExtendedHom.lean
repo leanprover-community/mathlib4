@@ -48,27 +48,32 @@ variable {A B C : Type*} [CommRing A] [IsDomain A] [CommRing B] [IsDomain B] [Co
 /-- The monoid homomorphism `ClassGroup A → ClassGroup B` induced by an injective ring
 homomorphism `f : A →+* B` of domains, given by extending fractional ideals along `f`. -/
 noncomputable def map (f : A →+* B) (hf : Function.Injective f) : ClassGroup A →* ClassGroup B :=
-  QuotientGroup.map _ _
-    (Units.map (FractionalIdeal.extendedHom' (FractionRing B)
-      (nonZeroDivisors_le_comap_nonZeroDivisors_of_injective f hf)).toMonoidHom)
-    (by
-      rintro _ ⟨α, rfl⟩
-      refine ⟨Units.mk0 (IsFractionRing.map hf (α : FractionRing A)) (by simp [α.ne_zero]), ?_⟩
-      simpa [coe_toPrincipalIdeal, Units.coe_map, Units.val_mk0] using!
-        (FractionalIdeal.extended_spanSingleton (FractionRing B) _ _).symm)
+  (equiv (FractionRing B)).symm.toMonoidHom.comp <|
+    (QuotientGroup.map _ _
+      (Units.map (FractionalIdeal.extendedHom' (FractionRing B)
+        (nonZeroDivisors_le_comap_nonZeroDivisors_of_injective f hf)).toMonoidHom)
+      (by
+        rintro _ ⟨α, rfl⟩
+        refine ⟨Units.mk0 (IsFractionRing.map hf (α : FractionRing A)) (by simp [α.ne_zero]), ?_⟩
+        simpa [coe_toPrincipalIdeal, Units.coe_map, Units.val_mk0] using!
+          (FractionalIdeal.extended_spanSingleton (FractionRing B) _ _).symm)).comp
+      (equiv (FractionRing A)).toMonoidHom
 
 @[simp]
-lemma map_quotientMk (f : A →+* B) (hf : Function.Injective f)
+lemma map_mk (f : A →+* B) (hf : Function.Injective f)
     (α : (FractionalIdeal A⁰ (FractionRing A))ˣ) :
-    map f hf (QuotientGroup.mk α) = QuotientGroup.mk
+    map f hf (mk (FractionRing A) α) = mk (FractionRing B)
       (Units.map (FractionalIdeal.extendedHom' (FractionRing B)
         (nonZeroDivisors_le_comap_nonZeroDivisors_of_injective f hf)).toMonoidHom α) := by
-  rfl
+  apply (equiv (FractionRing B)).injective
+  simp [map, equiv_mk, FractionalIdeal.canonicalEquiv_self, Units.mapEquiv]
+
+@[deprecated (since := "2026-12-05")] alias map_quotientMk := map_mk
 
 @[simp]
 theorem map_id (x : ClassGroup A) : map (RingHom.id A) Function.injective_id x = x := by
-  induction x using QuotientGroup.induction_on with | H α
-  rw [map_quotientMk]
+  refine induction (FractionRing A) (fun α => ?_) x
+  rw [map_mk]
   congr 1
   ext : 1
   simp only [Units.coe_map, MonoidHom.coe_ofClass, RingHom.toMonoidHom_eq_coe,
@@ -84,8 +89,8 @@ theorem map_id (x : ClassGroup A) : map (RingHom.id A) Function.injective_id x =
 theorem map_map (f : A →+* B) (hf : Function.Injective f) (g : B →+* C)
     (hg : Function.Injective g) (x : ClassGroup A) :
     map g hg (map f hf x) = map (g.comp f) (hg.comp hf) x := by
-  induction x using QuotientGroup.induction_on with | H α
-  simp only [map_quotientMk]
+  refine induction (FractionRing A) (fun α => ?_) x
+  simp only [map_mk]
   congr 1
   ext : 1
   exact FractionalIdeal.extended_extended _ _ _ _
@@ -96,7 +101,7 @@ theorem map_mk0 {A B : Type*} [CommRing A] [CommRing B] [IsDedekindDomain A]
     map f hf (ClassGroup.mk0 I) = ClassGroup.mk0 ⟨I.val.map f,
       mem_nonZeroDivisors_iff_ne_zero.mpr <| (Ideal.map_eq_bot_iff_of_injective hf).not.mpr
         (mem_nonZeroDivisors_iff_ne_zero.mp I.property)⟩ := by
-  rw [mk0_eq_quotientMk, mk0_eq_quotientMk, map_quotientMk]
+  rw [← mk_mk0 (FractionRing A), ← mk_mk0 (FractionRing B), map_mk]
   congr 1
   ext : 1
   exact FractionalIdeal.extended_coeIdeal_eq_map _ _ _
@@ -136,17 +141,12 @@ noncomputable def extendedHom : ClassGroup A →* ClassGroup B :=
   map (algebraMap A B) (FaithfulSMul.algebraMap_injective A B)
 
 @[simp]
-lemma extendedHom_quotientMk (α : (FractionalIdeal A⁰ (FractionRing A))ˣ) :
-    extendedHom A B (QuotientGroup.mk α) = QuotientGroup.mk
-      (Units.map (FractionalIdeal.extendedHom (FractionRing B) B).toMonoidHom α) := by
-  rfl
-
-@[simp]
 theorem extendedHom_mk (I : (FractionalIdeal A⁰ (FractionRing A))ˣ) :
     extendedHom A B (ClassGroup.mk _ I) = ClassGroup.mk _
-        (Units.map (FractionalIdeal.extendedHom (FractionRing B) B).toMonoidHom I) := by
-  rw [← ClassGroup.Quot_mk_eq_mk, ← ClassGroup.Quot_mk_eq_mk]
-  exact extendedHom_quotientMk A B I
+        (Units.map (FractionalIdeal.extendedHom (FractionRing B) B).toMonoidHom I) :=
+  map_mk (algebraMap A B) (FaithfulSMul.algebraMap_injective A B) I
+
+@[deprecated (since := "2026-12-05")] alias extendedHom_quotientMk := extendedHom_mk
 
 /-- The extension of a nonzero integral ideal along an injective extension of domains. -/
 abbrev extendedIdeal (I : (Ideal A)⁰) : (Ideal B)⁰ :=
@@ -179,7 +179,7 @@ variable [IsDedekindDomain B]
 
 lemma extendedHom_mk0 (I : (Ideal A)⁰) :
     extendedHom A B (ClassGroup.mk0 I) = ClassGroup.mk0 (extendedIdeal A B I) := by
-  rw [mk0_eq_quotientMk, mk0_eq_quotientMk, extendedHom_quotientMk]
+  rw [← mk_mk0 (FractionRing A), ← mk_mk0 (FractionRing B), extendedHom_mk]
   congr; ext : 1
   exact FractionalIdeal.extendedHom_coeIdeal_eq_map (L := FractionRing B) (B := B) _
 
