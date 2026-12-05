@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.ZMod.QuotientGroup
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 
+import Mathlib.Algebra.Group.Submonoid.Finite
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -335,41 +337,13 @@ lemma IsCyclic.ext [Finite G] [IsCyclic G] {d : ℕ} {a b : ZMod d}
 
 end
 
-end Cyclic
-
 @[to_additive]
-theorem bijOn_pow_Iio_card_of_powers_eq_top [Monoid α] [Finite α]
-    (ha : Submonoid.powers a = ⊤) : Set.BijOn (a ^ ·) (.Iio (Nat.card α)) .univ := by
-  classical
-  have := Fintype.ofFinite α
-  have hsurj : Function.Surjective fun k : Fin (Nat.card α) ↦ a ^ (k : ℕ) := fun x ↦ by
-    have hx : ∃ n : ℕ, a ^ n = x := ha.ge (Submonoid.mem_top x)
-    let n := Nat.find hx
-    have hinj : Function.Injective fun k : Fin (n + 1) ↦ a ^ (k : ℕ) := by
-      intro i j hij
-      dsimp only at hij
-      by_contra hne
-      wlog hlt : i < j generalizing i j
-      · exact this hij.symm (Ne.symm hne) (lt_of_le_of_ne (not_lt.mp hlt) (Ne.symm hne))
-      refine Nat.find_min hx (m := n - (j - i)) (by omega) ?_
-      calc a ^ (n - (j - i)) = a ^ (n - j) * a ^ (i : ℕ) := by rw [← pow_add]; congr 1; omega
-        _ = a ^ (n - j) * a ^ (j : ℕ) := by rw [hij]
-        _ = a ^ n := by rw [← pow_add, Nat.sub_add_cancel (Nat.le_of_lt_succ j.isLt)]
-        _ = x := Nat.find_spec hx
-    have hn : n < Nat.card α := by
-      simpa [Nat.card_eq_fintype_card] using Fintype.card_le_of_injective _ hinj
-    exact ⟨⟨n, hn⟩, Nat.find_spec hx⟩
-  have hbij := (Fintype.bijective_iff_surjective_and_card _).mpr
-    ⟨hsurj, by simp [Nat.card_eq_fintype_card]⟩
-  exact ⟨Set.mapsTo_univ _ _,
-    fun i hi j hj hij ↦ congrArg Fin.val (hbij.injective (a₁ := ⟨i, hi⟩) (a₂ := ⟨j, hj⟩) hij),
-    fun x _ ↦ let ⟨k, hk⟩ := hbij.surjective x; ⟨k, k.isLt, hk⟩⟩
-
-@[to_additive]
-theorem bijOn_pow_Iio_card_of_zpowers_eq_top [Group α] [Finite α]
-    (ha : Subgroup.zpowers a = ⊤) : Set.BijOn (a ^ ·) (.Iio (Nat.card α)) .univ := by
+theorem bijOn_pow_Iio_card_of_zpowers_eq_top [Finite α] (ha : zpowers a = ⊤) :
+    Set.BijOn (a ^ ·) (.Iio (Nat.card α)) .univ := by
   apply bijOn_pow_Iio_card_of_powers_eq_top
   ext x
   simpa [mem_powers_iff_mem_zpowers] using ha.ge (Subgroup.mem_top x)
+
+end Cyclic
 
 end

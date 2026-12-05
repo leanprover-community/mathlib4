@@ -5,8 +5,13 @@ Authors: Monica Omar
 -/
 module
 
+public import Mathlib.Algebra.Group.Submonoid.Membership
 public import Mathlib.Algebra.Group.Submonoid.Operations
 public import Mathlib.Data.Fintype.Basic
+public import Mathlib.SetTheory.Cardinal.NatCard
+
+import Mathlib.Data.Set.Card
+import Mathlib.Order.Interval.Finset.Nat
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -83,3 +88,41 @@ theorem closure_pi [Finite η] {s : Π i, Set (f i)} (hs : ∀ i, 1 ∈ s i) :
 end Pi
 
 end Submonoid
+
+section Powers
+
+variable {α : Type*} [Monoid α] {a : α}
+
+@[to_additive]
+lemma pow_injOn_Iic_of_forall_lt_ne {n : ℕ} (h : ∀ k < n, a ^ k ≠ a ^ n) :
+    Set.InjOn (a ^ ·) (.Iic n) := by
+  intro i hi j hj hij
+  rw [Set.mem_Iic] at hi hj
+  wlog hlt : i < j generalizing i j
+  · exact le_antisymm (not_lt.mp fun hji ↦ hji.ne (this hj hi hij.symm hji)) (not_lt.mp hlt)
+  refine (h (n - (j - i)) (by omega) ?_).elim
+  rw [show n - (j - i) = n - j + i by omega, pow_add, show a ^ i = a ^ j from hij, ← pow_add,
+    Nat.sub_add_cancel hj]
+
+@[to_additive]
+theorem surjOn_pow_Iio_card [Finite α] (a : α) :
+    Set.SurjOn (a ^ ·) (.Iio (Nat.card α)) (Submonoid.powers a) := by
+  classical
+  intro x hx
+  have hinj := pow_injOn_Iic_of_forall_lt_ne (a := a) (n := Nat.find hx)
+    fun k hk h ↦ Nat.find_min hx hk (h.trans (Nat.find_spec hx))
+  have hcard : Nat.find hx + 1 ≤ Nat.card α := by
+    have := hinj.ncard_image.symm.trans_le (Set.ncard_le_ncard (Set.subset_univ _) (Set.toFinite _))
+    simpa [← Finset.coe_Iic, Set.ncard_coe_finset, Set.ncard_univ] using this
+  exact ⟨Nat.find hx, hcard, Nat.find_spec hx⟩
+
+@[to_additive]
+theorem bijOn_pow_Iio_card_of_powers_eq_top [Finite α] (ha : Submonoid.powers a = ⊤) :
+    Set.BijOn (a ^ ·) (.Iio (Nat.card α)) .univ := by
+  have hsurj : Set.SurjOn (a ^ ·) (.Iio (Nat.card α)) .univ := by
+    simpa [ha] using surjOn_pow_Iio_card a
+  refine ⟨Set.mapsTo_univ _ _, Set.injOn_of_ncard_image_eq ?_ (Set.finite_lt_nat _), hsurj⟩
+  rw [Set.eq_univ_of_subset hsurj rfl, Set.ncard_univ, ← Finset.coe_range, Set.ncard_coe_finset,
+    Finset.card_range]
+
+end Powers
