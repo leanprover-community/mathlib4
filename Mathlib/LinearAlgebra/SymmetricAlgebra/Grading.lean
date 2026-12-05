@@ -37,8 +37,7 @@ nonrec def GradedAlgebra.ι : M →ₗ[R] ⨁ i : ℕ, ↥(LinearMap.range (ι R
 
 theorem GradedAlgebra.ι_apply (m : M) :
     GradedAlgebra.ι R M m =
-      DirectSum.of (fun i : ℕ => ↥(LinearMap.range (SymmetricAlgebra.ι R M) ^ i)) 1
-        ⟨SymmetricAlgebra.ι R M m, (pow_one _).ge (LinearMap.mem_range_self _ m)⟩ :=
+      DirectSum.of _ 1 ⟨SymmetricAlgebra.ι R M m, (pow_one _).ge (LinearMap.mem_range_self _ m)⟩ :=
   rfl
 
 /-- The symmetric algebra is graded by the powers of the image of `SymmetricAlgebra.ι R M`. -/
