@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Calculus.TangentCone.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unique differentiability near a point
 
