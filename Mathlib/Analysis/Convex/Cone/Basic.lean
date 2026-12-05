@@ -146,6 +146,17 @@ lemma mem_map {f : E →L[R] F} {C : ProperCone R E} {y : F} :
 
 end Module
 
+section IsTopologicalAddGroup
+variable {E : Type*} [AddCommGroup E] [TopologicalSpace E] [IsTopologicalAddGroup E] [Module R E]
+
+/-- A topological vector space that contains a closed salient cone is Hausdorff. -/
+lemma t2Space_of_isPointed (C : ProperCone R E) (hC : C.IsPointed) : T2Space E := by
+  rw [IsTopologicalAddGroup.t2Space_iff_zero_closed, ← AddSubgroup.coe_bot,
+    ← hC.support_eq_bot, AddSubmonoid.coe_support]
+  exact C.isClosed.inter C.isClosed.neg
+
+end IsTopologicalAddGroup
+
 section PositiveCone
 variable [PartialOrder E] [IsOrderedAddMonoid E] [PosSMulMono R E] [OrderClosedTopology E] {x : E}
 
