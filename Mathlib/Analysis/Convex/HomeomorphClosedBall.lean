@@ -43,6 +43,21 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
 
 namespace ConvexBody
 
+section unitClosedBall
+
+variable {V : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V] [ProperSpace V]
+
+/-- The closed unit ball of a proper real seminormed space, as a convex body. -/
+@[expose] def unitClosedBall : ConvexBody V :=
+  ⟨closedBall 0 1, convex_closedBall 0 1, isCompact_closedBall 0 1,
+    ⟨0, mem_closedBall_self zero_le_one⟩⟩
+
+@[simp, norm_cast]
+theorem coe_unitClosedBall : ((unitClosedBall : ConvexBody V) : Set V) = closedBall 0 1 :=
+  rfl
+
+end unitClosedBall
+
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
 /-- A convex body `K` in a finite-dimensional real normed space is homeomorphic to a convex body
