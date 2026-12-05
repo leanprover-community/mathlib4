@@ -84,4 +84,4 @@ def OrderEmbedding.mulRight {α : Type*} [Mul α] [LinearOrder α]
 instance IsDiscreteOrder.toIsOrderedAddMonoid {M : Type*} [p : PartialOrder M]
     [hd : IsDiscreteOrder M] [AddCommMonoid M] : IsOrderedAddMonoid M where
   add_le_add_left _ _ hab _ := by
-    rw [hd.le_eq hab]
+    rw [hd.eq_of_le hab]
