@@ -6,8 +6,8 @@ Authors: Justus Springer
 module
 
 public import Mathlib.Algebra.MvPolynomial.PDeriv
-public import Mathlib.RingTheory.MvPowerSeries.Equiv
 public import Mathlib.RingTheory.MvPowerSeries.Inverse
+public import Mathlib.RingTheory.MvPowerSeries.Rename
 
 /-!
 # Formal partial derivatives of multivariate power series
@@ -169,12 +169,12 @@ theorem pderiv_pow {i : σ} (g : MvPowerSeries σ R) (n : ℕ) :
 lemma pderiv_rename {f : σ → τ} (hf : Function.Injective f) [Filter.TendstoCofinite f]
     (x : σ) (p : MvPowerSeries σ R) :
     pderiv (f x) (rename f p) = rename f (pderiv x p) := by
-  obtain ⟨e, rfl⟩ : ∃ e : σ ↪ τ, e = f := ⟨⟨f, hf⟩, rfl⟩
+  lift f to σ ↪ τ using hf
   ext n
-  by_cases hn : n ∈ Set.range (mapDomain e)
+  by_cases hn : n ∈ Set.range (mapDomain f)
   · obtain ⟨m, rfl⟩ := hn
     simp [coeff_pderiv, ← embDomain_eq_mapDomain, ← embDomain_single, ← embDomain_add]
-  · simp_all [coeff_pderiv, coeff_rename_eq_zero, mem_range_mapDomain_iff _ hf]
+  · simp_all [coeff_pderiv, coeff_rename_eq_zero, mem_range_mapDomain_iff _ f.injective]
 
 end CommSemiring
 
