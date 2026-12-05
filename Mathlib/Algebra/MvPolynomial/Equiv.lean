@@ -859,6 +859,45 @@ lemma Polynomial.toMvPolynomial_inj {i : σ} {p q : R[X]} :
     toMvPolynomial (R := R) i p = toMvPolynomial i q ↔ p = q :=
   ⟨fun h ↦ Polynomial.toMvPolynomial_injective i h, fun h ↦ by rw [h]⟩
 
+lemma Polynomial.toMvPolynomial_eq_rename_optionEquivLeft_symm (p : R[X]) (i : σ) :
+    p.toMvPolynomial i = MvPolynomial.rename (fun _ : Option Empty ↦ i)
+      ((MvPolynomial.optionEquivLeft R Empty).symm
+        (p.mapEquiv (MvPolynomial.isEmptyAlgEquiv R Empty).symm)) := by
+  induction p using Polynomial.induction_on' with
+  | add p q hp hq => simp_all
+  | monomial n a =>
+    simp [MvPolynomial.optionEquivLeft_symm_apply, ← C_mul_X_pow_eq_monomial, toMvPolynomial]
+
+@[simp]
+lemma Polynomial.degreeOf_toMvPolynomial (p : R[X]) (i : σ) :
+    (p.toMvPolynomial i).degreeOf i = p.natDegree := by
+  rw [toMvPolynomial_eq_rename_optionEquivLeft_symm,
+    MvPolynomial.degreeOf_rename_of_injective (Function.injective_of_subsingleton fun _ ↦ i) none,
+    ← MvPolynomial.natDegree_optionEquivLeft, AlgEquiv.apply_symm_apply, natDegree_mapEquiv]
+
+@[simp]
+lemma Polynomial.degreeOf_toMvPolynomial_of_ne (p : R[X]) {i j : σ} (h : i ≠ j) :
+    (p.toMvPolynomial i).degreeOf j = 0 := by
+  classical
+  rw [toMvPolynomial_eq_rename_optionEquivLeft_symm, MvPolynomial.degreeOf_def,
+    MvPolynomial.degrees_rename_of_injective (Function.injective_of_subsingleton _)]
+  simp [Multiset.mem_replicate, h.symm]
+
+@[simp]
+lemma Polynomial.degrees_toMvPolynomial (p : R[X]) (i : σ) :
+    (p.toMvPolynomial i).degrees = .replicate p.natDegree i := by
+  classical
+  ext j
+  rw [← MvPolynomial.degreeOf_def, Multiset.count_replicate]
+  split_ifs with h <;> simp [h]
+
+@[simp]
+lemma Polynomial.totalDegree_toMvPolynomial (p : R[X]) (i : σ) :
+    (p.toMvPolynomial i).totalDegree = p.natDegree := by
+  apply le_antisymm
+  · simpa using (p.toMvPolynomial i).totalDegree_le_degrees_card
+  · simpa using (p.toMvPolynomial i).degreeOf_le_totalDegree i
+
 @[simp]
 lemma MvPolynomial.eval_comp_toMvPolynomial (f : σ → R) (i : σ) :
     (eval f).comp (toMvPolynomial (R := R) i) = Polynomial.evalRingHom (f i) := by
