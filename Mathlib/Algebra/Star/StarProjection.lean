@@ -15,6 +15,9 @@ set_option doc.verso.suggestions false
 # Star projections
 
 This file defines star projections, which are self-adjoint idempotents.
+Equivalently, `p` is a star projection if and only if `star p * p = p`
+(equivalently, `p * star p = p`) - see `isStarProjection_iff_star_mul_self_eq_self`
+and `isStarProjection_iff_mul_star_self_eq_self`.
 
 In star-ordered rings, star projections are non-negative.
 (See `IsStarProjection.nonneg` in `Mathlib/Algebra/Order/Star/Basic.lean`.)
@@ -40,6 +43,20 @@ variable {p q : R}
 lemma _root_.isStarProjection_iff' [Mul R] [Star R] :
     IsStarProjection p ↔ p * p = p ∧ star p = p :=
   isStarProjection_iff _
+
+lemma _root_.isStarProjection_iff_star_mul_self_eq_self [Mul R] [StarMul R] :
+    IsStarProjection p ↔ star p * p = p := by
+  refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
+  · simp [h.isSelfAdjoint.star_eq, h.isIdempotentElem.eq]
+  · have : star p = p := by rw [← h]; simp
+    grind [isStarProjection_iff']
+
+lemma _root_.isStarProjection_iff_mul_star_self_eq_self [Mul R] [StarMul R] :
+    IsStarProjection p ↔ p * star p = p := by
+  refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
+  · simp [h.isSelfAdjoint.star_eq, h.isIdempotentElem.eq]
+  · have : star p = p := by rw [← h]; simp
+    grind [isStarProjection_iff']
 
 theorem isStarNormal [Mul R] [Star R]
     (hp : IsStarProjection p) : IsStarNormal p :=
