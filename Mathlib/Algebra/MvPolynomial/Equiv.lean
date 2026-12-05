@@ -860,9 +860,8 @@ lemma Polynomial.toMvPolynomial_inj {i : σ} {p q : R[X]} :
   ⟨fun h ↦ Polynomial.toMvPolynomial_injective i h, fun h ↦ by rw [h]⟩
 
 lemma Polynomial.toMvPolynomial_eq_rename_optionEquivLeft_symm (p : R[X]) (i : σ) :
-    p.toMvPolynomial i = MvPolynomial.rename (fun _ : Option Empty ↦ i)
-      ((MvPolynomial.optionEquivLeft R Empty).symm
-        (p.mapEquiv (MvPolynomial.isEmptyAlgEquiv R Empty).symm)) := by
+    p.toMvPolynomial i = ((MvPolynomial.optionEquivLeft R Empty).symm
+      (p.mapEquiv (MvPolynomial.isEmptyAlgEquiv R Empty).symm)).rename fun _ ↦ i := by
   induction p using Polynomial.induction_on' with
   | add p q hp hq => simp_all
   | monomial n a =>
