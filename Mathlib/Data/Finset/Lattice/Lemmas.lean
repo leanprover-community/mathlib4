@@ -98,6 +98,21 @@ theorem induction_on_union (P : Finset α → Finset α → Prop) (symm : ∀ {a
   rw [Finset.insert_eq]
   exact union_of singletons (symm hi)
 
+@[simp] lemma union_eq_empty : s ∪ t = ∅ ↔ s = ∅ ∧ t = ∅ := sup_eq_bot_iff
+@[simp] lemma union_nonempty : (s ∪ t).Nonempty ↔ s.Nonempty ∨ t.Nonempty :=
+  mod_cast Set.union_nonempty (α := α) (s := s) (t := t)
+
+theorem insert_union_comm (s t : Finset α) (a : α) : insert a s ∪ t = s ∪ insert a t := by
+  rw [insert_union, union_insert]
+
+@[simp, norm_cast] theorem coe_foldr_union (l : List (Finset α)) (s : Finset α) :
+    ((l.foldr (· ∪ ·) s : Finset α) : Set α) = (l.map (↑)).foldr (· ∪ ·) (s : Set α) := by
+  induction l <;> simp_all
+
+@[simp, norm_cast] theorem coe_foldl_union (l : List (Finset α)) (s : Finset α) :
+    ((l.foldl (· ∪ ·) s : Finset α) : Set α) = (l.map (↑)).foldl (· ∪ ·) (s : Set α) := by
+  induction l generalizing s <;> simp_all
+
 /-! #### inter -/
 
 theorem inter_empty (s : Finset α) : s ∩ ∅ = ∅ := by simp
@@ -160,12 +175,13 @@ lemma inter_singleton {a : α} {s : Finset α} :
     s ∩ {a} = if a ∈ s then {a} else ∅ := by
   split_ifs with h <;> simp [h]
 
-@[simp] lemma union_eq_empty : s ∪ t = ∅ ↔ s = ∅ ∧ t = ∅ := sup_eq_bot_iff
-@[simp] lemma union_nonempty : (s ∪ t).Nonempty ↔ s.Nonempty ∨ t.Nonempty :=
-  mod_cast Set.union_nonempty (α := α) (s := s) (t := t)
+@[simp, norm_cast] theorem coe_foldr_inter (l : List (Finset α)) (s : Finset α) :
+    ((l.foldr (· ∩ ·) s : Finset α) : Set α) = (l.map (↑)).foldr (· ∩ ·) (s : Set α) := by
+  induction l <;> simp_all
 
-theorem insert_union_comm (s t : Finset α) (a : α) : insert a s ∪ t = s ∪ insert a t := by
-  rw [insert_union, union_insert]
+@[simp, norm_cast] theorem coe_foldl_inter (l : List (Finset α)) (s : Finset α) :
+    ((l.foldl (· ∩ ·) s : Finset α) : Set α) = (l.map (↑)).foldl (· ∩ ·) (s : Set α) := by
+  induction l generalizing s <;> simp_all
 
 end Lattice
 
