@@ -20,31 +20,27 @@ import Mathlib.LinearAlgebra.Matrix.Cartan.Classification.TypeE
 We prove that every indecomposable finite Cartan matrix is, after relabelling its index set, one
 of `Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂`.
 
-## Strategy
+## Proof outline
 
-We induct on the number of indices and remove one index at a time.
+We use induction on the number of indices.
 
-1. Some index `v` is a *leaf*: it is joined to exactly one other index `u`
-   (`Matrix.IsFiniteCartan.exists_ne_and_apply_ne_zero_and`). Removing a leaf does not disconnect
-   the Dynkin diagram `Matrix.dynkinGraph`
-   (`SimpleGraph.Connected.induce_compl_singleton_of_degree_eq_one`), so by
-   induction the rest of the matrix is one of the listed matrices `K`.
-2. Our matrix is then `addLeaf K u a b` after relabelling, where `a = M u v` and `b = M v u`.
-3. For each listed `K` we go through the possible positions `u` and bonds `(a, b)` (files
-   `Classification/TypeA.lean`, …, `Classification/Exceptional.lean`). Each result is either
-   again in the list, or it is ruled out by one of two tests:
-   * the *master inequality* (`Matrix.IsFiniteCartan.sum_mul_lt_four_of_path`, used through
-     `Matrix.IsFiniteCartan.bonds_lt_four` and `Matrix.IsFiniteCartan.path_bonds_lt_four`): the
-     bonds leaving a path of simple bonds number fewer than four (this handles too many bonds at
-     an index, two branch points, two double bonds, and a branch point together with a double
-     bond, whatever their distance);
-   * a *null vector*: a principal submatrix with a non-zero kernel vector has determinant zero,
-     contradicting `Matrix.IsFiniteCartan.det_pos` (this handles the affine diagrams of type
-     `E₆`, `E₇`, `E₈` and `F₄`, which occur when an arm becomes too long).
+1. Some index `v` is joined to exactly one other index `u`, by
+   `Matrix.IsFiniteCartan.exists_ne_and_apply_ne_zero_and`. Removing `v` does not disconnect the
+   Dynkin diagram `Matrix.dynkinGraph`, by
+   `SimpleGraph.Connected.induce_compl_singleton_of_degree_eq_one`, so by induction the
+   remaining matrix is a relabelling of one of the matrices `K` above.
+2. After relabelling, `M` is `addLeaf K u a b`, where `a = M u v` and `b = M v u`.
+3. For each `K`, the files `Classification/TypeA.lean`, …, `Classification/Exceptional.lean`
+   check all possible `u`, `a` and `b`. Either the result has Dynkin type, or it is not a finite
+   Cartan matrix because
+   * a path of simple bonds has at least four bonds to the other indices, contradicting
+     `Matrix.IsFiniteCartan.sum_mul_lt_four_of_path`, or
+   * it contains one of the affine diagrams `E₆⁽¹⁾`, `E₇⁽¹⁾`, `E₈⁽¹⁾`, `F₄⁽¹⁾`, whose matrices have
+     non-trivial kernel, contradicting `Matrix.IsFiniteCartan.det_pos`.
 
-Compared with Humphreys §11.4, step 3 replaces the shape theorem and the recognition of the shape:
-since the new index is always attached to a matrix that we already know explicitly, the
-relabelling `e : ι ≃ Fin n` is built one index at a time.
+Unlike [humphreys1972] §11.4, we do not first determine the possible shapes of the Dynkin
+diagram: since `K` is known explicitly at each step, the relabelling is built one index at a
+time.
 
 ## Main results
 
@@ -67,8 +63,8 @@ variable {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq
 
 /-! ### The Dynkin diagram -/
 
-/-- The Dynkin diagram of `M`, forgetting the multiplicities of the bonds: distinct indices `i` and
-`j` are adjacent if `M i j ≠ 0` or `M j i ≠ 0`. -/
+/-- The Dynkin diagram of `M`, without multiplicities. Distinct indices `i` and `j` are adjacent if
+`M i j ≠ 0` or `M j i ≠ 0`. -/
 def dynkinGraph (M : Matrix ι ι ℤ) : SimpleGraph ι := .fromRel fun i j ↦ M i j ≠ 0
 
 omit [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] in
@@ -112,8 +108,9 @@ namespace IsFiniteCartan
 variable {M : Matrix ι ι ℤ} (hM : M.IsFiniteCartan)
 include hM
 
-/-- If `v` is a leaf with neighbour `u` and the rest of the matrix is the listed matrix `K`, then
-our matrix is `addLeaf K u a b` after relabelling. -/
+/-- Let `v` be joined only to `u`, and suppose that removing `v` from `M` gives a relabelling of
+`K`. If attaching a leaf to `K` gives a matrix of Dynkin type whenever it gives a finite Cartan
+matrix, then `M` has Dynkin type. -/
 lemma hasDynkinType_of_leaf {u v : ι} (huv : u ≠ v) (hu : M u v ≠ 0)
     (honly : ∀ w, w ≠ v → w ≠ u → M w v = 0) {k : ℕ} {K : Matrix (Fin k) (Fin k) ℤ}
     (e : ({v}ᶜ : Set ι) ≃ Fin k)
@@ -165,8 +162,7 @@ lemma isIndecomposable_of_reindex {k : ℕ} {X : Matrix κ κ ℤ} {K : Matrix (
 end IsFiniteCartan
 
 universe u in
-/-- The induction behind the classification: remove a leaf, classify the rest, and attach the
-leaf back. -/
+/-- An indecomposable finite Cartan matrix with `n` indices has Dynkin type. -/
 theorem IsFiniteCartan.hasDynkinType (n : ℕ) :
     ∀ {ι : Type u} [Fintype ι] [DecidableEq ι], Fintype.card ι = n →
     ∀ {M : Matrix ι ι ℤ}, M.IsFiniteCartan → M.IsIndecomposable → M.HasDynkinType := by
@@ -180,7 +176,7 @@ theorem IsFiniteCartan.hasDynkinType (n : ℕ) :
     ext i j
     fin_cases i; fin_cases j
     simp [A, hM.diag]
-  -- Remove a leaf `v`, joined only to `u`.
+  -- remove an index `v` joined only to `u`
   have : Nontrivial ι := Fintype.one_lt_card_iff_nontrivial.mp (by lia)
   obtain ⟨v, u, hvu, hvu', hleaf⟩ := hM.exists_ne_and_apply_ne_zero_and hM'
   have huv : u ≠ v := hvu.symm
@@ -202,7 +198,7 @@ theorem IsFiniteCartan.hasDynkinType (n : ℕ) :
     rw [Fintype.card_compl_set]
     simp [hn]
   have hXD := ih (n - 1) (by lia) hL (hM.submatrix Subtype.val_injective) hX'
-  -- `M` is a listed matrix with the leaf `v` attached: apply the step for that matrix
+  -- `M` is obtained by attaching `v` to `K`
   have hleaf {k : ℕ} {K : Matrix (Fin k) (Fin k) ℤ} :=
     hM.hasDynkinType_of_leaf (K := K) huv hu honly
   rcases hXD with ⟨k, e, he⟩ | ⟨k, e, he⟩ | ⟨k, e, he⟩ | ⟨k, e, he⟩ | ⟨e, he⟩ | ⟨e, he⟩ |
