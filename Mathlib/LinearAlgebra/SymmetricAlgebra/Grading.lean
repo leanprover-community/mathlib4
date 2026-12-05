@@ -33,11 +33,12 @@ variable (R M) in
 primarily an auxiliary construction used to provide `SymmetricAlgebra.gradedAlgebra`. -/
 nonrec def GradedAlgebra.ι : M →ₗ[R] ⨁ i : ℕ, ↥(LinearMap.range (ι R M) ^ i) :=
   DirectSum.lof R ℕ _ 1 ∘ₗ
-    (ι R M).codRestrict _ fun m => (pow_one _).ge (LinearMap.mem_range_self _ m)
+    (ι R M).codRestrict _ fun m => by simpa only [pow_one] using LinearMap.mem_range_self _ m
 
 theorem GradedAlgebra.ι_apply (m : M) :
     GradedAlgebra.ι R M m =
-      DirectSum.of _ 1 ⟨SymmetricAlgebra.ι R M m, (pow_one _).ge (LinearMap.mem_range_self _ m)⟩ :=
+      DirectSum.of _ 1
+        ⟨SymmetricAlgebra.ι R M m, by simpa only [pow_one] using LinearMap.mem_range_self _ m⟩ :=
   rfl
 
 /-- The symmetric algebra is graded by the powers of the image of `SymmetricAlgebra.ι R M`. -/
