@@ -145,7 +145,7 @@ lemma contMDiffAt_of_rightInverse
   -- So in the charts at `g y` and `y`, the map `(hf.localInverseAt (g y)).symm` is the identity
   -- on the target of `extChartAt I y`.
   have : extChartAt I (g y) (g y) = extChartAt I y y := by
-    sorry
+    simp [hf.chartedSpaceOfRightInverse_chartAt hg, hf.localInverseAt_apply_of_eq (hg y)]
   rw [localInverseAt_symm_apply, hg y, this]
   refine contDiffWithinAt_id.congr_of_eventuallyEq_of_mem ?_ (Set.mem_range_self _)
   filter_upwards [extChartAt_target_mem_nhdsWithin y] with z hz
