@@ -18,6 +18,9 @@ import Mathlib.Tactic.FinCases
 In this file we classify solutions to the inequality
 `(p⁻¹ + q⁻¹ + r⁻¹ : ℚ) > 1`, for positive natural numbers `p`, `q`, and `r`.
 
+This inequality shows up in Lie theory,
+in the classification of Dynkin diagrams, root systems, and semisimple Lie algebras.
+
 -/
 
 /-- The **ADE Inequality**. -/
