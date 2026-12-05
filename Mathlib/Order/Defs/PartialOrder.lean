@@ -234,13 +234,15 @@ for types equipped with the discrete order. -/
 class IsDiscreteOrder (α : Type*) [p : PartialOrder α] where
   eq_of_le ⦃a b : α⦄ : a ≤ b → a = b
 
-namespace IsDiscreteOrder
+section IsDiscreteOrder
+
+export IsDiscreteOrder (eq_of_le)
 
 theorem eq_of_ge {α : Type*} [PartialOrder α] [IsDiscreteOrder α]
     ⦃a b : α⦄ (hab : b ≤ a) : a = b :=
   (eq_of_le hab).symm
 
-attribute [to_dual existing eq_of_ge] eq_of_le
+attribute [to_dual existing _root_.eq_of_ge] eq_of_le
 
 @[to_dual ge_iff_eq]
 theorem le_iff_eq {α : Type*} [PartialOrder α] [IsDiscreteOrder α]
