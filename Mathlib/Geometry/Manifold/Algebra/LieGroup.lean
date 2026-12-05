@@ -6,6 +6,7 @@ Authors: Nicolò Cavalleri
 module
 
 public import Mathlib.Geometry.Manifold.Algebra.Monoid
+public import Mathlib.Topology.GDelta.MetrizableSpace
 
 /-!
 # Lie groups
@@ -133,15 +134,39 @@ for technical reasons, see note [Design choices about smooth algebraic structure
 theorem topologicalGroup_of_lieGroup : IsTopologicalGroup G :=
   { continuousMul_of_contMDiffMul I n with continuous_inv := (contMDiff_inv I n).continuous }
 
+/-!
+Lie groups are metrizable, and hence T0, T1, ..., T6.
+
+To reduce boilerplate, we only provide metrizability (the strongest) and T2 (the most commonly
+used), rather than every possible separation condition. Proofs that require one of the other
+conditions can use `have := I.metrizableSpace` and then let typeclass inference deduce what they
+need.
+ -/
+
+include I n in
+/-- A Lie group is a metrizable space.  This is not an instance for technical reasons,
+see note [Design choices about smooth algebraic structures]. -/
+@[to_additive /-- An additive Lie group is a metrizable space. This is not an instance
+for technical reasons, see note [Design choices about smooth algebraic structures]. -/]
+theorem ModelWithCorners.metrizableSpace_of_lieGroup : TopologicalSpace.MetrizableSpace G := by
+  have : FirstCountableTopology H := I.isClosedEmbedding.firstCountableTopology
+  have : (nhds (1 : G)).IsCountablyGenerated := by
+    rw [← (chartAt H (1 : G)).symm_map_nhds_eq (mem_chart_source H (1 : G))]
+    infer_instance
+  have : T1Space G := I.t1Space G
+  have : IsTopologicalGroup G := topologicalGroup_of_lieGroup I n
+  let : UniformSpace G := IsTopologicalGroup.rightUniformSpace G
+  have : (uniformity G).IsCountablyGenerated := Filter.comap.isCountablyGenerated _ _
+  infer_instance
+
 include I n in
 /-- A Lie group is Hausdorff. This is not an instance for technical reasons,
 see note [Design choices about smooth algebraic structures]. -/
 @[to_additive /-- An additive Lie group is Hausdorff. This is not an instance
 for technical reasons, see note [Design choices about smooth algebraic structures]. -/]
-theorem ModelWithCorners.t2Space_of_lieGroup : T2Space G := by
-  have : T1Space G := I.t1Space G
-  have : IsTopologicalGroup G := topologicalGroup_of_lieGroup I n
-  infer_instance
+theorem ModelWithCorners.t2Space_of_lieGroup : T2Space G :=
+  have := I.metrizableSpace_of_lieGroup
+  inferInstance
 
 end
 
