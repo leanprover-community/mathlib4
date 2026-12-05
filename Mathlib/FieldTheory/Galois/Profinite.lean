@@ -22,7 +22,6 @@ In a field extension `K/k`
 
 * `finGaloisGroup L` : The (finite) Galois group `Gal(L/k)` associated to a
   `L : FiniteGaloisIntermediateField k K` `L`.
-
 * `finGaloisGroupMap` : For `FiniteGaloisIntermediateField` s `L₁` and `L₂` with `L₂ ≤ L₁`
   giving the restriction of `Gal(L₁/k)` to `Gal(L₂/k)`
 
@@ -36,18 +35,14 @@ In a field extension `K/k`
 
 * `InfiniteGalois.limitToAlgEquiv` : The inverse of `InfiniteGalois.algEquivToLimit`, in which
   the elements of `Gal(K/k)` are constructed pointwise.
-
 * `InfiniteGalois.mulEquivToLimit` : The mulEquiv obtained from combining the above two.
-
 * `InfiniteGalois.mulEquivToLimit_continuous` : The inverse of `InfiniteGalois.mulEquivToLimit`
   is continuous.
-
 * `InfiniteGalois.continuousMulEquivToLimit` ：The `ContinuousMulEquiv` between `Gal(K/k)` and
   `limit (asProfiniteGaloisGroupFunctor k K)` given by `InfiniteGalois.mulEquivToLimit`
 
 * `InfiniteGalois.ProfiniteGalGrp` : `Gal(K/k)` as a profinite group as there is
   a `ContinuousMulEquiv` to a `ProfiniteGrp` given above.
-
 * `InfiniteGalois.restrictNormalHomContinuous` : Any `restrictNormalHom` is continuous.
 -/
 

@@ -16,7 +16,6 @@ In this file we define the following power series:
 
 * `PowerSeries.invUnitsSub`: given `u : Rˣ`, this is the series for `1 / (u - x)`.
   It is given by `∑ n, x ^ n /ₚ u ^ (n + 1)`.
-
 * `PowerSeries.invOneSubPow`: given a commutative ring `S` and a number `d : ℕ`,
   `PowerSeries.invOneSubPow S d` is the multiplicative inverse of `(1 - X) ^ d` in `S⟦X⟧ˣ`.
   When `d` is `0`, `PowerSeries.invOneSubPow S d` will just be `1`. When `d` is positive,

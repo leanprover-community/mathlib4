@@ -30,7 +30,6 @@ In this file we have:
 * `of : α → FreeCommRing α`
 * `lift (f : α → R) : FreeCommRing α →+* R`
 * `map (f : α → β) : FreeCommRing α →+* FreeCommRing β`
-
 * `freeCommRingEquivMvPolynomialInt : FreeCommRing α ≃+* MvPolynomial α ℤ` :
     `FreeCommRing α` is isomorphic to a polynomial ring.
 

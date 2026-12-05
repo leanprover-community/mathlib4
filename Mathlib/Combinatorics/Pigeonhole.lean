@@ -55,7 +55,6 @@ docstrings instead of the names.
 ## See also
 
 * `Ordinal.infinite_pigeonhole`: pigeonhole principle for cardinals, formulated using cofinality;
-
 * `MeasureTheory.exists_nonempty_inter_of_measure_univ_lt_tsum_measure`,
   `MeasureTheory.exists_nonempty_inter_of_measure_univ_lt_sum_measure`: pigeonhole principle in a
   measure space.

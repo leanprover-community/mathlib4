@@ -39,9 +39,7 @@ Notation used here:
 Definitions in the file:
 
 * `Subgroup G` : the type of subgroups of a group `G`
-
 * `AddSubgroup A` : the type of subgroups of an additive group `A`
-
 * `Subgroup.subtype` : the natural group homomorphism from a subgroup of group `G` to `G`
 
 ## Implementation notes
