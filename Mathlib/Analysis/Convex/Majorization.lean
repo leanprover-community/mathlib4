@@ -835,7 +835,7 @@ private lemma exists_tStepList_of_majorizesFin {a b : Fin n → K}
     (ha : Antitone a) (hb : Antitone b) (majorizes : MajorizesFin a b) :
     ∃ steps : List (TStep (Fin n) K), ValidChain b steps ∧ applyChain b steps = a ∧
       steps.length ≤ discrepancy a b :=
-  ⟨(tStepList ha hb majorizes).1, (tStepList ha hb majorizes).2⟩
+  ⟨(tStepList ha hb majorizes).val, (tStepList ha hb majorizes).property⟩
 
 omit [IsStrictOrderedRing K] in
 /-- A valid list of T-transform steps carrying `b` to `a` gives the `ReflTransGen` chain. -/
@@ -900,7 +900,7 @@ data. -/
       ((b ∘ e.symm) ∘ sortDesc (b ∘ e.symm)) :=
     (comp_perm_majorizesFin_iff.trans majorizesFin_comp_perm_iff).mpr maj
   let r := tStepList (Tuple.antitone_sortDesc _) (Tuple.antitone_sortDesc _) maj'
-  ⟨r.1, r.2.1, r.2.2.1⟩
+  ⟨r.val, r.property.1, r.property.2.1⟩
 
 /-- `∃`-form of `majorizesTStepList`. -/
 lemma majorizes_exists_tStepList {ι} [Fintype ι] (e : ι ≃ Fin (Fintype.card ι))
@@ -909,7 +909,7 @@ lemma majorizes_exists_tStepList {ι} [Fintype ι] (e : ι ≃ Fin (Fintype.card
       ValidChain ((b ∘ e.symm) ∘ sortDesc (b ∘ e.symm)) steps ∧
       applyChain ((b ∘ e.symm) ∘ sortDesc (b ∘ e.symm)) steps
         = (a ∘ e.symm) ∘ sortDesc (a ∘ e.symm) :=
-  ⟨(majorizesTStepList e a b h).1, (majorizesTStepList e a b h).2⟩
+  ⟨(majorizesTStepList e a b h).val, (majorizesTStepList e a b h).property⟩
 
 end Majorization
 
