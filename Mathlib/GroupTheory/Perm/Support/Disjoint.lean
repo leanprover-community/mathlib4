@@ -48,14 +48,16 @@ instance stdSymm : Std.Symm (α := Perm α) Perm.Disjoint where
 
 @[deprecated (since := "2026-06-10")] alias symmetric := stdSymm
 
-theorem of_apply_left_ne (h : f.Disjoint g) {x} (hf : f x ≠ x) : g x = x := by grind
+theorem apply_right_eq_of_apply_left_ne (h : f.Disjoint g) {x} (hf : f x ≠ x) : g x = x := by
+  grind
 
-theorem of_apply_right_ne (h : f.Disjoint g) {x} (hg : g x ≠ x) : f x = x := by grind
+theorem apply_left_eq_of_apply_right_ne (h : f.Disjoint g) {x} (hg : g x ≠ x) : f x = x := by
+  grind
 
 theorem commute (h : f.Disjoint g) : Commute f g := h.elim fun H => Equiv.ext fun x => by
   rcases H x with hf | hg <;> [rcases H (g x); rcases H (f x)] <;> simp_all
 
-theorem eq_one (h : f.Disjoint f) : f = 1 := h.elim fun H => Equiv.ext fun x => (H x).elim id id
+theorem eq_one (h : f.Disjoint f) : f = 1 := Equiv.ext fun x => (h.fixed x).elim id id
 
 theorem inv_left (h : f.Disjoint g) : f⁻¹.Disjoint g := by grind [inv_eq_iff_eq]
 
@@ -72,8 +74,8 @@ theorem conj (h : f.Disjoint g) (σ : Perm α) : (σ * f * σ⁻¹).Disjoint (σ
   grind [mul_apply, inv_eq_iff_eq]
 
 theorem apply_apply_eq_iff (h : f.Disjoint g) {x} :
-    f (g x) = x ↔ f x = x ∧ g x = x := h.elim fun H =>
-  ⟨by rcases H x <;> grind [f.apply_eq_iff_eq], fun ⟨hf, hg⟩ => hg.symm ▸ hf.symm ▸ rfl⟩
+    f (g x) = x ↔ f x = x ∧ g x = x :=
+  ⟨by rcases h.fixed x <;> grind [f.apply_eq_iff_eq], fun ⟨hf, hg⟩ => hg.symm ▸ hf.symm ▸ rfl⟩
 
 theorem mul_apply_eq_iff (h : f.Disjoint g) {x} :
     (f * g) x = x ↔ f x = x ∧ g x = x := h.apply_apply_eq_iff
@@ -94,9 +96,18 @@ theorem extendDomain (h : f.Disjoint g) {β} {p : β → Prop} [DecidablePred p]
 
 end Disjoint
 
+theorem exists_apply_ne_and_apply_ne_of_not_disjoint (h : ¬ f.Disjoint g) :
+    ∃ x, f x ≠ x ∧ g x ≠ x := by simpa [disjoint_def] using h
+
+theorem not_disjoint_of_apply_ne_of_apply_ne {x} (hf : f x ≠ x) (hg : g x ≠ x) : ¬ f.Disjoint g :=
+  fun h => hg (h.apply_right_eq_of_apply_left_ne hf)
+
+theorem not_disjoint_iff_exists_apply_ne_and_apply_ne : ¬ f.Disjoint g ↔ ∃ x, f x ≠ x ∧ g x ≠ x :=
+  ⟨exists_apply_ne_and_apply_ne_of_not_disjoint,
+    fun ⟨_, hf, hg⟩ => not_disjoint_of_apply_ne_of_apply_ne hf hg⟩
+
 theorem disjoint_iff_isFixedPt_coe_or_isFixedPt_coe : f.Disjoint g ↔
-    ∀ x, (⇑f).IsFixedPt x ∨ (⇑g).IsFixedPt x := by
-  unfold Function.IsFixedPt; grind
+    ∀ x, (⇑f).IsFixedPt x ∨ (⇑g).IsFixedPt x := disjoint_def f g
 
 theorem disjoint_comm : f.Disjoint g ↔ g.Disjoint f := ⟨Disjoint.symm, Disjoint.symm⟩
 
