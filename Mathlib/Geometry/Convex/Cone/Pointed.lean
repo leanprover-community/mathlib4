@@ -386,6 +386,19 @@ lemma salient_iff_inter_neg_eq_singleton (C : PointedCone R E) :
 
 end Salient
 
+section StrictlyPositive
+
+variable [Ring R] [PartialOrder R] [IsOrderedRing R] [AddCommGroup E] [Module R E]
+  [FunLike F E R] [AddMonoidHomClass F E R]
+
+/-- A cone is salient if some additive map is positive on its nonzero elements. -/
+lemma isPointed_of_forall_pos (C : PointedCone R E) {f : F} (hf : ∀ x ∈ C, x ≠ 0 → 0 < f x) :
+    C.IsPointed :=
+  fun x hx hnx ↦ by_contra fun hx0 ↦
+    (hf x hx hx0).not_gt (by simpa using hf (-x) hnx (neg_ne_zero.mpr hx0))
+
+end StrictlyPositive
+
 section DirectedOrderRing
 
 variable {R : Type*} [Ring R] [PartialOrder R] [IsDirectedOrder R] [IsOrderedRing R]
