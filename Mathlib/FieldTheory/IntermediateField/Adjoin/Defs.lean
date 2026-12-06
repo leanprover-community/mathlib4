@@ -196,17 +196,17 @@ theorem sSup_toSubfield (S : Set (IntermediateField F E)) (hS : S.Nonempty) :
 
 @[simp, norm_cast]
 theorem coe_iInf {ι : Sort*} (S : ι → IntermediateField F E) : (↑(iInf S) : Set E) = ⋂ i, S i := by
-  simp [iInf]
+  rw [iInf]; simp
 
 @[simp]
 theorem iInf_toSubalgebra {ι : Sort*} (S : ι → IntermediateField F E) :
     (iInf S).toSubalgebra = ⨅ i, (S i).toSubalgebra :=
-  SetLike.coe_injective <| by simp [iInf]
+  SetLike.coe_injective <| by rw [iInf]; simp
 
 @[simp]
 theorem iInf_toSubfield {ι : Sort*} (S : ι → IntermediateField F E) :
     (iInf S).toSubfield = ⨅ i, (S i).toSubfield :=
-  SetLike.coe_injective <| by simp [iInf]
+  SetLike.coe_injective <| by rw [iInf]; simp
 
 @[simp]
 theorem iSup_toSubfield {ι : Sort*} [Nonempty ι] (S : ι → IntermediateField F E) :

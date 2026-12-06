@@ -94,7 +94,7 @@ theorem Antitone.tendsto_mulIndicator {ι} [Preorder ι] [One β] (s : ι → Se
 @[to_additive]
 theorem mulIndicator_biUnion_finset_eventuallyEq {ι} [One β] (s : ι → Set α) (f : α → β) (a : α) :
     (fun n : Finset ι => mulIndicator (⋃ i ∈ n, s i) f a) =ᶠ[atTop]
-      fun _ ↦ mulIndicator (iUnion s) f a := by
+      fun _ ↦ mulIndicator (iSup s) f a := by
   rw [iUnion_eq_iUnion_finset s]
   apply Monotone.mulIndicator_eventuallyEq_iUnion
   exact fun _ _ ↦ biUnion_subset_biUnion_left
@@ -102,7 +102,7 @@ theorem mulIndicator_biUnion_finset_eventuallyEq {ι} [One β] (s : ι → Set �
 @[to_additive]
 theorem tendsto_mulIndicator_biUnion_finset {ι} [One β] (s : ι → Set α) (f : α → β) (a : α) :
     Tendsto (fun n : Finset ι => mulIndicator (⋃ i ∈ n, s i) f a) atTop
-      (pure <| mulIndicator (iUnion s) f a) :=
+      (pure <| mulIndicator (iSup s) f a) :=
   tendsto_pure.2 <| mulIndicator_biUnion_finset_eventuallyEq s f a
 
 @[to_additive]
