@@ -45,6 +45,17 @@ lemma Algebra.Generators.defaultHom_eq_homOfComm [Algebra S T] :
   ext
   simp [HomOfComm]
 
+lemma Algebra.Generators.homOfComm_cotangentSpace_map_cotangentSpaceBasis [Algebra S T]
+    [IsScalarTower R S T] (f : ιS → ιT) (comm : GT.val ∘ f = algebraMap S T ∘ GS.val) (i : ιS) :
+    (Extension.CotangentSpace.map (GS.HomOfComm GT f comm).toExtensionHom)
+      (GS.cotangentSpaceBasis i) = GT.cotangentSpaceBasis (f i) := by
+  simp only [cotangentSpaceBasis_apply]
+  apply (Algebra.Extension.CotangentSpace.map_tmul _ _ _).trans
+  simp only [map_one]
+  congr
+  rw [Generators.homOfComm_toExtensionHom_toAlgHom]
+  exact MvPolynomial.rename_X _ _
+
 lemma Algebra.Generators.homOfComm_cotangentSpace_map_eq [Algebra S T] [IsScalarTower R S T]
     (f : ιS → ιT) (comm : GT.val ∘ f = algebraMap S T ∘ GS.val) :
     Extension.CotangentSpace.map (Generators.HomOfComm GS GT f comm).toExtensionHom =
@@ -53,19 +64,7 @@ lemma Algebra.Generators.homOfComm_cotangentSpace_map_eq [Algebra S T] [IsScalar
     GS.cotangentSpaceBasis.repr.toLinearMap := by
   rw [← LinearEquiv.comp_toLinearMap_symm_eq]
   ext i
-  simp only [LinearMap.comp_apply, Finsupp.lsingle_apply]
-  have : (Extension.CotangentSpace.map (GS.HomOfComm GT f comm).toExtensionHom)
-    (GS.cotangentSpaceBasis i) = GT.cotangentSpaceBasis (f i) := by
-    simp only [cotangentSpaceBasis_apply]
-    apply (Algebra.Extension.CotangentSpace.map_tmul _ _ _).trans
-    simp only [map_one]
-    congr
-    rw [Generators.homOfComm_toExtensionHom_toAlgHom]
-    exact MvPolynomial.rename_X _ _
-  simp only [Module.Basis.coe_repr_symm, Finsupp.linearCombination_single, linearMap_apply, this,
-    LinearEquiv.restrictScalars_toLinearMap, Finsupp.lmapDomain_apply, one_smul, map_one,
-    Finsupp.mapDomain_single, Finsupp.mapRange.linearMap_apply, Finsupp.mapRange_single]
-  exact ((Finsupp.linearCombination_single T _ _).trans (one_smul T _)).symm
+  simp [Algebra.Generators.homOfComm_cotangentSpace_map_cotangentSpaceBasis GS GT f comm i]
 
 variable (R S T) in
 lemma Algebra.Generators.defaultHom_cotangentSpace_map_injective_of_injective [Algebra S T]
