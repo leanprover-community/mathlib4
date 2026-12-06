@@ -93,13 +93,13 @@ variable {M : Matrix ι ι ℤ} (hM : M.IsFiniteCartan)
 include hM
 
 /-- Suppose that `v` is joined only to `u`, that removing `v` from `M` gives a relabelling of `K`,
-and that every finite Cartan matrix of the form `addLeaf K u' a b` has Dynkin type. Then `M` has
-Dynkin type. -/
+and that every finite Cartan matrix of the form `addLeaf K u' a b` with `a ≠ 0` has Dynkin type.
+Then `M` has Dynkin type. -/
 lemma hasDynkinType_of_leaf {u v : ι} (huv : u ≠ v) (hu : M u v ≠ 0)
     (honly : ∀ w, w ≠ v → w ≠ u → M w v = 0) {k : ℕ} {K : Matrix (Fin k) (Fin k) ℤ}
     (e : ({v}ᶜ : Set ι) ≃ Fin k)
-    (he : (M.submatrix ((↑) : ({v}ᶜ : Set ι) → ι) (↑)).reindex e e = K)
-    (hstep : ∀ u' a b, (a, b) ∈ bondPairs →
+    (he : M.submatrix ((↑) : ({v}ᶜ : Set ι) → ι) (↑) = K.submatrix e e)
+    (hstep : ∀ u' a b, a ≠ 0 →
       (addLeaf K u' a b).IsFiniteCartan → (addLeaf K u' a b).HasDynkinType) :
     M.HasDynkinType := by
   have hne (j : Fin k) : (e.symm j : ι) ≠ v := (e.symm j).property
@@ -110,7 +110,8 @@ lemma hasDynkinType_of_leaf {u v : ι} (huv : u ≠ v) (hu : M u v ≠ 0)
       right_inv j := by induction j using Fin.lastCases <;> simp [hne] }
   have hE (j : Fin k) : E.symm j.castSucc = e.symm j := by simp [E]
   have hEv : E.symm (Fin.last k) = v := by simp [E]
-  have hKe (i j : Fin k) : K i j = M (e.symm i) (e.symm j) := by rw [← he]; simp
+  have hKe (i j : Fin k) : K i j = M (e.symm i) (e.symm j) := by
+    simpa using (congr_fun₂ he (e.symm i) (e.symm j)).symm
   have hiff (j : Fin k) : (e.symm j : ι) = u ↔ j = e ⟨u, huv⟩ := by
     refine ⟨fun h ↦ ?_, fun h ↦ by simp [h]⟩
     rw [← e.apply_symm_apply j]
@@ -130,17 +131,19 @@ lemma hasDynkinType_of_leaf {u v : ι} (huv : u ≠ v) (hu : M u v ≠ 0)
       · rw [(hiff i).mpr h]
       · rw [honly _ (hne i) (mt (hiff i).mp h)]
     · simp [hE, hKe]
-  exact HasDynkinType.of_reindex E (hME ▸ hstep _ _ _
-    (hM.mem_bondPairs huv hu) (hME ▸ hM.reindex E))
+  have := hstep _ _ _ hu (hME ▸ hM.reindex E)
+  rw [← hME] at this
+  exact (HasDynkinType.submatrix_iff E.symm).mp this
 
 omit hM [Fintype κ] [DecidableEq κ] in
-lemma isIndecomposable_of_reindex {k : ℕ} {X : Matrix κ κ ℤ} {K : Matrix (Fin k) (Fin k) ℤ}
-    (hX : X.IsIndecomposable) (e : κ ≃ Fin k) (he : X.reindex e e = K) : K.IsIndecomposable := by
+lemma isIndecomposable_of_eq_submatrix {k : ℕ} {X : Matrix κ κ ℤ} {K : Matrix (Fin k) (Fin k) ℤ}
+    (hX : X.IsIndecomposable) (e : κ ≃ Fin k) (he : X = K.submatrix e e) :
+    K.IsIndecomposable := by
   have := Finite.of_equiv _ e.symm
   rw [isIndecomposable_iff_reflTransGen] at hX ⊢
   intro i j
   have := Relation.ReflTransGen.lift e (p := fun i j ↦ K i j ≠ 0)
-    (fun x y h ↦ by simpa [← he, onFun] using h) _ _ (hX (e.symm i) (e.symm j))
+    (fun x y h ↦ by simpa [he, onFun] using h) _ _ (hX (e.symm i) (e.symm j))
   simpa [onFun] using this
 
 end IsFiniteCartan
@@ -154,12 +157,12 @@ theorem IsFiniteCartan.hasDynkinType (n : ℕ) :
   intro ι _ _ hn M hM hM'
   obtain rfl | rfl | hn₂ : n = 0 ∨ n = 1 ∨ 2 ≤ n := by lia
   · have : IsEmpty ι := Fintype.card_eq_zero_iff.mp hn
-    exact .inl ⟨0, Fintype.equivFinOfCardEq hn, by ext i; exact i.elim0⟩
+    exact ⟨.A 0, Fintype.equivFinOfCardEq hn, by ext i; exact isEmptyElim i⟩
   · obtain ⟨x, hx⟩ := Fintype.card_eq_one_iff.mp hn
-    refine .inl ⟨1, Fintype.equivFinOfCardEq hn, ?_⟩
+    refine ⟨.A 1, Fintype.equivFinOfCardEq hn, ?_⟩
     ext i j
-    fin_cases i; fin_cases j
-    simp [A, hM.diag]
+    rw [hx i, hx j]
+    simp [DynkinType.cartanMatrix, DynkinType.rank, A, hM.diag]
   -- remove an index `v` joined only to `u`
   have : Nontrivial ι := Fintype.one_lt_card_iff_nontrivial.mp (by lia)
   obtain ⟨v, u, hvu, hvu', hleaf⟩ := hM.exists_ne_and_apply_ne_zero_and hM'
@@ -185,18 +188,17 @@ theorem IsFiniteCartan.hasDynkinType (n : ℕ) :
   -- `M` is obtained by attaching `v` to `K`
   have hleaf {k : ℕ} {K : Matrix (Fin k) (Fin k) ℤ} :=
     hM.hasDynkinType_of_leaf (K := K) huv hu honly
-  rcases hXD with ⟨k, e, he⟩ | ⟨k, e, he⟩ | ⟨k, e, he⟩ | ⟨k, e, he⟩ | ⟨e, he⟩ | ⟨e, he⟩ |
-    ⟨e, he⟩ | ⟨e, he⟩ | ⟨e, he⟩
-  · exact hleaf e he fun _ _ _ hab h ↦ h.hasDynkinType_addLeaf_A hab
-  · exact hleaf e he fun _ _ _ hab h ↦ h.hasDynkinType_addLeaf_B hab
-  · exact hleaf e he fun _ _ _ hab h ↦ h.hasDynkinType_addLeaf_C hab
-  · exact hleaf e he fun _ _ _ hab h ↦
-      h.hasDynkinType_addLeaf_D hab (IsFiniteCartan.isIndecomposable_of_reindex hX' e he)
-  · exact hleaf e he fun _ _ _ hab h ↦ h.hasDynkinType_addLeaf_E hab (by simp)
-  · exact hleaf e he fun _ _ _ hab h ↦ h.hasDynkinType_addLeaf_E hab (by simp)
-  · exact hleaf e he fun _ _ _ hab h ↦ h.hasDynkinType_addLeaf_E hab (by simp)
-  · exact hleaf e he fun u' _ _ hab h ↦ (not_isFiniteCartan_addLeaf_F₄ u' hab h).elim
-  · exact hleaf e he fun u' _ _ hab h ↦ (not_isFiniteCartan_addLeaf_G₂ u' hab h).elim
+  obtain ⟨t, e, he⟩ := hXD
+  refine hleaf e he ?_
+  cases t
+  · exact fun _ _ _ ha h ↦ h.hasDynkinType_addLeaf_A ha
+  · exact fun _ _ _ ha h ↦ h.hasDynkinType_addLeaf_B ha
+  · exact fun _ _ _ ha h ↦ h.hasDynkinType_addLeaf_C ha
+  · exact fun _ _ _ ha h ↦
+      h.hasDynkinType_addLeaf_D ha (IsFiniteCartan.isIndecomposable_of_eq_submatrix hX' e he)
+  all_goals try exact fun _ _ _ ha h ↦ h.hasDynkinType_addLeaf_E ha (by decide)
+  · exact fun u' _ _ ha h ↦ (not_isFiniteCartan_addLeaf_F₄ u' ha h).elim
+  · exact fun u' _ _ ha h ↦ (not_isFiniteCartan_addLeaf_G₂ u' ha h).elim
 
 /-- **Classification of finite Cartan matrices.** An indecomposable finite Cartan matrix is, after
 relabelling, one of `Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂`. -/
@@ -210,7 +212,15 @@ theorem IsFiniteCartan.exists_A_or_B_or_C_or_D_or_E_or_F_or_G {l : Type*} [Finty
     (∃ e, M.reindex e e = CartanMatrix.E 7) ∨
     (∃ e, M.reindex e e = CartanMatrix.E 8) ∨
     (∃ e, M.reindex e e = CartanMatrix.F₄) ∨
-    (∃ e, M.reindex e e = CartanMatrix.G₂) :=
-  hasDynkinType _ rfl hM hM'
+    (∃ e, M.reindex e e = CartanMatrix.G₂) := by
+  obtain ⟨t, e, rfl⟩ := hasDynkinType _ rfl hM hM'
+  have he : (t.cartanMatrix.submatrix e e).reindex e e = t.cartanMatrix := by ext; simp
+  cases t
+  exacts [.inl ⟨_, e, he⟩, .inr <| .inl ⟨_, e, he⟩, .inr <| .inr <| .inl ⟨_, e, he⟩,
+    .inr <| .inr <| .inr <| .inl ⟨_, e, he⟩, .inr <| .inr <| .inr <| .inr <| .inl ⟨e, he⟩,
+    .inr <| .inr <| .inr <| .inr <| .inr <| .inl ⟨e, he⟩,
+    .inr <| .inr <| .inr <| .inr <| .inr <| .inr <| .inl ⟨e, he⟩,
+    .inr <| .inr <| .inr <| .inr <| .inr <| .inr <| .inr <| .inl ⟨e, he⟩,
+    .inr <| .inr <| .inr <| .inr <| .inr <| .inr <| .inr <| .inr ⟨e, he⟩]
 
 end Matrix

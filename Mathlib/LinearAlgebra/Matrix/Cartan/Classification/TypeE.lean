@@ -30,17 +30,17 @@ namespace Matrix
 /-- Attaching a leaf to `3` does not give a finite Cartan matrix. -/
 private lemma not_isFiniteCartan_addLeaf_E_three {n : ℕ} {u : Fin n} {a b : ℤ} (hn : 6 ≤ n)
     (hu : u.val = 3)
-    (hab : (a, b) ∈ bondPairs) :
+    (hab : 1 ≤ a * b) :
     ¬ (addLeaf (E n) u a b).IsFiniteCartan := fun h ↦ by
   have := h.bonds_lt_four u.castSucc [Fin.castSucc ⟨1, by lia⟩, Fin.castSucc ⟨2, by lia⟩,
     Fin.castSucc ⟨4, by lia⟩, Fin.last n] (by simp [Fin.ext_iff, List.nodup_cons]; lia)
   simp [-Fin.castSucc_mk, E, Fin.ext_iff, hu] at this
-  linarith [one_le_mul_of_mem hab]
+  linarith
 
 /-- Attaching a leaf to `2` does not give a finite Cartan matrix. -/
 private lemma not_isFiniteCartan_addLeaf_E_two {n : ℕ} {u : Fin n} {a b : ℤ} (hn : 6 ≤ n)
     (hu : u.val = 2)
-    (hab : (a, b) ∈ bondPairs) :
+    (hab : 1 ≤ a * b) :
     ¬ (addLeaf (E n) u a b).IsFiniteCartan := fun h ↦ by
   have := h.path_bonds_lt_four ![Fin.castSucc ⟨2, by lia⟩, Fin.castSucc ⟨3, by lia⟩]
     (injective_pair_iff_ne.mpr (by simp [Fin.ext_iff]))
@@ -50,12 +50,12 @@ private lemma not_isFiniteCartan_addLeaf_E_two {n : ℕ} {u : Fin n} {a b : ℤ}
     (by simp [Fin.ext_iff, List.nodup_cons]; lia)
     (by rintro ⟨t, _⟩ hp ⟨i, rfl⟩; fin_cases i <;> simp [-Fin.castSucc_mk] at hp)
   simp [-Fin.castSucc_mk, E, Fin.ext_iff, hu] at this
-  linarith [one_le_mul_of_mem hab]
+  linarith
 
 /-- Attaching a leaf to `u` with `4 ≤ u ≤ n - 2` does not give a finite Cartan matrix. -/
 private lemma not_isFiniteCartan_addLeaf_E_long_arm {n : ℕ} {u : Fin n} {a b : ℤ}
     (hu₁ : 4 ≤ u.val) (hu₂ : u.val + 2 ≤ n)
-    (hab : (a, b) ∈ bondPairs) :
+    (hab : 1 ≤ a * b) :
     ¬ (addLeaf (E n) u a b).IsFiniteCartan := fun h ↦ by
   have := h.path_bonds_lt_four (k := u - 3) (fun t ↦ Fin.castSucc ⟨3 + t, by lia⟩)
     (fun s t hst ↦ by simpa [Fin.ext_iff] using hst)
@@ -66,7 +66,7 @@ private lemma not_isFiniteCartan_addLeaf_E_long_arm {n : ℕ} {u : Fin n} {a b :
     (by rintro ⟨t, _⟩ hp ⟨i, rfl⟩; simp [-Fin.castSucc_mk] at hp; lia)
   simp [-Fin.castSucc_mk, E, Fin.ext_iff, show 3 + (u.val - 3) = u by lia,
     show 2 ≤ u.val by lia] at this
-  linarith [one_le_mul_of_mem hab]
+  linarith
 
 /-- Attaching a leaf to `0` by a multiple bond does not give a finite Cartan matrix. -/
 private lemma not_isFiniteCartan_addLeaf_E_zero_of_two_le_mul {n : ℕ} {u : Fin n} {a b : ℤ}
@@ -158,38 +158,41 @@ private lemma not_isFiniteCartan_addLeaf_E_eight_last :
 
 /-- If `n ∈ {6, 7, 8}` and `addLeaf (E n) u a b` is a finite Cartan matrix, it has Dynkin type. -/
 theorem IsFiniteCartan.hasDynkinType_addLeaf_E {n : ℕ} {u : Fin n} {a b : ℤ}
-    (h : (addLeaf (E n) u a b).IsFiniteCartan)
-    (hab : (a, b) ∈ bondPairs)
+    (h : (addLeaf (E n) u a b).IsFiniteCartan) (ha : a ≠ 0)
     (hn : n = 6 ∨ n = 7 ∨ n = 8) :
     (addLeaf (E n) u a b).HasDynkinType := by
   have hn6 : 6 ≤ n := by lia
   have := u.isLt
+  have hab : a = -1 ∧ b = -1 ∨ 2 ≤ a * b := by
+    have := h.pair_apply_apply_mem_set (Fin.castSucc_ne_last u)
+    rw [addLeaf_castSucc_last, addLeaf_last_castSucc] at this
+    grind
   obtain hu | hu | hu | hu | hu | hu : u.val = 0 ∨ u.val = 1 ∨ u.val = 2 ∨ u.val = 3 ∨
       4 ≤ u.val ∧ u.val + 2 ≤ n ∨ u.val + 1 = n := by lia
   -- leaf at `0`
-  · obtain ⟨rfl, rfl⟩ | hm := eq_neg_one_or_two_le_mul_of_mem hab
+  · obtain ⟨rfl, rfl⟩ | hm := hab
     · obtain rfl | hn := hn
       · obtain rfl : u = 0 := Fin.ext hu
-        exact .of_eq_submatrix _ addLeaf_E_six_zero_eq hasDynkinType_E_seven
+        exact ⟨.E₇, .of_eq_submatrix _ addLeaf_E_six_zero_eq (isOfType_cartanMatrix .E₇)⟩
       · exact (not_isFiniteCartan_addLeaf_E_zero hn hu h).elim
     · exact (not_isFiniteCartan_addLeaf_E_zero_of_two_le_mul hn6 hu hm h).elim
   -- leaf at `1`
-  · obtain ⟨rfl, rfl⟩ | hm := eq_neg_one_or_two_le_mul_of_mem hab
+  · obtain ⟨rfl, rfl⟩ | hm := hab
     · exact (not_isFiniteCartan_addLeaf_E_one hn hu h).elim
     · exact (not_isFiniteCartan_addLeaf_E_one_of_two_le_mul hn6 hu hm h).elim
   -- leaf at `2`
-  · exact (not_isFiniteCartan_addLeaf_E_two hn6 hu hab h).elim
+  · exact (not_isFiniteCartan_addLeaf_E_two hn6 hu (by grind) h).elim
   -- leaf at `3`
-  · exact (not_isFiniteCartan_addLeaf_E_three hn6 hu hab h).elim
+  · exact (not_isFiniteCartan_addLeaf_E_three hn6 hu (by grind) h).elim
   -- leaf at `4 ≤ u ≤ n - 2`
-  · exact (not_isFiniteCartan_addLeaf_E_long_arm hu.1 hu.2 hab h).elim
+  · exact (not_isFiniteCartan_addLeaf_E_long_arm hu.1 hu.2 (by grind) h).elim
   -- leaf at `n - 1`
-  · obtain ⟨rfl, rfl⟩ | hm := eq_neg_one_or_two_le_mul_of_mem hab
+  · obtain ⟨rfl, rfl⟩ | hm := hab
     · obtain rfl | rfl | rfl := hn
       · obtain rfl : u = 5 := Fin.ext (by simp; lia)
-        exact .of_eq_submatrix _ addLeaf_E_six_last_eq hasDynkinType_E_seven
+        exact ⟨.E₇, .of_eq_submatrix _ addLeaf_E_six_last_eq (isOfType_cartanMatrix .E₇)⟩
       · obtain rfl : u = 6 := Fin.ext (by simp; lia)
-        exact .of_eq_submatrix _ addLeaf_E_seven_last_eq hasDynkinType_E_eight
+        exact ⟨.E₈, .of_eq_submatrix _ addLeaf_E_seven_last_eq (isOfType_cartanMatrix .E₈)⟩
       · obtain rfl : u = 7 := Fin.ext (by simp; lia)
         exact (not_isFiniteCartan_addLeaf_E_eight_last h).elim
     · exact (not_isFiniteCartan_addLeaf_E_last_of_two_le_mul hn6 hu hm h).elim
