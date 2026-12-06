@@ -159,9 +159,15 @@ def selmerGroup : Subgroup <| K/n where
   mul_mem' hx hy v hv := by rw [map_mul, hx v hv, hy v hv, one_mul]
   inv_mem' hx v hv := by rw [map_inv, hx v hv, inv_one]
 
--- TODO: add a delaborator.
 @[inherit_doc selmerGroup]
 scoped notation:max K "⟮" S ", " n "⟯" => @selmerGroup _ _ _ K _ _ _ S n
+
+open Lean PrettyPrinter.Delaborator SubExpr in
+/-- Pretty printer for the notation `K⟮S, n⟯` for `IsDedekindDomain.selmerGroup`. -/
+@[app_delab selmerGroup]
+meta def delabSelmerGroup : Delab :=
+  whenNotPPOption getPPExplicit <| whenPPOption getPPNotation <| withOverApp 9 do
+    `($(← withNaryArg 3 delab)⟮$(← withNaryArg 7 delab), $(← withNaryArg 8 delab)⟯)
 
 theorem mem_selmerGroup_iff {x : K/n} : x ∈ K⟮S,n⟯ ↔ ∀ v ∉ S, v.valuationOfNeZeroMod n x = 1 :=
   .rfl
