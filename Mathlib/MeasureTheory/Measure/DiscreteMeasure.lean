@@ -444,9 +444,9 @@ lemma measurableSingletonClass_nullMeasurableSpace_of_countable :
 
 end Countable
 
-/-! ### Consequences of the three instances -/
+/-! ### Discrete s-finite measures with null measurable points -/
 
-section Three
+section SFinite
 
 variable {β : Type*} [MeasurableSpace β] (μ : Measure α) [IsDiscreteMeasure μ] [SFinite μ]
   [MeasurableSingletonClass (NullMeasurableSpace α μ)]
@@ -475,7 +475,7 @@ lemma IsDiscreteMeasure.aemeasurable (f : α → β) : AEMeasurable f μ :=
   have ⟨_, hC, hCm, hμ⟩ := IsDiscreteMeasure.exists_countable μ
   aemeasurable_of_countable hC hCm hμ f
 
-end Three
+end SFinite
 
 lemma isDiscreteMeasure_sFinite_nullMeasurable_iff (μ : Measure α) :
     (IsDiscreteMeasure μ ∧ SFinite μ ∧ MeasurableSingletonClass (NullMeasurableSpace α μ)) ↔
