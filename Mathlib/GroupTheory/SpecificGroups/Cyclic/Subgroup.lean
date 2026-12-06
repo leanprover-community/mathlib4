@@ -336,11 +336,26 @@ lemma IsCyclic.ext [Finite G] [IsCyclic G] {d : ℕ} {a b : ZMod d}
 end
 
 @[to_additive]
+theorem IsOfFinOrder.bijOn_pow_Iio_orderOf_zpowers (ha : IsOfFinOrder a) :
+    Set.BijOn (a ^ ·) (.Iio (orderOf a)) (zpowers a) :=
+  ⟨fun n _ ↦ ⟨n, zpow_natCast a n⟩, pow_injOn_Iio_orderOf, fun _ hx ↦ by
+    obtain ⟨n, rfl⟩ := ha.mem_powers_iff_mem_zpowers.2 hx
+    exact ⟨n % orderOf a, Nat.mod_lt n ha.orderOf_pos, pow_mod_orderOf a n⟩⟩
+
+@[to_additive]
+theorem bijOn_pow_Iio_orderOf_zpowers [Finite α] (a : α) :
+    Set.BijOn (a ^ ·) (.Iio (orderOf a)) (zpowers a) :=
+  (isOfFinOrder_of_finite a).bijOn_pow_Iio_orderOf_zpowers
+
+@[to_additive]
+theorem bijOn_pow_Iio_card_zpowers [Finite α] (a : α) :
+    Set.BijOn (a ^ ·) (.Iio (Nat.card (zpowers a))) (zpowers a) :=
+  Nat.card_zpowers a ▸ bijOn_pow_Iio_orderOf_zpowers a
+
+@[to_additive]
 theorem bijOn_pow_Iio_card_of_zpowers_eq_top [Finite α] (ha : zpowers a = ⊤) :
     Set.BijOn (a ^ ·) (.Iio (Nat.card α)) .univ := by
-  apply bijOn_pow_Iio_card_of_powers_eq_top
-  ext x
-  simpa [mem_powers_iff_mem_zpowers] using ha.ge (Subgroup.mem_top x)
+  simpa [ha, Subgroup.card_top] using bijOn_pow_Iio_card_zpowers a
 
 end Cyclic
 
