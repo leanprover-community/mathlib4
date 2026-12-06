@@ -127,7 +127,7 @@ lemma tateComplex.map_add (f g : X ⟶ Y) : tateComplex.map (f + g) =
 
 variable (R G) in
 /-- The functor taking a representation of `G` to its Tate complex. -/
-@[simps]
+@[implicit_reducible, simps]
 def tateComplexFunctor : Rep R G ⥤ CochainComplex (ModuleCat R) ℤ where
   obj M := tateComplex M
   map := tateComplex.map
@@ -136,6 +136,7 @@ def tateComplexFunctor : Rep R G ⥤ CochainComplex (ModuleCat R) ℤ where
     rfl
 
 /-- The functor taking a representation of `G` to its `n`-th Tate cohomology group. -/
+@[implicit_reducible]
 def tateCohomologyFunctor (n : ℤ) : Rep R G ⥤ ModuleCat R :=
   tateComplexFunctor R G ⋙ HomologicalComplex.homologyFunctor _ _ n
 
@@ -147,7 +148,6 @@ namespace TateCohomology
 
 section Exact
 
-set_option backward.isDefEq.respectTransparency false in
 instance : (tateComplexFunctor R G).PreservesZeroMorphisms where
   map_zero X Y := by simp
 
@@ -223,7 +223,6 @@ lemma δ_naturality {X1 X2 : ShortComplex (Rep R G)}
     ((tateComplexFunctor R G).mapShortComplex.map F)
     (map_tateComplexFunctor_shortExact hX1) (map_tateComplexFunctor_shortExact hX2) i (i + 1) rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The isomorphism between the `n`-th Tate cohomology and `n`-th group cohomology for `n : ℕ`
 non-zero. -/
 def isoGroupCohomology (n : ℕ) [NeZero n] :
@@ -231,7 +230,6 @@ def isoGroupCohomology (n : ℕ) [NeZero n] :
   NatIso.ofComponents (fun M ↦ (tateComplexConnectData M).homologyIsoPos _ _ rfl) fun {X Y} f ↦ by
     simp [tateCohomologyFunctor, CochainComplex.ConnectData.homologyMap_map_of_eq_succ (n := n)]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The isomorphism between the `-n-1`-th Tate cohomology and `n`-th group homology for `n : ℕ`
 non-zero. -/
 def isoGroupHomology (m : ℤ) (n : ℕ) (hmn : m = -(n + 1)) [NeZero n] :
