@@ -108,16 +108,16 @@ lemma Algebra.h1Cotangent_subsingleton_of_subalgebra
   obtain ⟨x, hx, ne0⟩ : ∃ x ∈ (Generators.self R T).toExtension.cotangentComplex.ker, x ≠ 0 :=
     (AddSubmonoid.nontrivial_iff_exists_ne_zero _).mp ntr
   rcases Extension.Cotangent.mk_surjective x with ⟨y, hy⟩
-  rcases MvPolynomial.exists_finset_rename y.1 with ⟨s, ⟨y', hy'⟩⟩
+  rcases MvPolynomial.exists_finset_rename y.val with ⟨s, ⟨y', hy'⟩⟩
   rcases h s with ⟨S, sub, hS⟩
-  obtain ⟨z, hz⟩ : ∃ (z : MvPolynomial S R), MvPolynomial.rename S.val z = y.1 := by
+  obtain ⟨z, hz⟩ : ∃ (z : MvPolynomial S R), MvPolynomial.rename S.val z = y.val := by
     use MvPolynomial.rename (Set.inclusion sub) y'
     simp only [Subalgebra.coe_val, SetLike.coe_sort_coe, MvPolynomial.rename_rename, hy']
     congr 1
   have eqcomap : (Generators.self R S).toExtension.ker = (Generators.self R T).toExtension.ker.comap
     (MvPolynomial.rename S.val) := Algebra.Extension.ker_eq_comap_of_subalgebra S
   have zmem : z ∈ (Generators.self R S).toExtension.ker := by
-    simpa [eqcomap] using! Ideal.mem_comap.mpr (hz ▸ y.2)
+    simpa [eqcomap] using! Ideal.mem_comap.mpr (hz ▸ y.property)
   let z' : (Generators.self R S).toExtension.Cotangent := Extension.Cotangent.mk ⟨z, zmem⟩
   have mapeq : Extension.Cotangent.map (Generators.HomOfCommSelf R S T).toExtensionHom z' = x := by
     rw [Algebra.Extension.Cotangent.map_mk, ← hy]
@@ -194,4 +194,4 @@ lemma Algebra.FormallySmooth.of_isTranscendentalSeparable [Algebra.IsTranscenden
   have sep := Algebra.IsTranscendentalSeparable.forall_isSeparablyGenerated
     (IntermediateField.adjoin K (s : Set L)) fg
   exact (Algebra.FormallySmooth.of_isSeparablyGenerated K
-    (IntermediateField.adjoin K (s : Set L))).2
+    (IntermediateField.adjoin K (s : Set L))).subsingleton_h1Cotangent
