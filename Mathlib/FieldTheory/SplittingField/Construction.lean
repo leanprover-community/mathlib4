@@ -30,8 +30,6 @@ definitional equalities. Then the actual `SplittingField` is defined to be a quo
 actual `SplittingField` will be a quotient of a `MvPolynomial`, it has nice instances on it.
 -/
 
-@[expose] public section
-
 noncomputable section
 
 universe u v w
@@ -41,10 +39,6 @@ variable {K : Type v} {L : Type w}
 namespace Polynomial
 
 variable [Field K] [Field L]
-
-open Polynomial
-
-section SplittingField
 
 open scoped Classical in
 /-- Non-computably choose an irreducible factor from a polynomial. -/
@@ -119,10 +113,12 @@ def SplittingFieldAuxAux (n : ℕ) : ∀ {K : Type u} [Field K], K[X] →
       let ⟨L, fL, _⟩ := ih f.removeFactor
       ⟨L, fL, (RingHom.comp (algebraMap _ _) (AdjoinRoot.of f.factor)).toAlgebra⟩
 
-/-- Auxiliary construction to a splitting field of a polynomial, which removes
+/--
+Auxiliary construction to a splitting field of a polynomial, which removes
 `n` (arbitrarily-chosen) factors. It is the type constructed in `SplittingFieldAuxAux`.
 -/
-def SplittingFieldAux (n : ℕ) {K : Type u} [Field K] (f : K[X]) : Type u :=
+-- TODO: this definition should really be private, but then `inferInstanceAs` below doesn't work.
+public def SplittingFieldAux (n : ℕ) {K : Type u} [Field K] (f : K[X]) : Type u :=
   (SplittingFieldAuxAux n f).1
 
 instance SplittingFieldAux.field (n : ℕ) {K : Type u} [Field K] (f : K[X]) :
@@ -208,9 +204,13 @@ instance (f : K[X]) : IsSplittingField K (SplittingFieldAux f.natDegree f) f :=
 
 end SplittingFieldAux
 
+public section
+
 /-- A splitting field of a polynomial. -/
 @[stacks 09HV "The construction of the splitting field."]
 def SplittingField (f : K[X]) :=
+  -- This definition is equivalent to just `SplittingFieldAux f.natDegree f`,
+  -- but defining it like that would lead to `smul` instance diamonds.
   MvPolynomial (SplittingFieldAux f.natDegree f) K ⧸
     RingHom.ker (MvPolynomial.aeval (R := K) id).toRingHom
 deriving Inhabited
@@ -222,27 +222,65 @@ variable (f : K[X])
 variable {S : Type*} [DistribSMul S K] [IsScalarTower S K K] in
 deriving instance SMul S for SplittingField f
 
-instance : CommRing (SplittingField f) := inferInstanceAs <| CommRing (_ ⧸ _)
+/--
+The coercion into a splitting field.
+
+DO NOT use directly. Use `algebraMap K (SplittingField f)` instead.
+-/
+def coe (x : K) : SplittingField f := algebraMap K (_ ⧸ _) x
+
+instance : NatCast (SplittingField f) where
+  natCast n := coe f n
+
+instance : IntCast (SplittingField f) where
+  intCast n := coe f n
+
+instance : CommRing (SplittingField f) :=
+  inferInstanceAs <| CommRing (delta% SplittingField f)
+
+/--
+The coercion into a splitting field as a ring homomorphism.
+
+DO NOT use directly. Use `algebraMap K (SplittingField f)` instead.
+-/
+@[expose, implicit_reducible]
+def coeHom : K →+* SplittingField f where
+  toFun := coe f
+  map_one' := by exact map_one _
+  map_mul' := by exact map_mul _
+  map_zero' := by exact map_zero _
+  map_add' := by exact map_add _
+
+instance {R : Type*} [CommSemiring R] [Algebra R K] :
+    Algebra R (SplittingField f) where
+  algebraMap := (coeHom f).comp (algebraMap R K)
+  commutes' := by exact Algebra.commutes (A := _ ⧸ _)
+  smul_def' := by exact Algebra.smul_def (A := _ ⧸ _)
 
 variable {R : Type*} [CommSemiring R] [Algebra R K] in
-deriving instance Algebra R, IsScalarTower R K for SplittingField f
+deriving instance IsScalarTower R K for SplittingField f
 
 instance : Algebra K f.SplittingField := inferInstance
 
 /-- The algebra equivalence with `SplittingFieldAux`,
 which we will use to construct the field structure. -/
-def algEquivSplittingFieldAux (f : K[X]) : SplittingField f ≃ₐ[K] SplittingFieldAux f.natDegree f :=
+private def algEquivSplittingFieldAux (f : K[X]) :
+    SplittingField f ≃ₐ[K] SplittingFieldAux f.natDegree f :=
   Ideal.quotientKerAlgEquivOfSurjective fun x => ⟨MvPolynomial.X x, by simp⟩
 
-instance instGroupWithZero : GroupWithZero (SplittingField f) :=
-  let e := algEquivSplittingFieldAux f
-  { inv := fun a ↦ e.symm (e a)⁻¹
-    inv_zero := by simp
-    mul_inv_cancel := fun a ha ↦ e.injective <| by simp [EmbeddingLike.map_ne_zero_iff.2 ha]
-    __ := e.surjective.nontrivial }
+@[no_expose]
+instance : Inv (SplittingField f) where
+  inv a := (algEquivSplittingFieldAux f).symm ((algEquivSplittingFieldAux f) a)⁻¹
 
-instance instField : Field (SplittingField f) where
-  __ := (inferInstance : CommRing (SplittingField f))
+instance : GroupWithZero (SplittingField f) where
+  inv_zero := by simp [Inv.inv]
+  mul_inv_cancel a ha := by
+    exact (algEquivSplittingFieldAux f).injective <| by
+      simp [Inv.inv, EmbeddingLike.map_ne_zero_iff.2 ha]
+  exists_pair_ne := by exact (algEquivSplittingFieldAux f).surjective.nontrivial.exists_pair_ne
+
+instance : Field (SplittingField f) where
+  __ := instCommRing f
   __ := instGroupWithZero f
   nnratCast q := algebraMap K _ q
   ratCast q := algebraMap K _ q
@@ -251,22 +289,23 @@ instance instField : Field (SplittingField f) where
   nnratCast_def q := by change algebraMap K _ _ = _; simp_rw [NNRat.cast_def, map_div₀, map_natCast]
   ratCast_def q := by
     change algebraMap K _ _ = _; rw [Rat.cast_def, map_div₀, map_intCast, map_natCast]
-  nnqsmul_def q x := Quotient.inductionOn x fun p ↦ congr(Quotient.mk'' $(by
-    ext; simp [MvPolynomial.algebraMap_eq, NNRat.smul_def]))
-  qsmul_def q x := Quotient.inductionOn x fun p ↦ congr(Quotient.mk'' $(by
-    ext; simp [MvPolynomial.algebraMap_eq, Rat.smul_def]))
+  nnqsmul_def q x := by
+    exact Quotient.inductionOn x fun p ↦ congr(Quotient.mk'' $(by
+      ext; simp [MvPolynomial.algebraMap_eq, NNRat.smul_def]))
+  qsmul_def q x := by
+    exact Quotient.inductionOn x fun p ↦ congr(Quotient.mk'' $(by
+      ext; simp [MvPolynomial.algebraMap_eq, Rat.smul_def]))
 
-instance instCharZero [CharZero K] : CharZero (SplittingField f) :=
+instance [CharZero K] : CharZero (SplittingField f) :=
   charZero_of_injective_algebraMap (algebraMap K _).injective
 
-instance instCharP (p : ℕ) [CharP K p] : CharP (SplittingField f) p :=
+instance (p : ℕ) [CharP K p] : CharP (SplittingField f) p :=
   charP_of_injective_algebraMap (algebraMap K _).injective p
 
-instance instExpChar (p : ℕ) [ExpChar K p] : ExpChar (SplittingField f) p :=
+instance (p : ℕ) [ExpChar K p] : ExpChar (SplittingField f) p :=
   expChar_of_injective_algebraMap (algebraMap K _).injective p
 
-instance _root_.Polynomial.IsSplittingField.splittingField (f : K[X]) :
-    IsSplittingField K (SplittingField f) f :=
+instance (f : K[X]) : IsSplittingField K (SplittingField f) f :=
   IsSplittingField.of_algEquiv _ f (algEquivSplittingFieldAux f).symm
 
 @[stacks 09HU "Splitting part"]
@@ -276,13 +315,12 @@ protected theorem splits : Splits (f.map (algebraMap K (SplittingField f))) :=
 variable [Algebra K L] (hb : Splits (f.map (algebraMap K L)))
 
 /-- Embeds the splitting field into any other field that splits the polynomial. -/
+@[expose]
 def lift : SplittingField f →ₐ[K] L :=
   IsSplittingField.lift f.SplittingField f hb
 
 theorem adjoin_rootSet : Algebra.adjoin K (f.rootSet (SplittingField f)) = ⊤ :=
   Polynomial.IsSplittingField.adjoin_rootSet _ f
-
-end SplittingField
 
 end SplittingField
 
@@ -301,12 +339,15 @@ instance [Finite K] (f : K[X]) : Finite f.SplittingField :=
 instance (f : K[X]) : Module.IsTorsionFree K f.SplittingField :=
   inferInstance
 
-/-- Any splitting field is isomorphic to `SplittingFieldAux f`. -/
+/-- Any splitting field is isomorphic to `SplittingField f`. -/
+@[expose]
 def algEquiv (f : K[X]) [h : IsSplittingField K L f] : L ≃ₐ[K] SplittingField f :=
   AlgEquiv.ofBijective (lift L f <| splits (SplittingField f) f) <|
     have := finiteDimensional L f
     ((Algebra.IsAlgebraic.of_finite K L).algHom_bijective₂ _ <| lift _ f h.splits').1
 
 end IsSplittingField
+
+end
 
 end Polynomial
