@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.QuadraticAlgebra.Discriminant
 public import Mathlib.RingTheory.Discriminant
+public import Mathlib.RingTheory.IsAdjoinRoot
 public import Mathlib.RingTheory.Polynomial.Resultant.Basic
 
 import Mathlib.Algebra.QuadraticAlgebra.NormDeterminant
@@ -33,7 +34,7 @@ This file collects ring-theoretic properties of `QuadraticAlgebra R a b` as an `
 
 public section
 
-open QuadraticAlgebra
+open QuadraticAlgebra Polynomial
 
 variable {R : Type*} [CommRing R] (a b : R)
 
@@ -71,6 +72,11 @@ theorem minpoly_omega :
   exact natDegree_le_of_degree_le (Order.le_of_lt_succ hq)
 
 end QuadraticAlgebra
+
+/-- `QuadraticAlgebra R a b` is isomorphic to $`R[X]/(X^2-bX-a)`$ via `ω ↦ X`. -/
+noncomputable def QuadraticAlgebra.isAdjoinRootMonic :
+    IsAdjoinRootMonic (QuadraticAlgebra R a b) (X ^ 2 - C b * X - C a) :=
+  QuadraticAlgebra.minpoly_omega a b ▸ .mkOfAdjoinEqTop' QuadraticAlgebra.adjoin_omega_eq_top
 
 namespace Algebra
 
