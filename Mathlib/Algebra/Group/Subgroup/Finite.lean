@@ -285,13 +285,12 @@ variable {α : Type*} [Monoid α] {a : α}
 @[to_additive]
 lemma injOn_pow_Iic_of_forall_lt_imp_ne {n : ℕ} (h : ∀ k < n, a ^ k ≠ a ^ n) :
     Set.InjOn (a ^ ·) (.Iic n) := by
-  intro i hi j hj hij
+  intro i hi j hj (hij : a ^ i = a ^ j)
   rw [Set.mem_Iic] at hi hj
   wlog hlt : i < j generalizing i j
   · exact le_antisymm (not_lt.mp fun hji ↦ hji.ne (this hj hi hij.symm hji)) (not_lt.mp hlt)
   refine (h (n - (j - i)) (by lia) ?_).elim
-  rw [show n - (j - i) = n - j + i by lia, pow_add, show a ^ i = a ^ j from hij, ← pow_add,
-    Nat.sub_add_cancel hj]
+  rw [show n - (j - i) = n - j + i by lia, pow_add, hij, ← pow_add, Nat.sub_add_cancel hj]
 
 @[to_additive]
 private lemma surjOn_pow_Iio_card_powers (a : α) [Finite (Submonoid.powers a)] :
@@ -311,9 +310,8 @@ private lemma surjOn_pow_Iio_card_powers (a : α) [Finite (Submonoid.powers a)] 
 theorem bijOn_pow_Iio_card_powers (a : α) [Finite (Submonoid.powers a)] :
     Set.BijOn (a ^ ·) (.Iio (Nat.card (Submonoid.powers a))) (Submonoid.powers a) := by
   have := Fintype.ofFinite (Submonoid.powers a)
-  have hinj := ((Fintype.bijective_iff_surjective_and_card
-    (fun k : Fin (Nat.card (Submonoid.powers a)) ↦
-      (⟨a ^ (k : ℕ), k, rfl⟩ : Submonoid.powers a))).mpr
+  let f : Fin (Nat.card (Submonoid.powers a)) → Submonoid.powers a := fun k ↦ ⟨a ^ (k : ℕ), k, rfl⟩
+  have hinj : Function.Injective f := ((Fintype.bijective_iff_surjective_and_card f).mpr
     ⟨fun ⟨_, hx⟩ ↦ let ⟨n, hn, h⟩ := surjOn_pow_Iio_card_powers a hx; ⟨⟨n, hn⟩, Subtype.ext h⟩,
       by simp [Nat.card_eq_fintype_card]⟩).injective
   exact ⟨fun n _ ↦ ⟨n, rfl⟩,

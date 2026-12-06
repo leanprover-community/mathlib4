@@ -343,12 +343,13 @@ theorem IsOfFinOrder.bijOn_pow_Iio_orderOf_zpowers (ha : IsOfFinOrder a) :
     exact ⟨n % orderOf a, Nat.mod_lt n ha.orderOf_pos, pow_mod_orderOf a n⟩⟩
 
 @[to_additive]
-theorem bijOn_pow_Iio_orderOf_zpowers [Finite α] (a : α) :
+theorem bijOn_pow_Iio_orderOf_zpowers (a : α) [Finite (zpowers a)] :
     Set.BijOn (a ^ ·) (.Iio (orderOf a)) (zpowers a) :=
-  (isOfFinOrder_of_finite a).bijOn_pow_Iio_orderOf_zpowers
+  (finite_powers.1 <| (Set.toFinite (zpowers a : Set α)).subset
+    fun _ ⟨n, hn⟩ ↦ ⟨n, hn ▸ zpow_natCast a n⟩).bijOn_pow_Iio_orderOf_zpowers
 
 @[to_additive]
-theorem bijOn_pow_Iio_card_zpowers [Finite α] (a : α) :
+theorem bijOn_pow_Iio_card_zpowers (a : α) [Finite (zpowers a)] :
     Set.BijOn (a ^ ·) (.Iio (Nat.card (zpowers a))) (zpowers a) :=
   Nat.card_zpowers a ▸ bijOn_pow_Iio_orderOf_zpowers a
 
