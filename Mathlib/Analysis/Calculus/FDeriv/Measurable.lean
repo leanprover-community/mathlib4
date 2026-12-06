@@ -82,8 +82,6 @@ is exactly the set of points where `f` is differentiable with a derivative in `K
 derivative, measurable function, Borel σ-algebra
 -/
 
-@[expose] public section
-
 noncomputable section
 
 open Set Metric Asymptotics Filter ContinuousLinearMap MeasureTheory TopologicalSpace
@@ -94,7 +92,7 @@ namespace ContinuousLinearMap
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-theorem measurable_apply₂ [MeasurableSpace E] [OpensMeasurableSpace E]
+public theorem measurable_apply₂ [MeasurableSpace E] [OpensMeasurableSpace E]
     [SecondCountableTopologyEither (E →L[𝕜] F) E]
     [MeasurableSpace F] [BorelSpace F] : Measurable fun p : (E →L[𝕜] F) × E => p.1 p.2 :=
   isBoundedBilinearMap_apply.continuous.measurable
@@ -356,6 +354,8 @@ end FDerivMeasurableAux
 
 open FDerivMeasurableAux
 
+public section
+
 variable [MeasurableSpace E] [OpensMeasurableSpace E]
 variable (𝕜 f)
 
@@ -418,6 +418,8 @@ theorem aestronglyMeasurable_deriv [MeasurableSpace 𝕜] [OpensMeasurableSpace 
     [SecondCountableTopologyEither 𝕜 F] (f : 𝕜 → F) (μ : Measure 𝕜) :
     AEStronglyMeasurable (deriv f) μ :=
   (stronglyMeasurable_deriv f).aestronglyMeasurable
+
+end
 
 end fderiv
 
@@ -684,6 +686,8 @@ end RightDerivMeasurableAux
 
 open RightDerivMeasurableAux
 
+public section
+
 variable (f)
 
 /-- The set of right differentiability points of a function, with derivative in a given complete
@@ -770,6 +774,8 @@ theorem aemeasurable_derivWithin_Ioi [MeasurableSpace F] [BorelSpace F] (μ : Me
 theorem aestronglyMeasurable_derivWithin_Ioi (μ : Measure ℝ) :
     AEStronglyMeasurable (fun x => derivWithin f (Ioi x) x) μ :=
   (stronglyMeasurable_derivWithin_Ioi f).aestronglyMeasurable
+
+end
 
 end RightDeriv
 
@@ -866,6 +872,8 @@ end FDerivMeasurableAux
 
 open FDerivMeasurableAux
 
+public section
+
 variable [MeasurableSpace α] [OpensMeasurableSpace α] [MeasurableSpace E] [OpensMeasurableSpace E]
 
 theorem measurableSet_of_differentiableAt_of_isComplete_with_param
@@ -954,5 +962,7 @@ theorem aestronglyMeasurable_deriv_with_param [LocallyCompactSpace 𝕜] [Measur
     {f : α → 𝕜 → F} (hf : Continuous f.uncurry) (μ : Measure (α × 𝕜)) :
     AEStronglyMeasurable (fun (p : α × 𝕜) ↦ deriv (f p.1) p.2) μ :=
   (stronglyMeasurable_deriv_with_param hf).aestronglyMeasurable
+
+end
 
 end WithParam
