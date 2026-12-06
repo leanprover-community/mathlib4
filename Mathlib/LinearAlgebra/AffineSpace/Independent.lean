@@ -827,6 +827,14 @@ lemma AffineIndependent.eq_of_sum_eq_sum_subtype {s : Finset V}
   refine fun i hi => sub_eq_zero.1 (hp.eq_zero_of_sum_eq_zero_subtype (w := w₁ - w₂) ?_ ?_ _ hi) <;>
     simpa [sub_mul, sub_smul, sub_eq_zero]
 
+/-- An affinely independent family on which a linear functional equals `1` is linearly
+independent. -/
+theorem AffineIndependent.linearIndependent_of_apply_eq_one {v : ι → V}
+    (hv : AffineIndependent k v) (f : V →ₗ[k] k) (hf : ∀ i, f (v i) = 1) :
+    LinearIndependent k v :=
+  linearIndependent_iff'.2 fun s w hw ↦
+    hv.eq_zero_of_sum_eq_zero (by simpa [hf] using congr(f $hw)) hw
+
 /-- Given an affinely independent family of points, a weighted subtraction lies in the
 `vectorSpan` of two points given as affine combinations if and only if it is a weighted
 subtraction with weights a multiple of the difference between the weights of the two points. -/
