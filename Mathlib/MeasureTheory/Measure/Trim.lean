@@ -48,8 +48,12 @@ theorem toOuterMeasure_trim_eq_trim_toOuterMeasure (μ : Measure α) (hm : m ≤
 theorem zero_trim (hm : m ≤ m0) : (0 : Measure α).trim hm = (0 : @Measure α m) := by
   simp [Measure.trim, @OuterMeasure.toMeasure_zero _ m]
 
-theorem trim_measurableSet_eq (hm : m ≤ m0) (hs : @MeasurableSet α m s) : μ.trim hm s = μ s := by
-  rw [Measure.trim, toMeasure_apply (ms := m) _ _ hs, Measure.coe_toOuterMeasure]
+theorem trim_nullMeasurableSet_eq (hm : m ≤ m0) (hs : @NullMeasurableSet α m s (μ.trim hm)) :
+    μ.trim hm s = μ s := by
+  rw [Measure.trim, toMeasure_apply₀ (ms := m) _ _ hs, Measure.coe_toOuterMeasure]
+
+theorem trim_measurableSet_eq (hm : m ≤ m0) (hs : @MeasurableSet α m s) : μ.trim hm s = μ s :=
+  trim_nullMeasurableSet_eq hm hs.nullMeasurableSet
 
 theorem le_trim (hm : m ≤ m0) : μ s ≤ μ.trim hm s := by
   simp_rw [Measure.trim]

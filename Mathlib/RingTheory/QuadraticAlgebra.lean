@@ -24,7 +24,7 @@ This file collects ring-theoretic properties of `QuadraticAlgebra R a b` as an `
 
 * `QuadraticAlgebra.polynomial_discr_eq_discr`: the discriminant of the polynomial
   `X ^ 2 - C b * X - C a` equals `discr a b`.
-* `QuadraticAlgebra.minpoly_omega`: the minimal polynomial of `ω` over `R` is
+* `QuadraticAlgebra.minpoly_omega`: the minimal polynomial of the root `ω` over `R` is
   `X ^ 2 - C b * X - C a`.
 * `Algebra.trace_quadraticAlgebra_apply` and `Algebra.norm_quadraticAlgebra_apply`:
   `Algebra.trace` and `Algebra.norm` on `QuadraticAlgebra R a b` agree with
@@ -39,6 +39,8 @@ open QuadraticAlgebra Polynomial
 variable {R : Type*} [CommRing R] (a b : R)
 
 namespace QuadraticAlgebra
+
+open Polynomial
 
 /-- The discriminant of the polynomial `X ^ 2 - C b * X - C a` is the discriminant `discr a b` of
 the quadratic algebra `QuadraticAlgebra R a b`. -/
@@ -58,8 +60,7 @@ theorem eq_zero_of_aeval_omega_eq_zero {q : R[X]}
     (hq₁ : aeval (ω : QuadraticAlgebra R a b) q = 0) (hq₂ : q.natDegree ≤ 1) :
     q = 0 := by
   obtain ⟨r, s, rfl⟩ := exists_eq_X_add_C_of_natDegree_le_one hq₂
-  obtain ⟨rfl, rfl⟩ : s = 0 ∧ r = 0 := by simpa [QuadraticAlgebra.ext_iff] using hq₁
-  rw [map_zero, zero_mul, add_zero]
+  simp_all [QuadraticAlgebra.ext_iff]
 
 /-- The minimal polynomial of `ω` over `R` is `X ^ 2 - C b * X - C a`. -/
 theorem minpoly_omega :
