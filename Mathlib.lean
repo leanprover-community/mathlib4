@@ -4820,6 +4820,8 @@ public import Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
 public import Mathlib.Geometry.Convex.ConvexSpace.Prod
 public import Mathlib.Geometry.Convex.ConvexSpace.ToSSet
 public import Mathlib.Geometry.Convex.ConvexSpace.Topology
+public import Mathlib.Geometry.Convex.Fun.Proper
+public import Mathlib.Geometry.Convex.Fun.Subgradient.Basic
 public import Mathlib.Geometry.Convex.Hull
 public import Mathlib.Geometry.Convex.Parallelepiped
 public import Mathlib.Geometry.Convex.Polytope.Basic
