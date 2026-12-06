@@ -118,7 +118,7 @@ theorem support_eq_pair_iff_eq_swap {x y} [DecidableEq α] : f.support = {x, y} 
 /-- If `g` and `c` commute, then `g` stabilizes the support of `c`. -/
 theorem mem_support_iff_of_commute {g c : Perm α} (hgc : Commute g c) (x : α) :
     g x ∈ c.support ↔ x ∈ c.support := by
-  simp only [mem_support_iff, ne_eq, commute_iff_commute.mp hgc.symm x, g.apply_eq_iff_eq]
+  simp only [mem_support_iff, ne_eq, commute_iff_functionCommute.mp hgc.symm x, g.apply_eq_iff_eq]
 
 theorem support_congr (h : f.support ⊆ g.support) (h' : ∀ x ∈ g.support, f x = g x) : f = g := by
   grind
