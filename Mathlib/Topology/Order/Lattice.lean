@@ -116,7 +116,7 @@ lemma finset_sup'_nhds [SemilatticeSup L] [ContinuousSup L]
 lemma finset_sup'_nhds_apply [SemilatticeSup L] [ContinuousSup L]
     (hne : s.Nonempty) (hs : ∀ i ∈ s, Tendsto (f i) l (𝓝 (g i))) :
     Tendsto (fun a ↦ s.sup' hne (f · a)) l (𝓝 (s.sup' hne g)) := by
-  simpa only [← Finset.sup'_apply] using finset_sup'_nhds hne hs
+  simpa only [← Pi.finsetSup'_apply] using finset_sup'_nhds hne hs
 
 @[to_dual]
 lemma finset_sup_nhds [SemilatticeSup L] [OrderBot L] [ContinuousSup L]
@@ -130,7 +130,7 @@ lemma finset_sup_nhds [SemilatticeSup L] [OrderBot L] [ContinuousSup L]
 lemma finset_sup_nhds_apply [SemilatticeSup L] [OrderBot L] [ContinuousSup L]
     (hs : ∀ i ∈ s, Tendsto (f i) l (𝓝 (g i))) :
     Tendsto (fun a ↦ s.sup (f · a)) l (𝓝 (s.sup g)) := by
-  simpa only [← Finset.sup_apply] using finset_sup_nhds hs
+  simpa only [← Pi.finsetSup_apply] using finset_sup_nhds hs
 
 end Filter.Tendsto
 
@@ -186,7 +186,7 @@ lemma ContinuousAt.finset_sup'_apply (hne : s.Nonempty) (hs : ∀ i ∈ s, Conti
 @[to_dual (attr := fun_prop)]
 lemma ContinuousAt.finset_sup' (hne : s.Nonempty) (hs : ∀ i ∈ s, ContinuousAt (f i) x) :
     ContinuousAt (s.sup' hne f) x := by
-  simpa only [← Finset.sup'_apply] using finset_sup'_apply hne hs
+  simpa only [← Pi.finsetSup'_apply] using finset_sup'_apply hne hs
 
 @[to_dual (attr := fun_prop)]
 lemma ContinuousWithinAt.finset_sup'_apply (hne : s.Nonempty)
@@ -197,7 +197,7 @@ lemma ContinuousWithinAt.finset_sup'_apply (hne : s.Nonempty)
 @[to_dual (attr := fun_prop)]
 lemma ContinuousWithinAt.finset_sup' (hne : s.Nonempty)
     (hs : ∀ i ∈ s, ContinuousWithinAt (f i) t x) : ContinuousWithinAt (s.sup' hne f) t x := by
-  simpa only [← Finset.sup'_apply] using finset_sup'_apply hne hs
+  simpa only [← Pi.finsetSup'_apply] using finset_sup'_apply hne hs
 
 @[to_dual (attr := fun_prop)]
 lemma ContinuousOn.finset_sup'_apply (hne : s.Nonempty) (hs : ∀ i ∈ s, ContinuousOn (f i) t) :
@@ -235,7 +235,7 @@ lemma ContinuousAt.finset_sup_apply (hs : ∀ i ∈ s, ContinuousAt (f i) x) :
 @[to_dual (attr := fun_prop)]
 lemma ContinuousAt.finset_sup (hs : ∀ i ∈ s, ContinuousAt (f i) x) :
     ContinuousAt (s.sup f) x := by
-  simpa only [← Finset.sup_apply] using finset_sup_apply hs
+  simpa only [← Pi.finsetSup_apply] using finset_sup_apply hs
 
 @[to_dual (attr := fun_prop)]
 lemma ContinuousWithinAt.finset_sup_apply
@@ -246,7 +246,7 @@ lemma ContinuousWithinAt.finset_sup_apply
 @[to_dual (attr := fun_prop)]
 lemma ContinuousWithinAt.finset_sup
     (hs : ∀ i ∈ s, ContinuousWithinAt (f i) t x) : ContinuousWithinAt (s.sup f) t x := by
-  simpa only [← Finset.sup_apply] using finset_sup_apply hs
+  simpa only [← Pi.finsetSup_apply] using finset_sup_apply hs
 
 @[to_dual (attr := fun_prop)]
 lemma ContinuousOn.finset_sup_apply (hs : ∀ i ∈ s, ContinuousOn (f i) t) :
