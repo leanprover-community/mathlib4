@@ -53,8 +53,10 @@ We then show the two integrals equal their respective values `l - √(l^2 - d^2)
 ```lean
 ℙ[N] = (2 * l) / (d * π) - 2 / (d * π) * (√(l^2 - d^2) + d * (d / l).arcsin) + 1
 ```
-The computation above does not actually use `d ≤ l`: when `l ≤ d`, we have `(d / l).arcsin = π / 2`
-and `√(l^2 - d^2) = 0` by Mathlib's conventions, so `buffon_short` follows from `buffon_long`.
+Because of Mathlib's conventions about garbage values of `Real.arcsin` and `Real.sqrt`,
+the computation above does not actually use `d ≤ l`,
+so we prove `buffon_long` without this assumption,
+then use it to deduce `buffon_short` in the case `l ≤ d`.
 
 ## References
 
