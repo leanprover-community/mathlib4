@@ -20,7 +20,6 @@ Definition of the integers mod n, and the field structure on the integers mod p.
 ## Definitions
 
 * `ZMod n`, which is for integers modulo a nat `n : ℕ`
-
 * `val a` is defined as a natural number:
   - for `a : ZMod 0` it is the absolute value of `a`
   - for `a : ZMod n` with `0 < n` it is the least natural number in the equivalence class

@@ -27,7 +27,6 @@ This file defines circular preorders, circular partial orders and circular order
   - transitive: `sbtw a b c → sbtw b d c → sbtw a d c`.
 
 * A `CircularPartialOrder` drops totality.
-
 * A `CircularPreorder` further drops antisymmetry.
 
 The intuition is that a circular order is a circle and `btw a b c` means that going around

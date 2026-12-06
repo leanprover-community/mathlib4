@@ -49,14 +49,12 @@ We prove the following properties of `CircleDeg1Lift.translationNumber`.
 
 * `CircleDeg1Lift.translationNumber_eq_of_semiconjBy`: if two `CircleDeg1Lift` maps `f`, `g`
   are semiconjugate by a `CircleDeg1Lift` map, then `τ f = τ g`.
-
 * `CircleDeg1Lift.translationNumber_units_inv`: if `f` is an invertible `CircleDeg1Lift` map
   (equivalently, `f` is a lift of an orientation-preserving circle homeomorphism), then
   the translation number of `f⁻¹` is the negative of the translation number of `f`.
 
 * `CircleDeg1Lift.translationNumber_mul_of_commute`: if `f` and `g` commute, then
   `τ (f * g) = τ f + τ g`.
-
 * `CircleDeg1Lift.translationNumber_eq_rat_iff`: the translation number of `f` is equal to
   a rational number `m / n` if and only if `(f^n) x = x + m` for some `x`.
 
@@ -99,12 +97,9 @@ Here are some short-term goals.
 
 * Introduce a structure or a typeclass for lifts of circle homeomorphisms. We use
   `Units CircleDeg1Lift` for now, but it's better to have a dedicated type (or a typeclass?).
-
 * Prove that the `SemiconjBy` relation on circle homeomorphisms is an equivalence relation.
-
 * Introduce `ConditionallyCompleteLattice` structure, use it in the proof of
   `CircleDeg1Lift.semiconj_of_group_action_of_forall_translationNumber_eq`.
-
 * Prove that the orbits of the irrational rotation are dense in the circle. Deduce that a
   homeomorphism with an irrational rotation is semiconjugate to the corresponding irrational
   translation by a continuous `CircleDeg1Lift`.

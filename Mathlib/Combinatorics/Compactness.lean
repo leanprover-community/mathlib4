@@ -33,9 +33,7 @@ subtypes are easier to prove and often easier to apply, so they are provided too
   the type of `g` will be `Finset α → (a : α) → β a`.
 
 * `Finset.rado_selection_subtype`: A variant where `g` takes elements in the subtype.
-
 * `Set.Finite.rado_selection`: A variant using `Set.Finite`.
-
 * `Set.Finite.rado_selection`: A variant using `Set.Finite` and where `g` takes elements in the
   subtype.
 
