@@ -543,11 +543,11 @@ set_option backward.isDefEq.respectTransparency.types false in
 noncomputable def KaehlerDifferential.derivationQuotKerTotal :
     Derivation R S ((S →₀ S) ⧸ KaehlerDifferential.kerTotal R S) where
   toFun x := 1𝖣x
-  map_add' _ _ := KaehlerDifferential.kerTotal_mkQ_single_add _ _ _ _ _
-  map_smul' _ _ := KaehlerDifferential.kerTotal_mkQ_single_smul _ _ _ _ _
+  map_add' _ _ := KaehlerDifferential.kerTotal_mkQ_single_add ..
+  map_smul' _ _ := KaehlerDifferential.kerTotal_mkQ_single_smul ..
   map_one_eq_zero' := KaehlerDifferential.kerTotal_mkQ_single_algebraMap_one _ _ _
   leibniz' a b :=
-    (KaehlerDifferential.kerTotal_mkQ_single_mul _ _ _ _ _).trans
+    (KaehlerDifferential.kerTotal_mkQ_single_mul ..).trans
       (by simp_rw [← Finsupp.smul_single_one _ (1 * _ : S)]; dsimp; simp)
 
 theorem KaehlerDifferential.derivationQuotKerTotal_apply (x) :

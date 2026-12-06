@@ -850,8 +850,8 @@ noncomputable def monoCLM :
     𝓓^{n₁}_{K₁}(E, F) →L[𝕜] 𝓓^{n₂}_{K₂}(E, F) where
   toLinearMap := monoLM 𝕜
   cont := show Continuous (monoLM 𝕜) by
-    refine continuous_of_isBounded (ContDiffMapSupportedIn.withSeminorms _ _ _ _ _)
-      (ContDiffMapSupportedIn.withSeminorms _ _ _ _ _) _ (fun i ↦ ⟨{i}, 1, fun f ↦ ?_⟩)
+    refine continuous_of_isBounded (ContDiffMapSupportedIn.withSeminorms ..)
+      (ContDiffMapSupportedIn.withSeminorms ..) _ (fun i ↦ ⟨{i}, 1, fun f ↦ ?_⟩)
     simpa using seminorm_monoLM_le 𝕜 f
 
 open scoped Classical in
