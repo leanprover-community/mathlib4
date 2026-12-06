@@ -593,6 +593,11 @@ noncomputable def mvfderiv (g : M → F) :
     Π x : M, TangentSpace% x →L[𝕜] F :=
   fun x ↦ (NormedSpace.fromTangentSpace <| g x).toContinuousLinearMap ∘L (mfderiv% g x)
 
+/-- Evaluating the vector-valued manifold derivative agrees with evaluating `mfderiv`
+under the canonical identification of the target tangent space with the target normed space. -/
+theorem mvfderiv_apply_eq_mfderiv_apply (g : M → F) (x : M) (v : TangentSpace I x) :
+    mvfderiv I g x v = mfderiv I 𝓘(𝕜, F) g x v := rfl
+
 namespace Manifold
 open scoped Bundle Manifold ContDiff
 
