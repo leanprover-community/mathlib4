@@ -299,24 +299,21 @@ private lemma surjOn_pow_Iio_card_powers (a : α) [Finite (Submonoid.powers a)] 
   intro x hx
   have hinj := injOn_pow_Iic_of_forall_lt_imp_ne (a := a) (n := Nat.find hx)
     fun k hk h ↦ Nat.find_min hx hk (h.trans (Nat.find_spec hx))
-  refine ⟨Nat.find hx, Nat.lt_of_succ_le ?_, Nat.find_spec hx⟩
-  simpa only [Nat.card_eq_fintype_card, Fintype.card_fin] using
-    Nat.card_le_card_of_injective
-      (fun k : Fin (Nat.find hx + 1) ↦ (⟨a ^ (k : ℕ), k, rfl⟩ : Submonoid.powers a))
-      fun i j h ↦ Fin.ext (hinj (Nat.le_of_lt_succ i.isLt) (Nat.le_of_lt_succ j.isLt)
-        (congrArg Subtype.val h))
+  have hle := Set.ncard_le_ncard_of_injOn (t := (Submonoid.powers a : Set α)) (a ^ ·)
+    (fun k _ ↦ ⟨k, rfl⟩) hinj (Set.toFinite _)
+  rw [← Set.insert_Iio, ← Finset.coe_range, Set.ncard_insert_of_notMem (by simp),
+    Set.ncard_coe_finset, Finset.card_range, ← Nat.card_coe_set_eq] at hle
+  exact ⟨Nat.find hx, hle, Nat.find_spec hx⟩
 
 @[to_additive]
 theorem bijOn_pow_Iio_card_powers (a : α) [Finite (Submonoid.powers a)] :
     Set.BijOn (a ^ ·) (.Iio (Nat.card (Submonoid.powers a))) (Submonoid.powers a) := by
-  have := Fintype.ofFinite (Submonoid.powers a)
-  let f : Fin (Nat.card (Submonoid.powers a)) → Submonoid.powers a := fun k ↦ ⟨a ^ (k : ℕ), k, rfl⟩
-  have hinj : Function.Injective f := ((Fintype.bijective_iff_surjective_and_card f).mpr
-    ⟨fun ⟨_, hx⟩ ↦ let ⟨n, hn, h⟩ := surjOn_pow_Iio_card_powers a hx; ⟨⟨n, hn⟩, Subtype.ext h⟩,
-      by simp [Nat.card_eq_fintype_card]⟩).injective
-  exact ⟨fun n _ ↦ ⟨n, rfl⟩,
-    fun i hi j hj hij ↦ congrArg Fin.val (hinj (a₁ := ⟨i, hi⟩) (a₂ := ⟨j, hj⟩) (Subtype.ext hij)),
-    surjOn_pow_Iio_card_powers a⟩
+  have hm : Set.MapsTo (a ^ ·) (.Iio (Nat.card (Submonoid.powers a))) (Submonoid.powers a) :=
+    fun n _ ↦ ⟨n, rfl⟩
+  refine ⟨hm, Set.injOn_of_ncard_image_eq ?_ (Set.finite_lt_nat _), surjOn_pow_Iio_card_powers a⟩
+  rw [hm.image_subset.antisymm (surjOn_pow_Iio_card_powers a), ← Finset.coe_range,
+    Set.ncard_coe_finset, Finset.card_range, ← Nat.card_coe_set_eq]
+  rfl
 
 @[to_additive]
 theorem bijOn_pow_Iio_card_of_powers_eq_top [Finite α] (ha : Submonoid.powers a = ⊤) :
