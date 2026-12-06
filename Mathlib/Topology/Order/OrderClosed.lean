@@ -777,10 +777,10 @@ instance IsDiscreteOrder.toClosedIciTopology [TopologicalSpace α] [T1Space α] 
     rw [Ici_eq_singleton a]
     exact isClosed_singleton
 
-instance IsDiscreteOrder.toOrderClosedTopology [TopologicalSpace α] [ht2 : T2Space α] :
+instance IsDiscreteOrder.toOrderClosedTopology [TopologicalSpace α] [T2Space α] :
     OrderClosedTopology α where
   isClosed_le' := by
     simp_rw [le_iff_eq]
-    exact t2_iff_isClosed_diagonal.mp ht2
+    exact t2_iff_isClosed_diagonal.mp ‹T2Space α›
 
 end PartialOrder.DiscreteOrder
