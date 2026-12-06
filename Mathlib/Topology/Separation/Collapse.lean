@@ -100,5 +100,4 @@ theorem IsCompact.t2Space_quotient_collapse [T2Space X] (hs : IsCompact s) :
 theorem IsClosed.t2Space_quotient_collapse [T3Space X] (hs : IsClosed s) :
     T2Space (Quotient (Setoid.collapse s)) := by
   refine Setoid.t2Space_quotient_collapse_of_separatedNhds fun a as b ab ↦ ?_
-  refine .of_isCompact_isClosed isCompact_singleton ?_ (by simp [ab.symm, as])
-  sorry
+  exact .of_isCompact_isClosed isCompact_singleton hs.insert (by simp [ab.symm, as])
