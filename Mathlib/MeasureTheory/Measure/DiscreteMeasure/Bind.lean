@@ -11,13 +11,11 @@ public import Mathlib.MeasureTheory.Measure.DiscreteMeasure
 # `map` and `bind` of discrete measures
 
 We compute `map` and `bind` of `discreteMeasure p x` along maps that are a.e.-measurable with
-respect to `discreteMeasure p x` (`map_discreteMeasure`, `discreteMeasure_bind`). In general this
-assumption cannot be dropped: `discreteMeasure p x` need not be s-finite, and not every map is
-a.e.-measurable.
+respect to `discreteMeasure p x` (`map_discreteMeasure`, `discreteMeasure_bind`).
 
 Under `[IsDiscreteMeasure μ] [SFinite μ] [MeasurableSingletonClass (NullMeasurableSpace α μ)]`,
 every function is a.e.-measurable (`IsDiscreteMeasure.aemeasurable`). These assumptions are
-inherited by `bind`, and the monad laws hold for arbitrary, not necessarily measurable, functions
+inherited by `map` and `bind`, and the monad laws hold for arbitrary functions
 and kernels.
 
 ## Main statements
