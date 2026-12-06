@@ -17,8 +17,8 @@ subgroup `Γ` of a topological group `G` on `G` itself. Let `μ` be a measure on
 ## Main results
 
 * `MeasureTheory.QuotientMeasureEqMeasurePreimage.smulInvariantMeasure_quotient`: If `μ` satisfies
-  `QuotientMeasureEqMeasurePreimage` relative to a both left- and right-invariant measure on `G`,
-  then it is a `G` invariant measure on `G ⧸ Γ`.
+  `QuotientMeasureEqMeasurePreimage` relative to a measure on `G` that is both left- and
+  right-invariant, then it is a `G` invariant measure on `G ⧸ Γ`.
 
 The next two results assume that `Γ` is normal, and that `G` is equipped with a left- and
 right-invariant measure.
@@ -31,9 +31,9 @@ right-invariant measure.
   it satisfies `QuotientMeasureEqMeasurePreimage`. This is a converse to
   `MeasureTheory.QuotientMeasureEqMeasurePreimage.mulInvariantMeasure_quotient`.
 
-The last result assumes that `G` is locally compact, that `Γ` is countable and normal, that its
-action on `G` has a fundamental domain, and that `μ` is a finite measure. We also assume that `G`
-is equipped with a sigma-finite Haar measure.
+The last result assumes that `G` is weakly locally compact, that `Γ` is countable and normal, that
+its action on `G` has a fundamental domain, and that `μ` is a finite measure. We also assume that
+`G` is equipped with a sigma-finite Haar measure.
 
 * `MeasureTheory.QuotientMeasureEqMeasurePreimage.haarMeasure_quotient`: If `μ` satisfies
   `QuotientMeasureEqMeasurePreimage`, then it is itself Haar. This is a variant of
@@ -66,11 +66,11 @@ variable {G : Type*} [Group G] [MeasurableSpace G] (ν : Measure G) {Γ : Subgro
   {μ : Measure (G ⧸ Γ)}
   [QuotientMeasureEqMeasurePreimage ν μ]
 
-/-- Given a subgroup `Γ` of a topological group `G` with measure `ν`, and a measure 'μ' on the
+/-- Given a subgroup `Γ` of a topological group `G` with measure `ν`, and a measure `μ` on the
   quotient `G ⧸ Γ` satisfying `QuotientMeasureEqMeasurePreimage`, the restriction
   of `ν` to a fundamental domain is measure-preserving with respect to `μ`. -/
 @[to_additive /-- Given a subgroup `Γ` of a topological additive group `G` with measure `ν`, and a
-  measure 'μ' on the quotient `G ⧸ Γ` satisfying `AddQuotientMeasureEqMeasurePreimage`, the
+  measure `μ` on the quotient `G ⧸ Γ` satisfying `AddQuotientMeasureEqMeasurePreimage`, the
   restriction of `ν` to a fundamental domain is measure-preserving with respect to `μ`. -/]
 theorem measurePreserving_quotientGroup_mk_of_QuotientMeasureEqMeasurePreimage
     {𝓕 : Set G} (h𝓕 : IsFundamentalDomain Γ.op 𝓕 ν) (μ : Measure (G ⧸ Γ))
@@ -83,10 +83,11 @@ local notation "π" => @QuotientGroup.mk G _ Γ
 variable [TopologicalSpace G] [IsTopologicalGroup G] [BorelSpace G] [PolishSpace G]
   [T2Space (G ⧸ Γ)] [SecondCountableTopology (G ⧸ Γ)]
 
-/-- If `μ` satisfies `QuotientMeasureEqMeasurePreimage` relative to a both left- and right-
-  invariant measure `ν` on `G`, then it is a `G` invariant measure on `G ⧸ Γ`. -/
-@[to_additive /-- If `μ` satisfies `AddQuotientMeasureEqMeasurePreimage` relative to a both left-
-  and right-invariant measure `ν` on `G`, then it is a `G` invariant measure on `G ⧸ Γ`. -/]
+/-- If `μ` satisfies `QuotientMeasureEqMeasurePreimage` relative to a measure `ν` on `G`
+  that is both left- and right-invariant, then it is a `G` invariant measure on `G ⧸ Γ`. -/
+@[to_additive /-- If `μ` satisfies `AddQuotientMeasureEqMeasurePreimage` relative to a measure `ν`
+  on `G` that is both left- and right-invariant, then it is a `G` invariant measure on
+  `G ⧸ Γ`. -/]
 lemma MeasureTheory.QuotientMeasureEqMeasurePreimage.smulInvariantMeasure_quotient
     [IsMulLeftInvariant ν] [hasFun : HasFundamentalDomain Γ.op G ν] :
     SMulInvariantMeasure G (G ⧸ Γ) μ where
@@ -121,12 +122,12 @@ section mulInvariantMeasure
 
 variable (ν : Measure G) [IsMulLeftInvariant ν]
 
-/-- If `μ` on `G ⧸ Γ` satisfies `QuotientMeasureEqMeasurePreimage` relative to a both left- and
-  right-invariant measure on `G` and `Γ` is a normal subgroup, then `μ` is a left-invariant
+/-- If `μ` on `G ⧸ Γ` satisfies `QuotientMeasureEqMeasurePreimage` relative to a measure on `G`
+  that is both left- and right-invariant and `Γ` is a normal subgroup, then `μ` is a left-invariant
   measure. -/
 @[to_additive /-- If `μ` on `G ⧸ Γ` satisfies `AddQuotientMeasureEqMeasurePreimage` relative to a
-  both left- and right-invariant measure on `G` and `Γ` is a normal subgroup, then `μ` is a
-  left-invariant measure. -/]
+  measure on `G` that is both left- and right-invariant and `Γ` is a normal subgroup, then `μ` is
+  a left-invariant measure. -/]
 lemma MeasureTheory.QuotientMeasureEqMeasurePreimage.mulInvariantMeasure_quotient
     [hasFun : HasFundamentalDomain Γ.op G ν] [QuotientMeasureEqMeasurePreimage ν μ] :
     μ.IsMulLeftInvariant where
@@ -219,7 +220,8 @@ TODO: Is it possible to drop the assumption that `μ` is finite? -/
 normal subgroup `Γ` having fundamental domain, satisfies `AddQuotientMeasureEqMeasurePreimage`
 relative to a standardized choice of Haar measure on `G`, and assuming `μ` is finite, then `μ` is
 itself Haar. -/]
-theorem MeasureTheory.QuotientMeasureEqMeasurePreimage.haarMeasure_quotient [LocallyCompactSpace G]
+theorem MeasureTheory.QuotientMeasureEqMeasurePreimage.haarMeasure_quotient
+    [WeaklyLocallyCompactSpace G]
     [QuotientMeasureEqMeasurePreimage ν μ] [i : HasFundamentalDomain Γ.op G ν]
     [IsFiniteMeasure μ] : IsHaarMeasure μ := by
   obtain ⟨K⟩ := PositiveCompacts.nonempty' (α := G)
@@ -435,7 +437,7 @@ local notation "μ_𝓕" => Measure.map (@QuotientAddGroup.mk G' _ Γ') (μ'.res
 
 /-- This is the **Unfolding Trick**: Given an additive subgroup `Γ'` of an additive group `G'`, the
   integral of a function `f` on `G'` times the lift to `G'` of a function `g` on the quotient
-  `G' ⧸ Γ'` with respect to a right-invariant measure `μ` on `G'`, is equal to the integral over
+  `G' ⧸ Γ'` with respect to a right-invariant measure `μ'` on `G'`, is equal to the integral over
   the quotient of the automorphization of `f` times `g`. -/
 lemma QuotientAddGroup.integral_mul_eq_integral_automorphize_mul {K : Type*} [NormedField K]
     [NormedSpace ℝ K] [μ'.IsAddRightInvariant] {f : G' → K}

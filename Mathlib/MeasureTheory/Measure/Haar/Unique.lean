@@ -13,12 +13,13 @@ public import Mathlib.Topology.ContinuousMap.Ordered
 public import Mathlib.Topology.Metrizable.Urysohn
 
 /-!
-# Uniqueness of Haar measure in locally compact groups
+# Uniqueness of Haar measure in weakly locally compact groups
 
 ## Main results
 
-In a locally compact group, we prove that two left-invariant measures `μ'` and `μ` which are finite
-on compact sets coincide, up to a normalizing scalar that we denote with `haarScalarFactor μ' μ`,
+In a weakly locally compact group, we prove that two left-invariant measures `μ'` and `μ` which are
+finite on compact sets coincide, up to a normalizing scalar that we denote with
+`haarScalarFactor μ' μ`,
 in the following sense:
 * `integral_isMulLeftInvariant_eq_smul_of_hasCompactSupport`: they give the same value to the
   integral of continuous compactly supported functions, up to a scalar.
@@ -32,8 +33,8 @@ To get genuine equality of measures, we typically need additional regularity ass
   inner regular coincide up to a scalar.
 * `isMulLeftInvariant_eq_smul_of_regular`: two left invariant measures which are
   regular coincide up to a scalar.
-* `isHaarMeasure_eq_smul`: in a second countable space, two Haar measures coincide up to a
-  scalar.
+* `isMulLeftInvariant_eq_smul`: in a second-countable weakly locally compact group, two Haar
+  measures coincide up to a scalar.
 * `isMulInvariant_eq_smul_of_compactSpace`: two left-invariant measures on a compact group coincide
   up to a scalar.
 * `isHaarMeasure_eq_of_isProbabilityMeasure`: two Haar measures which are probability measures
@@ -79,7 +80,7 @@ sets. -/
 when `g` is a compactly supported continuous function on a topological additive group `G`, and `μ`
 is finite on compact sets. -/]
 lemma continuous_integral_apply_inv_mul
-    {G : Type*} [TopologicalSpace G] [LocallyCompactSpace G] [Group G] [IsTopologicalGroup G]
+    {G : Type*} [TopologicalSpace G] [WeaklyLocallyCompactSpace G] [Group G] [IsTopologicalGroup G]
     [MeasurableSpace G] [BorelSpace G]
     {μ : Measure G} [IsFiniteMeasureOnCompacts μ] {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {g : G → E}
@@ -263,7 +264,7 @@ open scoped Classical in
 scalar such that `∫ f dμ' = (haarScalarFactor μ' μ) ∫ f dμ` for any compactly supported continuous
 function `f`.
 
-Note that there is a dissymmetry in the assumptions between `μ'` and `μ`: the measure `μ'` needs
+Note that there is an asymmetry in the assumptions between `μ'` and `μ`: the measure `μ'` needs
 only be finite on compact sets, while `μ` has to be finite on compact sets and positive on open
 sets, i.e., a Haar measure, to exclude for instance the case where `μ = 0`, where the definition
 doesn't make sense. -/
@@ -271,7 +272,7 @@ doesn't make sense. -/
 `addHaarScalarFactor μ' μ` is a scalar such that `∫ f dμ' = (addHaarScalarFactor μ' μ) ∫ f dμ` for
 any compactly supported continuous function `f`.
 
-Note that there is a dissymmetry in the assumptions between `μ'` and `μ`: the measure `μ'` needs
+Note that there is an asymmetry in the assumptions between `μ'` and `μ`: the measure `μ'` needs
 only be finite on compact sets, while `μ` has to be finite on compact sets and positive on open
 sets, i.e., an additive Haar measure, to exclude for instance the case where `μ = 0`, where the
 definition doesn't make sense. -/]
@@ -322,7 +323,7 @@ lemma haarScalarFactor_eq_integral_div_of_continuous_nonneg_pos
   exact haarScalarFactor_eq_integral_div _ _ (by fun_prop) f_comp int_f_ne_zero
 
 @[to_additive (attr := simp) addHaarScalarFactor_smul]
-lemma haarScalarFactor_smul [LocallyCompactSpace G] (μ' μ : Measure G) [IsHaarMeasure μ]
+lemma haarScalarFactor_smul [WeaklyLocallyCompactSpace G] (μ' μ : Measure G) [IsHaarMeasure μ]
     [IsFiniteMeasureOnCompacts μ'] [IsMulLeftInvariant μ'] {c : ℝ≥0} :
     haarScalarFactor (c • μ') μ = c • haarScalarFactor μ' μ := by
   obtain ⟨g, hg⟩ := exists_continuous_nonneg_pos (1 : G)
@@ -336,7 +337,7 @@ lemma haarScalarFactor_smul [LocallyCompactSpace G] (μ' μ : Measure G) [IsHaar
       rw [← haarScalarFactor_eq_integral_div_of_continuous_nonneg_pos _ _ hg]
 
 @[to_additive mul_addHaarScalarFactor_smul]
-lemma mul_haarScalarFactor_smul [LocallyCompactSpace G] (μ' μ : Measure G)
+lemma mul_haarScalarFactor_smul [WeaklyLocallyCompactSpace G] (μ' μ : Measure G)
     [IsHaarMeasure μ] [IsFiniteMeasureOnCompacts μ'] [IsMulLeftInvariant μ'] {c : ℝ≥0}
     (hc : c ≠ 0) :
     haveI : IsHaarMeasure (c • μ) := IsHaarMeasure.nnreal_smul _ hc
@@ -355,7 +356,7 @@ lemma mul_haarScalarFactor_smul [LocallyCompactSpace G] (μ' μ : Measure G)
       (haarScalarFactor_eq_integral_div_of_continuous_nonneg_pos _ _ hg).symm
 
 @[to_additive addHaarScalarFactor_smul_smul]
-lemma haarScalarFactor_smul_smul [LocallyCompactSpace G] (μ' μ : Measure G)
+lemma haarScalarFactor_smul_smul [WeaklyLocallyCompactSpace G] (μ' μ : Measure G)
     [IsHaarMeasure μ] [IsFiniteMeasureOnCompacts μ'] [IsMulLeftInvariant μ'] {c : ℝ≥0}
     (hc : c ≠ 0) :
     haveI : IsHaarMeasure (c • μ) := IsHaarMeasure.nnreal_smul _ hc
@@ -553,7 +554,7 @@ than any other invariant measure, up to the scalar `addHaarScalarFactor μ' μ`.
 Auxiliary lemma in the proof of the more general
 `measure_isAddInvariant_eq_smul_of_isCompact_closure`, which gives equality for any
 set with compact closure. -/]
-lemma smul_measure_isMulInvariant_le_of_isCompact_closure [LocallyCompactSpace G]
+lemma smul_measure_isMulInvariant_le_of_isCompact_closure [WeaklyLocallyCompactSpace G]
     (μ' μ : Measure G) [IsHaarMeasure μ] [IsFiniteMeasureOnCompacts μ'] [IsMulLeftInvariant μ']
     [InnerRegularCompactLTTop μ]
     {s : Set G} (hs : MeasurableSet s) (h's : IsCompact (closure s)) :
@@ -585,7 +586,7 @@ Auxiliary lemma in the proof of the more general
 `measure_isAddInvariant_eq_smul_of_isCompact_closure`, which works for any set with
 compact closure, and removes the inner regularity assumption. -/]
 lemma measure_isMulInvariant_eq_smul_of_isCompact_closure_of_innerRegularCompactLTTop
-    [LocallyCompactSpace G]
+    [WeaklyLocallyCompactSpace G]
     (μ' μ : Measure G) [IsHaarMeasure μ] [IsFiniteMeasureOnCompacts μ'] [IsMulLeftInvariant μ']
     [InnerRegularCompactLTTop μ]
     {s : Set G} (hs : MeasurableSet s) (h's : IsCompact (closure s)) :
@@ -625,7 +626,8 @@ compact closure as any other invariant measure, up to the scalar `addHaarScalarF
 Auxiliary lemma in the proof of the more general
 `measure_isAddInvariant_eq_smul_of_isCompact_closure`, which removes the
 measurability assumption. -/]
-lemma measure_isMulInvariant_eq_smul_of_isCompact_closure_of_measurableSet [LocallyCompactSpace G]
+lemma measure_isMulInvariant_eq_smul_of_isCompact_closure_of_measurableSet
+    [WeaklyLocallyCompactSpace G]
     (μ' μ : Measure G) [IsHaarMeasure μ] [IsFiniteMeasureOnCompacts μ'] [IsMulLeftInvariant μ']
     {s : Set G} (hs : MeasurableSet s) (h's : IsCompact (closure s)) :
     μ' s = haarScalarFactor μ' μ • μ s := by
@@ -645,7 +647,7 @@ constant `haarScalarFactor μ' μ`. -/
 Given two left-invariant measures which are finite on compacts, they coincide in the following
 sense: they give the same value to sets with compact closure, up to the multiplicative
 constant `addHaarScalarFactor μ' μ`. -/]
-theorem measure_isMulInvariant_eq_smul_of_isCompact_closure [LocallyCompactSpace G]
+theorem measure_isMulInvariant_eq_smul_of_isCompact_closure [WeaklyLocallyCompactSpace G]
     (μ' μ : Measure G) [IsHaarMeasure μ] [IsFiniteMeasureOnCompacts μ'] [IsMulLeftInvariant μ']
     {s : Set G} (h's : IsCompact (closure s)) :
     μ' s = haarScalarFactor μ' μ • μ s := by
@@ -699,7 +701,7 @@ instance (priority := 100) instRegularOfIsHaarMeasureOfCompactSpace
 Two Haar measures which are probability measures coincide. -/
 @[to_additive /-- **Uniqueness of additive Haar measures**:
 Two additive Haar measures which are probability measures coincide. -/]
-lemma isHaarMeasure_eq_of_isProbabilityMeasure [LocallyCompactSpace G] (μ' μ : Measure G)
+lemma isHaarMeasure_eq_of_isProbabilityMeasure [WeaklyLocallyCompactSpace G] (μ' μ : Measure G)
     [IsProbabilityMeasure μ] [IsProbabilityMeasure μ'] [IsHaarMeasure μ] [IsHaarMeasure μ'] :
     μ' = μ := by
   have : CompactSpace G := by
@@ -721,7 +723,7 @@ positive), up to the scalar `haarScalarFactor μ' μ `.
 -/
 
 @[to_additive measure_isAddHaarMeasure_eq_smul_of_isEverywherePos]
-theorem measure_isHaarMeasure_eq_smul_of_isEverywherePos [LocallyCompactSpace G]
+theorem measure_isHaarMeasure_eq_smul_of_isEverywherePos [WeaklyLocallyCompactSpace G]
     (μ' μ : Measure G) [IsHaarMeasure μ] [IsHaarMeasure μ']
     {s : Set G} (hs : MeasurableSet s) (h's : IsEverywherePos μ s) :
     μ' s = haarScalarFactor μ' μ • μ s := by
@@ -828,7 +830,7 @@ sets, up to the multiplicative constant `haarScalarFactor μ' μ`. -/
 /-- **Uniqueness of Haar measures**:
 Given two additive Haar measures, they coincide in the following sense: they give the same value to
 open sets, up to the multiplicative constant `addHaarScalarFactor μ' μ`. -/]
-theorem measure_isHaarMeasure_eq_smul_of_isOpen [LocallyCompactSpace G]
+theorem measure_isHaarMeasure_eq_smul_of_isOpen [WeaklyLocallyCompactSpace G]
     (μ' μ : Measure G) [IsHaarMeasure μ] [IsHaarMeasure μ'] {s : Set G} (hs : IsOpen s) :
     μ' s = haarScalarFactor μ' μ • μ s :=
   measure_isHaarMeasure_eq_smul_of_isEverywherePos μ' μ hs.measurableSet hs.isEverywherePos
@@ -847,7 +849,7 @@ Given two left-invariant measures which are finite on
 compacts and inner regular for finite measure sets with respect to compact sets,
 they coincide in the following sense: they give the same value to finite measure sets,
 up to a multiplicative constant. -/]
-lemma measure_isMulLeftInvariant_eq_smul_of_ne_top [LocallyCompactSpace G]
+lemma measure_isMulLeftInvariant_eq_smul_of_ne_top [WeaklyLocallyCompactSpace G]
     (μ' μ : Measure G) [IsHaarMeasure μ] [IsFiniteMeasureOnCompacts μ'] [IsMulLeftInvariant μ']
     [InnerRegularCompactLTTop μ] [InnerRegularCompactLTTop μ'] {s : Set G}
     (hs : μ s ≠ ∞) (h's : μ' s ≠ ∞) : μ' s = haarScalarFactor μ' μ • μ s := by
@@ -888,7 +890,7 @@ on compacts and inner regular, they coincide up to a multiplicative constant. -/
 /-- **Uniqueness of left-invariant measures**:
 Given two left-invariant measures which are finite
 on compacts and inner regular, they coincide up to a multiplicative constant. -/]
-lemma isMulLeftInvariant_eq_smul_of_innerRegular [LocallyCompactSpace G]
+lemma isMulLeftInvariant_eq_smul_of_innerRegular [WeaklyLocallyCompactSpace G]
     (μ' μ : Measure G) [IsHaarMeasure μ] [IsFiniteMeasureOnCompacts μ'] [IsMulLeftInvariant μ']
     [InnerRegular μ] [InnerRegular μ'] :
     μ' = haarScalarFactor μ' μ • μ := by
@@ -905,7 +907,7 @@ on compacts and regular, they coincide up to a multiplicative constant. -/
 /-- **Uniqueness of left-invariant measures**:
 Given two left-invariant measures which are finite
 on compacts and regular, they coincide up to a multiplicative constant. -/]
-lemma isMulLeftInvariant_eq_smul_of_regular [LocallyCompactSpace G]
+lemma isMulLeftInvariant_eq_smul_of_regular [WeaklyLocallyCompactSpace G]
     (μ' μ : Measure G) [IsHaarMeasure μ] [IsMulLeftInvariant μ'] [Regular μ] [Regular μ'] :
     μ' = haarScalarFactor μ' μ • μ := by
   have A : ∀ U, IsOpen U → μ' U = (haarScalarFactor μ' μ • μ) U := by
@@ -917,11 +919,13 @@ lemma isMulLeftInvariant_eq_smul_of_regular [LocallyCompactSpace G]
   exact OuterRegular.ext_isOpen A
 
 /-- **Uniqueness of left-invariant measures**:
-Two Haar measures coincide up to a multiplicative constant in a second countable group. -/
+Two Haar measures coincide up to a multiplicative constant in a second-countable weakly locally
+compact group. -/
 @[to_additive isAddLeftInvariant_eq_smul
 /-- **Uniqueness of left-invariant measures**:
-Two additive Haar measures coincide up to a multiplicative constant in a second countable group. -/]
-lemma isMulLeftInvariant_eq_smul [LocallyCompactSpace G] [SecondCountableTopology G]
+Two additive Haar measures coincide up to a multiplicative constant in a second-countable weakly
+locally compact additive group. -/]
+lemma isMulLeftInvariant_eq_smul [WeaklyLocallyCompactSpace G] [SecondCountableTopology G]
     (μ' μ : Measure G) [IsHaarMeasure μ] [IsFiniteMeasureOnCompacts μ'] [IsMulLeftInvariant μ'] :
     μ' = haarScalarFactor μ' μ • μ :=
   isMulLeftInvariant_eq_smul_of_regular μ' μ
@@ -929,10 +933,10 @@ lemma isMulLeftInvariant_eq_smul [LocallyCompactSpace G] [SecondCountableTopolog
   -- second countable topological space all Haar measures are regular and inner regular
 
 /-- An invariant σ-finite measure is absolutely continuous with respect to a Haar measure in a
-second countable group. -/
+second-countable weakly locally compact group. -/
 @[to_additive
 /-- An invariant measure is absolutely continuous with respect to an additive Haar measure. -/]
-theorem absolutelyContinuous_isHaarMeasure [LocallyCompactSpace G]
+theorem absolutelyContinuous_isHaarMeasure [WeaklyLocallyCompactSpace G]
     [SecondCountableTopology G] (μ ν : Measure G)
     [SigmaFinite μ] [IsMulLeftInvariant μ] [IsHaarMeasure ν] : μ ≪ ν := by
   have K : PositiveCompacts G := Classical.arbitrary _
@@ -978,7 +982,7 @@ variable {G : Type*} [CommGroup G] [TopologicalSpace G] [IsTopologicalGroup G]
 @[to_additive
 /-- Any regular additive Haar measure is invariant under negation in an abelian group. -/]
 instance (priority := 100) IsHaarMeasure.isInvInvariant_of_regular
-    [LocallyCompactSpace G] [Regular μ] : IsInvInvariant μ := by
+    [WeaklyLocallyCompactSpace G] [Regular μ] : IsInvInvariant μ := by
   -- the image measure is a Haar measure. By uniqueness up to multiplication, it is of the form
   -- `c μ`. Applying again inversion, one gets the measure `c^2 μ`. But since inversion is an
   -- involution, this is also `μ`. Hence, `c^2 = 1`, which implies `c = 1`.
@@ -1002,9 +1006,9 @@ instance (priority := 100) IsHaarMeasure.isInvInvariant_of_regular
 
 /-- Any inner regular Haar measure is invariant under inversion in an abelian group. -/
 @[to_additive
-/-- Any regular additive Haar measure is invariant under negation in an abelian group. -/]
+/-- Any inner regular additive Haar measure is invariant under negation in an abelian group. -/]
 instance (priority := 100) IsHaarMeasure.isInvInvariant_of_innerRegular
-    [LocallyCompactSpace G] [InnerRegular μ] : IsInvInvariant μ := by
+    [WeaklyLocallyCompactSpace G] [InnerRegular μ] : IsInvInvariant μ := by
   -- the image measure is a Haar measure. By uniqueness up to multiplication, it is of the form
   -- `c μ`. Applying again inversion, one gets the measure `c^2 μ`. But since inversion is an
   -- involution, this is also `μ`. Hence, `c^2 = 1`, which implies `c = 1`.
@@ -1043,7 +1047,7 @@ end CommGroup
 
 section DistribMulAction
 variable {G A : Type*} [Group G] [AddCommGroup A] [DistribMulAction G A] [MeasurableSpace A]
-  [TopologicalSpace A] [BorelSpace A] [IsTopologicalAddGroup A] [LocallyCompactSpace A]
+  [TopologicalSpace A] [BorelSpace A] [IsTopologicalAddGroup A] [WeaklyLocallyCompactSpace A]
   [ContinuousConstSMul G A] {μ ν : Measure A} [μ.IsAddHaarMeasure] [ν.IsAddHaarMeasure] {g : G}
 
 variable (μ ν) in
