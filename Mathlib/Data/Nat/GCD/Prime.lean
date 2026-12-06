@@ -42,4 +42,8 @@ theorem not_dvd_lcm (ha : ¬ p ∣ a) (hb : ¬ p ∣ b) : ¬ p ∣ lcm a b :=
 
 end Prime
 
+/-- If a prime `p` is coprime to `n`, then `n ≠ 0`. -/
+theorem Coprime.ne_zero_of_prime {p n : ℕ} [hp : Fact p.Prime] (h : p.Coprime n) : n ≠ 0 :=
+  h.ne_zero_of_ne_one hp.out.ne_one
+
 end Nat
