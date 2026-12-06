@@ -32,18 +32,78 @@ used to recover the matrix row and column from the array index.
 
 public section
 
+/-- Evaluate `Nat.mkDivMod` on numerals. This is needed when the indices of a matrix literal only
+become numerals after `Fin.coe_mkDivMod` has already fired, e.g., after `Fin.forall_fin_two`. -/
+@[simp]
+theorem Nat.mkDivMod_ofNat {n : ℕ} [NeZero n] (i j : ℕ) :
+    Nat.mkDivMod (no_index (OfNat.ofNat i)) (no_index (OfNat.ofNat j : Fin n)) = n * i + j % n :=
+  rfl
+
+/-- In a matrix with a single column, the array index of an entry is its row index. This lets `simp`
+compute the entries of column vectors such as `!![a; b; c] 1 j`. -/
+@[simp]
+theorem Nat.mkDivMod_fin_one (i : ℕ) (j : Fin 1) : Nat.mkDivMod i j = i := by
+  rw [Nat.mkDivMod_def]
+  have := j.isLt
+  omega
+
+/-- In the first row of a matrix, the array index of an entry is its column index. -/
+@[simp]
+theorem Nat.zero_mkDivMod {n : ℕ} (j : Fin n) : Nat.mkDivMod 0 j = j := by
+  rw [Nat.mkDivMod_def]
+  omega
+
+namespace Fin
+
+/-- Evaluate `Fin.mkDivMod` on numerals. This lets `simp` compute the entries of matrix literals
+such as `!![a, b; c, d] 1 0`. -/
+@[simp]
+theorem mkDivMod_ofNat {m n : ℕ} [NeZero m] [NeZero n] (i j : ℕ) :
+    mkDivMod (no_index (OfNat.ofNat i : Fin m)) (no_index (OfNat.ofNat j : Fin n)) =
+      ⟨n * (i % m) + j % n, (mkDivMod (OfNat.ofNat i : Fin m) (OfNat.ofNat j : Fin n)).isLt⟩ :=
+  rfl
+
+/-- Evaluate `Fin.divNat` on numerals. This lets `simp` compute the transpose and submatrices of
+matrix literals. -/
+@[simp]
+theorem divNat_ofNat {m n : ℕ} [NeZero (m * n)] (k : ℕ) :
+    divNat (no_index (OfNat.ofNat k : Fin (m * n))) =
+      ⟨k % (m * n) / n, (divNat (OfNat.ofNat k : Fin (m * n))).isLt⟩ :=
+  rfl
+
+/-- Evaluate `Fin.modNat` on numerals. This lets `simp` compute the transpose and submatrices of
+matrix literals. -/
+@[simp]
+theorem modNat_ofNat {m n : ℕ} [NeZero (m * n)] (k : ℕ) :
+    modNat (no_index (OfNat.ofNat k : Fin (m * n))) =
+      ⟨k % (m * n) % n, (modNat (OfNat.ofNat k : Fin (m * n))).isLt⟩ :=
+  rfl
+
+end Fin
+
 namespace Matrix
 
 variable {R : Type*}
 
-/-- Construct a matrix from an array in row-major ordering. -/
-def ofArray {m n : ℕ} (A : Array R) (hA : A.size = m * n) : Matrix (Fin m) (Fin n) R :=
+/-- Construct a matrix from an array in row-major ordering.
+
+This is exposed so that `rfl` and `decide` can compute the entries of `!![...]` literals, which
+are built using it. -/
+@[expose] def ofArray {m n : ℕ} (A : Array R) (hA : A.size = m * n) : Matrix (Fin m) (Fin n) R :=
   fun i j => A[Fin.mkDivMod i j]
 
 @[simp]
 theorem ofArray_apply {m n : ℕ} (A : Array R) (hA : A.size = m * n) (i : Fin m) (j : Fin n) :
     ofArray A hA i j = A[Fin.mkDivMod i j] := by
   simp [ofArray]
+
+/-- A congruence lemma for `ofArray`, allowing `simp` to rewrite the entries of a matrix literal.
+Without it, `simp` cannot rewrite the array since the size proof depends on it. -/
+@[congr]
+theorem ofArray_congr {m n : ℕ} {A B : Array R} (h : A = B) (hA : A.size = m * n) :
+    ofArray A hA = ofArray B (h ▸ hA) := by
+  subst h
+  rfl
 
 /-- The matrix constructed from the row-major array of `A`'s entries is `A`. -/
 @[simp]

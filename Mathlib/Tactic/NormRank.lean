@@ -36,7 +36,7 @@ def normalizeRank {u : Level} {m n : Nat} {α : Q(Type u)} (rα : Q(CommRing $α
   return { expr := k, proof? := some (mkExpectedPropHint pf (← mkEq e k)) }
 
 /-- Core of the `norm_rank` simproc. -/
-def normRankCore : Simp.Simproc := fun e => do
+def normRankCore : Simp.Simproc := Mathlib.Tactic.Matrix.withVecConsLits fun e => do
   let_expr Matrix.rank _ _ _ _ A := e | return .continue
   let A ← instantiateMVars A
   let some (m, n, R, entries) ← Matrix.matchMatrixLit? A

@@ -95,8 +95,8 @@ private lemma reduce_aux {A : Δ m} (h : (A.val 1 0) ≠ 0) :
   suffices ((reduceStep A).val 1 0) = A.val 0 0 % A.val 1 0 by
     rw [this, abs_eq_self.mpr (Int.emod_nonneg (A.val 0 0) h)]
     exact Int.emod_lt_abs (A.val 0 0) h
-  simp [Int.emod_def, sub_eq_add_neg, reduceStep, smul_coe, coe_T_zpow,
-    vecMul, vecHead, vecTail, mul_comm]
+  simp [Int.emod_def, sub_eq_add_neg, reduceStep, smul_coe, coe_T_zpow]
+  ring
 
 /-- Reduction lemma for integral FixedDetMatrices. -/
 @[elab_as_elim]

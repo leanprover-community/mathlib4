@@ -9,6 +9,7 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic  -- shake: keep (Ma
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Bird.Correctness  -- shake: keep (BirdDet.det_eq_birdDet, Qq dependency)
 public import Mathlib.Tactic.Determinant.Bird.Cert
 public import Mathlib.Tactic.Determinant.Echelon.Cert
+public import Mathlib.Tactic.Matrix.Parsing
 
 /-!
 # `norm_det` simproc and `eval_det` tactic
@@ -83,7 +84,7 @@ private def normalizeDetByEchelon? {u : Level} {α : Q(Type u)} {n : Q(Nat)} (r�
 
 /-- The `norm_det` simproc normalizes determinants of matrices written using `!![...]`
 notation over a commutative ring. -/
-simproc_decl norm_det (Matrix.det _) := fun e => do
+simproc_decl norm_det (Matrix.det _) := Mathlib.Tactic.Matrix.withVecConsLits fun e => do
   let e ← instantiateMVars e
   let ⟨_, _, e⟩ ← inferTypeQ' e
   let ~q(@Matrix.det (Fin $n) _ _ _ $rα $matrix) := e | return .continue
