@@ -217,19 +217,16 @@ theorem sigma_le_pow_succ (k n : ℕ) : σ k n ≤ n ^ (k + 1) := by
   refine (Finset.sum_le_sum fun d hd ↦ Nat.pow_le_pow_left (Nat.divisor_le hd) k).trans ?_
   simpa [Finset.sum_const] using Nat.mul_le_mul_right (n ^ k) (Nat.card_divisors_le_self n)
 
-/-- `σ k` is submultiplicative. Unlike `isMultiplicative_sigma`, no coprimality is needed:
-every divisor of `m * n` is a product of a divisor of `m` and a divisor of `n`. -/
-theorem sigma_mul_le (k m n : ℕ) : σ k (m * n) ≤ σ k m * σ k n := by
-  have hsub : (m * n).divisors ⊆ (m.divisors ×ˢ n.divisors).image fun p ↦ p.1 * p.2 := by
-    intro d hd
-    have hmn := (Nat.mem_divisors.mp hd).2
-    obtain ⟨a, b, ha, hb, rfl⟩ := Nat.dvd_mul.mp (Nat.dvd_of_mem_divisors hd)
-    exact Finset.mem_image.mpr ⟨(a, b), Finset.mem_product.mpr
-      ⟨Nat.mem_divisors.mpr ⟨ha, left_ne_zero_of_mul hmn⟩,
-        Nat.mem_divisors.mpr ⟨hb, right_ne_zero_of_mul hmn⟩⟩, rfl⟩
+/-- `σ k` is submultiplicative over all natural numbers. -/
+theorem sigma_mul_le (k m n : ℕ) : σ k (m * n) ≤ σ k m * σ k n :=
   calc σ k (m * n) = ∑ d ∈ (m * n).divisors, d ^ k := sigma_apply
-    _ ≤ ∑ d ∈ (m.divisors ×ˢ n.divisors).image (fun p ↦ p.1 * p.2), d ^ k :=
-      Finset.sum_le_sum_of_subset hsub
+    _ ≤ ∑ d ∈ (m.divisors ×ˢ n.divisors).image (fun p ↦ p.1 * p.2), d ^ k := by
+      refine Finset.sum_le_sum_of_subset fun d hd ↦ ?_
+      have hmn := (Nat.mem_divisors.mp hd).2
+      obtain ⟨a, b, ha, hb, rfl⟩ := Nat.dvd_mul.mp (Nat.dvd_of_mem_divisors hd)
+      exact Finset.mem_image.mpr ⟨(a, b), Finset.mem_product.mpr
+        ⟨Nat.mem_divisors.mpr ⟨ha, left_ne_zero_of_mul hmn⟩,
+          Nat.mem_divisors.mpr ⟨hb, right_ne_zero_of_mul hmn⟩⟩, rfl⟩
     _ ≤ ∑ p ∈ m.divisors ×ˢ n.divisors, (p.1 * p.2) ^ k :=
       Finset.sum_image_le_of_nonneg fun _ _ ↦ Nat.zero_le _
     _ = σ k m * σ k n := by
