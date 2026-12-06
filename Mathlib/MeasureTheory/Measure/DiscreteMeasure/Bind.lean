@@ -10,13 +10,15 @@ public import Mathlib.MeasureTheory.Measure.DiscreteMeasure
 /-!
 # `map` and `bind` of discrete measures
 
-We compute `map` and `bind` of `discreteMeasure p x` along a.e.-measurable maps, and show that for
-a discrete measure with countably many atoms all measurability side conditions disappear.
+We compute `map` and `bind` of `discreteMeasure p x` along maps that are a.e.-measurable with
+respect to `discreteMeasure p x` (`map_discreteMeasure`, `discreteMeasure_bind`). In general this
+assumption cannot be dropped: `discreteMeasure p x` need not be s-finite, and not every map is
+a.e.-measurable.
 
-Under the assumptions
-`[IsDiscreteMeasure μ] [SFinite μ] [MeasurableSingletonClass (NullMeasurableSpace α μ)]`, every
-function is a.e.-measurable (`IsDiscreteMeasure.aemeasurable`). These assumptions are inherited by
-`bind`, and the monad laws hold without measurability side conditions.
+Under `[IsDiscreteMeasure μ] [SFinite μ] [MeasurableSingletonClass (NullMeasurableSpace α μ)]`,
+every function is a.e.-measurable (`IsDiscreteMeasure.aemeasurable`). These assumptions are
+inherited by `bind`, and the monad laws hold for arbitrary, not necessarily measurable, functions
+and kernels.
 
 ## Main statements
 
@@ -25,7 +27,8 @@ function is a.e.-measurable (`IsDiscreteMeasure.aemeasurable`). These assumption
 * `IsDiscreteMeasure.bind`, `IsDiscreteMeasure.sFinite_bind`,
   `IsDiscreteMeasure.measurableSingletonClass_bind`, `IsDiscreteMeasure.sFinite_map`: inheritance.
 * `IsDiscreteMeasure.bind_bind`, `IsDiscreteMeasure.bind_dirac_eq_map`,
-  `IsDiscreteMeasure.dirac_bind`: monad laws without measurability assumptions.
+  `IsDiscreteMeasure.dirac_bind`: the monad laws for arbitrary (not necessarily measurable) `f` and
+  `g`, provided the measures involved are discrete, s-finite and have null measurable points.
 -/
 
 @[expose] public section
@@ -149,7 +152,7 @@ instance IsDiscreteMeasure.sFinite_map (g : α → β) : SFinite (μ.map g) := b
 
 end Inherit
 
-/-! ### Monad laws without measurability assumptions -/
+/-! ### Monad laws for arbitrary functions and kernels -/
 
 section Laws
 
