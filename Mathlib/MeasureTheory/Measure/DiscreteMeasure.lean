@@ -464,8 +464,7 @@ lemma IsDiscreteMeasure.exists_countable :
   have hCm : ∀ c ∈ C, MeasurableSet ({c} : Set α) := fun c hc ↦
     (hnm c).measurableSet_singleton_of_measure_ne_zero (ne_of_gt hc)
   have hCmeas := measurableSet_of_countable_of_singleton hC hCm
-  have hμ : μ Cᶜ = 0 := (IsDiscreteMeasure.apply_eq_tsum hCmeas.compl).trans <|
-    tsum_eq_zero_iff.2 fun a ↦ indicator_apply_eq_zero.2 fun ha ↦ by simpa [C] using ha
+  have hμ : μ Cᶜ = 0 := by simp [IsDiscreteMeasure.apply_eq_tsum hCmeas.compl, C, indicator_apply]
   exact ⟨C, hC, hCm, hμ⟩
 
 lemma IsDiscreteMeasure.nullMeasurableSet (s : Set α) : NullMeasurableSet s μ :=
