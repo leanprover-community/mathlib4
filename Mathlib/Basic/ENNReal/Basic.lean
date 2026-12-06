@@ -714,6 +714,12 @@ lemma iSup_coe_lt_top : ⨆ i, (f i : ℝ≥0∞) < ⊤ ↔ BddAbove (range f) :
 lemma iInf_coe_eq_top : ⨅ i, (f i : ℝ≥0∞) = ⊤ ↔ IsEmpty ι := WithTop.iInf_coe_eq_top
 lemma iInf_coe_lt_top : ⨅ i, (f i : ℝ≥0∞) < ⊤ ↔ Nonempty ι := WithTop.iInf_coe_lt_top
 
+/-- An extended nonnegative real is the infimum of the finite values above it. -/
+theorem iInf_coe_ge (x : ℝ≥0∞) : ⨅ (r : ℝ≥0) (_ : x ≤ r), (r : ℝ≥0∞) = x := by
+  cases x with
+  | top => simp
+  | coe a => simp_rw [coe_le_coe, ← Set.mem_Ici, ← coe_sInf Set.nonempty_Ici, csInf_Ici]
+
 end CompleteLattice
 
 -- TODO: add lemmas about `OfNat.ofNat`
