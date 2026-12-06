@@ -265,7 +265,7 @@ lemma isReduced_tensorProduct_of_isTranscendentalBasis_of_isDomain
   obtain ⟨y, hy⟩ := Field.exists_primitive_element K' K
   have isd3 := isDomain_tensorProduct_adjoin_algebraicIndependent k K S f isT.1
   let f := minpoly K' y
-  have fsep : f.Separable := sep.1 y
+  have fsep : f.Separable := sep.isSeparable' y
   have fmon : f.Monic := minpoly.monic (Algebra.IsIntegral.isIntegral y)
   let eK : K ≃ₐ[K'] K'[X] ⧸ Ideal.span {f} :=
     (IntermediateField.topEquiv.symm.trans (IntermediateField.equivOfEq hy).symm).trans
@@ -300,13 +300,13 @@ lemma isReduced_tensorProduct_of_isTranscendentalBasis_of_isReduced
       (IsReduced.piLocalizationMap_injective S)
   let : Fintype (minimalPrimes S) := (minimalPrimes.finite_of_isNoetherianRing S).fintype
   have (p : minimalPrimes S) :
-    letI := p.2.isPrime
-    IsReduced (K ⊗[k] Localization.AtPrime p.1) := by
-    let := (Localization.AtPrime.isField_of_mem_minimalPrimes p.1 p.2).toField
+    letI := p.property.isPrime
+    IsReduced (K ⊗[k] Localization.AtPrime p.val) := by
+    let := (Localization.AtPrime.isField_of_mem_minimalPrimes p.val p.property).toField
     exact isReduced_tensorProduct_of_isTranscendentalBasis_of_isDomain k K _ f isT
   have : IsReduced (K ⊗[k] ((p : (minimalPrimes S)) →
-    letI := p.2.isPrime
-    Localization.AtPrime p.1)) :=
+    letI := p.property.isPrime
+    Localization.AtPrime p.val)) :=
     isReduced_of_injective _ (Algebra.TensorProduct.piRight k k K _).injective
   exact isReduced_of_injective _ inj
 
@@ -347,7 +347,7 @@ lemma isReduced_tensorProduct_of_isSeparablyGenerated_of_isReduced
     let M' := IntermediateField.adjoin k (s ∪ (G : Set K))
     have : IsReduced (TensorProduct k B M') := by
       have Mle : M ≤ M' := IntermediateField.adjoin.mono _ _ _ (by simp)
-      let f' : s → M' := fun x ↦ ⟨x.1, Mle (IntermediateField.subset_adjoin _ _ x.2)⟩
+      let f' : s → M' := fun x ↦ ⟨x.val, Mle (IntermediateField.subset_adjoin _ _ x.property)⟩
       have imagef' : Subtype.val '' Set.range f' = s := by
         rw [← Set.range_comp]
         ext
@@ -363,7 +363,7 @@ lemma isReduced_tensorProduct_of_isSeparablyGenerated_of_isReduced
           (IntermediateField.equivOfEq eq)
         apply Algebra.IsSeparable.of_equiv_equiv e.toRingEquiv.symm (RingEquiv.refl M')
         ext m
-        have : (e.symm m).1.1 = (e (e.symm m)).1 := by simp [-AlgEquiv.apply_symm_apply, e]
+        have : (e.symm m).val.val = (e (e.symm m)).val := by simp [-AlgEquiv.apply_symm_apply, e]
         simpa only [e.apply_symm_apply] using! this
       have : Algebra.EssFiniteType (IntermediateField.adjoin k (Set.range f')) M' := by
         rw [← IntermediateField.fg_top_iff]
@@ -372,7 +372,7 @@ lemma isReduced_tensorProduct_of_isSeparablyGenerated_of_isReduced
         rw [← IntermediateField.mem_restrictScalars k, IntermediateField.adjoin_adjoin_left]
         simp only [IntermediateField.coe_val, Finset.coe_preimage, ← IntermediateField.mem_lift,
           IntermediateField.lift_adjoin, Set.image_union, imagef']
-        convert x.2
+        convert x.property
         ext z
         have : z ∈ G → z ∈ M' := fun hz ↦ IntermediateField.subset_adjoin _ _ (by simp [hz])
         simpa
@@ -404,7 +404,7 @@ lemma linearIndepOn_pow_of_isReduced_tensorProduct (hp : Nat.Prime p)
   have rooty_supp : rooty.support = y.support :=
     Finsupp.support_mapRange_of_injective (map_zero _) y (AdjoinPthRoots.root k).injective
   have rooty_app (x : s) : (rooty x) ^ p = algebraMap k _ (y x) := AdjoinPthRoots.root_pow p _
-  have h0 : frobenius _ p (rooty.sum fun (i : s) (c : AdjoinPthRoots k) ↦ c ⊗ₜ[k] i.1) = 0 := by
+  have h0 : frobenius _ p (rooty.sum fun (i : s) (c : AdjoinPthRoots k) ↦ c ⊗ₜ[k] i.val) = 0 := by
     simp only [Finsupp.sum, map_sum, frobenius_def, Algebra.TensorProduct.tmul_pow, rooty_app]
     simp only [Finsupp.linearCombination, Finsupp.coe_lsum, Finsupp.sum, LinearMap.coe_smulRight,
       LinearMap.id_coe, id_eq, ← rooty_supp] at hy
@@ -413,7 +413,7 @@ lemma linearIndepOn_pow_of_isReduced_tensorProduct (hp : Nat.Prime p)
     congr
     simp [Algebra.algebraMap_eq_smul_one, ← TensorProduct.smul_tmul']
   have : (Finsupp.linearCombination (AdjoinPthRoots k)
-    fun (x : s) ↦ (1 : AdjoinPthRoots k) ⊗ₜ[k] x.1) rooty = 0 := by
+    fun (x : s) ↦ (1 : AdjoinPthRoots k) ⊗ₜ[k] x.val) rooty = 0 := by
     simpa [Finsupp.linearCombination, rooty, Algebra.smul_def] using eq_zero_of_pow_eq_zero h0
   exact (map_eq_zero_iff (Finsupp.mapRange.addMonoidHom (AdjoinPthRoots.root k).toAddMonoidHom)
     (Finsupp.mapRange_injective _ (map_zero _) (AdjoinPthRoots.root k).injective)).mp
@@ -488,5 +488,6 @@ lemma Algebra.isTranscendentalSeparable_iff_isSeparablyGenerated_of_essFiniteTyp
     [Algebra.EssFiniteType k K] :
     Algebra.IsTranscendentalSeparable k K ↔ Algebra.IsSeparablyGenerated k K := by
   refine ⟨fun h ↦ ?_, fun _ ↦ Algebra.isTranscendentalSeparable_of_isSeparablyGenerated k K⟩
-  have := h.1 ⊤ (IntermediateField.essFiniteType_iff.mpr (IntermediateField.fg_top_iff.mpr ‹_›))
+  have := h.forall_isSeparablyGenerated ⊤ (IntermediateField.essFiniteType_iff.mpr
+    (IntermediateField.fg_top_iff.mpr ‹_›))
   exact IntermediateField.topEquiv.isSeparablyGenerated
