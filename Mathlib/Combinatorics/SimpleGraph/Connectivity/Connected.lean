@@ -134,6 +134,14 @@ protected lemma Reachable.mono {u v : V} {G G' : SimpleGraph V}
 theorem Reachable.mono' {G G' : SimpleGraph V} (h : G ≤ G') : G.Reachable ≤ G'.Reachable :=
   fun _ _ ↦ Reachable.mono h
 
+/-- If `G` connects `u` to a vertex outside its `H`-component, some edge of `G` leaves
+that component. -/
+lemma Reachable.exists_adj_of_not_reachable {H : SimpleGraph V} {u v : V}
+    (h : G.Reachable u v) (hn : ¬ H.Reachable u v) :
+    ∃ x y, H.Reachable u x ∧ G.Adj x y ∧ ¬ H.Reachable x y := by
+  obtain ⟨d, _, hx, hy⟩ := h.some.exists_boundary_dart {z | H.Reachable u z} Reachable.rfl hn
+  exact ⟨_, _, hx, d.adj, fun hxy ↦ hy (Reachable.trans hx hxy)⟩
+
 theorem Reachable.exists_isPath {u v} (hr : G.Reachable u v) : ∃ p : G.Walk u v, p.IsPath := by
   classical
   obtain ⟨W⟩ := hr
@@ -846,6 +854,30 @@ lemma Preconnected.exists_adj_of_nontrivial [Nontrivial V] {G : SimpleGraph V} (
   have ⟨w⟩ := h v u
   exact ⟨_, w.adj_snd <| w.not_nil_of_ne huv.symm⟩
 
+/-- Inserting the edge from `s` to `t` connects a path ending at `s` to one starting at `t`. -/
+lemma Reachable.sup_edge {G : SimpleGraph V} {s t u v : V}
+    (hus : G.Reachable u s) (htv : G.Reachable t v) : (G ⊔ edge s t).Reachable u v := by
+  obtain rfl | hst := (edge_le_iff (G ⊔ edge s t)).mp le_sup_right
+  · exact (hus.trans htv).mono le_sup_left
+  · exact (hus.mono le_sup_left).trans (hst.reachable.trans (htv.mono le_sup_left))
+
+/-- After inserting `edge s t`, two vertices are reachable if and only if they were already
+reachable or old paths join them across the new edge in either direction. -/
+theorem reachable_sup_edge_iff (G : SimpleGraph V) {s t u v : V} :
+    (G ⊔ edge s t).Reachable u v ↔ G.Reachable u v ∨
+      G.Reachable u s ∧ G.Reachable t v ∨ G.Reachable u t ∧ G.Reachable s v := by
+  constructor
+  · intro h
+    -- If the old components differ, the inserted edge must leave each of them.
+    have from_u := h.exists_adj_of_not_reachable (H := G)
+    have from_v := h.symm.exists_adj_of_not_reachable (H := G)
+    simp only [← ConnectedComponent.eq] at from_u from_v ⊢
+    grind only [sup_adj, edge_adj, → ConnectedComponent.connectedComponentMk_eq_of_adj]
+  · rintro (h | ⟨hus, htv⟩ | ⟨hut, hsv⟩)
+    · exact h.mono le_sup_left
+    · exact hus.sup_edge htv
+    · exact (hsv.symm.sup_edge hut.symm).symm
+
 /-! ### Bridge edges -/
 
 section BridgeEdges
@@ -959,12 +991,11 @@ alias isBridge_iff_mem_and_forall_cycle_notMem := isBridge_iff_forall_cycle_notM
 /-- Deleting a non-bridge edge preserves reachability. -/
 theorem Reachable.reachable_deleteEdges_of_not_isBridge (he : ¬G.IsBridge e) (h : G.Reachable u v) :
     (G.deleteEdges {e}).Reachable u v := by
-  have ⟨p⟩ := h
-  induction p with | nil => simp | @cons u v w hadj p ih
-  refine .trans ?_ <| ih ⟨p⟩
-  rcases eq_or_ne s(u, v) e with rfl | hne
-  · exact isBridge_iff.not_left.mp he
-  · exact deleteEdges_adj.mpr ⟨hadj, hne⟩ |>.reachable
+  obtain ⟨a, b⟩ := e
+  have bypass := isBridge_iff.not_left.mp he
+  have ways := ((G.deleteEdges {s(a, b)}).reachable_sup_edge_iff (s := a) (t := b)).mp
+    (h.mono le_sdiff_sup)
+  grind only [→ Reachable.trans, → Reachable.symm]
 
 /-- Deleting a non-bridge edge from a connected graph preserves connectedness. -/
 theorem Preconnected.connected_deleteEdges_of_not_isBridge (hG : G.Preconnected)
