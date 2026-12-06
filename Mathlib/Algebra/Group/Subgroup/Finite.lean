@@ -294,33 +294,31 @@ lemma injOn_pow_Iic_of_forall_lt_imp_ne {n : ℕ} (h : ∀ k < n, a ^ k ≠ a ^ 
     Nat.sub_add_cancel hj]
 
 @[to_additive]
-private lemma surjOn_pow_Iio_card_powers [Finite α] (a : α) :
+private lemma surjOn_pow_Iio_card_powers (a : α) [Finite (Submonoid.powers a)] :
     Set.SurjOn (a ^ ·) (.Iio (Nat.card (Submonoid.powers a))) (Submonoid.powers a) := by
   classical
   intro x hx
-  have := Fintype.ofFinite (Submonoid.powers a)
   have hinj := injOn_pow_Iic_of_forall_lt_imp_ne (a := a) (n := Nat.find hx)
     fun k hk h ↦ Nat.find_min hx hk (h.trans (Nat.find_spec hx))
-  have hcard : Nat.find hx + 1 ≤ Nat.card (Submonoid.powers a) := by
-    simpa only [Fintype.card_fin, Nat.card_eq_fintype_card] using Fintype.card_le_of_injective
+  refine ⟨Nat.find hx, Nat.lt_of_succ_le ?_, Nat.find_spec hx⟩
+  simpa only [Nat.card_eq_fintype_card, Fintype.card_fin] using
+    Nat.card_le_card_of_injective
       (fun k : Fin (Nat.find hx + 1) ↦ (⟨a ^ (k : ℕ), k, rfl⟩ : Submonoid.powers a))
-      (fun i j h ↦ Fin.ext (hinj (Nat.le_of_lt_succ i.isLt) (Nat.le_of_lt_succ j.isLt)
-        (congrArg Subtype.val h)))
-  exact ⟨Nat.find hx, hcard, Nat.find_spec hx⟩
+      fun i j h ↦ Fin.ext (hinj (Nat.le_of_lt_succ i.isLt) (Nat.le_of_lt_succ j.isLt)
+        (congrArg Subtype.val h))
 
 @[to_additive]
-theorem bijOn_pow_Iio_card_powers [Finite α] (a : α) :
+theorem bijOn_pow_Iio_card_powers (a : α) [Finite (Submonoid.powers a)] :
     Set.BijOn (a ^ ·) (.Iio (Nat.card (Submonoid.powers a))) (Submonoid.powers a) := by
   have := Fintype.ofFinite (Submonoid.powers a)
-  have hbij : Function.Bijective fun k : Fin (Nat.card (Submonoid.powers a)) ↦
-      (⟨a ^ (k : ℕ), k, rfl⟩ : Submonoid.powers a) :=
-    (Fintype.bijective_iff_surjective_and_card _).mpr ⟨fun ⟨x, hx⟩ ↦ by
-      obtain ⟨n, hn, rfl⟩ := surjOn_pow_Iio_card_powers a hx
-      exact ⟨⟨n, hn⟩, rfl⟩, by simp [Nat.card_eq_fintype_card]⟩
+  have hinj := ((Fintype.bijective_iff_surjective_and_card
+    (fun k : Fin (Nat.card (Submonoid.powers a)) ↦
+      (⟨a ^ (k : ℕ), k, rfl⟩ : Submonoid.powers a))).mpr
+    ⟨fun ⟨_, hx⟩ ↦ let ⟨n, hn, h⟩ := surjOn_pow_Iio_card_powers a hx; ⟨⟨n, hn⟩, Subtype.ext h⟩,
+      by simp [Nat.card_eq_fintype_card]⟩).injective
   exact ⟨fun n _ ↦ ⟨n, rfl⟩,
-    fun i hi j hj hij ↦ congrArg Fin.val
-      (hbij.injective (a₁ := ⟨i, hi⟩) (a₂ := ⟨j, hj⟩) (Subtype.ext hij)),
-    fun x hx ↦ let ⟨k, hk⟩ := hbij.surjective ⟨x, hx⟩; ⟨k, k.isLt, congrArg Subtype.val hk⟩⟩
+    fun i hi j hj hij ↦ congrArg Fin.val (hinj (a₁ := ⟨i, hi⟩) (a₂ := ⟨j, hj⟩) (Subtype.ext hij)),
+    surjOn_pow_Iio_card_powers a⟩
 
 @[to_additive]
 theorem bijOn_pow_Iio_card_of_powers_eq_top [Finite α] (ha : Submonoid.powers a = ⊤) :
