@@ -5,6 +5,7 @@ Authors: Eric Wieser
 -/
 module
 
+public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 public import Mathlib.Algebra.Group.Submonoid.DistribMulAction
 public import Mathlib.GroupTheory.Subgroup.Center
 
@@ -33,6 +34,16 @@ the one coming from `AddAction G α`, so that an action of `S` in the local cont
 used. -/]
 instance smul (S : Subgroup G) [MulAction S α] : SMul S α :=
   ‹MulAction S α›.toSMul
+
+/-- The pointwise action of a subgroup on sets, `Set.smulSet`. This shortcut instance is found
+before `Subgroup.smul`, which on `Set α` would first look for an action of `G`. -/
+@[expose, to_additive (attr := instance_reducible) /-- The pointwise action of an additive
+subgroup on sets, `Set.vaddSet`. This shortcut instance is found before `AddSubgroup.vadd`, which
+on `Set α` would first look for an action of `G`. -/]
+protected def smulSet {S : Subgroup G} [SMul S α] : SMul S (Set α) :=
+  Set.smulSet
+
+scoped[Pointwise] attribute [instance] Subgroup.smulSet AddSubgroup.vaddSet
 
 section MulAction
 variable [MulAction G α] {S : Subgroup G}

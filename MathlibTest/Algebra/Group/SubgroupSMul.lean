@@ -1,14 +1,15 @@
 module
 
 public import Mathlib.Algebra.Algebra.Pi
+public import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
 public import Mathlib.Algebra.Group.Subgroup.Actions
 public import Mathlib.GroupTheory.GroupAction.Embedding
 
 /-!
 # Tests for the `SMul` instance of a subgroup
 
-`Mathlib.Algebra.Algebra.Pi` is imported for the last test: it brings `SMul` instances such as
-`Algebra.toSMul` into scope, which make the search expensive without `Subgroup.smul`.
+`Mathlib.Algebra.Algebra.Pi` is imported for the `maxHeartbeats` test: it brings `SMul` instances
+such as `Algebra.toSMul` into scope, which make the search expensive without `Subgroup.smul`.
 -/
 
 variable {G α : Type*} [Group G]
@@ -42,3 +43,30 @@ example [MulAction G α] (S : Subgroup G) [inst : MulAction S α] (s : S) (a : �
 set_option maxHeartbeats 1000 in
 example {ι M N : Type*} [CommGroup M] [Group N] (K : Subgroup N) (H : Subgroup ((ι → K) × M))
     (h : H) (g : (ι → K) × M) : h • g = (h : (ι → K) × M) * g := rfl
+
+section Pointwise
+open scoped Pointwise
+
+/-- On sets the pointwise instance is found (through `Subgroup.smulSet`), also on sets of `S`
+itself. -/
+example (S : Subgroup G) : (inferInstance : SMul S (Set S)) = Subgroup.smulSet := by
+  with_reducible rfl
+
+/-- `Subgroup.smulSet` unfolds to `Set.smulSet` in other modules (it is `@[expose]`). -/
+example [MulAction G α] (S : Subgroup G) : (inferInstance : SMul S (Set α)) = Set.smulSet := by
+  with_reducible_and_instances rfl
+
+example {A : Type*} [AddGroup A] (S : AddSubgroup A) :
+    (inferInstance : VAdd S (Set S)) = AddSubgroup.vaddSet := by
+  with_reducible rfl
+
+example {A β : Type*} [AddGroup A] [AddAction A β] (S : AddSubgroup A) :
+    (inferInstance : VAdd S (Set β)) = Set.vaddSet := by
+  with_reducible_and_instances rfl
+
+/-- An action of `S` in the local context is also the one used on sets. -/
+example [MulAction G α] (S : Subgroup G) [inst : MulAction S α] :
+    (inferInstance : SMul S (Set α)) = @Set.smulSet S α inst.toSMul := by
+  with_reducible_and_instances rfl
+
+end Pointwise
