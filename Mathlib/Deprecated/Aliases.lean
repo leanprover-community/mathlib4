@@ -11,6 +11,8 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 /-!
+# Deprecated aliases
+
 Deprecated aliases can be dumped here if they are no longer used in Mathlib,
 to avoid needing their imports if they are otherwise unnecessary.
 -/

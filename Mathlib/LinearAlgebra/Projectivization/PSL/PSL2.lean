@@ -14,6 +14,7 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 /-!
+# Simplicity of `PSL(2, F)`
 -/
 
 public section

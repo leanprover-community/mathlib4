@@ -14,6 +14,8 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 /-!
+# Free-forgetful adjunction for modules and `R`-linear completion
+
 The functor of forming finitely supported functions on a type with values in a `[Ring R]`
 is the left adjoint of
 the forgetful functor from `R`-modules to types.
