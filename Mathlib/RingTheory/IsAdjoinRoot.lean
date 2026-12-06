@@ -106,7 +106,8 @@ structure IsAdjoinRootMonic {R : Type u} (S : Type v) [CommSemiring R] [Semiring
 
 section Ring
 
-variable {R : Type u} {S : Type v} [CommRing R] [Ring S] {f : R[X]} [Algebra R S]
+variable {R : Type u} {S : Type v} [CommRing R] [Ring S] {f : R[X]} [Algebra R S] {A B : Type*}
+  [CommSemiring A] [Algebra A R] [Algebra A S] [IsScalarTower A R S] [Semiring B] [Algebra A B]
 
 namespace IsAdjoinRoot
 
@@ -346,6 +347,55 @@ theorem eq_liftHom (g : S →ₐ[R] T) (hroot : g h.root = x) : g = h.liftHom x 
 end lift
 
 theorem isAlgebraic_root (hf : f ≠ 0) : IsAlgebraic R h.root := ⟨f, by simp [hf]⟩
+
+/-- The bijection between algebra homomorphisms `φ : R[X] →ₐ[A] B` with `φ(f) = 0` for some
+polynomial `f : R[X]` and algebra homomorphisms `R[X]/f →ₐ[A] B`.
+
+TODO: define this in terms of `IsAdjoinRoot.lift` once appropriately generalised. -/
+noncomputable def equivAlgHom : {φ : R[X] →ₐ[A] B // φ f = 0} ≃ (S →ₐ[A] B) :=
+  Equiv.subtypeEquivRight (fun _ ↦ Ideal.span_singleton_le_iff_mem _ |>.symm) |>.trans <|
+    Ideal.Quotient.liftₐEquiv _ |>.trans <|
+      (h.adjoinRootAlgEquiv.restrictScalars A).arrowCongr .refl
+
+@[simp]
+lemma equivAlgHom_apply_map (φ : {φ : R[X] →ₐ[A] B // φ f = 0}) (z : R[X]) :
+    h.equivAlgHom φ (h.map z) = φ.val z :=
+  congrArg (·.val z) <| h.equivAlgHom.symm_apply_apply φ
+
+@[simp]
+lemma equivAlgHom_apply_algebraMap (φ : {φ : R[X] →ₐ[A] B // φ f = 0}) (r : R) :
+    h.equivAlgHom φ (algebraMap R S r) = φ.val (C r) := by
+  simp [h.algebraMap_apply]
+
+@[simp]
+lemma equivAlgHom_apply_root (φ : {φ : R[X] →ₐ[A] B // φ f = 0}) :
+    h.equivAlgHom φ h.root = φ.val X :=
+  h.equivAlgHom_apply_map φ X
+
+@[simp]
+lemma equivAlgHom_symm_apply (g : S →ₐ[A] B) (z : R[X]) :
+    (h.equivAlgHom |>.symm g).val z = g (h.map z) :=
+  rfl
+
+variable [Algebra R B]
+
+/-- The bijection between elements `x : B` with `f(x) = 0` for some polynomial `f : R[X]` and
+algebra homomorphisms `R[X]/f →ₐ[R] B`. -/
+noncomputable def equivAeval : {x : B // aeval x f = 0} ≃ (S →ₐ[R] B) :=
+  Equiv.subtypeEquiv (aevalEquiv R B) (fun _ ↦ Iff.rfl) |>.trans h.equivAlgHom
+
+@[simp]
+lemma equivAeval_apply_map (x : {x : B // aeval x f = 0}) (z : R[X]) :
+    h.equivAeval x (h.map z) = aeval x.val z :=
+  h.equivAlgHom_apply_map ..
+
+@[simp]
+lemma equivAeval_apply_root (x : {x : B // aeval x f = 0}) : h.equivAeval x h.root = x := by
+  simp [← map_X]
+
+@[simp]
+lemma equivAeval_symm_apply (g : S →ₐ[R] B) : h.equivAeval.symm g = g h.root :=
+  rfl
 
 end IsAdjoinRoot
 
