@@ -21,7 +21,6 @@ subsemiring `map`, `comap` and range (`rangeS`) of a `RingHom` etc.
 
 @[expose] public section
 
-
 universe u v w
 
 variable {R : Type u} {S : Type v} {T : Type w} [NonAssocSemiring R] (M : Submonoid R)
@@ -251,6 +250,20 @@ instance : CompleteLattice (Subsemiring R) :=
 theorem eq_top_iff' (A : Subsemiring R) : A = ⊤ ↔ ∀ x : R, x ∈ A :=
   eq_top_iff.trans ⟨fun h m => h <| mem_top m, fun h m _ => h m⟩
 
+@[simp, norm_cast]
+theorem coe_eq_univ {S : Subsemiring R} : (S : Set R) = Set.univ ↔ S = ⊤ :=
+  (SetLike.ext'_iff.trans (by rfl)).symm
+
+@[simp] theorem toSubmonoid_top : (⊤ : Subsemiring R).toSubmonoid = ⊤ := rfl
+
+@[simp] theorem toAddSubmonoid_top : (⊤ : Subsemiring R).toAddSubmonoid = ⊤ := rfl
+
+@[simp] theorem toSubmonoid_eq_top {S : Subsemiring R} : S.toSubmonoid = ⊤ ↔ S = ⊤ := by
+  rw [← toSubmonoid_top, toSubmonoid_inj]
+
+-- Not `@[simp]` since `simp` can already prove it.
+theorem toAddSubmonoid_eq_top {S : Subsemiring R} : S.toAddSubmonoid = ⊤ ↔ S = ⊤ := by simp
+
 section NonAssocSemiring
 
 variable (R)
@@ -378,7 +391,7 @@ theorem mem_closure {x : R} {s : Set R} : x ∈ closure s ↔ ∀ S : Subsemirin
 @[simp, aesop safe 20 (rule_sets := [SetLike])]
 theorem subset_closure {s : Set R} : s ⊆ closure s := fun _ hx => mem_closure.2 fun _ hS => hS hx
 
-@[aesop 80% (rule_sets := [SetLike])]
+@[aesop 80% (rule_sets := [SetLike]), membership .]
 theorem mem_closure_of_mem {s : Set R} {x : R} (hx : x ∈ s) : x ∈ closure s := subset_closure hx
 
 theorem notMem_of_notMem_closure {s : Set R} {P : R} (hP : P ∉ closure s) : P ∉ s := fun h =>
@@ -755,7 +768,7 @@ theorem surjective_codRestrict {f : R →+* S} {s : σS} {h : ∀ x, f x ∈ s} 
 
 /-- The ring homomorphism from the preimage of `s` to `s`. -/
 def restrict (f : R →+* S) (s' : σR) (s : σS) (h : ∀ x ∈ s', f x ∈ s) : s' →+* s :=
-  (f.domRestrict s').codRestrict s fun x => h x x.2
+  (f.domRestrict s').codRestrict s fun x => h x x.property
 
 @[simp]
 theorem coe_restrict_apply (f : R →+* S) (s' : σR) (s : σS) (h : ∀ x ∈ s', f x ∈ s) (x : s') :
@@ -831,7 +844,7 @@ open RingHom
 
 /-- The ring homomorphism associated to an inclusion of subsemirings. -/
 def inclusion {S T : Subsemiring R} (h : S ≤ T) : S →+* T :=
-  S.subtype.codRestrict _ fun x => h x.2
+  S.subtype.codRestrict _ fun x => h x.property
 
 theorem inclusion_injective {S T : Subsemiring R} (h : S ≤ T) :
     Function.Injective (inclusion h) := Set.inclusion_injective h
@@ -917,7 +930,6 @@ The only new result is `Subsemiring.module`.
 When `R` is commutative, `Algebra.ofSubsemiring` provides a stronger result than those found in
 this file, which uses the same scalar action.
 -/
-
 
 section Actions
 

@@ -12,12 +12,14 @@ public import Mathlib.GroupTheory.QuotientGroup.Defs
 
 import Mathlib.Algebra.Order.Group.Unbundled.Int
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas about quotients in characteristic zero
 -/
 
 public section
-
 
 variable {R : Type*} [DivisionRing R] [CharZero R] {p : R}
 
