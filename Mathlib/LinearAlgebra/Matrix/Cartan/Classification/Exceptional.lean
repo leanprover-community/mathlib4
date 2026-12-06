@@ -24,11 +24,15 @@ namespace Matrix
 
 /-- Attaching a leaf to `F₄` does not give a finite Cartan matrix. -/
 theorem not_isFiniteCartan_addLeaf_F₄ (u : Fin 4) {a b : ℤ}
-    (hab : (a, b) ∈ bondPairs) :
+    (ha : a ≠ 0) :
     ¬ (addLeaf F₄ u a b).IsFiniteCartan := by
   intro h
+  have hab : a = -1 ∧ b = -1 ∨ 2 ≤ a * b := by
+    have := h.pair_apply_apply_mem_set (Fin.castSucc_ne_last u)
+    rw [addLeaf_castSucc_last, addLeaf_last_castSucc] at this
+    grind
   fin_cases u
-  · obtain ⟨rfl, rfl⟩ | hab := eq_neg_one_or_two_le_mul_of_mem hab
+  · obtain ⟨rfl, rfl⟩ | hab := hab
     -- `F₄⁽¹⁾` on `4, 0, 1, 2, 3`
     · exact h.mulVec_ne_zero (f := ![4, 0, 1, 2, 3]) (by decide) (x := ![1, 2, 3, 2, 1])
         (by decide) (by decide)
@@ -40,12 +44,12 @@ theorem not_isFiniteCartan_addLeaf_F₄ (u : Fin 4) {a b : ℤ}
   -- `1` has bonds to `0`, `2` and `4`
   · have := h.bonds_lt_four 1 [0, 2, 4] (by decide)
     simp [addLeaf, F₄] at this
-    linarith [one_le_mul_of_mem hab]
+    grind
   -- `2` has bonds to `1`, `3` and `4`
   · have := h.bonds_lt_four 2 [1, 3, 4] (by decide)
     simp [addLeaf, F₄] at this
-    linarith [one_le_mul_of_mem hab]
-  · obtain ⟨rfl, rfl⟩ | hab := eq_neg_one_or_two_le_mul_of_mem hab
+    grind
+  · obtain ⟨rfl, rfl⟩ | hab := hab
     -- `F₄⁽¹⁾` on `0, 1, 2, 3, 4`
     · exact h.mulVec_ne_zero (f := ![0, 1, 2, 3, 4]) (by decide) (x := ![2, 4, 3, 2, 1])
         (by decide) (by decide)
@@ -57,11 +61,15 @@ theorem not_isFiniteCartan_addLeaf_F₄ (u : Fin 4) {a b : ℤ}
 
 /-- Attaching a leaf to `G₂` does not give a finite Cartan matrix. -/
 theorem not_isFiniteCartan_addLeaf_G₂ (u : Fin 2) {a b : ℤ}
-    (hab : (a, b) ∈ bondPairs) :
+    (ha : a ≠ 0) :
     ¬ (addLeaf G₂ u a b).IsFiniteCartan := by
   intro h
+  have hab : a = -1 ∧ b = -1 ∨ 2 ≤ a * b := by
+    have := h.pair_apply_apply_mem_set (Fin.castSucc_ne_last u)
+    rw [addLeaf_castSucc_last, addLeaf_last_castSucc] at this
+    grind
   -- four bonds at `u`
   have := h.bonds_lt_four u.castSucc [(1 - u).castSucc, Fin.last 2] (by fin_cases u <;> decide)
-  fin_cases u <;> simp [addLeaf, G₂] at this <;> linarith [one_le_mul_of_mem hab]
+  fin_cases u <;> simp [addLeaf, G₂] at this <;> grind
 
 end Matrix
