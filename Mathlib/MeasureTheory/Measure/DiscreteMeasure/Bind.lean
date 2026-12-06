@@ -13,10 +13,7 @@ public import Mathlib.MeasureTheory.Measure.DiscreteMeasure
 We compute `map` and `bind` of `discreteMeasure p x` along maps that are a.e.-measurable with
 respect to `discreteMeasure p x` (`map_discreteMeasure`, `discreteMeasure_bind`).
 
-Under `[IsDiscreteMeasure μ] [SFinite μ] [MeasurableSingletonClass (NullMeasurableSpace α μ)]`,
-every function is a.e.-measurable (`IsDiscreteMeasure.aemeasurable`). These assumptions are
-inherited by `bind`, and `map` inherits `IsDiscreteMeasure` and `SFinite`. The monad laws hold for
-arbitrary functions and kernels.
+The monad laws hold for arbitrary functions and kernels.
 
 ## Main statements
 
