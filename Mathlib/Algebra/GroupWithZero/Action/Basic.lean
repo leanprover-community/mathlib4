@@ -119,4 +119,3 @@ theorem div_smul_div_comm [Group G] [GroupWithZero G₀] [MulAction G G₀]
 @[simp] theorem smul_zpow₀' [Group G] [GroupWithZero G₀] [MulDistribMulAction G G₀]
     (g : G) (x : G₀) (n : ℤ) : g • (x ^ n) = (g • x) ^ n := by
   cases n <;> simp
-
