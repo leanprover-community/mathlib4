@@ -12,12 +12,12 @@ public import Mathlib.LinearAlgebra.Matrix.Cartan.DynkinType
 /-!
 # Lemmas for the classification of Cartan matrices
 
-Lemmas for `Mathlib.LinearAlgebra.Matrix.Cartan.Classification`.
+These lemmas are used in `Mathlib.LinearAlgebra.Matrix.Cartan.Classification`.
 
 ## Main results
 
 * `Matrix.hasDynkinType_addLeaf_iff_of_submatrix_eq`: if a permutation `σ` fixes `X`, then
-  attaching a leaf at `u` or at `σ u` gives a matrix of Dynkin type in the same cases.
+  `addLeaf X (σ u) a b` has Dynkin type if and only if `addLeaf X u a b` does.
 * `Matrix.IsFiniteCartan.bonds_lt_four`: an index has fewer than four bonds.
 * `Matrix.IsFiniteCartan.path_bonds_lt_four`: a path of simple bonds has fewer than four bonds to
   the other indices.
@@ -49,17 +49,17 @@ namespace IsFiniteCartan
 variable {M : Matrix ι ι ℤ} (hM : M.IsFiniteCartan)
 include hM
 
-/-- A version of `Matrix.IsFiniteCartan.sum_mul_lt_four_of_notMem` for a list of distinct indices.
-This is step (4) of [humphreys1972] §11.4. -/
+/-- An index `i` has fewer than four bonds to the distinct indices in `l`, as in step (4) of
+[humphreys1972] §11.4. -/
 lemma bonds_lt_four (i : ι) (l : List ι) (hl : (i :: l).Nodup) :
     (l.map fun j ↦ M i j * M j i).sum < 4 := by
   rw [List.nodup_cons] at hl
   rw [← List.sum_toFinset _ hl.2]
   exact hM.sum_mul_lt_four_of_notMem (by simpa using hl.1)
 
-/-- A version of `Matrix.IsFiniteCartan.sum_mul_lt_four_of_path` for a list `l` of pairs `(t, j)`,
-where the indices `j` are distinct and not on the path `f`. This is steps (6) and (7) of
-[humphreys1972] §11.4. -/
+/-- A path `f` of simple bonds has fewer than four bonds to indices off the path. The bonds are
+listed in `l` as pairs `(t, j)`, from `f t` to `j`, with the indices `j` distinct. See steps (6)
+and (7) of [humphreys1972] §11.4. -/
 lemma path_bonds_lt_four {k : ℕ} (f : Fin (k + 1) → ι) (hf : Injective f)
     (hadj : ∀ i : Fin k, M (f i.castSucc) (f i.succ) * M (f i.succ) (f i.castSucc) = 1)
     (l : List (Fin (k + 1) × ι))
