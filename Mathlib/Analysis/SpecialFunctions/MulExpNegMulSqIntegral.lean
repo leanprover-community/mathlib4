@@ -97,17 +97,13 @@ theorem tendsto_integral_mul_one_add_inv_smul_sq_pow (g : E →ᵇ ℝ) (hε : 0
     intro x
     simp only [Algebra.smul_mul_assoc, smul_neg, mul_apply, pow_apply, add_apply, one_apply,
       neg_apply, smul_apply, smul_eq_mul, norm_mul, norm_eq_abs, norm_pow]
-    refine (mul_le_mul_of_nonneg_right (norm_coe_le_norm g x) (pow_nonneg (abs_nonneg _) n)).trans
-      <| mul_le_of_le_one_right (norm_nonneg _) ?_
+    grw [← Real.norm_eq_abs, norm_coe_le_norm, mul_le_of_le_one_right (by positivity)]
     apply pow_le_one₀ (abs_nonneg _)
-    rw [inv_mul_eq_div, abs_le]
-    refine ⟨?_, (add_le_iff_nonpos_right 1).mpr (Left.neg_nonpos_iff.mpr
-      (div_nonneg (mul_nonneg (le_of_lt hε) (mul_self_nonneg (g x))) (le_of_lt hnpos)))⟩
-    apply le_trans (by linarith) (sub_nonneg_of_le ((div_le_one hnpos).mpr _))
-    apply le_trans (le_trans _ (le_of_lt hgN)) (Nat.cast_le.mpr hn)
-    apply mul_le_mul (le_refl ε) _ (mul_self_nonneg (g x)) (le_of_lt hε)
-    rw [← abs_le_iff_mul_self_le, abs_norm]
-    exact norm_coe_le_norm g x
+    rw [inv_mul_eq_div, abs_of_nonneg, ← abs_mul_abs_self, add_le_iff_nonpos_right, neg_nonpos]
+    · positivity
+    · grw [div_le_one_of_le₀] <;> try positivity
+      grw [← hn, ← hgN, ← abs_mul_abs_self]
+      gcongr <;> exact norm_coe_le_norm g x
   · apply Eventually.of_forall
     intro x
     apply Tendsto.const_mul (g x)

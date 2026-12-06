@@ -510,10 +510,9 @@ theorem le_comp_radius_of_summable (q : FormalMultilinearSeries 𝕜 F G)
     le_radius_of_bound_nnreal _
       (∑' i : Σ n, Composition n, ‖compAlongComposition q p i.snd‖₊ * r ^ i.fst) fun n => ?_
   calc
-    ‖FormalMultilinearSeries.comp q p n‖₊ * r ^ n ≤
-        ∑' c : Composition n, ‖compAlongComposition q p c‖₊ * r ^ n := by
-      rw [tsum_fintype, ← Finset.sum_mul]
-      exact mul_le_mul' (nnNorm_sum_le _ _) le_rfl
+    ‖q.comp p n‖₊ * r ^ n ≤ ∑' c : Composition n, ‖compAlongComposition q p c‖₊ * r ^ n := by
+      rw [tsum_fintype, ← Finset.sum_mul, FormalMultilinearSeries.comp]
+      grw [nnNorm_sum_le]
     _ ≤ ∑' i : Σ n : ℕ, Composition n, ‖compAlongComposition q p i.snd‖₊ * r ^ i.fst :=
       NNReal.tsum_comp_le_tsum_of_inj hr sigma_mk_injective
 

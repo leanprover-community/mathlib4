@@ -949,11 +949,11 @@ lemma isCompact_truncatedFundamentalDomain (y : ℝ) :
     simp only [mem_closedBall_zero_iff]
     refine le_of_sq_le_sq ?_ (by positivity)
     rw [Real.sq_sqrt (by positivity), Complex.norm_eq_sqrt_sq_add_sq, Real.sq_sqrt (by positivity)]
-    apply add_le_add
+    gcongr ?_ + ?_ ^ 2
     · rw [sq_le_sq, abs_of_pos <| one_half_pos (α := ℝ)]
       exact hz.2.2.1
-    · rw [sq_le_sq₀ hz.1 (hz.1.trans hz.2.1)]
-      exact hz.2.1
+    · exact hz.1
+    · exact hz.2.1
 
 end Truncated
 
