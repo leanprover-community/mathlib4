@@ -369,7 +369,7 @@ theorem isClosed_singleton [T1Space X] {x : X} : IsClosed ({x} : Set X) :=
   T1Space.t1 x
 
 @[closedness .]
-theorem IsClosed.insert [T1Space X] {x : X} {s : Set X} (hs : IsClosed s) :
+protected theorem IsClosed.insert [T1Space X] (x : X) {s : Set X} (hs : IsClosed s) :
     IsClosed (insert x s) :=
   isClosed_singleton.union hs
 
