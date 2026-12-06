@@ -11,9 +11,9 @@ public import Mathlib.RepresentationTheory.Homological.TateCohomology.Basic
 # Functoriality of Tate cohomology
 
 A group isomorphism `e : G ≃* H` and a representation morphism `φ : M ⟶ res e N` induce a map of
-Tate complexes `tateComplex M ⟶ tateComplex N`, and hence maps `Ĥⁿ(G, M) ⟶ Ĥⁿ(H, N)` for all
-`n : ℤ`. We need `e` to be an isomorphism because the Tate complex is glued from the chain complex,
-which is covariant in the group, and the cochain complex, which is contravariant.
+Tate complexes `tateComplex M ⟶ tateComplex N`, and hence maps on Tate cohomology in every degree.
+We need `e` to be an isomorphism because the Tate complex is glued from the chain complex, which is
+covariant in the group, and the cochain complex, which is contravariant.
 
 ## Main definitions
 
