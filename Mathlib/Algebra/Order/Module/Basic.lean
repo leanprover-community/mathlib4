@@ -77,7 +77,5 @@ instance (priority := low) IsDiscreteOrder.toSMulPosMono
 
 instance (priority := low) IsDiscreteOrder.toIsOrderedModule [Zero R] [Monoid R]
     [AddMonoid M] [DistribMulAction R M] : IsOrderedModule R M where
-  toPosSMulMono := inferInstance
-  toSMulPosMono := inferInstance
-
+  
 end
