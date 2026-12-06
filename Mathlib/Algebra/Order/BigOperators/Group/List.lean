@@ -69,7 +69,7 @@ lemma SublistForall₂.prod_le_prod [Preorder M]
 @[deprecated (since := "2026-09-01")]
 alias SublistForall₂.prod_le_prod' := SublistForall₂.prod_le_prod
 
-@[to_additive]
+@[to_additive (attr := to_dual self)]
 lemma prod_le_prod [Preorder M] [MulRightMono M]
     [MulLeftMono M] {l : List ι} {f g : ι → M} (h : ∀ i ∈ l, f i ≤ g i) :
     (l.map f).prod ≤ (l.map g).prod :=
@@ -148,7 +148,7 @@ lemma one_le_prod_of_one_le [Preorder M] [MulLeftMono M] {l : List M}
     rw [prod_cons]
     exact one_le_mul (hl₁ hd mem_cons_self) (ih fun x h => hl₁ x (mem_cons_of_mem hd h))
 
-@[to_additive]
+@[to_dual (attr := to_additive) prod_min_le]
 lemma max_prod_le (l : List α) (f g : α → M) [LinearOrder M]
     [MulLeftMono M] [MulRightMono M] :
     max (l.map f).prod (l.map g).prod ≤ (l.map fun i ↦ max (f i) (g i)).prod := by
@@ -156,15 +156,6 @@ lemma max_prod_le (l : List α) (f g : α → M) [LinearOrder M]
   constructor <;> apply List.prod_le_prod <;> intros
   · apply le_max_left
   · apply le_max_right
-
-@[to_additive]
-lemma prod_min_le [LinearOrder M] [MulLeftMono M]
-    [MulRightMono M] (l : List α) (f g : α → M) :
-    (l.map fun i ↦ min (f i) (g i)).prod ≤ min (l.map f).prod (l.map g).prod := by
-  rw [le_min_iff]
-  constructor <;> apply List.prod_le_prod <;> intros
-  · apply min_le_left
-  · apply min_le_right
 
 variable [Preorder M] [CanonicallyOrderedMul M]
 
@@ -284,15 +275,12 @@ section ProdSum
 variable {α β : Type*} [Monoid α] [AddMonoid β] [Preorder β] [AddLeftMono β]
   (l : List α) (f : α → β)
 
+@[to_dual sum_map_le_apply_prod]
 theorem apply_prod_le_sum_map (h_one : f 1 ≤ 0) (h_mul : ∀ (a b : α), f (a * b) ≤ f a + f b) :
     f l.prod ≤ (l.map f).sum := by
   induction l with
   | nil => simp [h_one]
   | cons hd tl IH => grw [prod_cons, h_mul, IH]; simp
-
-theorem sum_map_le_apply_prod (h_one : 0 ≤ f 1) (h_mul : ∀ (a b : α), f a + f b ≤ f (a * b)) :
-    (l.map f).sum ≤ f l.prod :=
-  apply_prod_le_sum_map (β := βᵒᵈ) l f h_one h_mul
 
 end ProdSum
 

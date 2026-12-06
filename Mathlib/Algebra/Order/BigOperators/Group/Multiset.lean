@@ -32,7 +32,7 @@ section OrderedCommMonoid
 variable [CommMonoid α] [Preorder α] {s t : Multiset α} {a : α}
 
 @[to_additive sum_nonneg]
-lemma one_le_prod_of_one_le [MulLeftMono α] : (∀ x ∈ s, (1 : α) ≤ x) → 1 ≤ s.prod :=
+lemma one_le_prod_of_one_le [IsOrderedMonoid α] : (∀ x ∈ s, (1 : α) ≤ x) → 1 ≤ s.prod :=
   Quotient.inductionOn s fun l hl => by simpa using List.one_le_prod_of_one_le hl
 
 @[to_additive]
@@ -40,7 +40,7 @@ lemma single_le_prod [IsOrderedMonoid α] : (∀ x ∈ s, (1 : α) ≤ x) → �
   Quotient.inductionOn s fun l hl x hx => by simpa using List.single_le_prod hl x hx
 
 @[to_additive sum_le_card_nsmul]
-lemma prod_le_pow_card [MulLeftMono α] (s : Multiset α) (n : α) (h : ∀ x ∈ s, x ≤ n) :
+lemma prod_le_pow_card [IsOrderedMonoid α] (s : Multiset α) (n : α) (h : ∀ x ∈ s, x ≤ n) :
     s.prod ≤ n ^ card s := by
   induction s using Quotient.inductionOn
   simpa using List.prod_le_pow_length _ _ h
@@ -53,8 +53,8 @@ lemma all_one_of_le_one_le_of_prod_eq_one {α : Type*} [CommMonoid α]
     simp only [quot_mk_to_coe, prod_coe, mem_coe]
     exact fun l => List.all_one_of_le_one_le_of_prod_eq_one)
 
-@[to_additive]
-lemma prod_le_prod_of_rel_le [MulLeftMono α] (h : s.Rel (· ≤ ·) t) : s.prod ≤ t.prod := by
+@[to_additive (attr := to_dual none)]
+lemma prod_le_prod_of_rel_le [IsOrderedMonoid α] (h : s.Rel (· ≤ ·) t) : s.prod ≤ t.prod := by
   induction h with
   | zero => rfl
   | cons rh _ rt =>
@@ -62,22 +62,17 @@ lemma prod_le_prod_of_rel_le [MulLeftMono α] (h : s.Rel (· ≤ ·) t) : s.prod
     exact mul_le_mul' rh rt
 
 @[to_additive]
-lemma prod_map_le_prod_map [MulLeftMono α] {s : Multiset ι} (f : ι → α) (g : ι → α)
+lemma prod_map_le_prod_map [IsOrderedMonoid α] {s : Multiset ι} (f : ι → α) (g : ι → α)
     (h : ∀ i, i ∈ s → f i ≤ g i) : (s.map f).prod ≤ (s.map g).prod :=
   prod_le_prod_of_rel_le <| rel_map.2 <| rel_refl_of_refl_on h
 
-@[to_additive]
-lemma prod_map_le_prod [MulLeftMono α] (f : α → α) (h : ∀ x, x ∈ s → f x ≤ x) :
+@[to_dual (attr := to_additive) prod_le_prod_map]
+lemma prod_map_le_prod [IsOrderedMonoid α] (f : α → α) (h : ∀ x, x ∈ s → f x ≤ x) :
     (s.map f).prod ≤ s.prod :=
   prod_le_prod_of_rel_le <| rel_map_left.2 <| rel_refl_of_refl_on h
 
-@[to_additive]
-lemma prod_le_prod_map [MulLeftMono α] (f : α → α) (h : ∀ x, x ∈ s → x ≤ f x) :
-    s.prod ≤ (s.map f).prod :=
-  prod_map_le_prod (α := αᵒᵈ) f h
-
 @[to_additive card_nsmul_le_sum]
-lemma pow_card_le_prod [MulLeftMono α] (h : ∀ x ∈ s, a ≤ x) : a ^ card s ≤ s.prod := by
+lemma pow_card_le_prod [IsOrderedMonoid α] (h : ∀ x ∈ s, a ≤ x) : a ^ card s ≤ s.prod := by
   rw [← Multiset.prod_replicate, ← Multiset.map_const]
   exact prod_map_le_prod _ h
 
@@ -160,7 +155,7 @@ lemma max_le_of_forall_le {α : Type*} [LinearOrder α] [OrderBot α] (l : Multi
   induction l using Quotient.inductionOn
   simpa using List.max_le_of_forall_le _ _ h
 
-@[to_additive]
+@[to_dual (attr := to_additive) prod_min_le]
 lemma max_prod_le [CommMonoid α] [LinearOrder α] [IsOrderedMonoid α]
     {s : Multiset ι} {f g : ι → α} :
     max (s.map f).prod (s.map g).prod ≤ (s.map fun i ↦ max (f i) (g i)).prod := by
@@ -168,30 +163,20 @@ lemma max_prod_le [CommMonoid α] [LinearOrder α] [IsOrderedMonoid α]
   simp_rw [quot_mk_to_coe', Multiset.map_coe, Multiset.prod_coe]
   apply List.max_prod_le
 
-@[to_additive]
-lemma prod_min_le [CommMonoid α] [LinearOrder α] [IsOrderedMonoid α]
-    {s : Multiset ι} {f g : ι → α} :
-    (s.map fun i ↦ min (f i) (g i)).prod ≤ min (s.map f).prod (s.map g).prod := by
-  obtain ⟨l⟩ := s
-  simp_rw [quot_mk_to_coe', Multiset.map_coe, Multiset.prod_coe]
-  apply List.prod_min_le
-
 lemma abs_sum_le_sum_abs [AddCommGroup α] [LinearOrder α] [IsOrderedAddMonoid α] {s : Multiset α} :
     |s.sum| ≤ (s.map abs).sum :=
   le_sum_of_subadditive _ abs_zero.le abs_add_le s
 
 section ProdSum
 
-variable [CommMonoid α] [AddCommMonoid β] [Preorder β] [AddLeftMono β] (m : Multiset α) (f : α → β)
+variable [CommMonoid α] [AddCommMonoid β] [Preorder β] [IsOrderedAddMonoid β]
+  (m : Multiset α) (f : α → β)
 
+@[to_dual sum_map_le_apply_prod]
 lemma apply_prod_le_sum_map (h_one : f 1 ≤ 0) (h_mul : ∀ (a b : α), f (a * b) ≤ f a + f b) :
     f m.prod ≤ (m.map f).sum := by
   induction m using Quotient.inductionOn with
   | h l => simp [l.apply_prod_le_sum_map _ h_one h_mul]
-
-lemma sum_map_le_apply_prod (h_one : 0 ≤ f 1) (h_mul : ∀ (a b : α), f a + f b ≤ f (a * b)) :
-    (m.map f).sum ≤ f m.prod :=
-  m.apply_prod_le_sum_map (β := βᵒᵈ) f h_one h_mul
 
 end ProdSum
 
