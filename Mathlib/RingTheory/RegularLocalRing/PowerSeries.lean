@@ -5,10 +5,12 @@ Authors: Nailin Guan
 -/
 module
 
-public import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
-public import Mathlib.RingTheory.MvPowerSeries.Equiv
-public import Mathlib.RingTheory.PowerSeries.Ideal
+public import Mathlib.RingTheory.MvPowerSeries.Basic
 public import Mathlib.RingTheory.RegularLocalRing.Defs
+
+import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
+import Mathlib.RingTheory.MvPowerSeries.Equiv
+import Mathlib.RingTheory.PowerSeries.Ideal
 
 /-!
 # Power Series over Regular Local Ring
