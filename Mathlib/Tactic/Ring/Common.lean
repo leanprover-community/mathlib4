@@ -95,6 +95,25 @@ ring subexpressions of type `ℕ`.
 -/
 def sℕ : Q(CommSemiring ℕ) := q(Nat.instCommSemiring)
 
+/-- `0 : $α` using the `OfNat` instance derived from `sα : Q(CommSemiring $α)`. -/
+abbrev exZero {u : Lean.Level} {α : Q(Type u)} (sα : Q(CommSemiring $α)) : Q($α) :=
+  q(0 : $α)
+
+/-- `$a + $b` using the `HAdd` instance derived from `sα : Q(CommSemiring $α)`. -/
+abbrev exAdd {u : Lean.Level} {α : Q(Type u)} (sα : Q(CommSemiring $α))
+    (a b : Q($α)) : Q($α) :=
+  q($a + $b)
+
+/-- `$x ^ $e * $b` using the `HPow` and `HMul` instances derived from `sα : Q(CommSemiring $α)`. -/
+abbrev exMulPow {u : Lean.Level} {α : Q(Type u)} (sα : Q(CommSemiring $α))
+    (x : Q($α)) (e : Q(ℕ)) (b : Q($α)) : Q($α) :=
+  q($x ^ $e * $b)
+
+/-- The `AddMonoidWithOne $α` instance derived from `sα : Q(CommSemiring $α)`. -/
+abbrev instAddMonoidWithOneOfCS {u : Lean.Level} {α : Q(Type u)} (sα : Q(CommSemiring $α)) :
+    Q(AddMonoidWithOne $α) :=
+  q(@AddCommMonoidWithOne.toAddMonoidWithOne $α _)
+
 /--
 The data used by `ring` to represent coefficients. `e` is a raw rat cast.
 
@@ -178,7 +197,7 @@ meta inductive ExProdNat : (e : Q(ℕ)) → Type
   and `e` is an `ExProdNat` representing a monomial expression in `ℕ` (it is a monomial instead of
   a polynomial because we eagerly normalize `x ^ (a + b) = x ^ a * x ^ b`.) -/
   | mul {x : Q(ℕ)} {e : Q(ℕ)} {b : Q(ℕ)} :
-    ExBaseNat x → ExProdNat e → ExProdNat b → ExProdNat q($x ^ $e * $b)
+    ExBaseNat x → ExProdNat e → ExProdNat b → ExProdNat (exMulPow sℕ x e b)
 
 /-- `ExSumNat e` stores the structure of a normalized polynomial expression `e : Q(ℕ)`, which is
 a sum of monomials.
@@ -188,9 +207,9 @@ Used to represent normalized natural number expressions in exponents.
 `ExSumNat q($e)` is equivalent to `ExSum btℕ sℕ q($e)`, and one can cast between the two. -/
 meta inductive ExSumNat : (e : Q(ℕ)) → Type
   /-- Zero is a polynomial. `e` is the expression `0`. -/
-  | zero : ExSumNat q(0)
+  | zero : ExSumNat (exZero sℕ)
   /-- A sum `a + b` is a polynomial if `a` is a monomial and `b` is another polynomial. -/
-  | add {a b : Q(ℕ)} : ExProdNat a → ExSumNat b → ExSumNat q($a + $b)
+  | add {a b : Q(ℕ)} : ExProdNat a → ExSumNat b → ExSumNat (exAdd sℕ a b)
 end
 
 /-!
@@ -350,40 +369,70 @@ variable (rc : RingCompute bt sα) (rcℕ : RingCompute btℕ sℕ)
 mutual
 
 /-- Cast `ExBaseNat` to `ExBase btℕ sℕ`. -/
-partial def ExBaseNat.toExBase (e : Q(ℕ)) : ExBaseNat e → Σ e', ExBase btℕ sℕ e' := fun
-  | .atom id => ⟨_, .atom (e := e) id⟩
-  | .sum v => ⟨_, .sum v.toExSum.2⟩
+def ExBaseNat.toExBase' {e : Q(ℕ)} : ExBaseNat e → ExBase btℕ sℕ e
+  | .atom id => .atom id
+  | .sum v => .sum v.toExSum'
 
 /-- Cast `ExProdNat` to `ExProd btℕ sℕ`. -/
-partial def ExProdNat.toExProd (e : Q(ℕ)) : ExProdNat e → Σ e', ExProd btℕ sℕ e' := fun
-  | .const value => ⟨_, .const value⟩
-  | .mul vx ve vt => ⟨_, .mul vx.toExBase.2 ve vt.toExProd.2⟩
+def ExProdNat.toExProd' {e : Q(ℕ)} : ExProdNat e → ExProd btℕ sℕ e
+  | .const value => .const value
+  | .mul vx ve vt => .mul vx.toExBase' ve vt.toExProd'
 
 /-- Cast `ExSumNat` to `ExSum btℕ sℕ`. -/
-partial def ExSumNat.toExSum (e : Q(ℕ)) : ExSumNat e → Σ e', ExSum btℕ sℕ e' := fun
-  | .zero => ⟨_, .zero (BaseType := btℕ) (sα := sℕ)⟩
-  | .add va vb => ⟨_, .add va.toExProd.2 vb.toExSum.2⟩
+def ExSumNat.toExSum' {e : Q(ℕ)} : ExSumNat e → ExSum btℕ sℕ e
+  | .zero => .zero
+  | .add va vb => .add va.toExProd' vb.toExSum'
 
 end
 
 mutual
 
 /-- Cast `ExBase btℕ sℕ` to `ExBaseNat`. -/
-partial def ExBase.toExBaseNat (e : Q(ℕ)) : ExBase btℕ sℕ e → Σ e', ExBaseNat e' := fun
-  | .atom id => ⟨_, .atom (e := e) id⟩
-  | .sum v => ⟨_, .sum v.toExSumNat.2⟩
+def ExBase.toExBaseNat' {e : Q(ℕ)} : ExBase btℕ sℕ e → ExBaseNat e
+  | .atom id => .atom id
+  | .sum v => .sum v.toExSumNat'
 
 /-- Cast `ExProd btℕ sℕ` to `ExProdNat`. -/
-partial def ExProd.toExProdNat (e : Q(ℕ)) : ExProd btℕ sℕ e → Σ e', ExProdNat e' := fun
-  | .const value => ⟨_, .const value⟩
-  | .mul vx ve vt => ⟨_, .mul vx.toExBaseNat.2 ve vt.toExProdNat.2⟩
+def ExProd.toExProdNat' {e : Q(ℕ)} : ExProd btℕ sℕ e → ExProdNat e
+  | .const value => .const value
+  | .mul vx ve vt => .mul vx.toExBaseNat' ve vt.toExProdNat'
 
 /-- Cast `ExSum btℕ sℕ` to `ExSumNat`. -/
-partial def ExSum.toExSumNat (e : Q(ℕ)) : ExSum btℕ sℕ e → Σ e', ExSumNat e' := fun
-  | .zero => ⟨_, .zero⟩
-  | .add va vb => ⟨_, .add va.toExProdNat.2 vb.toExSumNat.2⟩
+def ExSum.toExSumNat' {e : Q(ℕ)} : ExSum btℕ sℕ e → ExSumNat e
+  | .zero => .zero
+  | .add va vb => .add va.toExProdNat' vb.toExSumNat'
 
 end
+
+/-- Compatibility wrapper for the index-preserving `ExBaseNat.toExBase'`. -/
+@[deprecated ExBaseNat.toExBase' +typeChanged (since := "2026-12-04")]
+def ExBaseNat.toExBase (e : Q(ℕ)) (v : ExBaseNat e) : Σ e', ExBase btℕ sℕ e' :=
+  ⟨e, v.toExBase'⟩
+
+/-- Compatibility wrapper for the index-preserving `ExProdNat.toExProd'`. -/
+@[deprecated ExProdNat.toExProd' +typeChanged (since := "2026-12-04")]
+def ExProdNat.toExProd (e : Q(ℕ)) (v : ExProdNat e) : Σ e', ExProd btℕ sℕ e' :=
+  ⟨e, v.toExProd'⟩
+
+/-- Compatibility wrapper for the index-preserving `ExSumNat.toExSum'`. -/
+@[deprecated ExSumNat.toExSum' +typeChanged (since := "2026-12-04")]
+def ExSumNat.toExSum (e : Q(ℕ)) (v : ExSumNat e) : Σ e', ExSum btℕ sℕ e' :=
+  ⟨e, v.toExSum'⟩
+
+/-- Compatibility wrapper for the index-preserving `ExBase.toExBaseNat'`. -/
+@[deprecated ExBase.toExBaseNat' +typeChanged (since := "2026-12-04")]
+def ExBase.toExBaseNat (e : Q(ℕ)) (v : ExBase btℕ sℕ e) : Σ e', ExBaseNat e' :=
+  ⟨e, v.toExBaseNat'⟩
+
+/-- Compatibility wrapper for the index-preserving `ExProd.toExProdNat'`. -/
+@[deprecated ExProd.toExProdNat' +typeChanged (since := "2026-12-04")]
+def ExProd.toExProdNat (e : Q(ℕ)) (v : ExProd btℕ sℕ e) : Σ e', ExProdNat e' :=
+  ⟨e, v.toExProdNat'⟩
+
+/-- Compatibility wrapper for the index-preserving `ExSum.toExSumNat'`. -/
+@[deprecated ExSum.toExSumNat' +typeChanged (since := "2026-12-04")]
+def ExSum.toExSumNat (e : Q(ℕ)) (v : ExSum btℕ sℕ e) : Σ e', ExSumNat e' :=
+  ⟨e, v.toExSumNat'⟩
 
 section
 
@@ -419,7 +468,7 @@ partial def ExProd.eq
     {a b : Q($α)} :
     ExProd bt sα a → ExProd bt sα b → Bool
   | .const i, .const j => rc.eq i j
-  | .mul a₁ a₂ a₃, .mul b₁ b₂ b₃ => a₁.eq rc b₁ && a₂.toExProd.2.eq rcℕ b₂.toExProd.2 && a₃.eq rc b₃
+  | .mul a₁ a₂ a₃, .mul b₁ b₂ b₃ => a₁.eq rc b₁ && a₂.toExProd'.eq rcℕ b₂.toExProd' && a₃.eq rc b₃
   | _, _ => false
 
 @[inherit_doc ExBase.eq]
@@ -454,7 +503,7 @@ partial def ExProd.cmp {u : Lean.Level} {α : Q(Type u)} {bt} {sα : Q(CommSemir
     ExProd bt sα a → ExProd bt sα b → Ordering
   | .const i, .const j => rc.compare i j
   | .mul a₁ a₂ a₃, .mul b₁ b₂ b₃ =>
-    (a₁.cmp rc b₁).then (a₂.toExProd.2.cmp rcℕ b₂.toExProd.2) |>.then (a₃.cmp rc b₃)
+    (a₁.cmp rc b₁).then (a₂.toExProd'.cmp rcℕ b₂.toExProd') |>.then (a₃.cmp rc b₃)
   | .const _, .mul .. => .lt
   | .mul .., .const _ => .gt
 
@@ -526,7 +575,7 @@ def evalAddOverlap {a b : Q($α)} (va : ExProd bt sα a) (vb : ExProd bt sα b) 
       assumeInstancesCommute
       pure <| .nonzero ⟨_, .const zc, q($pf)⟩
   | .mul (x := a₁) (e := a₂) va₁ va₂ va₃, .mul (x := b₁) (e := b₂) vb₁ vb₂ vb₃ => do
-    guard (va₁.eq rcℕ rc vb₁ && va₂.toExProd.2.eq rcℕ rcℕ vb₂.toExProd.2)
+    guard (va₁.eq rcℕ rc vb₁ && va₂.toExProd'.eq rcℕ rcℕ vb₂.toExProd')
     have : $a₁ =Q $b₁ := ⟨⟩; have : $a₂ =Q $b₂ := ⟨⟩
     match ← evalAddOverlap va₃ vb₃ with
     | .zero p => pure <| .zero q(add_overlap_pf_zero $a₁ $a₂ $p)
@@ -596,9 +645,11 @@ theorem mul_pf_right (b₁ : R) (b₂) (_ : a * b₃ = c) :
     a * (b₁ ^ b₂ * b₃) = b₁ ^ b₂ * c := by
   subst_vars; rw [mul_left_comm]
 
-theorem mul_pp_pf_overlap {ea eb e : ℕ} (x : R) (_ : ea + eb = e) (_ : a₂ * b₂ = c) :
+theorem mul_pp_pf_overlap {ea eb e : ℕ} (x : R) {instAdd : HAdd ℕ ℕ ℕ}
+    (_ : @HAdd.hAdd ℕ ℕ ℕ instAdd ea eb = e) (_ : a₂ * b₂ = c)
+    (hAdd : instAdd = @instHAdd ℕ instAddNat) :
     (x ^ ea * a₂ : R) * (x ^ eb * b₂) = x ^ e * c := by
-  subst_vars; simp [pow_add, mul_mul_mul_comm]
+  subst hAdd; subst_vars; simp [pow_add, mul_mul_mul_comm]
 
 /-- Multiplies two monomials `va, vb` together to get a normalized result monomial.
 
@@ -626,17 +677,14 @@ partial def evalMulProd {a b : Q($α)} (va : ExProd bt sα a) (vb : ExProd bt s�
     return ⟨_, .mul vb₁ vb₂ vc, q(mul_pf_right $b₁ $b₂ $pc)⟩
   | .mul (x := xa) (e := ea) vxa vea va₂, .mul (x := xb) (e := eb) vxb veb vb₂ => do
     have va := .mul vxa vea va₂; have vb := .mul vxb veb vb₂ -- FIXME: why does `va@(...)` fail?
-    let ⟨ea', vea'⟩ := vea.toExProd
-    let ⟨eb', veb'⟩ := veb.toExProd
+    let vea' := vea.toExProd'
+    let veb' := veb.toExProd'
     if vxa.eq rcℕ rc vxb then
       have : $xa =Q $xb := ⟨⟩
-      if let some (.nonzero ⟨ec', vec', pec'⟩) ← (evalAddOverlap rcℕ rcℕ vea' veb').run then
+      if let some (.nonzero ⟨_, vec', pec⟩) ← (evalAddOverlap rcℕ rcℕ vea' veb').run then
         let ⟨_, vc, pc⟩ ← evalMulProd va₂ vb₂
-        let ⟨ec, vec⟩ := vec'.toExProdNat
-        have : $ea =Q $ea' := ⟨⟩
-        have : $eb =Q $eb' := ⟨⟩
-        have : $ec =Q $ec' := ⟨⟩
-        return ⟨_, .mul vxa vec vc, q(mul_pp_pf_overlap $xa $pec' $pc)⟩
+        let vec := vec'.toExProdNat'
+        return ⟨_, .mul vxa vec vc, q(mul_pp_pf_overlap $xa $pec $pc rfl)⟩
     if let .lt := (vxa.cmp rcℕ rc vxb).then (vea'.cmp rcℕ rcℕ veb') then
       let ⟨_, vc, pc⟩ ← evalMulProd va₂ vb
       return ⟨_, .mul vxa vea vc, q(mul_pf_left $xa $ea $pc)⟩
@@ -783,16 +831,25 @@ def evalPowAtom {a : Q($α)} {b : Q(ℕ)} (va : ExBase bt sα a) (vb : ExProdNat
   let ⟨_, vc, pc⟩ := (va.toProd rc vb)
   ⟨_, vc.toSum, q(pow_atom $a $b $pc)⟩
 
-theorem const_pos (n : ℕ) (h : Nat.ble 1 n = true) : 0 < (n.rawCast : ℕ) := Nat.le_of_ble_eq_true h
+theorem const_pos (n : ℕ) (h : Nat.ble 1 n = true) {inst : AddMonoidWithOne ℕ}
+    (hinst : inst = Nat.instAddMonoidWithOne) : 0 < @Nat.rawCast ℕ inst n := by
+  subst hinst; exact Nat.le_of_ble_eq_true h
 
-theorem mul_exp_pos {a₁ a₂ : ℕ} (n) (h₁ : 0 < a₁) (h₂ : 0 < a₂) : 0 < a₁ ^ n * a₂ :=
-  Nat.mul_pos (Nat.pow_pos h₁) h₂
+theorem mul_exp_pos {a₁ a₂ : ℕ} (n) (h₁ : 0 < a₁) (h₂ : 0 < a₂)
+    {instMul : HMul ℕ ℕ ℕ} {instPow : HPow ℕ ℕ ℕ}
+    (hMul : instMul = @instHMul ℕ instMulNat) (hPow : instPow = @instHPow ℕ ℕ inferInstance) :
+    0 < @HMul.hMul ℕ ℕ ℕ instMul (@HPow.hPow ℕ ℕ ℕ instPow a₁ n) a₂ := by
+  subst hMul; subst hPow; exact Nat.mul_pos (Nat.pow_pos h₁) h₂
 
-theorem add_pos_left {a₁ : ℕ} (a₂) (h : 0 < a₁) : 0 < a₁ + a₂ :=
-  Nat.lt_of_lt_of_le h (Nat.le_add_right ..)
+theorem add_pos_left {a₁ : ℕ} (a₂) (h : 0 < a₁)
+    {instAdd : HAdd ℕ ℕ ℕ} (hAdd : instAdd = @instHAdd ℕ instAddNat) :
+    0 < @HAdd.hAdd ℕ ℕ ℕ instAdd a₁ a₂ := by
+  subst hAdd; exact Nat.lt_of_lt_of_le h (Nat.le_add_right ..)
 
-theorem add_pos_right {a₂ : ℕ} (a₁) (h : 0 < a₂) : 0 < a₁ + a₂ :=
-  Nat.lt_of_lt_of_le h (Nat.le_add_left ..)
+theorem add_pos_right {a₂ : ℕ} (a₁) (h : 0 < a₂)
+    {instAdd : HAdd ℕ ℕ ℕ} (hAdd : instAdd = @instHAdd ℕ instAddNat) :
+    0 < @HAdd.hAdd ℕ ℕ ℕ instAdd a₁ a₂ := by
+  subst hAdd; exact Nat.lt_of_lt_of_le h (Nat.le_add_left ..)
 
 mutual -- partial only to speed up compilation
 
@@ -816,13 +873,13 @@ partial def ExProdNat.evalPos {a : Q(ℕ)} (va : ExProdNat a) : Option Q(0 < $a)
   | .const _ =>
     -- it must be positive because it is a nonzero nat literal
     have lit : Q(ℕ) := a.appArg!
-    haveI : $a =Q Nat.rawCast $lit := ⟨⟩
+    haveI : $a =Q @Nat.rawCast ℕ $(instAddMonoidWithOneOfCS sℕ) $lit := ⟨⟩
     haveI p : Nat.ble 1 $lit =Q true := ⟨⟩
-    some q(const_pos $lit $p)
+    some q(const_pos $lit $p rfl)
   | .mul (e := ea₁) vxa₁ _ va₂ => do
     let pa₁ ← vxa₁.evalPos
     let pa₂ ← va₂.evalPos
-    some q(mul_exp_pos $ea₁ $pa₁ $pa₂)
+    some q(mul_exp_pos $ea₁ $pa₁ $pa₂ rfl rfl)
 
 /-- Attempts to prove that a polynomial expression in `ℕ` is positive.
 
@@ -834,8 +891,8 @@ partial def ExSumNat.evalPos {a : Q(ℕ)} (va : ExSumNat a) : Option Q(0 < $a) :
   | .zero => none
   | .add (a := a₁) (b := a₂) va₁ va₂ => do
     match va₁.evalPos with
-    | some p => some q(add_pos_left $a₂ $p)
-    | none => let p ← va₂.evalPos; some q(add_pos_right $a₁ $p)
+    | some p => some q(add_pos_left $a₂ $p rfl)
+    | none => let p ← va₂.evalPos; some q(add_pos_right $a₁ $p rfl)
 
 end
 
@@ -886,10 +943,12 @@ theorem mul_pow {ea₁ b c₁ : ℕ} {xa₁ : R}
     (_ : ea₁ * b = c₁) (_ : a₂ ^ b = c₂) : (xa₁ ^ ea₁ * a₂ : R) ^ b = xa₁ ^ c₁ * c₂ := by
   subst_vars; simp [_root_.mul_pow, pow_mul]
 
-theorem mul_pow_mul {ea₁ b c₁ : ℕ} {xa₁ c₃ d : R} (_ : ea₁ * b = c₁) (_ : a₂ ^ b = c₂)
-    (_ : xa₁ ^ c₁ * (nat_lit 1).rawCast = c₃) (_ : c₃ * c₂ = d) :
+theorem mul_pow_mul {ea₁ b c₁ : ℕ} {xa₁ c₃ d : R} {instMul : HMul ℕ ℕ ℕ}
+    (_ : @HMul.hMul ℕ ℕ ℕ instMul ea₁ b = c₁) (_ : a₂ ^ b = c₂)
+    (_ : xa₁ ^ c₁ * (nat_lit 1).rawCast = c₃) (_ : c₃ * c₂ = d)
+    (hMul : instMul = @instHMul ℕ instMulNat) :
     (xa₁ ^ ea₁ * a₂ : R) ^ b = d := by
-  subst_vars; simp [_root_.mul_pow, pow_mul, Nat.rawCast]
+  subst hMul; subst_vars; simp [_root_.mul_pow, pow_mul, Nat.rawCast]
 
 -- needed to lift from `OptionT CoreM` to `OptionT MetaM`
 private local instance {m m'} [MonadLiftT m m'] : MonadLiftT (OptionT m) (OptionT m') where
@@ -917,17 +976,14 @@ def evalPowProd {a : Q($α)} {b : Q(ℕ)} (va : ExProd bt sα a) (vb : ExProdNat
         let ⟨_, zc, pc⟩ ← rc.pow za vb
         return ⟨_, .const zc, q($pc)⟩
     | .mul vxa₁ (e := ea₁) vea₁ va₂ => do
-      let ⟨ea₁', vea₁'⟩ := vea₁.toExProd
-      let ⟨b', vb'⟩ := vb.toExProd
-      let ⟨c₁, vc₁, pc₁⟩ ← evalMulProd rcℕ rcℕ vea₁' vb'
-      let ⟨c₁', vc₁'⟩ := vc₁.toExProdNat
+      let vea₁' := vea₁.toExProd'
+      let vb' := vb.toExProd'
+      let ⟨_, vc₁, pc₁⟩ ← evalMulProd rcℕ rcℕ vea₁' vb'
+      let vc₁' := vc₁.toExProdNat'
       let ⟨_, vc₂, pc₂⟩ ← evalPowProd va₂ vb
       let ⟨_, vc₃, pc₃⟩ := vxa₁.toProd rc vc₁'
       let ⟨_, vd, pd⟩ ← evalMulProd rc rcℕ vc₃ vc₂
-      have : $c₁ =Q $c₁' := ⟨⟩
-      have : $b =Q $b' := ⟨⟩
-      have : $ea₁ =Q $ea₁' := ⟨⟩
-      return ⟨_, vd, q(mul_pow_mul $pc₁ $pc₂ $pc₃ $pd)⟩
+      return ⟨_, vd, q(mul_pow_mul $pc₁ $pc₂ $pc₃ $pd rfl)⟩
   return (← res.run).getD (evalPowProdAtom rc va vb)
 
 /--
@@ -944,12 +1000,18 @@ structure ExtractCoeff (e : Q(ℕ)) where
   /-- The proof that `e` splits into the coefficient `k` and the monic monomial `e'`. -/
   p : Q($e = $e' * $k)
 
-theorem coeff_one (k : ℕ) {e : ℕ} (h : (nat_lit 1).rawCast = e) :
-  k.rawCast = e * k := by simp [← h]
+theorem coeff_one (k : ℕ) {e : ℕ} {inst : AddMonoidWithOne ℕ}
+    (h : @Nat.rawCast ℕ inst (nat_lit 1) = e) (hinst : inst = Nat.instAddMonoidWithOne) :
+    @Nat.rawCast ℕ inst k = e * k := by
+  subst hinst; simp [← h]
 
-theorem coeff_mul {a₃ c₂ k : ℕ}
-    (a₁ a₂ : ℕ) (_ : a₃ = c₂ * k) : a₁ ^ a₂ * a₃ = (a₁ ^ a₂ * c₂) * k := by
-  subst_vars; rw [mul_assoc]
+theorem coeff_mul {a₃ c₂ k : ℕ} (a₁ a₂ : ℕ) (_ : a₃ = c₂ * k)
+    {instMul : HMul ℕ ℕ ℕ} {instPow : HPow ℕ ℕ ℕ}
+    (hMul : instMul = @instHMul ℕ instMulNat) (hPow : instPow = @instHPow ℕ ℕ inferInstance) :
+    @HMul.hMul ℕ ℕ ℕ instMul (@HPow.hPow ℕ ℕ ℕ instPow a₁ a₂) a₃ =
+      @HMul.hMul ℕ ℕ ℕ (@instHMul ℕ instMulNat)
+        (@HMul.hMul ℕ ℕ ℕ instMul (@HPow.hPow ℕ ℕ ℕ instPow a₁ a₂) c₂) k := by
+  subst hMul; subst hPow; subst_vars; rw [mul_assoc]
 
 /-- Given a monomial expression `va`, splits off the leading coefficient `k` and the remainder
 `e'`, stored in the `ExtractCoeff` structure.
@@ -961,13 +1023,13 @@ def extractCoeff {a : Q(ℕ)} (va : ExProdNat a) : ExtractCoeff a :=
   match va with
   | .const _ => Id.run do
     have k : Q(ℕ) := a.appArg!
-    have : $a =Q Nat.rawCast $k := ⟨⟩
+    have : $a =Q @Nat.rawCast ℕ $(instAddMonoidWithOneOfCS sℕ) $k := ⟨⟩
     assumeInstancesCommute
     let ⟨_, one, pf⟩ := rcℕ.one
-    return ⟨k, _, .const (one), q(coeff_one $k $pf)⟩
+    return ⟨k, _, .const (one), q(coeff_one $k $pf rfl)⟩
   | .mul (x := a₁) (e := a₂) va₁ va₂ va₃ =>
     let ⟨k, _, vc, pc⟩ := extractCoeff va₃
-    ⟨k, _, .mul va₁ va₂ vc, q(coeff_mul $a₁ $a₂ $pc)⟩
+    ⟨k, _, .mul va₁ va₂ vc, q(coeff_mul $a₁ $a₂ $pc rfl rfl)⟩
 termination_by structural a
 
 theorem pow_one_cast (a : R) : a ^ (nat_lit 1).rawCast = a := by simp
@@ -1022,12 +1084,19 @@ partial def evalPow₁ {a : Q($α)} {b : Q(ℕ)} (va : ExSum bt sα a) (vb : ExP
   | _ =>
     notPowOne
 
-theorem pow_zero (a : R) {e : R} (h : (nat_lit 1).rawCast = e) :
-    a ^ 0 = e + 0 := by simp [← h]
+theorem pow_zero (a : R) {e : R} (h : (nat_lit 1).rawCast = e)
+    {instZero : OfNat ℕ (nat_lit 0)} (hZero : instZero = instOfNatNat (nat_lit 0)) :
+    a ^ @OfNat.ofNat ℕ (nat_lit 0) instZero = e + 0 := by
+  subst hZero; simp [← h]
 
-theorem pow_add {b₁ b₂ : ℕ} {d : R}
-    (_ : a ^ b₁ = c₁) (_ : a ^ b₂ = c₂) (_ : c₁ * c₂ = d) : (a : R) ^ (b₁ + b₂) = d := by
-  subst_vars; simp [_root_.pow_add]
+theorem pow_add {b₁ b₂ : ℕ} {d : R} (_ : a ^ b₁ = c₁) (_ : a ^ b₂ = c₂) (_ : c₁ * c₂ = d)
+    {instAdd : HAdd ℕ ℕ ℕ} (hAdd : instAdd = @instHAdd ℕ instAddNat) :
+    (a : R) ^ @HAdd.hAdd ℕ ℕ ℕ instAdd b₁ b₂ = d := by
+  subst hAdd; subst_vars; simp [_root_.pow_add]
+
+/-- Specialize at `Nat.instCommSemiring` to match the addition and zero in a normalized exponent. -/
+theorem apply_add_zero {S T : Type*} [CommSemiring S] {f : S → T} {n : S} {r : T}
+    (h : f n = r) : f (n + 0) = r := by rwa [add_zero]
 
 /-- Exponentiates two polynomials `va, vb`.
 
@@ -1040,12 +1109,16 @@ def evalPow {a : Q($α)} {b : Q(ℕ)} (va : ExSum bt sα a) (vb : ExSumNat b) :
   | .zero => do
     let ⟨_, one, pf⟩ := rc.one
     assumeInstancesCommute
-    return ⟨_, (ExProd.const (one)).toSum, q(pow_zero $a $pf)⟩
+    return ⟨_, (ExProd.const (one)).toSum, q(pow_zero $a $pf rfl)⟩
+  | .add (a := b₁) vb₁ .zero => do
+    -- The last monomial already gives the result. Computing a zero power would multiply it by one.
+    let ⟨_, vc, pc⟩ ← evalPow₁ rc rcℕ va vb₁
+    return ⟨_, vc, q(@apply_add_zero ℕ $α Nat.instCommSemiring (fun n : ℕ => $a ^ n) $b₁ _ $pc)⟩
   | .add vb₁ vb₂ => do
     let ⟨_, vc₁, pc₁⟩ ← evalPow₁ rc rcℕ va vb₁
     let ⟨_, vc₂, pc₂⟩ ← evalPow va vb₂
     let ⟨_, vd, pd⟩ ← evalMul rc rcℕ vc₁ vc₂
-    return ⟨_, vd, q(pow_add $pc₁ $pc₂ $pd)⟩
+    return ⟨_, vd, q(pow_add $pc₁ $pc₂ $pd rfl)⟩
 
 /-- This cache contains data required by the `ring` tactic during execution. -/
 structure Cache {α : Q(Type u)} (sα : Q(CommSemiring $α)) where
@@ -1091,7 +1164,8 @@ def evalAtom (e : Q($α)) : AtomM (Result (ExSum bt sα) e) := do
   pure ⟨_, vc, match r.proof? with
   | none =>
     have : $e =Q $e' := ⟨⟩
-    q(atom_pf $e $pf_one $pb)
+    if e == a' then q(atom_pf $e $pf_one $pb) else
+      q(atom_pf' (show $e = $a' from rfl) $pf_one $pb)
   | some (p : Q($e = $a')) =>
     q(atom_pf' $p $pf_one $pb)⟩
 
@@ -1178,6 +1252,10 @@ def evalDiv {a b : Q($α)} (rα : Q(Semifield $α)) (czα : Option Q(CharZero $�
   assumeInstancesCommute
   pure ⟨d, vd, q(div_pf $pc $pd)⟩
 
+theorem binOp_congr {α β γ : Type*} {f g : α → β → γ} {a a' : α} {b b' : β} {c : γ}
+    (hf : f = g) (ha : a = a') (hb : b = b') (hc : g a' b' = c) : f a b = c := by
+  subst_vars; rfl
+
 theorem add_congr (_ : a = a') (_ : b = b') (_ : a' + b' = c) : (a + b : R) = c := by
   subst_vars; rfl
 
@@ -1218,6 +1296,43 @@ theorem smul_congr {R α : Type*} [CommSemiring α] [SMul R α]
 /-- A precomputed `Cache` for `ℕ`. -/
 def Cache.nat : Cache sℕ := { rα := none, dsα := none, czα := some q(inferInstance) }
 
+/-- An addition, multiplication or power whose two operands are wrapper parameters. -/
+private def isParamBinOp (e : Expr) (isParam : Expr → Bool) : Bool :=
+  match e with
+  | .app (.app op a) b =>
+    (op.isAppOfArity ``HAdd.hAdd 4 || op.isAppOfArity ``HMul.hMul 4 ||
+      op.isAppOfArity ``HPow.hPow 4) && isParam a && isParam b
+  | _ => false
+
+/-- Unfold a projection or a binary operation on formal parameters. Prove its equation
+before substituting the actual arguments, which may be expensive closed naturals. -/
+private def unfoldWrapper? (e : Q($α)) (red : Lean.Meta.TransparencyMode) :
+    MetaM (Option ((x : Q($α)) × Q($e = $x))) := do
+  let app := e.consumeMData
+  unless app.isApp do return none
+  let f := app.getAppFn
+  let .const n us := f | return none
+  let info@(.defnInfo d) ← Lean.getConstInfo n | return none
+  let body := d.value.getLambdaBody
+  unless body.isBVar || body.isAppOf ``id || isParamBinOp body (·.isBVar) do return none
+  unless ← withTransparency red <| canUnfold info do return none
+  let args := app.getAppArgs
+  forallBoundedTelescope (← inferType f) (some args.size) fun xs _ => do
+    unless xs.size == args.size do return none
+    let rhs := (d.value.instantiateLevelParams d.levelParams us).beta xs
+    let rhs ← if rhs.isAppOfArity ``id 2 then do
+        unless ← withTransparency red <| canUnfold (← Lean.getConstInfo ``id) do return none
+        pure rhs.appArg!
+      else pure rhs
+    if let some i := xs.idxOf? rhs then
+      let x := args[i]!
+      if x.isFVar || x.hasMVar || (red != .default && x.hasFVar) then return none
+    else
+      unless isParamBinOp rhs xs.contains do return none
+    let eqn ← mkForallFVars xs (← mkEq (Lean.mkAppN f xs) rhs)
+    let pf ← mkLambdaFVars xs (← mkEqRefl rhs)
+    return some ⟨rhs.replaceFVars xs args, Lean.mkAppN (mkExpectedPropHint pf eqn) args⟩
+
 /-- Checks whether `e` would be processed by `eval` as a ring expression,
 or otherwise if it is an atom or something simplifiable via `norm_num`.
 
@@ -1232,7 +1347,9 @@ Returns:
 -- Note this is not the same as whether the result of `eval` is an atom. (e.g. consider `x + 0`.)
 def isAtomOrDerivable
     (c : Cache sα) (e : Q($α)) : AtomM (Option (Option (Result (ExSum bt sα) e))) := do
-  let els := try
+  let els := do
+    if (← unfoldWrapper? e (← read).red).isSome then return none
+    try
       pure <| some <| some (← rc.derive e)
     catch _ => pure (some none)
   let .const n _ := (← withReducible <| whnf e).getAppFn | els
@@ -1248,6 +1365,30 @@ def isAtomOrDerivable
   | _, _, _ => els
 
 end
+
+/-- Compare the original binary function with the canonical operation before applying the operands.
+For the usual instance the caller can use its smaller, operation-specific congruence proof. -/
+private def binOpCongr? {v : Lean.Level} {β : Q(Type v)} {a a' c : Q($α)} {b b' : Q($β)}
+    (e : Q($α)) (reduced : Expr) (op : Q($α → $β → $α)) (pa : Q($a = $a')) (pb : Q($b = $b'))
+    (p : Q($op $a' $b' = $c)) : MetaM (Option Q($e = $c)) := do
+  let bridge (app : Expr) : MetaM (Option Q($e = $c)) := do
+    let .app (.app f lhs) rhs := app.consumeMData | return none
+    if f == op then return none
+    unless lhs.consumeMData == a.consumeMData && rhs.consumeMData == b.consumeMData do return none
+    let sameOp ← withNewMCtxDepth do
+      if let .app head inst := f then
+        if head == op.appFn! then return ← isDefEq inst op.appArg!
+      unless ← isDefEq (← inferType f) q($α → $β → $α) do return false
+      isDefEq f op
+    unless sameOp do return none
+    have f : Q($α → $β → $α) := f
+    have : $f =Q $op := ⟨⟩
+    have : $e =Q $f $a $b := ⟨⟩
+    return some q(binOp_congr (f := $f) (g := $op) rfl $pa $pb $p)
+  if e == reduced then return ← bridge e
+  if let some proof ← bridge e then return some proof
+  -- Beta and zeta reduction can expose an operation with a noncanonical instance.
+  bridge reduced
 
 variable (rcℕ : RingCompute btℕ sℕ) in
 
@@ -1266,24 +1407,34 @@ changes to `eval` should be kept in sync:
 partial def eval {u : Lean.Level}
     {α : Q(Type u)} {bt : Q($α) → Type} {sα : Q(CommSemiring $α)} (rc : RingCompute bt sα)
     (c : Cache sα) (e : Q($α)) : AtomM (Result (ExSum bt sα) e) := Lean.withIncRecDepth do
+  let evalWrapper? := do
+    let some ⟨x, hx⟩ ← unfoldWrapper? e (← read).red | return none
+    let ⟨y, vy, hy⟩ ← eval rc c x
+    return some (⟨y, vy, q(Eq.trans $hx $hy)⟩ : Result (ExSum bt sα) e)
   let els := do
+    if let some r ← evalWrapper? then return r
     try rc.derive e
     catch _ => evalAtom rc rcℕ e
-  let .const n _ := (← withReducible <| whnf e).getAppFn | els
+  let e' ← withReducible <| whnf e
+  let .const n _ := e'.getAppFn | els
+  if e != e' && e.getAppFn != e'.getAppFn then
+    if let some r ← evalWrapper? then return r
   match n, c.rα, c.dsα with
   | ``HAdd.hAdd, _, _ | ``Add.add, _, _ => match e with
     | ~q($a + $b) =>
       let ⟨_, va, pa⟩ ← eval rc c a
       let ⟨_, vb, pb⟩ ← eval rc c b
       let ⟨c, vc, p⟩ ← evalAdd rc rcℕ va vb
-      pure ⟨c, vc, q(add_congr $pa $pb $p)⟩
+      let bridge ← binOpCongr? e e' q(@HAdd.hAdd $α $α $α _) pa pb p
+      pure ⟨c, vc, bridge.getD q(add_congr $pa $pb $p)⟩
     | _ => els
   | ``HMul.hMul, _, _ | ``Mul.mul, _, _ => match e with
     | ~q($a * $b) =>
       let ⟨_, va, pa⟩ ← eval rc c a
       let ⟨_, vb, pb⟩ ← eval rc c b
       let ⟨c, vc, p⟩ ← evalMul rc rcℕ va vb
-      pure ⟨c, vc, q(mul_congr $pa $pb $p)⟩
+      let bridge ← binOpCongr? e e' q(@HMul.hMul $α $α $α _) pa pb p
+      pure ⟨c, vc, bridge.getD q(mul_congr $pa $pb $p)⟩
     | _ => els
   | ``HSMul.hSMul, _, _ | ``SMul.smul, _, _ => match e with
     | ~q(@HSMul.hSMul $R _ _ (@instHSMul _ _ $inst) $r $a) =>
@@ -1298,11 +1449,11 @@ partial def eval {u : Lean.Level}
   | ``HPow.hPow, _, _ | ``Pow.pow, _, _ => match e with
     | ~q($a ^ $b) =>
       let ⟨_, va, pa⟩ ← eval rc c a
-      let ⟨b, vb, pb⟩ ← eval rcℕ .nat b
-      let ⟨b', vb'⟩ := vb.toExSumNat
-      have : $b =Q $b' := ⟨⟩
+      let ⟨_, vb, pb⟩ ← eval rcℕ .nat b
+      let vb' := vb.toExSumNat'
       let ⟨c, vc, p⟩ ← evalPow rc rcℕ va vb'
-      pure ⟨c, vc, q(pow_congr $pa $pb $p)⟩
+      let bridge ← binOpCongr? e e' q(@HPow.hPow $α ℕ $α _) pa pb p
+      pure ⟨c, vc, bridge.getD q(pow_congr $pa $pb $p)⟩
     | _ => els
   | ``Neg.neg, some rα, _ => match e with
     | ~q(-$a) =>
