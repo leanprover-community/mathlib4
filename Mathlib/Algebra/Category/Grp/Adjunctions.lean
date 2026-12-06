@@ -5,8 +5,9 @@ Authors: Kim Morrison, Johannes Hölzl
 -/
 module
 
-public import Mathlib.Algebra.Category.Grp.Preadditive
 public import Mathlib.GroupTheory.FreeAbelianGroup
+public import Mathlib.Algebra.Category.Grp.Basic
+public import Mathlib.CategoryTheory.Functor.EpiMono
 
 /-!
 # Adjunctions regarding the category of (abelian) groups

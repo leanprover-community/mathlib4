@@ -10,6 +10,7 @@ public import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
 import Mathlib.Algebra.Group.Nat.Range
 import Mathlib.Data.Nat.Choose.Dvd
 import Mathlib.RingTheory.Norm.Transitivity
+public import Mathlib.LinearAlgebra.FreeModule.PID
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

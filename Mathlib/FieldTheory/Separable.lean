@@ -10,6 +10,7 @@ public import Mathlib.RingTheory.PowerBasis
 
 import Mathlib.Algebra.GroupWithZero.Action.Regular
 import Mathlib.FieldTheory.Minpoly.Finite
+public import Mathlib.RingTheory.Polynomial.Content
 
 /-!
 # Separable polynomials

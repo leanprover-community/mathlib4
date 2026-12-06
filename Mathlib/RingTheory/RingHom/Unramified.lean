@@ -6,6 +6,7 @@ Authors: Andrew Yang
 module
 
 public import Mathlib.RingTheory.Unramified.Locus
+public import Mathlib.RingTheory.LocalProperties.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

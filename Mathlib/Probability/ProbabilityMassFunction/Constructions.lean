@@ -6,8 +6,8 @@ Authors: Johannes Hölzl, Devon Tuma
 module
 
 public import Mathlib.Control.ULiftable
-public import Mathlib.Probability.Distributions.Bernoulli
 public import Mathlib.Probability.ProbabilityMassFunction.Monad
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # Specific Constructions of Probability Mass Functions

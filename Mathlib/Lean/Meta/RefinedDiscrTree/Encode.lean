@@ -8,7 +8,6 @@ module
 public import Lean.Meta.LazyDiscrTree
 public import Mathlib.Lean.Meta.RefinedDiscrTree.Basic
 
-import Lean.Meta.DiscrTree
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

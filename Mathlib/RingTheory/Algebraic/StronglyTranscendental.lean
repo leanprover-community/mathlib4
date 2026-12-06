@@ -8,6 +8,7 @@ module
 public import Mathlib.RingTheory.KrullDimension.Zero
 
 import Mathlib.RingTheory.LocalProperties.Reduced
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # Strongly transcendental elements

@@ -9,6 +9,7 @@ public import Mathlib.Analysis.Polynomial.SignRight
 public import Mathlib.FieldTheory.RatFunc.Basic
 
 import Mathlib.Basic.Sign.Basic
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # The Cauchy index of a rational function

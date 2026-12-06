@@ -8,6 +8,7 @@ module
 public import Mathlib.RingTheory.Smooth.Locus
 
 import Mathlib.RingTheory.RingHom.FinitePresentation
+public import Mathlib.RingTheory.LocalProperties.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -9,6 +9,7 @@ public import Mathlib.NumberTheory.Zsqrtd.QuadraticReciprocity
 
 import Mathlib.Data.Nat.Squarefree
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # Sums of two squares

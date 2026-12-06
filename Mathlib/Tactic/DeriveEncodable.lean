@@ -11,6 +11,7 @@ public meta import Lean.Meta.Transform
 meta import Aesop.BuiltinRules
 import Mathlib.Data.Nat.Pairing
 import Mathlib.Logic.Encodable.Basic
+public import Mathlib.Init
 
 set_option doc.verso true
 set_option doc.verso.module false
