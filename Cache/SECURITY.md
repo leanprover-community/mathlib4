@@ -54,8 +54,9 @@ one container's namespace, and the cache tool signs each request with it
 (SigV4).
 
 The `forks` credential covers the whole container. Inside it, the trusted upload
-tool selects the repo and commit namespace from GitHub's event data (Layer 2),
-so a fork PR cannot choose where its artifacts land.
+job selects the repo and the scope (the commit namespace or the shared scope,
+see below) from GitHub's event data, so a fork PR cannot choose where its
+artifacts land.
 
 This is the boundary's anchor: a compromised cache binary, a tampered workflow,
 or a malicious PR that captures and replays the credential still cannot upload
@@ -81,6 +82,13 @@ they are being hashed: without it, a malicious build could rewrite a hash input
 (such as the toolchain) between hashing and packing, aligning its keys with a
 target branch's and bypassing the partitioning below.
 
+Inside that sandbox, each `lean` process of the build runs in a nested sandbox of
+its own. It can write one private directory only, and the build installs the
+module's outputs from there. Code that runs while a module elaborates can thus
+change the build outputs of that module only. When the checkout has
+`Cache/unkeyed-inputs.json`, `lean` can read the toolchain, the build outputs, the
+library sources and the paths in that file, and nothing else in the checkout.
+
 ### 4. Hash partitioning
 
 Cache keys derive from the source content, its imports, and the build's
@@ -101,27 +109,74 @@ not from the PR, so a PR cannot route itself to a higher-trust container.
 This routing applies only in CI. User machines fall back to the strict per-repo
 default and must opt into a wider lookup chain explicitly.
 
-## Per-commit namespace for fork uploads
+## Scopes inside the fork container
 
-Within the fork container, uploads are further namespaced by the build's head
-commit. This closes a replay window: artifacts from a closed, hidden, or
-force-pushed-away PR live under a different commit, so a later honest build of
-the same repo cannot read them. Uploads to `master` are not commit-scoped:
-`master` receives uploads from a single trust level, so the container boundary
-alone isolates them.
+The fork container keeps one property for its readers: what you see is what you
+get. The artifacts that `cache get` serves at a commit are explained by the tree
+at that commit, so a person who reads the code at HEAD sees everything that
+shaped them. Without this property, a PR could run code in one commit that
+poisons the artifact of a module, then remove that code: the next commit would
+look innocent and still get the poisoned artifact from the cache.
 
-By default a `cache get` reads the fork namespace at the checked-out HEAD: it
-can only serve artifacts built from the commit the reader already has, so it
-adds no trust over the fork container itself and prints no notice. (CI pins
-the same namespace explicitly via `MATHLIB_CACHE_REPO_SCOPE`, set to the build
-SHA.) A reader opts into a *different* commit's namespace with
-`cache get --scope=SHA`, or lets `cache get --unsafe` discover the most recent
-cached fork commits automatically (`--unsafe-window=N` reads the `N` most
-recent, default `1`). Either way the reader is choosing to trust whoever
-produced those fork artifacts — the per-commit namespace bounds *replay*, not
-the trust decision itself — so both forms print the non-default-scope security
-notice before reading. Neither runs in CI; CI routing (above) is loaded from
-the trusted branch.
+Inside the container, each repo has two kinds of scope. Uploads to `master` have
+no scope: `master` receives uploads from a single trust level, so the container
+boundary alone isolates them.
+
+### Per-commit namespace
+
+A build uploads to the namespace of its head commit, `f/{repo}/{sha}/`, unless
+it qualifies for the shared scope. A reader at a commit gets only artifacts that
+a build of that same commit produced, so the property holds by construction.
+Artifacts from a closed, hidden, or force-pushed-away PR live under a different
+commit, and a later build of the same repo cannot read them.
+
+### Shared scope
+
+The shared scope of a repo, `f/{repo}/shared/`, holds artifacts that every
+commit of the repo can read, so a build reuses the artifacts of earlier commits
+whose keys match. The property holds here only if the artifact under a key
+depends on nothing except the inputs of that key. The upload job, which runs
+trusted code only, selects the shared scope for a fork PR build when both of
+these files are the same in the built commit and in the trusted branch:
+
+- `lakefile.lean`. Lake then runs no code of the built commit outside the
+  per-`lean` sandbox of Layer 3, and that sandbox lets the code of a module
+  change the build outputs of that module only.
+- `Cache/unkeyed-inputs.json`. The sandbox then lets `lean` read the toolchain,
+  the build outputs, the library sources and the trusted list of other files,
+  and nothing else in the checkout.
+
+Every other build keeps its per-commit namespace. The toolchain and the manifest
+are not compared: both are inputs of every key, and CI restricts them for fork
+PRs before the build.
+
+The shared scope has these limits:
+
+- The code of a module can read a Lean source or a build output that the module
+  does not import, and a file in `Cache/unkeyed-inputs.json`. The key of the
+  module does not cover that data. The code that reads it is in the module or in
+  its imports, so it is in the tree at HEAD.
+- An artifact holds the messages of its build. A message that depends on a file
+  in `Cache/unkeyed-inputs.json` can be older than that file.
+- A build whose `lakefile.lean` is behind the trusted branch keeps the
+  per-commit namespace until the PR merges the trusted branch.
+- The shared scope has no commit marker, so `cache query` and `cache get
+  --unsafe` do not see a commit whose build uploaded there.
+
+### Reads
+
+By default a `cache get` in a fork reads the shared scope of the repo and then
+the namespace at the checked-out HEAD. Both serve only artifacts that the tree
+at HEAD explains, so they add no trust over the fork container itself and print
+no notice. (CI pins the commit namespace explicitly via
+`MATHLIB_CACHE_REPO_SCOPE`, set to the build SHA.) A reader opts into a
+*different* commit's namespace with `cache get --scope=SHA`, or lets
+`cache get --unsafe` discover the most recent cached fork commits automatically
+(`--unsafe-window=N` reads the `N` most recent, default `1`). Either way the
+reader is choosing to trust whoever produced those fork artifacts — the
+per-commit namespace bounds *replay*, not the trust decision itself — so both
+forms print the non-default-scope security notice before reading. Neither runs
+in CI; CI routing (above) is loaded from the trusted branch.
 
 ## Explicitly out of scope
 
@@ -140,7 +195,8 @@ The trust model does not attempt to defend against:
   names receives the upload, and on the azure backend the bearer token with it.
   The trusted branch's workflow defines the upload job's environment, and a
   token captured this way stays bounded by Layer 1.
-- **Sandbox escape via kernel vulnerability** — invalidates Layer 3.
+- **Sandbox escape via kernel vulnerability** — invalidates Layer 3 and the
+  conditions of the shared scope.
 - **Maintainer trust on the trusted branches** — write access to a branch the
   cache binary is built from can land a bad tool, workflow, or toolchain.
 - **Compromised CI platform credentials** — forged identity tokens break the
@@ -160,6 +216,8 @@ The trust model does not attempt to defend against:
 | Transfer tool mechanics                        | [`Cache/Upload/Curl.lean`](Upload/Curl.lean), [`Cache/Upload/Rclone.lean`](Upload/Rclone.lean) |
 | Trust property tests                           | [`Cache/Test.lean`](Test.lean)                                   |
 | User-facing CLI surface, env vars              | [`Cache/Main.lean`](Main.lean), [`Cache/README.md`](README.md), [`Cache/CI.md`](CI.md) |
+| Per-`lean` sandbox of the build                | `scripts/module_sandbox` in [mathlib-ci](https://github.com/leanprover-community/mathlib-ci) |
+| Shared scope selection                         | [`.github/workflows/build_template.yml`](../.github/workflows/build_template.yml) (`upload_cache` job, `select the upload scope`) |
 | OIDC mint + per-job dispatch                   | [`.github/workflows/build_template.yml`](../.github/workflows/build_template.yml) (`upload_cache` and `upload_test_cache` jobs) |
 | (repo, ref) → trust class policy table         | [`.github/actions/cache-trust-dispatch/action.yml`](../.github/actions/cache-trust-dispatch/action.yml) |
 | Caller `cache_environment` wiring              | [`.github/workflows/build.yml`](../.github/workflows/build.yml), [`bors.yml`](../.github/workflows/bors.yml), [`build_fork.yml`](../.github/workflows/build_fork.yml), [`ci_dev.yml`](../.github/workflows/ci_dev.yml), [`release_cache.yml`](../.github/workflows/release_cache.yml) |

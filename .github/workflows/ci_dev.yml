@@ -18,6 +18,11 @@ on:
         required: false
         type: boolean
         default: false # We shouldn't need this job in typical experiments
+      shared_cache_scope:
+        description: Upload an eligible build to the shared cache scope of this repo?
+        required: false
+        type: boolean
+        default: false
 
 # Limit permissions for GITHUB_TOKEN for the entire workflow
 permissions:
@@ -41,5 +46,6 @@ jobs:
       # The ref inputs choose the code that holds the upload credential, so
       # the environment requires a CI admin to approve each run.
       cache_environment: cache-upload-ci-dev
+      shared_cache_scope: ${{ inputs.shared_cache_scope }}
       runs_on: pr
     secrets: inherit

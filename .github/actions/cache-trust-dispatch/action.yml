@@ -141,6 +141,8 @@ runs:
         # hidden PR cannot be served to a later honest build on the same
         # fork. Master uploads are not scoped: master has a single writer, so
         # it has no replay risk.
+        # The `upload_cache` job of build_template.yml replaces this scope with
+        # the shared scope of the repo for a build that qualifies for it.
         if [ "$PRIMARY" = "forks" ]; then
           REPO_SCOPE="$HEAD_SHA"
         fi
