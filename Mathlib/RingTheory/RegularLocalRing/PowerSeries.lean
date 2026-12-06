@@ -18,13 +18,11 @@ over regular local rings are again regular.
 
 -/
 
-public section
-
 variable {R : Type*} [CommRing R]
 
 open PowerSeries IsLocalRing
 
-private instance PowerSeries.isRegularLocalRing_of_isRegularLocalRing [IsRegularLocalRing R] :
+instance PowerSeries.isRegularLocalRing_of_isRegularLocalRing [IsRegularLocalRing R] :
     IsRegularLocalRing R⟦X⟧ := by
   apply IsRegularLocalRing.of_spanFinrank_maximalIdeal_le
   apply le_trans _ ringKrullDim_succ_le_ringKrullDim_powerseries
@@ -41,7 +39,7 @@ private instance PowerSeries.isRegularLocalRing_of_isRegularLocalRing [IsRegular
   exact le_of_le_of_eq (Set.ncard_image_le fin')
     (Submodule.FG.generators_ncard (maximalIdeal R).fg_of_isNoetherianRing)
 
-instance MvPowerSeries.isRegularLocalRing_of_isRegularLocalRing [IsRegularLocalRing R]
+public instance MvPowerSeries.isRegularLocalRing_of_isRegularLocalRing [IsRegularLocalRing R]
     {ι : Type*} [Finite ι] : IsRegularLocalRing (MvPowerSeries ι R) := by
   induction ι using Finite.induction_empty_option with
   | of_equiv e => exact IsRegularLocalRing.of_ringEquiv (MvPowerSeries.renameEquiv R e).toRingEquiv
