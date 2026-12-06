@@ -9,6 +9,7 @@ public import Mathlib.Algebra.Order.AbsoluteValue.Basic
 public import Mathlib.Data.Nat.Cast.Field
 public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.Data.Nat.Factorization.Induction
+public import Mathlib.Data.Nat.Squarefree
 public import Mathlib.Data.Nat.Periodic
 public import Mathlib.Tactic.Ring
 
@@ -298,6 +299,17 @@ theorem totient_mul_prod_primeFactors (n : ℕ) :
   rw [totient_eq_prod_factorization hn]
   nth_rw 3 [← prod_factorization_pow_eq_self hn]
   simp only [prod_primeFactors_prod_factorization, ← Finsupp.prod_mul]
+
+/-- Euler's product formula on a squarefree integer: `φ n` is the product of `p - 1` over the
+prime factors of `n`. -/
+theorem totient_eq_prod_primeFactors_of_squarefree {n : ℕ} (hn : Squarefree n) :
+    φ n = ∏ p ∈ n.primeFactors, (p - 1) := by
+  have hn0 : n ≠ 0 := by
+    rintro rfl
+    exact (Nat.squarefree_iff_prime_squarefree.mp hn) 2 Nat.prime_two (dvd_zero 4)
+  have h := Nat.totient_mul_prod_primeFactors n
+  rw [Nat.prod_primeFactors_of_squarefree hn, mul_comm n] at h
+  exact Nat.eq_of_mul_eq_mul_right (Nat.pos_of_ne_zero hn0) h
   refine Finsupp.prod_congr (M := ℕ) (N := ℕ) fun p hp => ?_
   rw [Finsupp.mem_support_iff, ← pos_iff_ne_zero] at hp
   rw [mul_comm, ← mul_assoc, ← pow_succ', Nat.sub_one, Nat.succ_pred_eq_of_pos hp]
