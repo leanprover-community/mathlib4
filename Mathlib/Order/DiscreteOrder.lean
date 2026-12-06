@@ -15,12 +15,10 @@ The bottom partial order `⊥` is the discrete order, which is given by the Eq r
 
 public section
 
-namespace PartialOrder
-
 variable {α : Type*}
 
 /-- The bottom partial order is the discrete order. -/
-instance instBot : Bot (PartialOrder α) where
+instance PartialOrder.instBot : Bot (PartialOrder α) where
   bot.le:= Eq
   bot.le_refl := Eq.refl
   bot.le_trans _ _ _ := Eq.trans
@@ -31,4 +29,4 @@ instance instBot : Bot (PartialOrder α) where
 instance isDiscreteOrder_bot : @IsDiscreteOrder α ⊥ :=
   @IsDiscreteOrder.mk α (⊥ : PartialOrder α) (fun _ _ hab ↦ hab)
 
-end PartialOrder
+end
