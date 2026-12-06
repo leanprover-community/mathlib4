@@ -6,6 +6,7 @@ Authors: Moritz Doll
 module
 
 public import Mathlib.Algebra.Algebra.Pi
+public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 public import Mathlib.Algebra.Module.FunLike
 public import Mathlib.Algebra.Ring.FunLike
 
@@ -64,6 +65,11 @@ theorem toRingHom_coeAlgHom : (coeAlgHom R F : F →+* α → β) = coeRingHom F
 
 @[simp, norm_cast]
 theorem toLinearMap_coeAlgHom : (coeAlgHom R F : F →ₗ[R] α → β) = coeLinearMap R F := rfl
+
+@[simp high]
+theorem mem_range_coeAlgHom {f : α → β} :
+    f ∈ (coeAlgHom R F).range ↔ f ∈ Set.range ((⇑) : F → α → β) :=
+  Iff.rfl
 
 variable (R F) in
 /-- Evaluation as an algebra homomorphism. -/
