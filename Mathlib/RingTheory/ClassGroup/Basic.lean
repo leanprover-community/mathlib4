@@ -382,9 +382,10 @@ theorem ClassGroup.mk0_integralRep [IsDedekindDomain R]
 theorem ClassGroup.mk0_surjective [IsDedekindDomain R] :
     Function.Surjective (ClassGroup.mk0 : (Ideal R)⁰ → ClassGroup R) := by
   intro x
-  refine ClassGroup.induction (FractionRing R) (fun I => ?_) x
-  exact ⟨⟨ClassGroup.integralRep I.val, ClassGroup.integralRep_mem_nonZeroDivisors I.ne_zero⟩,
-    ClassGroup.mk0_integralRep I⟩
+  induction x using ClassGroup.induction (R := R) (K := FractionRing R) with
+  | h I =>
+    exact ⟨⟨ClassGroup.integralRep I.val, ClassGroup.integralRep_mem_nonZeroDivisors I.ne_zero⟩,
+      ClassGroup.mk0_integralRep I⟩
 
 theorem ClassGroup.mk_eq_one_iff {I : (FractionalIdeal R⁰ K)ˣ} :
     ClassGroup.mk K I = 1 ↔ (I : Submodule R K).IsPrincipal := by
