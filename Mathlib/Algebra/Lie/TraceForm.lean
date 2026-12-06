@@ -80,7 +80,7 @@ lemma traceForm_apply_lie_apply (x y z : L) :
     _ = traceForm R L M x ⁅y, z⁆ := ?_
   · simp only [LieHom.map_lie, Ring.lie_def, ← Module.End.mul_eq_comp]
   · simp only [sub_mul, map_sub, mul_assoc]
-  · simp only [LinearMap.trace_mul_cycle' R (φ x) (φ z) (φ y)]
+  · simp only [LinearMap.trace_mul_cycle_assoc R (φ x) (φ z) (φ y)]
   · simp only [traceForm_apply_apply, LieHom.map_lie, Ring.lie_def, mul_sub, map_sub,
       ← Module.End.mul_eq_comp]
 
@@ -148,12 +148,12 @@ lemma traceForm_genWeightSpace_eq [Module.Free R M]
   replace this := congr($this x y)
   rwa [LinearMap.zero_apply, LinearMap.zero_apply, traceForm_apply_apply,
     shiftedGenWeightSpace.toEnd_eq, shiftedGenWeightSpace.toEnd_eq,
-    ← LinearEquiv.conj_comp, LinearMap.trace_conj', LinearMap.comp_sub, LinearMap.sub_comp,
-    LinearMap.sub_comp, map_sub, map_sub, map_sub, LinearMap.comp_smul, LinearMap.smul_comp,
-    LinearMap.comp_id, LinearMap.id_comp, map_smul, map_smul,
-    trace_toEnd_genWeightSpace, trace_toEnd_genWeightSpace,
-    LinearMap.comp_smul, LinearMap.smul_comp, LinearMap.id_comp, map_smul, map_smul,
-    LinearMap.trace_id, ← traceForm_apply_apply, h₁, h₂, sub_zero, sub_eq_zero] at this
+    ← LinearEquiv.conj_comp, LinearMap.trace_linearEquivConj, LinearMap.comp_sub,
+    LinearMap.sub_comp, LinearMap.sub_comp, map_sub, map_sub, map_sub, LinearMap.comp_smul,
+    LinearMap.smul_comp, LinearMap.comp_id, LinearMap.id_comp, map_smul, map_smul,
+    trace_toEnd_genWeightSpace, trace_toEnd_genWeightSpace, LinearMap.comp_smul,
+    LinearMap.smul_comp, LinearMap.id_comp, map_smul, map_smul, LinearMap.trace_id,
+    ← traceForm_apply_apply, h₁, h₂, sub_zero, sub_eq_zero] at this
 
 /-- The upper and lower central series of `L` are orthogonal w.r.t. the trace form of any Lie module
 `M`. -/
