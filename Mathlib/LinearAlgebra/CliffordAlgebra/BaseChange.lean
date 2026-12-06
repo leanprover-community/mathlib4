@@ -75,7 +75,6 @@ def ofBaseChange (Q : QuadraticForm R V) :
   change algebraMap _ _ z * ofBaseChangeAux A Q 1 = _
   rw [map_one, mul_one]
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Convert from the clifford algebra over a base-changed module to the base-changed clifford
 algebra. -/
 def toBaseChange (Q : QuadraticForm R V) :
@@ -91,9 +90,8 @@ def toBaseChange (Q : QuadraticForm R V) :
       -- we then have access to all the partially-applied `ext` lemmas.
       rw [CliffordAlgebra.forall_mul_self_eq_iff (isUnit_of_invertible _)]
       refine TensorProduct.AlgebraTensorModule.curry_injective ?_
-      ext v w
-      dsimp
-      exact hpure_tensor v w
+      ext
+      simp_all
     intro v w
     rw [← TensorProduct.tmul_add, CliffordAlgebra.ι_mul_ι_add_swap,
       QuadraticForm.polarBilin_baseChange, LinearMap.BilinForm.baseChange_tmul, one_mul,
