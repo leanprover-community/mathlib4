@@ -28,5 +28,3 @@ instance PartialOrder.instBot : Bot (PartialOrder α) where
 
 instance isDiscreteOrder_bot : @IsDiscreteOrder α ⊥ :=
   @IsDiscreteOrder.mk α (⊥ : PartialOrder α) (fun _ _ hab ↦ hab)
-
-end
