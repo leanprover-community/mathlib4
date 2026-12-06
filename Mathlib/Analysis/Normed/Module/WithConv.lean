@@ -73,19 +73,22 @@ instance [NormedField 𝕜] [SeminormedAddCommGroup A] [NormedSpace 𝕜 A] :
 
 variable (𝕜 A) in
 /-- `WithConv.ofConv` and `WithConv.toConv` as a linear isometry equivalence. -/
-def linearIsometryEquiv [Semiring 𝕜] [SeminormedAddCommGroup A] [Module 𝕜 A] :
+@[simps! apply symm_apply]
+protected def linearIsometryEquiv [Semiring 𝕜] [SeminormedAddCommGroup A] [Module 𝕜 A] :
     WithConv A ≃ₗᵢ[𝕜] A where
   __ := WithConv.linearEquiv 𝕜 A
   norm_map' _ := rfl
 
 @[simp]
-theorem linearIsometryEquiv_apply [Semiring 𝕜] [SeminormedAddCommGroup A] [Module 𝕜 A]
-    (x : WithConv A) : WithConv.linearIsometryEquiv 𝕜 A x = ofConv x :=
+theorem toLinearEquiv_linearIsometryEquiv [Semiring 𝕜] [SeminormedAddCommGroup A] [Module 𝕜 A] :
+    (WithConv.linearIsometryEquiv 𝕜 A).toLinearEquiv = WithConv.linearEquiv 𝕜 A :=
   rfl
 
 @[simp]
-theorem linearIsometryEquiv_symm_apply [Semiring 𝕜] [SeminormedAddCommGroup A] [Module 𝕜 A]
-    (x : A) : (WithConv.linearIsometryEquiv 𝕜 A).symm x = toConv x :=
+theorem toContinuousLinearEquiv_linearIsometryEquiv [Semiring 𝕜] [SeminormedAddCommGroup A]
+    [Module 𝕜 A] :
+    (WithConv.linearIsometryEquiv 𝕜 A).toContinuousLinearEquiv =
+      WithConv.continuousLinearEquiv 𝕜 A :=
   rfl
 
 end WithConv

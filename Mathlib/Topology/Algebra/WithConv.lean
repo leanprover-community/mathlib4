@@ -6,6 +6,7 @@ Authors: Wenrong Zou
 module
 
 public import Mathlib.Algebra.WithConv
+public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 public import Mathlib.Topology.MetricSpace.Basic
 
 /-!
@@ -19,7 +20,7 @@ We transfer the topology, uniform structure and (pseudo)metric of `A` to the typ
 
 namespace WithConv
 
-variable {A : Type*}
+variable {R A : Type*}
 
 /-! ### Topology -/
 
@@ -30,18 +31,27 @@ variable [TopologicalSpace A]
 instance : TopologicalSpace (WithConv A) := .induced ofConv ‹_›
 
 @[fun_prop]
-theorem continuous_ofConv : Continuous (@ofConv A) :=
+theorem continuous_ofConv : Continuous (ofConv (A := A)) :=
   continuous_induced_dom
 
 @[fun_prop]
-theorem continuous_toConv : Continuous (@toConv A) :=
+theorem continuous_toConv : Continuous (toConv (A := A)) :=
   continuous_induced_rng.2 continuous_id
 
 variable (A) in
 /-- `WithConv.ofConv` and `WithConv.toConv` as a homeomorphism. -/
-@[simps!]
+@[simps! apply symm_apply]
 protected def homeomorph : WithConv A ≃ₜ A where
   __ := WithConv.equiv A
+  continuous_toFun := continuous_ofConv
+  continuous_invFun := continuous_toConv
+
+variable (R A) in
+/-- `WithConv.ofConv` and `WithConv.toConv` as a continuous linear equivalence. -/
+@[simps! apply symm_apply]
+protected def continuousLinearEquiv [Semiring R] [AddCommMonoid A] [Module R A] :
+    WithConv A ≃L[R] A where
+  __ := WithConv.linearEquiv R A
   continuous_toFun := continuous_ofConv
   continuous_invFun := continuous_toConv
 
@@ -55,7 +65,7 @@ variable [UniformSpace A]
 
 instance : UniformSpace (WithConv A) := .comap ofConv ‹_›
 
-theorem isUniformInducing_ofConv : IsUniformInducing (@ofConv A) :=
+theorem isUniformInducing_ofConv : IsUniformInducing (ofConv (A := A)) :=
   ⟨rfl⟩
 
 instance [CompleteSpace A] : CompleteSpace (WithConv A) :=
