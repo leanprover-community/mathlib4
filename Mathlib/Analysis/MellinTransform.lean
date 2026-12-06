@@ -456,4 +456,40 @@ theorem hasMellin_cpow_Ioc (a : ℂ) {s : ℂ} (hs : 0 < re s + re a) :
     smul_eq_mul, mul_one] at this
   exact this
 
+/-- The Mellin transform of `-log` restricted to `Ioc 0 1` is `1 / s ^ 2`. -/
+theorem hasMellin_neg_log_Ioc {s : ℂ} (hs : 0 < re s) :
+    HasMellin (indicator (Ioc 0 1) (fun t => -(Real.log t : ℂ))) s (1 / s ^ 2) := by
+  set g : ℝ → ℂ := indicator (Ioc 0 1) (fun _ => 1)
+  have hg_le (t : ℝ) : ‖g t‖ ≤ 1 := by
+    by_cases ht : t ∈ Ioc (0 : ℝ) 1 <;> simp [g, ht]
+  have hloc : LocallyIntegrableOn g (Ioi 0) := by
+    refine (LocallyIntegrable.locallyIntegrableOn (fun x => ?_) _)
+    refine ⟨Metric.ball x 1, Metric.ball_mem_nhds x one_pos, ?_⟩
+    refine Measure.integrableOn_of_bounded (M := 1) (by simp [Real.volume_ball])
+      (measurable_const.indicator measurableSet_Ioc).aestronglyMeasurable ?_
+    exact Eventually.of_forall hg_le
+  have htop : g =O[atTop] (· ^ (-(s.re + 1))) := by
+    refine (isBigO_zero _ _).congr' ?_ EventuallyEq.rfl
+    filter_upwards [eventually_gt_atTop (1 : ℝ)] with t ht
+    simp [g, ht.not_ge]
+  have hbot : g =O[𝓝[>] 0] (· ^ (-(0 : ℝ))) :=
+    IsBigO.of_bound 1 (Eventually.of_forall fun t => by simpa using hg_le t)
+  obtain ⟨hconv, hderiv⟩ :=
+    mellin_hasDerivAt_of_isBigO_rpow hloc htop (by linarith) hbot (by simpa using hs)
+  -- Near `s`, the Mellin transform of `g` is `z ↦ z⁻¹`, so its derivative at `s` is `-(s ^ 2)⁻¹`.
+  have heq : mellin g =ᶠ[𝓝 s] fun z => z⁻¹ := by
+    filter_upwards [(isOpen_lt continuous_const continuous_re).mem_nhds hs] with z hz
+    simpa only [one_div] using (hasMellin_one_Ioc hz).2
+  have hs0 : s ≠ 0 := by rintro rfl; simp at hs
+  have hval : mellin (fun t : ℝ => (Real.log t : ℂ) * g t) s = -(s ^ 2)⁻¹ := by
+    simpa only [Complex.real_smul] using
+      hderiv.unique ((hasDerivAt_inv hs0).congr_of_eventuallyEq heq)
+  have hfun : indicator (Ioc 0 1) (fun t => -(Real.log t : ℂ)) =
+      fun t : ℝ => (-1 : ℂ) • ((Real.log t : ℂ) * g t) := by
+    ext t
+    by_cases ht : t ∈ Ioc (0 : ℝ) 1 <;> simp [g, ht]
+  rw [hfun]
+  refine ⟨MellinConvergent.const_smul (by simpa only [Complex.real_smul] using hconv) _, ?_⟩
+  rw [mellin_const_smul, hval, smul_eq_mul, neg_one_mul, neg_neg, one_div]
+
 end MellinIoc
