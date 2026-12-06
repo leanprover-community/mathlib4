@@ -138,7 +138,7 @@ theorem eq_inv_iff_eq {f : Perm α} {x y : α} : x = f⁻¹ y ↔ f x = y :=
 theorem inv_eq_iff_eq {f : Perm α} {x y : α} : f⁻¹ x = y ↔ x = f y :=
   f.symm_apply_eq
 
-theorem commute_iff_commute {f g : Perm α} : Commute f g ↔ Function.Commute f g :=
+theorem commute_iff_functionCommute {f g : Perm α} : Commute f g ↔ Function.Commute f g :=
   ⟨fun h x => Equiv.congr_fun h x, fun h => Equiv.ext h⟩
 
 section PowApply
