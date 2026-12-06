@@ -8,9 +8,9 @@ module
 public import Mathlib.Combinatorics.Additive.Convolution
 public import Mathlib.NumberTheory.Real.GoldenRatio
 
+meta import Mathlib.Tactic.Positivity
+meta import Mathlib.Tactic.Qify
 import Mathlib.Algebra.Pointwise.Stabilizer
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Qify
 
 /-!
 # Sets with very small doubling

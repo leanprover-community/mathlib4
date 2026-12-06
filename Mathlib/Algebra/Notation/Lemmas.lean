@@ -5,7 +5,7 @@ Authors: Yael Dillies
 -/
 module
 
-public import Mathlib.Tactic.ToAdditive
+public meta import Mathlib.Tactic.ToAdditive
 
 import Batteries.Tactic.Init
 

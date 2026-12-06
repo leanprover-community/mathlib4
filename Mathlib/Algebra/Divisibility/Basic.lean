@@ -6,9 +6,9 @@ Neil Strickland, Aaron Anderson, Re'em Melamed-Katz
 -/
 module
 
+public meta import Mathlib.Tactic.Common
 public import Mathlib.Algebra.Group.Opposite
 public import Mathlib.Tactic.Attr.Core
-public import Mathlib.Tactic.Common
 
 import Batteries.Tactic.SeqFocus
 

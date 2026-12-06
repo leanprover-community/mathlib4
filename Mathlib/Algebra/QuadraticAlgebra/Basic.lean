@@ -10,8 +10,8 @@ public import Mathlib.Algebra.DualNumber
 public import Mathlib.Algebra.QuadraticAlgebra.Defs
 public import Mathlib.Algebra.Star.Unitary
 
+meta import Mathlib.Tactic.FieldSimp
 import Mathlib.Algebra.Algebra.Rat  -- shake: keep (used in `example` only)
-import Mathlib.Tactic.FieldSimp
 
 /-!
 # Quadratic algebras: involution, norm, trace, change of generator, etc.

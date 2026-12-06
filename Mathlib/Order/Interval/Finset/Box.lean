@@ -9,9 +9,9 @@ public import Mathlib.Algebra.Order.Disjointed
 public import Mathlib.Algebra.Order.Ring.Prod
 public import Mathlib.Data.Int.Interval
 
+meta import Mathlib.Tactic.Ring
+meta import Mathlib.Tactic.Zify
 import Mathlib.Algebra.Order.Ring.Int
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Zify
 
 /-!
 # Decomposing a locally finite ordered ring into boxes

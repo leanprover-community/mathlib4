@@ -9,7 +9,7 @@ public import Mathlib.Combinatorics.Matroid.Loop
 public import Mathlib.Combinatorics.Matroid.Rank.Finite
 public import Mathlib.Data.ENat.Lattice
 
-import Mathlib.Tactic.TautoSet
+meta import Mathlib.Tactic.TautoSet
 
 /-!
 # `ℕ∞`-valued rank

@@ -8,9 +8,9 @@ module
 public import Mathlib.RingTheory.Nilpotent.Basic
 public import Mathlib.RingTheory.TensorProduct.Maps
 
+meta import Mathlib.Tactic.FieldSimp
 import Mathlib.Algebra.Module.BigOperators
 import Mathlib.Data.Nat.Cast.Field
-import Mathlib.Tactic.FieldSimp
 
 /-!
 # Exponential map on algebras

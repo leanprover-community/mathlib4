@@ -5,7 +5,7 @@ Authors: Aaron Anderson
 -/
 module
 
-public import Mathlib.Tactic.ComputeDegree
+public meta import Mathlib.Tactic.ComputeDegree
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -11,9 +11,9 @@ public import Mathlib.CategoryTheory.Conj
 public import Mathlib.CategoryTheory.Limits.Preserves.Basic
 public import Mathlib.CategoryTheory.SingleObj
 
+meta import Mathlib.Tactic.ApplyFun
 import Mathlib.CategoryTheory.Adjunction.Limits
 import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
-import Mathlib.Tactic.ApplyFun
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

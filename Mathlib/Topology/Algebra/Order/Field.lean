@@ -9,7 +9,7 @@ public import Mathlib.Order.Filter.AtTopBot.Field
 public import Mathlib.Topology.Algebra.Field
 public import Mathlib.Topology.Algebra.Order.Group
 
-import Mathlib.Tactic.NormNum.Basic
+meta import Mathlib.Tactic.NormNum.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

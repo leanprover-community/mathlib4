@@ -5,9 +5,9 @@ Authors: Mario Carneiro, Chris Hughes, Floris van Doorn, Yaël Dillies
 -/
 module
 
+public meta import Mathlib.Tactic.Common
 public import Mathlib.Data.Nat.Basic
 public import Mathlib.Tactic.Attr.Core
-public import Mathlib.Tactic.Common
 public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Tactic.Monotonicity.Attr
 

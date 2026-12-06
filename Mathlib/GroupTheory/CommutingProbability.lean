@@ -7,10 +7,10 @@ module
 
 public import Mathlib.GroupTheory.SpecificGroups.Dihedral
 
+meta import Mathlib.Tactic.FieldSimp
+meta import Mathlib.Tactic.Qify
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.GroupTheory.Abelianization.Finite
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Qify
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

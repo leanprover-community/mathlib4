@@ -7,9 +7,9 @@ module
 
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
+meta import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Tactic.LinearCombination
 
 /-!
 # Idempotents in rings

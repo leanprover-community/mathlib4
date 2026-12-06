@@ -5,12 +5,12 @@ Authors: Chris Hughes
 -/
 module
 
+public meta import Mathlib.Tactic.FinCases
 public import Mathlib.Algebra.CharP.Basic
 public import Mathlib.Algebra.GroupWithZero.Units.Fintype
 public import Mathlib.Algebra.Ring.Prod
 public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import Mathlib.GroupTheory.OrderOfElement
-public import Mathlib.Tactic.FinCases
 
 /-!
 # Integers mod `n`

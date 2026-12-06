@@ -5,9 +5,9 @@ Authors: Johannes Hölzl, Patrick Massot, Yury Kudryashov
 -/
 module
 
+public meta import Mathlib.Util.Notation3
 public import Mathlib.Data.Set.Operations
 public import Mathlib.Order.Bounds.Defs
-public import Mathlib.Util.Notation3
 
 /-!
 # Notation classes for set supremum and infimum

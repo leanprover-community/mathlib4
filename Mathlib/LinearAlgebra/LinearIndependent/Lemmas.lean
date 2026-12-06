@@ -5,13 +5,13 @@ Authors: Johannes Hölzl, Mario Carneiro, Alexander Bentkamp, Anne Baanen
 -/
 module
 
+public meta import Mathlib.Tactic.Abel
+public meta import Mathlib.Tactic.ModuleNF
+public meta import Mathlib.Tactic.NormNum.Ineq
 public import Mathlib.Data.Fin.Tuple.Reflection
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import Mathlib.LinearAlgebra.LinearIndependent.Basic
 public import Mathlib.LinearAlgebra.Pi
-public import Mathlib.Tactic.Abel
-public import Mathlib.Tactic.ModuleNF
-public import Mathlib.Tactic.NormNum.Ineq
 
 import Mathlib.Algebra.Module.Torsion.Field
 import Mathlib.Algebra.Order.BigOperators.Group.Finset

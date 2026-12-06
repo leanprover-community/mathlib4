@@ -8,11 +8,11 @@ module
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.GroupTheory.Perm.Sign
 
+meta import Mathlib.Tactic.Abel
 import Mathlib.Algebra.Module.End
 import Mathlib.GroupTheory.Perm.Option
 import Mathlib.GroupTheory.Perm.Support.Finset.Card
 import Mathlib.LinearAlgebra.Matrix.RowCol
-import Mathlib.Tactic.Abel
 
 /-!
 # Nonsingular inverses over semirings

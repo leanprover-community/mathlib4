@@ -5,12 +5,12 @@ Authors: Kim Morrison
 -/
 module
 
+public meta import Mathlib.Tactic.Abel
 public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.BinaryProducts
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Biproducts
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
 public import Mathlib.CategoryTheory.Preadditive.Basic
-public import Mathlib.Tactic.Abel
 
 import Mathlib.Algebra.Group.Ext
 

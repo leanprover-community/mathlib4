@@ -5,9 +5,9 @@ Authors: Kevin Buzzard, David Kurniadi Angdinata
 -/
 module
 
+public meta import Mathlib.Tactic.FieldSimp
+public meta import Mathlib.Tactic.LinearCombination
 public import Mathlib.Algebra.CubicDiscriminant
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.LinearCombination
 
 /-!
 # Weierstrass equations of elliptic curves

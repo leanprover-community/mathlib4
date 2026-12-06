@@ -5,12 +5,12 @@ Authors: Yury Kudryashov
 -/
 module
 
+public meta import Mathlib.Tactic.FieldSimp
+public meta import Mathlib.Tactic.Module
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Module
 
+meta import Mathlib.Tactic.Field
 import Mathlib.Algebra.NoZeroSMulDivisors.Basic
-import Mathlib.Tactic.Field
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

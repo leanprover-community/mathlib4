@@ -5,13 +5,13 @@ Authors: Johan Commelin
 -/
 module
 
+public meta import Mathlib.Tactic.Positivity
 public import Mathlib.Algebra.Polynomial.BigOperators
 public import Mathlib.Algebra.Polynomial.Derivative
 public import Mathlib.Data.Nat.Choose.Cast
-public import Mathlib.Tactic.Positivity
 
+meta import Mathlib.Tactic.Field
 import Mathlib.Data.Nat.Choose.Vandermonde
-import Mathlib.Tactic.Field
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -12,8 +12,8 @@ public import Mathlib.Algebra.Order.Interval.Set.Instances
 public import Mathlib.Data.Finsupp.Order
 public import Mathlib.LinearAlgebra.Finsupp.LSum
 
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Positivity.Basic
+meta import Mathlib.Tactic.FinCases
+meta import Mathlib.Tactic.Positivity.Basic
 
 /-!
 # Convex spaces

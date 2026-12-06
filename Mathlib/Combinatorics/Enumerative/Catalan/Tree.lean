@@ -6,6 +6,7 @@ Authors: Julian Kuelshammer
 module
 
 public import Mathlib.Combinatorics.Enumerative.Catalan.Basic
+public import Mathlib.Data.Tree.Basic
 
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 

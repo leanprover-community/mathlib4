@@ -5,9 +5,9 @@ Authors: Joël Riou
 -/
 module
 
+public meta import Mathlib.Tactic.Linarith
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
 public import Mathlib.Algebra.Homology.HomotopyCofiber
-public import Mathlib.Tactic.Linarith
 
 /-! # The mapping cone of a morphism of cochain complexes
 

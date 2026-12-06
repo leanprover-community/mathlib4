@@ -5,10 +5,10 @@ Authors: Moritz Doll, Anatole Dedecker, Sébastien Gouëzel
 -/
 module
 
+public meta import Mathlib.Tactic.MoveAdd
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.InnerProductSpace.Defs
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-public import Mathlib.Tactic.MoveAdd
 
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Analysis.InnerProductSpace.Calculus

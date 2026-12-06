@@ -5,11 +5,11 @@ Authors: Mario Carneiro, Kevin Kappelmann
 -/
 module
 
+public meta import Mathlib.Tactic.Abel
+public meta import Mathlib.Tactic.Field
+public meta import Mathlib.Tactic.Linarith
 public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Algebra.Order.Floor.Semiring
-public import Mathlib.Tactic.Abel
-public import Mathlib.Tactic.Field
-public import Mathlib.Tactic.Linarith
 
 import Mathlib.Algebra.Order.Group.Basic
 

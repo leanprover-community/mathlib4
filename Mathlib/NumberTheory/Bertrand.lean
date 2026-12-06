@@ -8,9 +8,9 @@ module
 public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 public import Mathlib.Data.Nat.Choose.Factorization
 
+meta import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
 import Mathlib.NumberTheory.Primorial
-import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # Bertrand's Postulate

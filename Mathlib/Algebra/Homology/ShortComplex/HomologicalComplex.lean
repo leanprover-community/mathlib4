@@ -5,9 +5,9 @@ Authors: Joël Riou
 -/
 module
 
+public meta import Mathlib.Tactic.NormNum
 public import Mathlib.Algebra.Homology.Additive
 public import Mathlib.Algebra.Homology.ShortComplex.Exact
-public import Mathlib.Tactic.NormNum
 
 import Mathlib.Algebra.Homology.HomologicalComplexLimits
 

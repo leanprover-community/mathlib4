@@ -9,8 +9,8 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 public import Mathlib.CategoryTheory.Limits.Skeleton
 public import Mathlib.CategoryTheory.Subobject.MonoOver
 
+meta import Mathlib.Tactic.ApplyFun
 import Mathlib.CategoryTheory.Category.GaloisConnection
-import Mathlib.Tactic.ApplyFun
 
 /-!
 # Subobjects

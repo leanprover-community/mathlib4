@@ -6,6 +6,7 @@ Authors: Robin Carlier
 module
 
 public import Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor
+public import Mathlib.CategoryTheory.Category.Cat
 public import Mathlib.CategoryTheory.Join.Basic
 
 set_option doc.verso true

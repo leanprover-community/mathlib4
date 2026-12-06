@@ -8,7 +8,7 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialObject.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
 
-import Mathlib.Tactic.ApplyFun
+meta import Mathlib.Tactic.ApplyFun
 
 /-!
 # The Čech Nerve

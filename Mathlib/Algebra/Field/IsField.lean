@@ -5,8 +5,8 @@ Authors: Robert Y. Lewis, Leonardo de Moura, Johannes Hölzl, Mario Carneiro
 -/
 module
 
+public meta import Mathlib.Tactic.Common
 public import Mathlib.Algebra.Field.Defs
-public import Mathlib.Tactic.Common
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -8,7 +8,7 @@ module
 public import Mathlib.Data.Nat.Find
 public import Mathlib.Data.Set.Basic
 
-import Mathlib.Tactic.ByContra
+meta import Mathlib.Tactic.ByContra
 
 /-!
 # Further lemmas about the natural numbers

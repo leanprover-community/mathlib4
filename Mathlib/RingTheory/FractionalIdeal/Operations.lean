@@ -9,9 +9,9 @@ public import Mathlib.RingTheory.FractionalIdeal.Basic
 public import Mathlib.RingTheory.Ideal.IsPrincipal
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 
+meta import Mathlib.Tactic.Field
 import Mathlib.Algebra.EuclideanDomain.Basic
 import Mathlib.RingTheory.LocalRing.Basic
-import Mathlib.Tactic.Field
 
 /-!
 # More operations on fractional ideals

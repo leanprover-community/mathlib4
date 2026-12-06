@@ -5,6 +5,7 @@ Authors: Yury Kudryashov
 -/
 module
 
+meta import Mathlib.Tactic.ContinuousFunctionalCalculus
 import Mathlib.Algebra.Order.Algebra
 import Mathlib.Algebra.Order.BigOperators.Expect
 import Mathlib.Analysis.Calculus.Deriv.Inv
@@ -15,7 +16,6 @@ import Mathlib.Analysis.Complex.BranchLogRoot
 import Mathlib.Analysis.Complex.Order
 import Mathlib.CategoryTheory.Category.Init
 import Mathlib.Data.EReal.Inv
-import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-!
 # Riemann mapping theorem

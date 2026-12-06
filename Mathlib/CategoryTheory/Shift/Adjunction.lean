@@ -5,9 +5,9 @@ Authors: Sophie Morel, Joël Riou
 -/
 module
 
+public meta import Mathlib.Tactic.CategoryTheory.CancelIso
 public import Mathlib.CategoryTheory.Adjunction.Mates
 public import Mathlib.CategoryTheory.Shift.CommShift
-public import Mathlib.Tactic.CategoryTheory.CancelIso
 
 /-!
 # Adjoints commute with shifts

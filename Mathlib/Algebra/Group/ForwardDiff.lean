@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Algebra.Polynomial.Eval.Degree
 
-import Mathlib.Tactic.Abel
+meta import Mathlib.Tactic.Abel
 
 /-!
 # Forward difference operators and Newton series

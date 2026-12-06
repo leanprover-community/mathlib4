@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Algebra.Polynomial.Degree.Support
 
-import Mathlib.Tactic.NoncommRing
+meta import Mathlib.Tactic.NoncommRing
 
 /-! # Interactions between `R[X]` and `Rᵐᵒᵖ[X]`
 

@@ -5,10 +5,10 @@ Authors: Yaël Dillies, George Shakan
 -/
 module
 
+public meta import Mathlib.Tactic.FieldSimp
+public meta import Mathlib.Tactic.Positivity
+public meta import Mathlib.Tactic.Ring
 public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Ring
 
 import Mathlib.Algebra.Order.Field.Rat
 import Mathlib.Combinatorics.Enumerative.DoubleCounting

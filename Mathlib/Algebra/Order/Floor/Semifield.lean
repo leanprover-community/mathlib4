@@ -5,8 +5,8 @@ Authors: Mario Carneiro, Kevin Kappelmann
 -/
 module
 
+public meta import Mathlib.Tactic.Linarith
 public import Mathlib.Algebra.Order.Floor.Semiring
-public import Mathlib.Tactic.Linarith
 
 import Mathlib.Algebra.Order.Field.Basic
 

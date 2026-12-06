@@ -8,7 +8,7 @@ module
 public import Mathlib.Dynamics.FixedPoints.Defs
 public import Mathlib.GroupTheory.Perm.Option
 
-import Mathlib.Tactic.ApplyFun
+meta import Mathlib.Tactic.ApplyFun
 
 /-!
 # Derangements on types

@@ -5,6 +5,7 @@ Authors: Kenny Lau
 -/
 module
 
+public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.RingTheory.GradedAlgebra.RingHom
 
 set_option doc.verso true

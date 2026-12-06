@@ -5,7 +5,7 @@ Authors: Michael Jendrusch, Kim Morrison, Bhavik Mehta, Jakob von Raumer
 -/
 module
 
-public import Mathlib.Tactic.CategoryTheory.Monoidal.PureCoherence
+public meta import Mathlib.Tactic.CategoryTheory.Monoidal.PureCoherence
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

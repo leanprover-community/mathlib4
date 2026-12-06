@@ -5,8 +5,8 @@ Authors: Yuma Mizuno
 -/
 module
 
+public meta import Mathlib.Tactic.CategoryTheory.ToApp
 public import Mathlib.CategoryTheory.Bicategory.Functor.Prelax
-public import Mathlib.Tactic.CategoryTheory.ToApp
 
 /-!
 # Oplax functors

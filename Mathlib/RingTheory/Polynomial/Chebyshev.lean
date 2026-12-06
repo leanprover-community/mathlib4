@@ -5,10 +5,10 @@ Authors: Johan Commelin, Julian Kuelshammer, Heather Macbeth, Mitchell Lee
 -/
 module
 
+public meta import Mathlib.Tactic.LinearCombination
 public import Mathlib.Algebra.Polynomial.Derivative
 public import Mathlib.Algebra.Polynomial.Sequence
 public import Mathlib.Algebra.Ring.NegOnePow
-public import Mathlib.Tactic.LinearCombination
 
 /-!
 # Chebyshev polynomials

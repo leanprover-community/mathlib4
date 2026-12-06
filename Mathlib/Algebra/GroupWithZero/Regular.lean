@@ -5,8 +5,8 @@ Authors: Damiano Testa
 -/
 module
 
+public meta import Mathlib.Tactic.Push
 public import Mathlib.Algebra.GroupWithZero.Defs
-public import Mathlib.Tactic.Push
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

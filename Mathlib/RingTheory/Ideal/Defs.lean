@@ -5,8 +5,8 @@ Authors: Kenny Lau, Chris Hughes, Mario Carneiro
 -/
 module
 
+public meta import Mathlib.Tactic.Abel
 public import Mathlib.Algebra.Module.Submodule.Defs
-public import Mathlib.Tactic.Abel
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -5,9 +5,9 @@ Authors: Yury Kudryashov, Lua Viana Reis, Oliver Butterley
 -/
 module
 
+public meta import Mathlib.Tactic.Positivity
 public import Mathlib.Algebra.Module.Basic
 public import Mathlib.Dynamics.BirkhoffSum.Basic
-public import Mathlib.Tactic.Positivity
 
 /-!
 # Birkhoff average

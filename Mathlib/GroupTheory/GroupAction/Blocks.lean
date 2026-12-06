@@ -5,11 +5,11 @@ Authors: Antoine Chambert-Loir
 -/
 module
 
+public meta import Mathlib.Tactic.IntervalCases
 public import Mathlib.Algebra.Pointwise.Stabilizer
 public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import Mathlib.GroupTheory.Index
 public import Mathlib.Order.Setoid.Partition
-public import Mathlib.Tactic.IntervalCases
 
 import Mathlib.GroupTheory.GroupAction.Pointwise
 

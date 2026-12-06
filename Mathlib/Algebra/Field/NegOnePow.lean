@@ -5,8 +5,8 @@ Authors: Joël Riou, Johan Commelin
 -/
 module
 
+public meta import Mathlib.Tactic.NormNum
 public import Mathlib.Algebra.Ring.NegOnePow
-public import Mathlib.Tactic.NormNum
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

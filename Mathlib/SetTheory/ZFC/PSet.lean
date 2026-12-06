@@ -6,9 +6,9 @@ Authors: Mario Carneiro
 module
 
 public meta import Aesop
+public meta import Mathlib.Tactic.ToAdditive
 public import Mathlib.Data.Set.Basic
 public import Mathlib.Order.SetNotation
-public import Mathlib.Tactic.ToAdditive
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

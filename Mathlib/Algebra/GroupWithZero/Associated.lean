@@ -6,6 +6,7 @@ Authors: Johannes Hölzl, Jens Wagemaker
 module
 
 public import Mathlib.Algebra.Prime.Lemmas
+public import Mathlib.Order.Notation
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -5,8 +5,9 @@ Authors: Kim Morrison, Shing Tak Lam, Mario Carneiro
 -/
 module
 
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Ring
+public meta import Mathlib.Tactic.Linarith
+public meta import Mathlib.Tactic.Ring
+public import Mathlib.Algebra.Ring.Defs
 
 import all Init.Data.Repr  -- for exposing `toDigitsCore`
 

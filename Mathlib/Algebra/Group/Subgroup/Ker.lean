@@ -5,8 +5,8 @@ Authors: Kexing Ying
 -/
 module
 
+public meta import Mathlib.Tactic.ApplyFun
 public import Mathlib.Algebra.Group.Subgroup.Map
-public import Mathlib.Tactic.ApplyFun
 
 /-!
 # Kernel and range of group homomorphisms

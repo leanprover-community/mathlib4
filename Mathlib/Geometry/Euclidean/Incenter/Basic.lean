@@ -5,11 +5,11 @@ Authors: Joseph Myers
 -/
 module
 
+public meta import Mathlib.Tactic.Positivity.Finset
 public import Mathlib.Analysis.Convex.Side
 public import Mathlib.Geometry.Euclidean.Altitude
 public import Mathlib.Geometry.Euclidean.SignedDist
 public import Mathlib.Geometry.Euclidean.Sphere.Basic
-public import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Incenters and excenters of simplices.

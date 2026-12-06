@@ -9,14 +9,14 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Algebra.Group.Even
 public import Mathlib.Order.Interval.Finset.Nat
 
+meta import Mathlib.Tactic.NormNum.Abs
+meta import Mathlib.Tactic.NormNum.DivMod
+meta import Mathlib.Tactic.NormNum.OfScientific
+meta import Mathlib.Tactic.NormNum.Pow
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
 import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
 import Mathlib.Data.Rat.Cast.Order
-import Mathlib.Tactic.NormNum.Abs
-import Mathlib.Tactic.NormNum.DivMod
-import Mathlib.Tactic.NormNum.OfScientific
-import Mathlib.Tactic.NormNum.Pow
 
 /-!
 # Schröder numbers

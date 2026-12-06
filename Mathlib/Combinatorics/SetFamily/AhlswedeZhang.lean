@@ -5,14 +5,15 @@ Authors: Yaël Dillies, Vladimir Ivanov
 -/
 module
 
+public meta import Mathlib.Tactic.Positivity
 public import Mathlib.Data.Finset.Sups
-public import Mathlib.Tactic.Positivity
+public import Mathlib.Data.Rat.Defs
 
+meta import Mathlib.Tactic.FieldSimp
 import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.FieldSimp
 
 /-!
 # The Ahlswede-Zhang identity

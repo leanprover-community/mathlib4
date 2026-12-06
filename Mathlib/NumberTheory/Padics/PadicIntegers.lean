@@ -8,7 +8,7 @@ module
 public import Mathlib.NumberTheory.Padics.PadicNumbers
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 
-import Mathlib.Tactic.Bound
+meta import Mathlib.Tactic.Bound
 
 /-!
 # p-adic integers

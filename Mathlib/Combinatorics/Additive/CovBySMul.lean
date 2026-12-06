@@ -8,9 +8,9 @@ module
 public import Mathlib.Algebra.Group.Pointwise.Finset.Scalar
 public import Mathlib.Basic.Real.Basic
 
+meta import Mathlib.Tactic.Positivity.Basic
 import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
 import Mathlib.Algebra.Group.Pointwise.Finset.Basic
-import Mathlib.Tactic.Positivity.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

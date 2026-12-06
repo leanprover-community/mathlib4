@@ -8,7 +8,7 @@ module
 public import Mathlib.NumberTheory.FLT.Basic
 public import Mathlib.NumberTheory.PythagoreanTriples
 
-import Mathlib.Tactic.LinearCombination
+meta import Mathlib.Tactic.LinearCombination
 
 /-!
 # Fermat's Last Theorem for the case n = 4

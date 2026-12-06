@@ -7,8 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 
+meta import Mathlib.Tactic.Abel
 import Mathlib.Algebra.Group.Fin.Basic
-import Mathlib.Tactic.Abel
 
 /-!
 # Circulant matrices

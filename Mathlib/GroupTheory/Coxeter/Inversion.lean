@@ -7,8 +7,8 @@ module
 
 public import Mathlib.GroupTheory.Coxeter.Length
 
+meta import Mathlib.Tactic.Group
 import Mathlib.Data.List.GetD
-import Mathlib.Tactic.Group
 
 /-!
 # Reflections, inversions, and inversion sequences

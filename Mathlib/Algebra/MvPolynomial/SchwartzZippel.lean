@@ -7,13 +7,13 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Variables
 
+meta import Mathlib.Tactic.Positivity.Finset
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.MvPolynomial.Equiv
 import Mathlib.Algebra.Order.GroupWithZero.Finset
 import Mathlib.Algebra.Order.Ring.Finset
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Data.Fin.Tuple.Finset
-import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # The Schwartz-Zippel lemma

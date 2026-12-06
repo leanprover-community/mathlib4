@@ -10,9 +10,9 @@ public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.LinearAlgebra.Matrix.Symmetrizable
 
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormDet
-import Mathlib.Tactic.Simproc.IsIndecomposable
+meta import Mathlib.Tactic.LinearCombination
+meta import Mathlib.Tactic.NormDet
+meta import Mathlib.Tactic.Simproc.IsIndecomposable
 
 /-!
 # Cartan matrices

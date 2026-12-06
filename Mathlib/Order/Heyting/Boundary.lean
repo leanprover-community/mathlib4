@@ -5,8 +5,8 @@ Authors: Yaël Dillies
 -/
 module
 
+public meta import Mathlib.Tactic.Common
 public import Mathlib.Order.BooleanAlgebra.Basic
-public import Mathlib.Tactic.Common
 
 import Mathlib.Tactic.Attr.Core
 

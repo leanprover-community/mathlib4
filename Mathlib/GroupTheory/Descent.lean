@@ -9,10 +9,10 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.GroupTheory.Torsion
 public import Mathlib.Order.Northcott
 
+meta import Mathlib.Tactic.FieldSimp
+meta import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Data.Fintype.Order
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
 
 /-!
 # Descent Theorem

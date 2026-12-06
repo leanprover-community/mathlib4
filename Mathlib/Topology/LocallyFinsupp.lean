@@ -5,12 +5,12 @@ Authors: Stefan Kebekus
 -/
 module
 
+public meta import Mathlib.Tactic.Peel
 public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.Algebra.Group.Subgroup.Defs
 public import Mathlib.Algebra.Group.Support
 public import Mathlib.Algebra.Order.Group.PosPart
 public import Mathlib.Algebra.Order.Hom.Monoid
-public import Mathlib.Tactic.Peel
 public import Mathlib.Topology.Separation.Hausdorff
 
 import Mathlib.Algebra.Order.Monoid.Unbundled.Pow

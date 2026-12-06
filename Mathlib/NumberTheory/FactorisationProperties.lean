@@ -5,12 +5,12 @@ Authors: Colin Jones
 -/
 module
 
+public meta import Mathlib.Tactic.NormNum
 public import Mathlib.NumberTheory.Divisors
-public import Mathlib.Tactic.NormNum
 
+meta import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Order.Ring.GeomSum
-import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # Factorisation properties of natural numbers

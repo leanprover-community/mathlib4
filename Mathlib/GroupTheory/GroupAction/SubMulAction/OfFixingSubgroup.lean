@@ -10,8 +10,8 @@ public import Mathlib.GroupTheory.GroupAction.Primitive
 public import Mathlib.GroupTheory.GroupAction.SubMulAction.OfStabilizer
 public import Mathlib.GroupTheory.GroupAction.Transitive
 
+meta import Mathlib.Tactic.Group
 import Mathlib.Algebra.Group.Pointwise.Set.Card
-import Mathlib.Tactic.Group
 
 /-!
 # SubMulActions on complements of invariant subsets

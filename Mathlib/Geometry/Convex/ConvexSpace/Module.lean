@@ -5,11 +5,11 @@ Authors: Yaël Dillies
 -/
 module
 
+public meta import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Geometry.Convex.ConvexSpace.AffineMap
 public import Mathlib.Geometry.Convex.Star
-public import Mathlib.Tactic.NormNum.Basic
 
 import Mathlib.LinearAlgebra.Prod
 

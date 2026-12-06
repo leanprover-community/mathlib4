@@ -8,9 +8,9 @@ module
 public import Mathlib.Data.Nat.Totient
 public import Mathlib.GroupTheory.Perm.Fin
 
+meta import Mathlib.Tactic.IntervalCases
 import Mathlib.GroupTheory.IndexNormal
 import Mathlib.GroupTheory.Perm.ConjAct
-import Mathlib.Tactic.IntervalCases
 
 /-!
 # Alternating Groups

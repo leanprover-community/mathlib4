@@ -8,7 +8,7 @@ module
 public import Mathlib.Algebra.Algebra.Spectrum.Quasispectrum
 public import Mathlib.Topology.Instances.NNReal.Lemmas
 
-import Mathlib.Tactic.ContinuousFunctionalCalculus
+meta import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

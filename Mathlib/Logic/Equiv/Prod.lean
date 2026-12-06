@@ -5,8 +5,8 @@ Authors: Leonardo de Moura, Mario Carneiro
 -/
 module
 
+public meta import Mathlib.Tactic.Contrapose
 public import Mathlib.Logic.Equiv.Defs
-public import Mathlib.Tactic.Contrapose
 public import Mathlib.Util.CompileInductive
 
 /-!

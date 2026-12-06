@@ -5,10 +5,10 @@ Authors: Kevin Kappelmann
 -/
 module
 
+public meta import Mathlib.Tactic.Ring
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.ContinuedFractions.ContinuantsRecurrence
 public import Mathlib.Algebra.ContinuedFractions.TerminatedStable
-public import Mathlib.Tactic.Ring
 
 /-!
 # Determinant Formula for Generalized Continued Fraction

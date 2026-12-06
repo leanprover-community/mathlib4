@@ -6,11 +6,11 @@ Authors: Jujian Zhang
 
 module
 
+public meta import Mathlib.Tactic.NormNum
 public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.LinearAlgebra.LinearPMap
 public import Mathlib.Logic.Small.Basic
 public import Mathlib.RingTheory.Ideal.Defs
-public import Mathlib.Tactic.NormNum
 
 import Mathlib.Algebra.Module.Shrink
 import Mathlib.LinearAlgebra.Pi

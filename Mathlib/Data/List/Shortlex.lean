@@ -5,7 +5,7 @@ Authors: Hannah Fechtner
 -/
 module
 
-public import Mathlib.Tactic.NormNum
+public meta import Mathlib.Tactic.NormNum
 
 import Mathlib.Data.List.Lex
 
