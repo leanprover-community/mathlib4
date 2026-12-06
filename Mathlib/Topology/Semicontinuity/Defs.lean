@@ -910,7 +910,7 @@ theorem HasOpenLowerSections.union {f g : X → Set Y} (hf : HasOpenLowerSection
 
 section
 
-variable {Y : Type*} [TopologicalSpace Y] {g : Y → X} {c : Y} {t : Set Y}
+variable {g : Z → X} {c : Z} {t : Set Z}
 
 theorem HasOpenLowerSectionsOn.comp
     (hf : HasOpenLowerSectionsOn f s) (hg : ContinuousOn g t) (hg' : MapsTo g t s) :
@@ -951,7 +951,7 @@ theorem HasOpenCGraph.inter {f g : X → Set Y} (hf : HasOpenCGraph f)
 
 section
 
-variable {Z : Type*} [TopologicalSpace Z] {g' : Z → X} {c : Z × Y}
+variable {g' : Z → X} {c : Z × Y}
     {u : Set (Z × Y)} {v : Set (X × Y)}
 
 theorem HasOpenCGraph.comp {f : X → Set Y} (hf : HasOpenCGraph f) (hg : Continuous g') :
