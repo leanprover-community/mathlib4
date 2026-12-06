@@ -59,7 +59,7 @@ alias _root_.Equiv.Set.congr_symm_apply := equivOfEq_symm_apply
 end Set
 
 namespace Equiv
-variable {α β : Type*}
+variable {α β γ δ : Type*}
 
 theorem range_eq_univ (e : α ≃ β) : range e = univ := EquivLike.range_eq_univ e
 
@@ -575,6 +575,45 @@ theorem ofLeftInverse'_eq_ofInjective {α β : Type*} (f : α → β) (f_inv : �
     (hf : LeftInverse f_inv f) : ofLeftInverse' f f_inv hf = ofInjective f hf.injective := by
   ext
   simp
+
+/-- If two functions are injective and have the same range, the corresponding equivalence between
+the domains. -/
+noncomputable def ofRangeEqOfInjective {f : α → γ} {g : β → γ} (h : range f = range g)
+    (h₁ : Injective f) (h₂ : Injective g) : α ≃ β :=
+  ((ofInjective f h₁).trans (Equiv.cast (congrArg _ h))).trans
+    (ofInjective g h₂).symm
+
+@[simp] lemma ofRangeEqOfInjective_symm {f : α → γ} {g : β → γ} (h : range f = range g)
+    (h₁ : Injective f) (h₂ : Injective g) :
+    (ofRangeEqOfInjective h h₁ h₂).symm = ofRangeEqOfInjective h.symm h₂ h₁ := by
+  ext
+  simp [ofRangeEqOfInjective, ← Equiv.cast_symm, Equiv.cast_apply]
+
+@[simp] lemma ofRangeEqOfInjective_self {f : α → γ} (h : Injective f) :
+    ofRangeEqOfInjective rfl h h = Equiv.refl _ := by
+  simp [ofRangeEqOfInjective]
+
+@[simp] lemma ofRangeEqOfInjective_trans {f₁ : α → δ} {f₂ : β → δ} {f₃ : γ → δ}
+    (h₁₂ : range f₁ = range f₂) (h₂₃ : range f₂ = range f₃)
+    (h₁ : Injective f₁) (h₂ : Injective f₂) (h₃ : Injective f₃) :
+    (ofRangeEqOfInjective h₁₂ h₁ h₂).trans (ofRangeEqOfInjective h₂₃ h₂ h₃) =
+      ofRangeEqOfInjective (h₁₂.trans h₂₃) h₁ h₃ := by
+  ext
+  simp [ofRangeEqOfInjective]
+
+lemma apply_ofRangeEqOfInjective_apply {f : α → γ} {g : β → γ} (h : Set.range f = Set.range g)
+    (h₁ : Injective f) (h₂ : Injective g) (x : α) :
+    g (ofRangeEqOfInjective h h₁ h₂ x) = f x := by
+  simp only [ofRangeEqOfInjective, Equiv.coe_trans, comp_apply,
+    Equiv.ofInjective_apply, Equiv.cast_apply]
+  rw [Equiv.apply_ofInjective_symm h₂]
+  simp [h]
+
+@[simp] lemma comp_ofRangeEqOfInjective {f : α → γ} {g : β → γ} (h : Set.range f = Set.range g)
+    (h₁ : Injective f) (h₂ : Injective g) :
+    g ∘ (ofRangeEqOfInjective h h₁ h₂) = f := by
+  ext
+  simp [apply_ofRangeEqOfInjective_apply]
 
 protected theorem set_forall_iff {α β} (e : α ≃ β) {p : Set α → Prop} :
     (∀ a, p a) ↔ ∀ a, p (e ⁻¹' a) :=
