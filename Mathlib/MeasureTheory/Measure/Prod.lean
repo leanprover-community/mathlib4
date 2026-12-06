@@ -884,6 +884,74 @@ lemma prod_smul_left {μ : Measure α} {R : Type*} [SMul R ℝ≥0∞] [IsScalar
 
 end Measure
 
+end MeasureTheory
+
+open MeasureTheory.Measure
+
+section
+
+theorem AEMeasurable.prod_swap [SFinite μ] [SFinite ν] {f : β × α → γ}
+    (hf : AEMeasurable f (ν.prod μ)) : AEMeasurable (fun z : α × β => f z.swap) (μ.prod ν) := by
+  rw [← Measure.prod_swap] at hf
+  exact hf.comp_measurable measurable_swap
+
+theorem MeasureTheory.NullMeasurable.comp_fst {f : α → γ} (hf : NullMeasurable f μ) :
+    NullMeasurable (fun z : α × β => f z.1) (μ.prod ν) :=
+  hf.comp_quasiMeasurePreserving quasiMeasurePreserving_fst
+
+theorem AEMeasurable.comp_fst {f : α → γ} (hf : AEMeasurable f μ) :
+    AEMeasurable (fun z : α × β => f z.1) (μ.prod ν) :=
+  hf.comp_quasiMeasurePreserving quasiMeasurePreserving_fst
+
+theorem MeasureTheory.NullMeasurable.comp_snd {f : β → γ} (hf : NullMeasurable f ν) :
+    NullMeasurable (fun z : α × β => f z.2) (μ.prod ν) :=
+  hf.comp_quasiMeasurePreserving quasiMeasurePreserving_snd
+
+theorem AEMeasurable.comp_snd {f : β → γ} (hf : AEMeasurable f ν) :
+    AEMeasurable (fun z : α × β => f z.2) (μ.prod ν) :=
+  hf.comp_quasiMeasurePreserving quasiMeasurePreserving_snd
+
+theorem AEMeasurable.lintegral_prod_right' [SFinite ν] {f : α × β → ℝ≥0∞}
+    (hf : AEMeasurable f (μ.prod ν)) : AEMeasurable (fun x ↦ ∫⁻ y, f (x, y) ∂ν) μ := by
+  obtain ⟨g, hg, hfg⟩ := hf
+  refine ⟨fun x ↦ ∫⁻ y, g (x, y) ∂ν, by fun_prop, ?_⟩
+  exact (ae_ae_of_ae_prod hfg).mono fun x hfg' ↦ lintegral_congr_ae hfg'
+
+@[fun_prop]
+theorem AEMeasurable.lintegral_prod_right [SFinite ν] {f : α → β → ℝ≥0∞}
+    (hf : AEMeasurable f.uncurry (μ.prod ν)) : AEMeasurable (fun x ↦ ∫⁻ y, f x y ∂ν) μ :=
+  hf.lintegral_prod_right'
+
+theorem AEMeasurable.lintegral_prod_left' [SFinite ν] [SFinite μ] {f : α × β → ℝ≥0∞}
+    (hf : AEMeasurable f (μ.prod ν)) : AEMeasurable (fun y ↦ ∫⁻ x, f (x, y) ∂μ) ν :=
+  hf.prod_swap.lintegral_prod_right'
+
+@[fun_prop]
+theorem AEMeasurable.lintegral_prod_left [SFinite ν] [SFinite μ] {f : α → β → ℝ≥0∞}
+    (hf : AEMeasurable f.uncurry (μ.prod ν)) : AEMeasurable (fun y ↦ ∫⁻ x, f x y ∂μ) ν :=
+  hf.lintegral_prod_left'
+
+theorem AEMeasurable.prodMk_left [SFinite ν] {f : α × β → γ} (hf : AEMeasurable f (μ.prod ν)) :
+    ∀ᵐ x ∂μ, AEMeasurable (fun y ↦ f (x, y)) ν := by
+  filter_upwards [ae_ae_of_ae_prod hf.ae_eq_mk] with x hx
+  exact ⟨fun y ↦ hf.mk f (x, y), hf.measurable_mk.comp measurable_prodMk_left, hx⟩
+
+theorem AEMeasurable.prodMk_right [SFinite μ] [SFinite ν] {f : α × β → γ}
+    (hf : AEMeasurable f (μ.prod ν)) : ∀ᵐ y ∂ν, AEMeasurable (fun x ↦ f (x, y)) μ :=
+  hf.prod_swap.prodMk_left
+
+theorem AEMeasurable.of_uncurry_left [SFinite ν] {f : α → β → γ}
+    (hf : AEMeasurable f.uncurry (μ.prod ν)) : ∀ᵐ x ∂μ, AEMeasurable (f x) ν :=
+  hf.prodMk_left
+
+theorem AEMeasurable.of_uncurry_right [SFinite μ] [SFinite ν] {f : α → β → γ}
+    (hf : AEMeasurable f.uncurry (μ.prod ν)) : ∀ᵐ y ∂ν, AEMeasurable (fun x ↦ f x y) μ :=
+  hf.prodMk_right
+
+end
+
+namespace MeasureTheory
+
 namespace MeasurePreserving
 
 variable {δ : Type*} [MeasurableSpace δ] {μa : Measure α} {μb : Measure β} {μc : Measure γ}
@@ -891,7 +959,7 @@ variable {δ : Type*} [MeasurableSpace δ] {μa : Measure α} {μb : Measure β}
 
 /-- Let `f : α → β` be a measure-preserving map.
 For a.e. all `a`, let `g a : γ → δ` be a measure-preserving map.
-Also suppose that `g` is measurable as a function of two arguments.
+Also suppose that `g` is a.e.-measurable as a function of two arguments.
 Then the map `fun (a, c) ↦ (f a, g a c)` is a measure-preserving map
 for the product measures on `α × γ` and `β × δ`.
 
@@ -899,7 +967,8 @@ Some authors call a map of the form `fun (a, c) ↦ (f a, g a c)` a *skew produc
 thus the choice of a name.
 -/
 theorem skew_product [SFinite μa] [SFinite μc] {f : α → β} (hf : MeasurePreserving f μa μb)
-    {g : α → γ → δ} (hgm : Measurable (uncurry g)) (hg : ∀ᵐ a ∂μa, map (g a) μc = μd) :
+    {g : α → γ → δ} (hgm : AEMeasurable (uncurry g) (μa.prod μc))
+    (hg : ∀ᵐ a ∂μa, map (g a) μc = μd) :
     MeasurePreserving (fun p : α × γ => (f p.1, g p.1 p.2)) (μa.prod μc) (μb.prod μd) := by
   have : Measurable fun p : α × γ => (f p.1, g p.1 p.2) :=
     (hf.measurable.comp measurable_fst).prodMk hgm
@@ -917,8 +986,8 @@ theorem skew_product [SFinite μa] [SFinite μc] {f : α → β} (hf : MeasurePr
   rw [map_apply this hs, Measure.prod_apply (this hs), Measure.prod_apply hs,
     ← hf.lintegral_comp (measurable_measure_prodMk_left hs)]
   apply lintegral_congr_ae
-  filter_upwards [hg] with a ha
-  rw [← ha, map_apply hgm.of_uncurry_left (measurable_prodMk_left hs), preimage_preimage,
+  filter_upwards [hg, hgm.of_uncurry_left] with a ha hga
+  rw [← ha, map_apply_of_aemeasurable hga (measurable_prodMk_left hs), preimage_preimage,
     preimage_preimage]
 
 /-- If `f : α → β` sends the measure `μa` to `μb` and `g : γ → δ` sends the measure `μc` to `μd`,
@@ -974,57 +1043,6 @@ protected theorem prodMap {ω : Type*} {mω : MeasurableSpace ω} {υ : Measure 
   exact hf.absolutelyContinuous.prod hg.absolutelyContinuous
 
 end QuasiMeasurePreserving
-
-end MeasureTheory
-
-open MeasureTheory.Measure
-
-section
-
-theorem AEMeasurable.prod_swap [SFinite μ] [SFinite ν] {f : β × α → γ}
-    (hf : AEMeasurable f (ν.prod μ)) : AEMeasurable (fun z : α × β => f z.swap) (μ.prod ν) := by
-  rw [← Measure.prod_swap] at hf
-  exact hf.comp_measurable measurable_swap
-
-theorem MeasureTheory.NullMeasurable.comp_fst {f : α → γ} (hf : NullMeasurable f μ) :
-    NullMeasurable (fun z : α × β => f z.1) (μ.prod ν) :=
-  hf.comp_quasiMeasurePreserving quasiMeasurePreserving_fst
-
-theorem AEMeasurable.comp_fst {f : α → γ} (hf : AEMeasurable f μ) :
-    AEMeasurable (fun z : α × β => f z.1) (μ.prod ν) :=
-  hf.comp_quasiMeasurePreserving quasiMeasurePreserving_fst
-
-theorem MeasureTheory.NullMeasurable.comp_snd {f : β → γ} (hf : NullMeasurable f ν) :
-    NullMeasurable (fun z : α × β => f z.2) (μ.prod ν) :=
-  hf.comp_quasiMeasurePreserving quasiMeasurePreserving_snd
-
-theorem AEMeasurable.comp_snd {f : β → γ} (hf : AEMeasurable f ν) :
-    AEMeasurable (fun z : α × β => f z.2) (μ.prod ν) :=
-  hf.comp_quasiMeasurePreserving quasiMeasurePreserving_snd
-
-theorem AEMeasurable.lintegral_prod_right' [SFinite ν] {f : α × β → ℝ≥0∞}
-    (hf : AEMeasurable f (μ.prod ν)) : AEMeasurable (fun x ↦ ∫⁻ y, f (x, y) ∂ν) μ := by
-  obtain ⟨g, hg, hfg⟩ := hf
-  refine ⟨fun x ↦ ∫⁻ y, g (x, y) ∂ν, by fun_prop, ?_⟩
-  exact (ae_ae_of_ae_prod hfg).mono fun x hfg' ↦ lintegral_congr_ae hfg'
-
-@[fun_prop]
-theorem AEMeasurable.lintegral_prod_right [SFinite ν] {f : α → β → ℝ≥0∞}
-    (hf : AEMeasurable f.uncurry (μ.prod ν)) : AEMeasurable (fun x ↦ ∫⁻ y, f x y ∂ν) μ :=
-  hf.lintegral_prod_right'
-
-theorem AEMeasurable.lintegral_prod_left' [SFinite ν] [SFinite μ] {f : α × β → ℝ≥0∞}
-    (hf : AEMeasurable f (μ.prod ν)) : AEMeasurable (fun y ↦ ∫⁻ x, f (x, y) ∂μ) ν :=
-  hf.prod_swap.lintegral_prod_right'
-
-@[fun_prop]
-theorem AEMeasurable.lintegral_prod_left [SFinite ν] [SFinite μ] {f : α → β → ℝ≥0∞}
-    (hf : AEMeasurable f.uncurry (μ.prod ν)) : AEMeasurable (fun y ↦ ∫⁻ x, f x y ∂μ) ν :=
-  hf.lintegral_prod_left'
-
-end
-
-namespace MeasureTheory
 
 /-! ### The Lebesgue integral on a product -/
 
