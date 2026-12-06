@@ -148,7 +148,14 @@ lemma degree_map_le : degree (p.map f) ≤ degree p := by
   rw [degree_lt_iff_coeff_zero] at hm
   simp [hm m le_rfl]
 
+lemma degree_mapEquiv (e : R ≃+* S) (p : R[X]) : (p.mapEquiv e).degree = p.degree := by
+  apply le_antisymm degree_map_le
+  simpa [Polynomial.map_map] using degree_map_le (f := e.symm.toRingHom) (p := p.mapEquiv e)
+
 lemma natDegree_map_le : natDegree (p.map f) ≤ natDegree p := natDegree_le_natDegree degree_map_le
+
+lemma natDegree_mapEquiv (e : R ≃+* S) (p : R[X]) : (p.mapEquiv e).natDegree = p.natDegree :=
+  natDegree_eq_natDegree <| degree_mapEquiv e p
 
 lemma degree_map_lt (hp : f p.leadingCoeff = 0) (hp₀ : p ≠ 0) : (p.map f).degree < p.degree := by
   refine degree_map_le.lt_of_ne fun hpq ↦ hp₀ ?_
