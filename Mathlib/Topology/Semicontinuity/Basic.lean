@@ -57,7 +57,7 @@ ones for lower semicontinuous functions using `OrderDual`.
 
 public section
 
--- TODO: `to_dual` doesn't like this instance
+-- TODO: `to_dual` doesn't like this instance because `CompletePartialOrder` has no dual
 attribute [-instance] CompleteLattice.toCompletePartialOrder in
 section
 
