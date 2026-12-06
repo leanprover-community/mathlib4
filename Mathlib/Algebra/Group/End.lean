@@ -119,6 +119,10 @@ theorem inv_def (f : Perm α) : f⁻¹ = f.symm :=
 
 @[simp] lemma coe_inv (f : Perm α) : ⇑f⁻¹ = ⇑f.symm := rfl
 
+@[simp] theorem inv_symm (f : Perm α) : f⁻¹.symm = f := rfl
+
+@[simp] theorem symm_inv (f : Perm α) : f.symm⁻¹ = f := rfl
+
 @[simp, norm_cast] lemma coe_one : ⇑(1 : Perm α) = id := rfl
 
 @[simp, norm_cast] lemma coe_mul (f g : Perm α) : ⇑(f * g) = f ∘ g := rfl
@@ -133,6 +137,9 @@ theorem eq_inv_iff_eq {f : Perm α} {x y : α} : x = f⁻¹ y ↔ f x = y :=
 
 theorem inv_eq_iff_eq {f : Perm α} {x y : α} : f⁻¹ x = y ↔ x = f y :=
   f.symm_apply_eq
+
+theorem commute_iff_functionCommute {f g : Perm α} : Commute f g ↔ Function.Commute f g :=
+  ⟨fun h x => Equiv.congr_fun h x, fun h => Equiv.ext h⟩
 
 section PowApply
 
@@ -581,6 +588,10 @@ variable [DecidableEq α]
 /-- `f.IsSwap` indicates that the permutation `f` is a transposition of two elements. -/
 def IsSwap (f : Perm α) : Prop :=
   ∃ x y, x ≠ y ∧ f = swap x y
+
+theorem isSwap_iff {f : Perm α} :
+    f.IsSwap ↔ ∃ x y, x ≠ y ∧ f x = y ∧ f y = x ∧ ∀ z, z ≠ x → z ≠ y → f z = z :=
+  exists_congr fun _ => exists_congr fun _ => by grind
 
 @[simp]
 theorem ofSubtype_swap_eq {p : α → Prop} [DecidablePred p] (x y : Subtype p) :
