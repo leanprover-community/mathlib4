@@ -524,11 +524,11 @@ lemma tensorProduct_isReduced_of_localization_of_finiteType [IsReduced S] [Algeb
   have : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing k S
   have : Fintype (minimalPrimes S) := (minimalPrimes.finite_of_isNoetherianRing S).fintype
   have (p : minimalPrimes S) :
-    letI := p.2.isPrime
-    IsReduced (K ⊗[k] Localization.AtPrime p.1) := h p.1 p.2
+    letI := p.property.isPrime
+    IsReduced (K ⊗[k] Localization.AtPrime p.val) := h p.val p.property
   have red : IsReduced (K ⊗[k] ((p : minimalPrimes S) →
-      letI := p.2.isPrime
-      Localization.AtPrime p.1)) :=
+      letI := p.property.isPrime
+      Localization.AtPrime p.val)) :=
     isReduced_of_injective _ (Algebra.TensorProduct.piRight k k K _).injective
   exact isReduced_of_injective _ inj
 
