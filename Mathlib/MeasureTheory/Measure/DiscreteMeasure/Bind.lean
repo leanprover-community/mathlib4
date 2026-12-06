@@ -20,7 +20,8 @@ The monad laws hold for arbitrary functions and kernels.
 * `map_discreteMeasure`, `discreteMeasure_bind`: `map` and `bind` along a.e.-measurable maps.
 * `isDiscreteMeasure_map`: the pushforward of a discrete measure along any map is discrete.
 * `IsDiscreteMeasure.bind`, `IsDiscreteMeasure.sFinite_bind`,
-  `IsDiscreteMeasure.measurableSingletonClass_bind`, `IsDiscreteMeasure.sFinite_map`: inheritance.
+  `IsDiscreteMeasure.measurableSingletonClass_bind`, `IsDiscreteMeasure.sFinite_map`,
+  `IsDiscreteMeasure.isProbabilityMeasure_bind`: inheritance under `bind` and `map`.
 * `IsDiscreteMeasure.bind_bind`, `IsDiscreteMeasure.bind_dirac_eq_map`,
   `IsDiscreteMeasure.dirac_bind`: the monad laws for arbitrary (not necessarily measurable) `f` and
   `g`, provided the measures involved are discrete, s-finite and have null measurable points.
