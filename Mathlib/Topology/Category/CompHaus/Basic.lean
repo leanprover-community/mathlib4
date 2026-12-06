@@ -191,9 +191,9 @@ theorem epi_iff_surjective {X Y : CompHaus.{u}} (f : X ⟶ Y) : Epi f ↔ Functi
     have : T2Space (Quotient (Setoid.collapse s)) := by
       apply IsClosed.t2Space_quotient_collapse
       exact (isCompact_range f.hom.hom.continuous).isClosed.preimage (by fun_prop)
-    let Z := of (Quotient (Setoid.collapse s))
-    let g : Y ⟶ Z := ofHom _ ⟨_, continuous_quotient_mk'.comp continuous_inl⟩
-    let h : Y ⟶ Z := ofHom _ ⟨_, continuous_quotient_mk'.comp continuous_inr⟩
+    let Z : CompHaus := of (Quotient (Setoid.collapse s))
+    let g : Y ⟶ Z := ofHom (fun _ ↦ True) ⟨_, continuous_quotient_mk'.comp continuous_inl⟩
+    let h : Y ⟶ Z := ofHom (fun _ ↦ True) ⟨_, continuous_quotient_mk'.comp continuous_inr⟩
     have : g = h := by
       apply hf.left_cancellation g h <| ConcreteCategory.hom_ext_iff.mpr fun x ↦ ?_
       exact Setoid.isConst_on_mk_collapse s ⟨x, rfl⟩ ⟨x, rfl⟩
