@@ -141,9 +141,9 @@ theorem LinearIndepOn.map_injOn (hv : LinearIndepOn R v s) (f : M →ₗ[R] M')
 
 /-- A family of vectors in a submodule is linearly independent iff it is linearly independent
     in the ambient space. -/
-theorem Submodule.linearIndependent_iff_subtype_comp (p : Submodule R M) {v : ι → p} :
-    LinearIndependent R v ↔ LinearIndependent R (Subtype.val ∘ v) :=
-  (LinearMap.linearIndependent_iff_of_injOn _ p.subtype_injective.injOn).symm
+theorem Submodule.linearIndependent_subtype_comp_iff (p : Submodule R M) {v : ι → p} :
+    LinearIndependent R (Subtype.val ∘ v) ↔ LinearIndependent R v :=
+  LinearMap.linearIndependent_iff_of_injOn _ p.subtype_injective.injOn
 
 theorem LinearIndepOn.comp_of_image {s : Set ι'} {f : ι' → ι} (h : LinearIndepOn R v (f '' s))
     (hf : InjOn f s) : LinearIndepOn R (v ∘ f) s :=
@@ -346,8 +346,8 @@ theorem span_le_span_iff [Nontrivial R] {s t u : Set M} (hl : LinearIndependent 
 /-- A linear independent family with values in a submodule `p` gives a linear independent family in
     the module `↥p`. -/
 theorem Submodule.linearIndependent_subtype_coind (p : Submodule R M) (h : ∀ i : ι, v i ∈ p) :
-    LinearIndependent R v ↔ LinearIndependent R (Subtype.coind v h : ι → p) := by
-  rw [Submodule.linearIndependent_iff_subtype_comp p, Subtype.val_comp_coind]
+    LinearIndependent R v ↔ LinearIndependent R (Subtype.coind v h : ι → p) :=
+  p.linearIndependent_subtype_comp_iff (v := Subtype.coind v h)
 
 end Semiring
 
