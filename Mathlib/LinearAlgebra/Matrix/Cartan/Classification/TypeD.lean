@@ -126,9 +126,9 @@ private lemma not_isFiniteCartan_addLeaf_D_one_simple {n : ℕ} (hn : 8 ≤ n) :
 /-- If `addLeaf (D n) 1 a b` is a finite Cartan matrix, it is `D₅`, `E₆`, `E₇` or `E₈` after
 relabelling. -/
 private lemma hasDynkinType_addLeaf_D_one {n : ℕ} (hn : 4 ≤ n) {u : Fin n} (hu : (u : ℕ) = 1)
-    {a b : ℤ} (hab : (a, b) ∈ bondPairs) (h : (addLeaf (D n) u a b).IsFiniteCartan) :
+    {a b : ℤ} (hab : a = -1 ∧ b = -1 ∨ 2 ≤ a * b) (h : (addLeaf (D n) u a b).IsFiniteCartan) :
     (addLeaf (D n) u a b).HasDynkinType := by
-  obtain ⟨rfl, rfl⟩ | hm := eq_neg_one_or_two_le_mul_of_mem hab
+  obtain ⟨rfl, rfl⟩ | hm := hab
   swap
   · obtain rfl : u = ⟨1, by lia⟩ := Fin.ext hu
     exact (not_isFiniteCartan_addLeaf_D_one_multiple hn hm h).elim
@@ -139,20 +139,19 @@ private lemma hasDynkinType_addLeaf_D_one {n : ℕ} (hn : 4 ≤ n) {u : Fin n} (
     exact (not_isFiniteCartan_addLeaf_D_one_simple hn8 h).elim
   all_goals obtain rfl : u = 1 := Fin.ext (by simp [hu])
   -- `D₅`
-  · exact .of_eq_submatrix (.ofBijective ![0, 3, 2, 1, 4] (by decide)) (by decide)
-      (hasDynkinType_D 5)
+  · exact ⟨.D 5, .of_eq_submatrix (.ofBijective ![(0 : Fin 5), 3, 2, 1, 4] (by decide)) (by decide)
+      (isOfType_cartanMatrix (.D 5))⟩
   -- `E₆`, `E₇`, `E₈`
-  · exact .of_eq_submatrix (finRotate _) (by decide) hasDynkinType_E_six
-  · exact .of_eq_submatrix (finRotate _) (by decide) hasDynkinType_E_seven
-  · exact .of_eq_submatrix (finRotate _) (by decide) hasDynkinType_E_eight
+  · exact ⟨.E₆, .of_eq_submatrix (finRotate _) (by decide) (isOfType_cartanMatrix .E₆)⟩
+  · exact ⟨.E₇, .of_eq_submatrix (finRotate _) (by decide) (isOfType_cartanMatrix .E₇)⟩
+  · exact ⟨.E₈, .of_eq_submatrix (finRotate _) (by decide) (isOfType_cartanMatrix .E₈)⟩
 
 /-! ### The induction step -/
 
 /-- If `Dₙ` is indecomposable and `addLeaf (D n) u a b` is a finite Cartan matrix, it has Dynkin
 type. The hypothesis `hD` excludes `D₂ = A₁ × A₁`. -/
 theorem IsFiniteCartan.hasDynkinType_addLeaf_D {n : ℕ} {u : Fin n} {a b : ℤ}
-    (h : (addLeaf (D n) u a b).IsFiniteCartan)
-    (hab : (a, b) ∈ bondPairs)
+    (h : (addLeaf (D n) u a b).IsFiniteCartan) (ha : a ≠ 0)
     (hD : (D n).IsIndecomposable) :
     (addLeaf (D n) u a b).HasDynkinType := by
   obtain rfl | rfl | rfl | rfl | hn : n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 3 ∨ 4 ≤ n := by lia
@@ -160,14 +159,18 @@ theorem IsFiniteCartan.hasDynkinType_addLeaf_D {n : ℕ} {u : Fin n} {a b : ℤ}
   · exact u.elim0
   -- `D₁ = A₁`
   · rw [D_one] at h ⊢
-    exact h.hasDynkinType_addLeaf_A hab
+    exact h.hasDynkinType_addLeaf_A ha
   -- `D₂ = A₁ × A₁`
   · simp only [D_two, reduceIsIndecomposable] at hD
   -- `D₃ ≅ A₃`
   · have h3 : D 3 = (A 3).submatrix c[1, 2] c[1, 2] := by decide
     rw [h3, addLeaf_submatrix] at h ⊢
     simp only [IsFiniteCartan.submatrix_equiv_iff, HasDynkinType.submatrix_iff] at h ⊢
-    exact h.hasDynkinType_addLeaf_A hab
+    exact h.hasDynkinType_addLeaf_A ha
+  have hab : a = -1 ∧ b = -1 ∨ 2 ≤ a * b := by
+    have := h.pair_apply_apply_mem_set (Fin.castSucc_ne_last u)
+    rw [addLeaf_castSucc_last, addLeaf_last_castSucc] at this
+    grind
   obtain ⟨u, hu⟩ := u
   obtain hu1 | hu2 : u < 2 ∨ 2 ≤ u := by lia
   -- leaf at `0` or `1`, using the symmetry swapping `0` and `1`
@@ -184,11 +187,11 @@ theorem IsFiniteCartan.hasDynkinType_addLeaf_D {n : ℕ} {u : Fin n} {a b : ℤ}
     · exact hasDynkinType_addLeaf_D_one hn rfl hab h
   obtain hmid | rfl : u + 2 ≤ n ∨ u = n - 1 := by lia
   -- leaf at `2 ≤ u ≤ n - 2`
-  · exact (not_isFiniteCartan_addLeaf_D_mid hu2 hmid (one_le_mul_of_mem hab) h).elim
+  · exact (not_isFiniteCartan_addLeaf_D_mid hu2 hmid (by grind) h).elim
   -- leaf at `n - 1`
-  · obtain ⟨rfl, rfl⟩ | hm := eq_neg_one_or_two_le_mul_of_mem hab
+  · obtain ⟨rfl, rfl⟩ | hm := hab
     · rw [addLeaf_D_last_eq (by lia)]
-      exact hasDynkinType_D _
+      exact ⟨.D _, isOfType_cartanMatrix (.D _)⟩
     · exact (not_isFiniteCartan_addLeaf_D_last hn hm h).elim
 
 end Matrix

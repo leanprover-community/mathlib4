@@ -94,10 +94,10 @@ private lemma hasDynkinType_addLeaf_B_last (hn : 2 ≤ n) (hu : u.val + 1 = n)
   obtain rfl | rfl | hn4 : n = 2 ∨ n = 3 ∨ 4 ≤ n := by lia
   -- `C₃`, after reversing the order of the indices
   · obtain rfl : u = 1 := Fin.ext (by simp; lia)
-    exact .of_eq_submatrix Fin.revPerm (by decide) (hasDynkinType_C 3)
+    exact ⟨.C 3, .of_eq_submatrix Fin.revPerm (by decide) (isOfType_cartanMatrix (.C 3))⟩
   -- `F₄`
   · obtain rfl : u = 2 := Fin.ext (by simp; lia)
-    exact .of_eq_submatrix (.refl _) (by decide) hasDynkinType_F₄
+    exact ⟨.F₄, .of_eq_submatrix (.refl _) (by decide) (isOfType_cartanMatrix .F₄)⟩
   -- `F₄⁽¹⁾`
   · exact (not_isFiniteCartan_addLeaf_B_last_of_four_le hn4 hu h).elim
 
@@ -177,41 +177,45 @@ private lemma addLeaf_B_zero_eq (hn : 2 ≤ n) (hu : u.val = 0) :
 
 /-- Attaching a leaf to `u` with `0 < u ≤ n - 2` does not give a finite Cartan matrix. -/
 private lemma not_isFiniteCartan_addLeaf_B_interior (hu0 : 0 < u.val) (hu : u.val + 2 ≤ n)
-    (hab : (a, b) ∈ bondPairs) :
-    ¬ (addLeaf (B n) u a b).IsFiniteCartan := fun h ↦ by
+    (hab : 1 ≤ a * b) : ¬ (addLeaf (B n) u a b).IsFiniteCartan := fun h ↦ by
   have hp := path_bonds_lt_four_addLeaf_B hu h
-  have := one_le_mul_of_mem hab
   split_ifs at hp <;> lia
 
 /-! ### The induction step -/
 
 /-- If `addLeaf (B n) u a b` is a finite Cartan matrix, it has Dynkin type. -/
 theorem IsFiniteCartan.hasDynkinType_addLeaf_B (h : (addLeaf (B n) u a b).IsFiniteCartan)
-    (hab : (a, b) ∈ bondPairs) :
+    (ha : a ≠ 0) :
     (addLeaf (B n) u a b).HasDynkinType := by
   -- `B₁ = A₁`
   obtain hn | hn := Nat.lt_or_ge n 2
   · obtain rfl : n = 1 := by have := u.pos; lia
     rw [B_one] at h ⊢
-    exact h.hasDynkinType_addLeaf_A hab
+    exact h.hasDynkinType_addLeaf_A ha
+  have hab : a = -1 ∧ b = -1 ∨ 2 ≤ a * b := by
+    have := h.pair_apply_apply_mem_set (Fin.castSucc_ne_last u)
+    rw [addLeaf_castSucc_last, addLeaf_last_castSucc] at this
+    grind
   obtain hul | hu0 | hu : u.val + 1 = n ∨ u.val = 0 ∨ (0 < u.val ∧ u.val + 2 ≤ n) := by lia
   -- leaf at `n - 1`
-  · obtain ⟨rfl, rfl⟩ | hm := eq_neg_one_or_two_le_mul_of_mem hab
+  · obtain ⟨rfl, rfl⟩ | hm := hab
     · exact hasDynkinType_addLeaf_B_last hn hul h
     · exact (not_isFiniteCartan_addLeaf_B_last_of_two_le_mul hn hul hm h).elim
   -- leaf at `0`
-  · obtain ⟨rfl, rfl⟩ | hm := eq_neg_one_or_two_le_mul_of_mem hab
-    · exact .of_eq_submatrix (finRotate (n + 1)) (addLeaf_B_zero_eq hn hu0) (hasDynkinType_B _)
+  · obtain ⟨rfl, rfl⟩ | hm := hab
+    · exact ⟨.B _, .of_eq_submatrix (finRotate (n + 1)) (addLeaf_B_zero_eq hn hu0)
+        (isOfType_cartanMatrix (.B _))⟩
     · exact (not_isFiniteCartan_addLeaf_B_zero_of_two_le_mul hn hu0 hm h).elim
   -- leaf at `0 < u ≤ n - 2`
-  · exact (not_isFiniteCartan_addLeaf_B_interior hu.1 hu.2 hab h).elim
+  · exact (not_isFiniteCartan_addLeaf_B_interior hu.1 hu.2 (by grind) h).elim
 
 /-- If `addLeaf (C n) u a b` is a finite Cartan matrix, it has Dynkin type. -/
 theorem IsFiniteCartan.hasDynkinType_addLeaf_C (h : (addLeaf (C n) u a b).IsFiniteCartan)
-    (hab : (a, b) ∈ bondPairs) :
+    (ha : a ≠ 0) :
     (addLeaf (C n) u a b).HasDynkinType := by
+  have hb : b ≠ 0 := by simpa [ha] using (h.zero_comm u.castSucc (Fin.last n)).not
   rw [← B_transpose, ← addLeaf_transpose] at h ⊢
   rw [IsFiniteCartan.transpose_iff] at h
-  exact (h.hasDynkinType_addLeaf_B (swap_mem_bondPairs hab)).transpose
+  exact (h.hasDynkinType_addLeaf_B hb).transpose
 
 end Matrix
