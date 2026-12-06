@@ -31,6 +31,8 @@ such as being nilpotent, having determinant equal to 0, having a non-trivial ker
 * `LinearMap.finrank_maxGenEigenspace`:
   the dimension of the maximal generalized eigenspace of an endomorphism
   is the trailing degree of its characteristic polynomial
+* `LinearMap.eigenspace_eq_maxGenEigenspace_of_rootMultiplicity_le_one`:
+  simple eigenvalues are semisimple
 -/
 
 public section
@@ -214,5 +216,20 @@ lemma finrank_genEigenspace_le (φ : Module.End K M) (μ : K) (k : ℕ) :
 lemma finrank_eigenspace_le (φ : Module.End K M) (μ : K) :
     finrank K (φ.eigenspace μ) ≤ φ.charpoly.rootMultiplicity μ :=
   finrank_genEigenspace_le ..
+
+/-- If the algebraic multiplicity of `μ` is at most one, then the eigenspace of `μ` is its maximal
+generalized eigenspace. In particular, simple eigenvalues are semisimple. -/
+lemma eigenspace_eq_maxGenEigenspace_of_rootMultiplicity_le_one (φ : Module.End K M) {μ : K}
+    (h : φ.charpoly.rootMultiplicity μ ≤ 1) :
+    φ.eigenspace μ = φ.maxGenEigenspace μ := by
+  by_cases hμ : φ.HasEigenvalue μ
+  · refine Submodule.eq_of_le_of_finrank_le End.eigenspace_le_maxGenEigenspace ?_
+    rw [finrank_maxGenEigenspace_eq]
+    exact h.trans (Submodule.one_le_finrank_iff.mpr hμ)
+  · have h' := (End.hasUnifEigenvalue_iff_hasUnifEigenvalue_one (f := φ) (μ := μ) (k := ⊤)
+      (by simp)).not.2 hμ
+    rw [End.HasUnifEigenvalue, not_not] at h'
+    rw [End.HasEigenvalue, End.HasUnifEigenvalue, not_not] at hμ
+    exact hμ.trans h'.symm
 
 end LinearMap
