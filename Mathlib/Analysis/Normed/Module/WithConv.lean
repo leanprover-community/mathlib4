@@ -71,22 +71,22 @@ instance [NormedField 𝕜] [SeminormedAddCommGroup A] [NormedSpace 𝕜 A] :
     NormedSpace 𝕜 (WithConv A) where
   norm_smul_le c x := norm_smul_le c (ofConv x)
 
-variable (𝕜 A) in
+variable (𝕜 A) [Semiring 𝕜] [SeminormedAddCommGroup A] [Module 𝕜 A]
+
 /-- `WithConv.ofConv` and `WithConv.toConv` as a linear isometry equivalence. -/
 @[simps! apply symm_apply]
-protected def linearIsometryEquiv [Semiring 𝕜] [SeminormedAddCommGroup A] [Module 𝕜 A] :
+protected def linearIsometryEquiv :
     WithConv A ≃ₗᵢ[𝕜] A where
   __ := WithConv.linearEquiv 𝕜 A
   norm_map' _ := rfl
 
 @[simp]
-theorem toLinearEquiv_linearIsometryEquiv [Semiring 𝕜] [SeminormedAddCommGroup A] [Module 𝕜 A] :
+theorem toLinearEquiv_linearIsometryEquiv :
     (WithConv.linearIsometryEquiv 𝕜 A).toLinearEquiv = WithConv.linearEquiv 𝕜 A :=
   rfl
 
 @[simp]
-theorem toContinuousLinearEquiv_linearIsometryEquiv [Semiring 𝕜] [SeminormedAddCommGroup A]
-    [Module 𝕜 A] :
+theorem toContinuousLinearEquiv_linearIsometryEquiv :
     (WithConv.linearIsometryEquiv 𝕜 A).toContinuousLinearEquiv =
       WithConv.continuousLinearEquiv 𝕜 A :=
   rfl
