@@ -4825,6 +4825,8 @@ public import Mathlib.Geometry.Convex.Parallelepiped
 public import Mathlib.Geometry.Convex.Polytope.Basic
 public import Mathlib.Geometry.Convex.Segment
 public import Mathlib.Geometry.Convex.Set
+public import Mathlib.Geometry.Curves.Basic
+public import Mathlib.Geometry.Curves.FrenetFrame
 public import Mathlib.Geometry.Convex.Star
 public import Mathlib.Geometry.Diffeology.Basic
 public import Mathlib.Geometry.Euclidean.Altitude
