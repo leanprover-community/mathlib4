@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.Fourier.Inversion
 public import Mathlib.Analysis.MellinTransform
+public import Mathlib.Analysis.SpecialFunctions.Log.PosLog
 
 /-!
 # Mellin inversion formula
@@ -16,6 +17,8 @@ We derive the Mellin inversion formula as a consequence of the Fourier inversion
 ## Main results
 
 - `mellin_inversion`: The inverse Mellin transform of the Mellin transform applied to `x > 0` is x.
+- `mellinInv_one_div_sq`: the inverse Mellin transform of `1 / s ^ 2` is `x ↦ log⁺ x⁻¹`.
+- `integral_cpow_div_sq_eq_posLog`: Perron's formula for the kernel `1 / s ^ 2`.
 -/
 
 public section
@@ -123,3 +126,54 @@ theorem mellinInv_mellin_eq (σ : ℝ) (f : ℝ → E) {x : ℝ} (hx : 0 < x) (h
       norm_cast
       rw [← smul_assoc, smul_eq_mul, Real.rpow_neg hx.le,
         inv_mul_cancel₀ (ne_of_gt (rpow_pos_of_pos hx σ)), one_smul]
+
+/-! ### The kernel `1 / s ^ 2` -/
+
+/-- The inverse Mellin transform of `1 / s ^ 2` along any vertical line `re s = σ` with `σ > 0` is
+`x ↦ log⁺ x⁻¹`. -/
+theorem mellinInv_one_div_sq {σ : ℝ} (hσ : 0 < σ) {x : ℝ} (hx : 0 < x) :
+    mellinInv σ (fun s ↦ 1 / s ^ 2) x = (Real.posLog x⁻¹ : ℂ) := by
+  set k : ℝ → ℂ := indicator (Ioc 0 1) (fun t ↦ -(Real.log t : ℂ))
+  have hk {t : ℝ} (ht : 0 < t) : k t = ((max 0 (-Real.log t) : ℝ) : ℂ) := by
+    by_cases h1 : t ≤ 1
+    · rw [max_eq_right (neg_nonneg.mpr (Real.log_nonpos ht.le h1))]
+      simp [k, ht, h1]
+    · rw [max_eq_left (by linarith [Real.log_pos (not_le.mp h1)])]
+      simp [k, h1]
+  have hσ' : 0 < ((σ : ℂ)).re := by simpa using hσ
+  have hmel (y : ℝ) : mellin k (σ + y * I) = 1 / ((σ : ℂ) + y * I) ^ 2 :=
+    (hasMellin_neg_log_Ioc (by simpa using hσ)).2
+  have hnorm (y : ℝ) : ‖1 / ((σ : ℂ) + y * I) ^ 2‖ = (σ⁻¹) ^ 2 * (1 + (σ⁻¹ * y) ^ 2)⁻¹ := by
+    rw [norm_div, norm_one, norm_pow, Complex.sq_norm, normSq_apply]
+    simp only [add_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one, sub_self,
+      add_zero, add_im, mul_im, zero_add]
+    field_simp
+  have hint : VerticalIntegrable (mellin k) σ := by
+    rw [VerticalIntegrable]
+    simp_rw [hmel]
+    refine ((integrable_inv_one_add_sq.comp_mul_left' (inv_ne_zero hσ.ne')).const_mul _).mono'
+      ?_ (Filter.Eventually.of_forall fun y ↦ (hnorm y).le)
+    refine Continuous.aestronglyMeasurable <| continuous_const.div (by fun_prop) fun y h ↦ ?_
+    have := congr_arg re (pow_eq_zero_iff two_ne_zero |>.mp h)
+    simp [hσ.ne'] at this
+  have hcont : ContinuousAt k x := by
+    refine ContinuousAt.congr ?_ <|
+      Filter.eventuallyEq_of_mem (Ioi_mem_nhds hx) fun t ht ↦ (hk ht).symm
+    exact continuous_ofReal.continuousAt.comp
+      (continuousAt_const.max (Real.continuousAt_log hx.ne').neg)
+  have hinv := mellinInv_mellin_eq σ k hx (hasMellin_neg_log_Ioc hσ').1 hint hcont
+  rw [hk hx, ← Real.log_inv] at hinv
+  rw [Real.posLog, ← hinv]
+  simp only [mellinInv, hmel]
+
+/-- **Perron's formula** for the kernel `1 / s ^ 2`: for `σ > 0` and `y > 0`,
+`(1 / 2π) ∫ y ^ (σ + it) / (σ + it) ^ 2 dt = log⁺ y`. -/
+theorem integral_cpow_div_sq_eq_posLog {σ : ℝ} (hσ : 0 < σ) {y : ℝ} (hy : 0 < y) :
+    (1 / (2 * π)) • ∫ t : ℝ, (y : ℂ) ^ ((σ : ℂ) + t * I) / ((σ : ℂ) + t * I) ^ 2 =
+      (Real.posLog y : ℂ) := by
+  have h := mellinInv_one_div_sq hσ (inv_pos.mpr hy)
+  rw [inv_inv] at h
+  rw [← h, mellinInv]
+  congr 2 with t
+  rw [ofReal_inv, inv_cpow _ _ (by simp [arg_ofReal_of_nonneg hy.le, pi_ne_zero.symm]), cpow_neg,
+    inv_inv, smul_eq_mul, mul_one_div]
