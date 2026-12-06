@@ -400,7 +400,7 @@ theorem inf_sdiff_right (hs : s.Nonempty) (f : ι → α) (a : α) :
 
 theorem inf_himp_right (s : Finset ι) (f : ι → α) (a : α) :
     (s.inf fun b => f b ⇨ a) = s.sup f ⇨ a :=
-  @sup_sdiff_left αᵒᵈ _ _ _ _ _
+  @sup_sdiff_left αᵒᵈ ..
 
 theorem sup_himp_right (hs : s.Nonempty) (f : ι → α) (a : α) :
     (s.sup fun b => f b ⇨ a) = s.inf f ⇨ a :=
