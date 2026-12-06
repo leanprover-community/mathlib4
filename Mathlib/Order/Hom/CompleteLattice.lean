@@ -358,8 +358,7 @@ instance : FrameHomClass (FrameHom α β) α β where
 protected lemma coe_ofClass [FrameHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
 
 /-- Reinterpret a `FrameHom` as a `LatticeHom`. -/
-def toLatticeHom (f : FrameHom α β) : LatticeHom α β :=
-  f
+def toLatticeHom (f : FrameHom α β) : LatticeHom α β := .ofClass f
 
 lemma toFun_eq_coe (f : FrameHom α β) : f.toFun = f := rfl
 
