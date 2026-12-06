@@ -4822,11 +4822,11 @@ public import Mathlib.Geometry.Convex.ConvexSpace.ToSSet
 public import Mathlib.Geometry.Convex.ConvexSpace.Topology
 public import Mathlib.Geometry.Convex.Parallelepiped
 public import Mathlib.Geometry.Convex.Polytope.Basic
+public import Mathlib.Geometry.Convex.Segment
 public import Mathlib.Geometry.Convex.Set.Basic
 public import Mathlib.Geometry.Convex.Set.Face.Basic
 public import Mathlib.Geometry.Convex.Set.Hull
 public import Mathlib.Geometry.Convex.Set.Star
-public import Mathlib.Geometry.Convex.Segment
 public import Mathlib.Geometry.Diffeology.Basic
 public import Mathlib.Geometry.Euclidean.Altitude
 public import Mathlib.Geometry.Euclidean.Angle.Bisector
