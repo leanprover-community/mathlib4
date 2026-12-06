@@ -67,17 +67,6 @@ theorem succ_one_eq_two' [NeZero n] : Fin.succ (1 : Fin (n + 1)) = 2 := by
   · exact (NeZero.ne 0 rfl).elim
   · rfl
 
--- Version of `succ_one_eq_two` to be used by `dsimp`.
--- Note the `'` swapped around due to a move to std4.
-
-/--
-The `Fin.le_zero_iff` in `Lean` only applies in `Fin (n+1)`.
-This one instead uses a `NeZero n` typeclass hypothesis.
--/
-@[deprecated "use `nonpos_iff_eq_zero`" (since := "2026-05-11")]
-theorem le_zero_iff' {n : ℕ} [NeZero n] {k : Fin n} : k ≤ 0 ↔ k = 0 :=
-  ⟨fun h => Fin.ext <| by rw [Nat.eq_zero_of_le_zero h]; rfl, by rintro rfl; exact Nat.le_refl _⟩
-
 -- TODO: Move to Batteries
 @[simp] lemma castLE_inj {hmn : m ≤ n} {a b : Fin m} : castLE hmn a = castLE hmn b ↔ a = b := by
   simp [Fin.ext_iff]
@@ -106,7 +95,7 @@ lemma castSucc_injective (n : ℕ) : Injective (@Fin.castSucc n) := castAdd_inje
 
 @[simp]
 theorem range_castLE {n k : ℕ} (h : n ≤ k) : Set.range (castLE h) = { i : Fin k | (i : ℕ) < n } :=
-  Set.ext fun x => ⟨fun ⟨y, hy⟩ => hy ▸ y.2, fun hx => ⟨⟨x, hx⟩, rfl⟩⟩
+  Set.ext fun x => ⟨fun ⟨y, hy⟩ => hy ▸ y.isLt, fun hx => ⟨⟨x, hx⟩, rfl⟩⟩
 
 theorem leftInverse_cast (eq : n = m) : LeftInverse (Fin.cast eq.symm) (Fin.cast eq) :=
   fun _ => rfl
@@ -204,7 +193,7 @@ theorem exists_fin_succ' {P : Fin (n + 1) → Prop} :
 The `Fin.castSucc_zero` in `Lean` only applies in `Fin (n+1)`.
 This one instead uses a `NeZero n` typeclass hypothesis.
 -/
-@[simp]
+@[deprecated castSucc_zero (since := "2026-11-16")]
 theorem castSucc_zero' [NeZero n] : castSucc (0 : Fin n) = 0 := rfl
 
 @[simp]
@@ -214,6 +203,7 @@ theorem castSucc_pos_iff [NeZero n] {i : Fin n} : 0 < castSucc i ↔ 0 < i := by
 
 The `Fin.castSucc_pos` in `Lean` only applies in `Fin (n+1)`.
 This one instead uses a `NeZero n` typeclass hypothesis. -/
+@[deprecated castSucc_pos (since := "2026-11-16")]
 alias ⟨_, castSucc_pos'⟩ := castSucc_pos_iff
 
 theorem castSucc_ne_zero_of_lt {p i : Fin n} (h : p < i) : castSucc i ≠ 0 := by
@@ -245,7 +235,7 @@ theorem castSucc_castAdd (i : Fin n) : castSucc (castAdd m i) = castAdd (m + 1) 
 
 theorem succ_castAdd (i : Fin n) : succ (castAdd m i) =
     if h : i.succ = last _ then natAdd n (0 : Fin (m + 1))
-      else castAdd (m + 1) ⟨i.1 + 1, Nat.lt_of_le_of_ne i.2 (Fin.val_ne_iff.mpr h)⟩ := by
+      else castAdd (m + 1) ⟨i.val + 1, Nat.lt_of_le_of_ne i.isLt (Fin.val_ne_iff.mpr h)⟩ := by
   split_ifs with h
   exacts [Fin.ext congr($(h).val), rfl]
 
@@ -585,7 +575,7 @@ lemma succAbove_right_inj : p.succAbove i = p.succAbove j ↔ i = j :=
 @[simp]
 lemma succAbove_ne_zero_zero [NeZero n] {a : Fin (n + 1)} (ha : a ≠ 0) : a.succAbove 0 = 0 := by
   rw [Fin.succAbove_of_castSucc_lt]
-  · exact castSucc_zero'
+  · exact castSucc_zero
   · exact Fin.pos_iff_ne_zero.2 ha
 
 lemma succAbove_eq_zero_iff [NeZero n] {a : Fin (n + 1)} {b : Fin n} (ha : a ≠ 0) :
@@ -651,7 +641,7 @@ lemma lt_succAbove_iff_lt_castSucc (p : Fin (n + 1)) (i : Fin n) :
 /-- Embedding a positive `Fin n` results in a positive `Fin (n + 1)` -/
 lemma succAbove_pos [NeZero n] (p : Fin (n + 1)) (i : Fin n) (h : 0 < i) : 0 < p.succAbove i := by
   by_cases H : castSucc i < p
-  · simpa [succAbove_of_castSucc_lt _ _ H] using castSucc_pos' h
+  · simpa [succAbove_of_castSucc_lt _ _ H] using castSucc_pos h
   · simp [succAbove_of_le_castSucc _ _ (Fin.not_lt.1 H)]
 
 lemma castPred_succAbove (x : Fin n) (y : Fin (n + 1)) (h : castSucc x < y)
