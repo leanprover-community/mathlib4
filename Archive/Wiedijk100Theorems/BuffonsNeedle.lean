@@ -53,7 +53,7 @@ We then show the two integrals equal their respective values `l - √(l^2 - d^2)
 ```lean
 ℙ[N] = (2 * l) / (d * π) - 2 / (d * π) * (√(l^2 - d^2) + d * (d / l).arcsin) + 1
 ```
-Because of Mathlib's conventions about garbage values of `Real.arcsin` and `Real.sqrt`,
+Because of Mathlib's conventions about junk values of `Real.arcsin` and `Real.sqrt`,
 the computation above does not actually use `d ≤ l`,
 so we prove `buffon_long` without this assumption,
 then use it to deduce `buffon_short` in the case `l ≤ d`.
@@ -297,7 +297,7 @@ include hd hBₘ hB hl in
 /-- Buffon's Needle, the long case (`d ≤ l`).
 
 Formally, this theorem applies in the case of a short needle (`l < d`) as well,
-but this works only because of Mathlib's conventions about garbage values
+but this works only because of Mathlib's conventions about junk values
 (e.g., `Real.arcsin 2 = π / 2`). -/
 theorem buffon_long :
     ℙ[N l B] = (2 * l) / (d * π) - 2 / (d * π) * (√(l ^ 2 - d ^ 2) + d * (d / l).arcsin) + 1 := by
