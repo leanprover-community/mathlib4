@@ -240,7 +240,7 @@ export IsDiscreteOrder (eq_of_le)
 
 @[to_dual existing IsDiscreteOrder.eq_of_le]
 theorem eq_of_ge {α : Type*} [PartialOrder α] [IsDiscreteOrder α]
-    ⦃a b : α⦄ (hab : b ≤ a) : a = b :=
+    {a b : α} (hab : b ≤ a) : a = b :=
   (eq_of_le hab).symm
 
 @[to_dual ge_iff_eq]
