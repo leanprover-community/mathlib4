@@ -72,28 +72,30 @@ lemma map_mk (f : A →+* B) (hf : Function.Injective f)
 
 @[simp]
 theorem map_id (x : ClassGroup A) : map (RingHom.id A) Function.injective_id x = x := by
-  refine induction (FractionRing A) (fun α => ?_) x
-  rw [map_mk]
-  congr 1
-  ext : 1
-  simp only [Units.coe_map, MonoidHom.coe_ofClass, RingHom.toMonoidHom_eq_coe,
-    FractionalIdeal.extendedHom'_apply]
-  rw [← FractionalIdeal.coeToSubmodule_inj, FractionalIdeal.coeToSubmodule_extended_eq_span]
-  have : ⇑(IsLocalization.map (FractionRing A) (RingHom.id A)
-      (nonZeroDivisors_le_comap_nonZeroDivisors_of_injective _ Function.injective_id) :
-        FractionRing A →+* FractionRing A) = id :=
-    funext fun z ↦ IsLocalization.map_id z _
-  rw [this, Set.image_id]
-  exact Submodule.span_eq (α : Submodule A (FractionRing A))
+  induction x using ClassGroup.induction (R := A) (K := FractionRing A) with
+  | h α =>
+    rw [map_mk]
+    congr 1
+    ext : 1
+    simp only [Units.coe_map, MonoidHom.coe_ofClass, RingHom.toMonoidHom_eq_coe,
+      FractionalIdeal.extendedHom'_apply]
+    rw [← FractionalIdeal.coeToSubmodule_inj, FractionalIdeal.coeToSubmodule_extended_eq_span]
+    have : ⇑(IsLocalization.map (FractionRing A) (RingHom.id A)
+        (nonZeroDivisors_le_comap_nonZeroDivisors_of_injective _ Function.injective_id) :
+          FractionRing A →+* FractionRing A) = id :=
+      funext fun z ↦ IsLocalization.map_id z _
+    rw [this, Set.image_id]
+    exact Submodule.span_eq (α : Submodule A (FractionRing A))
 
 theorem map_map (f : A →+* B) (hf : Function.Injective f) (g : B →+* C)
     (hg : Function.Injective g) (x : ClassGroup A) :
     map g hg (map f hf x) = map (g.comp f) (hg.comp hf) x := by
-  refine induction (FractionRing A) (fun α => ?_) x
-  simp only [map_mk]
-  congr 1
-  ext : 1
-  exact FractionalIdeal.extended_extended _ _ _ _
+  induction x using ClassGroup.induction (R := A) (K := FractionRing A) with
+  | h α =>
+    simp only [map_mk]
+    congr 1
+    ext : 1
+    exact FractionalIdeal.extended_extended _ _ _ _
 
 theorem map_mk0 {A B : Type*} [CommRing A] [CommRing B] [IsDedekindDomain A]
     [IsDedekindDomain B] (f : A →+* B)
