@@ -68,7 +68,7 @@ and `Φₙ ∈ R[X]` respectively, which are defined in terms of `Ψ₂Sq ∈ R[
 * `WeierstrassCurve.Φ`: the univariate polynomials `Φₙ`.
 * `WeierstrassCurve.ψ`: the bivariate `n`-division polynomials `ψₙ`.
 * `WeierstrassCurve.φ`: the bivariate polynomials `φₙ`.
-* TODO: the bivariate polynomials `ωₙ`.
+* `WeierstrassCurve.ω`: the bivariate polynomials `ωₙ`.
 
 ## Implementation notes
 
@@ -486,17 +486,63 @@ lemma Affine.CoordinateRing.mk_φ (n : ℤ) : mk W (W.φ n) = mk W (C <| W.Φ n)
 
 end φ
 
+section ω
+
+/-! ### The bivariate polynomials `ωₙ` -/
+
+/-- The bivariate polynomials `ωₙ`. -/
+protected noncomputable def ω (n : ℤ) : R[X][Y] :=
+  Y * W.ψ n ^ 3 + preComplEDS₂ W.ψ₂ (C W.Ψ₃) (C W.preΨ₄) n +
+    EllipticSequence.invariantDen W.ψ₂ (C W.Ψ₃) (C W.preΨ₄) n *
+      (C W.Ψ₃ * W.toAffine.polynomialX - 2 * (W.ψ₂ ^ 2 + C W.Ψ₂Sq) * W.toAffine.polynomial)
+
+open WeierstrassCurve (ψ φ ω)
+
+lemma two_mul_ω (n : ℤ) : 2 * W.ω n = complEDS₂ W.ψ₂ (C W.Ψ₃) (C W.preΨ₄) n -
+    W.ψ n * (CC W.a₁ * W.φ n + CC W.a₃ * W.ψ n ^ 2) := by
+  linear_combination (norm := (simp_rw [ω, φ, ψ, complEDS₂, EllipticSequence.invariantNum,
+    IsEllipticNet.invariantDen, ψ₂, Ψ₂Sq, Ψ₃, preΨ₄, Affine.polynomial, Affine.polynomialX,
+    Affine.polynomialY, b₂, b₄, b₆, b₈]; C_simp; ring1))
+    EllipticSequence.invariant_eq W.ψ₂ (C W.Ψ₃) (C W.preΨ₄) n +
+      CC W.a₁ * EllipticSequence.invariantDen_mul_b_mul_c W.ψ₂ (C W.Ψ₃) (C W.preΨ₄) n
+
+lemma two_mul_ω_mul_ψ (n : ℤ) : 2 * W.ω n * W.ψ n = W.ψ (2 * n) -
+    W.ψ n ^ 2 * (CC W.a₁ * W.φ n + CC W.a₃ * W.ψ n ^ 2) := by
+  grind only [two_mul_ω, ψ, normEDS_mul_complEDS₂]
+
+lemma ω_add_ω_neg (n : ℤ) : W.ω n + W.ω (-n) = complEDS₂ W.ψ₂ (C W.Ψ₃) (C W.preΨ₄) n := by
+  grind only [ω, ψ_neg, EllipticSequence.invariantDen_neg, complEDS₂]
+
+@[simp]
+lemma ω_zero : W.ω 0 = 1 := by
+  simp [ω]
+
+@[simp]
+lemma ω_one : W.ω 1 = Y := by
+  simp [ω]
+
+@[simp]
+lemma ω_two : W.ω 2 = Y * W.ψ₂ ^ 3 + C W.preΨ₄ + C W.Ψ₃ * W.toAffine.polynomialX -
+    2 * (W.ψ₂ ^ 2 + C W.Ψ₂Sq) * W.toAffine.polynomial := by
+  simp [ω, add_sub]
+
+@[simp]
+lemma ω_neg (n : ℤ) : W.ω (-n) = W.ω n + W.ψ n * (CC W.a₁ * W.φ n + CC W.a₃ * W.ψ n ^ 2) := by
+  grind only [ω_add_ω_neg, W.two_mul_ω]
+
+end ω
+
 section Map
 
 /-! ### Maps across ring homomorphisms -/
 
-open WeierstrassCurve (Ψ Φ ψ φ)
+open WeierstrassCurve (Ψ Φ ψ φ ω)
 
 variable (f : R →+* S)
 
 @[simp]
 lemma map_ψ₂ : (W.map f).ψ₂ = W.ψ₂.map (mapRingHom f) := by
-  simp_rw [ψ₂, Affine.map_polynomialY]
+  simp [ψ₂, Affine.map_polynomialY]
 
 @[simp]
 lemma map_Ψ₂Sq : (W.map f).Ψ₂Sq = W.Ψ₂Sq.map f := by
@@ -524,22 +570,23 @@ lemma map_ΨSq (n : ℤ) : (W.map f).ΨSq n = (W.ΨSq n).map f := by
 
 @[simp]
 lemma map_Ψ (n : ℤ) : (W.map f).Ψ n = (W.Ψ n).map (mapRingHom f) := by
-  rw [← coe_mapRingHom]
-  simp [Ψ, apply_ite <| mapRingHom _]
+  simp [Ψ, ← coe_mapRingHom, ← map_C, apply_ite <| mapRingHom _]
 
 @[simp]
 lemma map_Φ (n : ℤ) : (W.map f).Φ n = (W.Φ n).map f := by
-  rw [← coe_mapRingHom]
-  simp [Φ, map_sub, apply_ite <| mapRingHom f]
+  simp [Φ, ← coe_mapRingHom, apply_ite <| mapRingHom f]
 
 @[simp]
 lemma map_ψ (n : ℤ) : (W.map f).ψ n = (W.ψ n).map (mapRingHom f) := by
-  rw [← coe_mapRingHom]
-  simp [ψ]
+  simp [ψ, ← coe_mapRingHom, ← map_C]
 
 @[simp]
 lemma map_φ (n : ℤ) : (W.map f).φ n = (W.φ n).map (mapRingHom f) := by
   simp [φ]
+
+@[simp]
+lemma map_ω (n : ℤ) : (W.map f).ω n = (W.ω n).map (mapRingHom f) := by
+  simp [ω, ← coe_mapRingHom, ← map_C, Affine.map_polynomial, Affine.map_polynomialX]
 
 end Map
 
@@ -582,6 +629,9 @@ lemma baseChange_ψ (n : ℤ) : (W⁄B).ψ n = ((W⁄A).ψ n).map (mapRingHom f)
 
 lemma baseChange_φ (n : ℤ) : (W⁄B).φ n = ((W⁄A).φ n).map (mapRingHom f) := by
   rw [← map_φ, map_baseChange]
+
+lemma baseChange_ω (n : ℤ) : (W⁄B).ω n = ((W⁄A).ω n).map (mapRingHom f) := by
+  rw [← map_ω, map_baseChange]
 
 end BaseChange
 
