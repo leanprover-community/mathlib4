@@ -112,4 +112,22 @@ lemma map_congr {M : Rep R G} {N : Rep R H} {e1 e2 : G ≃* H} (he : e1 = e2) {�
   congr
   simp [Rep.hom_ext_iff, Representation.IntertwiningMap.ext_iff, h]
 
+/-- The isomorphism `tateCohomology M n ≅ tateCohomology N n` induced by a group isomorphism
+`e : G ≃* H` and a linear equivalence `e' : M.V ≃ₗ[R] N.V` compatible with the actions via `e`. -/
+@[simps]
+noncomputable def mapIso {M : Rep R G} (e : G ≃* H) {N : Rep R H} (e' : M.V ≃ₗ[R] N.V)
+    (he : ∀ (g : G), e' ∘ₗ M.ρ g = N.ρ (e g) ∘ₗ e') (n : ℤ) :
+    tateCohomology M n ≅ tateCohomology N n where
+  hom := map e (Rep.ofHom ⟨e', by simp [he]⟩) n
+  inv := map e.symm (Rep.ofHom ⟨e'.symm, e.surjective.forall.mpr <| fun g ↦ by
+      apply_fun (fun f ↦ e'.toLinearMap ∘ₗ f ∘ₗ e'.toLinearMap) using fun _ _ h ↦
+        e'.eq_comp_toLinearMap_iff _ _|>.1 <| e'.comp_toLinearMap_eq_iff _ _|>.1 h
+      simp [LinearMap.comp_assoc, he]⟩) n
+  hom_inv_id := by
+    rw [← map_comp, ← map_id]
+    exact map_congr e.self_trans_symm (by simp) n
+  inv_hom_id := by
+    rw [← map_comp, ← map_id]
+    exact map_congr e.symm_trans_self (by simp) n
+
 end TateCohomology
