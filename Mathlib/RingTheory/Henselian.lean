@@ -157,13 +157,15 @@ theorem HenselianRing.exists_isRoot {R : Type*} [CommRing R] {I : Ideal R} [Hens
     · rw [← eval_map_apply, ← derivative_map, hPI]
       simpa [derivative_mul] using h₂.neg.pow N
   -- `t` is a unit since it is congruent to `-c₁` modulo `I`, and `⅟t` is a root of `G`
-  have htu : IsUnit t := .of_map (Ideal.Quotient.mk I) t <| by
+  have : Invertible t := by
+    refine IsUnit.invertible (IsUnit.of_map (Ideal.Quotient.mk I) t ?_)
     rw [Ideal.Quotient.eq.mpr htI, map_neg]
     exact h₂.neg
-  cases htu.nonempty_invertible
-  have hGt : G.eval (⅟t) = 0 :=
-    (eval₂_reflect_eq_zero_iff _ (⅟t) (N + 1) G N.le_succ).mp (by simpa using ht)
-  exact ⟨c₀ * ⅟t + a₀, by rw [IsRoot, ← hG, hGt, mul_zero], by simpa using I.mul_mem_right _ h₁⟩
+  use c₀ * ⅟t + a₀
+  constructor
+  · rw [IsRoot.def, ← hG, mul_eq_zero_of_right]
+    simpa [← eval₂_id, ← eval₂_reflect_eq_zero_iff _ (⅟t) (N + 1) G N.le_succ]
+  · simpa using I.mul_mem_right _ h₁
 
 /-- **Hensel's lemma** for a Henselian local ring: a simple root in the residue field of an
 arbitrary polynomial lifts to a root in `R`.
