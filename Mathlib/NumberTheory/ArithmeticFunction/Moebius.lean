@@ -396,29 +396,29 @@ theorem moebius_mul_prime {p : ℕ} (hp : p.Prime) {n : ℕ} (hn : ¬ p ∣ n) :
     moebius_apply_prime hp]
   ring
 
-/-- A prime divisor of `n` squares into `p * n`, so the Möbius function vanishes there. -/
-theorem moebius_mul_prime_of_dvd {p : ℕ} (hp : p.Prime) {n : ℕ} (hn : p ∣ n) :
-    μ (p * n) = 0 := by
+/-- If `m` and `n` are not coprime, then some prime `p` divides both, so `p * p` divides
+`m * n` and the Möbius function vanishes there. -/
+theorem moebius_mul_eq_zero_of_not_coprime {m n : ℕ} (h : ¬ m.Coprime n) :
+    μ (m * n) = 0 := by
+  obtain ⟨p, hp, hpm, hpn⟩ := Nat.Prime.not_coprime_iff_dvd.mp h
   refine moebius_eq_zero_of_not_squarefree ?_
   intro hsf
-  exact (Nat.squarefree_iff_prime_squarefree.mp hsf) p hp (mul_dvd_mul_left p hn)
+  exact (Nat.squarefree_iff_prime_squarefree.mp hsf) p hp (mul_dvd_mul hpm hpn)
 
 /-- On a squarefree integer, `μ` turns division into multiplication. -/
 theorem moebius_div {n d : ℕ} (hn : Squarefree n) (hd : d ∣ n) :
-    μ (n / d) = μ n * μ d := by
-  have hdvd : n / d * d = n := Nat.div_mul_cancel hd
-  have hcop : (n / d).Coprime d := by
-    have h := Nat.coprime_div_gcd_of_squarefree (m := n) (n := d) hn
-    rwa [Nat.gcd_eq_right hd] at h
-  have hsq : Squarefree d := hn.squarefree_of_dvd hd
-  have hmul : μ n = μ (n / d) * μ d := by
-    conv_lhs => rw [← hdvd]
-    rw [isMultiplicative_moebius.map_mul_of_coprime hcop]
-  have hunit : μ d * μ d = 1 := by
-    simpa [pow_two] using moebius_sq_eq_one_of_squarefree hsq
-  calc μ (n / d) = μ (n / d) * (μ d * μ d) := by rw [hunit, mul_one]
-    _ = (μ (n / d) * μ d) * μ d := by ring
-    _ = μ n * μ d := by rw [← hmul]
+    μ (n / d) = μ n * μ d :=
+  calc
+    μ (n / d) = μ (n / d) * (μ d * μ d) := by
+      convert (mul_one (μ (n / d))).symm
+      simpa [pow_two] using moebius_sq_eq_one_of_squarefree (hn.squarefree_of_dvd hd)
+    _ = μ (n / d) * μ d * μ d := by ring
+    _ = μ (n / d * d) * μ d := by
+      rw [← isMultiplicative_moebius.map_mul_of_coprime]
+      have h := Nat.coprime_div_gcd_of_squarefree (m := n) (n := d) hn
+      rwa [Nat.gcd_eq_right hd] at h
+    _ = μ n * μ d := by
+      simp [Nat.div_mul_cancel hd]
 
 
 end ArithmeticFunction
