@@ -5,7 +5,6 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Finset.Lattice.Fold
 
 /-!
@@ -38,7 +37,6 @@ compression, down-compression
 -/
 
 @[expose] public section
-
 
 variable {α : Type*} [DecidableEq α] {𝒜 : Finset (Finset α)} {s : Finset α} {a : α}
 
@@ -220,7 +218,7 @@ def compression (a : α) (𝒜 : Finset (Finset α)) : Finset (Finset α) :=
 @[inherit_doc]
 scoped[FinsetFamily] notation "𝓓 " => Down.compression
 
-open FinsetFamily
+open scoped FinsetFamily
 
 /-- `a` is in the down-compressed family iff it's in the original and its compression is in the
 original, or it's not in the original but it's the compression of something in the original. -/

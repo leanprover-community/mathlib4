@@ -6,8 +6,9 @@ Authors: Gabriel Ebner, Sébastien Gouëzel, Yury Kudryashov, Yuyang Zhao
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
-public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
+
+import Mathlib.Analysis.Calculus.FDeriv.Comp
 
 /-!
 # One-dimensional derivatives of compositions of functions
@@ -28,19 +29,18 @@ often more flexible to use.
 For a more detailed overview of one-dimensional derivatives in mathlib, see the module docstring of
 `Mathlib/Analysis/Calculus/Deriv/Basic.lean`.
 
-## Keywords
+## Tags
 
 derivative, chain rule
 -/
 
 public section
 
-
 universe u v w
 
 open scoped Topology Filter ENNReal
 
-open Filter Asymptotics Set
+open Filter Set
 
 variable {𝕜 : Type u} [NontriviallyNormedField 𝕜]
 variable {F : Type v} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
@@ -63,7 +63,6 @@ The formula for the derivative involves `smul` in `scomp` lemmas, which can be r
 usual multiplication in `comp` lemmas.
 -/
 
-
 /- For composition lemmas, we put x explicit to help the elaborator, as otherwise Lean tends to
 get confused since there are too many possibilities for composition -/
 variable {𝕜' : Type*} [NontriviallyNormedField 𝕜'] [NormedAlgebra 𝕜 𝕜'] [NormedSpace 𝕜' F]
@@ -74,13 +73,6 @@ theorem HasDerivAtFilter.scomp (hg : HasDerivAtFilter g₁ g₁' L')
     (hh : HasDerivAtFilter h h' L) (hL : Tendsto (Prod.map h h) L L') :
     HasDerivAtFilter (g₁ ∘ h) (h' • g₁') L := by
   simpa using ((hg.hasFDerivAtFilter.restrictScalars 𝕜).comp hh hL).hasDerivAtFilter
-
-@[deprecated HasDerivAtFilter.scomp (since := "2026-02-17")]
-theorem HasDerivAtFilter.scomp_of_eq {L : Filter 𝕜} {L' : Filter 𝕜'}
-    (hg : HasDerivAtFilter g₁ g₁' (L' ×ˢ pure y)) (hh : HasDerivAtFilter h h' (L ×ˢ pure x))
-    (hy : y = h x) (hL : Tendsto h L L') :
-    HasDerivAtFilter (g₁ ∘ h) (h' • g₁') (L ×ˢ pure x) :=
-  hg.scomp hh <| .prodMap hL <| by simp [hy]
 
 theorem HasDerivWithinAt.scomp_hasDerivAt (hg : HasDerivWithinAt g₁ g₁' s' (h x))
     (hh : HasDerivAt h h' x) (hs : ∀ x, h x ∈ s') : HasDerivAt (g₁ ∘ h) (h' • g₁') x :=
@@ -165,14 +157,6 @@ theorem HasDerivAtFilter.comp_hasFDerivAtFilter {f : E → 𝕜'} {f' : E →L[�
   ext x
   simp [mul_comm]
 
-@[deprecated HasDerivAtFilter.comp_hasFDerivAtFilter (since := "2026-02-17")]
-theorem HasDerivAtFilter.comp_hasFDerivAtFilter_of_eq
-    {f : E → 𝕜'} {f' : E →L[𝕜] 𝕜'} (x) {L' : Filter 𝕜'} {L'' : Filter E}
-    (hh₂ : HasDerivAtFilter h₂ h₂' (L' ×ˢ pure y)) (hf : HasFDerivAtFilter f f' (L'' ×ˢ pure x))
-    (hL : Tendsto f L'' L') (hy : y = f x) :
-    HasFDerivAtFilter (h₂ ∘ f) (h₂' • f') (L'' ×ˢ pure x) :=
-  hh₂.comp_hasFDerivAtFilter hf <| hL.prodMap <| by simp [hy]
-
 theorem HasStrictDerivAt.comp_hasStrictFDerivAt {f : E → 𝕜'} {f' : E →L[𝕜] 𝕜'} (x)
     (hh : HasStrictDerivAt h₂ h₂' (f x)) (hf : HasStrictFDerivAt f f' x) :
     HasStrictFDerivAt (h₂ ∘ f) (h₂' • f') x :=
@@ -233,7 +217,7 @@ theorem HasDerivAtFilter.comp (hh₂ : HasDerivAtFilter h₂ h₂' L')
   rw [mul_comm]
   exact hh₂.scomp hh hL
 
-@[deprecated HasDerivAtFilter.comp (since := "2026-07-17")]
+@[deprecated HasDerivAtFilter.comp +typeChanged (since := "2026-07-17")]
 theorem HasDerivAtFilter.comp_of_eq {L : Filter 𝕜} {L' : Filter 𝕜'}
     (hh₂ : HasDerivAtFilter h₂ h₂' (L' ×ˢ pure y))
     (hh : HasDerivAtFilter h h' (L ×ˢ pure x)) (hL : Tendsto h L L') (hy : y = h x) :

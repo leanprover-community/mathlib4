@@ -7,12 +7,16 @@ module
 
 public import Mathlib.CategoryTheory.Quotient
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category paths on a quiver.
 
 When `C` is a quiver, `paths C` is the category of paths.
 
 ## When the quiver is itself a category
+
 We provide `path_composition : paths C ⥤ C`.
 
 We check that the quotient of the path category of a category by the canonical relation
@@ -27,8 +31,10 @@ namespace CategoryTheory
 
 section
 
+-- TODO: Make `Paths` a one-field structure
 /-- A type synonym for the category of paths in a quiver.
 -/
+@[implicit_reducible]
 def Paths (V : Type u₁) : Type u₁ := V
 
 instance (V : Type u₁) [Inhabited V] : Inhabited (Paths V) := ⟨(default : V)⟩
@@ -39,23 +45,20 @@ variable (V : Type u₁) [Quiver.{v₁} V]
 
 namespace Paths
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance categoryPaths : Category.{max u₁ v₁} (Paths V) where
   Hom := fun X Y : V => Quiver.Path X Y
   id _ := Quiver.Path.nil
   comp f g := Quiver.Path.comp f g
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The inclusion of a quiver `V` into its path category, as a prefunctor.
 -/
-@[simps]
+@[simps, implicit_reducible]
 def of : V ⥤q Paths V where
   obj X := X
   map f := f.toPath
 
 variable {V}
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- To prove a property on morphisms of a path category with given source `a`, it suffices to
 prove it for the identity and prove that the property is preserved under composition on the right
 with length 1 paths. -/
@@ -68,7 +71,6 @@ lemma induction_fixed_source {a : Paths V} (P : ∀ {b : Paths V}, (a ⟶ b) →
   | nil => exact id
   | cons _ w h => exact comp _ w h
 
-set_option backward.isDefEq.respectTransparency false in
 /-- To prove a property on morphisms of a path category with given target `b`, it suffices to prove
 it for the identity and prove that the property is preserved under composition on the left
 with length 1 paths. -/
@@ -86,7 +88,6 @@ lemma induction_fixed_target {b : Paths V} (P : ∀ {a : Paths V}, (a ⟶ b) →
     obtain ⟨c, f, q, hq, rfl⟩ := f.eq_toPath_comp_of_length_eq_succ h
     exact comp _ _ (h' _ hq)
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- To prove a property on morphisms of a path category, it suffices to prove it for the identity
 and prove that the property is preserved under composition on the right with length 1 paths. -/
 lemma induction (P : ∀ {a b : Paths V}, (a ⟶ b) → Prop)
@@ -96,7 +97,6 @@ lemma induction (P : ∀ {a b : Paths V}, (a ⟶ b) → Prop)
     ∀ {a b : Paths V} (f : a ⟶ b), P f :=
   fun {_} ↦ induction_fixed_source _ id comp
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- To prove a property on morphisms of a path category, it suffices to prove it for the identity
 and prove that the property is preserved under composition on the left with length 1 paths. -/
 lemma induction' (P : ∀ {a b : Paths V}, (a ⟶ b) → Prop)
@@ -110,7 +110,6 @@ lemma induction' (P : ∀ {a b : Paths V}, (a ⟶ b) → Prop)
 
 attribute [local ext (iff := false)] Functor.ext
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Any prefunctor from `V` lifts to a functor from `paths V` -/
 def lift {C} [Category* C] (φ : V ⥤q C) : Paths V ⥤ C where
   obj := φ.obj
@@ -129,24 +128,20 @@ def lift {C} [Category* C] (φ : V ⥤q C) : Paths V ⥤ C where
       simp only at ih ⊢
       rw [ih, Category.assoc]
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 theorem lift_nil {C} [Category* C] (φ : V ⥤q C) (X : V) :
     (lift φ).map Quiver.Path.nil = 𝟙 (φ.obj X) := rfl
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 theorem lift_cons {C} [Category* C] (φ : V ⥤q C) {X Y Z : V} (p : Quiver.Path X Y) (f : Y ⟶ Z) :
     (lift φ).map (p.cons f) = (lift φ).map p ≫ φ.map f := rfl
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 theorem lift_toPath {C} [Category* C] (φ : V ⥤q C) {X Y : V} (f : X ⟶ Y) :
     (lift φ).map f.toPath = φ.map f := by
   dsimp [Quiver.Hom.toPath, lift]
   simp
 
-set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 theorem lift_spec {C} [Category* C] (φ : V ⥤q C) : of V ⋙q (lift φ).toPrefunctor = φ := by
   fapply Prefunctor.ext
@@ -179,12 +174,11 @@ theorem lift_unique {C} [Category* C] (φ : V ⥤q C) (Φ : Paths V ⥤ C)
         convert! Functor.map_comp Φ p (Quiver.Hom.toPath f')
       rw [this, ih]
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Two functors out of a path category are equal when they agree on singleton paths. -/
 @[ext (iff := false)]
 theorem ext_functor {C} [Category* C] {F G : Paths V ⥤ C} (h_obj : F.obj = G.obj)
     (h : ∀ (a b : V) (e : a ⟶ b), F.map e.toPath =
-        eqToHom (congr_fun h_obj a) ≫ G.map e.toPath ≫ eqToHom (congr_fun h_obj.symm b)) :
+        eqToHom congr($h_obj a) ≫ G.map e.toPath ≫ eqToHom congr($h_obj.symm b)) :
     F = G := by
   fapply Functor.ext
   · intro X
@@ -238,12 +232,10 @@ theorem composePath_comp {X Y Z : C} (f : Path X Y) (g : Path Y Z) :
   | nil => simp
   | cons g e ih => simp [ih]
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 -- TODO get rid of `(id X : C)` somehow?
 theorem composePath_id {X : Paths C} : composePath (𝟙 X) = 𝟙 (show C from X) := rfl
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 theorem composePath_comp' {X Y Z : Paths C} (f : X ⟶ Y) (g : Y ⟶ Z) :
     composePath (f ≫ g) = composePath f ≫ composePath g :=
@@ -251,7 +243,6 @@ theorem composePath_comp' {X Y Z : Paths C} (f : X ⟶ Y) (g : Y ⟶ Z) :
 
 variable (C)
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Composition of paths as functor from the path category of a category to the category. -/
 @[simps]
 def pathComposition : Paths C ⥤ C where
@@ -281,7 +272,6 @@ def toQuotientPaths : C ⥤ Quotient (pathsHomRel C) where
   map_id X := Quot.sound (HomRel.CompClosure.of (by simp))
   map_comp f g := Quot.sound (HomRel.CompClosure.of (by simp))
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The functor from the canonical quotient of a path category of a category
 to the original category. -/
 @[simps!]

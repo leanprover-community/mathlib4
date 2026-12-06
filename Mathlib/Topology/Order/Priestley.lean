@@ -5,7 +5,6 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Order.UpperLower.Basic
 public import Mathlib.Topology.Connected.TotallyDisconnected
 
 /-!
@@ -31,7 +30,6 @@ We do not include compactness in the definition, so a Priestley space is to be d
 -/
 
 public section
-
 
 open Set
 

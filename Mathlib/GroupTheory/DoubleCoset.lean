@@ -7,6 +7,10 @@ module
 
 public import Mathlib.Algebra.Group.Subgroup.Pointwise
 public import Mathlib.GroupTheory.Coset.Basic
+public import Mathlib.GroupTheory.GroupAction.Quotient
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Double cosets
@@ -24,7 +28,7 @@ this is the usual left or right quotient of a group by a subgroup.
 
 @[expose] public section
 
-assert_not_exists MonoidWithZero
+assert_not_exists Field
 
 variable {G : Type*} [Group G] {α : Type*} [Mul α]
 
@@ -106,7 +110,9 @@ lemma rel_bot_eq_right_group_rel (H : Subgroup G) :
     exact ⟨b * a⁻¹, h, 1, rfl, by rw [mul_one, inv_mul_cancel_right]⟩
 
 /-- Create a double coset out of an element of `H \ G / K` -/
-def quotToDoubleCoset (H K : Subgroup G) (q : Quotient (H : Set G) K) : Set G :=
+-- Note: `Set` has no computational content, but Lean still attempts to compile it.
+-- See https://github.com/leanprover/lean4/issues/14084.
+noncomputable def quotToDoubleCoset (H K : Subgroup G) (q : Quotient (H : Set G) K) : Set G :=
   doubleCoset q.out H K
 
 /-- Map from `G` to `H \ G / K` -/
@@ -116,36 +122,44 @@ abbrev mk (H K : Subgroup G) (a : G) : Quotient (H : Set G) K :=
 instance (H K : Subgroup G) : Inhabited (Quotient (H : Set G) K) :=
   ⟨mk H K (1 : G)⟩
 
-lemma eq'' {a b : G} (H K : Subgroup G) : mk H K a = mk H K b ↔ setoid H K a b :=
+lemma eq'' {a b : G} {H K : Subgroup G} : mk H K a = mk H K b ↔ setoid H K a b :=
   Quotient.eq
 
-lemma eq (H K : Subgroup G) (a b : G) :
+lemma eq {H K : Subgroup G} {a b : G} :
     mk H K a = mk H K b ↔ ∃ h ∈ H, ∃ k ∈ K, b = h * a * k := by
   rw [eq'']
   exact rel_iff
 
-lemma out_eq' (H K : Subgroup G) (q : Quotient ↑H ↑K) : mk H K q.out = q :=
+lemma out_eq' {H K : Subgroup G} (q : Quotient ↑H ↑K) : mk H K q.out = q :=
   Quotient.out_eq' q
 
 lemma mk_out_eq_mul (H K : Subgroup G) (g : G) :
-    ∃ h k : G, h ∈ H ∧ k ∈ K ∧ (mk H K g : Quotient ↑H ↑K).out = h * g * k := by
-  have := eq H K (mk H K g : Quotient ↑H ↑K).out g
-  rw [out_eq'] at this
-  obtain ⟨h, h_h, k, hk, T⟩ := this.1 rfl
-  refine ⟨h⁻¹, k⁻¹, H.inv_mem h_h, K.inv_mem hk, eq_mul_inv_of_mul_eq (eq_inv_mul_of_mul_eq ?_)⟩
-  rw [← mul_assoc, ← T]
+    ∃ h ∈ H, ∃ k ∈ K, (mk H K g : Quotient ↑H ↑K).out = h * g * k :=
+  eq.mp (out_eq' (mk H K g)).symm
 
 lemma mk_eq_of_doubleCoset_eq {H K : Subgroup G} {a b : G}
     (h : doubleCoset a H K = doubleCoset b H K) : mk H K a = mk H K b := by
   rw [eq]
   exact mem_doubleCoset.mp (h.symm ▸ mem_doubleCoset_self H K b)
 
+@[simp]
+lemma mk_mem_mul {H K : Subgroup G} (a : H) (g : G) :
+    mk H K (a * g) = mk H K g := by
+  rw [eq]
+  exact ⟨_, H.inv_mem a.prop, 1, K.one_mem, by simp⟩
+
+@[simp]
+lemma mk_mul_mem {H K : Subgroup G} (b : K) (g : G) :
+    mk H K (g * b) = mk H K g := by
+  rw [eq]
+  exact ⟨1, H.one_mem, _, K.inv_mem b.prop, by simp⟩
+
 set_option backward.isDefEq.respectTransparency false in
 lemma mem_quotToDoubleCoset_iff {H K : Subgroup G} (i : Quotient (H : Set G) K) (a : G) :
     a ∈ quotToDoubleCoset H K i ↔ mk H K a = i := by
   refine ⟨fun hg ↦ by simp [mk_eq_of_doubleCoset_eq (doubleCoset_eq_of_mem hg)], fun hg ↦ ?_⟩
-  rw [← out_eq' _ _ i] at hg
-  exact mem_doubleCoset.mpr ((eq _ _ _ a).mp hg.symm)
+  rw [← out_eq' i] at hg
+  exact mem_doubleCoset.mpr (eq.mp hg.symm)
 
 lemma disjoint_out {H K : Subgroup G} {a b : Quotient H K} :
     a ≠ b → Disjoint (doubleCoset a.out H K) (doubleCoset b.out (H : Set G) K) := by
@@ -157,13 +171,7 @@ lemma iUnion_quotToDoubleCoset (H K : Subgroup G) : ⋃ q, quotToDoubleCoset H K
   ext x
   simp only [Set.mem_iUnion, quotToDoubleCoset, mem_doubleCoset, SetLike.mem_coe, Set.mem_univ,
     iff_true]
-  use mk H K x
-  obtain ⟨h, k, h3, h4, h5⟩ := mk_out_eq_mul H K x
-  refine ⟨h⁻¹, H.inv_mem h3, k⁻¹, K.inv_mem h4, ?_⟩
-  simp only [h5, ← mul_assoc, one_mul, inv_mul_cancel, mul_inv_cancel_right]
-
-@[deprecated (since := "2026-04-03")]
-alias union_quotToDoubleCoset := iUnion_quotToDoubleCoset
+  exact ⟨mk H K x, eq.mp (out_eq' (mk H K x))⟩
 
 lemma doubleCoset_union_rightCoset (H K : Subgroup G) (a : G) :
     ⋃ k : K, op (a * k) • ↑H = doubleCoset a H K := by
@@ -172,7 +180,7 @@ lemma doubleCoset_union_rightCoset (H K : Subgroup G) (a : G) :
     SetLike.mem_coe]
   constructor
   · rintro ⟨y, h_h⟩
-    refine ⟨x * (y⁻¹ * a⁻¹), h_h, y, y.2, ?_⟩
+    refine ⟨x * (y⁻¹ * a⁻¹), h_h, y, y.property, ?_⟩
     simp only [← mul_assoc, inv_mul_cancel_right, InvMemClass.coe_inv]
   · rintro ⟨x, hx, y, hy, hxy⟩
     refine ⟨⟨y, hy⟩, ?_⟩
@@ -184,7 +192,7 @@ lemma doubleCoset_union_leftCoset (H K : Subgroup G) (a : G) :
   simp only [mem_leftCoset_iff, mul_inv_rev, Set.mem_iUnion, mem_doubleCoset]
   constructor
   · rintro ⟨y, h_h⟩
-    refine ⟨y, y.2, a⁻¹ * y⁻¹ * x, h_h, ?_⟩
+    refine ⟨y, y.property, a⁻¹ * y⁻¹ * x, h_h, ?_⟩
     simp only [← mul_assoc, one_mul, mul_inv_cancel, mul_inv_cancel_right, InvMemClass.coe_inv]
   · rintro ⟨x, hx, y, hy, hxy⟩
     refine ⟨⟨x, hx⟩, ?_⟩
@@ -276,6 +284,31 @@ lemma iUnion_finset_rightRel_eq_univ_of_rightRel {H K : Subgroup G} {t : Finset 
   obtain ⟨a, ha⟩ : ∃ a : H, x = a * q := by
     obtain ⟨a, ha⟩ : ∃ a : H, a * x = q := Quotient.eq.mp hx
     exact ⟨⟨a⁻¹, by simp⟩, eq_inv_mul_of_mul_eq ha⟩
-  exact ⟨a.1, a.2, ⟨1, Subgroup.one_mem K, by simpa using ha⟩⟩
+  exact ⟨a.val, a.property, ⟨1, Subgroup.one_mem K, by simpa using ha⟩⟩
+
+
+section relPosition
+
+variable {H₁ H₂ : Subgroup G}
+
+/-- The map sending `(gH₁, g'H₂)` to `H₁g⁻¹g'H₂`. -/
+def relPosition : G ⧸ H₁ → G ⧸ H₂ → DoubleCoset.Quotient (H₁ : Set G) (H₂ : Set G) :=
+  Quotient.lift₂ (fun g g' : G ↦ mk H₁ H₂ (g⁻¹ * g')) fun _ _ _ _ ha hb ↦ by
+    rw [eq]
+    exact ⟨_, H₁.inv_mem (QuotientGroup.leftRel_apply.mp ha), _,
+      QuotientGroup.leftRel_apply.mp hb, by simp [mul_assoc]⟩
+
+@[simp]
+lemma relPosition_mk_mk (g g' : G) :
+    relPosition (g : G ⧸ H₁) (g' : G ⧸ H₂) = mk H₁ H₂ (g⁻¹ * g') := rfl
+
+@[simp]
+lemma relPosition_smul (g : G) (c : G ⧸ H₁) (d : G ⧸ H₂) :
+    relPosition (g • c) d = relPosition c (g⁻¹ • d) := by
+  rw [← QuotientGroup.out_eq' c, ← QuotientGroup.out_eq' d, MulAction.Quotient.smul_mk,
+    MulAction.Quotient.smul_mk, relPosition_mk_mk, relPosition_mk_mk]
+  simp [mul_assoc]
+
+end relPosition
 
 end DoubleCoset

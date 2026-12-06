@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.Category.Lat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Category of linear orders
 
@@ -15,32 +18,32 @@ This defines `LinOrd`, the category of linear orders with monotone maps.
 
 @[expose] public section
 
-
 open CategoryTheory
 
 universe u
 
 namespace LinOrd
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `LinOrd.of X` as `↧X`. -/
+@[app_delab LinOrd.of]
+meta def delabOf : Delab := CategoryTheory.delabOf
+
 /-- The type of morphisms in `LinOrd R`. -/
 @[ext]
 structure Hom (X Y : LinOrd.{u}) where
-  private mk ::
+  _mkInternal ::
   /-- The underlying `OrderHom`. -/
   hom' : X →o Y
 
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
 instance : Category LinOrd.{u} where
   Hom X Y := Hom X Y
   id _ := ⟨OrderHom.id⟩
   comp f g := ⟨g.hom'.comp f.hom'⟩
 
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
 instance : ConcreteCategory LinOrd (· →o ·) where
   hom := Hom.hom'
-  ofHom := Hom.mk
+  ofHom := Hom._mkInternal
 
 /-- Turn a morphism in `LinOrd` back into a `OrderHom`. -/
 abbrev Hom.hom {X Y : LinOrd.{u}} (f : Hom X Y) :=
@@ -65,7 +68,6 @@ lemma coe_id {X : LinOrd} : (𝟙 X : X → X) = id := rfl
 
 lemma coe_comp {X Y Z : LinOrd} {f : X ⟶ Y} {g : Y ⟶ Z} : (f ≫ g : X → Z) = g ∘ f := rfl
 
-@[simp]
 lemma forget_map {X Y : LinOrd} (f : X ⟶ Y) :
     (forget LinOrd).map f = (f : _ → _) := rfl
 
@@ -125,14 +127,14 @@ instance : Inhabited LinOrd :=
   ⟨of PUnit⟩
 
 instance hasForgetToLat : HasForget₂ LinOrd Lat where
-  forget₂.obj X := .of X
-  forget₂.map f := Lat.ofHom (OrderHomClass.toLatticeHom _ _ f.hom)
+  forget₂.obj X := ↧X
+  forget₂.map f := Lat.ofHom f.hom.toLatticeHom
 
 /-- Constructs an equivalence between linear orders from an order isomorphism between them. -/
 @[simps]
 def Iso.mk {α β : LinOrd.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toOrderHom
+  inv := ofHom e.symm.toOrderHom
 
 /-- `OrderDual` as a functor. -/
 @[simps map]

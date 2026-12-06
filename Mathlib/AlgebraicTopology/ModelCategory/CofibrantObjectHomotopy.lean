@@ -5,8 +5,8 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.AlgebraicTopology.ModelCategory.Homotopy
 public import Mathlib.AlgebraicTopology.ModelCategory.Bifibrant
+public import Mathlib.AlgebraicTopology.ModelCategory.Homotopy
 public import Mathlib.CategoryTheory.MorphismProperty.Quotient
 
 /-!
@@ -18,8 +18,8 @@ in `C`, and we define a cofibrant resolution functor
 `CofibrantObject.HoCat.resolution : C ⥤ CofibrantObject.HoCat C`.
 
 ## References
-* [Daniel G. Quillen, Homotopical algebra][Quillen1967]
 
+* [Daniel G. Quillen, Homotopical algebra][Quillen1967]
 -/
 
 @[expose] public section
@@ -256,9 +256,6 @@ if `L : C ⥤ D` is a localization functor, then its restriction on the
 full subcategory of cofibrant objects factors through the homotopy category
 of cofibrant objects. -/
 def HoCat.toHoCatCompToLocalizationIso : toHoCat ⋙ toLocalization L ≅ ι ⋙ L := Iso.refl _
-
-@[deprecated (since := "2026-01-31")]
-alias HoCat.toπCompToLocalizationIso := HoCat.toHoCatCompToLocalizationIso
 
 /-- The natural isomorphism `HoCat.resolution ⋙ HoCat.toLocalization L ⟶ L` when
 `L : C ⥤ D` is a localization functor. -/

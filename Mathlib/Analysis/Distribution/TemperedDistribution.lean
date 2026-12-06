@@ -30,6 +30,7 @@ public import Mathlib.Topology.Algebra.Module.Spaces.PointwiseConvergenceCLM
 * `TemperedDistribution.fourierTransformCLM`: The Fourier transform on tempered distributions.
 
 ## Notation
+
 * `𝓢'(E, F)`: The space of tempered distributions `TemperedDistribution E F` scoped in
   `SchwartzMap`
 -/
@@ -40,7 +41,7 @@ open SchwartzMap ContinuousLinearMap MeasureTheory MeasureTheory.Measure
 
 open scoped Nat NNReal ContDiff
 
-variable {ι 𝕜 E F F₁ F₂ : Type*}
+variable {ι 𝕜 E F : Type*}
 
 section definition
 
@@ -172,7 +173,8 @@ theorem toTemperedDistribution_apply {p : ℝ≥0∞} [hp : Fact (1 ≤ p)] (f :
   simp only [toTemperedDistribution, toPointwiseConvergenceCLM_apply, comp_apply _, toLpCLM_apply,
     lpPairing_eq_integral, lsmul_flip_apply, toSpanSingleton_apply]
   apply integral_congr_ae
-  filter_upwards [g.coeFn_toLp (1 - p⁻¹)⁻¹ μ] with x hg
+  have : (1 - p⁻¹)⁻¹ ≠ 0 := by simp
+  filter_upwards [g.coeFn_toLp this μ] with x hg
   rw [hg]
 
 /-- This coercion has to be a `CoeHead`, because `𝓢'(E, F)` can't infer the value of `p` or `μ`. -/
@@ -186,7 +188,7 @@ theorem toTemperedDistribution_toLp_eq [SecondCountableTopology E] {p : ℝ≥0�
   ext g
   simp only [Lp.toTemperedDistribution_apply, toTemperedDistributionCLM_apply_apply]
   apply integral_congr_ae
-  filter_upwards [f.coeFn_toLp p μ] with x hf
+  filter_upwards [f.coeFn_toLp (zero_lt_one.trans_le hp.out).ne' μ] with x hf
   rw [hf]
 
 set_option backward.isDefEq.respectTransparency false in
@@ -398,7 +400,7 @@ instance : LineDerivLeftSMul ℝ E 𝓢'(E, F) 𝓢'(E, F) where
     simp [lineDerivOp_left_smul, map_smul_of_tower f]
 
 variable
-  [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
   {μ : Measure E} [μ.IsAddHaarMeasure]
 
 theorem lineDerivOp_toTemperedDistributionCLM_eq (f : 𝓢(E, F)) (m : E) :
@@ -481,15 +483,6 @@ instance instContinuousFourier : ContinuousFourier 𝓢'(E, F) 𝓢'(E, F) where
 @[simp]
 theorem fourier_apply (f : 𝓢'(E, F)) (g : 𝓢(E, ℂ)) : 𝓕 f g = f (𝓕 g) := rfl
 
-@[deprecated (since := "2026-01-06")]
-alias fourierTransformCLM := FourierTransform.fourierCLM
-
-@[deprecated (since := "2026-01-06")]
-alias fourierTransformCLM_apply := FourierTransform.fourierCLM_apply
-
-@[deprecated (since := "2026-01-06")]
-alias fourierTransform_apply := fourier_apply
-
 instance instFourierTransformInv : FourierTransformInv 𝓢'(E, F) 𝓢'(E, F) where
   fourierInv := PointwiseConvergenceCLM.precomp F (fourierInvCLM ℂ 𝓢(E, ℂ))
 
@@ -504,15 +497,6 @@ instance instContinuousFourierInv : ContinuousFourierInv 𝓢'(E, F) 𝓢'(E, F)
 
 @[simp]
 theorem fourierInv_apply (f : 𝓢'(E, F)) (g : 𝓢(E, ℂ)) : 𝓕⁻ f g = f (𝓕⁻ g) := rfl
-
-@[deprecated (since := "2026-01-06")]
-alias fourierTransformInvCLM := FourierTransform.fourierInvCLM
-
-@[deprecated (since := "2026-01-06")]
-alias fourierTransformInvCLM_apply := FourierTransform.fourierInvCLM_apply
-
-@[deprecated (since := "2026-01-06")]
-alias fourierTransformInv_apply := fourierInv_apply
 
 instance instFourierPair : FourierPair 𝓢'(E, F) 𝓢'(E, F) where
   fourierInv_fourier_eq f := by ext; simp
@@ -533,9 +517,6 @@ theorem fourier_toTemperedDistributionCLM_eq (f : 𝓢(E, F)) :
   ext g
   simpa using integral_fourier_smul_eq g f
 
-@[deprecated (since := "2026-01-14")]
-alias fourierTransform_toTemperedDistributionCLM_eq := fourier_toTemperedDistributionCLM_eq
-
 /-- The distributional inverse Fourier transform and the classical inverse Fourier transform
 coincide on `𝓢(E, F)`. -/
 theorem fourierInv_toTemperedDistributionCLM_eq (f : 𝓢(E, F)) :
@@ -545,9 +526,6 @@ theorem fourierInv_toTemperedDistributionCLM_eq (f : 𝓢(E, F)) :
   _ = 𝓕⁻ (𝓕 (toTemperedDistributionCLM E F volume (𝓕⁻ f))) := by
     rw [fourier_toTemperedDistributionCLM_eq]
   _ = _ := fourierInv_fourier_eq _
-
-@[deprecated (since := "2026-01-14")]
-alias fourierTransformInv_toTemperedDistributionCLM_eq := fourierInv_toTemperedDistributionCLM_eq
 
 end embedding
 

@@ -9,7 +9,7 @@ public import Mathlib.Algebra.Group.Hom.Defs
 public import Mathlib.Algebra.Group.Nat.Defs
 public import Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
 public import Mathlib.Algebra.Order.Sub.Defs
-public import Mathlib.Data.Multiset.Fold
+public import Mathlib.Data.Multiset.Dedup
 
 /-!
 # Multisets form an ordered monoid
@@ -139,10 +139,11 @@ lemma filter_nsmul (s : Multiset α) (n : ℕ) : filter p (n • s) = n • filt
   · intro a ha ih
     rw [nsmul_cons, filter_add, ih, filter_cons, nsmul_add]
     congr
-    split_ifs with hp <;>
-      · simp only [filter_eq_self, nsmul_zero, filter_eq_nil]
-        intro b hb
-        rwa [mem_singleton.mp (mem_of_mem_nsmul hb)]
+    split_ifs with hp
+    all_goals
+      simp only [filter_eq_self, nsmul_zero, filter_eq_nil]
+      intro b hb
+      rwa [mem_singleton.mp (mem_of_mem_nsmul hb)]
 
 /-! ### countP -/
 

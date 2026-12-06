@@ -5,9 +5,7 @@ Authors: Pim Spelier, Daan van Gent
 -/
 module
 
-public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Num.Lemmas
-public import Mathlib.Data.Option.Basic
 public import Mathlib.SetTheory.Cardinal.Basic
 public import Mathlib.Tactic.DeriveFintype
 
@@ -115,19 +113,19 @@ theorem encodePosNum_nonempty (n : PosNum) : encodePosNum n ≠ [] :=
   | one => rfl
   | bit1 m hm =>
     rw [hm]
-    exact if_neg (encodePosNum_nonempty m)
-  | bit0 m hm => exact congr_arg PosNum.bit0 hm
+    exact ite_eq_right (encodePosNum_nonempty m)
+  | bit0 m hm => congrm PosNum.bit0 $hm
 
 @[simp] theorem decode_encodeNum (n) : decodeNum (encodeNum n) = n := by
   obtain - | n := n <;> unfold encodeNum decodeNum
   · rfl
   rw [decode_encodePosNum n]
   rw [PosNum.cast_to_num]
-  exact if_neg (encodePosNum_nonempty n)
+  exact ite_eq_right (encodePosNum_nonempty n)
 
 @[simp] theorem decode_encodeNat (n) : decodeNat (encodeNat n) = n := by
   conv_rhs => rw [← Num.to_of_nat n]
-  exact congr_arg ((↑) : Num → ℕ) (decode_encodeNum n)
+  congrm $(decode_encodeNum n)
 
 /-- A binary `Encoding` of `ℕ` in `Bool`. -/
 def encodingNatBool : Encoding ℕ Bool where
@@ -151,7 +149,7 @@ def unaryDecodeNat : List Bool → Nat :=
   List.length
 
 @[simp] theorem unary_decode_encode_nat : ∀ n, unaryDecodeNat (unaryEncodeNat n) = n := fun n =>
-  Nat.rec rfl (fun (_m : ℕ) hm => (congr_arg Nat.succ hm.symm).symm) n
+  Nat.rec rfl (fun (_m : ℕ) hm => congr($(hm.symm).succ).symm) n
 
 /-- A unary `Encoding` of `ℕ` in `Bool`. -/
 def unaryEncodingNat : Encoding ℕ Bool where
@@ -206,62 +204,5 @@ def encodingProd {α β Γ₁ Γ₂ : Type*} (ea : Encoding α Γ₁) (eb : Enco
   decode x := Option.map₂ Prod.mk (ea.decode (x.filterMap Sum.getLeft?))
       (eb.decode (x.filterMap Sum.getRight?))
   decode_encode x := by simp
-
-/-! ### Deprecated aliases for `FinEncoding` and unbundled `Γ` -/
-
-/-- Deprecated: Use `Encoding α Γ` along with `[Fintype Γ]` instead. -/
-@[reducible, nolint unusedArguments,
-  deprecated "Use `Encoding α Γ` along with `[Fintype Γ]` instead" (since := "2026-05-07")]
-def FinEncoding (α : Type u) {Γ : Type v} [Fintype Γ] := Encoding α Γ
-
-/-- Deprecated: `Γ` is now an explicit parameter of `Encoding`. -/
-@[reducible, nolint unusedArguments,
-  deprecated "Γ is now an explicit parameter of `Encoding`" (since := "2026-05-07")]
-def Encoding.Γ {α : Type u} {Γ : Type v} (_ : Encoding α Γ) : Type v := Γ
-
-/-- Deprecated: Use `inferInstanceAs (Fintype Γ)` instead. -/
-@[reducible, nolint unusedArguments,
-  deprecated "Use `inferInstanceAs (Fintype Γ)` instead" (since := "2026-05-07")]
-def FinEncoding.ΓFin {α : Type u} {Γ : Type v} [h : Fintype Γ]
-    (_ : Encoding α Γ) : Fintype Γ := h
-
-/-- Deprecated: Use the encoding directly. -/
-@[reducible, nolint unusedArguments,
-  deprecated "Use the encoding directly" (since := "2026-05-07")]
-def FinEncoding.toEncoding {α : Type u} {Γ : Type v} [Fintype Γ]
-    (e : Encoding α Γ) : Encoding α Γ := e
-
-/-- Deprecated alias for `encodingNatBool`. -/
-@[deprecated encodingNatBool (since := "2026-05-07")]
-abbrev finEncodingNatBool := encodingNatBool
-
-/-- Deprecated alias for `encodingNatΓ'`. -/
-@[deprecated encodingNatΓ' (since := "2026-05-07")]
-abbrev finEncodingNatΓ' := encodingNatΓ'
-
-/-- Deprecated alias for `unaryEncodingNat`. -/
-@[deprecated unaryEncodingNat (since := "2026-05-07")]
-abbrev unaryFinEncodingNat := unaryEncodingNat
-
-/-- Deprecated alias for `encodingBoolBool`. -/
-@[deprecated encodingBoolBool (since := "2026-05-07")]
-abbrev finEncodingBoolBool := encodingBoolBool
-
-/-- Deprecated alias for `encodingList`. -/
-@[reducible, nolint unusedArguments,
-  deprecated encodingList (since := "2026-05-07")]
-def finEncodingList (α : Type) [Fintype α] := encodingList α
-
-/-- Deprecated alias for `encodingProd`. -/
-@[reducible, nolint unusedArguments,
-  deprecated encodingProd (since := "2026-05-07")]
-def finEncodingPair {α β Γ₁ Γ₂ : Type*} [Fintype Γ₁] [Fintype Γ₂]
-    (ea : Encoding α Γ₁) (eb : Encoding β Γ₂) :=
-  encodingProd ea eb
-
-/-- Deprecated alias for `Encoding.card_le_aleph0`. -/
-@[deprecated Encoding.card_le_aleph0 (since := "2026-05-07")]
-theorem FinEncoding.card_le_aleph0 {α Γ} [Countable Γ] (e : Encoding α Γ) : #α ≤ ℵ₀ :=
-  e.card_le_aleph0
 
 end Computability

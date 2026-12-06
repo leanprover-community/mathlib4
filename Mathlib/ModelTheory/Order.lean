@@ -5,12 +5,13 @@ Authors: Aaron Anderson
 -/
 module
 
-public import Mathlib.Algebra.CharZero.Infinite
-public import Mathlib.Data.Rat.Encodable
-public import Mathlib.Data.Finset.Sort
 public import Mathlib.ModelTheory.Complexity
 public import Mathlib.ModelTheory.Fraisse
-public import Mathlib.Order.CountableDenseLinearOrder
+
+import Mathlib.Algebra.CharZero.Infinite
+import Mathlib.Data.Finset.Sort
+import Mathlib.Data.Rat.Encodable
+import Mathlib.Order.CountableDenseLinearOrder
 
 /-!
 # Ordered First-Ordered Structures
@@ -49,11 +50,9 @@ This file defines ordered first-order languages and structures, as well as their
   theory of linear orders is Fraïssé.
 - `FirstOrder.Language.aleph0_categorical_dlo` shows that the theory of dense linear orders is
   `ℵ₀`-categorical, and thus complete.
-
 -/
 
 @[expose] public section
-
 
 universe u v w w'
 
@@ -94,7 +93,6 @@ instance : Unique (Σ n, Language.order.Relations n) :=
       | 2, .le => rfl⟩
 
 instance : Unique Language.order.Symbols := ⟨⟨Sum.inr default⟩, by
-  have : IsEmpty (Σ n, Language.order.Functions n) := isEmpty_sigma.2 inferInstance
   simp only [Symbols, Sum.forall, reduceCtorEq, Sum.inr.injEq, IsEmpty.forall_iff, true_and]
   exact Unique.eq_default⟩
 
@@ -484,12 +482,12 @@ lemma dlo_isExtensionPair
   have := NoTopOrder.to_noMaxOrder N
   have hS : Set.Finite (S : Set M) := (S.fg_iff_structure_fg.1 S_fg).finite
   obtain ⟨g, hg⟩ := Order.exists_orderEmbedding_insert hS.toFinset
-    ((OrderIso.setCongr hS.toFinset (S : Set M) hS.coe_toFinset).toOrderEmbedding.trans
+    ((Set.orderIsoOfEq hS.toFinset (S : Set M) hS.coe_toFinset).toOrderEmbedding.trans
       (OrderEmbedding.ofStrictMono f (HomClass.strictMono f))) m
   let g' :
     ((Substructure.closure Language.order).toFun {m} ⊔ S : Language.order.Substructure M) ↪o N :=
-    ((OrderIso.setCongr _ _ (by
-      convert!
+    ((Set.orderIsoOfEq _ _ (by
+      convert
         LowerAdjoint.closure_eq_self_of_mem_closed _
           (Substructure.mem_closed_of_isRelational Language.order
             ((insert m hS.toFinset : Finset M) : Set M))
@@ -497,7 +495,7 @@ lemma dlo_isExtensionPair
         Substructure.closure_eq])).toOrderEmbedding.trans g)
   use StrongHomClass.toEmbedding g'
   ext ⟨x, xS⟩
-  refine congr_fun hg.symm ⟨x, (?_ : x ∈ hS.toFinset)⟩
+  refine congr($hg.symm ⟨x, (?_ : x ∈ hS.toFinset)⟩)
   simp only [Set.Finite.mem_toFinset, SetLike.mem_coe, xS]
 
 set_option backward.isDefEq.respectTransparency false in
@@ -573,7 +571,7 @@ example (α β : Type w') [LinearOrder α] [LinearOrder β]
   let := orderStructure α
   let := orderStructure β
   let := StrongHomClass.toOrderIsoClass Language.order α β (α ≃[Language.order] β)
-  exact ⟨(IsFraisseLimit.nonempty_equiv (isFraisseLimit_of_countable_nonempty_dlo α)
+  exact ⟨.ofClass (IsFraisseLimit.nonempty_equiv (isFraisseLimit_of_countable_nonempty_dlo α)
     (isFraisseLimit_of_countable_nonempty_dlo β)).some⟩
 
 end Order

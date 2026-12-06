@@ -6,6 +6,10 @@ Authors: Jan-David Salchow, Sébastien Gouëzel, Jean Lo
 module
 
 public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Operator norm: Cartesian products
@@ -17,7 +21,7 @@ Interaction of operator norm with Cartesian products.
 
 variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜]
 
-open Set Real Metric ContinuousLinearMap
+open Set Real ContinuousLinearMap
 
 section SemiNormed
 
@@ -56,11 +60,9 @@ theorem opNorm_prod (f : E →L[𝕜] F) (g : E →L[𝕜] G) : ‖f.prod g‖ =
       (opNorm_le_bound _ (norm_nonneg _) fun x =>
         (le_max_right _ _).trans ((f.prod g).le_opNorm x))
 
-
 @[simp]
 theorem opNNNorm_prod (f : E →L[𝕜] F) (g : E →L[𝕜] G) : ‖f.prod g‖₊ = ‖(f, g)‖₊ :=
   Subtype.ext <| opNorm_prod f g
-
 
 /-- `ContinuousLinearMap.prod` as a `LinearIsometryEquiv`. -/
 noncomputable def prodₗᵢ (R : Type*)
@@ -70,7 +72,6 @@ noncomputable def prodₗᵢ (R : Type*)
   ⟨prodₗ R, fun ⟨f, g⟩ => opNorm_prod f g⟩
 
 end OpNorm
-
 
 section Prod
 
