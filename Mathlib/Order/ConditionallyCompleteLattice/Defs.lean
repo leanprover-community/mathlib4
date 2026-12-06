@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Order.Bounds.Basic
 public import Mathlib.Order.WellFounded
+public import Mathlib.Order.WithLT
 
 import Mathlib.Order.SetNotation
 
@@ -190,3 +191,8 @@ noncomputable abbrev WellFoundedLT.conditionallyCompleteLinearOrderBot (α : Typ
   csSup_of_not_bddAbove _ H :=
     (dite_eq_right (fun ⟨_, hx⟩ ↦ H (isGLB_upperBounds.mp hx).bddAbove)).trans sSup_empty.symm
   csInf_of_not_bddBelow s H := (H (OrderBot.bddBelow s)).elim
+
+@[no_expose]
+noncomputable instance {r : α → α → Prop} [IsWellOrder α r] [Nonempty α] :
+    ConditionallyCompleteLinearOrderBot (WithLT α r) :=
+  WellFoundedLT.conditionallyCompleteLinearOrderBot _
