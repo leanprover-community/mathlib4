@@ -15,8 +15,8 @@ respect to `discreteMeasure p x` (`map_discreteMeasure`, `discreteMeasure_bind`)
 
 Under `[IsDiscreteMeasure μ] [SFinite μ] [MeasurableSingletonClass (NullMeasurableSpace α μ)]`,
 every function is a.e.-measurable (`IsDiscreteMeasure.aemeasurable`). These assumptions are
-inherited by `map` and `bind`, and the monad laws hold for arbitrary functions
-and kernels.
+inherited by `bind`, and `map` inherits `IsDiscreteMeasure` and `SFinite`. The monad laws hold for
+arbitrary functions and kernels.
 
 ## Main statements
 
