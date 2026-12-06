@@ -801,6 +801,9 @@ end ULift
 --To avoid noncomputability poisoning from `Bool.completeBooleanAlgebra`
 instance Bool.instPartialOrder : PartialOrder Bool := inferInstance
 instance Bool.instDistribLattice : DistribLattice Bool := inferInstance
+instance Bool.instLattice : Lattice Bool := inferInstance
+instance Bool.instSemilatticeInf : SemilatticeInf Bool := inferInstance
+instance Bool.instSemilatticeSup : SemilatticeSup Bool := inferInstance
 
 variable [LinearOrder α] {p : α → α → Prop}
 

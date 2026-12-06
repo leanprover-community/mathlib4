@@ -477,6 +477,10 @@ instance Bool.instBoundedOrder : BoundedOrder Bool where
   bot := false
   bot_le := Bool.false_le
 
+--To avoid noncomputability poisoning from `Bool.completeBooleanAlgebra`
+instance Bool.instOrderTop : OrderTop Bool := inferInstance
+instance Bool.instOrderBot : OrderBot Bool := inferInstance
+
 @[simp]
 theorem top_eq_true : ⊤ = true :=
   rfl
