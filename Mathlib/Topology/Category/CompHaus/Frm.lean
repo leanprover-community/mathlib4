@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Order.Category.Frm
 public import Mathlib.Topology.Category.CompHaus.Basic
+public import Mathlib.Topology.Sets.Opens
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
