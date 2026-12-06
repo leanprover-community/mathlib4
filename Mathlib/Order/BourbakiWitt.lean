@@ -5,18 +5,15 @@ Authors: Finn Mortimore
 -/
 module
 
-public import Mathlib.Data.Set.Lattice.Bounded
-public import Mathlib.Order.OmegaCompletePartialOrder
+public import Mathlib.Order.CompleteBooleanAlgebra
+public import Mathlib.Order.CompletePartialOrder
+
+import Mathlib.Data.Set.Lattice.Bounded
 
 /-!
 # Bourbaki-Witt Theorem
 
 This file proves the Bourbaki-Witt Theorem.
-
-## Main definitions
-
-- class `ChainCompletePartialOrder` : A nonempty partial order is a chain complete partial order
-  such that every nonempty chain has a supremum
 
 ## Main statements
 
@@ -32,43 +29,9 @@ public section
 
 variable {α β : Type*} {ι : Sort*}
 
-/-- The type of nonempty chains of an order -/
-@[ext]
-structure NonemptyChain (α : Type*) [LE α] where
-  /-- The underlying set of a nonempty chain -/
-  carrier : Set α
-  Nonempty' : carrier.Nonempty
-  isChain' : IsChain (· ≤ ·) carrier
-
-instance {α : Type*} [LE α] : SetLike (NonemptyChain α) α where
-  coe := NonemptyChain.carrier
-  coe_injective _ _ := NonemptyChain.ext
-
-instance {α : Type*} [LE α] : PartialOrder (NonemptyChain α) := .ofSetLike (NonemptyChain α)
-
-/-- A chain complete partial order (CCPO) is a nonempty partial order such that every
-nonempty chain has a supremum (which we call `cSup`) -/
-class ChainCompletePartialOrder (α : Type*) extends PartialOrder α where
-  /-- The supremum of a nonempty chain -/
-  cSup : NonemptyChain α → α
-  /-- `cSup` is an upper bound of the nonempty chain -/
-  le_cSup (c : NonemptyChain α) (x : α) : x ∈ c.carrier → x ≤ cSup c
-  /-- `cSup` is a lower bound of the set of upper bounds of the nonempty chain -/
-  cSup_le (c : NonemptyChain α) (x : α) : (∀ y ∈ c.carrier, y ≤ x) → cSup c ≤ x
-
 open ChainCompletePartialOrder Set OmegaCompletePartialOrder.Chain
 
 namespace ChainCompletePartialOrder
-
-instance [ChainCompletePartialOrder α] : OmegaCompletePartialOrder α where
-  ωSup c := cSup (NonemptyChain.mk (range c) (range_nonempty c) (isChain_range c))
-  le_ωSup _ i := le_cSup _ _ (mem_range_self i)
-  ωSup_le _ _ hx := cSup_le _ _ (fun _ ⟨i, hi⟩ ↦ hi ▸ hx i)
-
-instance [CompleteLattice α] : ChainCompletePartialOrder α where
-  cSup c := sSup c
-  le_cSup _ _ hx := le_sSup hx
-  cSup_le _ _ h := sSup_le h
 
 variable [ChainCompletePartialOrder α] {x : α} {f : α → α}
 

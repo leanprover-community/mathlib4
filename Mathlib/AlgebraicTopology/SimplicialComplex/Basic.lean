@@ -6,6 +6,7 @@ Authors: Bolton Bailey
 module
 
 public import Mathlib.Data.Finset.Image
+public import Mathlib.Data.Set.Lattice.Bounded
 public import Mathlib.Order.BourbakiWitt
 public import Mathlib.Order.UpperLower.Relative
 
