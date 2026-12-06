@@ -68,11 +68,19 @@ lemma discreteMeasure_apply {s : Set α} (hs : MeasurableSet s) :
     discreteMeasure p x s = ∑' i, p i * dirac (x i) s := by
   simp [discreteMeasure, Measure.sum_apply _ hs]
 
+lemma smul_dirac_le_discreteMeasure (p : ι → ℝ≥0∞) (x : ι → α) (i : ι) :
+    p i • dirac (x i) ≤ discreteMeasure p x :=
+  le_sum (fun i ↦ p i • dirac (x i)) i
+
+/-- The weight of a point is at most the mass of the point. -/
+lemma le_discreteMeasure_apply_singleton (i : ι) : p i ≤ discreteMeasure p x {x i} := by
+  simpa using Measure.le_iff'.1 (smul_dirac_le_discreteMeasure p x i) {x i}
+
 lemma dirac_absolutelyContinuous_discreteMeasure {i : ι} (hi : p i ≠ 0) :
     dirac (x i) ≪ discreteMeasure p x := by
   intro s hs
-  have h := Measure.le_iff'.1 (le_sum (fun i ↦ p i • dirac (x i)) i) s
-  rw [← discreteMeasure, hs, nonpos_iff_eq_zero, smul_apply, smul_eq_mul] at h
+  have h := Measure.le_iff'.1 (smul_dirac_le_discreteMeasure p x i) s
+  rw [hs, nonpos_iff_eq_zero, smul_apply, smul_eq_mul] at h
   exact (mul_eq_zero.1 h).resolve_left hi
 
 /-- If points are null measurable for `discreteMeasure p x`, then every point `x i` with positive
@@ -458,10 +466,7 @@ lemma IsDiscreteMeasure.exists_countable :
     (hnm c).measurableSet_singleton_of_measure_ne_zero (ne_of_gt hc)
   have hCmeas := measurableSet_of_countable_of_singleton hC hCm
   refine ⟨C, hC, hCm, ?_⟩
-  have hle (a : α) : p a ≤ μ {a} := by
-    calc p a = (p a • dirac a) {a} := by simp [dirac_apply_of_mem (mem_singleton a)]
-      _ ≤ (sum fun b ↦ p b • dirac b) {a} := le_iff'.1 (le_sum (fun b ↦ p b • dirac b) a) _
-      _ = μ {a} := by rw [hp]; rfl
+  have hle (a : α) : p a ≤ μ {a} := hp ▸ le_discreteMeasure_apply_singleton (x := id) a
   rw [hp, discreteMeasure_apply hCmeas.compl, tsum_eq_zero_iff]
   intro a
   by_cases ha : a ∈ C
