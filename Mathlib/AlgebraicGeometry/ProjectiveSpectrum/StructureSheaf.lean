@@ -38,6 +38,7 @@ elements of the *same grading*, i.e. `∀ y ∈ U, ∃ (V ⊆ U) (i : ℕ) (a b 
   restriction map.
 
 Then we establish that `Proj 𝒜` is a `LocallyRingedSpace`:
+
 * `AlgebraicGeometry.Proj.stalkIso'`: for any `x : ProjectiveSpectrum 𝒜`, the stalk of
   `Proj.StructureSheaf` at `x` is isomorphic to `HomogeneousLocalization 𝒜 x`.
 * `AlgebraicGeometry.Proj.toLocallyRingedSpace`: `Proj` as a locally ringed space.

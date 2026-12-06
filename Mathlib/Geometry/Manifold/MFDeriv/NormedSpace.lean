@@ -17,6 +17,7 @@ differentiability.
 ## Main definitions
 
 In addition to the above, this file provides two important definitions.
+
 * `mvfderiv I f x` is the manifold Fréchet derivative at `x : M` of a vector-valued function
   `f : M → V`, but taking values in the target normed space `V` instead of `TangentSpace% (f x) V`.
   Mathematically, this uses the global trivialization `T V ≅ V × V`, yielding an identification
@@ -31,6 +32,7 @@ In addition to the above, this file provides two important definitions.
 ## Main results
 
 This file contains
+
 * results about the differentiability of scalar multiplication (`mfderiv_smul` and friends),
 * basic lemmas about `mvfderiv` (such as addition, subtraction, multiplication and constants),
 * analogous lemmas about `mvfderivWithin`,
