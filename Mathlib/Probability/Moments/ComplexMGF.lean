@@ -9,6 +9,7 @@ public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 public import Mathlib.Probability.Moments.Basic
 public import Mathlib.Probability.Moments.IntegrableExpMul
 
+import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Complex.CauchyIntegral
 
@@ -57,7 +58,6 @@ properties of the mgf from those of the characteristic function).
 -/
 
 @[expose] public section
-
 
 open MeasureTheory Filter Real Complex
 
@@ -272,7 +272,7 @@ lemma eqOn_complexMGF_of_mgf' (hXY : mgf X μ = mgf Y μ') (hμμ' : μ = 0 ↔ 
     Set.EqOn (complexMGF X μ) (complexMGF Y μ') {z | z.re ∈ interior (integrableExpSet X μ)} := by
   by_cases h_empty : interior (integrableExpSet X μ) = ∅
   · simp [h_empty]
-  rw [← ne_eq, ← Set.nonempty_iff_ne_empty] at h_empty
+  rw [← ne_eq, Set.ne_empty_iff_nonempty] at h_empty
   obtain ⟨t, ht⟩ := h_empty
   have hX : AnalyticOnNhd ℂ (complexMGF X μ) {z | z.re ∈ interior (integrableExpSet X μ)} :=
     analyticOnNhd_complexMGF
