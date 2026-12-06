@@ -307,7 +307,7 @@ theorem norm_fourier_Lp_top_leq_toLp_one (f : 𝓢(V, F)) :
 theorem fourierTransform_toLp_one_eq (f : 𝓢(V, F)) :
     Lp.fourierTransform (f.toLp 1) = (𝓕 f).toBoundedContinuousFunction := by
   ext x
-  simpa [fourier_coe] using fourier_congr_ae (coeFn_toLp f 1 volume) x
+  simpa [fourier_coe] using fourier_congr_ae (coeFn_toLp f (by simp) volume) x
 
 theorem norm_fourierInv_apply_le_toLp_one (f : 𝓢(V, F)) (x : V) :
     ‖𝓕⁻ f x‖ ≤ ‖f.toLp 1‖ := calc
@@ -328,7 +328,7 @@ theorem norm_fourierInv_Lp_top_le_toLp_one (f : 𝓢(V, F)) :
 theorem fourierTransformInv_toLp_one_eq (f : 𝓢(V, F)) :
     Lp.fourierTransformInv (f.toLp 1) = (𝓕⁻ f).toBoundedContinuousFunction := by
   ext x
-  simpa [fourierInv_coe] using fourierInv_congr_ae (coeFn_toLp f 1 volume) x
+  simpa [fourierInv_coe] using fourierInv_congr_ae (coeFn_toLp f (by simp) volume) x
 
 end L1
 
