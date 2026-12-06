@@ -309,10 +309,10 @@ lemma LinearOrderedAddCommGroup.isAddCyclic_iff_nonempty_equiv_int {A : Type*}
     obtain ⟨a, ha⟩ := exists_ne (0 : A)
     obtain ⟨m, rfl⟩ := hs a
     aesop
-  wlog hg' : 0 < g
-  · exact this (g := -g) (by simpa using! neg_surjective.comp hs) (by grind) (by grind)
+  wlog hg' : 0 < g replacing h_ne
+  · exact this (g := -g) (by simpa using! neg_surjective.comp hs) (by grind)
   have hi : (fun n : ℤ ↦ n • g).Injective := injective_zsmul_iff_not_isOfFinAddOrder.mpr
-      <| not_isOfFinAddOrder_of_isAddTorsionFree h_ne
+      <| not_isOfFinAddOrder_of_isAddTorsionFree hg'.ne'
   exact ⟨.symm { Equiv.ofBijective _ ⟨hi, hs⟩ with
     map_add' := add_zsmul g
     map_le_map_iff' := zsmul_le_zsmul_iff_left hg' }⟩

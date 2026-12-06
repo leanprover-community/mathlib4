@@ -281,12 +281,12 @@ period.
 theorem intervalIntegrable {t : ℝ} (h₁f : Function.Periodic f T)
     (hT : T ≠ 0) (h₂f : IntervalIntegrable f volume t (t + T)) (a₁ a₂ : ℝ) :
     IntervalIntegrable f volume a₁ a₂ := by
-  wlog hT : 0 < T
+  wlog hT : 0 < T replacing hT
   · rcases (not_lt.1 hT).eq_or_lt with h | h
     · tauto
     · have hnT : 0 < -T := neg_pos.mpr h
       nth_rw 1 [(by ring : t = (t + T) + (-T))] at h₂f
-      apply this h₁f.neg hnT.ne' h₂f.symm _ _ hnT
+      apply this h₁f.neg h₂f.symm _ _ hnT
   -- Replace [a₁, a₂] by [t - n₁ * T, t + n₂ * T], where n₁ and n₂ are natural numbers
   obtain ⟨n₁, hn₁⟩ := exists_nat_ge ((t - min a₁ a₂) / T)
   obtain ⟨n₂, hn₂⟩ := exists_nat_ge ((max a₁ a₂ - t) / T)

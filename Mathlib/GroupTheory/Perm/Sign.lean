@@ -127,8 +127,8 @@ theorem mclosure_swap_castSucc_succ (n : ℕ) :
   apply top_unique
   rw [← mclosure_isSwap, Submonoid.closure_le]
   rintro _ ⟨i, j, ne, rfl⟩
-  wlog lt : i < j generalizing i j
-  · rw [swap_comm]; exact this _ _ ne.symm (ne.lt_or_gt.resolve_left lt)
+  wlog lt : i < j generalizing i j replacing ne
+  · rw [swap_comm]; exact this _ _ (ne.lt_or_gt.resolve_left lt)
   induction j using Fin.induction with
   | zero => cases lt
   | succ j ih =>
@@ -137,7 +137,7 @@ theorem mclosure_swap_castSucc_succ (n : ℕ) :
     obtain rfl | lts := (Fin.le_castSucc_iff.mpr lt).eq_or_lt
     · exact mem
     rw [swap_comm, ← swap_mul_swap_mul_swap (y := Fin.castSucc j) lts.ne lt.ne]
-    exact mul_mem (mul_mem mem <| ih lts.ne lts) mem
+    exact mul_mem (mul_mem mem <| ih lts) mem
 
 /-- Like `swap_induction_on`, but with the composition on the right of `f`.
 
