@@ -77,8 +77,7 @@ lemma linearIndepOn_root_baseOf' [IsDomain R] {S : Type*}
   let M₀ := span S (range P.root)
   let v (i : baseOf P.root (f : M →+ S)) : M₀ := P.rootSpanMem S i
   change LinearIndependent S (M₀.subtype ∘ v)
-  suffices LinearIndependent S v by
-    rwa [LinearMap.linearIndependent_iff_of_disjoint M₀.subtype (by simp)]
+  rw [M₀.linearIndependent_subtype_comp_iff]
   let f' : Dual S M₀ := f ∘ₗ M₀.subtype
   obtain ⟨B, hB⟩ : ∃ B : P.RootPositiveForm S, B.posForm.toQuadraticMap.PosDef :=
     ⟨P.posRootForm S, by simpa using P.posRootForm_rootFormIn_posDef S⟩

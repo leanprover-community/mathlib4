@@ -42,7 +42,7 @@ theorem linearIndependent_iff_card_eq_finrank_span [Nontrivial R] {ι} [Fintype 
     LinearIndependent R b ↔ Fintype.card ι = (Set.range b).finrank R where
   mp h := (finrank_span_eq_card h).symm
   mpr hc := by
-    refine (LinearMap.linearIndependent_iff_of_injOn _ (subtype_injective _).injOn).mpr <|
+    refine (linearIndependent_subtype_comp_iff _).mpr <|
       linearIndependent_of_top_le_span_of_card_eq_finrank (b := fun i ↦ ⟨b i, subset_span ⟨i, rfl⟩⟩)
         (fun ⟨_, _⟩ _ ↦ (subtype_injective _).mem_set_image.mp ?_) hc
     rwa [← map_coe, ← span_image, ← Set.range_comp]
