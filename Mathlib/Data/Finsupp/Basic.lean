@@ -31,11 +31,9 @@ This file is a `noncomputable theory` and uses classical logic throughout.
 ## TODO
 
 * Expand the list of definitions and important lemmas to the module docstring.
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -46,7 +44,6 @@ variable {α β γ ι M N P G H R S : Type*}
 namespace Finsupp
 
 /-! ### Declarations about `graph` -/
-
 
 section Graph
 
@@ -110,7 +107,6 @@ end Finsupp
 
 /-! ### Declarations about `mapRange` -/
 
-
 section MapRange
 
 namespace Finsupp
@@ -125,14 +121,11 @@ theorem mapRange_finsetSum (f : F) (s : Finset ι) (g : ι → α →₀ M) :
     mapRange f (map_zero f) (∑ x ∈ s, g x) = ∑ x ∈ s, mapRange f (map_zero f) (g x) :=
   map_sum (mapRange.addMonoidHom (f : M →+ N)) _ _
 
-@[deprecated (since := "2026-04-08")] alias mapRange_finset_sum := mapRange_finsetSum
-
 end Finsupp
 
 end MapRange
 
 /-! ### Declarations about `equivCongrLeft` -/
-
 
 section EquivCongrLeft
 
@@ -255,7 +248,6 @@ end CastFinsupp
 
 /-! ### Declarations about `mapDomain` -/
 
-
 namespace Finsupp
 
 section MapDomain
@@ -315,9 +307,10 @@ theorem mapDomain_single {f : α → β} {a : α} {b : M} : mapDomain f (single 
 theorem mapDomain_zero {f : α → β} : mapDomain f (0 : α →₀ M) = (0 : β →₀ M) :=
   sum_zero_index
 
-@[congr] theorem mapDomain_congr {f g : α → β} (h : ∀ x ∈ v.support, f x = g x) :
-    v.mapDomain f = v.mapDomain g :=
-  Finset.sum_congr rfl fun _ H => by simp only [h _ H]
+@[congr] theorem mapDomain_congr {f g : α → β} (hv : v₁ = v₂) (h : ∀ x ∈ v₁.support, f x = g x) :
+    v₁.mapDomain f = v₂.mapDomain g := by
+  subst hv
+  exact Finset.sum_congr rfl fun _ H ↦ by simp only [h _ H]
 
 theorem mapDomain_add {f : α → β} : mapDomain f (v₁ + v₂) = mapDomain f v₁ + mapDomain f v₂ :=
   sum_add_index' (fun _ => single_zero _) fun _ => single_add _
@@ -361,8 +354,6 @@ theorem mapDomain.addMonoidHom_comp (f : β → γ) (g : α → β) :
 theorem mapDomain_finsetSum {f : α → β} {s : Finset ι} {v : ι → α →₀ M} :
     mapDomain f (∑ i ∈ s, v i) = ∑ i ∈ s, mapDomain f (v i) :=
   map_sum (mapDomain.addMonoidHom f) _ _
-
-@[deprecated (since := "2026-04-08")] alias mapDomain_finset_sum := mapDomain_finsetSum
 
 theorem mapDomain_sum [Zero N] {f : α → β} {s : α →₀ N} {v : α → N → α →₀ M} :
     mapDomain f (s.sum v) = s.sum fun a b => mapDomain f (v a b) :=
@@ -487,9 +478,10 @@ theorem mapDomain_injOn (S : Set α) {f : α → β} (hf : Set.InjOn f S) :
   ext a
   classical
     by_cases h : a ∈ v₁.support ∪ v₂.support
-    · rw [← mapDomain_apply' S _ hv₁ hf _, ← mapDomain_apply' S _ hv₂ hf _, eq] <;>
-        · apply Set.union_subset hv₁ hv₂
-          exact mod_cast h
+    · rw [← mapDomain_apply' S _ hv₁ hf _, ← mapDomain_apply' S _ hv₂ hf _, eq]
+      all_goals
+        apply Set.union_subset hv₁ hv₂
+        exact mod_cast h
     · simp_all
 
 theorem equivMapDomain_eq_mapDomain {M} [AddCommMonoid M] (f : α ≃ β) (l : α →₀ M) :
@@ -498,7 +490,6 @@ theorem equivMapDomain_eq_mapDomain {M} [AddCommMonoid M] (f : α ≃ β) (l : �
 end MapDomain
 
 /-! ### Declarations about `comapDomain` -/
-
 
 section ComapDomain
 
@@ -648,9 +639,7 @@ end FInjective
 
 end ComapDomain
 
-
 /-! ### Declarations about `Finsupp.filter` -/
-
 
 section Filter
 
@@ -665,9 +654,10 @@ def filter (p : α → Prop) [DecidablePred p] (f : α →₀ M) : α →₀ M w
   toFun a := if p a then f a else 0
   support := f.support.filter p
   mem_support_toFun a := by
-    split_ifs with h <;>
-      · simp only [h, mem_filter, mem_support_iff]
-        tauto
+    split_ifs with h
+    all_goals
+      simp only [h, mem_filter, mem_support_iff]
+      tauto
 
 theorem filter_apply (a : α) : f.filter p a = if p a then f a else 0 := rfl
 
@@ -735,13 +725,10 @@ variable [AddCommMonoid M]
 lemma filter_add_filter_not (f : α →₀ M) (p : α → Prop) [DecidablePred p] :
     f.filter p + f.filter (¬ p ·) = f := by ext; simp [filter_apply]; split <;> simp
 
-@[deprecated (since := "2026-05-04")] alias filter_pos_add_filter_neg := filter_add_filter_not
-
 end AddCommMonoid
 end Filter
 
 /-! ### Declarations about `frange` -/
-
 
 section Frange
 
@@ -775,7 +762,6 @@ theorem finite_range (f : α →₀ M) : (Set.range f).Finite :=
 end Frange
 
 /-! ### Declarations about `Finsupp.subtypeDomain` -/
-
 
 section SubtypeDomain
 
@@ -927,10 +913,7 @@ theorem mem_support_finsetSum [AddCommMonoid M] {s : Finset ι} {h : ι → α �
   let ⟨c, hc, Eq⟩ := Multiset.mem_map.1 hf
   ⟨c, hc, Eq.symm ▸ hfa⟩
 
-@[deprecated (since := "2026-04-08")] alias mem_support_finset_sum := mem_support_finsetSum
-
 /-! ### Declarations about `curry` and `uncurry` -/
-
 
 section Uncurry
 
@@ -980,7 +963,7 @@ finitely supported functions from `β` to `γ`. -/
 protected def curry (f : α × β →₀ M) : α →₀ β →₀ M where
   toFun a :=
     { toFun b := f (a, b)
-      support := f.support.filterMap (fun x ↦ if x.1 = a then x.2 else none) <| by simp +contextual
+      support := f.support.filterMap (fun x ↦ if x.1 = a then x.2 else none) <| by simp
       mem_support_toFun := by simp }
   support := f.support.image Prod.fst
   mem_support_toFun := by simp [DFunLike.ext_iff]
@@ -1041,7 +1024,6 @@ noncomputable def curryAddEquiv : (α × β →₀ M) ≃+ (α →₀ β →₀ 
 end
 
 /-! ### Declarations about finitely supported functions whose support is a `Sum` type -/
-
 
 section Sum
 variable [Zero γ]
@@ -1267,10 +1249,10 @@ the type of finitely supported functions from `s`. -/
 -- TODO: add [DecidablePred (· ∈ s)] as an assumption
 @[simps apply] def restrictSupportEquiv (s : Set α) (M : Type*) [AddCommMonoid M] :
     { f : α →₀ M // ↑f.support ⊆ s } ≃ (s →₀ M) where
-  toFun f := subtypeDomain (· ∈ s) f.1
+  toFun f := subtypeDomain (· ∈ s) f.val
   invFun f := letI := Classical.decPred (· ∈ s); ⟨f.extendDomain, support_extendDomain_subset _⟩
   left_inv f :=
-    letI := Classical.decPred (· ∈ s); Subtype.ext <| extendDomain_subtypeDomain f.1 f.prop
+    letI := Classical.decPred (· ∈ s); Subtype.ext <| extendDomain_subtypeDomain f.val f.prop
   right_inv _ := letI := Classical.decPred (· ∈ s); subtypeDomain_extendDomain _
 
 @[simp] lemma restrictSupportEquiv_symm_apply_coe (s : Set α) (M : Type*) [AddCommMonoid M]
@@ -1322,7 +1304,6 @@ namespace Finsupp
 
 /-! ### Declarations about sigma types -/
 
-
 section Sigma
 
 variable {αs : ι → Type*} [Zero M] (l : (Σ i, αs i) →₀ M)
@@ -1347,11 +1328,14 @@ def splitSupport (l : (Σ i, αs i) →₀ M) : Finset ι :=
   l.support.image Sigma.fst
 
 set_option backward.isDefEq.respectTransparency false in
-theorem mem_splitSupport_iff_nonzero (i : ι) : i ∈ splitSupport l ↔ split l i ≠ 0 := by
+theorem mem_splitSupport_iff_ne_zero (i : ι) : i ∈ splitSupport l ↔ split l i ≠ 0 := by
   classical rw [splitSupport, mem_image, Ne, ← support_eq_empty, ← Ne,
-    ← Finset.nonempty_iff_ne_empty, split, comapDomain, Finset.Nonempty]
+    Finset.ne_empty_iff_nonempty, split, comapDomain, Finset.Nonempty]
   simp only [Finset.mem_preimage, exists_and_right, exists_eq_right, mem_support_iff,
     Sigma.exists, Ne]
+
+@[deprecated (since := "2026-10-13")]
+alias mem_splitSupport_iff_nonzero := mem_splitSupport_iff_ne_zero
 
 /-- Given `l`, a finitely supported function from the sigma type `Σ i, αs i` to `β` and
 an `ι`-indexed family `g` of functions from `(αs i →₀ β)` to `γ`, `split_comp` defines a
@@ -1362,7 +1346,7 @@ def splitComp [Zero N] (g : ∀ i, (αs i →₀ M) → N) (hg : ∀ i x, x = 0 
   toFun i := g i (split l i)
   mem_support_toFun := by
     intro i
-    rw [mem_splitSupport_iff_nonzero, not_iff_not, hg]
+    rw [mem_splitSupport_iff_ne_zero, not_iff_not, hg]
 
 set_option backward.isDefEq.respectTransparency false in
 theorem sigma_support : l.support = l.splitSupport.sigma fun i => (l.split i).support := by

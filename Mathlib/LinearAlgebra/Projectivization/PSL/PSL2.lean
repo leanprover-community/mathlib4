@@ -6,8 +6,12 @@ Authors: Edison Xie
 module
 
 public import Mathlib.GroupTheory.GroupAction.Iwasawa
-import Mathlib.GroupTheory.IsPerfect
 public import Mathlib.LinearAlgebra.Projectivization.PSL.Stabilizer
+
+import Mathlib.GroupTheory.IsPerfect
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 -/
@@ -74,7 +78,7 @@ noncomputable abbrev PSL2.Iwasawa : IwasawaStructure PSL(2, F) (ℙ F (Fin 2 →
   T := PSL.iwasawaT
   is_comm p :=
     haveI : IsMulCommutative (lineStab (F := F) (ι := Fin 2) p.submodule) :=
-      p.submodule_eq.symm ▸ lineStab_isMulCommutative_of_span p.rep p.rep_nonzero
+      p.submodule_eq.symm ▸ lineStab_isMulCommutative_of_span p.rep
     Subgroup.map_isMulCommutative _ _
   is_conj g p := by
     obtain ⟨g_SL, rfl⟩ := QuotientGroup.mk_surjective g

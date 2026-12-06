@@ -5,8 +5,8 @@ Authors: Edison Xie
 -/
 module
 
-public import Mathlib.LinearAlgebra.Projectivization.PSL.PSL2
 public import Mathlib.GroupTheory.IsPerfect
+public import Mathlib.LinearAlgebra.Projectivization.PSL.PSL2
 
 /-!
 # Simplicity of `PSLₙ(F)` (general case)
@@ -134,7 +134,7 @@ noncomputable def PSL.Iwasawa [Nontrivial ι] :
   T := PSL.iwasawaT
   is_comm p :=
     have : IsMulCommutative (lineStab (F := F) (ι := ι) p.submodule) :=
-      p.submodule_eq.symm ▸ lineStab_isMulCommutative_of_span p.rep p.rep_nonzero
+      p.submodule_eq.symm ▸ lineStab_isMulCommutative_of_span p.rep
     Subgroup.map_isMulCommutative _ _
   is_conj g p := by
     induction g using QuotientGroup.induction_on with | H g =>

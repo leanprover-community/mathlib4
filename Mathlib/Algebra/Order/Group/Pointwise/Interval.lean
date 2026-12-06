@@ -6,13 +6,14 @@ Authors: Yury Kudryashov, Patrick Massot
 module
 
 public import Mathlib.Algebra.Group.Action.Defs
+public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 public import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Algebra.Order.Group.MinMax
-public import Mathlib.Algebra.Order.Interval.Set.Monoid
-import Mathlib.Order.Interval.Set.OrderIso
 public import Mathlib.Order.Interval.Set.UnorderedInterval
-public import Mathlib.Algebra.Group.Pointwise.Set.Basic
+
+import Mathlib.Algebra.Order.Group.MinMax
+import Mathlib.Algebra.Order.Interval.Set.Monoid
+import Mathlib.Order.Interval.Set.OrderIso
 
 /-!
 # (Pre)images of intervals
@@ -24,7 +25,6 @@ lemmas about preimages and images of all intervals. We also prove a few lemmas a
 -/
 
 public section
-
 
 open Pointwise
 
@@ -345,7 +345,6 @@ theorem image_mul_const_Iic : (fun x => x * a) '' Iic b = Iic (b * a) := by simp
 @[to_additive]
 theorem image_mul_const_Iio : (fun x => x * a) '' Iio b = Iio (b * a) := by simp
 
-
 /-!
 ### Images under `x ↦ x⁻¹`
 -/
@@ -373,8 +372,6 @@ theorem image_inv_Ioc : Inv.inv '' Ioc a b = Ico (b⁻¹) (a⁻¹) := by simp
 
 @[to_additive]
 theorem image_inv_Ioo : Inv.inv '' Ioo a b = Ioo (b⁻¹) (a⁻¹) := by simp
-
-
 
 /-!
 ### Images under `x ↦ a / x`
