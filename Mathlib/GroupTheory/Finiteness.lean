@@ -456,6 +456,9 @@ section Extension
 
 variable {G G' : Type*} [Group G] [Group G']
 
+-- Note that the following fails for monoids in place of groups (e.g., consider `ℕ →₀ ℕ` (the free
+-- commutative monoid on countably many generators) and the degree map `x ↦ ∑ i, x i` to `ℕ`.
+-- Its kernel is `⊥` and its image is `ℕ`, both finitely generated, but `ℕ →₀ ℕ` is not.)
 open Subgroup MonoidHom in
 /-- If `f : G → G'` satisfies `f.ker ≤ H` and both `f.range` and `H` are finitely generated,
 then so is `G`. This implies that `G` is finitely generated when there exists a short exact
