@@ -223,14 +223,10 @@ def ClassGroup.equiv :
     QuotientGroup.congr (toPrincipalIdeal R (FractionRing R)).range (toPrincipalIdeal R K).range
       (Units.mapEquiv (FractionalIdeal.canonicalEquiv R⁰ (FractionRing R) K).toMulEquiv) this
 
-/-- Taking ideal classes and then identifying the class group with a quotient over `K'`
-is the quotient homomorphism after changing the fraction field from `K` to `K'`. -/
-theorem ClassGroup.equiv_comp_mk (K' : Type*) [Field K'] [Algebra R K'] [IsFractionRing R K'] :
-    (equiv K').toMonoidHom.comp (mk K) =
-      (QuotientGroup.mk' (toPrincipalIdeal R K').range).comp
-        (Units.mapEquiv (↑(canonicalEquiv R⁰ K K'))).toMonoidHom := by
-  ext I
-  simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom]
+@[simp]
+theorem ClassGroup.equiv_mk (K' : Type*) [Field K'] [Algebra R K'] [IsFractionRing R K']
+    (I : (FractionalIdeal R⁰ K)ˣ) :
+    equiv K' (mk K I) = QuotientGroup.mk' _ (Units.mapEquiv (↑(canonicalEquiv R⁰ K K')) I) := by
   rw [equiv, mk_eq_equivFractionRing_symm]
   simp only [MulEquiv.trans_apply]
   have h (q : (FractionalIdeal R⁰ (FractionRing R))ˣ ⧸ (toPrincipalIdeal R _).range) :
@@ -241,33 +237,19 @@ theorem ClassGroup.equiv_comp_mk (K' : Type*) [Field K'] [Algebra R K'] [IsFract
   rw [← Units.val_inj, Units.coe_mapEquiv, Units.coe_mapEquiv, Units.coe_map]
   exact FractionalIdeal.canonicalEquiv_canonicalEquiv _ _ _ _ _
 
-@[simp]
-theorem ClassGroup.equiv_mk (K' : Type*) [Field K'] [Algebra R K'] [IsFractionRing R K']
-    (I : (FractionalIdeal R⁰ K)ˣ) :
-    equiv K' (mk K I) = QuotientGroup.mk' _ (Units.mapEquiv (↑(canonicalEquiv R⁰ K K')) I) :=
-  congr($(equiv_comp_mk K K') I)
-
 @[deprecated (since := "2026-12-05")] alias ClassGroup.mk_def := ClassGroup.equiv_mk
 
 @[deprecated (since := "2026-12-05")] alias ClassGroup.Quot_mk_eq_mk := ClassGroup.equiv_mk
-
-/-- Changing the fraction field does not change the homomorphism taking ideal classes. -/
-theorem ClassGroup.mk_comp_canonicalEquiv (K' : Type*) [Field K'] [Algebra R K']
-    [IsFractionRing R K'] :
-    (mk (R := R) K').comp (Units.map (↑(canonicalEquiv R⁰ K K'))) = mk K := by
-  ext I
-  simp only [MonoidHom.comp_apply]
-  rw [mk_eq_equivFractionRing_symm, mk_eq_equivFractionRing_symm,
-    (equivFractionRing R).symm.injective.eq_iff,
-    ← MonoidHom.comp_apply (Units.map _), ← Units.map_comp, ← RingEquiv.toMonoidHom_trans,
-      FractionalIdeal.canonicalEquiv_trans_canonicalEquiv]
 
 @[simp]
 theorem ClassGroup.mk_canonicalEquiv (K' : Type*) [Field K'] [Algebra R K'] [IsFractionRing R K']
     (I : (FractionalIdeal R⁰ K)ˣ) :
     ClassGroup.mk K' (Units.map (↑(canonicalEquiv R⁰ K K')) I : (FractionalIdeal R⁰ K')ˣ) =
-      ClassGroup.mk K I :=
-  congr($(ClassGroup.mk_comp_canonicalEquiv K K') I)
+      ClassGroup.mk K I := by
+  rw [mk_eq_equivFractionRing_symm, mk_eq_equivFractionRing_symm,
+    (equivFractionRing R).symm.injective.eq_iff,
+    ← MonoidHom.comp_apply (Units.map _), ← Units.map_comp, ← RingEquiv.toMonoidHom_trans,
+      FractionalIdeal.canonicalEquiv_trans_canonicalEquiv]
 
 set_option linter.overlappingInstances false
 
