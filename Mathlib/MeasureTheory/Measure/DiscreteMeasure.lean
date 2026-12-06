@@ -455,7 +455,6 @@ variable {β : Type*} [MeasurableSpace β] (μ : Measure α) [IsDiscreteMeasure 
 many measurable points. -/
 lemma IsDiscreteMeasure.exists_countable :
     ∃ C : Set α, C.Countable ∧ (∀ c ∈ C, MeasurableSet ({c} : Set α)) ∧ μ Cᶜ = 0 := by
-  obtain ⟨p, hp⟩ := IsDiscreteMeasure.exists_eq μ
   have hnm (a : α) : NullMeasurableSet ({a} : Set α) μ :=
     measurableSet_singleton (α := NullMeasurableSpace α μ) a
   set C := {a | 0 < μ {a}}
@@ -466,15 +465,8 @@ lemma IsDiscreteMeasure.exists_countable :
     (hnm c).measurableSet_singleton_of_measure_ne_zero (ne_of_gt hc)
   have hCmeas := measurableSet_of_countable_of_singleton hC hCm
   refine ⟨C, hC, hCm, ?_⟩
-  have hle (a : α) : p a ≤ μ {a} := hp ▸ le_discreteMeasure_apply_singleton (x := id) a
-  rw [hp, discreteMeasure_apply hCmeas.compl, tsum_eq_zero_iff]
-  intro a
-  by_cases ha : a ∈ C
-  · rw [dirac_apply' _ hCmeas.compl, indicator_of_notMem (show id a ∉ Cᶜ from fun h ↦ h ha),
-      mul_zero]
-  · have h0 : μ {a} = 0 := by simpa [C, pos_iff_ne_zero] using ha
-    have : p a = 0 := le_antisymm ((hle a).trans h0.le) zero_le
-    simp [this]
+  rw [IsDiscreteMeasure.apply_eq_tsum hCmeas.compl]
+  exact tsum_eq_zero_iff.2 fun a ↦ indicator_apply_eq_zero.2 fun ha ↦ by simpa [C] using ha
 
 lemma IsDiscreteMeasure.nullMeasurableSet (s : Set α) : NullMeasurableSet s μ :=
   have ⟨_, hC, hCm, hμ⟩ := IsDiscreteMeasure.exists_countable μ
