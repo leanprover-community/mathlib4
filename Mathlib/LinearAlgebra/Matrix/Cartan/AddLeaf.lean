@@ -11,8 +11,7 @@ public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
 # Attaching a leaf to a matrix
 
 This file defines `Matrix.addLeaf X u a b`, the matrix indexed by `Fin (n + 1)` obtained from a
-matrix `X` indexed by `Fin n` by adding a new index `Fin.last n` joined only to `u`. It is used to
-classify the Cartan matrices of finite type by induction on their size.
+matrix `X` indexed by `Fin n` by adding a new index `Fin.last n` joined only to `u`.
 
 ## Main definitions
 
@@ -23,7 +22,7 @@ classify the Cartan matrices of finite type by induction on their size.
 * `Matrix.addLeaf_transpose`, `Matrix.addLeaf_submatrix`: compatibility with transposition and
   relabelling.
 * `Matrix.isFiniteCartan_addLeaf_iff_of_submatrix_eq`: if a permutation `σ` fixes `X`, then
-  attaching a leaf at `u` or at `σ u` gives a finite Cartan matrix in the same cases.
+  `addLeaf X (σ u) a b` is a finite Cartan matrix if and only if `addLeaf X u a b` is.
 -/
 
 @[expose] public section
@@ -71,8 +70,8 @@ lemma addLeaf_submatrix (σ : Equiv.Perm (Fin n)) :
   induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
     simp [Equiv.permCongr_apply, finSuccEquivLast_castSucc, σ.injective.eq_iff]
 
-/-- If a permutation `σ` fixes `X`, then attaching a leaf at `u` and at `σ u` give the same matrix
-up to relabelling. -/
+/-- If a permutation `σ` fixes `X`, then `addLeaf X (σ u) a b` is a finite Cartan matrix if and only
+if `addLeaf X u a b` is. -/
 lemma isFiniteCartan_addLeaf_iff_of_submatrix_eq {σ : Equiv.Perm (Fin n)}
     (hσ : X.submatrix σ σ = X) :
     (addLeaf X (σ u) a b).IsFiniteCartan ↔ (addLeaf X u a b).IsFiniteCartan := by
