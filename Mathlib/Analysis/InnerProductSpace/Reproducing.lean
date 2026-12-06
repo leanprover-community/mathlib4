@@ -84,6 +84,8 @@ It is essential for performance that synthesizing `FunLike` instances is fast.
 So, we need to be careful with the following generic `FunLike` instance.
 To ensure that it fails quickly, we ensure its first subgoal is `RKHS 𝕜 H X V` instead of
 something like `RCLike 𝕜` (which has many more available instances and will fail slowly).
+Writing `{_ : ...}` in place of `[...]` tells type class synthesis to not synthesize that
+hypothesis and to instead fill it in with unification.
 Lean's algorithm that determines this synth order mistakenly rejects this,
 so we have to set `synthInstance.checkSynthOrder` to false.
 -/
@@ -103,20 +105,30 @@ lemma ext {f g : H} (h : ∀ x, f x = g x) : f = g := DFunLike.ext _ _ h
 @[simp]
 lemma coeCLM_apply (f : H) : coeCLM 𝕜 f = f := rfl
 
-@[simp]
-lemma coe_zero : ⇑(0 : H) = 0 := (coeCLM 𝕜).map_zero ..
+/-! The algebraic operations on `H` are pointwise, so the generic lemmas `FunLike.coe_add`,
+`add_apply` and their siblings apply to `H`. -/
 
-@[simp]
-lemma coe_add (f g : H) : ⇑(f + g) = f + g := (coeCLM 𝕜).map_add ..
+instance : IsZeroApply H where
+  zero_apply := congrFun (coeCLM 𝕜 (H := H)).map_zero
 
-@[simp]
-lemma coe_sub (f g : H) : ⇑(f - g) = f - g := (coeCLM 𝕜).map_sub (M₂ := X → V) ..
+instance : IsAddApply H where
+  add_apply f g := congrFun ((coeCLM 𝕜).map_add f g)
 
-@[simp]
-lemma coe_neg (f : H) : ⇑(-f) = -f := (coeCLM 𝕜).map_neg (M₂ := X → V) ..
+instance : IsSubApply H where
+  sub_apply f g := congrFun ((coeCLM 𝕜).map_sub (M₂ := X → V) f g)
 
-@[simp]
-lemma coe_smul (f : H) (c : 𝕜) : ⇑(c • f) = c • f := (coeCLM 𝕜).map_smul ..
+instance : IsNegApply H where
+  neg_apply f := congrFun ((coeCLM 𝕜).map_neg (M₂ := X → V) f)
+
+instance : IsSMulApply 𝕜 H where
+  smul_apply f c := congrFun ((coeCLM 𝕜).map_smul c f)
+
+@[deprecated (since := "2026-11-30")] alias coe_zero := FunLike.coe_zero
+@[deprecated (since := "2026-11-30")] alias coe_add := FunLike.coe_add
+@[deprecated (since := "2026-11-30")] alias coe_sub := FunLike.coe_sub
+@[deprecated (since := "2026-11-30")] alias coe_neg := FunLike.coe_neg
+@[deprecated FunLike.coe_smul +typeChanged (since := "2026-11-30")]
+lemma coe_smul (f : H) (c : 𝕜) : ⇑(c • f) = c • ⇑f := FunLike.coe_smul c f
 
 variable (H) in
 /-- Point evaluation `fun f ↦ f x`. -/
@@ -254,7 +266,7 @@ theorem tendstoUniformlyOn_of_norm_kerFun_le {C : ℝ} {s : Set X}
   have hnorm := (tendsto_iff_norm_sub_tendsto_zero.mp h).mul_const C
   rw [zero_mul] at hnorm
   filter_upwards [hnorm.eventually (gt_mem_nhds hε)] with n hn x hx
-  rw [dist_eq_norm', ← Pi.sub_apply, ← coe_sub]
+  rw [dist_eq_norm', ← Pi.sub_apply, ← FunLike.coe_sub]
   grw [norm_apply_le, ← norm_kerFun_eq_sqrt_norm_kernel, hC x hx, hn]
 
 variable {H} in
@@ -270,7 +282,7 @@ theorem tendstoUniformly_of_norm_kerFun_le {C : ℝ} (hC : ∀ x, ‖kerFun H x�
 theorem kerFun_dense : topologicalClosure (span 𝕜 {kerFun H x v | (x) (v)}) = ⊤ := by
   refine (orthogonal_eq_bot_iff.mp ((Submodule.eq_bot_iff _).mpr fun f fin ↦ DFunLike.ext f 0 ?_))
   refine fun x ↦ ext_inner_left 𝕜 fun v ↦ ?_
-  simp only [← kerFun_inner, coe_zero, Pi.zero_apply, inner_zero_right]
+  simp only [← kerFun_inner, FunLike.coe_zero, Pi.zero_apply, inner_zero_right]
   refine inner_right_of_mem_orthogonal (subset_closure ?_) fin
   simp [mem_span_of_mem]
 
