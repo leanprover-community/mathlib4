@@ -94,7 +94,6 @@ These instances work particularly well in conjunction with `AddGroup.toAddAction
 `s +ᵥ m` as an alias for `↑s + m`.
 -/
 
-
 variable {α β : Type*}
 
 instance [VAdd M α] : VAdd p α :=
@@ -121,7 +120,6 @@ variable [Ring R] [AddCommGroup M]
 variable {module_M : Module R M}
 variable (p p' : Submodule R M)
 
-
 @[gcongr, mono]
 theorem toAddSubgroup_strictMono : StrictMono (toAddSubgroup : Submodule R M → AddSubgroup M) :=
   fun _ _ => id
@@ -140,6 +138,7 @@ theorem toAddSubgroup_toAddSubmonoid (p : Submodule R M) :
   rfl
 
 -- See `neg_coe_set`
+open scoped Pointwise in
 theorem neg_coe : -(p : Set M) = p :=
   Set.ext fun _ => p.neg_mem_iff
 

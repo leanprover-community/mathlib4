@@ -11,6 +11,9 @@ public import Mathlib.NumberTheory.LSeries.Deriv
 import Mathlib.Analysis.Complex.Positivity
 import Mathlib.Analysis.Complex.TaylorSeries
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Positivity of values of L-series
 
@@ -19,7 +22,6 @@ The main results of this file are as follows.
 * If `a : ℕ → ℂ` takes nonnegative real values and `a 1 > 0`, then `L a x > 0`
   when `x : ℝ` is in the open half-plane of absolute convergence; see
   `LSeries.positive` and `ArithmeticFunction.LSeries_positive`.
-
 * If in addition the L-series of `a` agrees on some open right half-plane where it
   converges with an entire function `f`, then `f` is positive on the real axis;
   see `LSeries.positive_of_eq_differentiable` and
@@ -80,7 +82,7 @@ lemma positive_of_differentiable_of_eqOn {a : ℕ → ℂ} (ha₀ : 0 ≤ a) (ha
   · have hs : IsOpen {s : ℂ | x < s.re} := continuous_re.isOpen_preimage _ isOpen_Ioi
     simpa only [hf'.iteratedDeriv_of_isOpen hs n hys, ofReal_add, ofReal_one] using
       iteratedDeriv_alternating ha₀ hxy' n
-  · exact_mod_cast (le_max_right x y).trans (lt_add_one _).le
+  · exact mod_cast (le_max_right x y).trans (lt_add_one _).le
 
 end LSeries
 
