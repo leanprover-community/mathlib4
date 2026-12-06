@@ -57,6 +57,10 @@ ones for lower semicontinuous functions using `OrderDual`.
 
 public section
 
+-- TODO: `to_dual` doesn't like this instance
+attribute [-instance] CompleteLattice.toCompletePartialOrder in
+section
+
 open ENNReal
 
 open scoped Topology
@@ -915,5 +919,7 @@ theorem continuous_iff_lower_upperSemicontinuous {f : α → γ} :
     Continuous f ↔ LowerSemicontinuous f ∧ UpperSemicontinuous f := by
   simp_rw [← continuousOn_univ, continuousOn_iff_lower_upperSemicontinuousOn,
     lowerSemicontinuousOn_univ_iff, upperSemicontinuousOn_univ_iff]
+
+end
 
 end
