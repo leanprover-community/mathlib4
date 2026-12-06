@@ -26,18 +26,12 @@ instance PowerSeries.isRegularLocalRing_of_isRegularLocalRing [IsRegularLocalRin
     IsRegularLocalRing R⟦X⟧ := by
   apply IsRegularLocalRing.of_spanFinrank_maximalIdeal_le
   apply le_trans _ ringKrullDim_succ_le_ringKrullDim_powerseries
-  rw [← (isRegularLocalRing_iff R).mp ‹_›, ← Nat.cast_one, ← Nat.cast_add, Nat.cast_le]
-  have maxeq : maximalIdeal R⟦X⟧ = Ideal.span ((C '' (maximalIdeal R).generators) ∪ {X}) := by
-    rw [Ideal.span_union, ← Ideal.map_span, ← Ideal.submodule_span_eq,
-      (maximalIdeal R).span_generators, PowerSeries.maximalIdeal_eq_sup]
-  rw [maxeq]
-  have fin' := Submodule.FG.finite_generators (maximalIdeal R).fg_of_isNoetherianRing
-  have fin : (C '' (maximalIdeal R).generators).Finite := fin'.image _
-  apply (Submodule.spanFinrank_span_le_ncard_of_finite (fin.union (Set.finite_singleton X))).trans
-    ((Set.ncard_union_le _ _).trans _)
-  simp only [Set.ncard_singleton, add_le_add_iff_right]
-  exact le_of_le_of_eq (Set.ncard_image_le fin')
-    (Submodule.FG.generators_ncard (maximalIdeal R).fg_of_isNoetherianRing)
+  rw [← (isRegularLocalRing_iff R).mp ‹_›, ← Nat.cast_one, ← Nat.cast_add, Nat.cast_le,
+    PowerSeries.maximalIdeal_eq_sup]
+  apply ((IsNoetherian.noetherian _).spanFinrank_sup_le (IsNoetherian.noetherian _)).trans
+  apply add_le_add (Ideal.spanFinrank_map_le_of_fg _ (maximalIdeal R).fg_of_isNoetherianRing)
+  exact (Submodule.spanFinrank_span_le_ncard_of_finite (Set.finite_singleton X)).trans
+    (Set.ncard_singleton X).le
 
 public instance MvPowerSeries.isRegularLocalRing_of_isRegularLocalRing [IsRegularLocalRing R]
     {ι : Type*} [Finite ι] : IsRegularLocalRing (MvPowerSeries ι R) := by
