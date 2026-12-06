@@ -764,23 +764,15 @@ namespace PartialOrder.DiscreteOrder
 variable {α : Type*} [PartialOrder α] [IsDiscreteOrder α]
 
 @[to_dual]
-theorem Ici_eq_singleton (a : α) : Set.Ici a = {a} := by
-  ext x
-  rw [Set.mem_Ici, Set.mem_singleton_iff]
-  rw [le_iff_eq]
-  exact eq_comm
+theorem Ici_eq_singleton (a : α) : Set.Ici a = {a} := by ext; simp [ge_iff_eq]
 
 @[to_dual]
 instance IsDiscreteOrder.toClosedIciTopology [TopologicalSpace α] [T1Space α] :
     ClosedIciTopology α where
-  isClosed_Ici a := by
-    rw [Ici_eq_singleton a]
-    exact isClosed_singleton
+  isClosed_Ici a := by rw [Ici_eq_singleton]; exact isClosed_singleton
 
 instance IsDiscreteOrder.toOrderClosedTopology [TopologicalSpace α] [T2Space α] :
     OrderClosedTopology α where
-  isClosed_le' := by
-    simp_rw [le_iff_eq]
-    exact t2_iff_isClosed_diagonal.mp ‹T2Space α›
+  isClosed_le' := by simp_rw [le_iff_eq]; exact t2_iff_isClosed_diagonal.mp ‹T2Space α›
 
 end PartialOrder.DiscreteOrder
