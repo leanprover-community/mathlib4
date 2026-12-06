@@ -5,8 +5,8 @@ Authors: Riccardo Brasca
 -/
 module
 
-public import Mathlib.CategoryTheory.Abelian.Pseudoelements
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.CategoryTheory.Abelian.Pseudoelements
 
 /-!
 # Pseudoelements and pullbacks
@@ -34,7 +34,7 @@ given by `t ↦ (t, 2 * t)` and `y : ℚ ⟶ ℚ ⊞ ℚ` given by `t ↦ (t, t)
 * [F. Borceux, *Handbook of Categorical Algebra 2*][borceux-vol2]
 -/
 
-@[expose] public noncomputable section
+noncomputable section
 
 open CategoryTheory.Abelian CategoryTheory CategoryTheory.Limits ModuleCat LinearMap
 
@@ -43,32 +43,33 @@ namespace Counterexample
 open CategoryTheory.Abelian.Pseudoelement
 
 /-- `x` is given by `t ↦ (t, 2 * t)`. -/
+@[implicit_reducible]
 def x : Over (of ℤ ℚ ⊞ of ℤ ℚ) :=
   Over.mk (biprod.lift (𝟙 _) (2 • 𝟙 _))
 
 /-- `y` is given by `t ↦ (t, t)`. -/
+@[implicit_reducible]
 def y : Over (of ℤ ℚ ⊞ of ℤ ℚ) :=
   Over.mk (biprod.lift (𝟙 _) (𝟙 _))
 
-set_option backward.isDefEq.respectTransparency false in
 /-- `biprod.fst ≫ x` is pseudoequal to `biprod.fst y`. -/
 theorem fst_x_pseudo_eq_fst_y : PseudoEqual _ (app biprod.fst x) (app biprod.fst y) := by
-  refine ⟨of ℤ ℚ, 𝟙 _, 𝟙 _, inferInstance, ?_, ?_⟩
-  · exact (ModuleCat.epi_iff_surjective _).2 fun a => ⟨(a : ℚ), rfl⟩
+  refine ⟨of ℤ ℚ, 𝟙 _, 𝟙 _, ?_, ?_, ?_⟩
+  on_goal 1 2 => exact (ModuleCat.epi_iff_surjective _).2 fun a ↦ ⟨(a : ℚ), rfl⟩
   · dsimp [x, y]
-    simp
+    simp; rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- `biprod.snd ≫ x` is pseudoequal to `biprod.snd y`. -/
 theorem snd_x_pseudo_eq_snd_y : PseudoEqual _ (app biprod.snd x) (app biprod.snd y) := by
-  refine ⟨of ℤ ℚ, 𝟙 _, 2 • 𝟙 _, inferInstance, ?_, ?_⟩
-  · refine (ModuleCat.epi_iff_surjective _).2 fun a => ⟨(show ℚ from a) / 2, ?_⟩
-    simpa only [two_smul] using! add_halves (show ℚ from a)
+  refine ⟨of ℤ ℚ, 𝟙 _, 2 • 𝟙 _, ?_, ?_, ?_⟩
+  · exact (ModuleCat.epi_iff_surjective _).2 fun a ↦ ⟨(a : ℚ), rfl⟩
+  · refine (ModuleCat.epi_iff_surjective _).2 fun a ↦ ⟨(show ℚ from a) / 2, ?_⟩
+    let h := add_halves (show ℚ from a)
+    rwa [← two_smul ℚ] at h
   · dsimp [x, y]
-    refine ConcreteCategory.hom_ext _ _ fun a => ?_
+    refine ConcreteCategory.hom_ext _ _ fun a ↦ ?_
     simp_rw [biprod.lift_snd]; rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- `x` is not pseudoequal to `y`. -/
 theorem x_not_pseudo_eq : ¬PseudoEqual _ x y := by
   intro h
@@ -95,31 +96,19 @@ attribute [local instance] Pseudoelement.setoid
 
 open scoped Pseudoelement
 
-/-- `biprod.fst ⟦x⟧ = biprod.fst ⟦y⟧`. -/
-theorem fst_mk'_x_eq_fst_mk'_y :
-    pseudoApply biprod.fst ⟦x⟧ = pseudoApply biprod.fst ⟦y⟧ :=
-  Quotient.eq.2 fst_x_pseudo_eq_fst_y
-
-/-- `biprod.snd ⟦x⟧ = biprod.snd ⟦y⟧`. -/
-theorem snd_mk'_x_eq_snd_mk'_y :
-    pseudoApply biprod.snd ⟦x⟧ = pseudoApply biprod.snd ⟦y⟧ :=
-  Quotient.eq.2 snd_x_pseudo_eq_snd_y
-
--- Porting note: needs explicit type ascription `: Quotient <| Pseudoelement.setoid _`
--- for some reason the setoid instance isn't picked up automatically,
--- despite the local instance ~20 lines up
-/-- `⟦x⟧ ≠ ⟦y⟧`. -/
-theorem mk'_x_ne_mk'_y : (⟦x⟧ : Quotient <| Pseudoelement.setoid _) ≠ ⟦y⟧ :=
-  fun h => x_not_pseudo_eq <| Quotient.eq'.1 h
-
 /-- There are two pseudoelements `x y : ℚ ⊞ ℚ` such that `x ≠ y`, `biprod.fst x = biprod.fst y` and
 `biprod.snd x = biprod.snd y`. -/
-theorem exist_ne_and_fst_eq_fst_and_snd_eq_snd :
-    ∃ x y, -- Porting note: removed type ascription `: of ℤ ℚ ⊞ of ℤ ℚ`, it gave an error about
-           -- `Type` not having zero morphisms. jmc: I don't understand where the error came from
+public theorem exist_ne_and_fst_eq_fst_and_snd_eq_snd :
+    ∃ x y : Pseudoelement (of ℤ ℚ ⊞ of ℤ ℚ),
       x ≠ y ∧
-        pseudoApply (biprod.fst : of ℤ ℚ ⊞ of ℤ ℚ ⟶ _) x = pseudoApply biprod.fst y ∧
+        pseudoApply biprod.fst x = pseudoApply biprod.fst y ∧
           pseudoApply biprod.snd x = pseudoApply biprod.snd y :=
-  ⟨⟦x⟧, ⟦y⟧, mk'_x_ne_mk'_y, fst_mk'_x_eq_fst_mk'_y, snd_mk'_x_eq_snd_mk'_y⟩
+  ⟨⟦x⟧, ⟦y⟧,
+    -- `⟦x⟧ ≠ ⟦y⟧`
+    fun h ↦ x_not_pseudo_eq (Quotient.eq'.1 h),
+    -- `biprod.fst ⟦x⟧ = biprod.fst ⟦y⟧`
+    Quotient.eq.2 fst_x_pseudo_eq_fst_y,
+    -- `biprod.snd ⟦x⟧ = biprod.snd ⟦y⟧`
+    Quotient.eq.2 snd_x_pseudo_eq_snd_y⟩
 
 end Counterexample
