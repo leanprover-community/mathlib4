@@ -20,6 +20,7 @@ is a scalar-valued bilinear map. We construct this here and prove that it is a p
  * `exteriorPower.wedgePairing`: the bilinear map `∧^k × ∧^l → R` when `k + l` = top degree
  * `exteriorPower.instIsPerfPairWedgePairing`: the proof that `exteriorPower.wedgePairing` is
    perfect.
+ * `exteriorPower.wedgePairing_comm`: graded commutativity of `wedgePairing`.
 -/
 
 public noncomputable section
@@ -50,6 +51,42 @@ private lemma apply_eqRec {N : Type*} [AddCommGroup N] [Module R N]
     (h ▸ f) x = f y := by
   subst h
   exact congrArg f (Subtype.ext hxy)
+
+private lemma apply_eqRec_equiv {N : Type*} [AddCommGroup N] [Module R N] {a b n : ℕ}
+    (ha : a = n) (hb : b = n) (f : ⋀[R]^n M →ₗ[R] N)
+    {x : ⋀[R]^a M} {y : ⋀[R]^b M} (hxy : (x : ExteriorAlgebra R M) = y) :
+    (ha ▸ f) x = (hb ▸ f) y := by
+  subst ha hb
+  exact congrArg f (Subtype.ext hxy)
+
+/-- Graded commutativity of the wedge pairing in complementary degrees. -/
+lemma wedgePairing_comm (hlk : l + k = finrank R M) (x : ⋀[R]^k M) (y : ⋀[R]^l M) :
+    wedgePairing vol hlk y x = (-1 : R) ^ (k * l) * wedgePairing vol hkl x y := by
+  have hmul : (y : ExteriorAlgebra R M) * x =
+      ((-1 : ℤˣ) ^ (k * l)) • ((x : ExteriorAlgebra R M) * y) := by
+    have hx : x.val ∈ ⋀[R]^k M := x.property
+    have hy : y.val ∈ ⋀[R]^l M := y.property
+    rw [← (Submodule.ext_iff.mp (ExteriorAlgebra.ιMulti_span_fixedDegree R _))] at hx hy
+    refine Submodule.span_induction₂ (p := fun a b _ _ ↦
+      b * a = ((-1 : ℤˣ) ^ (k * l)) • (a * b)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ hx hy
+    · rintro _ _ ⟨u, rfl⟩ ⟨v, rfl⟩
+      exact ExteriorAlgebra.ιMulti_mul_ιMulti_anticomm R v u
+    · simp
+    · simp
+    · intro x₁ x₂ y _ _ _ h₁ h₂
+      rw [mul_add, add_mul, h₁, h₂, smul_add]
+    · intro x y₁ y₂ _ _ _ h₁ h₂
+      rw [add_mul, mul_add, h₁, h₂, smul_add]
+    · intro r x y _ _ h
+      rw [mul_smul_comm, smul_mul_assoc, h, smul_comm]
+    · intro r x y _ _ h
+      rw [smul_mul_assoc, mul_smul_comm, h, smul_comm]
+  have hcoe : (wedge R M l k y x : ExteriorAlgebra R M) =
+      ((((-1 : ℤˣ) ^ (k * l)) • wedge R M k l x y : ⋀[R]^(k + l) M) : ExteriorAlgebra R M) := by
+    simp [DirectSum.gMulLHom_apply_apply, SetLike.coe_gMul, hmul]
+  simp only [wedgePairing, LinearMap.compr₂_apply]
+  rw [apply_eqRec_equiv hlk hkl (vol : ⋀[R]^(finrank R M) M →ₗ[R] R) hcoe, map_zsmul_unit]
+  simp [Units.smul_def, zsmul_eq_mul]
 
 section Basis
 
