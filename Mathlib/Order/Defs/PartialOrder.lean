@@ -247,7 +247,7 @@ attribute [to_dual existing _root_.eq_of_ge] eq_of_le
 @[to_dual ge_iff_eq]
 theorem le_iff_eq {α : Type*} [PartialOrder α] [IsDiscreteOrder α]
     {a b : α} : a ≤ b ↔ a = b :=
-  ⟨ (by intro hle; exact eq_of_le hle) , le_of_eq ⟩
+  ⟨ eq_of_le (a := a) (b := b) , le_of_eq ⟩
 
 end IsDiscreteOrder
 
