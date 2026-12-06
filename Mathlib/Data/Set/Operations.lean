@@ -328,6 +328,11 @@ abbrev RightInvOn (g : β → α) (f : α → β) (t : Set β) : Prop := LeftInv
 def InvOn (g : β → α) (f : α → β) (s : Set α) (t : Set β) : Prop :=
   LeftInvOn g f s ∧ RightInvOn g f t
 
+theorem injOn_of_injective {f : α → β} (h : f.Injective) {s : Set α} : InjOn f s :=
+  fun _ _ _ _ hxy => h hxy
+
+alias _root_.Function.Injective.injOn := injOn_of_injective
+
 section image2
 
 /-- The image of a binary function `f : α → β → γ` as a function `Set α → Set β → Set γ`.
