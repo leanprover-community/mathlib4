@@ -53,12 +53,14 @@ open scoped ComplexConjugate
 /-- The unit circle in `ℂ`. -/
 @[wikidata Q203425]
 def Circle : Type := Submonoid.unitSphere ℂ
-deriving TopologicalSpace
 
 namespace Circle
 variable {x y : Circle}
 
 instance instCoeOut : CoeOut Circle ℂ := subtypeCoe
+
+instance instTopologicalSpace : TopologicalSpace Circle :=
+  inferInstanceAs <| TopologicalSpace (sphere _ _)
 
 instance instCommGroup : CommGroup Circle := inferInstanceAs <| CommGroup (sphere _ _)
 instance : HasDistribNeg Circle := inferInstanceAs <| HasDistribNeg (sphere _ _)
