@@ -435,7 +435,7 @@ instance Subalgebra.toNormedAlgebra {𝕜 A : Type*} [SeminormedRing A] [NormedF
 section SubalgebraClass
 
 variable {S 𝕜 E : Type*} [NormedField 𝕜] [SeminormedRing E] [NormedAlgebra 𝕜 E]
-variable [SetLike S E] [SubringClass S E] [SMulMemClass S 𝕜 E] (s : S)
+variable [SetLike S E] [SubringClass S] [SMulMemClass S 𝕜 E] (s : S)
 
 instance (priority := 75) SubalgebraClass.toNormedAlgebra : NormedAlgebra 𝕜 s where
   norm_smul_le c x := norm_smul_le c (x : E)

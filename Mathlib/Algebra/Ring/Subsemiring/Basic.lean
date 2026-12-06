@@ -27,7 +27,7 @@ variable {R : Type u} {S : Type v} {T : Type w} [NonAssocSemiring R] (M : Submon
 
 section SubsemiringClass
 
-variable [SetLike S R] [hSR : SubsemiringClass S R] (s : S)
+variable [SetLike S R] [hSR : SubsemiringClass S] (s : S)
 
 namespace SubsemiringClass
 
@@ -740,7 +740,7 @@ namespace RingHom
 
 variable {s : Subsemiring R}
 variable {σR σS : Type*}
-variable [SetLike σR R] [SetLike σS S] [SubsemiringClass σR R] [SubsemiringClass σS S]
+variable [SetLike σR R] [SetLike σS S] [SubsemiringClass σR] [SubsemiringClass σS]
 
 open Subsemiring
 
@@ -979,7 +979,7 @@ instance (priority := low) {M' α : Type*} [SMul M' α] {S' : Type*}
 instance faithfulSMul [SMul R' α] [FaithfulSMul R' α] (S : Subsemiring R') : FaithfulSMul S α :=
   inferInstance
 
-instance (priority := low) {S' : Type*} [SetLike S' R'] [SubsemiringClass S' R'] (s : S')
+instance (priority := low) {S' : Type*} [SetLike S' R'] [SubsemiringClass S'] (s : S')
     [Zero α] [SMulWithZero R' α] : SMulWithZero s α where
   smul_zero r := smul_zero (r : R')
   zero_smul := zero_smul R'
@@ -1006,7 +1006,7 @@ instance mulDistribMulAction [Monoid α] [MulDistribMulAction R' α] (S : Subsem
     MulDistribMulAction S α :=
   inferInstance
 
-instance (priority := low) {S' : Type*} [SetLike S' R'] [SubsemiringClass S' R'] (s : S')
+instance (priority := low) {S' : Type*} [SetLike S' R'] [SubsemiringClass S'] (s : S')
     [Zero α] [MulActionWithZero R' α] : MulActionWithZero s α where
   smul_zero r := smul_zero (r : R')
   zero_smul := zero_smul R'
@@ -1017,7 +1017,7 @@ instance mulActionWithZero [Zero α] [MulActionWithZero R' α] (S : Subsemiring 
   inferInstance
 
 instance (priority := low) [AddCommMonoid α] [Module R' α] {S' : Type*} [SetLike S' R']
-    [SubsemiringClass S' R'] (s : S') : Module s α where
+    [SubsemiringClass S'] (s : S') : Module s α where
   toDistribMulAction := inferInstance
   add_smul r₁ r₂ := add_smul (r₁ : R') r₂
   zero_smul := zero_smul R'

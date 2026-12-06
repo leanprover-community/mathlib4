@@ -55,7 +55,7 @@ variable [DivisionRing K]
 
 /-- `SubfieldClass S K` states `S` is a type of subsets `s ⊆ K` closed under field operations. -/
 class SubfieldClass (S K : Type*) [DivisionRing K] [SetLike S K] : Prop
-    extends SubringClass S K, InvMemClass S K
+    extends SubringClass S, InvMemClass S K
 
 namespace SubfieldClass
 

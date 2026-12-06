@@ -135,7 +135,7 @@ instance : IsIntegrallyClosedIn (integralClosure R A).toSubring A :=
 
 namespace Subring
 
-variable {C : Type*} [SetLike C A] [SubringClass C A] {S : C}
+variable {C : Type*} [SetLike C A] [SubringClass C] {S : C}
 
 protected theorem isIntegrallyClosedIn_iff :
     IsIntegrallyClosedIn S A ↔ ∀ ⦃x : A⦄, IsIntegral S x → x ∈ S := by
