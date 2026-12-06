@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Control.Monad.Basic
 public import Mathlib.Dynamics.FixedPoints.Defs
+public import Mathlib.Order.ChainCompletePartialOrder.Defs
 public import Mathlib.Order.Iterate
 public import Mathlib.Order.Part
 public import Mathlib.Order.Preorder.Chain
@@ -32,8 +33,7 @@ supremum helps define the meaning of recursive procedures.
 ## Instances of `OmegaCompletePartialOrder`
 
 * `Part`
-* every `CompleteLattice` (proved in `BourbakiWitt` as a special case of chain-complete
-  partial orders)
+* every `ChainCompletePartialOrder`
 * pi-types
 * product types
 * `OrderHom`
@@ -180,6 +180,12 @@ class OmegaCompletePartialOrder (α : Type*) extends PartialOrder α where
   le_ωSup : ∀ c : Chain α, ∀ i, c i ≤ ωSup c
   /-- `ωSup` is a lower bound of the set of upper bounds of the increasing sequence -/
   ωSup_le : ∀ (c : Chain α) (x), (∀ i, c i ≤ x) → ωSup c ≤ x
+
+open ChainCompletePartialOrder Set in
+instance [ChainCompletePartialOrder α] : OmegaCompletePartialOrder α where
+  ωSup c := cSup (NonemptyChain.mk (range c) (range_nonempty c) (isChain_range c))
+  le_ωSup _ i := le_cSup _ _ (mem_range_self i)
+  ωSup_le _ _ hx := cSup_le _ _ (fun _ ⟨i, hi⟩ ↦ hi ▸ hx i)
 
 namespace OmegaCompletePartialOrder
 variable [OmegaCompletePartialOrder α]

@@ -80,6 +80,11 @@ hf.directedOn_range.sSup_le <| Set.forall_mem_range.2 ha
 
 --TODO: We could mimic more `sSup`/`iSup` lemmas
 
+instance : ChainCompletePartialOrder α where
+  cSup c := sSup c
+  le_cSup c _ := c.isChain'.directedOn.le_sSup
+  cSup_le c _ := c.isChain'.directedOn.sSup_le
+
 /-- Scott-continuity takes on a simpler form in complete partial orders. -/
 lemma CompletePartialOrder.upperScottContinuous_iff {f : α → β} :
     UpperScottContinuous f ↔
