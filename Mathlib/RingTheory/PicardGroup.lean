@@ -878,6 +878,9 @@ set_option backward.isDefEq.respectTransparency.types false in
   (mulEquivUnitsSubmoduleQuotRange R).trans <| .trans (Submodule.unitsQuotEquivRelPic R _) <|
     .trans (.subgroupCongr <| relPic_eq_top R _) Subgroup.topEquiv
 
+@[deprecated (since := "2026-12-06")]
+alias ClassGroup.equivPic_symm_apply := ClassGroup.equivPic_symm_apply_toQuotient
+
 /-- The Picard group of a domain with normalizable gcd is trivial.
 This includes unique factorization domains. -/
 @[stacks 0BCH]
