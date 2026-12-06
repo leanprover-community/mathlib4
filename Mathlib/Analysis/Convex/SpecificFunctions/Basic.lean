@@ -121,40 +121,37 @@ theorem one_add_mul_self_lt_rpow_one_add {s : ℝ} (hs : -1 ≤ s) (hs' : s ≠ 
     · gcongr
       exact lt_mul_of_one_lt_left hs' hp
 
-/-- **Bernoulli's inequality** for real exponents, strict version: for `p < 0 ∨ 1 < p` and
-`-1 < s`, with `s ≠ 0`, we have `1 + p * s < (1 + s) ^ p`. -/
-theorem one_add_mul_self_lt_rpow_one_add_of_neg_or_one_lt {s : ℝ} (hs : -1 < s) (hs' : s ≠ 0)
-    {p : ℝ} (hp : p < 0 ∨ 1 < p) : 1 + p * s < (1 + s) ^ p := by
-  rcases hp with hp | hp
-  · have hs1 : 0 < 1 + s := by linarith
-    rw [← add_sub_cancel 1 p, rpow_add hs1, rpow_one]
-    have := one_add_mul_self_lt_rpow_one_add (s := 1 / (1 + s) - 1)
-      (by field_simp; grind) (by grind) (by rwa [lt_sub_comm, sub_self])
-    rw [add_sub_cancel, one_div, ← rpow_neg_eq_inv_rpow] at this
-    field_simp at this
-    grind
-  · apply one_add_mul_self_lt_rpow_one_add hs.le hs' hp
-
-/-- **Bernoulli's inequality** for real exponents, non-strict version: for `p < 0 ∧ 1 ≤ p` and
-`-1 < s` we have `1 + p * s ≤ (1 + s) ^ p`. -/
-theorem one_add_mul_self_le_rpow_one_add_of_neg_or_one_lt {s : ℝ} (hs : -1 < s)
-    {p : ℝ} (hp : p ≤ 0 ∨ 1 ≤ p) : 1 + p * s ≤ (1 + s) ^ p := by
-  rcases hp with hp | hp
-  all_goals
-  · rcases hp.eq_or_lt with rfl | hp
-    · simp
-    by_cases hs' : s = 0
-    · simp [hs']
-    exact (one_add_mul_self_lt_rpow_one_add_of_neg_or_one_lt hs hs' (by tauto)).le
+/-- **Bernoulli's inequality** for real exponents, strict version: for `p < 0` and `-1 < s`,
+with `s ≠ 0`, we have `1 + p * s < (1 + s) ^ p`. -/
+theorem one_add_mul_self_lt_rpow_one_add_of_neg {s : ℝ} (hs : -1 < s) (hs' : s ≠ 0) {p : ℝ}
+    (hp : p < 0) : 1 + p * s < (1 + s) ^ p := by
+  have hs1 : 0 < 1 + s := by linarith
+  rw [← add_sub_cancel 1 p, rpow_add hs1, rpow_one]
+  have := one_add_mul_self_lt_rpow_one_add (s := 1 / (1 + s) - 1)
+    (by field_simp; grind) (by grind) (by rwa [lt_sub_comm, sub_self])
+  rw [add_sub_cancel, one_div, ← rpow_neg_eq_inv_rpow] at this
+  field_simp at this
+  grind
 
 /-- **Bernoulli's inequality** for real exponents, non-strict version: for `1 ≤ p` and `-1 ≤ s`
 we have `1 + p * s ≤ (1 + s) ^ p`. -/
 theorem one_add_mul_self_le_rpow_one_add {s : ℝ} (hs : -1 ≤ s) {p : ℝ} (hp : 1 ≤ p) :
     1 + p * s ≤ (1 + s) ^ p := by
-  rcases hs.eq_or_lt with rfl | hs
-  · have hp0 : p ≠ 0 := by positivity
-    simpa [zero_rpow hp0]
-  · exact one_add_mul_self_le_rpow_one_add_of_neg_or_one_lt hs (.inr hp)
+  rcases eq_or_lt_of_le hp with (rfl | hp)
+  · simp
+  by_cases hs' : s = 0
+  · simp [hs']
+  exact (one_add_mul_self_lt_rpow_one_add hs hs' hp).le
+
+/-- **Bernoulli's inequality** for real exponents, non-strict version: for `p ≤ 0` and `-1 < s`
+we have `1 + p * s ≤ (1 + s) ^ p`. -/
+theorem one_add_mul_self_le_rpow_one_add_of_neg {s : ℝ} (hs : -1 < s) {p : ℝ} (hp : p ≤ 0) :
+    1 + p * s ≤ (1 + s) ^ p := by
+  rcases hp.eq_or_lt with rfl | hp
+  · simp
+  by_cases hs' : s = 0
+  · simp [hs']
+  exact (one_add_mul_self_lt_rpow_one_add_of_neg hs hs' (by tauto)).le
 
 /-- **Bernoulli's inequality** for real exponents, strict version: for `0 < p < 1` and `-1 ≤ s`,
 with `s ≠ 0`, we have `(1 + s) ^ p < 1 + p * s`. -/
@@ -199,6 +196,11 @@ theorem rpow_one_add_le_one_add_mul_self {s : ℝ} (hs : -1 ≤ s) {p : ℝ} (hp
   · simp [hs']
   exact (rpow_one_add_lt_one_add_mul_self hs hs' hp1 hp2).le
 
+private theorem one_add_mul_self_lt_rpow_one_add_of_neg_or_one_lt {s : ℝ} (hs : -1 < s)
+    (hs' : s ≠ 0) {p : ℝ} (hp : p < 0 ∨ 1 < p) : 1 + p * s < (1 + s) ^ p :=
+  hp.by_cases (one_add_mul_self_lt_rpow_one_add_of_neg hs hs')
+    (one_add_mul_self_lt_rpow_one_add hs.le hs')
+
 private theorem strictConvexOn_rpow_Ioi {p : ℝ} (hp : p < 0 ∨ 1 < p) :
     StrictConvexOn ℝ (Ioi 0) fun x : ℝ ↦ x ^ p := by
   apply strictConvexOn_of_slope_strict_mono_adjacent (convex_Ioi 0)
@@ -237,13 +239,13 @@ theorem convexOn_rpow {p : ℝ} (hp : 1 ≤ p) : ConvexOn ℝ (Ici 0) fun x : �
   exact (strictConvexOn_rpow hp).convexOn
 
 /-- For `p : ℝ` with `p < 0`, `fun x ↦ x ^ p` is strictly convex on $(0, +∞)$. -/
-theorem strictConvexOn_rpow_of_neg {p : ℝ} (hp : p < 0) :
+theorem StrictConvexOn.rpow_of_neg {p : ℝ} (hp : p < 0) :
     StrictConvexOn ℝ (Ioi 0) fun x : ℝ ↦ x ^ p := strictConvexOn_rpow_Ioi (.inl hp)
 
-theorem convexOn_rpow_of_neg {p : ℝ} (hp : p ≤ 0) : ConvexOn ℝ (Ioi 0) fun x : ℝ ↦ x ^ p := by
+theorem ConvexOn.rpow_of_neg {p : ℝ} (hp : p ≤ 0) : ConvexOn ℝ (Ioi 0) fun x : ℝ ↦ x ^ p := by
   rcases hp.eq_or_lt with rfl | hp
   · simpa using convexOn_const 1 (convex_Ioi 0)
-  · exact (strictConvexOn_rpow_of_neg hp).convexOn
+  · exact (StrictConvexOn.rpow_of_neg hp).convexOn
 
 theorem convexOn_rpow_left {b : ℝ} (hb : 0 < b) : ConvexOn ℝ Set.univ (fun (x : ℝ) => b ^ x) := by
   convert! convexOn_exp.comp_linearMap (LinearMap.mul ℝ ℝ (Real.log b)) using 1
