@@ -7,6 +7,7 @@ module
 
 public import Cache.Cli
 public import Cache.Hashing
+public import Cache.Lake
 public import Cache.Lean
 public import Cache.Location
 public import Cache.Marker
@@ -1022,6 +1023,49 @@ section CliOptions
 
 open Cache.Cli
 
+/-- `resolveCommit` turns a ref of a real checkout into a full commit SHA, and rejects a ref that
+names no commit, such as an option of `git rev-parse` or an empty ref. -/
+def test_resolveCommit : IO Unit := do
+  IO.println "resolveCommit (local git run):"
+  if (← getEnvNonEmpty "GIT_DIR").isSome || (← getEnvNonEmpty "GIT_WORK_TREE").isSome then
+    IO.println "  skipped: Git directory overrides are set"
+    return
+  let dir ← IO.FS.createTempDir
+  try
+    discard <| IO.runCmd "git" #["init", "--quiet", "--template=", dir.toString]
+    let git (args : Array String) : IO String := do
+      let out ← IO.Process.output { cmd := "git", args, cwd := dir }
+      return out.stdout.trimAscii.copy
+    discard <| git #["-c", "user.name=cache-test", "-c", "user.email=cache-test@example.invalid",
+      "-c", "commit.gpgsign=false", "commit", "--quiet", "--allow-empty", "--no-verify", "-m", "t"]
+    let head ← git #["rev-parse", "HEAD"]
+    let ctx : Cache.IO.CacheM.Context := { mathlibDepPath := dir, srcSearchPath := [] }
+    let resolve (ref : String) : IO (Option String) := do
+      try return some (← ReaderT.run (Cache.LakeCache.resolveCommit ref) ctx)
+      catch _ => return none
+    assertTrue "HEAD resolves to the commit" ((← resolve "HEAD") == some head)
+    assertTrue "a short SHA resolves to the full SHA"
+      ((← resolve (head.take 10).copy) == some head)
+    for bad in ["--show-toplevel", "", "no-such-branch"] do
+      assertTrue s!"'{bad}' fails" ((← resolve bad) == none)
+  finally
+    IO.FS.removeDirAll dir
+
+/-- `mathlibEntry?` finds mathlib under the name that the workspace gives it, from the `HEAD` commit
+of the mathlib checkout, and falls back to the entry named `mathlib` without that commit. -/
+def test_mathlibEntry : IO Unit := do
+  IO.println "mathlibEntry?:"
+  let head := String.ofList (List.replicate 40 'a')
+  let other := String.ofList (List.replicate 40 'b')
+  let entry (name rev : String) : Lake.PackageEntry :=
+    { name := .mkSimple name, inherited := false
+      src := .git "https://example.invalid" rev none none }
+  let entries := #[entry "mathlib" other, entry "mathlib4" head]
+  let find := Cache.LakeCache.mathlibEntry?
+  assertTrue "the entry that pins HEAD" (find entries (some head) == some ("mathlib4", head))
+  assertTrue "without HEAD, the entry named mathlib" (find entries none == some ("mathlib", other))
+  assertTrue "no entry" (find #[entry "batteries" other] (some head) == none)
+
 /-- `isKnownOpt` is the gatekeeper that decides whether a `--`-prefixed token
 in the command line is a recognized option or a typo. Unknown options error
 out with a help message rather than being silently ignored — important so a
@@ -1295,21 +1339,28 @@ def test_classifyDownload : IO Unit := do
   assertTrue "no status fails"
     (classifyDownload none 0 matches .failed)
 
-/-- The put config discards every response body: stdout must carry only the
-per-transfer JSON reports (`--write-out '%{json}'`) that `monitorCurl`
-parses. -/
+/-- curl runs the put config: it uploads the file to the URL that the config names, and prints
+nothing but its own report. -/
 def test_mkPutConfigContent : IO Unit := do
-  IO.println "mkPutConfigContent:"
-  let dest : Location :=
-    { root := "https://example.invalid/mathlib4-master"
-      label := "master"
-      scope? := none }
-  let cfg := mkPutConfigContent dest #["/tmp/00000000deadbeef.ltar"]
-  assertTrue "uploads the file" ((cfg.splitOn "-T /tmp/00000000deadbeef.ltar").length == 2)
-  assertTrue "addresses {root}/{filesDir}/{name}"
-    ((cfg.splitOn
-      "url = https://example.invalid/mathlib4-master/f/00000000deadbeef.ltar").length == 2)
-  assertTrue "discards the response body" ((cfg.splitOn s!"-o {IO.nullDevice}").length == 2)
+  IO.println "mkPutConfigContent (local curl run):"
+  let curl ← Cache.IO.getCurl
+  let dir ← IO.FS.createTempDir
+  try
+    let src := dir / "00000000deadbeef.ltar"
+    IO.FS.writeFile src "artifact"
+    let dest := dir / "dest.art"
+    let destSlashed := dest.toString.replace "\\" "/"
+    let url := if System.Platform.isWindows then s!"file:///{destSlashed}" else s!"file://{dest}"
+    let config := dir / "put.cfg"
+    IO.FS.writeFile config (mkPutConfigContent #[(src, url)])
+    let res ← IO.Process.output
+      { cmd := curl, args := #["--silent", "--config", config.toString] }
+    assertTrue s!"curl succeeds (exit {res.exitCode}: {res.stderr.trimAscii})" (res.exitCode == 0)
+    assertTrue "the file arrives at the URL"
+      ((← dest.pathExists) && (← IO.FS.readFile dest) == "artifact")
+    assertTrue "stdout carries no response body" res.stdout.isEmpty
+  finally
+    IO.FS.removeDirAll dir
 
 /-- `classifyUpload`: a clean 200/201 delivers, a 409/412 skips for a
 non-overwrite put, and every other answer — a 404 included — is a failure. -/
@@ -2003,6 +2054,8 @@ def runAll : IO Unit := do
   test_headIsAncestorOfMaster_gitFallback
   test_parseEnvFlag
   test_isKnownOpt
+  test_resolveCommit
+  test_mathlibEntry
   test_parseNamedOpt
   test_parseFlagOpt
   test_curlFollowRedirectArgs
