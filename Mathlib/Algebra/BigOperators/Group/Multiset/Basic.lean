@@ -85,10 +85,6 @@ theorem ne_zero_of_prod_ne_one (h : s.prod ≠ 1) : s ≠ 0 :=
   fun h' ↦ h (h' ▸ prod_zero)
 
 @[to_additive]
-theorem card_pos_of_prod_ne_one (h : s.prod ≠ 1) : 0 < s.card :=
-  card_pos.mpr <| ne_zero_of_prod_ne_one h
-
-@[to_additive]
 theorem exists_ne_one_of_prod_ne_one (h : s.prod ≠ 1) : ∃ a ∈ s, a ≠ 1 := by
   contrapose! h
   exact prod_eq_one h
