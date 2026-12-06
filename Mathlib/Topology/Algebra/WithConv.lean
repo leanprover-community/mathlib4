@@ -43,8 +43,6 @@ variable (A) in
 @[simps! apply symm_apply]
 protected def homeomorph : WithConv A ≃ₜ A where
   __ := WithConv.equiv A
-  continuous_toFun := continuous_ofConv
-  continuous_invFun := continuous_toConv
 
 variable (R A) in
 /-- `WithConv.ofConv` and `WithConv.toConv` as a continuous linear equivalence. -/
@@ -52,8 +50,16 @@ variable (R A) in
 protected def continuousLinearEquiv [Semiring R] [AddCommMonoid A] [Module R A] :
     WithConv A ≃L[R] A where
   __ := WithConv.linearEquiv R A
-  continuous_toFun := continuous_ofConv
-  continuous_invFun := continuous_toConv
+
+@[simp]
+theorem toLinearEquiv_continuousLinearEquiv [Semiring R] [AddCommMonoid A] [Module R A] :
+    (WithConv.continuousLinearEquiv R A).toLinearEquiv = WithConv.linearEquiv R A :=
+  rfl
+
+@[simp]
+theorem toHomeomorph_continuousLinearEquiv [Semiring R] [AddCommMonoid A] [Module R A] :
+    (WithConv.continuousLinearEquiv R A).toHomeomorph = WithConv.homeomorph A :=
+  rfl
 
 end Topology
 
