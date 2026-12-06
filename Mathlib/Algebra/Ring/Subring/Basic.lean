@@ -1075,6 +1075,11 @@ example [SMul α β] [SMul R β] [SMulCommClass α R β] (S : Subring R) :
 example [SMul α β] [SMul R α] [SMul R β] [IsScalarTower R α β] (S : Subring R) :
     IsScalarTower S α β := by infer_instance
 
+-- This shortcut instance provides a speedup. It is stated for `R` only: for another target `α`,
+-- it would first search for `SMul R α`, which is slow when there is no such action.
+instance (S : Subring R) : FaithfulSMul S R :=
+  inferInstanceAs <| FaithfulSMul S.toSubsemiring R
+
 example [SMul R α] [FaithfulSMul R α] (S : Subring R) : FaithfulSMul S α := by infer_instance
 
 /-- The action by a subring is the action by the underlying ring. -/
