@@ -122,12 +122,14 @@ abbrev mk (H K : Subgroup G) (a : G) : Quotient (H : Set G) K :=
 instance (H K : Subgroup G) : Inhabited (Quotient (H : Set G) K) :=
   ⟨mk H K (1 : G)⟩
 
-lemma eq'' {a b : G} {H K : Subgroup G} : mk H K a = mk H K b ↔ setoid H K a b :=
+lemma eq' {a b : G} {H K : Subgroup G} : mk H K a = mk H K b ↔ setoid H K a b :=
   Quotient.eq
+
+@[deprecated (since := "2026-11-23")] alias eq'' := DoubleCoset.eq'
 
 lemma eq {H K : Subgroup G} {a b : G} :
     mk H K a = mk H K b ↔ ∃ h ∈ H, ∃ k ∈ K, b = h * a * k := by
-  rw [eq'']
+  rw [eq']
   exact rel_iff
 
 lemma out_eq' {H K : Subgroup G} (q : Quotient ↑H ↑K) : mk H K q.out = q :=
@@ -305,8 +307,8 @@ lemma relPosition_mk_mk (g g' : G) :
 @[simp]
 lemma relPosition_smul (g : G) (c : G ⧸ H₁) (d : G ⧸ H₂) :
     relPosition (g • c) d = relPosition c (g⁻¹ • d) := by
-  rw [← QuotientGroup.out_eq' c, ← QuotientGroup.out_eq' d, MulAction.Quotient.smul_mk,
-    MulAction.Quotient.smul_mk, relPosition_mk_mk, relPosition_mk_mk]
+  rw [← c.out_eq, ← d.out_eq, MulAction.Quotient.smul_mk, MulAction.Quotient.smul_mk,
+    relPosition_mk_mk, relPosition_mk_mk]
   simp [mul_assoc]
 
 end relPosition
