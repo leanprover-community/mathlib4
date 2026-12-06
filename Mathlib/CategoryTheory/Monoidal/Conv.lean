@@ -39,13 +39,13 @@ instance : One (Conv M N) where
   one := ⟨ε[M] ≫ η[N]⟩
 
 @[simp]
-theorem hom_one : (1 : Conv M N).hom = ε[M] ≫ η[N] := rfl
+theorem one_eq : (1 : Conv M N).hom = ε[M] ≫ η[N] := rfl
 
 instance : Mul (Conv M N) where
   mul f g := ⟨Δ[M] ≫ f.hom ▷ M ≫ N ◁ g.hom ≫ μ[N]⟩
 
 @[simp]
-theorem hom_mul (f g : Conv M N) :
+theorem mul_eq (f g : Conv M N) :
     (f * g).hom = Δ[M] ≫ f.hom ▷ M ≫ N ◁ g.hom ≫ μ[N] := rfl
 
 instance : Monoid (Conv M N) where
@@ -57,7 +57,7 @@ instance : Monoid (Conv M N) where
     simp [← whisker_exchange_assoc]
   mul_assoc f g h := by
     ext
-    simp only [hom_mul]
+    simp only [mul_eq]
     simp only [comp_whiskerRight, whisker_assoc, Category.assoc,
       MonoidalCategory.whiskerLeft_comp]
     slice_lhs 7 8 =>
