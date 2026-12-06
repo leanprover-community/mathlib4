@@ -5,11 +5,13 @@ Authors: Sébastien Gouëzel, Justin Palumbo
 -/
 module
 
+public import Mathlib.Topology.GDelta.CompletelyMetrizable
 public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.Metrizable.CompletelyMetrizable
 public import Mathlib.Topology.Sets.Opens
 
 import Mathlib.Topology.GDelta.Basic
+import Mathlib.Topology.GDelta.MetrizableSpace
 
 /-!
 # Polish spaces
@@ -26,6 +28,11 @@ In this file, we establish the basic properties of Polish spaces.
 * `IsClosed.polishSpace`: a closed subset of a Polish space is Polish.
 * `IsGδ.polishSpace`: a countable intersection of open subsets of a Polish space is Polish.
 * `IsOpen.polishSpace`: an open subset of a Polish space is Polish.
+* `isGδ_iff_isCompletelyMetrizableSpace`: **Alexandrov's theorem**, a subset of a completely
+  metrizable space is completely metrizable iff it is Gδ. In particular, a subset of a Polish space
+  is Polish iff it is Gδ (`isGδ_iff_polishSpace`).
+* `polishSpace_iff_exists_isEmbedding_hilbertCube_isGδ`: a space is Polish iff it is homeomorphic
+  to a Gδ subset of the Hilbert cube `ℕ → [0, 1]`.
 * `exists_nat_nat_continuous_surjective`: any nonempty Polish space is the continuous image
   of the fundamental Polish space `ℕ → ℕ`.
 
@@ -322,6 +329,40 @@ theorem _root_.IsOpen.polishSpace {α : Type*} [TopologicalSpace α] [PolishSpac
   hs.isGδ.polishSpace
 
 end GδEmbedding
+
+/-! ### Alexandrov's theorem -/
+
+/-- **Alexandrov's theorem**: a subset of a completely metrizable space is completely metrizable
+for the subspace topology iff it is Gδ. The two directions are `IsGδ.isCompletelyMetrizableSpace`
+and `IsCompletelyMetrizableSpace.isGδ`. -/
+theorem isGδ_iff_isCompletelyMetrizableSpace [TopologicalSpace α] [IsCompletelyMetrizableSpace α]
+    {s : Set α} : IsGδ s ↔ IsCompletelyMetrizableSpace s :=
+  ⟨IsGδ.isCompletelyMetrizableSpace, IsCompletelyMetrizableSpace.isGδ⟩
+
+/-- A subset of a Polish space is Polish iff it is Gδ. This is the Polish-space version of
+Alexandrov's theorem, `isGδ_iff_isCompletelyMetrizableSpace`. -/
+theorem isGδ_iff_polishSpace [TopologicalSpace α] [PolishSpace α] {s : Set α} :
+    IsGδ s ↔ PolishSpace s :=
+  ⟨IsGδ.polishSpace, fun _ ↦ IsCompletelyMetrizableSpace.isGδ inferInstance⟩
+
+open scoped unitInterval in
+/-- Every Polish space is homeomorphic to a Gδ subset of the Hilbert cube `ℕ → [0, 1]`. -/
+theorem PolishSpace.exists_isEmbedding_hilbertCube_isGδ (α : Type*) [TopologicalSpace α]
+    [PolishSpace α] : ∃ F : α → ℕ → I, IsEmbedding F ∧ IsGδ (range F) := by
+  let := upgradeIsCompletelyMetrizable α
+  obtain ⟨F, hF⟩ := Metric.PiNatEmbed.exists_embedding_to_hilbert_cube (X := α)
+  exact ⟨F, hF, IsCompletelyMetrizableSpace.isGδ
+    hF.toHomeomorph.symm.isClosedEmbedding.IsCompletelyMetrizableSpace⟩
+
+open scoped unitInterval in
+/-- A topological space is Polish iff it is homeomorphic to a Gδ subset of the Hilbert cube
+`ℕ → [0, 1]`. -/
+theorem polishSpace_iff_exists_isEmbedding_hilbertCube_isGδ [TopologicalSpace α] :
+    PolishSpace α ↔ ∃ F : α → ℕ → I, IsEmbedding F ∧ IsGδ (range F) := by
+  refine ⟨fun _ ↦ PolishSpace.exists_isEmbedding_hilbertCube_isGδ α, ?_⟩
+  rintro ⟨F, hF, hG⟩
+  have := hG.polishSpace
+  exact hF.toHomeomorph.isClosedEmbedding.polishSpace
 
 namespace PolishSpace
 
