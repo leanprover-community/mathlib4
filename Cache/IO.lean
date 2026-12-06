@@ -36,6 +36,8 @@ def isInLeanCore (mod : Name) : Bool :=
 TODO: write a better predicate. -/
 def isPartOfMathlibCache (mod : Name) : Bool := #[
   `Mathlib,
+  `HexBasic,
+  `HexPermGroup,
   `Batteries,
   `BatteriesRecycling,
   `Aesop,
