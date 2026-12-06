@@ -86,11 +86,11 @@ lemma StrictConvexSpace.sphere_subset_extremePoints_closedBall [StrictConvexSpac
   · simp
   intro _ hx
   rw [← frontier_closedBall _ hr, frontier, closure_closedBall] at hx
-  exact (_root_.strictConvex_closedBall ℝ _ _).sdiff_interior_subset_extremePoints hx
+  exact (strictConvex_closedBall ℝ _ _).sdiff_interior_subset_extremePoints hx
 
 theorem StrictConvexSpace.extremePoints_closedBall_eq_sphere [Nontrivial A] {x : A} {r : ℝ}
     [StrictConvexSpace ℝ A] : extremePoints ℝ (closedBall x r) = sphere x r := by
-  rw [(_root_.strictConvex_closedBall ℝ x r).extremePoints_eq_sdiff_interior, interior_closedBall',
+  rw [(strictConvex_closedBall ℝ x r).extremePoints_eq_sdiff_interior, interior_closedBall',
     closedBall_sdiff_ball]
 
 end Normed
