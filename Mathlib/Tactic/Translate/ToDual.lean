@@ -213,6 +213,8 @@ def nameDict : Std.HashMap String (List String) := .ofList [
   ("monomorphisms", ["Epimorphisms"]),
   ("terminal", ["Initial"]),
   ("initial", ["Terminal"]),
+  ("precomp", ["Postcomp"]),
+  ("postcomp", ["Precomp"]),
   ("precompose", ["Postcompose"]),
   ("postcompose", ["Precompose"]),
   ("cone", ["Cocone"]),
@@ -265,6 +267,10 @@ def nameDict : Std.HashMap String (List String) := .ofList [
   ("ofι", ["Ofπ"]),
   ("functorπ", ["Functorι"]),
   ("functorι", ["Functorπ"]),
+  ("structured", ["Costructured"]),
+  ("costructured", ["Structured"]),
+  ("filtered", ["Cofiltered"]),
+  ("cofiltered", ["Filtered"]),
 ]
 
 @[inherit_doc GuessName.GuessNameData.abbreviationDict]
@@ -294,6 +300,10 @@ def abbreviationDict : Std.HashMap String String := .ofList [
   ("leftColim", "RightLim"),
   ("rightColim", "LeftLim"),
   ("colimUnder", "LimUnder"),
+  ("convexOn", "ConcaveOn"),
+  ("concaveOn", "ConvexOn"),
+  ("quasiconvexOn", "QuasiconcaveOn"),
+  ("quasiconcaveOn", "QuasiconvexOn"),
 
   -- Revert translations if they should not happen in certain word combinations:
   ("neTop", "NeBot"),
@@ -307,7 +317,6 @@ def abbreviationDict : Std.HashMap String String := .ofList [
 @[inherit_doc GuessName.GuessNameExt]
 initialize guessNameExt : GuessName.GuessNameExt ←
   GuessName.registerGuessNameExt { nameDict, abbreviationDict }
-
 
 /-- The bundle of environment extensions for `to_dual` -/
 def data : TranslateData where

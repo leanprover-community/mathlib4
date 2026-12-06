@@ -30,7 +30,7 @@ Lean to try harder to close the goal.
 
 See the doc-strings for more details.
 
-## Future work
+## TODO
 
 * Currently, `compute_degree` does not deal correctly with some edge cases.  For instance,
   ```lean
@@ -251,6 +251,7 @@ def twoHeadsArgs (e : Expr) : Name × Name × (Name ⊕ Name) × List Bool := Id
           (``AddMonoidAlgebra.coeff, pol, [rhs.isMVar, c.isMVar])
         | _ => return (.anonymous, eq_or_le, .inl .anonymous, [])
     | _ => return (.anonymous, eq_or_le, .inl .anonymous, [])
+  let pol := pol.consumeMData
   let head := match pol.numeral? with
     -- can I avoid the tri-splitting `n = 0`, `n = 1`, and generic `n`?
     | some 0 => .inl `zero
@@ -401,8 +402,6 @@ def tryRfl (mvs : List MVarId) : MetaM (List MVarId) := do
       | none =>
         return [g]
   return (assignable.flatten ++ tried_rfl.flatten)
-
-@[deprecated (since := "2026-05-27")] alias try_rfl := tryRfl
 
 /--
 `splitApply mvs static` takes two lists of `MVarId`s.  The first list, `mvs`,

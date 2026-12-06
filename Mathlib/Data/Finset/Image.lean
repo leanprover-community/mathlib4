@@ -30,7 +30,6 @@ choosing between `insert` and `Finset.cons`, or between `Finset.union` and `Fins
 * `Finset.filterMap` Given a function `f : α → Option β`, `s.filterMap f` is the
   image finset in `β`, filtering out `none`s.
 * `Finset.subtype`: `s.subtype p` is the finset of `Subtype p` whose elements belong to `s`.
-* `Finset.fin`:`s.fin n` is the finset of all elements of `s` less than `n`.
 -/
 
 @[expose] public section
@@ -45,7 +44,6 @@ open Function
 namespace Finset
 
 /-! ### map -/
-
 
 section Map
 
@@ -242,7 +240,6 @@ theorem empty_eq_map : ∅ = s.map f ↔ s = ∅ := by rw [eq_comm, map_eq_empty
 theorem map_nonempty : (s.map f).Nonempty ↔ s.Nonempty :=
   mod_cast Set.image_nonempty (f := f) (s := s)
 
-@[aesop safe apply (rule_sets := [finsetNonempty])]
 protected alias ⟨_, Nonempty.map⟩ := map_nonempty
 
 @[simp]
@@ -268,7 +265,6 @@ theorem range_add_one' (n : ℕ) :
   ext (⟨⟩ | ⟨n⟩) <;> simp [Nat.zero_lt_succ n]
 
 /-! ### image -/
-
 
 section Image
 
@@ -325,7 +321,6 @@ theorem _root_.Function.Injective.mem_finset_image (hf : Injective f) :
     f a ∈ s.image f ↔ a ∈ s := by
   grind
 
-
 @[simp, norm_cast]
 theorem coe_image : ↑(s.image f) = f '' ↑s :=
   Set.ext <| by simp only [mem_coe, mem_image, Set.mem_image, implies_true]
@@ -334,7 +329,6 @@ theorem coe_image : ↑(s.image f) = f '' ↑s :=
 lemma image_nonempty : (s.image f).Nonempty ↔ s.Nonempty :=
   mod_cast Set.image_nonempty (f := f) (s := (s : Set α))
 
-@[aesop safe apply (rule_sets := [finsetNonempty])]
 protected theorem Nonempty.image (h : s.Nonempty) (f : α → β) : (s.image f).Nonempty :=
   image_nonempty.2 h
 
@@ -627,7 +621,6 @@ theorem _root_.List.toFinset_filterMap [DecidableEq α] [DecidableEq β]
 end FilterMap
 
 /-! ### Subtype -/
-
 
 section Subtype
 

@@ -326,8 +326,8 @@ private lemma map_join (f : StdSimplex R (StdSimplex R X)) (g : X → Y) :
 
 end Semiring
 
-section Semifield
-variable [Semifield K] [LinearOrder K] [IsStrictOrderedRing K]
+section DivisionSemiring
+variable [DivisionSemiring K] [LinearOrder K] [IsStrictOrderedRing K]
 
 private lemma restrict_nonneg_aux {w : StdSimplex K X} {p : X → Prop} [DecidablePred p] :
     0 ≤ (filter p w.weights).sum fun _x k ↦ k :=
@@ -372,7 +372,7 @@ lemma support_weights_restrict (w : StdSimplex K X) (s : Set X) (hs) [DecidableP
   rintro rfl
   simpa using hx
 
-end Semifield
+end DivisionSemiring
 end StdSimplex
 
 /--
@@ -405,19 +405,12 @@ export ConvexSpace (sConvexComb sConvexComb_single)
 
 attribute [simp] sConvexComb_single
 
-@[deprecated (since := "2026-05-04")] alias ConvexSpace.convexCombination := sConvexComb
-
-@[deprecated (since := "2026-05-04")]
-alias ConvexSpace.convexCombination_single := sConvexComb_single
-
 /-- Take a convex combination with the given weight distribution of an indexed family of points. -/
 def iConvexComb (s : StdSimplex R I) (f : I → X) : X := sConvexComb (s.map f)
 
 /-- Take a convex combination of two points. -/
 def convexCombPair (s t : R) (hs : 0 ≤ s) (ht : 0 ≤ t) (hst : s + t = 1) (x y : X) : X :=
   sConvexComb (.duple x y hs ht hst)
-
-@[deprecated (since := "2026-05-15")] alias convexComboPair := convexCombPair
 
 namespace StdSimplex
 
@@ -451,8 +444,7 @@ lemma iConvexComb_single (x : StdSimplex R I) :
     x.iConvexComb single = x := by
   aesop
 
-variable [Semifield K] [LinearOrder K] [IsStrictOrderedRing K]
-
+variable [DivisionSemiring K] [LinearOrder K] [IsStrictOrderedRing K] in
 lemma convexCombPair_restrict_restrict_compl (w : StdSimplex K I) (s : Set I) (hs hs')
     [DecidablePred (· ∈ s)] :
     convexCombPair
@@ -670,15 +662,11 @@ theorem convexCombPair_zero {x y : X} :
     convexCombPair (0 : R) 1 (by simp) (by simp) (by simp) x y = y := by
   simp [convexCombPair, StdSimplex.duple, StdSimplex.mk_single]
 
-@[deprecated (since := "2026-05-15")] alias convexComboPair_zero := convexCombPair_zero
-
 /-- A binary convex combination with weight 1 on the first point returns the first point. -/
 @[simp]
 theorem convexCombPair_one {x y : X} :
     convexCombPair (1 : R) 0 (by simp) (by simp) (by simp) x y = x := by
   simp [convexCombPair, StdSimplex.duple, StdSimplex.mk_single]
-
-@[deprecated (since := "2026-05-15")] alias convexComboPair_one := convexCombPair_one
 
 /-- A convex combination of a point with itself is that point. -/
 @[simp]
@@ -687,8 +675,6 @@ theorem convexCombPair_same {x : X} :
   unfold convexCombPair
   convert sConvexComb_single x
   simp only [StdSimplex.duple, StdSimplex.single, ← single_add, h]
-
-@[deprecated (since := "2026-05-15")] alias convexComboPair_symm := convexCombPair_same
 
 theorem convexCombPair_symm {x y : X} :
     convexCombPair s t hs ht h x y = convexCombPair t s ht hs ((add_comm _ _).trans h) y x := by

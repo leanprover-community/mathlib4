@@ -49,7 +49,7 @@ theorem Nonempty.eq_univ [Subsingleton α] : s.Nonempty → s = univ := by
 theorem univ_nonempty_iff : (univ : Finset α).Nonempty ↔ Nonempty α := by
   rw [← coe_nonempty, coe_univ, Set.nonempty_iff_univ_nonempty]
 
-@[simp, aesop unsafe apply (rule_sets := [finsetNonempty])]
+@[simp]
 theorem univ_nonempty [Nonempty α] : (univ : Finset α).Nonempty :=
   univ_nonempty_iff.2 ‹_›
 
@@ -228,7 +228,6 @@ end BooleanAlgebra
 -- @[simp] --Note this would loop with `Finset.univ_unique`
 lemma singleton_eq_univ [Subsingleton α] (a : α) : ({a} : Finset α) = univ := by
   ext b; simp [Subsingleton.elim a b]
-
 
 theorem map_univ_of_surjective [Fintype β] {f : β ↪ α} (hf : Surjective f) : univ.map f = univ :=
   eq_univ_of_forall <| hf.forall.2 fun _ => mem_map_of_mem _ <| mem_univ _
