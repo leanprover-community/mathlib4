@@ -9,6 +9,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.RCLike.TangentCone
 public import Mathlib.Data.Bundle
 public import Mathlib.Geometry.Manifold.HasGroupoid
+public import Mathlib.LinearAlgebra.Dimension.Finrank
 
 /-!
 # `C^n` manifolds (possibly with boundary or corners)
@@ -1054,6 +1055,12 @@ def tangentSpaceCastModel (x : M) : TangentSpace I x ≃L[𝕜] E where
   invFun v := v
   map_add' x y := rfl
   map_smul' c x := rfl
+
+/-- The tangent space at a point has the same dimension as the model vector space. -/
+@[simp]
+theorem finrank_tangentSpace (x : M) :
+    Module.finrank 𝕜 (TangentSpace I x) = Module.finrank 𝕜 E :=
+  (tangentSpaceCastModel I x).toLinearEquiv.finrank_eq
 
 /-- Identifying the tangent space at a normed space with the normed space itself.
 This canonical identification (which, in mathlib, is implemented using an abuse of definitional
