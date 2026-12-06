@@ -50,13 +50,13 @@ theorem hom_mul (f g : Conv M N) :
 
 instance : Monoid (Conv M N) where
   one_mul f := by
-    apply Conv.ext
+    ext
     simp [← whisker_exchange_assoc]
   mul_one f := by
-    apply Conv.ext
+    ext
     simp [← whisker_exchange_assoc]
   mul_assoc f g h := by
-    apply Conv.ext
+    ext
     simp only [hom_mul]
     simp only [comp_whiskerRight, whisker_assoc, Category.assoc,
       MonoidalCategory.whiskerLeft_comp]
