@@ -143,8 +143,7 @@ theorem LinearIndepOn.map_injOn (hv : LinearIndepOn R v s) (f : M →ₗ[R] M')
     in the ambient space. -/
 theorem Submodule.linearIndependent_iff_subtype_comp (p : Submodule R M) {v : ι → p} :
     LinearIndependent R v ↔ LinearIndependent R (Subtype.val ∘ v) :=
-  (LinearMap.linearIndependent_iff_of_injOn p.subtype
-    (Set.injOn_of_injective <| Submodule.subtype_injective p)).symm
+  (LinearMap.linearIndependent_iff_of_injOn _ p.subtype_injective.injOn).symm
 
 theorem LinearIndepOn.comp_of_image {s : Set ι'} {f : ι' → ι} (h : LinearIndepOn R v (f '' s))
     (hf : InjOn f s) : LinearIndepOn R (v ∘ f) s :=
