@@ -570,22 +570,12 @@ instance : LinearEquivClass (L₁ ≃ₗ⁅R⁆ L₂) R L₁ L₂ where
 theorem ext {f g : L₁ ≃ₗ⁅R⁆ L₂} (h : ∀ x, f x = g x) : f = g :=
   coe_injective <| funext h
 
-instance : One (L₁ ≃ₗ⁅R⁆ L₁) :=
-  ⟨{ (1 : L₁ ≃ₗ[R] L₁) with map_lie' := rfl }⟩
-
-instance : IsOneApplyEqSelf (L₁ ≃ₗ⁅R⁆ L₁) where
-
-@[deprecated (since := "2026-07-27")] protected alias one_apply := one_apply_eq_self
-
-instance : Inhabited (L₁ ≃ₗ⁅R⁆ L₁) :=
-  ⟨1⟩
-
 lemma map_lie (e : L₁ ≃ₗ⁅R⁆ L₂) (x y : L₁) : e ⁅x, y⁆ = ⁅e x, e y⁆ :=
   LieHom.map_lie e.toLieHom x y
 
 /-- Lie algebra equivalences are reflexive. -/
 def refl : L₁ ≃ₗ⁅R⁆ L₁ :=
-  1
+  { (1 : L₁ ≃ₗ[R] L₁) with map_lie' := rfl }
 
 @[simp]
 theorem refl_apply (x : L₁) : (refl : L₁ ≃ₗ⁅R⁆ L₁) x = x :=
@@ -641,6 +631,58 @@ theorem trans_apply (e₁ : L₁ ≃ₗ⁅R⁆ L₂) (e₂ : L₂ ≃ₗ⁅R⁆ 
 theorem symm_trans (e₁ : L₁ ≃ₗ⁅R⁆ L₂) (e₂ : L₂ ≃ₗ⁅R⁆ L₃) :
     (e₁.trans e₂).symm = e₂.symm.trans e₁.symm :=
   rfl
+
+instance aut : Group (L₁ ≃ₗ⁅R⁆ L₁) where
+  mul ϕ ψ := ψ.trans ϕ
+  mul_assoc _ _ _ := rfl
+  one := refl
+  one_mul _ := ext fun _ => rfl
+  mul_one _ := ext fun _ => rfl
+  inv := symm
+  inv_mul_cancel ϕ := ext ϕ.symm_apply_apply
+
+lemma one_eq_refl : (1 : L₁ ≃ₗ⁅R⁆ L₁) = refl := rfl
+
+lemma mul_eq_trans (e₁ e₂ : L₁ ≃ₗ⁅R⁆ L₁) : e₁ * e₂ = e₂.trans e₁ := rfl
+
+instance : IsOneApplyEqSelf (L₁ ≃ₗ⁅R⁆ L₁) where
+
+@[deprecated (since := "2026-07-27")] protected alias one_apply := one_apply_eq_self
+
+instance : Inhabited (L₁ ≃ₗ⁅R⁆ L₁) :=
+  ⟨1⟩
+
+@[simp]
+theorem mul_apply (e₁ e₂ : L₁ ≃ₗ⁅R⁆ L₁) (x : L₁) : (e₁ * e₂) x = e₁ (e₂ x) :=
+  rfl
+
+lemma aut_inv (ϕ : L₁ ≃ₗ⁅R⁆ L₁) : ϕ⁻¹ = ϕ.symm := rfl
+
+@[simp]
+lemma coe_inv (ϕ : L₁ ≃ₗ⁅R⁆ L₁) : ⇑ϕ⁻¹ = ⇑ϕ.symm := rfl
+
+@[simp]
+theorem coe_pow (e : L₁ ≃ₗ⁅R⁆ L₁) (n : ℕ) : ⇑(e ^ n) = e^[n] :=
+  n.rec (by ext; simp) fun _ ih ↦ by ext; simp [pow_succ, ih]
+
+/-- A Lie algebra isomorphism induces a group isomorphism between automorphism groups. -/
+@[simps apply]
+def autCongr (ϕ : L₁ ≃ₗ⁅R⁆ L₂) : (L₁ ≃ₗ⁅R⁆ L₁) ≃* (L₂ ≃ₗ⁅R⁆ L₂) where
+  toFun ψ := ϕ.symm.trans (ψ.trans ϕ)
+  invFun ψ := ϕ.trans (ψ.trans ϕ.symm)
+  left_inv ψ := by ext x; simp
+  right_inv ψ := by ext x; simp
+  map_mul' ψ χ := by ext x; simp
+
+@[simp]
+theorem autCongr_refl : autCongr (refl : L₁ ≃ₗ⁅R⁆ L₁) = MulEquiv.refl (L₁ ≃ₗ⁅R⁆ L₁) := rfl
+
+@[simp]
+theorem autCongr_symm (ϕ : L₁ ≃ₗ⁅R⁆ L₂) : (autCongr ϕ).symm = autCongr ϕ.symm := rfl
+
+@[simp]
+theorem autCongr_trans (ϕ : L₁ ≃ₗ⁅R⁆ L₂) (ψ : L₂ ≃ₗ⁅R⁆ L₃) :
+    (autCongr ϕ).trans (autCongr ψ) = autCongr (ϕ.trans ψ) := rfl
 
 protected theorem bijective (e : L₁ ≃ₗ⁅R⁆ L₂) : Function.Bijective ((e : L₁ →ₗ⁅R⁆ L₂) : L₁ → L₂) :=
   e.toLinearEquiv.bijective
@@ -942,20 +984,10 @@ instance : LinearEquivClass (M ≃ₗ⁅R,L⁆ N) R M N where
   map_smulₛₗ _ _ _ := by
     rw [← coe_toLinearEquiv, map_smul, RingHom.id_apply]
 
-instance : One (M ≃ₗ⁅R,L⁆ M) :=
-  ⟨{ (1 : M ≃ₗ[R] M) with map_lie' := rfl }⟩
-
-instance : IsOneApplyEqSelf (M ≃ₗ⁅R,L⁆ M) where
-
-@[deprecated (since := "2026-07-27")] protected alias one_apply := one_apply_eq_self
-
-instance : Inhabited (M ≃ₗ⁅R,L⁆ M) :=
-  ⟨1⟩
-
 /-- Lie module equivalences are reflexive. -/
 @[refl]
 def refl : M ≃ₗ⁅R,L⁆ M :=
-  1
+  { (1 : M ≃ₗ[R] M) with map_lie' := rfl }
 
 @[simp]
 theorem refl_apply (m : M) : (refl : M ≃ₗ⁅R,L⁆ M) m = m :=
@@ -1015,6 +1047,58 @@ theorem self_trans_symm (e : M ≃ₗ⁅R,L⁆ N) : e.trans e.symm = refl :=
 @[simp]
 theorem symm_trans_self (e : M ≃ₗ⁅R,L⁆ N) : e.symm.trans e = refl :=
   ext _ _ e.apply_symm_apply
+
+instance aut : Group (M ≃ₗ⁅R,L⁆ M) where
+  mul ϕ ψ := ψ.trans ϕ
+  mul_assoc _ _ _ := rfl
+  one := refl
+  one_mul _ := ext _ _ fun _ => rfl
+  mul_one _ := ext _ _ fun _ => rfl
+  inv := symm
+  inv_mul_cancel ϕ := ext _ _ ϕ.symm_apply_apply
+
+lemma one_eq_refl : (1 : M ≃ₗ⁅R,L⁆ M) = refl := rfl
+
+lemma mul_eq_trans (e₁ e₂ : M ≃ₗ⁅R,L⁆ M) : e₁ * e₂ = e₂.trans e₁ := rfl
+
+instance : IsOneApplyEqSelf (M ≃ₗ⁅R,L⁆ M) where
+
+@[deprecated (since := "2026-07-27")] protected alias one_apply := one_apply_eq_self
+
+instance : Inhabited (M ≃ₗ⁅R,L⁆ M) :=
+  ⟨1⟩
+
+@[simp]
+theorem mul_apply (e₁ e₂ : M ≃ₗ⁅R,L⁆ M) (m : M) : (e₁ * e₂) m = e₁ (e₂ m) :=
+  rfl
+
+lemma aut_inv (ϕ : M ≃ₗ⁅R,L⁆ M) : ϕ⁻¹ = ϕ.symm := rfl
+
+@[simp]
+lemma coe_inv (ϕ : M ≃ₗ⁅R,L⁆ M) : ⇑ϕ⁻¹ = ⇑ϕ.symm := rfl
+
+@[simp]
+theorem coe_pow (e : M ≃ₗ⁅R,L⁆ M) (n : ℕ) : ⇑(e ^ n) = e^[n] :=
+  n.rec (by ext; simp) fun _ ih ↦ by ext; simp [pow_succ, ih]
+
+/-- A Lie module isomorphism induces a group isomorphism between automorphism groups. -/
+@[simps apply]
+def autCongr (ϕ : M ≃ₗ⁅R,L⁆ N) : (M ≃ₗ⁅R,L⁆ M) ≃* (N ≃ₗ⁅R,L⁆ N) where
+  toFun ψ := ϕ.symm.trans (ψ.trans ϕ)
+  invFun ψ := ϕ.trans (ψ.trans ϕ.symm)
+  left_inv ψ := by ext; simp
+  right_inv ψ := by ext; simp
+  map_mul' ψ χ := by ext; simp
+
+@[simp]
+theorem autCongr_refl : autCongr (refl : M ≃ₗ⁅R,L⁆ M) = MulEquiv.refl (M ≃ₗ⁅R,L⁆ M) := rfl
+
+@[simp]
+theorem autCongr_symm (ϕ : M ≃ₗ⁅R,L⁆ N) : (autCongr ϕ).symm = autCongr ϕ.symm := rfl
+
+@[simp]
+theorem autCongr_trans (ϕ : M ≃ₗ⁅R,L⁆ N) (ψ : N ≃ₗ⁅R,L⁆ P) :
+    (autCongr ϕ).trans (autCongr ψ) = autCongr (ϕ.trans ψ) := rfl
 
 end LieModuleEquiv
 
