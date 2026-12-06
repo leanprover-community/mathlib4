@@ -319,8 +319,10 @@ theorem inhmgELpNorm_const_lt_top_iff {p : ℝ≥0∞} {c : F} (hp_ne_top : p �
   rw [inhmgELpNorm_const_lt_top_iff_eNorm eNorm_ne_top hp_ne_top]
   simp
 
-theorem memLp_const_eNorm {c : ε} (hc : ‖c‖ₑ ≠ ⊤) [IsFiniteMeasure μ] :
-    MemLp (fun _ : α ↦ c) p μ := by
+private theorem memLp_const_eNorm_of_eq_top_or_isFiniteMeasure {c : ε} (hc : ‖c‖ₑ ≠ ⊤)
+    (h : p = ∞ ∨ IsFiniteMeasure μ) : MemLp (fun _ : α ↦ c) p μ := by
+  obtain rfl | _ := h
+  · by_cases h : μ = 0 <;> simp [memLp_iff_eLpNorm_of_pos, eLpNorm_const, h, hc.lt_top]
   rw [memLp_iff_eLpNorm_of_isFiniteMeasure]
   by_cases h0 : p = 0
   · simp [h0, aestronglyMeasurable_const]
@@ -328,20 +330,6 @@ theorem memLp_const_eNorm {c : ε} (hc : ‖c‖ₑ ≠ ⊤) [IsFiniteMeasure μ
   · simp [hμ]
   rw [eLpNorm_const c h0 hμ]
   finiteness
-
-@[deprecated (since := "2026-11-06")] alias memLp_const_enorm := memLp_const_eNorm
-
-theorem memLp_const (c : E) [IsFiniteMeasure μ] : MemLp (fun _ : α => c) p μ :=
-  memLp_const_eNorm eNorm_ne_top
-
-theorem memLp_top_const_eNorm {c : ε} (hc : ‖c‖ₑ ≠ ⊤) :
-    MemLp (fun _ : α ↦ c) ∞ μ := by
-  by_cases h : μ = 0 <;> simp [memLp_iff_eLpNorm_of_pos, eLpNorm_const, h, hc.lt_top]
-
-@[deprecated (since := "2026-11-06")] alias memLp_top_const_enorm := memLp_top_const_eNorm
-
-theorem memLp_top_const (c : E) : MemLp (fun _ : α => c) ∞ μ :=
-  memLp_top_const_eNorm eNorm_ne_top
 
 theorem memLp_const_iff_eNorm
     {p : ℝ≥0∞} {c : ε} (hc : ‖c‖ₑ ≠ ⊤) (hp_ne_top : p ≠ ∞) :
@@ -353,6 +341,42 @@ theorem memLp_const_iff_eNorm
 theorem memLp_const_iff {p : ℝ≥0∞} {c : E} (hp_ne_top : p ≠ ∞) :
     MemLp (fun _ : α => c) p μ ↔ c = 0 ∨ μ Set.univ < ∞ := by
   rw [memLp_const_iff_eNorm eNorm_ne_top hp_ne_top]; simp
+
+/-- A class which encodes that constant functions are members of `Lp`. This holds exactly when
+`p = ∞` or `μ` is a finite measure, see `MemLp.Const.iff_eq_top_or_isFiniteMeasure`. -/
+class MemLp.Const {α : Type*} {_ : MeasurableSpace α} (p : ℝ≥0∞) (μ : Measure α) : Prop where
+  memLp_const_one : MemLp (fun _ : α ↦ (1 : ℝ≥0∞)) p μ
+
+theorem MemLp.Const.iff_eq_top_or_isFiniteMeasure (p : ℝ≥0∞) (μ : Measure α) :
+    MemLp.Const p μ ↔ p = ∞ ∨ IsFiniteMeasure μ := by
+  refine ⟨fun ⟨h⟩ ↦ or_iff_not_imp_left.mpr fun hp ↦ ?_,
+    fun h ↦ ⟨memLp_const_eNorm_of_eq_top_or_isFiniteMeasure (by simp) h⟩⟩
+  exact ⟨by simpa using (memLp_const_iff_eNorm (by simp) hp).mp h⟩
+
+theorem MemLp.Const.eq_top_or_isFiniteMeasure [MemLp.Const p μ] : p = ∞ ∨ IsFiniteMeasure μ :=
+  (iff_eq_top_or_isFiniteMeasure p μ).mp ‹_›
+
+instance MemLp.Const.of_isFiniteMeasure [IsFiniteMeasure μ] : MemLp.Const p μ :=
+  (iff_eq_top_or_isFiniteMeasure p μ).mpr (.inr ‹_›)
+
+instance MemLp.Const.top : MemLp.Const ∞ μ :=
+  (iff_eq_top_or_isFiniteMeasure ∞ μ).mpr (.inl rfl)
+
+theorem memLp_const_eNorm [MemLp.Const p μ] {c : ε} (hc : ‖c‖ₑ ≠ ⊤) :
+    MemLp (fun _ : α ↦ c) p μ :=
+  memLp_const_eNorm_of_eq_top_or_isFiniteMeasure hc MemLp.Const.eq_top_or_isFiniteMeasure
+
+@[deprecated (since := "2026-11-06")] alias memLp_const_enorm := memLp_const_eNorm
+
+theorem memLp_const (c : E) [MemLp.Const p μ] : MemLp (fun _ : α ↦ c) p μ :=
+  memLp_const_eNorm eNorm_ne_top
+
+theorem eLpNorm_const_lt_top (c : E) [MemLp.Const p μ] : eLpNorm (fun _ : α ↦ c) p μ < ∞ :=
+  (memLp_const c).eLpNorm_lt_top
+
+@[deprecated (since := "2026-12-03")] alias memLp_top_const_eNorm := memLp_const_eNorm
+@[deprecated (since := "2026-11-06")] alias memLp_top_const_enorm := memLp_const_eNorm
+@[deprecated (since := "2026-12-03")] alias memLp_top_const := memLp_const
 
 end Const
 

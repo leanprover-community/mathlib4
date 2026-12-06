@@ -248,7 +248,7 @@ theorem coeFn_fun_finsetSum {ι : Type*} (s : Finset ι) (f : ι → Lp E p μ) 
   grw [coeFn_finsetSum]
   filter_upwards with x using by simp
 
-theorem const_mem_Lp (α) {_ : MeasurableSpace α} (μ : Measure α) (c : E) [IsFiniteMeasure μ] :
+theorem const_mem_Lp (α) {_ : MeasurableSpace α} (μ : Measure α) (c : E) [MemLp.Const p μ] :
     @AEEqFun.const α _ _ μ _ c ∈ Lp E p μ :=
   (memLp_const c).inhmgELpNorm_mk_lt_top
 
@@ -591,7 +591,7 @@ theorem MemLp.eNorm_rpow_div {f : α → ε} (hf : MemLp f p μ)
         ENNReal.zero_lt_top]
     rw [ENNReal.div_zero p_zero]
     simpa only [ENNReal.rpow_zero, eLpNorm_exponent_top] using
-      (memLp_top_const_eNorm (by simp)).eLpNorm_lt_top
+      (memLp_const_eNorm (p := ∞) (by simp)).eLpNorm_lt_top
   rw [eLpNorm_eNorm_rpow _ hf.aestronglyMeasurable (ENNReal.toReal_pos q_zero hq)]
   apply ENNReal.rpow_lt_top_of_nonneg ENNReal.toReal_nonneg
   rw [ENNReal.ofReal_toReal hq, div_eq_mul_inv, mul_assoc, ENNReal.inv_mul_cancel q_zero hq,
@@ -620,7 +620,7 @@ theorem MemLp.norm_rpow_div {f : α → E} (hf : MemLp f p μ)
       simp only [ENNReal.zero_div, eLpNorm_exponent_zero aestronglyMeasurable_const,
         ENNReal.zero_lt_top]
     rw [ENNReal.div_zero p_zero]
-    exact (memLp_top_const (1 : ℝ)).eLpNorm_lt_top
+    exact (memLp_const (1 : ℝ)).eLpNorm_lt_top
   rw [eLpNorm_norm_rpow _ hf.aestronglyMeasurable (ENNReal.toReal_pos q_zero hq)]
   apply ENNReal.rpow_lt_top_of_nonneg ENNReal.toReal_nonneg
   rw [ENNReal.ofReal_toReal hq, div_eq_mul_inv, mul_assoc, ENNReal.inv_mul_cancel q_zero hq,
