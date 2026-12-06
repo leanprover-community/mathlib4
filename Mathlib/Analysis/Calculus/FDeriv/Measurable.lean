@@ -29,8 +29,8 @@ We also show the same results for the right derivative on the real line
 (see `measurable_derivWithin_Ici` and `measurable_derivWithin_Ioi`), following the same
 proof strategy.
 
-We also prove measurability statements for functions depending on a parameter: for `f : α → E → F`,
-we show the measurability of `(p : α × E) ↦ fderiv 𝕜 (f p.1) p.2`. This requires additional
+We also prove measurability statements for functions depending on a parameter: for `f : X → E → F`,
+we show the measurability of `(p : X × E) ↦ fderiv 𝕜 (f p.1) p.2`. This requires additional
 assumptions. We give versions of the above statements (appending `with_param` to their names) when
 `f` is continuous and `E` is locally compact.
 
@@ -776,7 +776,7 @@ end RightDeriv
 section WithParam
 
 /- In this section, we prove the measurability of the derivative in a context with parameters:
-given `f : α → E → F`, we want to show that `p ↦ fderiv 𝕜 (f p.1) p.2` is measurable. Contrary
+given `f : X → E → F`, we want to show that `p ↦ fderiv 𝕜 (f p.1) p.2` is measurable. Contrary
 to the previous sections, some assumptions are needed for this: if `f p.1` depends arbitrarily on
 `p.1`, this is obviously false. We require that `f` is continuous and `E` is locally compact --
 then the proofs in the previous sections adapt readily, as the set `A` defined above is open, so
@@ -785,13 +785,13 @@ that the differentiability set `D` is measurable. -/
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [LocallyCompactSpace E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
-  {α : Type*} [TopologicalSpace α]
-  {f : α → E → F}
+  {X : Type*} [TopologicalSpace X]
+  {f : X → E → F}
 
 namespace FDerivMeasurableAux
 
 lemma isOpen_A_with_param {r s : ℝ} (hf : Continuous f.uncurry) (L : E →L[𝕜] F) :
-    IsOpen {p : α × E | p.2 ∈ A (f p.1) L r s} := by
+    IsOpen {p : X × E | p.2 ∈ A (f p.1) L r s} := by
   have : ProperSpace E := .of_locallyCompactSpace 𝕜
   simp only [A, mem_Ioc, mem_ball, map_sub, mem_ofPred_eq]
   apply isOpen_iff_mem_nhds.2
@@ -811,9 +811,9 @@ lemma isOpen_A_with_param {r s : ℝ} (hf : Continuous f.uncurry) (L : E →L[�
     exact hp D
   obtain ⟨ε, εpos, hε⟩ : ∃ ε, 0 < ε ∧ b + 2 * ε < s * r :=
     ⟨(s * r - b) / 3, by linarith, by linarith⟩
-  obtain ⟨u, u_open, au, hu⟩ : ∃ u, IsOpen u ∧ a ∈ u ∧ ∀ (p : α × E),
+  obtain ⟨u, u_open, au, hu⟩ : ∃ u, IsOpen u ∧ a ∈ u ∧ ∀ (p : X × E),
       p.1 ∈ u → p.2 ∈ closedBall x t → dist (f.uncurry p) (f.uncurry (a, p.2)) < ε := by
-    have C : Continuous (fun (p : α × E) ↦ f a p.2) := by fun_prop
+    have C : Continuous (fun (p : X × E) ↦ f a p.2) := by fun_prop
     have D : ({a} ×ˢ closedBall x t).EqOn f.uncurry (fun p ↦ f a p.2) := by
       rintro ⟨b, y⟩ ⟨hb, -⟩
       simp only [mem_singleton_iff] at hb
@@ -822,7 +822,7 @@ lemma isOpen_A_with_param {r s : ℝ} (hf : Continuous f.uncurry) (L : E →L[�
         ∀ p ∈ v, dist (Function.uncurry f p) (f a p.2) < ε :=
       Uniform.exists_is_open_mem_uniformity_of_forall_mem_eq (s := {a} ×ˢ closedBall x t)
         (fun p _ ↦ hf.continuousAt) (fun p _ ↦ C.continuousAt) D (dist_mem_uniformity εpos)
-    obtain ⟨w, w', w_open, -, sub_w, sub_w', hww'⟩ : ∃ (w : Set α) (w' : Set E),
+    obtain ⟨w, w', w_open, -, sub_w, sub_w', hww'⟩ : ∃ (w : Set X) (w' : Set E),
         IsOpen w ∧ IsOpen w' ∧ {a} ⊆ w ∧ closedBall x t ⊆ w' ∧ w ×ˢ w' ⊆ v :=
       generalized_tube_lemma isCompact_singleton (isCompact_closedBall x t) v_open sub_v
     refine ⟨w, w_open, sub_w rfl, ?_⟩
@@ -856,8 +856,8 @@ lemma isOpen_A_with_param {r s : ℝ} (hf : Continuous f.uncurry) (L : E →L[�
   _ < s * r := by linarith
 
 lemma isOpen_B_with_param {r s t : ℝ} (hf : Continuous f.uncurry) (K : Set (E →L[𝕜] F)) :
-    IsOpen {p : α × E | p.2 ∈ B (f p.1) K r s t} := by
-  suffices H : IsOpen (⋃ L ∈ K, {p : α × E | p.2 ∈ A (f p.1) L r t ∧ p.2 ∈ A (f p.1) L s t}) by
+    IsOpen {p : X × E | p.2 ∈ B (f p.1) K r s t} := by
+  suffices H : IsOpen (⋃ L ∈ K, {p : X × E | p.2 ∈ A (f p.1) L r t ∧ p.2 ∈ A (f p.1) L s t}) by
     convert H; simp [B]
   refine isOpen_biUnion (fun L _ ↦ ?_)
   exact (isOpen_A_with_param hf L).inter (isOpen_A_with_param hf L)
@@ -866,13 +866,13 @@ end FDerivMeasurableAux
 
 open FDerivMeasurableAux
 
-variable [MeasurableSpace α] [OpensMeasurableSpace α] [MeasurableSpace E] [OpensMeasurableSpace E]
+variable [MeasurableSpace X] [OpensMeasurableSpace X] [MeasurableSpace E] [OpensMeasurableSpace E]
 
 theorem measurableSet_of_differentiableAt_of_isComplete_with_param
     (hf : Continuous f.uncurry) {K : Set (E →L[𝕜] F)} (hK : IsComplete K) :
-    MeasurableSet {p : α × E | DifferentiableAt 𝕜 (f p.1) p.2 ∧ fderiv 𝕜 (f p.1) p.2 ∈ K} := by
-  have : {p : α × E | DifferentiableAt 𝕜 (f p.1) p.2 ∧ fderiv 𝕜 (f p.1) p.2 ∈ K}
-          = {p : α × E | p.2 ∈ D (f p.1) K} := by simp [← differentiable_set_eq_D K hK]
+    MeasurableSet {p : X × E | DifferentiableAt 𝕜 (f p.1) p.2 ∧ fderiv 𝕜 (f p.1) p.2 ∈ K} := by
+  have : {p : X × E | DifferentiableAt 𝕜 (f p.1) p.2 ∧ fderiv 𝕜 (f p.1) p.2 ∈ K}
+          = {p : X × E | p.2 ∈ D (f p.1) K} := by simp [← differentiable_set_eq_D K hK]
   rw [this]
   simp only [D, mem_iInter, mem_iUnion]
   simp only [ofPred_forall, ofPred_exists]
@@ -891,16 +891,16 @@ variable [CompleteSpace F]
 /-- The set of differentiability points of a continuous function depending on a parameter taking
 values in a complete space is Borel-measurable. -/
 theorem measurableSet_of_differentiableAt_with_param (hf : Continuous f.uncurry) :
-    MeasurableSet {p : α × E | DifferentiableAt 𝕜 (f p.1) p.2} := by
+    MeasurableSet {p : X × E | DifferentiableAt 𝕜 (f p.1) p.2} := by
   have : IsComplete (univ : Set (E →L[𝕜] F)) := isComplete_univ
   convert! measurableSet_of_differentiableAt_of_isComplete_with_param hf this
   simp
 
 theorem measurable_fderiv_with_param (hf : Continuous f.uncurry) :
-    Measurable (fun (p : α × E) ↦ fderiv 𝕜 (f p.1) p.2) := by
+    Measurable (fun (p : X × E) ↦ fderiv 𝕜 (f p.1) p.2) := by
   refine measurable_of_isClosed (fun s hs ↦ ?_)
   have :
-    (fun (p : α × E) ↦ fderiv 𝕜 (f p.1) p.2) ⁻¹' s =
+    (fun (p : X × E) ↦ fderiv 𝕜 (f p.1) p.2) ⁻¹' s =
       {p | DifferentiableAt 𝕜 (f p.1) p.2 ∧ fderiv 𝕜 (f p.1) p.2 ∈ s } ∪
         { p | ¬DifferentiableAt 𝕜 (f p.1) p.2} ∩ { _p | (0 : E →L[𝕜] F) ∈ s} :=
     Set.ext (fun x ↦ mem_preimage.trans fderiv_mem_iff)
@@ -911,26 +911,26 @@ theorem measurable_fderiv_with_param (hf : Continuous f.uncurry) :
 
 theorem measurable_fderiv_apply_const_with_param [MeasurableSpace F] [BorelSpace F]
     (hf : Continuous f.uncurry) (y : E) :
-    Measurable (fun (p : α × E) ↦ fderiv 𝕜 (f p.1) p.2 y) :=
+    Measurable (fun (p : X × E) ↦ fderiv 𝕜 (f p.1) p.2 y) :=
   (ContinuousLinearMap.measurable_apply y).comp (measurable_fderiv_with_param 𝕜 hf)
 
 variable {𝕜}
 
 theorem measurable_deriv_with_param [LocallyCompactSpace 𝕜] [MeasurableSpace 𝕜]
     [OpensMeasurableSpace 𝕜] [MeasurableSpace F]
-    [BorelSpace F] {f : α → 𝕜 → F} (hf : Continuous f.uncurry) :
-    Measurable (fun (p : α × 𝕜) ↦ deriv (f p.1) p.2) := by
+    [BorelSpace F] {f : X → 𝕜 → F} (hf : Continuous f.uncurry) :
+    Measurable (fun (p : X × 𝕜) ↦ deriv (f p.1) p.2) := by
   simpa only [fderiv_apply_one_eq_deriv] using measurable_fderiv_apply_const_with_param 𝕜 hf 1
 
 theorem stronglyMeasurable_deriv_with_param [LocallyCompactSpace 𝕜] [MeasurableSpace 𝕜]
-    [OpensMeasurableSpace 𝕜] [h : SecondCountableTopologyEither α F]
-    {f : α → 𝕜 → F} (hf : Continuous f.uncurry) :
-    StronglyMeasurable (fun (p : α × 𝕜) ↦ deriv (f p.1) p.2) := by
+    [OpensMeasurableSpace 𝕜] [h : SecondCountableTopologyEither X F]
+    {f : X → 𝕜 → F} (hf : Continuous f.uncurry) :
+    StronglyMeasurable (fun (p : X × 𝕜) ↦ deriv (f p.1) p.2) := by
   borelize F
   rcases h.out with hα | hF
   · have : ProperSpace 𝕜 := .of_locallyCompactSpace 𝕜
     apply stronglyMeasurable_iff_measurable_separable.2 ⟨measurable_deriv_with_param hf, ?_⟩
-    have : range (fun (p : α × 𝕜) ↦ deriv (f p.1) p.2)
+    have : range (fun (p : X × 𝕜) ↦ deriv (f p.1) p.2)
         ⊆ closure (Submodule.span 𝕜 (range f.uncurry)) := by
       rintro - ⟨p, rfl⟩
       have A : deriv (f p.1) p.2 ∈ closure (Submodule.span 𝕜 (range (f p.1))) := by
@@ -945,14 +945,14 @@ theorem stronglyMeasurable_deriv_with_param [LocallyCompactSpace 𝕜] [Measurab
 
 theorem aemeasurable_deriv_with_param [LocallyCompactSpace 𝕜] [MeasurableSpace 𝕜]
     [OpensMeasurableSpace 𝕜] [MeasurableSpace F]
-    [BorelSpace F] {f : α → 𝕜 → F} (hf : Continuous f.uncurry) (μ : Measure (α × 𝕜)) :
-    AEMeasurable (fun (p : α × 𝕜) ↦ deriv (f p.1) p.2) μ :=
+    [BorelSpace F] {f : X → 𝕜 → F} (hf : Continuous f.uncurry) (μ : Measure (X × 𝕜)) :
+    AEMeasurable (fun (p : X × 𝕜) ↦ deriv (f p.1) p.2) μ :=
   (measurable_deriv_with_param hf).aemeasurable
 
 theorem aestronglyMeasurable_deriv_with_param [LocallyCompactSpace 𝕜] [MeasurableSpace 𝕜]
-    [OpensMeasurableSpace 𝕜] [SecondCountableTopologyEither α F]
-    {f : α → 𝕜 → F} (hf : Continuous f.uncurry) (μ : Measure (α × 𝕜)) :
-    AEStronglyMeasurable (fun (p : α × 𝕜) ↦ deriv (f p.1) p.2) μ :=
+    [OpensMeasurableSpace 𝕜] [SecondCountableTopologyEither X F]
+    {f : X → 𝕜 → F} (hf : Continuous f.uncurry) (μ : Measure (X × 𝕜)) :
+    AEStronglyMeasurable (fun (p : X × 𝕜) ↦ deriv (f p.1) p.2) μ :=
   (stronglyMeasurable_deriv_with_param hf).aestronglyMeasurable
 
 end WithParam

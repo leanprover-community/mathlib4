@@ -367,17 +367,17 @@ theorem Integrable.ae_eq_of_forall_setIntegral_eq (f g : α → E) (hf : Integra
   AEFinStronglyMeasurable.ae_eq_of_forall_setIntegral_eq (fun _ _ _ => hf.integrableOn)
     (fun _ _ _ => hg.integrableOn) hfg hf.aefinStronglyMeasurable hg.aefinStronglyMeasurable
 
-variable {β : Type*} [TopologicalSpace β] [MeasurableSpace β] [BorelSpace β]
+variable {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
 
 /-- If an integrable function has zero integral on all closed sets, then it is zero
 almost everywhere. -/
-lemma ae_eq_zero_of_forall_setIntegral_isClosed_eq_zero {μ : Measure β} {f : β → E}
-    (hf : Integrable f μ) (h'f : ∀ (s : Set β), IsClosed s → ∫ x in s, f x ∂μ = 0) :
+lemma ae_eq_zero_of_forall_setIntegral_isClosed_eq_zero {μ : Measure X} {f : X → E}
+    (hf : Integrable f μ) (h'f : ∀ (s : Set X), IsClosed s → ∫ x in s, f x ∂μ = 0) :
     f =ᵐ[μ] 0 := by
   suffices ∀ s, MeasurableSet s → ∫ x in s, f x ∂μ = 0 from
     hf.ae_eq_zero_of_forall_setIntegral_eq_zero (fun s hs _ ↦ this s hs)
-  have A : ∀ (t : Set β), MeasurableSet t → ∫ (x : β) in t, f x ∂μ = 0
-      → ∫ (x : β) in tᶜ, f x ∂μ = 0 := by
+  have A : ∀ (t : Set X), MeasurableSet t → ∫ (x : X) in t, f x ∂μ = 0
+      → ∫ (x : X) in tᶜ, f x ∂μ = 0 := by
     intro t t_meas ht
     have I : ∫ x, f x ∂μ = 0 := by rw [← setIntegral_univ]; exact h'f _ isClosed_univ
     simpa [ht, I] using integral_add_compl t_meas hf
@@ -390,14 +390,14 @@ lemma ae_eq_zero_of_forall_setIntegral_isClosed_eq_zero {μ : Measure β} {f : �
 /-- If an integrable function has zero integral on all compact sets in a sigma-compact space, then
 it is zero almost everywhere. -/
 lemma ae_eq_zero_of_forall_setIntegral_isCompact_eq_zero
-    [SigmaCompactSpace β] [R1Space β] {μ : Measure β} {f : β → E} (hf : Integrable f μ)
-    (h'f : ∀ (s : Set β), IsCompact s → ∫ x in s, f x ∂μ = 0) :
+    [SigmaCompactSpace X] [R1Space X] {μ : Measure X} {f : X → E} (hf : Integrable f μ)
+    (h'f : ∀ (s : Set X), IsCompact s → ∫ x in s, f x ∂μ = 0) :
     f =ᵐ[μ] 0 := by
   apply ae_eq_zero_of_forall_setIntegral_isClosed_eq_zero hf (fun s hs ↦ ?_)
-  let t : ℕ → Set β := fun n ↦ closure (compactCovering β n) ∩ s
+  let t : ℕ → Set X := fun n ↦ closure (compactCovering X n) ∩ s
   suffices H : Tendsto (fun n ↦ ∫ x in t n, f x ∂μ) atTop (𝓝 (∫ x in s, f x ∂μ)) by
     have A : ∀ n, ∫ x in t n, f x ∂μ = 0 :=
-      fun n ↦ h'f _ ((isCompact_compactCovering β n).closure.inter_right hs)
+      fun n ↦ h'f _ ((isCompact_compactCovering X n).closure.inter_right hs)
     simp_rw [A, tendsto_const_nhds_iff] at H
     exact H.symm
   have B : s = ⋃ n, t n := by
@@ -414,13 +414,13 @@ lemma ae_eq_zero_of_forall_setIntegral_isCompact_eq_zero
 /-- If a locally integrable function has zero integral on all compact sets in a sigma-compact space,
 then it is zero almost everywhere. -/
 lemma ae_eq_zero_of_forall_setIntegral_isCompact_eq_zero'
-    [SigmaCompactSpace β] [R1Space β] {μ : Measure β} {f : β → E} (hf : LocallyIntegrable f μ)
-    (h'f : ∀ (s : Set β), IsCompact s → ∫ x in s, f x ∂μ = 0) :
+    [SigmaCompactSpace X] [R1Space X] {μ : Measure X} {f : X → E} (hf : LocallyIntegrable f μ)
+    (h'f : ∀ (s : Set X), IsCompact s → ∫ x in s, f x ∂μ = 0) :
     f =ᵐ[μ] 0 := by
   rw [← μ.restrict_univ, ← iUnion_closure_compactCovering]
   apply (ae_restrict_iUnion_iff _ _).2 (fun n ↦ ?_)
   apply ae_eq_zero_of_forall_setIntegral_isCompact_eq_zero
-  · exact hf.integrableOn_isCompact (isCompact_compactCovering β n).closure
+  · exact hf.integrableOn_isCompact (isCompact_compactCovering X n).closure
   · intro s hs
     rw [Measure.restrict_restrict' measurableSet_closure]
     exact h'f _ (hs.inter_right isClosed_closure)

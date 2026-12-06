@@ -38,9 +38,9 @@ open scoped ENNReal
 
 section CantorInjMetric
 
-variable {α : Type*} [MetricSpace α] {C : Set α} {ε : ℝ≥0∞}
+variable {X : Type*} [MetricSpace X] {C : Set X} {ε : ℝ≥0∞}
 
-private theorem Perfect.small_diam_aux (hC : Perfect C) (ε_pos : 0 < ε) {x : α} (xC : x ∈ C) :
+private theorem Perfect.small_diam_aux (hC : Perfect C) (ε_pos : 0 < ε) {x : X} (xC : x ∈ C) :
     let D := closure (Metric.eball x (ε / 2) ∩ C)
     Perfect D ∧ D.Nonempty ∧ D ⊆ C ∧ Metric.ediam D ≤ ε := by
   have : x ∈ Metric.eball x (ε / 2) := by
@@ -59,7 +59,7 @@ private theorem Perfect.small_diam_aux (hC : Perfect C) (ε_pos : 0 < ε) {x : �
 /-- A refinement of `Perfect.splitting` for metric spaces, where we also control
 the diameter of the new perfect sets. -/
 theorem Perfect.small_diam_splitting (hC : Perfect C) (hnonempty : C.Nonempty) (ε_pos : 0 < ε) :
-    ∃ C₀ C₁ : Set α, (Perfect C₀ ∧ C₀.Nonempty ∧ C₀ ⊆ C ∧ Metric.ediam C₀ ≤ ε) ∧
+    ∃ C₀ C₁ : Set X, (Perfect C₀ ∧ C₀.Nonempty ∧ C₀ ⊆ C ∧ Metric.ediam C₀ ≤ ε) ∧
     (Perfect C₁ ∧ C₁.Nonempty ∧ C₁ ⊆ C ∧ Metric.ediam C₁ ≤ ε) ∧ Disjoint C₀ C₁ := by
   rcases hC.splitting hnonempty with ⟨D₀, D₁, ⟨perf0, non0, sub0⟩, ⟨perf1, non1, sub1⟩, hdisj⟩
   obtain ⟨x₀, hx₀⟩ := non0
@@ -76,13 +76,13 @@ open CantorScheme
 /-- Any nonempty perfect set in a complete metric space admits a continuous injection
 from the Cantor space, `ℕ → Bool`. -/
 theorem Perfect.exists_nat_bool_injection
-    (hC : Perfect C) (hnonempty : C.Nonempty) [CompleteSpace α] :
-    ∃ f : (ℕ → Bool) → α, range f ⊆ C ∧ Continuous f ∧ Injective f := by
+    (hC : Perfect C) (hnonempty : C.Nonempty) [CompleteSpace X] :
+    ∃ f : (ℕ → Bool) → X, range f ⊆ C ∧ Continuous f ∧ Injective f := by
   obtain ⟨u, -, upos', hu⟩ := exists_seq_strictAnti_tendsto' (zero_lt_one' ℝ≥0∞)
   have upos := fun n => (upos' n).1
-  let P := Subtype fun E : Set α => Perfect E ∧ E.Nonempty
+  let P := Subtype fun E : Set X => Perfect E ∧ E.Nonempty
   choose C0 C1 h0 h1 hdisj using
-    fun {C : Set α} (hC : Perfect C) (hnonempty : C.Nonempty) {ε : ℝ≥0∞} (hε : 0 < ε) =>
+    fun {C : Set X} (hC : Perfect C) (hnonempty : C.Nonempty) {ε : ℝ≥0∞} (hε : 0 < ε) =>
     hC.small_diam_splitting hnonempty hε
   let DP : List Bool → P := fun l => by
     induction l with
@@ -93,7 +93,7 @@ theorem Perfect.exists_nat_bool_injection
         exact ⟨(h0 _ _ _).1, (h0 _ _ _).2.1⟩
       use C1 ih.property.1 ih.property.2 (upos (l.length + 1))
       exact ⟨(h1 _ _ _).1, (h1 _ _ _).2.1⟩
-  let D : List Bool → Set α := fun l => (DP l).val
+  let D : List Bool → Set X := fun l => (DP l).val
   have hanti : ClosureAntitone D := by
     refine Antitone.closureAntitone ?_ fun l => (DP l).property.1.isClosed
     intro l a
@@ -133,10 +133,10 @@ end CantorInjMetric
 
 /-- Any closed uncountable subset of a Polish space admits a continuous injection
 from the Cantor space `ℕ → Bool`. -/
-theorem IsClosed.exists_nat_bool_injection_of_not_countable {α : Type*} [TopologicalSpace α]
-    [PolishSpace α] {C : Set α} (hC : IsClosed C) (hunc : ¬C.Countable) :
-    ∃ f : (ℕ → Bool) → α, range f ⊆ C ∧ Continuous f ∧ Function.Injective f := by
-  let := TopologicalSpace.upgradeIsCompletelyMetrizable α
+theorem IsClosed.exists_nat_bool_injection_of_not_countable {X : Type*} [TopologicalSpace X]
+    [PolishSpace X] {C : Set X} (hC : IsClosed C) (hunc : ¬C.Countable) :
+    ∃ f : (ℕ → Bool) → X, range f ⊆ C ∧ Continuous f ∧ Function.Injective f := by
+  let := TopologicalSpace.upgradeIsCompletelyMetrizable X
   obtain ⟨D, hD, Dnonempty, hDC⟩ := exists_perfect_nonempty_of_isClosed_of_not_countable hC hunc
   obtain ⟨f, hfD, hf⟩ := hD.exists_nat_bool_injection Dnonempty
   exact ⟨f, hfD.trans hDC, hf⟩

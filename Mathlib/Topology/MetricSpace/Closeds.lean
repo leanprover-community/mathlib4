@@ -33,25 +33,25 @@ open scoped Topology
 
 namespace Metric
 
-variable {α : Type*} [PseudoEMetricSpace α]
+variable {X : Type*} [PseudoEMetricSpace X]
 
-theorem mem_hausdorffEntourage_of_hausdorffEDist_lt {s t : Set α} {δ : ℝ≥0∞}
+theorem mem_hausdorffEntourage_of_hausdorffEDist_lt {s t : Set X} {δ : ℝ≥0∞}
     (h : hausdorffEDist s t < δ) : (s, t) ∈ hausdorffEntourage {p | edist p.1 p.2 < δ} := by
   rw [hausdorffEDist_def, max_lt_iff] at h
   rw [hausdorffEntourage, Set.mem_ofPred]
   conv => enter [2, 2, 1, 1, _]; rw [edist_comm]
-  have {s t : Set α} (h : ⨆ x ∈ s, infEDist x t < δ) :
+  have {s t : Set X} (h : ⨆ x ∈ s, infEDist x t < δ) :
       s ⊆ SetRel.preimage {p | edist p.1 p.2 < δ} t := by
     intro x hx
     simpa only [infEDist, iInf_lt_iff, exists_prop] using! (le_iSup₂ x hx).trans_lt h
   exact ⟨this h.1, this h.2⟩
 
-theorem hausdorffEDist_le_of_mem_hausdorffEntourage {s t : Set α} {δ : ℝ≥0∞}
+theorem hausdorffEDist_le_of_mem_hausdorffEntourage {s t : Set X} {δ : ℝ≥0∞}
     (h : (s, t) ∈ hausdorffEntourage {p | edist p.1 p.2 ≤ δ}) : hausdorffEDist s t ≤ δ := by
   rw [hausdorffEDist_def, max_le_iff]
   rw [hausdorffEntourage, Set.mem_ofPred] at h
   conv at h => enter [2, 2, 1, 1, _]; rw [edist_comm]
-  have {s t : Set α} (h : s ⊆ SetRel.preimage {p | edist p.1 p.2 ≤ δ} t) :
+  have {s t : Set X} (h : s ⊆ SetRel.preimage {p | edist p.1 p.2 ≤ δ} t) :
       ⨆ x ∈ s, infEDist x t ≤ δ := by
     rw [iSup₂_le_iff]
     intro x hx
@@ -61,12 +61,12 @@ theorem hausdorffEDist_le_of_mem_hausdorffEntourage {s t : Set α} {δ : ℝ≥0
 
 /-- The Hausdorff pseudo emetric on the powerset of a pseudo emetric space.
 See note [reducible non-instances]. -/
-protected abbrev _root_.PseudoEMetricSpace.hausdorff : PseudoEMetricSpace (Set α) where
+protected abbrev _root_.PseudoEMetricSpace.hausdorff : PseudoEMetricSpace (Set X) where
   edist s t := hausdorffEDist s t
   edist_self _ := hausdorffEDist_self
   edist_comm _ _ := hausdorffEDist_comm
   edist_triangle _ _ _ := hausdorffEDist_triangle
-  toUniformSpace := .hausdorff α
+  toUniformSpace := .hausdorff X
   uniformity_edist := by
     refine le_antisymm
       (le_iInf₂ fun ε hε => Filter.le_principal_iff.mpr ?_)
@@ -81,38 +81,38 @@ end Metric
 
 namespace TopologicalSpace
 
-variable {α β : Type*} [EMetricSpace α] [EMetricSpace β] {s : Set α}
+variable {X Y : Type*} [EMetricSpace X] [EMetricSpace Y] {s : Set X}
 
 namespace Closeds
 
 /-- In emetric spaces, the Hausdorff edistance defines an emetric space structure
 on the type of closed subsets -/
-instance instEMetricSpace : EMetricSpace (Closeds α) where
+instance instEMetricSpace : EMetricSpace (Closeds X) where
   __ := PseudoEMetricSpace.hausdorff.induced SetLike.coe
   eq_of_edist_eq_zero {s t} h := Closeds.ext <| (s.isClosed.hausdorffEDist_zero_iff t.isClosed).1 h
 
 /-- The edistance to a closed set depends continuously on the point and the set -/
 theorem continuous_infEDist :
-    Continuous fun p : α × Closeds α => infEDist p.1 p.2 := by
+    Continuous fun p : X × Closeds X => infEDist p.1 p.2 := by
   refine continuous_of_le_add_edist 2 (by simp) ?_
   rintro ⟨x, s⟩ ⟨y, t⟩
   calc
-    infEDist x s ≤ infEDist x t + hausdorffEDist (t : Set α) s :=
+    infEDist x s ≤ infEDist x t + hausdorffEDist (t : Set X) s :=
       infEDist_le_infEDist_add_hausdorffEDist
-    _ ≤ infEDist y t + edist x y + hausdorffEDist (t : Set α) s := by
+    _ ≤ infEDist y t + edist x y + hausdorffEDist (t : Set X) s := by
       gcongr; apply infEDist_le_infEDist_add_edist
-    _ = infEDist y t + (edist x y + hausdorffEDist (s : Set α) t) := by
+    _ = infEDist y t + (edist x y + hausdorffEDist (s : Set X) t) := by
       rw [add_assoc, hausdorffEDist_comm]
     _ ≤ infEDist y t + (edist (x, s) (y, t) + edist (x, s) (y, t)) := by
       gcongr <;> apply_rules [le_max_left, le_max_right]
     _ = infEDist y t + 2 * edist (x, s) (y, t) := by rw [← mul_two, mul_comm]
 
-/-- By definition, the edistance on `Closeds α` is given by the Hausdorff edistance -/
-theorem edist_eq {s t : Closeds α} : edist s t = hausdorffEDist (s : Set α) t :=
+/-- By definition, the edistance on `Closeds X` is given by the Hausdorff edistance -/
+theorem edist_eq {s t : Closeds X} : edist s t = hausdorffEDist (s : Set X) t :=
   rfl
 
 /-- In a complete space, the type of closed subsets is complete for the Hausdorff edistance. -/
-instance instCompleteSpace [CompleteSpace α] : CompleteSpace (Closeds α) := by
+instance instCompleteSpace [CompleteSpace X] : CompleteSpace (Closeds X) := by
   /- We will show that, if a sequence of sets `s n` satisfies
     `edist (s n) (s (n+1)) < 2^{-n}`, then it converges. This is enough to guarantee
     completeness, by a standard completeness criterion.
@@ -126,8 +126,8 @@ instance instCompleteSpace [CompleteSpace α] : CompleteSpace (Closeds α) := by
     in `t0` is close to a point in `s n`. The completeness then follows from a
     standard criterion. -/
   refine EMetric.complete_of_convergent_controlled_sequences B B_pos fun s hs => ?_
-  let t0 := ⋂ n, closure (⋃ m ≥ n, s m : Set α)
-  let t : Closeds α := ⟨t0, isClosed_iInter fun _ => isClosed_closure⟩
+  let t0 := ⋂ n, closure (⋃ m ≥ n, s m : Set X)
+  let t : Closeds X := ⟨t0, isClosed_iInter fun _ => isClosed_closure⟩
   use t
   -- The inequality is written this way to agree with `edist_le_of_edist_le_geometric_of_tendsto₀`
   have I1 : ∀ n, ∀ x ∈ s n, ∃ y ∈ t0, edist x y ≤ 2 * B n := by
@@ -139,11 +139,11 @@ instance instCompleteSpace [CompleteSpace α] : CompleteSpace (Closeds α) := by
            a limit which satisfies the required properties. -/
     intro n x hx
     obtain ⟨z, hz₀, hz⟩ :
-      ∃ z : ∀ l, s (n + l), (z 0 : α) = x ∧ ∀ k, edist (z k : α) (z (k + 1) : α) ≤ B n / 2 ^ k := by
+      ∃ z : ∀ l, s (n + l), (z 0 : X) = x ∧ ∀ k, edist (z k : X) (z (k + 1) : X) ≤ B n / 2 ^ k := by
       -- We prove existence of the sequence by induction.
-      have : ∀ (l) (z : s (n + l)), ∃ z' : s (n + l + 1), edist (z : α) z' ≤ B n / 2 ^ l := by
+      have : ∀ (l) (z : s (n + l)), ∃ z' : s (n + l + 1), edist (z : X) z' ≤ B n / 2 ^ l := by
         intro l z
-        obtain ⟨z', z'_mem, hz'⟩ : ∃ z' ∈ s (n + l + 1), edist (z : α) z' < B n / 2 ^ l := by
+        obtain ⟨z', z'_mem, hz'⟩ : ∃ z' ∈ s (n + l + 1), edist (z : X) z' < B n / 2 ^ l := by
           refine exists_edist_lt_of_hausdorffEDist_lt (s := s (n + l)) z.property ?_
           simp only [ENNReal.inv_pow, div_eq_mul_inv]
           rw [← pow_add]
@@ -153,7 +153,7 @@ instance instCompleteSpace [CompleteSpace α] : CompleteSpace (Closeds α) := by
       simp only [Nat.add_zero, Nat.rec_zero, true_and]
       exact fun k => (this k _).choose_spec
     -- it follows from the previous bound that `z` is a Cauchy sequence
-    have : CauchySeq fun k => (z k : α) := cauchySeq_of_edist_le_geometric_two (B n) (B_ne_top n) hz
+    have : CauchySeq fun k => (z k : X) := cauchySeq_of_edist_le_geometric_two (B n) (B_ne_top n) hz
     -- therefore, it converges
     rcases cauchySeq_tendsto_of_complete this with ⟨y, y_lim⟩
     use y
@@ -178,12 +178,12 @@ instance instCompleteSpace [CompleteSpace α] : CompleteSpace (Closeds α) := by
             `s n` are close, this point is itself well approximated by a point `y` in `s n`,
             as required. -/
     intro n x xt0
-    have : x ∈ closure (⋃ m ≥ n, s m : Set α) := by apply mem_iInter.1 xt0 n
-    obtain ⟨z : α, hz, Dxz : edist x z < B n⟩ := EMetric.mem_closure_iff.1 this (B n) (B_pos n)
+    have : x ∈ closure (⋃ m ≥ n, s m : Set X) := by apply mem_iInter.1 xt0 n
+    obtain ⟨z : X, hz, Dxz : edist x z < B n⟩ := EMetric.mem_closure_iff.1 this (B n) (B_pos n)
     simp only [exists_prop, Set.mem_iUnion] at hz
-    obtain ⟨m : ℕ, m_ge_n : m ≥ n, hm : z ∈ (s m : Set α)⟩ := hz
-    have : hausdorffEDist (s m : Set α) (s n) < B n := hs n m n m_ge_n (le_refl n)
-    obtain ⟨y : α, hy : y ∈ (s n : Set α), Dzy : edist z y < B n⟩ :=
+    obtain ⟨m : ℕ, m_ge_n : m ≥ n, hm : z ∈ (s m : Set X)⟩ := hz
+    have : hausdorffEDist (s m : Set X) (s n) < B n := hs n m n m_ge_n (le_refl n)
+    obtain ⟨y : X, hy : y ∈ (s n : Set X), Dzy : edist z y < B n⟩ :=
       exists_edist_lt_of_hausdorffEDist_lt hm this
     exact
       ⟨y, hy,
@@ -205,13 +205,13 @@ instance instCompleteSpace [CompleteSpace α] : CompleteSpace (Closeds α) := by
     ((tendsto_order.1 this).2 ε εpos).exists_forall_of_atTop
   exact ⟨N, fun n hn => lt_of_le_of_lt (main n) (hN n hn)⟩
 
-theorem isometry_singleton : Isometry ({·} : α → Closeds α) :=
+theorem isometry_singleton : Isometry ({·} : X → Closeds X) :=
   fun _ _ => hausdorffEDist_singleton
 
-theorem lipschitz_sup : LipschitzWith 1 fun p : Closeds α × Closeds α => p.1 ⊔ p.2 :=
+theorem lipschitz_sup : LipschitzWith 1 fun p : Closeds X × Closeds X => p.1 ⊔ p.2 :=
   .of_edist_le fun _ _ => hausdorffEDist_union_le
 
-theorem lipschitz_prod : LipschitzWith 1 fun p : Closeds α × Closeds β => p.1 ×ˢ p.2 :=
+theorem lipschitz_prod : LipschitzWith 1 fun p : Closeds X × Closeds Y => p.1 ×ˢ p.2 :=
   .of_edist_le fun _ _ => hausdorffEDist_prod_le
 
 end Closeds
@@ -220,30 +220,30 @@ namespace Compacts
 
 /-- In an emetric space, the type of compact subsets is an emetric space,
 where the edistance is the Hausdorff edistance -/
-instance instEMetricSpace : EMetricSpace (Compacts α) where
+instance instEMetricSpace : EMetricSpace (Compacts X) where
   /- Since the topology on `Compacts` is not defeq to the one induced by
   `UniformSpace.hausdorff`, we replace the uniformity by `Compacts.uniformSpace`, which has
   the right topology. -/
   __ := (PseudoEMetricSpace.hausdorff.induced SetLike.coe).replaceUniformity <| by rfl
   eq_of_edist_eq_zero {s t} h := Compacts.ext <| by
-    have : closure (s : Set α) = closure t := hausdorffEDist_zero_iff_closure_eq_closure.1 h
+    have : closure (s : Set X) = closure t := hausdorffEDist_zero_iff_closure_eq_closure.1 h
     rwa [s.isCompact.isClosed.closure_eq, t.isCompact.isClosed.closure_eq] at this
 
-theorem edist_eq {s t : Compacts α} : edist s t = hausdorffEDist (s : Set α) t :=
+theorem edist_eq {s t : Compacts X} : edist s t = hausdorffEDist (s : Set X) t :=
   rfl
 
-theorem isometry_toCloseds : Isometry (Compacts.toCloseds (α := α)) :=
+theorem isometry_toCloseds : Isometry (Compacts.toCloseds (X := X)) :=
   fun _ _ => rfl
 
-theorem isometry_singleton : Isometry ({·} : α → Compacts α) :=
+theorem isometry_singleton : Isometry ({·} : X → Compacts X) :=
   fun _ _ => hausdorffEDist_singleton
 
 theorem lipschitz_sup :
-    LipschitzWith 1 fun p : Compacts α × Compacts α => p.1 ⊔ p.2 :=
+    LipschitzWith 1 fun p : Compacts X × Compacts X => p.1 ⊔ p.2 :=
   .of_edist_le fun _ _ => hausdorffEDist_union_le
 
 theorem lipschitz_prod :
-    LipschitzWith 1 fun p : Compacts α × Compacts β => p.1 ×ˢ p.2 :=
+    LipschitzWith 1 fun p : Compacts X × Compacts Y => p.1 ×ˢ p.2 :=
   .of_edist_le fun _ _ => hausdorffEDist_prod_le
 
 end Compacts
@@ -252,31 +252,31 @@ namespace NonemptyCompacts
 
 /-- In an emetric space, the type of non-empty compact subsets is an emetric space,
 where the edistance is the Hausdorff edistance -/
-instance instEMetricSpace : EMetricSpace (NonemptyCompacts α) where
+instance instEMetricSpace : EMetricSpace (NonemptyCompacts X) where
   /- Since the topology on `NonemptyCompacts` is not defeq to the one induced by
   `UniformSpace.hausdorff`, we replace the uniformity by `NonemptyCompacts.uniformSpace`, which has
   the right topology. -/
   __ := (PseudoEMetricSpace.hausdorff.induced SetLike.coe).replaceUniformity <| by rfl
   eq_of_edist_eq_zero {s t} h := NonemptyCompacts.ext <| by
-    have : closure (s : Set α) = closure t := hausdorffEDist_zero_iff_closure_eq_closure.1 h
+    have : closure (s : Set X) = closure t := hausdorffEDist_zero_iff_closure_eq_closure.1 h
     rwa [s.isCompact.isClosed.closure_eq, t.isCompact.isClosed.closure_eq] at this
 
 /-- `NonemptyCompacts.toCloseds` is an isometry -/
-theorem isometry_toCloseds : Isometry (@NonemptyCompacts.toCloseds α _ _) :=
+theorem isometry_toCloseds : Isometry (@NonemptyCompacts.toCloseds X _ _) :=
   fun _ _ => rfl
 
-theorem isometry_toCompacts : Isometry (NonemptyCompacts.toCompacts (α := α)) :=
+theorem isometry_toCompacts : Isometry (NonemptyCompacts.toCompacts (X := X)) :=
   fun _ _ => rfl
 
-theorem isometry_singleton : Isometry ({·} : α → NonemptyCompacts α) :=
+theorem isometry_singleton : Isometry ({·} : X → NonemptyCompacts X) :=
   fun _ _ => hausdorffEDist_singleton
 
 theorem lipschitz_sup :
-    LipschitzWith 1 fun p : NonemptyCompacts α × NonemptyCompacts α => p.1 ⊔ p.2 :=
+    LipschitzWith 1 fun p : NonemptyCompacts X × NonemptyCompacts X => p.1 ⊔ p.2 :=
   .of_edist_le fun _ _ => hausdorffEDist_union_le
 
 theorem lipschitz_prod :
-    LipschitzWith 1 fun p : NonemptyCompacts α × NonemptyCompacts β => p.1 ×ˢ p.2 :=
+    LipschitzWith 1 fun p : NonemptyCompacts X × NonemptyCompacts Y => p.1 ×ˢ p.2 :=
   .of_edist_le fun _ _ => hausdorffEDist_prod_le
 
 end NonemptyCompacts
@@ -285,32 +285,32 @@ end TopologicalSpace
 
 namespace TopologicalSpace.NonemptyCompacts
 
-variable {α : Type*} [MetricSpace α]
+variable {X : Type*} [MetricSpace X]
 
-/-- `NonemptyCompacts α` inherits a metric space structure, as the Hausdorff
+/-- `NonemptyCompacts X` inherits a metric space structure, as the Hausdorff
 edistance between two such sets is finite. -/
-instance : MetricSpace (NonemptyCompacts α) :=
+instance : MetricSpace (NonemptyCompacts X) :=
   EMetricSpace.toMetricSpace fun x y =>
     Metric.hausdorffEDist_ne_top_of_nonempty_of_bounded x.nonempty y.nonempty x.isCompact.isBounded
       y.isCompact.isBounded
 
-/-- The distance on `NonemptyCompacts α` is the Hausdorff distance, by construction -/
-theorem dist_eq {x y : NonemptyCompacts α} : dist x y = hausdorffDist (x : Set α) y :=
+/-- The distance on `NonemptyCompacts X` is the Hausdorff distance, by construction -/
+theorem dist_eq {x y : NonemptyCompacts X} : dist x y = hausdorffDist (x : Set X) y :=
   rfl
 
-theorem lipschitz_infDist_const (x : α) :
-    LipschitzWith 1 fun s : NonemptyCompacts α => infDist x s :=
+theorem lipschitz_infDist_const (x : X) :
+    LipschitzWith 1 fun s : NonemptyCompacts X => infDist x s :=
   LipschitzWith.of_le_add fun s t => by
     rw [dist_comm]
     exact infDist_le_infDist_add_hausdorffDist (edist_ne_top t s)
 
-theorem lipschitz_infDist : LipschitzWith 2 fun p : α × NonemptyCompacts α => infDist p.1 p.2 := by
+theorem lipschitz_infDist : LipschitzWith 2 fun p : X × NonemptyCompacts X => infDist p.1 p.2 := by
   rw [← one_add_one_eq_two]
   exact LipschitzWith.uncurry
-    (fun s : NonemptyCompacts α => lipschitz_infDist_pt (s : Set α)) lipschitz_infDist_const
+    (fun s : NonemptyCompacts X => lipschitz_infDist_pt (s : Set X)) lipschitz_infDist_const
 
 theorem uniformContinuous_infDist :
-    UniformContinuous fun p : α × NonemptyCompacts α => infDist p.1 p.2 :=
+    UniformContinuous fun p : X × NonemptyCompacts X => infDist p.1 p.2 :=
   lipschitz_infDist.uniformContinuous
 
 end TopologicalSpace.NonemptyCompacts

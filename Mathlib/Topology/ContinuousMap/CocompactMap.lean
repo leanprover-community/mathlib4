@@ -30,11 +30,11 @@ when the codomain is Hausdorff (see `CocompactMap.tendsto_of_forall_preimage` an
 
 Cocompact maps thus generalise proper maps, with which they correspond when the codomain is
 Hausdorff. -/
-structure CocompactMap (α : Type u) (β : Type v) [TopologicalSpace α] [TopologicalSpace β] :
+structure CocompactMap (X : Type u) (Y : Type v) [TopologicalSpace X] [TopologicalSpace Y] :
     Type max u v
-    extends ContinuousMap α β where
-  /-- The cocompact filter on `α` tends to the cocompact filter on `β` under the function -/
-  cocompact_tendsto' : Tendsto toFun (cocompact α) (cocompact β)
+    extends ContinuousMap X Y where
+  /-- The cocompact filter on `X` tends to the cocompact filter on `Y` under the function -/
+  cocompact_tendsto' : Tendsto toFun (cocompact X) (cocompact Y)
 
 section
 
@@ -49,9 +49,9 @@ class CocompactMapClass (F : Type*) (α β : outParam Type*) [TopologicalSpace �
 export CocompactMapClass (cocompact_tendsto)
 
 /-- Turn a bundled morphism with a `CocompactMapClass` instance into a `CocompactMap`. -/
-def CocompactMap.ofClass {F α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
-    [FunLike F α β] [CocompactMapClass F α β] (f : F) :
-    CocompactMap α β :=
+def CocompactMap.ofClass {F X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    [FunLike F X Y] [CocompactMapClass F X Y] (f : F) :
+    CocompactMap X Y :=
   { ContinuousMap.ofClass f with
     cocompact_tendsto' := cocompact_tendsto f }
 
@@ -64,36 +64,36 @@ namespace CocompactMap
 
 section Basics
 
-variable {α β γ δ : Type*} [TopologicalSpace α] [TopologicalSpace β] [TopologicalSpace γ]
-  [TopologicalSpace δ]
+variable {X Y Z W : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+  [TopologicalSpace W]
 
 @[macro_inline]
-instance : FunLike (CocompactMap α β) α β where
+instance : FunLike (CocompactMap X Y) X Y where
   coe f := f.toFun
   coe_injective f g h := by
     obtain ⟨⟨_, _⟩, _⟩ := f
     obtain ⟨⟨_, _⟩, _⟩ := g
     congr
 
-instance : CocompactMapClass (CocompactMap α β) α β where
+instance : CocompactMapClass (CocompactMap X Y) X Y where
   map_continuous f := f.continuous_toFun
   cocompact_tendsto f := f.cocompact_tendsto'
 
 @[simp]
-protected theorem coe_ofClass {F : Type*} [FunLike F α β] [CocompactMapClass F α β] (f : F) :
+protected theorem coe_ofClass {F : Type*} [FunLike F X Y] [CocompactMapClass F X Y] (f : F) :
     ⇑(ofClass f) = f := rfl
 
 @[simp]
-theorem coe_toContinuousMap {f : CocompactMap α β} : (f.toContinuousMap : α → β) = f :=
+theorem coe_toContinuousMap {f : CocompactMap X Y} : (f.toContinuousMap : X → Y) = f :=
   rfl
 
 @[ext]
-theorem ext {f g : CocompactMap α β} (h : ∀ x, f x = g x) : f = g :=
+theorem ext {f g : CocompactMap X Y} (h : ∀ x, f x = g x) : f = g :=
   DFunLike.ext _ _ h
 
 /-- Copy of a `CocompactMap` with a new `toFun` equal to the old one. Useful
 to fix definitional equalities. -/
-protected def copy (f : CocompactMap α β) (f' : α → β) (h : f' = f) : CocompactMap α β where
+protected def copy (f : CocompactMap X Y) (f' : X → Y) (h : f' = f) : CocompactMap X Y where
   toFun := f'
   continuous_toFun := by
     rw [h]
@@ -103,68 +103,68 @@ protected def copy (f : CocompactMap α β) (f' : α → β) (h : f' = f) : Coco
     exact f.cocompact_tendsto'
 
 @[simp]
-theorem coe_copy (f : CocompactMap α β) (f' : α → β) (h : f' = f) : ⇑(f.copy f' h) = f' :=
+theorem coe_copy (f : CocompactMap X Y) (f' : X → Y) (h : f' = f) : ⇑(f.copy f' h) = f' :=
   rfl
 
-theorem copy_eq (f : CocompactMap α β) (f' : α → β) (h : f' = f) : f.copy f' h = f :=
+theorem copy_eq (f : CocompactMap X Y) (f' : X → Y) (h : f' = f) : f.copy f' h = f :=
   DFunLike.ext' h
 
 @[simp]
-theorem coe_mk (f : C(α, β)) (h : Tendsto f (cocompact α) (cocompact β)) :
-    ⇑(⟨f, h⟩ : CocompactMap α β) = f :=
+theorem coe_mk (f : C(X, Y)) (h : Tendsto f (cocompact X) (cocompact Y)) :
+    ⇑(⟨f, h⟩ : CocompactMap X Y) = f :=
   rfl
 
 section
 
-variable (α)
+variable (X)
 
 /-- The identity as a cocompact continuous map. -/
-protected def id : CocompactMap α α :=
+protected def id : CocompactMap X X :=
   ⟨ContinuousMap.id _, tendsto_id⟩
 
 @[simp, norm_cast]
-theorem coe_id : ⇑(CocompactMap.id α) = id :=
+theorem coe_id : ⇑(CocompactMap.id X) = id :=
   rfl
 
 end
 
-instance : Inhabited (CocompactMap α α) :=
-  ⟨CocompactMap.id α⟩
+instance : Inhabited (CocompactMap X X) :=
+  ⟨CocompactMap.id X⟩
 
 /-- The composition of cocompact continuous maps, as a cocompact continuous map. -/
-def comp (f : CocompactMap β γ) (g : CocompactMap α β) : CocompactMap α γ :=
+def comp (f : CocompactMap Y Z) (g : CocompactMap X Y) : CocompactMap X Z :=
   ⟨f.toContinuousMap.comp g.toContinuousMap, (cocompact_tendsto f).comp (cocompact_tendsto g)⟩
 
 @[simp]
-theorem coe_comp (f : CocompactMap β γ) (g : CocompactMap α β) : ⇑(comp f g) = f ∘ g :=
+theorem coe_comp (f : CocompactMap Y Z) (g : CocompactMap X Y) : ⇑(comp f g) = f ∘ g :=
   rfl
 
 @[simp]
-theorem comp_apply (f : CocompactMap β γ) (g : CocompactMap α β) (a : α) : comp f g a = f (g a) :=
+theorem comp_apply (f : CocompactMap Y Z) (g : CocompactMap X Y) (a : X) : comp f g a = f (g a) :=
   rfl
 
 @[simp]
-theorem comp_assoc (f : CocompactMap γ δ) (g : CocompactMap β γ) (h : CocompactMap α β) :
+theorem comp_assoc (f : CocompactMap Z W) (g : CocompactMap Y Z) (h : CocompactMap X Y) :
     (f.comp g).comp h = f.comp (g.comp h) :=
   rfl
 
 @[simp]
-theorem id_comp (f : CocompactMap α β) : (CocompactMap.id _).comp f = f :=
+theorem id_comp (f : CocompactMap X Y) : (CocompactMap.id _).comp f = f :=
   ext fun _ => rfl
 
 @[simp]
-theorem comp_id (f : CocompactMap α β) : f.comp (CocompactMap.id _) = f :=
+theorem comp_id (f : CocompactMap X Y) : f.comp (CocompactMap.id _) = f :=
   ext fun _ => rfl
 
-theorem tendsto_of_forall_preimage {f : α → β} (h : ∀ s, IsCompact s → IsCompact (f ⁻¹' s)) :
-    Tendsto f (cocompact α) (cocompact β) := fun s hs =>
+theorem tendsto_of_forall_preimage {f : X → Y} (h : ∀ s, IsCompact s → IsCompact (f ⁻¹' s)) :
+    Tendsto f (cocompact X) (cocompact Y) := fun s hs =>
   match mem_cocompact.mp hs with
   | ⟨t, ht, hts⟩ =>
     mem_map.mpr (mem_cocompact.mpr ⟨f ⁻¹' t, h t ht, by simpa using preimage_mono hts⟩)
 
 /-- Preimages of compact closed sets are compact under a cocompact continuous map. -/
-theorem isCompact_preimage_of_isClosed (f : CocompactMap α β)
-    ⦃s : Set β⦄ (hs : IsCompact s) (h's : IsClosed s) :
+theorem isCompact_preimage_of_isClosed (f : CocompactMap X Y)
+    ⦃s : Set Y⦄ (hs : IsCompact s) (h's : IsClosed s) :
     IsCompact (f ⁻¹' s) := by
   obtain ⟨t, ht, hts⟩ :=
     mem_cocompact'.mp
@@ -178,7 +178,7 @@ theorem isCompact_preimage_of_isClosed (f : CocompactMap α β)
 
 /-- If the codomain is Hausdorff, preimages of compact sets are compact under a cocompact
 continuous map. -/
-theorem isCompact_preimage [T2Space β] (f : CocompactMap α β) ⦃s : Set β⦄ (hs : IsCompact s) :
+theorem isCompact_preimage [T2Space Y] (f : CocompactMap X Y) ⦃s : Set Y⦄ (hs : IsCompact s) :
     IsCompact (f ⁻¹' s) :=
   isCompact_preimage_of_isClosed f hs hs.isClosed
 
@@ -188,8 +188,8 @@ end CocompactMap
 
 /-- A homeomorphism is a cocompact map. -/
 @[simps]
-def Homeomorph.toCocompactMap {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
-    (f : α ≃ₜ β) : CocompactMap α β where
+def Homeomorph.toCocompactMap {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (f : X ≃ₜ Y) : CocompactMap X Y where
   toFun := f
   continuous_toFun := f.continuous
   cocompact_tendsto' := by

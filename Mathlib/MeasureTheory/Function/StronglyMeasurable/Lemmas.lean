@@ -26,11 +26,11 @@ public section
 
 open MeasureTheory Filter Set ENNReal NNReal
 
-variable {α β γ : Type*} {m : MeasurableSpace α} {μ : Measure α} [TopologicalSpace β]
-  [TopologicalSpace γ] {f g : α → β}
+variable {α X Y : Type*} {m : MeasurableSpace α} {μ : Measure α} [TopologicalSpace X]
+  [TopologicalSpace Y] {f g : α → X}
 
 @[fun_prop]
-lemma aestronglyMeasurable_dirac [MeasurableSingletonClass α] {a : α} {f : α → β} :
+lemma aestronglyMeasurable_dirac [MeasurableSingletonClass α] {a : α} {f : α → X} :
     AEStronglyMeasurable f (Measure.dirac a) :=
   ⟨fun _ ↦ f a, stronglyMeasurable_const, ae_eq_dirac f⟩
 
@@ -42,7 +42,7 @@ theorem MeasureTheory.AEStronglyMeasurable.comp_measurePreserving
 
 theorem MeasureTheory.MeasurePreserving.aestronglyMeasurable_comp_iff {β : Type*}
     {f : α → β} {mα : MeasurableSpace α} {μa : Measure α} {mβ : MeasurableSpace β} {μb : Measure β}
-    (hf : MeasurePreserving f μa μb) (h₂ : MeasurableEmbedding f) {g : β → γ} :
+    (hf : MeasurePreserving f μa μb) (h₂ : MeasurableEmbedding f) {g : β → Y} :
     AEStronglyMeasurable (g ∘ f) μa ↔ AEStronglyMeasurable g μb := by
   rw [← hf.map_eq, h₂.aestronglyMeasurable_map_iff]
 

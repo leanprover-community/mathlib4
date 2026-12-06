@@ -180,11 +180,11 @@ theorem continuousWithinAt (e : A ≃A[R] B) {S : Set A} {a : A} :
     ContinuousWithinAt e S a :=
   e.continuous.continuousWithinAt
 
-theorem comp_continuous_iff {α : Type*} [TopologicalSpace α] (e : A ≃A[R] B) {f : α → A} :
+theorem comp_continuous_iff {X : Type*} [TopologicalSpace X] (e : A ≃A[R] B) {f : X → A} :
     Continuous (e ∘ f) ↔ Continuous f :=
   e.toHomeomorph.comp_continuous_iff
 
-theorem comp_continuous_iff' {β : Type*} [TopologicalSpace β] (e : A ≃A[R] B) {g : B → β} :
+theorem comp_continuous_iff' {X : Type*} [TopologicalSpace X] (e : A ≃A[R] B) {g : B → X} :
     Continuous (g ∘ e) ↔ Continuous g :=
   e.toHomeomorph.comp_continuous_iff'
 

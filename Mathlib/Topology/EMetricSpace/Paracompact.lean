@@ -29,7 +29,7 @@ metric space, paracompact space, normal space
 
 public section
 
-variable {α : Type*}
+variable {X : Type*}
 
 open ENNReal Set
 
@@ -40,7 +40,7 @@ namespace Metric
 -- See note [lower instance priority]
 /-- A `PseudoEMetricSpace` is always a paracompact space.
 Formalization is based on [MR0236876]. -/
-instance (priority := 100) instParacompactSpace [PseudoEMetricSpace α] : ParacompactSpace α := by
+instance (priority := 100) instParacompactSpace [PseudoEMetricSpace X] : ParacompactSpace X := by
   /- We start with trivial observations about `1 / 2 ^ k`. Here and below we use `1 / 2 ^ k` in
     the comments and `2⁻¹ ^ k` in the code. -/
   have pow_pos : ∀ k : ℕ, (0 : ℝ≥0∞) < 2⁻¹ ^ k := fun k =>
@@ -49,17 +49,17 @@ instance (priority := 100) instParacompactSpace [PseudoEMetricSpace α] : Paraco
     pow_le_pow_right_of_le_one' (ENNReal.inv_le_one.2 ENNReal.one_lt_two.le) h
   have h2pow : ∀ n : ℕ, 2 * (2⁻¹ : ℝ≥0∞) ^ (n + 1) = 2⁻¹ ^ n := fun n => by
     simp [pow_succ', ← mul_assoc, ENNReal.mul_inv_cancel two_ne_zero ofNat_ne_top]
-  -- Consider an open covering `S : Set (Set α)`
+  -- Consider an open covering `S : Set (Set X)`
   refine ⟨fun ι s ho hcov => ?_⟩
   simp only [iUnion_eq_univ_iff] at hcov
   -- choose a well-founded order on `S`
   obtain ⟨_, wf⟩ := exists_wellFoundedLT ι
   -- Let `ind x` be the minimal index `s : S` such that `x ∈ s`.
-  let ind (x : α) : ι := wellFounded_lt.min { i : ι | x ∈ s i } (hcov x)
+  let ind (x : X) : ι := wellFounded_lt.min { i : ι | x ∈ s i } (hcov x)
   have mem_ind (x) : x ∈ s (ind x) := wellFounded_lt.min_mem {i : ι | x ∈ s i} (hcov x)
   have notMem_of_lt_ind {x i} (hlt : i < ind x) (hxi : x ∈ s i) : False :=
     wellFounded_lt.not_lt_min {i | x ∈ s i} hxi hlt
-  /- The refinement `D : ℕ → ι → Set α` is defined recursively. For each `n` and `i`, `D n i`
+  /- The refinement `D : ℕ → ι → Set X` is defined recursively. For each `n` and `i`, `D n i`
     is the union of balls `ball x (1 / 2 ^ n)` over all points `x` such that
 
     * `ind x = i`;
@@ -68,16 +68,16 @@ instance (priority := 100) instParacompactSpace [PseudoEMetricSpace α] : Paraco
 
     We define this sequence using `Nat.strongRec`, then restate it as `Dn` and `memD`.
   -/
-  set D : ℕ → ι → Set α :=
+  set D : ℕ → ι → Set X :=
     Nat.strongRec fun n D' i ↦
-      ⋃ (x : α) (hxs : ind x = i) (hb : eball x (3 * 2⁻¹ ^ n) ⊆ s i) (hlt :
+      ⋃ (x : X) (hxs : ind x = i) (hb : eball x (3 * 2⁻¹ ^ n) ⊆ s i) (hlt :
         ∀ (m : ℕ) (H : m < n), ∀ (j : ι), x ∉ D' m H j), eball x (2⁻¹ ^ n) with hD
-  have Dn (n i) : D n i = ⋃ (x : α) (hxs : ind x = i) (hb : eball x (3 * 2⁻¹ ^ n) ⊆ s i)
+  have Dn (n i) : D n i = ⋃ (x : X) (hxs : ind x = i) (hb : eball x (3 * 2⁻¹ ^ n) ⊆ s i)
       (hlt : ∀ m < n, ∀ (j : ι), x ∉ D m j), eball x (2⁻¹ ^ n) := by
     simp only [hD]
     rw [Nat.strongRec_eq]
   have memD {n i y} :
-      y ∈ D n i ↔ ∃ x : α, ind x = i ∧ eball x (3 * 2⁻¹ ^ n) ⊆ s i ∧
+      y ∈ D n i ↔ ∃ x : X, ind x = i ∧ eball x (3 * 2⁻¹ ^ n) ⊆ s i ∧
         (∀ m < n, ∀ (j : ι), x ∉ D m j) ∧ edist y x < 2⁻¹ ^ n := by
     rw [Dn n i]
     simp only [mem_iUnion, mem_eball, exists_prop]
@@ -164,6 +164,6 @@ instance (priority := 100) instParacompactSpace [PseudoEMetricSpace α] : Paraco
     refine ⟨I.1, ?_, I.2, hI, rfl⟩
     exact not_lt.1 fun hlt => (Hgt I.1 hlt I.2).le_bot hI.choose_spec
 
-theorem t4Space [EMetricSpace α] : T4Space α := inferInstance
+theorem t4Space [EMetricSpace X] : T4Space X := inferInstance
 
 end Metric

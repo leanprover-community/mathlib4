@@ -193,8 +193,8 @@ theorem IsSeparable.exists_countable_dense_subset [PseudoMetrizableSpace X]
   exact mem_biUnion hyt (SetRel.symmetrize_subset_inv hyx)
 
 /-- A compact set is separable. -/
-theorem _root_.IsCompact.isSeparable {α : Type*} [TopologicalSpace α] [PseudoMetrizableSpace α]
-    {s : Set α} (hs : IsCompact s) : IsSeparable s :=
+theorem _root_.IsCompact.isSeparable {X : Type*} [TopologicalSpace X] [PseudoMetrizableSpace X]
+    {s : Set X} (hs : IsCompact s) : IsSeparable s :=
   haveI : CompactSpace s := isCompact_iff_compactSpace.mp hs
   .of_subtype s
 

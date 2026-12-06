@@ -23,7 +23,7 @@ open Set
 
 universe u v w
 
-variable {α : Type u} {β : Type v}
+variable {X : Type u} {β : Type v}
 
 namespace BoundedContinuousFunction
 
@@ -31,27 +31,27 @@ namespace BoundedContinuousFunction
 ### Star structures
 
 In this section, if `β` is a normed ⋆-group, then so is the space of bounded
-continuous functions from `α` to `β`, by using the star operation pointwise.
+continuous functions from `X` to `β`, by using the star operation pointwise.
 
 If `𝕜` is normed field and a ⋆-ring over which `β` is a normed algebra and a
-star module, then the space of bounded continuous functions from `α` to `β`
+star module, then the space of bounded continuous functions from `X` to `β`
 is a star module.
 
-If `β` is a ⋆-ring in addition to being a normed ⋆-group, then `α →ᵇ β`
+If `β` is a ⋆-ring in addition to being a normed ⋆-group, then `X →ᵇ β`
 inherits a ⋆-ring structure.
 
-In summary, if `β` is a C⋆-algebra over `𝕜`, then so is `α →ᵇ β`; note that
+In summary, if `β` is a C⋆-algebra over `𝕜`, then so is `X →ᵇ β`; note that
 completeness is guaranteed when `β` is complete (see
 `BoundedContinuousFunction.complete`). -/
 
 section NormedAddCommGroup
 
-variable {𝕜 : Type*} [NormedField 𝕜] [StarRing 𝕜] [TopologicalSpace α] [SeminormedAddCommGroup β]
+variable {𝕜 : Type*} [NormedField 𝕜] [StarRing 𝕜] [TopologicalSpace X] [SeminormedAddCommGroup β]
   [StarAddMonoid β] [NormedStarGroup β]
 
 variable [NormedSpace 𝕜 β] [StarModule 𝕜 β]
 
-instance instStarAddMonoid : StarAddMonoid (α →ᵇ β) where
+instance instStarAddMonoid : StarAddMonoid (X →ᵇ β) where
   star f := f.comp star starNormedAddGroupHom.lipschitzWith
   star_involutive f := ext fun x => star_star (f x)
   star_add f g := ext fun x => star_add (f x) (g x)
@@ -59,31 +59,31 @@ instance instStarAddMonoid : StarAddMonoid (α →ᵇ β) where
 /-- The right-hand side of this equality can be parsed `star ∘ ⇑f` because of the
 instance `Pi.instStarForAll`. Upon inspecting the goal, one sees `⊢ ↑(star f) = star ↑f`. -/
 @[simp]
-theorem coe_star (f : α →ᵇ β) : ⇑(star f) = star (⇑f) := rfl
+theorem coe_star (f : X →ᵇ β) : ⇑(star f) = star (⇑f) := rfl
 
 @[simp]
-theorem star_apply (f : α →ᵇ β) (x : α) : star f x = star (f x) := rfl
+theorem star_apply (f : X →ᵇ β) (x : X) : star f x = star (f x) := rfl
 
-instance instNormedStarGroup : NormedStarGroup (α →ᵇ β) where
+instance instNormedStarGroup : NormedStarGroup (X →ᵇ β) where
   norm_star_le f := by simp only [norm_eq, star_apply, norm_star, le_of_eq]
 
-instance instStarModule : StarModule 𝕜 (α →ᵇ β) where
+instance instStarModule : StarModule 𝕜 (X →ᵇ β) where
   star_smul k f := ext fun x => star_smul k (f x)
 
 end NormedAddCommGroup
 
 section CStarRing
 
-variable [TopologicalSpace α]
+variable [TopologicalSpace X]
 variable [NonUnitalNormedRing β] [StarRing β]
 
-instance instStarRing [NormedStarGroup β] : StarRing (α →ᵇ β) where
+instance instStarRing [NormedStarGroup β] : StarRing (X →ᵇ β) where
   __ := instStarAddMonoid
   star_mul f g := ext fun x ↦ star_mul (f x) (g x)
 
 variable [CStarRing β]
 
-instance instCStarRing : CStarRing (α →ᵇ β) where
+instance instCStarRing : CStarRing (X →ᵇ β) where
   norm_mul_self_le f := by
     rw [← sq, ← Real.le_sqrt (norm_nonneg _) (norm_nonneg _), norm_le (Real.sqrt_nonneg _)]
     intro x
@@ -94,19 +94,19 @@ end CStarRing
 
 section NormedAlgebra
 
-variable (𝕜 : Type*) [NormedField 𝕜] [TopologicalSpace α]
+variable (𝕜 : Type*) [NormedField 𝕜] [TopologicalSpace X]
   [NormedRing β] [NormedAlgebra 𝕜 β] [StarAddMonoid β] [NormedStarGroup β]
 
 /-- The ⋆-algebra-homomorphism forgetting that a bounded continuous function is bounded. -/
 @[simps!]
-def toContinuousMapStarₐ : (α →ᵇ β) →⋆ₐ[𝕜] C(α, β) := { toContinuousMapₐ 𝕜 with
+def toContinuousMapStarₐ : (X →ᵇ β) →⋆ₐ[𝕜] C(X, β) := { toContinuousMapₐ 𝕜 with
   map_star' _ := rfl }
 
-lemma toContinuousMapStarₐ_apply_apply (f : α →ᵇ β) (a : α) :
+lemma toContinuousMapStarₐ_apply_apply (f : X →ᵇ β) (a : X) :
     toContinuousMapStarₐ 𝕜 f a = f a := rfl
 
 @[simp]
-theorem coe_toContinuousMapStarₐ (f : α →ᵇ β) : (f.toContinuousMapStarₐ 𝕜 : α → β) = f := rfl
+theorem coe_toContinuousMapStarₐ (f : X →ᵇ β) : (f.toContinuousMapStarₐ 𝕜 : X → β) = f := rfl
 
 end NormedAlgebra
 

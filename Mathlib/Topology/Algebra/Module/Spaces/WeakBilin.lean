@@ -56,7 +56,7 @@ open Filter
 
 open Topology
 
-variable {α 𝕜 𝕝 E F : Type*}
+variable {X 𝕜 𝕝 E F : Type*}
 
 section WeakTopology
 
@@ -142,7 +142,7 @@ theorem eval_continuous (y : F) : Continuous (pairing B · y) := by
   fun_prop
 
 @[fun_prop]
-theorem continuous_of_continuous_eval [TopologicalSpace α] {g : α → WeakBilin B}
+theorem continuous_of_continuous_eval [TopologicalSpace X] {g : X → WeakBilin B}
     (h : ∀ y, Continuous fun a => pairing B (g a) y) : Continuous g :=
   IsWeak.continuous_of_continuous_eval (pairing B) h
 
@@ -153,7 +153,7 @@ theorem isEmbedding {B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜} (hB : Function.Inje
   IsWeak.isEmbedding hB
 
 @[deprecated IsWeak.tendsto_iff_forall_eval_tendsto +typeChanged (since := "2026-10-30")]
-theorem tendsto_iff_forall_eval_tendsto {l : Filter α} {f : α → WeakBilin B} {x : WeakBilin B}
+theorem tendsto_iff_forall_eval_tendsto {l : Filter X} {f : X → WeakBilin B} {x : WeakBilin B}
     (hB : Function.Injective B) :
     Tendsto f l (𝓝 x) ↔ ∀ y, Tendsto (fun i => pairing B (f i) y) l (𝓝 (pairing B x y)) :=
   IsWeak.tendsto_iff_forall_eval_tendsto (pairing_injective hB)

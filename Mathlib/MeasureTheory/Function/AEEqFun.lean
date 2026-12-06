@@ -78,7 +78,7 @@ open Set Filter TopologicalSpace ENNReal MeasureTheory Function
 
 open scoped Topology
 
-variable {α β γ δ : Type*} [MeasurableSpace α] {μ ν : Measure α}
+variable {α β γ X : Type*} [MeasurableSpace α] {μ ν : Measure α}
 
 namespace MeasureTheory
 
@@ -109,7 +109,7 @@ notation:25 α " →ₘ[" μ "] " β => AEEqFun α β μ
 
 end MeasurableSpace
 
-variable [TopologicalSpace δ]
+variable [TopologicalSpace X]
 
 namespace AEEqFun
 
@@ -118,7 +118,7 @@ variable [TopologicalSpace β]
 
 /-- Construct the equivalence class `[f]` of an almost everywhere measurable function `f`, based
 on the equivalence relation of being almost everywhere equal. -/
-def mk {β : Type*} [TopologicalSpace β] (f : α → β) (hf : AEStronglyMeasurable f μ) : α →ₘ[μ] β :=
+def mk {X : Type*} [TopologicalSpace X] (f : α → X) (hf : AEStronglyMeasurable f μ) : α →ₘ[μ] X :=
   Quotient.mk'' ⟨f, hf⟩
 
 open scoped Classical in
@@ -245,7 +245,7 @@ theorem compQuasiMeasurePreserving_id (g : β →ₘ[ν] γ) :
   exact coeFn_compQuasiMeasurePreserving _ _
 
 theorem compQuasiMeasurePreserving_comp {γ : Type*} {mγ : MeasurableSpace γ}
-    {ξ : Measure γ} (g : γ →ₘ[ξ] δ) {f : β → γ} (hf : QuasiMeasurePreserving f ν ξ) {f' : α → β}
+    {ξ : Measure γ} (g : γ →ₘ[ξ] X) {f : β → γ} (hf : QuasiMeasurePreserving f ν ξ) {f' : α → β}
     (hf' : QuasiMeasurePreserving f' μ ν) :
     compQuasiMeasurePreserving g (f ∘ f') (hf.comp hf') =
     compQuasiMeasurePreserving (compQuasiMeasurePreserving g f hf) f' hf' := by
@@ -303,7 +303,7 @@ theorem compMeasurePreserving_id (g : β →ₘ[ν] γ) :
   compQuasiMeasurePreserving_id _
 
 theorem compMeasurePreserving_comp {γ : Type*} {mγ : MeasurableSpace γ}
-    {ξ : Measure γ} (g : γ →ₘ[ξ] δ) {f : β → γ} (hf : MeasurePreserving f ν ξ) {f' : α → β}
+    {ξ : Measure γ} (g : γ →ₘ[ξ] X) {f : β → γ} (hf : MeasurePreserving f ν ξ) {f' : α → β}
     (hf' : MeasurePreserving f' μ ν) :
     compMeasurePreserving g (f ∘ f') (hf.comp hf') =
     compMeasurePreserving (compMeasurePreserving g f hf) f' hf' :=
@@ -335,7 +335,7 @@ theorem comp_id (f : α →ₘ[μ] β) : comp id (continuous_id) f = f := by
   rcases f; rfl
 
 @[simp]
-theorem comp_comp (g : γ → δ) (g' : β → γ) (hg : Continuous g) (hg' : Continuous g')
+theorem comp_comp (g : γ → X) (g' : β → γ) (hg : Continuous g) (hg' : Continuous g')
     (f : α →ₘ[μ] β) : comp g hg (comp g' hg' f) = comp (g ∘ g') (hg.comp hg') f := by
   rcases f; rfl
 
@@ -348,7 +348,7 @@ theorem coeFn_comp (g : β → γ) (hg : Continuous g) (f : α →ₘ[μ] β) : 
   apply coeFn_mk
 
 theorem comp_compQuasiMeasurePreserving
-    {β : Type*} [MeasurableSpace β] {ν} (g : γ → δ) (hg : Continuous g)
+    {β : Type*} [MeasurableSpace β] {ν} (g : γ → X) (hg : Continuous g)
     (f : β →ₘ[ν] γ) {φ : α → β} (hφ : QuasiMeasurePreserving φ μ ν) :
     (comp g hg f).compQuasiMeasurePreserving φ hφ =
       comp g hg (f.compQuasiMeasurePreserving φ hφ) := by
@@ -406,31 +406,31 @@ theorem coeFn_pair (f : α →ₘ[μ] β) (g : α →ₘ[μ] γ) : f.pair g =ᵐ
   rw [pair_eq_mk]
   apply coeFn_mk
 
-/-- Given a continuous function `g : β → γ → δ`, and almost everywhere equal functions
+/-- Given a continuous function `g : β → γ → X`, and almost everywhere equal functions
 `[f₁] : α →ₘ β` and `[f₂] : α →ₘ γ`, return the equivalence class of the function
 `fun a => g (f₁ a) (f₂ a)`, i.e., the almost everywhere equal function
 `[fun a => g (f₁ a) (f₂ a)] : α →ₘ γ` -/
-def comp₂ (g : β → γ → δ) (hg : Continuous (uncurry g)) (f₁ : α →ₘ[μ] β) (f₂ : α →ₘ[μ] γ) :
-    α →ₘ[μ] δ :=
+def comp₂ (g : β → γ → X) (hg : Continuous (uncurry g)) (f₁ : α →ₘ[μ] β) (f₂ : α →ₘ[μ] γ) :
+    α →ₘ[μ] X :=
   comp _ hg (f₁.pair f₂)
 
 @[simp]
-theorem comp₂_mk_mk (g : β → γ → δ) (hg : Continuous (uncurry g)) (f₁ : α → β) (f₂ : α → γ)
+theorem comp₂_mk_mk (g : β → γ → X) (hg : Continuous (uncurry g)) (f₁ : α → β) (f₂ : α → γ)
     (hf₁ hf₂) :
     comp₂ g hg (mk f₁ hf₁ : α →ₘ[μ] β) (mk f₂ hf₂) =
       mk (fun a => g (f₁ a) (f₂ a)) (hg.comp_aestronglyMeasurable (hf₁.prodMk hf₂)) :=
   rfl
 
-theorem comp₂_eq_pair (g : β → γ → δ) (hg : Continuous (uncurry g)) (f₁ : α →ₘ[μ] β)
+theorem comp₂_eq_pair (g : β → γ → X) (hg : Continuous (uncurry g)) (f₁ : α →ₘ[μ] β)
     (f₂ : α →ₘ[μ] γ) : comp₂ g hg f₁ f₂ = comp _ hg (f₁.pair f₂) :=
   rfl
 
-theorem comp₂_eq_mk (g : β → γ → δ) (hg : Continuous (uncurry g)) (f₁ : α →ₘ[μ] β)
+theorem comp₂_eq_mk (g : β → γ → X) (hg : Continuous (uncurry g)) (f₁ : α →ₘ[μ] β)
     (f₂ : α →ₘ[μ] γ) : comp₂ g hg f₁ f₂ = mk (fun a => g (f₁ a) (f₂ a))
       (hg.comp_aestronglyMeasurable (f₁.aestronglyMeasurable.prodMk f₂.aestronglyMeasurable)) := by
   rw [comp₂_eq_pair, pair_eq_mk, comp_mk]; rfl
 
-theorem coeFn_comp₂ (g : β → γ → δ) (hg : Continuous (uncurry g)) (f₁ : α →ₘ[μ] β)
+theorem coeFn_comp₂ (g : β → γ → X) (hg : Continuous (uncurry g)) (f₁ : α →ₘ[μ] β)
     (f₂ : α →ₘ[μ] γ) : comp₂ g hg f₁ f₂ =ᵐ[μ] fun a => g (f₁ a) (f₂ a) := by
   rw [comp₂_eq_mk]
   apply coeFn_mk
@@ -439,36 +439,36 @@ section
 
 variable [MeasurableSpace β] [PseudoMetrizableSpace β] [BorelSpace β]
   [MeasurableSpace γ] [PseudoMetrizableSpace γ] [BorelSpace γ] [SecondCountableTopologyEither β γ]
-  [MeasurableSpace δ] [PseudoMetrizableSpace δ] [OpensMeasurableSpace δ] [SecondCountableTopology δ]
+  [MeasurableSpace X] [PseudoMetrizableSpace X] [OpensMeasurableSpace X] [SecondCountableTopology X]
 
-/-- Given a measurable function `g : β → γ → δ`, and almost everywhere equal functions
+/-- Given a measurable function `g : β → γ → X`, and almost everywhere equal functions
 `[f₁] : α →ₘ β` and `[f₂] : α →ₘ γ`, return the equivalence class of the function
 `fun a => g (f₁ a) (f₂ a)`, i.e., the almost everywhere equal function
-`[fun a => g (f₁ a) (f₂ a)] : α →ₘ γ`. This requires `δ` to have second-countable topology. -/
-def comp₂Measurable (g : β → γ → δ) (hg : Measurable (uncurry g)) (f₁ : α →ₘ[μ] β)
-    (f₂ : α →ₘ[μ] γ) : α →ₘ[μ] δ :=
+`[fun a => g (f₁ a) (f₂ a)] : α →ₘ γ`. This requires `X` to have second-countable topology. -/
+def comp₂Measurable (g : β → γ → X) (hg : Measurable (uncurry g)) (f₁ : α →ₘ[μ] β)
+    (f₂ : α →ₘ[μ] γ) : α →ₘ[μ] X :=
   compMeasurable _ hg (f₁.pair f₂)
 
 @[simp]
-theorem comp₂Measurable_mk_mk (g : β → γ → δ) (hg : Measurable (uncurry g)) (f₁ : α → β)
+theorem comp₂Measurable_mk_mk (g : β → γ → X) (hg : Measurable (uncurry g)) (f₁ : α → β)
     (f₂ : α → γ) (hf₁ hf₂) :
     comp₂Measurable g hg (mk f₁ hf₁ : α →ₘ[μ] β) (mk f₂ hf₂) =
       mk (fun a => g (f₁ a) (f₂ a))
         (hg.comp_aemeasurable (hf₁.aemeasurable.prodMk hf₂.aemeasurable)).aestronglyMeasurable :=
   rfl
 
-theorem comp₂Measurable_eq_pair (g : β → γ → δ) (hg : Measurable (uncurry g)) (f₁ : α →ₘ[μ] β)
+theorem comp₂Measurable_eq_pair (g : β → γ → X) (hg : Measurable (uncurry g)) (f₁ : α →ₘ[μ] β)
     (f₂ : α →ₘ[μ] γ) : comp₂Measurable g hg f₁ f₂ = compMeasurable _ hg (f₁.pair f₂) :=
   rfl
 
-theorem comp₂Measurable_eq_mk (g : β → γ → δ) (hg : Measurable (uncurry g)) (f₁ : α →ₘ[μ] β)
+theorem comp₂Measurable_eq_mk (g : β → γ → X) (hg : Measurable (uncurry g)) (f₁ : α →ₘ[μ] β)
     (f₂ : α →ₘ[μ] γ) :
     comp₂Measurable g hg f₁ f₂ =
       mk (fun a => g (f₁ a) (f₂ a))
         (hg.comp_aemeasurable (f₁.aemeasurable.prodMk f₂.aemeasurable)).aestronglyMeasurable := by
   rw [comp₂Measurable_eq_pair, pair_eq_mk, compMeasurable_mk]; rfl
 
-theorem coeFn_comp₂Measurable (g : β → γ → δ) (hg : Measurable (uncurry g)) (f₁ : α →ₘ[μ] β)
+theorem coeFn_comp₂Measurable (g : β → γ → X) (hg : Measurable (uncurry g)) (f₁ : α →ₘ[μ] β)
     (f₂ : α →ₘ[μ] γ) : comp₂Measurable g hg f₁ f₂ =ᵐ[μ] fun a => g (f₁ a) (f₂ a) := by
   rw [comp₂Measurable_eq_mk]
   apply coeFn_mk
@@ -514,15 +514,15 @@ theorem compMeasurable_toGerm [MeasurableSpace β] [BorelSpace β] [PseudoMetriz
   induction_on f fun f _ => by simp
 
 set_option backward.isDefEq.respectTransparency false in
-theorem comp₂_toGerm (g : β → γ → δ) (hg : Continuous (uncurry g)) (f₁ : α →ₘ[μ] β)
+theorem comp₂_toGerm (g : β → γ → X) (hg : Continuous (uncurry g)) (f₁ : α →ₘ[μ] β)
     (f₂ : α →ₘ[μ] γ) : (comp₂ g hg f₁ f₂).toGerm = f₁.toGerm.map₂ g f₂.toGerm :=
   induction_on₂ f₁ f₂ fun f₁ _ f₂ _ => by simp
 
 set_option backward.isDefEq.respectTransparency false in
 theorem comp₂Measurable_toGerm [PseudoMetrizableSpace β] [MeasurableSpace β] [BorelSpace β]
     [PseudoMetrizableSpace γ] [SecondCountableTopologyEither β γ]
-    [MeasurableSpace γ] [BorelSpace γ] [PseudoMetrizableSpace δ] [SecondCountableTopology δ]
-    [MeasurableSpace δ] [OpensMeasurableSpace δ] (g : β → γ → δ) (hg : Measurable (uncurry g))
+    [MeasurableSpace γ] [BorelSpace γ] [PseudoMetrizableSpace X] [SecondCountableTopology X]
+    [MeasurableSpace X] [OpensMeasurableSpace X] (g : β → γ → X) (hg : Measurable (uncurry g))
     (f₁ : α →ₘ[μ] β) (f₂ : α →ₘ[μ] γ) :
     (comp₂Measurable g hg f₁ f₂).toGerm = f₁.toGerm.map₂ g f₂.toGerm :=
   induction_on₂ f₁ f₂ fun f₁ _ f₂ _ => by simp

@@ -24,7 +24,7 @@ public section
 open Bornology Filter Metric Set
 open scoped NNReal Topology
 
-variable {α β : Type*} [PseudoMetricSpace α]
+variable {Y β : Type*} [PseudoMetricSpace Y]
 
 open Finset
 
@@ -97,20 +97,20 @@ lemma dist_pi_le_iff' [Nonempty β] {f g : ∀ b, X b} {r : ℝ} :
   · exact iff_of_false (fun h => hr <| dist_nonneg.trans h) fun h =>
       hr <| dist_nonneg.trans <| h <| Classical.arbitrary _
 
-lemma dist_pi_const_le (a b : α) : (dist (fun _ : β => a) fun _ => b) ≤ dist a b :=
+lemma dist_pi_const_le (a b : Y) : (dist (fun _ : β => a) fun _ => b) ≤ dist a b :=
   (dist_pi_le_iff dist_nonneg).2 fun _ => le_rfl
 
-lemma nnDist_pi_const_le (a b : α) : (nnDist (fun _ : β => a) fun _ => b) ≤ nnDist a b :=
+lemma nnDist_pi_const_le (a b : Y) : (nnDist (fun _ : β => a) fun _ => b) ≤ nnDist a b :=
   nnDist_pi_le_iff.2 fun _ => le_rfl
 
 @[deprecated (since := "2026-11-07")] alias nndist_pi_const_le := nnDist_pi_const_le
 
 @[simp]
-lemma dist_pi_const [Nonempty β] (a b : α) : (dist (fun _ : β => a) fun _ => b) = dist a b := by
+lemma dist_pi_const [Nonempty β] (a b : Y) : (dist (fun _ : β => a) fun _ => b) = dist a b := by
   simpa only [dist_edist] using congr($(edist_pi_const a b).toReal)
 
 @[simp]
-lemma nnDist_pi_const [Nonempty β] (a b : α) : (nnDist (fun _ : β => a) fun _ => b) = nnDist a b :=
+lemma nnDist_pi_const [Nonempty β] (a b : Y) : (nnDist (fun _ : β => a) fun _ => b) = nnDist a b :=
   NNReal.eq <| dist_pi_const a b
 
 @[deprecated (since := "2026-11-07")] alias nndist_pi_const := nnDist_pi_const

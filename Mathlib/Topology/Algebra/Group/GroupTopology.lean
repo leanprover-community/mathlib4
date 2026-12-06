@@ -180,17 +180,17 @@ instance : CompleteLattice (GroupTopology α) :=
     completeLatticeOfCompleteSemilatticeInf _ with
     inf := (· ⊓ ·) }
 
-/-- Given `f : α → β` and a topology on `α`, the coinduced group topology on `β` is the finest
+/-- Given `f : X → β` and a topology on `X`, the coinduced group topology on `β` is the finest
 topology such that `f` is continuous and `β` is a topological group. -/
 @[to_additive
-  /-- Given `f : α → β` and a topology on `α`, the coinduced additive group topology on `β`
+  /-- Given `f : X → β` and a topology on `X`, the coinduced additive group topology on `β`
   is the finest topology such that `f` is continuous and `β` is a topological additive group. -/]
-def coinduced {α β : Type*} [t : TopologicalSpace α] [Group β] (f : α → β) : GroupTopology β :=
+def coinduced {X β : Type*} [t : TopologicalSpace X] [Group β] (f : X → β) : GroupTopology β :=
   sInf { b : GroupTopology β | TopologicalSpace.coinduced f t ≤ b.toTopologicalSpace }
 
 set_option backward.isDefEq.respectTransparency false in
 @[to_additive]
-theorem coinduced_continuous {α β : Type*} [t : TopologicalSpace α] [Group β] (f : α → β) :
+theorem coinduced_continuous {X β : Type*} [t : TopologicalSpace X] [Group β] (f : X → β) :
     Continuous[t, (coinduced f).toTopologicalSpace] f := by
   rw [continuous_sInf_rng]
   rintro _ ⟨t', ht', rfl⟩

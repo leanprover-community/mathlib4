@@ -29,7 +29,7 @@ All lemmas and definitions are in the `Set` namespace to give access to dot nota
 
 @[expose] public section
 
-variable {α β : Type*}
+variable {X β : Type*}
 
 namespace Set
 
@@ -40,12 +40,12 @@ open ENNReal
 open Function
 
 /-- The "extended infimum separation" of a set with an edist function. -/
-noncomputable def einfsep [EDist α] (s : Set α) : ℝ≥0∞ :=
+noncomputable def einfsep [EDist X] (s : Set X) : ℝ≥0∞ :=
   ⨅ (x ∈ s) (y ∈ s) (_ : x ≠ y), edist x y
 
 section EDist
 
-variable [EDist α] {x y : α} {s t : Set α}
+variable [EDist X] {x y : X} {s t : Set X}
 
 theorem le_einfsep_iff {d} :
     d ≤ s.einfsep ↔ ∀ x ∈ s, ∀ y ∈ s, x ≠ y → d ≤ edist x y := by
@@ -85,7 +85,7 @@ theorem Subsingleton.einfsep (hs : s.Subsingleton) : s.einfsep = ∞ := by
   rw [einfsep_top]
   exact fun _ hx _ hy hxy => (hxy <| hs hx hy).elim
 
-theorem le_einfsep_image_iff {d} {f : β → α} {s : Set β} : d ≤ einfsep (f '' s)
+theorem le_einfsep_image_iff {d} {f : β → X} {s : Set β} : d ≤ einfsep (f '' s)
     ↔ ∀ x ∈ s, ∀ y ∈ s, f x ≠ f y → d ≤ edist (f x) (f y) := by
   simp_rw [le_einfsep_iff, forall_mem_image]
 
@@ -105,14 +105,14 @@ theorem le_einfsep {d} (h : ∀ x ∈ s, ∀ y ∈ s, x ≠ y → d ≤ edist x 
   le_einfsep_iff.2 h
 
 @[simp]
-theorem einfsep_empty : (∅ : Set α).einfsep = ∞ :=
+theorem einfsep_empty : (∅ : Set X).einfsep = ∞ :=
   subsingleton_empty.einfsep
 
 @[simp]
-theorem einfsep_singleton : ({x} : Set α).einfsep = ∞ :=
+theorem einfsep_singleton : ({x} : Set X).einfsep = ∞ :=
   subsingleton_singleton.einfsep
 
-theorem einfsep_iUnion_mem_option {ι : Type*} (o : Option ι) (s : ι → Set α) :
+theorem einfsep_iUnion_mem_option {ι : Type*} (o : Option ι) (s : ι → Set X) :
     (⋃ i ∈ o, s i).einfsep = ⨅ i ∈ o, (s i).einfsep := by cases o <;> simp
 
 theorem einfsep_anti (hst : s ⊆ t) : t.einfsep ≤ s.einfsep :=
@@ -122,21 +122,21 @@ theorem einfsep_insert_le : (insert x s).einfsep ≤ ⨅ (y ∈ s) (_ : x ≠ y)
   simp_rw [le_iInf_iff]
   exact fun _ hy hxy => einfsep_le_edist_of_mem (mem_insert _ _) (mem_insert_of_mem _ hy) hxy
 
-theorem le_einfsep_pair : edist x y ⊓ edist y x ≤ ({x, y} : Set α).einfsep := by
+theorem le_einfsep_pair : edist x y ⊓ edist y x ≤ ({x, y} : Set X).einfsep := by
   simp_rw [le_einfsep_iff, inf_le_iff, mem_insert_iff, mem_singleton_iff]
   rintro a (rfl | rfl) b (rfl | rfl) hab <;> (try simp only [le_refl, true_or, or_true]) <;>
     contradiction
 
-theorem einfsep_pair_le_left (hxy : x ≠ y) : ({x, y} : Set α).einfsep ≤ edist x y :=
+theorem einfsep_pair_le_left (hxy : x ≠ y) : ({x, y} : Set X).einfsep ≤ edist x y :=
   einfsep_le_edist_of_mem (mem_insert _ _) (mem_insert_of_mem _ (mem_singleton _)) hxy
 
-theorem einfsep_pair_le_right (hxy : x ≠ y) : ({x, y} : Set α).einfsep ≤ edist y x := by
+theorem einfsep_pair_le_right (hxy : x ≠ y) : ({x, y} : Set X).einfsep ≤ edist y x := by
   rw [pair_comm]; exact einfsep_pair_le_left hxy.symm
 
-theorem einfsep_pair_eq_inf (hxy : x ≠ y) : ({x, y} : Set α).einfsep = edist x y ⊓ edist y x :=
+theorem einfsep_pair_eq_inf (hxy : x ≠ y) : ({x, y} : Set X).einfsep = edist x y ⊓ edist y x :=
   le_antisymm (le_inf (einfsep_pair_le_left hxy) (einfsep_pair_le_right hxy)) le_einfsep_pair
 
-theorem einfsep_eq_iInf : s.einfsep = ⨅ d : s.offDiag, (uncurry edist) (d : α × α) := by
+theorem einfsep_eq_iInf : s.einfsep = ⨅ d : s.offDiag, (uncurry edist) (d : X × X) := by
   refine eq_of_forall_le_iff fun _ => ?_
   simp_rw [le_einfsep_iff, le_iInf_iff, imp_forall_iff, SetCoe.forall, mem_offDiag,
     Prod.forall, uncurry_apply_pair, and_imp]
@@ -151,8 +151,8 @@ theorem Finite.einfsep (hs : s.Finite) : s.einfsep = hs.offDiag.toFinset.inf (un
   simp_rw [le_einfsep_iff, imp_forall_iff, Finset.le_inf_iff, Finite.mem_toFinset, mem_offDiag,
     Prod.forall, uncurry_apply_pair, and_imp]
 
-theorem Finset.coe_einfsep {s : Finset α} :
-    (s : Set α).einfsep = s.offDiag.inf (uncurry edist) := by
+theorem Finset.coe_einfsep {s : Finset X} :
+    (s : Set X).einfsep = s.offDiag.inf (uncurry edist) := by
   simp_rw [einfsep_of_fintype, ← Finset.coe_offDiag, Finset.toFinset_coe]
 
 theorem Nontrivial.einfsep_exists_of_finite [Finite s] (hs : s.Nontrivial) :
@@ -172,9 +172,9 @@ end EDist
 
 section PseudoEMetricSpace
 
-variable [PseudoEMetricSpace α] {x y z : α} {s : Set α}
+variable [PseudoEMetricSpace X] {x y z : X} {s : Set X}
 
-theorem einfsep_pair (hxy : x ≠ y) : ({x, y} : Set α).einfsep = edist x y := by
+theorem einfsep_pair (hxy : x ≠ y) : ({x, y} : Set X).einfsep = edist x y := by
   nth_rw 1 [← min_self (edist x y)]
   convert einfsep_pair_eq_inf hxy using 2
   rw [edist_comm]
@@ -191,7 +191,7 @@ theorem einfsep_insert : einfsep (insert x s) =
   · exact Or.inr (einfsep_le_edist_of_mem hy hz hyz)
 
 theorem einfsep_triple (hxy : x ≠ y) (hyz : y ≠ z) (hxz : x ≠ z) :
-    einfsep ({x, y, z} : Set α) = edist x y ⊓ edist x z ⊓ edist y z := by
+    einfsep ({x, y, z} : Set X) = edist x y ⊓ edist x z ⊓ edist y z := by
   simp_rw [einfsep_insert, iInf_insert, iInf_singleton, einfsep_singleton, inf_top_eq,
     ciInf_pos hxy, ciInf_pos hyz, ciInf_pos hxz]
 
@@ -207,7 +207,7 @@ end PseudoEMetricSpace
 
 section PseudoMetricSpace
 
-variable [PseudoMetricSpace α] {s : Set α}
+variable [PseudoMetricSpace X] {s : Set X}
 
 theorem subsingleton_of_einfsep_eq_top (hs : s.einfsep = ∞) : s.Subsingleton := by
   rw [einfsep_top] at hs
@@ -238,7 +238,7 @@ end PseudoMetricSpace
 
 section EMetricSpace
 
-variable [EMetricSpace α] {s : Set α}
+variable [EMetricSpace X] {s : Set X}
 
 theorem einfsep_pos_of_finite [Finite s] : 0 < s.einfsep := by
   cases nonempty_fintype s
@@ -273,12 +273,12 @@ open ENNReal
 open Set Function
 
 /-- The "infimum separation" of a set with an edist function. -/
-noncomputable def infsep [EDist α] (s : Set α) : ℝ :=
+noncomputable def infsep [EDist X] (s : Set X) : ℝ :=
   ENNReal.toReal s.einfsep
 
 section EDist
 
-variable [EDist α] {x y : α} {s : Set α}
+variable [EDist X] {x y : X} {s : Set X}
 
 theorem infsep_zero : s.infsep = 0 ↔ s.einfsep = 0 ∨ s.einfsep = ∞ := by
   rw [infsep, ENNReal.toReal_eq_zero_iff]
@@ -297,14 +297,14 @@ theorem nontrivial_of_infsep_pos (hs : 0 < s.infsep) : s.Nontrivial := by
   rw [not_nontrivial_iff] at hs
   exact hs.infsep_zero ▸ lt_irrefl _
 
-theorem infsep_empty : (∅ : Set α).infsep = 0 :=
+theorem infsep_empty : (∅ : Set X).infsep = 0 :=
   subsingleton_empty.infsep_zero
 
-theorem infsep_singleton : ({x} : Set α).infsep = 0 :=
+theorem infsep_singleton : ({x} : Set X).infsep = 0 :=
   subsingleton_singleton.infsep_zero
 
 theorem infsep_pair_le_toReal_inf (hxy : x ≠ y) :
-    ({x, y} : Set α).infsep ≤ (edist x y ⊓ edist y x).toReal := by
+    ({x, y} : Set X).infsep ≤ (edist x y ⊓ edist y x).toReal := by
   simp_rw [infsep, einfsep_pair_eq_inf hxy]
   simp
 
@@ -312,9 +312,9 @@ end EDist
 
 section PseudoEMetricSpace
 
-variable [PseudoEMetricSpace α] {x y : α}
+variable [PseudoEMetricSpace X] {x y : X}
 
-theorem infsep_pair_eq_toReal : ({x, y} : Set α).infsep = (edist x y).toReal := by
+theorem infsep_pair_eq_toReal : ({x, y} : Set X).infsep = (edist x y).toReal := by
   by_cases hxy : x = y
   · rw [hxy]
     simp only [infsep_singleton, pair_eq_singleton, edist_self, ENNReal.toReal_zero]
@@ -324,7 +324,7 @@ end PseudoEMetricSpace
 
 section PseudoMetricSpace
 
-variable [PseudoMetricSpace α] {x y z : α} {s t : Set α}
+variable [PseudoMetricSpace X] {x y z : X} {s t : Set X}
 
 theorem Nontrivial.le_infsep_iff {d} (hs : s.Nontrivial) :
     d ≤ s.infsep ↔ ∀ x ∈ s, ∀ y ∈ s, x ≠ y → d ≤ dist x y := by
@@ -354,12 +354,12 @@ theorem infsep_le_of_mem_of_edist_le {d x} (hx : x ∈ s) {y} (hy : y ∈ s) (hx
     (hxy' : dist x y ≤ d) : s.infsep ≤ d :=
   le_trans (infsep_le_dist_of_mem hx hy hxy) hxy'
 
-theorem infsep_pair : ({x, y} : Set α).infsep = dist x y := by
+theorem infsep_pair : ({x, y} : Set X).infsep = dist x y := by
   rw [infsep_pair_eq_toReal, edist_dist]
   exact ENNReal.toReal_ofReal dist_nonneg
 
 theorem infsep_triple (hxy : x ≠ y) (hyz : y ≠ z) (hxz : x ≠ z) :
-    ({x, y, z} : Set α).infsep = dist x y ⊓ dist x z ⊓ dist y z := by
+    ({x, y, z} : Set X).infsep = dist x y ⊓ dist x z ⊓ dist y z := by
   simp only [infsep, einfsep_triple hxy hyz hxz, ENNReal.toReal_inf, edist_ne_top x y,
     edist_ne_top x z, edist_ne_top y z, dist_edist, Ne, inf_eq_top_iff, and_self_iff,
     not_false_iff]
@@ -368,7 +368,7 @@ theorem Nontrivial.infsep_anti (hs : s.Nontrivial) (hst : s ⊆ t) : t.infsep �
   ENNReal.toReal_mono hs.einfsep_ne_top (einfsep_anti hst)
 
 theorem infsep_eq_iInf [Decidable s.Nontrivial] :
-    s.infsep = if s.Nontrivial then ⨅ d : s.offDiag, (uncurry dist) (d : α × α) else 0 := by
+    s.infsep = if s.Nontrivial then ⨅ d : s.offDiag, (uncurry dist) (d : X × X) else 0 := by
   split_ifs with hs
   · have hb : BddBelow (uncurry dist '' s.offDiag) := by
       refine ⟨0, fun d h => ?_⟩
@@ -381,7 +381,7 @@ theorem infsep_eq_iInf [Decidable s.Nontrivial] :
   · exact (not_nontrivial_iff.mp hs).infsep_zero
 
 theorem Nontrivial.infsep_eq_iInf (hs : s.Nontrivial) :
-    s.infsep = ⨅ d : s.offDiag, (uncurry dist) (d : α × α) := by
+    s.infsep = ⨅ d : s.offDiag, (uncurry dist) (d : X × X) := by
   classical rw [Set.infsep_eq_iInf, ite_eq_left hs]
 
 theorem infsep_of_fintype [Decidable s.Nontrivial] [Fintype s] : s.infsep =
@@ -411,20 +411,20 @@ theorem Finite.infsep_of_nontrivial (hsf : s.Finite) (hs : s.Nontrivial) :
     s.infsep = hsf.offDiag.toFinset.inf' (by simpa) (uncurry dist) := by
   classical simp_rw [hsf.infsep, dite_eq_left hs]
 
-theorem _root_.Finset.coe_infsep (s : Finset α) : (s : Set α).infsep =
+theorem _root_.Finset.coe_infsep (s : Finset X) : (s : Set X).infsep =
     if hs : s.offDiag.Nonempty then s.offDiag.inf' hs (uncurry dist) else 0 := by
-  have H : (s : Set α).Nontrivial ↔ s.offDiag.Nonempty := by
+  have H : (s : Set X).Nontrivial ↔ s.offDiag.Nonempty := by
     rw [← Set.offDiag_nonempty, ← Finset.coe_offDiag, Finset.coe_nonempty]
   split_ifs with hs
   · classical simp_rw [(H.mpr hs).infsep_of_fintype, ← Finset.coe_offDiag, Finset.toFinset_coe]
   · exact (not_nontrivial_iff.mp (H.mp.mt hs)).infsep_zero
 
-theorem _root_.Finset.coe_infsep_of_offDiag_nonempty {s : Finset α}
-    (hs : s.offDiag.Nonempty) : (s : Set α).infsep = s.offDiag.inf' hs (uncurry dist) := by
+theorem _root_.Finset.coe_infsep_of_offDiag_nonempty {s : Finset X}
+    (hs : s.offDiag.Nonempty) : (s : Set X).infsep = s.offDiag.inf' hs (uncurry dist) := by
   rw [Finset.coe_infsep, dite_eq_left hs]
 
 theorem _root_.Finset.coe_infsep_of_offDiag_empty
-    {s : Finset α} (hs : s.offDiag = ∅) : (s : Set α).infsep = 0 := by
+    {s : Finset X} (hs : s.offDiag = ∅) : (s : Set X).infsep = 0 := by
   rw [← Finset.not_nonempty_iff_eq_empty] at hs
   rw [Finset.coe_infsep, dite_eq_right hs]
 
@@ -446,7 +446,7 @@ end PseudoMetricSpace
 
 section MetricSpace
 
-variable [MetricSpace α] {s : Set α}
+variable [MetricSpace X] {s : Set X}
 
 theorem infsep_zero_iff_subsingleton_of_finite [Finite s] : s.infsep = 0 ↔ s.Subsingleton := by
   rw [infsep_zero, einfsep_eq_top_iff, or_iff_right_iff_imp]
@@ -464,12 +464,12 @@ theorem Finite.infsep_pos_iff_nontrivial (hs : s.Finite) : 0 < s.infsep ↔ s.No
   letI := hs.fintype
   infsep_pos_iff_nontrivial_of_finite
 
-theorem _root_.Finset.infsep_zero_iff_subsingleton (s : Finset α) :
-    (s : Set α).infsep = 0 ↔ (s : Set α).Subsingleton :=
+theorem _root_.Finset.infsep_zero_iff_subsingleton (s : Finset X) :
+    (s : Set X).infsep = 0 ↔ (s : Set X).Subsingleton :=
   infsep_zero_iff_subsingleton_of_finite
 
-theorem _root_.Finset.infsep_pos_iff_nontrivial (s : Finset α) :
-    0 < (s : Set α).infsep ↔ (s : Set α).Nontrivial :=
+theorem _root_.Finset.infsep_pos_iff_nontrivial (s : Finset X) :
+    0 < (s : Set X).infsep ↔ (s : Set X).Nontrivial :=
   infsep_pos_iff_nontrivial_of_finite
 
 end MetricSpace

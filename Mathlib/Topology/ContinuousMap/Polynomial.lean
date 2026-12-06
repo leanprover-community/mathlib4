@@ -65,11 +65,11 @@ end
 
 section
 
-variable {α : Type*} [TopologicalSpace α] [CommSemiring R] [TopologicalSpace R]
+variable {Y : Type*} [TopologicalSpace Y] [CommSemiring R] [TopologicalSpace R]
   [IsTopologicalSemiring R]
 
 @[simp]
-theorem aeval_continuousMap_apply (g : R[X]) (f : C(α, R)) (x : α) :
+theorem aeval_continuousMap_apply (g : R[X]) (f : C(Y, R)) (x : Y) :
     ((Polynomial.aeval f) g) x = g.eval (f x) := by
   refine Polynomial.induction_on' g ?_ ?_
   · intro p q hp hq

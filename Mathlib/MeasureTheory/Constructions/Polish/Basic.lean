@@ -70,72 +70,72 @@ open scoped Topology
 
 /-! ### Standard Borel Spaces -/
 
-variable (α : Type*)
+variable (X : Type*)
 
 /-- A standard Borel space is a measurable space arising as the Borel sets of some Polish topology.
 This is useful in situations where a space has no natural topology or
 the natural topology in a space is non-Polish.
 
-To endow a standard Borel space `α` with a compatible Polish topology, use
-`letI := upgradeStandardBorel α`. One can then use `eq_borel_upgradeStandardBorel α` to
-rewrite the `MeasurableSpace α` instance to `borel α t`, where `t` is the new topology. -/
+To endow a standard Borel space `X` with a compatible Polish topology, use
+`letI := upgradeStandardBorel X`. One can then use `eq_borel_upgradeStandardBorel X` to
+rewrite the `MeasurableSpace X` instance to `borel X t`, where `t` is the new topology. -/
 @[wikidata Q25378068]
-class StandardBorelSpace [MeasurableSpace α] : Prop where
+class StandardBorelSpace [MeasurableSpace X] : Prop where
   /-- There exists a compatible Polish topology. -/
-  polish : ∃ _ : TopologicalSpace α, BorelSpace α ∧ PolishSpace α
+  polish : ∃ _ : TopologicalSpace X, BorelSpace X ∧ PolishSpace X
 
 /-- A convenience class similar to `UpgradedPolishSpace`. No instance should be registered.
-Instead one should use `letI := upgradeStandardBorel α`. -/
-class UpgradedStandardBorel extends MeasurableSpace α, TopologicalSpace α,
-  BorelSpace α, PolishSpace α
+Instead one should use `letI := upgradeStandardBorel X`. -/
+class UpgradedStandardBorel extends MeasurableSpace X, TopologicalSpace X,
+  BorelSpace X, PolishSpace X
 
-/-- Use as `letI := upgradeStandardBorel α` to endow a standard Borel space `α` with
+/-- Use as `letI := upgradeStandardBorel X` to endow a standard Borel space `X` with
 a compatible Polish topology.
 
-Warning: following this with `borelize α` will cause an error. Instead, one can
-rewrite with `eq_borel_upgradeStandardBorel α`.
+Warning: following this with `borelize X` will cause an error. Instead, one can
+rewrite with `eq_borel_upgradeStandardBorel X`.
 TODO: fix the corresponding bug in `borelize`. -/
 @[instance_reducible]
 noncomputable
-def upgradeStandardBorel [MeasurableSpace α] [h : StandardBorelSpace α] :
-    UpgradedStandardBorel α := by
+def upgradeStandardBorel [MeasurableSpace X] [h : StandardBorelSpace X] :
+    UpgradedStandardBorel X := by
   choose τ hb hp using h.polish
   constructor
 
-/-- The `MeasurableSpace α` instance on a `StandardBorelSpace` `α` is equal to
-the Borel sets of `upgradeStandardBorel α`. -/
-theorem eq_borel_upgradeStandardBorel [MeasurableSpace α] [StandardBorelSpace α] :
-    ‹MeasurableSpace α› = @borel _ (upgradeStandardBorel α).toTopologicalSpace :=
-  @BorelSpace.measurable_eq _ (upgradeStandardBorel α).toTopologicalSpace _
-    (upgradeStandardBorel α).toBorelSpace
+/-- The `MeasurableSpace X` instance on a `StandardBorelSpace` `X` is equal to
+the Borel sets of `upgradeStandardBorel X`. -/
+theorem eq_borel_upgradeStandardBorel [MeasurableSpace X] [StandardBorelSpace X] :
+    ‹MeasurableSpace X› = @borel _ (upgradeStandardBorel X).toTopologicalSpace :=
+  @BorelSpace.measurable_eq _ (upgradeStandardBorel X).toTopologicalSpace _
+    (upgradeStandardBorel X).toBorelSpace
 
-variable {α}
+variable {X}
 
 section
 
-variable [MeasurableSpace α]
+variable [MeasurableSpace X]
 
 -- See note [lower instance priority]
-instance (priority := 100) standardBorel_of_polish [τ : TopologicalSpace α]
-    [BorelSpace α] [PolishSpace α] : StandardBorelSpace α := by exists τ
+instance (priority := 100) standardBorel_of_polish [τ : TopologicalSpace X]
+    [BorelSpace X] [PolishSpace X] : StandardBorelSpace X := by exists τ
 
 -- See note [lower instance priority]
-instance (priority := 100) standardBorelSpace_of_discreteMeasurableSpace [DiscreteMeasurableSpace α]
-    [Countable α] : StandardBorelSpace α :=
-  let _ : TopologicalSpace α := ⊥
-  have : DiscreteTopology α := ⟨rfl⟩
+instance (priority := 100) standardBorelSpace_of_discreteMeasurableSpace [DiscreteMeasurableSpace X]
+    [Countable X] : StandardBorelSpace X :=
+  let _ : TopologicalSpace X := ⊥
+  have : DiscreteTopology X := ⟨rfl⟩
   inferInstance
 
 -- See note [lower instance priority]
-instance (priority := 100) countablyGenerated_of_standardBorel [StandardBorelSpace α] :
-    MeasurableSpace.CountablyGenerated α :=
-  letI := upgradeStandardBorel α
+instance (priority := 100) countablyGenerated_of_standardBorel [StandardBorelSpace X] :
+    MeasurableSpace.CountablyGenerated X :=
+  letI := upgradeStandardBorel X
   inferInstance
 
 -- See note [lower instance priority]
-instance (priority := 100) measurableSingleton_of_standardBorel [StandardBorelSpace α] :
-    MeasurableSingletonClass α :=
-  letI := upgradeStandardBorel α
+instance (priority := 100) measurableSingleton_of_standardBorel [StandardBorelSpace X] :
+    MeasurableSingletonClass X :=
+  letI := upgradeStandardBorel X
   inferInstance
 
 namespace StandardBorelSpace
@@ -145,8 +145,8 @@ variable {β : Type*} [MeasurableSpace β]
 section instances
 
 /-- A product of two standard Borel spaces is standard Borel. -/
-instance prod [StandardBorelSpace α] [StandardBorelSpace β] : StandardBorelSpace (α × β) :=
-  letI := upgradeStandardBorel α
+instance prod [StandardBorelSpace X] [StandardBorelSpace β] : StandardBorelSpace (X × β) :=
+  letI := upgradeStandardBorel X
   letI := upgradeStandardBorel β
   inferInstance
 
@@ -156,8 +156,8 @@ instance pi_countable {ι : Type*} [Countable ι] {α : ι → Type*} [∀ n, Me
   letI := fun n => upgradeStandardBorel (α n)
   inferInstance
 
-instance [StandardBorelSpace α] : MeasurableEq α := by
-  let := upgradeStandardBorel α
+instance [StandardBorelSpace X] : MeasurableEq X := by
+  let := upgradeStandardBorel X
   infer_instance
 
 end instances
@@ -170,7 +170,7 @@ variable {ι : Type*}
 
 namespace MeasureTheory
 
-variable [TopologicalSpace α]
+variable [TopologicalSpace X]
 
 /-! ### Analytic sets -/
 
@@ -183,35 +183,35 @@ in `analyticSet_iff_exists_polishSpace_range`.
 Warning: these are analytic sets in the context of descriptive set theory (which is why they are
 registered in the namespace `MeasureTheory`). They have nothing to do with analytic sets in the
 context of complex analysis. -/
-@[no_expose] def AnalyticSet (s : Set α) : Prop :=
-  s = ∅ ∨ ∃ f : (ℕ → ℕ) → α, Continuous f ∧ range f = s
+@[no_expose] def AnalyticSet (s : Set X) : Prop :=
+  s = ∅ ∨ ∃ f : (ℕ → ℕ) → X, Continuous f ∧ range f = s
 
-theorem analyticSet_empty : AnalyticSet (∅ : Set α) := by
+theorem analyticSet_empty : AnalyticSet (∅ : Set X) := by
   rw [AnalyticSet]
   exact Or.inl rfl
 
-theorem analyticSet_range_of_polishSpace {β : Type*} [TopologicalSpace β] [PolishSpace β]
-    {f : β → α} (f_cont : Continuous f) : AnalyticSet (range f) := by
-  cases isEmpty_or_nonempty β
+theorem analyticSet_range_of_polishSpace {Y : Type*} [TopologicalSpace Y] [PolishSpace Y]
+    {f : Y → X} (f_cont : Continuous f) : AnalyticSet (range f) := by
+  cases isEmpty_or_nonempty Y
   · rw [range_eq_empty]
     exact analyticSet_empty
   · rw [AnalyticSet]
-    obtain ⟨g, g_cont, hg⟩ : ∃ g : (ℕ → ℕ) → β, Continuous g ∧ Surjective g :=
-      exists_nat_nat_continuous_surjective β
+    obtain ⟨g, g_cont, hg⟩ : ∃ g : (ℕ → ℕ) → Y, Continuous g ∧ Surjective g :=
+      exists_nat_nat_continuous_surjective Y
     refine Or.inr ⟨f ∘ g, f_cont.comp g_cont, ?_⟩
     rw [hg.range_comp]
 
 /-- The image of an open set under a continuous map is analytic. -/
-theorem _root_.IsOpen.analyticSet_image {β : Type*} [TopologicalSpace β] [PolishSpace β]
-    {s : Set β} (hs : IsOpen s) {f : β → α} (f_cont : Continuous f) : AnalyticSet (f '' s) := by
+theorem _root_.IsOpen.analyticSet_image {Y : Type*} [TopologicalSpace Y] [PolishSpace Y]
+    {s : Set Y} (hs : IsOpen s) {f : Y → X} (f_cont : Continuous f) : AnalyticSet (f '' s) := by
   rw [image_eq_range]
   have : PolishSpace s := hs.polishSpace
   exact analyticSet_range_of_polishSpace (f_cont.comp continuous_subtypeVal)
 
 /-- A set is analytic if and only if it is the continuous image of some Polish space. -/
-theorem analyticSet_iff_exists_polishSpace_range {s : Set α} :
+theorem analyticSet_iff_exists_polishSpace_range {s : Set X} :
     AnalyticSet s ↔
-      ∃ (β : Type) (h : TopologicalSpace β) (_ : @PolishSpace β h) (f : β → α),
+      ∃ (Y : Type) (h : TopologicalSpace Y) (_ : @PolishSpace Y h) (f : Y → X),
         @Continuous _ _ h _ f ∧ range f = s := by
   constructor
   · intro h
@@ -221,13 +221,13 @@ theorem analyticSet_iff_exists_polishSpace_range {s : Set α} :
       rw [h]
       exact range_eq_empty _
     · exact ⟨ℕ → ℕ, inferInstance, inferInstance, h⟩
-  · rintro ⟨β, h, h', f, f_cont, f_range⟩
+  · rintro ⟨Y, h, h', f, f_cont, f_range⟩
     rw [← f_range]
     exact analyticSet_range_of_polishSpace f_cont
 
 /-- The continuous image of an analytic set is analytic -/
-theorem AnalyticSet.image_of_continuousOn {β : Type*} [TopologicalSpace β] {s : Set α}
-    (hs : AnalyticSet s) {f : α → β} (hf : ContinuousOn f s) : AnalyticSet (f '' s) := by
+theorem AnalyticSet.image_of_continuousOn {Y : Type*} [TopologicalSpace Y] {s : Set X}
+    (hs : AnalyticSet s) {f : X → Y} (hf : ContinuousOn f s) : AnalyticSet (f '' s) := by
   rcases analyticSet_iff_exists_polishSpace_range.1 hs with ⟨γ, γtop, γpolish, g, g_cont, gs⟩
   have : f '' s = range (f ∘ g) := by rw [range_comp, gs]
   rw [this]
@@ -236,12 +236,12 @@ theorem AnalyticSet.image_of_continuousOn {β : Type*} [TopologicalSpace β] {s 
   rw [← gs]
   exact mem_range_self
 
-theorem AnalyticSet.image_of_continuous {β : Type*} [TopologicalSpace β] {s : Set α}
-    (hs : AnalyticSet s) {f : α → β} (hf : Continuous f) : AnalyticSet (f '' s) :=
+theorem AnalyticSet.image_of_continuous {Y : Type*} [TopologicalSpace Y] {s : Set X}
+    (hs : AnalyticSet s) {f : X → Y} (hf : Continuous f) : AnalyticSet (f '' s) :=
   hs.image_of_continuousOn hf.continuousOn
 
 /-- A countable intersection of analytic sets is analytic. -/
-theorem AnalyticSet.iInter [hι : Nonempty ι] [Countable ι] [T2Space α] {s : ι → Set α}
+theorem AnalyticSet.iInter [hι : Nonempty ι] [Countable ι] [T2Space X] {s : ι → Set X}
     (hs : ∀ n, AnalyticSet (s n)) : AnalyticSet (⋂ n, s n) := by
   rcases hι with ⟨i₀⟩
   /- For the proof, write each `s n` as the continuous image under a map `f n` of a
@@ -258,7 +258,7 @@ theorem AnalyticSet.iInter [hι : Nonempty ι] [Countable ι] [T2Space α] {s : 
     exact
       isClosed_eq ((f_cont n).comp (continuous_apply n)) ((f_cont i₀).comp (continuous_apply i₀))
   have : PolishSpace t := t_closed.polishSpace
-  let F : t → α := fun x => f i₀ ((x : γ) i₀)
+  let F : t → X := fun x => f i₀ ((x : γ) i₀)
   have F_cont : Continuous F := (f_cont i₀).comp ((continuous_apply i₀).comp continuous_subtypeVal)
   have F_range : range F = ⋂ n : ι, s n := by
     apply Subset.antisymm
@@ -282,31 +282,31 @@ theorem AnalyticSet.iInter [hι : Nonempty ι] [Countable ι] [T2Space α] {s : 
   exact analyticSet_range_of_polishSpace F_cont
 
 /-- A countable union of analytic sets is analytic. -/
-theorem AnalyticSet.iUnion [Countable ι] {s : ι → Set α} (hs : ∀ n, AnalyticSet (s n)) :
+theorem AnalyticSet.iUnion [Countable ι] {s : ι → Set X} (hs : ∀ n, AnalyticSet (s n)) :
     AnalyticSet (⋃ n, s n) := by
   /- For the proof, write each `s n` as the continuous image under a map `f n` of a
-    Polish space `β n`. The union space `γ = Σ n, β n` is also Polish, and the map `F : γ → α` which
+    Polish space `β n`. The union space `γ = Σ n, β n` is also Polish, and the map `F : γ → X` which
     coincides with `f n` on `β n` sends it to `⋃ n, s n`. -/
   choose β hβ h'β f f_cont f_range using fun n =>
     analyticSet_iff_exists_polishSpace_range.1 (hs n)
   let γ := Σ n, β n
-  let F : γ → α := fun ⟨n, x⟩ ↦ f n x
+  let F : γ → X := fun ⟨n, x⟩ ↦ f n x
   have F_cont : Continuous F := continuous_sigma f_cont
   have F_range : range F = ⋃ n, s n := by
     simp only [γ, F, range_sigma_eq_iUnion_range, f_range]
   rw [← F_range]
   exact analyticSet_range_of_polishSpace F_cont
 
-theorem _root_.IsClosed.analyticSet [PolishSpace α] {s : Set α} (hs : IsClosed s) :
+theorem _root_.IsClosed.analyticSet [PolishSpace X] {s : Set X} (hs : IsClosed s) :
     AnalyticSet s := by
   have : PolishSpace s := hs.polishSpace
-  rw [← @Subtype.range_val α s]
+  rw [← @Subtype.range_val X s]
   exact analyticSet_range_of_polishSpace continuous_subtypeVal
 
 /-- Given a Borel-measurable set in a Polish space, there exists a finer Polish topology making
 it clopen. This is in fact an equivalence, see `isClopenable_iff_measurableSet`. -/
-theorem _root_.MeasurableSet.isClopenable [PolishSpace α] [MeasurableSpace α] [BorelSpace α]
-    {s : Set α} (hs : MeasurableSet s) : IsClopenable s := by
+theorem _root_.MeasurableSet.isClopenable [PolishSpace X] [MeasurableSpace X] [BorelSpace X]
+    {s : Set X} (hs : MeasurableSet s) : IsClopenable s := by
   revert s
   apply MeasurableSet.induction_on_open
   · exact fun u hu => hu.isClopenable
@@ -314,24 +314,24 @@ theorem _root_.MeasurableSet.isClopenable [PolishSpace α] [MeasurableSpace α] 
   · exact fun f _ _ hf => IsClopenable.iUnion hf
 
 /-- A Borel-measurable set in a Polish space is analytic. -/
-theorem _root_.MeasurableSet.analyticSet {α : Type*} [t : TopologicalSpace α] [PolishSpace α]
-    [MeasurableSpace α] [BorelSpace α] {s : Set α} (hs : MeasurableSet s) : AnalyticSet s := by
+theorem _root_.MeasurableSet.analyticSet {X : Type*} [t : TopologicalSpace X] [PolishSpace X]
+    [MeasurableSpace X] [BorelSpace X] {s : Set X} (hs : MeasurableSet s) : AnalyticSet s := by
   /- For a short proof (avoiding measurable induction), one sees `s` as a closed set for a finer
     topology `t'`. It is analytic for this topology. As the identity from `t'` to `t` is continuous
     and the image of an analytic set is analytic, it follows that `s` is also analytic for `t`. -/
   obtain ⟨t', t't, t'_polish, s_closed, _⟩ :
-      ∃ t' : TopologicalSpace α, t' ≤ t ∧ @PolishSpace α t' ∧ IsClosed[t'] s ∧ IsOpen[t'] s :=
+      ∃ t' : TopologicalSpace X, t' ≤ t ∧ @PolishSpace X t' ∧ IsClosed[t'] s ∧ IsOpen[t'] s :=
     hs.isClopenable
-  have A := @IsClosed.analyticSet α t' t'_polish s s_closed
-  convert @AnalyticSet.image_of_continuous α t' α t s A id (continuous_id_of_le t't)
+  have A := @IsClosed.analyticSet X t' t'_polish s s_closed
+  convert @AnalyticSet.image_of_continuous X t' X t s A id (continuous_id_of_le t't)
   simp only [id, image_id']
 
 /-- Given a Borel-measurable function from a Polish space to a second-countable space, there exists
 a finer Polish topology on the source space for which the function is continuous. -/
-theorem _root_.Measurable.exists_continuous {α β : Type*} [t : TopologicalSpace α] [PolishSpace α]
-    [MeasurableSpace α] [BorelSpace α] [tβ : TopologicalSpace β] [MeasurableSpace β]
-    [OpensMeasurableSpace β] {f : α → β} [SecondCountableTopology (range f)] (hf : Measurable f) :
-    ∃ t' : TopologicalSpace α, t' ≤ t ∧ @Continuous α β t' tβ f ∧ @PolishSpace α t' := by
+theorem _root_.Measurable.exists_continuous {X Y : Type*} [t : TopologicalSpace X] [PolishSpace X]
+    [MeasurableSpace X] [BorelSpace X] [tβ : TopologicalSpace Y] [MeasurableSpace Y]
+    [OpensMeasurableSpace Y] {f : X → Y} [SecondCountableTopology (range f)] (hf : Measurable f) :
+    ∃ t' : TopologicalSpace X, t' ≤ t ∧ @Continuous X Y t' tβ f ∧ @PolishSpace X t' := by
   obtain ⟨b, b_count, -, hb⟩ :
       ∃ b : Set (Set (range f)), b.Countable ∧ ∅ ∉ b ∧ IsTopologicalBasis b :=
     exists_countable_basis (range f)
@@ -341,7 +341,7 @@ theorem _root_.Measurable.exists_continuous {α β : Type*} [t : TopologicalSpac
     exact hf.subtype_mk (hb.isOpen s.property).measurableSet
   choose T Tt Tpolish _ Topen using this
   obtain ⟨t', t'T, t't, t'_polish⟩ :
-      ∃ t' : TopologicalSpace α, (∀ i, t' ≤ T i) ∧ t' ≤ t ∧ @PolishSpace α t' :=
+      ∃ t' : TopologicalSpace X, (∀ i, t' ≤ T i) ∧ t' ≤ t ∧ @PolishSpace X t' :=
     exists_polishSpace_forall_le (t := t) T Tt Tpolish
   refine ⟨t', t't, ?_, t'_polish⟩
   have : Continuous[t', _] (rangeFactorization f) :=
@@ -397,8 +397,8 @@ theorem MeasurablySeparable.iUnion [Countable ι] {α : Type*} [MeasurableSpace 
 contained in disjoint Borel sets (see the full statement in `AnalyticSet.measurablySeparable`).
 Here, we prove this when our analytic sets are the ranges of functions from `ℕ → ℕ`.
 -/
-theorem measurablySeparable_range_of_disjoint [T2Space α] [MeasurableSpace α]
-    [OpensMeasurableSpace α] {f g : (ℕ → ℕ) → α} (hf : Continuous f) (hg : Continuous g)
+theorem measurablySeparable_range_of_disjoint [T2Space X] [MeasurableSpace X]
+    [OpensMeasurableSpace X] {f g : (ℕ → ℕ) → X} (hf : Continuous f) (hg : Continuous g)
     (h : Disjoint (range f) (range g)) : MeasurablySeparable (range f) (range g) := by
   /- We follow [Kechris, *Classical Descriptive Set Theory* (Theorem 14.7)][kechris1995].
     If the ranges are not Borel-separated, then one can find two cylinders of length one whose
@@ -478,7 +478,7 @@ theorem measurablySeparable_range_of_disjoint [T2Space α] [MeasurableSpace α]
       exact (Iy i n hi).symm
   -- consider two open sets separating `f x` and `g y`.
   obtain ⟨u, v, u_open, v_open, xu, yv, huv⟩ :
-      ∃ u v : Set α, IsOpen u ∧ IsOpen v ∧ f x ∈ u ∧ g y ∈ v ∧ Disjoint u v := by
+      ∃ u v : Set X, IsOpen u ∧ IsOpen v ∧ f x ∈ u ∧ g y ∈ v ∧ Disjoint u v := by
     apply t2_separation
     exact disjoint_iff_forall_ne.1 h (mem_range_self _) (mem_range_self _)
   let : MetricSpace (ℕ → ℕ) := metricSpaceNatNat
@@ -510,8 +510,8 @@ theorem measurablySeparable_range_of_disjoint [T2Space α] [MeasurableSpace α]
 
 /-- The **Lusin separation theorem**: if two analytic sets are disjoint, then they are contained in
 disjoint Borel sets. -/
-theorem AnalyticSet.measurablySeparable [T2Space α] [MeasurableSpace α] [OpensMeasurableSpace α]
-    {s t : Set α} (hs : AnalyticSet s) (ht : AnalyticSet t) (h : Disjoint s t) :
+theorem AnalyticSet.measurablySeparable [T2Space X] [MeasurableSpace X] [OpensMeasurableSpace X]
+    {s t : Set X} (hs : AnalyticSet s) (ht : AnalyticSet t) (h : Disjoint s t) :
     MeasurablySeparable s t := by
   rw [AnalyticSet] at hs ht
   rcases hs with (rfl | ⟨f, f_cont, rfl⟩)
@@ -522,8 +522,8 @@ theorem AnalyticSet.measurablySeparable [T2Space α] [MeasurableSpace α] [Opens
 
 /-- **Suslin's Theorem**: in a Hausdorff topological space, an analytic set with an analytic
 complement is measurable. -/
-theorem AnalyticSet.measurableSet_of_compl [T2Space α] [MeasurableSpace α] [OpensMeasurableSpace α]
-    {s : Set α} (hs : AnalyticSet s) (hsc : AnalyticSet sᶜ) : MeasurableSet s := by
+theorem AnalyticSet.measurableSet_of_compl [T2Space X] [MeasurableSpace X] [OpensMeasurableSpace X]
+    {s : Set X} (hs : AnalyticSet s) (hsc : AnalyticSet sᶜ) : MeasurableSet s := by
   rcases hs.measurablySeparable hsc disjoint_compl_right with ⟨u, hsu, hdu, hmu⟩
   obtain rfl : s = u := hsu.antisymm (disjoint_compl_left_iff_subset.1 hdu)
   exact hmu
@@ -604,7 +604,7 @@ theorem measurable_comp_iff_restrict {f : X → Z}
 
 /-- If `f : X → Z` is a surjective Borel measurable map from a standard Borel space
 to a countably separated measurable space,
-then for any measurable space `α` and `g : Z → α`, the composition
+then for any measurable space `X` and `g : Z → X`, the composition
 `g ∘ f` is measurable if and only if `g` is measurable. -/
 theorem measurable_comp_iff_of_surjective [CountablySeparated Z]
     {f : X → Z} (hf : Measurable f) (hsurj : Surjective f)
@@ -654,16 +654,16 @@ instance QuotientGroup.borelSpace {G : Type*} [TopologicalSpace G] [PolishSpace 
 
 /-! ### Injective images of Borel sets -/
 
-variable {γ : Type*}
+variable {X : Type*}
 
 /-- The **Lusin-Souslin theorem**: the range of a continuous injective function defined on a Polish
 space is Borel-measurable. -/
-theorem MeasureTheory.measurableSet_range_of_continuous_injective {β : Type*} [TopologicalSpace γ]
-    [PolishSpace γ] [TopologicalSpace β] [T2Space β] [MeasurableSpace β] [OpensMeasurableSpace β]
-    {f : γ → β} (f_cont : Continuous f) (f_inj : Injective f) :
+theorem MeasureTheory.measurableSet_range_of_continuous_injective {Y : Type*} [TopologicalSpace X]
+    [PolishSpace X] [TopologicalSpace Y] [T2Space Y] [MeasurableSpace Y] [OpensMeasurableSpace Y]
+    {f : X → Y} (f_cont : Continuous f) (f_inj : Injective f) :
     MeasurableSet (range f) := by
   /- We follow [Fremlin, *Measure Theory* (volume 4, 423I)][fremlin_vol4].
-    Let `b = {s i}` be a countable basis for `α`. When `s i` and `s j` are disjoint, their images
+    Let `b = {s i}` be a countable basis for `X`. When `s i` and `s j` are disjoint, their images
     are disjoint analytic sets, hence by the separation theorem one can find a Borel-measurable set
     `q i j` separating them.
     Let `E i = closure (f '' s i) ∩ ⋂ j, q i j \ q j i`. It contains `f '' (s i)` and it is
@@ -681,15 +681,15 @@ theorem MeasureTheory.measurableSet_range_of_continuous_injective {β : Type*} [
     the image `f '' (s i)` would be included in `v` by continuity of `f`, so its closure would be
     contained in the closure of `v`, and therefore it would be disjoint from `w`. This is a
     contradiction since `x` belongs both to this closure and to `w`. -/
-  let := TopologicalSpace.upgradeIsCompletelyMetrizable γ
+  let := TopologicalSpace.upgradeIsCompletelyMetrizable X
   obtain ⟨b, b_count, b_nonempty, hb⟩ :
-    ∃ b : Set (Set γ), b.Countable ∧ ∅ ∉ b ∧ IsTopologicalBasis b := exists_countable_basis γ
+    ∃ b : Set (Set X), b.Countable ∧ ∅ ∉ b ∧ IsTopologicalBasis b := exists_countable_basis X
   have : Encodable b := b_count.toEncodable
-  let A := { p : b × b // Disjoint (p.1 : Set γ) p.2 }
+  let A := { p : b × b // Disjoint (p.1 : Set X) p.2 }
   -- for each pair of disjoint sets in the topological basis `b`, consider Borel sets separating
   -- their images, by injectivity of `f` and the Lusin separation theorem.
-  have : ∀ p : A, ∃ q : Set β,
-      f '' (p.val.1 : Set γ) ⊆ q ∧ Disjoint (f '' (p.val.2 : Set γ)) q ∧ MeasurableSet q := by
+  have : ∀ p : A, ∃ q : Set Y,
+      f '' (p.val.1 : Set X) ⊆ q ∧ Disjoint (f '' (p.val.2 : Set X)) q ∧ MeasurableSet q := by
     intro p
     apply
       AnalyticSet.measurablySeparable ((hb.isOpen p.val.1.property).analyticSet_image f_cont)
@@ -697,12 +697,12 @@ theorem MeasureTheory.measurableSet_range_of_continuous_injective {β : Type*} [
     exact Disjoint.image p.property f_inj.injOn (subset_univ _) (subset_univ _)
   choose q hq1 hq2 q_meas using this
   -- define sets `E i` and `F n` as in the proof sketch above
-  let E : b → Set β := fun s =>
+  let E : b → Set Y := fun s =>
     closure (f '' s) ∩ ⋂ (t : b) (ht : Disjoint s.val t.val), q ⟨(s, t), ht⟩ \ q ⟨(t, s), ht.symm⟩
   obtain ⟨u, u_anti, u_pos, u_lim⟩ :
       ∃ u : ℕ → ℝ, StrictAnti u ∧ (∀ n : ℕ, 0 < u n) ∧ Tendsto u atTop (𝓝 0) :=
     exists_seq_strictAnti_tendsto (0 : ℝ)
-  let F : ℕ → Set β := fun n => ⋃ (s : b) (_ : IsBounded s.val ∧ diam s.val ≤ u n), E s
+  let F : ℕ → Set Y := fun n => ⋃ (s : b) (_ : IsBounded s.val ∧ diam s.val ≤ u n), E s
   -- it is enough to show that `range f = ⋂ F n`, as the latter set is obviously measurable.
   suffices range f = ⋂ n, F n by
     have E_meas : ∀ s : b, MeasurableSet (E s) := by
@@ -721,7 +721,7 @@ theorem MeasureTheory.measurableSet_range_of_continuous_injective {β : Type*} [
   -- we start with the easy inclusion `range f ⊆ ⋂ F n`. One just needs to unfold the definitions.
   · rintro x ⟨y, rfl⟩
     refine mem_iInter.2 fun n => ?_
-    obtain ⟨s, sb, ys, hs⟩ : ∃ (s : Set γ), s ∈ b ∧ y ∈ s ∧ s ⊆ ball y (u n / 2) := by
+    obtain ⟨s, sb, ys, hs⟩ : ∃ (s : Set X), s ∈ b ∧ y ∈ s ∧ s ⊆ ball y (u n / 2) := by
       apply hb.mem_nhds_iff.1
       exact ball_mem_nhds _ (half_pos (u_pos n))
     have diam_s : diam s ≤ u n := by
@@ -768,7 +768,7 @@ theorem MeasureTheory.measurableSet_range_of_continuous_injective {β : Type*} [
           (add_le_add ((dist_le_diam_of_mem (hs m).1 (hy m) zsm).trans (hs m).2)
             ((dist_le_diam_of_mem (hs n).1 zsn (hy n)).trans (hs n).2))
         _ ≤ 2 * u m := by linarith [u_anti.antitone hmn]
-    have : Nonempty γ := ⟨y 0⟩
+    have : Nonempty X := ⟨y 0⟩
     -- let `z` be its limit.
     let z := limUnder atTop y
     have y_lim : Tendsto y atTop (𝓝 z) := cauchy_y.tendsto_limUnder
@@ -802,8 +802,8 @@ theorem MeasureTheory.measurableSet_range_of_continuous_injective {β : Type*} [
     exact disjoint_left.1 (hvw.closure_left w_open) this xw
 
 theorem IsClosed.measurableSet_image_of_continuousOn_injOn
-    [TopologicalSpace γ] [PolishSpace γ] {β : Type*} [TopologicalSpace β] [T2Space β]
-    [MeasurableSpace β] [OpensMeasurableSpace β] {s : Set γ} (hs : IsClosed s) {f : γ → β}
+    [TopologicalSpace X] [PolishSpace X] {Y : Type*} [TopologicalSpace Y] [T2Space Y]
+    [MeasurableSpace Y] [OpensMeasurableSpace Y] {s : Set X} (hs : IsClosed s) {f : X → Y}
     (f_cont : ContinuousOn f s) (f_inj : InjOn f s) : MeasurableSet (f '' s) := by
   rw [image_eq_range]
   have : PolishSpace s := IsClosed.polishSpace hs
@@ -811,47 +811,47 @@ theorem IsClosed.measurableSet_image_of_continuousOn_injOn
   · rwa [continuousOn_iff_continuous_domRestrict] at f_cont
   · rwa [injOn_iff_injective] at f_inj
 
-variable {α β : Type*} [MeasurableSpace β]
+variable {α Y : Type*} [MeasurableSpace Y]
 section
-variable [tβ : TopologicalSpace β] [T2Space β] [MeasurableSpace α] {s : Set γ} {f : γ → β}
+variable [tβ : TopologicalSpace Y] [T2Space Y] [MeasurableSpace α] {s : Set X} {f : X → Y}
 
 /-- The Lusin-Souslin theorem: if `s` is Borel-measurable in a Polish space, then its image under
 a continuous injective map is also Borel-measurable. -/
-theorem MeasurableSet.image_of_continuousOn_injOn [OpensMeasurableSpace β]
-    [tγ : TopologicalSpace γ] [PolishSpace γ] [MeasurableSpace γ] [BorelSpace γ]
+theorem MeasurableSet.image_of_continuousOn_injOn [OpensMeasurableSpace Y]
+    [tγ : TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X]
     (hs : MeasurableSet s)
     (f_cont : ContinuousOn f s) (f_inj : InjOn f s) : MeasurableSet (f '' s) := by
   obtain ⟨t', t't, t'_polish, s_closed, _⟩ :
-      ∃ t' : TopologicalSpace γ, t' ≤ tγ ∧ @PolishSpace γ t' ∧ IsClosed[t'] s ∧ IsOpen[t'] s :=
+      ∃ t' : TopologicalSpace X, t' ≤ tγ ∧ @PolishSpace X t' ∧ IsClosed[t'] s ∧ IsOpen[t'] s :=
     hs.isClopenable
   exact
-    @IsClosed.measurableSet_image_of_continuousOn_injOn γ t' t'_polish β _ _ _ _ s s_closed f
+    @IsClosed.measurableSet_image_of_continuousOn_injOn X t' t'_polish Y _ _ _ _ s s_closed f
       (f_cont.mono_dom t't) f_inj
 
 /-- The Lusin-Souslin theorem: if `s` is Borel-measurable in a standard Borel space,
 then its image under a measurable injective map taking values in a
 countably separate measurable space is also Borel-measurable. -/
-theorem MeasurableSet.image_of_measurable_injOn {f : γ → α}
+theorem MeasurableSet.image_of_measurable_injOn {f : X → α}
     [MeasurableSpace.CountablySeparated α]
-    [MeasurableSpace γ] [StandardBorelSpace γ]
+    [MeasurableSpace X] [StandardBorelSpace X]
     (hs : MeasurableSet s) (f_meas : Measurable f) (f_inj : InjOn f s) :
     MeasurableSet (f '' s) := by
-  let := upgradeStandardBorel γ
-  let tγ : TopologicalSpace γ := inferInstance
+  let := upgradeStandardBorel X
+  let tγ : TopologicalSpace X := inferInstance
   rcases exists_opensMeasurableSpace_of_countablySeparated α with ⟨τ, _, _, _⟩
   -- for a finer Polish topology, `f` is continuous. Therefore, one may apply the corresponding
   -- result for continuous maps.
   obtain ⟨t', t't, f_cont, t'_polish⟩ :
-      ∃ t' : TopologicalSpace γ, t' ≤ tγ ∧ @Continuous γ _ t' _ f ∧ @PolishSpace γ t' :=
+      ∃ t' : TopologicalSpace X, t' ≤ tγ ∧ @Continuous X _ t' _ f ∧ @PolishSpace X t' :=
     f_meas.exists_continuous
-  have hs' := (borel_anti t't s) <| by rwa [← eq_borel_upgradeStandardBorel γ]
-  let : MeasurableSpace γ := @borel γ t'
-  let : BorelSpace γ := ⟨rfl⟩
+  have hs' := (borel_anti t't s) <| by rwa [← eq_borel_upgradeStandardBorel X]
+  let : MeasurableSpace X := @borel X t'
+  let : BorelSpace X := ⟨rfl⟩
   exact hs'.image_of_continuousOn_injOn f_cont.continuousOn f_inj
 
 /-- An injective continuous function on a Polish space is a measurable embedding. -/
-theorem Continuous.measurableEmbedding [BorelSpace β]
-    [TopologicalSpace γ] [PolishSpace γ] [MeasurableSpace γ] [BorelSpace γ]
+theorem Continuous.measurableEmbedding [BorelSpace Y]
+    [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X]
     (f_cont : Continuous f) (f_inj : Injective f) :
     MeasurableEmbedding f :=
   { injective := f_inj
@@ -861,53 +861,53 @@ theorem Continuous.measurableEmbedding [BorelSpace β]
 
 /-- If `s` is Borel-measurable in a Polish space and `f` is continuous injective on `s`, then
 the restriction of `f` to `s` is a measurable embedding. -/
-theorem ContinuousOn.measurableEmbedding [BorelSpace β]
-    [TopologicalSpace γ] [PolishSpace γ] [MeasurableSpace γ] [BorelSpace γ]
+theorem ContinuousOn.measurableEmbedding [BorelSpace Y]
+    [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X]
     (hs : MeasurableSet s) (f_cont : ContinuousOn f s)
     (f_inj : InjOn f s) : MeasurableEmbedding (s.domRestrict f) :=
   { injective := injOn_iff_injective.1 f_inj
     measurable := (continuousOn_iff_continuous_domRestrict.1 f_cont).measurable
     measurableSet_image' := by
       intro u hu
-      have A : MeasurableSet (((↑) : s → γ) '' u) :=
+      have A : MeasurableSet (((↑) : s → X) '' u) :=
         (MeasurableEmbedding.subtypeVal hs).measurableSet_image.2 hu
-      have B : MeasurableSet (f '' ((↑) : s → γ) '' u) :=
+      have B : MeasurableSet (f '' ((↑) : s → X) '' u) :=
         A.image_of_continuousOn_injOn (f_cont.mono (Subtype.coe_image_subset s u))
           (f_inj.mono (Subtype.coe_image_subset s u))
       rwa [← image_comp] at B }
 
 /-- An injective measurable function from a standard Borel space to a
 countably separated measurable space is a measurable embedding. -/
-theorem Measurable.measurableEmbedding {f : γ → α}
+theorem Measurable.measurableEmbedding {f : X → α}
     [MeasurableSpace.CountablySeparated α]
-    [MeasurableSpace γ] [StandardBorelSpace γ]
+    [MeasurableSpace X] [StandardBorelSpace X]
     (f_meas : Measurable f) (f_inj : Injective f) : MeasurableEmbedding f :=
   { injective := f_inj
     measurable := f_meas
     measurableSet_image' := fun _u hu => hu.image_of_measurable_injOn f_meas f_inj.injOn }
 
 /-- If one Polish topology on a type refines another, they have the same Borel sets. -/
-theorem MeasureTheory.borel_eq_borel_of_le {t t' : TopologicalSpace γ}
+theorem MeasureTheory.borel_eq_borel_of_le {t t' : TopologicalSpace X}
     (ht : PolishSpace (h := t)) (ht' : PolishSpace (h := t')) (hle : t ≤ t') :
     @borel _ t = @borel _ t' := by
   refine le_antisymm ?_ (borel_anti hle)
   intro s hs
   have e := @Continuous.measurableEmbedding
-    _ _ (@borel _ t') t' _ _ (@BorelSpace.mk _ _ (borel γ) rfl)
+    _ _ (@borel _ t') t' _ _ (@BorelSpace.mk _ _ (borel X) rfl)
     t _ (@borel _ t) (@BorelSpace.mk _ t (@borel _ t) rfl) (continuous_id_of_le hle) injective_id
   convert e.measurableSet_image.2 hs
   simp only [id_eq, image_id']
 
 /-- In a Polish space, a set is clopenable if and only if it is Borel-measurable. -/
 theorem MeasureTheory.isClopenable_iff_measurableSet
-    [tγ : TopologicalSpace γ] [PolishSpace γ] [MeasurableSpace γ] [BorelSpace γ] :
+    [tγ : TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X] :
     IsClopenable s ↔ MeasurableSet s := by
   -- we already know that a measurable set is clopenable. Conversely, assume that `s` is clopenable.
   refine ⟨fun hs => ?_, fun hs => hs.isClopenable⟩
-  borelize γ
+  borelize X
   -- consider a finer topology `t'` in which `s` is open and closed.
   obtain ⟨t', t't, t'_polish, _, s_open⟩ :
-    ∃ t' : TopologicalSpace γ, t' ≤ tγ ∧ @PolishSpace γ t' ∧ IsClosed[t'] s ∧ IsOpen[t'] s := hs
+    ∃ t' : TopologicalSpace X, t' ≤ tγ ∧ @PolishSpace X t' ∧ IsClosed[t'] s ∧ IsOpen[t'] s := hs
   rw [← borel_eq_borel_of_le t'_polish _ t't]
   · exact MeasurableSpace.measurableSet_generateFrom s_open
   infer_instance
@@ -916,10 +916,10 @@ end
 
 section LinearOrder
 
-variable {α β : Type*} {t : Set α} {g : α → β}
-  [TopologicalSpace α] [MeasurableSpace α] [BorelSpace α] [LinearOrder α] [OrderTopology α]
-  [PolishSpace α]
-  [TopologicalSpace β] [MeasurableSpace β] [BorelSpace β] [LinearOrder β] [OrderTopology β]
+variable {X Y : Type*} {t : Set X} {g : X → Y}
+  [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] [LinearOrder X] [OrderTopology X]
+  [PolishSpace X]
+  [TopologicalSpace Y] [MeasurableSpace Y] [BorelSpace Y] [LinearOrder Y] [OrderTopology Y]
 
 theorem MeasurableSet.image_of_monotoneOn_of_continuousOn
     (ht : MeasurableSet t) (hg : MonotoneOn g t) (h'g : ContinuousOn g t) :
@@ -927,7 +927,7 @@ theorem MeasurableSet.image_of_monotoneOn_of_continuousOn
   /- We use that the image of a measurable set by a continuous injective map is measurable.
   Therefore, we need to remove the points where the map is not injective. There are only countably
   many points that have several preimages, so this set is also measurable. -/
-  let u : Set β := {c | ∃ x, ∃ y, x ∈ t ∧ y ∈ t ∧ x < y ∧ g x = c ∧ g y = c}
+  let u : Set Y := {c | ∃ x, ∃ y, x ∈ t ∧ y ∈ t ∧ x < y ∧ g x = c ∧ g y = c}
   have hu : Set.Countable u := MonotoneOn.countable_setOfPred_two_preimages hg
   let t' := t ∩ g ⁻¹' u
   have ht' : MeasurableSet t' := by
@@ -951,7 +951,7 @@ theorem MeasurableSet.image_of_monotoneOn_of_continuousOn
   · exact hu.mono (by simp [t']) |>.measurableSet
 
 /-- The image of a measurable set under a monotone map is measurable. -/
-theorem MeasurableSet.image_of_monotoneOn [SecondCountableTopology β]
+theorem MeasurableSet.image_of_monotoneOn [SecondCountableTopology Y]
     (ht : MeasurableSet t) (hg : MonotoneOn g t) : MeasurableSet (g '' t) := by
   /- Since there are only countably many discontinuity points, the result follows by reduction to
   the continuous case, which we have already proved. -/
@@ -972,7 +972,7 @@ theorem MeasurableSet.image_of_monotoneOn [SecondCountableTopology β]
   exact hx.2.mono sdiff_subset
 
 /-- The image of a measurable set under an antitone map is measurable. -/
-theorem MeasurableSet.image_of_antitoneOn [SecondCountableTopology β]
+theorem MeasurableSet.image_of_antitoneOn [SecondCountableTopology Y]
     (ht : MeasurableSet t) (hg : AntitoneOn g t) : MeasurableSet (g '' t) :=
   (ht.image_of_monotoneOn hg.dual_right :)
 
@@ -981,26 +981,26 @@ end LinearOrder
 /-- The set of points for which a sequence of measurable functions converges to a given function
 is measurable. -/
 @[measurability]
-lemma MeasureTheory.measurableSet_tendsto_fun [MeasurableSpace γ] [Countable ι]
+lemma MeasureTheory.measurableSet_tendsto_fun [MeasurableSpace X] [Countable ι]
     {l : Filter ι} [l.IsCountablyGenerated]
-    [TopologicalSpace γ] [SecondCountableTopology γ] [PseudoMetrizableSpace γ]
-    [OpensMeasurableSpace γ]
-    {f : ι → β → γ} (hf : ∀ i, Measurable (f i)) {g : β → γ} (hg : Measurable g) :
+    [TopologicalSpace X] [SecondCountableTopology X] [PseudoMetrizableSpace X]
+    [OpensMeasurableSpace X]
+    {f : ι → Y → X} (hf : ∀ i, Measurable (f i)) {g : Y → X} (hg : Measurable g) :
     MeasurableSet { x | Tendsto (fun n ↦ f n x) l (𝓝 (g x)) } := by
-  let := TopologicalSpace.pseudoMetrizableSpacePseudoMetric γ
+  let := TopologicalSpace.pseudoMetrizableSpacePseudoMetric X
   simp_rw [tendsto_iff_dist_tendsto_zero (f := fun n ↦ f n _)]
   exact measurableSet_tendsto (𝓝 0) (fun n ↦ (hf n).dist hg)
 
 /-- The set of points for which a measurable sequence of functions converges is measurable. -/
 @[measurability]
-theorem MeasureTheory.measurableSet_exists_tendsto [TopologicalSpace γ]
-    [IsCompletelyPseudoMetrizableSpace γ] [SecondCountableTopology γ] [MeasurableSpace γ]
-    [hγ : OpensMeasurableSpace γ] [Countable ι] {l : Filter ι}
-    [l.IsCountablyGenerated] {f : ι → β → γ} (hf : ∀ i, Measurable (f i)) :
+theorem MeasureTheory.measurableSet_exists_tendsto [TopologicalSpace X]
+    [IsCompletelyPseudoMetrizableSpace X] [SecondCountableTopology X] [MeasurableSpace X]
+    [hγ : OpensMeasurableSpace X] [Countable ι] {l : Filter ι}
+    [l.IsCountablyGenerated] {f : ι → Y → X} (hf : ∀ i, Measurable (f i)) :
     MeasurableSet { x | ∃ c, Tendsto (fun n => f n x) l (𝓝 c) } := by
   rcases l.eq_or_neBot with rfl | hl
   · simp
-  let := TopologicalSpace.upgradeIsCompletelyPseudoMetrizable γ
+  let := TopologicalSpace.upgradeIsCompletelyPseudoMetrizable X
   rcases l.exists_antitone_basis with ⟨u, hu⟩
   simp_rw [← cauchy_map_iff_exists_tendsto]
   change MeasurableSet { x | _ ∧ _ }
@@ -1193,7 +1193,7 @@ noncomputable def measurableEquivNatBoolOfNotCountable (h : ¬Countable α) : α
   apply Nonempty.some
   let := upgradeStandardBorel α
   obtain ⟨f, -, fcts, finj⟩ :=
-    isClosed_univ.exists_nat_bool_injection_of_not_countable (α := α)
+    isClosed_univ.exists_nat_bool_injection_of_not_countable (X := α)
       (by rwa [← countable_coe_iff, (Equiv.Set.univ _).countable_iff])
   obtain ⟨g, gmeas, ginj⟩ :=
     MeasurableSpace.measurable_injection_nat_bool_of_countablySeparated α

@@ -22,14 +22,14 @@ open scoped Topology
 
 open OrderDual (toDual ofDual)
 
-variable {α γ : Type*}
+variable {X Y : Type*}
 
 section OrderTopology
 
-variable [TopologicalSpace α] [LinearOrder α] [OrderTopology α]
+variable [TopologicalSpace X] [LinearOrder X] [OrderTopology X]
 
 @[to_dual]
-theorem IsLUB.frequently_mem {a : α} {s : Set α} (ha : IsLUB s a) (hs : s.Nonempty) :
+theorem IsLUB.frequently_mem {a : X} {s : Set X} (ha : IsLUB s a) (hs : s.Nonempty) :
     ∃ᶠ x in 𝓝[≤] a, x ∈ s := by
   rcases hs with ⟨a', ha'⟩
   intro h
@@ -40,21 +40,21 @@ theorem IsLUB.frequently_mem {a : α} {s : Set α} (ha : IsLUB s a) (hs : s.None
     exact hb hb' hb's
 
 @[to_dual]
-theorem IsLUB.frequently_nhds_mem {a : α} {s : Set α} (ha : IsLUB s a) (hs : s.Nonempty) :
+theorem IsLUB.frequently_nhds_mem {a : X} {s : Set X} (ha : IsLUB s a) (hs : s.Nonempty) :
     ∃ᶠ x in 𝓝 a, x ∈ s :=
   (ha.frequently_mem hs).filter_mono inf_le_left
 
 @[to_dual]
-theorem IsLUB.mem_closure {a : α} {s : Set α} (ha : IsLUB s a) (hs : s.Nonempty) : a ∈ closure s :=
+theorem IsLUB.mem_closure {a : X} {s : Set X} (ha : IsLUB s a) (hs : s.Nonempty) : a ∈ closure s :=
   (ha.frequently_nhds_mem hs).mem_closure
 
 @[to_dual]
-theorem IsLUB.nhdsWithin_neBot {a : α} {s : Set α} (ha : IsLUB s a) (hs : s.Nonempty) :
+theorem IsLUB.nhdsWithin_neBot {a : X} {s : Set X} (ha : IsLUB s a) (hs : s.Nonempty) :
     NeBot (𝓝[s] a) :=
   mem_closure_iff_nhdsWithin_neBot.1 (ha.mem_closure hs)
 
 @[to_dual]
-theorem isLUB_of_mem_nhds {s : Set α} {a : α} {f : Filter α} (hsa : a ∈ upperBounds s) (hsf : s ∈ f)
+theorem isLUB_of_mem_nhds {s : Set X} {a : X} {f : Filter X} (hsa : a ∈ upperBounds s) (hsf : s ∈ f)
     [NeBot (f ⊓ 𝓝 a)] : IsLUB s a :=
   ⟨hsa, fun b hb =>
     not_lt.1 fun hba =>
@@ -64,14 +64,14 @@ theorem isLUB_of_mem_nhds {s : Set α} {a : α} {f : Filter α} (hsa : a ∈ upp
       lt_irrefl b this⟩
 
 @[to_dual]
-theorem isLUB_of_mem_closure {s : Set α} {a : α} (hsa : a ∈ upperBounds s) (hsf : a ∈ closure s) :
+theorem isLUB_of_mem_closure {s : Set X} {a : X} (hsa : a ∈ upperBounds s) (hsf : a ∈ closure s) :
     IsLUB s a := by
   rw [mem_closure_iff_clusterPt, ClusterPt, inf_comm] at hsf
   exact isLUB_of_mem_nhds hsa (mem_principal_self s)
 
 @[to_dual]
-theorem IsLUB.mem_upperBounds_of_tendsto [Preorder γ] [TopologicalSpace γ] [OrderClosedTopology γ]
-    {f : α → γ} {s : Set α} {a : α} {b : γ} (hf : MonotoneOn f s) (ha : IsLUB s a)
+theorem IsLUB.mem_upperBounds_of_tendsto [Preorder Y] [TopologicalSpace Y] [OrderClosedTopology Y]
+    {f : X → Y} {s : Set X} {a : X} {b : Y} (hf : MonotoneOn f s) (ha : IsLUB s a)
     (hb : Tendsto f (𝓝[s] a) (𝓝 b)) : b ∈ upperBounds (f '' s) := by
   rintro _ ⟨x, hx, rfl⟩
   replace ha := ha.inter_Ici_of_mem hx
@@ -79,31 +79,31 @@ theorem IsLUB.mem_upperBounds_of_tendsto [Preorder γ] [TopologicalSpace γ] [Or
   refine ge_of_tendsto (hb.mono_left (nhdsWithin_mono a (inter_subset_left (t := Ici x)))) ?_
   exact mem_of_superset self_mem_nhdsWithin fun y hy => hf hx hy.1 hy.2
 
--- For a version of this theorem in which the convergence considered on the domain `α` is as `x : α`
--- tends to infinity, rather than tending to a point `x` in `α`,
+-- For a version of this theorem in which the convergence considered on the domain `X` is as `x : X`
+-- tends to infinity, rather than tending to a point `x` in `X`,
 -- see `isLUB_of_tendsto_atTop`/`isGLB_of_tendsto_atBot`
 @[to_dual]
-theorem IsLUB.isLUB_of_tendsto [Preorder γ] [TopologicalSpace γ] [OrderClosedTopology γ] {f : α → γ}
-    {s : Set α} {a : α} {b : γ} (hf : MonotoneOn f s) (ha : IsLUB s a) (hs : s.Nonempty)
+theorem IsLUB.isLUB_of_tendsto [Preorder Y] [TopologicalSpace Y] [OrderClosedTopology Y] {f : X → Y}
+    {s : Set X} {a : X} {b : Y} (hf : MonotoneOn f s) (ha : IsLUB s a) (hs : s.Nonempty)
     (hb : Tendsto f (𝓝[s] a) (𝓝 b)) : IsLUB (f '' s) b :=
   haveI := ha.nhdsWithin_neBot hs
   ⟨ha.mem_upperBounds_of_tendsto hf hb, fun _b' hb' =>
     le_of_tendsto hb (mem_of_superset self_mem_nhdsWithin fun _ hx => hb' <| mem_image_of_mem _ hx)⟩
 
 @[to_dual]
-theorem IsLUB.mem_lowerBounds_of_tendsto [Preorder γ] [TopologicalSpace γ] [OrderClosedTopology γ]
-    {f : α → γ} {s : Set α} {a : α} {b : γ} (hf : AntitoneOn f s) (ha : IsLUB s a)
+theorem IsLUB.mem_lowerBounds_of_tendsto [Preorder Y] [TopologicalSpace Y] [OrderClosedTopology Y]
+    {f : X → Y} {s : Set X} {a : X} {b : Y} (hf : AntitoneOn f s) (ha : IsLUB s a)
     (hb : Tendsto f (𝓝[s] a) (𝓝 b)) : b ∈ lowerBounds (f '' s) :=
-  IsLUB.mem_upperBounds_of_tendsto (γ := γᵒᵈ) hf ha hb
+  IsLUB.mem_upperBounds_of_tendsto (Y := Yᵒᵈ) hf ha hb
 
 @[to_dual]
-theorem IsLUB.isGLB_of_tendsto [Preorder γ] [TopologicalSpace γ] [OrderClosedTopology γ] {f : α → γ}
-    {s : Set α} {a : α} {b : γ} (hf : AntitoneOn f s) (ha : IsLUB s a) (hs : s.Nonempty)
+theorem IsLUB.isGLB_of_tendsto [Preorder Y] [TopologicalSpace Y] [OrderClosedTopology Y] {f : X → Y}
+    {s : Set X} {a : X} {b : Y} (hf : AntitoneOn f s) (ha : IsLUB s a) (hs : s.Nonempty)
     (hb : Tendsto f (𝓝[s] a) (𝓝 b)) : IsGLB (f '' s) b :=
-  IsLUB.isLUB_of_tendsto (γ := γᵒᵈ) hf ha hs hb
+  IsLUB.isLUB_of_tendsto (Y := Yᵒᵈ) hf ha hs hb
 
 @[to_dual]
-theorem IsLUB.mem_of_isClosed {a : α} {s : Set α} (ha : IsLUB s a) (hs : s.Nonempty)
+theorem IsLUB.mem_of_isClosed {a : X} {s : Set X} (ha : IsLUB s a) (hs : s.Nonempty)
     (sc : IsClosed s) : a ∈ s :=
   sc.closure_subset <| ha.mem_closure hs
 
@@ -111,15 +111,15 @@ theorem IsLUB.mem_of_isClosed {a : α} {s : Set α} (ha : IsLUB s a) (hs : s.Non
 alias IsClosed.isLUB_mem := IsLUB.mem_of_isClosed
 
 @[to_dual]
-theorem isLUB_iff_of_subset_of_subset_closure {α : Type*} [TopologicalSpace α] [Preorder α]
-    [ClosedIicTopology α] {s t : Set α} (hst : s ⊆ t) (hts : t ⊆ closure s) {x : α} :
+theorem isLUB_iff_of_subset_of_subset_closure {X : Type*} [TopologicalSpace X] [Preorder X]
+    [ClosedIicTopology X] {s t : Set X} (hst : s ⊆ t) (hts : t ⊆ closure s) {x : X} :
     IsLUB s x ↔ IsLUB t x :=
   isLUB_congr <| (upperBounds_closure (s := s) ▸ upperBounds_mono_set hts).antisymm <|
     upperBounds_mono_set hst
 
 @[to_dual]
-theorem Dense.isLUB_inter_iff {α : Type*} [TopologicalSpace α] [Preorder α] [ClosedIicTopology α]
-    {s t : Set α} (hs : Dense s) (ht : IsOpen t) {x : α} :
+theorem Dense.isLUB_inter_iff {X : Type*} [TopologicalSpace X] [Preorder X] [ClosedIicTopology X]
+    {s t : Set X} (hs : Dense s) (ht : IsOpen t) {x : X} :
     IsLUB (t ∩ s) x ↔ IsLUB t x :=
   isLUB_iff_of_subset_of_subset_closure (by simp) <| hs.open_subset_closure_inter ht
 
@@ -128,8 +128,8 @@ bounds of the range of the universe. -/
 @[to_dual
 /-- The lower bounds of the image of a continuous function on a dense set are equal to the lower
 bounds of the range of the universe. -/]
-theorem Dense.upperBounds_image {α : Type*} [TopologicalSpace α] [Preorder α]
-    [ClosedIicTopology α] {f : γ → α} [TopologicalSpace γ] {S : Set γ} (hS : Dense S)
+theorem Dense.upperBounds_image {X : Type*} [TopologicalSpace X] [Preorder X]
+    [ClosedIicTopology X] {f : Y → X} [TopologicalSpace Y] {S : Set Y} (hS : Dense S)
     (hf : Continuous f) :
     upperBounds (f '' S) = upperBounds (range f) := by
   refine subset_antisymm ?_ fun _ => upperBounds_mono (Set.image_subset_range f S) le_rfl
@@ -143,12 +143,12 @@ the universe. -/
 @[to_dual
 /-- The infimum of a bounded below, continuous function on a dense set is equal to the infimum on
 the universe. -/]
-theorem Dense.ciSup {α : Type*} [TopologicalSpace α]
-    [ConditionallyCompleteLattice α] [ClosedIicTopology α] {f : γ → α} [TopologicalSpace γ]
-    {S : Set γ} (hS : Dense S) (hf : Continuous f) (h : BddAbove (range f)) :
+theorem Dense.ciSup {X : Type*} [TopologicalSpace X]
+    [ConditionallyCompleteLattice X] [ClosedIicTopology X] {f : Y → X} [TopologicalSpace Y]
+    {S : Set Y} (hS : Dense S) (hf : Continuous f) (h : BddAbove (range f)) :
     ⨆ s : S, f s = ⨆ i, f i := by
   rw [← sSup_range, ← sSup_range]
-  obtain (_ | _) := isEmpty_or_nonempty γ
+  obtain (_ | _) := isEmpty_or_nonempty Y
   · simp [Set.range_eq_empty]
   refine ((isLUB_csSup (range_nonempty f) h).unique ?_).symm
   refine (isLUB_congr (hS.upperBounds_image hf)).mp (isLUB_ciSup_set ?_ hS.nonempty)
@@ -159,9 +159,9 @@ complete linear order. The assumption of `BddAbove (range f)` is not needed in t
 @[to_dual
 /-- This is an analogue of `Dense.continuous_inf` for functions taking values in a conditionally
 complete linear order. The assumption of `BddBelow (range f)` is not needed in this theorem. -/]
-theorem Dense.ciSup' {α : Type*} [TopologicalSpace α]
-    [ConditionallyCompleteLinearOrder α] [ClosedIicTopology α] {f : γ → α} [TopologicalSpace γ]
-    {S : Set γ} (hS : Dense S) (hf : Continuous f) :
+theorem Dense.ciSup' {X : Type*} [TopologicalSpace X]
+    [ConditionallyCompleteLinearOrder X] [ClosedIicTopology X] {f : Y → X} [TopologicalSpace Y]
+    {S : Set Y} (hS : Dense S) (hf : Continuous f) :
     ⨆ s : S, f s = ⨆ i, f i := by
   by_cases h : BddAbove (range (fun x : S ↦ f x))
   · refine hS.ciSup hf <| h.closure.mono ?_
@@ -172,12 +172,12 @@ theorem Dense.ciSup' {α : Type*} [TopologicalSpace α]
 
 section ConditionallyCompleteLinearOrder
 
-variable {α : Type*} [ConditionallyCompleteLinearOrder α] [TopologicalSpace α] [OrderTopology α]
+variable {X : Type*} [ConditionallyCompleteLinearOrder X] [TopologicalSpace X] [OrderTopology X]
 
 /-- A closed interval in a conditionally complete linear order is compact.
 Also see general API on `CompactIccSpace`. -/
 @[to_dual self]
-protected lemma ConditionallyCompleteLinearOrder.isCompact_Icc (a b : α) :
+protected lemma ConditionallyCompleteLinearOrder.isCompact_Icc (a b : X) :
     IsCompact (Icc a b) := by
   simp only [isCompact_iff_ultrafilter_le_nhds, le_principal_iff]
   refine (le_or_gt a b).elim (fun _ f hfab ↦ ?_) (by simp [·])
@@ -199,14 +199,14 @@ protected lemma ConditionallyCompleteLinearOrder.isCompact_Icc (a b : α) :
   exact hpt _ ‹_› (by filter_upwards [f.compl_mem_iff_notMem.mpr hxf, this]; grind)
 
 @[to_dual]
-lemma upperClosure_eq_Ici_csInf {s : Set α} (h₁ : s.Nonempty) (h₂ : BddBelow s) (hs : IsClosed s) :
+lemma upperClosure_eq_Ici_csInf {s : Set X} (h₁ : s.Nonempty) (h₂ : BddBelow s) (hs : IsClosed s) :
     upperClosure s = Ici (sInf s) :=
   Set.ext fun _ ↦ ⟨fun ⟨_, h, h'⟩ ↦ csInf_le_of_le h₂ h h',
     (⟨_, (isGLB_csInf h₁ h₂).mem_of_isClosed h₁ hs, ·⟩)⟩
 
 @[to_dual]
-protected lemma IsClosed.upperClosure {s : Set α} (hs : IsClosed s) :
-    IsClosed (upperClosure s : Set α) := by
+protected lemma IsClosed.upperClosure {s : Set X} (hs : IsClosed s) :
+    IsClosed (upperClosure s : Set X) := by
   obtain rfl | h₁ := s.eq_empty_or_nonempty
   · simp
   by_cases h₂ : BddBelow s
@@ -219,9 +219,9 @@ end ConditionallyCompleteLinearOrder
 ### Existence of sequences tending to `sInf` or `sSup` of a given set
 -/
 
-theorem IsLUB.exists_seq_strictMono_tendsto_of_notMem {t : Set α} {x : α}
+theorem IsLUB.exists_seq_strictMono_tendsto_of_notMem {t : Set X} {x : X}
     [IsCountablyGenerated (𝓝 x)] (htx : IsLUB t x) (notMem : x ∉ t) (ht : t.Nonempty) :
-    ∃ u : ℕ → α, StrictMono u ∧ (∀ n, u n < x) ∧ Tendsto u atTop (𝓝 x) ∧ ∀ n, u n ∈ t := by
+    ∃ u : ℕ → X, StrictMono u ∧ (∀ n, u n < x) ∧ Tendsto u atTop (𝓝 x) ∧ ∀ n, u n ∈ t := by
   obtain ⟨v, hvx, hvt⟩ := exists_seq_forall_of_frequently (htx.frequently_mem ht)
   replace hvx := hvx.mono_right nhdsWithin_le_nhds
   have hvx' : ∀ {n}, v n < x := (htx.1 (hvt _)).lt_of_ne (ne_of_mem_of_not_mem (hvt _) notMem)
@@ -232,43 +232,43 @@ theorem IsLUB.exists_seq_strictMono_tendsto_of_notMem {t : Set α} {x : α}
   · rw [iterate_succ_apply']; exact hvN _
   · rw [iterate_succ_apply']; exact hN _
 
-theorem IsLUB.exists_seq_monotone_tendsto {t : Set α} {x : α} [IsCountablyGenerated (𝓝 x)]
+theorem IsLUB.exists_seq_monotone_tendsto {t : Set X} {x : X} [IsCountablyGenerated (𝓝 x)]
     (htx : IsLUB t x) (ht : t.Nonempty) :
-    ∃ u : ℕ → α, Monotone u ∧ (∀ n, u n ≤ x) ∧ Tendsto u atTop (𝓝 x) ∧ ∀ n, u n ∈ t := by
+    ∃ u : ℕ → X, Monotone u ∧ (∀ n, u n ≤ x) ∧ Tendsto u atTop (𝓝 x) ∧ ∀ n, u n ∈ t := by
   by_cases h : x ∈ t
   · exact ⟨fun _ => x, monotone_const, fun n => le_rfl, tendsto_const_nhds, fun _ => h⟩
   · rcases htx.exists_seq_strictMono_tendsto_of_notMem h ht with ⟨u, hu⟩
     exact ⟨u, hu.1.monotone, fun n => (hu.2.1 n).le, hu.2.2⟩
 
-theorem exists_seq_strictMono_tendsto' {α : Type*} [LinearOrder α] [TopologicalSpace α]
-    [DenselyOrdered α] [OrderTopology α] [FirstCountableTopology α] {x y : α} (hy : y < x) :
-    ∃ u : ℕ → α, StrictMono u ∧ (∀ n, u n ∈ Ioo y x) ∧ Tendsto u atTop (𝓝 x) := by
+theorem exists_seq_strictMono_tendsto' {X : Type*} [LinearOrder X] [TopologicalSpace X]
+    [DenselyOrdered X] [OrderTopology X] [FirstCountableTopology X] {x y : X} (hy : y < x) :
+    ∃ u : ℕ → X, StrictMono u ∧ (∀ n, u n ∈ Ioo y x) ∧ Tendsto u atTop (𝓝 x) := by
   have hx : x ∉ Ioo y x := fun h => (lt_irrefl x h.2).elim
   have ht : Set.Nonempty (Ioo y x) := nonempty_Ioo.2 hy
   rcases (isLUB_Ioo hy).exists_seq_strictMono_tendsto_of_notMem hx ht with ⟨u, hu⟩
   exact ⟨u, hu.1, hu.2.2.symm⟩
 
-theorem exists_seq_strictMono_tendsto [DenselyOrdered α] [NoMinOrder α] [FirstCountableTopology α]
-    (x : α) : ∃ u : ℕ → α, StrictMono u ∧ (∀ n, u n < x) ∧ Tendsto u atTop (𝓝 x) := by
+theorem exists_seq_strictMono_tendsto [DenselyOrdered X] [NoMinOrder X] [FirstCountableTopology X]
+    (x : X) : ∃ u : ℕ → X, StrictMono u ∧ (∀ n, u n < x) ∧ Tendsto u atTop (𝓝 x) := by
   obtain ⟨y, hy⟩ : ∃ y, y < x := exists_lt x
   rcases exists_seq_strictMono_tendsto' hy with ⟨u, hu_mono, hu_mem, hux⟩
   exact ⟨u, hu_mono, fun n => (hu_mem n).2, hux⟩
 
-theorem exists_seq_strictMono_tendsto_nhdsWithin [DenselyOrdered α] [NoMinOrder α]
-    [FirstCountableTopology α] (x : α) :
-    ∃ u : ℕ → α, StrictMono u ∧ (∀ n, u n < x) ∧ Tendsto u atTop (𝓝[<] x) :=
+theorem exists_seq_strictMono_tendsto_nhdsWithin [DenselyOrdered X] [NoMinOrder X]
+    [FirstCountableTopology X] (x : X) :
+    ∃ u : ℕ → X, StrictMono u ∧ (∀ n, u n < x) ∧ Tendsto u atTop (𝓝[<] x) :=
   let ⟨u, hu, hx, h⟩ := exists_seq_strictMono_tendsto x
   ⟨u, hu, hx, tendsto_nhdsWithin_mono_right (range_subset_iff.2 hx) <| tendsto_nhdsWithin_range.2 h⟩
 
-theorem exists_seq_tendsto_sSup {α : Type*} [ConditionallyCompleteLinearOrder α]
-    [TopologicalSpace α] [OrderTopology α] [FirstCountableTopology α] {S : Set α} (hS : S.Nonempty)
-    (hS' : BddAbove S) : ∃ u : ℕ → α, Monotone u ∧ Tendsto u atTop (𝓝 (sSup S)) ∧ ∀ n, u n ∈ S := by
+theorem exists_seq_tendsto_sSup {X : Type*} [ConditionallyCompleteLinearOrder X]
+    [TopologicalSpace X] [OrderTopology X] [FirstCountableTopology X] {S : Set X} (hS : S.Nonempty)
+    (hS' : BddAbove S) : ∃ u : ℕ → X, Monotone u ∧ Tendsto u atTop (𝓝 (sSup S)) ∧ ∀ n, u n ∈ S := by
   rcases (isLUB_csSup hS hS').exists_seq_monotone_tendsto hS with ⟨u, hu⟩
   exact ⟨u, hu.1, hu.2.2⟩
 
-theorem Dense.exists_seq_strictMono_tendsto_of_lt [DenselyOrdered α] [FirstCountableTopology α]
-    {s : Set α} (hs : Dense s) {x y : α} (hy : y < x) :
-    ∃ u : ℕ → α, StrictMono u ∧ (∀ n, u n ∈ (Ioo y x ∩ s)) ∧ Tendsto u atTop (𝓝 x) := by
+theorem Dense.exists_seq_strictMono_tendsto_of_lt [DenselyOrdered X] [FirstCountableTopology X]
+    {s : Set X} (hs : Dense s) {x y : X} (hy : y < x) :
+    ∃ u : ℕ → X, StrictMono u ∧ (∀ n, u n ∈ (Ioo y x ∩ s)) ∧ Tendsto u atTop (𝓝 x) := by
   have hnonempty : (Ioo y x ∩ s).Nonempty := by
     obtain ⟨z, hyz, hzx⟩ := hs.exists_between hy
     exact ⟨z, mem_inter hzx hyz⟩
@@ -276,15 +276,15 @@ theorem Dense.exists_seq_strictMono_tendsto_of_lt [DenselyOrdered α] [FirstCoun
   apply hx.exists_seq_strictMono_tendsto_of_notMem (by simp) hnonempty |>.imp
   simp_all
 
-theorem Dense.exists_seq_strictMono_tendsto [DenselyOrdered α] [NoMinOrder α]
-    [FirstCountableTopology α] {s : Set α} (hs : Dense s) (x : α) :
-    ∃ u : ℕ → α, StrictMono u ∧ (∀ n, u n ∈ (Iio x ∩ s)) ∧ Tendsto u atTop (𝓝 x) := by
+theorem Dense.exists_seq_strictMono_tendsto [DenselyOrdered X] [NoMinOrder X]
+    [FirstCountableTopology X] {s : Set X} (hs : Dense s) (x : X) :
+    ∃ u : ℕ → X, StrictMono u ∧ (∀ n, u n ∈ (Iio x ∩ s)) ∧ Tendsto u atTop (𝓝 x) := by
   obtain ⟨y, hy⟩ := exists_lt x
   apply hs.exists_seq_strictMono_tendsto_of_lt (exists_lt x).choose_spec |>.imp
   simp_all
 
 theorem DenseRange.exists_seq_strictMono_tendsto_of_lt {β : Type*} [LinearOrder β]
-    [DenselyOrdered α] [FirstCountableTopology α] {f : β → α} {x y : α} (hf : DenseRange f)
+    [DenselyOrdered X] [FirstCountableTopology X] {f : β → X} {x y : X} (hf : DenseRange f)
     (hmono : Monotone f) (hlt : y < x) :
     ∃ u : ℕ → β, StrictMono u ∧ (∀ n, f (u n) ∈ Ioo y x) ∧ Tendsto (f ∘ u) atTop (𝓝 x) := by
   rcases Dense.exists_seq_strictMono_tendsto_of_lt hf hlt with ⟨u, hu, huyxf, hlim⟩
@@ -294,9 +294,9 @@ theorem DenseRange.exists_seq_strictMono_tendsto_of_lt {β : Type*} [LinearOrder
   obtain rfl : f ∘ v = u := funext hv
   exact ⟨v, fun a b hlt ↦ hmono.reflect_lt <| hu hlt, huyx, hlim⟩
 
-theorem DenseRange.exists_seq_strictMono_tendsto {β : Type*} [LinearOrder β] [DenselyOrdered α]
-    [NoMinOrder α] [FirstCountableTopology α] {f : β → α} (hf : DenseRange f) (hmono : Monotone f)
-    (x : α) :
+theorem DenseRange.exists_seq_strictMono_tendsto {β : Type*} [LinearOrder β] [DenselyOrdered X]
+    [NoMinOrder X] [FirstCountableTopology X] {f : β → X} (hf : DenseRange f) (hmono : Monotone f)
+    (x : X) :
     ∃ u : ℕ → β, StrictMono u ∧ (∀ n, f (u n) ∈ Iio x) ∧ Tendsto (f ∘ u) atTop (𝓝 x) := by
   rcases Dense.exists_seq_strictMono_tendsto hf x with ⟨u, hu, huxf, hlim⟩
   have hux (n : ℕ) : u n ∈ Iio x := (huxf n).1
@@ -306,33 +306,33 @@ theorem DenseRange.exists_seq_strictMono_tendsto {β : Type*} [LinearOrder β] [
   exact ⟨v, fun a b hlt ↦ hmono.reflect_lt <| hu hlt, hux, hlim⟩
 
 set_option backward.isDefEq.respectTransparency false in
-theorem IsGLB.exists_seq_strictAnti_tendsto_of_notMem {t : Set α} {x : α}
+theorem IsGLB.exists_seq_strictAnti_tendsto_of_notMem {t : Set X} {x : X}
     [IsCountablyGenerated (𝓝 x)] (htx : IsGLB t x) (notMem : x ∉ t) (ht : t.Nonempty) :
-    ∃ u : ℕ → α, StrictAnti u ∧ (∀ n, x < u n) ∧ Tendsto u atTop (𝓝 x) ∧ ∀ n, u n ∈ t :=
-  IsLUB.exists_seq_strictMono_tendsto_of_notMem (α := αᵒᵈ) htx notMem ht
+    ∃ u : ℕ → X, StrictAnti u ∧ (∀ n, x < u n) ∧ Tendsto u atTop (𝓝 x) ∧ ∀ n, u n ∈ t :=
+  IsLUB.exists_seq_strictMono_tendsto_of_notMem (X := Xᵒᵈ) htx notMem ht
 
 set_option backward.isDefEq.respectTransparency false in
-theorem IsGLB.exists_seq_antitone_tendsto {t : Set α} {x : α} [IsCountablyGenerated (𝓝 x)]
+theorem IsGLB.exists_seq_antitone_tendsto {t : Set X} {x : X} [IsCountablyGenerated (𝓝 x)]
     (htx : IsGLB t x) (ht : t.Nonempty) :
-    ∃ u : ℕ → α, Antitone u ∧ (∀ n, x ≤ u n) ∧ Tendsto u atTop (𝓝 x) ∧ ∀ n, u n ∈ t :=
-  IsLUB.exists_seq_monotone_tendsto (α := αᵒᵈ) htx ht
+    ∃ u : ℕ → X, Antitone u ∧ (∀ n, x ≤ u n) ∧ Tendsto u atTop (𝓝 x) ∧ ∀ n, u n ∈ t :=
+  IsLUB.exists_seq_monotone_tendsto (X := Xᵒᵈ) htx ht
 
-theorem exists_seq_strictAnti_tendsto' [DenselyOrdered α] [FirstCountableTopology α] {x y : α}
-    (hy : x < y) : ∃ u : ℕ → α, StrictAnti u ∧ (∀ n, u n ∈ Ioo x y) ∧ Tendsto u atTop (𝓝 x) := by
-  simpa using! exists_seq_strictMono_tendsto' (α := αᵒᵈ) (OrderDual.toDual_lt_toDual.2 hy)
+theorem exists_seq_strictAnti_tendsto' [DenselyOrdered X] [FirstCountableTopology X] {x y : X}
+    (hy : x < y) : ∃ u : ℕ → X, StrictAnti u ∧ (∀ n, u n ∈ Ioo x y) ∧ Tendsto u atTop (𝓝 x) := by
+  simpa using! exists_seq_strictMono_tendsto' (X := Xᵒᵈ) (OrderDual.toDual_lt_toDual.2 hy)
 
-theorem exists_seq_strictAnti_tendsto [DenselyOrdered α] [NoMaxOrder α] [FirstCountableTopology α]
-    (x : α) : ∃ u : ℕ → α, StrictAnti u ∧ (∀ n, x < u n) ∧ Tendsto u atTop (𝓝 x) :=
-  exists_seq_strictMono_tendsto (α := αᵒᵈ) x
+theorem exists_seq_strictAnti_tendsto [DenselyOrdered X] [NoMaxOrder X] [FirstCountableTopology X]
+    (x : X) : ∃ u : ℕ → X, StrictAnti u ∧ (∀ n, x < u n) ∧ Tendsto u atTop (𝓝 x) :=
+  exists_seq_strictMono_tendsto (X := Xᵒᵈ) x
 
-theorem exists_seq_strictAnti_tendsto_nhdsWithin [DenselyOrdered α] [NoMaxOrder α]
-    [FirstCountableTopology α] (x : α) :
-    ∃ u : ℕ → α, StrictAnti u ∧ (∀ n, x < u n) ∧ Tendsto u atTop (𝓝[>] x) :=
-  exists_seq_strictMono_tendsto_nhdsWithin (α := αᵒᵈ) _
+theorem exists_seq_strictAnti_tendsto_nhdsWithin [DenselyOrdered X] [NoMaxOrder X]
+    [FirstCountableTopology X] (x : X) :
+    ∃ u : ℕ → X, StrictAnti u ∧ (∀ n, x < u n) ∧ Tendsto u atTop (𝓝[>] x) :=
+  exists_seq_strictMono_tendsto_nhdsWithin (X := Xᵒᵈ) _
 
-theorem exists_seq_strictAnti_strictMono_tendsto [DenselyOrdered α] [FirstCountableTopology α]
-    {x y : α} (h : x < y) :
-    ∃ u v : ℕ → α, StrictAnti u ∧ StrictMono v ∧ (∀ k, u k ∈ Ioo x y) ∧ (∀ l, v l ∈ Ioo x y) ∧
+theorem exists_seq_strictAnti_strictMono_tendsto [DenselyOrdered X] [FirstCountableTopology X]
+    {x y : X} (h : x < y) :
+    ∃ u v : ℕ → X, StrictAnti u ∧ StrictMono v ∧ (∀ k, u k ∈ Ioo x y) ∧ (∀ l, v l ∈ Ioo x y) ∧
       (∀ k l, u k < v l) ∧ Tendsto u atTop (𝓝 x) ∧ Tendsto v atTop (𝓝 y) := by
   rcases exists_seq_strictAnti_tendsto' h with ⟨u, hu_anti, hu_mem, hux⟩
   rcases exists_seq_strictMono_tendsto' (hu_mem 0).2 with ⟨v, hv_mono, hv_mem, hvy⟩
@@ -340,36 +340,36 @@ theorem exists_seq_strictAnti_strictMono_tendsto [DenselyOrdered α] [FirstCount
     ⟨u, v, hu_anti, hv_mono, hu_mem, fun l => ⟨(hu_mem 0).1.trans (hv_mem l).1, (hv_mem l).2⟩,
       fun k l => (hu_anti.antitone zero_le).trans_lt (hv_mem l).1, hux, hvy⟩
 
-theorem exists_seq_tendsto_sInf {α : Type*} [ConditionallyCompleteLinearOrder α]
-    [TopologicalSpace α] [OrderTopology α] [FirstCountableTopology α] {S : Set α} (hS : S.Nonempty)
-    (hS' : BddBelow S) : ∃ u : ℕ → α, Antitone u ∧ Tendsto u atTop (𝓝 (sInf S)) ∧ ∀ n, u n ∈ S :=
-  exists_seq_tendsto_sSup (α := αᵒᵈ) hS hS'
+theorem exists_seq_tendsto_sInf {X : Type*} [ConditionallyCompleteLinearOrder X]
+    [TopologicalSpace X] [OrderTopology X] [FirstCountableTopology X] {S : Set X} (hS : S.Nonempty)
+    (hS' : BddBelow S) : ∃ u : ℕ → X, Antitone u ∧ Tendsto u atTop (𝓝 (sInf S)) ∧ ∀ n, u n ∈ S :=
+  exists_seq_tendsto_sSup (X := Xᵒᵈ) hS hS'
 
-theorem Dense.exists_seq_strictAnti_tendsto_of_lt [DenselyOrdered α] [FirstCountableTopology α]
-    {s : Set α} (hs : Dense s) {x y : α} (hy : x < y) :
-    ∃ u : ℕ → α, StrictAnti u ∧ (∀ n, u n ∈ (Ioo x y ∩ s)) ∧ Tendsto u atTop (𝓝 x) := by
-  simpa using! hs.exists_seq_strictMono_tendsto_of_lt (α := αᵒᵈ) (OrderDual.toDual_lt_toDual.2 hy)
+theorem Dense.exists_seq_strictAnti_tendsto_of_lt [DenselyOrdered X] [FirstCountableTopology X]
+    {s : Set X} (hs : Dense s) {x y : X} (hy : x < y) :
+    ∃ u : ℕ → X, StrictAnti u ∧ (∀ n, u n ∈ (Ioo x y ∩ s)) ∧ Tendsto u atTop (𝓝 x) := by
+  simpa using! hs.exists_seq_strictMono_tendsto_of_lt (X := Xᵒᵈ) (OrderDual.toDual_lt_toDual.2 hy)
 
-theorem Dense.exists_seq_strictAnti_tendsto [DenselyOrdered α] [NoMaxOrder α]
-    [FirstCountableTopology α] {s : Set α} (hs : Dense s) (x : α) :
-    ∃ u : ℕ → α, StrictAnti u ∧ (∀ n, u n ∈ (Ioi x ∩ s)) ∧ Tendsto u atTop (𝓝 x) :=
-  hs.exists_seq_strictMono_tendsto (α := αᵒᵈ) x
+theorem Dense.exists_seq_strictAnti_tendsto [DenselyOrdered X] [NoMaxOrder X]
+    [FirstCountableTopology X] {s : Set X} (hs : Dense s) (x : X) :
+    ∃ u : ℕ → X, StrictAnti u ∧ (∀ n, u n ∈ (Ioi x ∩ s)) ∧ Tendsto u atTop (𝓝 x) :=
+  hs.exists_seq_strictMono_tendsto (X := Xᵒᵈ) x
 
 theorem DenseRange.exists_seq_strictAnti_tendsto_of_lt {β : Type*} [LinearOrder β]
-    [DenselyOrdered α] [FirstCountableTopology α] {f : β → α} {x y : α} (hf : DenseRange f)
+    [DenselyOrdered X] [FirstCountableTopology X] {f : β → X} {x y : X} (hf : DenseRange f)
     (hmono : Monotone f) (hlt : x < y) :
     ∃ u : ℕ → β, StrictAnti u ∧ (∀ n, f (u n) ∈ Ioo x y) ∧ Tendsto (f ∘ u) atTop (𝓝 x) := by
-  simpa using! hf.exists_seq_strictMono_tendsto_of_lt (α := αᵒᵈ) (β := βᵒᵈ) hmono.dual
+  simpa using! hf.exists_seq_strictMono_tendsto_of_lt (X := Xᵒᵈ) (β := βᵒᵈ) hmono.dual
     (OrderDual.toDual_lt_toDual.2 hlt)
 
-theorem DenseRange.exists_seq_strictAnti_tendsto {β : Type*} [LinearOrder β] [DenselyOrdered α]
-    [NoMaxOrder α] [FirstCountableTopology α] {f : β → α} (hf : DenseRange f) (hmono : Monotone f)
-    (x : α) :
+theorem DenseRange.exists_seq_strictAnti_tendsto {β : Type*} [LinearOrder β] [DenselyOrdered X]
+    [NoMaxOrder X] [FirstCountableTopology X] {f : β → X} (hf : DenseRange f) (hmono : Monotone f)
+    (x : X) :
     ∃ u : ℕ → β, StrictAnti u ∧ (∀ n, f (u n) ∈ Ioi x) ∧ Tendsto (f ∘ u) atTop (𝓝 x) :=
-  hf.exists_seq_strictMono_tendsto (α := αᵒᵈ) (β := βᵒᵈ) hmono.dual x
+  hf.exists_seq_strictMono_tendsto (X := Xᵒᵈ) (β := βᵒᵈ) hmono.dual x
 
-theorem eventually_le_const_iff_forall_gt_eventually_lt_const [FirstCountableTopology α]
-    {l : Filter γ} [CountableInterFilter l] {f : γ → α} {a : α} :
+theorem eventually_le_const_iff_forall_gt_eventually_lt_const [FirstCountableTopology X]
+    {l : Filter Y} [CountableInterFilter l] {f : Y → X} {a : X} :
     (∀ᶠ x in l, f x ≤ a) ↔ ∀ b, a < b → ∀ᶠ x in l, f x < b where
   mp h c hbc := h.mono <| fun x hx ↦ lt_of_le_of_lt hx hbc
   mpr h := by
@@ -388,9 +388,9 @@ theorem eventually_le_const_iff_forall_gt_eventually_lt_const [FirstCountableTop
       simpa [← Set.mem_Iic, ← Set.mem_Iio, H0] using hx
 
 @[to_dual existing eventually_le_const_iff_forall_gt_eventually_lt_const]
-theorem eventually_const_le_iff_forall_lt_eventually_const_lt [FirstCountableTopology α]
-    {l : Filter γ} [CountableInterFilter l] {f : γ → α} {a : α} :
+theorem eventually_const_le_iff_forall_lt_eventually_const_lt [FirstCountableTopology X]
+    {l : Filter Y} [CountableInterFilter l] {f : Y → X} {a : X} :
     (∀ᶠ x in l, a ≤ f x) ↔ ∀ b, b < a → ∀ᶠ x in l, b < f x :=
-  eventually_le_const_iff_forall_gt_eventually_lt_const (α := αᵒᵈ)
+  eventually_le_const_iff_forall_gt_eventually_lt_const (X := Xᵒᵈ)
 
 end OrderTopology

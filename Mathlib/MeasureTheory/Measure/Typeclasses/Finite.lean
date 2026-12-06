@@ -24,7 +24,7 @@ We introduce the following typeclasses for measures:
 open scoped NNReal Topology
 open Set MeasureTheory Measure Filter Function MeasurableSpace ENNReal
 
-variable {α β δ ι : Type*}
+variable {α β X ι : Type*}
 
 namespace MeasureTheory
 
@@ -414,7 +414,7 @@ theorem exists_pos_measure_of_cover [Countable ι] {U : ι → Set α} (hU : ⋃
   rw [← measure_univ_eq_zero, ← hU]
   exact measure_iUnion_null fun i => nonpos_iff_eq_zero.1 (H i)
 
-theorem exists_pos_preimage_ball [PseudoMetricSpace δ] (f : α → δ) (x : δ) (hμ : μ ≠ 0) :
+theorem exists_pos_preimage_ball [PseudoMetricSpace X] (f : α → X) (x : X) (hμ : μ ≠ 0) :
     ∃ n : ℕ, 0 < μ (f ⁻¹' Metric.ball x n) :=
   exists_pos_measure_of_cover (by rw [← preimage_iUnion, Metric.iUnion_ball_nat, preimage_univ]) hμ
 

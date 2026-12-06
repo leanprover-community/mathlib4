@@ -12,18 +12,18 @@ import Mathlib.Topology.ContinuousOn
 /-!
 # Semicontinuous maps
 
-A function `f` from a topological space `α` to an ordered space `β` is *lower semicontinuous* at a
+A function `f` from a topological space `X` to an ordered space `Y` is *lower semicontinuous* at a
 point `x` if, for any `y < f x`, for any `x'` close enough to `x`, one has `f x' > y`. In other
 words, `f` can jump up, but it cannot jump down.
 
 *Upper semicontinuous* functions are defined similarly. Upper and lower hemicontinuity (of
-functions `f : α → Set β`) are often defined in terms of sequential characterizations, but
-here we take an equivalent approach. `f : α → Set β` is *upper hemicontinuous* at `x` if for any
+functions `f : X → Set Y`) are often defined in terms of sequential characterizations, but
+here we take an equivalent approach. `f : X → Set Y` is *upper hemicontinuous* at `x` if for any
 neighborhood of `f x`, `f x'` is included in this neighborhood for all `x'` close enough to `x`.
 
 Of course, one can see a superficial similarity between upper semicontinuity and upper
 hemicontinuity. In fact, we can unify all of upper and lower semicontinuity and also upper and
-lower hemicontinuity under one umbrella, by considering a general relation `r : α → β → Prop` and
+lower hemicontinuity under one umbrella, by considering a general relation `r : X → Y → Prop` and
 defining semicontinuity of this relation.
 
 This file introduces these notions, and a basic API around them mimicking the API for continuous
@@ -45,8 +45,8 @@ We also define lower and upper semicontinuity as abbreviations of these generic 
 and transfer the generic results to these notions.
 
 We also define two useful notions for set-valued functions: `HasOpenLowerSections` (which says that
-for `f : α → β` and for all `y ∈ β`, the set `{x | y ∈ f x}` is open. Similarly, we define
-`HasOpenCGraph` which says that the set of all pairs `(x, y) : α × β` with `y ∈ f x` is open.
+for `f : X → Y` and for all `y ∈ Y`, the set `{x | y ∈ f x}` is open. Similarly, we define
+`HasOpenCGraph` which says that the set of all pairs `(x, y) : X × Y` with `y ∈ f x` is open.
 We show that `HasOpenCGraph` implies `HasOpenLowerSections` (`HasOpenCGraph.hasOpenLowerSections`)
 which implies `LowerHemicontinuous` (`HasOpenLowerSections.lowerHemicontinuous`).
 
@@ -64,39 +64,39 @@ open scoped Topology
 
 open Set Function Filter
 
-variable {α β γ : Type*} [TopologicalSpace α] [TopologicalSpace γ]
+variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Z]
 
 /-! ## Main definitions -/
 
 section Semicontinuous
 
-/-- A relation `r : α → β → Prop` is semicontinuous within `s` at `x : α`, if whenever `r x y`
+/-- A relation `r : X → Y → Prop` is semicontinuous within `s` at `x : X`, if whenever `r x y`
 is true, it is also true for all `x'` sufficiently close to `x` within `s`.
 
 This notion generalizes lower and upper semicontinuity of functions, as well as
 lower and upper hemicontinuity of set-valued correspondences. -/
-def SemicontinuousWithinAt (r : α → β → Prop) (s : Set α) (x : α) :=
+def SemicontinuousWithinAt (r : X → Y → Prop) (s : Set X) (x : X) :=
   ∀ y, r x y → ∀ᶠ x' in 𝓝[s] x, r x' y
 
-/-- A relation `r : α → β → Prop` is semicontinuous on `s` if it is semicontinuous within `s` at
+/-- A relation `r : X → Y → Prop` is semicontinuous on `s` if it is semicontinuous within `s` at
 each `x ∈ s`. -/
-def SemicontinuousOn (r : α → β → Prop) (s : Set α) :=
+def SemicontinuousOn (r : X → Y → Prop) (s : Set X) :=
   ∀ x ∈ s, SemicontinuousWithinAt r s x
 
-/-- A relation `r : α → β → Prop` is semicontinuous at `x : α`, if whenever `r x y`
+/-- A relation `r : X → Y → Prop` is semicontinuous at `x : X`, if whenever `r x y`
 is true, it is also true for all `x'` sufficiently close to `x`.
 
 This notion generalizes lower and upper semicontinuity of functions, as well as
 lower and upper hemicontinuity of set-valued correspondences. -/
-def SemicontinuousAt (r : α → β → Prop) (x : α) : Prop :=
+def SemicontinuousAt (r : X → Y → Prop) (x : X) : Prop :=
   ∀ y, r x y → ∀ᶠ x' in 𝓝 x, r x' y
 
-/-- A relation `r : α → β → Prop` is semicontinuous if it is semicontinuous within `s` at each
-`x : α`. -/
-def Semicontinuous (r : α → β → Prop) : Prop :=
+/-- A relation `r : X → Y → Prop` is semicontinuous if it is semicontinuous within `s` at each
+`x : X`. -/
+def Semicontinuous (r : X → Y → Prop) : Prop :=
   ∀ x, SemicontinuousAt r x
 
-variable {r r' : α → β → Prop} {x : α} {s t : Set α}
+variable {r r' : X → Y → Prop} {x : X} {s t : Set X}
 
 lemma semicontinuousWithinAt_iff_frequently :
     SemicontinuousWithinAt r s x ↔ ∀ y, (∃ᶠ x' in 𝓝[s] x, ¬ r x' y) → ¬ r x y := by
@@ -118,7 +118,7 @@ theorem SemicontinuousWithinAt.mono (h : SemicontinuousWithinAt r s x) (hst : t 
     SemicontinuousWithinAt r t x := fun y hy =>
   Filter.Eventually.filter_mono (nhdsWithin_mono _ hst) (h y hy)
 
-theorem SemicontinuousWithinAt.congr_of_eventuallyEq {a : α}
+theorem SemicontinuousWithinAt.congr_of_eventuallyEq {a : X}
     (h : SemicontinuousWithinAt r s a)
     (has : a ∈ s) (hfg : ∀ᶠ x in 𝓝[s] a, ∀ y, r x y ↔ r' x y) :
     SemicontinuousWithinAt r' s a := by
@@ -132,7 +132,7 @@ theorem semicontinuousWithinAt_univ_iff :
     SemicontinuousWithinAt r univ x ↔ SemicontinuousAt r x := by
   simp [SemicontinuousWithinAt, SemicontinuousAt, nhdsWithin_univ]
 
-theorem SemicontinuousAt.semicontinuousWithinAt (s : Set α)
+theorem SemicontinuousAt.semicontinuousWithinAt (s : Set X)
     (h : SemicontinuousAt r x) : SemicontinuousWithinAt r s x := fun y hy =>
   Filter.Eventually.filter_mono nhdsWithin_le_nhds (h y hy)
 
@@ -152,30 +152,30 @@ theorem semicontinuousOn_univ_iff : SemicontinuousOn r univ ↔ Semicontinuous r
   refine forall₂_congr fun a ha ↦ forall₂_congr fun b _ ↦ ?_
   simp only [nhdsWithin_eq_map_subtypeVal ha, eventually_map, domRestrict]
 
-theorem Semicontinuous.semicontinuousAt (h : Semicontinuous r) (x : α) :
+theorem Semicontinuous.semicontinuousAt (h : Semicontinuous r) (x : X) :
     SemicontinuousAt r x :=
   h x
 
-theorem Semicontinuous.semicontinuousWithinAt (h : Semicontinuous r) (s : Set α)
-    (x : α) : SemicontinuousWithinAt r s x :=
+theorem Semicontinuous.semicontinuousWithinAt (h : Semicontinuous r) (s : Set X)
+    (x : X) : SemicontinuousWithinAt r s x :=
   (h x).semicontinuousWithinAt s
 
-theorem Semicontinuous.semicontinuousOn (h : Semicontinuous r) (s : Set α) :
+theorem Semicontinuous.semicontinuousOn (h : Semicontinuous r) (s : Set X) :
     SemicontinuousOn r s := fun x _hx => h.semicontinuousWithinAt s x
 
 theorem semicontinuous_iff_isOpen : Semicontinuous r ↔ ∀ b, IsOpen {x | r x b} :=
   ⟨fun h b ↦ by simpa [isOpen_iff_mem_nhds, Filter.Eventually] using fun x hx ↦ h x b hx,
     fun h x b hbx ↦ (h b).mem_nhds hbx⟩
 
-theorem Semicontinuous.isOpen (h : Semicontinuous r) (b : β) : IsOpen {x | r x b} :=
+theorem Semicontinuous.isOpen (h : Semicontinuous r) (b : Y) : IsOpen {x | r x b} :=
   semicontinuous_iff_isOpen.mp h b
 
-theorem SemicontinuousWithinAt.inf {r' : α → β → Prop}
+theorem SemicontinuousWithinAt.inf {r' : X → Y → Prop}
     (h : SemicontinuousWithinAt r s x) (h' : SemicontinuousWithinAt r' s x) :
     SemicontinuousWithinAt (r ⊓ r') s x := fun b ⟨hb, hb'⟩ ↦
   (h b hb).and (h' b hb')
 
-theorem SemicontinuousWithinAt.sup {r' : α → β → Prop}
+theorem SemicontinuousWithinAt.sup {r' : X → Y → Prop}
     (h : SemicontinuousWithinAt r s x) (h' : SemicontinuousWithinAt r' s x) :
     SemicontinuousWithinAt (r ⊔ r') s x := by
   intro b hab
@@ -183,12 +183,12 @@ theorem SemicontinuousWithinAt.sup {r' : α → β → Prop}
   · exact (h b hb).mono fun _ hx ↦ Or.inl hx
   · exact (h' b hb').mono fun _ hx ↦ Or.inr hx
 
-theorem SemicontinuousAt.inf {r' : α → β → Prop}
+theorem SemicontinuousAt.inf {r' : X → Y → Prop}
     (h : SemicontinuousAt r x) (h' : SemicontinuousAt r' x) :
     SemicontinuousAt (r ⊓ r') x := fun b ⟨hb, hb'⟩ ↦
   (h b hb).and (h' b hb')
 
-theorem SemicontinuousAt.sup {r' : α → β → Prop}
+theorem SemicontinuousAt.sup {r' : X → Y → Prop}
     (h : SemicontinuousAt r x) (h' : SemicontinuousAt r' x) :
     SemicontinuousAt (r ⊔ r') x := by
   intro b hab
@@ -196,57 +196,57 @@ theorem SemicontinuousAt.sup {r' : α → β → Prop}
   · exact (h b hb).mono fun _ hx ↦ Or.inl hx
   · exact (h' b hb').mono fun _ hx ↦ Or.inr hx
 
-theorem SemicontinuousOn.inf {r' : α → β → Prop}
+theorem SemicontinuousOn.inf {r' : X → Y → Prop}
     (h : SemicontinuousOn r s) (h' : SemicontinuousOn r' s) :
     SemicontinuousOn (r ⊓ r') s := fun x hx ↦ (h x hx).inf (h' x hx)
 
-theorem SemicontinuousOn.sup {r' : α → β → Prop}
+theorem SemicontinuousOn.sup {r' : X → Y → Prop}
     (h : SemicontinuousOn r s) (h' : SemicontinuousOn r' s) :
     SemicontinuousOn (r ⊔ r') s := fun x hx ↦ (h x hx).sup (h' x hx)
 
-theorem Semicontinuous.inf {r' : α → β → Prop} (h : Semicontinuous r) (h' : Semicontinuous r') :
+theorem Semicontinuous.inf {r' : X → Y → Prop} (h : Semicontinuous r) (h' : Semicontinuous r') :
     Semicontinuous (r ⊓ r') := fun a ↦ (h a).inf (h' a)
 
-theorem Semicontinuous.sup {r' : α → β → Prop} (h : Semicontinuous r) (h' : Semicontinuous r') :
+theorem Semicontinuous.sup {r' : X → Y → Prop} (h : Semicontinuous r) (h' : Semicontinuous r') :
     Semicontinuous (r ⊔ r') := fun a ↦ (h a).sup (h' a)
 
 /-! #### Constants -/
 
-theorem SemicontinuousWithinAt.const {f : β → Prop} : SemicontinuousWithinAt (fun _x => f) s x :=
+theorem SemicontinuousWithinAt.const {f : Y → Prop} : SemicontinuousWithinAt (fun _x => f) s x :=
   fun _y hy => Filter.Eventually.of_forall fun _x => hy
 
-theorem SemicontinuousAt.const {f : β → Prop} : SemicontinuousAt (fun _x => f) x := fun _y hy =>
+theorem SemicontinuousAt.const {f : Y → Prop} : SemicontinuousAt (fun _x => f) x := fun _y hy =>
   Filter.Eventually.of_forall fun _x => hy
 
-theorem SemicontinuousOn.const {f : β → Prop} : SemicontinuousOn (fun _x => f) s := fun _x _hx =>
+theorem SemicontinuousOn.const {f : Y → Prop} : SemicontinuousOn (fun _x => f) s := fun _x _hx =>
   SemicontinuousWithinAt.const
 
-theorem Semicontinuous.const {f : β → Prop} : Semicontinuous fun _x : α => f := fun _x =>
+theorem Semicontinuous.const {f : Y → Prop} : Semicontinuous fun _x : X => f := fun _x =>
   SemicontinuousAt.const
 
 /-! ### Precomposition with a continuous map -/
 
-variable {x : γ} {g : γ → α} {s : Set γ} {t : Set α}
+variable {x : Z} {g : Z → X} {s : Set Z} {t : Set X}
 
 lemma SemicontinuousWithinAt.comp (h : SemicontinuousWithinAt r t (g x))
     (hg : ContinuousWithinAt g s x) (hst : Set.MapsTo g s t) :
     SemicontinuousWithinAt (r ∘ g) s x :=
   (hg.tendsto_nhdsWithin hst <| h · ·)
 
-lemma SemicontinuousOn.comp {r : α → β → Prop} {γ : Type*}
-    [TopologicalSpace γ] {g : γ → α} {s : Set γ} {t : Set α}
+lemma SemicontinuousOn.comp {r : X → Y → Prop} {Z : Type*}
+    [TopologicalSpace Z] {g : Z → X} {s : Set Z} {t : Set X}
     (h : SemicontinuousOn r t) (hg : ContinuousOn g s)
     (hst : Set.MapsTo g s t) :
     SemicontinuousOn (r ∘ g) s :=
   fun x hx ↦ h (g x) (hst hx) |>.comp (hg x hx) hst
 
-lemma SemicontinuousAt.comp {r : α → β → Prop} {γ : Type*} [TopologicalSpace γ]
-    {x : γ} {g : γ → α} (h : SemicontinuousAt r (g x)) (hg : ContinuousAt g x) :
+lemma SemicontinuousAt.comp {r : X → Y → Prop} {Z : Type*} [TopologicalSpace Z]
+    {x : Z} {g : Z → X} (h : SemicontinuousAt r (g x)) (hg : ContinuousAt g x) :
     SemicontinuousAt (r ∘ g) x :=
   (hg <| h · ·)
 
-lemma Semicontinuous.comp {r : α → β → Prop} {γ : Type*} [TopologicalSpace γ]
-    {g : γ → α} (h : Semicontinuous r) (hg : Continuous g) :
+lemma Semicontinuous.comp {r : X → Y → Prop} {Z : Type*} [TopologicalSpace Z]
+    {g : Z → X} (h : Semicontinuous r) (hg : Continuous g) :
     Semicontinuous (r ∘ g) :=
   fun _ ↦ (h.semicontinuousAt _).comp hg.continuousAt
 
@@ -256,7 +256,7 @@ section Preorder
 
 /-! ## Lower and Upper Semicontinuity -/
 
-variable [Preorder β] {f g : α → β} {x : α} {s t : Set α} {y z : β}
+variable [Preorder Y] {f g : X → Y} {x : X} {s t : Set X} {y z : Y}
 
 section Definitions
 
@@ -275,7 +275,7 @@ preordered space, using an arbitrary `y < f x` instead of `f x - ε`. -/
 /-- A real function `f` is upper semicontinuous at `x` within a set `s` if, for any `ε > 0`, for all
 `x'` close enough to `x` in `s`, then `f x'` is at most `f x + ε`. We formulate this in a general
 preordered space, using an arbitrary `y > f x` instead of `f x + ε`. -/]
-abbrev LowerSemicontinuousWithinAt (f : α → β) (s : Set α) (x : α) :=
+abbrev LowerSemicontinuousWithinAt (f : X → Y) (s : Set X) (x : X) :=
   SemicontinuousWithinAt (f · > ·) s x
 
 /-- A real function `f` is lower semicontinuous on a set `s` if, for any `ε > 0`, for any `x ∈ s`,
@@ -285,7 +285,7 @@ a general preordered space, using an arbitrary `y < f x` instead of `f x - ε`. 
 /-- A real function `f` is upper semicontinuous on a set `s` if, for any `ε > 0`, for any `x ∈ s`,
 for all `x'` close enough to `x` in `s`, then `f x'` is at most `f x + ε`. We formulate this in a
 general preordered space, using an arbitrary `y > f x` instead of `f x + ε`. -/]
-abbrev LowerSemicontinuousOn (f : α → β) (s : Set α) :=
+abbrev LowerSemicontinuousOn (f : X → Y) (s : Set X) :=
   SemicontinuousOn (f · > ·) s
 
 /-- A real function `f` is lower semicontinuous at `x` if, for any `ε > 0`, for all `x'` close
@@ -295,7 +295,7 @@ using an arbitrary `y < f x` instead of `f x - ε`. -/
 /-- A real function `f` is upper semicontinuous at `x` if, for any `ε > 0`, for all `x'` close
 enough to `x`, then `f x'` is at most `f x + ε`. We formulate this in a general preordered space,
 using an arbitrary `y > f x` instead of `f x + ε`. -/]
-abbrev LowerSemicontinuousAt (f : α → β) (x : α) :=
+abbrev LowerSemicontinuousAt (f : X → Y) (x : X) :=
   SemicontinuousAt (f · > ·) x
 
 /-- A real function `f` is lower semicontinuous if, for any `ε > 0`, for any `x`, for all `x'` close
@@ -305,26 +305,26 @@ using an arbitrary `y < f x` instead of `f x - ε`. -/
 /-- A real function `f` is upper semicontinuous if, for any `ε > 0`, for any `x`, for all `x'`
 close enough to `x`, then `f x'` is at most `f x + ε`. We formulate this in a general preordered
 space, using an arbitrary `y > f x` instead of `f x + ε`. -/]
-abbrev LowerSemicontinuous (f : α → β) :=
+abbrev LowerSemicontinuous (f : X → Y) :=
   Semicontinuous (f · > ·)
 
 @[to_dual]
-lemma lowerSemicontinuousWithinAt_iff {f : α → β} {s : Set α} {x : α} :
+lemma lowerSemicontinuousWithinAt_iff {f : X → Y} {s : Set X} {x : X} :
     LowerSemicontinuousWithinAt f s x ↔ ∀ y, y < f x → ∀ᶠ x' in 𝓝[s] x, y < f x' :=
   Iff.rfl
 
 @[to_dual]
-lemma lowerSemicontinuousOn_iff {f : α → β} {s : Set α} :
+lemma lowerSemicontinuousOn_iff {f : X → Y} {s : Set X} :
     LowerSemicontinuousOn f s ↔ ∀ x ∈ s, LowerSemicontinuousWithinAt f s x :=
   Iff.rfl
 
 @[to_dual]
-lemma lowerSemicontinuousAt_iff {f : α → β} {x : α} :
+lemma lowerSemicontinuousAt_iff {f : X → Y} {x : X} :
     LowerSemicontinuousAt f x ↔ ∀ y, y < f x → ∀ᶠ x' in 𝓝 x, y < f x' :=
   Iff.rfl
 
 @[to_dual]
-lemma lowerSemicontinuous_iff {f : α → β} :
+lemma lowerSemicontinuous_iff {f : X → Y} :
     LowerSemicontinuous f ↔ ∀ x, LowerSemicontinuousAt f x :=
   Iff.rfl
 
@@ -342,7 +342,7 @@ theorem LowerSemicontinuousWithinAt.mono (h : LowerSemicontinuousWithinAt f s x)
   SemicontinuousWithinAt.mono h hst
 
 @[to_dual]
-theorem LowerSemicontinuousWithinAt.congr_of_eventuallyEq {a : α}
+theorem LowerSemicontinuousWithinAt.congr_of_eventuallyEq {a : X}
     (h : LowerSemicontinuousWithinAt f s a)
     (has : a ∈ s) (hfg : f =ᶠ[𝓝[s] a] g) :
     LowerSemicontinuousWithinAt g s a :=
@@ -356,7 +356,7 @@ theorem lowerSemicontinuousWithinAt_univ_iff :
   semicontinuousWithinAt_univ_iff
 
 @[to_dual]
-theorem LowerSemicontinuousAt.lowerSemicontinuousWithinAt (s : Set α)
+theorem LowerSemicontinuousAt.lowerSemicontinuousWithinAt (s : Set X)
     (h : LowerSemicontinuousAt f x) : LowerSemicontinuousWithinAt f s x :=
   h.semicontinuousWithinAt s
 
@@ -383,17 +383,17 @@ theorem lowerSemicontinuous_restrict_iff :
 alias upperSemicontinuousOn_iff_restrict := upperSemicontinuous_restrict_iff
 
 @[to_dual]
-theorem LowerSemicontinuous.lowerSemicontinuousAt (h : LowerSemicontinuous f) (x : α) :
+theorem LowerSemicontinuous.lowerSemicontinuousAt (h : LowerSemicontinuous f) (x : X) :
     LowerSemicontinuousAt f x :=
   h x
 
 @[to_dual]
-theorem LowerSemicontinuous.lowerSemicontinuousWithinAt (h : LowerSemicontinuous f) (s : Set α)
-    (x : α) : LowerSemicontinuousWithinAt f s x :=
+theorem LowerSemicontinuous.lowerSemicontinuousWithinAt (h : LowerSemicontinuous f) (s : Set X)
+    (x : X) : LowerSemicontinuousWithinAt f s x :=
   (h x).semicontinuousWithinAt s
 
 @[to_dual]
-theorem LowerSemicontinuous.lowerSemicontinuousOn (h : LowerSemicontinuous f) (s : Set α) :
+theorem LowerSemicontinuous.lowerSemicontinuousOn (h : LowerSemicontinuous f) (s : Set X) :
     LowerSemicontinuousOn f s :=
   h.semicontinuousOn s
 
@@ -412,13 +412,13 @@ theorem lowerSemicontinuousOn_const : LowerSemicontinuousOn (fun _x => z) s :=
   SemicontinuousOn.const
 
 @[to_dual]
-theorem lowerSemicontinuous_const : LowerSemicontinuous fun _x : α => z :=
+theorem lowerSemicontinuous_const : LowerSemicontinuous fun _x : X => z :=
   Semicontinuous.const
 
 /-! #### Composition -/
 section
 
-variable {g : γ → α} {x : γ} {t : Set γ}
+variable {g : Z → X} {x : Z} {t : Set Z}
 
 @[to_dual]
 theorem LowerSemicontinuousWithinAt.comp
@@ -450,7 +450,7 @@ end Preorder
 
 section LinearOrder
 
-variable [LinearOrder β] {f g : α → β} {x : α} {s : Set α}
+variable [LinearOrder Y] {f g : X → Y} {x : X} {s : Set X}
 
 @[to_dual]
 lemma lowerSemicontinuousWithinAt_iff_frequently :
@@ -494,88 +494,88 @@ section Hemi
 
 /-! ## Lower and Upper Hemicontinuity -/
 
-variable [TopologicalSpace β]
+variable [TopologicalSpace Y]
 
 section Definitions
 
-/-- A function `f : α → Set β` is lower hemicontinuous at `x` within a set `s` if, whenever `t` is
+/-- A function `f : X → Set Y` is lower hemicontinuous at `x` within a set `s` if, whenever `t` is
 an open set intersecting `f x`, then `t` also intersects `f x'` for all `x'` sufficiently close to
 `x` within `s`. -/
-abbrev LowerHemicontinuousWithinAt (f : α → Set β) (s : Set α) (x : α) :=
+abbrev LowerHemicontinuousWithinAt (f : X → Set Y) (s : Set X) (x : X) :=
   SemicontinuousWithinAt (fun x t ↦ IsOpen t ∧ ((f x) ∩ t).Nonempty) s x
 
-/-- A function `f : α → Set β` is lower hemicontinuous on a set `s` if, whenever `x ∈ s` and `t` is
+/-- A function `f : X → Set Y` is lower hemicontinuous on a set `s` if, whenever `x ∈ s` and `t` is
 an open set intersecting `f x`, then `t` also intersects `f x'` for all `x'` sufficiently close to
 `x` within `s`. -/
-abbrev LowerHemicontinuousOn (f : α → Set β) (s : Set α) :=
+abbrev LowerHemicontinuousOn (f : X → Set Y) (s : Set X) :=
   SemicontinuousOn (fun x t ↦ IsOpen t ∧ ((f x) ∩ t).Nonempty) s
 
-/-- A function `f : α → Set β` is lower hemicontinuous at `x` if, whenever `t` is an open set
+/-- A function `f : X → Set Y` is lower hemicontinuous at `x` if, whenever `t` is an open set
 intersecting `f x`, then `t` also intersects `f x'` for all `x'` sufficiently close to `x`. -/
-abbrev LowerHemicontinuousAt (f : α → Set β) (x : α) :=
+abbrev LowerHemicontinuousAt (f : X → Set Y) (x : X) :=
   SemicontinuousAt (fun x t ↦ IsOpen t ∧ ((f x) ∩ t).Nonempty) x
 
-/-- A function `f : α → Set β` is lower hemicontinuous if, for any `x`, whenever `t` is an open set
+/-- A function `f : X → Set Y` is lower hemicontinuous if, for any `x`, whenever `t` is an open set
 intersecting `f x`, then `t` also intersects `f x'` for all `x'` sufficiently close to `x`. -/
-abbrev LowerHemicontinuous (f : α → Set β) :=
+abbrev LowerHemicontinuous (f : X → Set Y) :=
   Semicontinuous (fun x t ↦ IsOpen t ∧ ((f x) ∩ t).Nonempty)
 
 open scoped Topology
 
-/-- A function `f : α → Set β` is upper hemicontinuous at `x` within a set `s` if, whenever `t` is
+/-- A function `f : X → Set Y` is upper hemicontinuous at `x` within a set `s` if, whenever `t` is
 a neighborhood of `f x`, then `t` is a neighborhood of `f x'` for all `x'` sufficiently close to
 `x` within `s`. -/
-abbrev UpperHemicontinuousWithinAt (f : α → Set β) (s : Set α) (x : α) :=
+abbrev UpperHemicontinuousWithinAt (f : X → Set Y) (s : Set X) (x : X) :=
   SemicontinuousWithinAt (fun x t ↦ t ∈ 𝓝ˢ (f x)) s x
 
-/-- A function `f : α → Set β` is upper hemicontinuous on a set `s` if, whenever `x ∈ s` and `t` is
+/-- A function `f : X → Set Y` is upper hemicontinuous on a set `s` if, whenever `x ∈ s` and `t` is
 a neighborhood of `f x`, then `t` is a neighborhood of `f x'` for all `x'` sufficiently close to
 `x` within `s`. -/
-abbrev UpperHemicontinuousOn (f : α → Set β) (s : Set α) :=
+abbrev UpperHemicontinuousOn (f : X → Set Y) (s : Set X) :=
   SemicontinuousOn (fun x t ↦ t ∈ 𝓝ˢ (f x)) s
 
-/-- A function `f : α → Set β` is upper hemicontinuous at `x` if, whenever `t` is a neighborhood of
+/-- A function `f : X → Set Y` is upper hemicontinuous at `x` if, whenever `t` is a neighborhood of
 `f x`, then `t` is a neighborhood of `f x'` for all `x'` sufficiently close to `x`. -/
-abbrev UpperHemicontinuousAt (f : α → Set β) (x : α) :=
+abbrev UpperHemicontinuousAt (f : X → Set Y) (x : X) :=
   SemicontinuousAt (fun x t ↦ t ∈ 𝓝ˢ (f x)) x
 
-/-- A function `f : α → Set β` is upper hemicontinuous if, for all `x`, whenever `t` is a
+/-- A function `f : X → Set Y` is upper hemicontinuous if, for all `x`, whenever `t` is a
 neighborhood of `f x`, then `t` is a neighborhood of `f x'` for all `x'` sufficiently close
 to `x`. -/
-abbrev UpperHemicontinuous (f : α → Set β) :=
+abbrev UpperHemicontinuous (f : X → Set Y) :=
   Semicontinuous (fun x t ↦ t ∈ 𝓝ˢ (f x))
 
-lemma lowerHemicontinuousWithinAt_iff {f : α → Set β} {s : Set α} {x : α} :
+lemma lowerHemicontinuousWithinAt_iff {f : X → Set Y} {s : Set X} {x : X} :
     LowerHemicontinuousWithinAt f s x ↔
       ∀ u, IsOpen u → ((f x) ∩ u).Nonempty → ∀ᶠ x' in 𝓝[s] x, ((f x') ∩ u).Nonempty := by
   simp +contextual [SemicontinuousWithinAt]
 
-lemma lowerHemicontinuousOn_iff {f : α → Set β} {s : Set α} :
+lemma lowerHemicontinuousOn_iff {f : X → Set Y} {s : Set X} :
     LowerHemicontinuousOn f s ↔ ∀ x ∈ s, LowerHemicontinuousWithinAt f s x :=
   Iff.rfl
 
-lemma lowerHemicontinuousAt_iff {f : α → Set β} {x : α} :
+lemma lowerHemicontinuousAt_iff {f : X → Set Y} {x : X} :
     LowerHemicontinuousAt f x ↔
       ∀ u, IsOpen u → ((f x) ∩ u).Nonempty → ∀ᶠ x' in 𝓝 x, ((f x') ∩ u).Nonempty := by
   simp +contextual [SemicontinuousAt]
 
-lemma lowerHemicontinuous_iff {f : α → Set β} :
+lemma lowerHemicontinuous_iff {f : X → Set Y} :
     LowerHemicontinuous f ↔ ∀ x, LowerHemicontinuousAt f x :=
   Iff.rfl
 
-lemma upperHemicontinuousWithinAt_iff {f : α → Set β} {s : Set α} {x : α} :
+lemma upperHemicontinuousWithinAt_iff {f : X → Set Y} {s : Set X} {x : X} :
     UpperHemicontinuousWithinAt f s x ↔ ∀ t, t ∈ 𝓝ˢ (f x) → ∀ᶠ x' in 𝓝[s] x, t ∈ 𝓝ˢ (f x') :=
   Iff.rfl
 
-lemma upperHemicontinuousOn_iff {f : α → Set β} {s : Set α} :
+lemma upperHemicontinuousOn_iff {f : X → Set Y} {s : Set X} :
     UpperHemicontinuousOn f s ↔ ∀ x ∈ s, UpperHemicontinuousWithinAt f s x :=
   Iff.rfl
 
-lemma upperHemicontinuousAt_iff {f : α → Set β} {x : α} :
+lemma upperHemicontinuousAt_iff {f : X → Set Y} {x : X} :
     UpperHemicontinuousAt f x ↔ ∀ t, t ∈ 𝓝ˢ (f x) → ∀ᶠ x' in 𝓝 x, t ∈ 𝓝ˢ (f x') :=
   Iff.rfl
 
-lemma upperHemicontinuous_iff {f : α → Set β} :
+lemma upperHemicontinuous_iff {f : X → Set Y} :
     UpperHemicontinuous f ↔ ∀ x, UpperHemicontinuousAt f x :=
   Iff.rfl
 
@@ -587,13 +587,13 @@ end Definitions
 
 /-! #### Basic dot notation interface for lower hemicontinuity -/
 
-variable {f g : α → Set β} {x : α} {s t : Set α} {y z : Set β}
+variable {f g : X → Set Y} {x : X} {s t : Set X} {y z : Set Y}
 
 theorem LowerHemicontinuousWithinAt.mono (h : LowerHemicontinuousWithinAt f s x) (hst : t ⊆ s) :
     LowerHemicontinuousWithinAt f t x :=
   SemicontinuousWithinAt.mono h hst
 
-theorem LowerHemicontinuousWithinAt.congr_of_eventuallyEq {a : α}
+theorem LowerHemicontinuousWithinAt.congr_of_eventuallyEq {a : X}
     (h : LowerHemicontinuousWithinAt f s a)
     (has : a ∈ s) (hfg : f =ᶠ[𝓝[s] a] g) :
     LowerHemicontinuousWithinAt g s a :=
@@ -605,7 +605,7 @@ theorem lowerHemicontinuousWithinAt_univ_iff :
     LowerHemicontinuousWithinAt f univ x ↔ LowerHemicontinuousAt f x :=
   semicontinuousWithinAt_univ_iff
 
-theorem LowerHemicontinuousAt.lowerHemicontinuousWithinAt (s : Set α)
+theorem LowerHemicontinuousAt.lowerHemicontinuousWithinAt (s : Set X)
     (h : LowerHemicontinuousAt f x) : LowerHemicontinuousWithinAt f s x :=
   h.semicontinuousWithinAt s
 
@@ -624,15 +624,15 @@ theorem lowerHemicontinuousOn_univ_iff : LowerHemicontinuousOn f univ ↔ LowerH
     LowerHemicontinuous (s.domRestrict f) ↔ LowerHemicontinuousOn f s :=
   semicontinuous_restrict_iff (r := (fun x t ↦ IsOpen t ∧ ((f x) ∩ t).Nonempty))
 
-theorem LowerHemicontinuous.lowerHemicontinuousAt (h : LowerHemicontinuous f) (x : α) :
+theorem LowerHemicontinuous.lowerHemicontinuousAt (h : LowerHemicontinuous f) (x : X) :
     LowerHemicontinuousAt f x :=
   h x
 
-theorem LowerHemicontinuous.lowerHemicontinuousWithinAt (h : LowerHemicontinuous f) (s : Set α)
-    (x : α) : LowerHemicontinuousWithinAt f s x :=
+theorem LowerHemicontinuous.lowerHemicontinuousWithinAt (h : LowerHemicontinuous f) (s : Set X)
+    (x : X) : LowerHemicontinuousWithinAt f s x :=
   (h x).semicontinuousWithinAt s
 
-theorem LowerHemicontinuous.lowerHemicontinuousOn (h : LowerHemicontinuous f) (s : Set α) :
+theorem LowerHemicontinuous.lowerHemicontinuousOn (h : LowerHemicontinuous f) (s : Set X) :
     LowerHemicontinuousOn f s :=
   h.semicontinuousOn s
 
@@ -682,13 +682,13 @@ theorem LowerHemicontinuousAt.const : LowerHemicontinuousAt (fun _x => z) x :=
 theorem LowerHemicontinuousOn.const : LowerHemicontinuousOn (fun _x => z) s :=
   SemicontinuousOn.const
 
-theorem LowerHemicontinuous.const : LowerHemicontinuous fun _x : α => z :=
+theorem LowerHemicontinuous.const : LowerHemicontinuous fun _x : X => z :=
   Semicontinuous.const
 
 /-! #### Composition -/
 section
 
-variable {g : γ → α} {x : γ} {t : Set γ}
+variable {g : Z → X} {x : Z} {t : Set Z}
 
 theorem LowerHemicontinuousWithinAt.comp
     (hf : LowerHemicontinuousWithinAt f s (g x)) (hg : ContinuousWithinAt g t x)
@@ -722,7 +722,7 @@ theorem UpperHemicontinuousWithinAt.mono (h : UpperHemicontinuousWithinAt f s x)
     UpperHemicontinuousWithinAt f t x :=
   SemicontinuousWithinAt.mono h hst
 
-theorem UpperHemicontinuousWithinAt.congr_of_eventuallyEq {a : α}
+theorem UpperHemicontinuousWithinAt.congr_of_eventuallyEq {a : X}
     (h : UpperHemicontinuousWithinAt f s a)
     (has : a ∈ s) (hfg : ∀ᶠ x in nhdsWithin a s, f x = g x) :
     UpperHemicontinuousWithinAt g s a :=
@@ -734,11 +734,11 @@ theorem upperHemicontinuousWithinAt_univ_iff :
     UpperHemicontinuousWithinAt f univ x ↔ UpperHemicontinuousAt f x :=
   semicontinuousWithinAt_univ_iff
 
-@[simp] theorem upperHemicontinuousOn_iff_restrict {s : Set α} :
+@[simp] theorem upperHemicontinuousOn_iff_restrict {s : Set X} :
     UpperHemicontinuous (s.domRestrict f) ↔ UpperHemicontinuousOn f s :=
   semicontinuous_restrict_iff (r := (fun x t ↦ t ∈ 𝓝ˢ (f x)))
 
-theorem UpperHemicontinuousAt.upperHemicontinuousWithinAt (s : Set α)
+theorem UpperHemicontinuousAt.upperHemicontinuousWithinAt (s : Set X)
     (h : UpperHemicontinuousAt f x) : UpperHemicontinuousWithinAt f s x :=
   h.semicontinuousWithinAt s
 
@@ -753,15 +753,15 @@ theorem UpperHemicontinuousOn.mono (h : UpperHemicontinuousOn f s) (hst : t ⊆ 
 theorem upperHemicontinuousOn_univ_iff : UpperHemicontinuousOn f univ ↔ UpperHemicontinuous f :=
   semicontinuousOn_univ_iff
 
-theorem UpperHemicontinuous.upperHemicontinuousAt (h : UpperHemicontinuous f) (x : α) :
+theorem UpperHemicontinuous.upperHemicontinuousAt (h : UpperHemicontinuous f) (x : X) :
     UpperHemicontinuousAt f x :=
   h x
 
-theorem UpperHemicontinuous.upperHemicontinuousWithinAt (h : UpperHemicontinuous f) (s : Set α)
-    (x : α) : UpperHemicontinuousWithinAt f s x :=
+theorem UpperHemicontinuous.upperHemicontinuousWithinAt (h : UpperHemicontinuous f) (s : Set X)
+    (x : X) : UpperHemicontinuousWithinAt f s x :=
   (h x).semicontinuousWithinAt s
 
-theorem UpperHemicontinuous.upperHemicontinuousOn (h : UpperHemicontinuous f) (s : Set α) :
+theorem UpperHemicontinuous.upperHemicontinuousOn (h : UpperHemicontinuous f) (s : Set X) :
     UpperHemicontinuousOn f s :=
   h.semicontinuousOn s
 
@@ -810,14 +810,14 @@ theorem UpperHemicontinuousAt.const : UpperHemicontinuousAt (fun _x => z) x :=
 theorem UpperHemicontinuousOn.const : UpperHemicontinuousOn (fun _x => z) s :=
   SemicontinuousOn.const
 
-theorem UpperHemicontinuous.const : UpperHemicontinuous fun _x : α => z :=
+theorem UpperHemicontinuous.const : UpperHemicontinuous fun _x : X => z :=
   Semicontinuous.const
 
 /-! #### Composition -/
 
 section
 
-variable {g : γ → α} {c : γ} {t : Set γ}
+variable {g : Z → X} {c : Z} {t : Set Z}
 
 theorem UpperHemicontinuousWithinAt.comp
     (hf : UpperHemicontinuousWithinAt f s (g c)) (hg : ContinuousWithinAt g t c)
@@ -850,18 +850,18 @@ section Sections
 
 /-! ### Definitions -/
 
-/-- A function `f : α → Set β` has open lower sections on `s` if it has open lower sections within
+/-- A function `f : X → Set Y` has open lower sections on `s` if it has open lower sections within
 `s` at every `x ∈ s`. -/
-abbrev HasOpenLowerSectionsOn (f : α → Set β) (s : Set α) :=
+abbrev HasOpenLowerSectionsOn (f : X → Set Y) (s : Set X) :=
   SemicontinuousOn (fun x b ↦ b ∈ f x) s
 
-/-- A function `f : α → Set β` has open lower sections if, for every `b`, the set `{x | b ∈ f x}`
+/-- A function `f : X → Set Y` has open lower sections if, for every `b`, the set `{x | b ∈ f x}`
 is open. Equivalently, whenever `b ∈ f x`, then `b ∈ f x'` for all `x'` sufficiently close to
 `x`. -/
-abbrev HasOpenLowerSections (f : α → Set β) :=
+abbrev HasOpenLowerSections (f : X → Set Y) :=
   Semicontinuous (fun x b ↦ b ∈ f x)
 
-variable {f g : α → Set β} {x : α} {s t : Set α} {z : Set β}
+variable {f g : X → Set Y} {x : X} {s t : Set X} {z : Set Y}
 
 theorem hasOpenLowerSections_iff_isOpen : HasOpenLowerSections f ↔ ∀ b, IsOpen {x | b ∈ f x} := by
   simp [semicontinuous_iff_isOpen]
@@ -880,7 +880,7 @@ theorem hasOpenLowerSectionsOn_univ_iff :
     HasOpenLowerSections (s.domRestrict f) ↔ HasOpenLowerSectionsOn f s :=
   semicontinuous_restrict_iff (r := (fun x b ↦ b ∈ f x))
 
-theorem HasOpenLowerSections.hasOpenLowerSectionsOn (h : HasOpenLowerSections f) (s : Set α) :
+theorem HasOpenLowerSections.hasOpenLowerSectionsOn (h : HasOpenLowerSections f) (s : Set X) :
     HasOpenLowerSectionsOn f s :=
   h.semicontinuousOn s
 
@@ -889,28 +889,28 @@ theorem HasOpenLowerSections.hasOpenLowerSectionsOn (h : HasOpenLowerSections f)
 theorem HasOpenLowerSectionsOn.const : HasOpenLowerSectionsOn (fun _x => z) s :=
   SemicontinuousOn.const
 
-theorem HasOpenLowerSections.const : HasOpenLowerSections fun _x : α => z :=
+theorem HasOpenLowerSections.const : HasOpenLowerSections fun _x : X => z :=
   Semicontinuous.const
 
 /-! ### Intersection and Union -/
 
-theorem HasOpenLowerSectionsOn.inter {f g : α → Set β} {s : Set α} (hf : HasOpenLowerSectionsOn f s)
+theorem HasOpenLowerSectionsOn.inter {f g : X → Set Y} {s : Set X} (hf : HasOpenLowerSectionsOn f s)
   (hg : HasOpenLowerSectionsOn g s) : HasOpenLowerSectionsOn (fun x ↦ f x ∩ g x) s := hf.inf hg
 
-theorem HasOpenLowerSectionsOn.union {f g : α → Set β} {s : Set α} (hf : HasOpenLowerSectionsOn f s)
+theorem HasOpenLowerSectionsOn.union {f g : X → Set Y} {s : Set X} (hf : HasOpenLowerSectionsOn f s)
   (hg : HasOpenLowerSectionsOn g s) : HasOpenLowerSectionsOn (fun x ↦ f x ∪ g x) s := hf.sup hg
 
-theorem HasOpenLowerSections.inter {f g : α → Set β} (hf : HasOpenLowerSections f)
+theorem HasOpenLowerSections.inter {f g : X → Set Y} (hf : HasOpenLowerSections f)
   (hg : HasOpenLowerSections g) : HasOpenLowerSections (fun x ↦ f x ∩ g x) := hf.inf hg
 
-theorem HasOpenLowerSections.union {f g : α → Set β} (hf : HasOpenLowerSections f)
+theorem HasOpenLowerSections.union {f g : X → Set Y} (hf : HasOpenLowerSections f)
   (hg : HasOpenLowerSections g) : HasOpenLowerSections (fun x ↦ f x ∪ g x) := hf.sup hg
 
 /-! ### Composition -/
 
 section
 
-variable {γ : Type*} [TopologicalSpace γ] {g : γ → α} {c : γ} {t : Set γ}
+variable {g : Z → X} {c : Z} {t : Set Z}
 
 theorem HasOpenLowerSectionsOn.comp
     (hf : HasOpenLowerSectionsOn f s) (hg : ContinuousOn g t) (hg' : MapsTo g t s) :
@@ -929,32 +929,32 @@ section Graph
 
 /-! ## Correspondence Graphs (CGraph)
 
-We define the graph of a correspondence `f : α → Set β` to be the set of all pairs
-`(x, y) : α × β` such that `y ∈ f x`. We use the term `CGraph` to refer to this construct.
+We define the graph of a correspondence `f : X → Set Y` to be the set of all pairs
+`(x, y) : X × Y` such that `y ∈ f x`. We use the term `CGraph` to refer to this construct.
 -/
 
-variable [TopologicalSpace β]
+variable [TopologicalSpace Y]
 
-/-- A function `f : α → Set β` has an open cgraph if the set of all `x` such that `x.2 ∈ f x.1`
-is open in `α × β`. -/
-abbrev HasOpenCGraph (f : α → Set β) := IsOpen {x : α × β | x.2 ∈ f x.1}
+/-- A function `f : X → Set Y` has an open cgraph if the set of all `x` such that `x.2 ∈ f x.1`
+is open in `X × Y`. -/
+abbrev HasOpenCGraph (f : X → Set Y) := IsOpen {x : X × Y | x.2 ∈ f x.1}
 
-theorem HasOpenCGraph.const {z : Set β} (hz : IsOpen z) : HasOpenCGraph (fun _x : α => z) :=
+theorem HasOpenCGraph.const {z : Set Y} (hz : IsOpen z) : HasOpenCGraph (fun _x : X => z) :=
   hz.preimage continuous_snd
 
-theorem HasOpenCGraph.inter {f g : α → Set β} (hf : HasOpenCGraph f)
+theorem HasOpenCGraph.inter {f g : X → Set Y} (hf : HasOpenCGraph f)
     (hg : HasOpenCGraph g) : HasOpenCGraph (fun x ↦ f x ∩ g x) := by
-  have : {x : α × β | x.2 ∈ f x.1 ∩ g x.1} =
+  have : {x : X × Y | x.2 ∈ f x.1 ∩ g x.1} =
       {x | x.2 ∈ f x.1} ∩ {x | x.2 ∈ g x.1} := by ext; simp
   rw [HasOpenCGraph, this]
   exact IsOpen.inter hf hg
 
 section
 
-variable {γ : Type*} [TopologicalSpace γ] {g' : γ → α} {c : γ × β}
-    {u : Set (γ × β)} {v : Set (α × β)}
+variable {g' : Z → X} {c : Z × Y}
+    {u : Set (Z × Y)} {v : Set (X × Y)}
 
-theorem HasOpenCGraph.comp {f : α → Set β} (hf : HasOpenCGraph f) (hg : Continuous g') :
+theorem HasOpenCGraph.comp {f : X → Set Y} (hf : HasOpenCGraph f) (hg : Continuous g') :
     HasOpenCGraph (f ∘ g') :=
   hf.preimage (hg.prodMap continuous_id)
 
@@ -966,15 +966,15 @@ A correspondence with an open graph has open lower sections. And a correspondenc
 with open lower sections is lower hemicontinuous.
 -/
 
-theorem HasOpenLowerSections.lowerHemicontinuous {f : α → Set β} (hf : HasOpenLowerSections f) :
+theorem HasOpenLowerSections.lowerHemicontinuous {f : X → Set Y} (hf : HasOpenLowerSections f) :
     LowerHemicontinuous f := fun x _ ⟨hopen, y, hyfx, hyt⟩ ↦
       (hf x y hyfx).mono fun _ hy' ↦ ⟨hopen, y, hy', hyt⟩
 
 theorem HasOpenCGraph.hasOpenLowerSections
-    {f : α → Set β} (h : HasOpenCGraph f) :
+    {f : X → Set Y} (h : HasOpenCGraph f) :
     HasOpenLowerSections f := by
   intro x b hb
-  have hopen : IsOpen {x' : α | b ∈ f x'} := by
+  have hopen : IsOpen {x' : X | b ∈ f x'} := by
     simpa using h.preimage (continuous_id.prodMk continuous_const)
   simpa [Filter.Eventually] using hopen.mem_nhds hb
 

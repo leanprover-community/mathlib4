@@ -27,20 +27,20 @@ open Set Filter TopologicalSpace MeasureTheory Function
 
 open scoped Topology Interval Filter ENNReal MeasureTheory
 
-variable {α β ε ε' E : Type*} {mα : MeasurableSpace α}
+variable {α X ε ε' E : Type*} {mα : MeasurableSpace α}
 
 section
 
-variable [TopologicalSpace β] [ENorm ε] [TopologicalSpace ε]
-  {l l' : Filter α} {f : α → β} {μ : Measure α}
+variable [TopologicalSpace X] [ENorm ε] [TopologicalSpace ε]
+  {l l' : Filter α} {f : α → X} {μ : Measure α}
 
 /-- A function `f` is strongly measurable at a filter `l` w.r.t. a measure `μ` if it is
 ae strongly measurable w.r.t. `μ.restrict s` for some `s ∈ l`. -/
-def StronglyMeasurableAtFilter (f : α → β) (l : Filter α) (μ : Measure α := by volume_tac) :=
+def StronglyMeasurableAtFilter (f : α → X) (l : Filter α) (μ : Measure α := by volume_tac) :=
   ∃ s ∈ l, AEStronglyMeasurable f (μ.restrict s)
 
 @[simp]
-theorem stronglyMeasurableAt_bot {f : α → β} : StronglyMeasurableAtFilter f ⊥ μ :=
+theorem stronglyMeasurableAt_bot {f : α → X} : StronglyMeasurableAtFilter f ⊥ μ :=
   ⟨∅, mem_bot, by simp⟩
 
 protected theorem StronglyMeasurableAtFilter.eventually (h : StronglyMeasurableAtFilter f l μ) :
@@ -225,21 +225,21 @@ theorem integrableOn_singleton {f : α → ε'} {x : α} [MeasurableSingletonCla
 
 @[simp]
 theorem integrableOn_finite_biUnion [PseudoMetrizableSpace ε]
-    {s : Set β} (hs : s.Finite) {t : β → Set α} :
+    {s : Set X} (hs : s.Finite) {t : X → Set α} :
     IntegrableOn f (⋃ i ∈ s, t i) μ ↔ ∀ i ∈ s, IntegrableOn f (t i) μ := by
   induction s, hs using Set.Finite.induction_on with
   | empty => simp
   | insert _ _ hf => simp [hf, or_imp, forall_and]
 
 @[simp]
-theorem integrableOn_finset_iUnion [PseudoMetrizableSpace ε] {s : Finset β} {t : β → Set α} :
+theorem integrableOn_finset_iUnion [PseudoMetrizableSpace ε] {s : Finset X} {t : X → Set α} :
     IntegrableOn f (⋃ i ∈ s, t i) μ ↔ ∀ i ∈ s, IntegrableOn f (t i) μ :=
   integrableOn_finite_biUnion s.finite_toSet
 
 @[simp]
-theorem integrableOn_finite_iUnion [PseudoMetrizableSpace ε] [Finite β] {t : β → Set α} :
+theorem integrableOn_finite_iUnion [PseudoMetrizableSpace ε] [Finite X] {t : X → Set α} :
     IntegrableOn f (⋃ i, t i) μ ↔ ∀ i, IntegrableOn f (t i) μ := by
-  cases nonempty_fintype β
+  cases nonempty_fintype X
   simpa using integrableOn_finset_iUnion (f := f) (μ := μ) (s := Finset.univ) (t := t)
 
 -- TODO: generalise this lemma and the next to eNorm classes; this entails assuming that
@@ -293,19 +293,19 @@ theorem integrableOn_add_measure [PseudoMetrizableSpace ε] :
     ⟨h.mono_measure (Measure.le_add_right le_rfl), h.mono_measure (Measure.le_add_left le_rfl)⟩,
     fun h => h.1.add_measure h.2⟩
 
-theorem _root_.MeasurableEmbedding.integrableOn_map_iff [MeasurableSpace β] {e : α → β}
-    (he : MeasurableEmbedding e) {f : β → ε} {μ : Measure α} {s : Set β} :
+theorem _root_.MeasurableEmbedding.integrableOn_map_iff [MeasurableSpace X] {e : α → X}
+    (he : MeasurableEmbedding e) {f : X → ε} {μ : Measure α} {s : Set X} :
     IntegrableOn f s (μ.map e) ↔ IntegrableOn (f ∘ e) (e ⁻¹' s) μ := by
   simp_rw [IntegrableOn, he.restrict_map, he.integrable_map_iff]
 
-theorem _root_.MeasurableEmbedding.integrableOn_iff_comap [MeasurableSpace β] {e : α → β}
-    (he : MeasurableEmbedding e) {f : β → ε} {μ : Measure β} {s : Set β} (hs : s ⊆ range e) :
+theorem _root_.MeasurableEmbedding.integrableOn_iff_comap [MeasurableSpace X] {e : α → X}
+    (he : MeasurableEmbedding e) {f : X → ε} {μ : Measure X} {s : Set X} (hs : s ⊆ range e) :
     IntegrableOn f s μ ↔ IntegrableOn (f ∘ e) (e ⁻¹' s) (μ.comap e) := by
   simp_rw [← he.integrableOn_map_iff, he.map_comap, IntegrableOn,
     Measure.restrict_restrict_of_subset hs]
 
-theorem _root_.MeasurableEmbedding.integrableOn_range_iff_comap [MeasurableSpace β] {e : α → β}
-    (he : MeasurableEmbedding e) {f : β → ε} {μ : Measure β} :
+theorem _root_.MeasurableEmbedding.integrableOn_range_iff_comap [MeasurableSpace X] {e : α → X}
+    (he : MeasurableEmbedding e) {f : X → ε} {μ : Measure X} :
     IntegrableOn f (range e) μ ↔ Integrable (f ∘ e) (μ.comap e) := by
   rw [he.integrableOn_iff_comap .rfl, preimage_range, integrableOn_univ]
 
@@ -313,17 +313,17 @@ theorem integrableOn_iff_comap_subtypeVal (hs : MeasurableSet s) :
     IntegrableOn f s μ ↔ Integrable (f ∘ (↑) : s → ε) (μ.comap (↑)) := by
   rw [← (MeasurableEmbedding.subtypeVal hs).integrableOn_range_iff_comap, Subtype.range_val]
 
-theorem integrableOn_map_equiv [MeasurableSpace β] (e : α ≃ᵐ β) {f : β → ε} {μ : Measure α}
-    {s : Set β} : IntegrableOn f s (μ.map e) ↔ IntegrableOn (f ∘ e) (e ⁻¹' s) μ := by
+theorem integrableOn_map_equiv [MeasurableSpace X] (e : α ≃ᵐ X) {f : X → ε} {μ : Measure α}
+    {s : Set X} : IntegrableOn f s (μ.map e) ↔ IntegrableOn (f ∘ e) (e ⁻¹' s) μ := by
   simp only [IntegrableOn, e.restrict_map, integrable_map_equiv e]
 
-theorem MeasurePreserving.integrableOn_comp_preimage [MeasurableSpace β] {e : α → β} {ν}
-    (h₁ : MeasurePreserving e μ ν) (h₂ : MeasurableEmbedding e) {f : β → ε} {s : Set β} :
+theorem MeasurePreserving.integrableOn_comp_preimage [MeasurableSpace X] {e : α → X} {ν}
+    (h₁ : MeasurePreserving e μ ν) (h₂ : MeasurableEmbedding e) {f : X → ε} {s : Set X} :
     IntegrableOn (f ∘ e) (e ⁻¹' s) μ ↔ IntegrableOn f s ν :=
   (h₁.restrict_preimage_emb h₂ s).integrable_comp_emb h₂
 
-theorem MeasurePreserving.integrableOn_image [MeasurableSpace β] {e : α → β} {ν}
-    (h₁ : MeasurePreserving e μ ν) (h₂ : MeasurableEmbedding e) {f : β → ε} {s : Set α} :
+theorem MeasurePreserving.integrableOn_image [MeasurableSpace X] {e : α → X} {ν}
+    (h₁ : MeasurePreserving e μ ν) (h₂ : MeasurableEmbedding e) {f : X → ε} {s : Set α} :
     IntegrableOn f (e '' s) ν ↔ IntegrableOn (f ∘ e) s μ :=
   ((h₁.restrict_image_emb h₂ s).integrable_comp_emb h₂).symm
 
@@ -528,16 +528,16 @@ def IntegrableAtFilter (f : α → ε) (l : Filter α) (μ : Measure α := by vo
 
 variable {l l' : Filter α}
 
-theorem _root_.MeasurableEmbedding.integrableAtFilter_map_iff [MeasurableSpace β] {e : α → β}
-    (he : MeasurableEmbedding e) {f : β → ε} :
+theorem _root_.MeasurableEmbedding.integrableAtFilter_map_iff [MeasurableSpace X] {e : α → X}
+    (he : MeasurableEmbedding e) {f : X → ε} :
     IntegrableAtFilter f (l.map e) (μ.map e) ↔ IntegrableAtFilter (f ∘ e) l μ := by
   simp_rw [IntegrableAtFilter, he.integrableOn_map_iff]
   constructor <;> rintro ⟨s, hs⟩
   · exact ⟨_, hs⟩
   · exact ⟨e '' s, by rwa [mem_map, he.injective.preimage_image]⟩
 
-theorem _root_.MeasurableEmbedding.integrableAtFilter_iff_comap [MeasurableSpace β] {e : α → β}
-    (he : MeasurableEmbedding e) {f : β → ε} {μ : Measure β} :
+theorem _root_.MeasurableEmbedding.integrableAtFilter_iff_comap [MeasurableSpace X] {e : α → X}
+    (he : MeasurableEmbedding e) {f : X → ε} {μ : Measure X} :
     IntegrableAtFilter f (l.map e) μ ↔ IntegrableAtFilter (f ∘ e) l (μ.comap e) := by
   simp_rw [← he.integrableAtFilter_map_iff, IntegrableAtFilter, he.map_comap]
   constructor <;> rintro ⟨s, hs, int⟩
@@ -758,8 +758,8 @@ variable [NormedAddCommGroup E]
 
 /-- A function which is continuous on a set `s` is almost everywhere measurable with respect to
 `μ.restrict s`. -/
-theorem ContinuousOn.aemeasurable [TopologicalSpace α] [OpensMeasurableSpace α] [MeasurableSpace β]
-    [TopologicalSpace β] [BorelSpace β] {f : α → β} {s : Set α} {μ : Measure α}
+theorem ContinuousOn.aemeasurable [TopologicalSpace α] [OpensMeasurableSpace α] [MeasurableSpace X]
+    [TopologicalSpace X] [BorelSpace X] {f : α → X} {s : Set α} {μ : Measure α}
     (hf : ContinuousOn f s) (hs : MeasurableSet s) : AEMeasurable f (μ.restrict s) := by
   classical
   nontriviality α; inhabit α
@@ -773,8 +773,8 @@ theorem ContinuousOn.aemeasurable [TopologicalSpace α] [OpensMeasurableSpace α
   rw [piecewise_preimage, Set.ite, hu]
   exact (u_open.measurableSet.inter hs).union ((measurable_const ht.measurableSet).diff hs)
 
-theorem ContinuousOn.aemeasurable₀ [TopologicalSpace α] [OpensMeasurableSpace α] [MeasurableSpace β]
-    [TopologicalSpace β] [BorelSpace β] {f : α → β} {s : Set α} {μ : Measure α}
+theorem ContinuousOn.aemeasurable₀ [TopologicalSpace α] [OpensMeasurableSpace α] [MeasurableSpace X]
+    [TopologicalSpace X] [BorelSpace X] {f : α → X} {s : Set α} {μ : Measure α}
     (hf : ContinuousOn f s) (hs : NullMeasurableSet s μ) : AEMeasurable f (μ.restrict s) := by
   rcases hs.exists_measurable_subset_ae_eq with ⟨t, ts, ht, t_eq_s⟩
   rw [← Measure.restrict_congr_set t_eq_s]
@@ -783,23 +783,23 @@ theorem ContinuousOn.aemeasurable₀ [TopologicalSpace α] [OpensMeasurableSpace
 /-- A function which is continuous on a separable set `s` is almost everywhere strongly measurable
 with respect to `μ.restrict s`. -/
 theorem ContinuousOn.aestronglyMeasurable_of_isSeparable [TopologicalSpace α]
-    [PseudoMetrizableSpace α] [OpensMeasurableSpace α] [TopologicalSpace β]
-    [PseudoMetrizableSpace β] {f : α → β} {s : Set α} {μ : Measure α} (hf : ContinuousOn f s)
+    [PseudoMetrizableSpace α] [OpensMeasurableSpace α] [TopologicalSpace X]
+    [PseudoMetrizableSpace X] {f : α → X} {s : Set α} {μ : Measure α} (hf : ContinuousOn f s)
     (hs : MeasurableSet s) (h's : TopologicalSpace.IsSeparable s) :
     AEStronglyMeasurable f (μ.restrict s) := by
   let := pseudoMetrizableSpacePseudoMetric α
-  borelize β
+  borelize X
   rw [aestronglyMeasurable_iff_aemeasurable_separable]
   refine ⟨hf.aemeasurable hs, f '' s, hf.isSeparable_image h's, ?_⟩
   exact mem_of_superset (self_mem_ae_restrict hs) (subset_preimage_image _ _)
 
 /-- A function which is continuous on a set `s` is almost everywhere strongly measurable with
 respect to `μ.restrict s` when either the source space or the target space is second-countable. -/
-theorem ContinuousOn.aestronglyMeasurable [TopologicalSpace α] [TopologicalSpace β]
-    [h : SecondCountableTopologyEither α β] [OpensMeasurableSpace α] [PseudoMetrizableSpace β]
-    {f : α → β} {s : Set α} {μ : Measure α} (hf : ContinuousOn f s) (hs : MeasurableSet s) :
+theorem ContinuousOn.aestronglyMeasurable [TopologicalSpace α] [TopologicalSpace X]
+    [h : SecondCountableTopologyEither α X] [OpensMeasurableSpace α] [PseudoMetrizableSpace X]
+    {f : α → X} {s : Set α} {μ : Measure α} (hf : ContinuousOn f s) (hs : MeasurableSet s) :
     AEStronglyMeasurable f (μ.restrict s) := by
-  borelize β
+  borelize X
   refine
     aestronglyMeasurable_iff_aemeasurable_separable.2
       ⟨hf.aemeasurable hs, f '' s, ?_,
@@ -813,10 +813,10 @@ theorem ContinuousOn.aestronglyMeasurable [TopologicalSpace α] [TopologicalSpac
 with respect to `μ.restrict t` for any measurable subset `t` of `s`. -/
 theorem ContinuousOn.aestronglyMeasurable_of_subset_isCompact
     [TopologicalSpace α] [OpensMeasurableSpace α]
-    [TopologicalSpace β] [PseudoMetrizableSpace β] {f : α → β} {s t : Set α} {μ : Measure α}
+    [TopologicalSpace X] [PseudoMetrizableSpace X] {f : α → X} {s t : Set α} {μ : Measure α}
     (hf : ContinuousOn f s) (hs : IsCompact s) (ht : MeasurableSet t) (hts : t ⊆ s) :
     AEStronglyMeasurable f (μ.restrict t) := by
-  borelize β
+  borelize X
   rw [aestronglyMeasurable_iff_aemeasurable_separable]
   refine ⟨(hf.mono hts).aemeasurable ht, f '' s, ?_, ?_⟩
   · exact (hs.image_of_continuousOn hf).isSeparable
@@ -825,13 +825,13 @@ theorem ContinuousOn.aestronglyMeasurable_of_subset_isCompact
 /-- A function which is continuous on a compact set `s` is almost everywhere strongly measurable
 with respect to `μ.restrict s`. -/
 theorem ContinuousOn.aestronglyMeasurable_of_isCompact [TopologicalSpace α] [OpensMeasurableSpace α]
-    [TopologicalSpace β] [PseudoMetrizableSpace β] {f : α → β} {s : Set α} {μ : Measure α}
+    [TopologicalSpace X] [PseudoMetrizableSpace X] {f : α → X} {s : Set α} {μ : Measure α}
     (hf : ContinuousOn f s) (hs : IsCompact s) (h's : MeasurableSet s) :
     AEStronglyMeasurable f (μ.restrict s) :=
   hf.aestronglyMeasurable_of_subset_isCompact hs h's Subset.rfl
 
 lemma Continuous.aestronglyMeasurable_of_compactSpace [TopologicalSpace α] [OpensMeasurableSpace α]
-    [CompactSpace α] [TopologicalSpace β] [PseudoMetrizableSpace β] {μ : Measure α} {f : α → β}
+    [CompactSpace α] [TopologicalSpace X] [PseudoMetrizableSpace X] {μ : Measure α} {f : α → X}
     (hf : Continuous f) : AEStronglyMeasurable f μ := by
   simpa using hf.continuousOn.aestronglyMeasurable_of_isCompact isCompact_univ .univ
 
@@ -861,7 +861,7 @@ theorem Continuous.integrableAt_nhds [TopologicalSpace α] [SecondCountableTopol
 /-- If a function is continuous on an open set `s`, then it is strongly measurable at the filter
 `𝓝 x` for all `x ∈ s` if either the source space or the target space is second-countable. -/
 theorem ContinuousOn.stronglyMeasurableAtFilter [TopologicalSpace α] [OpensMeasurableSpace α]
-    [TopologicalSpace β] [PseudoMetrizableSpace β] [SecondCountableTopologyEither α β] {f : α → β}
+    [TopologicalSpace X] [PseudoMetrizableSpace X] [SecondCountableTopologyEither α X] {f : α → X}
     {s : Set α} {μ : Measure α} (hs : IsOpen s) (hf : ContinuousOn f s) :
     ∀ x ∈ s, StronglyMeasurableAtFilter f (𝓝 x) μ := fun _x hx =>
   ⟨s, IsOpen.mem_nhds hs hx, hf.aestronglyMeasurable hs.measurableSet⟩
@@ -872,16 +872,16 @@ theorem ContinuousAt.stronglyMeasurableAtFilter [TopologicalSpace α] [OpensMeas
   ContinuousOn.stronglyMeasurableAtFilter hs <| continuousOn_of_forall_continuousAt hf
 
 theorem Continuous.stronglyMeasurableAtFilter [TopologicalSpace α] [OpensMeasurableSpace α]
-    [TopologicalSpace β] [PseudoMetrizableSpace β] [SecondCountableTopologyEither α β] {f : α → β}
+    [TopologicalSpace X] [PseudoMetrizableSpace X] [SecondCountableTopologyEither α X] {f : α → X}
     (hf : Continuous f) (μ : Measure α) (l : Filter α) : StronglyMeasurableAtFilter f l μ :=
   hf.stronglyMeasurable.stronglyMeasurableAtFilter
 
 /-- If a function is continuous on a measurable set `s`, then it is measurable at the filter
   `𝓝[s] x` for all `x`. -/
-theorem ContinuousOn.stronglyMeasurableAtFilter_nhdsWithin {α β : Type*} [MeasurableSpace α]
-    [TopologicalSpace α] [OpensMeasurableSpace α] [TopologicalSpace β] [PseudoMetrizableSpace β]
-    [SecondCountableTopologyEither α β] {f : α → β} {s : Set α} {μ : Measure α}
-    (hf : ContinuousOn f s) (hs : MeasurableSet s) (x : α) :
+theorem ContinuousOn.stronglyMeasurableAtFilter_nhdsWithin {X Y : Type*} [MeasurableSpace X]
+    [TopologicalSpace X] [OpensMeasurableSpace X] [TopologicalSpace Y] [PseudoMetrizableSpace Y]
+    [SecondCountableTopologyEither X Y] {f : X → Y} {s : Set X} {μ : Measure X}
+    (hf : ContinuousOn f s) (hs : MeasurableSet s) (x : X) :
     StronglyMeasurableAtFilter f (𝓝[s] x) μ :=
   ⟨s, self_mem_nhdsWithin, hf.aestronglyMeasurable hs⟩
 

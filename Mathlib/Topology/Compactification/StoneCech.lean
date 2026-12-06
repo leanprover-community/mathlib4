@@ -15,8 +15,8 @@ Construction of the Stone-Čech compactification using ultrafilters.
 
 For any topological space `α`, we build a compact Hausdorff space `StoneCech α` and a continuous
 map `stoneCechUnit : α → StoneCech α` which is minimal in the sense of the following universal
-property: for any compact Hausdorff space `β` and every map `f : α → β` such that
-`hf : Continuous f`, there is a unique map `stoneCechExtend hf : StoneCech α → β` such that
+property: for any compact Hausdorff space `Y` and every map `f : α → Y` such that
+`hf : Continuous f`, there is a unique map `stoneCechExtend hf : StoneCech α → Y` such that
 `stoneCechExtend_extends : stoneCechExtend hf ∘ stoneCechUnit = f`.
 Continuity of this extension is asserted by `continuous_stoneCechExtend` and uniqueness by
 `stoneCech_hom_ext`.
@@ -160,36 +160,36 @@ end Embedding
 
 section Extension
 
-/- Goal: Any function `α → γ` to a compact Hausdorff space `γ` has a
-  unique extension to a continuous function `Ultrafilter α → γ`. We
+/- Goal: Any function `α → X` to a compact Hausdorff space `X` has a
+  unique extension to a continuous function `Ultrafilter α → X`. We
   already know it must be unique because `α → Ultrafilter α` is a
-  dense embedding and `γ` is Hausdorff. For existence, we will invoke
+  dense embedding and `X` is Hausdorff. For existence, we will invoke
   `IsDenseInducing.continuous_extend`. -/
-variable {γ : Type*} [TopologicalSpace γ]
+variable {X : Type*} [TopologicalSpace X]
 
-/-- The extension of a function `α → γ` to a function `Ultrafilter α → γ`.
-  When `γ` is a compact Hausdorff space it will be continuous. -/
-def Ultrafilter.extend (f : α → γ) : Ultrafilter α → γ :=
+/-- The extension of a function `α → X` to a function `Ultrafilter α → X`.
+  When `X` is a compact Hausdorff space it will be continuous. -/
+def Ultrafilter.extend (f : α → X) : Ultrafilter α → X :=
   letI : TopologicalSpace α := ⊥
   isDenseInducing_pure.extend f
 
-variable [T2Space γ]
+variable [T2Space X]
 
 @[simp]
-lemma ultrafilter_extend_extends (f : α → γ) : Ultrafilter.extend f ∘ pure = f := by
+lemma ultrafilter_extend_extends (f : α → X) : Ultrafilter.extend f ∘ pure = f := by
   let : TopologicalSpace α := ⊥
   have : DiscreteTopology α := ⟨rfl⟩
   exact funext (isDenseInducing_pure.extend_eq continuous_of_discreteTopology)
 
 @[simp]
-lemma ultrafilter_extend_pure (f : α → γ) (a : α) : Ultrafilter.extend f (pure a) = f a :=
+lemma ultrafilter_extend_pure (f : α → X) (a : α) : Ultrafilter.extend f (pure a) = f a :=
   congr($(ultrafilter_extend_extends f) a)
 
-variable [CompactSpace γ]
+variable [CompactSpace X]
 
-theorem continuous_ultrafilter_extend (f : α → γ) : Continuous (Ultrafilter.extend f) := by
+theorem continuous_ultrafilter_extend (f : α → X) : Continuous (Ultrafilter.extend f) := by
   have h (b : Ultrafilter α) : ∃ c, Tendsto f (comap pure (𝓝 b)) (𝓝 c) :=
-    -- b.map f is an ultrafilter on γ, which is compact, so it converges to some c in γ.
+    -- b.map f is an ultrafilter on X, which is compact, so it converges to some c in X.
     let ⟨c, _, h'⟩ :=
       isCompact_univ.ultrafilter_le_nhds (b.map f) (by rw [le_principal_iff]; exact univ_mem)
     ⟨c, le_trans (map_mono (ultrafilter_comap_pure_nhds _)) h'⟩
@@ -197,8 +197,8 @@ theorem continuous_ultrafilter_extend (f : α → γ) : Continuous (Ultrafilter.
   exact isDenseInducing_pure.continuous_extend h
 
 /-- The value of `Ultrafilter.extend f` on an ultrafilter `b` is the
-  unique limit of the ultrafilter `b.map f` in `γ`. -/
-theorem ultrafilter_extend_eq_iff {f : α → γ} {b : Ultrafilter α} {c : γ} :
+  unique limit of the ultrafilter `b.map f` in `X`. -/
+theorem ultrafilter_extend_eq_iff {f : α → X} {b : Ultrafilter α} {c : X} :
     Ultrafilter.extend f b = c ↔ ↑(b.map f) ≤ 𝓝 c :=
   ⟨fun h ↦ by
      -- Write b as an ultrafilter limit of pure ultrafilters, and use
@@ -222,65 +222,65 @@ end Ultrafilter
 
 section PreStoneCech
 
-variable (α : Type u) [TopologicalSpace α]
+variable (X : Type u) [TopologicalSpace X]
 
 /-- Auxiliary construction towards the Stone-Čech compactification of a topological space.
 It should not be used after the Stone-Čech compactification is constructed. -/
 def PreStoneCech : Type u :=
-  Quot fun F G : Ultrafilter α ↦ ∃ x, (F : Filter α) ≤ 𝓝 x ∧ (G : Filter α) ≤ 𝓝 x
+  Quot fun F G : Ultrafilter X ↦ ∃ x, (F : Filter X) ≤ 𝓝 x ∧ (G : Filter X) ≤ 𝓝 x
 
-variable {α}
+variable {X}
 
-instance : TopologicalSpace (PreStoneCech α) :=
+instance : TopologicalSpace (PreStoneCech X) :=
   inferInstanceAs (TopologicalSpace <| Quot _)
 
-instance : CompactSpace (PreStoneCech α) :=
+instance : CompactSpace (PreStoneCech X) :=
   Quot.compactSpace
 
-instance [Inhabited α] : Inhabited (PreStoneCech α) :=
+instance [Inhabited X] : Inhabited (PreStoneCech X) :=
   inferInstanceAs (Inhabited <| Quot _)
 
-/-- The natural map from α to its pre-Stone-Čech compactification. -/
-def preStoneCechUnit (x : α) : PreStoneCech α :=
-  Quot.mk _ (pure x : Ultrafilter α)
+/-- The natural map from X to its pre-Stone-Čech compactification. -/
+def preStoneCechUnit (x : X) : PreStoneCech X :=
+  Quot.mk _ (pure x : Ultrafilter X)
 
 set_option backward.isDefEq.respectTransparency false in
-theorem continuous_preStoneCechUnit : Continuous (preStoneCechUnit : α → PreStoneCech α) :=
+theorem continuous_preStoneCechUnit : Continuous (preStoneCechUnit : X → PreStoneCech X) :=
   continuous_iff_ultrafilter.mpr fun x g gx ↦ by
     have : (g.map pure).toFilter ≤ 𝓝 g := by
       rw [ultrafilter_converges_iff, ← bind_pure g]
       rfl
-    have : (map preStoneCechUnit g : Filter (PreStoneCech α)) ≤ 𝓝 (Quot.mk _ g) :=
+    have : (map preStoneCechUnit g : Filter (PreStoneCech X)) ≤ 𝓝 (Quot.mk _ g) :=
       (map_mono this).trans (continuous_quot_mk.tendsto _)
     convert! this
     exact Quot.sound ⟨x, pure_le_nhds x, gx⟩
 
-theorem denseRange_preStoneCechUnit : DenseRange (preStoneCechUnit : α → PreStoneCech α) :=
+theorem denseRange_preStoneCechUnit : DenseRange (preStoneCechUnit : X → PreStoneCech X) :=
   Quot.mk_surjective.denseRange.comp denseRange_pure continuous_coinduced_rng
 
 section Extension
-variable {β : Type v} [TopologicalSpace β] [T2Space β]
+variable {Y : Type v} [TopologicalSpace Y] [T2Space Y]
 
-theorem preStoneCech_hom_ext {g₁ g₂ : PreStoneCech α → β} (h₁ : Continuous g₁) (h₂ : Continuous g₂)
+theorem preStoneCech_hom_ext {g₁ g₂ : PreStoneCech X → Y} (h₁ : Continuous g₁) (h₂ : Continuous g₂)
     (h : g₁ ∘ preStoneCechUnit = g₂ ∘ preStoneCechUnit) : g₁ = g₂ := by
   apply Continuous.ext_on denseRange_preStoneCechUnit h₁ h₂
   rintro x ⟨x, rfl⟩
   apply congr_fun h x
 
-variable [CompactSpace β]
-variable {g : α → β} (hg : Continuous g)
+variable [CompactSpace Y]
+variable {g : X → Y} (hg : Continuous g)
 include hg
 
-lemma preStoneCechCompat {F G : Ultrafilter α} {x : α} (hF : ↑F ≤ 𝓝 x) (hG : ↑G ≤ 𝓝 x) :
+lemma preStoneCechCompat {F G : Ultrafilter X} {x : X} (hF : ↑F ≤ 𝓝 x) (hG : ↑G ≤ 𝓝 x) :
     Ultrafilter.extend g F = Ultrafilter.extend g G := by
   replace hF := (map_mono hF).trans hg.continuousAt
   replace hG := (map_mono hG).trans hg.continuousAt
   rwa [show Ultrafilter.extend g G = g x by rwa [ultrafilter_extend_eq_iff, G.coe_map],
        ultrafilter_extend_eq_iff, F.coe_map]
 
-/-- The extension of a continuous function from `α` to a compact
-  Hausdorff space `β` to the pre-Stone-Čech compactification of `α`. -/
-def preStoneCechExtend : PreStoneCech α → β :=
+/-- The extension of a continuous function from `X` to a compact
+  Hausdorff space `Y` to the pre-Stone-Čech compactification of `X`. -/
+def preStoneCechExtend : PreStoneCech X → Y :=
   Quot.lift (Ultrafilter.extend g) fun _ _ ⟨_, hF, hG⟩ ↦ preStoneCechCompat hg hF hG
 
 @[simp]
@@ -288,18 +288,18 @@ lemma preStoneCechExtend_extends : preStoneCechExtend hg ∘ preStoneCechUnit = 
   ultrafilter_extend_extends g
 
 @[simp]
-lemma preStoneCechExtend_preStoneCechUnit (a : α) :
+lemma preStoneCechExtend_preStoneCechUnit (a : X) :
     preStoneCechExtend hg (preStoneCechUnit a) = g a :=
   congr($(preStoneCechExtend_extends hg) a)
 
 set_option backward.isDefEq.respectTransparency false in
-lemma eq_if_preStoneCechUnit_eq {a b : α} (h : preStoneCechUnit a = preStoneCechUnit b) :
+lemma eq_if_preStoneCechUnit_eq {a b : X} (h : preStoneCechUnit a = preStoneCechUnit b) :
     g a = g b := by
   have e := ultrafilter_extend_extends g
   rw [← congr($e a), ← congr($e b), Function.comp_apply, Function.comp_apply]
   rw [preStoneCechUnit, preStoneCechUnit, Quot.eq] at h
-  generalize (pure a : Ultrafilter α) = F at h
-  generalize (pure b : Ultrafilter α) = G at h
+  generalize (pure a : Ultrafilter X) = F at h
+  generalize (pure b : Ultrafilter X) = G at h
   induction h with
   | rel x y a => exact let ⟨a, hx, hy⟩ := a; preStoneCechCompat hg hx hy
   | refl x => rfl
@@ -315,58 +315,58 @@ end PreStoneCech
 
 section StoneCech
 
-variable (α : Type u) [TopologicalSpace α]
+variable (X : Type u) [TopologicalSpace X]
 
 /-- The Stone-Čech compactification of a topological space. -/
 def StoneCech : Type u :=
-  T2Quotient (PreStoneCech α)
+  T2Quotient (PreStoneCech X)
 
-variable {α}
+variable {X}
 
-instance : TopologicalSpace (StoneCech α) :=
+instance : TopologicalSpace (StoneCech X) :=
   inferInstanceAs <| TopologicalSpace <| T2Quotient _
 
-instance : T2Space (StoneCech α) :=
+instance : T2Space (StoneCech X) :=
   inferInstanceAs <| T2Space <| T2Quotient _
 
-instance : CompactSpace (StoneCech α) :=
+instance : CompactSpace (StoneCech X) :=
   Quot.compactSpace
 
-instance [Inhabited α] : Inhabited (StoneCech α) :=
+instance [Inhabited X] : Inhabited (StoneCech X) :=
   inferInstanceAs <| Inhabited <| Quotient _
 
-/-- The natural map from α to its Stone-Čech compactification. -/
-def stoneCechUnit (x : α) : StoneCech α :=
+/-- The natural map from X to its Stone-Čech compactification. -/
+def stoneCechUnit (x : X) : StoneCech X :=
   T2Quotient.mk (preStoneCechUnit x)
 
-theorem continuous_stoneCechUnit : Continuous (stoneCechUnit : α → StoneCech α) :=
+theorem continuous_stoneCechUnit : Continuous (stoneCechUnit : X → StoneCech X) :=
   (T2Quotient.continuous_mk _).comp continuous_preStoneCechUnit
 
 /-- The image of `stoneCechUnit` is dense. (But `stoneCechUnit` need
   not be an embedding, for example if the original space is not Hausdorff.) -/
-theorem denseRange_stoneCechUnit : DenseRange (stoneCechUnit : α → StoneCech α) := by
+theorem denseRange_stoneCechUnit : DenseRange (stoneCechUnit : X → StoneCech X) := by
   unfold stoneCechUnit T2Quotient.mk
-  have : Function.Surjective (T2Quotient.mk : PreStoneCech α → StoneCech α) :=
+  have : Function.Surjective (T2Quotient.mk : PreStoneCech X → StoneCech X) :=
     Quot.mk_surjective
   exact this.denseRange.comp denseRange_preStoneCechUnit continuous_coinduced_rng
 
 section Extension
 
-variable {β : Type v} [TopologicalSpace β] [T2Space β]
-variable {g : α → β} (hg : Continuous g)
+variable {Y : Type v} [TopologicalSpace Y] [T2Space Y]
+variable {g : X → Y} (hg : Continuous g)
 
-theorem stoneCech_hom_ext {g₁ g₂ : StoneCech α → β} (h₁ : Continuous g₁) (h₂ : Continuous g₂)
+theorem stoneCech_hom_ext {g₁ g₂ : StoneCech X → Y} (h₁ : Continuous g₁) (h₂ : Continuous g₂)
     (h : g₁ ∘ stoneCechUnit = g₂ ∘ stoneCechUnit) : g₁ = g₂ := by
   apply h₁.ext_on denseRange_stoneCechUnit h₂
   rintro _ ⟨x, rfl⟩
   congrm $h x
 
-variable [CompactSpace β]
+variable [CompactSpace Y]
 
-/-- The extension of a continuous function from `α` to a compact
-  Hausdorff space `β` to the Stone-Čech compactification of `α`.
+/-- The extension of a continuous function from `X` to a compact
+  Hausdorff space `Y` to the Stone-Čech compactification of `X`.
   This extension implements the universal property of this compactification. -/
-def stoneCechExtend : StoneCech α → β :=
+def stoneCechExtend : StoneCech X → Y :=
   T2Quotient.lift (continuous_preStoneCechExtend hg)
 
 set_option backward.isDefEq.respectTransparency false in
@@ -377,13 +377,13 @@ lemma stoneCechExtend_extends : stoneCechExtend hg ∘ stoneCechUnit = g := by
   apply congrFun (preStoneCechExtend_extends hg)
 
 @[simp]
-lemma stoneCechExtend_stoneCechUnit (a : α) : stoneCechExtend hg (stoneCechUnit a) = g a :=
+lemma stoneCechExtend_stoneCechUnit (a : X) : stoneCechExtend hg (stoneCechUnit a) = g a :=
   congr($(stoneCechExtend_extends hg) a)
 
 theorem continuous_stoneCechExtend : Continuous (stoneCechExtend hg) :=
   continuous_coinduced_dom.mpr (continuous_preStoneCechExtend hg)
 
-lemma eq_if_stoneCechUnit_eq {a b : α} {f : α → β} (hcf : Continuous f)
+lemma eq_if_stoneCechUnit_eq {a b : X} {f : X → Y} (hcf : Continuous f)
     (h : stoneCechUnit a = stoneCechUnit b) : f a = f b := by
   rw [← congrFun (stoneCechExtend_extends hcf), ← congrFun (stoneCechExtend_extends hcf)]
   exact congrArg (stoneCechExtend hcf) h

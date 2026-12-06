@@ -928,14 +928,14 @@ theorem isClosedEmbedding_update {ι : Type*} {β : ι → Type*}
   apply isClosed_set_pi
   simp [forall_update_iff, hs]
 
-lemma nhdsNE_le_cofinite {α : Type*} [TopologicalSpace α] [T1Space α] (a : α) :
+lemma nhdsNE_le_cofinite {X : Type*} [TopologicalSpace X] [T1Space X] (a : X) :
     𝓝[≠] a ≤ cofinite := by
   refine le_cofinite_iff_compl_singleton_mem.mpr fun x ↦ ?_
   rcases eq_or_ne a x with rfl | hx
   exacts [self_mem_nhdsWithin, eventually_ne_nhdsWithin hx]
 
 lemma Function.update_eventuallyEq_nhdsNE
-    {α β : Type*} [TopologicalSpace α] [T1Space α] [DecidableEq α] (f : α → β) (a a' : α) (b : β) :
+    {X β : Type*} [TopologicalSpace X] [T1Space X] [DecidableEq X] (f : X → β) (a a' : X) (b : β) :
     Function.update f a b =ᶠ[𝓝[≠] a'] f :=
   (Function.update_eventuallyEq_cofinite f a b).filter_mono (nhdsNE_le_cofinite a')
 

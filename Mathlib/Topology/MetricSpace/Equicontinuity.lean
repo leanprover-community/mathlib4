@@ -39,25 +39,25 @@ open Filter
 
 open scoped Topology Uniformity
 
-variable {α β ι : Type*} [PseudoMetricSpace α]
+variable {X Y ι : Type*} [PseudoMetricSpace X]
 
 namespace Metric
 
 /-- Characterization of equicontinuity for families of functions taking values in a (pseudo) metric
 space. -/
-theorem equicontinuousAt_iff_right {ι : Type*} [TopologicalSpace β] {F : ι → β → α} {x₀ : β} :
+theorem equicontinuousAt_iff_right {ι : Type*} [TopologicalSpace Y] {F : ι → Y → X} {x₀ : Y} :
     EquicontinuousAt F x₀ ↔ ∀ ε > 0, ∀ᶠ x in 𝓝 x₀, ∀ i, dist (F i x₀) (F i x) < ε :=
   uniformity_basis_dist.equicontinuousAt_iff_right
 
 /-- Characterization of equicontinuity for families of functions between (pseudo) metric spaces. -/
-theorem equicontinuousAt_iff {ι : Type*} [PseudoMetricSpace β] {F : ι → β → α} {x₀ : β} :
+theorem equicontinuousAt_iff {ι : Type*} [PseudoMetricSpace Y] {F : ι → Y → X} {x₀ : Y} :
     EquicontinuousAt F x₀ ↔ ∀ ε > 0, ∃ δ > 0, ∀ x, dist x x₀ < δ → ∀ i, dist (F i x₀) (F i x) < ε :=
   nhds_basis_ball.equicontinuousAt_iff uniformity_basis_dist
 
 /-- Reformulation of `equicontinuousAt_iff_pair` for families of functions taking values in a
 (pseudo) metric space. -/
-protected theorem equicontinuousAt_iff_pair {ι : Type*} [TopologicalSpace β] {F : ι → β → α}
-    {x₀ : β} :
+protected theorem equicontinuousAt_iff_pair {ι : Type*} [TopologicalSpace Y] {F : ι → Y → X}
+    {x₀ : Y} :
     EquicontinuousAt F x₀ ↔
       ∀ ε > 0, ∃ U ∈ 𝓝 x₀, ∀ x ∈ U, ∀ x' ∈ U, ∀ i, dist (F i x) (F i x') < ε := by
   rw [equicontinuousAt_iff_pair]
@@ -71,13 +71,13 @@ protected theorem equicontinuousAt_iff_pair {ι : Type*} [TopologicalSpace β] {
 
 /-- Characterization of uniform equicontinuity for families of functions taking values in a
 (pseudo) metric space. -/
-theorem uniformEquicontinuous_iff_right {ι : Type*} [UniformSpace β] {F : ι → β → α} :
-    UniformEquicontinuous F ↔ ∀ ε > 0, ∀ᶠ xy : β × β in 𝓤 β, ∀ i, dist (F i xy.1) (F i xy.2) < ε :=
+theorem uniformEquicontinuous_iff_right {ι : Type*} [UniformSpace Y] {F : ι → Y → X} :
+    UniformEquicontinuous F ↔ ∀ ε > 0, ∀ᶠ xy : Y × Y in 𝓤 Y, ∀ i, dist (F i xy.1) (F i xy.2) < ε :=
   uniformity_basis_dist.uniformEquicontinuous_iff_right
 
 /-- Characterization of uniform equicontinuity for families of functions between
 (pseudo) metric spaces. -/
-theorem uniformEquicontinuous_iff {ι : Type*} [PseudoMetricSpace β] {F : ι → β → α} :
+theorem uniformEquicontinuous_iff {ι : Type*} [PseudoMetricSpace Y] {F : ι → Y → X} :
     UniformEquicontinuous F ↔
       ∀ ε > 0, ∃ δ > 0, ∀ x y, dist x y < δ → ∀ i, dist (F i x) (F i y) < ε :=
   uniformity_basis_dist.uniformEquicontinuous_iff uniformity_basis_dist
@@ -85,8 +85,8 @@ theorem uniformEquicontinuous_iff {ι : Type*} [PseudoMetricSpace β] {F : ι �
 /-- For a family of functions to a (pseudo) metric spaces, a convenient way to prove
 equicontinuity at a point is to show that all of the functions share a common *local* continuity
 modulus. -/
-theorem equicontinuousAt_of_continuity_modulus {ι : Type*} [TopologicalSpace β] {x₀ : β}
-    (b : β → ℝ) (b_lim : Tendsto b (𝓝 x₀) (𝓝 0)) (F : ι → β → α)
+theorem equicontinuousAt_of_continuity_modulus {ι : Type*} [TopologicalSpace Y] {x₀ : Y}
+    (b : Y → ℝ) (b_lim : Tendsto b (𝓝 x₀) (𝓝 0)) (F : ι → Y → X)
     (H : ∀ᶠ x in 𝓝 x₀, ∀ i, dist (F i x₀) (F i x) ≤ b x) : EquicontinuousAt F x₀ := by
   rw [Metric.equicontinuousAt_iff_right]
   intro ε ε0
@@ -95,9 +95,9 @@ theorem equicontinuousAt_of_continuity_modulus {ι : Type*} [TopologicalSpace β
 /-- For a family of functions between (pseudo) metric spaces, a convenient way to prove
 uniform equicontinuity is to show that all of the functions share a common *global* continuity
 modulus. -/
-theorem uniformEquicontinuous_of_continuity_modulus {ι : Type*} [PseudoMetricSpace β] (b : ℝ → ℝ)
-    (b_lim : Tendsto b (𝓝 0) (𝓝 0)) (F : ι → β → α)
-    (H : ∀ (x y : β) (i), dist (F i x) (F i y) ≤ b (dist x y)) : UniformEquicontinuous F := by
+theorem uniformEquicontinuous_of_continuity_modulus {ι : Type*} [PseudoMetricSpace Y] (b : ℝ → ℝ)
+    (b_lim : Tendsto b (𝓝 0) (𝓝 0)) (F : ι → Y → X)
+    (H : ∀ (x y : Y) (i), dist (F i x) (F i y) ≤ b (dist x y)) : UniformEquicontinuous F := by
   rw [Metric.uniformEquicontinuous_iff]
   intro ε ε0
   rcases tendsto_nhds_nhds.1 b_lim ε ε0 with ⟨δ, δ0, hδ⟩
@@ -110,9 +110,9 @@ theorem uniformEquicontinuous_of_continuity_modulus {ι : Type*} [PseudoMetricSp
 
 /-- For a family of functions between (pseudo) metric spaces, a convenient way to prove
 equicontinuity is to show that all of the functions share a common *global* continuity modulus. -/
-theorem equicontinuous_of_continuity_modulus {ι : Type*} [PseudoMetricSpace β] (b : ℝ → ℝ)
-    (b_lim : Tendsto b (𝓝 0) (𝓝 0)) (F : ι → β → α)
-    (H : ∀ (x y : β) (i), dist (F i x) (F i y) ≤ b (dist x y)) : Equicontinuous F :=
+theorem equicontinuous_of_continuity_modulus {ι : Type*} [PseudoMetricSpace Y] (b : ℝ → ℝ)
+    (b_lim : Tendsto b (𝓝 0) (𝓝 0)) (F : ι → Y → X)
+    (H : ∀ (x y : Y) (i), dist (F i x) (F i y) ≤ b (dist x y)) : Equicontinuous F :=
   (uniformEquicontinuous_of_continuity_modulus b b_lim F H).equicontinuous
 
 end Metric

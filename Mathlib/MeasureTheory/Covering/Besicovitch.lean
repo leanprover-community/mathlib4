@@ -119,9 +119,9 @@ This is the condition `h`.
 Finally, the last ball is chosen after all the other ones, meaning that `h` can be strengthened
 by keeping only one side of the alternative in `hlast`.
 -/
-structure Besicovitch.SatelliteConfig (α : Type*) [MetricSpace α] (N : ℕ) (τ : ℝ) where
+structure Besicovitch.SatelliteConfig (X : Type*) [MetricSpace X] (N : ℕ) (τ : ℝ) where
   /-- Centers of the balls -/
-  c : Fin N.succ → α
+  c : Fin N.succ → X
   /-- Radii of the balls -/
   r : Fin N.succ → ℝ
   rpos : ∀ i, 0 < r i
@@ -150,12 +150,12 @@ end Mathlib.Meta.Positivity
 there are no satellite configurations of parameter `τ` with `N+1` points. This is the condition that
 guarantees that the measurable Besicovitch covering theorem holds. It is satisfied by
 finite-dimensional real vector spaces. -/
-class HasBesicovitchCovering (α : Type*) [MetricSpace α] : Prop where
-  no_satelliteConfig : ∃ (N : ℕ) (τ : ℝ), 1 < τ ∧ IsEmpty (Besicovitch.SatelliteConfig α N τ)
+class HasBesicovitchCovering (X : Type*) [MetricSpace X] : Prop where
+  no_satelliteConfig : ∃ (N : ℕ) (τ : ℝ), 1 < τ ∧ IsEmpty (Besicovitch.SatelliteConfig X N τ)
 
 /-- There is always a satellite configuration with a single point. -/
-instance Besicovitch.SatelliteConfig.instInhabited {α : Type*} {τ : ℝ}
-    [Inhabited α] [MetricSpace α] : Inhabited (Besicovitch.SatelliteConfig α 0 τ) :=
+instance Besicovitch.SatelliteConfig.instInhabited {X : Type*} {τ : ℝ}
+    [Inhabited X] [MetricSpace X] : Inhabited (Besicovitch.SatelliteConfig X 0 τ) :=
   ⟨{  c := default
       r := fun _ => 1
       rpos := fun _ => zero_lt_one
@@ -169,7 +169,7 @@ namespace Besicovitch
 
 namespace SatelliteConfig
 
-variable {α : Type*} [MetricSpace α] {N : ℕ} {τ : ℝ} (a : SatelliteConfig α N τ)
+variable {X : Type*} [MetricSpace X] {N : ℕ} {τ : ℝ} (a : SatelliteConfig X N τ)
 
 theorem inter' (i : Fin N.succ) : dist (a.c i) (a.c (last N)) ≤ a.r i + a.r (last N) := by
   rcases lt_or_ge i (last N) with (H | H)
@@ -225,11 +225,11 @@ instance TauPackage.instInhabited (α : Type*) : Inhabited (TauPackage α α) :=
       τ := 2
       one_lt_tau := one_lt_two }⟩
 
-variable {α : Type*} [MetricSpace α] {β : Type u}
+variable {X : Type*} [MetricSpace X] {β : Type u}
 
 namespace TauPackage
 
-variable [Nonempty β] (p : TauPackage β α)
+variable [Nonempty β] (p : TauPackage β X)
 
 /-- Choose inductively large balls with centers that are not contained in the union of already
 chosen balls. This is a transfinite induction. -/
@@ -246,7 +246,7 @@ noncomputable def index : Ordinal.{u} → β
   decreasing_by exact j.property
 
 /-- The set of points that are covered by the union of balls selected at steps `< i`. -/
-def iUnionUpTo (i : Ordinal.{u}) : Set α :=
+def iUnionUpTo (i : Ordinal.{u}) : Set X :=
   ⋃ j : { j // j < i }, ball (p.c (p.index j)) (p.r (p.index j))
 
 theorem monotone_iUnionUpTo : Monotone p.iUnionUpTo := by
@@ -327,7 +327,7 @@ theorem mem_iUnionUpTo_lastStep (x : β) : p.c x ∈ p.iUnionUpTo p.lastStep := 
 /-- If there are no configurations of satellites with `N+1` points, one never uses more than `N`
 distinct families in the Besicovitch inductive construction. -/
 theorem color_lt {i : Ordinal.{u}} (hi : i < p.lastStep) {N : ℕ}
-    (hN : IsEmpty (SatelliteConfig α N p.τ)) : p.color i < N := by
+    (hN : IsEmpty (SatelliteConfig X N p.τ)) : p.color i < N := by
   /- By contradiction, consider the first ordinal `i` for which one would have `p.color i = N`.
     Choose for each `k < N` a ball with color `k` that intersects the ball at color `i`
     (there is such a ball, otherwise one would have used the color `k` and not `N`).
@@ -414,7 +414,7 @@ theorem color_lt {i : Ordinal.{u}} (hi : i < p.lastStep) {N : ℕ}
       rw [← hu.2]
       exact p.r_le _
   -- therefore, one may use them to construct a satellite configuration with `N+1` points
-  let sc : SatelliteConfig α N p.τ :=
+  let sc : SatelliteConfig X N p.τ :=
     { c := fun k => p.c (p.index (G k))
       r := fun k => p.r (p.index (G k))
       rpos := fun k => p.rpos (p.index (G k))
@@ -451,7 +451,7 @@ open TauPackage
 balls covering all the centers in a package. More specifically, one can use `N` families if there
 are no satellite configurations with `N+1` points. -/
 theorem exist_disjoint_covering_families {N : ℕ} {τ : ℝ} (hτ : 1 < τ)
-    (hN : IsEmpty (SatelliteConfig α N τ)) (q : BallPackage β α) :
+    (hN : IsEmpty (SatelliteConfig X N τ)) (q : BallPackage β X) :
     ∃ s : Fin N → Set β,
       (∀ i : Fin N, (s i).PairwiseDisjoint fun j => closedBall (q.c j) (q.r j)) ∧
         range q.c ⊆ ⋃ i : Fin N, ⋃ j ∈ s i, ball (q.c j) (q.r j) := by
@@ -462,7 +462,7 @@ theorem exist_disjoint_covering_families {N : ℕ} {τ : ℝ} (hτ : 1 < τ)
     rw [← image_univ, eq_empty_of_isEmpty (univ : Set β)]
     simp
   -- Now, assume `β` is nonempty.
-  let p : TauPackage β α :=
+  let p : TauPackage β X :=
     { q with
       τ
       one_lt_tau := hτ }
@@ -517,17 +517,17 @@ theorem exist_disjoint_covering_families {N : ℕ} {τ : ℝ} (hτ : 1 < τ)
 
 open scoped NNReal
 
-variable [SecondCountableTopology α] [MeasurableSpace α] [OpensMeasurableSpace α]
+variable [SecondCountableTopology X] [MeasurableSpace X] [OpensMeasurableSpace X]
 
 /-- Consider, for each `x` in a set `s`, a radius `r x ∈ (0, 1]`. Then one can find finitely
 many disjoint balls of the form `closedBall x (r x)` covering a proportion `1/(N+1)` of `s`, if
 there are no satellite configurations with `N+1` points.
 -/
-theorem exist_finset_disjoint_balls_large_measure (μ : Measure α) [IsFiniteMeasure μ] {N : ℕ}
-    {τ : ℝ} (hτ : 1 < τ) (hN : IsEmpty (SatelliteConfig α N τ)) (s : Set α) (r : α → ℝ)
+theorem exist_finset_disjoint_balls_large_measure (μ : Measure X) [IsFiniteMeasure μ] {N : ℕ}
+    {τ : ℝ} (hτ : 1 < τ) (hN : IsEmpty (SatelliteConfig X N τ)) (s : Set X) (r : X → ℝ)
     (rpos : ∀ x ∈ s, 0 < r x) (rle : ∀ x ∈ s, r x ≤ 1) :
-    ∃ t : Finset α, ↑t ⊆ s ∧ μ (s \ ⋃ x ∈ t, closedBall x (r x)) ≤ N / (N + 1) * μ s ∧
-      (t : Set α).PairwiseDisjoint fun x => closedBall x (r x) := by
+    ∃ t : Finset X, ↑t ⊆ s ∧ μ (s \ ⋃ x ∈ t, closedBall x (r x)) ≤ N / (N + 1) * μ s ∧
+      (t : Set X).PairwiseDisjoint fun x => closedBall x (r x) := by
   classical
   -- exclude the trivial case where `μ s = 0`.
   rcases le_or_gt (μ s) 0 with (hμs | hμs)
@@ -536,20 +536,20 @@ theorem exist_finset_disjoint_balls_large_measure (μ : Measure α) [IsFiniteMea
     · simp only [this, Finset.notMem_empty, sdiff_empty, iUnion_false, iUnion_empty,
         nonpos_iff_eq_zero, mul_zero]
     · simp only [Finset.coe_empty, pairwiseDisjoint_empty]
-  cases isEmpty_or_nonempty α
+  cases isEmpty_or_nonempty X
   · simp only [eq_empty_of_isEmpty s, measure_empty] at hμs
     exact (lt_irrefl _ hμs).elim
   have Npos : N ≠ 0 := by
     rintro rfl
-    inhabit α
+    inhabit X
     exact not_isEmpty_of_nonempty _ hN
   -- introduce a measurable superset `o` with the same measure, for measure computations
-  obtain ⟨o, so, omeas, μo⟩ : ∃ o : Set α, s ⊆ o ∧ MeasurableSet o ∧ μ o = μ s :=
+  obtain ⟨o, so, omeas, μo⟩ : ∃ o : Set X, s ⊆ o ∧ MeasurableSet o ∧ μ o = μ s :=
     exists_measurable_superset μ s
   /- We will apply the topological Besicovitch theorem, giving `N` disjoint subfamilies of balls
     covering `s`. Among these, one of them covers a proportion at least `1/N` of `s`. A large
     enough finite subfamily will then cover a proportion at least `1/(N+1)`. -/
-  let a : BallPackage s α :=
+  let a : BallPackage s X :=
     { c := fun x => x
       r := fun x => r x
       rpos := fun x => rpos x x.property
@@ -559,9 +559,9 @@ theorem exist_finset_disjoint_balls_large_measure (μ : Measure α) [IsFiniteMea
   have u_count : ∀ i, (u i).Countable := by
     intro i
     refine (hu i).countable_of_nonempty_interior fun j _ => ?_
-    have : (ball (j : α) (r j)).Nonempty := nonempty_ball.2 (a.rpos _)
+    have : (ball (j : X) (r j)).Nonempty := nonempty_ball.2 (a.rpos _)
     exact this.mono ball_subset_interior_closedBall
-  let v : Fin N → Set α := fun i => ⋃ (x : s) (_ : x ∈ u i), closedBall x (r x)
+  let v : Fin N → Set X := fun i => ⋃ (x : s) (_ : x ∈ u i), closedBall x (r x)
   have A : s = ⋃ i : Fin N, s ∩ v i := by
     refine Subset.antisymm ?_ (iUnion_subset fun i => inter_subset_left)
     intro x hx
@@ -598,12 +598,12 @@ theorem exist_finset_disjoint_balls_large_measure (μ : Measure α) [IsFiniteMea
   -- Since `s` might not be measurable, we express this in terms of the measurable superset `o`.
   obtain ⟨w, hw⟩ :
     ∃ w : Finset (u i), μ s / (N + 1) <
-      ∑ x ∈ w, μ (o ∩ closedBall (x : α) (r (x : α))) := by
+      ∑ x ∈ w, μ (o ∩ closedBall (x : X) (r (x : X))) := by
     have C : HasSum (fun x : u i => μ (o ∩ closedBall x (r x))) (μ (o ∩ v i)) := by
       rw [B]; exact CompleteLattice.summable.hasSum
     have : μ s / (N + 1) < μ (o ∩ v i) := hi.trans_le (measure_mono (inter_subset_inter_left _ so))
     exact ((tendsto_order.1 C).1 _ this).exists
-  -- Bring back the finset `w i` of `↑(u i)` to a finset of `α`, and check that it works by design.
+  -- Bring back the finset `w i` of `↑(u i)` to a finset of `X`, and check that it works by design.
   refine ⟨Finset.image (fun x : u i => x) w, ?_, ?_, ?_⟩
   -- show that the finset is included in `s`.
   · simp only [image_subset_iff, Finset.coe_image]
@@ -631,7 +631,7 @@ theorem exist_finset_disjoint_balls_large_measure (μ : Measure α) [IsFiniteMea
         rw [← Finset.set_biUnion_coe, inter_comm _ o, inter_iUnion₂, Finset.set_biUnion_coe,
           measure_biUnion_finset]
         · have : (w : Set (u i)).PairwiseDisjoint
-              fun b : u i => closedBall (b : α) (r (b : α)) := by
+              fun b : u i => closedBall (b : X) (r (b : X)) := by
             intro k _ l _ hkl; exact hu i k.property l.property (Subtype.val_injective.ne hkl)
           exact this.mono fun k => inter_subset_right
         · intro b _
@@ -645,7 +645,7 @@ theorem exist_finset_disjoint_balls_large_measure (μ : Measure α) [IsFiniteMea
     have k'nel' : (k' : s) ≠ l' := by intro h; rw [h] at hkl; exact hkl rfl
     exact hu i k'.property l'.property k'nel'
 
-variable [HasBesicovitchCovering α]
+variable [HasBesicovitchCovering X]
 
 /-- The **measurable Besicovitch covering theorem**. Assume that, for any `x` in a set `s`,
 one is given a set of admissible closed balls centered at `x`, with arbitrarily small radii.
@@ -653,35 +653,35 @@ Then there exists a disjoint covering of almost all `s` by admissible closed bal
 points of `s`.
 This version requires that the underlying measure is finite, and that the space has the Besicovitch
 covering property (which is satisfied for instance by finite-dimensional normed real vector spaces).
-It expresses the conclusion in a slightly awkward form (with a subset of `α × ℝ`) coming from the
+It expresses the conclusion in a slightly awkward form (with a subset of `X × ℝ`) coming from the
 proof technique.
 For a version assuming that the measure is s-finite,
 see `exists_disjoint_closedBall_covering_ae_aux`.
 For a version giving the conclusion in a nicer form, see `exists_disjoint_closedBall_covering_ae`.
 -/
-theorem exists_disjoint_closedBall_covering_ae_of_finiteMeasure_aux (μ : Measure α)
-    [IsFiniteMeasure μ] (f : α → Set ℝ) (s : Set α)
+theorem exists_disjoint_closedBall_covering_ae_of_finiteMeasure_aux (μ : Measure X)
+    [IsFiniteMeasure μ] (f : X → Set ℝ) (s : Set X)
     (hf : ∀ x ∈ s, ∀ δ > 0, (f x ∩ Ioo 0 δ).Nonempty) :
-    ∃ t : Set (α × ℝ), t.Countable ∧ (∀ p ∈ t, p.1 ∈ s) ∧ (∀ p ∈ t, p.2 ∈ f p.1) ∧
-      μ (s \ ⋃ (p : α × ℝ) (_ : p ∈ t), closedBall p.1 p.2) = 0 ∧
+    ∃ t : Set (X × ℝ), t.Countable ∧ (∀ p ∈ t, p.1 ∈ s) ∧ (∀ p ∈ t, p.2 ∈ f p.1) ∧
+      μ (s \ ⋃ (p : X × ℝ) (_ : p ∈ t), closedBall p.1 p.2) = 0 ∧
         t.PairwiseDisjoint fun p => closedBall p.1 p.2 := by
   classical
-  rcases HasBesicovitchCovering.no_satelliteConfig (α := α) with ⟨N, τ, hτ, hN⟩
+  rcases HasBesicovitchCovering.no_satelliteConfig (X := X) with ⟨N, τ, hτ, hN⟩
   /- Introduce a property `P` on finsets saying that we have a nice disjoint covering of a
       subset of `s` by admissible balls. -/
-  let P : Finset (α × ℝ) → Prop := fun t =>
-    ((t : Set (α × ℝ)).PairwiseDisjoint fun p => closedBall p.1 p.2) ∧
-      (∀ p : α × ℝ, p ∈ t → p.1 ∈ s) ∧ ∀ p : α × ℝ, p ∈ t → p.2 ∈ f p.1
+  let P : Finset (X × ℝ) → Prop := fun t =>
+    ((t : Set (X × ℝ)).PairwiseDisjoint fun p => closedBall p.1 p.2) ∧
+      (∀ p : X × ℝ, p ∈ t → p.1 ∈ s) ∧ ∀ p : X × ℝ, p ∈ t → p.2 ∈ f p.1
   /- Given a finite good covering of a subset `s`, one can find a larger finite good covering,
     covering additionally a proportion at least `1/(N+1)` of leftover points. This follows from
     `exist_finset_disjoint_balls_large_measure` applied to balls not intersecting the initial
     covering. -/
   have :
-      ∀ t : Finset (α × ℝ), P t → ∃ u : Finset (α × ℝ), t ⊆ u ∧ P u ∧
-        μ (s \ ⋃ (p : α × ℝ) (_ : p ∈ u), closedBall p.1 p.2) ≤
-          N / (N + 1) * μ (s \ ⋃ (p : α × ℝ) (_ : p ∈ t), closedBall p.1 p.2) := by
+      ∀ t : Finset (X × ℝ), P t → ∃ u : Finset (X × ℝ), t ⊆ u ∧ P u ∧
+        μ (s \ ⋃ (p : X × ℝ) (_ : p ∈ u), closedBall p.1 p.2) ≤
+          N / (N + 1) * μ (s \ ⋃ (p : X × ℝ) (_ : p ∈ t), closedBall p.1 p.2) := by
     intro t ht
-    set B := ⋃ (p : α × ℝ) (_ : p ∈ t), closedBall p.1 p.2 with hB
+    set B := ⋃ (p : X × ℝ) (_ : p ∈ t), closedBall p.1 p.2 with hB
     have B_closed : IsClosed B := isClosed_biUnion_finset fun i _ => isClosed_closedBall
     set s' := s \ B
     have : ∀ x ∈ s', ∃ r ∈ f x ∩ Ioo 0 1, Disjoint B (closedBall x r) := by
@@ -699,10 +699,10 @@ theorem exists_disjoint_closedBall_covering_ae_of_finiteMeasure_aux (μ : Measur
         exact disjoint_closedBall_of_lt_infDist (h'r.2.trans_le (min_le_left _ _))
     choose! r hr using this
     obtain ⟨v, vs', hμv, hv⟩ :
-      ∃ v : Finset α,
+      ∃ v : Finset X,
         ↑v ⊆ s' ∧
           μ (s' \ ⋃ x ∈ v, closedBall x (r x)) ≤ N / (N + 1) * μ s' ∧
-            (v : Set α).PairwiseDisjoint fun x : α => closedBall x (r x) :=
+            (v : Set X).PairwiseDisjoint fun x : X => closedBall x (r x) :=
       haveI rI : ∀ x ∈ s', r x ∈ Ioo (0 : ℝ) 1 := fun x hx => (hr x hx).1.2
       exist_finset_disjoint_balls_large_measure μ hτ hN s' r (fun x hx => (rI x hx).1) fun x hx =>
         (rI x hx).2.le
@@ -719,7 +719,7 @@ theorem exists_disjoint_closedBall_covering_ae_of_finiteMeasure_aux (μ : Measur
         rcases (mem_image _ _ _).1 hq with ⟨q', q'v, rfl⟩
         apply disjoint_of_subset_left _ (hr q' (vs' q'v)).2
         rw [hB, ← Finset.set_biUnion_coe]
-        exact subset_biUnion_of_mem (u := fun x : α × ℝ => closedBall x.1 x.2) hp
+        exact subset_biUnion_of_mem (u := fun x : X × ℝ => closedBall x.1 x.2) hp
     · intro p hp
       rcases Finset.mem_union.1 hp with (h'p | h'p)
       · exact ht.2.1 p h'p
@@ -758,13 +758,13 @@ theorem exists_disjoint_closedBall_covering_ae_of_finiteMeasure_aux (μ : Measur
     exact (Pu n).2.2 p (Finset.mem_coe.1 hn)
   · have A :
       ∀ n,
-        μ (s \ ⋃ (p : α × ℝ) (_ : p ∈ ⋃ n : ℕ, (u n : Set (α × ℝ))), closedBall p.fst p.snd) ≤
-          μ (s \ ⋃ (p : α × ℝ) (_ : p ∈ u n), closedBall p.fst p.snd) := by
+        μ (s \ ⋃ (p : X × ℝ) (_ : p ∈ ⋃ n : ℕ, (u n : Set (X × ℝ))), closedBall p.fst p.snd) ≤
+          μ (s \ ⋃ (p : X × ℝ) (_ : p ∈ u n), closedBall p.fst p.snd) := by
       intro n
       gcongr μ (s \ ?_)
-      exact biUnion_subset_biUnion_left (subset_iUnion (fun i => (u i : Set (α × ℝ))) n)
+      exact biUnion_subset_biUnion_left (subset_iUnion (fun i => (u i : Set (X × ℝ))) n)
     have B :
-        ∀ n, μ (s \ ⋃ (p : α × ℝ) (_ : p ∈ u n), closedBall p.fst p.snd) ≤
+        ∀ n, μ (s \ ⋃ (p : X × ℝ) (_ : p ∈ u n), closedBall p.fst p.snd) ≤
           (N / (N + 1) : ℝ≥0∞) ^ n * μ s := fun n ↦ by
       induction n with
       | zero =>
@@ -772,7 +772,7 @@ theorem exists_disjoint_closedBall_covering_ae_of_finiteMeasure_aux (μ : Measur
           Function.iterate_zero, id, Finset.notMem_empty]
       | succ n IH =>
         calc
-          _ ≤ N / (N + 1) * μ (s \ ⋃ (p : α × ℝ) (_ : p ∈ u n), closedBall p.fst p.snd) := by
+          _ ≤ N / (N + 1) * μ (s \ ⋃ (p : X × ℝ) (_ : p ∈ u n), closedBall p.fst p.snd) := by
             rw [u_succ]; exact (hF (u n) (Pu n)).2.2
           _ ≤ _ := by grw [pow_succ', mul_assoc, IH]
     have C : Tendsto (fun n : ℕ => ((N : ℝ≥0∞) / (N + 1)) ^ n * μ s) atTop (𝓝 (0 * μ s)) := by
@@ -800,15 +800,15 @@ admissible closed balls centered at some points of `s`.
 This version requires the underlying measure to be s-finite, and the space to have the
 Besicovitch covering property (which is satisfied for instance by finite-dimensional
 normed real vector spaces).
-It expresses the conclusion in a slightly awkward form (with a subset of `α × ℝ`) coming from the
+It expresses the conclusion in a slightly awkward form (with a subset of `X × ℝ`) coming from the
 proof technique.
 
 For a version giving the conclusion in a nicer form, see `exists_disjoint_closedBall_covering_ae`.
 -/
-theorem exists_disjoint_closedBall_covering_ae_aux (μ : Measure α) [SFinite μ] (f : α → Set ℝ)
-    (s : Set α) (hf : ∀ x ∈ s, ∀ δ > 0, (f x ∩ Ioo 0 δ).Nonempty) :
-    ∃ t : Set (α × ℝ), t.Countable ∧ (∀ p ∈ t, p.1 ∈ s) ∧ (∀ p ∈ t, p.2 ∈ f p.1) ∧
-      μ (s \ ⋃ (p : α × ℝ) (_ : p ∈ t), closedBall p.1 p.2) = 0 ∧
+theorem exists_disjoint_closedBall_covering_ae_aux (μ : Measure X) [SFinite μ] (f : X → Set ℝ)
+    (s : Set X) (hf : ∀ x ∈ s, ∀ δ > 0, (f x ∩ Ioo 0 δ).Nonempty) :
+    ∃ t : Set (X × ℝ), t.Countable ∧ (∀ p ∈ t, p.1 ∈ s) ∧ (∀ p ∈ t, p.2 ∈ f p.1) ∧
+      μ (s \ ⋃ (p : X × ℝ) (_ : p ∈ t), closedBall p.1 p.2) = 0 ∧
         t.PairwiseDisjoint fun p => closedBall p.1 p.2 := by
   /- This is deduced from the finite measure case, by using a finite measure with respect to which
     the initial sigma-finite measure is absolutely continuous. -/
@@ -827,10 +827,10 @@ is bounded by a given function `R x`. (Take `R = 1` if you don't need this addit
 This version requires the underlying measure to be sigma-finite, and the space to have the
 Besicovitch covering property (which is satisfied for instance by normed real vector spaces).
 -/
-theorem exists_disjoint_closedBall_covering_ae (μ : Measure α) [SFinite μ] (f : α → Set ℝ)
-    (s : Set α) (hf : ∀ x ∈ s, ∀ δ > 0, (f x ∩ Ioo 0 δ).Nonempty) (R : α → ℝ)
+theorem exists_disjoint_closedBall_covering_ae (μ : Measure X) [SFinite μ] (f : X → Set ℝ)
+    (s : Set X) (hf : ∀ x ∈ s, ∀ δ > 0, (f x ∩ Ioo 0 δ).Nonempty) (R : X → ℝ)
     (hR : ∀ x ∈ s, 0 < R x) :
-    ∃ (t : Set α) (r : α → ℝ), t.Countable ∧ t ⊆ s ∧
+    ∃ (t : Set X) (r : X → ℝ), t.Countable ∧ t ⊆ s ∧
       (∀ x ∈ t, r x ∈ f x ∩ Ioo 0 (R x)) ∧ μ (s \ ⋃ x ∈ t, closedBall x (r x)) = 0 ∧
         t.PairwiseDisjoint fun x => closedBall x (r x) := by
   let g x := f x ∩ Ioo 0 (R x)
@@ -839,7 +839,7 @@ theorem exists_disjoint_closedBall_covering_ae (μ : Measure α) [SFinite μ] (f
     exact ⟨r, ⟨⟨hr.1, hr.2.1, hr.2.2.trans_le (min_le_right _ _)⟩,
       ⟨hr.2.1, hr.2.2.trans_le (min_le_left _ _)⟩⟩⟩
   rcases exists_disjoint_closedBall_covering_ae_aux μ g s hg with ⟨v, v_count, vs, vg, μv, v_disj⟩
-  obtain ⟨r, t, rfl⟩ : ∃ (r : α → ℝ) (t : Set α), v = graphOn r t := by
+  obtain ⟨r, t, rfl⟩ : ∃ (r : X → ℝ) (t : Set X), v = graphOn r t := by
     have I : ∀ p ∈ v, 0 ≤ p.2 := fun p hp => (vg p hp).2.1.le
     rw [exists_eq_graphOn]
     refine fun x hx y hy heq ↦ v_disj.eq hx hy <| not_disjoint_iff.2 ⟨x.1, ?_⟩
@@ -851,10 +851,10 @@ theorem exists_disjoint_closedBall_covering_ae (μ : Measure α) [SFinite μ] (f
 /-- In a space with the Besicovitch property, any set `s` can be covered with balls whose measures
 add up to at most `μ s + ε`, for any positive `ε`. This works even if one restricts the set of
 allowed radii around a point `x` to a set `f x` which accumulates at `0`. -/
-theorem exists_closedBall_covering_tsum_measure_le (μ : Measure α) [SFinite μ]
-    [Measure.OuterRegular μ] {ε : ℝ≥0∞} (hε : ε ≠ 0) (f : α → Set ℝ) (s : Set α)
+theorem exists_closedBall_covering_tsum_measure_le (μ : Measure X) [SFinite μ]
+    [Measure.OuterRegular μ] {ε : ℝ≥0∞} (hε : ε ≠ 0) (f : X → Set ℝ) (s : Set X)
     (hf : ∀ x ∈ s, ∀ δ > 0, (f x ∩ Ioo 0 δ).Nonempty) :
-    ∃ (t : Set α) (r : α → ℝ), t.Countable ∧ t ⊆ s ∧ (∀ x ∈ t, r x ∈ f x) ∧
+    ∃ (t : Set X) (r : X → ℝ), t.Countable ∧ t ⊆ s ∧ (∀ x ∈ t, r x ∈ f x) ∧
       (s ⊆ ⋃ x ∈ t, closedBall x (r x)) ∧ (∑' x : t, μ (closedBall x (r x))) ≤ μ s + ε := by
   /- For the proof, first cover almost all `s` with disjoint balls thanks to the usual Besicovitch
     theorem. Taking the balls included in a well-chosen open neighborhood `u` of `s`, one may
@@ -872,7 +872,7 @@ theorem exists_closedBall_covering_tsum_measure_le (μ : Measure α) [SFinite μ
     Metric.mem_nhds_iff.1 (u_open.mem_nhds (su hx))
   choose! R hR using this
   obtain ⟨t0, r0, t0_count, t0s, hr0, μt0, t0_disj⟩ :
-    ∃ (t0 : Set α) (r0 : α → ℝ), t0.Countable ∧ t0 ⊆ s ∧
+    ∃ (t0 : Set X) (r0 : X → ℝ), t0.Countable ∧ t0 ⊆ s ∧
       (∀ x ∈ t0, r0 x ∈ f x ∩ Ioo 0 (R x)) ∧ μ (s \ ⋃ x ∈ t0, closedBall x (r0 x)) = 0 ∧
         t0.PairwiseDisjoint fun x => closedBall x (r0 x) :=
     exists_disjoint_closedBall_covering_ae μ f s hf R fun x hx => (hR x hx).1
@@ -880,7 +880,7 @@ theorem exists_closedBall_covering_tsum_measure_le (μ : Measure α) [SFinite μ
   -- remaining set.
   let s' := s \ ⋃ x ∈ t0, closedBall x (r0 x)
   have s's : s' ⊆ s := sdiff_subset
-  obtain ⟨N, τ, hτ, H⟩ : ∃ N τ, 1 < τ ∧ IsEmpty (Besicovitch.SatelliteConfig α N τ) :=
+  obtain ⟨N, τ, hτ, H⟩ : ∃ N τ, 1 < τ ∧ IsEmpty (Besicovitch.SatelliteConfig X N τ) :=
     HasBesicovitchCovering.no_satelliteConfig
   obtain ⟨v, s'v, v_open, μv⟩ : ∃ v, v ⊇ s' ∧ IsOpen v ∧ μ v ≤ μ s' + ε / 2 / N :=
     Set.exists_isOpen_le_add _ _
@@ -893,7 +893,7 @@ theorem exists_closedBall_covering_tsum_measure_le (μ : Measure α) [SFinite μ
     use R', ⟨hR'.1, hR'.2.1, hR'.2.2.trans_le (min_le_right _ _)⟩
     grw [hR'.2.2, min_le_left, hr]
   choose! r1 hr1 using this
-  let q : BallPackage s' α :=
+  let q : BallPackage s' X :=
     { c := fun x => x
       r := fun x => r1 x
       rpos := fun x => (hr1 x.val x.property).1.2.1
@@ -909,7 +909,7 @@ theorem exists_closedBall_covering_tsum_measure_le (μ : Measure α) [SFinite μ
   have S_count : ∀ i, (S i).Countable := by
     intro i
     apply (S_disj i).countable_of_nonempty_interior fun j _ => ?_
-    have : (ball (j : α) (r1 j)).Nonempty := nonempty_ball.2 (q.rpos _)
+    have : (ball (j : X) (r1 j)).Nonempty := nonempty_ball.2 (q.rpos _)
     exact this.mono ball_subset_interior_closedBall
   let r x := if x ∈ s' then r1 x else r0 x
   have r_t0 : ∀ x ∈ t0, r x = r0 x := by
@@ -919,7 +919,7 @@ theorem exists_closedBall_covering_tsum_measure_le (μ : Measure α) [SFinite μ
     simp [r, this]
   -- the desired covering set is given by the union of the families constructed in the first and
   -- second steps.
-  refine ⟨t0 ∪ ⋃ i : Fin N, ((↑) : s' → α) '' S i, r, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨t0 ∪ ⋃ i : Fin N, ((↑) : s' → X) '' S i, r, ?_, ?_, ?_, ?_, ?_⟩
   -- it remains to check that they have the desired properties
   · exact t0_count.union (countable_iUnion fun i => (S_count i).image _)
   · simp only [t0s, true_and, union_subset_iff, image_subset_iff, iUnion_subset_iff]
@@ -938,7 +938,7 @@ theorem exists_closedBall_covering_tsum_measure_le (μ : Measure α) [SFinite μ
       simp only [r, ite_eq_left h'x, (hr1 x h'x).1.1]
   · intro x hx
     by_cases h'x : x ∈ s'
-    · obtain ⟨i, y, ySi, xy⟩ : ∃ (i : Fin N) (y : ↥s'), y ∈ S i ∧ x ∈ ball (y : α) (r1 y) := by
+    · obtain ⟨i, y, ySi, xy⟩ : ∃ (i : Fin N) (y : ↥s'), y ∈ S i ∧ x ∈ ball (y : X) (r1 y) := by
         have A : x ∈ range q.c := by
           simpa only [q, not_exists, exists_prop, mem_iUnion, mem_closedBall, not_and,
             not_le, mem_ofPred_eq, Subtype.range_coe_subtype, Set.mem_sdiff] using h'x
@@ -946,10 +946,10 @@ theorem exists_closedBall_covering_tsum_measure_le (μ : Measure α) [SFinite μ
       refine mem_iUnion₂.2 ⟨y, Or.inr ?_, ?_⟩
       · simp only [mem_iUnion, mem_image]
         exact ⟨i, y, ySi, rfl⟩
-      · have : (y : α) ∈ s' := y.property
+      · have : (y : X) ∈ s' := y.property
         simp only [r, ite_eq_left this]
         exact ball_subset_closedBall xy
-    · obtain ⟨y, yt0, hxy⟩ : ∃ y : α, y ∈ t0 ∧ x ∈ closedBall y (r0 y) := by
+    · obtain ⟨y, yt0, hxy⟩ : ∃ y : X, y ∈ t0 ∧ x ∈ closedBall y (r0 y) := by
         simpa [s', hx, -mem_closedBall] using h'x
       refine mem_iUnion₂.2 ⟨y, Or.inl yt0, ?_⟩
       rwa [r_t0 _ yt0]
@@ -971,13 +971,13 @@ theorem exists_closedBall_covering_tsum_measure_le (μ : Measure α) [SFinite μ
           grw [(hr0 x hx).2.2, (hR x (t0s hx)).2]
         _ ≤ μ s + ε / 2 := μu
     -- each subfamily in the second step has measure at most `ε / (2 N)`.
-    have B : ∀ i : Fin N, (∑' x : ((↑) : s' → α) '' S i, μ (closedBall x (r x))) ≤ ε / 2 / N :=
+    have B : ∀ i : Fin N, (∑' x : ((↑) : s' → X) '' S i, μ (closedBall x (r x))) ≤ ε / 2 / N :=
       fun i =>
       calc
-        (∑' x : ((↑) : s' → α) '' S i, μ (closedBall x (r x))) =
+        (∑' x : ((↑) : s' → X) '' S i, μ (closedBall x (r x))) =
             ∑' x : S i, μ (closedBall x (r x)) := by
-          have : InjOn ((↑) : s' → α) (S i) := Subtype.val_injective.injOn
-          let F : S i ≃ ((↑) : s' → α) '' S i := this.bijOn_image.equiv _
+          have : InjOn ((↑) : s' → X) (S i) := Subtype.val_injective.injOn
+          let F : S i ≃ ((↑) : s' → X) '' S i := this.bijOn_image.equiv _
           exact (F.tsum_eq fun x => μ (closedBall x (r x))).symm
         _ = ∑' x : S i, μ (closedBall x (r1 x)) := by
           grind
@@ -994,13 +994,13 @@ theorem exists_closedBall_covering_tsum_measure_le (μ : Measure α) [SFinite μ
         _ ≤ ε / 2 / N := by have : μ s' = 0 := μt0; rwa [this, zero_add] at μv
     -- add up all these to prove the desired estimate
     calc
-      (∑' x : ↥(t0 ∪ ⋃ i : Fin N, ((↑) : s' → α) '' S i), μ (closedBall x (r x))) ≤
+      (∑' x : ↥(t0 ∪ ⋃ i : Fin N, ((↑) : s' → X) '' S i), μ (closedBall x (r x))) ≤
           (∑' x : t0, μ (closedBall x (r x))) +
-            ∑' x : ⋃ i : Fin N, ((↑) : s' → α) '' S i, μ (closedBall x (r x)) :=
+            ∑' x : ⋃ i : Fin N, ((↑) : s' → X) '' S i, μ (closedBall x (r x)) :=
         tsum_union_le (fun x => μ (closedBall x (r x))) _ _
       _ ≤
           (∑' x : t0, μ (closedBall x (r x))) +
-            ∑ i : Fin N, ∑' x : ((↑) : s' → α) '' S i, μ (closedBall x (r x)) :=
+            ∑ i : Fin N, ∑' x : ((↑) : s' → X) '' S i, μ (closedBall x (r x)) :=
         (add_le_add le_rfl (tsum_iUnion_le (fun x => μ (closedBall x (r x))) _))
       _ ≤ μ s + ε / 2 + ∑ i : Fin N, ε / 2 / N := by
         gcongr
@@ -1014,7 +1014,7 @@ theorem exists_closedBall_covering_tsum_measure_le (μ : Measure α) [SFinite μ
 
 /-- In a space with the Besicovitch covering property, the set of closed balls with positive radius
 forms a Vitali family. This is essentially a restatement of the measurable Besicovitch theorem. -/
-protected def vitaliFamily (μ : Measure α) [SFinite μ] : VitaliFamily μ where
+protected def vitaliFamily (μ : Measure X) [SFinite μ] : VitaliFamily μ where
   setsAt x := (fun r : ℝ => closedBall x r) '' Ioi (0 : ℝ)
   measurableSet _ := forall_mem_image.2 fun _ _ ↦ isClosed_closedBall.measurableSet
   nonempty_interior _ := forall_mem_image.2 fun _ rpos ↦
@@ -1022,10 +1022,10 @@ protected def vitaliFamily (μ : Measure α) [SFinite μ] : VitaliFamily μ wher
   nontrivial x ε εpos := ⟨closedBall x ε, mem_image_of_mem _ εpos, Subset.rfl⟩
   covering := by
     intro s f fsubset ffine
-    let g : α → Set ℝ := fun x => {r | 0 < r ∧ closedBall x r ∈ f x}
+    let g : X → Set ℝ := fun x => {r | 0 < r ∧ closedBall x r ∈ f x}
     have A : ∀ x ∈ s, ∀ δ > 0, (g x ∩ Ioo 0 δ).Nonempty := by
       intro x xs δ δpos
-      obtain ⟨t, tf, ht⟩ : ∃ (t : Set α), t ∈ f x ∧ t ⊆ closedBall x (δ / 2) :=
+      obtain ⟨t, tf, ht⟩ : ∃ (t : Set X), t ∈ f x ∧ t ⊆ closedBall x (δ / 2) :=
         ffine x xs (δ / 2) (half_pos δpos)
       obtain ⟨r, rpos, rfl⟩ : ∃ r : ℝ, 0 < r ∧ closedBall x r = t := by simpa using fsubset x xs tf
       rcases le_total r (δ / 2) with (H | H)
@@ -1034,14 +1034,14 @@ protected def vitaliFamily (μ : Measure α) [SFinite μ] : VitaliFamily μ wher
         rw [this] at tf
         exact ⟨δ / 2, ⟨half_pos δpos, tf⟩, ⟨half_pos δpos, half_lt_self δpos⟩⟩
     obtain ⟨t, r, _, ts, tg, μt, tdisj⟩ :
-      ∃ (t : Set α) (r : α → ℝ),
+      ∃ (t : Set X) (r : X → ℝ),
         t.Countable ∧
           t ⊆ s ∧
             (∀ x ∈ t, r x ∈ g x ∩ Ioo 0 1) ∧
               μ (s \ ⋃ x ∈ t, closedBall x (r x)) = 0 ∧
                 t.PairwiseDisjoint fun x => closedBall x (r x) :=
       exists_disjoint_closedBall_covering_ae μ g s A (fun _ => 1) fun _ _ => zero_lt_one
-    let F : α → α × Set α := fun x => (x, closedBall x (r x))
+    let F : X → X × Set X := fun x => (x, closedBall x (r x))
     refine ⟨F '' t, ?_, ?_, ?_, ?_⟩
     · rintro - ⟨x, hx, rfl⟩; exact ts hx
     · rintro p ⟨x, hx, rfl⟩ q ⟨y, hy, rfl⟩ hxy
@@ -1053,13 +1053,13 @@ protected def vitaliFamily (μ : Measure α) [SFinite μ] : VitaliFamily μ wher
 to convergence along closed balls. We record one of the two implications here, which will enable us
 to deduce specific statements on differentiation of measures in this context from the general
 versions. -/
-theorem tendsto_filterAt (μ : Measure α) [SFinite μ] (x : α) :
+theorem tendsto_filterAt (μ : Measure X) [SFinite μ] (x : X) :
     Tendsto (fun r => closedBall x r) (𝓝[>] 0) ((Besicovitch.vitaliFamily μ).filterAt x) := by
   intro s hs
   simp only [mem_map]
   obtain ⟨ε, εpos, hε⟩ :
     ∃ (ε : ℝ), ε > 0 ∧
-      ∀ a : Set α, a ∈ (Besicovitch.vitaliFamily μ).setsAt x → a ⊆ closedBall x ε → a ∈ s :=
+      ∀ a : Set X, a ∈ (Besicovitch.vitaliFamily μ).setsAt x → a ⊆ closedBall x ε → a ∈ s :=
     (VitaliFamily.mem_filterAt_iff _).1 hs
   filter_upwards [Ioc_mem_nhdsGT εpos] with _r hr
   apply hε

@@ -58,11 +58,11 @@ open scoped Topology
 
 section Basic
 
-variable {α : Type*} [TopologicalSpace α] {C : Set α}
+variable {X : Type*} [TopologicalSpace X] {C : Set X}
 
 /-- If `x` is an accumulation point of a set `C` and `U` is a neighborhood of `x`,
 then `x` is an accumulation point of `U ∩ C`. -/
-theorem AccPt.nhds_inter {x : α} {U : Set α} (h_acc : AccPt x (𝓟 C)) (hU : U ∈ 𝓝 x) :
+theorem AccPt.nhds_inter {x : X} {U : Set X} (h_acc : AccPt x (𝓟 C)) (hU : U ∈ 𝓝 x) :
     AccPt x (𝓟 (U ∩ C)) := by
   have : 𝓝[≠] x ≤ 𝓟 U := by
     rw [le_principal_iff]
@@ -71,17 +71,17 @@ theorem AccPt.nhds_inter {x : α} {U : Set α} (h_acc : AccPt x (𝓟 C)) (hU : 
   exact h_acc
 
 /-- A set `C` is preperfect if all of its points are accumulation points of itself.
-If `α` is a T1 space, this is equivalent to the closure of `C` being perfect,
+If `X` is a T1 space, this is equivalent to the closure of `C` being perfect,
 see `preperfect_iff_perfect_closure`. This property is also called dense-in-itself. -/
 @[expose]
-def Preperfect (C : Set α) : Prop :=
+def Preperfect (C : Set X) : Prop :=
   ∀ x ∈ C, AccPt x (𝓟 C)
 
 /-- A set `C` is called perfect if it is closed and all of its
 points are accumulation points of itself.
 Note that we do not require `C` to be nonempty. -/
 @[mk_iff perfect_def]
-structure Perfect (C : Set α) : Prop where
+structure Perfect (C : Set X) : Prop where
   isClosed : IsClosed C
   preperfect : Preperfect C
 
@@ -93,7 +93,7 @@ theorem preperfect_iff_nhds : Preperfect C ↔ ∀ x ∈ C, ∀ U ∈ 𝓝 x, �
 
 section PerfectSpace
 
-variable (α)
+variable (X)
 
 /--
 A topological space `X` is said to be perfect if its universe is a perfect set.
@@ -101,9 +101,9 @@ Equivalently, this means that `𝓝[≠] x ≠ ⊥` for every point `x : X`.
 -/
 @[mk_iff perfectSpace_def]
 class PerfectSpace : Prop where
-  univ_preperfect : Preperfect (Set.univ : Set α)
+  univ_preperfect : Preperfect (Set.univ : Set X)
 
-theorem PerfectSpace.univ_perfect [PerfectSpace α] : Perfect (Set.univ : Set α) :=
+theorem PerfectSpace.univ_perfect [PerfectSpace X] : Perfect (Set.univ : Set X) :=
   ⟨isClosed_univ, PerfectSpace.univ_preperfect⟩
 
 end PerfectSpace
@@ -111,7 +111,7 @@ end PerfectSpace
 section Preperfect
 
 /-- The intersection of a preperfect set and an open set is preperfect. -/
-theorem Preperfect.open_inter {U : Set α} (hC : Preperfect C) (hU : IsOpen U) :
+theorem Preperfect.open_inter {U : Set X} (hC : Preperfect C) (hU : IsOpen U) :
     Preperfect (U ∩ C) := by
   rintro x ⟨xU, xC⟩
   apply (hC _ xC).nhds_inter
@@ -132,19 +132,19 @@ theorem Preperfect.perfect_closure (hC : Preperfect C) : Perfect (closure C) := 
 /-
 Open subsets in perfect spaces are preperfect.
 -/
-theorem IsOpen.preperfect [PerfectSpace α] {U : Set α} (hU : IsOpen U) :
+theorem IsOpen.preperfect [PerfectSpace X] {U : Set X} (hU : IsOpen U) :
     Preperfect U := by
   simpa using PerfectSpace.univ_preperfect.open_inter hU
 
 /-
 Closures of open subsets in perfect spaces are preperfect, hence perfect.
 -/
-theorem IsOpen.perfect_closure [PerfectSpace α] {U : Set α} (hU : IsOpen U) :
+theorem IsOpen.perfect_closure [PerfectSpace X] {U : Set X} (hU : IsOpen U) :
     Perfect (closure U) :=
   hU.preperfect.perfect_closure
 
 /-- In a T1 space, being preperfect is equivalent to having perfect closure. -/
-theorem preperfect_iff_perfect_closure [T1Space α] : Preperfect C ↔ Perfect (closure C) := by
+theorem preperfect_iff_perfect_closure [T1Space X] : Preperfect C ↔ Perfect (closure C) := by
   constructor <;> intro h
   · exact h.perfect_closure
   intro x xC
@@ -158,7 +158,7 @@ theorem preperfect_iff_perfect_closure [T1Space α] : Preperfect C ↔ Perfect (
   rw [← frequently_frequently_nhds]
   exact H.mono this
 
-theorem Perfect.closure_nhds_inter {U : Set α} (hC : Perfect C) (x : α) (xC : x ∈ C) (xU : x ∈ U)
+theorem Perfect.closure_nhds_inter {U : Set X} (hC : Perfect C) (x : X) (xC : x ∈ C) (xU : x ∈ U)
     (Uop : IsOpen U) : Perfect (closure (U ∩ C)) ∧ (closure (U ∩ C)).Nonempty := by
   constructor
   · apply Preperfect.perfect_closure
@@ -168,8 +168,8 @@ theorem Perfect.closure_nhds_inter {U : Set α} (hC : Perfect C) (x : α) (xC : 
 
 /-- Given a perfect nonempty set in a T2.5 space, we can find two disjoint perfect subsets.
 This is the main inductive step in the proof of the Cantor-Bendixson Theorem. -/
-theorem Perfect.splitting [T25Space α] (hC : Perfect C) (hnonempty : C.Nonempty) :
-    ∃ C₀ C₁ : Set α,
+theorem Perfect.splitting [T25Space X] (hC : Perfect C) (hnonempty : C.Nonempty) :
+    ∃ C₀ C₁ : Set X,
     (Perfect C₀ ∧ C₀.Nonempty ∧ C₀ ⊆ C) ∧ (Perfect C₁ ∧ C₁.Nonempty ∧ C₁ ⊆ C) ∧ Disjoint C₀ C₁ := by
   obtain ⟨y, yC⟩ := hnonempty
   obtain ⟨x, xC, hxy⟩ : ∃ x ∈ C, x ≠ y := by
@@ -189,7 +189,7 @@ theorem Perfect.splitting [T25Space α] (hC : Perfect C) (hnonempty : C.Nonempty
     exact inter_subset_right
   apply Disjoint.mono _ _ hUV <;> apply closure_mono <;> exact inter_subset_left
 
-lemma IsPreconnected.preperfect_of_nontrivial [T1Space α] {U : Set α} (hu : U.Nontrivial)
+lemma IsPreconnected.preperfect_of_nontrivial [T1Space X] {U : Set X} (hu : U.Nontrivial)
     (h : IsPreconnected U) : Preperfect U := by
   intro x hx
   rw [isPreconnected_closed_iff] at h
@@ -209,7 +209,7 @@ lemma IsPreconnected.preperfect_of_nontrivial [T1Space α] {U : Set α} (hu : U.
       ← accPt_principal_iff_clusterPt] at h
     exact h
 
-instance [T1Space α] [ConnectedSpace α] [Nontrivial α] : PerfectSpace α := by
+instance [T1Space X] [ConnectedSpace X] [Nontrivial X] : PerfectSpace X := by
   constructor
   apply isPreconnected_univ.preperfect_of_nontrivial
   rw [Set.nontrivial_univ_iff]
@@ -221,9 +221,9 @@ section Kernel
 
 /-- The **Cantor-Bendixson Theorem**: Any closed subset of a second countable space
 can be written as the union of a countable set and a perfect set. -/
-theorem exists_countable_union_perfect_of_isClosed [SecondCountableTopology α]
-    (hclosed : IsClosed C) : ∃ V D : Set α, V.Countable ∧ Perfect D ∧ C = V ∪ D := by
-  obtain ⟨b, bct, _, bbasis⟩ := TopologicalSpace.exists_countable_basis α
+theorem exists_countable_union_perfect_of_isClosed [SecondCountableTopology X]
+    (hclosed : IsClosed C) : ∃ V D : Set X, V.Countable ∧ Perfect D ∧ C = V ∪ D := by
+  obtain ⟨b, bct, _, bbasis⟩ := TopologicalSpace.exists_countable_basis X
   let v := { U ∈ b | (U ∩ C).Countable }
   let V := ⋃ U ∈ v, U
   let D := C \ V
@@ -256,8 +256,8 @@ theorem exists_countable_union_perfect_of_isClosed [SecondCountableTopology α]
   · rw [inter_comm, inter_union_sdiff]
 
 /-- Any uncountable closed set in a second countable space contains a nonempty perfect subset. -/
-theorem exists_perfect_nonempty_of_isClosed_of_not_countable [SecondCountableTopology α]
-    (hclosed : IsClosed C) (hunc : ¬C.Countable) : ∃ D : Set α, Perfect D ∧ D.Nonempty ∧ D ⊆ C := by
+theorem exists_perfect_nonempty_of_isClosed_of_not_countable [SecondCountableTopology X]
+    (hclosed : IsClosed C) (hunc : ¬C.Countable) : ∃ D : Set X, Perfect D ∧ D.Nonempty ∧ D ⊆ C := by
   rcases exists_countable_union_perfect_of_isClosed hclosed with ⟨V, D, Vct, Dperf, VD⟩
   refine ⟨D, ⟨Dperf, ?_⟩⟩
   constructor

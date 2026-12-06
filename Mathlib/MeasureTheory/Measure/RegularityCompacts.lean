@@ -35,9 +35,9 @@ open scoped ENNReal Uniformity
 
 namespace MeasureTheory
 
-variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
+variable {X : Type*} [MeasurableSpace X] {μ : Measure X}
 
-theorem innerRegularWRT_isCompact_closure_iff [TopologicalSpace α] [R1Space α] :
+theorem innerRegularWRT_isCompact_closure_iff [TopologicalSpace X] [R1Space X] :
     μ.InnerRegularWRT (IsCompact ∘ closure) IsClosed ↔ μ.InnerRegularWRT IsCompact IsClosed := by
   constructor <;> intro h A hA r hr
   · rcases h hA r hr with ⟨K, ⟨hK1, hK2, hK3⟩⟩
@@ -48,7 +48,7 @@ theorem innerRegularWRT_isCompact_closure_iff [TopologicalSpace α] [R1Space α]
     · exact hK3.trans_le (measure_mono subset_closure)
 
 lemma innerRegularWRT_isCompact_isClosed_iff_innerRegularWRT_isCompact_closure
-    [TopologicalSpace α] [R1Space α] :
+    [TopologicalSpace X] [R1Space X] :
     μ.InnerRegularWRT (fun s ↦ IsCompact s ∧ IsClosed s) IsClosed
       ↔ μ.InnerRegularWRT (IsCompact ∘ closure) IsClosed := by
   constructor <;> intro h A hA r hr
@@ -61,7 +61,7 @@ lemma innerRegularWRT_isCompact_isClosed_iff_innerRegularWRT_isCompact_closure
     · simpa only [isClosed_closure, and_true]
     · exact hK3.trans_le (measure_mono subset_closure)
 
-lemma innerRegularWRT_isCompact_isClosed_iff [TopologicalSpace α] [R1Space α] :
+lemma innerRegularWRT_isCompact_isClosed_iff [TopologicalSpace X] [R1Space X] :
     μ.InnerRegularWRT (fun s ↦ IsCompact s ∧ IsClosed s) IsClosed
       ↔ μ.InnerRegularWRT IsCompact IsClosed :=
   innerRegularWRT_isCompact_isClosed_iff_innerRegularWRT_isCompact_closure.trans
@@ -72,7 +72,7 @@ If predicate `p` is preserved under intersections with sets satisfying predicate
 satisfying `p` cover the space arbitrarily well, then `μ` is inner regular with respect to
 predicates `p` and `q`.
 -/
-theorem innerRegularWRT_of_exists_compl_lt {p q : Set α → Prop} (hpq : ∀ A B, p A → q B → p (A ∩ B))
+theorem innerRegularWRT_of_exists_compl_lt {p q : Set X → Prop} (hpq : ∀ A B, p A → q B → p (A ∩ B))
     (hμ : ∀ ε, 0 < ε → ∃ K, p K ∧ μ Kᶜ < ε) :
     μ.InnerRegularWRT p q := by
   intro A hA r hr
@@ -84,7 +84,7 @@ theorem innerRegularWRT_of_exists_compl_lt {p q : Set α → Prop} (hpq : ∀ A 
   have h_lt' : μ A - μ K < μ A - r := le_measure_sdiff.trans_lt h_lt
   exact lt_of_tsub_lt_tsub_left h_lt'
 
-theorem innerRegularWRT_isCompact_closure_of_univ [TopologicalSpace α]
+theorem innerRegularWRT_isCompact_closure_of_univ [TopologicalSpace X]
     (hμ : ∀ ε, 0 < ε → ∃ K, IsCompact (closure K) ∧ μ (Kᶜ) < ε) :
     μ.InnerRegularWRT (IsCompact ∘ closure) IsClosed := by
   refine innerRegularWRT_of_exists_compl_lt (fun s t hs ht ↦ ?_) hμ
@@ -93,31 +93,31 @@ theorem innerRegularWRT_isCompact_closure_of_univ [TopologicalSpace α]
   refine (closure_inter_subset_inter_closure _ _).trans_eq ?_
   rw [IsClosed.closure_eq ht]
 
-theorem exists_isCompact_closure_measure_compl_lt [TopologicalSpace α]
-    [SecondCountableTopology α] [IsCompletelyPseudoMetrizableSpace α]
-    [OpensMeasurableSpace α] (P : Measure α) [IsFiniteMeasure P] (ε : ℝ≥0∞) (hε : 0 < ε) :
+theorem exists_isCompact_closure_measure_compl_lt [TopologicalSpace X]
+    [SecondCountableTopology X] [IsCompletelyPseudoMetrizableSpace X]
+    [OpensMeasurableSpace X] (P : Measure X) [IsFiniteMeasure P] (ε : ℝ≥0∞) (hε : 0 < ε) :
     ∃ K, IsCompact (closure K) ∧ P Kᶜ < ε := by
   /-
-  If α is empty, the result is trivial.
+  If X is empty, the result is trivial.
 
   Otherwise, fix a dense sequence `seq` and an antitone basis `t` of entourages. We find a sequence
   of natural numbers `u n`, such that `interUnionBalls seq u t`, which is the intersection over
   `n` of the `t n`-neighborhood of `seq 1, ..., seq (u n)`, covers the space arbitrarily well.
   -/
-  let := upgradeIsCompletelyPseudoMetrizable α
-  cases isEmpty_or_nonempty α
+  let := upgradeIsCompletelyPseudoMetrizable X
+  cases isEmpty_or_nonempty X
   case inl =>
     refine ⟨∅, by simp, ?_⟩
     rwa [Set.eq_empty_of_isEmpty ∅ᶜ, measure_empty]
   case inr =>
-    let seq := TopologicalSpace.denseSeq α
-    have hseq_dense : DenseRange seq := TopologicalSpace.denseRange_denseSeq α
-    obtain ⟨t : ℕ → SetRel α α,
-        ht : ∀ i, t i ∈ 𝓤 α ∧ IsOpen (t i) ∧ (t i).IsSymm,
-        h_basis : (uniformity α).HasAntitoneBasis t⟩ :=
-      (@uniformity_hasBasis_open_symmetric α _).exists_antitone_subbasis
+    let seq := TopologicalSpace.denseSeq X
+    have hseq_dense : DenseRange seq := TopologicalSpace.denseRange_denseSeq X
+    obtain ⟨t : ℕ → SetRel X X,
+        ht : ∀ i, t i ∈ 𝓤 X ∧ IsOpen (t i) ∧ (t i).IsSymm,
+        h_basis : (uniformity X).HasAntitoneBasis t⟩ :=
+      (@uniformity_hasBasis_open_symmetric X _).exists_antitone_subbasis
     choose htu hto _ using ht
-    let f : ℕ → ℕ → Set α := fun n m ↦ (t n).ball (seq m)
+    let f : ℕ → ℕ → Set X := fun n m ↦ (t n).ball (seq m)
     have h_univ n : (⋃ m, f n m) = univ := hseq_dense.iUnion_uniformity_ball (htu n)
     have h3 n (ε : ℝ≥0∞) (hε : 0 < ε) : ∃ m, P (⋂ m' ≤ m, (f n m')ᶜ) < ε := by
       refine exists_measure_iInter_lt (fun m ↦ ?_) hε ⟨0, measure_ne_top P _⟩ ?_
@@ -131,37 +131,37 @@ theorem exists_isCompact_closure_measure_compl_lt [TopologicalSpace α]
     gcongr with n
     simpa [compl_iUnion] using (s'bound n (δ n) (hδ1 n)).le
 
-theorem innerRegularWRT_isCompact_closure [TopologicalSpace α]
-    [SecondCountableTopology α] [IsCompletelyPseudoMetrizableSpace α]
-    [OpensMeasurableSpace α] (P : Measure α) [IsFiniteMeasure P] :
+theorem innerRegularWRT_isCompact_closure [TopologicalSpace X]
+    [SecondCountableTopology X] [IsCompletelyPseudoMetrizableSpace X]
+    [OpensMeasurableSpace X] (P : Measure X) [IsFiniteMeasure P] :
     P.InnerRegularWRT (IsCompact ∘ closure) IsClosed :=
   innerRegularWRT_isCompact_closure_of_univ
     (exists_isCompact_closure_measure_compl_lt P)
 
-theorem innerRegularWRT_isCompact_isClosed [TopologicalSpace α]
-    [SecondCountableTopology α] [IsCompletelyPseudoMetrizableSpace α]
-    [OpensMeasurableSpace α] (P : Measure α) [IsFiniteMeasure P] :
+theorem innerRegularWRT_isCompact_isClosed [TopologicalSpace X]
+    [SecondCountableTopology X] [IsCompletelyPseudoMetrizableSpace X]
+    [OpensMeasurableSpace X] (P : Measure X) [IsFiniteMeasure P] :
     P.InnerRegularWRT (fun s ↦ IsCompact s ∧ IsClosed s) IsClosed := by
   rw [innerRegularWRT_isCompact_isClosed_iff_innerRegularWRT_isCompact_closure]
   exact innerRegularWRT_isCompact_closure P
 
-theorem innerRegularWRT_isCompact [TopologicalSpace α]
-    [SecondCountableTopology α] [IsCompletelyPseudoMetrizableSpace α]
-    [OpensMeasurableSpace α] (P : Measure α) [IsFiniteMeasure P] :
+theorem innerRegularWRT_isCompact [TopologicalSpace X]
+    [SecondCountableTopology X] [IsCompletelyPseudoMetrizableSpace X]
+    [OpensMeasurableSpace X] (P : Measure X) [IsFiniteMeasure P] :
     P.InnerRegularWRT IsCompact IsClosed := by
   rw [← innerRegularWRT_isCompact_closure_iff]
   exact innerRegularWRT_isCompact_closure P
 
-theorem innerRegularWRT_isCompact_isClosed_isOpen [TopologicalSpace α]
-    [SecondCountableTopology α] [IsCompletelyPseudoMetrizableSpace α]
-    [OpensMeasurableSpace α] (P : Measure α) [IsFiniteMeasure P] :
+theorem innerRegularWRT_isCompact_isClosed_isOpen [TopologicalSpace X]
+    [SecondCountableTopology X] [IsCompletelyPseudoMetrizableSpace X]
+    [OpensMeasurableSpace X] (P : Measure X) [IsFiniteMeasure P] :
     P.InnerRegularWRT (fun s ↦ IsCompact s ∧ IsClosed s) IsOpen :=
   (innerRegularWRT_isCompact_isClosed P).trans
     (Measure.InnerRegularWRT.of_pseudoMetrizableSpace P)
 
-theorem innerRegularWRT_isCompact_isOpen [TopologicalSpace α]
-    [SecondCountableTopology α] [IsCompletelyPseudoMetrizableSpace α]
-    [OpensMeasurableSpace α] (P : Measure α) [IsFiniteMeasure P] :
+theorem innerRegularWRT_isCompact_isOpen [TopologicalSpace X]
+    [SecondCountableTopology X] [IsCompletelyPseudoMetrizableSpace X]
+    [OpensMeasurableSpace X] (P : Measure X) [IsFiniteMeasure P] :
     P.InnerRegularWRT IsCompact IsOpen :=
   (innerRegularWRT_isCompact P).trans
     (Measure.InnerRegularWRT.of_pseudoMetrizableSpace P)
@@ -171,9 +171,9 @@ A finite measure `μ` on a completely pseudo-metrizable space `E` with
 `SecondCountableTopology E` is inner regular. In other words, a finite measure
 on such a space is a tight measure.
 -/
-instance instInnerRegularOfIsCompletelyPseudoMetrizableSpace [TopologicalSpace α]
-    [SecondCountableTopology α] [IsCompletelyPseudoMetrizableSpace α]
-    [BorelSpace α] (P : Measure α) [IsFiniteMeasure P] :
+instance instInnerRegularOfIsCompletelyPseudoMetrizableSpace [TopologicalSpace X]
+    [SecondCountableTopology X] [IsCompletelyPseudoMetrizableSpace X]
+    [BorelSpace X] (P : Measure X) [IsFiniteMeasure P] :
     P.InnerRegular := by
   suffices P.InnerRegularCompactLTTop from inferInstance
   refine ⟨Measure.InnerRegularWRT.measurableSet_of_isOpen ?_ ?_⟩
@@ -185,8 +185,8 @@ A measure `μ` on a `PseudoEMetricSpace E` and `CompleteSpace E` with `SecondCou
 is inner regular for finite measure sets with respect to compact sets.
 -/
 instance instInnerRegularCompactLTTopOfIsCompletelyPseudoMetrizableSpace
-    [TopologicalSpace α] [SecondCountableTopology α] [IsCompletelyPseudoMetrizableSpace α]
-    [BorelSpace α] (μ : Measure α) :
+    [TopologicalSpace X] [SecondCountableTopology X] [IsCompletelyPseudoMetrizableSpace X]
+    [BorelSpace X] (μ : Measure X) :
     μ.InnerRegularCompactLTTop := by
   constructor
   intro A ⟨hA1, hA2⟩ r hr
@@ -199,9 +199,9 @@ instance instInnerRegularCompactLTTopOfIsCompletelyPseudoMetrizableSpace
   use K, hK1, hK2
   rwa [Measure.restrict_eq_self μ hK1] at hK3
 
-theorem innerRegular_isCompact_isClosed_measurableSet_of_finite [TopologicalSpace α]
-    [SecondCountableTopology α] [IsCompletelyPseudoMetrizableSpace α] [BorelSpace α]
-    (P : Measure α) [IsFiniteMeasure P] :
+theorem innerRegular_isCompact_isClosed_measurableSet_of_finite [TopologicalSpace X]
+    [SecondCountableTopology X] [IsCompletelyPseudoMetrizableSpace X] [BorelSpace X]
+    (P : Measure X) [IsFiniteMeasure P] :
     P.InnerRegularWRT (fun s ↦ IsCompact s ∧ IsClosed s) MeasurableSet := by
   suffices P.InnerRegularWRT (fun s ↦ IsCompact s ∧ IsClosed s)
       fun s ↦ MeasurableSet s ∧ P s ≠ ∞ by
