@@ -55,12 +55,12 @@ def cosTaylor (x : Dyadic) (n prec : ℕ) : Interval Dyadic :=
     (fun j ↦ x.toRat.den ^ 2 * ((2 * j + 1) * (2 * j + 2))) 0 n
   ratBall X.sumNum |X.termNum| X.den prec
 
-theorem cosTaylor_mem {x : Dyadic} (hx : |x.toReal| ≤ 1) (n prec : ℕ) :
-    Real.cos x.toReal ∈ cosTaylor x n prec := by
+theorem cosTaylor_mem {x : Dyadic} (hx : |(x : ℝ)| ≤ 1) (n prec : ℕ) :
+    Real.cos x ∈ cosTaylor x n prec := by
   obtain ⟨hterm, hsum⟩ := hypergeomPartialSum_spec (Int.castRingHom ℝ) (fun _ ↦ -x.toRat.num ^ 2)
     (fun j ↦ x.toRat.den ^ 2 * ((2 * j + 1) * (2 * j + 2))) (fun j ↦ by positivity) 0
-    (fun m ↦ (-1) ^ m * x.toReal ^ (2 * m) / (2 * m)!) (fun j ↦ by
-      push_cast [Dyadic.toReal, Rat.cast_def, eq_intCast, mul_add_one, Nat.factorial_succ, pow_add]
+    (fun m ↦ (-1) ^ m * x ^ (2 * m) / (2 * m)!) (fun j ↦ by
+      push_cast [Rat.cast_def, eq_intCast, mul_add_one, Nat.factorial_succ, pow_add]
       field) n
   refine ratBall_mem ?_ prec
   convert Real.abs_cos_sub_sum_range_le hx n using 1
@@ -115,26 +115,26 @@ def cos (I : Interval Dyadic) (prec : ℕ) : Interval Dyadic :=
 theorem cos_mem {x : ℝ} {I : Interval Dyadic} (hx : x ∈ I) (prec : ℕ) :
     Real.cos x ∈ cos I prec := by
   have h1 : Real.cos x ∈ (Interval.Icc (-1 : Dyadic) 1 : Interval Dyadic) :=
-    (mem_mk_coe _ (-1) 1).2 (by simpa [Dyadic.toReal] using Real.cos_mem_Icc x)
+    (mem_mk_coe _ (-1) 1).2 (by simpa using Real.cos_mem_Icc x)
   unfold cos
   split
   next a b hJ =>
     split
     · exact h1
     extract_lets k p taylor
-    obtain ⟨h0a, hay, hyb, hb1⟩ : 0 ≤ (a >>> k).toReal ∧ (a >>> k).toReal ≤ |x| / 2 ^ k ∧
-        |x| / 2 ^ k ≤ (b >>> k).toReal ∧ (b >>> k).toReal ≤ 1 := by
+    obtain ⟨h0a, hay, hyb, hb1⟩ : 0 ≤ (a >>> k : ℝ) ∧
+        a >>> k ≤ |x| / 2 ^ k ∧ |x| / 2 ^ k ≤ b >>> k ∧ b >>> k ≤ (1 : ℝ) := by
       obtain ⟨hax, hxb⟩ := (mem_mk_coe |x| a b).mp (hJ ▸ abs_mem hx)
-      have ha : 0 ≤ a.toReal := by simpa [Dyadic.toReal, WithBot.optionSome_eq_some] using
+      have ha : 0 ≤ (a : ℝ) := by simpa [WithBot.optionSome_eq_some] using
         (Interval.abs_lb_nonneg _).trans_eq (congrArg Interval.lb hJ)
-      have hb : b.toReal ≤ 2 ^ k := by
-        rw [Dyadic.toReal]
-        exact_mod_cast Nat.ceil_le.mp ((Nat.clog_le_iff_le_pow one_lt_two).mp le_self_add)
-      rw [Dyadic.toReal_shiftRight_nat, Dyadic.toReal_shiftRight_nat]
+      have hb : (b : ℝ) ≤ 2 ^ k := by
+        exact_mod_cast (Nat.ceil_le (a := b.toRat)).mp
+          ((Nat.clog_le_iff_le_pow one_lt_two).mp le_self_add)
+      simp only [Dyadic.toRat_shiftRight_nat, Rat.cast_div, Rat.cast_pow, Rat.cast_ofNat]
       exact ⟨by positivity, by gcongr, by gcongr, div_le_one_of_le₀ hb (by positivity)⟩
     have hy : Real.cos (|x| / 2 ^ k) ∈ Interval.Icc (taylor b).lb (taylor a).ub := by
-      have htb : Real.cos (b >>> k).toReal ∈ taylor b := cosTaylor_mem (by grind) _ _
-      have hta : Real.cos (a >>> k).toReal ∈ taylor a := cosTaylor_mem (by grind) _ _
+      have htb : Real.cos (b >>> k) ∈ taylor b := cosTaylor_mem (by grind) _ _
+      have hta : Real.cos (a >>> k) ∈ taylor a := cosTaylor_mem (by grind) _ _
       refine Interval.mem_Icc_of_le htb ?_ ?_ hta <;>
         apply Real.cos_le_cos_of_nonneg_of_le_pi <;> linarith [Real.two_le_pi]
     rw [← Real.cos_abs]
