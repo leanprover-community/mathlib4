@@ -103,6 +103,45 @@ lemma lift₀_def (f : LocalizationMap S N) (g : M →*₀ P) (hg : ∀ y : S, I
 lemma lift₀_apply (f : LocalizationMap S N) (g : M →*₀ P) (hg : ∀ y : S, IsUnit (g y)) (x) :
     f.lift₀ g hg x = g (f.sec x).1 * (IsUnit.liftRight (g.domRestrict S) hg (f.sec x).2)⁻¹ := rfl
 
+section liftGroupWithZero
+
+variable {G₀ : Type*} [CommGroupWithZero G₀] (f : LocalizationMap S N) (g : M →*₀ G₀)
+  (hg : ∀ y ∈ S, g y ≠ 0)
+
+/-- Let `f` be a localization map from `M` to `N` at `S` and let `g : M →*₀ G₀` be a homomorphism
+to a commutative group with zero that does not vanish on `S`. This is the extension of `g` to `N`,
+sending `f.mk' x y` to `g x / g y`. -/
+noncomputable def liftGroupWithZero : N →*₀ G₀ :=
+  f.lift₀ g fun y ↦ isUnit_iff_ne_zero.mpr (hg y y.prop)
+
+theorem liftGroupWithZero_def :
+    f.liftGroupWithZero g hg = f.lift₀ g fun y ↦ isUnit_iff_ne_zero.mpr (hg y y.prop) := rfl
+
+@[simp]
+theorem liftGroupWithZero_eq (x : M) : f.liftGroupWithZero g hg (f x) = g x :=
+  f.lift_eq _ x
+
+theorem liftGroupWithZero_mk' (x : M) (y : S) :
+    f.liftGroupWithZero g hg (f.mk' x y) = g x / g y := by
+  rw [eq_div_iff (hg _ y.prop), ← liftGroupWithZero_eq f g hg (y : M), ← map_mul, f.mk'_spec,
+    liftGroupWithZero_eq]
+
+theorem liftGroupWithZero_mk'_spec (x : M) (y : S) (v : G₀) :
+    f.liftGroupWithZero g hg (f.mk' x y) = v ↔ g x = g y * v := by
+  rw [liftGroupWithZero_mk', div_eq_iff (hg _ y.prop), mul_comm, eq_comm]
+
+@[simp]
+theorem liftGroupWithZero_comp :
+    (f.liftGroupWithZero g hg : N →* G₀).comp f.toMonoidHom = g := by
+  ext
+  exact f.liftGroupWithZero_eq g hg _
+
+theorem liftGroupWithZero_unique {j : N →*₀ G₀} (hj : ∀ x, j (f x) = g x) :
+    f.liftGroupWithZero g hg = j :=
+  DFunLike.ext _ _ fun z ↦ DFunLike.congr_fun (f.lift_unique (j := (j : N →* G₀)) _ hj) z
+
+end liftGroupWithZero
+
 /-- Given a Localization map `f : M →*₀ N` for a Submonoid `S ⊆ M`,
 if `M` is a cancellative monoid with zero, and all elements of `S` are
 regular, then N is a cancellative monoid with zero. -/
