@@ -772,16 +772,15 @@ theorem Ici_eq_singleton (a : α) : Set.Ici a = {a} := by
 
 @[to_dual]
 instance IsDiscreteOrder.toClosedIciTopology [TopologicalSpace α] [T1Space α] :
-    ClosedIciTopology α := by
-  constructor
-  intro a
-  rw [Ici_eq_singleton a]
-  exact isClosed_singleton
+    ClosedIciTopology α where
+  isClosed_Ici a := by
+    rw [Ici_eq_singleton a]
+    exact isClosed_singleton
 
 instance IsDiscreteOrder.toOrderClosedTopology [TopologicalSpace α] [ht2 : T2Space α] :
-    OrderClosedTopology α := by
-  constructor
-  simp_rw [le_iff_eq]
-  exact t2_iff_isClosed_diagonal.mp ht2
+    OrderClosedTopology α where
+  isClosed_le' := by
+    simp_rw [le_iff_eq]
+    exact t2_iff_isClosed_diagonal.mp ht2
 
 end PartialOrder.DiscreteOrder
