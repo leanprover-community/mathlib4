@@ -35,7 +35,8 @@ inherited by `bind` and `map`, and the monad laws hold without measurability sid
 
 The condition `MeasurableSingletonClass (NullMeasurableSpace α μ)` holds if
 `MeasurableSingletonClass α` does (`NullMeasurableSet.instMeasurableSingletonClass`). It means that
-every point of positive mass is a measurable set (`measurableSet_singleton_of_nullMeasurableSet`).
+every point of positive mass is a measurable set
+(`NullMeasurableSet.measurableSet_singleton_of_measure_ne_zero`).
 -/
 
 @[expose] public section
@@ -190,7 +191,7 @@ lemma IsDiscreteMeasure.exists_countable :
     countable_meas_pos_of_disjoint_iUnion₀ (As := fun a : α ↦ ({a} : Set α)) hnm
       (fun a b hab ↦ (disjoint_singleton.2 hab).aedisjoint)
   have hCm : ∀ c ∈ C, MeasurableSet ({c} : Set α) := fun c hc ↦
-    measurableSet_singleton_of_nullMeasurableSet (hnm c) (ne_of_gt hc)
+    (hnm c).measurableSet_singleton_of_measure_ne_zero (ne_of_gt hc)
   have hCmeas := measurableSet_of_countable_of_singleton hC hCm
   refine ⟨C, hC, hCm, ?_⟩
   have hle (a : α) : p a ≤ μ {a} := by
