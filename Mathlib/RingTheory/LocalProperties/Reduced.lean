@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.LocalProperties.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `IsReduced` is a local property
 
@@ -77,8 +80,8 @@ total fraction ring of `S`. -/
 @[expose]
 def MinimalPrimes.piLocalizationMap (S : Type*) [CommRing S] :=
   (RingHom.pi (fun (p : minimalPrimes S) ↦
-    letI := p.2.isPrime
-    algebraMap S (Localization.AtPrime p.1)))
+    letI := p.property.isPrime
+    algebraMap S (Localization.AtPrime p.val)))
 
 /-- The map of a reduced ring to product of its localizations at minimal primes is injective. -/
 @[stacks 00EW "(2)"]
