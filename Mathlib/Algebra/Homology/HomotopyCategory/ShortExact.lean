@@ -90,8 +90,7 @@ lemma homologySequenceδ_triangleh (n₀ : ℤ) (n₁ : ℤ) (h : n₀ + 1 = n�
      cocycles `x' : A' ⟶ (mappingCone S.f).X n₀` -/
   dsimp
   rw [← cancel_mono ((homologyFunctorFactors C (up ℤ) n₁).hom.app _),
-    assoc, assoc, assoc, Iso.inv_hom_id_app,
-    ← cancel_epi ((homologyFunctorFactors C (up ℤ) n₀).inv.app _), Iso.inv_hom_id_app_assoc]
+    assoc, assoc, assoc, ← cancel_epi ((homologyFunctorFactors C (up ℤ) n₀).inv.app _)]
   apply yoneda.map_injective
   ext ⟨A⟩ (x : A ⟶ _)
   obtain ⟨A', π, _, x', w, hx'⟩ :=

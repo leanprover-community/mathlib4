@@ -162,12 +162,10 @@ def ofIso {X₁' X₂' X₃' Z₁₂' Z₂₃' Z₁₃' : C} (u₁₂' : X₁' �
   have rel₁₃ := H.triangleMorphism₁.comm₃
   have rel₂₂ := H.triangleMorphism₂.comm₂
   have rel₂₃ := H.triangleMorphism₂.comm₃
-  simp only [Triangle.mk_obj₁, Triangle.mk_obj₂, Triangle.mk_obj₃,
-    Triangle.mk_mor₂, Triangle.mk_mor₃,
-    triangleMorphism₁_hom₁, triangleMorphism₂_hom₁, triangleMorphism₂_hom₃,
+  simp only [triangleMorphism₁_hom₁, triangleMorphism₂_hom₁, triangleMorphism₂_hom₃,
     triangleMorphism₁_hom₂, triangleMorphism₂_hom₂,
     iso₁₂, iso₁₃, iso₂₃,
-    isoTriangleOfIso₁₂_hom_hom₂, Triangle.mk_obj₂, isoTriangleOfIso₁₂_hom_hom₁,
+    isoTriangleOfIso₁₂_hom_hom₂, isoTriangleOfIso₁₂_hom_hom₁,
     triangleMorphism₁_hom₃, Functor.map_id, comp_id, id_comp]
     at eq₁₂ eq₁₂' eq₁₃ eq₁₃' eq₂₃ eq₂₃' rel₁₂ rel₁₃ rel₂₂ rel₂₃
   refine ⟨iso₁₂.hom.hom₃ ≫ H.m₁ ≫ iso₁₃.inv.hom₃,
@@ -334,8 +332,6 @@ variable {C}
   have eq₂ := o.comm₂
   have eq₃ := o.comm₃
   have eq₄ := o.comm₄
-  dsimp only [Triangle.mk_obj₁, Triangle.mk_obj₂, Triangle.mk_mor₁, Triangle.mk_mor₃]
-    at eq₁ eq₂ eq₃ eq₄
   rw [comp_neg, neg_inj] at eq₂
   rw [neg_comp, comp_neg, neg_inj] at eq₄
   refine ⟨m₁, m₃, ?_, ?_, ?_, ?_, ?_⟩
