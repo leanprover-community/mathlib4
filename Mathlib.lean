@@ -2035,6 +2035,7 @@ public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Analysis.Convex.Cone.Basic
 public import Mathlib.Analysis.Convex.Cone.Closure
 public import Mathlib.Analysis.Convex.Cone.Dual
+public import Mathlib.Analysis.Convex.Cone.Exposed
 public import Mathlib.Analysis.Convex.Cone.Extension
 public import Mathlib.Analysis.Convex.Cone.InnerDual
 public import Mathlib.Analysis.Convex.Cone.TensorProduct

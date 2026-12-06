@@ -11,6 +11,7 @@ The convex cone topics currently covered are:
 * Proper cone
 * Dual cone along a continuous bilinear pairing
 * Inner dual cone
+* Exposed subsets of cones and their hyperplane sections
 * Farkas' lemma, Hahn-Banach separation, hyperplane separation, double dual of a proper cone
 * M. Riesz extension theorem
 * Closure of cones
