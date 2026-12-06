@@ -321,6 +321,69 @@ theorem integral_boundary_rect_eq_zero_of_differentiableOn (f : ℂ → E) (z w 
     H.mono <|
       inter_subset_inter (preimage_mono Ioo_subset_Icc_self) (preimage_mono Ioo_subset_Icc_self)
 
+/-- **Shifting a vertical line of integration.** Suppose that `f` is complex differentiable on the
+closed vertical strip `a ≤ re z ≤ b`, tends to zero uniformly in the strip as `|im z| → ∞`, and is
+integrable on the two boundary lines. Then the integrals of `f` over the lines `re z = a` and
+`re z = b` are equal. This is the limit of `integral_boundary_rect_eq_zero_of_differentiableOn` as
+the height of the rectangle tends to infinity. -/
+theorem integral_vertical_eq_of_differentiableOn_strip {f : ℂ → E} {a b : ℝ} (hab : a ≤ b)
+    (hf : DifferentiableOn ℂ f (re ⁻¹' Icc a b))
+    (hdecay : Tendsto f (comap (fun z : ℂ ↦ |z.im|) atTop ⊓ 𝓟 (re ⁻¹' Icc a b)) (𝓝 0))
+    (ha : Integrable fun t : ℝ ↦ f (a + t * I)) (hb : Integrable fun t : ℝ ↦ f (b + t * I)) :
+    ∫ t : ℝ, f (a + t * I) = ∫ t : ℝ, f (b + t * I) := by
+  /- `V T` is the contribution of the vertical sides of the rectangle `[a, b] × [-T, T]` and `H T`
+  the contribution of its horizontal sides. -/
+  set V : ℝ → E := fun T ↦ I • (∫ y in -T..T, f (b + y * I)) - I • ∫ y in -T..T, f (a + y * I)
+  set H : ℝ → E := fun T ↦ (∫ x in a..b, f (x + T * I)) - ∫ x in a..b, f (x + (-T) * I)
+  have hVH (T : ℝ) : V T = H T := by
+    have hrect := integral_boundary_rect_eq_zero_of_differentiableOn f ⟨a, -T⟩ ⟨b, T⟩ <|
+      hf.mono fun z hz ↦ by
+        rw [mem_reProdIm, uIcc_of_le hab] at hz
+        exact hz.1
+    simp only [V, H]
+    rw [← sub_eq_zero, ← hrect]
+    push_cast
+    abel
+  -- `f` is uniformly small on horizontal segments of the strip far enough up or down.
+  have hsmall (ε : ℝ) (hε : 0 < ε) :
+      ∃ T₀, ∀ z : ℂ, z.re ∈ Icc a b → T₀ ≤ |z.im| → ‖f z‖ < ε := by
+    have h := Metric.tendsto_nhds.mp hdecay ε hε
+    rw [eventually_inf_principal, eventually_comap, eventually_atTop] at h
+    obtain ⟨T₀, hT₀⟩ := h
+    exact ⟨T₀, fun z hz hT ↦ by simpa using hT₀ |z.im| hT z rfl hz⟩
+  have hlimH : Tendsto H atTop (𝓝 0) := by
+    rw [Metric.tendsto_atTop]
+    intro ε hε
+    set ε' := ε / (2 * (|b - a| + 1))
+    have hε' : 0 < ε' := by positivity
+    obtain ⟨T₀, hT₀⟩ := hsmall ε' hε'
+    refine ⟨max T₀ 0, fun T hT ↦ ?_⟩
+    have hT0 : 0 ≤ T := (le_max_right _ _).trans hT
+    have hseg (s : ℝ) (hs : |s| = T) : ‖∫ x in a..b, f (x + s * I)‖ ≤ ε' * |b - a| := by
+      refine norm_integral_le_of_norm_le_const fun x hx ↦ (hT₀ _ ?_ ?_).le
+      · rw [uIoc_of_le hab] at hx
+        simpa using ⟨hx.1.le, hx.2⟩
+      · simpa [hs] using (le_max_left _ _).trans hT
+    rw [dist_zero_right]
+    calc ‖H T‖ ≤ ‖∫ x in a..b, f (x + T * I)‖ + ‖∫ x in a..b, f (x + (-T) * I)‖ :=
+          norm_sub_le _ _
+      _ ≤ ε' * |b - a| + ε' * |b - a| := by
+          gcongr
+          · exact hseg T (abs_of_nonneg hT0)
+          · simpa using hseg (-T) (by rw [abs_neg, abs_of_nonneg hT0])
+      _ = ε * (|b - a| / (|b - a| + 1)) := by
+          simp only [ε']
+          field_simp
+          ring
+      _ < ε := mul_lt_of_lt_one_right hε <| (div_lt_one (by positivity)).mpr (lt_add_one _)
+  have hlimV : Tendsto V atTop
+      (𝓝 (I • (∫ t : ℝ, f (b + t * I)) - I • ∫ t : ℝ, f (a + t * I))) :=
+    ((intervalIntegral_tendsto_integral hb tendsto_neg_atTop_atBot tendsto_id).const_smul I).sub
+      ((intervalIntegral_tendsto_integral ha tendsto_neg_atTop_atBot tendsto_id).const_smul I)
+  have h := tendsto_nhds_unique hlimV (hlimH.congr fun T ↦ (hVH T).symm)
+  rw [← smul_sub, smul_eq_zero, sub_eq_zero] at h
+  exact (h.resolve_left I_ne_zero).symm
+
 end rectangle
 
 section annulus
