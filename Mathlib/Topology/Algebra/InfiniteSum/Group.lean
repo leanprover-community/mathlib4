@@ -36,6 +36,13 @@ variable {f g : β → α} {a a₁ a₂ : α}
 theorem HasProd.inv (h : HasProd f a L) : HasProd (fun b ↦ (f b)⁻¹) a⁻¹ L := by
   simpa only using! h.map (MonoidHom.id α)⁻¹ continuous_inv
 
+/-- Invert an infinite product in a topological group.
+
+This lemma requires the ambient type to be a `CommGroup`, so every element must be invertible.
+In particular it does not apply to `ℂ`, which is only a `DivisionRing`; there the instance
+search fails, and in practice this often shows up as a heartbeat timeout rather than a clean
+error. For such targets use `Multipliable.inv₀`, which only asks for the limit `∏' f` to be
+nonzero, together with `tprod_one_add_ne_zero_of_summable` to prove that nonvanishing. -/
 @[to_additive]
 theorem Multipliable.inv (hf : Multipliable f L) : Multipliable (fun b ↦ (f b)⁻¹) L :=
   hf.hasProd.inv.multipliable
@@ -463,6 +470,11 @@ theorem HasProd.inv₀ {a : K} [ContinuousInv₀ K] (h : HasProd f a L) (ha : a 
   simp_rw [HasProd, Finset.prod_inv_distrib]
   exact Tendsto.inv₀ h ha
 
+/-- Invert an infinite product when the limit itself is known to be nonzero.
+
+Note the hypothesis: it is `∏'[L] x, f x ≠ 0`, not `∀ x, f x ≠ 0`. In a `DivisionRing` a product
+of nonzero factors can still converge to zero, so the pointwise condition is not enough. A common
+way to obtain the limit nonvanishing is `tprod_one_add_ne_zero_of_summable`. -/
 theorem Multipliable.inv₀ [ContinuousInv₀ K] (h : Multipliable f L) (ne_zero : ∏'[L] x, f x ≠ 0) :
     Multipliable (fun x ↦ (f x)⁻¹) L :=
   h.hasProd.inv₀ ne_zero|>.multipliable
