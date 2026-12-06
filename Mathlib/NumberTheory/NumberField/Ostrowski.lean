@@ -88,12 +88,12 @@ variable [NumberField K]
 /-- If the `v`-adic absolute value of `α` is at most one, then `α` can be written as a quotient of
 algebraic integers with denominator a `v`-adic unit. -/
 lemma exists_num_denom_of_adicAbv_eq_one {α : K} {v : HeightOneSpectrum (𝓞 K)}
-    {b : ℝ≥0} (hb : 1 < b) (h_abs : v.adicAbv hb α ≤ 1) :
-    ∃ x y : 𝓞 K, α = x / y ∧ v.adicAbv hb (y : K) = 1 := by
+    {b : ℝ≥0} (hb : 1 < b) (h_abs : v.adicAbv' hb α ≤ 1) :
+    ∃ x y : 𝓞 K, α = x / y ∧ v.adicAbv' hb (y : K) = 1 := by
   let S : Set (HeightOneSpectrum (𝓞 K)) := {v}ᶜ
   let γ : S.integer K := ⟨α, fun _ _ ↦ by simp_all [S, (toNNReal_le_one_iff hb).mp h_abs]⟩
   obtain ⟨⟨x, y, hy_away, hy_nzd⟩, h⟩ := IsLocalization.surj (Localization.submonoid S) γ
-  refine ⟨x, y, ?_, by simpa [adicAbv_coe_eq_one_iff, S] using hy_away⟩
+  refine ⟨x, y, ?_, by simpa [adicAbv'_coe_eq_one_iff, S] using hy_away⟩
   rw [eq_div_iff <| IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hy_nzd]
   exact Subtype.ext_iff.mp h
 
@@ -138,18 +138,18 @@ lemma notMem_heightOneSpectrumOfAbsoluteValue {x : 𝓞 K} :
 /-- A nontrivial non-archimedean absolute value `f` is `1` on the units of the `v`-adic absolute
 value, where `v` is `NumberField.heightOneSpectrumOfAbsoluteValue`. -/
 lemma apply_eq_one_of_adicAbv_eq_one {b : ℝ≥0} (hb : 1 < b) {x : K}
-    (hx : (heightOneSpectrumOfAbsoluteValue hfna hf_nontriv).adicAbv hb x = 1) : f x = 1 := by
+    (hx : (heightOneSpectrumOfAbsoluteValue hfna hf_nontriv).adicAbv' hb x = 1) : f x = 1 := by
   obtain ⟨y, z, rfl, hz⟩ := exists_num_denom_of_adicAbv_eq_one hb hx.le
-  have hy : (heightOneSpectrumOfAbsoluteValue hfna hf_nontriv).adicAbv hb (y : K) = 1 := by
+  have hy : (heightOneSpectrumOfAbsoluteValue hfna hf_nontriv).adicAbv' hb (y : K) = 1 := by
     simpa [hz] using hx
-  rw [adicAbv_coe_eq_one_iff, notMem_heightOneSpectrumOfAbsoluteValue] at hy hz
+  rw [adicAbv'_coe_eq_one_iff, notMem_heightOneSpectrumOfAbsoluteValue] at hy hz
   simp [hy, hz]
 
 /-- **Ostrowski's Theorem, non-archimedean case** A nontrivial non-archimedean absolute value on a
 number field is equal to a `v`-adic absolute value attached to a unique
 `v : HeightOneSpectrum (𝓞 K)` and for some base `b`. -/
 theorem exists_heightOneSpectrum_eq_adicAbv :
-    ∃! P : HeightOneSpectrum (𝓞 K), ∃ b, ∃ hb : 1 < b, f = adicAbv P hb := by
+    ∃! P : HeightOneSpectrum (𝓞 K), ∃ b, ∃ hb : 1 < b, f = adicAbv' P hb := by
   let P := heightOneSpectrumOfAbsoluteValue hfna hf_nontriv
   obtain ⟨π, hπ⟩ := P.intValuation_exists_uniformizer
   have hπv_ne : P.valuation K π ≠ 0 := by simp [valuation_of_algebraMap, hπ]
@@ -163,19 +163,19 @@ theorem exists_heightOneSpectrum_eq_adicAbv :
     (fun _ ↦ apply_eq_one_of_adicAbv_eq_one hfna hf_nontriv hb) hπ (inv_inv _).symm⟩, ?_⟩
   rintro Q ⟨_, hc, rfl⟩
   ext x
-  exact (adicAbv_coe_lt_one_iff Q hc x).symm
+  exact (adicAbv'_coe_lt_one_iff Q hc x).symm
 
 /-- **Ostrowski's Theorem, non-archimedean case** A nontrivial non-archimedean absolute value on a
 number field is equivalent to a `v`-adic absolute value attached to a unique
 `v : HeightOneSpectrum (𝓞 K)`. -/
 theorem exists_heightOneSpectrum_equiv_adicAbv :
-    ∃! P : HeightOneSpectrum (𝓞 K), f ≈ adicAbv K P := by
+    ∃! P : HeightOneSpectrum (𝓞 K), f ≈ IsDedekindDomain.HeightOneSpectrum.adicAbv K P := by
   obtain ⟨P, ⟨_, hb, rfl⟩, -⟩ := exists_heightOneSpectrum_eq_adicAbv hfna hf_nontriv
   refine ⟨P, AbsoluteValue.isEquiv_iff_lt_one_iff.mpr fun _ ↦ ?_, fun Q hQ ↦ ?_⟩
-  · exact (adicAbv_lt_one_iff P hb _).trans (adicAbv_lt_one_iff P _ _).symm
+  · exact (adicAbv'_lt_one_iff P hb _).trans (adicAbv'_lt_one_iff P _ _).symm
   · ext x
-    exact (adicAbv_coe_lt_one_iff Q _ x).symm.trans <|
-      hQ.lt_one_iff.symm.trans (adicAbv_coe_lt_one_iff P hb x)
+    exact (adicAbv'_coe_lt_one_iff Q _ x).symm.trans <|
+      hQ.lt_one_iff.symm.trans (adicAbv'_coe_lt_one_iff P hb x)
 
 /-- **Ostrowski's Theorem, non-archimedean case** A nontrivial non-archimedean absolute value on a
 number field is equivalent to a unique finite place. -/
