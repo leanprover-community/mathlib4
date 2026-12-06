@@ -20,7 +20,7 @@ namespace PartialOrder
 variable {α : Type*}
 
 /-- The bottom partial order is the discrete order. -/
-instance orderBot : Bot (PartialOrder α) where
+instance instBot : Bot (PartialOrder α) where
   bot.le:= Eq
   bot.le_refl := Eq.refl
   bot.le_trans _ _ _ := Eq.trans
