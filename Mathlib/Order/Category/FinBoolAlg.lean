@@ -83,7 +83,7 @@ instance forgetToBoolAlgFaithful : (forget₂ FinBoolAlg BoolAlg).Faithful :=
 @[simps]
 instance hasForgetToFinPartOrd : HasForget₂ FinBoolAlg FinPartOrd where
   forget₂.obj X := ↧X
-  forget₂.map {X Y} f := InducedCategory.homMk (PartOrd.ofHom f.hom.hom)
+  forget₂.map {X Y} f := InducedCategory.homMk (PartOrd.ofHom f.hom.hom.toOrderHom)
 
 instance forgetToFinPartOrdFaithful : (forget₂ FinBoolAlg FinPartOrd).Faithful where
   map_injective h := by

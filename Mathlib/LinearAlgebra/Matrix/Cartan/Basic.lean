@@ -515,13 +515,42 @@ structure Matrix.IsFiniteCartan {ι : Type*} [Fintype ι] [DecidableEq ι] (M : 
     extends IsGeneralizedCartan M where
   exists_posDef' : ∃ d : ι → ℤ, (∀ i, 0 < d i) ∧ ∀ x ≠ 0, 0 < x ⬝ᵥ ((diagonal d * M) *ᵥ x)
 
-lemma Matrix.IsGeneralizedCartan.mul_nonneg_of_ne {ι : Type*} {M : Matrix ι ι ℤ}
-    (hM : M.IsGeneralizedCartan) (i j : ι) : 0 ≤ M i j * M j i := by
+variable {ι : Type*} {M : Matrix ι ι ℤ}
+
+namespace Matrix.IsGeneralizedCartan
+
+variable (hM : M.IsGeneralizedCartan)
+include hM
+
+protected lemma transpose : Mᵀ.IsGeneralizedCartan where
+  diag i := hM.diag i
+  offDiag_nonpos i j hij := hM.offDiag_nonpos j i hij.symm
+  zero_comm i j := hM.zero_comm j i
+
+omit hM in
+@[simp] protected lemma transpose_iff :
+    Mᵀ.IsGeneralizedCartan ↔ M.IsGeneralizedCartan :=
+  ⟨fun h ↦ by simpa using h.transpose, IsGeneralizedCartan.transpose⟩
+
+lemma lt_zero_comm {i j : ι} : M i j < 0 ↔ M j i < 0 := by
+  rcases eq_or_ne i j with rfl | hij; · rfl
+  grind [hM.zero_comm i j, hM.offDiag_nonpos i j hij, hM.offDiag_nonpos j i hij.symm]
+
+lemma mul_nonneg_of_ne (i j : ι) : 0 ≤ M i j * M j i := by
   rcases eq_or_ne i j with rfl | h
   · simp [hM.diag]
   · exact mul_nonneg_of_nonpos_of_nonpos (hM.offDiag_nonpos i j h) (hM.offDiag_nonpos j i h.symm)
 
-variable {ι : Type*} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℤ}
+lemma mul_eq_one_iff {i j : ι} :
+    M i j * M j i = 1 ↔ M i j = -1 ∧ M j i = -1 := by
+  refine ⟨fun h ↦ ?_, fun ⟨h₁, h₂⟩ ↦ by simp [h₁, h₂]⟩
+  have hij : i ≠ j := by rintro rfl; simp [hM.diag] at h
+  have := hM.offDiag_nonpos i j hij
+  rcases Int.eq_one_or_neg_one_of_mul_eq_one' h with h' | h' <;> lia
+
+end Matrix.IsGeneralizedCartan
+
+variable [Fintype ι] [DecidableEq ι]
 
 namespace Matrix.IsFiniteCartan
 
@@ -713,10 +742,7 @@ protected lemma transpose :
   set d' : ι → ℤ := fun i ↦ ∏ j ∈ Finset.univ.erase i, d j with hd'
   have hd'_pos (i : ι) : 0 < d' i := Finset.prod_pos fun j _ ↦ hd_pos j
   suffices ∀ x ≠ 0, 0 < x ⬝ᵥ ((diagonal d' * Mᵀ) *ᵥ x) from
-    { diag i := by simpa using hM.diag i
-      offDiag_nonpos i j hij := by simpa using hM.offDiag_nonpos j i hij.symm
-      zero_comm i j := by simpa using hM.zero_comm j i
-      exists_posDef' := ⟨d', hd'_pos, this⟩ }
+    ⟨hM.toIsGeneralizedCartan.transpose, d', hd'_pos, this⟩
   set C : ℤ := ∏ j, d j with hC
   have hCd (i : ι) : d i * d' i = C := Finset.mul_prod_erase _ _ (Finset.mem_univ i)
   have hsymm (i j : ι) : d' i * M j i = d' j * M i j := by
