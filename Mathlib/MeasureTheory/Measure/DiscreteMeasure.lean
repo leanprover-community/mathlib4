@@ -480,9 +480,11 @@ end SFinite
 lemma isDiscreteMeasure_sFinite_nullMeasurable_iff (μ : Measure α) :
     (IsDiscreteMeasure μ ∧ SFinite μ ∧ MeasurableSingletonClass (NullMeasurableSpace α μ)) ↔
       ∃ C : Set α, C.Countable ∧ (∀ c ∈ C, MeasurableSet ({c} : Set α)) ∧ μ Cᶜ = 0 := by
-  refine ⟨fun ⟨_, _, _⟩ ↦ IsDiscreteMeasure.exists_countable μ, fun ⟨C, hC, hCm, hμ⟩ ↦
-    ⟨isDiscreteMeasure_of_measure_compl_eq_zero hC hCm hμ, sFinite_of_countable hC hCm hμ,
-      measurableSingletonClass_nullMeasurableSpace_of_countable hC hCm hμ⟩⟩
-
+  constructor
+  · rintro ⟨_, _, _⟩
+    exact IsDiscreteMeasure.exists_countable μ
+  · rintro ⟨C, hC, hCm, hμ⟩
+    exact ⟨isDiscreteMeasure_of_measure_compl_eq_zero hC hCm hμ, sFinite_of_countable hC hCm hμ,
+      measurableSingletonClass_nullMeasurableSpace_of_countable hC hCm hμ⟩
 
 end MeasureTheory
