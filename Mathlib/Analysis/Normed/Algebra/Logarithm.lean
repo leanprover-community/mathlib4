@@ -164,7 +164,7 @@ theorem star_log [T2Space 𝔸] [StarRing 𝔸] [ContinuousStar 𝔸] (x : 𝔸)
 /-- A subring of `𝔸` that is closed topologically and under `ℚ`-scaling is closed under `log`. -/
 theorem log_mem
     {R S : Type*} [Monoid R] [SMul ℚ R] [MulAction R 𝔸] [Algebra ℚ 𝔸] [IsScalarTower ℚ R 𝔸]
-    [SetLike S 𝔸] [SubringClass S 𝔸] [SMulMemClass S R 𝔸] {s : S}
+    [SetLike S 𝔸] [SubringClass S 𝔸] [SMulMemClass S R] {s : S}
     (h_closed : IsClosed (s : Set 𝔸)) {x : 𝔸} (h : x ∈ s) :
     log x ∈ s := by
   have := SMulMemClass.ofIsScalarTower S ℚ R 𝔸
