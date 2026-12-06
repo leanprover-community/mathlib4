@@ -12,12 +12,11 @@ public import Mathlib.Topology.MetricSpace.Thickening
 /-!
 # Thickness of a set in an affine space
 
-For a set `s` in a metric affine space and a natural number `n`,
+For a set `s` in an affine metric space and a natural number `n`,
 the `n`-th thickness of `s` measures how well `s` can be approximated
 by an affine subspace of rank at most `n`:
 it is the infimal radius `r` such that `s` is contained
 in the closed `r`-thickening of some affine subspace of rank at most `n`.
-The set is not assumed to be convex.
 
 ## Main definitions
 
@@ -52,18 +51,16 @@ variable [PseudoEMetricSpace P]
 
 /--
 The `ethickness` of a set `s` at rank `n`
-is the infimum, over affine subspaces `A` of rank at most `n`,
-of the largest distance from a point of `s` to `A`.
-Equivalently, it is the infimal radius `r` such that `s` is contained in the `r`-thickening
+is the infimal radius `r` such that `s` is contained in the `r`-thickening
 of an affine subspace of rank at most `n`; see `Metric.le_ethickness_iff`.
 -/
 noncomputable def ethickness (s : Set P) (n : ℕ) : ℝ≥0∞ :=
   ⨅ (A : AffineSubspace 𝕜 P) (_ : Module.rank 𝕜 A.direction ≤ n), ⨆ x ∈ s, infEDist x A
 
-/-- The real-valued `n`-thickness of a set `s`:
-the infimum of radii `r ≥ 0` for which `s` is contained
-in the `r`-thickening of some affine subspace of rank at most `n`.
-This is the `ℝ`-valued counterpart of `ethickness`, and is `0` when `ethickness` is infinite. -/
+/--
+The real-valued `n`-thickness of a set `s`:
+This is the `ℝ`-valued counterpart of `ethickness`, and is `0` when `ethickness` is infinite.
+-/
 noncomputable def thickness (s : Set P) (n : ℕ) : ℝ :=
   (ethickness 𝕜 s n).toReal
 
@@ -73,16 +70,19 @@ variable {𝕜}
 theorem toReal_ethickness (s : Set P) (n : ℕ) :
     (ethickness 𝕜 s n).toReal = thickness 𝕜 s n := rfl
 
+/-- `ethickness` as the infimum of the radii `r` for which `s` is contained in
+the `r`-thickening of an affine subspace of rank at most `n`. -/
+theorem ethickness_eq_iInf (s : Set P) (n : ℕ) : ethickness 𝕜 s n =
+    ⨅ (r : ℝ≥0) (A : AffineSubspace 𝕜 P) (_ : Module.rank 𝕜 A.direction ≤ n)
+      (_ : s ⊆ cthickening r A), (r : ℝ≥0∞) := by
+  have key (A : Set P) (r : ℝ≥0) : (⨆ x ∈ s, infEDist x A) ≤ r ↔ s ⊆ cthickening r A := by
+    simp [Set.subset_def, mem_cthickening_iff]
+  simp_rw [← key, iInf_comm (ι := ℝ≥0), ENNReal.iInf_coe_ge, ethickness]
+
 theorem le_ethickness_iff (s : Set P) (n : ℕ) (r : ℝ≥0∞) : r ≤ ethickness 𝕜 s n ↔
     ∀ r' : ℝ≥0, ∀ A : AffineSubspace 𝕜 P, Module.rank 𝕜 A.direction ≤ n → s ⊆ cthickening r' A
       → r ≤ r' := by
-  have key (A : Set P) (r' : ℝ≥0) : (⨆ x ∈ s, infEDist x A) ≤ r' ↔ s ⊆ cthickening r' A := by
-    simp [Set.subset_def, mem_cthickening_iff]
-  simp_rw [← key]
-  refine ⟨fun h r' A hA hs ↦ h.trans ((iInf₂_le A hA).trans hs), fun h ↦ le_iInf₂ fun A hA ↦ ?_⟩
-  obtain hM | hM := eq_or_ne (⨆ x ∈ s, infEDist x A) ⊤
-  · exact hM ▸ le_top
-  · exact ENNReal.coe_toNNReal hM ▸ h _ A hA (ENNReal.coe_toNNReal hM).ge
+  simp [ethickness_eq_iInf]
 
 theorem ethickness_le_of_cthickening {s : Set P} {n : ℕ} (r : ℝ≥0)
     {A : AffineSubspace 𝕜 P} (hA : Module.rank 𝕜 A.direction ≤ n)
