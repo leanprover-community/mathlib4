@@ -32,7 +32,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 /-- Given a point `Φ` on a site `(C, J)`, this is the skyscraper presheaf functor
 `A ⥤ Cᵒᵖ ⥤ A`. -/
-@[simps!]
+@[simps!, implicit_reducible]
 noncomputable def skyscraperPresheafFunctor : A ⥤ Cᵒᵖ ⥤ A :=
   (Φ.fiber.op ⋙ piConst.flip).flip
 
