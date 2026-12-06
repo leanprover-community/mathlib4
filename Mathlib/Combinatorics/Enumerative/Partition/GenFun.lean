@@ -23,7 +23,7 @@ equation in `Nat.Partition.hasProd_genFun` (with shifted indices).
 
 This generating function can be specialized to
 * When $f(i, c) = 1$, this is the generating function for partition function $p(n)$
-  (TODO: prove this).
+  (See `Nat.Partition.hasProd_powerSeriesMk_card`).
 * When $f(i, 1) = 1$ and $f(i, c) = 0$ for $c > 1$, this is the generating function for
   `#(Nat.Partition.distincts n)`. More generally, setting $f(i, c) = 1$ only for $c < m$ gives
   the generating function for `#(Nat.Partition.countRestricted n m)`.
@@ -193,5 +193,30 @@ theorem multipliable_genFun (f : ℕ → ℕ → R) :
 theorem genFun_eq_tprod (f : ℕ → ℕ → R) :
     genFun f = ∏' i, (1 + ∑' j, f (i + 1) (j + 1) • X ^ ((i + 1) * (j + 1))) :=
   (hasProd_genFun f).tprod_eq.symm
+
+/-- The generating function of the partition function $p(n)$ is
+$$
+\prod_{i = 1}^{\infty} \sum_{j = 0}^{\infty} X^{ij}
+$$ -/
+theorem hasProd_powerSeriesMk_card [IsTopologicalSemiring R] :
+    HasProd (fun i ↦ ∑' j : ℕ, (X : R⟦X⟧) ^ ((i + 1) * j))
+    (PowerSeries.mk fun n ↦ (Fintype.card n.Partition : R)) := by
+  convert hasProd_genFun (fun _ _ ↦ (1 : R)) using 1
+  · ext1 i
+    rw [tsum_eq_zero_add' ?_]
+    · simp
+    simp_rw [pow_mul, pow_add]
+    apply Summable.mul_right
+    exact WithPiTopology.summable_pow_of_constantCoeff_eq_zero (by simp)
+  · simp [genFun, Finsupp.prod]
+
+theorem multipliable_powerSeriesMk_card [IsTopologicalSemiring R] :
+    Multipliable fun i ↦ ∑' j : ℕ, (X : R⟦X⟧) ^ ((i + 1) * j) :=
+  hasProd_powerSeriesMk_card.multipliable
+
+theorem powerSeriesMk_card_eq_tprod [IsTopologicalSemiring R] :
+    PowerSeries.mk (fun n ↦ (Fintype.card n.Partition : R)) =
+    ∏' i, ∑' j : ℕ, (X : R⟦X⟧) ^ ((i + 1) * j) :=
+  hasProd_powerSeriesMk_card.tprod_eq.symm
 
 end Nat.Partition
