@@ -67,6 +67,11 @@ theorem lintegral_dirac' (a : α) {f : α → ℝ≥0∞} (hf : Measurable f) : 
 theorem lintegral_dirac [MeasurableSingletonClass α] (a : α) (f : α → ℝ≥0∞) :
     ∫⁻ a, f a ∂dirac a = f a := by simp [lintegral_congr_ae (ae_eq_dirac f)]
 
+theorem lintegral_dirac'' {a : α} (ha : MeasurableSet {a}) (f : α → ℝ≥0∞) :
+    ∫⁻ a, f a ∂dirac a = f a := by
+  have h : f =ᵐ[dirac a] fun _ ↦ f a := by simp [Filter.EventuallyEq, ae_dirac_eq' ha]
+  simp [lintegral_congr_ae h]
+
 theorem setLIntegral_dirac' {a : α} {f : α → ℝ≥0∞} (hf : Measurable f) {s : Set α}
     (hs : MeasurableSet s) [Decidable (a ∈ s)] :
     ∫⁻ x in s, f x ∂Measure.dirac a = if a ∈ s then f a else 0 := by

@@ -197,14 +197,17 @@ lemma setLIntegral_compProd [SFinite μ] [IsSFiniteKernel κ]
 
 end Integral
 
-lemma dirac_compProd_apply [MeasurableSingletonClass α] {a : α} [IsSFiniteKernel κ]
-    {s : Set (α × β)} (hs : MeasurableSet s) :
+lemma dirac_compProd_apply {a : α} [IsSFiniteKernel κ] {s : Set (α × β)} (hs : MeasurableSet s) :
     (Measure.dirac a ⊗ₘ κ) s = κ a (Prod.mk a ⁻¹' s) := by
-  rw [compProd_apply hs, lintegral_dirac]
+  rw [compProd_apply hs, lintegral_dirac' _ (Kernel.measurable_kernel_prodMk_left hs)]
+
+lemma dirac_compProd (a : α) [IsSFiniteKernel κ] :
+    Measure.dirac a ⊗ₘ κ = (κ a).map (Prod.mk a) := by
+  ext s hs; rw [dirac_compProd_apply hs, Measure.map_apply measurable_prodMk_left hs]
 
 lemma dirac_unit_compProd (κ : Kernel Unit β) [IsSFiniteKernel κ] :
-    Measure.dirac () ⊗ₘ κ = (κ ()).map (Prod.mk ()) := by
-  ext s hs; rw [dirac_compProd_apply hs, Measure.map_apply measurable_prodMk_left hs]
+    Measure.dirac () ⊗ₘ κ = (κ ()).map (Prod.mk ()) :=
+  dirac_compProd ()
 
 lemma dirac_unit_compProd_const (μ : Measure β) [SFinite μ] :
     Measure.dirac () ⊗ₘ Kernel.const Unit μ = μ.map (Prod.mk ()) := by
