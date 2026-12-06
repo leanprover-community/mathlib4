@@ -74,7 +74,7 @@ variable {𝕜' : Type} [DivisionSemiring 𝕜'] [Module 𝕜' F] [ContinuousCon
 theorem const_smul_sum_apply [T2Space F] (a : 𝕜') (f : FormalMultilinearSeries 𝕜 E F) (z : E) :
     a • f.sum z = (a • f).sum z := by
   unfold FormalMultilinearSeries.sum
-  simp [tsum_const_smul']
+  simp [tsum_const_smul'']
 
 theorem const_smul_sum [T2Space F] (a : 𝕜') (f : FormalMultilinearSeries 𝕜 E F) :
     a • f.sum = (a • f).sum := by

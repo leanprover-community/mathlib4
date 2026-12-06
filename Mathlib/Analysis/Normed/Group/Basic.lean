@@ -1146,11 +1146,9 @@ theorem smul_closedBall'' : a • closedBall b r = closedBall (a • b) r := by
   simp [mem_closedBall, Set.mem_smul_set, dist_eq_norm_inv_mul, ← eq_inv_mul_iff_mul_eq, mul_assoc]
 
 @[to_additive]
-theorem smul_ball' : a • ball b r = ball (a • b) r := by
+theorem smul_ball'' : a • ball b r = ball (a • b) r := by
   ext
   simp [mem_ball, Set.mem_smul_set, dist_eq_norm_inv_mul, ← eq_inv_mul_iff_mul_eq, mul_assoc]
-
-@[to_additive (attr := deprecated (since := "2026-11-23"))] alias smul_ball'' := smul_ball'
 
 @[to_additive]
 theorem nnNorm_multiset_prod_le (m : Multiset E) : ‖m.prod‖₊ ≤ (m.map fun x => ‖x‖₊).sum :=

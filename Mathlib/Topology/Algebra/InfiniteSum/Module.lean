@@ -39,7 +39,7 @@ protected theorem Summable.tsum_const_smul [T2Space α] [L.NeBot] (b : γ) (hf :
 
 /-- Infinite sums commute with scalar multiplication. Version for scalars living in a `Group`, but
   not requiring any summability hypothesis. -/
-lemma tsum_const_smul {γ : Type*} [Group γ] [DistribMulAction γ α] [ContinuousConstSMul γ α]
+lemma tsum_const_smul' {γ : Type*} [Group γ] [DistribMulAction γ α] [ContinuousConstSMul γ α]
     [T2Space α] (g : γ) :
     ∑'[L] (i : β), g • f i = g • ∑'[L] (i : β), f i :=
   ((Homeomorph.smul g).isClosedEmbedding.map_tsum f (g := show α ≃+ α from
@@ -50,14 +50,12 @@ lemma tsum_const_smul {γ : Type*} [Group γ] [DistribMulAction γ α] [Continuo
 /-- Infinite sums commute with scalar multiplication. Version for scalars living in a
   `DivisionSemiring`; no summability hypothesis. This could be made to work for a
   `[GroupWithZero γ]` if there was such a thing as `DistribMulActionWithZero`. -/
-lemma tsum_const_smul' {γ : Type*} [DivisionSemiring γ] [Module γ α] [ContinuousConstSMul γ α]
+lemma tsum_const_smul'' {γ : Type*} [DivisionSemiring γ] [Module γ α] [ContinuousConstSMul γ α]
     [T2Space α] (g : γ) :
     ∑'[L] (i : β), g • f i = g • ∑'[L] (i : β), f i := by
   rcases eq_or_ne g 0 with rfl | hg
   · simp
-  · exact tsum_const_smul (Units.mk0 g hg)
-
-@[deprecated (since := "2026-12-02")] alias tsum_const_smul'' := tsum_const_smul'
+  · exact tsum_const_smul' (Units.mk0 g hg)
 
 end ConstSMul
 
@@ -218,7 +216,7 @@ lemma MulAction.automorphize_smul_left [Group α] [MulAction α β] (f : β → 
     use a
   change ∑' a : α, g (π (a • b)) • f (a • b) = g (π b) • ∑' a : α, f (a • b)
   simp_rw [H₁]
-  exact tsum_const_smul' _
+  exact tsum_const_smul'' _
 
 section
 

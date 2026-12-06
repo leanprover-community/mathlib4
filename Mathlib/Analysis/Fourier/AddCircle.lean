@@ -637,7 +637,7 @@ theorem fourierCoeff_eq_of_hasSum_of_summable_norm [CompleteSpace E] {f : AddCir
     _ = ∫ t : AddCircle T, fourier (-n) t • (∑' i, fourier i t • c i) ∂haarAddCircle := by
       simp_rw [fourierCoeff, fun x ↦ (h x).tsum_eq]
     _ = ∫ t : AddCircle T, ∑' i, fourier (-n) t • fourier i t • c i ∂haarAddCircle := by
-      simp_rw [tsum_const_smul']
+      simp_rw [tsum_const_smul'']
     _ = ∑' i, ∫ t : AddCircle T, fourier (-n) t • fourier i t • c i ∂haarAddCircle := by
       refine integral_tsum_of_summable_integral_norm ?_ ?_ |>.symm
       · exact fun _ ↦ Continuous.integrable_of_hasCompactSupport (by fun_prop) (.of_compactSpace _)
