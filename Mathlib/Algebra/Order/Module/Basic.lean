@@ -9,7 +9,6 @@ public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Algebra.GroupWithZero.Invertible
 public import Mathlib.Algebra.Order.Group.Unbundled.Abs
 public import Mathlib.Algebra.Order.Module.Defs
-public import Mathlib.Order.DiscreteOrder
 
 /-!
 # Further lemmas about monotonicity of scalar multiplication
