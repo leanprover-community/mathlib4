@@ -123,15 +123,13 @@ theorem exists_continuous_eLpNorm_sub_le_of_closed [μ.OuterRegular] (hp : p ≠
     simp only [hgv hx, Pi.zero_apply, zero_smul]
   have gc_mem : MemLp (fun x => g x • c) p μ := by
     refine MemLp.smul ?_ (memLp_top_const _) (p := p) (q := ∞)
-    have hv : MeasurableSet v := u_open.measurableSet.inter V_open.measurableSet
-    have : eLpNorm (v.indicator fun _x => (1 : ℝ)) p μ < ∞ :=
-      (eLpNorm_indicator_const_le _ _ hv.nullMeasurableSet).trans_lt <| by
-        simp [lt_top_iff_ne_top, hμv.ne]
-    refine (eLpNorm_mono g.continuous.aestronglyMeasurable fun x => ?_).trans_lt this
-    by_cases hx : x ∈ v
-    · simp only [hx, abs_of_nonneg (hg_range x).1, (hg_range x).2, Real.norm_eq_abs,
-        indicator_of_mem, CStarRing.norm_one]
-    · simp only [hgv hx, Pi.zero_apply, Real.norm_eq_abs, abs_zero, abs_nonneg]
+    refine MemLp.mono' (g := v.indicator fun _x ↦ (1 : ℝ)) ?_ g.continuous.aestronglyMeasurable ?_
+    · refine memLp_indicator_const p ?_ 1 (.inr hμv.ne)
+      exact (u_open.measurableSet.inter V_open.measurableSet).nullMeasurableSet
+    · filter_upwards with x
+      by_cases hx : x ∈ v
+      · simp [abs_of_nonneg (hg_range x).1, hx, (hg_range x).2]
+      · simp [hgv hx, Set.indicator_nonneg]
   refine ⟨fun x ↦ g x • c, by fun_prop,
     (eLpNorm_mono (gc_mem.aestronglyMeasurable.sub
       (aestronglyMeasurable_const.indicator s_closed.measurableSet)) gc_bd).trans ?_, gc_bd0,
