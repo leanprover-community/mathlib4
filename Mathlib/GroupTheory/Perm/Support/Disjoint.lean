@@ -1,11 +1,10 @@
 /-
 Copyright (c) 2018 Chris Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Chris Hughes, Aaron Anderson, Yakov Pechersky
+Authors: Chris Hughes, Aaron Anderson, Yakov Pechersky, Wrenna Robson
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Group.List.Lemmas
 public import Mathlib.Algebra.Group.End
 
 /-!
@@ -13,13 +12,13 @@ public import Mathlib.Algebra.Group.End
 
 ## Main definitions
 
+In the following, `f g : Equiv.Perm α`.
+
 * `Equiv.Perm.Disjoint`: two permutations `f` and `g` are `Disjoint` if every element is fixed
-  either by `f`, or by `g`.
+  either by `f` or by `g`.
 -/
 
 public section
-
-open Equiv Function
 
 namespace Equiv.Perm
 
@@ -27,120 +26,151 @@ variable {α : Type*}
 
 section Disjoint
 
-/-- Two permutations `f` and `g` are `Disjoint` if their supports are disjoint, i.e.,
-every element is fixed either by `f`, or by `g`. -/
-@[expose] def Disjoint (f g : Perm α) :=
-  ∀ x, f x = x ∨ g x = x
+/-- Two permutations `f` and `g` are `Disjoint` if every element is fixed either by `f`
+or by `g`. -/
+@[mk_iff disjoint_def] protected structure Disjoint (f g : Perm α) : Prop where
+  intro :: fixed : ∀ x, f x = x ∨ g x = x
 
-variable {f g h : Perm α}
+attribute [grind =] disjoint_def
 
-@[symm]
-theorem Disjoint.symm : Disjoint f g → Disjoint g f := by simp only [Disjoint, or_comm, imp_self]
+@[deprecated (since := "2026-12-04")] alias disjoint_iff_eq_or_eq := disjoint_def
 
-instance Disjoint.stdSymm : Std.Symm (α := Perm α) Disjoint where
-  symm _ _ := Disjoint.symm
+variable {f g σ : Perm α}
 
-@[deprecated (since := "2026-06-10")] alias Disjoint.symmetric := Disjoint.stdSymm
+namespace Disjoint
 
-theorem disjoint_comm : Disjoint f g ↔ Disjoint g f :=
-  ⟨Disjoint.symm, Disjoint.symm⟩
+theorem elim {P : Prop} (h : f.Disjoint g) (H : (∀ x : α, f x = x ∨ g x = x) → P) : P := H h.fixed
 
-theorem Disjoint.commute (h : Disjoint f g) : Commute f g :=
-  Equiv.ext fun x =>
-    (h x).elim
-      (fun hf =>
-        (h (g x)).elim (fun hg => by simp [mul_apply, hf, hg]) fun hg => by
-          simp [mul_apply, hf, g.injective hg])
-      fun hg =>
-      (h (f x)).elim (fun hf => by simp [mul_apply, f.injective hf, hg]) fun hf => by
-        simp [mul_apply, hf, hg]
+@[symm] theorem symm (h : f.Disjoint g) : g.Disjoint f := by grind
 
-@[simp]
-theorem disjoint_one_left (f : Perm α) : Disjoint 1 f := fun _ => Or.inl rfl
+instance stdSymm : Std.Symm (α := Perm α) Perm.Disjoint where
+  symm _ _ := symm
 
-@[simp]
-theorem disjoint_one_right (f : Perm α) : Disjoint f 1 := fun _ => Or.inr rfl
+@[deprecated (since := "2026-06-10")] alias symmetric := stdSymm
 
-theorem disjoint_iff_eq_or_eq : Disjoint f g ↔ ∀ x : α, f x = x ∨ g x = x :=
-  Iff.rfl
+theorem apply_right_eq_of_apply_left_ne (h : f.Disjoint g) {x} (hf : f x ≠ x) : g x = x := by
+  grind
 
-@[simp]
-theorem disjoint_refl_iff : Disjoint f f ↔ f = 1 := by
-  refine ⟨fun h => ?_, fun h => h.symm ▸ disjoint_one_left 1⟩
-  ext x
-  rcases h x with hx | hx <;> simp [hx]
+theorem apply_left_eq_of_apply_right_ne (h : f.Disjoint g) {x} (hg : g x ≠ x) : f x = x := by
+  grind
 
-theorem Disjoint.inv_left (h : Disjoint f g) : Disjoint f⁻¹ g := by
-  intro x
-  rw [inv_eq_iff_eq, eq_comm]
-  exact h x
+theorem commute (h : f.Disjoint g) : Commute f g := h.elim fun H => Equiv.ext fun x => by
+  rcases H x with hf | hg <;> [rcases H (g x); rcases H (f x)] <;> simp_all
 
-theorem Disjoint.inv_right (h : Disjoint f g) : Disjoint f g⁻¹ :=
+theorem eq_one (h : f.Disjoint f) : f = 1 := Equiv.ext fun x => (h.fixed x).elim id id
+
+theorem inv_left (h : f.Disjoint g) : f⁻¹.Disjoint g := by grind [inv_eq_iff_eq]
+
+theorem inv_right (h : f.Disjoint g) : f.Disjoint g⁻¹ :=
   h.symm.inv_left.symm
 
-@[simp]
-theorem disjoint_inv_left_iff : Disjoint f⁻¹ g ↔ Disjoint f g := by
-  refine ⟨fun h => ?_, Disjoint.inv_left⟩
-  convert! h.inv_left
+theorem mul_left (hf : f.Disjoint σ) (hg : g.Disjoint σ) : (f * g).Disjoint σ := by
+  grind [mul_apply]
+
+theorem mul_right (hf : f.Disjoint g) (hg : f.Disjoint σ) : f.Disjoint (g * σ) :=
+  (hf.symm.mul_left hg.symm).symm
+
+theorem conj (h : f.Disjoint g) (σ : Perm α) : (σ * f * σ⁻¹).Disjoint (σ * g * σ⁻¹) := by
+  grind [mul_apply, inv_eq_iff_eq]
+
+theorem apply_apply_eq_iff (h : f.Disjoint g) {x} :
+    f (g x) = x ↔ f x = x ∧ g x = x :=
+  ⟨by rcases h.fixed x <;> grind [f.apply_eq_iff_eq], fun ⟨hf, hg⟩ => hg.symm ▸ hf.symm ▸ rfl⟩
+
+theorem mul_apply_eq_iff (h : f.Disjoint g) {x} :
+    (f * g) x = x ↔ f x = x ∧ g x = x := h.apply_apply_eq_iff
+
+theorem mul_eq_one_iff (h : f.Disjoint g) :
+    f * g = 1 ↔ f = 1 ∧ g = 1 := by
+  simp_rw [Perm.ext_iff, one_apply, mul_apply, h.apply_apply_eq_iff, forall_and]
+
+theorem zpow_disjoint_zpow (h : f.Disjoint g) (m n : ℤ) :
+    (f ^ m).Disjoint (g ^ n) := by grind [zpow_apply_eq_self_of_apply_eq_self]
+
+theorem pow_disjoint_pow (h : f.Disjoint g) (m n : ℕ) :
+    (f ^ m).Disjoint (g ^ n) := h.zpow_disjoint_zpow m n
+
+theorem extendDomain (h : f.Disjoint g) {β} {p : β → Prop} [DecidablePred p]
+    (π : α ≃ Subtype p) : (f.extendDomain π).Disjoint (g.extendDomain π) := by
+  grind [extendDomain_apply_subtype, extendDomain_apply_not_subtype]
+
+end Disjoint
+
+theorem exists_apply_ne_and_apply_ne_of_not_disjoint (h : ¬ f.Disjoint g) :
+    ∃ x, f x ≠ x ∧ g x ≠ x := by simpa [disjoint_def] using h
+
+theorem not_disjoint_of_apply_ne_of_apply_ne {x} (hf : f x ≠ x) (hg : g x ≠ x) : ¬ f.Disjoint g :=
+  fun h => hg (h.apply_right_eq_of_apply_left_ne hf)
+
+theorem not_disjoint_iff_exists_apply_ne_and_apply_ne : ¬ f.Disjoint g ↔ ∃ x, f x ≠ x ∧ g x ≠ x :=
+  ⟨exists_apply_ne_and_apply_ne_of_not_disjoint,
+    fun ⟨_, hf, hg⟩ => not_disjoint_of_apply_ne_of_apply_ne hf hg⟩
+
+theorem disjoint_iff_isFixedPt_coe_or_isFixedPt_coe : f.Disjoint g ↔
+    ∀ x, (⇑f).IsFixedPt x ∨ (⇑g).IsFixedPt x := disjoint_def f g
+
+theorem disjoint_comm : f.Disjoint g ↔ g.Disjoint f := ⟨Disjoint.symm, Disjoint.symm⟩
 
 @[simp]
-theorem disjoint_inv_right_iff : Disjoint f g⁻¹ ↔ Disjoint f g := by
-  rw [disjoint_comm, disjoint_inv_left_iff, disjoint_comm]
-
-theorem Disjoint.mul_left (H1 : Disjoint f h) (H2 : Disjoint g h) : Disjoint (f * g) h := fun x ↦ by
-  cases H1 x <;> cases H2 x <;> simp [*]
-
-theorem Disjoint.mul_right (H1 : Disjoint f g) (H2 : Disjoint f h) : Disjoint f (g * h) := by
-  rw [disjoint_comm]
-  exact H1.symm.mul_left H2.symm
+theorem disjoint_one_left (f : Perm α) : (1 : Perm α).Disjoint f := by grind [one_apply]
 
 @[simp]
-theorem disjoint_conj (h : Perm α) : Disjoint (h * f * h⁻¹) (h * g * h⁻¹) ↔ Disjoint f g :=
-  (h⁻¹).forall_congr fun {_} ↦ by simp only [mul_apply, eq_inv_iff_eq]
+theorem disjoint_one_right (f : Perm α) : f.Disjoint 1 := by grind [one_apply]
 
-theorem Disjoint.conj (H : Disjoint f g) (h : Perm α) : Disjoint (h * f * h⁻¹) (h * g * h⁻¹) :=
-  (disjoint_conj h).2 H
+@[simp]
+theorem disjoint_refl_iff : f.Disjoint f ↔ f = 1 := by grind [one_apply]
 
-theorem disjoint_prod_right (l : List (Perm α)) (h : ∀ g ∈ l, Disjoint f g) :
-    Disjoint f l.prod := by
+@[simp] theorem disjoint_inv_left_iff : f⁻¹.Disjoint g ↔ f.Disjoint g :=
+  ⟨Disjoint.inv_left, Disjoint.inv_left⟩
+
+@[simp] theorem disjoint_inv_right_iff : f.Disjoint g⁻¹ ↔ f.Disjoint g :=
+  ⟨Disjoint.inv_right, Disjoint.inv_right⟩
+
+@[simp]
+theorem disjoint_conj_iff (σ : Perm α) : (σ * f * σ⁻¹).Disjoint (σ * g * σ⁻¹) ↔ f.Disjoint g :=
+  ⟨(by simpa [mul_assoc] using ·.conj σ⁻¹), (·.conj σ)⟩
+
+@[deprecated (since := "2026-12-04")] alias disjoint_conj := disjoint_conj_iff
+
+theorem disjoint_conj_left_iff (σ : Perm α) :
+    (σ * f * σ⁻¹).Disjoint g ↔ f.Disjoint (σ⁻¹ * g * σ) := by
+  simp [← disjoint_conj_iff (g := g) σ⁻¹, mul_assoc]
+
+theorem disjoint_conj_right_iff (σ : Perm α) :
+    f.Disjoint (σ * g * σ⁻¹) ↔ (σ⁻¹ * f * σ).Disjoint g := by
+  rw [disjoint_comm, disjoint_conj_left_iff, disjoint_comm]
+
+@[simp]
+theorem disjoint_conj_inv_iff (σ : Perm α) : (σ⁻¹ * f * σ).Disjoint (σ⁻¹ * g * σ) ↔
+    f.Disjoint g := by simpa using disjoint_conj_iff σ⁻¹
+
+theorem disjoint_conj_inv_left_iff (σ : Perm α) :
+    (σ⁻¹ * f * σ).Disjoint g ↔ f.Disjoint (σ * g * σ⁻¹) := (disjoint_conj_right_iff _).symm
+
+theorem disjoint_conj_inv_right_iff (σ : Perm α) :
+    f.Disjoint (σ⁻¹ * g * σ) ↔ (σ * f * σ⁻¹).Disjoint g := (disjoint_conj_left_iff _).symm
+
+theorem disjoint_prod_right (l : List (Perm α)) (h : ∀ g ∈ l, f.Disjoint g) :
+    f.Disjoint l.prod := by
   induction l with
   | nil => exact disjoint_one_right _
-  | cons g l ih =>
-    rw [List.prod_cons]
-    exact (h _ List.mem_cons_self).mul_right (ih fun g hg => h g (List.mem_cons_of_mem _ hg))
+  | cons g l ih => exact (h _ List.mem_cons_self).mul_right <|
+    (ih fun g hg => h g (List.mem_cons_of_mem _ hg))
 
 open scoped List in
-theorem disjoint_prod_perm {l₁ l₂ : List (Perm α)} (hl : l₁.Pairwise Disjoint) (hp : l₁ ~ l₂) :
-    l₁.prod = l₂.prod :=
-  hp.prod_eq' <| hl.imp Disjoint.commute
+theorem disjoint_prod_perm {l₁ l₂ : List (Perm α)} (hl : l₁.Pairwise Perm.Disjoint)
+    (hp : l₁ ~ l₂) : l₁.prod = l₂.prod := by induction hp with
+  | nil => rfl
+  | cons => grind
+  | swap x y => simp [← mul_assoc, (List.rel_of_pairwise_cons hl List.mem_cons_self).commute.eq]
+  | trans h₁ _ ih₁ ih₂ => exact (ih₁ hl).trans (ih₂ (hl.perm h₁ Disjoint.symm))
 
 theorem nodup_of_pairwise_disjoint {l : List (Perm α)} (h1 : (1 : Perm α) ∉ l)
-    (h2 : l.Pairwise Disjoint) : l.Nodup := by
-  grind [List.Pairwise.imp_of_mem, disjoint_refl_iff]
-
-theorem Disjoint.mul_apply_eq_iff {σ τ : Perm α} (hστ : Disjoint σ τ) {a : α} :
-    (σ * τ) a = a ↔ σ a = a ∧ τ a = a := by
-  refine ⟨fun h => ?_, fun h => by rw [mul_apply, h.2, h.1]⟩
-  rcases hστ a with hσ | hτ
-  · exact ⟨hσ, σ.injective (h.trans hσ.symm)⟩
-  · exact ⟨congr(σ $hτ).symm.trans h, hτ⟩
-
-theorem Disjoint.mul_eq_one_iff {σ τ : Perm α} (hστ : Disjoint σ τ) :
-    σ * τ = 1 ↔ σ = 1 ∧ τ = 1 := by
-  simp_rw [Perm.ext_iff, one_apply, hστ.mul_apply_eq_iff, forall_and]
-
-theorem Disjoint.zpow_disjoint_zpow {σ τ : Perm α} (hστ : Disjoint σ τ) (m n : ℤ) :
-    Disjoint (σ ^ m) (τ ^ n) := fun x =>
-  Or.imp (fun h => zpow_apply_eq_self_of_apply_eq_self h m)
-    (fun h => zpow_apply_eq_self_of_apply_eq_self h n) (hστ x)
-
-theorem Disjoint.pow_disjoint_pow {σ τ : Perm α} (hστ : Disjoint σ τ) (m n : ℕ) :
-    Disjoint (σ ^ m) (τ ^ n) :=
-  hστ.zpow_disjoint_zpow m n
+    (h2 : l.Pairwise Perm.Disjoint) : l.Nodup :=
+  h2.imp_of_mem fun _ hb hab ↦ mt (fun h => (h ▸ hab).eq_one ▸ hb) h1
 
 theorem disjoint_swap_swap [DecidableEq α] {x y z t : α} (h : [x, y, z, t].Nodup) :
-    Disjoint (swap x y) (swap z t) := by
-  intro; grind
+    (swap x y).Disjoint (swap z t) := by grind
 
 end Disjoint
 
