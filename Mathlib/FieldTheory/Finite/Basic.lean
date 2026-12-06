@@ -686,6 +686,24 @@ theorem ZMod.eq_one_or_isUnit_sub_one {n p k : ℕ} [Fact p.Prime] (hn : n = p ^
   rw [tsub_eq_iff_eq_add_of_le ha0, add_comm] at hb
   exact hb ▸ pow_pow_modEq_one p k b
 
+section Ring
+
+variable (R : Type*) [Ring R] (p : ℕ)
+
+theorem Polynomial.splits_X_pow_char_sub_X [ExpChar R p] : Splits ((X : R[X]) ^ p - X) := by
+  rcases expChar_is_prime_or_one R p with h | rfl
+  · have := Fact.mk h
+    have := (expChar_prime_iff R h).mp inferInstance
+    let Fp := ZMod p
+    suffices (X ^ p - X : Fp[X]).Splits by simpa using this.map (ZMod.castHom rfl.dvd R)
+    have : (X ^ p - X : Fp[X]).roots = Finset.univ.val := by
+      simpa [ZMod.card p, Fp] using FiniteField.roots_X_pow_card_sub_X Fp
+    rw [splits_iff_card_roots, natDegree_X_pow_sub_X (Nat.Prime.one_lt Fact.out), this,
+      Finset.card_val, Finset.card_univ, Fintype.card_eq_nat_card, Nat.card_zmod p]
+  · simp
+
+end Ring
+
 section prime_subfield
 
 variable {F : Type*} [Field F]
@@ -747,13 +765,6 @@ theorem Subfield.roots_X_pow_char_sub_X_bot [Fintype (⊥ : Subfield F)] :
   conv_lhs => rw [← card_bot F p, ← Fintype.card_eq_nat_card]
   exact FiniteField.roots_X_pow_card_sub_X _
 
-theorem Polynomial.splits_X_pow_char_sub_X : Splits ((X : F[X]) ^ p - X) := by
-  suffices (X ^ p - X : (⊥ : Subfield F)[X]).Splits by simpa using this.map (⊥ : Subfield F).subtype
-  let _ := Subfield.fintypeBot F p
-  rw [splits_iff_card_roots, Subfield.roots_X_pow_char_sub_X_bot, Finset.card_val, Finset.card_univ,
-    Fintype.card_eq_nat_card, Subfield.card_bot F p,
-    natDegree_X_pow_sub_X (Nat.Prime.one_lt Fact.out)]
-
 theorem Polynomial.roots_X_pow_char_sub_X :
     (X ^ p - X : F[X]).roots = (primeSubfieldFinset F p).val := by
   classical
@@ -765,7 +776,7 @@ theorem Polynomial.roots_X_pow_char_sub_X :
 
 @[deprecated Polynomial.splits_X_pow_char_sub_X +typeChanged (since := "2026-11-15")]
 theorem Subfield.splits_bot : Splits (X ^ p - X : (⊥ : Subfield F)[X]) :=
-  Polynomial.splits_X_pow_char_sub_X _ p
+  splits_X_pow_char_sub_X _ p
 
 theorem Subfield.mem_bot_iff_pow_eq_self {x : F} : x ∈ (⊥ : Subfield F) ↔ x ^ p = x := by
   rw [← Polynomial.mem_primeSubfieldFinset, ← mem_val, ← roots_X_pow_char_sub_X, mem_roots]
