@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Algebra.Group.Submonoid.BigOperators
+public import Mathlib.Algebra.Group.Submonoid.Membership
 public import Mathlib.Data.Set.Finite.Range
 public import Mathlib.SetTheory.Cardinal.NatCard
 
@@ -276,3 +277,47 @@ lemma _root_.Fintype.card_coeSort_range [Fintype G] [DecidableEq N] {f : G →* 
   Set.card_range_of_injective hf
 
 end MonoidHom
+
+section Powers
+
+variable {α : Type*} [Monoid α] {a : α}
+
+@[to_additive]
+lemma injOn_pow_Iic_of_forall_lt_imp_ne {n : ℕ} (h : ∀ k < n, a ^ k ≠ a ^ n) :
+    Set.InjOn (a ^ ·) (.Iic n) := by
+  intro i hi j hj (hij : a ^ i = a ^ j)
+  rw [Set.mem_Iic] at hi hj
+  wlog hlt : i < j generalizing i j
+  · exact le_antisymm (not_lt.mp fun hji ↦ hji.ne (this hj hi hij.symm hji)) (not_lt.mp hlt)
+  refine (h (n - (j - i)) (by lia) ?_).elim
+  rw [show n - (j - i) = n - j + i by lia, pow_add, hij, ← pow_add, Nat.sub_add_cancel hj]
+
+@[to_additive]
+private lemma surjOn_pow_Iio_card_powers (a : α) [Finite (Submonoid.powers a)] :
+    Set.SurjOn (a ^ ·) (.Iio (Nat.card (Submonoid.powers a))) (Submonoid.powers a) := by
+  classical
+  intro x hx
+  have hinj := injOn_pow_Iic_of_forall_lt_imp_ne (a := a) (n := Nat.find hx)
+    fun k hk h ↦ Nat.find_min hx hk (h.trans (Nat.find_spec hx))
+  have hle := Set.ncard_le_ncard_of_injOn (t := (Submonoid.powers a : Set α)) (a ^ ·)
+    (fun k _ ↦ ⟨k, rfl⟩) hinj (Set.toFinite _)
+  rw [← Set.insert_Iio, ← Finset.coe_range, Set.ncard_insert_of_notMem (by simp),
+    Set.ncard_coe_finset, Finset.card_range, ← Nat.card_coe_set_eq] at hle
+  exact ⟨Nat.find hx, hle, Nat.find_spec hx⟩
+
+@[to_additive]
+theorem bijOn_pow_Iio_card_powers (a : α) [Finite (Submonoid.powers a)] :
+    Set.BijOn (a ^ ·) (.Iio (Nat.card (Submonoid.powers a))) (Submonoid.powers a) := by
+  have hm : Set.MapsTo (a ^ ·) (.Iio (Nat.card (Submonoid.powers a))) (Submonoid.powers a) :=
+    fun n _ ↦ ⟨n, rfl⟩
+  refine ⟨hm, Set.injOn_of_ncard_image_eq ?_ (Set.finite_lt_nat _), surjOn_pow_Iio_card_powers a⟩
+  rw [hm.image_subset.antisymm (surjOn_pow_Iio_card_powers a), ← Finset.coe_range,
+    Set.ncard_coe_finset, Finset.card_range, ← Nat.card_coe_set_eq]
+  rfl
+
+@[to_additive]
+theorem bijOn_pow_Iio_card_of_powers_eq_top [Finite α] (ha : Submonoid.powers a = ⊤) :
+    Set.BijOn (a ^ ·) (.Iio (Nat.card α)) .univ := by
+  simpa [ha, Nat.card_congr Submonoid.topEquiv.toEquiv] using bijOn_pow_Iio_card_powers a
+
+end Powers
