@@ -3,15 +3,17 @@ Copyright (c) 2026 Marcelo Lynch. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Marcelo Lynch
 -/
+module
 
-import Cache.Cli
-import Cache.Requests
-import Cache.Location
-import Cache.Marker
-import Cache.Upload
-import Cache.Query
-import Cache.Warning
-import Cache.Lean
+public import Cache.Cli
+public import Cache.Hashing
+public import Cache.Lean
+public import Cache.Location
+public import Cache.Marker
+public import Cache.Query
+public import Cache.Requests
+public import Cache.Upload
+public import Cache.Warning
 
 /-!
 # Unit tests for the cache CLI
@@ -30,6 +32,10 @@ These tests cover the pure logic of the cache system, including:
 - The two retry-flag tiers (`curlRetryArgs`)
 - Failure-line diagnostics (`splitWriteOut`, `transferDiagnostics`)
 - Utility functions (URL extraction, filename hashing, etc.)
+- Module selection for `get` with a module of a downstream project
+  (`getHashMemo`, `filterByRootModules`)
+- Module arguments whose root is also a directory of a dependency
+  (`leanModulesFromSpec`)
 
 Anything that touches the network is left to CI, which exercises the
 `cache get`/`put` paths end-to-end on real containers. The unit tests spawn
@@ -488,6 +494,59 @@ def test_hash_roundtrip : IO Unit := do
 
 end RoundTrip
 
+section ModuleSelection
+
+open Cache.Hashing in
+/-- `get` with a downstream module `Down.Top` and the cache module `Archive.Foo`, which is
+outside the closure of `Mathlib`. The `partial` scenario of `Cache/test/downstream.sh` checks
+the common case against the real cache. Here, `Down.Top` imports:
+* through `Down.Mid`, `Batteries.X`, which is outside the closure of `Mathlib`, and its
+  import `Batteries.Z`, which is inside;
+* the unknown module `Nowhere.Y`. -/
+def test_filterByRootModules_downstream : IO Unit := do
+  IO.println "module selection (filterByRootModules):"
+  let dir ← IO.FS.createTempDir
+  try
+    for (path, content) in [("lakefile.lean", ""), ("lean-toolchain", ""),
+        ("lake-manifest.json", ""), ("Mathlib.lean", "import Mathlib.B\nimport Batteries.Z\n"),
+        ("Mathlib/B.lean", ""), ("Batteries/X.lean", "import Batteries.Z\n"),
+        ("Batteries/Z.lean", ""), ("Archive/Foo.lean", ""),
+        ("Down/Top.lean", "import Down.Mid\nimport Mathlib.B\n"),
+        ("Down/Mid.lean", "import Batteries.X\nimport Nowhere.Y\n")] do
+      let file := dir / path
+      if let some parent := file.parent then IO.FS.createDirAll parent
+      IO.FS.writeFile file content
+    let roots := [`Down.Top, `Archive.Foo]
+    let files := roots.map fun mod => (mod, Lean.modToFilePath dir mod "lean")
+    let memo ← withSuppressedOutput <| ReaderT.run (getHashMemo (.ofList files))
+      { mathlibDepPath := dir, srcSearchPath := [dir] }
+    let selected := memo.filterByRootModules roots
+    assertEq "get selects the closure of Archive.Foo and what both Down.Top and Mathlib import"
+      (toString ["Archive.Foo", "Batteries.Z", "Mathlib.B"])
+      (toString (selected.keys.map toString).mergeSort)
+  finally
+    IO.FS.removeDirAll dir
+
+/-- A glob resolves to the downstream package `Down` in `root`, also when the dependency `dep`
+before it in the search path has a directory `Down/` (see `findWithExtBase`). -/
+def test_leanModulesFromSpec_shadowedRoot : IO Unit := do
+  IO.println "module arguments (leanModulesFromSpec):"
+  let dir ← IO.FS.createTempDir
+  try
+    let (dep, root) := (dir / "dep", dir / "root")
+    for path in [dep / "Down" / "Down" / "Top.lean", root / "Down.lean",
+        root / "Down" / "Top.lean"] do
+      if let some parent := path.parent then IO.FS.createDirAll parent
+      IO.FS.writeFile path ""
+    let mods ← withSuppressedOutput <| Cache.IO.leanModulesFromSpec [dep, root] "Down.+"
+    assertEq "Down.+ walks the folder of the downstream package"
+      (toString [(`Down.Top, (root / "Down" / "Top.lean").toString)])
+      (toString (mods.toOption.getD #[] |>.toList.map fun (mod, file) => (mod, file.toString)))
+  finally
+    IO.FS.removeDirAll dir
+
+end ModuleSelection
+
 section Marker
 
 /-- URL shape of the per-SHA marker that `cache put` writes and `cache query`
@@ -842,6 +901,13 @@ def test_missingFilesLines : IO Unit := do
   assertTrue "fork hint points at cache query" (containsSub fork "lake exe cache query")
   assertTrue "fork hint points at --scope" (containsSub fork "lake exe cache get --scope=")
   assertTrue "fork hint states the trust consequence" (containsSub fork "trusting the artifacts")
+  assertTrue "fork hint omits --repo when none was passed" (!containsSub fork "--repo=")
+  let forkRepo := "\n".intercalate
+    (missingFilesForkLines "alice/mathlib4" "cafe0123" 7 (some "bob/mathlib4"))
+  assertTrue "fork hint repeats --repo in cache query"
+    (containsSub forkRepo "lake exe cache query --repo=bob/mathlib4")
+  assertTrue "fork hint repeats --repo in cache get"
+    (containsSub forkRepo "lake exe cache get --repo=bob/mathlib4 --scope=")
   let generic := "\n".intercalate (missingFilesGenericLines 7)
   assertTrue "generic warning reports the miss count" (containsSub generic "7 file(s)")
   assertTrue "generic warning explains divergence" (containsSub generic "diverged from upstream")
@@ -1820,6 +1886,16 @@ def test_monitorCurl_carries_decomp_state : IO Unit := do
   assertTrue "the decompressed counter survives the round" (s.decomp.decompressed == 42)
   assertTrue "the decompFailed counter survives the round" (s.decomp.decompFailed == 1)
 
+/-- A curl run that exits 0 without a report for every transfer counts the missing
+reports as failures. -/
+def test_monitorCurl_counts_unreported_transfers : IO Unit := do
+  IO.println "monitorCurl counts unreported transfers as failed:"
+  let (s, _) ← withSuppressedOutput <|
+    monitorCurl #["--version"] 3 "Uploaded" "speed_upload"
+      (classifyUpload · · true)
+  assertTrue "no transfer reported" (s.done == 0 && s.success == 0)
+  assertTrue "the unreported transfers count as failed" (s.failed == 3)
+
 end DecompPipeline
 
 section TransferDiagnostics
@@ -1910,6 +1986,8 @@ def runAll : IO Unit := do
   test_isRemoteURL
   test_UInt64_asLTar
   test_hash_roundtrip
+  test_filterByRootModules_downstream
+  test_leanModulesFromSpec_shadowedRoot
   test_markerURL
   test_markerProbeURL
   test_getRepoScope
@@ -1953,6 +2031,7 @@ def runAll : IO Unit := do
   test_readLocationsFrom
   test_finalizeDecomp
   test_monitorCurl_carries_decomp_state
+  test_monitorCurl_counts_unreported_transfers
   test_splitWriteOut
   test_curlGetWriteOut_real_curl
   test_transferDiagnostics
@@ -1960,7 +2039,7 @@ def runAll : IO Unit := do
 end Cache.Test
 
 open Cache Cache.Test Cache.Requests in
-def main : IO UInt32 := do
+public def main : IO UInt32 := do
   runAll
   let n ← failures.get
   if n == 0 then

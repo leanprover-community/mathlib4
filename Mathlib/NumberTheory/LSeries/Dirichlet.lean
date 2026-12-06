@@ -40,8 +40,7 @@ open scoped LSeries.notation
 /-- `δ` is the function underlying the arithmetic function `1`. -/
 lemma ArithmeticFunction.one_eq_delta : ↗(1 : ArithmeticFunction ℂ) = δ := by
   ext
-  simp [one_apply, LSeries.delta]
-
+  simp [ArithmeticFunction.one_apply, LSeries.delta]
 
 section Moebius
 
@@ -81,7 +80,6 @@ lemma abscissaOfAbsConv_moebius : abscissaOfAbsConv ↗μ = 1 := by
 end ArithmeticFunction
 
 end Moebius
-
 
 /-!
 ### L-series of Dirichlet characters
@@ -160,11 +158,15 @@ lemma modZero_eq_delta {χ : DirichletCharacter ℂ 0} : ↗χ = δ := by
   have : ¬ IsUnit (n : ZMod 0) := fun h ↦ hn' <| ZMod.eq_one_of_isUnit_natCast h
   simp_all [χ.map_nonunit this, delta]
 
+/-- A Dirichlet character mod `1` takes the value `1` everywhere. This is the pointwise form;
+the functional form is `modOne_eq_one` below. -/
+@[simp] lemma modOne_eq_one' {R : Type*} [CommMonoidWithZero R] {χ : DirichletCharacter R 1}
+    (y : ZMod 1) : χ y = 1 := by
+  rw [χ.level_one, MulChar.one_apply (isUnit_of_subsingleton _)]
+
 /-- The Dirichlet character mod `1` corresponds to the constant function `1`. -/
 lemma modOne_eq_one {R : Type*} [CommMonoidWithZero R] {χ : DirichletCharacter R 1} :
-    ((χ ·) : ℕ → R) = 1 := by
-  ext
-  rw [χ.level_one, MulChar.one_apply (isUnit_of_subsingleton _), Pi.one_apply]
+    ((χ ·) : ℕ → R) = 1 := funext fun _ ↦ modOne_eq_one' _
 
 lemma LSeries_modOne_eq : L ↗χ₁ = L 1 :=
   congr(L $modOne_eq_one)
@@ -220,7 +222,6 @@ lemma LSeries.mul_mu_eq_one {N : ℕ} (χ : DirichletCharacter ℂ N) {s : ℂ}
           LSeriesSummable_mul χ <| ArithmeticFunction.LSeriesSummable_moebius_iff.mpr hs,
     convolution_mul_moebius, LSeries_delta, Pi.one_apply]
 
-
 /-!
 ### L-series of Dirichlet characters do not vanish on re s > 1
 -/
@@ -231,7 +232,6 @@ lemma LSeries_ne_zero_of_one_lt_re {N : ℕ} (χ : DirichletCharacter ℂ N) {s 
   fun h ↦ by simpa [h] using LSeries.mul_mu_eq_one χ hs
 
 end DirichletCharacter
-
 
 section zeta
 
@@ -252,7 +252,6 @@ lemma LSeries.abscissaOfAbsConv_one : abscissaOfAbsConv 1 = 1 :=
 /-- The `LSeries` of the constant sequence `1` converges at `s` if and only if `re s > 1`. -/
 theorem LSeriesSummable_one_iff {s : ℂ} : LSeriesSummable 1 s ↔ 1 < s.re :=
   modOne_eq_one (χ := χ₁) ▸ LSeriesSummable_iff one_ne_zero χ₁
-
 
 namespace ArithmeticFunction
 
@@ -338,7 +337,7 @@ lemma riemannZeta_pos_of_one_lt {x : ℝ} (hx : 1 < x) : 0 < riemannZeta x := by
   have hx' : 1 < (x : ℂ).re := by simpa using hx
   rw [← LSeries_one_eq_riemannZeta hx']
   refine LSeries.positive (fun _ ↦ by simp) (by simp) ?_
-  simpa [LSeries.abscissaOfAbsConv_one] using (by exact_mod_cast hx : (1 : EReal) < x)
+  simpa [LSeries.abscissaOfAbsConv_one] using (mod_cast hx : (1 : EReal) < x)
 
 /-- The real part of the Riemann zeta function is positive for real arguments greater than 1. -/
 lemma riemannZeta_re_pos_of_one_lt {x : ℝ} (hx : 1 < x) : 0 < (riemannZeta x).re :=
@@ -351,7 +350,6 @@ lemma riemannZeta_im_eq_zero_of_one_lt {x : ℝ} (hx : 1 < x) : (riemannZeta x).
 end ComplexOrderLemmas
 
 end zeta
-
 
 section vonMangoldt
 
@@ -379,7 +377,7 @@ lemma convolution_vonMangoldt_const_one : ↗Λ ⍟ 1 = ↗Complex.log :=
 /-- The L-series of the von Mangoldt function `Λ` converges at `s` when `re s > 1`. -/
 lemma LSeriesSummable_vonMangoldt {s : ℂ} (hs : 1 < s.re) : LSeriesSummable ↗Λ s := by
   have hf := LSeriesSummable_logMul_of_lt_re
-    (show abscissaOfAbsConv 1 < s.re by rw [abscissaOfAbsConv_one]; exact_mod_cast hs)
+    (show abscissaOfAbsConv 1 < s.re by rw [abscissaOfAbsConv_one]; exact mod_cast hs)
   rw [LSeriesSummable, ← summable_norm_iff] at hf ⊢
   refine hf.of_nonneg_of_le (fun _ ↦ norm_nonneg _) (fun n ↦ norm_term_le s ?_)
   have hΛ : ‖↗Λ n‖ ≤ ‖Complex.log n‖ := by
