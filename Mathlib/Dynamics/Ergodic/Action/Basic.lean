@@ -61,6 +61,13 @@ theorem aeconst_of_forall_preimage_smul_ae_eq [SMul G α] [ErgodicSMul G α μ] 
   refine .trans (.trans ?_ (h g)) hst
   exact tendsto_smul_ae _ _ hst.symm
 
+@[to_additive]
+theorem ergodicSMul_iff₀ [SMul G α] :
+    ErgodicSMul G α μ ↔ SMulInvariantMeasure G α μ ∧ ∀ {s : Set α}, NullMeasurableSet s μ →
+      (∀ g : G, (g • ·) ⁻¹' s =ᵐ[μ] s) → EventuallyEmptyOrUniv s (ae μ) :=
+  ⟨fun _ ↦ ⟨inferInstance, aeconst_of_forall_preimage_smul_ae_eq G⟩,
+    fun ⟨_, h⟩ ↦ ⟨fun hs ↦ h hs.nullMeasurableSet⟩⟩
+
 section Group
 
 variable [Group G] [MulAction G α] [ErgodicSMul G α μ] {s : Set α}
@@ -84,13 +91,13 @@ theorem _root_.ErgodicSMul.of_aestabilizer [Group G] [MulAction G α] [SMulInvar
   ⟨fun hm hs ↦ h _ hm <| (Subgroup.eq_top_iff' _).2 fun g ↦ by
     simpa only [preimage_smul_inv] using! hs g⁻¹⟩
 
-theorem ergodicSMul_iterateMulAct {f : α → α} (hf : Measurable f) :
+theorem ergodicSMul_iterateMulAct {f : α → α} (hf : AEMeasurable f μ) :
     ErgodicSMul (IterateMulAct f) α μ ↔ Ergodic f μ := by
-  simp only [ergodicSMul_iff, smulInvariantMeasure_iterateMulAct, hf]
+  simp only [ergodicSMul_iff₀, smulInvariantMeasure_iterateMulAct hf]
   refine ⟨fun ⟨h₁, h₂⟩ ↦ .of_preimage_eq h₁ fun s htm hs ↦ ?_, fun h ↦ ⟨h.toMeasurePreserving, ?_⟩⟩
   · refine h₂ htm fun n ↦ ?_
     exact (Function.IsFixedPt.preimage_iterate hs n.val).eventuallyEqSet
   · intro s hm hs
-    exact h.quasiErgodic.aeconst_set hm.nullMeasurableSet <| hs (.mk 1)
+    exact h.quasiErgodic.aeconst_set hm <| hs (.mk 1)
 
 end MeasureTheory
