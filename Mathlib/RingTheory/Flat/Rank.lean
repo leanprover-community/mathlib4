@@ -9,6 +9,7 @@ public import Mathlib.RingTheory.RingHom.Flat
 public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 
 import Mathlib.LinearAlgebra.Trace
+import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 
 /-!
 # Results for the rank of a finite flat algebra
