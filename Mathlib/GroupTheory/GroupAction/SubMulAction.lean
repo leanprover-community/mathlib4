@@ -470,6 +470,26 @@ theorem compl_def (s : SubMulAction R M) : sᶜ.carrier = (s : Set M)ᶜ := rfl
 
 end MulActionGroup
 
+section Subgroup
+
+variable {G α : Type*} [Group G] {H : Subgroup G} [MulAction H α] (p : SubMulAction H α)
+
+/-- Shortcut instance: without it, `SMul H p` is found through the scalar tower instance
+`smul'`. -/
+@[to_additive /-- Shortcut instance: without it, `VAdd H p` is found through the scalar tower
+instance `vadd'`. -/]
+instance : SMul H p :=
+  p.smul'
+
+/-- Shortcut instance: without it, `MulAction H p` is found only after a failing search for an
+action of the ambient group `G` on `p`. -/
+@[to_additive /-- Shortcut instance: without it, `AddAction H p` is found only after a failing
+search for an action of the ambient additive group `G` on `p`. -/]
+instance : MulAction H p :=
+  p.mulAction
+
+end Subgroup
+
 section Module
 
 variable [Semiring R] [AddCommMonoid M]
