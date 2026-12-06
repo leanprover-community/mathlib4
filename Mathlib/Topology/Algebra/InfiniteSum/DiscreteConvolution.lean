@@ -46,12 +46,18 @@ The `mul/add` distinction refers to the index monoid `M`: multiplicative sums ov
 * `ConvolutionExistsAt.smul_convolution`, `ConvolutionExistsAt.convolution_smul`:
   scalar multiplication
 * `convolution_comm`: commutativity for symmetric bilinear maps over commutative monoids
+* `convolution_assoc_at`, `convolution_assoc`: associativity for compatible bilinear maps when
+  the family `L₂ (L (f a) (g b)) (h c)` indexed by the triples `(a, b, c)` with `a * b * c = x`
+  is summable
 * `convolution_eq_sum_mulAntidiagonal`: finite-sum formula when the index monoid has
   `Finset.HasMulAntidiagonal`
 * `single_ringConvolution`, `ringConvolution_single`: identity laws for multiplication convolution
 * `ringConvolution_add`, `add_ringConvolution`: distributivity over addition
 * `smul_ringConvolution`, `ringConvolution_smul`: external scalar multiplication
 * `ringConvolution_comm`: commutativity when both the indices and values are commutative
+* `ringConvolution_assoc_at`, `ringConvolution_assoc`: associativity for associative coefficient
+  multiplication when the family `f a * g b * h c` indexed by the triples `(a, b, c)` with
+  `a * b * c = x` is summable
 
 ## Notation
 
@@ -293,6 +299,90 @@ theorem convolution_comm (L : E →ₗ[S] E →ₗ[S] E) (f g : M → E) (hL : �
 
 end CommMonoid
 
+/-! ### Associativity -/
+
+section Associativity
+
+variable [Monoid M]
+
+/-- The triples `(a, b, c)` with `a * b * c = x` are in bijection with the nested fibers,
+grouping as `(a * b) * c`. -/
+@[to_additive /-- The triples `(a, b, c)` with `a + b + c = x` are in bijection with the nested
+  fibers, grouping as `(a + b) + c`. -/]
+private def mulFiber_tripleEquivLeft (x : M) :
+    {t : M × M × M // t.1 * t.2.1 * t.2.2 = x} ≃ (Σ ab : mulFiber x, mulFiber ab.val.1) where
+  toFun := fun ⟨⟨a, b, c⟩, _⟩ => ⟨⟨⟨a * b, c⟩, by grind⟩, ⟨⟨a, b⟩, by grind⟩⟩
+  invFun := fun ⟨⟨⟨_, c⟩, _⟩, ⟨⟨a, b⟩, _⟩⟩ => ⟨⟨a, b, c⟩, by grind⟩
+  left_inv := fun ⟨⟨_, _, _⟩, _⟩ => rfl
+  right_inv := by grind
+
+/-- The triples `(a, b, c)` with `a * b * c = x` are in bijection with the nested fibers,
+grouping as `a * (b * c)`. -/
+@[to_additive /-- The triples `(a, b, c)` with `a + b + c = x` are in bijection with the nested
+  fibers, grouping as `a + (b + c)`. -/]
+private def mulFiber_tripleEquivRight (x : M) :
+    {t : M × M × M // t.1 * t.2.1 * t.2.2 = x} ≃ (Σ ab : mulFiber x, mulFiber ab.val.2) where
+  toFun := fun ⟨⟨a, b, c⟩, _⟩ => ⟨⟨⟨a, b * c⟩, by grind⟩, ⟨⟨b, c⟩, by grind⟩⟩
+  invFun := fun ⟨⟨⟨a, _⟩, _⟩, ⟨⟨b, c⟩, _⟩⟩ => ⟨⟨a, b, c⟩, by grind⟩
+  left_inv := fun ⟨⟨_, _, _⟩, _⟩ => rfl
+  right_inv := by grind
+
+variable {E'' G : Type*}
+variable [CommSemiring S] [AddCommMonoid E] [AddCommMonoid E'] [AddCommMonoid E'']
+variable [AddCommMonoid F] [AddCommMonoid F'] [AddCommMonoid G]
+variable [Module S E] [Module S E'] [Module S E''] [Module S F] [Module S F'] [Module S G]
+variable [TopologicalSpace F] [TopologicalSpace F'] [TopologicalSpace G]
+variable [T3Space G] [ContinuousAdd G]
+
+/-- Convolution is associative at `x` when the bilinear pairings are compatible, the inner
+convolutions exist, and the family of products `L₂ (L (f a) (g b)) (h c)` indexed by the
+triples `(a, b, c)` with `a * b * c = x` is summable. The compatibility equation expresses the
+associator diagram for the pairings. -/
+@[to_additive (dont_translate := S E E' E'' F F' G) addConvolution_assoc_at
+  /-- Additive convolution is associative at `x` when the bilinear pairings are compatible, the
+  inner convolutions exist, and the family of products `L₂ (L (f a) (g b)) (h c)` indexed by
+  the triples `(a, b, c)` with `a + b + c = x` is summable. -/]
+theorem convolution_assoc_at
+    (L : E →ₗ[S] E' →ₗ[S] F) (L₂ : F →ₗ[S] E'' →ₗ[S] G)
+    (L₃ : E →ₗ[S] F' →ₗ[S] G) (L₄ : E' →ₗ[S] E'' →ₗ[S] F')
+    (hL : ∀ a b c, L₂ (L a b) c = L₃ a (L₄ b c))
+    (hL₂ : ∀ c, Continuous (L₂.flip c)) (hL₃ : ∀ a, Continuous (L₃ a))
+    (f : M → E) (g : M → E') (h : M → E'') (x : M)
+    (hfg : ∀ ab : mulFiber x, ConvolutionExistsAt L f g ab.val.1)
+    (hgh : ∀ ab : mulFiber x, ConvolutionExistsAt L₄ g h ab.val.2)
+    (hsum : Summable fun t : {t : M × M × M // t.1 * t.2.1 * t.2.2 = x} =>
+      L₂ (L (f t.val.1) (g t.val.2.1)) (h t.val.2.2)) :
+    ((f ⋆[L] g) ⋆[L₂] h) x = (f ⋆[L₃] (g ⋆[L₄] h)) x := by
+  have hleft := (mulFiber_tripleEquivLeft x).symm.hasSum_iff.mpr hsum.hasSum
+  have hright := (mulFiber_tripleEquivRight x).symm.hasSum_iff.mpr hsum.hasSum
+  exact (hleft.sigma fun ab => (hfg ab).hasSum.map (L₂.flip (h ab.val.2)) (hL₂ _)).tsum_eq.trans
+    (hright.sigma fun ab =>
+      ((hgh ab).hasSum.map (L₃ (f ab.val.1)) (hL₃ _)).congr_fun fun _ => hL ..).tsum_eq.symm
+
+/-- Convolution is associative for compatible bilinear pairings when the inner convolutions
+exist and, at every point `x`, the family of products `L₂ (L (f a) (g b)) (h c)` indexed by
+the triples `(a, b, c)` with `a * b * c = x` is summable. -/
+@[to_additive (dont_translate := S E E' E'' F F' G) addConvolution_assoc
+  /-- Additive convolution is associative for compatible bilinear pairings when the inner
+  convolutions exist and, at every point `x`, the family of products
+  `L₂ (L (f a) (g b)) (h c)` indexed by the triples `(a, b, c)` with `a + b + c = x` is
+  summable. -/]
+theorem convolution_assoc
+    (L : E →ₗ[S] E' →ₗ[S] F) (L₂ : F →ₗ[S] E'' →ₗ[S] G)
+    (L₃ : E →ₗ[S] F' →ₗ[S] G) (L₄ : E' →ₗ[S] E'' →ₗ[S] F')
+    (hL : ∀ a b c, L₂ (L a b) c = L₃ a (L₄ b c))
+    (hL₂ : ∀ c, Continuous (L₂.flip c)) (hL₃ : ∀ a, Continuous (L₃ a))
+    (f : M → E) (g : M → E') (h : M → E'')
+    (hfg : ConvolutionExists L f g) (hgh : ConvolutionExists L₄ g h)
+    (hsum : ∀ x, Summable fun t : {t : M × M × M // t.1 * t.2.1 * t.2.2 = x} =>
+      L₂ (L (f t.val.1) (g t.val.2.1)) (h t.val.2.2)) :
+    (f ⋆[L] g) ⋆[L₂] h = f ⋆[L₃] (g ⋆[L₄] h) := by
+  ext x
+  exact convolution_assoc_at L L₂ L₃ L₄ hL hL₂ hL₃ f g h x
+    (fun ab => hfg ab.val.1) (fun ab => hgh ab.val.2) (hsum x)
+
+end Associativity
+
 /-! ### Convolution with Multiplication -/
 
 section RingConvolution
@@ -395,6 +485,44 @@ lemma ringConvolution_comm (f g : M → R) :
   simpa only [ringConvolution] using convolution_comm (.mul ℕ R) f g (by simp [mul_comm])
 
 end RingConvolutionCommutativity
+
+section RingConvolutionAssociativity
+
+variable [Monoid M] [NonUnitalSemiring R]
+variable [TopologicalSpace R] [T3Space R] [ContinuousAdd R] [SeparatelyContinuousMul R]
+
+/-- Multiplication convolution is associative at `x` when the inner convolutions exist and
+the family of products `f a * g b * h c` indexed by the triples `(a, b, c)` with
+`a * b * c = x` is summable. -/
+@[to_additive (dont_translate := R) addRingConvolution_assoc_at
+  /-- Additive-index multiplication convolution is associative at `x` when the inner
+  convolutions exist and the family of products `f a * g b * h c` indexed by the triples
+  `(a, b, c)` with `a + b + c = x` is summable. -/]
+theorem ringConvolution_assoc_at (f g h : M → R) (x : M)
+    (hfg : ∀ ab : mulFiber x, ConvolutionExistsAt (.mul ℕ R) f g ab.val.1)
+    (hgh : ∀ ab : mulFiber x, ConvolutionExistsAt (.mul ℕ R) g h ab.val.2)
+    (hsum : Summable fun t : {t : M × M × M // t.1 * t.2.1 * t.2.2 = x} =>
+      f t.val.1 * g t.val.2.1 * h t.val.2.2) :
+    ((f ⋆ᵣ g) ⋆ᵣ h) x = (f ⋆ᵣ (g ⋆ᵣ h)) x :=
+  convolution_assoc_at (.mul ℕ R) (.mul ℕ R) (.mul ℕ R) (.mul ℕ R)
+    mul_assoc continuous_mul_const continuous_const_mul f g h x hfg hgh hsum
+
+/-- Multiplication convolution is associative when the inner convolutions exist and, at every
+point `x`, the family of products `f a * g b * h c` indexed by the triples `(a, b, c)` with
+`a * b * c = x` is summable. -/
+@[to_additive (dont_translate := R) addRingConvolution_assoc
+  /-- Additive-index multiplication convolution is associative when the inner convolutions
+  exist and, at every point `x`, the family of products `f a * g b * h c` indexed by the
+  triples `(a, b, c)` with `a + b + c = x` is summable. -/]
+theorem ringConvolution_assoc (f g h : M → R)
+    (hfg : ConvolutionExists (.mul ℕ R) f g) (hgh : ConvolutionExists (.mul ℕ R) g h)
+    (hsum : ∀ x, Summable fun t : {t : M × M × M // t.1 * t.2.1 * t.2.2 = x} =>
+      f t.val.1 * g t.val.2.1 * h t.val.2.2) :
+    (f ⋆ᵣ g) ⋆ᵣ h = f ⋆ᵣ (g ⋆ᵣ h) :=
+  convolution_assoc (.mul ℕ R) (.mul ℕ R) (.mul ℕ R) (.mul ℕ R)
+    mul_assoc continuous_mul_const continuous_const_mul f g h hfg hgh hsum
+
+end RingConvolutionAssociativity
 
 section RingConvolutionFinite
 
