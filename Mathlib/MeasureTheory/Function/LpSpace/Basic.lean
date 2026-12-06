@@ -102,13 +102,13 @@ def Lp {α} (E : Type*) {m : MeasurableSpace α} [NormedAddCommGroup E] (p : ℝ
     (μ : Measure α := by volume_tac) : AddSubgroup (α →ₘ[μ] E) where
   carrier := { f | inhmgELpNorm f p μ < ∞ }
   zero_mem' := by
-    rw [Set.mem_ofPred_eq, inhmgELpNorm_congr_ae AEEqFun.coeFn_zero, inhmgELpNorm_zero]
+    rw [Set.mem_ofPred, inhmgELpNorm_congr_ae AEEqFun.coeFn_zero, inhmgELpNorm_zero]
     exact ENNReal.zero_lt_top
   add_mem' {f g} hf hg := by
-    rw [Set.mem_ofPred_eq, inhmgELpNorm_congr_ae (AEEqFun.coeFn_add f g)]
+    rw [Set.mem_ofPred, inhmgELpNorm_congr_ae (AEEqFun.coeFn_add f g)]
     exact MemLp.add hf hg
   neg_mem' {f} hf := by
-    rw [Set.mem_ofPred_eq, inhmgELpNorm_congr_ae (AEEqFun.coeFn_neg f)]
+    rw [Set.mem_ofPred, inhmgELpNorm_congr_ae (AEEqFun.coeFn_neg f)]
     exact MemLp.neg hf
 
 /-- `α →₁[μ] E` is the type of `L¹` or integrable functions from `α` to `E`. -/
