@@ -87,9 +87,10 @@ theorem hom_antipode {A B : C} [HopfObj A] [HopfObj B] (f : A ⟶ B) [IsBimonHom
   -- We show these elements are equal by exhibiting an element in the convolution algebra
   -- between `A` (as a comonoid) and `B` (as a monoid),
   -- such that the LHS is a left inverse, and the RHS is a right inverse.
-  refine congr(Conv.hom $(left_inv_eq_right_inv
-    (a := (⟨f⟩ : Conv A B)) (b := ⟨_⟩) (c := ⟨_⟩) ?_ ?_)) <;>
-    apply Conv.ext <;> simp only [Conv.hom_mul, Conv.hom_one]
+  suffices h : (⟨f ≫ 𝒮⟩ : Conv A B) =
+      ⟨𝒮 ≫ f⟩ from congr(Conv.hom $h)
+  apply left_inv_eq_right_inv (a := ⟨f⟩) <;>
+    ext <;> simp only [Conv.hom_mul, Conv.hom_one]
   · simp only [comp_whiskerRight, Category.assoc]
     slice_lhs 3 4 =>
       rw [← whisker_exchange]
@@ -254,9 +255,10 @@ theorem antipode_comul₂ (A : C) [HopfObj A] :
 theorem antipode_comul (A : C) [HopfObj A] :
     𝒮[A] ≫ Δ[A] = Δ[A] ≫ (β_ _ _).hom ≫ (𝒮[A] ⊗ₘ 𝒮[A]) := by
   -- Again, it is a "left inverse equals right inverse" argument in the convolution monoid.
-  refine congr(Conv.hom $(left_inv_eq_right_inv
-    (a := (⟨Δ[A]⟩ : Conv A (A ⊗ A))) (b := ⟨_⟩) (c := ⟨_⟩) ?_ ?_)) <;>
-    apply Conv.ext <;> simp only [Conv.hom_mul, Conv.hom_one]
+  suffices h : (⟨𝒮[A] ≫ Δ[A]⟩ : Conv A (A ⊗ A)) =
+      ⟨Δ[A] ≫ (β_ _ _).hom ≫ (𝒮[A] ⊗ₘ 𝒮[A])⟩ from congr(Conv.hom $h)
+  apply left_inv_eq_right_inv (a := ⟨Δ[A]⟩) <;>
+    ext <;> simp only [Conv.hom_mul, Conv.hom_one]
   · simp only [comp_whiskerRight, tensor_whiskerLeft, MonObj.tensorObj.mul_def, Category.assoc,
       MonObj.tensorObj.one_def]
     simp only [tensorμ]
@@ -411,9 +413,10 @@ theorem mul_antipode₂ (A : C) [HopfObj A] :
 theorem mul_antipode (A : C) [HopfObj A] :
     μ[A] ≫ 𝒮[A] = (𝒮[A] ⊗ₘ 𝒮[A]) ≫ (β_ _ _).hom ≫ μ[A] := by
   -- Again, it is a "left inverse equals right inverse" argument in the convolution monoid.
-  refine congr(Conv.hom $(left_inv_eq_right_inv
-    (a := (⟨μ[A]⟩ : Conv (A ⊗ A) A)) (b := ⟨_⟩) (c := ⟨_⟩) ?_ ?_)) <;>
-    apply Conv.ext <;> simp only [Conv.hom_mul, Conv.hom_one]
+  suffices h : (⟨μ[A] ≫ 𝒮[A]⟩ : Conv (A ⊗ A) A) =
+      ⟨(𝒮[A] ⊗ₘ 𝒮[A]) ≫ (β_ _ _).hom ≫ μ[A]⟩ from congr(Conv.hom $h)
+  apply left_inv_eq_right_inv (a := ⟨μ[A]⟩) <;>
+    ext <;> simp only [Conv.hom_mul, Conv.hom_one]
   · -- Unfold the algebra structure in the convolution monoid,
     -- then `simp?, simp only [tensor_μ], simp?`.
     simp only [Comon.tensorObj_comul, whiskerRight_tensor, comp_whiskerRight, Category.assoc,
@@ -434,9 +437,10 @@ In a commutative Hopf algebra, the antipode squares to the identity.
 theorem antipode_antipode (A : C) [HopfObj A] (comm : (β_ _ _).hom ≫ μ[A] = μ[A]) :
     𝒮[A] ≫ 𝒮[A] = 𝟙 A := by
   -- Again, it is a "left inverse equals right inverse" argument in the convolution monoid.
-  refine congr(Conv.hom $(left_inv_eq_right_inv
-    (a := (⟨𝒮[A]⟩ : Conv A A)) (b := ⟨_⟩) (c := ⟨_⟩) ?_ ?_)) <;>
-    apply Conv.ext <;> simp only [Conv.hom_mul, Conv.hom_one]
+  suffices h : (⟨𝒮[A] ≫ 𝒮[A]⟩ : Conv A A) =
+      ⟨𝟙 A⟩ from congr(Conv.hom $h)
+  apply left_inv_eq_right_inv (a := ⟨𝒮[A]⟩) <;>
+    ext <;> simp only [Conv.hom_mul, Conv.hom_one]
   · -- Unfold the algebra structure in the convolution monoid,
     -- then `simp?`.
     simp only [comp_whiskerRight, Category.assoc]
