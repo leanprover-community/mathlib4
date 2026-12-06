@@ -15,7 +15,7 @@ import Mathlib.RingTheory.PowerSeries.Ideal
 /-!
 # Power Series over Regular Local Ring
 
-In this file we proved that power series and finite variable multi-variable power series
+In this file we prove that power series and finite variable multi-variable power series
 over regular local rings are again regular.
 
 -/
