@@ -26,11 +26,9 @@ instance instBot : Bot (PartialOrder α) where
   bot.le_trans _ _ _ := Eq.trans
   bot.le_antisymm _ _ h _ := h
 
-@[simp] theorem bot_le_iff_eq {x y : α} : (⊥ : PartialOrder α).le x y ↔ x = y :=
-  Iff.rfl
+@[simp] theorem bot_le_iff_eq {x y : α} : (⊥ : PartialOrder α).le x y ↔ x = y := Iff.rfl
 
 instance isDiscreteOrder_bot : @IsDiscreteOrder α ⊥ :=
-  @IsDiscreteOrder.mk α (⊥ : PartialOrder α)
-    (by intro a b hab; exact hab)
+  @IsDiscreteOrder.mk α (⊥ : PartialOrder α) (fun _ _ hab ↦ hab)
 
 end PartialOrder
