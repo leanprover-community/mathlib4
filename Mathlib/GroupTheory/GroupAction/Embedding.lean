@@ -33,9 +33,11 @@ variable {G G' α β : Type*}
 
 namespace Function.Embedding
 
+-- Defined pointwise, not through `MulAction.toPerm`, so that for `S : Subgroup G` this instance
+-- for `S` agrees at instance transparency with the restriction of this instance for `G`.
 @[to_additive]
 instance smul [Group G] [MulAction G β] : SMul G (α ↪ β) :=
-  ⟨fun g f => f.trans (MulAction.toPerm g).toEmbedding⟩
+  ⟨fun g f ↦ ⟨fun a ↦ g • f a, (MulAction.injective g).comp f.injective⟩⟩
 
 @[to_additive]
 instance [Group G] [MulAction G β] : IsSMulApply G (α ↪ β) where
