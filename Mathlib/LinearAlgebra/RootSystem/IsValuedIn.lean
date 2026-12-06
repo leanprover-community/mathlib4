@@ -11,7 +11,7 @@ import Mathlib.Algebra.Algebra.Rat
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.LinearAlgebra.PerfectPairing.Restrict
 import Mathlib.LinearAlgebra.Span.TensorProduct
-import Mathlib.RingTheory.Flat.TorsionFree
+import Mathlib.RingTheory.Flat.Localization
 
 /-!
 # Root pairings taking values in a subring
@@ -362,6 +362,7 @@ lemma finrank_rootSpanIn_int [Finite ι] [CharZero L] [Q.IsCrystallographic] :
   let _i : Module ℚ M := .compHom M (algebraMap ℚ L)
   let _i : Module ℚ N := .compHom N (algebraMap ℚ L)
   have _i : HasUniqueDiv M := .of_isTorsionFree L M
+  have : Module.Flat ℤ ℚ := IsLocalization.flat ℚ (nonZeroDivisors ℤ)
   rw [← Submodule.finrank_span_eq_finrank_span ℤ ℚ, ← Q.finrank_rootSpanIn ℚ]
 
 @[simp]
