@@ -489,7 +489,7 @@ lemma addVal_eq_iff_associated (x y : R) :
     · simp_all only [AddValuation.map_zero]
       rw [addVal_eq_top_iff.mp h.symm]
     by_cases hy : y = 0
-    · simp_all only [AddValuation.map_zero, associated_zero_iff_eq_zero]
+    · simp_all only [AddValuation.map_zero, associated_zero_iff]
       exact hx (addVal_eq_top_iff.mp h)
     obtain ⟨ϖ, hϖ⟩ := exists_irreducible R
     obtain ⟨m, α, hx'⟩ := eq_unit_mul_pow_irreducible hx hϖ
@@ -546,6 +546,10 @@ theorem idealOrderIsoENat_symm_apply_coe_of_irreducible (n : ℕ) {ϖ : R} (hϖ 
 theorem coheight_pow_maximalIdeal (n : ℕ) : Order.coheight (maximalIdeal R ^ n) = n := by
   simpa only [Order.coheight_toDual, Order.height_enat] using!
     Order.coheight_orderIso (idealOrderIsoENat R).symm (.toDual n)
+
+theorem coheight_bot : Order.coheight (⊥ : Ideal R) = ⊤ := by
+  simpa only [Order.coheight_toDual, Order.height_enat] using!
+    Order.coheight_orderIso (idealOrderIsoENat R).symm (.toDual ⊤)
 
 theorem length_quotient_pow_maximalIdeal (n : ℕ) :
     Module.length R (R ⧸ maximalIdeal R ^ n) = n := by
@@ -642,7 +646,6 @@ def toEuclideanDomain : EuclideanDomain R where
 end toEuclideanDomain
 
 end IsDiscreteValuationRing
-
 
 section
 
