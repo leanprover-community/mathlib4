@@ -43,22 +43,7 @@ open Real
 
 noncomputable section
 
-/-! ### `UnitAddCircle` as the additive version of `Circle` -/
-
-namespace UnitAddCircle
-
-/-- The group structure on `UnitAddCircle`, named so that it can be registered as the additive
-version of `Circle.instCommGroup`. -/
-abbrev instAddCommGroup : AddCommGroup UnitAddCircle := inferInstance
-
-/-- The topology on `UnitAddCircle`, named so that it can be registered as the additive version of
-`Circle.instTopologicalSpace`. -/
-abbrev instTopologicalSpace : TopologicalSpace UnitAddCircle := inferInstance
-
-theorem instIsTopologicalAddGroup : IsTopologicalAddGroup UnitAddCircle := inferInstance
-
-end UnitAddCircle
-
+-- Register `UnitAddCircle` as the additive version of `Circle`, see the implementation notes.
 attribute [to_additive existing] Circle Circle.instCommGroup Circle.instTopologicalSpace
   Circle.instIsTopologicalGroup
 

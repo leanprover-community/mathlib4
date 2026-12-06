@@ -54,6 +54,17 @@ abbrev UnitAddCircle :=
 /-- The product indexed by `d` of copies of the unit circle. -/
 abbrev UnitAddTorus (d : Type*) := d → UnitAddCircle
 
+/-- The group structure on `UnitAddCircle`, named so that it can be registered as the additive
+version of `Circle.instCommGroup`. -/
+abbrev UnitAddCircle.instAddCommGroup : AddCommGroup UnitAddCircle := inferInstance
+
+/-- The topology on `UnitAddCircle`, named so that it can be registered as the additive version of
+`Circle.instTopologicalSpace`. -/
+abbrev UnitAddCircle.instTopologicalSpace : TopologicalSpace UnitAddCircle := inferInstance
+
+theorem UnitAddCircle.instIsTopologicalAddGroup :
+    IsTopologicalAddGroup UnitAddCircle := inferInstance
+
 end UnitAddCircle
 
 namespace ZMod
