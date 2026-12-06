@@ -99,9 +99,10 @@ structure ClassGroup where
 instance : CommGroup (ClassGroup R) :=
   (Equiv.mk ClassGroup.toQuotient ClassGroup.ofQuotient (fun _ => rfl) (fun _ => rfl)).commGroup
 
-/-- The equivalence with the quotient over the canonical fraction field.
-Use `ClassGroup.equiv` to work over an arbitrary fraction field. -/
-def ClassGroup.quotientEquiv : ClassGroup R ≃*
+/-- The equivalence with the stored quotient over `FractionRing R`, given by
+`ClassGroup.toQuotient` and `ClassGroup.ofQuotient`. See `ClassGroup.equiv` for an arbitrary
+fraction field. -/
+def ClassGroup.equivFractionRing : ClassGroup R ≃*
     (FractionalIdeal R⁰ (FractionRing R))ˣ ⧸ (toPrincipalIdeal R (FractionRing R)).range where
   toFun := toQuotient
   invFun := ofQuotient
@@ -114,29 +115,30 @@ modulo the principal submodules (invertible submodules are automatically fractio
 def ClassGroup.mulEquivUnitsSubmoduleQuotRange :
     ClassGroup R ≃*
     (Submodule R (FractionRing R))ˣ ⧸ (Units.map (Submodule.spanSingleton R).toMonoidHom).range :=
-  (quotientEquiv R).trans <| QuotientGroup.congr _ _ unitsMulEquivSubmodule <| by
+  (equivFractionRing R).trans <| QuotientGroup.congr _ _ unitsMulEquivSubmodule <| by
     simp_rw [MonoidHom.range_eq_map, Subgroup.map_map]; congr; ext; simp [unitsMulEquivSubmodule]
 
 variable {R} (K)
 
 /-- Send a nonzero fractional ideal to the corresponding class in the class group. -/
 def ClassGroup.mk : (FractionalIdeal R⁰ K)ˣ →* ClassGroup R :=
-  (quotientEquiv R).symm.toMonoidHom.comp <|
+  (equivFractionRing R).symm.toMonoidHom.comp <|
     (QuotientGroup.mk' (toPrincipalIdeal R (FractionRing R)).range).comp
       (Units.map (FractionalIdeal.canonicalEquiv R⁰ K (FractionRing R)))
 
 variable {K}
 
-private lemma ClassGroup.mk_eq_quotientEquiv_symm (I : (FractionalIdeal R⁰ K)ˣ) :
+private lemma ClassGroup.mk_eq_equivFractionRing_symm (I : (FractionalIdeal R⁰ K)ˣ) :
     ClassGroup.mk K I =
-      (quotientEquiv R).symm ((QuotientGroup.mk' (toPrincipalIdeal R (FractionRing R)).range)
+      (equivFractionRing R).symm ((QuotientGroup.mk' (toPrincipalIdeal R (FractionRing R)).range)
           (Units.map (FractionalIdeal.canonicalEquiv R⁰ K (FractionRing R)) I)) := by
   rfl
 
 theorem ClassGroup.mk_eq_mk {I J : (FractionalIdeal R⁰ <| FractionRing R)ˣ} :
     ClassGroup.mk (FractionRing R) I = ClassGroup.mk (FractionRing R) J ↔
       ∃ x : (FractionRing R)ˣ, I * toPrincipalIdeal R (FractionRing R) x = J := by
-  rw [mk_eq_quotientEquiv_symm, mk_eq_quotientEquiv_symm, (quotientEquiv R).symm.injective.eq_iff,
+  rw [mk_eq_equivFractionRing_symm, mk_eq_equivFractionRing_symm,
+    (equivFractionRing R).symm.injective.eq_iff,
     QuotientGroup.mk'_eq_mk']
   simp [RingEquiv.toMonoidHom_refl, -toPrincipalIdeal_eq_iff]
 
@@ -190,10 +192,12 @@ theorem ClassGroup.induction {P : ClassGroup R → Prop}
         (Units.mapEquiv (canonicalEquiv R⁰ (FractionRing R) K).toMulEquiv I) := by
       simp [← Units.val_inj]
     convert h (Units.mapEquiv (canonicalEquiv R⁰ (FractionRing R) K) I) using 1
-    rw [mk_eq_quotientEquiv_symm]
+    rw [mk_eq_equivFractionRing_symm]
     exact congr(ofQuotient (QuotientGroup.mk $hI))
 
-/-- The definition of the class group does not depend on the choice of field of fractions. -/
+/-- Identify the class group with the quotient of invertible fractional ideals by principal
+ideals over any fraction field `K`. See `ClassGroup.equivFractionRing` for the direct
+equivalence with the quotient stored in `ClassGroup R`. -/
 def ClassGroup.equiv :
     ClassGroup R ≃* (FractionalIdeal R⁰ K)ˣ ⧸ (toPrincipalIdeal R K).range := by
   -- Match the monoid-hom coercion used by `QuotientGroup.congr`.
@@ -215,7 +219,7 @@ def ClassGroup.equiv :
           canonicalEquiv_spanSingleton]
         rfl
       · simp
-  exact (quotientEquiv R).trans <|
+  exact (equivFractionRing R).trans <|
     QuotientGroup.congr (toPrincipalIdeal R (FractionRing R)).range (toPrincipalIdeal R K).range
       (Units.mapEquiv (FractionalIdeal.canonicalEquiv R⁰ (FractionRing R) K).toMulEquiv) this
 
@@ -227,11 +231,11 @@ theorem ClassGroup.equiv_comp_mk (K' : Type*) [Field K'] [Algebra R K'] [IsFract
         (Units.mapEquiv (↑(canonicalEquiv R⁰ K K'))).toMonoidHom := by
   ext I
   simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom]
-  rw [equiv, mk_eq_quotientEquiv_symm]
+  rw [equiv, mk_eq_equivFractionRing_symm]
   simp only [MulEquiv.trans_apply]
   have h (q : (FractionalIdeal R⁰ (FractionRing R))ˣ ⧸ (toPrincipalIdeal R _).range) :
-      quotientEquiv R ((quotientEquiv R).symm q) = q :=
-    (quotientEquiv R).apply_symm_apply q
+      equivFractionRing R ((equivFractionRing R).symm q) = q :=
+    (equivFractionRing R).apply_symm_apply q
   rw [h, QuotientGroup.congr_mk']
   congr
   rw [← Units.val_inj, Units.coe_mapEquiv, Units.coe_mapEquiv, Units.coe_map]
@@ -253,7 +257,8 @@ theorem ClassGroup.mk_comp_canonicalEquiv (K' : Type*) [Field K'] [Algebra R K']
     (mk (R := R) K').comp (Units.map (↑(canonicalEquiv R⁰ K K'))) = mk K := by
   ext I
   simp only [MonoidHom.comp_apply]
-  rw [mk_eq_quotientEquiv_symm, mk_eq_quotientEquiv_symm, (quotientEquiv R).symm.injective.eq_iff,
+  rw [mk_eq_equivFractionRing_symm, mk_eq_equivFractionRing_symm,
+    (equivFractionRing R).symm.injective.eq_iff,
     ← MonoidHom.comp_apply (Units.map _), ← Units.map_comp, ← RingEquiv.toMonoidHom_trans,
       FractionalIdeal.canonicalEquiv_trans_canonicalEquiv]
 
