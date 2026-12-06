@@ -356,7 +356,7 @@ theorem hasTemperateGrowth_one_add_norm_sq_rpow (r : ℝ) :
     Real.contDiffAt_rpow_const <| Or.inl (lt_trans (by norm_num) hx).ne'
   -- We calculate the derivative of `x ^ r`.
   rw [norm_iteratedFDerivWithin_eq_norm_iteratedDerivWithin,
-    iteratedDerivWithin_eq_iteratedDeriv hunique this hx, iteratedDeriv_eq_iterate,
+    iteratedDerivWithin_eq_iteratedDeriv (hunique.uniqueDiffNear hx) this, iteratedDeriv_eq_iterate,
     Real.iter_deriv_rpow_const, norm_mul]
   gcongr 1
   · have : n ∈ Finset.range (N + 1) := by grind

@@ -587,22 +587,26 @@ theorem differentiable_iteratedDeriv_cosh (n : ℕ) :
 @[simp]
 theorem iteratedDerivWithin_sinh_Icc (n : ℕ) {a b : ℝ} (h : a < b) {x : ℝ} (hx : x ∈ Icc a b) :
     iteratedDerivWithin n sinh (Icc a b) x = iteratedDeriv n sinh x :=
-  iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Icc h) contDiff_sinh.contDiffAt hx
+  iteratedDerivWithin_eq_iteratedDeriv ((uniqueDiffOn_Icc h).uniqueDiffNear hx)
+    contDiff_sinh.contDiffAt
 
 @[simp]
 theorem iteratedDerivWithin_cosh_Icc (n : ℕ) {a b : ℝ} (h : a < b) {x : ℝ} (hx : x ∈ Icc a b) :
     iteratedDerivWithin n cosh (Icc a b) x = iteratedDeriv n cosh x :=
-  iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Icc h) contDiff_cosh.contDiffAt hx
+  iteratedDerivWithin_eq_iteratedDeriv ((uniqueDiffOn_Icc h).uniqueDiffNear hx)
+    contDiff_cosh.contDiffAt
 
 @[simp]
 theorem iteratedDerivWithin_sinh_Ioo (n : ℕ) {a b x : ℝ} (hx : x ∈ Ioo a b) :
     iteratedDerivWithin n sinh (Ioo a b) x = iteratedDeriv n sinh x :=
-  iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Ioo a b) contDiff_sinh.contDiffAt hx
+  iteratedDerivWithin_eq_iteratedDeriv ((uniqueDiffOn_Ioo a b).uniqueDiffNear hx)
+    contDiff_sinh.contDiffAt
 
 @[simp]
 theorem iteratedDerivWithin_cosh_Ioo (n : ℕ) {a b x : ℝ} (hx : x ∈ Ioo a b) :
     iteratedDerivWithin n cosh (Ioo a b) x = iteratedDeriv n cosh x :=
-  iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Ioo a b) contDiff_cosh.contDiffAt hx
+  iteratedDerivWithin_eq_iteratedDeriv ((uniqueDiffOn_Ioo a b).uniqueDiffNear hx)
+    contDiff_cosh.contDiffAt
 
 end Real
 

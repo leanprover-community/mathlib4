@@ -104,6 +104,13 @@ theorem UniqueMDiffOn.uniqueDiffOn_target_inter (hs : UniqueMDiff[s]) (x : M) :
   (hs.uniqueMDiffOn_target_inter x).uniqueDiffOn
 
 variable [IsManifold I 1 M] in
+/-- If a set in a manifold has the unique derivative property, then its pullback by the extended
+chart at `x ∈ s` has the unique derivative property near `extChartAt I x x`. -/
+theorem UniqueMDiffOn.uniqueDiffNear_target_inter (hs : UniqueMDiff[s]) {x : M} (hx : x ∈ s) :
+    UniqueDiffNear 𝕜 ((extChartAt I x).target ∩ (extChartAt I x).symm ⁻¹' s) (extChartAt I x x) :=
+  (hs.uniqueDiffOn_target_inter x).uniqueDiffNear (by simp [hx])
+
+variable [IsManifold I 1 M] in
 theorem UniqueMDiffOn.uniqueDiffWithinAt_range_inter (hs : UniqueMDiff[s]) (x : M) (y : E)
     (hy : y ∈ (extChartAt I x).target ∩ (extChartAt I x).symm ⁻¹' s) :
     UniqueDiffWithinAt 𝕜 (range I ∩ (extChartAt I x).symm ⁻¹' s) y := by

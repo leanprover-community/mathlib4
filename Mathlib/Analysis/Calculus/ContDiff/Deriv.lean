@@ -84,11 +84,10 @@ theorem ContDiffOn.continuousOn_deriv_of_isOpen (h : ContDiffOn 𝕜 n f s) (hs 
 
 @[fun_prop]
 protected lemma ContDiffWithinAt.derivWithin {x : 𝕜}
-    (H : ContDiffWithinAt 𝕜 n f s x) (hs : UniqueDiffOn 𝕜 s)
-    (hmn : m + 1 ≤ n) (hx : x ∈ s) :
+    (H : ContDiffWithinAt 𝕜 n f s x) (hs : UniqueDiffNear 𝕜 s x) (hmn : m + 1 ≤ n) :
     ContDiffWithinAt 𝕜 m (derivWithin f s) s x := by
   exact ContDiffWithinAt.comp _ (by fun_prop) (g := fun f ↦ f 1) (t := .univ)
-    (H.fderivWithin_right hs hmn hx) (fun _ _ ↦ trivial)
+    (H.fderivWithin_right hs hmn) (fun _ _ ↦ trivial)
 
 /-- A function is `C^(n + 1)` if and only if it is differentiable,
   and its derivative (formulated in terms of `deriv`) is `C^n`. -/

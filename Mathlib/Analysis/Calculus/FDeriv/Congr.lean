@@ -159,6 +159,10 @@ theorem HasFDerivWithinAt.congr_of_eventuallyEq (h : HasFDerivWithinAt f f' s x)
     (h₁ : f₁ =ᶠ[𝓝[s] x] f) (hx : f₁ x = f x) : HasFDerivWithinAt f₁ f' s x :=
   h₁.hasFDerivWithinAt_iff hx |>.mpr h
 
+theorem HasFDerivWithinAt.congr_of_eventuallyEq_of_mem (h : HasFDerivWithinAt f f' s x)
+    (h₁ : f₁ =ᶠ[𝓝[s] x] f) (hx : x ∈ s) : HasFDerivWithinAt f₁ f' s x :=
+  h.congr_of_eventuallyEq h₁ <| h₁.self_of_nhdsWithin hx
+
 theorem HasFDerivWithinAt.congr (h : HasFDerivWithinAt f f' s x) (hs : EqOn f₁ f s)
     (hx : f₁ x = f x) : HasFDerivWithinAt f₁ f' s x :=
   h.congr_of_eventuallyEq hs.eventuallyEq_nhdsWithin hx

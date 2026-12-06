@@ -239,34 +239,28 @@ theorem ContDiff.comp_contDiffAt {g : F → G} {f : E → F} (x : E) (hg : ContD
 
 theorem iteratedFDerivWithin_comp_of_eventually_mem {t : Set F}
     (hg : ContDiffWithinAt 𝕜 n g t (f x)) (hf : ContDiffWithinAt 𝕜 n f s x)
-    (ht : UniqueDiffOn 𝕜 t) (hs : UniqueDiffOn 𝕜 s) (hxs : x ∈ s) (hst : ∀ᶠ y in 𝓝[s] x, f y ∈ t)
-    {i : ℕ} (hi : i ≤ n) :
+    (ht : UniqueDiffNear 𝕜 t (f x)) (hs : UniqueDiffNear 𝕜 s x)
+    (hst : ∀ᶠ y in 𝓝[s] x, f y ∈ t) {i : ℕ} (hi : i ≤ n) :
     iteratedFDerivWithin 𝕜 i (g ∘ f) s x =
       (ftaylorSeriesWithin 𝕜 g t (f x)).taylorComp (ftaylorSeriesWithin 𝕜 f s x) i := by
-  obtain ⟨u, hxu, huo, hfu, hgu⟩ : ∃ u, x ∈ u ∧ IsOpen u ∧
-      HasFTaylorSeriesUpToOn i f (ftaylorSeriesWithin 𝕜 f s) (s ∩ u) ∧
-      HasFTaylorSeriesUpToOn i g (ftaylorSeriesWithin 𝕜 g t) (f '' (s ∩ u)) := by
-    have hxt : f x ∈ t := hst.self_of_nhdsWithin hxs
-    have hf_tendsto : Tendsto f (𝓝[s] x) (𝓝[t] (f x)) :=
-      tendsto_nhdsWithin_iff.mpr ⟨hf.continuousWithinAt, hst⟩
-    have H₁ : ∀ᶠ u in (𝓝[s] x).smallSets,
-        HasFTaylorSeriesUpToOn i f (ftaylorSeriesWithin 𝕜 f s) u :=
-      hf.eventually_hasFTaylorSeriesUpToOn hs hxs hi
-    have H₂ : ∀ᶠ u in (𝓝[s] x).smallSets,
-        HasFTaylorSeriesUpToOn i g (ftaylorSeriesWithin 𝕜 g t) (f '' u) :=
-      hf_tendsto.image_smallSets.eventually (hg.eventually_hasFTaylorSeriesUpToOn ht hxt hi)
-    rcases (nhdsWithin_basis_open _ _).smallSets.eventually_iff.mp (H₁.and H₂)
-      with ⟨u, ⟨hxu, huo⟩, hu⟩
-    exact ⟨u, hxu, huo, hu (by simp [inter_comm])⟩
-  exact .symm <| (hgu.comp hfu (mapsTo_image _ _)).eq_iteratedFDerivWithin_of_uniqueDiffOn le_rfl
-    (hs.inter huo) ⟨hxs, hxu⟩ |>.trans <| iteratedFDerivWithin_inter_open huo hxu
+  have hf_tendsto : Tendsto f (𝓝[insert x s] x) (𝓝[insert (f x) t] (f x)) :=
+    tendsto_nhdsWithin_iff.mpr ⟨hf.continuousWithinAt.insert.tendsto, by
+      simpa using hst.mono fun _ ↦ Or.inr⟩
+  obtain ⟨u, ⟨hxu, hus⟩, hfu, hgu⟩ : ∃ u, (x ∈ u ∧ u ∈ 𝓝[s] x) ∧
+      HasFTaylorSeriesUpToOn i f (ftaylorSeriesWithin 𝕜 f s) u ∧
+      HasFTaylorSeriesUpToOn i g (ftaylorSeriesWithin 𝕜 g t) (f '' u) := by
+    simpa using ((hf.eventually_insert_hasFTaylorSeriesUpToOn hs hi).and <|
+      hf_tendsto.image_smallSets.eventually
+        (hg.eventually_insert_hasFTaylorSeriesUpToOn ht hi)).exists_mem_of_smallSets
+  exact (hgu.comp hfu (mapsTo_image _ _)).iteratedFDerivWithin_eq_of_uniqueDiffNear le_rfl hus
+    hs hxu
 
 theorem iteratedFDerivWithin_comp {t : Set F} (hg : ContDiffWithinAt 𝕜 n g t (f x))
-    (hf : ContDiffWithinAt 𝕜 n f s x) (ht : UniqueDiffOn 𝕜 t) (hs : UniqueDiffOn 𝕜 s)
-    (hx : x ∈ s) (hst : MapsTo f s t) {i : ℕ} (hi : i ≤ n) :
+    (hf : ContDiffWithinAt 𝕜 n f s x) (ht : UniqueDiffNear 𝕜 t (f x)) (hs : UniqueDiffNear 𝕜 s x)
+    (hst : MapsTo f s t) {i : ℕ} (hi : i ≤ n) :
     iteratedFDerivWithin 𝕜 i (g ∘ f) s x =
       (ftaylorSeriesWithin 𝕜 g t (f x)).taylorComp (ftaylorSeriesWithin 𝕜 f s x) i :=
-  iteratedFDerivWithin_comp_of_eventually_mem hg hf ht hs hx (eventually_mem_nhdsWithin.mono hst) hi
+  iteratedFDerivWithin_comp_of_eventually_mem hg hf ht hs (eventually_mem_nhdsWithin.mono hst) hi
 
 theorem iteratedFDeriv_comp (hg : ContDiffAt 𝕜 n g (f x)) (hf : ContDiffAt 𝕜 n f x)
     {i : ℕ} (hi : i ≤ n) :
@@ -274,7 +268,7 @@ theorem iteratedFDeriv_comp (hg : ContDiffAt 𝕜 n g (f x)) (hf : ContDiffAt �
       (ftaylorSeries 𝕜 g (f x)).taylorComp (ftaylorSeries 𝕜 f x) i := by
   simp only [← iteratedFDerivWithin_univ, ← ftaylorSeriesWithin_univ]
   exact iteratedFDerivWithin_comp hg.contDiffWithinAt hf.contDiffWithinAt
-    uniqueDiffOn_univ uniqueDiffOn_univ (mem_univ _) (mapsTo_univ _ _) hi
+    .univ .univ (mapsTo_univ _ _) hi
 
 end comp
 
@@ -652,56 +646,56 @@ theorem ContDiffWithinAt.fderivWithin' {f : E → F → G} {g : E → F} {t : Se
     (hst : s ⊆ g ⁻¹' t) : ContDiffWithinAt 𝕜 m (fun x => fderivWithin 𝕜 (f x) t (g x)) s x₀ :=
   hf.fderivWithin'' hg ht hmn <| mem_of_superset self_mem_nhdsWithin <| image_subset_iff.mpr hst
 
-/-- A special case of `ContDiffWithinAt.fderivWithin'` where we require that `x₀ ∈ s` and there
-are unique derivatives everywhere within `t`. -/
+/-- A special case of `ContDiffWithinAt.fderivWithin'` where we require that `x₀ ∈ s` and `t` has
+the unique differentiability property near `g x₀`. -/
 protected theorem ContDiffWithinAt.fderivWithin {f : E → F → G} {g : E → F} {t : Set F}
     (hf : ContDiffWithinAt 𝕜 n (Function.uncurry f) (s ×ˢ t) (x₀, g x₀))
-    (hg : ContDiffWithinAt 𝕜 m g s x₀) (ht : UniqueDiffOn 𝕜 t) (hmn : m + 1 ≤ n) (hx₀ : x₀ ∈ s)
-    (hst : s ⊆ g ⁻¹' t) : ContDiffWithinAt 𝕜 m (fun x => fderivWithin 𝕜 (f x) t (g x)) s x₀ := by
+    (hg : ContDiffWithinAt 𝕜 m g s x₀) (ht : UniqueDiffNear 𝕜 t (g x₀)) (hmn : m + 1 ≤ n)
+    (hx₀ : x₀ ∈ s) (hst : s ⊆ g ⁻¹' t) :
+    ContDiffWithinAt 𝕜 m (fun x => fderivWithin 𝕜 (f x) t (g x)) s x₀ := by
   rw [← insert_eq_self.mpr hx₀] at hf
   refine hf.fderivWithin' hg ?_ hmn hst
   rw [insert_eq_self.mpr hx₀]
-  exact eventually_of_mem self_mem_nhdsWithin fun x hx => ht _ (hst hx)
+  exact (hg.continuousWithinAt.tendsto_nhdsWithin fun _ hx ↦ hst hx).eventually
+    ht.eventually_uniqueDiffWithinAt
 
 /-- `x ↦ fderivWithin 𝕜 (f x) t (g x) (k x)` is smooth at a point within a set. -/
 protected theorem ContDiffWithinAt.fderivWithin_apply {f : E → F → G} {g k : E → F} {t : Set F}
     (hf : ContDiffWithinAt 𝕜 n (Function.uncurry f) (s ×ˢ t) (x₀, g x₀))
-    (hg : ContDiffWithinAt 𝕜 m g s x₀) (hk : ContDiffWithinAt 𝕜 m k s x₀) (ht : UniqueDiffOn 𝕜 t)
-    (hmn : m + 1 ≤ n) (hx₀ : x₀ ∈ s) (hst : s ⊆ g ⁻¹' t) :
+    (hg : ContDiffWithinAt 𝕜 m g s x₀) (hk : ContDiffWithinAt 𝕜 m k s x₀)
+    (ht : UniqueDiffNear 𝕜 t (g x₀)) (hmn : m + 1 ≤ n) (hx₀ : x₀ ∈ s) (hst : s ⊆ g ⁻¹' t) :
     ContDiffWithinAt 𝕜 m (fun x => fderivWithin 𝕜 (f x) t (g x) (k x)) s x₀ :=
   (contDiff_fst.clm_apply contDiff_snd).contDiffAt.comp_contDiffWithinAt x₀
     ((hf.fderivWithin hg ht hmn hx₀ hst).prodMk hk)
 
 /-- `fderivWithin 𝕜 f s` is smooth at `x₀` within `s`. -/
 theorem ContDiffWithinAt.fderivWithin_right (hf : ContDiffWithinAt 𝕜 n f s x₀)
-    (hs : UniqueDiffOn 𝕜 s) (hmn : m + 1 ≤ n) (hx₀s : x₀ ∈ s) :
+    (hs : UniqueDiffNear 𝕜 s x₀) (hmn : m + 1 ≤ n) :
     ContDiffWithinAt 𝕜 m (fderivWithin 𝕜 f s) s x₀ :=
-  ContDiffWithinAt.fderivWithin
-    (ContDiffWithinAt.comp (x₀, x₀) hf contDiffWithinAt_snd <| prod_subset_preimage_snd s s)
-    contDiffWithinAt_id hs hmn hx₀s (by rw [preimage_id'])
+  ContDiffWithinAt.fderivWithin'' (f := fun _ ↦ f) (g := id)
+    (hf.comp (x₀, x₀) contDiffWithinAt_snd fun _ h ↦ h.2) contDiffWithinAt_id
+    hs.eventually_insert hmn (by simpa using self_mem_nhdsWithin)
 
 /-- `x ↦ fderivWithin 𝕜 f s x (k x)` is smooth at `x₀` within `s`. -/
 theorem ContDiffWithinAt.fderivWithin_right_apply
     {f : F → G} {k : F → F} {s : Set F} {x₀ : F}
     (hf : ContDiffWithinAt 𝕜 n f s x₀) (hk : ContDiffWithinAt 𝕜 m k s x₀)
-    (hs : UniqueDiffOn 𝕜 s) (hmn : m + 1 ≤ n) (hx₀s : x₀ ∈ s) :
+    (hs : UniqueDiffNear 𝕜 s x₀) (hmn : m + 1 ≤ n) :
     ContDiffWithinAt 𝕜 m (fun x => fderivWithin 𝕜 f s x (k x)) s x₀ :=
-  ContDiffWithinAt.fderivWithin_apply
-    (ContDiffWithinAt.comp (x₀, x₀) hf contDiffWithinAt_snd <| prod_subset_preimage_snd s s)
-    contDiffWithinAt_id hk hs hmn hx₀s (by rw [preimage_id'])
+  (hf.fderivWithin_right hs hmn).clm_apply hk
 
 -- TODO: can we make a version of `ContDiffWithinAt.fderivWithin` for iterated derivatives?
 theorem ContDiffWithinAt.iteratedFDerivWithin_right {i : ℕ} (hf : ContDiffWithinAt 𝕜 n f s x₀)
-    (hs : UniqueDiffOn 𝕜 s) (hmn : m + i ≤ n) (hx₀s : x₀ ∈ s) :
+    (hs : UniqueDiffNear 𝕜 s x₀) (hmn : m + i ≤ n) :
     ContDiffWithinAt 𝕜 m (iteratedFDerivWithin 𝕜 i f s) s x₀ := by
   induction i generalizing m with
   | zero =>
-    simp only [CharP.cast_eq_zero, add_zero] at hmn
+    simp only [Nat.cast_zero, add_zero] at hmn
     exact (hf.of_le hmn).continuousLinearMap_comp
       ((continuousMultilinearCurryFin0 𝕜 E F).symm : _ →L[𝕜] E [×0]→L[𝕜] F)
   | succ i hi =>
     rw [Nat.cast_succ, add_comm _ 1, ← add_assoc] at hmn
-    exact ((hi hmn).fderivWithin_right hs le_rfl hx₀s).continuousLinearMap_comp
+    exact ((hi hmn).fderivWithin_right hs le_rfl).continuousLinearMap_comp
       ((continuousMultilinearCurryLeftEquiv 𝕜 (fun _ : Fin (i + 1) ↦ E) F).symm :
         _ →L[𝕜] E [×(i + 1)]→L[𝕜] F)
 
@@ -714,7 +708,7 @@ lemma ContDiffOn.fderiv_right {f : E → F → G} {s : Set E} {u : Set F} (hu : 
   refine .congr (fun x hx ↦ ?_) fun x hx ↦ (fderivWithin_of_isOpen hu hx.2).symm
   exact .fderivWithin (f := fun x y ↦ f x.1 y)
     ((hf x hx).comp (f := fun x ↦ (x.1.1, x.2)) (x, x.2) (by fun_prop) (by grind [MapsTo]))
-      contDiffWithinAt_snd hu.uniqueDiffOn le_rfl hx (by grind)
+      contDiffWithinAt_snd (hu.uniqueDiffNear hx.2) le_rfl hx (by grind)
 
 /-- Continuous differentiability of the partial derivative of a function `E × F → G` (given by its
 curried form `f : E → F → G`) with respect to the left factor `E`. If `f` is Cⁿ⁺¹ on `u ×ˢ s` and
@@ -732,7 +726,7 @@ protected theorem ContDiffAt.fderiv {f : E → F → G} {g : E → F}
     (hf : ContDiffAt 𝕜 n (Function.uncurry f) (x₀, g x₀)) (hg : ContDiffAt 𝕜 m g x₀)
     (hmn : m + 1 ≤ n) : ContDiffAt 𝕜 m (fun x => fderiv 𝕜 (f x) (g x)) x₀ := by
   simp_rw [← fderivWithin_univ]
-  refine (ContDiffWithinAt.fderivWithin hf.contDiffWithinAt hg.contDiffWithinAt uniqueDiffOn_univ
+  refine (ContDiffWithinAt.fderivWithin hf.contDiffWithinAt hg.contDiffWithinAt .univ
     hmn (mem_univ x₀) ?_).contDiffAt univ_mem
   rw [preimage_univ]
 
@@ -754,7 +748,7 @@ theorem ContDiffAt.fderiv_right_succ (hf : ContDiffAt 𝕜 (n + 1) f x₀) :
 theorem ContDiffAt.iteratedFDeriv_right {i : ℕ} (hf : ContDiffAt 𝕜 n f x₀)
     (hmn : m + i ≤ n) : ContDiffAt 𝕜 m (iteratedFDeriv 𝕜 i f) x₀ := by
   rw [← iteratedFDerivWithin_univ, ← contDiffWithinAt_univ] at *
-  exact hf.iteratedFDerivWithin_right uniqueDiffOn_univ hmn trivial
+  exact hf.iteratedFDerivWithin_right .univ hmn
 
 /-- `x ↦ fderiv 𝕜 (f x) (g x)` is smooth. -/
 protected theorem ContDiff.fderiv {f : E → F → G} {g : E → F}
@@ -830,24 +824,20 @@ theorem ContDiff.contDiff_fderiv_apply {f : E → F} (hf : ContDiff 𝕜 n f) (h
   exact contDiffOn_fderivWithin_apply hf uniqueDiffOn_univ hmn
 
 theorem ContDiffWithinAt.continuousWithinAt_fderivWithin
-    (hf : ContDiffWithinAt 𝕜 n f s x) (hs : UniqueDiffOn 𝕜 s) (hn : n ≠ 0) (hx : x ∈ s) :
+    (hf : ContDiffWithinAt 𝕜 n f s x) (hs : UniqueDiffNear 𝕜 s x) (hn : n ≠ 0) :
     ContinuousWithinAt (fderivWithin 𝕜 f s) s x :=
-  hf.fderivWithin_right (m := 0) hs (by simpa [ENat.one_le_iff_ne_zero_withTop]) hx
+  hf.fderivWithin_right (m := 0) hs (by simpa [ENat.one_le_iff_ne_zero_withTop])
     |>.continuousWithinAt
 
 theorem ContDiffAt.continuousAt_fderiv (hf : ContDiffAt 𝕜 n f x) (hn : n ≠ 0) :
     ContinuousAt (fderiv 𝕜 f) x :=
   hf.fderiv_right (m := 0) (by simpa [ENat.one_le_iff_ne_zero_withTop]) |>.continuousAt
 
-theorem ContDiffWithinAt.continuousWithinAt_iteratedFDerivWithin {k : ℕ}
-    (hf : ContDiffWithinAt 𝕜 n f s x) (hs : UniqueDiffOn 𝕜 s) (hk : k ≤ n) (hx : x ∈ s) :
-    ContinuousWithinAt (iteratedFDerivWithin 𝕜 k f s) s x :=
-  hf.iteratedFDerivWithin_right (m := 0) hs (by simpa) hx |>.continuousWithinAt
-
 theorem ContinuousOn.continuousOn_iteratedFDerivWithin {k : ℕ}
     (hf : ContDiffOn 𝕜 n f s) (hs : UniqueDiffOn 𝕜 s) (hk : k ≤ n) :
     ContinuousOn (iteratedFDerivWithin 𝕜 k f s) s :=
-  fun _x hx ↦ hf.contDiffWithinAt hx |>.continuousWithinAt_iteratedFDerivWithin hs hk hx
+  fun _x hx ↦ hf.contDiffWithinAt hx |>.continuousWithinAt_iteratedFDerivWithin
+    (hs.uniqueDiffNear hx) hk
 
 theorem ContDiffAt.continuousAt_iteratedFDeriv {k : ℕ} (hf : ContDiffAt 𝕜 n f x) (hk : k ≤ n) :
     ContinuousAt (iteratedFDeriv 𝕜 k f) x :=
