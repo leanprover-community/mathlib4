@@ -43,7 +43,7 @@ open DirectSum
 abbrev Two :=
   WithZero Unit
 
-instance : Fintype Two := .ofEquiv _ (WithZero.toOption Unit).symm
+instance : Fintype Two := inferInstanceAs (Fintype (WithZero Unit))
 
 instance : IsOrderedAddMonoid Two :=
   { add_le_add_left := by decide }
