@@ -12,7 +12,6 @@ public import Mathlib.LinearAlgebra.TensorProduct.Map
 import Mathlib.Data.Set.Card
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.SetTheory.Cardinal.Finite
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

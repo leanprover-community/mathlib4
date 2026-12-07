@@ -8,7 +8,6 @@ module
 public import Mathlib.Topology.Algebra.Order.Archimedean
 
 import Mathlib.GroupTheory.ArchimedeanDensely
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.Topology.Algebra.OpenSubgroup
 import Mathlib.Topology.Order.DenselyOrdered
 

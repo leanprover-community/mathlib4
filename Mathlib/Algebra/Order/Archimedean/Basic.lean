@@ -10,7 +10,6 @@ public import Mathlib.Data.Rat.Cast.Lemmas
 public import Mathlib.Data.Rat.Floor
 
 import Mathlib.Algebra.Order.Group.Basic
-import Mathlib.Algebra.Order.Monoid.Units
 import Mathlib.Algebra.Order.Ring.Pow
 import Mathlib.Order.Int.LeastGreatest
 

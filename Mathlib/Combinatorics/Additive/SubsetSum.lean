@@ -12,7 +12,6 @@ public import Mathlib.Algebra.Order.Monoid.Defs
 public import Mathlib.Data.Finset.Powerset
 
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.Group.Nat
 import Mathlib.Data.Finset.Max
 
 /-!

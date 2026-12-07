@@ -10,7 +10,6 @@ public import Mathlib.FieldTheory.Differential.Basic
 import Mathlib.Algebra.Algebra.Field
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
 /-!
 # Liouville's theorem

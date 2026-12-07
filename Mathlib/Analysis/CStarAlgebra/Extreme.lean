@@ -5,7 +5,6 @@ Authors: Monica Omar, Jireh Loreaux, Jon Bannon
 -/
 module
 
-public import Mathlib.Algebra.Star.PartialIsometry
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 public import Mathlib.Analysis.CStarAlgebra.Unitary.Maps
 public import Mathlib.Analysis.Convex.Strict.Extreme
@@ -13,7 +12,6 @@ public import Mathlib.Analysis.Convex.Strict.Extreme
 import Mathlib.Algebra.Star.Orthogonal
 import Mathlib.Analysis.CStarAlgebra.ApproximateUnit
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Projection
-import Mathlib.Analysis.CStarAlgebra.GelfandDuality
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Abs
 
 /-! # Extreme points of the closed unit ball in C⋆-algebras

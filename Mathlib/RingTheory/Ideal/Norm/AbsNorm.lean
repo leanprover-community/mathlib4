@@ -11,7 +11,6 @@ public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
 
 import Mathlib.Algebra.CharP.Quotient
-import Mathlib.Data.SetLike.Fintype
 import Mathlib.LinearAlgebra.FreeModule.Determinant
 import Mathlib.RingTheory.Ideal.Basis
 import Mathlib.RingTheory.Norm.Basic

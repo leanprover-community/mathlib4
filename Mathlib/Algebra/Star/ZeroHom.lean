@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.GroupWithZero.Action.Hom
 public import Mathlib.Algebra.Ring.Hom.Instances
 public import Mathlib.Algebra.Star.Pi
-public import Mathlib.Tactic.FastInstance
 
 /-!
 # Star instances on `ZeroHom`

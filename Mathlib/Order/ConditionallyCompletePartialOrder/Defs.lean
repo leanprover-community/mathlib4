@@ -8,8 +8,6 @@ module
 public import Mathlib.Order.Directed
 public import Mathlib.Order.SetNotation
 
-import Mathlib.Order.Bounds.Defs
-
 /-! # Conditionally complete partial orders
 
 This file defines *conditionally complete partial orders* with suprema, infima or both. These are

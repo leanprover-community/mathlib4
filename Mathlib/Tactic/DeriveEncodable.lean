@@ -9,7 +9,6 @@ public meta import Lean.Elab.Deriving.Util  -- shake: keep (???)
 public meta import Lean.Meta.Transform
 
 meta import Aesop.BuiltinRules
-import Mathlib.Data.Nat.Pairing
 import Mathlib.Logic.Encodable.Basic
 
 set_option doc.verso true

@@ -17,7 +17,6 @@ import Mathlib.Algebra.MvPolynomial.Eval
 import Mathlib.Algebra.Polynomial.Coeff
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.Tactic.FinCases
 
 /-!
 # Elliptic divisibility sequences

@@ -15,8 +15,6 @@ public import Mathlib.Tactic.Inhabit
 public import Mathlib.Tactic.SimpRw
 public import Mathlib.Tactic.Spread
 
-import Mathlib.Order.Notation
-
 /-!
 # Basic definitions about `≤` and `<`
 
