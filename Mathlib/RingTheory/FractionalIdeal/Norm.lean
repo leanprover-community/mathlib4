@@ -17,8 +17,9 @@ set_option doc.verso.suggestions false
 # Fractional ideal norms
 
 This file defines the absolute ideal norm of a fractional ideal `I : FractionalIdeal R⁰ K` where
-`K` is a fraction field of `R`. The norm is defined by
-`FractionalIdeal.absNorm I = Ideal.absNorm I.num / |Algebra.norm ℤ I.den|` where `I.num` is an
+`K` is a fraction field of `R`. The norm is defined as the extension by multiplicativity of
+`Ideal.absNorm` to fractional ideals. The theorem `FractionalIdeal.absNorm_eq` gives the formula
+`FractionalIdeal.absNorm I = Ideal.absNorm I.num / |Algebra.norm ℤ I.den|`, where `I.num` is an
 ideal of `R` and `I.den` an element of `R⁰` such that `I.den • I = I.num`.
 
 ## Main definitions and results
@@ -41,6 +42,8 @@ namespace FractionalIdeal
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] [Module.Free ℤ R] [Module.Finite ℤ R]
 variable {K : Type*} [CommRing K] [Algebra R K] [IsFractionRing R K]
 
+@[deprecated "This lemma is of no use anymore: it was only used in the proof of \
+  `FractionalIdeal.absNorm_eq'`." (since := "2026-12-07")]
 theorem absNorm_div_norm_eq_absNorm_div_norm {I : FractionalIdeal R⁰ K} (a : R⁰) (I₀ : Ideal R)
     (h : a • (I : Submodule R K) = Submodule.map (Algebra.linearMap R K) I₀) :
     (Ideal.absNorm I.num : ℚ) / |Algebra.norm ℤ (I.den : R)| =
@@ -57,54 +60,50 @@ theorem absNorm_div_norm_eq_absNorm_div_norm {I : FractionalIdeal R⁰ K} (a : R
     · exact LinearMap.ker_eq_bot.mpr (IsFractionRing.injective R K)
   all_goals simp [Algebra.norm_eq_zero_iff]
 
-/-- The absolute norm of the fractional ideal `I` extending by multiplicativity the absolute norm
-on (integral) ideals. -/
-noncomputable def absNorm : FractionalIdeal R⁰ K →*₀ ℚ where
-  toFun I := (Ideal.absNorm I.num : ℚ) / |Algebra.norm ℤ (I.den : R)|
-  map_zero' := by
-    rw [num_zero_eq, Submodule.zero_eq_bot, Ideal.absNorm_bot, Nat.cast_zero, zero_div]
-    exact IsFractionRing.injective R K
-  map_one' := by
-    rw [absNorm_div_norm_eq_absNorm_div_norm 1 ⊤ (by simp [Submodule.one_eq_range]),
-      Ideal.absNorm_top, Nat.cast_one, OneMemClass.coe_one, map_one, abs_one,
-      Int.cast_one,
-      one_div_one]
-  map_mul' I J := by
-    rw [absNorm_div_norm_eq_absNorm_div_norm (I.den * J.den) (I.num * J.num) (by
-        have : Algebra.linearMap R K = (IsScalarTower.toAlgHom R R K).toLinearMap := rfl
-        rw [coeToSubmodule_mul, this, Submodule.map_mul, ← this, ← den_mul_self_eq_num,
-        ← den_mul_self_eq_num]
-        exact Submodule.mul_smul_mul_eq_smul_mul_smul _ _ _ _),
-      Submonoid.coe_mul, map_mul, map_mul, Nat.cast_mul, div_mul_div_comm,
-      Int.cast_abs, Int.cast_abs, Int.cast_abs, ← abs_mul, Int.cast_mul]
+/-- The absolute norm of a fractional ideal, extending by multiplicativity the absolute norm of
+ideals. -/
+noncomputable def absNorm : FractionalIdeal R⁰ K →*₀ ℚ :=
+  (localizationMap R⁰ K le_rfl).liftGroupWithZero ((Nat.castRingHom ℚ : ℕ →*₀ ℚ).comp Ideal.absNorm)
+    (by
+      rintro I ⟨x, rfl⟩
+      simp [nonZeroDivisors.ne_zero x.prop])
 
-theorem absNorm_eq (I : FractionalIdeal R⁰ K) :
-    absNorm I = (Ideal.absNorm I.num : ℚ) / |Algebra.norm ℤ (I.den : R)| := rfl
+@[simp]
+theorem coeIdeal_absNorm (I₀ : Ideal R) :
+    absNorm (I₀ : FractionalIdeal R⁰ K) = Ideal.absNorm I₀ :=
+  Submonoid.LocalizationMap.liftGroupWithZero_eq _ _ _ I₀
 
 theorem absNorm_eq' {I : FractionalIdeal R⁰ K} (a : R⁰) (I₀ : Ideal R)
     (h : a • (I : Submodule R K) = Submodule.map (Algebra.linearMap R K) I₀) :
     absNorm I = (Ideal.absNorm I₀ : ℚ) / |Algebra.norm ℤ (a : R)| := by
-  rw [absNorm, ← absNorm_div_norm_eq_absNorm_div_norm a I₀ h, MonoidWithZeroHom.coe_mk,
-    ZeroHom.coe_mk]
+  rw [eq_div_iff (by simp), ← Nat.cast_natAbs, ← Ideal.absNorm_span_singleton,
+    ← coeIdeal_absNorm (K := K), ← coeIdeal_absNorm (K := K), ← map_mul]
+  congr
+  rwa [← coeToSubmodule_inj, coeToSubmodule_mul, mul_comm, coeIdeal_span_singleton,
+    coeToSubmodule_spanSingleton, Submodule.span_singleton_mul, IsScalarTower.algebraMap_smul]
 
-theorem absNorm_nonneg (I : FractionalIdeal R⁰ K) : 0 ≤ absNorm I := by dsimp [absNorm]; positivity
+theorem absNorm_eq (I : FractionalIdeal R⁰ K) :
+    absNorm I = (Ideal.absNorm I.num : ℚ) / |Algebra.norm ℤ (I.den : R)| :=
+  absNorm_eq' I.den I.num I.den_mul_self_eq_num
 
-theorem absNorm_bot : absNorm (⊥ : FractionalIdeal R⁰ K) = 0 := absNorm.map_zero'
+theorem absNorm_nonneg (I : FractionalIdeal R⁰ K) : 0 ≤ absNorm I := by
+  obtain ⟨_, _, rfl⟩ := (localizationMap R⁰ K le_rfl).mk'_surjective I
+  simp [absNorm, div_nonneg]
 
-theorem absNorm_one : absNorm (1 : FractionalIdeal R⁰ K) = 1 := by convert absNorm.map_one'
+theorem absNorm_bot : absNorm (⊥ : FractionalIdeal R⁰ K) = 0 := by
+  simp
 
-theorem absNorm_eq_zero_iff [IsDomain K] {I : FractionalIdeal R⁰ K} :
+theorem absNorm_one : absNorm (1 : FractionalIdeal R⁰ K) = 1 := by
+  simp
+
+theorem absNorm_eq_zero_iff {I : FractionalIdeal R⁰ K} :
     absNorm I = 0 ↔ I = 0 := by
   have : Ring.HasFiniteQuotients R := .of_module_finite ℤ R
-  refine ⟨fun h ↦ zero_of_num_eq_bot zero_notMem_nonZeroDivisors ?_, fun h ↦ h ▸ absNorm_bot⟩
-  rw [absNorm_eq, div_eq_zero_iff] at h
-  refine Ideal.absNorm_eq_zero_iff.mp <| Nat.cast_eq_zero.mp <| h.resolve_right ?_
-  simp [Algebra.norm_eq_zero_iff]
-
-theorem coeIdeal_absNorm (I₀ : Ideal R) :
-    absNorm (I₀ : FractionalIdeal R⁰ K) = Ideal.absNorm I₀ := by
-  rw [absNorm_eq' 1 I₀ (by rw [one_smul]; rfl), OneMemClass.coe_one, map_one, abs_one,
-    Int.cast_one, _root_.div_one]
+  obtain ⟨I₀, J, rfl⟩ := (localizationMap R⁰ K le_rfl).mk'_surjective I
+  rw [absNorm, Submonoid.LocalizationMap.liftGroupWithZero_mk'_eq_zero_iff,
+    Submonoid.LocalizationMap.mk'_eq_iff_eq_mul, zero_mul, localizationMap_apply,
+    MonoidWithZeroHom.comp_apply, RingHom.coe_toMonoidWithZeroHom, Nat.coe_castRingHom,
+    Rat.natCast_eq_zero_iff, Ideal.absNorm_eq_zero_iff, coeIdeal_eq_zero' le_rfl]
 
 section IsLocalization
 
@@ -134,24 +133,19 @@ theorem abs_det_basis_change [IsDomain K] {ι : Type*} [Fintype ι]
     rw [ne_eq, abs_eq_zero, IsFractionRing.to_map_eq_zero_iff, Algebra.norm_eq_zero_iff_of_basis b]
     exact nonZeroDivisors.coe_ne_zero _)]
 
-set_option backward.isDefEq.respectTransparency false in
 variable (R) in
 @[simp]
-theorem absNorm_span_singleton [Module.Finite ℚ K] (x : K) :
+theorem absNorm_span_singleton (x : K) :
     absNorm (spanSingleton R⁰ x) = |(Algebra.norm ℚ x)| := by
-  have : IsDomain K := IsFractionRing.isDomain R
   obtain ⟨d, ⟨r, hr⟩⟩ := IsLocalization.exists_integer_multiple R⁰ x
   rw [absNorm_eq' d (Ideal.span {r})]
-  · rw [Ideal.absNorm_span_singleton]
-    simp_rw [Nat.cast_natAbs, Int.cast_abs, show ((Algebra.norm ℤ _) : ℚ) = algebraMap ℤ ℚ
-      (Algebra.norm ℤ _) by rfl, ← Algebra.norm_localization ℤ ℤ⁰ (Sₘ := K) _]
-    rw [hr, Algebra.smul_def, map_mul, abs_mul, mul_div_assoc, mul_div_cancel₀ _ (by
-      rw [ne_eq, abs_eq_zero, Algebra.norm_eq_zero_iff, IsFractionRing.to_map_eq_zero_iff]
-      exact nonZeroDivisors.coe_ne_zero _)]
-  · ext
-    simp_rw [Submodule.mem_smul_pointwise_iff_exists, mem_coeToSubmodule, mem_spanSingleton,
-      Submodule.mem_map, Algebra.linearMap_apply, Submonoid.smul_def, Ideal.mem_span_singleton',
-      exists_exists_eq_and, map_mul, hr, ← Algebra.smul_def, smul_comm (d : R)]
+  · rw [div_eq_iff (by simp), Ideal.absNorm_span_singleton, Nat.cast_natAbs, Int.cast_abs,
+      show ((Algebra.norm ℤ _) : ℚ) = algebraMap ℤ ℚ (Algebra.norm ℤ _) by rfl,
+      ← Algebra.norm_localization ℤ ℤ⁰ (Sₘ := K), hr, Algebra.smul_def, map_mul, abs_mul, mul_comm,
+      Int.cast_abs, show ((Algebra.norm ℤ _) : ℚ) = algebraMap ℤ ℚ (Algebra.norm ℤ _) by rfl,
+      ← Algebra.norm_localization ℤ ℤ⁰ (Sₘ := K)]
+  · rw [Submodule.map_span, Set.image_singleton, Algebra.linearMap_apply, hr, Submonoid.smul_def,
+      coeToSubmodule_spanSingleton, Submodule.smul_span, Set.smul_set_singleton]
 
 end IsLocalization
 

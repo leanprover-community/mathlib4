@@ -608,14 +608,9 @@ variable (P) in
 /-- A version of `FractionalIdeal.den_mul_self_eq_num` in terms of fractional ideals. -/
 theorem den_mul_self_eq_num' (I : FractionalIdeal S P) :
     spanSingleton S (algebraMap R P I.den) * I = I.num := by
-  apply coeToSubmodule_injective
-  dsimp only
-  rw [coeToSubmodule_mul, ← smul_eq_mul, coeToSubmodule_spanSingleton, smul_eq_mul,
-    Submodule.span_singleton_mul]
-  convert! I.den_mul_self_eq_num using 1
-  ext
-  rw [mem_smul_pointwise_iff_exists, mem_smul_pointwise_iff_exists]
-  simp [smul_eq_mul, Algebra.smul_def, Submonoid.smul_def]
+  rw [← coeToSubmodule_inj, coeToSubmodule_mul, ← smul_eq_mul, coeToSubmodule_spanSingleton,
+    smul_eq_mul, Submodule.span_singleton_mul, IsScalarTower.algebraMap_smul]
+  exact I.den_mul_self_eq_num
 
 variable {S}
 
@@ -859,6 +854,17 @@ theorem isLocalizationMap_coeIdealHom (h : S ≤ nonZeroDivisors R) :
     ⟨⟨I.num, ⟨Ideal.span {(I.den : R)}, ⟨I.den, rfl⟩⟩⟩,
       by simpa [mul_comm] using den_mul_self_eq_num' S P I⟩
   exists_of_eq h_eq := ⟨1, by simpa using coeIdeal_injective' h h_eq⟩
+
+variable (S P) in
+/-- If `S ≤ R⁰`, the monoid of fractional ideals of `R` with respect to `S` is the localization
+of the monoid of ideals of `R` at the principal ideals spanned by elements of `S`. -/
+def localizationMap (h : S ≤ nonZeroDivisors R) :
+    (Ideal.spanSubmonoid S).LocalizationMap (FractionalIdeal S P) :=
+  ⟨(coeIdealHom S P : Ideal R →ₙ* FractionalIdeal S P), isLocalizationMap_coeIdealHom S P h⟩
+
+@[simp]
+theorem localizationMap_apply (h : S ≤ nonZeroDivisors R) (I : Ideal R) :
+    localizationMap S P h I = (I : FractionalIdeal S P) := rfl
 
 -- To get `HasUniqueRoots (Ideal R)` for a Dedekind domain `R`, one needs to import
 -- `Mathlib.Algebra.GroupWithZero.Torsion`.
