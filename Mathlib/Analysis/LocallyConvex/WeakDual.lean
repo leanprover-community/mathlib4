@@ -86,8 +86,7 @@ theorem toSeminormFamily_apply {B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜} {x y} : 
 
 lemma isWeak_eval_injective_iff [TopologicalSpace E] (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜) [B.IsWeak] :
     Function.Injective (IsWeak.eval B) ↔ B.SeparatingRight := by
-  simp [separatingRight_iff_flip_injective, Function.Injective, ContinuousLinearMap.ext_iff,
-    LinearMap.ext_iff, IsWeak.eval]
+  simp [separatingRight_iff_linear_flip_nontrivial, injective_iff_map_eq_zero, DFunLike.ext_iff]
 
 alias ⟨_, isWeak_eval_injective⟩ := isWeak_eval_injective_iff
 
