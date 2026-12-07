@@ -952,7 +952,7 @@ theorem toMatrix_distrib_mul_action_toLinearMap (x : R) :
     Matrix.diagonal fun _ ↦ x := by
   ext
   rw [LinearMap.toMatrix_apply, DistribSMul.toLinearMap_apply, map_smul,
-    Basis.repr_self, Finsupp.smul_single_one, Finsupp.single_eq_pi_single, Matrix.diagonal_apply,
+    Basis.repr_self, Finsupp.smul_single_one, Finsupp.coe_single, Matrix.diagonal_apply,
     Pi.single_apply]
 
 variable {m' n' M₁' M₂' : Type*} [Finite n'] [Finite m'] [AddCommMonoid M₁'] [AddCommMonoid M₂']

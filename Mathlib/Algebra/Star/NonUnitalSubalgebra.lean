@@ -445,10 +445,14 @@ protected def range (φ : A →⋆ₙₐ[R] B) : NonUnitalStarSubalgebra R B whe
   toNonUnitalSubalgebra := NonUnitalAlgHom.range (φ : A →ₙₐ[R] B)
   star_mem' := by rintro _ ⟨a, rfl⟩; exact ⟨star a, map_star φ a⟩
 
-@[simp]
 theorem mem_range (φ : A →⋆ₙₐ[R] B) {y : B} :
     y ∈ φ.range ↔ ∃ x : A, φ x = y :=
   NonUnitalRingHom.mem_srange
+
+@[simp]
+theorem mem_range' (φ : A →⋆ₙₐ[R] B) {y : B} :
+    y ∈ φ.range ↔ y ∈ Set.range ⇑φ :=
+  Iff.rfl
 
 theorem mem_range_self (φ : A →⋆ₙₐ[R] B) (x : A) : φ x ∈ φ.range := (φ.mem_range).2 ⟨x, rfl⟩
 

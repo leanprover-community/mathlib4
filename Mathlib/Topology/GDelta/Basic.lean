@@ -153,8 +153,6 @@ theorem IsGδ.preimage [TopologicalSpace Y] {f : X → Y} {s : Set Y} (hf : Cont
   simp_all only [preimage_iInter]
   exact IsGδ.iInter_of_isOpen (fun i => hf.isOpen_preimage (U i) (hU1 i))
 
-@[deprecated (since := "2026-05-19")] alias isGδ_induced := IsGδ.preimage
-
 end IsGδ
 
 section residual
