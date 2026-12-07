@@ -9,8 +9,9 @@ public import Mathlib.Analysis.Complex.RemovableSingularity
 public import Mathlib.Analysis.LocallyConvex.Bounded
 
 import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Topology.MetricSpace.Equicontinuity
+import Mathlib.Topology.MetricSpace.UniformConvergence
 import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option doc.verso true
@@ -174,35 +175,30 @@ end Weierstrass
 section Montel
 
 /-- A locally bounded family of holomorphic functions is equicontinuous on its open domain. -/
-lemma equicontinuous_domRestrict_of_locally_bounded [CompleteSpace E] (hU : IsOpen U)
-    (hF : ∀ i, DifferentiableOn ℂ (F i) U)
-    (hB : ∀ K ⊆ U, IsCompact K → ∃ M, ∀ i, ∀ z ∈ K, ‖F i z‖ ≤ M) :
-    Equicontinuous (U.domRestrict ∘ F) := by
-  intro a
-  obtain ⟨R, hR, hRU⟩ := nhds_basis_closedBall.mem_iff.mp (hU.mem_nhds a.property)
-  obtain ⟨M, hM⟩ := hB _ hRU (isCompact_closedBall (a : ℂ) R)
-  have hsmall : ball (a : ℂ) (R / 2) ⊆ U :=
+lemma equicontinuousOn_of_locally_bounded (hU : IsOpen U) (hF : ∀ i, DifferentiableOn ℂ (F i) U)
+    (hB : ∀ K ⊆ U, IsCompact K → ∃ M, ∀ i, ∀ z ∈ K, ‖F i z‖ ≤ M) : EquicontinuousOn F U := by
+  intro a ha
+  obtain ⟨R, hR, hRU⟩ := nhds_basis_closedBall.mem_iff.mp (hU.mem_nhds ha)
+  obtain ⟨M, hM⟩ := hB _ hRU (isCompact_closedBall a R)
+  have hsmall : ball a (R / 2) ⊆ U :=
     (ball_subset_ball (half_le_self hR.le)).trans (ball_subset_closedBall.trans hRU)
-  have hb i z (hz : z ∈ ball (a : ℂ) (R / 2)) : ‖deriv (F i) z‖ ≤ M / (R / 2) := by
-    have hsub : closedBall z (R / 2) ⊆ closedBall (a : ℂ) R :=
+  have hderiv i z (hz : z ∈ ball a (R / 2)) : ‖deriv (F i) z‖₊ ≤ (M / (R / 2)).toNNReal := by
+    have hsub : closedBall z (R / 2) ⊆ closedBall a R :=
       closedBall_subset_closedBall' (by linarith [mem_ball.mp hz])
-    rw [← cderiv_eq_deriv hU (hF i) (half_pos hR) (hsub.trans hRU)]
-    exact norm_cderiv_le (half_pos hR) fun w hw ↦ hM i w (hsub (sphere_subset_closedBall hw))
-  rw [Metric.equicontinuousAt_iff]
-  intro ε hε
-  let C := max (M / (R / 2)) 1
-  have hC : 0 < C := zero_lt_one.trans_le (le_max_right ..)
-  refine ⟨min (R / 2) (ε / C), lt_min (half_pos hR) (div_pos hε hC), ?_⟩
-  intro z hz i
-  have hzR : (z : ℂ) ∈ ball (a : ℂ) (R / 2) := hz.trans_le (min_le_left ..)
-  have h := (convex_ball (a : ℂ) (R / 2)).norm_image_sub_le_of_norm_deriv_le
-    (fun w hw ↦ (hF i).differentiableAt (hU.mem_nhds (hsmall hw))) (hb i) hzR
-    (mem_ball_self (half_pos hR))
-  rw [dist_eq_norm]
-  refine h.trans_lt ?_
-  rw [← dist_eq_norm, dist_comm]
-  exact (mul_le_mul_of_nonneg_right (le_max_left _ 1) dist_nonneg).trans_lt
-    ((lt_div_iff₀' hC).mp (hz.trans_le (min_le_right ..)))
+    have hd : ‖deriv (F i) z‖ ≤ M / (R / 2) :=
+      norm_deriv_le_of_forall_mem_sphere_norm_le (half_pos hR)
+        ((hF i).diffContOnCl_ball (hsub.trans hRU))
+          fun w hw ↦ hM i w (hsub (sphere_subset_closedBall hw))
+    exact NNReal.coe_le_coe.mp (hd.trans (Real.le_coe_toNNReal _))
+  have hlip i : LipschitzOnWith (M / (R / 2)).toNNReal (F i) (ball a (R / 2)) :=
+    (convex_ball a (R / 2)).lipschitzOnWith_of_nnNorm_deriv_le
+      (fun z hz ↦ (hF i).differentiableAt (hU.mem_nhds (hsmall hz))) (hderiv i)
+  have hwithin : EquicontinuousWithinAt F (ball a (R / 2)) a :=
+    (LipschitzOnWith.uniformEquicontinuousOn F _ hlip).equicontinuousOn a
+      (mem_ball_self (half_pos hR))
+  have : EquicontinuousAt F a := by
+    rwa [EquicontinuousWithinAt, nhdsWithin_eq_nhds.mpr (ball_mem_nhds a (half_pos hR))] at hwithin
+  exact this.equicontinuousWithinAt U
 
 /-- **Montel's theorem**: a family of holomorphic functions on an open set has compact closure
 in the compact-open topology if and only if it is bounded in that topology. -/
@@ -213,25 +209,24 @@ theorem isCompact_closure_iff_isVonNBounded [ProperSpace E] (hU : IsOpen U) {S :
   let := hU.locallyCompactSpace
   have h := ContinuousMap.isVonNBounded_iff_forall_isCompact.mp hB
   choose G hG hGr using fun f : S ↦ hS f f.property
-  have heq : Equicontinuous (U.domRestrict ∘ G) := by
-    refine equicontinuous_domRestrict_of_locally_bounded hU hG fun K hKU hK ↦ ?_
+  have heq : Equicontinuous (DFunLike.coe ∘ ((↑) : S → C(U, E))) := by
+    rw [show DFunLike.coe ∘ ((↑) : S → C(U, E)) = U.domRestrict ∘ G from (funext hGr).symm,
+      equicontinuous_restrict_iff]
+    refine equicontinuousOn_of_locally_bounded hU hG fun K hKU hK ↦ ?_
     have hK' : IsCompact (Subtype.val ⁻¹' K : Set U) :=
       Topology.IsInducing.subtypeVal.isCompact_preimage' hK (by simpa using hKU)
     obtain ⟨M, hM⟩ := h _ hK'
-    refine ⟨M, fun f x hx ↦ ?_⟩
-    simpa [← hGr f, domRestrict_apply] using hM f f.property ⟨x, hKU hx⟩ hx
+    exact ⟨M, fun f x hx ↦ by simpa [← hGr f] using hM f f.property ⟨x, hKU hx⟩ hx⟩
   have hemb : Topology.IsClosedEmbedding
       (ContinuousMap.toUniformOnFunIsCompact (α := U) (β := E)) := by
     refine ⟨ContinuousMap.isUniformEmbedding_toUniformOnFunIsCompact.isEmbedding, ?_⟩
     rw [ContinuousMap.range_toUniformOnFunIsCompact]
     exact UniformOnFun.isClosed_setOfPred_continuous CompactlyCoherentSpace.isCoherentWith
   refine ArzelaAscoli.isCompact_closure_of_isClosedEmbedding (fun _ hK ↦ hK) hemb
-    (fun K _ ↦ ?_) (fun _ _ z _ ↦ ?_)
-  · have hEq : U.domRestrict ∘ G = DFunLike.coe ∘ ((↑) : S → C(U, E)) := funext hGr
-    exact (hEq ▸ heq).equicontinuousOn K
-  · obtain ⟨M, hM⟩ := h {z} isCompact_singleton
-    exact ⟨closedBall 0 M, isCompact_closedBall _ _, fun f hf ↦
-      mem_closedBall_zero_iff.mpr (hM f hf z (mem_singleton _))⟩
+    (fun K _ ↦ heq.equicontinuousOn K) (fun _ _ z _ ↦ ?_)
+  obtain ⟨M, hM⟩ := h {z} isCompact_singleton
+  exact ⟨closedBall 0 M, isCompact_closedBall _ _, fun f hf ↦
+    mem_closedBall_zero_iff.mpr (hM f hf z rfl)⟩
 
 end Montel
 
