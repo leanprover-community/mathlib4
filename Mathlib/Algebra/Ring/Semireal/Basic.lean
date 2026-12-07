@@ -10,6 +10,7 @@ public import Mathlib.Algebra.Ring.IsFormallyReal
 public import Mathlib.Algebra.Ring.Semireal.Defs
 
 import Mathlib.Algebra.Field.Basic
+import Mathlib.Tactic.FieldSimp
 
 /-!
 # Properties of semireal rings
@@ -19,8 +20,7 @@ and to ring preorderings.
 
 ## References
 
-- *An introduction to real algebra*, by T.Y. Lam. Rocky Mountain J. Math. 14(4): 767-814 (1984).
-  [lam_1984](https://doi.org/10.1216/RMJ-1984-14-4-767)
+- [An introduction to real algebra][lam_1984]
 -/
 
 public section
@@ -44,14 +44,23 @@ theorem Subsemiring.IsPreordering.isSemireal {P : Subsemiring R} (hP : P.IsPreor
 
 variable {R} in
 theorem exists_isPreordering_iff_isSemireal :
-    (∃ P : Subsemiring R, P.IsPreordering) ↔ IsSemireal R where
-  mp | ⟨_, hP⟩ => hP.isSemireal
-  mpr _ := ⟨_, .sumSq R⟩
+    IsSemireal R ↔ (∃ P : Subsemiring R, P.IsPreordering) where
+  mp _ := ⟨_, .sumSq R⟩
+  mpr | ⟨_, hP⟩ => hP.isSemireal
 
 end CommRing
 
-instance [Field R] [IsSemireal R] : IsFormallyReal R :=
-  .of_eq_zero_of_eq_zero_of_mul_self_add <| fun {s} {a} _ h ↦ by
-    by_contra
-    apply IsSemireal.one_add_ne_zero (s := s * a⁻¹ ^ 2) <;>
-      grind [inv_pow]
+section Semifield
+
+variable [Semifield R]
+
+variable {R} in
+theorem isFormallyReal_iff_isSemireal : IsFormallyReal R ↔ IsSemireal R where
+  mp _ := inferInstance
+  mpr h := .of_eq_zero_of_eq_zero_of_mul_self_add <| fun {s} {a} _ h ↦ by
+    by_contra ha
+    apply IsSemireal.one_add_ne_zero (s := s * a⁻¹ ^ 2) (by grind)
+    field_simp
+    grind [pow_two]
+
+instance [IsSemireal R] : IsFormallyReal R := isFormallyReal_iff_isSemireal.mpr ‹_›
