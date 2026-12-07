@@ -18,6 +18,12 @@ establishes basic properties of this relation.
 
 * `IsFaceOf F C`: States that the set `F` is a face of the set `C`.
 
+## Implementation notes
+
+`IsFaceOf F C` does not require `C` to be convex, since this requirement would not restrict the set
+of faces. We do require `F` to be convex, since otherwise this set of "faces" would be closed under
+unions and hence not correspond to the expected mathematical object.
+
 -/
 
 open Function Convexity
@@ -33,13 +39,15 @@ section Semiring
 variable [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] [ConvexSpace R M] [ConvexSpace R N]
 
 variable (R) in
-/-- A subset `F` of a set `C` is a face of `C` iff it is an extreme convex subset. -/
+/-- A convex subset `F` of a set `C` is a face of `C` iff whenever a point of `F` lies in the open
+segment between two points `x, y ∈ C`, both `x` and `y` lie in `F`.
+
+The condition is stated for the left endpoint only; the right endpoint follows from `Ioo_symm`. -/
 @[mk_iff]
 structure IsFaceOf (F C : Set M) : Prop where
   isConvexSet : IsConvexSet R F
   le : F ⊆ C
-  left_mem_of_mem_Ioo {x y z : M} : x ∈ C → y ∈ C →
-    z ∈ F → z ∈ Ioo R x y → x ∈ F
+  left_mem_of_mem_Ioo {x y z : M} : x ∈ C → y ∈ C → z ∈ F → z ∈ Ioo R x y → x ∈ F
 
 variable {C C₁ C₂ F F₁ F₂ : Set M}
 
