@@ -199,8 +199,8 @@ $E$ is a Banach space.
 
 variable (𝕜 E) in
 /-- The family of seminorms on `WeakDual 𝕜 E` given by `fun x f ↦ ‖f x‖`, indexed by `E`.
-This is the seminorm family associated to the weak-\* topology via `topDualPairing`. -/
-def seminormFamily : SeminormFamily 𝕜 (WeakDual 𝕜 E) E := (topDualPairing 𝕜 E).toSeminormFamily
+This is the seminorm family associated to the weak-\* topology via `WeakDual.pairing`. -/
+def seminormFamily : SeminormFamily 𝕜 (WeakDual 𝕜 E) E := (pairing 𝕜 E).toSeminormFamily
 
 @[simp]
 lemma seminormFamily_apply (x : E) (f : WeakDual 𝕜 E) : seminormFamily 𝕜 E x f = ‖f x‖ := rfl
