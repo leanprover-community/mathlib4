@@ -113,13 +113,13 @@ variable [HasFilteredColimitsOfSize.{w, w} A] (F : Presheaf A X) {K : Compacts X
 variable (K) in
 /-- The `.obj` component of `TopCat.Presheaf.toKPresheafFunctorObj` -/
 @[no_expose]
-def toKPresheafFunctorObjObj : A := colimit ((Set.subtypeVal_monotone K.openNhds).functor.op ⋙ F)
+def toKPresheafObj : A := colimit ((Set.subtypeVal_monotone K.openNhds).functor.op ⋙ F)
 
 /-- The canonical map from a value of the presheaf over an open subset to a value of it's
   coresponding K-presheaf -/
 @[no_expose]
 def ιToKPresheafFunctorObjObj (U : (K.openNhds)) :
-    F.obj (op U.val) ⟶ F.toKPresheafFunctorObjObj K :=
+    F.obj (op U.val) ⟶ F.toKPresheafObj K :=
   colimit.ι ((Set.subtypeVal_monotone K.openNhds).functor.op ⋙ F) _
 
 @[reassoc (attr := simp)]
@@ -133,7 +133,7 @@ that contains `K` -/
 @[simps, implicit_reducible]
 def toKPresheafFunctorObjObjCocone :
     Cocone ((Set.subtypeVal_monotone K.openNhds).functor.op ⋙ F) where
-  pt := F.toKPresheafFunctorObjObj K
+  pt := F.toKPresheafObj K
   ι.app U := ιToKPresheafFunctorObjObj F U.unop
 
 variable (K) in
@@ -144,7 +144,7 @@ def isColimitToKPresheafFunctorObjObjCocone : IsColimit (toKPresheafFunctorObjOb
 
 variable {F} in
 @[ext]
-lemma toKPresheafFunctorObjObj_hom_ext {Y : A} (f g : F.toKPresheafFunctorObjObj K ⟶ Y)
+lemma toKPresheafFunctorObjObj_hom_ext {Y : A} (f g : F.toKPresheafObj K ⟶ Y)
     (h : ∀ U : K.openNhds, F.ιToKPresheafFunctorObjObj U ≫ f = F.ιToKPresheafFunctorObjObj U ≫ g) :
     f = g :=
   (F.isColimitToKPresheafFunctorObjObjCocone K).hom_ext (fun _ ↦ h _)
@@ -165,7 +165,7 @@ the opens neigbourhoods of `K` that are relatively compact.
 In particular, this will allow to prove that the adjunction below is an equivalence of categories
 at the level of (K-)sheaves. -/
 def ιToKPresheafFunctorObjObjRc (U : (K.openRcNhds)) :
-    F.obj (op U.val) ⟶ F.toKPresheafFunctorObjObj K :=
+    F.obj (op U.val) ⟶ F.toKPresheafObj K :=
   F.ιToKPresheafFunctorObjObj (K.openRcNhdsToOpenNhds_mono.functor.obj U)
 
 @[reassoc (attr := simp)]
@@ -179,7 +179,7 @@ variable (K) in
 @[simps, implicit_reducible]
 def toKPresheafFunctorObjObjRcCocone :
     Cocone ((Set.subtypeVal_monotone K.openRcNhds).functor.op ⋙ F) where
-  pt := toKPresheafFunctorObjObj F K
+  pt := toKPresheafObj F K
   ι.app U := ιToKPresheafFunctorObjObjRc F U.unop
 
 variable (K) in
@@ -192,7 +192,7 @@ def isColimitToKPresheafFunctorObjObjRcCocone [T2Space X] [LocallyCompactSpace X
 variable {F} in
 @[ext]
 lemma toKPresheafFunctorObjObjRC_hom_ext [T2Space X] [LocallyCompactSpace X] {Y : A}
-    (f g : F.toKPresheafFunctorObjObj K ⟶ Y)
+    (f g : F.toKPresheafObj K ⟶ Y)
     (h : ∀ U : K.openRcNhds, F.ιToKPresheafFunctorObjObjRc U ≫ f =
     F.ιToKPresheafFunctorObjObjRc U ≫ g) : f = g :=
   (isColimitToKPresheafFunctorObjObjRcCocone F K).hom_ext (fun _ ↦ h _)
@@ -207,7 +207,7 @@ lemma toKPresheafFunctorObjObjRc_ι_desc [T2Space X] [LocallyCompactSpace X] {K 
 /-- The `.map` component of `TopCat.Presheaf.toKPresheafFunctorObj` -/
 @[no_expose]
 def toKPresheafFunctorObjMap {K L : Compacts X} (i : K ⟶ L) :
-    F.toKPresheafFunctorObjObj L ⟶ F.toKPresheafFunctorObjObj K :=
+    F.toKPresheafObj L ⟶ F.toKPresheafObj K :=
   colimit.pre ((Set.subtypeVal_monotone K.openNhds).functor.op ⋙ F)
     (baseChangeOpenNhds_mono i).functor.op
 
@@ -221,7 +221,7 @@ lemma ι_toKPresheafFunctorObjMap {K L : Compacts X} (i : K ⟶ L) (U : L.openNh
 /-- The K-presheaf associated to a presheaf -/
 @[simps, implicit_reducible]
 def toKPresheaf (F : Presheaf A X) : KPresheaf A X where
-  obj K := F.toKPresheafFunctorObjObj (K.unop)
+  obj K := F.toKPresheafObj (K.unop)
   map i := F.toKPresheafFunctorObjMap i.unop
 
 variable {F} in
@@ -242,7 +242,7 @@ lemma toKPresheafFunctorObjMap_comp {K L M : Compacts X} (i : K ⟶ L) (j : L �
 /-- The `.app` component of `TopCat.Presheaf.toKPresheafFunctorMap` -/
 @[no_expose]
 def toKPresheafFunctorMapApp {F1 F2 : Presheaf A X} (τ : F1 ⟶ F2) (K : Compacts X) :
-    F1.toKPresheafFunctorObjObj K ⟶ F2.toKPresheafFunctorObjObj K :=
+    F1.toKPresheafObj K ⟶ F2.toKPresheafObj K :=
   colimMap <| Functor.whiskerLeft _ τ
 
 @[reassoc (attr := simp)]
