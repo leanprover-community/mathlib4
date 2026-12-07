@@ -191,7 +191,6 @@ category `CostructuredArrow uliftYoneda P`. -/
 noncomputable def denseAtUliftYoneda (P : Cᵒᵖ ⥤ Type max w v) : uliftYoneda.DenseAt P :=
   Functor.denseAt _ _
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Given a functor `F : I ⥤ C`, a cocone `c` on `F ⋙ yoneda : I ⥤ Cᵒᵖ ⥤ Type v₁` induces a
 functor `I ⥤ CostructuredArrow yoneda c.pt` which maps `i : I` to the leg
 `yoneda.obj (F.obj i) ⟶ c.pt`. If `c` is a colimit cocone, then that functor is
