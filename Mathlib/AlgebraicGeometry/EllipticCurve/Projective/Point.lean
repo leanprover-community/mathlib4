@@ -595,6 +595,20 @@ noncomputable instance : AddCommGroup W.Point where
 
 end Point
 
+/-- Two nonsingular projective representatives with the same underlying affine point are
+equivalent. See also `Point.toAffine_of_equiv`. -/
+theorem equiv_of_toAffine_eq {P Q : Fin 3 → F} (hP : W.Nonsingular P)
+    (hQ : W.Nonsingular Q) (h : Point.toAffine W P = Point.toAffine W Q) : P ≈ Q := by
+  classical
+  have hPl : W.NonsingularLift ⟦P⟧ := (nonsingularLift_iff P).mpr hP
+  have hQl : W.NonsingularLift ⟦Q⟧ := (nonsingularLift_iff Q).mpr hQ
+  have hmk : (⟨hPl⟩ : W.Point) = ⟨hQl⟩ := by
+    apply (Point.toAffineAddEquiv W).injective
+    rw [Point.toAffineAddEquiv_apply, Point.toAffineAddEquiv_apply,
+      Point.toAffineLift_eq, Point.toAffineLift_eq]
+    exact h
+  exact Quotient.exact (congrArg Point.point hmk)
+
 /-! ## Maps and base changes -/
 
 @[simp]

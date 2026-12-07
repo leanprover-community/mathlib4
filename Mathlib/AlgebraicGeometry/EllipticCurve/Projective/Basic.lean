@@ -7,6 +7,7 @@ module
 
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
 
+import Mathlib.Tactic.Grind
 import Mathlib.Tactic.Ring.NamePolyVars
 
 /-!
@@ -441,6 +442,24 @@ lemma equiv_of_Z_eq_zero {P Q : Fin 3 → F} (hP : W.Nonsingular P) (hQ : W.Nons
 lemma equiv_zero_of_Z_eq_zero {P : Fin 3 → F} (hP : W.Nonsingular P) (hPz : P z = 0) :
     P ≈ ![0, 1, 0] :=
   equiv_of_Z_eq_zero hP nonsingular_zero hPz rfl
+
+/-- Two nonsingular projective representatives that are proportional with cross scalars given by
+each other's `Z`-coordinate are equivalent. -/
+theorem equiv_of_proportional {P Q : Fin 3 → F} (hP : W.Nonsingular P)
+    (hQ : W.Nonsingular Q) (hprop : Q z • P = P z • Q) : P ≈ Q := by
+  have hcP0 := congrFun hprop 0
+  have hcP1 := congrFun hprop 1
+  simp only [Pi.smul_apply, smul_eq_mul] at hcP0 hcP1
+  by_cases hPz : P z = 0
+  · have hQz : Q z = 0 := by
+      rw [nonsingular_of_Z_eq_zero hPz] at hP
+      grind [mul_eq_zero]
+    exact Setoid.trans (equiv_zero_of_Z_eq_zero hP hPz)
+      (Setoid.symm (equiv_zero_of_Z_eq_zero hQ hQz))
+  · have hQz : Q z ≠ 0 := fun hQz ↦ by
+      rw [nonsingular_of_Z_eq_zero hQz] at hQ
+      grind [mul_eq_zero]
+    exact equiv_of_X_eq_of_Y_eq hPz hQz (by grind) (by grind)
 
 lemma comp_equiv_comp (f : F →+* K) {P Q : Fin 3 → F} (hP : W.Nonsingular P)
     (hQ : W.Nonsingular Q) : f ∘ P ≈ f ∘ Q ↔ P ≈ Q := by

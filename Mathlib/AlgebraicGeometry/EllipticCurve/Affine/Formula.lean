@@ -120,6 +120,12 @@ This depends on `W`, and has argument order: `x`, `y`. -/
 def negY (x y : R) : R :=
   -y - W'.a₁ * x - W'.a₃
 
+/-- On a Weierstrass curve with `a₁ = a₃ = 0`, negation is `negY x y = -y`. -/
+@[grind =]
+theorem negY_of_a₁_a₃_eq_zero (W : Affine R) (ha1 : W.a₁ = 0) (ha3 : W.a₃ = 0)
+    {x y : R} : W.negY x y = -y := by
+  simp [negY, ha1, ha3]
+
 lemma negY_negY (x y : R) : W'.negY x (W'.negY x y) = y := by
   simp only [negY]
   ring1
