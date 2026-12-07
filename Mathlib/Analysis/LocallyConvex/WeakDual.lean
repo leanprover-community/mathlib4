@@ -213,10 +213,18 @@ theorem LinearMap.IsWeak.hasBasis_nhds_zero [TopologicalSpace E] (B : E →ₗ[�
     [B.IsWeak] : (𝓝 (0 : E)).HasBasis (· ∈ B.toSeminormFamily.basisSets) _root_.id :=
   IsWeak.withSeminorms B |>.hasBasis
 
+@[deprecated LinearMap.IsWeak.withSeminorms
+  "This abuses the definitional equality `WeakBilin B = E`. \
+  Use `LinearMap.IsWeak.withSeminorms (WeakBilin.pairing B)` instead."
+  +typeChanged (since := "2026-12-07")]
 theorem LinearMap.weakBilin_withSeminorms (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜) :
     WithSeminorms (LinearMap.toSeminormFamily B : F → Seminorm 𝕜 (WeakBilin B)) :=
   IsWeak.withSeminorms (WeakBilin.pairing B)
 
+@[deprecated LinearMap.IsWeak.hasBasis_nhds_zero
+  "This abuses the definitional equality `WeakBilin B = E`. \
+  Use `LinearMap.IsWeak.hasBasis_nhds_zero (WeakBilin.pairing B)` instead."
+  +typeChanged (since := "2026-12-07")]
 theorem LinearMap.hasBasis_weakBilin (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜) :
     (𝓝 (0 : WeakBilin B)).HasBasis (· ∈ B.toSeminormFamily.basisSets) _root_.id :=
   IsWeak.hasBasis_nhds_zero (WeakBilin.pairing B)

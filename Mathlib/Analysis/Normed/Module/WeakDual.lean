@@ -207,7 +207,7 @@ lemma seminormFamily_apply (x : E) (f : WeakDual 𝕜 E) : seminormFamily 𝕜 E
 
 variable (𝕜 E) in
 lemma withSeminorms : WithSeminorms (seminormFamily 𝕜 E) :=
-  (topDualPairing 𝕜 E).weakBilin_withSeminorms
+  LinearMap.IsWeak.withSeminorms (pairing 𝕜 E)
 
 /-- By the Uniform Boundedness Principle, norm-boundedness (the default bornology)
 and pointwise-boundedness (`IsVonNBounded`) coincide on the weak dual of a Banach space. -/
