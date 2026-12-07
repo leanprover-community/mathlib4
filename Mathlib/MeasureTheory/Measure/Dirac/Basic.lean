@@ -78,17 +78,17 @@ lemma nullMeasurableSet_dirac [MeasurableSingletonClass α] :
     NullMeasurableSet s (dirac a) :=
   nullMeasurableSet_dirac' (measurableSet_singleton a)
 
+namespace Measure
+
 @[simp]
-theorem Measure.dirac_apply [MeasurableSingletonClass α] (a : α) (s : Set α) :
+theorem dirac_apply [MeasurableSingletonClass α] (a : α) (s : Set α) :
     dirac a s = s.indicator 1 a :=
   dirac_apply₀ a nullMeasurableSet_dirac
 
 @[simp]
-theorem Measure.dirac_real_apply [MeasurableSingletonClass α] (a : α) (s : Set α) :
+theorem dirac_real_apply [MeasurableSingletonClass α] (a : α) (s : Set α) :
     (dirac a).real s = s.indicator 1 a :=
   dirac_real_apply₀ a nullMeasurableSet_dirac
-
-namespace Measure
 
 @[simp]
 lemma map_const (μ : Measure α) (c : β) : μ.map (fun _ ↦ c) = (μ Set.univ) • dirac c := by
