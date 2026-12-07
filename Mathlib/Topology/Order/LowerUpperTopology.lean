@@ -505,7 +505,7 @@ protected lemma _root_.sInfHom.continuous (f : sInfHom α β) : Continuous f := 
   refine IsLower.continuous_iff_Ici.2 fun b => ?_
   convert isClosed_Ici (a := sInf <| f ⁻¹' Ici b)
   refine Subset.antisymm (fun a => sInf_le) fun a ha => le_trans ?_ <|
-    OrderHomClass.mono (f : α →o β) ha
+    OrderHomClass.mono (OrderHom.ofClass f) ha
   refine LE.le.trans ?_ (map_sInf f _).ge
   simp
 
