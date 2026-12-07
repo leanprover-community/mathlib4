@@ -175,7 +175,7 @@ lemma congr [LE E] (hf : Supermartingale f ℱ μ) (hg : StronglyAdapted ℱ g)
   condExp_ae_le {i j} hij := by
     filter_upwards [hf.condExp_ae_le hij, condExp_congr_ae (h_eq j), h_eq i] with ω h_le hcond h_eq
     rwa [← hcond, ← h_eq]
-  integrable i := (integrable_congr (h_eq i)).mp (hf.integrable i)
+  integrable i := (hf.integrable i).congr (h_eq i)
 
 theorem add [Preorder E] [AddLeftMono E] (hf : Supermartingale f ℱ μ)
     (hg : Supermartingale g ℱ μ) : Supermartingale (f + g) ℱ μ where
