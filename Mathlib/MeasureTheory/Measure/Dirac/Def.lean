@@ -76,15 +76,6 @@ theorem dirac_real_apply_of_mem {a : α} (h : a ∈ s) : (dirac a).real s = 1 :=
   simp [measureReal_def, h]
 
 @[simp]
-theorem dirac_apply [MeasurableSingletonClass α] (a : α) (s : Set α) :
-    dirac a s = s.indicator 1 a := by
-  by_cases h : a ∈ s; · rw [dirac_apply_of_mem h, indicator_of_mem h, Pi.one_apply]
-  rw [indicator_of_notMem h, ← nonpos_iff_eq_zero]
-  calc
-    dirac a s ≤ dirac a {a}ᶜ := measure_mono (subset_compl_comm.1 <| singleton_subset_iff.2 h)
-    _ = 0 := by simp [dirac_apply' _ (measurableSet_singleton _).compl]
-
-@[simp]
 theorem dirac_real_apply₀ (a : α) (hs : NullMeasurableSet s (dirac a)) :
     (dirac a).real s = s.indicator 1 a := by
   simp [measureReal_def, dirac_apply₀ _ hs, Set.indicator, apply_ite]
