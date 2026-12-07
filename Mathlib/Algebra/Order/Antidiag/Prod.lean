@@ -228,6 +228,7 @@ instance [Mul A] [HasMulAntidiagonal A] : HasAntidiagonal (Additive A) where
   antidiagonal n := mulAntidiagonal (A := A) n.toMul
   mem_antidiagonal {n} {p} :=
     mem_mulAntidiagonal (n := n.toMul) (a := (p.1.toMul, p.2.toMul))
+
 end HasAntidiagonal
 
 namespace HasMulAntidiagonal
