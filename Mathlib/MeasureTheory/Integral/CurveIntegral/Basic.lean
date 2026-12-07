@@ -11,7 +11,6 @@ public import Mathlib.Analysis.Calculus.Deriv.AffineMap
 public import Mathlib.Analysis.Calculus.Deriv.Shift
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
-import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
@@ -354,8 +353,9 @@ theorem ContinuousOn.curveIntegrable_of_contDiffOn {s : Set E} {γ : Path a b}
 
 theorem ContinuousOn.curveIntegrable_segment (hω : ContinuousOn ω [a -[ℝ] b]) :
     CurveIntegrable ω (.segment a b) :=
-  hω.curveIntegrable_of_contDiffOn (Path.contDiffOn_segment_extend a b)
-    fun t ↦ Path.range_segment a b ▸ Set.mem_range_self t
+  _root_.curveIntegrable_segment.mpr <|
+    ((hω.comp lineMap_continuous.continuousOn fun _ ↦ lineMap_mem_segment ℝ a b).clm_apply
+      continuousOn_const).intervalIntegrable_of_Icc zero_le_one
 
 theorem Continuous.curveIntegrable_segment (hω : Continuous ω) :
     CurveIntegrable ω (.segment a b) := hω.continuousOn.curveIntegrable_segment
@@ -379,18 +379,14 @@ theorem curveIntegral_segment_eq_sub_of_hasFDerivWithinAt [CompleteSpace F] {f :
       t hasDerivWithinAt_lineMap hline).hasDerivAt (Icc_mem_nhds ht.1 ht.2) |>.hasDerivWithinAt)
     (curveIntegrable_segment.mp hω)
 
-/-- **Fundamental theorem of calculus along a line segment.** If `f : E → F` has Fréchet
-derivative `ω z` at every point `z ∈ [a -[ℝ] b]` and `ω` is curve integrable along
-`Path.segment a b`, then `∫ᶜ z in .segment a b, ω z = f b - f a`. -/
+/-- A `HasFDerivAt` version of `curveIntegral_segment_eq_sub_of_hasFDerivWithinAt`. -/
 theorem curveIntegral_segment_eq_sub_of_hasFDerivAt [CompleteSpace F] {f : E → F}
     (hf : ∀ z ∈ [a -[ℝ] b], HasFDerivAt f (ω z) z)
     (hω : CurveIntegrable ω (.segment a b)) :
     ∫ᶜ z in .segment a b, ω z = f b - f a :=
   curveIntegral_segment_eq_sub_of_hasFDerivWithinAt (fun z hz ↦ (hf z hz).hasFDerivWithinAt) hω
 
-/-- **Fundamental theorem of calculus along a line segment.** If `f : E → F` is differentiable
-at every point of `[a -[ℝ] b]` and `fderiv 𝕜 f` is curve integrable along `Path.segment a b`,
-then `∫ᶜ z in .segment a b, fderiv 𝕜 f z = f b - f a`. -/
+/-- An `fderiv` version of `curveIntegral_segment_eq_sub_of_hasFDerivWithinAt`. -/
 theorem curveIntegral_fderiv_segment [CompleteSpace F] {f : E → F}
     (hf : ∀ z ∈ [a -[ℝ] b], DifferentiableAt 𝕜 f z)
     (hω : CurveIntegrable (fderiv 𝕜 f) (.segment a b)) :

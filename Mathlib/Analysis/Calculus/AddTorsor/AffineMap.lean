@@ -19,8 +19,6 @@ This file contains results about smoothness of affine maps.
 * `ContinuousAffineMap.contDiff`: a continuous affine map is smooth.
 * `AffineMap.contDiff_lineMap_uncurry`: `AffineMap.lineMap` is smooth in its three arguments,
   jointly and pointwise.
-* `Path.contDiffOn_segment_extend`: the extension of `Path.segment a b` is smooth on the unit
-  interval.
 
 -/
 
@@ -88,17 +86,3 @@ theorem ContDiff.lineMap (h₁ : ContDiff 𝕜 n f₁)
   fun_prop
 
 end LineMapComp
-
-section Path
-
-open scoped unitInterval
-
-variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-
-/-- The extension of the straight-line path `Path.segment a b` is smooth on the unit interval. -/
-@[fun_prop]
-theorem Path.contDiffOn_segment_extend (a b : V) {n : WithTop ℕ∞} :
-    ContDiffOn ℝ n (Path.segment a b).extend I :=
-  (AffineMap.contDiff_lineMap a b).contDiffOn.congr (Path.eqOn_extend_segment a b)
-
-end Path
