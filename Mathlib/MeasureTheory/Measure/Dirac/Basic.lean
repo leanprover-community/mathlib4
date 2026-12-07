@@ -36,7 +36,7 @@ open Measure
 
 theorem mem_ae_dirac_iff₀ {a : α} (hs : NullMeasurableSet s (dirac a)) :
     s ∈ ae (dirac a) ↔ a ∈ s := by
-  by_cases a ∈ s <;> simp [mem_ae_iff, dirac_apply₀, hs.compl]
+  simp [mem_ae_iff, dirac_apply₀ _ hs.compl, Set.indicator]
 
 theorem mem_ae_dirac_iff {a : α} (hs : MeasurableSet s) : s ∈ ae (dirac a) ↔ a ∈ s :=
   mem_ae_dirac_iff₀ hs.nullMeasurableSet
