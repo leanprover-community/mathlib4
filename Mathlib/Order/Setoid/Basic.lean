@@ -428,6 +428,9 @@ related to the elements of `f⁻¹(y)` by `r`.' -/
 def map (r : Setoid α) (f : α → β) : Setoid β :=
   Relation.EqvGen.setoid (Relation.Map r f f)
 
+theorem coe_map (r : Setoid α) (f : α → β) :
+    ⇑(map r f) = Relation.EqvGen (Relation.Map r f f) := rfl
+
 theorem coe_map_of_ker_le (r : Setoid α) (f : α → β) (hf : ker f ≤ r) :
     ⇑(map r f) = Relation.Map r f f ⊔ (· = ·) := by
   refine le_antisymm ?_ (sup_le Relation.EqvGen.rel (by rintro _ _ rfl; exact .refl _))
@@ -544,6 +547,10 @@ theorem ker_le_comap (f : α → β) (s : Setoid β) : ker f ≤ comap f s := by
   rw [← comap_bot]
   exact comap_monotone f bot_le
 
+@[simp]
+theorem map_ker (f : α → β) : map (ker f) f = ⊥ := by
+  rw [← comap_bot, gc_map_comap.l_u_bot]
+
 theorem comap_map_of_ker_le (f : α → β) (r : Setoid α) (hf : ker f ≤ r) :
     comap f (r.map f) = r := by
   apply le_antisymm _ le_comap_map
@@ -553,6 +560,16 @@ theorem comap_map_of_ker_le (f : α → β) (r : Setoid α) (hf : ker f ≤ r) :
     replace hb := hf hb
     exact trans (symm ha) (trans h hb)
   · exact hf h
+
+theorem comap_map_eq_sup_ker (f : α → β) (r : Setoid α) :
+    comap f (map r f) = r ⊔ ker f := by
+  refine le_antisymm ?_ (sup_le le_comap_map (ker_le_comap f (map r f)))
+  rw [← sup_bot_eq (map r f), ← map_ker f, ← gc_map_comap.l_sup,
+    comap_map_of_ker_le f _ le_sup_right]
+
+theorem comap_map_eq_ker_sup (f : α → β) (r : Setoid α) :
+    comap f (map r f) = ker f ⊔ r := by
+  rw [comap_map_eq_sup_ker, sup_comm]
 
 theorem comap_map_eq (f : α → β) (r : Setoid α) (hf : f.Injective) : comap f (r.map f) = r :=
   comap_map_of_ker_le f r <| ker_eq_bot_iff.2 hf ▸ bot_le
