@@ -59,7 +59,7 @@ variable {G k V W : Type*} [Monoid G] [CommRing k] [AddCommGroup V] [Module k V]
 def character (g : G) :=
   LinearMap.trace k V (ρ g)
 
-omit [Free k V] [Module.Finite k V] [Free k W] [Module.Finite k W] in
+omit [Free k V] [Module.Finite k V] in
 theorem char_mul_comm (g : G) (h : G) :
     ρ.character (h * g) = ρ.character (g * h) := by simp only [trace_mul_comm, character, map_mul]
 
