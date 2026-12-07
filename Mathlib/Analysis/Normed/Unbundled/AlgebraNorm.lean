@@ -89,7 +89,7 @@ protected def ofClass {F : Type*} [FunLike F S ℝ] [AlgebraNormClass F R S] (f 
 
 @[simp]
 theorem coe_ofClass {F : Type*} [FunLike F S ℝ] [AlgebraNormClass F R S] (f : F) :
-    ⇑(ofClass f) = f :=
+    ⇑(AlgebraNorm.ofClass f) = f :=
   rfl
 
 theorem toFun_eq_coe (p : AlgebraNorm R S) : p.toFun = p := rfl
@@ -185,7 +185,7 @@ protected def ofClass {F : Type*} [FunLike F S ℝ] [MulAlgebraNormClass F R S] 
 
 @[simp]
 theorem coe_ofClass {F : Type*} [FunLike F S ℝ] [MulAlgebraNormClass F R S] (f : F) :
-    ⇑(ofClass f) = f :=
+    ⇑(MulAlgebraNorm.ofClass f) = f :=
   rfl
 
 theorem toFun_eq_coe (p : MulAlgebraNorm R S) : p.toFun = p := rfl
