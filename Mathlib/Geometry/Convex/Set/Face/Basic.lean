@@ -53,7 +53,8 @@ protected theorem refl {C : Set M} (h : IsConvexSet R C) : IsFaceOf R C C :=
 /-- A face of a set is a face of another if and only if they are contained in each other. -/
 theorem isFaceOf_iff_le (h₁ : IsFaceOf R F₁ C) (h₂ : IsFaceOf R F₂ C) :
     IsFaceOf R F₁ F₂ ↔ F₁ ⊆ F₂ :=
-  ⟨IsFaceOf.le, fun h ↦ ⟨h₁.isConvexSet, h, fun hx hy hz hs↦ h₁.3 (h₂.le hx) (h₂.le hy) hz hs⟩⟩
+  ⟨IsFaceOf.le, fun h ↦ ⟨h₁.isConvexSet, h,
+    fun hx hy hz hs↦ h₁.left_mem_of_mem_Ioo (h₂.le hx) (h₂.le hy) hz hs⟩⟩
 
 /-- The empty set is a face of every set. -/
 protected theorem empty {C : Set M} : IsFaceOf R ∅ C :=
@@ -101,8 +102,8 @@ protected theorem trans (h₁ : IsFaceOf R F₂ F₁) (h₂ : IsFaceOf R F₁ C)
   refine ⟨h₁.isConvexSet, h₁.le.trans h₂.le, ?_⟩
   intro x y z hx hy hz hhz
   have hz' : z ∈ F₁ := h₁.le hz
-  exact h₁.3 (h₂.3 hx hy hz' hhz)
-      (h₂.3 hy hx hz' (by simpa [Ioo_symm, Ioo_symm] using hhz)) hz hhz
+  exact h₁.left_mem_of_mem_Ioo (h₂.left_mem_of_mem_Ioo hx hy hz' hhz)
+      (h₂.left_mem_of_mem_Ioo hy hx hz' (by simpa [Ioo_symm, Ioo_symm] using hhz)) hz hhz
 
 section Map
 
@@ -115,7 +116,7 @@ theorem map {φ : M → N} (hφ : IsAffineMap R φ) (hinj : Injective φ)
   le := Set.image_mono hF.le
   left_mem_of_mem_Ioo := by
     rintro _ _ a ⟨x, hmC, rfl⟩ ⟨y, hnC, rfl⟩ ⟨z, hlF, rfl⟩ ⟨_, _, ha, hb, hab, hcomb⟩
-    refine Set.mem_image_of_mem _ (hF.3 hmC hnC hlF ⟨_, _, ha, hb, hab, hinj ?_⟩)
+    refine Set.mem_image_of_mem _ (hF.left_mem_of_mem_Ioo hmC hnC hlF ⟨_, _, ha, hb, hab, hinj ?_⟩)
     simpa [hφ.map_convexCombPair] using hcomb
 
 /- The preimage of a face is a face of the preimage. -/
@@ -125,7 +126,7 @@ theorem preimage {φ : M → N} (hφ : IsAffineMap R φ) (hF : IsFaceOf R F₂ C
   le := Set.preimage_mono hF.le
   left_mem_of_mem_Ioo := by
     rintro x y z hx hy hz ⟨a, b, ha, hb, hab, hcomb⟩
-    refine hF.3 hx hy hz ⟨a, b, ha, hb, hab, ?_⟩
+    refine hF.left_mem_of_mem_Ioo hx hy hz ⟨a, b, ha, hb, hab, ?_⟩
     exact hcomb ▸ (hφ.map_convexCombPair ha.le hb.le hab x y).symm
 
 theorem of_map_injective {φ : M → N} (hφ : IsAffineMap R φ) (hinj : Injective φ)
@@ -176,7 +177,7 @@ protected theorem prod {C₁ F₁ : Set M} {C₂ F₂ : Set N}
     simp only [Set.mem_prod, and_imp, Prod.forall]
     intro _ _ _ _ _ _ xC₁ xC₂ yC₁ yC₂ ha hb hs
     have := Prod.Ioo_subset R _ _ hs
-    exact ⟨hF₁.3 xC₁ yC₁ ha this.1, hF₂.3 xC₂ yC₂ hb this.2⟩
+    exact ⟨hF₁.left_mem_of_mem_Ioo xC₁ yC₁ ha this.1, hF₂.left_mem_of_mem_Ioo xC₂ yC₂ hb this.2⟩
 
 /-- The projection of a face of a product set onto the first component is a face of the
 projection of the product set onto the first component. -/
@@ -188,13 +189,10 @@ protected theorem fst {C₁ : Set M} {C₂ : Set N} {F : Set (M × N)}
     simp only [Set.mem_image, Prod.exists, exists_and_right, exists_eq_right] at hx
     exact (Set.mem_prod.mp <| hF.le hx.choose_spec).1
   left_mem_of_mem_Ioo := by
-    simp only [Set.mem_image, Prod.exists, exists_and_right, exists_eq_right, forall_exists_index]
-    intro x y a hx hy ha z h
-    refine ⟨ha, hF.left_mem_of_mem_Ioo (x := (x, ha)) (y := (y, ha)) (z := (a, ha)) ?_ ?_ z ?_⟩
-    · exact Set.mem_prod.mp ⟨hx, (hF.le z).2⟩
-    · exact Set.mem_prod.mp ⟨hy, (hF.le z).2⟩
-    · rw [← Prod.image_mk_Ioo_left R x y ha]
-      simpa
+    rintro x y _ hx hy ⟨⟨z, w⟩, hz, rfl⟩ h
+    refine ⟨(x, w), hF.left_mem_of_mem_Ioo (y := (y, w)) ⟨hx, (hF.le hz).2⟩ ⟨hy, (hF.le hz).2⟩
+      hz ?_, rfl⟩
+    exact (IsAffineMap.prodMk (.id (R := R)) (.const w)).image_Ioo x y ▸ ⟨z, h, rfl⟩
 
 /-- The projection of a face of a product set onto the second component is a face of the
 projection of the product set onto the second component. -/

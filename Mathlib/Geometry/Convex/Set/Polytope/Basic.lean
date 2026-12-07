@@ -6,7 +6,7 @@ Authors: Martin Winter
 module
 
 public import Mathlib.Geometry.Convex.ConvexSpace.AffineSpace
-public import Mathlib.Geometry.Convex.Hull
+public import Mathlib.Geometry.Convex.Set.Hull
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 
 /-!
