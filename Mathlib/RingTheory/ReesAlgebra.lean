@@ -185,7 +185,7 @@ variable (I) in
 lemma exists_monomial_span_of_toAssociatedGraded_fg (J : Ideal R)
     (fg : (J.toAssociatedGraded I).FG) :
     ∃ (ι : Type u) (f : ι → reesAlgebra I) (deg : ι → ℕ) (coeff : ι → R), Finite ι ∧
-      (∀ i : ι, (f i).1 = monomial (deg i) (coeff i)) ∧ (∀ i : ι, coeff i ∈ J) ∧
+      (∀ i : ι, (f i).val = monomial (deg i) (coeff i)) ∧ (∀ i : ι, coeff i ∈ J) ∧
         (Ideal.span (Set.range f)).map (reesAlgebraToAssociatedGraded I) =
           J.toAssociatedGraded I := by
   obtain ⟨s, hs⟩ := fg
@@ -195,13 +195,13 @@ lemma exists_monomial_span_of_toAssociatedGraded_fg (J : Ideal R)
     (Ideal.comap_map_of_surjective' (reesAlgebraToAssociatedGraded I) Ideal.Quotient.mk_surjective
       ((J.map Polynomial.C).comap (reesAlgebra I).val)).trans (sup_comm _ _)
   choose g g_spec using fun (x : s) ↦
-    Ideal.exists_of_comap_eq_ker_sup _ Ideal.Quotient.mk_surjective this (smem x.1 x.2)
-  let ι := Sigma (fun (x : s) ↦ (g x).1.support)
+    Ideal.exists_of_comap_eq_ker_sup _ Ideal.Quotient.mk_surjective this (smem x.val x.property)
+  let ι := Sigma (fun (x : s) ↦ (g x).val.support)
   let deg : ι → ℕ := fun ⟨i, j⟩ ↦ j
-  let coeff : ι → R := fun ⟨i, j⟩ ↦ (g i).1.coeff j.1
+  let coeff : ι → R := fun ⟨i, j⟩ ↦ (g i).val.coeff j.val
   have monomial_mem (i : ι) : monomial (deg i) (coeff i) ∈ reesAlgebra I := by
     match i with
-    | ⟨i, j⟩ => exact reesAlgebra.monomial_mem.mpr ((mem_reesAlgebra_iff I _).mp (g i).2 j)
+    | ⟨i, j⟩ => exact reesAlgebra.monomial_mem.mpr ((mem_reesAlgebra_iff I _).mp (g i).property j)
   have monomial_mem' (i : ι) : monomial (deg i) (coeff i) ∈ J.map C := by
     match i with
     | ⟨i, j⟩ => exact Polynomial.monomial_mem_of_mem (g_spec i).1 _
@@ -224,8 +224,8 @@ lemma exists_monomial_span_of_toAssociatedGraded_fg (J : Ideal R)
       ∑ j, ⟨monomial (deg ⟨⟨x, hx⟩, j⟩) (coeff ⟨⟨x, hx⟩, j⟩), monomial_mem ⟨⟨x, hx⟩, j⟩⟩ := by
       apply SetCoe.ext
       simp only [Finset.univ_eq_attach, AddSubmonoidClass.coe_finsetSum, deg, coeff]
-      rw [(g ⟨x, hx⟩).1.support.sum_attach (fun n ↦ (monomial n) ((g ⟨x, hx⟩).1.coeff n))]
-      exact (sum_monomial_eq (g ⟨x, hx⟩).1).symm
+      rw [(g ⟨x, hx⟩).val.support.sum_attach (fun n ↦ (monomial n) ((g ⟨x, hx⟩).val.coeff n))]
+      exact (sum_monomial_eq (g ⟨x, hx⟩).val).symm
     rw [this]
     apply sum_mem (fun i hi ↦ Ideal.subset_span ?_)
     exact ⟨⟨⟨x, hx⟩, i⟩, rfl⟩
