@@ -7,9 +7,10 @@ Authors: Nathaniel Thomas, Jeremy Avigad, Johannes Hölzl, Mario Carneiro, Anne 
 module
 
 public import Mathlib.Algebra.Group.Center
-public import Mathlib.Algebra.Group.PowIterate
 public import Mathlib.Algebra.Module.Equiv.Opposite
 public import Mathlib.Algebra.Module.Torsion.Free
+
+import Mathlib.Algebra.Group.PowIterate
 
 /-!
 # Endomorphisms of a module
@@ -204,7 +205,6 @@ theorem surjective_of_iterate_surjective {n : ℕ} (hn : n ≠ 0) (h : Surjectiv
 end
 
 /-! ## Action by a module endomorphism. -/
-
 
 /-- The tautological action by `Module.End R M` (aka `M →ₗ[R] M`) on `M`.
 

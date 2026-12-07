@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.GradedAlgebra.Basic
 
 import Mathlib.Algebra.MonoidAlgebra.Support
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Internal grading of an `AddMonoidAlgebra`
 
@@ -33,7 +36,6 @@ In this file, we show that an `AddMonoidAlgebra` has an internal direct sum stru
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

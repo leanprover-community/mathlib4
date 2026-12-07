@@ -17,6 +17,7 @@ are prime and do not contain the irrelevant ideal.
 It is naturally endowed with a topology: the Zariski topology.
 
 ## Notation
+
 - `A` is a commutative ring
 - `σ` is a class of additive submonoids of `A`
 - `𝒜 : ℕ → σ` is the grading of `A`;
@@ -37,7 +38,6 @@ It is naturally endowed with a topology: the Zariski topology.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -186,8 +186,8 @@ theorem zeroLocus_empty : zeroLocus 𝒜 (∅ : Set A) = Set.univ :=
   (gc_set 𝒜).l_bot
 
 @[simp]
-theorem vanishingIdeal_univ : vanishingIdeal (∅ : Set (ProjectiveSpectrum 𝒜)) = ⊤ := by
-  simpa using! (gc_ideal _).u_top
+theorem vanishingIdeal_univ : vanishingIdeal (∅ : Set (ProjectiveSpectrum 𝒜)) = ⊤ :=
+  HomogeneousIdeal.toIdeal_eq_top.mp (gc_ideal _).u_top
 
 theorem zeroLocus_empty_of_one_mem {s : Set A} (h : (1 : A) ∈ s) : zeroLocus 𝒜 s = ∅ :=
   Set.eq_empty_iff_forall_notMem.mpr fun x hx =>
@@ -410,7 +410,6 @@ section Order
 We endow `ProjectiveSpectrum 𝒜` with a partial order,
 where `x ≤ y` if and only if `y ∈ closure {x}`.
 -/
-
 
 instance : PartialOrder (ProjectiveSpectrum 𝒜) :=
   PartialOrder.lift asHomogeneousIdeal fun ⟨_, _, _⟩ ⟨_, _, _⟩ => by simp only [mk.injEq, imp_self]
