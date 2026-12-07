@@ -33,7 +33,7 @@ noncomputable section
 
 open Finset Function
 
-variable {α β γ ι M M' N P G H R S : Type*}
+variable {α β ι M N P H : Type*}
 
 namespace Finsupp
 
@@ -61,16 +61,14 @@ theorem single_apply [Decidable (a = a')] : single a b a' = if a = a' then b els
 theorem single_apply_left {f : α → β} (hf : Function.Injective f) (x z : α) (y : M) :
     single (f x) y (f z) = single x y z := by classical simp only [single_apply, hf.eq_iff]
 
-theorem single_eq_pi_single [DecidableEq α] (a : α) (b : M) : ⇑(single a b) = Pi.single a b := by
+theorem coe_single [DecidableEq α] (a : α) (b : M) : ⇑(single a b) = Pi.single a b := by
   ext; simp [single_apply, Pi.single_apply, eq_comm]
+
+@[deprecated (since := "2026-11-28")] alias single_eq_pi_single := coe_single
 
 theorem set_indicator_singleton (a : α) (f : α → M) :
     Set.indicator {a} f = ⇑(single a (f a)) := by
-  classical rw [Set.indicator_singleton, single_eq_pi_single]
-
-@[deprecated set_indicator_singleton (since := "2026-04-27")]
-theorem single_eq_set_indicator : ⇑(single a b) = Set.indicator {a} fun _ => b :=
-  (set_indicator_singleton a (fun _ => b)).symm
+  classical rw [Set.indicator_singleton, coe_single]
 
 @[simp]
 theorem single_eq_same : (single a b : α →₀ M) a = b := by
@@ -86,12 +84,12 @@ theorem single_eq_of_ne' (h : a ≠ a') : (single a b : α →₀ M) a' = 0 := b
 
 theorem single_eq_update [DecidableEq α] (a : α) (b : M) :
     ⇑(single a b) = Function.update (0 : _) a b :=
-  single_eq_pi_single a b
+  coe_single a b
 
 @[simp, grind =]
 theorem single_zero (a : α) : (single a 0 : α →₀ M) = 0 :=
   DFunLike.coe_injective <| by
-    classical simpa only [single_eq_update, coe_zero] using Function.update_eq_self a (0 : α → M)
+    classical simpa only [single_eq_update, coe_zero] using! Function.update_eq_self a (0 : α → M)
 
 theorem single_of_single_apply (a a' : α) (b : M) :
     single a ((single a' b) a) = single a' (single a' b) a := by
@@ -99,9 +97,7 @@ theorem single_of_single_apply (a a' : α) (b : M) :
   grind
 
 @[simp] lemma support_single (a : α) (hb : b ≠ 0) : (single a b).support = {a} :=
-  if_neg hb
-
-@[deprecated (since := "2026-05-05")] alias support_single_ne_zero := support_single
+  ite_eq_right hb
 
 theorem support_single_subset : (single a b).support ⊆ {a} := by
   classical
@@ -161,8 +157,9 @@ theorem single_left_inj (h : b ≠ 0) : single a b = single a' b ↔ a = a' :=
 lemma apply_surjective (a : α) : Surjective fun f : α →₀ M ↦ f a :=
   RightInverse.surjective fun _ ↦ single_eq_same
 
+@[deprecated support_single +typeChanged (since := "2026-11-15")]
 theorem support_single_ne_bot (i : α) (h : b ≠ 0) : (single i b).support ≠ ⊥ := by
-  simpa only [support_single _ h] using singleton_ne_empty _
+  simp [h]
 
 theorem support_single_disjoint {b' : M} (hb : b ≠ 0) (hb' : b' ≠ 0) {i j : α} :
     Disjoint (single i b).support (single j b').support ↔ i ≠ j := by
@@ -240,10 +237,23 @@ theorem card_support_le_one' [Nonempty α] {f : α →₀ M} :
     #f.support ≤ 1 ↔ ∃ a b, f = single a b := by
   simp only [card_le_one_iff_subset_singleton, support_subset_singleton']
 
+/-- If `α` has a unique term, then finitely supported functions `α →₀ M` are in bijection with `M`.
+-/
+@[simps]
+noncomputable def uniqueEquiv (a : α) [Subsingleton α] : (α →₀ M) ≃ M where
+  toFun f := f a
+  invFun := single a
+  left_inv f := by ext b; simp [Subsingleton.elim b a]
+  right_inv x := by simp
+
+-- We want this lemma to fire before `uniqueEquiv_symm_apply`.
+@[simp↓ high] lemma uniqueEquiv_symm_apply_apply (a : α) [Subsingleton α] (m : M) (b : α) :
+    (uniqueEquiv a).symm m b = m := by simp [Subsingleton.elim b a]
+
 @[simp]
 theorem equivFunOnFinite_single [DecidableEq α] [Finite α] (x : α) (m : M) :
     Finsupp.equivFunOnFinite (Finsupp.single x m) = Pi.single x m := by
-  simp [Finsupp.single_eq_pi_single, equivFunOnFinite]
+  simp [Finsupp.coe_single, equivFunOnFinite]
 
 @[simp]
 theorem equivFunOnFinite_symm_single [DecidableEq α] [Finite α] (x : α) (m : M) :
@@ -253,7 +263,6 @@ theorem equivFunOnFinite_symm_single [DecidableEq α] [Finite α] (x : α) (m : 
 end Single
 
 /-! ### Declarations about `update` -/
-
 
 section Update
 
@@ -324,7 +333,6 @@ end Update
 
 /-! ### Declarations about `erase` -/
 
-
 section Erase
 
 variable [Zero M]
@@ -341,7 +349,6 @@ def erase (a : α) (f : α →₀ M) : α →₀ M where
     haveI := Classical.decEq α
     if a' = a then 0 else f a'
   mem_support_toFun a' := by
-    classical
     grind
 
 @[grind =]
@@ -353,7 +360,6 @@ theorem erase_apply [DecidableEq α] {a a' : α} {f : α →₀ M} :
 @[simp]
 theorem support_erase [DecidableEq α] {a : α} {f : α →₀ M} :
     (f.erase a).support = f.support.erase a := by
-  classical
   grind
 
 @[simp]
@@ -408,7 +414,6 @@ end MapRange
 
 /-! ### Declarations about `embDomain` -/
 
-
 section EmbDomain
 
 variable [Zero M] [Zero N]
@@ -437,7 +442,6 @@ theorem embDomain_single (f : α ↪ β) (a : α) (m : M) :
 end EmbDomain
 
 /-! ### Declarations about `zipWith` -/
-
 
 section ZipWith
 

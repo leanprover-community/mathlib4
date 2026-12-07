@@ -36,7 +36,6 @@ lie algebra, non-unital, non-associative
 
 @[expose] public section
 
-
 universe u v w
 
 variable (R : Type u) (L : Type v) [CommRing R] [LieRing L] [LieAlgebra R L]
@@ -80,7 +79,7 @@ variable {L₂ : Type w} [LieRing L₂] [LieAlgebra R L₂]
 
 /-- Regarding the `LieRing` of a `LieAlgebra` as a `NonUnitalNonAssocRing`, we can
 regard a `LieHom` as a `NonUnitalAlgHom`. -/
-@[simps]
+@[simps toFun]
 def toNonUnitalAlgHom (f : L →ₗ⁅R⁆ L₂) : CommutatorRing L →ₙₐ[R] CommutatorRing L₂ :=
   { f with
     toFun := f

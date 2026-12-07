@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Analysis.Convex.Slope
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic.LinearCombination
 
 /-!
 # Collection of convex functions
@@ -92,6 +91,10 @@ theorem strictConcaveOn_log_Ioi : StrictConcaveOn ℝ (Ioi 0) log := by
       _ < -log (x / y) := by linarith [log_lt_sub_one_of_pos hxy' hxy'']
       _ = -(log x - log y) := by rw [log_div hx.ne' hy.ne']
       _ = log y - log x := by ring
+
+/-- `fun x ↦ Real.log (1 + x)` is strictly concave on `(-1, +∞)`. -/
+theorem strictConcaveOn_log_one_add : StrictConcaveOn ℝ (Ioi (-1)) (fun x ↦ log (1 + x)) :=
+  (strictConcaveOn_log_Ioi.translate_right 1).subset (by grind) (convex_Ioi _)
 
 /-- **Bernoulli's inequality** for real exponents, strict version: for `1 < p` and `-1 ≤ s`, with
 `s ≠ 0`, we have `1 + p * s < (1 + s) ^ p`. -/
@@ -206,11 +209,11 @@ theorem strictConvexOn_rpow {p : ℝ} (hp : 1 < p) : StrictConvexOn ℝ (Ici 0) 
 
 theorem convexOn_rpow {p : ℝ} (hp : 1 ≤ p) : ConvexOn ℝ (Ici 0) fun x : ℝ ↦ x ^ p := by
   rcases eq_or_lt_of_le hp with (rfl | hp)
-  · simpa using convexOn_id (convex_Ici _)
+  · simpa using! convexOn_id (convex_Ici _)
   exact (strictConvexOn_rpow hp).convexOn
 
 theorem convexOn_rpow_left {b : ℝ} (hb : 0 < b) : ConvexOn ℝ Set.univ (fun (x : ℝ) => b ^ x) := by
-  convert convexOn_exp.comp_linearMap (LinearMap.mul ℝ ℝ (Real.log b)) using 1
+  convert! convexOn_exp.comp_linearMap (LinearMap.mul ℝ ℝ (Real.log b)) using 1
   ext x
   simp [Real.rpow_def_of_pos hb]
 

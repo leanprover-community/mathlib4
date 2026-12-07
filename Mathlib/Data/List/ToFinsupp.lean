@@ -7,11 +7,9 @@ module
 
 public import Mathlib.Algebra.Group.Embedding
 public import Mathlib.Algebra.Group.Finsupp
-public import Mathlib.Algebra.Group.Nat.Defs
 public import Mathlib.Data.List.GetD
 
 /-!
-
 # Lists as finsupp
 
 ## Main definitions
@@ -26,7 +24,7 @@ public import Mathlib.Data.List.GetD
   as a finitely supported function, is equal to the sum of `Finsupp.single` produced by mapping over
   `List.enum l`.
 
-## Implementation details
+## Implementation notes
 
 The functions defined here rely on a decidability predicate that each element in the list
 can be decidably determined to be not equal to zero or that one can decide one is out of the
@@ -99,7 +97,7 @@ theorem toFinsupp_append {R : Type*} [AddZeroClass R] (l₁ l₂ : List R)
   simp only [toFinsupp_apply, Finsupp.add_apply]
   cases lt_or_ge n l₁.length with
   | inl h =>
-    rw [getD_append _ _ _ _ h, Finsupp.embDomain_notin_range, add_zero]
+    rw [getD_append _ _ _ _ h, Finsupp.embDomain_of_notMem_range, add_zero]
     rintro ⟨k, rfl : length l₁ + k = n⟩
     lia
   | inr h =>
@@ -112,7 +110,7 @@ theorem toFinsupp_cons_eq_single_add_embDomain {R : Type*} [AddZeroClass R] (x :
     toFinsupp (x::xs) =
       Finsupp.single 0 x + (toFinsupp xs).embDomain (addRightEmbedding 1) := by
   classical
-    convert toFinsupp_append [x] xs using 3
+    convert! toFinsupp_append [x] xs using 3
     · exact (toFinsupp_singleton x).symm
     · ext n
       exact add_comm n 1
@@ -122,7 +120,6 @@ theorem toFinsupp_concat_eq_toFinsupp_add_single {R : Type*} [AddZeroClass R] (x
     toFinsupp (xs ++ [x]) = toFinsupp xs + Finsupp.single xs.length x := by
   classical rw [toFinsupp_append, toFinsupp_singleton, Finsupp.embDomain_single,
     addLeftEmbedding_apply, add_zero]
-
 
 theorem toFinsupp_eq_sum_mapIdx_single {R : Type*} [AddMonoid R] (l : List R)
     [DecidablePred (getD l · 0 ≠ 0)] :

@@ -6,8 +6,9 @@ Authors: Kim Morrison
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
-public import Mathlib.CategoryTheory.Functor.Category
-public import Mathlib.CategoryTheory.Functor.Const
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Monoidal structure on `C ⥤ D` when `D` is monoidal.
@@ -19,7 +20,6 @@ The initial intended application is tensor product of presheaves.
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ u₁ u₂
 
@@ -41,7 +41,7 @@ variable (F G F' G' : C ⥤ D)
 /-- (An auxiliary definition for `functorCategoryMonoidal`.)
 Tensor product of functors `C ⥤ D`, when `D` is monoidal.
 -/
-@[simps]
+@[simps, implicit_reducible]
 def tensorObj : C ⥤ D where
   obj X := F.obj X ⊗ G.obj X
   map f := F.map f ⊗ₘ G.map f
@@ -220,15 +220,6 @@ instance {C D E : Type*} [Category* C] [Category* D] [Category* E] [MonoidalCate
     [MonoidalCategory E] (L : D ⥤ E) [L.Monoidal] :
     ((Functor.whiskeringRight C D E).obj L).Monoidal where
 
-@[deprecated (since := "2025-11-06")] alias instLaxMonoidalFunctorObjWhiskeringRight :=
-  Functor.LaxMonoidal.whiskeringRight
-@[deprecated (since := "2025-11-06")] alias instOplaxMonoidalFunctorObjWhiskeringRight :=
-  Functor.OplaxMonoidal.whiskeringRight
-@[deprecated (since := "2025-11-06")] alias ε_app := Functor.LaxMonoidal.whiskeringRight_ε_app
-@[deprecated (since := "2025-11-06")] alias μ_app := Functor.LaxMonoidal.whiskeringRight_μ_app
-@[deprecated (since := "2025-11-06")] alias η_app := Functor.OplaxMonoidal.whiskeringRight_η_app
-@[deprecated (since := "2025-11-06")] alias δ_app := Functor.OplaxMonoidal.whiskeringRight_δ_app
-
 @[simps!]
 instance Functor.Monoidal.whiskeringLeft
     (E : Type*) [Category* E] [MonoidalCategory E] (F : C ⥤ D) :
@@ -243,7 +234,6 @@ instance (E : Type*) [Category* E] [MonoidalCategory E] (e : C ≌ D) :
     (e.congrLeft (E := E)).inverse.Monoidal :=
   inferInstanceAs ((Functor.whiskeringLeft _ _ E).obj e.functor).Monoidal
 
-set_option backward.isDefEq.respectTransparency false in
 instance (E : Type*) [Category* E] [MonoidalCategory E] (e : C ≌ D) :
     (e.congrLeft (E := E)).IsMonoidal where
   leftAdjoint_μ X Y := by

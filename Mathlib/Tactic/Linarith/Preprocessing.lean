@@ -22,7 +22,7 @@ In particular, `linarith` works over comparisons of the form `t R 0`, where `R �
 It assumes that expressions in `t` have integer coefficients and that the type of `t` has
 well-behaved subtraction.
 
-## Implementation details
+## Implementation notes
 
 A `GlobalPreprocessor` is a function `List Expr → TacticM (List Expr)`. Users can add custom
 preprocessing steps by adding them to the `LinarithConfig` object. `Linarith.defaultPreprocessors`
@@ -82,11 +82,12 @@ open Zify
 or the negation thereof.
 -/
 partial def isNatProp (e : Expr) : MetaM Bool := succeeds do
-  let (_, _, .const ``Nat [], _, _) ← e.ineqOrNotIneq? | failure
+  let (_, _, ty, _, _) ← e.ineqOrNotIneq?
+  let .const ``Nat [] := ty.cleanupAnnotations | failure
 
 /-- If `e` is of the form `((n : ℕ) : C)`, `isNatCoe e` returns `⟨n, C⟩`. -/
 def isNatCoe (e : Expr) : Option (Expr × Expr) :=
-  match e.getAppFnArgs with
+  match e.consumeMData.getAppFnArgs with
   | (``Nat.cast, #[target, _, n]) => some ⟨n, target⟩
   | _ => none
 
@@ -96,7 +97,7 @@ def isNatCoe (e : Expr) : Option (Expr × Expr) :=
 partial def getNatComparisons (e : Expr) : List (Expr × Expr) :=
   match isNatCoe e with
   | some x => [x]
-  | none => match e.getAppFnArgs with
+  | none => match e.consumeMData.getAppFnArgs with
     | (``HAdd.hAdd, #[_, _, _, _, a, b]) => getNatComparisons a ++ getNatComparisons b
     | (``HMul.hMul, #[_, _, _, _, a, b]) => getNatComparisons a ++ getNatComparisons b
     | (``HSub.hSub, #[_, _, _, _, a, b]) => getNatComparisons a ++ getNatComparisons b
@@ -104,7 +105,7 @@ partial def getNatComparisons (e : Expr) : List (Expr × Expr) :=
     | _ => []
 
 /-- If `e : ℕ`, returns a proof of `0 ≤ (e : C)`. -/
-def mk_natCast_nonneg_prf (p : Expr × Expr) : MetaM (Option Expr) :=
+def mkNatCastNonnegProof? (p : Expr × Expr) : MetaM (Option Expr) :=
   match p with
   | ⟨e, target⟩ => try commitIfNoEx (mkAppM ``natCast_nonneg #[target, e])
     catch e => do
@@ -146,9 +147,9 @@ def natToInt : GlobalBranchingPreprocessor where
         pure <| (es.insertMany indices_a).insertMany indices_b
       catch _ => pure es
     let atoms : Array Expr := (← get).atoms
-    let nonneg_pfs : List Expr ← nonnegs.toList.filterMapM fun p => do
-      mk_natCast_nonneg_prf (atoms[p.1]!, atoms[p.2]!)
-    pure [(g, nonneg_pfs ++ l)]
+    let nonnegProofs : List Expr ← nonnegs.toList.filterMapM fun p => do
+      mkNatCastNonnegProof? (atoms[p.1]!, atoms[p.2]!)
+    pure [(g, nonnegProofs ++ l)]
 
 end natToInt
 
@@ -159,7 +160,7 @@ If `pf` is a proof of a strict inequality `(a : ℤ) < b`,
 `mkNonstrictIntProof pf` returns a proof of `a + 1 ≤ b`,
 and similarly if `pf` proves a negated weak inequality.
 -/
-def mkNonstrictIntProof (pf : Expr) : MetaM (Option Expr) := do
+def mkNonstrictIntProof? (pf : Expr) : MetaM (Option Expr) := do
   match ← (← inferType pf).ineqOrNotIneq? with
   | (true, Ineq.lt, .const ``Int [], a, b) =>
     return mkApp (← mkAppM ``Iff.mpr #[← mkAppOptM ``Int.add_one_le_iff #[a, b]]) pf
@@ -172,7 +173,7 @@ def mkNonstrictIntProof (pf : Expr) : MetaM (Option Expr) := do
 into a proof of `t1 ≤ t2 + 1`. -/
 def strengthenStrictInt : Preprocessor where
   description := "strengthen strict inequalities over int"
-  transform h := return [(← mkNonstrictIntProof h).getD h]
+  transform h := return [(← mkNonstrictIntProof? h).getD h]
 
 end strengthenStrictInt
 
@@ -182,7 +183,7 @@ section compWithZero
 `rearrangeComparison e` takes a proof `e` of an equality, inequality, or negation thereof,
 and turns it into a proof of a comparison `_ R 0`, where `R ∈ {=, ≤, <}`.
 -/
-partial def rearrangeComparison (e : Expr) : MetaM (Option Expr) := do
+partial def rearrangeComparison? (e : Expr) : MetaM (Option Expr) := do
   match ← (← inferType e).ineq? with
   | (Ineq.le, _) => try? <| mkAppM ``Linarith.sub_nonpos_of_le #[e]
   | (Ineq.lt, _) => try? <| mkAppM ``Linarith.sub_neg_of_lt #[e]
@@ -194,7 +195,7 @@ and turns it into a proof of a comparison `_ R 0`, where `R ∈ {=, ≤, <}`.
 -/
 def compWithZero : Preprocessor where
   description := "make comparisons with zero"
-  transform e := return (← rearrangeComparison e).toList
+  transform e := return (← rearrangeComparison? e).toList
 
 end compWithZero
 
@@ -330,11 +331,11 @@ end nlinarith
 
 section removeNe
 /--
-`removeNe_aux` case splits on any proof `h : a ≠ b` in the input,
+`removeNeAux` case splits on any proof `h : a ≠ b` in the input,
 turning it into `a < b ∨ a > b`, provided the type has a `LinearOrder` instance.
 This produces `2^n` branches when there are `n` such hypotheses in the input.
 -/
-partial def removeNe_aux : MVarId → List Expr → MetaM (List Branch) := fun g hs => do
+partial def removeNeAux : MVarId → List Expr → MetaM (List Branch) := fun g hs => do
   let some (e, α, a, b) ← hs.findSomeM? (fun e : Expr => do
     let some (α, a, b) := (← instantiateMVars (← inferType e)).ne?' | return none
     unless (← synthInstance? (← mkAppM ``LinearOrder #[α])).isSome do return none
@@ -344,18 +345,20 @@ partial def removeNe_aux : MVarId → List Expr → MetaM (List Branch) := fun g
   let do_goal : MVarId → MetaM (List Branch) := fun g => do
     let (f, h) ← g.intro1
     h.withContext do
-      let ls ← removeNe_aux h <| hs.removeAll [e]
+      let ls ← removeNeAux h <| hs.removeAll [e]
       return ls.map (fun b : Branch => (b.1, (.fvar f)::b.2))
   return ((← do_goal ng1) ++ (← do_goal ng2))
 
+@[deprecated (since := "2026-06-06")] alias removeNe_aux := removeNeAux
+
 /--
 `removeNe` case splits on any proof `h : a ≠ b` in the input, turning it into `a < b ∨ a > b`,
-by calling `linarith.removeNe_aux`, provided the type has a `LinearOrder` instance.
+by calling `linarith.removeNeAux`, provided the type has a `LinearOrder` instance.
 This produces `2^n` branches when there are `n` such hypotheses in the input.
 -/
 def removeNe : GlobalBranchingPreprocessor where
   description := "case split on ≠"
-  transform := removeNe_aux
+  transform := removeNeAux
 end removeNe
 
 /-- Definition overridden in `Mathlib.Tactic.Linarith.NNRealPreprocessor`. -/

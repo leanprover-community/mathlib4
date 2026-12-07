@@ -19,6 +19,7 @@ Let `X` and `Y` be convex subsets of topological vector spaces `E` and `F`,
 and let `f : X × Y → ℝ` be a function such that
 - for all `x ∈ X`, `f(x, ⬝)` is upper semicontinuous and quasiconcave
 - for all `y ∈ Y`, `f(⬝, y)` is lower semicontinuous and quasiconvex
+
 Then `⊓ x, ⊔ y, f (x, y) = ⊔ y, ⊓ x f (x, y)`.
 
 The classical case of the theorem assumes that `f` is continuous,
@@ -31,17 +32,17 @@ We follow the proof of [Komiya (1988)][Komiya-1988].
 
 ## Remark on implementation
 
-  * The essential part of the proof holds for a function
+* The essential part of the proof holds for a function
   `f : X → Y → β`, where `β` is a complete dense linear order.
-  * We have written part of it for just a dense linear order,
+* We have written part of it for just a dense linear order,
 
-  * On the other hand, if the theorem holds for such `β`,
+* On the other hand, if the theorem holds for such `β`,
   it must hold for any linear order, for the reason that
   any linear order embeds into a complete dense linear order.
   Although one can construct such an embedding using the Dedekind-Mac Neille completion,
   this result does not seem to be known to Mathlib.
 
-  * When `β` is `ℝ`, one can use `Real.toEReal` and one gets a proof for `ℝ`.
+* When `β` is `ℝ`, one can use `Real.toEReal` and one gets a proof for `ℝ`.
 
 ## TODO
 
@@ -60,7 +61,6 @@ We follow the proof of [Komiya (1988)][Komiya-1988].
 
 - [Komiya, Hidetoshi (1988).
   “Elementary Proof for Sion’s Minimax Theorem”. *Kodai Mathematical Journal* 11 (1).][Komiya-1988]
-
 -/
 
 open Set Filter
@@ -133,7 +133,7 @@ theorem sublevelLeft_subset_union [AddCommGroup F] [Module ℝ F]
     (b : β) (y y' : Y) (z : segment ℝ y.val y'.val) :
     sublevelLeft X f b z ⊆ sublevelLeft X f b y ∪ sublevelLeft X f b y' := fun x hx ↦ by
     simp only [Set.mem_union, mem_sublevelLeft_iff, ← inf_le_iff]
-    specialize hfx' x x.2 (f x y ⊓ f x y')
+    specialize hfx' x x.property (f x y ⊓ f x y')
     rw [convex_iff_segment_subset] at hfx'
     specialize hfx' ⟨y.prop, inf_le_left⟩ ⟨y'.prop, inf_le_right⟩ z.prop
     exact le_trans hfx'.2 hx
@@ -143,7 +143,7 @@ theorem sublevelLeft_subset_union [AddCommGroup F] [Module ℝ F]
 
 The hypotheses imply that `sublevelLeft X f b z` is connected,
 and that the two other are disjoint. -/
- theorem sublevelLeft_subset_or [TopologicalSpace E] [AddCommGroup E]
+theorem sublevelLeft_subset_or [TopologicalSpace E] [AddCommGroup E]
     [IsTopologicalAddGroup E] [Module ℝ E] [ContinuousSMul ℝ E]
     [AddCommGroup F] [Module ℝ F]
     (hfx' : ∀ x ∈ X, QuasiconcaveOn ℝ Y fun y => f x y)
@@ -175,26 +175,29 @@ variable [TopologicalSpace F] [AddCommGroup F] [Module ℝ F]
 
 variable (X Y f) in
 /-- The set of parameters `z` in the segment `[y, y']` such that `f b z ≤ f b' y`. -/
-def setOf_sublevelLeft_subset (b b' : β) (y y' : Y) : Set (segment ℝ y.val y'.val) :=
+def setOfPred_sublevelLeft_subset (b b' : β) (y y' : Y) : Set (segment ℝ y.val y'.val) :=
     {z | sublevelLeft X f b z ⊆ sublevelLeft X f b' y}
 
+@[deprecated (since := "2026-07-09")]
+alias setOf_sublevelLeft_subset := setOfPred_sublevelLeft_subset
+
 include ne_X kX hfx hfx' cY hfy hfy' in
-/-- Under suitable inequalities, `setOf_sublevelLeft_subset` is closed -/
-theorem isClosed_setOf_sublevelLeft_subset
+/-- Under suitable inequalities, `setOfPred_sublevelLeft_subset` is closed -/
+theorem isClosed_setOfPred_sublevelLeft_subset
     (a : E) (b b' : β) (y y' : Y)
     (ha : ∀ x ∈ X, f a y ⊔ f a y' ≤ f x y ⊔ f x y')
     (hb : ∀ y ∈ Y, ∃ x ∈ X, f x y ≤ b)
     (hb' : b' < f a y ⊔ f a y')
     (hbb' : b < b') :
-    IsClosed (setOf_sublevelLeft_subset X Y f b b' y y') := by
-  set J := setOf_sublevelLeft_subset X Y f b b' y y'
-  -- Write `J` for `setOf_sublevelLeft_subset X Y f b b' y y'`.
+    IsClosed (setOfPred_sublevelLeft_subset X Y f b b' y y') := by
+  set J := setOfPred_sublevelLeft_subset X Y f b b' y y'
+  -- Write `J` for `setOfPred_sublevelLeft_subset X Y f b b' y y'`.
   rw [isClosed_iff_clusterPt]
   /- Let `z in segment ℝ y y'` be a cluster point of `J`;
      we have to show that `z ∈ J`, i.e `sublevelLeft t z ⊆ sublevelLeft t' y1`.
      Let `x ∈ sublevelLeft t z` and let us prove that `x ∈ sublevelLeft X f b' y`. -/
   intro z hz x hx
-  suffices ∃ z' ∈ setOf_sublevelLeft_subset X Y f b b' y y', x ∈ sublevelLeft X f b' (z' : F) by
+  suffices ∃ z' ∈ setOfPred_sublevelLeft_subset X Y f b b' y y', x ∈ sublevelLeft X f b' (z' : F) by
     obtain ⟨z', hz', hxz'⟩ := this
     /- We need to prove `x ∈ sublevelLeft X f b' y`.
        Assume that there is `z' ∈ J` such that `x ∈ sublevelLeft b' z'`.
@@ -221,12 +224,15 @@ theorem isClosed_setOf_sublevelLeft_subset
   rw [clusterPt_principal_subtype_iff_frequently (cY.segment_subset y.prop y'.prop)] at hz
   suffices ∀ᶠ z' : F in nhdsWithin z Y,
     (∃ hz' : z' ∈ segment ℝ y.val y'.val,
-      (⟨z', hz'⟩ : segment ℝ y.val y'.val) ∈ setOf_sublevelLeft_subset X Y f b b' y y') →
+      (⟨z', hz'⟩ : segment ℝ y.val y'.val) ∈ setOfPred_sublevelLeft_subset X Y f b b' y y') →
       ∃ hz' : z' ∈ segment ℝ y.val y'.val, x ∈ sublevelLeft X f b' z'
-        ∧ (⟨z', hz'⟩ : segment ℝ y.val y'.val) ∈ setOf_sublevelLeft_subset X Y f b b' y y' by
+        ∧ (⟨z', hz'⟩ : segment ℝ y.val y'.val) ∈ setOfPred_sublevelLeft_subset X Y f b b' y y' by
     obtain ⟨z', hz', hxz'1, hxz'2⟩ := hz.mp this |>.exists
     exact ⟨⟨z', hz'⟩, ⟨hxz'2, hxz'1⟩⟩
   exact hfx.mp <| .of_forall fun z hzt' ⟨hz, hz'⟩ ↦ ⟨hz, ⟨hzt'.le, hz'⟩⟩
+
+@[deprecated (since := "2026-07-09")]
+alias isClosed_setOf_sublevelLeft_subset := isClosed_setOfPred_sublevelLeft_subset
 
 variable [DenselyOrdered β]
 variable [IsTopologicalAddGroup F] [ContinuousSMul ℝ F]
@@ -236,26 +242,27 @@ public theorem exists_lt_iInf_of_lt_iInf_of_sup
     {y1 : F} (hy1 : y1 ∈ Y) {y2 : F} (hy2 : y2 ∈ Y) {t : β}
     (ht : ∀ x ∈ X, t < f x y1 ⊔ f x y2) :
     ∃ y0 ∈ Y, ∀ x ∈ X, t < f x y0 := by
-  by_contra! hinfi_le
+  by_contra! hiInf_le
   obtain ⟨a, ha, ha'⟩ := (hfy y1 hy1).sup (hfy y2 hy2) |>.exists_isMinOn ne_X kX
   obtain ⟨t', htt', ht'⟩ := exists_between (ht a ha)
   lift y1 to Y using hy1
   lift y2 to Y using hy2
-  let J1 := setOf_sublevelLeft_subset X Y f t t' y1 y2
+  let J1 := setOfPred_sublevelLeft_subset X Y f t t' y1 y2
   have mem_J1_iff (z : segment ℝ (y1 : F) y2) :
       z ∈ J1 ↔ sublevelLeft X f t z ⊆ sublevelLeft X f t' y1 := by
-    simp [J1, setOf_sublevelLeft_subset]
+    simp [J1, setOfPred_sublevelLeft_subset]
   let φ : segment ℝ (y1 : F) y2 ≃ₜ segment ℝ (y2 : F) y1 := .setCongr (segment_symm ℝ (y1 : F) y2)
-  let J2 := φ ⁻¹' (setOf_sublevelLeft_subset X Y f t t' y2 y1)
+  let J2 := φ ⁻¹' (setOfPred_sublevelLeft_subset X Y f t t' y2 y1)
   have mem_J2_iff (z : segment ℝ (y1 : F) y2) :
       z ∈ J2 ↔ sublevelLeft X f t z ⊆ sublevelLeft X f t' y2 := by
-    simp [J2, setOf_sublevelLeft_subset, φ, Homeomorph.setCongr]
-  have h_mem_Y (z : segment ℝ (y1 : F) y2) : (z : F) ∈ Y := cY.segment_subset y1.2 y2.2 z.prop
+    simp [J2, setOfPred_sublevelLeft_subset, φ, Homeomorph.setCongr]
+  have h_mem_Y (z : segment ℝ (y1 : F) y2) : (z : F) ∈ Y :=
+    cY.segment_subset y1.property y2.property z.prop
   have hJ1J2 : J1 ∩ J2 = ∅ := by
     rw [Set.eq_empty_iff_forall_notMem]
     simp only [mem_inter_iff, mem_J1_iff, mem_J2_iff]
     intro z ⟨hz1, hz2⟩
-    apply (nonempty_sublevelLeft ne_X kX hfy ⟨z, h_mem_Y z⟩ hinfi_le).not_subset_empty
+    apply (nonempty_sublevelLeft ne_X kX hfy ⟨z, h_mem_Y z⟩ hiInf_le).not_subset_empty
     simpa using Set.disjoint_of_subset hz1 hz2 (disjoint_sublevelLeft ha' ht')
   have hJ1_union_J2 : J1 ∪ J2 = segment ℝ (y1 : F) y2 := by
     refine subset_antisymm (by simp) fun z hz ↦ ?_
@@ -265,15 +272,15 @@ public theorem exists_lt_iInf_of_lt_iInf_of_sup
       (fun h1 ↦ ?_) (fun h2 ↦ ?_)
     · grw [mem_J1_iff, (monotone_sublevelLeft ⟨(z : F), h_mem_Y z⟩ htt'.le), h1]
     · grw [mem_J2_iff, (monotone_sublevelLeft ⟨(z : F), h_mem_Y z⟩ htt'.le), h2]
-  have this : IsPreconnected (Set.univ : Set (segment ℝ (y1 : F) y2)) := by
+  have : IsPreconnected (Set.univ : Set (segment ℝ (y1 : F) y2)) := by
     simpa [← Topology.IsInducing.subtypeVal.isPreconnected_image] using
       (convex_segment (y1 : F) y2).isPreconnected
-  have hJ1 : IsClosed J1 := isClosed_setOf_sublevelLeft_subset ne_X kX hfy hfy'
-    cY hfx hfx' a t t' y1 y2 ha' hinfi_le ht' htt'
+  have hJ1 : IsClosed J1 := isClosed_setOfPred_sublevelLeft_subset ne_X kX hfy hfy'
+    cY hfx hfx' a t t' y1 y2 ha' hiInf_le ht' htt'
   have hJ2 : IsClosed J2 := by
     simp only [sup_comm (f _ y1)] at ha' ht'
-    simpa [J2, sup_comm] using isClosed_setOf_sublevelLeft_subset ne_X kX hfy hfy'
-      cY hfx hfx' a t t' y2 y1 ha' hinfi_le ht' htt'
+    simpa [J2, sup_comm] using isClosed_setOfPred_sublevelLeft_subset ne_X kX hfy hfy'
+      cY hfx hfx' a t t' y2 y1 ha' hiInf_le ht' htt'
   have h_univ : univ ⊆ J1 ∪ J2 :=
     image_subset_image_iff Subtype.val_injective |>.mp <| by simp [hJ1_union_J2]
   have h_inter : univ ∩ (J1 ∩ J2) = ∅ := by simp [hJ1J2]
@@ -313,11 +320,11 @@ public theorem exists_lt_iInf_of_lt_iInf_of_finite
       (fun x hx' ↦ hfx' x (hX'X hx'))
       cX'
     have ht_lt : ∀ x ∈ X', ∃ y ∈ s, t < f x y := by
-        /- otherwise, if  infi x ∈ X', supr y ∈ s f x y ≤ t
-          then for every t' > t, there is x ∈ X' such that supr y ∈ s f x y ≤ t',
-          since x ∈ X' and t ≤ t', we have supr y ∈ insert b s f x y  ≤ t',
-          hence infi x ∈ X, supr y ∈ insert b s, f x y ≤ t',
-          so that infi x ∈ X, supr y ∈ insert b s, f x y ≤ t. -/
+        /- otherwise, if  ⨅ x ∈ X', ⨆ y ∈ s, f x y ≤ t
+          then for every t' > t, there is x ∈ X' such that ⨆ y ∈ s, f x y ≤ t',
+          since x ∈ X' and t ≤ t', we have ⨆ y ∈ insert b s, f x y  ≤ t',
+          hence ⨅ x ∈ X, ⨆ y ∈ insert b s, f x y ≤ t',
+          so that ⨅ x ∈ X, ⨆ y ∈ insert b s, f x y ≤ t. -/
       intro x hx
       obtain ⟨y, hy, h⟩ := ht x hx.1
       rcases hy with rfl | hy
@@ -353,12 +360,12 @@ public theorem minimax
   rcases eq_empty_or_nonempty Y with ⟨rfl⟩ | ne_Y
   · -- the case when `Y` is empty is trivial
     simp only [mem_empty_iff_false, IsEmpty.forall_iff, implies_true, false_and, exists_const,
-      setOf_false, isLUB_empty_iff] at *
+      ofPred_false, isLUB_empty_iff] at *
     replace hsup_y : ∀ x ∈ X, sup_y x = sup_inf :=
       fun x hx ↦ le_antisymm (hsup_y x hx sup_inf) (hsup_inf (sup_y x))
     suffices {t | ∃ x ∈ X, sup_y x = t} = {sup_inf} from (this ▸ hinf_sup).unique (by simp) |>.le
     ext t
-    simp only [mem_setOf_eq, mem_singleton_iff]
+    simp only [mem_ofPred_eq, mem_singleton_iff]
     constructor
     · rintro ⟨x, hx, rfl⟩
       exact hsup_y x hx
@@ -368,13 +375,14 @@ public theorem minimax
   rw [← forall_lt_iff_le]
   intro t ht
   have : ∃ s : Finset Y, ∀ x ∈ X, ∃ i ∈ s, t < f x i := by
-    rw [← LowerSemicontinuousOn.inter_biInter_preimage_Iic_eq_empty_iff_exists_finset kX hfy]
+    rw [← LowerSemicontinuousOn.disjoint_biInter_preimage_Iic_iff_exists_finset kX hfy,
+      Set.disjoint_iff_inter_eq_empty]
     apply Set.eq_empty_of_forall_notMem
     rintro x ⟨hx, hx'⟩
     simp only [mem_iInter, mem_preimage, mem_Iic] at hx'
     rw [lt_isGLB_iff hinf_sup] at ht
     obtain ⟨c, hc, htc⟩ := ht
-    simp only [mem_lowerBounds, mem_setOf_eq, forall_exists_index, and_imp,
+    simp only [mem_lowerBounds, mem_ofPred_eq, forall_exists_index, and_imp,
       forall_apply_eq_imp_iff₂] at hc
     apply not_le.mpr htc (le_trans (hc x hx) _)
     rw [isLUB_le_iff (hsup_y x hx), mem_upperBounds]
@@ -388,7 +396,7 @@ public theorem minimax
         ne_X kX hfy hfy' cY hfx hfx' cX
         (t := t)
         (toFinite _) (Subtype.coe_image_subset Y ↑s)
-  simp only [lt_isLUB_iff hsup_inf, mem_setOf_eq, exists_exists_and_eq_and]
+  simp only [lt_isLUB_iff hsup_inf, mem_ofPred_eq, exists_exists_and_eq_and]
   use y0 hs', hy0 hs'
   specialize ht0 hs'
   obtain ⟨a, ha, h⟩ := LowerSemicontinuousOn.exists_isMinOn ne_X kX (hfy (y0 hs') (hy0 hs'))
@@ -486,9 +494,8 @@ variable [TopologicalSpace F] [AddCommGroup F] [Module ℝ F]
   (hfx : ∀ x ∈ X, UpperSemicontinuousOn (fun y : F => f x y) Y)
   (hfx' : ∀ x ∈ X, QuasiconcaveOn ℝ Y fun y => f x y)
 
-/- The following lines essentially assume that `β` has a Dedekind MacNeille completion,
-but this is not in mathlib yet.
-One could then take `ι` to be the embedding of `β` into its DM completion. -/
+/- The following lines essentially assume that `β` has a densely ordered completion.
+(The Dedekind MacNeille completion is not densely ordered unless `β` is.) -/
 variable [TopologicalSpace β] [OrderTopology β]
 variable {γ : Type*} [CompleteLinearOrder γ] [DenselyOrdered γ]
   [TopologicalSpace γ] [OrderTopology γ]
@@ -503,13 +510,13 @@ public theorem DMCompletion.exists_isSaddlePointOn :
   let φ : E → F → γ := fun x y ↦ ι (f x y)
   -- suffices : ∃ a ∈ X, ∃ b ∈ Y, IsSaddlePointOn X Y φ a b
   have hφx (x) (hx : x ∈ X) : UpperSemicontinuousOn (fun y ↦ φ x y) Y := by
-    convert Continuous.comp_upperSemicontinuousOn hι (hfx x hx) ι.monotone
+    convert! Continuous.comp_upperSemicontinuousOn hι (hfx x hx) ι.monotone
   have hφx' (x) (hx : x ∈ X) : QuasiconcaveOn ℝ Y fun y ↦ φ x y := by
-    convert (hfx' x hx).monotone_comp ι.monotone
+    convert! (hfx' x hx).monotone_comp ι.monotone
   have hφy (y) (hy : y ∈ Y) : LowerSemicontinuousOn (fun x ↦ φ x y) X := by
-    convert Continuous.comp_lowerSemicontinuousOn hι (hfy y hy) ι.monotone
+    convert! Continuous.comp_lowerSemicontinuousOn hι (hfy y hy) ι.monotone
   have hφy' (y) (hy : y ∈ Y) : QuasiconvexOn ℝ X fun x ↦ φ x y := by
-    convert (hfy' y hy).monotone_comp ι.monotone
+    convert! (hfy' y hy).monotone_comp ι.monotone
   obtain ⟨a, ha, b, hb, hab⟩ :=
     exists_isSaddlePointOn' ne_X kX hφy hφy' cY kY hφx hφx' cX ne_Y
   use a, ha, b, hb

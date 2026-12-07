@@ -5,11 +5,12 @@ Authors: Yaël Dillies, Bhavik Mehta
 -/
 module
 
-public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.InnerProductSpace.Convex
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Combinatorics.Additive.AP.Three.Defs
-public import Mathlib.Combinatorics.Pigeonhole
+
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Combinatorics.Pigeonhole
 
 /-!
 # Behrend's bound on Roth numbers
@@ -37,7 +38,8 @@ integer points on that sphere and map them onto `ℕ` in a way that preserves ar
 
 * [Bryan Gillespie, *Behrend’s Construction*]
   (http://www.epsilonsmall.com/resources/behrends-construction/behrend.pdf)
-* Behrend, F. A., "On sets of integers which contain no three terms in arithmetical progression"
+* [F. A. Behrend, *On sets of integers which contain no three terms in arithmetical
+  progression*][behrend1946]
 * [Wikipedia, *Salem-Spencer set*](https://en.wikipedia.org/wiki/Salem–Spencer_set)
 
 ## Tags
@@ -92,7 +94,6 @@ integer points. Because the $L^2$ closed ball is strictly convex, the $L^2$ sphe
 an additive monoid homomorphism.
 -/
 
-
 /-- The box `{0, ..., d - 1}^n` as a `Finset`. -/
 def box (n d : ℕ) : Finset (Fin n → ℕ) :=
   Fintype.piFinset fun _ => range d
@@ -144,6 +145,7 @@ theorem map_succ (a : Fin (n + 1) → ℕ) :
 theorem map_succ' (a : Fin (n + 1) → ℕ) : map d a = a 0 + map d (a ∘ Fin.succ) * d :=
   map_succ _
 
+set_option backward.defeqAttrib.useBackward true in
 theorem map_monotone (d : ℕ) : Monotone (map d : (Fin n → ℕ) → ℕ) := fun x y h => by
   dsimp; exact sum_le_sum fun i _ => Nat.mul_le_mul_right _ <| h i
 
@@ -176,7 +178,7 @@ nonrec theorem threeAPFree_sphere : ThreeAPFree (sphere n d k : Set (Fin n → �
     { toFun := fun f => toLp 2 (((↑) : ℕ → ℝ) ∘ f)
       map_zero' := PiLp.ext fun _ => cast_zero
       map_add' := fun _ _ => PiLp.ext fun _ => cast_add _ _ }
-  refine ThreeAPFree.of_image (AddMonoidHomClass.isAddFreimanHom f (Set.mapsTo_image _ _))
+  refine ThreeAPFree.of_image (AddHomClass.isAddFreimanHom f (Set.mapsTo_image _ _))
     ((toLp_injective 2).comp_injOn cast_injective.comp_left.injOn) (Set.subset_univ _) ?_
   refine (threeAPFree_sphere 0 (√↑k)).mono (Set.image_subset_iff.2 fun x => ?_)
   rw [Set.mem_preimage, mem_sphere_zero_iff_norm]
@@ -231,7 +233,6 @@ sphere containing many integer points by the pigeonhole principle. This gives us
 that we then optimize by tweaking the parameters. The (almost) optimal parameters are
 `Behrend.nValue` and `Behrend.dValue`.
 -/
-
 
 theorem exists_large_sphere_aux (n d : ℕ) : ∃ k ∈ range (n * (d - 1) ^ 2 + 1),
     (↑(d ^ n) / ((n * (d - 1) ^ 2 :) + 1) : ℝ) ≤ #(sphere n d k) := by
@@ -341,7 +342,7 @@ noncomputable def nValue (N : ℕ) : ℕ :=
 noncomputable def dValue (N : ℕ) : ℕ := ⌊(N : ℝ) ^ (nValue N : ℝ)⁻¹ / 2⌋₊
 
 theorem nValue_pos (hN : 2 ≤ N) : 0 < nValue N :=
-  ceil_pos.2 <| Real.sqrt_pos.2 <| log_pos <| one_lt_cast.2 <| hN
+  ceil_pos.2 <| Real.sqrt_pos.2 <| log_pos <| one_lt_cast.2 hN
 
 theorem three_le_nValue (hN : 64 ≤ N) : 3 ≤ nValue N := by
   rw [nValue, ← lt_iff_add_one_le, lt_ceil, cast_two]
@@ -483,6 +484,6 @@ theorem roth_lower_bound : (N : ℝ) * exp (-4 * √(log N)) ≤ rothNumberNat N
   obtain h₁ | h₁ := le_or_gt 4096 N
   · exact (roth_lower_bound_explicit h₁).le
   · apply (lower_bound_le_one hN h₁.le).trans
-    simpa using rothNumberNat.monotone hN
+    simpa using! rothNumberNat.monotone hN
 
 end Behrend

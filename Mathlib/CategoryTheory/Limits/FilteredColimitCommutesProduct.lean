@@ -8,7 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Filtered
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Products
 public import Mathlib.CategoryTheory.Limits.Types.Filtered
-public import Mathlib.CategoryTheory.Limits.Types.Products
+
+import Mathlib.CategoryTheory.Limits.Types.Products
 
 /-!
 # The IPC property
@@ -40,6 +41,7 @@ These results will be used to show that if a category `C` has products indexed b
 does the category of Ind-objects of `C`.
 
 ## References
+
 * [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], 3.1.10, 3.1.11, 3.1.12.
 -/
 
@@ -61,7 +63,6 @@ maps `k : ∀ i, I i` to `∏ᶜ fun (s : α) => (F s).obj (k s)`. -/
 noncomputable abbrev pointwiseProduct : (∀ i, I i) ⥤ C :=
   Functor.pi F ⋙ Pi.functor α
 
-attribute [local simp] Functor.pi in
 /-- `pointwiseProduct` is invariant under re-indexing. -/
 @[simps!]
 noncomputable
@@ -69,12 +70,12 @@ def Pi.equivalenceOfEquivCompPointwiseProduct {β : Type*} (f : β ≃ α) [HasP
     (Pi.equivalenceOfEquiv I f).inverse ⋙ pointwiseProduct (fun i ↦ F (f i)) ≅
       pointwiseProduct F :=
   (NatIso.ofComponents
-    (fun a ↦ (Pi.whiskerEquiv f (fun j ↦ (Iso.refl ((F (f j)).obj <| a (f j))))).symm)).symm
+    (fun a ↦ (Pi.whiskerEquiv f (fun j ↦ Iso.refl ((F (f j)).obj <| a (f j)))).symm)).symm
 
 variable {F} in
 /-- The inclusions `(F s).obj (k s) ⟶ colimit (F s)` induce a cocone on `pointwiseProduct F` with
 cone point `∏ᶜ (fun s : α) => colimit (F s)`. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def coconePointwiseProduct (c : ∀ i, Cocone (F i)) :
     Cocone (pointwiseProduct F) where
   pt := ∏ᶜ fun i ↦ (c i).pt
@@ -98,7 +99,6 @@ noncomputable def colimitPointwiseProductToProductColimit [∀ i, HasColimit (F 
 
 variable [∀ i, HasColimit (F i)] [HasColimit (pointwiseProduct F)]
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 theorem ι_colimitPointwiseProductToProductColimit_π (k : ∀ i, I i) (s : α) :
     colimit.ι (pointwiseProduct F) k ≫
@@ -127,7 +127,7 @@ noncomputable def pointwiseProductCompEvaluation (d : D) :
 /-- In a functor category, `coconePointwiseProduct` commutes with evaluation. -/
 noncomputable def evaluationCoconePointwiseProductIso (X : D) (c : ∀ i, Cocone (F i)) :
     ((evaluation D C).obj X).mapCocone (coconePointwiseProduct c) ≅
-      (Cocone.precompose <| (pointwiseProductCompEvaluation F X).hom).obj
+      (Cocone.precompose (pointwiseProductCompEvaluation F X).hom).obj
         (coconePointwiseProduct fun i ↦ ((evaluation D C).obj X).mapCocone (c i)) :=
   Cocone.ext (piObjIso (fun i ↦ (c i).pt) X) fun j ↦ by
     dsimp
@@ -136,7 +136,6 @@ noncomputable def evaluationCoconePointwiseProductIso (X : D) (c : ∀ i, Cocone
 
 variable [∀ i, HasColimitsOfShape (I i) C] [HasColimitsOfShape (∀ i, I i) C]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem colimitPointwiseProductToProductColimit_app (d : D) :
     (colimitPointwiseProductToProductColimit F).app d =
       (colimitObjIsoColimitCompEvaluation _ _).hom ≫
@@ -226,7 +225,6 @@ section types
 
 variable {α : Type u} {I : α → Type u} [∀ i, SmallCategory (I i)] [∀ i, IsFiltered (I i)]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem Types.isIso_colimitPointwiseProductToProductColimit (F : ∀ i, I i ⥤ Type u) :
     IsIso (colimitPointwiseProductToProductColimit F) := by
   -- We follow the proof in [Kashiwara2006], Prop. 3.1.11(ii)

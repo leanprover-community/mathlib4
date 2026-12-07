@@ -5,8 +5,9 @@ Authors: Moritz Doll, Kalle Kytölä
 -/
 module
 
-public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Analysis.Normed.Field.Lemmas
 public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
+public import Mathlib.Topology.Algebra.Module.IsCompatibleDual
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakBilin
 
 /-!
@@ -25,7 +26,7 @@ any bilinear form `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜`, where `𝕜` is a no
 
 * `LinearMap.polar_eq_iInter`: The polar as an intersection.
 * `LinearMap.subset_bipolar`: The polar is a subset of the bipolar.
-* `LinearMap.polar_isClosed`: The polar is closed in the weak topology induced by `B.flip`.
+* `LinearMap.isClosed_polar`: The polar is closed in any topology compatible with `B.flip`.
 
 ## References
 
@@ -40,15 +41,12 @@ polar
 
 variable {𝕜 E F : Type*}
 
-open Topology
-
 namespace LinearMap
 
 section NormedRing
 
 variable [NormedCommRing 𝕜] [AddCommMonoid E] [AddCommMonoid F]
 variable [Module 𝕜 E] [Module 𝕜 F]
-
 
 variable (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜)
 
@@ -66,11 +64,29 @@ theorem polar_mem (s : Set E) (y : F) (hy : y ∈ B.polar s) : ∀ x ∈ s, ‖B
 theorem polar_eq_biInter_preimage (s : Set E) :
     B.polar s = ⋂ x ∈ s, ((B x) ⁻¹' Metric.closedBall (0 : 𝕜) 1) := by aesop
 
--- TODO: this theorem is abusing defeq between F and WeakBilin B.flip
-theorem polar_isClosed (s : Set E) : IsClosed (X := WeakBilin B.flip) (B.polar s) := by
+variable {B} in
+/-- For a bilinear form `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜`, if the topology on `F` is stronger than the weak
+topology induced by `B.flip` (i.e., for each `x : E`, `B x` is continuous), then the polar (under
+`B`) of any set `s : Set E` is closed.
+
+See also `LinearMap.isClosed_polar`. -/
+theorem isClosed_polar_of_continuous [TopologicalSpace F] (hB : ∀ x, Continuous (B x))
+    (s : Set E) : IsClosed (B.polar s) := by
   rw [polar_eq_biInter_preimage]
-  exact isClosed_biInter
-    fun _ _ ↦ Metric.isClosed_closedBall.preimage (WeakBilin.eval_continuous B.flip _)
+  exact isClosed_biInter fun x _ ↦ Metric.isClosed_closedBall.preimage (hB x)
+
+/-- For a bilinear form `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜`, if `B.flip` induces a compatible dual system,
+then the polar (under `B`) of any set `s : Set E` is closed.
+
+See also `LinearMap.isClosed_polar_of_continuous`. -/
+theorem isClosed_polar [TopologicalSpace F] [B.flip.IsCompatibleDual] (s : Set E) :
+    IsClosed (B.polar s) :=
+  isClosed_polar_of_continuous (IsCompatibleDual.continuous_eval B.flip) s
+
+@[deprecated isClosed_polar_of_continuous +typeChanged (since := "2026-12-02")]
+theorem polar_isClosed (s : Set E) : IsClosed (X := WeakBilin B.flip) (B.polar s) :=
+  isClosed_polar_of_continuous (B := (WeakBilin.pairing B.flip).flip)
+    (IsWeak.continuous_eval (WeakBilin.pairing B.flip)) s
 
 @[simp]
 theorem zero_mem_polar (s : Set E) : (0 : F) ∈ B.polar s := fun _ _ => by
@@ -82,7 +98,7 @@ theorem polar_nonempty (s : Set E) : Set.Nonempty (B.polar s) := by
 
 theorem polar_eq_iInter {s : Set E} : B.polar s = ⋂ x ∈ s, { y : F | ‖B x y‖ ≤ 1 } := by
   ext
-  simp only [polar_mem_iff, Set.mem_iInter, Set.mem_setOf_eq]
+  simp only [polar_mem_iff, Set.mem_iInter, Set.mem_ofPred_eq]
 
 /-- The map `B.polar : Set E → Set F` forms an order-reversing Galois connection with
 `B.flip.polar : Set F → Set E`. We use `OrderDual.toDual` and `OrderDual.ofDual` to express
@@ -112,10 +128,11 @@ theorem polar_singleton {a : E} : B.polar {a} = { y | ‖B a y‖ ≤ 1 } := le_
   (fun y hy => (polar_mem_iff _ _ _).mp (fun _ hb => by rw [Set.mem_singleton_iff.mp hb]; exact hy))
 
 theorem mem_polar_singleton {x : E} (y : F) : y ∈ B.polar {x} ↔ ‖B x y‖ ≤ 1 := by
-  simp only [polar_singleton, Set.mem_setOf_eq]
+  simp only [polar_singleton, Set.mem_ofPred_eq]
 
 theorem polar_zero : B.polar ({0} : Set E) = Set.univ := by
-  simp only [polar_singleton, map_zero, zero_apply, norm_zero, zero_le_one, Set.setOf_true]
+  simp only [polar_singleton, map_zero, LinearMap.zero_apply, norm_zero, zero_le_one,
+    Set.ofPred_true]
 
 theorem subset_bipolar (s : Set E) : s ⊆ B.flip.polar (B.polar s) := fun x hx y hy => by
   rw [B.flip_apply]
@@ -128,7 +145,7 @@ theorem tripolar_eq_polar (s : Set E) : B.polar (B.flip.polar (B.polar s)) = B.p
 theorem sInter_polar_finite_subset_eq_polar (s : Set E) :
     ⋂₀ (B.polar '' { F | F.Finite ∧ F ⊆ s }) = B.polar s := by
   ext x
-  simp only [Set.sInter_image, Set.mem_setOf_eq, Set.mem_iInter, and_imp]
+  simp only [Set.sInter_image, Set.mem_ofPred_eq, Set.mem_iInter, and_imp]
   refine ⟨fun hx a ha ↦ ?_, fun hx F _ hF₂ => polar_antitone _ hF₂ hx⟩
   simpa [mem_polar_singleton] using hx _ (Set.finite_singleton a) (Set.singleton_subset_iff.mpr ha)
 
@@ -138,7 +155,6 @@ section NontriviallyNormedField
 
 variable [NontriviallyNormedField 𝕜] [AddCommMonoid E] [AddCommMonoid F]
 variable [Module 𝕜 E] [Module 𝕜 F]
-
 
 variable (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜)
 
@@ -211,13 +227,16 @@ lemma polarSubmodule_eq_polar (m : SubMulAction 𝕜 E) :
 theorem mem_polar_iff {x' : StrongDual 𝕜 E} (s : Set E) : x' ∈ polar 𝕜 s ↔ ∀ z ∈ s, ‖x' z‖ ≤ 1 :=
   Iff.rfl
 
-lemma polarSubmodule_eq_setOf {S : Type*} [SetLike S E] [SMulMemClass S 𝕜 E] (m : S) :
+lemma polarSubmodule_eq_setOfPred {S : Type*} [SetLike S E] [SMulMemClass S 𝕜 E] (m : S) :
     polarSubmodule 𝕜 m = { y : StrongDual 𝕜 E | ∀ x ∈ m, y x = 0 } :=
   (topDualPairing 𝕜 E).flip.polar_subMulAction _
 
+@[deprecated (since := "2026-07-09")]
+alias polarSubmodule_eq_setOf := polarSubmodule_eq_setOfPred
+
 lemma mem_polarSubmodule {S : Type*} [SetLike S E] [SMulMemClass S 𝕜 E] (m : S)
     (y : StrongDual 𝕜 E) : y ∈ polarSubmodule 𝕜 m ↔ ∀ x ∈ m, y x = 0 :=
-  propext_iff.mp congr($(polarSubmodule_eq_setOf 𝕜 m) y)
+  Set.ext_iff.mp (polarSubmodule_eq_setOfPred 𝕜 m) y
 
 @[simp]
 theorem zero_mem_polar (s : Set E) : (0 : StrongDual 𝕜 E) ∈ polar 𝕜 s :=
@@ -237,7 +256,7 @@ theorem polar_singleton {a : E} : polar 𝕜 {a} = { x | ‖x a‖ ≤ 1 } := by
   simp only [polar, LinearMap.polar_singleton, LinearMap.flip_apply, topDualPairing_apply]
 
 theorem mem_polar_singleton {a : E} (y : StrongDual 𝕜 E) : y ∈ polar 𝕜 {a} ↔ ‖y a‖ ≤ 1 := by
-  simp only [polar_singleton, mem_setOf_eq]
+  simp only [polar_singleton, mem_ofPred_eq]
 
 theorem polar_zero : polar 𝕜 ({0} : Set E) = Set.univ :=
   LinearMap.polar_zero _

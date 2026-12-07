@@ -5,12 +5,13 @@ Authors: David Loeffler
 -/
 module
 
-public import Mathlib.Analysis.Convolution
-public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.EulerSineProd
-public import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
-public import Mathlib.Analysis.Analytic.IsolatedZeros
 public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+public import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
+
+import Mathlib.Analysis.Analytic.IsolatedZeros
+import Mathlib.Analysis.Convolution
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.EulerSineProd
 
 /-!
 # The Beta function, and further properties of the Gamma function
@@ -41,9 +42,7 @@ refined properties of the Gamma function using these relations.
 
 @[expose] public section
 
-
 noncomputable section
-
 
 open Filter intervalIntegral Set Real MeasureTheory
 
@@ -52,7 +51,6 @@ open scoped Nat Topology Real
 section BetaIntegral
 
 /-! ## The Beta function -/
-
 
 namespace Complex
 
@@ -83,7 +81,7 @@ theorem betaIntegral_convergent {u v : ℂ} (hu : 0 < re u) (hv : 0 < re v) :
   convert ((betaIntegral_convergent_left hv u).comp_add_right 1).symm using 1
   · ext1 x
     conv_lhs => rw [mul_comm]
-    congr 2 <;> · push_cast; ring
+    congr 2 <;> push_cast <;> ring
   · norm_num
   · simp
 
@@ -114,9 +112,9 @@ theorem betaIntegral_scaled (s t : ℂ) {a : ℝ} (ha : 0 < a) :
   refine setIntegral_congr_fun measurableSet_Ioc fun x hx => ?_
   rw [mul_mul_mul_comm]
   congr 1
-  · rw [← mul_cpow_ofReal_nonneg ha.le (div_pos hx.1 ha).le, ofReal_div, mul_div_cancel₀ _ ha']
+  · rw [← ofReal_mul_cpow ha.le, ofReal_div, mul_div_cancel₀ _ ha']
   · rw [(by norm_cast : (1 : ℂ) - ↑(x / a) = ↑(1 - x / a)), ←
-      mul_cpow_ofReal_nonneg ha.le (sub_nonneg.mpr <| (div_le_one ha).mpr hx.2)]
+      ofReal_mul_cpow ha.le]
     push_cast
     rw [mul_sub, mul_one, mul_div_cancel₀ _ ha']
 
@@ -170,7 +168,7 @@ theorem betaIntegral_recurrence {u v : ℂ} (hu : 0 < re u) (hv : 0 < re v) :
       simp_rw [id] at A
       have B : HasDerivAt (fun y : ℂ => 1 - y) (-1) ↑x := by
         apply HasDerivAt.const_sub; apply hasDerivAt_id
-      convert HasDerivAt.comp (↑x) A B using 1
+      convert! HasDerivAt.comp (↑x) A B using 1
       ring
     convert (U.mul V).comp_ofReal using 1
     ring
@@ -189,11 +187,11 @@ theorem betaIntegral_recurrence {u v : ℂ} (hu : 0 < re u) (hv : 0 < re v) :
   rw [hF0, hF1, sub_zero, intervalIntegral.integral_sub, intervalIntegral.integral_const_mul,
     intervalIntegral.integral_const_mul] at int_ev
   · rw [betaIntegral, betaIntegral, ← sub_eq_zero]
-    convert int_ev <;> ring
+    convert! int_ev <;> ring
   · apply IntervalIntegrable.const_mul
-    convert betaIntegral_convergent hu hv'; ring
+    convert! betaIntegral_convergent hu hv'; ring
   · apply IntervalIntegrable.const_mul
-    convert betaIntegral_convergent hu' hv; ring
+    convert! betaIntegral_convergent hu' hv; ring
 
 /-- Explicit formula for the Beta function when second argument is a positive integer. -/
 theorem betaIntegral_eval_nat_add_one_right {u : ℂ} (hu : 0 < re u) (n : ℕ) :
@@ -222,7 +220,6 @@ section LimitFormula
 
 /-! ## The Euler limit formula -/
 
-
 namespace Complex
 
 /-- The sequence with `n`-th term `n ^ s * n! / (s * (s + 1) * ... * (s + n))`, for complex `s`.
@@ -242,7 +239,7 @@ theorem GammaSeq_add_one_left (s : ℂ) {n : ℕ} (hn : n ≠ 0) :
       ← mul_assoc, mul_comm _ (Finset.prod _ _)]
   congr 3
   · rw [cpow_add _ _ (Nat.cast_ne_zero.mpr hn), cpow_one, mul_comm]
-  · refine Finset.prod_congr (by rfl) fun x _ => ?_
+  · refine Finset.prod_congr rfl fun x _ => ?_
     push_cast; ring
   · abel
 
@@ -253,7 +250,6 @@ theorem GammaSeq_eq_approx_Gamma_integral {s : ℂ} (hs : 0 < re s) {n : ℕ} (h
   rw [GammaSeq_eq_betaIntegral_of_re_pos hs]
   have := intervalIntegral.integral_comp_div (a := 0) (b := n)
     (fun x => ↑((1 - x) ^ n) * ↑(x * ↑n) ^ (s - 1) : ℝ → ℂ) (Nat.cast_ne_zero.mpr hn)
-  dsimp only at this
   rw [betaIntegral, this, real_smul, zero_div, div_self, add_sub_cancel_right,
     ← intervalIntegral.integral_const_mul, ← intervalIntegral.integral_const_mul]
   swap; · exact Nat.cast_ne_zero.mpr hn
@@ -264,10 +260,7 @@ theorem GammaSeq_eq_approx_Gamma_integral {s : ℂ} (hs : 0 < re s) {n : ℕ} (h
   have A : (n : ℂ) ^ s = (n : ℂ) ^ (s - 1) * n := by
     conv_lhs => rw [(by ring : s = s - 1 + 1), cpow_add _ _ hn']
     simp
-  have B : ((x : ℂ) * ↑n) ^ (s - 1) = (x : ℂ) ^ (s - 1) * (n : ℂ) ^ (s - 1) := by
-    rw [← ofReal_natCast,
-      mul_cpow_ofReal_nonneg hx.1.le (Nat.cast_pos.mpr (Nat.pos_of_ne_zero hn)).le]
-  rw [A, B, cpow_natCast]; ring
+  rw [A, mul_natCast_cpow, cpow_natCast]; ring
 
 /-- The main technical lemma for `GammaSeq_tendsto_Gamma`, expressing the integral defining the
 Gamma function for `0 < re s` as the limit of a sequence of integrals over finite intervals. -/
@@ -288,8 +281,7 @@ theorem approx_Gamma_integral_tendsto_Gamma_integral {s : ℂ} (hs : 0 < re s) :
     apply IntervalIntegrable.continuousOn_mul
     · refine intervalIntegral.intervalIntegrable_cpow' ?_
       rwa [sub_re, one_re, ← zero_sub, sub_lt_sub_iff_right]
-    · apply Continuous.continuousOn
-      continuity
+    · fun_prop
   -- pointwise limit of f
   have f_tends : ∀ x : ℝ, x ∈ Ioi (0 : ℝ) →
       Tendsto (fun n : ℕ => f n x) atTop (𝓝 <| ↑(Real.exp (-x)) * (x : ℂ) ^ (s - 1)) := by
@@ -307,9 +299,12 @@ theorem approx_Gamma_integral_tendsto_Gamma_integral {s : ℂ} (hs : 0 < re s) :
       ext1 n
       rw [neg_div, ← sub_eq_add_neg]
   -- let `convert` identify the remaining goals
-  convert tendsto_integral_of_dominated_convergence _ (fun n => (f_ible n).1)
-    (Real.GammaIntegral_convergent hs) _
-    ((ae_restrict_iff' measurableSet_Ioi).mpr (ae_of_all _ f_tends)) using 1
+  convert!
+    tendsto_integral_of_dominated_convergence _ (fun n => (f_ible n).1)
+      (Real.GammaIntegral_convergent hs) _
+      ((ae_restrict_iff' measurableSet_Ioi).mpr (ae_of_all _ f_tends)) using 1
+    -- limit of f is the integrand we want
+
   -- limit of f is the integrand we want
   · ext1 n
     rw [MeasureTheory.integral_indicator (measurableSet_Ioc : MeasurableSet (Ioc (_ : ℝ) _)),
@@ -367,7 +362,6 @@ section GammaReflection
 
 /-! ## The reflection formula -/
 
-
 namespace Complex
 
 theorem GammaSeq_mul (z : ℂ) {n : ℕ} (hn : n ≠ 0) :
@@ -410,8 +404,10 @@ theorem Gamma_mul_Gamma_one_sub (z : ℂ) : Gamma z * Gamma (1 - z) = π / sin (
         Complex.Gamma_neg_nat_eq_zero, mul_zero]
   refine tendsto_nhds_unique ((GammaSeq_tendsto_Gamma z).mul (GammaSeq_tendsto_Gamma <| 1 - z)) ?_
   have : ↑π / sin (↑π * z) = 1 * (π / sin (π * z)) := by rw [one_mul]
-  convert Tendsto.congr' ((eventually_ne_atTop 0).mp (Eventually.of_forall fun n hn =>
-    (GammaSeq_mul z hn).symm)) (Tendsto.mul _ _)
+  convert
+    Tendsto.congr'
+      ((eventually_ne_atTop 0).mp (Eventually.of_forall fun n hn => (GammaSeq_mul z hn).symm))
+      (Tendsto.mul _ _)
   · convert tendsto_natCast_div_add_atTop (1 - z) using 1; ext1 n; rw [add_sub_assoc]
   · have : ↑π / sin (↑π * z) = 1 / (sin (π * z) / π) := by simp
     convert tendsto_const_nhds.div _ (div_ne_zero hs pi_ne)
@@ -441,16 +437,50 @@ theorem Gamma_ne_zero {s : ℂ} (hs : ∀ m : ℕ, s ≠ -m) : Gamma s ≠ 0 := 
     rw [← Complex.Gamma_mul_Gamma_one_sub s, mul_ne_zero_iff] at A
     exact A.1
 
+@[grind =]
 theorem Gamma_eq_zero_iff (s : ℂ) : Gamma s = 0 ↔ ∃ m : ℕ, s = -m := by
   constructor
   · contrapose!; exact Gamma_ne_zero
   · rintro ⟨m, rfl⟩; exact Gamma_neg_nat_eq_zero m
+
+theorem norm_Gamma_le_norm_Gamma_add_one_iff (s : ℂ) :
+    ‖Gamma s‖ ≤ ‖Gamma (s + 1)‖ ↔ s = 0 ∨ 1 ≤ ‖s‖ := by
+  by_cases hs : Gamma s = 0
+  · grind [Nat.cast_eq_zero, norm_neg, RCLike.norm_natCast, Nat.one_le_cast]
+  have hs0 : s ≠ 0 := fun h ↦ by simp [h] at hs
+  have hs' : 0 < ‖Gamma s‖ := by simp [hs]
+  grind [norm_mul, le_mul_iff_one_le_left]
+
+theorem norm_Gamma_le_norm_Gamma_add_one {s : ℂ} (hs : 1 ≤ ‖s‖) :
+    ‖Gamma s‖ ≤ ‖Gamma (s + 1)‖ := by
+  grind [norm_Gamma_le_norm_Gamma_add_one_iff]
+
+/-- This bound is not tight and is provided for convenience. -/
+theorem norm_Gamma_le_norm_Gamma_add_of_one_le_re {s : ℂ} (hs : 1 ≤ s.re) (n : ℕ) :
+    ‖Gamma s‖ ≤ ‖Gamma (s + n)‖ := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    grw [ih, norm_Gamma_le_norm_Gamma_add_one (le_trans (by simp; grind) (Complex.re_le_norm _))]
+    grind
 
 /-- A weaker, but easier-to-apply, version of `Complex.Gamma_ne_zero`. -/
 theorem Gamma_ne_zero_of_re_pos {s : ℂ} (hs : 0 < re s) : Gamma s ≠ 0 := by
   refine Gamma_ne_zero fun m => ?_
   contrapose! hs
   simpa only [hs, neg_re, ← ofReal_natCast, ofReal_re, neg_nonpos] using Nat.cast_nonneg _
+
+/-- The ascending Pochhammer symbol is given by the ratio of `Γ` functions. -/
+theorem Gamma_add_nat_div_Gamma_eq {n : ℕ} (z : ℂ) (hz : ∀ k : ℕ, z ≠ -k) :
+    Gamma (z + n) / Gamma z = (ascPochhammer ℂ n).eval z := by
+  induction n generalizing z with
+  | zero =>
+    simp
+    grind
+  | succ n ih =>
+    suffices h : Gamma (z + n + 1) = Gamma (z + n) * (z + n) by
+      simp [ascPochhammer_succ_right, ← ih z hz, div_mul_eq_mul_div, h, ← add_assoc]
+    grind
 
 end Complex
 
@@ -492,7 +522,6 @@ namespace Complex
 We show that the reciprocal Gamma function `1 / Γ(s)` is entire. These lemmas show that (in this
 case at least) mathlib's conventions for division by zero do actually give a mathematically useful
 answer! (These results are useful in the theory of zeta and L-functions.) -/
-
 
 /-- A reformulation of the Gamma recurrence relation which is true for `s = 0` as well. -/
 theorem one_div_Gamma_eq_self_mul_one_div_Gamma_add_one (s : ℂ) :
@@ -536,7 +565,6 @@ We prove the doubling formula for arbitrary real or complex arguments, by analyt
 the positive real case. (Knowing that `Γ⁻¹` is analytic everywhere makes this much simpler, since we
 do not have to do any special-case handling for the poles of `Γ`.)
 -/
-
 
 namespace Complex
 
@@ -582,7 +610,7 @@ theorem Gamma_mul_Gamma_add_half (s : ℝ) :
     Gamma s * Gamma (s + 1 / 2) = Gamma (2 * s) * (2 : ℝ) ^ (1 - 2 * s) * √π := by
   rw [← ofReal_inj]
   simpa only [← Gamma_ofReal, ofReal_cpow zero_le_two, ofReal_mul, ofReal_add, ofReal_div,
-    ofReal_sub] using Complex.Gamma_mul_Gamma_add_half ↑s
+    ofReal_sub] using! Complex.Gamma_mul_Gamma_add_half ↑s
 
 end Real
 

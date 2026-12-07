@@ -5,18 +5,19 @@ Authors: Frédéric Dupuis
 -/
 module
 
-public import Mathlib.Analysis.InnerProductSpace.Defs
-import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Analysis.InnerProductSpace.Defs
 public import Mathlib.Analysis.Normed.Operator.Bilinear
 public import Mathlib.Analysis.SpecialFunctions.Bernstein
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-public import Mathlib.Tactic.NormNum.GCD
+
+import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
+import Mathlib.Tactic.NormNum.GCD
 
 /-!
 # Hilbert C⋆-modules
 
-A Hilbert C⋆-module is a complex module `E` together with a right `A`-module structure, where `A`
+A Hilbert C⋆-module is a complex module `E` together with a left `A`-module structure, where `A`
 is a C⋆-algebra, and with an `A`-valued inner product. This inner product satisfies the
 Cauchy-Schwarz inequality, and induces a norm that makes `E` a normed vector space over `ℂ`.
 
@@ -58,15 +59,15 @@ then an `InnerProductSpace` over `ℂ`.
 
 ## References
 
-+ Erin Wittlich. *Formalizing Hilbert Modules in C⋆-algebras with the Lean Proof Assistant*,
-  December 2022. Master's thesis, Southern Illinois University Edwardsville.
++ [E. Wittlich, *Formalizing Hilbert Modules in C⋆-algebras with the Lean Proof
+  Assistant*][wittlich2022]
 -/
 
 @[expose] public section
 
 open scoped ComplexOrder RightActions
 
-/-- A *Hilbert C⋆-module* is a complex module `E` endowed with a right `A`-module structure
+/-- A *Hilbert C⋆-module* is a complex module `E` endowed with a left `A`-module structure
 (where `A` is typically a C⋆-algebra) and an inner product `⟪x, y⟫_A` which satisfies the
 following properties. -/
 class CStarModule (A E : Type*) [NonUnitalSemiring A] [StarRing A]
@@ -75,13 +76,13 @@ class CStarModule (A E : Type*) [NonUnitalSemiring A] [StarRing A]
   inner_add_right {x} {y} {z} : inner x (y + z) = inner x y + inner x z
   inner_self_nonneg {x} : 0 ≤ inner x x
   inner_self {x} : inner x x = 0 ↔ x = 0
-  inner_op_smul_right {a : A} {x y : E} : inner x (a • y) = a * inner x y
+  inner_smul_right {a : A} {x y : E} : inner x (a • y) = a * inner x y
   inner_smul_right_complex {z : ℂ} {x} {y} : inner x (z • y) = z • inner x y
   star_inner x y : star (inner x y) = inner y x
   norm_eq_sqrt_norm_inner_self x : ‖x‖ = √‖inner x x‖
 
 attribute [simp] CStarModule.inner_add_right CStarModule.star_inner
-  CStarModule.inner_op_smul_right CStarModule.inner_smul_right_complex
+  CStarModule.inner_smul_right CStarModule.inner_smul_right_complex
 
 namespace CStarModule
 
@@ -98,8 +99,11 @@ lemma inner_add_left {x y z : E} : ⟪x + y, z⟫ = ⟪x, z⟫ + ⟪y, z⟫ := b
   simp only [inner_add_right, star_add, star_inner]
 
 @[simp]
-lemma inner_op_smul_left {a : A} {x y : E} : ⟪a • x, y⟫ = ⟪x, y⟫ * star a := by
+lemma inner_smul_left {a : A} {x y : E} : ⟪a • x, y⟫ = ⟪x, y⟫ * star a := by
   rw [← star_inner]; simp
+
+@[deprecated (since := "2026-11-30")] alias inner_op_smul_left := inner_smul_left
+@[deprecated (since := "2026-11-30")] alias inner_op_smul_right := inner_smul_right
 
 section StarModule
 
@@ -168,7 +172,7 @@ local notation "⟪" x ", " y "⟫" => inner A x y
 open scoped InnerProductSpace in
 /-- The norm associated with a Hilbert C⋆-module. It is not registered as a norm, since a type
 might already have a norm defined on it. -/
-@[implicit_reducible]
+@[instance_reducible]
 noncomputable def norm (A : Type*) {E : Type*} [Norm A] [Inner A E] : Norm E where
   norm x := √‖⟪x, x⟫_A‖
 
@@ -209,15 +213,15 @@ lemma inner_mul_inner_swap_le {x y : E} : ⟪x, y⟫ * ⟪y, x⟫ ≤ ‖x‖ ^ 
                       exact inner_self_nonneg
             _ = a * ⟪x, x⟫ * star a - ‖x‖ ^ 2 • (a * ⟪y, x⟫)
                   - ‖x‖ ^ 2 • (⟪x, y⟫ * star a) + ‖x‖ ^ 2 • (‖x‖ ^ 2 • ⟪y, y⟫) := by
-                      simp only [inner_sub_right, inner_op_smul_right, inner_sub_left,
-                        inner_op_smul_left, inner_smul_left_real, mul_sub, mul_smul_comm,
+                      simp only [inner_sub_right, inner_smul_right, inner_sub_left,
+                        inner_smul_left, inner_smul_left_real, mul_sub, mul_smul_comm,
                         inner_smul_right_real, smul_sub, mul_assoc]
                       abel
             _ ≤ ‖x‖ ^ 2 • (a * star a) - ‖x‖ ^ 2 • (a * ⟪y, x⟫)
                   - ‖x‖ ^ 2 • (⟪x, y⟫ * star a) + ‖x‖ ^ 2 • (‖x‖ ^ 2 • ⟪y, y⟫) := by
                       gcongr
                       calc _ ≤ ‖⟪x, x⟫_A‖ • (a * star a) :=
-                          CStarAlgebra.star_right_conjugate_le_norm_smul
+                          CStarAlgebra.star_right_conjugate_le_norm_smul ..
                         _ = (√‖⟪x, x⟫_A‖) ^ 2 • (a * star a) := by
                           rw [Real.sq_sqrt]
                           positivity
@@ -233,7 +237,7 @@ lemma norm_inner_le {x y : E} : ‖⟪x, y⟫‖ ≤ ‖x‖ * ‖y‖ := by
   have := calc ‖⟪x, y⟫‖ ^ 2 = ‖⟪x, y⟫ * ⟪y, x⟫‖ := by
                 rw [← star_inner x, CStarRing.norm_self_mul_star, pow_two]
     _ ≤ ‖‖x‖ ^ 2 • ⟪y, y⟫‖ := by
-                refine CStarAlgebra.norm_le_norm_of_nonneg_of_le ?_ inner_mul_inner_swap_le
+                refine CStarAlgebra.norm_le_norm_of_le_of_nonneg inner_mul_inner_swap_le ?_
                 rw [← star_inner x]
                 exact mul_star_self_nonneg ⟪x, y⟫_A
     _ = ‖x‖ ^ 2 * ‖⟪y, y⟫‖ := by simp [norm_smul]

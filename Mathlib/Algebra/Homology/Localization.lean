@@ -5,8 +5,8 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.Algebra.Homology.HomotopyCofiber
 public import Mathlib.Algebra.Homology.HomotopyCategory
+public import Mathlib.Algebra.Homology.HomotopyCofiber
 public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.CategoryTheory.Localization.Composition
 public import Mathlib.CategoryTheory.Localization.HasLocalization
@@ -23,7 +23,6 @@ Under suitable assumptions on `c` (e.g. chain complexes, or cochain
 complexes indexed by `ℤ`), we shall show that `HomologicalComplexUpToQuasiIso C c`
 is also the localized category of `HomotopyCategory C c` with respect to
 the class of quasi-isomorphisms.
-
 -/
 
 @[expose] public section
@@ -135,7 +134,6 @@ instance : (quasiIso C c).IsMultiplicative where
 lemma homologyFunctor_inverts_quasiIso (i : ι) :
     (quasiIso C c).IsInvertedBy (homologyFunctor C c i) := fun _ _ _ hf => hf i
 
-set_option backward.isDefEq.respectTransparency false in
 lemma quasiIso_eq_quasiIso_map_quotient :
     quasiIso C c = (HomologicalComplex.quasiIso C c).map (quotient C c) := by
   ext ⟨K⟩ ⟨L⟩ f
@@ -169,6 +167,7 @@ lemma Q_map_eq_of_homotopy {K L : HomologicalComplex C c} {f g : K ⟶ L} (h : H
 
 /-- The functor `HomotopyCategory C c ⥤ HomologicalComplexUpToQuasiIso C c` from the homotopy
 category to the localized category with respect to quasi-isomorphisms. -/
+@[no_expose]
 def Qh : HomotopyCategory C c ⥤ HomologicalComplexUpToQuasiIso C c :=
   CategoryTheory.Quotient.lift _ HomologicalComplexUpToQuasiIso.Q (by
     intro K L f g ⟨h⟩
@@ -177,10 +176,10 @@ def Qh : HomotopyCategory C c ⥤ HomologicalComplexUpToQuasiIso C c :=
 variable (C c)
 
 /-- The canonical isomorphism `HomotopyCategory.quotient C c ⋙ Qh ≅ Q`. -/
+@[no_expose]
 def quotientCompQhIso : HomotopyCategory.quotient C c ⋙ Qh ≅ Q := by
   apply Quotient.lift.isLift
 
-set_option backward.isDefEq.respectTransparency false in
 lemma Qh_inverts_quasiIso : (HomotopyCategory.quasiIso C c).IsInvertedBy Qh := by
   rintro ⟨K⟩ ⟨L⟩ φ
   obtain ⟨φ, rfl⟩ := (HomotopyCategory.quotient C c).map_surjective φ
@@ -200,7 +199,6 @@ noncomputable def homologyFunctorFactorsh (i : ι) :
     Functor.isoWhiskerRight (quotientCompQhIso C c) _ ≪≫
     homologyFunctorFactors C c i ≪≫ (HomotopyCategory.homologyFunctorFactors C c i).symm)
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc]
 lemma homologyFunctorFactorsh_hom_app_quotient_obj
     (K : HomologicalComplex C c) (i : ι) :
@@ -210,7 +208,6 @@ lemma homologyFunctorFactorsh_hom_app_quotient_obj
         (HomotopyCategory.homologyFunctorFactors C c i).inv.app K :=
   (Quotient.natTransLift_app ..).trans (by simp)
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc]
 lemma homologyFunctorFactorsh_inv_app_quotient_obj
     (K : HomologicalComplex C c) (i : ι) :
@@ -304,7 +301,7 @@ end ChainComplex
 
 section CochainComplex
 
-variable (C : Type*) [Category* C] {ι : Type*} [Preadditive C] [HasBinaryBiproducts C]
+variable (C : Type*) [Category* C] [Preadditive C] [HasBinaryBiproducts C]
 
 instance : (HomotopyCategory.quotient C (ComplexShape.up ℤ)).IsLocalization
     (HomologicalComplex.homotopyEquivalences _ _) :=
@@ -340,7 +337,7 @@ variable [Preadditive C] [Preadditive D]
 
 /-- The localizer morphism which expresses that `F.mapHomologicalComplex c` preserves
 quasi-isomorphisms. -/
-@[simps]
+@[simps, implicit_reducible]
 def mapHomologicalComplexUpToQuasiIsoLocalizerMorphism :
     LocalizerMorphism (HomologicalComplex.quasiIso C c) (HomologicalComplex.quasiIso D c) where
   functor := F.mapHomologicalComplex c
@@ -381,6 +378,7 @@ variable [c.QFactorsThroughHomotopy C] [c.QFactorsThroughHomotopy D]
 
 /-- The functor `F.mapHomologicalComplexUpToQuasiIso c` is induced by
 `F.mapHomotopyCategory c`. -/
+@[no_expose]
 noncomputable def mapHomologicalComplexUpToQuasiIsoFactorsh :
     HomologicalComplexUpToQuasiIso.Qh ⋙ F.mapHomologicalComplexUpToQuasiIso c ≅
       F.mapHomotopyCategory c ⋙ HomologicalComplexUpToQuasiIso.Qh :=
@@ -400,6 +398,7 @@ noncomputable instance :
 
 variable {c}
 
+attribute [local implicit_reducible] HomologicalComplexUpToQuasiIso.Qh in
 @[reassoc]
 lemma mapHomologicalComplexUpToQuasiIsoFactorsh_hom_app (K : HomologicalComplex C c) :
     (F.mapHomologicalComplexUpToQuasiIsoFactorsh c).hom.app
@@ -411,7 +410,7 @@ lemma mapHomologicalComplexUpToQuasiIsoFactorsh_hom_app (K : HomologicalComplex 
             HomologicalComplexUpToQuasiIso.Qh.map
               ((F.mapHomotopyCategoryFactors c).inv.app K) := by
   dsimp [mapHomologicalComplexUpToQuasiIsoFactorsh]
-  rw [Localization.liftNatTrans_app]
+  rw [Localization.liftNatIso_hom, Localization.liftNatTrans_app]
   dsimp
   simp only [Category.comp_id, Category.id_comp]
   change _ = (F.mapHomologicalComplexUpToQuasiIso c).map (𝟙 _) ≫ _ ≫ 𝟙 _ ≫

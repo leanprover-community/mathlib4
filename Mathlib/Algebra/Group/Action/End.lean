@@ -28,7 +28,7 @@ assert_not_exists MonoidWithZero
 
 open Function (Injective Surjective)
 
-variable {G M N A α : Type*}
+variable {G M A α : Type*}
 
 /-! ### Tautological actions -/
 
@@ -54,7 +54,7 @@ This is generalized to bundled endomorphisms by:
 * `RelIso.applyMulAction`
 -/
 instance applyMulAction : MulAction (Function.End α) α where
-  smul := (· <| ·)
+  smul := (· ·)
   one_smul _ := rfl
   mul_smul _ _ _ := rfl
 
@@ -108,45 +108,27 @@ namespace MulAut
 variable [Monoid M]
 
 /-- The tautological action by `MulAut M` on `M`. -/
+@[to_additive /-- The tautological action by `AddAut M` on `M`. -/]
 instance applyMulAction : MulAction (MulAut M) M where
-  smul := (· <| ·)
+  smul := (· ·)
   one_smul _ := rfl
   mul_smul _ _ _ := rfl
 
 /-- The tautological action by `MulAut M` on `M`.
 
 This generalizes `Function.End.applyMulAction`. -/
+@[to_additive /-- The tautological action by `AddAut M` on `M`. -/]
 instance applyMulDistribMulAction : MulDistribMulAction (MulAut M) M where
-  smul := (· <| ·)
-  one_smul _ := rfl
-  mul_smul _ _ _ := rfl
   smul_one := map_one
   smul_mul := map_mul
 
-@[simp] protected lemma smul_def (f : MulAut M) (a : M) : f • a = f a := rfl
+@[to_additive (attr := simp)] protected lemma smul_def (f : MulAut M) (a : M) : f • a = f a := rfl
 
 /-- `MulAut.applyDistribMulAction` is faithful. -/
+@[to_additive /-- `AddAut.applyAddDistribAddAction` is faithful. -/]
 instance apply_faithfulSMul : FaithfulSMul (MulAut M) M where eq_of_smul_eq_smul := MulEquiv.ext
 
 end MulAut
-
-/-! #### Tautological action by `AddAut` -/
-
-namespace AddAut
-variable [AddMonoid M]
-
-/-- The tautological action by `AddAut M` on `M`. -/
-instance applyMulAction : MulAction (AddAut M) M where
-  smul := (· <| ·)
-  one_smul _ := rfl
-  mul_smul _ _ _ := rfl
-
-@[simp] protected lemma smul_def (f : AddAut M) (a : M) : f • a = f a := rfl
-
-/-- `AddAut.applyDistribMulAction` is faithful. -/
-instance apply_faithfulSMul : FaithfulSMul (AddAut M) M where eq_of_smul_eq_smul := AddEquiv.ext
-
-end AddAut
 
 /-! ### Converting actions to and from homs to the monoid/group of endomorphisms/automorphisms -/
 
@@ -198,6 +180,7 @@ lemma MulAction.coe_toPermHom :
     ⇑(MulAction.toPermHom G α) = MulAction.toPerm :=
   rfl
 
+@[to_additive]
 lemma MulAction.toPerm_one :
     (MulAction.toPerm (1 : G)) = (1 : Equiv.Perm α) := by
   aesop
@@ -209,16 +192,12 @@ variable (G α) [AddGroup G] [AddAction G α]
 
 /-- Given an action of an additive group `G` on a set `α`, each `g : G` defines a permutation of
 `α`. -/
-@[simps!]
+@[simps! apply]
 def AddAction.toPermHom : G →+ Additive (Equiv.Perm α) := (MulAction.toPermHom ..).toAdditiveRight
 
 lemma AddAction.coe_toPermHom :
     ⇑(AddAction.toPermHom G α) = AddAction.toPerm :=
   rfl
-
-theorem AddAction.toPerm_zero :
-    (AddAction.toPerm (0 : G)) = (1 : Equiv.Perm α) := by
-  aesop
 
 end AddGroup
 

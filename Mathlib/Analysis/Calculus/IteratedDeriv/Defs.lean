@@ -30,7 +30,7 @@ Let `𝕜` be a nontrivially normed field, and `F` a normed vector space over `�
   obtained by starting from `f` and differentiating it `n` times within `s`. This only holds when
   `s` has the unique derivative property.
 
-## Implementation details
+## Implementation notes
 
 The results are deduced from the corresponding results for the more general (multilinear) iterated
 Fréchet derivative. For this, we write `iteratedDeriv n f` as the composition of
@@ -46,7 +46,7 @@ iterated Fréchet derivative.
 noncomputable section
 
 open scoped Topology ContDiff
-open Filter Asymptotics Set
+open Filter Set
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
@@ -72,7 +72,6 @@ theorem iteratedDerivWithin_eq_iteratedDeriv (hs : UniqueDiffOn 𝕜 s) (h : Con
   rw [iteratedDerivWithin, iteratedDeriv, iteratedFDerivWithin_eq_iteratedFDeriv hs h hx]
 
 /-! ### Properties of the iterated derivative within a set -/
-
 
 theorem iteratedDerivWithin_eq_iteratedFDerivWithin : iteratedDerivWithin n f s x =
     (iteratedFDerivWithin 𝕜 n f s x : (Fin n → 𝕜) → F) fun _ : Fin n => 1 :=
@@ -223,7 +222,6 @@ theorem contDiffOn_nat_succ_iff_contDiffOn_one_iteratedDerivWithin {n : ℕ}
 
 /-! ### Properties of the iterated derivative on the whole space -/
 
-
 theorem iteratedDeriv_eq_iteratedFDeriv :
     iteratedDeriv n f x = (iteratedFDeriv 𝕜 n f x : (Fin n → 𝕜) → F) fun _ : Fin n => 1 :=
   rfl
@@ -312,7 +310,7 @@ differentiation operation. -/
 theorem iteratedDeriv_eq_iterate : iteratedDeriv n f = deriv^[n] f := by
   ext x
   rw [← iteratedDerivWithin_univ]
-  convert iteratedDerivWithin_eq_iterate (F := F)
+  convert! iteratedDerivWithin_eq_iterate (F := F)
   simp [derivWithin_univ]
 
 theorem iteratedDerivWithin_of_isOpen (hs : IsOpen s) :

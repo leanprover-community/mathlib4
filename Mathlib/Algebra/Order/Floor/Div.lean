@@ -12,6 +12,9 @@ public import Mathlib.Algebra.Order.Sub.Basic
 public import Mathlib.Data.Finsupp.SMulWithZero
 public import Mathlib.Order.Preorder.Finsupp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Flooring, ceiling division
 
@@ -37,6 +40,7 @@ In order theory terms, those operations are respectively the right and left adjo
 * `CeilDiv`: Typeclass for the existence of a ceiling division, denoted `b ⌈/⌉ a`.
 
 Note in both cases we only allow dividing by positive inputs. We enforce the following junk values:
+
 * `b ⌊/⌋ a = b ⌈/⌉ a = 0` if `a ≤ 0`
 * `0 ⌊/⌋ a = 0 ⌈/⌉ a = 0`
 
@@ -51,7 +55,7 @@ Note in both cases we only allow dividing by positive inputs. We enforce the fol
 * Prove `⌈a / b⌉ = a ⌈/⌉ b` when `a, b : ℕ`
 -/
 
-@[expose] public section
+public section
 
 variable {ι α β : Type*}
 
@@ -248,6 +252,7 @@ noncomputable instance instFloorDiv : FloorDiv α (ι →₀ β) where
   zero_floorDiv a := by ext; exact zero_floorDiv _
 
 lemma floorDiv_def (f : ι →₀ β) (a : α) : f ⌊/⌋ a = f.mapRange (· ⌊/⌋ a) (zero_floorDiv _) := rfl
+set_option warning.simp.otherHead false in
 @[norm_cast] lemma coe_floorDiv (f : ι →₀ β) (a : α) : f ⌊/⌋ a = fun i ↦ f i ⌊/⌋ a := rfl
 @[simp] lemma floorDiv_apply (f : ι →₀ β) (a : α) (i : ι) : (f ⌊/⌋ a) i = f i ⌊/⌋ a := rfl
 
@@ -267,6 +272,7 @@ noncomputable instance instCeilDiv : CeilDiv α (ι →₀ β) where
   zero_ceilDiv a := by ext; exact zero_ceilDiv _
 
 lemma ceilDiv_def (f : ι →₀ β) (a : α) : f ⌈/⌉ a = f.mapRange (· ⌈/⌉ a) (zero_ceilDiv _) := rfl
+set_option warning.simp.otherHead false in
 @[norm_cast] lemma coe_ceilDiv_def (f : ι →₀ β) (a : α) : f ⌈/⌉ a = fun i ↦ f i ⌈/⌉ a := rfl
 @[simp] lemma ceilDiv_apply (f : ι →₀ β) (a : α) (i : ι) : (f ⌈/⌉ a) i = f i ⌈/⌉ a := rfl
 

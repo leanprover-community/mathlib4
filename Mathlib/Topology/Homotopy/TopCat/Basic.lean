@@ -8,12 +8,14 @@ module
 public import Mathlib.Topology.Category.TopCat.Monoidal
 public import Mathlib.Topology.Homotopy.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Homotopies between morphisms in `TopCat`
 
 In this file, we define the type `TopCat.Homotopy` of homotopies
 between two morphisms in the category `TopCat`.
-
 -/
 
 @[expose] public section
@@ -36,7 +38,7 @@ variable {f₀ f₁ f₂ : X ⟶ Y} (F : Homotopy f₀ f₁) (G : Homotopy f₁ 
 
 /-- The morphism `X ⊗ I ⟶ Y` that is part of a homotopy between two morphisms in `TopCat`. -/
 def h (H : Homotopy f₀ f₁) : X ⊗ I ⟶ Y :=
-  (β_ _ _).hom ≫ ofHom (H.toContinuousMap.comp (ContinuousMap.prodMap I.homeomorph (.id _)))
+  (β_ _ _).hom ≫ ofHom (H.toContinuousMap.comp (I.homeomorph.toContinuousMap.prodMap (.id _)))
 
 -- simps generates the wrong apply lemma
 @[simp]
@@ -53,14 +55,12 @@ lemma ι₁_h : ι₁ ≫ F.h = f₁ := by
   exact F.map_one_left x
 
 /-- The identity homotopy of a morphism `f : X ⟶ Y` in `TopCat`. -/
-@[simps!]
 abbrev refl (f : X ⟶ Y) := ContinuousMap.Homotopy.refl f.hom
 
 @[simp]
 lemma h_refl : h (refl f₀) = fst _ _ ≫ f₀ := rfl
 
 /-- The reverse of a homotopy `F` in `TopCat`. -/
-@[simps!]
 abbrev symm := ContinuousMap.Homotopy.symm F
 
 @[simp]
@@ -74,6 +74,9 @@ noncomputable abbrev trans := ContinuousMap.Homotopy.trans F G
 abbrev comp {f₀ f₁ : X ⟶ Y} {g₀ g₁ : Y ⟶ Z} (G : Homotopy g₀ g₁) (F : Homotopy f₀ f₁) :
     Homotopy (f₀ ≫ g₀) (f₁ ≫ g₁) := ContinuousMap.Homotopy.comp G F
 
+attribute [nolint simpNF] comp_apply
+
+set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 lemma h_comp {f₀ f₁ : X ⟶ Y} {g₀ g₁ : Y ⟶ Z} (G : Homotopy g₀ g₁) (F : Homotopy f₀ f₁) :
     (G.comp F).h = X ◁ lift (𝟙 I) (𝟙 I) ≫ (α_ _ _ _).inv ≫ F.h ▷ _ ≫ G.h := by

@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Data.Matrix.Basis
 public import Mathlib.GroupTheory.Congruence.BigOperators
-public import Mathlib.RingTheory.Ideal.Lattice
-public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 public import Mathlib.RingTheory.Jacobson.Ideal
 
 /-!
@@ -41,7 +39,7 @@ def matrix (I : Ideal R) : Ideal (Matrix n n R) where
   __ := I.toAddSubmonoid.matrix
   smul_mem' M N hN := by
     intro i j
-    rw [smul_eq_mul, mul_apply]
+    rw [smul_eq_mul, Matrix.mul_apply]
     apply sum_mem
     intro k _
     apply I.mul_mem_left _ (hN k j)
@@ -53,12 +51,19 @@ theorem mem_matrix (I : Ideal R) (M : Matrix n n R) :
 theorem matrix_monotone : Monotone (matrix (R := R) n) :=
   fun _ _ IJ _ MI i j => IJ (MI i j)
 
-theorem matrix_strictMono_of_nonempty [Nonempty n] :
-    StrictMono (matrix (R := R) n) :=
-  matrix_monotone n |>.strictMono_of_injective <| fun I J eq => by
+theorem matrix_injective [Nonempty n] : Function.Injective (matrix (R := R) n) :=
+  fun I J eq => by
     ext x
     have : (∀ _ _, x ∈ I) ↔ (∀ _ _, x ∈ J) := congr((Matrix.of fun _ _ => x) ∈ $eq)
     simpa only [forall_const] using this
+
+theorem matrix_strictMono_of_nonempty [Nonempty n] :
+    StrictMono (matrix (R := R) n) :=
+  matrix_monotone n |>.strictMono_of_injective <| matrix_injective n
+
+@[simp]
+theorem matrix_inj [Nonempty n] {I J : Ideal R} : I.matrix n = J.matrix n ↔ I = J :=
+  (matrix_injective n).eq_iff
 
 @[simp]
 theorem matrix_bot : (⊥ : Ideal R).matrix n = ⊥ := by
@@ -71,6 +76,14 @@ theorem matrix_bot : (⊥ : Ideal R).matrix n = ⊥ := by
 @[simp]
 theorem matrix_top : (⊤ : Ideal R).matrix n = ⊤ := by
   ext; simp
+
+@[simp]
+theorem matrix_eq_bot [Nonempty n] {I : Ideal R} : I.matrix n = ⊥ ↔ I = ⊥ := by
+  rw [← matrix_bot n, matrix_inj]
+
+@[simp]
+theorem matrix_eq_top [Nonempty n] {I : Ideal R} : I.matrix n = ⊤ ↔ I = ⊤ := by
+  rw [← matrix_top n, matrix_inj]
 
 end Ideal
 
@@ -95,11 +108,11 @@ theorem single_mem_jacobson_matrix (I : Ideal R) :
   intro i j
   obtain rfl | qj := eq_or_ne q j
   · by_cases iq : i = q
-    · simp [iq, N, zMx, single, mul_apply, sum_apply, ite_and, sub_mul]
-    · convert I.mul_mem_left (-M i p * x) zMx
-      simp [iq, N, single, mul_apply, sum_apply, ite_and, sub_mul]
+    · simp [iq, N, zMx, single, Matrix.mul_apply, Matrix.sum_apply, ite_and, sub_mul]
+    · convert! I.mul_mem_left (-M i p * x) zMx
+      simp [iq, N, single, Matrix.mul_apply, Matrix.sum_apply, ite_and, sub_mul]
       simp [sub_add, mul_add, mul_sub, mul_assoc]
-  · simp [N, qj, sum_apply, mul_apply]
+  · simp [N, qj, Matrix.sum_apply, Matrix.mul_apply]
 
 /-- For any left ideal $I ≤ R$, we have $Mₙ(J(I)) ≤ J(Mₙ(I))$. -/
 theorem matrix_jacobson_le (I : Ideal R) :
@@ -153,7 +166,7 @@ theorem matrix_monotone : Monotone (matrix (R := R) n) :=
 
 theorem matrix_injective [Nonempty n] : Function.Injective (matrix (R := R) n) :=
   fun I J eq ↦ RingCon.ext fun r s ↦ by
-    have := congr_fun (DFunLike.congr_fun eq (Matrix.of fun _ _ ↦ r)) (Matrix.of fun _ _ ↦ s)
+    have := congr($eq (Matrix.of fun _ _ ↦ r) (Matrix.of fun _ _ ↦ s))
     simpa using this
 
 theorem matrix_strictMono_of_nonempty [Nonempty n] :
@@ -167,6 +180,18 @@ theorem matrix_bot : (⊥ : RingCon R).matrix n = ⊥ :=
 @[simp]
 theorem matrix_top : (⊤ : RingCon R).matrix n = ⊤ :=
   eq_top_iff.2 fun _ _ _ _ _ ↦ by simp
+
+@[simp]
+theorem matrix_inj [Nonempty n] {c d : RingCon R} : c.matrix n = d.matrix n ↔ c = d :=
+  (matrix_injective n).eq_iff
+
+@[simp]
+theorem matrix_eq_bot [Nonempty n] {c : RingCon R} : c.matrix n = ⊥ ↔ c = ⊥ := by
+  rw [← matrix_bot n, matrix_inj]
+
+@[simp]
+theorem matrix_eq_top [Nonempty n] {c : RingCon R} : c.matrix n = ⊤ ↔ c = ⊤ := by
+  rw [← matrix_top n, matrix_inj]
 
 open Matrix
 
@@ -189,7 +214,6 @@ theorem ofMatrix_rel [DecidableEq n] {c : RingCon (Matrix n n R)} {x y : R} :
 @[simp] theorem ofMatrix_matrix [DecidableEq n] [Nonempty n] (c : RingCon R) :
     ofMatrix (matrix n c) = c := by
   ext x y
-  classical
   constructor
   · intro h
     inhabit n
@@ -210,7 +234,6 @@ congruence relation `!![⊤,⊤;⊤,(· ≡ · [PMOD 4])]` is a ring congruence 
 theorem matrix_ofMatrix [DecidableEq n] (c : RingCon (Matrix n n R)) :
     matrix n (ofMatrix c) = c := by
   ext x y
-  classical
   constructor
   · intro h
     rw [matrix_eq_sum_single x, matrix_eq_sum_single y]
@@ -258,10 +281,16 @@ lemma mem_matrix (I : TwoSidedIdeal R) (M : Matrix n n R) :
 theorem matrix_monotone : Monotone (matrix (R := R) n) :=
   fun _ _ IJ _ MI i j => IJ (MI i j)
 
-theorem matrix_strictMono_of_nonempty [h : Nonempty n] :
+theorem matrix_injective [Nonempty n] : Function.Injective (matrix (R := R) n) :=
+  ofRingCon_injective.comp <| (RingCon.matrix_injective n).comp ringCon_injective
+
+theorem matrix_strictMono_of_nonempty [Nonempty n] :
     StrictMono (matrix (R := R) n) :=
-  matrix_monotone n |>.strictMono_of_injective <|
-    .comp (fun _ _ => mk.inj) <| (RingCon.matrix_injective n).comp ringCon_injective
+  matrix_monotone n |>.strictMono_of_injective <| matrix_injective n
+
+@[simp]
+theorem matrix_inj [Nonempty n] {I J : TwoSidedIdeal R} : I.matrix n = J.matrix n ↔ I = J :=
+  (matrix_injective n).eq_iff
 
 @[simp]
 theorem matrix_bot : (⊥ : TwoSidedIdeal R).matrix n = ⊥ :=
@@ -270,6 +299,14 @@ theorem matrix_bot : (⊥ : TwoSidedIdeal R).matrix n = ⊥ :=
 @[simp]
 theorem matrix_top : (⊤ : TwoSidedIdeal R).matrix n = ⊤ :=
   ringCon_injective <| RingCon.matrix_top _
+
+@[simp]
+theorem matrix_eq_bot [Nonempty n] {I : TwoSidedIdeal R} : I.matrix n = ⊥ ↔ I = ⊥ := by
+  rw [← matrix_bot n, matrix_inj]
+
+@[simp]
+theorem matrix_eq_top [Nonempty n] {I : TwoSidedIdeal R} : I.matrix n = ⊤ ↔ I = ⊤ := by
+  rw [← matrix_top n, matrix_inj]
 
 end NonUnitalNonAssocRing
 
@@ -295,7 +332,7 @@ theorem coe_equivMatrix_symm_apply (I : TwoSidedIdeal (Matrix n n R)) (i j : n) 
   ext r
   constructor
   · intro h
-    exact ⟨single i j r, by simpa using h i j, by simp⟩
+    exact ⟨single i j r, by simpa using! h i j, by simp⟩
   · rintro ⟨n, hn, rfl⟩
     rw [SetLike.mem_coe, mem_iff, equivMatrix_symm_apply_ringCon,
       RingCon.coe_ofMatrix_eq_relationMap i j]
@@ -342,7 +379,7 @@ private lemma jacobson_matrix_le (I : TwoSidedIdeal R) :
   -- Proof generalized from example 8 in
   -- https://ysharifi.wordpress.com/2022/08/16/the-jacobson-radical-basic-examples/
   intro M Mmem p q
-  simp only [zero_apply, ← mem_iff]
+  simp only [Matrix.zero_apply, ← mem_iff]
   rw [mem_jacobson_iff]
   replace Mmem := mul_mem_right _ _ (single q p 1) Mmem
   rw [mem_jacobson_iff] at Mmem
@@ -350,7 +387,7 @@ private lemma jacobson_matrix_le (I : TwoSidedIdeal R) :
   specialize Mmem (y • single p p 1)
   have ⟨N, NxMI⟩ := Mmem
   use N p p
-  simpa [mul_apply, single, ite_and] using NxMI p p
+  simpa [Matrix.mul_apply, single, ite_and] using! NxMI p p
 
 /-- For any two-sided ideal $I ≤ R$, we have $J(Mₙ(I)) = Mₙ(J(I))$. -/
 theorem jacobson_matrix (I : TwoSidedIdeal R) :

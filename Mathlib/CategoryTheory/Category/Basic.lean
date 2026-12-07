@@ -7,9 +7,10 @@ module
 
 public import Mathlib.CategoryTheory.Category.Init
 public import Mathlib.Combinatorics.Quiver.Basic
-public import Mathlib.Tactic.PPWithUniv
-public import Mathlib.Tactic.CrossRefAttribute
+public import Mathlib.Tactic.Attr.Core
+public import Mathlib.Tactic.CategoryTheory.CatNF
 public import Mathlib.Tactic.Common
+public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Tactic.TryThis
 
 /-!
@@ -28,11 +29,9 @@ Users may like to add `g ⊚ f` for composition in the standard convention, usin
 ```lean
 local notation:80 g " ⊚ " f:80 => CategoryTheory.CategoryStruct.comp f g    -- type as \oo
 ```
-
 -/
 
 @[expose] public section
-
 
 library_note «category theory universes»
 /--
@@ -165,7 +164,6 @@ Implementation notes:
 * `apply_rfl`:
   `rfl` is a macro that attempts both `eq_refl` and `apply_rfl`. Since `apply_rfl`
   subsumes `eq_refl`, we can use `apply_rfl` instead. This fails twice as fast as `rfl`.
-
 -/
 macro (name := rfl_cat) "rfl_cat" : tactic => do `(tactic| (refine id ?_; intros; apply_rfl))
 
@@ -230,7 +228,7 @@ specified explicitly, as `Category.{v} C`. (See also `LargeCategory` and `SmallC
 -- https://github.com/leanprover/lean4/pull/12423, the morphism universe `v` would default to
 -- being a universe output parameter.
 -- See Note [universe output parameters and typeclass caching].
-@[univ_out_params, pp_with_univ, stacks 0014]
+@[univ_out_params, pp_with_univ, stacks 0014, wikidata Q719395]
 class Category (obj : Type u) : Type max u (v + 1) extends CategoryStruct.{v} obj where
   /-- Identity morphisms are left identities for composition. -/
   id_comp : ∀ {X Y : obj} (f : X ⟶ Y), 𝟙 X ≫ f = f := by cat_disch
@@ -240,19 +238,14 @@ class Category (obj : Type u) : Type max u (v + 1) extends CategoryStruct.{v} ob
   assoc : ∀ {W X Y Z : obj} (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z), (f ≫ g) ≫ h = f ≫ g ≫ h := by
     cat_disch
 
-attribute [to_dual existing (attr := simp, grind =) id_comp] Category.comp_id
-attribute [simp, grind _=_] Category.assoc
+attribute [to_dual existing (attr := simp, grind =, cat_nf) id_comp] Category.comp_id
+attribute [simp, cat_nf, grind _=_] Category.assoc
+
+to_dual_for Category.assoc := (self.assoc h g f).symm
 
 initialize_simps_projections Category (-Hom)
 
-/-- `Category.mk'` is the dual of `Category.mk`, which we need for `to_dual`.
-Please avoid using this directly. -/
-@[to_dual existing mk]
-abbrev Category.mk' {obj : Type u} [CategoryStruct.{v} obj]
-    (id_comp : ∀ {X Y : obj} (f : Y ⟶ X), f ≫ 𝟙 X = f)
-    (comp_id : ∀ {X Y : obj} (f : Y ⟶ X), 𝟙 Y ≫ f = f)
-    (assoc : ∀ {W X Y Z : obj} (f : X ⟶ W) (g : Y ⟶ X) (h : Z ⟶ Y), h ≫ g ≫ f = (h ≫ g) ≫ f) :
-    Category.{v, u} obj where
+to_dual_for Category.mk := {}
 
 example {C} [Category C] {X Y : C} (f : X ⟶ Y) : 𝟙 X ≫ f = f := by simp
 example {C} [Category C] {X Y : C} (f : X ⟶ Y) : f ≫ 𝟙 Y = f := by simp
@@ -271,7 +264,7 @@ section
 
 variable {C : Type u} [Category.{v} C] {X Y Z : C}
 
-@[to_dual existing assoc]
+@[deprecated assoc +typeChanged (since := "2026-09-15")]
 lemma Category.assoc' {W X Y Z : C} (f : X ⟶ W) (g : Y ⟶ X) (h : Z ⟶ Y) :
     h ≫ g ≫ f = (h ≫ g) ≫ f := (Category.assoc h g f).symm
 

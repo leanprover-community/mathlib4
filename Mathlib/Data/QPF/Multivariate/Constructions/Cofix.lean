@@ -5,8 +5,7 @@ Authors: Jeremy Avigad, Simon Hudon
 -/
 module
 
-public import Mathlib.Control.Functor.Multivariate
-public import Mathlib.Data.PFunctor.Multivariate.Basic
+public meta import Lean.Elab.Tactic.RCases
 public import Mathlib.Data.PFunctor.Multivariate.M
 public import Mathlib.Data.QPF.Multivariate.Basic
 
@@ -34,14 +33,13 @@ We define the relation `Mcongr` and take its quotient as the definition of `Cofi
 `Mcongr` is taken as the weakest bisimulation on M-type. See
 [avigad-carneiro-hudon2019] for more details.
 
-## Reference
+## References
 
 * Jeremy Avigad, Mario M. Carneiro and Simon Hudon.
   [*Data Types as Quotients of Polynomial Functors*][avigad-carneiro-hudon2019]
 -/
 
 @[expose] public section
-
 
 universe u
 
@@ -129,7 +127,6 @@ def Cofix.dest {α : TypeVec n} : Cofix F α → F (α.append1 (Cofix F α)) :=
   Quot.lift (fun x => appendFun id (Quot.mk Mcongr) <$$> abs (M.dest q.P x))
     (by
       rintro x y ⟨r, pr, rxy⟩
-      dsimp
       have : ∀ x y, r x y → Mcongr x y := by
         intro x y h
         exact ⟨r, pr, h⟩
@@ -165,6 +162,7 @@ def Cofix.corec₁ {α : TypeVec n} {β : Type u}
     (g : ∀ {X}, (Cofix F α → X) → (β → X) → β → F (α ::: X)) (x : β) : Cofix F α :=
   Cofix.corec' (fun x => g Sum.inl Sum.inr x) x
 
+set_option backward.isDefEq.respectTransparency false in
 theorem Cofix.dest_corec {α : TypeVec n} {β : Type u} (g : β → F (α.append1 β)) (x : β) :
     Cofix.dest (Cofix.corec g x) = appendFun id (Cofix.corec g) <$$> g x := by
   conv =>
@@ -189,10 +187,9 @@ A bisimulation relation `R` for values `x y : Cofix F α`:
 * holds for `x y`: `R x y`
 * for any values `x y` that satisfy `R`, their root has the same shape
   and their children can be paired in such a way that they satisfy `R`.
-
 -/
 
-
+set_option backward.isDefEq.respectTransparency false in
 private theorem Cofix.bisim_aux {α : TypeVec n} (r : Cofix F α → Cofix F α → Prop) (h' : ∀ x, r x x)
     (h : ∀ x y, r x y →
       appendFun id (Quot.mk r) <$$> Cofix.dest x = appendFun id (Quot.mk r) <$$> Cofix.dest y) :
@@ -311,13 +308,10 @@ theorem Cofix.bisim' {α : TypeVec n} {β : Type*} (Q : β → Prop) (u v : β �
 
 theorem Cofix.mk_dest {α : TypeVec n} (x : Cofix F α) : Cofix.mk (Cofix.dest x) = x := by
   apply Cofix.bisim_rel (fun x y : Cofix F α => x = Cofix.mk (Cofix.dest y)) _ _ _ rfl
-  dsimp
   intro x y h
   rw [h]
   conv =>
-    lhs
-    congr
-    rfl
+    enter [1, 2]
     rw [Cofix.mk]
     rw [Cofix.dest_corec]
   rw [← comp_map, ← appendFun_comp, id_comp]
@@ -344,7 +338,6 @@ theorem Cofix.ext_mk {α : TypeVec n} (x y : F (α ::: Cofix F α)) (h : Cofix.m
 `liftR_map`, `liftR_map_last` and `liftR_map_last'` are useful for reasoning about
 the induction step in bisimulation proofs.
 -/
-
 
 section LiftRMap
 
@@ -390,7 +383,7 @@ theorem liftR_map_last [lawful : LawfulMvFunctor F]
     rfl
   liftR_map _ _ _ _ (toSubtype _ ⊚ fromAppend1DropLast ⊚ c ⊚ b) hh
 
-theorem liftR_map_last' [LawfulMvFunctor F] {α : TypeVec n} {ι} (R : ι → ι → Prop) (x : F (α ::: ι))
+theorem liftR_map_last' {α : TypeVec n} {ι} (R : ι → ι → Prop) (x : F (α ::: ι))
     (f : ι → ι) (hh : ∀ x : ι, R (f x) x) : LiftR' (RelLast' _ R) ((id ::: f) <$$> x) x := by
   have := liftR_map_last R x f id hh
   rwa [appendFun_id_id, MvFunctor.id_map] at this
@@ -399,6 +392,7 @@ end LiftRMap
 
 variable {F : TypeVec (n + 1) → Type u} [q : MvQPF F]
 
+set_option backward.isDefEq.respectTransparency false in
 theorem Cofix.abs_repr {α} (x : Cofix F α) : Quot.mk _ (Cofix.repr x) = x := by
   let R := fun x y : Cofix F α => abs (repr y) = x
   refine Cofix.bisim₂ R ?_ _ _ rfl
@@ -408,7 +402,7 @@ theorem Cofix.abs_repr {α} (x : Cofix F α) : Quot.mk _ (Cofix.repr x) = x := b
   dsimp [Cofix.dest, Cofix.abs]
   induction y using Quot.ind
   simp only [Cofix.repr, M.dest_corec, abs_map, MvQPF.abs_repr, Function.comp]
-  conv => congr; rfl; rw [Cofix.dest]
+  conv => enter [2]; rw [Cofix.dest]
   rw [MvFunctor.map_map, MvFunctor.map_map, ← appendFun_comp_id, ← appendFun_comp_id]
   apply liftR_map_last
   intros

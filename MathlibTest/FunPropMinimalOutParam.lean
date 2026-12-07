@@ -3,11 +3,13 @@ Copyright (c) 2024 Tomáš Skřivan. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tomáš Skřivan
 -/
-import Mathlib.Tactic.FunProp
-import Mathlib.Logic.Function.Basic
-import Mathlib.Data.FunLike.Basic
-import Mathlib.Tactic.SuccessIfFailWithMsg
-import Aesop
+module
+
+public import Aesop
+public import Mathlib.Basic.FunLike.Basic
+public import Mathlib.Logic.Function.Basic
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.SuccessIfFailWithMsg
 
 /-! # Tests for the `fun_prop` tactic
 
@@ -462,7 +464,7 @@ example (f : α × β → γ) (a : α) {f'} (hf : HasDeriv f f') :
 ----------------------------------------------------------------------------------------------------
 
 -- Functions from Unit
-example [Zero β] (y : β) : HasDeriv (fun (_ : Unit) => y) (fun _ _ => 0) := by
+example (y : β) : HasDeriv (fun (_ : Unit) => y) (fun _ _ => 0) := by
   apply prove_has_deriv
   · fun_prop
   · rfl
@@ -663,7 +665,7 @@ example : HasDeriv (fun (((x,_),_) : (α × β) × γ) => x) (fun x dx => dx.1.1
 ----------------------------------------------------------------------------------------------------
 
 -- Constant in first position of pair
-example [Zero α] (b : α) (f : β → γ) {f'} (hf : HasDeriv f f') :
+example (b : α) (f : β → γ) {f'} (hf : HasDeriv f f') :
     HasDeriv (fun y => (b, f y)) (fun y dy => (0, f' y dy)) := by
   apply prove_has_deriv
   · fun_prop
