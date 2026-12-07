@@ -195,8 +195,11 @@ def fieldRange : Subfield L :=
 theorem coe_fieldRange : (f.fieldRange : Set L) = Set.range f :=
   rfl
 
-@[simp]
 theorem mem_fieldRange {f : K →+* L} {y : L} : y ∈ f.fieldRange ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+@[simp]
+theorem mem_fieldRange' {f : K →+* L} {y : L} : y ∈ f.fieldRange ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 theorem fieldRange_eq_map : f.fieldRange = Subfield.map f ⊤ := by

@@ -63,7 +63,6 @@ def pullback {X Y : C} (f : X ⟶ Y) [HasPullbacksAlong f] :
     Over.homMk (pullback.lift (pullback.fst _ _ ≫ k.left) (pullback.snd _ _)
       (by simp [pullback.condition]))
 
-set_option backward.isDefEq.respectTransparency false in
 /-- `Over.map f` is left adjoint to `Over.pullback f`. -/
 @[simps! unit_app counit_app]
 def mapPullbackAdj {X Y : C} (f : X ⟶ Y) [HasPullbacksAlong f] :

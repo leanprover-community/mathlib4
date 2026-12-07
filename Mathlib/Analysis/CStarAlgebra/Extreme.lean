@@ -5,6 +5,7 @@ Authors: Monica Omar, Jireh Loreaux, Jon Bannon
 -/
 module
 
+public import Mathlib.Algebra.Star.PartialIsometry
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 public import Mathlib.Analysis.CStarAlgebra.Unitary.Maps
 public import Mathlib.Analysis.Convex.Strict.Extreme
@@ -21,6 +22,8 @@ This file contains results on the extreme points of the closed unit ball in (uni
 
 ## Main results
 
+* `isStarPartialIsometry_of_mem_extremePoints_unitClosedBall`: In a C⋆-algebra, an extreme point of
+  the closed unit ball is a star partial isometry.
 * `CStarAlgebra.isUnital_iff`: a C⋆-algebra is unital iff the extreme points of the closed unit ball
   is nonempty.
 * `isStarProjection_iff_mem_extremePoints_setOfPred_nonneg_inter_unitClosedBall`: the star
@@ -42,11 +45,11 @@ open Set Metric CStarAlgebra Unitization CFC ComplexOrder
 
 variable {A : Type*} [NonUnitalCStarAlgebra A]
 
--- TODO: this should be phrased in terms of partial isometries once we have those
-theorem star_self_conjugate_eq_self_of_mem_extremePoints_unitClosedBall {a : A}
-    (ha : a ∈ extremePoints ℝ (closedBall 0 1)) : a * star a * a = a := by
+theorem isStarPartialIsometry_of_mem_extremePoints_unitClosedBall {a : A}
+    (ha : a ∈ extremePoints ℝ (closedBall 0 1)) : IsStarPartialIsometry a := by
   /- Suppose `a` is an extreme point of the closed unit ball. Then we want to show that
   `a * star a * a = a`. It suffices to show `a * |a| = a`. -/
+  rw [isStarPartialIsometry_iff]
   let := spectralOrder A
   have := spectralOrderedRing A
   suffices a * abs a = a by grind [abs_mul_abs]
@@ -74,22 +77,8 @@ theorem star_self_conjugate_eq_self_of_mem_extremePoints_unitClosedBall {a : A}
         rw [Real.norm_of_nonneg] <;> nlinarith [quasispectrum_nonneg_of_nonneg _ (by simp) _ hx]
 
 attribute [local grind .] IsSelfAdjoint.star_mul_self IsIdempotentElem IsSelfAdjoint.mul_star_self
-  star_self_conjugate_eq_self_of_mem_extremePoints_unitClosedBall
+  IsStarPartialIsometry.mul_star_mul_self
 attribute [local grind] IsStarProjection
-
--- TODO: remove once we have general API for partial isometries
-/-- Every extreme point in the closed unit ball of a `NonUnitalCStarAlgebra` is a
-partial isometry (in other words, `star a * a` is a projection). -/
-theorem isStarProjection_star_mul_self_of_mem_extremePoints_unitClosedBall
-    {a : A} (ha : a ∈ extremePoints ℝ (closedBall 0 1)) : IsStarProjection (star a * a) := by
-  grind
-
--- TODO: remove once we have general API for partial isometries
-/-- Every extreme point in the closed unit ball of a `NonUnitalCStarAlgebra` is a
-partial isometry (in other words, `a * star a` is a projection). -/
-theorem isStarProjection_self_mul_star_of_mem_extremePoints_unitClosedBall
-    {a : A} (ha : a ∈ extremePoints ℝ (closedBall 0 1)) : IsStarProjection (a * star a) := by
-  grind
 
 /-- If `x` is an extreme point in the closed unit ball of a C⋆-algebra `A`,
 with initial projection `p = star x * x` and final projection `q = x * star x`,
@@ -108,8 +97,7 @@ private theorem eq_zero_of_mem_extremePoints_unitClosedBall ⦃x : A⦄
     simpa [← smul_sub, ← smul_add, mul_smul_comm, smul_mul_assoc, norm_smul, inv_mul_le_one] using
       this hx (‖b - b * (star x * x) - (x * star x) * b + (x * star x) * b * (star x * x)‖⁻¹ • b)
   set a := b - b * (star x * x) - (x * star x) * b + (x * star x) * b * (star x * x) with hb
-  have hP := isStarProjection_star_mul_self_of_mem_extremePoints_unitClosedBall hx
-  have hQ := isStarProjection_self_mul_star_of_mem_extremePoints_unitClosedBall hx
+  have hP := isStarPartialIsometry_of_mem_extremePoints_unitClosedBall hx
   set p := star x * x with hp
   /- Notice that `x = q * x * p`, and `star x = p * star x * q` formally yield
   `star x * (1 - q) * b * (1 - p) = 0` with the above abusive notation. By substituting for `a` in
