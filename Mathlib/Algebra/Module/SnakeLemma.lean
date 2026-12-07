@@ -41,8 +41,9 @@ open Function
 
 -- A convenient rewrite lemma used multiple times below.
 @[to_additive]
-lemma MonoidHom.apply_comm {A B C D : Type*} [Group A] [Group B] [Group C] [Group D]
-    {f : A →* B} {g : B →* D} {f' : A →* C} {g' : C →* D} (h : g.comp f = g'.comp f') (a : A) :
+lemma MonoidHom.apply_comm {A B C D : Type*} [MulOneClass A] [MulOneClass B] [MulOneClass C]
+    [MulOneClass D] {f : A →* B} {g : B →* D} {f' : A →* C} {g' : C →* D}
+    (h : g.comp f = g'.comp f') (a : A) :
     g (f a) = g' (f' a) := by
   rw [← comp_apply, h, comp_apply]
 
@@ -230,7 +231,7 @@ lemma mulExact_cokernels {C₃ : Type*} [Group C₃] (π₃ : N₃ →* C₃) (h
   · obtain ⟨n, rfl⟩ := hπ₂_surj c
     obtain ⟨m, hm⟩ := (hπ₃ (g₂ n)).mp <| by rwa [← apply_comm hH]
     obtain ⟨m, rfl⟩ := hf₂ m
-    obtain ⟨p, hp⟩ := (hg (n / i₂ m)).mp <| by rw [map_div, apply_comm h₂,hm, div_self']
+    obtain ⟨p, hp⟩ := (hg (n / i₂ m)).mp <| by rw [map_div, apply_comm h₂, hm, div_self']
     refine Set.mem_range.mpr ⟨π₁ p, ?_⟩
     rw [apply_comm hG, hp, map_div, hπ₂.apply_apply_eq_one, div_one]
   · obtain ⟨c, rfl⟩ := Set.mem_range.mp hc
@@ -310,7 +311,7 @@ def δ : K₃ →ₗ[R] C₁ where
       g₁.toAddMonoidHom g₂.toAddMonoidHom hg (ext fun x ↦ congr($h₂ x)) σ hσ ρ hρ
       ι₃.toAddMonoidHom hι₃ x
     simp only [toAddMonoidHom_coe] at H
-    refine SnakeLemma.δ_eq i₁.toAddMonoidHom i₂.toAddMonoidHom i₃.toAddMonoidHom
+    refine AddMonoidHom.SnakeLemma.δ_eq i₁.toAddMonoidHom i₂.toAddMonoidHom i₃.toAddMonoidHom
       f₁.toAddMonoidHom f₂.toAddMonoidHom hf g₁.toAddMonoidHom g₂.toAddMonoidHom hg
       (ext fun x ↦ congr($h₁ x)) (ext fun x ↦ congr($h₂ x)) σ hσ ρ hρ ι₃.toAddMonoidHom hι₃
       π₁.toAddMonoidHom hπ₁ (r • x) (r • σ (ι₃ x)) ?_ (r • ρ (i₂ (σ (ι₃ x)))) ?_ |>.trans
@@ -318,7 +319,7 @@ def δ : K₃ →ₗ[R] C₁ where
     · rw [toAddMonoidHom_coe, toAddMonoidHom_coe, map_smul, map_smul, hσ]
     · rw [toAddMonoidHom_coe, toAddMonoidHom_coe, map_smul, map_smul, H]
 
-lemma δ_eq (x : K₃) (y) (hy : f₂ y = ι₃ x) (z) (hz : g₁ z = i₂ y) :
+lemma δ_eq (x : K₃) (y : M₂) (hy : f₂ y = ι₃ x) (z : N₁) (hz : g₁ z = i₂ y) :
     δ i₁ i₂ i₃ f₁ f₂ hf g₁ g₂ hg h₁ h₂ σ hσ ρ hρ ι₃ hι₃ π₁ hπ₁ x = π₁ z :=
   AddMonoidHom.SnakeLemma.δ_eq i₁.toAddMonoidHom i₂.toAddMonoidHom i₃.toAddMonoidHom
     f₁.toAddMonoidHom f₂.toAddMonoidHom hf g₁.toAddMonoidHom g₂.toAddMonoidHom hg
