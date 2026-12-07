@@ -56,10 +56,10 @@ lemma Matrix.SpecialLinearGroup.transvection_mem_lineStab {i j : ι} (hij : i �
 
 open scoped LinearAlgebra.Projectivization
 
-/-- The elementary diagonal `elemDiagSL hij α` lies in the supremum of all line-stabilisers
+/-- The elementary diagonal `diag2n hij α hα` lies in the supremum of all line-stabilisers
 of `SL ι F`. -/
-lemma Matrix.SpecialLinearGroup.elemDiagSL_mem_iSup_lineStab {i j : ι} (hij : i ≠ j) (α : F) :
-    elemDiagSL hij α ∈ ⨆ p : ℙ F (ι → F), lineStab p.submodule := by
+lemma Matrix.SpecialLinearGroup.diag2n_mem_iSup_lineStab {i j : ι} (hij : i ≠ j) (α : F)
+    (hα : α ≠ 0) : diag2n hij α hα ∈ ⨆ p : ℙ F (ι → F), lineStab p.submodule := by
   -- every transvection lies in the line-stabiliser of a coordinate axis
   have h : ∀ ⦃a b : ι⦄ (hab : a ≠ b) (c : F), transvection hab c ∈
       ⨆ p : ℙ F (ι → F), lineStab p.submodule := fun a b hab c ↦
@@ -67,6 +67,7 @@ lemma Matrix.SpecialLinearGroup.elemDiagSL_mem_iSup_lineStab {i j : ι} (hij : i
       (.mk F (Pi.single a 1) (Pi.single_ne_zero_iff.2 one_ne_zero)) <| by
       rw [Projectivization.submodule_mk]
       exact transvection_mem_lineStab hab c
+  rw [diag2n_decompose hij α hα]
   exact mul_mem (mul_mem (mul_mem (mul_mem (mul_mem (h hij α) (h hij.symm _)) (h hij α))
     (h hij (-1))) (h hij.symm 1)) (h hij (-1))
 

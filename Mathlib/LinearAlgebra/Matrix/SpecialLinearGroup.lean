@@ -768,66 +768,52 @@ section elemDiag
 /-! ### The Whitehead identity for an elementary diagonal
 
 For distinct indices `i j : ι` and a nonzero scalar `α : F`, the elementary diagonal
-`diag2n hij α` is a product of six transvections:
+`diag2n hij α hα` is a product of six transvections:
 `diag_{ij}(α) = U(α) · L(-α⁻¹) · U(α) · U(-1) · L(1) · U(-1)`,
 where `U(b) := 1 + b · E_{i,j}` and `L(b) := 1 + b · E_{j,i}`. This is the general-index
 counterpart of `Matrix.diag2_decompose`. -/
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The explicit element of `SL ι F` realising the elementary diagonal `diag2n hij α`
-as a Whitehead-style product of six transvections. -/
-abbrev elemDiagSL {i j : ι} (hij : i ≠ j) (α : F) : SpecialLinearGroup ι F :=
-  transvection hij α
-    * transvection hij.symm (-α⁻¹)
-    * transvection hij α
-    * transvection hij (-1)
-    * transvection hij.symm 1
-    * transvection hij (-1)
+/-- `diag2n hij α hα` acts on `e_k` as multiplication by the `k`-th diagonal entry. -/
+lemma diag2n_smul_single {i j : ι} (hij : i ≠ j) (α : F) (hα : α ≠ 0) (k : ι) :
+    diag2n hij α hα • (Pi.single k 1 : ι → F) =
+      (if k = i then α else if k = j then α⁻¹ else 1) • Pi.single k 1 := by
+  rw [SpecialLinearGroup.smul_def, diag2n_coe, smul_eq_mulVec, diagonal_mulVec_single,
+    ← smul_eq_mul, Pi.single_smul']
 
-/-- Unfold the action of `elemDiagSL hij α` on a vector as the six-fold composition. -/
-lemma elemDiagSL_smul {i j : ι} (hij : i ≠ j) (α : F) (v : ι → F) :
-    elemDiagSL hij α • v =
-      transvection hij α •
-        (transvection hij.symm (-α⁻¹) •
-          (transvection hij α •
-            (transvection hij (-1 : F) •
-              (transvection hij.symm (1 : F) •
-                (transvection hij (-1 : F) • v))))) := by
-  simp only [mul_smul]
+/-- `diag2n hij α hα` acts as multiplication by `α` on `e_i`. -/
+lemma diag2n_smul_single_fst {i j : ι} (hij : i ≠ j) (α : F) (hα : α ≠ 0) :
+    diag2n hij α hα • (Pi.single i 1 : ι → F) = α • Pi.single i 1 := by
+  rw [diag2n_smul_single, ite_eq_left rfl]
 
-/-- `elemDiagSL hij α` acts as multiplication by `α` on `e_i`. -/
-lemma elemDiagSL_smul_single_fst {i j : ι} (hij : i ≠ j) (α : F) (hα : α ≠ 0) :
-    elemDiagSL hij α • (Pi.single i 1 : ι → F) = α • Pi.single i 1 := by
-  simp only [elemDiagSL_smul, transvection_smul_single_fst, transvection_smul_single_snd,
-    smul_add, smul_comm (M := SpecialLinearGroup ι F) (N := F)]
-  match_scalars <;> simp [inv_mul_cancel₀ hα, mul_inv_cancel₀ hα]
+/-- `diag2n hij α hα` acts as multiplication by `α⁻¹` on `e_j`. -/
+lemma diag2n_smul_single_snd {i j : ι} (hij : i ≠ j) (α : F) (hα : α ≠ 0) :
+    diag2n hij α hα • (Pi.single j 1 : ι → F) = α⁻¹ • Pi.single j 1 := by
+  rw [diag2n_smul_single, ite_eq_right hij.symm, ite_eq_left rfl]
 
-/-- `elemDiagSL hij α` acts as multiplication by `α⁻¹` on `e_j`. -/
-lemma elemDiagSL_smul_single_snd {i j : ι} (hij : i ≠ j) (α : F) (hα : α ≠ 0) :
-    elemDiagSL hij α • (Pi.single j 1 : ι → F) = α⁻¹ • Pi.single j 1 := by
-  simp only [elemDiagSL_smul, transvection_smul_single_fst, transvection_smul_single_snd,
-    smul_add, smul_comm (M := SpecialLinearGroup ι F) (N := F)]
-  match_scalars <;> simp [inv_mul_cancel₀ hα, mul_inv_cancel₀ hα]
+/-- `diag2n hij α hα` fixes `e_k` whenever `k ∉ {i, j}`. -/
+lemma diag2n_smul_single_of_ne {i j : ι} (hij : i ≠ j) (α : F) (hα : α ≠ 0) {k : ι}
+    (hki : k ≠ i) (hkj : k ≠ j) : diag2n hij α hα • (Pi.single k 1 : ι → F) = Pi.single k 1 := by
+  rw [diag2n_smul_single, ite_eq_right hki, ite_eq_right hkj, one_smul]
 
-/-- `elemDiagSL hij α` fixes `e_k` whenever `k ∉ {i, j}`. -/
-lemma elemDiagSL_smul_single_of_ne {i j : ι} (hij : i ≠ j) (α : F) {k : ι} (hki : k ≠ i)
-    (hkj : k ≠ j) : elemDiagSL hij α • (Pi.single k 1 : ι → F) = Pi.single k 1 := by
-  simp only [elemDiagSL_smul, transvection_smul_single_of_ne _ _ hki,
-    transvection_smul_single_of_ne _ _ hkj]
-
-/-- The Whitehead decomposition: the elementary diagonal `diag2n` is the product of the six
-transvections `elemDiagSL`. -/
-lemma diag2n_eq_elemDiagSL {i j : ι} (hij : i ≠ j) (α : F) (hα : α ≠ 0) :
-    diag2n hij α hα = elemDiagSL hij α := by
+/-- The Whitehead decomposition: the elementary diagonal `diag2n hij α hα` is a product of six
+transvections. -/
+lemma diag2n_decompose {i j : ι} (hij : i ≠ j) (α : F) (hα : α ≠ 0) :
+    diag2n hij α hα = transvection hij α * transvection hij.symm (-α⁻¹) * transvection hij α *
+      transvection hij (-1) * transvection hij.symm 1 * transvection hij (-1) := by
   refine Subtype.ext (ext_of_mulVec_single fun k ↦ ?_)
-  rw [diag2n_coe, diagonal_mulVec_single, ← smul_eq_mul, Pi.single_smul',
-    ← smul_eq_mulVec, ← SpecialLinearGroup.smul_def]
+  simp only [← smul_eq_mulVec, ← SpecialLinearGroup.smul_def, mul_smul]
   rcases eq_or_ne k i with rfl | hki
-  · rw [elemDiagSL_smul_single_fst hij α hα, ite_eq_left rfl]
+  · simp only [diag2n_smul_single_fst, transvection_smul_single_fst, transvection_smul_single_snd,
+      smul_add, smul_comm (M := SpecialLinearGroup ι F) (N := F)]
+    match_scalars <;> simp [inv_mul_cancel₀ hα, mul_inv_cancel₀ hα]
   rcases eq_or_ne k j with rfl | hkj
-  · rw [elemDiagSL_smul_single_snd hij α hα, ite_eq_right hij.symm, ite_eq_left rfl]
-  · rw [elemDiagSL_smul_single_of_ne hij α hki hkj, ite_eq_right hki, ite_eq_right hkj, one_smul]
+  · simp only [diag2n_smul_single_snd, transvection_smul_single_fst, transvection_smul_single_snd,
+      smul_add, smul_comm (M := SpecialLinearGroup ι F) (N := F)]
+    match_scalars <;> simp [inv_mul_cancel₀ hα, mul_inv_cancel₀ hα]
+  · simp only [diag2n_smul_single_of_ne hij α hα hki hkj, transvection_smul_single_of_ne _ _ hki,
+      transvection_smul_single_of_ne _ _ hkj]
 
 end elemDiag
 

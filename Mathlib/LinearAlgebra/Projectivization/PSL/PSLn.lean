@@ -35,7 +35,7 @@ The proof follows the standard outline:
    the line-stabilisers in `PSL ι F` yields simplicity.
 
 The key computational ingredient is the Whitehead identity
-`Matrix.SpecialLinearGroup.diag2n_eq_elemDiagSL`, expressing an
+`Matrix.SpecialLinearGroup.diag2n_decompose`, expressing an
 elementary diagonal matrix as a product of six transvections
 (setting `U(b) := 1 + b·E_{i,j}`, `L(b) := 1 + b·E_{j,i}`):
 
@@ -64,7 +64,7 @@ generate the whole of `SL ι F`.
 Every element of `SL ι F` is a product of transvections and elementary diagonals
 (`Matrix.SpecialLinearGroup.diagonal_transvection_induction'`); transvections lie in the
 line-stabiliser of a coordinate axis, and the elementary diagonals are products of transvections
-by the Whitehead decomposition `Matrix.SpecialLinearGroup.diag2n_eq_elemDiagSL`. -/
+by the Whitehead decomposition `Matrix.SpecialLinearGroup.diag2n_decompose`. -/
 lemma iSup_lineStab_eq_top [Nontrivial ι] :
     ⨆ p : ℙ F (ι → F), lineStab p.submodule = ⊤ := by
   rw [eq_top_iff]
@@ -72,8 +72,7 @@ lemma iSup_lineStab_eq_top [Nontrivial ι] :
   refine diagonal_transvection_induction' _ M ?_ (fun i j hij a ↦ ?_)
     fun A B hA hB ↦ mul_mem hA hB
   · intro i j hij c hc
-    rw [diag2n_eq_elemDiagSL hij c hc]
-    exact elemDiagSL_mem_iSup_lineStab hij c
+    exact diag2n_mem_iSup_lineStab hij c hc
   · exact le_iSup (fun p : ℙ F (ι → F) ↦ lineStab p.submodule)
       (.mk F (Pi.single i 1) (Pi.single_ne_zero_iff.2 one_ne_zero)) <| by
       rw [Projectivization.submodule_mk]
@@ -97,13 +96,15 @@ private lemma transvection_mem_commutator_of_three_le (hι : 3 ≤ Fintype.card 
   rw [← mul_one α, ← commutator_transvection_transvection hij hki.symm hkj]
   exact Subgroup.commutator_mem_commutator (Subgroup.mem_top _) (Subgroup.mem_top _)
 
-/-- For `Fintype.card ι ≥ 3`, every elementary diagonal (built via `elemDiagSL`)
+/-- For `Fintype.card ι ≥ 3`, every elementary diagonal `diag2n hij α hα`
 lies in the commutator subgroup. -/
-private lemma elemDiagSL_mem_commutator_of_three_le (hι : 3 ≤ Fintype.card ι) {i j : ι}
-    (hij : i ≠ j) (α : F) : elemDiagSL hij α ∈ commutator (Matrix.SpecialLinearGroup ι F) :=
+private lemma diag2n_mem_commutator_of_three_le (hι : 3 ≤ Fintype.card ι) {i j : ι}
+    (hij : i ≠ j) (α : F) (hα : α ≠ 0) :
+    diag2n hij α hα ∈ commutator (Matrix.SpecialLinearGroup ι F) := by
   have h := transvection_mem_commutator_of_three_le (F := F) hι
-  mul_mem (mul_mem (mul_mem (mul_mem (mul_mem (h i j hij α) (h j i hij.symm _)) (h i j hij α))
-    (h i j hij (-1))) (h j i hij.symm 1)) (h i j hij (-1))
+  rw [diag2n_decompose hij α hα]
+  exact mul_mem (mul_mem (mul_mem (mul_mem (mul_mem (h i j hij α) (h j i hij.symm _))
+    (h i j hij α)) (h i j hij (-1))) (h j i hij.symm 1)) (h i j hij (-1))
 
 /-- `commutator (SL ι F) = ⊤` when `Fintype.card ι ≥ 3` (no condition on `F`
 beyond being a field). -/
@@ -115,8 +116,7 @@ lemma commutator_SL_eq_top_of_three_le_card (hι : 3 ≤ Fintype.card ι) :
   refine diagonal_transvection_induction' _ M ?_
     (transvection_mem_commutator_of_three_le hι) fun A B hA hB ↦ mul_mem hA hB
   intro i j hij c hc
-  rw [diag2n_eq_elemDiagSL hij c hc]
-  exact elemDiagSL_mem_commutator_of_three_le hι hij c
+  exact diag2n_mem_commutator_of_three_le hι hij c hc
 
 /-- `commutator (PSL ι F) = ⊤` when `Fintype.card ι ≥ 3`. -/
 lemma commutator_PSL_eq_top_of_three_le_card (hι : 3 ≤ Fintype.card ι) :
