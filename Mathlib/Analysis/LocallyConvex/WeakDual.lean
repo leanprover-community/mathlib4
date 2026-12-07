@@ -84,9 +84,12 @@ def toSeminormFamily (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜) : SeminormFamily �
 theorem toSeminormFamily_apply {B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜} {x y} : (B.toSeminormFamily y) x = ‖B x y‖ :=
   rfl
 
-lemma isWeak_eval_injective [TopologicalSpace E] (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜)
-    [B.IsWeak] (hr : B.SeparatingRight) : Function.Injective (IsWeak.eval B) := by
-  simpa [injective_iff_map_eq_zero, DFunLike.ext_iff]
+lemma isWeak_eval_injective_iff [TopologicalSpace E] (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜) [B.IsWeak] :
+    Function.Injective (IsWeak.eval B) ↔ B.SeparatingRight := by
+  simp [separatingRight_iff_flip_injective, Function.Injective, ContinuousLinearMap.ext_iff,
+    LinearMap.ext_iff, IsWeak.eval]
+
+alias ⟨_, isWeak_eval_injective⟩ := isWeak_eval_injective_iff
 
 @[deprecated isWeak_eval_injective (since := "2026-12-07")]
 alias dualEmbedding_injective_of_separatingRight := isWeak_eval_injective
