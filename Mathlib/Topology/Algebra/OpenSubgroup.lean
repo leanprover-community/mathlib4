@@ -725,11 +725,14 @@ theorem OpenSubgroup.exists_isSigmaCompact [WeaklyLocallyCompactSpace G] :
     (Filter.mem_of_superset hK1 Subgroup.subset_closure)⟩, Subgroup.isSigmaCompact_closure hK⟩
 
 /-- Every preconnected weakly locally compact topological group is σ-compact.
-Note: this is not true if we drop the topological group hypothesis. -/
-@[to_additive PreconnectedWeaklyLocallyCompactAddGroup.sigmaCompactSpace
+Note: this is not true if we drop the topological group hypothesis.
+
+It is not an instance, because as an instance it slows down or breaks type class search
+in unrelated files. -/
+@[to_additive
   /-- Every preconnected weakly locally compact additive topological group is σ-compact.
   Note: this is not true if we drop the topological group hypothesis. -/]
-instance (priority := 100) PreconnectedWeaklyLocallyCompactGroup.sigmaCompactSpace
+theorem IsTopologicalGroup.sigmaCompactSpace_of_preconnectedSpace
     [PreconnectedSpace G] [WeaklyLocallyCompactSpace G] : SigmaCompactSpace G := by
   obtain ⟨H, hH⟩ := OpenSubgroup.exists_isSigmaCompact (G := G)
   rw [← isSigmaCompact_univ_iff]
