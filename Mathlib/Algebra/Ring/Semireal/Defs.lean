@@ -40,8 +40,8 @@ class IsSemireal [Add R] [Mul R] [One R] [Zero R] : Prop where
 
 alias IsSumSq.one_add_ne_zero := IsSemireal.one_add_ne_zero_of_isSumSq
 
-@[deprecated (since := "2026-10-08")]
-alias IsSemireal.one_add_ne_zero := IsSumSq.one_add_ne_zero
+@[deprecated (since := "2026-12-07")]
+protected alias IsSemireal.one_add_ne_zero := IsSumSq.one_add_ne_zero
 
 /-- In a semireal ring, `-1` is not a sum of squares. -/
 theorem IsSemireal.not_isSumSq_neg_one [AddGroup R] [One R] [Mul R] [IsSemireal R] :
