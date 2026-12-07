@@ -24,8 +24,8 @@ when `S` is finite and `Rˣ` is finitely generated.
 
 ## Main statements
 
-* `Set.isMulFG_unit`: the `S`-units are finitely generated when `S` is finite and `Rˣ` is finitely
-  generated.
+* An unnamed instance that says the `S`-units are finitely generated when `S` is finite and `Rˣ`
+  is finitely generated.
 
 ## TODO
 
@@ -66,7 +66,7 @@ theorem ker_unitValuation :
     fun h v _ ↦ h v (notMem_empty v)⟩
 
 variable {S K} in
-/-- The `S`-units are an extension of a subgroup of `S → Multiplicative ℤ` by the image of `Rˣ`.
+/-- The `S`-units are finitely generated when the units are and `S` is finite.
 For the ring of integers of a number field this is the finite generation in **Dirichlet's
 `S`-unit theorem**. -/
 instance [IsMulFG Rˣ] [Finite S] : IsMulFG (S.unit K) :=

@@ -36,8 +36,8 @@ This file defines the subalgebra of `S`-integers of `K` and the subgroup of `S`-
 * `IsDedekindDomain.integer_empty`: `∅`-integers is the usual ring of integers.
 * `IsDedekindDomain.unit_empty`: `∅`-units is the usual group of units.
 * TODO: proof that `S`-units is the kernel of a map to a product.
-* TODO: the rank part of Dirichlet's `S`-unit theorem (finite generation is `Set.isMulFG_unit`
-  in `Mathlib.RingTheory.DedkindDomain.SUnit`).
+* TODO: the rank part of Dirichlet's `S`-unit theorem (finite generation is an unnamed instance
+  in `Mathlib.RingTheory.DedekindDomain.SUnit`).
 
 ## References
 
