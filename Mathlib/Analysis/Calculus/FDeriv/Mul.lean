@@ -21,6 +21,7 @@ This file contains the usual formulas (and existence assertions) for the derivat
 * multiplication of a function by a scalar function
 * product of finitely many scalar functions
 * taking the pointwise multiplicative inverse (i.e. `Inv.inv` or `Ring.inverse`) of a function
+* pointwise division of two functions or division of a function by a constant
 -/
 
 public section
@@ -739,7 +740,7 @@ theorem fderivWithin_inv' {s : Set R} {x : R} (hx : x ≠ 0) (hxs : UniqueDiffWi
   rw [DifferentiableAt.fderivWithin (differentiableAt_inv hx) hxs]
   exact fderiv_inv' hx
 
-variable {h : E → R} {z : E} {S : Set E}
+variable {g h : E → R} {z : E} {S : Set E}
 
 @[to_fun (attr := fun_prop)]
 theorem DifferentiableWithinAt.inv (hf : DifferentiableWithinAt 𝕜 h S z) (hz : h z ≠ 0) :
@@ -758,6 +759,46 @@ theorem DifferentiableOn.inv (hf : DifferentiableOn 𝕜 h S) (hz : ∀ x ∈ S,
 @[to_fun (attr := simp, fun_prop)]
 theorem Differentiable.inv (hf : Differentiable 𝕜 h) (hz : ∀ x, h x ≠ 0) :
     Differentiable 𝕜 (h⁻¹) := fun x => (hf x).inv (hz x)
+
+@[to_fun (attr := fun_prop)]
+theorem DifferentiableWithinAt.div (hg : DifferentiableWithinAt 𝕜 g S z)
+    (hh : DifferentiableWithinAt 𝕜 h S z) (hz : h z ≠ 0) :
+    DifferentiableWithinAt 𝕜 (g / h) S z := by
+  simpa only [div_eq_mul_inv] using hg.mul (hh.inv hz)
+
+@[to_fun (attr := simp, fun_prop)]
+theorem DifferentiableAt.div (hg : DifferentiableAt 𝕜 g z)
+    (hh : DifferentiableAt 𝕜 h z) (hz : h z ≠ 0) :
+    DifferentiableAt 𝕜 (g / h) z := by
+  simpa only [div_eq_mul_inv] using hg.mul (hh.inv hz)
+
+@[to_fun (attr := fun_prop)]
+theorem DifferentiableOn.div (hg : DifferentiableOn 𝕜 g S)
+    (hh : DifferentiableOn 𝕜 h S) (hz : ∀ x ∈ S, h x ≠ 0) :
+    DifferentiableOn 𝕜 (g / h) S := fun x hx => (hg x hx).div (hh x hx) (hz x hx)
+
+@[to_fun (attr := simp, fun_prop)]
+theorem Differentiable.div (hg : Differentiable 𝕜 g)
+    (hh : Differentiable 𝕜 h) (hz : ∀ x, h x ≠ 0) :
+    Differentiable 𝕜 (g / h) := fun x => (hg x).div (hh x) (hz x)
+
+@[fun_prop]
+theorem DifferentiableWithinAt.div_const (hh : DifferentiableWithinAt 𝕜 h S z) (c : R) :
+    DifferentiableWithinAt 𝕜 (fun x => h x / c) S z := by
+  simpa only [div_eq_mul_inv] using hh.mul_const c⁻¹
+
+@[simp, fun_prop]
+theorem DifferentiableAt.div_const (hh : DifferentiableAt 𝕜 h z) (c : R) :
+    DifferentiableAt 𝕜 (fun x => h x / c) z := by
+  simpa only [div_eq_mul_inv] using hh.mul_const c⁻¹
+
+@[fun_prop]
+theorem DifferentiableOn.div_const (hh : DifferentiableOn 𝕜 h S) (c : R) :
+    DifferentiableOn 𝕜 (fun x => h x / c) S := fun x hx => (hh x hx).div_const c
+
+@[simp, fun_prop]
+theorem Differentiable.div_const (hh : Differentiable 𝕜 h) (c : R) :
+    Differentiable 𝕜 fun x => h x / c := fun x => (hh x).div_const c
 
 end DivisionRingInverse
 

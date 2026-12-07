@@ -503,24 +503,6 @@ theorem HasStrictDerivAt.div_const (hc : HasStrictDerivAt c c' x) (d : 𝕜') :
     HasStrictDerivAt (fun x => c x / d) (c' / d) x := by
   simpa only [div_eq_mul_inv] using hc.mul_const d⁻¹
 
-@[fun_prop]
-theorem DifferentiableWithinAt.div_const (hc : DifferentiableWithinAt 𝕜 c s x) (d : 𝕜') :
-    DifferentiableWithinAt 𝕜 (fun x => c x / d) s x :=
-  (hc.hasDerivWithinAt.div_const _).differentiableWithinAt
-
-@[simp, fun_prop]
-theorem DifferentiableAt.div_const (hc : DifferentiableAt 𝕜 c x) (d : 𝕜') :
-    DifferentiableAt 𝕜 (fun x => c x / d) x :=
-  (hc.hasDerivAt.div_const _).differentiableAt
-
-@[fun_prop]
-theorem DifferentiableOn.div_const (hc : DifferentiableOn 𝕜 c s) (d : 𝕜') :
-    DifferentiableOn 𝕜 (fun x => c x / d) s := fun x hx => (hc x hx).div_const d
-
-@[simp, fun_prop]
-theorem Differentiable.div_const (hc : Differentiable 𝕜 c) (d : 𝕜') :
-    Differentiable 𝕜 fun x => c x / d := fun x => (hc x).div_const d
-
 theorem derivWithin_div_const (c : 𝕜 → 𝕜') (d : 𝕜') :
     derivWithin (fun x => c x / d) s x = derivWithin c s x / d := by
   simp [div_eq_mul_inv, derivWithin_mul_const_field]
