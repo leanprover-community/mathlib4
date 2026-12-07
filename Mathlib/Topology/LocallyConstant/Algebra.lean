@@ -126,11 +126,11 @@ instance [Div Y] : Div (LocallyConstant X Y) where
 @[to_additive]
 instance [Div Y] : IsDivApply (LocallyConstant X Y) where
 
-@[to_additive (attr := deprecated FunLike.coe_mul +typeChanged (since := "2026-11-30"))]
+@[to_additive (attr := deprecated FunLike.coe_div +typeChanged (since := "2026-11-30"))]
 theorem coe_div [Div Y] (f g : LocallyConstant X Y) : ⇑(f / g) = f / g :=
   rfl
 
-@[to_additive (attr := deprecated inv_apply +typeChanged (since := "2026-11-30"))]
+@[to_additive (attr := deprecated div_apply +typeChanged (since := "2026-11-30"))]
 protected theorem div_apply [Div Y] (f g : LocallyConstant X Y) (x : X) : (f / g) x = f x / g x :=
   rfl
 
@@ -153,10 +153,10 @@ instance [Pow Y α] : Pow (LocallyConstant X Y) α where
 @[to_additive]
 instance [Pow Y α] : IsPowApply α (LocallyConstant X Y) where
 
-@[to_additive (attr := deprecated FunLike.coe_mul +typeChanged (since := "2026-11-30"))]
+@[to_additive (attr := deprecated FunLike.coe_pow +typeChanged (since := "2026-11-30")) coe_smul]
 theorem coe_pow [Pow Y R] (r : R) (f : LocallyConstant X Y) : ⇑(f ^ r) = (f : X → Y) ^ r := rfl
 
-@[to_additive (attr := deprecated inv_apply +typeChanged (since := "2026-11-30"))]
+@[to_additive (attr := deprecated pow_apply +typeChanged (since := "2026-11-30")) smul_apply]
 protected theorem pow_apply [Pow Y R] (r : R) (f : LocallyConstant X Y) (x : X) :
     (f ^ r) x = f x ^ r := rfl
 
