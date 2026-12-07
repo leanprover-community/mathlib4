@@ -129,9 +129,12 @@ def range (f : IntertwiningMap ρ σ) : Subrepresentation σ where
   apply_mem_toSubmodule g {w} := fun ⟨v, hv⟩ ↦ ⟨(ρ g) v, by
     simp [f.isIntertwining, (f.toLinearMap_apply _ _ _).symm.trans hv]⟩
 
-@[simp]
 lemma mem_range (f : IntertwiningMap ρ σ) (w : W) :
     w ∈ f.range ↔ ∃ v, f v = w := Iff.rfl
+
+@[simp]
+lemma mem_range' (f : IntertwiningMap ρ σ) (w : W) :
+    w ∈ f.range ↔ w ∈ Set.range ⇑f := Iff.rfl
 
 /-- The kernel of an intertwining map from `V` to `W` as a subrepresentation of `V`. -/
 @[simps]
