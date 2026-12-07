@@ -184,57 +184,61 @@ theorem IsEulerian.card_odd_degree [Fintype V] [DecidableRel G.Adj] (ht : p.IsEu
 
 end Walk
 
-variable [DecidableEq V]
-
 variable (G) in
 /-- A graph is Eulerian if it contains a closed Eulerian trail. -/
-@[mk_iff]
-structure IsEulerian where
-  exists_isEulerian : ∃ (v : V) (p : G.Walk v v), p.IsEulerian
+structure IsEulerian : Prop where
+  exists_isEulerian' : ∃ (v : V) (p : G.Walk v v), open scoped Classical in p.IsEulerian
 
-protected theorem IsEulerian.elim (hG : G.IsEulerian) {P : Prop}
+theorem isEulerian_iff {V : Type*} {G : SimpleGraph V} [DecidableEq V] :
+    G.IsEulerian ↔ ∃ (v : V) (p : G.Walk v v), p.IsEulerian := by
+  cases Subsingleton.elim ‹DecidableEq V› (Classical.decEq V)
+  exact ⟨fun ⟨h⟩ ↦ h, fun h ↦ ⟨h⟩⟩
+
+protected alias ⟨IsEulerian.exists_isEulerian, IsEulerian.mk'⟩ := isEulerian_iff
+
+protected theorem IsEulerian.elim [DecidableEq V] (hG : G.IsEulerian) {P : Prop}
     (h : ∀ {v} {p : G.Walk v v}, p.IsEulerian → P) : P :=
   have ⟨_, _, hp⟩ := hG.exists_isEulerian
   h hp
 
 protected theorem IsEulerian.nonempty (h : G.IsEulerian) : Nonempty V :=
-  h.exists_isEulerian.nonempty
+  h.exists_isEulerian'.nonempty
 
 /-- A graph is Eulerian and nontrivial iff it contains an Eulerian circuit. -/
-theorem isEulerian_and_ne_bot_iff :
+theorem isEulerian_and_ne_bot_iff [DecidableEq V] :
     G.IsEulerian ∧ G ≠ ⊥ ↔ ∃ (v : V) (p : G.Walk v v), p.IsEulerian ∧ p.IsCircuit := by
   grind [isEulerian_iff, Walk.IsEulerian.isCircuit_iff]
 
 variable (V) in
 @[simp]
 protected theorem IsEulerian.bot [Nonempty V] : (⊥ : SimpleGraph V).IsEulerian :=
-  ⟨Classical.arbitrary V, .nil, .of_bot .nil⟩
+  ⟨Classical.arbitrary V, .nil, open scoped Classical in .of_bot .nil⟩
 
 /-- In an Eulerian graph there exists an Eulerian circuit from any non-isolated vertex. -/
-theorem IsEulerian.exists_isEulerian_of_not_isIsolated (hG : G.IsEulerian) (hv : ¬G.IsIsolated v) :
-    ∃ p : G.Walk v v, p.IsEulerian :=
+theorem IsEulerian.exists_isEulerian_of_not_isIsolated [DecidableEq V] (hG : G.IsEulerian)
+    (hv : ¬G.IsIsolated v) : ∃ p : G.Walk v v, p.IsEulerian :=
   hG.elim fun hp ↦ ⟨_, hp.rotate <| hp.mem_support_of_not_isIsolated hv⟩
 
-theorem isEulerian_iff_exists_isEulerian_of_not_isIsolated (h : ¬G.IsIsolated v) :
+theorem isEulerian_iff_exists_isEulerian_of_not_isIsolated [DecidableEq V] (h : ¬G.IsIsolated v) :
     G.IsEulerian ↔ ∃ p : G.Walk v v, p.IsEulerian :=
-  ⟨(·.exists_isEulerian_of_not_isIsolated h), (⟨v, ·⟩)⟩
+  ⟨(·.exists_isEulerian_of_not_isIsolated h), (.mk' ⟨v, ·⟩)⟩
 
 variable (v) in
 /-- In a connected Eulerian graph there exists a closed Eulerian trail from any vertex.
 Since Eulerian graphs are nonempty, it suffices to require preconnected. -/
-theorem IsEulerian.exists_isEulerian_of_preconnected (h : G.IsEulerian) (h' : G.Preconnected) :
-    ∃ p : G.Walk v v, p.IsEulerian := by
+theorem IsEulerian.exists_isEulerian_of_preconnected [DecidableEq V] (h : G.IsEulerian)
+    (h' : G.Preconnected) : ∃ p : G.Walk v v, p.IsEulerian := by
   cases subsingleton_or_nontrivial V
   · exact ⟨.nil, Subsingleton.elim G ⊥ ▸ .of_bot .nil⟩
   exact h.exists_isEulerian_of_not_isIsolated <| h'.not_isIsolated v
 
-theorem Preconnected.isEulerian_iff_exists_isEulerian (h : G.Preconnected) :
+theorem Preconnected.isEulerian_iff_exists_isEulerian [DecidableEq V] (h : G.Preconnected) :
     G.IsEulerian ↔ ∃ p : G.Walk v v, p.IsEulerian :=
-  ⟨(·.exists_isEulerian_of_preconnected v h), (⟨v, ·⟩)⟩
+  ⟨(·.exists_isEulerian_of_preconnected v h), (.mk' ⟨v, ·⟩)⟩
 
 theorem IsEulerian.connected_of_forall_not_isIsolated (h : G.IsEulerian)
     (h' : ∀ v, ¬G.IsIsolated v) : G.Connected :=
-  h.elim (·.connected_of_forall_not_isIsolated h')
+  open scoped Classical in h.elim (·.connected_of_forall_not_isIsolated h')
 
 theorem IsEulerian.connected_iff_forall_not_isIsolated [Nontrivial V] (h : G.IsEulerian) :
     G.Connected ↔ ∀ v, ¬G.IsIsolated v :=
@@ -243,6 +247,7 @@ theorem IsEulerian.connected_iff_forall_not_isIsolated [Nontrivial V] (h : G.IsE
 variable (v) in
 theorem IsEulerian.even_degree (h : G.IsEulerian) [Fintype (G.neighborSet v)] :
     Even (G.degree v) :=
+  let := Classical.decEq V
   h.elim (by simp [·.even_degree_iff])
 
 end SimpleGraph
