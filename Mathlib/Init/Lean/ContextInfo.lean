@@ -140,7 +140,7 @@ def runTacticCapturingInfoTree (ctx : ContextInfo) (i : TacticInfo) (goal : MVar
 /-- Run tactic code in the context of an infotree node, capturing InfoTrees for suggestion extraction.
 
 Returns both the resulting goals and the InfoTrees produced during tactic execution.
-Use `collectTryThisSuggestions` from `Mathlib.Lean.Elab.InfoTree` to extract suggestions. -/
+Use `collectTryThisSuggestions` from `Mathlib.Init.Lean.Elab.InfoTree` to extract suggestions. -/
 def runTacticCodeCapturingInfoTree (ctx : ContextInfo) (i : TacticInfo) (goal : MVarId)
     (code : Syntax) : CommandElabM (List MVarId × PersistentArray InfoTree) := do
   let termCtx ← liftTermElabM read

@@ -75,7 +75,7 @@ abbrev TacticNode.runTacticCode (i : TacticNode) :
 /-- Run tactic code, capturing InfoTrees for extracting "Try this:" suggestions.
 
 Returns both the resulting goals and the InfoTrees produced during tactic execution.
-Use `collectTryThisSuggestions` from `Mathlib.Lean.Elab.InfoTree` to extract suggestions. -/
+Use `collectTryThisSuggestions` from `Mathlib.Init.Lean.Elab.InfoTree` to extract suggestions. -/
 abbrev TacticNode.runTacticCodeCapturingInfoTree (i : TacticNode) :
     MVarId → Syntax → CommandElabM (List MVarId × PersistentArray InfoTree) :=
   i.ctxI.runTacticCodeCapturingInfoTree i.tacI

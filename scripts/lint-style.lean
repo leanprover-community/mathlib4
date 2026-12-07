@@ -145,7 +145,7 @@ def missingInitImports (opts : LinterOptions) : IO Nat := do
     unless content.splitOn "\n" |>.any (·.trimAsciiStart.startsWith "deprecated_module") do
       nonDeprecated := nonDeprecated.push module
   let missing := nonDeprecated.erase `Mathlib.Init.Tactic.Linter.Header
-    -- This file is imported by `Mathlib/Tactic/Linter/Header.lean`.
+    -- This file is imported by `Mathlib/Init/Tactic/Linter/Header.lean`.
     |>.erase `Mathlib.Init.Tactic.Linter.DirectoryDependency
   if missing.size > 0 then
     IO.eprintln s!"error: the following {missing.size} module(s) do not import Mathlib.Init: \
