@@ -32,10 +32,6 @@ convex and we explicitly give a neighborhood basis in terms of the family of sem
 * `LinearMap.IsWeak.locallyConvexSpace`: a space endowed with a weak topology is locally convex.
 * `LinearMap.isWeak_eval_surjective`: every continuous linear functional on `E` with the weak
   topology induced by `B` is of the form `(B · y)`.
-* `LinearMap.rightDualEquiv`: When `B` is right-separating, `F` is linearly equivalent to the
-  strong dual of `E` with the weak topology.
-* `LinearMap.leftDualEquiv`: When `B` is left-separating, `E` is linearly equivalent to the
-  strong dual of `F` with the weak topology.
 
 ## References
 
@@ -210,17 +206,18 @@ instance IsWeak.isCompatibleDual : B.IsCompatibleDual where
 
 /-- When `B` is right-separating, `F` is linearly equivalent to the strong dual of `E` with the
 weak topology. -/
+@[deprecated IsCompatibleDual.equiv +typeChanged (since := "2026-12-07")]
 noncomputable def rightDualEquiv (hr : B.SeparatingRight) : F ≃ₗ[𝕜] StrongDual 𝕜 E :=
-  .ofBijective (IsWeak.eval B)
-    ⟨isWeak_eval_injective B hr, isWeak_eval_surjective B⟩
+  IsCompatibleDual.equiv B hr.flip_injective
 
 end IsWeak
 
 /-- When `B` is left-separating, `E` is linearly equivalent to the strong dual of `F` with the
 weak topology. -/
+@[deprecated IsCompatibleDual.equiv +typeChanged (since := "2026-12-07")]
 noncomputable def leftDualEquiv [TopologicalSpace F] [B.flip.IsWeak] (hl : B.SeparatingLeft) :
     E ≃ₗ[𝕜] StrongDual 𝕜 F :=
-  rightDualEquiv B.flip (by simpa)
+  IsCompatibleDual.equiv B.flip hl.injective
 
 end NontriviallyNormedField
 
