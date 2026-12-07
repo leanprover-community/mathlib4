@@ -320,22 +320,26 @@ lemma ordMonoidWithZeroHom_isUnit (y : nonZeroDivisors R) : IsUnit (ordMonoidWit
   simp [ordMonoidWithZeroHom_eq_zero_iff, ord_ne_top]
 
 /--
-Order of vanishing function for elements of the fraction field, defined as the extension of
-`Ring.ordMonoidWithZeroHom` to the field of fractions.
+Order of vanishing function for elements of the fraction field defined as the extension of
+`CommRing.ordMonoidWithZeroHom` to the field of fractions.
 -/
 @[stacks 02MD]
 noncomputable
 def ordFrac : K →*₀ ℤᵐ⁰ :=
-  (toLocalizationMap (nonZeroDivisors R) K).liftGroupWithZero (ordMonoidWithZeroHom R)
-    fun y hy ↦ (ordMonoidWithZeroHom_isUnit R ⟨y, hy⟩).ne_zero
+  (toLocalizationMap (nonZeroDivisors R) K).lift₀ (ordMonoidWithZeroHom R) <|
+  ordMonoidWithZeroHom_isUnit R
 
 lemma ordFrac_eq_ord {x : R} :
-    ordFrac R (algebraMap R K x) = ordMonoidWithZeroHom R x :=
-  Submonoid.LocalizationMap.liftGroupWithZero_eq _ _ _ x
+    ordFrac R (algebraMap R K x) = ordMonoidWithZeroHom R x := by
+  rcases eq_or_ne x 0 with rfl | hx
+  · simp
+  have := (FaithfulSMul.algebraMap_injective R K).isDomain
+  refine (Submonoid.LocalizationMap.lift_eq ..).trans ?_
+  simp [ordMonoidWithZeroHom, mem_nonZeroDivisors_iff_ne_zero.mpr hx]
 
 lemma ordFrac_eq_div (a : nonZeroDivisors R) (b : nonZeroDivisors R) :
     ordFrac R (IsLocalization.mk' K a.val b) =
-      ordMonoidWithZeroHom R a / ordMonoidWithZeroHom R b :=
-  Submonoid.LocalizationMap.liftGroupWithZero_mk' _ _ _ _ _
+      ordMonoidWithZeroHom R a / ordMonoidWithZeroHom R b := by
+  simp [ordFrac_eq_ord]
 
 end Ring
