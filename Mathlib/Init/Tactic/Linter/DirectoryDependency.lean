@@ -202,6 +202,22 @@ def allowedImportDirs : NamePrefixRel := .ofArray #[
   (`Mathlib.Lean, `Batteries.Tactic.Alias),
   (`Mathlib.Lean, `Batteries.Util.ProofWanted),
 
+  -- `Mathlib/Init/` holds the modules upstream of `Mathlib.Init`, and imports of `Mathlib.Init.*`
+  -- are always allowed. These rules carry over the other rules which applied to these modules in
+  -- their original directories (`Mathlib/Lean/`, `Mathlib/Tactic/Linter/` and `Mathlib/Util/`).
+  (`Mathlib.Init.Lean, `Batteries.Linter),
+  (`Mathlib.Init.Lean, `Batteries.CodeAction),
+  (`Mathlib.Init.Lean, `Batteries.Classes.SatisfiesM),
+  (`Mathlib.Init.Lean, `Batteries.Data.Array.Match),
+  (`Mathlib.Init.Lean, `Batteries.Data.Fin),
+  (`Mathlib.Init.Lean, `Batteries.Data.List),
+  (`Mathlib.Init.Lean, `Batteries.Lean),
+  (`Mathlib.Init.Lean, `Batteries.Control),
+  (`Mathlib.Init.Lean, `Batteries.Tactic.Alias),
+  (`Mathlib.Init.Lean, `Batteries.Util.ProofWanted),
+  (`Mathlib.Init.Tactic.Linter, `Batteries),
+  (`Mathlib.Init.Util, `Batteries),
+
   (`Mathlib.Lean.Expr, `Mathlib.Util),
   (`Mathlib.Lean.Meta.RefinedDiscrTree, `Mathlib.Util),
   -- Fine-grained exceptions: TODO decide if these are fine, or should be scoped more broadly.
