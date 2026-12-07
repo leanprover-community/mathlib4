@@ -30,8 +30,6 @@ attribute [local grind norm ←] WithBot.coe_zero WithTop.coe_zero
   WithBot.none_eq_bot WithTop.none_eq_top
 attribute [local grind =] WithBot.coe_le_iff WithTop.le_coe_iff
   WithBot.lt_iff_exists WithTop.lt_iff_exists
-local grind_pattern Dyadic.toReal_le_toReal => a ≤ b
-local grind_pattern Dyadic.toReal_lt_toReal => a < b
 attribute [local grind =] inv_nonneg inv_nonpos inv_le_inv₀ inv_le_inv_of_neg
 
 section DyadicDiv
