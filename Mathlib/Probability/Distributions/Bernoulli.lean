@@ -139,8 +139,29 @@ lemma bernoulliMeasure_real_apply_of_notMem_of_notMem (p : I) {s : Set X}
   classical
   simp_all [bernoulliMeasure_real_apply]
 
-instance : IsProbabilityMeasure Ber(x, y, p) where
-  measure_univ := by simp [bernoulliMeasure_def]
+@[simp high, grind =]
+lemma bernoulliMeasure_apply_singleton_left [MeasurableSingletonClass X] (p : I) (h : x ≠ y) :
+    Ber(x, y, p) {x} = toNNReal p := by
+  simp [h.symm]
+
+@[simp high, grind =]
+lemma bernoulliMeasure_real_apply_singleton_left [MeasurableSingletonClass X] (p : I) (h : x ≠ y) :
+    Ber(x, y, p).real {x} = p := by
+  simp [h.symm]
+
+@[simp high, grind =]
+lemma bernoulliMeasure_apply_singleton_right [MeasurableSingletonClass X] (p : I) (h : x ≠ y) :
+    Ber(x, y, p) {y} = toNNReal (σ p) := by
+  simp [h]
+
+@[simp high, grind =]
+lemma bernoulliMeasure_real_apply_singleton_right [MeasurableSingletonClass X] (p : I) (h : x ≠ y) :
+    Ber(x, y, p).real {y} = 1 - p := by
+  simp [h]
+
+instance : IsProbabilityMeasure Ber(x, y, p) := by
+  rw [bernoulliMeasure_def]
+  infer_instance
 
 @[simp]
 theorem bernoulliMeasure_self_eq_dirac (x : X) (p : I) :

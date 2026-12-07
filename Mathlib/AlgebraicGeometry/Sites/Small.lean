@@ -27,7 +27,6 @@ generating pretopologies.
 - `AlgebraicGeometry.Scheme.smallPretopology`: the pretopology on `P.Over ⊤ S` defined by
   `P`-coverings of `S`-schemes with `P`. The induced topology agrees
   with `AlgebraicGeometry.Scheme.smallGrothendieckTopology`.
-
 -/
 
 @[expose] public section
@@ -136,9 +135,6 @@ induced via the forgetful functor `Q.Over ⊤ S ⥤ Over S` by the topology defi
 abbrev smallGrothendieckTopology : GrothendieckTopology (Q.Over ⊤ S) :=
   (MorphismProperty.Over.forget Q ⊤ S).restrictedTopology (S.overGrothendieckTopology P)
 
-@[deprecated (since := "2026-05-28")]
-alias smallGrothendieckTopologyOfLE := smallGrothendieckTopology
-
 variable [Q.IsStableUnderBaseChange] [Q.HasOfPostcompProperty Q]
 
 /-- The pretopology defined on the subcategory of `S`-schemes satisfying `Q` where coverings
@@ -156,10 +152,6 @@ lemma smallGrothendieckTopology_eq_toGrothendieck_smallPretopology (hPQ : P ≤ 
     Precoverage.toGrothendieck_toPretopology_eq_toGrothendieck]
   exact (Precoverage.toGrothendieck_comap_eq_restrictedTopology _ _
     (map_functorPullback_mem_coverings hPQ _)).symm
-
-@[deprecated (since := "2026-05-28")]
-alias smallGrothendieckTopologyOfLE_eq_toGrothendieck_smallPretopology :=
-  smallGrothendieckTopology_eq_toGrothendieck_smallPretopology
 
 variable {P Q}
 

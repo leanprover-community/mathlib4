@@ -14,11 +14,9 @@ public import Mathlib.Order.Interval.Set.Defs
 
 This file contains lemmas about integers, which require further imports than
 `Data.Int.Basic` or `Data.Int.Order`.
-
 -/
 
 public section
-
 
 open Nat
 
@@ -29,12 +27,10 @@ theorem le_natCast_sub (m n : ℕ) : (m - n : ℤ) ≤ ↑(m - n : ℕ) := by
 
 /-! ### `succ` and `pred` -/
 
-
 theorem succ_natCast_pos (n : ℕ) : 0 < (n : ℤ) + 1 :=
   lt_add_one_iff.mpr (by simp)
 
 /-! ### `natAbs` -/
-
 
 theorem natAbs_eq_iff_sq_eq {a b : ℤ} : a.natAbs = b.natAbs ↔ a ^ 2 = b ^ 2 := by
   rw [sq, sq]
@@ -107,10 +103,10 @@ This lemma is orphaned from `Data.Int.Bitwise` as it also requires material from
 @[simp]
 theorem div2_bit (b n) : div2 (bit b n) = n := by
   rw [bit_val, div2_val, add_comm, Int.add_mul_ediv_left, (_ : (_ / 2 : ℤ) = 0), zero_add]
-  cases b
-  · decide
-  · change ofNat _ = _
-    rw [Nat.div_eq_of_lt] <;> simp
+  · cases b
+    · decide
+    · change ofNat _ = _
+      rw [Nat.div_eq_of_lt] <;> simp
   · decide
 
 /-- Like `Int.ediv_emod_unique`, but permitting negative `b`. -/

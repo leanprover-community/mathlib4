@@ -6,7 +6,11 @@ Authors: Zhouhang Zhou, Frédéric Dupuis, Heather Macbeth
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
-public import Mathlib.Analysis.Normed.Group.RadialFunction
+
+import Mathlib.Analysis.Normed.Group.RadialFunction
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Reflection
@@ -52,7 +56,7 @@ def reflection : E ≃ₗᵢ[𝕜] E :=
       intro x
       let w : K := K.orthogonalProjectionOnto x
       let v := x - w
-      have : ⟪v, w⟫ = 0 := starProjection_inner_eq_zero x w w.2
+      have : ⟪v, w⟫ = 0 := starProjection_inner_eq_zero x w w.property
       convert norm_sub_eq_norm_add this
       · dsimp [reflectionLinearEquiv, v, w]
         abel
@@ -95,6 +99,7 @@ theorem reflection_trans_reflection :
 @[simp]
 theorem reflection_mul_reflection : K.reflection * K.reflection = 1 :=
   reflection_trans_reflection _
+
 theorem reflection_orthogonal_apply (v : E) : Kᗮ.reflection v = -K.reflection v := by
   simp [reflection_apply]; abel
 
@@ -148,29 +153,32 @@ theorem reflection_mem_subspace_orthogonal_precomplement_eq_neg {v : E}
 
 variable (K) in
 /-- The reflection in `K` preserves `K`. -/
-theorem reflection_mem_compatibleMaps : K.reflection.toLinearMap ∈ K.compatibleMaps K :=
-  (mem_compatibleMaps _ _).mp fun _ hx ↦ by simpa [reflection_mem_subspace_eq_self hx] using hx
+@[simp]
+theorem mem_invtSubmodule_reflection : K ∈ Module.End.invtSubmodule K.reflection.toLinearMap :=
+  fun _ hx ↦ by simpa [reflection_mem_subspace_eq_self hx] using hx
 
 variable (K) in
 /-- The reflection in `K` preserves `Kᗮ`. -/
-theorem reflection_mem_compatibleMaps_orthogonalComplement :
-    K.reflection.toLinearMap ∈ Kᗮ.compatibleMaps Kᗮ :=
-  (mem_compatibleMaps _ _).mp fun _ hx ↦ by
-    simpa [reflection_mem_subspace_orthogonalComplement_eq_neg hx] using hx
+@[simp]
+theorem orthogonalComplement_mem_invtSubmodule_reflection :
+    Kᗮ ∈ Module.End.invtSubmodule K.reflection.toLinearMap :=
+  fun _ hx ↦ by simpa [reflection_mem_subspace_orthogonalComplement_eq_neg hx] using hx
 
 variable (K) in
 /-- The restriction of the reflection in `K` to `K` is the identity. -/
-theorem restrict_reflection_eq_one :
-    K.reflection.toLinearMap.restrict (reflection_mem_compatibleMaps K) = 1 :=
-  LinearMap.ext fun x ↦ Subtype.ext (reflection_mem_subspace_eq_self x.2)
+@[simp]
+theorem restrict_reflection_eq_id :
+    K.reflection.toLinearMap.restrict (mem_invtSubmodule_reflection K) = .id :=
+  LinearMap.ext fun ⟨_, hx⟩ ↦ Subtype.ext (reflection_mem_subspace_eq_self hx)
 
 variable (K) in
 /-- The restriction of the reflection in `K` to `Kᗮ` is minus the identity. -/
-theorem restrict_reflection_orthogonalComplement_eq_neg_one :
+@[simp]
+theorem restrict_reflection_orthogonalComplement_eq_neg_id :
     K.reflection.toLinearMap.restrict (p := Kᗮ) (q := Kᗮ)
-      (reflection_mem_compatibleMaps_orthogonalComplement K) = -1 :=
-  LinearMap.ext fun x ↦
-    Subtype.ext (reflection_mem_subspace_orthogonalComplement_eq_neg x.2)
+      (orthogonalComplement_mem_invtSubmodule_reflection K) = -.id :=
+  LinearMap.ext fun ⟨_, hx⟩ ↦
+    Subtype.ext (reflection_mem_subspace_orthogonalComplement_eq_neg hx)
 
 /-- The reflection in `(𝕜 ∙ v)ᗮ` of `v` is `-v`. -/
 theorem reflection_orthogonalComplement_singleton_eq_neg (v : E) : reflection (𝕜 ∙ v)ᗮ v = -v :=
@@ -184,12 +192,8 @@ theorem reflection_sub {v w : F} (h : ‖v‖ = ‖w‖) : reflection (ℝ ∙ (
   have h₁ : R (v - w) = -(v - w) := reflection_orthogonalComplement_singleton_eq_neg (v - w)
   have h₂ : R (v + w) = v + w := by
     apply reflection_mem_subspace_eq_self
-    rw [Submodule.mem_orthogonal_singleton_iff_inner_left]
-    rw [real_inner_add_sub_eq_zero_iff]
-    exact h
-  convert! congr($h₂ + $h₁) using 1
-  · simp
-  · abel
+    rwa [Submodule.mem_orthogonal_singleton_iff_inner_left, real_inner_add_sub_eq_zero_iff]
+  grind
 
 end reflection
 
