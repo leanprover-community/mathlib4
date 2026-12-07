@@ -30,6 +30,23 @@ variable (R : Type*)
 instance [NonAssocSemiring R] [Nontrivial R] [IsFormallyReal R] : IsSemireal R where
   one_add_ne_zero := (one_ne_zero <| IsFormallyReal.eq_zero_of_add_right IsSumSq.one · ·)
 
+section Semifield
+
+variable [Semifield R]
+
+variable {R} in
+theorem isFormallyReal_iff_isSemireal : IsFormallyReal R ↔ IsSemireal R where
+  mp _ := inferInstance
+  mpr h := .of_eq_zero_of_eq_zero_of_mul_self_add <| fun {s} {a} _ h ↦ by
+    by_contra ha
+    apply IsSemireal.one_add_ne_zero (s := s * a⁻¹ ^ 2) (by grind)
+    field_simp
+    grind [pow_two]
+
+instance [IsSemireal R] : IsFormallyReal R := isFormallyReal_iff_isSemireal.mpr ‹_›
+
+end Semifield
+
 section CommRing
 
 variable [CommRing R]
@@ -50,18 +67,3 @@ theorem exists_isPreordering_iff_isSemireal :
   mpr | ⟨_, hP⟩ => hP.isSemireal
 
 end CommRing
-
-section Semifield
-
-variable [Semifield R]
-
-variable {R} in
-theorem isFormallyReal_iff_isSemireal : IsFormallyReal R ↔ IsSemireal R where
-  mp _ := inferInstance
-  mpr h := .of_eq_zero_of_eq_zero_of_mul_self_add <| fun {s} {a} _ h ↦ by
-    by_contra ha
-    apply IsSemireal.one_add_ne_zero (s := s * a⁻¹ ^ 2) (by grind)
-    field_simp
-    grind [pow_two]
-
-instance [IsSemireal R] : IsFormallyReal R := isFormallyReal_iff_isSemireal.mpr ‹_›
