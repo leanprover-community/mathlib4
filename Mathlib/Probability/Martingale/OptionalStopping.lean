@@ -115,9 +115,9 @@ theorem smul_le_stoppedValue_hittingBtwn [IsFiniteMeasure μ] (hsub : Submarting
     (n : ℕ) : ε • μ {ω | (ε : ℝ) ≤ (range (n + 1)).sup' nonempty_range_add_one fun k => f k ω} ≤
     ENNReal.ofReal
       (∫ ω in {ω | (ε : ℝ) ≤ (range (n + 1)).sup' nonempty_range_add_one fun k => f k ω},
-      𝒢.stoppedValue f (fun ω ↦ ((f · ω).hittingBtwn {y : ℝ | ε ≤ y} 0 n ω : ℕ)) μ ω ∂μ) := by
+      𝒢.stoppedValue f (fun ω ↦ ((f · ω).hittingBtwn {y : ℝ | ε ≤ y} 0 n : ℕ)) μ ω ∂μ) := by
   have : ∀ ω, ((ε : ℝ) ≤ (range (n + 1)).sup' nonempty_range_add_one fun k => f k ω) →
-      (ε : ℝ) ≤ 𝒢.stoppedValue f (fun ω ↦ ((f · ω).hittingBtwn {y : ℝ | ε ≤ y} 0 n ω : ℕ)) μ ω := by
+      (ε : ℝ) ≤ 𝒢.stoppedValue f (fun ω ↦ ((f · ω).hittingBtwn {y : ℝ | ε ≤ y} 0 n : ℕ)) μ ω := by
     intro x hx
     simp_rw [le_sup'_iff, mem_range, Nat.lt_succ_iff] at hx
     refine stoppedValue_hittingBtwn_mem 𝒢 μ (s := {y : ℝ | ε ≤ y}) ?_
@@ -171,10 +171,10 @@ theorem maximal_ineq [IsFiniteMeasure μ] (hsub : Submartingale f 𝒢 μ) (hnon
   calc
     _ ≤ ENNReal.ofReal
           (∫ ω in {ω | (ε : ℝ) ≤ (range (n + 1)).sup' nonempty_range_add_one fun k => f k ω},
-            𝒢.stoppedValue f (fun ω ↦ ((f · ω).hittingBtwn {y : ℝ | ε ≤ y} 0 n ω : ℕ)) μ ω ∂μ) +
+            𝒢.stoppedValue f (fun ω ↦ ((f · ω).hittingBtwn {y : ℝ | ε ≤ y} 0 n : ℕ)) μ ω ∂μ) +
         ENNReal.ofReal
           (∫ ω in {ω | ((range (n + 1)).sup' nonempty_range_add_one fun k => f k ω) < ε},
-            𝒢.stoppedValue f (fun ω ↦ ((f · ω).hittingBtwn {y : ℝ | ε ≤ y} 0 n ω : ℕ)) μ ω ∂μ) := by
+            𝒢.stoppedValue f (fun ω ↦ ((f · ω).hittingBtwn {y : ℝ | ε ≤ y} 0 n : ℕ)) μ ω ∂μ) := by
       gcongr with ω hω
       · exact smul_le_stoppedValue_hittingBtwn hsub n
       · exact (hsub.integrable n).integrableOn
@@ -192,7 +192,7 @@ theorem maximal_ineq [IsFiniteMeasure μ] (hsub : Submartingale f 𝒢 μ) (hnon
           ((not_le.2 hω) ((le_sup'_iff _).2 ⟨m, mem_range.2 (Nat.lt_succ_of_le hm.2), hεm⟩))
       simp [this]
     _ = ENNReal.ofReal
-        (∫ ω, 𝒢.stoppedValue f (fun ω ↦ ((f · ω).hittingBtwn {y : ℝ | ε ≤ y} 0 n ω : ℕ))
+        (∫ ω, 𝒢.stoppedValue f (fun ω ↦ ((f · ω).hittingBtwn {y : ℝ | ε ≤ y} 0 n : ℕ))
           μ ω ∂μ) := by
       rw [← ENNReal.ofReal_add, ← setIntegral_union]
       · rw [← setIntegral_univ (μ := μ)]

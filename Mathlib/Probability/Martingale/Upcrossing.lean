@@ -231,7 +231,7 @@ theorem stoppedValue_upperCrossingTime (𝓕 : Filtration ℕ m0) (μ : Measure 
     b ≤ 𝓕.stoppedValue f (fun ω ↦ (upperCrossingTime a b f N (n + 1) ω : ℕ)) μ ω := by
   obtain ⟨j, hj₁, hj₂⟩ :=
     ((f · ω).hittingBtwn_le_iff_of_lt (lt_of_le_of_ne upperCrossingTime_le h)).1 le_rfl
-  have := stoppedValue_hittingBtwn_mem 𝓕 μ ⟨j, ⟨hj₁.1, le_trans hj₁.2 (hittingBtwn_le _)⟩, hj₂⟩
+  have := stoppedValue_hittingBtwn_mem 𝓕 μ ⟨j, ⟨hj₁.1, le_trans hj₁.2 upperCrossingTime_le⟩, hj₂⟩
   simp_all [upperCrossingTime]
 
 theorem upperCrossingTime_lt_lowerCrossingTime (hab : a < b)
