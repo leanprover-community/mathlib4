@@ -5,8 +5,9 @@ Authors: Kenny Lau, Eric Wieser, Antoine Chambert-Loir, María-Inés de Frutos-F
 -/
 module
 
-public import Mathlib.LinearAlgebra.Prod
 public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
+public import Mathlib.LinearAlgebra.Prod
+
 import Mathlib.Algebra.Order.Group.Nat
 
 /-!
@@ -49,7 +50,6 @@ Many of the later results in this file are only stated for the commutative `R'` 
 * `TrivSqZeroExt.lift`: the universal property of the trivial square-zero extension; algebra
   morphisms `TrivSqZeroExt R M →ₐ[R] A` are uniquely defined by linear maps `M →ₗ[R] A` for
   which the product of any two elements in the range is zero.
-
 -/
 
 @[expose] public section
@@ -168,7 +168,6 @@ end Basic
 /-! ### Structures inherited from `Prod`
 
 Additive operators and scalar multiplication operate elementwise. -/
-
 
 section Additive
 
@@ -395,7 +394,6 @@ def sndHom [Semiring R] [AddCommMonoid M] [Module R M] : tsze R M →ₗ[R] M :=
 end Additive
 
 /-! ### Multiplicative structure -/
-
 
 section Mul
 
@@ -1002,7 +1000,6 @@ theorem lift_inlAlgHom_inrHom :
       (inr_mul_inr R) (fun _ _ => (inl_mul_inr _ _).symm) (fun _ _ => (inr_mul_inl _ _).symm) =
     AlgHom.id S (tsze R M) :=
   algHom_ext' (lift_comp_inlHom _ _ _ _ _) (lift_comp_inrHom _ _ _ _ _)
-
 
 @[simp]
 theorem range_inlAlgHom_sup_adjoin_range_inr :

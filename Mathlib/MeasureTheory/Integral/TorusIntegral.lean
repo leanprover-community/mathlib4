@@ -6,6 +6,7 @@ Authors: Cuma Kökmen, Yury Kudryashov
 module
 
 public import Mathlib.MeasureTheory.Integral.CircleIntegral
+
 import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
@@ -56,7 +57,6 @@ integral, torus
 -/
 
 @[expose] public section
-
 
 variable {n : ℕ}
 variable {E : Type*} [NormedAddCommGroup E]

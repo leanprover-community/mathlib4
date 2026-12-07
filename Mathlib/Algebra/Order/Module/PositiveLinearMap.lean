@@ -5,10 +5,11 @@ Authors: Frédéric Dupuis
 -/
 module
 
-public import Mathlib.Algebra.Group.FunLike
 public import Mathlib.Algebra.Module.LinearMap.Defs
 public import Mathlib.Algebra.Order.Hom.Monoid
 public import Mathlib.Tactic.ContinuousFunctionalCalculus
+
+import Mathlib.Algebra.Group.FunLike
 
 /-! # Positive linear maps
 
@@ -48,7 +49,7 @@ variable {F R E₁ E₂ : Type*} [Semiring R]
 
 /-- Reinterpret an element of a type of positive linear maps as a positive linear map. -/
 def PositiveLinearMap.ofClass (f : F) : E₁ →ₚ[R] E₂ :=
-  { (f : E₁ →ₗ[R] E₂), (f : E₁ →o E₂) with }
+  { (f : E₁ →ₗ[R] E₂), OrderHom.ofClass f with }
 
 @[deprecated (since := "2026-06-10")]
 alias PositiveLinearMapClass.toPositiveLinearMap := PositiveLinearMap.ofClass
@@ -150,7 +151,7 @@ instance : Zero (E₁ →ₚ[R] E₂) where
 lemma toLinearMap_zero : (0 : E₁ →ₚ[R] E₂).toLinearMap = 0 :=
   rfl
 
-instance : IsZeroApply (E₁ →ₚ[R] E₂) E₁ E₂ where
+instance : IsZeroApply (E₁ →ₚ[R] E₂) where
 
 @[deprecated zero_apply +typeChanged (since := "2026-07-29")]
 protected lemma zero_apply (x : E₁) : (0 : E₁ →ₚ[R] E₂) x = 0 := rfl
@@ -169,7 +170,7 @@ lemma toLinearMap_add (f g : E₁ →ₚ[R] E₂) :
     (f + g).toLinearMap = f.toLinearMap + g.toLinearMap := by
   rfl
 
-instance : IsAddApply (E₁ →ₚ[R] E₂) E₁ E₂ where
+instance : IsAddApply (E₁ →ₚ[R] E₂) where
 
 @[deprecated add_apply +typeChanged (since := "2026-07-29")]
 protected lemma add_apply (f g : E₁ →ₚ[R] E₂) (x : E₁) : (f + g) x = f x + g x := rfl
@@ -185,7 +186,7 @@ lemma toLinearMap_nsmul (f : E₁ →ₚ[R] E₂) (n : ℕ) :
     (n • f).toLinearMap = n • f.toLinearMap :=
   rfl
 
-instance : IsSMulApply ℕ (E₁ →ₚ[R] E₂) E₁ E₂ where
+instance : IsSMulApply ℕ (E₁ →ₚ[R] E₂) where
 
 @[deprecated smul_apply +typeChanged (since := "2026-07-29")]
 protected lemma nsmul_apply (f : E₁ →ₚ[R] E₂) (n : ℕ) (x : E₁) : (n • f) x = n • f x := rfl
