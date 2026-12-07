@@ -34,8 +34,9 @@ This file defines the subalgebra of `S`-integers of `K` and the subgroup of `S`-
   every class in the class group of finite order is a Dedekind domain.
 * `Set.unitEquivUnitsInteger`: `S`-units are units of `S`-integers.
 * `IsDedekindDomain.integer_empty`: `∅`-integers is the usual ring of integers.
+* `IsDedekindDomain.unit_empty`: `∅`-units is the usual group of units.
 * TODO: proof that `S`-units is the kernel of a map to a product.
-* TODO: finite generation of `S`-units and Dirichlet's `S`-unit theorem.
+* TODO: Dirichlet's `S`-unit theorem (finite generation is `Set.isMulFG_unit`).
 
 ## References
 
@@ -84,6 +85,11 @@ theorem integer_eq :
 theorem integer_valuation_le_one (x : S.integer K) {v : HeightOneSpectrum R} (hv : v ∉ S) :
     v.valuation K x ≤ 1 :=
   x.property v hv
+
+variable {S} in
+@[gcongr]
+theorem integer_mono {T : Set (HeightOneSpectrum R)} (h : S ⊆ T) : S.integer K ≤ T.integer K :=
+  fun _ hx v ↦ hx v ∘ mt (@h v)
 
 end Set
 
@@ -205,6 +211,11 @@ theorem unit_valuation_eq_one (x : S.unit K) {v : HeightOneSpectrum R} (hv : v �
     v.valuation K (x : Kˣ) = 1 :=
   x.property v hv
 
+variable {S} in
+@[gcongr]
+theorem unit_mono {T : Set (HeightOneSpectrum R)} (h : S ⊆ T) : S.unit K ≤ T.unit K :=
+  fun _ hx v ↦ hx v ∘ mt (@h v)
+
 /-- The group of `S`-units is the group of units of the ring of `S`-integers. -/
 @[simps apply_val_coe symm_apply_coe]
 def unitEquivUnitsInteger : S.unit K ≃* (S.integer K)ˣ where
@@ -221,3 +232,25 @@ def unitEquivUnitsInteger : S.unit K ≃* (S.integer K)ˣ where
   map_mul' _ _ := by ext; rfl
 
 end Set
+
+namespace IsDedekindDomain
+
+variable (R) [IsDedekindDomain R]
+
+/-- If `S` is the empty set, then the `S`-units are the units of `R`. -/
+@[simp] lemma unit_empty :
+    (∅ : Set (HeightOneSpectrum R)).unit K = (Units.map (algebraMap R K : R →* K)).range := by
+  ext x
+  rw [MonoidHom.mem_range]
+  refine ⟨fun hx ↦ ?_, ?_⟩
+  · have h (y : Kˣ) (hy : y ∈ (∅ : Set (HeightOneSpectrum R)).unit K) :
+        (y : K) ∈ (algebraMap R K).range :=
+      HeightOneSpectrum.mem_integers_of_valuation_le_one K _ fun v ↦ (hy v (Set.notMem_empty v)).le
+    obtain ⟨a, ha⟩ := h x hx
+    obtain ⟨b, hb⟩ := h x⁻¹ (inv_mem hx)
+    exact ⟨.mkOfMulEqOne a b <| FaithfulSMul.algebraMap_injective R K <| by simp [ha, hb],
+      Units.ext ha⟩
+  · rintro ⟨u, rfl⟩ v -
+    simpa using v.asIdeal.notMem_of_isUnit u.isUnit
+
+end IsDedekindDomain
