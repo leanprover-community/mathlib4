@@ -392,26 +392,24 @@ alias prod_eq_iff_prod_pow_moebius_eq_on_of_nonzero := prod_eq_iff_prod_pow_moeb
 /-- For a prime `p` coprime to `n`, the Möbius function flips sign on `p * n`. -/
 theorem moebius_mul_prime {p : ℕ} (hp : p.Prime) {n : ℕ} (hn : ¬ p ∣ n) :
     μ (p * n) = -μ n := by
-  rw [isMultiplicative_moebius.map_mul_of_coprime ((hp.coprime_iff_not_dvd).mpr hn),
+  rw [isMultiplicative_moebius.map_mul_of_coprime (hp.coprime_iff_not_dvd.mpr hn),
     moebius_apply_prime hp]
   ring
 
-/-- If `m` and `n` are not coprime, then some prime `p` divides both, so `p * p` divides
-`m * n` and the Möbius function vanishes there. -/
+/-- The Möbius function vanishes on `m * n` whenever `m` and `n` are not coprime. -/
 theorem moebius_mul_eq_zero_of_not_coprime {m n : ℕ} (h : ¬ m.Coprime n) :
     μ (m * n) = 0 := by
   obtain ⟨p, hp, hpm, hpn⟩ := Nat.Prime.not_coprime_iff_dvd.mp h
   refine moebius_eq_zero_of_not_squarefree ?_
   intro hsf
-  exact (Nat.squarefree_iff_prime_squarefree.mp hsf) p hp (mul_dvd_mul hpm hpn)
+  exact Nat.squarefree_iff_prime_squarefree.mp hsf p hp (mul_dvd_mul hpm hpn)
 
 /-- On a squarefree integer, `μ` turns division into multiplication. -/
 theorem moebius_div {n d : ℕ} (hn : Squarefree n) (hd : d ∣ n) :
     μ (n / d) = μ n * μ d :=
   calc
     μ (n / d) = μ (n / d) * (μ d * μ d) := by
-      convert (mul_one (μ (n / d))).symm
-      simpa [pow_two] using moebius_sq_eq_one_of_squarefree (hn.squarefree_of_dvd hd)
+      rw [← pow_two, moebius_sq_eq_one_of_squarefree (hn.squarefree_of_dvd hd), mul_one]
     _ = μ (n / d) * μ d * μ d := by ring
     _ = μ (n / d * d) * μ d := by
       rw [← isMultiplicative_moebius.map_mul_of_coprime]
