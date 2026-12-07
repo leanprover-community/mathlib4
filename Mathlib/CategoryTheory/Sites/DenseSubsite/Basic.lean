@@ -168,7 +168,7 @@ theorem naturality_apply [G.IsLocallyFull K] {X Y : C} (i : G.obj X ⟶ G.obj Y)
       ℱ'.obj.map (G.map i).op (α.app _ x) = α.app _ (ℱ.map (G.map i).op x) := by
     congrm $((α.naturality i.op).symm) x
   refine IsLocallyFull.ext G _ i fun V iVX iVY e ↦ ?_
-  simp [← Functor.map_comp_apply, ← op_comp, ← e, this]
+  simp only [← Functor.map_comp_apply, ← op_comp, ← e, this]
 
 #adaptation_note
 /-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
@@ -594,7 +594,7 @@ lemma map_eq_of_eq {X Y : C} (f₁ f₂ : X ⟶ Y)
     ⟨_, IsDenseSubsite.equalizer_mem J K G _ _ h⟩ _ _ (by
       rintro ⟨W₀, a, ha⟩
       dsimp at ha ⊢
-      simp [← Functor.map_comp, ← op_comp, ha])
+      simp only [← Functor.map_comp, ← op_comp, ha])
 
 /-- If `G : C ⥤ D` is a dense subsite and `F` a sheaf on `C`, this is the morphism
 `F.val.obj (op Y) ⟶ F.val.obj (op X)` induced by a morphism
@@ -654,7 +654,7 @@ lemma mapPreimage_comp {X Y Z : C} (f : G.obj X ⟶ G.obj Y)
         mapPreimage_map_of_fac K G F f (c ≫ a) (c ≫ b),
         mapPreimage_map_of_fac K G F g (c ≫ b) d]
       all_goals
-        simp [Functor.map_comp, Category.assoc, fac₁, fac₂])
+        simp only [Functor.map_comp, Category.assoc, fac₁, fac₂])
 
 @[reassoc]
 lemma mapPreimage_comp_map {X Y Z : C} (f : G.obj X ⟶ G.obj Y)

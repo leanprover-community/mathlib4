@@ -54,13 +54,13 @@ theorem charmatrix_apply :
 
 @[simp]
 theorem charmatrix_apply_eq : charmatrix M i i = (X : R[X]) - C (M i i) := by
-  simp [charmatrix, RingHom.mapMatrix_apply, Matrix.sub_apply, scalar_apply, map_apply,
+  simp only [charmatrix, RingHom.mapMatrix_apply, Matrix.sub_apply, scalar_apply, map_apply,
     diagonal_apply_eq]
 
 @[simp]
 theorem charmatrix_apply_ne (h : i ≠ j) : charmatrix M i j = -C (M i j) := by
-  simp [charmatrix, RingHom.mapMatrix_apply, Matrix.sub_apply, scalar_apply,
-    diagonal_apply_ne _ h, map_apply]
+  simp only [charmatrix, RingHom.mapMatrix_apply, Matrix.sub_apply, scalar_apply,
+    diagonal_apply_ne _ h, map_apply, sub_eq_neg_self]
 
 @[simp]
 theorem charmatrix_zero : charmatrix (0 : Matrix n n R) = Matrix.scalar n (X : R[X]) := by
@@ -191,19 +191,19 @@ lemma charpoly_map (M : Matrix n n R) (f : R →+* S) :
 @[simp]
 lemma charpoly_fromBlocks_zero₁₂ :
     (fromBlocks M₁₁ 0 M₂₁ M₂₂).charpoly = (M₁₁.charpoly * M₂₂.charpoly) := by
-  simp [charpoly, charmatrix_fromBlocks, Matrix.map_zero _ (Polynomial.C_0), neg_zero,
+  simp only [charpoly, charmatrix_fromBlocks, Matrix.map_zero _ (Polynomial.C_0), neg_zero,
     det_fromBlocks_zero₁₂]
 
 @[simp]
 lemma charpoly_fromBlocks_zero₂₁ :
     (fromBlocks M₁₁ M₁₂ 0 M₂₂).charpoly = (M₁₁.charpoly * M₂₂.charpoly) := by
-  simp [charpoly, charmatrix_fromBlocks, Matrix.map_zero _ (Polynomial.C_0), neg_zero,
+  simp only [charpoly, charmatrix_fromBlocks, Matrix.map_zero _ (Polynomial.C_0), neg_zero,
     det_fromBlocks_zero₂₁]
 
 lemma BlockTriangular.charpoly_eq {α : Type*} {b : n → α} [LinearOrder α]
     (h : M.BlockTriangular b) :
     M.charpoly = ∏ a ∈ image b univ, (M.toSquareBlock b a).charpoly := by
-  simp [Matrix.charpoly, h.charmatrix.det, charmatrix_toSquareBlock]
+  simp only [Matrix.charpoly, h.charmatrix.det, charmatrix_toSquareBlock]
 
 @[deprecated (since := "2026-11-03")]
 protected alias BlockTriangular.charpoly := BlockTriangular.charpoly_eq

@@ -236,7 +236,7 @@ def updateRIn (r : ℝ) (hr : r ∈ Ioo 0 f.rOut) : SmoothBumpFunction I c :=
 @[simp]
 theorem support_updateRIn {r : ℝ} (hr : r ∈ Ioo 0 f.rOut) :
     support (f.updateRIn r hr) = support f := by
-  simp [support_eq_inter_preimage, updateRIn_rOut]
+  simp only [support_eq_inter_preimage, updateRIn_rOut]
 
 instance : Nonempty (SmoothBumpFunction I c) := nhdsWithin_range_basis.nonempty
 

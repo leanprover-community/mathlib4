@@ -113,7 +113,7 @@ theorem iteratedDerivWithin_one :
     iteratedDerivWithin 1 f s = derivWithin f s := by
   ext x
   by_cases hsx : AccPt x (𝓟 s)
-  · simp [iteratedDerivWithin, iteratedFDerivWithin_one_apply hsx.uniqueDiffWithinAt,
+  · simp only [iteratedDerivWithin, iteratedFDerivWithin_one_apply hsx.uniqueDiffWithinAt,
       derivWithin]
   · simp [derivWithin_zero_of_not_accPt hsx, iteratedDerivWithin, iteratedFDerivWithin,
       fderivWithin_zero_of_not_accPt hsx]

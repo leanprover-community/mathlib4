@@ -274,14 +274,14 @@ lemma mul_iInf (I : Ideal A) {ι : Type*} [Nonempty ι] (J : ι → Ideal A) :
 
 lemma iInf_mul (I : Ideal A) {ι : Type*} [Nonempty ι] (J : ι → Ideal A) :
     (⨅ i, J i) * I = ⨅ i, J i * I := by
-  simp [mul_iInf, mul_comm _ I]
+  simp only [mul_iInf, mul_comm _ I]
 
 lemma mul_inf (I J K : Ideal A) : I * (J ⊓ K) = I * J ⊓ I * K := by
   rw [inf_eq_iInf, mul_iInf, inf_eq_iInf]
   congr! 2 with ⟨⟩
 
 lemma inf_mul (I J K : Ideal A) : (I ⊓ J) * K = I * K ⊓ J * K := by
-  simp [mul_inf, mul_comm _ K]
+  simp only [mul_inf, mul_comm _ K]
 
 end Ideal
 
@@ -329,8 +329,8 @@ noncomputable instance : StrongNormalizedGCDMonoid (Ideal A) :=
       simp only [dvd_iff_le]
       exact fun h1 h2 => @sup_le (Ideal A) _ _ _ _ h1 h2
     lcm := (· ⊓ ·)
-    lcm_zero_left := fun _ => by simp
-    lcm_zero_right := fun _ => by simp
+    lcm_zero_left := fun _ => by simp only [zero_eq_bot, bot_inf_eq]
+    lcm_zero_right := fun _ => by simp only [zero_eq_bot, inf_bot_eq]
     gcd_mul_lcm := fun _ _ => by rw [associated_iff_eq, sup_mul_inf]
     normalize_gcd := fun _ _ => normalize_eq _
     normalize_lcm := fun _ _ => normalize_eq _ }
@@ -630,7 +630,7 @@ theorem idealFactorsFunOfQuotHom_id :
     idealFactorsFunOfQuotHom (RingHom.id (A ⧸ J)).surjective = OrderHom.id :=
   OrderHom.ext _ _
     (funext fun X => by
-      simp [idealFactorsFunOfQuotHom, map_id, OrderHom.coe_mk, OrderHom.id_coe, id,
+      simp only [idealFactorsFunOfQuotHom, map_id, OrderHom.coe_mk, OrderHom.id_coe, id,
         comap_map_of_surjective (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective, ←
         RingHom.ker_eq_comap_bot (Ideal.Quotient.mk J), mk_ker,
         sup_eq_left.mpr (dvd_iff_le.mp X.prop), Subtype.coe_eta])
@@ -1006,7 +1006,7 @@ noncomputable def normalizedFactorsEquivSpanNormalizedFactors {r : R} (hr : r �
         (prime_of_normalized_factor i hi).ne_zero).irreducible ?_
       · obtain ⟨a, ha, ha'⟩ := this
         use ⟨a, ha⟩
-        simp [← span_singleton_eq_span_singleton.mpr ha',
+        simp only [← span_singleton_eq_span_singleton.mpr ha',
             span_singleton_generator]
       · exact (Submodule.IsPrincipal.mem_iff_generator_dvd i).mp
           ((show span {r} ≤ i from dvd_iff_le.mp (dvd_of_mem_normalizedFactors hi))
@@ -1021,7 +1021,7 @@ theorem emultiplicity_normalizedFactorsEquivSpanNormalizedFactors_eq_emultiplici
     emultiplicity d r =
       emultiplicity (normalizedFactorsEquivSpanNormalizedFactors hr ⟨d, hd⟩ : Ideal R)
         (span {r}) := by
-  simp [normalizedFactorsEquivSpanNormalizedFactors, emultiplicity_span_eq_emultiplicity,
+  simp only [normalizedFactorsEquivSpanNormalizedFactors, emultiplicity_span_eq_emultiplicity,
     Subtype.coe_mk, Equiv.ofBijective_apply]
 
 /-- The bijection `normalized_factors_equiv_span_normalized_factors.symm` between the set of prime
@@ -1048,8 +1048,8 @@ theorem count_span_normalizedFactors_eq {r X : R} (hr : r ≠ 0) (hX : Prime X) 
   rw [emultiplicity_eq_count_normalizedFactors (Prime.irreducible hX) hr,
     emultiplicity_eq_count_normalizedFactors (Prime.irreducible ?_), normalize_apply,
     normUnit_eq_one, Units.val_one, one_eq_top, mul_top, Nat.cast_inj] at this
-  · simp [normalize_apply, this]
-  · simp [Submodule.zero_eq_bot, ne_eq, hr, not_false_eq_true]
+  · simp only [normalize_apply, this]
+  · simp only [Submodule.zero_eq_bot, ne_eq, span_singleton_eq_bot, hr, not_false_eq_true]
   · simpa only [prime_span_singleton_iff]
 
 theorem count_span_normalizedFactors_eq_of_normUnit {r X : R}

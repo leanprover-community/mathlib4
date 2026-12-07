@@ -140,13 +140,13 @@ theorem setOfTop_eq_univ [Nontrivial R] : setOfIdeal (⊤ : Ideal C(X, R)) = Set
 @[simp]
 theorem idealOfEmpty_eq_bot : idealOfSet R (∅ : Set X) = ⊥ :=
   Ideal.ext fun f => by
-    simp [mem_idealOfSet, Set.compl_empty, Set.mem_univ,
+    simp only [mem_idealOfSet, Set.compl_empty, Set.mem_univ, forall_true_left, Ideal.mem_bot,
       DFunLike.ext_iff, zero_apply]
 
 @[simp]
 theorem mem_idealOfSet_compl_singleton (x : X) (f : C(X, R)) :
     f ∈ idealOfSet R ({x}ᶜ : Set X) ↔ f x = 0 := by
-  simp [mem_idealOfSet, compl_compl, Set.mem_singleton_iff, forall_eq]
+  simp only [mem_idealOfSet, compl_compl, Set.mem_singleton_iff, forall_eq]
 
 variable (X R)
 
@@ -225,7 +225,7 @@ theorem idealOfSet_ofIdeal_eq_closure (I : Ideal C(X, 𝕜)) :
           ‖((1 - (algebraMapCLM ℝ≥0 𝕜).toContinuousMap.comp g) x : 𝕜)‖₊ =
               ‖1 - algebraMap ℝ≥0 𝕜 (g x)‖₊ := by simp
           _ = ‖algebraMap ℝ≥0 𝕜 (1 - g x)‖₊ := by
-            simp [Algebra.algebraMap_eq_smul_one, NNReal.smul_def, NNReal.coe_sub (hg x),
+            simp only [Algebra.algebraMap_eq_smul_one, NNReal.smul_def, NNReal.coe_sub (hg x),
               NNReal.coe_one, sub_smul, one_smul]
           _ ≤ 1 := (nnNorm_algebraMap_nnReal 𝕜 (1 - g x)).trans_le tsub_le_self
       calc

@@ -57,10 +57,10 @@ def mFourier : C(UnitAddTorus d, ℂ) where
 variable {n} {x : UnitAddTorus d}
 
 lemma mFourier_neg : mFourier (-n) x = conj (mFourier n x) := by
-  simp [mFourier, Pi.neg_apply, ContinuousMap.coe_mk, map_prod]
+  simp only [mFourier, Pi.neg_apply, AddCircle.fourier_neg, ContinuousMap.coe_mk, map_prod]
 
 lemma mFourier_add {m : d → ℤ} : mFourier (m + n) x = mFourier m x * mFourier n x := by
-  simp [mFourier, Pi.add_apply, ContinuousMap.coe_mk,
+  simp only [mFourier, Pi.add_apply, AddCircle.fourier_add, ContinuousMap.coe_mk,
     ← Finset.prod_mul_distrib]
 
 lemma mFourier_zero : mFourier (0 : d → ℤ) = 1 := by
@@ -84,7 +84,7 @@ lemma mFourier_single [DecidableEq d] (z : d → AddCircle (1 : ℝ)) (i : d) :
   rw [Finset.prod_singleton, Finset.prod_congr rfl (fun j hj ↦ ?_)] at this
   · rw [← this, Finset.prod_const_one, mul_one, Pi.single_eq_same]
   · rw [Finset.mem_compl, Finset.mem_singleton] at hj
-    simp [Pi.single_eq_of_ne hj]
+    simp only [Pi.single_eq_of_ne hj, AddCircle.fourier_zero]
 
 end Monomials
 
@@ -282,7 +282,7 @@ theorem mFourierBasis_repr (f : L²(UnitAddTorus d)) (i : d → ℤ) :
     mFourierBasis.repr f i = mFourierCoeff f i := by
   trans ∫ t, conj (mFourierLp 2 i t) * f t
   · rw [mFourierBasis.repr_apply_apply f i, MeasureTheory.L2.inner_def, coe_mFourierBasis]
-    simp [RCLike.inner_apply, mul_comm]
+    simp only [RCLike.inner_apply, mul_comm]
   · apply integral_congr_ae
     filter_upwards [coeFn_mFourierLp 2 i] with _ ht
     rw [ht, ← mFourier_neg, smul_eq_mul]
@@ -298,7 +298,7 @@ theorem hasSum_prod_mFourierCoeff (f g : L²(UnitAddTorus d)) :
     HasSum (fun i ↦ conj (mFourierCoeff f i) * (mFourierCoeff g i)) (∫ t, conj (f t) * g t) := by
   simp_rw [mul_comm (conj _)]
   refine HasSum.congr_fun (mFourierBasis.hasSum_inner_mul_inner f g) (fun n ↦ ?_)
-  simp [← mFourierBasis_repr, HilbertBasis.repr_apply_apply, inner_conj_symm,
+  simp only [← mFourierBasis_repr, HilbertBasis.repr_apply_apply, inner_conj_symm,
     mul_comm (inner ℂ f _)]
 
 /-- **Parseval's identity** for norms: for an `L²` function `f` on `UnitAddTorus d`, the sum of the

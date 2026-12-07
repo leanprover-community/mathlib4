@@ -353,7 +353,7 @@ theorem add_modEq_right : a + n ≡ a [ZMOD n] := by simp
 
 theorem modEq_and_modEq_iff_modEq_lcm {a b m n : ℤ} :
     a ≡ b [ZMOD m] ∧ a ≡ b [ZMOD n] ↔ a ≡ b [ZMOD m.lcm n] := by
-  simp [modEq_iff_dvd, coe_lcm_dvd_iff]
+  simp only [modEq_iff_dvd, coe_lcm_dvd_iff]
 
 theorem modEq_and_modEq_iff_modEq_mul {a b m n : ℤ} (hmn : m.natAbs.Coprime n.natAbs) :
     a ≡ b [ZMOD m] ∧ a ≡ b [ZMOD n] ↔ a ≡ b [ZMOD m * n] := by

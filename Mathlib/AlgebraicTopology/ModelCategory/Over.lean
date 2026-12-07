@@ -56,11 +56,11 @@ lemma cofibrations_under_def :
 
 lemma cofibrations_over_iff {X Y : Over S} (f : X ⟶ Y) :
     Cofibration f ↔ Cofibration f.left := by
-  simp [cofibration_iff, cofibrations_over_def, MorphismProperty.over_iff]
+  simp only [cofibration_iff, cofibrations_over_def, MorphismProperty.over_iff]
 
 lemma cofibrations_under_iff {X Y : Under S} (f : X ⟶ Y) :
     Cofibration f ↔ Cofibration f.right := by
-  simp [cofibration_iff, cofibrations_under_def, MorphismProperty.under_iff]
+  simp only [cofibration_iff, cofibrations_under_def, MorphismProperty.under_iff]
 
 instance {X Y : Over S} (f : X ⟶ Y) [Cofibration f] : Cofibration f.left := by
   rwa [← cofibrations_over_iff]
@@ -98,11 +98,11 @@ lemma fibrations_under_def :
 
 lemma fibrations_over_iff {X Y : Over S} (f : X ⟶ Y) :
     Fibration f ↔ Fibration f.left := by
-  simp [fibration_iff, fibrations_over_def, MorphismProperty.over_iff]
+  simp only [fibration_iff, fibrations_over_def, MorphismProperty.over_iff]
 
 lemma fibrations_under_iff {X Y : Under S} (f : X ⟶ Y) :
     Fibration f ↔ Fibration f.right := by
-  simp [fibration_iff, fibrations_under_def, MorphismProperty.under_iff]
+  simp only [fibration_iff, fibrations_under_def, MorphismProperty.under_iff]
 
 instance {X Y : Over S} (f : X ⟶ Y) [Fibration f] : Fibration f.left := by
   rwa [← fibrations_over_iff]
@@ -140,11 +140,11 @@ lemma weakEquivalences_under_def :
 
 lemma weakEquivalences_over_iff {X Y : Over S} (f : X ⟶ Y) :
     WeakEquivalence f ↔ WeakEquivalence f.left := by
-  simp [weakEquivalence_iff, weakEquivalences_over_def, MorphismProperty.over_iff]
+  simp only [weakEquivalence_iff, weakEquivalences_over_def, MorphismProperty.over_iff]
 
 lemma weakEquivalences_under_iff {X Y : Under S} (f : X ⟶ Y) :
     WeakEquivalence f ↔ WeakEquivalence f.right := by
-  simp [weakEquivalence_iff, weakEquivalences_under_def, MorphismProperty.under_iff]
+  simp only [weakEquivalence_iff, weakEquivalences_under_def, MorphismProperty.under_iff]
 
 instance {X Y : Over S} (f : X ⟶ Y) [WeakEquivalence f] : WeakEquivalence f.left := by
   rwa [← weakEquivalences_over_iff]

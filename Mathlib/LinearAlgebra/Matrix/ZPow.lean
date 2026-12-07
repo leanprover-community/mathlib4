@@ -63,11 +63,11 @@ theorem pow_inv_comm' (A : M) (m n : ℕ) : A⁻¹ ^ m * A ^ n = A ^ n * A⁻¹ 
     rcases nonsing_inv_cancel_or_zero A with ⟨h, h'⟩ | h
     · calc
         A⁻¹ ^ (m + 1) * A ^ (n + 1) = A⁻¹ ^ m * (A⁻¹ * A) * A ^ n := by
-          simp [pow_succ A⁻¹, pow_succ' A, Matrix.mul_assoc]
+          simp only [pow_succ A⁻¹, pow_succ' A, Matrix.mul_assoc]
         _ = A ^ n * A⁻¹ ^ m := by simp only [h, Matrix.mul_one, IH m]
-        _ = A ^ n * (A * A⁻¹) * A⁻¹ ^ m := by simp [h']
+        _ = A ^ n * (A * A⁻¹) * A⁻¹ ^ m := by simp only [h', Matrix.mul_one]
         _ = A ^ (n + 1) * A⁻¹ ^ (m + 1) := by
-          simp [pow_succ A, pow_succ' A⁻¹, Matrix.mul_assoc]
+          simp only [pow_succ A, pow_succ' A⁻¹, Matrix.mul_assoc]
     · simp [h]
 
 end NatPow
@@ -153,7 +153,7 @@ theorem zpow_sub_one {A : M} (h : IsUnit A.det) (n : ℤ) : A ^ (n - 1) = A ^ n 
 theorem zpow_add {A : M} (ha : IsUnit A.det) (m n : ℤ) : A ^ (m + n) = A ^ m * A ^ n := by
   induction n with
   | zero => simp
-  | succ n ihn => simp [← add_assoc, zpow_add_one ha, ihn, mul_assoc]
+  | succ n ihn => simp only [← add_assoc, zpow_add_one ha, ihn, mul_assoc]
   | pred n ihn => rw [zpow_sub_one ha, ← mul_assoc, ← ihn, ← zpow_sub_one ha, add_sub_assoc]
 
 theorem zpow_add_of_nonpos {A : M} {m n : ℤ} (hm : m ≤ 0) (hn : n ≤ 0) :
@@ -264,9 +264,9 @@ theorem Commute.mul_zpow {A B : M} (h : Commute A B) : ∀ i : ℤ, (A * B) ^ i 
 theorem zpow_neg_mul_zpow_self (n : ℤ) {A : M} (h : IsUnit A.det) : A ^ (-n) * A ^ n = 1 := by
   rw [zpow_neg h, nonsing_inv_mul _ (h.det_zpow _)]
 
-theorem one_div_pow {A : M} (n : ℕ) : (1 / A) ^ n = 1 / A ^ n := by simp [one_div, inv_pow']
+theorem one_div_pow {A : M} (n : ℕ) : (1 / A) ^ n = 1 / A ^ n := by simp only [one_div, inv_pow']
 
-theorem one_div_zpow {A : M} (n : ℤ) : (1 / A) ^ n = 1 / A ^ n := by simp [one_div, inv_zpow]
+theorem one_div_zpow {A : M} (n : ℤ) : (1 / A) ^ n = 1 / A ^ n := by simp only [one_div, inv_zpow]
 
 @[simp]
 theorem transpose_zpow (A : M) : ∀ n : ℤ, (A ^ n)ᵀ = Aᵀ ^ n

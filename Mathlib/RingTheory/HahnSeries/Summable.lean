@@ -224,7 +224,7 @@ theorem coeff_hsum_eq_sum_of_subset {s : SummableFamily Γ R α} {g : Γ} {t : F
 
 theorem coeff_hsum_eq_sum {s : SummableFamily Γ R α} {g : Γ} :
     s.hsum.coeff g = ∑ i ∈ (s.coeff g).support, (s i).coeff g := by
-  simp [coeff_hsum, finsum_eq_sum _ (s.finite_co_support _), coeff_support]
+  simp only [coeff_hsum, finsum_eq_sum _ (s.finite_co_support _), coeff_support]
 
 /-- The summable family made of a single Hahn series. -/
 @[simps]
@@ -258,7 +258,7 @@ def const (ι) [Finite ι] (x : R⟦Γ⟧) : SummableFamily Γ R ι where
 @[simp]
 theorem hsum_unique {ι} [Unique ι] (x : SummableFamily Γ R ι) : x.hsum = x default := by
   ext g
-  simp [coeff_hsum, finsum_unique]
+  simp only [coeff_hsum, finsum_unique]
 
 /-- A summable family induced by an equivalence of the parametrizing type. -/
 @[simps]
@@ -798,7 +798,7 @@ theorem unit_aux (x : R⟦Γ⟧) {r : R} (hr : r * x.leadingCoeff = 1)
   by_cases hy : y = 0
   · have hrx : (single oinv) r * x = 1 := by
       rw [eq_of_sub_eq_zero hy, single_mul_single, hxo, hr, single_zero_one]
-    simp [hrx, sub_self, orderTop_zero, WithTop.top_pos]
+    simp only [hrx, sub_self, orderTop_zero, WithTop.top_pos]
   · have hr' : IsRegular r := IsUnit.isRegular <| .of_mul_eq_one x.leadingCoeff hr
     have hy' : 0 < (single oinv r * y).order := by
       rw [(order_single_mul_of_isRegular hr' hy)]

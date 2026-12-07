@@ -357,7 +357,7 @@ theorem of_comp_surjective
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
   simp only [AlgHom.toRingHom_eq_coe, AlgEquiv.coe_toAlgHom, AlgEquiv.symm_apply_apply,
     AlgHom.coe_id, id_eq]
-  simp [Ideal.quotientKerAlgEquivOfSurjective_apply]
+  simp only [Ideal.quotientKerAlgEquivOfSurjective_apply]
 
 /--
 An `R`-algebra `A` is formally smooth iff "for every `R`-algebra `B`,
@@ -481,7 +481,7 @@ theorem of_isLocalization : FormallySmooth R Rₘ := by
     intro x
     apply (IsNilpotent.isUnit_quotient_mk_iff ⟨2, e⟩).mp
     convert (IsLocalization.map_units Rₘ x).map f
-    simp [Ideal.Quotient.mk_algebraMap, AlgHom.commutes]
+    simp only [Ideal.Quotient.mk_algebraMap, AlgHom.commutes]
   let : Rₘ →ₐ[R] Q :=
     { IsLocalization.lift this with commutes' := IsLocalization.lift_eq this }
   use this

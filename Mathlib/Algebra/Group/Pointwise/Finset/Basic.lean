@@ -1051,12 +1051,12 @@ theorem isUnit_singleton (a : α) : IsUnit ({a} : Finset α) :=
   (Group.isUnit a).finset
 
 theorem isUnit_iff_singleton : IsUnit s ↔ ∃ a, s = {a} := by
-  simp [isUnit_iff, Group.isUnit, and_true]
+  simp only [isUnit_iff, Group.isUnit, and_true]
 
 @[simp]
 theorem isUnit_iff_singleton_aux {α} [Group α] {s : Finset α} :
     (∃ a, s = {a} ∧ IsUnit a) ↔ ∃ a, s = {a} := by
-  simp [Group.isUnit, and_true]
+  simp only [Group.isUnit, and_true]
 
 @[to_additive (attr := simp)]
 theorem image_mul_left :

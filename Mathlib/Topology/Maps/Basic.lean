@@ -168,7 +168,7 @@ theorem setOfPred_isOpen (hf : IsInducing f) :
 
 theorem dense_iff (hf : IsInducing f) {s : Set X} :
     Dense s ↔ ∀ x, f x ∈ closure (f '' s) := by
-  simp [Dense, hf.closure_eq_preimage_closure_image, mem_preimage]
+  simp only [Dense, hf.closure_eq_preimage_closure_image, mem_preimage]
 
 theorem of_subsingleton [Subsingleton X] (f : X → Y) : IsInducing f :=
   ⟨Subsingleton.elim _ _⟩
@@ -447,7 +447,7 @@ theorem preimage_interior_eq_interior_preimage (hf₁ : IsOpenMap f) (hf₂ : Co
 theorem preimage_closure_subset_closure_preimage (hf : IsOpenMap f) {s : Set Y} :
     f ⁻¹' closure s ⊆ closure (f ⁻¹' s) := by
   rw [← compl_subset_compl]
-  simp [← interior_compl, ← preimage_compl, hf.interior_preimage_subset_preimage_interior]
+  simp only [← interior_compl, ← preimage_compl, hf.interior_preimage_subset_preimage_interior]
 
 theorem preimage_closure_eq_closure_preimage (hf : IsOpenMap f) (hfc : Continuous f) (s : Set Y) :
     f ⁻¹' closure s = closure (f ⁻¹' s) :=
@@ -784,7 +784,7 @@ theorem isOpenMap_iff (hg : IsOpenEmbedding g) :
 
 theorem of_comp_iff (f : X → Y) (hg : IsOpenEmbedding g) :
     IsOpenEmbedding (g ∘ f) ↔ IsOpenEmbedding f := by
-  simp [isOpenEmbedding_iff_continuous_injective_isOpenMap, ← hg.isOpenMap_iff, ←
+  simp only [isOpenEmbedding_iff_continuous_injective_isOpenMap, ← hg.isOpenMap_iff, ←
     hg.toIsEmbedding.continuous_iff, hg.injective.of_comp_iff]
 
 lemma of_comp (f : X → Y) (hg : IsOpenEmbedding g) (h : IsOpenEmbedding (g ∘ f)) :

@@ -247,7 +247,7 @@ lemma rightDerived_app_eq
     Functor.map_comp, Functor.map_comp, assoc]
   erw [← (HomotopyCategory.homologyFunctorFactors D (ComplexShape.up ℕ) n).hom.naturality_assoc
     ((NatTrans.mapHomologicalComplex α (ComplexShape.up ℕ)).app P.cocomplex)]
-  simp [Functor.comp_map, Iso.hom_inv_id_app_assoc]
+  simp only [Functor.comp_map, Iso.hom_inv_id_app_assoc]
 
 /-- If `P : InjectiveResolution X` and `F` is an additive functor, this is
 the canonical morphism from `F.obj X` to the cycles in degree `0` of

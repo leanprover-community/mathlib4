@@ -540,7 +540,7 @@ theorem Filter.EventuallyEq.iteratedFDerivWithin' (h : f₁ =ᶠ[𝓝[s] x] f) (
   | succ n ihn =>
     have : fderivWithin 𝕜 _ t =ᶠ[𝓝[s] x] fderivWithin 𝕜 _ t := ihn.fderivWithin' ht
     refine this.mono fun y hy => ?_
-    simp [iteratedFDerivWithin_succ_eq_comp_left, hy, (· ∘ ·)]
+    simp only [iteratedFDerivWithin_succ_eq_comp_left, hy, (· ∘ ·)]
 
 variable (𝕜) in
 /-- If two functions agree in a neighborhood within `s`, then so do their iterated derivatives. -/
@@ -740,7 +740,7 @@ theorem hasFTaylorSeriesUpTo_zero_iff :
 
 theorem hasFTaylorSeriesUpTo_top_iff (hN : ∞ ≤ N) :
     HasFTaylorSeriesUpTo N f p ↔ ∀ n : ℕ, HasFTaylorSeriesUpTo n f p := by
-  simp [← hasFTaylorSeriesUpToOn_univ_iff, hasFTaylorSeriesUpToOn_top_iff hN]
+  simp only [← hasFTaylorSeriesUpToOn_univ_iff, hasFTaylorSeriesUpToOn_top_iff hN]
 
 /-- In the case that `n = ∞` we don't need the continuity assumption in
 `HasFTaylorSeriesUpTo`. -/
@@ -748,8 +748,8 @@ theorem hasFTaylorSeriesUpTo_top_iff' (hN : ∞ ≤ N) :
     HasFTaylorSeriesUpTo N f p ↔
       (∀ x, (p x 0).curry0 = f x) ∧
         ∀ (m : ℕ) (x), HasFDerivAt (fun y => p y m) (p x m.succ).curryLeft x := by
-  simp [← hasFTaylorSeriesUpToOn_univ_iff, hasFTaylorSeriesUpToOn_top_iff' hN, mem_univ,
-    hasFDerivWithinAt_univ]
+  simp only [← hasFTaylorSeriesUpToOn_univ_iff, hasFTaylorSeriesUpToOn_top_iff' hN, mem_univ,
+    forall_true_left, hasFDerivWithinAt_univ]
 
 /-- If a function has a Taylor series at order at least `1`, then the term of order `1` of this
 series is a derivative of `f`. -/
@@ -999,7 +999,7 @@ theorem iteratedFDerivWithin_comp_const_sub {f : 𝕜 → F} {s : Set 𝕜} (n :
       fun x ↦ (-1 : 𝕜) ^ n • iteratedFDerivWithin 𝕜 n f (c +ᵥ -s) (c - x) := by
   ext a
   have : (fun z : 𝕜 => f (c - z)) = fun z => (fun w => f (c + w)) (-z) := by
-    simp [sub_eq_add_neg]
+    simp only [sub_eq_add_neg]
   rw [this, iteratedFDerivWithin_comp_neg (f := fun w => f (c + w)) n a,
     iteratedFDerivWithin_comp_add_left]
   ring_nf

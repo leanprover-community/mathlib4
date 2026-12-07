@@ -259,7 +259,7 @@ lemma toSubmodule_sup :
 lemma coe_sup :
     ↑(s ⊔ t) = closure (s.toSubmodule ⊔ t.toSubmodule).carrier := by
   simp only [← coe_toSubmodule, toSubmodule_sup]
-  simp [coe_toSubmodule, Submodule.coe_closure, Submodule.carrier_eq_coe]
+  simp only [coe_toSubmodule, Submodule.coe_closure, Submodule.carrier_eq_coe]
 
 @[simp] lemma mem_sup :
     x ∈ s ⊔ t ↔ x ∈ closure (s.toSubmodule ⊔ t.toSubmodule).carrier := Iff.rfl
@@ -280,7 +280,7 @@ lemma toSubmodule_iSup (f : ι → ClosedSubmodule R N) :
 lemma coe_sSup (S : Set (ClosedSubmodule R N)) :
     ↑(sSup S) = closure (⨆ s ∈ S, s.toSubmodule).carrier := by
   simp only [← coe_toSubmodule, toSubmodule_sSup]
-  simp [coe_toSubmodule, Submodule.coe_closure, Submodule.carrier_eq_coe]
+  simp only [coe_toSubmodule, Submodule.coe_closure, Submodule.carrier_eq_coe]
 
 @[simp, norm_cast]
 lemma coe_iSup (f : ι → ClosedSubmodule R N) :

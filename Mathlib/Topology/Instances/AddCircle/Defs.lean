@@ -710,7 +710,7 @@ theorem card_addOrderOf_eq_totient {n : ℕ} :
       exact Nat.card_of_isEmpty
   · rw [← coe_ofPred, Nat.card_congr (setAddOrderOfEquiv p hn),
       n.totient_eq_card_lt_and_coprime]
-    simp [Nat.gcd_comm]
+    simp only [Nat.gcd_comm]
 
 end FiniteOrderPoints
 

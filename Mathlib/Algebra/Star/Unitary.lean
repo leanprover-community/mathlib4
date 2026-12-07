@@ -36,11 +36,11 @@ unitary
 -/
 def unitary (R : Type*) [Monoid R] [StarMul R] : Submonoid R where
   carrier := { U | star U * U = 1 ∧ U * star U = 1 }
-  one_mem' := by simp [mul_one, Set.mem_ofPred_eq, star_one]
+  one_mem' := by simp only [mul_one, and_self_iff, Set.mem_ofPred_eq, star_one]
   mul_mem' := @fun U B ⟨hA₁, hA₂⟩ ⟨hB₁, hB₂⟩ => by
     refine ⟨?_, ?_⟩
     · calc
-        star (U * B) * (U * B) = star B * star U * U * B := by simp [mul_assoc, star_mul]
+        star (U * B) * (U * B) = star B * star U * U * B := by simp only [mul_assoc, star_mul]
         _ = star B * (star U * U) * B := by rw [← mul_assoc]
         _ = 1 := by rw [hA₁, mul_one, hB₁]
     · calc
@@ -447,7 +447,7 @@ theorem coe_inv (U : unitary R) : ↑U⁻¹ = (U⁻¹ : R) :=
 
 @[norm_cast]
 theorem coe_div (U₁ U₂ : unitary R) : ↑(U₁ / U₂) = (U₁ / U₂ : R) := by
-  simp [div_eq_mul_inv, coe_inv, Submonoid.coe_mul]
+  simp only [div_eq_mul_inv, coe_inv, Submonoid.coe_mul]
 
 @[norm_cast]
 theorem coe_zpow (U : unitary R) (z : ℤ) : ↑(U ^ z) = (U : R) ^ z := by

@@ -61,7 +61,7 @@ lemma mem_dynEntourage : (x, y) ∈ dynEntourage T U n ↔ ∀ k < n, (T^[k] x, 
 
 lemma mem_ball_dynEntourage :
     y ∈ (dynEntourage T U n).ball x ↔ ∀ k < n, T^[k] y ∈ U.ball (T^[k] x) := by
-  simp [SetRel.mem_ball, mem_dynEntourage]
+  simp only [SetRel.mem_ball, mem_dynEntourage]
 
 lemma dynEntourage_mem_uniformity [UniformSpace X] (h : UniformContinuous T)
     (U_uni : U ∈ 𝓤 X) (n : ℕ) :

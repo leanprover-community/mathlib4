@@ -34,7 +34,7 @@ namespace EisensteinSeries
 lemma norm_eq_max_natAbs (x : Fin 2 → ℤ) : ‖x‖ = max (x 0).natAbs (x 1).natAbs := by
   rw [← coe_nnNorm, ← NNReal.coe_natCast, NNReal.coe_inj, Nat.cast_max]
   refine eq_of_forall_ge_iff fun c ↦ ?_
-  simp [pi_nnNorm_le_iff, Fin.forall_fin_two, max_le_iff, NNReal.natCast_natAbs]
+  simp only [pi_nnNorm_le_iff, Fin.forall_fin_two, max_le_iff, NNReal.natCast_natAbs]
 
 lemma norm_symm (x y : ℤ) : ‖![x, y]‖ = ‖![y, x]‖ := by
   simp [EisensteinSeries.norm_eq_max_natAbs, max_comm]
@@ -91,7 +91,7 @@ defined by `z ↦ min z.im √(z.im ^ 2 / (z.re ^ 2 + z.im ^ 2))`. -/
 def r : ℝ := min z.im √(r1 z)
 
 lemma r_pos : 0 < r z := by
-  simp [r, lt_min_iff, im_pos, Real.sqrt_pos, r1_pos, and_self]
+  simp only [r, lt_min_iff, im_pos, Real.sqrt_pos, r1_pos, and_self]
 
 lemma r_lower_bound_on_verticalStrip {A B : ℝ} (h : 0 < B) (hz : z ∈ verticalStrip A B) :
     r ⟨⟨A, B⟩, h⟩ ≤ r z := by
@@ -209,7 +209,7 @@ lemma summable_one_div_norm_rpow {k : ℝ} (hk : 2 < k) :
     refine ⟨fun n ↦ (hasSum_fintype (β := box (α := ℤ × ℤ) n) _).summable, ?_⟩
     suffices Summable fun n : ℕ ↦ ∑' (_ : box (α := ℤ × ℤ) n), (n : ℝ) ^ (-k) by
       refine this.congr fun n ↦ tsum_congr fun p ↦ ?_
-      simp [← Int.mem_box.mp p.property, Nat.cast_max, norm_eq_max_natAbs,
+      simp only [← Int.mem_box.mp p.property, Nat.cast_max, norm_eq_max_natAbs,
         Matrix.cons_val_zero, Matrix.cons_val_one]
     simp only [tsum_fintype, univ_eq_attach, sum_const, card_attach, nsmul_eq_mul]
     apply ((Real.summable_nat_rpow.mpr (by linarith : 1 - k < -1)).mul_left

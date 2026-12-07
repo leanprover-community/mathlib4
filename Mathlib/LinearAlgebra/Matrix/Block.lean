@@ -85,9 +85,9 @@ theorem blockTriangular_reindex_iff {b : n → α} {e : m ≃ n} :
     (reindex e e M).BlockTriangular b ↔ M.BlockTriangular (b ∘ e) := by
   refine ⟨fun h => ?_, fun h => ?_⟩
   · convert h.submatrix
-    simp [reindex_apply, submatrix_submatrix, submatrix_id_id, Equiv.symm_comp_self]
+    simp only [reindex_apply, submatrix_submatrix, submatrix_id_id, Equiv.symm_comp_self]
   · convert! h.submatrix
-    simp [comp_assoc b e e.symm, Equiv.self_comp_symm]
+    simp only [comp_assoc b e e.symm, Equiv.self_comp_symm, comp_id]
 
 protected theorem BlockTriangular.transpose :
     M.BlockTriangular b → Mᵀ.BlockTriangular (toDual ∘ b) :=
@@ -118,7 +118,7 @@ protected theorem BlockTriangular.neg [NegZeroClass R] {M : Matrix m m R}
 @[simp]
 theorem blockTriangular_neg_iff [SubtractionMonoid R] :
     (-M).BlockTriangular b ↔ M.BlockTriangular b := by
-  simp [BlockTriangular, Matrix.neg_apply, neg_eq_zero]
+  simp only [BlockTriangular, Matrix.neg_apply, neg_eq_zero]
 
 protected theorem BlockTriangular.add [AddZeroClass R] (hM : BlockTriangular M b)
     (hN : BlockTriangular N b) : BlockTriangular (M + N) b :=
@@ -193,9 +193,9 @@ theorem strictBlockTriangular_reindex_iff {b : n → α} {e : m ≃ n} :
     (reindex e e M).StrictBlockTriangular b ↔ M.StrictBlockTriangular (b ∘ e) := by
   refine ⟨fun h => ?_, fun h => ?_⟩
   · convert h.submatrix
-    simp [reindex_apply, submatrix_submatrix, submatrix_id_id, Equiv.symm_comp_self]
+    simp only [reindex_apply, submatrix_submatrix, submatrix_id_id, Equiv.symm_comp_self]
   · convert! h.submatrix
-    simp [comp_assoc b e e.symm, Equiv.self_comp_symm]
+    simp only [comp_assoc b e e.symm, Equiv.self_comp_symm, comp_id]
 
 protected theorem StrictBlockTriangular.transpose :
     M.StrictBlockTriangular b → Mᵀ.StrictBlockTriangular (toDual ∘ b) :=
@@ -223,7 +223,7 @@ protected theorem StrictBlockTriangular.neg [NegZeroClass R] (hM : M.StrictBlock
 @[simp]
 theorem strictBlockTriangular_neg_iff [SubtractionMonoid R] :
     (-M).StrictBlockTriangular b ↔ M.StrictBlockTriangular b := by
-  simp [StrictBlockTriangular, Matrix.neg_apply, neg_eq_zero]
+  simp only [StrictBlockTriangular, Matrix.neg_apply, neg_eq_zero]
 
 protected theorem StrictBlockTriangular.add [AddZeroClass R]
     (hM : M.StrictBlockTriangular b) (hN : N.StrictBlockTriangular b) :
@@ -538,7 +538,7 @@ theorem det_toBlock (M : Matrix m m R) (p : m → Prop) [DecidablePred p] :
   congr; ext σ; congr; ext x
   generalize hy : σ x = y
   cases x <;> cases y <;>
-    simp [Matrix.reindex_apply, Equiv.symm_symm, Equiv.sumCompl_apply_inr,
+    simp only [Matrix.reindex_apply, Equiv.symm_symm, Equiv.sumCompl_apply_inr,
       Equiv.sumCompl_apply_inl, fromBlocks_apply₁₁, fromBlocks_apply₁₂, fromBlocks_apply₂₁,
       fromBlocks_apply₂₂, Matrix.submatrix_apply]
 

@@ -89,7 +89,7 @@ theorem Γ₀_obj_termwise_mapMono_comp_PInfty (X : SimplicialObject C) {Δ Δ' 
   · subst h
     simp only [SimplexCategory.eq_id_of_mono i, Γ₀.Obj.Termwise.mapMono_id, op_id, X.map_id]
     dsimp
-    simp [id_comp, comp_id]
+    simp only [id_comp, comp_id]
   by_cases hi : Isδ₀ i
   -- The case `i = δ 0`
   · have h' : n' = n + 1 := hi.left
@@ -106,7 +106,7 @@ theorem Γ₀_obj_termwise_mapMono_comp_PInfty (X : SimplicialObject C) {Δ Δ' 
             rw [Isδ₀.iff]
             exact hb),
         zsmul_zero]
-    · simp [Finset.mem_univ, IsEmpty.forall_iff]
+    · simp only [Finset.mem_univ, not_true, IsEmpty.forall_iff]
     · simp only [hi.eq_δ₀, Fin.val_zero, pow_zero, one_zsmul]
       rfl
   -- The case `i ≠ δ 0`
@@ -146,14 +146,14 @@ def natTrans : (N₁ : SimplicialObject C ⥤ _) ⋙ Γ₂ ⟶ toKaroubi _ where
         apply (Γ₀.splitting K[X]).hom_ext
         intro n
         dsimp [N₁]
-        simp [← Splitting.cofan_inj_id, Splitting.ι_desc, comp_id, Splitting.ι_desc_assoc,
+        simp only [← Splitting.cofan_inj_id, Splitting.ι_desc, comp_id, Splitting.ι_desc_assoc,
           assoc, PInfty_f_idem_assoc] }
   naturality {X Y} f := by
     ext1
     apply (Γ₀.splitting K[X]).hom_ext
     intro n
     dsimp [N₁, toKaroubi]
-    simp [← Splitting.cofan_inj_id, Splitting.ι_desc, Splitting.ι_desc_assoc, assoc,
+    simp only [← Splitting.cofan_inj_id, Splitting.ι_desc, Splitting.ι_desc_assoc, assoc,
       PInfty_f_idem_assoc, PInfty_f_naturality_assoc,
       NatTrans.naturality, Splitting.IndexSet.id_fst, unop_op, len_mk]
 
@@ -176,7 +176,7 @@ theorem natTrans_app_f_app (P : Karoubi (SimplicialObject C)) :
       (N₂ ⋙ Γ₂).map P.decompId_i ≫
         (Γ₂N₂ToKaroubiIso.hom ≫ Γ₂N₁.natTrans).app P.X ≫ P.decompId_p := by
   dsimp only [natTrans]
-  simp [whiskeringLeft_obj_preimage_app, Functor.id_map]
+  simp only [whiskeringLeft_obj_preimage_app, Functor.id_map]
 
 end Γ₂N₂
 

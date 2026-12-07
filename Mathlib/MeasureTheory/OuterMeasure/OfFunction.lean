@@ -219,7 +219,7 @@ theorem restrict_ofFunction (s : Set α) (hm : Monotone m) :
       rw [restrict]
       simp only [inter_comm _ s, LinearMap.comp_apply]
       rw [comap_ofFunction _ (Or.inl hm)]
-      simp [map_ofFunction Subtype.coe_injective, Subtype.image_preimage_coe]
+      simp only [map_ofFunction Subtype.coe_injective, Subtype.image_preimage_coe]
 
 theorem smul_ofFunction {c : ℝ≥0∞} (hc : c ≠ ∞) : c • OuterMeasure.ofFunction m m_empty =
     OuterMeasure.ofFunction (c • m) (by simp [m_empty]) := by
@@ -386,14 +386,14 @@ sets that covers that set, where a different measure can be used for each set in
 theorem biInf_apply {ι} {I : Set ι} (hI : I.Nonempty) (m : ι → OuterMeasure α) (s : Set α) :
     (⨅ i ∈ I, m i) s = ⨅ (t : ℕ → Set α) (_ : s ⊆ iUnion t), ∑' n, ⨅ i ∈ I, m i (t n) := by
   have := hI.to_subtype
-  simp [← iInf_subtype'', iInf_apply]
+  simp only [← iInf_subtype'', iInf_apply]
 
 /-- The value of the Infimum of a nonempty family of outer measures on a set is not simply
 the minimum value of a measure on that set: it is the infimum sum of measures of countable set of
 sets that covers that set, where a different measure can be used for each set in the cover. -/
 theorem biInf_apply' {ι} (I : Set ι) (m : ι → OuterMeasure α) {s : Set α} (hs : s.Nonempty) :
     (⨅ i ∈ I, m i) s = ⨅ (t : ℕ → Set α) (_ : s ⊆ iUnion t), ∑' n, ⨅ i ∈ I, m i (t n) := by
-  simp [← iInf_subtype'', iInf_apply' _ hs]
+  simp only [← iInf_subtype'', iInf_apply' _ hs]
 
 theorem map_iInf_le {ι β} (f : α → β) (m : ι → OuterMeasure α) :
     map f (⨅ i, m i) ≤ ⨅ i, map f (m i) :=
@@ -411,7 +411,7 @@ theorem comap_iInf {ι β} (f : α → β) (m : ι → OuterMeasure β) :
 theorem map_iInf {ι β} {f : α → β} (hf : Injective f) (m : ι → OuterMeasure α) :
     map f (⨅ i, m i) = restrict (range f) (⨅ i, map f (m i)) := by
   refine Eq.trans ?_ (map_comap _ _)
-  simp [comap_iInf, comap_map hf]
+  simp only [comap_iInf, comap_map hf]
 
 theorem map_iInf_comap {ι β} [Nonempty ι] {f : α → β} (m : ι → OuterMeasure β) :
     map f (⨅ i, comap f (m i)) = ⨅ i, map f (comap f (m i)) := by

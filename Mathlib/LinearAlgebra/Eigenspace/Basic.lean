@@ -131,7 +131,7 @@ lemma genEigenspace_eq_iSup_genEigenspace_nat (f : End R M) (μ : R) (k : ℕ∞
 lemma genEigenspace_top (f : End R M) (μ : R) :
     f.genEigenspace μ ⊤ = ⨆ k : ℕ, f.genEigenspace μ k := by
   rw [genEigenspace_eq_iSup_genEigenspace_nat, iSup_subtype]
-  simp [le_top, iSup_pos]
+  simp only [le_top, iSup_pos]
 
 lemma genEigenspace_one {f : End R M} {μ : R} :
     f.genEigenspace μ 1 = LinearMap.ker (f - μ • 1) := by
@@ -920,12 +920,12 @@ lemma hasEigenvalue_neg_iff :
 lemma hasEigenvalue_add_iff :
     HasEigenvalue (f + ρ • .id) μ ↔ HasEigenvalue f (μ - ρ) := by
   have aux : f + ρ • .id - μ • 1 = f - (μ - ρ) • 1 := by module
-  simp [hasEigenvalue_iff, eigenspace_def, aux]
+  simp only [hasEigenvalue_iff, eigenspace_def, aux]
 
 lemma hasEigenvalue_add'_iff :
     HasEigenvalue (ρ • .id + f) μ ↔ HasEigenvalue f (μ - ρ) := by
   have aux : ρ • .id + f - μ • 1 = f - (μ - ρ) • 1 := by module
-  simp [hasEigenvalue_iff, eigenspace_def, aux]
+  simp only [hasEigenvalue_iff, eigenspace_def, aux]
 
 lemma hasEigenvalue_sub_iff :
     HasEigenvalue (f - ρ • .id) μ ↔ HasEigenvalue f (μ + ρ) := by

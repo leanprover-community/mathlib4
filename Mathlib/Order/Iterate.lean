@@ -170,9 +170,9 @@ variable {α : Type*} [LinearOrder α] {f g : α → α}
 theorem iterate_pos_lt_iff_map_lt (h : Commute f g) (hf : Monotone f) (hg : StrictMono g) {x n}
     (hn : 0 < n) : f^[n] x < g^[n] x ↔ f x < g x := by
   rcases lt_trichotomy (f x) (g x) with (H | H | H)
-  · simp [*, iterate_pos_lt_of_map_lt]
-  · simp [*, h.iterate_eq_of_map_eq]
-  · simp [lt_asymm H, lt_asymm (h.symm.iterate_pos_lt_of_map_lt' hg hf H hn)]
+  · simp only [*, iterate_pos_lt_of_map_lt]
+  · simp only [*, h.iterate_eq_of_map_eq, lt_irrefl]
+  · simp only [lt_asymm H, lt_asymm (h.symm.iterate_pos_lt_of_map_lt' hg hf H hn)]
 
 theorem iterate_pos_lt_iff_map_lt' (h : Commute f g) (hf : StrictMono f) (hg : Monotone g) {x n}
     (hn : 0 < n) : f^[n] x < g^[n] x ↔ f x < g x :=
@@ -188,7 +188,7 @@ theorem iterate_pos_le_iff_map_le' (h : Commute f g) (hf : StrictMono f) (hg : M
 
 theorem iterate_pos_eq_iff_map_eq (h : Commute f g) (hf : Monotone f) (hg : StrictMono g) {x n}
     (hn : 0 < n) : f^[n] x = g^[n] x ↔ f x = g x := by
-  simp [le_antisymm_iff, h.iterate_pos_le_iff_map_le hf hg hn,
+  simp only [le_antisymm_iff, h.iterate_pos_le_iff_map_le hf hg hn,
     h.symm.iterate_pos_le_iff_map_le' hg hf hn]
 
 end Commute

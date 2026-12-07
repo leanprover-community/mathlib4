@@ -184,7 +184,7 @@ theorem contMDiffWithinAt_totalSpace_iff {f : M → TotalSpace F E} {s : Set M} 
   · simp_rw [Function.comp, OpenPartialHomeomorph.coe_toPartialEquiv, Trivialization.coe_coe]
     rw [Trivialization.coe_fst']
     exact hx
-  · simp [mfld_simps]
+  · simp only [mfld_simps]
 
 @[deprecated (since := "2026-11-02")]
 alias contMDiffWithinAt_totalSpace := contMDiffWithinAt_totalSpace_iff

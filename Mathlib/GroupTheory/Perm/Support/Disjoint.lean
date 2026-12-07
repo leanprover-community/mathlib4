@@ -35,7 +35,7 @@ every element is fixed either by `f`, or by `g`. -/
 variable {f g h : Perm α}
 
 @[symm]
-theorem Disjoint.symm : Disjoint f g → Disjoint g f := by simp [Disjoint, or_comm, imp_self]
+theorem Disjoint.symm : Disjoint f g → Disjoint g f := by simp only [Disjoint, or_comm, imp_self]
 
 instance Disjoint.stdSymm : Std.Symm (α := Perm α) Disjoint where
   symm _ _ := Disjoint.symm

@@ -113,7 +113,7 @@ lemma factorsThroughLocalization :
   have := Localization.inverts L (weakEquivalences _) (homMk P.ι) (by
     simp only [← weakEquivalence_iff, weakEquivalence_homMk_iff]
     infer_instance)
-  simp [← cancel_epi (L.map (homMk P.ι)), ← L.map_comp, homMk_homMk, P.ι_p₀, P.ι_p₁]
+  simp only [← cancel_epi (L.map (homMk P.ι)), ← L.map_comp, homMk_homMk, P.ι_p₀, P.ι_p₁]
 
 instance : (toHoCatLocalizerMorphism C).IsLocalizedEquivalence := by
   apply (factorsThroughLocalization C).isLocalizedEquivalence

@@ -146,7 +146,7 @@ notation3 "∯ " (...) " in " "T(" c ", " R ")" ", " r:(scoped f => torusIntegra
 
 theorem torusIntegral_radius_zero (hn : n ≠ 0) (f : ℂⁿ → E) (c : ℂⁿ) :
     (∯ x in T(c, 0), f x) = 0 := by
-  simp [torusIntegral, ofReal_zero, zero_mul,
+  simp only [torusIntegral, Pi.zero_apply, ofReal_zero, zero_mul, Fin.prod_const,
     zero_pow hn, zero_smul, integral_zero]
 
 theorem torusIntegral_neg (f : ℂⁿ → E) (c : ℂⁿ) (R : ℝⁿ) :
@@ -163,7 +163,7 @@ theorem torusIntegral_sub (hf : TorusIntegrable f c R) (hg : TorusIntegrable g c
 
 theorem torusIntegral_smul {𝕜 : Type*} [RCLike 𝕜] [NormedSpace 𝕜 E] [SMulCommClass 𝕜 ℂ E] (a : 𝕜)
     (f : ℂⁿ → E) (c : ℂⁿ) (R : ℝⁿ) : (∯ x in T(c, R), a • f x) = a • ∯ x in T(c, R), f x := by
-  simp [torusIntegral, integral_smul, ← smul_comm a (_ : ℂ) (_ : E)]
+  simp only [torusIntegral, integral_smul, ← smul_comm a (_ : ℂ) (_ : E)]
 
 theorem torusIntegral_const_mul (a : ℂ) (f : ℂⁿ → ℂ) (c : ℂⁿ) (R : ℝⁿ) :
     (∯ x in T(c, R), a * f x) = a * ∯ x in T(c, R), f x :=
@@ -181,8 +181,8 @@ theorem norm_torusIntegral_le_of_norm_le_const {C : ℝ} (hf : ∀ θ, ‖f (tor
               (∏ i : Fin n, |R i|) * ‖f (torusMap c R θ)‖ := by simp [norm_smul]
           _ ≤ (∏ i : Fin n, |R i|) * C := mul_le_mul_of_nonneg_left (hf _) <| by positivity
     _ = ((2 * π) ^ (n : ℕ) * ∏ i, |R i|) * C := by
-      simp [Pi.zero_def, Real.volume_Icc_pi_toReal fun _ => Real.two_pi_pos.le, sub_zero,
-        mul_assoc, mul_comm ((2 * π) ^ (n : ℕ))]
+      simp only [Pi.zero_def, Real.volume_Icc_pi_toReal fun _ => Real.two_pi_pos.le, sub_zero,
+        Fin.prod_const, mul_assoc, mul_comm ((2 * π) ^ (n : ℕ))]
 
 @[simp]
 theorem torusIntegral_dim0 [CompleteSpace E]
@@ -228,8 +228,8 @@ theorem torusIntegral_succAbove
     simp only [MeasurableEquiv.piFinSuccAbove_symm_apply, i.insertNth_apply_same,
       i.insertNth_apply_succAbove, (· ∘ ·), Fin.insertNthEquiv, Equiv.coe_fn_mk]
     congr 2
-    simp [funext_iff, i.forall_iff_succAbove, circleMap, Fin.insertNth_apply_same,
-      Fin.insertNth_apply_succAbove]
+    simp only [funext_iff, i.forall_iff_succAbove, circleMap, Fin.insertNth_apply_same,
+      Fin.insertNth_apply_succAbove, imp_true_iff, and_self_iff]
   · have := hf.function_integrable
     rwa [← hem.integrableOn_comp_preimage e.measurableEmbedding, heπ] at this
 

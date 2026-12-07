@@ -98,11 +98,11 @@ lemma FormalMultilinearSeries.iteratedFDerivSeries_eq_zero {k n : ℕ}
     simp [FormalMultilinearSeries.iteratedFDerivSeries, this]
   | succ k ih =>
     ext
-    simp [iteratedFDerivSeries, Nat.succ_eq_add_one,
+    simp only [iteratedFDerivSeries, Nat.succ_eq_add_one,
       ContinuousLinearMap.compFormalMultilinearSeries_apply,
       ContinuousLinearMap.compContinuousMultilinearMap_coe, ContinuousLinearEquiv.coe_coe,
-      Function.comp_apply,
-      _root_.zero_apply,
+      LinearIsometryEquiv.coe_toContinuousLinearEquiv, Function.comp_apply,
+      continuousMultilinearCurryLeftEquiv_symm_apply, _root_.zero_apply,
       derivSeries_eq_zero _ (ih (p.congr_zero (Nat.succ_add_eq_add_succ _ _).symm h))]
 
 /-- If the `n`-th term in a power series is zero, then the `n`-th derivative of the corresponding
@@ -242,7 +242,7 @@ theorem AnalyticOn.iteratedFDerivWithin_comp_perm
   rcases h x hx with ⟨p, r, hp⟩
   rw [hp.iteratedFDerivWithin_eq_sum h hs hx, hp.iteratedFDerivWithin_eq_sum h hs hx]
   conv_rhs => rw [← Equiv.sum_comp (Equiv.mulLeft σ)]
-  simp [coe_mulLeft, Perm.coe_mul, Function.comp_apply]
+  simp only [coe_mulLeft, Perm.coe_mul, Function.comp_apply]
 
 theorem AnalyticOn.domDomCongr_iteratedFDerivWithin
     (h : AnalyticOn 𝕜 f s) (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) {n : ℕ} (σ : Perm (Fin n)) :

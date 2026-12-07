@@ -150,7 +150,7 @@ theorem coe_normComp : (f.normComp : α → ℝ) = norm ∘ f := rfl
 
 @[simp]
 theorem norm_normComp : ‖f.normComp‖ = ‖f‖ := by
-  simp [norm_eq, coe_normComp, Function.comp]
+  simp only [norm_eq, coe_normComp, norm_norm, Function.comp]
 
 theorem bddAbove_range_norm_comp : BddAbove <| Set.range <| norm ∘ f :=
   (@isBounded_range _ _ _ _ f.normComp).bddAbove
@@ -160,7 +160,7 @@ theorem norm_eq_iSup_norm : ‖f‖ = ⨆ x : α, ‖f x‖ := by
 
 /-- If `‖(1 : β)‖ = 1`, then `‖(1 : α →ᵇ β)‖ = 1` if `α` is nonempty. -/
 instance instNormOneClass [Nonempty α] [One β] [NormOneClass β] : NormOneClass (α →ᵇ β) where
-  norm_one := by simp [norm_eq_iSup_norm, norm_one, ciSup_const]
+  norm_one := by simp only [norm_eq_iSup_norm, FunLike.coe_one, Pi.one_apply, norm_one, ciSup_const]
 
 /-- The pointwise opposite of a bounded continuous function is again bounded continuous. -/
 instance : Neg (α →ᵇ β) :=
@@ -200,7 +200,7 @@ instance : IsSMulApply ℤ (α →ᵇ β) where
 instance instAddCommGroup : AddCommGroup (α →ᵇ β) := fast_instance% FunLike.addCommGroup
 
 instance instSeminormedAddCommGroup : SeminormedAddCommGroup (α →ᵇ β) where
-  dist_eq f g := by simp [norm_eq, dist_eq, dist_eq_norm_neg_add, add_apply, neg_apply]
+  dist_eq f g := by simp only [norm_eq, dist_eq, dist_eq_norm_neg_add, add_apply, neg_apply]
 
 instance instNormedAddCommGroup {α β} [TopologicalSpace α] [NormedAddCommGroup β] :
     NormedAddCommGroup (α →ᵇ β) :=

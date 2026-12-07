@@ -241,7 +241,7 @@ lemma mem₁ (i₁ i₂ : data.I₀) {W : C} (p₁ : W ⟶ F.obj (data.X i₁)) 
     rw [Functor.functorPushforward_mem_iff J₀]
     let str := Presieve.getFunctorPushforwardStructure hg.bindStruct.hg
     apply data.mem₁₀
-    simp [str.cover.1.choose_spec, str.cover.2.choose_spec, assoc, w])
+    simp only [str.cover.1.choose_spec, str.cover.2.choose_spec, assoc, w])
   refine J.superset_covering ?_ hT
   rintro U f ⟨V, a, b, hb, h, _, rfl⟩
   let str := Presieve.getFunctorPushforwardStructure hb.bindStruct.hg
@@ -394,7 +394,7 @@ private lemma fac (a : S.Arrow) :
           { fst := { hf := he, .. }
             snd := a
             r := ⟨_, 𝟙 _, F.map d ≫ F.map b ≫ (data a.Y).f i, by
-              simp [fac₁, fac₂, assoc, id_comp]⟩ }))
+              simp only [fac₁, fac₂, assoc, id_comp]⟩ }))
 
 set_option backward.isDefEq.respectTransparency false in
 variable {s} in
@@ -485,7 +485,7 @@ lemma presheafObj_mapPreimage_condition
       (IsDenseSubsite.imageSieve_mem J₀ J F p₂)⟩ _ _ ?_
   intro ⟨W₀, a, ⟨b₁, h₁⟩, ⟨b₂, h₂⟩⟩
   refine Presheaf.IsSheaf.hom_ext G₀.property
-    ⟨_, (data X).mem₁₀ i₁ i₂ b₁ b₂ (by simp [h₁, h₂, assoc, fac])⟩ _ _ ?_
+    ⟨_, (data X).mem₁₀ i₁ i₂ b₁ b₂ (by simp only [h₁, h₂, assoc, fac])⟩ _ _ ?_
   intro ⟨U₀, c, ⟨j, t, fac₁, fac₂⟩⟩
   simp only [assoc, ← Functor.map_comp, ← op_comp,
     IsDenseSubsite.mapPreimage_map_of_fac J F G₀ p₁ (c ≫ a) (c ≫ b₁) (by simp [← h₁]),
@@ -711,7 +711,7 @@ lemma hom_mapPreimage {W₀ : C₀} (a : F.obj W₀ ⟶ F.obj X₀) {i : (data (
   dsimp
   simp only [assoc, IsDenseSubsite.mapPreimage_comp_map, ← hc,
     IsDenseSubsite.mapPreimage_map]
-  exact hom_map data G₀ c _ (by simp [assoc, fac, hc])
+  exact hom_map data G₀ c _ (by simp only [assoc, fac, hc])
 
 variable (X₀)
 

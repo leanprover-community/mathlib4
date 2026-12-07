@@ -176,7 +176,7 @@ theorem domRestrict_comp_codRestrict {f : ι → α} {g : α → β} {b : Set α
 @[simp]
 theorem injective_codRestrict {f : ι → α} {s : Set α} (h : ∀ x, f x ∈ s) :
     Injective (codRestrict f s h) ↔ Injective f := by
-  simp [Injective, Subtype.ext_iff, val_codRestrict_apply]
+  simp only [Injective, Subtype.ext_iff, val_codRestrict_apply]
 
 alias ⟨_, _root_.Function.Injective.codRestrict⟩ := injective_codRestrict
 
@@ -293,7 +293,7 @@ theorem image_restrictPreimage :
 
 variable (f) in
 theorem range_restrictPreimage : range (t.restrictPreimage f) = Subtype.val ⁻¹' range f := by
-  simp [← image_univ, ← image_restrictPreimage, preimage_univ]
+  simp only [← image_univ, ← image_restrictPreimage, preimage_univ]
 
 @[simp]
 theorem restrictPreimage_mk (h : a ∈ f ⁻¹' t) : t.restrictPreimage f ⟨a, h⟩ = ⟨f a, h⟩ := rfl

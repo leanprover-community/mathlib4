@@ -80,7 +80,7 @@ theorem comp_Hσ_eq {Y : C} {n a q : ℕ} {φ : Y ⟶ X _⦋n + 1⦌} (v : Highe
   swap
   · rintro ⟨k, hk⟩
     suffices φ ≫ X.δ (⟨a + 2 + k, by lia⟩ : Fin (n + 2)) = 0 by
-      simp [this, Fin.natAdd_mk, Fin.cast_mk, zero_comp, smul_zero]
+      simp only [this, Fin.natAdd_mk, Fin.cast_mk, zero_comp, smul_zero]
     convert v ⟨a + k + 1, by lia⟩ (by rw [Fin.val_mk]; lia)
     dsimp
     lia
@@ -117,7 +117,7 @@ theorem comp_Hσ_eq {Y : C} {n a q : ℕ} {φ : Y ⟶ X _⦋n + 1⦌} (v : Highe
   · -- d + e = 0
     rw [X.δ_comp_σ_self' (Fin.castSucc_mk _ _ _).symm,
       X.δ_comp_σ_succ' (Fin.succ_mk _ _ _).symm]
-    simp [comp_id, pow_add _ (a + 1) 1, pow_one, mul_neg, mul_one, neg_mul, neg_smul,
+    simp only [comp_id, pow_add _ (a + 1) 1, pow_one, mul_neg, mul_one, neg_mul, neg_smul,
       add_neg_cancel]
   · -- c + a = 0
     rw [← Finset.sum_add_distrib]
@@ -191,7 +191,7 @@ theorem induction {Y : C} {n q : ℕ} {φ : Y ⟶ X _⦋n + 1⦌} (v : HigherFac
     · rw [Fin.le_iff_val_le_val]
       dsimp
       lia
-    simp [← assoc, v j (by lia), zero_comp]
+    simp only [← assoc, v j (by lia), zero_comp]
   · -- in the last case, a=m, q=1 and j=a+1
     rw [X.δ_comp_δ_self'_assoc]
     swap
@@ -200,7 +200,7 @@ theorem induction {Y : C} {n q : ℕ} {φ : Y ⟶ X _⦋n + 1⦌} (v : HigherFac
       dsimp
       dsimp only [Nat.succ_eq_add_one] at *
       lia
-    simp [← assoc, v j (by lia), zero_comp]
+    simp only [← assoc, v j (by lia), zero_comp]
 
 end HigherFacesVanish
 

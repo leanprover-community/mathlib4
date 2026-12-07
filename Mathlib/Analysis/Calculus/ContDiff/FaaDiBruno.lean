@@ -482,7 +482,7 @@ def eraseLeft (c : OrderedFinpartition (n + 1)) (hc : range (c.emb 0) = {0}) :
     have : c.length - 1 + 1 = c.length := Nat.sub_add_cancel (c.length_pos (Nat.zero_lt_succ n))
     refine Fin.pred (c.emb (Fin.cast this (succ i)) j) ?_
     have := c.disjoint (mem_univ (Fin.cast this (succ i))) (mem_univ 0) (ne_of_beq_false rfl)
-    exact Set.disjoint_iff_forall_ne.1 this (by simp) (by simp [mem_singleton_iff, hc])
+    exact Set.disjoint_iff_forall_ne.1 this (by simp) (by simp only [mem_singleton_iff, hc])
   emb_strictMono i a b hab := by
     simp only [pred_lt_pred_iff, Nat.succ_eq_add_one]
     apply c.emb_strictMono _ hab
@@ -699,12 +699,12 @@ def extendEquiv (n : ℕ) :
       simp only [extend, extendMiddle, eraseMiddle, ↓reduceDIte]
       ext
       · rfl
-      · simp [update_self, update_idem, heq_eq_eq, B]
+      · simp only [update_self, update_idem, heq_eq_eq, update_eq_self_iff, B]
       · refine hfunext rfl ?_
         simp only [heq_eq_eq, forall_eq']
         intro i
         refine ((Fin.heq_fun_iff ?_).mpr ?_).symm
-        · simp [update_self, B, update_idem, update_eq_self]
+        · simp only [update_self, B, update_idem, update_eq_self]
         · intro j
           rcases eq_or_ne i (c.index 0) with rfl | hi
           · simp only [↓reduceDIte, comp_apply]
@@ -783,10 +783,10 @@ def compAlongOrderedFinpartition (f : F [×c.length]→L[𝕜] G) (p : ∀ i, E 
   toMultilinearMap :=
     MultilinearMap.mk' (fun v ↦ f (c.applyOrderedFinpartition p v))
       (fun v i x y ↦ by
-        simp [applyOrderedFinpartition_update_right,
+        simp only [applyOrderedFinpartition_update_right,
           ContinuousMultilinearMap.map_update_add])
       (fun v i c x ↦ by
-        simp [applyOrderedFinpartition_update_right,
+        simp only [applyOrderedFinpartition_update_right,
           ContinuousMultilinearMap.map_update_smul, RingHom.id_apply])
   cont := by
     apply f.cont.comp

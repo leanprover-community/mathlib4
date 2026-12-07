@@ -479,7 +479,7 @@ instance instNormedAddCommGroup [hp : Fact (1 ≤ p)] : NormedAddCommGroup (Lp E
   { AddGroupNorm.toNormedAddCommGroup
       { toFun := (norm : Lp E p μ → ℝ)
         map_zero' := norm_zero
-        neg' := by simp [norm_neg, implies_true] -- squeezed for performance reasons
+        neg' := by simp only [norm_neg, implies_true] -- squeezed for performance reasons
         add_le' := fun f g => by
           suffices ‖f + g‖ₑ ≤ ‖f‖ₑ + ‖g‖ₑ by
             -- Squeezed for performance reasons
@@ -617,7 +617,7 @@ theorem MemLp.norm_rpow_div {f : α → E} (hf : MemLp f p μ)
     simp only [ENNReal.toReal_zero, Real.rpow_zero]
     by_cases p_zero : p = 0
     · subst p
-      simp [ENNReal.zero_div, eLpNorm_exponent_zero aestronglyMeasurable_const,
+      simp only [ENNReal.zero_div, eLpNorm_exponent_zero aestronglyMeasurable_const,
         ENNReal.zero_lt_top]
     rw [ENNReal.div_zero p_zero]
     exact (memLp_top_const (1 : ℝ)).eLpNorm_lt_top
@@ -843,7 +843,7 @@ theorem norm_compLp_le (hg : LipschitzWith c g) (g0 : g 0 = 0) (f : Lp E p μ) :
 theorem lipschitzWith_compLp [Fact (1 ≤ p)] (hg : LipschitzWith c g) (g0 : g 0 = 0) :
     LipschitzWith c (hg.compLp g0 : Lp E p μ → Lp F p μ) :=
   -- squeezed for performance reasons
-  LipschitzWith.of_dist_le_mul fun f g => by simp [dist_eq_norm, norm_compLp_sub_le]
+  LipschitzWith.of_dist_le_mul fun f g => by simp only [dist_eq_norm, norm_compLp_sub_le]
 
 theorem continuous_compLp [Fact (1 ≤ p)] (hg : LipschitzWith c g) (g0 : g 0 = 0) :
     Continuous (hg.compLp g0 : Lp E p μ → Lp F p μ) :=
@@ -977,7 +977,7 @@ variable (μ p) in
     filter_upwards [(B (g + h)).coeFn_compLp f, (B g).coeFn_compLp f, (B h).coeFn_compLp f,
       Lp.coeFn_add ((B g).compLp f) ((B h).compLp f)] with x hx hg hh hadd
     simp only [compLpₗ_apply, LinearMap.add_apply, hx, hadd]
-    simp [map_add, add_apply, Pi.add_apply, hg, hh]
+    simp only [map_add, add_apply, Pi.add_apply, hg, hh]
   map_smul' c g := by
     ext f
     filter_upwards [(c • B g).coeFn_compLp f, (B g).coeFn_compLp f,

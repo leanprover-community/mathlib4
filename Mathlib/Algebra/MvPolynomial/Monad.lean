@@ -141,7 +141,7 @@ theorem bind₂_comp_C (f : R →+* MvPolynomial σ S) : (bind₂ f).comp C = f 
 
 @[deprecated eval_map +typeChanged (since := "2026-09-02")]
 theorem join₂_map (f : R →+* MvPolynomial σ S) (φ : MvPolynomial σ R) :
-    join₂ (map f φ) = bind₂ f φ := by simp [join₂, bind₂, eval₂Hom_map_hom]
+    join₂ (map f φ) = bind₂ f φ := by simp only [join₂, bind₂, eval₂Hom_map_hom, RingHom.id_comp]
 
 @[deprecated eval_comp_map +typeChanged (since := "2026-09-02")]
 theorem join₂_comp_map (f : R →+* MvPolynomial σ S) : join₂.comp (map f) = bind₂ f :=
@@ -212,7 +212,7 @@ theorem map_bind₂ (f : R →+* MvPolynomial σ S) (g : S →+* T) (φ : MvPoly
     map g (bind₂ f φ) = bind₂ ((map g).comp f) φ := by
   simp only [bind₂, eval₂_comp_right, coe_eval₂Hom, eval₂_map]
   congr 1 with : 1
-  simp [Function.comp_apply, map_X]
+  simp only [Function.comp_apply, map_X]
 
 @[deprecated aeval_comp_rename +typeChanged (since := "2026-09-02")]
 theorem bind₁_comp_rename {υ : Type*} (f : τ → MvPolynomial υ R) (g : σ → τ) :

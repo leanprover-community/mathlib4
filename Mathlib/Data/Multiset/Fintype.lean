@@ -185,9 +185,9 @@ attribute [irreducible] fintypeCoe
 theorem map_univ_coeEmbedding (m : Multiset α) :
     (Finset.univ : Finset m).map m.coeEmbedding = m.toEnumFinset := by
   ext ⟨x, i⟩
-  simp [Fin.exists_iff, Finset.mem_map, Finset.mem_univ, Multiset.coeEmbedding_apply,
-    Multiset.exists_coe, Multiset.coe_mk,
-    exists_prop, exists_eq_right, Multiset.mem_toEnumFinset, true_and]
+  simp only [Fin.exists_iff, Finset.mem_map, Finset.mem_univ, Multiset.coeEmbedding_apply,
+    Prod.mk_inj, Multiset.exists_coe, Multiset.coe_mk,
+    exists_prop, exists_eq_right_right, exists_eq_right, Multiset.mem_toEnumFinset, true_and]
 
 @[simp]
 theorem map_univ_coe (m : Multiset α) :
@@ -217,7 +217,7 @@ theorem card_toEnumFinset (m : Multiset α) : m.toEnumFinset.card = Multiset.car
 @[simp]
 theorem card_coe (m : Multiset α) : Fintype.card m = Multiset.card m := by
   rw [Fintype.card_congr m.coeEquiv]
-  simp [Fintype.card_coe, card_toEnumFinset]
+  simp only [Fintype.card_coe, card_toEnumFinset]
 
 @[to_additive]
 theorem prod_eq_prod_coe [CommMonoid α] (m : Multiset α) : m.prod = ∏ x : m, (x : α) := by

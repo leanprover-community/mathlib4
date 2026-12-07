@@ -205,7 +205,7 @@ theorem toL1_sub (f g : α → β) (hf : Integrable f μ) (hg : Integrable g μ)
 theorem norm_toL1 (f : α → β) (hf : Integrable f μ) :
     ‖hf.toL1 f‖ = (∫⁻ a, edist (f a) 0 ∂μ).toReal := by
   rw [toL1, Lp.norm_toLp, eLpNorm_one_eq_lintegral_eNorm hf.aestronglyMeasurable]
-  simp [edist_zero_right]
+  simp only [edist_zero_right]
 
 theorem eNorm_toL1 {f : α → β} (hf : Integrable f μ) : ‖hf.toL1 f‖ₑ = ∫⁻ a, ‖f a‖ₑ ∂μ := by
   rw [Lp.eNorm_def, toL1_eq_mk, eLpNorm_aeeqFun hf.aestronglyMeasurable,

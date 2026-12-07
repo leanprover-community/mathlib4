@@ -52,12 +52,12 @@ variable {E' : Type*} [Group E'] {S' : GroupExtension N E' G} (σ σ' : S.Sectio
 
 @[to_additive]
 theorem mul_inv_mem_range_inl : σ g * (σ' g)⁻¹ ∈ S.inl.range := by
-  simp [S.range_inl_eq_ker_rightHom, MonoidHom.mem_ker, map_mul, map_inv, rightHom_section,
+  simp only [S.range_inl_eq_ker_rightHom, MonoidHom.mem_ker, map_mul, map_inv, rightHom_section,
     mul_inv_cancel]
 
 @[to_additive]
 theorem inv_mul_mem_range_inl : (σ g)⁻¹ * σ' g ∈ S.inl.range := by
-  simp [S.range_inl_eq_ker_rightHom, MonoidHom.mem_ker, map_mul, map_inv, rightHom_section,
+  simp only [S.range_inl_eq_ker_rightHom, MonoidHom.mem_ker, map_mul, map_inv, rightHom_section,
     inv_mul_cancel]
 
 @[to_additive]
@@ -72,12 +72,12 @@ theorem exists_eq_mul_inl : ∃ n : N, σ g = σ' g * S.inl n := by
 
 @[to_additive]
 theorem mul_mul_mul_inv_mem_range_inl : σ g₁ * σ g₂ * (σ (g₁ * g₂))⁻¹ ∈ S.inl.range := by
-  simp [S.range_inl_eq_ker_rightHom, MonoidHom.mem_ker, map_mul, map_inv, rightHom_section,
+  simp only [S.range_inl_eq_ker_rightHom, MonoidHom.mem_ker, map_mul, map_inv, rightHom_section,
     mul_inv_cancel]
 
 @[to_additive]
 theorem mul_inv_mul_mul_mem_range_inl : (σ (g₁ * g₂))⁻¹ * σ g₁ * σ g₂ ∈ S.inl.range := by
-  simp [S.range_inl_eq_ker_rightHom, MonoidHom.mem_ker, map_mul, map_inv, rightHom_section,
+  simp only [S.range_inl_eq_ker_rightHom, MonoidHom.mem_ker, map_mul, map_inv, rightHom_section,
     mul_assoc, inv_mul_cancel]
 
 @[to_additive]
@@ -187,7 +187,7 @@ namespace IsConj
 /-- `N`-conjugacy is reflexive. -/
 @[to_additive /-- `N`-conjugacy is reflexive. -/]
 theorem refl (s : S.Splitting) : S.IsConj s s :=
-  ⟨1, by simp [map_one, inv_one, one_mul, mul_one]⟩
+  ⟨1, by simp only [map_one, inv_one, one_mul, mul_one]⟩
 
 /-- `N`-conjugacy is symmetric. -/
 @[to_additive /-- `N`-conjugacy is symmetric. -/]

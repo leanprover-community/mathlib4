@@ -112,7 +112,7 @@ theorem lift_of (f : ∀ i, G i →* K) (k : H →* K)
     (hf : ∀ i, (f i).comp (φ i) = k)
     {i : ι} (g : G i) : (lift f k hf) (of i g : PushoutI φ) = f i g := by
   delta PushoutI lift of
-  simp [MonoidHom.coe_comp, Con.coe_mk', comp_apply, Con.lift_coe,
+  simp only [MonoidHom.coe_comp, Con.coe_mk', comp_apply, Con.lift_coe,
     lift_apply_inl, CoprodI.lift_of]
 
 @[simp]
@@ -120,7 +120,7 @@ theorem lift_base (f : ∀ i, G i →* K) (k : H →* K)
     (hf : ∀ i, (f i).comp (φ i) = k)
     (g : H) : (lift f k hf) (base φ g : PushoutI φ) = k g := by
   delta PushoutI lift base
-  simp [MonoidHom.coe_comp, Con.coe_mk', comp_apply, Con.lift_coe, lift_apply_inr]
+  simp only [MonoidHom.coe_comp, Con.coe_mk', comp_apply, Con.lift_coe, lift_apply_inr]
 
 -- `ext` attribute should be lower priority than `hom_ext_nonempty`
 @[ext 1199]
@@ -295,7 +295,7 @@ def prod (w : NormalWord d) : PushoutI φ :=
 @[simp]
 theorem prod_base_smul (h : H) (w : NormalWord d) :
     (h • w).prod = base φ h * w.prod := by
-  simp [base_smul_def', prod, map_mul, mul_assoc]
+  simp only [base_smul_def', prod, map_mul, mul_assoc]
 
 @[simp]
 theorem prod_empty : (empty : NormalWord d).prod = 1 := by
@@ -462,8 +462,8 @@ noncomputable instance mulAction : MulAction (PushoutI φ) (NormalWord d) :=
     intro h
     funext w
     apply NormalWord.ext_smul i
-    simp [summand_smul_def', equivPair, rcons, Word.equivPair_symm, Equiv.coe_fn_mk,
-      Word.equivPair_smul_same, Word.equivPair_tail_eq_inv_smul,
+    simp only [summand_smul_def', equivPair, rcons, Word.equivPair_symm, Equiv.coe_fn_mk,
+      Equiv.coe_fn_symm_mk, Word.equivPair_smul_same, Word.equivPair_tail_eq_inv_smul,
       Word.rcons_eq_smul, equiv_fst_eq_mul_inv, map_mul, map_inv, mul_smul, inv_smul_smul,
       smul_inv_smul, base_smul_def', MonoidHom.apply_ofInjective_symm]
 
@@ -553,7 +553,7 @@ noncomputable def equiv : PushoutI φ ≃ NormalWord d :=
   { toFun := fun g => g • .empty
     invFun := fun w => w.prod
     left_inv := fun g => by
-      simp [prod_smul, prod_empty, mul_one]
+      simp only [prod_smul, prod_empty, mul_one]
     right_inv := fun w => prod_smul_empty w }
 
 theorem prod_injective {ι : Type*} {G : ι → Type*} [(i : ι) → Group (G i)] {φ : (i : ι) → H →* G i}

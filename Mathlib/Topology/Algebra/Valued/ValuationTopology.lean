@@ -167,12 +167,12 @@ variable {R Γ₀}
 theorem mem_nhds {s : Set R} {x : R} : s ∈ 𝓝 x ↔
     ∃ γ : _i.v.ValueGroup₀ˣ,
     { y | (v.restrict (y - x) ) < γ.val } ⊆ s := by
-  simp [← nhds_translation_add_neg x, ← sub_eq_add_neg, preimage_ofPred_eq, true_and,
+  simp only [← nhds_translation_add_neg x, ← sub_eq_add_neg, preimage_ofPred_eq, true_and,
     ((hasBasis_nhds_zero R Γ₀).comap fun y ↦ y - x).mem_iff]
 
 theorem mem_nhds_zero {s : Set R} : s ∈ 𝓝 (0 : R) ↔
     ∃ γ : _i.v.ValueGroup₀ˣ, { x | v.restrict x < γ.val } ⊆ s := by
-  simp [mem_nhds, sub_zero]
+  simp only [mem_nhds, sub_zero]
 
 /-- The set `{ y : R | v y = v x }` is a neighbourhood of `x`.
 This does not imply that `v` is locally constant everywhere (since `v ⁻¹' {0}` is not open),

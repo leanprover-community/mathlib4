@@ -136,6 +136,6 @@ theorem smul_mem_finsetIntegerMultiple_span [DecidableEq M] (x : M) (s : Finset 
     (Submodule.span R (IsLocalizedModule.finsetIntegerMultiple S f s : Set M)).smul_mem a hx'
       using 1
   convert ha.symm using 1
-  simp [Submonoid.smul_def, ← smul_smul]
+  simp only [Submonoid.smul_def, ← smul_smul]
 
 end IsLocalizedModule

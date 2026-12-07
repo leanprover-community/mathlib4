@@ -953,7 +953,7 @@ theorem prod_eq_top_iff {s : Submonoid M} {t : Submonoid N} : s.prod t = ⊤ ↔
 
 @[to_additive (attr := simp)]
 theorem mrange_inl_sup_mrange_inr : mrange (inl M N) ⊔ mrange (inr M N) = ⊤ := by
-  simp [mrange_inl, mrange_inr, prod_bot_sup_bot_prod, top_prod_top]
+  simp only [mrange_inl, mrange_inr, prod_bot_sup_bot_prod, top_prod_top]
 
 /-- The `MonoidHom` associated to an inclusion of `Submonoid`s. -/
 @[to_additive /-- The `AddMonoidHom` associated to an inclusion of `AddSubmonoid`s. -/]
@@ -1006,7 +1006,7 @@ theorem nontrivial_iff_exists_ne_one (S : Submonoid M) : Nontrivial S ↔ ∃ x 
 /-- A `Submonoid` is either the trivial `Submonoid` or nontrivial. -/
 @[to_additive /-- An `AddSubmonoid` is either the trivial `AddSubmonoid` or nontrivial. -/]
 theorem bot_or_nontrivial (S : Submonoid M) : S = ⊥ ∨ Nontrivial S := by
-  simp [eq_bot_iff_forall, nontrivial_iff_exists_ne_one, ← not_forall, ← Classical.not_imp,
+  simp only [eq_bot_iff_forall, nontrivial_iff_exists_ne_one, ← not_forall, ← Classical.not_imp,
     Classical.em]
 
 /-- A `Submonoid` is either the trivial `Submonoid` or contains a nonzero element. -/

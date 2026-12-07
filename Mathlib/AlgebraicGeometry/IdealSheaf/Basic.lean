@@ -228,7 +228,7 @@ lemma map_ideal {U V : X.affineOpens} (h : U ≤ V) :
   apply_fun Ideal.map (X.presheaf.germ (X.basicOpen g) x (hfg ▸ hxf)).hom at this
   simp only [Ideal.map_map, ← CommRingCat.hom_comp, affineBasicOpen_coe, X.presheaf.germ_res]
     at this ⊢
-  simp [TopCat.Presheaf.germ_res', this]
+  simp only [TopCat.Presheaf.germ_res', this]
 
 /-- A form of `map_ideal` that is easier to rewrite with. -/
 lemma map_ideal' {U V : X.affineOpens} (h : Opposite.op V.val ⟶ .op U.val) :
@@ -469,8 +469,8 @@ def ofIdealTop (I : Ideal Γ(X, ⊤)) : IdealSheafData X :=
     (fun U f ↦ by rw [Ideal.map_map, ← CommRingCat.hom_comp, ← Functor.map_comp]; rfl)
     (X.zeroLocus (U := ⊤) I)
     (fun U x hxU ↦ by
-      simp [Ideal.map, zeroLocus_span, zeroLocus_map, Set.mem_union, Set.mem_compl_iff,
-        SetLike.mem_coe, hxU, not_true_eq_false])
+      simp only [Ideal.map, zeroLocus_span, zeroLocus_map, Set.mem_union, Set.mem_compl_iff,
+        SetLike.mem_coe, hxU, not_true_eq_false, iff_self_or, IsEmpty.forall_iff])
 
 lemma le_of_isAffine [IsAffine X] {I J : IdealSheafData X}
     (H : I.ideal ⟨⊤, isAffineOpen_top X⟩ ≤ J.ideal ⟨⊤, isAffineOpen_top X⟩) : I ≤ J := by
@@ -521,7 +521,7 @@ def radical (I : IdealSheafData X) : IdealSheafData X :=
       congr($(I.map_ideal_basicOpen U f).radical))
   I.supportSet
   (fun U x hx ↦ by
-    simp [mem_supportSet_iff_of_mem hx, AlgebraicGeometry.Scheme.zeroLocus_radical])
+    simp only [mem_supportSet_iff_of_mem hx, AlgebraicGeometry.Scheme.zeroLocus_radical])
 
 @[simp]
 lemma support_radical (I : IdealSheafData X) : I.radical.support = I.support := rfl
@@ -550,13 +550,13 @@ lemma radical_sup {I J : IdealSheafData X} :
 lemma radical_inf {I J : IdealSheafData X} :
     radical (I ⊓ J) = radical I ⊓ radical J := by
   ext U : 2
-  simp [radical_ideal, ideal_inf, Pi.inf_apply, Ideal.radical_inf]
+  simp only [radical_ideal, ideal_inf, Pi.inf_apply, Ideal.radical_inf]
 
 @[simp]
 lemma radical_mul {I J : IdealSheafData X} :
     radical (I * J) = radical I ⊓ radical J := by
   ext U : 2
-  simp [radical_ideal, ideal_mul, Pi.mul_apply, Ideal.radical_mul, ideal_inf, Pi.inf_apply]
+  simp only [radical_ideal, ideal_mul, Pi.mul_apply, Ideal.radical_mul, ideal_inf, Pi.inf_apply]
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The vanishing ideal sheaf of a closed set,
@@ -839,7 +839,7 @@ lemma ker_ideal_of_isPullback_of_isOpenImmersion {X Y U V : Scheme.{u}}
     X.presheaf.mapIso (eqToIso this).op ≪≫ iU.appIso _
   have : (iV.appIso W).inv ≫ f.app _ = f'.app W ≫ e.inv := by
     rw [Iso.inv_comp_eq, ← Category.assoc, Iso.eq_comp_inv]
-    simp [Scheme.Hom.app_eq_appLE, Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom, eqToIso.hom,
+    simp only [Scheme.Hom.app_eq_appLE, Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom, eqToIso.hom,
       eqToHom_op, Scheme.Hom.appIso_hom', Scheme.Hom.map_appLE, e, Scheme.Hom.appLE_comp_appLE, H.w]
   simp only [Scheme.Hom.ker_apply, RingHom.mem_ker, Ideal.mem_comap, ← RingHom.comp_apply,
     ← CommRingCat.hom_comp, this]

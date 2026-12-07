@@ -244,7 +244,7 @@ lemma image_extremePoints (f : L) (s : Set E) :
   obtain ⟨a, rfl⟩ := EquivLike.surjective f b
   have : ∀ x y, f '' openSegment 𝕜 x y = openSegment 𝕜 (f x) (f y) :=
     image_openSegment _ (LinearMap.ofClass f).toAffineMap
-  simp [mem_extremePoints,
+  simp only [mem_extremePoints, (EquivLike.surjective f).forall,
     (EquivLike.injective f).mem_set_image, (EquivLike.injective f).eq_iff, ← this]
 
 end OrderedRing

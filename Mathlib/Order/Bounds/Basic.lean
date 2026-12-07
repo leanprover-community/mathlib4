@@ -70,7 +70,7 @@ than `x`. A version for preorders is called `not_bddAbove_iff'`. -/
 than `x`. A version for preorders is called `not_bddBelow_iff'`. -/]
 theorem not_bddAbove_iff {α : Type*} [LinearOrder α] {s : Set α} :
     ¬BddAbove s ↔ ∀ x, ∃ y ∈ s, x < y := by
-  simp [not_bddAbove_iff', not_le]
+  simp only [not_bddAbove_iff', not_le]
 
 @[to_dual (attr := simp)]
 lemma bddAbove_preimage_ofDual {s : Set α} : BddAbove (ofDual ⁻¹' s) ↔ BddBelow s := Iff.rfl
@@ -625,11 +625,11 @@ theorem not_bddAbove_univ [NoTopOrder α] : ¬BddAbove (univ : Set α) := by sim
 
 @[to_dual (attr := simp)]
 theorem upperBounds_empty : upperBounds (∅ : Set α) = univ := by
-  simp [upperBounds]
+  simp only [upperBounds, eq_univ_iff_forall, mem_ofPred_eq, forall_mem_empty, forall_true_iff]
 
 @[to_dual (attr := simp)]
 theorem bddAbove_empty [Nonempty α] : BddAbove (∅ : Set α) := by
-  simp [BddAbove, upperBounds_empty, univ_nonempty]
+  simp only [BddAbove, upperBounds_empty, univ_nonempty]
 
 @[to_dual (attr := simp)] theorem isGLB_empty_iff : IsGLB ∅ a ↔ IsTop a := by
   simp [IsGLB]
@@ -940,7 +940,7 @@ theorem iSup_const_le [OrderBot α] : ⨆ _ : ι, a ≤ a := by
 
 @[to_dual]
 lemma iSup_unique [Unique ι] (f : ι → α) : ⨆ i, f i = f default := by
-  simp [congr_arg f (Unique.eq_default _), iSup_const]
+  simp only [congr_arg f (Unique.eq_default _), iSup_const]
 
 @[to_dual (attr := simp)]
 theorem iSup_bot [OrderBot α] : (⨆ _ : ι, ⊥ : α) = ⊥ :=

@@ -114,11 +114,11 @@ theorem sum_whiskerRight {Q R : C} {J : Type*} (s : Finset J) (g : J → (Q ⟶ 
 
 theorem tensor_sum {P Q R S : C} {J : Type*} (s : Finset J) (f : P ⟶ Q) (g : J → (R ⟶ S)) :
     (f ⊗ₘ ∑ j ∈ s, g j) = ∑ j ∈ s, f ⊗ₘ g j := by
-  simp [tensorHom_def, whiskerLeft_sum, Preadditive.comp_sum]
+  simp only [tensorHom_def, whiskerLeft_sum, Preadditive.comp_sum]
 
 theorem sum_tensor {P Q R S : C} {J : Type*} (s : Finset J) (f : P ⟶ Q) (g : J → (R ⟶ S)) :
     (∑ j ∈ s, g j) ⊗ₘ f = ∑ j ∈ s, g j ⊗ₘ f := by
-  simp [tensorHom_def, sum_whiskerRight, Preadditive.sum_comp]
+  simp only [tensorHom_def, sum_whiskerRight, Preadditive.sum_comp]
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in

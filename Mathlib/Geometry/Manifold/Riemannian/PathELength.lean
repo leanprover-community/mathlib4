@@ -231,7 +231,7 @@ lemma riemannianEDist_le_pathELength {γ : ℝ → M} (hγ : CMDiff[Icc a b] 1 �
   have hf : CMDiff 1 f := by
     rw [← contMDiffOn_comp_projIcc_iff]
     apply hη.congr (fun t ht ↦ ?_)
-    simp [Function.comp_apply, f, projIcc_of_mem, ht]
+    simp only [Function.comp_apply, f, projIcc_of_mem, ht]
   let g : Path x y := by
     refine ⟨⟨f, hf.continuous⟩, ?_, ?_⟩ <;>
     simp [f, η, ContinuousAffineMap.coe_lineMap_eq, ha, hb]

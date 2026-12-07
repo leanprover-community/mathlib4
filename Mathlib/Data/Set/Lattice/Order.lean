@@ -36,7 +36,7 @@ variable [CompleteLattice α]
 
 @[to_dual]
 theorem Ici_iSup (f : ι → α) : Ici (⨆ i, f i) = ⋂ i, Ici (f i) :=
-  ext fun _ => by simp [mem_Ici, iSup_le_iff, mem_iInter]
+  ext fun _ => by simp only [mem_Ici, iSup_le_iff, mem_iInter]
 
 @[to_dual]
 theorem Ici_iSup₂ (f : ∀ i, κ i → α) : Ici (⨆ (i) (j), f i j) = ⋂ (i) (j), Ici (f i j) := by

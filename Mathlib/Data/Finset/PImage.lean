@@ -86,7 +86,7 @@ theorem pimage_eq_image_filter : s.pimage f =
 
 theorem pimage_union [DecidableEq α] : (s ∪ t).pimage f = s.pimage f ∪ t.pimage f :=
   coe_inj.1 <| by
-  simp [coe_pimage, coe_union, ← PFun.image_union]
+  simp only [coe_pimage, coe_union, ← PFun.image_union]
 
 @[simp]
 theorem pimage_empty : pimage f ∅ = ∅ := by

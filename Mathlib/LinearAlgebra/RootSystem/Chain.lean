@@ -126,11 +126,11 @@ variable {i j}
 
 lemma chainTopCoeff_of_not_linearIndependent (h : ¬ LinearIndependent R ![P.root i, P.root j]) :
     P.chainTopCoeff i j = 0 := by
-  simp [chainTopCoeff, h, reduceDIte]
+  simp only [chainTopCoeff, h, reduceDIte]
 
 lemma chainBotCoeff_of_not_linearIndependent (h : ¬ LinearIndependent R ![P.root i, P.root j]) :
     P.chainBotCoeff i j = 0 := by
-  simp [chainBotCoeff, h, reduceDIte]
+  simp only [chainBotCoeff, h, reduceDIte]
 
 variable (h : LinearIndependent R ![P.root i, P.root j])
 include h
@@ -389,7 +389,7 @@ lemma root_chainTopIdx :
   · simp only [chainTopIdx, reduceDIte, h]
     exact (P.root_add_nsmul_mem_range_iff_le_chainTopCoeff h).mpr
       (le_refl <| P.chainTopCoeff i j) |>.choose_spec
-  · simp [chainTopIdx, chainTopCoeff, h, reduceDIte, add_zero]
+  · simp only [chainTopIdx, chainTopCoeff, h, reduceDIte, zero_smul, add_zero]
 
 @[simp]
 lemma root_chainBotIdx :
@@ -398,7 +398,7 @@ lemma root_chainBotIdx :
   · simp only [chainBotIdx, reduceDIte, h]
     exact (P.root_sub_nsmul_mem_range_iff_le_chainBotCoeff h).mpr
       (le_refl <| P.chainBotCoeff i j) |>.choose_spec
-  · simp [chainBotIdx, chainBotCoeff, h, reduceDIte, sub_zero]
+  · simp only [chainBotIdx, chainBotCoeff, h, reduceDIte, zero_smul, sub_zero]
 
 include h
 

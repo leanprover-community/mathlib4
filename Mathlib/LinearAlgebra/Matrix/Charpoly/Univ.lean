@@ -56,7 +56,7 @@ open MvPolynomial RingHomClass in
 lemma univ_map_eval₂Hom (M : n × n → S) :
     (univ R n).map (eval₂Hom f M) = charpoly (Matrix.of M.curry) := by
   rw [univ, ← charpoly_map, coe_eval₂Hom, ← mvPolynomialX_map_eval₂ f (Matrix.of M.curry)]
-  simp [of_apply, Function.curry_apply, Prod.mk.eta]
+  simp only [of_apply, Function.curry_apply, Prod.mk.eta]
 
 lemma univ_map_map :
     (univ R n).map (MvPolynomial.map f) = univ S n := by
@@ -97,8 +97,8 @@ lemma optionEquivLeft_symm_univ_isHomogeneous :
   · apply IsHomogeneous.prod
     rintro j -
     by_cases h : i j = j
-    · simp [h, ↓reduceIte, Polynomial.aevalTower_X, IsHomogeneous.sub, isHomogeneous_X]
-    · simp [h, ↓reduceIte, map_zero, zero_sub, (isHomogeneous_X _ _).neg]
+    · simp only [h, ↓reduceIte, Polynomial.aevalTower_X, IsHomogeneous.sub, isHomogeneous_X]
+    · simp only [h, ↓reduceIte, map_zero, zero_sub, (isHomogeneous_X _ _).neg]
 
 lemma univ_coeff_isHomogeneous (i j : ℕ) (h : i + j = Fintype.card n) :
     ((univ R n).coeff i).IsHomogeneous j :=

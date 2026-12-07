@@ -245,7 +245,7 @@ lemma leftDerived_app_eq
     Functor.map_comp, Functor.map_comp, assoc]
   erw [← (HomotopyCategory.homologyFunctorFactors D (ComplexShape.down ℕ) n).hom.naturality_assoc
     ((NatTrans.mapHomologicalComplex α (ComplexShape.down ℕ)).app P.complex)]
-  simp [Functor.comp_map, Iso.hom_inv_id_app_assoc]
+  simp only [Functor.comp_map, Iso.hom_inv_id_app_assoc]
 
 /-- If `P : ProjectiveResolution X` and `F` is an additive functor, this is
 the canonical morphism from the opcycles in degree `0` of

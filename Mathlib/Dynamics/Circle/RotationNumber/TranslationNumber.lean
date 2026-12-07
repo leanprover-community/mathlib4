@@ -190,11 +190,11 @@ instance unitsHasCoeToFun : CoeFun CircleDeg1Liftˣ fun _ => ℝ → ℝ :=
 
 @[simp]
 theorem units_inv_apply_apply (f : CircleDeg1Liftˣ) (x : ℝ) :
-    (f⁻¹ : CircleDeg1Liftˣ) (f x) = x := by simp [← mul_apply, f.inv_mul, coe_one, id]
+    (f⁻¹ : CircleDeg1Liftˣ) (f x) = x := by simp only [← mul_apply, f.inv_mul, coe_one, id]
 
 @[simp]
 theorem units_apply_inv_apply (f : CircleDeg1Liftˣ) (x : ℝ) :
-    f ((f⁻¹ : CircleDeg1Liftˣ) x) = x := by simp [← mul_apply, f.mul_inv, coe_one, id]
+    f ((f⁻¹ : CircleDeg1Liftˣ) x) = x := by simp only [← mul_apply, f.mul_inv, coe_one, id]
 
 /-- If a lift of a circle map is bijective, then it is an order automorphism of the line. -/
 def toOrderIso : CircleDeg1Liftˣ →* ℝ ≃o ℝ where
@@ -228,9 +228,9 @@ theorem isUnit_iff_bijective {f : CircleDeg1Lift} : IsUnit f ↔ Bijective f :=
           { toFun := (Equiv.ofBijective f h).symm
             monotone' := fun x y hxy =>
               (f.strictMono_iff_injective.2 h.1).le_iff_le.1
-                (by simp [Equiv.ofBijective_apply_symm_apply f h, hxy])
+                (by simp only [Equiv.ofBijective_apply_symm_apply f h, hxy])
             map_add_one' := fun x =>
-              h.1 <| by simp [Equiv.ofBijective_apply_symm_apply f, f.map_add_one] }
+              h.1 <| by simp only [Equiv.ofBijective_apply_symm_apply f, f.map_add_one] }
         val_inv := ext <| Equiv.ofBijective_apply_symm_apply f h
         inv_val := ext <| Equiv.ofBijective_symm_apply_apply f h }⟩
 
@@ -269,7 +269,7 @@ theorem translate_inv_apply (x y : ℝ) : (translate <| Multiplicative.ofAdd x)�
 @[simp]
 theorem translate_zpow (x : ℝ) (n : ℤ) :
     translate (Multiplicative.ofAdd x) ^ n = translate (Multiplicative.ofAdd <| ↑n * x) := by
-  simp [← zsmul_eq_mul, ofAdd_zsmul, map_zpow]
+  simp only [← zsmul_eq_mul, ofAdd_zsmul, map_zpow]
 
 @[simp]
 theorem translate_pow (x : ℝ) (n : ℕ) :
@@ -294,7 +294,7 @@ theorem commute_nat_add (n : ℕ) : Function.Commute f (n + ·) := by
   simpa only [nsmul_one, add_left_iterate] using Function.Commute.iterate_right f.map_one_add n
 
 theorem commute_add_nat (n : ℕ) : Function.Commute f (· + n) := by
-  simp [add_comm _ (n : ℝ), f.commute_nat_add n]
+  simp only [add_comm _ (n : ℝ), f.commute_nat_add n]
 
 theorem commute_sub_nat (n : ℕ) : Function.Commute f (· - n) := by
   simpa only [sub_eq_add_neg] using!
@@ -382,7 +382,7 @@ theorem iterate_mono {f g : CircleDeg1Lift} (h : f ≤ g) (n : ℕ) : f^[n] ≤ 
   iterate_monotone n h
 
 theorem pow_mono {f g : CircleDeg1Lift} (h : f ≤ g) (n : ℕ) : f ^ n ≤ g ^ n := fun x => by
-  simp [coe_pow, iterate_mono h n x]
+  simp only [coe_pow, iterate_mono h n x]
 
 theorem pow_monotone (n : ℕ) : Monotone fun f : CircleDeg1Lift => f ^ n := fun _ _ h => pow_mono h n
 
@@ -453,7 +453,7 @@ theorem dist_map_zero_lt_of_semiconj {f g₁ g₂ : CircleDeg1Lift} (h : Functio
   calc
     dist (g₁ 0) (g₂ 0) ≤ dist (g₁ 0) (f (g₁ 0) - f 0) + dist _ (g₂ 0) := dist_triangle _ _ _
     _ = dist (f 0 + g₁ 0) (f (g₁ 0)) + dist (g₂ 0 + f 0) (g₂ (f 0)) := by
-      simp [h.eq, Real.dist_eq, sub_sub, add_comm (f 0), sub_sub_eq_add_sub,
+      simp only [h.eq, Real.dist_eq, sub_sub, add_comm (f 0), sub_sub_eq_add_sub,
         abs_sub_comm (g₂ (f 0))]
     _ < 1 + 1 := add_lt_add (f.dist_map_map_zero_lt g₁) (g₂.dist_map_map_zero_lt f)
     _ = 2 := one_add_one_eq_two

@@ -272,7 +272,7 @@ theorem sum (n : ℕ) : (∑ ν ∈ Finset.range (n + 1), bernsteinPolynomial R 
   calc
     (∑ ν ∈ Finset.range (n + 1), bernsteinPolynomial R n ν) = (X + (1 - X)) ^ n := by
       rw [add_pow]
-      simp [bernsteinPolynomial, mul_comm, mul_assoc]
+      simp only [bernsteinPolynomial, mul_comm, mul_assoc]
     _ = 1 := by simp
 
 open Polynomial

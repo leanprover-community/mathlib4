@@ -201,7 +201,7 @@ noncomputable def stmts₁ : Stmt Γ Λ σ → Finset (Stmt Γ Λ σ)
   | Q@halt => {Q}
 
 theorem stmts₁_self {q : Stmt Γ Λ σ} : q ∈ stmts₁ q := by
-  cases q <;> simp [stmts₁]
+  cases q <;> simp only [Finset.mem_insert_self, Finset.mem_singleton_self, stmts₁]
 
 theorem stmts₁_trans {q₁ q₂ : Stmt Γ Λ σ} : q₁ ∈ stmts₁ q₂ → stmts₁ q₁ ⊆ stmts₁ q₂ := by
   classical
@@ -523,7 +523,7 @@ noncomputable def trStmts₁ : TM2.Stmt Γ Λ σ → Finset (Λ' K Γ Λ σ)
 theorem trStmts₁_run {k : K} {s : StAct K Γ σ k} {q : TM2.Stmt Γ Λ σ} :
     open scoped Classical in
     trStmts₁ (stRun s q) = {go k s q, ret q} ∪ trStmts₁ q := by
-  cases s <;> simp [trStmts₁, stRun]
+  cases s <;> simp only [trStmts₁, stRun]
 
 theorem tr_respects_aux₂ [DecidableEq K] {k : K} {q : TM1.Stmt (Γ' K Γ) (Λ' K Γ Λ σ) σ} {v : σ}
     {S : ∀ k, List (Γ k)} {L : ListBlank (∀ k, Option (Γ k))}
@@ -738,7 +738,7 @@ theorem tr_eval (k) (L : List (Γ k)) {L₁ L₂} (H₁ : L₁ ∈ TM1.eval (tr 
   obtain ⟨c₂, h₂, rfl⟩ := (Part.mem_map_iff _).1 H₂
   obtain ⟨_, ⟨L', hT⟩, h₃⟩ := StateTransition.tr_eval (tr_respects M) (trCfg_init k L) h₂
   cases Part.mem_unique h₁ h₃
-  exact ⟨_, L', by simp [Tape.mk'_right₀], hT, rfl⟩
+  exact ⟨_, L', by simp only [Tape.mk'_right₀], hT, rfl⟩
 
 end
 

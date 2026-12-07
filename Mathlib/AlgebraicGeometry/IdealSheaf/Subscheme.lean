@@ -81,7 +81,7 @@ lemma ker_glueDataObjι_appTop (U : X.affineOpens) :
   simp only [Scheme.Hom.comp_app, TopologicalSpace.Opens.map_top, Category.assoc,
     Scheme.ΓSpecIso_naturality, Scheme.Opens.topIso_hom]
   rw [← Scheme.Hom.appTop, U.property.isoSpec_inv_appTop, Category.assoc, Iso.inv_hom_id_assoc]
-  simp [Scheme.Opens.topIso_hom]
+  simp only [Scheme.Opens.topIso_hom]
 
 set_option backward.isDefEq.respectTransparency.types false in
 open scoped Set.Notation in
@@ -125,7 +125,7 @@ lemma isLocalization_away {U V : X.affineOpens}
   refine IsLocalization.of_surjective _ _ _ Ideal.Quotient.mk_surjective _
     Ideal.Quotient.mk_surjective ?_ ?_
   · simp [RingHom.algebraMap_toAlgebra, Ideal.quotientMap_comp_mk]; rfl
-  · simp [Ideal.mk_ker, RingHom.algebraMap_toAlgebra, I.map_ideal']
+  · simp only [Ideal.mk_ker, RingHom.algebraMap_toAlgebra, I.map_ideal', le_refl]
 
 instance isOpenImmersion_glueDataObjMap {V : X.affineOpens} (f : Γ(X, V.val)) :
     IsOpenImmersion (I.glueDataObjMap (X.affineBasicOpen_le f)) := by
@@ -383,7 +383,7 @@ private lemma gluedTo_injective :
   simp only [Scheme.affineBasicOpen_coe, Scheme.Hom.comp_base, TopCat.comp_app,
     Scheme.homOfLE_apply, SetLike.coe_eq_coe] at this
   obtain rfl := (I.glueDataObjι (X.affineBasicOpen f)).isEmbedding.injective this
-  simp [glueDataObjMap_ι]
+  simp only [glueDataObjMap_ι]
 
 lemma range_glueDataObjι_ι_eq_support_inter (U : X.affineOpens) :
     Set.range (I.glueDataObjι U ≫ U.val.ι) = (I.support : Set X) ∩ U :=
@@ -420,7 +420,7 @@ private noncomputable
 def glueDataObjIso (U : X.affineOpens) :
     I.glueDataObj U ≅ I.gluedTo ⁻¹ᵁ U :=
   IsOpenImmersion.isoOfRangeEq (I.glueData.ι U) (Scheme.Opens.ι _) (by
-    simp [Scheme.Opens.range_ι, TopologicalSpace.Opens.map_coe, range_glueData_ι])
+    simp only [Scheme.Opens.range_ι, TopologicalSpace.Opens.map_coe, range_glueData_ι])
 
 set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]

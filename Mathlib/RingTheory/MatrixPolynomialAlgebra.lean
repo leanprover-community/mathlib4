@@ -163,7 +163,7 @@ theorem eval_det {R : Type*} [CommRing R] (M : Matrix n n R[X]) (r : R) :
 lemma eval_det_add_X_smul {R : Type*} [CommRing R] (A : Matrix n n R[X]) (M : Matrix n n R) :
     (det (A + (X : R[X]) • M.map C)).eval 0 = (det A).eval 0 := by
   simp only [eval_det, map_zero, map_add, eval_add, Algebra.smul_def, map_mul]
-  simp [Algebra.algebraMap_eq_smul_one, map_X, X_mul, eval_mul_X,
+  simp only [Algebra.algebraMap_eq_smul_one, matPolyEquiv_smul_one, map_X, X_mul, eval_mul_X,
     mul_zero, add_zero]
 
 variable {A}

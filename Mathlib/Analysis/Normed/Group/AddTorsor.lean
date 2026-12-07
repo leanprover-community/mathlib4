@@ -65,7 +65,7 @@ instance AffineSubspace.toNormedAddTorsor {R : Type*} [Ring R] [Module R V]
 
 instance : NormedAddTorsor (V × W) (P × Q) where
   dist_eq_norm' x y := by
-    simp [Prod.dist_eq, NormedAddTorsor.dist_eq_norm', Prod.norm_def, Prod.fst_vsub,
+    simp only [Prod.dist_eq, NormedAddTorsor.dist_eq_norm', Prod.norm_def, Prod.fst_vsub,
       Prod.snd_vsub]
 
 section
@@ -184,7 +184,7 @@ theorem dist_vsub_vsub_le (p₁ p₂ p₃ p₄ : P) :
 
 theorem nnDist_vsub_vsub_le (p₁ p₂ p₃ p₄ : P) :
     nnDist (p₁ -ᵥ p₂) (p₃ -ᵥ p₄) ≤ nnDist p₁ p₃ + nnDist p₂ p₄ := by
-  simp [← NNReal.coe_le_coe, NNReal.coe_add, dist_vsub_vsub_le]
+  simp only [← NNReal.coe_le_coe, NNReal.coe_add, ← dist_nnDist, dist_vsub_vsub_le]
 
 @[deprecated (since := "2026-11-07")] alias nndist_vsub_vsub_le := nnDist_vsub_vsub_le
 

@@ -218,9 +218,9 @@ This holds independent of `p` and does not require `[Fact (1 ≤ p)]`. We keep i
 from `WithLp.instProdPseudoEMetricSpace` so it can be used also for `p < 1`. -/
 theorem prod_edist_comm (f g : WithLp p (α × β)) : edist f g = edist g f := by
   rcases p.trichotomy with (rfl | rfl | h)
-  · simp [prod_edist_eq_card, edist_comm]
-  · simp [prod_edist_eq_sup, edist_comm]
-  · simp [prod_edist_eq_add h, edist_comm]
+  · simp only [prod_edist_eq_card, edist_comm]
+  · simp only [prod_edist_eq_sup, edist_comm]
+  · simp only [prod_edist_eq_add h, edist_comm]
 
 end EDistProp
 
@@ -757,7 +757,7 @@ variable {p α β}
 theorem prod_norm_eq_of_nat [Norm α] [Norm β] (n : ℕ) (h : p = n) (f : WithLp p (α × β)) :
     ‖f‖ = (‖f.fst‖ ^ n + ‖f.snd‖ ^ n) ^ (1 / (n : ℝ)) := by
   have := p.toReal_pos_iff_ne_top.mpr (ne_of_eq_of_ne h <| ENNReal.natCast_ne_top n)
-  simp [one_div, h, Real.rpow_natCast, ENNReal.toReal_natCast,
+  simp only [one_div, h, Real.rpow_natCast, ENNReal.toReal_natCast,
     prod_norm_eq_add this]
 
 variable [SeminormedAddCommGroup α] [SeminormedAddCommGroup β]
@@ -964,7 +964,7 @@ instance instProdNormSMulClass [SeminormedRing 𝕜] [Module 𝕜 α] [Module �
     [NormSMulClass 𝕜 α] [NormSMulClass 𝕜 β] : NormSMulClass 𝕜 (WithLp p (α × β)) :=
   .of_nnNorm_smul fun c f => by
     rcases p.dichotomy with (rfl | hp)
-    · simp [← prod_nnNorm_ofLp, WithLp.ofLp_smul, nnNorm_smul]
+    · simp only [← prod_nnNorm_ofLp, WithLp.ofLp_smul, nnNorm_smul]
     · have hp0 : 0 < p.toReal := zero_lt_one.trans_le hp
       have hpt : p ≠ ⊤ := p.toReal_pos_iff_ne_top.mp hp0
       rw [prod_nnNorm_eq_add hpt, prod_nnNorm_eq_add hpt, one_div, NNReal.rpow_inv_eq_iff hp0.ne',
@@ -1022,7 +1022,7 @@ lemma prod_norm_eq_add_idemFst [Fact (1 ≤ p)] (hp : 0 < p.toReal) (x : WithLp 
 
 lemma prod_norm_eq_idemFst_of_L1 (x : WithLp 1 (α × β)) : ‖x‖ = ‖idemFst x‖ + ‖idemSnd x‖ := by
   rw [prod_norm_eq_add_idemFst (lt_of_lt_of_eq zero_lt_one toReal_one.symm)]
-  simp [toReal_one, Real.rpow_one, ne_eq, one_ne_zero, not_false_eq_true, div_self]
+  simp only [toReal_one, Real.rpow_one, ne_eq, one_ne_zero, not_false_eq_true, div_self]
 
 end SeminormedAddCommGroup
 

@@ -82,7 +82,7 @@ variable {α β : Type*} [TopologicalSpace α] [PartialOrder α] [TopologicalSpa
 @[to_dual]
 theorem continuousWithinAt_Ioi_iff_Ici {a : α} {f : α → β} :
     ContinuousWithinAt f (Ioi a) a ↔ ContinuousWithinAt f (Ici a) a := by
-  simp [← Ici_sdiff_left, continuousWithinAt_sdiff_self]
+  simp only [← Ici_sdiff_left, continuousWithinAt_sdiff_self]
 
 @[to_dual]
 theorem continuousWithinAt_inter_Ioi_iff_Ici {a : α} {f : α → β} {s : Set α} :
@@ -143,7 +143,7 @@ lemma nhdsWithin_uIoo_right_le_nhdsNE {a b : α} : 𝓝[uIoo a b] b ≤ 𝓝[≠
 @[to_dual none]
 theorem continuousAt_iff_continuous_left_right {a : α} {f : α → β} :
     ContinuousAt f a ↔ ContinuousWithinAt f (Iic a) a ∧ ContinuousWithinAt f (Ici a) a := by
-  simp [ContinuousWithinAt, ContinuousAt, ← tendsto_sup, nhdsLE_sup_nhdsGE]
+  simp only [ContinuousWithinAt, ContinuousAt, ← tendsto_sup, nhdsLE_sup_nhdsGE]
 
 @[to_dual none]
 theorem continuousAt_iff_continuous_left'_right' {a : α} {f : α → β} :
@@ -155,7 +155,7 @@ theorem continuousAt_iff_continuous_left'_right' {a : α} {f : α → β} :
 theorem continuousWithinAt_iff_continuous_left_right {a : α} {f : α → β} :
     ContinuousWithinAt f s a ↔
       ContinuousWithinAt f (s ∩ Iic a) a ∧ ContinuousWithinAt f (s ∩ Ici a) a := by
-  simp [ContinuousWithinAt, ← tendsto_sup, nhdsWithinLE_sup_nhdsWithinGE]
+  simp only [ContinuousWithinAt, ← tendsto_sup, nhdsWithinLE_sup_nhdsWithinGE]
 
 @[to_dual none]
 theorem continuousWithinAt_iff_continuous_left'_right' {a : α} {f : α → β} :

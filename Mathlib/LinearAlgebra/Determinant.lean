@@ -214,7 +214,7 @@ theorem det_toLin (b : Basis ι R M) (f : Matrix ι ι R) :
 
 @[simp]
 theorem _root_.Matrix.det_mulVecLin (f : Matrix ι ι R) : f.mulVecLin.det = Matrix.det f := by
-  simp [← f.toLin'_apply', ← toLin_eq_toLin', det_toLin]
+  simp only [← f.toLin'_apply', ← toLin_eq_toLin', det_toLin]
 
 @[deprecated Matrix.det_mulVecLin +typeChanged (since := "2026-11-25")]
 theorem det_toLin' (f : Matrix ι ι R) : LinearMap.det (Matrix.toLin' f) = Matrix.det f := by
@@ -309,7 +309,7 @@ theorem det_conj {N : Type*} [AddCommGroup N] [Module A N] (f : M →ₗ[A] M) (
         contrapose H
         rcases H with ⟨s, ⟨b⟩⟩
         exact ⟨_, ⟨(b.map e.symm).reindexFinsetRange⟩⟩
-      simp [coe_det, H, H', MonoidHom.one_apply]
+      simp only [coe_det, H, H', MonoidHom.one_apply, dite_eq_right, not_false_eq_true]
 
 /-- If a linear map is invertible, so is its determinant. -/
 theorem isUnit_det {A : Type*} [CommRing A] [Module A M] (f : M →ₗ[A] M) (hf : IsUnit f) :
@@ -406,7 +406,7 @@ theorem det_pi [Module.Free R M] [Module.Finite R M] (f : ι → M →ₗ[R] M) 
       LinearMap.toMatrix_apply', LinearMap.coe_proj, Function.eval, Pi.single_apply]
     split_ifs with h
     · rw [h]
-    · simp [map_zero, Finsupp.coe_zero]
+    · simp only [map_zero, Finsupp.coe_zero, Pi.zero_apply]
   rw [this, Matrix.det_blockDiagonal]
 
 end LinearMap
@@ -587,7 +587,7 @@ theorem LinearMap.associated_det_comp_equiv {N : Type*} [AddCommGroup N] [Module
     Associated (LinearMap.det (f ∘ₗ ↑e)) (LinearMap.det (f ∘ₗ ↑e')) := by
   refine LinearMap.associated_det_of_eq_comp (e.trans e'.symm) _ _ ?_
   intro x
-  simp [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply,
     LinearEquiv.apply_symm_apply]
 
 namespace Module.Basis
@@ -599,7 +599,7 @@ nonrec def det : M [⋀^ι]→ₗ[R] R where
   toMultilinearMap :=
     MultilinearMap.mk' (fun v ↦ det (e.toMatrix v))
       (fun v i x y ↦ by
-        simp [e.toMatrix_update, map_add, Finsupp.coe_add, det_updateCol_add])
+        simp only [e.toMatrix_update, map_add, Finsupp.coe_add, det_updateCol_add])
       (fun u i c x ↦ by
         simp only [e.toMatrix_update, smul_eq_mul, map_smul]
         apply det_updateCol_smul)

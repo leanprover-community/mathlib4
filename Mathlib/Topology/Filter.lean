@@ -68,7 +68,7 @@ theorem isTopologicalBasis_Iic_principal :
 
 theorem isOpen_iff {s : Set (Filter α)} : IsOpen s ↔ ∃ T : Set (Set α), s = ⋃ t ∈ T, Iic (𝓟 t) :=
   isTopologicalBasis_Iic_principal.open_iff_eq_sUnion.trans <| by
-    simp [exists_subset_range_and_iff, sUnion_image, (· ∘ ·)]
+    simp only [exists_subset_range_and_iff, sUnion_image, (· ∘ ·)]
 
 theorem nhds_eq (l : Filter α) : 𝓝 l = l.lift' (Iic ∘ 𝓟) :=
   nhds_generateFrom.trans <| by
@@ -80,7 +80,7 @@ theorem nhds_eq' (l : Filter α) : 𝓝 l = l.lift' fun s => { l' | s ∈ l' } :
 
 protected theorem tendsto_nhds {la : Filter α} {lb : Filter β} {f : α → Filter β} :
     Tendsto f la (𝓝 lb) ↔ ∀ s ∈ lb, ∀ᶠ a in la, s ∈ f a := by
-  simp [nhds_eq', tendsto_lift', mem_ofPred_eq]
+  simp only [nhds_eq', tendsto_lift', mem_ofPred_eq]
 
 protected theorem HasBasis.nhds {l : Filter α} {p : ι → Prop} {s : ι → Set α} (h : HasBasis l p s) :
     HasBasis (𝓝 l) p fun i => Iic (𝓟 (s i)) := by
@@ -162,7 +162,7 @@ protected theorem closure_singleton (l : Filter α) : closure {l} = Ici l := by
 
 @[simp]
 theorem specializes_iff_le {l₁ l₂ : Filter α} : l₁ ⤳ l₂ ↔ l₁ ≤ l₂ := by
-  simp [specializes_iff_closure_subset, Filter.closure_singleton, Ici_subset_Ici]
+  simp only [specializes_iff_closure_subset, Filter.closure_singleton, Ici_subset_Ici]
 
 instance : T0Space (Filter α) :=
   ⟨fun _ _ h => (specializes_iff_le.1 h.specializes).antisymm
@@ -170,23 +170,23 @@ instance : T0Space (Filter α) :=
 
 @[to_dual]
 theorem nhds_atTop [Preorder α] : 𝓝 atTop = ⨅ x : α, 𝓟 (Iic (𝓟 (Ici x))) := by
-  simp [atTop, Filter.nhds_iInf, nhds_principal]
+  simp only [atTop, Filter.nhds_iInf, nhds_principal]
 
 @[to_dual]
 protected theorem tendsto_nhds_atTop_iff [Preorder β] {l : Filter α} {f : α → Filter β} :
     Tendsto f l (𝓝 atTop) ↔ ∀ y, ∀ᶠ a in l, Ici y ∈ f a := by
-  simp [nhds_atTop, tendsto_iInf, tendsto_principal, mem_Iic, le_principal_iff]
+  simp only [nhds_atTop, tendsto_iInf, tendsto_principal, mem_Iic, le_principal_iff]
 
 variable [TopologicalSpace X]
 
 theorem nhds_nhds (x : X) :
     𝓝 (𝓝 x) = ⨅ (s : Set X) (_ : IsOpen s) (_ : x ∈ s), 𝓟 (Iic (𝓟 s)) := by
-  simp [(nhds_basis_opens x).nhds.eq_biInf, iInf_and, @iInf_comm _ (_ ∈ _)]
+  simp only [(nhds_basis_opens x).nhds.eq_biInf, iInf_and, @iInf_comm _ (_ ∈ _)]
 
 theorem isInducing_nhds : IsInducing (𝓝 : X → Filter X) :=
   isInducing_iff_nhds.2 fun x =>
     (nhds_def' _).trans <| by
-      simp +contextual [nhds_nhds, comap_iInf, comap_principal,
+      simp +contextual only [nhds_nhds, comap_iInf, comap_principal,
         Iic_principal, preimage_ofPred_eq, ← mem_interior_iff_mem_nhds, ofPred_mem_eq,
         IsOpen.interior_eq]
 

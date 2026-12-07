@@ -61,13 +61,13 @@ theorem supportFinset_noncommProd {ι : Type*} {k : ι → Perm α} {s : Finset 
   | empty => simp
   | insert i s hi hrec =>
     have hs' : (s : Set ι).Pairwise fun i j ↦ Disjoint (k i) (k j) :=
-      hs.mono (by simp [Finset.coe_insert, Set.subset_insert])
+      hs.mono (by simp only [Finset.coe_insert, Set.subset_insert])
     rw [Finset.noncommProd_insert_of_notMem _ _ _ _ hi, Finset.biUnion_insert]
     rw [Equiv.Perm.Disjoint.supportFinset_mul, hrec hs']
     apply disjoint_noncommProd_right
     intro j hj
     apply hs _ _ (ne_of_mem_of_not_mem hj hi).symm <;>
-      simp [Finset.coe_insert, Set.mem_insert_iff, hj, or_true, true_or]
+      simp only [Finset.coe_insert, Set.mem_insert_iff, Finset.mem_coe, hj, or_true, true_or]
 
 @[deprecated (since := "2026-11-16")] alias support_noncommProd := supportFinset_noncommProd
 

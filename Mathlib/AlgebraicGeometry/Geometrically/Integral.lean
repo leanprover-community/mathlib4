@@ -116,7 +116,7 @@ instance [GeometricallyIntegral g] [Flat g] [UniversallyOpen g]
 
 lemma GeometricallyIntegral.iff_geometricallyIntegral_fiber :
     GeometricallyIntegral f ↔ ∀ s, GeometricallyIntegral (f.fiberToSpecResidueField s) := by
-  simp [GeometricallyIntegral.eq_geometrically,
+  simp only [GeometricallyIntegral.eq_geometrically,
     ← geometrically_iff_forall_fiberToSpecResidueField]
 
 end AlgebraicGeometry

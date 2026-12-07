@@ -252,15 +252,15 @@ theorem fderiv_apply_one_eq_deriv : (fderiv 𝕜 f x : 𝕜 → F) 1 = deriv f x
 @[simp]
 theorem fderiv_eq_smul_deriv (y : 𝕜) : (fderiv 𝕜 f x : 𝕜 → F) y = y • deriv f x := by
   rw [← fderiv_apply_one_eq_deriv, ← map_smul]
-  simp [smul_eq_mul, mul_one]
+  simp only [smul_eq_mul, mul_one]
 
 variable {s t : Set 𝕜}
 
 theorem derivWithin_congr_set' (y : 𝕜) (h : s =ᶠ[𝓝[{y}ᶜ] x] t) :
-    derivWithin f s x = derivWithin f t x := by simp [derivWithin, fderivWithin_congr_set' y h]
+    derivWithin f s x = derivWithin f t x := by simp only [derivWithin, fderivWithin_congr_set' y h]
 
 theorem derivWithin_congr_set (h : s =ᶠ[𝓝 x] t) : derivWithin f s x = derivWithin f t x := by
-  simp [derivWithin, fderivWithin_congr_set h]
+  simp only [derivWithin, fderivWithin_congr_set h]
 
 @[simp]
 theorem derivWithin_univ : derivWithin f univ = deriv f := by

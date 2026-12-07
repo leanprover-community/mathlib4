@@ -45,7 +45,7 @@ theorem take_zero (v : (i : Fin n) → α i) : take 0 n.zero_le v = fun i ↦ el
 theorem take_one {α : Fin (n + 1) → Sort*} (v : (i : Fin (n + 1)) → α i) :
     take 1 (Nat.le_add_left 1 n) v = (fun i => v (castLE (Nat.le_add_left 1 n) i)) := by
   ext i
-  simp [take]
+  simp only [take]
 
 @[simp]
 theorem take_eq_init {α : Fin (n + 1) → Sort*} (v : (i : Fin (n + 1)) → α i) :
@@ -67,7 +67,7 @@ theorem take_init {α : Fin (n + 1) → Sort*} (m : ℕ) (h : m ≤ n) (v : (i :
 theorem take_repeat {α : Type*} {n' : ℕ} (m : ℕ) (h : m ≤ n) (a : Fin n' → α) :
     take (m * n') (Nat.mul_le_mul_right n' h) (Fin.repeat n a) = Fin.repeat m a := by
   ext i
-  simp [take, repeat_apply, modNat, val_castLE]
+  simp only [take, repeat_apply, modNat, val_castLE]
 
 /-- Taking `m + 1` elements is equal to taking `m` elements and adding the `(m + 1)`th one. -/
 theorem take_succ_eq_snoc (m : ℕ) (h : m < n) (v : (i : Fin n) → α i) :
@@ -90,9 +90,9 @@ theorem take_update_of_lt (m : ℕ) (h : m ≤ n) (v : (i : Fin n) → α i) (i 
   ext j
   by_cases h' : j = i
   · rw [h']
-    simp [take, update_self]
+    simp only [take, update_self]
   · have : castLE h j ≠ castLE h i := by simp [h']
-    simp [take, update_of_ne h', update_of_ne this]
+    simp only [take, update_of_ne h', update_of_ne this]
 
 /-- `take` is the same after `update` for indices outside the range of `take`. -/
 @[simp]
@@ -103,7 +103,7 @@ theorem take_update_of_ge (m : ℕ) (h : m ≤ n) (v : (i : Fin n) → α i) (i 
     refine ne_of_val_ne ?_
     simp only [val_castLE]
     exact Nat.ne_of_lt (lt_of_lt_of_le j.isLt hi)
-  simp [take, update_of_ne this]
+  simp only [take, update_of_ne this]
 
 /-- Taking the first `m ≤ n` elements of an `addCases u v`, where `u` is an `n`-tuple, is the same
 as taking the first `m` elements of `u`. -/
@@ -130,7 +130,7 @@ theorem take_addCases_right {n' : ℕ} {motive : Fin (n + n') → Sort*} (m : �
   by_cases h' : i < n
   · simp only [h', ↓reduceDIte]
     congr
-  · simp [h', ↓reduceDIte, castLE, Fin.cast, eqRec_eq_cast]
+  · simp only [h', ↓reduceDIte, subNat, castLE, Fin.cast, eqRec_eq_cast]
 
 /-- Version of `take_addCases_right` that specializes `addCases` to `append`. -/
 theorem take_append_right {n' : ℕ} {α : Sort*} (m : ℕ) (h : m ≤ n') (u : (i : Fin n) → α)
@@ -152,7 +152,7 @@ theorem ofFn_take_get {α : Type*} {m : ℕ} (l : List α) (h : m ≤ l.length) 
 theorem get_take_eq_take_get_comp_cast {α : Type*} {m : ℕ} (l : List α) (h : m ≤ l.length) :
     (l.take m).get = take m h l.get ∘ Fin.cast (List.length_take_of_le h) := by
   ext i
-  simp [List.get_eq_getElem, List.getElem_take, comp_apply, take_apply, val_castLE, val_cast]
+  simp only [List.get_eq_getElem, List.getElem_take, comp_apply, take_apply, val_castLE, val_cast]
 
 /-- Alternative version of `take_eq_take_list_get` with `v : Fin n → α` instead of `l : List α`. -/
 theorem get_take_ofFn_eq_take_comp_cast {α : Type*} {m : ℕ} (v : Fin n → α) (h : m ≤ n) :

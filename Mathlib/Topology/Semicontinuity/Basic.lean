@@ -194,7 +194,7 @@ theorem LowerSemicontinuous.isOpen_preimage (hf : LowerSemicontinuous f) (y : β
 @[to_dual]
 theorem lowerSemicontinuousOn_iff_preimage_Ioi :
     LowerSemicontinuousOn f s ↔ ∀ b, ∃ u, IsOpen u ∧ s ∩ f ⁻¹' Set.Ioi b = s ∩ u := by
-  simp [← lowerSemicontinuous_restrict_iff, domRestrict_eq,
+  simp only [← lowerSemicontinuous_restrict_iff, domRestrict_eq,
     lowerSemicontinuous_iff_isOpen_preimage, preimage_comp, isOpen_induced_iff,
     Subtype.preimage_coe_eq_preimage_coe_iff, eq_comm]
 
@@ -237,7 +237,7 @@ variable [LinearOrder γ]
 theorem lowerSemicontinuous_iff_isClosed_preimage {f : α → γ} :
     LowerSemicontinuous f ↔ ∀ y, IsClosed (f ⁻¹' Iic y) := by
   rw [lowerSemicontinuous_iff_isOpen_preimage]
-  simp [← isOpen_compl_iff, ← preimage_compl, compl_Iic]
+  simp only [← isOpen_compl_iff, ← preimage_compl, compl_Iic]
 
 @[to_dual]
 theorem LowerSemicontinuous.isClosed_preimage {f : α → γ} (hf : LowerSemicontinuous f) (y : γ) :
@@ -247,7 +247,7 @@ theorem LowerSemicontinuous.isClosed_preimage {f : α → γ} (hf : LowerSemicon
 @[to_dual]
 theorem lowerSemicontinuousOn_iff_preimage_Iic {f : α → γ} :
     LowerSemicontinuousOn f s ↔ ∀ b, ∃ v, IsClosed v ∧ s ∩ f ⁻¹' Set.Iic b = s ∩ v := by
-  simp [← lowerSemicontinuous_restrict_iff, domRestrict_eq,
+  simp only [← lowerSemicontinuous_restrict_iff, domRestrict_eq,
       lowerSemicontinuous_iff_isClosed_preimage, preimage_comp,
       isClosed_induced_iff, Subtype.preimage_coe_eq_preimage_coe_iff, eq_comm]
 
@@ -304,7 +304,7 @@ alias ⟨LowerSemicontinuousAt.le_liminf, _⟩ := lowerSemicontinuousAt_iff_le_l
 @[to_dual upperSemicontinuous_iff_limsup_le]
 theorem lowerSemicontinuous_iff_le_liminf {f : α → γ} :
     LowerSemicontinuous f ↔ ∀ x, f x ≤ liminf f (𝓝 x) := by
-  simp [← lowerSemicontinuousAt_iff_le_liminf, lowerSemicontinuous_iff]
+  simp only [← lowerSemicontinuousAt_iff_le_liminf, lowerSemicontinuous_iff]
 
 @[to_dual limsup_le]
 alias ⟨LowerSemicontinuous.le_liminf, _⟩ := lowerSemicontinuous_iff_le_liminf
@@ -312,7 +312,7 @@ alias ⟨LowerSemicontinuous.le_liminf, _⟩ := lowerSemicontinuous_iff_le_limin
 @[to_dual upperSemicontinuousOn_iff_limsup_le]
 theorem lowerSemicontinuousOn_iff_le_liminf {f : α → γ} :
     LowerSemicontinuousOn f s ↔ ∀ x ∈ s, f x ≤ liminf f (𝓝[s] x) := by
-  simp [← lowerSemicontinuousWithinAt_iff_le_liminf, lowerSemicontinuousOn_iff]
+  simp only [← lowerSemicontinuousWithinAt_iff_le_liminf, lowerSemicontinuousOn_iff]
 
 @[to_dual limsup_le]
 alias ⟨LowerSemicontinuousOn.le_liminf, _⟩ := lowerSemicontinuousOn_iff_le_liminf

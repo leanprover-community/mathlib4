@@ -102,7 +102,7 @@ lemma signVariations_cons_cons_of_ne_zero {a b : α} (as : List α) (ha : a ≠ 
 /-- `signVariations` only depends on the signs of the entries. -/
 lemma signVariations_congr {β : Type*} [Zero β] [LinearOrder β] {l₁ : List α} {l₂ : List β}
     (h : l₁.map sign = l₂.map sign) : signVariations l₁ = signVariations l₂ := by
-  simp [signVariations, h]
+  simp only [signVariations, h]
 
 /-- `signVariations` is invariant under any map that preserves signs (e.g. casts). -/
 lemma signVariations_map {β : Type*} [Zero β] [LinearOrder β] {f : α → β}
@@ -120,7 +120,7 @@ lemma signVariations_cons_replicate_zero_append (a : α) (n : ℕ) (l : List α)
     signVariations (a :: (replicate n 0 ++ l)) = signVariations (a :: l) := by
   have h : ((replicate n (0 : α) ++ l).map sign).filter (· ≠ 0) = (l.map sign).filter (· ≠ 0) := by
     simp [filter_append]
-  simp [signVariations, map_cons, filter_cons]
+  simp only [signVariations, map_cons, filter_cons, h]
 
 /-- A list whose only nonzero entry is the head has no sign variations. -/
 @[simp]

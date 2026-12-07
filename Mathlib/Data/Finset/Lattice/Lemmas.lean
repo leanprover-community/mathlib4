@@ -79,7 +79,7 @@ theorem union_insert (a : α) (s t : Finset α) : s ∪ insert a t = insert a (s
 
 theorem insert_union_distrib (a : α) (s t : Finset α) :
     insert a (s ∪ t) = insert a s ∪ insert a t := by
-  simp [insert_union, union_insert]
+  simp only [insert_union, union_insert, insert_idem]
 
 /-- To prove a relation on pairs of `Finset X`, it suffices to show that it is
   * symmetric,
@@ -109,7 +109,7 @@ theorem insert_inter_of_mem {s₁ s₂ : Finset α} {a : α} (h : a ∈ s₂) :
     insert a s₁ ∩ s₂ = insert a (s₁ ∩ s₂) :=
   ext fun x => by
     have : x = a ∨ x ∈ s₂ ↔ x ∈ s₂ := or_iff_right_of_imp <| by rintro rfl; exact h
-    simp [mem_inter, mem_insert, or_and_left, this]
+    simp only [mem_inter, mem_insert, or_and_left, this]
 
 @[simp]
 theorem inter_insert_of_mem {s₁ s₂ : Finset α} {a : α} (h : a ∈ s₁) :
@@ -120,7 +120,7 @@ theorem insert_inter_of_notMem {s₁ s₂ : Finset α} {a : α} (h : a ∉ s₂)
     insert a s₁ ∩ s₂ = s₁ ∩ s₂ :=
   ext fun x => by
     have : ¬(x = a ∧ x ∈ s₂) := by rintro ⟨rfl, H⟩; exact h H
-    simp [mem_inter, mem_insert, or_and_right, this, false_or]
+    simp only [mem_inter, mem_insert, or_and_right, this, false_or]
 
 @[simp]
 theorem inter_insert_of_notMem {s₁ s₂ : Finset α} {a : α} (h : a ∉ s₁) :

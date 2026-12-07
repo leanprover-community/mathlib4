@@ -84,12 +84,12 @@ def toMvPolynomial (M : Matrix m n R) (i : m) : MvPolynomial n R :=
 
 lemma toMvPolynomial_eval_eq_apply (M : Matrix m n R) (i : m) (c : n → R) :
     eval c (M.toMvPolynomial i) = (M *ᵥ c) i := by
-  simp [toMvPolynomial, map_sum, eval_monomial, pow_zero, Finsupp.prod_single_index, pow_one,
+  simp only [toMvPolynomial, map_sum, eval_monomial, pow_zero, Finsupp.prod_single_index, pow_one,
     mulVec, dotProduct]
 
 lemma toMvPolynomial_map (f : R →+* S) (M : Matrix m n R) (i : m) :
     (M.map f).toMvPolynomial i = MvPolynomial.map f (M.toMvPolynomial i) := by
-  simp [toMvPolynomial, map_apply, map_sum, map_monomial]
+  simp only [toMvPolynomial, map_apply, map_sum, map_monomial]
 
 lemma toMvPolynomial_isHomogeneous (M : Matrix m n R) (i : m) :
     (M.toMvPolynomial i).IsHomogeneous 1 := by
@@ -105,26 +105,26 @@ lemma toMvPolynomial_totalDegree_le (M : Matrix m n R) (i : m) :
 @[simp]
 lemma toMvPolynomial_constantCoeff (M : Matrix m n R) (i : m) :
     constantCoeff (M.toMvPolynomial i) = 0 := by
-  simp [toMvPolynomial, ← C_mul_X_eq_monomial, map_sum, map_mul, constantCoeff_X,
+  simp only [toMvPolynomial, ← C_mul_X_eq_monomial, map_sum, map_mul, constantCoeff_X,
     mul_zero, Finset.sum_const_zero]
 
 @[simp]
 lemma toMvPolynomial_zero : (0 : Matrix m n R).toMvPolynomial = 0 := by
-  ext; simp [toMvPolynomial, Matrix.zero_apply, map_zero, Finset.sum_const_zero]
+  ext; simp only [toMvPolynomial, Matrix.zero_apply, map_zero, Finset.sum_const_zero, Pi.zero_apply]
 
 @[simp]
 lemma toMvPolynomial_one [DecidableEq n] : (1 : Matrix n n R).toMvPolynomial = X := by
   ext i : 1
   rw [toMvPolynomial, Finset.sum_eq_single i]
-  · simp [one_apply_eq, ← C_mul_X_eq_monomial, C_1, one_mul]
+  · simp only [one_apply_eq, ← C_mul_X_eq_monomial, C_1, one_mul]
   · rintro j - hj
-    simp [one_apply_ne hj.symm, map_zero]
+    simp only [one_apply_ne hj.symm, map_zero]
   · grind
 
 lemma toMvPolynomial_add (M N : Matrix m n R) :
     (M + N).toMvPolynomial = M.toMvPolynomial + N.toMvPolynomial := by
   ext i : 1
-  simp [toMvPolynomial, Matrix.add_apply, map_add, Finset.sum_add_distrib, Pi.add_apply]
+  simp only [toMvPolynomial, Matrix.add_apply, map_add, Finset.sum_add_distrib, Pi.add_apply]
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma toMvPolynomial_mul (M : Matrix m n R) (N : Matrix n o R) (i : m) :
@@ -168,7 +168,7 @@ open Algebra.TensorProduct in
 lemma toMvPolynomial_baseChange (f : M₁ →ₗ[R] M₂) (i : ι₂) (A : Type*) [CommRing A] [Algebra R A] :
     (f.baseChange A).toMvPolynomial (basis A b₁) (basis A b₂) i =
       MvPolynomial.map (algebraMap R A) (f.toMvPolynomial b₁ b₂ i) := by
-  simp [toMvPolynomial, toMatrix_baseChange, Matrix.toMvPolynomial_map]
+  simp only [toMvPolynomial, toMatrix_baseChange, Matrix.toMvPolynomial_map]
 
 lemma toMvPolynomial_isHomogeneous (f : M₁ →ₗ[R] M₂) (i : ι₂) :
     (f.toMvPolynomial b₁ b₂ i).IsHomogeneous 1 :=
@@ -189,7 +189,7 @@ lemma toMvPolynomial_zero : (0 : M₁ →ₗ[R] M₂).toMvPolynomial b₁ b₂ =
 
 @[simp]
 lemma toMvPolynomial_id : (id : M₁ →ₗ[R] M₁).toMvPolynomial b₁ b₁ = X := by
-  unfold toMvPolynomial; simp [Matrix.toMvPolynomial_one]
+  unfold toMvPolynomial; simp only [toMatrix_id, Matrix.toMvPolynomial_one]
 
 lemma toMvPolynomial_add (f g : M₁ →ₗ[R] M₂) :
     (f + g).toMvPolynomial b₁ b₂ = f.toMvPolynomial b₁ b₂ + g.toMvPolynomial b₁ b₂ := by
@@ -251,8 +251,8 @@ lemma polyCharpolyAux_baseChange (A : Type*) [CommRing A] [Algebra R A] :
   congr 1
   apply MvPolynomial.ringHom_ext
   · intro r
-    simp [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply,
-      map_C, algebraMap_eq]
+    simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply,
+      map_C, aeval_C, algebraMap_eq]
   · rintro ij
     simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply, map_X, aeval_X]
     rw [toMvPolynomial_comp _ (basis A (Basis.end bₘ)), ← toMvPolynomial_baseChange]
@@ -309,8 +309,8 @@ lemma polyCharpolyAux_map_eval [Module.Finite R M] [Module.Free R M]
     (x : ι → R) :
     (polyCharpolyAux φ b bₘ).map (MvPolynomial.eval x) =
       (φ (b.repr.symm (Finsupp.equivFunOnFinite.symm x))).charpoly := by
-  simp [← polyCharpolyAux_map_eq_charpoly φ b bₘ,
-    Finsupp.equivFunOnFinite, Finsupp.coe_mk]
+  simp only [← polyCharpolyAux_map_eq_charpoly φ b bₘ, LinearEquiv.apply_symm_apply,
+    Finsupp.equivFunOnFinite, Equiv.coe_fn_symm_mk, Finsupp.coe_mk]
 
 open Algebra.TensorProduct TensorProduct in
 lemma polyCharpolyAux_map_aeval
@@ -552,7 +552,7 @@ lemma exists_isNilRegular_of_finrank_le_card (h : finrank R M ≤ #R) :
     by_contra! h₀
     apply polyCharpoly_coeff_nilRank_ne_zero φ b
     apply aux.eq_zero_of_forall_eval_eq_zero_of_le_card h₀ (le_trans _ h)
-    simp [n, finrank_eq_card_chooseBasisIndex, Nat.cast_le]
+    simp only [n, finrank_eq_card_chooseBasisIndex, Nat.cast_le, Nat.sub_le]
   let c := Finsupp.equivFunOnFinite.symm x
   use b.repr.symm c
   rwa [isNilRegular_iff_coeff_polyCharpoly_nilRank_ne_zero _ b, LinearEquiv.apply_symm_apply]

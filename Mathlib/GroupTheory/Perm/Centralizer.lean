@@ -241,7 +241,7 @@ theorem injective : Function.Injective a := by
   simp only [Disjoint, not_forall, not_or]
   use a c
   conv_rhs => rw [h]
-  simp [← Perm.mem_supportFinset_iff, a.mem_supportFinset_self c, a.mem_supportFinset_self d,
+  simp only [← Perm.mem_supportFinset_iff, a.mem_supportFinset_self c, a.mem_supportFinset_self d,
     and_self]
 
 theorem cycleOf_eq : g.cycleOf (a c) = c :=
@@ -306,7 +306,7 @@ theorem ofPermHomFun_apply_mem_supportFinset_cycle_iff {x : α} {c : g.cycleFact
   rcases mem_fixedPoints_or_exists_zpow_eq a x with (hx | ⟨d, hd, m, hm⟩)
   · simp only [ofPermHomFun_apply_of_mem_fixedPoints a τ hx]
     suffices ∀ (d : g.cycleFactorsFinset), x ∉ (d : Perm α).supportFinset by
-      simp [this]
+      simp only [this]
     intro d hx'
     rw [Function.mem_fixedPoints_iff, ← notMem_supportFinset_iff] at hx
     apply hx
@@ -324,7 +324,7 @@ theorem ofPermHomFun_apply_mem_supportFinset_cycle_iff {x : α} {c : g.cycleFact
           intro h'; apply h
           simpa only [Subtype.coe_inj, EmbeddingLike.apply_eq_iff_eq] using h')
       rw [disjoint_iff_disjoint_supportFinset, Finset.disjoint_right] at H H'
-      simp [H hd, H' (mem_supportFinset_self a _)]
+      simp only [H hd, H' (mem_supportFinset_self a _)]
 
 @[deprecated (since := "2026-11-16")] alias ofPermHomFun_apply_mem_support_cycle_iff :=
     ofPermHomFun_apply_mem_supportFinset_cycle_iff
@@ -345,7 +345,7 @@ theorem ofPermHomFun_commute_zpow_apply (x : α) (j : ℤ) :
 theorem ofPermHomFun_mul (σ τ : range_toPermHom' g) (x) :
     ofPermHomFun a (σ * τ) x = (ofPermHomFun a σ) (ofPermHomFun a τ x) := by
   rcases mem_fixedPoints_or_exists_zpow_eq a x with (hx | ⟨c, hc, m, hm⟩)
-  · simp [ofPermHomFun_apply_of_mem_fixedPoints a _ hx]
+  · simp only [ofPermHomFun_apply_of_mem_fixedPoints a _ hx]
   · simp only [ofPermHomFun_apply_of_cycleOf_mem a _ hc hm]
     rw [ofPermHomFun_apply_of_cycleOf_mem a _ _ rfl]
     · rfl
@@ -420,8 +420,8 @@ on `range_toPermHom' g` -/
 noncomputable def toCentralizer :
     range_toPermHom' g →* centralizer {g} where
   toFun τ := ⟨ofPermHom a τ, ofPermHom_mem_centralizer a τ⟩
-  map_one' := by simp [map_one, mk_eq_one]
-  map_mul' σ τ := by simp [map_mul, MulMemClass.mk_mul_mk]
+  map_one' := by simp only [map_one, mk_eq_one]
+  map_mul' σ τ := by simp only [map_mul, MulMemClass.mk_mul_mk]
 
 theorem toCentralizer_apply (x) : (toCentralizer a τ : Perm α) x = ofPermHomFun a τ x := rfl
 
@@ -467,7 +467,7 @@ theorem mem_range_toPermHom_iff' {τ} : τ ∈ (toPermHom g).range ↔
     (fun (c : g.cycleFactorsFinset) ↦ #c.val.supportFinset) ∘ τ =
       fun (c : g.cycleFactorsFinset) ↦ #c.val.supportFinset := by
   rw [mem_range_toPermHom_iff, funext_iff]
-  simp [Subtype.forall, Function.comp_apply]
+  simp only [Subtype.forall, Function.comp_apply]
 
 /-- Computes the range of `Equiv.Perm.toPermHom g` -/
 theorem range_toPermHom_eq_range_toPermHom' :
@@ -489,7 +489,7 @@ theorem nat_card_range_toPermHom :
     ext n
     simp only [Finset.mem_image, Finset.mem_attach,
         true_and, Subtype.exists, exists_prop, Multiset.mem_toFinset]
-    simp [cycleType_def, Function.comp_apply, Multiset.mem_map, Finset.mem_val]
+    simp only [cycleType_def, Function.comp_apply, Multiset.mem_map, Finset.mem_val]
   simp only [Fintype.card_eq_nat_card]
   congr
   ext

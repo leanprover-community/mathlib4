@@ -799,8 +799,8 @@ lemma toClass_injective : Function.Injective <| toClass (W := W) := by
   · exact CoordinateRing.mk_XYIdeal'_neg_mul h
 
 instance : AddCommSemigroup W.Point where
-  add_comm _ _ := toClass_injective <| by simp [map_add, add_comm]
-  add_assoc _ _ _ := toClass_injective <| by simp [map_add, add_assoc]
+  add_comm _ _ := toClass_injective <| by simp only [map_add, add_comm]
+  add_assoc _ _ _ := toClass_injective <| by simp only [map_add, add_assoc]
 
 instance : AddCommGroup W.Point where
   nsmul := nsmulBinRec
@@ -924,12 +924,12 @@ lemma xRep_add_self_of_Y_ne {x y : F} (h : W.Nonsingular x y) (hn : y ≠ W.negY
     (some x y h + some x y h).xRep =
       ![(x ^ 4 - W.b₄ * x ^ 2 - 2 * W.b₆ * x - W.b₈) /
         (4 * x ^ 3 + W.b₂ * x ^ 2 + 2 * W.b₄ * x + W.b₆), 1] := by
-  simp [add_self_of_Y_ne hn, ← addX_self_of_Y_ne h.1 hn, xRep_some]
+  simp only [add_self_of_Y_ne hn, ← addX_self_of_Y_ne h.1 hn, xRep_some]
 
 /-- We give an explicit expression for `xRep` of `P + P` when `P ≠ 0` and `2*P = 0`. -/
 lemma xRep_add_self_of_Y_eq {x y : F} (h : W.Nonsingular x y) (hn : y = W.negY x y) :
     (some x y h + some x y h).xRep = ![1, 0] := by
-  simp [add_self_of_Y_eq hn, xRep_zero]
+  simp only [add_self_of_Y_eq hn, xRep_zero]
 
 /-- We give an explicit expression for `xRep` of `P + Q` when `P ≠ ±Q`. -/
 lemma xRep_add_of_X_ne {xP yP xQ yQ : F} (hP : W.Nonsingular xP yP)
