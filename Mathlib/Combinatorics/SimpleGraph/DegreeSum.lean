@@ -20,6 +20,8 @@ a corollary, is that the number of odd-degree vertices is even.
 
 - `SimpleGraph.sum_degrees_eq_twice_card_edges` is the degree-sum formula.
 - `SimpleGraph.even_card_odd_degree_vertices` is the handshaking lemma.
+- `SimpleGraph.IsRegularOfDegree.even_card_of_odd` is that a regular graph of odd degree has
+  an even number of vertices.
 - `SimpleGraph.odd_card_odd_degree_vertices_ne` is that the number of odd-degree
   vertices different from a given odd-degree vertex is odd.
 - `SimpleGraph.exists_ne_odd_degree_of_exists_odd_degree` is that the existence of an
@@ -118,6 +120,24 @@ theorem sum_degrees_support_eq_twice_card_edges :
   intro v hv
   rw [degree_eq_zero_iff_notMem_support]
   rwa [mem_compl, Set.mem_toFinset] at hv
+
+variable {G} {d : ℕ}
+
+/-- The degree-sum formula for a `d`-regular graph: the number of vertices times `d` is twice
+the number of edges. -/
+theorem IsRegularOfDegree.card_mul_eq_two_mul_card_edgeFinset (hd : G.IsRegularOfDegree d) :
+    Fintype.card V * d = 2 * #G.edgeFinset := by
+  simp [← sum_degrees_eq_twice_card_edges, hd.degree_eq]
+
+/-- In a `d`-regular graph, the number of vertices times `d` is even. -/
+theorem IsRegularOfDegree.even_card_mul (hd : G.IsRegularOfDegree d) :
+    Even (Fintype.card V * d) :=
+  hd.card_mul_eq_two_mul_card_edgeFinset ▸ even_two_mul _
+
+/-- A regular graph of odd degree has an even number of vertices. -/
+theorem IsRegularOfDegree.even_card_of_odd (hd : G.IsRegularOfDegree d) (h : Odd d) :
+    Even (Fintype.card V) :=
+  (Nat.even_mul.mp hd.even_card_mul).resolve_right (Nat.not_even_iff_odd.mpr h)
 
 end DegreeSum
 
