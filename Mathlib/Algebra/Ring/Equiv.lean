@@ -136,7 +136,7 @@ instance : RingEquivClass (R ≃+* S) R S where
 
 @[simp]
 protected theorem coe_ofClass {F : Type*} [EquivLike F R S] [RingEquivClass F R S] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(RingEquiv.ofClass f) = f := rfl
 
 /-- Two ring isomorphisms agree if they are defined by the same underlying function. -/
 @[ext]

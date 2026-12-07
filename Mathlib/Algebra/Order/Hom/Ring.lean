@@ -85,7 +85,7 @@ variable [FunLike F α β]
 
 /-- Turn an element of a type `F` satisfying `OrderHomClass F α β` and `RingHomClass F α β`
 into an actual `OrderRingHom`. -/
-def OrderRingHom.ofClass [NonAssocSemiring α] [Preorder α] [NonAssocSemiring β]
+protected def OrderRingHom.ofClass [NonAssocSemiring α] [Preorder α] [NonAssocSemiring β]
     [Preorder β] [OrderHomClass F α β] [RingHomClass F α β] (f : F) : α →+*o β :=
   { (f : α →+* β) with monotone' := OrderHomClass.monotone f }
 
@@ -99,7 +99,7 @@ variable [EquivLike F α β]
 
 /-- Turn an element of a type `F` satisfying `OrderIsoClass F α β` and `RingEquivClass F α β`
 into an actual `OrderRingIso`. -/
-def OrderRingIso.ofClass [Mul α] [Add α] [LE α] [Mul β] [Add β] [LE β]
+protected def OrderRingIso.ofClass [Mul α] [Add α] [LE α] [Mul β] [Add β] [LE β]
     [OrderIsoClass F α β] [RingEquivClass F α β] (f : F) : α ≃+*o β :=
   { RingEquiv.ofClass f with map_le_map_iff' := map_le_map_iff f }
 

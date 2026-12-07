@@ -181,7 +181,7 @@ initialize_simps_projections TopHom (toFun → apply)
 initialize_simps_projections BotHom (toFun → apply)
 
 @[to_dual (attr := simp)]
-protected theorem coe_ofClass [TopHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+protected theorem coe_ofClass [TopHomClass F α β] (f : F) : ⇑(TopHom.ofClass f) = f := rfl
 
 @[to_dual (attr := ext)]
 theorem ext {f g : TopHom α β} (h : ∀ a, f a = g a) : f = g :=
@@ -373,7 +373,8 @@ instance : BoundedOrderHomClass (BoundedOrderHom α β) α β where
   map_bot f := f.map_bot'
 
 @[simp]
-protected theorem coe_ofClass [BoundedOrderHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+protected theorem coe_ofClass [BoundedOrderHomClass F α β] (f : F) :
+    ⇑(BoundedOrderHom.ofClass f) = f := rfl
 
 @[ext]
 theorem ext {f g : BoundedOrderHom α β} (h : ∀ a, f a = g a) : f = g :=

@@ -179,7 +179,7 @@ instance : SupHomClass (SupHom α β) α β where
   map_sup := SupHom.map_sup'
 
 @[to_dual (attr := simp)]
-protected lemma coe_ofClass [SupHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+protected lemma coe_ofClass [SupHomClass F α β] (f : F) : ⇑(SupHom.ofClass f) = f := rfl
 
 @[to_dual (attr := simp)] lemma toFun_eq_coe (f : SupHom α β) : f.toFun = f := rfl
 
@@ -381,7 +381,7 @@ instance : LatticeHomClass (LatticeHom α β) α β where
   map_inf f := f.map_inf'
 
 @[simp]
-protected lemma coe_ofClass [LatticeHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+protected lemma coe_ofClass [LatticeHomClass F α β] (f : F) : ⇑(LatticeHom.ofClass f) = f := rfl
 
 lemma toFun_eq_coe (f : LatticeHom α β) : f.toFun = f := rfl
 
