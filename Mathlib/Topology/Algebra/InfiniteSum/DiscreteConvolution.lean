@@ -73,22 +73,15 @@ Precedence design: `f:68` and `g:67` gives right associativity (`f ⋆ g ⋆ h` 
 
 ## TODO
 
-* Prove associativity when `M` has `Finset.HasMulAntidiagonal`, without the summability,
-  continuity and separation hypotheses of `convolution_assoc`. For `ringConvolution` over a
-  `Semiring` it follows from `mul_assoc` in `TotalMonoidAlgebra`.
-* Relate discrete convolution to the coefficients of products in `MonoidAlgebra`,
-  `TotalMonoidAlgebra`, `HahnSeries` and `PowerSeries` (the Cauchy product of sequences), and to
-  Dirichlet convolution of `ArithmeticFunction`. Compare `addConvolution` with
-  `MeasureTheory.convolution` for the counting measure on a countable additive commutative group.
-* Prove the Cauchy product formula `(∑' a, f a) * ∑' b, g b = ∑' x, (f ⋆ᵣ g) x` under
-  summability hypotheses; its additive version generalizes
-  `Summable.tsum_mul_tsum_eq_tsum_sum_antidiagonal` from additive commutative monoids with
-  `Finset.HasAntidiagonal` to arbitrary additive monoids.
-* Construct normed algebras under convolution on weighted `ℓ^p` spaces for `1 ≤ p < ∞`: if the
-  weight `w` is positive and the `ℓ^q` norm of `(a, b) ↦ w x / (w a * w b)` on `mulFiber x` is at
-  most `K` for every `x`, where `1 / p + 1 / q = 1`, then `K` times the `ℓ^p` norm of
-  `x ↦ w x * ‖f x‖` is submultiplicative for convolution. For `p = 1` the condition is
-  `w (a * b) ≤ K * w a * w b`, which holds for `w = 1`.
+* Prove associativity for finite fibers (`Finset.HasMulAntidiagonal`), with no summability
+  or continuity assumptions. Reuse `TotalMonoidAlgebra` for semiring multiplication.
+* Relate discrete convolution to multiplication in `MonoidAlgebra`, `TotalMonoidAlgebra`,
+  `PowerSeries` and `HahnSeries`, to Dirichlet convolution of `ArithmeticFunction`, and to
+  `MeasureTheory.convolution` for the counting measure.
+* Extend the Cauchy product formula for infinite sums to arbitrary index monoids
+  under suitable summability assumptions.
+* Build convolution algebras on weighted `ℓ^p` spaces for `1 ≤ p < ∞`,
+  starting with `ℓ¹` and submultiplicative weights.
 -/
 
 @[expose] public section
