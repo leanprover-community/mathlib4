@@ -31,7 +31,7 @@ open CategoryTheory Simplicial MonoidalCategory CartesianMonoidalCategory Functo
 
 namespace innerHornRetract
 
-/-- The first coordinate of the underlying section on vertices. -/
+/-- Auxiliary definition for `SSet.innerHornRetract.retract`. -/
 def s₀ {n : ℕ} (i : Fin (n + 1)) : Fin (n + 1) →o Fin 3 where
   toFun j := if j < i then 0 else if j = i then 1 else 2
   monotone' _ _ _ := by grind
@@ -41,14 +41,21 @@ lemma stdSimplex_map_s₀_app_apply {n : ℕ} (i : Fin (n + 1)) {d : ℕ}
     (stdSimplex.{u}.map (SimplexCategory.Hom.mk (s₀ i))).app (Opposite.op ⦋d⦌) x j =
       if x j < i then 0 else if x j = i then 1 else 2 := rfl
 
-/-- The underlying retraction on vertices. -/
+/-- Auxiliary definition for `SSet.innerHornRetract.retract`. -/
 def r₀ {n : ℕ} (i : Fin (n + 1)) : Fin 3 × Fin (n + 1) →o Fin (n + 1) where
   toFun p := if (p.2 < i ∧ p.1 = 0) ∨ (i < p.2 ∧ p.1 = 2) then p.2 else i
   monotone' := by
     rintro ⟨k, j⟩ ⟨k', j'⟩ ⟨hk, hj⟩
     grind
 
-/-- The retract of standard simplices underlying the retract of the horn inclusions. -/
+/-- For any vertex `i` of `Δ[n]`, the following maps make `Δ[n]` a retract of `Δ[2] ⊗ Δ[n]`.
+
+The section sends a vertex `j` to `(0, j)` if `j < i`, `(1, j)` if `j = i`, and `(2, j)` if `i < j`.
+The retraction sends `(k, j)` to `j` if `k = 0` and `j < i` or if `k = 2` and `i < j`, and
+`(k, j)` to `i` otherwise.
+
+The composition returns the second coordinate `j` if `j < i` or `i < j`, and returns `i` if `j = i`,
+so this is the identity on `Δ[n]`. -/
 def retract {n : ℕ} (i : Fin (n + 1)) : Retract (Δ[n] : SSet.{u}) (Δ[2] ⊗ Δ[n]) where
   i := lift (stdSimplex.map (SimplexCategory.Hom.mk (s₀ i))) (𝟙 _)
   r := prodStdSimplex.toStdSimplex (r₀ i)
@@ -60,7 +67,20 @@ def retract {n : ℕ} (i : Fin (n + 1)) : Retract (Δ[n] : SSet.{u}) (Δ[2] ⊗ 
 end innerHornRetract
 
 open innerHornRetract in
-/-- An inner horn inclusion `Λ[n, i].ι` is a retract of `(Λ[2, 1].unionProd Λ[n, i]).ι`. -/
+/-- If `0 < i < n`, the horn inclusion `Λ[n, i].ι` is a retract of `(Λ[2, 1].unionProd Λ[n, i]).ι`.
+
+The section and retraction in `SSet.innerHornRetract.retract` restrict:
+A simplex lies in `Λ[n, i]` iff it omits some vertex `a ≠ i`, and the section sends each
+vertex `j` of the simplex to a pair with second coordinate `j`. The second coordinates therefore
+omit `a`, so the image lies in `Λ[2, 1].unionProd Λ[n, i]`.
+
+A simplex lies in `Λ[2, 1].unionProd Λ[n, i]` iff at least one of the following holds:
+* The second coordinates omit some `a ≠ i`, so `j ≠ a` for every vertex `(k, j)` of the simplex.
+  Both possible outputs `j` and `i` differ from `a`, so the image omits `a`.
+* The first coordinates omit `0`. Only `(0, 0)` maps to `0`, so the image omits `0`.
+* The first coordinates omit `2`. Only `(2, n)` maps to `n`, so the image omits `n`.
+
+In each case the retraction omits a vertex other than `i`, so its image lies in `Λ[n, i]`. -/
 noncomputable def innerHornRetract {n : ℕ} (i : Fin (n + 1))
     (h0 : 0 < i) (hn : i < Fin.last n) :
     RetractArrow Λ[n, i].ι (Λ[2, 1].unionProd Λ[n, i]).ι := by
