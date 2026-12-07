@@ -295,19 +295,17 @@ noncomputable def isoRightDerivedObj (n : ℕ) :
 @[reassoc]
 lemma toRightDerivedZero_app_isoRightDerivedObj_hom :
     F.toRightDerivedZero.app X ≫ (I.isoRightDerivedObj F 0).hom =
-    (HomologicalComplex.liftCycles _ (F.map (by exact I.ι.f 0)) 1 (by simp)
-      (by simp [← Functor.map_comp]) ≫
-    ((F.mapHomologicalComplex _).obj I.cocomplex).homologyπ 0) := by
+      (HomologicalComplex.singleObjHomologySelfIso _ _ _).inv ≫
+        HomologicalComplex.homologyMap
+          ((HomologicalComplex.singleMapHomologicalComplex F (.up ℕ) 0).inv.app X) _ ≫
+        HomologicalComplex.homologyMap ((F.mapHomologicalComplex _).map I.ι) 0 := by
   dsimp [Functor.toRightDerivedZero, isoRightDerivedObj]
   simp only [Category.comp_id, Functor.map_id, Category.id_comp, ← Functor.map_comp, Category.assoc,
     isoPlusQ_hom, Functor.comp_obj, HomologicalComplex.homologyMapIso_inv,
     NatTrans.naturality_assoc, ObjectProperty.ι_obj, Functor.comp_map, ObjectProperty.ι_map,
     ← Functor.map_comp_assoc, ← ObjectProperty.FullSubcategory.comp_hom_assoc,
     Iso.hom_inv_id_app_assoc, ← dsimp% F.rightDerivedFunctorPlusUnit.naturality_assoc I.ιPlus,
-    IsIso.hom_inv_id, Iso.hom_inv_id,
-    ← cancel_mono (((F.mapHomologicalComplex (.up ℕ)).obj I.cocomplex).extendHomologyIso
-      ComplexShape.embeddingUpNat (j := 0) (j' := 0) rfl).inv,
-    HomologicalComplex.homologyπ_extendHomologyIso_inv]
+    IsIso.hom_inv_id]
   sorry
 
 variable {F} in

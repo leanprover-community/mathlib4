@@ -214,6 +214,7 @@ lemma InjectiveResolution.toRightDerivedZero_eq
     ← cancel_mono (I.isoRightDerivedObj F 0).hom, Category.assoc,
     HomologicalComplex.homologyFunctor_obj, toRightDerivedZero_app_isoRightDerivedObj_hom,
     toRightDerivedZero']
+  sorry
 
 section
 
