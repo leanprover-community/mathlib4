@@ -26,6 +26,7 @@ In this file we define the cycle type of a permutation.
 ## Main results
 
 - `sum_cycleType` : The sum of `σ.cycleType` equals `σ.supportFinset.card`
+- `parts_partition_prodCongr` computes the cycle partition of a Cartesian product.
 - `lcm_cycleType` : The lcm of `σ.cycleType` equals `orderOf σ`
 - `isConj_iff_cycleType_eq` : Two permutations are conjugate if and only if they have the same
   cycle type.
@@ -601,6 +602,119 @@ theorem partition_eq_of_isConj {σ τ : Perm α} : IsConj σ τ ↔ σ.partition
   · rw [← filter_parts_partition_eq_cycleType, ← filter_parts_partition_eq_cycleType, h]
 
 end Partition
+
+section PartitionProd
+
+variable {β : Type*}
+
+omit [Fintype α] in
+private theorem minimalPeriod_eq_card_of_isCycleOn {σ : Perm α} {s : Finset α}
+    (hs : σ.IsCycleOn s) {x : α} (hx : x ∈ s) : Function.minimalPeriod σ x = s.card := by
+  refine Nat.dvd_antisymm (Function.isPeriodicPt_iff_minimalPeriod_dvd.mp ?_)
+    ((hs.pow_apply_eq hx).mp ?_)
+  · exact hs.pow_card_apply hx
+  · exact Function.isPeriodicPt_minimalPeriod σ x
+
+variable [DecidableEq α]
+
+/-- Sum a weight on minimal periods by counting all points in each cycle. -/
+private theorem sum_minimalPeriod (σ : Perm α) (weight : ℕ → ℕ) :
+    ∑ x, weight (Function.minimalPeriod σ x) =
+      (σ.partition.parts.map fun d => d * weight d).sum := by
+  classical
+  let w : α → ℕ := fun x => weight (Function.minimalPeriod σ x)
+  have hcycles : ∑ x ∈ σ.supportFinset, w x =
+      ∑ c ∈ σ.cycleFactorsFinset, c.supportFinset.card * weight c.supportFinset.card := by
+    rw [← Finset.sum_fiberwise_of_maps_to
+      (g := σ.cycleOf) (t := σ.cycleFactorsFinset)
+      (fun x hx => cycleOf_mem_cycleFactorsFinset_iff.mpr hx) w]
+    refine Finset.sum_congr rfl fun c hc => ?_
+    have hfiber : σ.supportFinset.filter (fun x => σ.cycleOf x = c) = c.supportFinset := by
+      ext x
+      rw [Finset.mem_filter, eq_comm (a := σ.cycleOf x),
+        σ.eq_cycleOf_of_mem_cycleFactorsFinset_iff c hc]
+      exact and_iff_right_of_imp (fun hx => mem_cycleFactorsFinset_supportFinset_le hc hx)
+    rw [hfiber]
+    calc
+      ∑ x ∈ c.supportFinset, w x = ∑ _x ∈ c.supportFinset, weight c.supportFinset.card :=
+        Finset.sum_congr rfl fun x hx =>
+          congrArg weight (minimalPeriod_eq_card_of_isCycleOn
+            (isCycleOn_supportFinset_of_mem_cycleFactorsFinset hc) hx)
+      _ = _ := by simp
+  have hfixed : ∑ x ∈ σ.supportFinsetᶜ, w x =
+      (Fintype.card α - σ.supportFinset.card) * weight 1 := by
+    calc
+      ∑ x ∈ σ.supportFinsetᶜ, w x = ∑ _x ∈ σ.supportFinsetᶜ, weight 1 := by
+        refine Finset.sum_congr rfl fun x hx => congrArg weight ?_
+        exact Function.minimalPeriod_eq_one_iff_isFixedPt.mpr
+          (notMem_supportFinset_iff.mp (Finset.mem_compl.mp hx))
+      _ = _ := by simp only [Finset.sum_const, nsmul_eq_mul, Finset.card_compl, Nat.cast_id]
+  change ∑ x, w x = _
+  rw [← Finset.sum_add_sum_compl σ.supportFinset w, hcycles, hfixed, parts_partition,
+    Multiset.map_add, Multiset.sum_add, Multiset.map_replicate, Multiset.sum_replicate, one_mul]
+  simp only [nsmul_eq_mul, Nat.cast_id, cycleType_def, Multiset.map_map,
+    Finset.sum_eq_multiset_sum, Function.comp_apply]
+
+omit [Fintype α] [DecidableEq α] in
+private theorem sum_map_period_indicator (s : Multiset ℕ) (d : ℕ) :
+    (s.map fun a => a * (if a = d then 1 else 0)).sum = d * s.count d := by
+  induction s using Multiset.induction_on with
+  | empty => simp
+  | cons a s ih =>
+      rw [Multiset.map_cons, Multiset.sum_cons, ih]
+      by_cases h : a = d
+      · subst a
+        simp [Nat.mul_add, add_comm]
+      · simp [h, Ne.symm h]
+
+variable [Fintype β] [DecidableEq β]
+
+/-- Each pair of cycles of lengths `a` and `b` contributes `a.gcd b` cycles of length `a.lcm b`
+to the cycle partition of the Cartesian product. -/
+theorem parts_partition_prodCongr (σ : Perm α) (τ : Perm β) :
+    (partition (σ.prodCongr τ)).parts =
+      σ.partition.parts.bind fun a =>
+        τ.partition.parts.bind fun b => Multiset.replicate (a.gcd b) (a.lcm b) := by
+  classical
+  let cycles := σ.partition.parts.bind fun a =>
+    τ.partition.parts.bind fun b => Multiset.replicate (a.gcd b) (a.lcm b)
+  change (partition (σ.prodCongr τ)).parts = cycles
+  have hsum (weight : ℕ → ℕ) :
+      ((partition (σ.prodCongr τ)).parts.map fun d => d * weight d).sum =
+        (cycles.map fun d => d * weight d).sum := by
+    rw [← sum_minimalPeriod (σ.prodCongr τ) weight, Fintype.sum_prod_type]
+    change (∑ x : α, ∑ y : β,
+      weight (Function.minimalPeriod (Prod.map (σ : α → α) (τ : β → β)) (x, y))) = _
+    simp only [Function.minimalPeriod_prodMap]
+    have inner (x : α) := sum_minimalPeriod τ
+      (fun b => weight ((Function.minimalPeriod σ x).lcm b))
+    simp_rw [inner]
+    rw [sum_minimalPeriod σ (fun a => (τ.partition.parts.map fun b => b * weight (a.lcm b)).sum)]
+    dsimp only [cycles]
+    simp only [Multiset.map_bind, Multiset.sum_bind, Multiset.map_replicate,
+      Multiset.sum_replicate, nsmul_eq_mul, Nat.cast_id, ← mul_assoc, Nat.gcd_mul_lcm]
+    apply congrArg Multiset.sum
+    refine Multiset.map_congr rfl fun a _ => ?_
+    rw [← Multiset.sum_map_mul_left]
+    simp only [mul_assoc]
+  apply Multiset.ext.mpr
+  intro d
+  by_cases hd : d = 0
+  · subst d
+    have hleft : 0 ∉ (partition (σ.prodCongr τ)).parts :=
+      fun h => (Nat.Partition.parts_pos _ h).ne' rfl
+    have hright : 0 ∉ cycles := by
+      intro hz
+      obtain ⟨a, ha, hz⟩ := Multiset.mem_bind.mp hz
+      obtain ⟨b, hb, hzero⟩ := Multiset.mem_bind.mp hz
+      have ha' := Nat.Partition.parts_pos _ ha
+      have hb' := Nat.Partition.parts_pos _ hb
+      exact (Nat.lcm_pos ha' hb').ne' (Multiset.eq_of_mem_replicate hzero).symm
+    rw [Multiset.count_eq_zero_of_notMem hleft, Multiset.count_eq_zero_of_notMem hright]
+  apply Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hd)
+  simpa only [sum_map_period_indicator] using hsum (fun a => if a = d then 1 else 0)
+
+end PartitionProd
 
 section IsSwap
 
