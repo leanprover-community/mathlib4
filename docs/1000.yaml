@@ -2130,6 +2130,7 @@ Q2226868:
 
 Q2226962:
   title: Weierstrass–Casorati theorem
+  decl: Complex.dense_image_punctured_ball_of_not_meromorphicAt
 
 Q2253746:
   title: Bertrand's ballot theorem
