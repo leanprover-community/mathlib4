@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Quotient
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Classes of morphisms induced on quotient categories
 
@@ -17,7 +20,6 @@ morphisms on the quotient category, i.e. `W f ↔ W g` when `homRel f g` holds.
 We denote `W.quotient homRel : MorphismProperty (Quotient homRel)` the
 induced property of morphisms: a morphism in `C` satisfies `W` iff
 `(Quotient.functor homRel).map f` does.
-
 -/
 
 @[expose] public section
@@ -58,7 +60,6 @@ def quotient [W.HasQuotient homRel] : MorphismProperty (Quotient homRel) :=
 
 variable [W.HasQuotient homRel]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma quotient_iff {X Y : C} (f : X ⟶ Y) :
     W.quotient homRel ((Quotient.functor homRel).map f) ↔ W f := by
   refine ⟨fun ⟨f', hf', h⟩ ↦ ?_, fun hf ↦ ⟨f, hf, rfl⟩⟩

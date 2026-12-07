@@ -5,11 +5,12 @@ Authors: Michael Stoll
 -/
 module
 
-public import Mathlib.Algebra.CharP.Basic
 public import Mathlib.Algebra.CharP.Lemmas
 public import Mathlib.Algebra.Group.Submonoid.Units
 public import Mathlib.Algebra.GroupWithZero.Units.Fintype
 public import Mathlib.GroupTheory.OrderOfElement
+
+import Mathlib.Algebra.CharP.Basic
 
 /-!
 # Multiplicative characters of finite rings and fields
@@ -42,7 +43,6 @@ multiplicative character
 
 open scoped Ring
 
-
 /-!
 ### Definitions related to multiplicative characters
 
@@ -56,7 +56,6 @@ In this setting, there is an equivalence between multiplicative characters
 `R → R'` and group homomorphisms `Rˣ → R'ˣ`, and the multiplicative characters
 have a natural structure as a commutative group.
 -/
-
 
 section Defi
 
@@ -72,9 +71,10 @@ is a homomorphism of (multiplicative) monoids that sends non-units to zero. -/
 structure MulChar extends MonoidHom R R' where
   map_nonunit' : ∀ a : R, ¬IsUnit a → toFun a = 0
 
+@[macro_inline]
 instance MulChar.instFunLike : FunLike (MulChar R R') R R' :=
   ⟨fun χ => χ.toFun,
-    fun χ₀ χ₁ h => by cases χ₀; cases χ₁; congr; apply MonoidHom.ext (fun _ => congr_fun h _)⟩
+    fun χ₀ χ₁ h => by cases χ₀; cases χ₁; congr; apply MonoidHom.ext (fun _ => congr($h _))⟩
 
 /-- This is the corresponding extension of `MonoidHomClass`. -/
 class MulCharClass (F : Type*) (R R' : outParam Type*) [CommMonoid R]
@@ -105,8 +105,8 @@ noncomputable def trivial : MulChar R R' where
   toFun := by classical exact fun x => if IsUnit x then 1 else 0
   map_nonunit' := by
     intro a ha
-    simp only [ha, if_false]
-  map_one' := by simp only [isUnit_one, if_true]
+    simp only [ha, ite_false]
+  map_one' := by simp only [isUnit_one, ite_true]
   map_mul' := by
     intro x y
     classical
@@ -145,7 +145,6 @@ We show that restriction / extension by zero gives an equivalence
 between `MulChar R R'` and `Rˣ →* R'ˣ`.
 -/
 
-
 /-- Turn a `MulChar` into a homomorphism between the unit groups. -/
 def toUnitHom (χ : MulChar R R') : Rˣ →* R'ˣ :=
   Units.map χ
@@ -158,22 +157,22 @@ noncomputable def ofUnitHom (f : Rˣ →* R'ˣ) : MulChar R R' where
   toFun := by classical exact fun x => if hx : IsUnit x then f hx.unit else 0
   map_one' := by
     have h1 : (isUnit_one.unit : Rˣ) = 1 := Units.ext rfl
-    simp only [h1, dif_pos, Units.val_eq_one, map_one, isUnit_one]
+    simp only [h1, dite_eq_left, Units.val_eq_one, map_one, isUnit_one]
   map_mul' := by
     classical
       intro x y
       by_cases hx : IsUnit x
-      · simp only [hx, IsUnit.mul_iff, true_and, dif_pos]
+      · simp only [hx, IsUnit.mul_iff, true_and, dite_eq_left]
         by_cases hy : IsUnit y
-        · simp only [hy, dif_pos]
+        · simp only [hy, dite_eq_left]
           have hm : (hx.mul hy).unit = hx.unit * hy.unit := Units.ext rfl
           rw [hm, map_mul]
           norm_cast
-        · simp only [hy, not_false_iff, dif_neg, mul_zero]
-      · simp only [hx, IsUnit.mul_iff, false_and, not_false_iff, dif_neg, zero_mul]
+        · simp only [hy, not_false_iff, dite_eq_right, mul_zero]
+      · simp only [hx, IsUnit.mul_iff, false_and, not_false_iff, dite_eq_right, zero_mul]
   map_nonunit' := by
     intro a ha
-    simp only [ha, not_false_iff, dif_neg]
+    simp only [ha, not_false_iff, dite_eq_right]
 
 theorem ofUnitHom_coe (f : Rˣ →* R'ˣ) (a : Rˣ) : ofUnitHom f ↑a = f a := by simp [ofUnitHom]
 
@@ -218,12 +217,23 @@ theorem apply_eq_zero_iff [Nontrivial R'] {χ : MulChar R R'} {a : R} :
     χ a = 0 ↔ ¬ IsUnit a := by
   simpa using χ.apply_ne_zero_iff.not
 
+instance [Nontrivial R'] (χ : MulChar R R') : IsLocalHom χ where
+  map_nonunit _ h := apply_ne_zero_iff.mp h.ne_zero
+
+/-- Composing a `MulChar` with a local homomorphism gives another `MulChar`. -/
+@[simps]
+def compLocalHom {S F : Type*} [CommMonoid S] [FunLike F S R] [MonoidHomClass F S R]
+    (χ : MulChar R R') (f : F) [IsLocalHom f] : MulChar S R' where
+  toFun m' := χ (f m')
+  map_one' := by simp
+  map_mul' := by simp
+  map_nonunit' m' hm' := map_nonunit χ (isUnit_map_iff f m' |>.not.mpr hm')
+
 /-!
 ### Commutative group structure on multiplicative characters
 
 The multiplicative characters `R → R'` form a commutative group.
 -/
-
 
 protected theorem map_one (χ : MulChar R R') : χ (1 : R) = 1 :=
   χ.map_one'
@@ -254,7 +264,7 @@ noncomputable instance inhabited : Inhabited (MulChar R R') :=
 
 /-- Evaluation of the trivial character -/
 @[simp]
-theorem one_apply_coe (a : Rˣ) : (1 : MulChar R R') a = 1 := by exact dif_pos a.isUnit
+theorem one_apply_coe (a : Rˣ) : (1 : MulChar R R') a = 1 := by exact dite_eq_left a.isUnit
 
 /-- Evaluation of the trivial character -/
 lemma one_apply {x : R} (hx : IsUnit x) : (1 : MulChar R R') x = 1 := one_apply_coe hx.unit
@@ -395,7 +405,7 @@ noncomputable def domRestrictHom {S : Type*} [SetLike S R] [SubmonoidClass S R] 
   toFun := domRestrict T
   map_one' := by
     ext x
-    rw [domRestrict_apply, if_pos x.isUnit, MulChar.one_apply x.isUnit.coe, one_apply_coe]
+    rw [domRestrict_apply, ite_eq_left x.isUnit, MulChar.one_apply x.isUnit.coe, one_apply_coe]
   map_mul' x y := by ext; simp
 
 @[deprecated (since := "2026-07-19")] alias restrictHom := domRestrictHom
@@ -411,7 +421,6 @@ some basic facts about them.
 
 We now (mostly) assume that the target is a commutative ring.
 -/
-
 
 section Properties
 

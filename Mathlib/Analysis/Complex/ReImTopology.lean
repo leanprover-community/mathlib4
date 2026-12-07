@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.FiberBundle.IsHomeomorphicTrivialBundle
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Closure, interior, and frontier of preimages under `re` and `im`
 
@@ -36,8 +39,6 @@ complex, real part, imaginary part, closure, interior, frontier
 public section
 
 open Set Topology
-
-noncomputable section
 
 namespace Complex
 
@@ -218,7 +219,7 @@ alias frontier_setOf_le_re_and_im_le := frontier_setOfPred_le_re_and_im_le
 
 end Complex
 
-open Complex Metric
+open Complex
 
 variable {s t : Set ℝ}
 

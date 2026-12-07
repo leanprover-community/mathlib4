@@ -10,6 +10,8 @@ module
 public import Mathlib.Analysis.Real.OfDigits
 public import Mathlib.Data.Stream.Init
 
+import Mathlib.Algebra.CharP.Defs
+
 /-!
 # Ternary Cantor Set
 
@@ -53,7 +55,6 @@ open middle third of each subinterval, starting from the unit interval `[0, 1]`.
 -- Note: `Set` has no computational content, but Lean still attempts to compile it.
 -- See https://github.com/leanprover/lean4/issues/14084.
 noncomputable def cantorSet : Set ℝ := ⋂ n, preCantorSet n
-
 
 /-!
 ## Simple Properties
@@ -254,7 +255,7 @@ theorem cantorSequence_get_succ (x : ℝ) (n : ℕ) :
     (cantorSequence x).get (n + 1) =
       3 * ((cantorSequence x).get n - 3 ^ n * ofDigitsTerm (cantorToTernary x).get n) := by
   simp only [cantorSequence, ofDigitsTerm, cantorToTernary, cantorToBinary, Set.mem_Icc,
-    Bool.if_true_right, Bool.or_false, Stream'.get_map, Bool.cond_not, Bool.cond_decide,
+    Bool.ite_true_right, Bool.or_false, Stream'.get_map, Bool.cond_not, Bool.cond_decide,
     Stream'.get_succ_iterate', cantorStep]
   split_ifs <;> simp
   field

@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set
 public import Mathlib.Algebra.Module.Torsion.Free
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pointwise operations of sets in a ring
 
@@ -23,7 +26,6 @@ public section
 
 assert_not_exists IsOrderedMonoid Field
 
-open Function
 open scoped Pointwise
 
 variable {α β : Type*}

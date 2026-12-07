@@ -7,7 +7,11 @@ module
 
 public import Mathlib.Algebra.Ring.Int.Defs
 public import Mathlib.Data.Nat.Prime.Basic
-public import Mathlib.Algebra.Group.Int.Units
+
+import Mathlib.Algebra.Group.Int.Units
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Prime numbers in the naturals and the integers
@@ -16,7 +20,6 @@ TODO: This file can probably be merged with `Mathlib/Data/Int/NatPrime.lean`.
 -/
 
 public section
-
 
 namespace Nat
 

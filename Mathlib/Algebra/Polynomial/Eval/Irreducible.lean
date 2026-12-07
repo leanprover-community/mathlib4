@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Polynomial.Eval.Degree
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Mapping irreducible polynomials
 
@@ -18,17 +21,13 @@ public import Mathlib.Algebra.Polynomial.Eval.Degree
 
 public section
 
-noncomputable section
-
-open Finset AddMonoidAlgebra
-
 open Polynomial
 
 namespace Polynomial
 
 universe u v w y
 
-variable {R : Type u} {S : Type v} {T : Type w} {ι : Type y} {a b : R} {m n : ℕ}
+variable {R : Type u} {S : Type v} {a b : R}
 
 section
 variable [CommRing R] [IsDomain R] [CommRing S] [IsDomain S] (φ : R →+* S)
@@ -46,7 +45,7 @@ lemma Monic.irreducible_of_irreducible_map (f : R[X]) (h_mon : Monic f)
   have q := (leadingCoeff_mul a b).symm
   rw [← h, h_mon] at q
   refine (h_irr.isUnit_or_isUnit <|
-    (congr_arg (Polynomial.map φ) h).trans (Polynomial.map_mul φ)).imp ?_ ?_ <;>
+    congr(Polynomial.map φ $h).trans (Polynomial.map_mul φ)).imp ?_ ?_ <;>
       apply isUnit_of_isUnit_leadingCoeff_of_isUnit_map <;>
     apply IsUnit.of_mul_eq_one
   · exact q

@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Category.AlgCat.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Limits
 public import Mathlib.Algebra.Category.Ring.Limits
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of R-algebras has all limits
 
@@ -20,7 +23,6 @@ the underlying types are just the limits in the category of types.
 set_option backward.defeqAttrib.useBackward true
 
 @[expose] public section
-
 
 open CategoryTheory Limits
 
@@ -94,7 +96,7 @@ namespace HasLimits
 (Internal use only; use the limits API.)
 -/
 def limitCone : Cone F where
-  pt := AlgCat.of R (Types.Small.limitCone (F ⋙ forget _)).pt
+  pt := ↧(Types.Small.limitCone (F ⋙ forget _)).pt
   π :=
     { app := fun j ↦ ofHom <| limitπAlgHom F j
       naturality := fun _ _ f => by

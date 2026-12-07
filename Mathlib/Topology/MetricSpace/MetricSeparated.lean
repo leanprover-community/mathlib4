@@ -12,7 +12,6 @@ public import Mathlib.Topology.MetricSpace.Antilipschitz
 
 This file defines a few notions of separations of sets in a metric space.
 
-
 The first notion (`Metric.IsSeparated`) is quantitative and describes a single set: a set `s` is
 `ε`-separated if the distance between any two distinct elements is strictly greater than `ε`
 
@@ -23,7 +22,7 @@ constant.
 
 @[expose] public section
 
-open EMetric Set
+open Set
 open scoped NNReal ENNReal
 
 noncomputable section
@@ -54,8 +53,8 @@ protected lemma IsSeparated.singleton : IsSeparated ε {x} := pairwise_singleton
 
 alias _root_.Set.Subsingleton.isSeparated := IsSeparated.of_subsingleton
 
-nonrec lemma IsSeparated.anti (hεδ : ε ≤ δ) (hs : IsSeparated δ s) : IsSeparated ε s :=
-  hs.mono' fun _ _ ↦ hεδ.trans_lt
+nonrec lemma IsSeparated.anti (hεδ : ε ≤ δ) (hs : IsSeparated δ s) : IsSeparated ε s := by
+  unfold IsSeparated at *; gconvert hs
 
 lemma IsSeparated.subset (hst : s ⊆ t) (hs : IsSeparated ε t) : IsSeparated ε s := hs.mono hst
 

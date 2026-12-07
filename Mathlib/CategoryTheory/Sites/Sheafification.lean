@@ -5,12 +5,15 @@ Authors: Dagur Asgeirsson
 -/
 module
 
-public import Mathlib.CategoryTheory.Adjunction.Unique
 public import Mathlib.CategoryTheory.Adjunction.Reflective
-public import Mathlib.CategoryTheory.Sites.Sheaf
+public import Mathlib.CategoryTheory.Adjunction.Unique
 public import Mathlib.CategoryTheory.Limits.Preserves.Finite
-/-!
+public import Mathlib.CategoryTheory.Sites.Sheaf
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-!
 # Sheafification
 
 Given a site `(C, J)` we define a typeclass `HasSheafify J A` saying that the inclusion functor from
@@ -146,8 +149,6 @@ theorem toSheafification_app (P : Cᵒᵖ ⥤ D) : (toSheafification J D).app P 
 
 variable {D}
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 theorem isIso_toSheafify {P : Cᵒᵖ ⥤ D} (hP : Presheaf.IsSheaf J P) : IsIso (toSheafify J P) := by
   refine ⟨(sheafificationAdjunction J D |>.counit.app ⟨P, hP⟩).hom, ?_, ?_⟩
   · exact sheafificationAdjunction J D |>.right_triangle_components ⟨P, hP⟩
@@ -171,7 +172,6 @@ noncomputable def sheafifyLift {P Q : Cᵒᵖ ⥤ D} (η : P ⟶ Q) (hQ : Preshe
     sheafify J P ⟶ Q :=
   (sheafificationAdjunction J D).homEquiv P ⟨Q, hQ⟩ |>.symm η |>.hom
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 theorem sheafificationAdjunction_counit_app_val (P : Sheaf J D) :
     ((sheafificationAdjunction J D).counit.app P).hom = sheafifyLift J (𝟙 P.obj) P.property := by
@@ -190,7 +190,6 @@ theorem toSheafify_sheafifyLift {P Q : Cᵒᵖ ⥤ D} (η : P ⟶ Q) (hQ : Presh
   rw [sheafificationAdjunction J D |>.right_triangle_components (Y := ⟨Q, hQ⟩)]
   simp
 
-set_option backward.isDefEq.respectTransparency.types false in
 theorem sheafifyLift_unique {P Q : Cᵒᵖ ⥤ D} (η : P ⟶ Q) (hQ : Presheaf.IsSheaf J Q)
     (γ : sheafify J P ⟶ Q) : toSheafify J P ≫ γ = η → γ = sheafifyLift J η hQ := by
   intro h
@@ -229,14 +228,14 @@ variable {J}
 /-- A sheaf `P` is isomorphic to its own sheafification. -/
 @[simps]
 noncomputable def sheafificationIso (P : Sheaf J D) : P ≅ (presheafToSheaf J D).obj P.obj where
-  hom := ⟨(isoSheafify J P.2).hom⟩
-  inv := ⟨(isoSheafify J P.2).inv⟩
+  hom := ⟨(isoSheafify J P.property).hom⟩
+  inv := ⟨(isoSheafify J P.property).inv⟩
   hom_inv_id := by
     ext1
-    apply (isoSheafify J P.2).hom_inv_id
+    apply (isoSheafify J P.property).hom_inv_id
   inv_hom_id := by
     ext1
-    apply (isoSheafify J P.2).inv_hom_id
+    apply (isoSheafify J P.property).inv_hom_id
 
 instance isIso_sheafificationAdjunction_counit (P : Sheaf J D) :
     IsIso ((sheafificationAdjunction J D).counit.app P) :=
@@ -249,7 +248,6 @@ instance (P : Sheaf J D) :
 instance sheafification_reflective : IsIso (sheafificationAdjunction J D).counit :=
   NatIso.isIso_of_isIso_app _
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc]
 lemma sheafifyLift_id_toSheafify {P : Cᵒᵖ ⥤ D} (hP : Presheaf.IsSheaf J P) :
     sheafifyLift J (𝟙 P) hP ≫ toSheafify J P = 𝟙 (sheafify J P) := by
@@ -258,7 +256,6 @@ lemma sheafifyLift_id_toSheafify {P : Cᵒᵖ ⥤ D} (hP : Presheaf.IsSheaf J P)
 
 variable (J D)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The natural isomorphism `𝟭 (Sheaf J D) ≅ sheafToPresheaf J D ⋙ presheafToSheaf J D`. -/
 @[simps!]
 noncomputable def sheafificationNatIso :

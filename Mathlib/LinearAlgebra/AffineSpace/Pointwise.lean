@@ -11,13 +11,13 @@ public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 
 This file provides the additive action `AffineSubspace.pointwiseAddAction` in the
 `Pointwise` locale.
-
 -/
 
 @[expose] public section
 
+open Pointwise
 
-open Affine Pointwise
+open scoped Affine
 
 open Set
 

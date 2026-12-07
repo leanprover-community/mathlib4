@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Order.Monoid.Unbundled.Basic
 public import Mathlib.Data.Nat.Cast.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Order of numerals in an `AddMonoidWithOne`.
 -/
@@ -15,8 +18,6 @@ public import Mathlib.Data.Nat.Cast.Defs
 public section
 
 variable {α : Type*}
-
-open Function
 
 lemma lt_add_one [One α] [AddZeroClass α] [PartialOrder α] [ZeroLEOneClass α]
     [NeZero (1 : α)] [AddLeftStrictMono α] (a : α) : a < a + 1 :=

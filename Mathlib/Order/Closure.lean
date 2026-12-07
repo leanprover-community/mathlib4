@@ -5,8 +5,8 @@ Authors: Bhavik Mehta, Yaël Dillies
 -/
 module
 
+public import Mathlib.Basic.SetLike.Basic
 public import Mathlib.Data.Set.BooleanAlgebra
-public import Mathlib.Data.SetLike.Basic
 
 /-!
 # Closure operators between preorders
@@ -32,7 +32,7 @@ insertion from the set of closed elements to the underlying type (see `ClosureOp
 * `LowerAdjoint`: A lower adjoint to `u : β → α` is a function `l : α → β` such that `l` and `u`
   form a Galois connection.
 
-## Implementation details
+## Implementation notes
 
 Although `LowerAdjoint` is technically a generalisation of `ClosureOperator` (by defining
 `toFun := id`), it is desirable to have both as otherwise `id`s would be carried all over the
@@ -50,7 +50,6 @@ place when using concrete closure operators such as `ConvexHull`.
 open Set
 
 /-! ### Closure operator -/
-
 
 variable (α : Type*) {ι : Sort*} {κ : ι → Sort*}
 
@@ -70,8 +69,9 @@ structure ClosureOperator [Preorder α] extends α →o α where
 
 namespace ClosureOperator
 
+@[macro_inline]
 instance [Preorder α] : FunLike (ClosureOperator α) α α where
-  coe c := c.1
+  coe c := c.toOrderHom
   coe_injective := by rintro ⟨⟩ ⟨⟩ h; obtain rfl := DFunLike.ext' h; congr with x; simp_all
 
 instance [Preorder α] : OrderHomClass (ClosureOperator α) α α where
@@ -79,13 +79,12 @@ instance [Preorder α] : OrderHomClass (ClosureOperator α) α α where
 
 initialize_simps_projections ClosureOperator (toFun → apply, IsClosed → isClosed)
 
-
 /-- If `c` is a closure operator on `α` and `e` an order-isomorphism
 between `α` and `β` then `e ∘ c ∘ e⁻¹` is a closure operator on `β`. -/
 @[simps apply]
 def conjBy {α β} [Preorder α] [Preorder β] (c : ClosureOperator α)
     (e : α ≃o β) : ClosureOperator β where
-  toFun := e.conj c
+  toFun := e.conj c.toOrderHom
   IsClosed b := c.IsClosed (e.symm b)
   monotone' _ _ h :=
     (map_le_map_iff e).mpr <| c.monotone <| (map_le_map_iff e.symm).mpr h
@@ -167,6 +166,16 @@ lemma closure_isGLB (x : α) : IsGLB { y | x ≤ y ∧ c.IsClosed y } (c x) wher
   left _ := and_imp.mpr closure_min
   right _ h := h ⟨c.le_closure x, c.isClosed_closure x⟩
 
+/-- If the closed elements are stable under a binary operation `f` that is monotone in both of its
+arguments, then the closure is sub-`f`: `c (f x y) ≤ f (c x) (c y)`. Compare `closure_inf_le`,
+which is the case `f = (· ⊓ ·)`, where no stability assumption is needed. -/
+lemma closure_binop_le (c : ClosureOperator α) {f : α → α → α}
+    (hf : ∀ ⦃x y x' y'⦄, x ≤ x' → y ≤ y' → f x y ≤ f x' y')
+    (hclosed : ∀ ⦃x y⦄, c.IsClosed x → c.IsClosed y → c.IsClosed (f x y)) (x y : α) :
+    c (f x y) ≤ f (c x) (c y) :=
+  closure_min (hf (c.le_closure x) (c.le_closure y))
+    (hclosed (c.isClosed_closure x) (c.isClosed_closure y))
+
 end Preorder
 
 section PartialOrder
@@ -239,6 +248,12 @@ section SemilatticeSup
 
 variable [SemilatticeSup α] (c : ClosureOperator α)
 
+theorem sup_closure_le (x y : α) : x ⊔ c y ≤ c (x ⊔ y) :=
+  sup_le (le_sup_left.trans (c.le_closure _)) (c.monotone le_sup_right)
+
+theorem closure_sup_le (x y : α) : c x ⊔ y ≤ c (x ⊔ y) :=
+  sup_le (c.monotone le_sup_left) (le_sup_right.trans (c.le_closure _))
+
 theorem closure_sup_closure_le (x y : α) : c x ⊔ c y ≤ c (x ⊔ y) :=
   c.monotone.le_map_sup _ _
 
@@ -264,7 +279,7 @@ variable [CompleteLattice α] (c : ClosureOperator α)
 def ofCompletePred (p : α → Prop) (hsinf : ∀ s, (∀ a ∈ s, p a) → p (sInf s)) : ClosureOperator α :=
   ofPred (fun a ↦ ⨅ b : {b // a ≤ b ∧ p b}, b) p
     (fun a ↦ by simp +contextual)
-    (fun _ ↦ hsinf _ <| forall_mem_range.2 fun b ↦ b.2.2)
+    (fun _ ↦ hsinf _ <| forall_mem_range.2 fun b ↦ b.property.2)
     (fun _ b hab hb ↦ iInf_le_of_le ⟨b, hab, hb⟩ le_rfl)
 
 theorem sInf_isClosed {c : ClosureOperator α} {S : Set α}
@@ -301,7 +316,6 @@ def OrderIso.equivClosureOperator {α β} [Preorder α] [Preorder β] (e : α �
                  <| Eq.trans (congrArg _ e.symm_trans_self) c.conjBy_refl
 
 /-! ### Lower adjoint -/
-
 
 variable {α} {β : Type*}
 
@@ -409,7 +423,6 @@ theorem closed_eq_range_close : l.closed = Set.range (u ∘ l) :=
 def toClosed (x : α) : l.closed :=
   ⟨u (l x), l.closure_is_closed x⟩
 
-@[simp]
 theorem closure_le_closed_iff_le (x : α) {y : α} (hy : y ∈ l.closed) : u (l x) ≤ y ↔ x ≤ y :=
   (show l.closureOperator.IsClosed y from hy).closure_le_iff
 
@@ -534,7 +547,7 @@ def GaloisConnection.closureOperator [PartialOrder α] [Preorder β] {l : α →
 def ClosureOperator.gi [PartialOrder α] (c : ClosureOperator α) :
     GaloisInsertion c.toCloseds (↑) where
   choice x hx := ⟨x, isClosed_iff_closure_le.2 hx⟩
-  gc _ y := y.2.closure_le_iff
+  gc _ y := y.property.closure_le_iff
   le_l_u _ := c.le_closure _
   choice_eq x hx := le_antisymm (c.le_closure x) hx
 

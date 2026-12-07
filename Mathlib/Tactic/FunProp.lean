@@ -12,7 +12,14 @@ public meta import Mathlib.Tactic.FunProp.Theorems
 public meta import Mathlib.Tactic.FunProp.ToBatteries
 public meta import Mathlib.Tactic.FunProp.Types
 public import Mathlib.Tactic.FunProp.Attr
+public import Mathlib.Tactic.FunProp.Core
+public import Mathlib.Tactic.FunProp.Decl
 public import Mathlib.Tactic.FunProp.Elab
+public import Mathlib.Tactic.FunProp.FunctionData
+public import Mathlib.Tactic.FunProp.Mor
+public import Mathlib.Tactic.FunProp.Theorems
+public import Mathlib.Tactic.FunProp.ToBatteries
+public import Mathlib.Tactic.FunProp.Types
 
 /-!
 # Tactic `fun_prop` for proving function properties like `Continuous f`, `Differentiable ℝ f`, ...
@@ -257,7 +264,6 @@ There are four types of theorems that are used a bit differently.
     arguments, we do not need to add new theorems that addition is also continuous only in the first
     or only in the second argument. This is automatically inferred using lambda theorems.
 
-
 - Morphism Theorems:
     The `fun_prop` tactic can also deal with bundled morphisms. For example, we can state that every
     continuous linear function is indeed continuous:
@@ -343,7 +349,6 @@ There are four types of theorems that are used a bit differently.
     theorem contdiff_le (f : ContDiff 𝕜 n f) (h : m ≤ n) : ContDiff 𝕜 m f := ...
     ```
     is used together with `aesop` to discharge the `2 ≤ ∞` subgoal.
-
 -/
 
 public meta section

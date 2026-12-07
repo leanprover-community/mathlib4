@@ -6,8 +6,7 @@ Authors: Simon Hudon, Ira Fesefeldt
 module
 
 public import Mathlib.Control.Monad.Basic
-public import Mathlib.Dynamics.FixedPoints.Basic
-public import Mathlib.Order.CompleteLattice.Basic
+public import Mathlib.Dynamics.FixedPoints.Defs
 public import Mathlib.Order.Iterate
 public import Mathlib.Order.Part
 public import Mathlib.Order.Preorder.Chain
@@ -77,6 +76,7 @@ structure Chain (α : Type u) [Preorder α] extends ℕ →o α
 namespace Chain
 variable [Preorder α] [Preorder β] [Preorder γ]
 
+@[macro_inline]
 instance : FunLike (Chain α) ℕ α where
   coe c := c.toOrderHom
   coe_injective := by rintro ⟨f, hf⟩; congr!
@@ -97,7 +97,7 @@ instance [Inhabited α] : Inhabited (Chain α) :=
 instance : Membership α (Chain α) where
   mem c a := ∃ i, a = c i
 
-variable (c c' : Chain α)
+variable (c : Chain α)
 variable (f : α →o β)
 variable (g : β →o γ)
 
@@ -112,8 +112,6 @@ lemma directed : Directed (· ≤ ·) c := directedOn_range.1 c.isChain_range.di
 def map : Chain β where toOrderHom := f.comp c.toOrderHom
 
 @[simp] lemma coe_map : ⇑(c.map f) = f ∘ c := rfl
-
-@[deprecated (since := "2026-03-27")] alias map_coe := coe_map
 
 variable {f}
 
@@ -145,8 +143,6 @@ def zip (c₀ : Chain α) (c₁ : Chain β) : Chain (α × β) where
   toOrderHom := c₀.toOrderHom.prod c₁.toOrderHom
 
 @[simp] lemma zip_apply (c₀ : Chain α) (c₁ : Chain β) (n : ℕ) : c₀.zip c₁ n = (c₀ n, c₁ n) := rfl
-
-@[deprecated (since := "2026-03-27")] alias zip_coe := zip_apply
 
 /-- An example of a `Chain` constructed from an ordered pair. -/
 def pair (a b : α) (hab : a ≤ b) : Chain α where
@@ -248,7 +244,7 @@ lemma ωSup_eq_of_isLUB {c : Chain α} {a : α} (h : IsLUB (Set.range c) a) : a 
 def subtype {α : Type*} [OmegaCompletePartialOrder α] (p : α → Prop)
     (hp : ∀ c : Chain α, (∀ i ∈ c, p i) → p (ωSup c)) : OmegaCompletePartialOrder (Subtype p) :=
   OmegaCompletePartialOrder.lift (OrderHom.Subtype.val p)
-    (fun c => ⟨ωSup _, hp (c.map (OrderHom.Subtype.val p)) fun _ ⟨n, q⟩ => q.symm ▸ (c n).2⟩)
+    (fun c => ⟨ωSup _, hp (c.map (OrderHom.Subtype.val p)) fun _ ⟨n, q⟩ => q.symm ▸ (c n).property⟩)
     (fun _ _ h => h) (fun _ => rfl)
 
 section Continuity
@@ -261,13 +257,17 @@ variable {f : α → β} {g : β → γ}
 Scott continuous over chains. -/
 @[fun_prop]
 def ωScottContinuous (f : α → β) : Prop :=
-    ScottContinuousOn (Set.range fun c : Chain α => Set.range c) f
+    UpperScottContinuousOn (Set.range fun c : Chain α => Set.range c) f
 
-lemma _root_.ScottContinuous.ωScottContinuous (hf : ScottContinuous f) : ωScottContinuous f :=
-  hf.scottContinuousOn
+lemma _root_.UpperScottContinuous.ωScottContinuous (hf : UpperScottContinuous f) :
+    ωScottContinuous f :=
+  hf.upperScottContinuousOn
+
+@[deprecated (since := "2026-11-08")]
+alias _root_.ScottContinuous.ωScottContinuous := UpperScottContinuous.ωScottContinuous
 
 lemma ωScottContinuous.monotone (h : ωScottContinuous f) : Monotone f :=
-  ScottContinuousOn.monotone _ (fun a b hab => by
+  UpperScottContinuousOn.monotone _ (fun a b hab => by
     use pair a b hab; exact range_pair a b hab) h
 
 lemma ωScottContinuous.isLUB {c : Chain α} (hf : ωScottContinuous f) :
@@ -276,7 +276,7 @@ lemma ωScottContinuous.isLUB {c : Chain α} (hf : ωScottContinuous f) :
     using hf (by simp) (Set.range_nonempty _) (isChain_range c).directedOn (isLUB_range_ωSup c)
 
 @[fun_prop, to_fun (attr := simp)]
-lemma ωScottContinuous.id : ωScottContinuous (id : α → α) := ScottContinuousOn.id
+lemma ωScottContinuous.id : ωScottContinuous (id : α → α) := UpperScottContinuousOn.id
 
 lemma ωScottContinuous.map_ωSup (hf : ωScottContinuous f) (c : Chain α) :
     f (ωSup c) = ωSup (c.map ⟨f, hf.monotone⟩) := ωSup_eq_of_isLUB hf.isLUB
@@ -286,7 +286,7 @@ lemma ωScottContinuous_iff_monotone_map_ωSup :
     ωScottContinuous f ↔ ∃ hf : Monotone f, ∀ c : Chain α, f (ωSup c) = ωSup (c.map ⟨f, hf⟩) := by
   refine ⟨fun hf ↦ ⟨hf.monotone, hf.map_ωSup⟩, ?_⟩
   intro hf _ ⟨c, hc⟩ _ _ _ hda
-  convert! isLUB_range_ωSup (c.map { toFun := f, monotone' := hf.1 })
+  convert isLUB_range_ωSup (c.map { toFun := f, monotone' := hf.1 })
   · simp [← hc, ← (Set.range_comp f ⇑c)]
   · rw [← hc] at hda
     rw [← hf.2 c, ωSup_eq_of_isLUB hda]
@@ -294,7 +294,8 @@ lemma ωScottContinuous_iff_monotone_map_ωSup :
 alias ⟨ωScottContinuous.monotone_map_ωSup, ωScottContinuous.of_monotone_map_ωSup⟩ :=
   ωScottContinuous_iff_monotone_map_ωSup
 
-/- A monotone function `f : α →o β` is ωScott continuous if and only if it distributes over ωSup. -/
+/--
+A monotone function `f : α →o β` is ωScott continuous if and only if it distributes over ωSup. -/
 lemma ωScottContinuous_iff_map_ωSup_of_orderHom {f : α →o β} :
     ωScottContinuous f ↔ ∀ c : Chain α, f (ωSup c) = ωSup (c.map f) := by
   rw [ωScottContinuous_iff_monotone_map_ωSup]
@@ -316,7 +317,7 @@ lemma ωScottContinuous.comp (hg : ωScottContinuous g) (hf : ωScottContinuous 
 
 @[fun_prop, to_fun (attr := simp)]
 lemma ωScottContinuous.const {x : β} : ωScottContinuous (Function.const α x) :=
-  ScottContinuousOn.const x
+  UpperScottContinuousOn.const x
 
 end Continuity
 
@@ -341,11 +342,11 @@ theorem ωSup_eq_some {c : Chain (Part α)} {a : α} (h : some a ∈ c) : Part.�
   have : ∃ a, some a ∈ c := ⟨a, h⟩
   have a' : some (Classical.choose this) ∈ c := Classical.choose_spec this
   calc
-    Part.ωSup c = some (Classical.choose this) := dif_pos this
+    Part.ωSup c = some (Classical.choose this) := dite_eq_left this
     _ = some a := congr_arg _ (eq_of_chain a' h)
 
 theorem ωSup_eq_none {c : Chain (Part α)} (h : ¬∃ a, some a ∈ c) : Part.ωSup c = none :=
-  dif_neg h
+  dite_eq_right h
 
 theorem mem_chain_of_mem_ωSup {c : Chain (Part α)} {a : α} (h : a ∈ Part.ωSup c) : some a ∈ c := by
   simp only [Part.ωSup] at h; split_ifs at h with h_1
@@ -380,7 +381,7 @@ theorem mem_ωSup (x : α) (c : Chain (Part α)) : x ∈ ωSup c ↔ some x ∈ 
   · exact fun a ↦ mem_chain_of_mem_ωSup a
   · intro h
     have h' : ∃ a : α, some a ∈ c := ⟨_, h⟩
-    rw [dif_pos h']
+    rw [dite_eq_left h']
     have hh := Classical.choose_spec h'
     rw [eq_of_chain hh h]
     simp
@@ -390,27 +391,33 @@ end Inst
 end Part
 
 section Pi
+variable {β : α → Type*} [∀ a, OmegaCompletePartialOrder (β a)]
 
-variable {β : α → Type*}
+namespace Pi
 
-instance [∀ a, OmegaCompletePartialOrder (β a)] :
-    OmegaCompletePartialOrder (∀ a, β a) where
+instance instOmegaCompletePartialOrder : OmegaCompletePartialOrder (∀ a, β a) where
   ωSup c a := ωSup (c.map (Pi.evalOrderHom a))
-  ωSup_le _ _ hf a :=
-    ωSup_le _ _ <| by
-      rintro i
-      apply hf
-  le_ωSup _ _ _ := le_ωSup_of_le _ <| le_rfl
+  ωSup_le _ _ hf _ := ωSup_le _ _ fun _ => hf _ _
+  le_ωSup _ _ _ := le_ωSup_of_le _ le_rfl
+
+@[simp]
+theorem ωSup_def (c : OmegaCompletePartialOrder.Chain (∀ a, β a)) :
+    ωSup c = fun a ↦ ωSup (c.map (Pi.evalOrderHom a)) :=
+  rfl
+
+@[simp]
+theorem ωSup_apply (c : OmegaCompletePartialOrder.Chain (∀ a, β a)) (a : α) :
+    ωSup c a = ωSup (c.map (Pi.evalOrderHom a)) :=
+  rfl
+
+end Pi
 
 namespace OmegaCompletePartialOrder
-
-variable [∀ x, OmegaCompletePartialOrder <| β x]
-variable [OmegaCompletePartialOrder γ]
-variable {f : γ → ∀ x, β x}
+variable [OmegaCompletePartialOrder γ] {f : γ → ∀ x, β x}
 
 lemma ωScottContinuous.apply₂ (hf : ωScottContinuous f) (a : α) : ωScottContinuous (f · a) :=
   ωScottContinuous.of_monotone_map_ωSup
-    ⟨fun _ _ h ↦ hf.monotone h a, fun c ↦ congr_fun (hf.map_ωSup c) a⟩
+    ⟨fun _ _ h ↦ hf.monotone h a, fun c ↦ congr($(hf.map_ωSup c) a)⟩
 
 @[fun_prop]
 lemma ωScottContinuous.apply (x : α) : ωScottContinuous (fun f : ∀ x, β x ↦ f x) :=
@@ -429,21 +436,19 @@ end OmegaCompletePartialOrder
 end Pi
 
 namespace Prod
+variable [OmegaCompletePartialOrder α] [OmegaCompletePartialOrder β] [OmegaCompletePartialOrder γ]
 
-variable [OmegaCompletePartialOrder α]
-variable [OmegaCompletePartialOrder β]
-variable [OmegaCompletePartialOrder γ]
-
-/-- The supremum of a chain in the product `ω`-CPO. -/
-@[simps]
-protected def ωSupImpl (c : Chain (α × β)) : α × β :=
-  (ωSup (c.map OrderHom.fst), ωSup (c.map OrderHom.snd))
-
-@[simps! ωSup_fst ωSup_snd]
 instance : OmegaCompletePartialOrder (α × β) where
-  ωSup := Prod.ωSupImpl
+  ωSup c := (ωSup (c.map OrderHom.fst), ωSup (c.map OrderHom.snd))
   ωSup_le := fun _ _ h => ⟨ωSup_le _ _ fun i => (h i).1, ωSup_le _ _ fun i => (h i).2⟩
   le_ωSup c i := ⟨le_ωSup (c.map OrderHom.fst) i, le_ωSup (c.map OrderHom.snd) i⟩
+
+@[simp] theorem fst_ωSup (c : Chain (α × β)) : (ωSup c).fst = ωSup (c.map OrderHom.fst) := rfl
+
+@[simp] theorem snd_ωSup (c : Chain (α × β)) : (ωSup c).snd = ωSup (c.map OrderHom.snd) := rfl
+
+@[deprecated (since := "2026-10-26")] alias ωSup_fst := fst_ωSup
+@[deprecated (since := "2026-10-26")] alias ωSup_snd := snd_ωSup
 
 theorem ωSup_zip (c₀ : Chain α) (c₁ : Chain β) : ωSup (c₀.zip c₁) = (ωSup c₀, ωSup c₁) := rfl
 
@@ -451,15 +456,15 @@ theorem ωSup_zip (c₀ : Chain α) (c₁ : Chain β) : ωSup (c₀.zip c₁) = 
 lemma ωScottContinuous.prodMk
     {f : α → β} (hf : ωScottContinuous f) {g : α → γ} (hg : ωScottContinuous g) :
     ωScottContinuous fun x ↦ (f x, g x) :=
-  ScottContinuousOn.prodMk (fun a b hab ↦ ⟨pair a b hab, range_pair a b hab⟩) hf hg
+  UpperScottContinuousOn.prodMk (fun a b hab ↦ ⟨pair a b hab, range_pair a b hab⟩) hf hg
 
 @[fun_prop]
 lemma ωScottContinuous_fst : ωScottContinuous (Prod.fst : α × β → α) :=
-  ScottContinuousOn.fst
+  UpperScottContinuousOn.fst
 
 @[fun_prop]
 lemma ωScottContinuous_snd : ωScottContinuous (Prod.snd : α × β → β) :=
-  ScottContinuousOn.snd
+  UpperScottContinuousOn.snd
 
 end Prod
 
@@ -493,6 +498,7 @@ attribute [nolint docBlame] ContinuousHom.toOrderHom
 
 @[inherit_doc] infixr:25 " →𝒄 " => ContinuousHom -- Input: \r\MIc
 
+@[macro_inline]
 instance : FunLike (α →𝒄 β) α β where
   coe f := f.toFun
   coe_injective := by rintro ⟨⟩ ⟨⟩ h; congr; exact DFunLike.ext' h
@@ -510,11 +516,13 @@ protected lemma ωScottContinuous (f : α →𝒄 β) : ωScottContinuous f :=
   ωScottContinuous.of_map_ωSup_of_orderHom f.map_ωSup'
 
 -- Not a `simp` lemma because in many cases projection is simpler than a generic coercion
-theorem toOrderHom_eq_coe (f : α →𝒄 β) : f.1 = f := rfl
+theorem toOrderHom_eq_ofClass (f : α →𝒄 β) : f.toOrderHom = .ofClass f := rfl
+
+@[deprecated (since := "2026-12-04")] alias toOrderHom_eq_coe := toOrderHom_eq_ofClass
 
 @[simp] theorem coe_mk (f : α →o β) (hf) : ⇑(mk f hf) = f := rfl
 
-@[simp] theorem coe_toOrderHom (f : α →𝒄 β) : ⇑f.1 = f := rfl
+@[simp] theorem coe_toOrderHom (f : α →𝒄 β) : ⇑f.toOrderHom = f := rfl
 
 /-- See Note [custom simps projection]. We specify this explicitly because we don't have a DFunLike
 instance.
@@ -534,17 +542,17 @@ def ofFun (f : α → β) (hf : ωScottContinuous f := by fun_prop) : α →𝒄
   map_ωSup' := hf.map_ωSup
 
 protected theorem congr_fun {f g : α →𝒄 β} (h : f = g) (x : α) : f x = g x :=
-  DFunLike.congr_fun h x
+  congr($h x)
 
 protected theorem congr_arg (f : α →𝒄 β) {x y : α} (h : x = y) : f x = f y :=
-  congr_arg f h
+  congr(f $h)
 
 protected theorem monotone (f : α →𝒄 β) : Monotone f :=
   f.monotone'
 
 @[gcongr, mono]
 theorem apply_mono {f g : α →𝒄 β} {x y : α} (h₁ : f ≤ g) (h₂ : x ≤ y) : f x ≤ g y :=
-  OrderHom.apply_mono (show (f : α →o β) ≤ g from h₁) h₂
+  OrderHom.apply_mono (show f.toOrderHom ≤ g.toOrderHom from h₁) h₂
 
 theorem ωSup_bind {β γ : Type v} (c : Chain α) (f : α →o Part β) (g : α →o β → Part γ) :
     ωSup (c.map (f.partBind g)) = ωSup (c.map f) >>= ωSup (c.map g) := by
@@ -587,14 +595,14 @@ lemma ωScottContinuous.seq {β γ} {f : α → Part (β → γ)} {g : α → Pa
   simp only [seq_eq_bind_map]
   exact ωScottContinuous.bind hf <| ωScottContinuous.of_apply₂ fun _ ↦ ωScottContinuous.map hg
 
-theorem continuous (F : α →𝒄 β) (C : Chain α) : F (ωSup C) = ωSup (C.map F) :=
+theorem continuous (F : α →𝒄 β) (C : Chain α) : F (ωSup C) = ωSup (C.map F.toOrderHom) :=
   F.ωScottContinuous.map_ωSup _
 
 /-- Construct a continuous function from a bare function, a continuous function, and a proof that
 they are equal. -/
 @[simps!]
 def copy (f : α → β) (g : α →𝒄 β) (h : f = g) : α →𝒄 β where
-  toOrderHom := g.1.copy f h
+  toOrderHom := g.toOrderHom.copy f h
   map_ωSup' := by rw [OrderHom.copy_eq]; exact g.map_ωSup'
 
 /-- The identity as a continuous function. -/
@@ -604,7 +612,7 @@ def id : α →𝒄 α := ⟨OrderHom.id, ωScottContinuous.id.map_ωSup⟩
 /-- The composition of continuous functions. -/
 @[simps!]
 def comp (f : β →𝒄 γ) (g : α →𝒄 β) : α →𝒄 γ :=
-  ⟨.comp f.1 g.1, (f.ωScottContinuous.comp g.ωScottContinuous).map_ωSup⟩
+  ⟨.comp f.toOrderHom g.toOrderHom, (f.ωScottContinuous.comp g.ωScottContinuous).map_ωSup⟩
 
 @[ext]
 protected theorem ext (f g : α →𝒄 β) (h : ∀ x, f x = g x) : f = g := DFunLike.ext f g h
@@ -622,8 +630,8 @@ theorem id_comp (f : β →𝒄 γ) : id.comp f = f := rfl
 theorem comp_assoc (f : γ →𝒄 δ) (g : β →𝒄 γ) (h : α →𝒄 β) : f.comp (g.comp h) = (f.comp g).comp h :=
   rfl
 
-@[simp]
-theorem coe_apply (a : α) (f : α →𝒄 β) : (f : α →o β) a = f a :=
+@[deprecated OrderHom.coe_ofClass +typeChanged (since := "2026-12-04")]
+theorem coe_apply (a : α) (f : α →𝒄 β) : (.ofClass f : α →o β) a = f a :=
   rfl
 
 /-- `Function.const` is a continuous function. -/
@@ -636,7 +644,7 @@ instance [Inhabited β] : Inhabited (α →𝒄 β) :=
 /-- The map from continuous functions to monotone functions is itself a monotone function. -/
 @[simps]
 def toMono : (α →𝒄 β) →o α →o β where
-  toFun f := f
+  toFun f := f.toOrderHom
   monotone' _ _ h := h
 
 /-- When proving that a chain of applications is below a bound `z`, it suffices to consider the
@@ -674,7 +682,6 @@ instance : OmegaCompletePartialOrder (α →𝒄 β) :=
   OmegaCompletePartialOrder.lift ContinuousHom.toMono ContinuousHom.ωSup
     (fun _ _ h => h) (fun _ => rfl)
 
-set_option backward.defeqAttrib.useBackward true in
 @[fun_prop]
 lemma ωScottContinuous_apply
     {f : α → β →𝒄 γ} (hf : ωScottContinuous f) {g : α → β} (hg : ωScottContinuous g) :
@@ -687,8 +694,8 @@ lemma ωScottContinuous_apply
     apply le_antisymm
     · apply ωSup_le
       intro i
-      dsimp
-      rw [(f (c i)).continuous]
+      simp only [coe_map, OrderHom.apply_coe, OrderHom.coe_mk, Function.comp_apply, toMono_coe,
+        ContinuousHom.coe_toOrderHom, (f (c i)).continuous]
       apply ωSup_le
       intro j
       apply le_ωSup_of_le (i ⊔ j)
@@ -721,8 +728,8 @@ def flip {α : Type*} (f : α → β →𝒄 γ) : β →𝒄 α → γ :=
 /-- `Part.bind` as a continuous function. -/
 @[simps! apply]
 noncomputable def bind {β γ : Type v} (f : α →𝒄 Part β) (g : α →𝒄 β → Part γ) : α →𝒄 Part γ :=
-  .mk (OrderHom.partBind f g.toOrderHom) fun c => by
-    rw [ωSup_bind, ← f.continuous, g.toOrderHom_eq_coe, ← g.continuous]
+  .mk (OrderHom.partBind f.toOrderHom g.toOrderHom) fun c => by
+    rw [ωSup_bind, ← f.continuous, ← g.continuous]
     rfl
 
 /-- `Part.map` as a continuous function. -/
@@ -730,8 +737,8 @@ noncomputable def bind {β γ : Type v} (f : α →𝒄 Part β) (g : α →𝒄
 noncomputable def map {β γ : Type v} (f : β → γ) (g : α →𝒄 Part β) : α →𝒄 Part γ :=
   .copy (fun x => f <$> g x) (bind g (const (pure ∘ f))) <| by
     ext1
-    simp only [map_eq_bind_pure_comp, bind, coe_mk, OrderHom.partBind_coe, coe_apply,
-      coe_toOrderHom, const_apply, Part.bind_eq_bind]
+    simp only [map_eq_bind_pure_comp, bind, coe_mk, OrderHom.partBind_coe, coe_toOrderHom,
+      const_apply, Part.bind_eq_bind]
 
 /-- `Part.seq` as a continuous function. -/
 @[simps! apply]
@@ -755,22 +762,25 @@ variable (f : α →𝒄 α) (x : α)
 
 /-- The supremum of iterating a function on x arbitrary often is a fixed point -/
 theorem ωSup_iterate_mem_fixedPoint (h : x ≤ f x) :
-    ωSup (iterateChain f x h) ∈ fixedPoints f := by
+    ωSup (iterateChain f.toOrderHom x h) ∈ fixedPoints f := by
   rw [mem_fixedPoints, IsFixedPt, f.continuous]
   apply le_antisymm
   · apply ωSup_le
     intro n
-    simp only [Chain.coe_map, OrderHomClass.coe_coe, comp_apply]
-    have : iterateChain f x h (n.succ) = f (iterateChain f x h n) :=
+    simp only [Chain.coe_map, comp_apply]
+    have : iterateChain f.toOrderHom x h (n.succ) =
+        f.toOrderHom (iterateChain f.toOrderHom x h n) :=
       Function.iterate_succ_apply' ..
     rw [← this]
     apply le_ωSup
   · apply ωSup_le
     rintro (_ | n)
     · apply le_trans h
-      change ((iterateChain f x h).map f) 0 ≤ ωSup ((iterateChain f x h).map (f : α →o α))
+      change ((iterateChain f.toOrderHom x h).map f.toOrderHom) 0
+        ≤ ωSup ((iterateChain f.toOrderHom x h).map f.toOrderHom)
       apply le_ωSup
-    · have : iterateChain f x h (n.succ) = (iterateChain f x h).map f n :=
+    · have : iterateChain f.toOrderHom x h (n.succ) =
+          (iterateChain f.toOrderHom x h).map f.toOrderHom n :=
         Function.iterate_succ_apply' ..
       rw [this]
       apply le_ωSup
@@ -780,13 +790,13 @@ theorem ωSup_iterate_mem_fixedPoint (h : x ≤ f x) :
 A prefixed point is a value `a` with `f a ≤ a`. -/
 theorem ωSup_iterate_le_prefixedPoint (h : x ≤ f x) {a : α}
     (h_a : f a ≤ a) (h_x_le_a : x ≤ a) :
-    ωSup (iterateChain f x h) ≤ a := by
+    ωSup (iterateChain f.toOrderHom x h) ≤ a := by
   apply ωSup_le
   intro n
   induction n with
   | zero => exact h_x_le_a
   | succ n h_ind =>
-    have : iterateChain f x h (n.succ) = f (iterateChain f x h n) :=
+    have : iterateChain f.toOrderHom x h (n.succ) = f (iterateChain f.toOrderHom x h n) :=
       Function.iterate_succ_apply' ..
     rw [this]
     exact le_trans (f.monotone h_ind) h_a
@@ -794,7 +804,7 @@ theorem ωSup_iterate_le_prefixedPoint (h : x ≤ f x) {a : α}
 /-- The supremum of iterating a function on x arbitrary often is smaller than any fixed point. -/
 theorem ωSup_iterate_le_fixedPoint (h : x ≤ f x) {a : α}
     (h_a : a ∈ fixedPoints f) (h_x_le_a : x ≤ a) :
-    ωSup (iterateChain f x h) ≤ a := by
+    ωSup (iterateChain f.toOrderHom x h) ≤ a := by
   rw [mem_fixedPoints] at h_a
   obtain h_a := Eq.le h_a
   exact ωSup_iterate_le_prefixedPoint f x h h_a h_x_le_a

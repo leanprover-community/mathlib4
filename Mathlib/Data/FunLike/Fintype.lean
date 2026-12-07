@@ -5,7 +5,7 @@ Authors: Anne Baanen
 -/
 module
 
-public import Mathlib.Data.Finite.Prod
+public import Mathlib.Basic.Finite.Prod
 
 /-!
 # Finiteness of `DFunLike` types

@@ -5,8 +5,9 @@ Authors: Antoine Chambert-Loir, María Inés de Frutos-Fernández
 -/
 module
 
-public import Mathlib.RingTheory.Ideal.Quotient.Defs
 public import Mathlib.RingTheory.MvPowerSeries.PiTopology
+
+import Mathlib.RingTheory.Ideal.Quotient.Defs
 
 /-! # Linear topology on the ring of multivariate power series
 
@@ -17,7 +18,7 @@ public import Mathlib.RingTheory.MvPowerSeries.PiTopology
   the two-sided ideals from `MvPowerSeries.LinearTopology.basis` form a basis
   of neighborhoods of `0` if the topology of `R` is (left and right) linear.
 
-## Instances :
+## Instances
 
 If `R` has a linear topology, then the product topology on `MvPowerSeries σ R`
 is a linear topology.
@@ -33,7 +34,6 @@ whenever `M` is linearly topologized over `R`.
 To recover the ring case, it would remain to show that the isomorphism between
 `Rᵐᵒᵖ⟦X⟧` and `R⟦X⟧ᵐᵒᵖ` identifies their respective actions on `R⟦X⟧`.
 (And likewise in the multivariate case.)
-
 -/
 
 @[expose] public section
@@ -70,7 +70,6 @@ noncomputable def basis (σ : Type*) (R : Type*) [Ring R] (Jd : TwoSidedIdeal R 
 
 variable {σ : Type*} {R : Type*} [Ring R]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A power series `f` belongs to the two-sided ideal `basis σ R ⟨J, d⟩`
 if and only if `coeff e f ∈ J` for all `e ≤ d`. -/
 theorem mem_basis_iff {f : MvPowerSeries σ R} {Jd : TwoSidedIdeal R × (σ →₀ ℕ)} :
@@ -83,7 +82,6 @@ theorem basis_le {Jd Ke : TwoSidedIdeal R × (σ →₀ ℕ)} (hJK : Jd.1 ≤ Ke
     basis σ R Jd ≤ basis σ R Ke :=
   fun _ ↦ forall_imp (fun _ h hue ↦ hJK (h (le_trans hue hed)))
 
-set_option backward.isDefEq.respectTransparency false in
 /-- `basis σ R ⟨J, d⟩ ≤ basis σ R ⟨K, e⟩` if and only if `J ≤ K` and `e ≤ d`. -/
 theorem basis_le_iff {J K : TwoSidedIdeal R} {d e : σ →₀ ℕ} (hK : K ≠ ⊤) :
     basis σ R ⟨J, d⟩ ≤ basis σ R ⟨K, e⟩ ↔ J ≤ K ∧ e ≤ d := by

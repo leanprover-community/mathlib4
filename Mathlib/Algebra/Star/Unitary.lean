@@ -6,9 +6,14 @@ Authors: Shing Tak Lam, Frédéric Dupuis
 module
 
 public import Mathlib.Algebra.Algebra.Spectrum.Basic
-public import Mathlib.Tactic.ContinuousFunctionalCalculus
 public import Mathlib.Algebra.Star.MonoidHom
+public import Mathlib.Algebra.Star.Pi
+public import Mathlib.Algebra.Star.Prod
 public import Mathlib.Algebra.Star.StarProjection
+public import Mathlib.Tactic.ContinuousFunctionalCalculus
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Unitary elements of a star monoid
@@ -25,7 +30,6 @@ unitary
 -/
 
 @[expose] public section
-
 
 /-- In a \*-monoid, `unitary R` is the submonoid consisting of all the elements `U` of
 `R` such that `star U * U = 1` and `U * star U = 1`.
@@ -140,7 +144,16 @@ theorem _root_.IsUnit.mem_unitary_iff_mul_star_self {u : R} (hu : IsUnit u) :
 alias ⟨_, _root_.IsUnit.mem_unitary_of_star_mul_self⟩ := IsUnit.mem_unitary_iff_star_mul_self
 alias ⟨_, _root_.IsUnit.mem_unitary_of_mul_star_self⟩ := IsUnit.mem_unitary_iff_mul_star_self
 
+theorem _root_.IsSelfAdjoint.mem_unitary_iff_mul_self {u : R} (hu : IsSelfAdjoint u) :
+    u ∈ unitary R ↔ u * u = 1 := by
+  rw [mem_iff, hu.star_eq, and_self]
+
+alias ⟨_, _root_.IsSelfAdjoint.mem_unitary_of_mul_self⟩ := IsSelfAdjoint.mem_unitary_iff_mul_self
+
 theorem isUnit_coe {U : unitary R} : IsUnit (U : R) := (Unitary.toUnits _).isUnit
+
+lemma _root_.isUnit_of_mem_unitary {U : R} (hU : U ∈ unitary R) : IsUnit U :=
+  isUnit_coe (U := ⟨U, hU⟩)
 
 /-- For unitary `U` in a star-monoid `R`, `x * U = y * U` if and only if `x = y`
 for all `x` and `y` in `R`. -/
@@ -181,7 +194,7 @@ instance instIsStarNormal (u : unitary R) : IsStarNormal u where
   star_comm_self := star_mul_self u |>.trans <| (mul_star_self u).symm
 
 instance coe_isStarNormal (u : unitary R) : IsStarNormal (u : R) where
-  star_comm_self := congr(Subtype.val $(star_comm_self' u))
+  star_comm_self := congr($(star_comm_self' u).val)
 
 @[aesop 10% apply (rule_sets := [CStarAlgebra])]
 lemma _root_.isStarNormal_of_mem_unitary {u : R} (hu : u ∈ unitary R) : IsStarNormal u :=
@@ -207,6 +220,49 @@ lemma _root_.commute_unitary_iff_star_right_conjugate {x u : R} (hu : u ∈ unit
 end Monoid
 
 end Unitary
+
+namespace Prod
+variable {R S : Type*} [Monoid R] [Monoid S] [StarMul R] [StarMul S]
+
+lemma mem_unitary_iff {p : R × S} : p ∈ unitary (R × S) ↔ p.1 ∈ unitary R ∧ p.2 ∈ unitary S := by
+  simp [Unitary.mem_iff, Prod.ext_iff, and_and_and_comm]
+
+variable (R S) in
+lemma unitary_eq : unitary (R × S) = (unitary R).prod (unitary S) :=
+  Submonoid.ext fun _ => mem_unitary_iff
+
+end Prod
+
+namespace Pi
+variable {ι} {R : ι → Type*} [Π i, Monoid (R i)] [Π i, StarMul (R i)]
+
+lemma mem_unitary_iff {p : Π i, R i} : p ∈ unitary (Π i, R i) ↔ ∀ i, p i ∈ unitary (R i) := by
+  simp [Unitary.mem_iff, funext_iff, forall_and]
+
+variable (R) in
+lemma unitary_eq : unitary (Π i, R i) = .pi .univ fun i => unitary (R i) := by
+  ext
+  simp [mem_unitary_iff, Submonoid.mem_pi]
+
+@[simp]
+lemma const_mem_unitary_iff {R : Type*} [Nonempty ι] [Monoid R] [StarMul R] {r : R} :
+    Function.const ι r ∈ unitary (ι → R) ↔ r ∈ unitary R := by
+  simp [mem_unitary_iff]
+
+end Pi
+
+namespace MulOpposite
+variable {R : Type*} [Monoid R] [StarMul R]
+
+lemma mem_unitary_iff {p : Rᵐᵒᵖ} : p ∈ unitary Rᵐᵒᵖ ↔ p.unop ∈ unitary R := by
+  simp [Unitary.mem_iff, ← MulOpposite.unop_inj, and_comm]
+
+variable (R) in
+lemma unitary_eq : unitary Rᵐᵒᵖ = (unitary R).op := by
+  ext
+  simp [mem_unitary_iff]
+
+end MulOpposite
 
 section Group
 
@@ -312,7 +368,6 @@ def map (f : R →⋆* S) : unitary R →⋆* unitary S where
 @[simp]
 lemma coe_map (f : R →⋆* S) (x : unitary R) : map f x = f x := rfl
 
-@[simp]
 lemma coe_map_star (f : R →⋆* S) (x : unitary R) : map f (star x) = f (star x) := rfl
 
 @[simp]
@@ -359,7 +414,7 @@ lemma toMonoidHom_mapEquiv (f : R ≃⋆* S) :
 @[simps!]
 def _root_.unitarySubgroupUnitsEquiv {M : Type*} [Monoid M] [StarMul M] :
     unitarySubgroup Mˣ ≃* unitary M where
-  toFun x := ⟨x.val, congr_arg Units.val x.prop.1, congr_arg Units.val x.prop.2⟩
+  toFun x := ⟨x.val, congr($(x.prop.1).val), congr($(x.prop.2).val)⟩
   invFun x := ⟨⟨x, star x, x.prop.2, x.prop.1⟩, Units.ext x.prop.1, Units.ext x.prop.2⟩
   map_mul' _ _ := rfl
   left_inv _ := Subtype.ext <| Units.ext rfl
@@ -449,7 +504,6 @@ end Unitary
 
 theorem IsStarProjection.two_mul_sub_one_mem_unitary {R : Type*} [Ring R] [StarRing R] {p : R}
     (hp : IsStarProjection p) : 2 * p - 1 ∈ unitary R := by
-  simp only [two_mul, Unitary.mem_iff, star_sub, star_add,
-    hp.isSelfAdjoint.star_eq, star_one, mul_sub, mul_add,
-    sub_mul, add_mul, hp.isIdempotentElem.eq, one_mul, add_sub_cancel_right,
-    mul_one, sub_sub_cancel, and_self]
+  rw [IsSelfAdjoint.mem_unitary_iff_mul_self]
+  · simp [two_mul, mul_sub, sub_mul, add_mul, mul_add, hp.isIdempotentElem.eq]
+  · simp [IsSelfAdjoint, hp.isSelfAdjoint.star_eq, two_mul]

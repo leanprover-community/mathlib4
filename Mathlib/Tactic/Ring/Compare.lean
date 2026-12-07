@@ -5,7 +5,6 @@ Authors: Heather Macbeth
 -/
 module
 
-import all Mathlib.Tactic.NormNum.Ineq
 public import Mathlib.Tactic.NormNum.Ineq
 public import Mathlib.Tactic.Ring.Basic
 
@@ -63,10 +62,6 @@ abbrev leOfPartialOrder (α : Type*) [PartialOrder α] : LE α := inferInstance
 
 /-- `PartialOrder` implies `LT`. -/
 abbrev ltOfPartialOrder (α : Type*) [PartialOrder α] : LT α := inferInstance
-
-@[deprecated (since := "2026-05-27")] alias amwo_of_cs := addMonoidWithOneOfCommSemiring
-@[deprecated (since := "2026-05-27")] alias le_of_po := leOfPartialOrder
-@[deprecated (since := "2026-05-27")] alias lt_of_po := ltOfPartialOrder
 
 end Typeclass
 

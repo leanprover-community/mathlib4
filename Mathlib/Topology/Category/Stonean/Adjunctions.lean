@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Category.Stonean.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Adjunctions involving the category of Stonean spaces
 
@@ -38,7 +41,7 @@ noncomputable def stoneCechEquivalence (X : Type u) (Y : Stonean.{u}) :
   letI : TopologicalSpace X := ⊥
   haveI : DiscreteTopology X := ⟨rfl⟩
   refine fullyFaithfulToCompHaus.homEquiv.trans ?_
-  exact (_root_.stoneCechEquivalence (TopCat.of X) (toCompHaus.obj Y)).trans
+  exact (_root_.stoneCechEquivalence ↧X (toCompHaus.obj Y)).trans
     (TopCat.adj₁.homEquiv _ _)
 
 end Stonean

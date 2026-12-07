@@ -5,8 +5,9 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Order.Interval.Set.Monotone
 public import Mathlib.Topology.Separation.Basic
+
+import Mathlib.Order.Interval.Set.Monotone
 
 /-!
 # Topology on the set of filters on a type
@@ -33,7 +34,6 @@ filter, topological space
 -/
 
 public section
-
 
 open Set Filter TopologicalSpace
 
@@ -62,7 +62,7 @@ theorem isTopologicalBasis_Iic_principal :
   { exists_subset_inter := by
       rintro _ ⟨s, rfl⟩ _ ⟨t, rfl⟩ l hl
       exact ⟨Iic (𝓟 s) ∩ Iic (𝓟 t), ⟨s ∩ t, by simp⟩, hl, Subset.rfl⟩
-    sUnion_eq := sUnion_eq_univ_iff.2 fun _ => ⟨Iic ⊤, ⟨univ, congr_arg Iic principal_univ⟩,
+    sUnion_eq := sUnion_eq_univ_iff.2 fun _ => ⟨Iic ⊤, ⟨univ, congr(Iic $principal_univ)⟩,
       mem_Iic.2 le_top⟩
     eq_generateFrom := rfl }
 
@@ -70,7 +70,6 @@ theorem isOpen_iff {s : Set (Filter α)} : IsOpen s ↔ ∃ T : Set (Set α), s 
   isTopologicalBasis_Iic_principal.open_iff_eq_sUnion.trans <| by
     simp only [exists_subset_range_and_iff, sUnion_image, (· ∘ ·)]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem nhds_eq (l : Filter α) : 𝓝 l = l.lift' (Iic ∘ 𝓟) :=
   nhds_generateFrom.trans <| by
     simp only [mem_ofPred_eq, @and_comm (l ∈ _), iInf_and, iInf_range, Filter.lift', Filter.lift,
@@ -96,7 +95,7 @@ protected theorem tendsto_pure_self (l : Filter X) :
 /-- Neighborhoods of a countably generated filter is a countably generated filter. -/
 instance {l : Filter α} [IsCountablyGenerated l] : IsCountablyGenerated (𝓝 l) :=
   let ⟨_b, hb⟩ := l.exists_antitone_basis
-  HasCountableBasis.isCountablyGenerated <| ⟨hb.nhds, Set.to_countable _⟩
+  HasCountableBasis.isCountablyGenerated ⟨hb.nhds, Set.to_countable _⟩
 
 theorem HasBasis.nhds' {l : Filter α} {p : ι → Prop} {s : ι → Set α} (h : HasBasis l p s) :
     HasBasis (𝓝 l) p fun i => { l' | s i ∈ l' } := by simpa only [Iic_principal] using h.nhds
@@ -169,19 +168,14 @@ instance : T0Space (Filter α) :=
   ⟨fun _ _ h => (specializes_iff_le.1 h.specializes).antisymm
     (specializes_iff_le.1 h.symm.specializes)⟩
 
+@[to_dual]
 theorem nhds_atTop [Preorder α] : 𝓝 atTop = ⨅ x : α, 𝓟 (Iic (𝓟 (Ici x))) := by
   simp only [atTop, Filter.nhds_iInf, nhds_principal]
 
+@[to_dual]
 protected theorem tendsto_nhds_atTop_iff [Preorder β] {l : Filter α} {f : α → Filter β} :
     Tendsto f l (𝓝 atTop) ↔ ∀ y, ∀ᶠ a in l, Ici y ∈ f a := by
   simp only [nhds_atTop, tendsto_iInf, tendsto_principal, mem_Iic, le_principal_iff]
-
-theorem nhds_atBot [Preorder α] : 𝓝 atBot = ⨅ x : α, 𝓟 (Iic (𝓟 (Iic x))) :=
-  @nhds_atTop αᵒᵈ _
-
-protected theorem tendsto_nhds_atBot_iff [Preorder β] {l : Filter α} {f : α → Filter β} :
-    Tendsto f l (𝓝 atBot) ↔ ∀ y, ∀ᶠ a in l, Iic y ∈ f a :=
-  @Filter.tendsto_nhds_atTop_iff α βᵒᵈ _ _ _
 
 variable [TopologicalSpace X]
 

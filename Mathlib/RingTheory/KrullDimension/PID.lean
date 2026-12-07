@@ -6,7 +6,11 @@ Authors: Jingting Wang
 module
 
 public import Mathlib.RingTheory.Ideal.Height
-public import Mathlib.RingTheory.KrullDimension.Zero
+
+import Mathlib.RingTheory.KrullDimension.Zero
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The Krull dimension of a principal ideal domain

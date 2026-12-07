@@ -6,7 +6,11 @@ Authors: Paul Reichert
 module
 
 public import Mathlib.CategoryTheory.Limits.Final
-public import Mathlib.CategoryTheory.HomCongr
+
+import Mathlib.CategoryTheory.HomCongr
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Colimits of connected index categories
@@ -66,7 +70,7 @@ noncomputable def isColimitPUnitCocone [IsConnected C] : IsColimit (pUnitCocone.
     refine constant_of_preserves_morphisms (α := s.pt)
       (fun (k : C) ↦ s.ι.app k PUnit.unit) ?_ Classical.ofNonempty j
     intro X Y f
-    exact ConcreteCategory.congr_hom (s.ι.naturality f).symm PUnit.unit
+    congrm $((s.ι.naturality f).symm) .unit
   uniq s m h := by
     ext ⟨⟩
     simp [← h Classical.ofNonempty]

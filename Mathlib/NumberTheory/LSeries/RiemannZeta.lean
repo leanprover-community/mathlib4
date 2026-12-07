@@ -6,24 +6,25 @@ Authors: David Loeffler
 module
 
 public import Mathlib.NumberTheory.LSeries.HurwitzZeta
-public import Mathlib.Analysis.PSeriesComplex
+
+import Mathlib.Analysis.PSeriesComplex
 
 /-!
 # Definition of the Riemann zeta function
 
-## Main definitions:
+## Main definitions
 
 * `riemannZeta`: the Riemann zeta function `ζ : ℂ → ℂ`.
 * `completedRiemannZeta`: the completed zeta function `Λ : ℂ → ℂ`, which satisfies
   `Λ(s) = π ^ (-s / 2) Γ(s / 2) ζ(s)` (away from the poles of `Γ(s / 2)`).
 * `completedRiemannZeta₀`: the entire function `Λ₀` satisfying
-  `Λ₀(s) = Λ(s) + 1 / (s - 1) - 1 / s` wherever the RHS is defined.
+  `Λ₀(s) = Λ(s) + 1 / s + 1 / (1 - s)` wherever the RHS is defined.
 
 Note that mathematically `ζ(s)` is undefined at `s = 1`, while `Λ(s)` is undefined at both `s = 0`
-and `s = 1`. Our construction assigns some values at these points; exact formulae involving the
-Euler-Mascheroni constant will follow in a subsequent PR.
+and `s = 1`. Our construction assigns some values at these points; for exact formulae involving the
+Euler-Mascheroni constant see `riemannZeta_one`, `completedRiemannZeta_one` and related theorems.
 
-## Main results:
+## Main results
 
 * `differentiable_completedZeta₀` : the function `Λ₀(s)` is entire.
 * `differentiableAt_completedZeta` : the function `Λ(s)` is differentiable away from `s = 0` and
@@ -46,7 +47,6 @@ proved in `Mathlib/NumberTheory/LSeries/HurwitzZetaEven.lean`.
 
 @[expose] public section
 
-
 open CharZero Set Filter HurwitzZeta
 
 open Complex hiding exp continuous_exp
@@ -59,7 +59,7 @@ noncomputable section
 ## Definition of the completed Riemann zeta
 -/
 
-/-- The completed Riemann zeta function with its poles removed, `Λ(s) + 1 / s - 1 / (s - 1)`. -/
+/-- The completed Riemann zeta function with its poles removed, `Λ(s) + 1 / s + 1 / (1 - s)`. -/
 def completedRiemannZeta₀ (s : ℂ) : ℂ := completedHurwitzZetaEven₀ 0 s
 
 /-- The completed Riemann zeta function, `Λ(s)`, which satisfies
@@ -83,7 +83,7 @@ lemma HurwitzZeta.completedCosZeta₀_zero (s : ℂ) :
 
 lemma completedRiemannZeta_eq (s : ℂ) :
     completedRiemannZeta s = completedRiemannZeta₀ s - 1 / s - 1 / (1 - s) := by
-  simp_rw [completedRiemannZeta, completedRiemannZeta₀, completedHurwitzZetaEven_eq, if_true]
+  simp_rw [completedRiemannZeta, completedRiemannZeta₀, completedHurwitzZetaEven_eq, ite_true]
 
 /-- The modified completed Riemann zeta function `Λ(s) + 1 / s + 1 / (1 - s)` is entire. -/
 theorem differentiable_completedZeta₀ : Differentiable ℂ completedRiemannZeta₀ :=
@@ -122,7 +122,7 @@ def riemannZeta := hurwitzZetaEven 0
 lemma HurwitzZeta.hurwitzZetaEven_zero : hurwitzZetaEven 0 = riemannZeta := rfl
 
 lemma HurwitzZeta.cosZeta_zero : cosZeta 0 = riemannZeta := by
-  simp_rw [cosZeta, riemannZeta, hurwitzZetaEven, if_true, completedHurwitzZetaEven_zero,
+  simp_rw [cosZeta, riemannZeta, hurwitzZetaEven, ite_true, completedHurwitzZetaEven_zero,
     completedCosZeta_zero]
 
 lemma HurwitzZeta.hurwitzZeta_zero : hurwitzZeta 0 = riemannZeta := by
@@ -148,7 +148,7 @@ lemma analyticOn_riemannZeta :
 
 /-- We have `ζ(0) = -1 / 2`. -/
 theorem riemannZeta_zero : riemannZeta 0 = -1 / 2 := by
-  simp_rw [riemannZeta, hurwitzZetaEven, Function.update_self, if_true]
+  simp_rw [riemannZeta, hurwitzZetaEven, Function.update_self, ite_true]
 
 lemma riemannZeta_def_of_ne_zero {s : ℂ} (hs : s ≠ 0) :
     riemannZeta s = completedRiemannZeta s / Gammaℝ s := by
@@ -178,8 +178,9 @@ theorem riemannZeta_one_sub {s : ℂ} (hs : ∀ n : ℕ, s ≠ -n) (hs' : s ≠ 
     riemannZeta (1 - s) = 2 * (2 * π) ^ (-s) * Gamma s * cos (π * s / 2) * riemannZeta s := by
   rw [riemannZeta, hurwitzZetaEven_one_sub 0 hs (Or.inr hs'), cosZeta_zero, hurwitzZetaEven_zero]
 
-/-- A formal statement of the **Riemann hypothesis** – constructing a term of this type is worth a
-million dollars. -/
+/-- A formal statement of the **Riemann hypothesis**. See
+[leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)
+for a construction of a term of type `RiemannHypothesis`. -/
 @[wikidata Q205966]
 def RiemannHypothesis : Prop :=
   ∀ (s : ℂ) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)) (_ : s ≠ 1), s.re = 1 / 2
@@ -238,8 +239,8 @@ lemma two_mul_riemannZeta_eq_tsum_int_inv_pow_of_even {k : ℕ} (hk : 2 ≤ k) (
   · exact (Summable.of_nat_of_neg (by simp [hkk]) (by simp [hkk])).of_norm
 
 /-- The residue of `ζ(s)` at `s = 1` is equal to 1. -/
-lemma riemannZeta_residue_one : Tendsto (fun s ↦ (s - 1) * riemannZeta s) (𝓝[≠] 1) (𝓝 1) := by
-  exact hurwitzZetaEven_residue_one 0
+lemma riemannZeta_residue_one : Tendsto (fun s ↦ (s - 1) * riemannZeta s) (𝓝[≠] 1) (𝓝 1) :=
+  hurwitzZetaEven_residue_one 0
 
 /-- The residue of `ζ(s)` at `s = 1` is equal to 1, expressed using `tsum`. -/
 theorem tendsto_sub_mul_tsum_nat_cpow :

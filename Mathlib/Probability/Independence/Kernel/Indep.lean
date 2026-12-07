@@ -6,7 +6,8 @@ Authors: Rémy Degenne
 module
 
 public import Mathlib.Probability.Kernel.Basic
-public import Mathlib.Tactic.Peel
+
+import Mathlib.Tactic.Peel
 
 /-!
 # Independence of families of sets with respect to a kernel and a measure
@@ -132,17 +133,21 @@ variable {β : ι → Type*} {mβ : ∀ i, MeasurableSpace (β i)}
   simp [IndepSet]
 
 lemma iIndepSets_congr (h : κ =ᵐ[μ] η) : iIndepSets π κ μ ↔ iIndepSets π η μ := by
-  peel 3
-  refine ⟨fun h' ↦ ?_, fun h' ↦ ?_⟩ <;>
-  · filter_upwards [h, h'] with a ha h'a
+  unfold iIndepSets
+  congr! 3
+  refine ⟨fun h' ↦ ?_, fun h' ↦ ?_⟩
+  all_goals
+    filter_upwards [h, h'] with a ha h'a
     simpa [ha] using h'a
 
 alias ⟨iIndepSets.congr, _⟩ := iIndepSets_congr
 
 lemma indepSets_congr (h : κ =ᵐ[μ] η) : IndepSets s1 s2 κ μ ↔ IndepSets s1 s2 η μ := by
-  peel 4
-  refine ⟨fun h' ↦ ?_, fun h' ↦ ?_⟩ <;>
-  · filter_upwards [h, h'] with a ha h'a
+  unfold IndepSets
+  congr! 4
+  refine ⟨fun h' ↦ ?_, fun h' ↦ ?_⟩
+  all_goals
+    filter_upwards [h, h'] with a ha h'a
     simpa [ha] using h'a
 
 alias ⟨IndepSets.congr, _⟩ := indepSets_congr
@@ -223,7 +228,7 @@ lemma iIndepSets.precomp (hg : Function.Injective g) (h : iIndepSets π κ μ) :
 lemma iIndepSets.of_precomp (hg : Function.Surjective g) (h : iIndepSets (π ∘ g) κ μ) :
     iIndepSets π κ μ := by
   obtain ⟨g', hg'⟩ := hg.hasRightInverse
-  convert! h.precomp hg'.injective
+  convert h.precomp hg'.injective
   rw [Function.comp_assoc, hg'.comp_eq_id, Function.comp_id]
 
 lemma iIndepSets_precomp_of_bijective (hg : Function.Bijective g) :
@@ -407,7 +412,6 @@ end Indep
 
 /-! ### Deducing `Indep` from `iIndep` -/
 
-
 section FromiIndepToIndep
 
 variable {_mα : MeasurableSpace α}
@@ -440,7 +444,6 @@ end FromiIndepToIndep
 
 Independence of measurable spaces is equivalent to independence of generating π-systems.
 -/
-
 
 section FromMeasurableSpacesToSetsOfSets
 
@@ -554,10 +557,10 @@ theorem indepSets_piiUnionInter_of_disjoint {s : ι → Set (Set Ω)}
       rw [Finset.mem_union] at hi_mem_union
       rcases hi_mem_union with hi1 | hi2
       · have hi2 : i ∉ p2 := fun hip2 => Set.disjoint_left.mp hST (hp1 hi1) (hp2 hip2)
-        simp_rw [g, if_pos hi1, if_neg hi2, Set.inter_univ]
+        simp_rw [g, ite_eq_left hi1, ite_eq_right hi2, Set.inter_univ]
         exact ht1_m i hi1
       · have hi1 : i ∉ p1 := fun hip1 => Set.disjoint_right.mp hST (hp2 hi2) (hp1 hip1)
-        simp_rw [g, if_neg hi1, if_pos hi2, Set.univ_inter]
+        simp_rw [g, ite_eq_right hi1, ite_eq_left hi2, Set.univ_inter]
         exact ht2_m i hi2
     have h_p1_inter_p2 :
       ((⋂ x ∈ p1, f1 x) ∩ ⋂ x ∈ p2, f2 x) =
@@ -625,7 +628,7 @@ theorem indep_iSup_of_directed_le {Ω} {m : ι → MeasurableSpace Ω} {m' m0 : 
   have hp : ∀ n, IsPiSystem (p n) := fun n => @isPiSystem_measurableSet Ω (m n)
   have h_gen_n : ∀ n, m n = generateFrom (p n) := fun n =>
     (@generateFrom_measurableSet Ω (m n)).symm
-  have hp_supr_pi : IsPiSystem (⋃ n, p n) := isPiSystem_iUnion_of_directed_le p hp hm
+  have hp_iSup_pi : IsPiSystem (⋃ n, p n) := isPiSystem_iUnion_of_directed_le p hp hm
   let p' := { t : Set Ω | MeasurableSet[m'] t }
   have hp'_pi : IsPiSystem p' := @isPiSystem_measurableSet Ω m'
   have h_gen' : m' = generateFrom p' := (@generateFrom_measurableSet Ω m').symm
@@ -637,7 +640,7 @@ theorem indep_iSup_of_directed_le {Ω} {m : ι → MeasurableSpace Ω} {m' m0 : 
       rw [h_gen_n i, h_gen']
     exact fun n => (h_indep n).indepSets
   -- now go from π-systems to σ-algebras
-  refine IndepSets.indep (iSup_le h_le) h_le' hp_supr_pi hp'_pi ?_ h_gen' h_pi_system_indep
+  refine IndepSets.indep (iSup_le h_le) h_le' hp_iSup_pi hp'_pi ?_ h_gen' h_pi_system_indep
   exact (generateFrom_iUnion_measurableSet _).symm
 
 theorem iIndepSet.indep_generateFrom_lt [Preorder ι] {s : ι → Set Ω}
@@ -693,7 +696,7 @@ theorem iIndepSets.piiUnionInter_of_notMem {π : ι → Set (Set Ω)} {a : ι} {
     suffices h_forall : ∀ n ∈ s, f n = ft1 n by grind
     intro n hnS
     have hn_ne_a : n ≠ a := by rintro rfl; exact haS (hs_mem hnS)
-    simp_rw [f, if_pos hnS, if_neg hn_ne_a]
+    simp_rw [f, ite_eq_left hnS, ite_eq_right hn_ne_a]
   have h_μ_t1 : ∀ᵐ a' ∂μ, κ a' t1 = ∏ n ∈ s, κ a' (f n) := by
     filter_upwards [hp_ind s h_f_mem_pi] with a' ha'
     rw [h_t1, ← ha']

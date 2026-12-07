@@ -81,10 +81,6 @@ instance [AddGroup A] : AddGroup (WithConv A) := (WithConv.equiv A).addGroup
 instance [AddCommGroup A] : AddCommGroup (WithConv A) := (WithConv.equiv A).addCommGroup
 @[to_additive] instance [Monoid R] [MulAction R A] : MulAction R (WithConv A) :=
   fast_instance% (WithConv.equiv A).mulAction R
-instance [Monoid R] [AddCommMonoid A] [DistribMulAction R A] : DistribMulAction R (WithConv A) :=
-  fast_instance% (WithConv.equiv A).distribMulAction R
-instance [Semiring R] [AddCommMonoid A] [Module R A] : Module R (WithConv A) :=
-  fast_instance% (WithConv.equiv A).module R
 
 /-- Lift an equivalence between `A` and `B` to `WithConv A` and `WithConv B`. -/
 protected def congr (f : A ≃ B) : WithConv A ≃ WithConv B :=
@@ -106,9 +102,11 @@ variable [AddGroup A]
 
 end AddGroup
 
-@[simp] lemma ofConv_smul [Monoid R] [MulAction R A] (c : R) (x : WithConv A) :
+@[to_additive (attr := simp)]
+lemma ofConv_smul [Monoid R] [MulAction R A] (c : R) (x : WithConv A) :
     ofConv (c • x) = c • ofConv x := rfl
-@[simp] lemma toConv_smul [Monoid R] [MulAction R A] (c : R) (x : A) :
+@[to_additive (attr := simp)]
+lemma toConv_smul [Monoid R] [MulAction R A] (c : R) (x : A) :
     toConv (c • x) = c • toConv x := rfl
 
 section
@@ -130,6 +128,11 @@ variable (A) in
 @[simp] theorem toEquiv_addEquiv : (WithConv.addEquiv A : WithConv A ≃ A) = WithConv.equiv A := rfl
 
 end
+
+instance [Monoid R] [AddCommMonoid A] [DistribMulAction R A] : DistribMulAction R (WithConv A) :=
+  fast_instance% (WithConv.addEquiv A).distribMulAction R
+instance [Semiring R] [AddCommMonoid A] [Module R A] : Module R (WithConv A) :=
+  fast_instance% (WithConv.addEquiv A).module R
 
 variable [AddCommMonoid A]
 

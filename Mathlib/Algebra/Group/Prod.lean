@@ -57,6 +57,10 @@ theorem fst_mul_snd [MulOneClass M] [MulOneClass N] (p : M × N) : (p.fst, 1) * 
   Prod.ext (mul_one p.1) (one_mul p.2)
 
 @[to_additive]
+theorem isSelfInv_iff [Inv M] [Inv N] {p : M × N} :
+    IsSelfInv p ↔ IsSelfInv p.fst ∧ IsSelfInv p.snd := Prod.ext_iff
+
+@[to_additive]
 instance [InvolutiveInv M] [InvolutiveInv N] : InvolutiveInv (M × N) :=
   { inv_inv := fun _ => Prod.ext (inv_inv _) (inv_inv _) }
 
@@ -82,6 +86,11 @@ instance instMulOneClass [MulOneClass M] [MulOneClass N] : MulOneClass (M × N) 
   mul_one _ := by ext <;> exact mul_one _
 
 @[to_additive]
+instance [MulOneClass M] [MulOneClass N] [IsDedekindFiniteMonoid M] [IsDedekindFiniteMonoid N] :
+    IsDedekindFiniteMonoid (M × N) where
+  mul_eq_one_symm := by simp [mul_eq_one_comm]
+
+@[to_additive]
 instance instMonoid [Monoid M] [Monoid N] : Monoid (M × N) :=
   { npow := fun z a => ⟨NPow.npow z a.1, NPow.npow z a.2⟩,
     npow_zero := fun _ => Prod.ext (Monoid.npow_zero _) (Monoid.npow_zero _),
@@ -92,10 +101,17 @@ instance instMonoid [Monoid M] [Monoid N] : Monoid (M × N) :=
 @[to_additive]
 instance instIsMulTorsionFree [Monoid M] [Monoid N] [IsMulTorsionFree M] [IsMulTorsionFree N] :
     IsMulTorsionFree (M × N) where
+  eq_of_pow_eq_pow_of_commute n hn a b h hab := by
+    rw [commute_iff_eq, Prod.ext_iff] at *
+    exact ⟨eq_of_pow_eq_pow_of_commute hn h.1 hab.1, eq_of_pow_eq_pow_of_commute hn h.2 hab.2⟩
+
+@[to_additive]
+instance [Monoid M] [Monoid N] [HasUniqueRoots M] [HasUniqueRoots N] :
+    HasUniqueRoots (M × N) where
   pow_left_injective n hn a b hab := by
     ext <;> apply pow_left_injective hn; exacts [congr(($hab).1), congr(($hab).2)]
 
-@[to_additive Prod.subNegMonoid]
+@[to_additive]
 instance [DivInvMonoid G] [DivInvMonoid H] : DivInvMonoid (G × H) where
   div_eq_mul_inv _ _ := by ext <;> exact div_eq_mul_inv ..
   zpow z a := ⟨ZPow.zpow z a.1, ZPow.zpow z a.2⟩
@@ -107,8 +123,8 @@ instance [DivInvMonoid G] [DivInvMonoid H] : DivInvMonoid (G × H) where
 instance [DivisionMonoid G] [DivisionMonoid H] : DivisionMonoid (G × H) :=
   { mul_inv_rev := fun _ _ => Prod.ext (mul_inv_rev _ _) (mul_inv_rev _ _),
     inv_eq_of_mul := fun _ _ h =>
-      Prod.ext (inv_eq_of_mul_eq_one_right <| congr_arg fst h)
-        (inv_eq_of_mul_eq_one_right <| congr_arg snd h),
+      Prod.ext (inv_eq_of_mul_eq_one_right congr(fst $h))
+        (inv_eq_of_mul_eq_one_right congr(snd $h)),
     inv_inv := by simp }
 
 @[to_additive SubtractionCommMonoid]
@@ -508,6 +524,9 @@ theorem coe_prodComm : ⇑(prodComm : M × N ≃* N × M) = Prod.swap :=
 theorem coe_prodComm_symm : ⇑(prodComm : M × N ≃* N × M).symm = Prod.swap :=
   rfl
 
+@[to_additive (attr := simp) prodComm_trans_prodComm]
+theorem prodComm_trans_prodComm : (prodComm : M × N ≃* N × M).trans prodComm = .refl _ := rfl
+
 variable [MulOneClass P]
 
 /-- The equivalence between `(M × N) × P` and `M × (N × P)` is multiplicative. -/
@@ -581,6 +600,29 @@ def prodUnique [Unique N] : M × N ≃* M :=
 
 end
 
+section curry
+
+variable {α β M : Type*} [Mul M]
+
+variable (α β M) in
+/-- `MulEquiv` version of `Equiv.curry`. -/
+@[to_additive /-- `AddEquiv` version of `Equiv.curry`. -/]
+protected def curry : (α × β → M) ≃* (α → β → M) where
+  toEquiv := .curry α β M
+  map_mul' _ _ := rfl
+
+@[to_additive (attr := simp)]
+lemma toEquiv_curry :
+    (MulEquiv.curry α β M : (α × β → M) ≃ (α → β → M)) = .curry α β M := rfl
+
+@[to_additive (attr := simp)]
+lemma curry_apply (x) : MulEquiv.curry α β M x = Function.curry x := rfl
+
+@[to_additive (attr := simp)]
+lemma curry_symm_apply (x) : (MulEquiv.curry α β M).symm x = Function.uncurry x := rfl
+
+end curry
+
 section
 
 variable [Monoid M] [Monoid N]
@@ -633,12 +675,11 @@ def embedProduct (α : Type*) [Monoid α] : αˣ →* α × αᵐᵒᵖ where
 
 @[to_additive]
 theorem embedProduct_injective (α : Type*) [Monoid α] : Function.Injective (embedProduct α) :=
-  fun _ _ h => Units.ext <| (congr_arg Prod.fst h :)
+  fun _ _ h => Units.ext congr($(h).fst)
 
 end Units
 
 /-! ### Multiplication and division as homomorphisms -/
-
 
 section BundledMulDiv
 

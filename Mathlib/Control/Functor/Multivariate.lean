@@ -7,19 +7,19 @@ module
 
 public import Mathlib.Data.TypeVec
 
-/-!
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
+/-!
 # Functors between the category of tuples of types, and the category Type
 
 Features:
 
 * `MvFunctor n` : the type class of multivariate functors
 * `f <$$> x`    : notation for map
-
 -/
 
 @[expose] public section
-
 
 universe u v w
 
@@ -38,7 +38,7 @@ variable {n : ℕ}
 
 namespace MvFunctor
 
-variable {α β : TypeVec.{u} n} {F : TypeVec.{u} n → Type v} [MvFunctor F]
+variable {α : TypeVec.{u} n} {F : TypeVec.{u} n → Type v} [MvFunctor F]
 
 /-- predicate lifting over multivariate functors -/
 def LiftP {α : TypeVec n} (P : ∀ i, α i → Prop) (x : F α) : Prop :=
@@ -59,8 +59,6 @@ theorem of_mem_supp {α : TypeVec n} {x : F α} {P : ∀ ⦃i⦄, α i → Prop}
     ∀ y ∈ supp x i, P y := fun _y hy => hy h
 
 end MvFunctor
-
-
 
 /-- laws for `MvFunctor` -/
 class LawfulMvFunctor {n : ℕ} (F : TypeVec n → Type*) [MvFunctor F] : Prop where
@@ -85,7 +83,6 @@ variable (P : α ⟹ «repeat» n Prop) (R : α ⊗ α ⟹ «repeat» n Prop)
 /-- adapt `MvFunctor.LiftP` to accept predicates as arrows -/
 def LiftP' : F α → Prop :=
   MvFunctor.LiftP fun i x => ofRepeat <| P i x
-
 
 /-- adapt `MvFunctor.LiftR` to accept relations as arrows -/
 def LiftR' : F α → F α → Prop :=

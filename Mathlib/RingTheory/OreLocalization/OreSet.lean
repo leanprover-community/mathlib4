@@ -8,8 +8,10 @@ module
 public import Mathlib.Algebra.Ring.Regular
 public import Mathlib.GroupTheory.OreLocalization.OreSet
 
-/-!
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
+/-!
 # (Left) Ore sets and rings
 
 This file contains results on left Ore sets for rings and monoids with zero.
@@ -17,7 +19,6 @@ This file contains results on left Ore sets for rings and monoids with zero.
 ## References
 
 * https://ncatlab.org/nlab/show/Ore+set
-
 -/
 
 @[expose] public section
@@ -36,8 +37,6 @@ def oreSetOfIsCancelMulZero {R : Type*} [MonoidWithZero R] [IsCancelMulZero R]
     oreNum
     oreDenom
     ore_eq }
-
-@[deprecated (since := "2026-01-12")] alias oreSetOfCancelMonoidWithZero := oreSetOfIsCancelMulZero
 
 /-- In rings without zero divisors, the first (cancellability) condition is always fulfilled,
 it suffices to give a proof for the Ore condition itself. -/

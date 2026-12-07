@@ -8,12 +8,14 @@ module
 public import Mathlib.CategoryTheory.Limits.Types.Colimits
 public import Mathlib.Logic.Function.Coequalizer
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Coequalizers in Type
 
 The coequalizer of a pair of maps `(f, g)` from `X` to `Y`
 is the quotient of `Y` by `∀ x : Y, f x ~ g x`
-
 -/
 
 @[expose] public section
@@ -35,8 +37,7 @@ def coequalizerColimit : Limits.ColimitCocone (parallelPair f g) where
       (by ext x; exact Function.Coequalizer.condition f g x)
   isColimit :=
     Cofork.IsColimit.mk _
-      (fun s ↦ ↾(Function.Coequalizer.desc f g s.π
-        (by ext x; exact ConcreteCategory.congr_hom s.condition x)))
+      (fun s ↦ ↾(Function.Coequalizer.desc f g s.π (by ext x; congrm $s.condition x)))
       (fun _ ↦ rfl)
       (fun _ _ hm ↦ by ext x; exact Quot.inductionOn x (congr_hom hm))
 
@@ -55,7 +56,7 @@ theorem coequalizer_preimage_image_eq_of_preimage_eq (π : Y ⟶ Z) (e : f ≫ �
   constructor
   · rw [←
       show _ = π from
-        h.comp_coconePointUniqueUpToIso_inv (coequalizerColimit f g).2
+        h.comp_coconePointUniqueUpToIso_inv (coequalizerColimit f g).isColimit
           WalkingParallelPair.one]
     rintro ⟨y, hy, e'⟩
     dsimp at e'

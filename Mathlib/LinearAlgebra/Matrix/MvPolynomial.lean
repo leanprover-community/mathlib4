@@ -5,7 +5,7 @@ Authors: Eric Wieser
 -/
 module
 
-public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-!
@@ -21,7 +21,6 @@ matrix determinant, multivariate polynomial
 -/
 
 @[expose] public section
-
 
 variable {m n R S : Type*}
 
@@ -70,7 +69,7 @@ variable (m)
 theorem det_mvPolynomialX_ne_zero [DecidableEq m] [Fintype m] [CommRing R] [Nontrivial R] :
     det (mvPolynomialX m m R) ≠ 0 := by
   intro h_det
-  have := congr_arg Matrix.det (mvPolynomialX_mapMatrix_eval (1 : Matrix m m R))
+  have := congr($(mvPolynomialX_mapMatrix_eval (1 : Matrix m m R)).det)
   rw [det_one, ← RingHom.map_det, h_det, map_zero] at this
   exact zero_ne_one this
 

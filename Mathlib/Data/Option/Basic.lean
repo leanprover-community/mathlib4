@@ -5,12 +5,17 @@ Authors: Mario Carneiro
 -/
 module
 
+public meta import Aesop
+public import Mathlib.Basic.IsEmpty.Defs
 public import Mathlib.Control.Combinators
 public import Mathlib.Data.Option.Defs
-public import Mathlib.Logic.IsEmpty.Basic
-public import Mathlib.Util.CompileInductive
-public import Aesop
-public import Batteries.Tactic.Lint.Simp
+public import Mathlib.Logic.Function.Basic
+public import Mathlib.Logic.Relator
+
+import Batteries.Linter.Simp
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Option of a type
@@ -20,6 +25,7 @@ This file develops the basic theory of option types.
 If `α` is a type, then `Option α` can be understood as the type with one more element than `α`.
 `Option α` has terms `some a`, where `a : α`, and `none`, which is the added element.
 This is useful in multiple ways:
+
 * It is the prototype of addition of terms to a type. See for example `WithBot α` which uses
   `none` as an element smaller than all others.
 * It can be used to define failsafe partial functions, which return `some the_result_we_expect`
@@ -30,7 +36,6 @@ This is useful in multiple ways:
 
 `Part` is an alternative to `Option` that can be seen as the type of `True`/`False` values
 along with a term `a : α` if the value is `True`.
-
 -/
 
 @[expose] public section
@@ -86,7 +91,7 @@ theorem bind_eq_bind' {α β : Type u} {f : α → Option β} {x : Option α} : 
 theorem map_coe {α β} {a : α} {f : α → β} : f <$> (a : Option α) = ↑(f a) :=
   rfl
 
-@[simp]
+@[deprecated map_some (since := "2026-11-26")]
 theorem map_coe' {a : α} {f : α → β} : Option.map f (a : Option α) = ↑(f a) :=
   rfl
 
@@ -145,18 +150,6 @@ end pmap
 theorem seq_some {α β} {a : α} {f : α → β} : some f <*> some a = some (f a) :=
   rfl
 
-@[deprecated "Use `Option.get` with proof of `isSome`." (since := "2026-01-05")]
-theorem iget_mem [Inhabited α] : ∀ {o : Option α}, isSome o → o.iget ∈ o
-  | some _, _ => rfl
-
-@[deprecated "Use `Option.getD`." (since := "2026-01-05")]
-theorem iget_of_mem [Inhabited α] {a : α} : ∀ {o : Option α}, a ∈ o → o.iget = a
-  | _, rfl => rfl
-
-@[deprecated "Use `Option.getD` directly." (since := "2026-01-05")]
-theorem getD_default_eq_iget [Inhabited α] (o : Option α) :
-    o.getD default = o.iget := by cases o <;> rfl
-
 @[simp, grind =]
 theorem failure_eq_none {α} : failure = (none : Option α) := rfl
 
@@ -178,7 +171,6 @@ theorem casesOn'_none (x : β) (f : α → β) : casesOn' none x f = x :=
 theorem casesOn'_some (x : β) (f : α → β) (a : α) : casesOn' (some a) x f = f a :=
   rfl
 
-@[simp]
 theorem casesOn'_coe (x : β) (f : α → β) (a : α) : casesOn' (a : Option α) x f = f a :=
   rfl
 
@@ -223,7 +215,7 @@ lemma elim'_update {α : Type*} {β : Type*} [DecidableEq α]
     (f : β) (g : α → β) (a : α) (x : β) :
     Option.elim' f (update g a x) = update (Option.elim' f g) (some a) x :=
   -- Can't reuse `Option.rec_update` as `Option.elim'` is not defeq.
-  Function.rec_update (α := fun _ => β) (@Option.some.inj _) (Option.elim' f) (fun _ _ => rfl) (fun
+  Function.rec_update (α := fun _ => β) (Option.elim' f) (fun _ _ => rfl) (fun
     | _, _, some _, h => (h _ rfl).elim
     | _, _, none, _ => rfl) _ _ _
 

@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.Basic
 public import Mathlib.Algebra.Group.Units.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Regular elements
 
@@ -34,12 +37,12 @@ variable [Mul R]
 
 @[to_additive] theorem IsLeftRegular.right_of_commute {a : R}
     (ca : ∀ b, Commute a b) (h : IsLeftRegular a) : IsRightRegular a :=
-  fun x y xy => h <| (ca x).trans <| xy.trans <| (ca y).symm
+  fun x y xy => h <| (ca x).trans <| xy.trans (ca y).symm
 
 @[to_additive] theorem IsRightRegular.left_of_commute {a : R}
     (ca : ∀ b, Commute a b) (h : IsRightRegular a) : IsLeftRegular a := by
   simp only [@Commute.symm_iff R _ a] at ca
-  exact fun x y xy => h <| (ca x).trans <| xy.trans <| (ca y).symm
+  exact fun x y xy => h <| (ca x).trans <| xy.trans (ca y).symm
 
 @[to_additive] theorem Commute.isRightRegular_iff {a : R} (ca : ∀ b, Commute a b) :
     IsRightRegular a ↔ IsLeftRegular a :=
@@ -129,7 +132,6 @@ theorem IsRegular.and_of_mul_of_mul (ab : IsRegular (a * b)) (ba : IsRegular (b 
   isRegular_mul_and_mul_iff.mp ⟨ab, ba⟩
 
 end Semigroup
-
 
 section MulOneClass
 

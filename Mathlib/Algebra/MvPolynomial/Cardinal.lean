@@ -5,11 +5,12 @@ Authors: Chris Hughes, Junyan Xu
 -/
 module
 
-public import Mathlib.Algebra.MonoidAlgebra.Cardinal
-public import Mathlib.Algebra.MvPolynomial.Equiv
-public import Mathlib.Data.Finsupp.Fintype
+public import Mathlib.Algebra.MvPolynomial.Basic
+public import Mathlib.SetTheory.Cardinal.Order
 
 import Mathlib.Algebra.MonoidAlgebra.Cardinal
+import Mathlib.Data.Finsupp.Fintype
+import Mathlib.Tactic.NormNum
 
 /-!
 # Cardinality of Multivariate Polynomial Ring
@@ -20,7 +21,6 @@ and `ℵ₀`.
 -/
 
 public section
-
 
 universe u v
 
@@ -43,7 +43,6 @@ theorem cardinalMk_eq_lift [IsEmpty σ] : #(MvPolynomial σ R) = lift.{u} #R := 
 
 @[nontriviality]
 theorem cardinalMk_eq_one [Subsingleton R] : #(MvPolynomial σ R) = 1 := mk_eq_one _
-
 
 /-- The cardinality of the multivariate polynomial ring, `MvPolynomial σ R` is at most the maximum
 of `#R`, `#σ` and `ℵ₀`.

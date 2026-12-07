@@ -27,7 +27,6 @@ where `n` is the exponent of `M`. Then the main results of this file are as foll
 
 * `MulChar.subgroupOrderIsoSubgroupMulChar`: The order reversing bijection that sends a
   subgroup of `Mˣ` to its dual subgroup in `MulChar M R`.
-
 -/
 
 @[expose] public section
@@ -74,7 +73,6 @@ of unity. -/
 lemma card_eq_card_units_of_hasEnoughRootsOfUnity : Nat.card (MulChar M R) = Nat.card Mˣ :=
   Nat.card_congr (mulEquiv_units M R).some.toEquiv
 
-
 /--
 Let `N` be a submonoid of `M` group and let `R` be a ring with enough roots of unity.
 Then any `R`-value multiplicative character of `N` can be extended to a multiplicative
@@ -106,7 +104,7 @@ theorem mulCharEquiv_symm_apply_apply (m : Mˣ) (χ : MulChar M R) :
     (mulCharEquiv M R).symm m χ = χ m := by
   classical
   rw [show ((mulCharEquiv M R).symm m) χ =
-    if IsUnit χ then ↑(mulEquivToUnitHom χ m) else (0 : R) by rfl, if_pos (Group.isUnit χ),
+    if IsUnit χ then ↑(mulEquivToUnitHom χ m) else (0 : R) by rfl, ite_eq_left (Group.isUnit χ),
     mulEquivToUnitHom_apply, coe_equivToUnitHom]
 
 @[simp]

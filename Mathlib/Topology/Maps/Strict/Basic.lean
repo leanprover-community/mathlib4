@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Homeomorph.Quotient
 
+import Mathlib.Topology.Homeomorph.Lemmas
+
 /-!
 # Bourbaki Strict Maps
 

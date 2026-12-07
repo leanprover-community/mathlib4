@@ -39,11 +39,9 @@ For now, the definitions assume `S` is commutative, so the choice doesn't matter
 ## References
 
 * https://en.wikipedia.org/wiki/Field_trace
-
 -/
 
 @[expose] public section
-
 
 universe w
 
@@ -94,7 +92,6 @@ theorem trace_algebraMap_of_basis (b : Basis ι R S) (x : R) :
   rw [trace_apply, LinearMap.trace_eq_matrix_trace R b, Matrix.trace]
   convert! Finset.sum_const x
   simp [-coe_lmul_eq_mul]
-
 
 /-- The trace map from `R` to itself is the identity map. -/
 @[simp] theorem trace_self : trace R R = LinearMap.id := by
@@ -178,7 +175,7 @@ theorem traceForm_apply (x y : S) : traceForm R S x y = trace R S (x * y) :=
   rfl
 
 theorem traceForm_isSymm : (traceForm R S).IsSymm :=
-  ⟨fun _ _ => congr_arg (trace R S) (mul_comm _ _)⟩
+  ⟨fun _ _ => congr(trace R S $(mul_comm ..))⟩
 
 theorem traceForm_toMatrix [DecidableEq ι] (b : Basis ι R S) (i j) :
     (traceForm R S).toMatrix b i j = trace R S (b i * b j) := by

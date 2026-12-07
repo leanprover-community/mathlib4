@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Comon_
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of commutative comonoids in a braided monoidal category.
 
@@ -64,8 +67,6 @@ def trivial : CommComon C := mk (𝟙_ C)
 
 instance : Inhabited (CommComon C) :=
   ⟨trivial C⟩
-
-variable {M : CommComon C}
 
 instance : Category (CommComon C) :=
   inferInstanceAs (Category (InducedCategory _ CommComon.toComon))

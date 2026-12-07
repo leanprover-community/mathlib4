@@ -9,7 +9,6 @@ public import Mathlib.Algebra.Group.Basic
 public import Mathlib.Order.Monotone.Defs
 
 /-!
-
 # Covariants and contravariants
 
 This file contains general lemmas and instances to work with the interactions between a relation and
@@ -59,7 +58,6 @@ This is unergonomic. Inline in `MulLeftMono` and friends.
 -/
 
 @[expose] public section
-
 
 -- TODO: convert `ExistsMulOfLE`, `ExistsAddOfLE`?
 -- TODO: relationship with `Con/AddCon`
@@ -324,7 +322,6 @@ theorem Group.covariant_swap_iff_contravariant_swap [Group N] :
   · rw [← mul_inv_cancel_right b a, ← mul_inv_cancel_right c a] at bc
     exact h a⁻¹ bc
 
-
 @[to_additive]
 instance (priority := 100) Group.covconv_swap [Group N] [CovariantClass N N (swap (· * ·)) r] :
     ContravariantClass N N (swap (· * ·)) r :=
@@ -339,7 +336,6 @@ instance Group.mulRightReflectLE_of_mulRightMono [Group N] [LE N] [MulRightMono 
 theorem Group.mulRightReflectLT_of_mulRightStrictMono [Group N] [LT N] [MulRightStrictMono N] :
     MulRightReflectLT N :=
   inferInstance
-
 
 section Trans
 
@@ -501,8 +497,10 @@ instance mulRightStrictMono_of_mulRightReflectLE [Mul N] [LinearOrder N] [MulRig
   elim :=
     covariant_lt_iff_contravariant_le .. |>.mpr fun _ ↦ MulRightReflectLE.le_of_mul_le_mul_right'
 
+-- This instance has low priority because it isn't compatible with `to_dual`.
+-- Note that we will want to remove these classes anyways: https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Remove.20docs.23CovariantClass.20and.20docs.23ContravariantClass/with/613122790
 @[to_additive]
-instance covariant_swap_mul_of_covariant_mul [CommSemigroup N]
+instance (priority := 10) covariant_swap_mul_of_covariant_mul [CommSemigroup N]
     [CovariantClass N N (· * ·) r] : CovariantClass N N (swap (· * ·)) r where
   elim := (covariant_flip_iff N r (· * ·)).mpr CovariantClass.elim
 
@@ -516,8 +514,10 @@ theorem mulRightStrictMono_of_mulLeftStrictMono [CommSemigroup N] [LT N] [MulLef
     MulRightStrictMono N :=
   inferInstance
 
+-- This instance has low priority because it isn't compatible with `to_dual`.
+-- Note that we will want to remove these classes anyways: https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Remove.20docs.23CovariantClass.20and.20docs.23ContravariantClass/with/613122790
 @[to_additive]
-instance contravariant_swap_mul_of_contravariant_mul [CommSemigroup N]
+instance (priority := 10) contravariant_swap_mul_of_contravariant_mul [CommSemigroup N]
     [ContravariantClass N N (· * ·) r] : ContravariantClass N N (swap (· * ·)) r where
   elim := (contravariant_flip_iff N r (· * ·)).mpr ContravariantClass.elim
 

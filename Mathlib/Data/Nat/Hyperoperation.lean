@@ -5,8 +5,7 @@ Authors: Mark Andrew Gerads, Junyan Xu, Eric Wieser
 -/
 module
 
-public import Mathlib.Tactic.NormNum.Inv
-public import Mathlib.Tactic.NormNum.Pow
+public import Mathlib.Algebra.Group.Nat.Even
 
 /-!
 # Hyperoperation sequence
@@ -29,7 +28,6 @@ hyperoperation
 -/
 
 @[expose] public section
-
 
 /-- Implementation of the hyperoperation sequence
 where `hyperoperation n m k` is the `n`th hyperoperation between `m` and `k`.

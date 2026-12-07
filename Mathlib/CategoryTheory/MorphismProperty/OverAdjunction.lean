@@ -81,19 +81,15 @@ end Map
 
 section Pullback
 
-set_option backward.isDefEq.respectTransparency false in
 instance (f : X ⟶ Y) [P.HasPullbacksAlong f] (A : P.Over Q Y) : HasPullback A.hom f :=
   HasPullbacksAlong.hasPullback A.hom A.prop
 
-set_option backward.isDefEq.respectTransparency false in
 instance {X Y Z} (f : X ⟶ Y) (g : Y ⟶ Z)
     [P.HasPullbacksAlong f] [P.HasPullbacksAlong g] [P.IsStableUnderBaseChangeAlong g]
     (A : P.Over Q Z) : HasPullback (pullback.snd A.hom g) f :=
   HasPullbacksAlong.hasPullback (pullback.snd A.hom g)
   (IsStableUnderBaseChangeAlong.of_isPullback (IsPullback.of_hasPullback A.hom g) A.prop)
 
-set_option backward.isDefEq.respectTransparency false in
-set_option backward.defeqAttrib.useBackward true in
 /-- If `P` and `Q` are stable under base change and pullbacks along `f` exist for morphisms in `P`,
 this is the functor `P.Over Q Y ⥤ P.Over Q X` given by base change along `f`. -/
 @[simps! obj_left obj_hom map_left]
@@ -127,7 +123,7 @@ noncomputable def Over.pullbackComp (f : X ⟶ Y) (g : Y ⟶ Z)
 set_option backward.defeqAttrib.useBackward true in
 lemma Over.pullbackComp_left_fst_fst (f : X ⟶ Y) (g : Y ⟶ Z) [P.IsStableUnderBaseChangeAlong f]
     [P.IsStableUnderBaseChangeAlong g] [P.HasPullbacksAlong f] [P.HasPullbacksAlong g]
-    [Q.RespectsIso] [Q.IsStableUnderBaseChange] (A : P.Over Q Z) :
+    [Q.IsStableUnderBaseChange] (A : P.Over Q Z) :
     ((Over.pullbackComp f g).hom.app A).left ≫ pullback.fst (pullback.snd A.hom g) f ≫
     pullback.fst A.hom g = pullback.fst A.hom (f ≫ g) := by
   simp
@@ -256,7 +252,6 @@ def Under.mapId [P.IsMultiplicative] [Q.RespectsIso] (X : T) (f : X ⟶ X := �
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 /-- `Under.map` commutes with composition. -/
-@[simps! hom_app_left]
 def Under.mapComp {f : X ⟶ Y} (hf : P f) {g : Y ⟶ Z} (hg : P g) [Q.RespectsIso]
     (fg : X ⟶ Z := f ≫ g) (hfg : fg = f ≫ g := by cat_disch) :
     map (f := fg) Q (by subst hfg; exact P.comp_mem f g hf hg) ≅ map Q hg ⋙ map Q hf :=
@@ -266,18 +261,15 @@ end Map
 
 section Pushout
 
-set_option backward.isDefEq.respectTransparency false in
 instance (f : X ⟶ Y) [P.HasPushoutsAlong f] (A : P.Under Q X) : HasPushout A.hom f :=
   HasPushoutsAlong.hasPushout A.hom A.prop
 
-set_option backward.isDefEq.respectTransparency false in
 instance {X Y Z} (f : Y ⟶ X) (g : Z ⟶ Y)
     [P.HasPushoutsAlong f] [P.HasPushoutsAlong g] [P.IsStableUnderCobaseChangeAlong g]
     (A : P.Under Q Z) : HasPushout (pushout.inr A.hom g) f :=
   HasPushoutsAlong.hasPushout (pushout.inr A.hom g)
   (IsStableUnderCobaseChangeAlong.of_isPushout (IsPushout.of_hasPushout A.hom g).flip A.prop)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If `P` and `Q` are stable under cobase change and pushouts along `f` exist for morphisms in `P`,
 this is the functor `P.Under Q X ⥤ P.Under Q Y` given by cobase change along `f`. -/
 @[simps! obj_right obj_hom map_right]
@@ -350,7 +342,7 @@ variable [P.IsStableUnderComposition] [Q.IsStableUnderCobaseChange]
 
 set_option backward.isDefEq.respectTransparency false in
 set_option backward.defeqAttrib.useBackward true in
-attribute [local instance] hasPushouts_symmetry_of_hasPushoutsAlong in
+attribute [local instance] hasPushout_symmetry in
 /-- `P.Under.pushout` is left adjoint to `P.Under.map` if pushouts of morphisms satisfying `P`
 exist along `f` and are also in `P`, and `f` is in both `P` and `Q`. -/
 @[simps! unit_app counit_app]

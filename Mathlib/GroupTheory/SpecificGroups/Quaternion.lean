@@ -38,11 +38,9 @@ inconvenient to carry around this condition we define `QuaternionGroup` also for
 ## TODO
 
 Show that `QuaternionGroup 2 ≃* (Quaternion ℤ)ˣ`.
-
 -/
 
 @[expose] public section
-
 
 /-- The (generalised) quaternion group `QuaternionGroup n` of order `4n`. It can be defined by the
 presentation $\langle a, x | a^{2n} = 1, x^2 = a^n, x^{-1}ax=a^{-1}\rangle$. We write `a i` for
@@ -98,17 +96,17 @@ instance : Group (QuaternionGroup n) where
   one := one
   one_mul := by
     rintro (i | i)
-    · exact congr_arg a (zero_add i)
-    · exact congr_arg xa (sub_zero i)
+    · congrm a $(zero_add i)
+    · congrm xa $(sub_zero i)
   mul_one := by
     rintro (i | i)
-    · exact congr_arg a (add_zero i)
-    · exact congr_arg xa (add_zero i)
+    · congrm a $(add_zero i)
+    · congrm xa $(add_zero i)
   inv := inv
   inv_mul_cancel := by
     rintro (i | i)
-    · exact congr_arg a (neg_add_cancel i)
-    · exact congr_arg a (sub_self (n + i))
+    · congrm a $(neg_add_cancel i)
+    · congrm a $(sub_self (n + i))
 
 @[simp]
 theorem a_mul_a (i j : ZMod (2 * n)) : a i * a j = a (i + j) :=
@@ -261,9 +259,9 @@ theorem exponent : Monoid.exponent (QuaternionGroup n) = 2 * lcm n 2 := by
     · rw [← orderOf_dvd_iff_pow_eq_one, orderOf_xa]
       exact dvd_lcm_right (2 * n) 4
   · apply lcm_dvd
-    · convert! Monoid.order_dvd_exponent (a 1)
+    · convert Monoid.order_dvd_exponent (a 1)
       exact orderOf_a_one.symm
-    · convert! Monoid.order_dvd_exponent (xa (0 : ZMod (2 * n)))
+    · convert Monoid.order_dvd_exponent (xa (0 : ZMod (2 * n)))
       exact (orderOf_xa 0).symm
 
 end QuaternionGroup
