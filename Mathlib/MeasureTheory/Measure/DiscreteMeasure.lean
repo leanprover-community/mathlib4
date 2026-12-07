@@ -166,7 +166,7 @@ lemma lintegral_discreteMeasure
   by_cases hi : p i = 0
   · simp [hi]
   rw [lintegral_smul_measure, smul_eq_mul,
-    lintegral_dirac'' (measurableSet_singleton_of_discreteMeasure hi)]
+    lintegral_dirac₀ _ (aemeasurable_dirac' (measurableSet_singleton_of_discreteMeasure hi))]
 
 /-! ### Weights indexed by the points themselves
 
