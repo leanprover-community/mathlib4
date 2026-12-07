@@ -276,7 +276,7 @@ theorem restrict_dirac [MeasurableSingletonClass α] [Decidable (a ∈ s)] :
     (Measure.dirac a).restrict s = if a ∈ s then Measure.dirac a else 0 :=
   restrict_dirac₀ nullMeasurableSet_dirac
 
-lemma mutuallySingular_dirac₀ {x : α} {μ : Measure α} (hx : μ {x} = 0) :
+lemma mutuallySingular_dirac_of_measure_eq_zero {x : α} {μ : Measure α} (hx : μ {x} = 0) :
     dirac x ⟂ₘ μ := by
   obtain ⟨s, hxs, hs, hμs⟩ := exists_measurable_superset_of_null hx
   refine ⟨sᶜ, hs.compl, ?_, by simp [hμs]⟩
