@@ -243,7 +243,7 @@ instance pointwiseCentralScalar [DistribMulAction αᵐᵒᵖ M] [SMulCommClass 
 
 instance {β : Type*} [Monoid β] [DistribMulAction β M] [SMulCommClass β R M] [SMul α β]
     [IsScalarTower α β M] : IsScalarTower α β (Submodule R M) where
-  smul_assoc _ _ _ := SetLike.coe_injective <| by simp only [coe_pointwise_smul, smul_assoc]
+  smul_assoc _ _ _ := SetLike.coe_injective <| by simp
 
 @[simp]
 theorem smul_le_self_of_tower {α : Type*} [Monoid α] [SMul α R] [DistribMulAction α M]
