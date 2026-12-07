@@ -5,32 +5,46 @@ Authors: Yuanhongde Wang
 -/
 module
 
-public import Mathlib.Analysis.Normed.Group.Quotient
 public import Mathlib.Analysis.Normed.Operator.Banach
 public import Mathlib.Analysis.RCLike.Basic
 
-import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Mathlib.Analysis.Normed.Group.InfiniteSum
+import Mathlib.Analysis.LocallyConvex.WithSeminorms
+import Mathlib.Analysis.Normed.Group.Quotient
+import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
 import Mathlib.Topology.EMetricSpace.Paracompact
-import Mathlib.Topology.PartitionOfUnity
+import Mathlib.Topology.Semicontinuity.Hemicontinuity
+import Mathlib.Topology.Semicontinuity.Michael
 
 /-!
 # The Bartle–Graves theorem
 
-This file proves the Bartle–Graves continuous selection theorem for surjective continuous linear
-maps between real or complex Banach spaces: every surjective continuous linear map `f : E →L[𝕜] F`
-admits a continuous (in general nonlinear) right inverse `s : f.NonlinearRightInverse`, and
-consequently `E` is homeomorphic to `f.ker × F`. In particular, for any closed submodule `Y` of a
-Banach space `E`, `E ≃ₜ Y × (E ⧸ Y)`.
+This file proves the Bartle–Graves continuous selection theorem for continuous linear maps between
+Banach spaces over `𝕜` (`[RCLike 𝕜]`): every open (in particular, surjective) continuous linear map
+`f : E →L[𝕜] F` from a Banach space `E` to a normed space `F` admits a continuous (in general
+nonlinear) right inverse `s : f.NonlinearRightInverse`, and consequently `E` is homeomorphic to
+`LinearMap.ker (f : E →ₗ[𝕜] F) × F`. In particular, for any closed submodule `Y` of a Banach space
+`E`, `E ≃ₜ Y × (E ⧸ Y)`.
+
+The proof reduces from `𝕜` to `ℝ`, proves a linear norm-bounded lifting estimate from openness of
+`f`, verifies lower hemicontinuity of the set-valued correspondence
+`y ↦ f ⁻¹' {y} ∩ Metric.closedBall 0 (C' * ‖y‖)`, and applies Michael's selection theorem
+(`LowerHemicontinuous.exists_continuous_selection`).
 
 ## Main results
 
+* `ContinuousLinearMap.homeomorphKerProd`: any continuous right inverse to a continuous semilinear
+  map `f : E →SL[σ] F` induces a homeomorphism `E ≃ₜ LinearMap.ker (f : E →ₛₗ[σ] F) × F`.
+* `ContinuousLinearMap.exists_continuous_nonlinearRightInverse_of_isOpenMap`: every open
+  continuous linear map from a Banach space to a normed space over `𝕜` (`[RCLike 𝕜]`) admits a
+  continuous `NonlinearRightInverse`.
 * `ContinuousLinearMap.exists_continuous_nonlinearRightInverse`: every surjective continuous linear
-  map between Banach spaces over `𝕜` (`[RCLike 𝕜]`) admits a continuous `NonlinearRightInverse`.
-* `ContinuousLinearMap.NonlinearRightInverse.homeomorphKerProd`: any continuous right inverse
-  induces a homeomorphism `E ≃ₜ f.ker × F`.
-* `ContinuousLinearMap.nonempty_homeomorph_ker_prod`: existence of `E ≃ₜ f.ker × F`
-  for every surjective continuous linear map `f : E →L[𝕜] F` between Banach spaces.
+  map between Banach spaces over `𝕜` admits a continuous `NonlinearRightInverse`.
+* `ContinuousLinearMap.nonempty_homeomorph_ker_prod_of_isOpenMap`: existence of
+  `E ≃ₜ LinearMap.ker (f : E →ₗ[𝕜] F) × F` for every open continuous linear map from a Banach
+  space to a normed space.
+* `ContinuousLinearMap.nonempty_homeomorph_ker_prod`: existence of
+  `E ≃ₜ LinearMap.ker (f : E →ₗ[𝕜] F) × F` for every surjective continuous linear map between
+  Banach spaces.
 * `Submodule.nonempty_homeomorph_prod_quotient`: Bartle–Graves topological splitting
   `Nonempty (E ≃ₜ Y × (E ⧸ Y))` for every closed submodule `Y` of a Banach space `E`.
 
@@ -40,254 +54,228 @@ Banach space `E`, `E ≃ₜ Y × (E ⧸ Y)`.
   **72** (1952), 400–413.
 -/
 
-@[expose] public section
+public section
 
-open Function Metric Set Filter Finset Topology
+open Function Metric Set Filter Topology
 
 namespace ContinuousLinearMap
 
 section Real
 
-private lemma exists_continuous_nonlinearRightInverse_real
+private lemma exists_preimage_norm_le_of_isOpenMap
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (f : E →L[ℝ] F) (hf : IsOpenMap f) :
+    ∃ C > (0 : ℝ), ∀ y : F, ∃ x : E, f x = y ∧ ‖x‖ ≤ C * ‖y‖ := by
+  obtain ⟨r, hr_pos, hr⟩ := Metric.isOpen_iff.mp (hf _ Metric.isOpen_ball) 0
+    ⟨0, Metric.mem_ball_self zero_lt_one, f.map_zero⟩
+  refine ⟨2 / r, by positivity, fun y => ?_⟩
+  by_cases hy : y = 0
+  · subst hy
+    exact ⟨0, by simp, by simp⟩
+  · have hy_pos : 0 < ‖y‖ := norm_pos_iff.mpr hy
+    let t : ℝ := r / 2 / ‖y‖
+    have ht_pos : 0 < t := by positivity
+    have hty_mem : t • y ∈ Metric.ball (0 : F) r := by
+      rw [mem_ball_zero_iff, norm_smul, Real.norm_of_nonneg ht_pos.le]
+      calc t * ‖y‖ = r / 2 := div_mul_cancel₀ _ hy_pos.ne'
+        _ < r := half_lt_self hr_pos
+    obtain ⟨u, hu_mem, hfu⟩ := hr hty_mem
+    refine ⟨t⁻¹ • u, by simp [map_smul, hfu, inv_smul_smul₀ ht_pos.ne'], ?_⟩
+    rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr ht_pos.le)]
+    calc t⁻¹ * ‖u‖ ≤ t⁻¹ * 1 := by gcongr; exact (mem_ball_zero_iff.mp hu_mem).le
+      _ = 2 / r * ‖y‖ := by dsimp [t]; field_simp
+
+private lemma preimage_inter_closedBall_mem_nhds_zero
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (f : E →L[ℝ] F) {C C' : ℝ} (hCC' : C < C') (hC' : 0 < C')
+    (hC : ∀ y : F, ∃ x : E, f x = y ∧ ‖x‖ ≤ C * ‖y‖)
+    {U : Set E} (hU : IsOpen U) (h0 : (0 : E) ∈ U) :
+    {y : F | ((f ⁻¹' {y} ∩ Metric.closedBall 0 (C' * ‖y‖)) ∩ U).Nonempty} ∈ 𝓝 (0 : F) := by
+  obtain ⟨ε, hε_pos, hεU⟩ := Metric.isOpen_iff.mp hU 0 h0
+  refine Filter.mem_of_superset (Metric.ball_mem_nhds (0 : F) (div_pos hε_pos hC')) fun y hy => ?_
+  rw [mem_ball_zero_iff] at hy
+  obtain ⟨x, hfx, hx_norm⟩ := hC y
+  have hx_le : ‖x‖ ≤ C' * ‖y‖ := hx_norm.trans (mul_le_mul_of_nonneg_right hCC'.le (norm_nonneg y))
+  have hx_lt : ‖x‖ < ε := by
+    calc ‖x‖ ≤ C' * ‖y‖ := hx_le
+      _ < C' * (ε / C') := mul_lt_mul_of_pos_left hy hC'
+      _ = ε := mul_div_cancel₀ ε hC'.ne'
+  exact ⟨x, ⟨hfx, mem_closedBall_zero_iff.mpr hx_le⟩,
+    hεU (mem_ball_zero_iff.mpr hx_lt)⟩
+
+private lemma preimage_inter_closedBall_mem_nhds_of_ne_zero
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (f : E →L[ℝ] F) (hf : IsOpenMap f) {C C' : ℝ} (hCC' : C < C')
+    (hC : ∀ y : F, ∃ x : E, f x = y ∧ ‖x‖ ≤ C * ‖y‖)
+    {U : Set E} (hU : IsOpen U) {y₀ : F} (hy₀ : y₀ ≠ 0) {x₀ : E}
+    (hx₀_eq : f x₀ = y₀) (hx₀_le : ‖x₀‖ ≤ C' * ‖y₀‖) (hx₀_U : x₀ ∈ U) :
+    {y : F | ((f ⁻¹' {y} ∩ Metric.closedBall 0 (C' * ‖y‖)) ∩ U).Nonempty} ∈ 𝓝 y₀ := by
+  have hy₀_pos : 0 < ‖y₀‖ := norm_pos_iff.mpr hy₀
+  obtain ⟨x₁, hx₁_eq, hx₁_norm⟩ := hC y₀
+  let γ : ℝ → E := fun t => (1 - t) • x₀ + t • x₁
+  have hγ_cont : Continuous γ := by fun_prop
+  obtain ⟨δ, hδ_pos, hδ⟩ := Metric.isOpen_iff.mp (hU.preimage hγ_cont) 0
+    (by simpa [γ] using hx₀_U)
+  let t : ℝ := min (1 / 2 : ℝ) (δ / 2)
+  have ht_pos : 0 < t := lt_min (by norm_num) (half_pos hδ_pos)
+  have ht_lt_one : t < 1 := (min_le_left _ _).trans_lt (by norm_num)
+  have hx_U : γ t ∈ U := hδ (by
+    rw [Metric.mem_ball, dist_zero_right, Real.norm_of_nonneg ht_pos.le]
+    exact (min_le_right _ _).trans_lt (half_lt_self hδ_pos))
+  have hx_eq : f (γ t) = y₀ := by
+    simp [γ, map_add, map_smul, hx₀_eq, hx₁_eq, ← add_smul]
+  have hx_lt : ‖γ t‖ < C' * ‖y₀‖ := by
+    have hgap : 0 < t * (C' - C) * ‖y₀‖ := by positivity
+    calc ‖γ t‖ ≤ ‖(1 - t) • x₀‖ + ‖t • x₁‖ := norm_add_le _ _
+      _ = (1 - t) * ‖x₀‖ + t * ‖x₁‖ := by
+          rw [norm_smul, norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr ht_lt_one.le),
+            Real.norm_of_nonneg ht_pos.le]
+      _ ≤ (1 - t) * (C' * ‖y₀‖) + t * (C * ‖y₀‖) := by gcongr
+      _ = C' * ‖y₀‖ - t * (C' - C) * ‖y₀‖ := by ring
+      _ < C' * ‖y₀‖ := sub_lt_self _ hgap
+  obtain ⟨r₀, hr₀_pos, hr₀U⟩ := Metric.isOpen_iff.mp hU (γ t) hx_U
+  let r : ℝ := min r₀ ((C' * ‖y₀‖ - ‖γ t‖) / 2)
+  have hr_pos : 0 < r := lt_min hr₀_pos (half_pos (sub_pos.mpr hx_lt))
+  let V : Set F := (f '' Metric.ball (γ t) r) ∩ {y : F | ‖γ t‖ + r < C' * ‖y‖}
+  have hV_open : IsOpen V :=
+    (hf _ Metric.isOpen_ball).inter
+      (isOpen_lt continuous_const (continuous_const.mul continuous_norm))
+  have hy₀_V : y₀ ∈ V := ⟨⟨γ t, Metric.mem_ball_self hr_pos, hx_eq⟩, by
+    change ‖γ t‖ + r < C' * ‖y₀‖
+    linarith [min_le_right r₀ ((C' * ‖y₀‖ - ‖γ t‖) / 2)]⟩
+  refine Filter.mem_of_superset (hV_open.mem_nhds hy₀_V) fun y hy => ?_
+  obtain ⟨⟨x', hx'_ball, hfx'⟩, hy_norm⟩ := hy
+  have hx'_cb : ‖x'‖ ≤ C' * ‖y‖ := by
+    have hdist : ‖x' - γ t‖ < r := by simpa [Metric.mem_ball, dist_eq_norm] using hx'_ball
+    have htri : ‖x'‖ ≤ ‖γ t‖ + ‖x' - γ t‖ := by
+      simpa [sub_add_cancel] using norm_add_le (γ t) (x' - γ t)
+    linarith [show ‖γ t‖ + r < C' * ‖y‖ from hy_norm]
+  have hx'_U : x' ∈ U := hr₀U (Metric.ball_subset_ball (min_le_left _ _) hx'_ball)
+  exact ⟨x', ⟨hfx', mem_closedBall_zero_iff.mpr hx'_cb⟩, hx'_U⟩
+
+private lemma lowerHemicontinuous_preimage_inter_closedBall
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (f : E →L[ℝ] F) (hf : IsOpenMap f) {C C' : ℝ} (hC_nonneg : 0 ≤ C) (hCC' : C < C')
+    (hC : ∀ y : F, ∃ x : E, f x = y ∧ ‖x‖ ≤ C * ‖y‖) :
+    LowerHemicontinuous (fun y : F => f ⁻¹' {y} ∩ Metric.closedBall 0 (C' * ‖y‖)) := by
+  rw [lowerHemicontinuous_iff_isOpen_inter_nonempty]
+  intro U hU
+  rw [isOpen_iff_mem_nhds]
+  rintro y₀ ⟨x₀, ⟨hx₀_eq, hx₀_cb⟩, hx₀_U⟩
+  have hx₀_le : ‖x₀‖ ≤ C' * ‖y₀‖ := mem_closedBall_zero_iff.mp hx₀_cb
+  by_cases hy₀ : y₀ = 0
+  · subst hy₀
+    have hx₀_zero : x₀ = 0 := norm_le_zero_iff.mp (by simpa using hx₀_le)
+    exact preimage_inter_closedBall_mem_nhds_zero f hCC' (hC_nonneg.trans_lt hCC') hC hU
+      (hx₀_zero ▸ hx₀_U)
+  · exact preimage_inter_closedBall_mem_nhds_of_ne_zero f hf hCC' hC hU hy₀ hx₀_eq hx₀_le hx₀_U
+
+private lemma exists_continuous_nonlinearRightInverse_real_of_isOpenMap
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
-    (f : E →L[ℝ] F) (hf : Surjective f) :
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (f : E →L[ℝ] F) (hf : IsOpenMap f) :
     ∃ s : f.NonlinearRightInverse, Continuous s := by
-  classical
-  obtain ⟨C, hC_pos, hlift⟩ := f.exists_preimage_norm_le hf
-  let F₀ := { z : F // z ≠ 0 }
-  let U : F₀ → Set F₀ := fun w => Metric.ball w ((1 / 4 : ℝ) * ‖w.val‖)
-  have hU_open : ∀ w : F₀, IsOpen (U w) := fun _ => Metric.isOpen_ball
-  have hU_cov : Set.univ ⊆ ⋃ w : F₀, U w := fun z _ =>
-    Set.mem_iUnion.mpr ⟨z, Metric.mem_ball_self (by
-      have hz : 0 < ‖z.val‖ := norm_pos_iff.mpr z.property
-      positivity)⟩
-  obtain ⟨ρ, hρ_sub⟩ :=
-    PartitionOfUnity.exists_isSubordinate (X := F₀) isClosed_univ U hU_open hU_cov
-  let xw : F₀ → E := fun w => (hlift w.val).choose
-  have hxw_eq : ∀ w : F₀, f (xw w) = w.val := fun w => (hlift w.val).choose_spec.left
-  have hxw_norm : ∀ w : F₀, ‖xw w‖ ≤ C * ‖w.val‖ := fun w => (hlift w.val).choose_spec.right
-  let g₀ : F₀ → E := fun z => ∑ᶠ w : F₀, ρ w z • xw w
-  have hg₀_cont : Continuous g₀ := ρ.continuous_finsum_smul fun _ _ _ => continuousAt_const
-  let g (z : F) : E := if hz : z = 0 then 0 else g₀ ⟨z, hz⟩
-  have hg_zero : g 0 = 0 := by simp [g]
-  let M : ℝ := (4 / 3 : ℝ) * C
-  have hM_pos : 0 < M := by positivity
-  have hg_bounds : ∀ z : F, ‖g z‖ ≤ M * ‖z‖ ∧ ‖f (g z) - z‖ ≤ (1 / 2 : ℝ) * ‖z‖ := by
-    intro z
-    by_cases hz : z = 0
-    · subst hz; simp [hg_zero]
-    · let z₀ : F₀ := ⟨z, hz⟩
-      have hz_pos : 0 < ‖z‖ := norm_pos_iff.mpr hz
-      have hsub_pt : ∀ w ∈ ρ.finsupport z₀,
-          ‖w.val‖ ≤ (4 / 3 : ℝ) * ‖z‖ ∧ ‖w.val - z‖ ≤ (1 / 3 : ℝ) * ‖z‖ := by
-        intro w hw
-        have hw_mem : z₀ ∈ tsupport (ρ w) := subset_closure ((ρ.mem_finsupport z₀).mp hw)
-        have hw_ball : z₀ ∈ U w := hρ_sub w hw_mem
-        rw [Metric.mem_ball] at hw_ball
-        have hdist : ‖z - w.val‖ < (1 / 4 : ℝ) * ‖w.val‖ := by
-          change dist z₀.val w.val < (1 / 4 : ℝ) * ‖w.val‖ at hw_ball
-          rwa [dist_eq_norm] at hw_ball
-        have h1 : ‖w.val‖ - ‖z‖ ≤ ‖w.val - z‖ := norm_sub_norm_le w.val z
-        rw [norm_sub_rev] at h1
-        have hw_le : ‖w.val‖ ≤ (4 / 3 : ℝ) * ‖z‖ := by linarith
-        have hdiff_le : ‖w.val - z‖ ≤ (1 / 3 : ℝ) * ‖z‖ := by rw [norm_sub_rev]; linarith
-        exact ⟨hw_le, hdiff_le⟩
-      have hg_fin : g z = ∑ w ∈ ρ.finsupport z₀, ρ w z₀ • xw w := by
-        change (if hz' : z = 0 then 0 else g₀ ⟨z, hz'⟩) = _
-        split_ifs
-        · exact (ρ.sum_finsupport_smul_eq_finsum (fun w _ => xw w)).symm
-      have hsum1 : ∑ w ∈ ρ.finsupport z₀, ρ w z₀ = 1 := ρ.sum_finsupport (Set.mem_univ z₀)
-      constructor
-      · rw [hg_fin]
-        calc ‖∑ w ∈ ρ.finsupport z₀, ρ w z₀ • xw w‖
-            ≤ ∑ w ∈ ρ.finsupport z₀, ‖ρ w z₀ • xw w‖ := norm_sum_le _ _
-          _ = ∑ w ∈ ρ.finsupport z₀, ρ w z₀ * ‖xw w‖ :=
-              Finset.sum_congr rfl fun w _ => by
-                rw [norm_smul, Real.norm_of_nonneg (ρ.nonneg w z₀)]
-          _ ≤ ∑ w ∈ ρ.finsupport z₀, ρ w z₀ * (M * ‖z‖) := by
-              refine Finset.sum_le_sum fun w hw => ?_
-              have hxw_w : ‖xw w‖ ≤ M * ‖z‖ := by
-                calc ‖xw w‖ ≤ C * ‖w.val‖ := hxw_norm w
-                  _ ≤ C * ((4 / 3 : ℝ) * ‖z‖) := by gcongr; exact (hsub_pt w hw).left
-                  _ = M * ‖z‖ := by dsimp [M]; ring
-              exact mul_le_mul_of_nonneg_left hxw_w (ρ.nonneg w z₀)
-          _ = (∑ w ∈ ρ.finsupport z₀, ρ w z₀) * (M * ‖z‖) := (Finset.sum_mul _ _ _).symm
-          _ = M * ‖z‖ := by rw [hsum1, one_mul]
-      · rw [hg_fin, map_sum]
-        have hf_sub : ∑ w ∈ ρ.finsupport z₀, f (ρ w z₀ • xw w) - z =
-            ∑ w ∈ ρ.finsupport z₀, ρ w z₀ • (w.val - z) := by
-          have hz_eq : z = ∑ w ∈ ρ.finsupport z₀, ρ w z₀ • z := by
-            rw [← Finset.sum_smul, hsum1, one_smul]
-          calc ∑ w ∈ ρ.finsupport z₀, f (ρ w z₀ • xw w) - z
-              = ∑ w ∈ ρ.finsupport z₀, ρ w z₀ • w.val -
-                  ∑ w ∈ ρ.finsupport z₀, ρ w z₀ • z := by
-                  conv_lhs => rhs; rw [hz_eq]
-                  congr 1
-                  exact Finset.sum_congr rfl fun w _ => by rw [map_smul, hxw_eq w]
-            _ = ∑ w ∈ ρ.finsupport z₀, (ρ w z₀ • w.val - ρ w z₀ • z) :=
-                  (Finset.sum_sub_distrib (f := fun w => ρ w z₀ • w.val)
-                    (g := fun w => ρ w z₀ • z)).symm
-            _ = ∑ w ∈ ρ.finsupport z₀, ρ w z₀ • (w.val - z) :=
-                  Finset.sum_congr rfl fun w _ => (smul_sub _ _ _).symm
-        rw [hf_sub]
-        calc ‖∑ w ∈ ρ.finsupport z₀, ρ w z₀ • (w.val - z)‖
-            ≤ ∑ w ∈ ρ.finsupport z₀, ‖ρ w z₀ • (w.val - z)‖ := norm_sum_le _ _
-          _ = ∑ w ∈ ρ.finsupport z₀, ρ w z₀ * ‖w.val - z‖ :=
-              Finset.sum_congr rfl fun w _ => by
-                rw [norm_smul, Real.norm_of_nonneg (ρ.nonneg w z₀)]
-          _ ≤ ∑ w ∈ ρ.finsupport z₀, ρ w z₀ * ((1 / 2 : ℝ) * ‖z‖) := by
-              refine Finset.sum_le_sum fun w hw => ?_
-              have hle : ‖w.val - z‖ ≤ (1 / 2 : ℝ) * ‖z‖ := (hsub_pt w hw).right.trans (by linarith)
-              exact mul_le_mul_of_nonneg_left hle (ρ.nonneg w z₀)
-          _ = (∑ w ∈ ρ.finsupport z₀, ρ w z₀) * ((1 / 2 : ℝ) * ‖z‖) := (Finset.sum_mul _ _ _).symm
-          _ = (1 / 2 : ℝ) * ‖z‖ := by rw [hsum1, one_mul]
-  have hg_cont : Continuous g := by
-    rw [continuous_iff_continuousAt]
-    intro z
-    by_cases hz : z = 0
-    · subst hz
-      rw [Metric.continuousAt_iff]
-      intro ε hε
-      refine ⟨ε / M, div_pos hε hM_pos, fun {y} hy => ?_⟩
-      rw [dist_eq_norm, hg_zero, sub_zero]
-      rw [dist_zero_right] at hy
-      calc ‖g y‖ ≤ M * ‖y‖ := (hg_bounds y).left
-        _ < M * (ε / M) := mul_lt_mul_of_pos_left hy hM_pos
-        _ = ε := mul_div_cancel₀ _ hM_pos.ne'
-    · have hopen : IsOpen { y : F | y ≠ 0 } := (isClosed_singleton (x := (0 : F))).isOpen_compl
-      let U₀ : Set F := { y : F | y ≠ 0 }
-      have hgU : ContinuousOn g U₀ := by
-        rw [continuousOn_iff_continuous_domRestrict]
-        have heq : U₀.domRestrict g = g₀ ∘ fun y : U₀ => (⟨y.val, y.property⟩ : F₀) := by
-          ext y
-          change (if hy' : y.val = 0 then 0 else g₀ ⟨y.val, hy'⟩) = g₀ ⟨y.val, y.property⟩
-          split_ifs with h
-          · exact absurd h y.property
-          · rfl
-        rw [heq]
-        exact hg₀_cont.comp (Continuous.subtype_mk continuous_subtypeVal _)
-      exact hgU.continuousAt (hopen.mem_nhds hz)
-  let step_r (w : F) : F := w - f (g w)
-  have hstep_cont : Continuous step_r := continuous_id.sub (f.continuous.comp hg_cont)
-  let r (n : ℕ) (z : F) : F := step_r^[n] z
-  have hr_cont : ∀ n : ℕ, Continuous (r n) := fun n => hstep_cont.iterate n
-  have hr_norm : ∀ n z, ‖r n z‖ ≤ (1 / 2 : ℝ) ^ n * ‖z‖ := fun n z => by
-    induction n with
-    | zero => simp [r]
-    | succ n ih =>
-      have hsucc : r (n + 1) z = r n z - f (g (r n z)) := Function.iterate_succ_apply' step_r n z
-      calc ‖r (n + 1) z‖
-          = ‖f (g (r n z)) - r n z‖ := by rw [hsucc, norm_sub_rev]
-        _ ≤ (1 / 2 : ℝ) * ‖r n z‖ := (hg_bounds (r n z)).right
-        _ ≤ (1 / 2 : ℝ) * ((1 / 2 : ℝ) ^ n * ‖z‖) := by gcongr
-        _ = (1 / 2 : ℝ) ^ (n + 1) * ‖z‖ := by ring
-  let s (z : F) : E := ∑' n : ℕ, g (r n z)
-  have hs_norm_le : ∀ z (n : ℕ), ‖g (r n z)‖ ≤ (M * ‖z‖) * (1 / 2 : ℝ) ^ n := fun z n => by
-    calc ‖g (r n z)‖ ≤ M * ‖r n z‖ := (hg_bounds _).left
-      _ ≤ M * ((1 / 2 : ℝ) ^ n * ‖z‖) := by gcongr; exact hr_norm n z
-      _ = (M * ‖z‖) * (1 / 2 : ℝ) ^ n := by ring
-  have hs_norm_sum : ∀ z : F, Summable (fun n => ‖g (r n z)‖) := fun z =>
-    Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (hs_norm_le z)
-      ((summable_geometric_of_lt_one (by norm_num) (by norm_num)).mul_left _)
-  have hs_summable : ∀ z : F, Summable (fun n => g (r n z)) := fun z => (hs_norm_sum z).of_norm
-  have hs_bound : ∀ z : F, ‖s z‖ ≤ (2 * M) * ‖z‖ := fun z => by
-    have hnorm_sum : Summable (fun n : ℕ => (M * ‖z‖) * (1 / 2 : ℝ) ^ n) :=
-      (summable_geometric_of_lt_one (by norm_num) (by norm_num)).mul_left _
-    calc ‖s z‖ ≤ ∑' n : ℕ, ‖g (r n z)‖ := norm_tsum_le_tsum_norm (hs_norm_sum z)
-      _ ≤ ∑' n : ℕ, (M * ‖z‖) * (1 / 2 : ℝ) ^ n :=
-          (hs_norm_sum z).tsum_le_tsum (hs_norm_le z) hnorm_sum
-      _ = (M * ‖z‖) * ∑' n : ℕ, (1 / 2 : ℝ) ^ n := tsum_mul_left
-      _ = (M * ‖z‖) * 2 := by rw [tsum_geometric_two]
-      _ = (2 * M) * ‖z‖ := by ring
-  have hs_cont : Continuous s := by
-    rw [continuous_iff_continuousAt]
-    intro z
-    let R := ‖z‖ + 1
-    let B := Metric.ball z 1
-    have hB_open : IsOpen B := Metric.isOpen_ball
-    have hcontOn : ContinuousOn s B := by
-      refine continuousOn_tsum (u := fun n => (M * R) * (1 / 2 : ℝ) ^ n)
-        (fun n => (hg_cont.comp (hr_cont n)).continuousOn) ?_ (fun n y hy => ?_)
-      · exact (summable_geometric_of_lt_one (by norm_num) (by norm_num)).mul_left _
-      · have hy_norm : ‖y‖ ≤ R := by
-          rw [Metric.mem_ball, dist_eq_norm] at hy
-          have := norm_le_norm_sub_add y z
-          linarith
-        calc ‖g (r n y)‖ ≤ M * ‖r n y‖ := (hg_bounds _).left
-          _ ≤ M * ((1 / 2 : ℝ) ^ n * ‖y‖) := by gcongr; exact hr_norm n y
-          _ ≤ M * ((1 / 2 : ℝ) ^ n * R) := by gcongr
-          _ = (M * R) * (1 / 2 : ℝ) ^ n := by ring
-    exact hcontOn.continuousAt (hB_open.mem_nhds (Metric.mem_ball_self one_pos))
-  have hs_sec : ∀ z : F, f (s z) = z := fun z => by
-    have hpart : ∀ N : ℕ, f (∑ n ∈ Finset.range N, g (r n z)) = z - r N z := fun N => by
-      rw [map_sum]
-      induction N with
-      | zero => simp [r]
-      | succ n ih =>
-        rw [Finset.sum_range_succ, ih]
-        have hr_step : r (n + 1) z = r n z - f (g (r n z)) :=
-          Function.iterate_succ_apply' step_r n z
-        rw [hr_step]; abel
-    have hL₁ : Filter.Tendsto (fun N => f (∑ n ∈ Finset.range N, g (r n z)))
-        Filter.atTop (nhds (f (s z))) :=
-      (f.continuous.tendsto _).comp (hs_summable z).hasSum.tendsto_sum_nat
-    have hL₂ : Filter.Tendsto (fun N => z - r N z) Filter.atTop (nhds z) := by
-      have hr0 : Filter.Tendsto (fun N => r N z) Filter.atTop (nhds (0 : F)) := by
-        rw [tendsto_zero_iff_norm_tendsto_zero]
-        have hlim0 : Filter.Tendsto (fun n : ℕ => (1 / 2 : ℝ) ^ n * ‖z‖)
-            Filter.atTop (nhds 0) := by
-          simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 1 / 2)
-            (by norm_num : (1 : ℝ) / 2 < 1)).mul_const ‖z‖
-        exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim0
-          (fun _ => norm_nonneg _) (fun n => hr_norm n z)
-      simpa using tendsto_const_nhds.sub hr0
-    exact tendsto_nhds_unique (hL₁.congr hpart) hL₂
-  exact ⟨⟨s, ⟨2 * M, by positivity⟩, hs_bound, hs_sec⟩, hs_cont⟩
+  obtain ⟨C, hC_pos, hC⟩ := exists_preimage_norm_le_of_isOpenMap f hf
+  let C' : ℝ := C + 1
+  have hCC' : C < C' := lt_add_one C
+  have hC'_pos : 0 < C' := by positivity
+  let Φ : F → Set E := fun y => f ⁻¹' {y} ∩ Metric.closedBall 0 (C' * ‖y‖)
+  have hΦ_lhc : LowerHemicontinuous Φ :=
+    lowerHemicontinuous_preimage_inter_closedBall f hf hC_pos.le hCC' hC
+  have hΦ_ne : ∀ y : F, (Φ y).Nonempty := fun y => by
+    obtain ⟨x, hfx, hx_norm⟩ := hC y
+    exact ⟨x, hfx, mem_closedBall_zero_iff.mpr
+      (hx_norm.trans (mul_le_mul_of_nonneg_right hCC'.le (norm_nonneg y)))⟩
+  have hΦ_conv : ∀ y : F, Convex ℝ (Φ y) := fun y =>
+    ((convex_singleton y).linear_preimage f.toLinearMap).inter (convex_closedBall 0 _)
+  have hΦ_closed : ∀ y : F, IsClosed (Φ y) := fun y =>
+    (isClosed_singleton.preimage f.continuous).inter Metric.isClosed_closedBall
+  obtain ⟨s, hs_cont, hs_mem⟩ := hΦ_lhc.exists_continuous_selection hΦ_ne hΦ_conv hΦ_closed
+  refine ⟨⟨s, ⟨C', hC'_pos.le⟩, fun y => ?_, fun y => (hs_mem y).1⟩, hs_cont⟩
+  exact mem_closedBall_zero_iff.mp (hs_mem y).2
 
 end Real
 
-/-- Given a continuous nonlinear right inverse `s` to a continuous linear map `f : E →L[𝕜] F`,
-`E` is homeomorphic to `LinearMap.ker (f : E →ₗ[𝕜] F) × F` via
+/-- Given a continuous right inverse `s` to a continuous semilinear map `f : E →SL[σ] F`,
+`E` is homeomorphic to `LinearMap.ker (f : E →ₛₗ[σ] F) × F` via
 `x ↦ (⟨x - s (f x), _⟩, f x)`. -/
-def NonlinearRightInverse.homeomorphKerProd
-    {𝕜 : Type*} [NontriviallyNormedField 𝕜]
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
-    {f : E →L[𝕜] F} (s : f.NonlinearRightInverse) (hs : Continuous s) :
-    E ≃ₜ LinearMap.ker (f : E →ₗ[𝕜] F) × F where
-  toFun x := (⟨x - s (f x), by simp [LinearMap.mem_ker]⟩, f x)
+@[expose]
+def homeomorphKerProd {R S : Type*} [Ring R] [Ring S] {σ : R →+* S}
+    {E : Type*} [AddCommGroup E] [Module R E] [TopologicalSpace E]
+    [ContinuousAdd E] [ContinuousSub E]
+    {F : Type*} [AddCommGroup F] [Module S F] [TopologicalSpace F]
+    (f : E →SL[σ] F) {s : F → E} (hs : Continuous s) (hfs : RightInverse s f) :
+    E ≃ₜ LinearMap.ker (f : E →ₛₗ[σ] F) × F where
+  toFun x := (⟨x - s (f x), by simp [LinearMap.mem_ker, hfs (f x)]⟩, f x)
   invFun p := (p.1 : E) + s p.2
   left_inv x := by simp
   right_inv p := by
     have hp : f (p.1 : E) = 0 := LinearMap.mem_ker.mp p.1.property
-    ext <;> simp [hp]
+    ext <;> simp [hp, hfs p.2]
   continuous_toFun :=
     (Continuous.subtype_mk (continuous_id.sub (hs.comp f.continuous)) _).prodMk f.continuous
   continuous_invFun := (continuous_subtypeVal.comp continuous_fst).add (hs.comp continuous_snd)
+
+@[simp]
+theorem homeomorphKerProd_apply {R S : Type*} [Ring R] [Ring S] {σ : R →+* S}
+    {E : Type*} [AddCommGroup E] [Module R E] [TopologicalSpace E]
+    [ContinuousAdd E] [ContinuousSub E]
+    {F : Type*} [AddCommGroup F] [Module S F] [TopologicalSpace F]
+    (f : E →SL[σ] F) {s : F → E} (hs : Continuous s) (hfs : RightInverse s f) (x : E) :
+    f.homeomorphKerProd hs hfs x = (⟨x - s (f x), by simp [LinearMap.mem_ker, hfs (f x)]⟩, f x) :=
+  rfl
+
+@[simp]
+theorem homeomorphKerProd_symm_apply {R S : Type*} [Ring R] [Ring S] {σ : R →+* S}
+    {E : Type*} [AddCommGroup E] [Module R E] [TopologicalSpace E]
+    [ContinuousAdd E] [ContinuousSub E]
+    {F : Type*} [AddCommGroup F] [Module S F] [TopologicalSpace F]
+    (f : E →SL[σ] F) {s : F → E} (hs : Continuous s) (hfs : RightInverse s f)
+    (p : LinearMap.ker (f : E →ₛₗ[σ] F) × F) :
+    (f.homeomorphKerProd hs hfs).symm p = (p.1 : E) + s p.2 :=
+  rfl
 
 section RCLike
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
-variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
+variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+
+/-- **Bartle–Graves theorem** (open map version): every open continuous linear map `f : E →L[𝕜] F`
+from a Banach space `E` to a normed space `F` over `𝕜` (`ℝ` or `ℂ`) admits a continuous (in
+general nonlinear) right inverse `s : f.NonlinearRightInverse`. -/
+theorem exists_continuous_nonlinearRightInverse_of_isOpenMap (f : E →L[𝕜] F) (hf : IsOpenMap f) :
+    ∃ s : f.NonlinearRightInverse, Continuous s := by
+  let : NormedSpace ℝ E := .restrictScalars ℝ 𝕜 E
+  let : NormedSpace ℝ F := .restrictScalars ℝ 𝕜 F
+  obtain ⟨s, hs⟩ :=
+    exists_continuous_nonlinearRightInverse_real_of_isOpenMap (f.restrictScalars ℝ) hf
+  exact ⟨⟨s, s.nnNorm, s.bound', s.right_inv'⟩, hs⟩
 
 /-- **Bartle–Graves theorem**: every surjective continuous linear map `f : E →L[𝕜] F` between
 Banach spaces over `𝕜` (`ℝ` or `ℂ`) admits a continuous (in general nonlinear) right inverse
 `s : f.NonlinearRightInverse`. -/
-theorem exists_continuous_nonlinearRightInverse (f : E →L[𝕜] F) (hf : Surjective f) :
-    ∃ s : f.NonlinearRightInverse, Continuous s := by
-  let : NormedSpace ℝ E := .restrictScalars ℝ 𝕜 E
-  let : NormedSpace ℝ F := .restrictScalars ℝ 𝕜 F
-  obtain ⟨s, hs⟩ := exists_continuous_nonlinearRightInverse_real (f.restrictScalars ℝ) hf
-  exact ⟨⟨s, s.nnNorm, s.bound', s.right_inv'⟩, hs⟩
+theorem exists_continuous_nonlinearRightInverse [CompleteSpace F]
+    (f : E →L[𝕜] F) (hf : Surjective f) :
+    ∃ s : f.NonlinearRightInverse, Continuous s :=
+  f.exists_continuous_nonlinearRightInverse_of_isOpenMap (f.isOpenMap hf)
+
+/-- Every open continuous linear map `f : E →L[𝕜] F` from a Banach space `E` to a normed space `F`
+over `𝕜` induces a topological splitting `Nonempty (E ≃ₜ LinearMap.ker (f : E →ₗ[𝕜] F) × F)`. -/
+theorem nonempty_homeomorph_ker_prod_of_isOpenMap (f : E →L[𝕜] F) (hf : IsOpenMap f) :
+    Nonempty (E ≃ₜ LinearMap.ker (f : E →ₗ[𝕜] F) × F) :=
+  let ⟨s, hs⟩ := f.exists_continuous_nonlinearRightInverse_of_isOpenMap hf
+  ⟨f.homeomorphKerProd hs s.right_inv⟩
 
 /-- Every surjective continuous linear map `f : E →L[𝕜] F` between Banach spaces over `𝕜` induces
 a topological splitting `Nonempty (E ≃ₜ LinearMap.ker (f : E →ₗ[𝕜] F) × F)`. -/
-theorem nonempty_homeomorph_ker_prod (f : E →L[𝕜] F) (hf : Surjective f) :
+theorem nonempty_homeomorph_ker_prod [CompleteSpace F] (f : E →L[𝕜] F) (hf : Surjective f) :
     Nonempty (E ≃ₜ LinearMap.ker (f : E →ₗ[𝕜] F) × F) :=
-  let ⟨s, hs⟩ := exists_continuous_nonlinearRightInverse f hf
-  ⟨NonlinearRightInverse.homeomorphKerProd s hs⟩
+  f.nonempty_homeomorph_ker_prod_of_isOpenMap (f.isOpenMap hf)
 
 end RCLike
 
@@ -302,10 +290,9 @@ theorem nonempty_homeomorph_prod_quotient
     [CompleteSpace E] (Y : Submodule 𝕜 E) (hY : IsClosed (Y : Set E)) :
     Nonempty (E ≃ₜ Y × (E ⧸ Y)) := by
   have : IsClosed (Y : Set E) := hY
-  let q : E →L[𝕜] E ⧸ Y :=
-    Y.mkQ.mkContinuous 1 fun m => by simpa using Submodule.Quotient.norm_mk_le Y m
-  obtain ⟨e⟩ := ContinuousLinearMap.nonempty_homeomorph_ker_prod q Y.mkQ_surjective
-  have hker : LinearMap.ker (q : E →ₗ[𝕜] E ⧸ Y) = Y := Submodule.ker_mkQ Y
+  obtain ⟨e⟩ := ContinuousLinearMap.nonempty_homeomorph_ker_prod_of_isOpenMap
+    Y.mkQL Y.isOpenQuotientMap_mkQL.isOpenMap
+  have hker : LinearMap.ker (Y.mkQL : E →ₗ[𝕜] E ⧸ Y) = Y := Submodule.ker_mkQ Y
   exact ⟨e.trans ((Homeomorph.setCongr (congrArg SetLike.coe hker)).prodCongr (Homeomorph.refl _))⟩
 
 end Submodule
