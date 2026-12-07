@@ -81,7 +81,7 @@ instance : CocompactMapClass (CocompactMap α β) α β where
 
 @[simp]
 protected theorem coe_ofClass {F : Type*} [FunLike F α β] [CocompactMapClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(CocompactMap.ofClass f) = f := rfl
 
 @[simp]
 theorem coe_toContinuousMap {f : CocompactMap α β} : (f.toContinuousMap : α → β) = f :=

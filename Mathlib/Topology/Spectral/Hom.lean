@@ -121,7 +121,7 @@ theorem coe_toContinuousMap (f : SpectralMap α β) : ⇑f.toContinuousMap = f :
 
 @[simp]
 protected theorem coe_ofClass [FunLike F α β] [SpectralMapClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(SpectralMap.ofClass f) = f := rfl
 
 @[simp]
 theorem toFun_eq_coe {f : SpectralMap α β} : f.toFun = (f : α → β) :=

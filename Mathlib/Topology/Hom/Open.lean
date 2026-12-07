@@ -77,7 +77,7 @@ instance : ContinuousOpenMapClass (α →CO β) α β where
 
 @[simp]
 protected theorem coe_ofClass [FunLike F α β] [ContinuousOpenMapClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(ContinuousOpenMap.ofClass f) = f := rfl
 
 theorem toFun_eq_coe {f : α →CO β} : f.toFun = (f : α → β) :=
   rfl

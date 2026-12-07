@@ -128,7 +128,7 @@ instance : PseudoEpimorphismClass (PseudoEpimorphism α β) α β where
 
 @[simp]
 protected theorem coe_ofClass [FunLike F α β] [PseudoEpimorphismClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(PseudoEpimorphism.ofClass f) = f := rfl
 
 @[simp]
 theorem toOrderHom_eq_coe (f : PseudoEpimorphism α β) : ⇑f.toOrderHom = f := rfl
@@ -246,7 +246,7 @@ instance : EsakiaHomClass (EsakiaHom α β) α β where
 
 @[simp]
 protected theorem coe_ofClass [FunLike F α β] [EsakiaHomClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(EsakiaHom.ofClass f) = f := rfl
 
 @[simp]
 theorem toContinuousOrderHom_coe {f : EsakiaHom α β} :

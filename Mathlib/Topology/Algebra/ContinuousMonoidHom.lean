@@ -115,25 +115,26 @@ protected def ofClass [MonoidHomClass F A B] [ContinuousMapClass F A B] (f : F) 
   { MonoidHom.ofClass f with
     continuous_toFun := by dsimp; fun_prop }
 
-@[to_additive (attr := deprecated (since := "2026-11-24"))] alias toContinuousMonoidHom := ofClass
+@[to_additive (attr := deprecated (since := "2026-11-24"))] alias toContinuousMonoidHom :=
+  ContinuousMonoidHom.ofClass
 
 @[to_additive (attr := simp)]
 protected lemma coe_ofClass [MonoidHomClass F A B] [ContinuousMapClass F A B] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(ContinuousMonoidHom.ofClass f) = f := rfl
 
 @[to_additive (attr := deprecated (since := "2026-11-24"))] protected alias coe_coe :=
   ContinuousMonoidHom.coe_ofClass
 
 @[to_additive (attr := simp)]
 lemma toMonoidHom_ofClass [MonoidHomClass F A B] [ContinuousMapClass F A B] (f : F) :
-    (ofClass f : A →* B) = f := rfl
+    (ContinuousMonoidHom.ofClass f : A →* B) = f := rfl
 
 @[to_additive (attr := deprecated (since := "2026-11-24"))] alias
     toMonoidHom_toContinuousMonoidHom := toMonoidHom_ofClass
 
 @[to_additive (attr := simp)]
 lemma toContinuousMap_ofClass [MonoidHomClass F A B] [ContinuousMapClass F A B]
-    (f : F) : (ofClass f).toContinuousMap = .ofClass f := rfl
+    (f : F) : (ContinuousMonoidHom.ofClass f).toContinuousMap = .ofClass f := rfl
 
 @[to_additive (attr := deprecated (since := "2026-11-24"))] alias
     toContinuousMap_toContinuousMonoidHom := toContinuousMap_ofClass
