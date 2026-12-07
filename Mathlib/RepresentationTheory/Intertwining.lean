@@ -858,8 +858,8 @@ namespace Equiv
 
 section Group
 
-variable {G k V W : Type*} [Group G] [Field k] [AddCommGroup V] [Module k V] [AddCommGroup W]
-    [Module k W] [FiniteDimensional k V] [FiniteDimensional k W]
+variable {G k V W : Type*} [Group G] [CommRing k] [AddCommGroup V] [Module k V] [AddCommGroup W]
+    [Module k W] [Module.Free k V] [Module.Finite k V]
     (ρ : Representation k G V) (σ : Representation k G W)
 
 /-- dualTensorHom as an equivalence of representations. -/
