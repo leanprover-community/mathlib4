@@ -6,6 +6,7 @@ Authors: Aaron Anderson
 module
 
 public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+public import Mathlib.Data.Nat.Totient
 
 import Mathlib.Algebra.Order.Ring.Abs
 
@@ -388,5 +389,22 @@ theorem prod_eq_iff_prod_pow_moebius_eq_on_of_ne_zero [CommGroupWithZero R]
 
 @[deprecated (since := "2026-10-13")]
 alias prod_eq_iff_prod_pow_moebius_eq_on_of_nonzero := prod_eq_iff_prod_pow_moebius_eq_on_of_ne_zero
+
+/-- Euler's totient as a Möbius inversion: `φ n = ∑_{d ∣ n} μ d * (n / d)`. -/
+theorem Nat.totient_eq_sum_moebius (n : ℕ) :
+    (Nat.totient n : ℤ) = ∑ d ∈ n.divisors, (moebius d : ℤ) * ((n / d : ℕ) : ℤ) := by
+  have hsum : ∀ m : ℕ, m > 0 → ∑ i ∈ m.divisors, (Nat.totient i : ℤ) = (m : ℤ) := by
+    intro m _
+    rw [← Nat.cast_sum, Nat.sum_totient m]
+  have hinv := (sum_eq_iff_sum_mul_moebius_eq
+    (f := fun n => (Nat.totient n : ℤ)) (g := fun n => (n : ℤ))).mp hsum
+  rcases Nat.eq_zero_or_pos n with h | h
+  · subst h
+    simp
+  · calc (Nat.totient n : ℤ)
+        = ∑ x ∈ n.divisorsAntidiagonal, (moebius x.1 : ℤ) * (x.2 : ℤ) := (hinv n h).symm
+      _ = ∑ d ∈ n.divisors, (moebius d : ℤ) * ((n / d : ℕ) : ℤ) := by
+          rw [Nat.sum_divisorsAntidiagonal (f := fun x y => (moebius x : ℤ) * (y : ℤ))]
+
 
 end ArithmeticFunction
