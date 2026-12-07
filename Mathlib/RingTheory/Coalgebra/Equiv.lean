@@ -126,7 +126,7 @@ variable (e e' : A ≃ₗc[R] B)
 
 @[simp]
 protected theorem coe_ofClass {F : Type*} [EquivLike F A B] [CoalgEquivClass F R A B] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(CoalgEquiv.ofClass f) = f := rfl
 
 @[deprecated CoalgHom.coe_ofClass +typeChanged (since := "2026-11-22")]
 theorem coe_coalgHomOfClass : ⇑(CoalgHom.ofClass e) = e := rfl
