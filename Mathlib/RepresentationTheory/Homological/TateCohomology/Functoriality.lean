@@ -38,12 +38,6 @@ variable {R G H : Type u} [CommRing R] [Group G] [Fintype G] [Group H] [Fintype 
 
 namespace TateCohomology
 
-/-- The Tate norm composed with `cochainsIso₀` is `chainsIso₀` composed with the norm map. -/
-@[reassoc (attr := simp), elementwise (attr := simp)]
-lemma _root_.Rep.tateNorm_comp_cochainsIso₀_hom (M : Rep R G) :
-    M.tateNorm ≫ (cochainsIso₀ M).hom = (chainsIso₀ M).hom ≫ M.norm.asHom.toModuleCatHom := by
-  simp [Rep.tateNorm]
-
 /-- The map of Tate complexes `tateComplex M ⟶ tateComplex N` induced by a group isomorphism
 `e : G ≃* H` and a representation morphism `φ : M ⟶ res e N`. -/
 @[reducible]

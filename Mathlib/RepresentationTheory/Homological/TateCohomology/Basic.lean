@@ -63,6 +63,12 @@ open CategoryTheory groupCohomology groupHomology
 def Rep.tateNorm : (inhomogeneousChains M).X 0 ⟶ (inhomogeneousCochains M).X 0 :=
   (chainsIso₀ M).hom ≫ M.norm.asHom.toModuleCatHom ≫ (cochainsIso₀ M).inv
 
+/-- The Tate norm composed with `cochainsIso₀` is `chainsIso₀` composed with the norm map. -/
+@[reassoc (attr := simp), elementwise (attr := simp)]
+lemma Rep.tateNorm_comp_cochainsIso₀_hom :
+    M.tateNorm ≫ (cochainsIso₀ M).hom = (chainsIso₀ M).hom ≫ M.norm.asHom.toModuleCatHom := by
+  simp [tateNorm]
+
 lemma Rep.tateNorm_eq :
     M.tateNorm = ModuleCat.ofHom (Finsupp.lsum R fun _ ↦ LinearMap.pi fun _ ↦ M.ρ.norm) := by
   ext
