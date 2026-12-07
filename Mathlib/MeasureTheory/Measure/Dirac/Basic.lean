@@ -188,6 +188,11 @@ lemma nullMeasurableSet_dirac [MeasurableSingletonClass α] :
     NullMeasurableSet s (dirac a) :=
   nullMeasurableSet_dirac' (measurableSet_singleton a)
 
+@[simp]
+theorem Measure.dirac_real_apply [MeasurableSingletonClass α] (a : α) (s : Set α) :
+    (dirac a).real s = s.indicator 1 a :=
+  dirac_real_apply₀ a nullMeasurableSet_dirac
+
 @[fun_prop]
 lemma aemeasurable_dirac' {a : α} (ha : MeasurableSet {a}) {f : α → β} :
     AEMeasurable f (dirac a) :=
