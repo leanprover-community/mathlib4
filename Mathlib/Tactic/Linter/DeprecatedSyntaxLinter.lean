@@ -6,10 +6,10 @@ Authors: Damiano Testa, Jeremy Tan, Adomas Baliuka
 module
 
 public meta import Lean.Elab.Command
+public meta import Lean.Parser.Command
 -- Import this linter explicitly to ensure that
 -- this file has a valid copyright header and module docstring.
 public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
-public import Lean.Parser.Command
 
 /-!
 # Linter against deprecated syntax
@@ -31,6 +31,9 @@ The `admit` tactic is a synonym for the much more common `sorry`, so the latter 
 The `native_decide` tactic is not allowed in mathlib, as it trusts the entire Lean compiler
 (and not just the Lean kernel). Because the latter is large and complicated, at present it is
 probably possible to prove `False` using `native_decide`.
+
+The `include_str` term elaborator is not allowed in mathlib, as the Mathlib cache and Lake would
+not track the file that it reads.
 
 This linter is an incentive to discourage uses of such deprecated syntax, without being a ban.
 It is not inherently limited to tactics.
@@ -91,6 +94,14 @@ disallowed in mathlib. -/
 public register_option linter.style.native : Bool := {
   defValue := false
   descr := "enable the native-evaluation linter"
+}
+
+/-- The option `linter.style.includeStr` of the deprecated syntax linter flags usages of the
+`include_str` term elaborator, which is disallowed in mathlib: the Mathlib cache and Lake would not
+track the file that it reads. -/
+public register_option linter.style.includeStr : Bool := {
+  defValue := false
+  descr := "enable the `include_str` linter"
 }
 
 /-- Deprecated in favor of `linter.style.native`. -/
@@ -179,6 +190,14 @@ def getDeprecatedSyntax : Syntax → Array (SyntaxNodeKind × Syntax × MessageD
       rargs.push (kind, stx, m!"Using `native_decide` is not allowed in mathlib: \
         because it trusts the entire Lean compiler (not just the Lean kernel), \
         it could quite possibly be used to prove `{.ofConstName ``False}`.")
+    | ``Lean.includeStr =>
+      rargs.push (kind, stx, m!"Using `include_str` is not allowed in mathlib.\n\n\
+        This is because the cache and Lake only track the Lean imports of any given module. \
+        If the module reads a file via `include_str` and that file is changed, \
+        `cache get` gives stale outputs for the module, and `lake build` fails to detect that the \
+        module should be rebuilt.\
+        {.hint' m!"Define the content of the file as a string literal in a Lean file and use that \
+          constant instead."}")
     | ``Lean.Parser.Command.in =>
       match getSetOptionMaxHeartbeatsComment stx with
       | none => rargs
@@ -207,6 +226,8 @@ replacement syntax. For each individual case, linting can be turned on or off se
 * `admit`, superseded by `sorry` (controlled by `linter.style.admit`)
 * `native_decide` and any config setting `+native`, which trust the Lean compiler
   (controlled by `linter.style.native`)
+* `include_str`, which reads a file that the Mathlib cache and Lake would not track
+  (controlled by `linter.style.includeStr`)
 * `set_option maxHeartbeats`, should contain an explanatory comment
   (controlled by `linter.style.maxHeartbeats`)
 -/
@@ -215,6 +236,7 @@ def deprecatedSyntaxLinter : Linter where run stx := do
       getLinterValue linter.style.cases (← getLinterOptions) ||
       getLinterValue linter.style.induction (← getLinterOptions) ||
       getLinterValue linter.style.admit (← getLinterOptions) ||
+      getLinterValue linter.style.includeStr (← getLinterOptions) ||
       getLinterValue linter.style.maxHeartbeats (← getLinterOptions) ||
       getLinterValue linter.style.native (← getLinterOptions) ||
       -- TODO: Remove this line with `linter.style.nativeDecide`.
@@ -244,6 +266,7 @@ def deprecatedSyntaxLinter : Linter where run stx := do
           Linter.logLint linter.style.native stx' msg
         else if getLinterValue linter.style.nativeDecide options then
           Linter.logLint linter.style.nativeDecide stx' msg
+      | ``Lean.includeStr => Linter.logLintIf linter.style.includeStr stx' msg
       | `MaxHeartbeats => Linter.logLintIf linter.style.maxHeartbeats stx' msg
       | _ => continue) stx
 
