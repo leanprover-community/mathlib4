@@ -487,17 +487,6 @@ attribute [to_set_notation]
   le_of_eq_of_le le_of_le_of_eq le_refl le_rfl le_of_eq ge_of_eq ne_of_not_le ne_of_not_ge
   le_trans le_antisymm ge_antisymm Eq.trans_le Eq.le Eq.ge le_antisymm_iff ge_antisymm_iff
 
-@[deprecated (since := "2026-05-24")] alias HasSubset.subset.trans_eq := LE.le.trans_eq
-
-@[deprecated LE.le.trans +typeChanged (since := "2026-05-24")]
-alias HasSubset.Subset.trans := subset_trans
-
-@[deprecated LE.le.antisymm +typeChanged (since := "2026-05-24")]
-alias HasSubset.Subset.antisymm := subset_antisymm
-
-@[deprecated LE.le.antisymm' +typeChanged (since := "2026-05-24")]
-alias HasSubset.Subset.antisymm' := superset_antisymm
-
 end Subset
 
 section SSubset
@@ -506,18 +495,6 @@ attribute [to_set_notation]
   lt_of_eq_of_lt lt_of_lt_of_eq lt_irrefl ne_of_lt ne_of_gt lt_trans lt_asymm Eq.trans_lt
 
 @[deprecated (since := "2026-06-11")] alias ssubset_irrfl := ssubset_irrefl
-
-@[deprecated (since := "2026-05-24")] alias HasSSubset.SSubset.trans_eq := LT.lt.trans_eq
-
-@[deprecated (since := "2026-05-24")] alias HasSSubset.SSubset.false := LT.lt.false
-
-@[deprecated (since := "2026-05-24")] alias HasSSubset.SSubset.ne := LT.lt.ne
-
-@[deprecated (since := "2026-05-24")] alias HasSSubset.SSubset.ne' := LT.lt.ne'
-
-@[deprecated (since := "2026-05-24")] alias HasSSubset.SSubset.trans := LT.lt.trans
-
-@[deprecated (since := "2026-05-24")] alias HasSSubset.SSubset.asymm := LT.lt.asymm
 
 end SSubset
 
@@ -542,29 +519,8 @@ alias LT.lt.not_subset := LT.lt.not_superset
 alias LE.le.not_ssubset := LE.le.not_ssuperset
 alias LE.le.ssubset_of_not_subset := LE.le.ssubset_of_not_superset
 
-@[deprecated (since := "2026-05-24")] alias HasSSubset.SSubset.subset := LT.lt.subset
-@[deprecated (since := "2026-05-24")] alias HasSSubset.SSubset.not_subset := LT.lt.not_superset
-@[deprecated (since := "2026-05-24")] alias HasSubset.Subset.not_ssubset := LE.le.not_ssuperset
-@[deprecated (since := "2026-05-24")]
-alias HasSubset.Subset.ssubset_of_not_subset := LE.le.ssubset_of_not_superset
-
 alias eq_of_superset_of_not_ssuperset := eq_of_subset_of_not_ssubset'
 alias LE.le.eq_of_not_ssuperset := LE.le.eq_of_not_ssubset'
-
-@[deprecated (since := "2026-05-24")]
-alias HasSubset.Subset.trans_ssubset := LE.le.trans_ssubset
-@[deprecated (since := "2026-05-24")]
-alias HasSSubset.SSubset.trans_subset := LT.lt.trans_subset
-@[deprecated (since := "2026-05-24")]
-alias HasSubset.Subset.ssubset_of_ne := LE.le.ssubset_of_ne
-@[deprecated (since := "2026-05-24")]
-alias HasSubset.Subset.eq_or_ssubset := LE.le.eq_or_ssubset
-@[deprecated (since := "2026-05-24")]
-alias HasSubset.Subset.ssubset_or_eq := LE.le.ssubset_or_eq
-@[deprecated (since := "2026-05-24")]
-alias HasSubset.Subset.eq_of_not_ssubset := LE.le.eq_of_not_ssubset
-@[deprecated (since := "2026-05-24")]
-alias HasSubset.Subset.eq_of_not_ssuperset := LE.le.eq_of_not_ssuperset
 
 -- TODO: deprecate
 alias ssubset_iff_subset_ne := ssubset_iff_subset_and_ne
