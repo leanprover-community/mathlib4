@@ -186,6 +186,10 @@ lemma coe_ofZeroHom [DiscreteTopology X] (f : ZeroHom X R) : ⇑(ofZeroHom f) = 
 lemma coe_ofZeroHom_symm [DiscreteTopology X] (f : C(X, R)₀) : ⇑(ofZeroHom.symm f) = f :=
   rfl
 
+@[simp]
+lemma ofZeroHom_symm [DiscreteTopology X] (f : C(X, R)₀) : ofZeroHom.symm f = f.toZeroHom :=
+  rfl
+
 end Basic
 
 section mkD
