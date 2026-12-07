@@ -203,20 +203,32 @@ def allowedImportDirs : NamePrefixRel := .ofArray #[
   (`Mathlib.Lean, `Batteries.Util.ProofWanted),
 
   -- `Mathlib/Init/` holds the modules upstream of `Mathlib.Init`, and imports of `Mathlib.Init.*`
-  -- are always allowed. These rules carry over the other rules which applied to these modules in
-  -- their original directories (`Mathlib/Lean/`, `Mathlib/Tactic/Linter/` and `Mathlib/Util/`).
-  (`Mathlib.Init.Lean, `Batteries.Linter),
-  (`Mathlib.Init.Lean, `Batteries.CodeAction),
-  (`Mathlib.Init.Lean, `Batteries.Classes.SatisfiesM),
-  (`Mathlib.Init.Lean, `Batteries.Data.Array.Match),
-  (`Mathlib.Init.Lean, `Batteries.Data.Fin),
-  (`Mathlib.Init.Lean, `Batteries.Data.List),
-  (`Mathlib.Init.Lean, `Batteries.Lean),
-  (`Mathlib.Init.Lean, `Batteries.Control),
-  (`Mathlib.Init.Lean, `Batteries.Tactic.Alias),
-  (`Mathlib.Init.Lean, `Batteries.Util.ProofWanted),
-  (`Mathlib.Init.Tactic.Linter, `Batteries),
-  (`Mathlib.Init.Util, `Batteries),
+  -- are always allowed. Because `Mathlib.Init` has rules, every module under it is checked against
+  -- this allow-list, and so may not import any other part of Mathlib. The rules list the
+  -- `Batteries` modules which each directory needs:
+  -- its modules' direct `Batteries` imports and their transitive imports. Since the rules for
+  -- `Mathlib.Init` also apply to every module under it, they list only the needs of the file
+  -- `Mathlib/Init.lean`; `Mathlib.Init.Lean` needs nothing else.
+  (`Mathlib.Init, `Batteries.CodeAction.Deprecated),
+  (`Mathlib.Init, `Batteries.Linter.Basic),
+  (`Mathlib.Init, `Batteries.Linter.Misc),
+  (`Mathlib.Init, `Batteries.Tactic.Alias),
+  (`Mathlib.Init, `Batteries.Tactic.HelpCmd),
+  (`Mathlib.Init, `Batteries.Util.LibraryNote),
+  (`Mathlib.Init, `Batteries.Util.ProofWanted),
+  (`Mathlib.Init.Tactic, `Batteries.Lean.Meta.Inaccessible),
+  (`Mathlib.Init.Tactic.Linter, `Batteries.CodeAction.Deprecated),
+  (`Mathlib.Init.Tactic.Linter, `Batteries.Lean.AttributeExtra),
+  (`Mathlib.Init.Tactic.Linter, `Batteries.Lean.Position),
+  (`Mathlib.Init.Tactic.Linter, `Batteries.Lean.TagAttribute),
+  -- `Mathlib.Init.Tactic.Linter.Lint` imports `Batteries.Linter`, which imports all of
+  -- `Batteries.Linter.*`.
+  (`Mathlib.Init.Tactic.Linter, `Batteries.Linter),
+  (`Mathlib.Init.Tactic.Linter, `Batteries.Tactic.Alias),
+  (`Mathlib.Init.Tactic.Linter, `Batteries.Tactic.Unreachable),
+  (`Mathlib.Init.Tactic.Linter, `Batteries.Util.ExtendedBinder),
+  (`Mathlib.Init.Tactic.Linter, `Batteries.Util.LibraryNote),
+  (`Mathlib.Init.Util, `Batteries.Util.LibraryNote),
 
   (`Mathlib.Lean.Expr, `Mathlib.Util),
   (`Mathlib.Lean.Meta.RefinedDiscrTree, `Mathlib.Util),
