@@ -5,8 +5,8 @@ Authors: Aaron Anderson
 -/
 module
 
-public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 public import Mathlib.Data.Nat.Totient
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 
 import Mathlib.Algebra.Order.Ring.Abs
 
@@ -410,3 +410,4 @@ theorem Nat.totient_eq_sum_moebius (n : ℕ) :
       _ = ∑ d ∈ n.divisors, (ArithmeticFunction.moebius d : ℤ) * ((n / d : ℕ) : ℤ) := by
           rw [Nat.sum_divisorsAntidiagonal
             (f := fun x y => (ArithmeticFunction.moebius x : ℤ) * (y : ℤ))]
+
