@@ -31,8 +31,8 @@ irreducible schemes to be birational if they are isomorphic in the category of i
 with dominant rational maps, i.e. if there exists a birational map between them. This definition
 requires irreducibility, since composition of rational maps needs it (see RationalMap.comp).
 Here, we instead define two schemes to be birational if there exists a partial isomorphism, which
-doesn't need irreducibility. The fact that these are equivalent is Stacks lemma 0BAA, which we
-prove (currently only one direction of) in BirationalMap.lean.
+doesn't need irreducibility. The fact that these are equivalent is Stacks lemma 0BAA, see
+`PartialIso.toBirationalMap` and `BirationalMap.birational` in BirationalMap.lean.
 
 -/
 
@@ -172,6 +172,17 @@ def toPartialMap (f : X.PartialIso Y) : X.PartialMap Y where
   dense_domain := f.dense_source
   hom := f.iso.hom ≫ f.target.ι
 
+lemma isOver_toPartialMap_iff (f : X.PartialIso Y) :
+    f.toPartialMap.IsOver sX sY ↔ f.IsOver sX sY :=
+  ⟨fun h ↦ (Category.assoc _ _ _).symm.trans h.over, fun h ↦ ⟨(Category.assoc _ _ _).trans h⟩⟩
+
+set_option backward.isDefEq.respectTransparency false in
+set_option backward.defeqAttrib.useBackward true in
+lemma toPartialMap_restrictSource (f : X.PartialIso Y) (U : Opens X) (hU : Dense (U : Set X))
+    (hU' : U ≤ f.source) :
+    (f.restrictSource U hU hU').toPartialMap = f.toPartialMap.restrict U hU hU' :=
+  PartialMap.ext _ _ rfl (by simp)
+
 set_option backward.defeqAttrib.useBackward true in
 instance isDominant_toPartialMap_hom (f : X.PartialIso Y) : IsDominant f.toPartialMap.hom := by
   dsimp only [toPartialMap_domain, toPartialMap_hom]
@@ -180,6 +191,14 @@ instance isDominant_toPartialMap_hom (f : X.PartialIso Y) : IsDominant f.toParti
 
 /-- The underlying rational map of a partial isomorphism. -/
 abbrev toRationalMap (f : X.PartialIso Y) : X ⤏ Y := f.toPartialMap.toRationalMap
+
+set_option backward.isDefEq.respectTransparency false in
+variable (sX sY) in
+lemma exists_restrictSource_isOver (f : X.PartialIso Y) [f.toRationalMap.IsOver sX sY] :
+    ∃ U hU hU', (f.restrictSource U hU hU').IsOver sX sY := by
+  obtain ⟨U, hU, hU', h⟩ := f.toPartialMap.exists_restrict_isOver sX sY
+  refine ⟨U, hU, hU', ?_⟩
+  rwa [← isOver_toPartialMap_iff, toPartialMap_restrictSource]
 
 /-- A scheme isomorphism viewed as a partial isomorphism defined on all of `X` and `Y`. -/
 @[simps]

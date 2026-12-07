@@ -20,12 +20,11 @@ maps that are mutually inverse. For schemes over a base `S`, the predicate
 - The birational automorphisms of a scheme `X` form a group, see the group instance on
   `BirationalMap X X`. Those defined over a base scheme `S` form a subgroup, see
   `birationalAutOver`.
-- A partial isomorphism gives rise to a birational map, see `PartialIso.toBirationalMap`
-  (Stacks 0BAA 'if' part).
+- A partial isomorphism gives rise to a birational map, see `PartialIso.toBirationalMap`, and
+  every birational map arises this way, see `BirationalMap.toPartialIso` (Stacks 0BAA).
 
 ## Future work
 
-- Show the 'only if' part of Stacks 0BAA: A birational map yields a partial isomorphism.
 - Show that over a field `S = Spec K`, birational maps over `Spec K` between `X` and `Y`
   correspond to algebra isomorphisms between their function fields.
 
@@ -164,5 +163,49 @@ lemma PartialIso.isOver_toBirationalMap {S : Scheme.{u}} (sX : X ⟶ S) (sY : Y 
     (f : X.PartialIso Y) (hf : f.IsOver sX sY) : f.toBirationalMap.IsOver sX sY :=
   have : f.toPartialMap.IsOver sX sY := ⟨(Category.assoc _ _ _).trans hf⟩
   inferInstanceAs (f.toRationalMap.IsOver sX sY)
+
+/-- Any birational map between irreducible schemes can be represented by a
+partial isomorphism. -/
+lemma BirationalMap.exists_partialIso (f : X.BirationalMap Y) :
+    ∃ φ : X.PartialIso Y, φ.toBirationalMap = f := by
+  have h₁ := f.hom_comp_inv_id
+  rw [← f.inv.toRationalMap_representative] at h₁
+  have h₂ := f.inv_comp_hom_id
+  rw [← f.hom.toRationalMap_representative] at h₂
+  rw [RationalMap.comp_def, PartialMap.toRationalMap_eq_iff] at h₁ h₂
+  obtain ⟨φ, _, _, h, _⟩ := PartialMap.exists_partialIso_of_comp_equiv_id h₁ h₂
+  use φ
+  ext
+  rw [PartialIso.toBirationalMap_hom, PartialIso.toRationalMap, h,
+    PartialMap.restrict_toRationalMap, RationalMap.toRationalMap_representative]
+
+/-- An arbitrarily chosen partial isomorphism inducing the birational map `f`. -/
+noncomputable def BirationalMap.toPartialIso (f : X.BirationalMap Y) : X.PartialIso Y :=
+  f.exists_partialIso.choose
+
+@[simp]
+lemma BirationalMap.toBirationalMap_toPartialIso (f : X.BirationalMap Y) :
+    f.toPartialIso.toBirationalMap = f :=
+  f.exists_partialIso.choose_spec
+
+@[stacks 0BAA "(1) 'only if' part"]
+lemma BirationalMap.birational (f : X.BirationalMap Y) : X.Birational Y := ⟨f.toPartialIso⟩
+
+instance BirationalMap.isOver_toRationalMap_toPartialIso {S : Scheme.{u}} {sX : X ⟶ S}
+    {sY : Y ⟶ S} (f : X.BirationalMap Y) [f.IsOver sX sY] :
+    f.toPartialIso.toRationalMap.IsOver sX sY := by
+  rwa [← PartialIso.toBirationalMap_hom, f.toBirationalMap_toPartialIso]
+
+@[stacks 0BAA "(2) 'only if' part"]
+lemma BirationalMap.birationalOver {S : Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S)
+    (f : X.BirationalMap Y) [f.IsOver sX sY] : BirationalOver sX sY := by
+  obtain ⟨_, _, _, h⟩ := f.toPartialIso.exists_restrictSource_isOver sX sY
+  exact ⟨_, h⟩
+
+lemma BirationalMap.isOver_toPartialIso {S : Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S)
+    [IsReduced X] [S.IsSeparated] (f : X.BirationalMap Y) [f.IsOver sX sY] :
+    f.toPartialIso.IsOver sX sY := by
+  rw [← PartialIso.isOver_toPartialMap_iff, ← PartialMap.isOver_toRationalMap_iff_of_isSeparated]
+  apply BirationalMap.isOver_toRationalMap_toPartialIso
 
 end AlgebraicGeometry.Scheme

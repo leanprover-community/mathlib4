@@ -251,4 +251,64 @@ lemma PartialIso.symm_toPartialMap_comp [Nonempty X] [PreirreducibleSpace Y] (f 
       PartialMap.restrict_hom, PartialMap.id_domain, PartialMap.id_hom, topIso_hom, homOfLE_ι]
     exact (Y.homOfLE_ι _).symm
 
+set_option backward.isDefEq.respectTransparency false in
+/-- One-sided helper lemma for `PartialMap.exists_partialIso_of_comp_equiv_id`. -/
+private lemma PartialMap.exists_partialIso_of_comp_equiv_id_aux
+    [PreirreducibleSpace X] [Nonempty Y]
+    (f : X.PartialMap Y) [IsDominant f.hom] (g : Y.PartialMap X)
+    {W : X.Opens} (hW : W ≤ (f.comp g).domain)
+    (h : X.homOfLE hW ≫ (f.comp g).hom = W.ι) (W' : Y.Opens) :
+    ∃ F : (W ⊓ f.domain.ι ''ᵁ f.hom ⁻¹ᵁ W').toScheme ⟶ (W' ⊓ g.domain.ι ''ᵁ g.hom ⁻¹ᵁ W).toScheme,
+      F ≫ Opens.ι _ = X.homOfLE (inf_le_right.trans (f.domain.ι_image_le _)) ≫ f.hom ∧
+      F ≫ Y.homOfLE (inf_le_right.trans (g.domain.ι_image_le _)) ≫ g.hom = Opens.ι _ := by
+  have hWf : W ≤ f.domain := hW.trans (f.domain.ι_image_le _)
+  let k := X.homOfLE hW ≫ (f.domain.ι.isoImage _).inv ≫ f.hom ∣_ g.domain
+  have hk₁ : k ≫ g.domain.ι = X.homOfLE hWf ≫ f.hom := by simp [k]
+  have hk₂ : k ≫ g.hom = W.ι := by simpa [k] using h
+  let A := W ⊓ f.domain.ι ''ᵁ f.hom ⁻¹ᵁ W'
+  let B := W' ⊓ g.domain.ι ''ᵁ g.hom ⁻¹ᵁ W
+  have hA : A ≤ W := inf_le_left
+  have hB : B ≤ g.domain := inf_le_right.trans (g.domain.ι_image_le _)
+  have : Set.range (X.homOfLE hA ≫ k) ⊆ Set.range (Y.homOfLE hB) := by
+    rintro _ ⟨a, rfl⟩
+    rw [← Hom.coe_opensRange, opensRange_homOfLE]
+    refine ⟨?_, (X.homOfLE hA ≫ k) a, ?_, rfl⟩
+    · rw [← Scheme.Hom.comp_apply, Category.assoc, hk₁, homOfLE_homOfLE_assoc]
+      refine (f.domain.mem_ι_image_iff (x := X.homOfLE (hA.trans hWf) a) (V := f.hom ⁻¹ᵁ W')).mp ?_
+      rw [homOfLE_apply]
+      exact a.property.2
+    · rw [TopologicalSpace.Opens.map_coe, Set.mem_preimage, ← Scheme.Hom.comp_apply,
+        Category.assoc, hk₂]
+      exact (X.homOfLE hA a).property
+  refine ⟨IsOpenImmersion.lift (Y.homOfLE hB) _ this, ?_, ?_⟩
+  · rw [← Y.homOfLE_ι hB, IsOpenImmersion.lift_fac_assoc, Category.assoc, hk₁,
+      homOfLE_homOfLE_assoc]
+  · rw [IsOpenImmersion.lift_fac_assoc, Category.assoc, hk₂, homOfLE_ι]
+
+set_option backward.isDefEq.respectTransparency false in
+set_option backward.defeqAttrib.useBackward true in
+/-- If a pair of dominant partial maps `f` and `g` compose to the identity on both sides
+(up to equivalence), they can be represented by a partial isomorphism. -/
+lemma PartialMap.exists_partialIso_of_comp_equiv_id [IrreducibleSpace X] [IrreducibleSpace Y]
+    {f : X.PartialMap Y} [IsDominant f.hom] {g : Y.PartialMap X} [IsDominant g.hom]
+    (hfg : (f.comp g).equiv (.id X)) (hgf : (g.comp f).equiv (.id Y)) :
+    ∃ (φ : X.PartialIso Y) (hf : φ.source ≤ f.domain) (hg : φ.target ≤ g.domain),
+      φ.toPartialMap = f.restrict φ.source φ.dense_source hf ∧
+      φ.symm.toPartialMap = g.restrict φ.target φ.dense_target hg := by
+  rw [PartialMap.equiv_id_iff] at hfg hgf
+  obtain ⟨W, hW₁, hW₂, h₁⟩ := hfg
+  obtain ⟨W', hW'₁, hW'₂, h₂⟩ := hgf
+  obtain ⟨F, hF₁, hF₂⟩ := f.exists_partialIso_of_comp_equiv_id_aux g hW₂ h₁ W'
+  obtain ⟨G, hG₁, hG₂⟩ := g.exists_partialIso_of_comp_equiv_id_aux f hW'₂ h₂ W
+  refine ⟨⟨_, ?_, _, ?_, ⟨F, G, ?_, ?_⟩⟩, inf_le_right.trans (f.domain.ι_image_le _),
+    inf_le_right.trans (g.domain.ι_image_le _), ?_, ?_⟩
+  · refine hW₁.inter_of_isOpen_left ?_ W.is_open'
+    exact (f.comp ((PartialMap.id Y).restrict W' hW'₁ le_top)).dense_domain
+  · refine hW'₁.inter_of_isOpen_left ?_ W'.is_open'
+    exact (g.comp ((PartialMap.id X).restrict W hW₁ le_top)).dense_domain
+  · rw [← cancel_mono (Opens.ι _), Category.assoc, hG₁, hF₂, Category.id_comp]
+  · rw [← cancel_mono (Opens.ι _), Category.assoc, hF₁, hG₂, Category.id_comp]
+  · exact PartialMap.ext _ _ rfl (by simp [hF₁])
+  · exact PartialMap.ext _ _ rfl (by simp [hG₁])
+
 end AlgebraicGeometry.Scheme
