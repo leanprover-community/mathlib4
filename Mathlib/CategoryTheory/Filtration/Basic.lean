@@ -273,14 +273,14 @@ instance {F G : FilteredObject C I} : NSMul (F ⟶ G) where
   nsmul n f :=
     { hom := n • f.hom
       natTrans := n • f.natTrans
-      comm i := by simp [Preadditive.nsmul_comp, Preadditive.comp_nsmul] }
+      comm i := by simp [NatTrans.app_nsmul, Preadditive.nsmul_comp, Preadditive.comp_nsmul] }
 
 @[simps]
 instance {F G : FilteredObject C I} : ZSMul (F ⟶ G) where
   zsmul n f :=
     { hom := n • f.hom
       natTrans := n • f.natTrans
-      comm := by simp [Preadditive.zsmul_comp, Preadditive.comp_zsmul] }
+      comm i := by simp [NatTrans.app_zsmul, Preadditive.zsmul_comp, Preadditive.comp_zsmul] }
 
 attribute [local simp] add_assoc AddMonoid.nsmul_succ in
 instance {F G : FilteredObject C I} :
