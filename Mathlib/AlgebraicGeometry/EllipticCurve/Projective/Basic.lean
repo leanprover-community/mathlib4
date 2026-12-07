@@ -7,7 +7,6 @@ module
 
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
 
-import Mathlib.Tactic.Grind
 import Mathlib.Tactic.Ring.NamePolyVars
 
 /-!
