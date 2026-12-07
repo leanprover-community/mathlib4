@@ -11,6 +11,9 @@ public import Mathlib.Topology.Algebra.Ring.Basic
 
 import Mathlib.Topology.Algebra.Group.Quotient
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ideals and quotients of topological rings
 
@@ -38,6 +41,11 @@ protected def Ideal.closure (I : Ideal R) : Ideal R :=
 @[simp]
 theorem Ideal.coe_closure (I : Ideal R) : (I.closure : Set R) = closure I :=
   rfl
+
+theorem Ideal.dense_iff_closure_eq_top {s : Ideal R} :
+    Dense (s : Set R) ↔ s.closure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp
 
 /--
 This is not `@[simp]` since otherwise it causes timeouts downstream as `simp` tries and fails to

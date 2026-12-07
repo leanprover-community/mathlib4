@@ -5,12 +5,15 @@ Authors: Patrick Massot, Kim Morrison
 -/
 module
 
-public import Mathlib.Algebra.Field.Subfield.Defs
+public import Mathlib.Algebra.Field.Subfield.Basic
 public import Mathlib.Algebra.Order.Group.Pointwise.Interval
 public import Mathlib.Algebra.Order.Nonneg.Field
 public import Mathlib.Topology.Algebra.GroupWithZero
 public import Mathlib.Topology.Algebra.Ring.Basic
 public import Mathlib.Topology.Order.LocalExtr
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Topological fields
@@ -65,6 +68,11 @@ def Subfield.topologicalClosure (K : Subfield α) : Subfield α :=
       · rw [← inv_coe_set, ← Set.image_inv_eq_inv]
         exact mem_closure_image (continuousAt_inv₀ h) hx }
 
+theorem Subfield.dense_iff_topologicalClosure_eq_top {s : Subfield α} :
+    Dense (s : Set α) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  exact Iff.rfl
+
 theorem Subfield.le_topologicalClosure (s : Subfield α) : s ≤ s.topologicalClosure :=
   _root_.subset_closure
 
@@ -90,14 +98,14 @@ def Nonneg.unitsHomeomorphPos (R : Type*) [DivisionSemiring R] [PartialOrder R]
   __ := Nonneg.unitsEquivPos R
   continuous_toFun := by
     rw [Topology.IsEmbedding.subtypeVal.continuous_iff]
-    exact Continuous.subtype_val (p := (0 ≤ ·)) Units.continuous_val
+    exact Continuous.subtypeVal (p := (0 ≤ ·)) Units.continuous_val
   continuous_invFun := by
     rw [Units.continuous_iff]
     refine ⟨by fun_prop, ?_⟩
     suffices Continuous fun (x : { r : R // 0 < r }) ↦ (x⁻¹ : R) by
       simpa [Topology.IsEmbedding.subtypeVal.continuous_iff, Function.comp_def]
     rw [continuous_iff_continuousAt]
-    exact fun x ↦ ContinuousAt.inv₀ (by fun_prop) x.2.ne'
+    exact fun x ↦ ContinuousAt.inv₀ (by fun_prop) x.property.ne'
 
 end Units
 
@@ -108,7 +116,6 @@ This section is about affine homeomorphisms from a topological field `𝕜` to i
 Technically it does not require `𝕜` to be a topological field, a topological ring that
 happens to be a field is enough.
 -/
-
 
 variable {𝕜 : Type*} [Field 𝕜] [TopologicalSpace 𝕜] [IsTopologicalRing 𝕜]
 

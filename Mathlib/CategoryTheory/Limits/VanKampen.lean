@@ -16,6 +16,7 @@ import Mathlib.CategoryTheory.Adjunction.Limits
 # Universal colimits and van Kampen colimits
 
 ## Main definitions
+
 - `CategoryTheory.IsUniversalColimit`: A (colimit) cocone over a diagram `F : J ⥤ C` is universal
   if it is stable under pullbacks.
 - `CategoryTheory.IsVanKampenColimit`: A (colimit) cocone over a diagram `F : J ⥤ C` is van
@@ -23,12 +24,12 @@ import Mathlib.CategoryTheory.Adjunction.Limits
   `c'` is colimiting iff `c'` is the pullback of `c`.
 
 ## References
+
 - https://ncatlab.org/nlab/show/van+Kampen+colimit
 - [Stephen Lack and Paweł Sobociński, Adhesive Categories][adhesive2004]
 -/
 
 @[expose] public section
-
 
 open CategoryTheory.Limits CategoryTheory.Functor
 
@@ -89,8 +90,8 @@ theorem IsUniversalColimit.of_iso {F : J ⥤ C} {c c' : Cocone F} (hc : IsUniver
   intro F' c'' α f h hα H
   have : c'.ι ≫ (Functor.const J).map e.inv.hom = c.ι := by
     ext j
-    exact e.inv.2 j
-  apply hc c'' α (f ≫ e.inv.1) (by rw [Functor.map_comp, ← reassoc_of% h, this]) hα
+    exact e.inv.w j
+  apply hc c'' α (f ≫ e.inv.hom) (by rw [Functor.map_comp, ← reassoc_of% h, this]) hα
   intro j
   rw [← Category.comp_id (α.app j)]
   exact (H j).paste_vert (IsPullback.of_vert_isIso ⟨by simp⟩)
@@ -100,8 +101,8 @@ theorem IsVanKampenColimit.of_iso {F : J ⥤ C} {c c' : Cocone F} (H : IsVanKamp
   intro F' c'' α f h hα
   have : c'.ι ≫ (Functor.const J).map e.inv.hom = c.ι := by
     ext j
-    exact e.inv.2 j
-  rw [H c'' α (f ≫ e.inv.1) (by rw [Functor.map_comp, ← reassoc_of% h, this]) hα]
+    exact e.inv.w j
+  rw [H c'' α (f ≫ e.inv.hom) (by rw [Functor.map_comp, ← reassoc_of% h, this]) hα]
   apply forall_congr'
   intro j
   conv_lhs => rw [← Category.comp_id (α.app j)]
@@ -368,11 +369,11 @@ theorem IsVanKampenColimit.map_reflective [HasColimitsOfShape J C]
     simp [β]
   rw [this]
   have : f = (hl.coconePointUniqueUpToIso hr).hom ≫
-    Gl.map (colimit.desc _ ⟨_, whiskerRight α' Gr ≫ c.2⟩) := by
+    Gl.map (colimit.desc _ ⟨_, whiskerRight α' Gr ≫ c.ι⟩) := by
     symm
     convert!
       @IsColimit.coconePointUniqueUpToIso_hom_desc _ _ _ _ ((F' ⋙ Gr) ⋙ Gl)
-        (Gl.mapCocone ⟨_, (whiskerRight α' Gr ≫ c.2 :)⟩) _ _ hl hr using 2
+        (Gl.mapCocone ⟨_, (whiskerRight α' Gr ≫ c.ι :)⟩) _ _ hl hr using 2
     · apply hr.hom_ext
       intro j
       rw [hr.fac, Functor.mapCocone_ι_app, ← Gl.map_comp, colimit.cocone_ι, colimit.ι_desc]
@@ -387,8 +388,8 @@ theorem IsVanKampenColimit.map_reflective [HasColimitsOfShape J C]
       exact congr($(h).app j).symm
   rw [this]
   have := ((H (colimit.cocone <| F' ⋙ Gr) (whiskerRight α' Gr)
-    (colimit.desc _ ⟨_, whiskerRight α' Gr ≫ c.2⟩) ?_ (hα'.whiskerRight Gr)).mp
-    ⟨(getColimitCocone <| F' ⋙ Gr).2⟩ j).map Gl
+    (colimit.desc _ ⟨_, whiskerRight α' Gr ≫ c.ι⟩) ?_ (hα'.whiskerRight Gr)).mp
+    ⟨(getColimitCocone <| F' ⋙ Gr).isColimit⟩ j).map Gl
   · convert! IsPullback.paste_vert _ this
     refine IsPullback.of_vert_isIso ⟨?_⟩
     rw [← IsIso.inv_comp_eq, ← Category.assoc, NatIso.inv_inv_app]
@@ -464,7 +465,6 @@ theorem BinaryCofan.isVanKampen_iff (c : BinaryCofan X Y) :
     · intro H
       exact ⟨H _, H _⟩
 
-set_option backward.isDefEq.respectTransparency false in
 theorem BinaryCofan.isVanKampen_mk {X Y : C} (c : BinaryCofan X Y)
     (cofans : ∀ X Y : C, BinaryCofan X Y) (colimits : ∀ X Y, IsColimit (cofans X Y))
     (cones : ∀ {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z), PullbackCone f g)
@@ -527,8 +527,6 @@ end BinaryCoproduct
 
 section FiniteCoproducts
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 theorem isUniversalColimit_extendCofan {n : ℕ} (f : Fin (n + 1) → C)
     {c₁ : Cofan fun i : Fin n ↦ f i.succ} {c₂ : BinaryCofan (f 0) c₁.pt}
     (t₁ : IsUniversalColimit c₁) (t₂ : IsUniversalColimit c₂)
@@ -665,7 +663,7 @@ theorem isPullback_of_cofan_isVanKampen [HasInitial C] {ι : Type*} {X : ι → 
   refine (hc (Cofan.mk (X i) (f := fun k ↦ if k = i then X i else ⊥_ C)
     (fun k ↦
       if h : k = i then (eqToHom <| ite_eq_left h) else (eqToHom <| ite_eq_right h) ≫ initial.to _))
-    (Discrete.natTrans (fun k ↦ if h : k.1 = i then (eqToHom <| (ite_eq_left h).trans
+    (Discrete.natTrans (fun k ↦ if h : k.as = i then (eqToHom <| (ite_eq_left h).trans
       (congr_arg X h.symm)) else (eqToHom <| ite_eq_right h) ≫ initial.to _))
     (c.inj i) ?_ (.of_discrete _)).mp ⟨?_⟩ ⟨j⟩
   · ext ⟨k⟩
@@ -721,7 +719,6 @@ variable {ι ι' : Type*} {S : C}
 variable {B : C} {X : ι → C} {a : Cofan X} (hau : IsUniversalColimit a) (f : ∀ i, X i ⟶ S)
   (u : a.pt ⟶ S) (v : B ⟶ S)
 
-set_option backward.isDefEq.respectTransparency.types false in
 include hau in
 /-- Pullbacks distribute over universal coproducts on the left: This is the isomorphism
 `∐ (B ×[S] Xᵢ) ≅ B ×[S] (∐ Xᵢ)`. -/
@@ -737,12 +734,12 @@ lemma IsUniversalColimit.nonempty_isColimit_of_pullbackCone_left
     Cofan.ext e <| fun p ↦ PullbackCone.IsLimit.hom_ext ht (by simp [he₁]) (by simp [he₂])
   rw [(IsColimit.equivIsoColimit iso).nonempty_congr]
   refine hau _ (Discrete.natTrans fun i ↦ (s i.as).snd) t.snd ?_ (.of_discrete _) fun j ↦ ?_
-  · ext; simp [Cofan.inj]
+  · cat_disch
   · simp only [Discrete.functor_obj_eq_as, Cofan.mk_pt, Functor.const_obj_obj, Cofan.mk_ι_app,
       Discrete.natTrans_app]
     rw [← Cofan.inj]
     refine IsPullback.of_right ?_ (by simp) (IsPullback.of_isLimit ht)
-    simpa [hu] using (IsPullback.of_isLimit (hs j.1))
+    simpa [hu] using (IsPullback.of_isLimit (hs j.as))
 
 section
 
@@ -784,7 +781,6 @@ lemma IsUniversalColimit.isPullback_of_isColimit_left {d : Cofan P} (hd : IsColi
 
 end
 
-set_option backward.isDefEq.respectTransparency.types false in
 include hau in
 /-- Pullbacks distribute over universal coproducts on the right: This is the isomorphism
 `∐ (Xᵢ ×[S] B) ≅ (∐ Xᵢ) ×[S] B`. -/
@@ -800,12 +796,12 @@ lemma IsUniversalColimit.nonempty_isColimit_of_pullbackCone_right
     Cofan.ext e <| fun p ↦ PullbackCone.IsLimit.hom_ext ht (by simp [he₁]) (by simp [he₂])
   rw [(IsColimit.equivIsoColimit iso).nonempty_congr]
   refine hau _ (Discrete.natTrans fun i ↦ (s i.as).fst) t.fst ?_ (.of_discrete _) fun j ↦ ?_
-  · ext; simp [Cofan.inj]
+  · cat_disch
   · simp only [Discrete.functor_obj_eq_as, Cofan.mk_pt, Functor.const_obj_obj, Cofan.mk_ι_app,
       Discrete.natTrans_app]
     rw [← Cofan.inj]
     refine IsPullback.of_right ?_ (by simp) (IsPullback.of_isLimit ht).flip
-    simpa [hu] using (IsPullback.of_isLimit (hs j.1)).flip
+    simpa [hu] using (IsPullback.of_isLimit (hs j.as)).flip
 
 section
 

@@ -6,8 +6,9 @@ Authors: Patrick Massot, Johannes Hölzl
 module
 
 public import Mathlib.Algebra.Order.AbsoluteValue.Basic
-public import Mathlib.Algebra.Ring.Subring.Defs
+public import Mathlib.Algebra.Ring.Subring.Basic
 public import Mathlib.Algebra.Ring.Subsemiring.Basic
+public import Mathlib.RingTheory.NonUnitalSubring.Basic
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.Topology.Algebra.Group.GroupTopology
 public import Mathlib.Topology.Algebra.Group.Subgroup
@@ -155,6 +156,11 @@ theorem topologicalClosure_coe (s : NonUnitalSubsemiring R) :
     (s.topologicalClosure : Set R) = _root_.closure (s : Set R) :=
   rfl
 
+theorem dense_iff_topologicalClosure_eq_top {s : NonUnitalSubsemiring R} :
+    Dense (s : Set R) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp
+
 theorem le_topologicalClosure (s : NonUnitalSubsemiring R) : s ≤ s.topologicalClosure :=
   _root_.subset_closure
 
@@ -221,6 +227,11 @@ def Subsemiring.topologicalClosure (s : Subsemiring R) : Subsemiring R :=
 theorem Subsemiring.topologicalClosure_coe (s : Subsemiring R) :
     (s.topologicalClosure : Set R) = _root_.closure (s : Set R) :=
   rfl
+
+theorem Subsemiring.dense_iff_topologicalClosure_eq_top {s : Subsemiring R} :
+    Dense (s : Set R) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp
 
 theorem Subsemiring.le_topologicalClosure (s : Subsemiring R) : s ≤ s.topologicalClosure :=
   _root_.subset_closure
@@ -438,6 +449,11 @@ def topologicalClosure (S : NonUnitalSubring R) : NonUnitalSubring R :=
   { S.toSubsemigroup.topologicalClosure, S.toAddSubgroup.topologicalClosure with
     carrier := _root_.closure (S : Set R) }
 
+theorem dense_iff_topologicalClosure_eq_top {s : NonUnitalSubring R} :
+    Dense (s : Set R) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  exact Iff.rfl
+
 theorem le_topologicalClosure (s : NonUnitalSubring R) : s ≤ s.topologicalClosure :=
   _root_.subset_closure
 
@@ -495,6 +511,11 @@ def Subring.topologicalClosure (S : Subring R) : Subring R :=
   { S.toSubmonoid.topologicalClosure, S.toAddSubgroup.topologicalClosure with
     carrier := _root_.closure (S : Set R) }
 
+theorem Subring.dense_iff_topologicalClosure_eq_top {s : Subring R} :
+    Dense (s : Set R) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  exact Iff.rfl
+
 theorem Subring.le_topologicalClosure (s : Subring R) : s ≤ s.topologicalClosure :=
   _root_.subset_closure
 
@@ -537,7 +558,6 @@ with `⊥` the discrete topology and `⊤` the indiscrete topology.
 
 Any function `f : R → S` induces `coinduced f : TopologicalSpace R → RingTopology S`. -/
 
-
 universe u v
 
 /-- A ring topology on a ring `R` is a topology for which addition, negation and multiplication
@@ -572,11 +592,11 @@ set_option backward.privateInPublic true in
 private def def_sInf (S : Set (RingTopology R)) : RingTopology R :=
   let _ := sInf (toTopologicalSpace '' S)
   { toContinuousAdd := continuousAdd_sInf <| forall_mem_image.2 fun t _ =>
-      let _ := t.1; t.toContinuousAdd
+      let _ := t.toTopologicalSpace; t.toContinuousAdd
     toContinuousMul := continuousMul_sInf <| forall_mem_image.2 fun t _ =>
-      let _ := t.1; t.toContinuousMul
+      let _ := t.toTopologicalSpace; t.toContinuousMul
     toContinuousNeg := continuousNeg_sInf <| forall_mem_image.2 fun t _ =>
-      let _ := t.1; t.toContinuousNeg }
+      let _ := t.toTopologicalSpace; t.toContinuousNeg }
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
@@ -623,7 +643,7 @@ and an injective ring homomorphism `f : T →+* R` -/
 @[simps!]
 def AbsoluteValue.comp {R S T : Type*} [Semiring T] [Semiring R] [Semiring S] [PartialOrder S]
     (v : AbsoluteValue R S) {f : T →+* R} (hf : Function.Injective f) : AbsoluteValue T S where
-  toMulHom := v.1.comp f
+  toMulHom := v.toMulHom.comp f
   nonneg' _ := v.nonneg _
   eq_zero' _ := v.eq_zero.trans (map_eq_zero_iff f hf)
   add_le' _ _ := congr(v $(map_add f ..)).trans_le (v.add_le _ _)
