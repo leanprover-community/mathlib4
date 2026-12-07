@@ -192,7 +192,7 @@ def Triangle.isoMk (A B : Triangle C)
       comm₁, Iso.inv_hom_id_assoc])
     (by simp [← cancel_mono iso₃.hom, assoc, Iso.inv_hom_id, comp_id,
       comm₂, Iso.inv_hom_id_assoc])
-    (by simp only [← cancel_mono (iso₁.hom⟦1⟧'), Category.assoc, comm₃,
+    (by simp [← cancel_mono (iso₁.hom⟦1⟧'), Category.assoc, comm₃,
       Iso.inv_hom_id_assoc, ← Functor.map_comp, Iso.inv_hom_id,
       Functor.map_id, Category.comp_id])
 

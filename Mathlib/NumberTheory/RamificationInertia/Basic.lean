@@ -350,7 +350,7 @@ noncomputable def quotientToQuotientRangePowQuotSucc [NeZero (ramificationIdx' p
   toFun := quotientToQuotientRangePowQuotSuccAux p P a_mem
   map_add' x y := by
     induction x, y using Quotient.inductionOn₂ with | _ x y
-    simp only [Submodule.Quotient.mk''_eq_mk, ← Submodule.Quotient.mk_add,
+    simp [Submodule.Quotient.mk''_eq_mk, ← Submodule.Quotient.mk_add,
       quotientToQuotientRangePowQuotSuccAux_mk, mul_add, map_add, map_mul, AddMemClass.mk_add_mk]
   map_smul' x y := by
     induction x, y using Quotient.inductionOn₂ with | _ x y

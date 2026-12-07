@@ -150,7 +150,7 @@ def mapTriangleIso {F₁ F₂ : C ⥤ D} (e : F₁ ≅ F₂) [F₁.CommShift ℤ
   NatIso.ofComponents (fun T =>
     Triangle.isoMk _ _ (e.app _) (e.app _) (e.app _) (by simp) (by simp) (by
       dsimp
-      simp only [assoc, NatTrans.shift_app_comm e.hom 1 T.obj₁,
+      simp [assoc, NatTrans.shift_app_comm e.hom 1 T.obj₁,
         NatTrans.naturality_assoc])) (by cat_disch)
 
 end Additive

@@ -280,7 +280,7 @@ section FilterAndSubtypeDomain
 def filter [∀ i, Zero (β i)] (p : ι → Prop) [DecidablePred p] (x : Π₀ i, β i) : Π₀ i, β i :=
   ⟨fun i => if p i then x i else 0,
     x.support'.map fun xs =>
-      ⟨xs.val, fun i => (xs.prop i).imp_right fun H : x i = 0 => by simp only [H, ite_self]⟩⟩
+      ⟨xs.val, fun i => (xs.prop i).imp_right fun H : x i = 0 => by simp [H, ite_self]⟩⟩
 
 @[simp, grind =]
 theorem filter_apply [∀ i, Zero (β i)] (p : ι → Prop) [DecidablePred p] (i : ι) (f : Π₀ i, β i) :
@@ -556,7 +556,7 @@ end SingleAndZipWith
 /-- Redefine `f i` to be `0`. -/
 def erase (i : ι) (x : Π₀ i, β i) : Π₀ i, β i :=
   ⟨fun j ↦ if j = i then 0 else x.toFun j,
-    x.support'.map fun xs ↦ ⟨xs.val, fun j ↦ (xs.prop j).imp_right (by simp only [·, ite_self])⟩⟩
+    x.support'.map fun xs ↦ ⟨xs.val, fun j ↦ (xs.prop j).imp_right (by simp [·, ite_self])⟩⟩
 
 @[simp, grind =]
 theorem erase_apply {i j : ι} {f : Π₀ i, β i} : (f.erase i) j = if j = i then 0 else f j :=

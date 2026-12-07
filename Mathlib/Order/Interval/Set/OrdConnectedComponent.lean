@@ -115,7 +115,7 @@ theorem ordConnectedProj_eq {x y : s} :
   · rw [← mem_ordConnectedComponent, ← ordConnectedComponent_ordConnectedProj, h,
       ordConnectedComponent_ordConnectedProj, self_mem_ordConnectedComponent]
     exact y.property
-  · simp only [ordConnectedProj, ordConnectedComponent_eq h]
+  · simp [ordConnectedProj, ordConnectedComponent_eq h]
 
 /-- A set that intersects each order connected component of a set by a single point. Defined as the
 range of `Set.ordConnectedProj s`. -/

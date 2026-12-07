@@ -35,7 +35,7 @@ every element is fixed either by `f`, or by `g`. -/
 variable {f g h : Perm α}
 
 @[symm]
-theorem Disjoint.symm : Disjoint f g → Disjoint g f := by simp only [Disjoint, or_comm, imp_self]
+theorem Disjoint.symm : Disjoint f g → Disjoint g f := by simp [Disjoint, or_comm, imp_self]
 
 instance Disjoint.stdSymm : Std.Symm (α := Perm α) Disjoint where
   symm _ _ := Disjoint.symm
@@ -96,7 +96,7 @@ theorem Disjoint.mul_right (H1 : Disjoint f g) (H2 : Disjoint f h) : Disjoint f 
 
 @[simp]
 theorem disjoint_conj (h : Perm α) : Disjoint (h * f * h⁻¹) (h * g * h⁻¹) ↔ Disjoint f g :=
-  (h⁻¹).forall_congr fun {_} ↦ by simp only [mul_apply, eq_inv_iff_eq]
+  (h⁻¹).forall_congr fun {_} ↦ by simp [mul_apply, eq_inv_iff_eq]
 
 theorem Disjoint.conj (H : Disjoint f g) (h : Perm α) : Disjoint (h * f * h⁻¹) (h * g * h⁻¹) :=
   (disjoint_conj h).2 H

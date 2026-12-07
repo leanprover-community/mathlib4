@@ -318,7 +318,7 @@ instance {S : Type*} [SetLike S R] [NonUnitalSubringClass S R] [HasSummableGeomS
       | zero => simp
       | succ n ih => simp [ih, iterate_succ_apply']
     lift L to s using hs.mem_of_tendsto hL.tendsto_sum_nat <| .of_forall fun _ ↦ by
-      simp only [← AddSubmonoidClass.coe_finsetSum, Subtype.coe_prop]
+      simp [← AddSubmonoidClass.coe_finsetSum, Subtype.coe_prop]
     apply HasSum.summable (a := L)
     rw [← Topology.IsEmbedding.subtypeVal.isInducing.hasSum_iff (g := AddSubmonoidClass.subtype s)]
     simpa [Function.comp_def] using hL

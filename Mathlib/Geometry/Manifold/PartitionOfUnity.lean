@@ -546,8 +546,8 @@ def single (i : ι) (s : Set M) : SmoothPartitionOfUnity ι I M s :=
   (BumpCovering.single i s).toSmoothPartitionOfUnity fun j => by
     classical
     rcases eq_or_ne j i with (rfl | h)
-    · simp only [contMDiff_one, FunLike.coe_one, BumpCovering.coe_single, Pi.single_eq_same]
-    · simp only [contMDiff_zero, BumpCovering.coe_single, Pi.single_eq_of_ne h, FunLike.coe_zero]
+    · simp [contMDiff_one, FunLike.coe_one, BumpCovering.coe_single, Pi.single_eq_same]
+    · simp [contMDiff_zero, BumpCovering.coe_single, Pi.single_eq_of_ne h, FunLike.coe_zero]
 
 instance [Inhabited ι] (s : Set M) : Inhabited (SmoothPartitionOfUnity ι I M s) :=
   ⟨single I default s⟩

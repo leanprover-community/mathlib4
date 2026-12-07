@@ -463,7 +463,7 @@ theorem lift_adjoin (K : IntermediateField F E) (S : Set K) :
 
 theorem lift_adjoin_simple (K : IntermediateField F E) (α : K) :
     lift (adjoin F {α}) = adjoin F {α.val} := by
-  simp only [lift_adjoin, Set.image_singleton]
+  simp [lift_adjoin, Set.image_singleton]
 
 @[simp]
 theorem lift_bot (K : IntermediateField F E) :

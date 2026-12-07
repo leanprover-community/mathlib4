@@ -286,11 +286,11 @@ theorem LinearMap.mul_toMatrix₂'_mul (B : (n → R) →ₗ[R] (m → R) →ₗ
 
 theorem LinearMap.mul_toMatrix' (B : (n → R) →ₗ[R] (m → R) →ₗ[R] R) (M : Matrix n' n R) :
     M * toMatrix₂' R B = toMatrix₂' R (B ∘ₗ Mᵀ.mulVecLin) := by
-  simp only [B.toMatrix₂'_comp, transpose_transpose, Matrix.toMatrix'_mulVecLin]
+  simp [B.toMatrix₂'_comp, transpose_transpose, Matrix.toMatrix'_mulVecLin]
 
 theorem LinearMap.toMatrix₂'_mul (B : (n → R) →ₗ[R] (m → R) →ₗ[R] R) (M : Matrix m m' R) :
     toMatrix₂' R B * M = toMatrix₂' R (B.compl₂ M.mulVecLin) := by
-  simp only [B.toMatrix₂'_compl₂, M.toMatrix'_mulVecLin]
+  simp [B.toMatrix₂'_compl₂, M.toMatrix'_mulVecLin]
 
 theorem Matrix.toLinearMap₂'_comp (M : Matrix n m R) (P : Matrix n n' R) (Q : Matrix m m' R) :
     LinearMap.compl₁₂ (Matrix.toLinearMap₂' R M) P.mulVecLin Q.mulVecLin =

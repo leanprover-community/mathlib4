@@ -87,7 +87,7 @@ protected theorem one : IsExponential (1 : R⟦X⟧) where
     rw [← Polynomial.coe_one, subst_coe (HasSubst.X 1), subst_coe (HasSubst.X 0),
       subst_coe ((HasSubst.X 0).add (HasSubst.X 1))]
     simp
-  constantCoeff := by simp only [map_one]
+  constantCoeff := by simp [map_one]
 
 /-- If `f` and `g` are exponential, then so is `f * g`. -/
 protected theorem mul {f g : R⟦X⟧} (hf : IsExponential f) (hg : IsExponential g) :

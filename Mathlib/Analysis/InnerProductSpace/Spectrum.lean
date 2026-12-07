@@ -197,7 +197,7 @@ theorem diagonalization_apply_self_apply (hT : T.IsSymmetric) (v : E) (μ : Eige
       congr(hT.diagonalization $(this (hT.diagonalization v)) μ)
   intro w
   have hwT : ∀ μ, T (w μ) = (μ : 𝕜) • w μ := fun μ => mem_eigenspace_iff.1 (w μ).property
-  simp only [diagonalization_symm_apply, map_sum, hwT, SetLike.val_smul]
+  simp [diagonalization_symm_apply, map_sum, hwT, SetLike.val_smul]
 
 end Version1
 

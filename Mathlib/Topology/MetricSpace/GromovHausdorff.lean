@@ -688,7 +688,7 @@ instance : SecondCountableTopology GHSpace := by
       have hjp : j < N p := ((E p) y).isLt
       have hjq : j < N q := by rwa [Npq] at hjp
       have j' : j = ((E q) (Ψ y)).val := by
-        simp only [j, Ψ, Equiv.apply_symm_apply, Fin.val_cast]
+        simp [j, Ψ, Equiv.apply_symm_apply, Fin.val_cast]
       -- Express `dist x y` in terms of `F p`
       have : (F p).2 ((E p) x) ((E p) y) = ⌊ε⁻¹ * dist x y⌋ := by
         simp [F, (E p).symm_apply_apply]

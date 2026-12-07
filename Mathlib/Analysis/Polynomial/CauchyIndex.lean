@@ -117,7 +117,7 @@ theorem jump_div [IsStrictOrderedRing K] (p q : K[X]) (x : K) :
     have h : p * p * (f.num * f.denom) = f.denom * f.denom * (p * q) := by
       linear_combination (p * f.denom) * key
     simpa [signRight_mul x (_ * _), signRight_mul_self, hp, hd] using congrArg (signRight x) h
-  simp only [jump, hmult, hsign]
+  simp [jump, hmult, hsign]
 
 /-- Adding a polynomial does not change the jump. -/
 @[simp]
@@ -287,7 +287,7 @@ theorem cauchyIndex_add_toRatFunc [IsStrictOrderedRing K] (f : K⟮X⟯) (g : K[
   have h : (f + g.toRatFunc).denom ∣ f.denom := by
     simpa using denom_add_dvd f g.toRatFunc
   rw [cauchyIndex_eq_sum f.denom_ne_zero h, cauchyIndex]
-  simp only [jump_add_toRatFunc]
+  simp [jump_add_toRatFunc]
 
 @[simp]
 theorem cauchyIndex_toRatFunc_add [IsStrictOrderedRing K] (f : K⟮X⟯) (g : K[X]) :
@@ -311,7 +311,7 @@ theorem cauchyIndex_smul [IsStrictOrderedRing K] (c : K) (f : K⟮X⟯) :
     simpa [Algebra.smul_def, IsScalarTower.algebraMap_apply K K[X] K⟮X⟯] using
       denom_mul_dvd (C c).toRatFunc f
   rw [cauchyIndex_eq_sum f.denom_ne_zero h, cauchyIndex, Finset.mul_sum]
-  simp only [jump_smul, Pi.smul_apply, smul_eq_mul]
+  simp [jump_smul, Pi.smul_apply, smul_eq_mul]
 
 @[simp]
 theorem cauchyIndex_neg [IsStrictOrderedRing K] (f : K⟮X⟯) :

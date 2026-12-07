@@ -232,7 +232,7 @@ theorem bernoulliFourierCoeff_recurrence (k : ℕ) {n : ℤ} (hn : n ≠ 0) :
   rw [QuotientAddGroup.mk_zero, AddCircle.fourier_eval_zero, one_mul, ← ofReal_sub,
     bernoulliFun_eval_one, add_sub_cancel_left]
   congr 2
-  · split_ifs <;> simp only [ofReal_one, ofReal_zero]
+  · split_ifs <;> simp [ofReal_one, ofReal_zero]
   · simp_rw [ofReal_mul, ofReal_natCast, AddCircle.fourierCoeffOn_const_mul]
 
 /-- The Fourier coefficients of `B₀(x) = 1`. -/

@@ -458,7 +458,7 @@ theorem IsCycle.sign {f : Perm α} (hf : IsCycle f) : sign f = -(-1) ^ #f.suppor
           rw [← insert_erase (mem_supportFinset_iff.2 hx.1), supportFinset_swap_mul_eq _ _ h1,
             card_insert_of_notMem (notMem_erase _ _), sdiff_singleton_eq_erase]
         rw [sign_mul, sign_swap hx.1.symm, (hf.swap_mul hx.1 h1).sign, ← h]
-        simp only [mul_neg, neg_mul, one_mul, neg_neg, pow_add, pow_one, mul_one]
+        simp [mul_neg, neg_mul, one_mul, neg_neg, pow_add, pow_one, mul_one]
 termination_by #f.supportFinset
 
 theorem IsCycle.of_pow {n : ℕ} (h1 : IsCycle (f ^ n))
@@ -1050,7 +1050,7 @@ theorem IsCycle.commute_iff' {g c : Perm α} (hc : c.IsCycle) :
     by_cases hx : x ∈ c.supportFinset
     · suffices hi' : ∀ x ∈ c.supportFinset, g x = (c ^ i) x by
         rw [hi' x hx, hi' (c x) (apply_mem_supportFinset.mpr hx)]
-        simp only [← mul_apply, ← zpow_add_one, ← zpow_one_add, add_comm]
+        simp [← mul_apply, ← zpow_add_one, ← zpow_one_add, add_comm]
       intro x hx
       have hix := congr($hi ⟨x, hx⟩)
       simp only [← Subtype.coe_inj, subtypePermOfSupportFinset, subtypePerm_apply,

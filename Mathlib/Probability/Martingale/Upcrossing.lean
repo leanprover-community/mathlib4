@@ -181,19 +181,19 @@ variable {a b : ℝ} {f : ι → Ω → ℝ} {N : ι} {n m : ℕ} {ω : Ω}
 
 theorem upperCrossingTime_le : upperCrossingTime a b f N n ω ≤ N := by
   cases n
-  · simp only [upperCrossingTime_zero, Pi.bot_apply, bot_le]
-  · simp only [upperCrossingTime_succ, Function.hittingBtwn_le]
+  · simp [upperCrossingTime_zero, Pi.bot_apply, bot_le]
+  · simp [upperCrossingTime_succ, Function.hittingBtwn_le]
 
 @[simp]
 theorem upperCrossingTime_zero' : upperCrossingTime a b f ⊥ n ω = ⊥ :=
   eq_bot_iff.2 upperCrossingTime_le
 
 theorem lowerCrossingTime_le : lowerCrossingTime a b f N n ω ≤ N := by
-  simp only [lowerCrossingTime, Function.hittingBtwn_le]
+  simp [lowerCrossingTime, Function.hittingBtwn_le]
 
 theorem upperCrossingTime_le_lowerCrossingTime :
     upperCrossingTime a b f N n ω ≤ lowerCrossingTime a b f N n ω := by
-  simp only [lowerCrossingTime, start_le_hittingBtwn upperCrossingTime_le]
+  simp [lowerCrossingTime, start_le_hittingBtwn upperCrossingTime_le]
 
 theorem lowerCrossingTime_le_upperCrossingTime_succ :
     lowerCrossingTime a b f N n ω ≤ upperCrossingTime a b f N (n + 1) ω := by

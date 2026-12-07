@@ -111,7 +111,7 @@ theorem ae_eventually_measure_pos [SecondCountableTopology α] :
   calc
     μ s ≤ ∑' x : h.index, μ (h.covering x) := h.measure_le_tsum
     _ = ∑' x : h.index, 0 := by congr; ext1 x; exact h.covering_mem x.property
-    _ = 0 := by simp only [tsum_zero]
+    _ = 0 := by simp [tsum_zero]
 
 /-- For every point `x`, sufficiently small sets in a Vitali family around `x` have finite measure.
 (This is a trivial result, following from the fact that the measure is locally finite). -/

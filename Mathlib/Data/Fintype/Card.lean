@@ -405,7 +405,7 @@ theorem Fintype.card_subtype_compl [Fintype α] (p : α → Prop) [Fintype { x /
       Finset.card_compl, Fintype.card_of_subtype]
     all_goals
       intro
-      simp only [Set.mem_toFinset, Set.mem_compl_iff, Set.mem_ofPred]
+      simp [Set.mem_toFinset, Set.mem_compl_iff, Set.mem_ofPred]
 
 theorem Fintype.card_subtype_mono (p q : α → Prop) (h : p ≤ q) [Fintype { x // p x }]
     [Fintype { x // q x }] : Fintype.card { x // p x } ≤ Fintype.card { x // q x } :=

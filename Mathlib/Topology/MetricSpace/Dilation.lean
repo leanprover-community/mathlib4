@@ -166,7 +166,7 @@ theorem edist_eq [DilationClass F α β] (f : F) (x y : α) :
 theorem nnDist_eq {α β F : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β] [FunLike F α β]
     [DilationClass F α β] (f : F) (x y : α) :
     nnDist (f x) (f y) = ratio f * nnDist x y := by
-  simp only [← ENNReal.coe_inj, ← eDist_nnDist, ENNReal.coe_mul, edist_eq]
+  simp [← ENNReal.coe_inj, ← eDist_nnDist, ENNReal.coe_mul, edist_eq]
 
 @[deprecated (since := "2026-11-07")] alias nndist_eq := nnDist_eq
 
@@ -174,7 +174,7 @@ theorem nnDist_eq {α β F : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β
 theorem dist_eq {α β F : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β] [FunLike F α β]
     [DilationClass F α β] (f : F) (x y : α) :
     dist (f x) (f y) = ratio f * dist x y := by
-  simp only [dist_nnDist, nnDist_eq, NNReal.coe_mul]
+  simp [dist_nnDist, nnDist_eq, NNReal.coe_mul]
 
 /-- The `ratio` is equal to the distance ratio for any two points with nonzero finite distance.
 `dist` and `nnDist` versions below -/

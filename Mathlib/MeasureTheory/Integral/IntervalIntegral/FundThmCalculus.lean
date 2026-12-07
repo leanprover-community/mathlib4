@@ -1053,7 +1053,7 @@ theorem sub_le_integral_of_hasDeriv_right_of_le_Ico (hab : a ≤ b)
       convert hG'.le
       all_goals
         rw [intervalIntegral.integral_of_le hab]
-        simp only [integral_Icc_eq_integral_Ioc', Real.volume_singleton]
+        simp [integral_Icc_eq_integral_Ioc', Real.volume_singleton]
 
 /-- Hard part of FTC-2 for integrable derivatives, real-valued functions: one has
 `g b - g a ≤ ∫ y in a..b, g' y` when `g'` is integrable.

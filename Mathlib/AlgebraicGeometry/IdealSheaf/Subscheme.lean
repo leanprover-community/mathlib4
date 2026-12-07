@@ -81,7 +81,7 @@ lemma ker_glueDataObjι_appTop (U : X.affineOpens) :
   simp only [Scheme.Hom.comp_app, TopologicalSpace.Opens.map_top, Category.assoc,
     Scheme.ΓSpecIso_naturality, Scheme.Opens.topIso_hom]
   rw [← Scheme.Hom.appTop, U.property.isoSpec_inv_appTop, Category.assoc, Iso.inv_hom_id_assoc]
-  simp only [Scheme.Opens.topIso_hom]
+  simp [Scheme.Opens.topIso_hom]
 
 set_option backward.isDefEq.respectTransparency.types false in
 open scoped Set.Notation in
@@ -212,7 +212,7 @@ noncomputable def glueDataT (U V : X.affineOpens) :
       have H : ⊤ ≤ X.homOfLE (inf_le_left (b := V.val)) ⁻¹ᵁ U.val.ι ⁻¹ᵁ V.val := by
         rw [← Scheme.Hom.comp_preimage, X.homOfLE_ι]; exact fun x _ ↦ by simpa using x.property.2
       rw [← F.map_appLE (show ⊤ ≤ F ⁻¹ᵁ ⊤ from le_rfl) (homOfLE H).op]
-      simp only [Opens.toScheme_presheaf_map, Quiver.Hom.unop_op, Hom.opensFunctor_map_homOfLE,
+      simp [Opens.toScheme_presheaf_map, Quiver.Hom.unop_op, Hom.opensFunctor_map_homOfLE,
         ← Functor.map_comp_assoc, IsAffineOpen.isoSpec_hom_appTop, Opens.topIso_inv,
         Category.assoc, Iso.inv_hom_id_assoc, F.app_eq_appLE, ← op_comp, homOfLE_comp_eqToHom,
         homOfLE_comp, Scheme.Hom.preimage_top]

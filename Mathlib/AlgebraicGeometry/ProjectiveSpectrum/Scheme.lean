@@ -333,7 +333,7 @@ theorem num_mem_carrier_iff (hm : 0 < m) (q : Spec.T A⁰_ f)
     have := HomogeneousLocalization.subsingleton 𝒜 (x := .powers f) ⟨n, e⟩
     exact IsEmpty.elim (inferInstanceAs (IsEmpty (PrimeSpectrum (A⁰_ f)))) q
   convert mem_carrier_iff_of_mem_mul f_deg hm q z.num.val (n := n) ?_ using 2
-  · apply HomogeneousLocalization.val_injective; simp only [hn, HomogeneousLocalization.val_mk]
+  · apply HomogeneousLocalization.val_injective; simp [hn, HomogeneousLocalization.val_mk]
   · have := degree_eq_of_mem_mem 𝒜 (SetLike.pow_mem_graded n f_deg) (hn.symm ▸ z.den.property) this
     rw [← smul_eq_mul, this]; exact z.num.property
 
@@ -606,10 +606,10 @@ def awayToSection (f) : ↧(A⁰_ f) ⟶ (structureSheaf 𝒜).obj.obj (op (pbo 
         exact ⟨_, x.property, 𝟙 _, s.deg, s.num, s.den,
           fun x hsx ↦ x.property (Ideal.IsPrime.mem_of_pow_mem inferInstance n (hn ▸ hsx)),
           fun _ ↦ rfl⟩⟩
-    map_add' _ _ := by ext; simp only [map_add, HomogeneousLocalization.val_add, Proj.add_apply]
-    map_mul' _ _ := by ext; simp only [map_mul, HomogeneousLocalization.val_mul, Proj.mul_apply]
-    map_zero' := by ext; simp only [map_zero, HomogeneousLocalization.val_zero, Proj.zero_apply]
-    map_one' := by ext; simp only [map_one, HomogeneousLocalization.val_one, Proj.one_apply] }
+    map_add' _ _ := by ext; simp [map_add, HomogeneousLocalization.val_add, Proj.add_apply]
+    map_mul' _ _ := by ext; simp [map_mul, HomogeneousLocalization.val_mul, Proj.mul_apply]
+    map_zero' := by ext; simp [map_zero, HomogeneousLocalization.val_zero, Proj.zero_apply]
+    map_one' := by ext; simp [map_one, HomogeneousLocalization.val_one, Proj.one_apply] }
 
 lemma awayToSection_germ (f x hx) :
     awayToSection 𝒜 f ≫ (structureSheaf 𝒜).presheaf.germ _ x hx =

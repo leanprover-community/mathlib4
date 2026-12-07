@@ -136,7 +136,7 @@ theorem continuousOn_iff' :
     all_goals
       rintro ⟨u, ou, useq⟩
       exact ⟨u, ou, by simpa only [Set.inter_comm, eq_comm] using useq⟩
-  rw [continuousOn_iff_continuous_domRestrict, continuous_def]; simp only [this]
+  rw [continuousOn_iff_continuous_domRestrict, continuous_def]; simp [this]
 
 /-- If a function is continuous on a set for some topologies, then it is
 continuous on the same set with respect to any finer topology on the source space. -/

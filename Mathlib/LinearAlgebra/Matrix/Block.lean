@@ -118,7 +118,7 @@ protected theorem BlockTriangular.neg [NegZeroClass R] {M : Matrix m m R}
 @[simp]
 theorem blockTriangular_neg_iff [SubtractionMonoid R] :
     (-M).BlockTriangular b ↔ M.BlockTriangular b := by
-  simp only [BlockTriangular, Matrix.neg_apply, neg_eq_zero]
+  simp [BlockTriangular, Matrix.neg_apply, neg_eq_zero]
 
 protected theorem BlockTriangular.add [AddZeroClass R] (hM : BlockTriangular M b)
     (hN : BlockTriangular N b) : BlockTriangular (M + N) b :=
@@ -193,9 +193,9 @@ theorem strictBlockTriangular_reindex_iff {b : n → α} {e : m ≃ n} :
     (reindex e e M).StrictBlockTriangular b ↔ M.StrictBlockTriangular (b ∘ e) := by
   refine ⟨fun h => ?_, fun h => ?_⟩
   · convert h.submatrix
-    simp only [reindex_apply, submatrix_submatrix, submatrix_id_id, Equiv.symm_comp_self]
+    simp [reindex_apply, submatrix_submatrix, submatrix_id_id, Equiv.symm_comp_self]
   · convert! h.submatrix
-    simp only [comp_assoc b e e.symm, Equiv.self_comp_symm, comp_id]
+    simp [comp_assoc b e e.symm, Equiv.self_comp_symm, comp_id]
 
 protected theorem StrictBlockTriangular.transpose :
     M.StrictBlockTriangular b → Mᵀ.StrictBlockTriangular (toDual ∘ b) :=
@@ -223,7 +223,7 @@ protected theorem StrictBlockTriangular.neg [NegZeroClass R] (hM : M.StrictBlock
 @[simp]
 theorem strictBlockTriangular_neg_iff [SubtractionMonoid R] :
     (-M).StrictBlockTriangular b ↔ M.StrictBlockTriangular b := by
-  simp only [StrictBlockTriangular, Matrix.neg_apply, neg_eq_zero]
+  simp [StrictBlockTriangular, Matrix.neg_apply, neg_eq_zero]
 
 protected theorem StrictBlockTriangular.add [AddZeroClass R]
     (hM : M.StrictBlockTriangular b) (hN : N.StrictBlockTriangular b) :
@@ -505,7 +505,7 @@ theorem upper_two_blockTriangular [Zero R] [Preorder α] (A : Matrix m m R) (B :
 
 theorem StrictBlockTriangular.trace_eq_zero [Preorder α] [Fintype m] [AddCommMonoid R]
     (hM : M.StrictBlockTriangular b) : M.trace = 0 := by
-  simp only [trace, hM.diag_eq_zero, Pi.zero_apply, Finset.sum_const_zero]
+  simp [trace, hM.diag_eq_zero, Pi.zero_apply, Finset.sum_const_zero]
 
 /-! ### Determinant -/
 
@@ -538,7 +538,7 @@ theorem det_toBlock (M : Matrix m m R) (p : m → Prop) [DecidablePred p] :
   congr; ext σ; congr; ext x
   generalize hy : σ x = y
   cases x <;> cases y <;>
-    simp only [Matrix.reindex_apply, Equiv.symm_symm, Equiv.sumCompl_apply_inr,
+    simp [Matrix.reindex_apply, Equiv.symm_symm, Equiv.sumCompl_apply_inr,
       Equiv.sumCompl_apply_inl, fromBlocks_apply₁₁, fromBlocks_apply₁₂, fromBlocks_apply₂₁,
       fromBlocks_apply₂₂, Matrix.submatrix_apply]
 

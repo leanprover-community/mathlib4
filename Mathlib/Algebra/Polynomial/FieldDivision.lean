@@ -447,7 +447,7 @@ theorem mul_mod (p₁ p₂ q : R[X]) : (p₁ * p₂) % q = (p₁ % q) * (p₂ % 
   apply Polynomial.mul_modByMonic
 
 protected theorem add_div (p₁ p₂ q : R[X]) : (p₁ + p₂) / q = p₁ / q + p₂ / q := by
-  simp only [div_def, add_divByMonic, mul_add]
+  simp [div_def, add_divByMonic, mul_add]
 
 theorem mul_add_mod_of_degree_lt {d q r : R[X]} (h : r.degree < q.degree) :
     (d * q + r) % q = r := by

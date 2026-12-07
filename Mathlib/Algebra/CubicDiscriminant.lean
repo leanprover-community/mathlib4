@@ -240,11 +240,11 @@ section Degree
 def equiv : Cubic R ≃ { p : R[X] // p.degree ≤ 3 } where
   toFun P := ⟨P.toPoly, degree_cubic_le⟩
   invFun f := ⟨f.val.coeff 3, f.val.coeff 2, f.val.coeff 1, f.val.coeff 0⟩
-  left_inv P := by ext <;> simp only [coeffs]
+  left_inv P := by ext <;> simp [coeffs]
   right_inv f := by
     ext n
     obtain hn | hn := le_or_gt n 3
-    · interval_cases n <;> simp only <;> ring_nf <;> simp only [coeffs]
+    · interval_cases n <;> simp only <;> ring_nf <;> simp [coeffs]
     · rw [coeff_eq_zero hn, (degree_le_iff_coeff_zero (f : R[X]) 3).mp f.property]
       simpa using hn
 

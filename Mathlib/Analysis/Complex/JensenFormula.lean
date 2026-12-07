@@ -218,7 +218,7 @@ theorem circleAverage_poissonKernel_smul_log {w ρ c : ℂ} {R : ℝ} (hρ : ρ 
   have : (fun z ↦ (poissonKernel c w • (log ‖· - ρ‖)) (z + c))
       = poissonKernel 0 (w - c) • (log ‖· - (ρ - c)‖) := by
     ext z
-    simp only [Pi.smul_apply', smul_eq_mul, poissonKernel_add_const, sub_sub_eq_add_sub]
+    simp [Pi.smul_apply', smul_eq_mul, poissonKernel_add_const, sub_sub_eq_add_sub]
   rw [← circleAverage_map_add_const, this, circleAverage_poissonKernel_smul_log₀ (by simp_all)
     (by simp_all [mem_ball_iff_norm.1 hw])]
   simp
@@ -431,7 +431,7 @@ theorem MeromorphicOn.log_norm_meromorphicTrailingCoeffAt (h₁w : w ∈ ball c 
     · -- Translate the finsum by `i ↦ i + c`: a zero of `f` at `i + c` corresponds to a zero of `g`
       -- at `i`, and the canonical factors match accordingly.
       refine finsum_eq_of_bijective (· + c) (Equiv.addRight c).bijective fun x ↦ ?_
-      simp only [add_sub_cancel_right, divisor_ball_fun_comp_sub_const_eq_divisor_ball]
+      simp [add_sub_cancel_right, divisor_ball_fun_comp_sub_const_eq_divisor_ball]
   · simpa [mem_ball_zero_iff] using mem_ball_iff_norm.1 h₁w
   · change meromorphicOrderAt (fun z ↦ f (z + c)) (w - c) = 0
     rwa [meromorphicOrderAt_fun_comp_add_const_eq_meromorphicOrderAt, sub_add_cancel]

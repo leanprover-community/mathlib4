@@ -184,7 +184,7 @@ theorem dist_vsub_vsub_le (p₁ p₂ p₃ p₄ : P) :
 
 theorem nnDist_vsub_vsub_le (p₁ p₂ p₃ p₄ : P) :
     nnDist (p₁ -ᵥ p₂) (p₃ -ᵥ p₄) ≤ nnDist p₁ p₃ + nnDist p₂ p₄ := by
-  simp only [← NNReal.coe_le_coe, NNReal.coe_add, ← dist_nnDist, dist_vsub_vsub_le]
+  simp [← NNReal.coe_le_coe, NNReal.coe_add, ← dist_nnDist, dist_vsub_vsub_le]
 
 @[deprecated (since := "2026-11-07")] alias nndist_vsub_vsub_le := nnDist_vsub_vsub_le
 

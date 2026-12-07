@@ -607,12 +607,12 @@ noncomputable def congr (f : Π i, s i ≃ₛₗ[σ₁₂] t i) :
 @[simp]
 theorem congr_tprod (f : Π i, s i ≃ₛₗ[σ₁₂] t i) (m : Π i, s i) :
     congr f (tprod R m) = tprod R₂ (fun (i : ι) ↦ (f i) (m i)) := by
-  simp only [congr, LinearEquiv.coe_ofLinearMap, map_tprod, LinearEquiv.coe_toLinearMap]
+  simp [congr, LinearEquiv.coe_ofLinearMap, map_tprod, LinearEquiv.coe_toLinearMap]
 
 @[simp]
 theorem congr_symm_tprod (f : Π i, s i ≃ₛₗ[σ₁₂] t i) (p : Π i, t i) :
     (congr f).symm (tprod R₂ p) = tprod R (fun (i : ι) ↦ (f i).symm (p i)) := by
-  simp only [congr, LinearEquiv.symm_ofLinearMap, LinearEquiv.coe_ofLinearMap, map_tprod,
+  simp [congr, LinearEquiv.symm_ofLinearMap, LinearEquiv.coe_ofLinearMap, map_tprod,
     LinearEquiv.coe_toLinearMap]
 
 /--
@@ -757,7 +757,7 @@ theorem map_comp_reindex_eq (f : Π i, s i →ₛₗ[σ] t i) (e : ι ≃ ι₂)
     map (fun i ↦ f (e.symm i)) ∘ₛₗ (reindex R s e).toLinearMap =
       (reindex S t e).toLinearMap ∘ₛₗ map f := by
   ext m
-  simp only [LinearMap.compMultilinearMap_apply, LinearEquiv.coe_toLinearMap,
+  simp [LinearMap.compMultilinearMap_apply, LinearEquiv.coe_toLinearMap,
     LinearMap.comp_apply, reindex_tprod, map_tprod]
 
 theorem map_reindex (f : Π i, s i →ₛₗ[σ] t i) (e : ι ≃ ι₂) (x : ⨂[R] i, s i) :
@@ -769,7 +769,7 @@ theorem map_comp_reindex_symm (f : Π i, s i →ₛₗ[σ] t i) (e : ι ≃ ι�
       (reindex S t e).symm.toLinearMap ∘ₛₗ map (fun i => f (e.symm i)) := by
   ext m
   apply LinearEquiv.injective (reindex S t e)
-  simp only [LinearMap.compMultilinearMap_apply, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
+  simp [LinearMap.compMultilinearMap_apply, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
     comp_apply, ← map_reindex, LinearEquiv.apply_symm_apply, map_tprod]
 
 theorem map_reindex_symm (f : Π i, s i →ₛₗ[σ] t i) (e : ι ≃ ι₂) (x : ⨂[R] i, s (e.symm i)) :

@@ -100,7 +100,7 @@ def Gamma0Map (N : ℕ) : Gamma0 N →* ZMod N where
   map_one' := by simp
   map_mul' := by
     rintro ⟨A, hA⟩ ⟨B, _⟩
-    simp only [MulMemClass.mk_mul_mk, Fin.isValue, coe_mul, (two_mul_expl A.val B).2.2.2,
+    simp [MulMemClass.mk_mul_mk, Fin.isValue, coe_mul, (two_mul_expl A.val B).2.2.2,
       Int.cast_add, Int.cast_mul, Gamma0_mem.mp hA, zero_mul, zero_add]
 
 /-- The congruence subgroup `Gamma1` (as a subgroup of `Gamma0`) of matrices whose bottom
@@ -118,7 +118,7 @@ theorem Gamma1_to_Gamma0_mem {N} (A : Gamma0 N) :
       ∧ ((A.val 1 0 : ℤ) : ZMod N) = 0 := by
   constructor
   · intro ha
-    have adet : (A.val.val.det : ZMod N) = 1 := by simp only [A.val.property, Int.cast_one]
+    have adet : (A.val.val.det : ZMod N) = 1 := by simp [A.val.property, Int.cast_one]
     rw [Matrix.det_fin_two] at adet
     simp only [Gamma1_mem', Gamma0Map, MonoidHom.coe_mk, OneHom.coe_mk, Int.cast_sub,
       Int.cast_mul] at *

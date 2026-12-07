@@ -103,9 +103,9 @@ instance {F G : C ⥤ D} {H K : C ⥤ E} (α : F ⟶ G) (β : H ⟶ K)
     · rw [prod_comp, prod'_ε_snd, prod'_ε_snd, prod'_app_snd, IsMonoidal.unit]
   tensor X Y := by
     ext
-    · simp only [prod_comp, prod'_μ_fst, prod'_app_fst,
+    · simp [prod_comp, prod'_μ_fst, prod'_app_fst,
         prodMonoidal_tensorHom, IsMonoidal.tensor]
-    · simp only [prod_comp, prod'_μ_snd, prod'_app_snd,
+    · simp [prod_comp, prod'_μ_snd, prod'_app_snd,
         prodMonoidal_tensorHom, IsMonoidal.tensor]
 
 end NatTrans

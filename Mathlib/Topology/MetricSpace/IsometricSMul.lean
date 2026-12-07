@@ -293,7 +293,7 @@ theorem dist_div_right [DivInvMonoid M] [PseudoMetricSpace M] [IsIsometricSMul M
 @[to_additive (attr := simp)]
 theorem nnDist_div_right [DivInvMonoid M] [PseudoMetricSpace M] [IsIsometricSMul Mᵐᵒᵖ M]
     (a b c : M) : nnDist (a / c) (b / c) = nnDist a b := by
-  simp only [div_eq_mul_inv, nnDist_mul_right]
+  simp [div_eq_mul_inv, nnDist_mul_right]
 
 @[to_additive (attr := deprecated (since := "2026-11-07"))]
 alias nndist_div_right := nnDist_div_right

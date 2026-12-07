@@ -30,7 +30,7 @@ variable [Zero A] [Zero B] [Zero C]
 instance [SMulZeroClass M B] : SMul M (ZeroHom A B) where
   smul r f :=
     { toFun a := r • f a
-      map_zero' := by simp only [map_zero, smul_zero] }
+      map_zero' := by simp [map_zero, smul_zero] }
 
 instance [SMulZeroClass M B] : IsSMulApply M (ZeroHom A B) where
 

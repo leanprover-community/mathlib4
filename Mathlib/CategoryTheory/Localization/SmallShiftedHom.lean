@@ -213,7 +213,7 @@ lemma equiv_shift {a : M} [HasSmallLocalizedShiftedHom.{w} W M X Y]
       (shiftFunctorAdd' D a n a' h).inv.app (L.obj Y) := by
   dsimp [equiv]
   rw [equiv_shift']
-  simp only [Functor.comp_obj, assoc, Iso.inv_hom_id_app, comp_id, Functor.map_comp]
+  simp [Functor.comp_obj, assoc, Iso.inv_hom_id_app, comp_id, Functor.map_comp]
 
 lemma equiv_comp [HasSmallLocalizedShiftedHom.{w} W M X Y]
     [HasSmallLocalizedShiftedHom.{w} W M Y Z] [HasSmallLocalizedShiftedHom.{w} W M X Z]
@@ -222,7 +222,7 @@ lemma equiv_comp [HasSmallLocalizedShiftedHom.{w} W M X Y]
     equiv W L (f.comp g h) = (equiv W L f).comp (equiv W L g) h := by
   dsimp [comp, equiv, ShiftedHom.comp]
   rw [SmallHom.equiv_comp]
-  simp only [equiv_shift', Functor.comp_obj, assoc, Iso.inv_hom_id_app,
+  simp [equiv_shift', Functor.comp_obj, assoc, Iso.inv_hom_id_app,
     comp_id, Functor.map_comp]
 
 end

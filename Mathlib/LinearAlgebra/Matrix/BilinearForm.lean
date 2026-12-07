@@ -165,7 +165,7 @@ end LinearMap
 theorem Matrix.toBilin'_comp (M : Matrix n n R₁) (P Q : Matrix n o R₁) :
     M.toBilin'.comp P.mulVecLin Q.mulVecLin = (Pᵀ * M * Q).toBilin' :=
   BilinForm.toMatrix'.injective <| by
-    simp only [BilinForm.toMatrix'_comp, BilinForm.toMatrix'_toBilin', toMatrix'_mulVecLin]
+    simp [BilinForm.toMatrix'_comp, BilinForm.toMatrix'_toBilin', toMatrix'_mulVecLin]
 
 end ToMatrix'
 

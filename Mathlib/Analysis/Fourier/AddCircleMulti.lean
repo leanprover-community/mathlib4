@@ -57,10 +57,10 @@ def mFourier : C(UnitAddTorus d, ℂ) where
 variable {n} {x : UnitAddTorus d}
 
 lemma mFourier_neg : mFourier (-n) x = conj (mFourier n x) := by
-  simp only [mFourier, Pi.neg_apply, AddCircle.fourier_neg, ContinuousMap.coe_mk, map_prod]
+  simp [mFourier, Pi.neg_apply, AddCircle.fourier_neg, ContinuousMap.coe_mk, map_prod]
 
 lemma mFourier_add {m : d → ℤ} : mFourier (m + n) x = mFourier m x * mFourier n x := by
-  simp only [mFourier, Pi.add_apply, AddCircle.fourier_add, ContinuousMap.coe_mk,
+  simp [mFourier, Pi.add_apply, AddCircle.fourier_add, ContinuousMap.coe_mk,
     ← Finset.prod_mul_distrib]
 
 lemma mFourier_zero : mFourier (0 : d → ℤ) = 1 := by
@@ -70,10 +70,10 @@ lemma mFourier_zero : mFourier (0 : d → ℤ) = 1 := by
 lemma mFourier_norm : ‖mFourier n‖ = 1 := by
   apply le_antisymm
   · refine (ContinuousMap.norm_le _ zero_le_one).mpr fun i ↦ ?_
-    simp only [mFourier, AddCircle.fourier_apply, ContinuousMap.coe_mk, norm_prod, Circle.norm_coe,
+    simp [mFourier, AddCircle.fourier_apply, ContinuousMap.coe_mk, norm_prod, Circle.norm_coe,
       Finset.prod_const_one, le_rfl]
   · refine (le_of_eq ?_).trans ((mFourier n).norm_coe_le_norm fun _ ↦ 0)
-    simp only [mFourier, ContinuousMap.coe_mk, AddCircle.fourier_eval_zero, Finset.prod_const_one,
+    simp [mFourier, ContinuousMap.coe_mk, AddCircle.fourier_eval_zero, Finset.prod_const_one,
       CStarRing.norm_one]
 
 lemma mFourier_single [DecidableEq d] (z : d → AddCircle (1 : ℝ)) (i : d) :
@@ -84,7 +84,7 @@ lemma mFourier_single [DecidableEq d] (z : d → AddCircle (1 : ℝ)) (i : d) :
   rw [Finset.prod_singleton, Finset.prod_congr rfl (fun j hj ↦ ?_)] at this
   · rw [← this, Finset.prod_const_one, mul_one, Pi.single_eq_same]
   · rw [Finset.mem_compl, Finset.mem_singleton] at hj
-    simp only [Pi.single_eq_of_ne hj, AddCircle.fourier_zero]
+    simp [Pi.single_eq_of_ne hj, AddCircle.fourier_zero]
 
 end Monomials
 

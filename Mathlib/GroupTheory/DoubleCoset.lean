@@ -181,7 +181,7 @@ lemma doubleCoset_union_rightCoset (H K : Subgroup G) (a : G) :
   constructor
   · rintro ⟨y, h_h⟩
     refine ⟨x * (y⁻¹ * a⁻¹), h_h, y, y.property, ?_⟩
-    simp only [← mul_assoc, inv_mul_cancel_right, InvMemClass.coe_inv]
+    simp [← mul_assoc, inv_mul_cancel_right, InvMemClass.coe_inv]
   · rintro ⟨x, hx, y, hy, hxy⟩
     refine ⟨⟨y, hy⟩, ?_⟩
     simp [hxy, ← mul_assoc, hx, mul_inv_cancel_right]
@@ -193,7 +193,7 @@ lemma doubleCoset_union_leftCoset (H K : Subgroup G) (a : G) :
   constructor
   · rintro ⟨y, h_h⟩
     refine ⟨y, y.property, a⁻¹ * y⁻¹ * x, h_h, ?_⟩
-    simp only [← mul_assoc, one_mul, mul_inv_cancel, mul_inv_cancel_right, InvMemClass.coe_inv]
+    simp [← mul_assoc, one_mul, mul_inv_cancel, mul_inv_cancel_right, InvMemClass.coe_inv]
   · rintro ⟨x, hx, y, hy, hxy⟩
     refine ⟨⟨x, hx⟩, ?_⟩
     simp [hxy, ← mul_assoc, hy, one_mul, inv_mul_cancel, inv_mul_cancel_right]

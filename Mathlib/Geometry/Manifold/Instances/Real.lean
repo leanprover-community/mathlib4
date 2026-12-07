@@ -237,8 +237,8 @@ def modelWithCornersEuclideanQuadrant (n : ℕ) :
   target := { x | ∀ i, 0 ≤ x i }
   map_source' x _ := x.property
   map_target' _ _ := mem_univ _
-  left_inv' x _ := by ext i; simp only [x.property i, sup_of_le_left]
-  right_inv' x hx := by ext1 i; simp only [hx i, sup_of_le_left]
+  left_inv' x _ := by ext i; simp [x.property i, sup_of_le_left]
+  right_inv' x hx := by ext1 i; simp [hx i, sup_of_le_left]
   source_eq := rfl
   convex_range' := by
     simp only [instIsRCLikeNormedField, ↓reduceDIte]

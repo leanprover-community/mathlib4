@@ -170,7 +170,7 @@ lemma fixingSubgroup_fixedField (H : ClosedSubgroup Gal(K/k)) [IsGalois k K] :
     apply (mem_fixingSubgroup_iff (L' ≃ₐ[k] L')).mpr
     intro y hy
     apply Subtype.val_injective
-    simp only [AlgEquiv.smul_def, restrictNormalHom_apply L'.toIntermediateField σ y,
+    simp [AlgEquiv.smul_def, restrictNormalHom_apply L'.toIntermediateField σ y,
       fix y.val ((IntermediateField.mem_lift y).mpr hy)]
   rcases this with ⟨h, mem, eq⟩
   have : h ∈ σ • L'.toIntermediateField.fixingSubgroup.carrier := by

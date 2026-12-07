@@ -43,14 +43,14 @@ def Isometry [PseudoEMetricSpace α] [PseudoEMetricSpace β] (f : α → β) : P
 distances. -/
 theorem isometry_iff_nnDist_eq [PseudoMetricSpace α] [PseudoMetricSpace β] {f : α → β} :
     Isometry f ↔ ∀ x y, nnDist (f x) (f y) = nnDist x y := by
-  simp only [Isometry, eDist_nnDist, ENNReal.coe_inj]
+  simp [Isometry, eDist_nnDist, ENNReal.coe_inj]
 
 @[deprecated (since := "2026-11-07")] alias isometry_iff_nndist_eq := isometry_iff_nnDist_eq
 
 /-- On pseudometric spaces, a map is an isometry if and only if it preserves distances. -/
 theorem isometry_iff_dist_eq [PseudoMetricSpace α] [PseudoMetricSpace β] {f : α → β} :
     Isometry f ↔ ∀ x y, dist (f x) (f y) = dist x y := by
-  simp only [isometry_iff_nnDist_eq, ← coe_nnDist, NNReal.coe_inj]
+  simp [isometry_iff_nnDist_eq, ← coe_nnDist, NNReal.coe_inj]
 
 /-- An isometry preserves distances. -/
 alias ⟨Isometry.dist_eq, _⟩ := isometry_iff_dist_eq

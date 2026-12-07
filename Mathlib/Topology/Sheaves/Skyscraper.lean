@@ -303,7 +303,7 @@ def fromStalk {𝓕 : Presheaf C X} {c : C} (f : 𝓕 ⟶ skyscraperPresheaf p�
           rw [Category.comp_id, ← Category.assoc, comp_eqToHom_iff, Category.assoc,
             eqToHom_trans, f.naturality, skyscraperPresheaf_map]
           have hV : p₀ ∈ (OpenNhds.inclusion p₀).obj V.unop := V.unop.property
-          simp only [dite_eq_left hV] }
+          simp [dite_eq_left hV] }
   colimit.desc _ χ
 
 @[reassoc (attr := simp)]

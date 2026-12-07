@@ -669,7 +669,7 @@ theorem isBounded_iff_exists_ge {s : Set α} (c : ℝ) :
 
 theorem isBounded_iff_nnDist {s : Set α} :
     IsBounded s ↔ ∃ C : ℝ≥0, ∀ ⦃x⦄, x ∈ s → ∀ ⦃y⦄, y ∈ s → nnDist x y ≤ C := by
-  simp only [isBounded_iff_exists_ge 0, NNReal.exists, ← NNReal.coe_le_coe, ← dist_nnDist,
+  simp [isBounded_iff_exists_ge 0, NNReal.exists, ← NNReal.coe_le_coe, ← dist_nnDist,
     NNReal.coe_mk, exists_prop]
 
 @[deprecated (since := "2026-11-07")] alias isBounded_iff_nndist := isBounded_iff_nnDist
@@ -998,7 +998,7 @@ theorem Metric.uniformity_edist_aux {α} (d : α → α → ℝ≥0) :
     exact fun _ => ENNReal.coe_lt_coe.1
 
 theorem Metric.uniformity_edist : 𝓤 α = ⨅ ε > 0, 𝓟 { p : α × α | edist p.1 p.2 < ε } := by
-  simp only [PseudoMetricSpace.uniformity_dist, dist_nnDist, eDist_nnDist,
+  simp [PseudoMetricSpace.uniformity_dist, dist_nnDist, eDist_nnDist,
     Metric.uniformity_edist_aux]
 
 -- see Note [lower instance priority]

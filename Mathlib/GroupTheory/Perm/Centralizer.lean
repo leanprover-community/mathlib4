@@ -241,7 +241,7 @@ theorem injective : Function.Injective a := by
   simp only [Disjoint, not_forall, not_or]
   use a c
   conv_rhs => rw [h]
-  simp only [← Perm.mem_supportFinset_iff, a.mem_supportFinset_self c, a.mem_supportFinset_self d,
+  simp [← Perm.mem_supportFinset_iff, a.mem_supportFinset_self c, a.mem_supportFinset_self d,
     and_self]
 
 theorem cycleOf_eq : g.cycleOf (a c) = c :=
@@ -306,7 +306,7 @@ theorem ofPermHomFun_apply_mem_supportFinset_cycle_iff {x : α} {c : g.cycleFact
   rcases mem_fixedPoints_or_exists_zpow_eq a x with (hx | ⟨d, hd, m, hm⟩)
   · simp only [ofPermHomFun_apply_of_mem_fixedPoints a τ hx]
     suffices ∀ (d : g.cycleFactorsFinset), x ∉ (d : Perm α).supportFinset by
-      simp only [this]
+      simp [this]
     intro d hx'
     rw [Function.mem_fixedPoints_iff, ← notMem_supportFinset_iff] at hx
     apply hx
@@ -314,7 +314,7 @@ theorem ofPermHomFun_apply_mem_supportFinset_cycle_iff {x : α} {c : g.cycleFact
   · rw [ofPermHomFun_apply_of_cycleOf_mem a τ hd hm] --
     rw [zpow_apply_mem_supportFinset_of_mem_cycleFactorsFinset_iff]
     by_cases h : c = d
-    · simp only [h, hd, mem_supportFinset_self]
+    · simp [h, hd, mem_supportFinset_self]
     · have H : Disjoint c.val d.val :=
         cycleFactorsFinset_pairwise_disjoint g c.prop d.prop (Subtype.coe_ne_coe.mpr h)
       have H' : Disjoint ((τ : Perm g.cycleFactorsFinset) c : Perm α)
@@ -324,7 +324,7 @@ theorem ofPermHomFun_apply_mem_supportFinset_cycle_iff {x : α} {c : g.cycleFact
           intro h'; apply h
           simpa only [Subtype.coe_inj, EmbeddingLike.apply_eq_iff_eq] using h')
       rw [disjoint_iff_disjoint_supportFinset, Finset.disjoint_right] at H H'
-      simp only [H hd, H' (mem_supportFinset_self a _)]
+      simp [H hd, H' (mem_supportFinset_self a _)]
 
 @[deprecated (since := "2026-11-16")] alias ofPermHomFun_apply_mem_support_cycle_iff :=
     ofPermHomFun_apply_mem_supportFinset_cycle_iff

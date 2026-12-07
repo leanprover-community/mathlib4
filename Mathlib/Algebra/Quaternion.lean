@@ -1002,7 +1002,7 @@ def normSq : ℍ[R] →*₀ R where
 theorem normSq_def : normSq a = (a * star a).re := rfl
 
 theorem normSq_def' : normSq a = a.re ^ 2 + a.imI ^ 2 + a.imJ ^ 2 + a.imK ^ 2 := by
-  simp only [normSq_def, sq, mul_neg, sub_neg_eq_add, re_mul, re_star, imI_star, imJ_star,
+  simp [normSq_def, sq, mul_neg, sub_neg_eq_add, re_mul, re_star, imI_star, imJ_star,
     imK_star]
 
 theorem normSq_coe : normSq (x : ℍ[R]) = x ^ 2 := by

@@ -184,7 +184,7 @@ lemma complete_distinguished_triangle_morphism (T₁ T₂ : Triangle D)
     rw [hα, MorphismProperty.LeftFraction.map_comp_map_s]
   · rw [← cancel_mono (L.mapTriangle.map ψ).hom₂, ← comp_hom₂, assoc, IsIso.inv_hom_id, comp_id]
     dsimp [ψ]
-    simp only [completeDistinguishedTriangleMorphism_hom₂, Triangle.homMk_hom₂,
+    simp [completeDistinguishedTriangleMorphism_hom₂, Triangle.homMk_hom₂,
       Functor.map_comp, reassoc_of% hγ,
       MorphismProperty.LeftFraction.map_comp_map_s_assoc]
 

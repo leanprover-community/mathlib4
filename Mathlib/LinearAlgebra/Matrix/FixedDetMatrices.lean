@@ -250,8 +250,8 @@ theorem induction_on {C : Δ m → Prop} {A : Δ m} (hm : m ≠ 0)
   apply reduce_rec
   · intro A h
     by_cases h1 : 0 < A.val 0 0
-    · simp only [reduce_of_pos h h1, prop_red_T_pow hS hT, imp_self]
-    · simp only [reduce_of_not_pos h h1, prop_red_T_pow hS hT, prop_red_S hS, imp_self]
+    · simp [reduce_of_pos h h1, prop_red_T_pow hS hT, imp_self]
+    · simp [reduce_of_not_pos h h1, prop_red_T_pow hS hT, prop_red_S hS, imp_self]
   intro A hc ih hA
   rw [← reduce_reduceStep hc] at hA
   simpa only [reduceStep, prop_red_S hS, prop_red_T_pow hS hT] using ih hA

@@ -126,7 +126,7 @@ lemma NNReal.dist_eq (a b : ℝ≥0) : dist a b = |(a : ℝ) - b| := rfl
 lemma NNReal.nnDist_eq (a b : ℝ≥0) : nnDist a b = max (a - b) (b - a) :=
   eq_of_forall_ge_iff fun _ => by
     simp only [max_le_iff, tsub_le_iff_right (α := ℝ≥0)]
-    simp only [← NNReal.coe_le_coe, coe_nnDist, dist_eq, abs_sub_le_iff,
+    simp [← NNReal.coe_le_coe, coe_nnDist, dist_eq, abs_sub_le_iff,
       tsub_le_iff_right, NNReal.coe_add]
 
 @[deprecated (since := "2026-11-07")] alias NNReal.nndist_eq := NNReal.nnDist_eq

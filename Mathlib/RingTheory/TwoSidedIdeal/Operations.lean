@@ -384,7 +384,7 @@ lemma asIdealOpposite_injective :
 
 @[simp] lemma asIdealOpposite_le_asIdealOpposite {I J : TwoSidedIdeal R} :
     asIdealOpposite I ≤ asIdealOpposite J ↔ I ≤ J := by
-  simp only [le_iff_mem_imp_mem, mem_asIdealOpposite, MulOpposite.forall, MulOpposite.unop_op]
+  simp [le_iff_mem_imp_mem, mem_asIdealOpposite, MulOpposite.forall, MulOpposite.unop_op]
 
 @[simp] lemma asIdealOpposite_bot : (⊥ : TwoSidedIdeal R).asIdealOpposite = ⊥ := by
   ext; simp [mem_asIdealOpposite]

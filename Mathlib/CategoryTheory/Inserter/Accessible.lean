@@ -383,7 +383,7 @@ lemma sq₁ (j : Λ) (hj : j < succ i := by valid) :
     extend.ψ b ξₙ ν ψ₀ j (succ i) ≫
       G.map ((extend.ξ b ξₙ ν).obj (iic% (succ i) (succ i))).hom =
     F.map ((extend.ξ b ξₙ ν).obj (iic% j (succ i))).hom ≫ E.hom := by
-  simp (discharger := valid) only [ψ_succ, Category.assoc,
+  simp (discharger := valid) [ψ_succ, Category.assoc,
     ← G.map_comp, ObjectProperty.CostructuredArrow.left_hom_comp_hom,
     ← h₁, ← F.map_comp_assoc]
 

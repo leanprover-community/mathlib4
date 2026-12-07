@@ -916,7 +916,7 @@ def arrowStalkMapIso (f : X ⟶ Y) {x : X} (U : Y.Opens)
     dsimp [← AlgEquiv.symm_toRingEquiv]
     simp only [IsLocalization.map_eq, RingHom.id_apply, Localization.localRingHom_to_map,
       RingHomCompTriple.comp_apply]
-    simp only [RingHom.algebraMap_toAlgebra, Scheme.Hom.germ_stalkMap_apply, Scheme.Hom.appLE,
+    simp [RingHom.algebraMap_toAlgebra, Scheme.Hom.germ_stalkMap_apply, Scheme.Hom.appLE,
       CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply,
       X.presheaf.germ_res_apply]
 

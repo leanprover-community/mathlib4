@@ -258,7 +258,7 @@ lemma map_shiftFunctorComm_hom_app [F.CommShift B] (X : C) (a b : B) :
     ← reassoc_of% eq, shiftFunctorComm_eq C a b _ rfl]
   dsimp
   rw [Functor.map_comp]
-  simp only [congr($(F.commShiftIso_add' (add_comm b a)).hom.app X),
+  simp [congr($(F.commShiftIso_add' (add_comm b a)).hom.app X),
     CommShift.isoAdd'_hom_app, Category.assoc, Iso.inv_hom_id_app_assoc,
     ← Functor.map_comp_assoc, Iso.hom_inv_id_app,
     Functor.map_id, Category.id_comp, comp_obj, Category.comp_id]

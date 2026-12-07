@@ -129,7 +129,7 @@ theorem Disjoint.cycleType_mul {σ τ : Perm α} (h : Disjoint σ τ) :
 @[simp]
 theorem cycleType_inv (σ : Perm α) : σ⁻¹.cycleType = σ.cycleType :=
   cycle_induction_on (P := fun τ : Perm α => τ⁻¹.cycleType = τ.cycleType) σ rfl
-    (fun σ hσ => by simp only [hσ.cycleType, hσ.inv.cycleType, supportFinset_inv])
+    (fun σ hσ => by simp [hσ.cycleType, hσ.inv.cycleType, supportFinset_inv])
     fun σ τ hστ _ hσ hτ => by
       simp [mul_inv_rev, hστ.cycleType_mul, hστ.symm.inv_left.inv_right.cycleType_mul, hσ, hτ,
         add_comm]

@@ -104,7 +104,7 @@ theorem exists_mem_supportFinset_of_mem_supportFinset_prod {l : List (Perm α)} 
   | nil => rfl
   | cons f l ih =>
     rw [List.prod_cons, mul_apply, ih, hx]
-    · simp only [List.mem_cons, true_or]
+    · simp [List.mem_cons, true_or]
     grind
 
 @[deprecated (since := "2026-11-16")] alias exists_mem_support_of_mem_support_prod :=
@@ -134,7 +134,7 @@ theorem isInvariant_of_supportFinset_subset {c : Perm α} {s : Finset α} (hcs :
     (x : α) :
     c x ∈ s ↔ x ∈ s := by
   by_cases hx' : x ∈ c.supportFinset
-  · simp only [hcs hx', hcs (apply_mem_supportFinset.mpr hx')]
+  · simp [hcs hx', hcs (apply_mem_supportFinset.mpr hx')]
   · rw [notMem_supportFinset_iff.mp hx']
 
 @[deprecated (since := "2026-11-16")] alias isInvariant_of_support_le :=
@@ -173,8 +173,8 @@ theorem supportFinset_ofSubtype {p : α → Prop} [DecidablePred p] (u : Perm (S
   simp only [mem_supportFinset_iff, ne_eq, Finset.mem_map, Function.Embedding.coe_subtype,
     Subtype.exists, exists_and_right, exists_eq_right, not_iff_comm, not_exists, not_not]
   by_cases hx : p x
-  · simp only [forall_prop_of_true hx, ofSubtype_apply_of_mem u hx, ← Subtype.coe_inj]
-  · simp only [forall_prop_of_false hx, ofSubtype_apply_of_not_mem u hx]
+  · simp [forall_prop_of_true hx, ofSubtype_apply_of_mem u hx, ← Subtype.coe_inj]
+  · simp [forall_prop_of_false hx, ofSubtype_apply_of_not_mem u hx]
 
 @[deprecated (since := "2026-11-16")] alias support_ofSubtype := supportFinset_ofSubtype
 
@@ -187,13 +187,13 @@ theorem mem_supportFinset_ofSubtype {p : α → Prop} [DecidablePred p] (x : α)
 
 theorem pow_apply_mem_supportFinset {n : ℕ} {x : α} :
     (f ^ n) x ∈ f.supportFinset ↔ x ∈ f.supportFinset := by
-  simp only [mem_supportFinset_iff, ne_eq, apply_pow_apply_eq_iff]
+  simp [mem_supportFinset_iff, ne_eq, apply_pow_apply_eq_iff]
 
 @[deprecated (since := "2026-11-16")] alias pow_apply_mem_support := pow_apply_mem_supportFinset
 
 theorem zpow_apply_mem_supportFinset {n : ℤ} {x : α} :
     (f ^ n) x ∈ f.supportFinset ↔ x ∈ f.supportFinset := by
-  simp only [mem_supportFinset_iff, ne_eq, apply_zpow_apply_eq_iff]
+  simp [mem_supportFinset_iff, ne_eq, apply_zpow_apply_eq_iff]
 
 @[deprecated (since := "2026-11-16")] alias zpow_apply_mem_support := zpow_apply_mem_supportFinset
 
@@ -416,7 +416,7 @@ variable [Fintype α] [DecidableEq α] {σ τ : Perm α}
 @[simp]
 theorem supportFinset_conj : (σ * τ * σ⁻¹).supportFinset = τ.supportFinset.map σ.toEmbedding := by
   ext
-  simp only [mem_map_equiv, Perm.coe_mul, Function.comp_apply, Ne, Perm.mem_supportFinset_iff,
+  simp [mem_map_equiv, Perm.coe_mul, Function.comp_apply, Ne, Perm.mem_supportFinset_iff,
     Equiv.eq_symm_apply, inv_def]
 
 @[deprecated (since := "2026-11-16")] alias support_conj := supportFinset_conj

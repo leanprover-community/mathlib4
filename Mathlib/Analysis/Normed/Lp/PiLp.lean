@@ -399,7 +399,7 @@ def pseudoEmetricAux : PseudoEMetricSpace (PiLp p β) where
     rcases p.dichotomy with (rfl | hp)
     · simp only [edist_eq_iSup]
       cases isEmpty_or_nonempty ι
-      · simp only [iSup_of_empty, ENNReal.bot_eq_zero, add_zero, nonpos_iff_eq_zero]
+      · simp [iSup_of_empty, ENNReal.bot_eq_zero, add_zero, nonpos_iff_eq_zero]
       -- Porting note: `le_iSup` needed some help
       refine
         iSup_le fun i => (edist_triangle _ (g i) _).trans <| add_le_add
@@ -1115,7 +1115,7 @@ lemma dist_single_same (i : ι) (b₁ b₂ : β i) :
 @[simp]
 lemma edist_single_same (i : ι) (b₁ b₂ : β i) :
     edist (single p i b₁) (single p i b₂) = edist b₁ b₂ := by
-  simp only [eDist_nnDist, nnDist_single_same p β i b₁ b₂]
+  simp [eDist_nnDist, nnDist_single_same p β i b₁ b₂]
 
 end Single
 

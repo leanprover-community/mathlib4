@@ -58,7 +58,7 @@ lemma cotangentComplexAux_apply [Finite Ïƒ] (P : PreSubmersivePresentation R S Î
     P.cotangentComplexAux (Cotangent.mk x) i = (aeval P.val) (pderiv (P.map i) x.val) := by
   dsimp only [cotangentComplexAux, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
     Function.comp_apply, cotangentComplex_mk]
-  simp only [Generators.toExtension_Ring, Finsupp.lcomapDomain_apply,
+  simp [Generators.toExtension_Ring, Finsupp.lcomapDomain_apply,
     Finsupp.linearEquivFunOnFinite_apply, Finsupp.comapDomain_apply,
     Generators.cotangentSpaceBasis_repr_tmul, one_mul]
 
