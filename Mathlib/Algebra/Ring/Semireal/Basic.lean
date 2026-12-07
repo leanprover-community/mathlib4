@@ -37,7 +37,7 @@ variable [Semifield R]
 variable {R} in
 theorem isFormallyReal_iff_isSemireal : IsFormallyReal R ↔ IsSemireal R where
   mp _ := inferInstance
-  mpr h := .of_eq_zero_of_eq_zero_of_mul_self_add <| fun {s} {a} _ h ↦ by
+  mpr h := .of_eq_zero_of_mul_self_add <| fun {s} {a} _ h ↦ by
     by_contra ha
     apply IsSemireal.one_add_ne_zero (s := s * a⁻¹ ^ 2) (by grind)
     field_simp
