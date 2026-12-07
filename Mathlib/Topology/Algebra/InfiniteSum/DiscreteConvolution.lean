@@ -70,6 +70,25 @@ The `mul/add` distinction refers to the index monoid `M`: multiplicative sums ov
 
 Precedence design: `f:68` and `g:67` gives right associativity (`f ⋆ g ⋆ h` parses as
 `f ⋆ (g ⋆ h)`), matching function composition `∘` and `MeasureTheory.convolution`.
+
+## TODO
+
+* Prove associativity when `M` has `Finset.HasMulAntidiagonal`, without the summability,
+  continuity and separation hypotheses of `convolution_assoc`. For `ringConvolution` over a
+  `Semiring` it follows from `mul_assoc` in `TotalMonoidAlgebra`.
+* Relate discrete convolution to the coefficients of products in `MonoidAlgebra`,
+  `TotalMonoidAlgebra`, `HahnSeries` and `PowerSeries` (the Cauchy product of sequences), and to
+  Dirichlet convolution of `ArithmeticFunction`. Compare `addConvolution` with
+  `MeasureTheory.convolution` for the counting measure on a countable additive commutative group.
+* Prove the Cauchy product formula `(∑' a, f a) * ∑' b, g b = ∑' x, (f ⋆ᵣ g) x` under
+  summability hypotheses; its additive version generalizes
+  `Summable.tsum_mul_tsum_eq_tsum_sum_antidiagonal` from additive commutative monoids with
+  `Finset.HasAntidiagonal` to arbitrary additive monoids.
+* Construct normed algebras under convolution on weighted `ℓ^p` spaces for `1 ≤ p < ∞`: if the
+  weight `w` is positive and the `ℓ^q` norm of `(a, b) ↦ w x / (w a * w b)` on `mulFiber x` is at
+  most `K` for every `x`, where `1 / p + 1 / q = 1`, then `K` times the `ℓ^p` norm of
+  `x ↦ w x * ‖f x‖` is submultiplicative for convolution. For `p = 1` the condition is
+  `w (a * b) ≤ K * w a * w b`, which holds for `w = 1`.
 -/
 
 @[expose] public section
