@@ -34,7 +34,8 @@ section CommRing
 
 variable [CommRing R]
 
-theorem Subsemiring.IsPreordering.sumSq [IsSemireal R] : (Subsemiring.sumSq R).IsPreordering where
+protected theorem Subsemiring.IsPreordering.sumSq [IsSemireal R] :
+    (Subsemiring.sumSq R).IsPreordering where
   mem_of_isSquare h := by grind [membership]
   neg_one_notMem := by grind [membership, IsSemireal.not_isSumSq_neg_one]
 
