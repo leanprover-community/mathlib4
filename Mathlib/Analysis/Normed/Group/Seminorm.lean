@@ -200,7 +200,7 @@ protected def ofClass {F : Type*} [FunLike F E ℝ] [GroupSeminormClass F E ℝ]
   mul_le' := map_mul_le_add f
   inv' := map_inv_eq_map f
 
-@[simp]
+@[to_additive (attr := simp)]
 theorem coe_ofClass {F : Type*} [FunLike F E ℝ] [GroupSeminormClass F E ℝ] (f : F) :
     ⇑(ofClass f) = f :=
   rfl
@@ -730,7 +730,7 @@ protected def ofClass [FunLike F E ℝ] [GroupNormClass F E ℝ] (f : F) : Group
   __ := GroupSeminorm.ofClass f
   eq_one_of_map_eq_zero' _ := eq_one_of_map_eq_zero f
 
-@[simp]
+@[to_additive (attr := simp)]
 theorem coe_ofClass [FunLike F E ℝ] [GroupNormClass F E ℝ] (f : F) : ⇑(ofClass f) = f :=
   rfl
 
