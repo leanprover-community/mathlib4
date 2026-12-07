@@ -206,7 +206,7 @@ def mapCotangent (I₁ : Ideal A) (I₂ : Ideal B) (f : A →ₐ[R] B) (h : I₁
     I₁.Cotangent →ₗ[R] I₂.Cotangent := by
   refine Submodule.mapQ ((I₁ • ⊤ : Submodule A I₁).restrictScalars R)
     ((I₂ • ⊤ : Submodule B I₂).restrictScalars R) ?_ ?_
-  · exact f.toLinearMap.restrict  (p := I₁.restrictScalars R) (q := I₂.restrictScalars R)
+  · exact f.toLinearMap.restrict (p := I₁.restrictScalars R) (q := I₂.restrictScalars R)
       (Set.mapsTo_iff_subset_preimage.mpr h)
   · intro x hx
     rw [Submodule.restrictScalars_mem, Submodule.mem_smul_top_iff,

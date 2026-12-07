@@ -383,7 +383,8 @@ product of the determinants of its restrictions. -/
 theorem det_eq_det_restrict_mul_of_isCompl {p q : Submodule R M} (h : IsCompl p q)
     [Module.Free R p] [Module.Finite R p] [Module.Free R q] [Module.Finite R q]
     {f : M →ₗ[R] M} (hp : p ∈ Module.End.invtSubmodule f) (hq : q ∈ Module.End.invtSubmodule f) :
-    f.det = (f.restrict hp).det * (f.restrict hq).det := by
+    f.det = (f.restrict ((Module.End.mem_invtSubmodule_iff_mapsTo f).mp hp)).det *
+      (f.restrict ((Module.End.mem_invtSubmodule_iff_mapsTo f).mp hq)).det := by
   rw [← det_prodMap, ← Submodule.conj_symm_prodEquivOfIsCompl_eq_prodMap_restrict h hp hq,
     LinearEquiv.conj_apply, comp_assoc, LinearMap.det_conj]
 
@@ -807,14 +808,14 @@ variable {R V : Type*} [CommRing R] [AddCommGroup V]
 
 open Module.Basis in
 theorem LinearMap.det_eq_det_mul_det (e : V →ₗ[R] V) (he : W ≤ W.comap e) :
-    e.det = (e.restrict he).det * (W.mapQ W e he).det := by
+    e.det = (e.restrict (mapsTo_iff_subset_preimage.mpr he)).det * (W.mapQ W e he).det := by
   let m := Module.Free.ChooseBasisIndex R W
   let bW : Basis m R W := Module.Free.chooseBasis R W
   let n := Module.Free.ChooseBasisIndex R (V ⧸ W)
   let bQ : Basis n R (V ⧸ W) := Module.Free.chooseBasis R (V ⧸ W)
   let b := sumQuot bW bQ
-  let A : Matrix m m R := LinearMap.toMatrix bW bW (e.restrict
-    ((End.mem_invtSubmodule_iff_mapsTo e).mp he))
+  let A : Matrix m m R :=
+    LinearMap.toMatrix bW bW (e.restrict (mapsTo_iff_subset_preimage.mpr he))
   let B : Matrix m n R := Matrix.of fun i l ↦
     ((sumQuot bW bQ).repr (e ((sumQuot bW bQ) (Sum.inr l)))) (Sum.inl i)
   let D : Matrix n n R := LinearMap.toMatrix bQ bQ (W.mapQ W e he)

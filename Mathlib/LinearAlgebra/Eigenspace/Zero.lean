@@ -149,13 +149,9 @@ lemma finrank_maxGenEigenspace_zero_eq (φ : Module.End K M) :
     rw [hV]
     exact LinearMap.isCompl_iSup_ker_pow_iInf_range_pow φ
   have hφV : Set.MapsTo φ V V := End.mapsTo_maxGenEigenspace_of_comm rfl 0
-  have hφW : Set.MapsTo φ W W  := by
-    refine Set.mapsTo_iff_image_subset.mpr fun x hx ↦ ?_
-    simp only [Submodule.coe_iInf, Set.mem_image, Set.mem_iInter, W] at ⊢ hx
-    intro n
-    obtain ⟨y, ⟨hy, rfl⟩⟩ := hx
-    obtain ⟨y', rfl⟩ := hy n
-    exact ⟨φ y', by rw [← mul_apply_eq_comp, ← pow_succ, pow_succ', mul_apply_eq_comp]⟩
+  have hφW : Set.MapsTo φ W W := by
+    simp only [W, Submodule.coe_iInf, LinearMap.coe_range, FunLike.coe_pow_eq_iterate]
+    exact Set.mapsTo_iInter_iInter fun n ↦ (Function.Commute.iterate_self φ n).mapsTo_range
   let F := φ.restrict hφV
   let G := φ.restrict hφW
   rw [charpoly_eq_charpoly_restrict_mul_of_isCompl hVW hφV hφW,

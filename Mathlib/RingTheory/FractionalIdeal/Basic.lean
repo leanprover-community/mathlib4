@@ -141,12 +141,12 @@ noncomputable abbrev equivNumOfIsSMulRegular [FaithfulSMul R P] {I : FractionalI
     (Submodule.equivMapOfInjective (Algebra.linearMap R P)
       (FaithfulSMul.algebraMap_injective R P) (num I)).symm
   · refine Set.mapsTo_iff_subset_preimage.mpr fun _ hx ↦ ?_
-    rw [← den_mul_self_eq_num, ]
+    rw [← den_mul_self_eq_num]
     exact Submodule.smul_mem_pointwise_smul _ _ _ hx
-  · simpa [reg.eq_iff,  LinearMap.restrict_apply] using hxy
+  · simpa [reg.eq_iff, LinearMap.restrict_apply] using hxy
   · rw [← den_mul_self_eq_num] at hy
     obtain ⟨x, hx, hxy⟩ := hy
-    exact ⟨⟨x, hx⟩, by simp [← hxy]; rfl⟩
+    exact ⟨⟨x, hx⟩, Subtype.ext (by simp [← hxy, Submonoid.smul_def])⟩
 
 /-- The linear equivalence between the fractional ideal `I` and the integral ideal `I.num`
 defined by mapping `x` to `I.den • x`. -/

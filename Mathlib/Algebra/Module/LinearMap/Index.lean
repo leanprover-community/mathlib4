@@ -123,8 +123,8 @@ open Submodule in
   have h₀ : Injective f₀ := inclusion_injective _
   have h₁ : Exact f₀ f₁ := by rw [exact_iff]; simp [f₀, f₁, ker_restrict, range_inclusion]
   have h₂ : Exact f₁ f₂ := by
-   simp only [exact_iff, f₁, range_restrict]
-   simp [f₂, ker_comp, map_comap_eq]
+    simp only [exact_iff, f₁, range_restrict]
+    simp [f₂, ker_comp, map_comap_eq]
   have h₃ : Exact f₂ f₃ := by rw [exact_iff]; simp [f₂, f₃, range_comp, ker_mapQ, comap_map_eq]
   have h₄ : Exact f₃ f₄ := by rw [exact_iff]; simp [f₃, f₄, factor, ker_mapQ, range_mapQ]
   have h₅ : Surjective f₄ := factor_surjective _

@@ -492,8 +492,8 @@ theorem eigenspace_mem_invtSubmodule (f : End R M) (μ : R) :
   genEigenspace_mem_invtSubmodule f μ 1
 
 theorem restrict_eigenspace (f : End R M) (μ : R) :
-    f.restrict (f.mem_invtSubmodule_iff_forall_mem_of_mem.mp
-      (eigenspace_mem_invtSubmodule f μ)) = μ • LinearMap.id := by
+    f.restrict (f.mem_invtSubmodule_iff_mapsTo.mp (eigenspace_mem_invtSubmodule f μ)) =
+      μ • LinearMap.id := by
   ext x
   exact mem_eigenspace_iff.mp x.property
 
@@ -763,10 +763,10 @@ theorem genEigenspace_restrict (f : End R M) (p : Submodule R M) (k : ℕ∞) (�
     LinearMap.subtype_comp_restrict, LinearMap.domRestrict, ← LinearMap.ker_comp]
 
 lemma _root_.Submodule.inf_genEigenspace (f : End R M) (p : Submodule R M) {k : ℕ∞} {μ : R}
-    (hf : p ∈ f.invtSubmodule) :
+    (hfp : MapsTo f p p) :
     p ⊓ f.genEigenspace μ k =
-      (genEigenspace (LinearMap.restrict f hf) μ k).map p.subtype := by
-  rw [f.genEigenspace_restrict _ _ _ hf, Submodule.map_comap_eq, Submodule.range_subtype]
+      (genEigenspace (LinearMap.restrict f hfp) μ k).map p.subtype := by
+  rw [f.genEigenspace_restrict _ _ _ hfp, Submodule.map_comap_eq, Submodule.range_subtype]
 
 lemma mapsTo_restrict_maxGenEigenspace_restrict_of_mapsTo
     {p : Submodule R M} (f g : End R M) (hf : MapsTo f p p) (hg : MapsTo g p p)
