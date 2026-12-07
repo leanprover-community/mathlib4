@@ -304,7 +304,10 @@ lemma toRightDerivedZero_app_isoRightDerivedObj_hom :
     NatTrans.naturality_assoc, ObjectProperty.ι_obj, Functor.comp_map, ObjectProperty.ι_map,
     ← Functor.map_comp_assoc, ← ObjectProperty.FullSubcategory.comp_hom_assoc,
     Iso.hom_inv_id_app_assoc, ← dsimp% F.rightDerivedFunctorPlusUnit.naturality_assoc I.ιPlus,
-    IsIso.hom_inv_id]
+    IsIso.hom_inv_id, Iso.hom_inv_id,
+    ← cancel_mono (((F.mapHomologicalComplex (.up ℕ)).obj I.cocomplex).extendHomologyIso
+      ComplexShape.embeddingUpNat (j := 0) (j' := 0) rfl).inv,
+    HomologicalComplex.homologyπ_extendHomologyIso_inv]
   sorry
 
 variable {F} in
