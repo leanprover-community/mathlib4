@@ -32,7 +32,63 @@ variable {α β δ : Type*} [MeasurableSpace α] [MeasurableSpace β] {s : Set �
 
 namespace MeasureTheory
 
+open Measure
+
+theorem mem_ae_dirac_iff₀ {a : α} (hs : NullMeasurableSet s (dirac a)) :
+    s ∈ ae (dirac a) ↔ a ∈ s := by
+  simp [mem_ae_iff, dirac_apply₀ _ hs.compl, Set.indicator]
+
+theorem mem_ae_dirac_iff {a : α} (hs : MeasurableSet s) : s ∈ ae (dirac a) ↔ a ∈ s :=
+  mem_ae_dirac_iff₀ hs.nullMeasurableSet
+
+theorem ae_dirac_iff₀ {a : α} {p : α → Prop}
+    (hp : NullMeasurableSet { x | p x } (dirac a)) :
+    (∀ᵐ x ∂dirac a, p x) ↔ p a :=
+  mem_ae_dirac_iff₀ hp
+
+@[simp] theorem ae_dirac_iff {a : α} {p : α → Prop} (hp : MeasurableSet { x | p x }) :
+    (∀ᵐ x ∂dirac a, p x) ↔ p a :=
+  mem_ae_dirac_iff hp
+
+theorem ae_dirac_eq' (ha : MeasurableSet {a}) : ae (dirac a) = pure a := by
+  rw [Filter.NeBot.eq_pure_iff (by simp)]
+  simp [mem_ae_dirac_iff ha]
+
+@[simp]
+theorem ae_dirac_eq [MeasurableSingletonClass α] (a : α) : ae (dirac a) = pure a :=
+  ae_dirac_eq' (measurableSet_singleton a)
+
+theorem ae_eq_dirac₀ {f : α → β} (hf : AEMeasurable f (dirac a)) (hfa : MeasurableSet {f a}) :
+    f =ᵐ[dirac a] const α (f a) :=
+  (mem_ae_dirac_iff₀ (hf.nullMeasurable hfa)).mpr rfl
+
+theorem ae_eq_dirac' [MeasurableSingletonClass β] {a : α} {f : α → β} (hf : Measurable f) :
+    f =ᵐ[dirac a] const α (f a) :=
+  (ae_dirac_iff <| show MeasurableSet (f ⁻¹' {f a}) from hf <| measurableSet_singleton _).2 rfl
+
+theorem ae_eq_dirac [MeasurableSingletonClass α] {a : α} (f : α → δ) :
+    f =ᵐ[dirac a] const α (f a) := by simp [Filter.EventuallyEq]
+
+lemma nullMeasurableSet_dirac' (ha : MeasurableSet {a}) :
+    NullMeasurableSet s (dirac a) := by
+  refine ⟨{x : α | a ∈ s}, .const _, ?_⟩
+  simp [Filter.EventuallyEqSet, ae_dirac_eq' ha]
+
+lemma nullMeasurableSet_dirac [MeasurableSingletonClass α] :
+    NullMeasurableSet s (dirac a) :=
+  nullMeasurableSet_dirac' (measurableSet_singleton a)
+
 namespace Measure
+
+@[simp]
+theorem dirac_apply [MeasurableSingletonClass α] (a : α) (s : Set α) :
+    dirac a s = s.indicator 1 a :=
+  dirac_apply₀ a nullMeasurableSet_dirac
+
+@[simp]
+theorem dirac_real_apply [MeasurableSingletonClass α] (a : α) (s : Set α) :
+    (dirac a).real s = s.indicator 1 a :=
+  dirac_real_apply₀ a nullMeasurableSet_dirac
 
 @[simp]
 lemma map_const (μ : Measure α) (c : β) : μ.map (fun _ ↦ c) = (μ Set.univ) • dirac c := by
@@ -142,52 +198,6 @@ theorem tsum_indicator_apply_singleton [Countable α] [MeasurableSingletonClass 
 
 end Measure
 
-open Measure
-
-theorem mem_ae_dirac_iff₀ {a : α} (hs : NullMeasurableSet s (dirac a)) :
-    s ∈ ae (dirac a) ↔ a ∈ s := by
-  by_cases a ∈ s <;> simp [mem_ae_iff, dirac_apply₀, hs.compl]
-
-theorem mem_ae_dirac_iff {a : α} (hs : MeasurableSet s) : s ∈ ae (dirac a) ↔ a ∈ s :=
-  mem_ae_dirac_iff₀ hs.nullMeasurableSet
-
-theorem ae_dirac_iff₀ {a : α} {p : α → Prop}
-    (hp : NullMeasurableSet { x | p x } (dirac a)) :
-    (∀ᵐ x ∂dirac a, p x) ↔ p a :=
-  mem_ae_dirac_iff₀ hp
-
-@[simp] theorem ae_dirac_iff {a : α} {p : α → Prop} (hp : MeasurableSet { x | p x }) :
-    (∀ᵐ x ∂dirac a, p x) ↔ p a :=
-  mem_ae_dirac_iff hp
-
-theorem ae_dirac_eq' (ha : MeasurableSet {a}) : ae (dirac a) = pure a := by
-  rw [Filter.NeBot.eq_pure_iff (by simp)]
-  simp [mem_ae_dirac_iff ha]
-
-@[simp]
-theorem ae_dirac_eq [MeasurableSingletonClass α] (a : α) : ae (dirac a) = pure a :=
-  ae_dirac_eq' (measurableSet_singleton a)
-
-theorem ae_eq_dirac₀ {f : α → β} (hf : AEMeasurable f (dirac a)) (hfa : MeasurableSet {f a}) :
-    f =ᵐ[dirac a] const α (f a) :=
-  (mem_ae_dirac_iff₀ (hf.nullMeasurable hfa)).mpr rfl
-
-theorem ae_eq_dirac' [MeasurableSingletonClass β] {a : α} {f : α → β} (hf : Measurable f) :
-    f =ᵐ[dirac a] const α (f a) :=
-  (ae_dirac_iff <| show MeasurableSet (f ⁻¹' {f a}) from hf <| measurableSet_singleton _).2 rfl
-
-theorem ae_eq_dirac [MeasurableSingletonClass α] {a : α} (f : α → δ) :
-    f =ᵐ[dirac a] const α (f a) := by simp [Filter.EventuallyEq]
-
-lemma nullMeasurableSet_dirac' (ha : MeasurableSet {a}) :
-    NullMeasurableSet s (dirac a) := by
-  refine ⟨{x : α | a ∈ s}, .const _, ?_⟩
-  simp [Filter.EventuallyEqSet, ae_dirac_eq' ha]
-
-lemma nullMeasurableSet_dirac [MeasurableSingletonClass α] :
-    NullMeasurableSet s (dirac a) :=
-  nullMeasurableSet_dirac' (measurableSet_singleton a)
-
 @[fun_prop]
 lemma aemeasurable_dirac' {a : α} (ha : MeasurableSet {a}) {f : α → β} :
     AEMeasurable f (dirac a) :=
@@ -276,7 +286,7 @@ theorem restrict_dirac [MeasurableSingletonClass α] [Decidable (a ∈ s)] :
     (Measure.dirac a).restrict s = if a ∈ s then Measure.dirac a else 0 :=
   restrict_dirac₀ nullMeasurableSet_dirac
 
-lemma mutuallySingular_dirac₀ {x : α} {μ : Measure α} (hx : μ {x} = 0) :
+lemma mutuallySingular_dirac_of_measure_eq_zero {x : α} {μ : Measure α} (hx : μ {x} = 0) :
     dirac x ⟂ₘ μ := by
   obtain ⟨s, hxs, hs, hμs⟩ := exists_measurable_superset_of_null hx
   refine ⟨sᶜ, hs.compl, ?_, by simp [hμs]⟩
@@ -284,14 +294,14 @@ lemma mutuallySingular_dirac₀ {x : α} {μ : Measure α} (hx : μ {x} = 0) :
 
 @[simp]
 lemma mutuallySingular_dirac_iff {x : α} {μ : Measure α} : dirac x ⟂ₘ μ ↔ μ {x} = 0 := by
-  refine ⟨?_, mutuallySingular_dirac₀⟩
+  refine ⟨?_, mutuallySingular_dirac_of_measure_eq_zero⟩
   rintro ⟨s, hs, hx, hμs⟩
   apply measure_mono_null _ hμs
   simp_all
 
 lemma mutuallySingular_dirac (x : α) (μ : Measure α) [NullSingletonClass μ] :
     Measure.dirac x ⟂ₘ μ :=
-  mutuallySingular_dirac₀ (measure_singleton x)
+  mutuallySingular_dirac_of_measure_eq_zero (measure_singleton x)
 
 section dirac_injective
 
