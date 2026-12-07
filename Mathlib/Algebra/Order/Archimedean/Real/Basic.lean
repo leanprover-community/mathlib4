@@ -8,14 +8,13 @@ module
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Mathlib.Basic.Real.Basic
-public import Mathlib.Order.Interval.Set.Disjoint
 
 import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
 import Mathlib.Order.Int.LeastGreatest
+import Mathlib.Order.Interval.Set.Disjoint
 
 /-!
 # The real numbers are an Archimedean floor ring, and a conditionally complete linear order.
-
 -/
 
 @[expose] public section
@@ -136,8 +135,10 @@ protected theorem isGLB_sInf (h₁ : s.Nonempty) (h₂ : BddBelow s) : IsGLB s (
 noncomputable instance : ConditionallyCompleteLinearOrder ℝ where
   __ := Real.linearOrder
   __ := Real.lattice
-  isLUB_csSup _ := Real.isLUB_sSup
-  isGLB_csInf _ := Real.isGLB_sInf
+  isLUB_sSup_of_isLUB _ _ h := Real.isLUB_sSup h.nonempty h.bddAbove
+  isGLB_sInf_of_isGLB _ _ h := Real.isGLB_sInf h.nonempty h.bddBelow
+  exists_isLUB_of_nonempty_bddAbove _ := exists_isLUB
+  exists_isGLB_of_nonempty_bddBelow _ := exists_isGLB
   csSup_of_not_bddAbove s hs := by simp [hs, sSup_def]
   csInf_of_not_bddBelow s hs := by simp [hs, sInf_def, sSup_def]
 
@@ -347,7 +348,7 @@ theorem iInf_Ioi_eq_iInf_rat_gt {f : ℝ → ℝ} (x : ℝ) (hf : BddBelow (f ''
     refine le_ciInf fun r => ?_
     obtain ⟨y, hxy, hyr⟩ := exists_rat_btwn r.prop
     refine ciInf_set_le hf (hxy.trans ?_)
-    exact_mod_cast hyr
+    exact mod_cast hyr
   · refine le_ciInf fun q => ?_
     have hq := q.prop
     rw [mem_Ioi] at hq
@@ -373,11 +374,11 @@ theorem not_bddBelow_coe : ¬ (BddBelow <| range (fun (x : ℚ) ↦ (x : ℝ))) 
   ext
   simpa using exists_rat_lt _
 
-theorem iUnion_Iic_rat : ⋃ r : ℚ, Iic (r : ℝ) = univ := by
-  exact iUnion_Iic_of_not_bddAbove_range not_bddAbove_coe
+theorem iUnion_Iic_rat : ⋃ r : ℚ, Iic (r : ℝ) = univ :=
+  iUnion_Iic_of_not_bddAbove_range not_bddAbove_coe
 
-theorem iInter_Iic_rat : ⋂ r : ℚ, Iic (r : ℝ) = ∅ := by
-  exact iInter_Iic_eq_empty_iff.mpr not_bddBelow_coe
+theorem iInter_Iic_rat : ⋂ r : ℚ, Iic (r : ℝ) = ∅ :=
+  iInter_Iic_eq_empty_iff.mpr not_bddBelow_coe
 
 /-- Exponentiation is eventually larger than linear growth. -/
 lemma exists_natCast_add_one_lt_pow_of_one_lt (ha : 1 < a) : ∃ m : ℕ, (m + 1 : ℝ) < a ^ m := by
