@@ -42,7 +42,6 @@ variable {m n : Type*} [DecidableEq m] [DecidableEq n] [Fintype m] [Fintype n]
 variable (M₁₁ : Matrix m m R) (M₁₂ : Matrix m n R) (M₂₁ : Matrix n m R) (M₂₂ M : Matrix n n R)
 variable (i j : n)
 
-
 /-- The "characteristic matrix" of `M : Matrix n n R` is the matrix of polynomials $t I - M$.
 The determinant of this matrix is the characteristic polynomial.
 -/
@@ -201,9 +200,19 @@ lemma charpoly_fromBlocks_zero₂₁ :
   simp only [charpoly, charmatrix_fromBlocks, Matrix.map_zero _ (Polynomial.C_0), neg_zero,
     det_fromBlocks_zero₂₁]
 
-lemma BlockTriangular.charpoly {α : Type*} {b : n → α} [LinearOrder α] (h : M.BlockTriangular b) :
+lemma BlockTriangular.charpoly_eq {α : Type*} {b : n → α} [LinearOrder α]
+    (h : M.BlockTriangular b) :
     M.charpoly = ∏ a ∈ image b univ, (M.toSquareBlock b a).charpoly := by
   simp only [Matrix.charpoly, h.charmatrix.det, charmatrix_toSquareBlock]
+
+@[deprecated (since := "2026-11-03")]
+protected alias BlockTriangular.charpoly := BlockTriangular.charpoly_eq
+
+lemma StrictBlockTriangular.charpoly_eq {α : Type*} {b : n → α} [LinearOrder α]
+    (hM : M.StrictBlockTriangular b) : M.charpoly = X ^ Fintype.card n := by
+  rw [← charpoly_zero, hM.blockTriangular.charpoly_eq, (BlockTriangular.zero (b := b)).charpoly_eq]
+  simp only [hM.toSquareBlock_eq_zero]
+  rfl
 
 lemma charpoly_of_isUpperTriangular [LinearOrder n] (M : Matrix n n R) (h : M.IsUpperTriangular) :
     M.charpoly = ∏ i : n, (X - C (M i i)) := by

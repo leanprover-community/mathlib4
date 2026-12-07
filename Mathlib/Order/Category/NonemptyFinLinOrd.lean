@@ -108,8 +108,8 @@ instance hasForgetToFinPartOrd : HasForget₂ NonemptyFinLinOrd FinPartOrd where
 between them. -/
 @[simps]
 def Iso.mk {α β : NonemptyFinLinOrd.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toOrderHom
+  inv := ofHom e.symm.toOrderHom
 
 /-- `OrderDual` as a functor. -/
 @[simps map]

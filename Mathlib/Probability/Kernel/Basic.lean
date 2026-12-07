@@ -38,7 +38,6 @@ kernels.
   on the measurable set `s` and to `η` on its complement.
 
 ## Main statements
-
 -/
 
 @[expose] public section
@@ -282,7 +281,6 @@ theorem lintegral_restrict (κ : Kernel α β) (hs : MeasurableSet s) (a : α) (
 theorem setLIntegral_restrict (κ : Kernel α β) (hs : MeasurableSet s) (a : α) (f : β → ℝ≥0∞)
     (t : Set β) : ∫⁻ b in t, f b ∂κ.restrict hs a = ∫⁻ b in t ∩ s, f b ∂κ a := by
   rw [restrict_apply, Measure.restrict_restrict' hs]
-
 
 instance IsFiniteKernel.restrict (κ : Kernel α β) [IsFiniteKernel κ] (hs : MeasurableSet s) :
     IsFiniteKernel (κ.restrict hs) := by
