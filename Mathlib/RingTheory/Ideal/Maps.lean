@@ -69,10 +69,10 @@ variable {f : R →+* S}
 theorem map_mono (h : I ≤ J) : map f I ≤ map f J :=
   span_mono <| Set.image_mono h
 
-theorem mem_map_of_mem (f : R → S) {I : Ideal R} {x : R} (h : x ∈ I) : f x ∈ map f I :=
+theorem mem_map_of_mem (f : R →+* S) {I : Ideal R} {x : R} (h : x ∈ I) : f x ∈ map f I :=
   subset_span ⟨x, h, rfl⟩
 
-theorem apply_coe_mem_map (f : R → S) (I : Ideal R) (x : I) : f x ∈ I.map f :=
+theorem apply_coe_mem_map (f : R →+* S) (I : Ideal R) (x : I) : f x ∈ I.map f :=
   mem_map_of_mem f x.property
 
 variable {f : R →+* S}
@@ -158,7 +158,7 @@ lemma comap_idₐ {R S : Type*} [CommSemiring R] [Semiring S] [Algebra R S] (I :
     Ideal.comap (AlgHom.id R S) I = I := by simp
 
 @[simp]
-theorem map_id : I.map id = I :=
+theorem map_id : I.map (.id R) = I :=
   (gc_map_comap (RingHom.id R)).l_unique GaloisConnection.id comap_id
 
 @[deprecated map_id +typeChanged (since := "2026-11-23")]
@@ -176,7 +176,7 @@ lemma comap_comapₐ {R A B C : Type*} [CommSemiring R] [Semiring A] [Algebra R 
 
 theorem map_map {F G T : Type*} [Semiring T] {I : Ideal R}
     [FunLike F R S] [RingHomClass F R S] [FunLike G S T] [RingHomClass G S T] (f : F) (g : G) :
-    (I.map f).map g = I.map ((g : S → T) ∘ (f : R → S)) :=
+    (I.map f).map (g : S →+* T) = I.map ((g : S →+* T).comp f) :=
   ((gc_map_comap (RingHomClass.toRingHom f)).compose
     (gc_map_comap (RingHomClass.toRingHom g))).l_unique
     (gc_map_comap ((RingHomClass.toRingHom g).comp (RingHomClass.toRingHom f))) fun _ =>
@@ -184,7 +184,7 @@ theorem map_map {F G T : Type*} [Semiring T] {I : Ideal R}
 
 lemma map_mapₐ {R A B C : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [Semiring B]
     [Algebra R B] [Semiring C] [Algebra R C] {I : Ideal A} (f : A →ₐ[R] B) (g : B →ₐ[R] C) :
-    (I.map f).map g = I.map (g.comp f) :=
+    (I.map f).map (g : B →+* C) = I.map (g.comp f : A →+* C) :=
   I.map_map f g
 
 theorem map_span (s : Set R) : map f (span s) = span (f '' s) := by
@@ -368,7 +368,7 @@ theorem map_eq_image_of_surjective : map f I = ⇑f '' ↑I := by
 end
 
 theorem map_comap_eq_self_of_equiv (e : R ≃+* S)
-    (I : Ideal S) : map e (comap e I) = I :=
+    (I : Ideal S) : map e (comap (e : R →+* S) I) = I :=
   I.map_comap_of_surjective (e : R →+* S) e.surjective
 
 theorem map_eq_submodule_map (f : R →+* S) [h : RingHomSurjective f] (I : Ideal R) :
@@ -475,7 +475,7 @@ end Injective
 
 /-- If `f : R ≃+* S` is a ring isomorphism and `I : Ideal R`, then `map f.symm (map f I) = I`. -/
 @[simp]
-theorem map_of_equiv {I : Ideal R} (f : R ≃+* S) : (I.map f).map f.symm = I := by
+theorem map_of_equiv {I : Ideal R} (f : R ≃+* S) : (I.map f).map (f.symm : S →+* R) = I := by
   rw [map_map]
   convert map_id I
   ext; simp
@@ -490,17 +490,17 @@ theorem comap_of_equiv {I : Ideal R} (f : R ≃+* S) :
 
 /-- If `f : R ≃+* S` is a ring isomorphism and `I : Ideal R`, then `map f I = comap f.symm I`. -/
 theorem map_comap_of_equiv {I : Ideal R} (f : R ≃+* S) :
-    I.map f = I.comap f.symm := by
+    I.map f = I.comap (f.symm : S →+* R) := by
   apply le_antisymm
   · exact Ideal.map_le_comap_of_inverse f.toRingHom f.symm.toRingHom I (Equiv.left_inv' _)
   · exact Ideal.comap_le_map_of_inverse f.symm.toRingHom f.toRingHom I (Equiv.right_inv' _)
 
 /-- If `f : R ≃+* S` is a ring isomorphism and `I : Ideal R`, then `comap f.symm I = map f I`. -/
-theorem comap_symm {I : Ideal R} (f : R ≃+* S) : I.comap f.symm = I.map f :=
+theorem comap_symm {I : Ideal R} (f : R ≃+* S) : I.comap f.symm = I.map (f : R →+* S) :=
   (map_comap_of_equiv f).symm
 
 /-- If `f : R ≃+* S` is a ring isomorphism and `I : Ideal R`, then `map f.symm I = comap f I`. -/
-theorem map_symm {I : Ideal S} (f : R ≃+* S) : I.map f.symm = I.comap f :=
+theorem map_symm {I : Ideal S} (f : R ≃+* S) : I.map f.symm = I.comap (f : R →+* S) :=
   map_comap_of_equiv (RingEquiv.symm f)
 
 @[simp]
@@ -514,13 +514,13 @@ theorem apply_mem_of_equiv_iff {I : Ideal R} {f : R ≃+* S} {x : R} :
   rw [← comap_symm, Ideal.mem_comap, RingHom.coe_coe, f.symm_apply_apply]
 
 theorem mem_map_of_equiv (e : R ≃+* S) {I : Ideal R} (y : S) :
-    y ∈ map e I ↔ ∃ x ∈ I, e x = y := by
+    y ∈ map (e : R →+* S) I ↔ ∃ x ∈ I, e x = y := by
   constructor
   · intro h
-    simp_rw [show map e I = _ from map_comap_of_equiv e] at h
+    simp_rw [show map (e : R →+* S) I = _ from map_comap_of_equiv e] at h
     exact ⟨(EquivLike.toEquiv e).symm y, h, (EquivLike.toEquiv e).apply_symm_apply y⟩
   · rintro ⟨x, hx, rfl⟩
-    exact mem_map_of_mem e hx
+    exact mem_map_of_mem _ hx
 
 lemma map_primeCompl_comap_of_surjective (hf : Function.Surjective f) (p : Ideal S) [p.IsPrime] :
     Submonoid.map f (p.comap f).primeCompl = p.primeCompl := by
@@ -571,7 +571,7 @@ alias ⟨_, IsMaximal.comap_bijective⟩ := isMaximal_comap_iff_of_bijective
 
 /-- A ring isomorphism sends a maximal ideal to a maximal ideal. -/
 instance map_isMaximal_of_equiv (e : R ≃+* S)
-    {p : Ideal R} [hp : p.IsMaximal] : (map e p).IsMaximal :=
+    {p : Ideal R} [hp : p.IsMaximal] : (map (e : R →+* S) p).IsMaximal :=
   hp.map_bijective (e : R →+* S) e.bijective
 
 /-- The pullback of a maximal ideal under a ring isomorphism is a maximal ideal. -/
@@ -1063,9 +1063,9 @@ theorem ker_le_comap {K : Ideal S} (f : R →+* S) : RingHom.ker f ≤ comap f K
 
 /-- A ring isomorphism sends a prime ideal to a prime ideal. -/
 instance map_isPrime_of_equiv {F' : Type*} [EquivLike F' R S] [RingEquivClass F' R S]
-    (f : F') {I : Ideal R} [IsPrime I] : IsPrime (map f I) := by
+    (f : F') {I : Ideal R} [IsPrime I] : IsPrime (map (f : R →+* S) I) := by
   set f' := RingEquiv.ofClass f
-  change (map f' I).IsPrime
+  change (map (f' : R →+* S) I).IsPrime
   rw [map_comap_of_equiv]
   exact Ideal.IsPrime.comap (f'.symm : S →+* R)
 
@@ -1272,7 +1272,7 @@ def RingEquiv.idealComapOrderIso {R S : Type*} [Semiring R] [Semiring S] (e : R 
   toFun I := I.comap e
   invFun I := I.map e
   left_inv I := by exact I.map_comap_of_surjective e.toRingHom e.surjective
-  right_inv I := I.comap_map_of_bijective e.toRingHom e.bijective
+  right_inv I := by exact I.comap_map_of_bijective (e : R →+* S) e.bijective
   map_rel_iff' := by
     intro I J
     change Ideal.comap e.toRingHom I ≤ Ideal.comap e.toRingHom J ↔ I ≤ J
