@@ -13,18 +13,10 @@ public import Mathlib.Order.SuccPred.Int
 # Triangular matrices at a specified level
 
 `Matrix.BlockTriangularAtLevel M b k` says that `M i j = 0` whenever
-`b j < b i + k`. The level `k` is a natural number, cast into the additive block-label type.
-Level zero recovers `Matrix.BlockTriangular`. For discrete block labels with successor given
-by addition of one, level one recovers `Matrix.StrictBlockTriangular`.
+`b j < b i + k`. The level `k` is a natural number, Level zero recovers `Matrix.BlockTriangular`,
+and level one recovers `Matrix.StrictBlockTriangular`.
 
-The basic API follows `Mathlib.LinearAlgebra.Matrix.Block`. Multiplication adds levels, as does
-the commutator. For ordinary upper or lower triangular matrices over a commutative ring,
-the commutator is strictly triangular.
-
-For matrices indexed by `Fin n`, `Matrix.IsUpperTriangularAtLevel` and
-`Matrix.IsLowerTriangularAtLevel` measure the distance from the diagonal. Levels at least `n`
-force the matrix to be zero. Integer block labels allow the lower triangular case to use
-the same natural levels by negating the labels.
+The basic API follows `Mathlib.LinearAlgebra.Matrix.Block`.
 -/
 
 @[expose] public section
@@ -41,7 +33,7 @@ variable [LT α] [AddMonoidWithOne α]
 
 /-- Entries less than `k` above the block diagonal specified by `b` vanish. -/
 def BlockTriangularAtLevel [Zero R] (M : Matrix m m R) (b : m → α) (k : ℕ) : Prop :=
-  ∀ ⦃i j⦄, b j < b i + (k : α) → M i j = 0
+  ∀ ⦃i j⦄, b j < b i + k → M i j = 0
 
 section Zero
 
