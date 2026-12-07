@@ -61,7 +61,8 @@ private noncomputable def coeffsOfMemAux {r : R} (mem_J : r ∈ J) (mem_pow : r 
       (reesAlgebraToAssociatedGraded_monomial_mem_span n span_eq mem_J mem_pow)))
 
 private noncomputable def coeffsOfMem {r : R} (mem_J : r ∈ J) (mem_pow : r ∈ I ^ n) : ι → R :=
-  fun i ↦ if deg i ≤ n then (coeffsOfMemAux n span_eq mem_J mem_pow i).1.coeff (n - (deg i)) else 0
+  fun i ↦ if deg i ≤ n then (coeffsOfMemAux n span_eq mem_J mem_pow i).val.coeff (n - (deg i))
+    else 0
 
 private lemma coeffsOfMemAux_spec {r : R} (mem_J : r ∈ J) (mem_pow : r ∈ I ^ n) :
     (reesAlgebraToAssociatedGraded I) ⟨monomial n r, reesAlgebra.monomial_mem.mpr mem_pow⟩ =
@@ -74,7 +75,7 @@ private lemma coeffsOfMem_mem_pow {r : R} (mem_J : r ∈ J) (mem_pow : r ∈ I ^
     coeffsOfMem n span_eq deg mem_J mem_pow i ∈ I ^ (n - deg i) := by
   by_cases degle : deg i ≤ n
   · simpa [degle, coeffsOfMem, mem_reesAlgebra_iff] using
-      (coeffsOfMemAux n span_eq mem_J mem_pow i).2 (n - deg i)
+      (coeffsOfMemAux n span_eq mem_J mem_pow i).property (n - deg i)
   · simp [degle, coeffsOfMem]
 
 private lemma coeffsOfMem_eq_zero_of_lt {r : R} (mem_J : r ∈ J) (mem_pow : r ∈ I ^ n) (i : ι) :
@@ -83,7 +84,7 @@ private lemma coeffsOfMem_eq_zero_of_lt {r : R} (mem_J : r ∈ J) (mem_pow : r �
   tauto
 
 private lemma sub_sum_coeffsOfMem_mem_pow {coeff : ι → R}
-    (eq : ∀ i : ι, (f i).1 = monomial (deg i) (coeff i)){r : R} (mem_J : r ∈ J)
+    (eq : ∀ i : ι, (f i).val = monomial (deg i) (coeff i)){r : R} (mem_J : r ∈ J)
     (mem_pow : r ∈ I ^ n) :
     r - ∑ x : ι, coeffsOfMem n span_eq deg mem_J mem_pow x * coeff x ∈ I ^ (n + 1) := by
   have := coeffsOfMemAux_spec n span_eq mem_J mem_pow
@@ -99,7 +100,7 @@ end
 
 lemma exists_coeffs_isAdicCauchy (J : Ideal R) (ι : Type u) [Fintype ι] (f : ι → reesAlgebra I)
     (deg : ι → ℕ) (coeff : ι → R) (memJ : ∀ i, coeff i ∈ J)
-    (eq : ∀ i : ι, (f i).1 = monomial (deg i) (coeff i))
+    (eq : ∀ i : ι, (f i).val = monomial (deg i) (coeff i))
     (span_eq : (Ideal.span (Set.range f)).map (reesAlgebraToAssociatedGraded I) =
       J.toAssociatedGraded I) (r : R) (hr : r ∈ J) :
     ∃ (g : ι → ℕ → R), (∀ i, AdicCompletion.IsAdicCauchy I R (g i)) ∧
@@ -111,18 +112,18 @@ lemma exists_coeffs_isAdicCauchy (J : Ideal R) (ι : Type u) [Fintype ι] (f : �
     | zero => exact ⟨coeffsOfMem 0 span_eq deg hr (by simp),
         sub_sum_coeffsOfMem_mem_pow 0 span_eq deg eq hr (by simp)⟩
     | succ n c =>
-      refine ⟨c + coeffsOfMem (n + 1) span_eq deg (memJ' c.1) c.2, ?_⟩
+      refine ⟨c + coeffsOfMem (n + 1) span_eq deg (memJ' c.val) c.property, ?_⟩
       simp only [Pi.add_apply, add_mul, Finset.sum_add_distrib, ← sub_sub]
-      exact sub_sum_coeffsOfMem_mem_pow (n + 1) span_eq deg eq (memJ' c.1) c.2
-  have coeffs'_spec_aux (n : ℕ) : (coeffs' (n + 1)).1 = (coeffs' n).1 +
-    coeffsOfMem (n + 1) span_eq deg (memJ' (coeffs' n).1) (coeffs' n).2 := rfl
+      exact sub_sum_coeffsOfMem_mem_pow (n + 1) span_eq deg eq (memJ' c.val) c.property
+  have coeffs'_spec_aux (n : ℕ) : (coeffs' (n + 1)).val = (coeffs' n).val +
+    coeffsOfMem (n + 1) span_eq deg (memJ' (coeffs' n).val) (coeffs' n).property := rfl
   have coeffs'_spec (n : ℕ) :
-    ∀ i, (coeffs' (n + 1)).1 i - (coeffs' n).1 i ∈ I ^ (n + 1 - deg i) := by
+    ∀ i, (coeffs' (n + 1)).val i - (coeffs' n).val i ∈ I ^ (n + 1 - deg i) := by
     simpa [coeffs'_spec_aux]
-      using coeffsOfMem_mem_pow (n + 1) span_eq deg (memJ' (coeffs' n).1) (coeffs' n).2
+      using coeffsOfMem_mem_pow (n + 1) span_eq deg (memJ' (coeffs' n).val) (coeffs' n).property
   let d := ∑ i, deg i
-  use fun i n ↦ (coeffs' (d + n)).1 i
-  refine ⟨fun i ↦ ?_, fun n ↦ Ideal.pow_le_pow_right (by omega) (coeffs' (d + n)).2⟩
+  use fun i n ↦ (coeffs' (d + n)).val i
+  refine ⟨fun i ↦ ?_, fun n ↦ Ideal.pow_le_pow_right (by omega) (coeffs' (d + n)).property⟩
   rw [AdicCompletion.isAdicCauchy_iff]
   intro n
   simp only [smul_eq_mul, Ideal.mul_top]
