@@ -42,7 +42,6 @@ basis, det, determinant
 
 @[expose] public section
 
-
 noncomputable section
 
 open Matrix Module LinearMap Submodule Set Function
@@ -105,7 +104,6 @@ namespace LinearMap
 
 /-! ### Determinant of a linear map -/
 
-
 variable {A : Type*} [CommRing A] [Module A M]
 variable {κ : Type*} [Fintype κ]
 
@@ -115,7 +113,6 @@ theorem det_toMatrix_eq_det_toMatrix [DecidableEq κ] (b : Basis ι A M) (c : Ba
   rw [← linearMap_toMatrix_mul_basis_toMatrix c b c, ← basis_toMatrix_mul_linearMap_toMatrix b c b,
       Matrix.det_conj_of_mul_eq_one] <;>
     rw [Basis.toMatrix_mul_toMatrix, Basis.toMatrix_self]
-
 
 /-- The determinant of an endomorphism given a basis.
 
@@ -374,7 +371,7 @@ lemma det_mulLeft (a : R) : (mulLeft R a).det = a := by simp
 lemma det_mulRight (a : R) : (mulRight R a).det = a := by simp
 
 theorem det_prodMap [Module.Free R M] [Module.Free R M'] [Module.Finite R M] [Module.Finite R M']
-    {f : M →ₗ[R] M} {f' : M' →ₗ[R] M'} :
+    (f : M →ₗ[R] M) (f' : M' →ₗ[R] M') :
     (prodMap f f').det = f.det * f'.det := by
   let b := Module.Free.chooseBasis R M
   let b' := Module.Free.chooseBasis R M'

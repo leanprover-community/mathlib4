@@ -21,7 +21,6 @@ product topology). Note that `- : A → A` is also automatically continuous as i
 
 This topology was suggested by Will Sawin [here](https://mathoverflow.net/a/477763/1384).
 
-
 ## Mathematical details
 
 I (buzzard) don't know of any reference for this other than Sawin's mathoverflow answer,
@@ -622,7 +621,7 @@ theorem continuous_bilinear_of_pi_fintype (ι : Type*) [Finite ι]
       (fun fb ↦ ∑ i, ((fb.1 i) • (bil (Finsupp.single i 1) fb.2) : C)) := by
     ext ⟨f, b⟩
     nth_rw 1 [← Finset.univ_sum_single f]
-    simp_rw [← Finsupp.single_eq_pi_single, map_sum, LinearMap.coe_sum, Finset.sum_apply]
+    simp_rw [← Finsupp.coe_single, map_sum, LinearMap.coe_sum, Finset.sum_apply]
     refine Finset.sum_congr rfl (fun x _ ↦ ?_)
     rw [← Finsupp.smul_single_one]
     push_cast

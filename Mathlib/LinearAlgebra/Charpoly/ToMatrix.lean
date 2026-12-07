@@ -18,6 +18,9 @@ set_option doc.verso.suggestions false
 
 * `LinearMap.charpoly_toMatrix f` : `charpoly f` is the characteristic polynomial of the matrix
   of `f` in any basis.
+* `LinearMap.charpoly_eq_charpoly_restrict_mul_of_isCompl`: the characteristic polynomial
+  of an endomorphism preserving a pair of complementary submodules is the product
+  of the characteristic polynomials of its restrictions.
 -/
 
 public section
@@ -84,7 +87,7 @@ is the product of the characteristic polynomials of its restrictions. -/
 lemma LinearMap.charpoly_eq_charpoly_restrict_mul_of_isCompl
     {p q : Submodule R M} (h : IsCompl p q)
     [Module.Free R p] [Module.Finite R p] [Module.Free R q] [Module.Finite R q]
-    (f : M →ₗ[R] M) (hp : p ∈ Module.End.invtSubmodule f) (hq : q ∈ Module.End.invtSubmodule f) :
+    {f : M →ₗ[R] M} (hp : p ∈ Module.End.invtSubmodule f) (hq : q ∈ Module.End.invtSubmodule f) :
     f.charpoly = (f.restrict hp).charpoly * (f.restrict hq).charpoly := by
   rw [← charpoly_prodMap, ← Submodule.conj_symm_prodEquivOfIsCompl_eq_prodMap_restrict h hp hq,
     LinearEquiv.charpoly_conj]
