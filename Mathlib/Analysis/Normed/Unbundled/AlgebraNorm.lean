@@ -82,7 +82,7 @@ instance algebraNormClass : AlgebraNormClass (AlgebraNorm R S) R S where
 
 /-- Turn an element of a type `F` satisfying `AlgebraNormClass F R S` into an actual
 `AlgebraNorm` on `S`. -/
-def ofClass {F : Type*} [FunLike F S ℝ] [AlgebraNormClass F R S] (f : F) :
+protected def ofClass {F : Type*} [FunLike F S ℝ] [AlgebraNormClass F R S] (f : F) :
     AlgebraNorm R S where
   __ := RingNorm.ofClass f
   __ := Seminorm.ofClass f
@@ -178,7 +178,7 @@ instance mulAlgebraNormClass : MulAlgebraNormClass (MulAlgebraNorm R S) R S wher
 
 /-- Turn an element of a type `F` satisfying `MulAlgebraNormClass F R S` into an actual
 `MulAlgebraNorm` on `S`. -/
-def ofClass {F : Type*} [FunLike F S ℝ] [MulAlgebraNormClass F R S] (f : F) :
+protected def ofClass {F : Type*} [FunLike F S ℝ] [MulAlgebraNormClass F R S] (f : F) :
     MulAlgebraNorm R S where
   __ := MulRingNorm.ofClass f
   __ := Seminorm.ofClass f

@@ -503,7 +503,7 @@ variable {F α β : Type*} [TopologicalSpace α] [TopologicalSpace β] [EquivLik
 
 /-- Turn an element of a type `F` satisfying `HomeomorphClass F α β` into an actual
 `Homeomorph`. -/
-def ofClass [h : HomeomorphClass F α β] (f : F) : α ≃ₜ β :=
+protected def ofClass [h : HomeomorphClass F α β] (f : F) : α ≃ₜ β :=
   { (f : α ≃ β) with
     continuous_toFun := h.map_continuous f
     continuous_invFun := h.inv_continuous f }

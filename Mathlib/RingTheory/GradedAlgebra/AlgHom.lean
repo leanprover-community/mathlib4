@@ -55,7 +55,7 @@ variable {F : Type*} [FunLike F A B] [GradedFunLike F 𝒜 ℬ] [AlgHomClass F R
 `[FunLike F A B] [GradedFunLike F 𝒜 ℬ] [AlgHomClass F R A B]` into an actual `GradedAlgHom`.
 
 In future mathlib this will be deprioritised in favour of using structural projections. -/
-def ofClass (f : F) : 𝒜 →ₐᵍ[R] ℬ :=
+protected def ofClass (f : F) : 𝒜 →ₐᵍ[R] ℬ :=
   { (AlgHom.ofClass f), (.ofClass f : 𝒜 →+*ᵍ ℬ) with }
 
 end ofClass

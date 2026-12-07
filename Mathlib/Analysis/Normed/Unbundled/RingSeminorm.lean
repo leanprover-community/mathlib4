@@ -98,7 +98,7 @@ instance ringSeminormClass : RingSeminormClass (RingSeminorm R) R ℝ where
 
 /-- Turn an element of a type `F` satisfying `RingSeminormClass F R ℝ` into an actual
 `RingSeminorm` on `R`. -/
-def ofClass {F : Type*} [FunLike F R ℝ] [RingSeminormClass F R ℝ] (f : F) : RingSeminorm R where
+protected def ofClass {F : Type*} [FunLike F R ℝ] [RingSeminormClass F R ℝ] (f : F) : RingSeminorm R where
   __ := AddGroupSeminorm.ofClass f
   mul_le' := map_mul_le_mul f
 
@@ -256,7 +256,7 @@ instance ringNormClass : RingNormClass (RingNorm R) R ℝ where
 
 /-- Turn an element of a type `F` satisfying `RingNormClass F R ℝ` into an actual
 `RingNorm` on `R`. -/
-def ofClass {F : Type*} [FunLike F R ℝ] [RingNormClass F R ℝ] (f : F) : RingNorm R where
+protected def ofClass {F : Type*} [FunLike F R ℝ] [RingNormClass F R ℝ] (f : F) : RingNorm R where
   __ := RingSeminorm.ofClass f
   __ := AddGroupNorm.ofClass f
 
@@ -323,7 +323,7 @@ instance mulRingSeminormClass : MulRingSeminormClass (MulRingSeminorm R) R ℝ w
 
 /-- Turn an element of a type `F` satisfying `MulRingSeminormClass F R ℝ` into an actual
 `MulRingSeminorm` on `R`. -/
-def ofClass {F : Type*} [FunLike F R ℝ] [MulRingSeminormClass F R ℝ] (f : F) :
+protected def ofClass {F : Type*} [FunLike F R ℝ] [MulRingSeminormClass F R ℝ] (f : F) :
     MulRingSeminorm R where
   __ := AddGroupSeminorm.ofClass f
   __ := MonoidWithZeroHom.ofClass f
@@ -388,7 +388,7 @@ instance mulRingNormClass : MulRingNormClass (MulRingNorm R) R ℝ where
 
 /-- Turn an element of a type `F` satisfying `MulRingNormClass F R ℝ` into an actual
 `MulRingNorm` on `R`. -/
-def ofClass {F : Type*} [FunLike F R ℝ] [MulRingNormClass F R ℝ] (f : F) :
+protected def ofClass {F : Type*} [FunLike F R ℝ] [MulRingNormClass F R ℝ] (f : F) :
     MulRingNorm R where
   __ := MulRingSeminorm.ofClass f
   __ := AddGroupNorm.ofClass f

@@ -111,7 +111,7 @@ variable {F : Type*} [FunLike F A B]
 into a `ContinuousMonoidHom`. -/
 @[to_additive /-- Turn an element of a type `F` satisfying
 `AddMonoidHomClass F A B` and `ContinuousMapClass F A B` into a `ContinuousAddMonoidHom`. -/]
-def ofClass [MonoidHomClass F A B] [ContinuousMapClass F A B] (f : F) : A →ₜ* B :=
+protected def ofClass [MonoidHomClass F A B] [ContinuousMapClass F A B] (f : F) : A →ₜ* B :=
   { MonoidHom.ofClass f with
     continuous_toFun := by dsimp; fun_prop }
 

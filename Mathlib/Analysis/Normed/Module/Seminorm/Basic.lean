@@ -127,7 +127,7 @@ instance instSeminormClass : SeminormClass (Seminorm 𝕜 E) 𝕜 E where
 
 /-- Turn an element of a type `F` satisfying `SeminormClass F 𝕜 E` into an actual
 `Seminorm` on `E`. -/
-def ofClass [FunLike F E ℝ] [SeminormClass F 𝕜 E] (f : F) : Seminorm 𝕜 E where
+protected def ofClass [FunLike F E ℝ] [SeminormClass F 𝕜 E] (f : F) : Seminorm 𝕜 E where
   __ := AddGroupSeminorm.ofClass f
   smul' := map_smul_eq_mul f
 
