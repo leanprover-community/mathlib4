@@ -1,8 +1,8 @@
 module
 
 public import Lean.Elab.GuardMsgs
-public import Mathlib.Tactic.AdaptationNote
-public import Mathlib.Tactic.Linter.HashCommandLinter
+public import Mathlib.Init.Tactic.AdaptationNote
+public import Mathlib.Init.Tactic.Linter.HashCommandLinter
 
 set_option linter.hashCommand true
 

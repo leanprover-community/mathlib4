@@ -10,7 +10,7 @@ public meta import Lean.Elab.Tactic.ElabTerm
 public meta import Lean.Elab.Term
 public meta import Lean.Meta.Tactic.Cleanup
 public meta import Lean.PrettyPrinter
-public import Mathlib.Tactic.MinImports
+public import Mathlib.Init.Tactic.MinImports
 
 meta import Lean.Elab.Command
 

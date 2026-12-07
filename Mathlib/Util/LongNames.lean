@@ -6,7 +6,7 @@ Authors: Kim Morrison
 module
 
 public meta import Lean.Elab.Command
-public meta import Mathlib.Lean.Expr.Basic
+public meta import Mathlib.Init.Lean.Expr.Basic
 public meta import Mathlib.Lean.Name
 
 import Mathlib.Init

@@ -3,7 +3,7 @@ module
 public import Batteries.Tactic.PermuteGoals
 public import Mathlib.Tactic.Basic
 public import Mathlib.Tactic.Conv
-public import Mathlib.Tactic.Linter.Multigoal
+public import Mathlib.Init.Tactic.Linter.Multigoal
 public import Mathlib.Tactic.SuccessIfFailWithMsg
 public import Mathlib.Util.SleepHeartbeats
 

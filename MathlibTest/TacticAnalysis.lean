@@ -2,8 +2,8 @@ module
 
 public import Lean.LibrarySuggestions
 public import Mathlib.Algebra.BigOperators.Associated
-public import Mathlib.Tactic.AdaptationNote
-public import Mathlib.Tactic.TacticAnalysis.Declarations
+public import Mathlib.Init.Tactic.AdaptationNote
+public import Mathlib.Init.Tactic.TacticAnalysis.Declarations
 
 @[expose] public section
 

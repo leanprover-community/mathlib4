@@ -7,9 +7,9 @@ module
 
 public meta import Batteries.Util.LibraryNote
 public meta import Lean.Elab.DocString
-public meta import Mathlib.Tactic.Linter.Style -- To silence `defsWithUnderscore` linter
+public meta import Mathlib.Init.Tactic.Linter.Style -- To silence `defsWithUnderscore` linter
 
-import Mathlib.Tactic.Linter.Header -- Since this file is imported by `Mathlib.Init`.
+import Mathlib.Init.Tactic.Linter.Header -- Since this file is imported by `Mathlib.Init`.
 
 set_option doc.verso true
 

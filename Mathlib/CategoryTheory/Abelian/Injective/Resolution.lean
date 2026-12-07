@@ -10,7 +10,7 @@ public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.CategoryTheory.Preadditive.Injective.Resolution
 
 import Mathlib.CategoryTheory.Abelian.Exact
-import Mathlib.Tactic.AdaptationNote
+import Mathlib.Init.Tactic.AdaptationNote
 
 /-!
 # Abelian categories with enough injectives have injective resolutions

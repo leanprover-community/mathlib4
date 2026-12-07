@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Tactic.AdaptationNote
+public import Mathlib.Init.Tactic.AdaptationNote
 public import Mathlib.Tactic.Observe
 
 set_option linter.unusedVariables false

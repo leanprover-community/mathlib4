@@ -1,7 +1,7 @@
 module
 
 public import Batteries.Linter.Frontend
-public import Mathlib.Tactic.Linter.TacticDocumentation
+public import Mathlib.Init.Tactic.Linter.TacticDocumentation
 
 syntax "noDocs" : tactic
 

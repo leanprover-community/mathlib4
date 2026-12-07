@@ -12,7 +12,7 @@ public import Mathlib.Analysis.SpecialFunctions.Artanh
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
-import Mathlib.Tactic.AdaptationNote
+import Mathlib.Init.Tactic.AdaptationNote
 
 /-!
 # Derivative and series expansion of real logarithm

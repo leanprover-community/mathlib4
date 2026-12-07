@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Analysis.Convex.Function
 
-import Mathlib.Tactic.AdaptationNote
+import Mathlib.Init.Tactic.AdaptationNote
 import Mathlib.Tactic.Linarith
 
 set_option doc.verso true

@@ -7,12 +7,12 @@ module
 
 public import Lean.Elab.InfoTree.Util
 public import Lean.Meta.TryThis
-public import Mathlib.Lean.Environment
+public import Mathlib.Init.Lean.Environment
 
 import Lean.Elab.Term.TermElabM
 -- Import this linter explicitly to ensure that
 -- this file has a valid copyright header and module docstring.
-import Mathlib.Tactic.Linter.Header  -- shake: keep
+import Mathlib.Init.Tactic.Linter.Header  -- shake: keep
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

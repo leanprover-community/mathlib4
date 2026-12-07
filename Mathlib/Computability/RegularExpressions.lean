@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Computability.Language
 
-import Mathlib.Tactic.AdaptationNote
+import Mathlib.Init.Tactic.AdaptationNote
 
 /-!
 # Regular Expressions

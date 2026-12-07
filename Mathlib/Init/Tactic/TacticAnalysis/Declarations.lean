@@ -7,11 +7,11 @@ module
 
 public meta import Lean.Elab.Command
 public meta import Lean.Meta.Tactic.TryThis
-public meta import Mathlib.Lean.Elab.InfoTree
-public meta import Mathlib.Tactic.TacticAnalysis
-public import Mathlib.Tactic.ExtractGoal
-public import Mathlib.Tactic.TacticAnalysis
-public import Mathlib.Util.ParseCommand
+public meta import Mathlib.Init.Lean.Elab.InfoTree
+public meta import Mathlib.Init.Tactic.TacticAnalysis
+public import Mathlib.Init.Tactic.ExtractGoal
+public import Mathlib.Init.Tactic.TacticAnalysis
+public import Mathlib.Init.Util.ParseCommand
 
 /-!
 # Tactic linters

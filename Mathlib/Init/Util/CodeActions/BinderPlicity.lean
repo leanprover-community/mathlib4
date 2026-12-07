@@ -8,7 +8,7 @@ module
 public meta import Lean.Server.CodeActions.Basic
 -- Import this linter explicitly to ensure that
 -- this file has a valid copyright header and module docstring.
-public import Mathlib.Tactic.Linter.Header -- shake: keep
+public import Mathlib.Init.Tactic.Linter.Header -- shake: keep
 
 /-!
 # Binder plicity code action

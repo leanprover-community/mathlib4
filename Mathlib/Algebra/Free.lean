@@ -11,7 +11,7 @@ public import Mathlib.Control.Traversable.Basic
 public import Mathlib.Util.CompileInductive
 
 import Mathlib.Control.Applicative
-import Mathlib.Tactic.AdaptationNote
+import Mathlib.Init.Tactic.AdaptationNote
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

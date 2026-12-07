@@ -207,7 +207,6 @@ def allowedImportDirs : NamePrefixRel := .ofArray #[
   -- Fine-grained exceptions: TODO decide if these are fine, or should be scoped more broadly.
   (`Mathlib.Lean.CoreM, `Mathlib.Tactic.ToExpr),
   (`Mathlib.Lean.CoreM, `Mathlib.Util.WhatsNew),
-  (`Mathlib.Lean.Meta.RefinedDiscrTree, `Mathlib.Tactic.Lemma),
   (`Mathlib.Lean.Meta.RefinedDiscrTree, `Mathlib.Tactic.ToAdditive),
   (`Mathlib.Lean.Meta.RefinedDiscrTree, `Mathlib.Tactic), -- split this up further?
   (`Mathlib.Lean.Meta.RefinedDiscrTree, `Mathlib.Basic),
@@ -233,15 +232,9 @@ def allowedImportDirs : NamePrefixRel := .ofArray #[
 
   (`Mathlib.Tactic.Linter, `Batteries),
   -- The Mathlib.Tactic.Linter *module* imports all linters, hence requires all the imports.
-  -- For more fine-grained exceptions of the next two imports, one needs to rename that file.
+  -- For more fine-grained exceptions of the next import, one needs to rename that file.
   (`Mathlib.Tactic.Linter, `ImportGraph),
-  (`Mathlib.Tactic.Linter, `Mathlib.Tactic.MinImports),
-  (`Mathlib.Tactic.Linter.OverlappingInstances, `Mathlib.Lean.ContextInfo),
-  (`Mathlib.Tactic.Linter.OverlappingInstances, `Mathlib.Lean.Elab.Tactic.Meta),
   (`Mathlib.Tactic.Linter.TextBased, `Mathlib.Data.Nat.Notation),
-  (`Mathlib.Tactic.Linter.UnusedInstancesInType, `Mathlib.Lean.Expr.Basic),
-  (`Mathlib.Tactic.Linter.OverlappingInstances, `Mathlib.Lean.Environment),
-  (`Mathlib.Tactic.Linter.OverlappingInstances, `Mathlib.Lean.Elab.InfoTree),
 
   (`Mathlib.Logic, `Batteries),
   (`Mathlib.Logic, `Mathlib.Basic),
@@ -393,7 +386,7 @@ Runs the `directoryDependency` linter on the current module, assuming that it is
 `mainModule`. Detects imports between directories that are supposed to be independent. If this is
 the case, it emits a warning.
 
-Note: we look in `srcDir` for `scripts/forbiddenDirs.json` and, if in mathlib, for `Mathlib.Init`.
+Note: we look in `srcDir` for `scripts/forbiddenDirs.json`.
 `srcDir` is thus typically expected to be the package directory (e.g. `{path}/mathlib4`).
 -/
 public def directoryDependencyCheck (srcDir : System.FilePath) (mainModule : Name) :
@@ -420,16 +413,14 @@ public def directoryDependencyCheck (srcDir : System.FilePath) (mainModule : Nam
     -- We always allow imports in the same directory (for each matching prefix),
     -- from `Init`, `Lean` and `Std`, as well as imports in `Aesop`, `Qq`, `Plausible`,
     -- `ImportGraph`, `ProofWidgets` or `LeanSearchClient` (as these are imported in Tactic.Common).
-    -- We also allow transitive imports of Mathlib.Init, as well as Mathlib.Init itself.
-    let initImports := (← findImports (srcDir / "Mathlib" / "Init.lean")).append
-      #[`Mathlib.Init, `Mathlib.Tactic.DeclarationNames]
+    -- We also allow Mathlib.Init and its transitive Mathlib imports, which all live in Mathlib.Init.
     let exclude := [
       `Init, `Std, `Lean,
       `Aesop, `Qq, `Plausible, `ImportGraph, `ProofWidgets, `LeanSearchClient
     ]
     let importsToCheck := imports.filter (fun imp ↦ !exclude.any (·.isPrefixOf imp))
       |>.filter (fun imp ↦ !matchingPrefixes.any (·.isPrefixOf imp))
-      |>.filter (!initImports.contains ·)
+      |>.filter (fun imp ↦ !(`Mathlib.Init).isPrefixOf imp)
 
     -- Find all prefixes which are allowed for one of these directories.
     let allRules := allowedImportDirs.getAllLeft mainModule

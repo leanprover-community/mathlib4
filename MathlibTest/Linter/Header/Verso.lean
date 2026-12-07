@@ -5,7 +5,7 @@ Authors: Anne Baanen
 -/
 module
 
-public import Mathlib.Tactic.Linter.Header
+public import Mathlib.Init.Tactic.Linter.Header
 
 set_option linter.style.header true
 

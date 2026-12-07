@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Tactic.CrossRefAttribute
-public import Mathlib.Util.ParseCommand
+public import Mathlib.Init.Util.ParseCommand
 
 @[expose] public section
 

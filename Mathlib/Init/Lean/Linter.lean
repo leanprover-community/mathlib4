@@ -10,7 +10,7 @@ public meta import Lean.Linter.Basic
 
 -- Import this linter explicitly to ensure that
 -- this file has a valid copyright header and module docstring.
-import Mathlib.Tactic.Linter.Header  -- shake: keep
+import Mathlib.Init.Tactic.Linter.Header  -- shake: keep
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

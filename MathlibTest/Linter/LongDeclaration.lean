@@ -5,9 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 module
 
-import Mathlib.Tactic.Linter.LongDeclaration
+import Mathlib.Init.Tactic.Linter.LongDeclaration
 import Lean.Elab.GuardMsgs
-import Mathlib.Tactic.Lemma
+import Mathlib.Init.Tactic.Lemma
 
 /-! # Regression tests for the long-declaration linter -/
 

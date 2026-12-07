@@ -51,7 +51,8 @@ structure Config where
 /-- The config used when in mathlib. -/
 def mathlibConfig : Config where
   extraAggregatorImports := .ofArray #[(`Mathlib, #[`Std, `Batteries])] Name.quickCmp
-  excludedLibs := #[`Cache, `MathlibTest]
+  -- `Mathlib.Init` is curated by hand, not an aggregator of `Mathlib/Init/`.
+  excludedLibs := #[`Cache, `MathlibTest, `Mathlib.Init]
   extraAggregatorModules := #[`Mathlib.Tactic]
 
 open Lake in

@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Tactic.Linter.Style
+public import Mathlib.Init.Tactic.Linter.Style
 
 @[expose] public section
 

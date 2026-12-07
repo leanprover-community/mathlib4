@@ -5160,22 +5160,57 @@ public import Mathlib.InformationTheory.KullbackLeibler.ChainRule
 public import Mathlib.InformationTheory.KullbackLeibler.DataProcessing
 public import Mathlib.InformationTheory.KullbackLeibler.KLFun
 public import Mathlib.Init
-public import Mathlib.Lean.ContextInfo
+public import Mathlib.Init.Lean.ContextInfo
+public meta import Mathlib.Init.Lean.Elab.InfoTree
+public import Mathlib.Init.Lean.Elab.Tactic.Meta
+public meta import Mathlib.Init.Lean.Environment
+public meta import Mathlib.Init.Lean.Expr.Basic
+public import Mathlib.Init.Lean.Linter
+public import Mathlib.Init.Tactic.AdaptationNote
+public import Mathlib.Init.Tactic.DeclarationNames
+public import Mathlib.Init.Tactic.ExtractGoal
+public import Mathlib.Init.Tactic.Lemma
+public import Mathlib.Init.Tactic.Linter.DeclType
+public import Mathlib.Init.Tactic.Linter.DeprecatedSyntaxLinter
+public import Mathlib.Init.Tactic.Linter.DirectoryDependency
+public import Mathlib.Init.Tactic.Linter.DocPrime
+public import Mathlib.Init.Tactic.Linter.DocString
+public import Mathlib.Init.Tactic.Linter.EmptyLine
+public import Mathlib.Init.Tactic.Linter.FlexibleLinter
+public import Mathlib.Init.Tactic.Linter.HashCommandLinter
+public import Mathlib.Init.Tactic.Linter.HaveILetI
+public import Mathlib.Init.Tactic.Linter.Header
+public import Mathlib.Init.Tactic.Linter.InternalConstructor
+public import Mathlib.Init.Tactic.Linter.Lint
+public import Mathlib.Init.Tactic.Linter.LongDeclaration
+public import Mathlib.Init.Tactic.Linter.Multigoal
+public import Mathlib.Init.Tactic.Linter.NumericProjection
+public import Mathlib.Init.Tactic.Linter.OverlappingInstances
+public import Mathlib.Init.Tactic.Linter.PrivateModule
+public import Mathlib.Init.Tactic.Linter.Style
+public import Mathlib.Init.Tactic.Linter.SyntaxBased
+public import Mathlib.Init.Tactic.Linter.TacticDocumentation
+public import Mathlib.Init.Tactic.Linter.UnusedInstancesInType
+public import Mathlib.Init.Tactic.Linter.UnusedTactic
+public import Mathlib.Init.Tactic.Linter.Whitespace
+public import Mathlib.Init.Tactic.MinImports
+public import Mathlib.Init.Tactic.TacticAnalysis
+public import Mathlib.Init.Tactic.TacticAnalysis.Declarations
+public import Mathlib.Init.Tactic.TypeStar
+public import Mathlib.Init.Util.CodeActions
+public import Mathlib.Init.Util.CodeActions.BinderPlicity
+public import Mathlib.Init.Util.ParseCommand
+public import Mathlib.Init.Util.VersoRoles
 public meta import Mathlib.Lean.CoreM
-public meta import Mathlib.Lean.Elab.InfoTree
 public import Mathlib.Lean.Elab.Tactic.Basic
-public import Mathlib.Lean.Elab.Tactic.Meta
 public import Mathlib.Lean.Elab.Term
 public meta import Mathlib.Lean.EnvExtension
-public meta import Mathlib.Lean.Environment
 public meta import Mathlib.Lean.Exception
-public meta import Mathlib.Lean.Expr.Basic
 public meta import Mathlib.Lean.Expr.ExtraRecognizers
 public meta import Mathlib.Lean.Expr.Rat
 public import Mathlib.Lean.FoldEnvironment
 public meta import Mathlib.Lean.GoalsLocation
 public import Mathlib.Lean.Json
-public import Mathlib.Lean.Linter
 public meta import Mathlib.Lean.LocalContext
 public meta import Mathlib.Lean.MessageData.ForExprs
 public meta import Mathlib.Lean.MessageData.Trace
@@ -7586,7 +7621,6 @@ public import Mathlib.SetTheory.ZFC.Rank
 public import Mathlib.SetTheory.ZFC.VonNeumann
 public import Mathlib.Tactic
 public import Mathlib.Tactic.Abel
-public import Mathlib.Tactic.AdaptationNote
 public import Mathlib.Tactic.AddGroup
 public import Mathlib.Tactic.Algebra.AlgebraNF
 public import Mathlib.Tactic.Algebra.Basic
@@ -7681,7 +7715,6 @@ public import Mathlib.Tactic.Convert
 public import Mathlib.Tactic.Core
 public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Tactic.DSimpPercent
-public import Mathlib.Tactic.DeclarationNames
 public import Mathlib.Tactic.DefEqAbuse
 public import Mathlib.Tactic.DefEqTransformations
 public import Mathlib.Tactic.DepRewrite
@@ -7711,7 +7744,6 @@ public import Mathlib.Tactic.Explode.Datatypes
 public import Mathlib.Tactic.Explode.Pretty
 public import Mathlib.Tactic.Ext
 public import Mathlib.Tactic.ExtendDoc
-public import Mathlib.Tactic.ExtractGoal
 public import Mathlib.Tactic.FBinop
 public import Mathlib.Tactic.FailIfNoProgress
 public import Mathlib.Tactic.FastInstance
@@ -7791,7 +7823,6 @@ public import Mathlib.Tactic.InferParam
 public import Mathlib.Tactic.Inhabit
 public import Mathlib.Tactic.IntervalCases
 public import Mathlib.Tactic.IrreducibleDef
-public import Mathlib.Tactic.Lemma
 public import Mathlib.Tactic.Lift
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Linarith.Datatypes
@@ -7812,39 +7843,16 @@ public import Mathlib.Tactic.LinearCombination.Lemmas
 public import Mathlib.Tactic.Linter
 public import Mathlib.Tactic.Linter.AuxLemma
 public import Mathlib.Tactic.Linter.CommandRanges
-public import Mathlib.Tactic.Linter.DeclType
-public import Mathlib.Tactic.Linter.DeprecatedSyntaxLinter
-public import Mathlib.Tactic.Linter.DirectoryDependency
-public import Mathlib.Tactic.Linter.DocPrime
-public import Mathlib.Tactic.Linter.DocString
-public import Mathlib.Tactic.Linter.EmptyLine
 public import Mathlib.Tactic.Linter.FindDeprecations
-public import Mathlib.Tactic.Linter.FlexibleLinter
 public import Mathlib.Tactic.Linter.GlobalAttributeIn
-public import Mathlib.Tactic.Linter.HashCommandLinter
-public import Mathlib.Tactic.Linter.HaveILetI
 public import Mathlib.Tactic.Linter.HaveLetLinter
-public import Mathlib.Tactic.Linter.Header
-public import Mathlib.Tactic.Linter.InternalConstructor
-public import Mathlib.Tactic.Linter.Lint
-public import Mathlib.Tactic.Linter.LongDeclaration
 public import Mathlib.Tactic.Linter.MinImports
-public import Mathlib.Tactic.Linter.Multigoal
-public import Mathlib.Tactic.Linter.NumericProjection
 public import Mathlib.Tactic.Linter.OldObtain
-public import Mathlib.Tactic.Linter.OverlappingInstances
 public import Mathlib.Tactic.Linter.PPRoundtrip
-public import Mathlib.Tactic.Linter.PrivateModule
-public import Mathlib.Tactic.Linter.Style
-public import Mathlib.Tactic.Linter.SyntaxBased
-public import Mathlib.Tactic.Linter.TacticDocumentation
 public import Mathlib.Tactic.Linter.TextBased
 public import Mathlib.Tactic.Linter.TextBased.UnicodeLinter
-public import Mathlib.Tactic.Linter.UnusedInstancesInType
-public import Mathlib.Tactic.Linter.UnusedTactic
 public import Mathlib.Tactic.Linter.UpstreamableDecl
 public import Mathlib.Tactic.Linter.ValidatePRTitle
-public import Mathlib.Tactic.Linter.Whitespace
 public import Mathlib.Tactic.Matrix.Cert
 public import Mathlib.Tactic.Matrix.ListMatrix
 public import Mathlib.Tactic.Matrix.MulExpand
@@ -7853,7 +7861,6 @@ public import Mathlib.Tactic.Matrix.Parsing
 public import Mathlib.Tactic.Matrix.Swaps
 public import Mathlib.Tactic.Measurability
 public import Mathlib.Tactic.Measurability.Init
-public import Mathlib.Tactic.MinImports
 public import Mathlib.Tactic.MkIffOfInductiveProp
 public import Mathlib.Tactic.ModCases
 public import Mathlib.Tactic.Module
@@ -7972,8 +7979,6 @@ public import Mathlib.Tactic.SudoSetOption
 public import Mathlib.Tactic.SuppressCompilation
 public import Mathlib.Tactic.SwapVar
 public import Mathlib.Tactic.TFAE
-public import Mathlib.Tactic.TacticAnalysis
-public import Mathlib.Tactic.TacticAnalysis.Declarations
 public import Mathlib.Tactic.Tauto
 public import Mathlib.Tactic.TautoSet
 public import Mathlib.Tactic.TermCongr
@@ -7993,7 +7998,6 @@ public import Mathlib.Tactic.Translate.ToAdditive
 public import Mathlib.Tactic.Translate.ToDual
 public import Mathlib.Tactic.Translate.UnfoldBoundary
 public import Mathlib.Tactic.TryThis
-public import Mathlib.Tactic.TypeStar
 public import Mathlib.Tactic.UnsetOption
 public import Mathlib.Tactic.Use
 public import Mathlib.Tactic.Variable
@@ -8729,8 +8733,6 @@ public import Mathlib.Util.AssertNoSorry
 public import Mathlib.Util.AtLocation
 public import Mathlib.Util.AtomM
 public import Mathlib.Util.AtomM.Recurse
-public import Mathlib.Util.CodeActions
-public import Mathlib.Util.CodeActions.BinderPlicity
 public import Mathlib.Util.CompileInductive
 public import Mathlib.Util.CountHeartbeats
 public import Mathlib.Util.DelabNonCanonical
@@ -8743,7 +8745,6 @@ public import Mathlib.Util.GetAllModules
 public import Mathlib.Util.LongNames
 public import Mathlib.Util.Notation3
 public import Mathlib.Util.PPOptions
-public import Mathlib.Util.ParseCommand
 public import Mathlib.Util.PrintSorries
 public meta import Mathlib.Util.Qq
 public import Mathlib.Util.Simp
@@ -8753,6 +8754,5 @@ public import Mathlib.Util.SynthesizeUsing
 public import Mathlib.Util.Tactic
 public import Mathlib.Util.TermReduce
 public import Mathlib.Util.TransImports
-public import Mathlib.Util.VersoRoles
 public import Mathlib.Util.WhatsNew
 public import Mathlib.Util.WithWeakNamespace

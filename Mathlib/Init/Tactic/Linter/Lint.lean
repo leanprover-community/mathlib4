@@ -10,7 +10,7 @@ module
 -- TODO: consider removing `-- shake: keep` after batteries#1613
 public meta import Batteries.Linter -- shake: keep
 public meta import Lean.Linter.Deprecated
-public import Mathlib.Tactic.DeclarationNames
+public import Mathlib.Init.Tactic.DeclarationNames
 
 /-!
 # Linters for Mathlib

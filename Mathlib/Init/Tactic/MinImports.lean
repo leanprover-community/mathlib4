@@ -12,7 +12,7 @@ public meta import Lean.Elab.DefView
 public meta import Lean.Util.CollectAxioms
 -- Import this linter explicitly to ensure that
 -- this file has a valid copyright header and module docstring.
-public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
+public meta import Mathlib.Init.Tactic.Linter.Header  -- shake: keep
 
 /-! # `#min_imports in` a command to find minimal imports
 

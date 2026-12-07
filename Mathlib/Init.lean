@@ -6,39 +6,39 @@ public meta import Batteries.Tactic.HelpCmd
 -- available globally.
 public meta import ImportGraph.Tools
 public meta import Lean.Linter.Sets -- for the definition of linter sets
-public meta import Mathlib.Lean.Linter -- linter utilities; will be transitively imported in #31134
-public meta import Mathlib.Tactic.AdaptationNote -- make #adaptation_note available everywhere
-public meta import Mathlib.Tactic.Lemma
-public meta import Mathlib.Tactic.Linter.DeclType
-public meta import Mathlib.Tactic.Linter.DeprecatedSyntaxLinter
-public meta import Mathlib.Tactic.Linter.DirectoryDependency
-public meta import Mathlib.Tactic.Linter.DocPrime
-public meta import Mathlib.Tactic.Linter.DocString
-public meta import Mathlib.Tactic.Linter.EmptyLine
-public meta import Mathlib.Tactic.Linter.FlexibleLinter
-public meta import Mathlib.Tactic.Linter.HashCommandLinter
-public meta import Mathlib.Tactic.Linter.HaveILetI
-public meta import Mathlib.Tactic.Linter.Header
-public meta import Mathlib.Tactic.Linter.InternalConstructor
+public meta import Mathlib.Init.Lean.Linter -- linter utilities; will be transitively imported in #31134
+public meta import Mathlib.Init.Tactic.AdaptationNote -- make #adaptation_note available everywhere
+public meta import Mathlib.Init.Tactic.Lemma
+public meta import Mathlib.Init.Tactic.Linter.DeclType
+public meta import Mathlib.Init.Tactic.Linter.DeprecatedSyntaxLinter
+public meta import Mathlib.Init.Tactic.Linter.DirectoryDependency
+public meta import Mathlib.Init.Tactic.Linter.DocPrime
+public meta import Mathlib.Init.Tactic.Linter.DocString
+public meta import Mathlib.Init.Tactic.Linter.EmptyLine
+public meta import Mathlib.Init.Tactic.Linter.FlexibleLinter
+public meta import Mathlib.Init.Tactic.Linter.HashCommandLinter
+public meta import Mathlib.Init.Tactic.Linter.HaveILetI
+public meta import Mathlib.Init.Tactic.Linter.Header
+public meta import Mathlib.Init.Tactic.Linter.InternalConstructor
 -- The following module imports `Batteries.Linter`, where `#lint` is defined.
-public meta import Mathlib.Tactic.Linter.Lint
-public meta import Mathlib.Tactic.Linter.LongDeclaration
-public meta import Mathlib.Tactic.Linter.Multigoal
-public meta import Mathlib.Tactic.Linter.NumericProjection
-public meta import Mathlib.Tactic.Linter.PrivateModule
-public meta import Mathlib.Tactic.Linter.Style
-public meta import Mathlib.Tactic.Linter.SyntaxBased
-public meta import Mathlib.Tactic.Linter.TacticDocumentation
-public meta import Mathlib.Tactic.Linter.UnusedTactic
-public meta import Mathlib.Tactic.Linter.Whitespace
+public meta import Mathlib.Init.Tactic.Linter.Lint
+public meta import Mathlib.Init.Tactic.Linter.LongDeclaration
+public meta import Mathlib.Init.Tactic.Linter.Multigoal
+public meta import Mathlib.Init.Tactic.Linter.NumericProjection
+public meta import Mathlib.Init.Tactic.Linter.PrivateModule
+public meta import Mathlib.Init.Tactic.Linter.Style
+public meta import Mathlib.Init.Tactic.Linter.SyntaxBased
+public meta import Mathlib.Init.Tactic.Linter.TacticDocumentation
+public meta import Mathlib.Init.Tactic.Linter.UnusedTactic
+public meta import Mathlib.Init.Tactic.Linter.Whitespace
 -- This import makes the `#min_imports in` command available globally.
-public meta import Mathlib.Tactic.MinImports
-public meta import Mathlib.Tactic.TacticAnalysis.Declarations
-public meta import Mathlib.Tactic.TypeStar
+public meta import Mathlib.Init.Tactic.MinImports
+public meta import Mathlib.Init.Tactic.TacticAnalysis.Declarations
+public meta import Mathlib.Init.Tactic.TypeStar
 -- This import makes the binder plicity code action available globally
-public meta import Mathlib.Util.CodeActions
+public meta import Mathlib.Init.Util.CodeActions
 -- This import makes the custom syntax used in Mathlib's Verso docstrings available globally.
-public meta import Mathlib.Util.VersoRoles
+public meta import Mathlib.Init.Util.VersoRoles
 -- This import makes the `alias` command available globally.
 public import Batteries.Tactic.Alias
 -- This import makes the `proof_wanted` command available globally.

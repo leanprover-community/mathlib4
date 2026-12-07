@@ -1,8 +1,8 @@
 module
 import Batteries.Tactic.PermuteGoals
 import Batteries.Tactic.SeqFocus
-import Mathlib.Tactic.Linter.UnusedTactic
-import Mathlib.Tactic.AdaptationNote
+import Mathlib.Init.Tactic.Linter.UnusedTactic
+import Mathlib.Init.Tactic.AdaptationNote
 
 example (h : 0 + 1 = 0) : False := by
   change 1 = 0 at h

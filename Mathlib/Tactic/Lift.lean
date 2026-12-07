@@ -9,7 +9,7 @@ public meta import Batteries.Lean.Expr
 public meta import Batteries.Lean.Meta.UnusedNames
 public meta import Lean.Elab.Tactic.RCases
 
-import Mathlib.Tactic.TypeStar
+import Mathlib.Init.Tactic.TypeStar
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

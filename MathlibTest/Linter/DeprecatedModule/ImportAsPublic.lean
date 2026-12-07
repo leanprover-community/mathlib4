@@ -12,7 +12,7 @@ This file imports a deprecated module with `public import`.
 info: Deprecated modules
 
 'MathlibTest.Linter.DeprecatedModule.ImportBase' deprecates to
-#[Mathlib.Tactic.Linter.DocPrime, Mathlib.Tactic.Linter.DocString]
+#[Mathlib.Init.Tactic.Linter.DocPrime, Mathlib.Init.Tactic.Linter.DocString]
 with message 'Testing public import deprecation'
 -/
 #guard_msgs in

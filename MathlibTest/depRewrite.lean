@@ -1,7 +1,7 @@
 module
 
 -- for `Type*`, which `DepRewrite` only imports privately
-public meta import Mathlib.Tactic.TypeStar
+public meta import Mathlib.Init.Tactic.TypeStar
 public import Mathlib.Tactic.DepRewrite
 
 /-!

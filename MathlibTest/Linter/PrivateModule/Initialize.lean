@@ -1,6 +1,6 @@
 module
 
-import Mathlib.Tactic.Linter.PrivateModule
+import Mathlib.Init.Tactic.Linter.PrivateModule
 
 open Lean
 

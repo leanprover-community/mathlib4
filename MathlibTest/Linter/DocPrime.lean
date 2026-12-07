@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Init
-public import Mathlib.Tactic.Linter.DocPrime
+public import Mathlib.Init.Tactic.Linter.DocPrime
 
 set_option linter.docPrime true
 
