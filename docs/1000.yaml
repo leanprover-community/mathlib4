@@ -2165,6 +2165,7 @@ Q2277040:
 
 Q2287393:
   title: Caristi fixed-point theorem
+  decl: caristi_fixed_point
 
 Q2309682:
   title: Sphere theorem
