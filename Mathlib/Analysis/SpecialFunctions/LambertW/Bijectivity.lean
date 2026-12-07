@@ -69,6 +69,11 @@ theorem mul_exp_eq_of_arg_add_im_eq (hx : x ≠ 0) (h : x.arg + x.im = (2 * i + 
     rw [mul_neg_one]
   · rw_mod_cast [exp_im, add_log_im, h, Real.sin_int_mul_pi (2 * i + 1), mul_zero]
 
+theorem mem_slitPlane_of_notMem (hz : z ≠ 0) (hz' : z ∉ Iio 0 ×ℂ {0}) :
+    z ∈ Complex.slitPlane := by
+  simp [mem_slitPlane_iff, mem_reProdIm, Complex.ext_iff] at hz hz' ⊢
+  grind
+
 /-- If `w.arg + w.im = π` and `w * exp w ∈ [-(exp 1)⁻¹, 0)`, then `w` is real. -/
 theorem im_eq_zero_of_arg_add_im_eq_pi_of_mul_exp_mem {w : ℂ}
     (hw1 : w.arg + w.im = π) (hw2 : w * cexp w ∈ Ico (-(rexp 1)⁻¹) 0 ×ℂ {0}) : w.im = 0 := by
@@ -122,7 +127,8 @@ theorem arg_add_im_eq_pi_of_mem_range_zero
 theorem im_pos_of_arg_add_im_eq_pi_of_mul_exp_mem
     (hw2 : w.arg + w.im = π) (hz : w * cexp w ∈ Iio (-(rexp 1)⁻¹) ×ℂ {0}) :
     0 < w.im := by
-  apply lt_of_le_of_ne <| arg_nonneg_iff.mp <| le_of_lt <| arg_pos_of_arg_add_im_pos <| hw2 ▸ pi_pos
+  apply lt_of_le_of_ne <| arg_nonneg_iff.mp <| le_of_lt <|
+    by grind [arg_neg_iff, arg_eq_zero_iff, hw2 ▸ pi_pos]
   intro nh
   rw [← nh, add_zero, arg_eq_pi_iff] at hw2
   simp only [mem_reProdIm, mem_Iio, mem_singleton_iff] at hz

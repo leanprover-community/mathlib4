@@ -407,6 +407,10 @@ theorem tendsto_sin_div_nhdsNE_zero : Filter.Tendsto (fun x : ℝ ↦ sin x / x)
   (hasDerivAt_iff_tendsto_slope.mp (by simpa using hasDerivAt_sin 0)).congr
     fun _ ↦ by simp [slope_def_field]
 
+/-- The limit `lim_{x → 0} x / (sin x) = 1`. -/
+theorem tendsto_div_sin_nhdsNE_zero : Filter.Tendsto (fun x : ℝ => x / sin x) (𝓝[≠] 0) (𝓝 1) := by
+  simpa using Real.tendsto_sin_div_nhdsNE_zero.inv₀ one_ne_zero
+
 /-- The limit `lim_{x → 0} (1 - cos x) / x = 0`. -/
 theorem tendsto_one_sub_cos_div_nhdsNE_zero :
     Filter.Tendsto (fun x : ℝ ↦ (1 - cos x) / x) (𝓝[≠] 0) (𝓝 0) := by
