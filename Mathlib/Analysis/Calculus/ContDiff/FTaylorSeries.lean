@@ -42,7 +42,6 @@ Let `f : E → F` be a map between normed vector spaces over a nontrivially norm
   It is a continuous multilinear map from `E^n` to `F`, defined as a derivative of
   `iteratedFDeriv 𝕜 (n-1) f` if one exists, and `0` otherwise.
 
-
 ### Side of the composition, and universe issues
 
 With a naïve direct definition, the `n`-th derivative of a function belongs to the space
@@ -103,7 +102,6 @@ In this file, we denote `WithTop ℕ∞` with `ℕ∞ω`, `(⊤ : ℕ∞) : ℕ�
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -389,12 +387,11 @@ theorem hasFTaylorSeriesUpToOn_succ_iff_right :
 
 /-! ### Iterated derivative within a set -/
 
-
 variable (𝕜)
 
 /-- The `n`-th derivative of a function along a set, defined inductively by saying that the `n+1`-th
 derivative of `f` is the derivative of the `n`-th derivative of `f` along this set, together with
-an uncurrying step to see it as a multilinear map in `n+1` variables..
+an uncurrying step to see it as a multilinear map in `n+1` variables.
 -/
 noncomputable def iteratedFDerivWithin (n : ℕ) (f : E → F) (s : Set E) : E → E [×n]→L[𝕜] F :=
   Nat.recOn n (fun x => ContinuousMultilinearMap.uncurry0 𝕜 E (f x)) fun _ rec x =>
@@ -797,7 +794,6 @@ lemma HasFTaylorSeriesUpTo.tsupport_subset {m : ℕ} (h : m ≤ n)
   exact (continuousMultilinearCurryFin0 _ _ _).map_eq_zero_iff (x := x)
 
 /-! ### Iterated derivative -/
-
 
 variable (𝕜)
 

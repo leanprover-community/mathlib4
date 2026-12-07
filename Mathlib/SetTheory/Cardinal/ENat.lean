@@ -28,7 +28,7 @@ We define `Cardinal.toENat` as a bundled homomorphism
 so that we can use all the theorems about homomorphisms without specializing them to this function.
 Since it is not registered as a coercion, the argument about delaboration does not apply.
 
-## Keywords
+## Tags
 
 set theory, cardinals, extended natural numbers
 -/
@@ -288,9 +288,6 @@ lemma toENat_eq_iff_of_le_aleph0 (hc : c ≤ ℵ₀) (hc' : c' ≤ ℵ₀) : toE
 @[simp] lemma toENat_eq_one : toENat c = 1 ↔ c = 1 := toENat_eq_natCast
 @[simp] lemma toENat_eq_ofNat [n.AtLeastTwo] : toENat c = ofNat(n) ↔ c = ofNat(n) :=
   toENat_eq_natCast
-
-@[deprecated toENat_eq_zero +typeChanged (since := "2026-05-25")]
-lemma toENat_lt_one : toENat c < 1 ↔ c < 1 := by simp
 
 @[simp] lemma natCast_eq_toENat : n = toENat c ↔ n = c := by simp [eq_comm (a := Nat.cast _)]
 @[simp] lemma ofNat_eq_toENat [n.AtLeastTwo] : ofNat(n) = toENat c ↔ ofNat(n) = c :=

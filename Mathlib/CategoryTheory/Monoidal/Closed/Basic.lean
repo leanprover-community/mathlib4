@@ -18,12 +18,12 @@ public import Mathlib.Tactic.BDSimp
 Define (right) closed objects and (right) closed monoidal categories.
 
 ## TODO
+
 Some theorems about Cartesian closed categories
 should be generalised and moved to this file.
 -/
 
 @[expose] public section
-
 
 universe v u u₂ v₂
 

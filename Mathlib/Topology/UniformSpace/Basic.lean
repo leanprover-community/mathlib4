@@ -377,13 +377,13 @@ theorem UniformSpace.gc_generateFilter_uniformity :
   · intro hf U hU
     choose desc hdesc using (@comp_mem_uniformity_sets α u)
     let seq (n : Nat) : 𝓤[u].sets :=
-      Nat.rec n (zero := ⟨U, hU⟩) (succ := fun n ih => ⟨desc ih.2, (hdesc ih.2).1⟩)
-    refine ⟨fun n => (seq n).1, rfl, fun n => ⟨?_, ?_⟩⟩
+      Nat.rec n (zero := ⟨U, hU⟩) (succ := fun n ih => ⟨desc ih.property, (hdesc ih.property).1⟩)
+    refine ⟨fun n => (seq n).val, rfl, fun n => ⟨?_, ?_⟩⟩
     · refine ⟨⟨?_, ?_⟩, ?_⟩
-      · exact hf (seq n).2
-      · exact Filter.map_mono hf (uniformity_le_symm (seq n).2)
-      · exact refl_le_uniformity (seq n).2
-    · exact (hdesc (seq n).2).2
+      · exact hf (seq n).property
+      · exact Filter.map_mono hf (uniformity_le_symm (seq n).property)
+      · exact refl_le_uniformity (seq n).property
+    · exact (hdesc (seq n).property).2
 
 /-- Galois insertion between `generateFilter` and `uniformity`. -/
 def UniformSpace.giGenerateFilter :
@@ -535,9 +535,6 @@ theorem UniformSpace.comap_monotone {α γ} {f : α → γ} :
 theorem uniformContinuous_iff_le_comap {α β} {uα : UniformSpace α} {uβ : UniformSpace β}
     {f : α → β} : UniformContinuous f ↔ uα ≤ uβ.comap f :=
   Filter.map_le_iff_le_comap
-
-@[deprecated (since := "2026-05-23")]
-alias uniformContinuous_iff := uniformContinuous_iff_le_comap
 
 theorem le_iff_uniformContinuous_id {u v : UniformSpace α} :
     u ≤ v ↔ @UniformContinuous _ _ u v id := by
@@ -694,7 +691,7 @@ instance ULift.uniformSpace [UniformSpace α] : UniformSpace (ULift α) :=
 instance OrderDual.instUniformSpace [UniformSpace α] : UniformSpace (αᵒᵈ) :=
   ‹UniformSpace α›
 
-section UniformContinuousInfi
+section UniformContinuousIInf
 
 -- TODO: add an `iff` lemma?
 theorem UniformContinuous.inf_rng {f : α → β} {u₁ : UniformSpace α} {u₂ u₃ : UniformSpace β}
@@ -733,7 +730,7 @@ theorem uniformContinuous_iInf_rng {f : α → β} {u₁ : UniformSpace α} {u�
   delta UniformContinuous
   rw [iInf_uniformity, tendsto_iInf]
 
-end UniformContinuousInfi
+end UniformContinuousIInf
 
 /-- A uniform space with the discrete uniformity has the discrete topology. -/
 theorem discreteTopology_of_discrete_uniformity [hα : UniformSpace α]
@@ -781,7 +778,7 @@ instance instUniformSpaceSubtype {p : α → Prop} [t : UniformSpace α] : Unifo
   UniformSpace.comap Subtype.val t
 
 theorem uniformity_subtype {p : α → Prop} [UniformSpace α] :
-    𝓤 (Subtype p) = comap (fun q : Subtype p × Subtype p => (q.1.1, q.2.1)) (𝓤 α) :=
+    𝓤 (Subtype p) = comap (fun q : Subtype p × Subtype p => (q.1.val, q.2.val)) (𝓤 α) :=
   rfl
 
 theorem uniformity_setCoe {s : Set α} [UniformSpace α] :
@@ -1158,7 +1155,6 @@ on both sides. These lemmas are generally written without primes, and the versio
 the target is a metric space is primed. We follow the same convention here, thus giving lemmas
 with primes.
 -/
-
 
 namespace Uniform
 

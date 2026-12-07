@@ -815,7 +815,7 @@ theorem iSup_mem_measurableLE' (f : ℕ → α → ℝ≥0∞) (hf : ∀ n, f n 
   convert! iSup_mem_measurableLE f hf n
   simp
 
-section SuprLemmas
+section iSupLemmas
 
 --TODO: these statements should be moved elsewhere
 
@@ -830,7 +830,7 @@ theorem iSup_le_le {α : Type*} (f : ℕ → α → ℝ≥0∞) (n k : ℕ) (hk 
     f k ≤ fun x ↦ ⨆ (k) (_ : k ≤ n), f k x :=
   fun x ↦ le_iSup₂ (f := fun k (_ : k ≤ n) ↦ f k x) k hk
 
-end SuprLemmas
+end iSupLemmas
 
 /-- `measurableLEEval μ ν` is the set of `∫⁻ x, f x ∂μ` for all `f ∈ measurableLE μ ν`. -/
 -- Note: `Set` has no computational content, but Lean still attempts to compile it.

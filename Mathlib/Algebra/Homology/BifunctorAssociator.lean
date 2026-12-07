@@ -7,7 +7,11 @@ module
 
 public import Mathlib.Algebra.Homology.Bifunctor
 public import Mathlib.CategoryTheory.GradedObject.Associator
-public import Mathlib.CategoryTheory.Linear.LinearFunctor
+
+import Mathlib.CategoryTheory.Linear.LinearFunctor
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The associator for actions of bifunctors on homological complexes
@@ -269,7 +273,6 @@ lemma d₃_eq (i₁ : ι₁) (i₂ : ι₂) {i₃ i₃' : ι₃} (h₃ : c₃.Re
         ιOrZero F₁₂ G K₁ K₂ K₃ c₁₂ c₄ i₁ i₂ _ j := by
   obtain rfl := c₃.next_eq' h₃
   rfl
-
 
 section
 

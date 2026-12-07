@@ -532,13 +532,13 @@ see `measurable_from_prod_countable_right`. -/
 theorem measurable_from_prod_countable_left [Countable β] [MeasurableSingletonClass β]
     {f : α × β → γ} (hf : ∀ y, Measurable fun x => f (x, y)) :
     Measurable f :=
-  measurable_from_prod_countable_left' hf (by simp +contextual)
+  measurable_from_prod_countable_left' hf (by simp)
 
 /-- For the version where the second space in the product is countable,
 see `measurable_from_prod_countable_left`. -/
 lemma measurable_from_prod_countable_right [Countable α] [MeasurableSingletonClass α]
     {f : α × β → γ} (hf : ∀ x, Measurable fun y => f (x, y)) : Measurable f :=
-  measurable_from_prod_countable_right' hf (by simp +contextual)
+  measurable_from_prod_countable_right' hf (by simp)
 
 /-- A piecewise function on countably many pieces is measurable if all the data is measurable. -/
 theorem Measurable.find {_ : MeasurableSpace α} {f : ℕ → α → β} {p : ℕ → α → Prop}
@@ -777,12 +777,12 @@ theorem measurable_piEquivPiSubtypeProd_symm (p : δ → Prop) [DecidablePred p]
   refine measurable_pi_iff.2 fun j => ?_
   by_cases hj : p j
   · simp only [hj, dite_eq_left, Equiv.piEquivPiSubtypeProd_symm_apply]
-    have : Measurable fun (f : ∀ i : { x // p x }, X i.1) => f ⟨j, hj⟩ :=
-      measurable_pi_apply (X := fun i : {x // p x} => X i.1) ⟨j, hj⟩
+    have : Measurable fun (f : ∀ i : { x // p x }, X i.val) => f ⟨j, hj⟩ :=
+      measurable_pi_apply (X := fun i : {x // p x} => X i.val) ⟨j, hj⟩
     exact Measurable.comp this measurable_fst
   · simp only [hj, Equiv.piEquivPiSubtypeProd_symm_apply, dite_eq_right, not_false_iff]
-    have : Measurable fun (f : ∀ i : { x // ¬p x }, X i.1) => f ⟨j, hj⟩ :=
-      measurable_pi_apply (X := fun i : {x // ¬p x} => X i.1) ⟨j, hj⟩
+    have : Measurable fun (f : ∀ i : { x // ¬p x }, X i.val) => f ⟨j, hj⟩ :=
+      measurable_pi_apply (X := fun i : {x // ¬p x} => X i.val) ⟨j, hj⟩
     exact Measurable.comp this measurable_snd
 
 @[fun_prop]

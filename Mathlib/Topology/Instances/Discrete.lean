@@ -5,13 +5,18 @@ Authors: Rémy Degenne
 -/
 module
 
-public import Mathlib.Order.SuccPred.LinearLocallyFinite
 public import Mathlib.Topology.Order.Basic
+
+import Mathlib.Order.SuccPred.LinearLocallyFinite
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Instances related to the discrete topology
 
 We prove that the discrete topology is
+
 * first-countable,
 * second-countable for an encodable type,
 * equal to the order topology in linear orders which are also `PredOrder` and `SuccOrder`,
@@ -22,7 +27,6 @@ and `OrderTopology ℕ` become available.
 -/
 
 public section
-
 
 open Set TopologicalSpace Filter
 

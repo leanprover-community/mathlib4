@@ -132,7 +132,6 @@ theorem intrinsicClosure_singleton (x : P) : intrinsicClosure 𝕜 ({x} : Set P)
 Note that neither `intrinsicInterior` nor `intrinsicFrontier` is monotone.
 -/
 
-
 theorem intrinsicClosure_mono (h : s ⊆ t) : intrinsicClosure 𝕜 s ⊆ intrinsicClosure 𝕜 t := by
   refine image_subset_iff.2 fun x hx => ?_
   refine ⟨Set.inclusion (affineSpan_mono _ h) x, ?_, rfl⟩
@@ -352,15 +351,6 @@ theorem intrinsicClosure_image (φ : P →ᵃⁱ[𝕜] Q) (s : Set P) :
       (map_span φ.toAffineMap s).trans <| congrArg _ <| congrArg (· '' s) φ.coe_toAffineMap
   intrinsicClosure_image_of_homeomorph_affineSpan
     (fun [_] => e.toHomeomorph) (fun [_] => e.toHomeomorph.isHomeomorph) (fun [_] _ => rfl)
-
-@[deprecated intrinsicInterior_image (since := "2026-05-08")]
-alias image_intrinsicInterior := intrinsicInterior_image
-
-@[deprecated intrinsicFrontier_image (since := "2026-05-08")]
-alias image_intrinsicFrontier := intrinsicFrontier_image
-
-@[deprecated intrinsicClosure_image (since := "2026-05-08")]
-alias image_intrinsicClosure := intrinsicClosure_image
 
 end AffineIsometry
 

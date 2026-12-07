@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 public import Mathlib.GroupTheory.Subgroup.Center
 public import Mathlib.GroupTheory.Submonoid.Centralizer
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Centralizers of subgroups
 -/
@@ -105,7 +108,7 @@ instance characteristic_centralizer [hH : H.Characteristic] :
 
 @[to_additive]
 theorem le_centralizer_iff_isMulCommutative : K ≤ centralizer K ↔ IsMulCommutative K :=
-  ⟨fun h ↦ ⟨⟨fun x y ↦ Subtype.ext <| h y.2 x x.2⟩⟩,
+  ⟨fun h ↦ ⟨⟨fun x y ↦ Subtype.ext <| h y.property x x.property⟩⟩,
     fun _ x hx y hy ↦ congrArg Subtype.val <| mul_comm' ⟨y, hy⟩ ⟨x, hx⟩⟩
 
 variable (H)
@@ -136,9 +139,12 @@ theorem center_eq_iInf {s : Set G} (hs : closure s = ⊤) :
   rw [← centralizer_univ, ← coe_top, ← hs, centralizer_closure, centralizer_eq_iInf]
 
 @[to_additive]
-theorem center_eq_infi' {s : Set G} (hs : closure s = ⊤) :
+theorem center_eq_iInf' {s : Set G} (hs : closure s = ⊤) :
     center G = ⨅ g : s, centralizer {(g : G)} := by
   rw [center_eq_iInf hs, ← iInf_subtype'']
+
+@[to_additive (attr := deprecated (since := "2026-12-01"))]
+alias center_eq_infi' := center_eq_iInf'
 
 /-- If all the elements of a set `s` commute, then `closure s` is a commutative group. -/
 @[to_additive
@@ -181,7 +187,7 @@ theorem normalizer_singleton (g : G) : normalizer {g} = centralizer {g} := by
 /-- The conjugation action of `N(H)` on `H`. -/
 @[simps]
 instance : MulDistribMulAction (normalizer H : Subgroup G) H where
-  smul g h := ⟨g * h * g⁻¹, (g.2 h).mp h.2⟩
+  smul g h := ⟨g * h * g⁻¹, (g.property h).mp h.property⟩
   one_smul g := by simp [HSMul.hSMul]
   mul_smul := by simp [HSMul.hSMul, mul_assoc]
   smul_one := by simp [HSMul.hSMul]

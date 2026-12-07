@@ -28,7 +28,6 @@ lie algebra, lie submodule, lie ideal, lattice structure
 
 @[expose] public section
 
-
 universe u v w w₁ w₂
 
 section LieSubmodule
@@ -151,7 +150,6 @@ instance : LieRingModule L N where
   lie_add := by intro x m n; apply SetCoe.ext; apply lie_add
   leibniz_lie := by intro x y m; apply SetCoe.ext; apply leibniz_lie
 
-@[simp, norm_cast]
 theorem coe_zero : ((0 : N) : M) = (0 : M) :=
   rfl
 
@@ -159,15 +157,12 @@ theorem coe_zero : ((0 : N) : M) = (0 : M) :=
 theorem coe_add (m m' : N) : (↑(m + m') : M) = (m : M) + (m' : M) :=
   rfl
 
-@[simp, norm_cast]
 theorem coe_neg (m : N) : (↑(-m) : M) = -(m : M) :=
   rfl
 
-@[simp, norm_cast]
 theorem coe_sub (m m' : N) : (↑(m - m') : M) = (m : M) - (m' : M) :=
   rfl
 
-@[simp, norm_cast]
 theorem coe_smul (t : R) (m : N) : (↑(t • m) : M) = t • (m : M) :=
   rfl
 
@@ -582,7 +577,7 @@ def inclusion : N →ₗ⁅R,L⁆ N' where
 theorem coe_inclusion (m : N) : (inclusion h m : M) = m :=
   rfl
 
-theorem inclusion_apply (m : N) : inclusion h m = ⟨m.1, h m.2⟩ :=
+theorem inclusion_apply (m : N) : inclusion h m = ⟨m.val, h m.property⟩ :=
   rfl
 
 theorem inclusion_injective : Function.Injective (inclusion h) := fun x y ↦ by
@@ -853,7 +848,6 @@ Submodules. -/
 
 end LieSubmodule
 
-
 end LieSubmoduleMapAndComap
 
 namespace LieModuleHom
@@ -907,8 +901,11 @@ theorem coe_range : f.range = Set.range f :=
 theorem toSubmodule_range : f.range = LinearMap.range (f : M →ₗ[R] N) :=
   rfl
 
-@[simp]
 theorem mem_range (n : N) : n ∈ f.range ↔ ∃ m, f m = n :=
+  Iff.rfl
+
+@[simp]
+theorem mem_range' (n : N) : n ∈ f.range ↔ n ∈ Set.range ⇑f :=
   Iff.rfl
 
 @[simp]

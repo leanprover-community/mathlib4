@@ -294,9 +294,12 @@ def range : LieSubalgebra R L₂ :=
 theorem coe_range : (f.range : Set L₂) = Set.range f :=
   LinearMap.coe_range (f : L →ₗ[R] L₂)
 
-@[simp]
 theorem mem_range (x : L₂) : x ∈ f.range ↔ ∃ y : L, f y = x :=
   LinearMap.mem_range
+
+@[simp]
+theorem mem_range' (x : L₂) : x ∈ f.range ↔ x ∈ Set.range ⇑f :=
+  Iff.rfl
 
 theorem mem_range_self (x : L) : f x ∈ f.range :=
   LinearMap.mem_range_self (f : L →ₗ[R] L₂) x
@@ -564,7 +567,7 @@ def inclusion : K →ₗ⁅R⁆ K' :=
 theorem coe_inclusion (x : K) : (inclusion h x : L) = x :=
   rfl
 
-theorem inclusion_apply (x : K) : inclusion h x = ⟨x.1, h x.2⟩ :=
+theorem inclusion_apply (x : K) : inclusion h x = ⟨x.val, h x.property⟩ :=
   rfl
 
 theorem inclusion_injective : Function.Injective (inclusion h) := fun x y ↦ by

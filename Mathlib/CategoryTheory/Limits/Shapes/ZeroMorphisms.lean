@@ -5,10 +5,11 @@ Authors: Kim Morrison
 -/
 module
 
-public import Mathlib.Algebra.Notation.Pi.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Images
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
+
+import Mathlib.Algebra.Notation.Pi.Basic
 
 /-!
 # Zero morphisms and zero objects
@@ -27,7 +28,6 @@ zero object provides zero morphisms, as the unique morphisms factoring through t
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -523,7 +523,6 @@ instance isSplitEpi_prod_fst [HasZeroMorphisms C] {X Y : C} [HasLimit (pair X Y)
 instance isSplitEpi_prod_snd [HasZeroMorphisms C] {X Y : C} [HasLimit (pair X Y)] :
     IsSplitEpi (prod.snd : X ⨯ Y ⟶ Y) :=
   IsSplitEpi.mk' { section_ := prod.lift 0 (𝟙 Y) }
-
 
 section
 

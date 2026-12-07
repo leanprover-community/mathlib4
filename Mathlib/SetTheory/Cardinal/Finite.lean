@@ -9,6 +9,9 @@ public import Mathlib.Data.ENat.Pow
 public import Mathlib.Data.ZMod.Defs
 public import Mathlib.SetTheory.Cardinal.ToNat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite Cardinality Functions
 
@@ -273,7 +276,6 @@ lemma natCard_graphOn (s : Set α) (f : α → β) : Nat.card (s.graphOn f) = Na
   rw [← Nat.card_image_of_injOn fst_injOn_graph, image_fst_graphOn]
 
 end Set
-
 
 namespace ENat
 

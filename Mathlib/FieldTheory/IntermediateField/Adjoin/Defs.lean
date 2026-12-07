@@ -121,6 +121,18 @@ theorem top_toSubalgebra : (⊤ : IntermediateField F E).toSubalgebra = ⊤ :=
 theorem top_toSubfield : (⊤ : IntermediateField F E).toSubfield = ⊤ :=
   rfl
 
+@[simp]
+theorem toSubalgebra_eq_top {K : IntermediateField F E} : K.toSubalgebra = ⊤ ↔ K = ⊤ := by
+  rw [← top_toSubalgebra, toSubalgebra_inj]
+
+@[simp]
+theorem toSubalgebra_eq_bot {K : IntermediateField F E} : K.toSubalgebra = ⊥ ↔ K = ⊥ := by
+  rw [← bot_toSubalgebra, toSubalgebra_inj]
+
+@[simp]
+theorem toSubfield_eq_top {K : IntermediateField F E} : K.toSubfield = ⊤ ↔ K = ⊤ :=
+  toSubfield_injective.eq_iff' top_toSubfield
+
 @[simp, norm_cast]
 theorem coe_inf (S T : IntermediateField F E) : (↑(S ⊓ T) : Set E) = (S : Set E) ∩ T :=
   rfl
@@ -312,6 +324,34 @@ theorem _root_.AlgEquiv.fieldRange_eq_top (f : E ≃ₐ[F] K) :
     (f : E →ₐ[F] K).fieldRange = ⊤ :=
   AlgHom.fieldRange_eq_top.mpr f.surjective
 
+section fieldEqualizer
+
+variable {R : Type*} [Ring R] [Algebra F R]
+
+theorem _root_.AlgHom.adjoin_le_fieldEqualizer (φ₁ φ₂ : E →ₐ[F] R) {s : Set E} (h : s.EqOn φ₁ φ₂) :
+    adjoin F s ≤ φ₁.fieldEqualizer φ₂ :=
+  adjoin_le_iff.2 h
+
+@[simp]
+theorem _root_.AlgHom.fieldEqualizer_eq_top {φ ψ : E →ₐ[F] R} : φ.fieldEqualizer ψ = ⊤ ↔ φ = ψ := by
+  simp [IntermediateField.ext_iff, DFunLike.ext_iff]
+
+@[simp]
+theorem _root_.AlgHom.fieldEqualizer_self (φ : E →ₐ[F] R) : φ.fieldEqualizer φ = ⊤ := by simp
+
+/-- Two field morphisms fixing `F` are equal on `F⟮s⟯` iff they are equal on `s`. -/
+theorem _root_.AlgHom.eqOn_fieldAdjoin_iff {φ ψ : E →ₐ[F] R} {s : Set E} :
+    Set.EqOn φ ψ (adjoin F s) ↔ Set.EqOn φ ψ s := by
+  rw [← AlgHom.le_fieldEqualizer, adjoin_le_iff]
+  rfl
+
+theorem _root_.AlgHom.ext_of_fieldAdjoin_eq_top {s : Set E} (h : adjoin F s = ⊤) ⦃φ₁ φ₂ : E →ₐ[F] R⦄
+    (hs : s.EqOn φ₁ φ₂) : φ₁ = φ₂ := by
+  rw [← AlgHom.fieldEqualizer_eq_top, ← top_le_iff, ← h]
+  exact AlgHom.adjoin_le_fieldEqualizer φ₁ φ₂ hs
+
+end fieldEqualizer
+
 end Lattice
 
 section AdjoinDef
@@ -422,8 +462,8 @@ theorem lift_adjoin (K : IntermediateField F E) (S : Set K) :
   adjoin_map _ _ _
 
 theorem lift_adjoin_simple (K : IntermediateField F E) (α : K) :
-    lift (adjoin F {α}) = adjoin F {α.1} := by
-  simp [lift_adjoin, Set.image_singleton]
+    lift (adjoin F {α}) = adjoin F {α.val} := by
+  simp only [lift_adjoin, Set.image_singleton]
 
 @[simp]
 theorem lift_bot (K : IntermediateField F E) :
@@ -801,7 +841,7 @@ theorem extendScalars_self : extendScalars (le_refl F) = ⊥ := by
   rw [mem_extendScalars, IntermediateField.mem_bot]
   refine ⟨fun h ↦ ⟨⟨x, h⟩, rfl⟩, ?_⟩
   rintro ⟨y, rfl⟩
-  exact y.2
+  exact y.property
 
 @[simp]
 theorem extendScalars_top : extendScalars (le_top : F ≤ ⊤) = ⊤ :=

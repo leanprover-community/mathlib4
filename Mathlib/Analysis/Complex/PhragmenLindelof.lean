@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Asymptotics.SuperpolynomialDecay
 public import Mathlib.Analysis.Complex.AbsMax
 
+import Mathlib.Analysis.Calculus.FDeriv.Pow
+
 /-!
 # Phragmen-Lindelöf principle
 
@@ -56,7 +58,6 @@ namespace PhragmenLindelof
 /-!
 ### Auxiliary lemmas
 -/
-
 
 variable {E : Type*} [NormedAddCommGroup E]
 
@@ -631,7 +632,6 @@ theorem eqOn_quadrant_IV (hdf : DiffContOnCl ℂ f (Ioi 0 ×ℂ Iio 0))
 /-!
 ### Phragmen-Lindelöf principle in the right half-plane
 -/
-
 
 /-- **Phragmen-Lindelöf principle** in the right half-plane. Let `f : ℂ → E` be a function such that
 

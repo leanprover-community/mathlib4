@@ -63,11 +63,11 @@ Lattice inclusion (e.g. `≤` and `⊓`) is used rather than set notation (`⊆`
 `∈` is defined as membership of a non-unital subring's underlying set.
 
 ## Tags
+
 non-unital subring
 -/
 
 @[expose] public section
-
 
 universe u v w
 
@@ -96,7 +96,6 @@ protected theorem sum_mem {R : Type*} [NonUnitalNonAssocRing R] (s : NonUnitalSu
   sum_mem h
 
 /-! ## top -/
-
 
 /-- The non-unital subring `R` of the ring `R`. -/
 instance : Top (NonUnitalSubring R) :=
@@ -139,7 +138,6 @@ variable {R : Type u} {S : Type v} {T : Type*}
   (s : NonUnitalSubring R)
 
 /-! ## comap -/
-
 
 /-- The preimage of a `NonUnitalSubring` along a ring homomorphism is a `NonUnitalSubring`. -/
 def comap {R : Type u} {S : Type v} [NonUnitalNonAssocRing R] [NonUnitalNonAssocRing S]
@@ -224,8 +222,11 @@ def range {R : Type u} {S : Type v} [NonUnitalNonAssocRing R] [NonUnitalNonAssoc
 theorem coe_range : (f.range : Set S) = Set.range f :=
   rfl
 
-@[simp]
 theorem mem_range {f : R →ₙ+* S} {y : S} : y ∈ f.range ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+@[simp]
+theorem mem_range' {f : R →ₙ+* S} {y : S} : y ∈ f.range ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 theorem range_eq_map (f : R →ₙ+* S) : f.range = NonUnitalSubring.map f ⊤ := by ext; simp
@@ -251,7 +252,6 @@ section Order
 variable {R : Type u} [NonUnitalNonAssocRing R]
 
 /-! ## bot -/
-
 
 instance : Bot (NonUnitalSubring R) :=
   ⟨(0 : R →ₙ+* R).range⟩

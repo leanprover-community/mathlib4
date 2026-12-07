@@ -6,10 +6,12 @@ Authors: Thomas Browning
 module
 
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-public import Mathlib.Analysis.Normed.Unbundled.IsPowMulFaithful
+public import Mathlib.Analysis.Normed.Unbundled.IsPowMulTrivial
 public import Mathlib.Analysis.Normed.Unbundled.SeminormFromConst
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-public import Mathlib.Topology.Algebra.Module.FiniteDimension
+
+import Mathlib.Analysis.Normed.Unbundled.IsPowMulFaithful
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -26,7 +28,7 @@ In this file, we prove uniqueness of power-multiplicative norms over complete no
 
 open IntermediateField
 
-variable {K L : Type*} [NontriviallyNormedField K] [Field L] [Algebra K L] [Algebra.IsAlgebraic K L]
+variable {K L : Type*} [NormedField K] [Field L] [Algebra K L] [Algebra.IsAlgebraic K L]
 
 def AlgebraNorm.copy (_f : AlgebraNorm K L) (x : L) : Type _ := K⟮x⟯
 deriving Field, Algebra K
@@ -54,25 +56,32 @@ local instance (f : AlgebraNorm K L) (x : L) : NormedAlgebra K (f.copy x) where
 /-- Uniqueness of power-multiplicative norms over complete normed fields. -/
 public theorem IsPowMul.unique [CompleteSpace K] {f g : AlgebraNorm K L}
     (hf_pm : IsPowMul f) (hg_pm : IsPowMul g) : f = g := by
+  by_cases! hK : ∀ x : K, ‖x‖ ≤ 1
+  · ext x
+    by_cases hx : x = 0
+    · simp [hx]
+    · rw [f.eq_one_of_norm_le hK hf_pm hx, g.eq_one_of_norm_le hK hg_pm hx]
+  let : NontriviallyNormedField K := ⟨hK⟩
   refine eq_of_powMul_faithful f hf_pm g hg_pm fun x ↦ ?_
   let T₀ : g.copy x ≃ₗ[K] f.copy x := LinearEquiv.refl K K⟮x⟯
   let T : g.copy x ≃L[K] f.copy x := T₀.toContinuousLinearEquiv
   obtain ⟨C1, h1_pos, h1⟩ := T.symm.toContinuousLinearMap.bound
   obtain ⟨C2, h2_pos, h2⟩ := T.toContinuousLinearMap.bound
-  exact ⟨C2, C1, h2_pos, h1_pos, forall_and.mpr ⟨fun y ↦ h2 ⟨y, algebra_adjoin_le_adjoin K _ y.2⟩,
-    fun y ↦ h1 ⟨y, algebra_adjoin_le_adjoin K _ y.2⟩⟩⟩
+  exact ⟨C2, C1, h2_pos, h1_pos,
+    forall_and.mpr ⟨fun y ↦ h2 ⟨y, algebra_adjoin_le_adjoin K _ y.property⟩,
+      fun y ↦ h1 ⟨y, algebra_adjoin_le_adjoin K _ y.property⟩⟩⟩
 
 /-- Uniqueness of multiplicative algebra norms over complete normed fields. -/
 public theorem MulAlgebraNorm.unique [CompleteSpace K] (f g : MulAlgebraNorm K L) : f = g := by
   simpa [DFunLike.ext_iff] using
-    IsPowMul.unique (f := f.toAlgebraNorm) (g := g.toAlgebraNorm) f.isPowMul g.isPowMul
+    IsPowMul.unique (f := f.toAlgebraNorm) (g := g.toAlgebraNorm) (.ofHom f) (.ofHom g)
 
 /-- A power-multiplicative algebra norm over a complete normed field is multiplicative. -/
 @[expose]
 public def AlgebraNorm.toMulAlgebraNorm [CompleteSpace K] (f : AlgebraNorm K L) (hf : IsPowMul f) :
     MulAlgebraNorm K L where
   __ := f
-  map_one' := by simpa [map_ne_zero_iff_ne_zero, sq] using hf 1 one_le_two
+  map_one' := hf.map_one
   map_mul' x y := by
     by_cases hx : f x = 0
     · simp [eq_zero_of_map_eq_zero f hx]

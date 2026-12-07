@@ -34,7 +34,7 @@ Let `s` be a `Finset ι`, and `f : ι → β` a function.
 * `∑ (x ∈ s) (y ∈ t), f x y` is notation for `Finset.sum (s ×ˢ t) (fun ⟨x, y⟩ ↦ f x y)`.
 * Other supported binders: `x < n`, `x > n`, `x ≤ n`, `x ≥ n`, `x ≠ n`, `x ∉ s`, `x + y = n`
 
-## Implementation Notes
+## Implementation notes
 
 The first arguments in all definitions and lemmas is the codomain of the function of the big
 operator. This is necessary for the heuristic in `@[to_additive]`.
@@ -605,7 +605,6 @@ theorem sum_filter_count_eq_countP [DecidableEq ι] (p : ι → Prop) [Decidable
 
 open Multiset
 
-
 @[to_additive]
 theorem prod_mem_multiset [DecidableEq ι] (m : Multiset ι) (f : { x // x ∈ m } → M) (g : ι → M)
     (hfg : ∀ x, f x = g x) : ∏ x : { x // x ∈ m }, f x = ∏ x ∈ m.toFinset, g x := by
@@ -822,9 +821,7 @@ theorem Units.coe_prod [CommMonoid M] (f : α → Mˣ) (s : Finset α) :
     (↑(∏ i ∈ s, f i) : M) = ∏ i ∈ s, (f i : M) :=
   map_prod (Units.coeHom M) _ _
 
-
 /-! ### `Additive`, `Multiplicative` -/
-
 
 open Additive Multiplicative
 

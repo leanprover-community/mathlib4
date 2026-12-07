@@ -19,6 +19,7 @@ The classes `HasTerminal` and `HasInitial` and the associated notations for term
 objects are defined in `Terminal.lean`.
 
 ## References
+
 * [Stacks: Initial and final objects](https://stacks.math.columbia.edu/tag/002B)
 -/
 
@@ -296,7 +297,6 @@ diagram are isomorphisms, show the cone `coconeOfDiagramInitial` is a colimit. -
 def limitOfDiagramTerminal {X : J} (hX : IsTerminal X) (F : J ⥤ C)
     [∀ (i j : J) (f : i ⟶ j), IsIso (F.map f)] : IsLimit (coneOfDiagramTerminal hX F) where
   lift S := S.π.app _
-
 
 /-- Any morphism between terminal objects is an isomorphism. -/
 @[to_dual (reorder := hX hY) /-- Any morphism between initial objects is an isomorphism. -/]
