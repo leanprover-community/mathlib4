@@ -127,8 +127,11 @@ open scoped Topology
 /-- A set is called a neighborhood of `x` if it contains an open set around `x`. The set of all
 neighborhoods of `x` forms a filter, the neighborhood filter at `x`, is here defined as the
 infimum over the principal filters of all open sets containing `x`. -/
-irreducible_def nhds (x : X) : Filter X :=
+@[no_expose, wikidata Q3275652]
+def nhds (x : X) : Filter X :=
   ⨅ s ∈ { s : Set X | x ∈ s ∧ IsOpen s }, 𝓟 s
+
+alias nhds_def := nhds.eq_def
 
 @[inherit_doc]
 scoped[Topology] notation "𝓝" => nhds
@@ -256,7 +259,6 @@ def IsLocallyClosedAt (s : Set X) (x : X) : Prop :=
   ∃ U ∈ 𝓝 x, ∃ Z, IsClosed Z ∧ U ∩ s = U ∩ Z
 
 section Lim
-
 
 /-- If `f` is a filter, then `Filter.lim f` is a limit of the filter, if it exists. -/
 noncomputable def Filter.lim [Nonempty X] (f : Filter X) : X :=

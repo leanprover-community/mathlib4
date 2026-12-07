@@ -6,10 +6,11 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.Analysis.Calculus.LineDeriv.Measurable
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.MeasureTheory.Measure.Haar.Disintegration
+
 import Mathlib.Analysis.BoundedVariation
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
-public import Mathlib.MeasureTheory.Measure.Haar.Disintegration
+import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-!
 # Rademacher's theorem: a Lipschitz function is differentiable almost everywhere
@@ -61,7 +62,6 @@ namespace LipschitzWith
 This follows from the one-dimensional result that a Lipschitz function on `ℝ` has bounded
 variation, and is therefore ae differentiable, together with a Fubini argument.
 -/
-
 
 theorem memLp_lineDeriv (hf : LipschitzWith C f) (v : E) :
     MemLp (fun x ↦ lineDeriv ℝ f x v) ∞ μ :=

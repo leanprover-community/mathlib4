@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Topology.OpenPartialHomeomorph.Defs
+
 import Mathlib.Topology.OpenPartialHomeomorph.Continuity
 
 /-!
@@ -104,7 +105,6 @@ theorem HasStrictFDerivAt.of_comp_of_leftInverse
     HasStrictFDerivAt g (f'symm ∘L h') a :=
   HasFDerivAtFilter.of_comp_of_leftInverse (hgc.prodMap_nhds hgc) hf hh
     (hcomp.prodMap_nhds hcomp) hf'symm
-
 
 /-!
 ### Embedding

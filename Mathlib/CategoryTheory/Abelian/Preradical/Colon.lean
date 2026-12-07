@@ -5,9 +5,10 @@ Authors: Blake Farman
 -/
 module
 
-public import Mathlib.CategoryTheory.Abelian.Preradical.Basic
-public import Mathlib.CategoryTheory.Abelian.FunctorCategory
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
+public import Mathlib.CategoryTheory.Abelian.FunctorCategory
+public import Mathlib.CategoryTheory.Abelian.Preradical.Basic
+
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
 /-!
@@ -28,7 +29,7 @@ projection `Φ.π : 𝟭 C ⟶ Φ.quotient` along
 ## Main results
 
 * `isIso_toColon_iff` : The morphism `toColon Φ Ψ` is an isomorphism if and only if `Ψ` kills
-quotients in the sense that `Φ.quotient ⋙ Ψ.r` is the zero object.
+  quotients in the sense that `Φ.quotient ⋙ Ψ.r` is the zero object.
 
 ## References
 
@@ -77,7 +78,6 @@ noncomputable def shortComplex : ShortComplex (C ⥤ C) where
   f := Φ.ι
   g := Φ.π
 
-set_option backward.defeqAttrib.useBackward true in
 instance : Mono Φ.shortComplex.f := by dsimp; infer_instance
 instance : Epi Φ.shortComplex.g := by dsimp; infer_instance
 
