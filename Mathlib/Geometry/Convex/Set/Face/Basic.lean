@@ -1,12 +1,12 @@
 /-
-Copyright (c) 2025 Olivia Röhrig. All rights reserved.
+Copyright (c) 2026 Valentina Taylor Cerra, Mara Gruß, Olivia Röhrig, Martin Winter.
+All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Olivia Röhrig
+Authors: Valentina Taylor Cerra, Mara Gruß, Olivia Röhrig, Martin Winter
 -/
 module
 
 public import Mathlib.Geometry.Convex.Segment
-public import Mathlib.Geometry.Convex.Set.Basic
 
 /-!
 # Faces of sets
@@ -22,7 +22,8 @@ establishes basic properties of this relation.
 
 `IsFaceOf F C` does not require `C` to be convex, since this requirement would not restrict the set
 of faces. We do require `F` to be convex, since otherwise this set of "faces" would be closed under
-unions and hence not correspond to the expected mathematical object.
+unions and hence not correspond to the expected mathematical object. As a result, only convex sets
+are faces of themselves.
 
 -/
 
@@ -32,11 +33,12 @@ open Function Convexity
 
 namespace Convexity
 
-variable {R M N : Type*}
+variable {R X Y : Type*}
 
 section Semiring
 
-variable [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] [ConvexSpace R M] [ConvexSpace R N]
+variable [Semiring R] [PartialOrder R] [IsStrictOrderedRing R]
+variable [ConvexSpace R X] [ConvexSpace R Y]
 
 variable (R) in
 /-- A convex subset `F` of a set `C` is a face of `C` iff whenever a point of `F` lies in the open
@@ -44,28 +46,28 @@ segment between two points `x, y ∈ C`, both `x` and `y` lie in `F`.
 
 The condition is stated for the left endpoint only; the right endpoint follows from `Ioo_symm`. -/
 @[mk_iff]
-structure IsFaceOf (F C : Set M) : Prop where
+structure IsFaceOf (F C : Set X) : Prop where
   isConvexSet : IsConvexSet R F
   le : F ⊆ C
-  left_mem_of_mem_Ioo {x y z : M} : x ∈ C → y ∈ C → z ∈ F → z ∈ Ioo R x y → x ∈ F
+  left_mem_of_mem_Ioo {x y z : X} : x ∈ C → y ∈ C → z ∈ F → z ∈ Ioo R x y → x ∈ F
 
-variable {C C₁ C₂ F F₁ F₂ : Set M}
+variable {C C₁ C₂ F F₁ F₂ : Set X}
 
 namespace IsFaceOf
 
 /-- A convex set `C` is a face of itself. -/
 @[refl, simp]
-protected theorem refl {C : Set M} (h : IsConvexSet R C) : IsFaceOf R C C :=
+protected theorem refl {C : Set X} (h : IsConvexSet R C) : IsFaceOf R C C :=
   ⟨h, fun _ a ↦ a, fun hx _ _ _ ↦ hx⟩
 
 /-- A face of a set is a face of another if and only if they are contained in each other. -/
 theorem isFaceOf_iff_le (h₁ : IsFaceOf R F₁ C) (h₂ : IsFaceOf R F₂ C) :
     IsFaceOf R F₁ F₂ ↔ F₁ ⊆ F₂ :=
   ⟨IsFaceOf.le, fun h ↦ ⟨h₁.isConvexSet, h,
-    fun hx hy hz hs↦ h₁.left_mem_of_mem_Ioo (h₂.le hx) (h₂.le hy) hz hs⟩⟩
+    fun hx hy hz hs ↦ h₁.left_mem_of_mem_Ioo (h₂.le hx) (h₂.le hy) hz hs⟩⟩
 
 /-- The empty set is a face of every set. -/
-protected theorem empty {C : Set M} : IsFaceOf R ∅ C :=
+protected theorem empty {C : Set X} : IsFaceOf R ∅ C :=
   ⟨IsConvexSet.empty, Set.empty_subset C, fun _ _ h _ ↦ h⟩
 
 /-- The intersection of two faces of two sets is a face of the intersection of the sets. -/
@@ -87,7 +89,7 @@ theorem inf_left (h₁ : IsFaceOf R F₁ C) (h₂ : IsFaceOf R F₂ C) : IsFaceO
 theorem inf_right (h₁ : IsFaceOf R F C₁) (h₂ : IsFaceOf R F C₂) : IsFaceOf R F (C₁ ∩ C₂) :=
   inf_idem F ▸ IsFaceOf.inf h₁ h₂
 
-protected theorem sInf {F : Set (Set M)} (hne : F.Nonempty) (h : ∀ f ∈ F, IsFaceOf R f C) :
+protected theorem sInf {F : Set (Set X)} (hne : F.Nonempty) (h : ∀ f ∈ F, IsFaceOf R f C) :
     IsFaceOf R (sInf F) C where
   isConvexSet := IsConvexSet.sInter (fun f hf ↦ (h f hf).isConvexSet)
   le := by
@@ -98,7 +100,7 @@ protected theorem sInf {F : Set (Set M)} (hne : F.Nonempty) (h : ∀ f ∈ F, Is
     rw [Set.sInf_eq_sInter, Set.mem_sInter] at hz ⊢
     exact fun f hf ↦ (h f hf).left_mem_of_mem_Ioo hx hy (hz f hf) hseg
 
-protected theorem sInf' (hc : IsConvexSet R C) {F : Set (Set M)} (h : ∀ f ∈ F, IsFaceOf R f C) :
+protected theorem sInf' (hc : IsConvexSet R C) {F : Set (Set X)} (h : ∀ f ∈ F, IsFaceOf R f C) :
     IsFaceOf R (C ∩ sInf F) C := by
   by_cases hF : F.Nonempty
   · exact inf_left (.refl hc) <| .sInf hF h
@@ -115,10 +117,10 @@ protected theorem trans (h₁ : IsFaceOf R F₂ F₁) (h₂ : IsFaceOf R F₁ C)
 
 section Map
 
-variable {C₁ F₁ : Set M} {C₂ F₂ : Set N}
+variable {C₁ F₁ : Set X} {C₂ F₂ : Set Y}
 
 /- The image of a face under an injective affine map is a face of the image. -/
-theorem map {φ : M → N} (hφ : IsAffineMap R φ) (hinj : Injective φ)
+theorem map {φ : X → Y} (hφ : IsAffineMap R φ) (hinj : Injective φ)
     (hF : IsFaceOf R F₁ C₁) : IsFaceOf R (φ '' F₁) (φ '' C₁) where
   isConvexSet := IsConvexSet.image hφ hF.isConvexSet
   le := Set.image_mono hF.le
@@ -128,7 +130,7 @@ theorem map {φ : M → N} (hφ : IsAffineMap R φ) (hinj : Injective φ)
     simpa [hφ.map_convexCombPair] using hcomb
 
 /- The preimage of a face is a face of the preimage. -/
-theorem preimage {φ : M → N} (hφ : IsAffineMap R φ) (hF : IsFaceOf R F₂ C₂) :
+theorem preimage {φ : X → Y} (hφ : IsAffineMap R φ) (hF : IsFaceOf R F₂ C₂) :
     IsFaceOf R (φ ⁻¹' F₂) (φ ⁻¹' C₂) where
   isConvexSet := IsConvexSet.preimage hφ hF.isConvexSet
   le := Set.preimage_mono hF.le
@@ -137,12 +139,12 @@ theorem preimage {φ : M → N} (hφ : IsAffineMap R φ) (hF : IsFaceOf R F₂ C
     refine hF.left_mem_of_mem_Ioo hx hy hz ⟨a, b, ha, hb, hab, ?_⟩
     exact hcomb ▸ (hφ.map_convexCombPair ha.le hb.le hab x y).symm
 
-theorem of_map_injective {φ : M → N} (hφ : IsAffineMap R φ) (hinj : Injective φ)
+theorem of_map_injective {φ : X → Y} (hφ : IsAffineMap R φ) (hinj : Injective φ)
     (hF : IsFaceOf R (φ '' F₁) (φ '' C₁)) : IsFaceOf R F₁ C₁ := by
   have h' := IsFaceOf.preimage hφ hF
   rwa [Set.preimage_image_eq _ hinj, Set.preimage_image_eq _ hinj] at h'
 
-theorem of_preimage_surjective {φ : M → N} (hφ : IsAffineMap R φ) (hsurj : Function.Surjective φ)
+theorem of_preimage_surjective {φ : X → Y} (hφ : IsAffineMap R φ) (hsurj : Function.Surjective φ)
     (hc : IsFaceOf R (φ ⁻¹' F₂) (φ ⁻¹' C₂)) : IsFaceOf R F₂ C₂ := by
   have hcv := IsConvexSet.image hφ hc.isConvexSet
   rw [Set.image_preimage_eq _ hsurj] at hcv
@@ -161,14 +163,14 @@ end IsFaceOf
 
 /- `F` is a face of `C` iff the image of `F` is a face of the image of `C` under an injective affine
 map -/
-theorem isFaceOf_map_iff {φ : M → N} (hφ : IsAffineMap R φ) (hinj : Injective φ) :
+theorem isFaceOf_map_iff {φ : X → Y} (hφ : IsAffineMap R φ) (hinj : Injective φ) :
     IsFaceOf R (φ '' F₁) (φ '' C₁) ↔ IsFaceOf R F₁ C₁ :=
   ⟨IsFaceOf.of_map_injective hφ hinj, IsFaceOf.map hφ hinj⟩
 
-variable {C₂ F₂ : Set N} in
+variable {C₂ F₂ : Set Y} in
 /-- The preimage of a set `F` under a surjective affine map is a face of the
 preimage of another set `F` if and only if `F` is a face of `C`. -/
-theorem isFaceOf_preimage_iff {φ : M → N} (hφ : IsAffineMap R φ) (hsurj : Function.Surjective φ) :
+theorem isFaceOf_preimage_iff {φ : X → Y} (hφ : IsAffineMap R φ) (hsurj : Function.Surjective φ) :
     IsFaceOf R (φ ⁻¹' F₂) (φ ⁻¹' C₂) ↔ IsFaceOf R F₂ C₂ :=
   ⟨IsFaceOf.of_preimage_surjective hφ hsurj, IsFaceOf.preimage hφ⟩
 
@@ -177,7 +179,7 @@ namespace IsFaceOf
 section Prod
 
 /-- The product of two faces of two sets is a face of the product of the sets. -/
-protected theorem prod {C₁ F₁ : Set M} {C₂ F₂ : Set N}
+protected theorem prod {C₁ F₁ : Set X} {C₂ F₂ : Set Y}
     (hF₁ : IsFaceOf R F₁ C₁) (hF₂ : IsFaceOf R F₂ C₂) : IsFaceOf R (F₁ ×ˢ F₂) (C₁ ×ˢ C₂) where
   isConvexSet := IsConvexSet.prod hF₁.isConvexSet hF₂.isConvexSet
   le := fun x hx ↦ by simpa [Set.mem_prod] using ⟨hF₁.le hx.1, hF₂.le hx.2⟩
@@ -189,7 +191,7 @@ protected theorem prod {C₁ F₁ : Set M} {C₂ F₂ : Set N}
 
 /-- The projection of a face of a product set onto the first component is a face of the
 projection of the product set onto the first component. -/
-protected theorem fst {C₁ : Set M} {C₂ : Set N} {F : Set (M × N)}
+protected theorem fst {C₁ : Set X} {C₂ : Set Y} {F : Set (X × Y)}
     (hF : IsFaceOf R F (C₁ ×ˢ C₂)) : IsFaceOf R (Prod.fst '' F) C₁ where
   isConvexSet := IsConvexSet.image Prod.isAffineMap_fst hF.isConvexSet
   le := by
@@ -204,7 +206,7 @@ protected theorem fst {C₁ : Set M} {C₂ : Set N} {F : Set (M × N)}
 
 /-- The projection of a face of a product set onto the second component is a face of the
 projection of the product set onto the second component. -/
-protected theorem snd {C₁ : Set M} {C₂ : Set N} {F : Set (M × N)}
+protected theorem snd {C₁ : Set X} {C₂ : Set Y} {F : Set (X × Y)}
     (hF : IsFaceOf R F (C₁ ×ˢ C₂)) : IsFaceOf R (Prod.snd '' F) C₂ := by
   have := hF.map (φ := Prod.swap) ((Prod.isAffineMap_snd).prodMk (Prod.isAffineMap_fst))
     Prod.swap_injective
