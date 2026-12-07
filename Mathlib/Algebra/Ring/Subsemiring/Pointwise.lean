@@ -23,12 +23,21 @@ and `Mathlib/Algebra/Ring/Submonoid/Pointwise.lean`. Where possible, try to keep
 
 @[expose] public section
 
-
 open Set
 
 variable {M R : Type*}
 
 namespace Subsemiring
+
+section NonAssocSemiring
+
+variable [NonAssocSemiring R]
+
+theorem coe_iSup_eq_iUnion_finset_coe_biSup {ι : Type*} (S : ι → Subsemiring R) :
+    ((⨆ i, S i : Subsemiring R) : Set R) = ⋃ s : Finset ι, (⨆ i ∈ s, S i : Subsemiring R) := by
+  rw [iSup_eq_iSup_finset, coe_iSup_of_directed <| Monotone.directed_le fun _ _ ↦ biSup_mono]
+
+end NonAssocSemiring
 
 section Monoid
 
@@ -116,7 +125,6 @@ theorem subset_pointwise_smul_iff {a : M} {S T : Subsemiring R} : S ≤ a • T 
   subset_smul_set_iff
 
 /-! TODO: add `equiv_smul` like we have for subgroup. -/
-
 
 end Group
 

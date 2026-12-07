@@ -6,7 +6,8 @@ Authors: Fox Thomson, Yaël Dillies, Anthony DeRossi
 module
 
 public import Mathlib.Computability.NFA
-public import Mathlib.Data.List.ReduceOption
+
+import Mathlib.Data.List.ReduceOption
 
 /-!
 # Epsilon Nondeterministic Finite Automata
@@ -20,7 +21,6 @@ supplied for true `εNFA`'s.
 -/
 
 @[expose] public section
-
 
 open Set
 
@@ -63,7 +63,7 @@ def εClosure (S : Set σ) : Set σ := {s | MemεClosure M S s}
 
 @[simp] lemma subset_εClosure (S : Set σ) : S ⊆ M.εClosure S := MemεClosure.base
 
-@[deprecated subset_εClosure (since := "2026-07-07")]
+@[deprecated subset_εClosure +typeChanged (since := "2026-07-07")]
 lemma εClosure.base (s : σ) (hs : s ∈ S) : s ∈ M.εClosure S := M.subset_εClosure S hs
 
 lemma mem_εClosure_of_mem_step (hts : t ∈ M.step s none) (hs : s ∈ M.εClosure S) :
@@ -295,7 +295,6 @@ theorem mem_accepts_iff_exists_path {x : List α} :
 
 /-! ### Conversions between `εNFA` and `NFA` -/
 
-
 /-- `M.toNFA` is an `NFA` constructed from an `εNFA` `M`. -/
 def toNFA : NFA α σ where
   step S a := M.εClosure (M.step S a)
@@ -353,7 +352,6 @@ theorem toεNFA_correct (M : NFA α σ) : M.toεNFA.accepts = M.accepts := by
 end NFA
 
 /-! ### Regex-like operations -/
-
 
 namespace εNFA
 

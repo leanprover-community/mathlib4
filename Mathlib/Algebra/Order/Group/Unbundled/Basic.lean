@@ -5,15 +5,17 @@ Authors: Jeremy Avigad, Leonardo de Moura, Mario Carneiro, Johannes Hölzl
 -/
 module
 
-public import Mathlib.Algebra.Order.Monoid.Unbundled.Basic
 public import Mathlib.Algebra.Order.Sub.Defs
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Ordered groups
 
 This file develops the basics of unbundled ordered groups.
 
-## Implementation details
+## Implementation notes
 
 Unfortunately, the number of `'` appended to lemmas in this file
 may differ between the multiplicative and the additive version of a lemma.
@@ -222,7 +224,7 @@ alias ⟨_, sub_le_self⟩ := sub_le_self_iff
 
 variable [MulRightMono α]
 
-@[to_additive (attr := simp)]
+@[to_additive (attr := simp, to_dual self)]
 theorem inv_le_inv_iff : a⁻¹ ≤ b⁻¹ ↔ b ≤ a := by
   rw [← mul_le_mul_iff_left a, ← mul_le_mul_iff_right b]
   simp
@@ -248,7 +250,7 @@ alias ⟨_, sub_lt_self⟩ := sub_lt_self_iff
 
 variable [MulRightStrictMono α]
 
-@[to_additive (attr := simp)]
+@[to_additive (attr := simp, to_dual self)]
 theorem inv_lt_inv_iff : a⁻¹ < b⁻¹ ↔ b < a := by
   rw [← mul_lt_mul_iff_left a, ← mul_lt_mul_iff_right b]
   simp

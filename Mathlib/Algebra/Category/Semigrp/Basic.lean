@@ -5,15 +5,20 @@ Authors: Julian Kuelshammer
 -/
 module
 
-public import Mathlib.Algebra.PEmptyInstances
 public import Mathlib.Algebra.Group.Equiv.Defs
 public import Mathlib.CategoryTheory.ConcreteCategory.Forget
-public import Mathlib.CategoryTheory.Functor.ReflectsIso.Basic
+public import Mathlib.CategoryTheory.ConcreteCategory.Notation
+
+import Mathlib.Algebra.Group.Semigroup
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Category instances for `Mul`, `Add`, `Semigroup` and `AddSemigroup`
 
 We introduce the bundled categories:
+
 * `MagmaCat`
 * `AddMagmaCat`
 * `Semigrp`
@@ -30,7 +35,6 @@ This closely follows `Mathlib/Algebra/Category/MonCat/Basic.lean`.
 -/
 
 @[expose] public section
-
 
 universe u v
 
@@ -67,6 +71,20 @@ attribute [coe] AddMagmaCat.carrier MagmaCat.carrier
 abbrev of (M : Type u) [Mul M] : MagmaCat := ⟨M⟩
 
 end MagmaCat
+
+section Notation
+
+open Lean.PrettyPrinter.Delaborator
+
+/-- This prints `AddMagmaCat.of X` as `↧X`. -/
+@[app_delab AddMagmaCat.of]
+meta def AddMagmaCat.delabOf : Delab := CategoryTheory.delabOf
+
+/-- This prints `MagmaCat.of X` as `↧X`. -/
+@[app_delab MagmaCat.of]
+meta def MagmaCat.delabOf : Delab := CategoryTheory.delabOf
+
+end Notation
 
 /-- The type of morphisms in `AddMagmaCat R`. -/
 @[ext]
@@ -117,10 +135,10 @@ initialize_simps_projections AddMagmaCat.Hom (hom' → hom)
 The results below duplicate the `ConcreteCategory` simp lemmas, but we can keep them for `dsimp`.
 -/
 
-@[to_additive (attr := simp)]
+@[to_additive]
 lemma coe_id {X : MagmaCat} : (𝟙 X : X → X) = id := rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 lemma coe_comp {X Y Z : MagmaCat} {f : X ⟶ Y} {g : Y ⟶ Z} : (f ≫ g : X → Z) = g ∘ f := rfl
 
 @[to_additive (attr := ext)]
@@ -180,14 +198,14 @@ lemma inv_hom_apply {M N : MagmaCat} (e : M ≅ N) (x : M) : e.inv (e.hom x) = x
 lemma hom_inv_apply {M N : MagmaCat} (e : M ≅ N) (s : N) : e.hom (e.inv s) = s := by
   simp
 
-@[to_additive (attr := simp)]
+@[to_additive]
 lemma mulEquiv_coe_eq {X Y : Type _} [Mul X] [Mul Y] (e : X ≃* Y) :
     (ofHom (e : X →ₙ* Y)).hom = ↑e :=
   rfl
 
 @[to_additive]
 instance : Inhabited MagmaCat :=
-  ⟨MagmaCat.of PEmpty⟩
+  ⟨↧PEmpty⟩
 
 end MagmaCat
 
@@ -222,6 +240,20 @@ attribute [coe] AddSemigrp.carrier Semigrp.carrier
 abbrev of (M : Type u) [Semigroup M] : Semigrp := ⟨M⟩
 
 end Semigrp
+
+section Notation
+
+open Lean.PrettyPrinter.Delaborator
+
+/-- This prints `AddSemigrp.of X` as `↧X`. -/
+@[app_delab AddSemigrp.of]
+meta def AddSemigrp.delabOf : Delab := CategoryTheory.delabOf
+
+/-- This prints `Semigrp.of X` as `↧X`. -/
+@[app_delab Semigrp.of]
+meta def Semigrp.delabOf : Delab := CategoryTheory.delabOf
+
+end Notation
 
 /-- The type of morphisms in `AddSemigrp R`. -/
 @[ext]
@@ -272,10 +304,10 @@ initialize_simps_projections AddSemigrp.Hom (hom' → hom)
 The results below duplicate the `ConcreteCategory` simp lemmas, but we can keep them for `dsimp`.
 -/
 
-@[to_additive (attr := simp)]
+@[to_additive]
 lemma coe_id {X : Semigrp} : (𝟙 X : X → X) = id := rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 lemma coe_comp {X Y Z : Semigrp} {f : X ⟶ Y} {g : Y ⟶ Z} : (f ≫ g : X → Z) = g ∘ f := rfl
 
 @[to_additive (attr := ext)]
@@ -336,19 +368,19 @@ lemma inv_hom_apply {X Y : Semigrp} (e : X ≅ Y) (x : X) : e.inv (e.hom x) = x 
 lemma hom_inv_apply {X Y : Semigrp} (e : X ≅ Y) (s : Y) : e.hom (e.inv s) = s := by
   simp
 
-@[to_additive (attr := simp)]
+@[to_additive]
 lemma mulEquiv_coe_eq {X Y : Type _} [Semigroup X] [Semigroup Y] (e : X ≃* Y) :
     (ofHom (e : X →ₙ* Y)).hom = ↑e :=
   rfl
 
 @[to_additive]
 instance : Inhabited Semigrp :=
-  ⟨Semigrp.of PEmpty⟩
+  ⟨↧PEmpty⟩
 
 @[to_additive]
 instance hasForgetToMagmaCat : HasForget₂ Semigrp MagmaCat where
   forget₂ :=
-    { obj R := MagmaCat.of R
+    { obj R := ↧R
       map f := MagmaCat.ofHom f.hom }
 
 end Semigrp

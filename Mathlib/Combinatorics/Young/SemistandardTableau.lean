@@ -25,7 +25,6 @@ An example of an SSYT of shape `μ = [4, 2, 1]` is:
 We represent a semistandard Young tableau as a function `ℕ → ℕ → ℕ`, which is required to be zero
 for all pairs `(i, j) ∉ μ` and to satisfy the row-weak and column-strict conditions on `μ`.
 
-
 ## Main definitions
 
 - `SemistandardYoungTableau (μ : YoungDiagram)`: semistandard Young tableaux of shape `μ`. There is
@@ -41,11 +40,9 @@ Semistandard Young tableau
 ## References
 
 <https://en.wikipedia.org/wiki/Young_tableau>
-
 -/
 
 @[expose] public section
-
 
 /-- A semistandard Young tableau is a filling of the cells of a Young diagram by natural
 numbers, such that the entries in each row are weakly increasing (left to right), and the entries
@@ -65,6 +62,7 @@ structure SemistandardYoungTableau (μ : YoungDiagram) where
 
 namespace SemistandardYoungTableau
 
+@[macro_inline]
 instance instFunLike {μ : YoungDiagram} : FunLike (SemistandardYoungTableau μ) ℕ (ℕ → ℕ) where
   coe := SemistandardYoungTableau.entry
   coe_injective T T' h := by

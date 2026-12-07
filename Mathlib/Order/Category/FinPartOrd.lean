@@ -23,11 +23,9 @@ bounded.
 
 @[expose] public section
 
-
 universe u v
 
 open CategoryTheory
-
 
 /-- The category of finite partial orders with monotone functions. -/
 structure FinPartOrd extends PartOrd where
@@ -47,6 +45,11 @@ attribute [instance] FinPartOrd.isFintype
 abbrev of (α : Type*) [PartialOrder α] [Fintype α] : FinPartOrd where
   carrier := α
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `FinPartOrd.of X` as `↧X`. -/
+@[app_delab FinPartOrd.of]
+meta def delabOf : Delab := CategoryTheory.delabOf
+
 instance : Inhabited FinPartOrd :=
   ⟨of PUnit⟩
 
@@ -60,7 +63,7 @@ instance hasForgetToPartOrd : HasForget₂ FinPartOrd PartOrd :=
   inferInstanceAs <| HasForget₂ (InducedCategory _ toPartOrd) _
 
 instance hasForgetToFintype : HasForget₂ FinPartOrd FintypeCat where
-  forget₂.obj X := .of X
+  forget₂.obj X := ↧X
   forget₂.map f := FintypeCat.homMk f.hom
 
 /-- Typecheck a `OrderHom` as a morphism in `FinPartOrd`. -/
@@ -99,8 +102,8 @@ lemma ofHom_hom_hom {X Y : FinPartOrd} (f : X ⟶ Y) :
 /-- Constructs an isomorphism of finite partial orders from an order isomorphism between them. -/
 @[simps]
 def Iso.mk {α β : FinPartOrd.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toOrderHom
+  inv := ofHom e.symm.toOrderHom
 
 /-- `OrderDual` as a functor. -/
 @[simps map]

@@ -7,9 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Category.Cat
 public import Mathlib.CategoryTheory.Category.Preorder
-public import Mathlib.CategoryTheory.ConcreteCategory.Forget
-public import Mathlib.Order.Hom.Basic
-public import Mathlib.Order.CompleteBooleanAlgebra
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Category of preorders
@@ -18,7 +18,6 @@ This defines `Preord`, the category of preorders with monotone maps.
 -/
 
 @[expose] public section
-
 
 universe u
 
@@ -37,6 +36,11 @@ attribute [instance] Preord.str
 initialize_simps_projections Preord (carrier → coe, -str)
 
 namespace Preord
+
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `Preord.of X` as `↧X`. -/
+@[app_delab Preord.of]
+meta def delabOf : Delab := CategoryTheory.delabOf
 
 instance : CoeSort Preord (Type u) :=
   ⟨Preord.carrier⟩
@@ -138,8 +142,8 @@ instance : Inhabited Preord :=
 /-- Constructs an equivalence between preorders from an order isomorphism between them. -/
 @[simps]
 def Iso.mk {α β : Preord.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toOrderHom
+  inv := ofHom e.symm.toOrderHom
 
 /-- `OrderDual` as a functor. -/
 @[simps map]
@@ -161,7 +165,7 @@ end Preord
 -/
 @[simps]
 def preordToCat : Preord.{u} ⥤ Cat where
-  obj X := .of X.1
+  obj X := ↧X.carrier
   map f := f.hom.monotone.functor.toCatHom
 
 instance : preordToCat.{u}.Faithful where

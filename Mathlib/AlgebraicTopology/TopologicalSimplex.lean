@@ -9,6 +9,9 @@ public import Mathlib.AlgebraicTopology.SimplicialObject.Basic
 public import Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
 public import Mathlib.Topology.Category.TopCat.ULift
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topological simplices
 
@@ -31,7 +34,7 @@ namespace SimplexCategory
 associating the topological `n`-simplex to `⦋n⦌ : SimplexCategory`. -/
 @[simps obj map, implicit_reducible]
 noncomputable def toTop₀ : CosimplicialObject TopCat.{0} where
-  obj n := TopCat.of (StdSimplex ℝ (Fin (n.len + 1)))
+  obj n := ↧(StdSimplex ℝ (Fin (n.len + 1)))
   map f := TopCat.ofHom ⟨_, StdSimplex.continuous_map ℝ f⟩
   map_comp f g := by
     ext : 1
@@ -44,7 +47,6 @@ associating the topological `n`-simplex to `⦋n⦌ : SimplexCategory`. -/
 noncomputable def toTop : SimplexCategory ⥤ TopCat.{u} :=
   toTop₀ ⋙ TopCat.uliftFunctor
 
-set_option backward.defeqAttrib.useBackward true in
 instance (n : SimplexCategory) : Nonempty (toTop₀.obj n) := by dsimp; infer_instance
 
 instance (n : SimplexCategory) : Nonempty (toTop.{u}.obj n) := inferInstanceAs (Nonempty (ULift _))
@@ -53,8 +55,6 @@ noncomputable instance : Unique (toTop₀.obj ⦋0⦌) := inferInstanceAs (Uniqu
 
 noncomputable instance : Unique (toTop.{u}.obj ⦋0⦌) := inferInstanceAs (Unique (ULift _))
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 instance (n : SimplexCategory) : PathConnectedSpace (toTop₀.obj n) := by dsimp; infer_instance
 
 instance (n : SimplexCategory) : PathConnectedSpace (toTop.{u}.obj n) :=

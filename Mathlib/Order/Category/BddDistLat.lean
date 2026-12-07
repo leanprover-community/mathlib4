@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.Category.BddLat
 public import Mathlib.Order.Category.DistLat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of bounded distributive lattices
 
@@ -18,7 +21,6 @@ being a lattice is understood to entail having a bottom and a top element.
 -/
 
 @[expose] public section
-
 
 universe u
 
@@ -44,6 +46,11 @@ attribute [instance] BddDistLat.isBoundedOrder
 /-- Construct a bundled `BddDistLat` from a `BoundedOrder` `DistribLattice`. -/
 abbrev of (α : Type*) [DistribLattice α] [BoundedOrder α] : BddDistLat where
   carrier := α
+
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `BddDistLat.of X` as `↧X`. -/
+@[app_delab BddDistLat.of]
+meta def delabOf : Delab := CategoryTheory.delabOf
 
 theorem coe_of (α : Type*) [DistribLattice α] [BoundedOrder α] : ↥(of α) = α :=
   rfl
@@ -85,13 +92,10 @@ initialize_simps_projections Hom (hom' → hom)
 The results below duplicate the `ConcreteCategory` simp lemmas, but we can keep them for `dsimp`.
 -/
 
-@[simp]
 lemma coe_id {X : BddDistLat} : (𝟙 X : X → X) = id := rfl
 
-@[simp]
 lemma coe_comp {X Y Z : BddDistLat} {f : X ⟶ Y} {g : Y ⟶ Z} : (f ≫ g : X → Z) = g ∘ f := rfl
 
-@[simp]
 lemma forget_map {X Y : BddDistLat} (f : X ⟶ Y) :
     (forget BddDistLat).map f = (f : _ → _) := rfl
 
@@ -155,18 +159,18 @@ instance : Inhabited BddDistLat :=
 
 /-- Turn a `BddDistLat` into a `BddLat` by forgetting it is distributive. -/
 def toBddLat (X : BddDistLat) : BddLat :=
-  .of X
+  ↧X
 
 @[simp]
 theorem coe_toBddLat (X : BddDistLat) : ↥X.toBddLat = ↥X :=
   rfl
 
 instance hasForgetToDistLat : HasForget₂ BddDistLat DistLat where
-  forget₂.obj X := .of X
+  forget₂.obj X := ↧X
   forget₂.map f := DistLat.ofHom f.hom.toLatticeHom
 
 instance hasForgetToBddLat : HasForget₂ BddDistLat BddLat where
-  forget₂.obj X := .of X
+  forget₂.obj X := ↧X
   forget₂.map f := BddLat.ofHom f.hom
 
 theorem forget_bddLat_lat_eq_forget_distLat_lat :
@@ -178,8 +182,8 @@ theorem forget_bddLat_lat_eq_forget_distLat_lat :
 between them. -/
 @[simps]
 def Iso.mk {α β : BddDistLat.{u}} (e : α ≃o β) : α ≅ β where
-  hom := BddDistLat.ofHom e
-  inv := BddDistLat.ofHom e.symm
+  hom := BddDistLat.ofHom e.toBoundedLatticeHom
+  inv := BddDistLat.ofHom e.symm.toBoundedLatticeHom
 
 /-- `OrderDual` as a functor. -/
 @[simps map]

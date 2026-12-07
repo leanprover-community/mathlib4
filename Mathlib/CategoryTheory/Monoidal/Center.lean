@@ -6,7 +6,6 @@ Authors: Kim Morrison
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
-public import Mathlib.CategoryTheory.Functor.ReflectsIso.Basic
 
 /-!
 # Half braidings and the Drinfeld center of a monoidal category
@@ -32,7 +31,6 @@ In this file, we take the second approach using the monoidal composition `⊗≫
 -/
 
 @[expose] public section
-
 
 universe v v₁ v₂ v₃ u u₁ u₂ u₃
 

@@ -5,9 +5,12 @@ Authors: Johan Commelin
 -/
 module
 
-public import Mathlib.Order.Antisymmetrization
-public import Mathlib.Order.Category.Preord
 public import Mathlib.CategoryTheory.Adjunction.Basic
+public import Mathlib.CategoryTheory.ConcreteCategory.Forget
+public import Mathlib.Order.Category.Preord
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Category of partial orders
@@ -34,6 +37,11 @@ attribute [instance] PartOrd.str
 initialize_simps_projections PartOrd (carrier → coe, -str)
 
 namespace PartOrd
+
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `PartOrd.of X` as `↧X`. -/
+@[app_delab PartOrd.of]
+meta def delabOf : Delab := CategoryTheory.delabOf
 
 instance : CoeSort PartOrd (Type _) :=
   ⟨PartOrd.carrier⟩
@@ -131,14 +139,14 @@ lemma hom_inv_apply {X Y : PartOrd} (e : X ≅ Y) (s : Y) : e.hom (e.inv s) = s 
   simp
 
 instance hasForgetToPreord : HasForget₂ PartOrd Preord where
-  forget₂.obj X := .of X
+  forget₂.obj X := ↧X
   forget₂.map f := Preord.ofHom f.hom
 
 /-- Constructs an equivalence between partial orders from an order isomorphism between them. -/
 @[simps]
 def Iso.mk {α β : PartOrd.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toOrderHom
+  inv := ofHom e.symm.toOrderHom
 
 /-- `OrderDual` as a functor. -/
 @[simps map]
@@ -157,7 +165,7 @@ def dualEquiv : PartOrd ≌ PartOrd where
 /-- The ulift functor `PartOrd.{u} ⥤ PartOrd.{max u v}`. -/
 @[simps]
 def uliftFunctor : PartOrd.{u} ⥤ PartOrd.{max u v} where
-  obj X := .of (ULift.{v} X)
+  obj X := ↧(ULift.{v} X)
   map f := PartOrd.ofHom ⟨fun x ↦ ULift.up (f (ULift.down x)),
     fun x y hxy ↦ f.hom.monotone hxy⟩
 
@@ -170,15 +178,15 @@ theorem partOrd_dual_comp_forget_to_preord :
 
 /-- `Antisymmetrization` as a functor. It is the free functor. -/
 def preordToPartOrd : Preord.{u} ⥤ PartOrd where
-  obj X := .of (Antisymmetrization X (· ≤ ·))
+  obj X := ↧(Antisymmetrization X (· ≤ ·))
   map f := PartOrd.ofHom f.hom.antisymmetrization
   map_id X := by
     ext x
-    induction x using Quotient.inductionOn'
+    induction x using Quotient.inductionOn
     exact Quotient.map'_mk'' _ (fun a b ↦ id) _
   map_comp f g := by
     ext x
-    induction x using Quotient.inductionOn'
+    induction x using Quotient.inductionOn
     exact OrderHom.antisymmetrization_apply_mk ..
 
 /-- `preordToPartOrd` is left adjoint to the forgetful functor, meaning it is the free
@@ -191,10 +199,10 @@ def preordToPartOrdForgetAdjunction :
             ⟨f ∘ toAntisymmetrization (· ≤ ·), f.hom.mono.comp toAntisymmetrization_mono⟩
           invFun f := PartOrd.ofHom
             ⟨fun a => Quotient.liftOn' a f (fun _ _ h => (AntisymmRel.image h f.hom.mono).eq),
-              fun a b => Quotient.inductionOn₂' a b fun _ _ h => f.hom.mono h⟩
-          left_inv _ := PartOrd.ext fun x => Quotient.inductionOn' x fun _ => rfl }
+              fun a b => Quotient.inductionOn₂ a b fun _ _ h => f.hom.mono h⟩
+          left_inv _ := PartOrd.ext fun x => Quotient.inductionOn x fun _ => rfl }
       homEquiv_naturality_left_symm _ _ :=
-        PartOrd.ext fun x => Quotient.inductionOn' x fun _ => rfl }
+        PartOrd.ext fun x => Quotient.inductionOn x fun _ => rfl }
 
 -- The `simpNF` linter would complain as `Functor.comp_obj`, `Preord.dual_obj` both apply to LHS
 -- of `preordToPartOrdCompToDualIsoToDualCompPreordToPartOrd_hom_app_coe`
@@ -203,7 +211,7 @@ def preordToPartOrdForgetAdjunction :
 def preordToPartOrdCompToDualIsoToDualCompPreordToPartOrd :
     preordToPartOrd.{u} ⋙ PartOrd.dual ≅ Preord.dual ⋙ preordToPartOrd :=
   NatIso.ofComponents (fun _ => PartOrd.Iso.mk <| OrderIso.dualAntisymmetrization _)
-    (fun _ => PartOrd.ext fun x => Quotient.inductionOn' x fun _ => rfl)
+    (fun _ => PartOrd.ext fun x => Quotient.inductionOn x fun _ => rfl)
 
 -- `simp`-normal form for `preordToPartOrdCompToDualIsoToDualCompPreordToPartOrd_inv_app_hom_coe`
 @[simp]
