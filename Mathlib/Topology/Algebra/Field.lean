@@ -5,7 +5,7 @@ Authors: Patrick Massot, Kim Morrison
 -/
 module
 
-public import Mathlib.Algebra.Field.Subfield.Defs
+public import Mathlib.Algebra.Field.Subfield.Basic
 public import Mathlib.Algebra.Order.Group.Pointwise.Interval
 public import Mathlib.Algebra.Order.Nonneg.Field
 public import Mathlib.Topology.Algebra.GroupWithZero
@@ -67,6 +67,11 @@ def Subfield.topologicalClosure (K : Subfield α) : Subfield α :=
       · rwa [inv_zero]
       · rw [← inv_coe_set, ← Set.image_inv_eq_inv]
         exact mem_closure_image (continuousAt_inv₀ h) hx }
+
+theorem Subfield.dense_iff_topologicalClosure_eq_top {s : Subfield α} :
+    Dense (s : Set α) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  exact Iff.rfl
 
 theorem Subfield.le_topologicalClosure (s : Subfield α) : s ≤ s.topologicalClosure :=
   _root_.subset_closure

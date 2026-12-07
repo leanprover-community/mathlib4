@@ -107,6 +107,15 @@ lemma topologicalClosure_adjoin_le_centralizer_centralizer (R : Type*) {A : Type
     (adjoin R s).topologicalClosure ≤ centralizer R (centralizer R s) :=
   topologicalClosure_minimal _ (adjoin_le_centralizer_centralizer R s) (Set.isClosed_centralizer _)
 
+theorem dense_iff_topologicalClosure_eq_top {R A : Type*} [CommSemiring R] [StarRing R]
+    [TopologicalSpace A] [NonUnitalSemiring A] [StarRing A] [Module R A]
+    [IsSemitopologicalSemiring A] [ContinuousStar A] [ContinuousConstSMul R A]
+    [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A]
+    {s : NonUnitalStarSubalgebra R A} :
+    Dense (s : Set A) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  exact Iff.rfl
+
 end Semiring
 
 section Ring

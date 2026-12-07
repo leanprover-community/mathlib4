@@ -47,6 +47,12 @@ def topologicalClosure (s : NonUnitalSubalgebra R A) : NonUnitalSubalgebra R A :
   { s.toNonUnitalSubsemiring.topologicalClosure, s.toSubmodule.topologicalClosure with
     carrier := _root_.closure (s : Set A) }
 
+theorem dense_iff_topologicalClosure_eq_top [IsScalarTower R A A] [SMulCommClass R A A]
+    {s : NonUnitalSubalgebra R A} :
+    Dense (s : Set A) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  exact Iff.rfl
+
 theorem le_topologicalClosure (s : NonUnitalSubalgebra R A) : s ≤ s.topologicalClosure :=
   subset_closure
 

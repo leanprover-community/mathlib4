@@ -625,6 +625,12 @@ theorem Subsemigroup.coe_topologicalClosure (s : Subsemigroup M) :
     (s.topologicalClosure : Set M) = _root_.closure (s : Set M) := rfl
 
 @[to_additive]
+theorem Subsemigroup.dense_iff_topologicalClosure_eq_top {s : Subsemigroup M} :
+    Dense (s : Set M) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp [coe_topologicalClosure]
+
+@[to_additive]
 theorem Subsemigroup.le_topologicalClosure (s : Subsemigroup M) : s ≤ s.topologicalClosure :=
   _root_.subset_closure
 
@@ -707,6 +713,12 @@ def Submonoid.topologicalClosure (s : Submonoid M) : Submonoid M where
 @[to_additive]
 theorem Submonoid.coe_topologicalClosure (s : Submonoid M) :
     (s.topologicalClosure : Set M) = _root_.closure (s : Set M) := rfl
+
+@[to_additive]
+theorem Submonoid.dense_iff_topologicalClosure_eq_top {s : Submonoid M} :
+    Dense (s : Set M) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp [coe_topologicalClosure]
 
 @[to_additive]
 theorem Submonoid.le_topologicalClosure (s : Submonoid M) : s ≤ s.topologicalClosure :=

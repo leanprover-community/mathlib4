@@ -5,6 +5,7 @@ Authors: Patrick Massot
 -/
 module
 
+public import Mathlib.Algebra.Module.Submodule.Lattice
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
 public import Mathlib.Topology.Algebra.Ring.Basic
 
@@ -40,6 +41,11 @@ protected def Ideal.closure (I : Ideal R) : Ideal R :=
 @[simp]
 theorem Ideal.coe_closure (I : Ideal R) : (I.closure : Set R) = closure I :=
   rfl
+
+theorem Ideal.dense_iff_closure_eq_top {s : Ideal R} :
+    Dense (s : Set R) ↔ s.closure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp
 
 /--
 This is not `@[simp]` since otherwise it causes timeouts downstream as `simp` tries and fails to
