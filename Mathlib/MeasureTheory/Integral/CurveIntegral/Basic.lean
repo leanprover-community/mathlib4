@@ -11,7 +11,6 @@ public import Mathlib.Analysis.Calculus.Deriv.AffineMap
 public import Mathlib.Analysis.Calculus.Deriv.Shift
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
-import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
@@ -352,49 +351,47 @@ theorem ContinuousOn.curveIntegrable_of_contDiffOn {s : Set E} {γ : Path a b}
   · exact hω.comp (by fun_prop) fun _ _ ↦ hγs _
   · exact hγ.continuousOn_derivWithin uniqueDiffOn_Icc_zero_one le_rfl
 
-@[fun_prop]
-theorem Path.contDiffOn_segment_extend (a b : E) :
-    ContDiffOn ℝ 1 (Path.segment a b).extend I :=
-  (AffineMap.contDiff_lineMap a b).contDiffOn.congr (Path.eqOn_extend_segment a b)
-
 theorem ContinuousOn.curveIntegrable_segment (hω : ContinuousOn ω [a -[ℝ] b]) :
     CurveIntegrable ω (.segment a b) :=
-  hω.curveIntegrable_of_contDiffOn (Path.contDiffOn_segment_extend a b)
-    fun t ↦ Path.range_segment a b ▸ Set.mem_range_self t
+  _root_.curveIntegrable_segment.mpr <|
+    ((hω.comp lineMap_continuous.continuousOn fun _ ↦ lineMap_mem_segment ℝ a b).clm_apply
+      continuousOn_const).intervalIntegrable_of_Icc zero_le_one
 
 theorem Continuous.curveIntegrable_segment (hω : Continuous ω) :
     CurveIntegrable ω (.segment a b) := hω.continuousOn.curveIntegrable_segment
 
-/-- Fundamental theorem of calculus along a line segment for a Fréchet derivative within a set
-containing the segment. -/
-theorem curveIntegral_fderivWithin_segment [NormedSpace ℝ F] [CompleteSpace F] {f : E → F}
-    {s : Set E} (hseg : [a -[ℝ] b] ⊆ s)
-    (hf : ∀ z ∈ [a -[ℝ] b], DifferentiableWithinAt ℝ f s z)
-    (hcont : ContinuousOn (fderivWithin ℝ f s) [a -[ℝ] b]) :
-    ∫ᶜ z in .segment a b, fderivWithin ℝ f s z = f b - f a := by
+/-- **Fundamental theorem of calculus along a line segment.** If `f : E → F` has Fréchet
+derivative `ω z` within `[a -[ℝ] b]` at every point `z ∈ [a -[ℝ] b]` and `ω` is curve integrable
+along `Path.segment a b`, then `∫ᶜ z in .segment a b, ω z = f b - f a`. -/
+theorem curveIntegral_segment_eq_sub_of_hasFDerivWithinAt [CompleteSpace F] {f : E → F}
+    (hf : ∀ z ∈ [a -[ℝ] b], HasFDerivWithinAt f (ω z) [a -[ℝ] b] z)
+    (hω : CurveIntegrable ω (.segment a b)) :
+    ∫ᶜ z in .segment a b, ω z = f b - f a := by
+  let : NormedSpace ℝ F := .restrictScalars ℝ 𝕜 F
   have hline : MapsTo (lineMap a b) (Icc (0 : ℝ) 1) [a -[ℝ] b] :=
     fun _ ↦ lineMap_mem_segment ℝ a b
-  have hmaps : MapsTo (lineMap a b) (Icc (0 : ℝ) 1) s := fun t ht ↦ hseg (hline ht)
   have hfcont : ContinuousOn f [a -[ℝ] b] :=
-    fun z hz ↦ (hf z hz).continuousWithinAt.mono hseg
+    fun z hz ↦ (hf z hz).continuousWithinAt
   rw [curveIntegral_segment]
   simpa using intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le zero_le_one
     (hfcont.comp lineMap_continuous.continuousOn hline)
-    (fun t ht ↦ ((hf _ (hline (Ioo_subset_Icc_self ht))).hasFDerivWithinAt
-      |>.comp_hasDerivWithinAt t hasDerivWithinAt_lineMap hmaps).hasDerivAt
-        (Icc_mem_nhds ht.1 ht.2) |>.hasDerivWithinAt)
-    (curveIntegrable_segment.mp hcont.curveIntegrable_segment)
+    (fun t ht ↦ (((hf _ (hline (Ioo_subset_Icc_self ht))).restrictScalars ℝ).comp_hasDerivWithinAt
+      t hasDerivWithinAt_lineMap hline).hasDerivAt (Icc_mem_nhds ht.1 ht.2) |>.hasDerivWithinAt)
+    (curveIntegrable_segment.mp hω)
 
-/-- **Fundamental theorem of calculus along a line segment.** If `f : E → F` is differentiable
-on `[a -[ℝ] b]` and its derivative is continuous on the segment, then the curve integral of
-`fderiv ℝ f` along the segment equals `f b - f a`. -/
-theorem curveIntegral_fderiv_segment [NormedSpace ℝ F] [CompleteSpace F] {f : E → F}
-    (hf : ∀ z ∈ [a -[ℝ] b], DifferentiableAt ℝ f z)
-    (hcont : ContinuousOn (fderiv ℝ f) [a -[ℝ] b]) :
-    ∫ᶜ z in .segment a b, fderiv ℝ f z = f b - f a := by
-  simpa only [fderivWithin_univ] using curveIntegral_fderivWithin_segment (s := Set.univ)
-    (Set.subset_univ _) (fun z hz ↦ (hf z hz).differentiableWithinAt)
-    (by simpa only [fderivWithin_univ] using hcont)
+/-- A `HasFDerivAt` version of `curveIntegral_segment_eq_sub_of_hasFDerivWithinAt`. -/
+theorem curveIntegral_segment_eq_sub_of_hasFDerivAt [CompleteSpace F] {f : E → F}
+    (hf : ∀ z ∈ [a -[ℝ] b], HasFDerivAt f (ω z) z)
+    (hω : CurveIntegrable ω (.segment a b)) :
+    ∫ᶜ z in .segment a b, ω z = f b - f a :=
+  curveIntegral_segment_eq_sub_of_hasFDerivWithinAt (fun z hz ↦ (hf z hz).hasFDerivWithinAt) hω
+
+/-- An `fderiv` version of `curveIntegral_segment_eq_sub_of_hasFDerivWithinAt`. -/
+theorem curveIntegral_fderiv_segment [CompleteSpace F] {f : E → F}
+    (hf : ∀ z ∈ [a -[ℝ] b], DifferentiableAt 𝕜 f z)
+    (hω : CurveIntegrable (fderiv 𝕜 f) (.segment a b)) :
+    ∫ᶜ z in .segment a b, fderiv 𝕜 f z = f b - f a :=
+  curveIntegral_segment_eq_sub_of_hasFDerivAt (fun z hz ↦ (hf z hz).hasFDerivAt) hω
 
 end Segment
 
