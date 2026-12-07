@@ -518,25 +518,17 @@ theorem map_eq_comap_of_inverse {f : α → β} {g : β → α}
 
 theorem map_equiv_eq_comap_symm (e : α ≃ β)
     (s : Setoid α) : s.map e = s.comap e.symm :=
-  le_antisymm
-    (Setoid.map_le_comap_of_inverse e.left_inv s)
-    (Setoid.comap_le_map_of_inverse e.right_inv s)
+  map_eq_comap_of_inverse e.left_inv e.right_inv s
 
 theorem comap_equiv_eq_map_symm (e : α ≃ β)
     (s : Setoid β) : s.comap e = s.map e.symm :=
-  le_antisymm
-    (Setoid.comap_le_map_of_inverse e.left_inv s)
-    (Setoid.map_le_comap_of_inverse e.right_inv s)
+  (map_equiv_eq_comap_symm e.symm s).symm
 
 theorem map_monotone (f : α → β) : Monotone (fun s => Setoid.map s f) :=
   Setoid.gc_map_comap.monotone_l
 
 theorem comap_monotone (f : α → β) : Monotone (Setoid.comap f) :=
   Setoid.gc_map_comap.monotone_u
-
-theorem comap_injective (f : α → β) (hf : Function.Surjective f) :
-    Function.Injective (comap f) :=
-  fun _ _ h => ext <| hf.forall₂.2 <| Setoid.ext_iff.1 h
 
 theorem le_comap_map {r : Setoid α} {f : α → β} : r ≤ comap f (r.map f) :=
   gc_map_comap.le_u_l r
@@ -580,9 +572,24 @@ theorem comap_map_eq_ker_sup (f : α → β) (r : Setoid α) :
 theorem comap_map_eq (f : α → β) (r : Setoid α) (hf : f.Injective) : comap f (r.map f) = r :=
   comap_map_of_ker_le f r <| ker_eq_bot_iff.2 hf ▸ bot_le
 
+theorem map_comap_eq (f : α → β) (r : Setoid β) (hf : f.Surjective) : map (comap f r) f = r :=
+  le_antisymm (gc_map_comap.l_u_le r) (hf.forall₂.2 fun _ _ hxy => le_comap_map hxy)
+
+theorem map_injective (f : α → β) (hf : Function.Injective f) :
+    Function.Injective (fun s => map s f) :=
+  Function.HasLeftInverse.injective ⟨comap f, fun r => comap_map_eq f r hf⟩
+
+theorem map_surjective (f : α → β) (hf : Function.Surjective f) :
+    Function.Surjective (fun s => map s f) :=
+  Function.HasRightInverse.surjective ⟨comap f, fun r => map_comap_eq f r hf⟩
+
+theorem comap_injective (f : α → β) (hf : Function.Surjective f) :
+    Function.Injective (comap f) :=
+  Function.HasLeftInverse.injective ⟨fun s => map s f, fun r => map_comap_eq f r hf⟩
+
 theorem comap_surjective (f : α → β) (hf : Function.Injective f) :
-    Function.Surjective (Setoid.comap f) :=
-  fun r => ⟨_, comap_map_eq f r hf⟩
+    Function.Surjective (comap f) :=
+  Function.HasRightInverse.surjective ⟨fun s => map s f, fun r => comap_map_eq f r hf⟩
 
 /-- The second isomorphism theorem for sets. -/
 noncomputable def comapQuotientEquiv (f : α → β) (r : Setoid β) :
