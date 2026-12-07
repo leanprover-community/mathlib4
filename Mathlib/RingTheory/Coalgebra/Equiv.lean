@@ -54,7 +54,8 @@ variable {F R A B : Type*} [CommSemiring R] [AddCommMonoid A] [AddCommMonoid B]
   [Module R A] [Module R B] [CoalgebraStruct R A] [CoalgebraStruct R B]
 
 /-- Reinterpret an element of a type of coalgebra equivalences as a coalgebra equivalence. -/
-def _root_.CoalgEquiv.ofClass [EquivLike F A B] [CoalgEquivClass F R A B] (f : F) : A ≃ₗc[R] B :=
+protected def _root_.CoalgEquiv.ofClass [EquivLike F A B] [CoalgEquivClass F R A B] (f : F) :
+    A ≃ₗc[R] B :=
   { (.ofClass f : A →ₗc[R] B), (.ofClass f : A ≃ₗ[R] B) with }
 
 @[deprecated (since := "2026-09-08")] alias toCoalgEquiv := CoalgEquiv.ofClass

@@ -88,7 +88,7 @@ export SpectralMapClass (map_spectral)
 attribute [simp] map_spectral
 
 /-- Turn a bundled morphism with a `SpectralMapClass` instance into a `SpectralMap`. -/
-def SpectralMap.ofClass [TopologicalSpace α] [TopologicalSpace β] [FunLike F α β]
+protected def SpectralMap.ofClass [TopologicalSpace α] [TopologicalSpace β] [FunLike F α β]
     [SpectralMapClass F α β] (f : F) : SpectralMap α β where
   toFun := f
   spectral' := map_spectral f

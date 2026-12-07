@@ -50,7 +50,7 @@ export ContinuousOpenMapClass (map_open)
 
 /-- Turn a bundled morphism with a `ContinuousOpenMapClass` instance
 into a `ContinuousOpenMap`. -/
-def ContinuousOpenMap.ofClass [TopologicalSpace α] [TopologicalSpace β] [FunLike F α β]
+protected def ContinuousOpenMap.ofClass [TopologicalSpace α] [TopologicalSpace β] [FunLike F α β]
     [ContinuousOpenMapClass F α β] (f : F) : α →CO β :=
   { ContinuousMap.ofClass f with
     map_open' := map_open f }

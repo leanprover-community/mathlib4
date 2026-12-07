@@ -66,7 +66,7 @@ variable {R A B F : Type*} [CommSemiring R]
 
 /-- Turn an element of a type `F` satisfying `CoalgHomClass F R A B` into an actual
 `CoalgHom`. -/
-def _root_.CoalgHom.ofClass (f : F) : A →ₗc[R] B :=
+protected def _root_.CoalgHom.ofClass (f : F) : A →ₗc[R] B :=
   { (f : A →ₗ[R] B) with
     toFun := f
     counit_comp := CoalgHomClass.counit_comp f

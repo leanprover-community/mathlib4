@@ -118,18 +118,18 @@ attribute [simp] map_sSup map_sInf
 
 /-- Turn a bundled morphism with a `sSupHomClass` instance into a `sSupHom`. -/
 @[to_dual /-- Turn a bundled morphism with a `sInfHomClass` instance into a `sInfHom`. -/]
-def sSupHom.ofClass [SupSet α] [SupSet β] [FunLike F α β] [sSupHomClass F α β] (f : F) :
+protected def sSupHom.ofClass [SupSet α] [SupSet β] [FunLike F α β] [sSupHomClass F α β] (f : F) :
     sSupHom α β :=
   ⟨f, map_sSup f⟩
 
 /-- Turn a bundled morphism with a `FrameHomClass` instance into a `FrameHom`. -/
-def FrameHom.ofClass [CompleteLattice α] [CompleteLattice β] [FunLike F α β] [FrameHomClass F α β]
+protected def FrameHom.ofClass [CompleteLattice α] [CompleteLattice β] [FunLike F α β] [FrameHomClass F α β]
     (f : F) : FrameHom α β :=
   { InfTopHom.ofClass f with map_sSup' := FrameHomClass.map_sSup f }
 
 /-- Turn a bundled morphism with a `CompleteLatticeHomClass` instance into a
 `CompleteLatticeHom`. -/
-def CompleteLatticeHom.ofClass [CompleteLattice α] [CompleteLattice β] [FunLike F α β]
+protected def CompleteLatticeHom.ofClass [CompleteLattice α] [CompleteLattice β] [FunLike F α β]
     [CompleteLatticeHomClass F α β] (f : F) : CompleteLatticeHom α β :=
   ⟨⟨f, map_sInf f⟩, map_sSup f⟩
 

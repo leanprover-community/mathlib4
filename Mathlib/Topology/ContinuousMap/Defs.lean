@@ -60,7 +60,7 @@ variable {F X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [FunLike F X 
 variable [ContinuousMapClass F X Y]
 
 /-- Coerce a bundled morphism with a `ContinuousMapClass` instance to a `ContinuousMap`. -/
-def ContinuousMap.ofClass (f : F) : C(X, Y) := ⟨f, map_continuous f⟩
+protected def ContinuousMap.ofClass (f : F) : C(X, Y) := ⟨f, map_continuous f⟩
 
 @[deprecated (since := "2026-10-14")] alias toContinuousMap := ContinuousMap.ofClass
 

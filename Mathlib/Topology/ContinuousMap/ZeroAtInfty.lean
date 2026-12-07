@@ -71,7 +71,7 @@ export ZeroAtInftyContinuousMapClass (zero_at_infty)
 
 /-- Turn a bundled morphism with a `ZeroAtInftyContinuousMapClass` instance into a
 `ZeroAtInftyContinuousMap`. -/
-def ZeroAtInftyContinuousMap.ofClass [Zero β] [TopologicalSpace β] [FunLike F α β]
+protected def ZeroAtInftyContinuousMap.ofClass [Zero β] [TopologicalSpace β] [FunLike F α β]
     [ZeroAtInftyContinuousMapClass F α β] (f : F) : α →C₀ β :=
   { ContinuousMap.ofClass f with
     zero_at_infty' := zero_at_infty f }

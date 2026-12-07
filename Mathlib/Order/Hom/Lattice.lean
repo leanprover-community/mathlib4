@@ -102,14 +102,14 @@ attribute [simp] map_sup map_inf
 
 /-- Turn a bundled morphism with a `SupHomClass` instance into a `SupHom`. -/
 @[to_dual /-- Turn a bundled morphism with a `InfHomClass` instance into a `InfHom`. -/]
-def SupHom.ofClass [Max α] [Max β] [FunLike F α β] [SupHomClass F α β] (f : F) :
+protected def SupHom.ofClass [Max α] [Max β] [FunLike F α β] [SupHomClass F α β] (f : F) :
     SupHom α β where
   toFun := f
   map_sup' := map_sup f
 
 /-- Turn a bundled morphism with a `LatticeHomClass` instance into a `LatticeHom`. -/
-def LatticeHom.ofClass [Lattice α] [Lattice β] [FunLike F α β] [LatticeHomClass F α β] (f : F) :
-    LatticeHom α β where
+protected def LatticeHom.ofClass [Lattice α] [Lattice β] [FunLike F α β] [LatticeHomClass F α β]
+    (f : F) : LatticeHom α β where
   toFun := f
   map_sup' := map_sup f
   map_inf' := map_inf f

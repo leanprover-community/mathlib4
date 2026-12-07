@@ -63,7 +63,7 @@ instance (priority := 100) toOrderHomClass :
 
 /-- Turn an element of a type `F` satisfying `ContinuousOrderHomClass F α β` into an actual
 `ContinuousOrderHom`. -/
-def _root_.ContinuousOrderHom.ofClass (f : F) : α →Co β :=
+protected def _root_.ContinuousOrderHom.ofClass (f : F) : α →Co β :=
     { toFun := f
       monotone' := ContinuousOrderHomClass.map_monotone f
       continuous_toFun := map_continuous f }

@@ -64,7 +64,7 @@ instance (priority := 100) toBialgHomClass : BialgHomClass F R A B where
   map_one := map_one
 
 /-- Reinterpret an element of a type of bialgebra equivalences as a bialgebra equivalence. -/
-def _root_.BialgEquiv.ofClass (f : F) : A ≃ₐc[R] B :=
+protected def _root_.BialgEquiv.ofClass (f : F) : A ≃ₐc[R] B :=
   { CoalgEquiv.ofClass f, BialgHom.ofClass f with }
 
 @[deprecated (since := "2026-11-22")] alias toBialgEquiv := BialgEquiv.ofClass

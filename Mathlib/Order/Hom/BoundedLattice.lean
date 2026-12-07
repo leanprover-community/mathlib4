@@ -110,12 +110,12 @@ instance (priority := 100) BoundedLatticeHomClass.toBoundedOrderHomClass [Lattic
 
 /-- Turn a bundled morphism with a `SupBotHomClass` instance into a `SupBotHom`. -/
 @[to_dual /-- Turn a bundled morphism with an `InfTopHomClass` instance into n `InfTopHom`. -/]
-def SupBotHom.ofClass [Max α] [Max β] [Bot α] [Bot β] [SupBotHomClass F α β] (f : F) :
+protected def SupBotHom.ofClass [Max α] [Max β] [Bot α] [Bot β] [SupBotHomClass F α β] (f : F) :
     SupBotHom α β :=
   { SupHom.ofClass f, BotHom.ofClass f with }
 
 /-- Turn a bundled morphism with a `BoundedLatticeHomClass` instance into a `BoundedLatticeHom`. -/
-def BoundedLatticeHom.ofClass [Lattice α] [Lattice β] [BoundedOrder α] [BoundedOrder β]
+protected def BoundedLatticeHom.ofClass [Lattice α] [Lattice β] [BoundedOrder α] [BoundedOrder β]
     [BoundedLatticeHomClass F α β] (f : F) :
     BoundedLatticeHom α β :=
   { LatticeHom.ofClass f, SupBotHom.ofClass f, InfTopHom.ofClass f with }

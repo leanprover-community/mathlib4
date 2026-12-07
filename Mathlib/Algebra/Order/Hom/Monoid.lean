@@ -128,7 +128,7 @@ into an actual `OrderMonoidHom`. -/
 @[to_additive
   /-- Turn an element of a type `F` satisfying `OrderHomClass F α β` and `AddMonoidHomClass F α β`
   into an actual `OrderAddMonoidHom`. -/]
-def OrderMonoidHom.ofClass [OrderHomClass F α β] [MonoidHomClass F α β] (f : F) :
+protected def OrderMonoidHom.ofClass [OrderHomClass F α β] [MonoidHomClass F α β] (f : F) :
     α →*o β :=
   { (f : α →* β) with monotone' := OrderHomClass.monotone f }
 
@@ -156,7 +156,7 @@ into an actual `OrderMonoidIso` -/
 @[to_additive
   /-- Turn an element of a type `F` satisfying `OrderIsoClass F α β` and `AddEquivClass F α β`
   into an actual `OrderAddMonoidIso`. -/]
-def OrderMonoidIso.ofClass {α β : Type*} [Preorder α] [Preorder β] [Mul α] [Mul β] [EquivLike F α β]
+protected def OrderMonoidIso.ofClass {α β : Type*} [Preorder α] [Preorder β] [Mul α] [Mul β] [EquivLike F α β]
     [OrderIsoClass F α β] [MulEquivClass F α β] (f : F) : α ≃*o β :=
   { (f : α ≃* β) with map_le_map_iff' := OrderIsoClass.map_le_map_iff f }
 
