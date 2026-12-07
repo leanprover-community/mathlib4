@@ -77,7 +77,7 @@ theorem martingale_const_fun [OrderBot ι] (ℱ : Filtration ι m0) (μ : Measur
     [SigmaFiniteFiltration μ ℱ]
     {f : Ω → E} (hf : StronglyMeasurable[ℱ ⊥] f) (hfint : Integrable f μ) :
     Martingale (fun _ => f) ℱ μ where
-  stronglyAdapted := fun i => hf.mono <| ℱ.mono bot_le
+  stronglyAdapted i := hf.mono <| ℱ.mono bot_le
   condExp_ae_eq _ := by
     rw [condExp_of_stronglyMeasurable (ℱ.le _) (hf.mono <| ℱ.mono bot_le) hfint]
 
