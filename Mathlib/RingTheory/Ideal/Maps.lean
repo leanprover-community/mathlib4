@@ -35,7 +35,7 @@ section Semiring
 
 variable {F : Type*} [Semiring R] [Semiring S]
 variable [FunLike F R S]
-variable (f : R → S)
+variable (f : R →+* S)
 variable {I J : Ideal R} {K L : Ideal S}
 
 /-- `I.map f` is the span of the image of the ideal `I` under `f`, which may be bigger than
