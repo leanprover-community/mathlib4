@@ -8,6 +8,7 @@ module
 public import Mathlib.Topology.ContinuousMap.Bounded.Star
 public import Mathlib.Topology.Sets.Compacts
 
+import Mathlib.Analysis.LocallyConvex.Bounded
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 
 /-!
@@ -366,6 +367,24 @@ end
     [Module R β] [NormSMulClass R β] (f : C(α, R)) (b : β) :
     ‖f • const α b‖ = ‖f‖ * ‖b‖ := by
   simp only [← coe_nnNorm, NNReal.coe_mul, nnNorm_smul_const]
+
+lemma isVonNBounded_iff_forall_isCompact {𝕜 X V : Type*} [NontriviallyNormedField 𝕜]
+    [TopologicalSpace X] [SeminormedAddCommGroup V] [NormedSpace 𝕜 V] {S : Set C(X, V)} :
+    Bornology.IsVonNBounded 𝕜 S ↔ ∀ K : Set X, IsCompact K → ∃ M, ∀ f ∈ S, ∀ x ∈ K, ‖f x‖ ≤ M := by
+  let R (K : {K : Set X // IsCompact K}) : C(X, V) →ₗ[𝕜] C(K.val, V) :=
+    ⟨⟨restrict K.val, fun _ _ ↦ rfl⟩, fun _ _ ↦ rfl⟩
+  have hR : Topology.IsInducing (fun f K ↦ R K f) := by
+    refine ⟨?_⟩
+    rw [Pi.topologicalSpace, induced_iInf, compactOpen_eq_iInf_induced, iInf_subtype]
+    simp only [induced_compose, Function.comp_def]; rfl
+  rw [hR.isVonNBounded_pi_iff, Subtype.forall]
+  refine forall₂_congr fun K hK ↦ ?_
+  let : CompactSpace K := isCompact_iff_compactSpace.mp hK
+  refine (NormedSpace.image_isVonNBounded_iff 𝕜).trans ?_
+  refine ⟨fun ⟨M, hM⟩ ↦ ⟨M, fun f hf x hx ↦ ?_⟩, fun ⟨M, hM⟩ ↦ ⟨max M 0, fun f hf ↦ ?_⟩⟩
+  · exact ((f.restrict K).norm_coe_le_norm ⟨x, hx⟩).trans (hM f hf)
+  · exact (ContinuousMap.norm_le _ (le_max_right ..)).mpr fun x ↦
+      (hM f hf x x.property).trans (le_max_left ..)
 
 section NormSum
 
