@@ -238,7 +238,7 @@ instance instHeytingHomClass : HeytingHomClass (HeytingHom α β) α β where
   map_himp := HeytingHom.map_himp'
 
 @[simp]
-protected theorem coe_ofClass [HeytingHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+protected theorem coe_ofClass [HeytingHomClass F α β] (f : F) : ⇑(HeytingHom.ofClass f) = f := rfl
 
 theorem toFun_eq_coe {f : HeytingHom α β} : f.toFun = ⇑f :=
   rfl
@@ -353,7 +353,8 @@ instance : CoheytingHomClass (CoheytingHom α β) α β where
   map_sdiff := CoheytingHom.map_sdiff'
 
 @[simp]
-protected theorem coe_ofClass [CoheytingHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+protected theorem coe_ofClass [CoheytingHomClass F α β] (f : F) : ⇑(CoheytingHom.ofClass f) = f :=
+  rfl
 
 theorem toFun_eq_coe {f : CoheytingHom α β} : f.toFun = (f : α → β) :=
   rfl
@@ -468,7 +469,8 @@ instance : BiheytingHomClass (BiheytingHom α β) α β where
   map_sdiff f := f.map_sdiff'
 
 @[simp]
-protected theorem coe_ofClass [BiheytingHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+protected theorem coe_ofClass [BiheytingHomClass F α β] (f : F) : ⇑(BiheytingHom.ofClass f) = f :=
+  rfl
 
 theorem toFun_eq_coe {f : BiheytingHom α β} : f.toFun = (f : α → β) :=
   rfl
