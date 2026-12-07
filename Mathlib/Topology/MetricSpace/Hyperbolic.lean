@@ -102,10 +102,15 @@ theorem isHyperbolicWith_diam_univ [BoundedSpace X] :
 class IsHyperbolic (X : Type*) [PseudoMetricSpace X] : Prop where
   exists_isHyperbolicWith : ∃ δ, IsHyperbolicWith X δ
 
+/-- A space with an isometry into a hyperbolic space is also hyperbolic. -/
+theorem IsHyperbolic.of_isometry {f : X → Y} [h : IsHyperbolic Y] (hf : Isometry f) :
+    IsHyperbolic X := by
+  obtain ⟨_, hY⟩ := h
+  exact ⟨_, hY.of_isometry hf⟩
+
 /-- A subspace of a hyperbolic space is hyperbolic. -/
-instance [h : IsHyperbolic X] (p : X → Prop) : IsHyperbolic (Subtype p) := by
-  obtain ⟨_, hX⟩ := h
-  exact ⟨_, hX.subtype p⟩
+instance [IsHyperbolic X] (p : X → Prop) : IsHyperbolic (Subtype p) :=
+  .of_isometry isometry_subtype_coe
 
 /-- Every bounded pseudometric space is hyperbolic. -/
 instance [BoundedSpace X] : IsHyperbolic X := ⟨_, isHyperbolicWith_diam_univ⟩
