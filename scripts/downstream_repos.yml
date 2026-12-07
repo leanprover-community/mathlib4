@@ -237,3 +237,6 @@
     build: make.yml
     release-tag: create-release.yml
     update: upgrade.yml
+- github: https://github.com/dufeteller/dufetelle-math
+  default_branch: main
+  name: DufetelleMath
