@@ -123,9 +123,8 @@ instance : PartialOrder (NonUnitalStarSubalgebra R A) := .ofSetLike (NonUnitalSt
 /-- The actual `NonUnitalStarSubalgebra` obtained from an element of a type satisfying
 `NonUnitalSubsemiringClass`, `SMulMemClass` and `StarMemClass`. -/
 @[simps]
-protected def ofClass {S R A : Type*} [CommSemiring R] [NonUnitalNonAssocSemiring A] [Module R A] [Star A]
-    [SetLike S A] [NonUnitalSubsemiringClass S A] [SMulMemClass S R A] [StarMemClass S A]
-    (s : S) : NonUnitalStarSubalgebra R A where
+protected def ofClass {S : Type*} [SetLike S A] [NonUnitalSubsemiringClass S A] [SMulMemClass S R A]
+    [StarMemClass S A] (s : S) : NonUnitalStarSubalgebra R A where
   carrier := s
   add_mem' := add_mem
   zero_mem' := zero_mem _
