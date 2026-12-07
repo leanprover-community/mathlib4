@@ -110,7 +110,7 @@ initialize_simps_projections NonUnitalStarAlgHom
 @[simp]
 protected theorem coe_ofClass {F : Type*} [FunLike F A B] [NonUnitalAlgHomClass F R A B]
     [StarHomClass F A B] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(NonUnitalStarAlgHom.ofClass f) = f := rfl
 
 @[deprecated (since := "2026-09-07")] alias coe_coe := NonUnitalStarAlgHom.coe_ofClass
 
@@ -329,7 +329,7 @@ instance : StarHomClass (A →⋆ₐ[R] B) A B where
 
 @[simp]
 protected theorem coe_ofClass {F : Type*} [FunLike F A B] [AlgHomClass F R A B] [StarHomClass F A B]
-    (f : F) : ⇑(ofClass f) = f :=
+    (f : F) : ⇑(StarAlgHom.ofClass f) = f :=
   rfl
 
 @[deprecated (since := "2026-09-07")] alias coe_coe := StarAlgHom.coe_ofClass

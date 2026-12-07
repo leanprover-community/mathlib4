@@ -132,7 +132,7 @@ protected def ofClass [FunLike F E ℝ] [SeminormClass F 𝕜 E] (f : F) : Semin
   smul' := map_smul_eq_mul f
 
 @[simp]
-theorem coe_ofClass [FunLike F E ℝ] [SeminormClass F 𝕜 E] (f : F) : ⇑(ofClass f) = f :=
+theorem coe_ofClass [FunLike F E ℝ] [SeminormClass F 𝕜 E] (f : F) : ⇑(Seminorm.ofClass f) = f :=
   rfl
 
 @[ext]

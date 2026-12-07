@@ -89,7 +89,7 @@ instance instBoundedContinuousMapClass : BoundedContinuousMapClass (α →ᵇ β
 
 @[simp]
 protected theorem coe_ofClass [FunLike F α β] [BoundedContinuousMapClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(BoundedContinuousFunction.ofClass f) = f := rfl
 
 @[simp]
 theorem coe_toContinuousMap (f : α →ᵇ β) : (f.toContinuousMap : α → β) = f := rfl

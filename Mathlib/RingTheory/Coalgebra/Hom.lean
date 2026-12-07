@@ -119,7 +119,7 @@ initialize_simps_projections CoalgHom (toFun → apply)
 
 @[simp]
 protected theorem coe_ofClass {F : Type*} [FunLike F A B] [CoalgHomClass F R A B] (f : F) :
-    ⇑(ofClass f) = f :=
+    ⇑(CoalgHom.ofClass f) = f :=
   rfl
 
 @[deprecated (since := "2026-09-09")] alias coe_coe := CoalgHom.coe_ofClass

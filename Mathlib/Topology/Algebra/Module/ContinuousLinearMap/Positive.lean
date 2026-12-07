@@ -89,7 +89,7 @@ protected def ofClass (f : F) : E₁ →P[R] E₂ where
   cont := map_continuous f
 
 @[simp]
-lemma coe_ofClass (f : F) : ⇑(ofClass f) = f := rfl
+lemma coe_ofClass (f : F) : ⇑(PositiveContinuousLinearMap.ofClass f) = f := rfl
 
 end ofClass
 
