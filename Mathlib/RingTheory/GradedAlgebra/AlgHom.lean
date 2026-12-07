@@ -108,8 +108,6 @@ theorem mk_coe {f : A → B} (h₁ h₂ h₃ h₄ h₅ h₆ h₇) :
 theorem coe_toAlgHom_mk {f : A →ₐ[R] B} (h) : ((⟨f, h⟩ : 𝒜 →ₐᵍ[R] ℬ) : A →ₐ[R] B) = f := by
   dsimp only
 
-@[deprecated (since := "2026-05-05")] alias coe_algHom_mk := coe_toAlgHom_mk
-
 variable (f : 𝒜 →ₐᵍ[R] ℬ)
 
 theorem coe_fn_injective : Function.Injective ((↑) : (𝒜 →ₐᵍ[R] ℬ) → (A → B)) :=
@@ -120,8 +118,6 @@ theorem coe_fn_inj {f₁ f₂ : 𝒜 →ₐᵍ[R] ℬ} : (f₁ : A → B) = f₂
 
 theorem coe_toAlgHom_injective : Function.Injective ((↑) : (𝒜 →ₐᵍ[R] ℬ) → A →ₐ[R] B) :=
   fun _ _ h ↦ coe_fn_injective congr($h)
-
-@[deprecated (since := "2026-05-05")] alias coe_algHom_injective := coe_toAlgHom_injective
 
 theorem toGradedRingHom_injective : Function.Injective (toGradedRingHom (𝒜 := 𝒜) (ℬ := ℬ)) :=
   fun _ _ h ↦ coe_fn_injective congr($h)
@@ -269,9 +265,6 @@ variable (R₀ : Type*) [CommSemiring R₀] [Algebra R₀ R]
 
 @[simp] lemma restrictScalars_toAlgHom :
     (f : A →ₐ[R] B).restrictScalars R₀ = f.restrictScalars R₀ := rfl
-
-@[deprecated (since := "2026-05-05")]
-alias restrictScalars_coe_algHom := restrictScalars_toAlgHom
 
 @[simp] lemma restrictScalars_coe_linearMap :
     (f : A →ₗ[R] B).restrictScalars R₀ = f.restrictScalars R₀ := rfl
