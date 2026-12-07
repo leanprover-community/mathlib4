@@ -496,13 +496,12 @@ instance (R : Type*) [CommSemiring R] [Algebra R K[X]] : Algebra R K⟮X⟯ wher
       IsLocalization.mul_mk'_eq_mk'_of_mul, Algebra.smul_def]
   commutes' _ _ := mul_comm _ _
 
-/-- A polynomial viewed as a rational function, via `algebraMap K[X] K⟮X⟯`. -/
-abbrev _root_.Polynomial.toRatFunc (p : K[X]) : K⟮X⟯ := algebraMap _ _ p
-
 variable {K}
 
 /-- The coercion from polynomials to rational functions, implemented as the algebra map from a
-domain to its field of fractions -/
+domain to its field of fractions.
+
+See also `Polynomial.toRatFunc`. -/
 @[coe]
 def coePolynomial (P : Polynomial K) : K⟮X⟯ := algebraMap _ _ P
 
@@ -510,6 +509,11 @@ instance : Coe (Polynomial K) K⟮X⟯ := ⟨coePolynomial⟩
 
 theorem mk_one (x : K[X]) : RatFunc.mk x 1 = algebraMap _ _ x :=
   rfl
+
+/-- A polynomial viewed as a rational function.
+
+This exists primarily to enable dot notation. -/
+abbrev _root_.Polynomial.toRatFunc (p : K[X]) : K⟮X⟯ := algebraMap _ _ p
 
 theorem ofFractionRing_algebraMap (x : K[X]) :
     ofFractionRing (algebraMap _ (FractionRing K[X]) x) = algebraMap _ _ x := by
