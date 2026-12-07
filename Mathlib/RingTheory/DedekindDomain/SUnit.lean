@@ -52,7 +52,7 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R] (S : Set (HeightOneSpectr
 /-- The valuations of an `S`-unit at the primes in `S`. -/
 @[simps!]
 def unitValuation : S.unit K →* S → Multiplicative ℤ :=
-  .pi fun v ↦ (v : HeightOneSpectrum R).valuationOfNeZero.comp (S.unit K).subtype
+  .pi fun v ↦ v.val.valuationOfNeZero.comp (S.unit K).subtype
 
 /-- The kernel of `Set.unitValuation` is the group of `∅`-units, that is, the image of `Rˣ`
 (`IsDedekindDomain.unit_empty`). -/
@@ -69,9 +69,9 @@ variable {S K} in
 /-- The `S`-units are an extension of a subgroup of `S → Multiplicative ℤ` by the image of `Rˣ`.
 For the ring of integers of a number field this is the finite generation in **Dirichlet's
 `S`-unit theorem**. -/
-instance isMulFG_unit [IsMulFG Rˣ] [Finite S] : IsMulFG (S.unit K) :=
+instance [IsMulFG Rˣ] [Finite S] : IsMulFG (S.unit K) :=
   have : IsMulFG ((∅ : Set (HeightOneSpectrum R)).unit K) := unit_empty R K ▸ inferInstance
-  .of_ker_le (S.unitValuation K)
-    ((S.ker_unitValuation K).trans_le (Subgroup.inclusion_range (unit_mono K S.empty_subset)).ge)
+  .of_ker_le (S.unitValuation K) <|
+    (S.ker_unitValuation K).trans_le (Subgroup.inclusion_range (unit_mono K S.empty_subset)).ge
 
 end Set

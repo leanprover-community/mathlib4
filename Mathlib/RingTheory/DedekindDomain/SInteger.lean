@@ -36,7 +36,8 @@ This file defines the subalgebra of `S`-integers of `K` and the subgroup of `S`-
 * `IsDedekindDomain.integer_empty`: `∅`-integers is the usual ring of integers.
 * `IsDedekindDomain.unit_empty`: `∅`-units is the usual group of units.
 * TODO: proof that `S`-units is the kernel of a map to a product.
-* TODO: Dirichlet's `S`-unit theorem (finite generation is `Set.isMulFG_unit`).
+* TODO: the rank part of Dirichlet's `S`-unit theorem (finite generation is `Set.isMulFG_unit`
+  in `Mathlib.RingTheory.DedkindDomain.SUnit`).
 
 ## References
 
@@ -239,15 +240,15 @@ variable (R) [IsDedekindDomain R]
 
 /-- If `S` is the empty set, then the `S`-units are the units of `R`. -/
 @[simp] lemma unit_empty :
-    (∅ : Set (HeightOneSpectrum R)).unit K = (Units.map (algebraMap R K : R →* K)).range := by
+    (∅ : Set (HeightOneSpectrum R)).unit K = (Units.map (algebraMap R K).toMonoidHom).range := by
   ext x
   rw [MonoidHom.mem_range]
   refine ⟨fun hx ↦ ?_, ?_⟩
-  · have h (y : Kˣ) (hy : y ∈ (∅ : Set (HeightOneSpectrum R)).unit K) :
+  · have h {y : Kˣ} (hy : y ∈ (∅ : Set (HeightOneSpectrum R)).unit K) :
         (y : K) ∈ (algebraMap R K).range :=
       HeightOneSpectrum.mem_integers_of_valuation_le_one K _ fun v ↦ (hy v (Set.notMem_empty v)).le
-    obtain ⟨a, ha⟩ := h x hx
-    obtain ⟨b, hb⟩ := h x⁻¹ (inv_mem hx)
+    obtain ⟨a, ha⟩ := h hx
+    obtain ⟨b, hb⟩ := h (inv_mem hx)
     exact ⟨.mkOfMulEqOne a b <| FaithfulSMul.algebraMap_injective R K <| by simp [ha, hb],
       Units.ext ha⟩
   · rintro ⟨u, rfl⟩ v -
