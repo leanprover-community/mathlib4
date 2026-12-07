@@ -31,6 +31,10 @@ a variant of the hyperplane separation theorem.
 
 While `Convex R` is a predicate on sets, `ConvexCone R M` is a bundled convex cone.
 
+We plan to change the definition of `ConvexCone` to a submodule over the non-nwgative scalars,
+which is the current definition of `PointedCone`. Usages of `ConvexCone` are being deprecated
+in favour of `PointedCone` in advance of a rename, and no new ones should be added.
+
 ## References
 
 * https://en.wikipedia.org/wiki/Convex_cone
@@ -53,8 +57,14 @@ section Definitions
 variable [Semiring R] [PartialOrder R]
 
 variable (R M) in
-/-- A convex cone is a subset `s` of an `R`-module such that `a • x + b • y ∈ s` whenever `a, b > 0`
-and `x, y ∈ s`. -/
+/--
+A convex cone is a subset `s` of an `R`-module such that `a • x + b • y ∈ s` whenever `a, b > 0`
+and `x, y ∈ s`.
+
+We plan to change the definition of `ConvexCone` to a submodule over the non-nwgative scalars,
+which is the current definition of `PointedCone`. Usages of `ConvexCone` are being deprecated
+in favour of `PointedCone` in advance of a rename, and no new ones should be added.
+-/
 @[wikidata Q2256541]
 structure ConvexCone [AddCommMonoid M] [SMul R M] where
   /-- The **carrier set** underlying this cone: the set of points contained in it -/
