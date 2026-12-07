@@ -199,7 +199,7 @@ instance semilinearMapClass : SemilinearMapClass (M →ₛₗ[σ] M₃) σ M M�
 
 @[simp, norm_cast]
 lemma coe_ofClass {F : Type*} [FunLike F M M₃] [SemilinearMapClass F σ M M₃] {f : F} :
-    ⇑(ofClass f) = f :=
+    ⇑(LinearMap.ofClass f) = f :=
   rfl
 
 @[deprecated (since := "2026-09-07")] alias coe_coe := coe_ofClass
@@ -246,7 +246,7 @@ theorem coe_addHom_mk {σ : R →+* S} (f : AddHom M M₃) (h) :
 @[deprecated (since := "2026-09-07")] alias coe_semilinearMap := coe_ofClass
 
 theorem ofClass_injective {F : Type*} [FunLike F M M₃] [SemilinearMapClass F σ M M₃]
-    {f g : F} (h : ofClass f = ofClass g) : f = g := by
+    {f g : F} (h : LinearMap.ofClass f = LinearMap.ofClass g) : f = g := by
   apply DFunLike.ext
   intro m
   congrm $h m

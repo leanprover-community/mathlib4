@@ -108,7 +108,7 @@ initialize_simps_projections NonUnitalStarRingHom (toFun → apply)
 
 @[simp]
 protected theorem coe_ofClass {F : Type*} [FunLike F A B] [NonUnitalRingHomClass F A B]
-    [StarHomClass F A B] (f : F) : ⇑(ofClass f) = f :=
+    [StarHomClass F A B] (f : F) : ⇑(NonUnitalStarRingHom.ofClass f) = f :=
   rfl
 
 @[deprecated (since := "2026-09-08")] alias coe_coe := NonUnitalStarRingHom.coe_ofClass

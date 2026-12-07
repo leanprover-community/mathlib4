@@ -144,7 +144,7 @@ instance : RingHomClass (α →+*o β) α β where
 
 @[simp]
 protected theorem coe_ofClass [FunLike F α β] [OrderHomClass F α β] [RingHomClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(OrderRingHom.ofClass f) = f := rfl
 
 theorem toFun_eq_coe (f : α →+*o β) : f.toFun = f :=
   rfl
@@ -334,7 +334,7 @@ instance : CoeOut (α ≃+*o β) (α ≃+* β) where coe := toRingEquiv
 @[simp]
 protected theorem coe_ofClass {F : Type*} [EquivLike F α β] [OrderIsoClass F α β]
     [RingEquivClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(OrderRingIso.ofClass f) = f := rfl
 
 theorem toFun_eq_coe (f : α ≃+*o β) : f.toFun = f :=
   rfl

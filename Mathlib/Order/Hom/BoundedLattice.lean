@@ -212,7 +212,7 @@ theorem ext {f g : SupBotHom α β} (h : ∀ a, f a = g a) : f = g :=
   DFunLike.ext f g h
 
 @[to_dual (attr := simp)]
-protected lemma coe_ofClass [SupBotHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+protected lemma coe_ofClass [SupBotHomClass F α β] (f : F) : ⇑(SupBotHom.ofClass f) = f := rfl
 
 /-- Copy of a `SupBotHom` with a new `toFun` equal to the old one. Useful to fix definitional
 equalities. -/
@@ -365,7 +365,8 @@ instance instBoundedLatticeHomClass : BoundedLatticeHomClass (BoundedLatticeHom 
 def toBoundedOrderHom (f : BoundedLatticeHom α β) : BoundedOrderHom α β := .ofClass f
 
 @[simp]
-protected lemma coe_ofClass [BoundedLatticeHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+protected lemma coe_ofClass [BoundedLatticeHomClass F α β] (f : F) :
+    ⇑(BoundedLatticeHom.ofClass f) = f := rfl
 
 lemma toFun_eq_coe (f : BoundedLatticeHom α β) : f.toFun = f := rfl
 
