@@ -293,7 +293,22 @@ theorem curveIntegral_trans (h₁ : CurveIntegrable ω γab) (h₂ : CurveIntegr
   simp only [curveIntegral_def]
   norm_num
 
+/-- If a 1-form `ω` is continuous on a set `s`,
+then it is curve integrable along any $C^1$ path in this set. -/
+theorem ContinuousOn.curveIntegrable_of_contDiffOn [NormedSpace ℝ E] {s : Set E}
+    (hω : ContinuousOn ω s) (hγ : ContDiffOn ℝ 1 γ.extend I) (hγs : ∀ t, γ t ∈ s) :
+    CurveIntegrable ω γ := by
+  apply ContinuousOn.intervalIntegrable_of_Icc zero_le_one
+  simp only [funext (curveIntegralFun_def ω γ)]
+  apply ContinuousOn.clm_apply
+  · exact hω.comp (by fun_prop) fun _ _ ↦ hγs _
+  · exact hγ.continuousOn_derivWithin uniqueDiffOn_Icc_zero_one le_rfl
+
 end PathOperations
+
+/-!
+### Curve integrals along a segment
+-/
 
 section Segment
 
@@ -341,17 +356,6 @@ theorem norm_curveIntegral_segment_le {C : ℝ} (h : ∀ z ∈ [a -[ℝ] b], ‖
     rw [uIoc_of_le zero_le_one] at ht
     apply_rules [(ω _).le_of_opNorm_le, mem_image_of_mem, Ioc_subset_Icc_self]
   _ = C * ‖b - a‖ := by simp
-
-/-- If a 1-form `ω` is continuous on a set `s`, then it is curve integrable along any $C^1$ path
-in this set. -/
-theorem ContinuousOn.curveIntegrable_of_contDiffOn {s : Set E} {γ : Path a b}
-    (hω : ContinuousOn ω s) (hγ : ContDiffOn ℝ 1 γ.extend I) (hγs : ∀ t, γ t ∈ s) :
-    CurveIntegrable ω γ := by
-  apply ContinuousOn.intervalIntegrable_of_Icc zero_le_one
-  simp only [funext (curveIntegralFun_def ω γ)]
-  apply ContinuousOn.clm_apply
-  · exact hω.comp (by fun_prop) fun _ _ ↦ hγs _
-  · exact hγ.continuousOn_derivWithin uniqueDiffOn_Icc_zero_one le_rfl
 
 theorem ContinuousOn.curveIntegrable_segment (hω : ContinuousOn ω [a -[ℝ] b]) :
     CurveIntegrable ω (.segment a b) :=
