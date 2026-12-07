@@ -34,6 +34,7 @@ This file defines the discriminant of a number field.
   number field is congruent to `0` or `1` modulo `4`.
 
 ## Tags
+
 number field, discriminant
 -/
 

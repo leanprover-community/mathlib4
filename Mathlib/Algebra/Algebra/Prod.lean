@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Algebra.Equiv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The R-algebra structure on products of R-algebras
 
@@ -22,7 +25,6 @@ The R-algebra structure on `(i : I) → A i` when each `A i` is an R-algebra.
 -/
 
 @[expose] public section
-
 
 variable {R A B C : Type*}
 variable [CommSemiring R]
@@ -118,8 +120,9 @@ namespace AlgEquiv
 
 section
 
-variable {S T A B : Type*} [Semiring A] [Semiring B]
-  [Semiring S] [Semiring T] [Algebra R S] [Algebra R T] [Algebra R A] [Algebra R B]
+variable {R S T A B : Type*} [NonUnitalNonAssocSemiring A] [NonUnitalNonAssocSemiring B]
+  [NonUnitalNonAssocSemiring S] [NonUnitalNonAssocSemiring T]
+  [SMul R S] [SMul R T] [SMul R A] [SMul R B]
 
 /-- Product of algebra isomorphisms. -/
 def prodCongr (l : S ≃ₐ[R] A) (r : T ≃ₐ[R] B) : (S × T) ≃ₐ[R] A × B where

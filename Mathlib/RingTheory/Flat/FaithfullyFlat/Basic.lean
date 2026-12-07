@@ -101,7 +101,7 @@ instance rTensor_nontrivial
       Submodule.mem_annihilator_span_singleton, I] using hr
   have injective_inc : Function.Injective inc := LinearMap.ker_eq_bot.1 <| eq_bot_iff.2 <| by
     intro r hr
-    induction r using Quotient.inductionOn' with | h r =>
+    induction r using Quotient.inductionOn with | h r =>
     simpa only [Submodule.Quotient.mk''_eq_mk, Submodule.mem_bot, Submodule.Quotient.mk_eq_zero,
       Submodule.mem_annihilator_span_singleton, LinearMap.mem_ker, Submodule.liftQ_apply,
       LinearMap.flip_apply, LinearMap.lsmul_apply, I, inc] using hr
@@ -478,7 +478,6 @@ lemma zero_iff_lTensor_zero [h : FaithfullyFlat R M]
       apply Module.Flat.lTensor_preserves_injective_linearMap
       exact fun _ _ h => h)
     ext x; simpa using this (f x)⟩
-
 
 /--
 If `M` is a faithfully flat module, then for all linear maps `f`, the map `f ⊗ id = 0`, if and only

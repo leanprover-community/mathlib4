@@ -41,6 +41,7 @@ Subgroup inclusion is denoted `≤` rather than `⊆`, although `∈` is defined
 membership of a subgroup's underlying set.
 
 ## Tags
+
 subgroup, subgroups
 -/
 
@@ -162,6 +163,14 @@ theorem top_toSubmonoid : (⊤ : Subgroup G).toSubmonoid = ⊤ :=
 @[to_additive (attr := simp)]
 theorem bot_toSubmonoid : (⊥ : Subgroup G).toSubmonoid = ⊥ :=
   rfl
+
+@[to_additive (attr := simp)]
+theorem toSubmonoid_eq_top {H : Subgroup G} : H.toSubmonoid = ⊤ ↔ H = ⊤ := by
+  rw [← top_toSubmonoid, toSubmonoid_inj]
+
+@[to_additive (attr := simp)]
+theorem toSubmonoid_eq_bot {H : Subgroup G} : H.toSubmonoid = ⊥ ↔ H = ⊥ := by
+  rw [← bot_toSubmonoid, toSubmonoid_inj]
 
 @[to_additive]
 theorem eq_bot_iff_forall : H = ⊥ ↔ ∀ x ∈ H, x = (1 : G) :=

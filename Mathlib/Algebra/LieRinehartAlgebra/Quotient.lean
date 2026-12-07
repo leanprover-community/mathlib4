@@ -28,7 +28,6 @@ these are the short exact sequences `0 → s → L → L ⧸ s → 0`.
 
 * [J. Huebschmann,
   *Extensions of Lie-Rinehart algebras and the Chern-Weil construction*][huebschmann_1999]
-
 -/
 
 public section

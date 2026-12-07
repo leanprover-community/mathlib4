@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Geometry.RingedSpace.LocallyRingedSpace
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Open immersions of structured spaces
 
@@ -52,7 +55,6 @@ Abbreviations are also provided for `SheafedSpace`, `LocallyRingedSpace` and `Sc
 -/
 
 @[expose] public section
-
 
 open TopologicalSpace CategoryTheory Opposite Topology
 
@@ -106,7 +108,6 @@ variable {X Y : PresheafedSpace C} (f : X ⟶ Y) [H : IsOpenImmersion f]
 abbrev opensFunctor :=
   H.base_open.functor
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- An open immersion `f : X ⟶ Y` induces an isomorphism `X ≅ Y|_{f(X)}`. -/
 @[simps! hom_c_app]
@@ -222,8 +223,7 @@ theorem app_inv_app' (U : Opens Y) (hU : (U : Set Y) ⊆ Set.range f.base) :
             (le_antisymm (Set.image_preimage_subset f.base U.carrier) <|
               (Set.image_preimage_eq_inter_range (f := f.base) (t := U.carrier)).symm ▸
                 Set.subset_inter_iff.mpr ⟨fun _ h => h, hU⟩)).op := by
-  simp only [app_invApp, Opens.carrier_eq_coe,
-    homOfLE_leOfHom, eqToHom_op]
+  simp only [app_invApp, Opens.carrier_eq_coe, eqToHom_op]
   tauto
 
 /-- An isomorphism is an open immersion. -/
@@ -237,7 +237,6 @@ instance (priority := 100) ofIsIso {X Y : PresheafedSpace C} (f : X ⟶ Y) [IsIs
     IsOpenImmersion f :=
   AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.ofIso (asIso f)
 
-set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 instance ofRestrict {X : TopCat} (Y : PresheafedSpace C) {f : X ⟶ Y.carrier}
     (hf : IsOpenEmbedding f) : IsOpenImmersion (Y.ofRestrict hf) where
@@ -298,8 +297,6 @@ noncomputable section Pullback
 
 variable {X Y Z : PresheafedSpace C} (f : X ⟶ Z) [hf : IsOpenImmersion f] (g : Y ⟶ Z)
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- (Implementation.) The projection map when constructing the pullback along an open immersion.
 -/
 def pullbackConeOfLeftFst :
@@ -332,7 +329,6 @@ def pullbackConeOfLeftFst :
           ← Functor.map_comp, Category.assoc]
         rfl }
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 theorem pullback_cone_of_left_condition : pullbackConeOfLeftFst f g ≫ f = Y.ofRestrict _ ≫ g := by
   -- Porting note (https://github.com/leanprover-community/mathlib4/issues/11041): `ext` did not pick up `NatTrans.ext`
@@ -341,10 +337,10 @@ theorem pullback_cone_of_left_condition : pullbackConeOfLeftFst f g ≫ f = Y.of
   · induction U
     simp only [(NatTrans.comp_app), comp_c_app, unop_op, Functor.whiskerRight_app,
       pullbackConeOfLeftFst, app_invApp_assoc, eqToHom_app, Category.assoc,
-      NatTrans.naturality_assoc, restrict_carrier, comp_base, ofRestrict_base, restrict_presheaf,
+      NatTrans.naturality_assoc, restrict_carrier, comp_base, restrict_presheaf,
       Functor.comp_obj, Functor.op_obj, Opens.map_comp_obj, TopCat.Presheaf.pushforward_obj_obj,
-      Opens.carrier_eq_coe, homOfLE_leOfHom, TopCat.Presheaf.pushforward_obj_map, Functor.comp_map,
-      Functor.op_map, eqToHom_unop, ofRestrict_c_app, Functor.id_obj]
+      Opens.carrier_eq_coe, TopCat.Presheaf.pushforward_obj_map, Functor.comp_map, Functor.op_map,
+      eqToHom_unop, ofRestrict_c_app, Functor.id_obj]
     rw [← Y.presheaf.map_comp, ← Y.presheaf.map_comp]
     congr 1
 
@@ -744,7 +740,6 @@ variable [(CategoryTheory.forget C).ReflectsIsomorphisms]
 
 variable [PreservesFilteredColimits (CategoryTheory.forget C)]
 
-set_option backward.isDefEq.respectTransparency false in
 include instCC in
 /-- Suppose `X Y : SheafedSpace C`, where `C` is a concrete category,
 whose forgetful functor reflects isomorphisms, preserves limits and filtered colimits.
