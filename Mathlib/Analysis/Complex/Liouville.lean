@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.Complex.CauchyIntegral
 
+import Mathlib.Analysis.Calculus.DSlope
 import Mathlib.Analysis.Polynomial.Basic
 import Mathlib.Logic.Function.Const
 
