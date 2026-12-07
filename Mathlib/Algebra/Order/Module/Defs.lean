@@ -321,10 +321,12 @@ lemma monotone_smul_left_of_nonneg [PosSMulMono α β] (ha : 0 ≤ a) : Monotone
 lemma strictMono_smul_left_of_pos [PosSMulStrictMono α β] (ha : 0 < a) :
     StrictMono ((a • ·) : β → β) := PosSMulStrictMono.smul_lt_smul_of_pos_left ha
 
-@[gcongr] lemma smul_le_smul_of_nonneg_left [PosSMulMono α β] (hb : b₁ ≤ b₂) (ha : 0 ≤ a) :
+@[gcongr, to_dual self (dont_translate := α)]
+lemma smul_le_smul_of_nonneg_left [PosSMulMono α β] (hb : b₁ ≤ b₂) (ha : 0 ≤ a) :
     a • b₁ ≤ a • b₂ := monotone_smul_left_of_nonneg ha hb
 
-@[gcongr] lemma smul_lt_smul_of_pos_left [PosSMulStrictMono α β] (hb : b₁ < b₂) (ha : 0 < a) :
+@[gcongr, to_dual self (dont_translate := α)]
+lemma smul_lt_smul_of_pos_left [PosSMulStrictMono α β] (hb : b₁ < b₂) (ha : 0 < a) :
     a • b₁ < a • b₂ := strictMono_smul_left_of_pos ha hb
 
 /-- Scalar multiplication on the left by a nonnegative element preserves monotonicity. -/
@@ -347,21 +349,25 @@ lemma StrictAnti.const_smul [PosSMulStrictMono α β] {γ : Type*} [Preorder γ]
     (hf : StrictAnti f) (ha : 0 < a) : StrictAnti fun x ↦ a • f x :=
   (strictMono_smul_left_of_pos ha).comp_strictAnti hf
 
+@[to_dual self (dont_translate := α)]
 lemma lt_of_smul_lt_smul_left [PosSMulReflectLT α β] (h : a • b₁ < a • b₂) (ha : 0 ≤ a) : b₁ < b₂ :=
   PosSMulReflectLT.lt_of_smul_lt_smul_left ha h
 
+@[to_dual self (dont_translate := α)]
 lemma le_of_smul_le_smul_left [PosSMulReflectLE α β] (h : a • b₁ ≤ a • b₂) (ha : 0 < a) : b₁ ≤ b₂ :=
   PosSMulReflectLE.le_of_smul_le_smul_left ha h
 
+@[to_dual self (dont_translate := α)]
 alias lt_of_smul_lt_smul_of_nonneg_left := lt_of_smul_lt_smul_left
+@[to_dual self (dont_translate := α)]
 alias le_of_smul_le_smul_of_pos_left := le_of_smul_le_smul_left
 
-@[simp]
+@[simp, to_dual self (dont_translate := α)]
 lemma smul_le_smul_iff_of_pos_left [PosSMulMono α β] [PosSMulReflectLE α β] (ha : 0 < a) :
     a • b₁ ≤ a • b₂ ↔ b₁ ≤ b₂ :=
   ⟨fun h ↦ le_of_smul_le_smul_left h ha, fun h ↦ smul_le_smul_of_nonneg_left h ha.le⟩
 
-@[simp]
+@[simp, to_dual self (dont_translate := α)]
 lemma smul_lt_smul_iff_of_pos_left [PosSMulStrictMono α β] [PosSMulReflectLT α β] (ha : 0 < a) :
     a • b₁ < a • b₂ ↔ b₁ < b₂ :=
   ⟨fun h ↦ lt_of_smul_lt_smul_left h ha.le, fun hb ↦ smul_lt_smul_of_pos_left hb ha⟩
@@ -579,48 +585,32 @@ variable [Zero α] [Zero β] [SMulZeroClass α β]
 section Preorder
 variable [Preorder α] [Preorder β]
 
+@[to_dual (dont_translate := α) smul_neg_of_pos_of_neg]
 lemma smul_pos [PosSMulStrictMono α β] (ha : 0 < a) (hb : 0 < b) : 0 < a • b := by
   simpa only [smul_zero] using smul_lt_smul_of_pos_left hb ha
 
-lemma smul_neg_of_pos_of_neg [PosSMulStrictMono α β] (ha : 0 < a) (hb : b < 0) : a • b < 0 := by
-  simpa only [smul_zero] using smul_lt_smul_of_pos_left hb ha
-
-@[simp]
+@[to_dual (dont_translate := α) smul_neg_iff_of_pos_left, simp]
 lemma smul_pos_iff_of_pos_left [PosSMulStrictMono α β] [PosSMulReflectLT α β] (ha : 0 < a) :
     0 < a • b ↔ 0 < b := by
   simpa only [smul_zero] using smul_lt_smul_iff_of_pos_left ha (b₁ := 0) (b₂ := b)
 
-lemma smul_neg_iff_of_pos_left [PosSMulStrictMono α β] [PosSMulReflectLT α β] (ha : 0 < a) :
-    a • b < 0 ↔ b < 0 := by
-  simpa only [smul_zero] using smul_lt_smul_iff_of_pos_left ha (b₂ := (0 : β))
-
-lemma smul_nonneg [PosSMulMono α β] (ha : 0 ≤ a) (hb : 0 ≤ b₁) : 0 ≤ a • b₁ := by
+@[to_dual (dont_translate := α) smul_nonpos_of_nonneg_of_nonpos]
+lemma smul_nonneg [PosSMulMono α β] (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a • b := by
   simpa only [smul_zero] using smul_le_smul_of_nonneg_left hb ha
 
-lemma smul_nonpos_of_nonneg_of_nonpos [PosSMulMono α β] (ha : 0 ≤ a) (hb : b ≤ 0) : a • b ≤ 0 := by
-  simpa only [smul_zero] using smul_le_smul_of_nonneg_left hb ha
-
+@[to_dual (dont_translate := α) neg_of_smul_neg_left]
 lemma pos_of_smul_pos_left [PosSMulReflectLT α β] (h : 0 < a • b) (ha : 0 ≤ a) : 0 < b :=
   lt_of_smul_lt_smul_left (by rwa [smul_zero]) ha
 
-lemma neg_of_smul_neg_left [PosSMulReflectLT α β] (h : a • b < 0) (ha : 0 ≤ a) : b < 0 :=
-  lt_of_smul_lt_smul_left (by rwa [smul_zero]) ha
-
+@[to_dual (dont_translate := α) nonpos_of_smul_nonpos_of_pos_left]
 lemma nonneg_of_smul_nonneg_of_pos_left [PosSMulReflectLE α β] (h : 0 ≤ a • b) (ha : 0 < a) :
     0 ≤ b :=
   le_of_smul_le_smul_of_pos_left (by simpa) ha
 
-lemma nonpos_of_smul_nonpos_of_pos_left [PosSMulReflectLE α β] (h : a • b ≤ 0) (ha : 0 < a) :
-    b ≤ 0 :=
-  le_of_smul_le_smul_of_pos_left (by simpa) ha
-
+@[to_dual (dont_translate := α) smul_nonpos_iff_nonpos_of_pos_left]
 lemma smul_nonneg_iff_nonneg_of_pos_left [PosSMulMono α β] [PosSMulReflectLE α β] (ha : 0 < a) :
     0 ≤ a • b ↔ 0 ≤ b :=
   ⟨(nonneg_of_smul_nonneg_of_pos_left · ha), smul_nonneg ha.le⟩
-
-lemma smul_nonpos_iff_nonpos_of_pos_left [PosSMulMono α β] [PosSMulReflectLE α β] (ha : 0 < a) :
-    a • b ≤ 0 ↔ b ≤ 0 :=
-  ⟨(nonpos_of_smul_nonpos_of_pos_left · ha), smul_nonpos_of_nonneg_of_nonpos ha.le⟩
 
 end Preorder
 end SMulZeroClass
@@ -922,17 +912,13 @@ end Ring
 section GroupWithZero
 variable [GroupWithZero α] [Preorder α] [Preorder β] [MulAction α β]
 
+@[to_dual (dont_translate := α) le_inv_smul_iff_of_pos]
 lemma inv_smul_le_iff_of_pos [PosSMulMono α β] [PosSMulReflectLE α β] (ha : 0 < a) :
     a⁻¹ • b₁ ≤ b₂ ↔ b₁ ≤ a • b₂ := by rw [← smul_le_smul_iff_of_pos_left ha, smul_inv_smul₀ ha.ne']
 
-lemma le_inv_smul_iff_of_pos [PosSMulMono α β] [PosSMulReflectLE α β] (ha : 0 < a) :
-    b₁ ≤ a⁻¹ • b₂ ↔ a • b₁ ≤ b₂ := by rw [← smul_le_smul_iff_of_pos_left ha, smul_inv_smul₀ ha.ne']
-
+@[to_dual (dont_translate := α) lt_inv_smul_iff_of_pos]
 lemma inv_smul_lt_iff_of_pos [PosSMulStrictMono α β] [PosSMulReflectLT α β] (ha : 0 < a) :
     a⁻¹ • b₁ < b₂ ↔ b₁ < a • b₂ := by rw [← smul_lt_smul_iff_of_pos_left ha, smul_inv_smul₀ ha.ne']
-
-lemma lt_inv_smul_iff_of_pos [PosSMulStrictMono α β] [PosSMulReflectLT α β] (ha : 0 < a) :
-    b₁ < a⁻¹ • b₂ ↔ a • b₁ < b₂ := by rw [← smul_lt_smul_iff_of_pos_left ha, smul_inv_smul₀ ha.ne']
 
 /-- Right scalar multiplication as an order isomorphism. -/
 @[simps!]
