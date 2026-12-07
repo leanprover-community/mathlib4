@@ -102,6 +102,10 @@ theorem isHyperbolicWith_diam_univ [BoundedSpace X] :
 class IsHyperbolic (X : Type*) [PseudoMetricSpace X] : Prop where
   exists_isHyperbolicWith : ∃ δ, IsHyperbolicWith X δ
 
+/-- A `δ`-hyperbolic space is hyperbolic. -/
+lemma IsHyperbolicWith.isHyperbolic (h : IsHyperbolicWith X δ) : IsHyperbolic X :=
+  ⟨δ, h⟩
+
 /-- A space with an isometry into a hyperbolic space is also hyperbolic. -/
 theorem IsHyperbolic.of_isometry {f : X → Y} [h : IsHyperbolic Y] (hf : Isometry f) :
     IsHyperbolic X := by
