@@ -49,7 +49,7 @@ lemma _root_.Rep.tateNorm_comp_cochainsIso₀_hom (M : Rep R G) :
 @[reducible]
 noncomputable def cochainsMap {M : Rep R G} {N : Rep R H} (e : G ≃* H) (φ : M ⟶ res e N) :
     (tateComplexConnectData M).cochainComplex ⟶ (tateComplexConnectData N).cochainComplex :=
-  CochainComplex.ConnectData.map (tateComplexConnectData M) (tateComplexConnectData N)
+  (tateComplexConnectData M).map (tateComplexConnectData N)
     (groupHomology.chainsMap e φ)
     (groupCohomology.cochainsMap e.symm.toMonoidHom (Rep.ofHom ⟨φ.hom.toLinearMap, fun h ↦ by
       simpa using φ.hom.isIntertwining' (e.symm h)⟩)) <| by
