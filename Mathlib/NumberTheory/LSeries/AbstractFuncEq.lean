@@ -58,7 +58,6 @@ See the sections *Main theorems on weak FE-pairs* and
 
 @[expose] public section
 
-
 /- TODO: Consider extending the results to allow functional equations of the form
 `f (N / x) = (const) • x ^ k • g x` for a real parameter `0 < N`. This could be done either by
 generalising the existing proofs in situ, or by a separate wrapper `FEPairWithLevel` which just
@@ -152,7 +151,7 @@ variable (P : WeakFEPair E)
 lemma hf_zero (r : ℝ) :
     (fun x ↦ P.f x - (P.ε * ↑(x ^ (-P.k))) • P.g₀) =O[𝓝[>] 0] (· ^ r) := by
   have := (P.hg_top (-(r + P.k))).comp_tendsto tendsto_inv_nhdsGT_zero
-  simp_rw [IsBigO, IsBigOWith, eventually_nhdsWithin_iff] at this ⊢
+  simp_rw [isBigO_iff, eventually_nhdsWithin_iff] at this ⊢
   obtain ⟨C, hC⟩ := this
   use ‖P.ε‖ * C
   filter_upwards [hC] with x hC' (hx : 0 < x)

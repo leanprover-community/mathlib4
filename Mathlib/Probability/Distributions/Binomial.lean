@@ -24,7 +24,7 @@ of `Set.Iic n` such that each `k ∈ Set.Iic n` belongs to `U` independently wit
 * `ProbabilityTheory.binomial`:
   Binomial distribution on an arbitrary semiring with parameters `n` and `p`.
 
-## Implementation details
+## Implementation notes
 
 We provide the definition `binomial` with notation `Bin(n, p)` as the corresponding measure
 over `ℕ`. We also introduce a notation `Bin(R, n, p)` for the same measure but over a general
@@ -140,7 +140,7 @@ lemma binomial_eq_sum_dirac (n : ℕ) (p : I) :
     Bin(n, p) =
       ∑ k ∈ Finset.Iic n, ENNReal.ofReal ((n.choose k) * p ^ k * (1 - p) ^ (n - k)) • dirac k := by
   refine ext_of_singleton fun k ↦ ?_
-  rw [binomial_singleton, finsetSum_apply, Finset.sum_eq_single k]
+  rw [binomial_singleton, sum_apply, Finset.sum_eq_single k]
   · simp
   · simp_all
   · simp_all [Nat.choose_eq_zero_of_lt]
@@ -229,24 +229,28 @@ lemma IndepFun.hasLaw_add_map_cast_binomial [MeasurableAdd₂ R] {n1 n2 : ℕ}
   have : HasLaw (fun ω ↦ (((S ω ∩ (Iio n1)).ncard : R), ((S ω ∩ (Ico n1 (n1 + n2))).ncard : R)))
       (Bin(R, n1, p).prod Bin(R, n2, p)) P' := by
     refine IndepFun.hasLaw_prod ?_ ?_ ?_
-    · convert (hS.setBernoulli_inter (Iio n1)).cast_ncard_setBernoulli R (by simp)
+    · convert (hS.setBernoulli_inter _).cast_ncard_setBernoulli R (by toFinite_tac)
       simp
-    · have : Iio (n1 + n2) ∩ Ico n1 (n1 + n2) = Ico n1 (n1 + n2) := by grind
-      convert (hS.setBernoulli_inter (Ico n1 (n1 + n2))).cast_ncard_setBernoulli R (by simp [this])
-      simp [this]
-    · refine (hS.indepFun_setBernoulli_inter (by grind)).comp
-        (φ := (Nat.cast (R := R)) ∘ ncard) (ψ := (Nat.cast (R := R)) ∘ ncard) ?_ ?_
-      all_goals fun_prop
+    · convert (hS.setBernoulli_inter _).cast_ncard_setBernoulli R (by toFinite_tac)
+      simp
+    · exact (hS.indepFun_setBernoulli_inter (by grind)).comp
+        (φ := (Nat.cast (R := R)) ∘ ncard) (ψ := (Nat.cast (R := R)) ∘ ncard)
+        (by fun_prop) (by fun_prop)
   convert this.comp_of_hasLaw_comp (f := fun x ↦ x.1 + x.2)
     (by fun_prop) (hXY.hasLaw_prod hX hY) ?_
-  simp only
-  convert (hS.cast_ncard_setBernoulli R (finite_Iio (n1 + n2))).congr ?_
-  · simp
-  filter_upwards [IsSetBernoulli.ae_subset hS] with ω hω
-  rw [← Nat.cast_add, ← ncard_union_eq, ← inter_union_distrib_left, Iio_union_Ico]
-  · simp [inter_eq_left.2 hω]
-  · grind
-  · grind
+  convert IndepFun.hasLaw_union_setBernoulli (hS.indepFun_setBernoulli_inter (by grind))
+    (hS.setBernoulli_inter (Iio n1)) (hS.setBernoulli_inter (Ico n1 (n1 + n2)))
+    (by grind) |>.cast_ncard_setBernoulli R (by toFinite_tac) with ω'
+  · rw [ncard_union_eq (by grind)]
+    simp
+  · rw [ncard_union_eq (by grind)]
+    simp
+
+lemma map_cast_binomial_conv [MeasurableAdd₂ R] (n1 n2 : ℕ) (p : I) :
+    Bin(R, n1, p) ∗ Bin(R, n2, p) = Bin(R, n1 + n2, p) := by
+  obtain ⟨Ω, _, P, X, Y, -, -, hX, hY, hXY, _⟩ :=
+    exists_hasLaw_indepFun Bin(R, n1, p) Bin(R, n2, p)
+  rw [← (hXY.hasLaw_add hX hY).map_eq, (hXY.hasLaw_add_map_cast_binomial hX hY).map_eq]
 
 /-- The sum of two independent binomial random variables is a binomial random variable. -/
 lemma IndepFun.hasLaw_add_binomial {X Y : Ω → ℕ} {n1 n2 : ℕ}
@@ -254,6 +258,10 @@ lemma IndepFun.hasLaw_add_binomial {X Y : Ω → ℕ} {n1 n2 : ℕ}
     HasLaw (X + Y) Bin(n1 + n2, p) P := by
   convert hXY.hasLaw_add_map_cast_binomial (binomial_nat ▸ hX) (binomial_nat ▸ hY)
   simp
+
+lemma binomial_conv (n1 n2 : ℕ) (p : I) : Bin(n1, p) ∗ Bin(n2, p) = Bin(n1 + n2, p) := by
+  obtain ⟨Ω, _, P, X, Y, mX, mY, hX, hY, hXY, _⟩ := exists_hasLaw_indepFun Bin(n1, p) Bin(n2, p)
+  rw [← (hXY.hasLaw_add hX hY).map_eq, (hXY.hasLaw_add_binomial hX hY).map_eq]
 
 variable {ι : Type*} {s : Finset ι} {n : ι → ℕ}
 
@@ -288,7 +296,7 @@ lemma iIndepFun.hasLaw_sum_map_cast_binomial [Fintype ι]
 lemma iIndepFun.hasLaw_finsetSum_map_cast_binomial
     (hX : iIndepFun (s.restrict X) P) (lX : ∀ i ∈ s, HasLaw (X i) Bin(R, n i, p) P) :
     HasLaw (∑ i ∈ s, X i) Bin(R, ∑ i ∈ s, n i, p) P := by
-  convert hX.hasLaw_sum_map_cast_binomial (n := s.restrict n) fun i ↦ lX i.1 i.2
+  convert hX.hasLaw_sum_map_cast_binomial (n := s.restrict n) fun i ↦ lX i.val i.property
   all_goals simp [Finset.sum_attach]
 
 /-- A sum of independent Bernoulli random variables is a binomial random variable. -/
@@ -318,14 +326,14 @@ lemma iIndepFun.hasLaw_sum_binomial [Fintype ι]
     (hX : iIndepFun X P) (lX : ∀ i, HasLaw (X i) Bin(n i, p) P) :
     HasLaw (∑ i, X i) Bin(∑ i, n i, p) P := by
   rw [← binomial_nat]
-  exact hX.hasLaw_sum_map_cast_binomial (by simpa using lX)
+  exact hX.hasLaw_sum_map_cast_binomial (by simpa)
 
 /-- The sum of independent binomial random variables is a binomial random variable. -/
 lemma iIndepFun.hasLaw_finsetSum_binomial
     (hX : iIndepFun (s.restrict X) P) (lX : ∀ i ∈ s, HasLaw (X i) Bin(n i, p) P) :
     HasLaw (∑ i ∈ s, X i) Bin(∑ i ∈ s, n i, p) P := by
   rw [← binomial_nat]
-  exact hX.hasLaw_finsetSum_map_cast_binomial (by simpa using lX)
+  exact hX.hasLaw_finsetSum_map_cast_binomial (by simpa)
 
 /-- A sum of independent Bernoulli random variables is a binomial random variable. -/
 lemma iIndepFun.hasLaw_finsetSum_bernoulli_binomial

@@ -5,9 +5,10 @@ Authors: Antoine Chambert-Loir
 -/
 module
 
+public import Mathlib.RingTheory.MvPowerSeries.Order
+
 import Mathlib.Data.Finsupp.WellFounded
 import Mathlib.RingTheory.MvPowerSeries.LexOrder
-public import Mathlib.RingTheory.MvPowerSeries.Order
 
 /-! # ZeroDivisors in a MvPowerSeries ring
 
@@ -15,14 +16,12 @@ public import Mathlib.RingTheory.MvPowerSeries.Order
   a multivariate power series whose constant coefficient is not a zero divisor
   is itself not a zero divisor
 
-
 - `MvPowerSeries.order_mul` : multiplicativity of `MvPowerSeries.order`
   if the semiring `R` has no zero divisors
 
 ## Instance
 
 If `R` has `NoZeroDivisors`, then so does `MvPowerSeries σ R`.
-
 
 ## TODO
 
@@ -168,8 +167,9 @@ theorem weightedOrder_mul (w : σ → ℕ) (f g : MvPowerSeries σ R) :
       have : f.weightedHomogeneousComponent w p * g.weightedHomogeneousComponent w q ≠ 0 := by
         simp only [ne_eq, mul_eq_zero]
         intro H
-        rcases H with H | H <;>
-        · refine weightedHomogeneousComponent_of_weightedOrder ?_ H
+        rcases H with H | H
+        all_goals
+          refine weightedHomogeneousComponent_of_weightedOrder ?_ H
           simp only [ENat.natCast_toNat_eq_self, ne_eq, weightedOrder_eq_top_iff, p, q]
           rw [← ne_eq, ne_zero_iff_weightedOrder_finite w]
           exact ENat.natCast_toNat (ne_top_of_lt (by simpa))

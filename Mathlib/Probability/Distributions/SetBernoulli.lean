@@ -100,8 +100,8 @@ lemma setBernoulli_real_mem_of_notMem (p : I) (hi : i ∉ u) :
     setBer(u, p).real {s | i ∈ s} = 0 := by
   simp [measureReal_def, setBernoulli_mem_of_notMem p hi]
 
-lemma HasLaw.indicator_of_setBernoulli_of_mem (hi : i ∈ u) {S : Ω → Set ι} {M : Type*} [Zero M]
-    [MeasurableSpace M] (c : M) (hS : HasLaw S setBer(u, p) P) :
+lemma HasLaw.indicator_const_of_setBernoulli_of_mem (hi : i ∈ u) {S : Ω → Set ι} {M : Type*}
+    [Zero M] [MeasurableSpace M] (c : M) (hS : HasLaw S setBer(u, p) P) :
     HasLaw ({ω | i ∈ S ω}.indicator (fun _ ↦ c)) Ber(c, 0, p) P := by
   have := hS.isProbabilityMeasure
   have : p = ⟨P.real {ω | i ∈ S ω}, by simp⟩ := by
@@ -115,11 +115,10 @@ lemma HasLaw.indicator_of_setBernoulli_of_mem (hi : i ∈ u) {S : Ω → Set ι}
 lemma HasLaw.indicator_one_of_setBernoulli_of_mem (hi : i ∈ u) {S : Ω → Set ι} {M : Type*} [Zero M]
     [One M] [MeasurableSpace M] (hS : HasLaw S setBer(u, p) P) :
     HasLaw ({ω | i ∈ S ω}.indicator (1 : Ω → M)) Ber(1, 0, p) P :=
-  hS.indicator_of_setBernoulli_of_mem hi 1
+  hS.indicator_const_of_setBernoulli_of_mem hi 1
 
 lemma HasLaw.indicator_of_setBernoulli_of_notMem (hi : i ∉ u) {S : Ω → Set ι} {M : Type*} [Zero M]
-    [MeasurableSpace M]
-    (hS : HasLaw S setBer(u, p) P) (f : Ω → M) :
+    [MeasurableSpace M] (hS : HasLaw S setBer(u, p) P) (f : Ω → M) :
     HasLaw ({ω | i ∈ S ω}.indicator f) (dirac 0) P := by
   have := hS.isProbabilityMeasure
   apply hasLaw_dirac_of_ae_eq
@@ -142,6 +141,12 @@ lemma setBernoulli_ae_subset : ∀ᵐ s ∂setBer(u, p), s ⊆ u := by
     _ = infinitePi (fun i ↦ Ber(i ∈ u, False, p)) (cylinder {i} {fun _ ↦ True}) := by
       rw [setBernoulli_apply']; congr!; ext; simp [funext_iff]
     _ = 0 := by simp [infinitePi_cylinder, hi]
+
+lemma HasLaw.ae_subset_of_setBernoulli (hX : HasLaw X setBer(u, p) P) : ∀ᵐ ω ∂P, X ω ⊆ u :=
+  (hX.ae_iff <| by fun_prop).2 setBernoulli_ae_subset
+
+@[deprecated (since := "2026-11-19")] alias IsSetBernoulli.ae_subset :=
+  HasLaw.ae_subset_of_setBernoulli
 
 @[simp]
 lemma setBernoulli_singleton_of_not_subset {s : Set ι} (p : I) (hs : ¬ s ⊆ u) :
@@ -238,7 +243,7 @@ lemma HasLaw.indepFun_setBernoulli_inter [Countable ι]
     (X · ∩ t) ⟂ᵢ[P] (X · ∩ u) := by
   have := hX.isProbabilityMeasure
   have h1 v : (X · ∩ v) =
-      (fun p ↦ {i | ∃ (h : i ∈ v), p ⟨i, h⟩}) ∘ (fun ω (i : v) ↦ i.1 ∈ (X ω)) := by ext; grind
+      (fun p ↦ {i | ∃ (h : i ∈ v), p ⟨i, h⟩}) ∘ (fun ω (i : v) ↦ i.val ∈ (X ω)) := by ext; grind
   simp_rw [h1]
   apply IndepFun.comp₀
   any_goals fun_prop
@@ -257,6 +262,30 @@ lemma HasLaw.indepFun_setBernoulli_inter [Countable ι]
       infinitePi_map_eval]
     all_goals fun_prop
   all_goals fun_prop
+
+lemma IndepFun.hasLaw_union_setBernoulli [Countable ι] (hXY : X ⟂ᵢ[P] Y)
+    (hX : HasLaw X setBer(s, p) P) (hY : HasLaw Y setBer(t, p) P) (hst : Disjoint s t) :
+    HasLaw (fun ω ↦ X ω ∪ Y ω) setBer(s ∪ t, p) P where
+  map_eq := by
+    have := hX.isProbabilityMeasure
+    have :
+        (Function.uncurry (· ∪ ·)) ∘
+          (Prod.map (fun (p : ι → Prop) ↦ {i | p i}) fun (p : ι → Prop) ↦ {i | p i}) =
+        (fun p ↦ {i | p i}) ∘ ((fun p i ↦ (p i).1 ∨ (p i).2) ∘ fun p i ↦ (p.1 i, p.2 i)) := by
+      ext; grind
+    rw [show (fun ω ↦ X ω ∪ Y ω) = (· ∪ ·).uncurry ∘ (fun ω ↦ (X ω, Y ω)) from rfl,
+      ← AEMeasurable.map_map_of_aemeasurable, (hXY.hasLaw_prod hX hY).map_eq, setBernoulli_eq_map,
+      setBernoulli_eq_map, map_prod_map, map_map, this, ← map_map, setBernoulli_eq_map,
+      ← map_map, infinitePi_prod_infinitePi,
+      infinitePi_map_pi (f := fun _ p ↦ (p.1 ∨ p.2))
+        (μ := fun i ↦ Ber(i ∈ s, False, p).prod Ber(i ∈ t, False, p))]
+    · congrm map _ (infinitePi fun i ↦ ?_)
+      by_cases hi1 : i ∈ s <;> by_cases hi2 : i ∈ t
+      · grind
+      · simp [hi2, prod_dirac]
+      · simp [hi1, dirac_prod]
+      · simp [hi1, hi2, dirac_prod_dirac]
+    all_goals fun_prop
 
 lemma HasLaw.hasLaw_indicator_infinitePi_ite_of_setBernoulli [DecidablePred (· ∈ u)]
     {M : Type*} [MeasurableSpace M] [MeasurableSingletonClass M] [Zero M] (c : M)
@@ -294,14 +323,11 @@ lemma HasLaw.hasLaw_indicator_one_infinitePi_ite_of_setBernoulli [DecidablePred 
 variable (X u p P) in
 /-- A random variable `X : Ω → Set ι` is `p`-bernoulli on a set `u : Set ι` if its distribution is
 the product over `u` of `p`-bernoulli distributions. -/
+@[deprecated HasLaw +typeChanged (since := "2026-11-19")]
 abbrev IsSetBernoulli : Prop := HasLaw X setBer(u, p) P
 
+@[deprecated hasLaw_congr +typeChanged (since := "2026-11-19")]
 lemma isSetBernoulli_congr (hXY : X =ᵐ[P] Y) : IsSetBernoulli X u p P ↔ IsSetBernoulli Y u p P :=
   hasLaw_congr hXY
-
-variable [Countable ι]
-
-lemma IsSetBernoulli.ae_subset (hX : IsSetBernoulli X u p P) : ∀ᵐ ω ∂P, X ω ⊆ u :=
-  (hX.ae_iff <| by fun_prop).2 setBernoulli_ae_subset
 
 end ProbabilityTheory

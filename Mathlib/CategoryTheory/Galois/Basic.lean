@@ -10,10 +10,11 @@ public import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqu
 public import Mathlib.CategoryTheory.Limits.FintypeCat
 public import Mathlib.CategoryTheory.Limits.MonoCoprod
 public import Mathlib.CategoryTheory.Limits.Shapes.ConcreteCategory
-import Mathlib.CategoryTheory.Limits.Shapes.Diagonal
 public import Mathlib.CategoryTheory.Limits.Types.Equalizers
 public import Mathlib.CategoryTheory.SingleObj
 public import Mathlib.SetTheory.Cardinal.NatCard
+
+import Mathlib.CategoryTheory.Limits.Shapes.Diagonal
 
 /-!
 # Definition and basic properties of Galois categories
@@ -32,7 +33,7 @@ the definitions in Lenstra's notes (see below for a reference).
 Any fiber functor `F` induces an equivalence with the category of finite, discrete `Aut F`-types.
 This is proven in `Mathlib/CategoryTheory/Galois/Equivalence.lean`.
 
-## Implementation details
+## Implementation notes
 
 We mostly follow Def 3.1 in Lenstra's notes. In axiom (G3)
 we omit the factorisation of morphisms into epimorphisms and monomorphisms
@@ -42,7 +43,6 @@ as this is not needed for the proof of the fundamental theorem on Galois categor
 ## References
 
 * [lenstraGSchemes]: H. W. Lenstra. Galois theory for schemes.
-
 -/
 
 @[expose] public section

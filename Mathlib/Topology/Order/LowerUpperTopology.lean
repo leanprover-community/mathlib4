@@ -256,7 +256,7 @@ theorem isClosed_upperClosure (h : s.Finite) : IsClosed (upperClosure s : Set α
 theorem isLowerSet_of_isOpen (h : IsOpen s) : IsLowerSet s := by
   replace h := isOpen_iff_generate_Ici_compl.1 h
   induction h with
-  | basic u h' => obtain ⟨a, rfl⟩ := h'; exact (isUpperSet_Ici a).compl
+  | basic u h' => obtain ⟨a, rfl⟩ := h'; exact (IsUpperSet.Ici a).compl
   | univ => exact isLowerSet_univ
   | inter u v _ _ hu2 hv2 => exact hu2.inter hv2
   | sUnion _ _ ih => exact isLowerSet_sUnion ih
@@ -275,7 +275,7 @@ $[a, ∞)$.
 -/
 @[simp]
 theorem closure_singleton (a : α) : closure {a} = Ici a :=
-  Subset.antisymm ((closure_minimal fun _ h => h.ge) isClosed_Ici) <|
+  Subset.antisymm (closure_minimal (fun _ h => h.ge) isClosed_Ici) <|
     (isUpperSet_of_isClosed isClosed_closure).Ici_subset <| subset_closure rfl
 
 protected theorem isTopologicalBasis : IsTopologicalBasis (lowerBasis α) := by
@@ -301,18 +301,6 @@ lemma continuous_iff_Ici [TopologicalSpace β] {f : β → α} :
   simp [continuous_generateFrom_iff]
 
 end Preorder
-
-section PartialOrder
-
-variable [PartialOrder α] [TopologicalSpace α] [IsLower α]
-
--- see Note [lower instance priority]
-/-- The lower topology on a partial order is T₀. -/
-instance (priority := 90) t0Space : T0Space α :=
-  (t0Space_iff_inseparable α).2 fun x y h =>
-    Ici_injective <| by simpa only [inseparable_iff_closure_eq, closure_singleton] using h
-
-end PartialOrder
 
 section LinearOrder
 
@@ -374,7 +362,6 @@ lemma isTopologicalSpace_basis (U : Set α) : IsOpen U ↔ U = univ ∨ ∃ a, (
 end CompleteLinearOrder
 
 end IsLower
-
 
 namespace IsUpper
 
@@ -440,18 +427,6 @@ lemma continuous_iff_Iic [TopologicalSpace β] {f : β → α} :
   IsLower.continuous_iff_Ici (α := αᵒᵈ)
 
 end Preorder
-
-
-section PartialOrder
-
-variable [PartialOrder α] [TopologicalSpace α] [IsUpper α]
-
--- see Note [lower instance priority]
-/-- The upper topology on a partial order is T₀. -/
-instance (priority := 90) t0Space : T0Space α :=
-  IsLower.t0Space (α := αᵒᵈ)
-
-end PartialOrder
 
 section LinearOrder
 
@@ -530,7 +505,7 @@ protected lemma _root_.sInfHom.continuous (f : sInfHom α β) : Continuous f := 
   refine IsLower.continuous_iff_Ici.2 fun b => ?_
   convert isClosed_Ici (a := sInf <| f ⁻¹' Ici b)
   refine Subset.antisymm (fun a => sInf_le) fun a ha => le_trans ?_ <|
-    OrderHomClass.mono (f : α →o β) ha
+    OrderHomClass.mono (OrderHom.ofClass f) ha
   refine LE.le.trans ?_ (map_sInf f _).ge
   simp
 
