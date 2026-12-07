@@ -113,4 +113,3 @@ example (z w p : ℂ) (hp : p ∈ Ioo z.re w.re ×ℂ Ioo z.im w.im) :
     refine this.congr' ?_
     filter_upwards [self_mem_nhdsWithin] with s hs
     simp [show s ≠ p from hs]
-
