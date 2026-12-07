@@ -30,7 +30,7 @@ convex and we explicitly give a neighborhood basis in terms of the family of sem
 * `LinearMap.IsWeak.withSeminorms`: the weak topology is induced by the family of seminorms
   `B.toSeminormFamily`.
 * `LinearMap.IsWeak.locallyConvexSpace`: a space endowed with a weak topology is locally convex.
-* `LinearMap.dualEmbedding_surjective`: every continuous linear functional on `E` with the weak
+* `LinearMap.isWeak_eval_surjective`: every continuous linear functional on `E` with the weak
   topology induced by `B` is of the form `(B · y)`.
 * `LinearMap.rightDualEquiv`: When `B` is right-separating, `F` is linearly equivalent to the
   strong dual of `E` with the weak topology.
@@ -88,9 +88,12 @@ def toSeminormFamily (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜) : SeminormFamily �
 theorem toSeminormFamily_apply {B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜} {x y} : (B.toSeminormFamily y) x = ‖B x y‖ :=
   rfl
 
-lemma dualEmbedding_injective_of_separatingRight [TopologicalSpace E] (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜)
+lemma isWeak_eval_injective [TopologicalSpace E] (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜)
     [B.IsWeak] (hr : B.SeparatingRight) : Function.Injective (IsWeak.eval B) := by
   simpa [injective_iff_map_eq_zero, DFunLike.ext_iff]
+
+@[deprecated isWeak_eval_injective (since := "2026-12-07")]
+alias dualEmbedding_injective_of_separatingRight := isWeak_eval_injective
 
 variable {ι 𝕜 E F : Type*}
 
@@ -186,11 +189,14 @@ variable [TopologicalSpace E] [hB : B.IsWeak]
 
 /-- The Weak Representation Theorem: Every continuous functional on `E` endowed with
 the `σ(E, F; B)`-topology is of the form `x ↦ B(x, y)` for some `y : F`. -/
-theorem dualEmbedding_surjective : Function.Surjective (IsWeak.eval B) := fun f ↦ by
+theorem isWeak_eval_surjective : Function.Surjective (IsWeak.eval B) := fun f ↦ by
   have : f.toLinearMap ∈ Submodule.span 𝕜 (ContinuousLinearMap.coeLM 𝕜 ∘ₗ IsWeak.eval B).range := by
     simpa [coe_range, mem_span_iff_continuous, continuous_iff_le_induced, ← induced_to_pi]
       using hB.eq_induced ▸ f.continuous.le_induced
   simpa
+
+@[deprecated isWeak_eval_surjective (since := "2026-12-07")]
+alias dualEmbedding_surjective := isWeak_eval_surjective
 
 instance IsWeak.isCompatibleDual : B.IsCompatibleDual where
   range_flip := by
@@ -199,14 +205,14 @@ instance IsWeak.isCompatibleDual : B.IsCompatibleDual where
     · rintro ⟨y, rfl⟩
       exact ⟨IsWeak.eval B y, rfl⟩
     · rintro ⟨f, rfl⟩
-      obtain ⟨y, rfl⟩ := dualEmbedding_surjective B f
+      obtain ⟨y, rfl⟩ := isWeak_eval_surjective B f
       exact ⟨y, rfl⟩
 
 /-- When `B` is right-separating, `F` is linearly equivalent to the strong dual of `E` with the
 weak topology. -/
 noncomputable def rightDualEquiv (hr : B.SeparatingRight) : F ≃ₗ[𝕜] StrongDual 𝕜 E :=
   .ofBijective (IsWeak.eval B)
-    ⟨dualEmbedding_injective_of_separatingRight B hr, dualEmbedding_surjective B⟩
+    ⟨isWeak_eval_injective B hr, isWeak_eval_surjective B⟩
 
 end IsWeak
 
