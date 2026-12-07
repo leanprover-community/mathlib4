@@ -349,8 +349,6 @@ instance WithBot.WithTop.completeLinearOrder {α : Type*}
 
 end WithTopBot
 
-@[deprecated (since := "2026-05-04")] alias WithBot.ciSup_empty := WithBot.iSup_empty
-
 @[to_dual]
 theorem WithBot.coe_biSup {ι : Type*} {s : Set ι} (hs : s.Nonempty)
     {α : Type*} [CompleteLattice α] (f : ι → α) :
