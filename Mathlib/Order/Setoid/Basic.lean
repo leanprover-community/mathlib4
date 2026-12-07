@@ -473,8 +473,11 @@ theorem comap_rel (f : α → β) (r : Setoid β) (x y : α) : comap f r x y ↔
 
 /-- Given a map `f : N → M` and an equivalence relation `r` on `β`, the equivalence relation
 induced on `α` by `f` equals the kernel of `r`'s quotient map composed with `f`. -/
-theorem comap_eq {f : α → β} {r : Setoid β} : comap f r = ker (@Quotient.mk'' _ r ∘ f) :=
-  ext fun x y => show _ ↔ ⟦_⟧ = ⟦_⟧ by rw [Quotient.eq]; rfl
+theorem comap_eq_ker {f : α → β} {r : Setoid β} : comap f r = ker (@Quotient.mk'' _ r ∘ f) :=
+  ext fun x y => by simp [comap_rel, Quotient.eq'']
+
+@[deprecated (since := "2026-12-07")]
+alias comap_eq := comap_eq_ker
 
 @[simp]
 theorem comap_id (c : Setoid α) : c.comap id = c := rfl
@@ -536,7 +539,7 @@ theorem comap_injective (f : α → β) (hf : Function.Surjective f) :
   fun _ _ h => ext <| hf.forall₂.2 <| Setoid.ext_iff.1 h
 
 theorem le_comap_map {r : Setoid α} {f : α → β} : r ≤ comap f (r.map f) :=
-  fun _ _ h => Relation.EqvGen.rel _ _ ⟨_, _, h, rfl, rfl⟩
+  gc_map_comap.le_u_l r
 
 @[simp]
 theorem comap_bot (f : α → β) : comap f ⊥ = ker f := rfl
@@ -556,7 +559,7 @@ theorem map_ker (f : α → β) : map (ker f) f = ⊥ := by
 
 theorem comap_map_of_ker_le (f : α → β) (r : Setoid α) (hf : ker f ≤ r) :
     comap f (r.map f) = r := by
-  apply le_antisymm _ le_comap_map
+  refine le_antisymm ?_ le_comap_map
   rw [le_iff_rel_le, comap_rel_eq, coe_map_of_ker_le _ _ hf]
   rintro x y (⟨a, b, h, ha, hb⟩ | h)
   · replace ha := hf ha
@@ -584,7 +587,7 @@ theorem comap_surjective (f : α → β) (hf : Function.Injective f) :
 /-- The second isomorphism theorem for sets. -/
 noncomputable def comapQuotientEquiv (f : α → β) (r : Setoid β) :
     Quotient (comap f r) ≃ Set.range (@Quotient.mk'' _ r ∘ f) :=
-  (Quotient.congrRight <| Setoid.ext_iff.1 comap_eq).trans <| quotientKerEquivRange <|
+  (Quotient.congrRight <| Setoid.ext_iff.1 comap_eq_ker).trans <| quotientKerEquivRange <|
     Quotient.mk'' ∘ f
 
 variable (r f)
