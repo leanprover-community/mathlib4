@@ -13,6 +13,12 @@ import Mathlib.Init.Tactic.Lemma
 
 set_option linter.longDeclaration true
 
+-- NOTE(Mathlib.Init): importing any module of `Mathlib.Init` loads the precompiled `Mathlib.Init`
+-- library as a Lake plugin, which runs the initializers of all of `Mathlib.Init`. This registers
+-- the `unusedTactic` linter although this file does not import it, and without the plugin this
+-- option would be unknown here.
+set_option linter.unusedTactic false
+
 -- Use a small bound to keep the boundary tests readable.
 set_option linter.longDeclaration.maxLines 3
 
