@@ -79,8 +79,8 @@ See also `Rep.coind` and `Representation.coind'` for variants involving the cate
 -/
 @[simps -isSimp]
 def coind : Representation k H (coindV φ ρ) where
-  toFun h := (LinearMap.funLeft _ _ (· * h)).restrict fun x hx => mem_coindV.mpr <| by
-    simp [mem_coindV.mp hx, mul_assoc]
+  toFun h := (LinearMap.funLeft _ _ (· * h)).restrict <| Set.mapsTo_iff_subset_preimage.mpr
+    fun x hx => mem_coindV.mpr <| by simp [mem_coindV.mp hx, mul_assoc]
   map_one' := by ext; simp
   map_mul' _ _ := by ext; simp [mul_assoc]
 
@@ -92,11 +92,9 @@ variable {σ ρ} in
 /-- Given a monoid homomorphism `φ : G →* H` and an intertwining map `f : σ ⟶ ρ`, there is a
   natural intertwining map `coind φ σ ⟶ coind φ ρ` given by postcomposition by `f`. -/
 def coindMap (f : σ.IntertwiningMap ρ) : (coind φ σ).IntertwiningMap (coind φ ρ) where
-  __ : _ →ₗ[k] _ := (f.toLinearMap.compLeft H).restrict fun x h ↦ by
-    simp only [coe_coindV, Set.mem_ofPred_eq, LinearMap.compLeft_apply,
-      IntertwiningMap.coe_toLinearMap, Function.comp_apply] at h ⊢
-    intro g h0
-    simpa [h] using LinearMap.ext_iff.1 (f.isIntertwining' g) (x h0)
+  __ : _ →ₗ[k] _ := (f.toLinearMap.compLeft H).restrict <| Set.mapsTo_iff_subset_preimage.mpr
+    fun x h ↦ mem_coindV.mpr fun g h0 ↦ by
+      simpa [mem_coindV.mp h] using LinearMap.ext_iff.1 (f.isIntertwining' g) (x h0)
   isIntertwining' h := by ext; simp
 
 lemma coe_coindMap_apply (f : σ.IntertwiningMap ρ) (x : coindV φ σ) :
