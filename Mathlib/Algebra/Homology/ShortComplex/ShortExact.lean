@@ -136,8 +136,8 @@ lemma ShortExact.isIso_g_iff {S : ShortComplex C} (hS : S.ShortExact) [Balanced 
   have := hS.epi_g
   constructor
   · intro hf
-    simp [IsZero.iff_id_eq_zero, ← cancel_mono S.f, ← cancel_mono S.g,
-      S.zero, zero_comp]
+    simp only [IsZero.iff_id_eq_zero, ← cancel_mono S.f, ← cancel_mono S.g,
+      S.zero, zero_comp, assoc, comp_zero]
   · intro hX₁
     have : Mono S.g := (S.exact_iff_mono (hX₁.eq_of_src _ _)).1 hS.exact
     apply isIso_of_mono_of_epi

@@ -117,7 +117,7 @@ theorem coeff_mk (n : ℕ) (f : ℕ → R) : coeff n (mk f) = f n :=
 theorem coeff_monomial (m n : ℕ) (a : R) : coeff m (monomial n a) = if m = n then a else 0 :=
   calc
     coeff m (monomial n a) = _ := MvPowerSeries.coeff_monomial _ _ _
-    _ = if m = n then a else 0 := by simp [Finsupp.unique_single_eq_iff]
+    _ = if m = n then a else 0 := by simp only [Finsupp.unique_single_eq_iff]
 
 theorem monomial_eq_mk (n : ℕ) (a : R) : monomial n a = mk fun m => if m = n then a else 0 :=
   ext fun m => by rw [coeff_monomial, coeff_mk]
@@ -444,16 +444,16 @@ theorem eq_shift_mul_X_add_const (φ : R⟦X⟧) :
     φ = (mk fun p => coeff (p + 1) φ) * X + C (constantCoeff φ) := by
   ext (_ | n)
   · simp
-  · simp [coeff_succ_mul_X, coeff_mk, map_add,
-      add_zero]
+  · simp only [coeff_succ_mul_X, coeff_mk, map_add, coeff_C, n.succ_ne_zero,
+      ite_false, add_zero]
 
 /-- Split off the constant coefficient. -/
 theorem eq_X_mul_shift_add_const (φ : R⟦X⟧) :
     φ = (X * mk fun p => coeff (p + 1) φ) + C (constantCoeff φ) := by
   ext (_ | n)
   · simp
-  · simp [coeff_succ_X_mul, coeff_mk, map_add,
-      add_zero]
+  · simp only [coeff_succ_X_mul, coeff_mk, map_add, coeff_C, n.succ_ne_zero,
+      ite_false, add_zero]
 
 section Map
 
@@ -558,7 +558,7 @@ noncomputable def rescale (a : R) : R⟦X⟧ →+* R⟦X⟧ where
   toFun f := PowerSeries.mk fun n => a ^ n * PowerSeries.coeff n f
   map_zero' := by
     ext
-    simp [map_zero, PowerSeries.coeff_mk, mul_zero]
+    simp only [map_zero, PowerSeries.coeff_mk, mul_zero]
   map_one' := by
     ext1
     simp only [mul_boole, PowerSeries.coeff_mk, PowerSeries.coeff_one]
@@ -801,7 +801,7 @@ theorem coe_add : ((φ + ψ : R[X]) : PowerSeries R) = φ + ψ := by
 
 @[simp, norm_cast]
 theorem coe_mul : ((φ * ψ : R[X]) : PowerSeries R) = φ * ψ :=
-  PowerSeries.ext fun n => by simp [coeff_coe, PowerSeries.coeff_mul, coeff_mul]
+  PowerSeries.ext fun n => by simp only [coeff_coe, PowerSeries.coeff_mul, coeff_mul]
 
 @[simp, norm_cast]
 lemma coe_smul (φ : R[X]) (r : R) :

@@ -58,9 +58,9 @@ theorem weightedTotalDegree_singleton [DecidableEq σ] (p : MvPolynomial σ R) :
   where all of the weights are `1`. -/
 theorem weightedTotalDegree_one (φ : MvPolynomial σ R) :
     weightedTotalDegree (1 : σ → ℕ) φ = φ.totalDegree := by
-  simp [totalDegree, weightedTotalDegree, weight, LinearMap.toAddMonoidHom_coe,
-    linearCombination, Finsupp.coe_lsum, LinearMap.coe_smulRight, LinearMap.id_coe,
-    id, mul_one]
+  simp only [totalDegree, weightedTotalDegree, weight, LinearMap.toAddMonoidHom_coe,
+    linearCombination, Pi.one_apply, Finsupp.coe_lsum, LinearMap.coe_smulRight, LinearMap.id_coe,
+    id, smul_eq_mul, mul_one]
 
 /-- The `degreeOf` a variable `i` for a polynomial `p` is a special case of the
   `weightedTotalDegree` of `p` where `i` has the only nonzero weight and that weight is `1`. -/
@@ -171,7 +171,7 @@ variable {σ}
 
 theorem isHomogeneous_X (i : σ) : IsHomogeneous (X i : MvPolynomial σ R) 1 := by
   apply isHomogeneous_monomial
-  simp [degree_apply, Finset.sum_singleton,
+  simp only [degree_apply, Finsupp.support_single _ one_ne_zero, Finset.sum_singleton,
     single_eq_same]
 
 variable {R} in
@@ -232,7 +232,7 @@ theorem prod {ι : Type*} (s : Finset ι) (φ : ι → MvPolynomial σ R) (n : �
   revert h
   refine Finset.induction_on s ?_ ?_
   · intro
-    simp [isHomogeneous_one, Finset.sum_empty, Finset.prod_empty]
+    simp only [isHomogeneous_one, Finset.sum_empty, Finset.prod_empty]
   · intro i s his IH h
     simp only [his, Finset.prod_insert, Finset.sum_insert, not_false_iff]
     apply (h i (by grind)).mul (IH _)
@@ -352,7 +352,7 @@ theorem rename_isHomogeneous {f : σ → τ} (h : φ.IsHomogeneous n) :
   intro d hd
   apply (Finsupp.sum_mapDomain_index_addMonoidHom fun _ ↦ .id ℕ).trans
   convert h (mem_support_iff.mp hd)
-  simp [weight_apply, AddMonoidHom.id_apply, mul_one]
+  simp only [weight_apply, AddMonoidHom.id_apply, Pi.one_apply, smul_eq_mul, mul_one]
 
 theorem rename_isHomogeneous_iff {f : σ → τ} (hf : f.Injective) :
     (rename f φ).IsHomogeneous n ↔ φ.IsHomogeneous n := by

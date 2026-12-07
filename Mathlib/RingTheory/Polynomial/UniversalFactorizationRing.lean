@@ -405,7 +405,7 @@ def UniversalFactorizationRing.fromTensor :
 /-- The image of `p` in the universal factorization ring of `p`. -/
 @[simps] def UniversalFactorizationRing.monicDegreeEq :
     MonicDegreeEq 𝓡 n :=
-  ⟨p.val.map (algebraMap _ _), by simp +contextual [Polynomial.coeff_map, p.property,
+  ⟨p.val.map (algebraMap _ _), by simp +contextual only [Polynomial.coeff_map, p.property,
     map_one, map_zero, gt_iff_lt, implies_true, and_self]⟩
 
 lemma UniversalFactorizationRing.fromTensor_comp_universalFactorizationMap :

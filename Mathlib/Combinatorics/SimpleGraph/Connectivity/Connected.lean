@@ -565,8 +565,8 @@ variable {φ : G ≃g G'} {v : V} {v' : V'}
 theorem iso_image_comp_eq_map_iff_eq_comp {C : G.ConnectedComponent} :
     G'.connectedComponentMk (φ v) = C.map ↑(↑φ : G ↪g G') ↔ G.connectedComponentMk v = C := by
   refine C.ind fun u => ?_
-  simp [Iso.reachable_iff, ConnectedComponent.map_mk,
-    ConnectedComponent.eq]
+  simp only [Iso.reachable_iff, ConnectedComponent.map_mk, RelEmbedding.coe_toRelHom,
+    RelIso.coe_toRelEmbedding, ConnectedComponent.eq]
 
 @[simp]
 theorem iso_inv_image_comp_eq_iff_eq_map {C : G.ConnectedComponent} :
@@ -693,7 +693,7 @@ lemma biUnion_supp_eq_supp {G G' : SimpleGraph V} (h : G ≤ G') (c' : Connected
   intro hv
   use G.connectedComponentMk v
   use c'.connectedComponentMk_supp_subset_supp h hv
-  simp [mem_supp_iff]
+  simp only [mem_supp_iff]
 
 lemma top_supp_eq_univ (c : ConnectedComponent (⊤ : SimpleGraph V)) :
     c.supp = (Set.univ : Set V) := by

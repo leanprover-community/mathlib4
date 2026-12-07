@@ -167,7 +167,7 @@ theorem coeFn_univ (ν : ProbabilityMeasure Ω) : ν univ = 1 :=
 theorem coeFn_empty (ν : ProbabilityMeasure Ω) : ν ∅ = 0 := by simp [coeFn_def]
 
 theorem coeFn_univ_ne_zero (ν : ProbabilityMeasure Ω) : ν univ ≠ 0 := by
-  simp [coeFn_univ, Ne, one_ne_zero]
+  simp only [coeFn_univ, Ne, one_ne_zero, not_false_iff]
 
 @[simp] theorem measureReal_eq_coe_coeFn (ν : ProbabilityMeasure Ω) (s : Set Ω) :
     (ν : Measure Ω).real s = ν s := by
@@ -491,8 +491,8 @@ theorem self_eq_mass_smul_normalize : μ = μ.mass • μ.normalize.toFiniteMeas
     ProbabilityMeasure.coeFn_toFiniteMeasure]
 
 theorem normalize_eq_of_ne_zero (nonzero : μ ≠ 0) (s : Set Ω) : μ.normalize s = μ.mass⁻¹ * μ s := by
-  simp [μ.self_eq_mass_mul_normalize, μ.mass_ne_zero_iff.mpr nonzero, inv_mul_cancel_left₀,
-    Ne]
+  simp only [μ.self_eq_mass_mul_normalize, μ.mass_ne_zero_iff.mpr nonzero, inv_mul_cancel_left₀,
+    Ne, not_false_iff]
 
 @[deprecated (since := "2026-10-13")] alias normalize_eq_of_nonzero := normalize_eq_of_ne_zero
 
@@ -500,8 +500,8 @@ theorem normalize_eq_inv_mass_smul_of_ne_zero (nonzero : μ ≠ 0) :
     μ.normalize.toFiniteMeasure = μ.mass⁻¹ • μ := by
   nth_rw 3 [μ.self_eq_mass_smul_normalize]
   rw [← smul_assoc]
-  simp [μ.mass_ne_zero_iff.mpr nonzero, smul_eq_mul, inv_mul_cancel₀, Ne,
-    one_smul]
+  simp only [μ.mass_ne_zero_iff.mpr nonzero, smul_eq_mul, inv_mul_cancel₀, Ne,
+    not_false_iff, one_smul]
 
 @[deprecated (since := "2026-10-13")]
 alias normalize_eq_inv_mass_smul_of_nonzero := normalize_eq_inv_mass_smul_of_ne_zero
