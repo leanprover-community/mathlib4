@@ -523,7 +523,6 @@ variable [IsGalois K L] [IsDedekindDomain A] [IsDedekindDomain B] [Module.Finite
   [Module.IsTorsionFree A B] [Algebra A 𝓞D] [Module.Finite A 𝓞D] [IsScalarTower A 𝓞D B]
   [IsDedekindDomain 𝓞D]
 
-omit [P.LiesOver p] hD in
 @[deprecated "Only used by deprecated lemmas." (since := "2026-11-14")]
 private lemma instances [IsDecompositionField K L P D] :
     Module.Finite 𝓞D B ∧ Module.IsTorsionFree 𝓞D B ∧ FaithfulSMul 𝓞D B ∧

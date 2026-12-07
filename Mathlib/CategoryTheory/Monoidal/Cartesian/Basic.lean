@@ -215,7 +215,6 @@ abbrev ofChosenFiniteProducts : CartesianMonoidalCategory C :=
     (BinaryFan.mk _ _) ⟨.right⟩).trans (Category.comp_id _)).symm
   }
 
-omit 𝒯 in
 /-- Constructs an instance of `CartesianMonoidalCategory C` given the existence of finite products
 in `C`. -/
 noncomputable abbrev ofHasFiniteProducts [HasFiniteProducts C] : CartesianMonoidalCategory C :=
@@ -869,7 +868,6 @@ instance : IsIso (η F) :=
 instance (X Y : C) : IsIso (δ F X Y) :=
   δ_of_cartesianMonoidalCategory F X Y ▸ isIso_prodComparison_of_preservesLimit_pair F X Y
 
-omit [F.OplaxMonoidal] in
 /-- Any functor between Cartesian-monoidal categories is oplax monoidal.
 
 This is not made an instance because it would create a diamond for the oplax monoidal structure on
@@ -884,7 +882,6 @@ def ofChosenFiniteProducts (F : C ⥤ D) : F.OplaxMonoidal where
   oplax_left_unitality _ := by ext; simp [← Functor.map_comp]
   oplax_right_unitality _ := by ext; simp [← Functor.map_comp]
 
-omit [F.OplaxMonoidal] in
 /-- Any functor between Cartesian-monoidal categories is oplax monoidal in a unique way. -/
 instance : Subsingleton F.OplaxMonoidal where
   allEq a b := by
@@ -927,7 +924,6 @@ lemma μ_of_cartesianMonoidalCategory (X Y : C) : μ F X Y = (prodComparisonIso 
   change (μIso F X Y).symm.inv = _; congr; ext : 1; simpa using δ_of_cartesianMonoidalCategory F X Y
 
 attribute [local instance] Functor.OplaxMonoidal.ofChosenFiniteProducts in
-omit [F.Monoidal] in
 /-- A finite-product-preserving functor between Cartesian monoidal categories is monoidal.
 
 This is not made an instance because it would create a diamond for the monoidal structure on

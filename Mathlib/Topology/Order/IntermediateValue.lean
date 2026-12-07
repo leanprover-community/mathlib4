@@ -309,7 +309,7 @@ In this section we prove that a closed interval (hence, any `OrdConnected` set) 
 conditionally complete linear order is preconnected.
 -/
 
-omit [TopologicalSpace α] [OrderTopology α] in
+omit [TopologicalSpace α] in
 /-- A version of the continuous induction principle `IsClosed.mem_of_ge_of_forall_exists_gt` where
 closedness is weakened to membership of the supremum: if `a ∈ s`, the supremum of `s ∩ [a, b]`
 belongs to `s`, and `s ∩ [a, b)` has no maximal point, then `b` is the greatest element of
@@ -328,7 +328,7 @@ theorem isGreatest_inter_Icc_of_csSup_mem_of_forall_exists_gt {a b : α} {s : Se
   obtain ⟨_, hxs, hx, hxb⟩ := hgt _ ⟨hs.1.1, hs.1.2.1, h⟩
   exact absurd (hs.2 ⟨hxs, hs.1.2.1.trans hx.le, hxb⟩) hx.not_ge
 
-omit [TopologicalSpace α] [OrderTopology α] in
+omit [TopologicalSpace α] in
 /-- A version of the continuous induction principle `IsClosed.mem_of_ge_of_forall_exists_gt` where
 closedness is weakened to membership of the supremum: if `a ∈ s`, the supremum of `s ∩ [a, b]`
 belongs to `s`, and `s ∩ [a, b)` has no maximal point, then `b ∈ s`. -/

@@ -93,7 +93,6 @@ def decompose : M ≃ ⨁ i, ℳ i where
   left_inv := Decomposition.left_inv
   right_inv := Decomposition.right_inv
 
-omit [AddSubmonoidClass σ M] in
 /-- A substructure `p ⊆ M` is homogeneous if for every `m ∈ p`, all homogeneous components
   of `m` are in `p`. -/
 def SetLike.IsHomogeneous {P : Type*} [SetLike P M] (p : P) : Prop :=

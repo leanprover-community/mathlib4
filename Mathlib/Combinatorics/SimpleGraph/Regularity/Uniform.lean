@@ -68,7 +68,6 @@ theorem IsUniform.mono {ε' : 𝕜} (h : ε ≤ ε') (hε : IsUniform G ε s t) 
   fun s' hs' t' ht' hs ht => by
   refine (hε hs' ht' (le_trans ?_ hs) (le_trans ?_ ht)).trans_le h <;> gcongr
 
-omit [IsStrictOrderedRing 𝕜] in
 instance : Std.Symm (IsUniform G ε) where
   symm s t h t' ht' s' hs' ht hs := by
     rw [edgeDensity_comm _ t', edgeDensity_comm _ t]

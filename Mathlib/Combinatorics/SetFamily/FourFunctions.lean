@@ -107,7 +107,7 @@ private lemma filter_collapse_eq (ha : a ∉ s) (𝒜 : Finset (Finset α)) :
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
-omit [LinearOrder β] [IsStrictOrderedRing β] in
+omit [LinearOrder β] in
 lemma collapse_eq (ha : a ∉ s) (𝒜 : Finset (Finset α)) (f : Finset α → β) :
     collapse 𝒜 a f s = (if s ∈ 𝒜 then f s else 0) +
       if insert a s ∈ 𝒜 then f (insert a s) else 0 := by
@@ -116,7 +116,7 @@ lemma collapse_eq (ha : a ∉ s) (𝒜 : Finset (Finset α)) (f : Finset α → 
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
-omit [LinearOrder β] [IsStrictOrderedRing β] in
+omit [LinearOrder β] in
 lemma collapse_of_mem (ha : a ∉ s) (ht : t ∈ 𝒜) (hu : u ∈ 𝒜) (hts : t = s)
     (hus : u = insert a s) : collapse 𝒜 a f s = f t + f u := by
   subst hts; subst hus; simp_rw [collapse_eq ha, ite_eq_left ht, ite_eq_left hu]
@@ -235,7 +235,7 @@ lemma collapse_modular [ExistsAddOfLE β]
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
-omit [LinearOrder β] [IsStrictOrderedRing β] in
+omit [LinearOrder β] in
 lemma sum_collapse (h𝒜 : 𝒜 ⊆ (insert a u).powerset) (hu : a ∉ u) :
     ∑ s ∈ u.powerset, collapse 𝒜 a f s = ∑ s ∈ 𝒜, f s := by
   calc

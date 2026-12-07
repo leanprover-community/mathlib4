@@ -346,7 +346,6 @@ def toOverPullbackIsoToOver {X Y : C} (f : Y ⟶ X) [ChosenPullbacksAlong f] :
 
 attribute [local instance] cartesianMonoidalCategoryOver
 
-omit [CartesianMonoidalCategory C] in
 /-- The functor `pullback f : Over X ⥤ Over Y` is naturally isomorphic to
 `toOver : Over X ⥤ Over (Over.mk f)` post-composed with the
 iterated slice equivalence `Over (Over.mk f) ⥤ Over Y`. -/

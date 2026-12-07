@@ -185,7 +185,6 @@ theorem siftedSum_eq_sum_support_mul_ite :
   rw [siftedSum]
   simp_rw [mul_ite, mul_one, mul_zero]
 
-omit s in
 /-- A sequence of coefficients $\mu^{+}$ is upper Moebius if $\mu * \zeta ≤ \mu^{+} * \zeta$. These
   coefficients then yield an upper bound on the sifted sum. -/
 def IsUpperMoebius (muPlus : ℕ → ℝ) : Prop :=

@@ -404,7 +404,7 @@ theorem adjoin_tmul_eq_top : adjoin R { t : A ⊗[R] B | ∃ a b, a ⊗ₜ[R] b 
 
 section
 
-omit [Algebra S A] [IsScalarTower R S A]
+omit [Algebra S A]
 
 #adaptation_note
 /-- After https://github.com/leanprover-community/mathlib4/pull/45954 (generalization of `AlgEquiv`
