@@ -410,4 +410,3 @@ theorem Nat.totient_eq_sum_moebius (n : ℕ) :
       _ = ∑ d ∈ n.divisors, (ArithmeticFunction.moebius d : ℤ) * ((n / d : ℕ) : ℤ) := by
           rw [Nat.sum_divisorsAntidiagonal
             (f := fun x y => (ArithmeticFunction.moebius x : ℤ) * (y : ℤ))]
-
