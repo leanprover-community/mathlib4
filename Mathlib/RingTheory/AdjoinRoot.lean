@@ -219,6 +219,12 @@ theorem mk_eq_mk {g h : R[X]} : mk f g = mk f h ↔ f ∣ g - h :=
 theorem mk_eq_zero {g : R[X]} : mk f g = 0 ↔ f ∣ g :=
   mk_eq_mk.trans <| by rw [sub_zero]
 
+theorem isCoprime_of_isUnit_mk {g : R[X]} (h : IsUnit (mk f g)) : IsCoprime f g := by
+  obtain ⟨u, hu⟩ := h.exists_left_inv
+  induction u using AdjoinRoot.induction_on with | ih b
+  obtain ⟨q, hq⟩ : f ∣ b * g - 1 := mk_eq_zero.mp (by simp [hu])
+  exact ⟨-q, b, by rw [neg_mul, mul_comm q, ← hq, neg_sub, sub_add_cancel]⟩
+
 @[simp]
 theorem mk_self : mk f f = 0 :=
   Quotient.sound' <| QuotientAddGroup.leftRel_apply.mpr (mem_span_singleton.2 <| by simp)
