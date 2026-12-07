@@ -98,13 +98,14 @@ instance ringSeminormClass : RingSeminormClass (RingSeminorm R) R ℝ where
 
 /-- Turn an element of a type `F` satisfying `RingSeminormClass F R ℝ` into an actual
 `RingSeminorm` on `R`. -/
-protected def ofClass {F : Type*} [FunLike F R ℝ] [RingSeminormClass F R ℝ] (f : F) : RingSeminorm R where
+protected def ofClass {F : Type*} [FunLike F R ℝ] [RingSeminormClass F R ℝ] (f : F) :
+    RingSeminorm R where
   __ := AddGroupSeminorm.ofClass f
   mul_le' := map_mul_le_mul f
 
 @[simp]
 theorem coe_ofClass {F : Type*} [FunLike F R ℝ] [RingSeminormClass F R ℝ] (f : F) :
-    ⇑(ofClass f) = f :=
+    ⇑(RingSeminorm.ofClass f) = f :=
   rfl
 
 @[simp]
@@ -262,7 +263,7 @@ protected def ofClass {F : Type*} [FunLike F R ℝ] [RingNormClass F R ℝ] (f :
 
 @[simp]
 theorem coe_ofClass {F : Type*} [FunLike F R ℝ] [RingNormClass F R ℝ] (f : F) :
-    ⇑(ofClass f) = f :=
+    ⇑(RingNorm.ofClass f) = f :=
   rfl
 
 theorem toFun_eq_coe (p : RingNorm R) : p.toFun = p := rfl
@@ -330,7 +331,7 @@ protected def ofClass {F : Type*} [FunLike F R ℝ] [MulRingSeminormClass F R �
 
 @[simp]
 theorem coe_ofClass {F : Type*} [FunLike F R ℝ] [MulRingSeminormClass F R ℝ] (f : F) :
-    ⇑(ofClass f) = f :=
+    ⇑(MulRingSeminorm.ofClass f) = f :=
   rfl
 
 @[simp]
@@ -395,7 +396,7 @@ protected def ofClass {F : Type*} [FunLike F R ℝ] [MulRingNormClass F R ℝ] (
 
 @[simp]
 theorem coe_ofClass {F : Type*} [FunLike F R ℝ] [MulRingNormClass F R ℝ] (f : F) :
-    ⇑(ofClass f) = f :=
+    ⇑(MulRingNorm.ofClass f) = f :=
   rfl
 
 theorem toFun_eq_coe (p : MulRingNorm R) : p.toFun = p := rfl

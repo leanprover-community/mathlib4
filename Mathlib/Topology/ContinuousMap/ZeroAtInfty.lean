@@ -95,7 +95,7 @@ instance instZeroAtInftyContinuousMapClass : ZeroAtInftyContinuousMapClass C₀(
   zero_at_infty f := f.zero_at_infty'
 
 @[simp]
-protected theorem coe_ofClass (f : F) : ⇑(ofClass f) = f := rfl
+protected theorem coe_ofClass (f : F) : ⇑(ZeroAtInftyContinuousMap.ofClass f) = f := rfl
 
 @[simp]
 theorem coe_toContinuousMap (f : C₀(α, β)) : (f.toContinuousMap : α → β) = f :=
