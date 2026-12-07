@@ -46,7 +46,7 @@ attribute [local simp] cmpUsing
 
 @[simp]
 theorem cmpUsing_eq_lt (a b : α) : (cmpUsing lt a b = Ordering.lt) = lt a b := by
-  simp [cmpUsing, Ordering.ite_eq_lt_distrib, ite_self, ite_false_right, and_true,
+  simp [cmpUsing, Ordering.ite_eq_lt_distrib, ite_self,
     reduceCtorEq]
 
 @[simp]

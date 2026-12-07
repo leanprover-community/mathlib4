@@ -188,7 +188,7 @@ protected theorem Bijective.injective {f : α → β} (hf : Bijective f) : Injec
 protected theorem Bijective.surjective {f : α → β} (hf : Bijective f) : Surjective f := hf.2
 
 theorem not_injective_iff : ¬ Injective f ↔ ∃ a b, f a = f b ∧ a ≠ b := by
-  simp [Injective, not_forall, exists_prop]
+  simp [Injective, not_forall]
 
 @[simp] lemma not_injective_const {α β : Type*} [Nontrivial α] {b : β} :
     ¬ Injective (fun _ : α ↦ b) := by

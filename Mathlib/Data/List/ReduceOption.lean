@@ -140,7 +140,7 @@ theorem reduceOption_concat_of_some (l : List (Option α)) (x : α) :
   simp [reduceOption_nil, concat_eq_append, reduceOption_append, reduceOption_cons_of_some]
 
 theorem reduceOption_mem_iff {l : List (Option α)} {x : α} : x ∈ l.reduceOption ↔ some x ∈ l := by
-  simp [reduceOption, id, mem_filterMap, exists_eq_right]
+  simp [reduceOption, id, mem_filterMap]
 
 theorem reduceOption_getElem?_iff {l : List (Option α)} {x : α} :
     (∃ i : ℕ, l[i]? = some (some x)) ↔ ∃ i : ℕ, l.reduceOption[i]? = some x := by

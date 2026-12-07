@@ -97,7 +97,7 @@ theorem forall₂_cons_right_iff {b l u} :
 theorem forall₂_and_left {p : α → Prop} :
     ∀ l u, Forall₂ (fun a b => p a ∧ R a b) l u ↔ (∀ a ∈ l, p a) ∧ Forall₂ R l u
   | [], u => by
-    simp [forall₂_nil_left_iff, forall_prop_of_false not_mem_nil, imp_true_iff, true_and]
+    simp [forall₂_nil_left_iff, true_and]
   | a :: l, u => by
     simp only [forall₂_and_left l, forall₂_cons_left_iff, forall_mem_cons, and_assoc,
       exists_and_left]
@@ -183,13 +183,13 @@ theorem forall₂_iff_zip {l₁ l₂} :
             simpa [zip] using h)⟩
 
 theorem forall₂_take : ∀ (n) {l₁ l₂}, Forall₂ R l₁ l₂ → Forall₂ R (take n l₁) (take n l₂)
-  | 0, _, _, _ => by simp [Forall₂.nil, take]
-  | _ + 1, _, _, Forall₂.nil => by simp [Forall₂.nil, take]
+  | 0, _, _, _ => by simp [take]
+  | _ + 1, _, _, Forall₂.nil => by simp [take]
   | n + 1, _, _, Forall₂.cons h₁ h₂ => by simp [And.intro h₁ h₂, forall₂_take n]
 
 theorem forall₂_drop : ∀ (n) {l₁ l₂}, Forall₂ R l₁ l₂ → Forall₂ R (drop n l₁) (drop n l₂)
   | 0, _, _, h => by simp [drop, h]
-  | _ + 1, _, _, Forall₂.nil => by simp [Forall₂.nil, drop]
+  | _ + 1, _, _, Forall₂.nil => by simp [drop]
   | n + 1, _, _, Forall₂.cons h₁ h₂ => by simp [And.intro h₁ h₂, forall₂_drop n]
 
 theorem forall₂_take_append (l : List α) (l₁ : List β) (l₂ : List β) (h : Forall₂ R l (l₁ ++ l₂)) :
@@ -256,7 +256,7 @@ theorem rel_filter {p : α → Bool} {q : β → Bool}
     dsimp [LiftFun] at hpq
     by_cases h : p a
     · have : q b := by rwa [← hpq h₁]
-      simp [filter_cons_of_pos h, filter_cons_of_pos this, forall₂_cons, h₁, true_and,
+      simp [filter_cons_of_pos h, filter_cons_of_pos this, forall₂_cons, h₁,
         rel_filter hpq h₂]
     · have : ¬q b := by rwa [← hpq h₁]
       simp [filter_cons_of_neg h, filter_cons_of_neg this, rel_filter hpq h₂]

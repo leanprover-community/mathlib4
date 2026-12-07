@@ -58,11 +58,11 @@ theorem isEmpty_subtype (p : α → Prop) : IsEmpty (Subtype p) ↔ ∀ x, ¬p x
 
 @[simp]
 theorem isEmpty_prod {α β : Type*} : IsEmpty (α × β) ↔ IsEmpty α ∨ IsEmpty β := by
-  simp [← not_nonempty_iff, nonempty_prod, not_and_or]
+  simp only [← not_nonempty_iff, nonempty_prod, not_and_or]
 
 @[simp]
 theorem isEmpty_pprod : IsEmpty (PProd α β) ↔ IsEmpty α ∨ IsEmpty β := by
-  simp [← not_nonempty_iff, nonempty_pprod, not_and_or]
+  simp only [← not_nonempty_iff, nonempty_pprod, not_and_or]
 
 @[simp]
 theorem isEmpty_sum {α β} : IsEmpty (α ⊕ β) ↔ IsEmpty α ∧ IsEmpty β := by

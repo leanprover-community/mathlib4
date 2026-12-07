@@ -664,7 +664,7 @@ instance : LawfulTraversable FreeSemigroup.{u} :=
           simp [Function.comp_def, functor_norm, traverse_mul]
     naturality := fun η α β f x ↦
       recOnPure x (fun x ↦ by simp [traverse_pure, functor_norm, Function.comp])
-          (fun x y ih1 ih2 ↦ by simp [traverse_mul, functor_norm, ih1, ih2])
+          (fun x y ih1 ih2 ↦ by simp [traverse_mul, functor_norm, ih2])
     traverse_eq_map_id := fun f x ↦
       FreeSemigroup.recOnMul x (fun _ ↦ rfl) fun x y ih1 ih2 ↦ by
         rw [traverse_mul, ih1, ih2, map_mul', map_pure, seq_pure, map_pure] }

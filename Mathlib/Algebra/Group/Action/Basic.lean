@@ -178,7 +178,7 @@ homomorphism. -/
 protected abbrev Function.Surjective.mulDistribMulAction [Monoid B] [SMul M B] (f : A →* B)
     (hf : Surjective f) (smul : ∀ (c : M) (x), f (c • x) = c • f x) : MulDistribMulAction M B where
   __ := hf.mulAction f smul
-  smul_mul c := by simp [hf.forall, smul_mul', ← smul, ← f.map_mul, implies_true]
+  smul_mul c := by simp only [hf.forall, smul_mul', ← smul, ← f.map_mul, implies_true]
   smul_one c := by rw [← f.map_one, ← smul, smul_one]
 
 variable (A) in

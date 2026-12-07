@@ -269,7 +269,7 @@ theorem perm_insert {a} {b : β a} {s₁ s₂ : AList β} (p : s₁.entries ~ s�
 
 @[simp]
 theorem lookup_insert {a} {b : β a} (s : AList β) : lookup a (insert a b s) = some b := by
-  simp [lookup, insert, dlookup_kinsert]
+  simp [lookup, insert]
 
 @[simp]
 theorem lookup_insert_ne {a a'} {b' : β a'} {s : AList β} (h : a ≠ a') :

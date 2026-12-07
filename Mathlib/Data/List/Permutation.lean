@@ -188,7 +188,7 @@ theorem mem_foldr_permutationsAux2 {t : α} {ts : List α} {r L : List (List α)
     ⟨fun ⟨_, aL, l₁, l₂, l0, e, h⟩ => ⟨l₁, l₂, l0, e ▸ aL, h⟩, fun ⟨l₁, l₂, l0, aL, h⟩ =>
       ⟨_, aL, l₁, l₂, l0, rfl, h⟩⟩
   rw [foldr_permutationsAux2]
-  simp [mem_permutationsAux2', ← this, or_comm, and_left_comm, mem_append, mem_flatMap,
+  simp only [mem_permutationsAux2', ← this, or_comm, and_left_comm, mem_append, mem_flatMap,
     append_assoc, cons_append]
 
 theorem length_foldr_permutationsAux2 (t : α) (ts : List α) (r L : List (List α)) :
@@ -227,7 +227,7 @@ theorem map_permutationsAux (f : α → β) :
     List α, map (map f) (permutationsAux ts is) = permutationsAux (map f ts) (map f is) := by
   refine permutationsAux.rec (by simp) ?_
   introv IH1 IH2; rw [map] at IH2
-  simp [foldr_permutationsAux2, map_append, map, map_map_permutationsAux2, permutations,
+  simp only [foldr_permutationsAux2, map_append, map, map_map_permutationsAux2, permutations,
     flatMap_map, IH1, append_assoc, permutationsAux_cons, flatMap_cons, ← IH2, map_flatMap]
 
 theorem map_permutations (f : α → β) (ts : List α) :
@@ -440,8 +440,8 @@ theorem count_permutations'Aux_self [DecidableEq α] (l : List α) (x : α) :
     · subst hx
       simpa [takeWhile, Nat.succ_inj, DecEq_eq] using IH _
     · rw [takeWhile]
-      simp [mem_map, cons.injEq, Ne.symm hx, false_and, and_false, exists_false,
-        not_false_iff, count_eq_zero_of_not_mem, Nat.zero_add, hx, decide_false, length_nil]
+      simp [mem_map, cons.injEq, Ne.symm hx, false_and, and_false,
+        count_eq_zero_of_not_mem, Nat.zero_add, hx, decide_false, length_nil]
 
 @[simp]
 theorem length_permutations'Aux (s : List α) (x : α) :
