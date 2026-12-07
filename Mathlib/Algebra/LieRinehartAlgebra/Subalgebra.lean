@@ -55,6 +55,12 @@ theorem toSubmodule_injective :
     (toSubmodule : LieRinehartSubalgebra A L → Submodule A L).Injective :=
   fun ⟨s, _⟩ t ↦ by congr!
 
+variable {A L} in
+@[simp]
+theorem toSubmodule_inj {L₁ L₂ : LieRinehartSubalgebra A L} :
+    L₁.toSubmodule = L₂.toSubmodule ↔ L₁ = L₂ :=
+  toSubmodule_injective.eq_iff
+
 instance : SetLike (LieRinehartSubalgebra A L) L where
   coe L' := L'.carrier
   coe_injective := SetLike.coe_injective.comp toSubmodule_injective
@@ -270,7 +276,8 @@ variable {R A L₁ L₂ : Type*} [CommRing R] [CommRing A] [Algebra R A] [LieRin
 subalgebra. -/
 def range : LieRinehartSubalgebra A L₂ := .map ⊤ f
 
-@[simp] lemma mem_range : x ∈ range f ↔ ∃ y, f y = x := by simp [range]
+lemma mem_range : x ∈ range f ↔ ∃ y, f y = x := by simp [range]
+@[simp] lemma mem_range' : x ∈ range f ↔ x ∈ Set.range ⇑f := by simp [range]
 @[simp] lemma coe_range : (range f : Set L₂) = Set.range f := by simp [range]
 
 end Hom
