@@ -28,6 +28,7 @@ In a category with binary products, for any object `X` the functor
 - `forgetAdjStar` is the adjunction  `forget X ⊣ star X`.
 
 ## TODO
+
 Show `star X` itself has a right adjoint provided `C` is Cartesian closed and has pullbacks.
 -/
 
@@ -46,7 +47,6 @@ open Category Limits Comonad
 variable {C : Type u} [Category.{v} C] (X Y : C)
 variable {D : Type u₂} [Category.{v₂} D]
 
-
 namespace Over
 
 open Limits
@@ -63,7 +63,6 @@ def pullback {X Y : C} (f : X ⟶ Y) [HasPullbacksAlong f] :
     Over.homMk (pullback.lift (pullback.fst _ _ ≫ k.left) (pullback.snd _ _)
       (by simp [pullback.condition]))
 
-set_option backward.isDefEq.respectTransparency false in
 /-- `Over.map f` is left adjoint to `Over.pullback f`. -/
 @[simps! unit_app counit_app]
 def mapPullbackAdj {X Y : C} (f : X ⟶ Y) [HasPullbacksAlong f] :

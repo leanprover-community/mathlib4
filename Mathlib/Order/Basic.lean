@@ -8,13 +8,14 @@ module
 public import Mathlib.Data.Subtype
 public import Mathlib.Order.Defs.LinearOrder
 public import Mathlib.Order.Defs.Prop
-public import Mathlib.Order.Notation
 public import Mathlib.Tactic.Convert
 public import Mathlib.Tactic.FastInstance
 public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.Inhabit
 public import Mathlib.Tactic.SimpRw
 public import Mathlib.Tactic.Spread
+
+import Mathlib.Order.Notation
 
 /-!
 # Basic definitions about `≤` and `<`
@@ -56,7 +57,6 @@ preorder, order, partial order, poset, linear order, chain
 -/
 
 @[expose] public section
-
 
 open Function
 
@@ -436,6 +436,16 @@ lemma rel_imp_eq_of_rel_imp_le [PartialOrder β] (r : α → α → Prop) [Std.S
     (h : ∀ a b, r a b → f a ≤ f b) {a b : α} : r a b → f a = f b := fun hab ↦
   le_antisymm (h a b hab) (h b a <| symm hab)
 
+@[to_dual self]
+theorem map_le_of_lt_imp_le_of_le [PartialOrder α] [Preorder β] {x y : α}
+    {f : α → β} (h : x < y → f x ≤ f y) (hxy : x ≤ y) : f x ≤ f y :=
+  hxy.eq_or_lt.elim (fun heq ↦ heq ▸ le_rfl) h
+
+@[to_dual self]
+theorem map_le_of_gt_imp_le_of_ge [PartialOrder α] [Preorder β] {x y : α}
+    {f : α → β} (h : y < x → f x ≤ f y) (hxy : y ≤ x) : f x ≤ f y :=
+  hxy.eq_or_lt.elim (fun heq ↦ heq ▸ le_rfl) h
+
 /-! ### Extensionality lemmas -/
 
 @[ext]
@@ -503,7 +513,6 @@ lemma LinearOrder.ext_lt {A B : LinearOrder α} (H : ∀ x y : α, (haveI := A; 
     A = B := LinearOrder.toPartialOrder_injective (PartialOrder.ext_lt H)
 
 /-! ### `Compl` -/
-
 
 instance Prop.instCompl : Compl Prop :=
   ⟨Not⟩
@@ -811,7 +820,6 @@ abbrev LinearOrder.liftWithOrd' [LinearOrder β] [Ord α] (f : α → β)
 
 /-! ### Subtype of an order -/
 
-
 namespace Subtype
 
 @[simp, gcongr, to_dual self]
@@ -848,8 +856,9 @@ instance decidableLT [Preorder α] [h : DecidableLT α] {p : α → Prop} :
 equality and decidable order in order to ensure the decidability instances are all definitionally
 equal. -/
 instance instLinearOrder [LinearOrder α] (p : α → Prop) : LinearOrder (Subtype p) :=
-  fast_instance% @LinearOrder.lift (Subtype p) _ _ ⟨fun x y ↦ ⟨max x y, max_rec' _ x.2 y.2⟩⟩
-    ⟨fun x y ↦ ⟨min x y, min_rec' _ x.2 y.2⟩⟩ (fun (a : Subtype p) ↦ (a : α))
+  fast_instance% @LinearOrder.lift (Subtype p) _ _
+    ⟨fun x y ↦ ⟨max x y, max_rec' _ x.property y.property⟩⟩
+    ⟨fun x y ↦ ⟨min x y, min_rec' _ x.property y.property⟩⟩ (fun (a : Subtype p) ↦ (a : α))
     Subtype.coe_injective (fun _ _ ↦ rfl) fun _ _ ↦
     rfl
 
@@ -861,7 +870,6 @@ end Subtype
 The lexicographic order is defined in `Order.Prod.Lex.Basic`, and the instances are available via
 the type synonym `α ×ₗ β = α × β`.
 -/
-
 
 namespace Prod
 section LE
@@ -972,7 +980,6 @@ to_dual_for DenselyOrdered.mk := ⟨by simpa [and_comm] using forall_comm.mp den
 @[to_dual exists_between']
 theorem exists_between [LT α] [DenselyOrdered α] {a₁ a₂ : α} : a₁ < a₂ → ∃ a, a₁ < a ∧ a < a₂ :=
   DenselyOrdered.dense _ _
-
 
 /-- Any ordered subsingleton is densely ordered. Not an instance to avoid a heavy subsingleton
 typeclass search. -/
