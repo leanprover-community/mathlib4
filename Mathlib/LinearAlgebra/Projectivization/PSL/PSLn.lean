@@ -78,21 +78,11 @@ lemma iSup_lineStab_eq_top [Nontrivial ι] :
       rw [Projectivization.submodule_mk]
       exact transvection_mem_lineStab hij a
 
-omit [DecidableEq ι] in
-/-- Given `card ι ≥ 3` and `i, j : ι` (not necessarily distinct), there
-exists `k : ι` distinct from both. -/
-lemma exists_third_index_of_three_le (hι : 3 ≤ Fintype.card ι) (i j : ι) :
-    ∃ k : ι, k ≠ i ∧ k ≠ j := by
-  classical
-  obtain ⟨k, -, hk⟩ := Finset.exists_mem_notMem_of_card_lt_card (s := {i, j}) (t := .univ) <|
-    Finset.card_le_two.trans_lt (by rw [Finset.card_univ]; omega)
-  exact ⟨k, by simpa [not_or] using hk⟩
-
 /-- For `Fintype.card ι ≥ 3` and any `i ≠ j`, the transvection
 `transvection hij α` belongs to the commutator subgroup of `SL ι F`. -/
 private lemma transvection_mem_commutator_of_three_le (hι : 3 ≤ Fintype.card ι) (i j : ι)
     (hij : i ≠ j) (α : F) : transvection hij α ∈ commutator (Matrix.SpecialLinearGroup ι F) := by
-  obtain ⟨k, hki, hkj⟩ := exists_third_index_of_three_le hι i j
+  obtain ⟨k, hki, hkj⟩ := Fintype.exists_ne_ne_of_three_le_card hι i j
   rw [← mul_one α, ← commutator_transvection_transvection hij hki.symm hkj]
   exact Subgroup.commutator_mem_commutator (Subgroup.mem_top _) (Subgroup.mem_top _)
 
