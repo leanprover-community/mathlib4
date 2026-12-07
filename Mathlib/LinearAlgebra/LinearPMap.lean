@@ -25,8 +25,8 @@ We define a `SemilatticeInf` with `OrderBot` instance on this, and define three 
 
 Moreover, we define
 * `LinearPMap.graph` is the graph of the partial linear map viewed as a submodule of `E × F`.
-TODO: This should be also generalized to semilinear maps, but one has to define a new type where `R`
-acts on `E` normally while `R` acts on `F` through `σ`.
+  TODO: This should be also generalized to semilinear maps, but one has to define a new type where
+  `R` acts on `E` normally while `R` acts on `F` through `σ`.
 
 Partially defined maps are currently used in `Mathlib` to prove the Hahn-Banach theorem
 and its variations. Namely, `LinearPMap.sSup` implies that every chain of `LinearPMap`s
@@ -385,7 +385,6 @@ theorem sup_h_of_disjoint (f g : E →ₛₗ.[σ] F) (h : Disjoint f.domain g.do
   simp [*]
 
 /-! ### Algebraic operations -/
-
 
 section Zero
 
@@ -785,7 +784,6 @@ theorem domRestrict_le {f : E →ₛₗ.[σ] F} {S : Submodule R E} : f.domRestr
 
 /-! ### Graph -/
 
-
 section Graph
 
 /-- The graph of a `LinearPMap` viewed as a submodule on `E × F`. -/
@@ -1071,7 +1069,7 @@ private theorem mem_inverse_graph_snd_eq_zero (hf : f.ker = ⊥) (x : F × E)
   rcases x with ⟨x, y⟩
   subst hv'
   simp only [Submodule.map_equiv_eq_comap_symm, Submodule.mem_comap, LinearEquiv.symm_prodComm,
-    LinearEquiv.coe_coe, LinearEquiv.prodComm_apply, mem_graph_iff, Prod.swap] at hv
+    LinearEquiv.coe_toLinearMap, LinearEquiv.prodComm_apply, mem_graph_iff, Prod.swap] at hv
   rcases hv with ⟨z, rfl, hz⟩
   rw [LinearPMap.ker_eq_bot'] at hf
   simp [hf z hz]

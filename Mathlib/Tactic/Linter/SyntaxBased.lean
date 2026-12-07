@@ -51,7 +51,6 @@ def cdotLinter (stx : Syntax) : CommandElabM Unit := do
         Linter.logLintIf linter.style.cdot stx
           m!"This central dot `·` is isolated; please merge it with the next line."
 
-
 /-! ### The `dollarSyntax` linter -/
 
 /--
@@ -67,7 +66,6 @@ public register_option linter.style.dollarSyntax : Bool := {
 def dollarLinter (stx : Syntax) : CommandElabM Unit := do
   Linter.logLintIf linter.style.dollarSyntax stx
     m!"Please use `<|` instead of `$` for the pipe operator."
-
 
 /-! ### The `lambdaSyntax` linter -/
 
@@ -86,7 +84,6 @@ def lambdaLinter (stx : Syntax) : CommandElabM Unit := do
     Linter.logLintIf linter.style.lambdaSyntax stx[0] m!"\
       Please use `fun` and not `λ` to define anonymous functions.\n\
       The `λ` syntax is deprecated in mathlib4."
-
 
 /-! ### The auxiliary declaration linter -/
 
@@ -128,7 +125,6 @@ def auxLemmaLinter (stx : Syntax) : CommandElabM Unit := do
     logLintIf linter.auxLemma stx
       m!"`{stx.getId}` refers to an auto-generated auxiliary declaration. \
         These are not stable across refactors; consider using a different approach."
-
 
 /-!
 ### The `oldObtain` linter, against stream-of-consciousness `obtain`
@@ -225,7 +221,6 @@ partial def lintSyntax (stx : Syntax) : CommandElabM Unit := do
   match stx with
   | .ident .. => auxLemmaLinter stx
   | .node _ kind args =>
-    args.forM lintSyntax
     match kind with
     | ``cdotTk | ``Lean.Parser.Term.cdot => cdotLinter stx
     | ``«term_$__» => dollarLinter stx
@@ -234,6 +229,13 @@ partial def lintSyntax (stx : Syntax) : CommandElabM Unit := do
     | ``Batteries.ExtendedBinder.«term∃ᵉ_,_» => extendedBinderLinter stx "∃"
     | ``Batteries.ExtendedBinder.«term∀ᵉ_,_» => extendedBinderLinter stx "∀"
     | _ => pure ()
+    -- Instead of writng `args.forM lintSyntax`,
+    -- we pull out the last `lintSyntax` call,
+    -- so that this function uses tail recursion.
+    if h : args.size ≠ 0 then
+      let last := args.size - 1
+      args.forM (stop := last) lintSyntax
+      lintSyntax args[last]
   | _ => pure ()
 
 def syntaxBasedLinter : Linter where
