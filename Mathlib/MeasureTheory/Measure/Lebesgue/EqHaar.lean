@@ -63,7 +63,7 @@ def TopologicalSpace.PositiveCompacts.piIcc01 (ι : Type*) [Finite ι] :
   carrier := pi univ fun _ => Icc 0 1
   isCompact' := isCompact_univ_pi fun _ => isCompact_Icc
   interior_nonempty' := by
-    simp [interior_pi_set, Set.toFinite, interior_Icc, univ_pi_nonempty_iff, nonempty_Ioo,
+    simp only [interior_pi_set, Set.toFinite, interior_Icc, univ_pi_nonempty_iff, nonempty_Ioo,
       imp_true_iff, zero_lt_one]
 
 namespace Module.Basis
@@ -117,7 +117,7 @@ theorem addHaarMeasure_eq_volume : addHaarMeasure Icc01 = volume := by
 theorem addHaarMeasure_eq_volume_pi (ι : Type*) [Fintype ι] :
     addHaarMeasure (piIcc01 ι) = volume := by
   convert (addHaarMeasure_unique volume (piIcc01 ι)).symm
-  simp [piIcc01, volume_pi_pi fun _ => Icc (0 : ℝ) 1, PositiveCompacts.coe_mk,
+  simp only [piIcc01, volume_pi_pi fun _ => Icc (0 : ℝ) 1, PositiveCompacts.coe_mk,
     Compacts.coe_mk, Finset.prod_const_one, ENNReal.ofReal_one, Real.volume_Icc, one_smul, sub_zero]
 
 theorem isAddHaarMeasure_volume_pi (ι : Type*) [Fintype ι] :
@@ -187,7 +187,7 @@ theorem addHaar_submodule {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   intro y hym hyn
   have A : (c ^ n - c ^ m) • x ∈ s := by
     convert s.sub_mem hym hyn using 1
-    simp [sub_smul, neg_sub_neg, add_sub_add_right_eq_sub]
+    simp only [sub_smul, neg_sub_neg, add_sub_add_right_eq_sub]
   have H : c ^ n - c ^ m ≠ 0 := by
     simpa only [sub_eq_zero, Ne] using (pow_right_strictAnti₀ cpos cone).injective.ne hmn.symm
   have : x ∈ s := by
@@ -339,7 +339,7 @@ theorem map_addHaar_smul {r : ℝ} (hr : r ≠ 0) :
   have hf : LinearMap.det f ≠ 0 := by
     simp only [f, mul_one, LinearMap.det_smul, Ne, map_one]
     exact pow_ne_zero _ hr
-  simp [f, map_linearMap_addHaar_eq_smul_addHaar μ hf, mul_one, LinearMap.det_smul, map_one]
+  simp only [f, map_linearMap_addHaar_eq_smul_addHaar μ hf, mul_one, LinearMap.det_smul, map_one]
 
 theorem quasiMeasurePreserving_smul {r : ℝ} (hr : r ≠ 0) :
     QuasiMeasurePreserving (r • ·) μ μ := by
@@ -370,7 +370,7 @@ theorem addHaar_smul (r : ℝ) (s : Set E) :
     simp [h, one_mul, ENNReal.ofReal_one, abs_one, Subsingleton.eq_univ_of_nonempty hs,
       pow_zero, Subsingleton.eq_univ_of_nonempty (singleton_nonempty (0 : E))]
   · have : Nontrivial E := nontrivial_of_finrank_pos (bot_lt_iff_ne_bot.2 h)
-    simp [h, zero_mul, ENNReal.ofReal_zero, abs_zero, Ne, not_false_iff,
+    simp [h, zero_mul, ENNReal.ofReal_zero, abs_zero, Ne,
       zero_pow, measure_singleton]
 
 theorem addHaar_smul_of_nonneg {r : ℝ} (hr : 0 ≤ r) (s : Set E) :
@@ -542,12 +542,12 @@ theorem addHaar_singleton_add_smul_div_singleton_add_smul {r : ℝ} (hr : r ≠ 
           (μ s * (μ t)⁻¹) := by
       rw [ENNReal.mul_inv]
       · ring
-      · simp [pow_pos (abs_pos.mpr hr), ENNReal.ofReal_eq_zero, not_le, Ne, true_or]
-      · simp [ENNReal.ofReal_ne_top, true_or, Ne, not_false_iff]
+      · simp only [pow_pos (abs_pos.mpr hr), ENNReal.ofReal_eq_zero, not_le, Ne, true_or]
+      · simp [ENNReal.ofReal_ne_top, true_or, Ne]
     _ = μ s / μ t := by
       rw [ENNReal.mul_inv_cancel, one_mul, div_eq_mul_inv]
-      · simp [pow_pos (abs_pos.mpr hr), ENNReal.ofReal_eq_zero, not_le, Ne]
-      · simp [ENNReal.ofReal_ne_top, Ne, not_false_iff]
+      · simp only [pow_pos (abs_pos.mpr hr), ENNReal.ofReal_eq_zero, not_le, Ne]
+      · simp [ENNReal.ofReal_ne_top, Ne]
 
 instance (priority := 100) isUnifLocDoublingMeasureOfIsAddHaarMeasure :
     IsUnifLocDoublingMeasure μ := by
@@ -555,7 +555,7 @@ instance (priority := 100) isUnifLocDoublingMeasureOfIsAddHaarMeasure :
   filter_upwards [self_mem_nhdsWithin] with r hr x
   rw [addHaar_closedBall_mul μ x zero_le_two (le_of_lt hr), addHaar_closedBall_center μ x,
     ENNReal.ofReal, Real.toNNReal_pow zero_le_two]
-  simp [Real.toNNReal_ofNat, le_refl]
+  simp [Real.toNNReal_ofNat]
 
 section
 
@@ -587,7 +587,7 @@ as it can be zero, but it is always locally finite and translation invariant. -/
 theorem _root_.AlternatingMap.measure_parallelepiped (ω : G [⋀^Fin n]→ₗ[ℝ] ℝ)
     (v : Fin n → G) : ω.measure (parallelepiped ℝ v) = ENNReal.ofReal |ω v| := by
   conv_rhs => rw [ω.eq_smul_basis_det (finBasisOfFinrankEq ℝ G _i.out)]
-  simp [addHaar_parallelepiped, AlternatingMap.measure, ENNReal.smul_def,
+  simp only [addHaar_parallelepiped, AlternatingMap.measure, ENNReal.smul_def,
     smul_apply, smul_eq_mul, abs_mul, ENNReal.ofReal_mul (abs_nonneg _),
     ← Real.eNorm_eq_ofReal_abs, eNorm]
 
@@ -642,8 +642,8 @@ theorem tendsto_addHaar_inter_smul_zero_of_density_zero_aux1 (s : Set E) (x : E)
     filter_upwards [self_mem_nhdsWithin]
     rintro r (rpos : 0 < r)
     have : closedBall x r = {x} + r • closedBall (0 : E) 1 := by
-      simp [_root_.smul_closedBall, Real.norm_of_nonneg rpos.le, zero_le_one, add_zero,
-        mul_one, singleton_add_closedBall, smul_zero]
+      simp [_root_.smul_closedBall, Real.norm_of_nonneg rpos.le, zero_le_one,
+        mul_one, smul_zero]
     simp only [this, addHaar_singleton_add_smul_div_singleton_add_smul μ rpos.ne']
     simp [addHaar_closedBall_center, image_add_left, measure_preimage_add, singleton_add]
   have C : Tendsto (fun r : ℝ =>
@@ -671,7 +671,7 @@ theorem tendsto_addHaar_inter_smul_zero_of_density_zero_aux2 (s : Set E) (x : E)
   set u' := R⁻¹ • u with hu'
   have A : Tendsto (fun r : ℝ => μ (s ∩ ({x} + r • t')) / μ ({x} + r • u')) (𝓝[>] 0) (𝓝 0) := by
     apply tendsto_addHaar_inter_smul_zero_of_density_zero_aux1 μ s x h t' u'
-    · simp [u', h'u, (pow_pos Rpos _).ne', abs_nonpos_iff, addHaar_smul, not_false_iff,
+    · simp only [u', h'u, (pow_pos Rpos _).ne', abs_nonpos_iff, addHaar_smul, not_false_iff,
         ENNReal.ofReal_eq_zero, inv_eq_zero, inv_pow, Ne, or_self_iff, mul_eq_zero]
     · refine (smul_set_mono t_bound).trans_eq ?_
       rw [smul_closedBall _ _ Rpos.le, smul_zero, Real.norm_of_nonneg (inv_nonneg.2 Rpos.le),
@@ -765,7 +765,7 @@ theorem tendsto_addHaar_inter_smul_one_of_density_one_aux (s : Set E) (hs : Meas
     intro u v uzero utop vmeas
     simp_rw [div_eq_mul_inv]
     rw [← ENNReal.sub_mul]; swap
-    · simp [uzero, ENNReal.inv_eq_top, imp_true_iff, Ne, not_false_iff]
+    · simp [uzero, ENNReal.inv_eq_top, Ne]
     congr 1
     rw [inter_comm _ u, inter_comm _ u, eq_comm]
     exact ENNReal.eq_sub_of_add_eq' utop (measure_inter_add_sdiff u vmeas)
@@ -847,7 +847,7 @@ theorem eventually_nonempty_inter_smul_of_density_one (s : Set E) (x : E)
       0 zero_lt_one]
   intro r hr
   have : μ (s ∩ ({x} + r • t')) ≠ 0 := fun h' => by
-    simp [ENNReal.not_lt_zero, ENNReal.zero_div, h'] at hr
+    simp only [ENNReal.not_lt_zero, ENNReal.zero_div, h'] at hr
   have : (s ∩ ({x} + r • t')).Nonempty := nonempty_of_measure_ne_zero this
   apply this.mono (inter_subset_inter Subset.rfl _)
   exact add_subset_add Subset.rfl (smul_set_mono t't)

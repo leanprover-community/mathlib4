@@ -63,13 +63,13 @@ def lifts (f : R →+* S) : Subsemiring S[X] :=
   RingHom.rangeS (mapRingHom f)
 
 theorem mem_lifts (p : S[X]) : p ∈ lifts f ↔ ∃ q : R[X], map f q = p := by
-  simp [coe_mapRingHom, lifts, RingHom.mem_rangeS]
+  simp [coe_mapRingHom, lifts]
 
 theorem lifts_iff_set_range (p : S[X]) : p ∈ lifts f ↔ p ∈ Set.range (map f) := by
-  simp [coe_mapRingHom, lifts, Set.mem_range, RingHom.mem_rangeS]
+  simp [coe_mapRingHom, lifts, Set.mem_range]
 
 theorem lifts_iff_ringHom_rangeS (p : S[X]) : p ∈ lifts f ↔ p ∈ (mapRingHom f).rangeS := by
-  simp [coe_mapRingHom, lifts, RingHom.mem_rangeS]
+  simp [coe_mapRingHom, lifts]
 
 theorem lifts_iff_coeff_lifts (p : S[X]) : p ∈ lifts f ↔ ∀ n : ℕ, p.coeff n ∈ Set.range f := by
   rw [lifts_iff_ringHom_rangeS, mem_map_rangeS f]
@@ -210,7 +210,7 @@ def liftsRing (f : R →+* S) : Subring S[X] :=
 /-- If `R` and `S` are rings, `p` is in the subring of polynomials that lift if and only if it is in
 the subsemiring of polynomials that lift. -/
 theorem lifts_iff_liftsRing (p : S[X]) : p ∈ lifts f ↔ p ∈ liftsRing f := by
-  simp [lifts, liftsRing, RingHom.mem_range, RingHom.mem_rangeS]
+  simp [lifts, liftsRing]
 
 end Ring
 
@@ -221,7 +221,7 @@ variable {R : Type u} [CommSemiring R] {S : Type v} [Semiring S] [Algebra R S]
 /-- A polynomial `p` lifts if and only if it is in the image of `mapAlg`. -/
 theorem mem_lifts_iff_mem_alg (R : Type u) [CommSemiring R] {S : Type v} [Semiring S] [Algebra R S]
     (p : S[X]) : p ∈ lifts (algebraMap R S) ↔ p ∈ AlgHom.range (@mapAlg R _ S _ _) := by
-  simp [coe_mapRingHom, lifts, mapAlg_eq_map, AlgHom.mem_range, RingHom.mem_rangeS]
+  simp [coe_mapRingHom, lifts, mapAlg_eq_map]
 
 /-- If `p` lifts and `(r : R)` then `r • p` lifts. -/
 theorem smul_mem_lifts {p : S[X]} (r : R) (hp : p ∈ lifts (algebraMap R S)) :

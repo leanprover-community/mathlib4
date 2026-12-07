@@ -257,7 +257,7 @@ theorem Int.two_pow_two_pow_sub_pow_two_pow {x y : ℤ} (n : ℕ) (hxy : 4 ∣ x
     emultiplicity 2 (x ^ 2 ^ n - y ^ 2 ^ n) = emultiplicity 2 (x - y) + n := by
   simp [pow_two_pow_sub_pow_two_pow n, emultiplicity_mul Int.prime_two,
     Finset.emultiplicity_prod Int.prime_two, add_comm, Nat.cast_one, Finset.sum_const,
-    Finset.card_range, nsmul_one, Int.two_pow_two_pow_add_two_pow_two_pow hx hxy]
+    Finset.card_range, Int.two_pow_two_pow_add_two_pow_two_pow hx hxy]
 
 theorem Int.two_pow_sub_pow' {x y : ℤ} (n : ℕ) (hxy : 4 ∣ x - y) (hx : ¬2 ∣ x) :
     emultiplicity 2 (x ^ n - y ^ n) = emultiplicity 2 (x - y) + emultiplicity (2 : ℤ) n := by
@@ -265,7 +265,7 @@ theorem Int.two_pow_sub_pow' {x y : ℤ} (n : ℕ) (hxy : 4 ∣ x - y) (hx : ¬2
   have hxy_even : Even (x - y) := even_iff_two_dvd.mpr (dvd_trans (by decide) hxy)
   have hy_odd : Odd y := by simpa using hx_odd.sub_even hxy_even
   rcases n with - | n
-  · simp [pow_zero, sub_self, emultiplicity_zero_right, Int.ofNat_zero, add_top]
+  · simp [pow_zero, sub_self, emultiplicity_zero_right, add_top]
   have h : FiniteMultiplicity 2 n.succ := Nat.finiteMultiplicity_iff.mpr ⟨by simp, n.succ_pos⟩
   simp only [Nat.succ_eq_add_one] at h
   rcases emultiplicity_eq_coe.mp h.emultiplicity_eq_multiplicity with ⟨⟨k, hk⟩, hpn⟩
@@ -297,7 +297,7 @@ theorem Int.two_pow_sub_pow {x y : ℤ} {n : ℕ} (hxy : 2 ∣ x - y) (hx : ¬2 
     rw [Int.dvd_iff_emod_eq_zero, Int.sub_emod, Int.sq_emod_four_eq_one_of_odd _,
       Int.sq_emod_four_eq_one_of_odd hy]
     · simp
-    · simp [← Int.not_even_iff_odd, even_iff_two_dvd, hx, not_false_iff]
+    · simp [← Int.not_even_iff_odd, even_iff_two_dvd, hx]
   rw [Int.two_pow_sub_pow' d hxy4 _, sq_sub_sq, ← Int.ofNat_mul_ofNat,
     emultiplicity_mul Int.prime_two, emultiplicity_mul Int.prime_two]
   · suffices emultiplicity (2 : ℤ) ↑(2 : ℕ) = 1 by rw [this, add_comm 1, ← add_assoc]
@@ -307,7 +307,7 @@ theorem Int.two_pow_sub_pow {x y : ℤ} {n : ℕ} (hxy : 2 ∣ x - y) (hx : ¬2 
     decide
   · rw [← even_iff_two_dvd, Int.not_even_iff_odd]
     apply Odd.pow
-    simp [← Int.not_even_iff_odd, even_iff_two_dvd, hx, not_false_iff]
+    simp [← Int.not_even_iff_odd, even_iff_two_dvd, hx]
 
 theorem Nat.two_pow_sub_pow {x y : ℕ} (hxy : 2 ∣ x - y) (hx : ¬2 ∣ x) {n : ℕ} (hn : Even n) :
     emultiplicity 2 (x ^ n - y ^ n) + 1 =

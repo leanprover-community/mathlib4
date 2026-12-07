@@ -82,7 +82,7 @@ lemma evalEval_add (x y : R) (p q : R[X][Y]) :
 
 lemma evalEval_sum (x y : R) (p : R[X]) (f : ℕ → R → R[X][Y]) :
     (p.sum f).evalEval x y = p.sum fun n a => (f n a).evalEval x y := by
-  simp [evalEval, eval, eval₂_sum]
+  simp only [evalEval, eval, eval₂_sum]
 
 lemma evalEval_finsetSum {ι : Type*} (s : Finset ι) (x y : R) (f : ι → R[X][Y]) :
     (∑ i ∈ s, f i).evalEval x y = ∑ i ∈ s, (f i).evalEval x y := by

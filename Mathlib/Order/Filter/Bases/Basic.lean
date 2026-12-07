@@ -477,7 +477,7 @@ theorem HasBasis.sup_principal (hl : l.HasBasis p s) (t : Set α) :
 
 theorem HasBasis.sup_pure (hl : l.HasBasis p s) (x : α) :
     (l ⊔ pure x).HasBasis p fun i => s i ∪ {x} := by
-  simp [← principal_singleton, hl.sup_principal]
+  simp only [← principal_singleton, hl.sup_principal]
 
 theorem HasBasis.inf_principal (hl : l.HasBasis p s) (s' : Set α) :
     (l ⊓ 𝓟 s').HasBasis p fun i => s i ∩ s' :=
@@ -502,7 +502,7 @@ theorem HasBasis.inf_principal_neBot_iff (hl : l.HasBasis p s) {t : Set α} :
 
 theorem HasBasis.disjoint_iff (hl : l.HasBasis p s) (hl' : l'.HasBasis p' s') :
     Disjoint l l' ↔ ∃ i, p i ∧ ∃ i', p' i' ∧ Disjoint (s i) (s' i') :=
-  not_iff_not.mp <| by simp [_root_.disjoint_iff, ← Ne.eq_def, ← neBot_iff,
+  not_iff_not.mp <| by simp only [_root_.disjoint_iff, ← Ne.eq_def, ← neBot_iff,
     hl.inf_basis_neBot_iff hl', not_exists, not_and, bot_eq_empty, ne_empty_iff_nonempty]
 
 theorem _root_.Disjoint.exists_mem_filter_basis (h : Disjoint l l') (hl : l.HasBasis p s)
@@ -541,7 +541,7 @@ alias ⟨_, _root_.Disjoint.filter_principal⟩ := disjoint_principal_principal
 
 @[simp]
 theorem disjoint_pure_pure {x y : α} : Disjoint (pure x : Filter α) (pure y) ↔ x ≠ y := by
-  simp [← principal_singleton, disjoint_principal_principal, disjoint_singleton]
+  simp only [← principal_singleton, disjoint_principal_principal, disjoint_singleton]
 
 theorem HasBasis.disjoint_iff_left (h : l.HasBasis p s) :
     Disjoint l l' ↔ ∃ i, p i ∧ (s i)ᶜ ∈ l' := by
@@ -662,7 +662,7 @@ theorem HasBasis.tendsto_left_iff (hla : la.HasBasis pa sa) :
 
 theorem HasBasis.tendsto_right_iff (hlb : lb.HasBasis pb sb) :
     Tendsto f la lb ↔ ∀ i, pb i → ∀ᶠ x in la, f x ∈ sb i := by
-  simp [Tendsto, hlb.ge_iff, mem_map', Filter.Eventually]
+  simp only [Tendsto, hlb.ge_iff, mem_map', Filter.Eventually]
 
 theorem HasBasis.tendsto_iff (hla : la.HasBasis pa sa) (hlb : lb.HasBasis pb sb) :
     Tendsto f la lb ↔ ∀ ib, pb ib → ∃ ia, pa ia ∧ ∀ x ∈ sa ia, f x ∈ sb ib := by

@@ -63,8 +63,8 @@ instance algebra :
   RingHom.toAlgebra
     { toFun := fun k => ⟨algebraMap L E k, IsIntegral.algebraMap k.property⟩
       map_zero' :=
-        Subtype.ext <| by simp [Subalgebra.coe_zero, map_zero]
-      map_one' := Subtype.ext <| by simp [Subalgebra.coe_one, map_one]
+        Subtype.ext <| by simp [map_zero]
+      map_one' := Subtype.ext <| by simp [map_one]
       map_add' := fun x y =>
         Subtype.ext <| by simp [map_add, Subalgebra.coe_add]
       map_mul' := fun x y =>

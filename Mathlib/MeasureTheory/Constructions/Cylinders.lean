@@ -61,7 +61,7 @@ def squareCylinders (C : ∀ i, Set (Set (α i))) : Set (Set (∀ i, α i)) :=
 theorem squareCylinders_eq_iUnion_image (C : ∀ i, Set (Set (α i))) :
     squareCylinders C = ⋃ s : Finset ι, (s : Set ι).pi '' univ.pi C := by
   ext1 f
-  simp [squareCylinders, mem_iUnion, mem_image, mem_univ_pi, mem_ofPred_eq,
+  simp [squareCylinders, mem_iUnion, mem_image, mem_ofPred_eq,
     eq_comm (a := f)]
 
 theorem squareCylinders_eq_iUnion_image' {C : ∀ i, Set (Set (α i))} (hC : ∀ i, (C i).Nonempty) :
@@ -128,7 +128,7 @@ theorem comap_eval_le_generateFrom_squareCylinders_singleton
     · simp only [hji, eq_mpr_eq_cast, dite_eq_left]
       convert! ht
       simp [cast_heq]
-    · simp [hji, not_false_iff, dite_eq_right, MeasurableSet.univ]
+    · simp [hji, MeasurableSet.univ]
   · #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
     (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal.
     It is not yet clear whether this is due to defeq abuse in Mathlib or a problem in the new

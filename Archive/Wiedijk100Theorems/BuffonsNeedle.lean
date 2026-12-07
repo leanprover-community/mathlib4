@@ -138,7 +138,7 @@ lemma stronglyMeasurable_needleCrossesIndicator :
   refine stronglyMeasurable_iff_measurable_separable.mpr
     ⟨measurable_needleCrossesIndicator l, {0, 1}, ?separable⟩
   have range_finite : Set.Finite ({0, 1} : Set ℝ) := by
-    simp [Set.finite_singleton, Set.Finite.insert]
+    simp [Set.finite_singleton]
   refine ⟨range_finite.countable, ?subset_closure⟩
   rw [IsClosed.closure_eq range_finite.isClosed, Set.subset_def, Set.range]
   intro x ⟨p, hxp⟩
@@ -156,7 +156,7 @@ lemma integrable_needleCrossesIndicator :
         (Measure.restrict ℙ (Set.Icc 0 π))) := by
   have needleCrossesIndicator_nonneg p : 0 ≤ needleCrossesIndicator l p := by
     apply Set.indicator_apply_nonneg
-    simp [Pi.one_apply, zero_le_one, implies_true]
+    simp [zero_le_one, implies_true]
   have needleCrossesIndicator_le_one p : needleCrossesIndicator l p ≤ 1 := by
     unfold needleCrossesIndicator
     by_cases hp : 0 ∈ needleProjX l p.1 p.2

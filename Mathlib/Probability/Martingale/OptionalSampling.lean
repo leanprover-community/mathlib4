@@ -184,7 +184,7 @@ theorem condExp_stoppedValue_stopping_time_ae_eq_restrict_le (h : Martingale f �
       refine Measurable.stronglyMeasurable ?_
       exact measurable_stoppedValue h.stronglyAdapted.isStronglyProgressive_of_discrete hτ
     · intro x hx
-      simp [hx, Set.indicator_of_notMem, not_false_iff]
+      simp [hx, Set.indicator_of_notMem]
   exact condExp_of_aestronglyMeasurable' hσ.measurableSpace_le h_meas h_int
 
 /-- **Optional Sampling theorem**. If `τ` is a bounded stopping time and `σ` is another stopping

@@ -138,9 +138,9 @@ theorem lintegral_comp_eq_lintegral_meas_le_mul_of_measurable_of_sigmaFinite
       · have h_copy := h
         simp only [mem_Ioc, not_and, not_le] at h
         by_cases h' : 0 < s
-        · simp [h_copy, h h', indicator_of_notMem, not_false_iff, mem_Ici, not_le, mul_zero]
+        · simp [h_copy, h h', indicator_of_notMem, mem_Ici, not_le, mul_zero]
         · have : s ∉ Ioi (0 : ℝ) := h'
-          simp [this, h', indicator_of_notMem, not_false_iff, mul_zero,
+          simp [this, h', indicator_of_notMem, mul_zero,
             zero_mul, mem_Ioc, false_and]
     simp_rw [aux₁]
     rw [lintegral_const_mul']

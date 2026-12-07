@@ -1064,7 +1064,7 @@ theorem measure_le_lintegral_thickenedIndicatorAux (μ : Measure X) {E : Set X}
     (E_mble : MeasurableSet E) (δ : ℝ) : μ E ≤ ∫⁻ x, (thickenedIndicatorAux δ E x : ℝ≥0∞) ∂μ := by
   convert_to lintegral μ (E.indicator fun _ => (1 : ℝ≥0∞)) ≤ lintegral μ (thickenedIndicatorAux δ E)
   · rw [lintegral_indicator E_mble]
-    simp [lintegral_one, Measure.restrict_apply, MeasurableSet.univ, univ_inter]
+    simp [Measure.restrict_apply, MeasurableSet.univ]
   · apply lintegral_mono
     apply indicator_le_thickenedIndicatorAux
 
@@ -1074,7 +1074,7 @@ theorem measure_le_lintegral_thickenedIndicator (μ : Measure X) {E : Set X}
     μ E ≤ ∫⁻ x, (thickenedIndicator δ_pos E x : ℝ≥0∞) ∂μ := by
   convert! measure_le_lintegral_thickenedIndicatorAux μ E_mble δ
   dsimp
-  simp [thickenedIndicatorAux_lt_top.ne, ENNReal.coe_toNNReal, Ne, not_false_iff]
+  simp [thickenedIndicatorAux_lt_top.ne, ENNReal.coe_toNNReal, Ne]
 
 end thickenedIndicator
 
@@ -1102,7 +1102,7 @@ theorem Integrable.simpleFunc_mul (g : SimpleFunc X ℝ) (hf : Integrable f μ) 
     by_cases hx : x ∈ s
     · simp [hx, Pi.mul_apply, Set.indicator_of_mem, Pi.smul_apply, smul_eq_mul,
         ← Function.const_def]
-    · simp [hx, Pi.mul_apply, Set.indicator_of_notMem, not_false_iff, zero_mul]
+    · simp [hx, Pi.mul_apply, Set.indicator_of_notMem, zero_mul]
   rw [this, integrable_indicator_iff hs]
   exact (hf.smul c).integrableOn
 

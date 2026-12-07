@@ -974,7 +974,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem val_eq_one : ∀ {n : ℕ} (_ : 1 < n) (a : ZMod n), a.val = 1 ↔ a = 1
   | 0, hn, _
   | 1, hn, _ => by simp at hn
-  | n + 2, _, _ => by simp [val, ZMod, Fin.ext_iff, Fin.val_one]
+  | n + 2, _, _ => by simp [val, ZMod, Fin.ext_iff]
 
 theorem neg_eq_self_iff {n : ℕ} (a : ZMod n) : -a = a ↔ a = 0 ∨ 2 * a.val = n := by
   rw [neg_eq_iff_add_eq_zero, ← two_mul]
@@ -1149,7 +1149,7 @@ def lift : { f : ℤ →+ A // f n = 0 } ≃ (ZMod n →+ A) :=
         rw [ker_intCastAddHom]
         constructor
         · rintro hf _ ⟨x, rfl⟩
-          simp [f.map_zsmul, zsmul_zero, f.mem_ker, hf]
+          simp only [f.map_zsmul, zsmul_zero, f.mem_ker, hf]
         · intro h
           exact h (AddSubgroup.mem_zmultiples _)).trans <|
     (Int.castAddHom (ZMod n)).liftOfRightInverse cast intCast_zmod_cast
@@ -1297,7 +1297,7 @@ def Nat.residueClassesEquiv (N : ℕ) [NeZero N] : ℕ ≃ ZMod N × ℕ where
   left_inv n := by simpa only [val_natCast] using mod_add_div n N
   right_inv p := by
     ext1
-    · simp [add_comm p.1.val, cast_add, cast_mul, natCast_self, zero_mul, natCast_val,
+    · simp [add_comm p.1.val, cast_add, cast_mul, zero_mul, natCast_val,
         cast_id', id_eq, zero_add]
     · simp [add_comm p.1.val, mul_add_div (NeZero.pos _),
         (Nat.div_eq_zero_iff).2 <| .inr p.1.val_lt, add_zero]

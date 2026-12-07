@@ -515,7 +515,7 @@ def isBilimitBinaryBiconeOfIsSplitMonoOfCokernel {X Y : C} {f : X ⟶ Y} [IsSpli
       dsimp only [binaryBiconeOfIsSplitMonoOfCokernel_pt]
       rw [isColimitCoforkOfCokernelCofork_desc, isCokernelEpiComp_desc]
       simp [binaryBiconeOfIsSplitMonoOfCokernel_inl, Cofork.IsColimit.π_desc,
-        cokernelCoforkOfCofork_π, Cofork.π_ofπ, add_sub_cancel])
+        Cofork.π_ofπ, add_sub_cancel])
 
 set_option backward.isDefEq.respectTransparency false in
 /-- If `b` is a binary bicone such that `b.inl` is a kernel of `b.snd`, then `b` is a bilimit
@@ -695,9 +695,9 @@ theorem Biprod.ofComponents_eq (f : X₁ ⊞ X₂ ⟶ Y₁ ⊞ Y₂) :
         (biprod.inr ≫ f ≫ biprod.fst) (biprod.inr ≫ f ≫ biprod.snd) =
       f := by
   ext <;>
-    simp [Category.comp_id, biprod.inr_fst, biprod.inr_snd, biprod.inl_snd, add_zero, zero_add,
+    simp [Category.comp_id, add_zero, zero_add,
       Biprod.inl_ofComponents, Biprod.inr_ofComponents, Category.assoc,
-      comp_zero, biprod.inl_fst, Preadditive.add_comp]
+      comp_zero, Preadditive.add_comp]
 
 @[simp]
 theorem Biprod.ofComponents_comp {X₁ X₂ Y₁ Y₂ Z₁ Z₂ : C} (f₁₁ : X₁ ⟶ Y₁) (f₁₂ : X₁ ⟶ Y₂)
@@ -708,9 +708,7 @@ theorem Biprod.ofComponents_comp {X₁ X₂ Y₁ Y₂ Z₁ Z₂ : C} (f₁₁ : 
         (f₂₁ ≫ g₁₂ + f₂₂ ≫ g₂₂) := by
   dsimp [Biprod.ofComponents]
   ext <;>
-    simp [add_comp, comp_add, add_zero, zero_add, biprod.inl_fst,
-      biprod.inl_snd, biprod.inr_fst, biprod.inr_snd, biprod.inl_fst_assoc, biprod.inl_snd_assoc,
-      biprod.inr_fst_assoc, biprod.inr_snd_assoc, comp_zero, zero_comp, Category.assoc]
+    simp [add_comp, comp_add, add_zero, zero_add, comp_zero, zero_comp, Category.assoc]
 
 /-- The unipotent upper triangular matrix
 ```

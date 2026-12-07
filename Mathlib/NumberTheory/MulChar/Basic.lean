@@ -105,8 +105,8 @@ noncomputable def trivial : MulChar R R' where
   toFun := by classical exact fun x => if IsUnit x then 1 else 0
   map_nonunit' := by
     intro a ha
-    simp [ha, ite_false]
-  map_one' := by simp [isUnit_one, ite_true]
+    simp [ha]
+  map_one' := by simp [isUnit_one]
   map_mul' := by
     intro x y
     classical
@@ -157,7 +157,7 @@ noncomputable def ofUnitHom (f : Rˣ →* R'ˣ) : MulChar R R' where
   toFun := by classical exact fun x => if hx : IsUnit x then f hx.unit else 0
   map_one' := by
     have h1 : (isUnit_one.unit : Rˣ) = 1 := Units.ext rfl
-    simp [h1, dite_eq_left, Units.val_eq_one, map_one, isUnit_one]
+    simp [map_one, isUnit_one]
   map_mul' := by
     classical
       intro x y
@@ -168,11 +168,11 @@ noncomputable def ofUnitHom (f : Rˣ →* R'ˣ) : MulChar R R' where
           have hm : (hx.mul hy).unit = hx.unit * hy.unit := Units.ext rfl
           rw [hm, map_mul]
           norm_cast
-        · simp [hy, not_false_iff, dite_eq_right, mul_zero]
-      · simp [hx, IsUnit.mul_iff, false_and, not_false_iff, dite_eq_right, zero_mul]
+        · simp [hy, mul_zero]
+      · simp [hx, IsUnit.mul_iff, false_and, zero_mul]
   map_nonunit' := by
     intro a ha
-    simp [ha, not_false_iff, dite_eq_right]
+    simp [ha]
 
 theorem ofUnitHom_coe (f : Rˣ →* R'ˣ) (a : Rˣ) : ofUnitHom f ↑a = f a := by simp [ofUnitHom]
 
@@ -472,7 +472,7 @@ lemma ringHomComp_one (f : R' →+* R'') : (1 : MulChar R R').ringHomComp f = 1 
 lemma ringHomComp_inv {R : Type*} [CommMonoidWithZero R] (χ : MulChar R R') (f : R' →+* R'') :
     (χ.ringHomComp f)⁻¹ = χ⁻¹.ringHomComp f := by
   ext1
-  simp [inv_apply, Ring.inverse_unit, ringHomComp_apply]
+  simp [inv_apply, ringHomComp_apply]
 
 lemma ringHomComp_mul (χ φ : MulChar R R') (f : R' →+* R'') :
     (χ * φ).ringHomComp f = χ.ringHomComp f * φ.ringHomComp f := by

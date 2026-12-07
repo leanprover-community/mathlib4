@@ -158,7 +158,7 @@ lemma toAlgHom_convMul (f g : WithConv <| C →ₐc[R] A) :
 lemma toLinearMap_convPow (f : WithConv <| C →ₐc[R] A) :
     ∀ n, toConv (f ^ n).ofConv.toLinearMap = toConv f.ofConv.toLinearMap ^ n
   | 0 => rfl
-  | n + 1 => by simp [convPow_succ, pow_succ, toLinearMap_convMul, toLinearMap_convPow]
+  | n + 1 => by simp only [convPow_succ, pow_succ, toLinearMap_convMul, toLinearMap_convPow]
 
 @[simp]
 lemma toAlgHom_convPow (f : WithConv <| C →ₐc[R] A) :

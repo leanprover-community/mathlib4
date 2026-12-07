@@ -246,7 +246,7 @@ theorem closedBall_subset_cthickening_singleton {α : Type*} [PseudoMetricSpace 
     closedBall x δ ⊆ cthickening δ ({x} : Set α) := by
   rcases lt_or_ge δ 0 with (hδ | hδ)
   · simp [closedBall_eq_empty.mpr hδ, empty_subset]
-  · simp [cthickening_singleton x hδ, Subset.rfl]
+  · simp [cthickening_singleton x hδ]
 
 /-- The closed thickening `Metric.cthickening δ E` with a fixed thickening radius `δ` is
 an increasing function of the subset `E`. -/
@@ -554,7 +554,7 @@ theorem _root_.IsCompact.cthickening_eq_biUnion_closedBall {α : Type*} [PseudoM
     {δ : ℝ} {E : Set α} (hE : IsCompact E) (hδ : 0 ≤ δ) :
     cthickening δ E = ⋃ x ∈ E, closedBall x δ := by
   rcases eq_empty_or_nonempty E with (rfl | hne)
-  · simp [cthickening_empty, biUnion_empty]
+  · simp [cthickening_empty]
   refine Subset.antisymm (fun x hx ↦ ?_)
     (iUnion₂_subset fun x hx ↦ closedBall_subset_cthickening hx _)
   obtain ⟨y, yE, hy⟩ : ∃ y ∈ E, infEDist x E = edist x y := hE.exists_infEDist_eq_edist hne _
@@ -567,7 +567,7 @@ theorem _root_.IsCompact.cthickening_eq_biUnion_closedBall {α : Type*} [PseudoM
 theorem cthickening_eq_biUnion_closedBall {α : Type*} [PseudoMetricSpace α] [ProperSpace α]
     (E : Set α) (hδ : 0 ≤ δ) : cthickening δ E = ⋃ x ∈ closure E, closedBall x δ := by
   rcases eq_empty_or_nonempty E with (rfl | hne)
-  · simp [cthickening_empty, biUnion_empty, closure_empty]
+  · simp [cthickening_empty]
   rw [← cthickening_closure]
   refine Subset.antisymm (fun x hx ↦ ?_)
     (iUnion₂_subset fun x hx ↦ closedBall_subset_cthickening hx _)

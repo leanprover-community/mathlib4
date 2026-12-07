@@ -366,7 +366,7 @@ def mapRingHom [RingHomClass F R[X] S[X]] (φ : F) (hφ : R[X]⁰ ≤ S[X]⁰.co
       induction x using Localization.induction_on
       induction y using Localization.induction_on
       simp [← ofFractionRing_add, Localization.add_mk, map_add, map_mul,
-        MonoidHom.toFun_eq_coe, map_apply_ofFractionRing_mk, Submonoid.coe_mul,
+        map_apply_ofFractionRing_mk, Submonoid.coe_mul,
         -- We have to specify `S[X]⁰` to `mk_mul_mk`, otherwise it will try to rewrite
         -- the wrong occurrence.
         Submonoid.mk_mul_mk S[X]⁰] }
@@ -552,7 +552,7 @@ theorem map_apply_div_ne_zero {R F : Type*} [CommRing R] [IsDomain R]
     map φ hφ (algebraMap _ _ p / algebraMap _ _ q) =
       algebraMap _ _ (φ p) / algebraMap _ _ (φ q) := by
   have hq' : φ q ≠ 0 := nonZeroDivisors.ne_zero (hφ (mem_nonZeroDivisors_iff_ne_zero.mpr hq))
-  simp [← mk_eq_div, mk_eq_localization_mk _ hq, map_apply_ofFractionRing_mk,
+  simp only [← mk_eq_div, mk_eq_localization_mk _ hq, map_apply_ofFractionRing_mk,
     mk_eq_localization_mk _ hq']
 
 @[simp]
@@ -572,8 +572,8 @@ theorem liftMonoidWithZeroHom_apply_div {L : Type*} [CommGroupWithZero L]
     (φ : MonoidWithZeroHom K[X] L) (hφ : K[X]⁰ ≤ L⁰.comap φ) (p q : K[X]) :
     liftMonoidWithZeroHom φ hφ (algebraMap _ _ p / algebraMap _ _ q) = φ p / φ q := by
   rcases eq_or_ne q 0 with (rfl | hq)
-  · simp [div_zero, map_zero]
-  simp [← mk_eq_div, mk_eq_localization_mk _ hq,
+  · simp only [div_zero, map_zero]
+  simp only [← mk_eq_div, mk_eq_localization_mk _ hq,
     liftMonoidWithZeroHom_apply_ofFractionRing_mk]
 
 @[simp]
@@ -722,7 +722,7 @@ theorem ofFractionRing_eq :
     (ofFractionRing : FractionRing K[X] → K⟮X⟯) = IsLocalization.algEquiv K[X]⁰ _ _ :=
   funext fun x =>
     Localization.induction_on x fun x => by
-      simp [Localization.mk_eq_mk'_apply, ofFractionRing_mk', IsLocalization.algEquiv_apply,
+      simp only [Localization.mk_eq_mk'_apply, ofFractionRing_mk', IsLocalization.algEquiv_apply,
         IsLocalization.map_mk', RingHom.id_apply]
 
 set_option backward.isDefEq.respectTransparency.types false in
@@ -731,7 +731,7 @@ theorem toFractionRing_eq :
     (toFractionRing : K⟮X⟯ → FractionRing K[X]) = IsLocalization.algEquiv K[X]⁰ _ _ :=
   funext fun ⟨x⟩ =>
     Localization.induction_on x fun x => by
-      simp [Localization.mk_eq_mk'_apply, ofFractionRing_mk', IsLocalization.algEquiv_apply,
+      simp only [Localization.mk_eq_mk'_apply, ofFractionRing_mk', IsLocalization.algEquiv_apply,
         IsLocalization.map_mk', RingHom.id_apply]
 
 @[simp]

@@ -173,7 +173,7 @@ theorem transfer_eq_prod_quotient_orbitRel_zpowers_quot [FiniteIndex H] (g : G)
       simp only [quotientEquivSigmaZMod_symm_apply, transferTransversal_apply',
         transferTransversal_apply'']
       rw [Fintype.prod_eq_single (0 : ZMod (Function.minimalPeriod (g • ·) q.out)) _]
-      · simp [ite_eq_left, ZMod.cast_zero, zpow_zero, one_mul, mul_assoc]
+      · simp [ZMod.cast_zero, one_mul, mul_assoc]
       · intro k hk
         simp only [ite_eq_right hk, inv_mul_cancel]
         exact map_one ϕ

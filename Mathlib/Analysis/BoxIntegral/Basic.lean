@@ -336,7 +336,7 @@ theorem Integrable.of_smul {c : ℝ} (hf : Integrable I l (c • f) vol) (hc : c
 
 @[simp]
 theorem integral_smul (c : ℝ) : integral I l (fun x => c • f x) vol = c • integral I l f vol := by
-  rcases eq_or_ne c 0 with (rfl | hc); · simp [zero_smul, integral_zero]
+  rcases eq_or_ne c 0 with (rfl | hc); · simp [zero_smul]
   by_cases hf : Integrable I l f vol
   · exact (hf.hasIntegral.smul c).integral_eq
   · have : ¬Integrable I l (fun x => c • f x) vol := mt (fun h => h.of_smul hc) hf

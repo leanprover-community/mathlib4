@@ -190,7 +190,7 @@ lemma δ_succ_nonDegenerateEquiv (j : Fin (p + 1)) :
   · exact stdSimplex.objEquiv.injective SimplexCategory.δ_comp_σ_succ
   · dsimp
     rw [stdSimplex.δ_objMk₁_of_le _ _ (by simp)]
-    simp [Fin.succ_castSucc, Fin.castPred_castSucc]
+    simp only [Fin.succ_castSucc, Fin.castPred_castSucc]
 
 lemma ofSimplex_codimOneSimplex (j : Fin p) :
     Subcomplex.ofSimplex (codimOneSimplex.{u} j.succ.castSucc).val =

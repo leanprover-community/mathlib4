@@ -76,12 +76,12 @@ theorem changeOriginSeriesTerm_apply (k l : ℕ) (s : Finset (Fin (k + l))) (hs 
 @[simp]
 theorem norm_changeOriginSeriesTerm (k l : ℕ) (s : Finset (Fin (k + l))) (hs : s.card = l) :
     ‖p.changeOriginSeriesTerm k l s hs‖ = ‖p (k + l)‖ := by
-  simp [changeOriginSeriesTerm, LinearIsometryEquiv.norm_map]
+  simp [changeOriginSeriesTerm]
 
 @[simp]
 theorem nnNorm_changeOriginSeriesTerm (k l : ℕ) (s : Finset (Fin (k + l))) (hs : s.card = l) :
     ‖p.changeOriginSeriesTerm k l s hs‖₊ = ‖p (k + l)‖₊ := by
-  simp [changeOriginSeriesTerm, LinearIsometryEquiv.nnNorm_map]
+  simp [changeOriginSeriesTerm]
 
 @[deprecated (since := "2026-10-31")]
 alias nnnorm_changeOriginSeriesTerm := nnNorm_changeOriginSeriesTerm

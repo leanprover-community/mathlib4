@@ -697,7 +697,7 @@ theorem measure_univ_of_isMulLeftInvariant [WeaklyLocallyCompactSpace G] [Noncom
       apply IsClosed.union IH (Kclosed.smul (g (L n)))
   have M : ∀ n, μ (L n) = (n + 1 : ℕ) * μ K := fun n ↦ by
     induction n with
-    | zero => simp [L, one_mul, Nat.cast_one, iterate_zero, id, Nat.zero_add]
+    | zero => simp [L, one_mul, Nat.cast_one, iterate_zero, id]
     | succ n IH =>
       calc
         μ (L (n + 1)) = μ (L n) + μ (g (L n) • K) := by

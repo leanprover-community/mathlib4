@@ -303,7 +303,7 @@ def prod {α ι ι'} (l : Line α ι) (l' : Line α ι') : Line α (ι ⊕ ι') 
 theorem apply_def (l : Line α ι) (x : α) : l x = fun i => (l.idxFun i).getD x := rfl
 
 theorem apply_none {α ι} (l : Line α ι) (x : α) (i : ι) (h : l.idxFun i = none) : l x i = x := by
-  simp [Option.getD_none, h, l.apply_def]
+  simp [Option.getD_none, h]
 
 lemma apply_some (h : l.idxFun i = some a) : l x i = a := by simp [h]
 

@@ -188,7 +188,7 @@ instance (priority := 100) OrderIsoClass.tosSupHomClass [CompleteLattice α]
     [CompleteLattice β] [OrderIsoClass F α β] : sSupHomClass F α β where
   map_sSup := fun f s =>
     eq_of_forall_ge_iff fun c => by
-      simp [← le_map_inv_iff, sSup_le_iff, Set.forall_mem_image]
+      simp [← le_map_inv_iff, sSup_le_iff]
 
 -- See note [lower instance priority]
 instance (priority := 100) OrderIsoClass.toCompleteLatticeHomClass [CompleteLattice α]
@@ -680,8 +680,8 @@ def sSupHom.setImage (f : α → β) : sSupHom (Set α) (Set β) where
 def Equiv.toOrderIsoSet (e : α ≃ β) : Set α ≃o Set β where
   toFun s := e '' s
   invFun s := e.symm '' s
-  left_inv s := by simp [← image_comp, Equiv.symm_comp_self, id, image_id']
-  right_inv s := by simp [← image_comp, Equiv.self_comp_symm, id, image_id']
+  left_inv s := by simp [← image_comp, image_id']
+  right_inv s := by simp [← image_comp, image_id']
   map_rel_iff' :=
     ⟨fun h => by simpa using @monotone_image _ _ e.symm _ _ h, fun h => monotone_image h⟩
 

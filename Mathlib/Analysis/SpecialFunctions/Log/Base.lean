@@ -141,7 +141,7 @@ theorem rpow_logb_eq_abs (hx : x ≠ 0) : b ^ logb b x = |x| := by
   apply log_injOn_pos
   · simp only [Set.mem_Ioi]
     apply rpow_pos_of_pos b_pos
-  · simp [abs_pos, mem_Ioi, Ne, hx, not_false_iff]
+  · simp [abs_pos, mem_Ioi, Ne, hx]
   rw [log_rpow b_pos, logb, log_abs]
   field [log_ne_zero_of_pos_of_ne_one b_pos b_ne_one]
 

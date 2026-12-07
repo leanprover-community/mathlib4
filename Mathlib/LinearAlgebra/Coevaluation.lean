@@ -53,7 +53,7 @@ theorem coevaluation_apply_one :
       ∑ i : Basis.ofVectorSpaceIndex K V, bV i ⊗ₜ[K] bV.coord i := by
   simp only [coevaluation]
   rw [(Basis.singleton Unit K).constr_apply_fintype K]
-  simp [Fintype.univ_punit, Finset.sum_const, one_smul, Basis.singleton_repr,
+  simp [Finset.sum_const, one_smul, Basis.singleton_repr,
     Basis.equivFun_apply, Basis.coe_ofVectorSpace, Finset.card_singleton]
 
 open TensorProduct
@@ -75,7 +75,7 @@ theorem contractLeft_assoc_coevaluation :
   rw [TensorProduct.tmul_sum, map_sum]; simp only [assoc_symm_tmul]
   rw [map_sum]; simp only [LinearMap.rTensor_tmul, contractLeft_apply]
   simp only [Basis.coe_dualBasis, Basis.coord_apply, Basis.repr_self_apply, TensorProduct.ite_tmul]
-  rw [Finset.sum_ite_eq']; simp [Finset.mem_univ, ite_true]
+  rw [Finset.sum_ite_eq']; simp [Finset.mem_univ]
 
 /-- This lemma corresponds to one of the coherence laws for duals in rigid categories, see
   `CategoryTheory.Monoidal.Rigid`. -/
@@ -93,6 +93,6 @@ theorem contractLeft_assoc_coevaluation' :
   rw [TensorProduct.sum_tmul, map_sum]; simp only [assoc_tmul]
   rw [map_sum]; simp only [LinearMap.lTensor_tmul, contractLeft_apply]
   simp only [Basis.coord_apply, Basis.repr_self_apply, TensorProduct.tmul_ite]
-  rw [Finset.sum_ite_eq]; simp [Finset.mem_univ, ite_true]
+  rw [Finset.sum_ite_eq]; simp [Finset.mem_univ]
 
 end coevaluation

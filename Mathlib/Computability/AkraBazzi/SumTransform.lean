@@ -133,7 +133,7 @@ lemma eventually_b_le_r : ∀ᶠ (n : ℕ) in atTop, ∀ i, (b i : ℝ) * n - (n
   rw [sub_le_iff_le_add, add_comm, ← sub_le_iff_le_add]
   calc (b i : ℝ) * n - r i n
     _ = ‖b i * n‖ - ‖(r i n : ℝ)‖ := by
-      simp [norm_mul, RCLike.norm_natCast, Real.norm_of_nonneg h₁]
+      simp [norm_mul, Real.norm_of_nonneg h₁]
     _ ≤ ‖(b i * n : ℝ) - r i n‖ := norm_sub_norm_le _ _
     _ = ‖(r i n : ℝ) - b i * n‖ := norm_sub_rev _ _
     _ ≤ n / log n ^ 2 := hn i

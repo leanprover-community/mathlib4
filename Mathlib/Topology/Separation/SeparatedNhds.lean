@@ -104,7 +104,7 @@ theorem hasSeparatingCovers_iff_separatedNhds {s t : Set X} :
 
 theorem Set.hasSeparatingCover_empty_left (s : Set X) : HasSeparatingCover ∅ s :=
   ⟨fun _ ↦ ∅, empty_subset (⋃ _, ∅),
-   fun _ ↦ ⟨isOpen_empty, by simp [closure_empty, empty_disjoint]⟩⟩
+   fun _ ↦ ⟨isOpen_empty, by simp [empty_disjoint]⟩⟩
 
 theorem Set.hasSeparatingCover_empty_right (s : Set X) : HasSeparatingCover s ∅ :=
   ⟨fun _ ↦ univ, (subset_univ s).trans univ.iUnion_const.symm.subset,

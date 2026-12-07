@@ -208,7 +208,7 @@ variable [PartialOrder α] [CanonicallyOrderedMul α] {a b : α}
 
 @[to_additive (attr := simp) add_pos_iff]
 theorem one_lt_mul_iff : 1 < a * b ↔ 1 < a ∨ 1 < b := by
-  simp [one_lt_iff_ne_one, Ne, mul_eq_one, not_and_or]
+  simp only [one_lt_iff_ne_one, Ne, mul_eq_one, not_and_or]
 
 end PartialOrder
 

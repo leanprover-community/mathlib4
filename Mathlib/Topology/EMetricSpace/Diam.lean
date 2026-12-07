@@ -42,7 +42,7 @@ theorem ediam_le_iff {d : ℝ≥0∞} : ediam s ≤ d ↔ ∀ x ∈ s, ∀ y ∈
 
 theorem ediam_image_le_iff {d : ℝ≥0∞} {f : α → X} {s : Set α} :
     ediam (f '' s) ≤ d ↔ ∀ x ∈ s, ∀ y ∈ s, edist (f x) (f y) ≤ d := by
-  simp [ediam_le_iff, forall_mem_image]
+  simp [ediam_le_iff]
 
 theorem edist_le_of_ediam_le {d} (hx : x ∈ s) (hy : y ∈ s) (hd : ediam s ≤ d) : edist x y ≤ d :=
   ediam_le_iff.1 hd x hx y hy
@@ -85,7 +85,7 @@ theorem ediam_insert : ediam (insert x s) = max (⨆ y ∈ s, edist x y) (ediam 
 theorem ediam_pair : ediam {x, y} = edist x y := by simp [ediam_insert]
 
 theorem ediam_triple : ediam {x, y, z} = max (max (edist x y) (edist x z)) (edist y z) := by
-  simp [ediam_insert, iSup_insert, iSup_singleton, ediam_singleton, max_zero]
+  simp only [ediam_insert, iSup_insert, iSup_singleton, ediam_singleton, max_zero]
 
 /-- The extended diameter is monotonous with respect to inclusion -/
 @[gcongr]

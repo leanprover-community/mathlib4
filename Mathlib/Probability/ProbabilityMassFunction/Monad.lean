@@ -194,7 +194,7 @@ def bindOnSupport (p : PMF α) (f : ∀ a ∈ p.support, PMF β) : PMF β :=
     refine tsum_comm.trans (_root_.trans (tsum_congr fun a => ?_) p.tsum_coe)
     simp_rw [ENNReal.tsum_mul_left]
     split_ifs with h
-    · simp [h, zero_mul]
+    · simp [h]
     · rw [(f a h).tsum_coe, mul_one])⟩
 
 variable {p : PMF α} (f : ∀ a ∈ p.support, PMF β)

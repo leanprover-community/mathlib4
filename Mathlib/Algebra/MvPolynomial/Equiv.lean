@@ -435,7 +435,7 @@ lemma optionEquivLeft_X_none : optionEquivLeft R S₁ (X none) = Polynomial.X :=
 
 @[simp]
 lemma optionEquivLeft_C (r : R) : optionEquivLeft R S₁ (C r) = Polynomial.C (C r) := by
-  simp [optionEquivLeft_apply, aeval_C, Polynomial.algebraMap_apply, algebraMap_eq]
+  simp [optionEquivLeft_apply, Polynomial.algebraMap_apply, algebraMap_eq]
 
 theorem optionEquivLeft_monomial (m : Option S₁ →₀ ℕ) (r : R) :
     optionEquivLeft R S₁ (monomial m r) = .monomial (m none) (monomial m.some r) := by
@@ -595,7 +595,7 @@ lemma optionEquivRight_X_none : optionEquivRight R S₁ (X none) = C Polynomial.
   simp [optionEquivRight_apply, aeval_X]
 
 lemma optionEquivRight_C (r : R) : optionEquivRight R S₁ (C r) = C (Polynomial.C r) := by
-  simp [optionEquivRight_apply, aeval_C, algebraMap_apply, Polynomial.algebraMap_eq]
+  simp [optionEquivRight_apply, algebraMap_apply, Polynomial.algebraMap_eq]
 
 variable (n : ℕ)
 
@@ -656,7 +656,7 @@ theorem finSuccEquiv_coeff_coeff (m : Fin n →₀ ℕ) (f : MvPolynomial (Fin (
         Finsupp.prod_pow] using! coeff_monomial m m (1 : R)
     · simp only [hjmi, ite_false]
       obtain hij | rfl := ne_or_eq i (j 0)
-      · simp [hij, ite_false, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+      · simp [hij, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
       simp only [ite_true]
       have hmj : m ≠ j.tail := by
         rintro rfl

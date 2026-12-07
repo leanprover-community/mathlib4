@@ -327,7 +327,7 @@ theorem LinearOrderedCommGroup.tendsto_nhds {x : Filter β} {a : α} :
 @[to_additive]
 theorem eventually_mabs_div_lt (a : α) {ε : α} (hε : 1 < ε) : ∀ᶠ x in 𝓝 a, |x / a|ₘ < ε :=
   (nhds_eq_iInf_mabs_div a).symm ▸
-    mem_iInf_of_mem ε (mem_iInf_of_mem hε <| by simp [mabs_div_comm, mem_principal_self])
+    mem_iInf_of_mem ε (mem_iInf_of_mem hε <| by simp [mabs_div_comm])
 
 /-- In a linearly ordered commutative group with the order topology,
 if `f` tends to `C` and `g` tends to `atTop` then `f * g` tends to `atTop`. -/

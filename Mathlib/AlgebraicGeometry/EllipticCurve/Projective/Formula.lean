@@ -712,7 +712,7 @@ lemma addY_smul (P Q : Fin 3 → R) (u v : R) :
   ring1
 
 lemma addY_self (P : Fin 3 → R) : W'.addY P P = 0 := by
-  simp [addY, negY_eq, negAddY_self, addX_self, addZ_self, neg_zero, mul_zero, sub_zero]
+  simp [addY, negY_eq, negAddY_self, addX_self, addZ_self, neg_zero, mul_zero]
 
 lemma addY_of_Z_eq_zero_left [NoZeroDivisors R] {P Q : Fin 3 → R} (hP : W'.Equation P)
     (hPz : P z = 0) : W'.addY P Q = P y ^ 2 * Q z * Q y := by

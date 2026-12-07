@@ -43,7 +43,7 @@ def Isometry [PseudoEMetricSpace α] [PseudoEMetricSpace β] (f : α → β) : P
 distances. -/
 theorem isometry_iff_nnDist_eq [PseudoMetricSpace α] [PseudoMetricSpace β] {f : α → β} :
     Isometry f ↔ ∀ x y, nnDist (f x) (f y) = nnDist x y := by
-  simp [Isometry, eDist_nnDist, ENNReal.coe_inj]
+  simp only [Isometry, eDist_nnDist, ENNReal.coe_inj]
 
 @[deprecated (since := "2026-11-07")] alias isometry_iff_nndist_eq := isometry_iff_nnDist_eq
 
@@ -85,7 +85,7 @@ theorem lipschitzWith (h : Isometry f) : LipschitzWith 1 f :=
 @[deprecated (since := "2026-08-16")] alias lipschitz := lipschitzWith
 
 theorem antilipschitzWith (h : Isometry f) : AntilipschitzWith 1 f := fun x y => by
-  simp [h x y, ENNReal.coe_one, one_mul, le_refl]
+  simp [h x y, ENNReal.coe_one, one_mul]
 
 @[deprecated (since := "2026-08-16")] alias antilipschitz := antilipschitzWith
 
@@ -166,7 +166,7 @@ theorem preimage_eball (h : Isometry f) (x : α) (r : ℝ≥0∞) :
 
 /-- Isometries preserve the diameter in pseudoemetric spaces. -/
 theorem ediam_image (hf : Isometry f) (s : Set α) : Metric.ediam (f '' s) = Metric.ediam s :=
-  eq_of_forall_ge_iff fun d => by simp [Metric.ediam_le_iff, forall_mem_image, hf.edist_eq]
+  eq_of_forall_ge_iff fun d => by simp [Metric.ediam_le_iff, hf.edist_eq]
 
 theorem ediam_range (hf : Isometry f) : Metric.ediam (range f) = Metric.ediam (univ : Set α) := by
   rw [← image_univ]

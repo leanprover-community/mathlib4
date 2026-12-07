@@ -64,7 +64,7 @@ theorem sum_range_by_parts :
   · simp [hn]
   · simp only [range_eq_Ico]
     rw [sum_Ico_by_parts f g (Nat.pos_of_ne_zero hn), sum_range_zero, smul_zero, sub_zero]
-    simp [← range_eq_Ico]
+    simp
 
 /-- **Summation by parts** for ranges, differencing the second (module) factor instead of the
 first: the mirror image of `sum_range_by_parts`. -/

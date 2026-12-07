@@ -947,7 +947,7 @@ theorem equalizerComparison_comp_π [HasEqualizer f g] [HasEqualizer (G.map f) (
 theorem map_lift_equalizerComparison [HasEqualizer f g] [HasEqualizer (G.map f) (G.map g)] {Z : C}
     {h : Z ⟶ X} (w : h ≫ f = h ≫ g) :
     G.map (equalizer.lift h w) ≫ equalizerComparison f g G =
-      equalizer.lift (G.map h) (by simp [← G.map_comp, w]) := by
+      equalizer.lift (G.map h) (by simp only [← G.map_comp, w]) := by
   apply equalizer.hom_ext
   simp [← G.map_comp]
 

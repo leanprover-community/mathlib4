@@ -289,7 +289,7 @@ theorem natDegree_map_eq_of_injective {f : R →+* S} (hf : Function.Injective f
 
 theorem leadingCoeff_map_of_injective {f : R →+* S} (hf : Function.Injective f)
     (p : Polynomial R) : (p.map f).leadingCoeff = f p.leadingCoeff := by
-  simp [leadingCoeff, natDegree_map_eq_of_injective hf, coeff_map]
+  simp only [leadingCoeff, natDegree_map_eq_of_injective hf, coeff_map]
 
 theorem nextCoeff_map {f : R →+* S} (hf : Function.Injective f) (p : Polynomial R) :
     (p.map f).nextCoeff = f p.nextCoeff := by

@@ -222,7 +222,7 @@ theorem clog_one_right (b : ℕ) : clog b (1 : R) = 0 := by
 theorem clog_zero_left (r : R) : clog 0 r = 0 := by
   by_cases hr : 1 ≤ r
   · simp [clog, Nat.clog_zero_left, Nat.cast_zero, Nat.log_zero_left, neg_zero, ite_self]
-  · simp [clog, hr, ite_eq_right_of_eq_false, Nat.log_zero_left, Nat.cast_zero, neg_zero]
+  · simp [clog, hr, Nat.log_zero_left, Nat.cast_zero, neg_zero]
 
 @[simp]
 theorem clog_one_left (r : R) : clog 1 r = 0 := by

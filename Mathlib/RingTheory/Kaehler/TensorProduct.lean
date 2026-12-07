@@ -120,7 +120,7 @@ lemma map_liftBaseChange_smul [h : Algebra.IsPushout R S A B] (b : B) (x) :
   | tmul a =>
     induction x
     · simp [smul_comm]
-    · simp [map_add, smul_add, *]
+    · simp only [map_add, smul_add, *]
 
 /-- (Implementation).
 The `S`-derivation `B = S ⊗[R] A` to `S ⊗[R] Ω[A⁄R]` sending `a ⊗ b` to `a ⊗ d b`. -/
@@ -174,7 +174,7 @@ lemma tensorKaehlerEquiv_left_inv [Algebra.IsPushout R S A B] :
       LinearMap.id_coe, id_eq, derivationTensorProduct_algebraMap]
     rw [smul_comm, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
     rfl
-  · simp [map_add, TensorProduct.tmul_add, *]
+  · simp only [map_add, TensorProduct.tmul_add, *]
 
 /-- The canonical isomorphism `(S ⊗[R] Ω[A⁄R]) ≃ₗ[S] Ω[B⁄S]` for `B = S ⊗[R] A`.
 Also see `KaehlerDifferential.tensorKaehlerEquiv` for the version with `B ⊗[A] Ω[A⁄R]`. -/
@@ -198,7 +198,7 @@ def tensorKaehlerEquivBase [h : Algebra.IsPushout R S A B] :
           derivationTensorProduct_algebraMap, LinearMap.liftBaseChange_tmul,
           LinearMap.coe_restrictScalars, map_D, one_smul]
       · -- We use the specialized version of `map_smul` here for performance.
-        simp [Derivation.map_smul, LinearMap.map_smul, *, smul_comm x]
+        simp [Derivation.map_smul, *, smul_comm x]
       · simp [map_add, smul_add, *]
 
 @[simp]

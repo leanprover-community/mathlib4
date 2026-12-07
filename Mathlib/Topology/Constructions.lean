@@ -684,7 +684,7 @@ lemma isClosed_preimage_val {s t : Set X} : IsClosed (s ↓∩ t) ↔ s ∩ clos
 
 theorem frontier_inter_open_inter {s t : Set X} (ht : IsOpen t) :
     frontier (s ∩ t) ∩ t = frontier s ∩ t := by
-  simp [Set.inter_comm _ t, ← Subtype.preimage_coe_eq_preimage_coe_iff,
+  simp only [Set.inter_comm _ t, ← Subtype.preimage_coe_eq_preimage_coe_iff,
     ht.isOpenMap_subtypeVal.preimage_frontier_eq_frontier_preimage continuous_subtypeVal,
     Subtype.preimage_coe_self_inter]
 
@@ -1120,7 +1120,7 @@ theorem isOpen_pi_iff {s : Set (∀ a, A a)} :
         simp_rw [ite_eq_right hi]
         exact ⟨Subset.rfl, isOpen_univ, mem_univ _⟩
     · rw [← univ_pi_ite]
-      simp [← ite_and, ← Finset.mem_coe, and_self_iff, univ_pi_ite, h2]
+      simp only [← ite_and, ← Finset.mem_coe, and_self_iff, univ_pi_ite, h2]
 
 theorem isOpen_pi_iff' [Finite ι] {s : Set (∀ a, A a)} :
     IsOpen s ↔

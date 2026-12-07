@@ -266,11 +266,11 @@ protected theorem compl_bot : (⊥ : UpperSet α).compl = ⊥ :=
 
 @[to_dual (attr := simp)]
 protected theorem compl_sSup (S : Set (UpperSet α)) : (sSup S).compl = ⨆ s ∈ S, UpperSet.compl s :=
-  LowerSet.ext <| by simp [coe_compl, coe_sSup, compl_iInter₂, LowerSet.coe_iSup₂]
+  LowerSet.ext <| by simp [coe_compl, coe_sSup]
 
 @[to_dual (attr := simp)]
 protected theorem compl_sInf (S : Set (UpperSet α)) : (sInf S).compl = ⨅ s ∈ S, UpperSet.compl s :=
-  LowerSet.ext <| by simp [coe_compl, coe_sInf, compl_iUnion₂, LowerSet.coe_iInf₂]
+  LowerSet.ext <| by simp [coe_compl, coe_sInf]
 
 @[to_dual (attr := simp)]
 protected theorem compl_iSup (f : ι → UpperSet α) : (⨆ i, f i).compl = ⨆ i, (f i).compl :=

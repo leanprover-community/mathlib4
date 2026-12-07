@@ -82,7 +82,7 @@ lemma ball_dynEntourage_mem_nhds [UniformSpace X] (h : Continuous T)
   have : (dynEntourage T U n).ball x
       = ⋂ k : Ico 0 n, T^[(k : ℕ)] ⁻¹' U.ball (T^[(k : ℕ)] x) := by
     ext y
-    simp [mem_ball_dynEntourage, mem_iInter, Subtype.forall, mem_Ico, Nat.zero_le, true_and,
+    simp only [mem_ball_dynEntourage, mem_iInter, Subtype.forall, mem_Ico, Nat.zero_le, true_and,
       mem_preimage]
   rw [this, Filter.iInter_mem, Subtype.forall]
   intro k _

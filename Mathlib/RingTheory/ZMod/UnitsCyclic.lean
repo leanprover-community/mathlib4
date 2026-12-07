@@ -420,12 +420,12 @@ theorem isComplement'_zpowers_unitFive_neg_one (n : ℕ) :
       (Subgroup.zpowers (-1 : (ZMod (2 ^ n))ˣ)) := by
   refine Subgroup.isComplement'_of_card_mul_and_disjoint ?_ (disjoint_zpowers_unitFive_neg_one _)
   match n with
-  | 0 => simp [Nat.pow_zero, Nat.card_unique]
+  | 0 => simp only [Nat.pow_zero, Nat.card_unique]
   | 1 =>
     have : Subsingleton (ZMod (2 ^ 1))ˣ := by
       rw [pow_one]
       infer_instance
-    simp [Nat.card_unique]
+    simp only [Nat.card_unique]
   | n + 2 =>
     have : Nontrivial (ZMod (2 ^ (n + 2))) := ZMod.nontrivial_iff.mpr (by grind)
     rw [Nat.card_zpowers, Nat.card_zpowers, orderOf_unitFive, Units.orderOf_neg_one,

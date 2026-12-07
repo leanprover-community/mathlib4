@@ -104,7 +104,7 @@ lemma complete_distinguished_essImageDistTriang_morphism
   simp only [assoc] at comm₃
   obtain ⟨φ, hφ₁, hφ₂⟩ := H T₁' T₂' hT₁' hT₂' (e₁.inv.hom₁ ≫ a ≫ e₂.hom.hom₁)
     (e₁.inv.hom₂ ≫ b ≫ e₂.hom.hom₂)
-    (by simp [assoc, ← comm₁', ← reassoc_of% fac, ← reassoc_of% comm₁])
+    (by simp only [assoc, ← comm₁', ← reassoc_of% fac, ← reassoc_of% comm₁])
   have h₂ := φ.comm₂
   have h₃ := φ.comm₃
   dsimp at h₂ h₃

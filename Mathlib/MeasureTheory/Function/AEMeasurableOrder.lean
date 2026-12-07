@@ -81,7 +81,7 @@ theorem MeasureTheory.aemeasurable_of_exist_almost_disjoint_supersets {β : Type
     · intro i
       by_cases H : x ∈ u' i
       swap
-      · simp [H, le_top, not_false_iff, piecewise_eq_of_notMem]
+      · simp [H, le_top, piecewise_eq_of_notMem]
       simp only [H, piecewise_eq_of_mem]
       contrapose! hx
       obtain ⟨r, ⟨xr, rq⟩, rs⟩ : ∃ r, r ∈ Ioo (i : β) (f x) ∩ s :=

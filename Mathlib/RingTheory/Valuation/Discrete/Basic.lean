@@ -377,7 +377,7 @@ theorem Uniformizer.is_generator (π : Uniformizer v) :
       have hn : Not (IsUnit x) := fun h ↦
         (maximalIdeal.isMaximal _).ne_top (eq_top_of_isUnit_mem _ hx h)
       replace hn : n ≠ 0 := fun h ↦ by
-        simp [hu, h, pow_zero, one_mul, Units.isUnit, not_true] at hn
+        simp [hu, h, pow_zero, one_mul, Units.isUnit] at hn
       simp [Ideal.mem_span_singleton, hu, dvd_pow_self _ hn]
 
 theorem IsUniformizer.is_generator {π : v.valuationSubring} (hπ : IsUniformizer v π) :

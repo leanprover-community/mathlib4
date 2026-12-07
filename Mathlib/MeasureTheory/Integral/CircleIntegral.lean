@@ -88,7 +88,7 @@ open Complex MeasureTheory TopologicalSpace Metric Function Set Filter Asymptoti
 theorem range_circleMap (c : ℂ) (R : ℝ) : range (circleMap c R) = sphere c |R| :=
   calc
     range (circleMap c R) = c +ᵥ R • range fun θ : ℝ => exp (θ * I) := by
-      simp +unfoldPartialApp [← image_vadd, ← image_smul, ← range_comp,
+      simp +unfoldPartialApp only [← image_vadd, ← image_smul, ← range_comp,
         vadd_eq_add, circleMap, comp_def, real_smul]
     _ = sphere c |R| := by
       rw [range_exp_mul_I, smul_sphere R 0 zero_le_one]
@@ -514,17 +514,17 @@ theorem integral_undef {f : ℂ → E} {c : ℂ} {R : ℝ} (hf : ¬CircleIntegra
 theorem integral_add {f g : ℂ → E} {c : ℂ} {R : ℝ} (hf : CircleIntegrable f c R)
     (hg : CircleIntegrable g c R) :
     (∮ z in C(c, R), f z + g z) = (∮ z in C(c, R), f z) + (∮ z in C(c, R), g z) := by
-  simp [circleIntegral, smul_add, intervalIntegral.integral_add hf.out hg.out]
+  simp only [circleIntegral, smul_add, intervalIntegral.integral_add hf.out hg.out]
 
 theorem integral_sub {f g : ℂ → E} {c : ℂ} {R : ℝ} (hf : CircleIntegrable f c R)
     (hg : CircleIntegrable g c R) :
     (∮ z in C(c, R), f z - g z) = (∮ z in C(c, R), f z) - ∮ z in C(c, R), g z := by
-  simp [circleIntegral, smul_sub, intervalIntegral.integral_sub hf.out hg.out]
+  simp only [circleIntegral, smul_sub, intervalIntegral.integral_sub hf.out hg.out]
 
 theorem integral_fun_sum {ι : Type*} {s : Finset ι} {f : ι → ℂ → E} {c : ℂ} {R : ℝ}
     (h : ∀ i ∈ s, CircleIntegrable (f i) c R) :
     (∮ z in C(c, R), ∑ i ∈ s, f i z) = ∑ i ∈ s, ∮ z in C(c, R), f i z := by
-  simp [circleIntegral, Finset.smul_sum,
+  simp only [circleIntegral, Finset.smul_sum,
     intervalIntegral.integral_finsetSum fun i hi ↦ (h i hi).out]
 
 theorem norm_integral_le_of_norm_le_const' {f : ℂ → E} {c : ℂ} {R C : ℝ}

@@ -399,7 +399,7 @@ theorem lift_sum {ι : Type u} (f : ι → Cardinal.{v}) :
 theorem sum_nat_eq_add_sum_succ (f : ℕ → Cardinal.{u}) :
     Cardinal.sum f = f 0 + Cardinal.sum fun i => f (i + 1) := by
   refine (Equiv.sigmaNatSucc fun i => Quotient.out (f i)).cardinal_eq.trans ?_
-  simp [mk_sum, mk_out, lift_id, mk_sigma]
+  simp [mk_sum, mk_out, mk_sigma]
 
 /-! ### Indexed cardinal `prod` -/
 

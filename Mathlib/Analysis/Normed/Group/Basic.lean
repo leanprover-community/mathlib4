@@ -1084,7 +1084,7 @@ theorem preimage_mul_closedBall (a b : E) (r : ℝ) :
 @[to_additive (attr := simp)]
 theorem preimage_mul_sphere (a b : E) (r : ℝ) : (b * ·) ⁻¹' sphere a r = sphere (a / b) r := by
   ext c
-  simp [Set.mem_preimage, mem_sphere_iff_norm', div_div_eq_mul_div, mul_comm]
+  simp only [Set.mem_preimage, mem_sphere_iff_norm', div_div_eq_mul_div, mul_comm]
 
 @[to_additive]
 theorem pow_mem_closedBall {n : ℕ} (h : a ∈ closedBall b r) :

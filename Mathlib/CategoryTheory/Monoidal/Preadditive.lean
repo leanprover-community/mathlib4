@@ -96,12 +96,12 @@ theorem monoidalPreadditive_of_faithful {D} [Category* D] [Preadditive D] [Monoi
     whiskerLeft_add := by
       intros
       apply F.map_injective
-      simp [Functor.Monoidal.map_whiskerLeft, Functor.map_add, Preadditive.comp_add,
+      simp only [Functor.Monoidal.map_whiskerLeft, Functor.map_add, Preadditive.comp_add,
         Preadditive.add_comp, MonoidalPreadditive.whiskerLeft_add]
     add_whiskerRight := by
       intros
       apply F.map_injective
-      simp [Functor.Monoidal.map_whiskerRight, Functor.map_add, Preadditive.comp_add,
+      simp only [Functor.Monoidal.map_whiskerRight, Functor.map_add, Preadditive.comp_add,
         Preadditive.add_comp, MonoidalPreadditive.add_whiskerRight] }
 
 theorem whiskerLeft_sum (P : C) {Q R : C} {J : Type*} (s : Finset J) (g : J → (Q ⟶ R)) :
@@ -132,7 +132,7 @@ instance (X : C) : PreservesFiniteBiproducts (tensorLeft X) where
         { preserves := fun {b} i => ⟨isBilimitOfTotal _ (by
             dsimp
             simp_rw [← id_tensorHom]
-            simp [tensorHom_comp_tensorHom, Category.comp_id, ← tensor_sum, ← id_tensorHom_id,
+            simp only [tensorHom_comp_tensorHom, Category.comp_id, ← tensor_sum, ← id_tensorHom_id,
               IsBilimit.total i])⟩ } }
 
 set_option backward.defeqAttrib.useBackward true in
@@ -144,7 +144,7 @@ instance (X : C) : PreservesFiniteBiproducts (tensorRight X) where
         { preserves := fun {b} i => ⟨isBilimitOfTotal _ (by
             dsimp
             simp_rw [← tensorHom_id]
-            simp [tensorHom_comp_tensorHom, Category.comp_id, ← sum_tensor, ← id_tensorHom_id,
+            simp only [tensorHom_comp_tensorHom, Category.comp_id, ← sum_tensor, ← id_tensorHom_id,
                IsBilimit.total i])⟩ } }
 
 variable [HasFiniteBiproducts C]

@@ -587,7 +587,7 @@ theorem MemLp.eNorm_rpow_div {f : α → ε} (hf : MemLp f p μ)
       simpa only [ENNReal.toReal_zero] using hfrpow
     by_cases p_zero : p = 0
     · subst p
-      simp [ENNReal.zero_div, eLpNorm_exponent_zero hfrpow_zero,
+      simp only [ENNReal.zero_div, eLpNorm_exponent_zero hfrpow_zero,
         ENNReal.zero_lt_top]
     rw [ENNReal.div_zero p_zero]
     simpa only [ENNReal.rpow_zero, eLpNorm_exponent_top] using
@@ -825,7 +825,7 @@ theorem compLp_zero (hg : LipschitzWith c g) (g0 : g 0 = 0) : hg.compLp g0 (0 : 
   rw [Lp.eq_zero_iff_ae_eq_zero]
   apply (coeFn_compLp _ _ _).trans
   filter_upwards [Lp.coeFn_zero E p μ] with _ ha
-  simp [ha, g0, Function.comp_apply, Pi.zero_apply]
+  simp only [ha, g0, Function.comp_apply, Pi.zero_apply]
 
 theorem norm_compLp_sub_le (hg : LipschitzWith c g) (g0 : g 0 = 0) (f f' : Lp E p μ) :
     ‖hg.compLp g0 f - hg.compLp g0 f'‖ ≤ c * ‖f - f'‖ := by
@@ -924,12 +924,12 @@ variable (μ p)
     filter_upwards [Lp.coeFn_add f g, coeFn_compLp L (f + g), coeFn_compLp L f,
       coeFn_compLp L g, Lp.coeFn_add (L.compLp f) (L.compLp g)]
     intro a ha1 ha2 ha3 ha4 ha5
-    simp [ha1, ha2, ha3, ha4, ha5, map_add, Pi.add_apply]
+    simp only [ha1, ha2, ha3, ha4, ha5, map_add, Pi.add_apply]
   map_smul' c f := by
     ext1
     filter_upwards [Lp.coeFn_smul c f, coeFn_compLp L (c • f), Lp.coeFn_smul (σ c) (L.compLp f),
       coeFn_compLp L f] with _ ha1 ha2 ha3 ha4
-    simp [ha1, ha2, ha3, ha4, Pi.smul_apply, map_smulₛₗ]
+    simp only [ha1, ha2, ha3, ha4, Pi.smul_apply, map_smulₛₗ]
 
 /-- Composing `f : Lp E p μ` with `L : E →L[𝕜] F`, seen as a continuous `𝕜`-linear map on
 `Lp E p μ`. See also the similar

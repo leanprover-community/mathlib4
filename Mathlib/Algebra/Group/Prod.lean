@@ -166,7 +166,7 @@ instance [RightCancelMonoid M] [RightCancelMonoid N] : RightCancelMonoid (M × N
 
 @[to_additive]
 instance [CancelMonoid M] [CancelMonoid N] : CancelMonoid (M × N) :=
-  { mul_right_cancel _ _ := by simp [mul_left_inj, imp_self, forall_const] }
+  { mul_right_cancel _ _ := by simp [mul_left_inj, imp_self] }
 
 @[to_additive]
 instance instCommMonoid [CommMonoid M] [CommMonoid N] : CommMonoid (M × N) :=
@@ -670,7 +670,7 @@ Used mainly to define the natural topology of `αˣ`. -/
 def embedProduct (α : Type*) [Monoid α] : αˣ →* α × αᵐᵒᵖ where
   toFun x := ⟨x, op ↑x⁻¹⟩
   map_one' := by
-    simp [inv_one, Units.val_one, op_one, Prod.mk_eq_one, and_self_iff]
+    simp [inv_one, Units.val_one, op_one, Prod.mk_eq_one]
   map_mul' x y := by simp [mul_inv_rev, op_mul, Units.val_mul, Prod.mk_mul_mk]
 
 @[to_additive]

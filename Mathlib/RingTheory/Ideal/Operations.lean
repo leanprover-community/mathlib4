@@ -880,7 +880,7 @@ theorem IsRadical.inf (hI : IsRadical I) (hJ : IsRadical J) : IsRadical (I ⊓ J
   rw [IsRadical, radical_inf]; exact inf_le_inf hI hJ
 
 lemma isRadical_bot_iff : (⊥ : Ideal R).IsRadical ↔ IsReduced R := by
-  simp [IsRadical, le_iff_mem_imp_mem, Ideal.mem_radical_iff, Ideal.mem_bot,
+  simp [IsRadical, le_iff_mem_imp_mem, Ideal.mem_radical_iff,
     forall_exists_index, isReduced_iff, IsNilpotent]
 
 lemma isRadical_bot [IsReduced R] : (⊥ : Ideal R).IsRadical := by rwa [isRadical_bot_iff]

@@ -401,7 +401,7 @@ theorem neg_apply (f : NormedAddGroupHom V₁ V₂) (v : V₁) :
   rfl
 
 theorem opNorm_neg (f : NormedAddGroupHom V₁ V₂) : ‖-f‖ = ‖f‖ := by
-  simp [norm_def, coe_neg, norm_neg, Pi.neg_apply]
+  simp [norm_def, norm_neg]
 
 /-! ### Subtraction of normed group homs -/
 
@@ -591,8 +591,8 @@ def compHom : NormedAddGroupHom V₂ V₃ →+ NormedAddGroupHom V₁ V₂ →+ 
     (by
       intros
       ext
-      simp [comp_apply, Pi.add_apply, AddMonoidHom.add_apply,
-        AddMonoidHom.mk'_apply, coe_add])
+      simp [comp_apply, AddMonoidHom.add_apply,
+        AddMonoidHom.mk'_apply])
 
 @[simp]
 theorem comp_zero (f : NormedAddGroupHom V₂ V₃) : f.comp (0 : NormedAddGroupHom V₁ V₂) = 0 := by

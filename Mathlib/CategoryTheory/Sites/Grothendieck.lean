@@ -358,7 +358,7 @@ lemma eq_top_of_isEmpty [IsEmpty C] (J : GrothendieckTopology C) : J = ⊤ := by
 lemma bot_eq_top_iff_isEmpty : (⊥ : GrothendieckTopology C) = ⊤ ↔ IsEmpty C := by
   refine ⟨fun h ↦ ⟨fun X ↦ ?_⟩, fun h ↦ eq_top_of_isEmpty _⟩
   apply bot_ne_top (α := Sieve X)
-  simp [← GrothendieckTopology.bot_covering, h, top_covering]
+  simp only [← GrothendieckTopology.bot_covering, h, top_covering]
 
 @[simp]
 lemma bot_lt_top_iff_nonempty : (⊥ : GrothendieckTopology C) < ⊤ ↔ Nonempty C := by

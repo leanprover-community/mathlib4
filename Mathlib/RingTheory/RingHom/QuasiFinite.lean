@@ -105,7 +105,7 @@ lemma QuasiFinite.ofLocalizationSpanTarget : OfLocalizationSpanTarget QuasiFinit
       (fun _ _ ↦ .all _ _)
   have hψ : ψ.comp (φ ⟨r, hrs⟩) = IsScalarTower.toAlgHom _ _ _ := by ext; simp [φ, ψ]
   refine congr($hψ a).symm.trans
-    (show ψ (f a ⟨r, hrs⟩) = 0 by simp [ha, Pi.zero_apply, map_zero])
+    (show ψ (f a ⟨r, hrs⟩) = 0 by simp [ha, map_zero])
 
 lemma QuasiFinite.propertyIsLocal : PropertyIsLocal QuasiFinite where
   localizationAwayPreserves := isStableUnderBaseChange.localizationPreserves.away

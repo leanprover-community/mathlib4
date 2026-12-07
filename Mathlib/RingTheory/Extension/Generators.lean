@@ -500,7 +500,7 @@ lemma Hom.toAlgHom_comp_apply
     (f : Hom P P') (g : Hom P' P'') (x) :
     (g.comp f).toAlgHom x = g.toAlgHom (f.toAlgHom x) := by
   induction x using MvPolynomial.induction_on with
-  | C r => simp [← MvPolynomial.algebraMap_eq, AlgHom.map_algebraMap]
+  | C r => simp only [← MvPolynomial.algebraMap_eq, AlgHom.map_algebraMap]
   | add x y hx hy => simp [map_add, hx, hy]
   | mul_X p i hp => simp only [map_mul, hp, toAlgHom_X, comp_val]; rfl
 

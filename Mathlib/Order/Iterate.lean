@@ -171,7 +171,7 @@ theorem iterate_pos_lt_iff_map_lt (h : Commute f g) (hf : Monotone f) (hg : Stri
     (hn : 0 < n) : f^[n] x < g^[n] x ↔ f x < g x := by
   rcases lt_trichotomy (f x) (g x) with (H | H | H)
   · simp [*, iterate_pos_lt_of_map_lt]
-  · simp [*, h.iterate_eq_of_map_eq, lt_irrefl]
+  · simp [*, h.iterate_eq_of_map_eq]
   · simp [lt_asymm H, lt_asymm (h.symm.iterate_pos_lt_of_map_lt' hg hf H hn)]
 
 theorem iterate_pos_lt_iff_map_lt' (h : Commute f g) (hf : StrictMono f) (hg : Monotone g) {x n}

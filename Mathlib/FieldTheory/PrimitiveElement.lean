@@ -258,7 +258,7 @@ theorem isAlgebraic_of_adjoin_eq_adjoin {α : E} {m n : ℕ} (hneq : m ≠ n)
         coeff_expand hn r, hndvd, ite_false, sub_zero]
       exact leadingCoeff_ne_zero.2 hzero
     intro h
-    simp [h, coeff_zero, ne_eq, not_true_eq_false] at this
+    simp [h, ne_eq, not_true_eq_false] at this
   · simp [f, map_sub, map_mul, map_pow, aeval_X, expand_aeval, h]
 
 theorem isAlgebraic_of_finite_intermediateField

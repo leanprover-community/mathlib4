@@ -61,7 +61,7 @@ end Imp
 section Imp
 
 lemma bot_imp (φ : L.BoundedFormula α n) : ⊥ ⟹[T] φ := fun M v xs => by
-  simp [BoundedFormula.realize_imp, BoundedFormula.realize_bot, false_implies]
+  simp [BoundedFormula.realize_imp, BoundedFormula.realize_bot]
 
 lemma imp_top (φ : L.BoundedFormula α n) : φ ⟹[T] ⊤ := fun M v xs => by
   simp [BoundedFormula.realize_imp, BoundedFormula.realize_top, implies_true]

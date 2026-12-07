@@ -73,7 +73,7 @@ private theorem bracket_lie_self (x : A ⊗[R] L) : ⁅x, x⁆ = 0 := by
     refine z₁.inductionOn ?_ ?_
     · intro a₁ l₁; refine z₂.inductionOn ?_ ?_
       · intro a₂ l₂
-        simp [← lie_skew l₂ l₁, mul_comm a₁ a₂, TensorProduct.tmul_neg, bracket'_tmul,
+        simp only [← lie_skew l₂ l₁, mul_comm a₁ a₂, TensorProduct.tmul_neg, bracket'_tmul,
           add_neg_cancel]
       · intro y₁ y₂ hy₁ hy₂
         simp [hy₁, hy₂, add_add_add_comm, add_zero, LinearMap.add_apply, map_add]

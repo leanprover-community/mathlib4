@@ -51,8 +51,8 @@ theorem HigherFacesVanish.comp_σ {Y : C} {X : SimplicialObject C} {n b q : ℕ}
   rw [assoc, SimplicialObject.δ_comp_σ_of_gt', Fin.pred_succ, v.comp_δ_eq_zero_assoc _ _ hj,
     zero_comp]
   · intro hj'
-    simp [hnbq, add_comm b, add_assoc, hj', Fin.val_zero, zero_add, add_le_iff_nonpos_right,
-      nonpos_iff_eq_zero, add_eq_zero, false_and, reduceCtorEq] at hj
+    simp [hnbq, add_comm b, add_assoc, hj', zero_add, add_le_iff_nonpos_right,
+      nonpos_iff_eq_zero, false_and] at hj
   · dsimp
     rw [Fin.lt_def, Fin.val_succ]
     linarith

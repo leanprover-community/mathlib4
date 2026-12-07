@@ -106,7 +106,7 @@ theorem Γ₀_obj_termwise_mapMono_comp_PInfty (X : SimplicialObject C) {Δ Δ' 
             rw [Isδ₀.iff]
             exact hb),
         zsmul_zero]
-    · simp [Finset.mem_univ, not_true, IsEmpty.forall_iff]
+    · simp [Finset.mem_univ, IsEmpty.forall_iff]
     · simp only [hi.eq_δ₀, Fin.val_zero, pow_zero, one_zsmul]
       rfl
   -- The case `i ≠ δ 0`
@@ -200,7 +200,7 @@ theorem identity_N₂_objectwise (P : Karoubi (SimplicialObject C)) :
   ext n
   have eq₁ : (N₂Γ₂.inv.app (N₂.obj P)).f.f n = PInfty.f n ≫ P.p.app (op ⦋n⦌) ≫
       ((Γ₀.splitting (N₂.obj P).X).cofan _).inj (Splitting.IndexSet.id (op ⦋n⦌)) := by
-    simp [N₂Γ₂_inv_app_f_f, N₂_obj_p_f, assoc]
+    simp only [N₂Γ₂_inv_app_f_f, N₂_obj_p_f, assoc]
   have eq₂ : ((Γ₀.splitting (N₂.obj P).X).cofan _).inj (Splitting.IndexSet.id (op ⦋n⦌)) ≫
       (N₂.map (Γ₂N₂.natTrans.app P)).f.f n = PInfty.f n ≫ P.p.app (op ⦋n⦌) := by
     dsimp
@@ -210,7 +210,7 @@ theorem identity_N₂_objectwise (P : Karoubi (SimplicialObject C)) :
     dsimp [toKaroubi]
     rw [Splitting.ι_desc_assoc]
     simp [Splitting.IndexSet.e]
-  simp [Karoubi.comp_f, HomologicalComplex.comp_f, Karoubi.id_f, N₂_obj_p_f, assoc,
+  simp only [Karoubi.comp_f, HomologicalComplex.comp_f, Karoubi.id_f, N₂_obj_p_f, assoc,
     eq₁, eq₂, PInfty_f_naturality_assoc, app_idem, PInfty_f_idem_assoc]
 
 theorem identity_N₂ :

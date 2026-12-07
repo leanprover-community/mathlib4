@@ -238,7 +238,7 @@ theorem integral_condExp (hm : m ≤ m₀) [hμm : SigmaFinite (μ.trim hm)] :
   · suffices ∫ x in Set.univ, (μ[f | m]) x ∂μ = ∫ x in Set.univ, f x ∂μ by
       simp_rw [setIntegral_univ] at this; exact this
     exact setIntegral_condExp hm hf .univ
-  simp [condExp_of_not_integrable hf, Pi.zero_apply, integral_zero, integral_undef hf]
+  simp [condExp_of_not_integrable hf, integral_zero, integral_undef hf]
 
 /-- **Law of total probability** using `condExp` as conditional probability. -/
 theorem integral_condExp_indicator [mβ : MeasurableSpace β] {Y : α → β} (hY : Measurable Y)

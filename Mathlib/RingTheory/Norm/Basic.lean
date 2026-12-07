@@ -75,7 +75,7 @@ theorem PowerBasis.norm_gen_eq_prod_roots [Algebra R F] (pb : PowerBasis R S)
     ← coeff_map,
     hf.coeff_zero_eq_prod_roots_of_monic (this.map _),
     this.natDegree_map, map_pow, ← mul_assoc, ← mul_pow]
-  simp [map_neg, map_one, neg_mul, neg_neg, one_pow, one_mul]
+  simp [map_neg, map_one, neg_neg, one_pow, one_mul]
 
 end EqProdRoots
 

@@ -119,7 +119,7 @@ theorem eventually_comap : (∀ᶠ a in comap f l, p a) ↔ ∀ᶠ b in l, ∀ a
 
 @[simp]
 theorem frequently_comap : (∃ᶠ a in comap f l, p a) ↔ ∃ᶠ b in l, ∃ a, f a = b ∧ p a := by
-  simp [Filter.Frequently, eventually_comap, not_exists, _root_.not_and]
+  simp only [Filter.Frequently, eventually_comap, not_exists, _root_.not_and]
 
 theorem mem_comap_iff_compl : s ∈ comap f l ↔ (f '' sᶜ)ᶜ ∈ l := by
   simp [mem_comap'', kernImage_eq_compl]
@@ -255,7 +255,7 @@ theorem map_const [NeBot f] {c : β} : (f.map fun _ => c) = pure c := by
   by_cases h : c ∈ s <;> simp [h]
 
 theorem comap_comap {m : γ → β} {n : β → α} : comap m (comap n f) = comap (n ∘ m) f :=
-  Filter.coext fun s => by simp [compl_mem_comap, image_image, (· ∘ ·)]
+  Filter.coext fun s => by simp only [compl_mem_comap, image_image, (· ∘ ·)]
 
 section comm
 
@@ -510,7 +510,7 @@ theorem comap_map {f : Filter α} {m : α → β} (h : Injective m) : comap m (m
   le_antisymm
     (fun s hs =>
       mem_of_superset (preimage_mem_comap <| image_mem_map hs) <| by
-        simp [preimage_image_eq s h, Subset.rfl])
+        simp [preimage_image_eq s h])
     le_comap_map
 
 theorem mem_comap_iff {f : Filter β} {m : α → β} (inj : Injective m) (large : Set.range m ∈ f)
@@ -548,7 +548,7 @@ theorem comap_neBot {f : Filter β} {m : α → β} (hm : ∀ t ∈ f, ∃ a, m 
 
 theorem comap_neBot_iff_frequently {f : Filter β} {m : α → β} :
     NeBot (comap m f) ↔ ∃ᶠ y in f, y ∈ range m := by
-  simp [comap_neBot_iff, frequently_iff, mem_range, @and_comm (_ ∈ _), exists_exists_eq_and]
+  simp [comap_neBot_iff, frequently_iff, mem_range, @and_comm (_ ∈ _)]
 
 theorem comap_neBot_iff_compl_range {f : Filter β} {m : α → β} :
     NeBot (comap m f) ↔ (range m)ᶜ ∉ f :=
@@ -691,7 +691,7 @@ theorem sInter_comap_sets (f : α → β) (F : Filter β) : ⋂₀ (comap f F).s
   suffices (∀ (A : Set α) (B : Set β), B ∈ F → f ⁻¹' B ⊆ A → x ∈ A) ↔
       ∀ B : Set β, B ∈ F → f x ∈ B by
     simp [mem_sInter, mem_iInter, Filter.mem_sets, mem_comap, this, and_imp,
-      mem_preimage, exists_imp]
+      mem_preimage]
   constructor
   · intro h U U_in
     simpa only [Subset.rfl, forall_prop_of_true, mem_preimage] using h (f ⁻¹' U) U U_in

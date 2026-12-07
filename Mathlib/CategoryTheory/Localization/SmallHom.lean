@@ -147,7 +147,7 @@ noncomputable def mkInv {X Y : C} (f : Y ⟶ X) (hf : W f) [HasSmallLocalizedHom
 lemma equiv_mkInv (L : C ⥤ D) [L.IsLocalization W] {X Y : C} (f : Y ⟶ X) (hf : W f)
     [HasSmallLocalizedHom.{w} W X Y] :
     equiv.{w} W L (mkInv f hf) = (Localization.isoOfHom L W f hf).inv := by
-  simp [equiv, mkInv, Equiv.symm_trans_apply, Equiv.symm_symm, homEquiv_symm_apply,
+  simp [equiv, mkInv, Equiv.symm_symm, homEquiv_symm_apply,
     Equiv.trans_apply, Equiv.symm_apply_apply, homEquiv_isoOfHom_inv]
 
 /-- The composition on `SmallHom W`. -/

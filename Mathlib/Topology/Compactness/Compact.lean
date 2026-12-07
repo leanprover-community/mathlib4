@@ -1232,7 +1232,7 @@ theorem IsClosed.exists_minimal_nonempty_closed_subset [CompactSpace X] {S : Set
         · exact isOpen_sUnion fun _ h => (hc h).2.1
         · convert_to (⋂ U : { U // U ∈ c }, U.valᶜ).Nonempty
           · ext
-            simp [not_exists, not_and, Set.mem_iInter, Subtype.forall,
+            simp [not_exists, not_and, Set.mem_iInter,
               mem_compl_iff, mem_sUnion]
           apply IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed
           · rintro ⟨U, hU⟩ ⟨U', hU'⟩

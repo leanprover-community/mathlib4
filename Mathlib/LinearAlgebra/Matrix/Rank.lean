@@ -522,7 +522,7 @@ variable [Field R] [PartialOrder R] [StarRing R] [StarOrderedRing R]
 theorem ker_mulVecLin_conjTranspose_mul_self [Fintype n] [Fintype m] (A : Matrix m n R) :
     LinearMap.ker (Aᴴ * A).mulVecLin = LinearMap.ker (mulVecLin A) := by
   ext x
-  simp [LinearMap.mem_ker, mulVecLin_apply, conjTranspose_mul_self_mulVec_eq_zero]
+  simp [LinearMap.mem_ker, conjTranspose_mul_self_mulVec_eq_zero]
 
 theorem rank_conjTranspose_mul_self [Fintype m] [Finite n] (A : Matrix m n R) :
     (Aᴴ * A).rank = A.rank := by

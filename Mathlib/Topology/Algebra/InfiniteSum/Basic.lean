@@ -401,7 +401,7 @@ theorem HasProd.update' [L.LeAtTop] [L.NeBot] {α : Type*} [TopologicalSpace α]
     intro b'
     split_ifs with hb'
     · simpa only [Function.update_apply, hb', eq_self_iff_true] using! mul_comm (f b) x
-    · simp [Function.update_apply, hb', ite_false]
+    · simp [hb']
   have h := hf.mul (hasProd_ite_eq b x L)
   simp_rw [this] at h
   exact HasProd.unique h (hf'.mul (hasProd_ite_eq b (f b) L))
@@ -756,7 +756,7 @@ protected theorem Multipliable.tprod_eq_mul_tprod_ite' [DecidableEq β] [L.LeAtT
       congr
       exact tprod_eq_mulSingle b fun b' hb' ↦ ite_eq_right hb'
     _ = f b * ∏'[L] x, ite (x = b) 1 (f x) := by
-      simp [update, ite_true, eq_rec_constant, dite_eq_ite]
+      simp [update, eq_rec_constant, dite_eq_ite]
 
 @[to_additive]
 protected theorem Multipliable.tprod_mul_tprod_compl {s : Set β}

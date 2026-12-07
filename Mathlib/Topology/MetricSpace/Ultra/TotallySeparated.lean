@@ -30,7 +30,7 @@ instance {X : Type*} [MetricSpace X] [IsUltrametricDist X] : TotallySeparatedSpa
     obtain ⟨r, hr, hr'⟩ := exists_between (dist_pos.mpr h)
     refine ⟨_, IsUltrametricDist.isClopen_ball x r, ?_, ?_⟩
     · simp [mem_ball, dist_self, hr]
-    · simp [Set.mem_compl, mem_ball, dist_comm, not_lt, hr'.le]
+    · simp [mem_ball, dist_comm, not_lt, hr'.le]
 
 example {X : Type*} [MetricSpace X] [IsUltrametricDist X] : TotallyDisconnectedSpace X :=
   inferInstance

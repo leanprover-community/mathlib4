@@ -158,7 +158,7 @@ lemma connected_component_unique {X A B : C} [IsConnected A] [IsConnected B] (a 
   have hv : G.map v y = b := fiberPullbackEquiv_symm_snd_apply _ _ _ h
   rw [← hu, ← hv]
   change (F.map u ≫ F.map _) y = F.map v y
-  simp [← F.map_comp, Iso.trans_hom, Iso.symm_hom, asIso_inv, asIso_hom,
+  simp [Iso.trans_hom, Iso.symm_hom, asIso_inv, asIso_hom,
     IsIso.hom_inv_id_assoc]
 
 end Decomposition

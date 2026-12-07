@@ -166,7 +166,7 @@ lemma algHom_deriv (f : R →ₐ[A] R') (hf : Function.Injective f) (x : R) (h :
   simp only [AlgHom.coe_comp, Function.comp_apply, ← map_mul]
   apply add_left_cancel (a := aeval (f x) (mapCoeffs p))
   rw [← deriv_aeval_eq]
-  simp [aeval_algHom, AlgHom.coe_comp, Function.comp_apply, ← map_add, ← deriv_aeval_eq,
+  simp only [aeval_algHom, AlgHom.coe_comp, Function.comp_apply, ← map_add, ← deriv_aeval_eq,
     minpoly.aeval, map_zero, p]
 
 omit [Nontrivial R] in

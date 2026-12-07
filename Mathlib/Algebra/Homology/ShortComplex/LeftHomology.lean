@@ -208,7 +208,7 @@ def ofZeros (hf : S.f = 0) (hg : S.g = 0) : S.LeftHomologyData where
   hi := KernelFork.IsLimit.ofId _ hg
   wπ := by
     change S.f ≫ 𝟙 _ = 0
-    simp [hf, zero_comp]
+    simp [hf]
   hπ := CokernelCofork.IsColimit.ofId _ hf
 
 @[simp] lemma ofZeros_f' (hf : S.f = 0) (hg : S.g = 0) :
@@ -733,7 +733,7 @@ lemma cyclesIso_hom_comp_i : h.cyclesIso.hom ≫ h.i = S.iCycles := by
 
 @[reassoc (attr := simp)]
 lemma cyclesIso_inv_comp_iCycles : h.cyclesIso.inv ≫ S.iCycles = h.i := by
-  simp [← h.cyclesIso_hom_comp_i, Iso.inv_hom_id_assoc]
+  simp only [← h.cyclesIso_hom_comp_i, Iso.inv_hom_id_assoc]
 
 attribute [local implicit_reducible] cycles leftHomology in
 @[reassoc (attr := simp)]

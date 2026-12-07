@@ -51,7 +51,7 @@ lemma disjiUnion_val (s : Finset α) (t : α → Finset β) (h) :
 @[simp] lemma disjiUnion_empty (t : α → Finset β) : disjiUnion ∅ t (by simp) = ∅ := rfl
 
 @[simp, grind =] lemma mem_disjiUnion {b : β} {h} : b ∈ s.disjiUnion t h ↔ ∃ a ∈ s, b ∈ t a := by
-  simp [mem_def, disjiUnion_val, Multiset.mem_bind]
+  simp only [mem_def, disjiUnion_val, Multiset.mem_bind]
 
 @[simp, norm_cast]
 lemma coe_disjiUnion {h} : (s.disjiUnion t h : Set β) = ⋃ x ∈ (s : Set α), t x := by
@@ -200,7 +200,7 @@ protected def biUnion (s : Finset α) (t : α → Finset β) : Finset β :=
 @[simp] lemma biUnion_empty : Finset.biUnion ∅ t = ∅ := rfl
 
 @[simp, grind =] lemma mem_biUnion {b : β} : b ∈ s.biUnion t ↔ ∃ a ∈ s, b ∈ t a := by
-  simp [mem_def, biUnion_val, Multiset.mem_dedup, Multiset.mem_bind]
+  simp only [mem_def, biUnion_val, Multiset.mem_dedup, Multiset.mem_bind]
 
 @[simp, norm_cast]
 lemma coe_biUnion : (s.biUnion t : Set β) = ⋃ x ∈ (s : Set α), t x := by
@@ -277,7 +277,7 @@ lemma disjoint_biUnion_left (s : Finset α) (f : α → Finset β) (t : Finset �
   refine s.induction ?_ ?_
   · simp
   · intro i s his ih
-    simp [disjoint_union_left, biUnion_insert, forall_mem_insert, ih]
+    simp [biUnion_insert, ih]
 
 @[grind =]
 lemma disjoint_biUnion_right (s : Finset β) (t : Finset α) (f : α → Finset β) :

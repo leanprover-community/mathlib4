@@ -141,7 +141,7 @@ theorem bind₂_comp_C (f : R →+* MvPolynomial σ S) : (bind₂ f).comp C = f 
 
 @[deprecated eval_map +typeChanged (since := "2026-09-02")]
 theorem join₂_map (f : R →+* MvPolynomial σ S) (φ : MvPolynomial σ R) :
-    join₂ (map f φ) = bind₂ f φ := by simp [join₂, bind₂, eval₂Hom_map_hom, RingHom.id_comp]
+    join₂ (map f φ) = bind₂ f φ := by simp [join₂, bind₂, eval₂Hom_map_hom]
 
 @[deprecated eval_comp_map +typeChanged (since := "2026-09-02")]
 theorem join₂_comp_map (f : R →+* MvPolynomial σ S) : join₂.comp (map f) = bind₂ f :=
@@ -287,13 +287,13 @@ alias eval₂Hom_C_left := eval₂Hom_C_eq_bind₁
 @[deprecated aeval_monomial +typeChanged (since := "2026-09-02")]
 theorem bind₁_monomial (f : σ → MvPolynomial τ R) (d : σ →₀ ℕ) (r : R) :
     bind₁ f (monomial d r) = C r * ∏ i ∈ d.support, f i ^ d i := by
-  simp [monomial_eq, map_mul, bind₁_C_right, Finsupp.prod, map_prod,
+  simp only [monomial_eq, map_mul, bind₁_C_right, Finsupp.prod, map_prod,
     map_pow, bind₁_X_right]
 
 @[deprecated eval₂Hom_monomial +typeChanged (since := "2026-09-02")]
 theorem bind₂_monomial (f : R →+* MvPolynomial σ S) (d : σ →₀ ℕ) (r : R) :
     bind₂ f (monomial d r) = f r * monomial d 1 := by
-  simp [monomial_eq, map_mul, bind₂_C_right, Finsupp.prod, map_prod,
+  simp only [monomial_eq, map_mul, bind₂_C_right, Finsupp.prod, map_prod,
     map_pow, bind₂_X_right, C_1, one_mul]
 
 theorem eval₂_X_monomial_one (f : R →+* MvPolynomial σ S) (d : σ →₀ ℕ) :

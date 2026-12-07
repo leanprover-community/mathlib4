@@ -209,7 +209,7 @@ theorem basis_singleton (i : ι) : Lagrange.basis {i} v i = 1 := by
 @[simp]
 theorem basis_pair_left (hij : i ≠ j) : Lagrange.basis {i, j} v i = basisDivisor (v i) (v j) := by
   simp [Lagrange.basis, hij, erase_insert_eq_erase, erase_eq_of_notMem, mem_singleton,
-    not_false_iff, prod_singleton]
+    prod_singleton]
 
 @[simp]
 theorem basis_pair_right (hij : i ≠ j) : Lagrange.basis {i, j} v j = basisDivisor (v j) (v i) := by
@@ -698,7 +698,7 @@ theorem eval_interpolate_not_at_node' (hvs : Set.InjOn v s) (hx : ∀ i ∈ s, x
   · simp
   rw [← div_one (eval x (interpolate s v r)), ← @eval_one _ _ x, ← interpolate_one hvs hs,
     eval_interpolate_not_at_node r hx, eval_interpolate_not_at_node 1 hx]
-  simp [mul_div_mul_left _ _ (eval_nodal_not_at_node hx), Pi.one_apply, mul_one]
+  simp [mul_div_mul_left _ _ (eval_nodal_not_at_node hx), mul_one]
 
 end LagrangeBarycentric
 

@@ -80,7 +80,7 @@ theorem toSet_subset {c c' : Cube n} : c.toSet ⊆ c'.toSet ↔ ∀ j, c.side j 
 
 theorem toSet_disjoint {c c' : Cube n} :
     Disjoint c.toSet c'.toSet ↔ ∃ j, Disjoint (c.side j) (c'.side j) := by
-  simp [← univ_pi_side, disjoint_univ_pi]
+  simp [← univ_pi_side]
 
 theorem b_mem_toSet (c : Cube n) : c.b ∈ c.toSet := by simp [toSet]
 

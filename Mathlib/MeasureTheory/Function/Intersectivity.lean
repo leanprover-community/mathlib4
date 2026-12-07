@@ -66,7 +66,7 @@ lemma bergelson' {s : ℕ → Set α} (hs : ∀ n, MeasurableSet (s n)) (hr₀ :
   -- We gather a few simple properties of `f`.
   have hfapp : ∀ n a, f n a = (↑(n + 1))⁻¹ * ∑ k ∈ Finset.range (n + 1), (s k).indicator 1 a := by
     simp [f, Pi.smul_apply, Finset.sum_apply,
-    forall_const, imp_true_iff, smul_eq_mul]
+    smul_eq_mul]
   have hf n : Measurable (f n) := by fun_prop (disch := exact hs _)
   have hf₁ n : f n ≤ 1 := by
     rintro a

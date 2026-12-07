@@ -643,12 +643,12 @@ def piTensorHomMapFun₂ : (⨂[R₃] i, s i →ₛₗ[σ₁₃] t i →ₛₗ[�
 theorem piTensorHomMapFun₂_add (φ ψ : ⨂[R₃] i, s i →ₛₗ[σ₁₃] t i →ₛₗ[σ₂₃] t' i) :
     piTensorHomMapFun₂ (φ + ψ) = piTensorHomMapFun₂ φ + piTensorHomMapFun₂ ψ := by
   dsimp [piTensorHomMapFun₂]; ext; simp [map_add, LinearMap.compMultilinearMap_apply,
-    lift.tprod, add_apply, LinearMap.add_apply]
+    lift.tprod, add_apply]
 
 theorem piTensorHomMapFun₂_smul (r : R₃) (φ : ⨂[R₃] i, s i →ₛₗ[σ₁₃] t i →ₛₗ[σ₂₃] t' i) :
     piTensorHomMapFun₂ (r • φ) = r • piTensorHomMapFun₂ φ := by
   dsimp [piTensorHomMapFun₂]; ext; simp [map_smul, LinearMap.compMultilinearMap_apply,
-    lift.tprod, smul_apply, LinearMap.smul_apply]
+    lift.tprod, smul_apply]
 
 /--
 Let `sᵢ`, `tᵢ` and `t'ᵢ` be families of `R`-, `R₂`- and `R₃`-modules, respectively.

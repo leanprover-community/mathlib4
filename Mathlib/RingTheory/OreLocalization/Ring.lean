@@ -93,7 +93,7 @@ instance : Module R[S⁻¹] X[S⁻¹] where
 instance {R₀} [Semiring R₀] [Module R₀ X] [Module R₀ R]
     [IsScalarTower R₀ R X] [IsScalarTower R₀ R R] :
     Module R₀ X[S⁻¹] where
-  add_smul r s x := by simp [← smul_one_oreDiv_one_smul, add_smul, ← add_oreDiv]
+  add_smul r s x := by simp only [← smul_one_oreDiv_one_smul, add_smul, ← add_oreDiv]
   zero_smul x := by rw [← smul_one_oreDiv_one_smul, zero_smul, zero_oreDiv, zero_smul]
 
 @[simp]

@@ -60,7 +60,7 @@ theorem P_f_0_eq (q : ℕ) : ((P q).f 0 : X _⦋0⦌ ⟶ X _⦋0⦌) = 𝟙 _ :=
   | zero => rfl
   | succ q hq =>
     simp [P_succ, HomologicalComplex.add_f_apply, HomologicalComplex.comp_f,
-      HomologicalComplex.id_f, id_comp, hq, Hσ_eq_zero, add_zero]
+      hq, Hσ_eq_zero, add_zero]
 
 /-- `Q q` is the complement projection associated to `P q` -/
 def Q (q : ℕ) : K[X] ⟶ K[X] :=

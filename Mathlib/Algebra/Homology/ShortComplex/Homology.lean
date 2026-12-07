@@ -682,7 +682,7 @@ lemma leftRightHomologyComparison'_fac (h₁ : S.LeftHomologyData) (h₂ : S.Rig
     Iso.symm, Iso.trans, Iso.refl, leftHomologyMapIso', leftHomologyIso,
     RightHomologyData.homologyIso, RightHomologyData.rightHomologyIso,
     rightHomologyMapIso', rightHomologyIso]
-  simp [assoc, ← leftHomologyMap'_comp_assoc, id_comp, ← rightHomologyMap'_comp]
+  simp [assoc, ← leftHomologyMap'_comp_assoc, ← rightHomologyMap'_comp]
 
 variable (S)
 

@@ -599,7 +599,7 @@ lemma mapHomologyIso'_hom_naturality [S₁.HasHomology] [S₂.HasHomology]
     homologyMap (S₁ := S₁.map F) (S₂ := S₂.map F) (F.mapShortComplex.map φ) ≫
       (S₂.mapHomologyIso' F).hom = (S₁.mapHomologyIso' F).hom ≫ F.map (homologyMap φ) := by
   dsimp only [Iso.trans, Iso.symm, Functor.mapIso, mapHomologyIso']
-  simp [RightHomologyData.map_H, assoc,
+  simp only [RightHomologyData.map_H, assoc,
     ← RightHomologyData.rightHomologyIso_hom_naturality_assoc _
     ((homologyData S₁).right.map F) ((homologyData S₂).right.map F),
     ← RightHomologyData.map_rightHomologyMap', ← F.map_comp,

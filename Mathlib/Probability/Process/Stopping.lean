@@ -74,7 +74,7 @@ def IsStoppingTime [Preorder ι] (f : Filtration ι m) (τ : Ω → WithTop ι) 
   ∀ i : ι, MeasurableSet[f i] <| {ω | τ ω ≤ i}
 
 theorem isStoppingTime_const [Preorder ι] (f : Filtration ι m) (i : ι) :
-    IsStoppingTime f fun _ => i := fun j => by simp [MeasurableSet.const]
+    IsStoppingTime f fun _ => i := fun j => by simp
 
 /-- If a filtration `f` is complete with respect to `μ`, then a random time that is `μ`-almost
 everywhere equal to a stopping time is a stopping time. -/
@@ -130,7 +130,7 @@ protected theorem measurableSet_eq_of_countable_range (hτ : IsStoppingTime f τ
     simp only [Set.mem_ofPred_eq, Set.mem_range, Set.iUnion_exists, Set.iUnion_iUnion_eq',
       Set.mem_sdiff, Set.mem_iUnion, exists_prop, not_exists, not_and]
     constructor <;> intro h
-    · simp [h, lt_iff_le_not_ge, le_refl, and_imp, imp_self, imp_true_iff, and_self_iff]
+    · simp [h, lt_iff_le_not_ge, and_imp, imp_self]
     · exact h.1.eq_or_lt.resolve_right fun h_lt => h.2 a h_lt le_rfl
   rw [this]
   refine (hτ.measurableSet_le i).diff ?_
@@ -454,7 +454,7 @@ protected def measurableSpace (hτ : IsStoppingTime f τ) : MeasurableSpace Ω w
         exact (hs.2 i).compl
       · exact hτ i
     · rw [Set.union_inter_distrib_right]
-      simp [Set.compl_inter_self, Set.union_empty]
+      simp
   measurableSet_iUnion s hs := by
     refine ⟨MeasurableSet.iUnion fun i ↦ (hs i).1, fun i ↦ ?_⟩
     replace hs := fun i ↦ (hs i).2
@@ -497,7 +497,7 @@ theorem measurableSpace_const (f : Filtration ι m) (i : ι) :
       simp only [hij, Set.ofPred_true, Set.inter_univ]
       exact f.mono hij _ h
     · norm_cast
-      simp [hij, Set.ofPred_false, Set.inter_empty, @MeasurableSet.empty _ (f.seq j)]
+      simp [hij, Set.ofPred_false, @MeasurableSet.empty _ (f.seq j)]
 
 theorem measurableSet_inter_eq_iff (hτ : IsStoppingTime f τ) (s : Set Ω) (i : ι) :
     MeasurableSet[hτ.measurableSpace] (s ∩ {ω | τ ω = i}) ↔

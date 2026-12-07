@@ -371,7 +371,7 @@ theorem lintegral_rnDeriv_lt_top_of_measure_ne_top (ν : Measure α) {s : Set α
       _ ≤ (singularPart μ ν) (toMeasurable μ s) + _ := le_add_self
       _ = μ s := by rw [← add_apply, ← haveLebesgueDecomposition_add, measure_toMeasurable]
       _ < ⊤ := hs.lt_top
-  · simp [Measure.rnDeriv, dite_eq_right hl, Pi.zero_apply, lintegral_zero,
+  · simp [Measure.rnDeriv, dite_eq_right hl,
       ENNReal.zero_lt_top]
 
 theorem lintegral_rnDeriv_lt_top (μ ν : Measure α) [IsFiniteMeasure μ] :

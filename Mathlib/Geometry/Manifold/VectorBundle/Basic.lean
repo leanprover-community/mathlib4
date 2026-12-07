@@ -473,7 +473,7 @@ instance ContMDiffFiberwiseLinear.hasGroupoid :
     refine ⟨_, _, e.open_baseSet.inter e'.open_baseSet, contMDiffOn_coordChangeL e e',
       contMDiffOn_symm_coordChangeL e e', ?_⟩
     refine OpenPartialHomeomorph.eqOnSourceSetoid.symm ⟨?_, ?_⟩
-    · simp [FiberwiseLinear.openPartialHomeomorph, trans_toPartialEquiv, symm_toPartialEquiv,
+    · simp only [FiberwiseLinear.openPartialHomeomorph, trans_toPartialEquiv, symm_toPartialEquiv,
         e.symm_trans_source_eq e']
     · rintro ⟨b, v⟩ hb
       exact (e.apply_symm_apply_eq_coordChangeL e' hb.1 v).symm

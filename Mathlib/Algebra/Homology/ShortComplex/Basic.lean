@@ -212,10 +212,10 @@ def _root_.CategoryTheory.Functor.mapShortComplex (F : C ⥤ D) [F.PreservesZero
       τ₃ := F.map φ.τ₃
       comm₁₂ := by
         dsimp
-        simp [← F.map_comp, φ.comm₁₂]
+        simp only [← F.map_comp, φ.comm₁₂]
       comm₂₃ := by
         dsimp
-        simp [← F.map_comp, φ.comm₂₃] }
+        simp only [← F.map_comp, φ.comm₂₃] }
 
 /-- A constructor for isomorphisms in the category `ShortComplex C` -/
 @[simps]

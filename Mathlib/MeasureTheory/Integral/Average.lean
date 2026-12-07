@@ -128,7 +128,7 @@ theorem setLAverage_eq (f : α → ℝ≥0∞) (s : Set α) :
 
 theorem setLAverage_eq' (f : α → ℝ≥0∞) (s : Set α) :
     ⨍⁻ x in s, f x ∂μ = ∫⁻ x, f x ∂(μ s)⁻¹ • μ.restrict s := by
-  simp [laverage_eq', restrict_apply_univ]
+  simp [laverage_eq']
 
 variable {μ}
 
@@ -164,7 +164,7 @@ theorem laverage_add_measure :
   by_cases hν : IsFiniteMeasure ν; swap
   · rw [not_isFiniteMeasure_iff] at hν
     simp [laverage_eq, hν]
-  simp [← ENNReal.mul_div_right_comm, measure_mul_laverage, ← ENNReal.add_div,
+  simp only [← ENNReal.mul_div_right_comm, measure_mul_laverage, ← ENNReal.add_div,
     ← lintegral_add_measure, ← add_apply, ← laverage_eq]
 
 theorem measure_mul_setLAverage (f : α → ℝ≥0∞) (h : μ s ≠ ∞) :
@@ -208,11 +208,11 @@ theorem laverage_mem_openSegment_compl_self [IsFiniteMeasure μ] (hs : NullMeasu
 @[simp]
 theorem laverage_const (μ : Measure α) [IsFiniteMeasure μ] [h : NeZero μ] (c : ℝ≥0∞) :
     ⨍⁻ _x, c ∂μ = c := by
-  simp [laverage, lintegral_const, measure_univ, mul_one]
+  simp only [laverage, lintegral_const, measure_univ, mul_one]
 
 theorem setLAverage_const (hs₀ : μ s ≠ 0) (hs : μ s ≠ ∞) (c : ℝ≥0∞) : ⨍⁻ _x in s, c ∂μ = c := by
   simp [setLAverage_eq, lintegral_const, Measure.restrict_apply, MeasurableSet.univ,
-    univ_inter, div_eq_mul_inv, mul_assoc, ENNReal.mul_inv_cancel hs₀ hs, mul_one]
+    div_eq_mul_inv, mul_assoc, ENNReal.mul_inv_cancel hs₀ hs, mul_one]
 
 theorem laverage_one [IsFiniteMeasure μ] [NeZero μ] : ⨍⁻ _x, (1 : ℝ≥0∞) ∂μ = 1 :=
   laverage_const _ _
@@ -403,7 +403,7 @@ theorem setAverage_eq (s : Set α) : ⨍ x in s, f x ∂μ = (μ.real s)⁻¹ �
 
 variable (μ f) in
 theorem setAverage_eq' (s : Set α) : ⨍ x in s, f x ∂μ = ∫ x, f x ∂(μ s)⁻¹ • μ.restrict s := by
-  simp [average_eq', restrict_apply_univ]
+  simp [average_eq']
 
 theorem average_congr (h : f =ᵐ[μ] g) : ⨍ x, f x ∂μ = ⨍ x, g x ∂μ := by
   simp [average_eq, integral_congr_ae h]

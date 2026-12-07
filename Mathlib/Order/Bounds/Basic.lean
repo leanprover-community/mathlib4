@@ -625,7 +625,7 @@ theorem not_bddAbove_univ [NoTopOrder α] : ¬BddAbove (univ : Set α) := by sim
 
 @[to_dual (attr := simp)]
 theorem upperBounds_empty : upperBounds (∅ : Set α) = univ := by
-  simp [upperBounds, eq_univ_iff_forall, mem_ofPred_eq, forall_mem_empty, forall_true_iff]
+  simp [upperBounds]
 
 @[to_dual (attr := simp)]
 theorem bddAbove_empty [Nonempty α] : BddAbove (∅ : Set α) := by
@@ -655,7 +655,7 @@ theorem nonempty_of_not_bddAbove [ha : Nonempty α] (h : ¬BddAbove s) : s.Nonem
 @[to_dual (attr := simp) /-- Adding a point to a set preserves its boundedness below. -/]
 theorem bddAbove_insert [IsDirectedOrder α] {s : Set α} {a : α} :
     BddAbove (insert a s) ↔ BddAbove s := by
-  simp [insert_eq, bddAbove_union, bddAbove_singleton, true_and]
+  simp only [insert_eq, bddAbove_union, bddAbove_singleton, true_and]
 
 @[to_dual]
 protected theorem BddAbove.insert [IsDirectedOrder α] {s : Set α} (a : α) :

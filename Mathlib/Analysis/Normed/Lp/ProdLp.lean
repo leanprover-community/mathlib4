@@ -403,16 +403,16 @@ private theorem edist_proj_le_edist_aux [PseudoEMetricSpace α] [PseudoEMetricSp
     constructor
     · calc
         edist x.fst y.fst ≤ (edist x.fst y.fst ^ p.toReal) ^ (1 / p.toReal) := by
-          simp [← ENNReal.rpow_mul, cancel, ENNReal.rpow_one, le_refl]
+          simp only [← ENNReal.rpow_mul, cancel, ENNReal.rpow_one, le_refl]
         _ ≤ (edist x.fst y.fst ^ p.toReal + edist x.snd y.snd ^ p.toReal) ^ (1 / p.toReal) := by
           gcongr
-          simp [self_le_add_right]
+          simp only [self_le_add_right]
     · calc
         edist x.snd y.snd ≤ (edist x.snd y.snd ^ p.toReal) ^ (1 / p.toReal) := by
-          simp [← ENNReal.rpow_mul, cancel, ENNReal.rpow_one, le_refl]
+          simp only [← ENNReal.rpow_mul, cancel, ENNReal.rpow_one, le_refl]
         _ ≤ (edist x.fst y.fst ^ p.toReal + edist x.snd y.snd ^ p.toReal) ^ (1 / p.toReal) := by
           gcongr
-          simp [self_le_add_left]
+          simp only [self_le_add_left]
 
 private lemma prod_lipschitzWith_ofLp_aux [PseudoEMetricSpace α] [PseudoEMetricSpace β] :
     LipschitzWith 1 (@ofLp p (α × β)) := by
@@ -437,7 +437,7 @@ private lemma prod_antilipschitzWith_ofLp_aux [PseudoEMetricSpace α] [PseudoEMe
           edist (ofLp x) (ofLp y) ^ p.toReal) ^ (1 / p.toReal) := by
         gcongr <;> simp [edist]
       _ = (2 ^ (1 / p.toReal) : ℝ≥0) * edist (ofLp x) (ofLp y) := by
-        simp [← two_mul, ENNReal.mul_rpow_of_nonneg _ _ nonneg, ← ENNReal.rpow_mul, cancel,
+        simp only [← two_mul, ENNReal.mul_rpow_of_nonneg _ _ nonneg, ← ENNReal.rpow_mul, cancel,
           ENNReal.rpow_one, ENNReal.coe_rpow_of_nonneg _ nonneg, coe_ofNat]
 
 private lemma isUniformInducing_ofLp_aux [PseudoEMetricSpace α] [PseudoEMetricSpace β] :
@@ -924,12 +924,12 @@ lemma dist_toLp_snd (y₁ y₂ : β) :
 
 @[simp]
 lemma edist_toLp_fst (x₁ x₂ : α) : edist (toLp p (x₁, (0 : β))) (toLp p (x₂, 0)) = edist x₁ x₂ := by
-  simp [eDist_nnDist, nnDist_toLp_fst p α β x₁ x₂]
+  simp only [eDist_nnDist, nnDist_toLp_fst p α β x₁ x₂]
 
 @[simp]
 lemma edist_toLp_snd (y₁ y₂ : β) :
     edist (toLp p ((0 : α), y₁)) (toLp p (0, y₂)) = edist y₁ y₂ := by
-  simp [eDist_nnDist, nnDist_toLp_snd p α β y₁ y₂]
+  simp only [eDist_nnDist, nnDist_toLp_snd p α β y₁ y₂]
 
 end Single
 

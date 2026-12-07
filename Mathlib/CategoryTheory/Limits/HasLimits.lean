@@ -588,7 +588,7 @@ theorem limit.map_post {D : Type u'} [Category.{v'} D] [HasLimitsOfShape J D] (H
      H (limit F) ⟶ limit (F ⋙ H) ⟶ limit (G ⋙ H) -/
     H.map (limMap α) ≫ limit.post G H = limit.post F H ≫ limMap (whiskerRight α H) := by
   ext
-  simp [whiskerRight_app, limMap_π, assoc, limit.post_π_assoc, limit.post_π, ← H.map_comp]
+  simp only [whiskerRight_app, limMap_π, assoc, limit.post_π_assoc, limit.post_π, ← H.map_comp]
 
 /-- The isomorphism between
 morphisms from `W` to the cone point of the limit cone for `F`

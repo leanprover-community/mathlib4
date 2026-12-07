@@ -168,7 +168,7 @@ def so [Fintype n] : LieSubalgebra R (Matrix n n R) :=
 @[simp]
 theorem mem_so [Fintype n] (A : Matrix n n R) : A ∈ so n R ↔ Aᵀ = -A := by
   rw [so, mem_skewAdjointMatricesLieSubalgebra, mem_skewAdjointMatricesSubmodule]
-  simp [Matrix.IsSkewAdjoint, Matrix.IsAdjointPair, Matrix.mul_one, Matrix.one_mul]
+  simp [Matrix.IsSkewAdjoint, Matrix.IsAdjointPair]
 
 /-- The indefinite diagonal matrix with `p` 1s and `q` -1s. -/
 def indefiniteDiagonal : Matrix (p ⊕ q) (p ⊕ q) R :=

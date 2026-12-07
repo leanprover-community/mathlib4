@@ -249,7 +249,7 @@ theorem valuativeCriterion_existence_aux
       ← awayMap_fromZeroRingHom 𝒜 (hxdi i₀) rfl a, hφ'1]
     change valuation O K (φ.comp (fromZeroRingHom 𝒜 (.powers (x j))) a) ≤ 1
     simp [← hcomm, RingHom.coe_comp, Function.comp_apply, ← Valuation.mem_integer_iff,
-      IsFractionRing.coe_inj, exists_eq, mem_integer_iff]
+      exists_eq, mem_integer_iff]
   | mem x1 h =>
     obtain ⟨a, ai, hai, rfl⟩ := h
     simp only [smul_eq_mul] at hai

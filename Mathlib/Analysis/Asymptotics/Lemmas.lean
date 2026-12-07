@@ -69,7 +69,7 @@ theorem isBigO_top : f =O[⊤] g ↔ ∃ C, ∀ x, ‖f x‖ ≤ C * ‖g x‖ :
 
 @[simp]
 theorem isLittleO_top : f'' =o[⊤] g' ↔ ∀ x, f'' x = 0 := by
-  simp [← principal_univ, isLittleO_principal, mem_univ, forall_true_left]
+  simp [← principal_univ, isLittleO_principal, mem_univ]
 
 section
 
@@ -105,7 +105,7 @@ theorem isLittleO_one_left_iff : (fun _x => 1 : α → F) =o[l] f ↔ Tendsto (f
     (fun _x => 1 : α → F) =o[l] f ↔ ∀ n : ℕ, ∀ᶠ x in l, ↑n * ‖(1 : F)‖ ≤ ‖f x‖ :=
       isLittleO_iff_nat_mul_le_aux <| Or.inl fun _x => by simp [norm_one, zero_le_one]
     _ ↔ ∀ n : ℕ, True → ∀ᶠ x in l, ‖f x‖ ∈ Ici (n : ℝ) := by
-      simp [norm_one, mul_one, true_imp_iff, mem_Ici]
+      simp [norm_one, mul_one, mem_Ici]
     _ ↔ Tendsto (fun x => ‖f x‖) l atTop :=
       atTop_hasCountableBasis_of_archimedean.toHasBasis.tendsto_right_iff.symm
 

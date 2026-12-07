@@ -954,8 +954,8 @@ def flipMultilinear (f : G →L[𝕜] ContinuousMultilinearMap 𝕜 E G') :
           LinearMap.mkContinuous_apply, AddHom.coe_mk]
       map_update_smul' := fun m i c x => by
         ext1
-        simp [FunLike.coe_smul, ContinuousMultilinearMap.map_update_smul, LinearMap.coe_mk,
-          LinearMap.mkContinuous_apply, Pi.smul_apply, AddHom.coe_mk, RingHom.id_apply] }
+        simp [ContinuousMultilinearMap.map_update_smul, LinearMap.coe_mk,
+          LinearMap.mkContinuous_apply, AddHom.coe_mk, RingHom.id_apply] }
     ‖f‖ fun m => by
       dsimp only [MultilinearMap.coe_mk]
       exact LinearMap.mkContinuous_norm_le _ (by positivity) _
@@ -1025,7 +1025,7 @@ theorem LinearIsometry.norm_compContinuousMultilinearMap (g : G →ₗᵢ[𝕜] 
     (f : ContinuousMultilinearMap 𝕜 E G) :
     ‖g.toContinuousLinearMap.compContinuousMultilinearMap f‖ = ‖f‖ := by
   simp [ContinuousLinearMap.compContinuousMultilinearMap_coe,
-    LinearIsometry.coe_toContinuousLinearMap, LinearIsometry.norm_map,
+    LinearIsometry.coe_toContinuousLinearMap,
     ContinuousMultilinearMap.norm_def, Function.comp_apply]
 
 namespace ContinuousMultilinearMap
@@ -1043,7 +1043,7 @@ theorem norm_compContinuous_linearIsometry_le (g : ContinuousMultilinearMap 𝕜
     ‖g.compContinuousLinearMap fun i => (f i).toContinuousLinearMap‖ ≤ ‖g‖ := by
   refine opNorm_le_bound (norm_nonneg _) fun m => ?_
   apply (g.le_opNorm _).trans _
-  simp [ContinuousLinearMap.coe_coe, LinearIsometry.coe_toContinuousLinearMap,
+  simp only [ContinuousLinearMap.coe_coe, LinearIsometry.coe_toContinuousLinearMap,
     LinearIsometry.norm_map, le_rfl]
 
 theorem norm_compContinuous_linearIsometryEquiv (g : ContinuousMultilinearMap 𝕜 E₁ G)

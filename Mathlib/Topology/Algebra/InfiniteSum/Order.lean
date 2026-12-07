@@ -88,7 +88,7 @@ protected lemma Multipliable.tprod_subtype_le {κ γ : Type*} [CommGroup γ] [Pa
   apply Multipliable.tprod_le_tprod_of_inj _
     (Subtype.coe_injective)
     (by simp [Subtype.range_coe_subtype, Set.ofPred_mem_eq, h, implies_true])
-    (by simp [le_refl, implies_true])
+    (by simp [implies_true])
     (by apply hf.subtype)
   apply hf
 

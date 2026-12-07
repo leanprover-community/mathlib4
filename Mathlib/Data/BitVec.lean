@@ -30,7 +30,7 @@ open Fin.CommRing in
 theorem ofFin_intCast (z : ℤ) : ofFin (z : Fin (2 ^ w)) = ↑z := by
   cases w
   case zero =>
-    simp [eq_nil]
+    simp only [eq_nil]
   case succ w =>
     apply BitVec.eq_of_toInt_eq
     rw [toInt_ofFin, Fin.val_intCast, Int.natCast_pow, Nat.cast_ofNat, Int.ofNat_toNat,

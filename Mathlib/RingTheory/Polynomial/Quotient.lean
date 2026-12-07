@@ -229,7 +229,7 @@ lemma quotientEquivQuotientMvPolynomial_rightInverse (I : Ideal R) :
       at hp hq ⊢
     rw [hp, hq]
   · intro p i hp
-    simp [hp, coe_eval₂Hom, Ideal.Quotient.lift_mk, eval₂_mul, map_mul, eval₂_X]
+    simp [hp, Ideal.Quotient.lift_mk, eval₂_mul, map_mul, eval₂_X]
 
 /-- Split off from `quotientEquivQuotientMvPolynomial` for speed. -/
 lemma quotientEquivQuotientMvPolynomial_leftInverse (I : Ideal R) :

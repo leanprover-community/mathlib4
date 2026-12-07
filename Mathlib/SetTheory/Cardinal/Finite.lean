@@ -228,7 +228,7 @@ theorem card_sum [Finite α] [Finite β] : Nat.card (α ⊕ β) = Nat.card α + 
 
 @[simp]
 theorem card_prod (α β : Type*) : Nat.card (α × β) = Nat.card α * Nat.card β := by
-  simp [Nat.card, mk_prod, toNat_mul, toNat_lift]
+  simp only [Nat.card, mk_prod, toNat_mul, toNat_lift]
 
 @[simp]
 theorem card_ulift (α : Type*) : Nat.card (ULift α) = Nat.card α :=
@@ -298,7 +298,7 @@ theorem card_eq_coe_fintype_card [Fintype α] : card α = Fintype.card α := by
 
 @[simp high]
 theorem card_eq_top_of_infinite [Infinite α] : card α = ⊤ := by
-  simp [card, toENat_eq_top, aleph0_le_mk]
+  simp only [card, toENat_eq_top, aleph0_le_mk]
 
 @[simp] lemma card_eq_top : card α = ⊤ ↔ Infinite α := by simp [← toENat_mk, aleph0_le_mk_iff]
 
@@ -309,7 +309,7 @@ theorem card_eq_top_of_infinite [Infinite α] : card α = ⊤ := by
 @[simp]
 theorem card_sum (α β : Type*) :
     card (α ⊕ β) = card α + card β := by
-  simp [card, mk_sum, map_add, toENat_lift]
+  simp only [card, mk_sum, map_add, toENat_lift]
 
 theorem card_congr {α β : Type*} (f : α ≃ β) : card α = card β :=
   Cardinal.toENat_congr f
@@ -360,7 +360,7 @@ theorem one_lt_card_iff_nontrivial (α : Type*) : 1 < card α ↔ Nontrivial α 
   rw [← Cardinal.one_lt_iff_nontrivial]
   conv_rhs => rw [← Nat.cast_one]
   rw [← natCast_lt_toENat]
-  simp [ENat.card, Nat.cast_one]
+  simp only [ENat.card, Nat.cast_one]
 
 @[simp] lemma one_lt_card [Nontrivial α] : 1 < card α := by simpa [one_lt_card_iff_nontrivial]
 

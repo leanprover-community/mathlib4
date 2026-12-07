@@ -285,7 +285,7 @@ theorem closure_induction_left
   | of_mul x y ih =>
     simp only [map_mul, FreeMonoid.lift_eval_of]
     refine mul_left _ x.prop (FreeMonoid.lift Subtype.val y) _ (ih ?_)
-    simp [closure_eq_mrange, mem_mrange, exists_apply_eq_apply]
+    simp [closure_eq_mrange, exists_apply_eq_apply]
 
 @[to_additive (attr := elab_as_elim)]
 theorem induction_of_closure_eq_top_left {s : Set M} {motive : M → Prop} (hs : closure s = ⊤)
@@ -475,7 +475,7 @@ theorem sup_eq_range (s t : Submonoid N) : s ⊔ t = mrange (s.subtype.coprod t.
 
 @[to_additive]
 theorem mem_sup {s t : Submonoid N} {x : N} : x ∈ s ⊔ t ↔ ∃ y ∈ s, ∃ z ∈ t, y * z = x := by
-  simp [sup_eq_range, mem_mrange, coprod_apply, coe_subtype, Prod.exists,
+  simp [sup_eq_range, coprod_apply, Prod.exists,
     Subtype.exists, exists_prop]
 
 variable {P : N → Prop}

@@ -46,7 +46,7 @@ namespace LieRing
 def ofAssociativeRing : LieRing A where
   add_lie _ _ _ := by simp only [Ring.lie_def, right_distrib, left_distrib]; abel
   lie_add _ _ _ := by simp only [Ring.lie_def, right_distrib, left_distrib]; abel
-  lie_self := by simp [Ring.lie_def, forall_const, sub_self]
+  lie_self := by simp [Ring.lie_def, sub_self]
   leibniz_lie _ _ _ := by
     simp only [Ring.lie_def, mul_sub_left_distrib, mul_sub_right_distrib, mul_assoc]; abel
 
@@ -270,7 +270,7 @@ lemma LieSubmodule.coe_toEnd_pow (N : LieSubmodule R L M) (x : L) (y : N) (n : â
     ((toEnd R L N x ^ n) y : M) = (toEnd R L M x ^ n) y := by
   induction n generalizing y with
   | zero => rfl
-  | succ n ih => simp [pow_succ', mul_apply_eq_comp, ih, LieSubmodule.coe_toEnd]
+  | succ n ih => simp [pow_succ', mul_apply_eq_comp, ih]
 
 lemma LieSubalgebra.coe_ad (H : LieSubalgebra R L) (x y : H) :
     (ad R H x y : L) = ad R L x y := rfl

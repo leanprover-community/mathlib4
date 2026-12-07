@@ -117,7 +117,7 @@ theorem eventuallyEq_of_mem_source (hx : x ∈ (chartAt H c).source) :
 
 theorem one_of_dist_le (hs : x ∈ (chartAt H c).source)
     (hd : dist (extChartAt I c x) (extChartAt I c c) ≤ f.rIn) : f x = 1 := by
-  simp [f.eqOn_source hs, (· ∘ ·), f.one_of_mem_closedBall hd]
+  simp only [f.eqOn_source hs, (· ∘ ·), f.one_of_mem_closedBall hd]
 
 theorem support_eq_inter_preimage :
     support f = (chartAt H c).source ∩ extChartAt I c ⁻¹' ball (extChartAt I c c) f.rOut := by

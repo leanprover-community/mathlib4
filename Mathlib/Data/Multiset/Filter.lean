@@ -135,7 +135,7 @@ theorem filter_cons {a : α} (s : Multiset α) :
 
 theorem filter_singleton {a : α} (p : α → Prop) [DecidablePred p] :
     filter p {a} = if p a then {a} else ∅ := by
-  simp [singleton, filter_cons, filter_zero, Multiset.add_zero, empty_eq_zero]
+  simp only [singleton, filter_cons, filter_zero, Multiset.add_zero, empty_eq_zero]
 
 variable (p)
 

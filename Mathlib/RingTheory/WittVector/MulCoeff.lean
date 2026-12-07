@@ -76,7 +76,7 @@ theorem wittPolyProdRemainder_vars (n : ℕ) :
   apply Subset.trans (vars_mul _ _)
   refine union_subset ?_ ?_
   · apply Subset.trans (vars_pow _ _)
-    have : (p : 𝕄) = C (p : ℤ) := by simp [Int.cast_natCast, eq_intCast]
+    have : (p : 𝕄) = C (p : ℤ) := by simp
     rw [this, vars_C]
     apply empty_subset
   · apply Subset.trans (vars_pow _ _)

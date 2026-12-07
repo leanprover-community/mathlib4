@@ -257,6 +257,6 @@ instance : LieRing (LeftInvariantDerivation I G) where
 instance : LieAlgebra 𝕜 (LeftInvariantDerivation I G) where
   lie_smul r Y Z := by
     ext1
-    simp [commutator_apply, map_smul, smul_sub, coe_smul, Pi.smul_apply]
+    simp only [commutator_apply, map_smul, smul_sub, coe_smul, Pi.smul_apply]
 
 end LeftInvariantDerivation

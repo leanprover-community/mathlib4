@@ -146,7 +146,7 @@ def toMatrixEquiv [Fintype ι] (e : Basis ι R M) : (ι → M) ≃ₗ[R] Matrix 
   right_inv := by
     intro m
     ext k l
-    simp [e.toMatrix_apply, ← e.equivFun_apply, ← e.equivFun_symm_apply,
+    simp only [e.toMatrix_apply, ← e.equivFun_apply, ← e.equivFun_symm_apply,
       LinearEquiv.apply_symm_apply]
 
 variable (R₂) in

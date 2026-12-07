@@ -326,7 +326,7 @@ variable {g g' l}
 
 @[simp]
 theorem isBigOWith_zero_right_iff : (IsBigOWith c l f'' fun _x => (0 : F')) ↔ f'' =ᶠ[l] 0 := by
-  simp [isBigOWith_iff, norm_zero, mul_zero, norm_le_zero_iff, EventuallyEq, Pi.zero_apply]
+  simp [isBigOWith_iff, norm_zero, mul_zero, norm_le_zero_iff, EventuallyEq]
 
 @[simp]
 theorem isBigO_zero_right_iff : (f'' =O[l] fun _x => (0 : F')) ↔ f'' =ᶠ[l] 0 :=

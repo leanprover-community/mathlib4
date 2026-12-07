@@ -151,7 +151,7 @@ instance : Unique ℕ∞ˣ where
       simp [h] at this
     have x_inv_top : x.inv ≠ ⊤ := by
       intro h
-      simp [h, ne_eq, x.ne_zero, not_false_eq_true, mul_top, top_ne_one] at this
+      simp only [h, ne_eq, x.ne_zero, not_false_eq_true, mul_top, top_ne_one] at this
     obtain ⟨y, x_y⟩ := ne_top_iff_exists.1 x_top
     obtain ⟨z, x_z⟩ := ne_top_iff_exists.1 x_inv_top
     replace x_y := x_y.symm

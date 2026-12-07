@@ -169,7 +169,7 @@ theorem eventually_not : (∀ᶠ x in f, ¬p x) ↔ ¬∀ᶠ x in f, p x :=
   compl_mem_iff_notMem
 
 theorem eventually_imp : (∀ᶠ x in f, p x → q x) ↔ (∀ᶠ x in f, p x) → ∀ᶠ x in f, q x := by
-  simp [imp_iff_not_or, eventually_or, eventually_not]
+  simp only [imp_iff_not_or, eventually_or, eventually_not]
 
 /-- Pushforward for ultrafilters. -/
 nonrec def map (m : α → β) (f : Ultrafilter α) : Ultrafilter β :=
@@ -203,7 +203,7 @@ nonrec def comap {m : α → β} (u : Ultrafilter β) (inj : Injective m) (large
   toFilter := comap m u
   neBot' := u.neBot'.comap_of_range_mem large
   le_of_le g hg hgu := by
-    simp [← u.unique (map_le_iff_le_comap.2 hgu), comap_map inj, le_rfl]
+    simp [← u.unique (map_le_iff_le_comap.2 hgu), comap_map inj]
 
 @[simp]
 theorem mem_comap {m : α → β} (u : Ultrafilter β) (inj : Injective m) (large : Set.range m ∈ u)
@@ -266,7 +266,7 @@ instance [Nonempty α] : Nonempty (Ultrafilter α) :=
 defined in terms of map and join. -/
 def bind (f : Ultrafilter α) (m : α → Ultrafilter β) : Ultrafilter β :=
   ofComplNotMemIff (Filter.bind ↑f fun x => ↑(m x)) fun s => by
-    simp [mem_bind', mem_coe, ← compl_mem_iff_notMem, compl_ofPred, compl_compl]
+    simp only [mem_bind', mem_coe, ← compl_mem_iff_notMem, compl_ofPred, compl_compl]
 
 instance instBind : Bind Ultrafilter :=
   ⟨@Ultrafilter.bind⟩

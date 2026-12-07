@@ -230,7 +230,7 @@ lemma degree_eq_zero_iff {R : Type*}
     (d : σ →₀ R) :
     degree d = 0 ↔ d = 0 := by
   simp [degree_apply, Finset.sum_eq_zero_iff, mem_support_iff, ne_eq, _root_.not_imp_self,
-    DFunLike.ext_iff, coe_zero, Pi.zero_apply]
+    DFunLike.ext_iff, coe_zero]
 
 theorem le_degree {R : Type*}
     [AddCommMonoid R] [PartialOrder R] [CanonicallyOrderedAdd R]

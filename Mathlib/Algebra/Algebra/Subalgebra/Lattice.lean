@@ -141,7 +141,7 @@ theorem coe_sInf (S : Set (Subalgebra R A)) : (↑(sInf S) : Set A) = ⋂ s ∈ 
 
 @[simp]
 theorem mem_sInf {S : Set (Subalgebra R A)} {x : A} : x ∈ sInf S ↔ ∀ p ∈ S, x ∈ p := by
-  simp [← SetLike.mem_coe, coe_sInf, Set.mem_iInter₂]
+  simp [← SetLike.mem_coe, coe_sInf]
 
 @[simp]
 theorem sInf_toSubmodule (S : Set (Subalgebra R A)) :
@@ -175,7 +175,7 @@ theorem coe_iInf {ι : Sort*} {S : ι → Subalgebra R A} : (↑(⨅ i, S i) : S
 
 @[simp]
 theorem mem_iInf {ι : Sort*} {S : ι → Subalgebra R A} {x : A} : x ∈ ⨅ i, S i ↔ ∀ i, x ∈ S i := by
-  simp [iInf, mem_sInf, Set.forall_mem_range]
+  simp [iInf, mem_sInf]
 
 theorem map_iInf {ι : Sort*} [Nonempty ι] (f : A →ₐ[R] B) (hf : Function.Injective f)
     (s : ι → Subalgebra R A) : (iInf s).map f = ⨅ (i : ι), (s i).map f := by
@@ -346,7 +346,7 @@ instance : Unique (Subalgebra R R) :=
       intro S
       refine le_antisymm ?_ bot_le
       intro _ _
-      simp [Set.mem_range, mem_bot, algebraMap_self_apply, exists_apply_eq_apply, default] }
+      simp [mem_bot, default] }
 
 section Center
 

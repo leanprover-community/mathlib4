@@ -563,7 +563,7 @@ abbrev of (X : α → V) (d : ∀ n, X (n + 1) ⟶ X n) (sq : ∀ n, d (n + 1) �
     d_comp_d' := fun i j k hij hjk => by
       dsimp [of.d] at hij hjk ⊢
       subst hij hjk
-      simp [eqToHom_refl, id_comp, dite_eq_ite, ite_true, sq] }
+      simp [eqToHom_refl, id_comp, sq] }
 
 variable (X : α → V) (d : ∀ n, X (n + 1) ⟶ X n) (sq : ∀ n, d (n + 1) ≫ d n = 0)
 

@@ -140,7 +140,7 @@ theorem setOfTop_eq_univ [Nontrivial R] : setOfIdeal (⊤ : Ideal C(X, R)) = Set
 @[simp]
 theorem idealOfEmpty_eq_bot : idealOfSet R (∅ : Set X) = ⊥ :=
   Ideal.ext fun f => by
-    simp [mem_idealOfSet, Set.compl_empty, Set.mem_univ, forall_true_left, Ideal.mem_bot,
+    simp [mem_idealOfSet, Set.compl_empty, Set.mem_univ,
       DFunLike.ext_iff, zero_apply]
 
 @[simp]

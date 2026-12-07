@@ -213,7 +213,7 @@ theorem descPochhammer_smeval_eq_ascPochhammer (r : R) (n : ℕ) :
     rw [Nat.cast_succ, sub_add, add_sub_cancel_right, descPochhammer_succ_right, smeval_mul, ih,
       ascPochhammer_succ_left, X_mul, smeval_mul_X, smeval_comp, smeval_sub, ← C_eq_natCast,
       smeval_add, smeval_one, smeval_C]
-    simp [smeval_X, npow_one, npow_zero, zsmul_one, Int.cast_natCast, one_smul]
+    simp [smeval_X, npow_one, npow_zero, Int.cast_natCast, one_smul]
 
 theorem descPochhammer_smeval_eq_descFactorial (n k : ℕ) :
     (descPochhammer ℤ k).smeval (n : R) = n.descFactorial k := by
@@ -363,7 +363,7 @@ theorem smeval_ascPochhammer_int_ofNat {R} [NonAssocRing R] [Pow R ℕ] [NatPowA
   | n + 1 => by
     simp only [ascPochhammer_succ_right, smeval_mul]
     rw [smeval_ascPochhammer_int_ofNat r n]
-    simp [smeval_add, smeval_X, ← C_eq_natCast, smeval_C, natCast_zsmul, nsmul_eq_mul,
+    simp only [smeval_add, smeval_X, ← C_eq_natCast, smeval_C, natCast_zsmul, nsmul_eq_mul,
       Nat.cast_id]
 
 end Ring
@@ -398,7 +398,7 @@ theorem descPochhammer_eq_factorial_smul_choose [NatPowAssoc R] (r : R) (n : ℕ
     smeval_comp, add_comm_sub, smeval_add, smeval_X, npow_one]
   have h : smeval (1 - n : Polynomial ℤ) r = 1 - n := by
     rw [← C_eq_natCast, ← C_1, ← C_sub, smeval_C]
-    simp [npow_zero, zsmul_one, Int.cast_sub, Int.cast_one, Int.cast_natCast]
+    simp [npow_zero, Int.cast_sub, Int.cast_one, Int.cast_natCast]
   rw [h, ascPochhammer_smeval_cast, add_comm_sub]
 
 theorem choose_natCast [NatPowAssoc R] (n k : ℕ) : choose (n : R) k = Nat.choose n k := by

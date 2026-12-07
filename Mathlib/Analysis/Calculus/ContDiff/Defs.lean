@@ -204,7 +204,7 @@ theorem contDiffWithinAt_iff_forall_nat_le {n : ℕ∞} :
 
 theorem contDiffWithinAt_infty :
     ContDiffWithinAt 𝕜 ∞ f s x ↔ ∀ n : ℕ, ContDiffWithinAt 𝕜 n f s x :=
-  contDiffWithinAt_iff_forall_nat_le.trans <| by simp [forall_prop_of_true, le_top]
+  contDiffWithinAt_iff_forall_nat_le.trans <| by simp [le_top]
 
 theorem ContDiffWithinAt.continuousWithinAt (h : ContDiffWithinAt 𝕜 n f s x) :
     ContinuousWithinAt f s x := by
@@ -497,7 +497,7 @@ theorem ContDiffWithinAt.contDiffOn' (hm : m ≤ n) (h' : m = ∞ → n = ω)
     suffices ContDiffOn 𝕜 ω f (insert x s ∩ u) from this.of_le le_top
     intro y hy
     refine ⟨insert x s ∩ u, ?_, p, hp.mono hut, fun i ↦ (h'p i).mono hut⟩
-    simp [insert_eq_of_mem, hy, self_mem_nhdsWithin]
+    simp only [insert_eq_of_mem, hy, self_mem_nhdsWithin]
   · match m with
     | ω => simp [hn] at hm
     | ∞ => exact (hn (h' rfl)).elim
@@ -546,7 +546,7 @@ theorem contDiffOn_iff_forall_nat_le {n : ℕ∞} :
   ⟨fun H _ hm => H.of_le (mod_cast hm), fun H x hx m hm => H m hm x hx m le_rfl⟩
 
 theorem contDiffOn_infty : ContDiffOn 𝕜 ∞ f s ↔ ∀ n : ℕ, ContDiffOn 𝕜 n f s :=
-  contDiffOn_iff_forall_nat_le.trans <| by simp [le_top, forall_prop_of_true]
+  contDiffOn_iff_forall_nat_le.trans <| by simp [le_top]
 
 theorem contDiffOn_all_iff_nat :
     (∀ (n : ℕ∞), ContDiffOn 𝕜 n f s) ↔ ∀ n : ℕ, ContDiffOn 𝕜 n f s := by
@@ -1170,9 +1170,9 @@ theorem contDiff_iff_forall_nat_le {n : ℕ∞} :
 theorem contDiff_succ_iff_hasFDerivAt {n : ℕ} :
     ContDiff 𝕜 (n + 1) f ↔
       ∃ f' : E → E →L[𝕜] F, ContDiff 𝕜 n f' ∧ ∀ x, HasFDerivAt f (f' x) x := by
-  simp [← contDiffOn_univ, ← hasFDerivWithinAt_univ, Set.mem_univ, forall_true_left,
+  simp [← contDiffOn_univ, ← hasFDerivWithinAt_univ, Set.mem_univ,
     contDiffOn_succ_iff_hasFDerivWithinAt_of_uniqueDiffOn, uniqueDiffOn_univ,
-    WithTop.natCast_ne_top, analyticOn_univ, false_implies, true_and]
+    WithTop.natCast_ne_top, analyticOn_univ, true_and]
 
 theorem contDiff_one_iff_hasFDerivAt : ContDiff 𝕜 1 f ↔
     ∃ f' : E → E →L[𝕜] F, Continuous f' ∧ ∀ x, HasFDerivAt f (f' x) x := by

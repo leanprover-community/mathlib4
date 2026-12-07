@@ -86,10 +86,10 @@ end RealTVS
 section Real
 
 theorem uniqueDiffOn_Ici (a : ℝ) : UniqueDiffOn ℝ (Ici a) :=
-  uniqueDiffOn_convex (convex_Ici a) <| by simp [interior_Ici, nonempty_Ioi]
+  uniqueDiffOn_convex (convex_Ici a) <| by simp [nonempty_Ioi]
 
 theorem uniqueDiffOn_Iic (a : ℝ) : UniqueDiffOn ℝ (Iic a) :=
-  uniqueDiffOn_convex (convex_Iic a) <| by simp [interior_Iic, nonempty_Iio]
+  uniqueDiffOn_convex (convex_Iic a) <| by simp [nonempty_Iio]
 
 theorem uniqueDiffOn_Ioi (a : ℝ) : UniqueDiffOn ℝ (Ioi a) :=
   isOpen_Ioi.uniqueDiffOn

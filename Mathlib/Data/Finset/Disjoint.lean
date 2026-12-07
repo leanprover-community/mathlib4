@@ -101,7 +101,7 @@ theorem disjoint_self_iff_empty (s : Finset α) : Disjoint s s ↔ s = ∅ :=
 
 @[simp, norm_cast]
 theorem disjoint_coe : Disjoint (s : Set α) t ↔ Disjoint s t := by
-  simp [Finset.disjoint_left, Set.disjoint_left, mem_coe]
+  simp [Finset.disjoint_left, Set.disjoint_left]
 
 @[simp, norm_cast]
 theorem pairwiseDisjoint_coe {ι : Type*} {s : Set ι} {f : ι → Finset α} :
@@ -177,7 +177,7 @@ variable [DecidableEq α] {s t u v : Finset α} {a b : α} {f : α → β}
 
 @[simp, grind =]
 theorem disjoint_insert_left : Disjoint (insert a s) t ↔ a ∉ t ∧ Disjoint s t := by
-  simp [disjoint_left, mem_insert, or_imp, forall_and, forall_eq]
+  simp [disjoint_left, mem_insert, or_imp, forall_and]
 
 @[simp, grind =]
 theorem disjoint_insert_right : Disjoint s (insert a t) ↔ a ∉ s ∧ Disjoint s t :=

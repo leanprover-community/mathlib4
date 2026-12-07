@@ -92,7 +92,7 @@ theorem map_swap_antidiagonal (s : Multiset α) :
   induction s using Multiset.induction_on with
   | empty => rfl
   | cons a s ih =>
-    simp [antidiagonal_cons, map_add, map_map, ← Prod.map_comp_swap,
+    simp only [antidiagonal_cons, map_add, map_map, ← Prod.map_comp_swap,
       ← Multiset.map_map _ Prod.swap, ih, add_comm]
 
 theorem antidiagonal_eq_map_powerset [DecidableEq α] (s : Multiset α) :

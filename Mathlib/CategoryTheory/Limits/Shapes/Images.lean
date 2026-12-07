@@ -964,10 +964,10 @@ instance (priority := 100) hasStrongEpiImages_of_hasPullbacks_of_hasEqualizers [
                   m_mono := mono_comp _ _
                   e := pullback.lift _ _ sq.w } ≫
               pullback.fst h y
-          fac_left := by simp [image.fac_lift_assoc, pullback.lift_fst]
+          fac_left := by simp [image.fac_lift_assoc]
           fac_right := by
             apply image.ext
-            simp [sq.w, Category.assoc, image.fac_lift_assoc, pullback.lift_fst_assoc] }
+            simp [sq.w, Category.assoc, image.fac_lift_assoc] }
 
 end HasStrongEpiImages
 

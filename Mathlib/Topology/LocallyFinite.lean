@@ -127,7 +127,7 @@ theorem closure_iUnion (h : LocallyFinite f) : closure (⋃ i, f i) = ⋃ i, clo
 
 theorem isClosed_iUnion (hf : LocallyFinite f) (hc : ∀ i, IsClosed (f i)) :
     IsClosed (⋃ i, f i) := by
-  simp [← closure_eq_iff_isClosed, hf.closure_iUnion, (hc _).closure_eq]
+  simp [← closure_eq_iff_isClosed, hf.closure_iUnion]
 
 /-- If `f : β → Set α` is a locally finite family of closed sets, then for any `x : α`, the
 intersection of the complements to `f i`, `x ∉ f i`, is a neighbourhood of `x`. -/

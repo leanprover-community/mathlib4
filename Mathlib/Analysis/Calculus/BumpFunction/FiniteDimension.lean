@@ -94,7 +94,7 @@ theorem IsOpen.exists_contDiff_support_eq {n : ℕ∞} {s : Set E} (hs : IsOpen 
   rcases eq_empty_or_nonempty s with (rfl | h's)
   · exact
       ⟨fun _ => 0, Function.support_zero, contDiff_const, by
-        simp [range_const, singleton_subset_iff, left_mem_Icc, zero_le_one]⟩
+        simp [range_const, singleton_subset_iff, zero_le_one]⟩
   let ι := { f : E → ℝ // f.support ⊆ s ∧ HasCompactSupport f ∧ ContDiff ℝ ∞ f ∧ range f ⊆ Icc 0 1 }
   obtain ⟨T, T_count, hT⟩ : ∃ T : Set ι, T.Countable ∧ ⋃ f ∈ T, support (f : E → ℝ) = s := by
     have : ⋃ f : ι, (f : E → ℝ).support = s := by
@@ -103,7 +103,7 @@ theorem IsOpen.exists_contDiff_support_eq {n : ℕ∞} {s : Set E} (hs : IsOpen 
       rcases exists_contDiff_tsupport_subset (hs.mem_nhds hx) with ⟨f, hf⟩
       let g : ι := ⟨f, (subset_tsupport f).trans hf.1, hf.2.1, hf.2.2.1, hf.2.2.2.1⟩
       have : x ∈ support (g : E → ℝ) := by
-        simp [g, hf.2.2.2.2, mem_support, Ne, one_ne_zero, not_false_iff]
+        simp [g, hf.2.2.2.2, mem_support, Ne, one_ne_zero]
       exact mem_iUnion_of_mem _ this
     simp_rw [← this]
     apply isOpen_iUnion_countable
@@ -301,7 +301,7 @@ theorem w_nonneg (D : ℝ) (x : E) : 0 ≤ w D x := by
   apply pow_nonneg (abs_nonneg D)
 
 theorem w_mul_φ_nonneg (D : ℝ) (x y : E) : 0 ≤ w D y * φ (x - y) :=
-  mul_nonneg (w_nonneg D y) (indicator_nonneg (by simp [zero_le_one, imp_true_iff]) _)
+  mul_nonneg (w_nonneg D y) (indicator_nonneg (by simp [zero_le_one]) _)
 
 variable (E)
 
@@ -318,7 +318,7 @@ theorem w_support {D : ℝ} (Dpos : 0 < D) : support (w D : E → ℝ) = ball 0 
   have C : D ^ finrank ℝ E ≠ 0 := by
     norm_cast
     exact pow_ne_zero _ Dpos.ne'
-  simp [w_def, smul_eq_mul, support_mul, support_inv, univ_inter,
+  simp [w_def, smul_eq_mul, support_mul, support_inv,
     support_comp_inv_smul₀ Dpos.ne', u_support, B, support_const (u_int_pos E).ne', support_const C,
     abs_of_nonneg Dpos.le]
 
@@ -357,7 +357,7 @@ theorem y_eq_one_of_mem_closedBall {D : ℝ} {x : E} (Dpos : 0 < D)
   have Bx : φ x = 1 := B _ (mem_ball_self Dpos)
   have B' : ∀ y, y ∈ ball x D → φ y = φ x := by rw [Bx]; exact B
   rw [convolution_eq_right' _ (le_of_eq (w_support E Dpos)) B']
-  simp [lsmul_apply, smul_eq_mul, integral_mul_const, w_integral E Dpos, Bx,
+  simp only [lsmul_apply, smul_eq_mul, integral_mul_const, w_integral E Dpos, Bx,
     one_mul]
 
 theorem y_eq_zero_of_notMem_ball {D : ℝ} {x : E} (Dpos : 0 < D) (hx : x ∉ ball (0 : E) (1 + D)) :
@@ -375,7 +375,7 @@ theorem y_eq_zero_of_notMem_ball {D : ℝ} {x : E} (Dpos : 0 < D) (hx : x ∉ ba
   have Bx : φ x = 0 := B _ (mem_ball_self Dpos)
   have B' : ∀ y, y ∈ ball x D → φ y = φ x := by rw [Bx]; exact B
   rw [convolution_eq_right' _ (le_of_eq (w_support E Dpos)) B']
-  simp [lsmul_apply, smul_eq_mul, Bx, mul_zero, integral_const]
+  simp [lsmul_apply, smul_eq_mul, Bx, mul_zero]
 
 theorem y_nonneg (D : ℝ) (x : E) : 0 ≤ y D x :=
   integral_nonneg (w_mul_φ_nonneg D x)
@@ -477,7 +477,7 @@ instance (priority := 100) {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
         push _ ∈ _
         split_ifs with h
         · refine ⟨y_nonneg _ _, y_le_one _ (IR R h)⟩
-        · simp [le_refl, zero_le_one, and_self]
+        · simp [zero_le_one, and_self]
       symmetric := fun R x => by
         split_ifs
         · simp [y_neg, smul_neg]
@@ -489,7 +489,7 @@ instance (priority := 100) {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
             (Ioi 1 ×ˢ univ) by
           apply this.congr
           rintro ⟨R, x⟩ ⟨hR : 1 < R, _⟩
-          simp [hR, uncurry_apply_pair, ite_true, Function.comp_apply]
+          simp [hR, uncurry_apply_pair, Function.comp_apply]
         apply (y_smooth E).comp
         · apply ContDiffOn.prodMk
           · refine
@@ -507,7 +507,7 @@ instance (priority := 100) {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
         · rintro ⟨R, x⟩ ⟨hR : 1 < R, _⟩
           have A : 0 < (R - 1) / (R + 1) := by apply div_pos <;> linarith
           have B : (R - 1) / (R + 1) < 1 := by apply (div_lt_one _).2 <;> linarith
-          simp [prodMk_mem_set_prod_eq, mem_Ioo, mem_univ, and_true, A, B]
+          simp [mem_Ioo, mem_univ, A, B]
       eq_one := fun R hR x hx => by
         have A : 0 < R + 1 := by linarith
         simp only [hR, ite_true]

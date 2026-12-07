@@ -96,7 +96,7 @@ theorem mem_span_p_pow_iff_le_coeff_eq_zero (x : 𝕎 k) (n : ℕ) :
       · rw [← WittVector.frobeniusEquiv_apply, ← RingEquiv.coe_trans]
         simp
       · rw [Function.Commute, Function.Semiconj, ← WittVector.frobeniusEquiv_apply]
-        simp [RingEquiv.apply_symm_apply, RingEquiv.symm_apply_apply, implies_true]
+        simp only [RingEquiv.apply_symm_apply, RingEquiv.symm_apply_apply, implies_true]
 
 lemma ker_constantCoeff : RingHom.ker constantCoeff = Ideal.span {(p : 𝕎 k)} := by
   ext

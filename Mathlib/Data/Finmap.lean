@@ -456,7 +456,7 @@ theorem insert_insert {a} {b b' : β a} (s : Finmap β) :
 theorem insert_insert_of_ne {a a'} {b : β a} {b' : β a'} (s : Finmap β) (h : a ≠ a') :
     (s.insert a b).insert a' b' = (s.insert a' b').insert a b :=
   induction_on s fun s => by
-    simp [insert_toFinmap, AList.toFinmap_eq, AList.insert_insert_of_ne _ h]
+    simp only [insert_toFinmap, AList.toFinmap_eq, AList.insert_insert_of_ne _ h]
 
 theorem toFinmap_cons (a : α) (b : β a) (xs : List (Sigma β)) :
     List.toFinmap (⟨a, b⟩ :: xs) = insert a b xs.toFinmap :=
@@ -471,7 +471,7 @@ theorem mem_list_toFinmap (a : α) (xs : List (Sigma β)) :
     simp only [toFinmap_cons, *, exists_or, mem_cons, mem_insert, exists_and_left, Sigma.mk.inj_iff]
     refine (or_congr_left <| and_iff_left_of_imp ?_).symm
     rintro rfl
-    simp [exists_eq, heq_iff_eq]
+    simp [exists_eq]
 
 @[simp]
 theorem insert_singleton_eq {a : α} {b b' : β a} : insert a b (singleton a b') = singleton a b := by
@@ -543,7 +543,7 @@ theorem insert_union {a} {b : β a} {s₁ s₂ : Finmap β} : insert a b (s₁ �
 
 theorem union_assoc {s₁ s₂ s₃ : Finmap β} : s₁ ∪ s₂ ∪ s₃ = s₁ ∪ (s₂ ∪ s₃) :=
   induction_on₃ s₁ s₂ s₃ fun s₁ s₂ s₃ => by
-    simp [AList.toFinmap_eq, union_toFinmap, AList.union_assoc]
+    simp only [AList.toFinmap_eq, union_toFinmap, AList.union_assoc]
 
 @[simp]
 theorem empty_union {s₁ : Finmap β} : ∅ ∪ s₁ = s₁ :=
@@ -601,7 +601,7 @@ theorem disjoint_union_right (x y z : Finmap β) :
 theorem union_comm_of_disjoint {s₁ s₂ : Finmap β} : Disjoint s₁ s₂ → s₁ ∪ s₂ = s₂ ∪ s₁ :=
   induction_on₂ s₁ s₂ fun s₁ s₂ => by
     intro h
-    simp [AList.toFinmap_eq, union_toFinmap, AList.union_comm_of_disjoint h]
+    simp only [AList.toFinmap_eq, union_toFinmap, AList.union_comm_of_disjoint h]
 
 theorem union_cancel {s₁ s₂ s₃ : Finmap β} (h : Disjoint s₁ s₃) (h' : Disjoint s₂ s₃) :
     s₁ ∪ s₃ = s₂ ∪ s₃ ↔ s₁ = s₂ :=

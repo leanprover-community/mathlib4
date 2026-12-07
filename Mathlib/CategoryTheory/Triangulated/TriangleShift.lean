@@ -74,7 +74,7 @@ noncomputable def Triangle.shiftFunctorZero : Triangle.shiftFunctor C 0 ≅ 𝟭
         dsimp
         simp [one_smul, assoc, shiftFunctorComm_zero_hom_app,
           ← Functor.map_comp, Iso.inv_hom_id_app, Functor.id_obj, Functor.map_id,
-          comp_id, NatTrans.naturality, Functor.id_map]))
+          comp_id, Functor.id_map]))
       (by cat_disch)
 
 /-- The canonical isomorphism

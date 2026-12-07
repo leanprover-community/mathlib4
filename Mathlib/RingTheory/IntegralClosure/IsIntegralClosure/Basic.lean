@@ -407,7 +407,7 @@ lemma isTorsionFree [Module R A] [IsScalarTower R A B] [IsTorsionFree R B] : IsT
   refine
     Function.Injective.moduleIsTorsionFree _ (IsIntegralClosure.algebraMap_injective A R B)
       fun _ _ => ?_
-  simp [Algebra.algebraMap_eq_smul_one, IsScalarTower.smul_assoc]
+  simp [Algebra.algebraMap_eq_smul_one]
 
 variable {R} (A) {B}
 

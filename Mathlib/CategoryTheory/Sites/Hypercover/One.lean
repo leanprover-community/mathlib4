@@ -989,7 +989,7 @@ variable (J) in
 @[simps toPreOneHypercover]
 def trivial (S : C) : OneHypercover.{w} J S where
   __ := PreOneHypercover.trivial S
-  mem₀ := by simp [PreOneHypercover.sieve₀_trivial, J.top_mem]
+  mem₀ := by simp only [PreOneHypercover.sieve₀_trivial, J.top_mem]
   mem₁ _ _ _ _ _ h := by
     simp only [PreOneHypercover.trivial_toPreZeroHypercover, PreZeroHypercover.singleton_X,
       PreZeroHypercover.singleton_f, Category.comp_id] at h

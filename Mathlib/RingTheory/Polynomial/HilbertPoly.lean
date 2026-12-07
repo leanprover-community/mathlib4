@@ -81,9 +81,9 @@ lemma coeff_preHilbertPoly_self [CharZero F] (d k : ℕ) :
   nth_rw 3 [heq]
   calc
   _ = (d ! : F)⁻¹ • ((ascPochhammer F d).comp (X - C ((k : F) - 1))).leadingCoeff := by
-    simp [sub_add, ← C_1, ← map_sub, AddMonoidAlgebra.coeff_smul_apply, coeff_natDegree]
+    simp only [sub_add, ← C_1, ← map_sub, AddMonoidAlgebra.coeff_smul_apply, coeff_natDegree]
   _ = (d ! : F)⁻¹ := by
-    simp [leadingCoeff_comp (ne_of_eq_of_ne (natDegree_X_sub_C _) one_ne_zero), Monic.def.1
+    simp only [leadingCoeff_comp (ne_of_eq_of_ne (natDegree_X_sub_C _) one_ne_zero), Monic.def.1
       (monic_ascPochhammer _ _), leadingCoeff_X_sub_C, one_pow, smul_eq_mul, mul_one]
 
 lemma leadingCoeff_preHilbertPoly [CharZero F] (d k : ℕ) :
@@ -124,7 +124,7 @@ noncomputable def hilbertPoly (p : F[X]) : (d : ℕ) → F[X]
 lemma hilbertPoly_zero_left (d : ℕ) : hilbertPoly (0 : F[X]) d = 0 := by
   delta hilbertPoly; induction d with
   | zero => simp
-  | succ d _ => simp [coeff_zero, zero_smul, Finset.sum_const_zero]
+  | succ d _ => simp [zero_smul, Finset.sum_const_zero]
 
 lemma hilbertPoly_zero_right (p : F[X]) : hilbertPoly p 0 = 0 := rfl
 
@@ -149,12 +149,12 @@ lemma hilbertPoly_smul (a : F) (p : F[X]) (d : ℕ) :
     hilbertPoly (a • p) d = a • hilbertPoly p d := by
   delta hilbertPoly
   induction d with
-  | zero => simp [smul_zero]
+  | zero => simp only [smul_zero]
   | succ d _ =>
       simp only
       rw [← sum_def _ fun _ r => r • _, ← sum_def _ fun _ r => r • _, Polynomial.smul_sum,
         sum_smul_index' _ _ _ fun i => zero_smul F (preHilbertPoly F d i)]
-      simp [smul_assoc]
+      simp only [smul_assoc]
 
 variable (F) in
 /--

@@ -126,12 +126,12 @@ theorem constantCoeff_wittPolynomial [hp : Fact p.Prime] (n : ℕ) :
 
 @[simp]
 theorem wittPolynomial_zero : wittPolynomial p R 0 = X 0 := by
-  simp [wittPolynomial, X, sum_singleton, range_one, pow_zero, zero_add, tsub_self]
+  simp [wittPolynomial, X, sum_singleton, range_one, pow_zero, zero_add]
 
 @[simp]
 theorem wittPolynomial_one : wittPolynomial p R 1 = C (p : R) * X 1 + X 0 ^ p := by
   simp [wittPolynomial_eq_sum_C_mul_X_pow, sum_range_succ_comm, range_one, sum_singleton,
-    one_mul, pow_one, C_1, pow_zero, tsub_self, tsub_zero]
+    one_mul, pow_one, pow_zero, tsub_self, tsub_zero]
 
 theorem aeval_wittPolynomial {A : Type*} [CommRing A] [Algebra R A] (f : ℕ → A) (n : ℕ) :
     aeval f (W_ R n) = ∑ i ∈ range (n + 1), (p : A) ^ i * f i ^ p ^ (n - i) := by

@@ -128,7 +128,7 @@ lemma threeGPFree_image (hf : IsMulFreimanIso 2 s t f) (hAs : A ⊆ s) :
   rw [ThreeGPFree, ThreeGPFree]
   have := (hf.bijOn.injOn.mono hAs).bijOn_image (f := f)
   simp +contextual
-    [((hf.bijOn.injOn.mono hAs).bijOn_image (f := f)).forall,
+    [
     hf.mul_eq_mul (hAs _) (hAs _) (hAs _) (hAs _), this.injOn.eq_iff]
 
 @[to_additive] alias ⟨_, ThreeGPFree.image⟩ := threeGPFree_image

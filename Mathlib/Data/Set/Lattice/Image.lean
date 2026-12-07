@@ -438,7 +438,7 @@ theorem iUnion₂_prod_const {s : ∀ i, κ i → Set α} {t : Set β} :
 
 theorem sUnion_prod_const {C : Set (Set α)} {t : Set β} :
     ⋃₀ C ×ˢ t = ⋃₀ ((fun s : Set α => s ×ˢ t) '' C) := by
-  simp [sUnion_eq_biUnion, iUnion₂_prod_const, biUnion_image]
+  simp [sUnion_eq_biUnion, iUnion₂_prod_const]
 
 theorem iUnion_prod {ι ι' α β} (s : ι → Set α) (t : ι' → Set β) :
     ⋃ x : ι × ι', s x.1 ×ˢ t x.2 = (⋃ i : ι, s i) ×ˢ ⋃ i : ι', t i := by

@@ -575,7 +575,7 @@ theorem aevalTower_comp_toAlgHom : (aevalTower g y).comp (IsScalarTower.toAlgHom
 @[simp]
 theorem aevalTower_id : aevalTower (AlgHom.id S S) = aeval := by
   ext s
-  simp [eval_X, aevalTower_X, coe_aeval_eq_eval]
+  simp [aevalTower_X]
 
 @[simp]
 theorem aevalTower_ofId : aevalTower (Algebra.ofId S A') = aeval := by

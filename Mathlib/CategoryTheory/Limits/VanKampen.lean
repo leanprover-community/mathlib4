@@ -271,7 +271,7 @@ theorem IsUniversalColimit.map_reflective
     intro j
     rw [← cancel_mono (adj.counit.app <| F.obj j)]
     dsimp [α']
-    simp [Category.comp_id, Adjunction.counit_naturality_assoc, Category.id_comp,
+    simp only [Category.comp_id, Adjunction.counit_naturality_assoc, Category.id_comp,
       Adjunction.counit_naturality, Category.assoc, Functor.map_comp]
   have hc'' : ∀ j, α.app j ≫ Gl.map (c.ι.app j) = c'.ι.app j ≫ f := NatTrans.congr_app h
   let β := isoWhiskerLeft F' (asIso adj.counit) ≪≫ F'.rightUnitor
@@ -305,13 +305,13 @@ theorem IsUniversalColimit.map_reflective
           pullback.lift_fst, pullback.lift_snd, Category.assoc,
           Functor.mapCocone_ι_app, ← Gl.map_comp]
       · dsimp [β]
-        simp [IsIso.comp_inv_eq, adj.counit_naturality, Category.comp_id]
+        simp only [IsIso.comp_inv_eq, adj.counit_naturality, Category.comp_id]
       · rw [Gl.map_comp, hα'', Category.assoc, hc'']
         dsimp [β]
         rw [Category.comp_id, Category.assoc]
   have :
       cf.hom ≫ (PreservesPullback.iso _ _ _).hom ≫ pullback.fst _ _ ≫ adj.counit.app _ = 𝟙 _ := by
-    simp [cf, IsIso.inv_hom_id, Iso.inv_hom_id_assoc, Category.assoc,
+    simp only [cf, IsIso.inv_hom_id, Iso.inv_hom_id_assoc, Category.assoc,
       pullback.lift_fst_assoc]
   have : IsIso cf := by
     apply @Cocone.cocone_iso_of_hom_iso (i := ?_)
@@ -323,7 +323,7 @@ theorem IsUniversalColimit.map_reflective
       (isColimitOfPreserves Gl Hc'').ofIsoColimit (asIso cf).symm⟩
   · ext j
     dsimp [c'']
-    simp [pullback.lift_snd]
+    simp only [pullback.lift_snd]
   · intro j
     apply IsPullback.of_right _ _ (IsPullback.of_hasPullback _ _)
     · dsimp [α', c'']
@@ -336,10 +336,10 @@ theorem IsUniversalColimit.map_reflective
       congr 1
       rw [← cancel_mono (Gr.map (adj.counit.app (F.obj j)))]
       dsimp
-      simp [Category.comp_id, Adjunction.right_triangle_components, Category.id_comp,
+      simp only [Category.comp_id, Adjunction.right_triangle_components, Category.id_comp,
         Category.assoc]
     · dsimp [c'']
-      simp [pullback.lift_snd]
+      simp only [pullback.lift_snd]
 
 theorem IsVanKampenColimit.map_reflective [HasColimitsOfShape J C]
     {Gl : C ⥤ D} {Gr : D ⥤ C} (adj : Gl ⊣ Gr) [Gr.Full] [Gr.Faithful]
@@ -618,13 +618,13 @@ theorem isVanKampenColimit_extendCofan {n : ℕ} (f : Fin (n + 1) → C)
     apply BinaryCofan.IsColimit.mk _ (fun {T} f₁ f₂ ↦ Hc.desc (Cofan.mk T (Fin.cases f₁
       (fun i ↦ Sigma.ι (fun (j : Fin n) ↦ (Discrete.functor F').obj ⟨j.succ⟩) _ ≫ f₂))))
     · intro T f₁ f₂
-      simp [Discrete.functor_obj, BinaryCofan.mk_pt,
+      simp [BinaryCofan.mk_pt,
         BinaryCofan.mk_inl, IsColimit.fac, Cofan.mk_pt, Cofan.mk_ι_app,
         Fin.cases_zero]
     · intro T f₁ f₂
       simp only [Discrete.functor_obj, BinaryCofan.mk_pt, BinaryCofan.mk_inr]
       ext j
-      simp [colimit.ι_desc_assoc, Discrete.functor_obj, Cofan.mk_pt,
+      simp [colimit.ι_desc_assoc, Cofan.mk_pt,
         Cofan.mk_ι_app, IsColimit.fac, Fin.cases_succ]
     · intro T f₁ f₂ f₃ m₁ m₂
       simp only [Discrete.functor_obj_eq_as, BinaryCofan.mk_pt,
@@ -635,7 +635,7 @@ theorem isVanKampenColimit_extendCofan {n : ℕ} (f : Fin (n + 1) → C)
       simp only [Discrete.functor_obj, Cofan.mk_pt, Cofan.mk_ι_app]
       induction j using Fin.inductionOn
       · simp [Fin.cases_zero, m₁]
-      · simp [← m₂, colimit.ι_desc_assoc, Discrete.functor_obj,
+      · simp [← m₂, colimit.ι_desc_assoc,
           Cofan.mk_pt, Cofan.mk_ι_app, Fin.cases_succ]
   induction j using Fin.inductionOn with
   | zero => exact t₂' ⟨WalkingPair.left⟩

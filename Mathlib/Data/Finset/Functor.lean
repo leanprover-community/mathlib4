@@ -157,7 +157,7 @@ instance : LawfulMonad Finset :=
     bind_pure_comp := fun _ _ => sup_singleton_apply _ _
     bind_map := fun _ _ => rfl
     pure_bind := fun _ _ => sup_singleton
-    bind_assoc := fun s f g => by simp [bind, sup_eq_biUnion, biUnion_biUnion] }
+    bind_assoc := fun s f g => by simp [bind, sup_eq_biUnion] }
 
 end Monad
 

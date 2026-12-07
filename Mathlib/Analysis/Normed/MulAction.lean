@@ -160,7 +160,7 @@ instance Pi.instNormSMulClass {ι : Type*} {β : ι → Type*} [Fintype ι]
 
 instance Prod.instNormSMulClass {γ : Type*} [SeminormedAddGroup γ] [SMul α γ] [NormSMulClass α γ] :
     NormSMulClass α (β × γ) where
-  norm_smul := fun r ⟨v₁, v₂⟩ ↦ by simp [smul_def, ← coe_nnNorm, nnNorm_def,
+  norm_smul := fun r ⟨v₁, v₂⟩ ↦ by simp only [smul_def, ← coe_nnNorm, nnNorm_def,
     nnNorm_smul r, ← NNReal.coe_mul, NNReal.mul_sup]
 
 instance ULift.instNormSMulClass : NormSMulClass α (ULift β) where
@@ -181,7 +181,7 @@ theorem nnDist_smul₀ (s : α) (x y : β) : nnDist (s • x) (s • y) = ‖s�
 @[deprecated (since := "2026-11-07")] alias nndist_smul₀ := nnDist_smul₀
 
 theorem edist_smul₀ (s : α) (x y : β) : edist (s • x) (s • y) = ‖s‖₊ • edist x y := by
-  simp [eDist_nnDist, nnDist_smul₀, ENNReal.coe_mul, ENNReal.smul_def, smul_eq_mul]
+  simp only [eDist_nnDist, nnDist_smul₀, ENNReal.coe_mul, ENNReal.smul_def, smul_eq_mul]
 
 instance NormSMulClass.toIsBoundedSMul : IsBoundedSMul α β :=
   .of_norm_smul_le fun r x ↦ (norm_smul r x).le

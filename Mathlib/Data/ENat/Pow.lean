@@ -90,7 +90,7 @@ lemma epow_right_mono (h : x ≠ 0) : Monotone (fun y : ℕ∞ ↦ x ^ y) := by
   induction z
   · rcases lt_trichotomy x 1 with x_0 | rfl | x_2
     · exact (h (Order.lt_one_iff.1 x_0)).rec
-    · simp [one_epow, le_refl]
+    · simp [one_epow]
     · simp [epow_top x_2, le_top]
   · exact pow_right_mono₀ (Order.one_le_iff_ne_zero.2 h) (Nat.cast_le.1 y_z)
 
@@ -167,6 +167,6 @@ lemma epow_mul : x ^ (y * z) = (x ^ y) ^ z := by
     · rw [mul_top y_0, epow_top x_2, epow_top]
       apply (epow_right_mono x_2.ne_zero (Order.one_le_iff_ne_zero.2 y_0)).trans_lt'
       simp [x_2]
-    · simp [← Nat.cast_mul, epow_natCast, pow_mul x]
+    · simp only [← Nat.cast_mul, epow_natCast, pow_mul x]
 
 end ENat

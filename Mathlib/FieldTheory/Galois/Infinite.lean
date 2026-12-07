@@ -76,7 +76,7 @@ lemma fixingSubgroup_isClosed (L : IntermediateField k K) [IsGalois k K] :
     · simp only [(IntermediateField.fixingSubgroup_isOpen
         (adjoin k {y}).toIntermediateField).smul σ, true_and]
       use 1
-      simp [SetLike.mem_coe, smul_eq_mul, mul_one, and_true, Subgroup.one_mem]
+      simp [SetLike.mem_coe, smul_eq_mul, mul_one]
 
 lemma fixedField_fixingSubgroup (L : IntermediateField k K) [IsGalois k K] :
     IntermediateField.fixedField L.fixingSubgroup = L := by

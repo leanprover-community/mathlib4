@@ -143,7 +143,7 @@ instance AddCommMonoid.nat_isScalarTower : IsScalarTower ℕ R M where
   smul_assoc n x y := by
     induction n with
     | zero => simp [zero_smul]
-    | succ n ih => simp [add_smul, one_smul, ih]
+    | succ n ih => simp only [add_smul, one_smul, ih]
 
 end AddCommMonoid
 

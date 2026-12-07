@@ -272,7 +272,7 @@ theorem neBot_of_le {f g : Filter α} [hf : NeBot f] (hg : f ≤ g) : NeBot g :=
   hf.mono hg
 
 @[simp] theorem sup_neBot {f g : Filter α} : NeBot (f ⊔ g) ↔ NeBot f ∨ NeBot g := by
-  simp [neBot_iff, not_and_or, Ne, sup_eq_bot_iff]
+  simp only [neBot_iff, not_and_or, Ne, sup_eq_bot_iff]
 
 instance neBot_sup_of_left {f g : Filter α} [f.NeBot] : NeBot (f ⊔ g) := by simp [*]
 instance neBot_sup_of_right {f g : Filter α} [g.NeBot] : NeBot (f ⊔ g) := by simp [*]
@@ -384,7 +384,7 @@ theorem principal_injective : Injective (𝓟 : Set α → Filter α) :=
 @[simp] theorem join_principal_eq_sSup {s : Set (Filter α)} : join (𝓟 s) = sSup s := rfl
 
 @[simp] theorem principal_univ : 𝓟 (univ : Set α) = ⊤ :=
-  top_unique <| by simp [le_principal_iff, mem_top]
+  top_unique <| by simp only [le_principal_iff, mem_top]
 
 @[simp]
 theorem principal_empty : 𝓟 (∅ : Set α) = ⊥ :=
@@ -600,7 +600,7 @@ theorem isCompl_principal (s : Set α) : IsCompl (𝓟 s) (𝓟 sᶜ) :=
 
 theorem mem_inf_principal' {f : Filter α} {s t : Set α} : s ∈ f ⊓ 𝓟 t ↔ tᶜ ∪ s ∈ f := by
   simp [← le_principal_iff, (isCompl_principal s).le_left_iff, disjoint_assoc, inf_principal,
-    ← (isCompl_principal (t ∩ sᶜ)).le_right_iff, compl_inter, compl_compl]
+    ← (isCompl_principal (t ∩ sᶜ)).le_right_iff, compl_compl]
 
 lemma mem_inf_principal {f : Filter α} {s t : Set α} : s ∈ f ⊓ 𝓟 t ↔ { x | x ∈ t → x ∈ s } ∈ f := by
   simp [mem_inf_principal', imp_iff_not_or, ofPred_or, compl_def, ofPred_mem_eq]
@@ -830,7 +830,7 @@ theorem frequently_iff_forall_eventually_exists_and {p : α → Prop} {f : Filte
 theorem frequently_iff {f : Filter α} {P : α → Prop} :
     (∃ᶠ x in f, P x) ↔ ∀ {U}, U ∈ f → ∃ x ∈ U, P x := by
   simp [frequently_iff_forall_eventually_exists_and, @and_comm (P _),
-    Set.ofPred_bijective.surjective.forall, Filter.Eventually, mem_ofPred]
+    Set.ofPred_bijective.surjective.forall, Filter.Eventually]
 
 @[simp, push]
 theorem not_eventually {p : α → Prop} {f : Filter α} : (¬∀ᶠ x in f, p x) ↔ ∃ᶠ x in f, ¬p x := by
@@ -838,7 +838,7 @@ theorem not_eventually {p : α → Prop} {f : Filter α} : (¬∀ᶠ x in f, p x
 
 @[simp, push]
 theorem not_frequently {p : α → Prop} {f : Filter α} : (¬∃ᶠ x in f, p x) ↔ ∀ᶠ x in f, ¬p x := by
-  simp [Filter.Frequently, not_not]
+  simp only [Filter.Frequently, not_not]
 
 @[simp]
 theorem frequently_true_iff_neBot (f : Filter α) : (∃ᶠ _ in f, True) ↔ NeBot f := by
@@ -854,7 +854,7 @@ theorem frequently_const {f : Filter α} [NeBot f] {p : Prop} : (∃ᶠ _ in f, 
 @[simp]
 theorem frequently_or_distrib {f : Filter α} {p q : α → Prop} :
     (∃ᶠ x in f, p x ∨ q x) ↔ (∃ᶠ x in f, p x) ∨ ∃ᶠ x in f, q x := by
-  simp [Filter.Frequently, ← not_and_or, not_or, eventually_and]
+  simp only [Filter.Frequently, ← not_and_or, not_or, eventually_and]
 
 theorem frequently_or_distrib_left {f : Filter α} [NeBot f] {p : Prop} {q : α → Prop} :
     (∃ᶠ x in f, p ∨ q x) ↔ p ∨ ∃ᶠ x in f, q x := by simp
@@ -871,7 +871,7 @@ theorem frequently_imp_distrib_left {f : Filter α} [NeBot f] {p : Prop} {q : α
 
 theorem frequently_imp_distrib_right {f : Filter α} [NeBot f] {p : α → Prop} {q : Prop} :
     (∃ᶠ x in f, p x → q) ↔ (∀ᶠ x in f, p x) → q := by
-  simp [frequently_imp_distrib, frequently_const]
+  simp only [frequently_imp_distrib, frequently_const]
 
 theorem eventually_imp_distrib_right {f : Filter α} {p : α → Prop} {q : Prop} :
     (∀ᶠ x in f, p x → q) ↔ (∃ᶠ x in f, p x) → q := by
@@ -880,7 +880,7 @@ theorem eventually_imp_distrib_right {f : Filter α} {p : α → Prop} {q : Prop
 @[simp]
 theorem frequently_and_distrib_left {f : Filter α} {p : Prop} {q : α → Prop} :
     (∃ᶠ x in f, p ∧ q x) ↔ p ∧ ∃ᶠ x in f, q x := by
-  simp [Filter.Frequently, not_and, eventually_imp_distrib_left, Classical.not_imp]
+  simp only [Filter.Frequently, not_and, eventually_imp_distrib_left, Classical.not_imp]
 
 @[simp]
 theorem frequently_and_distrib_right {f : Filter α} {p : α → Prop} {q : Prop} :
@@ -899,23 +899,23 @@ theorem frequently_principal {a : Set α} {p : α → Prop} : (∃ᶠ x in 𝓟 
 
 theorem frequently_inf_principal {f : Filter α} {s : Set α} {p : α → Prop} :
     (∃ᶠ x in f ⊓ 𝓟 s, p x) ↔ ∃ᶠ x in f, x ∈ s ∧ p x := by
-  simp [Filter.Frequently, eventually_inf_principal, not_and]
+  simp only [Filter.Frequently, eventually_inf_principal, not_and]
 
 alias ⟨Frequently.of_inf_principal, Frequently.inf_principal⟩ := frequently_inf_principal
 
 theorem frequently_sup {p : α → Prop} {f g : Filter α} :
     (∃ᶠ x in f ⊔ g, p x) ↔ (∃ᶠ x in f, p x) ∨ ∃ᶠ x in g, p x := by
-  simp [Filter.Frequently, eventually_sup, not_and_or]
+  simp only [Filter.Frequently, eventually_sup, not_and_or]
 
 @[simp]
 theorem frequently_sSup {p : α → Prop} {fs : Set (Filter α)} :
     (∃ᶠ x in sSup fs, p x) ↔ ∃ f ∈ fs, ∃ᶠ x in f, p x := by
-  simp [Filter.Frequently, not_forall, eventually_sSup, exists_prop]
+  simp only [Filter.Frequently, not_forall, eventually_sSup, exists_prop]
 
 @[simp]
 theorem frequently_iSup {p : α → Prop} {fs : β → Filter α} :
     (∃ᶠ x in ⨆ b, fs b, p x) ↔ ∃ b, ∃ᶠ x in fs b, p x := by
-  simp [Filter.Frequently, eventually_iSup, not_forall]
+  simp only [Filter.Frequently, eventually_iSup, not_forall]
 
 theorem Eventually.choice {r : α → β → Prop} {l : Filter α} [l.NeBot] (h : ∀ᶠ x in l, ∃ y, r x y) :
     ∃ f : α → β, ∀ᶠ x in l, r x (f x) := by

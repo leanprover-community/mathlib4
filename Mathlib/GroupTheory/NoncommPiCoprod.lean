@@ -150,9 +150,9 @@ def noncommPiCoprodEquiv [DecidableEq ι] :
       Commute.map (Pi.mulSingle_commute hij x y) f⟩
   left_inv ϕ := by
     ext
-    simp [coe_comp, Function.comp_apply, mulSingle_apply, noncommPiCoprod_mulSingle]
+    simp [coe_comp, Function.comp_apply, noncommPiCoprod_mulSingle]
   right_inv f := pi_ext fun i x => by
-    simp [noncommPiCoprod_mulSingle, coe_comp, Function.comp_apply, mulSingle_apply]
+    simp [noncommPiCoprod_mulSingle, coe_comp, Function.comp_apply]
 
 @[to_additive]
 theorem noncommPiCoprod_mrange :
@@ -350,7 +350,7 @@ theorem noncommPiCoprod_apply (comm) (u : (i : ι) → H i) :
     Subgroup.noncommPiCoprod comm u = Finset.noncommProd Finset.univ (fun i ↦ u i)
       (fun i _ j _ h ↦ comm h _ _ (u i).prop (u j).prop) := by
   simp [Subgroup.noncommPiCoprod, MonoidHom.noncommPiCoprod,
-    coe_subtype, MonoidHom.coe_mk, OneHom.coe_mk]
+    MonoidHom.coe_mk, OneHom.coe_mk]
 
 end CommutingSubgroups
 

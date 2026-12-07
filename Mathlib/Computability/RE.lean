@@ -124,7 +124,7 @@ nonrec theorem sumCasesOn {f : α → β ⊕ γ} {g : α → β →. σ} {h : α
     (cond (sumCasesOn hf (const true).to₂ (const false).to₂)
           (sumCasesOn_left hf (option_some_iff.2 hg).to₂ (const Option.none).to₂)
           (sumCasesOn_right hf (const Option.none).to₂ (option_some_iff.2 hh).to₂)).of_eq
-      fun a => by cases f a <;> simp [Bool.cond_true, Bool.cond_false]
+      fun a => by cases f a <;> simp
 
 end Partrec
 

@@ -183,14 +183,14 @@ instance instNatCast : NatCast 𝓜(𝕜, A) where
   natCast n :=
     ⟨n, fun x y => by
       rw [Prod.snd_natCast, Prod.fst_natCast]
-      simp [← Nat.smul_one_eq_cast, smul_apply, one_apply_eq_self, mul_smul_comm,
+      simp only [← Nat.smul_one_eq_cast, smul_apply, one_apply_eq_self, mul_smul_comm,
         smul_mul_assoc]⟩
 
 instance instIntCast : IntCast 𝓜(𝕜, A) where
   intCast n :=
     ⟨n, fun x y => by
       rw [Prod.snd_intCast, Prod.fst_intCast]
-      simp [← Int.smul_one_eq_cast, smul_apply, one_apply_eq_self, mul_smul_comm,
+      simp only [← Int.smul_one_eq_cast, smul_apply, one_apply_eq_self, mul_smul_comm,
         smul_mul_assoc]⟩
 
 instance instPow : Pow 𝓜(𝕜, A) ℕ where
@@ -540,7 +540,7 @@ theorem norm_fst_eq_snd (a : 𝓜(𝕜, A)) : ‖a.fst‖ = ‖a.snd‖ := by
     convert NNReal.rpow_le_rpow this two_pos.le
     · simp only [NNReal.rpow_two, div_pow, sq_sqrt]
       simp [sq, mul_self_div_self]
-    · simp [NNReal.rpow_two, sq_sqrt]
+    · simp [sq_sqrt]
   have h1 : ∀ b, ‖a.fst b‖₊ ^ 2 ≤ ‖a.snd‖₊ * ‖a.fst b‖₊ * ‖b‖₊ := by
     intro b
     calc
@@ -568,7 +568,7 @@ theorem nnNorm_fst_eq_snd (a : 𝓜(𝕜, A)) : ‖a.fst‖₊ = ‖a.snd‖₊ 
 
 @[simp]
 theorem norm_fst (a : 𝓜(𝕜, A)) : ‖a.fst‖ = ‖a‖ := by
-  simp [norm_def, toProdHom_apply, Prod.norm_def, norm_fst_eq_snd, max_eq_right le_rfl]
+  simp only [norm_def, toProdHom_apply, Prod.norm_def, norm_fst_eq_snd, max_eq_right le_rfl]
 
 @[simp]
 theorem norm_snd (a : 𝓜(𝕜, A)) : ‖a.snd‖ = ‖a‖ := by rw [← norm_fst, norm_fst_eq_snd]
@@ -618,7 +618,7 @@ instance instCStarRing : CStarRing 𝓜(𝕜, A) where
           _ ≤ ‖a.fst‖₊ * 1 * (‖a.fst‖₊ * 1) :=
             (mul_le_mul' (a.fst.le_opNorm_of_le ((nnNorm_star x).trans_le hx))
               (a.fst.le_opNorm_of_le hy))
-          _ ≤ ‖a‖₊ * ‖a‖₊ := by simp [mul_one, nnNorm_fst, le_rfl]
+          _ ≤ ‖a‖₊ * ‖a‖₊ := by simp only [mul_one, nnNorm_fst, le_rfl]
       rw [← nnNorm_snd]
       simp only [mul_snd, ← sSup_unitClosedBall_eq_nnNorm, star_snd, mul_apply_eq_comp]
       simp only [← @opNNNorm_mul_apply 𝕜 _ A]

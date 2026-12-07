@@ -530,7 +530,7 @@ theorem withDensity_le_mul {s : Set α} (hs : MeasurableSet s) {t : ℝ≥0∞} 
       (∫⁻ x in s ∩ f ⁻¹' I, f x ∂μ) ≤ ∫⁻ _ in s ∩ f ⁻¹' I, t ^ (n + 1) ∂μ :=
         lintegral_mono_ae ((ae_restrict_iff' M).2 (Eventually.of_forall fun x hx => hx.2.2.le))
       _ = t ^ (n + 1) * μ (s ∩ f ⁻¹' I) := by
-        simp [lintegral_const, MeasurableSet.univ, Measure.restrict_apply, univ_inter]
+        simp [lintegral_const, MeasurableSet.univ, Measure.restrict_apply]
       _ = t ^ (2 : ℤ) * (t ^ (n - 1) * μ (s ∩ f ⁻¹' I)) := by
         rw [← mul_assoc, ← ENNReal.zpow_add t_ne_zero ht']
         congr 2
@@ -595,7 +595,7 @@ theorem le_mul_withDensity {s : Set α} (hs : MeasurableSet s) {t : ℝ≥0∞} 
         apply hx.2.2.trans_le (le_of_eq _)
         norm_cast
       _ = ∫⁻ _ in s ∩ f ⁻¹' I, t ^ (n + 1) ∂μ := by
-        simp [lintegral_const, MeasurableSet.univ, Measure.restrict_apply, univ_inter]
+        simp [lintegral_const, MeasurableSet.univ, Measure.restrict_apply]
       _ ≤ ∫⁻ x in s ∩ f ⁻¹' I, t * f x ∂μ := by
         apply lintegral_mono_ae ((ae_restrict_iff' M).2 (Eventually.of_forall fun x hx => ?_))
         grw [add_comm, ENNReal.zpow_add t_ne_zero ht', zpow_one, hx.2.1]

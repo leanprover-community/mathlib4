@@ -62,7 +62,7 @@ def evaluationAdjunctionRight (c : C) : evaluationLeftAdjoint D c ⊣ (evaluatio
             ext g
             simp [colimit.ι_desc, Cofan.mk_ι_app, Category.assoc, ← f.naturality,
               evaluationLeftAdjoint_obj_map, colimit.ι_desc_assoc,
-              Discrete.functor_obj, Cofan.mk_pt, Category.id_comp]
+              Cofan.mk_pt, Category.id_comp]
           right_inv := fun f => by simp } }
 
 instance evaluationIsRightAdjoint (c : C) : ((evaluation _ D).obj c).IsRightAdjoint :=

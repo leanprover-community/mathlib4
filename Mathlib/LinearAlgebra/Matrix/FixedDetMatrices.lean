@@ -231,7 +231,7 @@ private lemma prop_red_T_pow (hS : ∀ B, C B → C (S • B)) (hT : ∀ B, C B 
      ∀ B (n : ℤ), C (T ^ n • B) ↔ C B := by
   intro B n
   induction n with
-  | zero => simp [zpow_zero, one_smul]
+  | zero => simp [one_smul]
   | succ n hn =>
     simpa only [add_comm (n : ℤ), zpow_add _ 1, ← smul_eq_mul, zpow_one, smul_assoc,
       prop_red_T hS hT]
@@ -250,7 +250,7 @@ theorem induction_on {C : Δ m → Prop} {A : Δ m} (hm : m ≠ 0)
   apply reduce_rec
   · intro A h
     by_cases h1 : 0 < A.val 0 0
-    · simp [reduce_of_pos h h1, prop_red_T_pow hS hT, imp_self]
+    · simp only [reduce_of_pos h h1, prop_red_T_pow hS hT, imp_self]
     · simp [reduce_of_not_pos h h1, prop_red_T_pow hS hT, prop_red_S hS, imp_self]
   intro A hc ih hA
   rw [← reduce_reduceStep hc] at hA

@@ -82,7 +82,7 @@ variable {K L}
 @[reassoc (attr := simp)]
 lemma opcyclesToCycles_naturality :
     opcyclesMap φ i ≫ opcyclesToCycles L i j = opcyclesToCycles K i j ≫ cyclesMap φ j := by
-  simp [← cancel_mono (L.iCycles j), ← cancel_epi (K.pOpcycles i),
+  simp only [← cancel_mono (L.iCycles j), ← cancel_epi (K.pOpcycles i),
     assoc, p_opcyclesMap_assoc, pOpcycles_opcyclesToCycles_iCycles, Hom.comm, cyclesMap_i,
     pOpcycles_opcyclesToCycles_iCycles_assoc]
 

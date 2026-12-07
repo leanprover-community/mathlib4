@@ -147,7 +147,7 @@ theorem mul_hatInv_cancel {x : hat K} (x_ne : x ≠ 0) : x * hatInv x = 1 := by
 
 instance instField : Field (hat K) where
   mul_inv_cancel := fun x x_ne => by simp [Inv.inv, ite_eq_right x_ne, mul_hatInv_cancel x_ne]
-  inv_zero := by simp [Inv.inv, ite_true]
+  inv_zero := by simp [Inv.inv]
   -- TODO: use a better defeq
   nnqsmul := _
   nnqsmul_def := fun _ _ => rfl

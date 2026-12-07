@@ -252,9 +252,9 @@ protected theorem induction_on
 theorem lift_mul_apply [CommGroup G] (f g : α → G) (a : FreeCommGroup α) :
     lift (f * g) a = lift f a * lift g a := by
   induction a using FreeCommGroup.induction_on with
-  | one => simp [(lift _).map_one, one_mul]
+  | one => simp [(lift _).map_one]
   | of x => simp [lift_apply_of, Pi.mul_apply]
-  | inv x => simp [map_inv, lift_apply_of, Pi.mul_apply, mul_inv]
+  | inv x => simp only [map_inv, lift_apply_of, Pi.mul_apply, mul_inv]
   | mul x y hx hy => simp [(lift _).map_mul, hx, hy, mul_mul_mul_comm]
 
 @[to_additive (attr := simp)]
@@ -667,7 +667,7 @@ def liftMonoid : (α →* R) ≃ (FreeAddCommGroup α →+* R) where
   invFun F := MonoidHom.comp (↑F) ofMulHom
   left_inv f := MonoidHom.ext <| by
     simp [RingHom.toMonoidHom_mk, MonoidHom.coe_comp, MonoidHom.coe_mk, OneHom.coe_mk,
-      ofMulHom_coe, Function.comp_apply, FreeAddCommGroup.lift_apply_of, forall_const]
+      ofMulHom_coe, Function.comp_apply, FreeAddCommGroup.lift_apply_of]
   right_inv F := RingHom.toAddMonoidHom_injective <| by
     simp only
     rw [← FreeAddCommGroup.lift.apply_symm_apply (↑F : FreeAddCommGroup α →+ R)]

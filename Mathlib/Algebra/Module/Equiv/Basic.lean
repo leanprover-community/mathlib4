@@ -607,7 +607,7 @@ See also `LinearEquiv.arrowCongr` for the linear version of this isomorphism. -/
     simp [Function.comp_apply, apply_symm_apply, coe_comp, coe_toLinearMap]
   map_add' f g := by
     ext x
-    simp [map_add, LinearMap.add_apply, Function.comp_apply, coe_comp, coe_toLinearMap]
+    simp [LinearMap.add_apply, Function.comp_apply, coe_comp, coe_toLinearMap]
 
 /-- If `M` and `M₂` are linearly isomorphic then the endomorphism rings of `M` and `M₂`
 are isomorphic.

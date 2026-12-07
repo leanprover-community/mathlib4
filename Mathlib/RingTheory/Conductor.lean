@@ -48,7 +48,7 @@ theorem mem_conductor_iff {y : S} : y ∈ conductor R x ↔ ∀ b : S, y * b ∈
   ⟨fun h => h, fun h => h⟩
 
 theorem conductor_eq_top_of_adjoin_eq_top (h : R<x> = ⊤) : conductor R x = ⊤ := by
-  simp [Ideal.eq_top_iff_one, mem_conductor_iff, h, mem_top, forall_const]
+  simp [Ideal.eq_top_iff_one, mem_conductor_iff, h, mem_top]
 
 theorem conductor_eq_top_of_powerBasis (pb : PowerBasis R S) : conductor R pb.gen = ⊤ :=
   conductor_eq_top_of_adjoin_eq_top pb.adjoin_gen_eq_top

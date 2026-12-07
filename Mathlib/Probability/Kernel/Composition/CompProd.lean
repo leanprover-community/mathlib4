@@ -284,7 +284,7 @@ theorem compProd_restrict {s : Set β} {t : Set γ} (hs : MeasurableSet s) (ht :
     classical
     rw [Set.indicator_apply]
     split_ifs with h
-    · simp [h, true_and, Set.inter_def, Set.mem_ofPred]
+    · simp [h, true_and, Set.inter_def]
     · simp [h, false_and, and_false, Set.ofPred_false, measure_empty]
   simp_rw [this]
   rw [lintegral_indicator hs]

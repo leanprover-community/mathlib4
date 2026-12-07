@@ -269,7 +269,7 @@ theorem integrable_cexp_neg_mul_sq_norm_add (hb : 0 < b.re) (c : ℂ) (w : V) :
   let e := (stdOrthonormalBasis ℝ V).repr.symm
   rw [← e.measurePreserving.integrable_comp_emb e.toHomeomorph.measurableEmbedding]
   convert! integrable_cexp_neg_mul_sq_norm_add_of_euclideanSpace hb c (e.symm w) with v
-  simp [neg_mul, Function.comp_apply, LinearIsometryEquiv.norm_map,
+  simp [neg_mul, Function.comp_apply,
     LinearIsometryEquiv.symm_symm,
     LinearIsometryEquiv.inner_map_eq_flip]
 

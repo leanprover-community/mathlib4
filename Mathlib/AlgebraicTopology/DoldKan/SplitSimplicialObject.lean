@@ -210,7 +210,7 @@ noncomputable def toKaroubiNondegComplexIsoN₁ :
                 assoc, assoc]
             · intro A _ hA
               simp [assoc, s.ιSummand_comp_d_comp_πSummand_eq_zero _ _ _ hA, comp_zero]
-            · simp [Finset.mem_univ, not_true, IsEmpty.forall_iff] }
+            · simp [Finset.mem_univ, IsEmpty.forall_iff] }
       comm := by
         ext n
         dsimp

@@ -222,7 +222,7 @@ theorem mem_sInf {s : Set (Subgroupoid C)} {p : Σ c d : C, c ⟶ d} :
 
 instance : CompleteLattice (Subgroupoid C) :=
   { completeLatticeOfInf (Subgroupoid C) (by
-      refine fun s => ⟨fun S Ss F => ?_, fun T Tl F fT => ?_⟩ <;> simp [mem_sInf]
+      refine fun s => ⟨fun S Ss F => ?_, fun T Tl F fT => ?_⟩ <;> simp only [mem_sInf]
       exacts [fun hp => hp S Ss, fun S Ss => Tl Ss fT]) with
     bot := ⊥
     bot_le := fun _ => empty_subset _
@@ -490,11 +490,11 @@ theorem mem_im_iff (hφ : Function.Injective φ.obj) {c d : D} (f : c ⟶ d) :
     f ∈ (im φ hφ).arrows c d ↔
       ∃ (a b : C) (g : a ⟶ b) (ha : φ.obj a = c) (hb : φ.obj b = d),
         f = eqToHom ha.symm ≫ φ.map g ≫ eqToHom hb := by
-  convert! Map.arrows_iff φ hφ ⊤ f; simp [Top.top, mem_univ, exists_true_left]
+  convert! Map.arrows_iff φ hφ ⊤ f; simp [Top.top, mem_univ]
 
 theorem mem_im_objs_iff (hφ : Function.Injective φ.obj) (d : D) :
     d ∈ (im φ hφ).objs ↔ ∃ c : C, φ.obj c = d := by
-  simp [im, mem_map_objs_iff, mem_top_objs, true_and]
+  simp [im, mem_top_objs, true_and]
 
 theorem obj_surjective_of_im_eq_top (hφ : Function.Injective φ.obj) (hφ' : im φ hφ = ⊤) :
     Function.Surjective φ.obj := by
@@ -597,7 +597,7 @@ theorem mem_full_objs_iff {c : C} : c ∈ (full D).objs ↔ c ∈ D := by rw [fu
 @[simp]
 theorem full_empty : full ∅ = (⊥ : Subgroupoid C) := by
   ext
-  simp [Bot.bot, mem_full_iff, mem_empty_iff_false, and_self_iff]
+  simp [Bot.bot, mem_full_iff, mem_empty_iff_false]
 
 @[simp]
 theorem full_univ : full Set.univ = (⊤ : Subgroupoid C) := by

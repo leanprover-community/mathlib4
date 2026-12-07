@@ -272,7 +272,7 @@ theorem IsUniformInducing.image_hausdorff {f : α → β} (hf : IsUniformInducin
     Filter.comap_lift'_eq2 monotone_hausdorffEntourage]
   congr with U ⟨s, t⟩
   simp [Function.comp, hausdorffEntourage, SetRel.preimage, SetRel.image, Set.preimage,
-    Set.mem_ofPred, Set.image_subset_iff, Set.exists_mem_image]
+    Set.image_subset_iff]
 
 /-- When `Set` is equipped with the Hausdorff uniformity, taking the image under a uniform
 embedding is a uniform embedding. -/

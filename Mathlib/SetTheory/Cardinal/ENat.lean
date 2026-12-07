@@ -200,7 +200,7 @@ noncomputable def toENat : Cardinal.{u} →+*o ℕ∞ where
     cases lt_or_ge y ℵ₀ with
     | inl hy =>
       lift x to ℕ using hle.trans_lt hy; lift y to ℕ using hy
-      simp [← Nat.cast_mul, toENatAux_nat]
+      simp only [← Nat.cast_mul, toENatAux_nat]
     | inr hy =>
       rcases eq_or_ne x 0 with rfl | hx
       · simp

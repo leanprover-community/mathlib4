@@ -186,7 +186,7 @@ lemma IsDynCoverOf.iterate_le_pow (F_inv : MapsTo T F F) [U.IsSymm] (n : ℕ) {s
     exact ⟨t, h_dyncover t <| by simpa using ht⟩
   · rw [toFinset_card]
     apply (Fintype.card_range_le dyncover).trans
-    simp [Fintype.card_fun, Fintype.card_coe, Fintype.card_fin, le_refl]
+    simp [Fintype.card_coe, Fintype.card_fin]
 
 lemma exists_isDynCoverOf_of_isCompact_uniformContinuous [UniformSpace X]
     (F_comp : IsCompact F) (h : UniformContinuous T) (U_uni : U ∈ 𝓤 X) (n : ℕ) :

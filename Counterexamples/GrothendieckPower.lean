@@ -545,10 +545,10 @@ theorem comul_bA : comul bA = b₁ := by
   rw [comul.commutes, Algebra.algebraMap_eq_smul_one, ← b₁_smul]
 
 theorem left_lambda : left lambda = l₁ := by
-  simp [lambda, map_mul, map_add, map_one]
+  simp only [lambda, map_mul, map_add, map_one]
 
 theorem right_lambda : right lambda = l₂ := by
-  simp [lambda, map_mul, map_add, map_one, right_aA, right_bA]
+  simp only [lambda, map_mul, map_add, map_one, right_aA, right_bA]
 
 @[simp] theorem comul_lambda : comul lambda = left lambda * right lambda := by
   rw [left_lambda, right_lambda]

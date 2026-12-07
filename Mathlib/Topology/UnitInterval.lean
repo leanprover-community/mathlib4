@@ -140,7 +140,7 @@ lemma symm_eq_zero {i : I} : σ i = 0 ↔ i = 1 := by
 
 @[simp]
 theorem symm_le_symm {i j : I} : σ i ≤ σ j ↔ j ≤ i := by
-  simp [symm, Subtype.mk_le_mk, sub_le_sub_iff, add_le_add_iff_left, Subtype.coe_le_coe]
+  simp only [symm, Subtype.mk_le_mk, sub_le_sub_iff, add_le_add_iff_left, Subtype.coe_le_coe]
 
 theorem le_symm_comm {i j : I} : i ≤ σ j ↔ j ≤ σ i := by
   rw [← symm_le_symm, symm_symm]

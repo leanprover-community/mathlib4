@@ -190,7 +190,7 @@ theorem _root_.Polynomial.toLaurent_C_mul_T (n : ℕ) (r : R) :
 @[simp]
 theorem _root_.Polynomial.toLaurent_C (r : R) : toLaurent (Polynomial.C r) = C r := by
   convert! Polynomial.toLaurent_C_mul_T 0 r
-  simp [Int.ofNat_zero, T_zero, mul_one]
+  simp [T_zero, mul_one]
 
 @[simp]
 theorem _root_.Polynomial.toLaurent_comp_C : toLaurent (R := R) ∘ Polynomial.C = C :=
@@ -312,9 +312,9 @@ theorem leftInverse_trunc_toLaurent :
     Function.LeftInverse (trunc : R[T;T⁻¹] → R[X]) Polynomial.toLaurent := by
   refine fun f => f.induction_on' ?_ ?_
   · intro f g hf hg
-    simp [hf, hg, map_add]
+    simp only [hf, hg, map_add]
   · intro n r
-    simp [Polynomial.toLaurent_C_mul_T, trunc_C_mul_T, Int.natCast_nonneg, Int.toNat_natCast,
+    simp only [Polynomial.toLaurent_C_mul_T, trunc_C_mul_T, Int.natCast_nonneg, Int.toNat_natCast,
       ite_true]
 
 @[simp]
@@ -341,11 +341,11 @@ theorem exists_T_pow (f : R[T;T⁻¹]) : ∃ (n : ℕ) (f' : R[X]), toLaurent f'
   · rintro f g ⟨m, fn, hf⟩ ⟨n, gn, hg⟩
     refine ⟨m + n, fn * X ^ n + gn * X ^ m, ?_⟩
     simp [hf, hg, add_mul, add_comm (n : ℤ), map_add, map_mul, Polynomial.toLaurent_X_pow,
-      mul_T_assoc, Int.natCast_add]
+      mul_T_assoc]
   · rcases n with n | n
     · exact ⟨0, Polynomial.C a * X ^ n, by simp⟩
     · refine ⟨n + 1, Polynomial.C a, ?_⟩
-      simp [Int.negSucc_eq, Polynomial.toLaurent_C, Int.natCast_succ, mul_T_assoc,
+      simp [Int.negSucc_eq, Polynomial.toLaurent_C, mul_T_assoc,
         neg_add_cancel, T_zero, mul_one]
 
 /-- This is a version of `exists_T_pow` stated as an induction principle. -/
@@ -428,7 +428,7 @@ theorem degree_C_mul_T (n : ℤ) (a : R) (a0 : a ≠ 0) : degree (C a * T n) = n
 theorem degree_C_mul_T_ite [DecidableEq R] (n : ℤ) (a : R) :
     degree (C a * T n) = if a = 0 then ⊥ else ↑n := by
   split_ifs with h <;>
-    simp [h, map_zero, zero_mul, degree_zero, degree_C_mul_T, Ne,
+    simp only [h, map_zero, zero_mul, degree_zero, degree_C_mul_T, Ne,
       not_false_iff]
 
 @[simp]
@@ -441,7 +441,7 @@ theorem degree_C {a : R} (a0 : a ≠ 0) : (C a).degree = 0 := by
   exact degree_C_mul_T 0 a a0
 
 theorem degree_C_ite [DecidableEq R] (a : R) : (C a).degree = if a = 0 then ⊥ else 0 := by
-  split_ifs with h <;> simp [h, map_zero, degree_zero, degree_C, Ne, not_false_iff]
+  split_ifs with h <;> simp [h, map_zero, degree_zero, degree_C, Ne]
 
 end ExactDegrees
 

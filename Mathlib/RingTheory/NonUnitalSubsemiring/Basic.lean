@@ -183,12 +183,12 @@ theorem mem_sInf {S : Set (NonUnitalSubsemiring R)} {x : R} : x ∈ sInf S ↔ �
 @[simp, norm_cast]
 theorem coe_iInf {ι : Sort*} {S : ι → NonUnitalSubsemiring R} :
     (↑(⨅ i, S i) : Set R) = ⋂ i, S i := by
-  simp [iInf, coe_sInf, Set.biInter_range]
+  simp [iInf, coe_sInf]
 
 @[simp]
 theorem mem_iInf {ι : Sort*} {S : ι → NonUnitalSubsemiring R} {x : R} :
     x ∈ ⨅ i, S i ↔ ∀ i, x ∈ S i := by
-  simp [iInf, mem_sInf, Set.forall_mem_range]
+  simp [iInf, mem_sInf]
 
 @[simp]
 theorem sInf_toSubsemigroup (s : Set (NonUnitalSubsemiring R)) :

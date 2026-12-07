@@ -35,7 +35,7 @@ variable {X : Type*} [TopologicalSpace X]
 lemma apply_le_nnDist_zero (f : X →ᵇ ℝ≥0) (x : X) :
     f x ≤ nnDist 0 f := by
   convert nnDist_coe_le_nnDist x
-  simp [FunLike.coe_zero, Pi.zero_apply, NNReal.nnDist_zero_eq_val]
+  simp [NNReal.nnDist_zero_eq_val]
 
 @[deprecated (since := "2026-11-07")] alias apply_le_nndist_zero := apply_le_nnDist_zero
 

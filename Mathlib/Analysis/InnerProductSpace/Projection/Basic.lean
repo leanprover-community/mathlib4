@@ -150,7 +150,7 @@ lemma coe_orthogonalProjectionOnto_apply (U : Submodule 𝕜 E) [U.HasOrthogonal
 @[simp]
 lemma starProjection_apply_mem (U : Submodule 𝕜 E) [U.HasOrthogonalProjection] (x : E) :
     U.starProjection x ∈ U := by
-  simp [starProjection_apply, SetLike.coe_mem]
+  simp only [starProjection_apply, SetLike.coe_mem]
 
 @[deprecated (since := "2026-06-10")] alias orthogonalProjectionFn_mem := starProjection_apply_mem
 

@@ -367,7 +367,7 @@ lemma norm_iteratedFDeriv_fourierPowSMulRight
       n.descFactorial m * 1 * (‖L‖ * ‖v‖) ^ (n - m) := by
     have : ‖T‖ ≤ 1 := by
       apply (norm_compContinuousLinearMapLRight_le _ _).trans
-      simp [norm_mkPiAlgebra, le_refl]
+      simp [norm_mkPiAlgebra]
     apply (ContinuousMultilinearMap.norm_iteratedFDeriv_le _ _ _).trans
     simp only [Fintype.card_fin]
     gcongr
@@ -798,10 +798,10 @@ theorem fourier_deriv
     simpa only [← toSpanSingleton_deriv] using!
       (StrongDual.smulRightL ℝ ℝ E 1).integrable_comp hf'
   have : 𝓕 (deriv f) x = 𝓕 (fderiv ℝ f) x 1 := by
-    simp [fourier_continuousLinearMap_apply I, fderiv_apply_one_eq_deriv]
+    simp [fourier_continuousLinearMap_apply I]
   rw [this, fourier_fderiv hf h'f I]
   simp [fourierSMulRight_apply, neg_apply, innerSL_apply_apply ℝ, smul_smul,
-    RCLike.inner_apply', conj_trivial, mul_one, neg_smul, smul_neg, neg_neg, neg_mul, ← coe_smul]
+    conj_trivial, neg_smul, smul_neg, neg_neg, neg_mul, ← coe_smul]
 
 theorem iteratedDeriv_fourier {f : ℝ → E} {N : ℕ∞} {n : ℕ}
     (hf : ∀ (n : ℕ), n ≤ N → Integrable (fun x ↦ x ^ n • f x)) (hn : n ≤ N) :

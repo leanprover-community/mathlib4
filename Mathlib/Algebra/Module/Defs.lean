@@ -95,7 +95,7 @@ protected abbrev Function.Surjective.module [AddCommMonoid M₂] [SMul R M₂] (
   { toDistribMulAction := hf.distribMulAction f smul
     add_smul := fun c₁ c₂ x => by
       rcases hf x with ⟨x, rfl⟩
-      simp [add_smul, ← smul, ← f.map_add]
+      simp only [add_smul, ← smul, ← f.map_add]
     zero_smul := fun x => by
       rcases hf x with ⟨x, rfl⟩
       rw [← f.map_zero, ← smul, zero_smul] }

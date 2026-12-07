@@ -45,7 +45,7 @@ theorem eraseLead_support (f : R[X]) : f.eraseLead.support = f.support.erase f.n
 
 theorem eraseLead_coeff (i : ℕ) :
     f.eraseLead.coeff i = if i = f.natDegree then 0 else f.coeff i := by
-  simp [eraseLead, coeff_erase]
+  simp only [eraseLead, coeff_erase]
 
 @[simp]
 theorem eraseLead_coeff_natDegree : f.eraseLead.coeff f.natDegree = 0 := by simp [eraseLead_coeff]

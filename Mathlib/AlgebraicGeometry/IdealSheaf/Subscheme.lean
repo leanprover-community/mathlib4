@@ -125,7 +125,7 @@ lemma isLocalization_away {U V : X.affineOpens}
   refine IsLocalization.of_surjective _ _ _ Ideal.Quotient.mk_surjective _
     Ideal.Quotient.mk_surjective ?_ ?_
   · simp [RingHom.algebraMap_toAlgebra, Ideal.quotientMap_comp_mk]; rfl
-  · simp [Ideal.mk_ker, RingHom.algebraMap_toAlgebra, I.map_ideal', le_refl]
+  · simp [Ideal.mk_ker, RingHom.algebraMap_toAlgebra, I.map_ideal']
 
 instance isOpenImmersion_glueDataObjMap {V : X.affineOpens} (f : Γ(X, V.val)) :
     IsOpenImmersion (I.glueDataObjMap (X.affineBasicOpen_le f)) := by
@@ -212,7 +212,7 @@ noncomputable def glueDataT (U V : X.affineOpens) :
       have H : ⊤ ≤ X.homOfLE (inf_le_left (b := V.val)) ⁻¹ᵁ U.val.ι ⁻¹ᵁ V.val := by
         rw [← Scheme.Hom.comp_preimage, X.homOfLE_ι]; exact fun x _ ↦ by simpa using x.property.2
       rw [← F.map_appLE (show ⊤ ≤ F ⁻¹ᵁ ⊤ from le_rfl) (homOfLE H).op]
-      simp [Opens.toScheme_presheaf_map, Quiver.Hom.unop_op, Hom.opensFunctor_map_homOfLE,
+      simp only [Opens.toScheme_presheaf_map, Quiver.Hom.unop_op, Hom.opensFunctor_map_homOfLE,
         ← Functor.map_comp_assoc, IsAffineOpen.isoSpec_hom_appTop, Opens.topIso_inv,
         Category.assoc, Iso.inv_hom_id_assoc, F.app_eq_appLE, ← op_comp, homOfLE_comp_eqToHom,
         homOfLE_comp, Scheme.Hom.preimage_top]
@@ -221,7 +221,7 @@ noncomputable def glueDataT (U V : X.affineOpens) :
       simp_rw [F, ← pullback.condition]
       simp only [Scheme.Opens.ι_app, CommRingCat.hom_comp, RingHom.coe_comp,
         Function.comp_apply, Scheme.Hom.appLE, Scheme.Hom.comp_app, Category.assoc] at this ⊢
-      simp [this, map_zero]
+      simp only [this, map_zero]
   · conv_lhs => enter [2]; rw [glueDataObjι]
     rw [Scheme.Hom.liftQuotient_comp_assoc, Category.assoc, Category.assoc, Iso.hom_inv_id,
       Category.comp_id, Category.assoc, X.homOfLE_homOfLE]

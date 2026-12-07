@@ -403,7 +403,7 @@ protected theorem PartiallyWellOrderedOn.pi {α : ι → Type*} [Finite ι] {r :
   refine Finset.cons_induction ?_ ?_
   · intro f hf
     exists RelEmbedding.refl (· ≤ ·)
-    simp [IsEmpty.forall_iff, imp_true_iff, Finset.notMem_empty]
+    simp [IsEmpty.forall_iff, Finset.notMem_empty]
   · intro i t hi ih f hf
     obtain ⟨g, hg⟩ := (hs i).exists_monotone_subseq (hf · i)
     obtain ⟨g', hg'⟩ := ih (f ∘ g) (hf <| g ·)

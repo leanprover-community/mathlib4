@@ -595,19 +595,19 @@ variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] in
 /-- Precomposing by a homeomorphism does not change the image of the interior of a preimage. -/
 theorem image_interior_preimage_comp (e : X → Y) (he : IsHomeomorph e) (f : Y → Z) (s : Set Z) :
     (f ∘ e) '' interior ((f ∘ e) ⁻¹' s) = f '' interior (f ⁻¹' s) := by
-  simp [Set.preimage_comp, Set.image_comp, he.image_interior,
+  simp only [Set.preimage_comp, Set.image_comp, he.image_interior,
     Set.image_preimage_eq _ he.surjective]
 
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] in
 /-- Precomposing by a homeomorphism does not change the image of the frontier of a preimage. -/
 theorem image_frontier_preimage_comp (e : X → Y) (he : IsHomeomorph e) (f : Y → Z) (s : Set Z) :
     (f ∘ e) '' frontier ((f ∘ e) ⁻¹' s) = f '' frontier (f ⁻¹' s) := by
-  simp [Set.preimage_comp, Set.image_comp, he.image_frontier,
+  simp only [Set.preimage_comp, Set.image_comp, he.image_frontier,
     Set.image_preimage_eq _ he.surjective]
 
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] in
 /-- Precomposing by a homeomorphism does not change the image of the closure of a preimage. -/
 theorem image_closure_preimage_comp (e : X → Y) (he : IsHomeomorph e) (f : Y → Z) (s : Set Z) :
     (f ∘ e) '' closure ((f ∘ e) ⁻¹' s) = f '' closure (f ⁻¹' s) := by
-  simp [Set.preimage_comp, Set.image_comp, he.image_closure,
+  simp only [Set.preimage_comp, Set.image_comp, he.image_closure,
     Set.image_preimage_eq _ he.surjective]

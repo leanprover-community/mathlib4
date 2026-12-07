@@ -188,7 +188,7 @@ lemma filter_attach (p : α → Prop) [DecidablePred p] (s : Finset α) :
 
 theorem map_filter {f : α ≃ β} {p : α → Prop} [DecidablePred p] :
     (s.filter p).map f.toEmbedding = (s.map f.toEmbedding).filter (p ∘ f.symm) := by
-  simp [filter_map, Function.comp_def, Equiv.toEmbedding_apply, Equiv.symm_apply_apply]
+  simp [filter_map, Equiv.symm_apply_apply]
 
 @[simp]
 theorem disjoint_map {s t : Finset α} (f : α ↪ β) :
@@ -223,7 +223,7 @@ theorem map_singleton (f : α ↪ β) (a : α) : map f {a} = {f a} :=
 @[simp]
 theorem map_insert [DecidableEq α] [DecidableEq β] (f : α ↪ β) (a : α) (s : Finset α) :
     (insert a s).map f = insert (f a) (s.map f) := by
-  simp [insert_eq, map_union, map_singleton]
+  simp only [insert_eq, map_union, map_singleton]
 
 @[simp]
 theorem map_cons (f : α ↪ β) (a : α) (s : Finset α) (ha : a ∉ s) :
@@ -286,7 +286,7 @@ variable {f g : α → β} {s : Finset α} {t : Finset β} {a : α} {b c : β}
 
 @[simp, grind =]
 theorem mem_image : b ∈ s.image f ↔ ∃ a ∈ s, f a = b := by
-  simp [mem_def, image_val, mem_dedup, Multiset.mem_map]
+  simp only [mem_def, image_val, mem_dedup, Multiset.mem_map]
 
 theorem mem_image_of_mem (f : α → β) {a} (h : a ∈ s) : f a ∈ s.image f :=
   mem_image.2 ⟨_, h, rfl⟩
@@ -323,7 +323,7 @@ theorem _root_.Function.Injective.mem_finset_image (hf : Injective f) :
 
 @[simp, norm_cast]
 theorem coe_image : ↑(s.image f) = f '' ↑s :=
-  Set.ext <| by simp [mem_coe, mem_image, Set.mem_image, implies_true]
+  Set.ext <| by simp [mem_image, Set.mem_image, implies_true]
 
 @[simp]
 lemma image_nonempty : (s.image f).Nonempty ↔ s.Nonempty :=
@@ -604,7 +604,7 @@ theorem mem_filterMap {b : β} : b ∈ s.filterMap f f_inj ↔ ∃ a ∈ s, f a 
 
 @[simp, norm_cast]
 theorem coe_filterMap : (s.filterMap f f_inj : Set β) = {b | ∃ a ∈ s, f a = some b} :=
-  Set.ext (by simp [mem_coe, mem_filterMap, Set.mem_ofPred_eq, implies_true])
+  Set.ext (by simp [mem_filterMap, Set.mem_ofPred_eq, implies_true])
 
 @[simp]
 theorem filterMap_some : s.filterMap some (by simp) = s :=
@@ -707,7 +707,7 @@ For the version where `s` is a set, see `subset_set_image_iff`.
 -/
 theorem subset_image_iff [DecidableEq β] {s : Finset α} {t : Finset β} {f : α → β} :
     t ⊆ s.image f ↔ ∃ s' : Finset α, s' ⊆ s ∧ s'.image f = t := by
-  simp [← coe_subset, coe_image, subset_set_image_iff]
+  simp only [← coe_subset, coe_image, subset_set_image_iff]
 
 theorem subset_range_iff [DecidableEq β] {t : Finset β} {f : α → β} :
     ↑t ⊆ Set.range f ↔ ∃ s', Finset.image f s' = t := by

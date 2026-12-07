@@ -78,7 +78,7 @@ lemma covariant_sequence_exact₂' (n : ℕ) :
       (AddCommGrpCat.ofHom ((mk₀ S.g).postcomp X (add_zero n))) (by
         ext x
         dsimp
-        simp [bilinearComp_apply_apply, comp_assoc_of_third_deg_zero, mk₀_comp_mk₀,
+        simp [bilinearComp_apply_apply, mk₀_comp_mk₀,
           ShortComplex.zero, mk₀_zero, comp_zero])).Exact := by
   let := HasDerivedCategory.standard C
   have := (preadditiveCoyoneda.obj (op ((singleFunctor C 0).obj X))).homologySequence_exact₂ _

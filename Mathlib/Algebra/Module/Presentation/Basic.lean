@@ -263,7 +263,7 @@ lemma injective_fromQuotient_iff_ker_π_eq_span :
       simpa only [LinearMap.mem_ker, fromQuotient_toQuotient] using hx
     rw [h, ← range_map] at hx
     obtain ⟨x, rfl⟩ := hx
-    simp [toQuotient_map_apply, Submodule.zero_mem]
+    simp [toQuotient_map_apply]
 
 lemma surjective_fromQuotient_iff_surjective_π :
     Function.Surjective solution.fromQuotient ↔ Function.Surjective solution.π := by

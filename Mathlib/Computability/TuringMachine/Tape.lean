@@ -59,7 +59,7 @@ theorem BlankExtends.below_of_le {Γ} [Inhabited Γ] {l l₁ l₂ : List Γ} :
     BlankExtends l l₁ → BlankExtends l l₂ → l₁.length ≤ l₂.length → BlankExtends l₁ l₂ := by
   rintro ⟨i, rfl⟩ ⟨j, rfl⟩ h; use j - i
   simp only [List.length_append, Nat.add_le_add_iff_left, List.length_replicate] at h
-  simp [← List.replicate_add, Nat.add_sub_cancel' h, List.append_assoc]
+  simp [Nat.add_sub_cancel' h, List.append_assoc]
 
 /-- Any two extensions by blank `l₁,l₂` of `l` have a common join (which can be taken to be the
 longer of `l₁` and `l₂`). -/
@@ -266,13 +266,13 @@ theorem ListBlank.nth_modifyNth {Γ} [Inhabited Γ] (f : Γ → Γ) (n i) (L : L
     (L.modifyNth f n).nth i = if i = n then f (L.nth i) else L.nth i := by
   induction n generalizing i L with
   | zero =>
-    cases i <;> simp [ListBlank.nth_zero, ite_true, ListBlank.head_cons, ListBlank.modifyNth,
-      ListBlank.nth_succ, ite_false, ListBlank.tail_cons, reduceCtorEq]
+    cases i <;> simp [ListBlank.nth_zero, ListBlank.head_cons, ListBlank.modifyNth,
+      ListBlank.nth_succ, ListBlank.tail_cons]
   | succ n IH =>
     cases i
     · rw [ite_eq_right (Nat.succ_ne_zero _).symm]
       simp [ListBlank.nth_zero, ListBlank.head_cons, ListBlank.modifyNth]
-    · simp [IH, ListBlank.modifyNth, ListBlank.nth_succ, ListBlank.tail_cons, Nat.succ.injEq]
+    · simp [IH, ListBlank.modifyNth, ListBlank.nth_succ, ListBlank.tail_cons]
 
 /-- A pointed map of `Inhabited` types is a map that sends one default value to the other. -/
 structure PointedMap.{u, v} (Γ : Type u) (Γ' : Type v) [Inhabited Γ] [Inhabited Γ'] :
@@ -384,7 +384,7 @@ def ListBlank.flatMap {Γ Γ'} [Inhabited Γ] [Inhabited Γ'] (l : ListBlank Γ)
   induction i with
   | zero => rfl
   | succ i IH =>
-    simp [IH, e, List.replicate_add, Nat.mul_succ, add_comm, List.replicate_succ,
+    simp only [IH, e, List.replicate_add, Nat.mul_succ, add_comm, List.replicate_succ,
       List.flatMap_cons]
 
 @[simp]

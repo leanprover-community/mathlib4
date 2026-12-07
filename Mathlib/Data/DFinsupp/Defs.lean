@@ -716,7 +716,7 @@ theorem erase_sub {β : ι → Type v} [∀ i, AddGroup (β i)] (i : ι) (f g : 
 theorem single_add_erase (i : ι) (f : Π₀ i, β i) : single i (f i) + f.erase i = f :=
   ext fun i' =>
     if h : i = i' then by
-      subst h; simp [add_apply, single_apply, erase_apply, add_zero, dite_eq_ite, ite_true]
+      subst h; simp [add_apply, single_apply, erase_apply, add_zero]
     else by
       simp [add_apply, single_apply, erase_apply, dite_eq_right h, ite_eq_right (Ne.symm h),
         zero_add]
@@ -724,7 +724,7 @@ theorem single_add_erase (i : ι) (f : Π₀ i, β i) : single i (f i) + f.erase
 theorem erase_add_single (i : ι) (f : Π₀ i, β i) : f.erase i + single i (f i) = f :=
   ext fun i' =>
     if h : i = i' then by
-      subst h; simp [add_apply, single_apply, erase_apply, zero_add, dite_eq_ite, ite_true]
+      subst h; simp [add_apply, single_apply, erase_apply, zero_add]
     else by
       simp [add_apply, single_apply, erase_apply, dite_eq_right h, ite_eq_right (Ne.symm h),
         add_zero]

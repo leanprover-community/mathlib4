@@ -270,11 +270,11 @@ def toZModHom (v : ℕ) (f : ℤ_[p] → ℕ) (f_spec : ∀ x, x - f x ∈ (Idea
   map_zero' := by
     rw [f_congr (0 : ℤ_[p]) _ 0, cast_zero]
     · exact f_spec _
-    · simp [sub_zero, cast_zero, Submodule.zero_mem]
+    · simp
   map_one' := by
     rw [f_congr (1 : ℤ_[p]) _ 1, cast_one]
     · exact f_spec _
-    · simp [sub_self, cast_one, Submodule.zero_mem]
+    · simp [sub_self, cast_one]
   map_add' := by
     intro x y
     rw [f_congr (x + y) _ (f x + f y), cast_add]
@@ -361,7 +361,7 @@ noncomputable def appr : ℤ_[p] → ℕ → ℕ
 
 theorem appr_lt (x : ℤ_[p]) (n : ℕ) : x.appr n < p ^ n := by
   induction n generalizing x with
-  | zero => simp [appr, _root_.pow_zero, zero_lt_one]
+  | zero => simp [appr, _root_.pow_zero]
   | succ n ih =>
     simp only [appr, map_natCast, ZMod.natCast_self, map_pow, Int.natAbs, map_mul]
     have hp : p ^ n < p ^ (n + 1) := by apply Nat.pow_lt_pow_right hp_prime.out.one_lt n.lt_add_one
@@ -388,7 +388,7 @@ theorem dvd_appr_sub_appr (x : ℤ_[p]) (m n : ℕ) (h : m ≤ n) : p ^ m ∣ x.
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le h; clear h
   induction k with
   | zero =>
-    simp [add_zero, le_refl, tsub_eq_zero_of_le, dvd_zero]
+    simp [add_zero, dvd_zero]
   | succ k ih =>
     rw [← add_assoc]
     dsimp [appr]
@@ -402,7 +402,7 @@ theorem dvd_appr_sub_appr (x : ℤ_[p]) (m n : ℕ) (h : m ≤ n) : p ^ m ∣ x.
 theorem appr_spec (n : ℕ) : ∀ x : ℤ_[p], x - appr x n ∈ Ideal.span {(p : ℤ_[p]) ^ n} := by
   simp only [Ideal.mem_span_singleton]
   induction n with
-  | zero => simp [_root_.pow_zero, isUnit_one, IsUnit.dvd, forall_const]
+  | zero => simp [_root_.pow_zero, isUnit_one, IsUnit.dvd]
   | succ n ih =>
     intro x
     dsimp only [appr]
@@ -461,7 +461,7 @@ theorem ker_toZModPow (n : ℕ) :
   · intro h
     suffices x.appr n = 0 by
       convert appr_spec n x
-      simp [this, sub_zero, cast_zero]
+      simp [this, sub_zero]
     dsimp [toZModPow, toZModHom] at h
     rw [ZMod.natCast_eq_zero_iff] at h
     apply eq_zero_of_dvd_of_lt h (appr_lt _ _)

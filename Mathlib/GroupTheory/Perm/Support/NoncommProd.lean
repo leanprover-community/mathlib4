@@ -67,7 +67,7 @@ theorem supportFinset_noncommProd {ι : Type*} {k : ι → Perm α} {s : Finset 
     apply disjoint_noncommProd_right
     intro j hj
     apply hs _ _ (ne_of_mem_of_not_mem hj hi).symm <;>
-      simp [Finset.coe_insert, Set.mem_insert_iff, Finset.mem_coe, hj, or_true, true_or]
+      simp [Finset.coe_insert, Set.mem_insert_iff, hj, or_true, true_or]
 
 @[deprecated (since := "2026-11-16")] alias support_noncommProd := supportFinset_noncommProd
 

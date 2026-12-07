@@ -201,7 +201,7 @@ noncomputable def stmts₁ : Stmt Γ Λ σ → Finset (Stmt Γ Λ σ)
   | Q@halt => {Q}
 
 theorem stmts₁_self {q : Stmt Γ Λ σ} : q ∈ stmts₁ q := by
-  cases q <;> simp [Finset.mem_insert_self, Finset.mem_singleton_self, stmts₁]
+  cases q <;> simp [stmts₁]
 
 theorem stmts₁_trans {q₁ q₂ : Stmt Γ Λ σ} : q₁ ∈ stmts₁ q₂ → stmts₁ q₁ ⊆ stmts₁ q₂ := by
   classical
@@ -554,7 +554,7 @@ theorem tr_respects_aux₂ [DecidableEq K] {k : K} {q : TM1.Stmt (Γ' K Γ) (Λ'
       split_ifs with h
         <;> simp only [List.reverse_cons, Function.update_self, ListBlank.nth_mk, List.map]
       · rw [List.getI_eq_getElem _, List.getElem_append_right] <;>
-        simp [List.length_append, List.length_reverse, List.length_map, ← h,
+        simp only [List.length_append, List.length_reverse, List.length_map, ← h,
           Nat.sub_self, List.length_singleton, List.getElem_singleton,
           le_refl, Nat.lt_succ_self]
       rw [← proj_map_nth, hL, ListBlank.nth_mk]
@@ -562,7 +562,7 @@ theorem tr_respects_aux₂ [DecidableEq K] {k : K} {q : TM1.Stmt (Γ' K Γ) (Λ'
       · rw [List.getI_append]
         simpa only [List.length_map, List.length_reverse] using h
       · rw [List.getI_eq_default, List.getI_eq_default] <;>
-          simp [Nat.add_one_le_iff, h, List.length, le_of_lt, List.length_reverse,
+          simp only [Nat.add_one_le_iff, h, List.length, le_of_lt, List.length_reverse,
             List.length_append, List.length_map]
     · split_ifs <;> rw [Function.update_of_ne h', ← proj_map_nth, hL]
       rw [Function.update_of_ne h']
@@ -604,7 +604,7 @@ theorem tr_respects_aux₂ [DecidableEq K] {k : K} {q : TM1.Stmt (Γ' K Γ) (Λ'
         · rw [List.getI_append]
           simpa only [List.length_map, List.length_reverse] using h
         · rw [List.getI_eq_default, List.getI_eq_default] <;>
-            simp [Nat.add_one_le_iff, h, List.length, le_of_lt, List.length_reverse,
+            simp only [Nat.add_one_le_iff, h, List.length, le_of_lt, List.length_reverse,
               List.length_append, List.length_map]
       · split_ifs <;> rw [Function.update_of_ne h', ← proj_map_nth, hL]
         rw [Function.update_of_ne h']

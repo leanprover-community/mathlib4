@@ -304,7 +304,7 @@ variable [Zero α] [LinearOrder α] {a : α}
 lemma StrictMono.sign_comp {β F : Type*} [Zero β] [Preorder β] [DecidableLT β]
     [FunLike F α β] [ZeroHomClass F α β] {f : F} (hf : StrictMono f) (a : α) :
     sign (f a) = sign a := by
-  simp [sign_apply, ← map_zero f, hf.lt_iff_lt]
+  simp only [sign_apply, ← map_zero f, hf.lt_iff_lt]
 
 @[simp]
 theorem sign_eq_zero_iff : sign a = 0 ↔ a = 0 := by

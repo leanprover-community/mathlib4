@@ -247,7 +247,7 @@ theorem weightedOrder_one [Nontrivial R] : (1 : MvPowerSeries σ R).weightedOrde
 theorem min_weightedOrder_le_add :
     min (f.weightedOrder w) (g.weightedOrder w) ≤ (f + g).weightedOrder w := by
   apply le_weightedOrder w
-  simp +contextual
+  simp +contextual only
     [coeff_eq_zero_of_lt_weightedOrder w, lt_min_iff, map_add, add_zero,
       imp_true_iff]
 

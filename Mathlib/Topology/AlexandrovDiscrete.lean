@@ -181,7 +181,7 @@ lemma nhds_basis_nhdsKer_singleton (a : α) :
   principal_nhdsKer_singleton a ▸ hasBasis_principal (nhdsKer {a})
 
 lemma isOpen_iff_forall_specializes : IsOpen s ↔ ∀ x y, x ⤳ y → y ∈ s → x ∈ s := by
-  simp [← nhdsKer_subset_iff_isOpen, Set.subset_def, mem_nhdsKer_iff_specializes, exists_imp,
+  simp [← nhdsKer_subset_iff_isOpen, Set.subset_def, mem_nhdsKer_iff_specializes,
     and_imp, @forall_comm (_ ⤳ _)]
 
 omit [AlexandrovDiscrete α] in

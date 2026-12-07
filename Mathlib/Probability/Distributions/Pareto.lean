@@ -130,7 +130,7 @@ lemma cdf_paretoMeasure_eq_integral (ht : 0 < t) (hr : 0 < r) (x : ℝ) :
   have : IsProbabilityMeasure (paretoMeasure t r) := isProbabilityMeasure_paretoMeasure ht hr
   rw [cdf_eq_real, paretoMeasure, measureReal_def, withDensity_apply _ measurableSet_Iic]
   refine (integral_eq_lintegral_of_nonneg_ae ?_ ?_).symm
-  · exact ae_of_all _ fun _ ↦ by simp [Pi.zero_apply, paretoPDFReal_nonneg ht.le hr.le]
+  · exact ae_of_all _ fun _ ↦ by simp [paretoPDFReal_nonneg ht.le hr.le]
   · fun_prop
 
 lemma cdf_paretoMeasure_eq_lintegral (ht : 0 < t) (hr : 0 < r) (x : ℝ) :

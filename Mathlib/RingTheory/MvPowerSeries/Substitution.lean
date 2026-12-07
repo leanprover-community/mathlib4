@@ -275,7 +275,7 @@ theorem substAlgHom_apply (ha : HasSubst a) (f : MvPowerSeries σ R) :
 
 theorem subst_add (ha : HasSubst a) (f g : MvPowerSeries σ R) :
     subst a (f + g) = subst a f + subst a g := by
-  simp [← substAlgHom_apply ha, map_add]
+  simp only [← substAlgHom_apply ha, map_add]
 
 theorem subst_sub (ha : HasSubst a) (f g : MvPowerSeries σ R) :
     subst a (f - g) = subst a f - subst a g := by
@@ -283,15 +283,15 @@ theorem subst_sub (ha : HasSubst a) (f g : MvPowerSeries σ R) :
 
 theorem subst_mul (ha : HasSubst a) (f g : MvPowerSeries σ R) :
     subst a (f * g) = subst a f * subst a g := by
-  simp [← substAlgHom_apply ha, map_mul]
+  simp only [← substAlgHom_apply ha, map_mul]
 
 theorem subst_pow (ha : HasSubst a) (f : MvPowerSeries σ R) (n : ℕ) :
     subst a (f ^ n) = (subst a f) ^ n := by
-  simp [← substAlgHom_apply ha, map_pow]
+  simp only [← substAlgHom_apply ha, map_pow]
 
 theorem subst_smul (ha : HasSubst a) (r : A) (f : MvPowerSeries σ R) :
     subst a (r • f) = r • (subst a f) := by
-  simp [← substAlgHom_apply ha, AlgHom.map_smul_of_tower]
+  simp only [← substAlgHom_apply ha, AlgHom.map_smul_of_tower]
 
 theorem substAlgHom_coe (ha : HasSubst a) (p : MvPolynomial σ R) :
     substAlgHom (R := R) ha p = MvPolynomial.aeval a p := by
@@ -346,7 +346,7 @@ theorem coeff_subst (ha : HasSubst a) (f : MvPowerSeries σ R) (e : τ →₀ �
 theorem constantCoeff_subst (ha : HasSubst a) (f : MvPowerSeries σ R) :
     constantCoeff (subst a f) =
       finsum (fun d ↦ coeff d f • (constantCoeff (d.prod fun s e => (a s) ^ e))) := by
-  simp [← coeff_zero_eq_constantCoeff_apply, coeff_subst ha f 0]
+  simp only [← coeff_zero_eq_constantCoeff_apply, coeff_subst ha f 0]
 
 theorem constantCoeff_subst_eq_zero (ha : HasSubst a) (ha' : ∀ i, (a i).constantCoeff = 0)
     {f : MvPowerSeries σ R} (hf : f.constantCoeff = 0) :

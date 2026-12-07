@@ -101,12 +101,12 @@ namespace jacobiSym
 /-- The symbol `J(a | 0)` has the value `1`. -/
 @[simp]
 theorem zero_right (a : ℤ) : J(a | 0) = 1 := by
-  simp [jacobiSym, primeFactorsList_zero, List.prod_nil, List.pmap]
+  simp [jacobiSym, primeFactorsList_zero, List.prod_nil]
 
 /-- The symbol `J(a | 1)` has the value `1`. -/
 @[simp]
 theorem one_right (a : ℤ) : J(a | 1) = 1 := by
-  simp [jacobiSym, primeFactorsList_one, List.prod_nil, List.pmap]
+  simp [jacobiSym, primeFactorsList_one, List.prod_nil]
 
 /-- The Legendre symbol `legendreSym p a` with an integer `a` and a prime number `p`
 is the same as the Jacobi symbol `J(a | p)`. -/

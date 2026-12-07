@@ -267,11 +267,11 @@ theorem mem_sInf {S : Set (Subfield K)} {x : K} : x ∈ sInf S ↔ ∀ p ∈ S, 
 
 @[simp, norm_cast]
 theorem coe_iInf {ι : Sort*} {S : ι → Subfield K} : (↑(⨅ i, S i) : Set K) = ⋂ i, S i := by
-  simp [iInf, coe_sInf, Set.biInter_range]
+  simp [iInf, coe_sInf]
 
 @[simp]
 theorem mem_iInf {ι : Sort*} {S : ι → Subfield K} {x : K} : x ∈ ⨅ i, S i ↔ ∀ i, x ∈ S i := by
-  simp [iInf, mem_sInf, Set.forall_mem_range]
+  simp [iInf, mem_sInf]
 
 @[simp]
 theorem sInf_toSubring (s : Set (Subfield K)) :

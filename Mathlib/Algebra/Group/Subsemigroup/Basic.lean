@@ -79,11 +79,11 @@ theorem mem_sInf {S : Set (Subsemigroup M)} {x : M} : x ∈ sInf S ↔ ∀ p ∈
 
 @[to_additive (attr := simp)]
 theorem mem_iInf {ι : Sort*} {S : ι → Subsemigroup M} {x : M} : x ∈ ⨅ i, S i ↔ ∀ i, x ∈ S i := by
-  simp [iInf, mem_sInf, Set.forall_mem_range]
+  simp [iInf, mem_sInf]
 
 @[to_additive (attr := simp, norm_cast)]
 theorem coe_iInf {ι : Sort*} {S : ι → Subsemigroup M} : (↑(⨅ i, S i) : Set M) = ⋂ i, S i := by
-  simp [iInf, coe_sInf, Set.biInter_range]
+  simp [iInf, coe_sInf]
 
 /-- subsemigroups of a monoid form a complete lattice. -/
 @[to_additive /-- The `AddSubsemigroup`s of an `AddMonoid` form a complete lattice. -/]
@@ -239,7 +239,7 @@ theorem closure_singleton_le_iff_mem (m : M) (p : Subsemigroup M) : closure {m} 
 theorem mem_iSup {ι : Sort*} (p : ι → Subsemigroup M) {m : M} :
     (m ∈ ⨆ i, p i) ↔ ∀ N, (∀ i, p i ≤ N) → m ∈ N := by
   rw [← closure_singleton_le_iff_mem, le_iSup_iff]
-  simp [closure_singleton_le_iff_mem]
+  simp
 
 @[to_additive]
 theorem iSup_eq_closure {ι : Sort*} (p : ι → Subsemigroup M) :

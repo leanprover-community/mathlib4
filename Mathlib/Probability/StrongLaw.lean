@@ -236,7 +236,7 @@ theorem sum_prob_mem_Ioc_le {X : Ω → ℝ} (hint : Integrable X) (hnonneg : 0 
         refine mul_le_mul_of_nonneg_right (min_le_left _ _) ?_
         apply intervalIntegral.integral_nonneg
         · simp [le_add_iff_nonneg_right, zero_le_one]
-        · simp [zero_le_one, imp_true_iff]
+        · simp [zero_le_one]
       _ ≤ ∑ i ∈ range N, ∫ x in i..(i + 1 : ℕ), x + 1 ∂ρ := by
         gcongr with i
         have I : (i : ℝ) ≤ (i + 1 : ℕ) := by
@@ -299,7 +299,7 @@ theorem tsum_prob_mem_Ioi_lt_top {X : Ω → ℝ} (hint : Integrable X) (hnonneg
         obtain ⟨N, hN⟩ : ∃ N : ℕ, X ω ≤ N := exists_nat_ge (X ω)
         exact Set.mem_iUnion.2 ⟨N, hω, hN⟩
       · simp +contextual [Set.mem_Ioc, Set.mem_Ioi,
-          Set.iUnion_subset_iff, Set.ofPred_subset_ofPred, imp_true_iff]
+          Set.iUnion_subset_iff, Set.ofPred_subset_ofPred]
     rw [this]
     apply tendsto_measure_iUnion_atTop
     intro m n hmn x hx
@@ -427,7 +427,7 @@ theorem strong_law_aux1 {c : ℝ} (c_one : 1 < c) {ε : ℝ} (εpos : 0 < ε) : 
         gcongr ∑ _ ∈ _, ?_ with j
         rcases eq_zero_or_pos j with (rfl | hj)
         · simp only [Nat.cast_zero]
-          simp [Y, Nat.cast_zero, truncation_zero, variance_zero, mul_zero, le_rfl]
+          simp [Y, truncation_zero, variance_zero, mul_zero]
         apply mul_le_mul_of_nonneg_right _ (variance_nonneg _ _)
         convert! sum_div_nat_floor_pow_sq_le_div_sq N (Nat.cast_pos.2 hj) c_one using 2
         · simp [u, Nat.cast_lt]

@@ -88,7 +88,7 @@ instance (priority := 100) preservesZeroMorphisms_of_isLeftAdjoint (F : C ⥤ D)
       _ = 0 := ?_
     · rw [Adjunction.left_triangle_components]
       exact (Category.comp_id _).symm
-    · simp [← Category.assoc, ← F.map_comp, zero_comp]
+    · simp only [← Category.assoc, ← F.map_comp, zero_comp]
     · simp
 
 instance (priority := 100) preservesZeroMorphisms_of_full (F : C ⥤ D) [Full F] :

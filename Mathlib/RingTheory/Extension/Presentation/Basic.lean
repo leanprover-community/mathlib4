@@ -408,7 +408,7 @@ private lemma aux_image_relation :
     exact ⟨a, (Q.compRelationAux_map P a).symm⟩
   · rintro ⟨y, rfl⟩
     use Q.compRelationAux P y
-    simp [Set.mem_range, exists_apply_eq_apply, true_and, compRelationAux_map]
+    simp [Set.mem_range, exists_apply_eq_apply, compRelationAux_map]
 
 private lemma aux_eq_comp : Q.aux P =
     (MvPolynomial.mapAlgHom (aeval P.val)).comp (sumAlgEquiv R ι' ι).toAlgHom := by

@@ -714,10 +714,10 @@ theorem cos_sq_le_one : cos x ^ 2 ≤ 1 := by
   rw [← sin_sq_add_cos_sq x]; exact le_add_of_nonneg_left (sq_nonneg _)
 
 theorem abs_sin_le_one : |sin x| ≤ 1 :=
-  abs_le_one_iff_mul_self_le_one.2 <| by simp [← sq, sin_sq_le_one]
+  abs_le_one_iff_mul_self_le_one.2 <| by simp only [← sq, sin_sq_le_one]
 
 theorem abs_cos_le_one : |cos x| ≤ 1 :=
-  abs_le_one_iff_mul_self_le_one.2 <| by simp [← sq, cos_sq_le_one]
+  abs_le_one_iff_mul_self_le_one.2 <| by simp only [← sq, cos_sq_le_one]
 
 theorem sin_le_one : sin x ≤ 1 :=
   (abs_le.1 (abs_sin_le_one _)).2

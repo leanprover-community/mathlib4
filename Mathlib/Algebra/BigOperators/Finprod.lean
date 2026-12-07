@@ -772,7 +772,7 @@ theorem finprod_mem_union_inter (hs : s.Finite) (ht : t.Finite) :
   lift s to Finset α using hs; lift t to Finset α using ht
   classical
     rw [← Finset.coe_union, ← Finset.coe_inter]
-    simp [finprod_mem_coe_finset, Finset.prod_union_inter]
+    simp only [finprod_mem_coe_finset, Finset.prod_union_inter]
 
 /-- A more general version of `finprod_mem_union_inter` that requires `s ∩ mulSupport f` and
 `t ∩ mulSupport f` rather than `s` and `t` to be finite. -/
@@ -1019,7 +1019,7 @@ theorem finprod_mem_iUnion [Finite ι] {t : ι → Set α} (h : Pairwise (Disjoi
   classical
     rw [← biUnion_univ, ← Finset.coe_univ, ← Finset.coe_biUnion, finprod_mem_coe_finset,
       Finset.prod_biUnion]
-    · simp [finprod_mem_coe_finset, finprod_eq_prod_of_fintype]
+    · simp only [finprod_mem_coe_finset, finprod_eq_prod_of_fintype]
     · exact fun x _ y _ hxy => Finset.disjoint_coe.1 (h hxy)
 
 /-- Given a family of sets `t : ι → Set α`, a finite set `I` in the index type such that all sets

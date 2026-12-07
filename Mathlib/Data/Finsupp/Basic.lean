@@ -169,7 +169,7 @@ theorem equivMapDomain_single (f : α ≃ β) (a : α) (b : M) :
 
 @[simp]
 theorem equivMapDomain_zero {f : α ≃ β} : equivMapDomain f (0 : α →₀ M) = (0 : β →₀ M) := by
-  ext; simp [equivMapDomain_apply, coe_zero, Pi.zero_apply]
+  ext; simp [equivMapDomain_apply, coe_zero]
 
 @[to_additive (attr := simp)]
 theorem prod_equivMapDomain [CommMonoid N] (f : α ≃ β) (l : α →₀ M) (g : β → M → N) :
@@ -1143,7 +1143,7 @@ def sumFinsuppAddEquivProdFinsupp {α β : Type*} : (α ⊕ β →₀ M) ≃+ (�
     map_add' := by
       intros
       ext <;>
-        simp [Equiv.toFun_as_coe, Prod.fst_add, Prod.snd_add, add_apply,
+        simp only [Equiv.toFun_as_coe, Prod.fst_add, Prod.snd_add, add_apply,
           snd_sumFinsuppEquivProdFinsupp, fst_sumFinsuppEquivProdFinsupp] }
 
 theorem fst_sumFinsuppAddEquivProdFinsupp {α β : Type*} (f : α ⊕ β →₀ M) (x : α) :
@@ -1409,7 +1409,7 @@ lemma mem_range_embDomain_iff [AddCommMonoid M] (f : α ↪ β) (x : β →₀ M
 
 theorem embDomain_trans_apply [AddCommMonoid M] (v : α →₀ M) (f : α ↪ β) (g : β ↪ γ) :
     embDomain (f.trans g) v = embDomain g (embDomain f v) := by
-  simp [embDomain_eq_mapDomain, ← mapDomain_comp, Embedding.coe_trans]
+  simp [embDomain_eq_mapDomain, ← mapDomain_comp]
 
 theorem mapDomain_support_of_subsingletonAddUnits [DecidableEq β] [AddCommMonoid M]
     (f : α → β) [Subsingleton (AddUnits M)] (x : α →₀ M) :

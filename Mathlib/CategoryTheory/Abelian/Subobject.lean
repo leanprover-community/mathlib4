@@ -46,7 +46,7 @@ def subobjectIsoSubobjectOp [Abelian C] (X : C) : Subobject X ≃o (Subobject (o
     · exact (Abelian.epiDesc f.unop _ (cokernel.condition (kernel.ι f.unop))).op
     · exact (cokernel.desc _ _ (kernel.condition f.unop)).op
     · rw [← cancel_epi (cokernel.π (kernel.ι f.unop))]
-      simp [unop_comp, Quiver.Hom.unop_op, unop_id_op, cokernel.π_desc_assoc,
+      simp [unop_comp, Quiver.Hom.unop_op, cokernel.π_desc_assoc,
         comp_epiDesc, Category.comp_id]
     · simp [← cancel_epi f.unop, unop_comp, Quiver.Hom.unop_op, unop_id, comp_epiDesc_assoc,
         cokernel.π_desc, Category.comp_id]
@@ -59,9 +59,9 @@ def subobjectIsoSubobjectOp [Abelian C] (X : C) : Subobject X ≃o (Subobject (o
     refine Subobject.mk_eq_mk_of_comm _ _ ⟨?_, ?_, ?_, ?_⟩ ?_
     · exact Abelian.monoLift f _ (kernel.condition (cokernel.π f))
     · exact kernel.lift _ _ (cokernel.condition f)
-    · simp [← cancel_mono (kernel.ι (cokernel.π f)), Category.assoc, image.fac, monoLift_comp,
+    · simp [← cancel_mono (kernel.ι (cokernel.π f)), Category.assoc, monoLift_comp,
         Category.id_comp]
-    · simp [← cancel_mono f, Category.assoc, monoLift_comp, image.fac, Category.id_comp]
+    · simp [← cancel_mono f, Category.assoc, monoLift_comp, Category.id_comp]
     · simp [monoLift_comp]
 
 /-- A well-powered abelian category is also well-copowered. -/

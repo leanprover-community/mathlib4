@@ -160,7 +160,7 @@ theorem neg_cons [Neg R] (p : R × M) (l : NF R M) : -(p ::ᵣ l) = (-p.1, p.2) 
 theorem eval_neg [AddCommGroup M] [Ring R] [Module R M] (l : NF R M) : (-l).eval = - l.eval := by
   induction l with
   | nil => exact neg_zero.symm
-  | cons p l ih => simp [eval_cons, neg_add, neg_cons, ih, neg_smul]
+  | cons p l ih => simp only [eval_cons, neg_add, neg_cons, ih, neg_smul]
 
 theorem zero_sub_eq_eval [AddCommGroup M] [Ring R] [Module R M] (l : NF R M) :
     0 - l.eval = (-l).eval := by
@@ -185,7 +185,7 @@ theorem eval_smul [AddCommMonoid M] [Semiring R] [Module R M] {l : NF R M} {x : 
   subst h
   induction l with
   | nil => exact (smul_zero r).symm
-  | cons p l ih => simp [smul_cons, eval_cons, ih, smul_add, mul_smul]
+  | cons p l ih => simp only [smul_cons, eval_cons, ih, smul_add, mul_smul]
 
 theorem smul_eq_eval {R₀ : Type*} [AddCommMonoid M] [Semiring R] [Module R M] [Semiring R₀]
     [Module R₀ M] [Semiring S] [Module S M] {l : NF R M} {l₀ : NF R₀ M} {s : S} {r : R}

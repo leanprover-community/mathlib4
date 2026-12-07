@@ -252,7 +252,7 @@ def isLimitForkPushoutEquivIsColimitForkOpPullback
         (by simp) (by simp) (by simp)
   invFun h := by
     refine Fork.isLimitOfIsos _ (Cofork.isColimitOfπEquivIsLimitUnop f.op f.op
-      pullback.condition (by simp [← unop_comp, pullback.condition]) rfl h) _ (.refl _)
+      pullback.condition (by simp only [← unop_comp, pullback.condition]) rfl h) _ (.refl _)
         ((pushoutIsoUnopPullback f f).symm) (.refl _) ?_ ?_ (by simp)
     · rw [Iso.symm_hom, ← Quiver.Hom.unop_op (pushoutIsoUnopPullback f f).inv, ← unop_comp,
         pushoutIsoUnopPullback_inv_fst, Quiver.Hom.unop_op, Iso.refl_hom, Category.id_comp]
@@ -272,7 +272,7 @@ def isLimitForkPushoutEquivIsColimitForkUnopPullback
         (by simp) (by simp) (by simp)
   invFun h := by
     refine Fork.isLimitOfIsos _ (Cofork.isColimitOfπEquivIsLimitOp f.unop f.unop pullback.condition
-      (by simp [← op_comp, pullback.condition]) rfl h) _ (.refl _)
+      (by simp only [← op_comp, pullback.condition]) rfl h) _ (.refl _)
         ((pushoutIsoOpPullback f f).symm) (.refl _) ?_ ?_ (by simp)
     · rw [Iso.symm_hom, ← Quiver.Hom.op_unop (pushoutIsoOpPullback f f).inv, ← op_comp,
         pushoutIsoOpPullback_inv_fst, Quiver.Hom.op_unop, Iso.refl_hom, Category.id_comp]

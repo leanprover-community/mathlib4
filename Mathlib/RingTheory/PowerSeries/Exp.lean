@@ -155,7 +155,7 @@ theorem exp_pow_eq_rescale_exp [Algebra ℚ A] (k : ℕ) : exp A ^ k = rescale (
   induction k with
   | zero =>
     simp [rescale_zero, constantCoeff_exp, Function.comp_apply, map_one, cast_zero,
-      pow_zero (exp A), coe_comp]
+      coe_comp]
   | succ k h =>
     simpa only [succ_eq_add_one, cast_add, ← exp_mul_exp_eq_exp_add (k : A), ← h, cast_one,
       id_apply, rescale_one] using pow_succ (exp A) k

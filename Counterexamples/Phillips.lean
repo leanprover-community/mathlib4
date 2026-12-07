@@ -198,7 +198,7 @@ theorem le_bound (f : BoundedAdditiveMeasure α) (s : Set α) : f s ≤ f.C :=
 
 @[simp]
 theorem empty (f : BoundedAdditiveMeasure α) : f ∅ = 0 := by
-  have : (∅ : Set α) = ∅ ∪ ∅ := by simp [empty_union]
+  have : (∅ : Set α) = ∅ ∪ ∅ := by simp
   apply_fun f at this
   rwa [f.additive _ _ (empty_disjoint _), right_eq_add] at this
 
@@ -288,12 +288,12 @@ theorem exists_discrete_support_nonpos (f : BoundedAdditiveMeasure α) :
       simp only [u, not_exists, mem_iUnion, mem_sdiff]
       tauto
     · congr 1
-      simp [G, s, Function.iterate_succ', union_sdiff_left, Function.comp]
+      simp only [G, s, Function.iterate_succ', union_sdiff_left, Function.comp]
   have I2 : ∀ n : ℕ, (n : ℝ) * (ε / 2) ≤ f ↑(s n) := by
     intro n
     induction n with
     | zero =>
-      simp [s, empty, BoundedAdditiveMeasure.empty, id, Nat.cast_zero, zero_mul,
+      simp only [s, empty, BoundedAdditiveMeasure.empty, id, Nat.cast_zero, zero_mul,
         Function.iterate_zero, le_rfl]
     | succ n IH =>
       have : (s (n + 1)).val = (s (n + 1)).val \ (s n).val ∪ (s n).val := by
@@ -349,7 +349,7 @@ theorem eq_add_parts (f : BoundedAdditiveMeasure α) (s : Set α) :
     f s = f.discretePart s + f.continuousPart s := by
   simp only [discretePart, continuousPart, restrict_apply]
   rw [← f.additive, ← union_inter_distrib_right]
-  · simp [union_univ, union_sdiff_self, univ_inter]
+  · simp
   · have : Disjoint f.discreteSupport (univ \ f.discreteSupport) := disjoint_sdiff_self_right
     exact this.mono inter_subset_left inter_subset_left
 
@@ -499,7 +499,7 @@ theorem apply_f_eq_continuousPart (Hcont : #ℝ = ℵ₁) (φ : (DiscreteCopy �
     φ (f Hcont x) = φ.toBoundedAdditiveMeasure.continuousPart univ := by
   set ψ := φ.toBoundedAdditiveMeasure
   have : φ (f Hcont x) = ψ (spf Hcont x) := rfl
-  have U : univ = spf Hcont x ∪ univ \ spf Hcont x := by simp [union_univ, union_sdiff_self]
+  have U : univ = spf Hcont x ∪ univ \ spf Hcont x := by simp
   rw [this, eq_add_parts, discretePart_apply, hx, ψ.empty, zero_add, U,
     ψ.continuousPart.additive _ _ disjoint_sdiff_self_right,
     ψ.continuousPart_apply_eq_zero_of_countable _ (countable_compl_spf Hcont x), add_zero]

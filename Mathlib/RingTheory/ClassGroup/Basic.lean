@@ -49,8 +49,8 @@ variable (R K)
 @[no_expose] def toPrincipalIdeal : Kˣ →* (FractionalIdeal R⁰ K)ˣ :=
   { toFun := fun x =>
       ⟨spanSingleton _ x, spanSingleton _ x⁻¹, by
-        simp [map_one, Units.mul_inv', ← map_mul], by
-        simp [map_one, Units.inv_mul', ← map_mul]⟩
+        simp [map_one, ← map_mul], by
+        simp [map_one, ← map_mul]⟩
     map_mul' := fun x y =>
       ext (by simp [Units.val_mul, map_mul])
     map_one' := ext (by simp [map_one, Units.val_one]) }
@@ -198,8 +198,8 @@ def ClassGroup.equiv :
       · simp only [RingEquiv.toMulEquiv_eq_coe, coe_mapEquiv, ← hx, RingEquiv.coe_toMulEquiv,
           canonicalEquiv_spanSingleton]
         rfl
-      · simp [RingEquiv.toMulEquiv_eq_coe, MulEquiv.coe_toMonoidHom, coe_mapEquiv,
-          RingEquiv.coe_toMulEquiv, canonicalEquiv_canonicalEquiv, canonicalEquiv_self,
+      · simp [RingEquiv.toMulEquiv_eq_coe, coe_mapEquiv,
+          canonicalEquiv_canonicalEquiv, canonicalEquiv_self,
           RingEquiv.refl_apply]
   exact QuotientGroup.congr (toPrincipalIdeal R (FractionRing R)).range (toPrincipalIdeal R K).range
     (Units.mapEquiv (FractionalIdeal.canonicalEquiv R⁰ (FractionRing R) K).toMulEquiv) this

@@ -194,7 +194,7 @@ noncomputable def mkD [Zero X] (f : X → R) (default : C(X, R)₀) : C(X, R)₀
 
 lemma mkD_of_continuous [Zero X] {f : X → R} {g : C(X, R)₀} (hf : Continuous f) (hf₀ : f 0 = 0) :
     mkD f g = ⟨⟨f, hf⟩, hf₀⟩ := by
-  simp [mkD, And.intro hf hf₀, true_and, ↓reduceDIte]
+  simp [mkD, And.intro hf hf₀, ↓reduceDIte]
 
 lemma mkD_of_not_continuous [Zero X] {f : X → R} {g : C(X, R)₀} (hf : ¬ Continuous f) :
     mkD f g = g := by

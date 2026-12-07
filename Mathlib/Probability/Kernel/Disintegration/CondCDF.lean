@@ -147,10 +147,10 @@ theorem withDensity_preCDF (ρ : Measure (α × ℝ)) (r : ℚ) [IsFiniteMeasure
 theorem setLIntegral_preCDF_fst (ρ : Measure (α × ℝ)) (r : ℚ) {s : Set α} (hs : MeasurableSet s)
     [IsFiniteMeasure ρ] : ∫⁻ x in s, preCDF ρ r x ∂ρ.fst = ρ.IicSnd r s := by
   have : ∀ r, ∫⁻ x in s, preCDF ρ r x ∂ρ.fst = ∫⁻ x in s, (preCDF ρ r * 1) x ∂ρ.fst := by
-    simp [mul_one, forall_const]
+    simp [mul_one]
   rw [this, ← setLIntegral_withDensity_eq_setLIntegral_mul _ measurable_preCDF _ hs]
-  · simp [withDensity_preCDF ρ r, Pi.one_apply, lintegral_one, Measure.restrict_apply,
-      MeasurableSet.univ, univ_inter]
+  · simp [withDensity_preCDF ρ r, Measure.restrict_apply,
+      MeasurableSet.univ]
   · rw [Pi.one_def]
     exact measurable_const
 

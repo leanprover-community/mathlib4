@@ -95,7 +95,7 @@ theorem sSup_iUnion (t : ι → Set β) : sSup (⋃ i, t i) = ⨆ i, sSup (t i) 
 
 @[to_dual]
 theorem sSup_sUnion (s : Set (Set β)) : sSup (⋃₀ s) = ⨆ t ∈ s, sSup t := by
-  simp [sUnion_eq_biUnion, sSup_eq_iSup, iSup_iUnion]
+  simp only [sUnion_eq_biUnion, sSup_eq_iSup, iSup_iUnion]
 
 @[to_dual]
 lemma iSup_sUnion (S : Set (Set α)) (f : α → β) :

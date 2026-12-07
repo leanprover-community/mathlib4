@@ -153,7 +153,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 variable (J) in
 theorem projRestricts_eq_id : ProjRestricts C (fun i (h : J i) ↦ h) = id := by
   ext ⟨x, y, hy, rfl⟩ i
-  simp +contextual [π, Proj, ProjRestricts_coe, id_eq, ite_true]
+  simp +contextual [π, Proj, ProjRestricts_coe, id_eq]
 
 set_option backward.isDefEq.respectTransparency.types false in
 theorem projRestricts_eq_comp (hJK : ∀ i, J i → K i) (hKL : ∀ i, K i → L i) :

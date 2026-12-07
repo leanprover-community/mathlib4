@@ -648,12 +648,12 @@ def quotientEquiv : R ⧸ I ≃+* S ⧸ J where
   invFun := quotientMap I f.symm (hIJ ▸ (map_comap_of_equiv f).le)
   left_inv := by
     rintro ⟨r⟩
-    simp [Submodule.Quotient.quot_mk_eq_mk, Quotient.mk_eq_mk, RingHom.toFun_eq_coe,
-      quotientMap_mk, RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply]
+    simp [Submodule.Quotient.quot_mk_eq_mk, Quotient.mk_eq_mk,
+      quotientMap_mk, RingEquiv.symm_apply_apply]
   right_inv := by
     rintro ⟨s⟩
-    simp [Submodule.Quotient.quot_mk_eq_mk, Quotient.mk_eq_mk, RingHom.toFun_eq_coe,
-      quotientMap_mk, RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply]
+    simp [Submodule.Quotient.quot_mk_eq_mk, Quotient.mk_eq_mk,
+      quotientMap_mk, RingEquiv.apply_symm_apply]
 
 -- Not `@[simp]` since `simp` proves it.
 theorem quotientEquiv_mk (x : R) :
@@ -711,8 +711,8 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The algebra hom `A/I →+* B/J` induced by an algebra hom `f : A →ₐ[R₁] B` with `I ≤ f⁻¹(J)`. -/
 def quotientMapₐ (f : A →ₐ[R₁] B) (hIJ : I ≤ J.comap f) :
     A ⧸ I →ₐ[R₁] B ⧸ J :=
-  { quotientMap J (f : A →+* B) hIJ with commutes' := fun r => by simp [RingHom.toFun_eq_coe,
-    quotientMap_algebraMap, AlgHom.coe_toRingHom, AlgHom.commutes, Quotient.mk_algebraMap] }
+  { quotientMap J (f : A →+* B) hIJ with commutes' := fun r => by simp [
+    quotientMap_algebraMap, AlgHom.commutes, Quotient.mk_algebraMap] }
 
 @[simp]
 theorem quotient_map_mkₐ (f : A →ₐ[R₁] B) (H : I ≤ J.comap f) {x : A} :
@@ -884,8 +884,8 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The kernel of `quotLeftToQuotSup` -/
 theorem ker_quotLeftToQuotSup : RingHom.ker (quotLeftToQuotSup I J) =
     J.map (Ideal.Quotient.mk I) := by
-  simp [mk_ker, sup_idem, sup_comm, quotLeftToQuotSup, Quotient.factor, ker_quotient_lift,
-    map_eq_iff_sup_ker_eq_of_surjective (Ideal.Quotient.mk I) Quotient.mk_surjective, ← sup_assoc]
+  simp [mk_ker, sup_comm, quotLeftToQuotSup, Quotient.factor, ker_quotient_lift,
+    map_eq_iff_sup_ker_eq_of_surjective (Ideal.Quotient.mk I) Quotient.mk_surjective]
 
 /-- The ring homomorphism `(R/I)/J' -> R/(I ⊔ J)` induced by `quotLeftToQuotSup` where `J'`
   is the image of `J` in `R/I` -/

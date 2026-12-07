@@ -239,8 +239,8 @@ theorem exists_Gamma_le_conj (g : GL (Fin 2) ℚ) (M : ℕ) [NeZero M] :
   -- Give names to the numerators and denominators of `g` and `g⁻¹`
   let A₁ := g.val
   let A₂ := (g⁻¹).val
-  have hA₁₂ : A₁ * A₂ = 1 := by simp [← Matrix.GeneralLinearGroup.coe_mul,
-    mul_inv_cancel, Matrix.GeneralLinearGroup.coe_one, A₁, A₂]
+  have hA₁₂ : A₁ * A₂ = 1 := by simp [
+    A₁, A₂]
   let a₁ := A₁.den
   let a₂ := A₂.den
   -- we take `N = a₁ * a₂`

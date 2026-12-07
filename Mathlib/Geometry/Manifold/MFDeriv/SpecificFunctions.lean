@@ -662,7 +662,7 @@ theorem mdifferentiableWithinAt_pi_space :
     MDifferentiableWithinAt I 𝓘(𝕜, ∀ i, Ei i) φ s x ↔
       ∀ i, MDifferentiableWithinAt I 𝓘(𝕜, Ei i) (fun x => φ x i) s x := by
   simp [mdifferentiableWithinAt_iff, continuousWithinAt_pi, differentiableWithinAt_pi,
-    forall_and, extChartAt_model_space_eq_id, Function.comp_def, PartialEquiv.refl_coe, id]
+    forall_and, Function.comp_def, PartialEquiv.refl_coe]
 
 theorem mdifferentiableAt_pi_iff :
     MDifferentiableAt I (ModelWithCorners.pi Ii) f x ↔

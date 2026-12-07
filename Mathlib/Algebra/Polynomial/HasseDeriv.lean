@@ -80,10 +80,10 @@ theorem hasseDeriv_coeff (n : ℕ) :
     · simp [Nat.choose_eq_zero_of_lt hik, ite_self, Nat.cast_zero, zero_mul]
     · grind
   · intro h
-    simp [notMem_support_iff.mp h, monomial_zero_right, mul_zero, coeff_zero]
+    simp [notMem_support_iff.mp h, monomial_zero_right, mul_zero]
 
 theorem hasseDeriv_zero' : hasseDeriv 0 f = f := by
-  simp [hasseDeriv_apply, Nat.sub_zero, choose_zero_right, cast_one, one_mul, sum_monomial_eq]
+  simp [hasseDeriv_apply, choose_zero_right, cast_one, one_mul, sum_monomial_eq]
 
 @[simp]
 theorem hasseDeriv_zero : @hasseDeriv R _ 0 = LinearMap.id :=

@@ -346,7 +346,7 @@ lemma pentagon_natTrans :
   simp only [assoc, MonoidalCategory.pentagon, Functor.map_comp, tensorHom_id,
     whiskerRight_comp_assoc]
   congr 3; simp only [← assoc]; congr
-  simp [← cancel_mono (μ L W ε (X₁ ⊗ X₂) (X₃ ⊗ X₄)).inv, assoc, id_comp,
+  simp [assoc, id_comp,
     whisker_exchange_assoc, ← whiskerRight_comp_assoc,
     Iso.inv_hom_id, whiskerRight_id, ← whiskerLeft_comp,
     whiskerLeft_id]

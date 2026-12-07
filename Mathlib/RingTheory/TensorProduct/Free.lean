@@ -57,7 +57,7 @@ theorem basisAux_tmul (a : A) (m : M) :
 
 theorem basisAux_map_smul (a : A) (x : A ⊗[R] M) : basisAux A b (a • x) = a • basisAux A b x :=
   TensorProduct.inductionOn x
-    (fun x y => by simp [TensorProduct.smul_tmul', basisAux_tmul, smul_assoc])
+    (fun x y => by simp only [TensorProduct.smul_tmul', basisAux_tmul, smul_assoc])
     fun x y hx hy => by simp [hx, hy]
 
 variable (A) in

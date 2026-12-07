@@ -172,7 +172,7 @@ noncomputable def mkSpanSingleton' (x : E) (y : F) (H : ∀ c : R, c • x = 0 �
       map_add' y' z' := by
         rw [← add_smul, ← RingHom.map_add, H]
         have (w : R ∙ x) := Classical.choose_spec (mem_span_singleton.1 w.prop)
-        simp [add_smul, this, ← coe_add]
+        simp only [add_smul, this, ← coe_add]
       map_smul' c z := by
         rw [smul_smul, ← RingHom.map_mul, H]
         have (w : R ∙ x) := Classical.choose_spec (mem_span_singleton.1 w.prop)
@@ -333,7 +333,7 @@ private theorem sup_aux (f g : E →ₛₗ.[σ] F)
   · intro c z
     rw [smul_add, ← map_smulₛₗ, ← map_smulₛₗ]
     apply fg_eq
-    simp [coe_smul, ← smul_add, hxy]
+    simp [← smul_add, hxy]
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in

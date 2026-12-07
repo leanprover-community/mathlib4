@@ -137,7 +137,7 @@ theorem map_monic_eq_zero_iff (hp : p.Monic) : p.map f = 0 ↔ ∀ x, f x = 0 :=
     calc
       f x = f x * f p.leadingCoeff := by simp [mul_one, hp.leadingCoeff, f.map_one]
       _ = f x * (p.map f).coeff p.natDegree := congr_arg _ (coeff_map _ _).symm
-      _ = 0 := by simp [hfp, mul_zero, coeff_zero],
+      _ = 0 := by simp [hfp, mul_zero],
     fun h => by ext n; simp [h]⟩
 
 theorem map_monic_ne_zero (hp : p.Monic) [Nontrivial S] : p.map f ≠ 0 := fun h =>

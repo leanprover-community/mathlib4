@@ -322,7 +322,7 @@ def FamilyOfElements.functorPullback (x : FamilyOfElements P T) :
 theorem FamilyOfElements.Compatible.functorPullback (h : x.Compatible) :
     (x.functorPullback F).Compatible := by
   intro Z₁ Z₂ W g₁ g₂ f₁ f₂ h₁ h₂ eq
-  exact h (F.map g₁) (F.map g₂) h₁ h₂ (by simp [← F.map_comp, eq])
+  exact h (F.map g₁) (F.map g₂) h₁ h₂ (by simp only [← F.map_comp, eq])
 
 end FunctorPullback
 

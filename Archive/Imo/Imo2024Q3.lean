@@ -380,7 +380,7 @@ lemma k_pos : 0 < k a := by
 
 lemma small_one : Small a 1 := by
   by_contra hns
-  simp [Small, not_le, Nat.lt_one_iff, hc.k_pos.ne'] at hns
+  simp [Small, not_le, hc.k_pos.ne'] at hns
 
 lemma infinite_setOfPred_apply_eq_one : {i | a i = 1}.Infinite :=
   (hc.infinite_setOfPred_apply_eq_iff_small (by decide)).mpr hc.small_one

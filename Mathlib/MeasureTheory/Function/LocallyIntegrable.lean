@@ -177,7 +177,7 @@ theorem LocallyIntegrableOn.exists_nat_integrableOn [SecondCountableTopology X]
   · intro n
     have : u n ∈ T' := by rw [hu]; exact mem_range_self n
     rcases mem_insert_iff.1 this with h | h
-    · simp [h, empty_inter, integrableOn_empty]
+    · simp [h, integrableOn_empty]
     · exact hT _ h
 
 theorem LocallyIntegrableOn.aestronglyMeasurable [PseudoMetrizableSpace ε]

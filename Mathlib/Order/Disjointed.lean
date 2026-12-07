@@ -128,7 +128,7 @@ theorem partialSups_disjointed (f : ι → α) :
   | zero =>
     -- Base case: `n` is minimal, so `partialSups f i = partialSups (disjointed f) n = f i`.
     simp only [Nat.le_zero, card_eq_zero] at hi
-    simp [partialSups_apply, Iic_eq_cons_Iio, hi, disjointed_apply, sup'_eq_sup, sup_cons,
+    simp [partialSups_apply, Iic_eq_cons_Iio, hi, disjointed_apply, sup'_eq_sup,
       sup_empty, sdiff_bot]
   | succ n ih =>
     -- Induction step: first WLOG arrange that `#(Iio i) = r + 1`
@@ -143,7 +143,7 @@ theorem partialSups_disjointed (f : ι → α) :
     -- can rewrite via the induction hypothesis.
     rw [← hun, sup_biUnion, sup_congr rfl (g := partialSups f)]
     · simp only [funext (partialSups_apply f), sup'_eq_sup, ← sup_biUnion, hun]
-      simp [disjointed, sdiff_sup_self, Iic_eq_cons_Iio, sup_cons]
+      simp only [disjointed, sdiff_sup_self, Iic_eq_cons_Iio, sup_cons]
     · simp only [partialSups, sup'_eq_sup, OrderHom.coe_mk] at ih ⊢
       refine fun x hx ↦ ih x ?_
       -- Remains to show `∀ x in Iio i, #(Iio x) ≤ r`.
@@ -171,7 +171,7 @@ lemma disjointed_partialSups (f : ι → α) :
     rw [sdiff_eq_symm (sdiff_le.trans (le_partialSups f i))]
     simp only [funext (partialSups_apply f), sup'_eq_sup]
     rw [sdiff_sdiff_eq_sdiff_sup (sup_mono Iio_subset_Iic_self), sup_eq_right]
-    simp [Iic_eq_cons_Iio, sup_cons, sup_sdiff_left_self, sdiff_le_iff, le_sup_right]
+    simp only [Iic_eq_cons_Iio, sup_cons, sup_sdiff_left_self, sdiff_le_iff, le_sup_right]
   simp only [disjointed_apply, step1, funext (partialSups_apply f), sup'_eq_sup, ← sup_biUnion]
   congr 2 with r
   simpa only [mem_biUnion, mem_Iio, mem_Iic] using

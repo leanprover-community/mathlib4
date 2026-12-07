@@ -236,7 +236,7 @@ instance {R₀} [Monoid R₀] [MulAction R₀ X] [MulAction R₀ R]
     [IsScalarTower R₀ R X] [IsScalarTower R₀ R R] :
     DistribMulAction R₀ X[S⁻¹] where
   smul_zero _ := by rw [← smul_one_oreDiv_one_smul, smul_zero]
-  smul_add _ _ _ := by simp [← smul_one_oreDiv_one_smul, smul_add]
+  smul_add _ _ _ := by simp only [← smul_one_oreDiv_one_smul, smul_add]
 
 end DistribMulAction
 

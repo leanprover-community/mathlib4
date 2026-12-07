@@ -356,7 +356,7 @@ lemma prod_map_val [CommMonoid M] (s : Finset ι) (f : ι → M) : (s.val.map f)
 
 @[simp]
 theorem sum_multiset_singleton (s : Finset ι) : ∑ a ∈ s, {a} = s.val := by
-  simp [sum_eq_multiset_sum, Multiset.sum_map_singleton]
+  simp only [sum_eq_multiset_sum, Multiset.sum_map_singleton]
 
 end Finset
 
@@ -774,7 +774,7 @@ theorem disjoint_list_sum_left {a : Multiset α} {l : List (Multiset α)} :
     Disjoint l.sum a ↔ ∀ b ∈ l, Disjoint b a := by
   induction l with
   | nil =>
-    simp [zero_disjoint, List.not_mem_nil, IsEmpty.forall_iff, forall_const, List.sum_nil]
+    simp [zero_disjoint, List.not_mem_nil, IsEmpty.forall_iff, List.sum_nil]
   | cons b bs ih =>
     simp [ih]
 

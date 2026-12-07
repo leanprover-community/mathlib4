@@ -556,7 +556,7 @@ noncomputable def leftHomologyData [HasZeroObject C] (s : S.Splitting) :
   have hi := KernelFork.IsLimit.ofι S.f S.zero
     (fun x _ => x ≫ s.r)
     (fun x hx => by simp [assoc, s.r_f, comp_sub, comp_id,
-      sub_eq_self, reassoc_of% hx, zero_comp])
+      reassoc_of% hx, zero_comp])
     (fun x _ b hb => by simp [← hb, assoc, f_r, comp_id])
   let f' := hi.lift (KernelFork.ofι S.f S.zero)
   have hf' : f' = 𝟙 _ := by simp [f']
@@ -579,7 +579,7 @@ noncomputable def rightHomologyData [HasZeroObject C] (s : S.Splitting) :
     RightHomologyData S := by
   have hp := CokernelCofork.IsColimit.ofπ S.g S.zero
     (fun x _ => s.s ≫ x)
-    (fun x hx => by simp [s.g_s_assoc, sub_comp, id_comp, sub_eq_self, assoc, hx, comp_zero])
+    (fun x hx => by simp [s.g_s_assoc, sub_comp, id_comp, assoc, hx, comp_zero])
     (fun x _ b hb => by simp [← hb, s.s_g_assoc])
   let g' := hp.desc (CokernelCofork.ofπ S.g S.zero)
   have hg' : g' = 𝟙 _ := by simp [g']

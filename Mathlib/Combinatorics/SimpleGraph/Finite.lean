@@ -262,7 +262,7 @@ protected alias ⟨IsIsolated.of_degree_eq_zero, IsIsolated.degree_eq_zero⟩ :=
 attribute [simp] IsIsolated.degree_eq_zero
 
 theorem degree_pos_iff_exists_adj : 0 < G.degree v ↔ ∃ w, G.Adj v w := by
-  simp [degree, card_pos, Finset.Nonempty, mem_neighborFinset]
+  simp only [degree, card_pos, Finset.Nonempty, mem_neighborFinset]
 
 variable {G v} in
 theorem degree_pos_iff_nonempty : 0 < G.degree v ↔ (G.neighborSet v).Nonempty :=

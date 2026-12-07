@@ -602,7 +602,7 @@ theorem conjugate' {x : R} (hx : x ∈ skewAdjoint R) (z : R) : star z * x * z �
 theorem isStarNormal_of_mem {x : R} (hx : x ∈ skewAdjoint R) : IsStarNormal x :=
   ⟨by
     simp only [mem_iff] at hx
-    simp [hx, Commute.neg_left, Commute.refl]⟩
+    simp [hx, Commute.refl]⟩
 
 instance (x : skewAdjoint R) : IsStarNormal (x : R) :=
   isStarNormal_of_mem (SetLike.coe_mem _)

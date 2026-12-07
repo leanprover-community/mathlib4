@@ -362,7 +362,7 @@ theorem exists_finset_adjoin_eq_top [h : FiniteType R R[M]] :
   let : DecidableEq M := Classical.decEq M
   use Finset.biUnion S fun f => f.coeff.support
   have : S.biUnion (fun f => f.coeff.support) = ⋃ f ∈ S, (f.coeff.support : Set M) := by
-    simp [Finset.set_biUnion_coe, Finset.coe_biUnion]
+    simp [Finset.coe_biUnion]
   rw [this]
   exact support_gen_of_gen' hS
 
@@ -507,7 +507,7 @@ theorem exists_finset_adjoin_eq_top [h : FiniteType R R[M]] :
   let : DecidableEq M := Classical.decEq M
   use Finset.biUnion S fun f => f.coeff.support
   have : S.biUnion (fun f => f.coeff.support) = ⋃ f ∈ S, (f.coeff.support : Set M) := by
-    simp [Finset.set_biUnion_coe, Finset.coe_biUnion]
+    simp [Finset.coe_biUnion]
   rw [this]
   exact support_gen_of_gen' hS
 

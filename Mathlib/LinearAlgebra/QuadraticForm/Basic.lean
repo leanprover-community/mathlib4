@@ -107,7 +107,7 @@ theorem polar_add (f g : M → N) (x y : M) : polar (f + g) x y = polar f x y + 
   abel
 
 theorem polar_neg (f : M → N) (x y : M) : polar (-f) x y = -polar f x y := by
-  simp [polar, Pi.neg_apply, sub_eq_add_neg, neg_add]
+  simp only [polar, Pi.neg_apply, sub_eq_add_neg, neg_add]
 
 theorem polar_smul [Monoid S] [DistribMulAction S N] (f : M → N) (s : S) (x y : M) :
     polar (s • f) x y = s • polar f x y := by simp [polar, Pi.smul_apply, smul_sub]
@@ -1057,7 +1057,7 @@ def Anisotropic (Q : QuadraticMap R M N) : Prop :=
 
 theorem not_anisotropic_iff_exists (Q : QuadraticMap R M N) :
     ¬Anisotropic Q ↔ ∃ x, x ≠ 0 ∧ Q x = 0 := by
-  simp [Anisotropic, not_forall, exists_prop, and_comm]
+  simp [Anisotropic, not_forall, and_comm]
 
 theorem Anisotropic.eq_zero_iff {Q : QuadraticMap R M N} (h : Anisotropic Q) {x : M} :
     Q x = 0 ↔ x = 0 :=
@@ -1350,7 +1350,7 @@ theorem exists_orthogonal_basis [hK : Invertible (2 : K)] {B : LinearMap.BilinFo
   rw [Basis.coe_mkFinCons]
   intro j i
   refine Fin.cases ?_ (fun i => ?_) i <;> refine Fin.cases ?_ (fun j => ?_) j <;> intro hij <;>
-    simp [Function.onFun, Fin.cons_zero, Fin.cons_succ, Function.comp_apply]
+    simp only [Function.onFun, Fin.cons_zero, Fin.cons_succ, Function.comp_apply]
   · exact (hij rfl).elim
   · rw [← hB₂.eq]
     exact (v' j).prop _ (Submodule.mem_span_singleton_self x)

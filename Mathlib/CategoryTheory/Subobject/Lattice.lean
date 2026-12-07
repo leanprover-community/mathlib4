@@ -311,7 +311,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem bot_factors_iff_zero {A B : C} (f : A ⟶ B) : (⊥ : Subobject B).Factors f ↔ f = 0 :=
   ⟨by
     rintro ⟨h, rfl⟩
-    simp [MonoOver.bot_arrow_eq_zero, MonoOver.bot_left, comp_zero],
+    simp [MonoOver.bot_left, comp_zero],
    by
     rintro rfl
     exact ⟨0, by simp⟩⟩
@@ -523,9 +523,9 @@ def supIsImage {A : C} (f g : Subobject A) :
   lift F := by
     refine (f ⊔ g).ofLEMk F.m (sup_le ?_ ?_)
     · refine le_mk_of_comm (coprod.inl ≫ F.e) ?_
-      simp [assoc, MonoFactorisation.fac, coprod.inl_desc]
+      simp [assoc, MonoFactorisation.fac]
     · refine le_mk_of_comm (coprod.inr ≫ F.e) ?_
-      simp [assoc, MonoFactorisation.fac, coprod.inr_desc]
+      simp [assoc, MonoFactorisation.fac]
 
 /-- If `C` has binary coproducts, then `f ⊔ g ≅ image (f ⨿ g ⟶ A)`. -/
 @[simps!]

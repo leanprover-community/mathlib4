@@ -237,7 +237,7 @@ theorem det_vandermonde_eq_zero_iff [IsDomain R] {v : Fin n → R} :
 theorem det_vandermonde_ne_zero_iff [IsDomain R] {v : Fin n → R} :
     det (vandermonde v) ≠ 0 ↔ Function.Injective v := by
   unfold Function.Injective
-  simp [det_vandermonde_eq_zero_iff, Ne, not_exists, not_and, Classical.not_not]
+  simp [det_vandermonde_eq_zero_iff, Ne, not_exists, not_and]
 
 @[simp]
 theorem det_vandermonde_add (v : Fin n → R) (a : R) :

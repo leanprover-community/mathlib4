@@ -141,7 +141,7 @@ theorem pairwise_union :
 
 theorem pairwise_union_of_symm [Std.Symm r] :
     (s ∪ t).Pairwise r ↔ s.Pairwise r ∧ t.Pairwise r ∧ ∀ a ∈ s, ∀ b ∈ t, a ≠ b → r a b :=
-  pairwise_union.trans <| by simp [Std.Symm.iff, and_self_iff]
+  pairwise_union.trans <| by simp [Std.Symm.iff]
 
 theorem pairwise_union_of_symm_of_refl [Std.Symm r] [Std.Refl r] :
     (s ∪ t).Pairwise r ↔ s.Pairwise r ∧ t.Pairwise r ∧ ∀ a ∈ s, ∀ b ∈ t, r a b := by
@@ -153,7 +153,7 @@ theorem pairwise_union_of_symm_of_refl [Std.Symm r] [Std.Refl r] :
 
 theorem pairwise_insert :
     (insert a s).Pairwise r ↔ s.Pairwise r ∧ ∀ b ∈ s, a ≠ b → r a b ∧ r b a := by
-  simp [insert_eq, pairwise_union, pairwise_singleton, true_and, mem_singleton_iff, forall_eq]
+  simp only [insert_eq, pairwise_union, pairwise_singleton, true_and, mem_singleton_iff, forall_eq]
 
 theorem pairwise_insert_of_notMem (ha : a ∉ s) :
     (insert a s).Pairwise r ↔ s.Pairwise r ∧ ∀ b ∈ s, r a b ∧ r b a :=
@@ -171,7 +171,7 @@ theorem Pairwise.insert_of_notMem (hs : s.Pairwise r) (h : ∀ b ∈ s, r a b �
 
 theorem pairwise_insert_of_symm [Std.Symm r] :
     (insert a s).Pairwise r ↔ s.Pairwise r ∧ ∀ b ∈ s, a ≠ b → r a b := by
-  simp [pairwise_insert, Std.Symm.iff a, and_self_iff]
+  simp [pairwise_insert, Std.Symm.iff a]
 
 theorem pairwise_insert_of_symm_of_refl [Std.Symm r] [Std.Refl r] :
     (insert a s).Pairwise r ↔ s.Pairwise r ∧ ∀ b ∈ s, r a b := by
@@ -182,7 +182,7 @@ theorem pairwise_insert_of_symm_of_refl [Std.Symm r] [Std.Refl r] :
 
 theorem pairwise_insert_of_symm_of_notMem [Std.Symm r] (ha : a ∉ s) :
     (insert a s).Pairwise r ↔ s.Pairwise r ∧ ∀ b ∈ s, r a b := by
-  simp [pairwise_insert_of_notMem ha, Std.Symm.iff a, and_self_iff]
+  simp [pairwise_insert_of_notMem ha, Std.Symm.iff a]
 
 @[deprecated (since := "2026-06-10")]
 alias pairwise_insert_of_symmetric_of_notMem := pairwise_insert_of_symm_of_notMem
@@ -240,7 +240,7 @@ end Pairwise
 
 theorem pairwise_subtype_iff_pairwise_set (s : Set α) (r : α → α → Prop) :
     (Pairwise fun (x : s) (y : s) => r x y) ↔ s.Pairwise r := by
-  simp [Pairwise, Set.Pairwise, SetCoe.forall, Ne, Subtype.ext_iff]
+  simp [Pairwise, Set.Pairwise, Ne, Subtype.ext_iff]
 
 alias ⟨Pairwise.set_of_subtype, Set.Pairwise.subtype⟩ := pairwise_subtype_iff_pairwise_set
 

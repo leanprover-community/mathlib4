@@ -267,7 +267,7 @@ theorem finsetSum {ι} (s : Finset ι) {f : ι → ∀ i, E i} (hf : ∀ i ∈ s
   have : DecidableEq ι := Classical.decEq _
   revert hf
   refine Finset.induction_on s ?_ ?_
-  · simp [zero_mem_ℓp', Finset.sum_empty, imp_true_iff]
+  · simp [zero_mem_ℓp', Finset.sum_empty]
   · intro i s his ih hf
     simp only [his, Finset.sum_insert, not_false_iff]
     exact (hf i (s.mem_insert_self i)).add (ih fun j hj => hf j (Finset.mem_insert_of_mem hj))
@@ -535,7 +535,7 @@ theorem eq_zero_iff_coeFn_eq_zero {f : lp E p} : f = 0 ↔ ⇑f = 0 := by
 @[simp]
 theorem norm_neg ⦃f : lp E p⦄ : ‖-f‖ = ‖f‖ := by
   rcases p.trichotomy with (rfl | rfl | hp)
-  · simp [norm_eq_card_dsupport, coeFn_neg, Pi.neg_apply, ne_eq, neg_eq_zero]
+  · simp [norm_eq_card_dsupport, ne_eq, neg_eq_zero]
   · cases isEmpty_or_nonempty α
     · simp [lp.eq_zero' f, neg_zero, norm_zero]
     apply (lp.isLUB_norm (-f)).unique
@@ -553,7 +553,7 @@ instance normedAddCommGroup [hp : Fact (1 ≤ p)] : NormedAddCommGroup (lp E p) 
       add_le' := fun f g => by
         rcases p.dichotomy with (rfl | hp')
         · cases isEmpty_or_nonempty α
-          · simp [lp.eq_zero' f, zero_add, norm_zero, le_refl]
+          · simp [lp.eq_zero' f, zero_add, norm_zero]
           refine (lp.isLUB_norm (f + g)).2 ?_
           rintro x ⟨i, rfl⟩
           refine le_trans ?_ (add_mem_upperBounds_add

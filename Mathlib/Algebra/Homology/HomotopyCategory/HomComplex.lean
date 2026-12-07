@@ -161,7 +161,7 @@ variable (F G)
 
 @[simp]
 lemma ofHom_zero : ofHom (0 : F ⟶ G) = 0 := by
-  simp [ofHom, HomologicalComplex.zero_f_apply, ofHoms_zero]
+  simp [ofHom, ofHoms_zero]
 
 variable {F G}
 

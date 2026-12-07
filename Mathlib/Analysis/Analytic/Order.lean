@@ -634,7 +634,7 @@ lemma AnalyticAt.analyticOrderAt_comp (hf : AnalyticAt 𝕜 f (g z₀)) (hg : An
     -- non-vanishing analytic function `fun z ↦ (G z) ^ r • F (g z)`.
     refine ⟨fun z ↦ (G z) ^ r • F (g z), by fun_prop, by aesop, ?_⟩
     filter_upwards [EventuallyEq.comp_tendsto hfF hg.continuousAt, hgG] with z hfz hgz
-    simp [hfz, Function.comp_def, hgz, smul_eq_mul, mul_pow, mul_smul, mul_comm r s, pow_mul]
+    simp only [hfz, Function.comp_def, hgz, smul_eq_mul, mul_pow, mul_smul, mul_comm r s, pow_mul]
 
 /-- If `g` is analytic at `x`, and `g' x ≠ 0`, then the analytic order of
 `f ∘ g` at `x` is the analytic order of `f` at `g x` (even if `f` is not analytic). -/

@@ -562,7 +562,7 @@ lemma chevalley_polynomialC {R : Type*} [CommRing R] (M : Submodule ℤ R) (hM :
   choose f hf₁ hf₂ hf₃ using fun C : BasicConstructibleSetData R[X] ↦ statement (R₀ := ℤ) ⟨C.g⟩ C.f
   refine ⟨S.biUnion f, ?_, ?_⟩
   · simp [BasicConstructibleSetData.toSet, ConstructibleSetData.toSet, Set.image_iUnion,
-      Finset.set_biUnion_biUnion, hf₁]
+      hf₁]
   · simp only [Finset.mem_biUnion, forall_exists_index, and_imp]
     intro x y hy hx
     have H : degBound ⟨y.g⟩ ≤ S.degBound :=

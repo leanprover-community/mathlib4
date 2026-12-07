@@ -195,7 +195,7 @@ theorem pushforwardFamily_apply [G.IsLocallyFull K]
   simp only [pushforwardFamily_def, op_obj]
   generalize Nonempty.some (Presieve.in_coverByImage G f) = l
   obtain ⟨W, iYW, iWX, rfl⟩ := l
-  simp [← op_comp, ← Functor.map_comp_apply, naturality_apply]
+  simp only [← op_comp, ← Functor.map_comp_apply, naturality_apply]
 
 variable [G.IsCoverDense K] [G.IsLocallyFull K]
 
@@ -215,7 +215,7 @@ theorem pushforwardFamily_compatible {X} (x : ℱ.obj (op X)) :
     exact this _ _ _ _ (by simpa only [Category.assoc] using e)
   introv e
   refine ext G _ _ fun V iVZ ↦ ?_
-  simp [← op_comp, ← Functor.map_comp_apply, naturality_apply,
+  simp only [← op_comp, ← Functor.map_comp_apply, naturality_apply,
     Category.assoc, e]
 
 /-- (Implementation). The morphism `ℱ(X) ⟶ ℱ'(X)` given by gluing the `pushforwardFamily`. -/

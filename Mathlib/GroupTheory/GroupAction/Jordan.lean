@@ -108,7 +108,7 @@ theorem MulAction.IsPreprimitive.is_two_motive_of_is_motive
   have hs_ne_univ : s ≠ Set.univ := by
     intro hs
     rw [hs, Set.ncard_univ] at hsn
-    simp [hsn, add_lt_add_iff_left, Nat.not_ofNat_lt_one] at hsn'
+    simp [hsn] at hsn'
   have hs_nonempty : s.Nonempty := by
     simp [← Set.ncard_pos s.toFinite, hsn]
   -- The result is assumed by induction for sets of ncard ≤ n

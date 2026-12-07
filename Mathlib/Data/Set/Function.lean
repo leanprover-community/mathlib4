@@ -1104,9 +1104,9 @@ theorem preimage_invFun_of_mem [n : Nonempty α] {f : α → β} (hf : Injective
     (h : Classical.choice n ∈ s) : invFun f ⁻¹' s = f '' s ∪ (range f)ᶜ := by
   ext x
   rcases em (x ∈ range f) with (⟨a, rfl⟩ | hx)
-  · simp [mem_preimage, mem_union, mem_compl_iff, mem_range_self, not_true, or_false,
+  · simp [mem_preimage, mem_union, mem_compl_iff, or_false,
       leftInverse_invFun hf _, hf.mem_set_image]
-  · simp [mem_preimage, invFun_neg hx, h, hx, mem_union, mem_compl_iff, not_false_iff, or_true]
+  · simp [mem_preimage, invFun_neg hx, h, hx, mem_union, mem_compl_iff, or_true]
 
 theorem preimage_invFun_of_notMem [n : Nonempty α] {f : α → β} (hf : Injective f) {s : Set α}
     (h : Classical.choice n ∉ s) : invFun f ⁻¹' s = f '' s := by

@@ -953,7 +953,7 @@ theorem Group.nilpotencyClass_pi [Fintype η] [∀ i, IsNilpotent (Gs i)] :
   apply eq_of_forall_ge_iff
   intro k
   simp [Finset.sup_le_iff, ← lowerCentralSeries_eq_bot_iff_nilpotencyClass_le,
-    top_lowerCentralSeries_pi_of_finite, pi_eq_bot_iff, Finset.mem_univ, true_imp_iff]
+    top_lowerCentralSeries_pi_of_finite, pi_eq_bot_iff, Finset.mem_univ]
 
 end FinitePi
 

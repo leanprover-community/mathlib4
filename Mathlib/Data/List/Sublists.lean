@@ -157,7 +157,7 @@ theorem sublists_eq_sublists' (l : List α) : sublists l = map reverse (sublists
   rw [← sublists_reverse, reverse_reverse]
 
 theorem sublists'_reverse (l : List α) : sublists' (reverse l) = map reverse (sublists l) := by
-  simp [sublists_eq_sublists', map_map, map_id'' reverse_reverse, Function.comp_def]
+  simp [sublists_eq_sublists', map_map]
 
 theorem sublists'_eq_sublists (l : List α) : sublists' l = map reverse (sublists (reverse l)) := by
   rw [← sublists'_reverse, reverse_reverse]
@@ -173,7 +173,7 @@ theorem length_sublists (l : List α) : length (sublists l) = 2 ^ length l := by
 
 theorem map_pure_sublist_sublists (l : List α) : map pure l <+ sublists l := by
   induction l using reverseRecOn <;> simp only [map, map_append, sublists_concat]
-  · simp [sublists_nil, sublist_cons_self]
+  · simp [sublists_nil]
   case append_singleton l a ih =>
     exact ((append_sublist_append_left _).2 <|
               singleton_sublist.2 <| mem_map.2 ⟨[], mem_sublists.2 (nil_sublist _), by rfl⟩).trans

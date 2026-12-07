@@ -201,7 +201,7 @@ theorem iterate_derivative_map {W : Type*} [AddCommGroup W] [Module R W]
   induction k generalizing f with
   | zero => simp
   | succ k ih =>
-    simp [Function.iterate_succ, Function.comp_apply, ih, derivative_map]
+    simp [Function.iterate_succ, Function.comp_apply, ih]
 
 @[simp]
 theorem derivative_iterate_coeff (k : ℕ) (f : LaurentSeries V) (n : ℤ) :
@@ -274,7 +274,7 @@ theorem ofPowerSeries_powerSeriesPart (x : R⸨X⸩) :
 
 theorem X_order_mul_powerSeriesPart {n : ℕ} {f : R⸨X⸩} (hn : n = f.order) :
     (PowerSeries.X ^ n * f.powerSeriesPart : R⟦X⟧) = f := by
-  simp [map_mul, map_pow, ofPowerSeries_X, single_pow, nsmul_eq_mul, mul_one, one_pow, hn,
+  simp [map_mul, map_pow, ofPowerSeries_X, single_pow, mul_one, one_pow, hn,
     single_order_mul_powerSeriesPart]
 
 end Semiring
@@ -447,11 +447,11 @@ theorem intValuation_eq_of_coe (P : K[X]) :
   simp only [idealX_span, exp_neg, inv_inj, exp_inj, Nat.cast_inj]
   have span_ne_zero :
     (Ideal.span {P} : Ideal K[X]) ≠ 0 ∧ (Ideal.span {Polynomial.X} : Ideal K[X]) ≠ 0 := by
-    simp [Ideal.zero_eq_bot, ne_eq, Ideal.span_singleton_eq_bot, hP, Polynomial.X_ne_zero,
+    simp only [Ideal.zero_eq_bot, ne_eq, Ideal.span_singleton_eq_bot, hP, Polynomial.X_ne_zero,
       not_false_iff, and_self_iff]
   have span_ne_zero' :
     (Ideal.span {↑P} : Ideal K⟦X⟧) ≠ 0 ∧ ((idealX K).asIdeal : Ideal K⟦X⟧) ≠ 0 := by
-    simp [Ideal.zero_eq_bot, ne_eq, Ideal.span_singleton_eq_bot, coe_eq_zero_iff, hP,
+    simp only [Ideal.zero_eq_bot, ne_eq, Ideal.span_singleton_eq_bot, coe_eq_zero_iff, hP,
       not_false_eq_true, true_and, (idealX K).ne_bot]
   classical
   rw [Ideal.count_associates_factors_eq span_ne_zero.1

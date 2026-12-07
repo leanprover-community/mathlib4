@@ -167,10 +167,10 @@ def tensorCotangentInvFun
     clear hx ha
     induction x with
     | add x y _ _ =>
-      simp [map_add, Submodule.coe_add, add_smul, zero_add, *]
+      simp [map_add, Submodule.coe_add, add_smul, *]
     | tmul a b =>
       induction y with
-      | add x y hx hy => simp [LinearMap.map_add, smul_add, hx, hy, zero_add]
+      | add x y hx hy => simp [LinearMap.map_add, smul_add, hx, hy]
       | tmul c d =>
         simp only [LinearMap.liftBaseChange_tmul, LinearMap.coe_comp, SetLike.val_smul,
           LinearMap.coe_restrictScalars, Function.comp_apply, mk_apply, smul_eq_mul, e,

@@ -547,7 +547,7 @@ theorem localTrivAsPartialEquiv_trans (i j : ι) :
       Prod.mk_inj, prodMk_mem_set_prod_eq, PartialEquiv.trans_source, mem_inter_iff,
       mem_preimage, proj, mem_univ, (· ∘ ·),
       PartialEquiv.coe_trans] at hx ⊢
-    simp [Z.coordChange_comp, hx, mem_inter_iff, and_self_iff, mem_baseSet_at]
+    simp [Z.coordChange_comp, hx, mem_inter_iff, mem_baseSet_at]
 
 /-- Topological structure on the total space of a fiber bundle created from core, designed so
 that all the local trivialization are continuous. -/
@@ -562,7 +562,7 @@ theorem open_source' (i : ι) : IsOpen (Z.localTrivAsPartialEquiv i).source := b
   simp only [exists_prop, mem_iUnion, mem_singleton_iff]
   refine ⟨i, Z.baseSet i ×ˢ univ, (Z.isOpen_baseSet i).prod isOpen_univ, ?_⟩
   ext p
-  simp [localTrivAsPartialEquiv_apply, prodMk_mem_set_prod_eq, mem_inter_iff, and_self_iff,
+  simp [localTrivAsPartialEquiv_apply, mem_inter_iff,
     mem_localTrivAsPartialEquiv_source, and_true, mem_univ, mem_preimage]
 
 /-- Extended version of the local trivialization of a fiber bundle constructed from core,

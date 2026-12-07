@@ -365,7 +365,7 @@ noncomputable def stmts₁ : Stmt Γ Λ σ → Finset (Stmt Γ Λ σ)
   | Q => {Q}
 
 theorem stmts₁_self {q : Stmt Γ Λ σ} : q ∈ stmts₁ q := by
-  cases q <;> simp [stmts₁, Finset.mem_insert_self, Finset.mem_singleton_self]
+  cases q <;> simp [stmts₁]
 
 theorem stmts₁_trans {q₁ q₂ : Stmt Γ Λ σ} : q₁ ∈ stmts₁ q₂ → stmts₁ q₁ ⊆ stmts₁ q₂ := by
   classical

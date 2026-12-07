@@ -314,7 +314,7 @@ theorem SeminormedGroup.mem_closure_iff :
 @[to_additive]
 theorem SeminormedGroup.tendstoUniformlyOn_one {f : ι → κ → G} {s : Set κ} {l : Filter ι} :
     TendstoUniformlyOn f 1 l s ↔ ∀ ε > 0, ∀ᶠ i in l, ∀ x ∈ s, ‖f i x‖ < ε := by
-  simp [tendstoUniformlyOn_iff, Pi.one_apply, dist_one_left]
+  simp [tendstoUniformlyOn_iff, dist_one_left]
 
 @[to_additive]
 theorem SeminormedGroup.uniformCauchySeqOnFilter_iff_tendstoUniformlyOnFilter_one {f : ι → κ → G}

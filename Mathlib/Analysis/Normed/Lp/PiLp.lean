@@ -399,7 +399,7 @@ def pseudoEmetricAux : PseudoEMetricSpace (PiLp p β) where
     rcases p.dichotomy with (rfl | hp)
     · simp only [edist_eq_iSup]
       cases isEmpty_or_nonempty ι
-      · simp [iSup_of_empty, ENNReal.bot_eq_zero, add_zero, nonpos_iff_eq_zero]
+      · simp [add_zero]
       -- Porting note: `le_iSup` needed some help
       refine
         iSup_le fun i => (edist_triangle _ (g i) _).trans <| add_le_add
@@ -947,7 +947,7 @@ protected def _root_.LinearIsometryEquiv.piLpCongrRight (e : ∀ i, α i ≃ₗ�
         LinearIsometryEquiv.coe_toLinearEquiv, LinearIsometryEquiv.nnNorm_map]
     · have : 0 < p.toReal := zero_lt_one.trans_le <| by norm_cast
       simp [PiLp.norm_eq_sum this, LinearEquiv.piCongrRight_apply,
-        LinearIsometryEquiv.coe_toLinearEquiv, LinearIsometryEquiv.norm_map, one_div]
+        LinearIsometryEquiv.coe_toLinearEquiv, one_div]
 
 @[simp]
 theorem _root_.LinearIsometryEquiv.piLpCongrRight_apply (e : ∀ i, α i ≃ₗᵢ[𝕜] β i) (x : PiLp p α) :
@@ -1115,7 +1115,7 @@ lemma dist_single_same (i : ι) (b₁ b₂ : β i) :
 @[simp]
 lemma edist_single_same (i : ι) (b₁ b₂ : β i) :
     edist (single p i b₁) (single p i b₂) = edist b₁ b₂ := by
-  simp [eDist_nnDist, nnDist_single_same p β i b₁ b₂]
+  simp only [eDist_nnDist, nnDist_single_same p β i b₁ b₂]
 
 end Single
 
@@ -1142,7 +1142,7 @@ lemma nnNorm_toLp_const' {β} [SeminormedAddCommGroup β] [Nonempty ι] (b : β)
     ‖toLp p (Function.const ι b)‖₊ =
       (Fintype.card ι : ℝ≥0) ^ (1 / p).toReal * ‖b‖₊ := by
   rcases em <| p = ∞ with (rfl | hp)
-  · simp [ENNReal.div_top, ENNReal.toReal_zero, NNReal.rpow_zero,
+  · simp [ENNReal.toReal_zero, NNReal.rpow_zero,
       one_mul, nnNorm_eq_ciSup, Function.const_apply, ciSup_const]
   · exact nnNorm_toLp_const hp b
 

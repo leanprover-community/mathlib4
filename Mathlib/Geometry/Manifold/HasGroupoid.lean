@@ -71,7 +71,7 @@ homeomorphisms. -/
 instance hasGroupoid_continuousGroupoid : HasGroupoid M (continuousGroupoid H) := by
   refine ⟨fun _ _ ↦ ?_⟩
   rw [continuousGroupoid, mem_groupoid_of_pregroupoid]
-  simp [and_self_iff]
+  simp
 
 /-- If `G` is closed under restriction, the transition function between the restriction of two
 charts `e` and `e'` lies in `G`. -/

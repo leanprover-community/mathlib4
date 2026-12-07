@@ -82,7 +82,7 @@ theorem tendsto_mul_right_cobounded {a : α} (ha : a ≠ 0) :
 lemma inv_cobounded₀ : (cobounded α)⁻¹ = 𝓝[≠] 0 := by
   rw [← comap_norm_atTop, ← Filter.comap_inv, ← comap_norm_nhdsGT_zero, ← inv_atTop₀,
     ← Filter.comap_inv]
-  simp [comap_comap, Function.comp_def, norm_inv]
+  simp only [comap_comap, Function.comp_def, norm_inv]
 
 @[simp]
 lemma inv_nhdsNE_zero : (𝓝[≠] (0 : α))⁻¹ = cobounded α := by

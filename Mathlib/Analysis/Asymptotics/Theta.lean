@@ -132,7 +132,7 @@ theorem IsTheta.of_norm_eventuallyEq_norm (h : (fun x ↦ ‖f x‖) =ᶠ[l] fun
   ⟨.of_bound' h.le, .of_bound' h.symm.le⟩
 
 theorem IsTheta.of_norm_eventuallyEq {g : α → ℝ} (h : (fun x ↦ ‖f' x‖) =ᶠ[l] g) : f' =Θ[l] g :=
-  of_norm_eventuallyEq_norm <| h.mono fun x hx ↦ by simp [← hx, norm_norm]
+  of_norm_eventuallyEq_norm <| h.mono fun x hx ↦ by simp [← hx]
 
 theorem IsTheta.isLittleO_congr_left (h : f' =Θ[l] g') : f' =o[l] k ↔ g' =o[l] k :=
   ⟨h.symm.trans_isLittleO, h.trans_isLittleO⟩
@@ -167,11 +167,11 @@ theorem IsTheta.eq_zero_iff (h : f'' =Θ[l] g'') : ∀ᶠ x in l, f'' x = 0 ↔ 
 
 theorem IsTheta.tendsto_zero_iff (h : f'' =Θ[l] g'') :
     Tendsto f'' l (𝓝 0) ↔ Tendsto g'' l (𝓝 0) := by
-  simp [← isLittleO_one_iff ℝ, h.isLittleO_congr_left]
+  simp only [← isLittleO_one_iff ℝ, h.isLittleO_congr_left]
 
 theorem IsTheta.tendsto_norm_atTop_iff (h : f' =Θ[l] g') :
     Tendsto (norm ∘ f') l atTop ↔ Tendsto (norm ∘ g') l atTop := by
-  simp [Function.comp_def, ← isLittleO_const_left_of_ne (one_ne_zero' ℝ),
+  simp only [Function.comp_def, ← isLittleO_const_left_of_ne (one_ne_zero' ℝ),
     h.isLittleO_congr_right]
 
 theorem IsTheta.isBoundedUnder_le_iff (h : f' =Θ[l] g') :

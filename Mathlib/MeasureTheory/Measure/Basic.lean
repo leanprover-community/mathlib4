@@ -376,7 +376,7 @@ theorem measure_iUnion_toMeasurable {ι : Sort*} [Countable ι] (s : ι → Set 
 theorem measure_biUnion_toMeasurable {I : Set β} (hc : I.Countable) (s : β → Set α) :
     μ (⋃ b ∈ I, toMeasurable μ (s b)) = μ (⋃ b ∈ I, s b) := by
   have := hc.toEncodable
-  simp [biUnion_eq_iUnion, measure_iUnion_toMeasurable]
+  simp only [biUnion_eq_iUnion, measure_iUnion_toMeasurable]
 
 @[simp]
 theorem measure_toMeasurable_union : μ (toMeasurable μ s ∪ t) = μ (s ∪ t) :=

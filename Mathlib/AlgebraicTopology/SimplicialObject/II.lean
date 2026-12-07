@@ -197,7 +197,7 @@ lemma map'_predAbove {n : ℕ} (i : Fin (n + 1)) (x : Fin (n + 2)) :
       simp only [OrderHom.coe_mk, Fin.castSucc_le_castSucc_iff, Fin.castSucc_lt_castSucc_iff]
       constructor
       · simp [i.predAbove_of_le_castSucc x.castSucc (by simpa),
-          Fin.castPred_castSucc, le_refl]
+          Fin.castPred_castSucc]
       · intro j hj
         by_cases! h : i.castSucc < j
         · rw [Fin.predAbove_of_castSucc_lt _ _ h, ← Fin.succ_lt_succ_iff, Fin.succ_pred]

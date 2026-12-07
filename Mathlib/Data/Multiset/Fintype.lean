@@ -186,8 +186,8 @@ theorem map_univ_coeEmbedding (m : Multiset α) :
     (Finset.univ : Finset m).map m.coeEmbedding = m.toEnumFinset := by
   ext ⟨x, i⟩
   simp [Fin.exists_iff, Finset.mem_map, Finset.mem_univ, Multiset.coeEmbedding_apply,
-    Prod.mk_inj, Multiset.exists_coe, Multiset.coe_mk,
-    exists_prop, exists_eq_right_right, exists_eq_right, Multiset.mem_toEnumFinset, true_and]
+    Multiset.exists_coe, Multiset.coe_mk,
+    exists_prop, exists_eq_right, Multiset.mem_toEnumFinset, true_and]
 
 @[simp]
 theorem map_univ_coe (m : Multiset α) :

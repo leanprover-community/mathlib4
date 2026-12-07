@@ -64,8 +64,8 @@ theorem pow_inv_comm' (A : M) (m n : ℕ) : A⁻¹ ^ m * A ^ n = A ^ n * A⁻¹ 
     · calc
         A⁻¹ ^ (m + 1) * A ^ (n + 1) = A⁻¹ ^ m * (A⁻¹ * A) * A ^ n := by
           simp [pow_succ A⁻¹, pow_succ' A, Matrix.mul_assoc]
-        _ = A ^ n * A⁻¹ ^ m := by simp [h, Matrix.mul_one, IH m]
-        _ = A ^ n * (A * A⁻¹) * A⁻¹ ^ m := by simp [h', Matrix.mul_one]
+        _ = A ^ n * A⁻¹ ^ m := by simp only [h, Matrix.mul_one, IH m]
+        _ = A ^ n * (A * A⁻¹) * A⁻¹ ^ m := by simp [h']
         _ = A ^ (n + 1) * A⁻¹ ^ (m + 1) := by
           simp [pow_succ A, pow_succ' A⁻¹, Matrix.mul_assoc]
     · simp [h]
@@ -134,7 +134,7 @@ theorem inv_zpow' {A : M} (h : IsUnit A.det) (n : ℤ) : A⁻¹ ^ n = A ^ (-n) :
   rw [zpow_neg h, inv_zpow]
 
 theorem zpow_add_one {A : M} (h : IsUnit A.det) : ∀ n : ℤ, A ^ (n + 1) = A ^ n * A
-  | (n : ℕ) => by simp [← Nat.cast_succ, pow_succ, zpow_natCast]
+  | (n : ℕ) => by simp only [← Nat.cast_succ, pow_succ, zpow_natCast]
   | -[n+1] =>
     calc
       A ^ (-(n + 1) + 1 : ℤ) = (A ^ n)⁻¹ := by
@@ -214,7 +214,7 @@ theorem Commute.zpow_zpow_self (A : M) (m n : ℤ) : Commute (A ^ m) (A ^ n) :=
   Commute.zpow_zpow (Commute.refl A) _ _
 
 theorem zpow_add_one_of_ne_neg_one {A : M} : ∀ n : ℤ, n ≠ -1 → A ^ (n + 1) = A ^ n * A
-  | (n : ℕ), _ => by simp [pow_succ, ← Nat.cast_succ, zpow_natCast]
+  | (n : ℕ), _ => by simp only [pow_succ, ← Nat.cast_succ, zpow_natCast]
   | -1, h => absurd rfl h
   | -((n : ℕ) + 2), _ => by
     rcases nonsing_inv_cancel_or_zero A with (⟨h, _⟩ | h)

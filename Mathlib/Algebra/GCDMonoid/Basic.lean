@@ -512,7 +512,7 @@ theorem gcd_mul_left [StrongNormalizedGCDMonoid α] (a b c : α) :
 theorem gcd_mul_left' [GCDMonoid α] (a b c : α) :
     Associated (gcd (a * b) (a * c)) (a * gcd b c) := by
   obtain rfl | ha := eq_or_ne a 0
-  · simp [zero_mul, gcd_zero_left']
+  · simp [zero_mul]
   obtain ⟨d, eq⟩ := dvd_gcd (dvd_mul_right a b) (dvd_mul_right a c)
   apply associated_of_dvd_dvd
   · rw [eq]
@@ -765,7 +765,7 @@ theorem lcm_dvd_iff [GCDMonoid α] {a b c : α} : lcm a b ∣ c ↔ a ∣ c ∧ 
   by_cases h : a = 0 ∨ b = 0
   · rcases h with (rfl | rfl) <;>
       simp +contextual [iff_def, lcm_zero_left, lcm_zero_right,
-        zero_dvd_iff, dvd_zero, and_true, imp_true_iff]
+        zero_dvd_iff, dvd_zero]
   · obtain ⟨h1, h2⟩ := not_or.1 h
     have h : gcd a b ≠ 0 := fun H => h1 ((gcd_eq_zero_iff _ _).1 H).1
     rw [← mul_dvd_mul_iff_left h, (gcd_mul_lcm a b).dvd_iff_dvd_left, ←

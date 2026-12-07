@@ -145,7 +145,7 @@ lemma mul (hf : IsCauSeq abv f) (hg : IsCauSeq abv g) : IsCauSeq abv (f * g) := 
     Hδ (hF j) (hG i) (H₁ _ ij) (H₂ _ ij)⟩
 
 @[simp] lemma _root_.isCauSeq_neg : IsCauSeq abv (-f) ↔ IsCauSeq abv f := by
-  simp [IsCauSeq, Pi.neg_apply, ← neg_sub', abv_neg]
+  simp only [IsCauSeq, Pi.neg_apply, ← neg_sub', abv_neg]
 
 protected alias ⟨of_neg, neg⟩ := isCauSeq_neg
 

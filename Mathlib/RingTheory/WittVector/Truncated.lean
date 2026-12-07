@@ -381,7 +381,7 @@ variable (p n R)
 
 theorem card {R : Type*} [Fintype R] :
     Fintype.card (TruncatedWittVector p n R) = Fintype.card R ^ n := by
-  simp [TruncatedWittVector, Fintype.card_fin, Fintype.card_fun]
+  simp [TruncatedWittVector, Fintype.card_fin]
 
 end Fintype
 

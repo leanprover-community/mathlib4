@@ -66,7 +66,7 @@ protected def con : Con G where
     calc
       c⁻¹ * (a⁻¹ * b) * c⁻¹⁻¹ * (c⁻¹ * d) ∈ N := N.mul_mem (nN.conj_mem _ hab _) hcd
       _ = (a * c)⁻¹ * (b * d) := by
-        simp [mul_inv_rev, mul_assoc, inv_mul_cancel_left]
+        simp [mul_inv_rev, mul_assoc]
 
 @[to_additive]
 instance Quotient.group : Group (G ⧸ N) :=
@@ -407,12 +407,12 @@ def congr (e : G ≃* H) (he : G'.map e = H') : G ⧸ G' ≃* H ⧸ H' :=
       rw [map_map G' H' G' e e.symm (he ▸ G'.le_comap_map (e : G →* H))
         (he ▸ (G'.map_equiv_eq_comap_symm e).le)]
       simp [← MulEquiv.toMonoidHom_trans, MulEquiv.self_trans_symm,
-        MulEquiv.toMonoidHom_refl, map_id_apply]
+        MulEquiv.toMonoidHom_refl]
     right_inv := fun x => by
       rw [map_map H' G' H' e.symm e (he ▸ (G'.map_equiv_eq_comap_symm e).le)
         (he ▸ G'.le_comap_map (e : G →* H))]
       simp [← MulEquiv.toMonoidHom_trans, MulEquiv.symm_trans_self,
-        MulEquiv.toMonoidHom_refl, map_id_apply] }
+        MulEquiv.toMonoidHom_refl] }
 
 @[simp]
 theorem congr_mk (e : G ≃* H) (he : G'.map ↑e = H') (x) : congr G' H' e he (mk x) = e x :=

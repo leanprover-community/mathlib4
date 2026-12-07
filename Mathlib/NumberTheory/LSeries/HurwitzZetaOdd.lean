@@ -190,7 +190,7 @@ lemma oddKernel_functional_equation (a : UnitAddCircle) (x : ℝ) :
   have h2 : (-I * (I * ↑(1 / x))) = 1 / x := by
     rw [← mul_assoc, neg_mul, I_mul_I, neg_neg, one_mul, ofReal_div, ofReal_one]
   have h3 : (x : ℂ) ^ (3 / 2 : ℂ) ≠ 0 := by
-    simp [Ne, cpow_eq_zero_iff, ofReal_eq_zero, hx.ne', false_and, not_false_eq_true]
+    simp [Ne, cpow_eq_zero_iff, ofReal_eq_zero, hx.ne', not_false_eq_true]
   have h4 : arg x ≠ π := by rw [arg_ofReal_of_nonneg hx.le]; exact pi_ne_zero.symm
   rw [← ofReal_inj, oddKernel_def, ofReal_mul, sinKernel_def, jacobiTheta₂'_functional_equation',
     h1, h2]
@@ -447,7 +447,7 @@ lemma hasSum_int_completedHurwitzZetaOdd (a : ℝ) {s : ℂ} (hs : 1 < re s) :
   rw [completedHurwitzZetaOdd, (isStrong_hurwitzOddFEPair _).Λ_eq]
   have := mellin_div_const .. ▸ hasSum_mellin_pi_mul_sq' (zero_lt_one.trans hs) hF h_sum
   refine this.congr_fun fun n ↦ ?_
-  simp [r, c, mul_one_div, div_mul_eq_mul_div, div_right_comm]
+  simp only [r, c, mul_one_div, div_mul_eq_mul_div, div_right_comm]
 
 /-!
 ## Non-completed zeta functions
@@ -521,7 +521,7 @@ theorem hasSum_int_sinZeta (a : ℝ) {s : ℂ} (hs : 1 < re s) :
   rw [sinZeta]
   refine ((hasSum_int_completedSinZeta a hs).div_const (Gammaℝ (s + 1))).congr_fun fun n ↦ ?_
   have : 0 < re (s + 1) := by rw [add_re, one_re]; positivity
-  simp [mul_assoc, div_right_comm _ _ (Gammaℝ _),
+  simp only [mul_assoc, div_right_comm _ _ (Gammaℝ _),
     mul_div_cancel_left₀ _ (Gammaℝ_ne_zero_of_re_pos this)]
 
 /-- Formula for `sinZeta` as a Dirichlet series in the convergence range, with sum over `ℕ`. -/

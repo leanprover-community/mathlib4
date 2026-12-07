@@ -51,8 +51,8 @@ theorem Nat.card_eq (α : Type*) :
     Nat.card α = if _ : Finite α then @Fintype.card α (Fintype.ofFinite α) else 0 := by
   cases finite_or_infinite α
   · let := Fintype.ofFinite α
-    simp [this, *, Nat.card_eq_fintype_card, dite_eq_left]
-  · simp [*, card_eq_zero_of_infinite, not_finite_iff_infinite.mpr, dite_false]
+    simp [this, *, Nat.card_eq_fintype_card]
+  · simp [*, card_eq_zero_of_infinite, not_finite_iff_infinite.mpr]
 
 theorem Finite.card_pos_iff [Finite α] : 0 < Nat.card α ↔ Nonempty α := by
   have := Fintype.ofFinite α

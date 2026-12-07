@@ -427,25 +427,25 @@ def pullbackFstFstIso {X Y S X' Y' S' : C} (f : X ⟶ S) (g : Y ⟶ S) (f' : X' 
         · simp only [Category.assoc, lift_fst, lift_fst_assoc, Category.id_comp]
           rw [condition]
         · simp [Category.assoc, condition]
-      · simp [Category.assoc, lift_snd, lift_fst, Category.id_comp]
+      · simp [Category.assoc, Category.id_comp]
     · apply pullback.hom_ext
       · apply pullback.hom_ext
         · simp only [Category.assoc, lift_snd_assoc, lift_fst_assoc, lift_fst, Category.id_comp]
           rw [← condition_assoc, condition]
         · simp only [Category.assoc, lift_snd, lift_fst_assoc, lift_snd_assoc, Category.id_comp]
           rw [condition]
-      · simp [Category.assoc, lift_snd, Category.id_comp]
+      · simp [Category.assoc, Category.id_comp]
   inv_hom_id := by
     apply pullback.hom_ext
-    · simp [Category.assoc, lift_fst, lift_fst_assoc, lift_snd, Category.id_comp]
-    · simp [Category.assoc, lift_snd, lift_snd_assoc, Category.id_comp]
+    · simp [Category.assoc, Category.id_comp]
+    · simp [Category.assoc, Category.id_comp]
 
 theorem pullback_map_eq_pullbackFstFstIso_inv {X Y S X' Y' S' : C} (f : X ⟶ S) (g : Y ⟶ S)
     (f' : X' ⟶ S') (g' : Y' ⟶ S') (i₁ : X ⟶ X') (i₂ : Y ⟶ Y') (i₃ : S ⟶ S')
     (e₁ : f ≫ i₃ = i₁ ≫ f') (e₂ : g ≫ i₃ = i₂ ≫ g') [Mono i₃] :
     pullback.map f g f' g' i₁ i₂ i₃ e₁ e₂ =
       (pullbackFstFstIso f g f' g' i₁ i₂ i₃ e₁ e₂).inv ≫ pullback.snd _ _ ≫ pullback.fst _ _ := by
-  simp [pullbackFstFstIso_inv, lift_snd_assoc, lift_fst]
+  simp [pullbackFstFstIso_inv]
 
 theorem pullback_lift_map_isPullback {X Y S X' Y' S' : C} (f : X ⟶ S) (g : Y ⟶ S) (f' : X' ⟶ S')
     (g' : Y' ⟶ S') (i₁ : X ⟶ X') (i₂ : Y ⟶ Y') (i₃ : S ⟶ S') (e₁ : f ≫ i₃ = i₁ ≫ f')

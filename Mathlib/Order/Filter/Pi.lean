@@ -274,7 +274,7 @@ theorem mem_coprodᵢ_iff {s : Set (∀ i, α i)} :
 
 theorem compl_mem_coprodᵢ {s : Set (∀ i, α i)} :
     sᶜ ∈ Filter.coprodᵢ f ↔ ∀ i, (eval i '' s)ᶜ ∈ f i := by
-  simp [Filter.coprodᵢ, mem_iSup, compl_mem_comap]
+  simp only [Filter.coprodᵢ, mem_iSup, compl_mem_comap]
 
 theorem coprodᵢ_neBot_iff' :
     NeBot (Filter.coprodᵢ f) ↔ (∀ i, Nonempty (α i)) ∧ ∃ d, NeBot (f d) := by

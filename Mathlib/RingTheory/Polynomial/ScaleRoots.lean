@@ -257,7 +257,7 @@ lemma add_scaleRoots_of_natDegree_eq (p q : R[X]) (r : R) (h : natDegree p = nat
   but this now causes a max rec depth error. -/
   rw [mul_assoc, ← pow_add]
   cases lt_or_ge (natDegree (p + q)) n with
-  | inl hn => simp [← coeff_add, coeff_eq_zero_of_natDegree_lt hn, zero_mul]
+  | inl hn => simp only [← coeff_add, coeff_eq_zero_of_natDegree_lt hn, zero_mul]
   | inr hn =>
       rw [add_comm (_ - n), tsub_add_tsub_cancel (natDegree_add_le_of_degree_le le_rfl h.ge) hn]
 
@@ -290,9 +290,9 @@ lemma isCoprime_scaleRoots (p q : R[X]) (r : R) (hr : IsUnit r) (h : IsCoprime p
     rw [e, natDegree_one]
   use s ^ natDegree (a * p) • s ^ (natDegree a + natDegree p - natDegree (a * p)) • a.scaleRoots r
   use s ^ natDegree (a * p) • s ^ (natDegree b + natDegree q - natDegree (b * q)) • b.scaleRoots r
-  simp [smul_smul, smul_mul_assoc, ← mul_scaleRoots, mul_assoc, ← mul_pow, IsUnit.val_inv_mul,
+  simp [smul_smul, ← mul_scaleRoots, mul_assoc, ← mul_pow, IsUnit.val_inv_mul,
     one_pow, mul_one, ← smul_add, ← add_scaleRoots_of_natDegree_eq _ _ _ this, e, natDegree_one,
-    Nat.sub_zero, one_scaleRoots, one_smul, s]
+    one_scaleRoots, one_smul, s]
 
 alias _root_.IsCoprime.scaleRoots := isCoprime_scaleRoots
 

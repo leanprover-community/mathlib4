@@ -450,7 +450,7 @@ theorem isOpen_extChartAt_source (x : M) : IsOpen (extChartAt I x).source :=
   isOpen_extend_source _
 
 theorem mem_extChartAt_source (x : M) : x ∈ (extChartAt I x).source := by
-  simp [extChartAt_source, mem_chart_source]
+  simp [mem_chart_source]
 
 theorem mem_extChartAt_target (x : M) : extChartAt I x x ∈ (extChartAt I x).target :=
   (extChartAt I x).map_source <| mem_extChartAt_source _
@@ -644,7 +644,7 @@ theorem interior_extChartAt_target_nonempty (x : M) :
     (interior (extChartAt I x).target).Nonempty := by
   by_contra! H
   have := extChartAt_target_subset_closure_interior (mem_extChartAt_target (I := I) x)
-  simp [H, closure_empty, mem_empty_iff_false] at this
+  simp only [H, closure_empty, mem_empty_iff_false] at this
 
 lemma extChartAt_mem_closure_interior {x₀ x : M}
     (hx : x ∈ closure (interior s)) (h'x : x ∈ (extChartAt I x₀).source) :
@@ -816,13 +816,13 @@ theorem writtenInExtChartAt_extChartAt_symm {x : M} {y : E} (h : y ∈ (extChart
 theorem writtenInExtChartAt_apply_extChartAt {x y : M} {f : M → M'}
     (hy : y ∈ (extChartAt I x).source) :
     writtenInExtChartAt I I' x f (extChartAt I x y) = extChartAt I' (f x) (f y) := by
-  simp [writtenInExtChartAt, comp_apply, (extChartAt I x).left_inv hy]
+  simp only [writtenInExtChartAt, comp_apply, (extChartAt I x).left_inv hy]
 
 theorem extChartAt_symm_writtenInExtChartAt {x : M} {z : E} {f : M → M'}
     (hz : f ((extChartAt I x).symm z) ∈ (extChartAt I' (f x)).source) :
     (extChartAt I' (f x)).symm (writtenInExtChartAt I I' x f z) =
       f ((extChartAt I x).symm z) := by
-  simp [writtenInExtChartAt, comp_apply, (extChartAt I' (f x)).left_inv hz]
+  simp only [writtenInExtChartAt, comp_apply, (extChartAt I' (f x)).left_inv hz]
 
 theorem extChartAt_symm_writtenInExtChartAt_extChartAt {x y : M} {f : M → M'}
     (hy : y ∈ (extChartAt I x).source) (hfy : f y ∈ (extChartAt I' (f x)).source) :

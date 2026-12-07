@@ -153,7 +153,7 @@ theorem add_smul : (a + b) • f = a • f + b • f := by
   ext; simp [add_def, smul_def, _root_.add_smul]
 
 theorem zero_smul : (0 : R) • f = 0 := by
-  ext S; simp [smul_def, _root_.zero_smul, zero_def, Pi.zero_apply]
+  ext S; simp [smul_def, _root_.zero_smul, zero_def]
 
 theorem one_smul : (1 : R) • f = f := by
   ext S; simp [smul_def, Pi.smul_apply, _root_.one_smul]
@@ -170,7 +170,7 @@ instance : AddCommMonoid (M →ₚₗ[R] N) where
   nsmul_zero f := by simp_rw [HSMul.hSMul, SMul.smul]; simp [Nat.cast_zero, zero_smul f]
   nsmul_succ n f := by
     simp_rw [HSMul.hSMul, SMul.smul]
-    simp [Nat.cast_add, Nat.cast_one, add_smul, one_smul]
+    simp [Nat.cast_add, Nat.cast_one, add_smul]
   add_comm f g := by ext; simp [add_def, add_comm]
 
 instance : Module R (M →ₚₗ[R] N) where
@@ -199,10 +199,10 @@ theorem neg_def (S : Type u) [CommSemiring S] [Algebra R S] :
 
 instance : AddCommGroup (M →ₚₗ[R] N) where
   zsmul n f := (n : R) • f
-  zsmul_zero' f := by simp_rw [HSMul.hSMul, SMul.smul]; simp [Int.cast_zero, zero_smul]
+  zsmul_zero' f := by simp_rw [HSMul.hSMul, SMul.smul]; simp [Int.cast_zero]
   zsmul_succ' n f := by
     simp_rw [HSMul.hSMul, SMul.smul]
-    simp [Nat.cast_succ, Int.cast_add, Int.cast_natCast, Int.cast_one, add_smul, one_smul]
+    simp [Nat.cast_succ, Int.cast_add, Int.cast_natCast, Int.cast_one, add_smul]
   zsmul_neg' n f := by
     simp_rw [HSMul.hSMul, SMul.smul]
     ext S _ _ m
@@ -316,7 +316,7 @@ theorem range_φ (s : Finset S) : (φ R s).range = Algebra.adjoin R s := by
   rw [← Algebra.adjoin_range_eq_range_aeval]
   congr
   rw [← Function.comp_def, Set.range_comp]
-  simp [Equiv.range_eq_univ, Set.image_univ, Subtype.range_coe_subtype, Finset.setOfPred_mem]
+  simp [Set.image_univ, Subtype.range_coe_subtype]
 
 variable (S)
 
@@ -401,7 +401,7 @@ theorem factorsThrough_toFunLifted_π :
     rTensor M (Subalgebra.val _).toLinearMap u' := by
     simp only [π] at h
     simp [hu, hu', ← LinearMap.comp_apply, ← rTensor_comp, ← comp_toLinearMap,
-      val_comp_rangeRestrict, h]
+      h]
   obtain ⟨B, hAB, hA'B, ⟨t, hB⟩, h⟩ :=
     TensorProduct.Algebra.eq_of_fg_of_subtype_eq' (R := R) uFG u'FG huu'
   rw [← range_φ R t, eq_comm] at hB
@@ -540,14 +540,14 @@ variable
 theorem toFun_zero : (0 : M →ₚₗ[R] N).toFun S = 0 := by
   ext t
   obtain ⟨⟨s, p⟩, ha⟩ := π_surjective t
-  simp [toFun_eq_rTensor_φ_toFun' _ ha, zero_def, Pi.zero_apply, _root_.map_zero]
+  simp only [toFun_eq_rTensor_φ_toFun' _ ha, zero_def, Pi.zero_apply, _root_.map_zero]
 
 /-- Extension of `PolynomialLaw.add_def_apply` -/
 @[simp]
 theorem toFun_add_apply (t : S ⊗[R] M) :
     (f + g).toFun S t = f.toFun S t + g.toFun S t := by
   obtain ⟨⟨s, p⟩, ha⟩ := π_surjective t
-  simp [Pi.add_apply, toFun_eq_rTensor_φ_toFun' _ ha, add_def, map_add]
+  simp only [Pi.add_apply, toFun_eq_rTensor_φ_toFun' _ ha, add_def, map_add]
 
 /-- Extension of `PolynomialLaw.add_def` -/
 @[simp]
@@ -565,7 +565,7 @@ theorem toFun_neg {R : Type u} [CommRing R]
     (-f).toFun S = (-1 : R) • (f.toFun S) := by
   ext t
   obtain ⟨⟨s, p⟩, ha⟩ := π_surjective t
-  simp [toFun_eq_rTensor_φ_toFun' _ ha, neg_def, Pi.smul_apply, map_smul]
+  simp only [toFun_eq_rTensor_φ_toFun' _ ha, neg_def, Pi.smul_apply, map_smul]
 
 variable (S) in
 /-- Extension of `PolynomialLaw.smul_def` -/
@@ -573,7 +573,7 @@ variable (S) in
 theorem toFun_smul : (r • f).toFun S = r • (f.toFun S) := by
   ext t
   obtain ⟨⟨s, p⟩, ha⟩ := π_surjective t
-  simp [toFun_eq_rTensor_φ_toFun' _ ha, smul_def, Pi.smul_apply, map_smul]
+  simp only [toFun_eq_rTensor_φ_toFun' _ ha, smul_def, Pi.smul_apply, map_smul]
 
 end Module
 

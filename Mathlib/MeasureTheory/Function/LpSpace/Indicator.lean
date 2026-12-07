@@ -216,7 +216,7 @@ theorem continuous_indicatorConstLp_set [Fact (1 ≤ p)] {X : Type*} [Topologica
 @[simp]
 theorem indicatorConstLp_empty :
     indicatorConstLp p MeasurableSet.empty (by simp : μ ∅ ≠ ∞) c = 0 := by
-  simp [indicatorConstLp, Set.indicator_empty', MemLp.toLp_zero]
+  simp only [indicatorConstLp, Set.indicator_empty', MemLp.toLp_zero]
 
 theorem indicatorConstLp_inj {s t : Set α} (hs : MeasurableSet s) (hsμ : μ s ≠ ∞)
     (ht : MeasurableSet t) (htμ : μ t ≠ ∞) {c : E} (hc : c ≠ 0) :

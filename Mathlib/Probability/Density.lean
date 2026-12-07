@@ -270,7 +270,7 @@ theorem hasFiniteIntegral_mul {f : ℝ → ℝ} {g : ℝ → ℝ≥0∞} (hg : p
     refine ae_eq_trans ((ae_eq_refl _).fun_mul (ae_eq_trans hg.symm ofReal_toReal_ae_eq.symm)) ?_
     simp_rw [← smul_eq_mul, eNorm_smul, smul_eq_mul]
     refine .fun_mul (ae_eq_refl _) ?_
-    simp [Real.eNorm_eq_ofReal ENNReal.toReal_nonneg, ae_eq_refl]
+    simp [Real.eNorm_eq_ofReal ENNReal.toReal_nonneg]
   rwa [lt_top_iff_ne_top, ← lintegral_congr_ae this]
 
 end Real

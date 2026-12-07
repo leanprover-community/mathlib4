@@ -447,7 +447,7 @@ theorem ext_aux [Inhabited (M F)] [DecidableEq F.A] {n : ℕ} (x y z : M F) (hx 
     induction y using PFunctor.M.casesOn'
     simp only [iselect_nil] at hrec
     subst hrec
-    simp [approx_mk, heq_iff_eq, CofixA.intro.injEq,
+    simp [approx_mk, CofixA.intro.injEq,
       eq_iff_true_of_subsingleton, and_self]
   | succ n n_ih =>
     cases hx
@@ -544,7 +544,7 @@ theorem eq_of_bisim [Nonempty (M F)] (bisim : IsBisimulation R) : ∀ s₁ s₂,
     exact H.left
   · rw [not_or] at h
     obtain ⟨h₀, h₁⟩ := h
-    simp [iselect_eq_default, *, not_false_iff]
+    simp [iselect_eq_default, *]
 
 end Bisim
 

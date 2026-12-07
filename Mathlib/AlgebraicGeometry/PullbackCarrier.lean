@@ -134,7 +134,7 @@ lemma SpecMap_tensorInl_fromSpecResidueField :
     ← Hom.SpecMap_residueFieldMap_fromSpecResidueField]
   rw [← residueFieldCongr_fromSpecResidueField T.hx.symm,
     ← residueFieldCongr_fromSpecResidueField T.hy.symm]
-  simp [← Category.assoc, ← Spec.map_comp, pushout.condition]
+  simp only [← Category.assoc, ← Spec.map_comp, pushout.condition]
 
 /-- Given `x : X`, `y : Y` and `s : S` such that `f x = s = g y`,
 this is `Spec (κ(x) ⊗[κ(s)] κ(y)) ⟶ X ×ₛ Y`. -/

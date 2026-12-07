@@ -296,7 +296,7 @@ theorem closure_closure : closure (closure s) = closure s :=
 
 theorem closure_eq_compl_interior_compl : closure s = (interior sᶜ)ᶜ := by
   rw [interior, closure, compl_sUnion, compl_image_ofPred]
-  simp [compl_subset_compl, isOpen_compl_iff]
+  simp [isOpen_compl_iff]
 
 @[simp]
 theorem closure_union : closure (s ∪ t) = closure s ∪ closure t := by
@@ -632,6 +632,6 @@ theorem frontier_eq_inter_compl_interior : frontier s = (interior s)ᶜ ∩ (int
 
 theorem compl_frontier_eq_union_interior : (frontier s)ᶜ = interior s ∪ interior sᶜ := by
   rw [frontier_eq_inter_compl_interior]
-  simp [compl_inter, compl_compl]
+  simp [compl_compl]
 
 end Frontier

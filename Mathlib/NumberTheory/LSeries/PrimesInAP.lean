@@ -142,7 +142,7 @@ private lemma F''_le (p : Nat.Primes) (k : ℕ) : F'' (p, k) ≤ 2 * (p : ℝ)�
         mul_le_mul_of_nonneg_right (Real.log_le_rpow_div p.val.cast_nonneg one_half_pos)
           (pow_nonneg (inv_nonneg_of_nonneg (Nat.cast_nonneg ↑p)) (k + 2))
     _ = 2 * (p : ℝ)⁻¹ ^ (-1 / 2 : ℝ) * (p : ℝ)⁻¹ ^ (k + 2) := by
-      simp [← div_mul, div_one, mul_comm, neg_div, Real.inv_rpow p.val.cast_nonneg,
+      simp [mul_comm, neg_div, Real.inv_rpow p.val.cast_nonneg,
         ← Real.rpow_neg p.val.cast_nonneg, neg_neg]
     _ = _ := by
       rw [mul_assoc, ← Real.rpow_natCast,
@@ -278,7 +278,7 @@ lemma continuousOn_LFunctionResidueClassAux' :
     refine (continuousOn_neg_logDeriv_LFunction_of_nontriv hχ).mono fun s hs ↦ ?_
     simp only [ne_eq, Set.mem_ofPred_eq] at hs
     rcases hs with rfl | hs
-    · simp [ne_eq, Set.mem_ofPred_eq, one_re, le_refl,
+    · simp [ne_eq, Set.mem_ofPred_eq, one_re,
         LFunction_ne_zero_of_one_le_re χ (.inl hχ), not_false_eq_true]
     · exact hs χ
 
@@ -336,7 +336,7 @@ lemma LFunctionResidueClassAux_real (ha : IsUnit a) {x : ℝ} (hx : 1 < x) :
     refine tsum_congr fun n ↦ ?_
     rcases eq_or_ne n 0 with rfl | hn
     · simp [term_zero, zero_re, ofReal_zero]
-    · simp [term_of_ne_zero hn, ← ofReal_natCast n, ← ofReal_cpow n.cast_nonneg, ← ofReal_div,
+    · simp only [term_of_ne_zero hn, ← ofReal_natCast n, ← ofReal_cpow n.cast_nonneg, ← ofReal_div,
         ofReal_re]
   · rw [← ofReal_natCast, ← ofReal_one, ← ofReal_sub, ← ofReal_inv,
       ← ofReal_div, ofReal_re]

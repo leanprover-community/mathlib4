@@ -448,7 +448,7 @@ private nonrec lemma Scheme.exists_hom_hom_comp_eq_comp_of_isAffine_of_locallyOf
     (Spec.map_injective (by
       simp only [coconeLeftOpOfCone_pt, Functor.const_obj_obj,
         Functor.leftOp_obj, coconeLeftOpOfCone_ι_app, Spec.map_comp]
-      simp [← Scheme.Spec_map, ← liftedLimitMapsToOriginal_hom_π, Category.assoc, hab]))
+      simp only [← Scheme.Spec_map, ← liftedLimitMapsToOriginal_hom_π, Category.assoc, hab]))
   exact ⟨k.unop, hik.unop, hjk.unop, by simpa [← Spec.map_comp, Spec.map_inj] using! H⟩
 
 /-- (Implementation)
@@ -1231,7 +1231,7 @@ lemma Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation
     rw [← hfi', Functor.map_comp, Hom.comp_preimage]
     refine (Hom.preimage_mono _ (hk _)).trans ?_
     simp [← Hom.comp_preimage, t.naturality, Functor.const_obj_obj,
-      Functor.const_obj_map, Category.comp_id, le_refl]
+      Functor.const_obj_map, Category.comp_id]
   -- Using the affine version `exists_π_app_comp_eq_of_locallyOfFinitePresentation_of_isAffine`,
   -- one can now factor `Dⱼ ⁻¹ 𝒱ⱼ ⟶ lim Dᵢ ⟶ X` through some `Dⱼₖ ⁻¹ 𝒱ⱼ` for each `𝒱ⱼ`,
   -- and by finite-ness we may chose a fixed `k` that works for every `j`.
@@ -1245,7 +1245,7 @@ lemma Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation
     { app k := (t.app k.left).resLE _ _ <| by
         refine (Hom.preimage_mono _ (hi' _)).trans ?_
         simp [Functor.const_obj_obj, ← Hom.comp_preimage, t.naturality,
-          Functor.const_obj_map, Category.comp_id, le_refl]
+          Functor.const_obj_map, Category.comp_id]
       naturality {k₁ k₂} f₁₂ := by simp [Hom.resLE_comp_resLE] }
     have (j : s) : IsAffine j.val.val.2.val.1 := j.val.val.2.prop.1
     choose k ak hk hk' using fun j ↦ exists_π_app_comp_eq_of_locallyOfFinitePresentation_of_isAffine

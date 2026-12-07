@@ -211,7 +211,7 @@ theorem bot_def : ⇑(⊥ : Setoid α) = (· = ·) :=
 
 theorem eq_top_iff {s : Setoid α} : s = (⊤ : Setoid α) ↔ ∀ x y : α, s x y := by
   rw [_root_.eq_top_iff, Setoid.le_def, Setoid.top_def]
-  simp [Pi.top_apply, Prop.top_eq_true, forall_true_left]
+  simp [Pi.top_apply, Prop.top_eq_true]
 
 @[simp]
 theorem ker_eq_bot_iff {f : α → β} : ker f = ⊥ ↔ f.Injective := le_bot_iff.symm

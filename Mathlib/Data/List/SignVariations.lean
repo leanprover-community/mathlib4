@@ -120,7 +120,7 @@ lemma signVariations_cons_replicate_zero_append (a : α) (n : ℕ) (l : List α)
     signVariations (a :: (replicate n 0 ++ l)) = signVariations (a :: l) := by
   have h : ((replicate n (0 : α) ++ l).map sign).filter (· ≠ 0) = (l.map sign).filter (· ≠ 0) := by
     simp [filter_append]
-  simp [signVariations, map_cons, filter_cons, h]
+  simp [signVariations, map_cons, filter_cons]
 
 /-- A list whose only nonzero entry is the head has no sign variations. -/
 @[simp]
@@ -140,6 +140,6 @@ lemma signVariations_map_of_sign_eq_neg {β : Type*} [Zero β] [LinearOrder β] 
     congr 2
     funext s
     simp
-  simp [signVariations, h1, h2, ← map_destutter_ne _ neg_injective, length_map]
+  simp only [signVariations, h1, h2, ← map_destutter_ne _ neg_injective, length_map]
 
 end List

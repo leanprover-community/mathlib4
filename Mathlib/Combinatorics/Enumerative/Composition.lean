@@ -796,7 +796,7 @@ one gets back the original list of lists. -/
 @[simp]
 theorem splitWrtComposition_flatten (L : List (List α)) (c : Composition L.flatten.length)
     (h : map length L = c.blocks) : splitWrtComposition (flatten L) c = L := by
-  simp [and_self_iff, eq_iff_flatten_eq, flatten_splitWrtComposition,
+  simp [eq_iff_flatten_eq, flatten_splitWrtComposition,
     map_length_splitWrtComposition, h]
 
 end List
@@ -949,7 +949,7 @@ theorem blocks_sum : c.blocks.sum = n := by
 blocks as a list of positive integers. -/
 def toComposition : Composition n where
   blocks := c.blocks
-  blocks_pos := by simp [blocks, forall_mem_ofFn_iff, blocksFun_pos c, forall_true_iff]
+  blocks_pos := by simp [blocks, blocksFun_pos c]
   blocks_sum := c.blocks_sum
 
 end CompositionAsSet

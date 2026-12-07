@@ -235,7 +235,7 @@ theorem trace_tensorProduct : compr₂ (mapBilinear (.id R) M N M N) (trace R (M
         (show Surjective (dualTensorHom R N N) from (dualTensorHomEquiv R N N).surjective)).1
   ext f m g n
   simp [AlgebraTensorModule.curry_apply, TensorProduct.curry_apply,
-    coe_restrictScalars, compl₁₂_apply, compr₂_apply, mapBilinear_apply,
+    compl₁₂_apply, compr₂_apply, mapBilinear_apply,
     trace_eq_contract_apply, contractLeft_apply, lsmul_apply, smul_eq_mul,
     map_dualTensorHom, dualDistrib_apply]
 
@@ -246,8 +246,8 @@ theorem trace_comp_comm :
         (show Surjective (dualTensorHom R M N) from (dualTensorHomEquiv R M N).surjective)).1
   ext g m f n
   simp [AlgebraTensorModule.curry_apply, TensorProduct.curry_apply,
-    coe_restrictScalars, compl₁₂_apply, compr₂_apply, flip_apply, llcomp_apply',
-    comp_dualTensorHom, LinearMapClass.map_smul, trace_eq_contract_apply,
+    compl₁₂_apply, compr₂_apply, flip_apply, llcomp_apply',
+    comp_dualTensorHom, trace_eq_contract_apply,
     contractLeft_apply, smul_eq_mul, mul_comm]
 
 variable {R M N P}

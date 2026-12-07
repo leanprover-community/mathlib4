@@ -143,7 +143,7 @@ end Preorder
 theorem partialSups_succ [LinearOrder ι] [LocallyFiniteOrderBot ι] [SuccOrder ι]
     (f : ι → α) (i : ι) :
     partialSups f (Order.succ i) = partialSups f i ⊔ f (Order.succ i) := by
-  suffices Iic (Order.succ i) = Iic i ∪ {Order.succ i} by simp [partialSups_apply, this,
+  suffices Iic (Order.succ i) = Iic i ∪ {Order.succ i} by simp only [partialSups_apply, this,
     sup'_union nonempty_Iic ⟨_, mem_singleton_self _⟩ f, sup'_singleton]
   ext
   simp only [mem_Iic, mem_union, mem_singleton]
@@ -157,7 +157,7 @@ theorem partialSups_bot [PartialOrder ι] [LocallyFiniteOrder ι] [OrderBot ι]
   simp only [partialSups_apply]
   -- should we add a lemma `Finset.Iic_bot`?
   suffices Iic (⊥ : ι) = {⊥} by simp [this, sup'_singleton]
-  simp [← coe_eq_singleton, coe_Iic, Set.Iic_bot]
+  simp
 
 /-!
 ### Functions out of `ℕ`

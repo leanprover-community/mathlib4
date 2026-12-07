@@ -442,12 +442,12 @@ theorem isTheta_exp_comp_exp_comp {f g : α → ℝ} :
 @[simp]
 theorem isLittleO_exp_comp_exp_comp {f g : α → ℝ} :
     ((fun x => exp (f x)) =o[l] fun x => exp (g x)) ↔ Tendsto (fun x => g x - f x) l atTop := by
-  simp [isLittleO_iff_tendsto, exp_ne_zero, ← exp_sub, ← tendsto_neg_atTop_iff, false_imp_iff,
-    imp_true_iff, tendsto_exp_comp_nhds_zero, neg_sub]
+  simp [isLittleO_iff_tendsto, exp_ne_zero, ← exp_sub, ← tendsto_neg_atTop_iff,
+    tendsto_exp_comp_nhds_zero, neg_sub]
 
 theorem isLittleO_one_exp_comp {f : α → ℝ} :
     ((fun _ => 1 : α → ℝ) =o[l] fun x => exp (f x)) ↔ Tendsto f l atTop := by
-  simp [← exp_zero, isLittleO_exp_comp_exp_comp, sub_zero]
+  simp only [← exp_zero, isLittleO_exp_comp_exp_comp, sub_zero]
 
 /-- `Real.exp (f x)` is bounded away from zero along a filter if and only if this filter is bounded
 from below under `f`. -/
@@ -503,7 +503,7 @@ namespace Complex
 theorem comap_exp_cobounded : comap exp (cobounded ℂ) = comap re atTop :=
   calc
     comap exp (cobounded ℂ) = comap re (comap Real.exp atTop) := by
-      simp [← comap_norm_atTop, comap_comap, comp_def, norm_exp]
+      simp only [← comap_norm_atTop, comap_comap, comp_def, norm_exp]
     _ = comap re atTop := by rw [Real.comap_exp_atTop]
 
 @[simp]

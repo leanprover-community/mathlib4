@@ -88,14 +88,14 @@ noncomputable def ofAbelian : S.LeftHomologyData := by
   have hf' : f' = kernel.lift γ f' (by simp [γ, f']) ≫ kernel.ι γ := by rw [kernel.lift_ι]
   have wπ : f' ≫ cokernel.π (kernel.ι γ) = 0 := by
     rw [hf']
-    simp [assoc, cokernel.condition, comp_zero]
+    simp only [assoc, cokernel.condition, comp_zero]
   let e : Abelian.image S.f ≅ kernel γ :=
     IsLimit.conePointUniqueUpToIso S.abelianImageToKernelIsKernel (limit.isLimit _)
   have he : e.hom ≫ kernel.ι γ = S.abelianImageToKernel :=
     IsLimit.conePointUniqueUpToIso_hom_comp _ _ WalkingParallelPair.zero
   have fac : f' = Abelian.factorThruImage S.f ≫ e.hom ≫ kernel.ι γ := by
     rw [hf', he]
-    simp [γ, f', kernel.lift_ι, abelianImageToKernel, ← cancel_mono (kernel.ι S.g),
+    simp only [γ, f', kernel.lift_ι, abelianImageToKernel, ← cancel_mono (kernel.ι S.g),
       assoc]
   have hπ : IsColimit (CokernelCofork.ofπ _ wπ) :=
     CokernelCofork.IsColimit.ofπ _ _
@@ -103,7 +103,7 @@ noncomputable def ofAbelian : S.LeftHomologyData := by
       simpa only [← cancel_epi e.hom, ← cancel_epi (Abelian.factorThruImage S.f),
         comp_zero, fac, assoc] using hx))
     (fun x hx => cokernel.π_desc _ _ _)
-    (fun x hx b hb => coequalizer.hom_ext (by simp [hb, cokernel.π_desc]))
+    (fun x hx b hb => coequalizer.hom_ext (by simp only [hb, cokernel.π_desc]))
   exact
     { K := kernel S.g,
       H := Abelian.coimage (kernel.ι S.g ≫ cokernel.π S.f)

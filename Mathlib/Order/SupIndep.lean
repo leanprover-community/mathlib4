@@ -141,7 +141,7 @@ theorem supIndep_pair [DecidableEq ι] {i j : ι} (hij : i ≠ j) :
 
 theorem supIndep_univ_bool (f : Bool → α) :
     (Finset.univ : Finset Bool).SupIndep f ↔ Disjoint (f false) (f true) :=
-  haveI : true ≠ false := by simp [Ne, not_false_iff, reduceCtorEq]
+  haveI : true ≠ false := by simp [Ne]
   (supIndep_pair this).trans disjoint_comm
 
 @[simp]

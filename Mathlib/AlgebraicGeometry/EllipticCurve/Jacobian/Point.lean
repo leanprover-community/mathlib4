@@ -135,9 +135,9 @@ private lemma nonsingular_neg_of_Z_ne_zero {P : Fin 3 → F} (hP : W.Nonsingular
 
 lemma nonsingular_neg {P : Fin 3 → F} (hP : W.Nonsingular P) : W.Nonsingular <| W.neg P := by
   by_cases hPz : P z = 0
-  · simp [neg_of_Z_eq_zero hP hPz, nonsingular_smul _
+  · simp only [neg_of_Z_eq_zero hP hPz, nonsingular_smul _
         ((isUnit_Y_of_Z_eq_zero hP hPz).div <| isUnit_X_of_Z_eq_zero hP hPz).neg, nonsingular_zero]
-  · simp [neg_of_Z_ne_zero hPz, nonsingular_smul _ <| Ne.isUnit hPz,
+  · simp only [neg_of_Z_ne_zero hPz, nonsingular_smul _ <| Ne.isUnit hPz,
       nonsingular_neg_of_Z_ne_zero hP hPz]
 
 lemma addZ_neg (P : Fin 3 → R) : addZ P (W'.neg P) = 0 :=

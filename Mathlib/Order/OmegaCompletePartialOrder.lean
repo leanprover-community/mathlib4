@@ -737,7 +737,7 @@ noncomputable def bind {β γ : Type v} (f : α →𝒄 Part β) (g : α →𝒄
 noncomputable def map {β γ : Type v} (f : β → γ) (g : α →𝒄 Part β) : α →𝒄 Part γ :=
   .copy (fun x => f <$> g x) (bind g (const (pure ∘ f))) <| by
     ext1
-    simp [map_eq_bind_pure_comp, bind, coe_mk, OrderHom.partBind_coe, coe_toOrderHom,
+    simp only [map_eq_bind_pure_comp, bind, coe_mk, OrderHom.partBind_coe, coe_toOrderHom,
       const_apply, Part.bind_eq_bind]
 
 /-- `Part.seq` as a continuous function. -/

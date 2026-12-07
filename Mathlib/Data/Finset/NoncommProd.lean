@@ -298,7 +298,7 @@ theorem noncommProd_insert_of_notMem [DecidableEq α] (s : Finset α) (a : α) (
     (ha : a ∉ s) :
     noncommProd (insert a s) f comm =
       f a * noncommProd s f (comm.mono fun _ => mem_insert_of_mem) := by
-  simp [← cons_eq_insert _ _ ha, noncommProd_cons]
+  simp only [← cons_eq_insert _ _ ha, noncommProd_cons]
 
 set_option backward.isDefEq.respectTransparency false in
 @[to_additive]
@@ -306,7 +306,7 @@ theorem noncommProd_insert_of_notMem' [DecidableEq α] (s : Finset α) (a : α) 
     (ha : a ∉ s) :
     noncommProd (insert a s) f comm =
       noncommProd s f (comm.mono fun _ => mem_insert_of_mem) * f a := by
-  simp [← cons_eq_insert _ _ ha, noncommProd_cons']
+  simp only [← cons_eq_insert _ _ ha, noncommProd_cons']
 
 @[to_additive (attr := simp)]
 theorem noncommProd_singleton (a : α) (f : α → β) :
@@ -328,7 +328,7 @@ theorem map_noncommProd [MonoidHomClass F β γ] (s : Finset α) (f : α → β)
 theorem noncommProd_eq_pow_card (s : Finset α) (f : α → β) (comm) (m : β) (h : ∀ x ∈ s, f x = m) :
     s.noncommProd f comm = m ^ s.card := by
   rw [noncommProd, Multiset.noncommProd_eq_pow_card _ _ m]
-  · simp [Finset.card_def, Multiset.card_map]
+  · simp only [Finset.card_def, Multiset.card_map]
   · simpa using h
 
 @[to_additive]

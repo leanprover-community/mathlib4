@@ -354,7 +354,7 @@ lemma subsingleton_h1Cotangent (P : Extension R S) :
     Subsingleton P.H1Cotangent ↔ Function.Injective P.cotangentComplex := by
   delta Extension.H1Cotangent
   rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff, subsingleton_iff_forall_eq 0, Subtype.forall']
-  simp [Subtype.ext_iff, Submodule.coe_zero]
+  simp only [Subtype.ext_iff, Submodule.coe_zero]
 
 /-- The inclusion of `H¹(L_{S/R})` into the conormal space of a presentation. -/
 @[simps!] noncomputable def h1Cotangentι : P.H1Cotangent →ₗ[S] P.Cotangent := Submodule.subtype _

@@ -530,7 +530,7 @@ theorem map_rightUnitor_inv (X : C) :
 
 @[simp] lemma inv_μ (X Y : C) : CategoryTheory.inv (μ F X Y) = δ F X Y := by
   rw [← Monoidal.μIso_inv, ← CategoryTheory.IsIso.inv_eq_inv]
-  simp [IsIso.inv_inv, IsIso.Iso.inv_inv, μIso_hom]
+  simp only [IsIso.inv_inv, IsIso.Iso.inv_inv, μIso_hom]
 
 @[simp] lemma inv_δ (X Y : C) : CategoryTheory.inv (δ F X Y) = μ F X Y := by simp [← inv_μ]
 

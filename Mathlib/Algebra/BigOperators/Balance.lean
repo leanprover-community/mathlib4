@@ -46,7 +46,7 @@ lemma balance_apply (f : ι → G) (x : ι) : balance f x = f x - 𝔼 y, f y :=
   simp [balance, expect_sub_distrib, const_sub, sub_sub_sub_comm, Pi.sub_apply]
 
 @[simp] lemma balance_neg (f : ι → G) : balance (-f) = -balance f := by
-  simp [balance, expect_neg_distrib, const_neg, neg_sub', Pi.neg_apply]
+  simp only [balance, expect_neg_distrib, const_neg, neg_sub', Pi.neg_apply]
 
 @[simp] lemma sum_balance (f : ι → G) : ∑ x, balance f x = 0 := by
   cases isEmpty_or_nonempty ι <;> simp [balance_apply]

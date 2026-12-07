@@ -237,7 +237,7 @@ lemma _root_.Finset.Nonempty.norm_prod_le_sup'_norm {s : Finset ι} (hs : s.None
     ‖∏ i ∈ s, f i‖ ≤ s.sup' hs (‖f ·‖) := by
   simp only [Finset.le_sup'_iff]
   induction hs using Finset.Nonempty.cons_induction with
-  | singleton j => simp [Finset.mem_singleton, Finset.prod_singleton, exists_eq_left, le_refl]
+  | singleton j => simp [Finset.mem_singleton, Finset.prod_singleton, exists_eq_left]
   | cons j t hj _ IH =>
       simp only [Finset.prod_cons, Finset.mem_cons, exists_eq_or_imp]
       refine (le_total ‖∏ i ∈ t, f i‖ ‖f j‖).imp ?_ ?_ <;> intro h
@@ -344,7 +344,7 @@ theorem exists_norm_multiset_prod_le (s : Multiset ι) [Nonempty ι] {f : ι →
 lemma norm_tprod_le (f : ι → M) : ‖∏' i, f i‖ ≤ ⨆ i, ‖f i‖ := by
   rcases isEmpty_or_nonempty ι with hι | hι
   · -- Silly case #1 : the index type is empty
-    simp [tprod_empty, norm_one', Real.iSup_of_isEmpty, le_refl]
+    simp [tprod_empty, norm_one']
   by_cases h : Multipliable f; swap
   · -- Silly case #2 : the product is divergent
     rw [tprod_eq_one_of_not_multipliable h, norm_one']

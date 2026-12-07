@@ -424,7 +424,7 @@ noncomputable def equivPair (i) : NormalWord d ≃ Pair d i :=
           exact w.normalized _ _ (Word.mem_of_mem_equivPair_tail _ hg) }
   haveI leftInv : Function.LeftInverse (rcons i) toFun :=
     fun w => ext_smul i <| by
-      simp [toFun, rcons, Word.equivPair_symm,
+      simp only [toFun, rcons, Word.equivPair_symm,
         Word.equivPair_smul_same, Word.equivPair_tail_eq_inv_smul, Word.rcons_eq_smul,
         MonoidHom.apply_ofInjective_symm, equiv_fst_eq_mul_inv, mul_assoc, map_mul, map_inv,
         mul_smul, inv_smul_smul, smul_inv_smul]
@@ -463,7 +463,7 @@ noncomputable instance mulAction : MulAction (PushoutI φ) (NormalWord d) :=
     funext w
     apply NormalWord.ext_smul i
     simp [summand_smul_def', equivPair, rcons, Word.equivPair_symm, Equiv.coe_fn_mk,
-      Equiv.coe_fn_symm_mk, Word.equivPair_smul_same, Word.equivPair_tail_eq_inv_smul,
+      Word.equivPair_smul_same, Word.equivPair_tail_eq_inv_smul,
       Word.rcons_eq_smul, equiv_fst_eq_mul_inv, map_mul, map_inv, mul_smul, inv_smul_smul,
       smul_inv_smul, base_smul_def', MonoidHom.apply_ofInjective_symm]
 
@@ -502,11 +502,11 @@ noncomputable def consRecOn {motive : NormalWord d → Sort _} (w : NormalWord d
       convert
         cons i g ⟨w, 1, fun _ _ h => h3 _ _ (List.mem_cons_of_mem _ h)⟩ h1
           (h3 _ _ List.mem_cons_self) ?_ rfl (ih ?_)
-      · simp [Word.cons, NormalWord.cons, map_one, mul_one,
+      · simp only [Word.cons, NormalWord.cons, map_one, mul_one,
           (equiv_snd_eq_self_iff_mem (d.compl i) (one_mem _)).2
           (h3 _ _ List.mem_cons_self)]
       · apply d.injective i
-        simp [NormalWord.cons, equiv_fst_eq_mul_inv, MonoidHom.apply_ofInjective_symm,
+        simp only [NormalWord.cons, equiv_fst_eq_mul_inv, MonoidHom.apply_ofInjective_symm,
           map_one, mul_one, mul_inv_cancel, (equiv_snd_eq_self_iff_mem (d.compl i) (one_mem _)).2
           (h3 _ _ List.mem_cons_self)]
       · rwa [← SetLike.mem_coe,
@@ -518,7 +518,7 @@ theorem cons_eq_smul {i : ι} (g : G i)
     (w : NormalWord d) (hmw : w.fstIdx ≠ some i)
     (hgr : g ∉ (φ i).range) : cons g w hmw hgr = of (φ := φ) i g • w := by
   apply ext_smul i
-  simp [cons, Word.cons_eq_smul, MonoidHom.apply_ofInjective_symm,
+  simp only [cons, Word.cons_eq_smul, MonoidHom.apply_ofInjective_symm,
     equiv_fst_eq_mul_inv, mul_assoc, map_mul, map_inv, mul_smul, inv_smul_smul, summand_smul_def,
     equivPair, rcons, Word.equivPair_symm, Word.rcons_eq_smul, Equiv.coe_fn_mk,
     Word.equivPair_tail_eq_inv_smul, Equiv.coe_fn_symm_mk, smul_inv_smul]
@@ -526,7 +526,7 @@ theorem cons_eq_smul {i : ι} (g : G i)
 @[simp]
 theorem prod_summand_smul {i : ι} (g : G i) (w : NormalWord d) :
     (g • w).prod = of i g * w.prod := by
-  simp [prod, summand_smul_def', equivPair, rcons, Word.equivPair_symm,
+  simp only [prod, summand_smul_def', equivPair, rcons, Word.equivPair_symm,
     Equiv.coe_fn_mk, Equiv.coe_fn_symm_mk, Word.equivPair_smul_same,
     Word.equivPair_tail_eq_inv_smul, Word.rcons_eq_smul, ← of_apply_eq_base φ i,
     MonoidHom.apply_ofInjective_symm, equiv_fst_eq_mul_inv, mul_assoc, map_mul, map_inv,
@@ -665,12 +665,12 @@ theorem inf_of_range_eq_base_range
         exact hx (of_apply_eq_base φ j y ▸ MonoidHom.mem_range.2 ⟨y, rfl⟩)
       let w : Word G := ⟨[⟨_, g₁⟩, ⟨_, g₂⁻¹⟩], by simp_all, by simp_all⟩
       have hw : Reduced φ w := by
-        simp [w, Reduced, List.mem_cons,
+        simp only [w, Reduced, List.mem_cons,
           forall_eq_or_imp, not_false_eq_true,
           hg₁r, hg₂r, List.mem_nil_iff, false_imp_iff, imp_true_iff, and_true,
           inv_mem_iff]
       have := hw.eq_empty_of_mem_range hφ (by
-        simp [w, Word.prod, List.map_cons, List.prod_cons, List.prod_nil,
+        simp only [w, Word.prod, List.map_cons, List.prod_cons, List.prod_nil,
           List.map_nil, map_mul, ofCoprodI_of, hg₁, hg₂, map_inv, mul_one,
           mul_inv_cancel, one_mem])
       simp [w, Word.empty] at this)

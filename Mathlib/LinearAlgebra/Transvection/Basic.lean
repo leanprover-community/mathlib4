@@ -478,7 +478,7 @@ theorem mem_transvections_iff_mem_dilatransvections_and_fixedReduce_eq_one
       · simp_all [v, LinearMap.transvection.apply]
     suffices e w - w ∈ LinearMap.ker f by
       simp only [LinearMap.mem_ker, map_sub] at this
-      simp [v, LinearMap.map_smul, map_sub, this, smul_zero]
+      simp [v, map_sub, this]
     rw [← hf', ← Submodule.ker_mkQ e.fixedSubmodule, LinearMap.mem_ker]
     simp [Submodule.mkQ_apply, Submodule.Quotient.mk_sub, ← fixedReduce_mk, he']
 

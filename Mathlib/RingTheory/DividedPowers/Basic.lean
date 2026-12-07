@@ -99,7 +99,7 @@ noncomputable def dividedPowersBot : DividedPowers (⊥ : Ideal A) where
     exact not_and_of_not_left (n = 0) ha
   dpow_zero ha := by
     rw [mem_bot.mp ha]
-    simp [and_self, ite_true]
+    simp [and_self]
   dpow_one ha := by
     simp [mem_bot.mp ha]
   dpow_mem {n a} hn _ := by
@@ -123,7 +123,7 @@ noncomputable def dividedPowersBot : DividedPowers (⊥ : Ideal A) where
     rw [mem_bot.mp hx]
     simp only [true_and, mul_ite, mul_one, mul_zero, add_eq_zero]
     by_cases hn : n = 0
-    · simp [hn, ite_true, and_true, add_zero, choose_self, cast_one]
+    · simp [hn, and_true, add_zero, choose_self, cast_one]
     · rw [ite_eq_right hn, ite_eq_right]
       exact not_and_of_not_right (m = 0) hn
   dpow_comp m {n a} hn ha := by
@@ -131,7 +131,7 @@ noncomputable def dividedPowersBot : DividedPowers (⊥ : Ideal A) where
     simp only [true_and, ite_eq_right_iff, _root_.mul_eq_zero, mul_ite, mul_one, mul_zero]
     by_cases hm : m = 0
     · simp [hm, uniformBell_zero_left, hn]
-    · simp [hm, and_false, ite_false, false_or, ite_eq_right hn]
+    · simp [hm, and_false, false_or, ite_eq_right hn]
 
 lemma dividedPowersBot_dpow_eq [DecidableEq A] (n : ℕ) (a : A) :
     (dividedPowersBot A).dpow n a =

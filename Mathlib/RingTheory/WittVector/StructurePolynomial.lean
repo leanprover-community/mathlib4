@@ -362,14 +362,14 @@ theorem wittStructureInt_rename {σ : Type*} (Φ : MvPolynomial idx ℤ) (f : id
 @[simp]
 theorem constantCoeff_wittStructureRat_zero (Φ : MvPolynomial idx ℚ) :
     constantCoeff (wittStructureRat p Φ 0) = constantCoeff Φ := by
-  simp [wittStructureRat, map_aeval, xInTermsOfW_zero, constantCoeff_rename,
+  simp only [wittStructureRat, map_aeval, xInTermsOfW_zero, constantCoeff_rename,
     constantCoeff_wittPolynomial, aeval_X, constantCoeff_comp_algebraMap, eval₂Hom_zero'_apply,
     RingHom.id_apply]
 
 theorem constantCoeff_wittStructureRat (Φ : MvPolynomial idx ℚ) (h : constantCoeff Φ = 0) (n : ℕ) :
     constantCoeff (wittStructureRat p Φ n) = 0 := by
-  simp [wittStructureRat, eval₂Hom_zero'_apply, h, map_aeval, constantCoeff_rename,
-    constantCoeff_wittPolynomial, constantCoeff_comp_algebraMap, RingHom.id_apply,
+  simp [wittStructureRat, h, map_aeval, constantCoeff_rename,
+    constantCoeff_wittPolynomial,
     constantCoeff_xInTermsOfW]
 
 @[simp]

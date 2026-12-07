@@ -203,7 +203,7 @@ theorem exists_goodδ :
     have A : ∀ n, F (u n) ∈ closedBall (0 : Fin N → E) 2 := by
       intro n
       simp [pi_norm_le_iff_of_nonneg zero_le_two, mem_closedBall, dist_zero_right,
-        (hF (u n) (zero_lt_u n)).left, forall_const]
+        (hF (u n) (zero_lt_u n)).left]
     obtain ⟨f, fmem, φ, φ_mono, hf⟩ :
       ∃ f ∈ closedBall (0 : Fin N → E) 2,
         ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto ((F ∘ u) ∘ φ) atTop (𝓝 f) :=
@@ -228,7 +228,7 @@ theorem exists_goodδ :
   let s := Finset.image f Finset.univ
   have s_card : s.card = N := by rw [Finset.card_image_of_injective _ finj]; exact Finset.card_fin N
   have hs : ∀ c ∈ s, ‖c‖ ≤ 2 := by
-    simp [s, hf, forall_apply_eq_imp_iff, forall_const, forall_exists_index, Finset.mem_univ,
+    simp [s, hf, forall_apply_eq_imp_iff, forall_exists_index, Finset.mem_univ,
       Finset.mem_image, true_and]
   have h's : ∀ c ∈ s, ∀ d ∈ s, c ≠ d → 1 ≤ ‖c - d‖ := by
     simp only [s, forall_apply_eq_imp_iff, forall_exists_index, Finset.mem_univ, Finset.mem_image,
@@ -276,7 +276,7 @@ theorem le_multiplicity_of_δ_of_fin {n : ℕ} (f : Fin n → E) (h : ∀ i, ‖
   have s_card : s.card = n := by rw [Finset.card_image_of_injective _ finj]; exact Finset.card_fin n
   have hs : ∀ c ∈ s, ‖c‖ ≤ 2 := by
     simp [s, h, forall_apply_eq_imp_iff, forall_exists_index, Finset.mem_univ,
-      Finset.mem_image, imp_true_iff, true_and]
+      Finset.mem_image, true_and]
   have h's : ∀ c ∈ s, ∀ d ∈ s, c ≠ d → 1 - goodδ E ≤ ‖c - d‖ := by
     simp only [s, forall_apply_eq_imp_iff, forall_exists_index, Finset.mem_univ, Finset.mem_image,
       Ne, forall_apply_eq_imp_iff, true_and]

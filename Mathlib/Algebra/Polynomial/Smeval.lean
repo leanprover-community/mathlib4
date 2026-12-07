@@ -116,7 +116,7 @@ theorem smeval_add : (p + q).smeval x = p.smeval x + q.smeval x := by
 
 theorem smeval_natCast (n : ℕ) : (n : R[X]).smeval x = n • x ^ 0 := by
   induction n with
-  | zero => simp [smeval_zero, Nat.cast_zero, zero_smul]
+  | zero => simp [smeval_zero, Nat.cast_zero]
   | succ n ih => rw [n.cast_succ, smeval_add, ih, smeval_one, ← add_nsmul]
 
 @[simp]
@@ -301,7 +301,7 @@ theorem smeval_commute (hc : Commute x y) : Commute (p.smeval x) (q.smeval y) :=
     simp only [smeval_monomial]
     refine Commute.smul_left ?_ a
     induction n with
-    | zero => simp [npow_zero, Commute.one_left]
+    | zero => simp [Commute.one_left]
     | succ n ih =>
       refine (commute_iff_eq (x ^ (n + 1)) (q.smeval y)).mpr ?_
       rw [commute_iff_eq (x ^ n) (q.smeval y)] at ih

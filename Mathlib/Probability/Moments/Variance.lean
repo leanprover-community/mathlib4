@@ -358,7 +358,7 @@ theorem variance_le_expectation_sq [IsProbabilityMeasure μ] {X : Ω → ℝ}
     (hm : AEStronglyMeasurable X μ) : variance X μ ≤ μ[X ^ 2] := by
   by_cases hX : MemLp X 2 μ
   · rw [variance_eq_sub hX]
-    simp [sq_nonneg, sub_le_self_iff]
+    simp [sq_nonneg]
   rw [variance, evariance_eq_lintegral_ofReal, ← integral_eq_lintegral_of_nonneg_ae]
   · by_cases hint : Integrable X μ; swap
     · simp only [integral_undef hint, Pi.pow_apply, sub_zero]

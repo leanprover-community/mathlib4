@@ -472,7 +472,7 @@ theorem inclusion_apply {I₁ I₂ : LieIdeal R L} (h : I₁ ≤ I₂) (x : I₁
 theorem inclusion_injective {I₁ I₂ : LieIdeal R L} (h : I₁ ≤ I₂) :
     Function.Injective (inclusion h) :=
   fun x y ↦ by
-  simp [inclusion_apply, imp_self, Subtype.mk_eq_mk, SetLike.coe_eq_coe]
+  simp [inclusion_apply, imp_self, SetLike.coe_eq_coe]
 
 theorem map_sup_ker_eq_map : LieIdeal.map f (I ⊔ f.ker) = LieIdeal.map f I := by
   refine le_antisymm ?_ (LieIdeal.map_mono le_sup_left)

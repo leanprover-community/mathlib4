@@ -148,7 +148,7 @@ theorem extDeriv_constOfIsEmpty (f : E → F) (x : E) :
 
 theorem Filter.EventuallyEq.extDerivWithin_eq (hs : ω₁ =ᶠ[𝓝[s] x] ω₂) (hx : ω₁ x = ω₂ x) :
     extDerivWithin ω₁ s x = extDerivWithin ω₂ s x := by
-  simp [extDerivWithin, alternatizeUncurryFin, hs.fderivWithin_eq hx]
+  simp only [extDerivWithin, alternatizeUncurryFin, hs.fderivWithin_eq hx]
 
 theorem Filter.EventuallyEq.extDerivWithin_eq_of_mem (hs : ω₁ =ᶠ[𝓝[s] x] ω₂) (hx : x ∈ s) :
     extDerivWithin ω₁ s x = extDerivWithin ω₂ s x :=

@@ -772,13 +772,13 @@ theorem ofReal_toReal_ae_eq {f : α → ℝ≥0∞} (hf : ∀ᵐ x ∂μ, f x < 
     (fun x => ENNReal.ofReal (f x).toReal) =ᵐ[μ] f := by
   filter_upwards [hf]
   intro x hx
-  simp [hx.ne, ofReal_toReal, Ne, not_false_iff]
+  simp [hx.ne, ofReal_toReal, Ne]
 
 theorem coe_toNNReal_ae_eq {f : α → ℝ≥0∞} (hf : ∀ᵐ x ∂μ, f x < ∞) :
     (fun x => ((f x).toNNReal : ℝ≥0∞)) =ᵐ[μ] f := by
   filter_upwards [hf]
   intro x hx
-  simp [hx.ne, Ne, not_false_iff, coe_toNNReal]
+  simp [hx.ne, Ne, coe_toNNReal]
 
 section count
 

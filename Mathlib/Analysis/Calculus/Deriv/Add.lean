@@ -114,7 +114,7 @@ theorem derivWithin_add_const (c : F) :
   simp [derivWithin, fderivWithin_add_const]
 
 theorem deriv_add_const (c : F) : deriv (fun y ↦ f y + c) x = deriv f x := by
-  simp [deriv, fderiv_add_const]
+  simp only [deriv, fderiv_add_const]
 
 @[simp]
 theorem deriv_add_const' (c : F) : (deriv fun y ↦ f y + c) = deriv f :=
@@ -157,7 +157,7 @@ theorem derivWithin_const_add_fun (c : F) :
   apply derivWithin_const_add
 
 theorem deriv_const_add (c : F) : deriv (c + f ·) x = deriv f x := by
-  simp [deriv, fderiv_const_add]
+  simp only [deriv, fderiv_const_add]
 
 @[simp]
 theorem deriv_const_add' (c : F) : (deriv (c + f ·)) = deriv f :=
@@ -276,7 +276,7 @@ theorem derivWithin.neg : derivWithin (-f) s x = -derivWithin f s x := by
 
 @[to_fun]
 theorem deriv.neg : deriv (-f) x = -deriv f x := by
-  simp [deriv, fderiv_neg, neg_apply]
+  simp only [deriv, fderiv_neg, neg_apply]
 
 @[to_fun (attr := simp)]
 theorem deriv.neg' : (deriv (-f)) = fun x ↦ -deriv f x :=
@@ -412,7 +412,7 @@ theorem derivWithin_sub_const_fun (c : F) : derivWithin (f · - c) = derivWithin
   apply derivWithin_sub_const
 
 theorem deriv_sub_const (c : F) : deriv (fun y ↦ f y - c) x = deriv f x := by
-  simp [deriv, fderiv_sub_const]
+  simp only [deriv, fderiv_sub_const]
 
 @[simp]
 theorem deriv_sub_const_fun (c : F) : deriv (f · - c) = deriv f := by

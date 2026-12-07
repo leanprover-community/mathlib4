@@ -77,7 +77,7 @@ def invariants : Submodule k V where
   carrier := Set.ofPred fun v => ∀ g : G, ρ g v = v
   zero_mem' g := by simp [map_zero]
   add_mem' hv hw g := by simp [hv g, hw g, map_add]
-  smul_mem' r v hv g := by simp [hv g, map_smulₛₗ, RingHom.id_apply]
+  smul_mem' r v hv g := by simp [hv g]
 
 @[simp]
 theorem mem_invariants (v : V) : v ∈ invariants ρ ↔ ∀ g : G, ρ g v = v := by rfl

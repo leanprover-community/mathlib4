@@ -112,7 +112,7 @@ lemma reflect_eq_zero_iff {N : ℕ} {f : R[X]} : reflect N (f : R[X]) = 0 ↔ f 
 @[simp]
 theorem reflect_add (f g : R[X]) (N : ℕ) : reflect N (f + g) = reflect N f + reflect N g := by
   ext
-  simp [coeff_add, coeff_reflect]
+  simp [coeff_reflect]
 
 @[simp]
 theorem reflect_C_mul (f : R[X]) (r : R) (N : ℕ) : reflect N (C r * f) = C r * reflect N f := by
@@ -288,7 +288,7 @@ theorem trailingCoeff_mul {R : Type*} [Semiring R] [NoZeroDivisors R] (p q : R[X
 theorem coeff_one_reverse (f : R[X]) : coeff (reverse f) 1 = nextCoeff f := by
   rw [coeff_reverse, nextCoeff]
   split_ifs with hf
-  · have : coeff f 1 = 0 := coeff_eq_zero_of_natDegree_lt (by simp [hf, zero_lt_one])
+  · have : coeff f 1 = 0 := coeff_eq_zero_of_natDegree_lt (by simp [hf])
     simp [*, revAt]
   · rw [revAt_le]
     exact Nat.succ_le_iff.2 (pos_iff_ne_zero.2 hf)

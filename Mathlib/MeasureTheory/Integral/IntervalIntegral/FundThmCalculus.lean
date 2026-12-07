@@ -988,7 +988,7 @@ theorem sub_le_integral_of_hasDeriv_right_of_le_Ico (hab : a ≤ b)
     -- with `t < b` admits another point in `s` slightly to its right
     -- (this is a sort of real induction).
     refine s_closed.Icc_subset_of_forall_exists_gt
-      (by simp [integral_same, mem_ofPred_eq, sub_self, le_rfl]) fun t ht v t_lt_v => ?_
+      (by simp [integral_same, mem_ofPred_eq]) fun t ht v t_lt_v => ?_
     obtain ⟨y, g'_lt_y', y_lt_G'⟩ : ∃ y : ℝ, (g' t : EReal) < y ∧ (y : EReal) < G' t :=
       EReal.lt_iff_exists_real_btwn.1 ((EReal.coe_le_coe_iff.2 (hφg t ht.2)).trans_lt (f_lt_G' t))
     -- bound from below the increase of `∫ x in a..u, G' x` on the right of `t`, using the lower
@@ -1002,7 +1002,7 @@ theorem sub_le_integral_of_hasDeriv_right_of_le_Ico (hab : a ≤ b)
       calc
         (u - t) * y = ∫ _ in Icc t u, y := by
           simp [MeasureTheory.integral_const, MeasurableSet.univ, measureReal_restrict_apply,
-            univ_inter, hu.left.le, Real.volume_real_Icc_of_le, smul_eq_mul]
+            hu.left.le, smul_eq_mul]
         _ ≤ ∫ w in t..u, (G' w).toReal := by
           rw [intervalIntegral.integral_of_le hu.1.le, ← integral_Icc_eq_integral_Ioc]
           apply setIntegral_mono_ae_restrict
@@ -1016,7 +1016,7 @@ theorem sub_le_integral_of_hasDeriv_right_of_le_Ico (hab : a ≤ b)
             apply EReal.coe_le_coe_iff.1
             have : x ∈ Ioo m M := by
               simp [hm.trans_le hx.left,
-                (hx.right.trans_lt hu.right).trans_le (min_le_left M b), mem_Ioo, and_self_iff]
+                (hx.right.trans_lt hu.right).trans_le (min_le_left M b), mem_Ioo]
             refine (H this).out.le.trans_eq ?_
             exact (EReal.coe_toReal G'x.ne (f_lt_G' x).ne_bot).symm
     -- bound from above the increase of `g u - g a` on the right of `t`, using the derivative at `t`
@@ -1053,7 +1053,7 @@ theorem sub_le_integral_of_hasDeriv_right_of_le_Ico (hab : a ≤ b)
       convert hG'.le
       all_goals
         rw [intervalIntegral.integral_of_le hab]
-        simp [integral_Icc_eq_integral_Ioc', Real.volume_singleton]
+        simp [integral_Icc_eq_integral_Ioc']
 
 /-- Hard part of FTC-2 for integrable derivatives, real-valued functions: one has
 `g b - g a ≤ ∫ y in a..b, g' y` when `g'` is integrable.

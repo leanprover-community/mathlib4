@@ -242,9 +242,9 @@ theorem convex_iff_sum_mem : Convex R s ↔ ∀ (t : Finset E) (w : E → R),
   · rw [h_cases, ← add_smul, hab, one_smul]
     exact hy
   · convert h { x, y } (fun z => if z = y then b else a) _ _ _
-    · simp [sum_pair h_cases, ite_eq_right h_cases, ite_eq_left trivial]
+    · simp [sum_pair h_cases, ite_eq_right h_cases]
     · grind
-    · simp [sum_pair h_cases, ite_eq_right h_cases, ite_eq_left trivial, hab]
+    · simp [sum_pair h_cases, ite_eq_right h_cases, hab]
     · intro i hi
       simp only [Finset.mem_singleton, Finset.mem_insert] at hi
       cases hi <;> subst i <;> assumption
@@ -297,9 +297,9 @@ theorem Finset.centroid_mem_convexHull (s : Finset E) (hs : s.Nonempty) :
     s.centroid R id ∈ convexHull R (s : Set E) := by
   rw [s.centroid_eq_centerMass hs]
   apply s.centerMass_id_mem_convexHull
-  · simp [inv_nonneg, imp_true_iff, Nat.cast_nonneg, Finset.centroidWeights_apply]
+  · simp [inv_nonneg, Nat.cast_nonneg, Finset.centroidWeights_apply]
   · have hs_card : (#s : R) ≠ 0 := by simp [hs]
-    simp [hs_card, Finset.sum_const, nsmul_eq_mul, mul_inv_cancel₀, Ne, not_false_iff,
+    simp [hs_card, Finset.sum_const, nsmul_eq_mul, mul_inv_cancel₀, Ne,
       Finset.centroidWeights_apply, zero_lt_one]
 
 theorem convexHull_range_eq_exists_affineCombination (v : ι → E) : convexHull R (range v) =
@@ -345,7 +345,7 @@ theorem convexHull_eq (s : Set E) : convexHull R s =
   · intro x hx
     use PUnit, {PUnit.unit}, fun _ => 1, fun _ => x, fun _ _ => zero_le_one, sum_singleton _ _,
       fun _ _ => hx
-    simp [Finset.centerMass, Finset.sum_singleton, inv_one, one_smul]
+    simp [Finset.centerMass, inv_one, one_smul]
   · rintro x ⟨ι, sx, wx, zx, hwx₀, hwx₁, hzx, rfl⟩ y ⟨ι', sy, wy, zy, hwy₀, hwy₁, hzy, rfl⟩ a b ha
       hb hab
     rw [Finset.centerMass_segment' _ _ _ _ _ _ hwx₁ hwy₁ _ _ hab]
@@ -533,8 +533,8 @@ lemma AffineIndependent.convexHull_inter (hs : AffineIndependent R ((↑) : s �
   let w (x : E) : R := (if x ∈ t₁ then w₁ x else 0) - if x ∈ t₂ then w₂ x else 0
   have h₁w : ∑ i ∈ s, w i = 0 := by simp [w, *]
   replace hs := hs.eq_zero_of_sum_eq_zero_subtype h₁w <| by
-    simp [w, sub_smul, zero_smul, ite_smul, Finset.sum_sub_distrib, ← Finset.sum_filter, h₃w₁,
-      Finset.filter_mem_eq_inter, Finset.inter_eq_right.2 ht₁, Finset.inter_eq_right.2 ht₂, h₃w₂,
+    simp [w, sub_smul, zero_smul, ite_smul, Finset.sum_sub_distrib, h₃w₁,
+      Finset.inter_eq_right.2 ht₁, Finset.inter_eq_right.2 ht₂, h₃w₂,
       sub_self]
   have ht (x) (hx₁ : x ∈ t₁) (hx₂ : x ∉ t₂) : w₁ x = 0 := by
     simpa [w, hx₁, hx₂] using hs _ (ht₁ hx₁)

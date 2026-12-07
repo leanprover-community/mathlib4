@@ -365,12 +365,12 @@ lemma finite_universalFactorizationMap :
     refine RingHom.IsIntegralElem.mul _ ?_ ?_
     · induction x using MvPolynomial.induction_on with
       | C a => simpa using! (universalFactorizationMap R n m k hn).isIntegralElem_map (x := .C a)
-      | add p q _ _ => simp [TensorProduct.add_tmul, RingHom.IsIntegralElem.add, *]
+      | add p q _ _ => simp only [TensorProduct.add_tmul, RingHom.IsIntegralElem.add, *]
       | mul_X p i IH => simpa [← map_mul] using! IH.mul _ (H₁ i)
     · induction y using MvPolynomial.induction_on with
       | C a => simpa [← algebraMap_eq, ← algebraMap_apply, Algebra.algebraMap_eq_smul_one] using!
           (universalFactorizationMap R n m k hn).isIntegralElem_map (x := .C a)
-      | add p q _ _ => simp [TensorProduct.tmul_add, RingHom.IsIntegralElem.add, *]
+      | add p q _ _ => simp only [TensorProduct.tmul_add, RingHom.IsIntegralElem.add, *]
       | mul_X p i IH => simpa [← map_mul] using! IH.mul _ (H₂ i)
 
 end MvPolynomial

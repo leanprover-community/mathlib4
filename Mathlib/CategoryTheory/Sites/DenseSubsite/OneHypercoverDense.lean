@@ -337,7 +337,7 @@ private noncomputable def liftAux (i : (data X).I₀) : s.pt ⟶ G.obj (op (F.ob
         { fst := ⟨_, _, ha⟩
           snd := ⟨_, _, hb⟩
           r := ⟨_, F.map p₁, F.map p₂, by
-              simp [← Functor.map_comp_assoc, fac]⟩ })
+              simp only [← Functor.map_comp_assoc, fac]⟩ })
 
 private lemma liftAux_fac {i : (data X).I₀} {W₀ : C₀} (a : W₀ ⟶ (data X).X i)
     (ha : S (F.map a ≫ (data X).f i)) :
@@ -551,12 +551,12 @@ noncomputable def restriction {X : C} {X₀ : C₀} (f : F.obj X₀ ⟶ X) :
       rintro ⟨W₀, a, ⟨q₁, w₁⟩, ⟨q₂, w₂⟩⟩
       refine Presheaf.IsSheaf.hom_ext G₀.property
         ⟨_, (data X).mem₁₀ h₁.i₀ h₂.i₀ q₁ q₂ (by
-        simp [w₁, w₂, assoc, h₁.fac, h₂.fac, ← Functor.map_comp_assoc, w])⟩ _ _ ?_
+        simp only [w₁, w₂, assoc, h₁.fac, h₂.fac, ← Functor.map_comp_assoc, w])⟩ _ _ ?_
       rintro ⟨U₀, b, hb⟩
       dsimp
       simp only [assoc, restriction.res, IsDenseSubsite.mapPreimage_comp_map]
       apply presheafObj_mapPreimage_condition
-      simp [assoc, h₁.fac, h₂.fac, ← Functor.map_comp_assoc, w])
+      simp only [assoc, h₁.fac, h₂.fac, ← Functor.map_comp_assoc, w])
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma restriction_map {X : C} {X₀ : C₀} (f : F.obj X₀ ⟶ X) {Y₀ : C₀}

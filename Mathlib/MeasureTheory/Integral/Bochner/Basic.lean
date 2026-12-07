@@ -524,7 +524,7 @@ theorem integral_eq_lintegral_of_nonneg_ae {f : α → ℝ} (hf : 0 ≤ᵐ[μ] f
       · refine hf.mono ?_
         simp only [Pi.zero_apply]
         intro a h
-        simp [h, neg_nonpos, ofReal_eq_zero]
+        simp [h, ofReal_eq_zero]
       · exact measurable_ofReal.comp_aemeasurable hfm.aemeasurable.neg
     rw [h_min, toReal_zero, _root_.sub_zero]
   · rw [integral_undef hfi]
@@ -777,7 +777,7 @@ theorem integral_eq_zero_iff_of_nonneg_ae {f : α → ℝ} (hf : 0 ≤ᵐ[μ] f)
     ← ENNReal.not_lt_top, ← hasFiniteIntegral_iff_ofReal hf, hfi.2, not_true_eq_false, or_false]
   rw [lintegral_eq_zero_iff']
   · rw [← hf.ge_iff_eq', Filter.EventuallyEq, Filter.EventuallyLE]
-    simp [Pi.zero_apply, ofReal_eq_zero]
+    simp [ofReal_eq_zero]
   · exact (ENNReal.measurable_ofReal.comp_aemeasurable hfi.1.aemeasurable)
 
 theorem integral_eq_zero_iff_of_nonneg {f : α → ℝ} (hf : 0 ≤ f) (hfi : Integrable f μ) :

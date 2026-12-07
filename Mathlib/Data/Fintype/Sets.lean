@@ -94,7 +94,7 @@ theorem ssubset_toFinset {s : Finset α} [Fintype t] : s ⊂ t.toFinset ↔ ↑s
 
 @[gcongr, mono]
 theorem toFinset_ssubset_toFinset [Fintype s] [Fintype t] : s.toFinset ⊂ t.toFinset ↔ s ⊂ t := by
-  simp [Finset.ssubset_def, toFinset_subset_toFinset, ssubset_def]
+  simp [Finset.ssubset_def, ssubset_def]
 
 @[simp]
 theorem toFinset_subset [Fintype s] {t : Finset α} : s.toFinset ⊆ t ↔ s ⊆ t := by

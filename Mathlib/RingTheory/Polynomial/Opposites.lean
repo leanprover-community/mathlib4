@@ -88,7 +88,7 @@ theorem support_opRingEquiv (p : R[X]ᵐᵒᵖ) : (opRingEquiv R p).support = (u
 theorem natDegree_opRingEquiv (p : R[X]ᵐᵒᵖ) : (opRingEquiv R p).natDegree = (unop p).natDegree := by
   by_cases p0 : p = 0
   · simp [p0, map_zero, natDegree_zero, unop_zero]
-  · simp [p0, natDegree_eq_support_max', Ne, EmbeddingLike.map_eq_zero_iff, not_false_iff,
+  · simp [p0, natDegree_eq_support_max', Ne, EmbeddingLike.map_eq_zero_iff,
       support_opRingEquiv, unop_eq_zero_iff]
 
 @[simp]

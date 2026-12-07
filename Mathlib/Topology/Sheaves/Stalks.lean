@@ -285,7 +285,7 @@ lemma germToPullbackStalk_stalkPullbackHom
   ext V hV
   dsimp
   simp [pullbackPushforwardAdjunction_unit_pullback_map_germToPullbackStalk_assoc,
-    germ_stalkPullbackHom, germ_res]
+    germ_stalkPullbackHom]
 
 @[reassoc (attr := simp)]
 lemma pullbackPushforwardAdjunction_unit_app_app_germToPullbackStalk

@@ -108,6 +108,6 @@ lemma card_box : ∀ {n}, n ≠ 0 → #(box n : Finset (ℤ × ℤ)) = 8 * n
 
 -- TODO: Can this be generalised to locally finite archimedean ordered rings?
 lemma existsUnique_mem_box (x : ℤ × ℤ) : ∃! n : ℕ, x ∈ box n := by
-  use max x.1.natAbs x.2.natAbs; simp [mem_box, and_self_iff, forall_eq']
+  use max x.1.natAbs x.2.natAbs; simp [mem_box, forall_eq']
 
 end Int

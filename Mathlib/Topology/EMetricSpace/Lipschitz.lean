@@ -192,7 +192,7 @@ protected theorem continuous (hf : LipschitzWith K f) : Continuous f :=
 
 /-- Constant functions are Lipschitz (with any constant). -/
 protected theorem const (b : β) : LipschitzWith 0 fun _ : α => b := fun x y => by
-  simp [edist_self, zero_le]
+  simp [edist_self]
 
 protected theorem const' (b : β) {K : ℝ≥0} : LipschitzWith K fun _ : α => b := fun x y => by
   simp [edist_self, zero_le]

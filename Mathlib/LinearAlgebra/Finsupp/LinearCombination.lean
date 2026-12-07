@@ -184,7 +184,7 @@ lemma mem_span_setOfPred_iff_exists_linearCombination {p : M → Prop} {x : M} :
 variable {R} in
 theorem mem_span_range_iff_exists_finsupp {v : α → M} {x : M} :
     x ∈ span R (range v) ↔ ∃ c : α →₀ R, (c.sum fun i a => a • v i) = x := by
-  simp [← Finsupp.range_linearCombination, LinearMap.mem_range, linearCombination_apply]
+  simp [← Finsupp.range_linearCombination, linearCombination_apply]
 
 theorem span_image_eq_map_linearCombination (s : Set α) :
     span R (v '' s) = Submodule.map (linearCombination R v) (supported R R s) := by

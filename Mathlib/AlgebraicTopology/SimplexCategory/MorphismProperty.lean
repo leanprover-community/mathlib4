@@ -127,6 +127,6 @@ lemma morphismProperty_eq_top
   have hW (d : ℕ) : W.inverseImage (Truncated.inclusion d) = ⊤ :=
     Truncated.morphismProperty_eq_top _ (fun _ _ i ↦ δ_mem i)
       (fun _ _ i ↦ σ_mem i)
-  simp [hW, MorphismProperty.top_apply]
+  simp only [hW, MorphismProperty.top_apply]
 
 end SimplexCategory

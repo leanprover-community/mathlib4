@@ -247,7 +247,7 @@ theorem extract_gcd (f : β → α) (hs : s.Nonempty) :
     · choose g' hg using @gcd_dvd _ _ _ _ s f
       refine ⟨fun b ↦ if hb : b ∈ s then g' hb else 0, fun b hb ↦ ?_,
           extract_gcd' f _ h fun b hb ↦ ?_⟩
-      · simp [hb, hg, dite_true]
+      · simp [hb, hg]
       rw [dite_eq_left hb, hg hb]
 
 variable [Div α] [MulDivCancelClass α] {f : ι → α} {s : Finset ι} {i : ι}

@@ -571,7 +571,7 @@ theorem inclusion_apply (x : K) : inclusion h x = ⟨x.val, h x.property⟩ :=
   rfl
 
 theorem inclusion_injective : Function.Injective (inclusion h) := fun x y ↦ by
-  simp [inclusion_apply, imp_self, Subtype.mk_eq_mk, SetLike.coe_eq_coe]
+  simp [inclusion_apply, imp_self, SetLike.coe_eq_coe]
 
 /-- Given two nested Lie subalgebras `K ⊆ K'`, we can view `K` as a Lie subalgebra of `K'`,
 regarded as Lie algebra in its own right. -/

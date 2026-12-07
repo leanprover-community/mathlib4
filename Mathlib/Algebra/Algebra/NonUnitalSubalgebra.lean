@@ -779,7 +779,7 @@ theorem coe_sInf (S : Set (NonUnitalSubalgebra R A)) : (↑(sInf S) : Set A) = �
 
 @[simp]
 theorem mem_sInf {S : Set (NonUnitalSubalgebra R A)} {x : A} : x ∈ sInf S ↔ ∀ p ∈ S, x ∈ p := by
-  simp [← SetLike.mem_coe, coe_sInf, Set.mem_iInter₂]
+  simp [← SetLike.mem_coe, coe_sInf]
 
 @[simp]
 theorem sInf_toSubmodule (S : Set (NonUnitalSubalgebra R A)) :
@@ -797,7 +797,7 @@ theorem coe_iInf {ι : Sort*} {S : ι → NonUnitalSubalgebra R A} :
 
 @[simp]
 theorem mem_iInf {ι : Sort*} {S : ι → NonUnitalSubalgebra R A} {x : A} :
-    x ∈ ⨅ i, S i ↔ ∀ i, x ∈ S i := by simp [iInf, mem_sInf, Set.forall_mem_range]
+    x ∈ ⨅ i, S i ↔ ∀ i, x ∈ S i := by simp [iInf, mem_sInf]
 
 theorem map_iInf {ι : Sort*} [Nonempty ι]
     [IsScalarTower R B B] [SMulCommClass R B B] (f : A →ₙₐ[R] B)
@@ -821,7 +821,7 @@ theorem mem_bot {x : A} : x ∈ (⊥ : NonUnitalSubalgebra R A) ↔ x = 0 :=
 
 theorem toSubmodule_bot : (⊥ : NonUnitalSubalgebra R A).toSubmodule = ⊥ := by
   ext
-  simp [mem_bot, NonUnitalSubalgebra.mem_toSubmodule, Submodule.mem_bot]
+  simp [mem_bot, Submodule.mem_bot]
 
 -- This lemma isn't simp because `NonUnitalSubalgebra.toSubmodule` is reducible.
 theorem toSubmodule_eq_bot {S : NonUnitalSubalgebra R A} : S.toSubmodule = ⊥ ↔ S = ⊥ :=

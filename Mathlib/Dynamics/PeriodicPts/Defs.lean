@@ -277,7 +277,7 @@ theorem IsPeriodicPt.minimalPeriod_pos (hn : 0 < n) (hx : IsPeriodicPt f n x) :
   minimalPeriod_pos_of_mem_periodicPts <| mk_mem_periodicPts hn hx
 
 theorem minimalPeriod_pos_iff_mem_periodicPts : 0 < minimalPeriod f x ↔ x ∈ periodicPts f :=
-  ⟨not_imp_not.1 fun h => by simp [minimalPeriod, dite_eq_right h, lt_irrefl 0, not_false_iff],
+  ⟨not_imp_not.1 fun h => by simp [minimalPeriod, dite_eq_right h],
     minimalPeriod_pos_of_mem_periodicPts⟩
 
 theorem minimalPeriod_eq_zero_iff_notMem_periodicPts :

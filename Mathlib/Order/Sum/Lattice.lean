@@ -110,9 +110,9 @@ end Lattice
 
 instance instDistribLattice [DistribLattice α] [DistribLattice β] : DistribLattice (α ⊕ₗ β) where
   le_sup_inf := by
-    simp [Lex.forall, Sum.forall, inr_le_inr_iff,
-      le_sup_left, inl_le_inr, sup_of_le_right, and_self,
+    simp [Lex.forall, Sum.forall,
+      sup_of_le_right, and_self,
       inf_of_le_left, implies_true, inf_of_le_right, sup_of_le_left, ← inl_sup,
-      ← inr_sup, ← inl_inf, ← inr_inf, sup_inf_left, le_rfl]
+      ← inr_sup, ← inl_inf, ← inr_inf, sup_inf_left]
 
 end Sum.Lex

@@ -181,13 +181,13 @@ theorem map_frobeniusPoly (n : ℕ) :
 theorem frobeniusPoly_zmod (n : ℕ) :
     MvPolynomial.map (Int.castRingHom (ZMod p)) (frobeniusPoly p n) = X n ^ p := by
   rw [frobeniusPoly, map_add, map_pow, map_mul, map_X, map_C]
-  simp [Int.cast_natCast, add_zero, eq_intCast, ZMod.natCast_self, zero_mul, C_0]
+  simp [add_zero, zero_mul, C_0]
 
 @[simp]
 theorem aeval_frobeniusPoly_wittPolynomial (n : ℕ) :
     aeval (frobeniusPoly p) (wittPolynomial p ℤ n) = wittPolynomial p ℤ (n + 1) := by
   apply MvPolynomial.map_injective (Int.castRingHom ℚ) Int.cast_injective
-  simp [map_aeval_eq_aeval_map_map, map_frobeniusPoly, aeval_frobeniusPolyRat_wittPolynomial,
+  simp only [map_aeval_eq_aeval_map_map, map_frobeniusPoly, aeval_frobeniusPolyRat_wittPolynomial,
     map_wittPolynomial]
 
 @[deprecated aeval_frobeniusPoly_wittPolynomial +typeChanged (since := "2026-09-09")]
@@ -285,7 +285,7 @@ theorem frobenius_eq_map_frobenius : @frobenius p R _ _ = map (_root_.frobenius 
 
 @[simp]
 theorem frobenius_zmodp (x : 𝕎 (ZMod p)) : frobenius x = x := by
-  simp [WittVector.ext_iff, coeff_frobenius_charP, ZMod.pow_card,
+  simp only [WittVector.ext_iff, coeff_frobenius_charP, ZMod.pow_card,
     forall_const]
 
 variable (R)

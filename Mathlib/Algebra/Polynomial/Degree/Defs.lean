@@ -180,7 +180,7 @@ theorem natDegree_one : natDegree (1 : R[X]) = 0 :=
 
 @[simp, grind =]
 theorem natDegree_natCast (n : ℕ) : natDegree (n : R[X]) = 0 := by
-  simp [← C_eq_natCast, natDegree_C]
+  simp only [← C_eq_natCast, natDegree_C]
 
 @[simp]
 theorem natDegree_ofNat (n : ℕ) [Nat.AtLeastTwo n] :
@@ -497,7 +497,7 @@ theorem degree_le_iff_coeff_zero (f : R[X]) (n : WithBot ℕ) :
 
 theorem degree_lt_iff_coeff_zero (f : R[X]) (n : ℕ) :
     degree f < n ↔ ∀ m : ℕ, n ≤ m → coeff f m = 0 := by
-  simp [degree, Finset.sup_lt_iff (WithBot.bot_lt_coe n), mem_support_iff,
+  simp only [degree, Finset.sup_lt_iff (WithBot.bot_lt_coe n), mem_support_iff,
     WithBot.coe_lt_coe, ← @not_le ℕ, max_eq_sup_coe, Nat.cast_withBot, Ne, not_imp_not]
 
 theorem natDegree_pos_iff_degree_pos : 0 < natDegree p ↔ 0 < degree p :=

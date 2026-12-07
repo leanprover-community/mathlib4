@@ -245,7 +245,7 @@ attribute [local instance] Fintype.ofFinite in
 of relations. -/
 theorem rank_kaehlerDifferential [Nontrivial S] [Finite ι]
     (P : SubmersivePresentation R S ι σ) : Module.rank S Ω[S⁄R] = P.dimension := by
-  simp [rank_eq_card_basis P.basisKaehler, Fintype.card_compl_set,
+  simp only [rank_eq_card_basis P.basisKaehler, Fintype.card_compl_set,
     Presentation.dimension, Nat.card_eq_fintype_card, Set.card_range_of_injective P.map_inj]
 
 end SubmersivePresentation

@@ -84,7 +84,7 @@ instance PiLp.innerProductSpace {ι : Type*} [Fintype ι] (f : ι → Type*)
     InnerProductSpace 𝕜 (PiLp 2 f) where
   inner x y := ∑ i, ⟪x i, y i⟫
   norm_sq_eq_re_inner x := by
-    simp [PiLp.norm_sq_eq_of_L2, map_sum, ← norm_sq_eq_re_inner]
+    simp [PiLp.norm_sq_eq_of_L2, map_sum]
   conj_inner_symm := by
     intro x y
     unfold inner
@@ -274,7 +274,7 @@ def DirectSum.IsInternal.isometryL2OfOrthogonalFamily [DecidableEq ι] {V : ι �
     convert! this (toLp 2 (e₁ (e₂.symm v₀))) (toLp 2 (e₁ (e₂.symm w₀))) <;> simp
   intro v w
   trans ⟪∑ i, (V i).subtypeₗᵢ (v i), ∑ i, (V i).subtypeₗᵢ (w i)⟫
-  · simp [sum_inner, hV'.inner_right_fintype, PiLp.inner_apply]
+  · simp only [sum_inner, hV'.inner_right_fintype, PiLp.inner_apply]
   · congr <;> simp
 
 set_option backward.isDefEq.respectTransparency false in

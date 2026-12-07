@@ -280,7 +280,7 @@ lemma logHeight_comp_equiv (e : ι ≃ ι') (x : ι' → K) :
   simp [logHeight_eq_log_mulHeight, mulHeight_comp_equiv]
 
 lemma logHeight_swap (x y : K) : logHeight ![x, y] = logHeight ![y, x] := by
-  simp [logHeight_eq_log_mulHeight, mulHeight_swap]
+  simp only [logHeight_eq_log_mulHeight, mulHeight_swap]
 
 variable {α : Type*}
 
@@ -581,7 +581,7 @@ lemma mulHeight_pow (x : ι → K) (n : ℕ) :
     exact (pow_left_mono n).map_ciSup_of_continuousAt (continuous_pow n).continuousAt
       (Finite.bddAbove_range _) |>.symm
   have hxn : x ^ n ≠ 0 := by simp [hx]
-  simp [mulHeight_eq hx, mulHeight_eq hxn, H, mul_pow,
+  simp only [mulHeight_eq hx, mulHeight_eq hxn, H, mul_pow,
     finprod_pow <| hasFiniteMulSupport_iSup_nonarchAbsVal hx, ← Multiset.prod_map_pow]
 
 /-- The logarithmic height of the coordinate-wise `n`th power of a tuple

@@ -222,7 +222,7 @@ lemma isWeightedHomogeneous_of_isEmpty [IsEmpty σ] (w : σ → M) (f : MvPolyno
 theorem isWeightedHomogeneous_X (w : σ → M) (i : σ) :
     IsWeightedHomogeneous w (X i : MvPolynomial σ R) (w i) := by
   apply isWeightedHomogeneous_monomial
-  simp [weight, LinearMap.toAddMonoidHom_coe, linearCombination_single, one_nsmul]
+  simp [weight, LinearMap.toAddMonoidHom_coe, linearCombination_single]
 
 namespace IsWeightedHomogeneous
 
@@ -568,7 +568,7 @@ theorem weightedHomogeneousComponent_zero [CanonicallyOrderedAdd M] [HasUniqueDi
   classical
   ext1 d
   rcases Classical.em (d = 0) with (rfl | hd)
-  · simp [coeff_weightedHomogeneousComponent, ite_eq_left, map_zero, coeff_zero_C]
+  · simp [coeff_weightedHomogeneousComponent, map_zero]
   · rw [coeff_weightedHomogeneousComponent, ite_eq_right, coeff_C, ite_eq_right (Ne.symm hd)]
     simp only [weight, LinearMap.toAddMonoidHom_coe, Finsupp.linearCombination_apply, Finsupp.sum,
       sum_eq_zero_iff, Finsupp.mem_support_iff, Ne, smul_eq_zero, not_forall, not_or,

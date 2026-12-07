@@ -479,7 +479,7 @@ lemma codiscreteWithin_le_codiscrete_inf_principal (s : Set X) :
 
 theorem Topology.IsEmbedding.image_mem_codiscreteWithin {f : X → Y} (hf : IsEmbedding f)
     {s t : Set X} : f '' s ∈ codiscreteWithin (f '' t) ↔ s ∈ codiscreteWithin t := by
-  simp [mem_codiscreteWithin_accPt, forall_mem_image, accPt_principal_iff_clusterPt,
+  simp [mem_codiscreteWithin_accPt, accPt_principal_iff_clusterPt,
     ← hf.mapClusterPt_iff, MapClusterPt, map_principal, image_sdiff hf.injective, image_singleton]
 
 theorem Topology.IsEmbedding.image_mem_codiscreteWithin_range {f : X → Y} (hf : IsEmbedding f)

@@ -290,7 +290,7 @@ from `x`. As this requires the space to be T1, and this property is not availabl
 this is found in another file although it is part of the basic API for `continuousWithinAt`. -/
 theorem ContinuousWithinAt.sdiff_iff
     (ht : ContinuousWithinAt f t x) : ContinuousWithinAt f (s \ t) x ↔ ContinuousWithinAt f s x :=
-  ⟨fun h => (h.union ht).mono <| by simp [sdiff_union_self, subset_union_left], fun h =>
+  ⟨fun h => (h.union ht).mono <| by simp, fun h =>
     h.mono sdiff_subset⟩
 
 /-- See also `continuousWithinAt_sdiff_singleton` for the case of `s \ {y}`, but

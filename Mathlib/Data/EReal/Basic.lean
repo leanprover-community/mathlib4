@@ -427,12 +427,12 @@ theorem coe_toReal {x : EReal} (hx : x ≠ ⊤) (h'x : x ≠ ⊥) : (x.toReal : 
 theorem le_coe_toReal {x : EReal} (h : x ≠ ⊤) : x ≤ x.toReal := by
   by_cases h' : x = ⊥
   · simp [h', bot_le]
-  · simp [le_refl, coe_toReal h h']
+  · simp [coe_toReal h h']
 
 theorem coe_toReal_le {x : EReal} (h : x ≠ ⊥) : ↑x.toReal ≤ x := by
   by_cases h' : x = ⊤
   · simp [h', le_top]
-  · simp [le_refl, coe_toReal h' h]
+  · simp [coe_toReal h' h]
 
 theorem eq_top_iff_forall_lt (x : EReal) : x = ⊤ ↔ ∀ y : ℝ, (y : EReal) < x := by
   constructor
@@ -541,7 +541,7 @@ lemma preimage_coe_Iio (y : ℝ) : Real.toEReal ⁻¹' Iio y = Iio y := by
 lemma preimage_coe_Iio_top : Real.toEReal ⁻¹' Iio ⊤ = univ := by
   change (WithBot.some ∘ WithTop.some) ⁻¹' (Iio (WithBot.some (⊤ : WithTop ℝ))) = _
   refine preimage_comp.trans ?_
-  simp [WithBot.preimage_coe_Iio, WithTop.preimage_coe_Iio_top]
+  simp only [WithBot.preimage_coe_Iio, WithTop.preimage_coe_Iio_top]
 
 @[simp]
 lemma preimage_coe_Icc (x y : ℝ) : Real.toEReal ⁻¹' Icc x y = Icc x y := by

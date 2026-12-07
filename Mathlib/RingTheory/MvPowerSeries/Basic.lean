@@ -423,7 +423,7 @@ theorem coeff_C_mul (n : σ →₀ ℕ) (φ : MvPowerSeries σ R) (a : R) :
 
 theorem coeff_zero_mul_X (φ : MvPowerSeries σ R) (s : σ) : coeff (0 : σ →₀ ℕ) (φ * X s) = 0 := by
   have : ¬single s 1 ≤ 0 := fun h => by simpa using h s
-  simp [X, coeff_mul_monomial, ite_eq_right this]
+  simp [X, coeff_mul_monomial]
 
 theorem coeff_zero_X_mul (φ : MvPowerSeries σ R) (s : σ) : coeff (0 : σ →₀ ℕ) (X s * φ) = 0 := by
   rw [← (φ.commute_X s).eq, coeff_zero_mul_X]
@@ -757,7 +757,7 @@ theorem coeff_eq_zero_of_constantCoeff_nilpotent {f : MvPowerSeries σ R} {m : �
     ← sum_sdiff (hs), sum_eq_zero (s := s) hs'', add_zero]
   rw [← hs_def]
   convert Finset.card_nsmul_le_sum (range n \ s) (fun x ↦ degree (k x)) 1 _
-  · simp [smul_eq_mul, mul_one]
+  · simp [mul_one]
   · simp [degree_eq_weight_one, map_sum]
   · simp only [hs_def, mem_filter, mem_sdiff, mem_range, not_and, and_imp]
     intro i hi hi'
@@ -920,7 +920,7 @@ theorem _root_.MvPowerSeries.monomial_one_eq
     MvPowerSeries.monomial e (1 : R) =
       e.prod fun s n ↦ (MvPowerSeries.X s) ^ n := by
   simp only [← coe_X, ← coe_pow, ← coe_monomial, monomial_eq, map_one, one_mul]
-  simp [← coeToMvPowerSeries.ringHom_apply, ← map_finsuppProd]
+  simp only [← coeToMvPowerSeries.ringHom_apply, ← map_finsuppProd]
 
 theorem _root_.MvPowerSeries.monomial_eq' (e : σ →₀ ℕ) (r : R) :
     MvPowerSeries.monomial e r

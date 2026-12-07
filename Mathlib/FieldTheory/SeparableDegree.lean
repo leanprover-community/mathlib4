@@ -409,7 +409,7 @@ theorem natSepDegree_pow {n : ℕ} : (f ^ n).natSepDegree = if n = 0 then 0 else
   classical
   simp only [natSepDegree_eq_of_isAlgClosed (AlgebraicClosure F), aroots_pow]
   by_cases h : n = 0
-  · simp [h, zero_smul, Multiset.toFinset_zero, Finset.card_empty, ite_true]
+  · simp [h, Multiset.toFinset_zero, Finset.card_empty]
   simp only [h, Multiset.toFinset_nsmul _ n h, ite_false]
 
 theorem natSepDegree_pow_of_ne_zero {n : ℕ} (hn : n ≠ 0) :
@@ -424,7 +424,7 @@ theorem natSepDegree_X_sub_C_pow {x : F} {n : ℕ} :
 
 theorem natSepDegree_C_mul_X_sub_C_pow {x y : F} {n : ℕ} (hx : x ≠ 0) :
     (C x * (X - C y) ^ n).natSepDegree = if n = 0 then 0 else 1 := by
-  simp [natSepDegree_C_mul _ hx, natSepDegree_X_sub_C_pow]
+  simp [natSepDegree_C_mul _ hx]
 
 theorem natSepDegree_mul (g : F[X]) :
     (f * g).natSepDegree ≤ f.natSepDegree + g.natSepDegree := by

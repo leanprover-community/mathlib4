@@ -95,7 +95,7 @@ lemma basis_nhds {p : ι → Prop} {s : ι → Set Y} (hf : IsInducing f) {x : X
 
 lemma nhdsSet_eq_comap (hf : IsInducing f) (s : Set X) :
     𝓝ˢ s = comap f (𝓝ˢ (f '' s)) := by
-  simp [nhdsSet, sSup_image, comap_iSup, hf.nhds_eq_comap, iSup_image]
+  simp only [nhdsSet, sSup_image, comap_iSup, hf.nhds_eq_comap, iSup_image]
 
 lemma map_nhds_eq (hf : IsInducing f) (x : X) : (𝓝 x).map f = 𝓝[range f] f x :=
   hf.eq_induced ▸ map_nhds_induced_eq x
@@ -465,7 +465,7 @@ theorem preimage_frontier_subset_frontier_preimage (hf : IsOpenMap f) {s : Set Y
 
 theorem preimage_frontier_eq_frontier_preimage (hf : IsOpenMap f) (hfc : Continuous f) (s : Set Y) :
     f ⁻¹' frontier s = frontier (f ⁻¹' s) := by
-  simp [frontier_eq_closure_inter_closure, preimage_inter, preimage_compl,
+  simp only [frontier_eq_closure_inter_closure, preimage_inter, preimage_compl,
     hf.preimage_closure_eq_closure_preimage hfc]
 
 theorem of_isEmpty [h : IsEmpty X] (f : X → Y) : IsOpenMap f := of_nhds_le h.elim

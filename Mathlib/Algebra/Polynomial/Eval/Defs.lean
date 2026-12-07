@@ -287,7 +287,7 @@ theorem eval_C : (C a).eval x = a :=
   eval₂_C _ _
 
 @[simp]
-theorem eval_natCast {n : ℕ} : (n : R[X]).eval x = n := by simp [← C_eq_natCast, eval_C]
+theorem eval_natCast {n : ℕ} : (n : R[X]).eval x = n := by simp only [← C_eq_natCast, eval_C]
 
 @[simp]
 lemma eval_ofNat (n : ℕ) [n.AtLeastTwo] (a : R) :
@@ -589,10 +589,10 @@ protected theorem map_sum {ι : Type*} (g : ι → R[X]) (s : Finset ι) :
 theorem map_comp (p q : R[X]) : map f (p.comp q) = (map f p).comp (map f q) :=
   Polynomial.induction_on p (by simp)
     (by
-      simp +contextual [Polynomial.map_add, add_comp, forall_const,
+      simp +contextual only [Polynomial.map_add, add_comp, forall_const,
         imp_true_iff])
     (by
-      simp +contextual [pow_succ, ← mul_assoc, comp, forall_const,
+      simp +contextual only [pow_succ, ← mul_assoc, comp, forall_const,
         eval₂_mul_X, imp_true_iff, map_X, Polynomial.map_mul])
 
 theorem eval_X_pow {x : R} (n : ℕ) : (X ^ n : R[X]).eval x = x ^ n := by
@@ -747,7 +747,7 @@ protected theorem map_neg {S} [Ring S] (f : R →+* S) : (-p).map f = -p.map f :
 
 @[simp]
 theorem eval_intCast {n : ℤ} {x : R} : (n : R[X]).eval x = n := by
-  simp [← C_eq_intCast, eval_C]
+  simp only [← C_eq_intCast, eval_C]
 
 @[simp]
 theorem eval₂_neg {S} [Ring S] (f : R →+* S) {x : S} : (-p).eval₂ f x = -p.eval₂ f x := by

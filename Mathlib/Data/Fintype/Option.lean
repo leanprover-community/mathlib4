@@ -83,7 +83,7 @@ def truncRecEmptyOption {P : Type u → Sort v} (of_equiv : ∀ {α β}, α ≃ 
   induction n with
   | zero =>
     have : card PEmpty = card (ULift (Fin 0)) := by
-      simp [card_fin, card_pempty, card_ulift]
+      simp
     apply Trunc.bind (truncEquivOfCardEq this)
     intro e
     apply Trunc.mk

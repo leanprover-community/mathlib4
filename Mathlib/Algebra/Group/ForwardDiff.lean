@@ -193,7 +193,7 @@ lemma fwdDiff_iter_choose_zero (m n : ℕ) :
     simp_rw [hmn.ne', ite_false, (by ring : m + k + 1 = k + 1 + m), iterate_add_apply,
       add_zero m ▸ fwdDiff_iter_choose 0 m, choose_zero_right, iterate_one, cast_one, fwdDiff_const,
       fwdDiff_iter_eq_sum_shift, smul_zero, sum_const_zero]
-  · simp [ite_true, add_zero m ▸ fwdDiff_iter_choose 0 m, choose_zero_right, cast_one]
+  · simp [add_zero m ▸ fwdDiff_iter_choose 0 m, cast_one]
   · rcases Nat.exists_eq_add_of_lt hnm with ⟨k, rfl⟩
     simp_rw [hnm.ne, ite_false, add_assoc n k 1, fwdDiff_iter_choose, choose_zero_succ, cast_zero]
 

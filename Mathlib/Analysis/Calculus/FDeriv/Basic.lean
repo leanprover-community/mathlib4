@@ -494,7 +494,7 @@ theorem DifferentiableOn.mono (h : DifferentiableOn 𝕜 f t) (st : s ⊆ t) : D
   fun x hx => (h x (st hx)).mono st
 
 theorem differentiableOn_univ : DifferentiableOn 𝕜 f univ ↔ Differentiable 𝕜 f := by
-  simp [DifferentiableOn, Differentiable, differentiableWithinAt_univ, mem_univ,
+  simp only [DifferentiableOn, Differentiable, differentiableWithinAt_univ, mem_univ,
     forall_true_left]
 
 @[fun_prop]

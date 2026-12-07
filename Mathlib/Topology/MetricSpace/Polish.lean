@@ -285,7 +285,7 @@ theorem range_gδEmbedding (hUo : ∀ i, IsOpen (U i)) :
   ext q
   refine ⟨?_, fun h ↦ ?_⟩
   · rintro ⟨x, rfl⟩ i
-    simp [gδEmbedding, ENNReal.coe_toNNReal (inv_infEDist_compl_ne_top hUo x i)]
+    simp only [gδEmbedding, ENNReal.coe_toNNReal (inv_infEDist_compl_ne_top hUo x i)]
   · have hmem (i : ι) : q.1 ∈ U i := by
       by_contra hq
       simpa [infEDist_zero_of_mem (mem_compl hq)] using h i

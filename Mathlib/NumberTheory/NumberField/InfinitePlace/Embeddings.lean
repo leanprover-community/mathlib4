@@ -205,7 +205,7 @@ theorem involutive_conjugate :
 theorem conjugate_coe_eq (φ : K →+* ℂ) (x : K) : (conjugate φ) x = conj (φ x) := rfl
 
 theorem place_conjugate (φ : K →+* ℂ) : place (conjugate φ) = place φ := by
-  ext; simp [place_apply, norm_conj, conjugate_coe_eq]
+  ext; simp [place_apply, conjugate_coe_eq]
 
 /-- An embedding into `ℂ` is real if it is fixed by complex conjugation. -/
 abbrev IsReal (φ : K →+* ℂ) : Prop := IsSelfAdjoint φ
@@ -221,9 +221,9 @@ def IsReal.embedding {φ : K →+* ℂ} (hφ : IsReal φ) : K →+* ℝ where
   map_one' := by simp [map_one, one_re]
   map_mul' := by
     simp [Complex.conj_eq_iff_im.mp congr($hφ _), map_mul, mul_re,
-      mul_zero, tsub_zero, forall_const]
+      mul_zero]
   map_zero' := by simp [map_zero, zero_re]
-  map_add' := by simp [map_add, add_re, forall_const]
+  map_add' := by simp [map_add, add_re]
 
 @[simp]
 theorem IsReal.coe_embedding_apply {φ : K →+* ℂ} (hφ : IsReal φ) (x : K) :

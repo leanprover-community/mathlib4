@@ -267,7 +267,7 @@ theorem integral_sesq_fourierIntegral_eq_neg_flip
     congr with x
     congr with ξ
     rw [← smul_one_smul ℂ _ (f x), ← smul_one_smul ℂ _ (g ξ)]
-    simp [map_smulₛₗ, ContinuousLinearMap.flip_apply, LinearMap.flip_apply, RingHom.id_apply,
+    simp [map_smulₛₗ, ContinuousLinearMap.flip_apply, LinearMap.flip_apply,
       Circle.smul_def, smul_eq_mul, mul_one, ← Circle.coe_inv_eq_conj, AddChar.map_neg_eq_inv,
       inv_inv]
   _ = ∫ x, (∫ ξ, M (f x) (e (-(-L.flip ξ) x) • g ξ) ∂ν) ∂μ := by
@@ -454,7 +454,7 @@ lemma fourierInv_eq' (f : V → E) (w : V) :
 
 lemma fourier_comp_linearIsometry (A : W ≃ₗᵢ[ℝ] V) (f : V → E) (w : W) :
     𝓕 (f ∘ A) w = (𝓕 f) (A w) := by
-  simp [fourier_eq, ← A.inner_map_map, Function.comp_apply,
+  simp only [fourier_eq, ← A.inner_map_map, Function.comp_apply,
     ← MeasurePreserving.integral_comp A.measurePreserving A.toHomeomorph.measurableEmbedding]
 
 lemma fourierInv_eq_fourier_neg (f : V → E) (w : V) :

@@ -145,7 +145,7 @@ theorem norm_sub_eq_lintegral (f g : α →₁[μ] β) : ‖f - g‖ = (∫⁻ x
   congr 1
   rw [lintegral_congr_ae]
   filter_upwards [Lp.coeFn_sub f g] with _ ha
-  simp [ha, Pi.sub_apply]
+  simp only [ha, Pi.sub_apply]
 
 theorem ofReal_norm_eq_lintegral (f : α →₁[μ] β) : ENNReal.ofReal ‖f‖ = ∫⁻ x, ‖f x‖ₑ ∂μ := by
   rw [norm_def, ENNReal.ofReal_toReal]
@@ -159,7 +159,7 @@ theorem ofReal_norm_sub_eq_lintegral (f g : α →₁[μ] β) :
   simp_rw [ofReal_norm_eq_lintegral, ← edist_zero_right]
   apply lintegral_congr_ae
   filter_upwards [Lp.coeFn_sub f g] with _ ha
-  simp [ha, Pi.sub_apply]
+  simp only [ha, Pi.sub_apply]
 
 end L1
 

@@ -39,7 +39,7 @@ lemma summable_indicator_mod_iff_summable {R : Type*} [AddCommGroup R] [Topologi
     Summable ({n : ℕ | (n : ZMod m) = k}.indicator f) ↔ Summable fun n ↦ f (m * n + k) := by
   trans Summable ({n : ℕ | (n : ZMod m) = k ∧ k ≤ n}.indicator f)
   · rw [← (finite_lt_nat k).summable_compl_iff (f := {n : ℕ | (n : ZMod m) = k}.indicator f)]
-    simp [summable_subtype_iff_indicator, indicator_indicator, inter_comm, ofPred_and,
+    simp only [summable_subtype_iff_indicator, indicator_indicator, inter_comm, ofPred_and,
       compl_ofPred, not_lt]
   · let g : ℕ → ℕ := fun n ↦ m * n + k
     have hg : Function.Injective g := fun m n hmn ↦ by simpa [g, hm.ne] using hmn
@@ -48,7 +48,7 @@ lemma summable_indicator_mod_iff_summable {R : Type*} [AddCommGroup R] [Topologi
       contrapose! hn
       exact (Nat.range_mul_add m k).symm ▸ mem_of_indicator_ne_zero hn
     convert (Function.Injective.summable_iff hg hg').symm
-    simp [Function.comp_apply, mem_ofPred_eq, Nat.cast_add, Nat.cast_mul, CharP.cast_eq_zero,
+    simp only [Function.comp_apply, mem_ofPred_eq, Nat.cast_add, Nat.cast_mul, CharP.cast_eq_zero,
       zero_mul, zero_add, le_add_iff_nonneg_left, zero_le, and_self, indicator_of_mem, g]
 
 /-- If `f : ℕ → ℝ` is decreasing and has a negative term, then `f` is not summable. -/

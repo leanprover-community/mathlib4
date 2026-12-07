@@ -141,7 +141,7 @@ theorem of_sdiff_of_sdiff_eq_zero {A B : Set α} (hA : MeasurableSet A) (hB : Me
     (h' : v (B \ A) = 0) : v (A \ B) + v B = v A := by
   symm
   calc
-    v A = v (A \ B ∪ A ∩ B) := by simp [Set.sdiff_union_inter]
+    v A = v (A \ B ∪ A ∩ B) := by simp
     _ = v (A \ B) + v (A ∩ B) := by
       rw [of_union]
       · rw [disjoint_comm]

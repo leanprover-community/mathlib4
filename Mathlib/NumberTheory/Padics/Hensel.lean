@@ -195,7 +195,7 @@ private theorem calc_deriv_dist {z z' z1 : ℤ_[p]} (hz' : z' = z - z1)
     ‖F.derivative.aeval z' - F.derivative.aeval z‖ < ‖F.derivative.aeval a‖ :=
   calc
     ‖F.derivative.aeval z' - F.derivative.aeval z‖ ≤ ‖z' - z‖ := padic_polynomial_dist _ _ _
-    _ = ‖z1‖ := by simp [sub_eq_add_neg, add_assoc, hz', add_add_neg_cancel'_right, norm_neg]
+    _ = ‖z1‖ := by simp [sub_eq_add_neg, add_assoc, hz', norm_neg]
     _ = ‖F.aeval z‖ / ‖F.derivative.aeval a‖ := hz1
     _ ≤ ‖F.derivative.aeval a‖ ^ 2 * T ^ 2 ^ n / ‖F.derivative.aeval a‖ := by
       gcongr

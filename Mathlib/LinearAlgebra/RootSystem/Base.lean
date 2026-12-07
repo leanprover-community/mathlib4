@@ -580,7 +580,7 @@ lemma height_reflectionPerm_self (i : ι) :
   let := P.indexNeg
   obtain ⟨f, hf₀, hf₁, hf₂⟩ := b.exists_root_eq_sum_int i
   have hf₃ : P.root (-i) = ∑ j ∈ b.support, (-f) j • P.root j := by simpa
-  simp [height_eq_sum hf₂, height_eq_sum hf₃, Pi.neg_apply, Finset.sum_neg_distrib]
+  simp only [height_eq_sum hf₂, height_eq_sum hf₃, Pi.neg_apply, Finset.sum_neg_distrib]
 
 variable {b} in
 lemma height_one_of_mem_support {i : ι} (hi : i ∈ b.support) :

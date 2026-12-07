@@ -67,7 +67,7 @@ variable (E)
 theorem closedBall_rpow_sub_one_eq_empty_aux {r t : ℝ} (hr : 0 < r) (ht : 1 < t) :
     Metric.closedBall (0 : E) (t ^ (-r⁻¹) - 1) = ∅ := by
   rw [Metric.closedBall_eq_empty, sub_neg]
-  exact Real.rpow_lt_one_of_one_lt_of_neg ht (by simp [hr, Right.neg_neg_iff, inv_pos])
+  exact Real.rpow_lt_one_of_one_lt_of_neg ht (by simp [hr, inv_pos])
 
 variable [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {E}

@@ -97,7 +97,7 @@ theorem bell_mul_eq (m : Multiset ℕ) :
     simp only [Finset.mem_erase, ne_eq, mem_toFinset] at hx
     simp [ne_eq, hx.1, not_false_eq_true]
   · rw [Finset.sum_multiset_count]
-    simp [smul_eq_mul, mul_comm]
+    simp [mul_comm]
 
 theorem bell_eq (m : Multiset ℕ) :
     m.bell = m.sum ! / ((m.map fun j ↦ j !).prod * ∏ j ∈ m.toFinset.erase 0, (m.count j)!) := by
@@ -171,8 +171,8 @@ theorem uniformBell_one_left (n : ℕ) : uniformBell 1 n = 1 := by
     zero_add, choose_self]
 
 theorem uniformBell_one_right (m : ℕ) : uniformBell m 1 = 1 := by
-  simp [uniformBell_eq, mul_one, add_tsub_cancel_right, le_refl,
-    tsub_eq_zero_of_le, choose_zero_right, Finset.prod_const_one]
+  simp [uniformBell_eq, mul_one, add_tsub_cancel_right,
+    choose_zero_right, Finset.prod_const_one]
 
 theorem uniformBell_mul_eq (m : ℕ) {n : ℕ} (hn : n ≠ 0) :
     uniformBell m n * n ! ^ m * m ! = (m * n)! := by

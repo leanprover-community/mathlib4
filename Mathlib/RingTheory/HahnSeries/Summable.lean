@@ -629,7 +629,7 @@ def embDomain (s : SummableFamily Γ R α) (f : α ↪ β) : SummableFamily Γ R
         by_cases hb : b ∈ Set.range f
         · simp only [Ne, Set.mem_ofPred_eq, dite_eq_left hb] at h
           exact ⟨Classical.choose hb, h, Classical.choose_spec hb⟩
-        · simp [Ne, Set.mem_ofPred_eq, dite_eq_right hb, coeff_zero, not_true_eq_false] at h)
+        · simp only [Ne, Set.mem_ofPred_eq, dite_eq_right hb, coeff_zero, not_true_eq_false] at h)
 
 variable (s : SummableFamily Γ R α) (f : α ↪ β) {a : α} {b : β}
 

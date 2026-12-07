@@ -264,7 +264,7 @@ theorem monic_of_degree_le (n : ℕ) (pn : p.degree ≤ n) (p1 : p.coeff n = 1) 
 theorem leadingCoeff_add_of_degree_lt (h : degree p < degree q) :
     leadingCoeff (p + q) = leadingCoeff q := by
   have : coeff p (natDegree q) = 0 := coeff_natDegree_eq_zero_of_degree_lt h
-  simp [leadingCoeff, natDegree_eq_of_degree_eq (degree_add_eq_right_of_degree_lt h), this,
+  simp only [leadingCoeff, natDegree_eq_of_degree_eq (degree_add_eq_right_of_degree_lt h), this,
     coeff_add, zero_add]
 
 theorem leadingCoeff_add_of_degree_lt' (h : degree q < degree p) :
@@ -278,7 +278,7 @@ theorem leadingCoeff_add_of_degree_eq (h : degree p = degree q)
   have : natDegree (p + q) = natDegree p := by
     apply natDegree_eq_of_degree_eq
     rw [degree_add_eq_of_leadingCoeff_add_ne_zero hlc, h, max_self]
-  simp [leadingCoeff, this, natDegree_eq_of_degree_eq h, coeff_add]
+  simp only [leadingCoeff, this, natDegree_eq_of_degree_eq h, coeff_add]
 
 @[simp]
 theorem coeff_mul_degree_add_degree (p q : R[X]) :

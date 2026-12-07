@@ -311,7 +311,7 @@ variable (σ₁₂ σ₂₃ E F G E' F' G')
 Do not use: use instead the version `compSL` which outputs a continuous semibilinear map. -/
 def compSLₗ : (F' →SL[σ₂₃] G') →ₗ[𝕜₃] (E' →SL[σ₁₂] F') →ₛₗ[σ₂₃] E' →SL[σ₁₃] G' :=
   LinearMap.mk₂'ₛₗ (RingHom.id 𝕜₃) σ₂₃ comp add_comp smul_comp comp_add
-    fun c f g => by ext; simp [map_smulₛₗ, comp_apply, smul_apply]
+    fun c f g => by ext; simp [comp_apply, smul_apply]
 
 private lemma exists_eq_compSLₗ :
     ∃ g : (F' →SL[σ₂₃] G') →L[𝕜₃] (E' →SL[σ₁₂] F') →SL[σ₂₃] E' →SL[σ₁₃] G',

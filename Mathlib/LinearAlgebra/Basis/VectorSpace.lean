@@ -208,7 +208,7 @@ theorem nonzero_span_atom (v : V) (hv : v ≠ 0) : IsAtom (span K {v} : Submodul
     rcases h with ⟨s, ⟨hs, hz⟩⟩
     rcases mem_span_singleton.1 (hT.1 hs) with ⟨a, rfl⟩
     rcases eq_or_ne a 0 with rfl | h
-    · simp [zero_smul, ne_eq, not_true] at hz
+    · simp [zero_smul, ne_eq] at hz
     · rwa [T.smul_mem_iff h] at hs
 
 /-- The atoms of the lattice of submodules of a module over a division ring are the

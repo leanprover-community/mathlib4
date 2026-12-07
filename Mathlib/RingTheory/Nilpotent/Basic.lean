@@ -144,7 +144,7 @@ theorem add_pow_eq_zero_of_add_le_succ_of_pow_eq_zero (h_comm : Commute x y) {m 
   rw [h_comm.add_pow']
   apply Finset.sum_eq_zero
   rintro ⟨i, j⟩ hij
-  suffices x ^ i * y ^ j = 0 by simp [this, nsmul_eq_mul, mul_zero]
+  suffices x ^ i * y ^ j = 0 by simp [this]
   by_cases hi : m ≤ i
   · rw [pow_eq_zero_of_le hi hx, zero_mul]
   rw [pow_eq_zero_of_le ?_ hy, mul_zero]

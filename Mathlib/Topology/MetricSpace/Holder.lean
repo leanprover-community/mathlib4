@@ -67,7 +67,7 @@ theorem Set.Subsingleton.holderOnWith {s : Set X} (hs : s.Subsingleton) (C r : �
   hs.induction_on (holderOnWith_empty C r f) (holderOnWith_singleton C r f)
 
 theorem holderOnWith_univ {C r : ℝ≥0} {f : X → Y} : HolderOnWith C r f univ ↔ HolderWith C r f := by
-  simp [HolderOnWith, HolderWith, mem_univ, true_imp_iff]
+  simp [HolderOnWith, HolderWith, mem_univ]
 
 @[simp]
 theorem holderOnWith_one {C : ℝ≥0} {f : X → Y} {s : Set X} :
@@ -404,7 +404,7 @@ lemma holderWith_zero_iff : HolderWith 0 r f ↔ ∀ x₁ x₂, f x₁ = f x₂ 
   · specialize h x₁ x₂
     simp [ENNReal.coe_zero, zero_mul, nonpos_iff_eq_zero, edist_eq_zero] at h
     assumption
-  · simp [edist_self, ENNReal.coe_zero, zero_mul, le_refl]
+  · simp [edist_self, ENNReal.coe_zero, zero_mul]
 
 end Metric
 

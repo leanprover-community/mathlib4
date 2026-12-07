@@ -49,7 +49,7 @@ lemma Algebra.trace_quotient_mk [IsLocalRing R] (x : S) :
   congr 1
   ext i j
   simp [leftMulMatrix_apply, coe_lmul_eq_mul, LinearMap.toMatrix_apply,
-    basisQuotient_apply, LinearMap.mul_apply', Matrix.map_apply, ← map_mul,
+    basisQuotient_apply, Matrix.map_apply, ← map_mul,
     basisQuotient_repr]
 
 end IsLocalRing

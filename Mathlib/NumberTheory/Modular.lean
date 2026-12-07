@@ -191,7 +191,7 @@ theorem tendsto_lcRow0 {cd : Fin 2 → ℤ} (hcd : IsCoprime (cd 0) (cd 1)) :
   have hmB : Continuous mB := by
     refine continuous_matrix ?_
     simp [mB, Fin.forall_fin_two, continuous_const, continuous_id', of_apply, cons_val_zero,
-      cons_val_one, and_self_iff]
+      cons_val_one]
   refine Filter.Tendsto.of_tendsto_comp ?_ (comap_cocompact_le hmB)
   let f₁ : SL(2, ℤ) → Matrix (Fin 2) (Fin 2) ℝ := fun g =>
     Matrix.map (↑g : Matrix _ _ ℤ) ((↑) : ℤ → ℝ)
@@ -649,7 +649,7 @@ private lemma serreTheorem_im_eq (hz : z ∈ 𝒟) (hg : g • z ∈ 𝒟) : (g 
   rcases hc with hc | hc
   · rcases cases_c_zero hz hg hc with h | h | h | h <;>
     rcases h with ⟨(rfl | rfl), -⟩ <;>
-    simp [← zpow_neg_one, im_T_zpow_smul, im_T_smul, one_smul, SL_neg_smul]
+    simp only [← zpow_neg_one, im_T_zpow_smul, im_T_smul, one_smul, SL_neg_smul]
   · rw [im_smul_eq_div_normSq, div_eq_iff (normSq_denom_pos _ z.im_ne_zero).ne',
     eq_comm, mul_eq_left₀ z.im_ne_zero]
     rcases Int.abs_le_one_iff.mp (cases_d_of_c_eq_one hz hden hc) with hd | hd | hd
@@ -970,7 +970,7 @@ lemma exists_one_half_le_im_smul_and_norm_denom_le (τ : ℍ) :
     ∃ γ : SL(2, ℤ), 1 / 2 ≤ im (γ • τ) ∧ ‖denom γ τ‖ ≤ 1 := by
   rcases le_total (1 / 2) τ.im with h | h
   · exact ⟨1, (one_smul SL(2, ℤ) τ).symm ▸ h, by
-      simp [map_one, denom_one, norm_one, le_refl]⟩
+      simp [map_one, denom_one, norm_one]⟩
   · refine (exists_one_half_le_im_smul τ).imp (fun γ hγ ↦ ⟨hγ, ?_⟩)
     have h1 : τ.im ≤ (γ • τ).im := h.trans hγ
     rw [im_smul_eq_div_normSq, le_div_iff₀ (normSq_denom_pos γ τ.im_ne_zero),

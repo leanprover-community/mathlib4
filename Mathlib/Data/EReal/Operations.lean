@@ -128,7 +128,7 @@ lemma toENNReal_add_le {x y : EReal} : (x + y).toENNReal ≤ x.toENNReal + y.toE
 theorem addLECancellable_coe (x : ℝ) : AddLECancellable (x : EReal)
   | _, ⊤, _ => le_top
   | ⊥, _, _ => bot_le
-  | ⊤, (z : ℝ), h => by simp [coe_add_top, ← coe_add, top_le_iff, coe_ne_top] at h
+  | ⊤, (z : ℝ), h => by simp [← coe_add, top_le_iff, coe_ne_top] at h
   | _, ⊥, h => by simpa using h
   | (y : ℝ), (z : ℝ), h => by
     simpa only [← coe_add, EReal.coe_le_coe_iff, add_le_add_iff_left] using h

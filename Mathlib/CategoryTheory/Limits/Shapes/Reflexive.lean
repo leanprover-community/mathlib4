@@ -613,7 +613,7 @@ lemma ι_reflexiveCoequalizerIsoCoequalizer_hom :
 lemma π_reflexiveCoequalizerIsoCoequalizer_inv :
     coequalizer.π _ _ ≫ (reflexiveCoequalizerIsoCoequalizer F).inv = colimit.ι F _ := by
   rw [reflexiveCoequalizerIsoCoequalizer]
-  simp [colimit.comp_coconePointUniqueUpToIso_inv,
+  simp only [colimit.comp_coconePointUniqueUpToIso_inv,
     Cofork.ofπ_ι_app, ReflexiveCofork.π, colimit.cocone_ι]
 
 end

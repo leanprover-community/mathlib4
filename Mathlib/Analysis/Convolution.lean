@@ -119,7 +119,7 @@ theorem convolution_integrand_bound_right_of_le_of_subset {C : ℝ} (hC : ∀ i,
       refine mt (fun hxt => hu ?_) ht
       refine ⟨_, Set.neg_mem_neg.mpr (subset_closure hxt), _, hx, ?_⟩
       simp [neg_sub, sub_add_cancel]
-    simp [notMem_support.mp this, (L _).map_zero, norm_zero, le_rfl]
+    simp [notMem_support.mp this, (L _).map_zero, norm_zero]
 
 theorem _root_.HasCompactSupport.convolution_integrand_bound_right_of_subset
     (hcg : HasCompactSupport g) (hg : Continuous g)
@@ -435,7 +435,7 @@ section Group
 variable {L} [AddGroup G]
 
 theorem smul_convolution [SMulCommClass ℝ 𝕜 F] {y : 𝕜} : y • f ⋆[L, μ] g = y • (f ⋆[L, μ] g) := by
-  ext; simp [Pi.smul_apply, convolution_def, ← integral_smul, L.map_smul₂]
+  ext; simp [Pi.smul_apply, convolution_def, ← integral_smul]
 
 theorem convolution_smul [SMulCommClass ℝ 𝕜 F] {y : 𝕜} : f ⋆[L, μ] y • g = y • (f ⋆[L, μ] g) := by
   ext; simp [Pi.smul_apply, convolution_def, ← integral_smul, (L _).map_smul]
@@ -463,7 +463,7 @@ theorem ConvolutionExists.distrib_add (hfg : ConvolutionExists f g L μ)
 theorem ConvolutionExistsAt.add_distrib {x : G} (hfg : ConvolutionExistsAt f g x L μ)
     (hfg' : ConvolutionExistsAt f' g x L μ) :
     ((f + f') ⋆[L, μ] g) x = (f ⋆[L, μ] g) x + (f' ⋆[L, μ] g) x := by
-  simp [convolution_def, L.map_add₂, Pi.add_apply, integral_add hfg hfg']
+  simp [convolution_def, Pi.add_apply, integral_add hfg hfg']
 
 theorem ConvolutionExists.add_distrib (hfg : ConvolutionExists f g L μ)
     (hfg' : ConvolutionExists f' g L μ) : (f + f') ⋆[L, μ] g = f ⋆[L, μ] g + f' ⋆[L, μ] g := by
@@ -637,7 +637,7 @@ theorem continuousOn_convolution_right_with_param_comp {s : Set P} {v : P → G}
   apply
     (continuousOn_convolution_right_with_param L hk hgs hf hg).comp (continuousOn_id.prodMk hv)
   intro x hx
-  simp [hx, prodMk_mem_set_prod_eq, mem_univ, and_self_iff, _root_.id]
+  simp [hx, mem_univ, _root_.id]
 
 /-- The convolution is continuous if one function is locally integrable and the other has compact
 support and is continuous. -/

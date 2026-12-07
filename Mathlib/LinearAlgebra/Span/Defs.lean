@@ -113,7 +113,7 @@ lemma coe_span_eq_self [SetLike S M] [AddSubmonoidClass S M] [SMulMemClass S R M
 theorem span_insert_zero : span R (insert (0 : M) s) = span R s := by
   refine le_antisymm ?_ (Submodule.span_mono (Set.subset_insert 0 s))
   rw [span_le, Set.insert_subset_iff]
-  exact ⟨by simp [SetLike.mem_coe, Submodule.zero_mem], Submodule.subset_span⟩
+  exact ⟨by simp [SetLike.mem_coe], Submodule.subset_span⟩
 
 @[simp]
 lemma span_sdiff_singleton_zero : span R (s \ {0}) = span R s := by
@@ -365,7 +365,7 @@ theorem mem_iSup_of_directed {ι} [Nonempty ι] (S : ι → Submodule R M) (H : 
 theorem mem_sSup_of_directed {s : Set (Submodule R M)} {z} (hs : s.Nonempty)
     (hdir : DirectedOn (· ≤ ·) s) : z ∈ sSup s ↔ ∃ y ∈ s, z ∈ y := by
   have : Nonempty s := hs.to_subtype
-  simp [sSup_eq_iSup', mem_iSup_of_directed _ hdir.directed_val, SetCoe.exists,
+  simp [sSup_eq_iSup', mem_iSup_of_directed _ hdir.directed_val,
     exists_prop]
 
 @[norm_cast, simp]

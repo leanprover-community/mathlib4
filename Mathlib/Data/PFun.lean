@@ -617,7 +617,7 @@ theorem prodLift_apply (f : α →. β) (g : α →. γ) (x : α) :
 theorem mem_prodLift {f : α →. β} {g : α →. γ} {x : α} {y : β × γ} :
     y ∈ f.prodLift g x ↔ y.1 ∈ f x ∧ y.2 ∈ g x := by
   trans ∃ hp hq, (f x).get hp = y.1 ∧ (g x).get hq = y.2
-  · simp [prodLift, Part.mem_mk_iff, And.exists, Prod.ext_iff]
+  · simp only [prodLift, Part.mem_mk_iff, And.exists, Prod.ext_iff]
   · simp [exists_and_left, exists_and_right, Membership.mem, Part.Mem]
 
 /-- Product of partial functions. -/
@@ -641,7 +641,7 @@ theorem prodMap_apply (f : α →. γ) (g : β →. δ) (x : α × β) :
 theorem mem_prodMap {f : α →. γ} {g : β →. δ} {x : α × β} {y : γ × δ} :
     y ∈ f.prodMap g x ↔ y.1 ∈ f x.1 ∧ y.2 ∈ g x.2 := by
   trans ∃ hp hq, (f x.1).get hp = y.1 ∧ (g x.2).get hq = y.2
-  · simp [prodMap, Part.mem_mk_iff, And.exists, Prod.ext_iff]
+  · simp only [prodMap, Part.mem_mk_iff, And.exists, Prod.ext_iff]
   · simp [exists_and_left, exists_and_right, Membership.mem, Part.Mem]
 
 set_option backward.isDefEq.respectTransparency false in

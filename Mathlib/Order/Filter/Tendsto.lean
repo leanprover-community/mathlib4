@@ -52,7 +52,7 @@ theorem Tendsto.eventually {f : α → β} {l₁ : Filter α} {l₂ : Filter β}
 
 theorem not_tendsto_iff_exists_frequently_notMem {f : α → β} {l₁ : Filter α} {l₂ : Filter β} :
     ¬Tendsto f l₁ l₂ ↔ ∃ s ∈ l₂, ∃ᶠ x in l₁, f x ∉ s := by
-  simp [tendsto_iff_forall_eventually_mem, not_forall, exists_prop, not_eventually]
+  simp [tendsto_iff_forall_eventually_mem, not_forall, not_eventually]
 
 theorem Tendsto.frequently {f : α → β} {l₁ : Filter α} {l₂ : Filter β} {p : β → Prop}
     (hf : Tendsto f l₁ l₂) (h : ∃ᶠ x in l₁, p (f x)) : ∃ᶠ y in l₂, p y :=
@@ -233,7 +233,7 @@ theorem tendsto_iSup_iSup {f : α → β} {x : ι → Filter α} {y : ι → Fil
 
 @[simp] theorem tendsto_principal {f : α → β} {l : Filter α} {s : Set β} :
     Tendsto f l (𝓟 s) ↔ ∀ᶠ a in l, f a ∈ s := by
-  simp [Tendsto, le_principal_iff, mem_map', Filter.Eventually]
+  simp only [Tendsto, le_principal_iff, mem_map', Filter.Eventually]
 
 theorem tendsto_principal_principal {f : α → β} {s : Set α} {t : Set β} :
     Tendsto f (𝓟 s) (𝓟 t) ↔ ∀ a ∈ s, f a ∈ t := by
@@ -241,7 +241,7 @@ theorem tendsto_principal_principal {f : α → β} {s : Set α} {t : Set β} :
 
 @[simp] theorem tendsto_pure {f : α → β} {a : Filter α} {b : β} :
     Tendsto f a (pure b) ↔ ∀ᶠ x in a, f x = b := by
-  simp [Tendsto, le_pure_iff, mem_map', mem_singleton_iff, Filter.Eventually]
+  simp only [Tendsto, le_pure_iff, mem_map', mem_singleton_iff, Filter.Eventually]
 
 theorem tendsto_pure_pure (f : α → β) (a : α) : Tendsto f (pure a) (pure (f a)) :=
   tendsto_pure.2 rfl
@@ -259,7 +259,7 @@ theorem tendsto_pure_left {f : α → β} {a : α} {l : Filter β} :
 @[simp]
 theorem map_inf_principal_preimage {f : α → β} {s : Set β} {l : Filter α} :
     map f (l ⊓ 𝓟 (f ⁻¹' s)) = map f l ⊓ 𝓟 s :=
-  Filter.ext fun t => by simp [mem_map', mem_inf_principal, mem_ofPred_eq, mem_preimage]
+  Filter.ext fun t => by simp [mem_inf_principal, mem_preimage]
 
 /-- If two filters are disjoint, then a function cannot tend to both of them along a non-trivial
 filter. -/

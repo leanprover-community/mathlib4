@@ -157,7 +157,7 @@ theorem t2_separation_compact_nhds [LocallyCompactSpace X] [T2Space X] {x y : X}
 
 theorem t2_iff_ultrafilter :
     T2Space X ↔ ∀ {x y : X} (f : Ultrafilter X), ↑f ≤ 𝓝 x → ↑f ≤ 𝓝 y → x = y :=
-  t2_iff_nhds.trans <| by simp [← exists_ultrafilter_iff, and_imp, le_inf_iff, exists_imp]
+  t2_iff_nhds.trans <| by simp [← exists_ultrafilter_iff, and_imp, le_inf_iff]
 
 theorem t2_iff_isClosed_diagonal : T2Space X ↔ IsClosed (diagonal X) := by
   simp [t2Space_iff_disjoint_nhds, ← isOpen_compl_iff, isOpen_iff_mem_nhds, Prod.forall,

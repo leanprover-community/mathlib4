@@ -172,7 +172,7 @@ lemma hasFDerivWithinAt_tangentCoordChange {x y z : M}
 lemma continuousOn_tangentCoordChange (x y : M) : ContinuousOn (tangentCoordChange I x y)
     ((extChartAt I x).source ∩ (extChartAt I y).source) := by
   convert (tangentBundleCore I M).continuousOn_coordChange (achart H x) (achart H y) <;>
-  simp [tangentBundleCore_baseSet, coe_achart, ← extChartAt_source I]
+  simp only [tangentBundleCore_baseSet, coe_achart, ← extChartAt_source I]
 
 end tangentCoordChange
 

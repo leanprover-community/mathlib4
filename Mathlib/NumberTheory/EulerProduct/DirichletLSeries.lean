@@ -184,7 +184,7 @@ lemma DirichletCharacter.LSeries_changeLevel {M N : ℕ} [NeZero N]
     simp only [Set.mulIndicator_apply, Set.mem_ofPred_eq, Finset.mem_coe, Nat.mem_primeFactors,
       ne_eq, mul_ite, mul_one]
     by_cases h : p.Prime; swap
-    · simp [h, false_and, ite_false]
+    · simp [h, false_and]
     simp only [h, true_and, ite_true]
     by_cases hp' : p ∣ N; swap
     · simp only [hp', false_and, ↓reduceIte, inv_inj, sub_right_inj, mul_eq_mul_right_iff,

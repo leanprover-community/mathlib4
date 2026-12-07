@@ -149,7 +149,7 @@ instance : CommMonoidWithZero EReal :=
   { (inferInstance : MulZeroOneClass EReal) with
     mul_assoc := fun x y z => by
       rw [← sign_eq_and_abs_eq_iff_eq]
-      simp [mul_assoc, abs_mul, sign_mul, and_self_iff]
+      simp [mul_assoc, abs_mul, sign_mul]
     mul_comm := EReal.mul_comm }
 
 instance : PosMulMono EReal := posMulMono_iff_covariant_pos.2 <| .mk <| by

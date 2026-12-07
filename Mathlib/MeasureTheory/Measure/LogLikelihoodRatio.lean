@@ -48,7 +48,7 @@ lemma exp_llr (μ ν : Measure α) [SigmaFinite μ] :
       =ᵐ[ν] fun x ↦ if μ.rnDeriv ν x = 0 then 1 else (μ.rnDeriv ν x).toReal := by
   filter_upwards [Measure.rnDeriv_lt_top μ ν] with x hx
   by_cases h_zero : μ.rnDeriv ν x = 0
-  · simp [llr, h_zero, ENNReal.toReal_zero, log_zero, exp_zero, ite_true]
+  · simp [llr, h_zero, ENNReal.toReal_zero, log_zero, exp_zero]
   · rw [llr, exp_log, ite_eq_right h_zero]
     exact ENNReal.toReal_pos h_zero hx.ne
 

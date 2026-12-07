@@ -1135,7 +1135,7 @@ lemma height_enat (n : ℕ∞) : height n = n := by
 @[simp]
 lemma coheight_coe_enat (n : ℕ) : coheight (n : ℕ∞) = ⊤ := by
   apply (coheight_coe_withTop _).trans
-  simp [coheight_nat, top_add]
+  simp [top_add]
 
 end calculations
 

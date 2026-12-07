@@ -55,7 +55,7 @@ theorem decomposition_Q (n q : ℕ) :
       ∑ i : Fin (n + 1) with i.val < q, (P i).f (n + 1) ≫ X.δ i.rev.succ ≫ X.σ (Fin.rev i) := by
   induction q with
   | zero =>
-    simp [Q_zero, HomologicalComplex.zero_f_apply, Nat.not_lt_zero,
+    simp [Q_zero,
       Finset.filter_false, Finset.sum_empty]
   | succ q hq =>
     by_cases! hqn : n < q

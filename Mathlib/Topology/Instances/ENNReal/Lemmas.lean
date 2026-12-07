@@ -410,11 +410,11 @@ protected theorem continuous_pow (n : ℕ) : Continuous fun a : ℝ≥0∞ => a 
     simp_rw [pow_add, pow_one, continuous_iff_continuousAt]
     intro x
     refine ENNReal.Tendsto.mul (IH.tendsto _) ?_ tendsto_id ?_ <;> by_cases H : x = 0
-    · simp [H, zero_ne_top, Ne, or_true, not_false_iff]
+    · simp [H, zero_ne_top, Ne, or_true]
     · exact Or.inl fun h => H (eq_zero_of_pow_eq_zero h)
-    · simp [H, pow_eq_top_iff, zero_ne_top, false_or, not_true, Ne,
-        not_false_iff, false_and]
-    · simp [H, true_or, Ne, not_false_iff]
+    · simp [H, pow_eq_top_iff, zero_ne_top, Ne,
+        false_and]
+    · simp [H, true_or, Ne]
 
 theorem continuousOn_sub :
     ContinuousOn (fun p : ℝ≥0∞ × ℝ≥0∞ => p.fst - p.snd) { p : ℝ≥0∞ × ℝ≥0∞ | p ≠ ⟨∞, ∞⟩ } := by
@@ -426,7 +426,7 @@ theorem continuousOn_sub :
 theorem continuous_sub_left {a : ℝ≥0∞} (a_ne_top : a ≠ ∞) : Continuous (a - ·) := by
   change Continuous (Function.uncurry Sub.sub ∘ (a, ·))
   refine continuousOn_sub.comp_continuous (.prodMk_right a) fun x => ?_
-  simp [a_ne_top, Ne, mem_ofPred_eq, Prod.mk_inj, false_and, not_false_iff]
+  simp [a_ne_top, Ne, mem_ofPred_eq, false_and]
 
 theorem continuous_nnreal_sub {a : ℝ≥0} : Continuous fun x : ℝ≥0∞ => (a : ℝ≥0∞) - x :=
   continuous_sub_left coe_ne_top
@@ -443,7 +443,7 @@ theorem continuous_sub_right (a : ℝ≥0∞) : Continuous fun x : ℝ≥0∞ =>
   · rw [show (fun x => x - a) = (fun p : ℝ≥0∞ × ℝ≥0∞ => p.fst - p.snd) ∘ fun x => ⟨x, a⟩ by rfl]
     apply continuousOn_sub.comp_continuous (by fun_prop)
     intro x
-    simp [a_infty, Ne, mem_ofPred_eq, Prod.mk_inj, and_false, not_false_iff]
+    simp [a_infty, Ne, mem_ofPred_eq, and_false]
 
 protected theorem Tendsto.pow {f : Filter α} {m : α → ℝ≥0∞} {a : ℝ≥0∞} {n : ℕ}
     (hm : Tendsto m f (𝓝 a)) : Tendsto (fun x => m x ^ n) f (𝓝 (a ^ n)) :=
@@ -589,7 +589,7 @@ open EMetric
 theorem tendsto_iff_edist_tendsto_0 {l : Filter β} {f : β → α} {y : α} :
     Tendsto f l (𝓝 y) ↔ Tendsto (fun x => edist (f x) y) l (𝓝 0) := by
   simp [Metric.nhds_basis_eball.tendsto_right_iff, Metric.mem_eball,
-    @tendsto_order ℝ≥0∞ β _ _, forall_prop_of_false ENNReal.not_lt_zero, forall_const, true_and]
+    @tendsto_order ℝ≥0∞ β _ _, true_and]
 
 /-- Yet another metric characterization of Cauchy sequences on integers. This one is often the
 most efficient. -/

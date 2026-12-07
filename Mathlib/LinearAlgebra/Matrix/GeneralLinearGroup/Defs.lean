@@ -401,8 +401,8 @@ open scoped Kronecker
 protected def kronecker (x : GL n R) (y : GL m R) : GL (n × m) R where
   val := x ⊗ₖ y
   inv := ↑x⁻¹ ⊗ₖ ↑y⁻¹
-  val_inv := by simp [← mul_kronecker_mul, Units.mul_inv, one_kronecker_one]
-  inv_val := by simp [← mul_kronecker_mul, Units.inv_mul, one_kronecker_one]
+  val_inv := by simp [← mul_kronecker_mul, Units.mul_inv]
+  inv_val := by simp [← mul_kronecker_mul, Units.inv_mul]
 
 theorem _root_.Matrix.IsUnit.kronecker {x : Matrix n n R} {y : Matrix m m R}
     (hx : IsUnit x) (hy : IsUnit y) : IsUnit (x ⊗ₖ y) :=

@@ -311,7 +311,7 @@ theorem cauchyIndex_smul [IsStrictOrderedRing K] (c : K) (f : K⟮X⟯) :
     simpa [Algebra.smul_def, IsScalarTower.algebraMap_apply K K[X] K⟮X⟯] using
       denom_mul_dvd (C c).toRatFunc f
   rw [cauchyIndex_eq_sum f.denom_ne_zero h, cauchyIndex, Finset.mul_sum]
-  simp [jump_smul, Pi.smul_apply, smul_eq_mul]
+  simp [jump_smul, Pi.smul_apply]
 
 @[simp]
 theorem cauchyIndex_neg [IsStrictOrderedRing K] (f : K⟮X⟯) :

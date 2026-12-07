@@ -423,7 +423,7 @@ def count (I : FractionalIdeal R⁰ K) : ℤ :=
         (Associates.mk v.asIdeal).count (Associates.mk (Ideal.span {a})).factors : ℤ)
 
 /-- `val_v(0) = 0`. -/
-lemma count_zero : count K v (0 : FractionalIdeal R⁰ K) = 0 := by simp [count, dite_eq_left]
+lemma count_zero : count K v (0 : FractionalIdeal R⁰ K) = 0 := by simp [count]
 
 open Classical in
 lemma count_ne_zero {I : FractionalIdeal R⁰ K} (hI : I ≠ 0) :
@@ -652,7 +652,7 @@ theorem count_coeIdeal {J : Ideal R} (hJ : J ≠ 0) :
 
 theorem count_coeIdeal_nonneg (J : Ideal R) : 0 ≤ count K v J := by
   by_cases hJ : J = 0
-  · simp [hJ, Submodule.zero_eq_bot, coeIdeal_bot, count_zero, le_refl]
+  · simp [hJ, Submodule.zero_eq_bot, coeIdeal_bot, count_zero]
   · classical simp [count_coeIdeal K v hJ, Nat.cast_nonneg]
 
 @[deprecated (since := "2026-11-10")] alias count_coe_nonneg := count_coeIdeal_nonneg

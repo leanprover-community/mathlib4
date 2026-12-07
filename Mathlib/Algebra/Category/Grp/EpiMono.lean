@@ -126,7 +126,7 @@ theorem one_smul (x : X') : (1 : B) • x = x :=
   match x with
   | fromCoset y => by
     change fromCoset _ = fromCoset _
-    simp [one_leftCoset]
+    simp only [one_leftCoset]
   | ∞ => rfl
 
 theorem fromCoset_eq_of_mem_range {b : B} (hb : b ∈ f.hom.range) :
@@ -262,9 +262,9 @@ theorem agree : f.hom.range = { x | h x = g x } := by
       by_cases m : y ∈ f.hom.range
       · rw [h_apply_fromCoset' _ _ _ m, fromCoset_eq_of_mem_range _ m]
         change fromCoset _ = fromCoset ⟨f a • (y • _), _⟩
-        simp [← fromCoset_eq_of_mem_range _ (Subgroup.mul_mem _ ⟨a, rfl⟩ m), smul_smul]
+        simp only [← fromCoset_eq_of_mem_range _ (Subgroup.mul_mem _ ⟨a, rfl⟩ m), smul_smul]
       · rw [h_apply_fromCoset_nin_range f (f a) ⟨_, rfl⟩ _ m]
-        simp [leftCoset_assoc]
+        simp only [leftCoset_assoc]
     · rw [g_apply_infinity, h_apply_infinity f (f a) ⟨_, rfl⟩]
   · have eq1 : (h b) (fromCoset ⟨f.hom.range, 1, one_leftCoset _⟩) =
         fromCoset ⟨f.hom.range, 1, one_leftCoset _⟩ := by

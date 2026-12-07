@@ -135,8 +135,8 @@ theorem lie_of_of_ne [DecidableEq ι] {i j : ι} (hij : i ≠ j) (x : L i) (y : 
 theorem lie_of [DecidableEq ι] {i j : ι} (x : L i) (y : L j) :
     ⁅of L i x, of L j y⁆ = if hij : i = j then of L i ⁅x, hij.symm.recOn y⁆ else 0 := by
   obtain rfl | hij := Decidable.eq_or_ne i j
-  · simp [lie_of_same L x y, dite_eq_left]
-  · simp [lie_of_of_ne L hij x y, hij, dite_false]
+  · simp [lie_of_same L x y]
+  · simp [lie_of_of_ne L hij x y, hij]
 
 instance lieAlgebra : LieAlgebra R (⨁ i, L i) :=
   { (inferInstance : Module R _) with

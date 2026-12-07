@@ -370,7 +370,7 @@ sets that covers that set, where a different measure can be used for each set in
 theorem iInf_apply {ι} [Nonempty ι] (m : ι → OuterMeasure α) (s : Set α) :
     (⨅ i, m i) s = ⨅ (t : ℕ → Set α) (_ : s ⊆ iUnion t), ∑' n, ⨅ i, m i (t n) := by
   rw [iInf, sInf_apply (range_nonempty m)]
-  simp [iInf_range]
+  simp only [iInf_range]
 
 /-- The value of the Infimum of a family of outer measures on a nonempty set is not simply
 the minimum value of a measure on that set: it is the infimum sum of measures of countable set of
@@ -378,7 +378,7 @@ sets that covers that set, where a different measure can be used for each set in
 theorem iInf_apply' {ι} (m : ι → OuterMeasure α) {s : Set α} (hs : s.Nonempty) :
     (⨅ i, m i) s = ⨅ (t : ℕ → Set α) (_ : s ⊆ iUnion t), ∑' n, ⨅ i, m i (t n) := by
   rw [iInf, sInf_apply' hs]
-  simp [iInf_range]
+  simp only [iInf_range]
 
 /-- The value of the Infimum of a nonempty family of outer measures on a set is not simply
 the minimum value of a measure on that set: it is the infimum sum of measures of countable set of
@@ -452,7 +452,7 @@ theorem restrict_biInf {ι} {I : Set ι} (hI : I.Nonempty) (s : Set α) (m : ι 
 outer measures is nonempty. -/
 theorem restrict_sInf_eq_sInf_restrict (m : Set (OuterMeasure α)) {s : Set α} (hm : m.Nonempty) :
     restrict s (sInf m) = sInf (restrict s '' m) := by
-  simp [sInf_eq_iInf, restrict_biInf, hm, iInf_image]
+  simp only [sInf_eq_iInf, restrict_biInf, hm, iInf_image]
 
 end sInfGen
 

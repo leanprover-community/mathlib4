@@ -168,7 +168,7 @@ theorem mdifferentiableWithinAt_iff_target_inter {f : M → M'} {s : Set M} {x :
   rw [mdifferentiableWithinAt_iff']
   refine and_congr Iff.rfl (exists_congr fun f' => ?_)
   rw [inter_comm]
-  simp [HasFDerivWithinAt, nhdsWithin_inter, nhdsWithin_extChartAt_target_eq]
+  simp only [HasFDerivWithinAt, nhdsWithin_inter, nhdsWithin_extChartAt_target_eq]
 
 /-- One can reformulate smoothness within a set at a point as continuity within this set at this
 point, and smoothness in the corresponding extended chart. -/
@@ -516,10 +516,10 @@ theorem mfderivWithin_univ : mfderiv[univ] f = mfderiv% f := by
 
 theorem mfderivWithin_zero_of_not_mdifferentiableWithinAt (h : ¬MDiffAt[s] f x) :
     mfderiv[s] f x = 0 := by
-  simp [mfderivWithin, h, ite_eq_right, not_false_iff]
+  simp [mfderivWithin, h]
 
 theorem mfderiv_zero_of_not_mdifferentiableAt (h : ¬MDiffAt f x) :
-    mfderiv% f x = 0 := by simp [mfderiv, h, ite_eq_right, not_false_iff]
+    mfderiv% f x = 0 := by simp [mfderiv, h]
 
 @[nontriviality]
 theorem mdifferentiable_of_subsingleton [Subsingleton E] : MDiff f := by
@@ -637,7 +637,7 @@ protected theorem MDifferentiableWithinAt.mfderivWithin (h : MDiffAt[s] f x) :
       ((tangentSpaceCastModel I' (f x)).symm) ∘L
       (fderivWithin 𝕜 (writtenInExtChartAt I I' x f) ((extChartAt I x).symm ⁻¹' s ∩ range I)
         ((extChartAt I x) x)) ∘L (tangentSpaceCastModel I x) := by
-  simp [mfderivWithin, h, ite_eq_left]
+  simp [mfderivWithin, h]
 
 /-- Formula for the manifold derivative of a map within a set, abusing the defeq between the tangent
 space and the model space. Use instead `MDifferentiableWithinAt.mfderivWithin`, unless you have
@@ -658,7 +658,7 @@ protected theorem MDifferentiableAt.mfderiv (h : MDiffAt f x) :
       ((tangentSpaceCastModel I' (f x)).symm) ∘L
       fderivWithin 𝕜 (writtenInExtChartAt I I' x f) (range I) ((extChartAt I x) x) ∘L
       (tangentSpaceCastModel I x) := by
-  simp [mfderiv, h, ite_eq_left]
+  simp [mfderiv, h]
 
 /-- Formula for the manifold derivative of a map, abusing the defeq between the tangent space
 and the model space. Use instead `MDifferentiableAt.mfderiv`, unless you have good reasons not

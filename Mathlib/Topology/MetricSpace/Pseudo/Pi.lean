@@ -122,7 +122,7 @@ lemma nnDist_le_pi_nnDist (f g : ∀ b, X b) (b : β) : nnDist (f b) (g b) ≤ n
 @[deprecated (since := "2026-11-07")] alias nndist_le_pi_nndist := nnDist_le_pi_nnDist
 
 lemma dist_le_pi_dist (f g : ∀ b, X b) (b : β) : dist (f b) (g b) ≤ dist f g := by
-  simp [dist_nnDist, NNReal.coe_le_coe, nnDist_le_pi_nnDist f g b]
+  simp only [dist_nnDist, NNReal.coe_le_coe, nnDist_le_pi_nnDist f g b]
 
 /-- An open ball in a product space is a product of open balls. See also `ball_pi'`
 for a version assuming `Nonempty β` instead of `0 < r`. -/
@@ -180,7 +180,7 @@ alias Fin.nndist_insertNth_insertNth := Fin.nnDist_insertNth_insertNth
 lemma Fin.dist_insertNth_insertNth {n : ℕ} {α : Fin (n + 1) → Type*}
     [∀ i, PseudoMetricSpace (α i)] (i : Fin (n + 1)) (x y : α i) (f g : ∀ j, α (i.succAbove j)) :
     dist (i.insertNth x f) (i.insertNth y g) = max (dist x y) (dist f g) := by
-  simp [dist_nnDist, Fin.nnDist_insertNth_insertNth, NNReal.coe_max]
+  simp only [dist_nnDist, Fin.nnDist_insertNth_insertNth, NNReal.coe_max]
 
 /-- The (sup metric) nonnegative distance between `Pi.single i a` and `Pi.single j b` for
 `i ≠ j` is `max (nnDist a 0) (nnDist b 0)`. -/
@@ -200,4 +200,4 @@ lemma nnDist_single_single {Y : Type*} [PseudoMetricSpace Y] [Zero Y] [Decidable
 lemma dist_single_single {Y : Type*} [PseudoMetricSpace Y] [Zero Y] [DecidableEq β]
     (i j : β) (a b : Y) (h : i ≠ j) :
     dist (Pi.single i a : β → Y) (Pi.single j b) = max (dist a 0) (dist b 0) := by
-  simp [dist_nnDist, nnDist_single_single i j a b h, NNReal.coe_max]
+  simp only [dist_nnDist, nnDist_single_single i j a b h, NNReal.coe_max]

@@ -201,7 +201,7 @@ lemma isQuasiregular_iff {x : R} :
       assumption
 
 lemma isQuasiregular_iff' {x : R} : IsQuasiregular x ↔ IsUnit (PreQuasiregular.equiv x) := by
-  simp [IsQuasiregular, IsUnit, Equiv.apply_symm_apply,
+  simp only [IsQuasiregular, IsUnit, Equiv.apply_symm_apply,
     ← PreQuasiregular.equiv (R := R).injective.eq_iff]
 
 end PreQuasiregular

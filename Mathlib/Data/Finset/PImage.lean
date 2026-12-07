@@ -101,6 +101,6 @@ theorem pimage_mono (h : s ⊆ t) : s.pimage f ⊆ t.pimage f :=
   pimage_subset.2 fun x hx _ hy => mem_pimage.2 ⟨x, h hx, hy⟩
 
 theorem pimage_inter [DecidableEq α] : (s ∩ t).pimage f ⊆ s.pimage f ∩ t.pimage f := by
-  simp [← coe_subset, coe_pimage, coe_inter, PFun.image_inter]
+  simp only [← coe_subset, coe_pimage, coe_inter, PFun.image_inter]
 
 end Finset

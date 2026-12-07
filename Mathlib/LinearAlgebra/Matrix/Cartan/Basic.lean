@@ -392,7 +392,7 @@ private theorem E_succ (n : ℕ) (hn : 4 ≤ n) :
   · simp only [E, of_apply, extendPath, Fin.lastCases_last, Fin.lastCases_castSucc,
       Fin.val_last, Fin.val_castSucc]
     grind
-  · simp [E, of_apply, extendPath, Fin.lastCases_castSucc, Fin.val_castSucc,
+  · simp only [E, of_apply, extendPath, Fin.lastCases_castSucc, Fin.val_castSucc,
       Fin.castSucc_inj]
 
 theorem det_E_add_two (n : ℕ) (hn : 4 ≤ n) :

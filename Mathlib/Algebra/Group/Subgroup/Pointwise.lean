@@ -118,7 +118,7 @@ theorem closure_toSubmonoid (S : Set G) :
         (fun x hx => Submonoid.closure_mono subset_union_left (Submonoid.subset_closure hx))
         (Submonoid.one_mem _) (fun x y _ _ hx hy => Submonoid.mul_mem _ hx hy) (fun x _ hx => ?_) hx
     rwa [← Submonoid.mem_closure_inv, Set.union_inv, inv_inv, Set.union_comm]
-  · simp [true_and, coe_toSubmonoid, union_subset_iff, subset_closure, inv_subset_closure]
+  · simp [coe_toSubmonoid, union_subset_iff, subset_closure, inv_subset_closure]
 
 @[to_additive]
 lemma toSubmonoid_zpowers (g : G) :
@@ -573,7 +573,7 @@ theorem normalCore_eq_iInf_conjAct (H : Subgroup G) :
 lemma conjAct_pointwise_smul_iff {H : Subgroup G} {g : G} :
     ConjAct.toConjAct g • H = H ↔ g ∈ normalizer H := by
   rw [← (normalizer H : Subgroup G).inv_mem_iff]
-  simp [Subgroup.ext_iff, mem_pointwise_smul_iff_inv_smul_mem,
+  simp only [Subgroup.ext_iff, mem_pointwise_smul_iff_inv_smul_mem,
     ← ConjAct.toConjAct_inv, ConjAct.toConjAct_smul, mem_normalizer_iff, inv_inv, Iff.comm]
 
 lemma conjAct_pointwise_smul_eq_self {H : Subgroup G} {g : G} (hg : g ∈ normalizer H) :

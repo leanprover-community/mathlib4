@@ -134,8 +134,8 @@ instance {P Q : C} [HasBinaryProduct P Q] [Injective P] [Injective Q] : Injectiv
     use Limits.prod.lift (factorThru (g ≫ Limits.prod.fst) f) (factorThru (g ≫ Limits.prod.snd) f)
     simp only [prod.comp_lift, comp_factorThru]
     ext
-    · simp [prod.lift_fst]
-    · simp [prod.lift_snd]
+    · simp
+    · simp
 
 instance {β : Type v} (c : β → C) [HasProduct c] [∀ b, Injective (c b)] : Injective (∏ᶜ c) where
   factors g f mono := by

@@ -648,13 +648,13 @@ variable {ι : Type*} [PartialOrder ι] (f : ι → α) (i : ι)
 theorem biSup_le_eq_sup : (⨆ j ≤ i, f j) = (⨆ j < i, f j) ⊔ f i := by
   rw [iSup_split_single _ i]
   -- Squeezed for a ~10x speedup, though it's still reasonably fast unsqueezed.
-  simp [le_refl, iSup_pos, iSup_and', lt_iff_le_and_ne, and_comm, sup_comm]
+  simp [iSup_pos, iSup_and', lt_iff_le_and_ne, and_comm, sup_comm]
 
 @[to_dual (dont_translate := ι)]
 theorem biSup_ge_eq_sup : (⨆ j ≥ i, f j) = f i ⊔ (⨆ j > i, f j) := by
   rw [iSup_split_single _ i]
   -- Squeezed for a ~10x speedup, though it's still reasonably fast unsqueezed.
-  simp [ge_iff_le, le_refl, iSup_pos, ne_comm, iSup_and', gt_iff_lt, lt_iff_le_and_ne,
+  simp [ge_iff_le, iSup_pos, ne_comm, iSup_and', gt_iff_lt, lt_iff_le_and_ne,
     and_comm]
 
 end le

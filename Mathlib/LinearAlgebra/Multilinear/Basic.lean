@@ -550,8 +550,8 @@ theorem map_sum_finset_aux [DecidableEq ι] [Fintype ι] {n : ℕ} (h : (∑ i, 
         congr
         apply Finset.card_le_one_iff.1 (Ai_singleton i) hj
         exact mem_piFinset.mp hr i
-      simp [Finset.sum_congr rfl this, Finset.sum_const, Ai_card i, one_nsmul]
-    simp [Finset.sum_congr rfl this, Ai_card, card_piFinset, prod_const_one, one_nsmul,
+      simp [Finset.sum_congr rfl this, Finset.sum_const, Ai_card i]
+    simp [Finset.sum_congr rfl this, Ai_card, card_piFinset, prod_const_one,
       Finset.sum_const]
   -- Remains the interesting case where one of the `A i`, say `A i₀`, has cardinality at least 2.
   -- We will split into two parts `B i₀` and `C i₀` of smaller cardinality, let `B i = C i = A i`
@@ -567,13 +567,13 @@ theorem map_sum_finset_aux [DecidableEq ι] [Fintype ι] {n : ℕ} (h : (∑ i, 
     by_cases hi : i = i₀
     · rw [hi]
       simp [B, Finset.sdiff_subset, update_self]
-    · simp [B, hi, update_of_ne, Ne, not_false_iff, Finset.Subset.refl]
+    · simp [B, hi, update_of_ne, Ne]
   have C_subset_A : ∀ i, C i ⊆ A i := by
     intro i
     by_cases hi : i = i₀
     · rw [hi]
       simp [C, hj₂, Finset.singleton_subset_iff, update_self]
-    · simp [C, hi, update_of_ne, Ne, not_false_iff, Finset.Subset.refl]
+    · simp [C, hi, update_of_ne, Ne]
   -- split the sum at `i₀` as the sum over `B i₀` plus the sum over `C i₀`, to use additivity.
   have A_eq_BC :
     (fun i => ∑ j ∈ A i, g i j) =
@@ -585,13 +585,13 @@ theorem map_sum_finset_aux [DecidableEq ι] [Fintype ι] {n : ℕ} (h : (∑ i, 
       have : A i₀ = B i₀ ∪ C i₀ := by
         simp only [B, C, Function.update_self, Finset.sdiff_union_self_eq_union]
         symm
-        simp [hj₂, Finset.singleton_subset_iff, Finset.union_eq_left]
+        simp [hj₂, Finset.singleton_subset_iff]
       rw [this]
       refine Finset.sum_union <| Finset.disjoint_right.2 fun j hj => ?_
       have : j = j₂ := by
         simpa [C] using hj
       rw [this]
-      simp [B, Finset.mem_sdiff, not_true, not_false_iff, Finset.mem_singleton,
+      simp [B, Finset.mem_sdiff, Finset.mem_singleton,
         update_self, and_false]
     · simp [hi]
   have Beq :
@@ -601,7 +601,7 @@ theorem map_sum_finset_aux [DecidableEq ι] [Fintype ι] {n : ℕ} (h : (∑ i, 
     by_cases hi : i = i₀
     · rw [hi]
       simp [update_self]
-    · simp [B, hi, update_of_ne, Ne, not_false_iff]
+    · simp [B, hi, update_of_ne, Ne]
   have Ceq :
     Function.update (fun i => ∑ j ∈ A i, g i j) i₀ (∑ j ∈ C i₀, g i₀ j) = fun i =>
       ∑ j ∈ C i, g i j := by
@@ -609,7 +609,7 @@ theorem map_sum_finset_aux [DecidableEq ι] [Fintype ι] {n : ℕ} (h : (∑ i, 
     by_cases hi : i = i₀
     · rw [hi]
       simp [update_self]
-    · simp [C, hi, update_of_ne, Ne, not_false_iff]
+    · simp [C, hi, update_of_ne, Ne]
   -- Express the inductive assumption for `B`
   have Brec : (f fun i => ∑ j ∈ B i, g i j) = ∑ r ∈ piFinset B, f fun i => g i (r i) := by
     have : ∑ i, #(B i) < ∑ i, #(A i) := by

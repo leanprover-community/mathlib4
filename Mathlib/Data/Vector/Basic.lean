@@ -204,7 +204,7 @@ retrieved via `toList`, is equal to the list of that single element. -/
 @[simp]
 theorem toList_singleton (v : Vector α 1) : v.toList = [v.head] := by
   rw [← v.cons_head_tail]
-  simp [toList_cons, toList_nil, head_cons, singleton_tail]
+  simp [toList_cons, head_cons, singleton_tail]
 
 @[simp]
 theorem empty_toList_eq_ff (v : Vector α (n + 1)) : v.toList.isEmpty = false :=
@@ -721,7 +721,7 @@ theorem get_append_cons_succ {i : Fin (n + m)} {h} :
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem append_nil : xs ++ (nil : Vector α 0) = xs := by
-  cases xs; simp [append_def, append_nil]
+  cases xs; simp only [append_def, append_nil]
 
 end Append
 

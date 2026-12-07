@@ -149,8 +149,8 @@ lemma map_truncatedSup [DecidableLE β] (e : α ≃o β) (s : Finset α) (a : α
   have : e a ∈ lowerClosure (s.map e.toEquiv.toEmbedding : Set β) ↔ a ∈ lowerClosure s := by simp
   simp_rw [truncatedSup, apply_dite e, map_finset_sup', map_top, this]
   congr with h
-  simp [filter_map, Function.comp_def, Equiv.coe_toEmbedding, RelIso.coe_fn_toEquiv,
-    OrderIso.le_iff_le, id, sup'_map]
+  simp [filter_map, RelIso.coe_fn_toEquiv,
+    id, sup'_map]
 
 lemma truncatedSup_of_isAntichain (hs : IsAntichain (· ≤ ·) (s : Set α)) (ha : a ∈ s) :
     truncatedSup s a = a := by
@@ -169,7 +169,7 @@ lemma truncatedSup_union (hs : a ∈ lowerClosure s) (ht : a ∈ lowerClosure t)
 lemma truncatedSup_union_left (hs : a ∈ lowerClosure s) (ht : a ∉ lowerClosure t) :
     truncatedSup (s ∪ t) a = truncatedSup s a := by
   simp only [mem_lowerClosure, mem_coe, not_exists, not_and] at ht
-  simp [truncatedSup_of_mem, hs, filter_union, filter_false_of_mem ht, union_empty,
+  simp only [truncatedSup_of_mem, hs, filter_union, filter_false_of_mem ht, union_empty,
     lower_aux.2 (Or.inl hs)]
 
 lemma truncatedSup_union_right (hs : a ∉ lowerClosure s) (ht : a ∈ lowerClosure t) :
@@ -226,8 +226,8 @@ lemma map_truncatedInf (e : α ≃o β) (s : Finset α) (a : α) :
   have : e a ∈ upperClosure (s.map e.toEquiv.toEmbedding) ↔ a ∈ upperClosure s := by simp
   simp_rw [truncatedInf, apply_dite e, map_finset_inf', map_bot, this]
   congr with h
-  simp [filter_map, Function.comp_def, Equiv.coe_toEmbedding, RelIso.coe_fn_toEquiv,
-    OrderIso.le_iff_le, id, inf'_map]
+  simp [filter_map, RelIso.coe_fn_toEquiv,
+    id, inf'_map]
 
 lemma truncatedInf_of_isAntichain (hs : IsAntichain (· ≤ ·) (s : Set α)) (ha : a ∈ s) :
     truncatedInf s a = a := by
@@ -246,7 +246,7 @@ lemma truncatedInf_union (hs : a ∈ upperClosure s) (ht : a ∈ upperClosure t)
 lemma truncatedInf_union_left (hs : a ∈ upperClosure s) (ht : a ∉ upperClosure t) :
     truncatedInf (s ∪ t) a = truncatedInf s a := by
   simp only [mem_upperClosure, mem_coe, not_exists, not_and] at ht
-  simp [truncatedInf_of_mem, hs, filter_union, filter_false_of_mem ht, union_empty,
+  simp only [truncatedInf_of_mem, hs, filter_union, filter_false_of_mem ht, union_empty,
     upper_aux.2 (Or.inl hs)]
 
 lemma truncatedInf_union_right (hs : a ∉ upperClosure s) (ht : a ∈ upperClosure t) :

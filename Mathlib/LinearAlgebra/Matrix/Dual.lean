@@ -37,7 +37,7 @@ theorem LinearMap.toMatrix_transpose (u : V₁ →ₗ[K] V₂) :
       (LinearMap.toMatrix B₁ B₂ u)ᵀ := by
   ext i j
   simp [LinearMap.toMatrix_apply, Module.Dual.transpose_apply, B₁.dualBasis_repr,
-    B₂.dualBasis_apply, Matrix.transpose_apply, LinearMap.comp_apply]
+    Matrix.transpose_apply, LinearMap.comp_apply]
 
 @[simp]
 theorem Matrix.toLin_transpose (M : Matrix ι₁ ι₂ K) : Matrix.toLin B₁.dualBasis B₂.dualBasis Mᵀ =

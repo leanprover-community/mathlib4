@@ -115,7 +115,7 @@ protected theorem Nodup.sym2 {xs : List α} (h : xs.Nodup) : xs.sym2.Nodup := by
         <;> simp [left_mem_of_mk_mem_sym2 hz'] at h
     case notmem =>
       intro h'
-      simp [h.1, mem_map, Sym2.eq_iff, true_and, or_self, exists_eq_right] at h'
+      simp [h.1, mem_map, true_and, or_self, exists_eq_right] at h'
     case inj =>
       intro a b
       simp only [Sym2.eq_iff, true_and]
@@ -174,7 +174,7 @@ protected theorem Perm.sym2 {xs ys : List α} (h : xs ~ ys) :
     refine Perm.trans (Perm.swap ..) (Perm.trans (Perm.cons _ ?_) (Perm.swap ..))
     simp only [← Multiset.coe_eq_coe, ← Multiset.cons_coe,
       ← Multiset.coe_add, ← Multiset.singleton_add]
-    simp [add_left_comm]
+    simp only [add_left_comm]
   | trans _ _ ih1 ih2 => exact ih1.trans ih2
 
 protected theorem Sublist.sym2 {xs ys : List α} (h : xs <+ ys) : xs.sym2 <+ ys.sym2 := by

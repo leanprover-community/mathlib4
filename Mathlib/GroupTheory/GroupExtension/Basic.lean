@@ -156,7 +156,7 @@ noncomputable def semidirectProductToGroupExtensionEquiv :
   toFun := fun ⟨n, g⟩ ↦ S.inl n * s g
   invFun := fun e ↦ ⟨Function.invFun S.inl (e * (s (S.rightHom e))⁻¹), S.rightHom e⟩
   left_inv := fun ⟨n, g⟩ ↦ by
-    simp [map_mul, rightHom_inl, rightHom_splitting, one_mul, mul_inv_cancel_right,
+    simp only [map_mul, rightHom_inl, rightHom_splitting, one_mul, mul_inv_cancel_right,
       Function.leftInverse_invFun S.inl_injective n]
   right_inv := fun e ↦ by
     simp only [← eq_mul_inv_iff_mul_eq]
@@ -168,11 +168,11 @@ noncomputable def semidirectProductToGroupExtensionEquiv :
     group
   inl_comm := by
     ext n
-    simp [SemidirectProduct.toGroupExtension, Function.comp_apply, MulEquiv.coe_mk,
+    simp only [SemidirectProduct.toGroupExtension, Function.comp_apply, MulEquiv.coe_mk,
       Equiv.coe_fn_mk, SemidirectProduct.left_inl, SemidirectProduct.right_inl, map_one, mul_one]
   rightHom_comm := by
     ext ⟨n, g⟩
-    simp [SemidirectProduct.toGroupExtension, Function.comp_apply, MulEquiv.coe_mk,
+    simp only [SemidirectProduct.toGroupExtension, Function.comp_apply, MulEquiv.coe_mk,
       Equiv.coe_fn_mk, map_mul, rightHom_inl, one_mul, rightHom_splitting,
       SemidirectProduct.rightHom_eq_right]
 

@@ -755,8 +755,8 @@ def _root_.NonUnitalAlgHom.toAlgHom (φ : A →ₙₐ[R] C) : Unitization R A �
           map_mul, zero_add, map_add, map_smul φ]
         rw [add_mul, mul_add, mul_add]
         rw [← Algebra.commutes _ (φ x_a)]
-        simp [Algebra.algebraMap_eq_smul_one, smul_one_mul, add_assoc]
-  map_zero' := by simp [fst_zero, map_zero, snd_zero, φ.map_zero, add_zero]
+        simp [Algebra.algebraMap_eq_smul_one, add_assoc]
+  map_zero' := by simp [map_zero, φ.map_zero, add_zero]
   map_add' := fun x y => by
     induction x with
     | inl_add_inr =>

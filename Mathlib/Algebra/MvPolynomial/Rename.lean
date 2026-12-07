@@ -66,7 +66,7 @@ lemma rename_zero (f : σ → τ) : (0 : MvPolynomial σ R).rename f = 0 := rfl
 theorem map_rename (f : R →+* S) (g : σ → τ) (p : MvPolynomial σ R) :
     map f (rename g p) = rename g (map f p) := by
   apply MvPolynomial.induction_on p
-    (fun a => by simp [map_C, rename_C])
+    (fun a => by simp [map_C])
     (fun p q hp hq => by simp [hp, hq, map_add]) fun p n hp => by
     simp [hp, rename_X, map_X, map_mul]
 
@@ -291,13 +291,13 @@ theorem exists_finset_rename (p : MvPolynomial σ R) :
     refine ⟨s ∪ t, ⟨?_, ?_⟩⟩
     · refine rename (Subtype.map id ?_) p + rename (Subtype.map id ?_) q <;>
         simp +contextual [id, true_or, or_true,
-          Finset.mem_union, forall_true_iff]
+          Finset.mem_union]
     · simp only [rename_rename, map_add]
       rfl
   · rintro p n ⟨s, p, rfl⟩
     refine ⟨insert n s, ⟨?_, ?_⟩⟩
     · refine rename (Subtype.map id ?_) p * X ⟨n, s.mem_insert_self n⟩
-      simp +contextual [id, or_true, Finset.mem_insert, forall_true_iff]
+      simp +contextual [id, or_true, Finset.mem_insert]
     · simp only [rename_rename, rename_X, map_mul]
       rfl
 
@@ -435,7 +435,7 @@ theorem constantCoeff_rename {τ : Type*} (f : σ → τ) (φ : MvPolynomial σ 
     constantCoeff (rename f φ) = constantCoeff φ := by
   apply φ.induction_on
   · intro a
-    simp [constantCoeff_C, rename_C]
+    simp [constantCoeff_C]
   · intro p q hp hq
     simp [hp, hq, map_add]
   · intro p n hp

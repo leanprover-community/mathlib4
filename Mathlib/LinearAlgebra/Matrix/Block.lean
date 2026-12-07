@@ -87,7 +87,7 @@ theorem blockTriangular_reindex_iff {b : n → α} {e : m ≃ n} :
   · convert h.submatrix
     simp [reindex_apply, submatrix_submatrix, submatrix_id_id, Equiv.symm_comp_self]
   · convert! h.submatrix
-    simp [comp_assoc b e e.symm, Equiv.self_comp_symm, comp_id]
+    simp [comp_assoc b e e.symm, Equiv.self_comp_symm]
 
 protected theorem BlockTriangular.transpose :
     M.BlockTriangular b → Mᵀ.BlockTriangular (toDual ∘ b) :=
@@ -195,7 +195,7 @@ theorem strictBlockTriangular_reindex_iff {b : n → α} {e : m ≃ n} :
   · convert h.submatrix
     simp [reindex_apply, submatrix_submatrix, submatrix_id_id, Equiv.symm_comp_self]
   · convert! h.submatrix
-    simp [comp_assoc b e e.symm, Equiv.self_comp_symm, comp_id]
+    simp [comp_assoc b e e.symm, Equiv.self_comp_symm]
 
 protected theorem StrictBlockTriangular.transpose :
     M.StrictBlockTriangular b → Mᵀ.StrictBlockTriangular (toDual ∘ b) :=
@@ -505,7 +505,7 @@ theorem upper_two_blockTriangular [Zero R] [Preorder α] (A : Matrix m m R) (B :
 
 theorem StrictBlockTriangular.trace_eq_zero [Preorder α] [Fintype m] [AddCommMonoid R]
     (hM : M.StrictBlockTriangular b) : M.trace = 0 := by
-  simp [trace, hM.diag_eq_zero, Pi.zero_apply, Finset.sum_const_zero]
+  simp only [trace, hM.diag_eq_zero, Pi.zero_apply, Finset.sum_const_zero]
 
 /-! ### Determinant -/
 
@@ -712,7 +712,7 @@ theorem blockTriangular_inv_of_blockTriangular [LinearOrder α] [Invertible M]
   let A := M.toBlock (fun i => b i < k) fun j => b j < k
   obtain hbi | hi : b i = k ∨ _ := (le_max' _ (b i) <| mem_image_of_mem _ <| mem_univ _).eq_or_lt
   · have : M⁻¹.toBlock (fun i => k ≤ b i) (fun i => b i < k) ⟨i, hbi.ge⟩ ⟨j, hbi ▸ hij⟩ = 0 := by
-      simp [toBlock_inverse_eq_zero hM k, Matrix.zero_apply]
+      simp only [toBlock_inverse_eq_zero hM k, Matrix.zero_apply]
     simp [this.symm]
   have : Invertible A := hM.invertibleToBlock _
   have hA : A.BlockTriangular b' := hM.submatrix

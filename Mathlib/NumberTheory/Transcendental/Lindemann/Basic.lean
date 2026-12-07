@@ -174,7 +174,7 @@ theorem linearIndependent_exp (u : ι → ℂ) (hu : ∀ i, IsAlgebraic ℚ (u i
         smul_comm n, smul_comm q]
     _ = k ^ t • ∑ j, w' j • (((p j).aroots ℂ).map fun x =>
                         q • gp.aeval x - n • exp x).sum := by
-      simp [← smul_sub, ← sum_sub_distrib, ← Multiset.sum_map_sub]
+      simp only [← smul_sub, ← sum_sub_distrib, ← Multiset.sum_map_sub]
   -- And, as we've taken `q` sufficiently large, `‖k ^ t * n * w + q * ∑ j, w' j • sz j‖ < 1`.
   have H := calc
     ‖((k ^ t * n * w + q * ∑ j, w' j • sz j : ℤ) : ℂ)‖

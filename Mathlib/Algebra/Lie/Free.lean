@@ -202,7 +202,7 @@ theorem liftAux_spec (f : X → L) (a b : lib R X) (h : FreeLieAlgebra.Rel R X a
   | lie_self a' => simp [liftAux_map_mul, map_zero, lie_self]
   | leibniz_lie a' b' c' =>
     simp [liftAux_map_mul, liftAux_map_add, sub_add_cancel, lie_lie]
-  | smul b' _ h₂ => simp [liftAux_map_smul, h₂]
+  | smul b' _ h₂ => simp [h₂]
   | add_right c' _ h₂ => simp [liftAux_map_add, h₂]
   | mul_left c' _ h₂ => simp [liftAux_map_mul, h₂]
   | mul_right c' _ h₂ => simp [liftAux_map_mul, h₂]

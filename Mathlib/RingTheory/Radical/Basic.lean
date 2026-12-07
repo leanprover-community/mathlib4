@@ -59,7 +59,7 @@ theorem toFinset_normalizedFactors [DecidableEq M] :
   convert rfl
 
 lemma mem_primeFactors : a ∈ primeFactors b ↔ a ∈ normalizedFactors b := by
-  simp [primeFactors, Multiset.mem_toFinset]
+  simp only [primeFactors, Multiset.mem_toFinset]
 
 theorem _root_.Associated.primeFactors_eq {a b : M} (h : Associated a b) :
     primeFactors a = primeFactors b := by
@@ -132,7 +132,7 @@ theorem primeFactors_mul_eq_disjUnion (hc : IsRelPrime a b) :
       (primeFactors a).disjUnion (primeFactors b) (disjoint_primeFactors hc) := by
   obtain rfl | ha := eq_or_ne a 0
   · rw [isRelPrime_zero_left] at hc
-    simp [zero_mul, primeFactors_zero, Finset.empty_disjUnion, primeFactors_of_isUnit hc]
+    simp [zero_mul, primeFactors_zero, primeFactors_of_isUnit hc]
   obtain rfl | hb := eq_or_ne b 0
   · rw [isRelPrime_zero_right] at hc
     simp [mul_zero, primeFactors_zero, primeFactors_of_isUnit hc, Finset.disjUnion_empty]

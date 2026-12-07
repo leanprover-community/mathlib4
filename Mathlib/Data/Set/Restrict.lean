@@ -245,7 +245,7 @@ theorem MapsTo.coe_iterate_restrict {f : α → α} (h : MapsTo f s s) (x : s) (
     h.restrict^[k] x = f^[k] x := by
   induction k with
   | zero => simp
-  | succ k ih => simp [iterate_succ', comp_apply, val_restrict_apply, ih]
+  | succ k ih => simp only [iterate_succ', comp_apply, val_restrict_apply, ih]
 
 /-- Restricting the domain and then the codomain is the same as `MapsTo.restrict`. -/
 @[simp]

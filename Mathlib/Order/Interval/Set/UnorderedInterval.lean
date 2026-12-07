@@ -268,7 +268,7 @@ lemma notMem_uIoc : a ∉ Ι b c ↔ a ≤ b ∧ a ≤ c ∨ c < a ∧ b < a := 
 
 lemma forall_uIoc_iff {P : α → Prop} :
     (∀ x ∈ Ι a b, P x) ↔ (∀ x ∈ Ioc a b, P x) ∧ ∀ x ∈ Ioc b a, P x := by
-  simp [uIoc_eq_union, mem_union, or_imp, forall_and]
+  simp only [uIoc_eq_union, mem_union, or_imp, forall_and]
 
 lemma uIoc_subset_uIoc_of_uIcc_subset_uIcc {a b c d : α}
     (h : [[a, b]] ⊆ [[c, d]]) : Ι a b ⊆ Ι c d :=

@@ -252,7 +252,7 @@ theorem aux_pid_of_ufd_of_unique_irreducible (R : Type u) [CommRing R]
   apply le_antisymm
   · intro r hr
     by_cases hr0 : r = 0
-    · simp [hr0, Submodule.zero_mem]
+    · simp [hr0]
     obtain ⟨n, u, rfl⟩ := H hr0
     simp only [mem_span_singleton, Units.isUnit, IsUnit.dvd_mul_right]
     apply pow_dvd_pow

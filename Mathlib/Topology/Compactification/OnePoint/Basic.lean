@@ -336,7 +336,7 @@ theorem le_nhds_infty {f : Filter (OnePoint X)} :
 
 theorem ultrafilter_le_nhds_infty {f : Ultrafilter (OnePoint X)} :
     (f : Filter (OnePoint X)) ≤ 𝓝 ∞ ↔ ∀ s : Set X, IsClosed s → IsCompact s → (↑) '' s ∉ f := by
-  simp [le_nhds_infty, ← compl_image_coe, Ultrafilter.mem_coe,
+  simp only [le_nhds_infty, ← compl_image_coe, Ultrafilter.mem_coe,
     Ultrafilter.compl_mem_iff_notMem]
 
 theorem tendsto_nhds_infty' {α : Type*} {f : OnePoint X → α} {l : Filter α} :

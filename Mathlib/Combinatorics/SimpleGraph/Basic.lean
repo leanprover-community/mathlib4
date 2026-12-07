@@ -595,7 +595,7 @@ theorem adj_iff_exists_edge {v w : V} : G.Adj v w ↔ v ≠ w ∧ ∃ e ∈ G.ed
   rwa [mem_edgeSet] at he
 
 theorem adj_iff_exists_edge_coe : G.Adj a b ↔ ∃ e : G.edgeSet, e.val = s(a, b) := by
-  simp [mem_edgeSet, exists_prop, SetCoe.exists, exists_eq_right]
+  simp [mem_edgeSet, exists_prop, exists_eq_right]
 
 @[simp]
 theorem edgeSet_subset_sym2_iff {s : Set V} :

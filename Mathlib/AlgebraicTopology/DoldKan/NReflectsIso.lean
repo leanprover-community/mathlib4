@@ -82,18 +82,18 @@ theorem compatibility_N₂_N₁_karoubi :
     · ext n
       · rfl
       · dsimp
-        simp [karoubi_PInfty_f, comp_id, PInfty_f_naturality, id_comp]
+        simp only [karoubi_PInfty_f, comp_id, PInfty_f_naturality, id_comp]
     · rintro _ n (rfl : n + 1 = _)
       ext
       have h := (AlternatingFaceMapComplex.map P.p).comm (n + 1) n
       dsimp [N₂, karoubiChainComplexEquivalence,
         KaroubiHomologicalComplexEquivalence.Functor.obj] at h ⊢
-      simp [assoc, Karoubi.eqToHom_f, eqToHom_refl, comp_id,
+      simp only [assoc, Karoubi.eqToHom_f, eqToHom_refl, comp_id,
         karoubi_alternatingFaceMapComplex_d, karoubi_PInfty_f,
         ← HomologicalComplex.Hom.comm_assoc, ← h, app_idem_assoc]
   · ext n
     dsimp [KaroubiKaroubi.inverse, Functor.mapHomologicalComplex]
-    simp [karoubi_PInfty_f, HomologicalComplex.eqToHom_f, Karoubi.eqToHom_f,
+    simp only [karoubi_PInfty_f, HomologicalComplex.eqToHom_f, Karoubi.eqToHom_f,
       assoc, comp_id, PInfty_f_naturality, app_p_comp,
       karoubiChainComplexEquivalence_functor_obj_X_p, N₂_obj_p_f, eqToHom_refl,
       PInfty_f_naturality_assoc, app_comp_p, PInfty_f_idem_assoc]

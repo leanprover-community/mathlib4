@@ -218,7 +218,7 @@ theorem tensor_actionHomRight (x y : C) {z z' : D} (f : z ⟶ z') :
 @[reassoc, simp]
 theorem comp_actionHomLeft {w x y : C} (f : w ⟶ x) (g : x ⟶ y) (z : D) :
     (f ≫ g) ⊵ₗ z = f ⊵ₗ z ≫ g ⊵ₗ z := by
-  simp [← actionHom_id, ← actionHom_comp, Category.id_comp]
+  simp [← actionHom_id, ← actionHom_comp]
 
 @[reassoc, simp]
 theorem actionHomLeft_action {x x' : C} (f : x ⟶ x') (y : C) (z : D) :
@@ -553,7 +553,7 @@ theorem actionHomLeft_tensor {z z' : D} (f : z ⟶ z') (x y : C) :
 @[reassoc, simp]
 theorem comp_actionHomLeft {w x y : D} (f : w ⟶ x) (g : x ⟶ y) (z : C) :
     (f ≫ g) ⊵ᵣ z = f ⊵ᵣ z ≫ g ⊵ᵣ z := by
-  simp [← actionHom_id, ← actionHom_comp, Category.id_comp]
+  simp [← actionHom_id, ← actionHom_comp]
 
 @[reassoc, simp]
 theorem action_actionHomRight (y : D) (z : C) {x x' : C} (f : x ⟶ x') :

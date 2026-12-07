@@ -262,7 +262,7 @@ theorem hom_ext (f g : X ⟶ Y) (h : ∀ n : ℕ, s.φ f n = s.φ g n) : f = g :
   intro A
   induction Δ using SimplexCategory.rec with | _ n
   dsimp
-  simp [s.cofan_inj_comp_app, h]
+  simp only [s.cofan_inj_comp_app, h]
 
 /-- The map `X.obj Δ ⟶ Z` obtained by providing a family of morphisms on all the
 terms of decomposition given by a splitting `s : Splitting X` -/

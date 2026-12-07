@@ -544,7 +544,7 @@ theorem centerCongr_toLin_equiv_trans_centerEquivRootsOfUnity_eq (g) :
     all_goals
       apply rootsOfUnity.eq_one
       rw [← Module.finrank_eq_zero_iff_of_free (R := R)] at hV
-      simp [hV, sup_eq_right, zero_le_one, ← Module.finrank_eq_card_basis b]
+      simp [hV, ← Module.finrank_eq_card_basis b]
   · have hι : ¬ IsEmpty ι := fun hι ↦ hV (by
       rw [← Module.finrank_eq_zero_iff_of_free (R := R),
         Module.finrank_eq_card_basis b, Fintype.card_of_isEmpty])

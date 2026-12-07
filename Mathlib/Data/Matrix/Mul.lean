@@ -670,7 +670,7 @@ theorem vecMulVec_ne_zero [Mul α] [Zero α] [NoZeroDivisors α] {a : m → α} 
 
 @[simp] theorem vecMulVec_eq_zero [MulZeroClass α] [NoZeroDivisors α] {a : m → α} {b : n → α} :
     vecMulVec a b = 0 ↔ a = 0 ∨ b = 0 := by
-  simp [← ext_iff, vecMulVec_apply, Matrix.zero_apply, mul_eq_zero, funext_iff, Pi.zero_apply,
+  simp [← ext_iff, vecMulVec_apply, Matrix.zero_apply, mul_eq_zero, funext_iff,
     forall_or_left, forall_or_right]
 
 theorem add_vecMulVec [Mul α] [Add α] [RightDistribClass α] (w₁ w₂ : m → α) (v : n → α) :
@@ -1274,9 +1274,9 @@ theorem mul_submatrix_one [Fintype n] [Finite o] [NonAssocSemiring α] [Decidabl
   cases nonempty_fintype o
   let A := M.submatrix id e₁.symm
   have : M = A.submatrix id e₁ := by
-    simp [A, submatrix_submatrix, Function.comp_id, submatrix_id_id, Equiv.symm_comp_self]
+    simp [A, submatrix_submatrix, submatrix_id_id, Equiv.symm_comp_self]
   rw [this, submatrix_mul_equiv]
-  simp [A, Matrix.mul_one, submatrix_submatrix, Function.comp_id, submatrix_id_id,
+  simp [A, Matrix.mul_one, submatrix_submatrix, submatrix_id_id,
     Equiv.symm_comp_self]
 
 theorem one_submatrix_mul [Fintype m] [Finite o] [NonAssocSemiring α] [DecidableEq o] (e₁ : l → o)
@@ -1285,9 +1285,9 @@ theorem one_submatrix_mul [Fintype m] [Finite o] [NonAssocSemiring α] [Decidabl
   cases nonempty_fintype o
   let A := M.submatrix e₂.symm id
   have : M = A.submatrix e₂ id := by
-    simp [A, submatrix_submatrix, Function.comp_id, submatrix_id_id, Equiv.symm_comp_self]
+    simp [A, submatrix_submatrix, submatrix_id_id, Equiv.symm_comp_self]
   rw [this, submatrix_mul_equiv]
-  simp [A, Matrix.one_mul, submatrix_submatrix, Function.comp_id, submatrix_id_id,
+  simp [A, Matrix.one_mul, submatrix_submatrix, submatrix_id_id,
     Equiv.symm_comp_self]
 
 theorem submatrix_mul_transpose_submatrix [Fintype n] [Fintype o] [AddCommMonoid α] [Mul α]

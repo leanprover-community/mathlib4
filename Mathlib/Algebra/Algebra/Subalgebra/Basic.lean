@@ -899,7 +899,7 @@ end Actions
 section Center
 
 theorem _root_.Set.algebraMap_mem_center (r : R) : algebraMap R A r ∈ Set.center A := by
-  simp [Semigroup.mem_center_iff, commutes, forall_const]
+  simp [Semigroup.mem_center_iff, commutes]
 
 variable (R A)
 

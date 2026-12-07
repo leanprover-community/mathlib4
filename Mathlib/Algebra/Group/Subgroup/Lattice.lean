@@ -208,7 +208,7 @@ theorem exists_ne_one_of_nontrivial (H : Subgroup G) [Nontrivial H] :
 @[to_additive]
 theorem nontrivial_iff_ne_bot (H : Subgroup G) : Nontrivial H ↔ H ≠ ⊥ := by
   rw [nontrivial_iff_exists_ne_one, ne_eq, eq_bot_iff_forall]
-  simp [ne_eq, not_forall, exists_prop]
+  simp [ne_eq, not_forall]
 
 /-- A subgroup is either the trivial subgroup or nontrivial. -/
 @[to_additive /-- A subgroup is either the trivial subgroup or nontrivial. -/]
@@ -259,11 +259,11 @@ theorem mem_sInf {S : Set (Subgroup G)} {x : G} : x ∈ sInf S ↔ ∀ p ∈ S, 
 
 @[to_additive (attr := simp)]
 theorem mem_iInf {ι : Sort*} {S : ι → Subgroup G} {x : G} : x ∈ ⨅ i, S i ↔ ∀ i, x ∈ S i := by
-  simp [iInf, mem_sInf, Set.forall_mem_range]
+  simp [iInf, mem_sInf]
 
 @[to_additive (attr := simp, norm_cast)]
 theorem coe_iInf {ι : Sort*} {S : ι → Subgroup G} : (↑(⨅ i, S i) : Set G) = ⋂ i, S i := by
-  simp [iInf, coe_sInf, Set.biInter_range]
+  simp [iInf, coe_sInf]
 
 /-- Subgroups of a group form a complete lattice. -/
 @[to_additive /-- The `AddSubgroup`s of an `AddGroup` form a complete lattice. -/]
@@ -589,7 +589,7 @@ theorem coe_iSup_of_directed {ι} [Nonempty ι] {S : ι → Subgroup G} (hS : Di
 theorem mem_sSup_of_directedOn {K : Set (Subgroup G)} (Kne : K.Nonempty) (hK : DirectedOn (· ≤ ·) K)
     {x : G} : x ∈ sSup K ↔ ∃ s ∈ K, x ∈ s := by
   have : Nonempty K := Kne.to_subtype
-  simp [sSup_eq_iSup', mem_iSup_of_directed hK.directed_val, SetCoe.exists, exists_prop]
+  simp [sSup_eq_iSup', mem_iSup_of_directed hK.directed_val, exists_prop]
 
 @[to_additive]
 theorem isMulCommutative_iSup {ι : Sort*} [Nonempty ι]
@@ -627,7 +627,7 @@ theorem mem_sup : x ∈ s ⊔ t ↔ ∃ y ∈ s, ∃ z ∈ t, y * z = x :=
 
 @[to_additive]
 theorem mem_sup' : x ∈ s ⊔ t ↔ ∃ (y : s) (z : t), (y : C) * z = x :=
-  mem_sup.trans <| by simp [SetLike.exists, exists_prop]
+  mem_sup.trans <| by simp [exists_prop]
 
 variable {P : C → Prop}
 

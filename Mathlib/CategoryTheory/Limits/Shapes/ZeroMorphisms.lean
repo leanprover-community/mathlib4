@@ -306,7 +306,7 @@ theorem zero_of_to_zero {X : C} (f : X ⟶ 0) : f = 0 := by ext
 
 @[to_dual zero_of_source_iso_zero]
 theorem zero_of_target_iso_zero {X Y : C} (f : X ⟶ Y) (i : Y ≅ 0) : f = 0 := by
-  have h : f = f ≫ i.hom ≫ 𝟙 0 ≫ i.inv := by simp [Iso.hom_inv_id, id_comp, comp_id]
+  have h : f = f ≫ i.hom ≫ 𝟙 0 ≫ i.inv := by simp only [Iso.hom_inv_id, id_comp, comp_id]
   simpa using h
 
 @[to_dual zero_of_target_iso_zero']
@@ -372,7 +372,7 @@ def isIsoZeroEquiv (X Y : C) : IsIso (0 : X ⟶ Y) ≃ 𝟙 X = 0 ∧ 𝟙 Y = 0
     intro i
     rw [← IsIso.hom_inv_id (0 : X ⟶ Y)]
     rw [← IsIso.inv_hom_id (0 : X ⟶ Y)]
-    simp [comp_zero, and_self, zero_comp]
+    simp only [comp_zero, and_self, zero_comp]
   invFun h := ⟨⟨(0 : Y ⟶ X), by cat_disch⟩⟩
   left_inv := by cat_disch
   right_inv := by cat_disch

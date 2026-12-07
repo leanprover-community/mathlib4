@@ -140,7 +140,7 @@ theorem edist_le_infEDist_add_ediam (hy : y ∈ s) : edist x y ≤ infEDist x s 
 @[continuity, fun_prop]
 theorem continuous_infEDist : Continuous fun x => infEDist x s :=
   continuous_of_le_add_edist 1 (by simp) <| by
-    simp [one_mul, infEDist_le_infEDist_add_edist, forall₂_true_iff]
+    simp [one_mul, infEDist_le_infEDist_add_edist]
 
 /-- The edist to a set and to its closure coincide -/
 theorem infEDist_closure : infEDist x (closure s) = infEDist x s := by
@@ -198,7 +198,7 @@ theorem disjoint_closedEBall_of_lt_infEDist {r : ℝ≥0∞} (h : r < infEDist x
 
 /-- The infimum edistance is invariant under isometries -/
 theorem infEDist_image (hΦ : Isometry Φ) : infEDist (Φ x) (Φ '' t) = infEDist x t := by
-  simp [infEDist, iInf_image, hΦ.edist_eq]
+  simp only [infEDist, iInf_image, hΦ.edist_eq]
 
 @[to_additive (attr := simp)]
 theorem infEDist_smul {M} [SMul M α] [IsIsometricSMul M α] (c : M) (x : α) (s : Set α) :
@@ -215,7 +215,7 @@ theorem _root_.IsOpen.exists_iUnion_isClosed {U : Set α} (hU : IsOpen U) :
     exact this (infEDist_zero_of_mem h)
   refine ⟨F, fun n => IsClosed.preimage continuous_infEDist isClosed_Ici, F_subset, ?_, ?_⟩
   · show ⋃ n, F n = U
-    refine Subset.antisymm (by simp [iUnion_subset_iff, F_subset, forall_const]) fun x hx => ?_
+    refine Subset.antisymm (by simp [iUnion_subset_iff, F_subset]) fun x hx => ?_
     have : x ∉ Uᶜ := by simpa using hx
     rw [mem_iff_infEDist_zero_of_closed hU.isClosed_compl] at this
     have B : 0 < infEDist x Uᶜ := by simpa [pos_iff_ne_zero] using this
@@ -331,7 +331,7 @@ theorem infEDist_le_infEDist_add_hausdorffEDist :
 /-- The Hausdorff edistance is invariant under isometries. -/
 theorem hausdorffEDist_image (h : Isometry Φ) :
     hausdorffEDist (Φ '' s) (Φ '' t) = hausdorffEDist s t := by
-  simp [hausdorffEDist, iSup_image, infEDist_image h]
+  simp only [hausdorffEDist, iSup_image, infEDist_image h]
 
 /-- The Hausdorff distance is controlled by the diameter of the union. -/
 theorem hausdorffEDist_le_ediam (hs : s.Nonempty) (ht : t.Nonempty) :

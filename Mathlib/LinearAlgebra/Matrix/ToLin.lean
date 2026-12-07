@@ -348,7 +348,7 @@ theorem Matrix.mulVecLin_pow [DecidableEq n] (M : Matrix n n R) (k : ℕ) :
 
 theorem Matrix.ker_mulVecLin_eq_bot_iff {M : Matrix m n R} :
     (LinearMap.ker M.mulVecLin) = ⊥ ↔ ∀ v, M *ᵥ v = 0 → v = 0 := by
-  simp [Submodule.eq_bot_iff, LinearMap.mem_ker, Matrix.mulVecLin_apply]
+  simp [Submodule.eq_bot_iff, LinearMap.mem_ker]
 
 theorem Matrix.range_mulVecLin (M : Matrix m n R) :
     LinearMap.range M.mulVecLin = span R (range M.col) := by
@@ -378,18 +378,18 @@ def LinearMap.toMatrix' : ((n → R) →ₗ[R] m → R) ≃ₗ[R] Matrix m n R w
   invFun := Matrix.mulVecLin
   right_inv M := by
     ext i j
-    simp [Matrix.mulVec_single_one, col_apply, Matrix.mulVecLin_apply, of_apply]
+    simp only [Matrix.mulVec_single_one, col_apply, Matrix.mulVecLin_apply, of_apply]
   left_inv f := by
     apply (Pi.basisFun R n).ext
     intro j; ext i
-    simp [Pi.basisFun_apply, Matrix.mulVec_single_one, col_apply,
+    simp only [Pi.basisFun_apply, Matrix.mulVec_single_one, col_apply,
       Matrix.mulVecLin_apply, of_apply]
   map_add' f g := by
     ext i j
-    simp [Pi.add_apply, LinearMap.add_apply, of_apply, Matrix.add_apply]
+    simp only [Pi.add_apply, LinearMap.add_apply, of_apply, Matrix.add_apply]
   map_smul' c f := by
     ext i j
-    simp [Pi.smul_apply, LinearMap.smul_apply, RingHom.id_apply, of_apply, Matrix.smul_apply]
+    simp only [Pi.smul_apply, LinearMap.smul_apply, RingHom.id_apply, of_apply, Matrix.smul_apply]
 
 /-- A `Matrix m n R` is linearly equivalent to a linear map `(n → R) →ₗ[R] (m → R)`.
 
@@ -1015,7 +1015,7 @@ variable {m : Type*} [Fintype m] [DecidableEq m] (b : Basis m R S)
 
 theorem toMatrix_lmul' (x : S) (i j) :
     LinearMap.toMatrix b b (lmul R S x) i j = b.repr (x * b j) i := by
-  simp [LinearMap.toMatrix_apply', coe_lmul_eq_mul, LinearMap.mul_apply']
+  simp [LinearMap.toMatrix_apply', coe_lmul_eq_mul]
 
 @[simp]
 theorem toMatrix_lsmul (x : R) :
@@ -1099,8 +1099,8 @@ theorem smulTower_leftMulMatrix (x) (ik jk) :
     leftMulMatrix (b.smulTower c) x ik jk =
       leftMulMatrix b (leftMulMatrix c x ik.2 jk.2) ik.1 jk.1 := by
   simp [leftMulMatrix_apply, LinearMap.toMatrix_apply, mul_comm, Basis.smulTower_apply,
-    Basis.smulTower_repr, Finsupp.smul_apply, smul_eq_mul, map_smul, mul_smul_comm,
-    coe_lmul_eq_mul, LinearMap.mul_apply']
+    Basis.smulTower_repr, Finsupp.smul_apply, smul_eq_mul, map_smul,
+    coe_lmul_eq_mul]
 
 theorem smulTower_leftMulMatrix_algebraMap (x : S) :
     leftMulMatrix (b.smulTower c) (algebraMap _ _ x) = blockDiagonal fun _ ↦ leftMulMatrix b x := by

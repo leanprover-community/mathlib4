@@ -94,11 +94,11 @@ theorem iUnion_Iic : ⋃ a : α, Iic a = univ :=
 
 @[to_dual (attr := simp)]
 theorem iUnion_Icc_right (a : α) : ⋃ b, Icc a b = Ici a := by
-  simp [← Ici_inter_Iic, ← inter_iUnion, iUnion_Iic, inter_univ]
+  simp [← Ici_inter_Iic, ← inter_iUnion, iUnion_Iic]
 
 @[to_dual (attr := simp)]
 theorem iUnion_Ioc_right (a : α) : ⋃ b, Ioc a b = Ioi a := by
-  simp [← Ioi_inter_Iic, ← inter_iUnion, iUnion_Iic, inter_univ]
+  simp [← Ioi_inter_Iic, ← inter_iUnion, iUnion_Iic]
 
 @[to_dual (attr := simp)]
 theorem iUnion_Iio [NoMaxOrder α] : ⋃ a : α, Iio a = univ :=
@@ -106,11 +106,11 @@ theorem iUnion_Iio [NoMaxOrder α] : ⋃ a : α, Iio a = univ :=
 
 @[to_dual (attr := simp)]
 theorem iUnion_Ico_right [NoMaxOrder α] (a : α) : ⋃ b, Ico a b = Ici a := by
-  simp [← Ici_inter_Iio, ← inter_iUnion, iUnion_Iio, inter_univ]
+  simp [← Ici_inter_Iio, ← inter_iUnion, iUnion_Iio]
 
 @[to_dual (attr := simp)]
 theorem iUnion_Ioo_right [NoMaxOrder α] (a : α) : ⋃ b, Ioo a b = Ioi a := by
-  simp [← Ioi_inter_Iio, ← inter_iUnion, iUnion_Iio, inter_univ]
+  simp [← Ioi_inter_Iio, ← inter_iUnion, iUnion_Iio]
 
 end Preorder
 

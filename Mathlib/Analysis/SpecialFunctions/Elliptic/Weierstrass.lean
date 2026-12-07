@@ -644,7 +644,7 @@ lemma coeff_weierstrassPExceptSeries (l₀ x : ℂ) (i : ℕ) :
         · simp_rw [Subtype.ext_iff, zpow_neg]
           congr with l
           split_ifs with e
-          · simp [e, zpow_natCast, sub_self, mul_zero]
+          · simp only [e, zpow_natCast, sub_self, mul_zero]
           · dsimp; norm_cast; ring
         · exact summable_of_hasFiniteSupport ((Set.finite_singleton ⟨l₀, hl₀⟩).subset (by simp))
     · have h₁ (l : L.lattice) : l.val ≠ l₀ := fun e ↦ hl₀ (e ▸ l.property)
@@ -953,7 +953,7 @@ lemma sumInvPow_zero : L.sumInvPow 0 = L.G := by
 lemma G_eq_zero_of_odd (n : ℕ) (hn : Odd n) : L.G n = 0 := by
   rw [← CharZero.eq_neg_self_iff, G, ← tsum_neg, ← (Equiv.neg _).tsum_eq]
   congr with l
-  simp [Equiv.neg_apply, NegMemClass.coe_neg, neg_inv, hn.neg_pow]
+  simp only [Equiv.neg_apply, NegMemClass.coe_neg, neg_inv, hn.neg_pow]
 
 /-- The lattice invariant `g₂ := 60 G₄`. -/
 def g₂ : ℂ := 60 * L.G 4

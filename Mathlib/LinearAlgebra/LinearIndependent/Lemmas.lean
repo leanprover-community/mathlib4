@@ -767,7 +767,7 @@ def equiv_linearIndependent (n : ℕ) :
   invFun s := ⟨Fin.cons s.2.val s.1.val,
     linearIndependent_finCons.mpr ⟨s.1.property, s.2.property⟩⟩
   left_inv _ := by simp [Fin.cons_self_tail, Subtype.coe_eta]
-  right_inv := fun ⟨_, _⟩ => by simp [Fin.cons_zero, Subtype.coe_eta, Sigma.mk.inj_iff,
+  right_inv := fun ⟨_, _⟩ => by simp [Fin.cons_zero, Subtype.coe_eta,
     Fin.tail_cons, heq_eq_eq, and_self]
 
 theorem linearIndependent_fin2 {f : Fin 2 → V} :
@@ -890,7 +890,7 @@ theorem exists_of_linearIndepOn_of_finite_span {s : Set V} {t : Finset V}
         have hb₂t' : b₂ ∉ s' ∪ t := fun h => hb₂t <| subset_span h
         have : s ⊆ (span K ↑(insert b₂ s' ∪ t) : Submodule K V) := fun b₃ hb₃ => by
           have : ↑(s' ∪ insert b₁ t) ⊆ insert b₁ (insert b₂ ↑(s' ∪ t) : Set V) := by
-            simp [insert_eq, union_subset_union, Subset.refl,
+            simp only [insert_eq, union_subset_union, Subset.refl,
               subset_union_right, Finset.union_insert, Finset.coe_insert]
           have hb₃ : b₃ ∈ span K (insert b₁ (insert b₂ ↑(s' ∪ t) : Set V)) :=
             span_mono this (hss' hb₃)
@@ -911,7 +911,7 @@ theorem exists_of_linearIndepOn_of_finite_span {s : Set V} {t : Finset V}
         (by simp +contextual [Set.ext_iff]) (by rwa [eq]))
   intro u h
   exact
-    ⟨u, Subset.trans h.1 (by grind), h.2.1, by simp [h.2.2, eq]⟩
+    ⟨u, Subset.trans h.1 (by grind), h.2.1, by simp only [h.2.2, eq]⟩
 
 theorem exists_finite_card_le_of_finite_of_linearIndependent_of_span {s t : Set V} (ht : t.Finite)
     (hs : LinearIndepOn K id s) (hst : s ⊆ span K t) :

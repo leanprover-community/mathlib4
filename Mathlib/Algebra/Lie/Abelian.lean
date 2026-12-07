@@ -195,7 +195,7 @@ theorem trivial_iff_le_maximal_trivial (N : LieSubmodule R L M) :
 
 theorem isTrivial_iff_max_triv_eq_top : IsTrivial L M ↔ maxTrivSubmodule R L M = ⊤ := by
   constructor
-  · rintro ⟨h⟩; ext; simp [mem_maxTrivSubmodule, h, forall_const, LieSubmodule.mem_top]
+  · rintro ⟨h⟩; ext; simp [mem_maxTrivSubmodule, h, LieSubmodule.mem_top]
   · intro h; constructor; intro x m; revert x
     rw [← mem_maxTrivSubmodule R L M, h]; exact LieSubmodule.mem_top m
 
@@ -292,7 +292,7 @@ theorem ad_ker_eq_self_module_ker : (ad R L).ker = LieModule.ker R L L :=
 @[simp]
 theorem self_module_ker_eq_center : LieModule.ker R L L = center R L := by
   ext y
-  simp [LieModule.mem_maxTrivSubmodule, LieModule.mem_ker, ← lie_skew _ y, neg_eq_zero]
+  simp only [LieModule.mem_maxTrivSubmodule, LieModule.mem_ker, ← lie_skew _ y, neg_eq_zero]
 
 theorem abelian_of_le_center (I : LieIdeal R L) (h : I ≤ center R L) : IsLieAbelian I :=
   haveI : LieModule.IsTrivial L I := (LieModule.trivial_iff_le_maximal_trivial R L L I).mpr h

@@ -713,7 +713,7 @@ theorem intervalIntegral_eq_integral_uIoc (f : ℝ → E) (a b : ℝ) (μ : Meas
     ∫ x in a..b, f x ∂μ = (if a ≤ b then 1 else -1 : ℝ) • ∫ x in Ι a b, f x ∂μ := by
   split_ifs with h
   · simp [integral_of_le h, uIoc_of_le h, one_smul]
-  · simp [integral_of_ge (not_le.1 h).le, uIoc_of_ge (not_le.1 h).le, neg_one_smul]
+  · simp [integral_of_ge (not_le.1 h).le, uIoc_of_ge (not_le.1 h).le]
 
 theorem norm_intervalIntegral_eq (f : ℝ → E) (a b : ℝ) (μ : Measure ℝ) :
     ‖∫ x in a..b, f x ∂μ‖ = ‖∫ x in Ι a b, f x ∂μ‖ := by
@@ -831,7 +831,7 @@ theorem _root_.IntervalIntegrable.integral_smul
 nonrec theorem integral_smul_const [CompleteSpace E]
     {𝕜 : Type*} [RCLike 𝕜] [NormedSpace 𝕜 E] (f : ℝ → 𝕜) (c : E) :
     ∫ x in a..b, f x • c ∂μ = (∫ x in a..b, f x ∂μ) • c := by
-  simp [intervalIntegral_eq_integral_uIoc, integral_smul_const, smul_assoc]
+  simp [intervalIntegral_eq_integral_uIoc, integral_smul_const]
 
 @[simp]
 theorem integral_const_mul [NormedDivisionRing 𝕜] [NormedAlgebra ℝ 𝕜] (r : 𝕜) (f : ℝ → 𝕜) :
@@ -850,11 +850,11 @@ theorem integral_div {𝕜 : Type*} [RCLike 𝕜] (r : 𝕜) (f : ℝ → 𝕜) 
 
 theorem integral_const' [CompleteSpace E] (c : E) :
     ∫ _ in a..b, c ∂μ = (μ.real (Ioc a b) - μ.real (Ioc b a)) • c := by
-  simp [measureReal_def, intervalIntegral, setIntegral_const, sub_smul]
+  simp [measureReal_def, intervalIntegral, sub_smul]
 
 @[simp]
 theorem integral_const [CompleteSpace E] (c : E) : ∫ _ in a..b, c = (b - a) • c := by
-  simp [integral_const', Real.volume_Ioc, ENNReal.toReal_ofReal', ← neg_sub b,
+  simp only [integral_const', Real.volume_Ioc, ENNReal.toReal_ofReal', ← neg_sub b,
     max_zero_sub_eq_self, measureReal_def]
 
 nonrec theorem integral_smul_measure (c : ℝ≥0∞) :
@@ -1325,7 +1325,7 @@ theorem integral_pos_iff_support_of_nonneg_ae' (hf : 0 ≤ᵐ[μ.restrict (Ι a 
   · rw [uIoc_of_le hab.le] at hf
     simp [hab, true_and, integral_of_le hab.le,
       setIntegral_pos_iff_support_of_nonneg_ae hf hfi.1]
-  · suffices (∫ x in a..b, f x ∂μ) ≤ 0 by simp [this.not_gt, hba.not_gt, false_and]
+  · suffices (∫ x in a..b, f x ∂μ) ≤ 0 by simp [this.not_gt, hba.not_gt]
     rw [integral_of_ge hba, neg_nonpos]
     rw [uIoc_comm, uIoc_of_le hba] at hf
     exact integral_nonneg_of_ae hf

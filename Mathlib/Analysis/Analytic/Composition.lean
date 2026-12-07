@@ -619,7 +619,7 @@ theorem compChangeOfVariables_sum {α : Type*} [AddCommMonoid α] (m M N : ℕ)
     simp only [mem_compPartialSumTarget_iff, Composition.length, H.left,
       length_ofFn, true_and, compChangeOfVariables]
     intro j
-    simp [Composition.blocksFun, (H.right _).right, List.get_ofFn]
+    simp [Composition.blocksFun, (H.right _).right]
   -- 2 - show that the map is injective
   · rintro ⟨k, blocks_fun⟩ H ⟨k', blocks_fun'⟩ H' heq
     obtain rfl : k = k' := by
@@ -657,7 +657,7 @@ theorem compPartialSumTarget_tendsto_prod_atTop :
       ⟨max n c.length + 1, bot_le, lt_of_le_of_lt (le_max_right n c.length) (lt_add_one _), fun j =>
         lt_of_le_of_lt (le_trans ?_ (le_max_left _ _)) (lt_add_one _)⟩
     apply hn
-    simp [Finset.mem_image_of_mem, Finset.mem_coe, Finset.mem_univ]
+    simp
 
 /-- The auxiliary set corresponding to the composition of partial sums asymptotically contains
 all possible compositions. -/
@@ -720,7 +720,7 @@ theorem HasFPowerSeriesWithinAt.comp {g : F → G} {f : E → F} {q : FormalMult
     exact ⟨δ, δpos, fun {z} hz => Hδ (by rwa [Set.inter_comm])⟩
   let rf' := min rf δ
   have min_pos : 0 < min rf' r := by
-    simp [rf', r_pos, Hf.r_pos, δpos, lt_min_iff, ENNReal.coe_pos, and_self_iff]
+    simp [rf', r_pos, Hf.r_pos, δpos, lt_min_iff, ENNReal.coe_pos]
   /- We will show that `g ∘ f` admits the power series `q.comp p` in the disk of
     radius `min (r, rf', δ)`. -/
   refine ⟨min rf' r, ?_⟩

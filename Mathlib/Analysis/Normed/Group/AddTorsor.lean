@@ -184,7 +184,7 @@ theorem dist_vsub_vsub_le (p₁ p₂ p₃ p₄ : P) :
 
 theorem nnDist_vsub_vsub_le (p₁ p₂ p₃ p₄ : P) :
     nnDist (p₁ -ᵥ p₂) (p₃ -ᵥ p₄) ≤ nnDist p₁ p₃ + nnDist p₂ p₄ := by
-  simp [← NNReal.coe_le_coe, NNReal.coe_add, ← dist_nnDist, dist_vsub_vsub_le]
+  simp [← NNReal.coe_le_coe, NNReal.coe_add, dist_vsub_vsub_le]
 
 @[deprecated (since := "2026-11-07")] alias nndist_vsub_vsub_le := nnDist_vsub_vsub_le
 
@@ -207,7 +207,7 @@ def pseudoMetricSpaceOfNormedAddCommGroupOfAddTorsor (V P : Type*) [SeminormedAd
     [AddTorsor V P] : PseudoMetricSpace P where
   dist x y := ‖(x -ᵥ y : V)‖
   dist_self x := by simp
-  dist_comm x y := by simp [← neg_vsub_eq_vsub_rev y x, norm_neg]
+  dist_comm x y := by simp only [← neg_vsub_eq_vsub_rev y x, norm_neg]
   dist_triangle x y z := by
     rw [← vsub_add_vsub_cancel]
     apply norm_add_le
@@ -220,7 +220,7 @@ def metricSpaceOfNormedAddCommGroupOfAddTorsor (V P : Type*) [NormedAddCommGroup
   dist x y := ‖(x -ᵥ y : V)‖
   dist_self x := by simp
   eq_of_dist_eq_zero h := by simpa using h
-  dist_comm x y := by simp [← neg_vsub_eq_vsub_rev y x, norm_neg]
+  dist_comm x y := by simp only [← neg_vsub_eq_vsub_rev y x, norm_neg]
   dist_triangle x y z := by
     rw [← vsub_add_vsub_cancel]
     apply norm_add_le

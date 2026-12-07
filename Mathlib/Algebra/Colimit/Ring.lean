@@ -283,7 +283,7 @@ lemma congr_symm_apply_of (e : (i : ι) → G i ≃+* G' i)
     (he : ∀ i j h, (e j).toRingHom.comp (f i j h) = (f' i j h).comp (e i))
     {i : ι} (g : G' i) :
     (congr e he).symm (of G' _ i g) = of G (fun _ _ h ↦ f _ _ h) i ((e i).symm g) := by
-  simp [congr, RingEquiv.ofRingHom_symm_apply, map_apply_of, RingHom.coe_coe]
+  simp [congr, map_apply_of, RingHom.coe_coe]
 
 end functorial
 

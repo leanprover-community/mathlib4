@@ -49,7 +49,7 @@ def comap [RingHomClass F R S] (I : Ideal S) : Ideal R where
   add_mem' {x y} hx hy := by
     simp only [Set.mem_preimage, SetLike.mem_coe, map_add f] at hx hy ⊢
     exact add_mem hx hy
-  zero_mem' := by simp [Set.mem_preimage, map_zero, SetLike.mem_coe, Submodule.zero_mem]
+  zero_mem' := by simp [Set.mem_preimage, map_zero, SetLike.mem_coe]
   smul_mem' c x hx := by
     simp only [smul_eq_mul, Set.mem_preimage, map_mul, SetLike.mem_coe] at *
     exact mul_mem_left I _ hx

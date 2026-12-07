@@ -426,7 +426,7 @@ theorem span_carrier_eq_dpow_span {S : Set A} (hS : S ⊆ I) :
       Set.mem_insert_of_mem _
         (fun x hx ↦ subset_span ⟨1, one_ne_zero, x, hx, by rw [hI.dpow_one (hS hx)]⟩)
     refine sInf_le_of_le ⟨J, ?_⟩ (le_refl _)
-    simp [h, ciInf_pos, J]
+    simp only [h, ciInf_pos, J]
   · rw [le_iInf₂_iff]
     intro K hK
     have : S ≤ K := by

@@ -110,7 +110,7 @@ lemma toMvPolynomial_constantCoeff (M : Matrix m n R) (i : m) :
 
 @[simp]
 lemma toMvPolynomial_zero : (0 : Matrix m n R).toMvPolynomial = 0 := by
-  ext; simp [toMvPolynomial, Matrix.zero_apply, map_zero, Finset.sum_const_zero, Pi.zero_apply]
+  ext; simp [toMvPolynomial, Matrix.zero_apply, map_zero, Finset.sum_const_zero]
 
 @[simp]
 lemma toMvPolynomial_one [DecidableEq n] : (1 : Matrix n n R).toMvPolynomial = X := by
@@ -129,7 +129,7 @@ lemma toMvPolynomial_add (M N : Matrix m n R) :
 set_option backward.isDefEq.respectTransparency.types false in
 lemma toMvPolynomial_mul (M : Matrix m n R) (N : Matrix n o R) (i : m) :
     (M * N).toMvPolynomial i = aeval N.toMvPolynomial (M.toMvPolynomial i) := by
-  simp [toMvPolynomial, Matrix.mul_apply, map_sum, Finset.sum_comm (γ := o), aeval,
+  simp only [toMvPolynomial, Matrix.mul_apply, map_sum, Finset.sum_comm (γ := o), aeval,
     AlgHom.coe_mk, coe_eval₂Hom, eval₂_monomial, algebraMap_apply, Algebra.algebraMap_self,
     RingHom.id_apply, C_apply, pow_zero, Finsupp.prod_single_index, pow_one, Finset.mul_sum,
     monomial_mul_monomial, zero_add]
@@ -185,15 +185,15 @@ lemma toMvPolynomial_constantCoeff (f : M₁ →ₗ[R] M₂) (i : ι₂) :
 
 @[simp]
 lemma toMvPolynomial_zero : (0 : M₁ →ₗ[R] M₂).toMvPolynomial b₁ b₂ = 0 := by
-  unfold toMvPolynomial; simp [map_zero, Matrix.toMvPolynomial_zero]
+  unfold toMvPolynomial; simp only [map_zero, Matrix.toMvPolynomial_zero]
 
 @[simp]
 lemma toMvPolynomial_id : (id : M₁ →ₗ[R] M₁).toMvPolynomial b₁ b₁ = X := by
-  unfold toMvPolynomial; simp [toMatrix_id, Matrix.toMvPolynomial_one]
+  unfold toMvPolynomial; simp [Matrix.toMvPolynomial_one]
 
 lemma toMvPolynomial_add (f g : M₁ →ₗ[R] M₂) :
     (f + g).toMvPolynomial b₁ b₂ = f.toMvPolynomial b₁ b₂ + g.toMvPolynomial b₁ b₂ := by
-  unfold toMvPolynomial; simp [map_add, Matrix.toMvPolynomial_add]
+  unfold toMvPolynomial; simp only [map_add, Matrix.toMvPolynomial_add]
 
 end
 
@@ -252,7 +252,7 @@ lemma polyCharpolyAux_baseChange (A : Type*) [CommRing A] [Algebra R A] :
   apply MvPolynomial.ringHom_ext
   · intro r
     simp [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply,
-      map_C, aeval_C, algebraMap_eq]
+      map_C, algebraMap_eq]
   · rintro ij
     simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply, map_X, aeval_X]
     rw [toMvPolynomial_comp _ (basis A (Basis.end bₘ)), ← toMvPolynomial_baseChange]
@@ -309,8 +309,8 @@ lemma polyCharpolyAux_map_eval [Module.Finite R M] [Module.Free R M]
     (x : ι → R) :
     (polyCharpolyAux φ b bₘ).map (MvPolynomial.eval x) =
       (φ (b.repr.symm (Finsupp.equivFunOnFinite.symm x))).charpoly := by
-  simp [← polyCharpolyAux_map_eq_charpoly φ b bₘ, LinearEquiv.apply_symm_apply,
-    Finsupp.equivFunOnFinite, Equiv.coe_fn_symm_mk, Finsupp.coe_mk]
+  simp [← polyCharpolyAux_map_eq_charpoly φ b bₘ,
+    Finsupp.equivFunOnFinite, Finsupp.coe_mk]
 
 open Algebra.TensorProduct TensorProduct in
 lemma polyCharpolyAux_map_aeval
@@ -347,7 +347,7 @@ lemma polyCharpolyAux_basisIndep {ιM' : Type*} [Fintype ιM'] [DecidableEq ιM'
     Module.Finite.of_basis (basis (MvPolynomial ι R) bₘ)
   let _h2 : Module.Free (MvPolynomial ι R) (TensorProduct R (MvPolynomial ι R) M) :=
     Module.Free.of_basis (basis (MvPolynomial ι R) bₘ)
-  simp [f, polyCharpolyAux_map_aeval, polyCharpolyAux_map_aeval]
+  simp only [f, polyCharpolyAux_map_aeval, polyCharpolyAux_map_aeval]
 
 end aux
 
@@ -552,7 +552,7 @@ lemma exists_isNilRegular_of_finrank_le_card (h : finrank R M ≤ #R) :
     by_contra! h₀
     apply polyCharpoly_coeff_nilRank_ne_zero φ b
     apply aux.eq_zero_of_forall_eval_eq_zero_of_le_card h₀ (le_trans _ h)
-    simp [n, finrank_eq_card_chooseBasisIndex, Nat.cast_le, Nat.sub_le]
+    simp [n, finrank_eq_card_chooseBasisIndex, Nat.cast_le]
   let c := Finsupp.equivFunOnFinite.symm x
   use b.repr.symm c
   rwa [isNilRegular_iff_coeff_polyCharpoly_nilRank_ne_zero _ b, LinearEquiv.apply_symm_apply]

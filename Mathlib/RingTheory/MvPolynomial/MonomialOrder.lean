@@ -179,7 +179,7 @@ theorem degree_monomial_le {d : σ →₀ ℕ} (c : R) :
     m.degree (monomial d c) ≼[m] d := by
   simp only [degree, AddEquiv.apply_symm_apply]
   apply le_trans (Finset.sup_mono support_monomial_subset)
-  simp [Finset.sup_singleton, le_refl]
+  simp [Finset.sup_singleton]
 
 theorem degree_monomial {d : σ →₀ ℕ} (c : R) [Decidable (c = 0)] :
     m.degree (monomial d c) = if c = 0 then 0 else d := by
@@ -357,7 +357,7 @@ theorem degree_add_of_lt {f g : MvPolynomial σ R} (h : m.degree g ≺[m] m.degr
   apply m.toSyn.injective
   apply le_antisymm
   · apply le_trans degree_add_le
-    simp [sup_le_iff, le_refl, true_and, le_of_lt h]
+    simp [le_of_lt h]
   · apply le_degree
     rw [mem_support_iff, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, m.coeff_eq_zero_of_lt h,
       add_zero, ← leadingCoeff, leadingCoeff_ne_zero_iff]
@@ -663,7 +663,7 @@ theorem degree_prod_le {ι : Type*} {P : ι → MvPolynomial σ R} {s : Finset �
   | insert a s has hrec =>
     rw [Finset.prod_insert has, Finset.sum_insert has]
     apply le_trans degree_mul_le
-    simp [map_add, add_le_add_iff_left, hrec]
+    simp only [map_add, add_le_add_iff_left, hrec]
 
 theorem coeff_prod_sum_degree {ι : Type*} (P : ι → MvPolynomial σ R) (s : Finset ι) :
     (∏ i ∈ s, P i).coeff (∑ i ∈ s, m.degree (P i)) = ∏ i ∈ s, m.leadingCoeff (P i) := by

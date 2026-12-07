@@ -250,7 +250,7 @@ noncomputable def L₀' : ShortComplex C where
 
 @[reassoc] lemma L₁_f_φ₁ : S.L₀'.f ≫ S.φ₁ = S.v₁₂.τ₁ := by
   dsimp only [L₀']
-  simp [← cancel_mono S.L₂.f, assoc, φ₁_L₂_f, φ₂, pullback.lift_fst_assoc,
+  simp [← cancel_mono S.L₂.f, assoc, φ₁_L₂_f, φ₂,
     S.v₁₂.comm₁₂]
 
 instance : Epi S.L₀'.g := by dsimp only [L₀']; infer_instance
@@ -268,7 +268,7 @@ lemma L₀'_exact : S.L₀'.Exact := by
 
 /-- The connecting homomorphism `δ : L₀.X₃ ⟶ L₃.X₁`. -/
 noncomputable def δ : S.L₀.X₃ ⟶ S.L₃.X₁ :=
-  S.L₀'_exact.desc (S.φ₁ ≫ S.v₂₃.τ₁) (by simp [L₁_f_φ₁_assoc, w₁₃_τ₁])
+  S.L₀'_exact.desc (S.φ₁ ≫ S.v₂₃.τ₁) (by simp only [L₁_f_φ₁_assoc, w₁₃_τ₁])
 
 @[reassoc (attr := simp)]
 lemma snd_δ : (pullback.snd _ _ : S.P ⟶ _) ≫ S.δ = S.φ₁ ≫ S.v₂₃.τ₁ :=
@@ -291,7 +291,7 @@ lemma L₀X₂ToP_comp_pullback_snd : S.L₀X₂ToP ≫ pullback.snd _ _ = S.L�
 @[reassoc]
 lemma L₀X₂ToP_comp_φ₁ : S.L₀X₂ToP ≫ S.φ₁ = 0 := by
   simp [← cancel_mono S.L₂.f, L₀X₂ToP, assoc, φ₂, φ₁_L₂_f,
-    pullback.lift_fst_assoc, w₀₂_τ₂, zero_comp]
+    w₀₂_τ₂, zero_comp]
 
 lemma L₀_g_δ : S.L₀.g ≫ S.δ = 0 := by
   rw [← L₀X₂ToP_comp_pullback_snd, assoc, S.snd_δ, L₀X₂ToP_comp_φ₁_assoc, zero_comp]
@@ -495,11 +495,11 @@ noncomputable def functorP : SnakeInput C ⥤ C where
 @[reassoc]
 lemma naturality_φ₂ (f : S₁ ⟶ S₂) : S₁.φ₂ ≫ f.f₂.τ₂ = functorP.map f ≫ S₂.φ₂ := by
   dsimp [φ₂]
-  simp [assoc, pullback.lift_fst_assoc, ← comp_τ₂, f.comm₁₂]
+  simp [assoc, ← comp_τ₂, f.comm₁₂]
 
 @[reassoc]
 lemma naturality_φ₁ (f : S₁ ⟶ S₂) : S₁.φ₁ ≫ f.f₂.τ₁ = functorP.map f ≫ S₂.φ₁ := by
-  simp [← cancel_mono S₂.L₂.f, assoc, φ₁_L₂_f, ← naturality_φ₂, f.f₂.comm₁₂, φ₁_L₂_f_assoc]
+  simp only [← cancel_mono S₂.L₂.f, assoc, φ₁_L₂_f, ← naturality_φ₂, f.f₂.comm₁₂, φ₁_L₂_f_assoc]
 
 @[reassoc]
 lemma naturality_δ (f : S₁ ⟶ S₂) : S₁.δ ≫ f.f₃.τ₁ = f.f₀.τ₃ ≫ S₂.δ := by

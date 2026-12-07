@@ -90,7 +90,7 @@ noncomputable def LFunction (Φ : ZMod N → ℂ) (s : ℂ) : ℂ :=
 /-- The L-function of a function on `ZMod 1` is a scalar multiple of the Riemann zeta function. -/
 lemma LFunction_modOne_eq (Φ : ZMod 1 → ℂ) (s : ℂ) :
     LFunction Φ s = Φ 0 * riemannZeta s := by
-  simp [LFunction, Nat.cast_one, one_cpow, ← singleton_eq_univ (0 : ZMod 1), sum_singleton,
+  simp only [LFunction, Nat.cast_one, one_cpow, ← singleton_eq_univ (0 : ZMod 1), sum_singleton,
     map_zero, hurwitzZeta_zero, one_mul]
 
 /-- For `1 < re s` the congruence L-function agrees with the sum of the Dirichlet series. -/
@@ -110,16 +110,16 @@ lemma LFunction_eq_LSeries (Φ : ZMod N → ℂ) {s : ℂ} (hs : 1 < re s) :
   _ = Φ j * (N ^ (-s) * (1 / (m + (j.val / N : ℝ)) ^ s)) := by
     rw [← mul_assoc, mul_comm _ (Φ _)]
   _ = Φ j * (1 / (N : ℝ) ^ s * (1 / ((j.val + N * m) / N : ℝ) ^ s)) := by
-    simp [cpow_neg, ← one_div, ofReal_div, ofReal_natCast, add_comm, add_div, ofReal_add,
+    simp only [cpow_neg, ← one_div, ofReal_div, ofReal_natCast, add_comm, add_div, ofReal_add,
       ofReal_mul, mul_div_cancel_left₀ (m : ℂ) (Nat.cast_ne_zero.mpr (NeZero.ne N))]
   _ = Φ j / ((N : ℝ) * ((j.val + N * m) / N : ℝ)) ^ s := by -- this is the delicate step!
     rw [one_div_mul_one_div, mul_one_div, ofReal_mul_cpow]; positivity
   _ = Φ j / (N * (j.val + N * m) / N) ^ s := by
-    simp [ofReal_natCast, ofReal_div, ofReal_add, ofReal_mul, mul_div_assoc]
+    simp only [ofReal_natCast, ofReal_div, ofReal_add, ofReal_mul, mul_div_assoc]
   _ = Φ j / (j.val + N * m) ^ s := by
     rw [mul_div_cancel_left₀ _ (Nat.cast_ne_zero.mpr (NeZero.ne N))]
   _ = Φ ↑(j.val + N * m) / (↑(j.val + N * m)) ^ s := by
-    simp [Nat.cast_add, Nat.cast_mul, natCast_zmod_val, natCast_self, zero_mul, add_zero]
+    simp only [Nat.cast_add, Nat.cast_mul, natCast_zmod_val, natCast_self, zero_mul, add_zero]
   _ = LSeries.term (Φ ·) s (j.val + N * m) := by
     rw [LSeries.term_of_ne_zero' (ne_zero_of_one_lt_re hs)]
 
@@ -273,7 +273,7 @@ lemma LFunction_def_odd (hΦ : Φ.Odd) (s : ℂ) :
 @[simp] lemma LFunction_apply_zero_of_even (hΦ : Φ.Even) :
     LFunction Φ 0 = -Φ 0 / 2 := by
   simp [LFunction_def_even hΦ, neg_zero, cpow_zero, hurwitzZetaEven_apply_zero,
-    toAddCircle_eq_zero, mul_ite, mul_div, mul_neg_one, mul_zero, sum_ite_eq', Finset.mem_univ,
+    toAddCircle_eq_zero, mul_ite, mul_div, mul_zero, sum_ite_eq', Finset.mem_univ,
     ↓reduceIte, one_mul]
 
 /-- The L-function of an even function vanishes at negative even integers. -/
@@ -299,7 +299,7 @@ noncomputable def completedLFunction (Φ : ZMod N → ℂ) (s : ℂ) : ℂ :=
   + N ^ (-s) * ∑ j, Φ j * completedHurwitzZetaOdd (toAddCircle j) s
 
 @[simp] lemma completedLFunction_zero (s : ℂ) : completedLFunction (0 : ZMod N → ℂ) s = 0 := by
-  simp [completedLFunction, Pi.zero_apply, zero_mul, sum_const_zero, mul_zero, zero_add]
+  simp [completedLFunction, zero_mul, sum_const_zero, mul_zero]
 
 lemma completedLFunction_const_mul (a : ℂ) (Φ : ZMod N → ℂ) (s : ℂ) :
     completedLFunction (fun j ↦ a * Φ j) s = a * completedLFunction Φ s := by
@@ -499,7 +499,7 @@ theorem completedLFunction_one_sub_even (hΦ : Φ.Even) (s : ℂ)
       (fun t ht ↦ DifferentiableAt.differentiableWithinAt ?_) hUo
     apply ((differentiableAt_id.sub_const 1).const_cpow (.inl (NeZero.ne _))).mul
     apply differentiableAt_completedLFunction _ _ (ht.1.imp_right fun h ↦ dft_apply_zero Φ ▸ h)
-    exact ht.2.imp_right (fun h ↦ by simp [← dft_apply_zero, dft_dft, neg_zero, h, smul_zero])
+    exact ht.2.imp_right (fun h ↦ by simp [← dft_apply_zero, dft_dft, neg_zero, h])
   -- set where we know equality
   have hV : {z | 1 < re z} ∈ 𝓝 2 := (continuous_re.isOpen_preimage _ isOpen_Ioi).mem_nhds (by simp)
   have hFG : F =ᶠ[𝓝 2] G := eventually_of_mem hV <| fun t ht ↦ by

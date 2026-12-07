@@ -77,7 +77,7 @@ lemma jacobiSum_eq_sum_sdiff (χ ψ : MulChar F R) :
     neg_eq_zero]
   apply sum_eq_zero
   simp [mem_insert, mem_singleton, forall_eq_or_imp, χ.map_zero, neg_zero, add_zero, map_one,
-    mul_one, forall_eq, add_neg_cancel, ψ.map_zero, mul_zero, and_self]
+    mul_one, add_neg_cancel, ψ.map_zero, mul_zero, and_self]
 
 private lemma jacobiSum_eq_aux (χ ψ : MulChar F R) :
     jacobiSum χ ψ = ∑ x : F, χ x + ∑ x : F, ψ x - Fintype.card F +
@@ -326,7 +326,7 @@ lemma gaussSum_pow_eq_prod_jacobiSum_aux (χ : MulChar F R) (ψ : AddChar F R) {
     (hn₁ : 0 < n) (hn₂ : n < orderOf χ) :
     gaussSum χ ψ ^ n = gaussSum (χ ^ n) ψ * ∏ j ∈ Ico 1 n, jacobiSum χ (χ ^ j) := by
   induction n, hn₁ using Nat.le_induction with
-  | base => simp [pow_one, le_refl, Ico_eq_empty_of_le, prod_empty, mul_one]
+  | base => simp [pow_one, Ico_eq_empty_of_le, prod_empty, mul_one]
   | succ n hn ih =>
       specialize ih <| lt_trans (Nat.lt_succ_self n) hn₂
       have gauss_rw : gaussSum (χ ^ n) ψ * gaussSum χ ψ =

@@ -567,7 +567,7 @@ section LinearOrderedField
 variable [Field α] [LinearOrder α] [IsStrictOrderedRing α] {a b c d : α} {n : ℤ}
 
 theorem div_pos_iff : 0 < a / b ↔ 0 < a ∧ 0 < b ∨ a < 0 ∧ b < 0 := by
-  simp [division_def, mul_pos_iff, inv_pos, inv_lt_zero]
+  simp [division_def, mul_pos_iff, inv_pos]
 
 theorem div_neg_iff : a / b < 0 ↔ 0 < a ∧ b < 0 ∨ a < 0 ∧ 0 < b := by
   simp [division_def, mul_neg_iff]

@@ -71,7 +71,7 @@ theorem nhdsKer_sUnion (S : Set (Set X)) : nhdsKer (⋃₀ S) = ⋃ s ∈ S, nhd
 theorem mem_nhdsKer_iff_specializes : x ∈ nhdsKer s ↔ ∃ y ∈ s, x ⤳ y := calc
   x ∈ nhdsKer s ↔ x ∈ nhdsKer (⋃ y ∈ s, {y}) := by simp
   _ ↔ ∃ y ∈ s, x ⤳ y := by
-    simp [nhdsKer_iUnion, mem_nhdsKer_singleton, mem_iUnion₂, exists_prop]
+    simp only [nhdsKer_iUnion, mem_nhdsKer_singleton, mem_iUnion₂, exists_prop]
 
 @[gcongr, mono] lemma nhdsKer_mono : Monotone (nhdsKer : Set X → Set X) :=
   fun _s _t h ↦ ker_mono <| nhdsSet_mono h

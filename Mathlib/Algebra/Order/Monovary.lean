@@ -378,7 +378,7 @@ lemma antivaryOn_iff_forall_smul_nonpos :
 
 lemma monovary_iff_forall_smul_nonneg : Monovary f g ↔ ∀ i j, 0 ≤ (f j - f i) • (g j - g i) :=
   monovaryOn_univ.symm.trans <| monovaryOn_iff_forall_smul_nonneg.trans <| by
-    simp [Set.mem_univ, forall_true_left]
+    simp [Set.mem_univ]
 
 lemma antivary_iff_forall_smul_nonpos : Antivary f g ↔ ∀ i j, (f j - f i) • (g j - g i) ≤ 0 :=
 monovary_toDual_right.symm.trans <| by rw [monovary_iff_forall_smul_nonneg]; rfl
@@ -401,7 +401,7 @@ lemma antivaryOn_iff_smul_rearrangement :
 lemma monovary_iff_smul_rearrangement :
     Monovary f g ↔ ∀ i j, f i • g j + f j • g i ≤ f i • g i + f j • g j :=
   monovaryOn_univ.symm.trans <| monovaryOn_iff_smul_rearrangement.trans <| by
-    simp [Set.mem_univ, forall_true_left]
+    simp [Set.mem_univ]
 
 /-- Two functions antivary iff the rearrangement inequality holds. -/
 lemma antivary_iff_smul_rearrangement :

@@ -167,7 +167,7 @@ protected def mul {A : Type*} [Semiring A] [Algebra R A] {S : Submonoid R}
     rw [mk_eq]
     use u₁ * u₂
     dsimp [Submonoid.smul_def] at *
-    simp [mul_smul_mul_comm, e₁, e₂])
+    simp only [mul_smul_mul_comm, e₁, e₂])
 
 instance (priority := 900) {A : Type*} [Semiring A] [Algebra R A] {S : Submonoid R} :
     Monoid (LocalizedModule S A) :=
@@ -619,7 +619,7 @@ noncomputable def lift' (g : M →ₗ[R] M'')
     rw [Module.End.algebraMap_isUnit_inv_apply_eq_iff, ← map_smul, eq_comm,
       Module.End.algebraMap_isUnit_inv_apply_eq_iff]
     have : c • s • g m' = c • s' • g m := by
-      simp [Submonoid.smul_def, ← g.map_smul, eq1]
+      simp only [Submonoid.smul_def, ← g.map_smul, eq1]
     have : Function.Injective (h c).unit.inv := ((Module.End.isUnit_iff _).1 (by simp)).1
     apply_fun (h c).unit.inv
     rw [Units.inv_eq_val_inv, Module.End.algebraMap_isUnit_inv_apply_eq_iff, ←

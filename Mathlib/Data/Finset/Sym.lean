@@ -107,7 +107,7 @@ theorem sym2_toFinset [DecidableEq α] (m : Multiset α) :
     m.toFinset.sym2 = m.sym2.toFinset := by
   ext z
   refine z.ind fun x y ↦ ?_
-  simp [mk_mem_sym2_iff, Multiset.mem_toFinset, Multiset.mk_mem_sym2_iff]
+  simp [Multiset.mem_toFinset, Multiset.mk_mem_sym2_iff]
 
 @[simp]
 theorem sym2_empty : (∅ : Finset α).sym2 = ∅ := rfl

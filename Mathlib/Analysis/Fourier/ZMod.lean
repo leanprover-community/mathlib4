@@ -63,16 +63,16 @@ private lemma auxDFT_auxDFT (Φ : ZMod N → E) : auxDFT (auxDFT Φ) = fun j ↦
   simp only [← sum_smul, ← neg_mul]
   have h1 (t : ZMod N) : ∑ i, stdAddChar (t * i) = if t = 0 then ↑N else 0 := by
     split_ifs with h
-    · simp [h, zero_mul, map_zero_eq_one, sum_const, card_univ, card,
+    · simp only [h, zero_mul, map_zero_eq_one, sum_const, card_univ, card,
         nsmul_eq_mul, mul_one]
     · exact sum_eq_zero_of_ne_one (isPrimitive_stdAddChar N h)
   have h2 (x j : ZMod N) : -(j + x) = 0 ↔ x = -j := by
     rw [neg_add, add_comm, add_eq_zero_iff_neg_eq, neg_neg]
-  simp [h1, h2, ite_smul, zero_smul, sum_ite_eq', mem_univ, ite_true]
+  simp only [h1, h2, ite_smul, zero_smul, sum_ite_eq', mem_univ, ite_true]
 
 private lemma auxDFT_smul (c : ℂ) (Φ : ZMod N → E) :
     auxDFT (c • Φ) = c • auxDFT Φ := by
-  ext; simp [Pi.smul_def, auxDFT, smul_sum, smul_comm c]
+  ext; simp [auxDFT, smul_sum, smul_comm c]
 
 end private_defs
 
@@ -87,7 +87,7 @@ equivalence. Denoted as `𝓕` within the `ZMod` namespace.
 noncomputable def dft : (ZMod N → E) ≃ₗ[ℂ] (ZMod N → E) where
   toFun := auxDFT
   map_add' Φ₁ Φ₂ := by
-    ext; simp [auxDFT, Pi.add_def, smul_add, sum_add_distrib]
+    ext; simp [auxDFT, smul_add, sum_add_distrib]
   map_smul' c Φ := by
     ext; simp [auxDFT, Pi.smul_apply, RingHom.id_apply, smul_sum, smul_comm c]
   invFun Φ k := (N : ℂ)⁻¹ • auxDFT Φ (-k)
@@ -113,7 +113,7 @@ lemma dft_def (Φ : ZMod N → E) :
 
 lemma invDFT_apply (Ψ : ZMod N → E) (k : ZMod N) :
     𝓕⁻ Ψ k = (N : ℂ)⁻¹ • ∑ j : ZMod N, stdAddChar (j * k) • Ψ j := by
-  simp [dft, LinearEquiv.coe_symm_mk, auxDFT, mul_neg, neg_neg]
+  simp [dft, auxDFT, mul_neg, neg_neg]
 
 lemma invDFT_def (Ψ : ZMod N → E) :
     𝓕⁻ Ψ = fun k ↦ (N : ℂ)⁻¹ • ∑ j : ZMod N, stdAddChar (j * k) • Ψ j :=
@@ -136,7 +136,7 @@ lemma dft_eq_fourier {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [Com
     (Φ : ZMod N → E) (k : ZMod N) :
     𝓕 Φ k = Fourier.fourierIntegral toCircle Measure.count Φ k := by
   simp [dft_apply, stdAddChar_apply, Fourier.fourierIntegral_def, Circle.smul_def,
-    integral_countable <| .of_finite .., count_real_singleton, one_smul, tsum_fintype]
+    integral_countable <| .of_finite .., one_smul, tsum_fintype]
 
 end defs
 

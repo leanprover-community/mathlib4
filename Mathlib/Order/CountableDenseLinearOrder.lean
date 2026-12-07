@@ -97,7 +97,7 @@ lemma exists_orderEmbedding_insert [DenselyOrdered β] [NoMinOrder β] [NoMaxOrd
       else simp [Finset.eq_of_mem_insert_of_notMem hy hyS, lt_self_iff_false] at hxy
   · ext x
     simp [OrderEmbedding.coe_ofStrictMono,
-      Function.comp_apply, Finset.coe_mem, ↓reduceDIte, Subtype.coe_eta]
+      Function.comp_apply, ↓reduceDIte, Subtype.coe_eta]
 
 variable (α β)
 

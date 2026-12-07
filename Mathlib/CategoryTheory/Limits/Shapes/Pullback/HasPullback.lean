@@ -290,7 +290,7 @@ This is an isomorphism iff `G` preserves the pushout of `f,g`; see
 def pullbackComparison (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g] [HasPullback (G.map f) (G.map g)] :
     G.obj (pullback f g) ⟶ pullback (G.map f) (G.map g) :=
   pullback.lift (G.map (pullback.fst f g)) (G.map (pullback.snd f g))
-    (by simp [← G.map_comp, pullback.condition])
+    (by simp only [← G.map_comp, pullback.condition])
 
 @[to_dual (attr := reassoc (attr := simp)) inl_comp_pushoutComparison]
 theorem pullbackComparison_comp_fst (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g]
@@ -308,7 +308,7 @@ theorem pullbackComparison_comp_snd (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g
 theorem map_lift_pullbackComparison (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g]
     [HasPullback (G.map f) (G.map g)] {W : C} {h : W ⟶ X} {k : W ⟶ Y} (w : h ≫ f = k ≫ g) :
     G.map (pullback.lift _ _ w) ≫ pullbackComparison G f g =
-      pullback.lift (G.map h) (G.map k) (by simp [← G.map_comp, w]) := by
+      pullback.lift (G.map h) (G.map k) (by simp only [← G.map_comp, w]) := by
   ext <;> simp [← G.map_comp]
 
 @[to_dual (attr := reassoc)]

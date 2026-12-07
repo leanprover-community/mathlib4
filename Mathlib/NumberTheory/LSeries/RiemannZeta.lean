@@ -198,7 +198,7 @@ theorem completedZeta_eq_tsum_of_one_lt_re {s : ℂ} (hs : 1 < re s) :
     ← tsum_mul_left]
   congr 1 with n
   split_ifs with h
-  · simp [h, Nat.cast_zero, zero_cpow (Complex.ne_zero_of_one_lt_re hs), div_zero]
+  · simp [h, zero_cpow (Complex.ne_zero_of_one_lt_re hs), div_zero]
   · rfl
 
 /-- The Riemann zeta function agrees with the naive Dirichlet-series definition when the latter

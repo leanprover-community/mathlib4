@@ -86,7 +86,7 @@ theorem ae_eq_zero_of_forall_dual_of_isSeparable [NormedAddCommGroup E] [NormedS
   have A : ∀ a : E, a ∈ t → (∀ x, ⟪a, s x⟫ = (0 : 𝕜)) → a = 0 := by
     intro a hat ha
     contrapose! ha
-    have a_pos : 0 < ‖a‖ := by simp [ha, norm_pos_iff, Ne, not_false_iff]
+    have a_pos : 0 < ‖a‖ := by simp [ha, norm_pos_iff, Ne]
     have a_mem : a ∈ closure d := hd hat
     obtain ⟨x, hx⟩ : ∃ x : d, dist a x < ‖a‖ / 2 := by
       rcases Metric.mem_closure_iff.1 a_mem (‖a‖ / 2) (half_pos a_pos) with ⟨x, h'x, hx⟩

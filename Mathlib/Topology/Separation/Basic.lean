@@ -134,7 +134,7 @@ theorem TopologicalSpace.IsTopologicalBasis.eq_iff [T0Space X] {b : Set (Set X)}
 
 theorem t0Space_iff_exists_isOpen_xor_mem (X : Type u) [TopologicalSpace X] :
     T0Space X ↔ Pairwise fun x y => ∃ U : Set X, IsOpen U ∧ Xor (x ∈ U) (y ∈ U) := by
-  simp [t0Space_iff_not_inseparable, xor_iff_not_iff, not_forall, exists_prop,
+  simp [t0Space_iff_not_inseparable, xor_iff_not_iff, not_forall,
     inseparable_iff_forall_isOpen, Pairwise]
 
 theorem exists_isOpen_xor_mem [T0Space X] {x y : X} (h : x ≠ y) :
@@ -228,7 +228,7 @@ instance Subtype.t0Space [T0Space X] {p : X → Prop} : T0Space (Subtype p) :=
 
 theorem t0Space_iff_or_notMem_closure (X : Type u) [TopologicalSpace X] :
     T0Space X ↔ Pairwise fun a b : X => a ∉ closure ({b} : Set X) ∨ b ∉ closure ({a} : Set X) := by
-  simp [t0Space_iff_not_inseparable, inseparable_iff_mem_closure, not_and_or]
+  simp only [t0Space_iff_not_inseparable, inseparable_iff_mem_closure, not_and_or]
 
 instance Prod.instT0Space [TopologicalSpace Y] [T0Space X] [T0Space Y] : T0Space (X × Y) :=
   ⟨fun _ _ h => Prod.ext (h.map continuous_fst).eq (h.map continuous_snd).eq⟩
@@ -1096,7 +1096,7 @@ theorem IsCompact.finite_compact_cover {s : Set X} (hs : IsCompact s) {ι : Type
       rcases eq_or_ne i x with rfl | hi
       · simp [update_self, h2K₁]
       · simp [update_of_ne hi, h2K]
-    · simp [Finset.set_biUnion_insert_update _ hx, hK, h3K]
+    · simp only [Finset.set_biUnion_insert_update _ hx, hK, h3K]
 
 theorem R1Space.of_continuous_specializes_imp [TopologicalSpace Y] {f : Y → X} (hc : Continuous f)
     (hspec : ∀ x y, f x ⤳ f y → x ⤳ y) : R1Space Y where

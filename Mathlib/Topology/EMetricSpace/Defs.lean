@@ -43,7 +43,7 @@ in terms of the elements of the uniformity. -/
 theorem uniformity_dist_of_mem_uniformity [LT β] {U : Filter (α × α)} (z : β)
     (D : α → α → β) (H : ∀ s, s ∈ U ↔ ∃ ε > z, ∀ {a b : α}, D a b < ε → (a, b) ∈ s) :
     U = ⨅ ε > z, 𝓟 { p : α × α | D p.1 p.2 < ε } :=
-  HasBasis.eq_biInf ⟨fun s => by simp [H, subset_def, Prod.forall, mem_ofPred]⟩
+  HasBasis.eq_biInf ⟨fun s => by simp [H, subset_def, Prod.forall]⟩
 
 open scoped Uniformity Topology Filter NNReal ENNReal Pointwise
 
@@ -644,7 +644,7 @@ theorem mem_closure_iff : x ∈ closure s ↔ ∀ ε > 0, ∃ y ∈ s, edist x y
 
 lemma dense_iff : Dense s ↔ ∀ (x : α), ∀ r > 0, (eball x r ∩ s).Nonempty :=
   forall_congr' fun x => by
-    simp [mem_closure_iff, Set.Nonempty, mem_inter_iff, and_comm, mem_eball']
+    simp only [mem_closure_iff, Set.Nonempty, mem_inter_iff, and_comm, mem_eball']
 
 theorem tendsto_nhds {f : Filter β} {u : β → α} {a : α} :
     Tendsto u f (𝓝 a) ↔ ∀ ε > 0, ∀ᶠ x in f, edist (u x) a < ε :=

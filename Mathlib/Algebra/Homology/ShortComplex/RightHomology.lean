@@ -834,7 +834,7 @@ lemma p_comp_opcyclesIso_inv : h.p ≫ h.opcyclesIso.inv = S.pOpcycles := by
 
 @[reassoc (attr := simp)]
 lemma pOpcycles_comp_opcyclesIso_hom : S.pOpcycles ≫ h.opcyclesIso.hom = h.p := by
-  simp [← h.p_comp_opcyclesIso_inv, assoc, Iso.inv_hom_id, comp_id]
+  simp only [← h.p_comp_opcyclesIso_inv, assoc, Iso.inv_hom_id, comp_id]
 
 attribute [local implicit_reducible] rightHomology opcycles in
 @[reassoc (attr := simp)]

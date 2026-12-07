@@ -101,8 +101,8 @@ theorem indicator_le_thickenedIndicatorAux (δ : ℝ) (E : Set α) :
     (E.indicator fun _ => (1 : ℝ≥0∞)) ≤ thickenedIndicatorAux δ E := by
   intro a
   by_cases h : a ∈ E
-  · simp [h, indicator_of_mem, thickenedIndicatorAux_one δ E h, le_refl]
-  · simp [h, indicator_of_notMem, not_false_iff, zero_le]
+  · simp [h, indicator_of_mem, thickenedIndicatorAux_one δ E h]
+  · simp [h, indicator_of_notMem, zero_le]
 
 theorem thickenedIndicatorAux_subset (δ : ℝ) {E₁ E₂ : Set α} (subset : E₁ ⊆ E₂) :
     thickenedIndicatorAux δ E₁ ≤ thickenedIndicatorAux δ E₂ :=
@@ -137,7 +137,7 @@ theorem thickenedIndicatorAux_tendsto_indicator_closure {δseq : ℕ → ℝ}
         simp [x_mem_closure, indicator_of_mem]]
     exact tendsto_const_nhds
   · rw [show (closure E).indicator (fun _ => (1 : ℝ≥0∞)) x = 0 by
-        simp [x_mem_closure, indicator_of_notMem, not_false_iff]]
+        simp [x_mem_closure, indicator_of_notMem]]
     rcases exists_real_pos_lt_infEDist_of_notMem_closure x_mem_closure with ⟨ε, ⟨ε_pos, ε_lt⟩⟩
     rw [Metric.tendsto_nhds] at δseq_lim
     specialize δseq_lim ε ε_pos
@@ -212,8 +212,8 @@ theorem indicator_le_thickenedIndicator {δ : ℝ} (δ_pos : 0 < δ) (E : Set α
     (E.indicator fun _ => (1 : ℝ≥0)) ≤ thickenedIndicator δ_pos E := by
   intro a
   by_cases h : a ∈ E
-  · simp [h, indicator_of_mem, thickenedIndicator_one δ_pos E h, le_refl]
-  · simp [h, indicator_of_notMem, not_false_iff, zero_le]
+  · simp [h, indicator_of_mem, thickenedIndicator_one δ_pos E h]
+  · simp [h, indicator_of_notMem, zero_le]
 
 theorem thickenedIndicator_mono {δ₁ δ₂ : ℝ} (δ₁_pos : 0 < δ₁) (δ₂_pos : 0 < δ₂) (hle : δ₁ ≤ δ₂)
     (E : Set α) : ⇑(thickenedIndicator δ₁_pos E) ≤ thickenedIndicator δ₂_pos E := by

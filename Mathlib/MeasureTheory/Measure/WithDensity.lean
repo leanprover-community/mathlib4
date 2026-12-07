@@ -269,18 +269,18 @@ theorem withDensity_apply_eq_zero' {f : α → ℝ≥0∞} {s : Set α} (hf : AE
       lintegral_eq_zero_iff' (AEMeasurable.restrict hf),
       EventuallyEq, ae_restrict_iff'₀, ae_iff] at A
     swap
-    · simp [measurableSet_toMeasurable, MeasurableSet.nullMeasurableSet]
+    · simp only [measurableSet_toMeasurable, MeasurableSet.nullMeasurableSet]
     simp only [Pi.zero_apply] at A
     convert A using 2
     ext x
-    simp [and_comm, exists_prop, mem_inter_iff, mem_ofPred_eq,
+    simp only [and_comm, exists_prop, mem_inter_iff, mem_ofPred_eq,
       not_forall]
   · intro hs
     let t := toMeasurable μ ({ x | f x ≠ 0 } ∩ s)
     have A : s ⊆ t ∪ { x | f x = 0 } := by
       intro x hx
       rcases eq_or_ne (f x) 0 with (fx | fx)
-      · simp [fx, mem_union, mem_ofPred_eq, or_true]
+      · simp only [fx, mem_union, mem_ofPred_eq, or_true]
       · left
         apply subset_toMeasurable _ _
         exact ⟨fx, hx⟩
@@ -296,7 +296,7 @@ theorem withDensity_apply_eq_zero' {f : α → ℝ≥0∞} {s : Set α} (hf : AE
     have M : MeasurableSet { x : α | g x = 0 } := hg (measurableSet_singleton _)
     rw [withDensity_apply _ M, lintegral_eq_zero_iff hg]
     filter_upwards [ae_restrict_mem M]
-    simp [imp_self, Pi.zero_apply, imp_true_iff]
+    simp only [imp_self, Pi.zero_apply, imp_true_iff]
 
 theorem withDensity_apply_eq_zero {f : α → ℝ≥0∞} {s : Set α} (hf : Measurable f) :
     μ.withDensity f s = 0 ↔ μ ({ x | f x ≠ 0 } ∩ s) = 0 :=
@@ -307,7 +307,7 @@ theorem ae_withDensity_iff' {p : α → Prop} {f : α → ℝ≥0∞} (hf : AEMe
   rw [ae_iff, ae_iff, withDensity_apply_eq_zero' hf, iff_iff_eq]
   congr
   ext x
-  simp [exists_prop, mem_inter_iff, mem_ofPred_eq, not_forall]
+  simp [mem_inter_iff, mem_ofPred_eq]
 
 theorem ae_withDensity_iff {p : α → Prop} {f : α → ℝ≥0∞} (hf : Measurable f) :
     (∀ᵐ x ∂μ.withDensity f, p x) ↔ ∀ᵐ x ∂μ, f x ≠ 0 → p x :=
@@ -317,7 +317,7 @@ theorem ae_withDensity_iff_ae_restrict' {p : α → Prop} {f : α → ℝ≥0∞
     (hf : AEMeasurable f μ) :
     (∀ᵐ x ∂μ.withDensity f, p x) ↔ ∀ᵐ x ∂μ.restrict { x | f x ≠ 0 }, p x := by
   rw [ae_withDensity_iff' hf, ae_restrict_iff'₀]
-  · simp [mem_ofPred]
+  · simp
   · rcases hf with ⟨g, hg, hfg⟩
     have nonneg_eq_ae : {x | g x ≠ 0} =ᵐ[μ] {x | f x ≠ 0} := by
       filter_upwards [hfg] with a ha

@@ -174,7 +174,7 @@ theorem eq_of_cmp_eq : ∀ {o₁ o₂}, cmp o₁ o₂ = Ordering.eq → o₁ = o
     simp
 
 protected theorem zero_lt_one : (0 : ONote) < 1 := by
-  simp [lt_def, repr_zero, repr_one, Nat.cast_one, zero_lt_one]
+  simp [lt_def, repr_zero, repr_one, Nat.cast_one]
 
 /-- `NFBelow o b` says that `o` is a normal form ordinal notation satisfying `repr o < ω ^ b`. -/
 inductive NFBelow : ONote → Ordinal.{0} → Prop
@@ -698,7 +698,7 @@ instance nf_scale (x) [NF x] (o) [NF o] : NF (scale x o) := by
 
 @[simp]
 theorem repr_scale (x) [NF x] (o) [NF o] : repr (scale x o) = ω ^ repr x * repr o := by
-  simp [scale_eq_mul, repr_mul, repr, PNat.one_coe, Nat.cast_one, mul_one, add_zero]
+  simp [scale_eq_mul, repr_mul, repr, Nat.cast_one, mul_one, add_zero]
 
 theorem nf_repr_split {o o' m} [NF o] (h : split o = (o', m)) : NF o' ∧ repr o = repr o' + m := by
   rcases e : split' o with ⟨a, n⟩
@@ -1001,7 +1001,7 @@ theorem fundamentalSequence_has_prop (o) : FundamentalSequenceProp o (fundamenta
             have := PNat.natPred_add_one m; rw [e'] at this; exact PNat.coe_inj.1 this.symm]) <;>
       (try rw [show m = (m' + 1).succPNat by
               rw [← e', ← PNat.coe_inj, Nat.succPNat_coe, ← Nat.add_one, PNat.natPred_add_one]]) <;>
-      simp [repr, repr_zero, iha, ihb, opow_lt_opow_iff_right one_lt_omega0,
+      simp only [repr, repr_zero, iha, ihb, opow_lt_opow_iff_right one_lt_omega0,
         add_lt_add_iff_left, add_zero, lt_add_iff_pos_right, lt_def, mul_one, Nat.cast_zero,
         Nat.cast_succ, Nat.succPNat_coe, succ_eq_add_one, opow_add_one, opow_zero, mul_add_one,
         PNat.one_coe, _root_.zero_add, zero_def]

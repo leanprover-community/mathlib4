@@ -763,7 +763,7 @@ lemma MorphismProperty.map_eq_iff_postcomp {X Y : C} (f₁ f₂ : X ⟶ Y) :
     dsimp at t₁ t₂ hst hft ht
     grind
   · rintro ⟨Z, s, hs, fac⟩
-    simp [← cancel_mono (Localization.isoOfHom L W s hs).hom,
+    simp only [← cancel_mono (Localization.isoOfHom L W s hs).hom,
       Localization.isoOfHom_hom, ← L.map_comp, fac]
 
 include W in
@@ -968,7 +968,7 @@ lemma MorphismProperty.map_eq_iff_precomp {Y Z : C} (f₁ f₂ : Y ⟶ Z) :
     dsimp at t₁ t₂ hst hft ht
     grind
   · rintro ⟨Z, s, hs, fac⟩
-    simp [← cancel_epi (Localization.isoOfHom L W s hs).hom,
+    simp only [← cancel_epi (Localization.isoOfHom L W s hs).hom,
       Localization.isoOfHom_hom, ← L.map_comp, fac]
 
 include W in

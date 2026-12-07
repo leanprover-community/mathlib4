@@ -75,7 +75,7 @@ theorem _root_.IsTop.atTop_eq [Preorder α] {a : α} (ha : IsTop a) : atTop = �
 
 @[to_dual]
 theorem atTop_eq_generate_Ici [Preorder α] : atTop = generate (range (Ici (α := α))) := by
-  simp [generate_eq_biInf, atTop, iInf_range]
+  simp only [generate_eq_biInf, atTop, iInf_range]
 
 @[to_dual]
 theorem Frequently.forall_exists_of_atTop [Preorder α] {p : α → Prop}

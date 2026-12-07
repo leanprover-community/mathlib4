@@ -112,7 +112,7 @@ theorem realize_functions_apply₂ {f : L.Functions 2} {t₁ t₂ : L.Term α} {
   rw [Functions.apply₂, Term.realize]
   refine congr rfl (funext (Fin.cases ?_ ?_))
   · simp [Matrix.cons_val_zero]
-  · simp [Matrix.cons_val_succ, Matrix.cons_val_fin_one, forall_const]
+  · simp [Matrix.cons_val_succ, Matrix.cons_val_fin_one]
 
 theorem realize_con {A : Set M} {a : A} {v : α → M} : (L.con a).term.realize v = a :=
   rfl
@@ -314,7 +314,7 @@ theorem realize_rel₂ {R : L.Relations 2} {t₁ t₂ : L.Term _} :
   rw [Relations.boundedFormula₂, realize_rel, iff_eq_eq]
   refine congr rfl (funext (Fin.cases ?_ ?_))
   · simp [Matrix.cons_val_zero]
-  · simp [Matrix.cons_val_succ, Matrix.cons_val_fin_one, forall_const]
+  · simp [Matrix.cons_val_succ, Matrix.cons_val_fin_one]
 
 @[simp]
 theorem realize_sup : (φ ⊔ ψ).Realize v xs ↔ φ.Realize v xs ∨ ψ.Realize v xs := by
@@ -565,7 +565,7 @@ theorem realize_rel₂ {R : L.Relations 2} {t₁ t₂ : L.Term _} :
   rw [Relations.formula₂, realize_rel, iff_eq_eq]
   refine congr rfl (funext (Fin.cases ?_ ?_))
   · simp [Matrix.cons_val_zero]
-  · simp [Matrix.cons_val_succ, Matrix.cons_val_fin_one, forall_const]
+  · simp [Matrix.cons_val_succ, Matrix.cons_val_fin_one]
 
 @[simp]
 theorem realize_sup : (φ ⊔ ψ).Realize v ↔ φ.Realize v ∨ ψ.Realize v :=

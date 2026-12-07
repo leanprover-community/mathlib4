@@ -259,14 +259,14 @@ lemma expect_equiv (e : ι ≃ κ) (hst : ∀ i, i ∈ s ↔ e i ∈ t) (hfg : �
 For rewriting in the reverse direction, use `Finset.expect_product'`. -/
 lemma expect_product (s : Finset ι) (t : Finset κ) (f : ι × κ → M) :
     𝔼 x ∈ s ×ˢ t, f x = 𝔼 i ∈ s, 𝔼 j ∈ t, f (i, j) := by
-  simp [expect, card_product, sum_product, smul_sum, mul_inv, mul_smul, Nat.cast_mul]
+  simp only [expect, card_product, sum_product, smul_sum, mul_inv, mul_smul, Nat.cast_mul]
 
 /-- Expectation over a product set equals the expectation of the fiberwise expectations.
 
 For rewriting in the reverse direction, use `Finset.expect_product`. -/
 lemma expect_product' (s : Finset ι) (t : Finset κ) (f : ι → κ → M) :
     𝔼 i ∈ s ×ˢ t, f i.1 i.2 = 𝔼 i ∈ s, 𝔼 j ∈ t, f i j := by
-  simp [expect, card_product, sum_product', smul_sum, mul_inv, mul_smul, Nat.cast_mul]
+  simp only [expect, card_product, sum_product', smul_sum, mul_inv, mul_smul, Nat.cast_mul]
 
 @[simp]
 lemma expect_image [DecidableEq ι] {m : κ → ι} (hm : (t : Set κ).InjOn m) :

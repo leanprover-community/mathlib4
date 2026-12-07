@@ -145,7 +145,7 @@ instance ULift.normedSpace : NormedSpace 𝕜 (ULift E) :=
 instance Prod.normedSpace : NormedSpace 𝕜 (E × F) :=
   { Prod.seminormedAddCommGroup (E := E) (F := F), Prod.instModule with
     norm_smul_le := fun s x => by
-      simp [norm_smul, Prod.norm_def, le_rfl] }
+      simp [norm_smul, Prod.norm_def] }
 
 /-- The product of finitely many normed spaces is a normed space, with the sup norm. -/
 instance Pi.normedSpace {ι : Type*} {E : ι → Type*} [Fintype ι] [∀ i, SeminormedAddCommGroup (E i)]
@@ -389,7 +389,7 @@ instance NormedAlgebra.subsingleton_real {𝕜} [NormedRing 𝕜] :
     exact RingHom.ext_rat ..
 
 instance PUnit.normedAlgebra : NormedAlgebra 𝕜 PUnit where
-  norm_smul_le q _ := by simp [norm_eq_zero, mul_zero, le_refl]
+  norm_smul_le q _ := by simp [norm_eq_zero, mul_zero]
 
 instance : NormedAlgebra 𝕜 (ULift 𝕜') :=
   { ULift.normedSpace, ULift.algebra with }

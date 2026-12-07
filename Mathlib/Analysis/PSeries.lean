@@ -392,7 +392,7 @@ variable {α : Type*} [Field α] [LinearOrder α] [IsStrictOrderedRing α]
 theorem sum_Ioc_inv_sq_le_sub {k n : ℕ} (hk : k ≠ 0) (h : k ≤ n) :
     (∑ i ∈ Ioc k n, ((i : α) ^ 2)⁻¹) ≤ (k : α)⁻¹ - (n : α)⁻¹ := by
   refine Nat.le_induction ?_ ?_ n h
-  · simp [Ioc_self, sum_empty, sub_self, le_refl]
+  · simp [sum_empty, sub_self]
   intro n hn IH
   rw [sum_Ioc_succ_top hn]
   grw [IH]
@@ -407,7 +407,7 @@ theorem sum_Ioo_inv_sq_le (k n : ℕ) : (∑ i ∈ Ioo k n, (i ^ 2 : α)⁻¹) �
       apply sum_le_sum_of_subset_of_nonneg
       · intro x hx
         simp only [mem_Ioo] at hx
-        simp [hx, hx.2.le, mem_Ioc, le_max_iff, or_true, and_self_iff]
+        simp [hx, hx.2.le, mem_Ioc, le_max_iff, or_true]
       · intro i _hi _hident
         positivity
     _ ≤ ((k + 1 : α) ^ 2)⁻¹ + ∑ i ∈ Ioc k.succ (max (k + 1) n), ((i : α) ^ 2)⁻¹ := by
@@ -417,8 +417,8 @@ theorem sum_Ioo_inv_sq_le (k n : ℕ) : (∑ i ∈ Ioo k n, (i ^ 2 : α)⁻¹) �
       norm_cast
     _ ≤ ((k + 1 : α) ^ 2)⁻¹ + (k + 1 : α)⁻¹ := by
       refine add_le_add le_rfl ((sum_Ioc_inv_sq_le_sub ?_ (le_max_left _ _)).trans ?_)
-      · simp [Ne, Nat.succ_ne_zero, not_false_iff]
-      · simp [Nat.cast_succ, sub_le_self_iff, inv_nonneg, Nat.cast_nonneg]
+      · simp [Ne]
+      · simp [Nat.cast_succ, inv_nonneg, Nat.cast_nonneg]
     _ ≤ 1 / (k + 1) + 1 / (k + 1) := by
       have A : (1 : α) ≤ k + 1 := by simp [le_add_iff_nonneg_left, Nat.cast_nonneg]
       simp_rw [← one_div]

@@ -280,7 +280,7 @@ section ZeroOne
 we model them as constant unary functions. -/
 /-- The function that is constantly zero on Witt vectors is a polynomial function. -/
 instance zeroIsPoly [Fact p.Prime] : IsPoly p fun _ _ _ => 0 :=
-  ⟨⟨0, by intros; funext n; simp [Pi.zero_apply, map_zero, zero_coeff]⟩⟩
+  ⟨⟨0, by intros; funext n; simp [map_zero, zero_coeff]⟩⟩
 
 theorem aeval_zero_wittPolynomial [Fact p.Prime] (n : ℕ) :
     aeval (0 : ℕ → MvPolynomial ℕ R) (wittPolynomial p R n) = 0 := by
@@ -299,7 +299,7 @@ def onePoly (n : ℕ) : MvPolynomial ℕ ℤ :=
 theorem aeval_onePoly_wittPolynomial [hp : Fact p.Prime] (n : ℕ) :
     aeval onePoly (wittPolynomial p ℤ n) = 1 := by
   rw [wittPolynomial_eq_sum_C_mul_X_pow, map_sum, Finset.sum_eq_single 0]
-  · simp [onePoly, one_pow, one_mul, map_pow, C_1, pow_zero, aeval_X, ite_true]
+  · simp [onePoly, one_pow, one_mul, map_pow, pow_zero, aeval_X]
   · intro i _hi hi0
     simp [onePoly, ite_eq_right hi0, zero_pow (pow_ne_zero _ hp.out.ne_zero), mul_zero,
       map_pow, aeval_X, map_mul]
@@ -314,8 +314,8 @@ theorem bind₁_onePoly_wittPolynomial [hp : Fact p.Prime] (n : ℕ) :
 instance oneIsPoly [Fact p.Prime] : IsPoly p fun _ _ _ => 1 :=
   ⟨⟨onePoly, by
       intros; funext n; cases n
-      · simp [one_coeff_zero, onePoly, ite_true, map_one]
-      · simp [Nat.succ_pos', one_coeff_eq_of_pos, onePoly, Nat.succ_ne_zero, ite_false,
+      · simp [one_coeff_zero, onePoly, map_one]
+      · simp [one_coeff_eq_of_pos, onePoly,
           map_zero]
   ⟩⟩
 

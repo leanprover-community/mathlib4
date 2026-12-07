@@ -885,7 +885,7 @@ alias Infinite.inter_of_finite_diff := Infinite.inter_of_finite_sdiff
 
 @[simp]
 theorem infinite_union {s t : Set α} : (s ∪ t).Infinite ↔ s.Infinite ∨ t.Infinite := by
-  simp [Set.Infinite, finite_union, not_and_or]
+  simp only [Set.Infinite, finite_union, not_and_or]
 
 theorem Infinite.of_image (f : α → β) {s : Set α} (hs : (f '' s).Infinite) : s.Infinite :=
   mt (Finite.image f) hs

@@ -562,7 +562,7 @@ lemma CWComplex.isClosed_inter_cellFrontier_succ_of_le_isClosed_inter_closedCell
     IsClosed (A ∩ closedCell m j)) (j : cell C (n + 1)) :
     IsClosed (A ∩ cellFrontier (n + 1) j) :=
   RelCWComplex.isClosed_inter_cellFrontier_succ_of_le_isClosed_inter_closedCell hn j
-    (by simp [inter_empty, isClosed_empty])
+    (by simp)
 
 /-- If for every cell either `A ∩ openCell n j` or `A ∩ closedCell n j` is closed then
 `A` is closed. -/

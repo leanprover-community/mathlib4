@@ -67,7 +67,7 @@ def centralMoment (X : Ω → ℝ) (p : ℕ) (μ : Measure Ω) : ℝ :=
 
 @[simp]
 theorem moment_zero (hp : p ≠ 0) : moment 0 p μ = 0 := by
-  simp [moment, hp, zero_pow, Ne, not_false_iff, Pi.zero_apply, integral_const,
+  simp only [moment, hp, zero_pow, Ne, not_false_iff, Pi.zero_apply, integral_const,
     smul_eq_mul, mul_zero]
 
 @[simp]
@@ -75,8 +75,8 @@ lemma moment_zero_measure : moment X p (0 : Measure Ω) = 0 := by simp [moment]
 
 @[simp]
 theorem centralMoment_zero (hp : p ≠ 0) : centralMoment 0 p μ = 0 := by
-  simp [centralMoment, hp, Pi.zero_apply, integral_const, smul_eq_mul,
-    mul_zero, zero_sub, Pi.pow_apply, Pi.neg_apply, neg_zero, zero_pow, Ne, not_false_iff]
+  simp [centralMoment, hp,
+    zero_sub, Pi.pow_apply, Pi.neg_apply, neg_zero, zero_pow, Ne]
 
 lemma moment_one (X : Ω → ℝ) (μ : Measure Ω) :
     moment X 1 μ = μ[X] := by simp [moment]
@@ -130,7 +130,7 @@ def cgf (X : Ω → ℝ) (μ : Measure Ω) (t : ℝ) : ℝ :=
 
 @[simp]
 theorem mgf_zero_fun : mgf 0 μ t = μ.real Set.univ := by
-  simp [mgf, Pi.zero_apply, mul_zero, exp_zero, integral_const, smul_eq_mul, mul_one]
+  simp [mgf, mul_zero, exp_zero, integral_const, smul_eq_mul, mul_one]
 
 @[simp]
 theorem cgf_zero_fun : cgf 0 μ t = log (μ.real Set.univ) := by simp [cgf, mgf_zero_fun]
@@ -155,11 +155,11 @@ theorem cgf_const' [IsFiniteMeasure μ] (hμ : μ ≠ 0) (c : ℝ) :
   rw [log_mul _ (exp_pos _).ne']
   · rw [log_exp _]
   · rw [Ne, measureReal_eq_zero_iff, Measure.measure_univ_eq_zero]
-    simp [hμ, not_false_iff]
+    simp [hμ]
 
 @[simp]
 theorem cgf_const [IsProbabilityMeasure μ] (c : ℝ) : cgf (fun _ => c) μ t = t * c := by
-  simp [cgf, mgf_const, log_exp]
+  simp [cgf, log_exp]
 
 @[simp]
 theorem mgf_zero' : mgf X μ 0 = μ.real Set.univ := by
@@ -195,7 +195,7 @@ theorem mgf_pos' (hμ : μ ≠ 0) (h_int_X : Integrable (fun ω => exp (t * X ω
       exact (exp_pos _).ne'
     rw [h_eq_univ, Set.inter_univ _]
     refine Ne.bot_lt ?_
-    simp [hμ, ENNReal.bot_eq_zero, Ne, Measure.measure_univ_eq_zero, not_false_iff]
+    simp [hμ, Ne, Measure.measure_univ_eq_zero]
   · filter_upwards with x
     rw [Pi.zero_apply]
     exact (exp_pos _).le

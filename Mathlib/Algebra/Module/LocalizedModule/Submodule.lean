@@ -104,7 +104,7 @@ noncomputable abbrev localized : Submodule (Localization p) (LocalizedModule p M
 lemma localized₀_bot : (⊥ : Submodule R M).localized₀ p f = ⊥ := by
   rw [← le_bot_iff]
   rintro _ ⟨_, rfl, s, rfl⟩
-  simp [IsLocalizedModule.mk'_zero, mem_bot]
+  simp [IsLocalizedModule.mk'_zero]
 
 @[simp]
 lemma localized'_bot : (⊥ : Submodule R M).localized' S p f = ⊥ :=

@@ -333,7 +333,7 @@ theorem foldr_toList (f : α → β → β) (xs : t α) (x : β) :
     foldr.ofFreeMonoid_comp_of]
 
 theorem toList_map (f : α → β) (xs : t α) : toList (f <$> xs) = f <$> toList xs := by
-  simp [toList_spec, Free.map_eq_map, foldMap_hom, foldMap_map, FreeMonoid.ofList_toList,
+  simp only [toList_spec, Free.map_eq_map, foldMap_hom, foldMap_map, FreeMonoid.ofList_toList,
     FreeMonoid.map_of, Function.comp_def]
 
 @[simp]

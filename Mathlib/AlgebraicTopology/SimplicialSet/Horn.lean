@@ -250,7 +250,7 @@ def primitiveTriangle {n : ℕ} (i : Fin (n + 4))
   refine ⟨stdSimplex.triangle
     (n := n+3) ⟨k, by lia⟩ ⟨k+1, by lia⟩ ⟨k+2, by lia⟩ ?_ ?_, ?_⟩
   · simp [Fin.mk_le_mk, le_add_iff_nonneg_right, zero_le]
-  · simp [Fin.mk_le_mk, add_le_add_iff_left, one_le_two]
+  · simp [Fin.mk_le_mk, add_le_add_iff_left]
   -- this was produced using `simp? [horn_eq_iSup]`
   simp only [horn_eq_iSup, Subfunctor.iSup_obj, Set.iUnion_coe_set,
     Set.mem_compl_iff, Set.mem_singleton_iff, Set.mem_iUnion, stdSimplex.mem_face_iff,

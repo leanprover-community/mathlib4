@@ -780,7 +780,7 @@ variable [Semiring R]
 @[simp]
 theorem single_pow (a : Γ) (n : ℕ) (r : R) : single a r ^ n = single (n • a) (r ^ n) := by
   induction n with
-  | zero => ext; simp [pow_zero, coeff_one, zero_smul, coeff_single]
+  | zero => ext; simp [pow_zero, coeff_one]
   | succ n IH => rw [pow_succ, pow_succ, IH, single_mul_single, succ_nsmul]
 
 end Semiring

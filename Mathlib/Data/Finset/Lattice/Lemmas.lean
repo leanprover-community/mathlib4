@@ -71,15 +71,15 @@ lemma union_singleton (x : α) (s : Finset α) : s ∪ {x} = insert x s := by
 
 @[simp, grind =]
 theorem insert_union (a : α) (s t : Finset α) : insert a s ∪ t = insert a (s ∪ t) := by
-  simp [insert_eq, union_assoc]
+  simp only [insert_eq, union_assoc]
 
 @[simp, grind =]
 theorem union_insert (a : α) (s t : Finset α) : s ∪ insert a t = insert a (s ∪ t) := by
-  simp [insert_eq, union_left_comm]
+  simp only [insert_eq, union_left_comm]
 
 theorem insert_union_distrib (a : α) (s t : Finset α) :
     insert a (s ∪ t) = insert a s ∪ insert a t := by
-  simp [insert_union, union_insert, insert_idem]
+  simp [insert_union, union_insert]
 
 /-- To prove a relation on pairs of `Finset X`, it suffices to show that it is
   * symmetric,

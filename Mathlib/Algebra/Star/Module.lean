@@ -188,7 +188,7 @@ def skewAdjointPart : A →ₗ[R] skewAdjoint A where
         neg_sub]⟩
   map_add' x y := by
     ext
-    simp [sub_add, ← smul_add, sub_sub_eq_add_sub, star_add, AddSubgroup.coe_add]
+    simp [sub_add, ← smul_add, sub_sub_eq_add_sub, star_add]
   map_smul' r x := by
     ext
     simp [← mul_smul, ← smul_sub,

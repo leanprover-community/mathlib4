@@ -65,7 +65,7 @@ theorem apply_le_of_iteratedDeriv_nonneg {f : ℂ → ℂ} {c : ℂ} (hf : Diffe
     f c ≤ f z := by
   have h' (n : ℕ) : 0 ≤ iteratedDeriv n (f · - f c) c := by
     cases n with
-    | zero => simp [iteratedDeriv_zero, sub_self, le_refl]
+    | zero => simp [iteratedDeriv_zero, sub_self]
     | succ n =>
       specialize h (n + 1) n.succ_ne_zero
       rw [iteratedDeriv_succ'] at h ⊢

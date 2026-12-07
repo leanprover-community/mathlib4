@@ -165,7 +165,7 @@ theorem recF_eq_of_Wequiv {α : Type u} (u : F α → α) (x y : q.P.W) :
   intro h
   induction h with
   | ind a f f' _ ih => simp [recF_eq', PFunctor.map_eq, Function.comp_def, ih]
-  | abs a f a' f' h => simp [recF_eq', abs_map, h]
+  | abs a f a' f' h => simp only [recF_eq', abs_map, h]
   | trans x y z _ _ ih₁ ih₂ => exact Eq.trans ih₁ ih₂
 
 theorem Wequiv.abs' (x y : q.P.W) (h : QPF.abs x.dest = QPF.abs y.dest) : Wequiv x y := by

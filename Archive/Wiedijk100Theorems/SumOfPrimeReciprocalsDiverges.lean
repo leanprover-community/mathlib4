@@ -123,7 +123,7 @@ theorem card_le_mul_sum {x k : ℕ} : #(U x k) ≤ x * ∑ p ∈ P x k, 1 / (p :
     (#(P.biUnion N) : ℝ) ≤ ∑ p ∈ P, (#(N p) : ℝ) := by assumption_mod_cast
     _ ≤ ∑ p ∈ P, x * (1 / (p : ℝ)) := by
       gcongr with p _
-      simp [N, mul_one_div, Nat.card_multiples, Nat.cast_div_le]
+      simp only [N, mul_one_div, Nat.card_multiples, Nat.cast_div_le]
     _ = x * ∑ p ∈ P, 1 / (p : ℝ) := by rw [mul_sum]
 
 /--

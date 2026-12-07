@@ -80,7 +80,7 @@ lemma Even.add [Add β] {f g : α → β} (hf : f.Even) (hg : g.Even) : (f + g).
 
 lemma Odd.add [SubtractionCommMonoid β] {f g : α → β} (hf : f.Odd) (hg : g.Odd) : (f + g).Odd := by
   intro a
-  simp [hf a, hg a, Pi.add_apply, neg_add]
+  simp only [hf a, hg a, Pi.add_apply, neg_add]
 
 section smul
 

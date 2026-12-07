@@ -687,7 +687,7 @@ theorem image_uIcc {k : Type*} [Field k] [LinearOrder k] [IsStrictOrderedRing k]
     rw [← f.linear_apply_vsub, ← f.linear.map_smul, ← f.map_vadd]
     simp [vsub_eq_sub, add_zero, mul_one, vadd_eq_add, sub_zero, smul_eq_mul]
   rw [this, Set.image_comp]
-  simp [Set.image_add_const_uIcc, Set.image_mul_const_uIcc, Function.comp_apply]
+  simp [Set.image_mul_const_uIcc, Function.comp_apply]
 
 section
 
@@ -889,7 +889,7 @@ theorem homothety_apply_same (c : P1) (r : k) : homothety c r c = c :=
 
 theorem homothety_mul_apply (c : P1) (r₁ r₂ : k) (p : P1) :
     homothety c (r₁ * r₂) p = homothety c r₁ (homothety c r₂ p) := by
-  simp [homothety_apply, mul_smul, vadd_vsub]
+  simp only [homothety_apply, mul_smul, vadd_vsub]
 
 theorem homothety_mul (c : P1) (r₁ r₂ : k) :
     homothety c (r₁ * r₂) = (homothety c r₁).comp (homothety c r₂) :=

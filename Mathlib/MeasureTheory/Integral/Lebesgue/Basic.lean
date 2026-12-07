@@ -389,7 +389,7 @@ theorem exists_pos_setLIntegral_lt_of_measure_lt {f : α → ℝ≥0∞} (h : �
         (map (↑) φ).lintegral (μ.restrict s) + (map (↑) (ψ - φ)).lintegral (μ.restrict s) := by
       rw [← SimpleFunc.add_lintegral, ← SimpleFunc.map_add @ENNReal.coe_add]
       refine SimpleFunc.lintegral_mono (fun x => ?_) le_rfl
-      simp [add_tsub_eq_max, le_max_right, coe_map, Function.comp_apply, FunLike.coe_add,
+      simp [add_tsub_eq_max, coe_map, Function.comp_apply, FunLike.coe_add,
         FunLike.coe_sub, Pi.add_apply, Pi.sub_apply, ENNReal.coe_max (φ x) (ψ x)]
     _ ≤ (map (↑) φ).lintegral (μ.restrict s) + ε₁ := by
       gcongr
@@ -400,7 +400,7 @@ theorem exists_pos_setLIntegral_lt_of_measure_lt {f : α → ℝ≥0∞} (h : �
       exact fun x ↦ ENNReal.coe_le_coe.2 (hC x)
     _ = C * μ s + ε₁ := by
       simp [← SimpleFunc.lintegral_eq_lintegral, coe_const, lintegral_const,
-        Measure.restrict_apply, MeasurableSet.univ, univ_inter, Function.const]
+        Measure.restrict_apply, MeasurableSet.univ, Function.const]
     _ ≤ C * ((ε₂ - ε₁) / C) + ε₁ := by gcongr
     _ ≤ ε₂ - ε₁ + ε₁ := by gcongr; apply mul_div_le
     _ = ε₂ := tsub_add_cancel_of_le hε₁₂.le
@@ -612,7 +612,7 @@ theorem lintegral_biUnion {t : Set β} {s : β → Set α} (ht : t.Countable)
 theorem lintegral_biUnion_finset₀ {s : Finset β} {t : β → Set α}
     (hd : Set.Pairwise (↑s) (AEDisjoint μ on t)) (hm : ∀ b ∈ s, NullMeasurableSet (t b) μ)
     (f : α → ℝ≥0∞) : ∫⁻ a in ⋃ b ∈ s, t b, f a ∂μ = ∑ b ∈ s, ∫⁻ a in t b, f a ∂μ := by
-  simp [← Finset.mem_coe, lintegral_biUnion₀ s.countable_toSet hm hd,
+  simp only [← Finset.mem_coe, lintegral_biUnion₀ s.countable_toSet hm hd,
     ← (Finset.tsum_subtype')]
 
 theorem lintegral_biUnion_finset {s : Finset β} {t : β → Set α} (hd : Set.PairwiseDisjoint (↑s) t)

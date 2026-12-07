@@ -407,7 +407,7 @@ theorem restrict_biUnion_congr {s : Set ι} {t : ι → Set α} (hc : s.Countabl
     μ.restrict (⋃ i ∈ s, t i) = ν.restrict (⋃ i ∈ s, t i) ↔
       ∀ i ∈ s, μ.restrict (t i) = ν.restrict (t i) := by
   have := hc.toEncodable
-  simp [biUnion_eq_iUnion, SetCoe.forall', restrict_iUnion_congr]
+  simp only [biUnion_eq_iUnion, SetCoe.forall', restrict_iUnion_congr]
 
 theorem restrict_sUnion_congr {S : Set (Set α)} (hc : S.Countable) :
     μ.restrict (⋃₀ S) = ν.restrict (⋃₀ S) ↔ ∀ s ∈ S, μ.restrict s = ν.restrict s := by
@@ -461,7 +461,7 @@ theorem ext_of_generateFrom_of_cover {S T : Set (Set α)} (h_gen : ‹_› = gen
   ext1 u hu
   simp only [restrict_apply hu]
   induction u, hu using induction_on_inter h_gen h_inter with
-  | empty => simp [Set.empty_inter, measure_empty]
+  | empty => simp [measure_empty]
   | basic u hu => exact ST_eq _ ht _ hu
   | compl u hu ihu =>
     have := T_eq t ht
@@ -592,13 +592,13 @@ theorem ae_eq_restrict_biUnion_finset_iff (s : ι → Set α) (t : Finset ι) (f
 open scoped Interval in
 theorem ae_restrict_uIoc_eq [LinearOrder α] (a b : α) :
     ae (μ.restrict (Ι a b)) = ae (μ.restrict (Ioc a b)) ⊔ ae (μ.restrict (Ioc b a)) := by
-  simp [uIoc_eq_union, ae_restrict_union_eq]
+  simp only [uIoc_eq_union, ae_restrict_union_eq]
 
 open scoped Interval in
 /-- See also `ae_restrict_uIoc_iff`. -/
 theorem ae_uIoc_iff [LinearOrder α] {a b : α} {P : α → Prop} :
     (∀ᵐ x ∂μ, x ∈ Ι a b → P x) ↔ (∀ᵐ x ∂μ, x ∈ Ioc a b → P x) ∧ ∀ᵐ x ∂μ, x ∈ Ioc b a → P x := by
-  simp [uIoc_eq_union, mem_union, or_imp, eventually_and]
+  simp only [uIoc_eq_union, mem_union, or_imp, eventually_and]
 
 open scoped Interval in
 /-- See also `MeasureTheory.ae_uIoc_iff`. -/
@@ -795,7 +795,7 @@ theorem MeasurableSet.nullMeasurableSet_subtypeVal {t : Set s} (hs : NullMeasura
     obtain ⟨s', hs', rfl⟩ := ht'
     rw [Subtype.image_preimage_coe]
     exact hs.inter (hs'.nullMeasurableSet)
-  | empty => simp [image_empty, nullMeasurableSet_empty]
+  | empty => simp [image_empty]
   | compl t' _ ht' =>
     simp only [← range_sdiff_image Subtype.coe_injective, Subtype.range_coe_subtype, ofPred_mem_eq]
     exact hs.diff ht'
@@ -1070,7 +1070,7 @@ theorem indicator_ae_eq_of_restrict_compl_ae_eq_zero (hs : MeasurableSet s)
   filter_upwards [hf] with x hx
   by_cases hxs : x ∈ s
   · simp [hxs, Set.indicator_of_mem]
-  · simp [hx hxs, Pi.zero_apply, Set.indicator_apply_eq_zero, imp_true_iff]
+  · simp [hx hxs, Set.indicator_apply_eq_zero]
 
 theorem indicator_ae_eq_zero_of_restrict_ae_eq_zero (hs : MeasurableSet s)
     (hf : f =ᵐ[μ.restrict s] 0) : s.indicator f =ᵐ[μ] 0 := by

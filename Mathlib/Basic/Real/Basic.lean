@@ -327,7 +327,7 @@ instance instIsOrderedAddMonoid : IsOrderedAddMonoid ℝ where
   add_le_add_left := by
     simp only [le_iff_eq_or_lt]
     rintro a b ⟨rfl, h⟩
-    · simp [lt_self_iff_false, or_false, forall_const]
+    · simp [lt_self_iff_false, or_false]
     · refine fun c => Or.inr ?_
       induction a using Real.ind_mk with | _ a =>
       induction b using Real.ind_mk with | _ b =>

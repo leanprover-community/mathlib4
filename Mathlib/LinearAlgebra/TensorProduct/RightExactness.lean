@@ -471,10 +471,10 @@ lemma Ideal.map_includeLeft_eq (I : Ideal A) :
       use ⟨y, hy⟩ ⊗ₜ[R] 1
       rfl
     · use 0
-      simp [map_zero]
+      simp only [map_zero]
     · rintro x y - - ⟨x, hx, rfl⟩ ⟨y, hy, rfl⟩
       use x + y
-      simp [map_add]
+      simp only [map_add]
     · rintro a x - ⟨x, hx, rfl⟩
       induction a with
       | tmul a b =>
@@ -487,12 +487,12 @@ lemma Ideal.map_includeLeft_eq (I : Ideal A) :
           obtain ⟨x', hx'⟩ := hx
           obtain ⟨y', hy'⟩ := hy
           use x' + y'
-          simp [map_add, hx', smul_add, hy']
+          simp only [map_add, hx', smul_add, hy']
       | add a b ha hb =>
         obtain ⟨x', ha'⟩ := ha
         obtain ⟨y', hb'⟩ := hb
         use x' + y'
-        simp [map_add, ha', add_smul, hb']
+        simp only [map_add, ha', add_smul, hb']
   · rintro x ⟨y, rfl⟩
     induction y with
     | tmul a b =>
@@ -504,7 +504,7 @@ lemma Ideal.map_includeLeft_eq (I : Ideal A) :
           -- Note: adding `includeLeft` as a hint fixes a timeout https://github.com/leanprover-community/mathlib4/pull/8386
           apply Ideal.mem_map_of_mem includeLeft
           exact Submodule.coe_mem a
-        simp [Algebra.TensorProduct.tmul_mul_tmul,
+        simp only [Algebra.TensorProduct.tmul_mul_tmul,
           mul_one, one_mul]
     | add x y hx hy =>
         rw [map_add]
@@ -526,10 +526,10 @@ lemma Ideal.map_includeRight_eq (I : Ideal B) :
       use 1 ⊗ₜ[R] ⟨y, hy⟩
       rfl
     · use 0
-      simp [map_zero]
+      simp only [map_zero]
     · rintro x y - - ⟨x, hx, rfl⟩ ⟨y, hy, rfl⟩
       use x + y
-      simp [map_add]
+      simp only [map_add]
     · rintro a x - ⟨x, hx, rfl⟩
       induction a with
       | tmul a b =>
@@ -542,12 +542,12 @@ lemma Ideal.map_includeRight_eq (I : Ideal B) :
           obtain ⟨x', hx'⟩ := hx
           obtain ⟨y', hy'⟩ := hy
           use x' + y'
-          simp [map_add, hx', smul_add, hy']
+          simp only [map_add, hx', smul_add, hy']
       | add a b ha hb =>
         obtain ⟨x', ha'⟩ := ha
         obtain ⟨y', hb'⟩ := hb
         use x' + y'
-        simp [map_add, ha', add_smul, hb']
+        simp only [map_add, ha', add_smul, hb']
   · rintro x ⟨y, rfl⟩
     induction y with
     | tmul a b =>
@@ -559,7 +559,7 @@ lemma Ideal.map_includeRight_eq (I : Ideal B) :
           -- Note: adding `includeRight` as a hint fixes a timeout https://github.com/leanprover-community/mathlib4/pull/8386
           apply Ideal.mem_map_of_mem includeRight
           exact Submodule.coe_mem b
-        simp [Algebra.TensorProduct.tmul_mul_tmul,
+        simp only [Algebra.TensorProduct.tmul_mul_tmul,
           mul_one, one_mul]
     | add x y hx hy =>
         rw [map_add]

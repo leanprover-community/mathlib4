@@ -302,7 +302,7 @@ theorem mem_closure_iff_nhds : x ∈ closure s ↔ ∀ t ∈ 𝓝 x, (t ∩ s).N
   mem_closure_iff_clusterPt.trans clusterPt_principal_iff
 
 theorem mem_closure_iff_nhds' : x ∈ closure s ↔ ∀ t ∈ 𝓝 x, ∃ y : s, ↑y ∈ t := by
-  simp [mem_closure_iff_nhds, Set.inter_nonempty_iff_exists_right, SetCoe.exists, exists_prop]
+  simp [mem_closure_iff_nhds, Set.inter_nonempty_iff_exists_right, exists_prop]
 
 theorem mem_closure_iff_comap_neBot :
     x ∈ closure s ↔ NeBot (comap ((↑) : s → X) (𝓝 x)) := by

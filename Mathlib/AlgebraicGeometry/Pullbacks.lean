@@ -60,20 +60,20 @@ def t (i j : 𝒰.I₀) : v 𝒰 f g i j ⟶ v 𝒰 f g j i := by
 theorem t_fst_fst (i j : 𝒰.I₀) : t 𝒰 f g i j ≫ pullback.fst _ _ ≫ pullback.fst _ _ =
     pullback.snd _ _ := by
   simp [t, Category.assoc, pullbackSymmetry_hom_comp_fst_assoc, pullbackAssoc_hom_snd_fst,
-    pullback.lift_fst_assoc, pullbackSymmetry_hom_comp_snd, pullbackAssoc_inv_fst_fst,
+    pullbackSymmetry_hom_comp_snd, pullbackAssoc_inv_fst_fst,
     pullbackSymmetry_hom_comp_fst]
 
 @[simp, reassoc]
 theorem t_fst_snd (i j : 𝒰.I₀) :
     t 𝒰 f g i j ≫ pullback.fst _ _ ≫ pullback.snd _ _ = pullback.fst _ _ ≫ pullback.snd _ _ := by
   simp [t, Category.assoc, pullbackSymmetry_hom_comp_fst_assoc, pullbackAssoc_hom_snd_snd,
-    pullback.lift_snd, Category.comp_id, pullbackAssoc_inv_snd, pullbackSymmetry_hom_comp_snd_assoc]
+    Category.comp_id, pullbackAssoc_inv_snd, pullbackSymmetry_hom_comp_snd_assoc]
 
 @[simp, reassoc]
 theorem t_snd (i j : 𝒰.I₀) : t 𝒰 f g i j ≫ pullback.snd _ _ =
     pullback.fst _ _ ≫ pullback.fst _ _ := by
   simp [t, Category.assoc, pullbackSymmetry_hom_comp_snd, pullbackAssoc_hom_fst,
-    pullback.lift_fst_assoc, pullbackSymmetry_hom_comp_fst, pullbackAssoc_inv_fst_snd,
+    pullbackSymmetry_hom_comp_fst, pullbackAssoc_inv_fst_snd,
     pullbackSymmetry_hom_comp_snd_assoc]
 
 theorem t_id (i : 𝒰.I₀) : t 𝒰 f g i i = 𝟙 _ := by
@@ -103,7 +103,7 @@ theorem t'_fst_fst_fst (i j k : 𝒰.I₀) :
     t' 𝒰 f g i j k ≫ pullback.fst _ _ ≫ pullback.fst _ _ ≫ pullback.fst _ _ =
       pullback.fst _ _ ≫ pullback.snd _ _ := by
   simp [t', Category.assoc, pullbackSymmetry_hom_comp_fst_assoc,
-    pullbackRightPullbackFstIso_inv_snd_fst_assoc, pullback.lift_fst_assoc, t_fst_fst,
+    pullbackRightPullbackFstIso_inv_snd_fst_assoc, t_fst_fst,
     pullbackRightPullbackFstIso_hom_fst_assoc]
 
 @[simp, reassoc]
@@ -111,7 +111,7 @@ theorem t'_fst_fst_snd (i j k : 𝒰.I₀) :
     t' 𝒰 f g i j k ≫ pullback.fst _ _ ≫ pullback.fst _ _ ≫ pullback.snd _ _ =
       pullback.fst _ _ ≫ pullback.fst _ _ ≫ pullback.snd _ _ := by
   simp [t', Category.assoc, pullbackSymmetry_hom_comp_fst_assoc,
-    pullbackRightPullbackFstIso_inv_snd_fst_assoc, pullback.lift_fst_assoc, t_fst_snd,
+    pullbackRightPullbackFstIso_inv_snd_fst_assoc, t_fst_snd,
     pullbackRightPullbackFstIso_hom_fst_assoc]
 
 @[simp, reassoc]
@@ -119,7 +119,7 @@ theorem t'_fst_snd (i j k : 𝒰.I₀) :
     t' 𝒰 f g i j k ≫ pullback.fst _ _ ≫ pullback.snd _ _ =
       pullback.snd _ _ ≫ pullback.snd _ _ := by
   simp [t', Category.assoc, pullbackSymmetry_hom_comp_fst_assoc,
-    pullbackRightPullbackFstIso_inv_snd_snd, pullback.lift_snd, Category.comp_id,
+    pullbackRightPullbackFstIso_inv_snd_snd, Category.comp_id,
     pullbackRightPullbackFstIso_hom_snd]
 
 @[simp, reassoc]
@@ -127,7 +127,7 @@ theorem t'_snd_fst_fst (i j k : 𝒰.I₀) :
     t' 𝒰 f g i j k ≫ pullback.snd _ _ ≫ pullback.fst _ _ ≫ pullback.fst _ _ =
       pullback.fst _ _ ≫ pullback.snd _ _ := by
   simp [t', Category.assoc, pullbackSymmetry_hom_comp_snd_assoc,
-    pullbackRightPullbackFstIso_inv_fst_assoc, pullback.lift_fst_assoc, t_fst_fst,
+    pullbackRightPullbackFstIso_inv_fst_assoc, t_fst_fst,
     pullbackRightPullbackFstIso_hom_fst_assoc]
 
 @[simp, reassoc]
@@ -135,7 +135,7 @@ theorem t'_snd_fst_snd (i j k : 𝒰.I₀) :
     t' 𝒰 f g i j k ≫ pullback.snd _ _ ≫ pullback.fst _ _ ≫ pullback.snd _ _ =
       pullback.fst _ _ ≫ pullback.fst _ _ ≫ pullback.snd _ _ := by
   simp [t', Category.assoc, pullbackSymmetry_hom_comp_snd_assoc,
-    pullbackRightPullbackFstIso_inv_fst_assoc, pullback.lift_fst_assoc, t_fst_snd,
+    pullbackRightPullbackFstIso_inv_fst_assoc, t_fst_snd,
     pullbackRightPullbackFstIso_hom_fst_assoc]
 
 @[simp, reassoc]
@@ -143,7 +143,7 @@ theorem t'_snd_snd (i j k : 𝒰.I₀) :
     t' 𝒰 f g i j k ≫ pullback.snd _ _ ≫ pullback.snd _ _ =
       pullback.fst _ _ ≫ pullback.fst _ _ ≫ pullback.fst _ _ := by
   simp [t', Category.assoc, pullbackSymmetry_hom_comp_snd_assoc,
-    pullbackRightPullbackFstIso_inv_fst_assoc, pullback.lift_fst_assoc, t_snd,
+    pullbackRightPullbackFstIso_inv_fst_assoc, t_snd,
     pullbackRightPullbackFstIso_hom_fst_assoc]
 
 theorem cocycle_fst_fst_fst (i j k : 𝒰.I₀) :

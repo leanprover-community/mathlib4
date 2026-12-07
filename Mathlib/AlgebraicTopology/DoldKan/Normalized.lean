@@ -98,7 +98,7 @@ theorem inclusionOfMooreComplexMap_comp_PInfty (X : SimplicialObject A) :
     inclusionOfMooreComplexMap X ≫ PInfty = inclusionOfMooreComplexMap X := by
   ext (_ | n)
   · dsimp
-    simp [comp_id]
+    simp only [comp_id]
   · exact (HigherFacesVanish.inclusionOfMooreComplexMap n).comp_P_eq_self
 
 set_option backward.defeqAttrib.useBackward true in

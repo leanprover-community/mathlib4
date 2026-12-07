@@ -348,8 +348,8 @@ theorem iInf_toSubmodule {ι} (p : ι → LieSubmodule R L M) :
 theorem coe_sInf (S : Set (LieSubmodule R L M)) : (↑(sInf S) : Set M) = ⋂ s ∈ S, (s : Set M) := by
   rw [← LieSubmodule.coe_toSubmodule, sInf_toSubmodule, Submodule.coe_sInf]
   ext m
-  simp [mem_iInter, mem_ofPred_eq, forall_apply_eq_imp_iff₂, exists_imp,
-    and_imp, SetLike.mem_coe, mem_toSubmodule]
+  simp [mem_iInter, mem_ofPred_eq,
+    SetLike.mem_coe, mem_toSubmodule]
 
 @[simp]
 theorem coe_iInf {ι} (p : ι → LieSubmodule R L M) : (↑(⨅ i, p i) : Set M) = ⋂ i, ↑(p i) := by
@@ -581,7 +581,7 @@ theorem inclusion_apply (m : N) : inclusion h m = ⟨m.val, h m.property⟩ :=
   rfl
 
 theorem inclusion_injective : Function.Injective (inclusion h) := fun x y ↦ by
-  simp [inclusion_apply, imp_self, Subtype.mk_eq_mk, SetLike.coe_eq_coe]
+  simp [inclusion_apply, imp_self, SetLike.coe_eq_coe]
 
 end InclusionMaps
 

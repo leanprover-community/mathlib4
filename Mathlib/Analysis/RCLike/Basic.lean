@@ -315,7 +315,7 @@ theorem conj_I : conj (I : K) = -I :=
 @[simp, rclike_simps]
 theorem conj_ofReal (r : ℝ) : conj (r : K) = (r : K) := by
   rw [ext_iff]
-  simp [ofReal_im, conj_im, conj_re, and_self_iff, neg_zero]
+  simp [ofReal_im, conj_im, conj_re, neg_zero]
 
 theorem conj_natCast (n : ℕ) : conj (n : K) = n := map_natCast _ _
 
@@ -477,7 +477,7 @@ lemma inv_eq_conj (hz : ‖z‖ = 1) : z⁻¹ = conj z :=
   inv_eq_of_mul_eq_one_left <| by simp_rw [conj_mul, hz, algebraMap.coe_one, one_pow]
 
 theorem normSq_sub (z w : K) : normSq (z - w) = normSq z + normSq w - 2 * re (z * conj w) := by
-  simp [normSq_add, sub_eq_add_neg, map_neg, mul_neg, normSq_neg, map_neg]
+  simp only [normSq_add, sub_eq_add_neg, map_neg, mul_neg, normSq_neg, map_neg]
 
 theorem sqrt_normSq_eq_norm {z : K} : √(normSq z) = ‖z‖ := by
   rw [normSq_eq_def', Real.sqrt_sq (norm_nonneg _)]
@@ -817,10 +817,10 @@ noncomputable instance Real.instRCLike : RCLike ℝ where
   ofReal_im_ax _ := rfl
   mul_re_ax z w := by simp [sub_zero, mul_zero, AddMonoidHom.zero_apply, AddMonoidHom.id_apply]
   mul_im_ax z w := by simp [add_zero, zero_mul, mul_zero, AddMonoidHom.zero_apply]
-  conj_re_ax z := by simp [starRingEnd_apply, star_id_of_comm]
+  conj_re_ax z := by simp
   conj_im_ax _ := by simp [neg_zero, AddMonoidHom.zero_apply]
   conj_I_ax := by simp [map_zero, neg_zero]
-  norm_sq_eq_def_ax z := by simp [sq, Real.norm_eq_abs, ← abs_mul, abs_mul_self z, add_zero,
+  norm_sq_eq_def_ax z := by simp [sq, Real.norm_eq_abs, add_zero,
     mul_zero, AddMonoidHom.zero_apply, AddMonoidHom.id_apply]
   mul_im_I_ax _ := by simp [mul_zero, AddMonoidHom.zero_apply]
   le_iff_re_im := (and_iff_left rfl).symm
@@ -1016,8 +1016,8 @@ theorem ofReal_mul_pos_iff (x : ℝ) (z : K) :
   obtain hx | hx | hx := lt_trichotomy x 0
   · simp [mul_pos_iff, not_lt_of_gt hx, false_and, hx, true_and, false_or, mul_eq_zero, hx.ne,
       or_false]
-  · simp [hx, zero_mul, lt_self_iff_false, false_and, false_or]
-  · simp [mul_pos_iff, hx, true_and, not_lt_of_gt hx, false_and, or_false, mul_eq_zero,
+  · simp [hx, zero_mul, lt_self_iff_false, false_and]
+  · simp [hx, true_and, not_lt_of_gt hx, false_and, mul_eq_zero,
       hx.ne', false_or]
 
 theorem ofReal_mul_neg_iff (x : ℝ) (z : K) :

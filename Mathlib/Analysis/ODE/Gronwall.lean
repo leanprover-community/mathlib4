@@ -70,8 +70,8 @@ theorem hasDerivAt_gronwallBound_shift (δ K ε x a : ℝ) :
 
 theorem gronwallBound_x0 (δ K ε : ℝ) : gronwallBound δ K ε 0 = δ := by
   by_cases hK : K = 0
-  · simp [gronwallBound, ite_eq_left hK, mul_zero, add_zero]
-  · simp [gronwallBound, ite_eq_right hK, mul_zero, exp_zero, sub_self, mul_one,
+  · simp [gronwallBound, mul_zero, add_zero]
+  · simp [gronwallBound, mul_zero, exp_zero, sub_self, mul_one,
       add_zero]
 
 theorem gronwallBound_ε0 (δ K x : ℝ) : gronwallBound δ K 0 x = δ * exp (K * x) := by
@@ -123,7 +123,7 @@ theorem le_gronwallBound_of_liminf_deriv_right_le {f f' : ℝ → ℝ} {δ K ε 
   intro x hx
   change f x ≤ (fun ε' => gronwallBound δ K ε' (x - a)) ε
   convert continuousWithinAt_const.closure_le _ _ (H x hx)
-  · simp [closure_Ioi, self_mem_Ici]
+  · simp [closure_Ioi]
   exact (gronwallBound_continuous_ε δ K (x - a)).continuousWithinAt
 
 /-- A Grönwall-like inequality: if `f : ℝ → E` is continuous on `[a, b]`, has right derivative

@@ -654,7 +654,7 @@ theorem sum_smul_index' {N R : Type*} [AddCommMonoid k]
 @[simp]
 theorem liftNC_one {g_hom R : Type*} [NonAssocSemiring k] [One G] [Semiring R] [FunLike g_hom G R]
     [OneHomClass g_hom G R] (f : k →+* R) (g : g_hom) : liftNC (f : k →+ R) g 1 = 1 := by
-  simp [one_def, liftNC_single, AddMonoidHom.coe_ofClass, map_one, mul_one]
+  simp only [one_def, liftNC_single, AddMonoidHom.coe_ofClass, map_one, mul_one]
 
 end Mul
 

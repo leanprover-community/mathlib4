@@ -145,7 +145,7 @@ theorem leibniz_pow (n : ℕ) : D (a ^ n) = n • a ^ (n - 1) • D a := by
     rcases eq_zero_or_pos n with (rfl | hpos)
     · simp
     · have : a * a ^ (n - 1) = a ^ n := by rw [← pow_succ', Nat.sub_add_cancel hpos]
-      simp [pow_succ', leibniz, ihn, smul_comm a n (_ : M), smul_smul a, add_smul, this,
+      simp only [pow_succ', leibniz, ihn, smul_comm a n (_ : M), smul_smul a, add_smul, this,
         Nat.add_succ_sub_one, add_zero, one_nsmul]
 
 open Polynomial in
@@ -294,7 +294,7 @@ def _root_.LinearMap.compDer : Derivation R A M →ₗ[A] Derivation R A N where
       map_one_eq_zero' := by simp [LinearMap.comp_apply, coeFn_coe, map_one_eq_zero, map_zero]
       leibniz' := fun a b => by
         simp [coeFn_coe, LinearMap.comp_apply, map_add, leibniz,
-          LinearMap.coe_restrictScalars, LinearMap.map_smul] }
+          LinearMap.coe_restrictScalars] }
   map_add' D₁ D₂ := by ext; exact LinearMap.map_add _ _ _
   map_smul' r D := by ext; simp
 

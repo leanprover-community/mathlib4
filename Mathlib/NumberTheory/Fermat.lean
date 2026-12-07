@@ -41,7 +41,7 @@ def fermatNumber (n : ℕ) : ℕ := 2 ^ (2 ^ n) + 1
 
 theorem fermatNumber_strictMono : StrictMono fermatNumber := by
   intro m n
-  simp [fermatNumber, add_lt_add_iff_right, Nat.pow_lt_pow_iff_right (one_lt_two : 1 < 2),
+  simp [fermatNumber, Nat.pow_lt_pow_iff_right (one_lt_two : 1 < 2),
     imp_self]
 
 lemma fermatNumber_mono : Monotone fermatNumber := fermatNumber_strictMono.monotone

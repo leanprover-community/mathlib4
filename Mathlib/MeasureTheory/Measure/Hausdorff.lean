@@ -356,7 +356,7 @@ theorem isometry_comap_mkMetric (m : ℝ≥0∞ → ℝ≥0∞) {f : X → Y} (h
     simp only [extend, le_iInf_iff]
     intro ht
     apply le_trans _ (h_mono (ediam_mono hst))
-    simp [(ediam_mono hst).trans ht, le_refl, ciInf_pos]
+    simp [(ediam_mono hst).trans ht]
 
 theorem mkMetric_smul (m : ℝ≥0∞ → ℝ≥0∞) {c : ℝ≥0∞} (hc : c ≠ ∞) (hc' : c ≠ 0) :
     (mkMetric (c • m) : OuterMeasure X) = c • mkMetric m := by
@@ -474,7 +474,7 @@ theorem mkMetric_apply (m : ℝ≥0∞ → ℝ≥0∞) (s : Set X) :
   by_cases htr : ∀ n, ediam (t n) ≤ r
   · rw [iInf_eq_if, ite_eq_left htr]
     congr 1 with n : 1
-    simp [iInf_eq_if, htr n, ite_true]
+    simp [htr n]
   · rw [iInf_eq_if, ite_eq_right htr]
     push Not at htr; rcases htr with ⟨n, hn⟩
     refine tsum_eq_top_of_eq_top ⟨n, ?_⟩
@@ -625,8 +625,8 @@ theorem hausdorffMeasure_zero_singleton (x : X) : μH[0] ({x} : Set X) = 1 := by
   · let r : ℕ → ℝ≥0∞ := fun _ => 0
     let t : ℕ → Unit → Set X := fun _ _ => {x}
     have ht : ∀ᶠ n in atTop, ∀ i, ediam (t n i) ≤ r n := by
-      simp [t, r, imp_true_iff, ediam_singleton, eventually_atTop,
-        nonpos_iff_eq_zero, exists_const]
+      simp [t, r, ediam_singleton, eventually_atTop,
+        exists_const]
     simpa [t, liminf_const] using hausdorffMeasure_le_liminf_sum 0 {x} r tendsto_const_nhds t ht
   · rw [hausdorffMeasure_apply]
     suffices
@@ -655,7 +655,7 @@ theorem hausdorffMeasure_le_one_of_subsingleton {s : Set X} (hs : s.Subsingleton
   · simp [measure_empty, zero_le]
   · rw [(subsingleton_iff_singleton hx).1 hs]
     rcases eq_or_lt_of_le hd with (rfl | dpos)
-    · simp [le_refl, hausdorffMeasure_zero_singleton]
+    · simp [hausdorffMeasure_zero_singleton]
     · have := nullSingletonClass_hausdorff X dpos
       simp [zero_le, measure_singleton]
 
@@ -684,7 +684,7 @@ theorem hausdorffMeasure_image_le (h : HolderOnWith C r f s) (hr : 0 < r) {d : �
   -- We start with the trivial case `C = 0`
   rcases eq_zero_or_pos C with (rfl | hC0)
   · rcases eq_empty_or_nonempty s with (rfl | ⟨x, hx⟩)
-    · simp [measure_empty, nonpos_iff_eq_zero, mul_zero, image_empty]
+    · simp [measure_empty, mul_zero, image_empty]
     have : f '' s = {f x} :=
       have : (f '' s).Subsingleton := by simpa [ediam_eq_zero_iff] using h.ediam_image_le
       (subsingleton_iff_singleton (mem_image_of_mem f hx)).1 this
@@ -906,12 +906,12 @@ theorem hausdorffMeasure_pi_real {ι : Type*} [Fintype ι] :
   let t : ∀ n : ℕ, γ n → Set (ι → ℝ) := fun n f =>
     Set.pi univ fun i => Icc (a i + f i / n) (a i + (f i + 1) / n)
   have A : Tendsto (fun n : ℕ => 1 / (n : ℝ≥0∞)) atTop (𝓝 0) := by
-    simp [one_div, ENNReal.tendsto_inv_nat_nhds_zero]
+    simp only [one_div, ENNReal.tendsto_inv_nat_nhds_zero]
   have B : ∀ᶠ n in atTop, ∀ i : γ n, ediam (t n i) ≤ 1 / n := by
     refine eventually_atTop.2 ⟨1, fun n hn => ?_⟩
     intro f
     refine ediam_pi_le_of_le fun b => ?_
-    simp [Real.ediam_Icc, add_div, ENNReal.ofReal_div_of_pos (Nat.cast_pos.mpr hn), le_refl,
+    simp only [Real.ediam_Icc, add_div, ENNReal.ofReal_div_of_pos (Nat.cast_pos.mpr hn), le_refl,
       add_sub_add_left_eq_sub, add_sub_cancel_left, ENNReal.ofReal_one, ENNReal.ofReal_natCast]
   have C : ∀ᶠ n in atTop, (Set.pi univ fun i : ι => Ioo (a i : ℝ) (b i)) ⊆ ⋃ i : γ n, t n i := by
     refine eventually_atTop.2 ⟨1, fun n hn => ?_⟩
@@ -951,7 +951,7 @@ theorem hausdorffMeasure_pi_real {ι : Type*} [Fintype ι] :
         exact pow_le_pow_left' (hn i) _
       · isBoundedDefault
     _ = liminf (fun n : ℕ => ∏ i : ι, (⌈((b i : ℝ) - a i) * n⌉₊ : ℝ≥0∞) / n) atTop := by
-      simp [γ, Finset.card_univ, Nat.cast_prod, one_mul, Fintype.card_fin, Finset.sum_const,
+      simp only [γ, Finset.card_univ, Nat.cast_prod, one_mul, Fintype.card_fin, Finset.sum_const,
         nsmul_eq_mul, Fintype.card_pi, div_eq_mul_inv, Finset.prod_mul_distrib, Finset.prod_const]
     _ = ∏ i : ι, volume (Ioo (a i : ℝ) (b i)) := by
       simp only [Real.volume_Ioo]
@@ -963,9 +963,9 @@ theorem hausdorffMeasure_pi_real {ι : Type*} [Fintype ι] :
               ((tendsto_nat_ceil_mul_div_atTop (I i)).comp tendsto_natCast_atTop_atTop))
         apply eventually_atTop.2 ⟨1, fun n hn => _⟩
         intro n hn
-        simp [ENNReal.ofReal_div_of_pos (Nat.cast_pos.mpr hn), comp_apply,
+        simp only [ENNReal.ofReal_div_of_pos (Nat.cast_pos.mpr hn), comp_apply,
           ENNReal.ofReal_natCast]
-      · simp [ENNReal.ofReal_ne_top, Ne, not_false_iff]
+      · simp only [ENNReal.ofReal_ne_top, Ne, not_false_iff]
 
 instance isAddHaarMeasure_hausdorffMeasure {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

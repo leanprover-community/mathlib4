@@ -272,7 +272,7 @@ theorem constantCoeff_wittAdd (n : ℕ) : constantCoeff (wittAdd p n) = 0 := by
 @[simp]
 theorem constantCoeff_wittSub (n : ℕ) : constantCoeff (wittSub p n) = 0 := by
   apply constantCoeff_wittStructureInt p _ _ n
-  simp [sub_zero, map_sub, constantCoeff_X]
+  simp [map_sub, constantCoeff_X]
 
 @[simp]
 theorem constantCoeff_wittMul (n : ℕ) : constantCoeff (wittMul p n) = 0 := by
@@ -287,12 +287,12 @@ theorem constantCoeff_wittNeg (n : ℕ) : constantCoeff (wittNeg p n) = 0 := by
 @[simp]
 theorem constantCoeff_wittNSMul (m : ℕ) (n : ℕ) : constantCoeff (wittNSMul p m n) = 0 := by
   apply constantCoeff_wittStructureInt p _ _ n
-  simp [smul_zero, map_nsmul, constantCoeff_X]
+  simp [constantCoeff_X]
 
 @[simp]
 theorem constantCoeff_wittZSMul (z : ℤ) (n : ℕ) : constantCoeff (wittZSMul p z n) = 0 := by
   apply constantCoeff_wittStructureInt p _ _ n
-  simp [smul_zero, map_zsmul, constantCoeff_X]
+  simp [constantCoeff_X]
 
 end WittStructureSimplifications
 

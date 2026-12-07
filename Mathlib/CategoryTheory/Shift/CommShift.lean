@@ -413,7 +413,7 @@ instance comp [NatTrans.CommShift τ A] [NatTrans.CommShift τ' A] :
 instance whiskerRight [NatTrans.CommShift τ A] :
     NatTrans.CommShift (Functor.whiskerRight τ G) A := ⟨fun a => by
   ext X
-  simp [Functor.whiskerRight_twice, comp_app, Functor.commShiftIso_comp_hom_app,
+  simp only [Functor.whiskerRight_twice, comp_app, Functor.commShiftIso_comp_hom_app,
     Functor.associator_hom_app, Functor.whiskerRight_app, Functor.comp_map,
     Functor.associator_inv_app, comp_id, id_comp, assoc, ← Functor.commShiftIso_hom_naturality, ←
     G.map_comp_assoc, shift_app_comm, Functor.whiskerLeft_app]⟩

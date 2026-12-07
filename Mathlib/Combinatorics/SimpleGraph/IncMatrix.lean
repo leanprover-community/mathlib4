@@ -94,7 +94,7 @@ theorem incMatrix_of_mem_incidenceSet (h : e ∈ G.incidenceSet a) : G.incMatrix
 variable [Nontrivial R]
 
 theorem incMatrix_apply_eq_zero_iff : G.incMatrix R a e = 0 ↔ e ∉ G.incidenceSet a := by
-  simp [incMatrix_apply, Set.indicator_apply_eq_zero, Pi.one_apply, one_ne_zero]
+  simp [incMatrix_apply, Set.indicator_apply_eq_zero, one_ne_zero]
 
 theorem incMatrix_apply_eq_one_iff : G.incMatrix R a e = 1 ↔ e ∈ G.incidenceSet a := by
   convert! one_ne_zero.ite_eq_left_iff

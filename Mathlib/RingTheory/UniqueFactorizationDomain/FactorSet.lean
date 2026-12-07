@@ -123,7 +123,7 @@ theorem count_some (hp : Irreducible p) (s : Multiset _) :
 
 @[simp]
 theorem count_zero (hp : Irreducible p) : count p (0 : FactorSet α) = 0 := by
-  simp [count, dite_eq_left hp, bcount, Multiset.count_zero]
+  simp [count, dite_eq_left hp, bcount]
 
 @[simp]
 theorem count_top : count p (⊤ : FactorSet α) = 0 := by

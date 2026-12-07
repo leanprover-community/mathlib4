@@ -107,7 +107,7 @@ set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma valMinAbs_zero : ∀ n, (0 : ZMod n).valMinAbs = 0
   | 0 => by simp [valMinAbs_def_zero]
-  | n + 1 => by simp [valMinAbs_def_pos, ite_true, Int.ofNat_zero, zero_le, val_zero]
+  | n + 1 => by simp [valMinAbs_def_pos, zero_le, val_zero]
 
 @[simp]
 lemma valMinAbs_eq_zero (x : ZMod n) : x.valMinAbs = 0 ↔ x = 0 :=

@@ -79,7 +79,7 @@ theorem verschiebungPoly_zero : verschiebungPoly 0 = 0 :=
 theorem aeval_verschiebung_poly' (x : 𝕎 R) (n : ℕ) :
     aeval x.coeff (verschiebungPoly n) = (verschiebungFun x).coeff n := by
   rcases n with - | n
-  · simp [verschiebungPoly, ite_true, map_zero, verschiebungFun_coeff_zero]
+  · simp [verschiebungPoly, map_zero, verschiebungFun_coeff_zero]
   · rw [verschiebungPoly, verschiebungFun_coeff_succ, ite_eq_right n.succ_ne_zero, aeval_X,
       add_tsub_cancel_right]
 
@@ -89,7 +89,7 @@ variable (p)
 -/
 instance verschiebungFun_isPoly : IsPoly p fun R _Rcr => @verschiebungFun p R _Rcr := by
   use verschiebungPoly
-  simp [aeval_verschiebung_poly', forall₃_true_iff]
+  simp [aeval_verschiebung_poly']
 
 -- We add this example as a verification that Lean 4's instance resolution can handle the `IsPoly`
 -- typeclass, whereas Lean 3 needed a bespoke `@[is_poly]` attribute.
@@ -110,7 +110,7 @@ noncomputable def verschiebung : 𝕎 R →+ 𝕎 R where
   toFun := verschiebungFun
   map_zero' := by
     ext ⟨⟩ <;> rw [verschiebungFun_coeff] <;>
-      simp [zero_coeff, ite_self]
+      simp [zero_coeff]
   map_add' := by
     ghost_calc _ _
     rintro ⟨⟩ <;> ghost_simp

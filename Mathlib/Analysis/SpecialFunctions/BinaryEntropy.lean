@@ -109,7 +109,7 @@ lemma binEntropy_neg_of_neg (hp : p < 0) : binEntropy p < 0 := by
     nlinarith [log_pos_of_lt_neg_one hp']
   · have : -p * log p ≤ 0 := by
       wlog h : -1 < p
-      · simp [show p = -1 by linarith, log_neg_eq_log, log_one, le_refl, mul_zero]
+      · simp [show p = -1 by linarith, log_neg_eq_log, log_one, mul_zero]
       · nlinarith [log_neg_of_lt_zero hp h]
     nlinarith [(log_pos (by linarith) : 0 < log (1 - p))]
 
@@ -251,7 +251,7 @@ lemma deriv_qaryEntropy (hp₀ : p ≠ 0) (hp₁ : p ≠ 1) :
   unfold qaryEntropy
   rw [deriv_fun_add]
   · simp [Int.cast_sub, Int.cast_natCast, Int.cast_one, differentiableAt_fun_id,
-      deriv_mul_const, deriv_id'', one_mul, deriv_binEntropy, add_sub_assoc]
+      deriv_id'', one_mul, deriv_binEntropy, add_sub_assoc]
   all_goals fun_prop
 
 /-- Binary entropy has derivative `log (1 - p) - log p`. -/
@@ -391,7 +391,7 @@ lemma qaryEntropy_strictMonoOn (qLe2 : 2 ≤ q) :
       · have qpos : 0 < (q : ℝ) := by positivity
         have : q * p < q - 1 := by
           convert mul_lt_mul_of_pos_left hp.2 qpos using 1
-          simp [mul_sub, mul_one, isUnit_iff_ne_zero, ne_eq, ne_of_gt qpos, not_false_eq_true,
+          simp only [mul_sub, mul_one, isUnit_iff_ne_zero, ne_eq, ne_of_gt qpos, not_false_eq_true,
             IsUnit.mul_inv_cancel]
         linarith
     exact (ne_of_gt (lt_add_neg_iff_lt.mp this : p < 1)).symm

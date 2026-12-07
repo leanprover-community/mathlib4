@@ -152,7 +152,7 @@ theorem spectralValue_X_sub_C (r : R) : spectralValue (X - C r) = ‖r‖ := by
         zero_sub, norm_neg, inv_one, rpow_one]
     · rw [ite_eq_right hn, ite_eq_right hn]
   apply ciSup_eq_of_forall_le_of_forall_lt_exists_gt (fun n ↦ ?_)
-    (fun _ hx ↦ ⟨0, by simp [ite_true, hx]⟩)
+    (fun _ hx ↦ ⟨0, by simp [hx]⟩)
   split_ifs
   · exact le_refl _
   · exact norm_nonneg _

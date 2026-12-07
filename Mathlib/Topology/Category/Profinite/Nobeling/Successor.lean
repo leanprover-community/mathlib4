@@ -115,7 +115,7 @@ theorem contained_C1 : contained (π (C1 C ho) (ord I · < o)) o :=
 theorem union_C0C1_eq : (C0 C ho) ∪ (C1 C ho) = C := by
   ext x
   simp [C0, C1, Set.mem_union, Set.mem_inter_iff, Set.mem_ofPred_eq,
-    ← and_or_left, and_iff_left_iff_imp, Bool.dichotomy (x (term I ho)), implies_true]
+    ← and_or_left, Bool.dichotomy (x (term I ho))]
 
 /--
 The intersection of `C0` and the projection of `C1`. We will apply the inductive hypothesis to
@@ -404,11 +404,11 @@ theorem square_commutes : SumEval C ho ∘ Sum.inl =
 end GoodProducts
 
 theorem swapTrue_eq_true (x : I → Bool) : SwapTrue o x (term I ho) = true := by
-  simp [SwapTrue, ord_term_aux, ite_true]
+  simp [SwapTrue, ord_term_aux]
 
 theorem mem_C'_eq_false : ∀ x, x ∈ C' C ho → x (term I ho) = false := by
   rintro x ⟨_, y, _, rfl⟩
-  simp [Proj, ord_term_aux, lt_self_iff_false, ite_false]
+  simp [Proj, ord_term_aux, lt_self_iff_false]
 
 /-- `List.tail` as a `Products`. -/
 def Products.Tail (l : Products I) : Products I :=

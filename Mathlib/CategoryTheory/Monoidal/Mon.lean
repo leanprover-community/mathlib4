@@ -1237,12 +1237,12 @@ end IsCommMonObj
 variable (M) in
 @[to_additive (attr := reassoc (attr := simp))]
 lemma MonObj.mul_mul_mul_comm [IsCommMonObj M] :
-    tensorμ M M M M ≫ (μ ⊗ₘ μ) ≫ μ = (μ ⊗ₘ μ) ≫ μ := by simp [mon_tauto]
+    tensorμ M M M M ≫ (μ ⊗ₘ μ) ≫ μ = (μ ⊗ₘ μ) ≫ μ := by simp only [mon_tauto]
 
 variable (M) in
 @[to_additive (attr := reassoc (attr := simp))]
 lemma MonObj.mul_mul_mul_comm' [IsCommMonObj M] :
-    tensorδ M M M M ≫ (μ ⊗ₘ μ) ≫ μ = (μ ⊗ₘ μ) ≫ μ := by simp [mon_tauto]
+    tensorδ M M M M ≫ (μ ⊗ₘ μ) ≫ μ = (μ ⊗ₘ μ) ≫ μ := by simp only [mon_tauto]
 
 end
 

@@ -118,12 +118,12 @@ lemma Subgroup.Centralizer.conj_smul_mem_cycleFactorsFinset {k c : Perm α}
     MulAut.conj k • c ∈ g.cycleFactorsFinset := by
   suffices (g.cycleFactorsFinset : Set (Perm α)) = MulAut.conj k • g.cycleFactorsFinset by
     rw [← Finset.mem_coe, this]
-    simp [Set.smul_mem_smul_set_iff, Finset.mem_coe, c_mem]
+    simp only [Set.smul_mem_smul_set_iff, Finset.mem_coe, c_mem]
   have := cycleFactorsFinset_conj_eq k g
   rw [MulAut.conj_apply, mem_centralizer_singleton_iff.mp k_mem, mul_assoc] at this
   simp only [mul_inv_cancel, mul_one] at this
   conv_lhs => rw [this]
-  simp [Finset.coe_smul_finset]
+  simp only [Finset.coe_smul_finset]
 
 @[deprecated (since := "2026-09-21")]
 alias Subgroup.Centralizer.toConjAct_smul_mem_cycleFactorsFinset :=
@@ -314,7 +314,7 @@ theorem ofPermHomFun_apply_mem_supportFinset_cycle_iff {x : α} {c : g.cycleFact
   · rw [ofPermHomFun_apply_of_cycleOf_mem a τ hd hm] --
     rw [zpow_apply_mem_supportFinset_of_mem_cycleFactorsFinset_iff]
     by_cases h : c = d
-    · simp [h, hd, mem_supportFinset_self]
+    · simp only [h, hd, mem_supportFinset_self]
     · have H : Disjoint c.val d.val :=
         cycleFactorsFinset_pairwise_disjoint g c.prop d.prop (Subtype.coe_ne_coe.mpr h)
       have H' : Disjoint ((τ : Perm g.cycleFactorsFinset) c : Perm α)
@@ -672,7 +672,7 @@ theorem card_isConj_mul_eq :
   rw [Nat.card_eq_fintype_card, ← nat_card_centralizer g]
   rw [Subgroup.nat_card_centralizer_nat_card_stabilizer, Nat.card_eq_fintype_card]
   convert MulAction.card_orbit_mul_card_stabilizer_eq_card_group (ConjAct (Perm α)) g
-  · simp [Set.mem_eq_mem, ConjAct.mem_orbit_conjAct, isConj_comm]
+  · simp only [Set.mem_eq_mem, ConjAct.mem_orbit_conjAct, isConj_comm]
   · rw [ConjAct.card, Fintype.card_perm]
 
 /-- Cardinality of a conjugacy class in `Equiv.Perm α` of a given `cycleType` -/

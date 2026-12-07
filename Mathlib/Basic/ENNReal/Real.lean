@@ -109,13 +109,13 @@ theorem toNNReal_lt_of_lt_coe (h : a < p) : a.toNNReal < p :=
 theorem toReal_max (hr : a ≠ ∞) (hp : b ≠ ∞) :
     ENNReal.toReal (max a b) = max (ENNReal.toReal a) (ENNReal.toReal b) :=
   (le_total a b).elim
-    (fun h => by simp [h, ENNReal.toReal_mono hp h, max_eq_right]) fun h => by
-    simp [h, ENNReal.toReal_mono hr h, max_eq_left]
+    (fun h => by simp [h, ENNReal.toReal_mono hp h]) fun h => by
+    simp [h, ENNReal.toReal_mono hr h]
 
 theorem toReal_min {a b : ℝ≥0∞} (hr : a ≠ ∞) (hp : b ≠ ∞) :
     ENNReal.toReal (min a b) = min (ENNReal.toReal a) (ENNReal.toReal b) :=
-  (le_total a b).elim (fun h => by simp [h, ENNReal.toReal_mono hp h, min_eq_left])
-    fun h => by simp [h, ENNReal.toReal_mono hr h, min_eq_right]
+  (le_total a b).elim (fun h => by simp [h, ENNReal.toReal_mono hp h])
+    fun h => by simp [h, ENNReal.toReal_mono hr h]
 
 theorem toReal_sup {a b : ℝ≥0∞} : a ≠ ∞ → b ≠ ∞ → (a ⊔ b).toReal = a.toReal ⊔ b.toReal :=
   toReal_max
@@ -310,7 +310,7 @@ theorem ofReal_pow {p : ℝ} (hp : 0 ≤ p) (n : ℕ) :
   rw [ofReal_eq_coe_nnreal hp, ← coe_pow, ← ofReal_coe_nnreal, NNReal.coe_pow, NNReal.coe_mk]
 
 theorem ofReal_nsmul {x : ℝ} {n : ℕ} : ENNReal.ofReal (n • x) = n • ENNReal.ofReal x := by
-  simp [nsmul_eq_mul, ← ofReal_natCast n, ← ofReal_mul n.cast_nonneg]
+  simp only [nsmul_eq_mul, ← ofReal_natCast n, ← ofReal_mul n.cast_nonneg]
 
 @[simp]
 theorem toNNReal_mul {a b : ℝ≥0∞} : (a * b).toNNReal = a.toNNReal * b.toNNReal :=

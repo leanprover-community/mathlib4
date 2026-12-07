@@ -166,8 +166,8 @@ lemma map_equiv_traceDual [IsDomain A] [IsFractionRing B L] [IsDomain B]
   swap
   · ext
     exact IsFractionRing.algEquiv_commutes (FractionRing.algEquiv A K) (FractionRing.algEquiv B L) _
-  simp [map_mul, AlgEquiv.coe_toRingEquiv,
-    AlgEquiv.apply_symm_apply, ← AlgEquiv.symm_toRingEquiv, AlgEquiv.algebraMap_eq_apply]
+  simp [map_mul,
+    AlgEquiv.apply_symm_apply, AlgEquiv.algebraMap_eq_apply]
 
 variable [IsIntegrallyClosed A]
 
@@ -542,7 +542,7 @@ variable (L)
 lemma coeIdeal_differentIdeal :
     ↑(differentIdeal A B) = (FractionalIdeal.dual A K (1 : FractionalIdeal B⁰ L))⁻¹ := by
   apply FractionalIdeal.coeToSubmodule_injective
-  simp [FractionalIdeal.coeToSubmodule_div
+  simp only [FractionalIdeal.coeToSubmodule_div
     (FractionalIdeal.dual_ne_zero _ _ (@one_ne_zero (FractionalIdeal B⁰ L) _ _ _)),
     FractionalIdeal.coeToSubmodule_coeIdeal, coeSubmodule_differentIdeal A K, inv_eq_one_div,
     FractionalIdeal.coeToSubmodule_dual_one, FractionalIdeal.coeToSubmodule_one]

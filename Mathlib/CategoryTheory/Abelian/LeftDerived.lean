@@ -270,7 +270,7 @@ lemma fromLeftDerivedZero'_naturality {C} [Category* C] [Abelian C] {X Y : C} (f
     (F : C ⥤ D) [F.Additive] :
     HomologicalComplex.opcyclesMap ((F.mapHomologicalComplex _).map φ) 0 ≫
         Q.fromLeftDerivedZero' F = P.fromLeftDerivedZero' F ≫ F.map f := by
-  simp [← cancel_epi (HomologicalComplex.pOpcycles _ _), ← F.map_comp, comm,
+  simp only [← cancel_epi (HomologicalComplex.pOpcycles _ _), ← F.map_comp, comm,
     HomologicalComplex.p_opcyclesMap_assoc, Functor.mapHomologicalComplex_map_f,
     pOpcycles_comp_fromLeftDerivedZero', pOpcycles_comp_fromLeftDerivedZero'_assoc]
 

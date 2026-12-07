@@ -231,11 +231,11 @@ theorem support_subset_singleton' {f : α →₀ M} {a : α} : f.support ⊆ {a}
 
 theorem card_support_le_one [Nonempty α] {f : α →₀ M} :
     #f.support ≤ 1 ↔ ∃ a, f = single a (f a) := by
-  simp [card_le_one_iff_subset_singleton, support_subset_singleton]
+  simp only [card_le_one_iff_subset_singleton, support_subset_singleton]
 
 theorem card_support_le_one' [Nonempty α] {f : α →₀ M} :
     #f.support ≤ 1 ↔ ∃ a b, f = single a b := by
-  simp [card_le_one_iff_subset_singleton, support_subset_singleton']
+  simp only [card_le_one_iff_subset_singleton, support_subset_singleton']
 
 /-- If `α` has a unique term, then finitely supported functions `α →₀ M` are in bijection with `M`.
 -/

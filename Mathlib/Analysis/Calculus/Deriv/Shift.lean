@@ -64,7 +64,7 @@ lemma derivWithin_comp_const_add :
 
 /-- Translation in the domain does not change the derivative. -/
 lemma deriv_comp_const_add : deriv (fun x ↦ f (a + x)) x = deriv f (a + x) := by
-  simp [deriv, fderiv_comp_add_left]
+  simp only [deriv, fderiv_comp_add_left]
 
 /-- Translation in the domain does not change the derivative. -/
 lemma derivWithin_comp_add_const :

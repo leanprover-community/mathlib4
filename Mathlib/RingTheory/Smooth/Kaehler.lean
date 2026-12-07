@@ -235,7 +235,7 @@ def retractionKerToTensorEquivSection :
       Function.comp_apply, curry_apply, retractionOfSectionOfKerSqZero_tmul_D,
       sectionOfRetractionKerToTensor_algebraMap, ← mul_sub, sub_sub_cancel]
     rw [sub_mul]
-    simp [this, Algebra.algebraMap_eq_smul_one, ← smul_tmul', LinearMapClass.map_smul,
+    simp [this, Algebra.algebraMap_eq_smul_one, ← smul_tmul',
       SetLike.val_smul, smul_eq_mul, sub_zero]
   right_inv g := by ext s; obtain ⟨s, rfl⟩ := hf s; simp
 
@@ -256,9 +256,9 @@ def derivationQuotKerSq :
       Derivation.coeFn_coe, Function.comp_apply, mk_apply]
     refine Submodule.smul_induction_on hx ?_ ?_
     · intro x hx y hy
-      simp [smul_eq_mul, Derivation.leibniz, tmul_add, ← smul_tmul, Algebra.smul_def,
+      simp only [smul_eq_mul, Derivation.leibniz, tmul_add, ← smul_tmul, Algebra.smul_def,
         mul_one, RingHom.mem_ker.mp hx, RingHom.mem_ker.mp hy, zero_tmul, zero_add]
-    · intro x y hx hy; simp [map_add, hx, hy, tmul_add, zero_add]
+    · intro x y hx hy; simp only [map_add, hx, hy, tmul_add, zero_add]
   · change (1 : S) ⊗ₜ[P] KaehlerDifferential.D R P 1 = 0; simp
   · intro a b
     obtain ⟨a, rfl⟩ := Submodule.Quotient.mk_surjective _ a
@@ -266,7 +266,7 @@ def derivationQuotKerSq :
     change (1 : S) ⊗ₜ[P] KaehlerDifferential.D R P (a * b) =
       Ideal.Quotient.mk _ a • ((1 : S) ⊗ₜ[P] KaehlerDifferential.D R P b) +
       Ideal.Quotient.mk _ b • ((1 : S) ⊗ₜ[P] KaehlerDifferential.D R P a)
-    simp [← Ideal.Quotient.algebraMap_eq, IsScalarTower.algebraMap_smul,
+    simp only [← Ideal.Quotient.algebraMap_eq, IsScalarTower.algebraMap_smul,
       Derivation.leibniz, tmul_add, tmul_smul]
 
 @[simp]

@@ -77,7 +77,7 @@ lemma analyticOn_of_locally_analyticOn {f : E → F} {s : Set E}
           · simp only [mem_insert_iff, add_eq_left, mem_inter_iff, ys, true_and]
             apply Or.inr (ru ?_)
             simp [mem_ball, dist_self_add_left, yr]
-        · simp [mem_eball, yr] }⟩
+        · simp only [mem_eball, yr] }⟩
 
 /-- On open sets, `AnalyticOnNhd` and `AnalyticOn` coincide -/
 lemma IsOpen.analyticOn_iff_analyticOnNhd {f : E → F} {s : Set E} (hs : IsOpen s) :

@@ -159,7 +159,7 @@ theorem continuous_qRight : Continuous qRight :=
     Continuous.div (by fun_prop) (by fun_prop) fun _ ↦ (add_pos zero_lt_one).ne'
 
 theorem qRight_zero_left (θ : I) : qRight (0, θ) = 0 :=
-  Set.projIcc_of_le_left _ <| by simp [coe_zero, mul_zero, zero_div, le_refl]
+  Set.projIcc_of_le_left _ <| by simp [coe_zero, mul_zero, zero_div]
 
 theorem qRight_one_left (θ : I) : qRight (1, θ) = 1 :=
   Set.projIcc_of_right_le _ <|

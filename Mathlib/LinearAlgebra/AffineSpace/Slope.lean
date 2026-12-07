@@ -89,7 +89,7 @@ theorem slope_comm (f : k → PE) (a b : k) : slope f a b = slope f b a := by
   rw [slope, slope, ← neg_vsub_eq_vsub_rev, smul_neg, ← neg_smul, neg_inv, neg_sub]
 
 @[simp] lemma slope_neg (f : k → E) (x y : k) : slope (fun t ↦ -f t) x y = -slope f x y := by
-  simp [slope_def_module, neg_sub_neg, ← smul_neg, neg_sub]
+  simp only [slope_def_module, neg_sub_neg, ← smul_neg, neg_sub]
 
 @[simp] lemma slope_neg_fun (f : k → E) : slope (-f) = -slope f := by
   ext x y; exact slope_neg f x y
