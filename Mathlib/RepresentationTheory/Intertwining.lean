@@ -862,8 +862,8 @@ namespace Equiv
 /-- dualTensorHom as an equivalence of representations. -/
 @[simps!] noncomputable def dualTensorHom {G k V W : Type*} [Group G] [CommRing k] [AddCommGroup V]
     [Module k V] [AddCommGroup W] [Module k W] [Module.Projective k V] [Module.Finite k V]
-    (ρ : Representation k G V) (σ : Representation k G W) :  Equiv (tprod ρ.dual σ) (linHom ρ σ)
-    where
+    (ρ : Representation k G V) (σ : Representation k G W) :
+    Equiv (tprod ρ.dual σ) (linHom ρ σ) where
   toLinearEquiv := dualTensorHomEquiv (R := k) (M := V) (N := W)
   isIntertwining' g := by
     ext v' w v; simp [Module.Dual.transpose_apply]
