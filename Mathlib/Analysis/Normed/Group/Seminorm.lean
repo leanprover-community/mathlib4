@@ -202,7 +202,7 @@ protected def ofClass {F : Type*} [FunLike F E ℝ] [GroupSeminormClass F E ℝ]
 
 @[to_additive (attr := simp)]
 theorem coe_ofClass {F : Type*} [FunLike F E ℝ] [GroupSeminormClass F E ℝ] (f : F) :
-    ⇑(ofClass f) = f :=
+    ⇑(GroupSeminorm.ofClass f) = f :=
   rfl
 
 @[to_additive (attr := simp)]
@@ -472,7 +472,8 @@ protected def ofClass [FunLike F E ℝ] [NonarchAddGroupSeminormClass F E] (f : 
   add_le_max' := map_add_le_max f
 
 @[simp]
-theorem coe_ofClass [FunLike F E ℝ] [NonarchAddGroupSeminormClass F E] (f : F) : ⇑(ofClass f) = f :=
+theorem coe_ofClass [FunLike F E ℝ] [NonarchAddGroupSeminormClass F E] (f : F) :
+    ⇑(NonarchAddGroupSeminorm.ofClass f) = f :=
   rfl
 
 @[simp]
@@ -731,7 +732,7 @@ protected def ofClass [FunLike F E ℝ] [GroupNormClass F E ℝ] (f : F) : Group
   eq_one_of_map_eq_zero' _ := eq_one_of_map_eq_zero f
 
 @[to_additive (attr := simp)]
-theorem coe_ofClass [FunLike F E ℝ] [GroupNormClass F E ℝ] (f : F) : ⇑(ofClass f) = f :=
+theorem coe_ofClass [FunLike F E ℝ] [GroupNormClass F E ℝ] (f : F) : ⇑(GroupNorm.ofClass f) = f :=
   rfl
 
 @[to_additive (attr := simp)]
@@ -849,7 +850,8 @@ protected def ofClass [FunLike F E ℝ] [NonarchAddGroupNormClass F E] (f : F) :
   __ := AddGroupNorm.ofClass f
 
 @[simp]
-theorem coe_ofClass [FunLike F E ℝ] [NonarchAddGroupNormClass F E] (f : F) : ⇑(ofClass f) = f :=
+theorem coe_ofClass [FunLike F E ℝ] [NonarchAddGroupNormClass F E] (f : F) :
+    ⇑(NonarchAddGroupNorm.ofClass f) = f :=
   rfl
 
 @[simp]

@@ -100,7 +100,7 @@ instance : ContinuousOrderHomClass (α →Co β) α β where
 
 @[simp]
 protected theorem coe_ofClass [FunLike F α β] [ContinuousOrderHomClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(ContinuousOrderHom.ofClass f) = f := rfl
 
 @[simp] theorem coe_toOrderHom (f : α →Co β) : ⇑f.toOrderHom = f := rfl
 
