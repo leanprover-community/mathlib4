@@ -554,9 +554,7 @@ theorem comap_map_of_ker_le (f : α → β) (r : Setoid α) (hf : ker f ≤ r) :
   refine le_antisymm ?_ le_comap_map
   rw [le_iff_rel_le, comap_rel_eq, coe_map_of_ker_le _ _ hf]
   rintro x y (⟨a, b, h, ha, hb⟩ | h)
-  · replace ha := hf ha
-    replace hb := hf hb
-    exact trans (symm ha) (trans h hb)
+  · exact trans (symm (hf ha)) (trans h (hf hb))
   · exact hf h
 
 theorem comap_map_eq_sup_ker (f : α → β) (r : Setoid α) :
