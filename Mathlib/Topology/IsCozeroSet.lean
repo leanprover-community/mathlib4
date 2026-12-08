@@ -25,6 +25,11 @@ general it is a stronger property.
 * Finite intersections and locally finite unions of cozero sets are cozero sets.
 * Preimages of cozero sets under continuous maps are cozero sets.
 * Images and coimages of cozero sets under open proper maps are cozero sets.
+
+## References
+* [Gillman and Jerison, *Rings of Continuous Functions*][Gillman1960]
+* [Engelking, *General Topology*][engelking1989] (though note that this book uses the less common
+  term "functionally open sets")
 -/
 
 public section
