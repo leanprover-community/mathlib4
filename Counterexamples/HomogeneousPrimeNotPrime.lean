@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.Divisibility.Finite
 public import Mathlib.Algebra.Divisibility.Prod
 public import Mathlib.Algebra.GroupWithZero.Units.Fintype
+public import Mathlib.Data.Fintype.WithZeroOne
 public import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
 
 /-!
