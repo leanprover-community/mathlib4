@@ -320,7 +320,7 @@ lemma memLp_iff_eLpNorm_of_pos (hp : 0 < p) :
   memLp_iff_eLpNorm_of_ne_zero hp.ne'
 
 theorem memLp_exponent_top (hf : AEStronglyMeasurable f μ) :
-    MemLp f ∞ μ ↔ eLpNormEssSup f μ < ∞ := by simp [MemLp, inhmgELpNorm, hf]
+    MemLp f ∞ μ ↔ eLpNormEssSup f μ < ∞ := by simp [MemLp, hf]
 
 lemma memLp_exponent_zero_of_enorm (hf : AEStronglyMeasurable f μ) :
     MemLp f 0 μ ↔ μ (Function.support fun x ↦ ‖f x‖ₑ) < ∞ := by
