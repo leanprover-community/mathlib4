@@ -1021,10 +1021,16 @@ requires that `M` is a `C^n` manifold. The definition is put here to avoid impor
 all the smooth bundle structure when defining manifold derivatives. -/
 
 set_option linter.unusedVariables false in
-/-- The tangent space at a point of the manifold `M`. It is just `E`. We could use instead
-`(tangentBundleCore I M).toFiberBundleCore.fiber x`, but we use `E` to help the kernel.
+/-- Let `M` be a manifold modelled on `I : ModelWithCorners 𝕜 E H`. For `x : M`, the type
+`TangentSpace I x` is the tangent space to `M` at `x`. It depends on the base field through `I`,
+and is canonically a topological vector space over `𝕜`.
 
-The definition of `TangentSpace` is not reducible so that type class inference
+Note that this is actually definitionally equal to `E` in our implementation. This identification
+corresponds to the differential  of the chosen extended chart `extChartAt x`. This identification is
+useful if `M` is `E` with its tautological chart, but should be not be used for more general
+manifolds as it is non-canonical and usually mathematically meaningless.
+
+The definition of `TangentSpace` is not instance reducible so that type class inference
 does not pick wrong instances.
 -/
 @[nolint unusedArguments, wikidata Q909601, implicit_reducible]
