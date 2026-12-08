@@ -7,12 +7,14 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Order.Interval.Finset.Gaps
+
 /-!
 # Sum of gaps
 
 This file proves that given a function `g` on `[a, b]`, `g b - g a` can be split according to a
 given finite collection of pairwise disjoint closed subintervals of `[a, b]`. It is the sum of two
 terms:
+
 - the sum of `g y - g x` for `[x, y]` in the collection,
 - the sum of `g y - g x` for `[x, y]` in the complement (modulo endpoints) of the union of the
   collection in `[a, b]`.

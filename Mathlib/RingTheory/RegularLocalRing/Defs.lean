@@ -24,7 +24,7 @@ For the next section, we define regular rings as Noetherian rings whose localiza
 are regular local rings.
 (Note that a regular local ring is a regular ring, but this is not immediate under this definition).
 
-# Main Definition and Results
+## Main definitions and results
 
 * `IsRegularLocalRing` : A Noetherian local ring is regular if
   `(maximalIdeal R).spanFinrank = ringKrullDim R`,
@@ -37,9 +37,9 @@ are regular local rings.
   `IsRegularLocalRing`.
 
 ## TODO
+
 Show that regular local rings are regular under this definition.
 This follows from localizations of regular local rings being regular (@Thmoas-Guan).
-
 -/
 
 public section
@@ -110,7 +110,8 @@ lemma IsRegularRing.of_ringEquiv {R' : Type*} [CommRing R'] (e : R ≃+* R') [Is
   rw [isRegularRing_iff]
   intro p hp
   exact IsRegularLocalRing.of_ringEquiv <| IsLocalization.ringEquivOfRingEquiv
-    (Localization.AtPrime (p.comap e)) (Localization.AtPrime p) e (e.map_primeCompl_comap_eq p)
+    (Localization.AtPrime (p.comap (e : R →+* R'))) (Localization.AtPrime p) e
+    (e.map_primeCompl_comap_eq p)
 
 lemma IsRegularLocalRing.of_isRegularRing_of_isLocalRing [IsLocalRing R] [IsRegularRing R] :
     IsRegularLocalRing R := by

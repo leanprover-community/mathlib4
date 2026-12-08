@@ -26,6 +26,7 @@ is restricted to `s`. We also have
 ## Main results
 
 This file develops the following aspects of the theory of gradients:
+
 * definitions of gradients, both within a set and on the whole space.
 * translating between `HasGradientAtFilter` and `HasFDerivAtFilter`,
   `HasGradientWithinAt` and `HasFDerivWithinAt`, `HasGradientAt` and `HasFDerivAt`,

@@ -82,7 +82,6 @@ to compute some kernels.
   [Grillet-1969b], Pierre-Antoine Grillet,
   *The tensor product of commutative semigroups*,
   Trans. Amer. Math. Soc. 138 (1969), 281-293, doi:10.1090/S0002-9947-1969-0237688-1 .)
-
 -/
 
 @[expose] public section
@@ -174,6 +173,17 @@ lemma LinearMap.rTensor_exact_iff_lTensor_exact :
     (e₂ := TensorProduct.comm _ _ _) (e₃ := TensorProduct.comm _ _ _)
     (by ext; simp) (by ext; simp)
 
+lemma LinearMap.range_baseChange {A : Type*} [Semiring A] [Algebra R A] (f : M →ₗ[R] N) :
+    (f.baseChange A).range = f.range.baseChange A := by
+  simp_rw [Submodule.baseChange, ← f.subtype_comp_rangeRestrict, baseChange_comp]
+  rw [range_comp_of_range_eq_top]
+  simp [range_eq_top.mpr, baseChange_surjective, f.surjective_rangeRestrict]
+
+lemma Submodule.baseChange_map {A : Type*} [Semiring A] [Algebra R A] (f : M →ₗ[R] N)
+    (p : Submodule R M) : (p.map f).baseChange A = (p.baseChange A).map (f.baseChange A) := by
+  conv_lhs => rw [← p.range_subtype, ← range_comp, ← range_baseChange]
+  simp [baseChange, baseChange_comp, range_comp]
+
 variable (hg : Function.Surjective g)
     {N' P' : Type*} [AddCommMonoid N'] [AddCommMonoid P'] [Module R N'] [Module R P']
     {g' : N' →ₗ[R] P'} (hg' : Function.Surjective g')
@@ -202,7 +212,7 @@ noncomputable def lTensor.toFun (hfg : Exact f g) :
     rw [LinearMap.range_le_iff_comap, ← LinearMap.ker_comp,
       ← lTensor_comp, hfg.linearMap_comp_eq_zero, lTensor_zero, ker_zero]
 
-/-- The inverse map in `lTensor.equiv_of_rightInverse` (computably, given a right inverse) -/
+/-- The inverse map in `lTensor.linearEquiv_of_rightInverse` (computably, given a right inverse). -/
 noncomputable def lTensor.inverse_of_rightInverse {h : P → N} (hfg : Exact f g)
     (hgh : Function.RightInverse h g) :
     Q ⊗[R] P →ₗ[R] Q ⊗[R] N ⧸ LinearMap.range (lTensor Q f) :=
@@ -261,10 +271,9 @@ lemma lTensor.inverse_comp_lTensor :
       Submodule.mkQ (p := LinearMap.range (lTensor Q f)) := by
   rw [lTensor.inverse, lTensor.inverse_of_rightInverse_comp_lTensor]
 
-set_option linter.style.whitespace false in -- manual alignment is not recognised
-/-- For a surjective `f : N →ₗ[R] P`,
-  the natural equivalence between `Q ⊗ N ⧸ (image of ker f)` to `Q ⊗ P`
-  (computably, given a right inverse) -/
+/-- For a surjective `g : N → P`,
+  the natural equivalence between `Q ⊗ N ⧸ (image of (id Q) ⊗ f)` to `Q ⊗ P`
+  (computably, given a right inverse). -/
 noncomputable
 def lTensor.linearEquiv_of_rightInverse {h : P → N} (hgh : Function.RightInverse h g) :
     ((Q ⊗[R] N) ⧸ (LinearMap.range (lTensor Q f))) ≃ₗ[R] (Q ⊗[R] P) := {
@@ -280,8 +289,8 @@ def lTensor.linearEquiv_of_rightInverse {h : P → N} (hgh : Function.RightInver
     rw [lTensor.inverse_of_rightInverse_apply]
     simp only [lTensor.toFun, Submodule.liftQ_apply] }
 
-/-- For a surjective `f : N →ₗ[R] P`,
-  the natural equivalence between `Q ⊗ N ⧸ (image of ker f)` to `Q ⊗ P` -/
+/-- For a surjective `g : N → P`,
+  the natural equivalence between `Q ⊗ N ⧸ (image of (id Q) ⊗ f)` to `Q ⊗ P`. -/
 noncomputable def lTensor.equiv :
     ((Q ⊗[R] N) ⧸ (LinearMap.range (lTensor Q f))) ≃ₗ[R] (Q ⊗[R] P) :=
   lTensor.linearEquiv_of_rightInverse Q hfg (Function.rightInverse_surjInv hg)
@@ -309,7 +318,7 @@ noncomputable def rTensor.toFun (hfg : Exact f g) :
     rw [range_le_iff_comap, ← ker_comp, ← rTensor_comp,
       hfg.linearMap_comp_eq_zero, rTensor_zero, ker_zero]
 
-/-- The inverse map in `rTensor.equiv_of_rightInverse` (computably, given a right inverse) -/
+/-- The inverse map in `rTensor.linearEquiv_of_rightInverse` (computably, given a right inverse) -/
 noncomputable def rTensor.inverse_of_rightInverse {h : P → N} (hfg : Exact f g)
     (hgh : Function.RightInverse h g) :
     P ⊗[R] Q →ₗ[R] N ⊗[R] Q ⧸ LinearMap.range (rTensor Q f) :=
@@ -367,10 +376,9 @@ lemma rTensor.inverse_comp_rTensor :
       Submodule.mkQ (p := LinearMap.range (rTensor Q f)) := by
   rw [rTensor.inverse, rTensor.inverse_of_rightInverse_comp_rTensor]
 
-set_option linter.style.whitespace false in -- manual alignment is not recognised
-/-- For a surjective `f : N →ₗ[R] P`,
-  the natural equivalence between `N ⊗[R] Q ⧸ (range (rTensor Q f))` and `P ⊗[R] Q`
-  (computably, given a right inverse) -/
+/-- For a surjective `g : N → P`,
+  the natural equivalence between `N ⊗ Q ⧸ (image of f ⊗ (id Q))` and `P ⊗ Q`
+  (computably, given a right inverse). -/
 noncomputable
 def rTensor.linearEquiv_of_rightInverse {h : P → N} (hgh : Function.RightInverse h g) :
     ((N ⊗[R] Q) ⧸ (range (rTensor Q f))) ≃ₗ[R] (P ⊗[R] Q) := {
@@ -386,8 +394,8 @@ def rTensor.linearEquiv_of_rightInverse {h : P → N} (hgh : Function.RightInver
     rw [rTensor.inverse_of_rightInverse_apply]
     simp only [rTensor.toFun, Submodule.liftQ_apply] }
 
-/-- For a surjective `f : N →ₗ[R] P`,
-  the natural equivalence between `N ⊗[R] Q ⧸ (range (rTensor Q f))` and `P ⊗[R] Q` -/
+/-- For a surjective `g : N → P`,
+  the natural equivalence between `N ⊗ Q ⧸ (image of f ⊗ (id Q))` and `P ⊗ Q`. -/
 noncomputable def rTensor.equiv :
     ((N ⊗[R] Q) ⧸ (LinearMap.range (rTensor Q f))) ≃ₗ[R] (P ⊗[R] Q) :=
   rTensor.linearEquiv_of_rightInverse Q hfg (Function.rightInverse_surjInv hg)
@@ -449,7 +457,7 @@ variable
 
 /-- The ideal of `A ⊗[R] B` generated by `I` is the image of `I ⊗[R] B` -/
 lemma Ideal.map_includeLeft_eq (I : Ideal A) :
-    (I.map (Algebra.TensorProduct.includeLeft : A →ₐ[R] A ⊗[R] B)).restrictScalars R
+    (I.map includeLeftRingHom).restrictScalars R
       = LinearMap.range (LinearMap.rTensor B (Submodule.subtype (I.restrictScalars R))) := by
   rw [← SetLike.coe_set_eq]
   apply le_antisymm
@@ -458,7 +466,7 @@ lemma Ideal.map_includeLeft_eq (I : Ideal A) :
     rw [Ideal.map, ← submodule_span_eq] at hx
     refine Submodule.span_induction ?_ ?_ ?_ ?_ hx
     · intro x
-      simp only [includeLeft_apply, Set.mem_image, SetLike.mem_coe]
+      simp only [Set.mem_image, SetLike.mem_coe]
       rintro ⟨y, hy, rfl⟩
       use ⟨y, hy⟩ ⊗ₜ[R] 1
       rfl
@@ -490,12 +498,8 @@ lemma Ideal.map_includeLeft_eq (I : Ideal A) :
     | tmul a b =>
         simp only [LinearMap.rTensor_tmul, Submodule.coe_subtype]
         suffices (a : A) ⊗ₜ[R] b = ((1 : A) ⊗ₜ[R] b) * ((a : A) ⊗ₜ[R] (1 : B)) by
-          simp only [Submodule.coe_restrictScalars, SetLike.mem_coe]
           rw [this]
-          apply Ideal.mul_mem_left
-          -- Note: adding `includeLeft` as a hint fixes a timeout https://github.com/leanprover-community/mathlib4/pull/8386
-          apply Ideal.mem_map_of_mem includeLeft
-          exact Submodule.coe_mem a
+          exact Ideal.mul_mem_left _ _ <| Ideal.mem_map_of_mem _ <| Submodule.coe_mem a
         simp only [Algebra.TensorProduct.tmul_mul_tmul,
           mul_one, one_mul]
     | add x y hx hy =>
@@ -504,7 +508,7 @@ lemma Ideal.map_includeLeft_eq (I : Ideal A) :
 
 /-- The ideal of `A ⊗[R] B` generated by `I` is the image of `A ⊗[R] I` -/
 lemma Ideal.map_includeRight_eq (I : Ideal B) :
-    (I.map (Algebra.TensorProduct.includeRight : B →ₐ[R] A ⊗[R] B)).restrictScalars R
+    (I.map includeRightRingHom).restrictScalars R
       = LinearMap.range (LinearMap.lTensor A (Submodule.subtype (I.restrictScalars R))) := by
   rw [← SetLike.coe_set_eq]
   apply le_antisymm
@@ -513,7 +517,7 @@ lemma Ideal.map_includeRight_eq (I : Ideal B) :
     rw [Ideal.map, ← submodule_span_eq] at hx
     refine Submodule.span_induction ?_ ?_ ?_ ?_ hx
     · intro x
-      simp only [includeRight_apply, Set.mem_image, SetLike.mem_coe]
+      simp only [Set.mem_image, SetLike.mem_coe]
       rintro ⟨y, hy, rfl⟩
       use 1 ⊗ₜ[R] ⟨y, hy⟩
       rfl
@@ -546,11 +550,7 @@ lemma Ideal.map_includeRight_eq (I : Ideal B) :
         simp only [LinearMap.lTensor_tmul, Submodule.coe_subtype]
         suffices a ⊗ₜ[R] (b : B) = (a ⊗ₜ[R] (1 : B)) * ((1 : A) ⊗ₜ[R] (b : B)) by
           rw [this]
-          simp only [Submodule.coe_restrictScalars, SetLike.mem_coe]
-          apply Ideal.mul_mem_left
-          -- Note: adding `includeRight` as a hint fixes a timeout https://github.com/leanprover-community/mathlib4/pull/8386
-          apply Ideal.mem_map_of_mem includeRight
-          exact Submodule.coe_mem b
+          exact Ideal.mul_mem_left _ _ <| Ideal.mem_map_of_mem _ <| Submodule.coe_mem b
         simp only [Algebra.TensorProduct.tmul_mul_tmul,
           mul_one, one_mul]
     | add x y hx hy =>
@@ -561,7 +561,7 @@ variable (A) in
 lemma TensorProduct.AlgebraTensorModule.range_lTensor_idealMap (S : Type*) [CommSemiring S]
     [Algebra R S] [Algebra S A] [IsScalarTower R S A] (I : Ideal B) :
     LinearMap.range (lTensor S A (I.subtype.restrictScalars R)) =
-      (I.map (includeRight (A := A) (R := R))).restrictScalars S := by
+      (I.map includeRightRingHom).restrictScalars S := by
   rw [← (Submodule.restrictScalars_injective R _ _).eq_iff]
   exact (I.map_includeRight_eq (R := R) (A := A)).symm
 
@@ -576,10 +576,10 @@ variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
 /-- If `g` is surjective, then the kernel of `(id A) ⊗ g` is generated by the kernel of `g` -/
 lemma Algebra.TensorProduct.lTensor_ker (hg : Function.Surjective g) :
-    RingHom.ker (map (AlgHom.id R A) g) =
-      (RingHom.ker g).map (Algebra.TensorProduct.includeRight : C →ₐ[R] A ⊗[R] C) := by
+    RingHom.ker (map (AlgHom.id R A) g : A ⊗[R] C →+* A ⊗[R] D) =
+      (RingHom.ker (g : C →+* D)).map includeRightRingHom := by
   rw [← Submodule.restrictScalars_inj R]
-  have : (RingHom.ker (map (AlgHom.id R A) g)).restrictScalars R =
+  have : (RingHom.ker (map (AlgHom.id R A) g : A ⊗[R] C →+* A ⊗[R] D)).restrictScalars R =
     LinearMap.ker (LinearMap.lTensor A (AlgHom.toLinearMap g)) := rfl
   rw [this, Ideal.map_includeRight_eq]
   rw [(lTensor_exact A g.toLinearMap.exact_subtype_ker_map hg).linearMap_ker_eq]
@@ -587,10 +587,10 @@ lemma Algebra.TensorProduct.lTensor_ker (hg : Function.Surjective g) :
 
 /-- If `f` is surjective, then the kernel of `f ⊗ (id B)` is generated by the kernel of `f` -/
 lemma Algebra.TensorProduct.rTensor_ker (hf : Function.Surjective f) :
-    RingHom.ker (map f (AlgHom.id R C)) =
-      (RingHom.ker f).map (Algebra.TensorProduct.includeLeft : A →ₐ[R] A ⊗[R] C) := by
+    RingHom.ker (map f (AlgHom.id R C) : A ⊗[R] C →+* B ⊗[R] C) =
+      (RingHom.ker (f : A →+* B)).map includeLeftRingHom := by
   rw [← Submodule.restrictScalars_inj R]
-  have : (RingHom.ker (map f (AlgHom.id R C))).restrictScalars R =
+  have : (RingHom.ker (map f (AlgHom.id R C) : A ⊗[R] C →+* B ⊗[R] C)).restrictScalars R =
     LinearMap.ker (LinearMap.rTensor C (f.restrictScalars R).toLinearMap) := rfl
   rw [this, Ideal.map_includeLeft_eq]
   rw [(rTensor_exact C (f.restrictScalars R).toLinearMap.exact_subtype_ker_map hf).linearMap_ker_eq]
@@ -604,25 +604,23 @@ theorem Algebra.TensorProduct.map_surjective
 /-- If `f` and `g` are surjective morphisms of algebras, then
   the kernel of `Algebra.TensorProduct.map f g` is generated by the kernels of `f` and `g` -/
 theorem Algebra.TensorProduct.map_ker (hf : Function.Surjective f) (hg : Function.Surjective g) :
-    RingHom.ker (map f g) =
-      (RingHom.ker f).map (Algebra.TensorProduct.includeLeft : A →ₐ[R] A ⊗[R] C) ⊔
-        (RingHom.ker g).map (Algebra.TensorProduct.includeRight : C →ₐ[R] A ⊗[R] C) := by
+    RingHom.ker (map f g : A ⊗[R] C →+* B ⊗[R] D) =
+      (RingHom.ker (f : A →+* B)).map includeLeftRingHom ⊔
+        (RingHom.ker (g : C →+* D)).map includeRightRingHom := by
   -- rewrite map f g as the composition of two maps
   have : map f g = (map f (AlgHom.id R D)).comp (map (AlgHom.id S A) g) := ext rfl rfl
   rw [this]
   -- this needs some rewriting to RingHom
-  -- TODO: can `RingHom.comap_ker` take an arbitrary `RingHomClass`, rather than just `RingHom`?
-  simp only [AlgHom.ker_coe, AlgHom.comp_toRingHom]
+  simp only [AlgHom.comp_toRingHom]
   rw [← RingHom.comap_ker]
-  simp only [← AlgHom.ker_coe]
   -- apply one step of exactness
-  rw [← Algebra.TensorProduct.lTensor_ker _ hg, RingHom.ker_eq_comap_bot (map (AlgHom.id R A) g)]
-  rw [← Ideal.comap_map_of_surjective (map (AlgHom.id R A) g) (LinearMap.lTensor_surjective A hg)]
+  rw [← Algebra.TensorProduct.lTensor_ker _ hg,
+    RingHom.ker_eq_comap_bot (map (AlgHom.id R A) g : A ⊗[R] C →+* A ⊗[R] D)]
+  rw [← Ideal.comap_map_of_surjective
+    (map (AlgHom.id R A) g : A ⊗[R] C →+* A ⊗[R] D) (LinearMap.lTensor_surjective A hg)]
   -- apply the other step of exactness
   rw [Algebra.TensorProduct.rTensor_ker _ hf]
   apply congr_arg₂ _ rfl
-  simp only [AlgHom.coe_ideal_map, Ideal.map_map]
-  rw [← AlgHom.comp_toRingHom, Algebra.TensorProduct.map_comp_includeLeft]
-  rfl
+  simp [Ideal.map_map]
 
 end Algebras

@@ -34,8 +34,8 @@ theorem exists_not_acc_lt_of_not_acc {α} {a : α} {r} (h : ¬Acc r a) : ∃ b, 
 theorem not_acc_iff_exists_descending_chain {α} {r : α → α → Prop} {x : α} :
     ¬Acc r x ↔ ∃ f : ℕ → α, f 0 = x ∧ ∀ n, r (f (n + 1)) (f n) where
   mp hx := let f : ℕ → {a : α // ¬Acc r a} :=
-      Nat.rec ⟨x, hx⟩ fun _ a ↦ ⟨_, (exists_not_acc_lt_of_not_acc a.2).choose_spec.1⟩
-    ⟨(f · |>.1), rfl, fun n ↦ (exists_not_acc_lt_of_not_acc (f n).2).choose_spec.2⟩
+      Nat.rec ⟨x, hx⟩ fun _ a ↦ ⟨_, (exists_not_acc_lt_of_not_acc a.property).choose_spec.1⟩
+    ⟨(f · |>.val), rfl, fun n ↦ (exists_not_acc_lt_of_not_acc (f n).property).choose_spec.2⟩
   mpr h acc := acc.rec
     (fun _x _ ih ⟨f, hf⟩ ↦ ih (f 1) (hf.1 ▸ hf.2 0) ⟨(f <| · + 1), rfl, fun _ ↦ hf.2 _⟩) h
 
@@ -80,6 +80,15 @@ instance (r : β → β → Prop) (f : α → β) [H : WellFounded r] : WellFoun
 theorem _root_.Function.Injective.isWellOrder (r : β → β → Prop) {f : α → β} (hf : f.Injective)
     [IsWellOrder β r] : IsWellOrder α (r.onFun f) where
   __ := hf.trichotomous_onFun r
+
+theorem of_map {f : α → β} (h : WellFounded (Relation.Map r f f)) : WellFounded r :=
+  .mono inferInstance <| Relation.le_onFun_map f
+
+theorem _root_.Function.Injective.wellFounded_map_iff {f : α → β} (hf : f.Injective) :
+    WellFounded (Relation.Map r f f) ↔ WellFounded r := by
+  refine ⟨of_map, fun h ↦ ⟨fun c ↦ ⟨c, ?_⟩⟩⟩
+  rintro _ ⟨a, b, hab, rfl, rfl⟩
+  exact hf.acc_map_iff.mpr (h.apply a)
 
 /-- If `r` is a well-founded relation, then any nonempty set has a minimal element
 with respect to `r`. -/
@@ -372,6 +381,7 @@ section Induction
 
 /-- Let `r` be a relation on `α`, let `f : α → β` be a function, let `C : β → Prop`, and
 let `bot : α`. This induction principle shows that `C (f bot)` holds, given that
+
 * some `a` that is accessible by `r` satisfies `C (f a)`, and
 * for each `b` such that `f b ≠ f bot` and `C (f b)` holds, there is `c`
   satisfying `r c b` and `C (f c)`. -/
@@ -384,6 +394,7 @@ theorem Acc.induction_bot' {α β} {r : α → α → Prop} {a bot : α} (ha : A
 
 /-- Let `r` be a relation on `α`, let `C : α → Prop` and let `bot : α`.
 This induction principle shows that `C bot` holds, given that
+
 * some `a` that is accessible by `r` satisfies `C a`, and
 * for each `b ≠ bot` such that `C b` holds, there is `c` satisfying `r c b` and `C c`. -/
 theorem Acc.induction_bot {α} {r : α → α → Prop} {a bot : α} (ha : Acc r a) {C : α → Prop}
@@ -393,6 +404,7 @@ theorem Acc.induction_bot {α} {r : α → α → Prop} {a bot : α} (ha : Acc r
 /-- Let `r` be a well-founded relation on `α`, let `f : α → β` be a function,
 let `C : β → Prop`, and let `bot : α`.
 This induction principle shows that `C (f bot)` holds, given that
+
 * some `a` satisfies `C (f a)`, and
 * for each `b` such that `f b ≠ f bot` and `C (f b)` holds, there is `c`
   satisfying `r c b` and `C (f c)`. -/
@@ -403,6 +415,7 @@ theorem WellFounded.induction_bot' {α β} {r : α → α → Prop} (hwf : WellF
 
 /-- Let `r` be a well-founded relation on `α`, let `C : α → Prop`, and let `bot : α`.
 This induction principle shows that `C bot` holds, given that
+
 * some `a` satisfies `C a`, and
 * for each `b` that satisfies `C b`, there is `c` satisfying `r c b` and `C c`.
 

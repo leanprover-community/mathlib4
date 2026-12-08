@@ -55,6 +55,7 @@ ways to move between tuples of length `n` and of length `n + 1` by adding/removi
 ### Adding in the middle
 
 For a **pivot** `p : Fin (n + 1)`,
+
 * `Fin.succAbove`: Send `i : Fin n` to
   * `i : Fin (n + 1)` if `i < p`,
   * `i + 1 : Fin (n + 1)` if `p ≤ i`.
@@ -77,7 +78,6 @@ For a **pivot** `p : Fin (n + 1)`,
   hypothesis that `h : ∃ i, p i`.
 * `Fin.append a b` : append two tuples.
 * `Fin.repeat n a` : repeat a tuple `n` times.
-
 -/
 
 @[expose] public section
@@ -278,6 +278,16 @@ theorem comp_tail {α : Sort*} {β : Sort*} (g : α → β) (q : Fin n.succ → 
     g ∘ tail q = tail (g ∘ q) := by
   ext j
   simp [tail]
+
+theorem cons_cons_comp_swap_zero_one {α : Sort*} (x y : α) (q : Fin n → α) :
+    cons x (cons y q) ∘ Equiv.swap 0 1 = cons y (cons x q) := by
+  ext i
+  induction i using Fin.induction with
+  | zero => simp
+  | succ i =>
+    induction i using Fin.induction with
+    | zero => simp
+    | succ i => grind [cons_succ, Equiv.swap_apply_of_ne_of_ne, succ_succ_ne_one]
 
 section Preorder
 
@@ -1140,17 +1150,17 @@ private def findX {n : ℕ} (p : Fin n → Prop) [DecidablePred p] (h : ∃ k, p
   given that it is satisfied for some `k`. -/
 @[no_expose]
 protected def find {n : ℕ} (p : Fin n → Prop) [DecidablePred p] (h : ∃ k, p k) : Fin n :=
-  (Fin.findX p h).1
+  (Fin.findX p h).val
 
 /-- `Fin.find p h` satisfies `p`. -/
-protected theorem find_spec (h : ∃ k, p k) : p (Fin.find p h) := (Fin.findX p h).2.1
+protected theorem find_spec (h : ∃ k, p k) : p (Fin.find p h) := (Fin.findX p h).property.1
 
 grind_pattern Fin.find_spec => Fin.find p h
 
 /-- For `m : Fin n`, if `m < Fin.find p h` then `m` does not satisfy `p`. -/
 @[grind →]
 protected theorem find_min (h : ∃ k, p k) : ∀ {j : Fin n}, j < Fin.find p h → ¬ p j :=
-  @(Fin.findX p h).2.2
+  @(Fin.findX p h).property.2
 
 /-- For `m : Fin n`, if `m` satisfies `p`, then `Fin.find p h ≤ m`. -/
 protected theorem find_le_of_pos (h : ∃ k, p k) {j : Fin n} :

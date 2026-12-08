@@ -28,6 +28,7 @@ Since the algebra of observables of any quantum system is an ordered \*-algebra
 Let `R` be a \*-ring.
 
 A CHSH tuple in `R` consists of
+
 * four elements `A₀ A₁ B₀ B₁ : R`, such that
 * each `Aᵢ` and `Bⱼ` is a self-adjoint involution, and
 * the `Aᵢ` commute with the `Bⱼ`.
@@ -58,7 +59,7 @@ There's a nice proof of both bounds in this setting at
 https://en.wikipedia.org/wiki/Tsirelson%27s_bound
 The proof given here is purely algebraic.
 
-## Future work
+## TODO
 
 One can show that Tsirelson's inequality is tight.
 In the \*-ring of n-by-n complex matrices, if `A ≤ λ I` for some `λ : ℝ`,
@@ -72,11 +73,9 @@ There is a CHSH tuple in 4-by-4 matrices such that
   *Proposed experiment to test local hidden-variable theories*][zbMATH06785026]
 * [Bell, *On the Einstein Podolsky Rosen Paradox*][MR3790629]
 * [Tsirelson, *Quantum generalizations of Bell's inequality*][MR577178]
-
 -/
 
 public section
-
 
 universe u
 
@@ -136,7 +135,6 @@ theorem CHSH_inequality_of_comm [CommRing R] [PartialOrder R] [StarRing R] [Star
 We now prove some rather specialized lemmas in preparation for the Tsirelson inequality,
 which we hide in a namespace as they are unlikely to be useful elsewhere.
 -/
-
 
 namespace TsirelsonInequality
 

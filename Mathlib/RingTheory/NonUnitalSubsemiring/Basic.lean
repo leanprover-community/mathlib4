@@ -30,7 +30,6 @@ We define the `CompleteLattice` structure, and non-unital subsemiring
 
 @[expose] public section
 
-
 universe u v w
 
 variable {R : Type u} {S : Type v} {T : Type w} [NonUnitalNonAssocSemiring R] (M : Subsemigroup R)
@@ -142,8 +141,11 @@ def srange : NonUnitalSubsemiring S :=
 theorem coe_srange : (srange f : Set S) = Set.range f :=
   rfl
 
-@[simp]
 theorem mem_srange {f : R →ₙ+* S} {y : S} : y ∈ srange f ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+@[simp]
+theorem mem_srange' {f : R →ₙ+* S} {y : S} : y ∈ srange f ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 theorem srange_eq_map : srange f = (⊤ : NonUnitalSubsemiring R).map f := by
@@ -353,7 +355,7 @@ theorem mem_closure {x : R} {s : Set R} :
 @[simp, aesop safe 20 (rule_sets := [SetLike])]
 theorem subset_closure {s : Set R} : s ⊆ closure s := fun _ hx => mem_closure.2 fun _ hS => hS hx
 
-@[aesop 80% (rule_sets := [SetLike])]
+@[aesop 80% (rule_sets := [SetLike]), membership .]
 theorem mem_closure_of_mem {s : Set R} {x : R} (hx : x ∈ s) : x ∈ closure s := subset_closure hx
 
 theorem notMem_of_notMem_closure {s : Set R} {P : R} (hP : P ∉ closure s) : P ∉ s := fun h =>

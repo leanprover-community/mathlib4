@@ -6,9 +6,10 @@ Authors: Markus Himmel
 module
 
 public import Mathlib.CategoryTheory.Filtered.Connected
-public import Mathlib.CategoryTheory.Limits.Final.Connected
 public import Mathlib.CategoryTheory.Limits.Sifted
 public import Mathlib.CategoryTheory.Limits.Types.Filtered
+
+import Mathlib.CategoryTheory.Limits.Final.Connected
 
 /-!
 # Final functors with filtered (co)domain
@@ -33,7 +34,6 @@ final can be restated. We show:
 ## References
 
 * [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], Section 3.2
-
 -/
 
 public section
@@ -200,6 +200,73 @@ theorem Functor.initial_of_exists_of_isCofiltered_of_fullyFaithful [IsCofiltered
   obtain ⟨c, ⟨f⟩⟩ := h d.unop
   exact ⟨op c, ⟨f.op⟩⟩
 
+lemma ObjectProperty.final_ι_iff_of_isFilteredOrEmpty
+    (P : ObjectProperty C) [IsFilteredOrEmpty C] :
+    P.ι.Final ↔ ∀ (X : C), ∃ (Y : C) (_ : P Y), Nonempty (X ⟶ Y) := by
+  refine ⟨fun _ X ↦ ?_, fun h ↦ ?_⟩
+  · have Y : (StructuredArrow X P.ι) := Classical.arbitrary _
+    exact ⟨Y.right.obj, Y.right.property, ⟨Y.hom⟩⟩
+  · refine Functor.final_of_exists_of_isFiltered_of_fullyFaithful _ (fun X ↦ ?_)
+    obtain ⟨Y, hY, ⟨f⟩⟩ := h X
+    exact ⟨⟨Y, hY⟩, ⟨f⟩⟩
+
+lemma ObjectProperty.initial_ι_iff_of_isCofilteredOrEmpty
+    (P : ObjectProperty C) [IsCofilteredOrEmpty C] :
+    P.ι.Initial ↔ ∀ (X : C), ∃ (Y : C) (_ : P Y), Nonempty (Y ⟶ X) := by
+  rw [← P.final_ι_op_iff, final_ι_iff_of_isFilteredOrEmpty]
+  refine ⟨fun h X ↦ ?_, fun h ⟨X⟩ ↦ ?_⟩
+  · obtain ⟨Y, hY, ⟨f⟩⟩ := h (op X)
+    exact ⟨Y.unop, hY, ⟨f.unop⟩⟩
+  · obtain ⟨Y, hY, ⟨f⟩⟩ := h X
+    exact ⟨op Y, hY, ⟨f.op⟩⟩
+
+lemma ObjectProperty.isFilteredOrEmpty
+    (P : ObjectProperty C) [IsFiltered C]
+    (hP : P.ι.Final := by infer_instance) :
+    IsFilteredOrEmpty P.FullSubcategory where
+  cocone_objs X Y := by
+    rw [ObjectProperty.final_ι_iff_of_isFilteredOrEmpty] at hP
+    obtain ⟨Z, hZ, ⟨f⟩⟩ := hP (IsFiltered.max X.obj Y.obj)
+    exact ⟨⟨Z, hZ⟩, ObjectProperty.homMk (IsFiltered.leftToMax _ _ ≫ f),
+      ObjectProperty.homMk (IsFiltered.rightToMax _ _ ≫ f), by tauto⟩
+  cocone_maps X Y f g := by
+    rw [ObjectProperty.final_ι_iff_of_isFilteredOrEmpty] at hP
+    obtain ⟨Z, hZ, ⟨h⟩⟩ := hP (IsFiltered.coeq f.hom g.hom)
+    refine ⟨⟨Z, hZ⟩, ObjectProperty.homMk (IsFiltered.coeqHom f.hom g.hom ≫ h), ?_⟩
+    ext
+    dsimp
+    rw [IsFiltered.coeq_condition_assoc]
+
+lemma ObjectProperty.isCofilteredOrEmpty
+    (P : ObjectProperty C) [IsCofiltered C]
+    (hP : P.ι.Initial := by infer_instance) :
+    IsCofilteredOrEmpty P.FullSubcategory := by
+  have := P.op.isFilteredOrEmpty (by simpa)
+  have := IsFilteredOrEmpty.of_equivalence P.opEquivalence
+  exact isCofilteredOrEmpty_of_isFilteredOrEmpty_op P.FullSubcategory
+
+attribute [local instance] IsFiltered.nonempty in
+lemma ObjectProperty.isFiltered
+    {C : Type*} [Category* C] (P : ObjectProperty C) [IsFiltered C]
+    (hP : P.ι.Final := by infer_instance) :
+    IsFiltered P.FullSubcategory where
+  toIsFilteredOrEmpty := P.isFilteredOrEmpty hP
+  nonempty := by
+    rw [ObjectProperty.final_ι_iff_of_isFilteredOrEmpty] at hP
+    obtain ⟨X, hX, _⟩ := hP (Classical.arbitrary _)
+    exact ⟨⟨X, hX⟩⟩
+
+attribute [local instance] IsCofiltered.nonempty in
+lemma ObjectProperty.isCofiltered
+    {C : Type*} [Category* C] (P : ObjectProperty C) [IsCofiltered C]
+    (hP : P.ι.Initial := by infer_instance) :
+    IsCofiltered P.FullSubcategory where
+  toIsCofilteredOrEmpty := P.isCofilteredOrEmpty hP
+  nonempty := by
+    rw [ObjectProperty.initial_ι_iff_of_isCofilteredOrEmpty] at hP
+    obtain ⟨X, hX, _⟩ := hP (Classical.arbitrary _)
+    exact ⟨⟨X, hX⟩⟩
+
 /-- Any under category on a filtered or empty category is filtered.
 (Note that under categories are always cofiltered since they have an initial object.) -/
 instance IsFiltered.under [IsFilteredOrEmpty C] (c : C) : IsFiltered (Under c) :=
@@ -212,7 +279,6 @@ instance IsCofiltered.over [IsCofilteredOrEmpty C] (c : C) : IsCofiltered (Over 
   isCofiltered_costructuredArrow_of_isCofiltered_of_exists _ c ⟨c, ⟨𝟙 _⟩⟩
     (fun s s' => IsCofilteredOrEmpty.cone_maps s s')
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The forgetful functor of the under category on any filtered or empty category is final. -/
 instance Under.final_forget [IsFilteredOrEmpty C] (c : C) : Final (Under.forget c) :=
   final_of_exists_of_isFiltered _
@@ -223,7 +289,6 @@ instance Under.final_forget [IsFilteredOrEmpty C] (c : C) : Final (Under.forget 
       simp only [forget_obj, mk_right, forget_map, homMk_right]
       rw [IsFiltered.coeq_condition])
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The forgetful functor of the over category on any cofiltered or empty category is initial. -/
 instance Over.initial_forget [IsCofilteredOrEmpty C] (c : C) : Initial (Over.forget c) :=
   initial_of_exists_of_isCofiltered _
@@ -238,7 +303,6 @@ section LocallySmall
 
 variable {C : Type v₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₁} D] (F : C ⥤ D)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Implementation; use `Functor.Final.exists_coeq instead`. -/
 theorem Functor.Final.exists_coeq_of_locally_small [IsFilteredOrEmpty C] [Final F] {d : D} {c : C}
     (s s' : d ⟶ F.obj c) : ∃ (c' : C) (t : c ⟶ c'), s ≫ F.map t = s' ≫ F.map t := by
@@ -407,7 +471,7 @@ induces via `CostructuredArrow.map₂` is initial, if `T` and `S` are initial an
 filtered. -/
 instance CostructuredArrow.initial_map₂_id [IsCofiltered C] {E : Type u₃} [Category.{v₃} E]
     (T : C ⥤ D) [T.Initial] (S : D ⥤ E) [S.Initial] (d : D) (e : E)
-    (u : S.obj d ⟶ e) : Initial (map₂ (F := 𝟭 _) (U := T ⋙ S) (𝟙 (T ⋙ S)) u) := by
+    (u : S.obj d ⟶ e) : Initial (map₂ (F := 𝟭 _) (R' := T ⋙ S) (𝟙 (T ⋙ S)) u) := by
   have := (T ⋙ S).initial_iff_isCofiltered_costructuredArrow.mp inferInstance e
   apply initial_of_natIso (map₂IsoPreEquivalenceInverseCompProj T S d e u).symm
 
@@ -421,7 +485,6 @@ section Pi
 
 variable {α : Type u₁} {I : α → Type u₂} [∀ s, Category.{v₂} (I s)]
 
-set_option backward.defeqAttrib.useBackward true in
 open IsFiltered in
 instance final_eval [∀ s, IsFiltered (I s)] (s : α) : (Pi.eval I s).Final := by
   classical
@@ -435,7 +498,6 @@ instance final_eval [∀ s, IsFiltered (I s)] (s : α) : (Pi.eval I s).Final := 
     rw [Function.update_self]
     simpa using coeq_condition _ _
 
-set_option backward.defeqAttrib.useBackward true in
 open IsCofiltered in
 instance initial_eval [∀ s, IsCofiltered (I s)] (s : α) : (Pi.eval I s).Initial := by
   classical

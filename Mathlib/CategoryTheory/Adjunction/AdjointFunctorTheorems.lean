@@ -15,6 +15,7 @@ import Mathlib.CategoryTheory.Subobject.Comma
 # Adjoint functor theorem
 
 This file proves the (general) adjoint functor theorem, in the form:
+
 * If `G : D ⥤ C` preserves limits and `D` has limits, and satisfies the solution set condition,
   then it has a left adjoint: `isRightAdjoint_of_preservesLimits_of_solutionSetCondition`.
 
@@ -27,19 +28,19 @@ We define the *solution set condition* for the functor `G : D ⥤ C` to mean, fo
 factors through one of the `f_i`.
 
 This file also proves the special adjoint functor theorem, in the form:
+
 * If `G : D ⥤ C` preserves limits and `D` is complete, well-powered and has a small coseparating
   set, then `G` has a left adjoint: `isRightAdjoint_of_preservesLimits_of_isCoseparating`
 
 Finally, we prove the following corollaries of the special adjoint functor theorem:
+
 * If `C` is complete, well-powered and has a small coseparating set, then it is cocomplete:
   `hasColimits_of_hasLimits_of_isCoseparating`, `hasColimits_of_hasLimits_of_hasCoseparator`
 * If `C` is cocomplete, co-well-powered and has a small separating set, then it is complete:
   `hasLimits_of_hasColimits_of_isSeparating`, `hasLimits_of_hasColimits_of_hasSeparator`
-
 -/
 
 @[expose] public section
-
 
 universe w v v₁ u u₁ u'
 

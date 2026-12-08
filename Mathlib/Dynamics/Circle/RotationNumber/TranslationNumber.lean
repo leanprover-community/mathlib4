@@ -165,7 +165,7 @@ theorem ext ⦃f g : CircleDeg1Lift⦄ (h : ∀ x, f x = g x) : f = g :=
 
 instance : Monoid CircleDeg1Lift where
   mul f g :=
-    { toOrderHom := f.1.comp g.1
+    { toOrderHom := f.toOrderHom.comp g.toOrderHom
       map_add_one' := fun x => by simp [map_add_one] }
   one := ⟨.id, fun _ => rfl⟩
   mul_one _ := rfl
@@ -243,13 +243,15 @@ theorem semiconjBy_iff_semiconj {f g₁ g₂ : CircleDeg1Lift} :
     SemiconjBy f g₁ g₂ ↔ Semiconj f g₁ g₂ :=
   CircleDeg1Lift.ext_iff
 
-theorem commute_iff_commute {f g : CircleDeg1Lift} : Commute f g ↔ Function.Commute f g :=
+theorem commute_iff_functionCommute {f g : CircleDeg1Lift} :
+    Commute f g ↔ Function.Commute f g :=
   CircleDeg1Lift.ext_iff
+
+@[deprecated (since := "2026-12-06")] alias commute_iff_commute := commute_iff_functionCommute
 
 /-!
 ### Translate by a constant
 -/
-
 
 /-- The map `y ↦ x + y` as a `CircleDeg1Lift`. More precisely, we define a homomorphism from
 `Multiplicative ℝ` to `CircleDeg1Liftˣ`, so the translation by `x` is
@@ -345,7 +347,6 @@ theorem map_fract_sub_fract_eq (x : ℝ) : f (fract x) - fract x = f x - x := by
 /-!
 ### Pointwise order on circle maps
 -/
-
 
 /-- Monotone circle maps form a lattice with respect to the pointwise order -/
 noncomputable instance : Lattice CircleDeg1Lift where
@@ -490,7 +491,6 @@ If we know that `f x` is `≤`/`<`/`≥`/`>`/`=` to `x + m`, then we have a simi
 For `≤`, `≥`, and `=` we formulate both `of` (implication) and `iff` versions because implications
 work for `n = 0`. For `<` and `>` we formulate only `iff` versions.
 -/
-
 
 theorem iterate_le_of_map_le_add_int {x : ℝ} {m : ℤ} (h : f x ≤ x + m) (n : ℕ) :
     f^[n] x ≤ x + n * m := by

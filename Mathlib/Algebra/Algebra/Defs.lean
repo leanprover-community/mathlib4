@@ -23,7 +23,7 @@ In this file we define associative unital `Algebra`s over commutative (semi)ring
 
 See the implementation notes for remarks about non-associative and non-unital algebras.
 
-## Main definitions:
+## Main definitions
 
 * `Algebra R A`: the algebra typeclass.
 * `algebraMap R A : R →+* A`: the canonical map from `R` to `A`, as a `RingHom`. This is the
@@ -69,6 +69,7 @@ convenient.
 
 The advantage of the second approach is that `CommSemiring R`, `Semiring A`, and `Module R A` can
 all be relaxed independently; for instance, this allows us to:
+
 * Replace `Semiring A` with `NonUnitalNonAssocSemiring A` in order to describe non-unital and/or
   non-associative algebras.
 * Replace `CommSemiring R` and `Module R A` with `CommGroup R'` and `DistribMulAction R' A`,
@@ -79,7 +80,6 @@ While `AlgHom R A B` cannot be used in the second approach, `NonUnitalAlgHom R A
 
 You should always use the first approach when working with associative unital algebras, and mimic
 the second approach only when you need to weaken a condition on either `R` or `A`.
-
 -/
 
 @[expose] public section
@@ -360,7 +360,6 @@ theorem compHom_algebraMap_apply (s : S) :
     algebraMap S A s = (algebraMap R A) (f s) := rfl
 
 end compHom
-
 
 variable (R A)
 

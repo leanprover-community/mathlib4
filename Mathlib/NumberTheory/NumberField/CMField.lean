@@ -42,7 +42,7 @@ subfield `F` is (isomorphic to) the maximal real subfield `K⁺` of `K`.
 
 * `IsCyclotomicExtension.Rat.isCMField`: A nontrivial cyclotomic extension of `ℚ` is CM.
 
-## Implementation note
+## Implementation notes
 
 Most results are proved for the case of a CM field, that is `K` is totally complex quadratic
 extension of its totally real. These results live in the `NumberField.IsCMField` namespace. Some
@@ -50,7 +50,6 @@ results deal with the general case `K/F`, where `K` is totally complex, `F` is t
 `K` is a quadratic extension of `F`, and live in the `NumberField.CMExtension` namespace. Note that
 results for the general case can be deduced for the CM case by using the isomorphism
 `equivMaximalRealSubfield` between `F` and `K⁺` mentioned above.
-
 -/
 
 @[expose] public section
@@ -271,7 +270,7 @@ def realUnits : Subgroup (𝓞 K)ˣ := (Units.map (algebraMap (𝓞 K⁺) (𝓞 
 omit [IsCMField K] [CharZero K] in
 theorem mem_realUnits_iff (u : (𝓞 K)ˣ) :
     u ∈ realUnits K ↔ ∃ v : (𝓞 K⁺)ˣ, algebraMap (𝓞 K⁺) (𝓞 K) v = u := by
-  simp [realUnits, MonoidHom.mem_range, RingHom.toMonoidHom_eq_coe, Units.ext_iff]
+  simp [realUnits, RingHom.toMonoidHom_eq_coe, Units.ext_iff]
 
 theorem unitsComplexConj_eq_self_iff [Algebra.IsIntegral ℚ K] (u : (𝓞 K)ˣ) :
     unitsComplexConj K u = u ↔ u ∈ realUnits K := by
@@ -432,7 +431,7 @@ theorem regOfFamily_realFunSystem :
     ← abs_mul, ← Matrix.det_mul_column, ← Matrix.det_reindex_self f, Matrix.reindex_apply]
   congr; ext i w
   rw [Matrix.submatrix_apply, Matrix.of_apply, Matrix.of_apply,
-    show f.symm w = (equivInfinitePlace K).symm w.1 by rfl,
+    show f.symm w = (equivInfinitePlace K).symm w.val by rfl,
     show algebraMap (𝓞 K) K _ = algebraMap K⁺ K _ by rfl, equivInfinitePlace_symm_apply]
   simp [f, g]
 

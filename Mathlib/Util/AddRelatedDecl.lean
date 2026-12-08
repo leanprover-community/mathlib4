@@ -10,7 +10,6 @@ public import Mathlib.Init
 
 /-!
 # `addRelatedDecl`
-
 -/
 
 public meta section
@@ -83,6 +82,7 @@ and has been factored out to avoid code duplication.
 Feel free to add features as needed for other applications.
 
 This helper:
+
 * throws an error if a declaration named `tgt` already exists
   (in the current module or in an imported one),
 * calls `addDeclarationRangesFromSyntax`, so jump-to-definition works,
@@ -90,6 +90,7 @@ This helper:
 * supports copying attributes.
 
 Arguments:
+
 * `src : Name` is the existing declaration that we are modifying.
 * `prefix_ : String` will be prepended and `suffix : String` will be appended to `src`
   to form the name of the new declaration.
