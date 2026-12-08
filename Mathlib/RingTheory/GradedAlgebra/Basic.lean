@@ -94,20 +94,23 @@ theorem decompose_symm_mul (x y : ⨁ i, 𝒜 i) :
 end DirectSum
 
 /-- The projection maps of a graded ring -/
+@[deprecated DirectSum.proj +typeChanged (since := "2026-12-02")]
 def GradedRing.proj (i : ι) : A →+ A :=
   (AddSubmonoidClass.subtype (𝒜 i)).comp <|
     (DFinsupp.evalAddMonoidHom i).comp <|
       RingHom.toAddMonoidHom <| RingEquiv.toRingHom <| DirectSum.decomposeRingEquiv 𝒜
 
-@[simp]
+@[simp, deprecated DirectSum.proj_apply +typeChanged (since := "2026-12-02")]
 theorem GradedRing.proj_apply (i : ι) (r : A) :
     GradedRing.proj 𝒜 i r = (decompose 𝒜 r : ⨁ i, 𝒜 i) i :=
   rfl
 
+@[deprecated DirectSum.proj_recompose +typeChanged (since := "2026-12-02")]
 theorem GradedRing.proj_recompose (a : ⨁ i, 𝒜 i) (i : ι) :
     GradedRing.proj 𝒜 i ((decompose 𝒜).symm a) = (decompose 𝒜).symm (DirectSum.of _ i (a i)) := by
   rw [GradedRing.proj_apply, decompose_symm_of, Equiv.apply_symm_apply]
 
+@[deprecated DirectSum.mem_support_iff +typeChanged (since := "2026-12-02")]
 theorem GradedRing.mem_support_iff [∀ (i) (x : 𝒜 i), Decidable (x ≠ 0)] (r : A) (i : ι) :
     i ∈ (decompose 𝒜 r).support ↔ GradedRing.proj 𝒜 i r ≠ 0 :=
   DFinsupp.mem_support_iff.trans ZeroMemClass.coe_eq_zero.not.symm

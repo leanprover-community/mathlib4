@@ -72,7 +72,7 @@ theorem basicOpen_mono (hfg : f ∣ g) : basicOpen 𝒜 g ≤ basicOpen 𝒜 f :
   (hfg.choose_spec ▸ basicOpen_mul 𝒜 f _).trans_le inf_le_left
 
 theorem basicOpen_eq_iSup_proj (f : A) :
-    basicOpen 𝒜 f = ⨆ i : ℕ, basicOpen 𝒜 (GradedRing.proj 𝒜 i f) :=
+    basicOpen 𝒜 f = ⨆ i : ℕ, basicOpen 𝒜 (DirectSum.proj 𝒜 i f) :=
   ProjectiveSpectrum.basicOpen_eq_union_of_projection ..
 
 theorem isBasis_basicOpen :
@@ -100,7 +100,7 @@ lemma iSup_basicOpen_eq_top' {ι : Type*} (f : ι → A)
   apply Proj.iSup_basicOpen_eq_top
   intro x hx
   convert_to x - GradedRing.projZeroRingHom 𝒜 x ∈ _
-  · rw [GradedRing.projZeroRingHom_apply, ← GradedRing.proj_apply,
+  · rw [GradedRing.projZeroRingHom_apply, ← DirectSum.proj_apply,
       (HomogeneousIdeal.mem_irrelevant_iff _ _).mp hx, sub_zero]
   clear hx
   have := (eq_iff_iff.mp congr(x ∈ $hf)).mpr trivial
