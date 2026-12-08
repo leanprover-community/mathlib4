@@ -146,21 +146,30 @@ lemma mem_map {f : E →L[R] F} {C : ProperCone R E} {y : F} :
 
 end Module
 
-section PositiveCone
+section Nonneg
 variable [PartialOrder E] [IsOrderedAddMonoid E] [PosSMulMono R E] [OrderClosedTopology E] {x : E}
 
 variable (R E) in
-/-- The positive cone is the proper cone formed by the set of nonnegative elements in an ordered
-module. -/
+/-- The proper cone of nonnegative elements in an ordered module. -/
 @[simps!]
-def positive : ProperCone R E where
-  toSubmodule := PointedCone.positive R E
+def nonneg : ProperCone R E where
+  toSubmodule := PointedCone.nonneg R E
   isClosed' := isClosed_Ici
 
-@[simp] lemma mem_positive : x ∈ positive R E ↔ 0 ≤ x := .rfl
-@[simp] lemma toPointedCone_positive : (positive R E).toPointedCone = .positive R E := rfl
+@[deprecated (since := "2026-12-08")]
+alias positive := nonneg
 
-end PositiveCone
+@[simp] lemma mem_nonneg : x ∈ nonneg R E ↔ 0 ≤ x := .rfl
+
+@[deprecated (since := "2026-12-08")]
+alias mem_positive := mem_nonneg
+
+@[simp] lemma toPointedCone_nonneg : (nonneg R E).toPointedCone = .nonneg R E := rfl
+
+@[deprecated (since := "2026-12-08")]
+alias toPointedCone_positive := toPointedCone_nonneg
+
+end Nonneg
 end ProperCone
 
 /-!
