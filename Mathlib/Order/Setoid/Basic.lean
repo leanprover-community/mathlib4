@@ -263,6 +263,90 @@ lemma coe_quotientBotEquiv : ⇑(quotientBotEquiv (α := α)) = Quotient.lift id
 @[simp]
 lemma coe_symm_quotientBotEquiv : ⇑(quotientBotEquiv (α := α)).symm = Quotient.mk ⊥ := rfl
 
+section Collapse
+
+/-- The equivalence relation identifying all points of `s` with each other. -/
+def collapse (s : Set α) : Setoid α where
+  r a b := a = b ∨ a ∈ s ∧ b ∈ s
+  iseqv := ⟨by simp, by grind, by grind⟩
+
+@[simp]
+theorem collapse_iff {s : Set α} {a b : α} : collapse s a b ↔ a = b ∨ a ∈ s ∧ b ∈ s :=
+  Iff.rfl
+
+theorem injOn_mk_collapse (s : Set α) : Set.InjOn (Quotient.mk (collapse s)) sᶜ := by
+  simp [Set.InjOn, Quotient.eq]
+  grind
+
+theorem isConst_on_mk_collapse (s : Set α) : Function.IsConstOn (Quotient.mk (collapse s)) s := by
+  simp only [Function.IsConstOn, Quotient.eq, collapse_iff]
+  grind
+
+open scoped Classical in
+theorem preimage_image_mk_collapse (s t : Set α) :
+    Quotient.mk (collapse s) ⁻¹' (Quotient.mk (collapse s) '' t) =
+      if Disjoint s t then t else s ∪ t := by
+  grind [Quotient.eq, collapse_iff]
+
+theorem preimage_image_mk_collapse_of_disjoint {s t : Set α} (h : Disjoint s t) :
+    Quotient.mk (collapse s) ⁻¹' (Quotient.mk (collapse s) '' t) = t := by
+  simp [preimage_image_mk_collapse, h]
+
+theorem preimage_image_mk_collapse_of_subset {s t : Set α} (h : s ⊆ t) :
+    Quotient.mk (collapse s) ⁻¹' (Quotient.mk (collapse s) '' t) = t := by
+  simp [preimage_image_mk_collapse, h]
+
+theorem preimage_image_mk_collapse_eq_iff {s t : Set α} :
+    Quotient.mk (collapse s) ⁻¹' (Quotient.mk (collapse s) '' t) = t ↔ Disjoint s t ∨ s ⊆ t := by
+  refine ⟨fun h ↦ ?_, fun h ↦ h.elim (fun h ↦  preimage_image_mk_collapse_of_disjoint h)
+    (fun h ↦ preimage_image_mk_collapse_of_subset h)⟩
+  by_cases st : Disjoint s t
+  · exact Or.inl st
+  · simp_all [preimage_image_mk_collapse]
+
+@[simp]
+theorem collapse_le_iff {s : Set α} {r : Setoid α} : collapse s ≤ r ↔ ∀ a ∈ s, ∀ b ∈ s, r a b := by
+  simp_rw [le_def, collapse_iff]
+  refine ⟨by grind, fun h a b ↦ ?_⟩
+  rcases eq_or_ne a b with rfl | ab
+  · simp
+  · grind
+
+theorem collapse_le_ker_iff {s : Set α} {f : α → β} :
+    collapse s ≤ ker f ↔ Function.IsConstOn f s := by
+  simp [Function.IsConstOn]
+
+theorem collapse_monotone : Monotone (collapse (α := α)) := by
+  intro
+  grind [collapse_le_iff, collapse_iff]
+
+theorem collapse_strictMonoOn : StrictMonoOn (collapse (α := α)) {s | s.Nonempty} := by
+  rintro s ⟨a, ha⟩ t - st
+  refine (collapse_monotone st.le).lt_of_not_ge fun h ↦ ?_
+  obtain ⟨c, hct, hcs⟩ := Set.exists_of_ssubset st
+  grind [collapse_le_iff.mp h a (st.le ha) c hct, collapse_iff]
+
+@[simp]
+theorem collapse_eq_bot_iff (s : Set α) :
+    collapse s = ⊥ ↔ s.Subsingleton := by
+  simp only [Setoid.ext_iff, collapse_iff, ker_def, or_iff_left_iff_imp, and_imp, Set.Subsingleton]
+  grind
+
+@[simp]
+theorem collapse_univ : collapse (@Set.univ α) = ⊤ := by
+  simp [Setoid.ext_iff]
+
+@[simp]
+theorem collapse_eq_top_iff [Nontrivial α] (s : Set α) :
+    collapse s = ⊤ ↔ s = Set.univ := by
+  simp only [Setoid.ext_iff, collapse_iff, top_def, Pi.top_apply, «Prop».top_eq_true, iff_true,
+    Set.ext_iff, Set.mem_univ]
+  refine ⟨fun h' x ↦ ?_, by grind⟩
+  obtain ⟨y, hy⟩ := (nontrivial_iff_exists_ne x).mp inferInstance
+  grind [h' x y]
+
+end Collapse
+
 section EqvGen
 
 open Relation
@@ -442,6 +526,10 @@ theorem coe_map_of_ker_le (r : Setoid α) (f : α → β) (hf : ker f ≤ r) :
       · exact .inl <| r.iseqv.isTrans.map hf |>.trans _ _ _ ih1 ih2
       · exact .inl ih1
     · exact ih2
+
+theorem collapse_eq_map_coe (s : Set α) : collapse s = map ⊤ ((↑) : s → α) := by
+  ext
+  simp [coe_map_of_ker_le _ _ le_top, Relation.Map, or_comm]
 
 /-- Given a surjective function f whose kernel is contained in an equivalence relation r, the
 equivalence relation on f's codomain defined by x ≈ y ↔ the elements of f⁻¹(x) are related to
