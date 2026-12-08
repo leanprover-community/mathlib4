@@ -14,6 +14,7 @@ In a category with zero morphisms, the kernel of a morphism `f : X ⟶ Y` is
 the equalizer of `f` and `0 : X ⟶ Y`. (Similarly the cokernel is the coequalizer.)
 
 The basic definitions are
+
 * `kernel : (X ⟶ Y) → C`
 
 * `kernel.ι : kernel f ⟶ X`
@@ -23,6 +24,7 @@ The basic definitions are
 ## Main statements
 
 Besides the definition and lifts, we prove
+
 * `kernel.ιZeroIsIso`: a kernel map of a zero morphism is an isomorphism
 * `kernel.eq_zero_of_epi_kernel`: if `kernel.ι f` is an epimorphism, then `f = 0`
 * `kernel.ofMono`: the kernel of a monomorphism is the zero object
@@ -50,7 +52,6 @@ general limits can be used.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -96,7 +97,7 @@ theorem KernelFork.app_one (s : KernelFork f) : s.π.app one = 0 := by
 abbrev KernelFork.ofι {Z : C} (ι : Z ⟶ X) (w : ι ≫ f = 0) : KernelFork f :=
   Fork.ofι ι <| by rw [w, HasZeroMorphisms.comp_zero]
 
-@[to_dual (attr := simp)]
+@[to_dual]
 theorem KernelFork.ι_ofι {X Y P : C} (f : X ⟶ Y) (ι : P ⟶ X) (w : ι ≫ f = 0) :
     Fork.ι (KernelFork.ofι ι w) = ι := rfl
 

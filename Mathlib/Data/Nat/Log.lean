@@ -15,6 +15,7 @@ public import Mathlib.Tactic.Monotonicity.Attr
 # Natural number logarithms
 
 This file defines two `ℕ`-valued analogs of the logarithm of `n` with base `b`:
+
 * `log b n`: Lower logarithm, or floor **log**. Greatest `k` such that `b^k ≤ n`.
 * `clog b n`: Upper logarithm, or **c**eil **log**. Least `k` such that `n ≤ b^k`.
 
@@ -53,7 +54,6 @@ assert_not_exists OrderTop
 namespace Nat
 
 /-! ### Floor logarithm -/
-
 
 /-- `log b n`, is the logarithm of natural number `n` in base `b`. It returns the largest `k : ℕ`
 such that `b^k ≤ n`, so if `b^k = n`, it returns exactly `k`. -/
@@ -328,7 +328,6 @@ lemma log_pow_left (b k n : ℕ) : log (b ^ k) n = log b n / k := by
         rwa [Nat.pow_le_one_iff (Nat.ne_of_gt hk)]
 
 /-! ### Ceil logarithm -/
-
 
 /-- `clog b n`, is the upper logarithm of natural number `n` in base `b`. It returns the smallest
 `k : ℕ` such that `n ≤ b^k`, so if `b^k = n`, it returns exactly `k`. -/
