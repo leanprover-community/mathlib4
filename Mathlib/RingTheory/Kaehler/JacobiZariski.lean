@@ -77,7 +77,7 @@ lemma Cotangent.surjective_map_ofComp :
   intro x
   obtain ⟨⟨x, hx⟩, rfl⟩ := Extension.Cotangent.mk_surjective x
   have : x ∈ Q.ker := hx
-  rw [← map_ofComp_ker Q P, ← RingHom.coe_coe,
+  rw [← map_ofComp_ker Q P,
     Ideal.mem_map_iff_of_surjective (RingHomClass.toRingHom (Q.ofComp P).toAlgHom)] at this
   · obtain ⟨x, hx', rfl⟩ := this
     exact ⟨.mk ⟨x, hx'⟩, Extension.Cotangent.map_mk _ _⟩
