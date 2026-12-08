@@ -485,7 +485,7 @@ def nonneg (f : M →ₗ[R] R) : PointedCone R M := (PointedCone.nonneg R R).com
 @[simp] lemma subset_nonneg {f : M →ₗ[R] R} {s : Set M} :
     s ⊆ f.nonneg ↔ ∀ x ∈ s, 0 ≤ f x := .rfl
 
-@[simp] lemma nonneg_zero : nonneg (0 : M →ₗ[R] R) = ⊤ := by ext x; simp
+@[simp] lemma nonneg_zero : (0 : M →ₗ[R] R).nonneg = ⊤ := by ext x; simp
 
 @[simp] lemma nonneg_id :
     (.id : R →ₗ[R] R).nonneg = .nonneg R R := rfl
@@ -496,9 +496,8 @@ def nonneg (f : M →ₗ[R] R) : PointedCone R M := (PointedCone.nonneg R R).com
 lemma ker_le_nonneg {f : M →ₗ[R] R} : f.ker ≤ f.nonneg := fun _ hx ↦ by
   simp [mem_ker.mp hx]
 
-lemma le_nonneg_add {C : PointedCone R M} {f g : M →ₗ[R] R}
-    (hCf : C ≤ f.nonneg) (hCg : C ≤ g.nonneg) : C ≤ (f + g).nonneg :=
-  fun _ hx ↦ add_nonneg (hCf hx) (hCg hx)
+lemma nonneg_inf_le_add_nonneg {f g : M →ₗ[R] R} : f.nonneg ⊓ g.nonneg ≤ (f + g).nonneg :=
+  fun _ hx ↦ add_nonneg hx.1 hx.2
 
 @[simp] lemma hull_le_nonneg_iff {f : M →ₗ[R] R} {s : Set M} :
     PointedCone.hull R s ≤ f.nonneg ↔ ∀ x ∈ s, 0 ≤ f x :=
