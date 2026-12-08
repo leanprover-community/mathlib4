@@ -134,17 +134,6 @@ lemma hasDynkinType_of_leaf {u v : ι} (huv : u ≠ v) (hu : M u v ≠ 0)
   rw [← hME] at this
   exact (HasDynkinType.submatrix_iff E.symm).mp this
 
-omit hM [Fintype κ] [DecidableEq κ] in
-lemma isIndecomposable_of_eq_submatrix {k : ℕ} {X : Matrix κ κ ℤ} {K : Matrix (Fin k) (Fin k) ℤ}
-    (hX : X.IsIndecomposable) (e : κ ≃ Fin k) (he : X = K.submatrix e e) :
-    K.IsIndecomposable := by
-  have := Finite.of_equiv _ e.symm
-  rw [isIndecomposable_iff_reflTransGen] at hX ⊢
-  intro i j
-  have := Relation.ReflTransGen.lift e (p := fun i j ↦ K i j ≠ 0)
-    (fun x y h ↦ by simpa [he, onFun] using h) _ _ (hX (e.symm i) (e.symm j))
-  simpa [onFun] using this
-
 end IsFiniteCartan
 
 universe u in
@@ -188,15 +177,14 @@ private theorem IsFiniteCartan.hasDynkinType_aux (n : ℕ) :
     hM.hasDynkinType_of_leaf (K := K) huv hu honly
   obtain ⟨t, e, he⟩ := hXD
   refine hleaf e he ?_
-  cases t
-  · exact fun _ _ _ ha h ↦ h.hasDynkinType_addLeaf_A ha
-  · exact fun _ _ _ ha h ↦ h.hasDynkinType_addLeaf_B ha
-  · exact fun _ _ _ ha h ↦ h.hasDynkinType_addLeaf_C ha
-  · exact fun _ _ _ ha h ↦
-      h.hasDynkinType_addLeaf_D ha (IsFiniteCartan.isIndecomposable_of_eq_submatrix hX' e he)
-  all_goals try exact fun _ _ _ ha h ↦ h.hasDynkinType_addLeaf_E ha (by decide)
-  · exact fun u' _ _ ha h ↦ (not_isFiniteCartan_addLeaf_F₄ u' ha h).elim
-  · exact fun u' _ _ ha h ↦ (not_isFiniteCartan_addLeaf_G₂ u' ha h).elim
+  cases t with
+  | A => exact fun _ _ _ ha h ↦ h.hasDynkinType_addLeaf_A ha
+  | B _ hn => exact fun _ _ _ ha h ↦ h.hasDynkinType_addLeaf_B hn ha
+  | C _ hn => exact fun _ _ _ ha h ↦ h.hasDynkinType_addLeaf_C (Nat.le_of_succ_le hn) ha
+  | D _ hn => exact fun _ _ _ ha h ↦ h.hasDynkinType_addLeaf_D hn ha
+  | E₆ | E₇ | E₈ => exact fun _ _ _ ha h ↦ h.hasDynkinType_addLeaf_E ha (by decide)
+  | F₄ => exact fun u' _ _ ha h ↦ (not_isFiniteCartan_addLeaf_F₄ u' ha h).elim
+  | G₂ => exact fun u' _ _ ha h ↦ (not_isFiniteCartan_addLeaf_G₂ u' ha h).elim
 
 /-- **Classification of finite Cartan matrices.** A nonempty indecomposable finite Cartan matrix
 is, after relabelling, one of `Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂`. -/
