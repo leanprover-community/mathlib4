@@ -196,16 +196,16 @@ section order
 variable {α β : Type*} [Preorder α] [Preorder β] {e : α ≃ β} (s : Set α)
 
 lemma image_monotone (hs : Monotone e) : Monotone (e.image s) :=
-  hs.comp (Subtype.mono_coe _)
+  hs.comp (Subtype.val_monotone _)
 
 lemma image_antitone (hs : Antitone e) : Antitone (e.image s) :=
-  hs.comp_monotone (Subtype.mono_coe _)
+  hs.comp_monotone (Subtype.val_monotone _)
 
 lemma image_strictMono (hs : StrictMono e) : StrictMono (e.image s) :=
-  hs.comp (Subtype.strictMono_coe _)
+  hs.comp (Subtype.val_strictMono _)
 
 lemma image_strictAnti (hs : StrictAnti e) : StrictAnti (e.image s) :=
-  hs.comp_strictMono (Subtype.strictMono_coe _)
+  hs.comp_strictMono (Subtype.val_strictMono _)
 
 end order
 
@@ -270,10 +270,6 @@ protected def singleton {α} (a : α) : ({a} : Set α) ≃ PUnit.{u} :=
   ⟨fun _ => PUnit.unit, fun _ => ⟨a, mem_singleton _⟩, fun ⟨x, h⟩ => by
     subst x
     rfl, fun ⟨⟩ => rfl⟩
-
-set_option linter.dupNamespace false in
-@[deprecated (since := "2026-05-24")]
-alias Equiv.strictMono_setCongr := _root_.Set.strictMono_equivOfEq
 
 /-- If `a ∉ s`, then `insert a s` is equivalent to `s ⊕ PUnit`. -/
 protected def insert {α} {s : Set.{u} α} [DecidablePred (· ∈ s)] {a : α} (H : a ∉ s) :

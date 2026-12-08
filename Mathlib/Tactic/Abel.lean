@@ -512,6 +512,7 @@ Evaluate an expression into its `abel` normal form.
 
 This is a variant of `Mathlib.Tactic.Abel.eval`, the main driver of the `abel` tactic.
 It differs in
+
 * outputting a `Simp.Result`, rather than a `NormalExpr × Expr`;
 * throwing an error if the expression `e` is an atom for the `abel` tactic.
 -/

@@ -79,8 +79,6 @@ noncomputable def mk' [IsCofibrant X] [IsCofibrant Y]
   hi := by rw [← cofibration_iff]; infer_instance
   hp := by rw [mem_trivialFibrations_iff]; constructor <;> infer_instance
 
-variable (h : MapFactorizationData (cofibrations C) (trivialFibrations C) (coprod.desc f (𝟙 Y)))
-
 instance [IsCofibrant X] [IsCofibrant Y] :
     Nonempty (CofibrantBrownFactorization f) :=
   ⟨.mk' f (MorphismProperty.factorizationData _ _ _)⟩

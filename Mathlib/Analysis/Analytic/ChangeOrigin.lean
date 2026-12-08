@@ -71,7 +71,7 @@ theorem changeOriginSeriesTerm_apply (k l : ℕ) (s : Finset (Fin (k + l))) (hs 
     (x y : E) :
     (p.changeOriginSeriesTerm k l s hs (fun _ => x) fun _ => y) =
       p (k + l) (s.piecewise (fun _ => x) fun _ => y) :=
-  ContinuousMultilinearMap.curryFinFinset_apply_const _ _ _ _ _
+  ContinuousMultilinearMap.curryFinFinset_apply_const ..
 
 @[simp]
 theorem norm_changeOriginSeriesTerm (k l : ℕ) (s : Finset (Fin (k + l))) (hs : s.card = l) :
@@ -285,11 +285,11 @@ theorem changeOrigin_eval (h : (‖x‖₊ + ‖y‖₊ : ℝ≥0∞) < p.radius
     refine .of_nnNorm_bounded (p.changeOriginSeries_summable_aux₁ h) ?_
     rintro ⟨k, l, s, hs⟩
     dsimp only [Subtype.coe_mk]
-    exact p.nnNorm_changeOriginSeriesTerm_apply_le _ _ _ _ _ _
+    exact p.nnNorm_changeOriginSeriesTerm_apply_le ..
   have hf : HasSum f ((p.changeOrigin x).sum y) := by
     refine HasSum.sigma_of_hasSum ((p.changeOrigin x).summable y_mem_ball).hasSum (fun k => ?_) hsf
     dsimp +instances only [f]
-    refine ContinuousMultilinearMap.hasSum_eval ?_ _
+    refine hasSum_apply ?_ _
     have := (p.hasFPowerSeriesOnBall_changeOrigin k h.pos).hasSum x_mem_ball
     rw [zero_add] at this
     refine HasSum.sigma_of_hasSum this (fun l => ?_) ?_
