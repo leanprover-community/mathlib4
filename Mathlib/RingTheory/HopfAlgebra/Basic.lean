@@ -32,7 +32,6 @@ In this file we define `HopfAlgebra`, and provide instances for:
 ## TODO
 
 * If `A` is commutative then `antipode` is an algebra homomorphism.
-
 * If `A` is commutative then `antipode` is necessarily a bijection and its square is
   the identity.
 

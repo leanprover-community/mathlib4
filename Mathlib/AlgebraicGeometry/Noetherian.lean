@@ -17,7 +17,6 @@ giving definitions, equivalent conditions, and basic properties.
 
 * `AlgebraicGeometry.IsLocallyNoetherian`: A scheme is locally Noetherian
   if the components of the structure sheaf at each affine open are Noetherian rings.
-
 * `AlgebraicGeometry.IsNoetherian`: A scheme is Noetherian if it is locally Noetherian
   and quasi-compact as a topological space.
 

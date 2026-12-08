@@ -19,10 +19,8 @@ import Mathlib.Algebra.FiniteSupport.Basic
 * `UniqueFactorizationMonoid.emultiplicity_eq_count_normalizedFactors`: The multiplicity of an
   irreducible factor of a nonzero element is exactly the number of times the normalized factor
   occurs in the `normalizedFactors`.
-
 * `UniqueFactorizationMonoid.dvd_iff_multiplicity_le`: A nonzero element divides a nonzero element
   iff its multiplicity at every prime is at most that of the other.
-
 * `UniqueFactorizationMonoid.associated_iff_multiplicity_eq`: Two nonzero elements are associated
   iff they have the same multiplicity at every prime.
 -/

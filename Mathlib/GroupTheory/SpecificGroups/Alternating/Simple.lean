@@ -37,13 +37,11 @@ for `n = 3` or `n = 4`, this gives an Iwasawa structure of `alternatingGroup α`
   the natural `IwasawaStructure` of `Equiv.Perm α` acting on `Set.powersetCard α 2`.
   Its commutative subgroups consist of the permutations with support in a given element
   of `Set.powersetCard α 2`. They are cyclic of order 2.
-
 * `alternatingGroup.iwasawaStructure_three`:
   the natural `IwasawaStructure` of `alternatingGroup α` acting on `Set.powersetCard α 3`.
 
   Its commutative subgroups consist of the permutations with support
   in a given element of `Set.powersetCard α 2`. They are cyclic of order 3.
-
 * `alternatingGroup.iwasawaStructure_four`:
   the natural `IwasawaStructure` of `alternatingGroup α` acting on `Set.powersetCard α 4`
 

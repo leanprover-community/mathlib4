@@ -37,10 +37,8 @@ import Mathlib.SetTheory.Cardinal.Embedding
 * `SubMulAction.ofStabilizer.isPretransitive_iff_conj` shows
   that for `a`, `b` and `g` such that `g • a = b`, the actions
   of `stabilizer G a` and of `stabilizer G b` are equivalently `n`-pretransitive for all `n : ℕ`.
-
 * `SubMulAction.ofStabilizer.isMultiplyPretransitive_iff_conj hg` shows the
   same result for `n`-transitivity.
-
 * `SubMulAction.ofStabilizer.isMultiplyPretransitive_iff` : if the action of `G` on `α`
   is pretransitive, then it is `n.succ` pretransitive if and only if
   the action of `stabilizer G a` on `ofStabilizer G a` is `n`-pretransitive.
@@ -49,7 +47,6 @@ import Mathlib.SetTheory.Cardinal.Embedding
 
 * The permutation group is pretransitive, is multiply pretransitive,
   and is preprimitive (for its natural action)
-
 * `Equiv.Perm.eq_top_if_isMultiplyPretransitive`:
   a subgroup of `Equiv.Perm α` which is `Nat.card α - 1` pretransitive is equal to `⊤`.
 

@@ -33,30 +33,21 @@ For the `NormalizedGCDMonoid` instances on `ℕ` and `ℤ`, see `Mathlib/Algebra
 * `NormalizationMonoid` is defined by assigning to each element a `normUnit` such that multiplying
   by that unit normalizes the monoid, and `normalize` is an idempotent function. This
   definition as currently implemented does casework on `0`.
-
 * `StrongNormalizationMonoid` further requires `normalize` to be a monoid homomorphism.
-
 * `GCDMonoid` contains the definitions of `gcd` and `lcm` with the usual properties. They are
   both determined up to a unit.
-
 * `IsGCDMonoid` is the predicate for the existence of a `GCDMonoid` structure.
-
 * `NormalizedGCDMonoid` extends `NormalizationMonoid`, so the `gcd` and `lcm` are always
   normalized. This makes `gcd`s of polynomials easier to work with, but excludes Euclidean domains,
   and monoids without zero.
-
 * `StrongNormalizedGCDMonoid` similarly extends `StrongNormalizationMonoid`.
-
 * `gcdMonoidOfGCD` and `normalizedGCDMonoidOfGCD` noncomputably construct a `GCDMonoid`
   (resp. `NormalizedGCDMonoid`) structure just from the `gcd` and its properties.
-
 * `gcdMonoidOfExistsGCD` and `normalizedGCDMonoidOfExistsGCD` noncomputably construct a
   `GCDMonoid` (resp. `NormalizedGCDMonoid`) structure just from a proof that any two elements
   have a (not necessarily normalized) `gcd`.
-
 * `gcdMonoidOfLCM` and `normalizedGCDMonoidOfLCM` noncomputably construct a `GCDMonoid`
   (resp. `NormalizedGCDMonoid`) structure just from the `lcm` and its properties.
-
 * `gcdMonoidOfExistsLCM` and `normalizedGCDMonoidOfExistsLCM` noncomputably construct a
   `GCDMonoid` (resp. `NormalizedGCDMonoid`) structure just from a proof that any two elements
   have a (not necessarily normalized) `lcm`.

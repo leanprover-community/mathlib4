@@ -35,9 +35,7 @@ We take this as our definition as it is easier to work with. It is implemented a
 * Equidecompositions are implemented as elements of `PartialEquiv X X` together with a
   `Finset` of elements of the acting group and a proof that every point in the source is moved
   by an element in the finset.
-
 * The requirement that `G` be a group is relaxed where possible.
-
 * We introduce a non-standard predicate, `IsDecompOn`, to state that a function satisfies the main
   combinatorial property of equidecompositions, even if it is not injective or surjective.
 

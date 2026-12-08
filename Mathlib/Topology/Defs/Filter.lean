@@ -46,10 +46,8 @@ as well as other definitions that rely on `Filter`s.
 
 * `ContinuousAt f x`: a function `f` is continuous at a point `x`,
   if it tends to `𝓝 (f x)` along `𝓝 x`.
-
 * `ContinuousWithinAt f s x`: a function `f` is continuous within a set `s` at a point `x`,
   if it tends to `𝓝 (f x)` along `𝓝[s] x`.
-
 * `ContinuousOn f s`: a function `f : X → Y` is continuous on a set `s`,
   if it is continuous within `s` at every point of `s`.
 

@@ -99,12 +99,9 @@ Here are some short-term goals.
 
 * Introduce a structure or a typeclass for lifts of circle homeomorphisms. We use
   `Units CircleDeg1Lift` for now, but it's better to have a dedicated type (or a typeclass?).
-
 * Prove that the `SemiconjBy` relation on circle homeomorphisms is an equivalence relation.
-
 * Introduce `ConditionallyCompleteLattice` structure, use it in the proof of
   `CircleDeg1Lift.semiconj_of_group_action_of_forall_translationNumber_eq`.
-
 * Prove that the orbits of the irrational rotation are dense in the circle. Deduce that a
   homeomorphism with an irrational rotation is semiconjugate to the corresponding irrational
   translation by a continuous `CircleDeg1Lift`.
