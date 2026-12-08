@@ -16,7 +16,7 @@ public import Mathlib.Data.PNat.Defs  -- shake: keep (Qq dependency)
 public import Mathlib.Tactic.Positivity.Core
 
 /-!
-## `positivity` core extensions
+# `positivity` core extensions
 
 This file sets up the basic `positivity` extensions tagged with the `@[positivity]` attribute.
 -/
@@ -349,8 +349,9 @@ meta def evalPow : PositivityExt where eval {u α} zα pα? e := do
       let _a ← synthInstanceQ q(LinearOrder $α)
       let _a ← synthInstanceQ q(IsStrictOrderedRing $α)
       assumeInstancesCommute
-      let .true := b.isAppOfArity ``OfNat.ofNat 3 | throwError "not a ^ n where n is a literal"
-      let some n := (b.getRevArg! 1).rawNatLit? | throwError "not a ^ n where n is a literal"
+      let b' := b.consumeMData
+      let .true := b'.isAppOfArity ``OfNat.ofNat 3 | throwError "not a ^ n where n is a literal"
+      let some n := (b'.getRevArg! 1).rawNatLit? | throwError "not a ^ n where n is a literal"
       guard (n % 2 = 0)
       have m : Q(ℕ) := mkRawNatLit (n / 2)
       haveI' : $b =Q 2 * $m := ⟨⟩
@@ -510,14 +511,13 @@ attribute [positivity_lemma]
 
 /-- Extension for `Nat.sqrt`. -/
 @[positivity Nat.sqrt _]
-meta def evalNatSqrt : PositivityExt where eval {u α} z p e :=
-  match p with | none => throwError "not PartialOrder ℕ" | some p => do
+meta def evalNatSqrt : PositivityExt where eval {u α} z _ e := do
   match u, α, e with
   | 0, ~q(ℕ), ~q(Nat.sqrt $n) =>
-    match ← core z p n with
-    | .positive pa =>
-      assumeInstancesCommute
-      return .positive q(Nat.sqrt_pos.mpr $pa)
+    let p ← synthInstanceQ q(PartialOrder ℕ)
+    assertInstancesCommute
+    match (← core z (some p) n).toNonzero z with
+    | some nn => return .nonzero q((Nat.sqrt_pos.mpr (Nat.pos_of_ne_zero $nn)).ne')
     | _ => failure
   | _, _, _ => throwError "not Nat.sqrt"
 

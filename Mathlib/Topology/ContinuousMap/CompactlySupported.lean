@@ -139,7 +139,10 @@ def continuousMapEquiv [CompactSpace α] : C(α, β) ≃ C_c(α, β) where
   toFun f :=
     { toFun := f
       hasCompactSupport' := HasCompactSupport.of_compactSpace f }
-  invFun f := f
+  invFun f := f.toContinuousMap
+
+lemma continuousMapEquiv_symm_apply_apply [CompactSpace α] (f : C_c(α, β)) (a : α) :
+    continuousMapEquiv.symm f a = f a := rfl
 
 variable {γ : Type*} [TopologicalSpace γ] [Zero γ]
 
@@ -149,14 +152,14 @@ support.
 
 If `g` doesn't send `0` to `0`, `f.compLeft g` defaults to `0`. -/
 noncomputable def compLeft (g : C(β, γ)) (f : C_c(α, β)) : C_c(α, γ) where
-  toContinuousMap := by classical exact if g 0 = 0 then g.comp f else 0
+  toContinuousMap := by classical exact if g 0 = 0 then g.comp f.toContinuousMap else 0
   hasCompactSupport' := by
     split_ifs with hg
     · exact f.hasCompactSupport'.comp_left hg
     · exact .zero
 
 lemma toContinuousMap_compLeft {g : C(β, γ)} (hg : g 0 = 0) (f : C_c(α, β)) :
-    (f.compLeft g).toContinuousMap = g.comp f := ite_eq_left hg
+    (f.compLeft g).toContinuousMap = g.comp f.toContinuousMap := ite_eq_left hg
 
 lemma coe_compLeft {g : C(β, γ)} (hg : g 0 = 0) (f : C_c(α, β)) : f.compLeft g = g ∘ f := by
   simp [compLeft, ite_eq_left hg]
@@ -202,7 +205,8 @@ theorem zero_apply [Zero β] : (0 : C_c(α, β)) x = 0 :=
   rfl
 
 instance [MulZeroClass β] [ContinuousMul β] : Mul C_c(α, β) :=
-  ⟨fun f g => ⟨f * g, HasCompactSupport.mul_left g.hasCompactSupport'⟩⟩
+  ⟨fun f g => ⟨f.toContinuousMap * g.toContinuousMap,
+    HasCompactSupport.mul_left g.hasCompactSupport'⟩⟩
 
 @[simp]
 theorem coe_mul [MulZeroClass β] [ContinuousMul β] (f g : C_c(α, β)) : ⇑(f * g) = f * g :=
@@ -237,7 +241,8 @@ instance [SemigroupWithZero β] [ContinuousMul β] :
   DFunLike.coe_injective.semigroupWithZero _ coe_zero coe_mul
 
 instance [AddZeroClass β] [ContinuousAdd β] : Add C_c(α, β) :=
-  ⟨fun f g => ⟨f + g, HasCompactSupport.add f.hasCompactSupport' g.hasCompactSupport'⟩⟩
+  ⟨fun f g => ⟨f.toContinuousMap + g.toContinuousMap,
+    HasCompactSupport.add f.hasCompactSupport' g.hasCompactSupport'⟩⟩
 
 @[simp]
 theorem coe_add [AddZeroClass β] [ContinuousAdd β] (f g : C_c(α, β)) : ⇑(f + g) = f + g :=
@@ -397,7 +402,6 @@ It is possible to equip `C_c(α, β)` with a pointwise `star` operation whenever
 
 The `StarAddMonoid` class on `C_c(α, β)` is inherited from their counterparts on `α →ᵇ β`.
 -/
-
 
 variable [TopologicalSpace β] [AddMonoid β] [StarAddMonoid β] [ContinuousStar β]
 
@@ -561,7 +565,6 @@ For each `β` with sufficient structure, there is a contravariant functor `C_c(-
 category of topological spaces with morphisms given by `CocompactMap`s.
 -/
 
-
 variable {δ : Type*} [TopologicalSpace β] [TopologicalSpace γ] [TopologicalSpace δ]
 
 local notation α " →co " β => CocompactMap α β
@@ -573,7 +576,7 @@ variable [Zero δ]
 /-- Composition of a continuous function with compact support with a cocompact map
 yields another continuous function with compact support. -/
 def comp (f : C_c(γ, δ)) (g : β →co γ) : C_c(β, δ) where
-  toContinuousMap := (f : C(γ, δ)).comp g
+  toContinuousMap := f.toContinuousMap.comp g.toContinuousMap
   hasCompactSupport' := by
     apply IsCompact.of_isClosed_subset
       (g.isCompact_preimage_of_isClosed f.hasCompactSupport' (isClosed_tsupport _))
@@ -690,7 +693,7 @@ protected lemma exists_add_of_le {f₁ f₂ : C_c(α, ℝ≥0)} (h : f₁ ≤ f�
     intro x hx
     contrapose hx
     simp only [ContinuousMap.toFun_eq_coe, coe_toContinuousMap, Set.mem_union, Function.mem_support,
-      ne_eq, not_or, Decidable.not_not, ContinuousMap.coe_sub, Pi.sub_apply] at hx ⊢
+      ne_eq, not_or, Decidable.not_not, FunLike.coe_sub, Pi.sub_apply] at hx ⊢
     simp [hx.1, hx.2]
   · ext x
     simpa [← NNReal.coe_add] using add_tsub_cancel_of_le (h x)

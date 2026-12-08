@@ -464,9 +464,10 @@ theorem inv_le_iff_le_mul (h₁ : b = ∞ → a ≠ 0) (h₂ : a = ∞ → b ≠
 
 @[simp 900]
 theorem le_inv_iff_mul_le : a ≤ b⁻¹ ↔ a * b ≤ 1 := by
-  rw [← one_div, ENNReal.le_div_iff_mul_le] <;>
-    · right
-      simp
+  rw [← one_div, ENNReal.le_div_iff_mul_le]
+  all_goals
+    right
+    simp
 
 @[gcongr] protected theorem div_le_div (hab : a ≤ b) (hdc : d ≤ c) : a / c ≤ b / d :=
   div_eq_mul_inv b d ▸ div_eq_mul_inv a c ▸ mul_le_mul' hab (ENNReal.inv_le_inv.mpr hdc)
@@ -927,7 +928,6 @@ lemma le_iInf_mul {ι : Type*} (u v : ι → ℝ≥0∞) :
 lemma iSup_mul_le {ι : Type*} {u v : ι → ℝ≥0∞} :
     ⨆ i, u i * v i ≤ (⨆ i, u i) * ⨆ i, v i :=
   iSup_le fun i ↦ mul_le_mul' (le_iSup u i) (le_iSup v i)
-
 
 lemma le_iInf_mul_iInf {g : κ → ℝ≥0∞} (hf : ∃ i, f i ≠ ∞) (hg : ∃ j, g j ≠ ∞)
     (ha : ∀ i j, a ≤ f i * g j) : a ≤ (⨅ i, f i) * ⨅ j, g j := by

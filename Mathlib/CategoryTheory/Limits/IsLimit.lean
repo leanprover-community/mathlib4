@@ -29,7 +29,6 @@ See also `CategoryTheory.Limits.HasLimits` which further builds:
 
 @[expose] public section
 
-
 noncomputable section
 
 open CategoryTheory CategoryTheory.Category CategoryTheory.Functor Opposite
@@ -395,7 +394,6 @@ def extendIsoEquiv {s : Cone F} {X : C} (i : X ⟶ s.pt) [IsIso i] :
     IsLimit s ≃ IsLimit (s.extend i) :=
   equivOfSubsingletonOfSubsingleton (extendIso i) (ofExtendIso i)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- We can prove two cone points `(s : Cone F).pt` and `(t : Cone G).pt` are isomorphic if
 * both cones are limit cones
 * their indexing categories are equivalent via some `e : J ≌ K`,
@@ -615,9 +613,7 @@ end
 
 end IsLimit
 
-
 namespace IsColimit
-
 
 variable {t : Cocone F}
 

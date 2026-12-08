@@ -30,13 +30,12 @@ open Qq Lean Meta Finset
 
 It calls `Mathlib.Meta.proveFinsetNonempty` to attempt proving that the finset is nonempty. -/
 @[positivity Finset.card _]
-meta def evalFinsetCard : PositivityExt where eval {u α} _ pα? e :=
-  match pα? with | none => pure .none | some _ => do
+meta def evalFinsetCard : PositivityExt where eval {u α} _ _ e := do
   match u, α, e with
   | 0, ~q(ℕ), ~q(Finset.card $s) =>
     let some ps ← proveFinsetNonempty s | return .none
     assertInstancesCommute
-    return .positive q(Finset.Nonempty.card_pos $ps)
+    return .nonzero q((Finset.Nonempty.card_pos $ps).ne')
   | _ => throwError "not Finset.card"
 
 attribute [positivity_lemma] Fintype.card_pos
