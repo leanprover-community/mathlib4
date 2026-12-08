@@ -316,7 +316,7 @@ lemma RingEquiv.height_comap {S : Type*} [CommRing S] (e : R ≃+* S) (I : Ideal
 
 @[simp]
 lemma RingEquiv.height_map {S : Type*} [CommRing S] (e : R ≃+* S) (I : Ideal R) :
-    (I.map e).height = I.height := by
+    (I.map (e : R →+* S)).height = I.height := by
   rw [← Ideal.comap_symm e, height_comap]
 
 /-- `dim R ≤ n` if and only if the height of all prime ideals is less than `n`. -/

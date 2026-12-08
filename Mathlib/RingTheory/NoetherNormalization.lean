@@ -185,8 +185,9 @@ variable (I : Ideal (MvPolynomial (Fin (n + 1)) k))
 /-- `hom1` is a homomorphism from `k[X_0,...X_{n-1}]` to `k[X_1,...X_n][X]/φ(T(I))`,
 where `φ` is the isomorphism from `k[X_0,...X_{n-1}]` to `k[X_1,...X_n][X]`. -/
 private noncomputable abbrev hom1 : MvPolynomial (Fin n) k →ₐ[MvPolynomial (Fin n) k]
-    (MvPolynomial (Fin n) k)[X] ⧸ (I.map <| varChange f).map (finSuccEquiv k n) :=
-  (Quotient.mkₐ (MvPolynomial (Fin n) k) (map (finSuccEquiv k n) (map (varChange f) I))).comp
+    (MvPolynomial (Fin n) k)[X] ⧸ (I.map <| varChange f).map (finSuccEquiv k n).toRingHom :=
+  (Quotient.mkₐ (MvPolynomial (Fin n) k) (map (finSuccEquiv k n).toRingHom
+    (map (varChange f).toRingHom I))).comp
   (Algebra.ofId (MvPolynomial (Fin n) k) ((MvPolynomial (Fin n) k)[X]))
 
 /-- `hom1 f I` is integral. -/
@@ -198,31 +199,37 @@ private lemma hom1_isIntegral (fne : f ≠ 0) (fi : f ∈ I) : (hom1 f I).IsInte
 /-- `eqv1` is the isomorphism from `k[X_1,...X_n][X]/φ(T(I))`
 to `k[X_0,...,X_n]/T(I)`, induced by `φ`. -/
 private noncomputable abbrev eqv1 :
-    ((MvPolynomial (Fin n) k)[X] ⧸ (I.map (varChange f)).map (finSuccEquiv k n)) ≃ₐ[k]
-    MvPolynomial (Fin (n + 1)) k ⧸ I.map (varChange f) := quotientEquivAlg
-  ((I.map (varChange f)).map (finSuccEquiv k n)) (I.map (varChange f)) (finSuccEquiv k n).symm <| by
+    ((MvPolynomial (Fin n) k)[X] ⧸
+      (I.map (varChange f).toRingHom).map (finSuccEquiv k n).toRingHom) ≃ₐ[k]
+    MvPolynomial (Fin (n + 1)) k ⧸ I.map (varChange f).toRingHom := quotientEquivAlg
+  ((I.map (varChange f).toRingHom).map (finSuccEquiv k n).toRingHom)
+    (I.map (varChange f).toRingHom) (finSuccEquiv k n).symm <| by
   set g := (finSuccEquiv k n)
   have : g.symm.toRingEquiv.toRingHom.comp g = RingHom.id _ :=
     g.toRingEquiv.symm_toRingHom_comp_toRingHom
   calc
     _ = Ideal.map ((RingHom.id _).comp <| varChange f) I := by simp
     _ = (I.map (varChange f)).map (RingHom.id _) := by simp
-    _ = (I.map (varChange f)).map (g.symm.toAlgHom.toRingHom.comp g) :=
-      congr(Ideal.map $(this.symm) (I.map (varChange f)))
+    _ = (I.map (varChange f)).map (g.symm.toAlgHom.toRingHom.comp g.toRingHom) := by
+      exact congr(Ideal.map $(this.symm) (I.map (varChange f).toRingHom))
     _ = _ := by simp [← Ideal.map_map]
 
 /-- `eqv2` is the isomorphism from `k[X_0,...,X_n]/T(I)` into `k[X_0,...,X_n]/I`,
 induced by `T`. -/
 private noncomputable abbrev eqv2 :
-    (MvPolynomial (Fin (n + 1)) k ⧸ I.map (varChange f)) ≃ₐ[k] MvPolynomial (Fin (n + 1)) k ⧸ I :=
-  quotientEquivAlg (R₁ := k) (I.map (varChange f)) I (varChange f).symm <| by
+    (MvPolynomial (Fin (n + 1)) k ⧸ I.map (varChange f).toRingHom) ≃ₐ[k]
+      MvPolynomial (Fin (n + 1)) k ⧸ I :=
+  quotientEquivAlg (R₁ := k) (I.map (varChange f).toRingHom) I (varChange f).symm <| by
   calc
-    _ = I.map ((varChange f).symm.toRingEquiv.toRingHom.comp (varChange f)) := by
-      have : (varChange f).symm.toRingEquiv.toRingHom.comp (varChange f) = RingHom.id _ :=
+    _ = I.map ((varChange f).symm.toRingHom.comp (varChange f)) := by
+      have : (varChange f).symm.toRingHom.comp (varChange f) = RingHom.id _ :=
         RingEquiv.symm_toRingHom_comp_toRingHom _
-      rw [this, RingHom.coe_id, Ideal.map_id]
+      rw [this, Ideal.map_id]
     _ = _ := by
-      simp [← Ideal.map_map]
+      simp only [AlgEquiv.symm_toRingEquiv, RingEquiv.symm_mk, AlgEquiv.toEquiv_eq_coe,
+        AlgEquiv.symm_toEquiv_eq_symm, RingEquiv.toRingHom_eq_coe, ← Ideal.map_map,
+        AlgEquiv.toRingEquiv_toRingHom]
+      rfl
 
 /-- `hom2` is the composition of maps above, from `k[X_0,...X_(n-1)]` to `k[X_0,...X_n]/I`. -/
 private noncomputable def hom2 : MvPolynomial (Fin n) k →ₐ[k] MvPolynomial (Fin (n + 1)) k ⧸ I :=

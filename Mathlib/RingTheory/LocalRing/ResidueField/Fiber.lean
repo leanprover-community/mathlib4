@@ -94,8 +94,8 @@ noncomputable def Fiber.algEquivAux₁ :
     p.Fiber S ≃ₐ[S] Sp ⧸ pS.map (algebraMap S Sp) :=
   letI : Algebra S (p.Fiber S) := rightAlgebra
   (Fiber.algEquivQuotient p).trans <| quotientEquivAlgOfEq S <| by
-    rw [← Localization.AtPrime.map_eq_maximalIdeal, map_map, ← RingHom.coe_comp,
-      ← IsScalarTower.algebraMap_eq, IsScalarTower.algebraMap_eq R S, RingHom.coe_comp, ← map_map]
+    rw [← Localization.AtPrime.map_eq_maximalIdeal, map_map, ← IsScalarTower.algebraMap_eq,
+      IsScalarTower.algebraMap_eq R S, ← map_map]
 
 /-- The localization of the fiber `p.Fiber S` is isomorphic to a quotient of a localization. -/
 noncomputable def Fiber.algEquivAux₂ (q : Ideal (p.Fiber S)) [q.IsPrime] :

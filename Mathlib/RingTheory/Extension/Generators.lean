@@ -650,7 +650,7 @@ lemma map_toComp_ker (Q : Generators S T ι') (P : Generators R S ι) :
       RingHom.ker (RingHomClass.toRingHom (Q.ofComp P).toAlgHom) := by
   let : DecidableEq (ι' →₀ ℕ) := Classical.decEq _
   apply le_antisymm
-  · rw [← AlgHom.coe_toRingHom, Ideal.map_le_iff_le_comap]
+  · rw [Ideal.map_le_iff_le_comap]
     rintro x (hx : algebraMap P.Ring S x = 0)
     have : (Q.ofComp P).toAlgHom.comp (Q.toComp P).toAlgHom = IsScalarTower.toAlgHom R _ _ := by
       ext1; simp
@@ -753,7 +753,7 @@ lemma ofComp_kerCompPreimage (Q : Generators S T ι') (P : Generators R S ι) (x
 lemma map_ofComp_ker (Q : Generators S T ι') (P : Generators R S ι) :
     Ideal.map (Q.ofComp P).toAlgHom (Q.comp P).ker = Q.ker := by
   ext x
-  rw [← AlgHom.coe_toRingHom, Ideal.mem_map_iff_of_surjective]
+  rw [Ideal.mem_map_iff_of_surjective]
   · constructor
     · rintro ⟨x, hx, rfl⟩
       simp only [ker_eq_ker_aeval_val,
@@ -767,8 +767,7 @@ lemma map_ofComp_ker (Q : Generators S T ι') (P : Generators R S ι) :
 lemma ker_comp_eq_sup (Q : Generators S T ι') (P : Generators R S ι) :
     (Q.comp P).ker =
       Ideal.map (Q.toComp P).toAlgHom P.ker ⊔ Ideal.comap (Q.ofComp P).toAlgHom Q.ker := by
-  rw [← map_ofComp_ker Q P, ← AlgHom.coe_toRingHom (Q.ofComp P).toAlgHom,
-    Ideal.comap_map_of_surjective]
+  rw [← map_ofComp_ker Q P, Ideal.comap_map_of_surjective]
   · rw [← sup_assoc, Algebra.Generators.map_toComp_ker, ← RingHom.ker_eq_comap_bot]
     apply le_antisymm (le_trans le_sup_right le_sup_left)
     simp only [le_sup_left, sup_of_le_left, sup_le_iff, le_refl, and_true]
