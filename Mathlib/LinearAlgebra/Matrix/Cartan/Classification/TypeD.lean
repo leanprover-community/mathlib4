@@ -1,0 +1,179 @@
+/-
+Copyright (c) 2026 Ambrose Tang. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ambrose Tang
+-/
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Classification.Leaf
+
+/-!
+# Attaching a leaf to `Dₙ`
+
+In `Dₙ` for `n ≥ 4`, the indices `0` and `1` are joined to `2`, and the indices `2, …, n - 1`
+form a path.
+
+## Main results
+
+* `Matrix.IsFiniteCartan.hasDynkinType_addLeaf_D`: if `n ≥ 4` and `addLeaf (D n) u a b` is a
+  finite Cartan matrix, it has Dynkin type.
+-/
+
+public section
+
+open Function CartanMatrix
+
+namespace Matrix
+
+/-! ### Attaching a leaf to `u ≥ 2` -/
+
+/-- Attaching a leaf to `n - 1` by a simple bond gives `Dₙ₊₁`. -/
+private lemma addLeaf_D_last_eq {n : ℕ} (hn : 3 ≤ n) :
+    addLeaf (D n) ⟨n - 1, by lia⟩ (-1) (-1) = D (n + 1) := by
+  ext i j
+  induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
+    simp [-Fin.castSucc_mk, D, Fin.ext_iff] <;> split_ifs <;> lia
+
+/-- Attaching a leaf to `n - 1` by a multiple bond does not give a finite Cartan matrix. -/
+private lemma not_isFiniteCartan_addLeaf_D_last {n : ℕ} (hn : 4 ≤ n) {a b : ℤ}
+    (hm : 2 ≤ a * b) : ¬ (addLeaf (D n) ⟨n - 1, by lia⟩ a b).IsFiniteCartan := fun h ↦ by
+  have := h.path_bonds_lt_four (k := n - 3) (fun t ↦ (⟨t + 2, by lia⟩ : Fin n).castSucc)
+    (fun x y hxy ↦ by simpa [Fin.ext_iff] using hxy)
+    (fun i ↦ by
+      simp (disch := lia) only [addLeaf_castSucc_castSucc, D, of_apply, Fin.ext_iff,
+        Fin.val_castSucc, Fin.val_succ, ite_eq_right]
+      lia)
+    [(0, (⟨0, by lia⟩ : Fin n).castSucc), (0, (⟨1, by lia⟩ : Fin n).castSucc),
+      (Fin.last _, Fin.last n)]
+    (by simp [Fin.ext_iff]; lia)
+    (fun p hp ⟨t, ht⟩ ↦ by
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      rcases hp with rfl | rfl | rfl <;>
+        simp only [Fin.ext_iff, Fin.val_castSucc, Fin.val_last] at ht <;> lia)
+  simp (disch := lia) only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+    addLeaf_castSucc_castSucc, addLeaf_castSucc_last, addLeaf_last_castSucc, D, of_apply,
+    Fin.ext_iff, Fin.val_last, Fin.val_zero, ite_eq_left, ite_eq_right] at this
+  lia
+
+/-- Attaching a leaf to `u` with `2 ≤ u ≤ n - 2` does not give a finite Cartan matrix. -/
+private lemma not_isFiniteCartan_addLeaf_D_mid {n u : ℕ} (hu2 : 2 ≤ u) (hu : u + 2 ≤ n)
+    {a b : ℤ} (hm : 1 ≤ a * b) : ¬ (addLeaf (D n) ⟨u, by lia⟩ a b).IsFiniteCartan := fun h ↦ by
+  have := h.path_bonds_lt_four (k := u - 2) (fun t ↦ (⟨t + 2, by lia⟩ : Fin n).castSucc)
+    (fun x y hxy ↦ by simpa [Fin.ext_iff] using hxy)
+    (fun i ↦ by
+      simp (disch := lia) only [addLeaf_castSucc_castSucc, D, of_apply, Fin.ext_iff,
+        Fin.val_castSucc, Fin.val_succ, ite_eq_right]
+      lia)
+    [(0, (⟨0, by lia⟩ : Fin n).castSucc), (0, (⟨1, by lia⟩ : Fin n).castSucc),
+      (Fin.last _, (⟨u + 1, by lia⟩ : Fin n).castSucc), (Fin.last _, Fin.last n)]
+    (by simp [Fin.ext_iff]; lia)
+    (fun p hp ⟨t, ht⟩ ↦ by
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      rcases hp with rfl | rfl | rfl | rfl <;>
+        simp only [Fin.ext_iff, Fin.val_castSucc, Fin.val_last] at ht <;> lia)
+  simp (disch := lia) only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+    addLeaf_castSucc_castSucc, addLeaf_castSucc_last, addLeaf_last_castSucc, D, of_apply,
+    Fin.ext_iff, Fin.val_last, Fin.val_zero, add_zero, ite_eq_left, ite_eq_right] at this
+  lia
+
+/-! ### Attaching a leaf to `0` or `1` -/
+
+/-- Attaching a leaf to `1` by a multiple bond does not give a finite Cartan matrix. -/
+private lemma not_isFiniteCartan_addLeaf_D_one_multiple {n : ℕ} (hn : 4 ≤ n) {a b : ℤ}
+    (hm : 2 ≤ a * b) : ¬ (addLeaf (D n) ⟨1, by lia⟩ a b).IsFiniteCartan := fun h ↦ by
+  have := h.path_bonds_lt_four
+    ![(⟨1, by lia⟩ : Fin n).castSucc, (⟨2, by lia⟩ : Fin n).castSucc]
+    (injective_pair_iff_ne.mpr (by simp [Fin.ext_iff]))
+    (fun i ↦ by fin_cases i; simp [-Fin.castSucc_mk, D, Fin.ext_iff]; lia)
+    [(0, Fin.last n), (1, (⟨0, by lia⟩ : Fin n).castSucc), (1, (⟨3, by lia⟩ : Fin n).castSucc)]
+    (by simp [Fin.ext_iff]; lia) (by simp [Fin.ext_iff]; lia)
+  simp (disch := lia) only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+    addLeaf_castSucc_castSucc, addLeaf_castSucc_last, addLeaf_last_castSucc, D, of_apply,
+    cons_val_zero, cons_val_one, Fin.ext_iff, ite_eq_left, ite_eq_right] at this
+  lia
+
+/-- The submatrix of `addLeaf (D n) 1 a b` on the indices `0, …, 7` and the leaf is
+`addLeaf (D 8) 1 a b`. -/
+private lemma addLeaf_D_one_submatrix_eq {n : ℕ} (hn : 8 ≤ n) (a b : ℤ) :
+    (addLeaf (D n) ⟨1, by lia⟩ a b).submatrix
+      (Fin.lastCases (Fin.last n) fun i : Fin 8 ↦ (⟨i, by lia⟩ : Fin n).castSucc)
+      (Fin.lastCases (Fin.last n) fun i : Fin 8 ↦ (⟨i, by lia⟩ : Fin n).castSucc) =
+      addLeaf (D 8) 1 a b := by
+  ext i j
+  induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
+    simp only [submatrix_apply, Fin.lastCases_last, Fin.lastCases_castSucc, addLeaf_last_last,
+      addLeaf_castSucc_castSucc, addLeaf_castSucc_last, addLeaf_last_castSucc] <;>
+    simp [D, Fin.ext_iff]; lia
+
+/-- If `n ≥ 8`, then `addLeaf (D n) 1 (-1) (-1)` contains `E₈⁽¹⁾`, so it is not a finite Cartan
+matrix. -/
+private lemma not_isFiniteCartan_addLeaf_D_one_simple {n : ℕ} (hn : 8 ≤ n) :
+    ¬ (addLeaf (D n) ⟨1, by lia⟩ (-1) (-1)).IsFiniteCartan := fun h ↦ by
+  have hg : Injective
+      (Fin.lastCases (Fin.last n) fun i : Fin 8 ↦ (⟨i, by lia⟩ : Fin n).castSucc) := by
+    intro i j hij
+    induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
+      simp only [Fin.lastCases_last, Fin.lastCases_castSucc] at hij <;>
+      simp [Fin.ext_iff] at hij ⊢ <;> lia
+  have h8 := h.submatrix hg
+  rw [addLeaf_D_one_submatrix_eq hn] at h8
+  exact h8.mulVec_ne_zero injective_id (x := ![3, 4, 6, 5, 4, 3, 2, 1, 2]) (by decide)
+    (by decide)
+
+/-- If `addLeaf (D n) 1 a b` is a finite Cartan matrix, it is `D₅`, `E₆`, `E₇` or `E₈` after
+relabelling. -/
+private lemma hasDynkinType_addLeaf_D_one {n : ℕ} (hn : 4 ≤ n) {u : Fin n} (hu : (u : ℕ) = 1)
+    {a b : ℤ} (hab : a = -1 ∧ b = -1 ∨ 2 ≤ a * b) (h : (addLeaf (D n) u a b).IsFiniteCartan) :
+    (addLeaf (D n) u a b).HasDynkinType := by
+  obtain ⟨rfl, rfl⟩ | hm := hab
+  swap
+  · obtain rfl : u = ⟨1, by lia⟩ := Fin.ext hu
+    exact (not_isFiniteCartan_addLeaf_D_one_multiple hn hm h).elim
+  obtain rfl | rfl | rfl | rfl | hn8 : n = 4 ∨ n = 5 ∨ n = 6 ∨ n = 7 ∨ 8 ≤ n := by lia
+  rotate_left 4
+  -- `E₈⁽¹⁾`
+  · obtain rfl : u = ⟨1, by lia⟩ := Fin.ext hu
+    exact (not_isFiniteCartan_addLeaf_D_one_simple hn8 h).elim
+  all_goals obtain rfl : u = 1 := Fin.ext (by simp [hu])
+  -- `D₅`
+  · exact ⟨.D 5, .of_eq_submatrix (.ofBijective ![(0 : Fin 5), 3, 2, 1, 4] (by decide)) (by decide)
+      (isOfType_cartanMatrix (.D 5 (Nat.le_succ 4)))⟩
+  -- `E₆`, `E₇`, `E₈`
+  · exact ⟨.E₆, .of_eq_submatrix (finRotate _) (by decide) (isOfType_cartanMatrix .E₆)⟩
+  · exact ⟨.E₇, .of_eq_submatrix (finRotate _) (by decide) (isOfType_cartanMatrix .E₇)⟩
+  · exact ⟨.E₈, .of_eq_submatrix (finRotate _) (by decide) (isOfType_cartanMatrix .E₈)⟩
+
+/-! ### The induction step -/
+
+/-- If `addLeaf (D n) u a b` is a finite Cartan matrix, it has Dynkin type. -/
+theorem IsFiniteCartan.hasDynkinType_addLeaf_D {n : ℕ} {u : Fin n} {a b : ℤ} (hn : 4 ≤ n)
+    (h : (addLeaf (D n) u a b).IsFiniteCartan) (ha : a ≠ 0) :
+    (addLeaf (D n) u a b).HasDynkinType := by
+  have hab : a = -1 ∧ b = -1 ∨ 2 ≤ a * b := by
+    have := h.pair_apply_apply_mem_set (Fin.castSucc_ne_last u)
+    rw [addLeaf_castSucc_last, addLeaf_last_castSucc] at this
+    grind
+  obtain ⟨u, hu⟩ := u
+  obtain hu1 | hu2 : u < 2 ∨ 2 ≤ u := by lia
+  -- leaf at `0` or `1`, using the symmetry swapping `0` and `1`
+  · have : n.AtLeastTwo := ⟨by lia⟩
+    have h1 : ((1 : Fin n) : ℕ) = 1 := by rw [Fin.val_one', Nat.mod_eq_of_lt (by lia)]
+    have hσ := D_submatrix_swap_zero_one n
+    obtain rfl | rfl : u = 0 ∨ u = 1 := by lia
+    · have h01 : (⟨0, hu⟩ : Fin n) = Equiv.swap 0 1 ⟨1, by lia⟩ := by
+        rw [show (⟨1, by lia⟩ : Fin n) = 1 from Fin.ext h1.symm, Equiv.swap_apply_right]
+        exact Fin.ext (by simp)
+      rw [h01, isFiniteCartan_addLeaf_iff_of_submatrix_eq _ _ _ _ hσ] at h
+      rw [h01, hasDynkinType_addLeaf_iff_of_submatrix_eq _ _ _ _ hσ]
+      exact hasDynkinType_addLeaf_D_one hn rfl hab h
+    · exact hasDynkinType_addLeaf_D_one hn rfl hab h
+  obtain hmid | rfl : u + 2 ≤ n ∨ u = n - 1 := by lia
+  -- leaf at `2 ≤ u ≤ n - 2`
+  · exact (not_isFiniteCartan_addLeaf_D_mid hu2 hmid (by grind) h).elim
+  -- leaf at `n - 1`
+  · obtain ⟨rfl, rfl⟩ | hm := hab
+    · rw [addLeaf_D_last_eq (by lia)]
+      exact ⟨.D _, isOfType_cartanMatrix (.D _)⟩
+    · exact (not_isFiniteCartan_addLeaf_D_last hn hm h).elim
+
+end Matrix
