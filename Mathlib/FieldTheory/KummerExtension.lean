@@ -40,6 +40,7 @@ of order `n`.
 ## Other results
 
 Criteria for `X ^ n - C a` to be irreducible is given:
+
 - `irreducible_X_pow_sub_C_iff_of_prime_pow_of_ne_two`:
   For `n = p ^ k` an odd prime power, `X ^ n - C a` is irreducible iff `a` is not a `p`-th power.
 - `irreducible_X_pow_sub_C_iff_forall_prime`:

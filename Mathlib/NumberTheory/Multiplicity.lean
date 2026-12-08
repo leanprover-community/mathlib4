@@ -36,20 +36,6 @@ section CommRing
 
 variable [CommRing R] {a b x y : R}
 
-theorem dvd_geom_sum₂_iff_of_dvd_sub {x y p : R} (h : p ∣ x - y) :
-    (p ∣ ∑ i ∈ range n, x ^ i * y ^ (n - 1 - i)) ↔ p ∣ n * y ^ (n - 1) := by
-  rw [← mem_span_singleton, ← Ideal.Quotient.eq] at h
-  simp only [← mem_span_singleton, ← eq_zero_iff_mem, RingHom.map_geom_sum₂, h, geom_sum₂_self,
-    map_mul, map_pow, map_natCast]
-
-theorem dvd_geom_sum₂_iff_of_dvd_sub' {x y p : R} (h : p ∣ x - y) :
-    (p ∣ ∑ i ∈ range n, x ^ i * y ^ (n - 1 - i)) ↔ p ∣ n * x ^ (n - 1) := by
-  rw [geom_sum₂_comm, dvd_geom_sum₂_iff_of_dvd_sub]; simpa using h.neg_right
-
-theorem dvd_geom_sum₂_self {x y : R} (h : ↑n ∣ x - y) :
-    ↑n ∣ ∑ i ∈ range n, x ^ i * y ^ (n - 1 - i) :=
-  (dvd_geom_sum₂_iff_of_dvd_sub h).mpr (dvd_mul_right _ _)
-
 theorem sq_dvd_add_pow_sub_sub (p x : R) (n : ℕ) :
     p ^ 2 ∣ (x + p) ^ n - x ^ (n - 1) * p * n - x ^ n := by
   rcases n with - | n
@@ -130,7 +116,7 @@ theorem odd_sq_dvd_geom_sum₂_sub (hp : Odd p) :
       norm_cast
       simp only [Finset.sum_range_id]
       norm_cast
-      simp only [Nat.cast_mul, map_mul,
+      simp only [← Ideal.Quotient.coe_mk, Nat.cast_mul, map_mul,
           Nat.mul_div_assoc p (even_iff_two_dvd.mp (Nat.Odd.sub_odd hp odd_one))]
       ring_nf
       rw [mul_assoc, mul_assoc]

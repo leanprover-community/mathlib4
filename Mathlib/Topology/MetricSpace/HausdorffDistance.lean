@@ -21,6 +21,7 @@ expressed in the setting of emetric spaces.
 ## Main definitions
 
 This file introduces:
+
 * `Metric.infEDist x s`, the infimum edistance of a point `x` to a set `s` in an emetric space
 * `Metric.hausdorffEDist s t`, the Hausdorff edistance of two sets in an emetric space
 * Versions of these notions on metric spaces, called respectively `Metric.infDist`

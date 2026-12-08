@@ -30,6 +30,7 @@ We also define `1 : TangentSpace (𝓡∂ 1) z`, and relate it to `1` in the rea
 
 This file can be thoroughly rewritten once mathlib has a good theory of smooth submersions.
 Once this is done,
+
 - prove the projection `ℝ → Icc x y` is a smooth submersion, hence smooth
 - use this to simplify the proof that `f : Icc x y → M` is smooth iff the composition `ℝ → M`
   with the projection `ℝ → Icc x y` is
