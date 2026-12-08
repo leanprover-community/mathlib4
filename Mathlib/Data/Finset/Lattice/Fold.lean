@@ -32,7 +32,6 @@ namespace Finset
 
 /-! ### sup and inf -/
 
-
 section Sup
 
 -- TODO: define with just `[Bot α]` where some lemmas hold without requiring `[OrderBot α]`
@@ -46,7 +45,7 @@ def sup (s : Finset β) (f : β → α) : α :=
 variable {s s₁ s₂ : Finset β} {f g : β → α} {a : α}
 
 @[to_dual]
-theorem sup_def : s.sup f = (s.1.map f).sup :=
+theorem sup_def : s.sup f = (s.val.map f).sup :=
   rfl
 
 @[to_dual (attr := simp)]
@@ -188,12 +187,6 @@ theorem apply_sup_eq_sup_comp [SemilatticeSup γ] [OrderBot γ] {s : Finset β} 
     (g_sup : ∀ x y, g (x ⊔ y) = g x ⊔ g y) (bot : g ⊥ = ⊥) : g (s.sup f) = s.sup (g ∘ f) :=
   Finset.cons_induction_on s bot fun c t hc ih => by
     rw [sup_cons, sup_cons, g_sup, ih, Function.comp_apply]
-
-@[deprecated (since := "2026-05-29")]
-alias comp_sup_eq_sup_comp := apply_sup_eq_sup_comp
-
-@[deprecated (since := "2026-05-29")]
-alias comp_inf_eq_inf_comp := apply_inf_eq_inf_comp
 
 /-- Computing `sup` in a subtype (closed under `sup`) is the same as computing it in `α`. -/
 @[to_dual (rename := Pbot → Ptop, Psup → Pinf)
@@ -440,12 +433,6 @@ theorem apply_sup_eq_sup_comp_of_linearOrder [SemilatticeSup β] [OrderBot β] (
     (mono_g : Monotone g) (bot : g ⊥ = ⊥) : g (s.sup f) = s.sup (g ∘ f) :=
   apply_sup_eq_sup_comp g mono_g.map_sup bot
 
-@[deprecated (since := "2026-05-29")]
-alias comp_sup_eq_sup_comp_of_is_total := apply_sup_eq_sup_comp_of_linearOrder
-
-@[deprecated (since := "2026-05-29")]
-alias comp_inf_eq_inf_comp_of_is_total := apply_inf_eq_inf_comp_of_linearOrder
-
 @[to_dual (attr := simp) inf_le_iff]
 protected theorem le_sup_iff (ha : ⊥ < a) : a ≤ s.sup f ↔ ∃ b ∈ s, a ≤ f b := by
   apply Iff.intro
@@ -617,12 +604,6 @@ theorem apply_sup'_eq_sup'_comp [SemilatticeSup γ] {s : Finset β} (H : s.Nonem
     (g : α → γ) (g_sup : ∀ x y, g (x ⊔ y) = g x ⊔ g y) : g (s.sup' H f) = s.sup' H (g ∘ f) := by
   refine H.cons_induction ?_ ?_ <;> intros <;> simp [*]
 
-@[deprecated (since := "2026-05-29")]
-alias comp_sup'_eq_sup'_comp := apply_sup'_eq_sup'_comp
-
-@[deprecated (since := "2026-05-29")]
-alias comp_inf'_eq_inf'_comp := apply_inf'_eq_inf'_comp
-
 @[to_dual (attr := simp)]
 theorem _root_.map_finset_sup' [SemilatticeSup β] [FunLike F α β] [SupHomClass F α β]
     (f : F) {s : Finset ι} (hs) (g : ι → α) :
@@ -658,7 +639,6 @@ Also, this lemma assumes that `s` is nonempty instead of assuming that its image
 lemma sup'_comp_eq_map {s : Finset γ} {f : γ ↪ β} (g : β → α) (hs : s.Nonempty) :
     s.sup' hs (g ∘ f) = (s.map f).sup' (map_nonempty.2 hs) g :=
   .symm <| sup'_map _ _
-
 
 @[to_dual (attr := gcongr)]
 theorem sup'_mono {s₁ s₂ : Finset β} (h : s₁ ⊆ s₂) (h₁ : s₁.Nonempty) :

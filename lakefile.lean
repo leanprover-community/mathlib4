@@ -82,8 +82,8 @@ lean_lib Mathlib where
   -- Enforce Mathlib's default linters and style options.
   leanOptions := mathlibLeanOptions
 
--- NB. When adding further libraries, check if they should be excluded from `getLeanLibs` in
--- `scripts/mk_all.lean`.
+-- NB. When adding further libraries, check if they should be excluded from Mathlib's `mk_all`
+-- config in `scripts/mk_all.lean`.
 lean_lib Cache where
   globs := #[`Cache.+]
   -- The `Cache` modules do not use the module system, but they import each other and thus
@@ -152,8 +152,6 @@ lean_exe «check-yaml» where
 
 /-- `lake exe mk_all` constructs the files containing all imports for a project. -/
 lean_exe mk_all where
-  -- TODO: modulise this script, so remove the need for this option
-  allowNonModules := true
   srcDir := "scripts"
   supportInterpreter := true
 
@@ -168,12 +166,6 @@ lean_exe «lint-style» where
 Currently, these checks are quite lenient, but could be made stricter in the future. -/
 lean_exe «check-title-labels» where
   srcDir := "scripts"
-
--- TODO: provided for backwards compatibility; delete after #44306
-lean_exe «check_title_labels» where
-  srcDir := "scripts"
-  -- TODO: modulise this script, so remove the need for this option
-  allowNonModules := true
 
 /-- `lake exe nightly-testing-checklist` reports nightly-testing branch status. -/
 lean_exe «nightly-testing-checklist» where
