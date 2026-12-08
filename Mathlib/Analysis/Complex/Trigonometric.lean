@@ -839,14 +839,14 @@ nonrec theorem tanh_eq_sinh_div_cosh : tanh x = sinh x / cosh x :=
 theorem tanh_eq (x : ℝ) : tanh x = (exp x - exp (-x)) / (exp x + exp (-x)) := by
   rw [tanh_eq_sinh_div_cosh, sinh_eq, cosh_eq, div_div_div_cancel_right₀ two_ne_zero]
 
-nonrec theorem coth_eq_cosh_div_sinh : coth x = cosh x / sinh x :=
-  ofReal_inj.1 <| by simp [coth_eq_cosh_div_sinh]
+theorem coth_eq_cosh_div_sinh : coth x = cosh x / sinh x :=
+  ofReal_inj.1 <| by simp [Complex.coth_eq_cosh_div_sinh]
 
-nonrec theorem coth_eq_inv_tanh : coth x = (tanh x)⁻¹ :=
-  ofReal_inj.1 <| by simp [coth_eq_inv_tanh]
+theorem coth_eq_inv_tanh : coth x = (tanh x)⁻¹ :=
+  ofReal_inj.1 <| by simp [Complex.coth_eq_inv_tanh]
 
 theorem coth_eq (x : ℝ) : coth x = (exp x + exp (-x)) / (exp x - exp (-x)) := by
-  rw [coth_eq_cosh_div_sinh, sinh_eq, cosh_eq, div_div_div_cancel_right₀ two_ne_zero]
+  rw [coth_eq_inv_tanh, tanh_eq, inv_div]
 
 @[simp]
 theorem tanh_zero : tanh 0 = 0 := by simp [tanh]
