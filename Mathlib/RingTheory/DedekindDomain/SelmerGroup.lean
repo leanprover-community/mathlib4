@@ -7,6 +7,7 @@ module
 
 public import Mathlib.GroupTheory.QuotientGroup.UnitsModPow
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
+public import Mathlib.RingTheory.DedekindDomain.SInteger
 
 /-!
 # Selmer groups of fraction fields of Dedekind domains
@@ -76,56 +77,7 @@ universe u v
 variable {R : Type u} [CommRing R] [IsDedekindDomain R] {K : Type v} [Field K]
   [Algebra R K] [IsFractionRing R K] (v : HeightOneSpectrum R)
 
-/-! ### Valuations of non-zero elements -/
-
 namespace HeightOneSpectrum
-
-/-- The multiplicative `v`-adic valuation on `Kˣ`. -/
-def valuationOfNeZero : Kˣ →* Multiplicative ℤ :=
-  unitsWithZeroEquiv.toMonoidHom.comp <| Units.map <| v.valuation K
-
-@[simp]
-theorem valuationOfNeZero_eq (x : Kˣ) : (v.valuationOfNeZero x : ℤᵐ⁰) = v.valuation K x :=
-  coe_unitsWithZeroEquiv_eq_units_val _
-
-/-- The multiplicative `v`-adic valuation on `Kˣ`, as a function. -/
-@[deprecated valuationOfNeZero +typeChanged (since := "2026-11-29")]
-def valuationOfNeZeroToFun (x : Kˣ) : Multiplicative ℤ :=
-  v.valuationOfNeZero x
-
-@[deprecated valuationOfNeZero_eq +typeChanged (since := "2026-11-29")]
-theorem valuationOfNeZeroToFun_eq (x : Kˣ) :
-    (v.valuationOfNeZeroToFun x : ℤᵐ⁰) = v.valuation K x :=
-  v.valuationOfNeZero_eq x
-
-theorem valuationOfNeZero_eq_iff {x : Kˣ} {m : Multiplicative ℤ} :
-    v.valuationOfNeZero x = m ↔ v.valuation K x = m := by
-  rw [← WithZero.coe_inj, valuationOfNeZero_eq]
-
-@[simp]
-theorem toAdd_valuationOfNeZero_eq_log (x : Kˣ) :
-    (v.valuationOfNeZero x).toAdd = log (v.valuation K x) :=
-  congr(log $(v.valuationOfNeZero_eq x))
-
-variable (K) in
-theorem valuationOfNeZero_surjective : Function.Surjective (v.valuationOfNeZero (K := K)) := by
-  intro m
-  obtain ⟨x, hx⟩ := v.valuation_surjective K m
-  exact ⟨.mk0 x fun h ↦ by simp [h] at hx, v.valuationOfNeZero_eq_iff.mpr hx⟩
-
-@[simp]
-theorem valuation_of_unit_eq (x : Rˣ) :
-    v.valuationOfNeZero (Units.map (algebraMap R K : R →* K) x) = 1 := by
-  rw [valuationOfNeZero_eq_iff, Units.coe_map, eq_iff_le_not_lt]
-  constructor
-  · exact v.valuation_le_one x
-  · obtain ⟨x, _, hx, _⟩ := x
-    change ¬v.valuation K (algebraMap R K x) < 1
-    apply_fun v.intValuation at hx
-    rw [map_one, map_mul] at hx
-    rw [not_lt, ← hx, ← mul_one <| v.valuation _ _, valuation_of_algebraMap]
-    gcongr
-    exact v.intValuation_le_one _
 
 /-- The multiplicative `v`-adic valuation on `Kˣ` modulo `n`-th powers. -/
 def valuationOfNeZeroMod (n : ℕ) : (K/n) →* Multiplicative (ZMod n) :=
