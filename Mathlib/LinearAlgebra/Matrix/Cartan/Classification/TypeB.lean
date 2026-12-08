@@ -7,7 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Cartan.Classification.Leaf
 
-import Mathlib.LinearAlgebra.Matrix.Cartan.Classification.TypeA
 import Mathlib.Logic.Equiv.Fin.Rotate
 
 /-!
@@ -18,10 +17,10 @@ The case of `Cₙ` follows from the case of `Bₙ` by transposition.
 
 ## Main results
 
-* `Matrix.IsFiniteCartan.hasDynkinType_addLeaf_B`: if `addLeaf (B n) u a b` is a finite Cartan
-  matrix, it has Dynkin type.
-* `Matrix.IsFiniteCartan.hasDynkinType_addLeaf_C`: if `addLeaf (C n) u a b` is a finite Cartan
-  matrix, it has Dynkin type.
+* `Matrix.IsFiniteCartan.hasDynkinType_addLeaf_B`: if `n ≥ 2` and `addLeaf (B n) u a b` is a
+  finite Cartan matrix, it has Dynkin type.
+* `Matrix.IsFiniteCartan.hasDynkinType_addLeaf_C`: if `n ≥ 2` and `addLeaf (C n) u a b` is a
+  finite Cartan matrix, it has Dynkin type.
 -/
 
 public section
@@ -183,15 +182,10 @@ private lemma not_isFiniteCartan_addLeaf_B_interior (hu0 : 0 < u.val) (hu : u.va
 
 /-! ### The induction step -/
 
-/-- If `addLeaf (B n) u a b` is a finite Cartan matrix, it has Dynkin type. -/
-theorem IsFiniteCartan.hasDynkinType_addLeaf_B (h : (addLeaf (B n) u a b).IsFiniteCartan)
-    (ha : a ≠ 0) :
+/-- If `n ≥ 2` and `addLeaf (B n) u a b` is a finite Cartan matrix, it has Dynkin type. -/
+theorem IsFiniteCartan.hasDynkinType_addLeaf_B (hn : 2 ≤ n)
+    (h : (addLeaf (B n) u a b).IsFiniteCartan) (ha : a ≠ 0) :
     (addLeaf (B n) u a b).HasDynkinType := by
-  -- `B₁ = A₁`
-  obtain hn | hn := Nat.lt_or_ge n 2
-  · obtain rfl : n = 1 := by have := u.pos; lia
-    rw [B_one] at h ⊢
-    exact h.hasDynkinType_addLeaf_A ha
   have hab : a = -1 ∧ b = -1 ∨ 2 ≤ a * b := by
     have := h.pair_apply_apply_mem_set (Fin.castSucc_ne_last u)
     rw [addLeaf_castSucc_last, addLeaf_last_castSucc] at this
@@ -209,13 +203,13 @@ theorem IsFiniteCartan.hasDynkinType_addLeaf_B (h : (addLeaf (B n) u a b).IsFini
   -- leaf at `0 < u ≤ n - 2`
   · exact (not_isFiniteCartan_addLeaf_B_interior hu.1 hu.2 (by grind) h).elim
 
-/-- If `addLeaf (C n) u a b` is a finite Cartan matrix, it has Dynkin type. -/
-theorem IsFiniteCartan.hasDynkinType_addLeaf_C (h : (addLeaf (C n) u a b).IsFiniteCartan)
-    (ha : a ≠ 0) :
+/-- If `n ≥ 2` and `addLeaf (C n) u a b` is a finite Cartan matrix, it has Dynkin type. -/
+theorem IsFiniteCartan.hasDynkinType_addLeaf_C (hn : 2 ≤ n)
+    (h : (addLeaf (C n) u a b).IsFiniteCartan) (ha : a ≠ 0) :
     (addLeaf (C n) u a b).HasDynkinType := by
   have hb : b ≠ 0 := by simpa [ha] using (h.zero_comm u.castSucc (Fin.last n)).not
   rw [← B_transpose, ← addLeaf_transpose] at h ⊢
   rw [IsFiniteCartan.transpose_iff] at h
-  exact (h.hasDynkinType_addLeaf_B hb).transpose
+  exact (h.hasDynkinType_addLeaf_B hn hb).transpose
 
 end Matrix
