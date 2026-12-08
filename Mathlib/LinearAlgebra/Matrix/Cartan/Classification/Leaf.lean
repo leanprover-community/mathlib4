@@ -16,7 +16,9 @@ These lemmas are used in `Mathlib.LinearAlgebra.Matrix.Cartan.Classification`.
 
 ## Main results
 
-* `Matrix.hasDynkinType_addLeaf_iff_of_submatrix_eq`: if a permutation `σ` fixes `X`, then
+* `CartanMatrix.addLeaf_apply`: the entries of `addLeaf X u a b`, in a form that `simp` can
+  evaluate at numerals.
+* `CartanMatrix.hasDynkinType_addLeaf_iff_of_submatrix_eq`: if a permutation `σ` fixes `X`, then
   `addLeaf X (σ u) a b` has Dynkin type if and only if `addLeaf X u a b` does.
 * `Matrix.IsFiniteCartan.bonds_lt_four`: an index has fewer than four bonds.
 * `Matrix.IsFiniteCartan.path_bonds_lt_four`: a path of simple bonds has fewer than four bonds to
@@ -29,20 +31,33 @@ These lemmas are used in `Mathlib.LinearAlgebra.Matrix.Cartan.Classification`.
   §11.4
 -/
 
-@[expose] public section
+public section
 
 open CartanMatrix Finset Function
+
+namespace CartanMatrix
+
+variable {n : ℕ} (X : Matrix (Fin n) (Fin n) ℤ) (u : Fin n) (a b : ℤ)
+
+lemma addLeaf_apply (i j : Fin (n + 1)) :
+    addLeaf X u a b i j =
+      if hi : (i : ℕ) < n then
+        if hj : (j : ℕ) < n then X ⟨i, hi⟩ ⟨j, hj⟩ else if (i : ℕ) = u then a else 0
+      else if (j : ℕ) < n then (if (j : ℕ) = u then b else 0) else 2 := by
+  induction i using Fin.lastCases <;> induction j using Fin.lastCases <;> simp [Fin.ext_iff]
+
+/-- See `CartanMatrix.isFiniteCartan_addLeaf_iff_of_submatrix_eq`. -/
+lemma hasDynkinType_addLeaf_iff_of_submatrix_eq {σ : Equiv.Perm (Fin n)}
+    (hσ : X.submatrix σ σ = X) :
+    (addLeaf X (σ u) a b).HasDynkinType ↔ (addLeaf X u a b).HasDynkinType := by
+  conv_rhs => rw [← hσ, addLeaf_submatrix]
+  simp
+
+end CartanMatrix
 
 namespace Matrix
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
-
-/-- See `Matrix.isFiniteCartan_addLeaf_iff_of_submatrix_eq`. -/
-lemma hasDynkinType_addLeaf_iff_of_submatrix_eq {n : ℕ} (X : Matrix (Fin n) (Fin n) ℤ) (u : Fin n)
-    (a b : ℤ) {σ : Equiv.Perm (Fin n)} (hσ : X.submatrix σ σ = X) :
-    (addLeaf X (σ u) a b).HasDynkinType ↔ (addLeaf X u a b).HasDynkinType := by
-  conv_rhs => rw [← hσ, addLeaf_submatrix]
-  simp
 
 namespace IsFiniteCartan
 
