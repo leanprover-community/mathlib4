@@ -49,23 +49,6 @@ The curl tool's non-overwrite guard relies on the store honoring
 `If-None-Match: *`. The jobs that run the tool on a GitHub runner install a
 pinned curl release from [static-curl](https://github.com/leanprover-community/static-curl).
 
-## Lake cache configuration
-
-Readers use the `mathlib-lakecache` service from Lake's configuration for both
-`cache get --lake-cache` and later `lake build` downloads. To validate a scratch
-upload, set `LAKE_CONFIG` to a temporary TOML file with that service's revision
-and artifact endpoints. See [custom download endpoints](./README.md#custom-download-endpoints).
-
-`MATHLIB_LAKE_CACHE_PUT_URL` remains separate: CI uploads to an authenticated S3
-endpoint, while readers use a public endpoint. The S3 credential variables carry
-the short-lived key pair, session token, and signing region. They do not belong
-in a persistent reader configuration.
-
-`MATHLIB_USE_LAKE_CACHE` selects the download backend, including in mathlib's
-post-update hook. `LAKE_CONFIG` selects its service, and `LAKE_CACHE_DIR` selects
-its local storage. These settings have separate roles. The legacy `.ltar` cache
-continues to use `MATHLIB_CACHE_GET_URL` and its existing upload settings.
-
 ## Environment variables
 
 | Variable | Description |

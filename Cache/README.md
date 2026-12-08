@@ -390,18 +390,6 @@ lake exe cache-test
 The exe builds only `Cache.*` and its direct deps — it does not require
 Mathlib or `MathlibTest`. Exits 0 on success, non-zero on failure.
 
-To test Lake service selection through full downloads and partial builds:
-
-```bash
-lake build cache
-python3 scripts/test_lake_cache.py
-```
-
-This integration test builds a small fixture and serves its cache on a loopback HTTP
-server. It checks package defaults, user overrides, and invalid configuration, with
-fresh local caches. It requires Python 3, Git, curl, and the repository's Lean toolchain
-on `PATH`; it does not contact a production service.
-
 > A Lake package has a single `testDriver`, which the enclosing `mathlib`
 > package already binds to `MathlibTest`. If the cache tool ever moves to
 > its own Lake project, the `cache-test` exe can be promoted to that
