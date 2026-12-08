@@ -822,7 +822,7 @@ open Matrix
 open Fin in
 /-- The matrix obtained from `M` by adding a new index `Fin.last n` joined only to `u`, with entries
 `a` at `(u, Fin.last n)` and `b` at `(Fin.last n, u)`. -/
-def addLeaf {n : ℕ} (M : Matrix (Fin n) (Fin n) ℤ) (u : Fin n) (a b : ℤ) :
+@[expose] def addLeaf {n : ℕ} (M : Matrix (Fin n) (Fin n) ℤ) (u : Fin n) (a b : ℤ) :
     Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
   .of <| snoc (fun i ↦ snoc (M i) ((Pi.single u a : Fin n → ℤ) i)) (snoc (Pi.single u b) 2)
 
