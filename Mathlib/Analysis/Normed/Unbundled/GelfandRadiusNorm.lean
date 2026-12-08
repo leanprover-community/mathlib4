@@ -108,8 +108,7 @@ theorem gelfandRadiusNormAux_map (f : F) (x : L) :
 
 variable {K L} in
 theorem IsPowMul.le_gelfandRadiusNormAux {F : Type*} [FunLike F L ℝ] [SeminormClass F K L]
-    {f : F} (hf : IsPowMul f) (x : L) :
-    f x ≤ gelfandRadiusNormAux K L x := by
+    {f : F} (hf : IsPowMul f) (x : L) : f x ≤ gelfandRadiusNormAux K L x := by
   let b := Module.finBasis K L
   let C := ‖⇑(b.repr 1)‖ * ∑ i, f (b i)
   have hC x : f x ≤ C * ‖Algebra.leftMulMatrix b x‖ := by
