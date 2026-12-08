@@ -7,19 +7,16 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Cartan.Classification.Leaf
 
-import Mathlib.LinearAlgebra.Matrix.Cartan.Classification.TypeA
-import Mathlib.Tactic.Simproc.IsIndecomposable
-
 /-!
 # Attaching a leaf to `Dₙ`
 
 In `Dₙ` for `n ≥ 4`, the indices `0` and `1` are joined to `2`, and the indices `2, …, n - 1`
-form a path. The cases `n = 1` and `n = 3` reduce to type `A`, as `D₁ = A₁` and `D₃ ≅ A₃`.
+form a path.
 
 ## Main results
 
-* `Matrix.IsFiniteCartan.hasDynkinType_addLeaf_D`: if `Dₙ` is indecomposable and
-  `addLeaf (D n) u a b` is a finite Cartan matrix, it has Dynkin type.
+* `Matrix.IsFiniteCartan.hasDynkinType_addLeaf_D`: if `n ≥ 4` and `addLeaf (D n) u a b` is a
+  finite Cartan matrix, it has Dynkin type.
 -/
 
 public section
@@ -148,25 +145,10 @@ private lemma hasDynkinType_addLeaf_D_one {n : ℕ} (hn : 4 ≤ n) {u : Fin n} (
 
 /-! ### The induction step -/
 
-/-- If `Dₙ` is indecomposable and `addLeaf (D n) u a b` is a finite Cartan matrix, it has Dynkin
-type. The hypothesis `hD` excludes `D₂ = A₁ × A₁`. -/
-theorem IsFiniteCartan.hasDynkinType_addLeaf_D {n : ℕ} {u : Fin n} {a b : ℤ}
-    (h : (addLeaf (D n) u a b).IsFiniteCartan) (ha : a ≠ 0)
-    (hD : (D n).IsIndecomposable) :
+/-- If `addLeaf (D n) u a b` is a finite Cartan matrix, it has Dynkin type. -/
+theorem IsFiniteCartan.hasDynkinType_addLeaf_D {n : ℕ} {u : Fin n} {a b : ℤ} (hn : 4 ≤ n)
+    (h : (addLeaf (D n) u a b).IsFiniteCartan) (ha : a ≠ 0) :
     (addLeaf (D n) u a b).HasDynkinType := by
-  obtain rfl | rfl | rfl | rfl | hn : n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 3 ∨ 4 ≤ n := by lia
-  -- `D₀` is empty
-  · exact u.elim0
-  -- `D₁ = A₁`
-  · rw [D_one] at h ⊢
-    exact h.hasDynkinType_addLeaf_A ha
-  -- `D₂ = A₁ × A₁`
-  · simp only [D_two, reduceIsIndecomposable] at hD
-  -- `D₃ ≅ A₃`
-  · have h3 : D 3 = (A 3).submatrix c[1, 2] c[1, 2] := by decide
-    rw [h3, addLeaf_submatrix] at h ⊢
-    simp only [IsFiniteCartan.submatrix_equiv_iff, HasDynkinType.submatrix_iff] at h ⊢
-    exact h.hasDynkinType_addLeaf_A ha
   have hab : a = -1 ∧ b = -1 ∨ 2 ≤ a * b := by
     have := h.pair_apply_apply_mem_set (Fin.castSucc_ne_last u)
     rw [addLeaf_castSucc_last, addLeaf_last_castSucc] at this
