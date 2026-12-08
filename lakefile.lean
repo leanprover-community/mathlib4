@@ -162,8 +162,8 @@ lean_exe «lint-style» where
   -- TODO: modulise this script, so remove the need for this option
   allowNonModules := true
 
-/-- `lake exe export_citations` exports the `{cite}` roles and the cross-reference tags of a
-project as Literature Links annotations. -/
+/-- `lake exe export_citations` exports the citations of `docs/references.bib` and the
+cross-reference tags of a project as Literature Links annotations. -/
 lean_exe export_citations where
   srcDir := "scripts"
   -- As for `lint-style`: this script does not use the module system.

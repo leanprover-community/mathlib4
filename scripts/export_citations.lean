@@ -8,12 +8,14 @@ import Lean.Data.Position
 import Lean.DocString.Extension
 import Mathlib.Tactic.CrossRefAttribute
 import Mathlib.Util.VersoRoles
+import Std.Data.HashMap.Basic
 import Std.Internal.Parsec
 
 /-!
 # Export citations as Literature Links annotations
 
-    lake exe export_citations --repo URL --commit COMMIT [--out FILE] [--bib FILE] MODULE...
+    lake exe export_citations --repo URL --commit COMMIT [--out FILE] [--bib FILE]
+      [--bibliography URL] MODULE...
 
 loads the modules `MODULE...` and writes one
 [Literature Links](https://github.com/mathlib-initiative/literature-links) annotation per line
@@ -21,7 +23,8 @@ loads the modules `MODULE...` and writes one
 `MODULE...`. For Mathlib, after `lake build`:
 
     lake exe export_citations --repo https://github.com/leanprover-community/mathlib4 \
-      --commit $(git rev-parse HEAD) Mathlib
+      --commit $(git rev-parse HEAD) \
+      --bibliography https://leanprover-community.github.io/mathlib4_docs/references.html Mathlib
 
 A project that depends on Mathlib runs the same command from its own root, with its own repository
 and modules. The annotations go to `FILE` (default `citations.jsonl`), sorted by `id`, then by
@@ -29,19 +32,24 @@ declaration.
 
 A citation is one of the following.
 
-* A role `{cite "key"}[text]` in a Verso docstring, where `key` is an entry of the BibTeX file
-  `--bib` (default `docs/references.bib`). The subject of its annotation is the work: the entry as
-  a CSL-JSON `citation`, at the entry's `url` or else the address of its DOI, arXiv identifier,
-  zbMATH number or MathSciNet number, with `text` as its `title`. The object is the declaration,
-  or the module when the role is in a module docstring.
+* A citation of an entry `key` of the BibTeX file `--bib` (default `docs/references.bib`) in a
+  docstring: brackets `[text][key]` or `[key]`, which doc-gen4 links to the bibliography, or, in a
+  Verso docstring, a role `{cite "key"}[text]`. The subject of its annotation is the work: the
+  entry as a CSL-JSON `citation`, at the entry's `url` or else the address of its DOI, arXiv
+  identifier, zbMATH number or MathSciNet number. An entry that has none of these is at its item
+  of the bibliography page `--bibliography`. The annotation's `id` is `key`, and `text` is the
+  subject's `title` as written: it may name the work, a place in it or both, and no place is read
+  from it. The object is the declaration, or the module when the citation is in a module
+  docstring.
 * A cross-reference tag such as `@[stacks 05GG "(1)"]`. The subject of its annotation is the entry
   of the database, with the tag under the database's short name in `identifiers`, the object is
   the declaration, and the tag's comment is the `note`.
 
 Every Lean end is pinned to `COMMIT` of the repository `URL`.
 
-The build only warns about a `key` that the BibTeX file lacks. The export stops on one, writing
-nothing, and also on a cited entry that has no address or a malformed identifier, and on a
+Brackets cite only when they hold a key of the BibTeX file, and the build only warns about a role
+whose `key` the file lacks. The export stops on such a role, writing nothing, and also on a cited
+entry that has a malformed identifier, or no address when no `--bibliography` is given, and on a
 docstring that has the text of a role and is not a Verso docstring, where the role is not read.
 
 The CSL-JSON fields are the BibTeX ones without their braces: LaTeX in them, such as the accent in
@@ -161,9 +169,9 @@ def identifierFields : List (String × (List Char → Bool)) := [
 
 /-- The identifiers of the entry, `(field, value)` for each of `identifierFields` that it has, or
 an error naming one that is malformed. A DOI is given without a resolver address, a zbMATH number
-without `Zbl`, a MathSciNet number without `MR` and an arXiv identifier without `arXiv:`. An
-`eprint` is read when its `archiveprefix` is `arXiv`, or when the entry has no `archiveprefix` and
-the `eprint` is an arXiv identifier. -/
+without `Zbl`, a MathSciNet number without `MR` and an arXiv identifier without `arXiv:`, and
+with its archive when that is in `primaryclass`. An `eprint` is read when its `archiveprefix` is
+`arXiv`, or when the entry has no `archiveprefix` and the `eprint` is an arXiv identifier. -/
 def BibEntry.identifiers (e : BibEntry) : Except String (Array (String × String)) := do
   let archive? := (e.field? "archiveprefix").map (squash · |>.toLower)
   let mut ids := #[]
@@ -173,7 +181,13 @@ def BibEntry.identifiers (e : BibEntry) : Except String (Array (String × String
       | "doi" => (v.splitOn "doi.org/").getLast!
       | "zbl" => squash (if v.startsWith "Zbl" then (v.drop 3).toString else v)
       | "mrnumber" => squash (if v.startsWith "MR" then (v.drop 2).toString else v)
-      | _ => if v.toLower.startsWith "arxiv:" then squash (v.drop 6).toString else v
+      | _ =>
+        let v := if v.toLower.startsWith "arxiv:" then squash (v.drop 6).toString else v
+        -- an old arXiv identifier may be given as its number, with the archive in `primaryclass`
+        match (e.field? "primaryclass").map squash with
+        | some archive =>
+          if v.length == 7 && allDigits v.toList then s!"{(archive.splitOn ".").head!}/{v}" else v
+        | none => v
     if name == "eprint" && archive? != some "arxiv" && (archive?.isSome || !isValid v.toList) then
       continue
     unless isValid v.toList do
@@ -268,20 +282,22 @@ def BibEntry.otherIdentifiers (e : BibEntry) : List (String × Json) :=
 
 /-! ### The citations of the loaded modules -/
 
-/-- A role `{cite "key"}[text]` in a docstring of the module `module`: the docstring of the
-declaration `decl?`, named as Lean prints it, or a module docstring. -/
-structure Role where
+/-- A citation of the entry `key` of the BibTeX file, in a docstring of the module `module`: the
+docstring of the declaration `decl?`, named as Lean prints it, or a module docstring. Its `text`
+is that of the role `{cite "key"}[text]` or of the brackets `[text][key]`, and is empty for
+`[key]`. -/
+structure BibCitation where
   module : String
   decl? : Option String
   key : String
   text : String
   deriving BEq, Inhabited
 
-/-- The docstring that the role is in, for a message. -/
-def Role.site (r : Role) : String :=
-  match r.decl? with
+/-- The docstring that the citation is in, for a message. -/
+def BibCitation.site (c : BibCitation) : String :=
+  match c.decl? with
   | some decl => s!"the docstring of `{decl}`"
-  | none => s!"a module docstring of `{r.module}`"
+  | none => s!"a module docstring of `{c.module}`"
 
 open Doc in
 /-- The text of an inline element of a docstring. -/
@@ -316,28 +332,52 @@ open Doc in
 partial def partCites (p : Part ElabInline ElabBlock Empty) : Array (String × String) :=
   p.title.flatMap inlineCites ++ p.content.flatMap blockCites ++ p.subParts.flatMap partCites
 
+/-- The key and the text of each citation `[text][key]` or `[key]` in the docstring `doc`, which
+is not a Verso docstring; the text is without its `*`, and empty for `[key]`. As in doc-gen4,
+which links these to the bibliography, brackets cite when they hold just a key of `bib`. Brackets
+that are a link of their own, `[key](…)` or `[key][…]`, or its definition, `[key]: …`, do not. -/
+def bracketCites (bib : Std.HashMap String BibEntry) (doc : String) : Array (String × String) :=
+  Id.run do
+    let pieces := (doc.splitOn "[").toArray
+    let mut found := #[]
+    for i in [1:pieces.size] do
+      let key :: after@(_ :: _) := pieces[i]!.splitOn "]" | continue
+      unless bib.contains key do continue
+      let after := "]".intercalate after
+      if after.startsWith "(" || after.startsWith ":" || (after.isEmpty && i + 1 < pieces.size)
+      then continue
+      let text := match (if 2 ≤ i then pieces[i - 1]!.splitOn "]" else []) with
+        | [text, ""] => squash (text.replace "*" "")
+        | _ => ""
+      found := found.push (key, text)
+    return found
+
 /-- Whether the docstring `doc`, which is not a Verso docstring, has the text of a `{cite}` role.
 Only a Verso docstring makes a role of it. -/
 def hasRoleText (doc : String) : Bool := 1 < (doc.splitOn "{cite \"").length
 
-/-- What the loaded modules cite: the `{cite}` roles, one for each key and text of a docstring,
-the cross-reference tags, each with its module, and the docstrings that have the text of a role
-and are not Verso docstrings. -/
+/-- What the loaded modules cite: the citations of entries of the BibTeX file, the
+cross-reference tags, each with its module, and the docstrings that have the text of a `{cite}`
+role and are not Verso docstrings. -/
 structure Citations where
-  roles : Array Role := #[]
+  bib : Array BibCitation := #[]
   tags : Array (String × Mathlib.CrossRef.Tag) := #[]
   unread : Array String := #[]
 
 /-- The citations of the imported modules whose first name component is one of `roots`, in the
-order of the modules. -/
-def citations (env : Environment) (roots : List Name) : Citations := Id.run do
-  let mut roles : Array Role := #[]
+order of the modules, where `bib` has the entries of the BibTeX file. A docstring's citations of
+an entry are taken once for each text, and a `[key]` only when the same docstring, or another
+module docstring, does not cite the key with a text. -/
+def citations (env : Environment) (roots : List Name) (bib : Std.HashMap String BibEntry) :
+    Citations := Id.run do
+  let mut cited : Array BibCitation := #[]
   let mut tags := #[]
   let mut unread := #[]
   for module in env.header.moduleNames, idx in [0:env.header.moduleNames.size] do
     unless roots.contains module.getRoot do continue
     let name := module.toString
-    let mut found : Array Role := #[]
+    let mut found : Array BibCitation := #[]
+    -- Verso docstrings: the roles
     for snippet in (getVersoModuleDoc? env module).getD #[] do
       for (key, text) in
           snippet.text.flatMap blockCites ++ snippet.sections.flatMap (partCites ·.2.2) do
@@ -345,15 +385,26 @@ def citations (env : Environment) (roots : List Name) : Citations := Id.run do
     for (decl, doc) in versoDocStringExt.getModuleEntries (level := .server) env idx do
       for (key, text) in doc.text.flatMap blockCites ++ doc.subsections.flatMap partCites do
         found := found.push ⟨name, some (privateToUserName decl).toString, key, squash text⟩
-    for role in found do
-      unless roles.contains role do roles := roles.push role
+    -- other docstrings: the brackets
+    for doc in (getModuleDoc? env module).getD #[] do
+      if hasRoleText doc.doc then unread := unread.push s!"a module docstring of `{name}`"
+      for (key, text) in bracketCites bib doc.doc do
+        found := found.push ⟨name, none, key, text⟩
+    for (decl, doc) in docStringExt.getModuleEntries (level := .server) env idx do
+      let decl := (privateToUserName decl).toString
+      if hasRoleText doc then unread := unread.push s!"the docstring of `{decl}`"
+      for (key, text) in bracketCites bib doc do
+        found := found.push ⟨name, some decl, key, text⟩
+    let mut kept : Array BibCitation := #[]
+    for c in found do
+      if c.text.isEmpty &&
+          found.any (fun d => d.decl? == c.decl? && d.key == c.key && !d.text.isEmpty) then
+        continue
+      unless kept.contains c do kept := kept.push c
+    cited := cited ++ kept
     for tag in PersistentEnvExtension.getModuleEntries Mathlib.CrossRef.tagExt env idx do
       tags := tags.push (name, tag)
-    if ((getModuleDoc? env module).getD #[]).any (hasRoleText ·.doc) then
-      unread := unread.push s!"a module docstring of `{name}`"
-    for (decl, doc) in docStringExt.getModuleEntries (level := .server) env idx do
-      if hasRoleText doc then unread := unread.push s!"the docstring of `{privateToUserName decl}`"
-  return { roles, tags, unread }
+  return { bib := cited, tags, unread }
 
 /-! ### Annotations -/
 
@@ -381,37 +432,50 @@ def tagLine (repo commit module : String) (tag : Mathlib.CrossRef.Tag) : Line :=
   (id, decl, (annotation.mergeObj <| Json.mkObj <|
     opt "note" (some tag.comment |>.filter (!·.isEmpty))).compress)
 
-/-- The annotation of the role `r`, which cites the entry `e`. It is an error if the entry has a
-malformed identifier, or no address. -/
-def roleLine (repo commit : String) (e : BibEntry) (r : Role) : Except String Line := do
-  discard e.identifiers
-  let some (uri, version) := e.address
-    | throw s!"the entry `{e.key}` has no `url`, `doi`, `zbl`, `mrnumber` or arXiv `eprint`"
-  let id := if r.text.isEmpty then e.key else s!"{e.key}:{r.text}"
-  let subject := (json% { type : $(if uri.toLower.endsWith ".pdf" then "pdf" else "html"),
-    uri : $(uri), citation : $(e.csl) }).mergeObj <| Json.mkObj <|
-    opt "title" (some r.text |>.filter (!·.isEmpty)) ++ opt "version" version ++
-    if e.otherIdentifiers.isEmpty then [] else [("identifiers", Json.mkObj e.otherIdentifiers)]
-  return (id, r.decl?.getD r.module, (json% { id : $(id), subject : [$(subject)],
-    object : [$(leanEnd repo commit r.module r.decl?)] }).compress)
+/-- Where the work of the entry is, as the fields of a subject end: its address or, when it has
+none, its item on the bibliography page `page?`, which doc-gen4 gives the `id` `ref_` followed
+by the key. -/
+def BibEntry.whereabouts (e : BibEntry) (page? : Option String) : Option (List (String × Json)) :=
+  match e.address, page? with
+  | some (uri, version), _ =>
+    some <| [("type", toJson (if uri.toLower.endsWith ".pdf" then "pdf" else "html")),
+      ("uri", toJson uri)] ++ opt "version" version
+  | none, some page =>
+    some [("type", toJson "html"), ("uri", toJson page),
+      ("location", json% { fragment : $("ref_" ++ e.key) })]
+  | none, none => none
 
-/-- The annotations of the citations `c`, one JSON line each, sorted by `id`, then by declaration.
-Every problem with the roles and the BibTeX file `bibFile` is reported, and then nothing is
-exported. -/
-def annotations (c : Citations) (bibFile : System.FilePath) (repo commit : String) :
-    IO (Array String) := do
-  let bib ← if c.roles.isEmpty then pure #[] else readBib bibFile
+/-- The annotation of the citation `c` of the entry `e`. Its `id` is the key, and the text of the
+citation, which Mathlib writes freely, is its `title` as written: no place in the work is read
+from it. It is an error if the entry has a malformed identifier, or has no address when there is
+no bibliography page `page?`. -/
+def bibLine (repo commit : String) (page? : Option String) (e : BibEntry) (c : BibCitation) :
+    Except String Line := do
+  discard e.identifiers
+  let some whereabouts := e.whereabouts page?
+    | throw s!"the entry `{e.key}` has no `url`, `doi`, `zbl`, `mrnumber` or arXiv `eprint`, and \
+        there is no `--bibliography` page"
+  let subject := Json.mkObj <| whereabouts ++ [("citation", e.csl)] ++
+    opt "title" (some c.text |>.filter (!·.isEmpty)) ++
+    if e.otherIdentifiers.isEmpty then [] else [("identifiers", Json.mkObj e.otherIdentifiers)]
+  return (e.key, c.decl?.getD c.module, (json% { id : $(e.key), subject : [$(subject)],
+    object : [$(leanEnd repo commit c.module c.decl?)] }).compress)
+
+/-- The annotations of the citations `c`, one JSON line each, sorted by `id`, then by declaration,
+where `bib` has the entries of the BibTeX file `bibFile`. Every problem is reported, and then
+nothing is exported. -/
+def annotations (c : Citations) (bib : Std.HashMap String BibEntry) (bibFile : System.FilePath)
+    (page? : Option String) (repo commit : String) : Except String (Array String) := do
   let mut errors := c.unread.map (· ++ " has the text of a `{cite}` role, and is not a Verso \
     docstring, so the role is not read")
   let mut lines := c.tags.map fun (module, tag) => tagLine repo commit module tag
-  for r in c.roles do
-    match (bib.find? (·.key == r.key)).map (roleLine repo commit · r) with
-    | none => errors := errors.push s!"`{bibFile}` has no entry `{r.key}`, cited in {r.site}"
-    | some (.error msg) => errors := errors.push s!"{msg}, cited in {r.site}"
+  for b in c.bib do
+    match bib[b.key]?.map (bibLine repo commit page? · b) with
+    | none => errors := errors.push s!"`{bibFile}` has no entry `{b.key}`, cited in {b.site}"
+    | some (.error msg) => errors := errors.push msg
     | some (.ok line) => lines := lines.push line
   unless errors.isEmpty do
-    throw <| .userError <|
-      s!"cannot export the citations:{String.join (errors.toList.eraseDups.map ("\n  " ++ ·))}"
+    throw s!"cannot export the citations:{String.join (errors.toList.eraseDups.map ("\n  " ++ ·))}"
   -- a canonical order, by `id`, then declaration, keeps the exported file stable
   let sorted := lines.qsort fun a b =>
     (compare a.1 b.1 |>.then (compare a.2.1 b.2.1) |>.then (compare a.2.2 b.2.2)).isLT
@@ -425,11 +489,13 @@ structure Args where
   commit : String := ""
   out : System.FilePath := "citations.jsonl"
   bib : System.FilePath := "docs" / "references.bib"
+  bibliography : Option String := none
   modules : List Name := []
 
 /-- How to call `export_citations`. -/
 def usage : String :=
-  "usage: lake exe export_citations --repo URL --commit COMMIT [--out FILE] [--bib FILE] MODULE..."
+  "usage: lake exe export_citations --repo URL --commit COMMIT [--out FILE] [--bib FILE] " ++
+    "[--bibliography URL] MODULE..."
 
 /-- The command line `args`, read into `a`. -/
 def Args.parse (a : Args) : List String → Except String Args
@@ -437,6 +503,7 @@ def Args.parse (a : Args) : List String → Except String Args
   | "--commit" :: v :: rest => Args.parse { a with commit := v } rest
   | "--out" :: v :: rest => Args.parse { a with out := v } rest
   | "--bib" :: v :: rest => Args.parse { a with bib := v } rest
+  | "--bibliography" :: v :: rest => Args.parse { a with bibliography := some v } rest
   | arg :: rest =>
     if arg.startsWith "-" then throw s!"unknown option, or one without a value: `{arg}`"
     else Args.parse { a with modules := a.modules ++ [arg.toName] } rest
@@ -452,8 +519,11 @@ def main (args : List String) : IO UInt32 := do
     if a.repo.isEmpty || a.commit.isEmpty || a.modules.isEmpty then
       throw <| .userError usage
     initSearchPath (← findSysroot)
+    let entries ← if ← a.bib.pathExists then readBib a.bib else pure #[]
+    let bib : Std.HashMap String BibEntry := entries.foldl (fun bib e => bib.insert e.key e) {}
     let env ← importModules (a.modules.toArray.map ({ module := · })) {}
-    let lines ← annotations (citations env (a.modules.map Name.getRoot)) a.bib a.repo a.commit
+    let lines ← IO.ofExcept <| annotations (citations env (a.modules.map Name.getRoot) bib) bib
+      a.bib a.bibliography a.repo a.commit
     IO.FS.writeFile a.out (String.join (lines.toList.map (· ++ "\n")))
     IO.println s!"Wrote {lines.size} Literature Links annotations to {a.out}"
     return 0
