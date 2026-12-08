@@ -197,11 +197,16 @@ lemma setLIntegral_compProd [SFinite μ] [IsSFiniteKernel κ]
 
 end Integral
 
+/-- The composition-product as a `bind`. -/
+lemma compProd_eq_bind_prodMk (μ : Measure α) [SFinite μ] (κ : Kernel α β) [IsSFiniteKernel κ] :
+    μ ⊗ₘ κ = μ.bind fun a ↦ (κ a).map (Prod.mk a) := by
+  ext s hs
+  rw [compProd_apply hs, Measure.bind_apply hs Kernel.measurable_map_prodMk_left.aemeasurable]
+  simp [Measure.map_apply measurable_prodMk_left hs]
+
 lemma dirac_compProd (a : α) [IsSFiniteKernel κ] :
     Measure.dirac a ⊗ₘ κ = (κ a).map (Prod.mk a) := by
-  ext s hs
-  rw [compProd_apply hs, lintegral_dirac' _ (Kernel.measurable_kernel_prodMk_left hs),
-    Measure.map_apply measurable_prodMk_left hs]
+  rw [compProd_eq_bind_prodMk, Measure.dirac_bind Kernel.measurable_map_prodMk_left]
 
 lemma dirac_compProd_apply₀ {a : α} [IsSFiniteKernel κ] {s : Set (α × β)}
     (hs : NullMeasurableSet s (Measure.dirac a ⊗ₘ κ)) :
