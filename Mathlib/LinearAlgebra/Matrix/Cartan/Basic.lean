@@ -860,6 +860,7 @@ lemma reindex_addLeaf'_eq_addLeaf :
   induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
     simp [single_apply, eq_comm, addLeaf']
 
+@[simp]
 lemma addLeaf_transpose : (addLeaf M k a b)ᵀ = addLeaf Mᵀ k b a := by
   ext i j
   induction i using Fin.lastCases <;> induction j using Fin.lastCases <;> simp
