@@ -109,14 +109,17 @@ lemma supportDim_quotSMulTop_succ_le_of_isSMulRegular {x : R} (reg : IsSMulRegul
   exact reg.notMem_of_mem_minimalPrimes hp
 
 omit [IsNoetherianRing R] in
-lemma supportDim_quotient_add_length_le_of_isRegular (rs : List R) (reg : IsRegular M rs) :
+/-- If `r₁, …, rₙ` is a weakly regular sequence on a finite module `M`, then
+  `dim M/(r₁, …, rₙ)M + n ≤ dim M`. -/
+lemma supportDim_quotient_add_length_le_of_isWeaklyRegular (rs : List R)
+    (reg : IsWeaklyRegular M rs) :
     supportDim R (M ⧸ ofList rs • (⊤ : Submodule R M)) + rs.length ≤ supportDim R M := by
   induction rs generalizing M with
   | nil =>
     rw [ofList_nil, Submodule.bot_smul]
     simpa using le_of_eq (supportDim_eq_of_equiv (Submodule.quotEquivOfEqBot ⊥ rfl))
   | cons x rs' ih =>
-    simp only [isRegular_cons_iff] at reg
+    rw [isWeaklyRegular_cons_iff] at reg
     apply le_trans _ (supportDim_quotSMulTop_succ_le_of_isSMulRegular reg.1)
     simpa [supportDim_eq_of_equiv (Submodule.quotOfListConsSMulTopEquivQuotSMulTopInner M x _),
       ← add_assoc, ENat.WithBot.add_le_add_one_right_iff] using ih reg.2
