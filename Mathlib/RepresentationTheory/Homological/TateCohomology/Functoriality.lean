@@ -52,7 +52,7 @@ noncomputable def cochainsMap {M : Rep R G} {N : Rep R H} (e : G ≃* H) (φ : M
     funLeft_apply, Representation.norm, hom_comm_apply φ _ m] using
     Finset.sum_equiv e.symm (by simp) (by simp)
 
-lemma cochainsMap_congr {M : Rep R G} {N : Rep R H} (e1 e2 : G ≃* H) {φ : M ⟶ res e1 N}
+lemma cochainsMap_congr {M : Rep R G} {N : Rep R H} {e1 e2 : G ≃* H} {φ : M ⟶ res e1 N}
     {ψ : M ⟶ res e2 N} (he : e1 = e2) (h : φ.hom.toLinearMap = ψ.hom.toLinearMap) :
     cochainsMap e1 φ = cochainsMap e2 ψ := by
   subst he
@@ -102,9 +102,7 @@ lemma map_id {M : Rep R G} (n : ℤ) :
 lemma map_congr {M : Rep R G} {N : Rep R H} {e1 e2 : G ≃* H} (he : e1 = e2) {φ : M ⟶ res e1 N}
     {ψ : M ⟶ res e2 N} (h : φ.hom.toLinearMap = ψ.hom.toLinearMap) (n : ℤ) :
     map e1 φ n = map e2 ψ n := by
-  subst he
-  congr
-  simp [Rep.hom_ext_iff, Representation.IntertwiningMap.ext_iff, h]
+  rw [map, map, cochainsMap_congr he h]
 
 /-- The isomorphism `tateCohomology M n ≅ tateCohomology N n` induced by a group isomorphism
 `e : G ≃* H` and a linear equivalence `e' : M.V ≃ₗ[R] N.V` compatible with the actions via `e`. -/
