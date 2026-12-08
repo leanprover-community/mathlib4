@@ -238,20 +238,12 @@ namespace IsDedekindDomain
 
 variable (R) [IsDedekindDomain R]
 
-/-- If `S` is the empty set, then the `S`-units are the units of `R`. -/
-@[simp] lemma unit_empty :
+lemma unit_empty :
     (∅ : Set (HeightOneSpectrum R)).unit K = (Units.map (algebraMap R K).toMonoidHom).range := by
-  ext x
-  rw [MonoidHom.mem_range]
-  refine ⟨fun hx ↦ ?_, ?_⟩
-  · have h {y : Kˣ} (hy : y ∈ (∅ : Set (HeightOneSpectrum R)).unit K) :
-        (y : K) ∈ (algebraMap R K).range :=
-      HeightOneSpectrum.mem_integers_of_valuation_le_one K _ fun v ↦ (hy v (Set.notMem_empty v)).le
-    obtain ⟨a, ha⟩ := h hx
-    obtain ⟨b, hb⟩ := h (inv_mem hx)
-    exact ⟨.mkOfMulEqOne a b <| FaithfulSMul.algebraMap_injective R K <| by simp [ha, hb],
-      Units.ext ha⟩
-  · rintro ⟨u, rfl⟩ v -
-    simpa using v.asIdeal.notMem_of_isUnit u.isUnit
+  ext
+  refine ⟨fun hx ↦ ?_, fun ⟨u, hu⟩ v ↦ hu ▸ by simp [v.asIdeal.notMem_of_isUnit u.isUnit]⟩
+  obtain ⟨a, ha⟩ := HeightOneSpectrum.mem_integers_of_valuation_le_one K _ (hx · id |>.le)
+  obtain ⟨b, hb⟩ := HeightOneSpectrum.mem_integers_of_valuation_le_one K _ (inv_mem hx · id |>.le)
+  exact ⟨.mkOfMulEqOne a b <| FaithfulSMul.algebraMap_injective R K <| by simp_all, Units.ext ha⟩
 
 end IsDedekindDomain

@@ -59,11 +59,8 @@ def unitValuation : S.unit K →* S → Multiplicative ℤ :=
 theorem ker_unitValuation :
     (S.unitValuation K).ker = ((∅ : Set (HeightOneSpectrum R)).unit K).subgroupOf (S.unit K) := by
   ext x
-  simp only [MonoidHom.mem_ker, funext_iff, Pi.one_apply, unitValuation_apply,
-    HeightOneSpectrum.valuationOfNeZero_eq_iff, WithZero.coe_one, Subgroup.mem_subgroupOf,
-    Subtype.forall]
-  exact ⟨fun h v _ ↦ (em (v ∈ S)).elim (h v) (S.unit_valuation_eq_one K x),
-    fun h v _ ↦ h v (notMem_empty v)⟩
+  simpa [funext_iff, HeightOneSpectrum.valuationOfNeZero_eq_iff] using
+    ⟨fun h v _ ↦ (em _).elim (h v) (S.unit_valuation_eq_one K x), fun h v _ ↦ h v id⟩
 
 variable {S K} in
 /-- The `S`-units are finitely generated when the units are and `S` is finite.
