@@ -819,7 +819,7 @@ namespace CartanMatrix
 
 open Matrix
 
-/-- Given an `n × n` matrix `M`, this builds a an `n + 1` × `n + 1` block matrix with `M` in the
+/-- Given an `n × n` matrix `M`, this builds a an `(n + 1) × (n + 1)` block matrix with `M` in the
 top-left block, `!![2]` in the `1 x 1` bottom-right block, and singleton vectors in the
 `1 × (n + 1)` and `(n + 1) × 1` blocks, with prescibed non-zero values.
 
