@@ -5,8 +5,8 @@ Authors: Etienne Marion
 -/
 module
 
-public import Mathlib.Data.Fintype.Option
 public import Mathlib.Algebra.Group.WithOne.Defs
+public import Mathlib.Data.Fintype.Option
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
