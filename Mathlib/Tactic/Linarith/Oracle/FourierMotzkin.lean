@@ -90,6 +90,7 @@ The *historical set* `PComp.history` stores the labels of expressions
 that were used in deriving the current `PComp`.
 Variables are also indexed by natural numbers. The sets `PComp.effective`, `PComp.implicit`,
 and `PComp.vars` contain variable indices.
+
 * `PComp.vars` contains the variables that appear in any inequality in the historical set.
 * `PComp.effective` contains the variables that have been effectively eliminated from `PComp`.
   A variable `n` is said to be *effectively eliminated* in `p : PComp` if the elimination of `n`

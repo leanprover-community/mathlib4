@@ -13,6 +13,7 @@ import Mathlib.Data.List.Lex
 # Shortlex ordering of lists.
 
 Given a relation `r` on `α`, the shortlex order on `List α` is defined by `L < M` iff
+
 * `L.length < M.length`
 * `L.length = M.length` and `L < M` under the lexicographic ordering over `r` on lists
 

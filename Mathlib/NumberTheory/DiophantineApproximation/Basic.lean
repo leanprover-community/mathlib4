@@ -27,6 +27,7 @@ then $x/y$ must be a convergent of the continued fraction expansion of $\xi$.
 ## Main statements
 
 The main results are four variants of Dirichlet's approximation theorem:
+
 * `Real.exists_int_int_abs_mul_sub_le`, which states that for all real `ξ` and natural `0 < n`,
   there are integers `j` and `k` with `0 < k ≤ n` and `|k*ξ - j| ≤ 1/(n+1)`,
 * `Real.exists_nat_abs_mul_sub_round_le`, which replaces `j` by `round(k*ξ)` and uses

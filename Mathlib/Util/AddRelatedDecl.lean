@@ -82,6 +82,7 @@ and has been factored out to avoid code duplication.
 Feel free to add features as needed for other applications.
 
 This helper:
+
 * throws an error if a declaration named `tgt` already exists
   (in the current module or in an imported one),
 * calls `addDeclarationRangesFromSyntax`, so jump-to-definition works,

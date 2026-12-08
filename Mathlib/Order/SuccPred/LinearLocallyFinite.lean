@@ -18,6 +18,7 @@ import Mathlib.Logic.Encodable.Basic
 # Linear locally finite orders
 
 We prove that a `LinearOrder` which is a `LocallyFiniteOrder` also verifies
+
 * `SuccOrder`
 * `PredOrder`
 * `IsSuccArchimedean`

@@ -111,6 +111,7 @@ and can be found in the `Tactic.ToAdditive.GuessName` file. If you introduce a n
 should be translated by `to_additive` you should add the translation to this dictionary.
 
 In the `mul_comm'` example above, `to_additive` maps:
+
 * `mul_comm'` to `add_comm'`,
 * `CommSemigroup` to `AddCommSemigroup`,
 * `x * y` to `x + y` and `y * x` to `y + x`, and

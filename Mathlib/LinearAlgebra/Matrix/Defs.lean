@@ -102,6 +102,7 @@ theorem of_symm_apply (f : Matrix m n α) (i j) : of.symm f i j = f i j :=
 /-- `M.map f` is the matrix obtained by applying `f` to each entry of the matrix `M`.
 
 This is available in bundled forms as:
+
 * `AddMonoidHom.mapMatrix`
 * `LinearMap.mapMatrix`
 * `LinearMap.mapMatrixLinear`
@@ -144,6 +145,7 @@ theorem map_involutive {f : α → α} (hf : Function.Involutive f) :
 /-- The transpose of a matrix.
 
 This is available in bundled forms as:
+
 * `Matrix.transposeAddEquiv`
 * `Matrix.transposeLinearEquiv`
 * `Matrix.transposeRingEquiv`
@@ -516,6 +518,7 @@ theorem submatrix_injective {r : l → m} {c : o → n} (hr : r.Surjective) (hc 
 equivalence.
 
 This is available in bundled forms as:
+
 * `Matrix.reindexAddEquiv`
 * `Matrix.reindexLinearEquiv`
 * `Matrix.reindexRingEquiv`
@@ -601,6 +604,7 @@ such as in expressions like `Set.Injective A.row` and `Set.range A.row`.
 this is now called `Matrix.replicateRow`)
 
 This is available in bundled forms as:
+
 * `Matrix.rowEquiv`
 * `Matrix.rowAddEquiv`
 * `Matrix.rowLinearEquiv`

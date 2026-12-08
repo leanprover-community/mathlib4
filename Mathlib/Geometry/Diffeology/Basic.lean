@@ -127,6 +127,7 @@ possible to extend this to all normed spaces though in the future.
 Much of the basic theory of diffeological spaces has already been formalised at
 https://github.com/peabrainiac/lean-orbifolds and just needs to be upstreamed. However, some TODOs
 that haven't been formalised at all yet and only depend on the material here are:
+
 * Generalise `NormedSpace.toDiffeology` to infinite-dimensional normed spaces. The hard part of this
   is showing that the D-topology of any normed space is just its usual topology, as is needed to
   make that equality definitional. On paper, this is relatively straightforward:

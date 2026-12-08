@@ -13,6 +13,7 @@ public import Mathlib.Tactic.Linter.Header  -- shake: keep
 # The `whitespace` linter
 
 The `whitespace` linter emits a warning if
+
 * either a command does not start at the beginning of a line;
 * or the "hypotheses segment" of a declaration does not coincide with its pretty-printed version.
 -/
@@ -25,6 +26,7 @@ namespace Mathlib.Linter
 
 /--
 The `whitespace` linter emits a warning if
+
 * either a command does not start at the beginning of a line;
 * or the "hypotheses segment" of a declaration does not coincide with its pretty-printed version.
 

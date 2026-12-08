@@ -15,6 +15,7 @@ public import Mathlib.Order.Sigma.Lex
 # Orders on a sigma type
 
 This file defines two orders on a sigma type:
+
 * The disjoint sum of orders. `a` is less `b` iff `a` and `b` are in the same summand and `a` is
   less than `b` there.
 * The lexicographical order. `a` is less than `b` if its summand is strictly less than the summand

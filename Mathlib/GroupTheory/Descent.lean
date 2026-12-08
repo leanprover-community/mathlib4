@@ -157,6 +157,7 @@ theorem CommGroup.fg_of_descent' {G : Type*} [CommGroup G] {h : G → ℝ} {C : 
 
 /--
 If `M` is a monoid and `n : ℕ`, `h : M → ℝ` satisfy
+
 * for all `M : G`, `h (x ^ n) ≥ b * h x - c₀`,
 * for all `B : ℝ`, there are only finitely many `x : M` such that `h x ≤ B`,
 
@@ -183,6 +184,7 @@ theorem Monoid.finite_set_isOfFiniteOrder_of_descent {M : Type*} [Monoid M] {n :
 
 /--
 If `G` is a commutative group and `n : ℕ`, `h : G → ℝ` satisfy
+
 * for all `x : G`, `h (x ^ n) ≥ b * h x - c₀`,
 * for all `B : ℝ`, there are only finitely many `x : G` such that `h x ≤ B`,
 
@@ -200,6 +202,7 @@ theorem CommGroup.finite_torsion_of_descent {G : Type*} [CommGroup G] {n : ℕ} 
 
 /--
 If `G` is a commutative group and `n : ℕ`, `h : G → ℝ` satisfy
+
 * there is `C : ℝ` such that for all `x y : G`, `|h (x * y) + h(x / y) - 2 * (h x + h y)| ≤ C`,
 * for all `B : ℝ`, there are only finitely many `x : G` such that `h x ≤ B`,
 

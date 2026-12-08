@@ -23,6 +23,7 @@ We define
   with notation `f _* ℱ` for `ℱ : X.Presheaf C`.
 
 and for `ℱ : X.Presheaf C` provide the natural isomorphisms
+
 * `TopCat.Presheaf.Pushforward.id : (𝟙 X) _* ℱ ≅ ℱ`,
 * `TopCat.Presheaf.Pushforward.comp : (f ≫ g) _* ℱ ≅ g _* (f _* ℱ)`,
 

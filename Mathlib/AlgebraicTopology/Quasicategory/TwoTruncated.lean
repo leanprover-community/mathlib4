@@ -42,6 +42,7 @@ open Edge CompStruct
 
 /--
 A 2-truncated quasicategory is a 2-truncated simplicial set with the properties:
+
 * (2, 1)-filling: given two consecutive `Edge`s `e₀₁` and `e₁₂`, there exists a `CompStruct`
   with (0, 1)-edge `e₀₁` and (0, 2)-edge `e₁₂`.
 * (3, 1)-filling: given three `CompStruct`s `f₃`, `f₀` and `f₂` which form a (3, 1)-horn,

@@ -561,6 +561,7 @@ section IndepSet
 /-! ### Independence of measurable sets
 
 We prove the following equivalences on `IndepSet`, for measurable sets `s, t`.
+
 * `IndepSet s t μ ↔ μ (s ∩ t) = μ s * μ t`,
 * `IndepSet s t μ ↔ IndepSets {s} {t} μ`.
 -/

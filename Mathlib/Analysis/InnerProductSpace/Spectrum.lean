@@ -20,6 +20,7 @@ This file covers the spectral theory of self-adjoint operators on an inner produ
 
 The first part of the file covers general properties, true without any condition on boundedness or
 compactness of the operator or finite-dimensionality of the underlying space, notably:
+
 * `LinearMap.IsSymmetric.conj_eigenvalue_eq_self`: the eigenvalues are real
 * `LinearMap.IsSymmetric.orthogonalFamily_eigenspaces`: the eigenspaces are orthogonal
 * `LinearMap.IsSymmetric.orthogonalComplement_iSup_eigenspaces`: the restriction of the operator to
@@ -52,6 +53,7 @@ These are forms of the *diagonalization theorem* for self-adjoint operators on f
 inner product spaces.
 
 The third part of the file covers properties of compact self-adjoint operators:
+
 * `orthogonalComplement_iSup_eigenspaces_eq_bot`: the eigenspaces of a compact self-adjoint operator
   have trivial orthogonal complement.
 * `finite_dimensional_eigenspace`: the eigenspaces of a compact self-adjoint operator are

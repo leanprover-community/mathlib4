@@ -41,6 +41,7 @@ Using these, we define three (scoped) `CategoryStruct` instances on `B ⥤ᴸ C`
 transformations respectively.
 
 We also provide API for going between lax transformations and strong transformations:
+
 * `LaxTrans.StrongCore η`: a structure on a lax transformation between lax functors that
   promotes it to a strong transformation.
 * `StrongTrans.mkOfLax η η'`: given a lax transformation `η` such that each component
@@ -314,6 +315,7 @@ end OplaxTrans
 that is "natural up to 2-isomorphisms".
 
 More precisely, it consists of the following:
+
 * a 1-morphism `η.app a : F.obj a ⟶ G.obj a` for each object `a : B`.
 * a 2-isomorphism `η.naturality f : app a ≫ G.map f ≅ F.map f ≫ app b` for each 1-morphism
   `f : a ⟶ b`.

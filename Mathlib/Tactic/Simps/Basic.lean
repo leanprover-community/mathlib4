@@ -46,6 +46,7 @@ There are three attributes being defined here
 ## Changes w.r.t. Lean 3
 
 There are some small changes in the attribute. None of them should have great effects
+
 * The attribute will now raise an error if it tries to generate a lemma when there already exists
   a lemma with that name (in Lean 3 it would generate a different unique name)
 * `transparency.none` has been replaced by `TransparencyMode.reducible`
@@ -415,6 +416,7 @@ instance : ToMessageData ProjectionData where toMessageData
 /--
 The `Simps.structureExt` environment extension specifies the preferred projections of the given
 structure, used by the `@[simps]` attribute.
+
 - You can generate this with the command `initialize_simps_projections`.
 - If not generated, the `@[simps]` attribute will generate this automatically.
 - To change the default value, see Note [custom simps projection].
@@ -778,6 +780,7 @@ extension instead. See the documentation for this extension for the data this ta
 
 The returned universe levels are the universe levels of the structure. For the projections there
 are three cases
+
 * If the declaration `{StructureName}.Simps.{projectionName}` has been declared, then the value
   of this declaration is used (after checking that it is definitionally equal to the actual
   projection). If you rename the projection name, the declaration should have the *new* projection

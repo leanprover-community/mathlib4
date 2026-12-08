@@ -153,6 +153,7 @@ that, modulo `upperCentralSeries G n`, belong to the center of the quotient
 `G ⧸ upperCentralSeries G n`.
 
 In particular, the identities
+
 * `upperCentralSeries G 0 = ⊥` (`upperCentralSeries_zero`);
 * `upperCentralSeries G 1 = center G` (`upperCentralSeries_one`);
 

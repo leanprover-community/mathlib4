@@ -204,6 +204,7 @@ The `declName` is mostly for printing information, but is not used essentially b
 It returns the pair `(temp file name, file without the commands that generated the declarations)`.
 
 In the course of doing so, the function creates a temporary file from `fname`, by
+
 * adding the import `Mathlib.Tactic.Linter.CommandRanges` and
 * setting the `linter.commandRanges` option to `true`.
 

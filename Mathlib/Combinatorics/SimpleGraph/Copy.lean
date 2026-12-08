@@ -25,6 +25,7 @@ equivalent to saying that there is a graph embedding `G ↪ H`.
 ## Main declarations
 
 Containment:
+
 * `SimpleGraph.Copy G H` is the type of copies of `G` in `H`, implemented as the subtype of
   *injective* homomorphisms.
 * `SimpleGraph.IsContained G H`, `G ⊑ H` is the relation that `H` contains a copy of `G`, that

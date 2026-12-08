@@ -35,6 +35,7 @@ The following pointwise `Is*Apply` typeclasses are available:
 We allow the above even for dependent function-like types `DFunLike F α β`.
 
 But for endomorphism-like objects, we allow only `FunLike F α α`, and we have the addition classes:
+
 * `IsOneApplyEqSelf`: `1 x = x`
 * `IsMulApplyEqComp`: `(f * g) x = f (g x)`
 * `IsNatCastApplyEqSMul`, `IsIntCastApplyEqSMul`: `(n : F) x = n • x` for `n : ℕ` and `n : ℤ`,

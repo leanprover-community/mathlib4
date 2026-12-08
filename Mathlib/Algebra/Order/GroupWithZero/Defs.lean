@@ -71,6 +71,7 @@ by the current implications, please bring it up on Zulip!
 ## Notation
 
 The following is local notation in this file:
+
 * `α≥0`: `{x : α // 0 ≤ x}`
 * `α>0`: `{x : α // 0 < x}`
 

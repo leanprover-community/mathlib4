@@ -38,6 +38,7 @@ has smooth partitions of unity.
   each `x ∈ U`
 
 Suppose `{sᵢ}` is a local frame on `U`, and `hs : IsLocalFrameOn s U`.
+
 * `IsLocalFrameOn.toBasisAt hs`: for each `x ∈ U`, the vectors `sᵢ x` form a basis of `F`
 * `IsLocalFrameOn.coeff hs` describes the coefficient of sections of `V` w.r.t. `{sᵢ}`.
   `hs.coeff i` is a family of fiberwise linear maps `Π x, V x →ₗ[𝕜] 𝕜`.
@@ -124,6 +125,7 @@ variable {ι : Type*} {s s' : ι → (x : M) → V x} {u u' : Set M} {x : M} {n 
 variable (I F n) in
 /--
 A family of sections `s i` of `V → M` is called a **C^k local frame** on a set `U ⊆ M` iff
+
 - the section values `s i x` form a basis for each `x ∈ U`,
 - each section `s i` is `C^k` on `U`.
 -/

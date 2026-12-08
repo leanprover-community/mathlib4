@@ -18,6 +18,7 @@ import Mathlib.Algebra.Order.GroupWithZero.Action.Synonym
 # Monotonicity of scalar multiplication by positive elements
 
 This file defines typeclasses to reason about monotonicity of the operations
+
 * `b ↦ a • b`, "left scalar multiplication"
 * `a ↦ a • b`, "right scalar multiplication"
 
@@ -35,12 +36,14 @@ multiplication. Note however that we do not use lawfulness of this action in mos
 `•` should be considered here as a mostly arbitrary function `α → β → β`.
 
 We use the following four typeclasses to reason about left scalar multiplication (`b ↦ a • b`):
+
 * `PosSMulMono`: If `a ≥ 0`, then `b₁ ≤ b₂` implies `a • b₁ ≤ a • b₂`.
 * `PosSMulStrictMono`: If `a > 0`, then `b₁ < b₂` implies `a • b₁ < a • b₂`.
 * `PosSMulReflectLT`: If `a ≥ 0`, then `a • b₁ < a • b₂` implies `b₁ < b₂`.
 * `PosSMulReflectLE`: If `a > 0`, then `a • b₁ ≤ a • b₂` implies `b₁ ≤ b₂`.
 
 We use the following four typeclasses to reason about right scalar multiplication (`a ↦ a • b`):
+
 * `SMulPosMono`: If `b ≥ 0`, then `a₁ ≤ a₂` implies `a₁ • b ≤ a₂ • b`.
 * `SMulPosStrictMono`: If `b > 0`, then `a₁ < a₂` implies `a₁ • b < a₂ • b`.
 * `SMulPosReflectLT`: If `b ≥ 0`, then `a₁ • b < a₂ • b` implies `a₁ < a₂`.
@@ -50,6 +53,7 @@ Furthermore, in a *module*, i.e. a group acted on by a ring, `PosSMulMono` and `
 equivalent (they are both the same as `∀ r ≥ 0, ∀ m ≥ 0, 0 ≤ r • m`),
 and similarly for `PosSMulStrictMono` and `SMulPosStrictMono`.
 To avoid dangerous instances going both, we have the extra two typeclasses:
+
 * `IsOrderedModule`: Conjunction of `PosSMulMono` and `SMulPosMono`
 * `IsStrictOrderedModule`: Conjunction of `PosSMulStrictMono` and `SMulPosStrictMono`.
 

@@ -44,6 +44,7 @@ We have the following inequalities between covering and packing numbers:
 
 The covering number is not monotone for set inclusion (because the cover must be contained
 in the set), but we have the following inequality:
+
 * `coveringNumber_subset_le`: if `A ⊆ B`, then `coveringNumber ε A ≤ coveringNumber (ε / 2) B`.
 
 ## References

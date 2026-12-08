@@ -13,6 +13,7 @@ public import Mathlib.Order.RelClasses
 # Lexicographic ordering of lists.
 
 The lexicographic order on `List α` is defined by `L < M` iff
+
 * `[] < (a :: L)` for any `a` and `L`,
 * `(a :: L) < (b :: M)` where `a < b`, or
 * `(a :: L) < (a :: M)` where `L < M`.

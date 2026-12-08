@@ -14,6 +14,7 @@ In a category with zero morphisms, the kernel of a morphism `f : X ⟶ Y` is
 the equalizer of `f` and `0 : X ⟶ Y`. (Similarly the cokernel is the coequalizer.)
 
 The basic definitions are
+
 * `kernel : (X ⟶ Y) → C`
 
 * `kernel.ι : kernel f ⟶ X`

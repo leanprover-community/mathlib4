@@ -13,6 +13,7 @@ public import Mathlib.CategoryTheory.NatIso
 In this file we define typeclass for bicategories.
 
 A bicategory `B` consists of
+
 * objects `a : B`,
 * 1-morphisms `f : a ⟶ b` between objects `a b : B`, and
 * 2-morphisms `η : f ⟶ g` between 1-morphisms `f g : a ⟶ b` between objects `a b : B`.

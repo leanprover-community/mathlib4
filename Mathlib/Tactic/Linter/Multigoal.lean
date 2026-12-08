@@ -60,6 +60,7 @@ namespace Style.multiGoal
 /-- The `SyntaxNodeKind`s in `exclusions` correspond to tactics that the linter allows,
 even though there are multiple active goals.
 Reasons for admitting a kind in `exclusions` include
+
 * the tactic focuses on one goal, e.g. `·`, `focus`, `on_goal i =>`, ...;
 * the tactic is reordering the goals, e.g. `swap`, `rotate_left`, ...;
 * parentheses `(...)`;
@@ -111,6 +112,7 @@ abbrev exclusions : Std.HashSet SyntaxNodeKind := .ofArray #[
 /-- The `SyntaxNodeKind`s in `ignoreBranch` correspond to tactics that disable the linter from
 their first application until the corresponding proof branch is closed.
 Reasons for ignoring these tactics include
+
 * the tactics are *intended* to act on multiple goals, e.g. `repeat`, `any_goals`, `all_goals`, ...
 
 There is some overlap in scope between `exclusions` and `ignoreBranch`.
@@ -133,6 +135,7 @@ abbrev ignoreBranch : Std.HashSet SyntaxNodeKind := .ofArray #[
 
 /-- `getManyGoals t` returns the syntax nodes of the `InfoTree` `t` corresponding to tactic calls
 which
+
 * leave at least one goal that was present before it ran
   (with the exception of tactics that leave the sole goal unchanged);
 * are not excluded through `exclusions` or `ignoreBranch`;

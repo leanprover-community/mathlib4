@@ -15,6 +15,7 @@ public import Mathlib.Tactic.Polynomial.Core
 
 An extensible tactic for proving equality of polynomial expressions implemented using `algebra`.
 To add support for a new polynomial-like type, one needs to do three things:
+
 * Implement a polynomial extension that lets `polynomial` infer the base ring from the algebraic
   type. For example:
   ```

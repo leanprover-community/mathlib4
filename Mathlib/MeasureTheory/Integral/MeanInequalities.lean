@@ -47,6 +47,7 @@ section LIntegral
 We prove `∫ (f * g) ∂μ ≤ (∫ f^p ∂μ) ^ (1/p) * (∫ g^q ∂μ) ^ (1/q)` for `p`, `q`
 conjugate real exponents and `α → (E)NNReal` functions in several cases, the first two being useful
 only to prove the more general results:
+
 * `ENNReal.lintegral_mul_le_one_of_lintegral_rpow_eq_one`: `ℝ≥0∞` functions for which the
     integrals on the right are equal to `1`,
 * `ENNReal.lintegral_mul_le_Lp_mul_Lq_of_ne_zero_of_ne_top`: `ℝ≥0∞` functions for which the

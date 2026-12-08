@@ -101,7 +101,7 @@ instance (priority := 100) toNonUnitalRingHomClass [NonUnitalNonAssocSemiring R]
     [NonUnitalNonAssocSemiring S] [RingEquivClass F R S] : NonUnitalRingHomClass F R S where
 
 /-- Turn an element of a type `F` satisfying `RingEquivClass F α β` into an actual `RingEquiv`. -/
-def _root_.RingEquiv.ofClass [Mul α] [Add α] [Mul β] [Add β]
+protected def _root_.RingEquiv.ofClass [Mul α] [Add α] [Mul β] [Add β]
     [EquivLike F α β] [RingEquivClass F α β] (f : F) :
     α ≃+* β :=
   { (f : α ≃* β), (f : α ≃+ β) with }
@@ -136,7 +136,7 @@ instance : RingEquivClass (R ≃+* S) R S where
 
 @[simp]
 protected theorem coe_ofClass {F : Type*} [EquivLike F R S] [RingEquivClass F R S] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(RingEquiv.ofClass f) = f := rfl
 
 /-- Two ring isomorphisms agree if they are defined by the same underlying function. -/
 @[ext]
