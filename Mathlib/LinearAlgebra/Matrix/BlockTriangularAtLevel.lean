@@ -5,27 +5,25 @@ Authors: Janos Wolosz
 -/
 module
 
-public import Mathlib.Data.Nat.Cast.Order.Basic
 public import Mathlib.LinearAlgebra.Matrix.Block
-public import Mathlib.Order.SuccPred.Int
 
 /-!
-# Triangular matrices at a specified level
+# Block triangular matrices at a given level
 
-`Matrix.BlockTriangularAtLevel M b k` says that `M i j = 0` whenever `b j < b i + k`.
-The level `k` is a natural number. Level zero recovers `Matrix.BlockTriangular`; level one
-recovers `Matrix.StrictBlockTriangular` when the successor of a block label is given by
-addition of one.
-Higher levels measure additive separation of block labels, so their meaning depends on the labels,
-not just their order.
+The motivating case is an upper triangular matrix whose first `k` diagonals on or above the main
+diagonal vanish. This file extends this condition to block triangular matrices.
 
-The basic API follows `Mathlib.LinearAlgebra.Matrix.Block`.
+`Matrix.BlockTriangularAtLevel M b k` says that `M i j = 0` whenever `b j < b i + k`, where `b`
+labels the blocks and `k` is a natural number. The level-zero and level-one characterizations
+recover `Matrix.BlockTriangular` and `Matrix.StrictBlockTriangular`, respectively.
+
+The API follows `Mathlib.LinearAlgebra.Matrix.Block`.
 
 ## Main definitions
 
 * `Matrix.BlockTriangularAtLevel`: block triangularity with a specified additive separation.
-* `Matrix.IsUpperTriangularAtLevel` and `Matrix.IsLowerTriangularAtLevel`: the specializations
-  to additive row and column indices.
+* `Matrix.IsUpperTriangularAtLevel` and `Matrix.IsLowerTriangularAtLevel`: the upper and lower
+  triangular specializations of `Matrix.BlockTriangularAtLevel`.
 
 ## Main results
 
@@ -116,11 +114,6 @@ instance decidableBlockTriangularAtLevel [DecidableEq R] [Fintype m] [DecidableL
   decidable_of_iff (∀ ij : m × m, b ij.2 < b ij.1 + (k : α) → M ij.1 ij.2 = 0)
     ⟨fun h i j hij => h (i, j) hij, fun h _ hij => h hij⟩
 
-@[simp]
-theorem blockTriangularAtLevel_zero_iff :
-    M.BlockTriangularAtLevel b 0 ↔ M.BlockTriangular b := by
-  simp only [BlockTriangularAtLevel, Nat.cast_zero, add_zero, BlockTriangular]
-
 end Zero
 
 protected theorem BlockTriangularAtLevel.neg [NegZeroClass R]
@@ -188,6 +181,17 @@ protected lemma BlockTriangularAtLevel.comp [Zero R] {M : Matrix m m (Matrix n n
 
 end LT
 
+@[simp]
+theorem blockTriangularAtLevel_zero_iff [LT α] [AddMonoidWithOne α] [Zero R] :
+    M.BlockTriangularAtLevel b 0 ↔ M.BlockTriangular b := by
+  simp only [BlockTriangularAtLevel, Nat.cast_zero, add_zero, BlockTriangular]
+
+@[simp]
+theorem blockTriangularAtLevel_one_iff [AddMonoidWithOne α] [LinearOrder α]
+    [SuccAddOrder α] [NoMaxOrder α] [Zero R] :
+    M.BlockTriangularAtLevel b 1 ↔ M.StrictBlockTriangular b := by
+  simp only [BlockTriangularAtLevel, Nat.cast_one, Order.lt_add_one_iff, StrictBlockTriangular]
+
 section Order
 
 variable [AddMonoidWithOne α] [PartialOrder α] [Zero R]
@@ -238,11 +242,6 @@ end Order
 section Successor
 
 variable [AddMonoidWithOne α] [LinearOrder α] [SuccAddOrder α] [NoMaxOrder α] [Zero R]
-
-@[simp]
-theorem blockTriangularAtLevel_one_iff :
-    M.BlockTriangularAtLevel b 1 ↔ M.StrictBlockTriangular b := by
-  simp only [BlockTriangularAtLevel, Nat.cast_one, Order.lt_add_one_iff, StrictBlockTriangular]
 
 variable [AddLeftMono α] [ZeroLEOneClass α]
 
