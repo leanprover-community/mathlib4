@@ -68,7 +68,7 @@ variable {R M N}
 
 lemma map_mem_exteriorPower (f : M →ₗ[R] N) {k : ℕ} {w : ExteriorAlgebra R M} (hw : w ∈ ⋀[R]^k M) :
     ExteriorAlgebra.map f w ∈ ⋀[R]^k N := by
-  simpa [exteriorPower.coe_map] using (exteriorPower.map k f ⟨w, hw⟩).2
+  simpa [exteriorPower.coe_map] using (exteriorPower.map k f ⟨w, hw⟩).property
 
 lemma ι_mul_mem_exteriorPower_anticomm {k : ℕ} {w : ExteriorAlgebra R M} (hw : w ∈ ⋀[R]^k M)
     (z : M) : ι R z * w = ((-1 : ℤ) ^ k) • (w * ι R z) := by
@@ -174,9 +174,9 @@ noncomputable def exteriorPowerProdEquivProd (i : ℕ) :
   LinearEquiv.ofBijective
     (LinearMap.codRestrict _ ((prodEquivProd R M).toLinearMap.comp
       ((⋀[R]^(i + 1) M).subtype.prodMap ((⋀[R]^i M).subtype)))
-      fun c => (prodEquivProd_mem_exteriorPower R M i c.1 c.2).mpr ⟨c.1.2, c.2.2⟩)
+      fun c => (prodEquivProd_mem_exteriorPower R M i c.1 c.2).mpr ⟨c.1.property, c.2.property⟩)
     ⟨by simp [← LinearMap.ker_eq_bot], fun z => by
-      obtain ⟨w, hw⟩ := (prodEquivProd R M).surjective z.1
+      obtain ⟨w, hw⟩ := (prodEquivProd R M).surjective z.val
       have hmem := (prodEquivProd_mem_exteriorPower R M i w.1 w.2).mp (by simp [hw])
       exact ⟨(⟨w.1, hmem.1⟩, ⟨w.2, hmem.2⟩), Subtype.ext hw⟩⟩
 
