@@ -208,7 +208,7 @@ lemma mul_inv_mem_inertia (H : IsArithFrobAt R σ Q) (H' : IsArithFrobAt R σ' Q
 
 lemma conj (H : IsArithFrobAt R σ Q) (τ : G) : IsArithFrobAt R (τ * σ * τ⁻¹) (τ • Q) := by
   intro x
-  have : (Q.map (MulSemiringAction.toRingEquiv G S τ)).under R = Q.under R := by
+  have : (Q.map (MulSemiringAction.toRingEquiv G S τ : S →+* S)).under R = Q.under R := by
     rw [← Ideal.comap_symm, Ideal.under, Ideal.comap_comap]
     congr 1
     exact (MulSemiringAction.toAlgEquiv R S τ).symm.toAlgHom.comp_algebraMap
