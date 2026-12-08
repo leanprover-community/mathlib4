@@ -112,6 +112,11 @@ lemma algebraTensorAlgEquiv_symm_monomial (m : σ →₀ ℕ) (a : A) :
   AddMonoidAlgebra.scalarTensorEquiv_symm_single ..
 
 @[simp]
+lemma algebraTensorAlgEquiv_symm_C (a : A) :
+    (algebraTensorAlgEquiv (σ := σ) R A).symm (C a) = a ⊗ₜ 1 := by
+  simpa using algebraTensorAlgEquiv_symm_monomial R A 0 a
+
+@[simp]
 lemma algebraTensorAlgEquiv_symm_comp_aeval :
     ((algebraTensorAlgEquiv (σ := σ) R A).symm.toAlgHom.restrictScalars R).comp
       (MvPolynomial.mapAlgHom (R := R) (S₁ := R) (S₂ := A) (Algebra.ofId R A)) =
