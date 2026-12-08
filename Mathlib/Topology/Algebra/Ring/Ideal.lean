@@ -105,7 +105,7 @@ namespace Ideal.Quotient
 variable {I : Ideal R}
 
 protected theorem indiscreteTopology_iff : IndiscreteTopology (R ⧸ I) ↔ I.closure = ⊤ := by
-  rw [← SetLike.coe_set_eq, coe_closure, Submodule.top_coe, ← dense_iff_closure_eq]
+  rw [← dense_iff_closure_eq_top]
   exact (QuotientAddGroup.indiscreteTopology_iff (N := I.toAddSubgroup)).trans
     AddSubgroup.dense_iff_topologicalClosure_eq_top.symm
 
