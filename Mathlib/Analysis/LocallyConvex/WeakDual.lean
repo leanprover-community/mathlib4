@@ -140,12 +140,10 @@ instance IsWeak.isCompatibleDual : B.IsCompatibleDual where
     · rintro ⟨y, rfl⟩
       exact ⟨IsWeak.eval B y, rfl⟩
     · rintro ⟨f, rfl⟩
-      have : f.toLinearMap ∈
-          Submodule.span 𝕜 (ContinuousLinearMap.coeLM 𝕜 ∘ₗ IsWeak.eval B).range := by
-        simpa [coe_range, mem_span_iff_continuous, continuous_iff_le_induced, ← induced_to_pi]
+      have := f.toLinearMap.mem_span_iff_continuous (f := B.flip).mpr <| by
+        simpa [continuous_iff_le_induced, ← induced_to_pi]
           using hB.eq_induced ▸ f.continuous.le_induced
-      obtain ⟨y, rfl⟩ : ∃ y, IsWeak.eval B y = f := by simpa
-      exact ⟨y, rfl⟩
+      rwa [← coe_range, Submodule.span_eq] at this
 
 @[deprecated IsCompatibleDual.toStrongDual_surjective +typeChanged (since := "2026-12-07")]
 theorem dualEmbedding_surjective : Function.Surjective (IsWeak.eval B) :=
