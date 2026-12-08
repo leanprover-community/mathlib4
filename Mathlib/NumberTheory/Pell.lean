@@ -116,6 +116,12 @@ protected def x (a : Solution₁ d) : ℤ :=
 protected def y (a : Solution₁ d) : ℤ :=
   (a : ℤ√d).im
 
+@[simp]
+theorem val_mul (a b : Solution₁ d) : (a * b).val = a.val * b.val := rfl
+
+@[simp]
+theorem val_inv (a : Solution₁ d) : (a⁻¹).val = star a.val := rfl
+
 /-- The proof that `a` is a solution to the Pell equation `x^2 - d*y^2 = 1` -/
 theorem prop (a : Solution₁ d) : a.x ^ 2 - d * a.y ^ 2 = 1 :=
   is_pell_solution_iff_mem_unitary.mpr a.property
@@ -129,7 +135,7 @@ theorem prop_y (a : Solution₁ d) : d * a.y ^ 2 = a.x ^ 2 - 1 := by rw [← a.p
 /-- Two solutions are equal if their `x` and `y` components are equal. -/
 @[ext]
 theorem ext {a b : Solution₁ d} (hx : a.x = b.x) (hy : a.y = b.y) : a = b :=
-  Subtype.ext <| Zsqrtd.ext hx hy
+  Subtype.ext <| QuadraticAlgebra.ext hx hy
 
 /-- Construct a solution from `x`, `y` and a proof that the equation is satisfied. -/
 def mk (x y : ℤ) (prop : x ^ 2 - d * y ^ 2 = 1) : Solution₁ d where
@@ -146,7 +152,7 @@ theorem y_mk (x y : ℤ) (prop : x ^ 2 - d * y ^ 2 = 1) : (mk x y prop).y = y :=
 
 @[simp]
 theorem coe_mk (x y : ℤ) (prop : x ^ 2 - d * y ^ 2 = 1) : (↑(mk x y prop) : ℤ√d) = ⟨x, y⟩ :=
-  Zsqrtd.ext (x_mk x y prop) (y_mk x y prop)
+  QuadraticAlgebra.ext (x_mk x y prop) (y_mk x y prop)
 
 @[simp]
 theorem x_one : (1 : Solution₁ d).x = 1 :=
@@ -162,12 +168,12 @@ theorem x_mul (a b : Solution₁ d) : (a * b).x = a.x * b.x + d * (a.y * b.y) :=
   rfl
 
 @[simp]
-theorem y_mul (a b : Solution₁ d) : (a * b).y = a.x * b.y + a.y * b.x :=
-  rfl
+theorem y_mul (a b : Solution₁ d) : (a * b).y = a.x * b.y + a.y * b.x := by
+  simp [Solution₁.x, Solution₁.y]
 
 @[simp]
-theorem x_inv (a : Solution₁ d) : a⁻¹.x = a.x :=
-  rfl
+theorem x_inv (a : Solution₁ d) : a⁻¹.x = a.x := by
+  simp [Solution₁.x]
 
 @[simp]
 theorem y_inv (a : Solution₁ d) : a⁻¹.y = -a.y :=
@@ -278,7 +284,7 @@ theorem x_zpow_pos {a : Solution₁ d} (hax : 0 < a.x) (n : ℤ) : 0 < (a ^ n).x
     rw [Int.ofNat_eq_natCast, zpow_natCast]
     exact x_pow_pos hax n
   | negSucc n =>
-    rw [zpow_negSucc]
+    rw [zpow_negSucc, x_inv]
     exact x_pow_pos hax (n + 1)
 
 /-- If `(x, y)` is a solution with `x` and `y` positive, then the `y` component of any power
@@ -299,7 +305,8 @@ theorem exists_pos_variant (h₀ : 0 < d) (a : Solution₁ d) :
   refine
         (lt_or_gt_of_ne (a.x_ne_zero h₀.le)).elim
           ((le_total 0 a.y).elim (fun hy hx => ⟨-a⁻¹, ?_, ?_, ?_⟩) fun hy hx => ⟨-a, ?_, ?_, ?_⟩)
-          ((le_total 0 a.y).elim (fun hy hx => ⟨a, hx, hy, ?_⟩) fun hy hx => ⟨a⁻¹, hx, ?_, ?_⟩) <;>
+          ((le_total 0 a.y).elim (fun hy hx => ⟨a, hx, hy, ?_⟩) fun hy hx =>
+            ⟨a⁻¹, (x_inv a).symm ▸ hx, ?_, ?_⟩) <;>
       simp only [neg_neg, inv_inv, neg_inv, Set.mem_insert_iff, Set.mem_singleton_iff, true_or,
         x_neg, x_inv, y_neg, y_inv, neg_pos, neg_nonneg, or_true] <;>
     assumption
@@ -547,8 +554,7 @@ theorem x_mul_y_le_y_mul_x {a₁ : Solution₁ d} (h : IsFundamental a₁) {a : 
 the `y`-coordinate remains nonnegative. -/
 theorem mul_inv_y_nonneg {a₁ : Solution₁ d} (h : IsFundamental a₁) {a : Solution₁ d} (hax : 1 < a.x)
     (hay : 0 < a.y) : 0 ≤ (a * a₁⁻¹).y := by
-  simpa only [y_inv, mul_neg, y_mul, le_neg_add_iff_add_le, add_zero] using!
-    h.x_mul_y_le_y_mul_x hax hay
+  simpa using h.x_mul_y_le_y_mul_x hax hay
 
 /-- If we multiply a positive solution with the inverse of a fundamental solution,
 the `x`-coordinate stays positive. -/

@@ -37,9 +37,10 @@ def evalInt (e : Expr) : MetaM Int := do
 /-- Evaluate a `ℤ√d` entry to its value. The entry is a `⟨re, im⟩` literal, `√d` itself, or
 an entry without `√d` content, which `norm_num` evaluates. -/
 def evalZsqrtdEntry (d : ℤ) (e : Expr) : MetaM (ℤ√d) := do
-  match_expr e with
-  | Zsqrtd.mk _ re im => return ⟨← evalInt re, ← evalInt im⟩
-  | Zsqrtd.sqrtd _ => return .sqrtd
+  -- unfold reducible aliases such as `Zsqrtd.sqrtd` before matching
+  match_expr ← whnfR e with
+  | QuadraticAlgebra.mk _ _ _ re im => return ⟨← evalInt re, ← evalInt im⟩
+  | QuadraticAlgebra.omega _ _ _ _ _ => return QuadraticAlgebra.omega
   | _ => return ⟨← evalInt e, 0⟩
 
 /-- The arithmetic of `ℤ√d`, with exact division by conjugation. -/
@@ -74,10 +75,12 @@ def zsqrtdModel {u : Level} (α : Q(Type u)) (dQ : Q(ℤ)) (d : ℤ) : Model α 
 /-- The `ℤ√d` model registration: handles `Zsqrtd d` for an integer literal `d`. -/
 @[bareiss_ext] def zsqrtdExt : BareissExt where
   model? α := do
-    -- unfold reducible aliases such as `GaussianInt` before matching
+    -- unfold reducible aliases such as `GaussianInt` and `Zsqrtd` before matching
     let R ← whnfR α
-    let_expr Zsqrtd dE := R | return none
+    let_expr QuadraticAlgebra S dE bE := R | return none
+    unless S.isConstOf ``Int do return none
     let some d ← getIntValue? dE | return none
+    unless (← getIntValue? bE) == some 0 do return none
     have dQ : Q(ℤ) := dE
     return zsqrtdModel α dQ d
 

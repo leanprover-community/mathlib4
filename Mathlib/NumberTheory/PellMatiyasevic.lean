@@ -54,7 +54,7 @@ Pell's equation, Matiyasevic's theorem, Hilbert's tenth problem
 
 namespace Pell
 
-open Nat
+open Nat QuadraticAlgebra
 
 section
 
@@ -66,7 +66,9 @@ def IsPell : ℤ√d → Prop
   | ⟨x, y⟩ => x * x - d * y * y = 1
 
 theorem isPell_norm : ∀ {b : ℤ√d}, IsPell b ↔ b * star b = 1
-  | ⟨x, y⟩ => by simp [Zsqrtd.ext_iff, IsPell, mul_comm]; ring_nf
+  | ⟨x, y⟩ => by
+    simp [QuadraticAlgebra.ext_iff, IsPell, mul_comm]
+    ring_nf
 
 theorem isPell_iff_mem_unitary : ∀ {b : ℤ√d}, IsPell b ↔ b ∈ unitary (ℤ√d)
   | ⟨x, y⟩ => by rw [Unitary.mem_iff, isPell_norm, mul_comm (star _), and_self_iff]
@@ -253,7 +255,9 @@ theorem eq_pell_lem : ∀ (n) (b : ℤ√(d a)), 1 ≤ b → IsPell b →
       fun h1l => by
       obtain ⟨x, y⟩ := b
       exact by
-        have bm : (_ * ⟨_, _⟩ : ℤ√d a) = 1 := Pell.isPell_norm.1 hp
+        have bm : (⟨x, y⟩ * ⟨x, -y⟩ : ℤ√d a) = 1 := by
+          rw [← Zsqrtd.star_mk]
+          exact Pell.isPell_norm.1 hp
         have y0l : (0 : ℤ√d a) < ⟨x - x, y - -y⟩ :=
           sub_lt_sub h1l fun hn : (1 : ℤ√d a) ≤ ⟨x, -y⟩ => by
             have t := mul_le_mul_of_nonneg_left hn (le_trans zero_le_one h1)
@@ -266,8 +270,7 @@ theorem eq_pell_lem : ∀ (n) (b : ℤ√(d a)), 1 ≤ b → IsPell b →
                       (mul_le_mul_of_nonneg_left hn (le_trans zero_le_one h1)) a1p
               rw [bm, one_mul, mul_assoc, Eq.trans (mul_comm _ _) a1m, mul_one] at t
               exact ha t
-        simp only [sub_self, sub_neg_eq_add] at y0l; simp only [Zsqrtd.re_neg, add_neg_cancel,
-          Zsqrtd.im_neg, neg_neg] at yl2
+        simp only [sub_self, sub_neg_eq_add] at y0l
         exact
           match y, y0l, (yl2 : (⟨_, _⟩ : ℤ√_) < ⟨_, _⟩) with
           | 0, y0l, _ => y0l (le_refl 0)
@@ -324,12 +327,10 @@ theorem pellZd_sub {m n} (h : n ≤ m) : pellZd a1 (m - n) = pellZd a1 m * star 
 
 theorem xz_sub {m n} (h : n ≤ m) :
     xz a1 (m - n) = xz a1 m * xz a1 n - d a * yz a1 m * yz a1 n := by
-  rw [sub_eq_add_neg, ← mul_neg]
-  congrm $(pellZd_sub a1 h).re
+  simpa [xz, yz, sub_eq_add_neg, mul_assoc] using congr($(pellZd_sub a1 h).re)
 
 theorem yz_sub {m n} (h : n ≤ m) : yz a1 (m - n) = xz a1 n * yz a1 m - xz a1 m * yz a1 n := by
-  rw [sub_eq_add_neg, ← mul_neg, mul_comm, add_comm]
-  congrm $(pellZd_sub a1 h).im
+  simpa [xz, yz, sub_eq_add_neg, mul_comm, add_comm] using congr($(pellZd_sub a1 h).im)
 
 theorem xy_coprime (n) : (xn a1 n).Coprime (yn a1 n) :=
   Nat.coprime_of_dvd' fun k _ kx ky => by
@@ -439,7 +440,7 @@ theorem xy_succ_succ (n) :
     xn a1 (n + 2) + xn a1 n =
       2 * a * xn a1 (n + 1) ∧ yn a1 (n + 2) + yn a1 n = 2 * a * yn a1 (n + 1) := by
   have := pellZd_succ_succ a1 n; unfold pellZd at this
-  rw [Zsqrtd.nsmul_val (2 * a : ℕ)] at this
+  rw [QuadraticAlgebra.nsmul_mk (2 * a : ℕ)] at this
   injection this with h₁ h₂
   grind
 

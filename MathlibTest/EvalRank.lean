@@ -129,8 +129,8 @@ example : Matrix.rank (R := GaussianInt) !![1, ⟨0, 1⟩; ⟨0, 1⟩, -1] = 1 :
 -- a zero pivot over ℤ[i] forces the swap in the `ℤ√d` model
 example : Matrix.rank (R := GaussianInt) !![0, ⟨0, 1⟩; ⟨0, 1⟩, 1] = 2 := by eval_rank
 
--- handling Zsqrtd.sqrtd def without rewriting
-example : Matrix.rank (R := GaussianInt) !![Zsqrtd.sqrtd, ⟨0, 1⟩] = 1 := by eval_rank
+-- handling QuadraticAlgebra.omega def without rewriting
+example : Matrix.rank (R := GaussianInt) !![QuadraticAlgebra.omega, ⟨0, 1⟩] = 1 := by eval_rank
 
 /-! ## Element types whose equality `decide` cannot settle
 
@@ -177,7 +177,8 @@ local notation "Φ" => (⟨1, 1⟩ : Zsqrtd 5)
 local notation "Ψ" => (⟨1, -1⟩ : Zsqrtd 5)
 
 private theorem mul_def {d : ℤ} (x y x' y' : ℤ) :
-    (⟨x, y⟩ * ⟨x', y'⟩ : Zsqrtd d) = ⟨x * x' + d * y * y', x * y' + y * x'⟩ := rfl
+    (⟨x, y⟩ * ⟨x', y'⟩ : Zsqrtd d) = ⟨x * x' + d * y * y', x * y' + y * x'⟩ := by
+  simp
 
 /- The first two columns are the powers `Φⁿ` and `Ψⁿ` of `Φ = 1 + √5 = 2φ` and
 `Ψ = 1 - √5 = 2ψ`, the scaled golden ratio and its conjugate; the third is the Fibonacci

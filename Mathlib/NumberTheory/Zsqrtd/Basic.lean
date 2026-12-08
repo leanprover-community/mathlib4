@@ -5,6 +5,7 @@ Authors: Mario Carneiro
 -/
 module
 
+public import Mathlib.Algebra.QuadraticAlgebra.Int
 public import Mathlib.Algebra.Star.Unitary
 public import Mathlib.RingTheory.PrincipalIdealDomain
 
@@ -19,20 +20,19 @@ as well as an integral domain.
 
 We provide the universal property, that ring homomorphisms `ℤ√d →+* R` correspond
 to choices of square roots of `d` in `R`.
+
+TODO: the definition has been recently migrated to `QuadraticAlgebra`. Some theorems stated for
+`ℤ√d` can be generalized to `QuadraticAlgebra`. Generalize them as much as possible.
 -/
 
 @[expose] public section
 
+open QuadraticAlgebra
+
 /-- The ring of integers adjoined with a square root of `d`.
   These have the form `a + b √d` where `a b : ℤ`. The components
   are called `re` and `im` by analogy to the negative `d` case. -/
-@[ext]
-structure Zsqrtd (d : ℤ) where
-  /-- Component of the integer not multiplied by `√d` -/
-  re : ℤ
-  /-- Component of the integer multiplied by `√d` -/
-  im : ℤ
-  deriving DecidableEq
+abbrev Zsqrtd (d : ℤ) := QuadraticAlgebra ℤ d 0
 
 @[inherit_doc] prefix:100 "ℤ√" => Zsqrtd
 
@@ -42,239 +42,161 @@ section
 
 variable {d : ℤ}
 
-/-- Convert an integer to a `ℤ√d` -/
-def ofInt (n : ℤ) : ℤ√d :=
-  ⟨n, 0⟩
+@[deprecated (since := "2026-12-10")]
+alias ext := QuadraticAlgebra.ext
 
+@[deprecated (since := "2026-12-10")]
+alias ext_iff := QuadraticAlgebra.ext_iff
+
+/-- Convert an integer to a `ℤ√d` -/
+@[deprecated algebraMap +typeChanged (since := "2026-12-10")]
+def ofInt (n : ℤ) : ℤ√d := algebraMap ℤ _ n
+
+@[deprecated QuadraticAlgebra.re_C +typeChanged (since := "2026-12-10")]
 theorem re_ofInt (n : ℤ) : (ofInt n : ℤ√d).re = n :=
   rfl
 
+@[deprecated QuadraticAlgebra.im_C +typeChanged (since := "2026-12-10")]
 theorem im_ofInt (n : ℤ) : (ofInt n : ℤ√d).im = 0 :=
   rfl
 
-/-- The zero of the ring -/
-instance : Zero (ℤ√d) :=
-  ⟨ofInt 0⟩
 
-@[simp]
+
+@[deprecated QuadraticAlgebra.re_zero +typeChanged (since := "2026-12-10")]
 theorem re_zero : (0 : ℤ√d).re = 0 :=
   rfl
 
-@[simp]
+@[deprecated QuadraticAlgebra.im_zero +typeChanged (since := "2026-12-10")]
 theorem im_zero : (0 : ℤ√d).im = 0 :=
   rfl
 
-instance : Inhabited (ℤ√d) :=
-  ⟨0⟩
-
-/-- The one of the ring -/
-instance : One (ℤ√d) :=
-  ⟨ofInt 1⟩
-
-@[simp]
+@[deprecated QuadraticAlgebra.re_one +typeChanged (since := "2026-12-10")]
 theorem re_one : (1 : ℤ√d).re = 1 :=
   rfl
 
-@[simp]
+@[deprecated QuadraticAlgebra.im_one +typeChanged (since := "2026-12-10")]
 theorem im_one : (1 : ℤ√d).im = 0 :=
   rfl
 
 /-- The representative of `√d` in the ring -/
-def sqrtd : ℤ√d :=
-  ⟨0, 1⟩
+@[deprecated QuadraticAlgebra.omega +typeChanged (since := "2026-12-10")]
+abbrev sqrtd : ℤ√d := ω
 
-@[simp]
+@[deprecated QuadraticAlgebra.re_omega +typeChanged (since := "2026-12-10")]
 theorem re_sqrtd : (sqrtd : ℤ√d).re = 0 :=
   rfl
 
-@[simp]
+@[deprecated QuadraticAlgebra.im_omega +typeChanged (since := "2026-12-10")]
 theorem im_sqrtd : (sqrtd : ℤ√d).im = 1 :=
   rfl
 
-/-- Addition of elements of `ℤ√d` -/
-instance : Add (ℤ√d) :=
-  ⟨fun z w => ⟨z.re + w.re, z.im + w.im⟩⟩
-
-@[simp]
 theorem add_def (x y x' y' : ℤ) : (⟨x, y⟩ + ⟨x', y'⟩ : ℤ√d) = ⟨x + x', y + y'⟩ :=
   rfl
 
-@[simp]
+@[deprecated QuadraticAlgebra.re_add +typeChanged (since := "2026-12-10")]
 theorem re_add (z w : ℤ√d) : (z + w).re = z.re + w.re :=
   rfl
 
-@[simp]
+@[deprecated QuadraticAlgebra.im_add +typeChanged (since := "2026-12-10")]
 theorem im_add (z w : ℤ√d) : (z + w).im = z.im + w.im :=
   rfl
 
-/-- Negation in `ℤ√d` -/
-instance : Neg (ℤ√d) :=
-  ⟨fun z => ⟨-z.re, -z.im⟩⟩
-
-@[simp]
+@[deprecated QuadraticAlgebra.re_neg +typeChanged (since := "2026-12-10")]
 theorem re_neg (z : ℤ√d) : (-z).re = -z.re :=
   rfl
 
-@[simp]
+@[deprecated QuadraticAlgebra.im_neg +typeChanged (since := "2026-12-10")]
 theorem im_neg (z : ℤ√d) : (-z).im = -z.im :=
   rfl
 
-/-- Multiplication in `ℤ√d` -/
-instance : Mul (ℤ√d) :=
-  ⟨fun z w => ⟨z.re * w.re + d * z.im * w.im, z.re * w.im + z.im * w.re⟩⟩
-
-@[simp]
+@[deprecated QuadraticAlgebra.re_mul +typeChanged (since := "2026-12-10")]
 theorem re_mul (z w : ℤ√d) : (z * w).re = z.re * w.re + d * z.im * w.im :=
   rfl
 
-@[simp]
-theorem im_mul (z w : ℤ√d) : (z * w).im = z.re * w.im + z.im * w.re :=
-  rfl
+theorem im_mul (z w : ℤ√d) : (z * w).im = z.re * w.im + z.im * w.re := by
+  simp
 
-instance addCommGroup : AddCommGroup (ℤ√d) := by
-  refine
-  { sub := fun a b => a + -b
-    nsmul := @nsmulRec (ℤ√d) ⟨0⟩ ⟨(· + ·)⟩
-    zsmul := @zsmulRec (ℤ√d) ⟨0⟩ ⟨(· + ·)⟩ ⟨Neg.neg⟩ (@nsmulRec (ℤ√d) ⟨0⟩ ⟨(· + ·)⟩)
-    add_assoc := ?_
-    zero_add := ?_
-    add_zero := ?_
-    neg_add_cancel := ?_
-    add_comm := ?_ } <;>
-  intros <;>
-  ext <;>
-  simp [add_comm, add_left_comm]
-
-@[simp]
+@[deprecated QuadraticAlgebra.re_sub +typeChanged (since := "2026-12-10")]
 theorem re_sub (z w : ℤ√d) : (z - w).re = z.re - w.re :=
   rfl
 
-@[simp]
+@[deprecated QuadraticAlgebra.im_sub +typeChanged (since := "2026-12-10")]
 theorem im_sub (z w : ℤ√d) : (z - w).im = z.im - w.im :=
   rfl
 
-instance addGroupWithOne : AddGroupWithOne (ℤ√d) :=
-  { Zsqrtd.addCommGroup with
-    natCast := fun n => ofInt n
-    intCast := ofInt }
+theorem star_mk (x y : ℤ) : star (⟨x, y⟩ : ℤ√d) = ⟨x, -y⟩ := by
+  simp
 
-instance commRing : CommRing (ℤ√d) := by
-  refine
-  { Zsqrtd.addGroupWithOne with
-    npow := @npowRec (ℤ√d) ⟨1⟩ ⟨(· * ·)⟩,
-    add_comm := ?_
-    left_distrib := ?_
-    right_distrib := ?_
-    zero_mul := ?_
-    mul_zero := ?_
-    mul_assoc := ?_
-    one_mul := ?_
-    mul_one := ?_
-    mul_comm := ?_ } <;>
-  intros <;>
-  ext <;>
-  simp <;>
-  ring
+theorem re_star (z : ℤ√d) : (star z).re = z.re := by
+  simp
 
-instance : AddMonoid (ℤ√d) := by infer_instance
-
-instance : Monoid (ℤ√d) := by infer_instance
-
-instance : CommMonoid (ℤ√d) := by infer_instance
-
-instance : CommSemigroup (ℤ√d) := by infer_instance
-
-instance : Semigroup (ℤ√d) := by infer_instance
-
-instance : AddCommSemigroup (ℤ√d) := by infer_instance
-
-instance : AddSemigroup (ℤ√d) := by infer_instance
-
-instance : CommSemiring (ℤ√d) := by infer_instance
-
-instance : Semiring (ℤ√d) := by infer_instance
-
-instance : Ring (ℤ√d) := by infer_instance
-
-instance : Distrib (ℤ√d) := by infer_instance
-
-/-- Conjugation in `ℤ√d`. The conjugate of `a + b √d` is `a - b √d`. -/
-instance : Star (ℤ√d) where
-  star z := ⟨z.re, -z.im⟩
-
-@[simp]
-theorem star_mk (x y : ℤ) : star (⟨x, y⟩ : ℤ√d) = ⟨x, -y⟩ :=
-  rfl
-
-@[simp]
-theorem re_star (z : ℤ√d) : (star z).re = z.re :=
-  rfl
-
-@[simp]
+@[deprecated QuadraticAlgebra.im_star +typeChanged (since := "2026-12-10")]
 theorem im_star (z : ℤ√d) : (star z).im = -z.im :=
   rfl
 
-instance : StarRing (ℤ√d) where
-  star_involutive _ := Zsqrtd.ext rfl (neg_neg _)
-  star_mul a b := by ext <;> simp <;> ring
-  star_add _ _ := Zsqrtd.ext rfl (neg_add _ _)
-
--- Porting note: proof was `by decide`
-instance nontrivial : Nontrivial (ℤ√d) :=
-  ⟨⟨0, 1, Zsqrtd.ext_iff.not.mpr (by simp)⟩⟩
-
-@[simp]
+@[deprecated QuadraticAlgebra.re_natCast +typeChanged (since := "2026-12-10")]
 theorem re_natCast (n : ℕ) : (n : ℤ√d).re = n :=
   rfl
 
-@[simp]
+@[deprecated QuadraticAlgebra.re_ofNat +typeChanged (since := "2026-12-10")]
 theorem re_ofNat (n : ℕ) [n.AtLeastTwo] : (ofNat(n) : ℤ√d).re = n :=
   rfl
 
-@[simp]
+@[deprecated QuadraticAlgebra.im_natCast +typeChanged (since := "2026-12-10")]
 theorem im_natCast (n : ℕ) : (n : ℤ√d).im = 0 :=
   rfl
 
-@[simp]
+@[deprecated QuadraticAlgebra.im_ofNat +typeChanged (since := "2026-12-10")]
 theorem im_ofNat (n : ℕ) [n.AtLeastTwo] : (ofNat(n) : ℤ√d).im = 0 :=
   rfl
 
 theorem natCast_val (n : ℕ) : (n : ℤ√d) = ⟨n, 0⟩ :=
   rfl
 
-@[simp]
+@[deprecated QuadraticAlgebra.re_intCast +typeChanged (since := "2026-12-10")]
 theorem re_intCast (n : ℤ) : (n : ℤ√d).re = n := by cases n <;> rfl
 
-@[simp]
+@[deprecated QuadraticAlgebra.im_intCast +typeChanged (since := "2026-12-10")]
 theorem im_intCast (n : ℤ) : (n : ℤ√d).im = 0 := by cases n <;> rfl
 
-theorem intCast_val (n : ℤ) : (n : ℤ√d) = ⟨n, 0⟩ := by ext <;> simp
+theorem intCast_val (n : ℤ) : (n : ℤ√d) = ⟨n, 0⟩ := by simp
 
-instance : CharZero (ℤ√d) where cast_injective m n := by simp [Zsqrtd.ext_iff]
-
-@[simp]
+@[deprecated QuadraticAlgebra.C_intCast +typeChanged (since := "2026-12-10")]
 theorem ofInt_eq_intCast (n : ℤ) : (ofInt n : ℤ√d) = n := by ext <;> simp [re_ofInt, im_ofInt]
 
-@[simp]
+@[deprecated QuadraticAlgebra.nsmul_mk +typeChanged (since := "2026-12-10")]
 theorem nsmul_val (n : ℕ) (x y : ℤ) : (n : ℤ√d) * ⟨x, y⟩ = ⟨n * x, n * y⟩ := by ext <;> simp
 
-@[simp]
-theorem smul_val (n x y : ℤ) : (n : ℤ√d) * ⟨x, y⟩ = ⟨n * x, n * y⟩ := by ext <;> simp
+@[deprecated QuadraticAlgebra.zsmul_val +typeChanged (since := "2026-12-10")]
+theorem smul_val (n x y : ℤ) : (n : ℤ√d) * ⟨x, y⟩ = ⟨n * x, n * y⟩ := by simp
 
+@[deprecated QuadraticAlgebra.re_smul +typeChanged (since := "2026-12-10")]
 theorem re_smul (a : ℤ) (b : ℤ√d) : (↑a * b).re = a * b.re := by simp
 
+@[deprecated QuadraticAlgebra.im_smul +typeChanged (since := "2026-12-10")]
 theorem im_smul (a : ℤ) (b : ℤ√d) : (↑a * b).im = a * b.im := by simp
 
-@[simp]
+theorem omega_mul_mk (x y : ℤ) : (ω * ⟨x, y⟩ : ℤ√d) = ⟨d * y, x⟩ := by
+  simp
+
+@[deprecated omega_mul_mk (since := "2026-12-10")]
 theorem muld_val (x y : ℤ) : sqrtd (d := d) * ⟨x, y⟩ = ⟨d * y, x⟩ := by ext <;> simp
 
 @[simp]
+theorem omega_mul_omega : (ω * ω : ℤ√d) = d := by
+  ext <;> simp
+
+@[deprecated omega_mul_omega (since := "2026-12-10")]
 theorem dmuld : sqrtd (d := d) * sqrtd (d := d) = d := by ext <;> simp
 
 @[simp]
+theorem omega_mul_intCast_mul (n x y : ℤ) : ω * (n : ℤ√d) * ⟨x, y⟩ = ⟨d * n * y, n * x⟩ := by
+  ext <;> simp
+
+@[deprecated omega_mul_intCast_mul (since := "2026-12-10")]
 theorem smuld_val (n x y : ℤ) : sqrtd * (n : ℤ√d) * ⟨x, y⟩ = ⟨d * n * y, n * x⟩ := by ext <;> simp
 
-theorem decompose {x y : ℤ} : (⟨x, y⟩ : ℤ√d) = x + sqrtd (d := d) * y := by ext <;> simp
+theorem decompose {x y : ℤ} : (⟨x, y⟩ : ℤ√d) = (↑x : ℤ√d) + ω * (y : ℤ√d) := by ext <;> simp
 
 theorem mul_star {x y : ℤ} : (⟨x, y⟩ * star ⟨x, y⟩ : ℤ√d) = x * x - d * y * y := by
   ext <;> simp [sub_eq_add_neg, mul_comm]
@@ -285,8 +207,7 @@ theorem intCast_dvd (z : ℤ) (a : ℤ√d) : ↑z ∣ a ↔ z ∣ a.re ∧ z �
     simp
   · rintro ⟨⟨r, hr⟩, ⟨i, hi⟩⟩
     use ⟨r, i⟩
-    rw [smul_val, Zsqrtd.ext_iff]
-    exact ⟨hr, hi⟩
+    simp [QuadraticAlgebra.ext_iff, hr, hi]
 
 @[simp, norm_cast]
 theorem intCast_dvd_intCast (a b : ℤ) : (a : ℤ√d) ∣ b ↔ a ∣ b := by
@@ -295,13 +216,13 @@ theorem intCast_dvd_intCast (a b : ℤ) : (a : ℤ√d) ∣ b ↔ a ∣ b := by
 
 protected theorem eq_of_smul_eq_smul_left {a : ℤ} {b c : ℤ√d} (ha : a ≠ 0) (h : ↑a * b = a * c) :
     b = c := by
-  rw [Zsqrtd.ext_iff] at h ⊢
-  apply And.imp _ _ h <;> simpa only [re_smul, im_smul] using mul_left_cancel₀ ha
+  rw [QuadraticAlgebra.ext_iff] at h ⊢
+  apply And.imp _ _ h <;> simpa using mul_left_cancel₀ ha
 
 section Gcd
 
 theorem gcd_eq_zero_iff (a : ℤ√d) : Int.gcd a.re a.im = 0 ↔ a = 0 := by
-  simp only [Int.gcd_eq_zero_iff, Zsqrtd.ext_iff, im_zero, re_zero]
+  simp [Int.gcd_eq_zero_iff, QuadraticAlgebra.ext_iff]
 
 theorem gcd_pos_iff (a : ℤ√d) : 0 < Int.gcd a.re a.im ↔ a ≠ 0 :=
   pos_iff_ne_zero.trans <| not_congr a.gcd_eq_zero_iff
@@ -310,9 +231,9 @@ theorem isCoprime_of_dvd_isCoprime {a b : ℤ√d} (hcoprime : IsCoprime a.re a.
     IsCoprime b.re b.im := by
   apply isCoprime_of_dvd
   · rintro ⟨hre, him⟩
-    obtain rfl : b = 0 := Zsqrtd.ext hre him
+    obtain rfl : b = 0 := QuadraticAlgebra.ext hre him
     rw [zero_dvd_iff] at hdvd
-    simp [hdvd, im_zero, re_zero, not_isCoprime_zero_zero] at hcoprime
+    simp [hdvd, not_isCoprime_zero_zero] at hcoprime
   · rintro z hz - hzdvdu hzdvdv
     apply hz
     obtain ⟨ha, hb⟩ : z ∣ a.re ∧ z ∣ a.im := by
@@ -327,7 +248,7 @@ theorem exists_coprime_of_gcd_pos {a : ℤ√d} (hgcd : 0 < Int.gcd a.re a.im) :
   obtain ⟨re, im, H1, Hre, Him⟩ := Int.exists_gcd_one hgcd
   rw [mul_comm] at Hre Him
   refine ⟨⟨re, im⟩, ?_, ?_⟩
-  · rw [smul_val, ← Hre, ← Him]
+  · simp [← Hre, ← Him]
   · rw [Int.isCoprime_iff_gcd_eq_one, H1]
 
 end Gcd
@@ -414,53 +335,49 @@ theorem nonnegg_cases_left {c d} {b : ℕ} {a : ℤ} (h : ∀ x : ℕ, a = -x �
 
 section Norm
 
-/-- The norm of an element of `ℤ[√d]`. -/
-def norm (n : ℤ√d) : ℤ :=
-  n.re * n.re - d * n.im * n.im
+theorem norm_def (n : ℤ√d) : n.norm = n.re * n.re - d * n.im * n.im := by
+  simp [QuadraticAlgebra.norm_def]
 
-theorem norm_def (n : ℤ√d) : n.norm = n.re * n.re - d * n.im * n.im :=
-  rfl
+@[deprecated QuadraticAlgebra.norm_zero +typeChanged (since := "2026-12-10")]
+theorem norm_zero : norm (0 : ℤ√d) = 0 := by simp
 
-@[simp]
-theorem norm_zero : norm (0 : ℤ√d) = 0 := by simp [norm]
+@[deprecated QuadraticAlgebra.norm_one +typeChanged (since := "2026-12-10")]
+theorem norm_one : norm (1 : ℤ√d) = 1 := by simp
 
-@[simp]
-theorem norm_one : norm (1 : ℤ√d) = 1 := by simp [norm]
-
-@[simp]
+@[deprecated QuadraticAlgebra.norm_intCast +typeChanged (since := "2026-12-10")]
 theorem norm_intCast (n : ℤ) : norm (n : ℤ√d) = n * n := by simp [norm]
 
-@[simp]
+@[deprecated QuadraticAlgebra.norm_natCast +typeChanged (since := "2026-12-10")]
 theorem norm_natCast (n : ℕ) : norm (n : ℤ√d) = n * n :=
   norm_intCast n
 
-@[simp]
+@[deprecated map_mul +typeChanged (since := "2026-12-10")]
 theorem norm_mul (n m : ℤ√d) : norm (n * m) = norm n * norm m := by
-  simp only [norm, im_mul, re_mul]
-  ring
+  simp [map_mul]
 
 /-- `norm` as a `MonoidHom`. -/
+@[deprecated QuadraticAlgebra.norm +typeChanged (since := "2026-12-10")]
 def normMonoidHom : ℤ√d →* ℤ where
   toFun := norm
   map_mul' := norm_mul
   map_one' := norm_one
 
-theorem norm_eq_mul_conj (n : ℤ√d) : (norm n : ℤ√d) = n * star n := by
+theorem norm_eq_mul_conj (n : ℤ√d) : ((norm n : ℤ) : ℤ√d) = n * star n := by
   ext <;> simp [norm, star, mul_comm, sub_eq_add_neg]
 
-@[simp]
+@[deprecated QuadraticAlgebra.norm_neg +typeChanged (since := "2026-12-10")]
 theorem norm_neg (x : ℤ√d) : (-x).norm = x.norm :=
   (Int.cast_inj (α := ℤ√d)).1 <| by simp [norm_eq_mul_conj]
 
-@[simp]
+@[deprecated QuadraticAlgebra.norm_star +typeChanged (since := "2026-12-10")]
 theorem norm_conj (x : ℤ√d) : (star x).norm = x.norm :=
-  (Int.cast_inj (α := ℤ√d)).1 <| by simp [norm_eq_mul_conj, mul_comm]
+  QuadraticAlgebra.norm_star x
 
-theorem norm_nonneg (hd : d ≤ 0) (n : ℤ√d) : 0 ≤ n.norm :=
-  add_nonneg (mul_self_nonneg _)
-    (by
-      rw [mul_assoc, neg_mul_eq_neg_mul]
-      exact mul_nonneg (neg_nonneg.2 hd) (mul_self_nonneg _))
+theorem norm_nonneg (hd : d ≤ 0) (n : ℤ√d) : 0 ≤ n.norm := by
+  rw [norm_def]
+  apply add_nonneg (mul_self_nonneg _)
+  rw [mul_assoc, neg_mul_eq_neg_mul]
+  exact mul_nonneg (neg_nonneg.2 hd) (mul_self_nonneg _)
 
 @[simp]
 theorem abs_norm (hd : d ≤ 0) (n : ℤ√d) : |n.norm| = n.norm :=
@@ -481,7 +398,8 @@ theorem norm_eq_one_iff {x : ℤ√d} : x.norm.natAbs = 1 ↔ IsUnit x :=
     fun h => by
     let ⟨y, hy⟩ := isUnit_iff_dvd_one.1 h
     have := congr((norm $hy).natAbs)
-    rw [norm_mul, Int.natAbs_mul, norm_one, Int.natAbs_one, eq_comm, mul_eq_one] at this
+    rw [map_mul, Int.natAbs_mul, QuadraticAlgebra.norm_one, Int.natAbs_one, eq_comm, mul_eq_one]
+      at this
     exact this.1⟩
 
 theorem isUnit_iff_norm_isUnit {d : ℤ} (z : ℤ√d) : IsUnit z ↔ IsUnit z.norm := by
@@ -502,12 +420,12 @@ theorem norm_eq_zero_iff {d : ℤ} (hd : d < 0) (z : ℤ√d) : z.norm = 0 ↔ z
     · rw [neg_eq_zero, mul_eq_zero] at hb
       exact hb.resolve_left hd.ne
   · rintro rfl
-    exact norm_zero
+    exact QuadraticAlgebra.norm_zero
 
 theorem norm_eq_of_associated {d : ℤ} (hd : d ≤ 0) {x y : ℤ√d} (h : Associated x y) :
     x.norm = y.norm := by
   obtain ⟨u, rfl⟩ := h
-  rw [norm_mul, (norm_eq_one_iff' hd _).mpr u.isUnit, mul_one]
+  rw [map_mul, (norm_eq_one_iff' hd _).mpr u.isUnit, mul_one]
 
 end Norm
 
@@ -592,8 +510,7 @@ theorem Nonneg.add {a b : ℤ√d} (ha : Nonneg a) (hb : Nonneg b) : Nonneg (a +
     · dsimp only [add_def]  at h
       exact Int.ofNat_le.1 (le_of_neg_le_neg (Int.le.intro _ h))
     · apply Nat.le_add_right
-  · dsimp
-    rw [add_comm, add_comm (y : ℤ)]
+  · rw [add_def, add_comm, add_comm (y : ℤ)]
     exact nonneg_add_lem hb ha
   · have : Nonneg ⟨_, _⟩ :=
       nonnegg_neg_pos.2 (sqLe_add (nonnegg_neg_pos.1 ha) (nonnegg_neg_pos.1 hb))
@@ -649,26 +566,28 @@ theorem nonneg_smul {a : ℤ√d} {n : ℕ} (ha : Nonneg a) : Nonneg ((n : ℤ�
   rw [← Int.cast_natCast n]
   exact
     match a, nonneg_cases ha, ha with
-    | _, ⟨x, y, Or.inl rfl⟩, _ => by rw [smul_val]; trivial
+    | _, ⟨x, y, Or.inl rfl⟩, _ => by rw [QuadraticAlgebra.zsmul_val]; trivial
     | _, ⟨x, y, Or.inr <| Or.inl rfl⟩, ha => by
-      rw [smul_val]; simpa using! nonnegg_pos_neg.2 (sqLe_smul n <| nonnegg_pos_neg.1 ha)
+      rw [QuadraticAlgebra.zsmul_val]
+      simpa using! nonnegg_pos_neg.2 (sqLe_smul n <| nonnegg_pos_neg.1 ha)
     | _, ⟨x, y, Or.inr <| Or.inr rfl⟩, ha => by
-      rw [smul_val]; simpa using! nonnegg_neg_pos.2 (sqLe_smul n <| nonnegg_neg_pos.1 ha)
+      rw [QuadraticAlgebra.zsmul_val]
+      simpa using! nonnegg_neg_pos.2 (sqLe_smul n <| nonnegg_neg_pos.1 ha)
 
-theorem nonneg_muld {a : ℤ√d} (ha : Nonneg a) : Nonneg (sqrtd * a) :=
+theorem nonneg_muld {a : ℤ√d} (ha : Nonneg a) : Nonneg (ω * a) :=
   match a, nonneg_cases ha, ha with
   | _, ⟨_, _, Or.inl rfl⟩, _ => trivial
   | _, ⟨x, y, Or.inr <| Or.inl rfl⟩, ha => by
-    simp only [muld_val, mul_neg]
+    simp only [Zsqrtd.omega_mul_mk, mul_neg]
     apply nonnegg_neg_pos.2
     simpa [SqLe, mul_comm, mul_left_comm] using Nat.mul_le_mul_left d (nonnegg_pos_neg.1 ha)
   | _, ⟨x, y, Or.inr <| Or.inr rfl⟩, ha => by
-    simp only [muld_val]
+    simp only [Zsqrtd.omega_mul_mk]
     apply nonnegg_pos_neg.2
     simpa [SqLe, mul_comm, mul_left_comm] using Nat.mul_le_mul_left d (nonnegg_neg_pos.1 ha)
 
 theorem nonneg_mul_lem {x y : ℕ} {a : ℤ√d} (ha : Nonneg a) : Nonneg (⟨x, y⟩ * a) := by
-  have : (⟨x, y⟩ * a : ℤ√d) = (x : ℤ√d) * a + sqrtd * ((y : ℤ√d) * a) := by
+  have : (⟨x, y⟩ * a : ℤ√d) = (x : ℤ√d) * a + ω * ((y : ℤ√d) * a) := by
     rw [decompose, right_distrib, mul_assoc, Int.cast_natCast, Int.cast_natCast]
   rw [this]
   exact (nonneg_smul ha).add (nonneg_muld <| nonneg_smul ha)
@@ -779,40 +698,17 @@ instance linearOrder : LinearOrder (ℤ√d) :=
     toDecidableLE := Zsqrtd.decidableLE
     toDecidableEq := inferInstance }
 
-protected theorem eq_zero_or_eq_zero_of_mul_eq_zero : ∀ {a b : ℤ√d}, a * b = 0 → a = 0 ∨ b = 0
-  | ⟨x, y⟩, ⟨z, w⟩, h => by
-    injection h with h1 h2
-    have h1 : x * z = -(d * y * w) := eq_neg_of_add_eq_zero_left h1
-    have h2 : x * w = -(y * z) := eq_neg_of_add_eq_zero_left h2
-    have fin : x * x = d * y * y → (⟨x, y⟩ : ℤ√d) = 0 := fun e =>
-      match x, y, divides_sq_eq_zero_z e with
-      | _, _, ⟨rfl, rfl⟩ => rfl
-    exact
-      if z0 : z = 0 then
-        if w0 : w = 0 then
-          Or.inr
-            (match z, w, z0, w0 with
-            | _, _, rfl, rfl => rfl)
-        else
-          Or.inl <|
-            fin <|
-              mul_right_cancel₀ w0 <|
-                calc
-                  x * x * w = -y * (x * z) := by simp [h2, mul_assoc, mul_left_comm]
-                  _ = d * y * y * w := by simp [h1, mul_assoc, mul_left_comm]
-      else
-        Or.inl <|
-          fin <|
-            mul_right_cancel₀ z0 <|
-              calc
-                x * x * z = d * -y * (x * w) := by simp [h1, mul_assoc, mul_left_comm]
-                _ = d * y * y * z := by simp [h2, mul_assoc, mul_left_comm]
+instance : IsDomain (ℤ√d) := by
+  have h := dnsq.ns
+  rw [QuadraticAlgebra.Int.isDomain_iff, QuadraticAlgebra.discr_def, zero_pow (by simp), zero_add,
+    mul_comm]
+  contrapose! h
+  norm_cast at h
+  exact IsSquare.of_mul_right (by simp) h ⟨2, by simp⟩
 
-instance : NoZeroDivisors (ℤ√d) where
-  eq_zero_or_eq_zero_of_mul_eq_zero := Zsqrtd.eq_zero_or_eq_zero_of_mul_eq_zero
-
-instance : IsDomain (ℤ√d) :=
-  NoZeroDivisors.to_isDomain _
+@[deprecated mul_eq_zero +typeChanged (since := "2026-12-10")]
+protected theorem eq_zero_or_eq_zero_of_mul_eq_zero : ∀ {a b : ℤ√d}, a * b = 0 → a = 0 ∨ b = 0 := by
+  simp
 
 protected theorem mul_pos (a b : ℤ√d) (a0 : 0 < a) (b0 : 0 < b) : 0 < a * b := fun ab =>
   Or.elim
@@ -832,17 +728,16 @@ instance : IsStrictOrderedRing (ℤ√d) :=
 end
 
 theorem norm_eq_zero {d : ℤ} (h_nonsquare : ∀ n : ℤ, d ≠ n * n) (a : ℤ√d) : norm a = 0 ↔ a = 0 := by
-  refine ⟨fun ha => Zsqrtd.ext_iff.mpr ?_, fun h => by rw [h, norm_zero]⟩
-  dsimp only [norm] at ha
-  rw [sub_eq_zero] at ha
+  refine ⟨fun ha => QuadraticAlgebra.ext_iff.mpr ?_, fun h => by rw [h, QuadraticAlgebra.norm_zero]⟩
+  have ha : a.re * a.re = d * a.im * a.im := by simpa [norm, sub_eq_zero] using ha
   by_cases! h : 0 ≤ d
   · obtain ⟨d', rfl⟩ := Int.eq_ofNat_of_zero_le h
     have : Nonsquare d' := ⟨fun n h => h_nonsquare n <| mod_cast h⟩
     exact divides_sq_eq_zero_z ha
   · suffices a.re * a.re = 0 by
       rw [eq_zero_of_mul_self_eq_zero this] at ha ⊢
-      simpa only [true_and, or_self_right, re_zero, im_zero, eq_self_iff_true, zero_eq_mul,
-        mul_zero, mul_eq_zero, h.ne, false_or, or_self_iff] using ha
+      simpa only [true_and, or_self_right, QuadraticAlgebra.re_zero, QuadraticAlgebra.im_zero,
+        eq_self_iff_true, zero_eq_mul, mul_zero, mul_eq_zero, h.ne, false_or, or_self_iff] using ha
     apply _root_.le_antisymm _ (mul_self_nonneg _)
     rw [ha, mul_assoc]
     exact mul_nonpos_of_nonpos_of_nonneg h.le (mul_self_nonneg _)
@@ -850,7 +745,7 @@ theorem norm_eq_zero {d : ℤ} (h_nonsquare : ∀ n : ℤ, d ≠ n * n) (a : ℤ
 variable {R : Type*}
 
 @[ext]
-theorem hom_ext [NonAssocRing R] {d : ℤ} (f g : ℤ√d →+* R) (h : f sqrtd = g sqrtd) : f = g := by
+theorem hom_ext [NonAssocRing R] {d : ℤ} (f g : ℤ√d →+* R) (h : f ω = g ω) : f = g := by
   ext ⟨re_x, im_x⟩
   simp [decompose, h]
 
@@ -864,7 +759,7 @@ def lift {d : ℤ} : { r : R // r * r = ↑d } ≃ (ℤ√d →+* R) where
     { toFun := fun a => a.re + a.im * (r : R)
       map_zero' := by simp
       map_add' := fun a b => by
-        simp only [re_add, Int.cast_add, im_add]
+        simp only [QuadraticAlgebra.re_add, Int.cast_add, QuadraticAlgebra.im_add]
         ring
       map_one' := by simp
       map_mul' := fun a b => by
@@ -872,9 +767,9 @@ def lift {d : ℤ} : { r : R // r * r = ↑d } ≃ (ℤ√d →+* R) where
           (a.re + a.im * r : R) * (b.re + b.im * r) =
             a.re * b.re + (a.re * b.im + a.im * b.re) * r + a.im * b.im * (r * r) := by
           ring
-        simp only [re_mul, Int.cast_add, Int.cast_mul, im_mul, this, r.prop]
+        simp only [QuadraticAlgebra.re_mul, Int.cast_add, Int.cast_mul, im_mul, this, r.prop]
         ring }
-  invFun f := ⟨f sqrtd, by rw [← f.map_mul, dmuld, map_intCast]⟩
+  invFun f := ⟨f ω, by rw [← f.map_mul, omega_mul_omega, map_intCast]⟩
   left_inv r := by simp
   right_inv f := by
     ext
@@ -887,9 +782,10 @@ theorem lift_injective [CharZero R] {d : ℤ} (r : { r : R // r * r = ↑d })
   (injective_iff_map_eq_zero (lift r)).mpr fun a ha => by
     have h_inj : Function.Injective ((↑) : ℤ → R) := Int.cast_injective
     suffices lift r a.norm = 0 by
-      simp only [re_intCast, add_zero, lift_apply_apply, im_intCast, Int.cast_zero,
-        zero_mul] at this
-      rwa [← Int.cast_zero, h_inj.eq_iff, norm_eq_zero hd] at this
+      simp only [QuadraticAlgebra.re_intCast, add_zero, lift_apply_apply,
+        QuadraticAlgebra.im_intCast, Int.cast_zero, zero_mul, Int.cast_eq, Int.cast_eq_zero,
+        norm_eq_zero hd] at this
+      exact this
     rw [norm_eq_mul_conj, map_mul, ha, zero_mul]
 
 /-- An element of `ℤ√d` has norm equal to `1` if and only if it is contained in the submonoid
@@ -899,7 +795,7 @@ theorem norm_eq_one_iff_mem_unitary {d : ℤ} {a : ℤ√d} : a.norm = 1 ↔ a �
   norm_cast
 
 /-- The kernel of the norm map on `ℤ√d` equals the submonoid of unitary elements. -/
-theorem mker_norm_eq_unitary {d : ℤ} : MonoidHom.mker (@normMonoidHom d) = unitary (ℤ√d) :=
+theorem mker_norm_eq_unitary {d : ℤ} : MonoidHom.mker QuadraticAlgebra.norm = unitary (ℤ√d) :=
   Submonoid.ext fun _ => norm_eq_one_iff_mem_unitary
 
 end Zsqrtd
