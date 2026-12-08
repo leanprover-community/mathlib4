@@ -16,7 +16,7 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 /-!
-# Topology on lists and vectors
+# Topology on lists, arrays and vectors
 -/
 
 @[expose] public section
@@ -171,7 +171,60 @@ theorem tendsto_prod [MulOneClass α] [ContinuousMul α] {l : List α} :
 theorem continuous_prod [MulOneClass α] [ContinuousMul α] : Continuous (prod : List α → α) :=
   continuous_iff_continuousAt.mpr fun _l => tendsto_prod
 
+theorem tendsto_getD (n : ℕ) (d : α) :
+    ∀ l : List α, Tendsto (fun l' : List α => l'.getD n d) (𝓝 l) (𝓝 (l.getD n d)) := by
+  induction n with
+  | zero =>
+    refine tendsto_nhds (tendsto_pure_nhds _ _) fun l a _ => ?_
+    simp only [getD_cons_zero]
+    exact tendsto_fst
+  | succ n ih =>
+    refine tendsto_nhds (tendsto_pure_nhds _ _) fun l a _ => ?_
+    simp only [getD_cons_succ]
+    exact (ih l).comp tendsto_snd
+
+theorem continuous_getD (n : ℕ) (d : α) : Continuous fun l : List α => l.getD n d :=
+  continuous_iff_continuousAt.mpr <| tendsto_getD n d
+
 end List
+
+section Cons
+
+variable {f : β → α} {g : β → List α} {s : Set β} {x : β}
+
+@[fun_prop]
+theorem ContinuousWithinAt.list_cons (hf : ContinuousWithinAt f s x)
+    (hg : ContinuousWithinAt g s x) : ContinuousWithinAt (fun x => f x :: g x) s x :=
+  Filter.Tendsto.cons hf hg
+
+@[fun_prop]
+theorem ContinuousAt.list_cons (hf : ContinuousAt f x) (hg : ContinuousAt g x) :
+    ContinuousAt (fun x => f x :: g x) x :=
+  Filter.Tendsto.cons hf hg
+
+@[fun_prop]
+theorem ContinuousOn.list_cons (hf : ContinuousOn f s) (hg : ContinuousOn g s) :
+    ContinuousOn (fun x => f x :: g x) s :=
+  fun x hx => (hf x hx).list_cons (hg x hx)
+
+@[fun_prop]
+theorem Continuous.list_cons (hf : Continuous f) (hg : Continuous g) :
+    Continuous fun x => f x :: g x :=
+  List.continuous_cons.comp (hf.prodMk hg)
+
+end Cons
+
+/-- The topology on arrays, induced from the topology on lists. -/
+instance : TopologicalSpace (Array α) :=
+  .induced Array.toList inferInstance
+
+@[fun_prop]
+theorem Array.continuous_toList : Continuous (Array.toList : Array α → List α) :=
+  continuous_induced_dom
+
+@[fun_prop]
+theorem List.continuous_toArray : Continuous (List.toArray : List α → Array α) :=
+  continuous_induced_rng.mpr continuous_id
 
 namespace List.Vector
 

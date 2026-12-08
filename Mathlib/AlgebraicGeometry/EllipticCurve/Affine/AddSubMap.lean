@@ -9,6 +9,7 @@ public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
 import Mathlib.Algebra.MvPolynomial.CommRing
+import Mathlib.LinearAlgebra.Matrix.VecNotation
 import Mathlib.Tactic.Ring.NamePolyVars
 
 /-!

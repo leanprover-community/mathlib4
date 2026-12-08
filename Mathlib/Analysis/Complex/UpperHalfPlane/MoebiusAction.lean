@@ -379,7 +379,9 @@ lemma coe_J_smul (τ : ℍ) : (↑(J • τ) : ℂ) = -conj ↑τ := by
 
 @[simp] lemma val_J : J.val = !![-1, 0; 0, 1] := rfl
 
-@[simp] lemma J_sq : J ^ 2 = 1 := by ext; simp [J, sq, Matrix.one_fin_two]
+@[simp] lemma J_sq : J ^ 2 = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [J, sq]
 
 @[simp] lemma det_J : J.det = -1 := by ext; simp [J]
 
@@ -389,7 +391,7 @@ lemma coe_J_smul (τ : ℍ) : (↑(J • τ) : ℂ) = -conj ↑τ := by
 
 @[simp]
 lemma denom_J_mul (g : GL (Fin 2) ℝ) (τ : ℂ) : denom (J * g) τ = denom g τ := by
-  simp [denom, vecMul, vecHead, vecTail]
+  simp [denom]
 
 end J
 

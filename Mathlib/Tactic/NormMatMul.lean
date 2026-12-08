@@ -22,12 +22,13 @@ entries normalised by `norm_num` if possible.
 
 ## Implementation notes
 
-The product is rewritten on the row lists of the factors, and the equation between the `!![…]`
-literals follows from the one between their `ofLists` forms by a single definitional hint.
+The factors are first rewritten from the array-backed `!![…]` form to the `vecCons` form
+`Matrix.of ![![…], …]`. The product is then rewritten on the row lists of the factors, and the
+equation between the `vecCons` literals follows from the one between their `ofLists` forms by a
+single definitional hint. Finally, the product is rewritten back to the `!![…]` form.
 
 Note that there are simp lemmas rewriting a product of `vecCons`, which compete with this
-simproc due to how `!![]` is currently elaborated, so the simproc should be used by
-`simp only`.
+simproc, so the simproc should be used by `simp only`.
 -/
 
 public meta section
@@ -39,7 +40,7 @@ initialize registerTraceClass `Tactic.norm_matmul
 namespace Mathlib.Tactic.Matrix
 
 /-- Core of the `norm_matmul` simproc. -/
-def normMatMulCore : Simp.Simproc := fun e => do
+def normMatMulCore : Simp.Simproc := withVecConsLits fun e => do
   let_expr HMul.hMul _ _ _ _ A B := e | return .continue
   let some (l, m, R, rowsA) ← matchMatrixLit? A (closed := false)
     | trace[Tactic.norm_matmul] "not a matrix literal{indentExpr A}"
@@ -60,10 +61,13 @@ def normMatMulCore : Simp.Simproc := fun e => do
   let rows := (r.rows.map List.toArray).toArray
   have C : Q(Matrix (Fin $l) (Fin $n) $α) :=
     Matrix.mkLiteralQ (α := α) (m := l) (n := n) (.of fun i j => (rows[i]!)[j]!)
+  -- The product as a `vecCons` literal, which is definitionally an `ofLists` term.
+  let some (Cv, hCv) ← ofArrayLitToVecCons? C | return .continue
   let hmul ← mkAppM ``ofLists_mul #[toExpr l, toExpr m, toExpr n, r.A, r.B]
   let ofListsC : Q(List (List $α) → Matrix (Fin $l) (Fin $n) $α) := q(ofLists $l $n)
   let hC ← mkCongrArg ofListsC r.proof
-  have pf : Q($e = $C) := mkExpectedPropHint (← mkEqTrans hmul hC) q($e = $C)
+  let pfv := mkExpectedPropHint (← mkEqTrans hmul hC) (← mkEq e Cv)
+  have pf : Q($e = $C) := ← mkEqTrans pfv (← mkEqSymm hCv)
   let res ← Mathlib.Meta.NormNum.deriveSimp (← readThe Simp.Context) (useSimp := false) (e := C)
   return .done { expr := res.expr, proof? := some (← mkEqTrans pf (← res.getProof)) }
 

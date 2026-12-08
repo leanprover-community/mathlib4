@@ -154,3 +154,17 @@ example {α : Type*} [MeasurableSpace α] {p q : α → Prop} (hp : Measurable p
 example {α ι : Type*} [MeasurableSpace α] [Countable ι] {p : ι → α → Prop}
     (hp : ∀ i, Measurable (p i)) : Measurable fun x => ∀ i, p i x := by
   fun_prop
+
+/-! Test that `fun_prop` handles array-backed `!![...]` matrix literals -/
+
+example (f g : ℝ → ℝ) (hf : Continuous f) (hg : Continuous g) :
+    Continuous fun x => !![f x, g x; 0, f x * g x] := by
+  fun_prop
+
+example (x₀ : ℝ) (hx₀ : x₀ ≠ 0) :
+    ContinuousAt (fun x : ℝ => !![x, 1 / x; Real.exp x, 0]) x₀ := by
+  fun_prop (disch := assumption)
+
+example (s : Set ℝ) (hs : ∀ x ∈ s, x ≠ 0) :
+    ContinuousOn (fun x : ℝ => !![x⁻¹; Real.log x]) s := by
+  fun_prop (disch := assumption)

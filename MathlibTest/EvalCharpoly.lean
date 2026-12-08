@@ -161,7 +161,7 @@ error: `eval_charpoly` made no progress.
 Additional information may be available using `set_option trace.Tactic.evalCharpoly true`.
 ---
 trace: [Tactic.evalCharpoly] not a closed matrix literal
-      !![a, 1; 1, a]
+      Matrix.of ![![a, 1], ![1, a]]
 -/
 #guard_msgs in
 example (a : ℚ) :
@@ -175,7 +175,7 @@ error: `eval_charpoly` made no progress.
 Additional information may be available using `set_option trace.Tactic.evalCharpoly true`.
 ---
 trace: [Tactic.evalCharpoly] expected an `Algebra ℝ ℚ` instance
-      !![1, 2; 3, 4]
+      Matrix.of ![![1, 2], ![3, 4]]
 -/
 #guard_msgs in
 example : Matrix.charpoly (R := ℝ) !![1, 2; 3, 4] = X ^ 2 - 5 * X - 2 := by eval_charpoly
@@ -186,7 +186,7 @@ error: `eval_charpoly` made no progress.
 Additional information may be available using `set_option trace.Tactic.evalCharpoly true`.
 ---
 trace: [Tactic.evalCharpoly] expected an `Algebra (ZMod 5) ℚ` instance
-      !![1, 2; 3, 4]
+      Matrix.of ![![1, 2], ![3, 4]]
 -/
 #guard_msgs in
 example : Matrix.charpoly (R := ZMod 5) !![1, 2; 3, 4] = X ^ 2 + 3 := by eval_charpoly

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Disc
 
+import Mathlib.LinearAlgebra.Matrix.Notation.Lemmas
+
 /-!
 # Classification of elements of `GL (Fin 2) R`
 
@@ -192,9 +194,11 @@ variable {R : Type*} [Ring R]
 /-- The map sending `x` to `[1, x; 0, 1]` (bundled as an `AddChar`). -/
 @[simps apply]
 def upperRightHom : AddChar R (GL (Fin 2) R) where
-  toFun x := ⟨!![1, x; 0, 1], !![1, -x; 0, 1], by simp [one_fin_two], by simp [one_fin_two]⟩
+  toFun x :=
+    ⟨!![1, x; 0, 1], !![1, -x; 0, 1], by simp [one_fin_two, mul_fin_two],
+      by simp [one_fin_two, mul_fin_two]⟩
   map_zero_eq_one' := by simp [Units.ext_iff, one_fin_two]
-  map_add_eq_mul' a b := by simp [Units.ext_iff, add_comm]
+  map_add_eq_mul' a b := by simp [Units.ext_iff, add_comm, mul_fin_two]
 
 lemma injective_upperRightHom : Function.Injective (upperRightHom (R := R)) := by
   refine (injective_iff_map_eq_zero (upperRightHom (R := R)).toAddMonoidHom).mpr ?_
@@ -218,7 +222,7 @@ lemma upperRightHom_conj_of_upperTriangular {g : GL (Fin 2) K} (hg : g 1 0 = 0) 
   have hd : g 1 1 ≠ 0 := g.d_ne_zero_of_c_eq_zero hg
   simp only [mul_inv_eq_iff_eq_mul, Units.ext_iff, Units.val_mul]
   rw [Matrix.eta_fin_two g.val]
-  simp [hg, field, add_comm]
+  simp [hg, field, add_comm, mul_fin_two]
 
 /-- Synonym of `Matrix.IsParabolic`, for dot-notation. -/
 abbrev IsParabolic (g : GL (Fin 2) R) : Prop := g.val.IsParabolic

@@ -6,7 +6,7 @@ Authors: Rao Xiaojia
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Array
-public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.LinearAlgebra.Matrix.VecNotation
 public import Mathlib.Tactic.Matrix.ListMatrix
 
 set_option doc.verso true

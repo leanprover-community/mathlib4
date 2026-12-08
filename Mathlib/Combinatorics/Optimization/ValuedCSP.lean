@@ -5,7 +5,7 @@ Authors: Martin Dvorak
 -/
 module
 
-public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.LinearAlgebra.Matrix.VecNotation
 
 /-!
 # General-Valued Constraint Satisfaction Problems
