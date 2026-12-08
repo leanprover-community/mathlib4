@@ -89,7 +89,6 @@ theorem hermite_add_two (n : ℕ) :
     hermite (n + 2) = X * hermite (n + 1) - (n + 1 : ℤ[X]) * hermite n := by
   rw [hermite_succ (n + 1), derivative_hermite_add_one]
 
-
 /-! ### Lemmas about `Polynomial.coeff` -/
 
 section coeff
