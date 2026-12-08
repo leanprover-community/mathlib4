@@ -114,12 +114,12 @@ theorem mapDomain_eq_zero (v : α → M) {i : β} (h' : i ∉ Set.range f) : map
   simp [mapDomain_apply, Set.Finite.toFinset, h']
 
 @[simp]
-lemma mapDomain_zero : mapDomain f (0 : α → M) = 0 := by ext; simp [mapDomain]
+lemma mapDomain_zero : mapDomain f (0 : α → M) = 0 := by ext; simp [mapDomain_apply]
 
 @[simp]
 lemma mapDomain_single [DecidableEq α] [DecidableEq β] {a : α} {m : M} :
     mapDomain f (Pi.single a m) = Pi.single (f a) m := by
-  ext; simp [mapDomain, Pi.single_apply, eq_comm]
+  ext; simp [mapDomain_apply, Pi.single_apply, eq_comm]
 
 @[simp]
 lemma mapDomain_id {h : α → M} : mapDomain (_root_.id : α → α) h = h := by
@@ -174,7 +174,7 @@ instance Finsupp.mapDomain_tendstoCofinite [TendstoCofinite f] :
   · rw [← hy, degree_mapDomain]
     exact degree_comapDomain_le_of_canonicallyOrderedAdd ..
   · suffices y.support ⊆ s by simpa [e]
-    simpa [← hy, mapDomain, sum, Finset.subset_iff, single_apply, s] using
+    simpa [← hy, mapDomain_apply, sum, Finset.subset_iff, single_apply, s] using
       fun i hi ↦ ⟨i, by simp [hi]⟩
 
 /-- When a magma satisfies the `HasMulAntidiagonal` property, its multiplication map has
