@@ -534,18 +534,6 @@ theorem le_comap_map {r : Setoid α} {f : α → β} : r ≤ comap f (r.map f) :
   gc_map_comap.le_u_l r
 
 @[simp]
-theorem comap_bot (f : α → β) : comap f ⊥ = ker f := rfl
-
-@[simp]
-theorem comap_top (f : α → β) : comap f ⊤ = ⊤ := rfl
-
-theorem ker_comp (g : β → γ) (f : α → β) : ker (g ∘ f) = comap f (ker g) := rfl
-
-theorem ker_le_comap (f : α → β) (s : Setoid β) : ker f ≤ comap f s := by
-  rw [← comap_bot]
-  exact comap_monotone f bot_le
-
-@[simp]
 theorem map_ker (f : α → β) : map (ker f) f = ⊥ := by
   rw [← comap_bot, gc_map_comap.l_u_bot]
 
