@@ -69,6 +69,7 @@ lemma cochainsMap_comp {Q : Type u} [Group Q] [Fintype Q] {M : Rep R G} {N : Rep
   congr -- this is defEq abusive but I don't know how to fix
   simp [← chainsMap_comp]
 
+@[simp]
 lemma cochainsMap_id {M : Rep R G} : cochainsMap (MulEquiv.refl G) (𝟙 M) = 𝟙 _ := by
   rw [← CochainComplex.ConnectData.map_id]
   unfold cochainsMap
