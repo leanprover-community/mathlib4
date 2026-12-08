@@ -145,24 +145,23 @@ instance IsWeak.isCompatibleDual : B.IsCompatibleDual where
           using hB.eq_induced ▸ f.continuous.le_induced
       rwa [← coe_range, Submodule.span_eq] at this
 
-/-- When `B` is right-separating, `F` is linearly equivalent to the strong dual of `E` with the
-weak topology. -/
-@[deprecated IsCompatibleDual.equiv +typeChanged (since := "2026-12-07")]
-noncomputable def rightDualEquiv (hr : B.SeparatingRight) : F ≃ₗ[𝕜] StrongDual 𝕜 E :=
-  IsCompatibleDual.equiv B hr.flip_injective
-
 end IsWeak
 
 @[deprecated IsCompatibleDual.toStrongDual_surjective +typeChanged (since := "2026-12-07")]
 theorem dualEmbedding_surjective : Function.Surjective (IsWeak.eval (WeakBilin.pairing B)) :=
   IsCompatibleDual.toStrongDual_surjective (WeakBilin.pairing B)
 
+/-- When `B` is right-separating, `F` is linearly equivalent to the strong dual of `E` with the
+weak topology. -/
+@[deprecated IsCompatibleDual.equiv +typeChanged (since := "2026-12-07")]
+noncomputable def rightDualEquiv (hr : B.SeparatingRight) : F ≃ₗ[𝕜] StrongDual 𝕜 (WeakBilin B) :=
+  IsCompatibleDual.equiv (WeakBilin.pairing B) hr.flip_injective
+
 /-- When `B` is left-separating, `E` is linearly equivalent to the strong dual of `F` with the
 weak topology. -/
 @[deprecated IsCompatibleDual.equiv +typeChanged (since := "2026-12-07")]
-noncomputable def leftDualEquiv [TopologicalSpace F] [B.flip.IsWeak] (hl : B.SeparatingLeft) :
-    E ≃ₗ[𝕜] StrongDual 𝕜 F :=
-  IsCompatibleDual.equiv B.flip hl.injective
+noncomputable def leftDualEquiv (hl : B.SeparatingLeft) : E ≃ₗ[𝕜] StrongDual 𝕜 (WeakBilin B.flip) :=
+  IsCompatibleDual.equiv (WeakBilin.pairing B.flip) hl.injective
 
 end TopologicalRing
 
