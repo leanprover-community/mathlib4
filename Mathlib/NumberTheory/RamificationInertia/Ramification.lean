@@ -180,25 +180,24 @@ variable {S₁ : Type*} [CommRing S₁] [Algebra R S₁]
 variable (p) in
 @[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 lemma ramificationIdx'_comap_eq (e : S ≃ₐ[R] S₁) (P : Ideal S₁) :
-    ramificationIdx' p (P.comap e) = ramificationIdx' p P := by
+    ramificationIdx' p (P.comap (e : S →+* S₁)) = ramificationIdx' p P := by
   dsimp only [ramificationIdx']
   congr 1
   ext n
   simp only [Set.mem_ofPred_eq, Ideal.map_le_iff_le_comap]
-  rw [← comap_coe e, ← e.toRingEquiv_toRingHom, comap_coe, ← RingEquiv.symm_symm (e : S ≃+* S₁),
-    ← map_comap_of_equiv, ← Ideal.map_pow, map_comap_of_equiv, ← comap_coe (RingEquiv.symm _),
-    comap_comap, RingEquiv.symm_symm, e.toRingEquiv_toRingHom, ← e.toAlgHom_toRingHom,
-    AlgHom.comp_algebraMap]
+  rw [← e.toRingEquiv_toRingHom, ← RingEquiv.symm_symm (e : S ≃+* S₁), ← map_comap_of_equiv,
+    ← Ideal.map_pow, map_comap_of_equiv, comap_comap, RingEquiv.symm_symm, e.toRingEquiv_toRingHom,
+    ← e.toAlgHom_toRingHom, AlgHom.comp_algebraMap]
 
 @[deprecated (since := "2026-07-01")] alias ramificationIdx_comap_eq := ramificationIdx'_comap_eq
 
 variable (p) in
 @[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 lemma ramificationIdx'_map_eq {E : Type*} [EquivLike E S S₁] [AlgEquivClass E R S S₁]
-    (P : Ideal S) (e : E) :
-    ramificationIdx' p (P.map e) = ramificationIdx' p P := by
-  rw [show P.map e = _ from P.map_comap_of_equiv (.ofClass e)]
-  exact p.ramificationIdx'_comap_eq (AlgEquiv.ofClass e).symm P
+    (P : Ideal S) (e : S ≃ₐ[R] S₁) :
+    ramificationIdx' p (P.map (e : S →+* S₁)) = ramificationIdx' p P := by
+  convert p.ramificationIdx'_comap_eq e.symm P
+  exact P.map_comap_of_equiv e.toRingEquiv
 
 @[deprecated (since := "2026-07-01")] alias ramificationIdx_map_eq := ramificationIdx'_map_eq
 
