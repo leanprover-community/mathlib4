@@ -5,7 +5,6 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Data.Set.NAry
 public import Mathlib.Order.SupClosed
 public import Mathlib.Order.UpperLower.Closure
 
@@ -31,7 +30,6 @@ We define the following notation in scope `SetFamily`:
 -/
 
 @[expose] public section
-
 
 open Function
 

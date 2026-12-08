@@ -5,9 +5,13 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Algebra.Order.Group.Basic
 public import Mathlib.Topology.Algebra.Group.Defs
 public import Mathlib.Topology.Order.LeftRightNhds
+
+import Mathlib.Algebra.Order.Group.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Topology on a linear ordered commutative group
@@ -18,7 +22,6 @@ We also prove continuity of `abs : G → G` and provide convenience lemmas like 
 -/
 
 public section
-
 
 open Set Filter Function
 

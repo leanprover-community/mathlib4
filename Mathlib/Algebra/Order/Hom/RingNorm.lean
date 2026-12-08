@@ -7,8 +7,7 @@ module
 
 public import Mathlib.Algebra.GroupWithZero.Hom
 public import Mathlib.Algebra.Order.Hom.GroupNorm
-public import Mathlib.Algebra.Ring.Defs
-
+public import Mathlib.Algebra.Order.Ring.Defs
 
 /-!
 # Algebraic order homomorphism classes
@@ -23,7 +22,7 @@ Ring norms
 * `MulRingSeminormClass`: Homs are ring seminorms that are multiplicative.
 * `MulRingNormClass`: Homs are ring norms that are multiplicative.
 
-## Notes
+## Implementation notes
 
 Typeclasses for seminorms are defined here while types of seminorms are defined in
 `Analysis.Normed.Group.Seminorm` and `Analysis.Normed.Ring.Seminorm` because absolute values are
@@ -94,3 +93,7 @@ instance (priority := 100) MulRingSeminormClass.toRingSeminormClass [NonAssocRin
 instance (priority := 100) MulRingNormClass.toRingNormClass [NonAssocRing α]
     [Semiring β] [PartialOrder β] [MulRingNormClass F α β] : RingNormClass F α β :=
   { ‹MulRingNormClass F α β›, MulRingSeminormClass.toRingSeminormClass with }
+
+theorem one_le_map_one [NonAssocRing α] [Nontrivial α] [Semiring β] [LinearOrder β]
+    [IsStrictOrderedRing β] [RingNormClass F α β] (f : F) : 1 ≤ f 1 := by
+  simpa [map_pos_of_ne_zero f one_ne_zero] using map_mul_le_mul f 1 1

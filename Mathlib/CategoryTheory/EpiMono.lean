@@ -5,8 +5,8 @@ Authors: Reid Barton, Kim Morrison
 -/
 module
 
-public import Mathlib.CategoryTheory.Groupoid
 public import Mathlib.CategoryTheory.CommSq
+public import Mathlib.CategoryTheory.Groupoid
 
 /-!
 # Facts about epimorphisms and monomorphisms.
@@ -16,7 +16,6 @@ since they are used by some lemmas for `Iso`, which is used everywhere.
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ u₁ u₂
 
@@ -237,7 +236,6 @@ instance [IsSplitMono f] : IsSplitEpi f.op :=
   .mk' IsSplitMono.exists_splitMono.some.op
 
 end Opposite
-
 
 section cubeLemma
 
