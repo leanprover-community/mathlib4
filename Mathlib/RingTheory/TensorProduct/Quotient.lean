@@ -94,10 +94,10 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The tensor product of an `S`-algebra `A` over `R` with the quotient of `T` by an ideal `I`
 is isomorphic (as an `S`-algebra) to the quotient of `A ⊗[R] T` by the extended ideal. -/
 noncomputable def tensorQuotientEquiv (I : Ideal T) :
-    A ⊗[R] (T ⧸ I) ≃ₐ[S] (A ⊗[R] T) ⧸ I.map (includeRight (A := A) (R := R)) :=
+    A ⊗[R] (T ⧸ I) ≃ₐ[S] (A ⊗[R] T) ⧸ I.map (includeRightRingHom (A := A) (R := R)) :=
   letI g : (A ⊗[R] T ⧸ LinearMap.range (AlgebraTensorModule.lTensor S A
       (I.subtype.restrictScalars R))) ≃ₗ[S]
-      A ⊗[R] T ⧸ (I.map (includeRight (A := A) (R := R))).restrictScalars S :=
+      A ⊗[R] T ⧸ (I.map (includeRightRingHom (A := A) (R := R))).restrictScalars S :=
     Submodule.quotEquivOfEq _ _ (AlgebraTensorModule.range_lTensor_idealMap _ _ _)
   .ofLinearEquiv (AlgebraTensorModule.tensorQuotientEquiv (R := R) S T A I ≪≫ₗ g) <| by
     refine LinearMap.map_mul_of_map_mul_tmul fun a₁ a₂ b₁ b₂ ↦ ?_

@@ -60,7 +60,8 @@ instance baseChange [FinitePresentation R A] : FinitePresentation B (B ⊗[R] A)
     Algebra.TensorProduct.map (AlgHom.id B B) f
   have hgsurj : Function.Surjective g := Algebra.FiniteType.baseChangeAux_surj B hsurj
   have hker_eq : RingHom.ker (RingHomClass.toRingHom g) =
-      Ideal.map Algebra.TensorProduct.includeRight (RingHom.ker (RingHomClass.toRingHom f)) :=
+      Ideal.map Algebra.TensorProduct.includeRightRingHom
+        (RingHom.ker (RingHomClass.toRingHom f)) :=
     Algebra.TensorProduct.lTensor_ker f hsurj
   have hfgg : Ideal.FG (RingHom.ker (RingHomClass.toRingHom g)) := by
     rw [hker_eq]
