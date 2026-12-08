@@ -157,7 +157,6 @@ theorem algebraMap_leftInverse :
   simp [algebraMapInv]
 
 variable {M} in
-@[simp]
 lemma algebraMapInv_algebraMap (r : R) :
     algebraMapInv (algebraMap R (ExteriorAlgebra R M) r) = r :=
   algebraMap_leftInverse M r
