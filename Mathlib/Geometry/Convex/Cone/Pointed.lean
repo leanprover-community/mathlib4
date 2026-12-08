@@ -427,6 +427,7 @@ lemma mem_span : x ∈ span R C ↔ ∃ p ∈ C, ∃ n ∈ C, x = p - n := by
   · exact ⟨-n, by simp [hn], x + n, by simp [h, hp], by simp⟩
 
 end DirectedOrderRing
+
 section Nonneg
 
 variable (R E)
@@ -470,10 +471,10 @@ variable {N : Type*} [AddCommMonoid N] [Module R N]
 
 /-- The cone of points at which the linear form `f` is nonnegative. Use this to denote a (closed)
 halfspace defined by a linear form. -/
-def nonneg (f : M →ₗ[R] R) : PointedCone R M := (PointedCone.positive R R).comap f
+def nonneg (f : M →ₗ[R] R) : PointedCone R M := (PointedCone.nonneg R R).comap f
 
-@[simp] lemma positive_comap_eq_nonneg (f : M →ₗ[R] R) :
-    (PointedCone.positive R R).comap f = f.nonneg := rfl
+@[simp] lemma nonneg_comap_eq_nonneg (f : M →ₗ[R] R) :
+    (PointedCone.nonneg R R).comap f = f.nonneg := rfl
 
 @[simp] lemma mem_nonneg {f : M →ₗ[R] R} {x : M} :
     x ∈ f.nonneg ↔ 0 ≤ f x := .rfl
@@ -484,7 +485,7 @@ def nonneg (f : M →ₗ[R] R) : PointedCone R M := (PointedCone.positive R R).c
 @[simp] lemma nonneg_zero : nonneg (0 : M →ₗ[R] R) = ⊤ := by ext x; simp
 
 @[simp] lemma nonneg_id :
-    (LinearMap.id : R →ₗ[R] R).nonneg = .positive R R := rfl
+    (.id : R →ₗ[R] R).nonneg = .nonneg R R := rfl
 
 @[simp] lemma comap_nonneg (f : M →ₗ[R] R) (g : N →ₗ[R] M) :
     f.nonneg.comap g = (f.comp g).nonneg := PointedCone.comap_comap ..
