@@ -10,21 +10,13 @@ public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
 /-!
 # Dynkin types
 
-This file defines the types `Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂` of the Cartan matrices of finite
-type, and the predicate that a matrix is one of their Cartan matrices after relabelling.
+This file defines the types for working with finite-type Cartan matrices up to equivalence.
 
 ## Main definitions
 
 * `CartanMatrix.DynkinType`: the types `Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂`.
-* `CartanMatrix.DynkinType.cartanMatrix`: the Cartan matrix of a Dynkin type.
-* `CartanMatrix.DynkinType.dual`: the dual of a Dynkin type, which swaps `Bₙ` and `Cₙ`.
 * `Matrix.IsOfDynkinType`: `M` is, after relabelling, the Cartan matrix of the Dynkin type `t`.
 * `Matrix.HasDynkinType`: `M` is of some Dynkin type.
-
-## Main results
-
-* `Matrix.IsOfDynkinType.submatrix_iff`: being of type `t` is invariant under relabelling.
-* `Matrix.IsOfDynkinType.transpose`: the transpose of a matrix of type `t` is of type `t.dual`.
 -/
 
 public section
