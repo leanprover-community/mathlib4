@@ -616,6 +616,17 @@ theorem sin_bound {x : ℂ} (hx : ‖x‖ ≤ 1) : ‖sin x - (x - x ^ 3 / 6)‖
       grw [exp_bound (by simpa) (by simp), exp_bound (by simpa) (by simp)]
     _ = ‖x‖ ^ 5 / 100 := by norm_num [mul_one_div]
 
+theorem norm_sin_sub_le_norm_sin_pow_three {x : ℂ} (hx : ‖x‖ ≤ 1) : ‖sin x - x‖ ≤ ‖sin x‖ ^ 3 := by
+  have h₁ : ‖sin x - x‖ ≤ ‖x‖ ^ 3 / 5 := by
+    have hcubic : ‖x - x ^ 3 / 6 - x‖ = ‖x‖ ^ 3 / 6 := by simp [Complex.norm_pow]
+    have hpow : ‖x‖ ^ 5 ≤ ‖x‖ ^ 3 := pow_le_pow_of_le_one (norm_nonneg x) hx (by simp)
+    linarith [sin_bound hx, norm_sub_le_norm_sub_add_norm_sub (sin x) (x - x ^ 3 / 6) x,
+      pow_nonneg (norm_nonneg x) 3]
+  have h₂ : 4 / 5 * ‖x‖ ≤ ‖sin x‖ := by
+    linarith [norm_le_norm_add_norm_sub (sin x) x,
+      pow_le_of_le_one (norm_nonneg x) hx three_ne_zero]
+  linarith [pow_le_pow_left₀ (by positivity) h₂ 3, pow_nonneg (norm_nonneg x) 3]
+
 end Complex
 
 namespace Real
@@ -917,6 +928,10 @@ theorem cos_bound {x : ℝ} (hx : |x| ≤ 1) : |cos x - (1 - x ^ 2 / 2)| ≤ |x|
 
 theorem sin_bound {x : ℝ} (hx : |x| ≤ 1) : |sin x - (x - x ^ 3 / 6)| ≤ |x| ^ 5 / 100 := by
   simpa [← ofReal_sin, ← norm_eq_abs, ← norm_real] using Complex.sin_bound (x := x) (by simpa)
+
+theorem abs_sin_sub_le_abs_sin_pow_three {x : ℝ} (hx : |x| ≤ 1) : |sin x - x| ≤ |sin x| ^ 3 := by
+  simpa [← ofReal_sin, ← norm_eq_abs, ← norm_real]
+    using Complex.norm_sin_sub_le_norm_sin_pow_three (x := x) (by simpa)
 
 theorem cos_pos_of_le_one {x : ℝ} (hx : |x| ≤ 1) : 0 < cos x :=
   calc 0 < 1 - x ^ 2 / 2 - |x| ^ 4 * (5 / 96) :=

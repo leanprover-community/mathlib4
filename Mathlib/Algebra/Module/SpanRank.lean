@@ -392,14 +392,14 @@ lemma Ideal.lift_spanRank_map_le (f : R →+* T) (I : Ideal R) :
     Cardinal.lift.{u} (I.map f).spanRank ≤ Cardinal.lift.{v} I.spanRank := by
   rw [← generators_card I, lift_spanRank_le_iff_exists_span_set_card_le]
   refine ⟨f '' I.generators, Cardinal.mk_image_le_lift, le_antisymm (span_le.2 (fun s ⟨r, hr, hfr⟩ ↦
-    hfr ▸ mem_map_of_mem _ <| span_generators I ▸ subset_span hr)) ?_⟩
+    by rw [← hfr]; exact mem_map_of_mem _ <| span_generators I ▸ subset_span hr)) ?_⟩
   refine map_le_of_le_comap (fun r hr ↦ ?_)
   simp only [submodule_span_eq, mem_comap]
   rw [← map_span, ← submodule_span_eq, span_generators]
   exact mem_map_of_mem f hr
 
 lemma Ideal.lift_spanRank_map_eq_of_ringEquiv (f : R ≃+* T) (I : Ideal R) :
-    Cardinal.lift.{u} (I.map f).spanRank = Cardinal.lift.{v} I.spanRank := by
+    Cardinal.lift.{u} (I.map (f : R →+* T)).spanRank = Cardinal.lift.{v} I.spanRank := by
   apply (I.lift_spanRank_map_le (f : R →+* T)).antisymm
   nth_rw 1 [← Ideal.map_of_equiv f (I := I)]
   exact Ideal.lift_spanRank_map_le (f.symm : T →+* R) _
@@ -409,7 +409,7 @@ lemma Ideal.spanRank_map_le (f : R →+* S) (I : Ideal R) : (I.map f).spanRank �
 
 @[simp]
 lemma Ideal.spanRank_map_eq_of_ringEquiv (f : R ≃+* S) (I : Ideal R) :
-    (I.map f).spanRank = I.spanRank := by
+    (I.map (f : R →+* S)).spanRank = I.spanRank := by
   simpa using I.lift_spanRank_map_eq_of_ringEquiv f
 
 lemma Ideal.spanFinrank_map_le_of_fg (f : R →+* T) {I : Ideal R} (hI : I.FG) :
@@ -420,7 +420,7 @@ lemma Ideal.spanFinrank_map_le_of_fg (f : R →+* T) {I : Ideal R} (hI : I.FG) :
 
 @[simp]
 lemma Ideal.spanFinrank_map_eq_of_ringEquiv (f : R ≃+* T) (I : Ideal R) :
-    (I.map f).spanFinrank = I.spanFinrank := by
+    (I.map (f : R →+* T)).spanFinrank = I.spanFinrank := by
   rw [Submodule.spanFinrank, Submodule.spanFinrank, ← Cardinal.toNat_lift.{u, v},
     ← Cardinal.toNat_lift.{v, u}, I.lift_spanRank_map_eq_of_ringEquiv f]
 
