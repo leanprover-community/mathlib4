@@ -293,29 +293,6 @@ theorem mem_comap {f : E →ₗ[R] F} {C : PointedCone R F} {x : E} : x ∈ C.co
 
 end Maps
 
-section PositiveCone
-
-variable (R E)
-variable [Semiring R] [PartialOrder R] [IsOrderedRing R]
-variable [AddCommMonoid E] [PartialOrder E] [IsOrderedAddMonoid E] [Module R E] [PosSMulMono R E]
-
-/-- The positive cone is the pointed cone formed by the set of nonnegative elements in an ordered
-module. -/
-@[simps!]
-def positive : PointedCone R E where
-  __ := AddSubmonoid.nonneg E
-  smul_mem' c _ hx := by simpa using smul_nonneg c.property hx
-
-@[simp]
-theorem mem_positive {x : E} : x ∈ positive R E ↔ 0 ≤ x :=
-  Iff.rfl
-
-@[simp, norm_cast]
-theorem toConvexCone_positive : ↑(positive R E) = ConvexCone.positive R E :=
-  rfl
-
-end PositiveCone
-
 section AddCommGroup
 
 variable {R M : Type*} [Ring R] [PartialOrder R] [IsOrderedRing R] [AddCommGroup E] [Module R E]
@@ -451,4 +428,75 @@ lemma mem_span : x ∈ span R C ↔ ∃ p ∈ C, ∃ n ∈ C, x = p - n := by
 
 end DirectedOrderRing
 
+section PositiveCone
+
+variable (R E)
+variable [Semiring R] [PartialOrder R] [IsOrderedRing R]
+variable [AddCommMonoid E] [PartialOrder E] [IsOrderedAddMonoid E] [Module R E] [PosSMulMono R E]
+
+/-- The positive cone is the pointed cone formed by the set of nonnegative elements in an ordered
+module. -/
+@[simps!]
+def positive : PointedCone R E where
+  __ := AddSubmonoid.nonneg E
+  smul_mem' c _ hx := by simpa using smul_nonneg c.property hx
+
+@[simp]
+theorem mem_positive {x : E} : x ∈ positive R E ↔ 0 ≤ x :=
+  Iff.rfl
+
+@[simp, norm_cast]
+theorem toConvexCone_positive : ↑(positive R E) = ConvexCone.positive R E :=
+  rfl
+
+end PositiveCone
+
 end PointedCone
+
+namespace LinearMap
+
+section Semiring
+
+variable {R : Type*} [Semiring R] [PartialOrder R] [IsOrderedRing R]
+variable {M : Type*} [AddCommMonoid M] [Module R M]
+
+/-- The cone of points at which the linear form `f` is nonnegative. -/
+def nonneg (f : M →ₗ[R] R) : PointedCone R M := (PointedCone.positive R R).comap f
+
+@[simp] lemma positive_comap_eq_nonneg (f : M →ₗ[R] R) :
+    (PointedCone.positive R R).comap f = f.nonneg := rfl
+
+@[simp] lemma mem_nonneg {f : M →ₗ[R] R} {x : M} :
+    x ∈ f.nonneg ↔ 0 ≤ f x := .rfl
+
+@[simp] lemma subset_nonneg {f : M →ₗ[R] R} {s : Set M} :
+    s ⊆ f.nonneg ↔ ∀ x ∈ s, 0 ≤ f x := .rfl
+
+@[simp] lemma nonneg_zero : nonneg (0 : M →ₗ[R] R) = ⊤ := by ext x; simp
+
+lemma ker_le_nonneg {f : M →ₗ[R] R} : f.ker ≤ f.nonneg := fun _ hx ↦ by
+  simp [mem_ker.mp hx]
+
+lemma le_nonneg_add {C : PointedCone R M} {f g : M →ₗ[R] R}
+    (hCf : C ≤ f.nonneg) (hCg : C ≤ g.nonneg) : C ≤ (f + g).nonneg :=
+  fun _ hx ↦ add_nonneg (hCf hx) (hCg hx)
+
+@[simp] lemma hull_le_nonneg_iff {f : M →ₗ[R] R} {s : Set M} :
+    PointedCone.hull R s ≤ f.nonneg ↔ ∀ x ∈ s, 0 ≤ f x :=
+  Submodule.span_le
+
+end Semiring
+
+section Ring
+
+variable {R : Type*} [Ring R] [LinearOrder R] [IsOrderedRing R]
+variable {M : Type*} [AddCommGroup M] [Module R M]
+
+/-- The lineality space of the nonnegative cone of `f` is the kernel of `f`. -/
+@[simp] lemma lineal_nonneg (f : M →ₗ[R] R) : f.nonneg.lineal = f.ker := by
+  ext x
+  simp [le_antisymm_iff, and_comm]
+
+end Ring
+
+end LinearMap
