@@ -535,6 +535,18 @@ theorem comap_injective (f : α → β) (hf : Function.Surjective f) :
 theorem le_comap_map {r : Setoid α} {f : α → β} : r ≤ comap f (r.map f) :=
   fun _ _ h => Relation.EqvGen.rel _ _ ⟨_, _, h, rfl, rfl⟩
 
+@[simp]
+theorem comap_bot (f : α → β) : comap f ⊥ = ker f := rfl
+
+@[simp]
+theorem comap_top (f : α → β) : comap f ⊤ = ⊤ := rfl
+
+theorem ker_comp (g : β → γ) (f : α → β) : ker (g ∘ f) = comap f (ker g) := rfl
+
+theorem ker_le_comap (f : α → β) (s : Setoid β) : ker f ≤ comap f s := by
+  rw [← comap_bot]
+  exact comap_monotone f bot_le
+
 theorem comap_map_of_ker_le (f : α → β) (r : Setoid α) (hf : ker f ≤ r) :
     comap f (r.map f) = r := by
   apply le_antisymm _ le_comap_map
