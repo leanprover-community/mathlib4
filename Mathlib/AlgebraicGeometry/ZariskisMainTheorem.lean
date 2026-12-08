@@ -256,7 +256,7 @@ lemma Scheme.Hom.exists_isIso_morphismRestrict_toNormalization
   have H' : f.fromNormalization.appLE _ _ ((normalization f).basicOpen_le _) ≫
     f.toNormalization.app _ = f.appLE U W H := by
     simp only [app_eq_appLE]
-    exact (appLE_comp_appLE _ _ _ _ _ _ _).trans (by simp [W])
+    exact (appLE_comp_appLE ..).trans (by simp [W])
   have : IsIso ((toNormalization f).app ((normalization f).basicOpen r)) := by
     have H : (f.toNormalization ∣_ V y) ⁻¹ᵁ (V y).ι ⁻¹ᵁ (normalization f).basicOpen r =
         (Scheme.homOfLE _ (f.toNormalization.preimage_mono hrV)).opensRange := by

@@ -125,8 +125,8 @@ instance baseChange [QuasiFinite R S] {A : Type*} [CommRing A] [Algebra R A] :
   let p := P.under R
   let := Localization.AtPrime.algebraOfLiesOver p P
   let e : P.Fiber (A ⊗[R] S) ≃ₐ[P.ResidueField] P.ResidueField ⊗[p.ResidueField] (p.Fiber S) :=
-    (Algebra.TensorProduct.cancelBaseChange _ _ _ _ _).trans
-      (Algebra.TensorProduct.cancelBaseChange _ _ _ _ _).symm
+    (Algebra.TensorProduct.cancelBaseChange ..).trans
+      (Algebra.TensorProduct.cancelBaseChange ..).symm
   exact .of_surjective e.symm.toLinearMap e.symm.surjective
 
 open IsLocalRing in

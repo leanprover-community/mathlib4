@@ -608,7 +608,7 @@ smallest non-unital subalgebra containing both `S` and `star S`. -/
 def starClosure (S : NonUnitalSubalgebra R A) : NonUnitalStarSubalgebra R A where
   toNonUnitalSubalgebra := S ⊔ star S
   star_mem' {a} ha := by
-    simpa [← mem_star_iff _ a, ← (@NonUnitalAlgebra.gi R A _ _ _ _ _).l_sup_u _ _, star_adjoin_comm,
+    simpa [← mem_star_iff _ a, ← (@NonUnitalAlgebra.gi R A ..).l_sup_u _ _, star_adjoin_comm,
       Set.union_comm] using ha
 
 @[simp]

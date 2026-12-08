@@ -355,7 +355,7 @@ def fromGlued : 𝒰.gluedCover.glued ⟶ X := by
 
 @[simp, reassoc]
 theorem ι_fromGlued (x : 𝒰.I₀) : 𝒰.gluedCover.ι x ≫ 𝒰.fromGlued = 𝒰.f x :=
-  Multicoequalizer.π_desc _ _ _ _ _
+  Multicoequalizer.π_desc ..
 
 set_option backward.isDefEq.respectTransparency.types false in
 theorem fromGlued_injective : Function.Injective 𝒰.fromGlued := by
@@ -747,7 +747,7 @@ def isColimit : IsColimit (cocone F) where
     simp)
   fac s j := by
     refine (Category.assoc _ _ _).trans ?_
-    conv_lhs => enter [2]; tactic => exact Multicoequalizer.π_desc _ _ _ _ _
+    conv_lhs => enter [2]; tactic => exact Multicoequalizer.π_desc ..
     simp
   uniq s m hm := Multicoequalizer.hom_ext _ _ _ fun i ↦ by
     simp [← hm ↓i, cocone, reassoc_of% glueDataι_naturality]
