@@ -68,6 +68,8 @@ def Subfield.topologicalClosure (K : Subfield α) : Subfield α :=
       · rw [← inv_coe_set, ← Set.image_inv_eq_inv]
         exact mem_closure_image (continuousAt_inv₀ h) hx }
 
+/-- A subfield of a topological field is dense if and only if its topological closure is the entire
+field. -/
 theorem Subfield.dense_iff_topologicalClosure_eq_top {s : Subfield α} :
     Dense (s : Set α) ↔ s.topologicalClosure = ⊤ := by
   rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
