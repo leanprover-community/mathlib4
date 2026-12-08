@@ -653,7 +653,7 @@ theorem rightAdj_apply [SupSet α] [LE β] (f : α → β) (b : β) :
     rightAdj f b = sSup {a | f a ≤ b} := rfl
 
 @[to_dual (rename := f ↔ g) (reorder := f g)]
-theorem rightAdj_le_rightAdj [CompleteLattice α] [Preorder β] {f g : α → β} (h : f ≤ g) :
+theorem rightAdj_anti [CompleteLattice α] [Preorder β] {f g : α → β} (h : f ≤ g) :
     rightAdj g ≤ rightAdj f :=
   fun _ => sSup_le_sSup <| fun x hx => (h x).trans hx
 
@@ -678,7 +678,7 @@ theorem leftAdj_rightAdj (f : F) : leftAdj (rightAdj f) = f := by
 @[to_dual (attr := simp) (reorder := f g) (rename := f ↔ g)]
 theorem rightAdj_le_rightAdj_iff {f g : F} :
     rightAdj f ≤ rightAdj g ↔ (g : α → β) ≤ f := by
-  refine ⟨fun h x => ?_, rightAdj_le_rightAdj⟩
+  refine ⟨fun h x => ?_, rightAdj_anti⟩
   rw [(rightAdj_gc g).le_iff_le]
   exact ((rightAdj_gc f).le_u_l x).trans (h _)
 
