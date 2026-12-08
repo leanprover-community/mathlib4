@@ -28,16 +28,13 @@ The API follows `Mathlib.LinearAlgebra.Matrix.Block`.
 ## Main results
 
 * `Matrix.BlockTriangularAtLevel.mul`: multiplication adds levels.
-* `Matrix.BlockTriangularAtLevel.pow`: taking the `p`th power multiplies the level by `p`.
-* `Matrix.BlockTriangularAtLevel.eq_zero_of_range_subset`: a level exceeding the range of the
-  block labels forces the matrix to vanish.
-* `Matrix.BlockTriangularAtLevel.eq_zero_of_fin_labels` and
-  `Matrix.BlockTriangularAtLevel.eq_zero_of_fin`: finite-label specializations of the zero theorem.
-* `Matrix.BlockTriangularAtLevel.commutator`: the commutator has the sum of the levels.
+* `Matrix.BlockTriangularAtLevel.commutator`: the commutator adds levels.
+* `Matrix.IsUpperTriangular.commutator` and `Matrix.IsLowerTriangular.commutator`:
+  over a commutative ring, the commutator of triangular matrices is strictly triangular.
 
 ## Tags
 
-matrix, block triangular at level
+matrix, block triangular, commutator
 -/
 
 @[expose] public section
@@ -221,7 +218,7 @@ theorem BlockTriangularAtLevel.eq_zero_of_fin_labels
       exact ⟨Nat.zero_le _, Nat.le_of_lt_succ (b i).isLt⟩
     · simpa only [Nat.cast_id, zero_add] using Nat.lt_of_succ_le hk
 
-theorem BlockTriangularAtLevel.eq_zero_of_fin {M : Matrix (Fin n) (Fin n) R}
+theorem BlockTriangularAtLevel.eq_zero_of_fin_val {M : Matrix (Fin n) (Fin n) R}
     (hM : M.BlockTriangularAtLevel Fin.val k) (hk : n ≤ k) : M = 0 :=
   hM.eq_zero_of_fin_labels (b := id) hk
 
