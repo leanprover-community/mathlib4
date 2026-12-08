@@ -858,8 +858,7 @@ theorem tanh_neg : tanh (-x) = -tanh x := by simp [tanh]
 theorem coth_zero : coth 0 = 0 := by simp [coth]
 
 @[simp]
-theorem coth_neg : coth (-x) = -coth x :=
-  ofReal_inj.1 <| by simp
+theorem coth_neg : coth (-x) = -coth x := by simp [coth]
 
 @[simp]
 theorem cosh_add_sinh : cosh x + sinh x = exp x := by rw [← ofReal_inj]; simp
