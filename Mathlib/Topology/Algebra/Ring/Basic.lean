@@ -156,6 +156,8 @@ theorem topologicalClosure_coe (s : NonUnitalSubsemiring R) :
     (s.topologicalClosure : Set R) = _root_.closure (s : Set R) :=
   rfl
 
+/-- A non-unital subsemiring of a non-unital topological semiring is dense if and only if its
+topological closure is the entire semiring. -/
 theorem dense_iff_topologicalClosure_eq_top {s : NonUnitalSubsemiring R} :
     Dense (s : Set R) ↔ s.topologicalClosure = ⊤ := by
   rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
@@ -228,6 +230,8 @@ theorem Subsemiring.topologicalClosure_coe (s : Subsemiring R) :
     (s.topologicalClosure : Set R) = _root_.closure (s : Set R) :=
   rfl
 
+/-- A subsemiring of a topological semiring is dense if and only if its topological closure is the
+entire semiring. -/
 theorem Subsemiring.dense_iff_topologicalClosure_eq_top {s : Subsemiring R} :
     Dense (s : Set R) ↔ s.topologicalClosure = ⊤ := by
   rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
@@ -449,6 +453,8 @@ def topologicalClosure (S : NonUnitalSubring R) : NonUnitalSubring R :=
   { S.toSubsemigroup.topologicalClosure, S.toAddSubgroup.topologicalClosure with
     carrier := _root_.closure (S : Set R) }
 
+/-- A non-unital subring of a non-unital topological ring is dense if and only if its topological
+closure is the entire ring. -/
 theorem dense_iff_topologicalClosure_eq_top {s : NonUnitalSubring R} :
     Dense (s : Set R) ↔ s.topologicalClosure = ⊤ := by
   rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
@@ -511,6 +517,8 @@ def Subring.topologicalClosure (S : Subring R) : Subring R :=
   { S.toSubmonoid.topologicalClosure, S.toAddSubgroup.topologicalClosure with
     carrier := _root_.closure (S : Set R) }
 
+/-- A subring of a topological ring is dense if and only if its topological closure is the entire
+ring. -/
 theorem Subring.dense_iff_topologicalClosure_eq_top {s : Subring R} :
     Dense (s : Set R) ↔ s.topologicalClosure = ⊤ := by
   rw [← SetLike.coe_set_eq, dense_iff_closure_eq]

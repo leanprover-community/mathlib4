@@ -593,6 +593,8 @@ instance [IsSemitopologicalSemiring A] (s : Subalgebra R A) : IsSemitopologicalS
 
 variable [IsSemitopologicalSemiring A]
 
+/-- A subalgebra of a topological algebra is dense if and only if its topological closure is the
+entire algebra. -/
 theorem Subalgebra.dense_iff_topologicalClosure_eq_top {s : Subalgebra R A} :
     Dense (s : Set A) ↔ s.topologicalClosure = ⊤ := by
   rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
