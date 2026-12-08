@@ -54,19 +54,31 @@ for some `v : HeightOneSpectrum (𝓞 K)`. -/
 open Finset Polynomial in
 /-- An element that is integral over a ring whose image lies in the closed unit ball of a
 non-archimedean absolute value lies in the closed unit ball as well. -/
-lemma IsNonarchimedean.apply_le_one_of_isIntegral {R K : Type*} [CommRing R] [CommRing K]
-    [Nontrivial K] [Algebra R K] {f : AbsoluteValue K ℝ} (hf : IsNonarchimedean f)
-    (hR : ∀ r, f (algebraMap R K r) ≤ 1) {x : K} (hx : IsIntegral R x) : f x ≤ 1 := by
+lemma IsNonarchimedean.apply_le_one_of_isIntegral {R K S : Type*} [CommRing R] [Ring K]
+    [Algebra R K] [Semiring S] [LinearOrder S] [IsStrictOrderedRing S]
+    {f : AbsoluteValue K S} (hf : IsNonarchimedean f) (hR : ∀ r, f (algebraMap R K r) ≤ 1)
+    {x : K} (hx : IsIntegral R x) : f x ≤ 1 := by
   obtain ⟨p, hp, hpx⟩ := hx
   by_contra! h
-  suffices f (∑ i ∈ range (p.natDegree + 1), (algebraMap R K) (p.coeff i) * x ^ i) =
-      f ((algebraMap R K) (p.coeff p.natDegree) * x ^ p.natDegree) by
+  have : Nontrivial K := ⟨x, algebraMap R K 0, by grind⟩
+  have hneg (a : K) : f (-a) = f a := by
+    simp only [← sq_eq_sq₀ (f.nonneg _) (f.nonneg _), sq, ← map_mul, neg_mul_neg]
+  let : MonoidHomClass (AbsoluteValue K S) K S := { AbsoluteValue.mulHomClass with
+      map_one := fun v ↦
+        v.map_one_of_isLeftRegular (strictMono_mul_left_of_pos (v.pos one_ne_zero)).injective }
+  let term (i : ℕ) := algebraMap R K (p.coeff i) * x ^ i
+  -- If the leading term determines the value of the sum, then evaluating the monic
+  -- polynomial at its root gives `0 = f x ^ p.natDegree`, contradicting positivity.
+  suffices f (∑ i ∈ range (p.natDegree + 1), term i) = f (term p.natDegree) by
     refine (pow_pos (one_pos.trans h) p.natDegree).ne ?_
-    simpa [← eval₂_eq_sum_range, hpx, hp.coeff_natDegree] using this
-  refine hf.apply_sum_eq_of_lt (fun i ↦ algebraMap R K (p.coeff i) * x ^ i) (map_neg_eq_map f)
-    (self_mem_range_succ p.natDegree) fun j hj hjn ↦ ?_
-  simp only [map_mul, map_pow, hp.coeff_natDegree, map_one, one_mul]
-  exact (mul_le_of_le_one_left (by positivity) (hR _)).trans_lt (pow_lt_pow_right₀ h (by grind))
+    simpa [term, ← eval₂_eq_sum_range, hpx, hp.coeff_natDegree]
+  -- Every lower term is bounded by the corresponding power of `f x`, since its
+  -- coefficient has value at most `1`. These powers are strictly increasing.
+  refine hf.apply_sum_eq_of_lt term hneg (self_mem_range_succ p.natDegree) fun j hj hjn ↦ ?_
+  simp only [term, map_mul, map_pow, hp.coeff_natDegree, map_one, one_mul]
+  calc f (algebraMap R K (p.coeff j)) * f x ^ j
+    _ ≤ f x ^ j := mul_le_of_le_one_left (pow_nonneg (f.nonneg _) _) (hR _)
+    _ < f x ^ p.natDegree := pow_lt_pow_right₀ h <| by lia [mem_range.mp hj]
 
 variable {K : Type*} [Field K]
 variable {f : AbsoluteValue K ℝ} (hfna : IsNonarchimedean f) (hf_nontriv : f.IsNontrivial)
