@@ -317,7 +317,7 @@ private noncomputable def restrictIci (d : F.WellOrderInductionData)
       rw [dsimp% d.map_lift j (Set.Ici.isSuccLimit_coe _ hj)
         ((sectionsEquivOfInitial (hφ j).functor.op _).symm s) i hi]
       obtain ⟨t, rfl⟩ := (sectionsEquivOfInitial (hφ j).functor.op
-        ((Set.subtypeVal_monotone _).functor.op ⋙ F)).surjective s
+        ((Set.subtypeVal_monotone (.Iio j.val)).functor.op ⋙ F)).surjective s
       simp [dsimp% (sectionsEquivOfInitial (hφ j).functor.op
         ((Set.subtypeVal_monotone _).functor.op ⋙ F)).symm_apply_apply t, φ] }
 
