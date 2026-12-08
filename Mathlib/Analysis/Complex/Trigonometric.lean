@@ -254,7 +254,6 @@ theorem ofReal_coth (x : ℝ) : (Real.coth x : ℂ) = coth x :=
 @[simp]
 theorem coth_ofReal_im (x : ℝ) : (coth x).im = 0 := by rw [← ofReal_coth_ofReal_re, ofReal_im]
 
-@[simp]
 theorem coth_ofReal_re (x : ℝ) : (coth x).re = Real.coth x :=
   rfl
 
