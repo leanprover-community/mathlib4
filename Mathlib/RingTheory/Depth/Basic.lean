@@ -521,11 +521,11 @@ lemma IsLocalRing.depth_quotient_isRegular_add_length_eq_depth [IsLocalRing R]
     (M : ModuleCat.{v} R) (rs : List R) (reg : IsRegular M rs) :
     IsLocalRing.depth (ModuleCat.of R (M ⧸ (Ideal.ofList rs) • (⊤ : Submodule R M))) + rs.length =
     IsLocalRing.depth M := by
-  apply Ideal.depth_quotient_isRegular_add_length_eq_ideal_depth _ M rs reg.1
+  apply Ideal.depth_quotient_isRegular_add_length_eq_ideal_depth _ M rs reg.toIsWeaklyRegular
   intro r hr
   simp only [mem_maximalIdeal, mem_nonunits_iff]
   by_contra isu
-  absurd reg.2
+  absurd reg.top_ne_smul
   simp [eq_top_of_isUnit_mem (ofList rs) (Ideal.subset_span hr) isu]
 
 section ring
@@ -563,7 +563,7 @@ lemma IsLocalRing.depth_eq_of_algebraMap_surjective [IsLocalRing R] [IsNoetheria
       rcases hr with ⟨r', hr', eq⟩
       simpa [← eq] using mem r' hr'
     have reg' : IsRegular M (rs.map (algebraMap R S)) := by
-      refine ⟨(isWeaklyRegular_map_algebraMap_iff S M rs).mpr reg.1, ?_⟩
+      refine ⟨(isWeaklyRegular_map_algebraMap_iff S M rs).mpr reg.toIsWeaklyRegular, ?_⟩
       apply (ne_top_of_le_ne_top (Ne.symm _) (Submodule.smul_mono_left (span_le.mpr (mem' ·)))).symm
       apply Submodule.top_ne_ideal_smul_of_le_jacobson_annihilator
       exact IsLocalRing.maximalIdeal_le_jacobson _
@@ -577,7 +577,8 @@ lemma IsLocalRing.depth_eq_of_algebraMap_surjective [IsLocalRing R] [IsNoetheria
         simpa only [← hrs'] using List.mem_map_of_mem hr
       simpa using this
     have reg' : IsRegular M rs' := by
-      refine ⟨(isWeaklyRegular_map_algebraMap_iff S M rs').mp (by simpa [hrs'] using reg.1), ?_⟩
+      refine ⟨(isWeaklyRegular_map_algebraMap_iff S M rs').mp
+        (by simpa [hrs'] using reg.toIsWeaklyRegular), ?_⟩
       apply (ne_top_of_le_ne_top (Ne.symm _) (Submodule.smul_mono_left (span_le.mpr (mem' ·)))).symm
       apply Submodule.top_ne_ideal_smul_of_le_jacobson_annihilator
       exact IsLocalRing.maximalIdeal_le_jacobson _
