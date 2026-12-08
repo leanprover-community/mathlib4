@@ -22,6 +22,7 @@ import Mathlib.RingTheory.TensorProduct.Pi
 In this file, we define the notion of quasi-finite algebras and prove basic properties about them
 
 ## Main definition and results
+
 - `Algebra.QuasiFinite`: The class of quasi-finite algebras.
   We say that an `R`-algebra `S` is quasi-finite
   if `κ(p) ⊗[R] S` is finite-dimensional over `κ(p)` for all primes `p` of `R`.
@@ -124,8 +125,8 @@ instance baseChange [QuasiFinite R S] {A : Type*} [CommRing A] [Algebra R A] :
   let p := P.under R
   let := Localization.AtPrime.algebraOfLiesOver p P
   let e : P.Fiber (A ⊗[R] S) ≃ₐ[P.ResidueField] P.ResidueField ⊗[p.ResidueField] (p.Fiber S) :=
-    (Algebra.TensorProduct.cancelBaseChange _ _ _ _ _).trans
-      (Algebra.TensorProduct.cancelBaseChange _ _ _ _ _).symm
+    (Algebra.TensorProduct.cancelBaseChange ..).trans
+      (Algebra.TensorProduct.cancelBaseChange ..).symm
   exact .of_surjective e.symm.toLinearMap e.symm.surjective
 
 open IsLocalRing in

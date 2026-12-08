@@ -239,7 +239,7 @@ def map (g : (i : ι) → G i →+* G' i)
     (hg : ∀ i j h, (g j).comp (f i j h) = (f' i j h).comp (g i))
     {i : ι} (x : G i) :
     map g hg (of G _ _ x) = of G' (fun _ _ h ↦ f' _ _ h) i (g i x) :=
-  lift_of _ _ _ _ _
+  lift_of ..
 
 @[simp] lemma map_id :
     map (fun _ ↦ RingHom.id _) (fun _ _ _ ↦ rfl) = .id (DirectLimit G fun _ _ h ↦ f _ _ h) := by
@@ -319,7 +319,6 @@ theorem exists_inv {p : Ring.DirectLimit G f} : p ≠ 0 → ∃ y, p * y = 1 :=
         (Ring.DirectLimit.of _ _ _).map_one]⟩
 
 section
-
 
 open scoped Classical in
 /-- Noncomputable multiplicative inverse in a direct limit of fields. -/

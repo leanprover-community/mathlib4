@@ -16,13 +16,14 @@ This file defines hom classes for common properties at the intersection of order
 ## Typeclasses
 
 Group norms
+
 * `AddGroupSeminormClass`: Homs are nonnegative, subadditive, even and preserve zero.
 * `GroupSeminormClass`: Homs are nonnegative, respect `f (a * b) ≤ f a + f b`, `f a⁻¹ = f a` and
   preserve zero.
 * `AddGroupNormClass`: Homs are seminorms such that `f x = 0 → x = 0` for all `x`.
 * `GroupNormClass`: Homs are seminorms such that `f x = 0 → x = 1` for all `x`.
 
-## Notes
+## Implementation notes
 
 Typeclasses for seminorms are defined here while types of seminorms are defined in
 `Analysis.Normed.Group.Seminorm` and `Analysis.Normed.Ring.Seminorm` because absolute values are

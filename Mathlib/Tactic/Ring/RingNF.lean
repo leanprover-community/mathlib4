@@ -76,6 +76,7 @@ Evaluates an expression `e` into a normalized representation as a polynomial.
 
 This is a variant of `Mathlib.Tactic.Ring.eval`, the main driver of the `ring` tactic.
 It differs in
+
 * operating on `Expr` (input) and `Simp.Result` (output), rather than typed `Qq` versions of these;
 * throwing an error if the expression `e` is an atom for the `ring` tactic.
 -/
