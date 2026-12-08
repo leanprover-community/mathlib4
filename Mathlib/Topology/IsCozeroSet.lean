@@ -9,6 +9,7 @@ public import Mathlib.Topology.ContinuousMap.Lattice
 public import Mathlib.Topology.Separation.PerfectlyNormal
 public import Mathlib.Topology.UnitInterval
 
+import Mathlib.Algebra.Order.Group.Indicator
 import Mathlib.Topology.Algebra.Indicator
 
 /-! # Cozero sets
@@ -50,7 +51,7 @@ lemma IsCozeroSet.exists_nonneg_le_one (hu : IsCozeroSet u) :
     ∃ f : C(X, ℝ), 0 ≤ f ∧ f ≤ 1 ∧ support f = u := by
   obtain ⟨f, hf, rfl⟩ := hu.exists_nonneg
   exact ⟨f ⊓ 1, fun x ↦ by simpa using hf x, by simp, by
-    ext; grind [support, ContinuousMap.inf_apply, ContinuousMap.one_apply]⟩
+    ext; grind [support, ContinuousMap.inf_apply]⟩
 
 /-- A set is a cozero set if and only if it is the support of a continuous function to the unit
 interval. -/
