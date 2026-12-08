@@ -261,7 +261,7 @@ lemma IsChain.length_le_length_destutter [IsEquiv α Rᶜ] :
     simpa [destutter_cons_cons, rel_of_isChain_cons_cons hl₁]
       using! hl₁.tail.length_le_length_destutter (hl.cons_cons _)
 
-/-- `destutter` of `≠` gives a list of maximal length over any chain.
+/-- `destutter (≠)` gives a list of maximal length over any chain.
 
 In other words, `l.destutter (≠)` is a `≠`-chain sublist of `l`, and is at least as long as any
 other `≠`-chain sublist. -/
