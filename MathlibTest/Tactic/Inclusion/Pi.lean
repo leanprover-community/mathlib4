@@ -22,9 +22,17 @@ example :
     |π - 3.14159265358979323846264338327950288419716939937510582097494| < 1e-58 := by
   dyadic_interval [prec := 400]
 
+example :
+    |exp (π * √43) - (960 ^ 3 + 744)| < 1e-3 := by
+  dyadic_interval [prec := 50]
+
+example :
+    |exp (π * √67) - (5280 ^ 3 + 744)| < 1e-5 := by
+  dyadic_interval [prec := 60]
+
 -- Ramanujan's constant
 example :
-    |exp (π * √163) - 262537412640768744| < 1e-12 := by
+    |exp (π * √163) - (640320 ^ 3 + 744)| < 1e-12 := by
   dyadic_interval [prec := 120]
 
 end Inclusion.Tests
