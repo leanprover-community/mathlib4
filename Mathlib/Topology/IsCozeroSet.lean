@@ -12,11 +12,12 @@ public import Mathlib.Topology.UnitInterval
 import Mathlib.Topology.Algebra.Indicator
 
 /-! # Cozero sets
+
 In this file we define cozero sets as sets that are the support of a continuous function to `ℝ`. In
 perfectly normal spaces (in particular in metric spaces) this is equivalent to being open, but in
 general it is a stronger property.
 
-## Main definitions & results:
+## Main definitions and results
 * `IsCozeroSet u`: predicate stating that `u` is the cozero set of some continuous function to `ℝ`.
 * Every cozero set is open, and in perfectly normal spaces every open set is a cozero set.
 * Every clopen set is a cozero set.
@@ -33,7 +34,7 @@ open scoped Topology unitInterval
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {u : Set X}
 
-/-- A set is a cozero set if it is the support of some continuous function to `ℝ`. -/
+/-- A set is a *cozero set* if it is the support of some continuous function to `ℝ`. -/
 @[expose]
 def IsCozeroSet (u : Set X) : Prop := ∃ f : C(X, ℝ), support f = u
 
@@ -75,7 +76,7 @@ lemma IsOpen.isCozeroSet [PerfectlyNormalSpace X] (hu : IsOpen u) : IsCozeroSet 
   grind [support]
 
 lemma IsClopen.isCozeroSet (hu : IsClopen u) : IsCozeroSet u :=
-  ⟨⟨u.indicator 1, hu.continuous_indicator continuous_const⟩, by simp⟩
+  ⟨⟨u.indicator 1, by fun_prop⟩, by simp⟩
 
 lemma IsCozeroSet.preimage (hu : IsCozeroSet u) {f : Y → X} (hf : Continuous f) :
     IsCozeroSet (f ⁻¹' u) := by
@@ -143,17 +144,19 @@ lemma continuous_sSup_fiber {f : X → Y} (hf : IsProperMap f) (hf' : IsOpenMap 
           not_exists, not_and] at h ⊢
           intro x hx
           contrapose! hx
-          exact (le_iSup₂ x hx).trans_lt h
+          grw [← h, ← le_iSup₂ x hx]
         · have ⟨x, hx, hx'⟩ :=
             (hf.isCompact_preimage isCompact_singleton).exists_isMaxOn hy hg.continuousOn
           rw [mem_preimage, mem_Iio, ← iSup_subtype'', hx'.iSup_eq hx]
           grind
 
+@[to_dual existing]
 lemma continuous_sInf_fiber {f : X → Y} (hf : IsProperMap f) (hf' : IsOpenMap f)
     {α : Type*} [CompleteLinearOrder α] [TopologicalSpace α] [OrderTopology α]
     {g : X → α} (hg : Continuous g) : Continuous fun y ↦ ⨅ x ∈ f ⁻¹' {y}, g x :=
   continuous_ofDual.comp <| continuous_sSup_fiber hf hf' (continuous_toDual.comp hg)
 
+@[to_dual]
 lemma continuous_parametric_iSup [CompactSpace Y]
     {α : Type*} [CompleteLinearOrder α] [TopologicalSpace α] [OrderTopology α]
     {f : X → Y → α} (hf : Continuous f.uncurry) :
@@ -161,14 +164,6 @@ lemma continuous_parametric_iSup [CompactSpace Y]
   (continuous_sSup_fiber isProperMap_fst_of_compactSpace isOpenMap_fst hf).congr fun x ↦
     le_antisymm (iSup₂_le fun ⟨x, y⟩ _ ↦ le_iSup_of_le y <| by grind)
       (iSup_le fun y ↦ le_iSup₂_of_le (x, y) rfl le_rfl)
-
-lemma continuous_parametric_iInf [CompactSpace Y]
-    {α : Type*} [CompleteLinearOrder α] [TopologicalSpace α] [OrderTopology α]
-    {f : X → Y → α} (hf : Continuous f.uncurry) :
-    Continuous fun x ↦ ⨅ y, f x y :=
-  (continuous_sInf_fiber isProperMap_fst_of_compactSpace isOpenMap_fst hf).congr fun x ↦
-    le_antisymm (le_iInf fun y ↦ iInf₂_le_of_le (x, y) rfl le_rfl)
-      (le_iInf₂ fun ⟨x, y⟩ _ ↦ iInf_le_of_le y <| by grind)
 
 /-- The image of a cozero set `u` under any proper open map `f : X → Y` is a cozero set. -/
 lemma IsCozeroSet.image (hu : IsCozeroSet u) {f : X → Y} (hf : IsProperMap f)
@@ -191,7 +186,8 @@ lemma IsCozeroSet.coimage (hu : IsCozeroSet u) {f : X → Y} (hf : IsProperMap f
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · simp only [mem_preimage, mem_singleton_iff, ContinuousMap.coe_mk, mem_support, mem_compl_iff,
       mem_image, not_exists, not_and, ← pos_iff_ne_zero, not_imp_not] at h ⊢
-    exact fun x hx ↦ h.trans_le (iInf₂_le x hx)
+    intro x hx
+    grw [h, iInf₂_le x hx]
   · rw [mem_support, ← pos_iff_ne_zero]
     dsimp
     obtain hy | hy := (f ⁻¹' {y}).eq_empty_or_nonempty
