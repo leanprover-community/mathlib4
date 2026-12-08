@@ -9,12 +9,12 @@ public import Mathlib.RingTheory.Ideal.IsPrimary
 public import Mathlib.RingTheory.Ideal.Over
 
 /-!
-
 # Minimal primes
 
 We provide various results concerning the minimal primes above an ideal.
 
 ## Main results
+
 - `Ideal.minimalPrimes`: `I.minimalPrimes` is the set of ideals that are minimal primes over `I`.
 - `minimalPrimes`: `minimalPrimes R` is the set of minimal primes of `R`.
 - `Ideal.exists_minimalPrimes_le`: Every prime ideal over `I` contains a minimal prime over `I`.
@@ -24,7 +24,6 @@ We provide various results concerning the minimal primes above an ideal.
 
 Further results that need the theory of localizations can be found in
 `Mathlib/RingTheory/Ideal/MinimalPrime/Localization.lean`.
-
 -/
 
 @[expose] public section
@@ -62,14 +61,10 @@ This is defined as `Ideal.minimalPrimes ⊥`. -/
 abbrev minimalPrimes : Set (Ideal R) :=
   {p | IsMinimalPrime p}
 
-lemma minimalPrimes_eq_minimals : minimalPrimes R = {x | Minimal Ideal.IsPrime x} :=
-  congr(Minimal $(by simp))
+lemma minimalPrimes_eq_minimals : minimalPrimes R = {x | Minimal Ideal.IsPrime x} := by
+  ext; simp [Ideal.IsMinimalPrime]
 
 variable {I J}
-
-@[deprecated "Use `Ideal.IsMinimalPrime.isPrime` instead." (since := "2026-05-08")]
-theorem Ideal.minimalPrimes_isPrime {p : Ideal R} (h : p ∈ minimalPrimes R) : p.IsPrime :=
-  h.1.1
 
 theorem Ideal.exists_minimalPrimes_le [J.IsPrime] (e : I ≤ J) : ∃ p ∈ I.minimalPrimes, p ≤ J := by
   set S := { p : (Ideal R)ᵒᵈ | Ideal.IsPrime p ∧ I ≤ OrderDual.ofDual p }

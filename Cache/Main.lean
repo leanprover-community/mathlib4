@@ -78,6 +78,10 @@ Options:
 'get', 'get!', 'get-' and 'lookup' can process a list of module names or file names.
 
 'get [ARGS]' will only get the cache for the specified Lean files and all files imported by one.
+For a module outside the Mathlib cache, such as a downstream module, 'get' gets
+the cache for the modules that it imports and that 'Mathlib' also imports.
+Without arguments, 'get' gets the cache for 'Mathlib'. In a downstream project,
+'MATHLIB_NO_CACHE_ON_UPDATE=1 lake update' skips the 'get' of Mathlib's update hook.
 
 Valid arguments are:
 
@@ -93,13 +97,12 @@ Valid arguments are:
 # Environment variables
 
 * MATHLIB_CACHE_DIR       Local cache directory (default: ~/.cache/mathlib)
-* MATHLIB_CACHE_DEBUG_USE_LEGACY
-                          Set to 1 or true to read from the Azure storage
-                          account instead of https://cache.mathlib.org.
-                          For troubleshooting only.
 * MATHLIB_CACHE_GET_URL   Download from this single URL as a flat namespace.
                           Allows third parties to use their own cache endpoint.
                           An empty value means unset.
+* MATHLIB_CACHE_PARALLEL_MAX
+                          Number of simultaneous curl transfers (default: 50).
+                          Keep it well below the open-file limit (`ulimit -n`).
 "
 
 /-- Commands which download with `curl`. Uploads validate curl inside the
@@ -124,8 +127,9 @@ def main (args : List String) : IO Unit := do
       IO.eprintln help
       Process.exit 1
 
-  -- Resolve the legacy switch once, before anything builds a read URL.
-  useLegacy.set (← getEnvFlag "MATHLIB_CACHE_DEBUG_USE_LEGACY" (ifUnset := false))
+  if ← getEnvFlag "MATHLIB_CACHE_DEBUG_USE_LEGACY" (ifUnset := false) then
+    IO.eprintln "Warning: MATHLIB_CACHE_DEBUG_USE_LEGACY is retired; \
+      cache reads use https://cache.mathlib.org"
 
   let repo? ← parseNamedOpt "repo" options
   let stagingDir? ← parseNamedOpt "staging-dir" options
@@ -136,9 +140,9 @@ def main (args : List String) : IO Unit := do
   let unsafeWindowStr? ← parseNamedOpt "unsafe-window" options
   let backendStr? ← parseNamedOpt "backend" options
 
-  -- Parse `--backend=NAME`; `azure` is the default.
+  -- Parse `--backend=NAME`; `s3` is the default.
   let backend ← match backendStr? with
-    | none => pure UploadBackend.azure
+    | none => pure UploadBackend.s3
     | some s => match UploadBackend.parse? s with
       | some b => pure b
       | none =>
@@ -202,7 +206,7 @@ def main (args : List String) : IO Unit := do
   match args with
   | ["query"] =>
     let repo ← resolveQueryRepo repo?
-    cacheQuery repo (cap := 50)
+    cacheQuery repo (cap := 50) (repoExplicit? := repo?)
     return
   | ["query", ref] =>
     let repo ← resolveQueryRepo repo?
@@ -237,18 +241,18 @@ def main (args : List String) : IO Unit := do
 
   let mut roots : Std.HashMap Lean.Name FilePath ← parseArgs args
   if roots.isEmpty then do
-    -- No arguments means to start from `Mathlib.lean`
-    -- TODO: could change this to the default-target of a downstream project
+    -- No arguments means to start from `Mathlib.lean`, also in a downstream project.
     let mod := `Mathlib
     let sp := (← read).srcSearchPath
-    let sourceFile ← Lean.findLean sp mod
+    let sourceFile ← sp.findLeanSource mod
     roots := roots.insert mod sourceFile
 
   let hashMemo ← getHashMemo roots
   let hashMap := hashMemo.hashMap
-  let goodCurl ← pure !curlArgs.contains (args.headD "") <||> validateCurl
+  let curlMode ← if curlArgs.contains (args.headD "") then validateCurl
+    else pure { parallel := true }
   let get (args : List String) (force := false) (decompress := true) := do
-    let hashMap ← if args.isEmpty then pure hashMap else hashMemo.filterByRootModules roots.keys
+    let hashMap := if args.isEmpty then hashMap else hashMemo.filterByRootModules roots.keys
     -- Resolve the repo once (single git-remote probe) and thread it through the
     -- read path, the non-default-scope warning, and the missing-files hint below.
     let cliOverride? ← cacheFromOverride.get
@@ -269,12 +273,13 @@ def main (args : List String) : IO Unit := do
           for s in scopes do IO.eprintln s!"  {s}"
         pure scopes
       | none => pure []
-    let missing ← getFiles resolvedRepo hashMap force force goodCurl decompress
+    let missing ← getFiles resolvedRepo hashMap force force curlMode decompress
       (unsafeScopes := unsafeScopes)
     -- Explain any files no location served — keyed on the actual outcome, so
     -- a read fully served by the configured locations stays silent even when
     -- HEAD has no fork cache of its own.
     warnIfMissingFiles resolvedRepo missing (unsafeMode := unsafeWindow?.isSome)
+      (repoExplicit? := repo?)
   let pack (overwrite verbose unpackedOnly := false) := do
     packCache hashMap overwrite verbose unpackedOnly (← getGitCommitHash)
   -- `pack`-and-upload: the hash memo scopes the file list to what this
