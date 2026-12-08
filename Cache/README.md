@@ -129,7 +129,6 @@ lake exe cache get --cache-from=master,forks
 | `MATHLIB_CACHE_DIR`              | Directory for cached `.ltar` files | `$XDG_CACHE_HOME/mathlib` or `~/.cache/mathlib` |
 | `MATHLIB_CACHE_GET_URL`          | Download from this single URL as a flat namespace (see [Operating an external cache](#operating-an-external-cache)) | unset |
 | `MATHLIB_USE_LAKE_CACHE`         | `1` or `true` selects `--lake-cache` for `get` and `get!`; `get-` fails. Uploads and other commands are unaffected. | unset |
-| `MATHLIB_LAKE_CACHE_GET_URL`     | The download root of `get --lake-cache` | `https://lakecache.mathlib.org` |
 
 An empty value means unset. The upload variables are internal to mathlib CI;
 see [`CI.md`](./CI.md).
@@ -156,12 +155,11 @@ Lake's cache holds the builds of master commits, which mathlib CI publishes to `
 
 ### Custom download endpoints
 
-`MATHLIB_LAKE_CACHE_GET_URL` changes the endpoint used by `lake exe cache get --lake-cache`.
-It does not change the `mathlib-lakecache` service that later `lake build` commands use.
-For example, after `get --lake-cache MyProject.Basic`, `lake build MyProject.Basic`
-still downloads artifacts from `https://lakecache.mathlib.org` by default.
+`lake exe cache get --lake-cache` and later `lake build` commands resolve the same
+`mathlib-lakecache` service. By default, mathlib's lakefile points it at
+`https://lakecache.mathlib.org`.
 
-To use the same custom endpoint for those downloads, override the service in
+To change both revision and artifact downloads, override the service in
 `~/.lake/config.toml`, or in a file selected by `LAKE_CONFIG`:
 
 ```toml
@@ -172,9 +170,11 @@ artifactEndpoint = "https://example.invalid/cache/artifacts"
 revisionEndpoint = "https://example.invalid/cache/revisions"
 ```
 
-Replace `https://example.invalid/cache` with the root used by `MATHLIB_LAKE_CACHE_GET_URL`.
-Lake requires both endpoint fields in this configuration. Trust this endpoint as you
-would trust a cache publisher; see [the security notes](./SECURITY.md#lakes-cache).
+Replace `https://example.invalid/cache` with your cache root. Lake requires both endpoint
+fields. Keep the same configuration for `get` and `build`; for a temporary cache, set
+`LAKE_CONFIG` to an absolute path in both commands' environment. Use a separate
+`LAKE_CACHE_DIR` for an isolated test, so existing local artifacts cannot satisfy it.
+Trust the configured publisher; see [the security notes](./SECURITY.md#lakes-cache).
 
 ### Layout
 
@@ -198,7 +198,7 @@ The pre-built outputs of mathlib reach a project only through `lake exe cache ge
 - `lake update` runs the post-update hook of mathlib, which runs `lake exe cache get`. `MATHLIB_NO_CACHE_ON_UPDATE=1` turns the hook off.
 - `lake build` without a previous `lake exe cache get` compiles mathlib and its dependencies from source. So does every command that builds, such as `lake test`, and the language server. For a dependency that has the scope `leanprover` or `leanprover-community` and no build directory, Lake first asks Reservoir for a build archive.
 - `lake cache get` asks Reservoir, the default cache service of Lake, for the outputs of each package at that package's own Git revision. Mathlib CI publishes only to `https://lakecache.mathlib.org`, so the command fails with `no outputs found` for each package that Reservoir does not hold.
-- `lake cache get --service=mathlib-lakecache` fails. Mathlib's lakefile declares this service with an artifact endpoint only. `lake build` uses it to download an artifact that a mapping from `get --lake-cache` names.
+- `lake cache get --service=mathlib-lakecache` selects the right service, but its default lookup does not use the mathlib-commit scopes described above. Use `lake exe cache get --lake-cache` to select those scopes and write the mappings that `lake build` needs.
 
 ### Why the tool wraps Lake's cache
 
@@ -389,6 +389,18 @@ lake exe cache-test
 
 The exe builds only `Cache.*` and its direct deps — it does not require
 Mathlib or `MathlibTest`. Exits 0 on success, non-zero on failure.
+
+To test Lake service selection through full downloads and partial builds:
+
+```bash
+lake build cache
+python3 scripts/test_lake_cache.py
+```
+
+This integration test builds a small fixture and serves its cache on a loopback HTTP
+server. It checks package defaults, user overrides, and invalid configuration, with
+fresh local caches. It requires Python 3, Git, curl, and the repository's Lean toolchain
+on `PATH`; it does not contact a production service.
 
 > A Lake package has a single `testDriver`, which the enclosing `mathlib`
 > package already binds to `MathlibTest`. If the cache tool ever moves to

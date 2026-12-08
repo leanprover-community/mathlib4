@@ -29,10 +29,9 @@ trust the publisher of the mappings and its build process. The commit and
 toolchain components in the URL identify a build; they do not authenticate it.
 The service must restrict publication to trusted CI writers.
 
-`MATHLIB_LAKE_CACHE_GET_URL` selects another publisher for the mappings and
-immediate artifact downloads. Later `lake build` downloads use the named
+Both `get --lake-cache` and later `lake build` downloads resolve the named
 `mathlib-lakecache` service, which defaults to the production endpoint.
-A user configuration can override that service; see
+A user configuration can select another publisher for both paths; see
 [custom download endpoints](./README.md#custom-download-endpoints).
 `MATHLIB_LAKE_CACHE_PUT_URL` selects the upload destination.
 

@@ -113,9 +113,6 @@ Valid arguments are:
 * MATHLIB_USE_LAKE_CACHE  `1` or `true` selects --lake-cache for get and get!.
                           get- fails unless --lake-cache=false is given.
                           Uploads and other commands are unaffected.
-* MATHLIB_LAKE_CACHE_GET_URL
-                          The download root of --lake-cache (default:
-                          https://lakecache.mathlib.org).
 * MATHLIB_CACHE_PARALLEL_MAX
                           Number of simultaneous curl transfers (default: 50).
                           Keep it well below the open-file limit (`ulimit -n`).

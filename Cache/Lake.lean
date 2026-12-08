@@ -8,6 +8,7 @@ module
 public import Cache.Upload
 public import Lake.Config.Cache
 public import Lake.Load.Manifest
+import Lake.Load.Workspace
 import Cache.Cli
 import Cache.Env
 
@@ -59,12 +60,8 @@ def artifactScope (name slug : String) : String :=
 def revisionScope (name slug commit : String) : String :=
   s!"{artifactScope name slug}/{commit}"
 
-/-- The default download root of `get`. Mathlib CI publishes to it. -/
-def defaultGetURL : String := "https://lakecache.mathlib.org"
-
-/-- The cache service that mathlib's lakefile declares for the artifacts under `defaultGetURL`.
-The mappings that `get` writes name it, so `lake build` downloads an artifact that Lake's cache
-does not have. -/
+/-- The cache service that mathlib's lakefile declares. Both `get` and `lake build` resolve this
+name through Lake's configuration. The mappings that `get` writes name it as well. -/
 def serviceName : String := "mathlib-lakecache"
 
 /-- The URL of an artifact under `root`. Lake names every remote artifact `<hash>.art`, whatever
@@ -153,6 +150,21 @@ def runLogger (x : LoggerIO α) (cfg : LogConfig := {}) : IO α := do
   let some a ← x.toBaseIO cfg
     | throw <| IO.userError "the Lake cache operation failed"
   return a
+
+/-- Resolve the same named service as `lake build`, including user and package configuration.
+Lake's loader reads `LAKE_CONFIG`, or `~/.lake/config.toml` by default. -/
+def downloadService : IO CacheService := do
+  let (elan?, lean?, lake?) ← findInstall?
+  let some lean := lean?
+    | throw <| IO.userError "cannot find the Lean installation"
+  let some lake := lake?
+    | throw <| IO.userError "cannot find the Lake installation"
+  let lakeEnv ← (Env.compute lake lean elan?).toIO IO.userError
+  let ws ← runLogger <| loadWorkspace {
+    lakeEnv, wsDir := ← IO.Process.getCurrentDir, updateToolchain := false }
+  let some service := ws.findCacheService? serviceName
+    | throw <| IO.userError s!"Lake cache service '{serviceName}' is not configured."
+  return service
 
 /-- Runs `x`, Lake's download of the `total` artifacts of the package `name`, and throws if it
 fails. Lake logs each downloaded artifact at the level `info`. One progress line replaces these
@@ -268,8 +280,8 @@ def put (stagingDir : FilePath) (target : Target) : CacheM Unit := do
 /--
 Downloads the revision file and the artifacts of every package of `packageRevs` into
 `LAKE_CACHE_DIR`. `lake exe` and `lake env` set it to the Lake cache of the workspace, which Lake
-chooses (under elan, a cache of the toolchain), so `get` fails when it is empty or unset. The
-download root is `MATHLIB_LAKE_CACHE_GET_URL`, or `defaultGetURL` when it is empty or unset.
+chooses (under elan, a cache of the toolchain), so `get` fails when it is empty or unset.
+`downloadService` resolves the `mathlib-lakecache` service for both revision and artifact downloads.
 
 Lake keeps the local copy of a revision file at
 `revisions/<name>/<toolchain-slug>/<mathlib-commit>/<package-revision>.jsonl` in its cache. `get`
@@ -281,9 +293,8 @@ workspace pins a package of mathlib's manifest at another revision, or takes it 
 directory: Lake then builds that package and its importers from source.
 
 With `mappingsOnly := true`, `get` writes the mappings and downloads no artifact. `lake build` then
-downloads the artifacts of the modules that it builds, from the service `serviceName` that
-mathlib's lakefile declares. That service reads `defaultGetURL`, also when
-`MATHLIB_LAKE_CACHE_GET_URL` is set.
+downloads the artifacts of the modules that it builds, from the same named service. A user
+configuration overrides that service for both commands.
 
 Lake can download the build archive of a dependency from Reservoir or from a GitHub release when
 the dependency has no build directory. After it finds mathlib's revision file, `get` creates the
@@ -291,13 +302,12 @@ build directory of every Git package of mathlib's workspace, so the outputs come
 cache or from a local build. Path dependencies get no directory.
 -/
 def get (target : Target) (force := false) (mappingsOnly := false) : CacheM Unit := do
-  let root := (normalizeBaseURL (← IO.getEnv "MATHLIB_LAKE_CACHE_GET_URL")).getD defaultGetURL
   let some cacheDir ← getEnvNonEmpty "LAKE_CACHE_DIR"
     | throw <| IO.userError "`cache get --lake-cache` needs LAKE_CACHE_DIR.\n\
         Note: `lake exe` and `lake env` set it to the Lake cache of the workspace.\n\
         Hint: run `lake exe cache get --lake-cache`."
   let cache : Lake.Cache := ⟨cacheDir⟩
-  let service := CacheService.downloadService s!"{root}/artifacts" s!"{root}/revisions"
+  let service ← downloadService
   let quiet : LogConfig := { outLv := .warning }
   let workspace ← Lake.Manifest.load? "lake-manifest.json"
   let deps := workspace.map (·.packages) |>.getD #[]
