@@ -22,7 +22,6 @@ being a lattice is understood to entail having a bottom and a top element.
 
 @[expose] public section
 
-
 universe u
 
 open CategoryTheory
@@ -93,13 +92,10 @@ initialize_simps_projections Hom (hom' → hom)
 The results below duplicate the `ConcreteCategory` simp lemmas, but we can keep them for `dsimp`.
 -/
 
-@[simp]
 lemma coe_id {X : BddDistLat} : (𝟙 X : X → X) = id := rfl
 
-@[simp]
 lemma coe_comp {X Y Z : BddDistLat} {f : X ⟶ Y} {g : Y ⟶ Z} : (f ≫ g : X → Z) = g ∘ f := rfl
 
-@[simp]
 lemma forget_map {X Y : BddDistLat} (f : X ⟶ Y) :
     (forget BddDistLat).map f = (f : _ → _) := rfl
 
@@ -186,8 +182,8 @@ theorem forget_bddLat_lat_eq_forget_distLat_lat :
 between them. -/
 @[simps]
 def Iso.mk {α β : BddDistLat.{u}} (e : α ≃o β) : α ≅ β where
-  hom := BddDistLat.ofHom e
-  inv := BddDistLat.ofHom e.symm
+  hom := BddDistLat.ofHom e.toBoundedLatticeHom
+  inv := BddDistLat.ofHom e.symm.toBoundedLatticeHom
 
 /-- `OrderDual` as a functor. -/
 @[simps map]

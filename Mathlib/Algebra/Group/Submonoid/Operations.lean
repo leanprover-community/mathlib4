@@ -79,7 +79,6 @@ variable {M N P : Type*} [MulOneClass M] [MulOneClass N] [MulOneClass P] (S : Su
 ### Conversion to/from `Additive`/`Multiplicative`
 -/
 
-
 section
 
 /-- Submonoids of monoid `M` are isomorphic to additive submonoids of `Additive M`. -/
@@ -653,8 +652,12 @@ def mrange (f : F) : Submonoid N :=
 theorem coe_mrange (f : F) : (mrange f : Set N) = Set.range f :=
   rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 theorem mem_mrange {f : F} {y : N} : y ∈ mrange f ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+@[to_additive (attr := simp)]
+theorem mem_mrange' {f : F} {y : N} : y ∈ mrange f ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 @[to_additive]

@@ -40,7 +40,6 @@ multiplication, and an `R`-module under rescaling.
 Once substitution of power series is available for `CommSemiring` (work in progress),
 `PowerSeries.IsExponential` and `PowerSeries.ExponentialModule R` could automatically be generalized
 to that setting.
-
 -/
 
 public section
