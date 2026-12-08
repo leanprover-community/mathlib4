@@ -319,7 +319,7 @@ theorem mem_nonneg {x : E} : x ∈ nonneg R E ↔ 0 ≤ x :=
 alias mem_positive := mem_nonneg
 
 @[simp, norm_cast]
-theorem toConvexCone_nonneg : ↑(nonneg R E) = ConvexCone.positive R E :=
+theorem toConvexCone_nonneg : ↑(nonneg R E) = ConvexCone.nonneg R E :=
   rfl
 
 @[deprecated (since := "2026-12-08")]
