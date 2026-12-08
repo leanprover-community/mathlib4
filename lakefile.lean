@@ -162,6 +162,13 @@ lean_exe «lint-style» where
   -- TODO: modulise this script, so remove the need for this option
   allowNonModules := true
 
+/-- `lake exe export_citations` exports the `{cite}` roles and the cross-reference tags of a
+project as Literature Links annotations. -/
+lean_exe export_citations where
+  srcDir := "scripts"
+  -- As for `lint-style`: this script does not use the module system.
+  allowNonModules := true
+
 /-- `lake exe check-title-labels` checks if a PR title obeys some basic formatting requirements.
 Currently, these checks are quite lenient, but could be made stricter in the future. -/
 lean_exe «check-title-labels» where

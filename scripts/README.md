@@ -259,6 +259,15 @@ to module `Foo.Bar` (no `srcDir` indirection).
   Post-build workflow that diffs a PR build's `crossrefs.json` against the master build at the
   PR's merge base, then comments on the PR with the cross-references it adds, each linked to its
   database entry. The table is rendered by mathlib-ci's `pr_summary/crossrefsDiff.py`.
+- `export_citations.lean`
+  Exports every citation of a project as a
+  [Literature Links](https://github.com/mathlib-initiative/literature-links) annotation, one per
+  line: each `{cite "key"}[text]` role in a Verso docstring, with the entry of
+  `docs/references.bib` as CSL-JSON, and each `CrossRef.Tag` attribute. For Mathlib, run
+  `lake exe export_citations --repo https://github.com/leanprover-community/mathlib4 --commit $(git rev-parse HEAD) Mathlib`
+  after `lake build`; a project that depends on Mathlib runs it with its own repository and
+  modules. The output path defaults to `citations.jsonl` (override with `--out`). No workflow runs
+  this yet.
 - `autolabel.lean` is the Lean script in charge of automatically adding a `t-`label on eligible PRs.
   Autolabelling is inferred by which directories the current PR modifies.
 - `auto_commit.sh` runs a command and creates a commit with the result. The commit message format
