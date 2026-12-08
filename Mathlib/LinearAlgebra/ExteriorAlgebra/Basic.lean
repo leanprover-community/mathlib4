@@ -157,6 +157,7 @@ theorem algebraMap_leftInverse :
   simp [algebraMapInv]
 
 variable {M} in
+@[simp]
 lemma algebraMapInv_algebraMap (r : R) :
     algebraMapInv (algebraMap R (ExteriorAlgebra R M) r) = r :=
   algebraMap_leftInverse M r
@@ -568,15 +569,12 @@ lemma eq_algebraMap_add_ι (t : ExteriorAlgebra R R) :
 
 variable (R) in
 /-- The exterior algebra of the base ring is a free module of rank two, with basis `1, ι 1`. -/
+@[simps! apply symm_apply toLinearMap]
 noncomputable def prodRingEquiv : (R × R) ≃ₗ[R] ExteriorAlgebra R R where
   __ := LinearMap.coprod (Algebra.linearMap R (ExteriorAlgebra R R)) (ι R)
   invFun := algebraMapInv.toLinearMap.prod ιInv
   left_inv x := by simp
   right_inv x := by simp [← eq_algebraMap_add_ι x]
-
-@[simp]
-lemma prodRingEquiv_apply (c : R × R) :
-    prodRingEquiv R c = algebraMap R (ExteriorAlgebra R R) c.1 + ι R c.2 := rfl
 
 end self
 
