@@ -25,6 +25,9 @@ It also defines the predicate that a matrix is a finite-type Cartan matrix `Matr
 and shows that two distinct indices of such a matrix are joined by at most a triple bond
 (`Matrix.IsFiniteCartan.pair_apply_apply_mem_set`).
 
+Finally, it defines `CartanMatrix.addLeaf`, which adds to a matrix indexed by `Fin n` a new index
+joined only to a given index.
+
 ## Main definitions
 
 ### Exceptional types and the E family
@@ -37,6 +40,9 @@ and shows that two distinct indices of such a matrix are joined by at most a tri
 * `CartanMatrix.B` : The Cartan matrix of type Bₙ (corresponding to so(2n+1))
 * `CartanMatrix.C` : The Cartan matrix of type Cₙ (corresponding to sp(2n))
 * `CartanMatrix.D` : The Cartan matrix of type Dₙ (corresponding to so(2n))
+
+### Attaching a leaf
+* `CartanMatrix.addLeaf` : Add a new index joined only to a given index
 
 ## References
 
@@ -548,6 +554,24 @@ lemma mul_eq_one_iff {i j : ι} :
   have := hM.offDiag_nonpos i j hij
   rcases Int.eq_one_or_neg_one_of_mul_eq_one' h with h' | h' <;> lia
 
+section Submatrix
+
+variable {κ : Type*}
+
+protected lemma submatrix {f : κ → ι} (hf : Injective f) :
+    (M.submatrix f f).IsGeneralizedCartan where
+  diag i := hM.diag (f i)
+  offDiag_nonpos i j h := hM.offDiag_nonpos (f i) (f j) (hf.ne h)
+  zero_comm i j := hM.zero_comm (f i) (f j)
+
+omit hM in
+@[simp] lemma submatrix_equiv_iff {σ : κ ≃ ι} :
+    (M.submatrix σ σ).IsGeneralizedCartan ↔ M.IsGeneralizedCartan := by
+  refine ⟨fun h ↦ ?_, fun h ↦ h.submatrix σ.injective⟩
+  simpa using h.submatrix σ.symm.injective
+
+end Submatrix
+
 end Matrix.IsGeneralizedCartan
 
 variable [Fintype ι] [DecidableEq ι]
@@ -598,9 +622,7 @@ variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 
 protected theorem submatrix {f : κ → ι} (hf : Injective f) :
     (M.submatrix f f).IsFiniteCartan where
-  diag i := hM.diag (f i)
-  offDiag_nonpos i j h := hM.offDiag_nonpos (f i) (f j) (hf.ne h)
-  zero_comm i j := hM.zero_comm (f i) (f j)
+  toIsGeneralizedCartan := hM.toIsGeneralizedCartan.submatrix hf
   exists_posDef' := by
     obtain ⟨d, hd, h⟩ := hM.exists_posDef'
     refine ⟨d ∘ f, fun i ↦ hd (f i), fun x hx ↦ ?_⟩
@@ -786,5 +808,69 @@ lemma pair_apply_apply_mem_set {i j : ι} (hij : i ≠ j) :
   interval_cases M i j <;> interval_cases M j i <;> first | decide | lia
 
 end Matrix.IsFiniteCartan
+
+end
+
+/-! ### Attaching a leaf -/
+
+public section
+
+namespace CartanMatrix
+
+open Matrix
+
+open Fin in
+/-- The matrix obtained from `M` by adding a new index `Fin.last n` joined only to `u`, with entries
+`a` at `(u, Fin.last n)` and `b` at `(Fin.last n, u)`. -/
+def addLeaf {n : ℕ} (M : Matrix (Fin n) (Fin n) ℤ) (u : Fin n) (a b : ℤ) :
+    Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
+  .of <| snoc (fun i ↦ snoc (M i) ((Pi.single u a : Fin n → ℤ) i)) (snoc (Pi.single u b) 2)
+
+variable {n : ℕ} (M : Matrix (Fin n) (Fin n) ℤ) (u : Fin n) (a b : ℤ)
+
+@[simp] lemma addLeaf_castSucc_castSucc (i j : Fin n) :
+    addLeaf M u a b i.castSucc j.castSucc = M i j := by
+  simp [addLeaf]
+
+@[simp] lemma addLeaf_castSucc_last (i : Fin n) :
+    addLeaf M u a b i.castSucc (Fin.last n) = if i = u then a else 0 := by
+  simp [addLeaf, Pi.single_apply]
+
+@[simp] lemma addLeaf_last_castSucc (j : Fin n) :
+    addLeaf M u a b (Fin.last n) j.castSucc = if j = u then b else 0 := by
+  simp [addLeaf, Pi.single_apply]
+
+@[simp] lemma addLeaf_last_last : addLeaf M u a b (Fin.last n) (Fin.last n) = 2 := by
+  simp [addLeaf]
+
+lemma addLeaf_transpose : (addLeaf M u a b)ᵀ = addLeaf Mᵀ u b a := by
+  ext i j
+  induction i using Fin.lastCases <;> induction j using Fin.lastCases <;> simp
+
+lemma addLeaf_submatrix (σ : Equiv.Perm (Fin n)) :
+    addLeaf (M.submatrix σ σ) u a b =
+      (addLeaf M (σ u) a b).submatrix (finSuccEquivLast.symm.permCongr σ.optionCongr)
+        (finSuccEquivLast.symm.permCongr σ.optionCongr) := by
+  ext i j
+  induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
+    simp [Equiv.permCongr_apply, finSuccEquivLast_castSucc, σ.injective.eq_iff]
+
+/-- If a permutation `σ` fixes `M`, then `addLeaf M (σ u) a b` is a generalized Cartan matrix if
+and only if `addLeaf M u a b` is. -/
+lemma isGeneralizedCartan_addLeaf_iff_of_submatrix_eq {σ : Equiv.Perm (Fin n)}
+    (hσ : M.submatrix σ σ = M) :
+    (addLeaf M (σ u) a b).IsGeneralizedCartan ↔ (addLeaf M u a b).IsGeneralizedCartan := by
+  conv_rhs => rw [← hσ, addLeaf_submatrix]
+  simp
+
+/-- If a permutation `σ` fixes `M`, then `addLeaf M (σ u) a b` is a finite Cartan matrix if and only
+if `addLeaf M u a b` is. -/
+lemma isFiniteCartan_addLeaf_iff_of_submatrix_eq {σ : Equiv.Perm (Fin n)}
+    (hσ : M.submatrix σ σ = M) :
+    (addLeaf M (σ u) a b).IsFiniteCartan ↔ (addLeaf M u a b).IsFiniteCartan := by
+  conv_rhs => rw [← hσ, addLeaf_submatrix]
+  simp
+
+end CartanMatrix
 
 end
