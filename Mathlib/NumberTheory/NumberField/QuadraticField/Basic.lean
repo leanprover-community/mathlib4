@@ -38,12 +38,14 @@ For an integer `d` that is not a square, the quadratic field `ℚ(√d)` is real
 
 ## Implementation notes
 
-The quadratic algebra `QuadraticAlgebra ℚ a b` is a field, hence a number field, exactly when
-`QuadraticAlgebra.discr a b` is not a rational square. The results of this file on these
-quadratic algebras therefore take a `[Fact (¬ IsSquare (QuadraticAlgebra.discr a b))]`
-assumption, or `[Fact (¬ IsSquare (d : ℚ))]` for `QuadraticAlgebra ℚ d 0`, from which instance
-search gets the `Field`, hence the `NumberField`, instance needed to state them. This assumption
-holds when `d` is squarefree and different from `1`, see `Squarefree.not_isSquare_intCast`.
+Several results can only be stated once `QuadraticAlgebra ℚ a b` is a field, hence a number
+field, and this happens exactly when `QuadraticAlgebra.discr a b` is not a square in `ℚ`. Since
+instance search cannot deduce this from the other hypotheses, these results take it as an
+instance argument `[Fact (¬ IsSquare (QuadraticAlgebra.discr a b))]`, or
+`[Fact (¬ IsSquare (d : ℚ))]` for `QuadraticAlgebra ℚ d 0`.
+
+This fact can be obtained, for example, when `d` is squarefree and different from `1`, using
+`Squarefree.not_isSquare_intCast`.
 -/
 
 public section
@@ -117,8 +119,9 @@ theorem nonempty_algEquiv_iff_discr_eq :
 open QuadraticAlgebra
 
 /-- If `QuadraticAlgebra.discr a b` is a fundamental discriminant, then the discriminant of the
-number field `QuadraticAlgebra ℚ a b` is `QuadraticAlgebra.discr a b`.
-See the implementation notes in the module docstring for the `Fact` assumption. -/
+number field `QuadraticAlgebra ℚ a b` is `QuadraticAlgebra.discr a b`, that is, the discriminant
+of `X ^ 2 - b * X - a` (see `QuadraticAlgebra.polynomial_discr_eq_discr`).
+See the module docstring for an explanation of the `Fact` assumption. -/
 theorem discr_quadraticAlgebra_eq_discr {a b : ℤ}
     [Fact (¬ IsSquare (QuadraticAlgebra.discr (a : ℚ) (b : ℚ)))]
     (h : Int.IsFundamentalDiscr (QuadraticAlgebra.discr a b)) :
@@ -126,7 +129,7 @@ theorem discr_quadraticAlgebra_eq_discr {a b : ℤ}
   discr_eq_quadraticAlgebra_discr (Int.algEquivIntegralClosure h).toRingEquiv.symm
 
 /-- If `d` is a fundamental discriminant, then the discriminant of `ℚ(√d)` is `d`.
-See the implementation notes in the module docstring for the `Fact` assumption. -/
+See the module docstring for an explanation of the `Fact` assumption. -/
 theorem discr_quadraticAlgebra_of_isFundamentalDiscr {d : ℤ} [hF : Fact (¬ IsSquare (d : ℚ))]
     (hd : Int.IsFundamentalDiscr d) :
     discr (QuadraticAlgebra ℚ d 0) = d := by
@@ -139,7 +142,7 @@ theorem discr_quadraticAlgebra_of_isFundamentalDiscr {d : ℤ} [hF : Fact (¬ Is
     discr_ediv_emod hd.emod_four_eq_zero_or_one]
 
 /-- If `d` is squarefree and `d ≡ 2, 3 mod 4`, then the discriminant of `ℚ(√d)` is `4 * d`.
-See the implementation notes in the module docstring for the `Fact` assumption. -/
+See the module docstring for an explanation of the `Fact` assumption. -/
 theorem discr_quadraticAlgebra_of_emod_four_eq_two_or_three {d : ℤ} [Fact (¬ IsSquare (d : ℚ))]
     (hd₁ : Squarefree d) (hd₂ : d % 4 = 2 ∨ d % 4 = 3) :
     discr (QuadraticAlgebra ℚ d 0) = 4 * d := by
@@ -151,7 +154,7 @@ theorem discr_quadraticAlgebra_of_emod_four_eq_two_or_three {d : ℤ} [Fact (¬ 
   exact Int.isFundamentalDiscr_iff_squarefree.mpr (Or.inr ⟨by simp, by simpa, by simpa⟩)
 
 /-- If `d` is squarefree and `d ≡ 1 mod 4`, then the discriminant of `ℚ(√d)` is `d`.
-See the implementation notes in the module docstring for the `Fact` assumption. -/
+See the module docstring for an explanation of the `Fact` assumption. -/
 theorem discr_quadraticAlgebra_of_emod_four_eq_one {d : ℤ} [Fact (¬ IsSquare (d : ℚ))]
     (hd₁ : Squarefree d) (hd₂ : d % 4 = 1) :
     discr (QuadraticAlgebra ℚ d 0) = d :=
