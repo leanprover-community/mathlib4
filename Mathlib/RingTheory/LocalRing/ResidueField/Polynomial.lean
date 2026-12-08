@@ -137,8 +137,8 @@ theorem _root_.Ideal.exists_mem_span_singleton_map_residueField_eq
   let := (mapRingHom (algebraMap (R ⧸ P) P.ResidueField)).toAlgebra
   have := Polynomial.isLocalization (R ⧸ P)⁰ P.ResidueField
   have : p ∈ (I.map (mapRingHom (algebraMap R (R ⧸ P)))).map (algebraMap _ _) := by
-    rw [Ideal.map_map, RingHom.algebraMap_toAlgebra, ← RingHom.coe_comp, mapRingHom_comp,
-      ← IsScalarTower.algebraMap_eq, hp]
+    rw [Ideal.map_map, RingHom.algebraMap_toAlgebra, mapRingHom_comp, ← IsScalarTower.algebraMap_eq,
+      hp]
     exact Ideal.mem_span_singleton_self _
   obtain ⟨⟨⟨r, hr⟩, s⟩, e⟩ := (IsLocalization.mem_map_algebraMap_iff ((R ⧸ P)⁰.map C) _).mp this
   obtain ⟨r, hr', rfl⟩ := (Ideal.mem_map_iff_of_surjective _

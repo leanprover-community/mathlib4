@@ -136,11 +136,10 @@ set_option linter.deprecated.deprecatedTarget false in
 @[deprecated (since := "2026-07-03")] alias inertiaDeg_comap_eq := inertiaDeg'_comap_eq
 
 @[deprecated "Use `Ideal.inertiaDeg` instead." (since := "2026-08-14")]
-lemma inertiaDeg'_map_eq (P : Ideal S)
-    {E : Type*} [EquivLike E S S₁] [AlgEquivClass E R S S₁] (e : E) :
-    inertiaDeg' p (P.map e) = inertiaDeg' p P := by
-  rw [show P.map e = _ from map_comap_of_equiv (RingEquivClass.toRingEquiv e : S ≃+* S₁)]
-  exact p.inertiaDeg'_comap_eq (AlgEquivClass.toAlgEquiv e).symm P
+lemma inertiaDeg'_map_eq (P : Ideal S) (e : S ≃ₐ[R] S₁) :
+    inertiaDeg' p (P.map (e : S →+* S₁)) = inertiaDeg' p P := by
+  convert p.inertiaDeg'_comap_eq e.symm P
+  exact map_comap_of_equiv e.toRingEquiv
 
 set_option linter.deprecated.deprecatedTarget false in
 @[deprecated (since := "2026-07-03")] alias inertiaDeg_map_eq := inertiaDeg'_map_eq
