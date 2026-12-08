@@ -15,7 +15,7 @@ public import Mathlib.Topology.Order.DenselyOrdered
 # Proper cones
 
 We define a *proper cone* as a closed, pointed cone. Proper cones are used in defining conic
-programs which generalize linear programs. A linear program is a conic program for the positive
+programs which generalize linear programs. A linear program is a conic program for the nonnegative
 cone. We then prove Farkas' lemma for conic programs following the proof in the reference below.
 Farkas' lemma is equivalent to strong duality. So, once we have the definitions of conic and
 linear programs, the results from this file can be used to prove duality theorems.
