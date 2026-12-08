@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Order.Group.Unbundled.Abs
 public import Mathlib.Data.List.MinMax
 public import Mathlib.Data.Multiset.Fold
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Big operators on a multiset in ordered groups
 
@@ -118,18 +121,22 @@ section OrderedCancelCommMonoid
 variable [CommMonoid α] [Preorder α] [IsOrderedCancelMonoid α] [MulLeftStrictMono α]
   {s : Multiset ι} {f g : ι → α}
 
-@[to_additive sum_lt_sum]
-lemma prod_lt_prod' (hle : ∀ i ∈ s, f i ≤ g i) (hlt : ∃ i ∈ s, f i < g i) :
+@[to_additive]
+lemma prod_lt_prod (hle : ∀ i ∈ s, f i ≤ g i) (hlt : ∃ i ∈ s, f i < g i) :
     (s.map f).prod < (s.map g).prod := by
   obtain ⟨l⟩ := s
-  simp only [Multiset.quot_mk_to_coe'', Multiset.map_coe, Multiset.prod_coe]
-  exact List.prod_lt_prod' f g hle hlt
+  simp only [quot_mk_to_coe', Multiset.map_coe, Multiset.prod_coe]
+  exact List.prod_lt_prod f g hle hlt
 
-@[to_additive sum_lt_sum_of_nonempty]
-lemma prod_lt_prod_of_nonempty' (hs : s ≠ ∅) (hfg : ∀ i ∈ s, f i < g i) :
+@[deprecated (since := "2026-09-01")] alias prod_lt_prod' := prod_lt_prod
+
+@[to_additive]
+lemma prod_lt_prod_of_nonempty (hs : s ≠ ∅) (hfg : ∀ i ∈ s, f i < g i) :
     (s.map f).prod < (s.map g).prod := by
   obtain ⟨i, hi⟩ := exists_mem_of_ne_zero hs
-  exact prod_lt_prod' (fun i hi => le_of_lt (hfg i hi)) ⟨i, hi, hfg i hi⟩
+  exact prod_lt_prod (fun i hi => le_of_lt (hfg i hi)) ⟨i, hi, hfg i hi⟩
+
+@[deprecated (since := "2026-09-01")] alias prod_lt_prod_of_nonempty' := prod_lt_prod_of_nonempty
 
 end OrderedCancelCommMonoid
 
@@ -158,7 +165,7 @@ lemma max_prod_le [CommMonoid α] [LinearOrder α] [IsOrderedMonoid α]
     {s : Multiset ι} {f g : ι → α} :
     max (s.map f).prod (s.map g).prod ≤ (s.map fun i ↦ max (f i) (g i)).prod := by
   obtain ⟨l⟩ := s
-  simp_rw [Multiset.quot_mk_to_coe'', Multiset.map_coe, Multiset.prod_coe]
+  simp_rw [quot_mk_to_coe', Multiset.map_coe, Multiset.prod_coe]
   apply List.max_prod_le
 
 @[to_additive]
@@ -166,7 +173,7 @@ lemma prod_min_le [CommMonoid α] [LinearOrder α] [IsOrderedMonoid α]
     {s : Multiset ι} {f g : ι → α} :
     (s.map fun i ↦ min (f i) (g i)).prod ≤ min (s.map f).prod (s.map g).prod := by
   obtain ⟨l⟩ := s
-  simp_rw [Multiset.quot_mk_to_coe'', Multiset.map_coe, Multiset.prod_coe]
+  simp_rw [quot_mk_to_coe', Multiset.map_coe, Multiset.prod_coe]
   apply List.prod_min_le
 
 lemma abs_sum_le_sum_abs [AddCommGroup α] [LinearOrder α] [IsOrderedAddMonoid α] {s : Multiset α} :

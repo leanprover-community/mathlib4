@@ -5,7 +5,6 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Data.Set.Operations
 public import Mathlib.Order.Lattice
 
 /-!
@@ -27,7 +26,6 @@ This condition comes up in the rearrangement inequality. See `Algebra.Order.Rear
 -/
 
 @[expose] public section
-
 
 open Function Set
 

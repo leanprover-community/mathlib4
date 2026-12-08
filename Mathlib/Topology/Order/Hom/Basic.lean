@@ -29,7 +29,6 @@ be satisfied by itself and all stricter types.
 
 @[expose] public section
 
-
 open Function
 
 variable {F α β γ δ : Type*}
@@ -63,19 +62,17 @@ instance (priority := 100) toOrderHomClass :
     map_rel := ContinuousOrderHomClass.map_monotone }
 
 /-- Turn an element of a type `F` satisfying `ContinuousOrderHomClass F α β` into an actual
-`ContinuousOrderHom`. This is declared as the default coercion from `F` to `α →Co β`. -/
-@[coe]
-def toContinuousOrderHom (f : F) : α →Co β :=
+`ContinuousOrderHom`. -/
+def _root_.ContinuousOrderHom.ofClass (f : F) : α →Co β :=
     { toFun := f
       monotone' := ContinuousOrderHomClass.map_monotone f
       continuous_toFun := map_continuous f }
 
-instance : CoeTC F (α →Co β) :=
-  ⟨toContinuousOrderHom⟩
+@[deprecated (since := "2026-12-01")] alias toContinuousOrderHom :=
+  ContinuousOrderHom.ofClass
 
 end ContinuousOrderHomClass
 /-! ### Top homomorphisms -/
-
 
 namespace ContinuousOrderHom
 
@@ -89,6 +86,7 @@ variable [Preorder β] [TopologicalSpace γ] [Preorder γ] [TopologicalSpace δ]
 def toContinuousMap (f : α →Co β) : C(α, β) :=
   { f with }
 
+@[macro_inline]
 instance instFunLike : FunLike (α →Co β) α β where
   coe f := f.toFun
   coe_injective f g h := by
@@ -99,6 +97,10 @@ instance instFunLike : FunLike (α →Co β) α β where
 instance : ContinuousOrderHomClass (α →Co β) α β where
   map_monotone f := f.monotone'
   map_continuous f := f.continuous_toFun
+
+@[simp]
+protected theorem coe_ofClass [FunLike F α β] [ContinuousOrderHomClass F α β] (f : F) :
+    ⇑(ofClass f) = f := rfl
 
 @[simp] theorem coe_toOrderHom (f : α →Co β) : ⇑f.toOrderHom = f := rfl
 

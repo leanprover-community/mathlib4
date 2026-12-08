@@ -5,10 +5,10 @@ Authors: Michael Stoll
 -/
 module
 
-public import Mathlib.Basic.Finite.Prod
 public import Mathlib.Data.Fin.Tuple.Sort
-public import Mathlib.Order.PiLex
-public import Mathlib.Order.WellFounded
+
+import Mathlib.Basic.Finite.Prod
+import Mathlib.Order.PiLex
 
 /-!
 # "Bubble sort" induction
@@ -29,7 +29,6 @@ with respect to the lexicographic ordering on the finite set of all permutations
 
 public section
 
-
 namespace Tuple
 
 /-- *Bubble sort induction*: Prove that the sorted version of `f` has some property `P`
@@ -42,7 +41,7 @@ theorem bubble_sort_induction' {n : ℕ} {α : Type*} [LinearOrder α] {f : Fin 
     P (f ∘ sort f) := by
   let := @Preorder.lift _ (Lex (Fin n → α)) _ fun σ : Equiv.Perm (Fin n) => toLex (f ∘ σ)
   refine
-    @WellFounded.induction_bot' _ _ _ (IsWellFounded.wf : WellFounded (· < ·))
+    @WellFounded.induction_bot' _ _ _ (inferInstance : WellFoundedLT _)
       (Equiv.refl _) (sort f) P (fun σ => f ∘ σ) (fun σ hσ hfσ => ?_) hf
   obtain ⟨i, j, hij₁, hij₂⟩ := antitone_pair_of_not_sorted' hσ
   exact ⟨σ * Equiv.swap i j, Pi.lex_desc hij₁.le hij₂, h σ i j hij₁ hij₂ hfσ⟩
