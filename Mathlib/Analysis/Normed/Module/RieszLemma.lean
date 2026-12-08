@@ -5,10 +5,7 @@ Authors: Jean Lo, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Analysis.Normed.Module.RCLike.Real
 public import Mathlib.Analysis.Normed.Module.RCLike.Basic
-public import Mathlib.Analysis.Seminorm
-public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
 /-!
 # Applications of the Hausdorff distance in normed spaces
@@ -28,7 +25,6 @@ the closure of a set `s` of optimal distance from a point in `x` to the frontier
 -/
 
 public section
-
 
 open Set Metric
 

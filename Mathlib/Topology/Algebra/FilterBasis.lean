@@ -37,10 +37,11 @@ Given a group `G` and a ring `R`:
 
 @[expose] public section
 
-
 open Filter Set TopologicalSpace Function
 
-open Topology Filter Pointwise
+open Filter Pointwise
+
+open scoped Topology
 
 universe u
 

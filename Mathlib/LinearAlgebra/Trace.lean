@@ -8,11 +8,11 @@ module
 public import Mathlib.LinearAlgebra.Contraction
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 public import Mathlib.RingTheory.Finiteness.Prod
-public import Mathlib.RingTheory.TensorProduct.Finite
 public import Mathlib.RingTheory.TensorProduct.Free
 
 import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
 import Mathlib.RingTheory.SimpleRing.Matrix
+import Mathlib.RingTheory.TensorProduct.Finite
 
 /-!
 # Trace of a linear map
@@ -95,10 +95,17 @@ variable {R} in
     LinearMap.trace R _ (Matrix.toLin b b A) = A.trace := by
   simp [trace_eq_matrix_trace R b]
 
+omit [DecidableEq ι] in
 variable {R} in
-@[simp] theorem _root_.Matrix.trace_toLin'_eq (A : Matrix ι ι R) :
+@[simp] theorem _root_.Matrix.trace_mulVecLin_eq (A : Matrix ι ι R) :
+    LinearMap.trace R _ A.mulVecLin = A.trace :=
+  by classical exact A.trace_toLin_eq (Pi.basisFun R ι)
+
+variable {R} in
+@[deprecated Matrix.trace_mulVecLin_eq +typeChanged (since := "2026-11-25")]
+theorem _root_.Matrix.trace_toLin'_eq (A : Matrix ι ι R) :
     LinearMap.trace R _ A.toLin' = A.trace :=
-  A.trace_toLin_eq (Pi.basisFun R ι)
+  A.trace_mulVecLin_eq
 
 theorem trace_mul_comm (f g : M →ₗ[R] M) : trace R M (f * g) = trace R M (g * f) := by
   classical
@@ -182,7 +189,7 @@ theorem trace_eq_contract_apply (x : Module.Dual R M ⊗[R] M) :
 the isomorphism `End(M) ≃ M* ⊗ M`. -/
 theorem trace_eq_contract' :
     LinearMap.trace R M = contractLeft R M ∘ₗ (dualTensorHomEquiv R M M).symm.toLinearMap := by
-  rw [dualTensorHomEquiv_eq_dualTensorHomEquivOfBasis (Module.Free.chooseBasis R M)]
+  rw [← dualTensorHomEquivOfBasis_eq_dualTensorHomEquiv (Module.Free.chooseBasis R M)]
   exact trace_eq_contract_of_basis' _
 
 /-- The trace of the identity endomorphism is the dimension of the free module. -/
@@ -206,21 +213,16 @@ theorem trace_transpose : trace R (Module.Dual R M) ∘ₗ Module.Dual.transpose
   ext f m; simp [e]
 
 theorem trace_prodMap :
-    trace R (M × N) ∘ₗ prodMapLinear R M N M N R =
-      (coprod id id : R × R →ₗ[R] R) ∘ₗ prodMap (trace R M) (trace R N) := by
+    trace R (M × N) ∘ₗ prodMapLinear R M N M N R = coprod (trace R M) (trace R N) := by
   let e := (dualTensorHomEquiv R M M).prodCongr (dualTensorHomEquiv R N N)
-  have h : Function.Surjective e.toLinearMap := e.surjective
-  refine (cancel_right h).1 ?_
+  refine (cancel_right e.surjective).1 ?_
   ext <;> simp [e]
 
 variable {R M N P}
 
 theorem trace_prodMap' (f : M →ₗ[R] M) (g : N →ₗ[R] N) :
     trace R (M × N) (prodMap f g) = trace R M f + trace R N g := by
-  have h := LinearMap.ext_iff.1 (trace_prodMap R M N) (f, g)
-  simp only [coe_comp, Function.comp_apply, prodMap_apply, coprod_apply, id,
-    prodMapLinear_apply] at h
-  exact h
+  simpa using congr($(trace_prodMap R M N) (f, g))
 
 variable (R M N P)
 
@@ -299,29 +301,30 @@ theorem trace_conj' (f : M →ₗ[R] M) (e : M ≃ₗ[R] N) : trace R N (e.conj 
     have := (Module.free_def R N).mpr ⟨_, ⟨(b.map e).reindex (e.toEquiv.image _)⟩⟩
     rw [e.conj_apply, trace_comp_comm', ← comp_assoc, LinearEquiv.comp_coe,
       LinearEquiv.self_trans_symm, LinearEquiv.refl_toLinearMap, id_comp]
-  · rw [trace, trace, dite_eq_right hM, dite_eq_right ?_, zero_apply, zero_apply]
+  · rw [trace, trace, dite_eq_right hM, dite_eq_right ?_, LinearMap.zero_apply,
+      LinearMap.zero_apply]
     rintro ⟨s, ⟨b⟩⟩
     exact hM ⟨s.image e.symm, ⟨(b.map e.symm).reindex
-      ((e.symm.toEquiv.image s).trans (Equiv.setCongr Finset.coe_image.symm))⟩⟩
+      ((e.symm.toEquiv.image s).trans (Set.equivOfEq Finset.coe_image.symm))⟩⟩
 
 @[simp] theorem trace_map {K V W : Type*} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup W]
     [Module K W] {F : Type*} [EquivLike F (End K V) (End K W)] [AlgEquivClass F K _ _]
     (f : F) (x : End K V) : (f x).trace K W = x.trace K V :=
-  have ⟨_, h⟩ := (AlgEquivClass.toAlgEquiv f).eq_linearEquivConjAlgEquiv
+  have ⟨_, h⟩ := (AlgEquiv.ofClass f).eq_linearEquivConjAlgEquiv
   (by simpa using congr($h x)) ▸ trace_conj' _ _
 
 @[simp] theorem _root_.Matrix.trace_map {K m n : Type*} [Field K] [Fintype m] [Fintype n]
-    [DecidableEq m] [DecidableEq n] {F : Type*} [EquivLike F (Matrix m m K) (Matrix n n K)]
+    {F : Type*} [EquivLike F (Matrix m m K) (Matrix n n K)]
     [AlgEquivClass F K _ _] (f : F) (x : Matrix m m K) : (f x).trace = x.trace := by
-  simpa [toMatrixAlgEquiv', Matrix.toLinAlgEquiv'] using
+  classical simpa [toMatrixAlgEquiv', Matrix.toLinAlgEquiv'] using
     LinearMap.trace_map ((Matrix.toLinAlgEquiv'.symm.trans
-      (AlgEquivClass.toAlgEquiv f)).trans Matrix.toLinAlgEquiv') x.toLin'
+      (AlgEquiv.ofClass f)).trans Matrix.toLinAlgEquiv') x.toLin'
 
 @[simp] theorem _root_.Matrix.trace_map' {K m F : Type*} [Field K] [Fintype m] [DecidableEq m]
     [FunLike F (Matrix m m K) (Matrix m m K)] [AlgHomClass F K _ _] (f : F) (x : Matrix m m K) :
     (f x).trace = x.trace := by
   by_cases! Nonempty m
-  · exact Matrix.trace_map (AlgEquiv.ofBijective _ (AlgHomClass.toAlgHom f).bijective) x
+  · exact Matrix.trace_map (AlgEquiv.ofBijective _ (AlgHom.ofClass f).bijective) x
   · simp
 
 theorem IsProj.trace {p : Submodule R M} {f : M →ₗ[R] M} (h : IsProj p f) [Module.Free R p]
@@ -387,7 +390,7 @@ end
 
 end LinearMap
 
-/-- If `S` is an `R-algebra that is free of rank `1` over `R`, the map `R →+* S` is an
+/-- If `S` is an `R`-algebra that is free of rank `1` over `R`, the map `R →+* S` is an
 isomorphism. -/
 lemma Module.Free.bijective_algebraMap_of_finrank_eq_one {R S : Type*} [CommRing R] [Ring S]
     [Algebra R S] [Nontrivial R] [Free R S] (h : finrank R S = 1) :
@@ -401,7 +404,7 @@ lemma Module.Free.bijective_algebraMap_of_finrank_eq_one {R S : Type*} [CommRing
       (dualTensorHomEquiv R S S)
   have h2 : (f ∘ₗ Algebra.linearMap R S) ∘ₗ LinearMap.trace R S = LinearMap.id :=
     b.ext fun i ↦
-      (basisUnique Unit h).ext fun j ↦ (by simp [f, b, Basis.tensorProduct])
+      (basisUnique Unit h).ext fun j ↦ (by simp [f, b, Basis.tensorProduct, dualTensorHomEquiv])
   let eq : R ≃ₗ[R] End R S := .ofLinearMap (f ∘ₗ Algebra.linearMap R S) (.trace R S) h2 h1
   have hf : Function.Bijective f := ⟨Algebra.lmul_injective, .of_comp eq.surjective⟩
   exact (Function.Bijective.of_comp_iff' hf _).mp eq.bijective

@@ -5,12 +5,13 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
 public import Mathlib.Algebra.Homology.HomologicalComplexLimits
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Kernels and cokernels in categories of homological complexes
-
 -/
 
 public section

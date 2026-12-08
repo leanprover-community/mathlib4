@@ -8,9 +8,10 @@ module
 public import Mathlib.Algebra.CharP.Defs
 public import Mathlib.Algebra.MvPolynomial.Degrees
 public import Mathlib.Data.DFinsupp.Small
-public import Mathlib.Data.Fintype.Pi
-public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Multivariate polynomials over commutative rings
@@ -39,7 +40,6 @@ Generalise to noncommutative (semi)rings
 
 @[expose] public section
 
-
 noncomputable section
 
 open Set LinearMap Module Submodule
@@ -56,14 +56,14 @@ instance {σ R : Type*} [CommSemiring R] [Small.{u} R] [Small.{u} σ] :
 section CharP
 
 instance [CharP R p] : CharP (MvPolynomial σ R) p where
-  cast_eq_zero_iff n := by rw [← C_eq_coe_nat, ← C_0, C_inj, CharP.cast_eq_zero_iff R p]
+  cast_eq_zero_iff n := by rw [← C_eq_natCast, ← C_0, C_inj, CharP.cast_eq_zero_iff R p]
 
 end CharP
 
 section CharZero
 
 instance [CharZero R] : CharZero (MvPolynomial σ R) where
-  cast_injective x y hxy := by rwa [← C_eq_coe_nat, ← C_eq_coe_nat, C_inj, Nat.cast_inj] at hxy
+  cast_injective x y hxy := by rwa [← C_eq_natCast, ← C_eq_natCast, C_inj, Nat.cast_inj] at hxy
 
 end CharZero
 
@@ -134,8 +134,7 @@ open scoped Pointwise in
       ← AddMonoidAlgebra.one_def, SetLike.mem_coe, Submodule.mem_one, algebraMap_eq]
     exact ⟨1, by simp⟩
   · rintro _ ⟨x, rfl⟩
-    simp [mem_restrictSupport_iff, subset_def, coeff, AddMonoidAlgebra.one_def,
-      Finsupp.single_apply]
+    simp [mem_restrictSupport_iff, subset_def, AddMonoidAlgebra.one_def, Finsupp.single_apply]
 
 @[simp]
 lemma restrictSupport_univ : restrictSupport R (.univ : Set (σ →₀ ℕ)) = ⊤ := by

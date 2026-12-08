@@ -6,6 +6,7 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
+
 /-!
 # Partial homeomorphisms: Images of sets
 
@@ -31,11 +32,11 @@ then it should use `e.source ∩ s` or `e.target ∩ t`, not `s ∩ e.source` or
 
 @[expose] public section
 
-open Set Filter Topology
+open Set Filter
 
-variable {X X' : Type*} {Y Y' : Type*} {Z Z' : Type*}
-  [TopologicalSpace X] [TopologicalSpace X'] [TopologicalSpace Y] [TopologicalSpace Y']
-  [TopologicalSpace Z] [TopologicalSpace Z']
+open scoped Topology
+
+variable {X : Type*} {Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 namespace OpenPartialHomeomorph
 
@@ -204,7 +205,6 @@ theorem preimage_frontier (s : Set Y) :
 
 end IsImage
 
-
 section restrOpen
 /-!
 ## Restriction
@@ -264,7 +264,7 @@ theorem restr_univ {e : OpenPartialHomeomorph X Y} : e.restr univ = e :=
 @[simp, grind =]
 theorem restr_source_inter (s : Set X) : e.restr (e.source ∩ s) = e.restr s := by
   refine OpenPartialHomeomorph.ext _ _ (fun x => rfl) (fun x => rfl) ?_
-  simp [e.open_source.interior_eq, ← inter_assoc]
+  simp [e.open_source.interior_eq]
 
 end restrOpen
 
@@ -299,7 +299,6 @@ theorem ofSet_univ_eq_refl : ofSet univ isOpen_univ = OpenPartialHomeomorph.refl
   ext <;> simp
 
 end ofSet
-
 
 /-! `EqOnSource`: equivalence on their source -/
 section EqOnSource
@@ -392,7 +391,7 @@ end OpenPartialHomeomorph
 
 namespace Homeomorph
 
-variable (e : X ≃ₜ Y) (e' : Y ≃ₜ Z)
+variable (e : X ≃ₜ Y)
 
 /- Register as simp lemmas that the fields of an open partial homeomorphism built from a
 homeomorphism correspond to the fields of the original homeomorphism. -/

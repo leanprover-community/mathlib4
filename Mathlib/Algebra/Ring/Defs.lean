@@ -5,9 +5,10 @@ Authors: Jeremy Avigad, Leonardo de Moura, Floris van Doorn, Yury Kudryashov, Ne
 -/
 module
 
+public import Mathlib.Algebra.Group.IsCommutative
 public import Mathlib.Algebra.GroupWithZero.Defs
+public import Mathlib.Algebra.Notation.Defs
 public import Mathlib.Data.Int.Cast.Defs
-public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Tactic.Spread
 
 /-!
@@ -16,7 +17,6 @@ public import Mathlib.Tactic.Spread
 This file defines semirings, rings and domains. This is analogous to
 `Mathlib/Algebra/Group/Defs.lean` and `Mathlib/Algebra/Group/Basic.lean`, the difference being that
 those are about `+` and `*` separately, while the present file is about their interaction.
-the present file is about their interaction.
 
 ## Main definitions
 
@@ -37,7 +37,6 @@ the present file is about their interaction.
 
 public section
 
-
 /-!
 Previously an import dependency on `Mathlib/Algebra/Group/Basic.lean` had crept in.
 In general, the `.Defs` files in the basic algebraic hierarchy should only depend on earlier `.Defs`
@@ -47,7 +46,6 @@ These `assert_not_exists` statements guard against this returning.
 -/
 assert_not_exists DivisionMonoid.toDivInvOneMonoid mul_rotate
 
-
 universe u v
 
 variable {α : Type u} {R : Type v}
@@ -55,15 +53,6 @@ variable {α : Type u} {R : Type v}
 /-!
 ### `Distrib` class
 -/
-
-
-/-- A typeclass stating that multiplication is left and right distributive
-over addition. -/
-class Distrib (R : Type*) extends Mul R, Add R where
-  /-- Multiplication is left distributive over addition -/
-  protected left_distrib : ∀ a b c : R, a * (b + c) = a * b + a * c
-  /-- Multiplication is right distributive over addition -/
-  protected right_distrib : ∀ a b c : R, (a + b) * c = a * c + b * c
 
 /-- A typeclass stating that multiplication is left distributive over addition. -/
 class LeftDistribClass (R : Type*) [Mul R] [Add R] : Prop where
@@ -75,14 +64,12 @@ class RightDistribClass (R : Type*) [Mul R] [Add R] : Prop where
   /-- Multiplication is right distributive over addition -/
   protected right_distrib : ∀ a b c : R, (a + b) * c = a * c + b * c
 
--- see Note [lower instance priority]
-instance (priority := 100) Distrib.leftDistribClass (R : Type*) [Distrib R] : LeftDistribClass R :=
-  ⟨Distrib.left_distrib⟩
+/-- A typeclass stating that multiplication is left and right distributive
+over addition. -/
+class Distrib (R : Type*) extends Mul R, Add R, LeftDistribClass R, RightDistribClass R where
 
 -- see Note [lower instance priority]
-instance (priority := 100) Distrib.rightDistribClass (R : Type*) [Distrib R] :
-    RightDistribClass R :=
-  ⟨Distrib.right_distrib⟩
+attribute [instance 100] Distrib.toLeftDistribClass Distrib.toRightDistribClass
 
 theorem left_distrib [Mul R] [Add R] [LeftDistribClass R] (a b c : R) :
     a * (b + c) = a * b + a * c :=

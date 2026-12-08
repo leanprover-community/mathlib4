@@ -48,7 +48,9 @@ finer, coarser, induced topology, coinduced topology
 
 @[expose] public section
 
-open Function Set Filter Topology
+open Function Set Filter
+
+open scoped Topology
 
 universe u v w
 
@@ -139,7 +141,7 @@ theorem nhds_mkOfNhds_filterBasis (B : α → FilterBasis α) (a : α) (h₀ : �
 
 section Lattice
 
-variable {α : Type u} {β : Type v}
+variable {α : Type u}
 
 /-- The ordering on topologies on the type `α`. `t ≤ s` if every set open in `s` is also open in `t`
 (`t` is finer than `s`). -/
@@ -183,7 +185,7 @@ def gciGenerateFrom (α : Type*) :
   gc := gc_generateFrom α
   u_l_le _ s hs := TopologicalSpace.GenerateOpen.basic s hs
   choice g hg := TopologicalSpace.mkOfClosure g
-    (Subset.antisymm hg <| le_generateFrom_iff_subset_isOpen.1 <| le_rfl)
+    (Subset.antisymm hg <| le_generateFrom_iff_subset_isOpen.1 le_rfl)
   choice_eq _ _ := mkOfClosure_sets
 
 /-- Topologies on `α` form a complete lattice, with `⊥` the discrete topology
@@ -246,7 +248,6 @@ class IndiscreteTopology (α) [TopologicalSpace α] where
   eq_top (α) : ‹TopologicalSpace α› = ⊤
 
 instance : @IndiscreteTopology α ⊤ := @IndiscreteTopology.mk _ ⊤ rfl
-
 
 /-- A topological space is nontrivial if it is not the indiscrete topology. -/
 @[mk_iff]
@@ -493,7 +494,7 @@ theorem coinduced_sSup {s : Set (TopologicalSpace α)} :
 
 theorem induced_id [t : TopologicalSpace α] : t.induced id = t :=
   TopologicalSpace.ext <|
-    funext fun s => propext <| ⟨fun ⟨_, hs, h⟩ => h ▸ hs, fun hs => ⟨s, hs, rfl⟩⟩
+    funext fun s => propext ⟨fun ⟨_, hs, h⟩ => h ▸ hs, fun hs => ⟨s, hs, rfl⟩⟩
 
 theorem induced_fun_id {t : TopologicalSpace α} : t.induced (·) = t := induced_id
 
@@ -526,7 +527,7 @@ theorem Equiv.coinduced_symm {α β : Type*} (e : α ≃ β) :
 
 lemma WithTopology.topology_eq_induced {X : Type*} (t : TopologicalSpace X) :
     instTopologicalSpace X t = .induced ofTopology t :=
-  congrFun (WithTopology.equiv X t).coinduced_symm t
+  congr($((WithTopology.equiv X t).coinduced_symm) t)
 
 end GaloisConnection
 
@@ -720,7 +721,6 @@ theorem nhds_top {a : α} : @nhds α ⊤ a = ⊤ :=
 theorem isOpen_sup {t₁ t₂ : TopologicalSpace α} {s : Set α} :
     IsOpen[t₁ ⊔ t₂] s ↔ IsOpen[t₁] s ∧ IsOpen[t₂] s :=
   Iff.rfl
-
 
 theorem IndiscreteTopology.nhds_eq [TopologicalSpace α] [IndiscreteTopology α] (a : α) :
     nhds a = ⊤ := by

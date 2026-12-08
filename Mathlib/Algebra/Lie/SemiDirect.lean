@@ -19,13 +19,10 @@ algebra homomorphism  `ψ : L → LieDerivation  R K K`, the underlying set of t
 itself a Lie algebra and that it fits into an exact sequence `H → (SemiDirectSum K L ψ) → L`, i.e.
 forms an extension of `L`.
 
-
 ## References
 
 * https://en.wikipedia.org/wiki/Lie_algebra_extension#By_semidirect_sum
-
 -/
-
 
 @[expose] public section
 
@@ -46,7 +43,6 @@ The semi-direct sum of two Lie algebras `K` and `L` over `R`, relative to a Lie 
 @[inherit_doc]
 notation:35 K " ⋊⁅" ψ:35 "⁆ " L:35 => SemiDirectSum K L ψ
 
-
 namespace SemiDirectSum
 
 variable {R : Type*} [CommRing R]
@@ -64,7 +60,10 @@ def toProd : K ⋊⁅ψ⁆ L ≃ K × L where
   left_inv _ := rfl
   right_inv _ := rfl
 
-@[simp] lemma toProd_apply (x : K ⋊⁅ψ⁆ L) : toProd (x) = ⟨x.left, x.right⟩ := rfl
+@[simp] lemma toProd_apply (x : K ⋊⁅ψ⁆ L) : toProd x = ⟨x.left, x.right⟩ := rfl
+
+@[simp] lemma toProd_symm_apply (x : K × L) : (toProd : K ⋊⁅ψ⁆ L ≃ K × L).symm x = ⟨x.1, x.2⟩ :=
+  rfl
 
 instance : AddCommGroup (K ⋊⁅ψ⁆ L) := toProd.addCommGroup
 
@@ -78,6 +77,7 @@ def toProdl : (K ⋊⁅ψ⁆ L) ≃ₗ[R] K × L :=
     map_smul' _ _ := rfl }
 
 @[simp] lemma toProdl_coe (x : K ⋊⁅ψ⁆ L) : toProdl ψ x = toProd x := rfl
+@[simp] lemma toProdl_symm_coe (x : K × L) : (toProdl ψ).symm x = toProd.symm x := rfl
 
 instance : Bracket (K ⋊⁅ψ⁆ L) (K ⋊⁅ψ⁆ L) where
   bracket x y := ⟨⁅x.left, y.left⁆ + ψ x.right y.left - ψ y.right x.left, ⁅x.right, y.right⁆⟩

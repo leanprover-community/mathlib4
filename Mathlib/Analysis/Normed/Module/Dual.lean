@@ -5,14 +5,10 @@ Authors: Heather Macbeth, Michał Świętek
 -/
 module
 
-public import Mathlib.Analysis.LocallyConvex.Polar
-public import Mathlib.Analysis.Normed.Module.HahnBanach
-public import Mathlib.Analysis.Normed.Module.RCLike.Basic
-public import Mathlib.Data.Set.Finite.Lemmas
 public import Mathlib.Analysis.LocallyConvex.AbsConvex
-public import Mathlib.Analysis.Normed.Module.Convex
-public import Mathlib.Analysis.RCLike.Lemmas
+public import Mathlib.Analysis.LocallyConvex.Polar
 public import Mathlib.Analysis.LocallyConvex.SeparatingDual
+public import Mathlib.Analysis.RCLike.Lemmas
 
 /-!
 # Polar sets in the strong dual of a normed space
@@ -35,9 +31,9 @@ strong dual, polar
 
 public section
 
-noncomputable section
+open Bornology
 
-open Topology Bornology
+open scoped Topology
 
 namespace NormedSpace
 
@@ -60,7 +56,7 @@ theorem polar_closure (s : Set E) : StrongDual.polar 𝕜 (closure s) = StrongDu
     (topDualPairing 𝕜 E).flip.polar_gc.l_le <|
       closure_minimal ((topDualPairing 𝕜 E).flip.polar_gc.le_u_l s) <| by
         simpa [LinearMap.flip_flip] using!
-          (isClosed_polar _ _).preimage (ContinuousLinearMap.apply 𝕜 𝕜 (E := E)).continuous
+          (isClosed_polar _ _).preimage (ContinuousLinearMap.apply 𝕜 𝕜 (E' := E)).continuous
 
 variable {𝕜}
 
@@ -152,33 +148,14 @@ variable [Module 𝕜 E] [Module 𝕜 F]
 variable {B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜} (s : Set E)
 
 open ComplexOrder in
-theorem polar_AbsConvex : AbsConvex 𝕜 (B.polar s) := by
+theorem absConvex_polar : AbsConvex 𝕜 (B.polar s) := by
   rw [polar_eq_biInter_preimage]
   exact AbsConvex.iInter₂ fun i hi =>
     ⟨balanced_closedBall_zero.mulActionHom_preimage (f := (B i : (F →ₑ[(RingHom.id 𝕜)] 𝕜))),
       (convex_RCLike_iff_convex_real.mpr (convex_closedBall 0 1)).linear_preimage _⟩
 
+@[deprecated (since := "2026-12-02")] alias polar_AbsConvex := absConvex_polar
+
 end NormedField
 
 end LinearMap
-
-section Deprecated
-
-variable (𝕜 : Type*) [RCLike 𝕜] {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
-
-@[deprecated SeparatingDual.eq_zero_of_forall_dual_eq_zero (since := "2026-03-18")]
-theorem NormedSpace.eq_zero_of_forall_dual_eq_zero {x : E}
-    (h : ∀ f : StrongDual 𝕜 E, f x = 0) : x = 0 :=
-  SeparatingDual.eq_zero_of_forall_dual_eq_zero h
-
-@[deprecated SeparatingDual.eq_zero_iff_forall_dual_eq_zero (since := "2026-03-18")]
-theorem NormedSpace.eq_zero_iff_forall_dual_eq_zero (x : E) :
-    x = 0 ↔ ∀ g : StrongDual 𝕜 E, g x = 0 :=
-  SeparatingDual.eq_zero_iff_forall_dual_eq_zero x
-
-@[deprecated SeparatingDual.eq_iff_forall_dual_eq (since := "2026-03-18")]
-theorem NormedSpace.eq_iff_forall_dual_eq {x y : E} :
-    x = y ↔ ∀ g : StrongDual 𝕜 E, g x = g y :=
-  SeparatingDual.eq_iff_forall_dual_eq
-
-end Deprecated

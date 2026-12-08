@@ -5,11 +5,12 @@ Authors: Robert Y. Lewis
 -/
 module
 
-public import Mathlib.Algebra.Polynomial.Identities
-public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import Mathlib.Topology.Algebra.Polynomial
-public import Mathlib.Topology.MetricSpace.CauSeqFilter
+
+import Mathlib.Algebra.Polynomial.Identities
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Topology.MetricSpace.CauSeqFilter
 
 /-!
 # Hensel's lemma on `ℤ_p`
@@ -35,16 +36,15 @@ p-adic, p adic, padic, p-adic integer
 
 public section
 
-
 noncomputable section
 
-open Topology
+open scoped Topology
 
 -- We begin with some general lemmas that are used below in the computation.
 theorem padic_polynomial_dist {p : ℕ} [Fact p.Prime] {R : Type*} [CommSemiring R] [Algebra R ℤ_[p]]
     (F : Polynomial R) (x y : ℤ_[p]) :
     ‖F.aeval x - F.aeval y‖ ≤ ‖x - y‖ := by
-  let ⟨z, hz⟩ := (F.map (algebraMap R ℤ_[p])).evalSubFactor x y
+  obtain ⟨z, hz⟩ := (F.map (algebraMap R ℤ_[p])).eval_sub_factor x y
   simp only [Polynomial.eval_map_algebraMap] at hz
   calc
     ‖F.aeval x - F.aeval y‖ = ‖z‖ * ‖x - y‖ := by simp [hz]
@@ -83,7 +83,6 @@ end
 
 section
 
-
 variable {p : ℕ} [Fact p.Prime] {R : Type*} [CommSemiring R] [Algebra R ℤ_[p]]
   {ncs : CauSeq ℤ_[p] norm} {F : Polynomial R}
   (hnorm : Tendsto (fun i => ‖F.aeval (ncs i)‖) atTop (𝓝 0))
@@ -105,7 +104,7 @@ private theorem a_soln_is_unique {p : ℕ} [Fact p.Prime] {R : Type*} [CommSemir
     [Algebra R ℤ_[p]] {F : Polynomial R} {a : ℤ_[p]} (ha : F.aeval a = 0) (z' : ℤ_[p])
     (hz' : F.aeval z' = 0) (hnormz' : ‖z' - a‖ < ‖F.derivative.aeval a‖) : z' = a := by
   let h := z' - a
-  let ⟨q, hq⟩ := (F.map (algebraMap R ℤ_[p])).binomExpansion a h
+  obtain ⟨q, hq⟩ := (F.map (algebraMap R ℤ_[p])).binom_expansion a h
   simp only [Polynomial.eval_map_algebraMap, Polynomial.derivative_map] at hq
   have : (F.derivative.aeval a + q * h) * h = 0 := by calc
     _ = F.aeval (a + h) := by rw [hq, ha, zero_add, sq, right_distrib, mul_assoc]
@@ -160,7 +159,6 @@ private theorem deriv_norm_pos : 0 < ‖F.derivative.aeval a‖ :=
 private theorem deriv_ne_zero : F.derivative.aeval a ≠ 0 :=
   mt norm_eq_zero.2 (deriv_norm_ne_zero hnorm)
 
-
 private theorem T_lt_one : T < 1 := by
   have h := (div_lt_one (deriv_sq_norm_pos hnorm)).2 hnorm
   rw [T_def]; exact h
@@ -190,8 +188,7 @@ private theorem calc_norm_le_one {n : ℕ} {z : ℤ_[p]} (hz : ih n z) :
       gcongr
       apply hz.2
     _ = ‖F.derivative.aeval a‖ * T ^ 2 ^ n := div_sq_cancel _ _
-    _ ≤ 1 := mul_le_one₀ (PadicInt.norm_le_one _) (T_pow_nonneg _) (le_of_lt (T_pow' hnorm _))
-
+    _ ≤ 1 := by bound [T_pow' hnorm n]
 
 private theorem calc_deriv_dist {z z' z1 : ℤ_[p]} (hz' : z' = z - z1)
     (hz1 : ‖z1‖ = ‖F.aeval z‖ / ‖F.derivative.aeval a‖) {n} (hz : ih n z) :
@@ -207,31 +204,31 @@ private theorem calc_deriv_dist {z z' z1 : ℤ_[p]} (hz' : z' = z - z1)
     _ < ‖F.derivative.aeval a‖ := (mul_lt_iff_lt_one_right (deriv_norm_pos hnorm)).2
       (T_pow' hnorm _)
 
-
-set_option backward.isDefEq.respectTransparency false in
-private def calc_eval_z' {z z' z1 : ℤ_[p]} (hz' : z' = z - z1) {n} (hz : ih n z)
-    (h1 : ‖(↑(F.aeval z) : ℚ_[p]) / ↑(F.derivative.aeval z)‖ ≤ 1) (hzeq : z1 = ⟨_, h1⟩) :
-    { q : ℤ_[p] // F.aeval z' = q * z1 ^ 2 } := by
+private theorem calc_eval_z' {z z' z1 : ℤ_[p]} (hz' : z' = z - z1) {n} (hz : ih n z)
+    (h1 : ‖(↑(F.aeval z) : ℚ_[p]) / ↑(F.derivative.aeval z)‖ ≤ 1) (hzeq : z1 = Padic.lift _ h1) :
+    ∃ q : ℤ_[p], F.aeval z' = q * z1 ^ 2 := by
   have hdzne : F.derivative.aeval z ≠ 0 :=
     mt norm_eq_zero.2 (by rw [hz.1]; apply deriv_norm_ne_zero; assumption)
   have hdzne' : (↑(F.derivative.aeval z) : ℚ_[p]) ≠ 0 := fun h => hdzne (Subtype.ext_iff.2 h)
-  obtain ⟨q, hq⟩ := (F.map (algebraMap R ℤ_[p])).binomExpansion z (-z1)
+  obtain ⟨q, hq⟩ := (F.map (algebraMap R ℤ_[p])).binom_expansion z (-z1)
   have : ‖(↑(F.derivative.aeval z) * (↑(F.aeval z) / ↑(F.derivative.aeval z)) : ℚ_[p])‖ ≤ 1 := by
-    simpa using mul_le_one₀ (PadicInt.norm_le_one _) (norm_nonneg _) h1
+    rw [norm_mul, PadicInt.norm_coe]; bound
   have : F.derivative.aeval z * -z1 = -F.aeval z := by
     calc
       F.derivative.aeval z * -z1 =
-          F.derivative.aeval z * -⟨↑(F.aeval z) / ↑(F.derivative.aeval z), h1⟩ := by rw [hzeq]
-      _ = -(F.derivative.aeval z * ⟨↑(F.aeval z) / ↑(F.derivative.aeval z), h1⟩) := mul_neg _ _
-      _ = -⟨F.derivative.aeval z * (F.aeval z / (F.derivative.aeval z : ℤ_[p]) : ℚ_[p]), this⟩ :=
-        (Subtype.ext <| by simp only [PadicInt.coe_neg, PadicInt.coe_mul])
-      _ = -F.aeval z := by simp only [mul_div_cancel₀ _ hdzne', Subtype.coe_eta]
+          F.derivative.aeval z * -((F.aeval z) / (F.derivative.aeval z) : ℚ_[p]).lift h1 := by
+        rw [hzeq]
+      _ = -(F.derivative.aeval z * ((F.aeval z) / (F.derivative.aeval z) : ℚ_[p]).lift h1) :=
+        mul_neg _ _
+      _ = -(F.derivative.aeval z * (F.aeval z / (F.derivative.aeval z) : ℚ_[p])).lift this :=
+        PadicInt.ext <| by simp
+      _ = -F.aeval z := by simp [mul_div_cancel₀ _ hdzne']
   exact ⟨q, by simpa [sub_eq_add_neg, neg_mul_eq_mul_neg, this, hz'] using hq⟩
 
 omit hnorm in
 private theorem calc_eval_z'_norm {z z' z1 : ℤ_[p]} {n} (hz : ih n z) {q}
     (heq : F.aeval z' = q * z1 ^ 2)
-    (h1 : ‖(↑(F.aeval z) : ℚ_[p]) / ↑(F.derivative.aeval z)‖ ≤ 1) (hzeq : z1 = ⟨_, h1⟩) :
+    (h1 : ‖(↑(F.aeval z) : ℚ_[p]) / ↑(F.derivative.aeval z)‖ ≤ 1) (hzeq : z1 = Padic.lift _ h1) :
     ‖F.aeval z'‖ ≤ ‖F.derivative.aeval a‖ ^ 2 * T ^ 2 ^ (n + 1) := by
   calc
     ‖F.aeval z'‖ = ‖q‖ * ‖z1‖ ^ 2 := by simp [heq]
@@ -245,12 +242,11 @@ private theorem calc_eval_z'_norm {z z' z1 : ℤ_[p]} {n} (hz : ih n z) {q}
     _ = ‖F.derivative.aeval a‖ ^ 2 * (T ^ 2 ^ n) ^ 2 := div_sq_cancel _ _
     _ = ‖F.derivative.aeval a‖ ^ 2 * T ^ 2 ^ (n + 1) := by rw [← pow_mul, pow_succ 2]
 
-
 /-- Given `z : ℤ_[p]` satisfying `ih n z`, construct `z' : ℤ_[p]` satisfying `ih (n+1) z'`. We need
 the hypothesis `ih n z`, since otherwise `z'` is not necessarily an integer. -/
 private def ih_n {n : ℕ} {z : ℤ_[p]} (hz : ih n z) : { z' : ℤ_[p] // ih (n + 1) z' } :=
   have h1 : ‖(↑(F.aeval z) : ℚ_[p]) / ↑(F.derivative.aeval z)‖ ≤ 1 := calc_norm_le_one hnorm hz
-  let z1 : ℤ_[p] := ⟨_, h1⟩
+  let z1 : ℤ_[p] := Padic.lift _ h1
   let z' : ℤ_[p] := z - z1
   ⟨z',
     have hdist : ‖F.derivative.aeval z' - F.derivative.aeval z‖ < ‖F.derivative.aeval a‖ :=
@@ -266,22 +262,21 @@ private def ih_n {n : ℕ} {z : ℤ_[p]} (hz : ih n z) : { z' : ℤ_[p] // ih (n
 
 private def newton_seq_aux : ∀ n : ℕ, { z : ℤ_[p] // ih n z }
   | 0 => ⟨a, ih_0 hnorm⟩
-  | k + 1 => ih_n hnorm (newton_seq_aux k).2
+  | k + 1 => ih_n hnorm (newton_seq_aux k).property
 
 private def newton_seq_gen (n : ℕ) : ℤ_[p] :=
-  (newton_seq_aux hnorm n).1
+  (newton_seq_aux hnorm n).val
 
 local notation "newton_seq" => newton_seq_gen hnorm
 
 private theorem newton_seq_deriv_norm (n : ℕ) :
     ‖F.derivative.aeval (newton_seq n)‖ = ‖F.derivative.aeval a‖ :=
-  (newton_seq_aux hnorm n).2.1
+  (newton_seq_aux hnorm n).property.1
 
 private theorem newton_seq_norm_le (n : ℕ) :
     ‖F.aeval (newton_seq n)‖ ≤ ‖F.derivative.aeval a‖ ^ 2 * T ^ 2 ^ n :=
-  (newton_seq_aux hnorm n).2.2
+  (newton_seq_aux hnorm n).property.2
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem newton_seq_norm_eq (n : ℕ) :
     ‖newton_seq (n + 1) - newton_seq n‖ =
     ‖F.aeval (newton_seq n)‖ / ‖F.derivative.aeval (newton_seq n)‖ := by
@@ -395,14 +390,13 @@ private theorem newton_seq_succ_dist_weak (n : ℕ) :
         (le_of_lt (T_lt_one hnorm)) this) (norm_nonneg _))
     _ < ‖F.derivative.aeval a‖ * T ^ 1 :=
       (mul_lt_mul_of_pos_left (pow_lt_pow_right_of_lt_one₀ (T_pos hnorm hnsol)
-        (T_lt_one hnorm) (by norm_num)) (deriv_norm_pos hnorm))
+        (T_lt_one hnorm) (by simp)) (deriv_norm_pos hnorm))
     _ = ‖F.aeval a‖ / ‖F.derivative.aeval a‖ := by
-      rw [T_gen, sq, pow_one, norm_div, ← mul_div_assoc, PadicInt.padic_norm_e_of_padicInt,
+      rw [T_gen, sq, pow_one, norm_div, ← mul_div_assoc, PadicInt.norm_coe,
         PadicInt.coe_mul, norm_mul]
       apply mul_div_mul_left
       apply deriv_norm_ne_zero; assumption
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem newton_seq_dist_to_a :
     ∀ n : ℕ, 0 < n → ‖newton_seq n - a‖ = ‖F.aeval a‖ / ‖F.derivative.aeval a‖
   | 1, _h => by simp [sub_eq_add_neg, add_assoc, newton_seq_gen, newton_seq_aux, ih_n]
