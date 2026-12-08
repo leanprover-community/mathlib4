@@ -162,7 +162,7 @@ lemma isAffineMap_ofInjectiveSection (f : X → Y) (hf : f.Injective) (g : range
 set_option warn.classDefReducibility false in
 /-- Pull back a convex space structure along an injective map whose range is convex.
 
-If your map has a nice section and care about definitional equality of the resulting operations,
+If your map has a nice section and you care about definitional equality of the resulting operations,
 use `ConvexSpace.ofInjectiveSection` instead. -/
 noncomputable def ConvexSpace.ofInjective (f : X → Y) (hf : f.Injective)
     (hfrange : IsConvexSet R (range f)) : ConvexSpace R X :=

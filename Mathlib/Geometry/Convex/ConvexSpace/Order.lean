@@ -112,7 +112,7 @@ lemma mass_union_of_disjoint (hst : Disjoint s t) (w : StdSimplex R X) :
 
 @[simp]
 lemma mass_add_mass_compl (w : StdSimplex R X) (s : Set X) : w.mass s + w.mass sᶜ = 1 := by
-  classical simpa [mass_eq_sum, Finset.sum_filter_add_sum_filter_not, Finsupp.sum] using w.total
+  rw [← mass_union_of_disjoint disjoint_compl_right, union_compl_self, mass_univ]
 
 variable [IsStrictOrderedRing R]
 
@@ -178,7 +178,7 @@ lemma mass_Iic_eq_one_iff : w.mass (Iic x) = 1 ↔ ∀ y, w.weights y ≠ 0 → 
 /-- The standard simplex indexed by a partial order is partially ordered by **stochastic
 dominance**: `w₁ ≤ w₂` iff on each upper set the mass of `w₁` is at most that of `w₂`.
 
-Equivalently, `w₁ ≤ w₂` iff `w₂` puts at most as much mass as `w₁` on each down-set
+Equivalently, `w₁ ≤ w₂` iff `w₂` puts at most as much mass as `w₁` on each lower set
 (`StdSimplex.le_iff_forall_isLowerSet`), which makes stochastic dominance self-dual. -/
 instance instPartialOrder : PartialOrder (StdSimplex R X) where
   le w₁ w₂ := ∀ ⦃s : Set X⦄, IsUpperSet s → w₁.mass s ≤ w₂.mass s
@@ -211,29 +211,25 @@ lemma mass_mono_of_isLowerSet (hw : w₁ ≤ w₂) (hst : s ⊆ t) (ht : IsLower
 @[gcongr] lemma mass_Iic_mono (hw : w₁ ≤ w₂) : w₂.mass (Iic x) ≤ w₁.mass (Iic x) :=
   mass_mono_of_isLowerSet hw .rfl <| .Iic _
 
-lemma mass_strictMono :
-    StrictMono fun (w : StdSimplex R X) (s : UpperSet X) ↦ w.mass (s : Set X) := by
-  intro w₁ w₂ h
-  refine lt_of_le_of_ne (fun s ↦ le_iff_forall_isUpperSet.1 h.le s.upper) fun hmass ↦ h.ne ?_
-  exact le_antisymm h.le <| le_iff_forall_isUpperSet.2 fun s hs ↦ (congrFun hmass ⟨s, hs⟩).ge
+lemma mass_strictMono : StrictMono fun (w : StdSimplex R X) (s : UpperSet X) ↦ w.mass s :=
+  fun _w₁ _w₂ h ↦ lt_of_le_of_ne (fun s ↦ le_iff_forall_isUpperSet.1 h.le s.upper) fun hmass ↦
+    h.not_ge <| le_iff_forall_isUpperSet.2 fun s hs ↦ congr($hmass ⟨s, hs⟩).ge
 
 /-- If `w₁ ≤ w₂` and `w₁` puts all of its mass on an upper set `s`, then so does `w₂`. -/
-lemma mass_eq_one_of_le (hs : IsUpperSet s) (h : w₁ ≤ w₂) (h₁ : w₁.mass s = 1) : w₂.mass s = 1 :=
+lemma mass_eq_one_mono (hs : IsUpperSet s) (h : w₁ ≤ w₂) (h₁ : w₁.mass s = 1) : w₂.mass s = 1 :=
   le_antisymm (mass_le_one ..) (h₁ ▸ le_iff_forall_isUpperSet.1 h hs)
 
-/-- If `w₁ ≤ w₂` and `w₂` puts all of its mass on a down-set `s`, then so does `w₁`. -/
-lemma mass_eq_one_of_ge (hs : IsLowerSet s) (h : w₁ ≤ w₂) (h₂ : w₂.mass s = 1) : w₁.mass s = 1 :=
+/-- If `w₁ ≤ w₂` and `w₂` puts all of its mass on a lower set `s`, then so does `w₁`. -/
+lemma mass_eq_one_anti (hs : IsLowerSet s) (h : w₁ ≤ w₂) (h₂ : w₂.mass s = 1) : w₁.mass s = 1 :=
   le_antisymm (mass_le_one ..) (h₂ ▸ le_iff_forall_isLowerSet.1 h hs)
 
 lemma forall_le_of_le (h : w₁ ≤ w₂) (h₁ : ∀ ⦃y⦄, w₁.weights y ≠ 0 → x ≤ y) :
     ∀ ⦃y⦄, w₂.weights y ≠ 0 → x ≤ y := by
-  rw [← mass_Ici_eq_one_iff] at h₁ ⊢
-  exact mass_eq_one_of_le (.Ici x) h h₁
+  rw [← mass_Ici_eq_one_iff] at h₁ ⊢; exact mass_eq_one_mono (.Ici x) h h₁
 
 lemma forall_ge_of_le (h : w₁ ≤ w₂) (h₂ : ∀ ⦃y⦄, w₂.weights y ≠ 0 → y ≤ x) :
     ∀ ⦃y⦄, w₁.weights y ≠ 0 → y ≤ x := by
-  rw [← mass_Iic_eq_one_iff] at h₂ ⊢
-  exact mass_eq_one_of_ge (.Iic x) h h₂
+  rw [← mass_Iic_eq_one_iff] at h₂ ⊢; exact mass_eq_one_anti (.Iic x) h h₂
 
 lemma monotone_map {w : StdSimplex R I} : Monotone (w.map : (I → X) → StdSimplex R X) := by
   intro f g hfg s hs; rw [mass_map, mass_map]; gcongr; exact fun i hi ↦ hs (hfg i) hi
@@ -249,7 +245,6 @@ lemma single_le_single_iff : (single x : StdSimplex R X) ≤ single y ↔ x ≤ 
     using ⟨fun h ↦ by simpa using h (.Ici x), fun hxy s hs ↦ hs hxy⟩
 
 @[gcongr, to_dual self] alias ⟨_, single_mono⟩ := single_le_single_iff
-
 
 end PartialOrder
 
