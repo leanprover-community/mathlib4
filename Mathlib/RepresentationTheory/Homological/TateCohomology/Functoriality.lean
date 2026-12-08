@@ -61,7 +61,7 @@ lemma cochainsMap_congr {M : Rep R G} {N : Rep R H} {e1 e2 : G ≃* H} {φ : M �
 
 lemma cochainsMap_comp {Q : Type u} [Group Q] [Fintype Q] {M : Rep R G} {N : Rep R H} {P : Rep R Q}
     (e1 : G ≃* H) (e2 : H ≃* Q) (φ : M ⟶ res e1 N) (ψ : N ⟶ res e2 P) :
-    cochainsMap (e1.trans e2) (φ ≫ (resFunctor e1.toMonoidHom|>.map ψ)) =
+    cochainsMap (e1.trans e2) (φ ≫ (resFunctor e1.toMonoidHom).map ψ) =
       cochainsMap e1 φ ≫ cochainsMap e2 ψ := by
   rw [CochainComplex.ConnectData.map_comp_map, cochainsMap]
   simp only [MulEquiv.toMonoidHom_trans, MulEquiv.toMonoidHom_eq_coe, Rep.hom_comp,
