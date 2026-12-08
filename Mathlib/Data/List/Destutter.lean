@@ -172,7 +172,7 @@ theorem map_destutter {f : α → β} : ∀ {l : List α}, (∀ a ∈ l, ∀ b �
         (subset_cons_self _ _) hc) _ (cons_subset_cons _ (subset_cons_self _ _) hd),
         map_destutter fun c hc d hd ↦ hl _ (subset_cons_self _ _ hc) _ (subset_cons_self _ _ hd)]
 
-/-- For an injective function `f`, `destutter' (·≠·)` commutes with `map f`. -/
+/-- For an injective function `f`, `destutter' (≠)` commutes with `map f`. -/
 theorem map_destutter_ne {f : α → β} (h : Injective f) [DecidableEq α] [DecidableEq β] :
     (l.destutter (· ≠ ·)).map f = (l.map f).destutter (· ≠ ·) :=
   map_destutter fun _ _ _ _ ↦ h.ne_iff.symm
@@ -232,7 +232,7 @@ theorem length_destutter_le_length_destutter_cons [IsEquiv α Rᶜ] :
 
 variable {l l₁ l₂}
 
-/-- `destutter ≠` has length monotone under `List.cons`. -/
+/-- `destutter (≠)` has length monotone under `List.cons`. -/
 theorem length_destutter_ne_le_length_destutter_cons [DecidableEq α] :
     (l.destutter (· ≠ ·)).length ≤ ((a :: l).destutter (· ≠ ·)).length :=
   length_destutter_le_length_destutter_cons
@@ -263,7 +263,7 @@ lemma IsChain.length_le_length_destutter [IsEquiv α Rᶜ] :
 
 /-- `destutter` of `≠` gives a list of maximal length over any chain.
 
-In other words, `l.destutter (· ≠ ·)` is a `≠`-chain sublist of `l`, and is at least as long as any
+In other words, `l.destutter (≠)` is a `≠`-chain sublist of `l`, and is at least as long as any
 other `≠`-chain sublist. -/
 lemma IsChain.length_le_length_destutter_ne [DecidableEq α] (hl : l₁ <+ l₂)
     (hl₁ : l₁.IsChain (· ≠ ·)) : l₁.length ≤ (l₂.destutter (· ≠ ·)).length :=
