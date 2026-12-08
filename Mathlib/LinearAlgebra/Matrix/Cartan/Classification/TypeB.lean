@@ -94,7 +94,7 @@ private lemma hasDynkinType_addLeaf_B_last (hn : 2 ≤ n) (hu : u.val + 1 = n)
   obtain rfl | rfl | hn4 : n = 2 ∨ n = 3 ∨ 4 ≤ n := by lia
   -- `C₃`, after reversing the order of the indices
   · obtain rfl : u = 1 := Fin.ext (by simp; lia)
-    exact ⟨.C 3, .of_eq_submatrix Fin.revPerm (by decide) (isOfType_cartanMatrix (.C 3))⟩
+    exact ⟨.C 3, .of_eq_submatrix Fin.revPerm (by decide) (isOfType_cartanMatrix (.C 3 le_rfl))⟩
   -- `F₄`
   · obtain rfl : u = 2 := Fin.ext (by simp; lia)
     exact ⟨.F₄, .of_eq_submatrix (.refl _) (by decide) (isOfType_cartanMatrix .F₄)⟩
