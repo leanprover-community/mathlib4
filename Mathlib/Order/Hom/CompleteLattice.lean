@@ -669,18 +669,20 @@ theorem rightAdj_gc (f : F) : GaloisConnection f (rightAdj f) := by
   refine ⟨le_rightAdj_apply, fun h => (OrderHomClass.monotone f h).trans ?_⟩
   simp
 
+@[to_dual (reorder := u l, α β, 3 4) (rename := u ↔ l, α ↔ β) leftAdj_u_eq_l]
+theorem _root_.GaloisConnection.rightAdj_l_eq_u {l : α → β} {u : β → α}
+    (h : GaloisConnection l u) : rightAdj l = u :=
+  funext fun _ ↦
+    (rightAdj_gc (F := sSupHom α β) ⟨l, @h.l_sSup_eq_sSup_image⟩).u_unique h fun _ ↦ rfl
+
 @[to_dual (attr := simp)]
-theorem leftAdj_rightAdj (f : F) : leftAdj (rightAdj f) = f := by
-  ext x
-  refine GaloisConnection.l_unique ?_ (rightAdj_gc f) (fun _ => rfl)
-  exact leftAdj_gc (F := sInfHom β α) ⟨rightAdj f, fun _ => (rightAdj_gc f).u_sInf_eq_sInf_image⟩
+theorem leftAdj_rightAdj (f : F) : leftAdj (rightAdj f) = f := (rightAdj_gc f).leftAdj_u_eq_l
 
 @[to_dual (attr := simp) (reorder := f g) (rename := f ↔ g)]
 theorem rightAdj_le_rightAdj_iff {f g : F} :
     rightAdj f ≤ rightAdj g ↔ (g : α → β) ≤ f := by
   refine ⟨fun h x => ?_, rightAdj_anti⟩
-  rw [(rightAdj_gc g).le_iff_le]
-  exact ((rightAdj_gc f).le_u_l x).trans (h _)
+  grw [(rightAdj_gc g).le_iff_le, (rightAdj_gc f).le_u_l x, h _]
 
 /-- Taking order adjoints defines an equivalence between `sSupHom α β` and `sInfHom β α`. -/
 @[to_dual (attr := simps apply_toFun) /-- Taking order adjoints defines an equivalence between
