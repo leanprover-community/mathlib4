@@ -394,6 +394,17 @@ theorem cauchyIndex_add_cauchyIndex_inv [IsStrictOrderedRing K] (f : K⟮X⟯) :
   have := cauchyIndex_div_add_cauchyIndex_div f.denom f.num
   rwa [num_div_denom, ← inv_div, num_div_denom, mul_comm] at this
 
+/-- The Tarski query of `q` at the roots of `p` in `(a, b)` is the Cauchy index of `p' * q / p`. -/
+theorem sum_sign_eval_eq_cauchyIndex [IsStrictOrderedRing K] (p q : K[X]) (a b : K) :
+    ∑ x ∈ p.roots.toFinset with x ∈ Ioo a b, (sign (q.eval x) : ℤ) =
+      cauchyIndex ((derivative p * q).toRatFunc / p.toRatFunc) a b := by
+  rcases eq_or_ne p 0 with rfl | hp
+  · simp
+  rw [cauchyIndex_div _ _ _ _]
+  refine Finset.sum_congr rfl fun x hx => ?_
+  rw [Finset.mem_filter, Multiset.mem_toFinset, mem_roots hp] at hx
+  rw [jump_derivative_mul_div hp hx.1]
+
 /-! ### Computing the Cauchy index from signs at the endpoints -/
 
 section Real
