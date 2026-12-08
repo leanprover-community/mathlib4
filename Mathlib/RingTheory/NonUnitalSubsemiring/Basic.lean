@@ -141,8 +141,11 @@ def srange : NonUnitalSubsemiring S :=
 theorem coe_srange : (srange f : Set S) = Set.range f :=
   rfl
 
-@[simp]
 theorem mem_srange {f : R →ₙ+* S} {y : S} : y ∈ srange f ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+@[simp]
+theorem mem_srange' {f : R →ₙ+* S} {y : S} : y ∈ srange f ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 theorem srange_eq_map : srange f = (⊤ : NonUnitalSubsemiring R).map f := by

@@ -336,7 +336,7 @@ lemma Discrete.exists {α : Type*} {p : Discrete α → Prop} :
   simp [discreteEquiv]
 
 /-- The equivalence of categories `(J → C) ≌ (Discrete J ⥤ C)`. -/
-@[simps]
+@[simps, implicit_reducible]
 def piEquivalenceFunctorDiscrete (J : Type u₂) (C : Type u₁) [Category.{v₁} C] :
     (J → C) ≌ (Discrete J ⥤ C) where
   functor :=
@@ -353,7 +353,6 @@ def piEquivalenceFunctorDiscrete (J : Type u₂) (C : Type u₁) [Category.{v₁
       obtain rfl : f = 𝟙 _ := rfl
       simp))) (by cat_disch)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- `piEquivalenceFunctorDiscrete` is compatible with `evaluation`. -/
 @[simps!]
 def piEquivalenceFunctorDiscreteCompEvaluationIso (C : Type*) [Category* C] {J : Type*} (j : J) :
