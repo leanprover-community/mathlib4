@@ -226,8 +226,8 @@ lemma map_ideal {U V : X.affineOpens} (h : U ≤ V) :
   have := I.map_ideal_basicOpen_of_eq (V := X.affineBasicOpen g) f (Subtype.ext hfg.symm)
   rw [← I.map_ideal_basicOpen] at this
   apply_fun Ideal.map (X.presheaf.germ (X.basicOpen g) x (hfg ▸ hxf)).hom at this
-  simp only [Ideal.map_map, ← CommRingCat.hom_comp, affineBasicOpen_coe, X.presheaf.germ_res,
-    ← RingHom.coe_comp] at this ⊢
+  simp only [Ideal.map_map, ← CommRingCat.hom_comp, affineBasicOpen_coe, X.presheaf.germ_res]
+    at this ⊢
   simp only [TopCat.Presheaf.germ_res', this]
 
 /-- A form of `map_ideal` that is easier to rewrite with. -/
@@ -466,8 +466,7 @@ section IsAffine
 def ofIdealTop (I : Ideal Γ(X, ⊤)) : IdealSheafData X :=
   mkOfMemSupportIff
     (fun U ↦ I.map (X.presheaf.map (homOfLE le_top).op).hom)
-    (fun U f ↦ by rw [Ideal.map_map, ← RingHom.coe_comp, ← CommRingCat.hom_comp,
-      ← Functor.map_comp]; rfl)
+    (fun U f ↦ by rw [Ideal.map_map, ← CommRingCat.hom_comp, ← Functor.map_comp]; rfl)
     (X.zeroLocus (U := ⊤) I)
     (fun U x hxU ↦ by
       simp only [Ideal.map, zeroLocus_span, zeroLocus_map, Set.mem_union, Set.mem_compl_iff,
