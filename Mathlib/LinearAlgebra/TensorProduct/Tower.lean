@@ -122,7 +122,6 @@ theorem lift_apply (f : M →ₗ[A] N →ₗ[R] P) (a : M ⊗[R] N) :
     AlgebraTensorModule.lift f a = TensorProduct.lift (LinearMap.restrictScalars R f) a :=
   rfl
 
-@[simp]
 theorem lift_tmul (f : M →ₗ[A] N →ₗ[R] P) (x : M) (y : N) : lift f (x ⊗ₜ y) = f x y :=
   rfl
 
@@ -436,7 +435,7 @@ def cancelBaseChange : M ⊗[A] (A ⊗[R] N) ≃ₗ[B] M ⊗[R] N :=
 
 /-- Base change distributes over tensor product. -/
 def distribBaseChange : A ⊗[R] (N ⊗[R] Q) ≃ₗ[A] (A ⊗[R] N) ⊗[A] (A ⊗[R] Q) :=
-  (cancelBaseChange _ _ _ _ _ ≪≫ₗ assoc _ _ _ _ _ _).symm
+  (cancelBaseChange .. ≪≫ₗ assoc ..).symm
 
 variable {M P N Q}
 
@@ -610,7 +609,7 @@ attribute [local instance] ULift.algebra' in
 def uliftEquiv : ULift.{u₁} (M ⊗[R] N) ≃ₗ[A] ULift.{u₂} M ⊗[ULift.{u₃} R] ULift.{u₄} N :=
   ULift.moduleEquiv ≪≫ₗ
     AlgebraTensorModule.congr ULift.moduleEquiv.symm ULift.moduleEquiv.symm ≪≫ₗ
-    (equivOfCompatibleSMul _ _ _ _ _)
+    (equivOfCompatibleSMul ..)
 
 variable {M N}
 
@@ -638,7 +637,6 @@ open TensorProduct
 /-!
 ### The base-change of a linear map of `R`-modules to a linear map of `A`-modules
 -/
-
 
 section Semiring
 
@@ -839,7 +837,7 @@ lemma baseChange_eq_span : p.baseChange A = span A (p.map (TensorProduct.mk R A 
     refine fun _ ⟨a, m, h⟩ ↦ ?_
     rw [← h, SetLike.mem_coe, mem_comap, LinearMap.baseChange_tmul, ← mul_one a, ← smul_eq_mul,
       ← smul_tmul']
-    exact smul_mem _ a (subset_span ⟨m, m.2, rfl⟩)
+    exact smul_mem _ a (subset_span ⟨m, m.property, rfl⟩)
   · refine span_le.2 fun _ ⟨m, hm, h⟩ ↦ h ▸ ⟨1 ⊗ₜ[R] ⟨m, hm⟩, rfl⟩
 
 variable {A p} in

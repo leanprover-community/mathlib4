@@ -37,7 +37,6 @@ The ring of Witt vectors is the projective limit of all the rings of truncated W
 
 @[expose] public section
 
-
 open Function (Injective Surjective)
 
 noncomputable section
@@ -346,7 +345,7 @@ theorem truncate_comp_wittVector_truncate {m : ℕ} (hm : n ≤ m) :
 @[simp]
 theorem truncate_wittVector_truncate {m : ℕ} (hm : n ≤ m) (x : 𝕎 R) :
     truncate hm (WittVector.truncate m x) = WittVector.truncate n x :=
-  RingHom.liftOfRightInverse_comp_apply _ _ _ _ _
+  RingHom.liftOfRightInverse_comp_apply ..
 
 @[simp]
 theorem truncate_truncate {n₁ n₂ n₃ : ℕ} (h1 : n₁ ≤ n₂) (h2 : n₂ ≤ n₃)
@@ -465,7 +464,7 @@ theorem lift_unique (g : S →+* 𝕎 R) (g_compat : ∀ k, (WittVector.truncate
 @[simps]
 def liftEquiv : { f : ∀ k, S →+* TruncatedWittVector p k R // ∀ (k₁ k₂) (hk : k₁ ≤ k₂),
     (TruncatedWittVector.truncate hk).comp (f k₂) = f k₁ } ≃ (S →+* 𝕎 R) where
-  toFun f := lift f.1 f.2
+  toFun f := lift f.val f.property
   invFun g :=
     ⟨fun k => (truncate k).comp g, by
       intro _ _ h

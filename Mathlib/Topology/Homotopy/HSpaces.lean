@@ -20,6 +20,7 @@ In particular, there exists a "neutral element" `e : X` such that `fun x ↦ e �
 [the Wikipedia page of H-spaces](https://en.wikipedia.org/wiki/H-space).
 
 Some notable properties of `H-spaces` are
+
 * Their fundamental group is always abelian (by the same argument for topological groups);
 * Their cohomology ring comes equipped with a structure of a Hopf-algebra;
 * The loop space based at every `x : X` carries a structure of an `H-space`.
@@ -110,7 +111,6 @@ instance HSpace.prod (X : Type u) (Y : Type v) [TopologicalSpace X] [Topological
       replace h := Prod.mk_inj.mp h
       exact Prod.ext (HSpace.hmulE.prop' t x h.1) (HSpace.hmulE.prop' t y h.2)
 
-
 namespace IsTopologicalGroup
 
 /-- The definition `toHSpace` is not an instance because its additive version would
@@ -145,7 +145,6 @@ example {G G' : Type u} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [T
   simp only [HSpace.prod]
   rfl
 
-
 end IsTopologicalGroup
 
 namespace unitInterval
@@ -176,7 +175,7 @@ theorem qRight_zero_right (t : I) :
   simp only [qRight, coe_zero, add_zero, div_one]
   split_ifs
   · rw [Set.projIcc_of_mem _ ((mul_pos_mem_iff zero_lt_two).2 _)]
-    refine ⟨t.2.1, ?_⟩
+    refine ⟨t.property.1, ?_⟩
     tauto
   · rw [(Set.projIcc_eq_right _).2]
     · linarith

@@ -13,6 +13,7 @@ public import Mathlib.Topology.UniformSpace.UniformApproximation
 # Topology and uniform structure of uniform convergence
 
 This file endows `α → β` with the topologies / uniform structures of
+
 - uniform convergence on `α`
 - uniform convergence on a specified family `𝔖` of sets of `α`, also called `𝔖`-convergence
 
@@ -22,6 +23,7 @@ convergence, we introduce type aliases `UniformFun α β` (denoted `α →ᵤ β
 of uniform and `𝔖`-convergence respectively.
 
 Usual examples of the second construction include:
+
 - the topology of compact convergence, when `𝔖` is the set of compacts of `α`
 - the strong topology on the dual of a topological vector space (TVS) `E`, when `𝔖` is the set of
   Von Neumann bounded subsets of `E`
@@ -1198,7 +1200,7 @@ theorem UniformContinuousOn.comp_tendstoUniformly
   lift f to α → s using hf with f' hf'
   rw [tendstoUniformly_iff_tendsto] at h
   have : Tendsto (fun q ↦ (f' q.2, F' q.1 q.2)) (p ×ˢ ⊤) (𝓤 s) :=
-    h.of_tendsto_comp isUniformEmbedding_subtype_val.comap_uniformity.le
+    h.of_tendsto_comp isUniformEmbedding_subtypeVal.comap_uniformity.le
   apply UniformContinuous.comp_tendstoUniformly hg ?_
   rwa [← tendstoUniformly_iff_tendsto] at this
 

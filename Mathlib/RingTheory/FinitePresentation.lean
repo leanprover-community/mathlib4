@@ -7,9 +7,9 @@ module
 
 public import Mathlib.RingTheory.FiniteType
 public import Mathlib.RingTheory.Finiteness.Ideal
-public import Mathlib.RingTheory.MvPolynomial.Tower
 
 import Mathlib.Basic.Finite.Sum
+import Mathlib.RingTheory.MvPolynomial.Tower
 
 /-!
 # Finiteness conditions in commutative algebra
@@ -460,6 +460,7 @@ under composition.
 
 Note that to state this conveniently for ring homs between rings of different universes, we carry
 around two predicates `P` and `Q`, which should be "the same" apart from universes:
+
 * `P`, for ring homs `(R : Type u) → (S : Type u)`.
 * `Q`, for ring homs `(R : Type u) → (S : Type v)`.
 -/
