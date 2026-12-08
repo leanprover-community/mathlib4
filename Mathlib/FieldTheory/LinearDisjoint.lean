@@ -782,7 +782,10 @@ theorem linearDisjoint_adjoin_iff (S : Set E) :
       H.linearIndependent_left_of_flat (Free.chooseBasis F A).linearIndependent⟩
 
 /-- If `x` is algebraically independent over `F`, then an intermediate field `A` is linearly
-disjoint from `F(x)` if and only if `x` is algebraically independent over `A`. -/
+disjoint from `F(x)` if and only if `x` is algebraically independent over `A`.
+
+The reverse implication is [S. Lang, *Algebra*][serge_lang_algebra], Chapter VIII,
+Proposition 3.3. -/
 theorem linearDisjoint_adjoin_iff_algebraicIndependent (hx : AlgebraicIndependent F x) :
     A.LinearDisjoint (adjoin F (Set.range x)) ↔ AlgebraicIndependent A x :=
   (linearDisjoint_adjoin_iff _).trans (Subalgebra.linearDisjoint_adjoin_iff_algebraicIndependent hx)

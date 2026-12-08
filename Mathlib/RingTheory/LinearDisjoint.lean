@@ -881,18 +881,14 @@ open MvPolynomial in
 `R[x]` if and only if `x` is algebraically independent over `A`. -/
 theorem linearDisjoint_adjoin_iff_algebraicIndependent (hx : AlgebraicIndependent R x) :
     A.LinearDisjoint (Algebra.adjoin R (Set.range x)) ↔ AlgebraicIndependent A x := by
-  -- `aeval x : A[X] → S` is the composite of `A[X] ≃ A ⊗[R] R[X] ≃ A ⊗[R] R[x]` with the
-  -- multiplication map `A ⊗[R] R[x] → S`.
-  let e : MvPolynomial ι A ≃ₐ[R] A ⊗[R] Algebra.adjoin R (Set.range x) :=
-    ((algebraTensorAlgEquiv R A).symm.restrictScalars R).trans
-      (Algebra.TensorProduct.congr AlgEquiv.refl hx.aevalEquiv)
-  have key : ⇑(aeval x : MvPolynomial ι A →ₐ[A] S) =
-      A.mulMap (Algebra.adjoin R (Set.range x)) ∘ e :=
-    congrArg DFunLike.coe <| MvPolynomial.algHom_ext' (f := (aeval x).restrictScalars R)
-      (g := (A.mulMap (Algebra.adjoin R (Set.range x))).comp e.toAlgHom)
-      (by ext; simp [e]) (by simp [e])
+  let e : MvPolynomial ι A ≃ₐ[A] A ⊗[R] Algebra.adjoin R (Set.range x) :=
+    (algebraTensorAlgEquiv R A).symm.trans (Algebra.TensorProduct.congr .refl hx.aevalEquiv)
+  have key : aeval x = (Algebra.TensorProduct.productLeftAlgHom (Algebra.ofId A S)
+      (Algebra.adjoin R (Set.range x)).val).comp e.toAlgHom := by
+    ext; simp [e]
   rw [linearDisjoint_iff_injective, algebraicIndependent_iff_injective_aeval, key,
-    Function.Injective.of_comp_iff' _ e.bijective]
+    AlgHom.coe_comp, AlgEquiv.coe_toAlgHom, EquivLike.injective_comp]
+  rfl
 
 end AlgebraicIndependent
 
