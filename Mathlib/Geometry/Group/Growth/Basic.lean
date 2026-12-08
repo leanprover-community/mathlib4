@@ -31,8 +31,10 @@ the number of elements of word length at most `n`.
 * `wordBall` is defined via `wordLength`, so it is compatible with the existing word metric API.
 * When the index type is finite, `wordBall n` is a finite set, hence `growth n` is the actual
   cardinality.
-* Growth comparison uses a multiplicative constant and a linear rescaling of the argument. Open
-  the `Growth` locale for the notations `f ≽ᵍ g` and `f ∼ᵍ g`.
+* We use the two-constant form of `GrowthDominates` (`g n ≤ C * f (α * n)`) rather than a
+  one-constant form such as `g n ≤ f (C * n)` or `g n ≤ C * f n`, so that all finite groups
+  form a single growth-equivalence class. Open the `Growth` locale for the notations
+  `f ≽ᵍ g` and `f ∼ᵍ g`.
 
 ## Tags
 
@@ -56,27 +58,39 @@ def GrowthEquivalent (f g : ℕ → ℕ) : Prop :=
 
 namespace GrowthDominates
 
-lemma refl (f : ℕ → ℕ) : f.GrowthDominates f :=
+protected lemma refl (f : ℕ → ℕ) : f.GrowthDominates f :=
   ⟨1, 1, by simp⟩
 
-lemma trans {f g h : ℕ → ℕ} (hfg : f.GrowthDominates g)
+/-- A one-constant comparison by rescaling the argument yields growth domination. -/
+lemma of_forall_le_comp_mul {f g : ℕ → ℕ} (h : ∃ C : ℕ, ∀ n, g n ≤ f (C * n)) :
+    f.GrowthDominates g := by
+  obtain ⟨C, hC⟩ := h
+  exact ⟨1, C, by simpa using hC⟩
+
+/-- A one-constant comparison by a multiplicative factor yields growth domination. -/
+lemma of_forall_le_mul {f g : ℕ → ℕ} (h : ∃ C : ℕ, ∀ n, g n ≤ C * f n) :
+    f.GrowthDominates g := by
+  obtain ⟨C, hC⟩ := h
+  exact ⟨C, 1, by simpa using hC⟩
+
+protected lemma trans {f g h : ℕ → ℕ} (hfg : f.GrowthDominates g)
     (hgh : g.GrowthDominates h) : f.GrowthDominates h := by
   obtain ⟨C₁, α₁, h₁⟩ := hfg
   obtain ⟨C₂, α₂, h₂⟩ := hgh
   refine ⟨C₂ * C₁, α₁ * α₂, fun n ↦ ?_⟩
-  grw [h₂ n, h₁ (α₂ * n), mul_assoc, mul_assoc]
+  grw [h₂, h₁, mul_assoc, mul_assoc]
 
 end GrowthDominates
 
 namespace GrowthEquivalent
 
-lemma refl (f : ℕ → ℕ) : f.GrowthEquivalent f :=
+protected lemma refl (f : ℕ → ℕ) : f.GrowthEquivalent f :=
   ⟨.refl f, .refl f⟩
 
-lemma symm {f g : ℕ → ℕ} (h : f.GrowthEquivalent g) : g.GrowthEquivalent f :=
+protected lemma symm {f g : ℕ → ℕ} (h : f.GrowthEquivalent g) : g.GrowthEquivalent f :=
   ⟨h.2, h.1⟩
 
-lemma trans {f g h : ℕ → ℕ} (hfg : f.GrowthEquivalent g)
+protected lemma trans {f g h : ℕ → ℕ} (hfg : f.GrowthEquivalent g)
     (hgh : g.GrowthEquivalent h) : f.GrowthEquivalent h :=
   ⟨hfg.1.trans hgh.1, hgh.2.trans hfg.2⟩
 
@@ -95,8 +109,8 @@ namespace Group.Generators
 variable {G ι ι' : Type*} [Group G] (P : Group.Generators G ι)
 
 /-- The closed ball of radius `n` in the word metric: elements of word length at most `n`. -/
-@[to_additive /-- The closed ball of radius `n` in the word metric: elements of word length at most
-`n`. -/]
+@[to_additive
+/-- The closed ball of radius `n` in the word metric: elements of word length at most `n`. -/]
 def wordBall (n : ℕ) : Set G := {g | P.wordLength g ≤ n}
 
 @[to_additive (attr := simp)]
@@ -166,8 +180,7 @@ finite generating family. -/]
 lemma growthDominates_growth [Finite ι] [Finite ι'] (Q : Group.Generators G ι') :
     P.growth.GrowthDominates Q.growth := by
   obtain ⟨α, hα⟩ := P.exists_mul_le_wordLength Q
-  refine ⟨1, α, fun n ↦ ?_⟩
-  rw [one_mul]
+  refine Function.GrowthDominates.of_forall_le_comp_mul ⟨α, fun n ↦ ?_⟩
   refine ncard_le_ncard (fun g hg ↦ ?_) (P.finite_wordBall (α * n))
   rw [mem_wordBall] at hg ⊢
   grw [hα, hg]
