@@ -78,12 +78,6 @@ theorem lowerCentralSeries_one_eq_bot_iff :
     lowerCentralSeries (G := G) ⊤ 1 = ⊥ ↔ IsMulCommutative G := by
   rw [top_lowerCentralSeries_one, commutator_eq_bot_iff]
 
-@[deprecated (since := "2026-05-25")]
-alias _root_.AddSubgroup.lowerCentralSeries_one := AddSubgroup.top_lowerCentralSeries_one
-
-@[to_additive existing lowerCentralSeries_one, deprecated (since := "2026-05-25")]
-alias lowerCentralSeries_one := top_lowerCentralSeries_one
-
 @[to_additive]
 theorem mem_lowerCentralSeries_succ_iff (n : ℕ) (q : G) :
     q ∈ H.lowerCentralSeries (n + 1) ↔
@@ -164,20 +158,6 @@ theorem lowerCentralSeries_mono (n : ℕ) :
   induction n with
   | zero => intro H T h; simpa
   | succ d hd => intro H T h; simp only [lowerCentralSeries_succ]; exact commutator_mono (hd h) h
-
-@[to_additive (attr := deprecated "Use `top_subtype_lowerCentralSeries` and \
-  `lowerCentralSeries_mono` instead." (since := "2026-05-27"))]
-theorem lowerCentralSeries_map_subtype_le (n : ℕ) :
-    ((⊤ : Subgroup H).lowerCentralSeries n).map H.subtype ≤ lowerCentralSeries ⊤ n := by
-  rw [top_subtype_lowerCentralSeries]
-  exact lowerCentralSeries_mono n le_top
-
-@[to_additive (attr := deprecated "Use `map_lowerCentralSeries` and \
-  `lowerCentralSeries_mono` instead." (since := "2026-05-28"))]
-theorem lowerCentralSeries.map {G' : Type*} [Group G'] (f : G →* G') (n : ℕ) :
-    ((⊤ : Subgroup G).lowerCentralSeries n).map f ≤ (⊤ : Subgroup G').lowerCentralSeries n := by
-  rw [map_lowerCentralSeries]
-  exact lowerCentralSeries_mono n le_top
 
 @[to_additive]
 theorem lowerCentralSeries_succ_eq_bot {n : ℕ} (h : H.lowerCentralSeries n ≤ center G) :

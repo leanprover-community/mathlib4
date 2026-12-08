@@ -233,6 +233,16 @@ lemma toReal_mul (a b : Dyadic) : toReal (a * b) = toReal a * toReal b := by sim
 lemma toReal_pow (a : Dyadic) (n : ℕ) : toReal (a ^ n) = toReal a ^ n := by
   simpa [toReal] using map_pow (Rat.castHom ℝ) a.toRat n
 
+@[simp]
+lemma toReal_shiftRight_nat (d : Dyadic) (n : ℕ) : toReal (d >>> n) = toReal d / 2 ^ n := by
+  rw [← toReal_ofNat 2, ← toReal_pow]
+  simp [toReal, toRat_shiftRight_nat]
+
+@[simp]
+lemma toReal_shiftLeft_nat (d : Dyadic) (n : ℕ) : toReal (d <<< n) = toReal d * 2 ^ n := by
+  rw [← toReal_ofNat 2, ← toReal_pow]
+  simp [toReal, toRat_shiftLeft_nat]
+
 /-- `Dyadic.toReal` as an additive monoid homomorphism. -/
 def toRealAddMonoidHom : Dyadic →+ ℝ where
   toFun := toReal

@@ -9,7 +9,10 @@ public meta import Lean.Meta.CoeAttr
 public import Mathlib.Init
 
 /-!
-## `funProp` Meta programming functions like in Lean.Expr.* but for working with bundled morphisms.
+# `funProp` metaprogramming for bundled morphisms
+
+This file provides metaprogramming functions like those in `Lean.Expr.*`, but for working with
+bundled morphisms.
 
 Function application in normal lean expression looks like `.app f x` but when we work with bundled
 morphism `f` it looks like `.app (.app coe f) x` where `f`. In mathlib `coe` is usually
@@ -110,7 +113,6 @@ def app (f : Expr) (arg : Arg) : Expr :=
   | none => f.app arg.expr
   | some coe => (coe.app f).app arg.expr
 
-
 /-- Given `e = f a₁ a₂ ... aₙ`, returns `k f #[a₁, ..., aₙ]` where `f` can be bundled morphism.
 
 `∀ x, p x` is represented as `Forall p`. -/
@@ -137,7 +139,6 @@ where
     | .forallE x t b bi, _ => do
       go (← mkAppM ``Forall #[.lam x t b bi]) #[]
     | f, as => k f as.reverse
-
 
 /--
 If the given expression is a sequence of morphism applications `f a₁ .. aₙ`, return `f`.

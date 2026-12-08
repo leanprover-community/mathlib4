@@ -425,7 +425,6 @@ variable {L} {M}
 ### `comap` and `map`
 -/
 
-
 /-- The preimage of a substructure along a homomorphism is a substructure. -/
 @[simps]
 def comap (φ : M →[L] N) (S : L.Substructure N) : L.Substructure M where
@@ -800,8 +799,11 @@ def range (f : M →[L] N) : L.Substructure N :=
 theorem range_coe (f : M →[L] N) : (range f : Set N) = Set.range f :=
   rfl
 
-@[simp]
 theorem mem_range {f : M →[L] N} {x} : x ∈ range f ↔ ∃ y, f y = x :=
+  Iff.rfl
+
+@[simp]
+theorem mem_range' {f : M →[L] N} {x} : x ∈ range f ↔ x ∈ Set.range ⇑f :=
   Iff.rfl
 
 theorem range_eq_map (f : M →[L] N) : f.range = map f ⊤ := by
@@ -882,7 +884,6 @@ def codRestrict (p : L.Substructure N) (f : M ↪[L] N) (h : ∀ c, f c ∈ p) :
     rw [Hom.subtype_comp_codRestrict, ← f.map_rel]
     rfl
 
-@[simp]
 theorem codRestrict_apply (p : L.Substructure N) (f : M ↪[L] N) {h} (x : M) :
     (codRestrict p f h x : N) = f x :=
   rfl

@@ -5,10 +5,9 @@ Authors: Johan Commelin, Robert Y. Lewis
 -/
 module
 
-public import Mathlib.FieldTheory.Finite.Polynomial
 public import Mathlib.RingTheory.WittVector.WittPolynomial
 
-import Mathlib.NumberTheory.Basic
+import Mathlib.FieldTheory.Finite.Polynomial
 
 /-!
 # Witt structure polynomials
@@ -88,7 +87,6 @@ dvd_sub_pow_of_dvd_sub {R : Type*} [CommRing R] {p : ℕ} {a b : R} :
 -/
 
 @[expose] public section
-
 
 open MvPolynomial
 

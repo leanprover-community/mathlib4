@@ -365,7 +365,7 @@ lemma toKerLocalized_isLocalizedModule (g : M →ₗ[R] P) :
 
 lemma range_localizedMap_eq_localized₀_range (g : M →ₗ[R] P) :
     range (map p f f' g) = (range g).localized₀ p f' := by
-  ext; simp [mem_localized₀, mem_range, (mk'_surjective p f).exists]
+  ext; simp [mem_localized₀, (mk'_surjective p f).exists]
 
 /-- Localization commutes with ranges. -/
 lemma localized'_range_eq_range_localizedMap (g : M →ₗ[R] P) :

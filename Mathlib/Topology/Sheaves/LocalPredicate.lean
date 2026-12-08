@@ -262,7 +262,7 @@ theorem isSheaf (P : LocalPredicate T) : (subpresheafToTypes P.toPrelocalPredica
       -- Once we're at a particular point `x`, we can select some open set `x ∈ U i`.
       choose i hi using Opens.mem_iSup.mp mem
       -- We claim that the predicate holds in `U i`
-      use U i, hi, Opens.leSupr U i
+      use U i, hi, Opens.leISup U i
       -- This follows, since our original family `sf` satisfies the predicate
       convert (sf i).property using 1
       exact gl_spec i

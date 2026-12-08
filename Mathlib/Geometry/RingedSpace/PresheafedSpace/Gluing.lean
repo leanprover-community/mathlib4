@@ -55,7 +55,6 @@ commute with the maps in the diagram (the green arrows), which is just a lengthy
 
 @[expose] public section
 
-
 noncomputable section
 
 open TopologicalSpace CategoryTheory Opposite Topology
@@ -453,8 +452,6 @@ theorem π_ιInvApp_π (i j : D.J) (U : Opens (D.U i).carrier) :
     rw [comp_c_app]
     apply +allowSynthFailures mono_comp
     · erw [D.ι_image_preimage_eq i j U]
-      infer_instance
-    · have : IsIso (D.t i j).c := by apply c_isIso_of_iso
       infer_instance
 
 set_option backward.isDefEq.respectTransparency.types false in

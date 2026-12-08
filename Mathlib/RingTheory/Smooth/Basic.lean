@@ -115,8 +115,6 @@ instance instFormallySmoothMvPolynomial (σ : Type*) : FormallySmooth R (MvPolyn
   have := P.toExtension.h1Cotangentι_injective.subsingleton
   exact ⟨inferInstance, P.equivH1Cotangent.symm.subsingleton⟩
 
-@[deprecated (since := "2026-05-22")] alias mvPolynomial := instFormallySmoothMvPolynomial
-
 end
 
 namespace FormallySmooth
@@ -448,7 +446,6 @@ lemma iff_of_surjective (h : Function.Surjective (algebraMap R A)) :
 end surjective
 
 section BaseChange
-
 
 variable {R : Type*} [CommRing R]
 variable {A : Type*} [CommRing A] [Algebra R A]

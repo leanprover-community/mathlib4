@@ -67,7 +67,6 @@ of finite discrete spaces.
 
 @[expose] public section
 
-
 open Set Function TopologicalSpace Topology
 
 variable {α X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
@@ -87,6 +86,10 @@ protected alias isOpen_setOf_rel := DiscreteQuotient.isOpen_setOfPred_rel
 
 lemma toSetoid_injective : Function.Injective (@toSetoid X _)
   | ⟨_, _⟩, ⟨_, _⟩, _ => by congr
+
+@[simp]
+lemma toSetoid_inj {S T : DiscreteQuotient X} : S.toSetoid = T.toSetoid ↔ S = T :=
+  toSetoid_injective.eq_iff
 
 /-- Construct a discrete quotient from a clopen set. -/
 def ofIsClopen {A : Set X} (h : IsClopen A) : DiscreteQuotient X where

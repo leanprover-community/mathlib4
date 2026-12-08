@@ -27,7 +27,6 @@ The fact that the real numbers are a (trivial) \*-ring has similarly been deferr
 
 @[expose] public section
 
-
 assert_not_exists Finset Module Submonoid FloorRing
 
 /-- The type `ℝ` of real numbers constructed as equivalence classes of Cauchy sequences of rational
@@ -537,6 +536,15 @@ end Real
 `f (r ^ n) = (f r) ^ n`. -/
 def IsPowMul {R S : Type*} [Pow R ℕ] [Pow S ℕ] (f : R → S) :=
   ∀ (a : R) {n : ℕ}, 1 ≤ n → f (a ^ n) = f a ^ n
+
+protected theorem IsPowMul.comp {R S T : Type*} [Pow R ℕ] [Pow S ℕ] [Pow T ℕ]
+    {f : S → T} {g : R → S} (hf : IsPowMul f) (hg : IsPowMul g) :
+    IsPowMul (f ∘ g) :=
+  fun x ↦ by simp +contextual [hf (g x), hg x]
+
+theorem IsPowMul.ofHom {R S F : Type*} [Monoid R] [Monoid S] [FunLike F R S] [MonoidHomClass F R S]
+    (f : F) : IsPowMul f :=
+  fun a n _ ↦ map_pow f a n
 
 lemma IsPowMul.map_one_eq_zero_or_one {R S : Type*} [Monoid R] [MonoidWithZero S]
     [IsRightCancelMulZero S] {f : R → S} (hf : IsPowMul f) : f 1 = 0 ∨ f 1 = 1 :=

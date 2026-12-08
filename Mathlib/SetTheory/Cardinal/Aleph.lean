@@ -102,10 +102,6 @@ theorem isInitial_succ {o : Ordinal} : IsInitial (succ o) ↔ o < ω :=
 theorem isCofinal_setOfPred_isInitial : IsCofinal {x | IsInitial x} :=
   fun _ ↦ ⟨_, isInitial_ord _, (lt_ord_succ_card _).le⟩
 
-@[deprecated isCofinal_setOfPred_isInitial +typeChanged (since := "2026-05-25")]
-theorem not_bddAbove_isInitial : ¬ BddAbove {x | IsInitial x} :=
-  isCofinal_setOfPred_isInitial.not_bddAbove
-
 /-- Initial ordinals are order-isomorphic to the cardinals. -/
 @[simps!]
 def isInitialIso : {x // IsInitial x} ≃o Cardinal where
@@ -343,8 +339,6 @@ theorem preAleph_symm_natCast (n : ℕ) : preAleph.symm n = n := by
 @[simp]
 theorem preAleph_symm_ofNat (n : ℕ) [n.AtLeastTwo] : preAleph.symm ofNat(n) = ofNat(n) :=
   preAleph_symm_natCast n
-
-@[deprecated (since := "2026-05-22")] alias preAleph_nat := preAleph_natCast
 
 @[simp]
 theorem preAleph_omega0 : preAleph ω = ℵ₀ := by
@@ -592,10 +586,6 @@ theorem preBeth_zero : preBeth 0 = 0 := by
 theorem preBeth_add_one (o : Ordinal) : preBeth (o + 1) = 2 ^ preBeth o := by
   rw [preBeth, ← succ_eq_add_one, Iio_succ]
   exact ciSup_Iic o fun x y h ↦ power_le_power_left two_ne_zero (preBeth_mono h)
-
-@[deprecated preBeth_add_one +typeChanged (since := "2026-05-26")]
-theorem preBeth_succ (o : Ordinal) : preBeth (succ o) = 2 ^ preBeth o :=
-  preBeth_add_one o
 
 theorem preBeth_limit {o : Ordinal} (ho : IsSuccPrelimit o) :
     preBeth o = ⨆ a : Iio o, preBeth a := by

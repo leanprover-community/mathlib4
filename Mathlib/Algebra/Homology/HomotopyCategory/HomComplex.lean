@@ -610,7 +610,6 @@ variable (F G n)
 instance : AddCommGroup (Cocycle F G n) :=
   inferInstanceAs <| AddCommGroup (cocycle F G n)
 
-@[simp]
 lemma coe_zero : (↑(0 : Cocycle F G n) : Cochain F G n) = 0 := by rfl
 
 variable {F G n}
@@ -756,7 +755,6 @@ lemma δ_comp_ofHom {n : ℤ} (z₁ : Cochain F G n) (f : G ⟶ K) (m : ℤ) :
     δ n m (z₁.comp (Cochain.ofHom f) (add_zero n)) =
       (δ n m z₁).comp (Cochain.ofHom f) (add_zero m) := by
   rw [← Cocycle.ofHom_coe, δ_comp_zero_cocycle]
-
 
 @[simp]
 lemma δ_zero_cocycle_comp {n : ℤ} (z₁ : Cocycle F G 0) (z₂ : Cochain G K n) (m : ℤ) :

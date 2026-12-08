@@ -28,7 +28,6 @@ As opposed to `List.inter`, `List.bagInter` copes well with multiplicity. For ex
 
 public section
 
-
 open Nat
 
 namespace List
@@ -36,7 +35,6 @@ namespace List
 variable {α : Type*} {l₁ l₂ : List α} {p : α → Prop} {a : α}
 
 /-! ### `Disjoint` -/
-
 
 section Disjoint
 
@@ -50,7 +48,6 @@ end Disjoint
 variable [DecidableEq α]
 
 /-! ### `union` -/
-
 
 section Union
 
@@ -97,7 +94,6 @@ theorem Subset.union_eq_right {xs ys : List α} (h : xs ⊆ ys) : xs ∪ ys = ys
 end Union
 
 /-! ### `inter` -/
-
 
 section Inter
 
@@ -171,7 +167,6 @@ end Inter
 
 /-! ### `bagInter` -/
 
-
 section BagInter
 
 @[simp, grind =]
@@ -185,9 +180,6 @@ theorem cons_bagInter_of_mem (l₁ : List α) (h : a ∈ l₂) :
     (a :: l₁).bagInter l₂ = a :: l₁.bagInter (l₂.erase a) := by
   cases l₂ with grind [List.bagInter]
 
-@[deprecated (since := "2026-05-13")]
-alias cons_bagInter_of_pos := cons_bagInter_of_mem
-
 @[simp]
 theorem cons_bagInter_of_notMem (l₁ : List α) (h : a ∉ l₂) :
     (a :: l₁).bagInter l₂ = l₁.bagInter l₂ := by
@@ -195,16 +187,10 @@ theorem cons_bagInter_of_notMem (l₁ : List α) (h : a ∉ l₂) :
 
 @[deprecated (since := "2026-09-28")] alias cons_bagInter_of_not_mem := cons_bagInter_of_notMem
 
-@[deprecated (since := "2026-05-13")]
-alias cons_bagInter_of_neg := cons_bagInter_of_notMem
-
 @[grind =]
 theorem cons_bagInter :
     (a :: l₁).bagInter l₂ = if a ∈ l₂ then a :: l₁.bagInter (l₂.erase a) else l₁.bagInter l₂ := by
   split_ifs <;> simp_all
-
-@[deprecated (since := "2026-05-13")]
-alias cons_bagInteger := cons_bagInter
 
 @[simp]
 theorem bagInter_cons_of_notMem (l₂ : List α) (h : a ∉ l₁) :

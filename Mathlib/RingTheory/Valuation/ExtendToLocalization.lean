@@ -18,7 +18,6 @@ extended to the localization `S⁻¹A`.
 
 @[expose] public section
 
-
 variable {A : Type*} [CommRing A] {Γ : Type*} [LinearOrderedCommGroupWithZero Γ]
   (v : Valuation A Γ) {S : Submonoid A} (hS : S ≤ v.supp.primeCompl) (B : Type*) [CommRing B]
   [Algebra A B] [IsLocalization S B]
@@ -36,9 +35,10 @@ noncomputable def Valuation.extendToLocalization : Valuation B Γ :=
         obtain ⟨a, s, rfl⟩ := f.mk'_surjective x
         obtain ⟨b, t, rfl⟩ := f.mk'_surjective y
         use a * t, b * s, s * t
-        constructor <;>
-          · rw [f.mk'_eq_iff_eq, Submonoid.coe_mul]
-            ring_nf
+        constructor
+        all_goals
+          rw [f.mk'_eq_iff_eq, Submonoid.coe_mul]
+          ring_nf
       convert_to! f.lift h (f.mk' (a + b) s) ≤ max (f.lift h _) (f.lift h _)
       · congrm f.lift h $(IsLocalization.eq_mk'_iff_mul_eq.2 ?_)
         rw [add_mul, map_add]

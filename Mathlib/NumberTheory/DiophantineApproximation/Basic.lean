@@ -74,7 +74,6 @@ Diophantine approximation, Dirichlet's approximation theorem, continued fraction
 
 @[expose] public section
 
-
 namespace Real
 
 section Dirichlet
@@ -85,7 +84,6 @@ section Dirichlet
 We show that for any real number `ξ` and positive natural `n`, there is a fraction `q`
 such that `q.den ≤ n` and `|ξ - q| ≤ 1/((n+1)*q.den)`.
 -/
-
 
 open Finset Int
 
@@ -195,7 +193,6 @@ We show that an irrational real number `ξ` has infinitely many "good rational a
 i.e., fractions `x/y` in lowest terms such that `|ξ - x/y| < 1/y^2`.
 -/
 
-
 open Set
 
 /-- Given any rational approximation `q` to the irrational real number `ξ`, there is
@@ -242,7 +239,6 @@ namespace Rat
 We now show that a rational number `ξ` has only finitely many good rational
 approximations.
 -/
-
 
 open Set
 
@@ -325,7 +321,6 @@ by making the statement slightly stronger. Namely, we assume that $|\xi - x/y| <
 when $y \ge 2$ and $-\frac{1}{2} < \xi - x < 1$ when $y = 1$.
 -/
 
-
 section Convergent
 
 namespace Real
@@ -335,7 +330,6 @@ open Int
 /-!
 ### Convergents: definition and API lemmas
 -/
-
 
 /-- We give a direct recursive definition of the convergents of the continued fraction
 expansion of a real number `ξ`. The main reason for that is that we want to have the
@@ -385,7 +379,6 @@ end Convergent
 /-!
 ### The key technical condition for the induction proof
 -/
-
 
 namespace Real
 
@@ -456,10 +449,11 @@ private theorem aux₂ : 0 < u - ⌊ξ⌋ * v ∧ u - ⌊ξ⌋ * v < v := by
     exact mod_cast this.trans h
   have huv_cop : IsCoprime (u - ⌊ξ⌋ * v) v := by
     rwa [sub_eq_add_neg, ← neg_mul, IsCoprime.add_mul_right_left_iff]
-  refine ⟨lt_of_le_of_ne' hu₀ fun hf => ?_, lt_of_le_of_ne hu₁ fun hf => ?_⟩ <;>
-    · rw [hf] at huv_cop
-      simp only [isCoprime_zero_left, isCoprime_self, isUnit_iff] at huv_cop
-      rcases huv_cop with huv_cop | huv_cop <;> linarith only [hv, huv_cop]
+  refine ⟨lt_of_le_of_ne' hu₀ fun hf => ?_, lt_of_le_of_ne hu₁ fun hf => ?_⟩
+  all_goals
+    rw [hf] at huv_cop
+    simp only [isCoprime_zero_left, isCoprime_self, isUnit_iff] at huv_cop
+    rcases huv_cop with huv_cop | huv_cop <;> linarith only [hv, huv_cop]
 
 -- The key step: the relevant inequality persists in the inductive step.
 private theorem aux₃ :
@@ -513,7 +507,6 @@ end
 /-!
 ### The main result
 -/
-
 
 /-- The technical version of *Legendre's Theorem*. -/
 theorem exists_rat_eq_convergent' {v : ℕ} (h : ContfracLegendre.Ass ξ u v) :

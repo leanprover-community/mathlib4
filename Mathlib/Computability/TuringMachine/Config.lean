@@ -68,7 +68,6 @@ compositional semantics. The first step in transitioning to Turing machines is t
 evaluator for this basis, which we take up in the next section.
 -/
 
-
 namespace ToPartrec
 
 /-- The type of codes for primitive recursive functions. Unlike `Nat.Partrec.Code`, this uses a set
@@ -241,8 +240,7 @@ def prec (f g : Code) : Code :=
   let F := case id <| comp (comp (comp tail tail) (fix G)) zero'
   cons (comp F (cons head <| cons (comp f tail) tail)) nil
 
-attribute [-simp] Part.bind_eq_bind Part.map_eq_map Part.pure_eq_some
-
+attribute [-simp] Part.bind_eq_bind Part.map_eq_map in
 set_option backward.isDefEq.respectTransparency false in
 theorem exists_code.comp {m n} {f : List.Vector ℕ n →. ℕ} {g : Fin n → List.Vector ℕ m →. ℕ}
     (hf : ∃ c : Code, ∀ v : List.Vector ℕ n, c.eval v.val = pure <$> f v)
@@ -416,7 +414,6 @@ The type `Cfg` of evaluation states is:
 The main theorem of this section is that for each code `c`, the state `stepNormal c halt v` steps
 to `v'` in finitely many steps if and only if `Code.eval c v = some v'`.
 -/
-
 
 /-- The type of continuations, built up during evaluation of a `Code` expression. -/
 inductive Cont

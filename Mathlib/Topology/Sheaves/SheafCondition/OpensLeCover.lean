@@ -35,7 +35,6 @@ like `pairwise_intersections` and `equalizer_products`.
 
 @[expose] public section
 
-
 universe w
 
 noncomputable section
@@ -82,7 +81,7 @@ end OpensLeCover
 -/
 def opensLeCoverCocone : Cocone (ObjectProperty.ι _ : OpensLeCover U ⥤ Opens X) where
   pt := iSup U
-  ι := { app := fun V : OpensLeCover U => V.homToIndex ≫ Opens.leSupr U _ }
+  ι := { app := fun V : OpensLeCover U => V.homToIndex ≫ Opens.leISup U _ }
 
 end SheafCondition
 

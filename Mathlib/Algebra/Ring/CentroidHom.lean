@@ -71,7 +71,6 @@ class CentroidHomClass (F : Type*) (α : outParam Type*)
   /-- Commutativity of centroid homomorphisms with right multiplication. -/
   map_mul_right (f : F) (a b : α) : f (a * b) = f a * b
 
-
 export CentroidHomClass (map_mul_left map_mul_right)
 
 instance [NonUnitalNonAssocSemiring α] [FunLike F α α] [CentroidHomClass F α] :
@@ -111,7 +110,7 @@ theorem toFun_eq_coe {f : CentroidHom α} : f.toFun = f := rfl
 theorem ext {f g : CentroidHom α} (h : ∀ a, f a = g a) : f = g :=
   DFunLike.ext f g h
 
-@[simp, norm_cast]
+@[simp, norm_cast, nolint simpNF] -- `nolint` needed while this uses `AddMonoidHom.ofClass`
 theorem coe_toAddMonoidHom (f : CentroidHom α) : ⇑(f : α →+ α) = f :=
   rfl
 

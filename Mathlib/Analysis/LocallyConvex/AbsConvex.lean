@@ -226,9 +226,6 @@ theorem balancedHull_convexHull_subset_absConvexHull {s : Set E} :
   balanced_absConvexHull.balancedHull_subset_of_subset
     (convexHull_min subset_absConvexHull convex_absConvexHull)
 
-@[deprecated balancedHull_convexHull_subset_absConvexHull (since := "2026-05-23")]
-alias balancedHull_convexHull_subseteq_absConvexHull := balancedHull_convexHull_subset_absConvexHull
-
 variable [ZeroLEOneClass 𝕜] [TopologicalSpace E] [ContinuousConstSMul 𝕜 E] [IsTopologicalAddGroup E]
 
 theorem IsOpen.absConvexHull {s : Set E} (hs : IsOpen s) (hzero : 0 ∈ s) :

@@ -101,7 +101,7 @@ instance : FunLike (ContinuousMapGeneratedBy X Y Z) Y Z where
 
 initialize_simps_projections ContinuousMapGeneratedBy (toFun → apply)
 
-/-- The identity, as a `X`-continous map. -/
+/-- The identity, as a `X`-continuous map. -/
 @[simps]
 def ContinuousMapGeneratedBy.id : ContinuousMapGeneratedBy X Y Y where
   toFun := _root_.id

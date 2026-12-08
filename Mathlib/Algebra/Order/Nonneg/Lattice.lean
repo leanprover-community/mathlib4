@@ -50,7 +50,6 @@ protected noncomputable abbrev conditionallyCompleteLinearOrder [ConditionallyCo
   haveI : Inhabited (Ici a) := ⟨a, le_rfl⟩
   inferInstanceAs <| ConditionallyCompleteLinearOrder (Ici a)
 
-
 /-- If `sSup ∅ ≤ a` then `{x : α // a ≤ x}` is a `ConditionallyCompleteLinearOrderBot`.
 
 This instance uses data fields from `Subtype.linearOrder` to help type-class inference.
@@ -59,7 +58,6 @@ definitions, so type-class inference won't see this. -/
 protected noncomputable abbrev conditionallyCompleteLinearOrderBot
     [ConditionallyCompleteLinearOrder α] (a : α) :
     ConditionallyCompleteLinearOrderBot { x : α // a ≤ x } :=
-  { Nonneg.orderBot, Nonneg.conditionallyCompleteLinearOrder with
-    csSup_empty := @IsLUB.sSup_eq _ _ (.chooseBot _) _ _ isLUB_empty }
+  { Nonneg.orderBot, Nonneg.conditionallyCompleteLinearOrder with }
 
 end Nonneg

@@ -320,13 +320,6 @@ end Stabilizer
 
 end MulAction
 
-namespace AddAction
-
-@[deprecated (since := "2026-05-26")] alias stabilizer_vadd_eq_stabilizer_map_conj :=
-  stabilizer_vadd_eq_stabilizer_map_addConj
-
-end AddAction
-
 theorem Equiv.swap_mem_stabilizer {α : Type*} [DecidableEq α] {S : Set α} {a b : α} :
     Equiv.swap a b ∈ MulAction.stabilizer (Equiv.Perm α) S ↔ (a ∈ S ↔ b ∈ S) := by
   rw [MulAction.mem_stabilizer_iff, Set.ext_iff, ← swap_inv]

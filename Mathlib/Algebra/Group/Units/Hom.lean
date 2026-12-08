@@ -119,6 +119,14 @@ theorem coeHom_apply (x : Mˣ) : coeHom M x = ↑x := rfl
 @[to_additive]
 theorem coeHom_injective : Function.Injective (coeHom M) := Units.val_injective
 
+@[to_additive]
+instance [IsMulTorsionFree M] : IsMulTorsionFree Mˣ :=
+  coeHom_injective.isMulTorsionFree _
+
+@[to_additive]
+instance [HasUniqueRoots M] : HasUniqueRoots Mˣ :=
+  coeHom_injective.hasUniqueRoots _
+
 section DivisionMonoid
 
 variable {α : Type*} [DivisionMonoid α]

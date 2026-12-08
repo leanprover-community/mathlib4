@@ -134,6 +134,13 @@ to_dual_for LocallyFiniteOrder.mk := {
   finset_mem_Ioo := by grind
 }
 
+attribute [to_dual self (reorder := 4 5)] LocallyFiniteOrder.finsetIcc LocallyFiniteOrder.finsetIoo
+attribute [to_dual existing (reorder := 4 5)] LocallyFiniteOrder.finsetIoc
+to_dual_for LocallyFiniteOrder.finset_mem_Icc := by grind [LocallyFiniteOrder.finset_mem_Icc]
+to_dual_for LocallyFiniteOrder.finset_mem_Ico := by grind [LocallyFiniteOrder.finset_mem_Ioc]
+to_dual_for LocallyFiniteOrder.finset_mem_Ioc := by grind [LocallyFiniteOrder.finset_mem_Ico]
+to_dual_for LocallyFiniteOrder.finset_mem_Ioo := by grind [LocallyFiniteOrder.finset_mem_Ioo]
+
 /-- This mixin class describes an order where all intervals bounded below are finite. This is
 slightly weaker than `LocallyFiniteOrder` + `OrderTop` as it allows empty types. -/
 class LocallyFiniteOrderTop (α : Type*) [Preorder α] where
@@ -255,7 +262,6 @@ protected abbrev IsEmpty.toLocallyFiniteOrderTop [Preorder α] [IsEmpty α] :
   finset_mem_Ioi := isEmptyElim
 
 /-! ### Intervals as finsets -/
-
 
 namespace Finset
 
@@ -487,7 +493,6 @@ meta def elabFinsetBuilderIxx : TermElab
 end Mathlib.Meta
 
 /-! ### Finiteness of `Set` intervals -/
-
 
 namespace Set
 
@@ -791,7 +796,6 @@ Adding a `⊤` to a locally finite `OrderTop` keeps it locally finite.
 Adding a `⊥` to a locally finite `OrderBot` keeps it locally finite.
 -/
 
-
 namespace WithTop
 
 /-- Given a finset on `α`, lift it to being a finset on `WithTop α`
@@ -887,7 +891,6 @@ variable [Preorder α] [Preorder β]
 
 /-! #### Transfer locally finite orders across order isomorphisms -/
 
-
 -- See note [reducible non-instances]
 /-- Transfer `LocallyFiniteOrder` across an `OrderIso`. -/
 abbrev locallyFiniteOrder [LocallyFiniteOrder β] (f : α ≃o β) : LocallyFiniteOrder α where
@@ -912,7 +915,6 @@ abbrev locallyFiniteOrderTop [LocallyFiniteOrderTop β] (f : α ≃o β) : Local
 end OrderIso
 
 /-! #### Subtype of a locally finite order -/
-
 
 variable [Preorder α] (p : α → Prop) [DecidablePred p]
 
@@ -1010,7 +1012,6 @@ theorem map_subtype_embedding_Ioi (hp : ∀ ⦃a x⦄, a ≤ x → p a → p x) 
   exact Finset.subtype_map_of_mem fun x hx => hp (mem_Ioi.1 hx).le a.prop
 
 end LocallyFiniteOrderTop
-
 
 end Finset
 

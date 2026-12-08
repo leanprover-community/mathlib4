@@ -29,7 +29,6 @@ This allows us to drop `[Nonempty _]` assumptions here and there.
 ## TODO
 
 Link this to `Function.IsConst` and `Function.IsConstOn`.
-
 -/
 
 @[expose] public section

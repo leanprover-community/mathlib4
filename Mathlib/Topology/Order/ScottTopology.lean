@@ -30,7 +30,6 @@ This file introduces the Scott topology on a preorder.
   monotone.
 - `Topology.IsScott.scottContinuousOn_iff_continuous` - a function is Scott continuous (preserves
   least upper bounds of directed sets) if and only if it is continuous w.r.t. the Scott topology.
-- `Topology.IsScott.instT0Space` - the Scott topology on a partial order is T₀.
 
 ## Implementation notes
 
@@ -322,8 +321,8 @@ lemma monotone_of_continuous [IsScott α D] (hf : Continuous f) : Monotone f := 
   simpa only [mem_compl_iff, mem_preimage, mem_Iic, le_refl, not_true]
     using isUpperSet_of_isOpen (D := D) ((isOpen_compl_iff.2 isClosed_Iic).preimage hf) hab h
 
-@[simp] lemma scottContinuousOn_iff_continuous {D : Set (Set α)} [Topology.IsScott α D]
-    (hD : ∀ a b : α, a ≤ b → {a, b} ∈ D) : ScottContinuousOn D f ↔ Continuous f := by
+@[simp] lemma upperScottContinuousOn_iff_continuous {D : Set (Set α)} [Topology.IsScott α D]
+    (hD : ∀ a b : α, a ≤ b → {a, b} ∈ D) : UpperScottContinuousOn D f ↔ Continuous f := by
   refine ⟨fun h ↦ continuous_def.2 fun u hu ↦ ?_, ?_⟩
   · rw [isOpen_iff_isUpperSet_and_dirSupInaccOn (D := D)]
     exact ⟨(isUpperSet_of_isOpen (D := univ) hu).preimage (h.monotone D hD),
@@ -342,20 +341,10 @@ lemma monotone_of_continuous [IsScott α D] (hf : Continuous f) : Monotone f := 
       mem_ofPred] at hb
     exact hfcb <| hb _ hcd
 
+@[deprecated (since := "2026-11-08")]
+alias scottContinuousOn_iff_continuous := upperScottContinuousOn_iff_continuous
+
 end Preorder
-
-section PartialOrder
-variable [PartialOrder α] [TopologicalSpace α] [IsScott α univ]
-
-/--
-The Scott topology on a partial order is T₀.
--/
--- see Note [lower instance priority]
-instance (priority := 90) : T0Space α :=
-  (t0Space_iff_inseparable α).2 fun x y h ↦ Iic_injective <| by
-    simpa only [inseparable_iff_closure_eq, IsScott.closure_singleton] using h
-
-end PartialOrder
 
 section CompleteLinearOrder
 
@@ -399,10 +388,13 @@ instance : IsScott Prop univ :=
 
 end CompleteLinearOrder
 
-lemma isOpen_iff_scottContinuous_mem [Preorder α] {s : Set α} [TopologicalSpace α]
-    [IsScott α univ] : IsOpen s ↔ ScottContinuous fun x ↦ x ∈ s := by
-  rw [← scottContinuousOn_univ, scottContinuousOn_iff_continuous (fun _ _ _ ↦ by trivial)]
+lemma isOpen_iff_upperScottContinuous_mem [Preorder α] {s : Set α} [TopologicalSpace α]
+    [IsScott α univ] : IsOpen s ↔ UpperScottContinuous fun x ↦ x ∈ s := by
+  rw [← upperScottContinuousOn_univ, upperScottContinuousOn_iff_continuous (fun _ _ _ ↦ by trivial)]
   exact isOpen_iff_continuous_mem
+
+@[deprecated (since := "2026-11-08")]
+alias isOpen_iff_scottContinuous_mem := isOpen_iff_upperScottContinuous_mem
 
 end IsScott
 

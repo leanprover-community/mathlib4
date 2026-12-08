@@ -5,8 +5,12 @@ Authors: Rémy Degenne, David Ledvinka
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLogExp
-public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.EMetricSpace.Defs
+
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.CharP.Defs
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Order.SuccPred.Nat
 
 /-!
 # Pair Reduction
@@ -111,12 +115,12 @@ namespace PairReduction
 
 lemma exists_radius_le (t : T) (V : Finset T) (ha : 1 < a) (c : ℝ≥0∞) :
     ∃ r : ℕ, 1 ≤ r ∧ #(V.filter fun x ↦ edist t x ≤ r * c) ≤ a ^ r := by
-  have := ENNReal.tendsto_nhds_top_iff_nat.1
-    ((ENNReal.tendsto_rpow_atTop_of_one_lt_base ha).comp tendsto_natCast_atTop_atTop) #V
-  simp only [Function.comp_apply, ENNReal.rpow_natCast, Filter.eventually_atTop] at this
-  obtain ⟨r, hr⟩ := this
-  exact ⟨max r 1, le_max_right r 1,
-    le_trans (mod_cast Finset.card_filter_le V _) (hr (max r 1) (le_max_left r 1)).le⟩
+  cases a with
+    | top => exact ⟨1, by simp⟩
+    | coe a =>
+      obtain ⟨r, hr⟩ := pow_unbounded_of_one_lt (#V : ℝ≥0) (mod_cast ha)
+      refine ⟨r + 1, le_add_self, mod_cast ?_⟩
+      grw [V.card_filter_le, hr.le, pow_le_pow_right₀ (mod_cast ha.le) r.le_succ]
 
 /-- The log-size radius of `t` in `V` is the smallest natural number n greater than zero such that
 `|{x ∈ V | d(t, x) ≤ nc}| ≤ aⁿ`. -/

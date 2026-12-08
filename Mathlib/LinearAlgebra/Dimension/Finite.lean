@@ -117,6 +117,14 @@ theorem Module.finite_of_rank_eq_nat [Module.Free R M] {n : ℕ} (h : Module.ran
     b.linearIndependent.cardinal_le_rank |>.trans_eq h |>.trans_lt natCast_lt_aleph0
   exact Module.Finite.of_basis b
 
+theorem Module.finite_of_rank_le_nat [Module.Free R M] {n : ℕ} (h : Module.rank R M ≤ n) :
+    Module.Finite R M := by
+  obtain ⟨n, h⟩ := Cardinal.lt_aleph0.mp (h.trans_lt natCast_lt_aleph0)
+  exact finite_of_rank_eq_nat h
+
+theorem Module.finite_of_rank_lt_nat [Module.Free R M] {n : ℕ} (h : Module.rank R M < n) :
+    Module.Finite R M := finite_of_rank_le_nat h.le
+
 theorem Module.finite_of_rank_eq_one [Module.Free R M] (h : Module.rank R M = 1) :
     Module.Finite R M :=
   Module.finite_of_rank_eq_nat <| h.trans Nat.cast_one.symm
@@ -229,6 +237,15 @@ lemma exists_linearIndependent_of_le_finrank {n : ℕ} (hn : n ≤ finrank R M) 
     ∃ f : Fin n → M, LinearIndependent R f :=
   have ⟨_, hs, hs'⟩ := exists_finset_linearIndependent_of_le_finrank hn
   ⟨_, (linearIndependent_equiv (Finset.equivFinOfCardEq hs).symm).mpr hs'⟩
+
+/-- A module of positive rank over an infinite ring is infinite. -/
+theorem Module.infinite_of_rank_pos [Infinite R] (h : 0 < Module.rank R M) : Infinite M := by
+  have ⟨f, hf⟩ := one_le_rank_iff.mp (Cardinal.one_le_iff_pos.mpr h)
+  exact .of_injective f hf
+
+/-- A module of positive `finrank` over an infinite ring is infinite. -/
+theorem Module.infinite_of_finrank_pos [Infinite R] (h : 0 < finrank R M) : Infinite M :=
+  infinite_of_rank_pos (by simpa using lt_rank_of_lt_finrank h)
 
 variable [Module.Finite R M] [StrongRankCondition R] in
 theorem Module.Finite.not_linearIndependent_of_infinite {ι : Type*} [Infinite ι]

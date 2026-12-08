@@ -17,7 +17,7 @@ as predicates on `Subsemiring R`.
 ## Definitions
 
 * `IsOrdering`: an ordering is a subsemiring `O` such that `O ∪ -O = R` and
-the support `O ∩ -O` of `O` forms a prime ideal.
+  the support `O ∩ -O` of `O` forms a prime ideal.
 * `IsPreordering`: a preordering is a subsemiring that contains all squares, but not `-1`.
 
 All orderings are preorderings.

@@ -40,9 +40,9 @@ The current approach relies on the field structure of `K`, it can be generalized
 arbitrary commutative rings.
 
 - Generalize `WithZeroTopology.topologicalSpace` to `LinearOrderedCommMonoidWithZero`
-and upgrade it to `WithZeroTopology.uniformSpace`.
+  and upgrade it to `WithZeroTopology.uniformSpace`.
 - Generalize `Valuation.extension` from fields to arbitrary commutative rings by first
-showing that the original valuation is uniformly continuous.
+  showing that the original valuation is uniformly continuous.
 - Split this file into two parts: one about valuation extension in general, and another
   about the theory specific to valued fields (the `DivisionRing` and `Field` sections).
 -/

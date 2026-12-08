@@ -25,7 +25,6 @@ This file sets up the theory of locally constant function from a topological spa
 ## TODO
 
 Link `IsLocallyConstant` to `Function.IsConst(On)`.
-
 -/
 
 @[expose] public section
@@ -493,8 +492,8 @@ homeomorphism `X ≃ₜ Y`
 -/
 @[simps]
 def congrLeft [TopologicalSpace Y] (e : X ≃ₜ Y) : LocallyConstant X Z ≃ LocallyConstant Y Z where
-  toFun := comap e.symm
-  invFun := comap e
+  toFun := comap e.symm.toContinuousMap
+  invFun := comap e.toContinuousMap
   left_inv := by
     intro
     simp [comap_comap]

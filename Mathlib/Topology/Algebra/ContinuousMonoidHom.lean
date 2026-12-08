@@ -6,6 +6,7 @@ Authors: Thomas Browning, Nailin Guan
 module
 
 public import Mathlib.Algebra.Group.Equiv.Basic
+public import Mathlib.Algebra.Group.FunLike
 public import Mathlib.Algebra.Group.Prod
 public import Mathlib.Topology.Algebra.Group.Defs
 
@@ -97,7 +98,10 @@ instance instContinuousMapClass : ContinuousMapClass (A →ₜ* B) A B where
 lemma coe_toMonoidHom (f : A →ₜ* B) : f.toMonoidHom = f := rfl
 
 @[to_additive (attr := simp)]
-lemma coe_toContinuousMap (f : A →ₜ* B) : f.toContinuousMap = f := rfl
+lemma coe_toContinuousMap (f : A →ₜ* B) : ⇑f.toContinuousMap = f := rfl
+
+@[to_additive]
+lemma toContinuousMap_eq_ofClass (f : A →ₜ* B) : f.toContinuousMap = .ofClass f := rfl
 
 section
 
@@ -129,7 +133,7 @@ lemma toMonoidHom_ofClass [MonoidHomClass F A B] [ContinuousMapClass F A B] (f :
 
 @[to_additive (attr := simp)]
 lemma toContinuousMap_ofClass [MonoidHomClass F A B] [ContinuousMapClass F A B]
-    (f : F) : (ofClass f : C(A, B)) = f := rfl
+    (f : F) : (ofClass f).toContinuousMap = .ofClass f := rfl
 
 @[to_additive (attr := deprecated (since := "2026-11-24"))] alias
     toContinuousMap_toContinuousMonoidHom := toContinuousMap_ofClass
@@ -173,11 +177,14 @@ def prodMap (f : A →ₜ* C) (g : B →ₜ* D) :
 variable (A B C D E)
 
 /-- The trivial continuous homomorphism. -/
-@[to_additive (attr := simps!) /-- The trivial continuous homomorphism. -/]
+@[to_additive /-- The trivial continuous homomorphism. -/]
 instance : One (A →ₜ* B) where
   one := ⟨1, continuous_const⟩
 
-@[to_additive (attr := simp)]
+@[to_additive]
+instance : IsOneApply (A →ₜ* B) where
+
+@[to_additive (attr := deprecated FunLike.coe_one +typeChanged (since := "2026-10-26"))]
 lemma coe_one : ⇑(1 : A →ₜ* B) = 1 :=
   rfl
 
@@ -215,7 +222,6 @@ def inl : A →ₜ* (A × B) :=
 def inr : B →ₜ* (A × B) :=
   prod 1 (id B)
 
-
 /-- The continuous homomorphism given by the diagonal embedding. -/
 @[to_additive (attr := simps!) /-- The continuous homomorphism given by the diagonal embedding. -/]
 def diag : A →ₜ* (A × A) := prod (id A) (id A)
@@ -241,15 +247,22 @@ instance : CommMonoid (A →ₜ* E) where
   one_mul f := ext fun x => one_mul (f x)
   mul_one f := ext fun x => mul_one (f x)
 
-@[to_additive (attr := simp)]
-theorem mul_apply (f g : A →ₜ* E) (a : A) : (f * g) a = f a * g a := by
+@[to_additive]
+instance : IsMulApply (A →ₜ* E) where
+
+@[to_additive (attr := deprecated mul_apply +typeChanged (since := "2026-10-26"))]
+protected theorem mul_apply (f g : A →ₜ* E) (a : A) : (f * g) a = f a * g a := by
   rfl
 
-@[to_additive (attr := simp)]
-theorem pow_apply (f : A →ₜ* E) (n : ℕ) (a : A) : (f ^ n) a = (f a) ^ n := by
-  induction n
-  case zero => rw [pow_zero, pow_zero, one_toFun]
-  case succ n ih => rw [pow_succ, pow_succ, ContinuousMonoidHom.mul_apply, ih]
+@[to_additive]
+instance : IsPowApply ℕ (A →ₜ* E) where
+  pow_apply f n x := by
+    induction n
+    case zero => simp
+    case succ n ih => rw [pow_succ, pow_succ, mul_apply, ih]
+
+@[to_additive (attr := deprecated pow_apply +typeChanged (since := "2026-10-26"))]
+protected theorem pow_apply (f : A →ₜ* E) (n : ℕ) (a : A) : (f ^ n) a = (f a) ^ n := by simp
 
 /-- Coproduct of two continuous homomorphisms to the same space. -/
 @[to_additive (attr := simps!) /-- Coproduct of two continuous homomorphisms to the same space. -/]
@@ -274,6 +287,12 @@ instance : CommGroup (ContinuousMonoidHom A E) where
   inv_mul_cancel f := ext fun x => inv_mul_cancel (f x)
   div f g := .comp ⟨divMonoidHom, continuous_div'⟩ (f.prod g)
   div_eq_mul_inv f g := ext fun x => div_eq_mul_inv (f x) (g x)
+
+@[to_additive]
+instance : IsInvApply (A →ₜ* E) where
+
+@[to_additive]
+instance : IsDivApply (A →ₜ* E) where
 
 end CommGroup
 

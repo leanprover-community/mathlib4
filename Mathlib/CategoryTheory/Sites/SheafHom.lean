@@ -166,7 +166,6 @@ end PresheafHom.IsSheafFor
 
 variable (F G S)
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 include hG in
 open PresheafHom.IsSheafFor in
@@ -213,7 +212,6 @@ lemma Presheaf.IsSheaf.hom (hG : Presheaf.IsSheaf J G) :
   intro X S hS
   exact presheafHom_isSheafFor F G S
     (fun _ _ => ((Presheaf.isSheaf_iff_isLimit J G).1 hG _ (J.pullback_stable _ hS)).some)
-
 
 /-- The underlying presheaf of `sheafHom F G`. It is isomorphic to `presheafHom F.1 G.1`
 (see `sheafHom'Iso`), but has better definitional properties. -/

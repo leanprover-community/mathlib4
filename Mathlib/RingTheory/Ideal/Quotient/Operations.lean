@@ -59,7 +59,6 @@ theorem lift_injective_of_ker_le_ideal (I : Ideal R) [I.IsTwoSided]
 theorem kerLift_injective : Function.Injective (kerLift f) :=
   lift_injective_of_ker_le_ideal (ker f) (fun a => by simp only [mem_ker, imp_self]) le_rfl
 
-
 variable {f}
 
 /-- The **first isomorphism theorem for commutative rings**, computable version. -/
@@ -450,7 +449,6 @@ variable {I J : Ideal A} [I.IsTwoSided] [J.IsTwoSided] (hIJ : I ≤ J)
 lemma Quotient.coe_factorₐ :
     (Ideal.Quotient.factorₐ R₁ hIJ : A ⧸ I →+* A ⧸ J) = Ideal.Quotient.factor hIJ := rfl
 
-@[simp]
 lemma Quotient.factorₐ_apply_mk (x : A) :
     Ideal.Quotient.factorₐ R₁ hIJ x = x := rfl
 
@@ -704,7 +702,6 @@ theorem comp_quotientMap_eq_of_comp_eq {R' S' : Type*} [Ring R'] [Ring S'] {f : 
     (hfg ▸ f'.comp_apply g r))
 
 end Ring_Ring
-
 
 section
 
@@ -1079,7 +1076,6 @@ theorem quotQuotEquivQuotSupₐ_toRingEquiv :
 theorem coe_quotQuotEquivQuotSupₐ : ⇑(quotQuotEquivQuotSupₐ R I J) = quotQuotEquivQuotSup I J :=
   rfl
 
-@[simp]
 theorem quotQuotEquivQuotSupₐ_symm_toRingEquiv :
     ((quotQuotEquivQuotSupₐ R I J).symm : _ ≃+* _ ⧸ J.map (Quotient.mkₐ R I)) =
       (quotQuotEquivQuotSup I J).symm :=
@@ -1132,7 +1128,6 @@ theorem coe_quotQuotEquivQuotOfLEₐ (h : I ≤ J) :
     ⇑(quotQuotEquivQuotOfLEₐ R h) = quotQuotEquivQuotOfLE h :=
   rfl
 
-@[simp]
 theorem quotQuotEquivQuotOfLEₐ_symm_toRingEquiv (h : I ≤ J) :
     ((quotQuotEquivQuotOfLEₐ R h).symm : _ ≃+* _ ⧸ J.map (Quotient.mkₐ R I)) =
       (quotQuotEquivQuotOfLE h).symm :=

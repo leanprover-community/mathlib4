@@ -579,14 +579,14 @@ need to use `sInf` on seminorms, then you should probably provide a more workabl
 but this is unlikely to happen so we keep the "bad" definition for now. -/
 noncomputable instance instConditionallyCompleteLattice :
     ConditionallyCompleteLattice (Seminorm 𝕜 E) :=
-  conditionallyCompleteLatticeOfLatticeOfsSup (Seminorm 𝕜 E) Seminorm.isLUB_sSup
+  conditionallyCompleteLatticeOfLatticeOfsSup (Seminorm 𝕜 E) Seminorm.isLUB_sSup fun _ ↦
+    Seminorm.sSup_empty (𝕜 := 𝕜) (E := E) ▸ isBot_bot
 
 end Classical
 
 end NormedField
 
 /-! ### Seminorm ball -/
-
 
 section SeminormedRing
 
@@ -1053,7 +1053,6 @@ theorem restrictScalars_closedBall (p : Seminorm 𝕜' E) :
 end RestrictScalars
 
 /-! ### Continuity criteria for seminorms -/
-
 
 section Continuity
 

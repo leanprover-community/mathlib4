@@ -52,8 +52,6 @@ theorem exists_cof_eq : ∃ s : Set α, IsCofinal s ∧ #s = cof α := by
   obtain ⟨s, hs⟩ := ciInf_mem fun s : {s : Set α // IsCofinal s} ↦ #s
   exact ⟨s.val, s.property, hs⟩
 
-@[deprecated (since := "2026-05-25")] alias cof_eq := exists_cof_eq
-
 variable (α) in
 theorem cof_le_cardinalMk : cof α ≤ #α :=
   cof_le .univ |>.trans_eq mk_univ
@@ -134,7 +132,7 @@ theorem cof_congr_of_strictMono {f : α → γ} (hf : StrictMono f) (hf' : IsCof
   simpa using lift_cof_congr_of_strictMono hf hf'
 
 theorem cof_eq_of_isCofinal {s : Set α} (hs : IsCofinal s) : cof s = cof α :=
-  cof_congr_of_strictMono (Subtype.strictMono_coe _) (by simpa)
+  cof_congr_of_strictMono (Subtype.val_strictMono _) (by simpa)
 
 @[simp]
 theorem cof_lt_aleph0_iff : cof α < ℵ₀ ↔ cof α ≤ 1 := by

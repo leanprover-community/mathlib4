@@ -105,6 +105,7 @@ lemma radical_le_ker_polarBilin : Q.radical ≤ Q.polarBilin.ker := by
   intro m
   simp +contextual [mem_radical_iff', LinearMap.ext_iff, QuadraticMap.polar]
 
+variable (Q) in
 /--
 A quadratic map is said to be **nondegenerate** if its radical is 0,
 and the radical of its associated polar form has rank ≤ 1.

@@ -176,7 +176,6 @@ def liftFromUnderComp : liftFromUnder.obj (K ⋙ Under.post F) ≅ liftFromUnder
   hom.app | star | of a => 𝟙 _
   inv.app | star | of a => 𝟙 _
 
-set_option backward.isDefEq.respectTransparency false in
 set_option backward.privateInPublic true in
 /-- A cocone of a functor `K : J ⥤ Under X` consists of an object of `Under X`, together
 with morphisms. This same object is a cocone of the extended functor

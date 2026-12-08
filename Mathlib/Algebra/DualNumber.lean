@@ -38,7 +38,6 @@ Rather than duplicating the API of `TrivSqZeroExt`, this file reuses the functio
 
 @[expose] public section
 
-
 variable {R A B : Type*}
 
 /-- The type of dual numbers, numbers of the form $a + bε$ where $ε^2 = 0$.
@@ -71,7 +70,6 @@ theorem snd_eps [Zero R] [One R] : snd ε = (1 : R) :=
   rfl
 
 /-- A version of `TrivSqZeroExt.snd_mul` with `*` instead of `•`. -/
-@[simp]
 theorem snd_mul [Semiring R] (x y : R[ε]) : snd (x * y) = fst x * snd y + snd x * fst y :=
   rfl
 

@@ -177,7 +177,6 @@ theorem succ_mul_binomial [DecidableEq α] (h : a ≠ b) :
 
 /-! ### Simple cases -/
 
-
 theorem multinomial_univ_two (a b : ℕ) :
     multinomial Finset.univ ![a, b] = (a + b)! / (a ! * b !) := by
   rw [multinomial, Fin.sum_univ_two, Fin.prod_univ_two]
@@ -411,7 +410,6 @@ theorem Finsupp.multinomial_of_support_subset {σ : Type*} {d : σ →₀ ℕ} {
 
 namespace List
 
-
 lemma toFinsupp_sum {α : Type*} [AddCommMonoid α] [DecidableEq α] (l : List α) :
     l.toFinsupp.sum (fun _ a ↦ a) = l.sum := by
   match l with
@@ -493,7 +491,7 @@ theorem multinomial_nsmul (k : ℕ) (m : Multiset ℕ) :
   | succ k hk =>
     rw [succ_nsmul', multinomial_add, hk, Finset.range_add_one,
       Nat.multinomial_insert (by simp), sum_add, sum_nsmul, pow_succ']
-    simp [smul_eq_mul, Finset.sum_const, Finset.card_range]
+    simp [Finset.sum_const, Finset.card_range]
     ring
 
 theorem multinomial_nsmul_singleton (k n : ℕ) :
@@ -514,12 +512,11 @@ open Mathlib.Meta.Positivity Qq in
 Positivity extension for `Multiset.multinomial`.
 -/
 @[positivity multinomial (_ : Multiset ℕ)]
-meta def evalMultinomial : PositivityExt where eval {u α} _zα pα? e :=
-  match pα? with | none => throwError "not PartialOrder ℕ" | some _ => do
+meta def evalMultinomial : PositivityExt where eval {u α} _zα _ e := do
   match u, α, e with
   | 0, ~q(ℕ), ~q(multinomial $a) =>
     assertInstancesCommute
-    return .positive q(multinomial_pos $a)
+    return .nonzero q((multinomial_pos $a).ne')
   | _, _, _ => throwError "not multinomial"
 
 end PositivityExtension
