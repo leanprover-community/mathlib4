@@ -177,7 +177,7 @@ theorem map_destutter_ne {f : α → β} (h : Injective f) [DecidableEq α] [Dec
     (l.destutter (· ≠ ·)).map f = (l.map f).destutter (· ≠ ·) :=
   map_destutter fun _ _ _ _ ↦ h.ne_iff.symm
 
-/-- `destutter'` on a relation like ≠ or <, whose negation is transitive, has length monotone
+/-- `destutter'` on a relation like `≠` or `<`, whose negation is transitive, has length monotone
 under a `¬R` changing of the first element. -/
 theorem length_destutter'_cotrans_ge [i : IsTrans α Rᶜ] :
     ∀ {a} {l : List α}, ¬R b a → (l.destutter' R b).length ≤ (l.destutter' R a).length
@@ -203,7 +203,7 @@ theorem length_destutter'_congr [IsEquiv α Rᶜ] (hab : ¬R a b) :
     (l.destutter' R a).length = (l.destutter' R b).length :=
   (length_destutter'_cotrans_ge hab).antisymm <| length_destutter'_cotrans_ge (symm hab : Rᶜ b a)
 
-/-- `List.destutter'` on a relation like ≠, whose negation is an equivalence, has length
+/-- `List.destutter'` on a relation like `≠`, whose negation is an equivalence, has length
 monotonic under List.cons -/
 /-
 TODO: Replace this lemma by the more general version:
@@ -223,7 +223,7 @@ theorem le_length_destutter'_cons [IsEquiv α Rᶜ] :
       simp only [destutter', ite_eq_right hbc, ite_eq_right hac, ite_eq_right hab]
       exact (length_destutter'_congr cs hab).ge
 
-/-- `List.destutter` on a relation like ≠, whose negation is an equivalence, has length
+/-- `List.destutter` on a relation like `≠`, whose negation is an equivalence, has length
 monotone under List.cons -/
 theorem length_destutter_le_length_destutter_cons [IsEquiv α Rᶜ] :
     ∀ {l : List α}, (l.destutter R).length ≤ ((a :: l).destutter R).length
