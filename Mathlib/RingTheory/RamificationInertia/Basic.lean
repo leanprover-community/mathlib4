@@ -78,6 +78,7 @@ theorem sum_ramification_inertia_eq_finrank
     ∑ q : p.primesOver S, q.val.ramificationIdx R * q.val.inertiaDeg R = Module.finrank R S := by
   rw [sum_ramification_inertia_eq_finrank_fiber, finrank_fiber_eq_finrank]
 
+-- FIXME: take another look at this lemma
 /-- The ramification index of a prime above `p` is at most the rank of `S` over `R`.
 
 This is the replacement for the deprecated `Ideal.ramificationIdx_le_finrank`; the prime can go

@@ -200,9 +200,6 @@ lemma toRingEquiv_toRingHom {A₁ A₂ : Type*} [Semiring R] [NonAssocSemiring A
 
 theorem coe_toRingEquiv : ((e : A₁ ≃+* A₂) : A₁ → A₂) = e := rfl
 
-@[deprecated (since := "2026-05-05")] alias coe_ringEquiv := coe_toRingEquiv
-@[deprecated (since := "2026-05-05")] alias coe_ringEquiv' := coe_toRingEquiv
-
 theorem toRingEquiv_injective : Function.Injective ((↑) : (A₁ ≃ₐ[R] A₂) → A₁ ≃+* A₂) :=
   fun _ _ h => ext <| RingEquiv.congr_fun h
 
@@ -228,9 +225,6 @@ lemma toEquiv_ofCommutes (e' : A₁ ≃+* A₂) (h_comm) :
 lemma toRingEquiv_ofCommutes (e' : A₁ ≃+* A₂) (h_comm) :
     (ofCommutes e' h_comm : A₁ ≃ₐ[R] A₂).toRingEquiv = e' := rfl
 
-@[deprecated toRingEquiv_injective (since := "2026-05-05")]
-  alias coe_ringEquiv_injective := toRingEquiv_injective
-
 /-- Interpret an algebra equivalence as an algebra homomorphism.
 
 This definition is included for symmetry with the other `to*Hom` projections.
@@ -253,9 +247,6 @@ theorem coe_toAlgHom :  DFunLike.coe e.toAlgHom = e := rfl
 theorem coe_toAlgHom_injective : Function.Injective ((↑) : (A₁ ≃ₐ[R] A₂) → A₁ →ₐ[R] A₂) :=
   fun _ _ h => ext <| AlgHom.congr_fun h
 
-@[deprecated (since := "2026-05-05")] alias coe_algHom := coe_toAlgHom
-@[deprecated (since := "2026-05-05")] alias coe_algHom_injective := coe_toAlgHom_injective
-
 @[simp, norm_cast]
 lemma toAlgHom_toRingHom : ((e : A₁ →ₐ[R] A₂) : A₁ →+* A₂) = e :=
   rfl
@@ -263,8 +254,6 @@ lemma toAlgHom_toRingHom : ((e : A₁ →ₐ[R] A₂) : A₁ →+* A₂) = e :=
 /-- The two paths coercion can take to a `RingHom` are equivalent -/
 theorem toRingHom_toAlgHom : ((e : A₁ →ₐ[R] A₂) : A₁ →+* A₂) = ((e : A₁ ≃+* A₂) : A₁ →+* A₂) :=
   rfl
-
-@[deprecated (since := "2026-05-05")] alias coe_ringHom_commutes := toRingHom_toAlgHom
 
 end Algebra
 
@@ -573,9 +562,6 @@ theorem toAlgHom_ofAlgHom (f : A₁ →ₐ[R] A₂) (g : A₂ →ₐ[R] A₁) (h
 theorem ofAlgHom_toAlgHom (f : A₁ ≃ₐ[R] A₂) (g : A₂ →ₐ[R] A₁) (h₁ h₂) :
     ofAlgHom (↑f) g h₁ h₂ = f :=
   ext fun _ => rfl
-
-@[deprecated (since := "2026-05-05")] alias coe_algHom_ofAlgHom := toAlgHom_ofAlgHom
-@[deprecated (since := "2026-05-05")] alias ofAlgHom_coe_algHom := ofAlgHom_toAlgHom
 
 theorem ofAlgHom_symm (f : A₁ →ₐ[R] A₂) (g : A₂ →ₐ[R] A₁) (h₁ h₂) :
     (ofAlgHom f g h₁ h₂).symm = ofAlgHom g f h₂ h₁ :=
@@ -1008,13 +994,13 @@ end
 
 /-- The algebra equivalence between `ULift A` and `A`. -/
 @[simps! apply, simps! -isSimp symm_apply, pp_with_univ]
-def ULift.algEquiv {R : Type u} {A : Type v} [CommSemiring R] [Semiring A] [Algebra R A] :
+def ULift.algEquiv {R : Type u} {A : Type v} [NonUnitalNonAssocSemiring A] [SMul R A] :
     ULift.{w} A ≃ₐ[R] A where
   __ := ULift.ringEquiv
   map_smul' _ _ := rfl
 
 @[simp]
-lemma ULift.down_algEquiv_symm_apply {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
+lemma ULift.down_algEquiv_symm_apply {R A : Type*} [NonUnitalNonAssocSemiring A] [SMul R A]
     (a : A) :
     (ULift.algEquiv (R := R).symm a).down = a :=
   rfl

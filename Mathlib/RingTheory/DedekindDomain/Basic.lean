@@ -81,8 +81,6 @@ theorem of_isIntegral (B : Type*) [CommRing B] [IsDomain B] [Nontrivial R]
     IsIntegral.isMaximal_of_isMaximal_under p
       (Ideal.IsPrime.isMaximal inferInstance (IsIntegral.under_ne_bot R ne_bot))
 
-@[deprecated (since := "2026-05-08")] alias isIntegralClosure := of_isIntegral
-
 nonrec instance integralClosure [Nontrivial R] [IsDomain A] [Algebra R A] [DimensionLEOne R] :
     DimensionLEOne (integralClosure R A) :=
   DimensionLEOne.of_isIntegral R (integralClosure R A)
@@ -158,16 +156,6 @@ This should be safe since the start and end point is the literal same expression
 which the tabled typeclass synthesis algorithm can deal with.
 -/
 instance [IsDomain A] [IsDedekindRing A] : IsDedekindDomain A where
-
-/-- A ring isomorphic to a Dedekind domain is a Dedekind domain. -/
-theorem IsDedekindDomain.of_ringEquiv {R A : Type*} [CommRing R] [CommRing A] [IsDedekindDomain A]
-    (e : R ≃+* A) : IsDedekindDomain R := by
-  have : IsDomain R := e.toMulEquiv.isDomain A
-  have : IsNoetherianRing R := isNoetherianRing_of_ringEquiv A e.symm
-  have : Ring.DimensionLEOne R := .of_ringEquiv e
-  have : IsIntegrallyClosed R := .of_equiv e.symm
-  have : IsDedekindRing R := ⟨⟩
-  exact ⟨⟩
 
 /-- An integral domain is a Dedekind domain iff and only if it is
 Noetherian, has dimension ≤ 1, and is integrally closed in a given fraction field.

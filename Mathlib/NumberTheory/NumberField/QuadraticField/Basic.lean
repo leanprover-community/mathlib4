@@ -112,9 +112,6 @@ noncomputable def quadraticAlgebraAlgEquiv :
     QuadraticAlgebra ℤ (discr K / 4) (discr K % 4) ≃ₐ[ℤ] 𝓞 K :=
   (nonempty_algEquiv_quadraticAlgebra_int K).some.symm
 
-instance : IsDedekindDomain (QuadraticAlgebra ℤ (discr K / 4) (discr K % 4)) :=
-  .of_ringEquiv (quadraticAlgebraAlgEquiv K).toRingEquiv
-
 /-- A generator of `𝓞 K` over `ℤ`, see `adjoin_integralGen_eq_top`. -/
 noncomputable def integralGen : 𝓞 K := quadraticAlgebraAlgEquiv K ω
 
@@ -130,20 +127,15 @@ theorem minpoly_integralGen :
       X ^ 2 - C (discr K % 4) * X - C (discr K / 4) := by
   rw [integralGen, minpoly.algEquiv_eq, QuadraticAlgebra.minpoly_omega]
 
-/-- The minimal polynomial of `integralGen K` is monic. -/
-theorem monic_minpoly_integralGen : (minpoly ℤ (integralGen K)).Monic := by
-  rw [minpoly_integralGen]
-  monicity!
-
 /-- The minimal polynomial of `integralGen K` has degree `2`. -/
 theorem natDegree_minpoly_integralGen : (minpoly ℤ (integralGen K)).natDegree = 2 := by
   rw [minpoly_integralGen]
   compute_degree!
 
-/-- Modulo a prime `p`, the discriminant of the minimal polynomial of `integralGen K` is the
-discriminant of `K`. (??) -/
-theorem discrim_minpoly_integralGen (p : ℕ) [Fact p.Prime] :
-    discrim (1 : ZMod p) (-(discr K % 4 : ℤ)) (-(discr K / 4 : ℤ)) = (discr K : ZMod p) := by
+/-- The discriminant of the minimal polynomial of `integralGen K` is the discriminant of `K`.
+FIXME -/
+theorem discrim_minpoly_integralGen {R : Type*} [CommRing R] :
+    discrim (1 : R) (-(discr K % 4 : ℤ)) (-(discr K / 4 : ℤ)) = (discr K : R) := by
   have h := QuadraticAlgebra.discr_ediv_emod (isFundamentalDiscr_discr K).emod_four_eq_zero_or_one
   rw [discrim]
   nth_rw 3 [← h]

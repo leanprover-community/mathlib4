@@ -7,10 +7,10 @@ module
 
 public import Mathlib.Algebra.Polynomial.FieldDivision
 public import Mathlib.Algebra.QuadraticDiscriminant
-public import Mathlib.Tactic.ComputeDegree
-public import Mathlib.Tactic.Polynomial.Basic
 
+import Mathlib.Tactic.ComputeDegree
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Polynomial.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -84,7 +84,7 @@ theorem irreducible_quadratic_of_not_isSquare_discrim (ha : a ≠ 0)
     Irreducible (C a * X ^ 2 + C b * X + C c) := by
   have hd : (C a * X ^ 2 + C b * X + C c).natDegree = 2 := by compute_degree!
   refine Polynomial.irreducible_of_degree_le_three_of_not_isRoot (by simp [hd]) ?_
-  replace hs :  ∀ (s : K), discrim a b c ≠ s ^ 2 := by
+  replace hs : ∀ (s : K), discrim a b c ≠ s ^ 2 := by
     simpa [IsSquare, not_exists, ← pow_two] using hs
   simpa [IsRoot.def, pow_two] using quadratic_ne_zero_of_discrim_ne_sq hs
 
@@ -104,6 +104,7 @@ given by the quadratic formula. -/
 theorem quadratic_eq_mul_of_discrim_eq_sq (ha : a ≠ 0) (h : discrim a b c = s ^ 2) :
     C a * X ^ 2 + C b * X + C c =
       C a * (X - C ((-b + s) / (2 * a))) * (X - C ((-b - s) / (2 * a))) := by
+  -- FIXME: fragile, depends on the shape of `polynomial_nf`'s output and joins tactics with `;`
   polynomial_nf
   congr <;> field_simp; grind [discrim]
 

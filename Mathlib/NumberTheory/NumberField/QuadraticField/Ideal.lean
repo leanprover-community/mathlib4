@@ -10,8 +10,8 @@ public import Mathlib.NumberTheory.NumberField.Discriminant.Different
 public import Mathlib.NumberTheory.NumberField.Ideal.KummerDedekind
 public import Mathlib.NumberTheory.NumberField.QuadraticField.Basic
 public import Mathlib.NumberTheory.RamificationInertia.Galois
-public import Mathlib.RingTheory.RamificationInertia.Basic
-public import Mathlib.Tactic.Polynomial.Basic
+
+import Mathlib.Tactic.Polynomial.Basic
 
 /-!
 # Ideals in quadratic fields
@@ -34,7 +34,7 @@ In this file, we prove results about ideals in quadratic extensions of `ℚ`.
 * `NumberField.QuadraticField.ncard_primesOver_of_isSquare`, `ramificationIdx_of_isSquare` and
   `inertiaDeg_of_isSquare`: if the discriminant is a nonzero square mod `p`, then `p` splits.
 
-* `NumberField.QuadraticField.inertiaDeg_two_of_discr_emod_eight_five` and its companions: the
+* `NumberField.QuadraticField.inertiaDeg_two_of_discr_emod_eight_eq_five` and its companions: the
   behaviour of `2`, read off `discr K` modulo `8`.
 -/
 
@@ -48,7 +48,8 @@ namespace NumberField.QuadraticField
 
 variable (K : Type*) [Field K] [CharZero K] [Algebra.IsQuadraticExtension ℚ K]
 
-/-- The hypothesis gating the Kummer-Dedekind API holds for every prime, `2` included. -/
+/-- The exponent of `integralGen K` is `1`. In particular, the Kummer-Dedekind theorem applies at
+every prime. -/
 theorem exponent_integralGen : RingOfIntegers.exponent (integralGen K) = 1 :=
   RingOfIntegers.exponent_eq_one_iff.mpr (adjoin_integralGen_eq_top K)
 
@@ -56,6 +57,16 @@ theorem not_dvd_exponent_integralGen (p : ℕ) [hp : Fact p.Prime] :
     ¬ p ∣ RingOfIntegers.exponent (integralGen K) := by
   rw [exponent_integralGen, Nat.dvd_one]
   exact hp.out.ne_one
+
+/-- The monic irreducible factors modulo `p` of the minimal polynomial of `integralGen K`. -/
+theorem monicFactorsMod_integralGen (p : ℕ) [Fact p.Prime] :
+    RingOfIntegers.monicFactorsMod (integralGen K) p =
+      (normalizedFactors (C 1 * X ^ 2 + C (-(discr K % 4 : ℤ) : ZMod p) * X +
+        C (-(discr K / 4 : ℤ) : ZMod p))).toFinset := by
+  rw [RingOfIntegers.monicFactorsMod, minpoly_integralGen]
+  congr 2
+  simp
+  ring
 
 variable {K} in
 /-- The fundamental identity `g * e * f = 2` for a quadratic field. -/
@@ -76,12 +87,12 @@ variable (hd : ¬ IsSquare ((discr K : ZMod p)))
 
 include hd
 
-/-- If the discriminant is not a square mod `p`, then `p` is inert: `f = 2` at every prime
-above `p`. -/
+/-- If the discriminant is not a square mod `p`, then `p` is inert. -/
 theorem inertiaDeg_of_not_isSquare (P : Ideal (𝓞 K)) [P.IsPrime] [P.LiesOver 𝒑] :
     P.inertiaDeg ℤ = 2 := by
   have h₀ : ¬ p ∣ RingOfIntegers.exponent (integralGen K) := not_dvd_exponent_integralGen K p
   let 𝓟 : 𝒑.primesOver (𝓞 K) := ⟨P, ⟨inferInstance, inferInstance⟩⟩
+  -- FIXME: could use `monicFactorsMod_integralGen`
   have h₁ : RingOfIntegers.monicFactorsMod (integralGen K) p =
       {(minpoly ℤ (integralGen K)).map (Int.castRingHom (ZMod p))} := by
     simp only [RingOfIntegers.monicFactorsMod, minpoly_integralGen, eq_intCast, Polynomial.map_sub,
@@ -94,18 +105,17 @@ theorem inertiaDeg_of_not_isSquare (P : Ideal (𝓞 K)) [P.IsPrime] [P.LiesOver 
   have h₂ := (primesOverSpanEquivMonicFactorsMod h₀ 𝓟).prop
   simp only [h₁, Finset.mem_singleton] at h₂
   rw [inertiaDeg_primesOverSpanEquivMonicFactorsMod_apply h₀ 𝓟, h₂,
-    Polynomial.Monic.natDegree_map (monic_minpoly_integralGen K)]
+    Polynomial.Monic.natDegree_map (minpoly.monic (RingOfIntegers.isIntegral _))]
   exact natDegree_minpoly_integralGen K
 
-/-- If the discriminant is not a square mod `p`, then `p` is inert: `e = 1` at every prime
-above `p`. -/
+/-- If the discriminant is not a square mod `p`, then `p` is unramified. -/
 theorem ramificationIdx_of_not_isSquare (P : Ideal (𝓞 K)) [P.IsPrime] [P.LiesOver 𝒑] :
     P.ramificationIdx ℤ = 1 := by
   have h := ncard_primesOver_mul_ramificationIdx_mul_inertiaDeg P
   rw [inertiaDeg_of_not_isSquare p hd, ← mul_assoc, mul_eq_right₀ two_ne_zero] at h
   exact Nat.eq_one_of_mul_eq_one_left h
 
-/-- If the discriminant is not a square mod `p`, then `p` is inert: `g = 1`. -/
+/-- If the discriminant is not a square mod `p`, then there is only one prime above `p`. -/
 theorem ncard_primesOver_of_not_isSquare : (𝒑.primesOver (𝓞 K)).ncard = 1 := by
   obtain ⟨P, _, _⟩ := exists_isPrime_liesOver_of_faithfullyFlat 𝒑 (B := 𝓞 K)
   have h := ncard_primesOver_mul_ramificationIdx_mul_inertiaDeg P
@@ -121,7 +131,8 @@ variable (hd : (p : ℤ) ∣ discr K)
 
 include hd
 
-/-- If `p` divides the discriminant, it is ramified: `e = 2` at every prime above `p`. -/
+/-- FIXME AND THE REST TOO.
+If `p` divides the discriminant, it is ramified: `e = 2` at every prime above `p`. -/
 theorem ramificationIdx_of_dvd_discr (P : Ideal (𝓞 K)) [hP₁ : P.IsPrime] [hP₂ : P.LiesOver 𝒑] :
     P.ramificationIdx ℤ = 2 := by
   refine Nat.le_antisymm ?_ ?_
@@ -157,11 +168,12 @@ include hp2 hnd hd
 
 /-- If the discriminant is a nonzero square mod `p`, then `p` splits: `g = 2`. -/
 theorem ncard_primesOver_of_isSquare : (𝒑.primesOver (𝓞 K)).ncard = 2 := by
-  have :  NeZero (2 : ZMod p) := ⟨Ring.two_ne_zero (by rwa [ZMod.ringChar_zmod_n])⟩
+  have : NeZero (2 : ZMod p) := ⟨Ring.two_ne_zero (by rwa [ZMod.ringChar_zmod_n])⟩
   obtain ⟨s, hs⟩ := hd
-  have h₀ :  discrim (1 : ZMod p) (-(discr K % 4 : ℤ)) (-↑(discr K / 4 : ℤ)) = s ^ 2 := by
+  have h₀ : discrim (1 : ZMod p) (-(discr K % 4 : ℤ)) (-↑(discr K / 4 : ℤ)) = s ^ 2 := by
     rwa [discrim_minpoly_integralGen, pow_two]
   have h₁ : ¬ p ∣ RingOfIntegers.exponent (integralGen K) := not_dvd_exponent_integralGen K p
+  -- FIXME: could use `monicFactorsMod_integralGen`
   rw [← Nat.card_coe_set_eq, Nat.card_congr (primesOverSpanEquivMonicFactorsMod h₁),
     RingOfIntegers.monicFactorsMod, minpoly_integralGen]
   simp only [eq_intCast, Polynomial.map_sub, Polynomial.map_pow, map_X, Polynomial.map_mul,
@@ -200,8 +212,8 @@ variable (h : discr K % 8 = 5)
 
 include h
 
-/-- `2` is inert exactly when `discr K % 8 = 5`: `f = 2` at every prime above `2`. -/
-theorem inertiaDeg_two_of_discr_emod_eight_five
+/-- If `discr K % 8 = 5`, then the prime `2` is inert: `f = 2` at every prime above `2`. -/
+theorem inertiaDeg_two_of_discr_emod_eight_eq_five
     (P : Ideal (𝓞 K)) [P.IsPrime] [P.LiesOver (span {(2 : ℤ)})] :
     P.inertiaDeg ℤ = 2 := by
   have h₁ : ¬ 2 ∣ RingOfIntegers.exponent (integralGen K) := not_dvd_exponent_integralGen K 2
@@ -210,6 +222,7 @@ theorem inertiaDeg_two_of_discr_emod_eight_five
     grind
   have h₃ : discr K % 4 = 1 := by grind
   have hd : (X ^ 2 - X - (1 : (ZMod 2)[X])).natDegree = 2 := by compute_degree!
+  -- FIXME: could use `monicFactorsMod_integralGen`
   have h₄ : RingOfIntegers.monicFactorsMod (integralGen K) 2 =
       {X ^ 2 - X - 1} := by
     rw [RingOfIntegers.monicFactorsMod, minpoly_integralGen]
@@ -225,21 +238,21 @@ theorem inertiaDeg_two_of_discr_emod_eight_five
   simp only [h₄, Finset.mem_singleton] at h₂
   rw [inertiaDeg_primesOverSpanEquivMonicFactorsMod_apply h₁ 𝓟, h₂, hd]
 
-/-- `2` is inert exactly when `discr K % 8 = 5`: `e = 1` at every prime above `2`. -/
-theorem ramificationIdx_two_of_discr_emod_eight_five
+/-- If `discr K % 8 = 5`, then the prime `2` is inert: `e = 1` at every prime above `2`. -/
+theorem ramificationIdx_two_of_discr_emod_eight_eq_five
     (P : Ideal (𝓞 K)) [P.IsPrime] [P.LiesOver (span {(2 : ℤ)})] :
     P.ramificationIdx ℤ = 1 := by
   have h' := ncard_primesOver_mul_ramificationIdx_mul_inertiaDeg P
-  rw [inertiaDeg_two_of_discr_emod_eight_five h, ← mul_assoc, mul_eq_right₀ two_ne_zero] at h'
+  rw [inertiaDeg_two_of_discr_emod_eight_eq_five h, ← mul_assoc, mul_eq_right₀ two_ne_zero] at h'
   exact Nat.eq_one_of_mul_eq_one_left h'
 
-/-- `2` is inert exactly when `discr K % 8 = 5`: `g = 1`. -/
-theorem ncard_primesOver_two_of_discr_emod_eight_five :
+/-- If `discr K % 8 = 5`, then the prime `2` is inert: `g = 1`. -/
+theorem ncard_primesOver_two_of_discr_emod_eight_eq_five :
     ((span {(2 : ℤ)}).primesOver (𝓞 K)).ncard = 1 := by
   have : (span {(2 : ℤ)}).IsPrime := (span_singleton_prime two_ne_zero).mpr Int.prime_two
   obtain ⟨P, _, _⟩ := exists_isPrime_liesOver_of_faithfullyFlat (span {(2 : ℤ)}) (B := 𝓞 K)
   have h' := ncard_primesOver_mul_ramificationIdx_mul_inertiaDeg P
-  rw [inertiaDeg_two_of_discr_emod_eight_five h, ← mul_assoc, mul_eq_right₀ two_ne_zero,
+  rw [inertiaDeg_two_of_discr_emod_eight_eq_five h, ← mul_assoc, mul_eq_right₀ two_ne_zero,
     ← over_def P (span {(2 : ℤ)})] at h'
   exact Nat.eq_one_of_mul_eq_one_right h'
 
@@ -251,14 +264,15 @@ variable (h : discr K % 8 = 1)
 
 include h
 
-/-- `2` splits exactly when `discr K % 8 = 1`: `g = 2`. -/
-theorem ncard_primesOver_two_of_discr_emod_eight_one :
+/-- If `discr K % 8 = 1`, then the prime `2` splits: `g = 2`. -/
+theorem ncard_primesOver_two_of_discr_emod_eight_eq_one :
     ((span {(2 : ℤ)}).primesOver (𝓞 K)).ncard = 2 := by
   have h₁ : ¬ 2 ∣ RingOfIntegers.exponent (integralGen K) := not_dvd_exponent_integralGen K 2
   have h₂ : (discr K / 4 : ℤ) = (0 : ZMod 2) := by
     grind [ZMod.intCast_zmod_eq_zero_iff_dvd, Int.dvd_iff_emod_eq_zero]
   have h₃ : discr K % 4 = 1 := by grind
-  rw [show (2 : ℤ) = (2 : ℕ) by rfl, ← Nat.card_coe_set_eq,
+  -- FIXME: could use `monicFactorsMod_integralGen`
+  rw [← Nat.cast_ofNat, ← Nat.card_coe_set_eq,
     Nat.card_congr (primesOverSpanEquivMonicFactorsMod h₁), RingOfIntegers.monicFactorsMod,
     minpoly_integralGen, Polynomial.map_sub, Polynomial.map_sub, Polynomial.map_pow, map_X,
     Polynomial.map_mul, map_X, Polynomial.map_C, Polynomial.map_C, eq_intCast, h₃, eq_intCast, h₂,
@@ -271,21 +285,21 @@ theorem ncard_primesOver_two_of_discr_emod_eight_one :
   rw [(monic_X_sub_C 1).normalize_eq_self, (monic_X).normalize_eq_self]
   grind
 
-/-- `2` splits exactly when `discr K % 8 = 1`: `e = 1` at every prime above `2`. -/
-theorem ramificationIdx_two_of_discr_emod_eight_one
+/-- If `discr K % 8 = 1`, then the prime `2` splits: `e = 1` at every prime above `2`. -/
+theorem ramificationIdx_two_of_discr_emod_eight_eq_one
     (P : Ideal (𝓞 K)) [P.IsPrime] [P.LiesOver (span {(2 : ℤ)})] :
     P.ramificationIdx ℤ = 1 := by
   have h' := ncard_primesOver_mul_ramificationIdx_mul_inertiaDeg P
-  rw [← over_def P (span {(2 : ℤ)}), ncard_primesOver_two_of_discr_emod_eight_one h,
+  rw [← over_def P (span {(2 : ℤ)}), ncard_primesOver_two_of_discr_emod_eight_eq_one h,
     mul_eq_left₀ two_ne_zero] at h'
   exact Nat.eq_one_of_mul_eq_one_right h'
 
-/-- `2` splits exactly when `discr K % 8 = 1`: `f = 1` at every prime above `2`. -/
-theorem inertiaDeg_two_of_discr_emod_eight_one
+/-- If `discr K % 8 = 1`, then the prime `2` splits: `f = 1` at every prime above `2`. -/
+theorem inertiaDeg_two_of_discr_emod_eight_eq_one
     (P : Ideal (𝓞 K)) [P.IsPrime] [P.LiesOver (span {(2 : ℤ)})] :
     P.inertiaDeg ℤ = 1 := by
   have h' := ncard_primesOver_mul_ramificationIdx_mul_inertiaDeg P
-  rw [← over_def P (span {(2 : ℤ)}), ncard_primesOver_two_of_discr_emod_eight_one h,
+  rw [← over_def P (span {(2 : ℤ)}), ncard_primesOver_two_of_discr_emod_eight_eq_one h,
     mul_eq_left₀ two_ne_zero] at h'
   exact Nat.eq_one_of_mul_eq_one_left h'
 
