@@ -5,8 +5,12 @@ Authors: Rémy Degenne, David Ledvinka
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLogExp
-public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.EMetricSpace.Defs
+
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.CharP.Defs
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Order.SuccPred.Nat
 
 /-!
 # Pair Reduction
@@ -98,7 +102,6 @@ taking supremums completes the proof (see `iSup_edist_pairSet`).
 * [V. Krätschmer, M. Urusov, *A Kolmogorov–Chentsov Type Theorem on General Metric Spaces with
   Applications to Limit Theorems for Banach-Valued Processes*][kratschmer_urusov2023]
 * [M. Talagrand, *Upper and Lower Bounds for Stochastic Processes*][talagrand2014]
-
 -/
 
 @[expose] public section
@@ -112,12 +115,12 @@ namespace PairReduction
 
 lemma exists_radius_le (t : T) (V : Finset T) (ha : 1 < a) (c : ℝ≥0∞) :
     ∃ r : ℕ, 1 ≤ r ∧ #(V.filter fun x ↦ edist t x ≤ r * c) ≤ a ^ r := by
-  have := ENNReal.tendsto_nhds_top_iff_nat.1
-    ((ENNReal.tendsto_rpow_atTop_of_one_lt_base ha).comp tendsto_natCast_atTop_atTop) #V
-  simp only [Function.comp_apply, ENNReal.rpow_natCast, Filter.eventually_atTop] at this
-  obtain ⟨r, hr⟩ := this
-  exact ⟨max r 1, le_max_right r 1,
-    le_trans (mod_cast Finset.card_filter_le V _) (hr (max r 1) (le_max_left r 1)).le⟩
+  cases a with
+    | top => exact ⟨1, by simp⟩
+    | coe a =>
+      obtain ⟨r, hr⟩ := pow_unbounded_of_one_lt (#V : ℝ≥0) (mod_cast ha)
+      refine ⟨r + 1, le_add_self, mod_cast ?_⟩
+      grw [V.card_filter_le, hr.le, pow_le_pow_right₀ (mod_cast ha.le) r.le_succ]
 
 /-- The log-size radius of `t` in `V` is the smallest natural number n greater than zero such that
 `|{x ∈ V | d(t, x) ≤ nc}| ≤ aⁿ`. -/
@@ -396,7 +399,7 @@ lemma edist_le_of_mem_pairSet (ha : 1 < a) (hJ_card : #J ≤ a ^ n) {s t : T}
 lemma iSup_edist_pairSet {E : Type*} [TopologicalSpace E] [WeakPseudoEMetricSpace E] (ha : 1 < a)
     (f : T → E) :
     ⨆ (s : J) (t : { t : J // edist s t ≤ c}), edist (f s) (f t)
-        ≤ 2 * ⨆ p : pairSet J a c, edist (f p.1.1) (f p.1.2) := by
+        ≤ 2 * ⨆ p : pairSet J a c, edist (f p.val.1) (f p.val.2) := by
   rw [iSup_le_iff]; rintro ⟨s, hs⟩
   rw [iSup_le_iff]; rintro ⟨⟨t, ht⟩, hst⟩
   have hJ : J.Nonempty := ⟨s, hs⟩
@@ -452,7 +455,7 @@ lemma iSup_edist_pairSet {E : Type*} [TopologicalSpace E] [WeakPseudoEMetricSpac
   have htP : ((logSizeBallSeq J hJ a c l).point, t) ∈ pairSetSeq J a c l := by
     simp [pairSetSeq, hJ, htB]
   have sup_bound {x y : T} (hxy : (x, y) ∈ pairSetSeq J a c l) :
-    edist (f x) (f y) ≤ ⨆ p : pairSet J a c, edist (f p.1.1) (f p.1.2) := by
+    edist (f x) (f y) ≤ ⨆ p : pairSet J a c, edist (f p.val.1) (f p.val.2) := by
     simp only [iSup_subtype]
     apply le_iSup_of_le (i := (x, y))
     apply le_iSup_of_le
@@ -482,7 +485,7 @@ theorem EMetric.pair_reduction (hJ_card : #J ≤ a ^ n) (c : ℝ≥0∞) (E : Ty
       ∧ (∀ s t, (s, t) ∈ K → edist s t ≤ n * c)
       ∧ (∀ f : T → E,
         ⨆ (s : J) (t : { t : J // edist s t ≤ c}), edist (f s) (f t)
-        ≤ 2 * ⨆ p : K, edist (f p.1.1) (f p.1.2)) := by
+        ≤ 2 * ⨆ p : K, edist (f p.val.1) (f p.val.2)) := by
   classical
   rcases le_or_gt a 1 with ha1 | ha1
   · rcases isEmpty_or_nonempty J with hJ | hJ
