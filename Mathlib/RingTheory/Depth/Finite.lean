@@ -30,8 +30,9 @@ universe u v
 variable {R : Type u} [CommRing R] [Small.{v} R]
 
 lemma Ideal.depth_le_supportDim [IsNoetherianRing R] (I : Ideal R)
-    (M : ModuleCat.{v} R) [Module.Finite R M] [Nontrivial M]
+    (M : ModuleCat.{v} R) [Module.Finite R M]
     (smul_lt : I • (⊤ : Submodule R M) < ⊤) : I.depth M ≤ supportDim R M := by
+  have : Nontrivial M := (Submodule.nontrivial_iff R).mp ⟨_, _, smul_lt.ne⟩
   rw [Ideal.depth_eq_sSup_length_isRegular I M smul_lt,
     ← WithBot.le_unbot_iff (supportDim_ne_bot_of_nontrivial R M), sSup_le_iff]
   intro l ⟨rs, reg, mem, len⟩
