@@ -127,6 +127,15 @@ The following results are related to the equivalent characterizations in
 - `IntermediateField.LinearDisjoint.algEquiv_of_isAlgebraic`:
   linear disjointness is preserved by isomorphisms, provided that one of the field is algebraic.
 
+- `IntermediateField.linearDisjoint_adjoin_iff_algebraicIndependent`:
+  if `x` is algebraically independent over `F`, then `A` is linearly disjoint from `F(x)`
+  if and only if `x` is algebraically independent over `A`.
+
+- `IntermediateField.LinearDisjoint.of_algebraicIndependent`,
+  `IntermediateField.adjoin_rank_eq_rank_of_algebraicIndependent`:
+  an algebraic extension `A` is linearly disjoint from a purely transcendental extension `F(x)`,
+  so `[A(x) : F(x)] = [A : F]`.
+
 ## Tags
 
 linearly disjoint, linearly independent, tensor product
@@ -758,5 +767,41 @@ theorem norm_algebraMap [FiniteDimensional F E] (h₁ : A.LinearDisjoint B) (h�
   simpa [sup_toSubalgebra_of_isAlgebraic_right] using congr(toSubalgebra $h₂)
 
 end LinearDisjoint
+
+section AlgebraicIndependent
+
+variable {ι : Type*} {x : ι → E}
+
+open scoped algebraAdjoinAdjoin in
+/-- An intermediate field `A` is linearly disjoint from `F(S)` if and only if it is linearly
+disjoint (as a subalgebra) from `F[S]`. -/
+theorem linearDisjoint_adjoin_iff (S : Set E) :
+    A.LinearDisjoint (adjoin F S) ↔ A.toSubalgebra.LinearDisjoint (Algebra.adjoin F S) :=
+  ⟨fun H ↦ (linearDisjoint_iff'.1 H).of_le_right_of_flat (algebra_adjoin_le_adjoin F S),
+    fun H ↦ .of_basis_left _ <| (LinearIndependent.iff_fractionRing (Algebra.adjoin F S) _).1 <|
+      H.linearIndependent_left_of_flat (Free.chooseBasis F A).linearIndependent⟩
+
+/-- If `x` is algebraically independent over `F`, then an intermediate field `A` is linearly
+disjoint from `F(x)` if and only if `x` is algebraically independent over `A`. -/
+theorem linearDisjoint_adjoin_iff_algebraicIndependent (hx : AlgebraicIndependent F x) :
+    A.LinearDisjoint (adjoin F (Set.range x)) ↔ AlgebraicIndependent A x :=
+  (linearDisjoint_adjoin_iff _).trans (Subalgebra.linearDisjoint_adjoin_iff_algebraicIndependent hx)
+
+/-- An algebraic extension is linearly disjoint from a purely transcendental extension:
+if `A / F` is algebraic and `x` is algebraically independent over `F`,
+then `A` and `F(x)` are linearly disjoint over `F`. -/
+theorem LinearDisjoint.of_algebraicIndependent [Algebra.IsAlgebraic F A]
+    (hx : AlgebraicIndependent F x) : A.LinearDisjoint (adjoin F (Set.range x)) :=
+  (linearDisjoint_adjoin_iff_algebraicIndependent hx).2 (hx.extendScalars A)
+
+/-- If `A / F` is algebraic and `x` is algebraically independent over `F`,
+then `[A(x) : F(x)] = [A : F]`. -/
+theorem adjoin_rank_eq_rank_of_algebraicIndependent [Algebra.IsAlgebraic F A]
+    (hx : AlgebraicIndependent F x) :
+    Module.rank (adjoin F (Set.range x)) (adjoin (adjoin F (Set.range x)) (A : Set E)) =
+      Module.rank F A :=
+  (LinearDisjoint.of_algebraicIndependent hx).adjoin_rank_eq_rank_left_of_isAlgebraic_left
+
+end AlgebraicIndependent
 
 end IntermediateField
