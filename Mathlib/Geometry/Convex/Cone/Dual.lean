@@ -5,7 +5,7 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Geometry.Convex.Cone.LinearMap
+public import Mathlib.Geometry.Convex.Cone.Pointed
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
