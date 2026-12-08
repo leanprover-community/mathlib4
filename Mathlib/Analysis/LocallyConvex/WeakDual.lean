@@ -85,8 +85,8 @@ theorem toSeminormFamily_apply {B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜} {x y} : 
   rfl
 
 @[deprecated IsCompatibleDual.toStrongDual_injective_iff +typeChanged (since := "2026-12-07")]
-lemma dualEmbedding_injective_of_separatingRight [TopologicalSpace E] (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜)
-    [B.IsWeak] (hr : B.SeparatingRight) : Function.Injective (IsWeak.eval B) := by
+lemma dualEmbedding_injective_of_separatingRight (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜) (hr : B.SeparatingRight) :
+    Function.Injective (IsWeak.eval (WeakBilin.pairing B)) := by
   simpa [injective_iff_map_eq_zero, DFunLike.ext_iff]
 
 variable {ι 𝕜 E F : Type*}
@@ -145,10 +145,6 @@ instance IsWeak.isCompatibleDual : B.IsCompatibleDual where
           using hB.eq_induced ▸ f.continuous.le_induced
       rwa [← coe_range, Submodule.span_eq] at this
 
-@[deprecated IsCompatibleDual.toStrongDual_surjective +typeChanged (since := "2026-12-07")]
-theorem dualEmbedding_surjective : Function.Surjective (IsWeak.eval B) :=
-  IsCompatibleDual.toStrongDual_surjective B
-
 /-- When `B` is right-separating, `F` is linearly equivalent to the strong dual of `E` with the
 weak topology. -/
 @[deprecated IsCompatibleDual.equiv +typeChanged (since := "2026-12-07")]
@@ -156,6 +152,10 @@ noncomputable def rightDualEquiv (hr : B.SeparatingRight) : F ≃ₗ[𝕜] Stron
   IsCompatibleDual.equiv B hr.flip_injective
 
 end IsWeak
+
+@[deprecated IsCompatibleDual.toStrongDual_surjective +typeChanged (since := "2026-12-07")]
+theorem dualEmbedding_surjective : Function.Surjective (IsWeak.eval (WeakBilin.pairing B)) :=
+  IsCompatibleDual.toStrongDual_surjective (WeakBilin.pairing B)
 
 /-- When `B` is left-separating, `E` is linearly equivalent to the strong dual of `F` with the
 weak topology. -/
