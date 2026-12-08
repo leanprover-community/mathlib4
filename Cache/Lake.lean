@@ -328,7 +328,7 @@ def get (target : Target) (force := false) (mappingsOnly := false) : CacheM Unit
         and toolchain {target.slug}.\n\
         Note: the Lake cache holds the master commits that mathlib CI publishes, for the \
         toolchain that mathlib pins.\n\
-        Hint: for another commit, run `lake exe cache get` without `--lake-cache`."
+        Hint: for another commit, run `lake exe cache get --lake-cache=false`."
     -- `pkgs` starts with mathlib, so `get` creates directories only after it finds mathlib's
     -- revision file.
     if let some dep := deps.find? (·.prettyName == wsName name) then
@@ -349,11 +349,15 @@ def get (target : Target) (force := false) (mappingsOnly := false) : CacheM Unit
     IO.println "Lake's cache has the mappings of mathlib and its dependencies. `lake build` \
       downloads the artifacts of the modules that it builds."
 
-/-- The environment variable that selects `--lake-cache` for `get`, `get!` and `put`. -/
+/-- The environment variable that selects Lake's cache for downloads. -/
 def lakeEnvVar : String := "MATHLIB_USE_LAKE_CACHE"
 
 /-- The commands that accept `--lake-cache`. -/
 def lakeCommands : List String := ["get", "get!", "put"]
+
+/-- The commands affected by `lakeEnvVar`. Include `get-` so it fails instead of silently
+using the legacy cache. Uploads require an explicit `--lake-cache`. -/
+def lakeEnvCommands : List String := ["get", "get!", "get-"]
 
 /-- The value of the option `--lake-cache` in `options`, from its last occurrence: `--lake-cache`
 is `true`, and `--lake-cache=V` takes `1`, `true`, `0` or `false`, in any case. `none` when the
@@ -370,9 +374,10 @@ def lakeCacheOpt? (options : List String) : Except String (Option Bool) :=
 
 /-- Runs a command of `cache` on Lake's cache and returns `true` when `--lake-cache` or
 `MATHLIB_USE_LAKE_CACHE` selects it. Otherwise returns `false`, and the caller uses the legacy
-cache. The option overrides the variable. `--scope=REF` selects the mathlib commit, and `put`
-needs `--staging-dir=DIR`. With module or file arguments, `get` writes only the mappings. Exits
-with code 1 on an invalid option or command, and when the command fails. -/
+cache. The variable affects only downloads; `get-` is unsupported and fails. The option overrides
+the variable. `--scope=REF` selects the mathlib commit, and `put` needs `--staging-dir=DIR`.
+With module or file arguments, `get` writes only the mappings. Exits with code 1 on an invalid
+option or command, and when the command fails. -/
 def runIfSelected (args options : List String) : CacheM Bool := do
   let override? ← match lakeCacheOpt? options with
     | .ok value => pure value
@@ -380,14 +385,14 @@ def runIfSelected (args options : List String) : CacheM Bool := do
       IO.eprintln msg
       IO.Process.exit 1
   let enabled ← override?.getDM do
-    return lakeCommands.contains (args.headD "") &&
+    return lakeEnvCommands.contains (args.headD "") &&
       (← getEnvFlag lakeEnvVar (ifUnset := false))
   unless enabled do return false
   let viaEnv := override?.isNone
   let fail {α} (msg : String) : CacheM α := do
     IO.eprintln msg
     if viaEnv then
-      IO.eprintln s!"Note: {lakeEnvVar} selects `--lake-cache` for {", ".intercalate lakeCommands}."
+      IO.eprintln s!"Note: {lakeEnvVar} selects `--lake-cache` for {", ".intercalate lakeEnvCommands}."
     IO.Process.exit 1
   for o in options do
     unless o == "--lake-cache" || o.startsWith "--lake-cache=" || o.startsWith "--scope=" ||
@@ -404,6 +409,10 @@ def runIfSelected (args options : List String) : CacheM Bool := do
     -- Lake selects the artifacts of the modules: `lake build` downloads the ones that it needs.
     | "get" :: _ => pure (get · (mappingsOnly := true))
     | "get!" :: _ => pure (get · (force := true) (mappingsOnly := true))
+    | "get-" :: _ =>
+      fail "`cache get-` does not work with Lake's cache.\n\
+        Hint: use `lake exe cache get --lake-cache`, or use \
+        `lake exe cache get- --lake-cache=false` for the legacy cache."
     | cmd :: _ =>
       fail s!"The command '{cmd}' does not work with `--lake-cache`.\n\
         Note: `--lake-cache` works with {", ".intercalate lakeCommands}."

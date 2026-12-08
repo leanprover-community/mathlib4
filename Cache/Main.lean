@@ -110,8 +110,9 @@ Valid arguments are:
 * MATHLIB_CACHE_GET_URL   Download from this single URL as a flat namespace.
                           Allows third parties to use their own cache endpoint.
                           An empty value means unset.
-* MATHLIB_USE_LAKE_CACHE  `1` or `true` selects --lake-cache for get, get! and
-                          put.
+* MATHLIB_USE_LAKE_CACHE  `1` or `true` selects --lake-cache for get and get!.
+                          get- fails unless --lake-cache=false is given.
+                          Uploads and other commands are unaffected.
 * MATHLIB_LAKE_CACHE_GET_URL
                           The download root of --lake-cache (default:
                           https://lakecache.mathlib.org).

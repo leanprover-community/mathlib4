@@ -128,7 +128,7 @@ lake exe cache get --cache-from=master,forks
 |----------------------------------|------------------------------------|-------------------------------------------------|
 | `MATHLIB_CACHE_DIR`              | Directory for cached `.ltar` files | `$XDG_CACHE_HOME/mathlib` or `~/.cache/mathlib` |
 | `MATHLIB_CACHE_GET_URL`          | Download from this single URL as a flat namespace (see [Operating an external cache](#operating-an-external-cache)) | unset |
-| `MATHLIB_USE_LAKE_CACHE`         | `1` or `true` selects `--lake-cache` for `get`, `get!` and `put` | unset |
+| `MATHLIB_USE_LAKE_CACHE`         | `1` or `true` selects `--lake-cache` for `get` and `get!`; `get-` fails. Uploads and other commands are unaffected. | unset |
 | `MATHLIB_LAKE_CACHE_GET_URL`     | The download root of `get --lake-cache` | `https://lakecache.mathlib.org` |
 
 An empty value means unset. The upload variables are internal to mathlib CI;
@@ -143,15 +143,38 @@ lake exe cache get --lake-cache
 lake build
 ```
 
-Lake's cache holds the builds of master commits, which mathlib CI publishes to `https://lakecache.mathlib.org`. For any other commit, such as a pull request branch, use `lake exe cache get` without `--lake-cache`.
+Lake's cache holds the builds of master commits, which mathlib CI publishes to `https://lakecache.mathlib.org`. For any other commit, such as a pull request branch, use `lake exe cache get --lake-cache=false`, which also overrides `MATHLIB_USE_LAKE_CACHE`.
 
 - `--scope=REF` selects the mathlib commit. The default is the revision of mathlib that your `lake-manifest.json` pins, or the `HEAD` commit of a mathlib checkout. The revisions of the dependencies come from the manifest of the mathlib checkout, so `REF` should be the checked-out commit, or a commit with the same manifest. In a project that requires mathlib, `REF` should be a full commit SHA, because the branches in Lake's copy of mathlib can be out of date.
 - With module or file arguments, such as `lake exe cache get --lake-cache MyProject.Basic`, the command writes only the mappings. `lake build MyProject.Basic` then downloads the artifacts that it needs, one at a time. For a whole build, the command without arguments is faster.
 - `get! --lake-cache` downloads the revision files and the artifacts again.
-- `MATHLIB_USE_LAKE_CACHE=1` selects `--lake-cache`, also in the `lake update` hook of mathlib. `--lake-cache=false` overrides the variable for one command.
+- `MATHLIB_USE_LAKE_CACHE=1` selects `--lake-cache` for `get` and `get!`, also in the `lake update` hook of mathlib. It makes `get-` fail because Lake's cache does not support that command. `--lake-cache=false` overrides the variable for one command. Uploads require an explicit `--lake-cache`; the variable does not affect them.
+- `query` always checks the legacy cache, even when `MATHLIB_USE_LAKE_CACHE` is set. Its result does not establish whether Lake's cache has that commit.
 - Run the command through `lake exe`, which sets `LAKE_CACHE_DIR` to the Lake cache of the workspace. Under elan, this cache is a directory of the toolchain.
 - The command warns if your workspace pins a package of mathlib's manifest at another revision, or takes it from a local directory. Lake then builds that package and every package that imports it, mathlib included, from source.
 - The command fails if the cache has no revision file of mathlib for the commit. If a dependency has no revision file, the command warns and Lake builds that dependency from source.
+
+### Custom download endpoints
+
+`MATHLIB_LAKE_CACHE_GET_URL` changes the endpoint used by `lake exe cache get --lake-cache`.
+It does not change the `mathlib-lakecache` service that later `lake build` commands use.
+For example, after `get --lake-cache MyProject.Basic`, `lake build MyProject.Basic`
+still downloads artifacts from `https://lakecache.mathlib.org` by default.
+
+To use the same custom endpoint for those downloads, override the service in
+`~/.lake/config.toml`, or in a file selected by `LAKE_CONFIG`:
+
+```toml
+[[cache.service]]
+name = "mathlib-lakecache"
+type = "s3"
+artifactEndpoint = "https://example.invalid/cache/artifacts"
+revisionEndpoint = "https://example.invalid/cache/revisions"
+```
+
+Replace `https://example.invalid/cache` with the root used by `MATHLIB_LAKE_CACHE_GET_URL`.
+Lake requires both endpoint fields in this configuration. Trust this endpoint as you
+would trust a cache publisher; see [the security notes](./SECURITY.md#lakes-cache).
 
 ### Layout
 
