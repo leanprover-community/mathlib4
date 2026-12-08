@@ -642,7 +642,8 @@ theorem eqOn_quadrant_IV (hdf : DiffContOnCl ℂ f (Ioi 0 ×ℂ Iio 0))
 * `f x → 0` as `x : ℝ` tends to infinity.
 
 Then `‖f z‖` is bounded from above by the same constant on the closed right half-plane.
-See also `PhragmenLindelof.right_half_plane_of_bounded_on_real` for a stronger version. -/
+See also `PhragmenLindelof.right_half_plane_of_bounded_on_real` for a stronger version.
+-/
 theorem right_half_plane_of_tendsto_zero_on_real (hd : DiffContOnCl ℂ f {z | 0 < z.re})
     (hexp : ∃ c < (2 : ℝ), ∃ B,
       f =O[cobounded ℂ ⊓ 𝓟 {z | 0 < z.re}] fun z => expR (B * ‖z‖ ^ c))
@@ -713,7 +714,8 @@ theorem right_half_plane_of_tendsto_zero_on_real (hd : DiffContOnCl ℂ f {z | 0
 * `‖f x‖` is bounded from above by a constant for large real values of `x`.
 
 Then `‖f z‖` is bounded from above by `C` on the closed right half-plane.
-See also `PhragmenLindelof.right_half_plane_of_tendsto_zero_on_real` for a weaker version. -/
+See also `PhragmenLindelof.right_half_plane_of_tendsto_zero_on_real` for a weaker version.
+-/
 theorem right_half_plane_of_bounded_on_real (hd : DiffContOnCl ℂ f {z | 0 < z.re})
     (hexp : ∃ c < (2 : ℝ), ∃ B,
       f =O[cobounded ℂ ⊓ 𝓟 {z | 0 < z.re}] fun z => expR (B * ‖z‖ ^ c))
@@ -755,7 +757,8 @@ theorem right_half_plane_of_bounded_on_real (hd : DiffContOnCl ℂ f {z | 0 < z.
 * `f x`, `x : ℝ`, tends to zero superexponentially fast as `x → ∞`:
   for any natural `n`, `exp (n * x) * ‖f x‖` tends to zero as `x → ∞`.
 
-Then `f` is equal to zero on the closed right half-plane. -/
+Then `f` is equal to zero on the closed right half-plane.
+-/
 theorem eq_zero_on_right_half_plane_of_superexponential_decay (hd : DiffContOnCl ℂ f {z | 0 < z.re})
     (hexp : ∃ c < (2 : ℝ), ∃ B,
       f =O[cobounded ℂ ⊓ 𝓟 {z | 0 < z.re}] fun z => expR (B * ‖z‖ ^ c))
@@ -809,7 +812,8 @@ that
 * `f x - g x`, `x : ℝ`, tends to zero superexponentially fast as `x → ∞`:
   for any natural `n`, `exp (n * x) * ‖f x - g x‖` tends to zero as `x → ∞`.
 
-Then `f` is equal to `g` on the closed right half-plane. -/
+Then `f` is equal to `g` on the closed right half-plane.
+-/
 theorem eqOn_right_half_plane_of_superexponential_decay {g : ℂ → E}
     (hfd : DiffContOnCl ℂ f {z | 0 < z.re}) (hgd : DiffContOnCl ℂ g {z | 0 < z.re})
     (hfexp : ∃ c < (2 : ℝ), ∃ B,

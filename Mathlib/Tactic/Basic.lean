@@ -39,12 +39,14 @@ and merely warns that it has been renamed to `variable` in Lean 4. -/
     elabVariable (← `(variable%$pos $binders*))
   | _ => throwUnsupportedSyntax
 
-/-- Given two arrays of `FVarId`s, one from an old local context and the other from a new local
+/--
+Given two arrays of `FVarId`s, one from an old local context and the other from a new local
 context, pushes `FVarAliasInfo`s into the info tree for corresponding pairs of `FVarId`s.
 Recall that variables linked this way should be considered to be semantically identical.
 
 The effect of this is, for example, the unused variable linter will see that variables
-from the first array are used if corresponding variables in the second array are used. -/
+from the first array are used if corresponding variables in the second array are used.
+-/
 def pushFVarAliasInfo {m : Type → Type} [Monad m] [MonadInfoTree m]
     (oldFVars newFVars : Array FVarId) (newLCtx : LocalContext) : m Unit := do
   for old in oldFVars, new in newFVars do

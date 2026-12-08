@@ -303,7 +303,8 @@ lemma hom_inv_apply {R S : RingCat} (e : R ≅ S) (s : S) : e.hom (e.inv s) = s 
 instance : Inhabited RingCat :=
   ⟨of PUnit⟩
 
-/-- This unification hint helps with problems of the form `(forget ?C).obj R =?= carrier R'`.
+/--
+This unification hint helps with problems of the form `(forget ?C).obj R =?= carrier R'`.
 
 An example where this is needed is in applying
 `PresheafOfModules.Sheafify.app_eq_of_isLocallyInjective`.
@@ -633,7 +634,8 @@ lemma hom_inv_apply {R S : CommRingCat} (e : R ≅ S) (s : S) : e.hom (e.inv s) 
 instance : Inhabited CommRingCat :=
   ⟨of PUnit⟩
 
-/-- This unification hint helps with problems of the form `(forget ?C).obj R =?= carrier R'`.
+/--
+This unification hint helps with problems of the form `(forget ?C).obj R =?= carrier R'`.
 
 An example where this is needed is in applying `TopCat.Presheaf.restrictOpen` to commutative rings.
 -/

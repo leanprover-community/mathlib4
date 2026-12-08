@@ -153,11 +153,13 @@ inductive TheoremForm where
 instance : ToString TheoremForm :=
   ⟨fun x => match x with | .uncurried => "simple" | .comp => "compositional"⟩
 
-/-- Gives the theorem form using the result of `FunctionData.decomposition`.
+/--
+Gives the theorem form using the result of `FunctionData.decomposition`.
 
 Note that this returns `TheoremForm.comp` even when the decomposition failed (usually due to
 dependent types). This means that the theorem will be applied directly without trying to write the
-goal as a composition. -/
+goal as a composition.
+-/
 def DecompositionResult.toTheoremForm : DecompositionResult → TheoremForm
 | .uncurried => .uncurried
 | _ => .comp
@@ -239,10 +241,12 @@ initialize transitionTheoremsExt : GeneralTheoremsExt ←
         RefinedDiscrTree.insert thms key (entry, e)) d.theorems}
   }
 
-/-- Get transition theorems applicable to `e`.
+/--
+Get transition theorems applicable to `e`.
 
 For example calling on `e` equal to `Continuous f` might return theorems implying continuity
-from linearity over finite-dimensional spaces or differentiability. -/
+from linearity over finite-dimensional spaces or differentiability.
+-/
 def getTransitionTheorems (e : Expr) : FunPropM (Array GeneralTheorem) := do
   let thms := (← get).transitionTheorems.theorems
   let (candidates, thms) ← withConfig (fun cfg => { cfg with iota := false, zeta := false }) <|
@@ -263,7 +267,8 @@ initialize morTheoremsExt : GeneralTheoremsExt ←
 /-- Get morphism theorems applicable to `e`.
 
 For example calling on `e` equal to `Continuous f` for `f : X→L[ℝ] Y` would return theorem
-inferring continuity from the bundled morphism. -/
+inferring continuity from the bundled morphism.
+-/
 def getMorphismTheorems (e : Expr) : FunPropM (Array GeneralTheorem) := do
   let thms := (← get).morTheorems.theorems
   let (candidates, thms) ← withConfig (fun cfg => { cfg with iota := false, zeta := false }) <|

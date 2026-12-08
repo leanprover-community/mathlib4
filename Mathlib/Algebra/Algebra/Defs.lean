@@ -87,7 +87,8 @@ assert_not_exists Field Finset Module.End
 
 universe u v w u₁ v₁
 
-/-- An associative unital `R`-algebra is a semiring `A` equipped with a map into its center `R → A`.
+/--
+An associative unital `R`-algebra is a semiring `A` equipped with a map into its center `R → A`.
 
 See the implementation notes in this file for discussion of the details of this definition.
 -/
@@ -421,10 +422,12 @@ theorem algebraMap.smul' [Monoid A] [MulDistribMulAction A C] [SMulDistribClass 
 end algebraMap
 
 attribute [local instance] IsUnital.toSemiring in
-/-- A unital non-unital algebra is an algebra.
+/--
+A unital non-unital algebra is an algebra.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 noncomputable abbrev IsUnital.toAlgebra {R A : Type*} [CommSemiring R] [NonUnitalSemiring A]
     [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] [IsUnital A] : Algebra R A :=
   .ofModule smul_mul_assoc mul_smul_comm

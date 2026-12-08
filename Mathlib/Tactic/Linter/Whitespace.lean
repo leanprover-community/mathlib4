@@ -282,7 +282,8 @@ def getUnlintedRanges (a : Array SyntaxNodeKind) :
       curr
   | curr, _ => curr
 
-/-- Given a `HashSet` of `Lean.Syntax.Range`s `rgs` and a further `Lean.Syntax.Range` `rg`,
+/--
+Given a `HashSet` of `Lean.Syntax.Range`s `rgs` and a further `Lean.Syntax.Range` `rg`,
 `isOutside rgs rg` returns `false` if and only if `rgs` contains a range that completely contains
 `rg`.
 
@@ -291,7 +292,8 @@ The linter uses this to figure out which nodes should be ignored.
 def isOutside (rgs : Std.HashSet Lean.Syntax.Range) (rg : Lean.Syntax.Range) : Bool :=
   rgs.all fun {start := a, stop := b} ↦ !(a ≤ rg.start && rg.stop ≤ b)
 
-/-- `mkWindow orig start ctx` extracts from `orig` a string that starts at the first
+/--
+`mkWindow orig start ctx` extracts from `orig` a string that starts at the first
 non-whitespace character before `start`, then expands to cover `ctx` more characters
 and continues still until the first non-whitespace character.
 

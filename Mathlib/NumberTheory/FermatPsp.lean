@@ -113,7 +113,8 @@ theorem probablePrime_iff_modEq (n : ℕ) {b : ℕ} (h : 1 ≤ b) :
   · intro h₁
     exact mod_cast Nat.ModEq.dvd h₁
 
-/-- If `n` is a Fermat pseudoprime to base `b`, then `n` is coprime with `b`, assuming that `b` is
+/--
+If `n` is a Fermat pseudoprime to base `b`, then `n` is coprime with `b`, assuming that `b` is
 positive.
 
 This lemma is a small wrapper based on `coprime_of_probablePrime`
@@ -175,7 +176,8 @@ private theorem bp_helper {b p : ℕ} (hb : 0 < b) (hp : 1 ≤ p) :
 
 end HelperLemmas
 
-/-- Given a prime `p` which does not divide `b * (b ^ 2 - 1)`, we can produce a number `n` which is
+/--
+Given a prime `p` which does not divide `b * (b ^ 2 - 1)`, we can produce a number `n` which is
 larger than `p` and pseudoprime to base `b`. We do this by defining
 `n = ((b ^ p - 1) / (b - 1)) * ((b ^ p + 1) / (b + 1))`
 

@@ -124,10 +124,12 @@ theorem val_one (n : ℕ) : (1 : AdicCompletion I R).val n = 1 :=
 theorem val_mul (n : ℕ) (x y : AdicCompletion I R) : (x * y).val n = x.val n * y.val n :=
   rfl
 
-/-- The canonical algebra map from the adic completion to `R ⧸ I ^ n`.
+/--
+The canonical algebra map from the adic completion to `R ⧸ I ^ n`.
 
 This is `AdicCompletion.eval` postcomposed with the algebra isomorphism
-`R ⧸ (I ^ n • ⊤) ≃ₐ[R] R ⧸ I ^ n`. -/
+`R ⧸ (I ^ n • ⊤) ≃ₐ[R] R ⧸ I ^ n`.
+-/
 def evalₐ (n : ℕ) : AdicCompletion I R →ₐ[R] R ⧸ I ^ n :=
   have h : (I ^ n • ⊤ : Ideal R) = I ^ n := by ext x; simp
   AlgHom.comp

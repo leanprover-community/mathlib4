@@ -415,7 +415,8 @@ def map (m : α → β) (f : Filter α) : Filter β where
 def Tendsto (f : α → β) (l₁ : Filter α) (l₂ : Filter β) :=
   l₁.map f ≤ l₂
 
-/-- The inverse map of a filter. A set `s` belongs to `Filter.comap m f` if either of the following
+/--
+The inverse map of a filter. A set `s` belongs to `Filter.comap m f` if either of the following
 equivalent conditions hold.
 
 1. There exists a set `t ∈ f` such that `m ⁻¹' t ⊆ s`. This is used as a definition.
@@ -446,10 +447,12 @@ theorem prod_eq_inf (f : Filter α) (g : Filter β) : f ×ˢ g = f.comap Prod.fs
 def pi {ι : Type*} {α : ι → Type*} (f : ∀ i, Filter (α i)) : Filter (∀ i, α i) :=
   ⨅ i, comap (Function.eval i) (f i)
 
-/-- The monadic bind operation on filter is defined the usual way in terms of `map` and `join`.
+/--
+The monadic bind operation on filter is defined the usual way in terms of `map` and `join`.
 
 Unfortunately, this `bind` does not result in the expected applicative. See `Filter.seq` for the
-applicative instance. -/
+applicative instance.
+-/
 def bind (f : Filter α) (m : α → Filter β) : Filter β :=
   join (map m f)
 

@@ -271,10 +271,12 @@ theorem nontrivial_iff_nontrivialTopology [T0Space X] : Nontrivial X ↔ Nontriv
   rw [← not_subsingleton_iff_nontrivial, ← not_indiscrete_iff, not_iff_not]
   exact subsingleton_iff_indiscreteTopology
 
-/-- A topological space is called an R₀ space, if `Specializes` relation is symmetric.
+/--
+A topological space is called an R₀ space, if `Specializes` relation is symmetric.
 
 In other words, given two points `x y : X`,
-if every neighborhood of `y` contains `x`, then every neighborhood of `x` contains `y`. -/
+if every neighborhood of `y` contains `x`, then every neighborhood of `x` contains `y`.
+-/
 @[mk_iff]
 class R0Space (X : Type u) [TopologicalSpace X] : Prop where
   /-- In an R₀ space, the `Specializes` relation is symmetric. -/
@@ -982,9 +984,11 @@ theorem r1_separation {x y : X} (h : ¬Inseparable x y) :
   obtain ⟨u, ⟨hxu, hu⟩, v, ⟨hyv, hv⟩, huv⟩ := h
   exact ⟨u, v, hu, hv, hxu, hyv, huv⟩
 
-/-- Limits are unique up to separability.
+/--
+Limits are unique up to separability.
 
-A weaker version of `tendsto_nhds_unique` for `R1Space`. -/
+A weaker version of `tendsto_nhds_unique` for `R1Space`.
+-/
 theorem tendsto_nhds_unique_inseparable {f : Y → X} {l : Filter Y} {a b : X} [NeBot l]
     (ha : Tendsto f l (𝓝 a)) (hb : Tendsto f l (𝓝 b)) : Inseparable a b :=
   .of_nhds_neBot <| neBot_of_le <| le_inf ha hb

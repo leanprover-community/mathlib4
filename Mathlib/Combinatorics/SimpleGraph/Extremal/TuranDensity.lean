@@ -156,14 +156,16 @@ theorem eventually_isContained_of_card_edgeFinset (H : SimpleGraph W) {ε : ℝ}
   · exact antitoneOn_extremalNumber_div_choose_two H hm (hm.trans hn) hn
 
 open scoped Classical in
-/-- The edge density of `H`-free simple graphs on `turanDensityConst H ε` vertices
+/--
+The edge density of `H`-free simple graphs on `turanDensityConst H ε` vertices
 is at most `turanDensity H + ε`.
 
 Contrapositively, `turanDensity H + ε` is the density at which `H` is always contained in simple
 graphs on `turanDensityConst H ε` vertices.
 
 Note that this value is only defined for positive `ε` and `turanDensityConst H ε = 0` for non
-positive `ε`. -/
+positive `ε`.
+-/
 noncomputable abbrev turanDensityConst (H : SimpleGraph W) (ε : ℝ) :=
   if h : ε > 0 then
     Nat.find <| eventually_atTop.mp <| eventually_isContained_of_card_edgeFinset H h

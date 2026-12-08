@@ -212,11 +212,13 @@ theorem mulActionHom_singleton_bijective :
 
 variable {α}
 
-/-- The action of `Equiv.Perm α` on `Set.powersetCard α n` is preprimitive
+/--
+The action of `Equiv.Perm α` on `Set.powersetCard α n` is preprimitive
 provided `0 < n < Nat.card α` and `Nat.card α ≠ 2 * n`.
 
 This is a consequence that the stabilizer of such a combination
-is a maximal subgroup. -/
+is a maximal subgroup.
+-/
 theorem isPreprimitive_perm {n : ℕ} (hn₀ : n ≠ 0) (hn : n < Nat.card α)
     (hα : Nat.card α ≠ 2 * n) :
     IsPreprimitive (Perm α) (powersetCard α n) := by
@@ -243,11 +245,13 @@ theorem isPreprimitive_perm {n : ℕ} (hn₀ : n ≠ 0) (hn : n < Nat.card α)
   · rwa [ncard_eq]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- If `3 ≤ Nat.card α`, then `alternatingGroup α` acts transitively on `Set.powersetCard α n`.
+/--
+If `3 ≤ Nat.card α`, then `alternatingGroup α` acts transitively on `Set.powersetCard α n`.
 
 If `Nat.card α ≤ 2`, then `alternatingGroup α` is trivial, and
 the result only holds in the trivial case where `powersetCard α n` is a subsingleton,
-that is, when `n = 0` or `Nat.card α ≤ n`. -/
+that is, when `n = 0` or `Nat.card α ≤ n`.
+-/
 theorem isPretransitive_alternatingGroup [Fintype α] (hα : 3 ≤ Nat.card α) :
     IsPretransitive (alternatingGroup α) (powersetCard α n) := by
   wlog! hn : 2 * n ≤ Nat.card α

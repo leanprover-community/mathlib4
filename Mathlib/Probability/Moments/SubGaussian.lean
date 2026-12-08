@@ -540,7 +540,8 @@ This implies in particular that `X` has expectation 0.
 
 The actual definition uses `Kernel.HasSubgaussianMGF`: `HasCondSubgaussianMGF` is defined as
 sub-Gaussian with respect to the conditional expectation kernel for `m` and the restriction of `μ`
-to the sigma-algebra `m`. -/
+to the sigma-algebra `m`.
+-/
 def HasCondSubgaussianMGF (X : Ω → ℝ) (c : ℝ≥0)
     (μ : Measure Ω := by volume_tac) [IsFiniteMeasure μ] : Prop :=
   Kernel.HasSubgaussianMGF X c (condExpKernel μ m) (μ.trim hm)
@@ -597,7 +598,8 @@ This implies in particular that `X` has expectation 0.
 This is equivalent to `Kernel.HasSubgaussianMGF X c (Kernel.const Unit μ) (Measure.dirac ())`,
 as proved in `HasSubgaussianMGF_iff_kernel`.
 Properties about sub-Gaussian moment-generating functions should be proved first for
-`Kernel.HasSubgaussianMGF` when possible. -/
+`Kernel.HasSubgaussianMGF` when possible.
+-/
 structure HasSubgaussianMGF (X : Ω → ℝ) (c : ℝ≥0) (μ : Measure Ω := by volume_tac) : Prop where
   integrable_exp_mul : ∀ t : ℝ, Integrable (fun ω ↦ exp (t * X ω)) μ
   mgf_le : ∀ t : ℝ, mgf X μ t ≤ exp (c * t ^ 2 / 2)
@@ -865,12 +867,14 @@ section Martingale
 
 variable [StandardBorelSpace Ω]
 
-/-- If `X` is sub-Gaussian with parameter `cX` with respect to the restriction of `μ` to
+/--
+If `X` is sub-Gaussian with parameter `cX` with respect to the restriction of `μ` to
 a sub-sigma-algebra `m` and `Y` is conditionally sub-Gaussian with parameter `cY` with respect to
 `m` and `μ` then `X + Y` is sub-Gaussian with parameter `cX + cY` with respect to `μ`.
 
 `HasSubgaussianMGF X cX (μ.trim hm)` can be obtained from `HasSubgaussianMGF X cX μ` if `X` is
-`m`-measurable. See `HasSubgaussianMGF.trim`. -/
+`m`-measurable. See `HasSubgaussianMGF.trim`.
+-/
 lemma HasSubgaussianMGF.add_of_hasCondSubgaussianMGF [IsFiniteMeasure μ]
     {Y : Ω → ℝ} {cX cY : ℝ≥0} (hm : m ≤ mΩ)
     (hX : HasSubgaussianMGF X cX (μ.trim hm)) (hY : HasCondSubgaussianMGF m hm Y cY μ) :

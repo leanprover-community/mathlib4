@@ -51,11 +51,13 @@ universe u v
 
 namespace SimpleGraph
 
-/-- A subgraph of a `SimpleGraph` is a subset of vertices along with a restriction of the adjacency
+/--
+A subgraph of a `SimpleGraph` is a subset of vertices along with a restriction of the adjacency
 relation that is symmetric and is supported by the vertex subset.  They also form a bounded lattice.
 
 Thinking of `V → V → Prop` as `Set (V × V)`, a set of darts (i.e., half-edges), then
-`Subgraph.adj_sub` is that the darts of a subgraph are a subset of the darts of `G`. -/
+`Subgraph.adj_sub` is that the darts of a subgraph are a subset of the darts of `G`.
+-/
 @[ext]
 structure Subgraph {V : Type u} (G : SimpleGraph V) where
   /-- Vertices of the subgraph -/
@@ -799,9 +801,11 @@ instance finiteAt {G' : Subgraph G} (v : G'.verts) [DecidableRel G'.Adj]
     [Fintype (G.neighborSet v)] : Fintype (G'.neighborSet v) :=
   Set.fintypeSubset (G.neighborSet v) (G'.neighborSet_subset v)
 
-/-- If a subgraph is locally finite at a vertex, then so are subgraphs of that subgraph.
+/--
+If a subgraph is locally finite at a vertex, then so are subgraphs of that subgraph.
 
-This is not an instance because `G''` cannot be inferred. -/
+This is not an instance because `G''` cannot be inferred.
+-/
 @[instance_reducible]
 def finiteAtOfSubgraph {G' G'' : Subgraph G} [DecidableRel G'.Adj] (h : G' ≤ G'') (v : G'.verts)
     [Fintype (G''.neighborSet v)] : Fintype (G'.neighborSet v) :=

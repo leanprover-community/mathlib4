@@ -148,7 +148,8 @@ hf.fst g                              g
     |                                 |
     v                                 v
     X -------------- f -------------> Y
-``` -/
+```
+-/
 noncomputable abbrev fst : F.obj (hf.pullback g) ⟶ X :=
   (hf g).choose_spec.choose_spec.choose
 

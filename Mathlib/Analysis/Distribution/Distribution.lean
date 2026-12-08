@@ -158,10 +158,12 @@ variable
 
 -- TODO: def or abbrev?
 variable (Ω F n) in
-/-- `𝓓'^{n}(Ω, F) = Distribution Ω F n` is the space of `F`-valued distributions on `Ω` with
+/--
+`𝓓'^{n}(Ω, F) = Distribution Ω F n` is the space of `F`-valued distributions on `Ω` with
 order at most `n`.
 
-In most cases you want to use the space `𝓓'(Ω, F) = Distribution Ω F ⊤`. -/
+In most cases you want to use the space `𝓓'(Ω, F) = Distribution Ω F ⊤`.
+-/
 abbrev Distribution := 𝓓^{n}(Ω, ℝ) →L_c[ℝ] F
 
 /-- We denote `𝓓'^{n}(Ω, F)` the space of `F`-valued distributions on `Ω` with order at most
@@ -223,14 +225,16 @@ section LineDerivCLM
 -- TODO: generalize this section to `𝕜` linearity
 -- by generalizing `ContinuousLinearMap.precompCompactConvergenceCLM`
 
-/-- `lineDerivCLM 𝕜 v` is the continuous `𝕜`-linear-map sending a distribution
+/--
+`lineDerivCLM 𝕜 v` is the continuous `𝕜`-linear-map sending a distribution
 `T : 𝓓'^{k}_{K}(E, F)` to its derivative along the vector `v`, which is a
 distribution in `𝓓^{n}_{K}(E, F)`. Because differentiating increases the order, this only makes
 sense if `k + 1 ≤ n`, otherwise we define it as the zero map.
 
 The parameters `n` and `k` are implicit as they can often be inferred from context, or
 specified by a type ascription. For `n = k = ⊤`, we also provide instances of the `LineDeriv`
-notation typeclass. -/
+notation typeclass.
+-/
 noncomputable def lineDerivCLM (v : E) :
     𝓓'^{k}(Ω, F) →L[ℝ] 𝓓'^{n}(Ω, F) :=
   - (TestFunction.lineDerivCLM ℝ v).precompCompactConvergenceCLM _

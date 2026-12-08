@@ -740,16 +740,20 @@ theorem List.toFinset_map [DecidableEq α] [DecidableEq β] (f : α → β) (l :
 
 namespace Equiv
 
-/-- A `Finset` is bijective to its image under an equivalence.
+/--
+A `Finset` is bijective to its image under an equivalence.
 
-See `Equiv.image` for the `Set` version. -/
+See `Equiv.image` for the `Set` version.
+-/
 @[simps!] def imageFinset [DecidableEq β] (e : α ≃ β) (s : Finset α) :
     s ≃ s.image e :=
   e.subtypeEquiv <| by simp
 
-/-- If `α` is equivalent to `β`, then `Finset α` is equivalent to `Finset β`.
+/--
+If `α` is equivalent to `β`, then `Finset α` is equivalent to `Finset β`.
 
-See also `Equiv.setCongr`. -/
+See also `Equiv.setCongr`.
+-/
 def finsetCongr (e : α ≃ β) : Finset α ≃ Finset β where
   toFun s := s.map e.toEmbedding
   invFun s := s.map e.symm.toEmbedding
@@ -807,9 +811,11 @@ end Equiv
 namespace Finset
 variable {s t u : Finset α}
 
-/-- The subtypes corresponding to equal finsets are equivalent.
+/--
+The subtypes corresponding to equal finsets are equivalent.
 
-See also `Set.equivOfEq`. -/
+See also `Set.equivOfEq`.
+-/
 @[simps!] def equivOfEq (h : s = t) : s ≃ t := .subtypeEquivProp <| by simp [h]
 
 @[simp] lemma equivOfEq_refl : equivOfEq (s := s) rfl = .refl _ := rfl

@@ -91,7 +91,8 @@ universe w v₁ v₂ v₃ u₁ u₂ u₃
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 
 set_option linter.translate.warnInvalid false in
-/-- `F ⊣ G` represents the data of an adjunction between two functors
+/--
+`F ⊣ G` represents the data of an adjunction between two functors
 `F : C ⥤ D` and `G : D ⥤ C`. `F` is the left adjoint and `G` is the right adjoint.
 
 We use the unit-counit definition of an adjunction. There is a constructor `Adjunction.mk'`
@@ -103,7 +104,8 @@ There is also a constructor `Adjunction.mkOfHomEquiv` which constructs an adjunc
 hom set equivalence.
 
 To construct adjoints to a given functor, there are constructors `leftAdjointOfEquiv` and
-`adjunctionOfEquivLeft` (as well as their duals). -/
+`adjunctionOfEquivLeft` (as well as their duals).
+-/
 @[stacks 0037, to_dual self (reorder := C D, 2 4, F G)]
 structure Adjunction (F : C ⥤ D) (G : D ⥤ C) where
   /-- The unit of an adjunction -/

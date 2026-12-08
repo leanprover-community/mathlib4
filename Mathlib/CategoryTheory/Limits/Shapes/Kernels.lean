@@ -712,7 +712,8 @@ end MonoFactorisation
 
 section HasImage
 
-/-- The cokernel of the image inclusion of a morphism `f` is isomorphic to the cokernel of `f`.
+/--
+The cokernel of the image inclusion of a morphism `f` is isomorphic to the cokernel of `f`.
 
 (This result requires that the factorisation through the image is an epimorphism.
 This holds in any category with equalizers.)

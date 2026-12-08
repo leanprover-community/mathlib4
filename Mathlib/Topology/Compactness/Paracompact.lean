@@ -138,12 +138,14 @@ theorem Topology.IsClosedEmbedding.paracompactSpace [ParacompactSpace Y] {e : X 
 theorem Homeomorph.paracompactSpace_iff (e : X ≃ₜ Y) : ParacompactSpace X ↔ ParacompactSpace Y :=
   ⟨fun _ ↦ e.symm.isClosedEmbedding.paracompactSpace, fun _ ↦ e.isClosedEmbedding.paracompactSpace⟩
 
-/-- The product of a compact space and a paracompact space is a paracompact space. The formalization
+/--
+The product of a compact space and a paracompact space is a paracompact space. The formalization
 is based on https://dantopology.wordpress.com/2009/10/24/compact-x-paracompact-is-paracompact/
 with some minor modifications.
 
 This version assumes that `X` in `X × Y` is compact and `Y` is paracompact, see next lemma for the
-other case. -/
+other case.
+-/
 instance (priority := 200) [CompactSpace X] [ParacompactSpace Y] : ParacompactSpace (X × Y) where
   locallyFinite_refinement α s ho hu := by
     have : ∀ (x : X) (y : Y), ∃ (a : α) (U : Set X) (V : Set Y),
@@ -183,7 +185,8 @@ instance (priority := 100) paracompact_of_compact [CompactSpace X] : Paracompact
     fun t ↦ ⟨t, Subset.rfl⟩⟩
   simpa only [iUnion_coe_set, ← univ_subset_iff]
 
-/-- Let `X` be a locally compact sigma compact Hausdorff topological space, let `s` be a closed set
+/--
+Let `X` be a locally compact sigma compact Hausdorff topological space, let `s` be a closed set
 in `X`. Suppose that for each `x ∈ s` the sets `B x : ι x → Set X` with the predicate
 `p x : ι x → Prop` form a basis of the filter `𝓝 x`. Then there exists a locally finite covering
 `fun i ↦ B (c i) (r i)` of `s` such that all “centers” `c i` belong to `s` and each `r i` satisfies
@@ -250,7 +253,8 @@ theorem refinement_of_locallyCompact_sigmaCompact_of_nhds_basis_set [WeaklyLocal
     contrapose! this with hnk
     exact K.subset hnk (interior_subset hxK)
 
-/-- Let `X` be a locally compact sigma compact Hausdorff topological space. Suppose that for each
+/--
+Let `X` be a locally compact sigma compact Hausdorff topological space. Suppose that for each
 `x` the sets `B x : ι x → Set X` with the predicate `p x : ι x → Prop` form a basis of the filter
 `𝓝 x`. Then there exists a locally finite covering `fun i ↦ B (c i) (r i)` of `X` such that each
 `r i` satisfies `p (c i)`.

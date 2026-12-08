@@ -68,10 +68,12 @@ namespace NNReal
 
 instance : Coe ℝ≥0 ℝ := ⟨toReal⟩
 
-/-- Constructor of ℝ≥0 from a nonnegative real number.
+/--
+Constructor of ℝ≥0 from a nonnegative real number.
 
 Important: You should use `NNReal.mk` instead of the anonymous constructor `⟨_, _⟩` to avoid abuse
-of the definitional equality between `ℝ≥0` and `{ r : ℝ // 0 ≤ r }`. -/
+of the definitional equality between `ℝ≥0` and `{ r : ℝ // 0 ≤ r }`.
+-/
 protected def mk (x : ℝ) (hx : 0 ≤ x) : ℝ≥0 := ⟨x, hx⟩
 
 instance : Zero ℝ≥0 := ⟨.mk 0 le_rfl⟩
@@ -240,9 +242,11 @@ variable {r r₁ r₂ : ℝ≥0} {x y : ℝ}
 
 example : CommSemiring ℝ≥0 := by infer_instance
 
-/-- Coercion `ℝ≥0 → ℝ` as a `RingHom`.
+/--
+Coercion `ℝ≥0 → ℝ` as a `RingHom`.
 
-TODO: what if we define `Coe ℝ≥0 ℝ` using this function? -/
+TODO: what if we define `Coe ℝ≥0 ℝ` using this function?
+-/
 def toRealHom : ℝ≥0 →+* ℝ where
   toFun := (↑)
   map_one' := NNReal.coe_one

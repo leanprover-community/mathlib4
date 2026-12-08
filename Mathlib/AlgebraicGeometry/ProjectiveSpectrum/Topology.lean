@@ -61,13 +61,15 @@ namespace ProjectiveSpectrum
 
 instance (x : ProjectiveSpectrum 𝒜) : Ideal.IsPrime x.asHomogeneousIdeal.toIdeal := x.isPrime
 
-/-- The zero locus of a set `s` of elements of a commutative ring `A` is the set of all relevant
+/--
+The zero locus of a set `s` of elements of a commutative ring `A` is the set of all relevant
 homogeneous prime ideals of the ring that contain the set `s`.
 
 An element `f` of `A` can be thought of as a dependent function on the projective spectrum of `𝒜`.
 At a point `x` (a homogeneous prime ideal) the function (i.e., element) `f` takes values in the
 quotient ring `A` modulo the prime ideal `x`. In this manner, `zeroLocus s` is exactly the subset
-of `ProjectiveSpectrum 𝒜` where all "functions" in `s` vanish simultaneously. -/
+of `ProjectiveSpectrum 𝒜` where all "functions" in `s` vanish simultaneously.
+-/
 def zeroLocus (s : Set A) : Set (ProjectiveSpectrum 𝒜) :=
   { x | s ⊆ x.asHomogeneousIdeal }
 
@@ -83,13 +85,15 @@ theorem zeroLocus_span (s : Set A) : zeroLocus 𝒜 (Ideal.span s) = zeroLocus �
 
 variable {𝒜}
 
-/-- The vanishing ideal of a set `t` of points of the projective spectrum of a commutative ring `R`
+/--
+The vanishing ideal of a set `t` of points of the projective spectrum of a commutative ring `R`
 is the intersection of all the relevant homogeneous prime ideals in the set `t`.
 
 An element `f` of `A` can be thought of as a dependent function on the projective spectrum of `𝒜`.
 At a point `x` (a homogeneous prime ideal) the function (i.e., element) `f` takes values in the
 quotient ring `A` modulo the prime ideal `x`. In this manner, `vanishingIdeal t` is exactly the
-ideal of `A` consisting of all "functions" that vanish on all of `t`. -/
+ideal of `A` consisting of all "functions" that vanish on all of `t`.
+-/
 def vanishingIdeal (t : Set (ProjectiveSpectrum 𝒜)) : HomogeneousIdeal 𝒜 :=
   ⨅ (x : ProjectiveSpectrum 𝒜) (_ : x ∈ t), x.asHomogeneousIdeal
 

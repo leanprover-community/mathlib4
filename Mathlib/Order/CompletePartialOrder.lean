@@ -47,7 +47,8 @@ class CompletePartialOrder (α : Type*) extends PartialOrder α, SupSet α, Orde
   /-- For each directed set `d`, `sSup d` is the least upper bound of `d`. -/
   lubOfDirected : ∀ d, DirectedOn (· ≤ ·) d → IsLUB d (sSup d)
 
-/-- Create a `CompletePartialOrder` from a `PartialOrder` and `SupSet`
+/--
+Create a `CompletePartialOrder` from a `PartialOrder` and `SupSet`
 such that for every directed set `d`, `sSup d` is the least upper bound of `d`.
 
 The bottom element is defined as `sSup ∅`.

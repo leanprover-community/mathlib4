@@ -432,7 +432,8 @@ instance : IsIso 𝒰.fromGlued :=
 
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
-/-- Given an open cover of `X`, and a morphism `𝒰.X x ⟶ Y` for each open subscheme in the cover,
+/--
+Given an open cover of `X`, and a morphism `𝒰.X x ⟶ Y` for each open subscheme in the cover,
 such that these morphisms are compatible in the intersection (pullback), we may glue the morphisms
 together into a morphism `X ⟶ Y`.
 
@@ -645,7 +646,8 @@ variable [Small.{u} J]
 local notation3:max "↓"j:arg => Equiv.symm (equivShrink _) j
 
 set_option backward.isDefEq.respectTransparency false in
-/-- (Implementation detail)
+/--
+(Implementation detail)
 The glue data associated to a locally directed diagram.
 
 One usually does not want to use this directly, and instead use the generic `colimit` API.
@@ -716,7 +718,8 @@ lemma glueDataι_naturality {i j : Shrink.{u} J} (f : ↓i ⟶ ↓j) :
   simp [← cancel_mono (Opens.ι _), V]
 
 set_option backward.isDefEq.respectTransparency.types false in
-/-- (Implementation detail)
+/--
+(Implementation detail)
 The cocone associated to a locally directed diagram.
 
 One usually does not want to use this directly, and instead use the generic `colimit` API.
@@ -729,7 +732,8 @@ def cocone : Cocone F where
       glueDataι_naturality, Functor.const_obj_obj, Functor.const_obj_map, Category.comp_id]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- (Implementation detail)
+/--
+(Implementation detail)
 The cocone associated to a locally directed diagram is a colimit.
 
 One usually does not want to use this directly, and instead use the generic `colimit` API.
@@ -754,7 +758,8 @@ def isColimit : IsColimit (cocone F) where
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
-/-- (Implementation detail)
+/--
+(Implementation detail)
 The cocone associated to a locally directed diagram is a colimit as locally ringed spaces.
 
 One usually does not want to use this directly, and instead use the generic `colimit` API.

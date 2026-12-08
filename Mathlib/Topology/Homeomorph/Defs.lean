@@ -542,7 +542,8 @@ section IsHomeomorph
 
 variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] {f : X → Y}
 
-/-- Predicate saying that `f` is a homeomorphism.
+/--
+Predicate saying that `f` is a homeomorphism.
 
 This should be used only when `f` is a concrete function whose continuous inverse is not easy to
 write down. Otherwise, `Homeomorph` should be preferred as it bundles the continuous inverse.
@@ -550,7 +551,8 @@ write down. Otherwise, `Homeomorph` should be preferred as it bundles the contin
 Having both `Homeomorph` and `IsHomeomorph` is justified by the fact that so many function
 properties are unbundled in the topology part of the library, and by the fact that a homeomorphism
 is not merely a continuous bijection, that is `IsHomeomorph f` is not equivalent to
-`Continuous f ∧ Bijective f` but to `Continuous f ∧ Bijective f ∧ IsOpenMap f`. -/
+`Continuous f ∧ Bijective f` but to `Continuous f ∧ Bijective f ∧ IsOpenMap f`.
+-/
 @[wikidata Q202906]
 structure IsHomeomorph (f : X → Y) : Prop where
   continuous : Continuous f

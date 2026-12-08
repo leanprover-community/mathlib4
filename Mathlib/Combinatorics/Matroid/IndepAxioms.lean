@@ -97,7 +97,8 @@ variable {α : Type*}
 
 section IndepMatroid
 
-/-- A matroid as defined by a ground set and an independence predicate.
+/--
+A matroid as defined by a ground set and an independence predicate.
 This definition is an implementation detail whose purpose is to organize the multiple
 different versions of the independence axioms;
 usually, terms of type `IndepMatroid` should either be directly piped into `IndepMatroid.matroid`,

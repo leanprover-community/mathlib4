@@ -59,11 +59,13 @@ section Definitions
 
 variable [TopologicalSpace β]
 
-/-- A function is `AEStronglyMeasurable` with respect to a measure `μ` if it is almost everywhere
+/--
+A function is `AEStronglyMeasurable` with respect to a measure `μ` if it is almost everywhere
 equal to the limit of a sequence of simple functions.
 
 One can specify the sigma-algebra according to which simple functions are taken using the
-`AEStronglyMeasurable[m]` notation in the `MeasureTheory` scope. -/
+`AEStronglyMeasurable[m]` notation in the `MeasureTheory` scope.
+-/
 @[fun_prop]
 def AEStronglyMeasurable [m : MeasurableSpace α] {m₀ : MeasurableSpace α} (f : α → β)
     (μ : Measure[m₀] α := by volume_tac) : Prop :=

@@ -59,7 +59,8 @@ an (in)equality and a constant `c`,
   positivity or nonnegativity of `c` where needed.
 
 This generic logic takes as a parameter the object `lems`: the four lemmas corresponding to the four
-cases. -/
+cases.
+-/
 def rescale (lems : Ineq.WithStrictness → Name) (ty : Option Expr) (p c : Term) :
     Ineq → TermElabM Expanded
   | eq => do

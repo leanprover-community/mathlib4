@@ -49,7 +49,8 @@ section
 variable [Semiring R] [AddCommMonoid M] [Module R M]
 variable (R M)
 
-/-- The rank of a module, defined as a term of type `Cardinal`.
+/--
+The rank of a module, defined as a term of type `Cardinal`.
 
 We define this as the supremum of the cardinalities of linearly independent subsets.
 The supremum may not be attained, see https://mathoverflow.net/a/263053.

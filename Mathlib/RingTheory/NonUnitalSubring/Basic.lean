@@ -741,9 +741,11 @@ variable {R : Type u} {S : Type v} [NonUnitalNonAssocRing R] [NonUnitalNonAssocR
 
 open NonUnitalSubring
 
-/-- Restriction of a ring homomorphism to its range interpreted as a `NonUnitalSubring`.
+/--
+Restriction of a ring homomorphism to its range interpreted as a `NonUnitalSubring`.
 
-This is the bundled version of `Set.rangeFactorization`. -/
+This is the bundled version of `Set.rangeFactorization`.
+-/
 def rangeRestrict (f : R →ₙ+* S) : R →ₙ+* f.range :=
   NonUnitalRingHom.codRestrict f f.range fun x => ⟨x, rfl⟩
 

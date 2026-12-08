@@ -204,7 +204,8 @@ def reorderUsing (toReorder : List α) (instructions : List (α × Bool)) : List
 
 end reorder
 
-/-- `prepareOp sum` takes an `Expr`ession as input.  It assumes that `sum` is a well-formed
+/--
+`prepareOp sum` takes an `Expr`ession as input.  It assumes that `sum` is a well-formed
 term representing a repeated application of a binary operation and that the summands are the
 last two arguments passed to the operation.
 It returns the expression consisting of the operation with all its arguments already applied,
@@ -255,7 +256,8 @@ partial def getAddends (sum : Expr) : MetaM (Array Expr) := do
     return new.foldl Array.append  #[]
   else return #[sum]
 
-/-- Recursively compute the Array of `getAddends` Arrays by recursing into the expression `sum`
+/--
+Recursively compute the Array of `getAddends` Arrays by recursing into the expression `sum`
 looking for instances of the operation `op`.
 
 Possibly returns duplicates!
@@ -351,7 +353,8 @@ def moveOperSimpCtx : MetaM Simp.Context := do
   let simpThms ← simpNames.foldlM (·.addConst ·) ({} : SimpTheorems)
   Simp.mkContext {} (simpTheorems := #[simpThms])
 
-/-- `reorderAndSimp mv op instr` takes as input an `MVarId`  `mv`, the name `op` of a binary
+/--
+`reorderAndSimp mv op instr` takes as input an `MVarId`  `mv`, the name `op` of a binary
 operation and a list of "instructions" `instr` that it passes to `permuteExpr`.
 
 * It creates a version `permuted_mv` of `mv` with subexpressions representing `op`-sums reordered
@@ -423,7 +426,8 @@ def parseArrows : TSyntax `Lean.Parser.Tactic.rwRuleSeq → TermElabM (Array (Ex
 
 initialize registerTraceClass `Tactic.move_oper
 
-/-- `move_oper op [a]` repeatedly moves `a` to the far right hand side in applications of `op`.
+/--
+`move_oper op [a]` repeatedly moves `a` to the far right hand side in applications of `op`.
 Here the constant `op` refers to a binary associative commutative operation, and `a` is any term
 (potentially with underscores).
 

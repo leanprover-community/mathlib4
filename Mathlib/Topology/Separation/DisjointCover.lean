@@ -85,7 +85,8 @@ lemma exists_open_prod_subset_of_mem_nhds_diagonal (hS : S ∈ nhdsSet (diagonal
 
 variable [CompactSpace X]
 
-/-- If `S` is any neighbourhood of the diagonal in a compact topological space `X`, then there
+/--
+If `S` is any neighbourhood of the diagonal in a compact topological space `X`, then there
 exists a finite cover of `X` by opens `U i` such that `U i ×ˢ U i ⊆ S` for all `i`.
 
 That the indexing set is a finset of `X` is an artifact of the proof; it could be any finite type.

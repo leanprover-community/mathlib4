@@ -109,7 +109,8 @@ instance (priority := low) {R : Type*} [CommRing R] [Ring.DimensionLEOne R] : Ri
 
 end Ring.DimensionLEOne
 
-/-- A Dedekind ring is a commutative ring that is Noetherian, integrally closed, and
+/--
+A Dedekind ring is a commutative ring that is Noetherian, integrally closed, and
 has Krull dimension at most one.
 
 This is exactly `IsDedekindDomain` minus the `IsDomain` hypothesis.
@@ -142,13 +143,15 @@ The integral closure condition is independent of the choice of field of fraction
 use `isDedekindDomain_iff` to prove `IsDedekindDomain` for a given `fraction_map`.
 
 See also `isDedekindDomain_iff_isDiscreteValuationRing_atPrime` and
-`isDedekindDomain_iff_mul_inv_cancel`. -/
+`isDedekindDomain_iff_mul_inv_cancel`.
+-/
 class IsDedekindDomain : Prop
   extends IsDomain A, IsDedekindRing A
 
 attribute [instance 90] IsDedekindDomain.toIsDomain
 
-/-- Make a Dedekind domain from a Dedekind ring given that it is a domain.
+/--
+Make a Dedekind domain from a Dedekind ring given that it is a domain.
 
 `IsDedekindRing` and `IsDedekindDomain` form a cycle in the typeclass hierarchy:
 `IsDedekindRing R + IsDomain R` imply `IsDedekindDomain R`, which implies `IsDedekindRing R`.

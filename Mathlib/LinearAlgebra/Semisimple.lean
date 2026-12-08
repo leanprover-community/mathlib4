@@ -61,9 +61,11 @@ def IsFinitelySemisimple : Prop :=
 
 variable {f}
 
-/-- A linear endomorphism is semisimple if every invariant submodule has in invariant complement.
+/--
+A linear endomorphism is semisimple if every invariant submodule has in invariant complement.
 
-See also `Module.End.isSemisimple_iff`. -/
+See also `Module.End.isSemisimple_iff`.
+-/
 lemma isSemisimple_iff' :
     f.IsSemisimple ↔ ∀ p : invtSubmodule f, ∃ q : invtSubmodule f, IsCompl p q := by
   rw [IsSemisimple, isSemisimpleModule_iff, (AEval.mapSubmodule R M f).symm.complementedLattice_iff,
@@ -87,10 +89,12 @@ lemma isSemisimple_restrict_iff (p) (hp : p ∈ invtSubmodule f) :
     exists_and_left, exists_and_right, invtSubmodule.mk_eq_bot_iff, exists_prop, and_assoc]
   rfl
 
-/-- A linear endomorphism is finitely semisimple if it is semisimple on every finitely-generated
+/--
+A linear endomorphism is finitely semisimple if it is semisimple on every finitely-generated
 invariant submodule.
 
-See also `Module.End.isFinitelySemisimple_iff`. -/
+See also `Module.End.isFinitelySemisimple_iff`.
+-/
 lemma isFinitelySemisimple_iff' :
     f.IsFinitelySemisimple ↔ ∀ p (hp : p ∈ invtSubmodule f),
       Module.Finite R p → IsSemisimple (LinearMap.restrict f hp) :=

@@ -43,7 +43,8 @@ that the expressions `x₁` and `x₂` are the same.  It is also expected that t
 
 By forgetting the natural number indices, an expression representing a `Mathlib.Tactic.FieldSimp.NF`
 object can be built from a `FieldSimp.qNF` object; this construction is provided as
-`Mathlib.Tactic.FieldSimp.qNF.toNF`. -/
+`Mathlib.Tactic.FieldSimp.qNF.toNF`.
+-/
 abbrev qNF (M : Q(Type v)) := List ((ℤ × Q($M)) × ℕ)
 
 namespace qNF
@@ -154,7 +155,8 @@ def evalPretty (iM : Q(CommGroupWithZero $M)) (l : qNF M) :
     let pf_tot := q(eq_div_of_subst $pf $pf_n $pf_d)
     return ⟨q($num / $den), pf_tot⟩
 
-/-- Given two terms `l₁`, `l₂` of type `qNF M`, i.e. lists of `(ℤ × Q($M)) × ℕ`s (an integer, an
+/--
+Given two terms `l₁`, `l₂` of type `qNF M`, i.e. lists of `(ℤ × Q($M)) × ℕ`s (an integer, an
 `Expr` and a natural number), construct another such term `l`, which will have the property that in
 the field `$M`, the product of the "multiplicative linear combinations" represented by `l₁` and
 `l₂` is the multiplicative linear combination represented by `l`.
@@ -165,7 +167,8 @@ the same `ℕ`-component `k`, then the expressions `x₁` and `x₂` are equal.
 
 The construction is as follows: merge the two lists, except that if pairs `(a₁, x₁)` and `(a₂, x₂)`
 appear in `l₁`, `l₂` respectively with the same `ℕ`-component `k`, then contribute a term
-`(a₁ + a₂, x₁)` to the output list with `ℕ`-component `k`. -/
+`(a₁ + a₂, x₁)` to the output list with `ℕ`-component `k`.
+-/
 def mul : qNF q($M) → qNF q($M) → qNF q($M)
   | [], l => l
   | l, [] => l
@@ -199,7 +202,8 @@ def mkMulProof (iM : Q(CommGroupWithZero $M)) (l₁ l₂ : qNF M) :
       let pf := mkMulProof iM (((a₁, x₁), k₁) :: t₁) t₂
       (q(NF.mul_eq_eval₃ ($a₂, $x₂) $pf):)
 
-/-- Given two terms `l₁`, `l₂` of type `qNF M`, i.e. lists of `(ℤ × Q($M)) × ℕ`s (an integer, an
+/--
+Given two terms `l₁`, `l₂` of type `qNF M`, i.e. lists of `(ℤ × Q($M)) × ℕ`s (an integer, an
 `Expr` and a natural number), construct another such term `l`, which will have the property that in
 the field `$M`, the quotient of the "multiplicative linear combinations" represented by `l₁` and
 `l₂` is the multiplicative linear combination represented by `l`.
@@ -273,11 +277,13 @@ def proofZero {iM : Q(CommGroupWithZero $M)} :
 
 end DenomCondition
 
-/-- Given a proof of the nonzeroness, strict positivity, etc. (as specified by the value of
+/--
+Given a proof of the nonzeroness, strict positivity, etc. (as specified by the value of
 `DenomCondition`) of a field-simp-normal-form expression `L` (a product of powers of atoms),
 construct a corresponding proof for `((r, e), i) :: L`.
 
-In this version we also expose the proof of nonzeroness of `e`. -/
+In this version we also expose the proof of nonzeroness of `e`.
+-/
 def mkDenomConditionProofSucc {iM : Q(CommGroupWithZero $M)}
     (disch : ∀ {u : Level} (type : Q(Sort u)), MetaM Q($type))
     {cond : DenomCondition (M := M) q(inferInstance)}

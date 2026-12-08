@@ -206,7 +206,8 @@ around each element and concatenates all the resulting lists. In
 `xs ++ ys`, concatenation takes a time proportional to `length xs`. Since
 the order in which concatenation is evaluated is unspecified, nothing
 prevents each element of the traversable to be appended at the end
-`xs ++ [x]` which would yield a `O(n²)` run time. -/
+`xs ++ [x]` which would yield a `O(n²)` run time.
+-/
 def toList : t α → List α :=
   List.reverse ∘ foldl (flip List.cons) []
 

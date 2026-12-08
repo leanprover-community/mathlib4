@@ -511,10 +511,12 @@ We could implement a tail-recursive version (or just use `Nat.fold`),
 but instead let's jump straight to binary splitting.
 -/
 
-/-- `ascFactorial` implemented using binary splitting.
+/--
+`ascFactorial` implemented using binary splitting.
 
 While this still performs the same number of multiplications,
-the big-integer operands to each are much smaller. -/
+the big-integer operands to each are much smaller.
+-/
 def ascFactorialBinary (n k : ℕ) : ℕ :=
   match k with
   | 0 => 1
@@ -529,10 +531,12 @@ lemma ascFactorial_eq_ascFactorialBinary : ascFactorial = ascFactorialBinary := 
   | case2 => simp [ascFactorial]
   | case3 n k ih₁ ih₂ => grind [ascFactorial_mul_ascFactorial]
 
-/-- Factorial implemented using binary splitting.
+/--
+Factorial implemented using binary splitting.
 
 While this still performs the same number of multiplications,
-the big-integer operands to each are much smaller. -/
+the big-integer operands to each are much smaller.
+-/
 def factorialBinarySplitting (n : ℕ) : ℕ :=
   ascFactorialBinary 1 n
 

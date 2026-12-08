@@ -303,7 +303,8 @@ elab_rules : tactic
     let args ← ((args.map (TSepArray.getElems)).getD {}).mapM (elabTermWithoutNewMVars `order)
     commitIfNoEx do liftMetaFinishingTactic <| orderCore o.isSome args negGoal
 
-/-- `order` solves the main goal if it can be derived from the local hypotheses and the axioms of
+/--
+`order` solves the main goal if it can be derived from the local hypotheses and the axioms of
 `Preorder`, `PartialOrder` or `LinearOrder`. Also supports `⊤`, `⊥` and lattice operations.
 
 This tactic fails if it cannot prove the main goal.

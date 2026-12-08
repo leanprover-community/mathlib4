@@ -336,13 +336,15 @@ theorem _root_.ContinuousLinearMap.compContinuousAlternatingMap_coe (g : N →L[
     (f : M [⋀^ι]→L[R] N) : ⇑(g.compContinuousAlternatingMap f) = g ∘ f :=
   rfl
 
-/-- A continuous linear equivalence of domains
+/--
+A continuous linear equivalence of domains
 defines an equivalence between continuous alternating maps.
 
 This is available as a continuous linear isomorphism at
 `ContinuousLinearEquiv.continuousAlternatingMapCongrLeft`.
 
-This is `ContinuousAlternatingMap.compContinuousLinearMap` as an equivalence. -/
+This is `ContinuousAlternatingMap.compContinuousLinearMap` as an equivalence.
+-/
 @[simps -fullyApplied apply]
 def _root_.ContinuousLinearEquiv.continuousAlternatingMapCongrLeftEquiv (e : M ≃L[R] M') :
     M [⋀^ι]→L[R] N ≃ M' [⋀^ι]→L[R] N where
@@ -530,9 +532,11 @@ theorem map_smul_univ [Fintype ι] (c : ι → R) (m : ι → M) :
     (f fun i => c i • m i) = (∏ i, c i) • f m :=
   f.toMultilinearMap.map_smul_univ _ _
 
-/-- If two continuous `R`-alternating maps from `R` are equal on 1, then they are equal.
+/--
+If two continuous `R`-alternating maps from `R` are equal on 1, then they are equal.
 
-This is the alternating version of `ContinuousLinearMap.ext_ring`. -/
+This is the alternating version of `ContinuousLinearMap.ext_ring`.
+-/
 @[ext]
 theorem ext_ring [Finite ι] [TopologicalSpace R] ⦃f g : R [⋀^ι]→L[R] M⦄
     (h : f (fun _ ↦ 1) = g (fun _ ↦ 1)) : f = g :=

@@ -411,9 +411,11 @@ def Conj.map {G : Type*} {H : Type*} [Group G] [Group H] (f : G →* H) : Conj G
   toFun := f
   map_act' := by simp
 
-/-- The dihedral quandle. This is the conjugation quandle of the dihedral group restricted to flips.
+/--
+The dihedral quandle. This is the conjugation quandle of the dihedral group restricted to flips.
 
-Used for Fox n-colorings of knots. -/
+Used for Fox n-colorings of knots.
+-/
 def Dihedral (n : ℕ) :=
   ZMod n
 
@@ -700,7 +702,8 @@ theorem toEnvelGroup.univ_uniq (R : Type*) [Rack R] (G : Type*) [Group G]
     (h : f = (Quandle.Conj.map g).comp (toEnvelGroup R)) : g = toEnvelGroup.map f :=
   h.symm ▸ (toEnvelGroup.map.apply_symm_apply g).symm
 
-/-- The induced group homomorphism from the enveloping group into bijections of the rack,
+/--
+The induced group homomorphism from the enveloping group into bijections of the rack,
 using `Rack.toConj`. Satisfies the property `envelAction_prop`.
 
 This gives the rack `R` the structure of an augmented rack over `EnvelGroup R`.

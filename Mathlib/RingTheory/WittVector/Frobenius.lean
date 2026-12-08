@@ -208,9 +208,11 @@ theorem coeff_frobeniusFun (x : 𝕎 R) (n : ℕ) :
   rw [frobeniusFun, coeff_mk]
 
 variable (p) in
-/-- `frobeniusFun` is tautologically a polynomial function.
+/--
+`frobeniusFun` is tautologically a polynomial function.
 
-See also `frobenius_isPoly`. -/
+See also `frobenius_isPoly`.
+-/
 instance frobeniusFun_isPoly : IsPoly p fun R _ Rcr => @frobeniusFun p R _ Rcr :=
   ⟨⟨frobeniusPoly p, by intros; funext n; apply coeff_frobeniusFun⟩⟩
 
@@ -220,7 +222,8 @@ theorem ghostComponent_frobeniusFun (n : ℕ) (x : 𝕎 R) :
   simp only [ghostComponent_apply, frobeniusFun, ← aeval_frobeniusPoly_wittPolynomial,
     comp_aeval_apply]
 
-/-- If `R` has characteristic `p`, then there is a ring endomorphism
+/--
+If `R` has characteristic `p`, then there is a ring endomorphism
 that raises `r : R` to the power `p`.
 By applying `WittVector.map` to this endomorphism,
 we obtain a ring endomorphism `frobenius R p : 𝕎 R →+* 𝕎 R`.

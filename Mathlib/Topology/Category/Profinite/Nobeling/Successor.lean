@@ -349,7 +349,8 @@ theorem sum_equiv_comp_eval_eq_elim : eval C ∘ (sum_equiv C hsC ho).toFun =
     (fun (l : MaxProducts C ho) ↦ Products.eval C l.val)) := by
   ext ⟨_, _⟩ <;> [rfl; rfl]
 
-/-- Let
+/--
+Let
 
 `N := LocallyConstant (π C (ord I · < o)) ℤ`
 

@@ -63,17 +63,20 @@ section SMul
 
 variable [SMul G X]
 
-/-- Let `G` act on a space `X` and `A : Set X`. We say `f : X → X` is a decomposition on `A`
+/--
+Let `G` act on a space `X` and `A : Set X`. We say `f : X → X` is a decomposition on `A`
 as witnessed by some `S : Finset G` if for all `a ∈ A`, the value `f a` can be obtained
 by applying some element of `S` to `a` instead.
 
 More familiarly, the restriction of `f` to `A` is the result of partitioning `A` into finitely many
-pieces, then applying a single element of `G` to each piece. -/
+pieces, then applying a single element of `G` to each piece.
+-/
 def IsDecompOn (f : X → X) (A : Set X) (S : Finset G) : Prop := ∀ a ∈ A, ∃ g ∈ S, f a = g • a
 
 variable (X G)
 
-/-- Let `G` act on a space `X`. An `Equidecomposition` with respect to `X` and `G` is a partial
+/--
+Let `G` act on a space `X`. An `Equidecomposition` with respect to `X` and `G` is a partial
 bijection `f : PartialEquiv X X` with the property that for some set `elements : Finset G`,
 (which we record), for each `a ∈ f.source`, `f a` can be obtained by applying some `g ∈ elements`
 instead. We call `f` an equidecomposition of `f.source` with `f.target`.

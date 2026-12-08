@@ -46,7 +46,8 @@ For `A : DedekindCut α`, the sets `A.left` and `A.right` are related by
 `upperBounds A.left = A.right` and `lowerBounds A.right = A.left`.
 
 The theorem `DedekindCut.principalEmbedding_trans_factorEmbedding` proves that if `α` is a partial
-order and `β` is a complete lattice, any embedding `α ↪o β` factors through `DedekindCut α`. -/
+order and `β` is a complete lattice, any embedding `α ↪o β` factors through `DedekindCut α`.
+-/
 abbrev DedekindCut [Preorder α] := Concept α α (· ≤ ·)
 
 to_dual_name_hint Left Right

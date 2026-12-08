@@ -47,10 +47,12 @@ namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C]
 
-/-- A family of objects is "hom orthogonal" if
+/--
+A family of objects is "hom orthogonal" if
 there is at most one morphism between distinct objects.
 
-(In a category with zero morphisms, that must be the zero morphism.) -/
+(In a category with zero morphisms, that must be the zero morphism.)
+-/
 def HomOrthogonal {ι : Type*} (s : ι → C) : Prop :=
   Pairwise fun i j => Subsingleton (s i ⟶ s j)
 

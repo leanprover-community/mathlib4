@@ -239,10 +239,12 @@ theorem isOpen_implies_isOpen_iff : (∀ s, IsOpen[t₁] s → IsOpen[t₂] s) �
 
 section nontriviality
 
-/-- A topological space is indiscrete if the only open sets are the empty set and the whole space,
+/--
+A topological space is indiscrete if the only open sets are the empty set and the whole space,
 that is that its topology equals the indiscrete topology `⊤`.
 
-This can also go by the name "trivial topology" or "codiscrete topology". -/
+This can also go by the name "trivial topology" or "codiscrete topology".
+-/
 @[mk_iff]
 class IndiscreteTopology (α) [TopologicalSpace α] where
   eq_top (α) : ‹TopologicalSpace α› = ⊤
@@ -392,10 +394,12 @@ theorem discreteTopology_iff_nhds_ne [TopologicalSpace α] :
     DiscreteTopology α ↔ ∀ x : α, 𝓝[≠] x = ⊥ := by
   simp only [discreteTopology_iff_singleton_mem_nhds, nhdsWithin, inf_principal_eq_bot, compl_compl]
 
-/-- If the codomain of a continuous injective function has discrete topology,
+/--
+If the codomain of a continuous injective function has discrete topology,
 then so does the domain.
 
-See also `Embedding.discreteTopology` for an important special case. -/
+See also `Embedding.discreteTopology` for an important special case.
+-/
 theorem DiscreteTopology.of_continuous_injective
     {β : Type*} [TopologicalSpace α] [TopologicalSpace β] [DiscreteTopology β] {f : α → β}
     (hc : Continuous f) (hinj : Injective f) : DiscreteTopology α :=
@@ -731,9 +735,11 @@ theorem clusterPt_of_indiscreteTopology [TopologicalSpace α] [IndiscreteTopolog
     {x : α} {f : Filter α} [f.NeBot] : ClusterPt x f := by
   simpa [ClusterPt, IndiscreteTopology.nhds_eq]
 
-/-- In the indiscrete topology no points are separable.
+/--
+In the indiscrete topology no points are separable.
 
-The corresponding `bot` lemma is handled more generally by `inseparable_iff_eq`. -/
+The corresponding `bot` lemma is handled more generally by `inseparable_iff_eq`.
+-/
 @[simp]
 theorem Inseparable.all [TopologicalSpace α] [IndiscreteTopology α] (x y : α) :
     Inseparable x y :=

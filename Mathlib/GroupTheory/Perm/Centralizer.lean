@@ -170,9 +170,11 @@ theorem toPermHom_apply (k : centralizer {g}) (c : g.cycleFactorsFinset) :
 theorem coe_toPermHom (k : centralizer {g}) (c : g.cycleFactorsFinset) :
     (toPermHom g k c : Perm α) = k * c * (k : Perm α)⁻¹ := rfl
 
-/-- The range of `Equiv.Perm.OnCycleFactors.toPermHom`.
+/--
+The range of `Equiv.Perm.OnCycleFactors.toPermHom`.
 
-The equality is proved by `Equiv.Perm.OnCycleFactors.range_toPermHom_eq_range_toPermHom'`. -/
+The equality is proved by `Equiv.Perm.OnCycleFactors.range_toPermHom_eq_range_toPermHom'`.
+-/
 def range_toPermHom' : Subgroup (Perm g.cycleFactorsFinset) where
   carrier := {τ | ∀ c, #(τ c).val.supportFinset = #c.val.supportFinset}
   one_mem' := by simp

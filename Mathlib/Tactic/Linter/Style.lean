@@ -418,7 +418,8 @@ public register_option linter.style.openClassical : Bool := {
 
 namespace Style.openClassical
 
-/-- If `stx` is syntax describing an `open` command, `extractOpenNames stx`
+/--
+If `stx` is syntax describing an `open` command, `extractOpenNames stx`
 returns an array of the syntax corresponding to the opened names,
 omitting any renamed or hidden items.
 

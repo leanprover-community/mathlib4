@@ -69,10 +69,12 @@ theorem orthogonalProjection_apply_mem (s : AffineSubspace 𝕜 P) [Nonempty s]
     Submodule.starProjection_eq_self_iff]
   exact s.vsub_mem_direction (SetLike.coe_mem _) hx
 
-/-- Since both instance arguments are propositions, allow `simp` to rewrite them
+/--
+Since both instance arguments are propositions, allow `simp` to rewrite them
 alongside the `s` argument.
 
-Note that without the coercion to `P`, the LHS and RHS would have different types. -/
+Note that without the coercion to `P`, the LHS and RHS would have different types.
+-/
 @[congr]
 theorem orthogonalProjection_congr {s₁ s₂ : AffineSubspace 𝕜 P} {p₁ p₂ : P}
     [Nonempty s₁] [s₁.direction.HasOrthogonalProjection]
