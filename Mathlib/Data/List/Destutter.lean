@@ -204,7 +204,7 @@ theorem length_destutter'_congr [IsEquiv α Rᶜ] (hab : ¬R a b) :
   (length_destutter'_cotrans_ge hab).antisymm <| length_destutter'_cotrans_ge (symm hab : Rᶜ b a)
 
 /-- `List.destutter'` on a relation like `≠`, whose negation is an equivalence, has length
-monotonic under List.cons -/
+monotonic under `List.cons` -/
 /-
 TODO: Replace this lemma by the more general version:
 theorem Sublist.length_destutter'_mono [IsEquiv α Rᶜ] (h : a :: l₁ <+ b :: l₂) :
@@ -224,7 +224,7 @@ theorem le_length_destutter'_cons [IsEquiv α Rᶜ] :
       exact (length_destutter'_congr cs hab).ge
 
 /-- `List.destutter` on a relation like `≠`, whose negation is an equivalence, has length
-monotone under List.cons -/
+monotone under `List.cons` -/
 theorem length_destutter_le_length_destutter_cons [IsEquiv α Rᶜ] :
     ∀ {l : List α}, (l.destutter R).length ≤ ((a :: l).destutter R).length
   | [] => by simp [destutter]
