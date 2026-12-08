@@ -9,6 +9,7 @@ public import Mathlib.NumberTheory.NumberField.ClassNumber
 public import Mathlib.NumberTheory.NumberField.Cyclotomic.Embeddings
 
 meta import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sqrt
+import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
 import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Tactic
 
