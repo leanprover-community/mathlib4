@@ -198,13 +198,15 @@ theorem Sublist.orderedInsert_sublist [IsTrans α r] {as bs} (x) (hs : as <+ bs)
 omit [DecidableRel r] in
 /-- If a list `l` satisfies a pairwise relation `r`, then `l.orderedInsert s a` will preserve that
 relation if `s` satisfies `∀ x y : α, (s y x → s x y) → r x y`. -/
-theorem Pairwise.orderedInsert'
+theorem pairwise_orderedInsert_iff
     {s : α → α → Prop}
     [DecidableRel s] [IsTrans α r]
     {l : List α} {a : α}
     (h : ∀ x y : α, (s y x → s x y) → r x y) :
-    Pairwise r l ↔ Pairwise r (l.orderedInsert s a) := by
+    Pairwise r (l.orderedInsert s a) ↔ Pairwise r l := by
   induction l <;> grind [mem_orderedInsert s, pairwise_cons]
+
+alias ⟨_, Pairwise.orderedInsert'⟩ := pairwise_orderedInsert_iff
 
 section TotalAndTransitive
 
@@ -628,12 +630,16 @@ section OrderedInsert
 variable [DecidableLT α] [@Std.Total α LE.le]
 
 theorem sortedLE_orderedInsert_lt {a : α} :
-    SortedLE l ↔ SortedLE (l.orderedInsert (· < ·) a) := by
-  grind [Pairwise.orderedInsert', lt_iff_le_not_ge, Std.Total]
+    SortedLE (l.orderedInsert (· < ·) a) ↔ SortedLE l := by
+  grind [pairwise_orderedInsert_iff, lt_iff_le_not_ge, Std.Total]
+
+alias ⟨_, SortedLE.orderedInsert_lt⟩ := sortedLE_orderedInsert_lt
 
 theorem sortedGE_orderedInsert_gt {a : α} :
-    SortedGE l ↔ SortedGE (l.orderedInsert (· > ·) a) := by
-  grind [Pairwise.orderedInsert', lt_iff_le_not_ge, Std.Total]
+    SortedGE (l.orderedInsert (· > ·) a) ↔ SortedGE l := by
+  grind [pairwise_orderedInsert_iff, lt_iff_le_not_ge, Std.Total]
+
+alias ⟨_, SortedGE.orderedInsert_gt⟩ := sortedGE_orderedInsert_gt
 
 end OrderedInsert
 
