@@ -819,37 +819,38 @@ namespace CartanMatrix
 
 open Matrix
 
-open Fin in
-/-- The matrix obtained from `M` by adding a new index `Fin.last n` joined only to `u`, with entries
-`a` at `(u, Fin.last n)` and `b` at `(Fin.last n, u)`. -/
-@[expose] def addLeaf {n : ℕ} (M : Matrix (Fin n) (Fin n) ℤ) (u : Fin n) (a b : ℤ) :
-    Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
-  .of <| snoc (fun i ↦ snoc (M i) ((Pi.single u a : Fin n → ℤ) i)) (snoc (Pi.single u b) 2)
+variable {n : ℕ} (M : Matrix (Fin n) (Fin n) ℤ) (k : Fin n) (a b : ℤ)
 
-variable {n : ℕ} (M : Matrix (Fin n) (Fin n) ℤ) (u : Fin n) (a b : ℤ)
+open Fin in
+/-- Given an `n × n` matrix `M`, this builds a an `n + 1` × `n + 1` matrix with `M` in the top-left
+block, `!![2]` in the `1 x 1` bottom-right block, and singleton vectors in the `1 × n + 1` and
+`n + 1 × 1` blocks, with prescibed non-zero values. -/
+@[expose] def addLeaf :
+    Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
+  .of <| snoc (fun i ↦ snoc (M i) ((Pi.single k a : Fin n → ℤ) i)) (snoc (Pi.single k b) 2)
 
 @[simp] lemma addLeaf_castSucc_castSucc (i j : Fin n) :
-    addLeaf M u a b i.castSucc j.castSucc = M i j := by
+    addLeaf M k a b i.castSucc j.castSucc = M i j := by
   simp [addLeaf]
 
 @[simp] lemma addLeaf_castSucc_last (i : Fin n) :
-    addLeaf M u a b i.castSucc (Fin.last n) = if i = u then a else 0 := by
+    addLeaf M k a b i.castSucc (Fin.last n) = if i = k then a else 0 := by
   simp [addLeaf, Pi.single_apply]
 
 @[simp] lemma addLeaf_last_castSucc (j : Fin n) :
-    addLeaf M u a b (Fin.last n) j.castSucc = if j = u then b else 0 := by
+    addLeaf M k a b (Fin.last n) j.castSucc = if j = k then b else 0 := by
   simp [addLeaf, Pi.single_apply]
 
-@[simp] lemma addLeaf_last_last : addLeaf M u a b (Fin.last n) (Fin.last n) = 2 := by
+@[simp] lemma addLeaf_last_last : addLeaf M k a b (Fin.last n) (Fin.last n) = 2 := by
   simp [addLeaf]
 
-lemma addLeaf_transpose : (addLeaf M u a b)ᵀ = addLeaf Mᵀ u b a := by
+lemma addLeaf_transpose : (addLeaf M k a b)ᵀ = addLeaf Mᵀ k b a := by
   ext i j
   induction i using Fin.lastCases <;> induction j using Fin.lastCases <;> simp
 
 lemma addLeaf_submatrix (σ : Equiv.Perm (Fin n)) :
-    addLeaf (M.submatrix σ σ) u a b =
-      (addLeaf M (σ u) a b).submatrix (finSuccEquivLast.symm.permCongr σ.optionCongr)
+    addLeaf (M.submatrix σ σ) k a b =
+      (addLeaf M (σ k) a b).submatrix (finSuccEquivLast.symm.permCongr σ.optionCongr)
         (finSuccEquivLast.symm.permCongr σ.optionCongr) := by
   ext i j
   induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
@@ -859,7 +860,7 @@ lemma addLeaf_submatrix (σ : Equiv.Perm (Fin n)) :
 and only if `addLeaf M u a b` is. -/
 lemma isGeneralizedCartan_addLeaf_iff_of_submatrix_eq {σ : Equiv.Perm (Fin n)}
     (hσ : M.submatrix σ σ = M) :
-    (addLeaf M (σ u) a b).IsGeneralizedCartan ↔ (addLeaf M u a b).IsGeneralizedCartan := by
+    (addLeaf M (σ k) a b).IsGeneralizedCartan ↔ (addLeaf M k a b).IsGeneralizedCartan := by
   conv_rhs => rw [← hσ, addLeaf_submatrix]
   simp
 
@@ -867,7 +868,7 @@ lemma isGeneralizedCartan_addLeaf_iff_of_submatrix_eq {σ : Equiv.Perm (Fin n)}
 if `addLeaf M u a b` is. -/
 lemma isFiniteCartan_addLeaf_iff_of_submatrix_eq {σ : Equiv.Perm (Fin n)}
     (hσ : M.submatrix σ σ = M) :
-    (addLeaf M (σ u) a b).IsFiniteCartan ↔ (addLeaf M u a b).IsFiniteCartan := by
+    (addLeaf M (σ k) a b).IsFiniteCartan ↔ (addLeaf M k a b).IsFiniteCartan := by
   conv_rhs => rw [← hσ, addLeaf_submatrix]
   simp
 
