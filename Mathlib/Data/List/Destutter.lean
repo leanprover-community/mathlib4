@@ -271,8 +271,7 @@ lemma IsChain.length_le_length_destutter_ne [DecidableEq α] (hl : l₁ <+ l₂)
 
 /--
 If the elements of a list `l` are related pairwise by an antisymmetric relation `r`, then
-destuttering `l` by disequality produces the same result as deduplicating `l`.
-This is most useful when `r` is a strict or weak ordering.
+`l.destutter (≠)` equals `l.dedup`. This is most useful when `r` is a strict or weak ordering.
 -/
 lemma Pairwise.destutter_eq_dedup [DecidableEq α] {r : α → α → Prop} [Std.Antisymm r] :
     ∀ {l : List α}, l.Pairwise r → l.destutter (· ≠ ·) = l.dedup
