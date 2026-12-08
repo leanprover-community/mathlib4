@@ -237,7 +237,7 @@ def polarSubmodule (𝕜 : Type*) [NontriviallyNormedField 𝕜] {M : Type*} [Ad
 variable (𝕜 : Type*) [NontriviallyNormedField 𝕜]
 variable {E : Type*} [AddCommMonoid E] [TopologicalSpace E] [Module 𝕜 E]
 
-@[deprecated Submodule.coe_orthogonalBilin_eq_polar +typeChanged (since := "2026-12-03")]
+@[deprecated Submodule.coe_orthogonalBilin_span_eq_polar +typeChanged (since := "2026-12-03")]
 lemma polarSubmodule_eq_polar (m : SubMulAction 𝕜 E) :
     (polarSubmodule 𝕜 m : Set (StrongDual 𝕜 E)) = polar 𝕜 m := rfl
 
