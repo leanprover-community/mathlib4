@@ -751,7 +751,7 @@ lemma mvfderiv_mul {f g : M → 𝕜} {x : M} (hf : MDiffAt f x) (hg : MDiffAt g
   simp only [mvfderiv, ← smul_eq_mul, mfderiv_smul hf hg]
   simp [mul_comm _ (g x)]
 
-@[simp, to_fun mvfderivWithin_const_fun_smul]
+@[simp, to_fun mvfderivWithin_fun_const_smul]
 lemma mvfderivWithin_const_smul (c : 𝕜) {f : M → F} (hs : UniqueMDiffAt[s] x) :
     d[s](c • f) x = c • d[s] f x := by
   by_cases hf : MDiffAt[s] f x
@@ -764,7 +764,7 @@ lemma mvfderivWithin_const_smul (c : 𝕜) {f : M → F} (hs : UniqueMDiffAt[s] 
     simp [mvfderivWithin_zero_of_not_mdifferentiableWithinAt hs',
       mvfderivWithin_zero_of_not_mdifferentiableWithinAt hf]
 
-@[simp, to_fun mvfderiv_const_fun_smul]
+@[simp, to_fun mvfderiv_fun_const_smul]
 lemma mvfderiv_const_smul (c : 𝕜) {f : M → F} :
     d% (c • f) x = c • d% f x := by
   rw [← mvfderivWithin_univ, ← mvfderivWithin_univ,
