@@ -80,7 +80,7 @@ private lemma not_isFiniteCartan_addLeaf_A_end_triple {u : Fin n} {a b : ℤ} (h
   simp [A] at this
   lia
 
-/-- Attaching a leaf to the end of `Aₙ` gives `Aₙ₊₁`, `Bₙ₊₁`, `Cₙ₊₁` or `G₂`. -/
+/-- Attaching a leaf to the end of `Aₙ` gives `Aₙ₊₁`, `Bₙ₊₁`, `Cₙ₊₁`, `B₂` or `G₂`. -/
 private lemma hasDynkinType_addLeaf_A_end {u : Fin n} {a b : ℤ} (hu : u.val + 1 = n)
     (ha : a ≠ 0) (h : (addLeaf (A n) u a b).IsFiniteCartan) :
     (addLeaf (A n) u a b).HasDynkinType := by
@@ -89,8 +89,11 @@ private lemma hasDynkinType_addLeaf_A_end {u : Fin n} {a b : ℤ} (hu : u.val + 
     simpa [ha] using h.pair_apply_apply_mem_set (Fin.castSucc_ne_last u)
   -- `Aₙ₊₁`
   · exact addLeaf_A_end_eq_A u hu ▸ ⟨.A _, isOfType_cartanMatrix (.A _)⟩
-  -- `Cₙ₊₁`
-  · exact addLeaf_A_end_eq_C u hu ▸ ⟨.C _, isOfType_cartanMatrix (.C _)⟩
+  -- `Cₙ₊₁`, or `B₂` if `n = 1`
+  · obtain rfl | hn : n = 1 ∨ 2 ≤ n := by lia
+    · obtain rfl : u = 0 := Subsingleton.elim _ _
+      exact ⟨.B 2, .of_eq_submatrix Fin.revPerm (by decide) (isOfType_cartanMatrix (.B 2 le_rfl))⟩
+    · exact addLeaf_A_end_eq_C u hu ▸ ⟨.C _, isOfType_cartanMatrix (.C _)⟩
   -- `Bₙ₊₁`
   · exact addLeaf_A_end_eq_B u hu ▸ ⟨.B _, isOfType_cartanMatrix (.B _)⟩
   -- `G₂` if `n = 1`, otherwise `u` has four bonds
