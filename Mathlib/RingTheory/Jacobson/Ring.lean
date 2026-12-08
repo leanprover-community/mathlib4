@@ -20,6 +20,7 @@ The following conditions are equivalent for a ring `R`:
 
 Any ring satisfying any of these equivalent conditions is said to be Jacobson.
 Some particular examples of Jacobson rings are also proven.
+
 - `isJacobsonRing_quotient` says that the quotient of a Jacobson ring is Jacobson.
 - `isJacobsonRing_localization` says the localization of a Jacobson ring
   to a single element is Jacobson.
@@ -29,6 +30,7 @@ Some particular examples of Jacobson rings are also proven.
 ## Main definitions
 
 Let `R` be a commutative ring. Jacobson rings are defined using the first of the above conditions
+
 * `IsJacobsonRing R` is the proposition that `R` is a Jacobson ring. It is a class,
   implemented as the predicate that for any ideal, `I.isRadical` implies `I.jacobson = I`.
 

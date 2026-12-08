@@ -92,6 +92,7 @@ def shouldWarnNonDefaultScope (repoExplicit? detectedRepo? : Option String)
 Print a prominent security warning to stderr when reading at a non-default scope.
 
 The warning includes:
+
 - A clear statement that the user is trusting artifacts at a non-default scope
 - The scope details (container, repo, SHA as applicable)
 - Why the warning is being issued (which condition triggered it)
@@ -218,6 +219,7 @@ generic divergence warning applies.
 
 The fork hint fires only for a naive `cache get` on a fork checkout whose
 HEAD has no published fork cache:
+
 - not in `--unsafe` mode (that read already walked fork scopes and reported
   what they served)
 - no `--scope=` / `MATHLIB_CACHE_REPO_SCOPE` set (the user has already picked
