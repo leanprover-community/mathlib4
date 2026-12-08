@@ -12,7 +12,6 @@ public import Mathlib.Algebra.Module.FunLike
 public import Mathlib.Topology.LocallyConstant.Basic
 
 import Mathlib.Algebra.GroupWithZero.Indicator
-import Mathlib.LinearAlgebra.Pi
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -76,8 +75,13 @@ protected theorem mul_apply [Mul Y] (f g : LocallyConstant X Y) (x : X) : (f * g
 @[to_additive]
 instance [MulOneClass Y] : MulOneClass (LocallyConstant X Y) := fast_instance% FunLike.mulOneClass
 
-@[to_additive (attr := deprecated (since := "2026-11-30"))]
-alias coeFnMonoidHom := FunLike.coeMonoidHom
+/-- `DFunLike.coe` as a `MonoidHom`. -/
+@[to_additive (attr := deprecated FunLike.coeMonoidHom +typeChanged (since := "2026-11-30"))
+/-- `DFunLike.coe` as an `AddMonoidHom`. -/]
+def coeFnMonoidHom [MulOneClass Y] : LocallyConstant X Y →* X → Y where
+  toFun := DFunLike.coe
+  map_one' := rfl
+  map_mul' _ _ := rfl
 
 @[to_additive (attr := deprecated (since := "2026-11-30"))]
 alias coeFnMonoidHom_apply := FunLike.coeMonoidHom_apply
