@@ -191,8 +191,8 @@ theorem le_iff_le_sSup' [WellFoundedLT α] {f : α → α} (hf : IsNormal f) {x 
 end ConditionallyCompleteLinearOrder
 
 section ConditionallyCompleteLinearOrderBot
-variable {ι : Sort*} [ConditionallyCompleteLinearOrderBot α]
-  [ConditionallyCompleteLinearOrderBot β]
+variable {ι : Sort*} [ConditionallyCompleteLinearOrder α] [OrderBot α]
+  [ConditionallyCompleteLinearOrder β] [OrderBot β]
 
 theorem _root_.InitialSeg.map_csSup (f : α ≤i β) {s : Set α} (hs : BddAbove s) :
     f (sSup s) = sSup (f '' s) := by
