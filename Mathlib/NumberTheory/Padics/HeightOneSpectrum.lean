@@ -89,22 +89,20 @@ variable {R : Type*} [CommRing R] [Algebra R ℚ] [IsIntegralClosure R ℤ ℚ]
 /-- If `v : HeightOneSpectrum R` then `natGenerator v` is the generator in `ℕ` of the corresponding
 ideal in `ℤ`. -/
 noncomputable def natGenerator (v : HeightOneSpectrum R) : ℕ :=
-  Submodule.IsPrincipal.generator (v.asIdeal.map <| IsIntegralClosure.intEquiv R) |>.natAbs
+  Submodule.IsPrincipal.generator (v.asIdeal.map (IsIntegralClosure.intEquiv R : R →+* ℤ)) |>.natAbs
 
 theorem span_natGenerator (v : HeightOneSpectrum R) :
-    Ideal.span {(natGenerator v : ℤ)} = v.asIdeal.map (IsIntegralClosure.intEquiv R) := by
+    Ideal.span {(natGenerator v : ℤ)} = v.asIdeal.map (IsIntegralClosure.intEquiv R : R →+* ℤ) := by
   simp [natGenerator]
 
 theorem natGenerator_dvd_iff (v : HeightOneSpectrum R) {n : ℕ} :
-    natGenerator v ∣ n ↔ ↑n ∈ v.asIdeal.map (IsIntegralClosure.intEquiv R) := by
+    natGenerator v ∣ n ↔ ↑n ∈ v.asIdeal.map (IsIntegralClosure.intEquiv R : R →+* ℤ) := by
   rw [← span_natGenerator, Ideal.mem_span_singleton]
   exact Int.ofNat_dvd.symm
 
 theorem prime_natGenerator (v : HeightOneSpectrum R) : Nat.Prime (natGenerator v) :=
   Int.prime_iff_natAbs_prime.1 <| Submodule.IsPrincipal.prime_generator_of_isPrime _
-    ((Ideal.map_eq_bot_iff_of_injective
-      (f := RingHomClass.toRingHom <| IsIntegralClosure.intEquiv R)
-      (IsIntegralClosure.intEquiv R).injective).not.2 v.ne_bot)
+    ((Ideal.map_eq_bot_iff_of_injective (IsIntegralClosure.intEquiv R).injective).not.2 v.ne_bot)
 
 variable [IsDedekindDomain R] [IsFractionRing R ℚ]
 
@@ -112,20 +110,21 @@ variable [IsDedekindDomain R] [IsFractionRing R ℚ]
 noncomputable def primesEquiv : HeightOneSpectrum R ≃ Nat.Primes where
   toFun v := ⟨natGenerator v, prime_natGenerator v⟩
   invFun p :=
-    have h : Prime ((Ideal.span {(p.val : ℤ)}).map (IsIntegralClosure.intEquiv R).symm) :=
-      Ideal.map_prime_of_equiv _ (by simp [← Nat.prime_iff_prime_int, p.property])
+    have h : Prime ((Ideal.span {(p.val : ℤ)}).map
+        (IsIntegralClosure.intEquiv R |>.symm : ℤ →+* R)) :=
+      Ideal.map_prime_of_equiv (IsIntegralClosure.intEquiv R |>.symm)
+        (by simp [← Nat.prime_iff_prime_int, p.property])
         (by simp [p.property.ne_zero])
     .ofPrime h
   left_inv v := by
     simp only [Ideal.map_symm]
     congr
     rw [← v.asIdeal.comap_map_of_bijective (RingHomClass.toRingHom <| IsIntegralClosure.intEquiv R)
-      (IsIntegralClosure.intEquiv R).bijective, RingHom.coe_coe, ← span_natGenerator]
+      (IsIntegralClosure.intEquiv R).bijective, ← span_natGenerator]
   right_inv p := by
     simp only [Ideal.map_symm, natGenerator, HeightOneSpectrum.ofPrime_asIdeal]
     congr
-    rw! [← RingHom.coe_coe,
-      Ideal.map_comap_of_surjective _ (IsIntegralClosure.intEquiv R).surjective]
+    rw! [Ideal.map_comap_of_surjective _ (IsIntegralClosure.intEquiv R).surjective]
     simp [Int.associated_iff_natAbs.1 (Submodule.IsPrincipal.associated_generator_span_self _)]
 
 set_option backward.isDefEq.respectTransparency.types false in
