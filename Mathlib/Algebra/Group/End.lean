@@ -139,7 +139,7 @@ theorem inv_eq_iff_eq {f : Perm α} {x y : α} : f⁻¹ x = y ↔ x = f y :=
   f.symm_apply_eq
 
 theorem commute_iff_functionCommute {f g : Perm α} : Commute f g ↔ Function.Commute f g :=
-  ⟨fun h x => Equiv.congr_fun h x, fun h => Equiv.ext h⟩
+  ⟨Equiv.congr_fun, Equiv.ext (f := f * g) (g := g * f)⟩
 
 section PowApply
 
@@ -579,6 +579,9 @@ theorem swap_mul_swap_mul_swap {x y z : α} (hxy : x ≠ y) (hxz : x ≠ z) :
   nth_rewrite 3 [← swap_inv]
   rw [← swap_apply_apply, swap_apply_left, swap_apply_of_ne_of_ne hxy hxz, swap_comm]
 
+theorem eq_swap_iff {i j : α} {σ : Perm α} : σ = swap i j ↔ σ i = j ∧ σ j = i ∧
+    ∀ x, x ≠ i → x ≠ j → σ x = x := by grind
+
 end Swap
 
 namespace Perm
@@ -589,9 +592,8 @@ variable [DecidableEq α]
 def IsSwap (f : Perm α) : Prop :=
   ∃ x y, x ≠ y ∧ f = swap x y
 
-theorem isSwap_iff {f : Perm α} :
-    f.IsSwap ↔ ∃ x y, x ≠ y ∧ f x = y ∧ f y = x ∧ ∀ z, z ≠ x → z ≠ y → f z = z :=
-  exists_congr fun _ => exists_congr fun _ => by grind
+theorem isSwap_iff_exists_ne_eq_swap {f : Perm α} : f.IsSwap ↔ ∃ x y, x ≠ y ∧ f = swap x y :=
+  Iff.rfl
 
 @[simp]
 theorem ofSubtype_swap_eq {p : α → Prop} [DecidablePred p] (x y : Subtype p) :

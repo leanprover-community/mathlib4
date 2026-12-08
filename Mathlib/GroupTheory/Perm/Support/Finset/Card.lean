@@ -77,7 +77,7 @@ theorem two_le_card_supportFinset_of_ne_one (h : f ≠ 1) : 2 ≤ #f.supportFins
 @[simp]
 theorem card_supportFinset_eq_two : #f.supportFinset = 2 ↔ IsSwap f := by
   simp_rw [Finset.card_eq_two, ne_eq, supportFinset_eq_pair_iff, ← and_assoc, and_self,
-    and_assoc, isSwap_iff]
+    and_assoc, isSwap_iff_exists_ne_eq_swap, eq_swap_iff]
 
 @[deprecated (since := "2026-11-16")] alias card_support_eq_two := card_supportFinset_eq_two
 

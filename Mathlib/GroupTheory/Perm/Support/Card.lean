@@ -74,7 +74,7 @@ theorem two_le_encard_support_of_ne_one (h : f ≠ 1) : 2 ≤ Set.encard f.suppo
 @[simp]
 theorem encard_support_eq_two [DecidableEq α] : Set.encard f.support = 2 ↔ IsSwap f := by
   simp_rw [Set.encard_eq_two, ne_eq, support_eq_pair_iff, ← and_assoc, and_self, and_assoc,
-    isSwap_iff]
+    isSwap_iff_exists_ne_eq_swap, eq_swap_iff]
 
 theorem encard_support_swap [DecidableEq α] {x y : α} (hxy : x ≠ y) :
     Set.encard (swap x y).support = 2 := by

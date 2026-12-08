@@ -222,8 +222,11 @@ def range {R : Type u} {S : Type v} [NonUnitalNonAssocRing R] [NonUnitalNonAssoc
 theorem coe_range : (f.range : Set S) = Set.range f :=
   rfl
 
-@[simp]
 theorem mem_range {f : R →ₙ+* S} {y : S} : y ∈ f.range ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+@[simp]
+theorem mem_range' {f : R →ₙ+* S} {y : S} : y ∈ f.range ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 theorem range_eq_map (f : R →ₙ+* S) : f.range = NonUnitalSubring.map f ⊤ := by ext; simp
