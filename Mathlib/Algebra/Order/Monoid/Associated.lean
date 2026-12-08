@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.GroupWithZero.Associated
 public import Mathlib.Algebra.Order.IsBotOne
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Order on associates of a monoid
 
@@ -44,10 +47,6 @@ instance : IsBotOneClass (Associates M) where
 
 instance instOrderBot : OrderBot (Associates M) where
   bot_le _ := one_le
-
-@[deprecated _root_.one_le +typeChanged (since := "2026-05-07")]
-protected lemma one_le : 1 ≤ a :=
-  one_le
 
 lemma le_mul_right : a ≤ a * b := ⟨b, rfl⟩
 lemma le_mul_left : a ≤ b * a := by rw [mul_comm]; exact le_mul_right

@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Homology.LinearYonedaObj
 public import Mathlib.CategoryTheory.Abelian.LeftDerived
 public import Mathlib.CategoryTheory.Linear.Yoneda
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ext
 
@@ -24,7 +27,6 @@ compute `Ext` using both projective or injective resolutions.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
