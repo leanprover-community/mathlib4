@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Tactic.Linter.Lint
+public import Mathlib.Init.Tactic.Linter.Lint
 public import Mathlib.Tactic.ToAdditive
 
 public section

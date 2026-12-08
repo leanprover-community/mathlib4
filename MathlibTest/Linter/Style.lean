@@ -1,7 +1,7 @@
 module
 
 import Mathlib.Data.Nat.Basic
-import Mathlib.Tactic.Linter.Style
+import Mathlib.Init.Tactic.Linter.Style
 import Mathlib.Order.SetNotation
 import Mathlib.Tactic.Basic
 import Mathlib.Tactic.Contrapose

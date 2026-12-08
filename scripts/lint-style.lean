@@ -117,7 +117,7 @@ def missingInitImports (opts : LinterOptions) : IO Nat := do
     let hasNoMathlibImport := imports.all fun name ↦ name.getRoot != `Mathlib
     if hasNoMathlibImport then
       modulesWithoutMathlibImports := modulesWithoutMathlibImports.push module
-    if imports.contains `Mathlib.Tactic.Linter.Header then
+    if imports.contains `Mathlib.Init.Tactic.Linter.Header then
       importsHeaderLinter := importsHeaderLinter.push module
 
   -- Every file importing the `header` linter should be (transitively) imported by `Mathlib.Init`.
@@ -131,7 +131,7 @@ def missingInitImports (opts : LinterOptions) : IO Nat := do
       directly, but should import Mathlib.Init instead: {mismatch}\n"
     for mod in mismatch do
       IO.eprintln s!"  • `{mod}` is NOT imported by `Mathlib.Init`.\n    \
-        Please replace `import Mathlib.Tactic.Linter.Header` with `import Mathlib.Init`."
+        Please replace `import Mathlib.Init.Tactic.Linter.Header` with `import Mathlib.Init`."
     return mismatch.size
 
   -- Now, it only remains to check that every module (except for the Header linter itself)
@@ -144,9 +144,9 @@ def missingInitImports (opts : LinterOptions) : IO Nat := do
     let content ← IO.FS.readFile path
     unless content.splitOn "\n" |>.any (·.trimAsciiStart.startsWith "deprecated_module") do
       nonDeprecated := nonDeprecated.push module
-  let missing := nonDeprecated.erase `Mathlib.Tactic.Linter.Header
-    -- This file is imported by `Mathlib/Tactic/Linter/Header.lean`.
-    |>.erase `Mathlib.Tactic.Linter.DirectoryDependency
+  let missing := nonDeprecated.erase `Mathlib.Init.Tactic.Linter.Header
+    -- This file is imported by `Mathlib/Init/Tactic/Linter/Header.lean`.
+    |>.erase `Mathlib.Init.Tactic.Linter.DirectoryDependency
   if missing.size > 0 then
     IO.eprintln s!"error: the following {missing.size} module(s) do not import Mathlib.Init: \
       {missing}\n"
@@ -154,7 +154,7 @@ def missingInitImports (opts : LinterOptions) : IO Nat := do
       if initTransitiveImports.contains mod then
         -- Transitively imported by Init: just needs to import the Header linter
         IO.eprintln s!"  • `{mod}` is transitively imported by `Mathlib.Init`.\n    \
-          Please add `import Mathlib.Tactic.Linter.Header` to `{mod}`."
+          Please add `import Mathlib.Init.Tactic.Linter.Header` to `{mod}`."
       else
         IO.eprintln s!"  • `{mod}` is NOT imported by `Mathlib.Init`.\n    \
           Please add `import Mathlib.Init` to `{mod}`."

@@ -1,8 +1,16 @@
 module
 import Batteries.Tactic.PermuteGoals
 import Batteries.Tactic.SeqFocus
-import Mathlib.Tactic.Linter.UnusedTactic
-import Mathlib.Tactic.AdaptationNote
+import Mathlib.Init.Tactic.Linter.UnusedTactic
+import Mathlib.Init.Tactic.AdaptationNote
+
+-- NOTE(Mathlib.Init): importing any module of `Mathlib.Init` loads the precompiled `Mathlib.Init`
+-- library as a Lake plugin, together with its dependency `Batteries` as a plugin, which runs the
+-- initializers of all of `Batteries`. This registers the `unreachableTactic` and
+-- `unnecessarySeqFocus` linters although this file does not import them, and without the plugins
+-- these options would be unknown here.
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
 
 example (h : 0 + 1 = 0) : False := by
   change 1 = 0 at h

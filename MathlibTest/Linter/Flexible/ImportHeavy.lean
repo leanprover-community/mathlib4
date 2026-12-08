@@ -11,7 +11,7 @@ public import Mathlib.Tactic.Finiteness
 public import Mathlib.Tactic.Group
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.LinearCombination
-public import Mathlib.Tactic.Linter.FlexibleLinter
+public import Mathlib.Init.Tactic.Linter.FlexibleLinter
 public import Mathlib.Tactic.Measurability
 public import Mathlib.Tactic.Module
 public import Mathlib.Tactic.Positivity

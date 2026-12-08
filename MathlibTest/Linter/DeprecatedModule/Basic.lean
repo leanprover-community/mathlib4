@@ -1,7 +1,7 @@
 module
 
-public import Mathlib.Tactic.Linter.DocPrime
-public import Mathlib.Tactic.Linter.DocString
+public import Mathlib.Init.Tactic.Linter.DocPrime
+public import Mathlib.Init.Tactic.Linter.DocString
 
 deprecated_module (since := "2025-04-10")
 
@@ -9,7 +9,7 @@ deprecated_module (since := "2025-04-10")
 info: Deprecated modules
 
 'MathlibTest.Linter.DeprecatedModule.Basic' deprecates to
-#[Mathlib.Tactic.Linter.DocPrime, Mathlib.Tactic.Linter.DocString]
+#[Mathlib.Init.Tactic.Linter.DocPrime, Mathlib.Init.Tactic.Linter.DocString]
 with no message
 -/
 #guard_msgs in
@@ -26,7 +26,7 @@ deprecated_module "We can also give more details about the deprecation" (since :
 info: Deprecated modules
 
 'MathlibTest.Linter.DeprecatedModule.Basic' deprecates to
-#[Mathlib.Tactic.Linter.DocPrime, Mathlib.Tactic.Linter.DocString]
+#[Mathlib.Init.Tactic.Linter.DocPrime, Mathlib.Init.Tactic.Linter.DocString]
 with message 'We can also give more details about the deprecation'
 -/
 #guard_msgs in

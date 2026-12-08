@@ -23,5 +23,5 @@ They are not stable across refactors (e.g. reordering fields in a structure can 
 `_proof_` indices), so depending on them makes code fragile.
 -/
 
-deprecated_module "This linter is now in `Mathlib.Tactic.Linter.SyntaxBased`"
+deprecated_module "This linter is now in `Mathlib.Init.Tactic.Linter.SyntaxBased`"
   (since := "2026-10-04")

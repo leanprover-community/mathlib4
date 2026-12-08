@@ -1,7 +1,7 @@
 module
 
 import Mathlib.Init
-import all Mathlib.Tactic.Linter.Style
+import all Mathlib.Init.Tactic.Linter.Style
 
 namespace Foo
 

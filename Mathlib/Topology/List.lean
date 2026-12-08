@@ -8,8 +8,8 @@ module
 public import Mathlib.Data.Vector.Basic
 public import Mathlib.Topology.Algebra.Monoid.Defs
 
+import Mathlib.Init.Tactic.AdaptationNote
 import Mathlib.Order.Filter.ListTraverse
-import Mathlib.Tactic.AdaptationNote
 import Mathlib.Topology.Constructions
 
 set_option doc.verso true

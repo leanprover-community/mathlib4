@@ -8,7 +8,7 @@ module
 public import Mathlib.MeasureTheory.Covering.Besicovitch
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
-import Mathlib.Tactic.AdaptationNote
+import Mathlib.Init.Tactic.AdaptationNote
 
 /-!
 # Satellite configurations for Besicovitch covering lemma in vector spaces

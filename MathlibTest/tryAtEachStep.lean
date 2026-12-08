@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Tactic.Common
-public import Mathlib.Tactic.TacticAnalysis.Declarations
+public import Mathlib.Init.Tactic.TacticAnalysis.Declarations
 
 -- Disable timing in tests to avoid non-deterministic output
 set_option linter.tacticAnalysis.tryAtEachStep.showTiming false

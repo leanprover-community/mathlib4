@@ -1,6 +1,6 @@
 module
 
-import Mathlib.Tactic.Linter.OverlappingInstances
+import Mathlib.Init.Tactic.Linter.OverlappingInstances
 import Mathlib.Init
 
 public section

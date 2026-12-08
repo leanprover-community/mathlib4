@@ -48,5 +48,5 @@ from mathlib: in summary,
   could also be used, as was in fact clearer.
 -/
 
-deprecated_module "This linter is now in `Mathlib.Tactic.Linter.SyntaxBased`"
+deprecated_module "This linter is now in `Mathlib.Init.Tactic.Linter.SyntaxBased`"
   (since := "2026-10-05")

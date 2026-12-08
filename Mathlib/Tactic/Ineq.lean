@@ -6,7 +6,7 @@ Authors: Robert Y. Lewis
 module
 
 public meta import Mathlib.Data.Ineq
-public meta import Mathlib.Lean.Expr.Basic
+public meta import Mathlib.Init.Lean.Expr.Basic
 
 /-!
 # Parsing inequalities in expressions

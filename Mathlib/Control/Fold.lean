@@ -12,7 +12,7 @@ public import Mathlib.CategoryTheory.Types.Basic
 public import Mathlib.Control.Traversable.Lemmas
 
 import Mathlib.Control.Traversable.Instances
-import Mathlib.Tactic.AdaptationNote
+import Mathlib.Init.Tactic.AdaptationNote
 
 /-!
 # List folds generalized to `Traversable`

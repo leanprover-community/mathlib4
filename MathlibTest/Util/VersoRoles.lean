@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Thrane Christiansen
 -/
 
-import Mathlib.Util.VersoRoles
+import Mathlib.Init.Util.VersoRoles
 import Lean.Elab.GuardMsgs
 import Mathlib.Tactic.Simps
 

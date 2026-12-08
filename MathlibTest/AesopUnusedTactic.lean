@@ -6,7 +6,7 @@ Authors: Jannis Limperg
 module
 
 public import Aesop
-public import Mathlib.Tactic.Linter.UnusedTactic
+public import Mathlib.Init.Tactic.Linter.UnusedTactic
 
 set_option linter.unusedTactic true
 

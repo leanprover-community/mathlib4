@@ -1,7 +1,7 @@
 module
 
-public import Mathlib.Tactic.AdaptationNote
-public import Mathlib.Tactic.Linter.DocString
+public import Mathlib.Init.Tactic.AdaptationNote
+public import Mathlib.Init.Tactic.Linter.DocString
 
 /-! # Tests for the `docstring` linter -/
 

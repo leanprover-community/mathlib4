@@ -5,7 +5,7 @@ Authors: Adam Topaz
 -/
 module
 
-public meta import Mathlib.Lean.Expr.Basic
+public meta import Mathlib.Init.Lean.Expr.Basic
 public meta import Mathlib.Tactic.Simps
 public import Mathlib.Logic.Equiv.Defs
 

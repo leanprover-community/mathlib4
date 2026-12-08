@@ -5,13 +5,19 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 module
 
-import Mathlib.Tactic.Linter.LongDeclaration
+import Mathlib.Init.Tactic.Linter.LongDeclaration
 import Lean.Elab.GuardMsgs
-import Mathlib.Tactic.Lemma
+import Mathlib.Init.Tactic.Lemma
 
 /-! # Regression tests for the long-declaration linter -/
 
 set_option linter.longDeclaration true
+
+-- NOTE(Mathlib.Init): importing any module of `Mathlib.Init` loads the precompiled `Mathlib.Init`
+-- library as a Lake plugin, which runs the initializers of all of `Mathlib.Init`. This registers
+-- the `unusedTactic` linter although this file does not import it, and without the plugin this
+-- option would be unknown here.
+set_option linter.unusedTactic false
 
 -- Use a small bound to keep the boundary tests readable.
 set_option linter.longDeclaration.maxLines 3

@@ -1,10 +1,16 @@
 module
 
 public import Lean.Elab.GuardMsgs
-public import Mathlib.Tactic.AdaptationNote
-public import Mathlib.Tactic.Linter.HashCommandLinter
+public import Mathlib.Init.Tactic.AdaptationNote
+public import Mathlib.Init.Tactic.Linter.HashCommandLinter
 
 set_option linter.hashCommand true
+
+-- NOTE(Mathlib.Init): importing any module of `Mathlib.Init` loads the precompiled `Mathlib.Init`
+-- library as a Lake plugin, which runs the initializers of all of `Mathlib.Init`. This registers
+-- the `unusedTactic` linter although this file does not import it, and without the plugin this
+-- option would be unknown here.
+set_option linter.unusedTactic false
 
 section ignored_commands
 
