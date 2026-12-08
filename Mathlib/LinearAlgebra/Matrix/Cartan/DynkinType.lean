@@ -27,16 +27,16 @@ type, and the predicate that a matrix is one of their Cartan matrices after rela
 * `Matrix.IsOfType.transpose`: the transpose of a matrix of type `t` is of type `t.dual`.
 -/
 
-@[expose] public section
+public section
 
 namespace CartanMatrix
 
 /-- The types `Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂` of the Cartan matrices of finite type. -/
 inductive DynkinType
-  | protected A (n : ℕ)
-  | protected B (n : ℕ)
-  | protected C (n : ℕ)
-  | protected D (n : ℕ)
+  | protected A (n : ℕ) (hn : 1 ≤ n := by lia)
+  | protected B (n : ℕ) (hn : 2 ≤ n := by lia)
+  | protected C (n : ℕ) (hn : 3 ≤ n := by lia)
+  | protected D (n : ℕ) (hn : 4 ≤ n := by lia)
   | protected E₆
   | protected E₇
   | protected E₈
