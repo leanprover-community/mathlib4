@@ -87,6 +87,7 @@ Use the `to_dual existing` syntax to use an existing dual declaration,
 instead of automatically generating it.
 
 Use the `(attr := ...)` syntax to apply attributes to both the original and the dual version:
+
 ```
 @[to_dual (attr := simp)] lemma min_self (a : α) : min a a = a := sorry
 ```

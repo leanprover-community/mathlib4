@@ -41,6 +41,7 @@ def repos : NameSet := .ofArray #[`Mathlib, `Archive, `Counterexamples]
 
 /--
 The main structure containing the information a deprecated declaration.
+
 * `module` is the name of the module containing the deprecated declaration;
 * `decl` is the name of the deprecated declaration;
 * `rgStart` is the `Position` where the deprecated declaration starts;

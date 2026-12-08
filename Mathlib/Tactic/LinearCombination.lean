@@ -80,6 +80,7 @@ def rescale (lems : Ineq.WithStrictness → Name) (ty : Option Expr) (p c : Term
 /--
 Performs macro expansion of a linear combination expression,
 using `+`/`-`/`*`/`/` on equations and values.
+
 * `.proof eq p` means that `p` is a syntax corresponding to a proof of an equation.
   For example, if `h : a = b` then `expandLinearCombo (2 * h)` returns `.proof (c_add_pf 2 h)`
   which is a proof of `2 * a = 2 * b`.
@@ -225,6 +226,7 @@ specified linear combination of (in)equality hypotheses, or other (in)equality p
 which by default is ring-normalization.
 
 Example usage:
+
 ```
 example {a b : ℚ} (h1 : a = 1) (h2 : b = 3) : (a + b) / 2 = 2 := by
   linear_combination (h1 + h2) / 2
@@ -274,6 +276,7 @@ call.
 
 The variant `linear_combination (norm := tac) e` specifies explicitly the "normalization tactic"
 `tac` to be run on the subgoal(s) after constructing the linear combination.
+
 * The default normalization tactic is `ring1` (for equalities) or `Mathlib.Tactic.Ring.prove{LE,LT}`
   (for inequalities). These are finishing tactics: they close the goal or fail.
 * When working in algebraic categories other than commutative rings -- for example fields, abelian

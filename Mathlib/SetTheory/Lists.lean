@@ -32,6 +32,7 @@ atoms and proper ZFA lists belong to the same type, even though atoms of `α` co
 `α` directly. But we don't want to be able to append anything to atoms.
 
 This calls for a two-step definition of ZFA lists:
+
 * First, define ZFA prelists as atoms and proper ZFA prelists. Those proper ZFA prelists are defined
   by inductive appending of (not necessarily proper) ZFA lists.
 * Second, define ZFA lists by rubbing out the distinction between atoms and proper lists.

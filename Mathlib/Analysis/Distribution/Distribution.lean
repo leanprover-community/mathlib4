@@ -45,6 +45,7 @@ The theory will be expanded in future PRs.
 ## Notation
 
 In the `Distributions` scope, we introduce the following notations:
+
 * `𝓓'^{n}(Ω, F)`: the space of `F`-valued distributions on the open set `Ω` with order at most
   `n : ℕ∞`.
 * `𝓓'(Ω, F)`: the space of `F`-valued distributions on the open set `Ω`, i.e `𝓓'^{⊤}(Ω, F)`.

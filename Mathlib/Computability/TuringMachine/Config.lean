@@ -20,6 +20,7 @@ Turing machine for evaluating these functions. This amounts to a constructive pr
 
 * `ToPartrec.Code`: a simplified basis for partial recursive functions, valued in
   `List ℕ →. List ℕ`.
+
   * `ToPartrec.Code.eval`: semantics for a `ToPartrec.Code` program
 -/
 

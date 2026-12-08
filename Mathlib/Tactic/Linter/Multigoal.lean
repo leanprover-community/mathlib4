@@ -26,12 +26,15 @@ Typically, the focusing is achieved by the `cdot`: `·`, but, e.g., `focus` or `
 also serve a similar purpose.
 
 TODO:
+
 * Should the linter flag unnecessary scoping as well?
   For instance, should
+
   ```lean
   example : True := by
     · · exact .intro
   ```
+
   raise a warning?
 * Custom support for "accumulating side-goals", so that once they are all in scope
   they can be solved in bulk via `all_goals` or a similar tactic.

@@ -165,6 +165,7 @@ The computation assumes, but does not enforce, that `elimVar` appears in both `c
 and does not appear in the sum.
 Computing the sum of the two comparisons is easy; the complicated details lie in tracking the
 additional fields of `PComp`.
+
 * The historical set `pcomp.history` of `c1 + c2` is the union of the two historical sets.
 * `vars` is the union of `c1.vars` and `c2.vars`.
 * The effectively eliminated variables of `c1 + c2` are the union of the two effective sets,
@@ -248,6 +249,7 @@ def elimWithSet (a : ℕ) (p : PComp) (comps : PCompSet) : PCompSet :=
 
 /--
 The state for the elimination monad.
+
 * `maxVar`: the largest variable index that has not been eliminated.
 * `comps`: a set of comparisons
 
@@ -291,6 +293,7 @@ def update (maxVar : ℕ) (comps : PCompSet) : LinarithM Unit := do
 
 /--
 `splitSetByVarSign a comps` partitions the set `comps` into three parts.
+
 * `pos` contains the elements of `comps` in which `a` has a positive coefficient.
 * `neg` contains the elements of `comps` in which `a` has a negative coefficient.
 * `notPresent` contains the elements of `comps` in which `a` has coefficient 0.

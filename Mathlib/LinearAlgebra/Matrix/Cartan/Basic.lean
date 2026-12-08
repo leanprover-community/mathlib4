@@ -28,11 +28,13 @@ and shows that two distinct indices of such a matrix are joined by at most a tri
 ## Main definitions
 
 ### Exceptional types and the E family
+
 * `CartanMatrix.E` : The Cartan matrix of type Eₙ
 * `CartanMatrix.F₄` : The Cartan matrix of type F₄
 * `CartanMatrix.G₂` : The Cartan matrix of type G₂
 
 ### Classical types
+
 * `CartanMatrix.A` : The Cartan matrix of type Aₙ₋₁ (corresponding to sl(n))
 * `CartanMatrix.B` : The Cartan matrix of type Bₙ (corresponding to so(2n+1))
 * `CartanMatrix.C` : The Cartan matrix of type Cₙ (corresponding to sp(2n))

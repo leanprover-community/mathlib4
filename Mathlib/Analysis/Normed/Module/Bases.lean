@@ -92,6 +92,7 @@ open scoped Classical in
 A generalized Schauder basis indexed by `β` with summation along filter `L`.
 
 The key fields are:
+
 * `basis`: The basis vectors `e i` for `i : β`
 * `coord`: The coordinate functionals `f i` for `i : β` in the dual space
 * `ortho`: Biorthogonality condition `f i (e j) = if i = j then 1 else 0`

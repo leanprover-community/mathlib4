@@ -44,6 +44,7 @@ A ring of sets is a set of sets containing `∅`, stable by union, set differenc
 * `MeasureTheory.IsSetSemiring.disjointOfUnion_props`: In a `hC : IsSetSemiring C`,
   for a `J : Finset (Set α)` with `J ⊆ C`, there is
   for every `x in J` some `K x ⊆ C` finite, such that
+
   * `⋃ x ∈ J, K x` are pairwise disjoint and do not contain ∅,
   * `⋃ s ∈ K x, s ⊆ x`,
   * `⋃ x ∈ J, x = ⋃ x ∈ J, ⋃ s ∈ K x, s`.

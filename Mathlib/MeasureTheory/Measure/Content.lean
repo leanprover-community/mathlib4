@@ -36,6 +36,7 @@ other choices can be made, and it is not a priori clear what the best interface 
 ## Main definitions
 
 For `μ : Content G`, we define
+
 * `μ.innerContent` : the inner content associated to `μ`.
 * `μ.outerMeasure` : the outer measure associated to `μ`.
 * `μ.measure`      : the Borel measure associated to `μ`.

@@ -76,6 +76,7 @@ Evaluates an expression `e` into a normalized representation as a polynomial.
 
 This is a variant of `Mathlib.Tactic.Ring.eval`, the main driver of the `ring` tactic.
 It differs in
+
 * operating on `Expr` (input) and `Simp.Result` (output), rather than typed `Qq` versions of these;
 * throwing an error if the expression `e` is an atom for the `ring` tactic.
 -/
@@ -132,6 +133,7 @@ of commutative (semi)rings.
 
 * `ring_nf!` will use a more aggressive reducibility setting to identify atoms.
 * `ring_nf (config := cfg)` allows for additional configuration (see `RingNF.Config`):
+
   * `red`: the reducibility setting (overridden by `!`)
   * `zetaDelta`: if true, local let variables can be unfolded (overridden by `!`)
   * `recursive`: if true, `ring_nf` will also recurse into atoms

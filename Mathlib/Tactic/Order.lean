@@ -61,6 +61,7 @@ Consider a quotient `M'` of `M` by the equivalence relation `~`, where `a ~ b` h
 both `a` and `b` are values of some variables `x` and `y` from `T`, and there is
 a chain `x = ... = y` in `T`. Define the relation `R'` on `M'` as `α R' β` if and only if `a R b`
 in `M` for some `a ∈ α` and `b ∈ β`. Then `M'` is a model satisfying `T`:
+
 * For any fact `x = y` in `T`, we have `M'(x) = M'(y)` in `M'`.
 * For any fact `x ≠ y` in `T`, we have `M'(x) ≠ M'(y)`, since otherwise, there would exist
   a chain `x = ... = y` in `T`.
@@ -76,6 +77,7 @@ similarly to the `≤`-graph),
 with the relation `R` defined as `C₁ R C₂` iff `C₂` is reachable from `C₁` in the `≤`-graph. Each
 variable `x` is interpreted as its component `[x]`. This forms a preorder, and we verify that each
 fact in `T'` is satisfied:
+
 * `x = y` is satisfied because `x` and `y` must be in the same component in the `=`-graph.
 * `x ≤ y` is satisfied by the construction of the `≤`-graph.
 * `x ≠ y` is satisfied because otherwise, `x` and `y` would belong to the same component in
@@ -104,6 +106,7 @@ we must show that a model satisfies `T'`. A suitable model consists of the stron
 components of the `≤`-graph, with the relation `R` defined as `C₁ R C₂` iff `C₂` is reachable
 from `C₁`. Each variable `x` is interpreted as its component `[x]`. This forms a partial order, and
 we verify that each fact in `T'` is satisfied:
+
 * `x ≤ y` is satisfied because it directly implies `[x] R [y]`.
 * `x ≠ y` is satisfied because otherwise, `x` and `y` would belong to the same component, leading to
   a contradiction at step 6.
@@ -134,7 +137,9 @@ linear order where `C₁ R C₂` whenever `C₂` is reachable from `C₁`. It is
 in `T'` are satisfied by the model.
 
 ### Lattice
+
 The algorithm for lattices is similar to that for partial orders, with two differences:
+
 1. During the preprocessing step, we add the facts `x ≤ x ⊔ y` and `y ≤ x ⊔ y` if `x ⊔ y` is present
    in the context, and similarly for `⊓`.
 2. In step 5, we expand the `≤`-graph using the following procedure: if a vertex `v` is reachable
@@ -144,6 +149,7 @@ The algorithm for lattices is similar to that for partial orders, with two diffe
 One can show that this algorithm also serves as a decision procedure for the theory of lattices.
 
 ### `⊤` and `⊥`
+
 For `⊤` and `⊥`, we add the edges `(x, ⊤)` and `(⊥, x)` for all vertices `x`, using `le_top`
 and `bot_le`, respectively.
 -/

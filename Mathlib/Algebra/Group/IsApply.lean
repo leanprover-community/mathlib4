@@ -23,6 +23,7 @@ The algebraic `FunLike` typeclasses provide a `simp` lemma of the form `add_appl
 lemma `coe_add`. See note [IsApply classes] for how these classes are intended to be used.
 
 The following pointwise `Is*Apply` typeclasses are available:
+
 * `IsZeroApply`, `IsOneApply`: `0 x = 0` and `1 x = 1`, respectively
 * `IsAddApply`, `IsMulApply`: `(f + g) x = f x + g x` and `(f * g) x = f x * g x`, respectively
 * `IsSubApply`, `IsDivApply`: `(f - g) x = f x - g x` and `(f / g) x = f x / g x`, respectively

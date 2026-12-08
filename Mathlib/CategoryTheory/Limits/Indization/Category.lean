@@ -38,6 +38,7 @@ Limits:
 * the functor `C ⥤ Ind C` preserves small limits (6.1.17).
 
 Colimits:
+
 * `Ind C` has filtered colimits (6.1.8), and the functor `Ind C ⥤ Cᵒᵖ ⥤ Type v` preserves filtered
   colimits,
 * if `C` has coproducts indexed by a finite type `α`, then `Ind C` has coproducts indexed by `α`

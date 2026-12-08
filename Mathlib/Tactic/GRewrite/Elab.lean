@@ -144,6 +144,7 @@ interprets `· → ·` as a relation instead of adding the hypothesis as a side 
   occurrences of `b` with `a`.
 * `grewrite (config := cfg) [e₁, ..., eₙ]` uses `cfg` as configuration. See `GRewrite.Config` for
   details.
+
   * To let `grewrite` unfold more aggressively, as in `erw`, use
     `grewrite (transparency := default) [e₁, ..., eₙ]`.
   * `grewrite +implicationHyp [e₁, ..., eₙ]` interprets `· → ·` as a relation (see `apply_rewrite`).
@@ -279,6 +280,7 @@ replacing a goal `_ < _` by `_ ≤ _`. If this is not possible, then `a < b` is 
   replacing the `n₁, ..., nₖ`th occurrences of `b` with `a`.
 * `nth_grewrite (config := cfg) n₁ ... nₖ [e₁, ..., eₙ]` uses `cfg` as configuration. See
   `GRewrite.Config` for details.
+
   * To let `nth_grewrite` unfold more aggressively, as in `erw`, use
     `nth_grewrite (transparency := default) n₁ ... nₖ [e₁, ..., eₙ]`.
   * `nth_grewrite +implicationHyp n₁ ... nₖ [e₁, ..., eₙ]` interprets `· → ·` as a relation.
@@ -308,6 +310,7 @@ replacing a goal `_ < _` by `_ ≤ _`. If this is not possible, then `a < b` is 
   the `n₁, ..., nₖ`th occurrences of `b` with `a`.
 * `nth_grw (config := cfg) n₁ ... nₖ [e₁, ..., eₙ]` uses `cfg` as configuration. See
   `GRewrite.Config` for details.
+
   * To let `nth_grw` unfold more aggressively, as in `erw`, use
     `nth_grw (transparency := default) n₁ ... nₖ [e₁, ..., eₙ]`.
   * `nth_grw +implicationHyp n₁ ... nₖ [e₁, ..., eₙ]` interprets `· → ·` as a relation.

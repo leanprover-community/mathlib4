@@ -22,6 +22,7 @@ output of a "flexible" tactic (such as `simp`).
 
 For example, this ensures that, if you want to use `simp [...]` in the middle of a proof,
 then you should replace `simp [...]` by one of
+
 * a `suffices \"expr after simp\" by simpa` line;
 * the output of `simp? [...]`, so that the final code contains `simp only [...]`;
 * something else that does not involve `simp`!
@@ -73,11 +74,13 @@ forbid a wider range of combinations.
 ## TODO
 
 The example
+
 ```lean
 example (h : 0 = 0) : True := by
   simp at h
   assumption
 ```
+
 should trigger the linter, since `assumption` uses `h` that has been "stained" by `simp at h`.
 However, `assumption` contains no syntax information for the location `h`, so the linter in its
 current form does not catch this.
@@ -87,6 +90,7 @@ current form does not catch this.
 A large part of the code is devoted to tracking `FVar`s and `MVar`s between tactics.
 
 For the `FVar`s, this follows the following heuristic:
+
 * if the unique name of the `FVar` is preserved, then we use that;
 * otherwise, if the `userName` of the `FVar` is preserved, then we use that;
 * if neither is preserved, we drop the ball and stop tracking the `FVarId`.

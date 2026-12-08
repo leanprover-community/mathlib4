@@ -45,6 +45,7 @@ together.
 * For a categorical approach that defines CW complexes via colimits and transfinite compositions,
   see `Mathlib/Topology/CWComplex/Abstract/Basic.lean`.
   The two approaches are equivalent but serve different purposes:
+
   * This approach is more convenient for concrete geometric arguments
   * The categorical approach is more suitable for abstract arguments and generalizations
 * The definition `RelCWComplex` does not require `X` to be a Hausdorff space.

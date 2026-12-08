@@ -22,6 +22,7 @@ respectively.
 
 A typeclass for bicategories extends `CategoryTheory.CategoryStruct` typeclass. This means that
 we have
+
 * a composition `f ≫ g : a ⟶ c` for each 1-morphisms `f : a ⟶ b` and `g : b ⟶ c`, and
 * an identity `𝟙 a : a ⟶ a` for each object `a : B`.
 

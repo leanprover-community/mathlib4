@@ -38,9 +38,11 @@ duplicated.
   indices, if it exists, as an affine combination of the vertices.
 * `Affine.Simplex.exsphere` is the exsphere with the given set of indices, if it exists, with
   shorthands:
+
   * `Affine.Simplex.excenter` for the center of this sphere
   * `Affine.Simplex.exradius` for the radius of this sphere
 * `Affine.Simplex.insphere` is the insphere, with shorthands:
+
   * `Affine.Simplex.incenter` for the center of this sphere
   * `Affine.Simplex.inradius` for the radius of this sphere
 

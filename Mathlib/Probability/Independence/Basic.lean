@@ -45,6 +45,7 @@ The definitions of independence in this file are a particular case of independen
 kernel and a measure, as defined in the file `Kernel.lean`.
 
 We provide four definitions of independence:
+
 * `iIndepSets`: independence of a family of sets of sets `pi : ι → Set (Set Ω)`. This is meant to
   be used with π-systems.
 * `iIndep`: independence of a family of measurable space structures `m : ι → MeasurableSpace Ω`,

@@ -27,12 +27,14 @@ We prove inequalities between these covering and packing numbers.
   an `ε`-separated set in `A`.
 
 We define sets achieving these minimal/maximal cardinalities when they exist:
+
 * `minimalCover`: a finite internal `ε`-cover of a set `A` by closed balls with minimal cardinality.
 * `maximalSeparatedSet`: a finite `ε`-separated subset of a set `A` with maximal cardinality.
 
 ## Main statements
 
 We have the following inequalities between covering and packing numbers:
+
 * `externalCoveringNumber_le_coveringNumber`: external covering number ≤ covering number.
 * `packingNumber_two_mul_le_externalCoveringNumber`: packing number for `2 * ε` ≤ external covering
   number for `ε`.

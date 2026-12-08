@@ -28,6 +28,7 @@ public import Mathlib.Algebra.Ring.Action.Basic
   `M` acting on the ring `R` and `N` acting on the ring `S`.
 
 The above types have corresponding classes:
+
 * `MulActionHomClass F φ X Y` states that `F` is a type of bundled `X → Y` homs
   which are `φ`-equivariant;
   `AddActionHomClass F φ X Y` is its additive version.

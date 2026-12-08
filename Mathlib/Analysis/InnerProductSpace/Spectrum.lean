@@ -27,6 +27,7 @@ compactness of the operator or finite-dimensionality of the underlying space, no
 
 The second part of the file covers properties of self-adjoint operators in finite dimension.
 Letting `T` be a self-adjoint operator on a finite-dimensional inner product space `T`,
+
 * The definition `LinearMap.IsSymmetric.diagonalization` provides a linear isometry equivalence `E`
   to the direct sum of the eigenspaces of `T`.  The theorem
   `LinearMap.IsSymmetric.diagonalization_apply_self_apply` states that, when `T` is transferred via

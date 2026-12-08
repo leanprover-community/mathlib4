@@ -105,6 +105,7 @@ instance : ToString FormatError where
 
 /--
 Produces a `FormatError` from the input data.  It expects
+
 * `ls` to be a "user-typed" string;
 * `ms` to be a "pretty-printed" string;
 * `msg` to be a custom error message, such as `extra space` or `remove line break`;

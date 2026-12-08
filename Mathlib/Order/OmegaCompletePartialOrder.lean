@@ -38,10 +38,12 @@ supremum helps define the meaning of recursive procedures.
 * product types
 * `OrderHom`
 * `ContinuousHom` (with notation →𝒄)
+
   * an instance of `OmegaCompletePartialOrder (α →𝒄 β)`
 * `ContinuousHom.ofFun`
 * `ContinuousHom.ofMono`
 * continuous functions:
+
   * `id`
   * `ite`
   * `const`

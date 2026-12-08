@@ -16,6 +16,7 @@ i.e. uses of the `obtain` tactic which do not immediately provide a proof.
 ## Example
 
 There are six different kinds of `obtain` uses. In one example, they look like this.
+
 ```
 theorem foo : True := by
   -- These cases are fine.

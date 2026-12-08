@@ -16,6 +16,7 @@ In this file we prove Fubini's theorem.
 ## Main results
 
 * `MeasureTheory.integrable_prod_iff` states that a binary function is integrable iff both
+
   * `y ↦ f (x, y)` is integrable for almost every `x`, and
   * the function `x ↦ ∫ ‖f (x, y)‖ dy` is integrable.
 * `MeasureTheory.integral_prod`: Fubini's theorem. It states that for an integrable function

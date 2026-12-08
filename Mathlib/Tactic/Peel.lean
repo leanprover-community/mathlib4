@@ -54,11 +54,14 @@ with `∃`, as well as `∀ᶠ` and `∃ᶠ`, and it can even be applied to a se
 that this is a logically weaker setup, so using this tactic is not always feasible.
 
 For a more complex example, given a hypothesis and a goal:
+
 ```
 h : ∀ ε > (0 : ℝ), ∃ N : ℕ, ∀ n ≥ N, 1 / (n + 1 : ℝ) < ε
 ⊢ ∀ ε > (0 : ℝ), ∃ N : ℕ, ∀ n ≥ N, 1 / (n + 1 : ℝ) ≤ ε
 ```
+
 (which differ only in `<`/`≤`), applying `peel h with ε hε N n hn h_peel` will yield a tactic state:
+
 ```
 h : ∀ ε > (0 : ℝ), ∃ N : ℕ, ∀ n ≥ N, 1 / (n + 1 : ℝ) < ε
 ε : ℝ

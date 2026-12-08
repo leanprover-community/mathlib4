@@ -24,6 +24,7 @@ and the actions
 which matches the action of `Set.mulActionSet`.
 
 This file also provides:
+
 * `Submodule.pointwiseSetSMulSubmodule`: for `R`-module `M`, a `s : Set R` can act on
   `N : Submodule R M` by defining `s • N` to be the smallest submodule containing all `a • n`
   where `a ∈ s` and `n ∈ N`.

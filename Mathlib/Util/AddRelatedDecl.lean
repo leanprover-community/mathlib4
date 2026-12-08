@@ -89,6 +89,7 @@ This helper:
 * supports copying attributes.
 
 Arguments:
+
 * `src : Name` is the existing declaration that we are modifying.
 * `prefix_ : String` will be prepended and `suffix : String` will be appended to `src`
   to form the name of the new declaration.

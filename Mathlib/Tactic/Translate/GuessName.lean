@@ -114,9 +114,11 @@ def decapitalizeFirstLike (s : String) : List String → List String
 Apply the `nameDict` and decapitalize the output like the input.
 
 E.g.
+
 ```
 #eval applyNameDict ["Inv", "HMul", "LE", "Conjugate₂", "SMul", "_", "ne", "_", "top"]
 ```
+
 yields `["Neg", "HAdd", "LE", "Conjugate₂", "VAdd", "_", "ne", "_", "top"]`.
 -/
 def applyNameDict (g : GuessNameData) : List String → List String

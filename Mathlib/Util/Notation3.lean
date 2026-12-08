@@ -509,10 +509,12 @@ def withHeadRefIfTagAppFns (d : Delab) : Delab := do
 `notation3` declares notation using Lean-3-style syntax.
 
 Examples:
+
 ```
 notation3 "∀ᶠ " (...) " in " f ", " r:(scoped p => Filter.eventually p f) => r
 notation3 "MyList[" (x", "* => foldr (a b => MyList.cons a b) MyList.nil) "]" => x
 ```
+
 By default notation is unable to mention any variables defined using `variable`, but
 `local notation3` is able to use such local variables.
 

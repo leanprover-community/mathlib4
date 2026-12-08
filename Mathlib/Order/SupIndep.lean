@@ -29,10 +29,12 @@ sup-independent if, for all `a`, `f a` and the supremum of the rest are disjoint
 ## Main statements
 
 * In a distributive lattice, supremum independence is equivalent to pairwise disjointness:
+
   * `Finset.supIndep_iff_pairwiseDisjoint`
   * `CompleteLattice.sSupIndep_iff_pairwiseDisjoint`
   * `CompleteLattice.iSupIndep_iff_pairwiseDisjoint`
 * Otherwise, supremum independence is stronger than pairwise disjointness:
+
   * `Finset.SupIndep.pairwiseDisjoint`
   * `sSupIndep.pairwiseDisjoint`
   * `iSupIndep.pairwiseDisjoint`

@@ -20,6 +20,7 @@ The lexicographic order on `List α` is defined by `L < M` iff
 ## See also
 
 Related files are:
+
 * `Mathlib/Combinatorics/Colex.lean`: Colexicographic order on finite sets.
 * `Mathlib/Order/PSigma.lean`: Lexicographic order on `Σ' i, α i`.
 * `Mathlib/Order/PiLex.lean`: Lexicographic order on `Πₗ i, α i`.

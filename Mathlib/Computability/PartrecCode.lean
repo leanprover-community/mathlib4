@@ -449,6 +449,7 @@ end
 * `Nat.Partrec.Code.pair`: Pairs the outputs of argument codes using `Nat.pair`.
 * `Nat.Partrec.Code.comp`: Composition of two argument codes.
 * `Nat.Partrec.Code.prec`: Primitive recursion. Given an argument of the form `Nat.pair a n`:
+
   * If `n = 0`, returns `eval cf a`.
   * If `n = succ k`, returns `eval cg (pair a (pair k (eval (prec cf cg) (pair a k))))`
 * `Nat.Partrec.Code.rfind'`: Minimization starting at a provided value. Given an argument of the

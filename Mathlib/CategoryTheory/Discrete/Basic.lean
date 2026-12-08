@@ -125,10 +125,12 @@ macro "discrete_cases" : tactic =>
 open Lean Elab Tactic in
 /--
 Use:
+
 ```
 attribute [local aesop safe tactic (rule_sets := [CategoryTheory])]
   CategoryTheory.Discrete.discreteCases
 ```
+
 to locally give `cat_disch` the ability to call `cases` on
 `Discrete` and `(_ : Discrete _) ⟶ (_ : Discrete _)` hypotheses.
 -/

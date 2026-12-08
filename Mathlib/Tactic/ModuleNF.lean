@@ -22,6 +22,7 @@ scalar ring encountered, and subtraction requires a ring (see `match_scalars` fo
 on scalar types).
 
 Examples:
+
 ```
 example [AddCommMonoid M] [CommSemiring R] [Module R M] (a b : R) (x : M) :
     a • x + b • x = (a + b) • x := by

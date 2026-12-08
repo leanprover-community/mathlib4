@@ -122,6 +122,7 @@ syntax (name := setBuilder) "{" extBinder " | " term "}" : term
   more info.
 
 See also
+
 * `Data.Finset.Basic` for the `Finset` builder notation elaborator partly overriding this one for
   syntax of the form `{x ∈ s | p x}`.
 * `Data.Fintype.Basic` for the `Finset` builder notation elaborator partly overriding this one for

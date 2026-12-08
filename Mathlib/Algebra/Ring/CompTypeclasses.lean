@@ -22,6 +22,7 @@ A typical use-case is conjugate-linear maps, i.e. when `σ = Complex.conj`; this
 composing two conjugate-linear maps is a linear map, and not a `conj.comp conj`-linear map.
 
 Instances of these typeclasses mostly involving `RingHom.id` are also provided:
+
 * `RingHomInvPair (RingHom.id R) (RingHom.id R)`
 * `[RingHomInvPair σ₁₂ σ₂₁] : RingHomCompTriple σ₁₂ σ₂₁ (RingHom.id R₁)`
 * `RingHomCompTriple (RingHom.id R₁) σ₁₂ σ₁₂`

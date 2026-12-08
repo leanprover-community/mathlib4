@@ -64,6 +64,7 @@ theorem, however, is most convenient for probability measures on pseudo-emetriza
 their Borel sigma algebras.
 
 Some specific considerations on the assumptions in the different implications:
+
 * `MeasureTheory.FiniteMeasure.limsup_measure_closed_le_of_tendsto`, i.e., implication (T) → (C),
   assumes that in the underlying topological space, indicator functions of closed sets have
   decreasing bounded continuous pointwise approximating sequences. The assumption is in the form

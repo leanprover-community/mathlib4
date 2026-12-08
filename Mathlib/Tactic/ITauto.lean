@@ -46,7 +46,9 @@ The intuitionistic logic rules are separated into three groups:
 
 * level 1: No splitting, validity preserving: apply whenever you can.
   Left rules in `Context.add`, right rules in `prove`.
+
   * `Context.add`:
+
     * simplify `Γ, ⊤ ⊢ B` to `Γ ⊢ B`
     * `Γ, ⊥ ⊢ B` is true
     * simplify `Γ, A ∧ B ⊢ C` to `Γ, A, B ⊢ C`
@@ -55,16 +57,20 @@ The intuitionistic logic rules are separated into three groups:
     * simplify `Γ, A ∧ B → C ⊢ D` to `Γ, A → B → C ⊢ D`
     * simplify `Γ, A ∨ B → C ⊢ D` to `Γ, A → C, B → C ⊢ D`
   * `prove`:
+
     * `Γ ⊢ ⊤` is true
     * simplify `Γ ⊢ A → B` to `Γ, A ⊢ B`
   * `search`:
+
     * `Γ, P ⊢ P` is true
     * simplify `Γ, P, P → A ⊢ B` to `Γ, P, A ⊢ B`
 * level 2: Splitting rules, validity preserving: apply after level 1 rules. Done in `prove`
+
   * simplify `Γ ⊢ A ∧ B` to `Γ ⊢ A` and `Γ ⊢ B`
   * simplify `Γ, A ∨ B ⊢ C` to `Γ, A ⊢ C` and `Γ, B ⊢ C`
 * level 3: Splitting rules, not validity preserving: apply only if nothing else applies.
   Done in `search`
+
   * `Γ ⊢ A ∨ B` follows from `Γ ⊢ A`
   * `Γ ⊢ A ∨ B` follows from `Γ ⊢ B`
   * `Γ, (A₁ → A₂) → C ⊢ B` follows from `Γ, A₂ → C, A₁ ⊢ A₂` and `Γ, C ⊢ B`

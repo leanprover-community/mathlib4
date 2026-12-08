@@ -64,31 +64,40 @@ available: `PosSMulMono.of_pos`, `PosSMulReflectLT.of_pos`, `SMulPosMono.of_pos`
 
 As `α` and `β` get more and more structure, those typeclasses end up being equivalent. The commonly
 used implications are:
+
 * When `α`, `β` are partial orders:
+
   * `PosSMulStrictMono → PosSMulMono`
   * `SMulPosStrictMono → SMulPosMono`
   * `PosSMulReflectLE → PosSMulReflectLT`
   * `SMulPosReflectLE → SMulPosReflectLT`
 * When `β` is a linear order:
+
   * `PosSMulStrictMono → PosSMulReflectLE`
   * `PosSMulReflectLT → PosSMulMono` (not registered as instance)
   * `SMulPosReflectLT → SMulPosMono` (not registered as instance)
   * `PosSMulReflectLE → PosSMulStrictMono` (not registered as instance)
   * `SMulPosReflectLE → SMulPosStrictMono` (not registered as instance)
 * When `α` is a linear order:
+
   * `SMulPosStrictMono → SMulPosReflectLE`
 * When `α` is an ordered ring, `β` an ordered group and also an `α`-module:
+
   * `PosSMulMono → SMulPosMono`
   * `PosSMulStrictMono → SMulPosStrictMono`
 * When `α` is a linear ordered semifield, `β` is an `α`-module:
+
   * `PosSMulStrictMono → PosSMulReflectLT`
   * `PosSMulMono → PosSMulReflectLE`
 * When `α` is a semiring, `β` is an `α`-module with `Module.IsTorsionFree`:
+
   * `PosSMulMono → PosSMulStrictMono` (not registered as instance)
 * When `α` is a ring, `β` is an `α`-module with `Module.IsTorsionFree`:
+
   * `SMulPosMono → SMulPosStrictMono` (not registered as instance)
 
 Further, the bundled non-granular typeclasses imply the granular ones like so:
+
 * `IsOrderedModule → PosSMulMono`
 * `IsOrderedModule → SMulPosMono`
 * `IsStrictOrderedModule → PosSMulStrictMono`
@@ -103,6 +112,7 @@ not covered by the current implications, please bring it up on Zulip!
 
 This file uses custom typeclasses instead of abbreviations of `CovariantClass`/`ContravariantClass`
 because:
+
 * They get displayed as classes in the docs. In particular, one can see their list of instances,
   instead of their instances being invariably dumped to the `CovariantClass`/`ContravariantClass`
   list.

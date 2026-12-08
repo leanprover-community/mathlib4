@@ -20,10 +20,12 @@ which are lattices with only two elements, and related ideas.
 ## Main definitions
 
 ### Atoms and Coatoms
+
 * `IsAtom a` indicates that the only element below `a` is `⊥`.
 * `IsCoatom a` indicates that the only element above `a` is `⊤`.
 
 ### Atomic and Atomistic Lattices
+
 * `IsAtomic` indicates that every element other than `⊥` is above an atom.
 * `IsCoatomic` indicates that every element other than `⊤` is below a coatom.
 * `IsAtomistic` indicates that every element is the `sSup` of a set of atoms.
@@ -32,11 +34,13 @@ which are lattices with only two elements, and related ideas.
 * `IsStronglyCoatomic` indicates that for all `a < b`, there is some `x` with `a ≤ x ⋖ b`.
 
 ### Simple Lattices
+
 * `IsSimpleOrder` indicates that an order has only two unique elements, `⊥` and `⊤`.
 * `IsSimpleOrder.boundedOrder`
 * `IsSimpleOrder.distribLattice`
 * Given an instance of `IsSimpleOrder`, we provide the following definitions. These are not
   made global instances as they contain data :
+
   * `IsSimpleOrder.booleanAlgebra`
   * `IsSimpleOrder.completeLattice`
   * `IsSimpleOrder.completeBooleanAlgebra`

@@ -207,10 +207,12 @@ def elabForHeartbeats (cmd : TSyntax `command) (revert : Bool := true) : Command
 standard deviation. The command `#count_heartbeats! n in cmd` runs it `n` times instead.
 
 Example usage:
+
 ```
 #count_heartbeats! in
 def f := 37
 ```
+
 displays the info message `Min: 7 Max: 8 StdDev: 14%`.
 -/
 elab "#count_heartbeats! " n:(num)? "in" ppLine cmd:command : command => do

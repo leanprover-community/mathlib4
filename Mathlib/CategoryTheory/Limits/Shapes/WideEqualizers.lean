@@ -22,6 +22,7 @@ nonempty.
 * `WalkingParallelFamily` is the indexing category used for wide (co)equalizer diagrams
 * `parallelFamily` is a functor from `WalkingParallelFamily` to our category `C`.
 * a `Trident` is a cone over a parallel family.
+
   * there is really only one interesting morphism in a trident: the arrow from the vertex of the
     trident to the domain of f and g. It is called `Trident.ι`.
 * a `wideEqualizer` is now just a `limit (parallelFamily f)`

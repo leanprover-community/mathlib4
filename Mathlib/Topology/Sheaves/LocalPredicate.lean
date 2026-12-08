@@ -27,6 +27,7 @@ any collection of dependent functions on a topological space
 satisfying a "local predicate".
 
 As an application, we check that continuity is a local predicate in this sense, and provide
+
 * `TopCat.sheafToTop`: continuous functions into a topological space form a sheaf
 
 A sheaf constructed in this way has a natural map `stalkToFiber` from the stalks

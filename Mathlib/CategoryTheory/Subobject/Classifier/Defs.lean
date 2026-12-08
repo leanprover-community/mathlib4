@@ -75,6 +75,7 @@ namespace Subobject
       v                       v
       Ω₀ ------truth--------> Ω
 ```
+
 An equivalent formulation replaces `Ω₀` with the terminal object.
 -/
 structure Classifier (C : Type u) [Category.{v} C] where
@@ -189,6 +190,7 @@ lemma isPullback_χ : IsPullback m (Classifier.χ₀ _ U) (χ m) (truth C) :=
       v                       v
       Ω₀ ------truth--------> Ω
 ```
+
 commutes.
 -/
 @[reassoc]
@@ -218,6 +220,7 @@ instance : IsRegularMono (truth C) := ⟨⟨truthIsRegularMono⟩⟩
       v                       v
       Ω₀ ------truth--------> Ω
 ```
+
 being a pullback for any monic `m` means that every monomorphism
 in `C` is the pullback of a regular monomorphism; since regularity
 is stable under base change, every monomorphism is regular.

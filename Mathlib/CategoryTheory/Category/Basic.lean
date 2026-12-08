@@ -42,11 +42,14 @@ specified explicitly, as `Category.{v} C`.
 
 Typically any concrete example will either be a `SmallCategory`, where `v = u`,
 which can be introduced as
+
 ```
 universe u
 variable {C : Type u} [SmallCategory C]
 ```
+
 or a `LargeCategory`, where `u = v+1`, which can be introduced as
+
 ```
 universe u
 variable {C : Type (u+1)} [LargeCategory C]
@@ -61,13 +64,17 @@ when we write `Category C`, while the universe parameter `v` for the morphisms
 cannot be automatically inferred, through the category theory library
 we introduce universe parameters with morphism levels listed first,
 as in
+
 ```
 universe v u
 ```
+
 or
+
 ```
 universe v₁ v₂ u₁ u₂
 ```
+
 when multiple independent universes are needed.
 
 This has the effect that we can simply write `Category.{v} C`
@@ -155,6 +162,7 @@ This gives a speedup because `simp` (called by `aesop`) can be very slow.
 https://github.com/leanprover-community/mathlib4/pull/25475 contains measurements from June 2025.
 
 Implementation notes:
+
 * `refine id ?_`:
   In some cases it is important that the type of the proof matches the expected type exactly.
   e.g. if the goal is `2 = 1 + 1`, the `rfl` tactic will give a proof of type `2 = 2`.

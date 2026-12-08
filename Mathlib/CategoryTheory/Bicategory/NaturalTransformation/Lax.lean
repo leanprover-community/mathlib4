@@ -15,6 +15,7 @@ Just as there are natural transformations between functors, there are transforma
 between lax functors. The equality in the naturality condition of a natural transformation gets
 replaced by a specified 2-morphism. Now, there are three possible types of transformations (between
 lax functors):
+
 * lax natural transformations;
 * oplax natural transformations;
 * strong natural transformations.

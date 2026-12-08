@@ -38,10 +38,12 @@ The main results are four variants of Dirichlet's approximation theorem:
   with `|k * ξ i - j i| < 1 / n` for all `i`.
 
 and
+
 * `Real.infinite_rat_abs_sub_lt_one_div_den_sq_of_irrational`, which states that
   for irrational `ξ`, the set `{q : ℚ | |ξ - q| < 1/q.den^2}` is infinite.
 
 We also show a converse,
+
 * `Rat.finite_rat_abs_sub_lt_one_div_den_sq`, which states that the set above is finite
   when `ξ` is a rational number.
 

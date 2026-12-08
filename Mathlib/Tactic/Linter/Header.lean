@@ -28,7 +28,9 @@ module doc-string*
 
 remaining file
 ```
+
 It emits a warning if
+
 * the copyright statement is malformed;
 * `Mathlib.Tactic` is imported;
 * any import in `Lake` is present;
@@ -231,7 +233,9 @@ import statements*
 module doc-string*
 remaining file
 ```
+
 It emits a warning if
+
 * the copyright statement is malformed;
 * `Mathlib.Tactic` is imported;
 * any import in `Lake` is present;

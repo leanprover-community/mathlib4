@@ -44,6 +44,7 @@ import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
 If `E` and `F` are topological vector space with the topology induced by a family of seminorms, then
 we have a direct method to prove that a linear map is continuous:
+
 * `Seminorm.continuous_from_bounded`: A bounded linear map `f : E →ₗ[𝕜] F` is continuous.
 
 If the topology of a space `E` is induced by a family of seminorms, then we can characterize von

@@ -85,6 +85,7 @@ purpose of this approach is to ensure that terms of the form `(fun i j ↦ _) * 
 appear, as the type of `*` can be misleading.
 
 This is available in bundled forms as:
+
 * `Matrix.ofAddEquiv`
 * `Matrix.ofLinearEquiv`
 -/
@@ -615,6 +616,7 @@ and `Set.range A.col`.
 this is now called `Matrix.replicateCol`)
 
 This is available in bundled forms as:
+
 * `Matrix.colEquiv`
 * `Matrix.colAddEquiv`
 * `Matrix.colLinearEquiv`

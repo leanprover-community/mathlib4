@@ -20,6 +20,7 @@ A coalgebra with an algebra structure is said to be Frobenius when the Frobenius
 is satisfied:
 `(id ⊗ mul') ∘ assoc ∘ (comul ⊗ id) = (mul' ⊗ id) ∘ assoc.symm ∘ (id ⊗ comul)`,
 which in diagrams looks like
+
 ```
 |    |             |    |
 |    μ             μ    |
@@ -28,6 +29,7 @@ which in diagrams looks like
   δ    |         |    δ
   |    |         |    |
 ```
+
 where `μ` stands for multiplication and `δ` for comultiplication.
 We define the left diagram as `Coalgebra.IsFrobenius.left` and the right as
 `Coalgebra.IsFrobenius.right` in order to shorten the names.
@@ -35,6 +37,7 @@ We define the left diagram as `Coalgebra.IsFrobenius.left` and the right as
 When the Frobenius equations are satisfied, we actually get
 `(id ⊗ mul') ∘ assoc ∘ (comul ⊗ id) = comul ∘ mul' = (mul' ⊗ id) ∘ assoc.symm ∘ (id ⊗ comul)`,
 which in diagrams looks like
+
 ```
 |    |                           |    |
 |    μ           |   |           μ    |
@@ -43,6 +46,7 @@ which in diagrams looks like
   δ    |          / \          |    δ
   |    |         |   |         |    |
 ```
+
 In texts, this is what the Frobenius equations are usually referred to as.
 
 ## Main definitions and results

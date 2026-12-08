@@ -230,6 +230,7 @@ This is all the data needed to figure out whether `compute_degree` can make prog
 and, if so, which lemma it should apply.
 
 Sample outputs:
+
 * `natDegree (f + g) ≤ d => (natDegree, LE.le, HAdd.hAdd, d.isMVar, none)` (similarly for `=`);
 * `degree (f * g) = d => (degree, Eq, HMul.hMul, d.isMVar, none)` (similarly for `≤`);
 * `coeff (1 : ℕ[X]) c = x => (coeff, Eq, one, x.isMVar, c.isMVar)` (no `≤` option!).
@@ -429,6 +430,7 @@ def splitApply (mvs static : List MVarId) : MetaM ((List MVarId) × (List MVarId
 Although inconsequential for this function, the list of goals `false_goals` reduces to `False`
 if `norm_num`med.
 `miscomputedDegree?` extracts error information from goals of the form
+
 * `a ≠ b`, assuming it comes from `⊢ coeff_of_given_degree ≠ 0` —
   reducing to `False` means that the coefficient that was supposed to vanish, does not;
 * `a ≤ b`, assuming it comes from `⊢ degree_of_subterm ≤ degree_of_polynomial` —

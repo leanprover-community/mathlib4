@@ -24,6 +24,7 @@ Continuity, the ordering on topologies and (co)induced topologies are related as
 
 * The identity map `(α, t₁) → (α, t₂)` is continuous iff `t₁ ≤ t₂`.
 * A map `f : (α, t) → (β, u)` is continuous
+
   * iff `t ≤ TopologicalSpace.induced f u` (`continuous_iff_le_induced`)
   * iff `TopologicalSpace.coinduced f t ≤ u` (`continuous_iff_coinduced_le`).
 

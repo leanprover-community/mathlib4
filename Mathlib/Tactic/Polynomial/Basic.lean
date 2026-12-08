@@ -104,6 +104,7 @@ the goal if both sides contain the same terms and fails otherwise. `polynomial_n
 subexpressions at a given location.
 
 Variants of `polynomial` include:
+
 * `polynomial`: normalize both sides of an equation and close the goal if they are equal
 * `polynomial!`: run `polynomial` at default transparency
 * `polynomial_nf`: normalize all subexpression of the goal
