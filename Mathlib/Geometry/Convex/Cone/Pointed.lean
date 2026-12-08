@@ -427,29 +427,36 @@ lemma mem_span : x ∈ span R C ↔ ∃ p ∈ C, ∃ n ∈ C, x = p - n := by
   · exact ⟨-n, by simp [hn], x + n, by simp [h, hp], by simp⟩
 
 end DirectedOrderRing
-
-section PositiveCone
+section Nonneg
 
 variable (R E)
 variable [Semiring R] [PartialOrder R] [IsOrderedRing R]
 variable [AddCommMonoid E] [PartialOrder E] [IsOrderedAddMonoid E] [Module R E] [PosSMulMono R E]
 
-/-- The positive cone is the pointed cone formed by the set of nonnegative elements in an ordered
-module. -/
+/-- The pointed cone of nonnegative elements in an ordered module. -/
 @[simps!]
-def positive : PointedCone R E where
+def nonneg : PointedCone R E where
   __ := AddSubmonoid.nonneg E
   smul_mem' c _ hx := by simpa using smul_nonneg c.property hx
 
+@[deprecated (since := "2026-12-08")]
+alias positive := nonneg
+
 @[simp]
-theorem mem_positive {x : E} : x ∈ positive R E ↔ 0 ≤ x :=
+theorem mem_nonneg {x : E} : x ∈ nonneg R E ↔ 0 ≤ x :=
   Iff.rfl
 
+@[deprecated (since := "2026-12-08")]
+alias mem_positive := mem_nonneg
+
 @[simp, norm_cast]
-theorem toConvexCone_positive : ↑(positive R E) = ConvexCone.positive R E :=
+theorem toConvexCone_nonneg : ↑(nonneg R E) = ConvexCone.positive R E :=
   rfl
 
-end PositiveCone
+@[deprecated (since := "2026-12-08")]
+alias toConvexCone_positive := toConvexCone_nonneg
+
+end Nonneg
 
 end PointedCone
 
