@@ -169,6 +169,18 @@ theorem MeasureTheory.Integrable.fourierInv_fourier_eq
   tendsto_nhds_unique (Real.tendsto_integral_gaussian_smul hf h'f v)
     (Real.tendsto_integral_gaussian_smul' hf hv)
 
+/-- If `f` is continuous at `-v`, then `𝓕 (𝓕 f) v = f (-v)`. -/
+theorem MeasureTheory.Integrable.fourier_fourier_eq (hf : Integrable f) (h'f : Integrable (𝓕 f))
+    {v : V} (hv : ContinuousAt f (-v)) : 𝓕 (𝓕 f) v = f (-v) := by
+  rw [← hf.fourierInv_fourier_eq h'f hv, fourierInv_eq_fourier_neg, neg_neg]
+
+/-- If `f` is even and continuous at `v`, then `𝓕 (𝓕 f) v = f v`. -/
+theorem MeasureTheory.Integrable.fourier_fourier_eq_of_even (hf : Integrable f)
+    (h'f : Integrable (𝓕 f)) (he : f.Even) {v : V} (hv : ContinuousAt f v) :
+    𝓕 (𝓕 f) v = f v :=
+  (hf.fourier_fourier_eq h'f
+    (funext he ▸ hv.comp_of_eq continuous_neg.continuousAt (neg_neg v))).trans (he v)
+
 /-- **Fourier inversion formula**: If a function `f` on a finite-dimensional real inner product
 space is continuous, integrable, and its Fourier transform `𝓕 f` is also integrable,
 then `𝓕⁻ (𝓕 f) = f`. -/
@@ -177,6 +189,16 @@ theorem Continuous.fourierInv_fourier_eq (h : Continuous f)
     𝓕⁻ (𝓕 f) = f := by
   ext v
   exact hf.fourierInv_fourier_eq h'f h.continuousAt
+
+/-- If `f` is continuous, then `𝓕 (𝓕 f) v = f (-v)`. -/
+theorem Continuous.fourier_fourier_eq (h : Continuous f) (hf : Integrable f)
+    (h'f : Integrable (𝓕 f)) : 𝓕 (𝓕 f) = fun v ↦ f (-v) :=
+  funext fun _ ↦ hf.fourier_fourier_eq h'f h.continuousAt
+
+/-- If `f` is continuous and even, then `𝓕 (𝓕 f) = f`. -/
+theorem Continuous.fourier_fourier_eq_of_even (h : Continuous f) (hf : Integrable f)
+    (h'f : Integrable (𝓕 f)) (he : f.Even) : 𝓕 (𝓕 f) = f :=
+  funext fun _ ↦ hf.fourier_fourier_eq_of_even h'f he h.continuousAt
 
 /-- **Fourier inversion formula**: If a function `f` on a finite-dimensional real inner product
 space is integrable, and its Fourier transform `𝓕 f` is also integrable, then `𝓕 (𝓕⁻ f) = f` at
