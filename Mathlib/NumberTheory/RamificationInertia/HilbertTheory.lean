@@ -288,33 +288,31 @@ theorem primesOver_eq_singleton [Finite (inertia G P)] : 𝓟.primesOver B = {P}
   Set.eq_singleton_iff_unique_mem.mpr ⟨⟨inferInstance, inferInstance⟩,
     fun Q ⟨_, _⟩ ↦ eq_of_liesOver G P R 𝓟 Q⟩
 
-include G in
-/-- The inertia degree of `P` over `R` equals `1`. -/
-theorem inertiaDeg_eq_one [Finite (inertia G P)]
-    [Algebra.HasSeparableResidueFieldsAt R B (P.under R)] : P.inertiaDeg R = 1 := by
-  have h := ncard_primesOver_mul_card_inertia_mul_finrank (G := inertia G P) (P.under R) P
-  rwa [primesOver_eq_singleton G P, Set.ncard_singleton, one_mul,
-    inertia_eq_top_iff.mpr le_rfl, Subgroup.card_top,
-    mul_eq_left₀ Nat.card_pos.ne'] at h
+variable [IsGaloisGroup G A B] [IsDomain B] [Module.Finite A B] [p.IsPrime]
+  [Algebra.HasSeparableResidueFieldsAt A B p]
 
-variable [p.IsPrime] [Algebra.HasSeparableResidueFieldsAt A B p]
+include G p in
+/-- The inertia degree of `P` over `R` equals `1`. -/
+theorem inertiaDeg_eq_one : P.inertiaDeg R = 1 := by
+  have := IsGaloisGroup.finite G A B
+  have := Algebra.HasSeparableResidueFieldsAt.tower_top p (P.under R) (C := B)
+  have h := ncard_primesOver_mul_card_inertia_mul_finrank (G := inertia G P) (P.under R) P
+  rwa [primesOver_eq_singleton G P, Set.ncard_singleton, one_mul, inertia_inertia_eq_top,
+    Subgroup.card_top, mul_eq_left₀ Nat.card_pos.ne'] at h
 
 include G P p in
 /-- The inertia degree of `𝓟` in `B` equals `1`. -/
-theorem inertiaDegIn_eq_one [Finite (inertia G P)] : 𝓟.inertiaDegIn B = 1 := by
-  have : (P.under R).LiesOver p := LiesOver.tower_bot P (P.under R) p
-  have := Algebra.HasSeparableResidueFieldsAt.tower_top p (P.under R) (C := B)
-  rw [𝓟.inertiaDegIn_eq_inertiaDeg P (inertia G P), inertiaDeg_eq_one G P R]
+theorem inertiaDegIn_eq_one : 𝓟.inertiaDegIn B = 1 := by
+  have := IsGaloisGroup.finite G A B
+  rw [𝓟.inertiaDegIn_eq_inertiaDeg P (inertia G P), inertiaDeg_eq_one G P R p]
 
 include G P in
 /-- The inertia degree of `𝓟` over `A` equals the inertia degree of `p` in `B`. -/
-theorem inertiaDeg_eq [IsGaloisGroup G A B] [Finite G] : 𝓟.inertiaDeg A = p.inertiaDegIn B := by
-  have : (P.under R).LiesOver p := LiesOver.tower_bot P (P.under R) p
-  have := Algebra.HasSeparableResidueFieldsAt.tower_top p (P.under R) (C := B)
-  rw [p.inertiaDegIn_eq_inertiaDeg P G, inertiaDeg_tower 𝓟 P, inertiaDeg_eq_one G P R, mul_one]
+theorem inertiaDeg_eq : 𝓟.inertiaDeg A = p.inertiaDegIn B := by
+  have := IsGaloisGroup.finite G A B
+  rw [p.inertiaDegIn_eq_inertiaDeg P G, inertiaDeg_tower 𝓟 P, inertiaDeg_eq_one G P R p, mul_one]
 
-variable [IsGaloisGroup G A B] [IsDomain A] [IsDomain B] [FaithfulSMul R B] [Module.Finite A B]
-  [Module.Flat A B] [Module.Flat R B]
+variable [IsDomain A] [FaithfulSMul R B] [Module.Flat A B] [Module.Flat R B]
 
 include G P in
 /-- The ramification index of `𝓟` in `B` equals the ramification index of `p` in `B`. -/
@@ -325,9 +323,8 @@ theorem ramificationIdxIn_eq : 𝓟.ramificationIdxIn B = p.ramificationIdxIn B 
   have : 𝓟.IsPrime := P.isPrime_of_liesOver 𝓟
   have : 𝓟.LiesOver p := LiesOver.tower_bot P 𝓟 p
   have := Algebra.HasSeparableResidueFieldsAt.tower_top p 𝓟 (C := B)
-  rw [← card_inertia_eq_ramificationIdxIn (G := inertia G P) 𝓟 P,
-    inertia_eq_top_iff.mpr le_rfl, Subgroup.card_top,
-    card_inertia_eq_ramificationIdxIn p P]
+  rw [← card_inertia_eq_ramificationIdxIn (G := inertia G P) 𝓟 P, inertia_inertia_eq_top,
+    Subgroup.card_top, card_inertia_eq_ramificationIdxIn p P]
 
 include G in
 /-- The ramification index of `P` over `R` equals the ramification index of `p` in `B`. -/
