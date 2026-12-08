@@ -17,6 +17,8 @@ public import Mathlib.Geometry.Convex.Cone.Pointed
 
 namespace LinearMap
 
+section Semiring
+
 variable {R : Type*} [Semiring R] [PartialOrder R] [IsOrderedRing R]
 variable {M : Type*} [AddCommMonoid M] [Module R M]
 
@@ -25,6 +27,9 @@ def nonneg (f : M →ₗ[R] R) : PointedCone R M := (PointedCone.positive R R).c
 
 @[simp] lemma mem_nonneg {f : M →ₗ[R] R} {x : M} :
     x ∈ f.nonneg ↔ 0 ≤ f x := .rfl
+
+@[simp] lemma subset_nonneg {f : M →ₗ[R] R} {s : Set M} :
+    s ⊆ f.nonneg ↔ ∀ x ∈ s, 0 ≤ f x := .rfl
 
 @[simp] lemma nonneg_zero : nonneg (0 : M →ₗ[R] R) = ⊤ := by ext x; simp
 
@@ -35,10 +40,22 @@ lemma le_nonneg_add {C : PointedCone R M} {f g : M →ₗ[R] R}
     (hCf : C ≤ f.nonneg) (hCg : C ≤ g.nonneg) : C ≤ (f + g).nonneg :=
   fun _ hx ↦ add_nonneg (hCf hx) (hCg hx)
 
-/-- The cone hull of a subset of a nonnegative level set of `f` is contained in the nonnegative
-cone of `f`. -/
-lemma hull_le_nonneg_of_subset_preimage_singleton {f : M →ₗ[R] R} {s : Set M} {c : R}
-    (hc : 0 ≤ c) (hs : s ⊆ f ⁻¹' {c}) : PointedCone.hull R s ≤ f.nonneg :=
-  Submodule.span_le.mpr fun x hx ↦ mem_nonneg.mpr <| (hs hx : f x = c) ▸ hc
+@[simp] lemma hull_le_nonneg_iff {f : M →ₗ[R] R} {s : Set M} :
+    PointedCone.hull R s ≤ f.nonneg ↔ ∀ x ∈ s, 0 ≤ f x :=
+  Submodule.span_le
+
+end Semiring
+
+section Ring
+
+variable {R : Type*} [Ring R] [LinearOrder R] [IsOrderedRing R]
+variable {M : Type*} [AddCommGroup M] [Module R M]
+
+/-- The lineality space of the nonnegative cone of `f` is the kernel of `f`. -/
+@[simp] lemma lineal_nonneg (f : M →ₗ[R] R) : f.nonneg.lineal = f.ker := by
+  ext x
+  simp [le_antisymm_iff, and_comm]
+
+end Ring
 
 end LinearMap
