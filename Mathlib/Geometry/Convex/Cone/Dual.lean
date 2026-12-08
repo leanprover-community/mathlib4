@@ -59,7 +59,7 @@ def dual (s : Set M) : PointedCone R N where
 
 @[simp] lemma dual_empty : dual p ∅ = ⊤ := by ext; simp
 @[simp] lemma dual_zero : dual p 0 = ⊤ := by ext; simp
-@[simp] lemma dual_singleton_zero : dual p {0} = ⊤ := dual_zero
+lemma dual_singleton_zero : dual p {0} = ⊤ := dual_zero
 @[simp] lemma dual_ker : dual p (ker p) = ⊤ := by ext; simp +contextual
 
 @[gcongr] lemma dual_anti (h : t ⊆ s) : dual p s ≤ dual p t := fun _y hy _x hx ↦ hy (h hx)
@@ -69,7 +69,7 @@ alias dual_le_dual := dual_anti
 lemma dual_antitone : Antitone (dual p) := fun _ _ h => dual_anti h
 
 /-- The dual cone of a singleton `{x}` is the nonnegative cone of the linear form `p x`. -/
-lemma dual_singleton (x : M) : dual p {x} = (p x).nonneg := by ext; simp
+@[simp] lemma dual_singleton (x : M) : dual p {x} = (p x).nonneg := by ext; simp
 
 lemma dual_union (s t : Set M) : dual p (s ∪ t) = dual p s ⊓ dual p t := by aesop
 
@@ -82,9 +82,13 @@ lemma dual_iUnion {ι : Sort*} (f : ι → Set M) : dual p (⋃ i, f i) = ⨅ i,
 lemma dual_sUnion (S : Set (Set M)) : dual p (⋃₀ S) = sInf (dual p '' S) := by
   ext; simp [forall_comm (α := M)]
 
-/-- The dual cone of `s` equals the intersection of dual cones of the points in `s`. -/
-lemma dual_eq_iInter_dual_singleton (s : Set M) :
-    dual p s = ⋂ i : s, (dual p {i.val} : Set N) := by ext; simp
+/-- The dual cone of `s` is the intersection of the nonnegative cones of the forms `p x` for
+`x ∈ s`. -/
+lemma dual_eq_iInter_nonneg (s : Set M) :
+    dual p s = ⋂ i : s, ((p i).nonneg : Set N) := by ext; simp
+
+@[deprecated (since := "2026-12-08")]
+alias dual_eq_iInter_dual_singleton := dual_eq_iInter_nonneg
 
 /-- Any set is a subset of its double dual cone. -/
 lemma subset_dual_dual : s ⊆ dual p.flip (dual p s) := fun _x hx _y hy ↦ hy hx
