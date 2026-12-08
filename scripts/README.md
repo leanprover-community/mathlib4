@@ -263,8 +263,9 @@ to module `Foo.Bar` (no `srcDir` indirection).
   Exports every citation of a project as a
   [Literature Links](https://github.com/mathlib-initiative/literature-links) annotation, one per
   line: each citation of an entry of `docs/references.bib` in a docstring, written `[text][key]`
-  or `[key]`, or `{cite "key"}[text]` in a Verso docstring, with the entry as CSL-JSON, and each
-  `CrossRef.Tag` attribute. For Mathlib, run
+  or `[key]`, or `{cite "key"}[text]` in a Verso docstring, with the entry as CSL-JSON and the
+  location that a text `Author, *Title* (location)` gives, and each `CrossRef.Tag` attribute.
+  For Mathlib, run
   `lake exe export_citations --repo https://github.com/leanprover-community/mathlib4 --commit $(git rev-parse HEAD) --bibliography https://leanprover-community.github.io/mathlib4_docs/references.html Mathlib`
   after `lake build`; a project that depends on Mathlib runs it with its own repository and
   modules. The output path defaults to `citations.jsonl` (override with `--out`). No workflow runs

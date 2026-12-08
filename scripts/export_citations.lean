@@ -37,10 +37,13 @@ A citation is one of the following.
   Verso docstring, a role `{cite "key"}[text]`. The subject of its annotation is the work: the
   entry as a CSL-JSON `citation`, at the entry's `url` or else the address of its DOI, arXiv
   identifier, zbMATH number or MathSciNet number. An entry that has none of these is at its item
-  of the bibliography page `--bibliography`. The annotation's `id` is `key`, and `text` is the
-  subject's `title` as written: it may name the work, a place in it or both, and no place is read
-  from it. The object is the declaration, or the module when the citation is in a module
-  docstring.
+  of the bibliography page `--bibliography`. The object is the declaration, or the module when
+  the citation is in a module docstring. The annotation's `id` is `key`.
+
+  The text may give a location in the work, in the format of `docs/references.bib`,
+  `Author, *Title* (location)`: the location is what the parentheses that end the text hold, when
+  they follow the title in italics. The subject then has the location as its `title`, and the
+  `id` is `key:location`. No location is read from a text in another form.
 * A cross-reference tag such as `@[stacks 05GG "(1)"]`. The subject of its annotation is the entry
   of the database, with the tag under the database's short name in `identifiers`, the object is
   the declaration, and the tag's comment is the `note`.
@@ -283,14 +286,13 @@ def BibEntry.otherIdentifiers (e : BibEntry) : List (String × Json) :=
 /-! ### The citations of the loaded modules -/
 
 /-- A citation of the entry `key` of the BibTeX file, in a docstring of the module `module`: the
-docstring of the declaration `decl?`, named as Lean prints it, or a module docstring. Its `text`
-is that of the role `{cite "key"}[text]` or of the brackets `[text][key]`, and is empty for
-`[key]`. -/
+docstring of the declaration `decl?`, named as Lean prints it, or a module docstring. Its
+`location` is the one that its text gives, and is empty when the text gives none. -/
 structure BibCitation where
   module : String
   decl? : Option String
   key : String
-  text : String
+  location : String
   deriving BEq, Inhabited
 
 /-- The docstring that the citation is in, for a message. -/
@@ -300,10 +302,11 @@ def BibCitation.site (c : BibCitation) : String :=
   | none => s!"a module docstring of `{c.module}`"
 
 open Doc in
-/-- The text of an inline element of a docstring. -/
+/-- The text of an inline element of a docstring, with `*` around what is emphasized. -/
 partial def inlineText : Inline ElabInline → String
   | .text s | .code s | .math _ s | .linebreak s => s
-  | .emph xs | .bold xs | .concat xs | .link xs _ | .footnote _ xs | .other _ xs =>
+  | .emph xs | .bold xs => s!"*{String.join (xs.map inlineText).toList}*"
+  | .concat xs | .link xs _ | .footnote _ xs | .other _ xs =>
     String.join (xs.map inlineText).toList
   | .image alt _ => alt
 
@@ -333,7 +336,7 @@ partial def partCites (p : Part ElabInline ElabBlock Empty) : Array (String × S
   p.title.flatMap inlineCites ++ p.content.flatMap blockCites ++ p.subParts.flatMap partCites
 
 /-- The key and the text of each citation `[text][key]` or `[key]` in the docstring `doc`, which
-is not a Verso docstring; the text is without its `*`, and empty for `[key]`. As in doc-gen4,
+is not a Verso docstring; the text is as it is written, and empty for `[key]`. As in doc-gen4,
 which links these to the bibliography, brackets cite when they hold just a key of `bib`. Brackets
 that are a link of their own, `[key](…)` or `[key][…]`, or its definition, `[key]: …`, do not. -/
 def bracketCites (bib : Std.HashMap String BibEntry) (doc : String) : Array (String × String) :=
@@ -347,10 +350,35 @@ def bracketCites (bib : Std.HashMap String BibEntry) (doc : String) : Array (Str
       if after.startsWith "(" || after.startsWith ":" || (after.isEmpty && i + 1 < pieces.size)
       then continue
       let text := match (if 2 ≤ i then pieces[i - 1]!.splitOn "]" else []) with
-        | [text, ""] => squash (text.replace "*" "")
+        | [text, ""] => squash text
         | _ => ""
       found := found.push (key, text)
     return found
+
+/-- The text before the `(` that matches the `)` that ends a text, reversed, and the text between
+the two. Here `text` is the text before the `)`, reversed, `depth` is the number of `)` read and
+not yet matched, and `inside` is what has been read. -/
+def openingParenthesis : (text : List Char) → (depth : Nat) → (inside : List Char) →
+    Option (List Char × List Char)
+  | [], _, _ => none
+  | '(' :: before, 0, inside => some (before, inside)
+  | '(' :: text, depth + 1, inside => openingParenthesis text depth ('(' :: inside)
+  | ')' :: text, depth, inside => openingParenthesis text (depth + 1) (')' :: inside)
+  | c :: text, depth, inside => openingParenthesis text depth (c :: inside)
+
+/-- The location that the text of a citation gives, in the format of `docs/references.bib`,
+`Author, *Title* (location)`: what the parentheses that end the text hold, when they follow the
+`*` that closes the title. It is empty when the text is not in this form. -/
+def citedLocation (text : String) : String :=
+  match (squash text).toList.reverse with
+  | ')' :: before =>
+    match openingParenthesis before 0 [] with
+    | some (before, inside) =>
+      if (before.dropWhile (· == ' ')).head? == some '*' then
+        squash ((String.ofList inside).replace "*" "")
+      else ""
+    | none => ""
+  | _ => ""
 
 /-- Whether the docstring `doc`, which is not a Verso docstring, has the text of a `{cite}` role.
 Only a Verso docstring makes a role of it. -/
@@ -366,8 +394,8 @@ structure Citations where
 
 /-- The citations of the imported modules whose first name component is one of `roots`, in the
 order of the modules, where `bib` has the entries of the BibTeX file. A docstring's citations of
-an entry are taken once for each text, and a `[key]` only when the same docstring, or another
-module docstring, does not cite the key with a text. -/
+an entry are taken once for each location, and one that gives no location only when the same
+docstring, or another module docstring, does not cite the entry with a location. -/
 def citations (env : Environment) (roots : List Name) (bib : Std.HashMap String BibEntry) :
     Citations := Id.run do
   let mut cited : Array BibCitation := #[]
@@ -381,24 +409,24 @@ def citations (env : Environment) (roots : List Name) (bib : Std.HashMap String 
     for snippet in (getVersoModuleDoc? env module).getD #[] do
       for (key, text) in
           snippet.text.flatMap blockCites ++ snippet.sections.flatMap (partCites ·.2.2) do
-        found := found.push ⟨name, none, key, squash text⟩
+        found := found.push ⟨name, none, key, citedLocation text⟩
     for (decl, doc) in versoDocStringExt.getModuleEntries (level := .server) env idx do
       for (key, text) in doc.text.flatMap blockCites ++ doc.subsections.flatMap partCites do
-        found := found.push ⟨name, some (privateToUserName decl).toString, key, squash text⟩
+        found := found.push ⟨name, some (privateToUserName decl).toString, key, citedLocation text⟩
     -- other docstrings: the brackets
     for doc in (getModuleDoc? env module).getD #[] do
       if hasRoleText doc.doc then unread := unread.push s!"a module docstring of `{name}`"
       for (key, text) in bracketCites bib doc.doc do
-        found := found.push ⟨name, none, key, text⟩
+        found := found.push ⟨name, none, key, citedLocation text⟩
     for (decl, doc) in docStringExt.getModuleEntries (level := .server) env idx do
       let decl := (privateToUserName decl).toString
       if hasRoleText doc then unread := unread.push s!"the docstring of `{decl}`"
       for (key, text) in bracketCites bib doc do
-        found := found.push ⟨name, some decl, key, text⟩
+        found := found.push ⟨name, some decl, key, citedLocation text⟩
     let mut kept : Array BibCitation := #[]
     for c in found do
-      if c.text.isEmpty &&
-          found.any (fun d => d.decl? == c.decl? && d.key == c.key && !d.text.isEmpty) then
+      if c.location.isEmpty &&
+          found.any (fun d => d.decl? == c.decl? && d.key == c.key && !d.location.isEmpty) then
         continue
       unless kept.contains c do kept := kept.push c
     cited := cited ++ kept
@@ -445,20 +473,21 @@ def BibEntry.whereabouts (e : BibEntry) (page? : Option String) : Option (List (
       ("location", json% { fragment : $("ref_" ++ e.key) })]
   | none, none => none
 
-/-- The annotation of the citation `c` of the entry `e`. Its `id` is the key, and the text of the
-citation, which Mathlib writes freely, is its `title` as written: no place in the work is read
-from it. It is an error if the entry has a malformed identifier, or has no address when there is
-no bibliography page `page?`. -/
+/-- The annotation of the citation `c` of the entry `e`. Its `id` is the key, followed by the
+location when the citation gives one, which is then the `title` of the subject. It is an error if
+the entry has a malformed identifier, or has no address when there is no bibliography page
+`page?`. -/
 def bibLine (repo commit : String) (page? : Option String) (e : BibEntry) (c : BibCitation) :
     Except String Line := do
   discard e.identifiers
   let some whereabouts := e.whereabouts page?
     | throw s!"the entry `{e.key}` has no `url`, `doi`, `zbl`, `mrnumber` or arXiv `eprint`, and \
         there is no `--bibliography` page"
+  let id := if c.location.isEmpty then e.key else s!"{e.key}:{c.location}"
   let subject := Json.mkObj <| whereabouts ++ [("citation", e.csl)] ++
-    opt "title" (some c.text |>.filter (!·.isEmpty)) ++
+    opt "title" (some c.location |>.filter (!·.isEmpty)) ++
     if e.otherIdentifiers.isEmpty then [] else [("identifiers", Json.mkObj e.otherIdentifiers)]
-  return (e.key, c.decl?.getD c.module, (json% { id : $(e.key), subject : [$(subject)],
+  return (id, c.decl?.getD c.module, (json% { id : $(id), subject : [$(subject)],
     object : [$(leanEnd repo commit c.module c.decl?)] }).compress)
 
 /-- The annotations of the citations `c`, one JSON line each, sorted by `id`, then by declaration,
