@@ -80,6 +80,36 @@ protected def dual : DynkinType → DynkinType
   | .B 0 h | .B 1 h | .C 0 h | .C 1 h | .C 2 h => by lia
   | .A .. | .D .. | .E₆ | .E₇ | .E₈ | .F₄ | .G₂ => rfl
 
+@[simp] lemma dual_A (n : ℕ) (hn : 1 ≤ n) : (DynkinType.A n hn).dual = .A n := by
+  simp [DynkinType.dual]
+
+@[simp] lemma dual_B_two : (DynkinType.B 2).dual = .B 2 := by
+  simp [DynkinType.dual]
+
+@[simp] lemma dual_B (n : ℕ) (hn : 3 ≤ n) : (DynkinType.B n (by lia)).dual = .C n := by
+  obtain ⟨n, rfl⟩ : ∃ k, n = k + 3 := ⟨n - 3, by lia⟩
+  rfl
+
+@[simp] lemma dual_C (n : ℕ) (hn : 3 ≤ n) : (DynkinType.C n hn).dual = .B n := by
+  simp [DynkinType.dual]
+
+@[simp] lemma dual_D (n : ℕ) (hn : 4 ≤ n) : (DynkinType.D n hn).dual = .D n := by
+  simp [DynkinType.dual]
+
+@[simp] lemma dual_E₆ : DynkinType.E₆.dual = .E₆ := by simp [DynkinType.dual]
+
+@[simp] lemma dual_E₇ : DynkinType.E₇.dual = .E₇ := by simp [DynkinType.dual]
+
+@[simp] lemma dual_E₈ : DynkinType.E₈.dual = .E₈ := by simp [DynkinType.dual]
+
+@[simp] lemma dual_F₄ : DynkinType.F₄.dual = .F₄ := by simp [DynkinType.dual]
+
+@[simp] lemma dual_G₂ : DynkinType.G₂.dual = .G₂ := by simp [DynkinType.dual]
+
+@[simp] lemma rank_dual (t : DynkinType) : t.dual.rank = t.rank := by
+  unfold DynkinType.dual
+  split <;> rfl
+
 end DynkinType
 
 end CartanMatrix
