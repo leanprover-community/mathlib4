@@ -32,15 +32,14 @@ open Lean Meta
 or the negation thereof.
 -/
 partial def isNNRealProp (e : Expr) : MetaM Bool := succeeds do
-  let (_, _, .const ``NNReal _, _, _) ← e.ineqOrNotIneq? | failure
+  let (_, _, ty, _, _) ← e.ineqOrNotIneq?
+  let .const ``NNReal _ := ty.cleanupAnnotations | failure
 
 /-- If `e` is of the form `((x : ℝ≥0) : ℝ)`, `NNReal.toReal e` returns `x`. -/
 def getNNRealToRealArg? (e : Expr) : Option Expr :=
   match e with
   | .app (.const ``NNReal.toReal _) n => some n
   | _ => none
-
-@[deprecated (since := "2026-05-27")] alias isNNRealtoReal := getNNRealToRealArg?
 
 /--
 `getNNRealComparisons e` returns a list of all subexpressions of `e` of the form `(x : ℝ)`.
@@ -62,8 +61,6 @@ def mkToRealNonnegProof? (e : Expr) : MetaM (Option Expr) :=
   catch e => do
     trace[linarith] "Got exception when using `coe_nonneg` {e.toMessageData}"
     return none
-
-@[deprecated (since := "2026-05-27")] alias mk_toReal_nonneg_prf := mkToRealNonnegProof?
 
 initialize nnrealToRealTransform.set fun l => do
   let l ← l.mapM fun e => do

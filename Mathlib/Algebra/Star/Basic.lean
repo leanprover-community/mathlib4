@@ -458,7 +458,6 @@ end
 
 /-! ### Instances -/
 
-
 namespace Units
 
 variable [Monoid R] [StarMul R]
@@ -603,13 +602,16 @@ theorem op_star [Star R] (r : R) : op (star r) = star (op r) :=
 instance [InvolutiveStar R] : InvolutiveStar Rᵐᵒᵖ where
   star_involutive r := unop_injective (star_star r.unop)
 
+instance [Star R] [TrivialStar R] : TrivialStar Rᵐᵒᵖ where
+  star_trivial r := unop_injective (star_trivial r.unop)
+
 instance [Mul R] [StarMul R] : StarMul Rᵐᵒᵖ where
   star_mul x y := unop_injective (star_mul y.unop x.unop)
 
 instance [AddMonoid R] [StarAddMonoid R] : StarAddMonoid Rᵐᵒᵖ where
   star_add x y := unop_injective (star_add x.unop y.unop)
 
-instance [NonUnitalSemiring R] [StarRing R] : StarRing Rᵐᵒᵖ where
+instance [NonUnitalNonAssocSemiring R] [StarRing R] : StarRing Rᵐᵒᵖ where
   star_add x y := unop_injective (star_add x.unop y.unop)
 
 instance {M : Type*} [Star R] [Star M] [SMul R M] [StarModule R M] :
@@ -618,9 +620,9 @@ instance {M : Type*} [Star R] [Star M] [SMul R M] [StarModule R M] :
 
 end MulOpposite
 
-/-- A commutative star monoid is a star module over its opposite via
-`Monoid.toOppositeMulAction`. -/
-instance StarSemigroup.toOpposite_starModule [CommMonoid R] [StarMul R] :
+/-- A commutative star magma is a star module over its opposite via
+`Mul.toOppositeSMul`. -/
+instance StarMul.toOppositeStarModule [CommMagma R] [StarMul R] :
     StarModule Rᵐᵒᵖ R :=
   ⟨fun r s => star_mul' s r.unop⟩
 

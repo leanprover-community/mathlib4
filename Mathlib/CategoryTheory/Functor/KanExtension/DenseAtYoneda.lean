@@ -5,9 +5,10 @@ Authors: Joël Riou, Bhavik Mehta
 -/
 module
 
-public import Mathlib.CategoryTheory.Comma.Presheaf.Basic
 public import Mathlib.CategoryTheory.Functor.KanExtension.Dense
 public import Mathlib.CategoryTheory.Limits.Over
+
+import Mathlib.CategoryTheory.Comma.Presheaf.Basic
 
 /-!
 # The Yoneda embedding is dense
@@ -16,15 +17,15 @@ Any presheaf of types is a colimit of representable presheaves.
 This is stated in two ways for each of the variants of the
 Yoneda embedding (`yoneda`, `uliftYoneda` and `shrinkYoneda`):
 * as the fact that for any `P : Cᵒᵖ ⥤ Type _`, there is a colimit
-cocone involving representable presheaves that is indexed by
-the opposite category of the category of elements of `P`,
-see `Functor.Elements.isColimitShrinkYonedaCocone` for the case
-of `shrinkYoneda`.
+  cocone involving representable presheaves that is indexed by
+  the opposite category of the category of elements of `P`,
+  see `Functor.Elements.isColimitShrinkYonedaCocone` for the case
+  of `shrinkYoneda`.
 * when the opposite of the category of elements is replaced by
-categories of costructured arrows for the Yoneda embedding,
-we get definitions like `denseAtShrinkYoneda`, which expresses
-that the Yoneda embedding is a dense functor, a fact which is
-also stated using `Functor.IsDense` instances.
+  categories of costructured arrows for the Yoneda embedding,
+  we get definitions like `denseAtShrinkYoneda`, which expresses
+  that the Yoneda embedding is a dense functor, a fact which is
+  also stated using `Functor.IsDense` instances.
 
 ## References
 
@@ -96,7 +97,7 @@ def yonedaCocone (P : Cᵒᵖ ⥤ Type v) :
     Cocone ((π P).leftOp ⋙ CategoryTheory.yoneda) where
   pt := P
   ι.app x := yonedaEquiv.symm x.unop.val
-  ι.naturality x y f := by simp [yonedaEquiv_symm_naturality_left f.unop.1.unop]
+  ι.naturality x y f := by simp [yonedaEquiv_symm_naturality_left f.unop.hom.unop]
 
 /-- Let `P : Cᵒᵖ ⥤ Type v` be a presheaf. For any `X : Cᵒᵖ`,
 the cocone `yonedaCocone P` becomes colimit after applying
@@ -126,7 +127,7 @@ def uliftYonedaCocone (P : Cᵒᵖ ⥤ Type max w v) :
     Cocone ((π P).leftOp ⋙ uliftYoneda.{w}) where
   pt := P
   ι.app x := uliftYonedaEquiv.symm x.unop.val
-  ι.naturality x y f := by simp [uliftYonedaEquiv_symm_naturality_left f.unop.1.unop]
+  ι.naturality x y f := by simp [uliftYonedaEquiv_symm_naturality_left f.unop.hom.unop]
 
 attribute [local implicit_reducible] Equiv.ulift in
 /-- Let `P : Cᵒᵖ ⥤ Type max w v` be a presheaf. For any `X : Cᵒᵖ`,
