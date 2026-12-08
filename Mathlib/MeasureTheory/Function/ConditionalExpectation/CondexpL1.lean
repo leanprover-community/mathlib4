@@ -27,11 +27,9 @@ The conditional expectation of an `L²` function is defined in
 ## Main definitions
 
 * `condExpL1`: Conditional expectation of a function as a linear map from `L1` to itself.
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -65,11 +63,9 @@ takes `x : G` to the conditional expectation of the indicator of the set `s` wit
 seen as an element of `α →₁[μ] G`.
 -/
 
-
 variable {m m0 : MeasurableSpace α} {μ : Measure α} {s t : Set α} [NormedSpace ℝ G]
 
 section CondexpIndL1Fin
-
 
 /-- Conditional expectation of the indicator of a measurable set with finite measure,
 as a function in L1. -/
@@ -116,7 +112,7 @@ theorem norm_condExpIndL1Fin_le (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (x 
   rw [L1.norm_eq_integral_norm, ← ENNReal.toReal_ofReal (norm_nonneg x), measureReal_def,
     ← ENNReal.toReal_mul,
     ← ENNReal.ofReal_le_iff_le_toReal (ENNReal.mul_ne_top hμs ENNReal.ofReal_ne_top),
-    ofReal_integral_norm_eq_lintegral_enorm]
+    ofReal_integral_norm_eq_lintegral_eNorm]
   swap; · rw [← memLp_one_iff_integrable]; exact Lp.memLp _
   have h_eq :
     ∫⁻ a, ‖condExpIndL1Fin hm hs hμs x a‖ₑ ∂μ = ∫⁻ a, ‖condExpIndSMul hm hs hμs x a‖ₑ ∂μ := by
@@ -145,7 +141,6 @@ theorem condExpIndL1Fin_disjoint_union (hs : MeasurableSet s) (ht : MeasurableSe
 end CondexpIndL1Fin
 
 section CondexpIndL1
-
 
 open scoped Classical in
 /-- Conditional expectation of the indicator of a set, as a function in L1. Its value for sets
@@ -310,7 +305,6 @@ end CondexpInd
 
 section CondexpL1
 
-
 variable {m m0 : MeasurableSpace α} {μ : Measure α} {hm : m ≤ m0} [SigmaFinite (μ.trim hm)]
   {f g : α → F'} {s : Set α}
 
@@ -445,7 +439,6 @@ theorem condExpL1CLM_of_aestronglyMeasurable' (f : α →₁[μ] F') (hfm : AESt
 
 end CondExpL1CLM
 
-set_option linter.overlappingInstances false in
 /-- Conditional expectation of a function, in L1. Its value is 0 if the function is not
 integrable. The function-valued `condExp` should be used instead in most cases. -/
 def condExpL1 (hm : m ≤ m0) (μ : Measure α) [SigmaFinite (μ.trim hm)]
@@ -467,7 +460,8 @@ theorem condExpL1_zero : condExpL1 hm μ (0 : α → F') = 0 :=
 theorem condExpL1_measure_zero (hm : m ≤ m0) : condExpL1 hm (0 : Measure α) f = 0 :=
   setToFun_measure_zero _ rfl
 
-theorem condExpL1_congr_ae (hm : m ≤ m0) (h : f =ᵐ[μ] g) :
+variable (hm) in
+theorem condExpL1_congr_ae (h : f =ᵐ[μ] g) :
     condExpL1 hm μ f = condExpL1 hm μ g :=
   setToFun_congr_ae _ h
 

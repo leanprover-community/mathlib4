@@ -18,7 +18,6 @@ This file provides results about row and column matrices.
 * `Matrix.replicateCol ι c : Matrix m ι α`: the matrix where every column is the vector `c : m → α`
 * `Matrix.updateRow M i r`: update the `i`th row of `M` to `r`
 * `Matrix.updateCol M j c`: update the `j`th column of `M` to `c`
-
 -/
 
 @[expose] public section
@@ -173,13 +172,15 @@ theorem replicateRow_mulVec_eq_const [Fintype m] [NonUnitalNonAssocSemiring α] 
 theorem mulVec_replicateCol_eq_const [Fintype m] [NonUnitalNonAssocSemiring α] (v w : m → α) :
     v ᵥ* replicateCol ι w = Function.const _ (v ⬝ᵥ w) := rfl
 
-theorem replicateRow_mul_replicateCol [Fintype m] [Mul α] [AddCommMonoid α] (v w : m → α) :
-    replicateRow ι v * replicateCol ι w = of fun _ _ => v ⬝ᵥ w :=
+theorem replicateRow_mul_replicateCol {κ : Type*} [Fintype m] [Mul α] [AddCommMonoid α]
+    (v w : m → α) :
+    replicateRow ι v * replicateCol κ w = of fun _ _ => v ⬝ᵥ w :=
   rfl
 
 @[simp]
-theorem replicateRow_mul_replicateCol_apply [Fintype m] [Mul α] [AddCommMonoid α] (v w : m → α)
-    (i j) : (replicateRow ι v * replicateCol ι w) i j = v ⬝ᵥ w :=
+theorem replicateRow_mul_replicateCol_apply {κ : Type*} [Fintype m] [Mul α] [AddCommMonoid α]
+    (v w : m → α) (i : ι) (j : κ) :
+    (replicateRow ι v * replicateCol κ w) i j = v ⬝ᵥ w :=
   rfl
 
 @[simp]
@@ -337,7 +338,6 @@ theorem updateCol_comm [DecidableEq n] (A : Matrix m n α) {j j' : n} (h : j ≠
 
 /-! Updating rows and columns commutes in the obvious way with reindexing the matrix. -/
 
-
 theorem updateRow_submatrix_equiv [DecidableEq l] [DecidableEq m] (A : Matrix m n α) (i : l)
     (r : o → α) (e : l ≃ m) (f : o ≃ n) :
     updateRow (A.submatrix e f) i r = (A.updateRow (e i) fun j => r (f.symm j)).submatrix e f := by
@@ -361,7 +361,6 @@ theorem submatrix_updateCol_equiv [DecidableEq o] [DecidableEq n] (A : Matrix m 
   Eq.trans (by simp_rw [Equiv.apply_symm_apply]) (updateCol_submatrix_equiv A _ _ e f).symm
 
 /-! `reindex` versions of the above `submatrix` lemmas for convenience. -/
-
 
 theorem updateRow_reindex [DecidableEq l] [DecidableEq m] (A : Matrix m n α) (i : l) (r : o → α)
     (e : m ≃ l) (f : n ≃ o) :

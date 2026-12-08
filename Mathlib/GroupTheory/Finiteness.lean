@@ -39,7 +39,6 @@ the more general `IsMulFG`.
 
 Previously the subobject predicates `Submonoid.FG` and `Subgroup.FG` were used to define the more
 general `Monoid.FG` and `Group.FG`, but the new `IsMulFG` defines the general predicate directly.
-
 -/
 
 open scoped Finset
@@ -359,6 +358,15 @@ instance {ι : Sort*} [Finite ι] (P : ι → Submonoid M) [∀ i, IsMulFG (P i)
 instance [IsMulFG P] [IsMulFG P'] : IsMulFG (P.prod P') :=
   .of_surjective (P.prodEquiv P').symm (P.prodEquiv P').symm.surjective
 
+@[to_additive]
+instance (s : Set M) [Finite s] : IsMulFG (Submonoid.closure s) :=
+  isMulFG_iff_finite.mpr ⟨s, s.toFinite, rfl⟩
+
+@[to_additive]
+instance {M : Type*} [Monoid M] (x : M) : IsMulFG (Submonoid.powers x) := by
+  rw [Submonoid.powers_eq_closure]
+  infer_instance
+
 end Submonoid
 
 namespace Subgroup
@@ -433,12 +441,51 @@ instance {ι : Sort*} [Finite ι] (H : ι → Subgroup G) [∀ i, IsMulFG (H i)]
 instance [IsMulFG H] [IsMulFG H'] : IsMulFG (H.prod H') :=
   .of_surjective (H.prodEquiv H').symm (H.prodEquiv H').symm.surjective
 
+@[to_additive]
+instance (s : Set G) [Finite s] : IsMulFG (Subgroup.closure s) :=
+  isMulFG_iff_finite.mpr ⟨s, s.toFinite, rfl⟩
+
+@[to_additive]
+instance (g : G) : IsMulFG (Subgroup.zpowers g) := by
+  rw [Subgroup.zpowers_eq_closure]
+  infer_instance
+
 end Subgroup
+
+section Extension
+
+variable {G G' : Type*} [Group G] [Group G']
+
+-- Note that the following fails for monoids in place of groups (e.g., consider `ℕ →₀ ℕ` (the free
+-- commutative monoid on countably many generators) and the degree map `x ↦ ∑ i, x i` to `ℕ`.
+-- Its kernel is `⊥` and its image is `ℕ`, both finitely generated, but `ℕ →₀ ℕ` is not.)
+open Subgroup MonoidHom in
+/-- If `f : G → G'` satisfies `f.ker ≤ H` and both `f.range` and `H` are finitely generated,
+then so is `G`. This implies that `G` is finitely generated when there exists a short exact
+sequence `G'' → G → G' → 1` with `G'` and `G''` finitely generated. -/
+@[to_additive /-- If `f : G → G'` satisfies `f.ker ≤ H` and both `f.range` and `H` are finitely
+generated, then so is `G`. This implies that `G` is finitely generated when there exists a short
+exact sequence `G'' → G → G' → 0` with `G'` and `G''` finitely generated. -/]
+theorem IsMulFG.of_ker_le {H : Subgroup G} (f : G →* G') (h : f.ker ≤ H) [IsMulFG H]
+    [IsMulFG f.range] :
+    IsMulFG G := by
+  classical
+  obtain ⟨t, ht⟩ := exists_of_isMulFG f.range
+  obtain ⟨s, rfl⟩ := Finset.subset_range_iff.mp (ht ▸ subset_closure)
+  grw [Finset.coe_image, ← map_closure, map_eq_range_iff, h] at ht
+  exact isMulFG_top_iff.mp (ht.eq_top ▸ inferInstance)
+
+@[to_additive]
+theorem IsMulFG.of_subgroup_quotient (H : Subgroup G) [H.Normal] [IsMulFG H] [IsMulFG (G ⧸ H)] :
+    IsMulFG G :=
+  have : IsMulFG (QuotientGroup.mk' H).range := QuotientGroup.range_mk' H ▸ inferInstance
+  .of_ker_le (QuotientGroup.mk' H) (QuotientGroup.ker_mk' H).le
+
+end Extension
 
 end
 
 /-! ### Monoids and submonoids -/
-
 
 open scoped Pointwise
 
@@ -634,23 +681,9 @@ theorem Monoid.fg_iff_exists_freeGroup_hom_surjective_finite :
 
 @[to_additive]
 theorem Submonoid.powers_fg (r : M) : (Submonoid.powers r).FG :=
-  isMulFG_iff.mpr ⟨{r}, (Finset.coe_singleton r).symm ▸ (Submonoid.powers_eq_closure r).symm⟩
-
-@[to_additive]
-instance Monoid.powers_fg (r : M) : Monoid.FG (Submonoid.powers r) :=
-  (Monoid.fg_iff_submonoid_fg _).mpr (Submonoid.powers_fg r)
-
-@[to_additive]
-instance Monoid.closure_finset_fg (s : Finset M) : Monoid.FG (Submonoid.closure (s : Set M)) := by
-  exact Submonoid.isMulFG_iff.mpr ⟨s, rfl⟩
-
-@[to_additive]
-instance Monoid.closure_finite_fg (s : Set M) [Finite s] : Monoid.FG (Submonoid.closure s) :=
-  haveI := Fintype.ofFinite s
-  s.coe_toFinset ▸ Monoid.closure_finset_fg s.toFinset
+  inferInstance
 
 /-! ### Groups and subgroups -/
-
 
 variable {G H : Type*} [Group G] [AddGroup H]
 
@@ -812,15 +845,6 @@ theorem Group.fg_iff_exists_freeGroup_hom_surjective_finite :
       hφ.comp (FreeGroup.freeGroupCongr e).symm.surjective⟩
   · intro ⟨α, _, φ, hφ⟩
     exact Group.fg_of_surjective hφ
-
-@[to_additive]
-instance Group.closure_finset_fg (s : Finset G) : Group.FG (Subgroup.closure (s : Set G)) := by
-  exact Subgroup.isMulFG_iff.mpr ⟨s, rfl⟩
-
-@[to_additive]
-instance Group.closure_finite_fg (s : Set G) [Finite s] : Group.FG (Subgroup.closure s) :=
-  haveI := Fintype.ofFinite s
-  s.coe_toFinset ▸ Group.closure_finset_fg s.toFinset
 
 end Group
 
