@@ -154,15 +154,22 @@ variable {α R : Type*}
 instance [Pow Y α] : Pow (LocallyConstant X Y) α where
   pow f n := f.map (· ^ n)
 
-@[to_additive]
+@[to_additive (attr := to_additive) instIsSMulApply]
 instance [Pow Y α] : IsPowApply α (LocallyConstant X Y) where
 
 @[to_additive (attr := deprecated FunLike.coe_pow +typeChanged (since := "2026-11-30")) coe_smul]
 theorem coe_pow [Pow Y R] (r : R) (f : LocallyConstant X Y) : ⇑(f ^ r) = (f : X → Y) ^ r := rfl
 
+@[deprecated FunLike.coe_vadd +typeChanged (since := "2026-12-08")]
+theorem coe_vadd [VAdd R Y] (r : R) (f : LocallyConstant X Y) : ⇑(r +ᵥ f) = r +ᵥ (f : X → Y) := rfl
+
 @[to_additive (attr := deprecated pow_apply +typeChanged (since := "2026-11-30")) smul_apply]
 protected theorem pow_apply [Pow Y R] (r : R) (f : LocallyConstant X Y) (x : X) :
     (f ^ r) x = f x ^ r := rfl
+
+@[deprecated FunLike.coe_vadd +typeChanged (since := "2026-12-08")]
+theorem vadd_apply [VAdd R Y] (r : R) (f : LocallyConstant X Y) (x : X) : (r +ᵥ f) x = r +ᵥ (f x) :=
+  rfl
 
 @[to_additive]
 instance [Monoid Y] : Monoid (LocallyConstant X Y) := fast_instance% FunLike.monoid
