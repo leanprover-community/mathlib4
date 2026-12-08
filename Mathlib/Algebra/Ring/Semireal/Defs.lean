@@ -21,7 +21,7 @@ not.
 
 ## References
 
-- [An introduction to real algebra][lam_1984]
+- [*An introduction to real algebra*, by T.Y. Lam.][lam_1984]
 -/
 
 public section
