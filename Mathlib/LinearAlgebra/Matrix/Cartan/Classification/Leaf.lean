@@ -5,7 +5,7 @@ Authors: Ambrose Tang
 -/
 module
 
-public import Mathlib.LinearAlgebra.Matrix.Cartan.AddLeaf
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
 public import Mathlib.LinearAlgebra.Matrix.Cartan.Bonds
 public import Mathlib.LinearAlgebra.Matrix.Cartan.DynkinType
 
@@ -31,7 +31,7 @@ These lemmas are used in `Mathlib.LinearAlgebra.Matrix.Cartan.Classification`.
 
 @[expose] public section
 
-open Finset Function
+open CartanMatrix Finset Function
 
 namespace Matrix
 
