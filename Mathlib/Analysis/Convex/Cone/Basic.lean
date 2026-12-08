@@ -159,6 +159,9 @@ def nonneg : ProperCone R E where
 @[deprecated (since := "2026-12-08")]
 alias positive := nonneg
 
+@[deprecated (since := "2026-12-08")]
+alias coe_positive := coe_nonneg
+
 @[simp] lemma mem_nonneg : x ∈ nonneg R E ↔ 0 ≤ x := .rfl
 
 @[deprecated (since := "2026-12-08")]

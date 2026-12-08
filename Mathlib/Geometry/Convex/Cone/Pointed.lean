@@ -443,6 +443,9 @@ def nonneg : PointedCone R E where
 @[deprecated (since := "2026-12-08")]
 alias positive := nonneg
 
+@[deprecated (since := "2026-12-08")]
+alias coe_positive := coe_nonneg
+
 @[simp]
 theorem mem_nonneg {x : E} : x ∈ nonneg R E ↔ 0 ≤ x :=
   Iff.rfl
@@ -451,7 +454,7 @@ theorem mem_nonneg {x : E} : x ∈ nonneg R E ↔ 0 ≤ x :=
 alias mem_positive := mem_nonneg
 
 @[simp, norm_cast]
-theorem toConvexCone_nonneg : ↑(nonneg R E) = ConvexCone.positive R E :=
+theorem toConvexCone_nonneg : ↑(nonneg R E) = ConvexCone.nonneg R E :=
   rfl
 
 @[deprecated (since := "2026-12-08")]
