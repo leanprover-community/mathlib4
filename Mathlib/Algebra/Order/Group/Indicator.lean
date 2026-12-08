@@ -33,34 +33,21 @@ variable {ι : Sort*} {α M : Type*}
 namespace Function
 variable [One M]
 
-@[to_additive]
+@[to_dual (attr := to_additive)]
 lemma mulSupport_sup [SemilatticeSup M] (f g : α → M) :
     mulSupport (fun x ↦ f x ⊔ g x) ⊆ mulSupport f ∪ mulSupport g :=
   mulSupport_binop_subset (· ⊔ ·) (sup_idem _) f g
 
-@[to_additive]
-lemma mulSupport_inf [SemilatticeInf M] (f g : α → M) :
-    mulSupport (fun x ↦ f x ⊓ g x) ⊆ mulSupport f ∪ mulSupport g :=
-  mulSupport_binop_subset (· ⊓ ·) (inf_idem _) f g
-
-@[to_additive]
+@[to_dual (attr := to_additive)]
 lemma mulSupport_max [LinearOrder M] (f g : α → M) :
     mulSupport (fun x ↦ max (f x) (g x)) ⊆ mulSupport f ∪ mulSupport g := mulSupport_sup f g
 
-@[to_additive]
-lemma mulSupport_min [LinearOrder M] (f g : α → M) :
-    mulSupport (fun x ↦ min (f x) (g x)) ⊆ mulSupport f ∪ mulSupport g := mulSupport_inf f g
-
-@[to_additive]
+@[to_dual (attr := to_additive)]
 lemma mulSupport_iSup [ConditionallyCompleteLattice M] [Nonempty ι] (f : ι → α → M) :
     mulSupport (fun x ↦ ⨆ i, f i x) ⊆ ⋃ i, mulSupport (f i) := by
   simp only [mulSupport_subset_iff', mem_iUnion, not_exists, notMem_mulSupport]
   intro x hx
   simp only [hx, ciSup_const]
-
-@[to_additive]
-lemma mulSupport_iInf [ConditionallyCompleteLattice M] [Nonempty ι] (f : ι → α → M) :
-    mulSupport (fun x ↦ ⨅ i, f i x) ⊆ ⋃ i, mulSupport (f i) := mulSupport_iSup (M := Mᵒᵈ) f
 
 end Function
 
@@ -69,24 +56,16 @@ namespace Set
 section LE
 variable [LE M] [One M] {s : Set α} {f g : α → M} {a : α} {y : M}
 
-@[to_additive]
+@[to_dual (attr := to_additive) le_mulIndicator_apply]
 lemma mulIndicator_apply_le' (hfg : a ∈ s → f a ≤ y) (hg : a ∉ s → 1 ≤ y) :
     mulIndicator s f a ≤ y := by
   by_cases ha : a ∈ s
   · simpa [ha] using hfg ha
   · simpa [ha] using hg ha
 
-@[to_additive]
+@[to_dual (attr := to_additive) le_mulIndicator]
 lemma mulIndicator_le' (hfg : ∀ a ∈ s, f a ≤ g a) (hg : ∀ a, a ∉ s → 1 ≤ g a) :
     mulIndicator s f ≤ g := fun _ ↦ mulIndicator_apply_le' (hfg _) (hg _)
-
-@[to_additive]
-lemma le_mulIndicator_apply (hfg : a ∈ s → y ≤ g a) (hf : a ∉ s → y ≤ 1) :
-    y ≤ mulIndicator s g a := mulIndicator_apply_le' (M := Mᵒᵈ) hfg hf
-
-@[to_additive]
-lemma le_mulIndicator (hfg : ∀ a ∈ s, f a ≤ g a) (hf : ∀ a ∉ s, f a ≤ 1) :
-    f ≤ mulIndicator s g := fun _ ↦ le_mulIndicator_apply (hfg _) (hf _)
 
 end LE
 
@@ -143,6 +122,7 @@ end Preorder
 section LinearOrder
 variable [Zero M] [LinearOrder M]
 
+@[to_dual indicator_nonpos_le_indicator]
 lemma indicator_le_indicator_nonneg (s : Set α) (f : α → M) :
     s.indicator f ≤ {a | 0 ≤ f a}.indicator f := by
   intro a
@@ -150,10 +130,6 @@ lemma indicator_le_indicator_nonneg (s : Set α) (f : α → M) :
   simp_rw [indicator_apply]
   split_ifs
   exacts [le_rfl, (not_le.1 ‹_›).le, ‹_›, le_rfl]
-
-lemma indicator_nonpos_le_indicator (s : Set α) (f : α → M) :
-    {a | f a ≤ 0}.indicator f ≤ s.indicator f :=
-  indicator_le_indicator_nonneg (M := Mᵒᵈ) _ _
 
 end LinearOrder
 
