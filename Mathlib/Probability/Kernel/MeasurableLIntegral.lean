@@ -85,6 +85,7 @@ theorem measurable_kernel_prodMk_left [IsSFiniteKernel κ] {t : Set (α × β)}
   refine Measurable.tsum fun n => ?_
   exact measurable_kernel_prodMk_left_of_finite ht inferInstance
 
+@[fun_prop]
 theorem measurable_map_prodMk_left [IsSFiniteKernel κ] :
     Measurable fun a ↦ (κ a).map (Prod.mk a) :=
   Measure.measurable_of_measurable_coe _ fun _ hs ↦ by
