@@ -25,6 +25,7 @@ Note that this also means that dot notation (i.e. `f.range` for a linear map `f`
   (resp. linear) maps from `M` to `M₂` over the ring homomorphism `σ` (resp. over the ring `R`).
 
 ## Tags
+
 linear algebra, vector space, module, range
 -/
 
@@ -64,8 +65,12 @@ theorem range_toAddSubmonoid [RingHomSurjective τ₁₂] (f : M →ₛₗ[τ₁
     (range f).toAddSubmonoid = AddMonoidHom.mrange f :=
   rfl
 
-@[simp]
 theorem mem_range [RingHomSurjective τ₁₂] {f : M →ₛₗ[τ₁₂] M₂} {x} : x ∈ range f ↔ ∃ y, f y = x :=
+  Iff.rfl
+
+@[simp]
+theorem mem_range' [RingHomSurjective τ₁₂] {f : M →ₛₗ[τ₁₂] M₂} {x} :
+    x ∈ range f ↔ x ∈ Set.range ⇑f :=
   Iff.rfl
 
 theorem range_eq_map [RingHomSurjective τ₁₂] (f : M →ₛₗ[τ₁₂] M₂) : range f = map f ⊤ := by

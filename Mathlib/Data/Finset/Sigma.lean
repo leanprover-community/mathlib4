@@ -9,6 +9,9 @@ public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Set.Sigma
 public import Mathlib.Order.CompleteLattice.Finset
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite sets in a sigma type
 
@@ -31,7 +34,6 @@ is computable and universe-polymorphic.
 open scoped Finset
 
 @[expose] public section
-
 
 open Function Multiset
 
@@ -60,9 +62,6 @@ theorem coe_sigma (s : Finset ι) (t : ∀ i, Finset (α i)) :
 
 @[simp]
 theorem sigma_nonempty : (s.sigma t).Nonempty ↔ ∃ i ∈ s, (t i).Nonempty := by simp [Finset.Nonempty]
-
-@[aesop safe apply (rule_sets := [finsetNonempty])]
-alias ⟨_, Aesop.sigma_nonempty_of_exists_nonempty⟩ := sigma_nonempty
 
 @[simp]
 theorem sigma_eq_empty : s.sigma t = ∅ ↔ ∀ i ∈ s, t i = ∅ := by
