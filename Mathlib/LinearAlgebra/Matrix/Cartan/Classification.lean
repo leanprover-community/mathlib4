@@ -17,8 +17,8 @@ import Mathlib.LinearAlgebra.Matrix.Cartan.Classification.TypeE
 /-!
 # Classification of finite Cartan matrices
 
-We prove that every indecomposable finite Cartan matrix is, after relabelling its index set, one
-of `Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂`.
+We prove that every nonempty indecomposable finite Cartan matrix is, after relabelling its index
+set, one of `Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂`.
 
 The proof is by induction on the number of indices. An indecomposable finite Cartan matrix `M`
 has an index `v` joined to exactly one other index `u`, and removing `v` leaves an indecomposable
@@ -28,8 +28,7 @@ finite Cartan matrix. By induction this is a relabelling of one of the matrices 
 
 ## Main results
 
-* `Matrix.IsFiniteCartan.hasDynkinType`: the induction.
-* `Matrix.IsFiniteCartan.exists_A_or_B_or_C_or_D_or_E_or_F_or_G`: the classification.
+* `Matrix.IsFiniteCartan.hasDynkinType`: the classification.
 
 ## References
 
@@ -149,15 +148,13 @@ lemma isIndecomposable_of_eq_submatrix {k : ℕ} {X : Matrix κ κ ℤ} {K : Mat
 end IsFiniteCartan
 
 universe u in
-/-- An indecomposable finite Cartan matrix with `n` indices has Dynkin type. -/
-theorem IsFiniteCartan.hasDynkinType (n : ℕ) :
-    ∀ {ι : Type u} [Fintype ι] [DecidableEq ι], Fintype.card ι = n →
+/-- An indecomposable finite Cartan matrix with `n + 1` indices has Dynkin type. -/
+private theorem IsFiniteCartan.hasDynkinType_aux (n : ℕ) :
+    ∀ {ι : Type u} [Fintype ι] [DecidableEq ι], Fintype.card ι = n + 1 →
     ∀ {M : Matrix ι ι ℤ}, M.IsFiniteCartan → M.IsIndecomposable → M.HasDynkinType := by
   induction n using Nat.strong_induction_on with | _ n ih
   intro ι _ _ hn M hM hM'
-  obtain rfl | rfl | hn₂ : n = 0 ∨ n = 1 ∨ 2 ≤ n := by lia
-  · have : IsEmpty ι := Fintype.card_eq_zero_iff.mp hn
-    exact ⟨.A 0, Fintype.equivFinOfCardEq hn, by ext i; exact isEmptyElim i⟩
+  obtain rfl | hn₁ : n = 0 ∨ 1 ≤ n := by lia
   · obtain ⟨x, hx⟩ := Fintype.card_eq_one_iff.mp hn
     refine ⟨.A 1, Fintype.equivFinOfCardEq hn, ?_⟩
     ext i j
@@ -181,9 +178,10 @@ theorem IsFiniteCartan.hasDynkinType (n : ℕ) :
   have hX' := (hM.submatrix Subtype.val_injective).isIndecomposable_iff_connected.mpr <| by
     rw [dynkinGraph_submatrix Subtype.val_injective]
     exact hv
-  have hL : Fintype.card ({v}ᶜ : Set ι) = n - 1 := by
+  have hL : Fintype.card ({v}ᶜ : Set ι) = n - 1 + 1 := by
     rw [Fintype.card_compl_set]
     simp [hn]
+    lia
   have hXD := ih (n - 1) (by lia) hL (hM.submatrix Subtype.val_injective) hX'
   -- `M` is obtained by attaching `v` to `K`
   have hleaf {k : ℕ} {K : Matrix (Fin k) (Fin k) ℤ} :=
@@ -200,27 +198,10 @@ theorem IsFiniteCartan.hasDynkinType (n : ℕ) :
   · exact fun u' _ _ ha h ↦ (not_isFiniteCartan_addLeaf_F₄ u' ha h).elim
   · exact fun u' _ _ ha h ↦ (not_isFiniteCartan_addLeaf_G₂ u' ha h).elim
 
-/-- **Classification of finite Cartan matrices.** An indecomposable finite Cartan matrix is, after
-relabelling, one of `Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂`. -/
-theorem IsFiniteCartan.exists_A_or_B_or_C_or_D_or_E_or_F_or_G {l : Type*} [Fintype l]
-    [DecidableEq l] {M : Matrix l l ℤ} (hM : M.IsFiniteCartan) (hM' : M.IsIndecomposable) :
-    (∃ n e, M.reindex e e = CartanMatrix.A n) ∨
-    (∃ n e, M.reindex e e = CartanMatrix.B n) ∨
-    (∃ n e, M.reindex e e = CartanMatrix.C n) ∨
-    (∃ n e, M.reindex e e = CartanMatrix.D n) ∨
-    (∃ e, M.reindex e e = CartanMatrix.E 6) ∨
-    (∃ e, M.reindex e e = CartanMatrix.E 7) ∨
-    (∃ e, M.reindex e e = CartanMatrix.E 8) ∨
-    (∃ e, M.reindex e e = CartanMatrix.F₄) ∨
-    (∃ e, M.reindex e e = CartanMatrix.G₂) := by
-  obtain ⟨t, e, rfl⟩ := hasDynkinType _ rfl hM hM'
-  have he : (t.cartanMatrix.submatrix e e).reindex e e = t.cartanMatrix := by ext; simp
-  cases t
-  exacts [.inl ⟨_, e, he⟩, .inr <| .inl ⟨_, e, he⟩, .inr <| .inr <| .inl ⟨_, e, he⟩,
-    .inr <| .inr <| .inr <| .inl ⟨_, e, he⟩, .inr <| .inr <| .inr <| .inr <| .inl ⟨e, he⟩,
-    .inr <| .inr <| .inr <| .inr <| .inr <| .inl ⟨e, he⟩,
-    .inr <| .inr <| .inr <| .inr <| .inr <| .inr <| .inl ⟨e, he⟩,
-    .inr <| .inr <| .inr <| .inr <| .inr <| .inr <| .inr <| .inl ⟨e, he⟩,
-    .inr <| .inr <| .inr <| .inr <| .inr <| .inr <| .inr <| .inr ⟨e, he⟩]
+/-- **Classification of finite Cartan matrices.** A nonempty indecomposable finite Cartan matrix
+is, after relabelling, one of `Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂`. -/
+theorem IsFiniteCartan.hasDynkinType [Nonempty ι] {M : Matrix ι ι ℤ} (hM : M.IsFiniteCartan)
+    (hM' : M.IsIndecomposable) : M.HasDynkinType :=
+  hasDynkinType_aux _ (Nat.succ_pred_eq_of_pos Fintype.card_pos).symm hM hM'
 
 end Matrix

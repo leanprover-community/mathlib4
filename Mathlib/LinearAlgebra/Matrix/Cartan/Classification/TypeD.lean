@@ -140,7 +140,7 @@ private lemma hasDynkinType_addLeaf_D_one {n : ℕ} (hn : 4 ≤ n) {u : Fin n} (
   all_goals obtain rfl : u = 1 := Fin.ext (by simp [hu])
   -- `D₅`
   · exact ⟨.D 5, .of_eq_submatrix (.ofBijective ![(0 : Fin 5), 3, 2, 1, 4] (by decide)) (by decide)
-      (isOfType_cartanMatrix (.D 5))⟩
+      (isOfType_cartanMatrix (.D 5 (Nat.le_succ 4)))⟩
   -- `E₆`, `E₇`, `E₈`
   · exact ⟨.E₆, .of_eq_submatrix (finRotate _) (by decide) (isOfType_cartanMatrix .E₆)⟩
   · exact ⟨.E₇, .of_eq_submatrix (finRotate _) (by decide) (isOfType_cartanMatrix .E₇)⟩
