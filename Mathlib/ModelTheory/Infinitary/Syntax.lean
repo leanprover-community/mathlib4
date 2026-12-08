@@ -16,8 +16,9 @@ definitional specialization `ι := ℕ`.
 
 ## Design
 
-The infinitary constructors `iSup`/`iInf` branch over the single type parameter `ι` rather than
-quantifying over a fresh index type at every node. Consequences:
+The infinitary constructor `iInf` branches over the single type parameter `ι` rather than
+quantifying over a fresh index type at every node. Infinitary disjunction `iSup` is derived from
+it by De Morgan duality, just as `ex` is derived from `all`. Consequences:
 
 - `BoundedFormulaInf L ι α n : Type (max u v u' uι)` — the syntax lives in the `max` of its
   parameters' universes, with no `+ 1` bump. In particular
@@ -34,7 +35,7 @@ quantifying over a fresh index type at every node. Consequences:
   in `α`, and `n` free *bound-variable* slots.
 - `FirstOrder.Language.BoundedFormulaω`: the `ι := ℕ` specialization (an `abbrev`, so all
   `BoundedFormulaInf` API applies definitionally).
-- Derived connectives and quantifier closures (`not`, `⊤`/`⊥`, `ex`, `alls`, `exs`), and the
+- Derived connectives and quantifier closures (`not`, `⊤`/`⊥`, `iSup`, `ex`, `alls`, `exs`), and the
   carrier-generic finitary embedding `BoundedFormula.toInf`.
 -/
 
@@ -48,9 +49,9 @@ namespace Language
 
 variable (L : Language.{u, v})
 
-/-- An infinitary bounded formula of `L_{∞ω}`, with infinitary conjunctions and disjunctions
-branching over the fixed carrier `ι`, free variables indexed by `α`, and `n` additional bound
-variables available. -/
+/-- An infinitary bounded formula of `L_{∞ω}`, with infinitary conjunctions branching over the
+fixed carrier `ι`, free variables indexed by `α`, and `n` additional bound variables available.
+Infinitary disjunctions are derived: see `BoundedFormulaInf.iSup`. -/
 inductive BoundedFormulaInf (ι : Type uι) (α : Type u') : ℕ → Type (max u v u' uι) where
   /-- The false formula. -/
   | falsum {n} : BoundedFormulaInf ι α n
@@ -63,8 +64,6 @@ inductive BoundedFormulaInf (ι : Type uι) (α : Type u') : ℕ → Type (max u
   | imp {n} (φ ψ : BoundedFormulaInf ι α n) : BoundedFormulaInf ι α n
   /-- Universal quantification over the last bound variable. -/
   | all {n} (φ : BoundedFormulaInf ι α (n + 1)) : BoundedFormulaInf ι α n
-  /-- Infinitary disjunction over the carrier. -/
-  | iSup {n} (φs : ι → BoundedFormulaInf ι α n) : BoundedFormulaInf ι α n
   /-- Infinitary conjunction over the carrier. -/
   | iInf {n} (φs : ι → BoundedFormulaInf ι α n) : BoundedFormulaInf ι α n
 
@@ -111,6 +110,10 @@ instance : Top (L.BoundedFormulaInf ι α n) :=
 
 instance : Inhabited (L.BoundedFormulaInf ι α n) :=
   ⟨⊥⟩
+
+/-- Infinitary disjunction over the carrier, defined by De Morgan duality. -/
+protected def iSup (φs : ι → L.BoundedFormulaInf ι α n) : L.BoundedFormulaInf ι α n :=
+  (iInf fun i ↦ (φs i).not).not
 
 /-- Existential quantification over the last bound variable. -/
 @[match_pattern]

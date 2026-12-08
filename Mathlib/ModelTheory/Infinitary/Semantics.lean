@@ -5,8 +5,8 @@ Authors: Cameron Freer
 -/
 module
 
-public import Mathlib.ModelTheory.Semantics
 public import Mathlib.ModelTheory.Infinitary.Syntax
+public import Mathlib.ModelTheory.Semantics
 
 /-!
 # Semantics of infinitary first-order formulas
@@ -54,7 +54,6 @@ def Realize {M : Type w} [L.Structure M] :
   | _, .rel R ts, v, xs => Structure.RelMap R fun i ↦ (ts i).realize (Sum.elim v xs)
   | _, .imp φ ψ, v, xs => Realize φ v xs → Realize ψ v xs
   | _, .all φ, v, xs => ∀ y : M, Realize φ v (Fin.snoc xs y)
-  | _, .iSup φs, v, xs => ∃ i, Realize (φs i) v xs
   | _, .iInf φs, v, xs => ∀ i, Realize (φs i) v xs
 
 variable {M : Type w} [L.Structure M] {v : α → M} {xs : Fin n → M}
@@ -85,13 +84,6 @@ theorem realize_all {φ : L.BoundedFormulaInf ι α (n + 1)} :
     φ.all.Realize v xs ↔ ∀ y : M, φ.Realize v (Fin.snoc xs y) :=
   Iff.rfl
 
-/-- Realization of an infinitary disjunction: one equation, generic in the carrier and its
-universe. -/
-@[simp]
-theorem realize_iSup {φs : ι → L.BoundedFormulaInf ι α n} :
-    (iSup φs).Realize v xs ↔ ∃ i, (φs i).Realize v xs :=
-  Iff.rfl
-
 /-- Realization of an infinitary conjunction: one equation, generic in the carrier and its
 universe. -/
 @[simp]
@@ -103,6 +95,11 @@ theorem realize_iInf {φs : ι → L.BoundedFormulaInf ι α n} :
 theorem realize_not {φ : L.BoundedFormulaInf ι α n} :
     φ.not.Realize v xs ↔ ¬φ.Realize v xs :=
   Iff.rfl
+
+@[simp]
+theorem realize_iSup {φs : ι → L.BoundedFormulaInf ι α n} :
+    (BoundedFormulaInf.iSup φs).Realize v xs ↔ ∃ i, (φs i).Realize v xs := by
+  simp only [BoundedFormulaInf.iSup, realize_not, realize_iInf, not_forall, not_not]
 
 @[simp]
 theorem realize_top : (⊤ : L.BoundedFormulaInf ι α n).Realize v xs ↔ True := by
