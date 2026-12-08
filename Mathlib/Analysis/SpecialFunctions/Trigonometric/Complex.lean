@@ -294,7 +294,7 @@ theorem sum_cos (n : ℕ) {a : ℂ} (h : ∀ k : ℤ, a ≠ k * (2 * π)) (b : �
 theorem norm_pi_div_two_sub_add_cos_le {x : ℂ} (hx : ‖π / 2 - x‖ ≤ 1) :
     ‖π / 2 - (x + cos x)‖ ≤ ‖cos x‖ ^ 3 := by
   simpa only [sin_pi_div_two_sub, norm_sub_rev (cos x), sub_sub] using
-    abs_sub_sin_le_abs_sin_pow_three hx
+    norm_sin_sub_le_norm_sin_pow_three hx
 
 end Complex
 
