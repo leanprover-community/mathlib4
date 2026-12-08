@@ -25,7 +25,6 @@ open Algebra TensorProduct
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] (p : Ideal R) [p.IsPrime]
 
-set_option backward.isDefEq.respectTransparency false in
 open IsLocalRing in
 instance [IsLocalRing R] [IsLocalRing S] [IsLocalHom (algebraMap R S)] :
     IsLocalRing (ResidueField R ⊗[R] S) :=
@@ -135,8 +134,6 @@ noncomputable def Fiber.localizationAlgEquivQuotient (q : Ideal (p.Fiber S)) [q.
     (quotientEquivAlgOfEq (Localization.AtPrime p) (map_map _ _))
 
 end Ideal
-
-@[deprecated (since := "2026-05-11")] alias Fiber.algEquivQuotient := Ideal.Fiber.algEquivQuotient
 
 set_option backward.isDefEq.respectTransparency false in
 variable (R S) in
