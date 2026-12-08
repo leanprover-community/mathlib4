@@ -615,9 +615,6 @@ alias coe_strictlyPositive := coe_positive
 lemma positive_le_nonneg : positive R M ≤ nonneg R M := fun _ => le_of_lt
 
 @[deprecated (since := "2026-12-08")]
-alias strictlyPositive_le_nonneg := positive_le_nonneg
-
-@[deprecated (since := "2026-12-08")]
 alias strictlyPositive_le_positive := positive_le_nonneg
 
 /-- The positive cone of an ordered module is always salient. -/
