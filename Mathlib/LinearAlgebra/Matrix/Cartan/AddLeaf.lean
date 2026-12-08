@@ -25,18 +25,16 @@ matrix `X` indexed by `Fin n` by adding a new index `Fin.last n` joined only to 
   `addLeaf X (σ u) a b` is a finite Cartan matrix if and only if `addLeaf X u a b` is.
 -/
 
-@[expose] public section
+public section
 
-namespace Matrix
+namespace CartanMatrix
 
+open Fin in
 /-- The matrix obtained from `X` by adding a new index `Fin.last n` joined only to `u`, with entries
 `a` at `(u, Fin.last n)` and `b` at `(Fin.last n, u)`. -/
-def addLeaf {n : ℕ} (X : Matrix (Fin n) (Fin n) ℤ) (u : Fin n) (a b : ℤ) :
+def addLeaf {n : ℕ} (M : Matrix (Fin n) (Fin n) ℤ) (u : Fin n) (a b : ℤ) :
     Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
-  of fun i j ↦
-    if hi : (i : ℕ) < n then
-      if hj : (j : ℕ) < n then X ⟨i, hi⟩ ⟨j, hj⟩ else if (i : ℕ) = u then a else 0
-    else if (j : ℕ) < n then (if (j : ℕ) = u then b else 0) else 2
+  .of <| snoc (fun i ↦ snoc (M i) ((Pi.single u a : Fin n → ℤ) i)) (snoc (Pi.single u b) 2)
 
 section addLeaf
 
