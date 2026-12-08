@@ -90,7 +90,7 @@ theorem hom_antipode {A B : C} [HopfObj A] [HopfObj B] (f : A ⟶ B) [IsBimonHom
   suffices h : (⟨f ≫ 𝒮⟩ : Conv A B) =
       ⟨𝒮 ≫ f⟩ from congr(Conv.hom $h)
   apply left_inv_eq_right_inv (a := ⟨f⟩) <;>
-    ext <;> simp only [Conv.hom_mul, Conv.hom_one]
+    ext <;> simp only [Conv.mul_hom, Conv.one_hom]
   · simp only [comp_whiskerRight, Category.assoc]
     slice_lhs 3 4 =>
       rw [← whisker_exchange]
@@ -258,7 +258,7 @@ theorem antipode_comul (A : C) [HopfObj A] :
   suffices h : (⟨𝒮[A] ≫ Δ[A]⟩ : Conv A (A ⊗ A)) =
       ⟨Δ[A] ≫ (β_ _ _).hom ≫ (𝒮[A] ⊗ₘ 𝒮[A])⟩ from congr(Conv.hom $h)
   apply left_inv_eq_right_inv (a := ⟨Δ[A]⟩) <;>
-    ext <;> simp only [Conv.hom_mul, Conv.hom_one]
+    ext <;> simp only [Conv.mul_hom, Conv.one_hom]
   · simp only [comp_whiskerRight, tensor_whiskerLeft, MonObj.tensorObj.mul_def, Category.assoc,
       MonObj.tensorObj.one_def]
     simp only [tensorμ]
@@ -416,7 +416,7 @@ theorem mul_antipode (A : C) [HopfObj A] :
   suffices h : (⟨μ[A] ≫ 𝒮[A]⟩ : Conv (A ⊗ A) A) =
       ⟨(𝒮[A] ⊗ₘ 𝒮[A]) ≫ (β_ _ _).hom ≫ μ[A]⟩ from congr(Conv.hom $h)
   apply left_inv_eq_right_inv (a := ⟨μ[A]⟩) <;>
-    ext <;> simp only [Conv.hom_mul, Conv.hom_one]
+    ext <;> simp only [Conv.mul_hom, Conv.one_hom]
   · -- Unfold the algebra structure in the convolution monoid,
     -- then `simp?, simp only [tensor_μ], simp?`.
     simp only [Comon.tensorObj_comul, whiskerRight_tensor, comp_whiskerRight, Category.assoc,
@@ -440,7 +440,7 @@ theorem antipode_antipode (A : C) [HopfObj A] (comm : (β_ _ _).hom ≫ μ[A] = 
   suffices h : (⟨𝒮[A] ≫ 𝒮[A]⟩ : Conv A A) =
       ⟨𝟙 A⟩ from congr(Conv.hom $h)
   apply left_inv_eq_right_inv (a := ⟨𝒮[A]⟩) <;>
-    ext <;> simp only [Conv.hom_mul, Conv.hom_one]
+    ext <;> simp only [Conv.mul_hom, Conv.one_hom]
   · -- Unfold the algebra structure in the convolution monoid,
     -- then `simp?`.
     simp only [comp_whiskerRight, Category.assoc]
