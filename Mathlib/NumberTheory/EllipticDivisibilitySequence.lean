@@ -1130,6 +1130,16 @@ lemma invariantDen_mul_b_mul_c (n : ℤ) :
   | neg ih => simp [ih, IsEllipticNet.invariantDen_neg <| normEDS_neg b c d]
 
 open MvPolynomial in
+lemma invariantDen_mul_c (n : ℤ) : invariantDen b c d n * c = preNormEDS (b ^ 4) c d (n - 1) *
+    preNormEDS (b ^ 4) c d n * preNormEDS (b ^ 4) c d (n + 1) * if Even n then 1 else b := by
+  let N (n : ℤ) : MvPolynomial (Fin 3) ℤ := preNormEDS (X 0 ^ 4) (X 1) (X 2) n
+  suffices h : invariantDen (X 0) (X 1) (X 2) n * X 1 =
+      N (n - 1) * N n * N (n + 1) * if Even n then 1 else X 0 by
+    simpa [N, apply_ite] using congr(aeval ![b, c, d] $h)
+  exact mul_right_cancel₀ (b := X 0) (by simp) <| by
+    grind only [invariantDen_mul_b_mul_c, IsEllipticNet.invariantDen, normEDS, Int.even_iff]
+
+open MvPolynomial in
 lemma invariant_eq (n : ℤ) : invariantNum b c d n = invariantDen b c d n * (b ^ 4 + d) := by
   let N (n : ℤ) : MvPolynomial (Fin 3) ℤ := invariantNum (X 0) (X 1) (X 2) n
   let D (n : ℤ) : MvPolynomial (Fin 3) ℤ := invariantDen (X 0) (X 1) (X 2) n
