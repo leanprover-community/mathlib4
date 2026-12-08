@@ -8,7 +8,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Cos
 
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 
 /-!
 # Enclosures of `π` for interval_dyadic_real
