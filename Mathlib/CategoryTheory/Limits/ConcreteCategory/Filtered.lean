@@ -59,13 +59,11 @@ variable {J : Type v} {C : Type u} [Category.{v} J] [Category C]
   (F : J ⥤ C) [IsFiltered J]
 
 variable {F} in
-lemma IsColimit.eq_pairwise_of_finset {t : Cocone F} (ht : IsColimit t) {α : Type v}
+lemma IsColimit.eq_pairwise_of_finite {t : Cocone F} (ht : IsColimit t) {α : Type v} [Finite α]
     (jf : α → J) (xf : (a : α) → ToType (F.obj (jf a)))
-    (hx : ∀ a b, t.ι.app (jf a) (xf a) = t.ι.app (jf b) (xf b)) (s : Finset α) :
-    ∃ (k : J) (ff : (a : α) → a ∈ s → (jf a ⟶ k)), ∀ a (ha : a ∈ s) b (hb : b ∈ s),
-    F.map (ff a ha) (xf a) = F.map (ff b hb) (xf b) :=
-  Types.FilteredColimit.isColimit_eq_pairwise_of_finset (isColimitOfPreserves (forget C) ht)
-  jf xf hx s
+    (hx : ∀ a b, t.ι.app (jf a) (xf a) = t.ι.app (jf b) (xf b)) :
+    ∃ (k : J) (ff : (a : α) → (jf a ⟶ k)), ∀ a b, F.map (ff a) (xf a) = F.map (ff b) (xf b) :=
+  Types.FilteredColimit.isColimit_eq_of_finite (isColimitOfPreserves (forget C) ht) jf _ hx
 end
 
 

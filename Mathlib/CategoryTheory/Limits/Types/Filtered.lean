@@ -178,67 +178,54 @@ section
 
 variable {F} [IsFiltered J]
 
-open Finset in
-lemma isColimit_eq_pairwise_of_finset {t : Cocone F} (ht : IsColimit t)
-    {α : Type w} (jf : α → J) (xf : (a : α) → F.obj (jf a))
-    (hx : ∀ a, ∀ b, t.ι.app (jf a) (xf a) = t.ι.app (jf b) (xf b)) (s : Finset α) :
-    ∃ (k : J) (ff : (a : α) → (a ∈ s) → (jf a ⟶ k)), ∀ a (ha : a ∈ s) b (hb : b ∈ s),
-    F.map (ff a ha) (xf a) = F.map (ff b hb) (xf b) := by
-  classical
-  induction s using Finset.induction_on with | empty => _ | insert c s hc ih => _
-  · use (inferInstance : IsFiltered J).nonempty.some, fun a ha => notMem_empty a ha |>.elim
-    intro a ha
-    exact notMem_empty a ha |>.elim
-  -- deal with the edge case that s = ∅
-  wlog hs : s ≠ ∅
-  · simp only [ne_eq, ne_empty_iff_nonempty, not_nonempty_iff_eq_empty] at hs
-    subst hs
-    use jf c, fun a ha => eqToHom (by
-      congr
-      simp only [insert_empty_eq, mem_singleton] at ha
-      exact ha
-      : jf a = jf c)
-    intro a ha b hb
-    simp only [insert_empty_eq, mem_singleton] at ha
-    subst ha
-    simp only [insert_empty_eq, mem_singleton] at hb
-    subst hb
-    rfl
-  -- apply the induction hypothesis
-  obtain ⟨k', ff', hk'⟩ := ih
-  -- apply isColimit_eq_iff to the c and k'
-  obtain ⟨a₀, ha₀⟩ := Finset.nonempty_of_ne_empty hs
-  let x₀' : F.obj k' := F.map (ff' a₀ ha₀) (xf a₀)
-  have : t.ι.app k' x₀' = t.ι.app (jf c) (xf c) := by
-    calc
-      t.ι.app k' x₀' = t.ι.app k' (F.map (ff' a₀ ha₀) (xf a₀)) := by dsimp
-      _ = t.ι.app (jf a₀) (xf a₀) := by simp only [Functor.const_obj_obj,
-        NatTrans.naturality_apply, Functor.const_obj_map, id_apply]
-      _ = t.ι.app (jf c) (xf c) := hx a₀ c
-  obtain ⟨k, f, g, hk⟩ := (isColimit_eq_iff F ht).mp this
-  -- define ff
-  let ff : (a : α) → a ∈ insert c s → (jf a ⟶ k) := fun a ha => if ha' : a ∈ s then
-    ff' a ha' ≫ f else
-    eqToHom (by congr; exact eq_of_mem_insert_of_notMem ha ha' : jf a = jf c) ≫ g
-  -- show k and ff suffice
-  use k, ff
-  intro a ha b hb
-  rcases mem_insert.mp ha with rfl | ha'
-  <;> rcases mem_insert.mp hb with rfl | hb'
-  · rfl
-  · simp only [hc, ↓reduceDIte, eqToHom_refl, Category.id_comp, hb', Functor.map_comp, comp_apply,
-    ff]
-    rw [← hk]
-    congr 1
-    apply hk'
-  · simp only [ha', ↓reduceDIte, Functor.map_comp, comp_apply, hc, eqToHom_refl, Category.id_comp,
-    ff]
-    rw [← hk]
-    congr 1
-    apply hk'
-  · simp only [ha', ↓reduceDIte, Functor.map_comp, comp_apply, hb', ff]
-    congr 1
-    apply hk'
+attribute [local instance] IsFiltered.nonempty in
+lemma isColimit_eq_of_finite' {t : Cocone F} (ht : IsColimit t)
+    {α : Type*} [Finite α] (j : α → J) (x : (a : α) → F.obj (j a))
+    {l : t.pt} (hx : ∀ a, t.ι.app (j a) (x a) = l) :
+    ∃ (k : J) (x' : F.obj k) (f : (a : α) → j a ⟶ k),
+      ∀ (a : α), F.map (f a) (x a) = x' := by
+  induction α using Finite.induction_empty_option with
+  | @of_equiv α β e h =>
+    obtain ⟨k, x', f, h⟩ := h (j ∘ e) (fun a ↦ x (e a)) (fun a ↦ hx (e a))
+    have hf {a b : α} (h : a = b) : eqToHom (by rw [h]) ≫ f a = f b := by cat_disch
+    refine ⟨k, x', fun b ↦ eqToHom (by simp) ≫ f (e.symm b), fun b ↦ ?_⟩
+    obtain ⟨a, rfl⟩ := e.surjective b
+    simp [← h a, hf]
+  | h_empty =>
+    obtain ⟨j', l', rfl⟩ := Types.jointly_surjective_of_isColimit ht l
+    exact ⟨j', l', by rintro ⟨⟩, by rintro ⟨⟩⟩
+  | @h_option α _ h =>
+    by_cases hα : Nonempty α
+    · obtain ⟨k, x', f, hf⟩ := h (fun a ↦ j (.some a)) (fun _ ↦ x _) (fun _ ↦ hx _)
+      obtain ⟨k', p, q, h'⟩ := (isColimit_eq_iff (ht := ht) (xi := x .none) (xj := x')).1 (by
+        simp [← hf (Classical.arbitrary _), t.w_apply, hx])
+      refine ⟨k', F.map q x', fun a ↦ match a with
+        | Option.none => p
+        | Option.some a => f a ≫ q, fun a ↦ ?_⟩
+      induction a with
+      | none => simpa
+      | some a => simp only [← h', Functor.map_comp, ConcreteCategory.comp_apply, hf]
+    · simp only [not_nonempty_iff] at hα
+      refine ⟨j .none, x .none, fun a ↦ match a with
+        | Option.none => 𝟙 _
+        | Option.some a => (IsEmpty.false a).elim, fun a ↦ ?_⟩
+      induction a with
+      | none => simp
+      | some a => exact (IsEmpty.false a).elim
+
+attribute [local instance] IsFiltered.nonempty in
+lemma isColimit_eq_of_finite {t : Cocone F} (ht : IsColimit t)
+    {α : Type*} [Finite α] (j : α → J) (x : (a : α) → F.obj (j a))
+    (hx : ∀ (a b : α), t.ι.app (j a) (x a) = t.ι.app (j b) (x b)) :
+    ∃ (k : J) (f : (a : α) → j a ⟶ k),
+      ∀ (a b : α), F.map (f a) (x a) = F.map (f b) (x b) := by
+  by_cases hα : Nonempty α
+  · let a : α := Classical.arbitrary _
+    obtain ⟨k, x', f, hf⟩ := isColimit_eq_of_finite' ht j x (fun _ ↦ hx _ a)
+    exact ⟨k, f, fun a b ↦ by simp [hf]⟩
+  · simp only [not_nonempty_iff] at hα
+    exact ⟨Classical.arbitrary _, fun a ↦ (IsEmpty.false a).elim,
+      fun a ↦ (IsEmpty.false a).elim⟩
 
 end
 
