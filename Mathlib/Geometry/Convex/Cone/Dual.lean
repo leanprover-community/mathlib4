@@ -91,6 +91,9 @@ lemma dual_eq_iInter_nonneg (s : Set M) :
 @[deprecated (since := "2026-12-08")]
 alias dual_eq_iInter_dual_singleton := dual_eq_iInter_nonneg
 
+@[simp] lemma biInf_nonneg_eq_dual_id (s : Set (M →ₗ[R] R)) :
+    ⨅ f ∈ s, f.nonneg = dual .id s := by ext; simp
+
 /-- Any set is a subset of its double dual cone. -/
 lemma subset_dual_dual : s ⊆ dual p.flip (dual p s) := fun _x hx _y hy ↦ hy hx
 
