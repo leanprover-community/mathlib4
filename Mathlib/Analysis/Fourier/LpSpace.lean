@@ -23,6 +23,8 @@ In this file we define the Fourier transform on $L^2$ as a linear isometry equiv
   transform on $L^2$.
 * `MeasureTheory.Lp.fourier_toTemperedDistribution_eq`: The Fourier transform on $L^2$ agrees with
   the Fourier transform on `𝓢'(E, F)`.
+* `MeasureTheory.Integrable.ae_eq_zero_of_fourier_eq_zero`: An integrable function whose Fourier
+  transform vanishes is zero almost everywhere.
 -/
 
 @[expose] public section
@@ -139,3 +141,28 @@ theorem fourierInv_toTemperedDistribution_eq (f : Lp (α := E) F 2) :
 end MeasureTheory.Lp
 
 end FourierTransform
+
+section Injective
+
+variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
+
+open MeasureTheory Complex
+open scoped FourierTransform ContDiff SchwartzMap
+
+/-- The Fourier transform is injective on integrable functions: an integrable function whose
+Fourier transform vanishes is zero almost everywhere. -/
+theorem MeasureTheory.Integrable.ae_eq_zero_of_fourier_eq_zero {f : E → F} (hf : Integrable f)
+    (h : 𝓕 f = 0) : f =ᵐ[volume] 0 := by
+  refine ae_eq_zero_of_integral_contDiff_smul_eq_zero hf.locallyIntegrable fun g hg hgsupp ↦ ?_
+  have hg₁ : HasCompactSupport (ofRealCLM ∘ g) := hgsupp.comp_left rfl
+  have hg₂ : ContDiff ℝ ∞ (ofRealCLM ∘ g) := by fun_prop
+  let G : 𝓢(E, ℂ) := 𝓕⁻ (hg₁.toSchwartzMap hg₂)
+  have hpair := VectorFourier.integral_fourierIntegral_smul_eq_flip (L := innerₗ E)
+    Real.continuous_fourierChar continuous_inner (G.integrable (μ := volume)) hf
+  rw [flip_innerₗ] at hpair
+  change ∫ ξ, 𝓕 (G : E → ℂ) ξ • f ξ = ∫ x, G x • 𝓕 f x ∂volume at hpair
+  rw [← SchwartzMap.fourier_coe, FourierTransform.fourier_fourierInv_eq, h] at hpair
+  simpa [real_smul] using hpair
+
+end Injective
