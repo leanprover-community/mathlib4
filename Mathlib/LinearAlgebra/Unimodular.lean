@@ -6,7 +6,6 @@ Authors: Xavier Roblot
 module
 
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 
