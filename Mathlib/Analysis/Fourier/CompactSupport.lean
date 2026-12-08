@@ -50,46 +50,37 @@ section Laplace
 variable {X E : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
   [NormedAddCommGroup E] [NormedSpace ℂ E] {μ : Measure X} {f : X → E} {g : X → ℂ}
 
+open Metric
+
 /-- If `f` is integrable with compact support and `g` is continuous, then
 `z ↦ ∫ x, exp (z * g x) • f x` is an entire function. -/
 theorem HasCompactSupport.differentiable_integral_cexp_mul_smul (hsupp : HasCompactSupport f)
     (hf : Integrable f μ) (hg : Continuous g) :
     Differentiable ℂ fun z : ℂ ↦ ∫ x, cexp (z * g x) • f x ∂μ := by
-  obtain ⟨M, hM⟩ := hsupp.isCompact.exists_bound_of_continuousOn hg.continuousOn
-  replace hM (x : X) (hx : f x ≠ 0) : ‖g x‖ ≤ M := hM x (subset_tsupport f hx)
-  have hexp (z : ℂ) (x : X) (hx : f x ≠ 0) : ‖cexp (z * g x)‖ ≤ Real.exp (‖z‖ * M) := by
-    have : rexp ‖z * g x‖ ≤ rexp (‖z‖ * M) := by
-      rw [norm_mul]
-      gcongr
-      exact hM x hx
-    exact (norm_exp_le_exp_norm _).trans this
-  have hmeas (z : ℂ) : AEStronglyMeasurable (fun x ↦ cexp (z * g x) • f x) μ :=
-    (by fun_prop : Continuous fun x ↦ cexp (z * g x)).aestronglyMeasurable.smul
-      hf.aestronglyMeasurable
   intro z₀
-  refine (hasDerivAt_integral_of_dominated_loc_of_deriv_le (Metric.ball_mem_nhds z₀ one_pos)
-    (.of_forall hmeas) ?_ (F' := fun z x ↦ (cexp (z * g x) * g x) • f x)
-    (bound := fun x ↦ Real.exp ((‖z₀‖ + 1) * M) * M * ‖f x‖) ?_ ?_ ?_ ?_).2.differentiableAt
-  · refine (hf.norm.const_mul (Real.exp (‖z₀‖ * M))).mono' (hmeas z₀) (.of_forall fun x ↦ ?_)
+  have hK := (isCompact_closedBall z₀ 1).prod hsupp.isCompact
+  have hbound (h : ℂ × X → ℂ) (hh : Continuous h) :
+      ∃ C, ∀ z ∈ closedBall z₀ 1, ∀ x, ‖h (z, x) • f x‖ ≤ C * ‖f x‖ := by
+    obtain ⟨C, hC⟩ := hK.exists_bound_of_continuousOn hh.continuousOn
+    refine ⟨C, fun z hz x ↦ ?_⟩
     by_cases hx : f x = 0
     · simp [hx]
     · rw [norm_smul]
       gcongr
-      exact hexp z₀ x hx
-  · exact (by fun_prop : Continuous fun x ↦ cexp (z₀ * g x) * g x).aestronglyMeasurable.smul
+      exact hC (z, x) ⟨hz, subset_tsupport f hx⟩
+  obtain ⟨C₀, hC₀⟩ := hbound (fun p ↦ cexp (p.1 * g p.2)) (by fun_prop)
+  obtain ⟨C₁, hC₁⟩ := hbound (fun p ↦ cexp (p.1 * g p.2) * g p.2) (by fun_prop)
+  have hmeas (z : ℂ) : AEStronglyMeasurable (fun x ↦ cexp (z * g x) • f x) μ :=
+    (by fun_prop : Continuous fun x ↦ cexp (z * g x)).aestronglyMeasurable.smul
       hf.aestronglyMeasurable
-  · refine .of_forall fun x z hz ↦ ?_
-    by_cases hx : f x = 0
-    · simp [hx]
-    · have hz : ‖z‖ ≤ ‖z₀‖ + 1 := (norm_le_norm_add_norm_sub' z z₀).trans <| by
-        gcongr; exact (mem_ball_iff_norm.1 hz).le
-      rw [norm_smul, norm_mul]
-      gcongr
-      · exact (hexp z x hx).trans <|
-          Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right hz ((norm_nonneg _).trans (hM x hx)))
-      · exact hM x hx
-  · exact hf.norm.const_mul _
-  · exact .of_forall fun x z _ ↦ (hasDerivAt_mul_const (g x)).cexp.smul_const (f x)
+  refine (hasDerivAt_integral_of_dominated_loc_of_deriv_le (ball_mem_nhds z₀ one_pos)
+    (.of_forall hmeas) ((hf.norm.const_mul C₀).mono' (hmeas z₀)
+      (.of_forall (hC₀ z₀ (mem_closedBall_self zero_le_one))))
+    (F' := fun z x ↦ (cexp (z * g x) * g x) • f x) ?_
+    (.of_forall fun x z hz ↦ hC₁ z (ball_subset_closedBall hz) x) (hf.norm.const_mul C₁)
+    (.of_forall fun x z _ ↦ (hasDerivAt_mul_const (g x)).cexp.smul_const (f x))).2.differentiableAt
+  exact (by fun_prop : Continuous fun x ↦ cexp (z₀ * g x) * g x).aestronglyMeasurable.smul
+    hf.aestronglyMeasurable
 
 end Laplace
 
