@@ -20,6 +20,7 @@ This file defines
 * the endomorphism monoid structure on `Monoid.End M := M →* M` and `AddMonoid.End M := M →+ M`
 * the automorphism group structure on `Equiv.Perm α := α ≃ α`
 * the automorphism group structure on `MulAut M := M ≃* M` and `AddAut M := M ≃+ M`.
+* `Equiv.Perm.IsSwap`: `f = swap x y` for `x ≠ y`.
 
 ## Implementation notes
 
@@ -118,6 +119,10 @@ theorem inv_def (f : Perm α) : f⁻¹ = f.symm :=
 
 @[simp] lemma coe_inv (f : Perm α) : ⇑f⁻¹ = ⇑f.symm := rfl
 
+@[simp] theorem inv_symm (f : Perm α) : f⁻¹.symm = f := rfl
+
+@[simp] theorem symm_inv (f : Perm α) : f.symm⁻¹ = f := rfl
+
 @[simp, norm_cast] lemma coe_one : ⇑(1 : Perm α) = id := rfl
 
 @[simp, norm_cast] lemma coe_mul (f g : Perm α) : ⇑(f * g) = f ∘ g := rfl
@@ -133,57 +138,54 @@ theorem eq_inv_iff_eq {f : Perm α} {x y : α} : x = f⁻¹ y ↔ f x = y :=
 theorem inv_eq_iff_eq {f : Perm α} {x y : α} : f⁻¹ x = y ↔ x = f y :=
   f.symm_apply_eq
 
+theorem commute_iff_functionCommute {f g : Perm α} : Commute f g ↔ Function.Commute f g :=
+  ⟨Equiv.congr_fun, Equiv.ext (f := f * g) (g := g * f)⟩
+
+section PowApply
+
+variable {f : Perm α}
+
+theorem pow_apply_eq_self_of_apply_eq_self {x : α} (hfx : f x = x) : ∀ n : ℕ, (f ^ n) x = x
+  | 0 => rfl
+  | n + 1 => by rw [pow_succ, mul_apply, hfx, pow_apply_eq_self_of_apply_eq_self hfx n]
+
+theorem zpow_apply_eq_self_of_apply_eq_self {x : α} (hfx : f x = x) : ∀ n : ℤ, (f ^ n) x = x
+  | (n : ℕ) => pow_apply_eq_self_of_apply_eq_self hfx n
+  | Int.negSucc n => by rw [zpow_negSucc, inv_eq_iff_eq, pow_apply_eq_self_of_apply_eq_self hfx]
+
+theorem pow_apply_eq_of_apply_apply_eq_self {x : α} (hffx : f (f x) = x) :
+    ∀ n : ℕ, (f ^ n) x = x ∨ (f ^ n) x = f x
+  | 0 => Or.inl rfl
+  | n + 1 =>
+    (pow_apply_eq_of_apply_apply_eq_self hffx n).elim
+      (fun h => Or.inr (by rw [pow_succ', mul_apply, h]))
+      fun h => Or.inl (by rw [pow_succ', mul_apply, h, hffx])
+
+theorem zpow_apply_eq_of_apply_apply_eq_self {x : α} (hffx : f (f x) = x) :
+    ∀ i : ℤ, (f ^ i) x = x ∨ (f ^ i) x = f x
+  | (n : ℕ) => pow_apply_eq_of_apply_apply_eq_self hffx n
+  | Int.negSucc n => by
+    rw [zpow_negSucc, inv_eq_iff_eq, ← f.injective.eq_iff, ← mul_apply, ← pow_succ', eq_comm,
+      inv_eq_iff_eq, ← mul_apply, ← pow_succ, @eq_comm _ x, or_comm]
+    exact pow_apply_eq_of_apply_apply_eq_self hffx _
+
+@[simp]
+theorem apply_pow_apply_eq_iff (f : Perm α) (n : ℕ) {x : α} :
+    f ((f ^ n) x) = (f ^ n) x ↔ f x = x := by
+  rw [← mul_apply, Commute.self_pow f, mul_apply, apply_eq_iff_eq]
+
+@[simp]
+theorem apply_zpow_apply_eq_iff (f : Perm α) (n : ℤ) {x : α} :
+    f ((f ^ n) x) = (f ^ n) x ↔ f x = x := by
+  rw [← mul_apply, Commute.self_zpow f, mul_apply, apply_eq_iff_eq]
+
 theorem zpow_apply_comm {α : Type*} (σ : Perm α) (m n : ℤ) {x : α} :
     (σ ^ m) ((σ ^ n) x) = (σ ^ n) ((σ ^ m) x) := by
   rw [← Equiv.Perm.mul_apply, ← Equiv.Perm.mul_apply, zpow_mul_comm]
 
-/-! Lemmas about mixing `Perm` with `Equiv`. Because we have multiple ways to express
-`Equiv.refl`, `Equiv.symm`, and `Equiv.trans`, we want simp lemmas for every combination.
-The assumption made here is that if you're using the group structure, you want to preserve it after
-simp. -/
-
-@[deprecated "use `pull_end` simpset instead" (since := "2026-05-13")]
-theorem trans_one {α : Sort*} {β : Type*} (e : α ≃ β) : e.trans (1 : Perm β) = e :=
-  Equiv.trans_refl e
-
-@[deprecated "use `pull_end` simpset instead" (since := "2026-05-13")]
-theorem mul_refl (e : Perm α) : e * Equiv.refl α = e :=
-  Equiv.trans_refl e
-
-@[deprecated "use `pull_end` simpset instead" (since := "2026-05-13")]
-theorem one_symm : (1 : Perm α).symm = 1 :=
-  rfl
-
-@[deprecated "use `pull_end` simpset instead" (since := "2026-05-13")]
-theorem refl_inv : (Equiv.refl α : Perm α)⁻¹ = 1 :=
-  rfl
-
-@[deprecated "use `pull_end` simpset instead" (since := "2026-05-13")]
-theorem one_trans {α : Type*} {β : Sort*} (e : α ≃ β) : (1 : Perm α).trans e = e :=
-  rfl
-
-@[deprecated "use `pull_end` simpset instead" (since := "2026-05-13")]
-theorem refl_mul (e : Perm α) : Equiv.refl α * e = e :=
-  rfl
-
-@[deprecated "use `pull_end` simpset instead" (since := "2026-05-13")]
-theorem inv_trans_self (e : Perm α) : e⁻¹.trans e = 1 :=
-  Equiv.symm_trans_self e
-
-@[deprecated "use `pull_end` simpset instead" (since := "2026-05-13")]
-theorem mul_symm (e : Perm α) : e * e.symm = 1 :=
-  Equiv.symm_trans_self e
-
-@[deprecated "use `pull_end` simpset instead" (since := "2026-05-13")]
-theorem self_trans_inv (e : Perm α) : e.trans e⁻¹ = 1 :=
-  Equiv.self_trans_symm e
-
-@[deprecated "use `pull_end` simpset instead" (since := "2026-05-13")]
-theorem symm_mul (e : Perm α) : e.symm * e = 1 :=
-  Equiv.self_trans_symm e
+end PowApply
 
 /-! Lemmas about `Equiv.Perm.sumCongr` re-expressed via the group structure. -/
-
 
 @[simp]
 theorem sumCongr_mul {α β : Type*} (e : Perm α) (f : Perm β) (g : Perm α) (h : Perm β) :
@@ -227,7 +229,6 @@ theorem sumCongr_one_swap {α β : Type*} [DecidableEq α] [DecidableEq β] (i j
   sumCongr_refl_swap i j
 
 /-! Lemmas about `Equiv.Perm.sigmaCongrRight` re-expressed via the group structure. -/
-
 
 @[simp]
 theorem sigmaCongrRight_mul {α : Type*} {β : α → Type*} (F : ∀ a, Perm (β a))
@@ -314,7 +315,6 @@ lemma _root_.Equiv.permCongrHom_coe (e : α ≃ β) : ⇑e.permCongrHom = ⇑e.p
 section ExtendDomain
 
 /-! Lemmas about `Equiv.Perm.extendDomain` re-expressed via the group structure. -/
-
 
 variable (e : Perm α) {p : β → Prop} [DecidablePred p] (f : α ≃ Subtype p)
 
@@ -579,7 +579,41 @@ theorem swap_mul_swap_mul_swap {x y z : α} (hxy : x ≠ y) (hxz : x ≠ z) :
   nth_rewrite 3 [← swap_inv]
   rw [← swap_apply_apply, swap_apply_left, swap_apply_of_ne_of_ne hxy hxz, swap_comm]
 
+theorem eq_swap_iff {i j : α} {σ : Perm α} : σ = swap i j ↔ σ i = j ∧ σ j = i ∧
+    ∀ x, x ≠ i → x ≠ j → σ x = x := by grind
+
 end Swap
+
+namespace Perm
+
+variable [DecidableEq α]
+
+/-- `f.IsSwap` indicates that the permutation `f` is a transposition of two elements. -/
+def IsSwap (f : Perm α) : Prop :=
+  ∃ x y, x ≠ y ∧ f = swap x y
+
+theorem isSwap_iff_exists_ne_eq_swap {f : Perm α} : f.IsSwap ↔ ∃ x y, x ≠ y ∧ f = swap x y :=
+  Iff.rfl
+
+@[simp]
+theorem ofSubtype_swap_eq {p : α → Prop} [DecidablePred p] (x y : Subtype p) :
+    ofSubtype (Equiv.swap x y) = Equiv.swap ↑x ↑y := by
+  grind [ofSubtype_apply_of_mem, ofSubtype_apply_of_not_mem]
+
+theorem IsSwap.of_subtype_isSwap {p : α → Prop} [DecidablePred p] {f : Perm (Subtype p)}
+    (h : f.IsSwap) : (ofSubtype f).IsSwap :=
+  let ⟨⟨x, hx⟩, ⟨y, hy⟩, hxy⟩ := h
+  ⟨x, y, by
+    simp only [Ne, Subtype.ext_iff] at hxy
+    exact hxy.1, by
+    rw [hxy.2, ofSubtype_swap_eq]⟩
+
+theorem ne_and_ne_of_swap_mul_apply_ne_self {f : Perm α} {x y : α} (hy : (swap x (f x) * f) y ≠ y) :
+    f y ≠ y ∧ y ≠ x := by
+  simp only [swap_apply_def, mul_apply, f.injective.eq_iff] at *
+  grind
+
+end Perm
 
 section Group
 variable [Group α] (a b : α)
@@ -756,34 +790,11 @@ namespace AddAut
 
 variable (A) [Add A]
 
-@[deprecated (since := "2026-05-26")] alias coe_mul := coe_add
-@[deprecated (since := "2026-05-26")] alias coe_one := coe_zero
-@[deprecated (since := "2026-05-26")] alias coe_inv := coe_neg
-@[deprecated (since := "2026-05-26")] alias mul_def := add_def
-@[deprecated (since := "2026-05-26")] alias one_def := zero_def
-@[deprecated (since := "2026-05-26")] alias inv_def := neg_def
-@[deprecated (since := "2026-05-26")] alias mul_apply := add_apply
-@[deprecated (since := "2026-05-26")] alias one_apply := zero_apply
-@[deprecated (since := "2026-05-26")] alias inv_symm := neg_symm
-@[deprecated (since := "2026-05-26")] alias symm_inv := symm_neg
-@[deprecated (since := "2026-05-26")] alias inv_apply := neg_apply
-@[deprecated (since := "2026-05-26")] alias inv_apply_self := neg_apply_self
-@[deprecated (since := "2026-05-26")] alias apply_inv_self := apply_neg_self
-
 /-- Monoid hom from the group of multiplicative automorphisms to the group of permutations. -/
 def toPerm : AddAut A →+ Additive (Equiv.Perm A) where
   toFun := AddEquiv.toEquiv
   map_zero' := rfl
   map_add' _ _ := rfl
-
-@[deprecated (since := "2026-05-26")] alias conj := addConj
-@[deprecated (since := "2026-05-26")] alias conj_apply := addConj_apply
-@[deprecated (since := "2026-05-26")] alias conj_symm_apply := addConj_symm_apply
-@[deprecated (since := "2026-05-26")] alias conj_inv_apply := addConj_neg_apply
-
-@[deprecated "use `addConj_neg_apply` instead" (since := "2026-05-26")]
-theorem neg_conj_apply [AddGroup G] (g h : G) : (-addConj g) h = -g + h + g := by
-  simp
 
 end AddAut
 

@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Map
 public import Mathlib.Tactic.ApplyFun
 
-
 /-!
 # Kernel and range of group homomorphisms
 
@@ -42,6 +41,7 @@ Subgroup inclusion is denoted `≤` rather than `⊆`, although `∈` is defined
 membership of a subgroup's underlying set.
 
 ## Tags
+
 subgroup, subgroups
 -/
 
@@ -74,8 +74,12 @@ lemma subsingleton_coe_range [Subsingleton G] (f : G →* N) : (f.range : Set N)
 theorem coe_range (f : G →* N) : (f.range : Set N) = Set.range f :=
   rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 theorem mem_range {f : G →* N} {y : N} : y ∈ f.range ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+@[to_additive (attr := simp)]
+theorem mem_range' {f : G →* N} {y : N} : y ∈ f.range ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 @[to_additive]
@@ -314,7 +318,7 @@ theorem ker_id : (MonoidHom.id G).ker = ⊥ :=
 
 set_option backward.isDefEq.respectTransparency false in
 @[to_additive] theorem ker_eq_top_iff {f : G →* M} : f.ker = ⊤ ↔ f = 1 := by
-  simp [ker, ← top_le_iff, IsConcreteLE.le_iff, f.ext_iff]
+  simp [ker, ← top_le_iff, le_iff_mem_imp_mem, f.ext_iff]
 
 @[to_additive] theorem range_eq_bot_iff {f : G →* G'} : f.range = ⊥ ↔ f = 1 := by
   rw [← le_bot_iff, f.range_eq_map, map_le_iff_le_comap, top_le_iff, comap_bot, ker_eq_top_iff]
