@@ -12,11 +12,34 @@ public import Mathlib.Order.SuccPred.Int
 /-!
 # Triangular matrices at a specified level
 
-`Matrix.BlockTriangularAtLevel M b k` says that `M i j = 0` whenever
-`b j < b i + k`. The level `k` is a natural number, Level zero recovers `Matrix.BlockTriangular`,
-and level one recovers `Matrix.StrictBlockTriangular`.
+`Matrix.BlockTriangularAtLevel M b k` says that `M i j = 0` whenever `b j < b i + k`.
+The level `k` is a natural number. Level zero recovers `Matrix.BlockTriangular`; level one
+recovers `Matrix.StrictBlockTriangular` when the successor of a block label is given by
+addition of one.
+Higher levels measure additive separation of block labels, so their meaning depends on the labels,
+not just their order.
 
 The basic API follows `Mathlib.LinearAlgebra.Matrix.Block`.
+
+## Main definitions
+
+* `Matrix.BlockTriangularAtLevel`: block triangularity with a specified additive separation.
+* `Matrix.IsUpperTriangularAtLevel` and `Matrix.IsLowerTriangularAtLevel`: the specializations
+  to additive row and column indices.
+
+## Main results
+
+* `Matrix.BlockTriangularAtLevel.mul`: multiplication adds levels.
+* `Matrix.BlockTriangularAtLevel.pow`: taking the `p`th power multiplies the level by `p`.
+* `Matrix.BlockTriangularAtLevel.eq_zero_of_range_subset`: a level exceeding the range of the
+  block labels forces the matrix to vanish.
+* `Matrix.BlockTriangularAtLevel.eq_zero_of_fin_labels` and
+  `Matrix.BlockTriangularAtLevel.eq_zero_of_fin`: finite-label specializations of the zero theorem.
+* `Matrix.BlockTriangularAtLevel.commutator`: the commutator has the sum of the levels.
+
+## Tags
+
+matrix, block triangular at level
 -/
 
 @[expose] public section
@@ -27,17 +50,27 @@ namespace Matrix
 
 variable {α m n R : Type*} {M N : Matrix m m R} {b : m → α} {k l : ℕ}
 
-section Basic
+section LT
 
 variable [LT α] [AddMonoidWithOne α]
-
-/-- Entries less than `k` above the block diagonal specified by `b` vanish. -/
-def BlockTriangularAtLevel [Zero R] (M : Matrix m m R) (b : m → α) (k : ℕ) : Prop :=
-  ∀ ⦃i j⦄, b j < b i + k → M i j = 0
 
 section Zero
 
 variable [Zero R]
+
+/-- Entries less than `k` above the block diagonal specified by `b` vanish. -/
+def BlockTriangularAtLevel (M : Matrix m m R) (b : m → α) (k : ℕ) : Prop :=
+  ∀ ⦃i j⦄, b j < b i + k → M i j = 0
+
+/-- `M` is upper triangular at level `k`: entries vanish whenever `j < i + k`. -/
+abbrev IsUpperTriangularAtLevel [LT m] [AddMonoidWithOne m]
+    (M : Matrix m m R) (k : ℕ) : Prop :=
+  M.BlockTriangularAtLevel id k
+
+/-- `M` is lower triangular at level `k`: entries vanish whenever `i < j + k`. -/
+abbrev IsLowerTriangularAtLevel [LT m] [AddMonoidWithOne m]
+    (M : Matrix m m R) (k : ℕ) : Prop :=
+  Mᵀ.BlockTriangularAtLevel id k
 
 @[simp]
 protected theorem BlockTriangularAtLevel.submatrix {f : n → m}
@@ -52,6 +85,27 @@ theorem blockTriangularAtLevel_reindex_iff {b : n → α} {e : m ≃ n} :
     simp only [reindex_apply, submatrix_submatrix, submatrix_id_id, Equiv.symm_comp_self]
   · convert! h.submatrix
     simp only [comp_assoc b e e.symm, Equiv.self_comp_symm, comp_id]
+
+section Transpose
+
+variable {α : Type*} [AddCommGroupWithOne α] [PartialOrder α] [IsOrderedAddMonoid α]
+  {b : m → α}
+
+protected theorem BlockTriangularAtLevel.transpose
+    (hM : M.BlockTriangularAtLevel b k) :
+    Mᵀ.BlockTriangularAtLevel (fun i ↦ -b i) k := by
+  intro i j hij
+  apply hM (i := j) (j := i)
+  dsimp at hij
+  rw [← sub_lt_iff_lt_add]
+  simpa only [neg_add, neg_neg, sub_eq_add_neg] using neg_lt_neg hij
+
+@[simp]
+theorem blockTriangularAtLevel_transpose_iff :
+    Mᵀ.BlockTriangularAtLevel b k ↔ M.BlockTriangularAtLevel (fun i ↦ -b i) k := by
+  constructor <;> intro h <;> simpa using h.transpose
+
+end Transpose
 
 @[simp]
 protected theorem BlockTriangularAtLevel.zero :
@@ -132,13 +186,45 @@ protected lemma BlockTriangularAtLevel.comp [Zero R] {M : Matrix m m (Matrix n n
     (M.comp m m n n R).BlockTriangularAtLevel (fun i ↦ b i.1) k :=
   fun _ _ hij => by simp [h hij]
 
-end Basic
+end LT
 
 section Order
 
-variable [AddMonoidWithOne α] [PartialOrder α] [AddLeftMono α] [ZeroLEOneClass α] [Zero R]
+variable [AddMonoidWithOne α] [PartialOrder α] [Zero R]
 
-/-- Increasing the level strengthens the vanishing condition. -/
+theorem BlockTriangularAtLevel.eq_zero_of_range_subset [AddRightMono α] {lo hi : α}
+    (hM : M.BlockTriangularAtLevel b k)
+    (hb : Set.range b ⊆ Set.Icc lo hi) (hk : hi < lo + k) : M = 0 := by
+  ext i j
+  apply hM
+  exact ((hb ⟨j, rfl⟩).2.trans_lt hk).trans_le
+    (add_le_add_left (hb ⟨i, rfl⟩).1 k)
+
+section Fin
+
+variable {r n : ℕ}
+
+theorem BlockTriangularAtLevel.eq_zero_of_fin_labels
+    {M : Matrix (Fin n) (Fin n) R} {b : Fin n → Fin r}
+    (hM : M.BlockTriangularAtLevel (fun i ↦ (b i).val) k) (hk : r ≤ k) : M = 0 := by
+  cases r with
+  | zero =>
+    ext i j
+    exact Fin.elim0 (b i)
+  | succ r =>
+    apply hM.eq_zero_of_range_subset (lo := 0) (hi := r)
+    · rintro _ ⟨i, rfl⟩
+      exact ⟨Nat.zero_le _, Nat.le_of_lt_succ (b i).isLt⟩
+    · simpa only [Nat.cast_id, zero_add] using Nat.lt_of_succ_le hk
+
+theorem BlockTriangularAtLevel.eq_zero_of_fin {M : Matrix (Fin n) (Fin n) R}
+    (hM : M.BlockTriangularAtLevel Fin.val k) (hk : n ≤ k) : M = 0 :=
+  hM.eq_zero_of_fin_labels (b := id) hk
+
+end Fin
+
+variable [AddLeftMono α] [ZeroLEOneClass α]
+
 theorem BlockTriangularAtLevel.of_le (hM : M.BlockTriangularAtLevel b k) (hlk : l ≤ k) :
     M.BlockTriangularAtLevel b l :=
   fun _ _ hij => hM (hij.trans_le (add_le_add_right (Nat.mono_cast hlk) _))
@@ -194,7 +280,6 @@ section Multiplication
 
 variable [AddMonoidWithOne α] [LinearOrder α] [AddRightMono α] [Fintype m]
 
-/-- Multiplication adds levels; the coefficients need not commute. -/
 protected theorem BlockTriangularAtLevel.mul [NonUnitalNonAssocSemiring R]
     (hM : M.BlockTriangularAtLevel b k) (hN : N.BlockTriangularAtLevel b l) :
     (M * N).BlockTriangularAtLevel b (k + l) := by
@@ -208,7 +293,6 @@ protected theorem BlockTriangularAtLevel.mul [NonUnitalNonAssocSemiring R]
         (add_le_add_left (le_of_not_gt hai) l)
     simp [hN haj]
 
-/-- Taking the `p`th power multiplies the level by `p`. -/
 protected theorem BlockTriangularAtLevel.pow [DecidableEq m] [Semiring R]
     (hM : M.BlockTriangularAtLevel b k) (p : ℕ) :
     (M ^ p).BlockTriangularAtLevel b (p * k) := by
@@ -216,136 +300,71 @@ protected theorem BlockTriangularAtLevel.pow [DecidableEq m] [Semiring R]
   | zero => simp only [pow_zero, zero_mul, blockTriangularAtLevel_zero_iff, blockTriangular_one]
   | succ p ih => simpa only [pow_succ, Nat.succ_mul] using ih.mul hM
 
-/-- The commutator of matrices at levels `k` and `l` is at level `k + l`. -/
-theorem BlockTriangularAtLevel.commutator [NonUnitalRing R]
-    (hM : M.BlockTriangularAtLevel b k) (hN : N.BlockTriangularAtLevel b l) :
-    (M * N - N * M).BlockTriangularAtLevel b (k + l) :=
-  (hM.mul hN).sub (by simpa only [Nat.add_comm] using hN.mul hM)
-
 end Multiplication
 
-section Transpose
+section Triangular
 
-variable [AddCommGroupWithOne α] [LinearOrder α] [IsOrderedAddMonoid α] [Zero R]
+variable [LT m] [AddMonoidWithOne m] [Zero R]
 
-/-- Transposition reverses additive block labels and preserves the natural level. -/
-protected theorem BlockTriangularAtLevel.transpose (hM : M.BlockTriangularAtLevel b k) :
-    Mᵀ.BlockTriangularAtLevel (fun i ↦ -b i) k := by
-  intro i j hij
-  apply hM (i := j) (j := i)
-  dsimp at hij
-  rw [← sub_lt_iff_lt_add]
-  simpa only [neg_add, neg_neg, sub_eq_add_neg] using neg_lt_neg hij
+theorem isUpperTriangularAtLevel_zero_iff : M.IsUpperTriangularAtLevel 0 ↔ M.IsUpperTriangular :=
+  blockTriangularAtLevel_zero_iff
 
-@[simp]
-theorem blockTriangularAtLevel_transpose_iff :
-    Mᵀ.BlockTriangularAtLevel b k ↔ M.BlockTriangularAtLevel (fun i ↦ -b i) k := by
-  constructor <;> intro h <;> simpa using h.transpose
-
-end Transpose
-
-section Fin
-
-variable {d : ℕ}
-
-/-- An upper triangular matrix whose first `k` diagonals, including the main diagonal, vanish. -/
-abbrev IsUpperTriangularAtLevel [Zero R] (M : Matrix (Fin d) (Fin d) R) (k : ℕ) : Prop :=
-  M.BlockTriangularAtLevel (fun i ↦ (i.val : ℤ)) k
-
-/-- A lower triangular matrix whose first `k` diagonals, including the main diagonal, vanish. -/
-abbrev IsLowerTriangularAtLevel [Zero R] (M : Matrix (Fin d) (Fin d) R) (k : ℕ) : Prop :=
-  M.BlockTriangularAtLevel (fun i ↦ -(i.val : ℤ)) k
-
-variable [Zero R] {M : Matrix (Fin d) (Fin d) R}
-
-@[simp]
-theorem isUpperTriangularAtLevel_zero_iff : M.IsUpperTriangularAtLevel 0 ↔ M.IsUpperTriangular := by
-  simp [IsUpperTriangularAtLevel, BlockTriangular, IsUpperTriangular]
-
-@[simp]
 theorem isLowerTriangularAtLevel_zero_iff : M.IsLowerTriangularAtLevel 0 ↔ M.IsLowerTriangular := by
-  simp [IsLowerTriangularAtLevel, BlockTriangular, IsLowerTriangular]
-
-@[simp]
-theorem isUpperTriangularAtLevel_one_iff :
-    M.IsUpperTriangularAtLevel 1 ↔ M.IsStrictlyUpperTriangular := by
-  simp [IsUpperTriangularAtLevel, StrictBlockTriangular, IsStrictlyUpperTriangular]
-
-@[simp]
-theorem isLowerTriangularAtLevel_one_iff :
-    M.IsLowerTriangularAtLevel 1 ↔ M.IsStrictlyLowerTriangular := by
-  simp [IsLowerTriangularAtLevel, StrictBlockTriangular, IsStrictlyLowerTriangular]
+  rw [IsLowerTriangularAtLevel, blockTriangularAtLevel_zero_iff]
+  exact forall_comm
 
 @[simp]
 theorem isUpperTriangularAtLevel_transpose_iff :
     Mᵀ.IsUpperTriangularAtLevel k ↔ M.IsLowerTriangularAtLevel k :=
-  blockTriangularAtLevel_transpose_iff
+  Iff.rfl
 
 @[simp]
 theorem isLowerTriangularAtLevel_transpose_iff :
     Mᵀ.IsLowerTriangularAtLevel k ↔ M.IsUpperTriangularAtLevel k := by
-  simp only [IsLowerTriangularAtLevel, blockTriangularAtLevel_transpose_iff, neg_neg]
+  simp only [IsLowerTriangularAtLevel, transpose_transpose, IsUpperTriangularAtLevel]
 
-theorem IsUpperTriangularAtLevel.eq_zero (hM : M.IsUpperTriangularAtLevel k) (hk : d ≤ k) :
-    M = 0 := by
-  ext i j
-  apply hM
-  have := i.isLt
-  have := j.isLt
-  dsimp
-  omega
+end Triangular
 
-theorem IsLowerTriangularAtLevel.eq_zero (hM : M.IsLowerTriangularAtLevel k) (hk : d ≤ k) :
-    M = 0 := by
-  have : Mᵀ = 0 := (isUpperTriangularAtLevel_transpose_iff.mpr hM).eq_zero hk
-  simpa using congrArg Matrix.transpose this
+section TriangularSuccessor
 
-end Fin
+variable [AddMonoidWithOne m] [LinearOrder m] [SuccAddOrder m] [NoMaxOrder m] [Zero R]
 
-section Diagonal
+theorem isUpperTriangularAtLevel_one_iff :
+    M.IsUpperTriangularAtLevel 1 ↔ M.IsStrictlyUpperTriangular :=
+  blockTriangularAtLevel_one_iff
 
-variable [LinearOrder m] [Fintype m] [NonUnitalNonAssocSemiring R]
+theorem isLowerTriangularAtLevel_one_iff :
+    M.IsLowerTriangularAtLevel 1 ↔ M.IsStrictlyLowerTriangular := by
+  rw [IsLowerTriangularAtLevel, blockTriangularAtLevel_one_iff]
+  exact forall_comm
 
-/-- The diagonal of a product of upper triangular matrices is the product of their diagonals. -/
-theorem IsUpperTriangular.diag_mul (hM : M.IsUpperTriangular) (hN : N.IsUpperTriangular) :
-    (M * N).diag = M.diag * N.diag := by
-  funext i
-  apply Finset.sum_eq_single i
-  · intro j _ hji
-    rcases lt_or_gt_of_ne hji with hij | hij
-    · simp [hM hij]
-    · simp [hN hij]
-  · intro hi
-    exact (hi (Finset.mem_univ i)).elim
-
-/-- The diagonal of a product of lower triangular matrices is the product of their diagonals. -/
-theorem IsLowerTriangular.diag_mul (hM : M.IsLowerTriangular) (hN : N.IsLowerTriangular) :
-    (M * N).diag = M.diag * N.diag :=
-  IsUpperTriangular.diag_mul (m := mᵒᵈ) hM hN
-
-end Diagonal
+end TriangularSuccessor
 
 section Commutator
 
-variable [LinearOrder m] [Fintype m] [CommRing R]
+variable [Fintype m]
 
-/-- Over a commutative ring, an upper triangular commutator is strictly upper triangular. -/
+theorem BlockTriangularAtLevel.commutator
+    [AddMonoidWithOne α] [LinearOrder α] [AddRightMono α] [NonUnitalRing R]
+    (hM : M.BlockTriangularAtLevel b k) (hN : N.BlockTriangularAtLevel b l) :
+    ⁅M, N⁆.BlockTriangularAtLevel b (k + l) :=
+  (hM.mul hN).sub (by simpa only [Nat.add_comm] using hN.mul hM)
+
+variable [LinearOrder m] [CommRing R]
+
 theorem IsUpperTriangular.commutator (hM : M.IsUpperTriangular) (hN : N.IsUpperTriangular) :
-    (M * N - N * M).IsStrictlyUpperTriangular := by
+    ⁅M, N⁆.IsStrictlyUpperTriangular := by
   intro i j hij
   rcases hij.lt_or_eq with hij | hij
   · exact ((hM.mul hN).sub (hN.mul hM)) hij
   · dsimp only [id_eq] at hij
     subst j
-    have hdiag := congrFun (hM.diag_mul hN) i
-    have hdiag' := congrFun (hN.diag_mul hM) i
     change (M * N).diag i - (N * M).diag i = 0
-    rw [hdiag, hdiag']
+    rw [hM.diag_mul hN, hN.diag_mul hM]
     exact sub_eq_zero.mpr (mul_comm _ _)
 
-/-- Over a commutative ring, a lower triangular commutator is strictly lower triangular. -/
 theorem IsLowerTriangular.commutator (hM : M.IsLowerTriangular) (hN : N.IsLowerTriangular) :
-    (M * N - N * M).IsStrictlyLowerTriangular :=
+    ⁅M, N⁆.IsStrictlyLowerTriangular :=
   IsUpperTriangular.commutator (m := mᵒᵈ) hM hN
 
 end Commutator

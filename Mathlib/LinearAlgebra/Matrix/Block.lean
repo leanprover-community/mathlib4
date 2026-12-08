@@ -100,6 +100,11 @@ protected theorem blockTriangular_transpose_iff {b : m → αᵒᵈ} :
   forall_comm
 
 @[simp]
+theorem isUpperTriangular_transpose_iff [LT m] :
+    Mᵀ.IsUpperTriangular ↔ M.IsLowerTriangular :=
+  forall_comm
+
+@[simp]
 protected theorem BlockTriangular.zero : BlockTriangular (0 : Matrix m m R) b := fun _ _ _ => rfl
 
 @[deprecated (since := "2026-11-16")]
@@ -205,6 +210,11 @@ protected theorem StrictBlockTriangular.transpose :
 @[simp]
 protected theorem strictBlockTriangular_transpose_iff {b : m → αᵒᵈ} :
     Mᵀ.StrictBlockTriangular b ↔ M.StrictBlockTriangular (ofDual ∘ b) :=
+  forall_comm
+
+@[simp]
+theorem isStrictlyUpperTriangular_transpose_iff [LE m] :
+    Mᵀ.IsStrictlyUpperTriangular ↔ M.IsStrictlyLowerTriangular :=
   forall_comm
 
 @[simp]
@@ -372,6 +382,19 @@ protected theorem BlockTriangular.mul [Fintype m] [NonUnitalNonAssocSemiring R]
   · simp_rw [hM hki, zero_mul]
   · simp_rw [hN (lt_of_lt_of_le hij hki), mul_zero]
 
+theorem BlockTriangular.toSquareBlock_mul [Fintype m] [NonUnitalNonAssocSemiring R]
+    (hM : M.BlockTriangular b) (hN : N.BlockTriangular b) (a : α) :
+    (M * N).toSquareBlock b a = M.toSquareBlock b a * N.toSquareBlock b a := by
+  ext i j
+  change (∑ k : m, M i k * N k j) = ∑ k : {k // b k = a}, M i k * N k j
+  rw [← Fintype.sum_subtype_add_sum_subtype (fun k ↦ b k = a) (fun k ↦ M i k * N k j)]
+  suffices (∑ k : {k // ¬ b k = a}, M i k * N k j) = 0 by rw [this, add_zero]
+  apply Finset.sum_eq_zero
+  intro k _
+  rcases lt_or_gt_of_ne k.property with h | h
+  · simp [hM (h.trans_eq i.property.symm)]
+  · simp [hN (j.property.trans_lt h)]
+
 theorem StrictBlockTriangular.mul_blockTriangular [Fintype m] [NonUnitalNonAssocSemiring R]
     (hM : M.StrictBlockTriangular b) (hN : N.BlockTriangular b) :
     (M * N).StrictBlockTriangular b := by
@@ -501,6 +524,25 @@ theorem upper_two_blockTriangular [Zero R] [Preorder α] (A : Matrix m m R) (B :
     (D : Matrix n n R) {a b : α} (hab : a < b) :
     BlockTriangular (fromBlocks A B 0 D) (Sum.elim (fun _ => a) fun _ => b) := by
   rintro (c | c) (d | d) hcd <;> first | simp [hab.not_gt] at hcd ⊢
+
+/-! ### Diagonals of upper and lower triangular matrices -/
+
+section Diagonal
+
+variable [LinearOrder m] [Fintype m] [NonUnitalNonAssocSemiring R]
+
+theorem IsUpperTriangular.diag_mul (hM : M.IsUpperTriangular) (hN : N.IsUpperTriangular) :
+    (M * N).diag = M.diag * N.diag := by
+  funext i
+  let : Unique {j // id j = i} := ⟨⟨⟨i, rfl⟩⟩, fun j ↦ Subtype.ext j.property⟩
+  have h := congrFun (congrFun (hM.toSquareBlock_mul hN i) ⟨i, rfl⟩) ⟨i, rfl⟩
+  simpa [Matrix.mul_apply] using h
+
+theorem IsLowerTriangular.diag_mul (hM : M.IsLowerTriangular) (hN : N.IsLowerTriangular) :
+    (M * N).diag = M.diag * N.diag :=
+  IsUpperTriangular.diag_mul (m := mᵒᵈ) hM hN
+
+end Diagonal
 
 /-! ### Trace -/
 
