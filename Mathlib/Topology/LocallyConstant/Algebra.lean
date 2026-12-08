@@ -285,6 +285,8 @@ section Eval
 
 @[deprecated (since := "2026-11-30")] alias evalMonoidHom := FunLike.evalMonoidHom
 @[deprecated (since := "2026-11-30")] alias evalMonoidHom_apply := FunLike.evalMonoidHom_apply
+@[deprecated (since := "2026-11-30")] alias evalAddMonoidHom := FunLike.evalMonoidHom
+@[deprecated (since := "2026-11-30")] alias evalAddMonoidHom_apply := FunLike.evalMonoidHom_apply
 
 @[deprecated (since := "2026-11-30")] alias evalₗ := FunLike.evalLinearMap
 @[deprecated (since := "2026-11-30")] alias evalₗ_apply := FunLike.evalLinearMap_apply
@@ -292,8 +294,8 @@ section Eval
 @[deprecated (since := "2026-11-30")] alias evalRingHom := FunLike.evalRingHom
 @[deprecated (since := "2026-11-30")] alias evalRingHom_apply := FunLike.evalRingHom_apply
 
-@[deprecated (since := "2026-11-30")] alias evalAlgHom := FunLike.evalAlgHom
-@[deprecated (since := "2026-11-30")] alias evalAlgHom_apply := FunLike.evalAlgHom_apply
+@[deprecated (since := "2026-11-30")] alias evalₐ := FunLike.evalAlgHom
+@[deprecated (since := "2026-11-30")] alias evalₐ_apply := FunLike.evalAlgHom_apply
 
 end Eval
 
