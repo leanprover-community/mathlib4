@@ -17,6 +17,7 @@ consider multiple (semi)norms on a given ring.
 ## Main declarations
 
 For a ring `R`:
+
 * `RingSeminorm`: A seminorm on a ring `R` is a function `f : R → ℝ` that preserves zero, takes
   nonnegative values, is subadditive and submultiplicative and such that `f (-x) = f x` for all
   `x ∈ R`.

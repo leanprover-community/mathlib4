@@ -19,6 +19,7 @@ public import Cache.Warning
 # Unit tests for the cache CLI
 
 These tests cover the pure logic of the cache system, including:
+
 - Container model (trust levels, URL shapes)
 - Trust-ordered fallback chains per repo
 - URL construction (`Location`) with support for per-SHA scoping
@@ -196,6 +197,7 @@ section PerRepoAllowlist
 /-- Trust-ordered read chain per GitHub repo: the tool tries containers in this
 order and stops at the first hit, so both membership and ordering are part of
 the trust boundary. Key points the tests pin:
+
 - The fork chain leads with `master` (shared upstream deps), then `forks`
   (PR-specific files).
 -/
@@ -1028,6 +1030,7 @@ out with a help message rather than being silently ignored — important so a
 typo like `--scoop=abc` doesn't silently disable the scope flag.
 
 The recognition rule:
+
 - A named option matches if `--{name}=` is a prefix of the token.
 - A flag matches if the token is exactly `--{name}` (no `=`).
 
