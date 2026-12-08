@@ -243,8 +243,11 @@ theorem semiconjBy_iff_semiconj {f g₁ g₂ : CircleDeg1Lift} :
     SemiconjBy f g₁ g₂ ↔ Semiconj f g₁ g₂ :=
   CircleDeg1Lift.ext_iff
 
-theorem commute_iff_commute {f g : CircleDeg1Lift} : Commute f g ↔ Function.Commute f g :=
+theorem commute_iff_functionCommute {f g : CircleDeg1Lift} :
+    Commute f g ↔ Function.Commute f g :=
   CircleDeg1Lift.ext_iff
+
+@[deprecated (since := "2026-12-06")] alias commute_iff_commute := commute_iff_functionCommute
 
 /-!
 ### Translate by a constant

@@ -547,9 +547,12 @@ variable (φ : A →ₐ[R] B)
 protected def range (φ : A →ₐ[R] B) : Subalgebra R B :=
   { φ.toRingHom.rangeS with algebraMap_mem' := fun r => ⟨algebraMap R A r, φ.commutes r⟩ }
 
-@[simp]
 theorem mem_range (φ : A →ₐ[R] B) {y : B} : y ∈ φ.range ↔ ∃ x, φ x = y :=
   RingHom.mem_rangeS
+
+@[simp]
+theorem mem_range' (φ : A →ₐ[R] B) {y : B} : y ∈ φ.range ↔ y ∈ Set.range ⇑φ :=
+  Iff.rfl
 
 theorem mem_range_self (φ : A →ₐ[R] B) (x : A) : φ x ∈ φ.range :=
   φ.mem_range.2 ⟨x, rfl⟩

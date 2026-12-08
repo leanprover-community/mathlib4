@@ -157,8 +157,11 @@ variable (g : S →+* T) (f : R →+* S)
 def rangeS : Subsemiring S :=
   ((⊤ : Subsemiring R).map f).copy (Set.range f) Set.image_univ.symm
 
-@[simp]
 theorem mem_rangeS {f : R →+* S} {y : S} : y ∈ f.rangeS ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+@[simp]
+theorem mem_rangeS' {f : R →+* S} {y : S} : y ∈ f.rangeS ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 theorem rangeS_eq_map (f : R →+* S) : f.rangeS = (⊤ : Subsemiring R).map f := by
