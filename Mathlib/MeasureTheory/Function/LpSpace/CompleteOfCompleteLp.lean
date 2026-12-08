@@ -5,7 +5,12 @@ Authors: Sébastien Gouëzel
 -/
 module
 
-public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp
+public import Mathlib.Analysis.Normed.Operator.Mul
+public import Mathlib.Data.Sym.Sym2
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.Tactic.NormNum.GCD
+public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -11,6 +11,7 @@ public import Mathlib.LinearAlgebra.StdBasis
 import Mathlib.Algebra.Group.Pointwise.Set.BigOperators
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.Order.Interval.Set.Pi
+public import Mathlib.Analysis.Convex.Hull
 
 /-!
 # Parallelepipeds

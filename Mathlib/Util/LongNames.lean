@@ -10,6 +10,7 @@ public meta import Mathlib.Lean.Expr.Basic
 public meta import Mathlib.Lean.Name
 
 import Mathlib.Init
+public import Mathlib.Init
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

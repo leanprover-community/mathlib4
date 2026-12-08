@@ -11,6 +11,7 @@ public import Mathlib.GroupTheory.Perm.Sign
 
 import Mathlib.Algebra.Module.BigOperators
 import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Support.Finset.Card
 
 /-!
 # Cycles of a permutation

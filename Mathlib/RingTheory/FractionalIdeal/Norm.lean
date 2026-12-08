@@ -9,6 +9,7 @@ public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 
 import Mathlib.RingTheory.Localization.NormTrace
 import Mathlib.RingTheory.SimpleModule.Basic
+import Mathlib.RingTheory.Norm.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

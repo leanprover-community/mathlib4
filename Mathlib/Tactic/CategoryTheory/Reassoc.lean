@@ -6,6 +6,7 @@ Authors: Kim Morrison, Robin Carlier
 module
 
 public import Mathlib.CategoryTheory.Functor.Basic
+public meta import Mathlib.Tactic.Simps
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

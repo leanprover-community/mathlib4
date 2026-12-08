@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
 
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -5,12 +5,9 @@ Authors: Simon Hudon, Patrick Massot
 -/
 module
 
-public import Mathlib.Algebra.Group.Pi.Lemmas
 public import Mathlib.Algebra.GroupWithZero.Pi
 public import Mathlib.Algebra.Ring.CompTypeclasses
 
-import Mathlib.Data.Int.Cast.Pi
-import Mathlib.Data.Nat.Cast.Pi
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -6,6 +6,7 @@ Authors: Kenny Lau, Michael Howes, Antoine Chambert-Loir, Osman Safa
 module
 
 public import Mathlib.GroupTheory.Commutator.Basic
+public import Mathlib.Algebra.Group.IsCommutative
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

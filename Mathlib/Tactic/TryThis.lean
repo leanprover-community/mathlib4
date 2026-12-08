@@ -8,6 +8,8 @@ module
 public meta import Lean.Meta.Tactic.TryThis
 
 import Mathlib.Init
+public import Lean.Meta.TryThis
+public import Mathlib.Init
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

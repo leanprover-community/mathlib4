@@ -5,7 +5,6 @@ Authors: Dexin Zhang
 -/
 module
 
-public import Mathlib.Data.Matrix.ColumnRowPartitioned
 public import Mathlib.ModelTheory.Arithmetic.Presburger.Semilinear.Defs
 
 import Mathlib.Algebra.Group.Submonoid.Finsupp
@@ -18,6 +17,9 @@ import Mathlib.Data.Rat.Floor
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.RingTheory.Finiteness.Cardinality
 import Mathlib.RingTheory.Localization.Module
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Tactic.ContinuousFunctionalCalculus
+public import Mathlib.Tactic.NormNum.Ineq
 
 /-!
 # Semilinear sets are closed under intersection, set difference and complement

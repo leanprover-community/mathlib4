@@ -6,11 +6,11 @@ Authors: Riccardo Brasca
 module
 
 public import Mathlib.NumberTheory.NumberField.ClassNumber
-public import Mathlib.NumberTheory.NumberField.Cyclotomic.Embeddings
 
-meta import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sqrt
 import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
 import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Tactic
+public import Mathlib.NumberTheory.Cyclotomic.Basic
+import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sqrt
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
