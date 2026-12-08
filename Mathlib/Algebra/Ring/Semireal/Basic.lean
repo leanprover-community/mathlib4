@@ -20,7 +20,7 @@ and to ring preorderings.
 
 ## References
 
-- [An introduction to real algebra][lam_1984]
+- [*An introduction to real algebra*, by T.Y. Lam.][lam_1984]
 -/
 
 public section
@@ -37,7 +37,7 @@ variable [Semifield R]
 variable {R} in
 theorem isFormallyReal_iff_isSemireal : IsFormallyReal R ↔ IsSemireal R where
   mp _ := inferInstance
-  mpr h := .of_eq_zero_of_mul_self_add <| fun {s} {a} _ h ↦ by
+  mpr _ := .of_eq_zero_of_mul_self_add <| fun {s} {a} _ h ↦ by
     by_contra ha
     apply IsSemireal.one_add_ne_zero (s := s * a⁻¹ ^ 2) (by grind)
     field_simp
@@ -61,8 +61,8 @@ theorem Subsemiring.IsPreordering.isSemireal {P : Subsemiring R} (hP : P.IsPreor
     IsSemireal R := .of_not_isSumSq_neg_one (by membership)
 
 variable {R} in
-theorem exists_isPreordering_iff_isSemireal :
-    IsSemireal R ↔ (∃ P : Subsemiring R, P.IsPreordering) where
+theorem isSemireal_iff_exists_isPreordering :
+    IsSemireal R ↔ ∃ P : Subsemiring R, P.IsPreordering where
   mp _ := ⟨_, .sumSq R⟩
   mpr | ⟨_, hP⟩ => hP.isSemireal
 
