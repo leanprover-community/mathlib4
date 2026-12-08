@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pseudofunctors from strict bicategory
 
@@ -20,7 +23,6 @@ associativity.
 Secondly, given a commutative square `t ≫ r = l ≫ b` in `B`, we construct an
 isomorphism `F.map t ≫ F.map r ≅ F.map l ≫ F.map b`
 (see `Pseudofunctor.isoMapOfCommSq`).
-
 -/
 
 @[expose] public section
@@ -274,7 +276,6 @@ lemma mapComp'_comp_whiskerLeft_mapComp' (hf : f₀₁ ≫ f₁₃ = f) :
   have := F.map₂_associator f₀₁ f₁₂ f₂₃
   simp only [Strict.associator_eqToIso, eqToIso.hom] at this
   simp [OplaxFunctor.mapComp', ← this, PrelaxFunctor.map₂_eqToHom]
-
 
 @[reassoc]
 lemma mapComp'_comp_mapComp'_whiskerRight (hf : f₀₂ ≫ f₂₃ = f) :
