@@ -258,6 +258,69 @@ lemma isColimit_eq_pairwise_of_finite {t : Cocone F} (ht : IsColimit t)
     exact this
   · apply (iso_fin.symm_apply_apply _).symm
   · apply (iso_fin.symm_apply_apply _).symm
+
+open Finset in
+lemma isColimit_eq_pairwise_of_finset {t : Cocone F} (ht : IsColimit t)
+    {α : Type w} (s : Finset α) (jf : α → J) (xf : (a : α) → F.obj (jf a))
+    (hx : ∀ a ∈ s, ∀ b ∈ s, t.ι.app (jf a) (xf a) = t.ι.app (jf b) (xf b)) :
+    ∃ (k : J) (ff : (a : α) → (a ∈ s) → (jf a ⟶ k)), ∀ a (ha : a ∈ s) b (hb : b ∈ s),
+    F.map (ff a ha) (xf a) = F.map (ff b hb) (xf b) := by
+  classical
+  induction s using Finset.induction_on with | empty => _ | insert c s hc ih => _
+  · use J_filtered.nonempty.some, fun a ha => notMem_empty a ha |>.elim
+    intro a ha
+    exact notMem_empty a ha |>.elim
+  -- deal with the edge case that s = ∅
+  wlog hs : s ≠ ∅
+  · simp only [ne_eq, ne_empty_iff_nonempty, not_nonempty_iff_eq_empty] at hs
+    subst hs
+    use jf c, fun a ha => eqToHom (by
+      congr
+      simp only [insert_empty_eq, mem_singleton] at ha
+      exact ha
+      : jf a = jf c)
+    intro a ha b hb
+    simp only [insert_empty_eq, mem_singleton] at ha
+    subst ha
+    simp only [insert_empty_eq, mem_singleton] at hb
+    subst hb
+    rfl
+  -- apply the induction hypothesis
+  obtain ⟨k', ff', hk'⟩ := ih fun a ha b hb => hx a (mem_insert_of_mem ha) b (mem_insert_of_mem hb)
+  -- apply isColimit_eq_iff to the c and k'
+  obtain ⟨a₀, ha₀⟩ := Finset.nonempty_of_ne_empty hs
+  let x₀' : F.obj k' := F.map (ff' a₀ ha₀) (xf a₀)
+  have : t.ι.app k' x₀' = t.ι.app (jf c) (xf c) := by
+    calc
+      t.ι.app k' x₀' = t.ι.app k' (F.map (ff' a₀ ha₀) (xf a₀)) := by dsimp
+      _ = t.ι.app (jf a₀) (xf a₀) := by simp only [Functor.const_obj_obj,
+        NatTrans.naturality_apply, Functor.const_obj_map, id_apply]
+      _ = t.ι.app (jf c) (xf c) := hx a₀ (mem_insert_of_mem ha₀) c (mem_insert_self c s)
+  obtain ⟨k, f, g, hk⟩ := (isColimit_eq_iff F ht).mp this
+  -- define ff
+  let ff : (a : α) → a ∈ insert c s → (jf a ⟶ k) := fun a ha => if ha' : a ∈ s then
+    ff' a ha' ≫ f else
+    eqToHom (by congr; exact eq_of_mem_insert_of_notMem ha ha' : jf a = jf c) ≫ g
+  -- show k and ff suffice
+  use k, ff
+  intro a ha b hb
+  rcases mem_insert.mp ha with rfl | ha'
+  <;> rcases mem_insert.mp hb with rfl | hb'
+  · rfl
+  · simp only [hc, ↓reduceDIte, eqToHom_refl, Category.id_comp, hb', Functor.map_comp, comp_apply,
+    ff]
+    rw [← hk]
+    congr 1
+    apply hk'
+  · simp only [ha', ↓reduceDIte, Functor.map_comp, comp_apply, hc, eqToHom_refl, Category.id_comp,
+    ff]
+    rw [← hk]
+    congr 1
+    apply hk'
+  · simp only [ha', ↓reduceDIte, Functor.map_comp, comp_apply, hb', ff]
+    congr 1
+    apply hk'
+
 end
 
 end CategoryTheory.Limits.Types.FilteredColimit
