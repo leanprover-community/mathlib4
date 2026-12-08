@@ -176,7 +176,7 @@ end
 
 section
 
-variable {F} [J_filtered : IsFiltered J]
+variable {F} [IsFiltered J]
 
 open Finset in
 lemma isColimit_eq_pairwise_of_finset {t : Cocone F} (ht : IsColimit t)
@@ -186,7 +186,7 @@ lemma isColimit_eq_pairwise_of_finset {t : Cocone F} (ht : IsColimit t)
     F.map (ff a ha) (xf a) = F.map (ff b hb) (xf b) := by
   classical
   induction s using Finset.induction_on with | empty => _ | insert c s hc ih => _
-  · use J_filtered.nonempty.some, fun a ha => notMem_empty a ha |>.elim
+  · use (inferInstance : IsFiltered J).nonempty.some, fun a ha => notMem_empty a ha |>.elim
     intro a ha
     exact notMem_empty a ha |>.elim
   -- deal with the edge case that s = ∅
