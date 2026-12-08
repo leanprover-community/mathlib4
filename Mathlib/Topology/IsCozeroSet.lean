@@ -177,15 +177,15 @@ lemma IsCozeroSet.image (hu : IsCozeroSet u) {f : X → Y} (hf : IsProperMap f)
 
 /-- The coimage of a cozero set `u` under any proper open map `f : X → Y`, i.e. the set of all `y`
 whose fibre `f ⁻¹' {y}` is contained in `u`, is a cozero set. -/
-lemma IsCozeroSet.coimage (hu : IsCozeroSet u) {f : X → Y} (hf : IsProperMap f)
-    (hf' : IsOpenMap f) : IsCozeroSet (f '' uᶜ)ᶜ := by
+lemma IsCozeroSet.kernImage (hu : IsCozeroSet u) {f : X → Y} (hf : IsProperMap f)
+    (hf' : IsOpenMap f) : IsCozeroSet (u.kernImage f) := by
   rw [isCozeroSet_iff_unitInterval] at hu ⊢
   obtain ⟨g, rfl⟩ := hu
   use ⟨_, continuous_sInf_fiber hf hf' (map_continuous g)⟩
   ext y
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
-  · simp only [mem_preimage, mem_singleton_iff, ContinuousMap.coe_mk, mem_support, mem_compl_iff,
-      mem_image, not_exists, not_and, ← pos_iff_ne_zero, not_imp_not] at h ⊢
+  · simp only [kernImage, mem_preimage, mem_singleton_iff, ContinuousMap.coe_mk, mem_support,
+      ← pos_iff_ne_zero] at h ⊢
     intro x hx
     grw [h, iInf₂_le x hx]
   · rw [mem_support, ← pos_iff_ne_zero]
@@ -195,5 +195,5 @@ lemma IsCozeroSet.coimage (hu : IsCozeroSet u) {f : X → Y} (hf : IsProperMap f
     · have ⟨x, hx, hx'⟩ := (hf.isCompact_preimage isCompact_singleton).exists_isMinOn hy
         (map_continuous g).continuousOn
       rw [← iInf_subtype'', hx'.iInf_eq hx]
-      simp only [mem_compl_iff, mem_image, mem_support, ← pos_iff_ne_zero] at h
+      simp only [kernImage, mem_support, ← pos_iff_ne_zero] at h
       grind
