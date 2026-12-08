@@ -68,7 +68,8 @@ alias dual_le_dual := dual_anti
 
 lemma dual_antitone : Antitone (dual p) := fun _ _ h => dual_anti h
 
-/-- The dual cone of a singleton `{x}` is the nonnegative cone of the linear form `p x`. -/
+/-- The dual cone of a singleton `{x}` is the nonnegative cone (or halfspace) of the linear
+form `p x`. -/
 @[simp] lemma dual_singleton (x : M) : dual p {x} = (p x).nonneg := by ext; simp
 
 lemma dual_union (s t : Set M) : dual p (s ∪ t) = dual p s ⊓ dual p t := by aesop
@@ -82,8 +83,8 @@ lemma dual_iUnion {ι : Sort*} (f : ι → Set M) : dual p (⋃ i, f i) = ⨅ i,
 lemma dual_sUnion (S : Set (Set M)) : dual p (⋃₀ S) = sInf (dual p '' S) := by
   ext; simp [forall_comm (α := M)]
 
-/-- The dual cone of `s` is the intersection of the nonnegative cones of the forms `p x` for
-`x ∈ s`. -/
+/-- The dual cone of `s` is the intersection of the nonnegative cones (or halfspaces) of the
+forms `p x` for `x ∈ s`. -/
 lemma dual_eq_iInter_nonneg (s : Set M) :
     dual p s = ⋂ i : s, ((p i).nonneg : Set N) := by ext; simp
 

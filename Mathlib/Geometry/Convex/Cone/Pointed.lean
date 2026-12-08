@@ -459,8 +459,10 @@ section Semiring
 
 variable {R : Type*} [Semiring R] [PartialOrder R] [IsOrderedRing R]
 variable {M : Type*} [AddCommMonoid M] [Module R M]
+variable {N : Type*} [AddCommMonoid N] [Module R N]
 
-/-- The cone of points at which the linear form `f` is nonnegative. -/
+/-- The cone of points at which the linear form `f` is nonnegative. Use this to denote a (closed)
+halfspace defined by a linear form. -/
 def nonneg (f : M →ₗ[R] R) : PointedCone R M := (PointedCone.positive R R).comap f
 
 @[simp] lemma positive_comap_eq_nonneg (f : M →ₗ[R] R) :
@@ -473,6 +475,12 @@ def nonneg (f : M →ₗ[R] R) : PointedCone R M := (PointedCone.positive R R).c
     s ⊆ f.nonneg ↔ ∀ x ∈ s, 0 ≤ f x := .rfl
 
 @[simp] lemma nonneg_zero : nonneg (0 : M →ₗ[R] R) = ⊤ := by ext x; simp
+
+@[simp] lemma nonneg_id :
+    (LinearMap.id : R →ₗ[R] R).nonneg = .positive R R := rfl
+
+@[simp] lemma comap_nonneg (f : M →ₗ[R] R) (g : N →ₗ[R] M) :
+    f.nonneg.comap g = (f.comp g).nonneg := PointedCone.comap_comap ..
 
 lemma ker_le_nonneg {f : M →ₗ[R] R} : f.ker ≤ f.nonneg := fun _ hx ↦ by
   simp [mem_ker.mp hx]
