@@ -53,8 +53,8 @@ noncomputable def hermite : ℕ → Polynomial ℤ
 
 /-- The recursion `hermite (n+1) = (x - d/dx) (hermite n)` -/
 @[simp]
-theorem hermite_succ (n : ℕ) : hermite (n + 1) = X * hermite n - derivative (hermite n) := by
-  rw [hermite]
+theorem hermite_succ (n : ℕ) : hermite (n + 1) = X * hermite n - derivative (hermite n) :=
+  rfl
 
 theorem hermite_eq_iterate (n : ℕ) : hermite n = (fun p => X * p - derivative p)^[n] 1 := by
   induction n with
