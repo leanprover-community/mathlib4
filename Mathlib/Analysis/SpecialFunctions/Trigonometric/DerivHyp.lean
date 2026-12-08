@@ -472,6 +472,22 @@ theorem self_lt_sinh_iff : x < sinh x ↔ 0 < x :=
 theorem sinh_lt_self_iff : sinh x < x ↔ x < 0 :=
   lt_iff_lt_of_le_iff_le self_le_sinh_iff
 
+theorem coth_gt_one {x : ℝ} (hx : 0 < x) : 1 < coth x := by
+  rw [coth_eq_cosh_div_sinh, one_lt_div]
+  · exact sinh_lt_cosh _
+  · exact sinh_pos_iff.2 hx
+
+theorem coth_pos_of_pos {x : ℝ} (hx : 0 < x) : 0 < coth x := by
+  linarith [coth_gt_one hx]
+
+theorem coth_lt_neg_one {x : ℝ} (hx : x < 0) : coth x < -1 := by
+  rw [coth_eq_cosh_div_sinh, div_lt_iff_of_neg, neg_mul, neg_lt]
+  · linarith [sinh_lt_cosh x, cosh_add_sinh x, exp_pos x]
+  · exact sinh_neg_iff.2 hx
+
+theorem coth_neg_of_neg {x : ℝ} (hx : x < 0) : coth x < 0 := by
+  linarith [coth_lt_neg_one hx]
+
 end Real
 
 section iteratedDeriv
