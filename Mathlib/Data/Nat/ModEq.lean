@@ -260,14 +260,14 @@ protected alias mul_right_cancel_iff' := Nat.ModEq.mul_right_cancel_iff
 
 /-- Cancel left multiplication in the modulus.
 
-For cancelling left multiplication on both sides of the `≡`, see `nat.modeq.mul_left_cancel`. -/
+For cancelling left multiplication on both sides of the `≡`, see `Nat.ModEq.mul_left_cancel`. -/
 lemma of_mul_left (m : ℕ) (h : a ≡ b [MOD m * n]) : a ≡ b [MOD n] := by
   rw [modEq_iff_dvd] at *
   exact (dvd_mul_left (n : ℤ) (m : ℤ)).trans h
 
 /-- Cancel right multiplication in the modulus.
 
-For cancelling right multiplication on both sides of the `≡`, see `nat.modeq.mul_right_cancel`. -/
+For cancelling right multiplication on both sides of the `≡`, see `Nat.ModEq.mul_right_cancel`. -/
 lemma of_mul_right (m : ℕ) : a ≡ b [MOD n * m] → a ≡ b [MOD n] := mul_comm m n ▸ of_mul_left _
 
 theorem of_div (h : a / c ≡ b / c [MOD m / c]) (ha : c ∣ a) (ha : c ∣ b) (ha : c ∣ m) :

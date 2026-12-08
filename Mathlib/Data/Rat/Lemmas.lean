@@ -222,13 +222,11 @@ theorem add_num_den' (q r : ℚ) :
   apply Rat.eq_iff_mul_eq_mul.mp
   rw [← divInt_eq_div]
 
-theorem sub_num_den (q r : ℚ) :
+theorem sub_num_den' (q r : ℚ) :
     (q - r).num * q.den * r.den = (q.num * r.den - r.num * q.den) * (q - r).den := by
   rw [sub_eq_add_neg, sub_eq_add_neg, ← neg_mul, ← neg_num, ← neg_den r, add_num_den' q (-r)]
 
-@[deprecated (since := "2026-11-23")] alias sub_num_den' := Rat.sub_num_den
-
-@[deprecated (since := "2026-09-17")] alias substr_num_den' := sub_num_den
+@[deprecated (since := "2026-09-17")] alias substr_num_den' := sub_num_den'
 
 end Casts
 

@@ -76,10 +76,8 @@ theorem val_one' : (1 : ZMod 0).val = 1 :=
   rfl
 
 @[simp]
-theorem val_neg {n : ZMod 0} : (-n).val = n.val :=
+theorem val_neg' {n : ZMod 0} : (-n).val = n.val :=
   Int.natAbs_neg n
-
-@[deprecated (since := "2026-11-23")] alias val_neg' := ZMod.val_neg
 
 @[simp]
 theorem val_mul' {m n : ZMod 0} : (m * n).val = m.val * n.val :=
