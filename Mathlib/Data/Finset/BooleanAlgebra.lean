@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Finset.Basic
 public import Mathlib.Data.Finset.Image
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `Finset`s are a Boolean algebra
 
@@ -46,7 +49,7 @@ theorem Nonempty.eq_univ [Subsingleton α] : s.Nonempty → s = univ := by
 theorem univ_nonempty_iff : (univ : Finset α).Nonempty ↔ Nonempty α := by
   rw [← coe_nonempty, coe_univ, Set.nonempty_iff_univ_nonempty]
 
-@[simp, aesop unsafe apply (rule_sets := [finsetNonempty])]
+@[simp]
 theorem univ_nonempty [Nonempty α] : (univ : Finset α).Nonempty :=
   univ_nonempty_iff.2 ‹_›
 
@@ -226,7 +229,6 @@ end BooleanAlgebra
 lemma singleton_eq_univ [Subsingleton α] (a : α) : ({a} : Finset α) = univ := by
   ext b; simp [Subsingleton.elim a b]
 
-
 theorem map_univ_of_surjective [Fintype β] {f : β ↪ α} (hf : Surjective f) : univ.map f = univ :=
   eq_univ_of_forall <| hf.forall.2 fun _ => mem_map_of_mem _ <| mem_univ _
 
@@ -264,16 +266,18 @@ lemma univ_map_subtype [Fintype α] (p : α → Prop) [DecidablePred p] [Fintype
     univ.map (Function.Embedding.subtype p) = univ.filter p := by
   rw [← subtype_map, subtype_univ]
 
-lemma univ_val_map_subtype_val [Fintype α] (p : α → Prop) [DecidablePred p] [Fintype {a // p a}] :
+lemma univ_val_map_subtypeVal [Fintype α] (p : α → Prop) [DecidablePred p] [Fintype {a // p a}] :
     univ.val.map ((↑) : { a // p a } → α) = (univ.filter p).val := by
   apply (map_val (Function.Embedding.subtype p) univ).symm.trans
   apply congr_arg
   apply univ_map_subtype
 
+@[deprecated (since := "2026-11-10")] alias univ_val_map_subtype_val := univ_val_map_subtypeVal
+
 lemma univ_val_map_subtype_restrict [Fintype α] (f : α → β)
     (p : α → Prop) [DecidablePred p] [Fintype {a // p a}] :
     univ.val.map (Subtype.restrict p f) = (univ.filter p).val.map f := by
-  rw [← univ_val_map_subtype_val, Multiset.map_map, Subtype.restrict_def]
+  rw [← univ_val_map_subtypeVal, Multiset.map_map, Subtype.restrict_def]
 
 section DecEq
 
