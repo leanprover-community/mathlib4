@@ -819,12 +819,21 @@ namespace CartanMatrix
 
 open Matrix
 
+/-- Given an `n × n` matrix `M`, this builds a an `n + 1` × `n + 1` block matrix with `M` in the
+top-left block, `!![2]` in the `1 x 1` bottom-right block, and singleton vectors in the
+`1 × (n + 1)` and `(n + 1) × 1` blocks, with prescibed non-zero values.
+
+See also `CartanMatrix.reindex_addLeaf'_eq_addLeaf`. -/
+@[expose] def addLeaf' {ι : Type*} [DecidableEq ι] (M : Matrix ι ι ℤ) (k : ι) (a b : ℤ) :
+    Matrix (ι ⊕ Fin 1) (ι ⊕ Fin 1) ℤ :=
+  fromBlocks M (single k 0 a) (single 0 k b) !![2]
+
 variable {n : ℕ} (M : Matrix (Fin n) (Fin n) ℤ) (k : Fin n) (a b : ℤ)
 
 open Fin in
-/-- Given an `n × n` matrix `M`, this builds a an `n + 1` × `n + 1` matrix with `M` in the top-left
-block, `!![2]` in the `1 x 1` bottom-right block, and singleton vectors in the `1 × n + 1` and
-`n + 1 × 1` blocks, with prescibed non-zero values. -/
+/-- A variant of `CartanMatrix.addLeaf'` which is specialised to `Fin`-indexed matrices.
+
+See also `CartanMatrix.reindex_addLeaf'_eq_addLeaf`. -/
 @[expose] def addLeaf :
     Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
   .of <| snoc (fun i ↦ snoc (M i) ((Pi.single k a : Fin n → ℤ) i)) (snoc (Pi.single k b) 2)
@@ -843,6 +852,13 @@ block, `!![2]` in the `1 x 1` bottom-right block, and singleton vectors in the `
 
 @[simp] lemma addLeaf_last_last : addLeaf M k a b (Fin.last n) (Fin.last n) = 2 := by
   simp [addLeaf]
+
+lemma reindex_addLeaf'_eq_addLeaf :
+    letI e : Fin n ⊕ Fin 1 ≃ Fin (n + 1) := finSumFinEquiv
+    (addLeaf' M k a b).reindex e e = addLeaf M k a b := by
+  ext i j
+  induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
+    simp [single_apply, eq_comm, addLeaf']
 
 lemma addLeaf_transpose : (addLeaf M k a b)ᵀ = addLeaf Mᵀ k b a := by
   ext i j
