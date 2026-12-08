@@ -41,7 +41,6 @@ This file defines `Polynomial.hermite n`, the `n`th probabilists' Hermite polyno
 @[expose] public section
 
 noncomputable section
-
 open AddMonoidAlgebra Polynomial
 
 namespace Polynomial
@@ -66,8 +65,7 @@ theorem hermite_zero : hermite 0 = C 1 :=
   rfl
 
 theorem hermite_one : hermite 1 = X := by
-  rw [hermite_succ, hermite_zero]
-  simp only [map_one, mul_one, derivative_one, sub_zero]
+  simp
 
 theorem derivative_hermite_add_one (n : ℕ) :
     derivative (hermite (n + 1)) = (n + 1) * hermite n := by
