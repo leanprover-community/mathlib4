@@ -295,10 +295,10 @@ lemma span_range_relation_eq_ker_baseChange :
       | add p q hp hq => simp only [map_add, hp, hq]
       | mul_X p i hp => simp only [RingHom.coe_coe] at hp; simp [hp, e]
     rw [H] at H'
-    replace H' : e.symm x ∈ Ideal.map TensorProduct.includeRight P.ker := H'
+    replace H' : e.symm x ∈ Ideal.map (RingHomClass.toRingHom TensorProduct.includeRight) P.ker :=
+      H'
     rw [← P.span_range_relation_eq_ker, ← RingHom.coe_coe e.symm, ← Ideal.mem_comap,
       ← AlgEquiv.toRingEquiv_toRingHom, AlgEquiv.symm_toRingEquiv, Ideal.comap_symm, Ideal.map_map,
-      ← RingHom.coe_coe, ← RingHom.coe_coe TensorProduct.includeRight, ← RingHom.coe_comp,
       Ideal.map_span, ← Set.range_comp, AlgEquiv.toRingEquiv_toRingHom, RingHom.coe_comp,
       RingHom.coe_coe] at H'
     convert! H'
@@ -419,12 +419,13 @@ private lemma aux_eq_comp : Q.aux P =
   cases i <;> simp
 
 private lemma aux_ker :
-    RingHom.ker (RingHomClass.toRingHom <| Q.aux P) = Ideal.map (rename Sum.inr)
+    RingHom.ker (RingHomClass.toRingHom <| Q.aux P) =
+      Ideal.map (RingHomClass.toRingHom (rename Sum.inr))
       (RingHom.ker (RingHomClass.toRingHom <| aeval P.val)) := by
   rw [aux_eq_comp, ← AlgHom.comap_ker, MvPolynomial.ker_mapAlgHom]
-  change Ideal.comap _ (Ideal.map (IsScalarTower.toAlgHom R (MvPolynomial ι R) _) _) = _
-  rw [← sumAlgEquiv_comp_rename_inr, ← Ideal.map_mapₐ, ← RingHom.coe_coe,
-    Ideal.comap_map_of_bijective]
+  change Ideal.comap _
+    (Ideal.map (RingHomClass.toRingHom <| IsScalarTower.toAlgHom R (MvPolynomial ι R) _) _) = _
+  rw [← sumAlgEquiv_comp_rename_inr, ← Ideal.map_mapₐ, Ideal.comap_map_of_bijective]
   simpa using AlgEquiv.bijective (sumAlgEquiv R ι' ι)
 
 variable [Algebra R T] [IsScalarTower R S T]
