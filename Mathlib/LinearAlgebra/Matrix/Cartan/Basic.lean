@@ -872,22 +872,6 @@ lemma addLeaf_submatrix (σ : Equiv.Perm (Fin n)) :
   induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
     simp [σ.injective.eq_iff]
 
-/-- If a permutation `σ` fixes `M`, then `addLeaf M (σ u) a b` is a generalized Cartan matrix if
-and only if `addLeaf M u a b` is. -/
-lemma isGeneralizedCartan_addLeaf_iff_of_submatrix_eq {σ : Equiv.Perm (Fin n)}
-    (hσ : M.submatrix σ σ = M) :
-    (addLeaf M (σ k) a b).IsGeneralizedCartan ↔ (addLeaf M k a b).IsGeneralizedCartan := by
-  conv_rhs => rw [← hσ, addLeaf_submatrix]
-  simp
-
-/-- If a permutation `σ` fixes `M`, then `addLeaf M (σ u) a b` is a finite Cartan matrix if and only
-if `addLeaf M u a b` is. -/
-lemma isFiniteCartan_addLeaf_iff_of_submatrix_eq {σ : Equiv.Perm (Fin n)}
-    (hσ : M.submatrix σ σ = M) :
-    (addLeaf M (σ k) a b).IsFiniteCartan ↔ (addLeaf M k a b).IsFiniteCartan := by
-  conv_rhs => rw [← hσ, addLeaf_submatrix]
-  simp
-
 end CartanMatrix
 
 end
