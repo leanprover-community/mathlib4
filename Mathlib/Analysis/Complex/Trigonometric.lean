@@ -232,8 +232,7 @@ theorem tanh_ofReal_re (x : ℝ) : (tanh x).re = Real.tanh x :=
 theorem coth_eq_cosh_div_sinh : coth x = cosh x / sinh x :=
   rfl
 
-theorem coth_eq_inv_tanh : coth x = (tanh x)⁻¹ := by
-  rw [coth_eq_cosh_div_sinh, tanh_eq_sinh_div_cosh, inv_div]
+theorem coth_eq_inv_tanh : coth x = (tanh x)⁻¹ := (inv_div _ _).symm
 
 @[simp]
 theorem coth_zero : coth 0 = 0 := by simp [coth]
@@ -339,6 +338,9 @@ theorem cosh_mul_I : cosh (x * I) = cos x := by
 
 theorem tanh_mul_I : tanh (x * I) = tan x * I := by
   rw [tanh_eq_sinh_div_cosh, cosh_mul_I, sinh_mul_I, mul_div_right_comm, tan]
+
+theorem coth_mul_I : coth (x * I) = -cot x * I := by
+  rw [coth_eq_cosh_div_sinh, cosh_mul_I, sinh_mul_I, cot, div_mul_eq_div_div, div_I, neg_mul]
 
 theorem cos_mul_I : cos (x * I) = cosh x := by rw [← cosh_mul_I]; ring_nf; simp
 
