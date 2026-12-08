@@ -453,8 +453,8 @@ theorem germ_eq_finite (F : X.Presheaf C) {α : Type v} [Finite α] (U : α → 
     (h : ∀ a b, F.germ (U a) x (mU a) (sf a) = F.germ (U b) x (mU b) (sf b)) :
     ∃ (W : Opens X) (_ : x ∈ W) (iW : ∀ a, W ⟶ U a),
     ∀ a b, F.map (iW a).op (sf a) = F.map (iW b).op (sf b) := by
-  obtain ⟨k, ff, hk⟩ := (colimit.isColimit ((OpenNhds.inclusion x).op ⋙ F)).eq_pairwise_of_finite
-    (fun a => op ⟨(U a), (mU a)⟩) sf h
+  obtain ⟨k, ff, hk⟩ := ConcreteCategory.isColimit_eq_of_finite_of_isFiltered
+    (colimit.isColimit ((OpenNhds.inclusion x).op ⋙ F)) (fun a => op ⟨(U a), (mU a)⟩) sf h
   exact ⟨(unop k).val, (unop k).property, fun a => (ff a).unop, hk⟩
 
 set_option backward.isDefEq.respectTransparency.types false in

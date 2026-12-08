@@ -48,7 +48,13 @@ lemma colimit_eq_iff [HasColimit F] {i j : J} {xi : ToType <| F.obj i} {xj : ToT
 
 end
 
+end CategoryTheory.Limits
+
 section
+
+namespace ConcreteCategory
+
+open CategoryTheory Limits
 
 universe u v
 
@@ -59,12 +65,12 @@ variable {J : Type v} {C : Type u} [Category.{v} J] [Category C]
   (F : J ⥤ C) [IsFiltered J]
 
 variable {F} in
-lemma IsColimit.eq_pairwise_of_finite {t : Cocone F} (ht : IsColimit t) {α : Type v} [Finite α]
-    (jf : α → J) (xf : (a : α) → ToType (F.obj (jf a)))
+lemma isColimit_eq_of_finite_of_isFiltered {t : Cocone F} (ht : IsColimit t) {α : Type v}
+    [Finite α] (jf : α → J) (xf : (a : α) → ToType (F.obj (jf a)))
     (hx : ∀ a b, t.ι.app (jf a) (xf a) = t.ι.app (jf b) (xf b)) :
     ∃ (k : J) (ff : (a : α) → (jf a ⟶ k)), ∀ a b, F.map (ff a) (xf a) = F.map (ff b) (xf b) :=
   Types.FilteredColimit.isColimit_eq_of_finite (isColimitOfPreserves (forget C) ht) jf _ hx
+
+end ConcreteCategory
+
 end
-
-
-end CategoryTheory.Limits
