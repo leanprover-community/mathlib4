@@ -9,16 +9,18 @@ public import Mathlib.RingTheory.Depth.Basic
 public import Mathlib.RingTheory.KrullDimension.Regular
 
 /-!
+# The depth of a finite module over a Noetherian local ring is finite
 
-# Depth over Noetherian Local ring is finite.
+We bound the depth of a finite module by the dimension of its support, and deduce that the depth
+of a nontrivial finite module over a Noetherian local ring is finite.
 
-In this file, we bound depth by Krull dimension, obtaining it is finite.
+## Main results
 
-## Main Result
-
-* `Ideal.depth_le_supportDim`: For a finitely generated non-zero module `M` over
-  Noetherian ring `R` and `I` an ideal of `R` with `IM < M`, then `I.depth M ≤ dim(M)`.
-
+* `Ideal.depth_le_supportDim`: for a finite module `M` over a Noetherian ring `R` and an ideal
+  `I` of `R` with `IM < M`, `I.depth M ≤ dim M`.
+* `IsLocalRing.depth_le_ringKrullDim`: for a nontrivial finite module `M` over a Noetherian local
+  ring `R`, `depth M ≤ dim R`.
+* `IsLocalRing.depth_ne_top`: for such `M`, `depth M` is finite.
 -/
 
 public section
