@@ -5,7 +5,7 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Geometry.Convex.Cone.Pointed
+public import Mathlib.Geometry.Convex.Cone.LinearMap
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -68,9 +68,8 @@ alias dual_le_dual := dual_anti
 
 lemma dual_antitone : Antitone (dual p) := fun _ _ h => dual_anti h
 
-/-- The inner dual cone of a singleton is given by the preimage of the positive cone under the
-linear map `p x`. -/
-lemma dual_singleton (x : M) : dual p {x} = (positive R R).comap (p x) := by ext; simp
+/-- The dual cone of a singleton `{x}` is the nonnegative cone of the linear form `p x`. -/
+lemma dual_singleton (x : M) : dual p {x} = (p x).nonneg := by ext; simp
 
 lemma dual_union (s t : Set M) : dual p (s ∪ t) = dual p s ⊓ dual p t := by aesop
 
@@ -103,13 +102,8 @@ variable (s) in
 
 @[simp]
 lemma dual_hull (s : Set M) : dual p (hull R s) = dual p s := by
-  refine le_antisymm (dual_anti Submodule.subset_span) (fun x hx y hy => ?_)
-  induction hy using Submodule.span_induction with
-  | mem _y h => exact hx h
-  | zero => simp
-  | add y z _hy _hz hy hz => rw [map_add, LinearMap.add_apply]; exact add_nonneg hy hz
-  | smul t y _hy hy =>
-    rw [map_smul_of_tower, Nonneg.mk_smul, LinearMap.smul_apply]; exact mul_nonneg t.property hy
+  ext x
+  exact hull_le_nonneg_iff (f := p.flip x)
 
 @[simp] lemma dual_sup (C D : PointedCone R M) : dual p (C ⊔ D : PointedCone R M) = dual p (C ∪ D)
   := by simp [← dual_hull]
