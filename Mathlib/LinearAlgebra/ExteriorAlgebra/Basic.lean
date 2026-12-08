@@ -41,14 +41,13 @@ of the exterior algebra.
 
 * `ιMulti` is the `AlternatingMap` corresponding to the wedge product of `ι R m` terms.
 
-## Implementation details
+## Implementation notes
 
 The exterior algebra of `M` is constructed as simply `CliffordAlgebra (0 : QuadraticForm R M)`,
 as this avoids us having to duplicate API.
 -/
 
 @[expose] public section
-
 
 universe u1 u2 u3 u4 u5
 
@@ -158,6 +157,7 @@ theorem algebraMap_leftInverse :
   simp [algebraMapInv]
 
 variable {M} in
+@[simp]
 lemma algebraMapInv_algebraMap (r : R) :
     algebraMapInv (algebraMap R (ExteriorAlgebra R M) r) = r :=
   algebraMap_leftInverse M r
@@ -372,7 +372,7 @@ lemma ιMulti_span_fixedDegree (n : ℕ) :
   rw [exteriorPower, Submodule.pow_eq_span_pow_set, Submodule.span_le]
   refine fun u hu ↦ Submodule.subset_span ?_
   obtain ⟨f, rfl⟩ := Set.mem_pow.mp hu
-  refine ⟨fun i => ιInv (f i).1, ?_⟩
+  refine ⟨fun i => ιInv (f i).val, ?_⟩
   rw [ιMulti_apply]
   congr with i
   obtain ⟨v, hv⟩ := (f i).prop
@@ -569,15 +569,12 @@ lemma eq_algebraMap_add_ι (t : ExteriorAlgebra R R) :
 
 variable (R) in
 /-- The exterior algebra of the base ring is a free module of rank two, with basis `1, ι 1`. -/
+@[simps! apply symm_apply toLinearMap]
 noncomputable def prodRingEquiv : (R × R) ≃ₗ[R] ExteriorAlgebra R R where
   __ := LinearMap.coprod (Algebra.linearMap R (ExteriorAlgebra R R)) (ι R)
   invFun := algebraMapInv.toLinearMap.prod ιInv
   left_inv x := by simp
   right_inv x := by simp [← eq_algebraMap_add_ι x]
-
-@[simp]
-lemma prodRingEquiv_apply (c : R × R) :
-    prodRingEquiv R c = algebraMap R (ExteriorAlgebra R R) c.1 + ι R c.2 := rfl
 
 end self
 
