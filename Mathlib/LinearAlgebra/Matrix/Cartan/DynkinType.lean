@@ -70,7 +70,7 @@ namespace DynkinType
   | .G₂ => G₂
 
 /-- The dual of a Dynkin type. It swaps `Bₙ` and `Cₙ` for `n ≥ 3`, and fixes `B₂ ≅ C₂`. -/
-@[expose] protected def dual : DynkinType → DynkinType
+protected def dual : DynkinType → DynkinType
   | .B (n + 3) _ => .C (n + 3)
   | .C n hn => .B n
   | t => t
