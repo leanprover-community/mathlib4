@@ -22,7 +22,7 @@ Note that we make no guarantees of being the longest sublist with this property;
 
 * `List.destutter_sublist`: `l.destutter` is a sublist of `l`.
 * `List.isChain_destutter`: `l.destutter` satisfies `IsChain R`.
-* Analogies of these theorems for `List.destutter'`, which is the `destutter` equivalent of `Chain`.
+* Analogies of these theorems for `List.destutter'`.
 
 ## Tags
 
