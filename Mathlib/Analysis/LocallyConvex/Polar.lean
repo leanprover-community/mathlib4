@@ -197,7 +197,8 @@ lemma _root_.Submodule.coe_orthogonalBilin_span_eq_polar {S : Type*} [SetLike S 
   simp [Submodule.coe_orthogonalBilin_eq_polar]
 
 /-- The polar of a set closed under scalar multiplication as a submodule -/
-@[deprecated Submodule.orthogonalBilin +typeChanged (since := "2026-12-03")]
+@[deprecated Submodule.orthogonalBilin "use `(Submodule.span 𝕜 m).orthogonalBilin B`" +typeChanged
+  (since := "2026-12-03")]
 def polarSubmodule {S : Type*} [SetLike S E] [SMulMemClass S 𝕜 E] (m : S) : Submodule 𝕜 F :=
   .copy (⨅ x ∈ m, LinearMap.ker (B x)) (B.polar m) <| by ext; simp [polar_subMulAction]
 
@@ -229,7 +230,9 @@ def polar (R : Type*) [NormedCommRing R] {M : Type*} [AddCommMonoid M]
 /-- Given a subset `s` in a monoid `M` (over a field `𝕜`) closed under scalar multiplication,
 the polar `polarSubmodule 𝕜 s` is the submodule of `StrongDual 𝕜 M` consisting of those functionals
 which evaluate to zero at all points `z ∈ s`. -/
-@[deprecated Submodule.orthogonalBilin +typeChanged (since := "2026-12-03")]
+@[deprecated Submodule.orthogonalBilin
+  "use `(Submodule.span 𝕜 m).orthogonalBilin (topDualPairing 𝕜 M).flip`" +typeChanged
+  (since := "2026-12-03")]
 def polarSubmodule (𝕜 : Type*) [NontriviallyNormedField 𝕜] {M : Type*} [AddCommMonoid M]
     [TopologicalSpace M] [Module 𝕜 M] {S : Type*} [SetLike S M] [SMulMemClass S 𝕜 M] (m : S) :
     Submodule 𝕜 (StrongDual 𝕜 M) := (topDualPairing 𝕜 M).flip.polarSubmodule m
