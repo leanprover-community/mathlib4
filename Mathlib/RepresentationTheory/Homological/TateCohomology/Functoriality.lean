@@ -85,7 +85,7 @@ noncomputable def map {M : Rep R G} {N : Rep R H} (e : G ≃* H) (φ : M ⟶ res
 
 lemma map_comp {Q : Type u} [Group Q] [Fintype Q] {M : Rep R G} {N : Rep R H} {P : Rep R Q}
     (e1 : G ≃* H) (e2 : H ≃* Q) (φ : M ⟶ res e1 N) (ψ : N ⟶ res e2 P) (n : ℤ) :
-    map (e1.trans e2) (φ ≫ (resFunctor e1.toMonoidHom|>.map ψ)) n =
+    map (e1.trans e2) (φ ≫ (resFunctor e1.toMonoidHom).map ψ) n =
       map e1 φ n ≫ map e2 ψ n := by
   rw [map, cochainsMap_comp, HomologicalComplex.homologyMap_comp]
 
