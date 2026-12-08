@@ -308,6 +308,9 @@ def nonneg : PointedCone R E where
 @[deprecated (since := "2026-12-08")]
 alias positive := nonneg
 
+@[deprecated (since := "2026-12-08")]
+alias coe_positive := coe_nonneg
+
 @[simp]
 theorem mem_nonneg {x : E} : x ∈ nonneg R E ↔ 0 ≤ x :=
   Iff.rfl
