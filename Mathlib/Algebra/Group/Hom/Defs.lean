@@ -1039,6 +1039,10 @@ instance [One M] [One N] : One (OneHom M N) := ⟨⟨fun _ => 1, rfl⟩⟩
 @[to_additive]
 instance [One M] [One N] : IsOneApply (OneHom M N) where
 
+@[to_additive (attr := simp)]
+theorem OneHom.ofFun_one [One M] [One N] [DecidableEq M] : OneHom.ofFun (1 : M → N) = 1 :=
+  DFunLike.coe_injective <| update_eq_self (1 : M) (1 : M → N)
+
 /-- `1` is the multiplicative homomorphism sending all elements to `1`. -/
 @[to_additive /-- `0` is the additive homomorphism sending all elements to `0` -/]
 instance [Mul M] [MulOneClass N] : One (M →ₙ* N) :=
