@@ -37,6 +37,7 @@ localization at an element.
   any map `A →ₐ[R] B ⧸ I` lifts to `A →ₐ[R] B` for any square zero `I`.
 
 Suppose `P` is a formally smooth `R` algebra that surjects onto `A` with kernel `I`, then
+
 - `Algebra.FormallySmooth.iff_split_surjection`: `A` is formally smooth iff
   the algebra map `P ⧸ I² →ₐ[R] A` has an `R`-algebra section.
 - `Algebra.Extension.equivH1CotangentOfFormallySmooth`:
@@ -114,8 +115,6 @@ instance instFormallySmoothMvPolynomial (σ : Type*) : FormallySmooth R (MvPolyn
   have : Subsingleton P.toExtension.Cotangent := Cotangent.mk_surjective.subsingleton
   have := P.toExtension.h1Cotangentι_injective.subsingleton
   exact ⟨inferInstance, P.equivH1Cotangent.symm.subsingleton⟩
-
-@[deprecated (since := "2026-05-22")] alias mvPolynomial := instFormallySmoothMvPolynomial
 
 end
 

@@ -75,7 +75,7 @@ instance (priority := 100) toAlgHomClass : AlgHomClass F R A B where
     simp only [Algebra.algebraMap_eq_smul_one, map_smul, map_one]
 
 /-- Turn an element of a type `F` satisfying `BialgHomClass F R A B` into an actual `BialgHom`. -/
-def _root_.BialgHom.ofClass (f : F) : A →ₐc[R] B :=
+protected def _root_.BialgHom.ofClass (f : F) : A →ₐc[R] B :=
   { CoalgHom.ofClass f, AlgHom.ofClass f with
     toFun := f }
 
@@ -203,8 +203,6 @@ theorem toCoalgHom_injective : Function.Injective (toCoalgHom : (A →ₐc[R] B)
 theorem coe_toAlgHom_injective : Function.Injective ((↑) : (A →ₐc[R] B) → A →ₐ[R] B) :=
   fun φ₁ φ₂ H => coe_fn_injective <|
     show ((φ₁ : A →ₐ[R] B) : A → B) = ((φ₂ : A →ₐ[R] B) : A → B) from congr_arg _ H
-
-@[deprecated (since := "2026-05-05")] alias coe_algHom_injective := coe_toAlgHom_injective
 
 theorem coe_linearMap_injective : Function.Injective ((↑) : (A →ₐc[R] B) → A →ₗ[R] B) :=
   CoalgHom.linearMapOfClass_injective.comp toCoalgHom_injective

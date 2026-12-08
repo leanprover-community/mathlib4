@@ -12,7 +12,7 @@ public import Mathlib.Tactic.HaveI
 public import Mathlib.Tactic.NormNum.Core
 
 /-!
-## `positivity` core functionality
+# `positivity` core functionality
 
 This file sets up the `positivity` tactic and the `@[positivity]` attribute,
 which allow for plugging in new positivity functionality around a positivity-based driver.
@@ -725,6 +725,7 @@ positive/nonnegative/nonzero and combining this into a final proof. This tactic 
 goal or fails.
 
 For each subexpression `e`, `positivity` will try to:
+
 * try `@[positivity]`-tagged extensions to recursively prove `e` is positive/nonnegative/nonzero
   based on its subexpressions (see the `positivity` attribute for more details), or
 * try the `norm_num` tactic to prove `e` is positive/nonnegative/nonzero, or

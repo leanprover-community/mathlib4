@@ -109,6 +109,7 @@ and can be found in the `Tactic.ToAdditive.GuessName` file. If you introduce a n
 should be translated by `to_additive` you should add the translation to this dictionary.
 
 In the `mul_comm'` example above, `to_additive` maps:
+
 * `mul_comm'` to `add_comm'`,
 * `CommSemigroup` to `AddCommSemigroup`,
 * `x * y` to `x + y` and `y * x` to `y + x`, and
@@ -126,6 +127,7 @@ mapped to its additive version. The heuristic looks at the argument that is dete
   It is usually the first argument.
 
 Examples:
+
 * `@Mul.mul Nat n m` (i.e. `(n * m : Nat)`) will not change to `+`, since its
   relevant argument is `Nat`, an identifier not applied to any arguments.
 * `@Mul.mul (α × β) x y` will change to `+`. Its relevant argument contains the identifier
@@ -341,7 +343,7 @@ def abbreviationDict : Std.HashMap String String := .ofList [
   ("isRegular", "IsAddRegular"),
   ("isLeftRegular", "IsAddLeftRegular"),
   ("isRightRegular", "IsAddRightRegular"),
-  ("hasUniqueRoots", "hasUniqueDiv"),
+  ("hasUniqueRoots", "HasUniqueDiv"),
   ("hasFundamentalDomain", "HasAddFundamentalDomain"),
   ("quotientMeasure", "AddQuotientMeasure"),
   ("negFun", "InvFun"),

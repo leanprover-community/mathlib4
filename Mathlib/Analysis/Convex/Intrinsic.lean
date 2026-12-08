@@ -29,6 +29,7 @@ same as the topological closure.
 ## Results
 
 The main results are:
+
 * `AffineIsometry.intrinsicInterior_image`/`AffineIsometry.intrinsicFrontier_image`/
   `AffineIsometry.intrinsicClosure_image`: Intrinsic interiors/frontiers/closures commute with
   taking the image under an affine isometry.
@@ -351,15 +352,6 @@ theorem intrinsicClosure_image (φ : P →ᵃⁱ[𝕜] Q) (s : Set P) :
       (map_span φ.toAffineMap s).trans <| congrArg _ <| congrArg (· '' s) φ.coe_toAffineMap
   intrinsicClosure_image_of_homeomorph_affineSpan
     (fun [_] => e.toHomeomorph) (fun [_] => e.toHomeomorph.isHomeomorph) (fun [_] _ => rfl)
-
-@[deprecated intrinsicInterior_image (since := "2026-05-08")]
-alias image_intrinsicInterior := intrinsicInterior_image
-
-@[deprecated intrinsicFrontier_image (since := "2026-05-08")]
-alias image_intrinsicFrontier := intrinsicFrontier_image
-
-@[deprecated intrinsicClosure_image (since := "2026-05-08")]
-alias image_intrinsicClosure := intrinsicClosure_image
 
 end AffineIsometry
 

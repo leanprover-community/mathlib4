@@ -94,7 +94,7 @@ instance : PartialOrder (NonUnitalSubalgebra R A) := .ofSetLike (NonUnitalSubalg
 /-- The actual `NonUnitalSubalgebra` obtained from an element of a type satisfying
 `NonUnitalSubsemiringClass` and `SMulMemClass`. -/
 @[simps]
-def ofClass {S R A : Type*} [CommSemiring R] [NonUnitalNonAssocSemiring A] [Module R A]
+protected def ofClass {S R A : Type*} [CommSemiring R] [NonUnitalNonAssocSemiring A] [Module R A]
     [SetLike S A] [NonUnitalSubsemiringClass S A] [SMulMemClass S R A]
     (s : S) : NonUnitalSubalgebra R A where
   carrier := s
@@ -451,9 +451,12 @@ protected def range (φ : A →ₙₐ[R] B) : NonUnitalSubalgebra R B where
   toNonUnitalSubsemiring := NonUnitalRingHom.srange (φ : A →ₙ+* B)
   smul_mem' := fun r a => by rintro ⟨a, rfl⟩; exact ⟨r • a, map_smul φ r a⟩
 
-@[simp]
 theorem mem_range (φ : A →ₙₐ[R] B) {y : B} : y ∈ φ.range ↔ ∃ x : A, φ x = y :=
   NonUnitalRingHom.mem_srange
+
+@[simp]
+theorem mem_range' (φ : A →ₙₐ[R] B) {y : B} : y ∈ φ.range ↔ y ∈ Set.range ⇑φ :=
+  Iff.rfl
 
 theorem mem_range_self (φ : A →ₙₐ[R] B) (x : A) : φ x ∈ φ.range :=
   (NonUnitalAlgHom.mem_range φ).2 ⟨x, rfl⟩
@@ -820,6 +823,10 @@ theorem toSubmodule_bot : (⊥ : NonUnitalSubalgebra R A).toSubmodule = ⊥ := b
   ext
   simp only [mem_bot, NonUnitalSubalgebra.mem_toSubmodule, Submodule.mem_bot]
 
+-- This lemma isn't simp because `NonUnitalSubalgebra.toSubmodule` is reducible.
+theorem toSubmodule_eq_bot {S : NonUnitalSubalgebra R A} : S.toSubmodule = ⊥ ↔ S = ⊥ :=
+  NonUnitalSubalgebra.toSubmodule_injective.eq_iff' toSubmodule_bot
+
 @[simp, norm_cast]
 theorem coe_bot : ((⊥ : NonUnitalSubalgebra R A) : Set A) = {0} := by
   simp [Set.ext_iff, NonUnitalAlgebra.mem_bot]
@@ -962,7 +969,7 @@ instance _root_.NonUnitalAlgHom.subsingleton [Subsingleton (NonUnitalSubalgebra 
         Subsingleton.elim (⊤ : NonUnitalSubalgebra R A) ⊥ ▸ mem_top
       (mem_bot.mp this).symm ▸ (map_zero f).trans (map_zero g).symm⟩
 
-section SuprLift
+section iSupLift
 
 variable {ι : Sort*}
 
@@ -1057,7 +1064,7 @@ theorem iSupLift_of_mem {i : ι} (x : T) (hx : (x : A) ∈ K i) :
   dsimp [iSupLift]
   apply Set.iUnionLift_of_mem
 
-end SuprLift
+end iSupLift
 
 end NonAssoc
 

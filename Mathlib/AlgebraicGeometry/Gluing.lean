@@ -80,7 +80,7 @@ such that
 6. `f i i` is an isomorphism.
 7. `t i i` is the identity.
 8. `V i j ×[U i] V i k ⟶ V i j ⟶ V j i` factors through `V j k ×[U j] V j i ⟶ V j i` via some
-    `t' : V i j ×[U i] V i k ⟶ V j k ×[U j] V j i`.
+   `t' : V i j ×[U i] V i k ⟶ V j k ×[U j] V j i`.
 9. `t' i j k ≫ t' j k i ≫ t' k i j = 𝟙 _`.
 
 We can then glue the schemes `U i` together by identifying `V i j` with `V j i`, such
@@ -505,6 +505,7 @@ the set of elements containing `x` is directed (and hence the name).
 
 For such a diagram, we can glue them directly since the gluing conditions are always satisfied.
 The intended usage is to provide the following instances:
+
 - `∀ {i j} (f : i ⟶ j), IsOpenImmersion (F.map f)`
 - `(F ⋙ forget).IsLocallyDirected`
 

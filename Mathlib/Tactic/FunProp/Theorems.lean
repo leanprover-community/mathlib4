@@ -16,7 +16,7 @@ public import Mathlib.Tactic.FunProp.Types
 import Mathlib.Lean.Meta.RefinedDiscrTree.Lookup
 
 /-!
-## `fun_prop` environment extensions storing theorems for `fun_prop`
+# `fun_prop` environment extensions storing theorems for `fun_prop`
 -/
 
 public meta section
@@ -280,6 +280,7 @@ def getMorphismTheorems (e : Expr) : FunPropM (Array GeneralTheorem) := do
 - transition - theorems inferring one function property from another
 
 Examples:
+
 - lam
   ```
   theorem Continuous_id : Continuous fun x ↦ x
