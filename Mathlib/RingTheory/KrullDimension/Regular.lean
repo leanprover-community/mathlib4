@@ -103,10 +103,8 @@ theorem supportDim_quotSMulTop_succ_le_of_notMem_minimalPrimes {x : R}
 
 omit [IsNoetherianRing R] in
 lemma supportDim_quotSMulTop_succ_le_of_isSMulRegular {x : R} (reg : IsSMulRegular M x) :
-    supportDim R (QuotSMulTop x M) + 1 ≤ supportDim R M := by
-  apply supportDim_quotSMulTop_succ_le_of_notMem_minimalPrimes
-  intro p hp
-  exact reg.notMem_of_mem_minimalPrimes hp
+    supportDim R (QuotSMulTop x M) + 1 ≤ supportDim R M :=
+  supportDim_quotSMulTop_succ_le_of_notMem_minimalPrimes fun _ ↦ reg.notMem_of_mem_minimalPrimes
 
 omit [IsNoetherianRing R] in
 /-- If `r₁, …, rₙ` is a weakly regular sequence on a finite module `M`, then

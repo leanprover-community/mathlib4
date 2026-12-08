@@ -23,7 +23,7 @@ In this file, we bound depth by Krull dimension, obtaining it is finite.
 
 public section
 
-open IsLocalRing LinearMap Module
+open IsLocalRing Module
 
 universe u v
 
@@ -37,9 +37,9 @@ lemma Ideal.depth_le_supportDim [IsNoetherianRing R] (I : Ideal R)
     ← WithBot.le_unbot_iff (supportDim_ne_bot_of_nontrivial R M), sSup_le_iff]
   intro l ⟨rs, reg, mem, len⟩
   rw [← len, WithBot.le_unbot_iff, ENat.WithBot.coe_eq_natCast, ← zero_add (rs.length : WithBot ℕ∞)]
-  apply le_trans (add_le_add_left _ _) (supportDim_quotient_add_length_le_of_isRegular rs reg)
   have : Nontrivial (M ⧸ ofList rs • (⊤ : Submodule R M)) := reg.quot_ofList_smul_nontrivial ⊤
-  exact supportDim_nonneg_of_nontrivial R _
+  exact (add_le_add_left (supportDim_nonneg_of_nontrivial R _) _).trans
+    (supportDim_quotient_add_length_le_of_isWeaklyRegular rs reg.toIsWeaklyRegular)
 
 theorem IsLocalRing.depth_le_supportDim [IsNoetherianRing R] [IsLocalRing R]
     (M : ModuleCat.{v} R) [Module.Finite R M] [Nontrivial M] :
