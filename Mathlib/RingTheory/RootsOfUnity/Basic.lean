@@ -103,7 +103,11 @@ theorem rootsOfUnity.coe_mkOfPowEq {ζ : M} {n : ℕ} [NeZero n] (h : ζ ^ n = 1
   rfl
 
 @[simp]
-theorem rootsOfUnity.pow_eq_one (ζ : rootsOfUnity k M) : ((ζ : Mˣ) : M) ^ k = 1 :=
+theorem rootsOfUnity.pow_eq_one (ζ : rootsOfUnity k M) : ζ ^ k = 1 :=
+  Subtype.ext ζ.prop
+
+@[simp]
+theorem rootsOfUnity.coe_pow_eq_one (ζ : rootsOfUnity k M) : ((ζ : Mˣ) : M) ^ k = 1 :=
   (mem_rootsOfUnity' k _).mp ζ.prop
 
 theorem rootsOfUnity_le_of_dvd (h : k ∣ l) : rootsOfUnity k M ≤ rootsOfUnity l M := by

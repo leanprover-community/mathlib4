@@ -60,7 +60,7 @@ theorem rootsOfUnityMapQuot_injective_of_notMem [IsDomain R] {n : ℕ} (hn : (n 
     Function.Injective (I.rootsOfUnityMapQuot n) := by
   refine (injective_iff_map_eq_one _).mpr fun ζ h ↦ ?_
   contrapose hn
-  refine I.mem_of_dvd (sub_one_dvd_natCast_of_pow_eq_one (rootsOfUnity.pow_eq_one ζ)
+  refine I.mem_of_dvd (sub_one_dvd_natCast_of_pow_eq_one (rootsOfUnity.coe_pow_eq_one ζ)
     (by simpa using hn)) ?_
   rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_one, sub_eq_zero]
   exact congr_arg Units.val h
@@ -96,10 +96,9 @@ theorem IsPrimitiveRoot.idealQuotient_mk {n : ℕ} {ζ : R} (hζ : IsPrimitiveRo
   have : NeZero n := ⟨by
     rintro rfl
     exact hI₁ (Nat.coprime_zero_right _ |>.mp hI₂)⟩
-  have h : IsPrimitiveRoot hζ.toRootsOfUnity n :=
-    IsPrimitiveRoot.coe_submonoidClass_iff.mp <| IsPrimitiveRoot.coe_units_iff.mp hζ
   simpa using IsPrimitiveRoot.coe_units_iff.mpr <|
-    h.map_of_injective <| Ideal.rootsOfUnityMapQuot_injective n hI₁ hI₂
+    hζ.isPrimitiveRoot_toRootsOfUnity.map_of_injective <|
+      Ideal.rootsOfUnityMapQuot_injective n hI₁ hI₂
 
 /-- If a primitive `n`-th root of unity, with `2 ≤ n`, is `1` modulo a proper ideal `I`, then the
 absolute norm of `I` is not coprime with `n`. -/
