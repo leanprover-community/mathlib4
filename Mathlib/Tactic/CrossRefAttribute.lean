@@ -22,6 +22,7 @@ to entries in external mathematical databases:
 * `@[pibase <topic> ID]` — [π-Base](https://pi-base.org/) databases (by topic)
 * `@[dlmf REF]` — [DLMF](https://dlmf.nist.gov/)
 * `@[oeis ID]` — [OEIS](https://oeis.org/)
+* `@[arxiv ID]` — [arXiv](https://arxiv.org/)
 
 Each attribute records the cross-reference in an environment extension and appends
 a link to the declaration's docstring.
@@ -62,6 +63,7 @@ end PiBaseTopic
 
 /-- The supported external databases -/
 inductive Database where
+  | arxiv
   | dlmf
   | kerodon
   | lmfdb
@@ -79,6 +81,7 @@ namespace Database
 
 /-- The URL for an external database entry, where `id` is the identifier recorded in `Tag.tag`. -/
 def url : Database → String → String
+  | .arxiv, id => s!"https://arxiv.org/abs/{id}"
   | .dlmf, id => s!"https://dlmf.nist.gov/{id}"
   | .kerodon, id => s!"https://kerodon.net/tag/{id}"
   | .lmfdb, id => s!"https://www.lmfdb.org/knowledge/show/{id}"
@@ -97,6 +100,7 @@ def url : Database → String → String
 
 /-- The display label used in docstring links and trace output. -/
 def label : Database → String
+  | .arxiv => "arXiv"
   | .dlmf => "DLMF"
   | .kerodon => "Kerodon Tag"
   | .lmfdb => "LMFDB"
@@ -107,6 +111,7 @@ def label : Database → String
 
 /-- A lowercase short name for the given database. Useful when exporting to JSON. -/
 def shortName : Database → String
+  | .arxiv => "arxiv"
   | .dlmf => "dlmf"
   | .kerodon  => "kerodon"
   | .lmfdb    => "lmfdb"
@@ -397,6 +402,80 @@ def oeisIdNoAntiquot : Parser := {
 def oeisIdParser : Parser :=
   withAntiquot (mkAntiquot "oeisId" oeisIdKind) oeisIdNoAntiquot
 
+/-! ### arXiv parser -/
+
+/-- `arxivId` is the node kind of arXiv identifiers, such as `2401.12345`, `0706.0001v2` and
+`math/0211159`. -/
+abbrev arxivIdKind : SyntaxNodeKind := `arxivId
+
+/-- The number written by a list of decimal digits. -/
+private def digitsToNat (ds : List Char) : Nat :=
+  ds.foldl (fun n d => 10 * n + (d.toNat - '0'.toNat)) 0
+
+/-- Whether `ds` is a list of `n` decimal digits. -/
+private def isDigits (n : Nat) (ds : List Char) : Bool :=
+  ds.length == n && ds.all Char.isDigit
+
+/-- Whether `ds` is a year and month `YYMM`, written with four digits. -/
+private def isYearMonth (ds : List Char) : Bool :=
+  let m := digitsToNat ds % 100
+  isDigits 4 ds && 1 ≤ m && m ≤ 12
+
+/-- Splits a version `vN` off the end of an arXiv identifier. -/
+private def splitArxivVersion (id : List Char) : List Char × Option (List Char) :=
+  match id.reverse.span Char.isDigit with
+  | (ds@(_ :: _), 'v' :: body) => (body.reverse, some ds.reverse)
+  | _ => (id, none)
+
+/-- `arxivIdError? id` is `none` when `id` is an arXiv identifier, and otherwise says why it is
+not one. The identifiers are those of
+[arXiv's scheme](https://info.arxiv.org/help/arxiv_identifier.html): `YYMM.NNNN` from April 2007
+to December 2014, `YYMM.NNNNN` from January 2015, and `archive/YYMMNNN` (such as `math/0211159`)
+until March 2007, each optionally followed by a version such as `v2`. -/
+def arxivIdError? (id : List Char) : Option String :=
+  let (body, version) := splitArxivVersion id
+  if version.any (·.head? == some '0') then
+    some "arXiv versions must be the letter v followed by a positive number, e.g. v2."
+  else match body.span Char.isDigit with
+    | (yymm, '.' :: num) =>
+      let ym := digitsToNat yymm
+      if isYearMonth yymm && 704 ≤ ym && isDigits (if ym ≤ 1412 then 4 else 5) num then none
+      else some "arXiv ids must be YYMM.NNNN (April 2007 to December 2014) or YYMM.NNNNN \
+        (from January 2015), e.g. 2401.12345."
+    | _ =>
+      match body.span (fun c => c.isLower || c == '-') with
+      | (_ :: _, '/' :: num) =>
+        let ym := digitsToNat (num.take 4)
+        if isDigits 7 num && isYearMonth (num.take 4) && (9107 ≤ ym || ym ≤ 703) then none
+        else some "Old-style arXiv ids must be archive/YYMMNNN (until March 2007), \
+          e.g. math/0211159."
+      | (_ :: _, '.' :: _) =>
+        some "Old-style arXiv ids are written without the subject class, e.g. math/0211159."
+      | _ => some "arXiv ids must look like 2401.12345 or math/0211159."
+
+/-- The main parser for arXiv identifiers: it accepts the identifiers described in
+`arxivIdError?`, such as `2401.12345`, `0706.0001v2` and `math/0211159`. -/
+def arxivIdFn : ParserFn := fun c s =>
+  let i := s.pos
+  let s := takeWhileFn (fun c => c.isAlphanum || c == '.' || c == '/' || c == '-') c s
+  if s.hasError then
+    s
+  else if s.pos == i then
+    ParserState.mkError s "arxiv id"
+  else match arxivIdError? (c.extract i s.pos).toList with
+    | none => mkNodeToken arxivIdKind i true c s
+    | some msg => ParserState.mkUnexpectedError s msg
+
+@[inherit_doc arxivIdFn]
+def arxivIdNoAntiquot : Parser := {
+  fn   := arxivIdFn
+  info := mkAtomicInfo "arxivId"
+}
+
+@[inherit_doc arxivIdFn]
+def arxivIdParser : Parser :=
+  withAntiquot (mkAntiquot "arxivId" arxivIdKind) arxivIdNoAntiquot
+
 end Mathlib.CrossRef
 
 open Mathlib.CrossRef
@@ -431,6 +510,11 @@ def Lean.TSyntax.getOeisId (stx : TSyntax oeisIdKind) : CoreM String := do
   let some val := Syntax.isLit? oeisIdKind stx | throwError "Malformed OEIS id."
   return val
 
+/-- Extract the underlying identifier as a string from an `arxivId` node. -/
+def Lean.TSyntax.getArxivId (stx : TSyntax arxivIdKind) : CoreM String := do
+  let some val := Syntax.isLit? arxivIdKind stx | throwError "Malformed arXiv id."
+  return val
+
 namespace Lean.PrettyPrinter
 
 namespace Formatter
@@ -459,6 +543,10 @@ namespace Formatter
 @[combinator_formatter oeisIdNoAntiquot] def oeisIdNoAntiquot.formatter :=
   visitAtom oeisIdKind
 
+/-- The formatter for arXiv identifier syntax. -/
+@[combinator_formatter arxivIdNoAntiquot] def arxivIdNoAntiquot.formatter :=
+  visitAtom arxivIdKind
+
 end Formatter
 
 namespace Parenthesizer
@@ -480,6 +568,9 @@ namespace Parenthesizer
 
 /-- The parenthesizer for OEIS identifier syntax. -/
 @[combinator_parenthesizer oeisIdNoAntiquot] def oeisIdAntiquot.parenthesizer := visitToken
+
+/-- The parenthesizer for arXiv identifier syntax. -/
+@[combinator_parenthesizer arxivIdNoAntiquot] def arxivIdAntiquot.parenthesizer := visitToken
 
 end Lean.PrettyPrinter.Parenthesizer
 
@@ -646,6 +737,30 @@ initialize Lean.registerBuiltinAttribute {
   applicationTime := .beforeElaboration
 }
 
+/-! ### arXiv attribute -/
+
+/-- The `arxiv` attribute.
+Use it as `@[arxiv 2401.12345 "Optional comment"]` to associate a Mathlib declaration with
+the corresponding [arXiv](https://arxiv.org/) paper. The comment can say where the result is in
+the paper, as in `@[arxiv 2401.12345 "Theorem 3.2"]`.
+
+The identifier is a new-style arXiv identifier such as `2401.12345` or `0706.0001`, or an
+old-style one such as `math/0211159`, optionally followed by a version such as `v2`.
+-/
+syntax (name := arxivTag) "arxiv" arxivIdParser (ppSpace str)? : attr
+
+initialize Lean.registerBuiltinAttribute {
+  name := `arxivTag
+  descr := "Apply an arXiv identifier to a declaration."
+  add decl stx _attrKind := do
+    let (id, comment) ← match stx with
+      | `(attr| arxiv $id $[$comment]?) => pure (id, comment)
+      | _ => throwUnsupportedSyntax
+    addCrossRefDoc .arxiv decl (← id.getArxivId) ((comment.map (·.getString)).getD "")
+  -- docstrings are immutable once an asynchronous elaboration task has been started
+  applicationTime := .beforeElaboration
+}
+
 end Mathlib.CrossRef
 
 /-- Returns the array of `Tag`s in the environment, sorted alphabetically by tag. -/
@@ -766,5 +881,17 @@ or declaration type (for definitions, structures, instances, etc.) after each su
 -/
 elab (name := oeisTags) "#oeis_tags" tk:("!")? : command =>
   traceCrossRefs .oeis (tk.isSome)
+
+/-- The `#arxiv_tags` command retrieves all declarations that have the `arxiv` attribute.
+
+For each found declaration, it prints a line
+```
+'declaration_name' corresponds to tag 'declaration_tag'.
+```
+The variant `#arxiv_tags!` also adds the theorem statement (for theorems)
+or declaration type (for definitions, structures, instances, etc.) after each summary line.
+-/
+elab (name := arxivTags) "#arxiv_tags" tk:("!")? : command =>
+  traceCrossRefs .arxiv (tk.isSome)
 
 end Mathlib.CrossRef
