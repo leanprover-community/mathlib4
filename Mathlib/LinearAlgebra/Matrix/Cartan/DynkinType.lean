@@ -115,17 +115,13 @@ lemma isOfDynkinType_transpose_cartanMatrix :
 
 namespace IsOfDynkinType
 
-lemma of_eq_submatrix {K : Matrix κ κ ℤ} (σ : ι ≃ κ) (h : M = K.submatrix σ σ)
-    (hK : K.IsOfDynkinType t) : M.IsOfDynkinType t := by
-  obtain ⟨e, rfl⟩ := hK
-  exact ⟨σ.trans e, by simp [h]⟩
-
 @[simp] lemma submatrix_iff (σ : κ ≃ ι) : (M.submatrix σ σ).IsOfDynkinType t ↔ M.IsOfDynkinType t :=
-  ⟨.of_eq_submatrix σ.symm (by simp), .of_eq_submatrix σ rfl⟩
+  ⟨fun ⟨e, he⟩ ↦ ⟨σ.symm.trans e, by simpa using congr(submatrix $he σ.symm σ.symm)⟩,
+    fun ⟨e, he⟩ ↦ ⟨σ.trans e, by simp [he]⟩⟩
 
 lemma transpose (h : M.IsOfDynkinType t) : Mᵀ.IsOfDynkinType t.dual := by
   obtain ⟨e, rfl⟩ := h
-  exact .of_eq_submatrix e (transpose_submatrix _ _ _) (isOfDynkinType_transpose_cartanMatrix t)
+  simpa using isOfDynkinType_transpose_cartanMatrix t
 
 @[simp] lemma transpose_iff : Mᵀ.IsOfDynkinType t ↔ M.IsOfDynkinType t.dual :=
   ⟨fun h ↦ by simpa using h.transpose, fun h ↦ by simpa using h.transpose⟩
@@ -135,10 +131,6 @@ lemma hasDynkinType (h : M.IsOfDynkinType t) : M.HasDynkinType := ⟨t, h⟩
 end IsOfDynkinType
 
 namespace HasDynkinType
-
-lemma of_eq_submatrix {K : Matrix κ κ ℤ} (σ : ι ≃ κ) (h : M = K.submatrix σ σ)
-    (hK : K.HasDynkinType) : M.HasDynkinType :=
-  hK.imp fun _ ↦ .of_eq_submatrix σ h
 
 @[simp] lemma submatrix_iff (σ : κ ≃ ι) : (M.submatrix σ σ).HasDynkinType ↔ M.HasDynkinType := by
   simp [HasDynkinType]
