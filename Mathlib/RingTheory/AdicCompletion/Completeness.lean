@@ -78,7 +78,7 @@ theorem ofPowSMul_injective (n : ℕ) : Function.Injective (ofPowSMul I M n) := 
 
 private lemma ofValEqZeroAux_exists {x : AdicCompletion I M} (h : c = b + a)
     (ha : x.val a = 0) : ∃ t, powSMulQuotInclusion I M h ⊤ t = x.val c := by
-  simpa [← LinearMap.mem_range, range_powSMulQuotInclusion] using
+  simpa [← LinearMap.mem_range, -LinearMap.mem_range', range_powSMulQuotInclusion] using
     (val_apply_mem_smul_top_iff I (show a ≤ c by lia)).mpr ha
 
 /-- An auxiliary lift function used in the definition of `ofValEqZero`.
