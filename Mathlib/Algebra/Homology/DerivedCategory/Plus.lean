@@ -170,6 +170,7 @@ noncomputable def ιCompHomologyFunctorIso (n : ℤ) :
 
 /-- Given `n : ℤ`, this is the isomorphism
 `DerivedCategory.Plus.singleFunctor C n ⋙ DerivedCategory.Plus.homologyFunctor C n ≅ 𝟭 C`. -/
+@[simps! -isSimp hom_app inv_app]
 noncomputable def singleFunctorCompHomologyFunctorIso (n : ℤ) :
     singleFunctor C n ⋙ homologyFunctor C n ≅ 𝟭 _ :=
   DerivedCategory.singleFunctorCompHomologyFunctorIso ..

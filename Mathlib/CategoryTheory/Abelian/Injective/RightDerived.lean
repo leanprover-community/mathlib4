@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.RightDerivedFunctorPlus
 public import Mathlib.Algebra.Homology.DerivedCategory.SingleTrianglePlus
+public import Mathlib.Algebra.Homology.Embedding.ExtendSingleHomology
 public import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
 public import Mathlib.CategoryTheory.Abelian.Injective.DerivedCategory
 
@@ -305,8 +306,32 @@ lemma toRightDerivedZero_app_isoRightDerivedObj_hom :
     NatTrans.naturality_assoc, ObjectProperty.ι_obj, Functor.comp_map, ObjectProperty.ι_map,
     ← Functor.map_comp_assoc, ← ObjectProperty.FullSubcategory.comp_hom_assoc,
     Iso.hom_inv_id_app_assoc, ← dsimp% F.rightDerivedFunctorPlusUnit.naturality_assoc I.ιPlus,
-    IsIso.hom_inv_id]
-  sorry
+    IsIso.hom_inv_id, Iso.hom_inv_id,
+    ← cancel_mono (((F.mapHomologicalComplex (ComplexShape.up ℕ)).obj I.cocomplex).extendHomologyIso
+        ComplexShape.embeddingUpNat (j := 0) (j' := 0) (by simp)).inv,
+    ← cancel_mono (HomologicalComplex.homologyMap
+        (HomologicalComplex.mapHomologicalComplexExtendIso I.cocomplex
+          ComplexShape.embeddingUpNat F).hom 0),
+    ← HomologicalComplex.homologyMap_comp, Iso.inv_hom_id, HomologicalComplex.homologyMap_id]
+  rw [DerivedCategory.Plus.singleFunctorCompHomologyFunctorIso_inv_app]
+  rw [HomologicalComplex.extendHomologyIso_inv_naturality_assoc]
+  rw [ComplexShape.Embedding.singleObjHomologySelfIso_inv_extendHomologyIso_inv_assoc]
+  simp only [Category.assoc]
+  congr 1
+  trans
+    HomologicalComplex.homologyMap
+      ((HomologicalComplex.singleMapHomologicalComplex F (.up ℤ) 0).inv.app _ ≫
+        (F.mapHomologicalComplex _).map I.ι') 0
+  · sorry
+  · simp only [← HomologicalComplex.homologyMap_comp]
+    congr 1
+    rw [HomologicalComplex.extendMap_comp_assoc,
+      HomologicalComplex.mapHomologicalComplexExtendIso_hom_naturality]
+    dsimp [InjectiveResolution.ι']
+    simp only [Functor.map_comp]
+    simp only [← Category.assoc]
+    congr 1
+    sorry
 
 variable {F} in
 @[reassoc]
