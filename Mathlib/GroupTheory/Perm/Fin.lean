@@ -70,6 +70,16 @@ theorem Finset.univ_perm_fin_succ {n : ℕ} :
         Equiv.Perm.decomposeFin.symm.toEmbedding :=
   (Finset.univ_map_equiv_to_embedding _).symm
 
+@[simp]
+theorem Equiv.Perm.viaFintypeEmbedding_castSuccEmb_castSucc {n : ℕ} (σ : Perm (Fin n)) (i : Fin n) :
+    σ.viaFintypeEmbedding Fin.castSuccEmb i.castSucc = (σ i).castSucc :=
+  σ.viaFintypeEmbedding_apply_image Fin.castSuccEmb i
+
+@[simp]
+theorem Equiv.Perm.viaFintypeEmbedding_castSuccEmb_last {n : ℕ} (σ : Perm (Fin n)) :
+    σ.viaFintypeEmbedding Fin.castSuccEmb (Fin.last n) = Fin.last n :=
+  σ.viaFintypeEmbedding_apply_notMem_range _ (by simp)
+
 section CycleRange
 
 /-! ### `cycleRange` section

@@ -866,12 +866,11 @@ lemma addLeaf_transpose : (addLeaf M k a b)ᵀ = addLeaf Mᵀ k b a := by
   induction i using Fin.lastCases <;> induction j using Fin.lastCases <;> simp
 
 lemma addLeaf_submatrix (σ : Equiv.Perm (Fin n)) :
-    addLeaf (M.submatrix σ σ) k a b =
-      (addLeaf M (σ k) a b).submatrix (finSuccEquivLast.symm.permCongr σ.optionCongr)
-        (finSuccEquivLast.symm.permCongr σ.optionCongr) := by
+    letI e : Equiv.Perm (Fin <| n + 1) := σ.viaFintypeEmbedding Fin.castSuccEmb
+    addLeaf (M.submatrix σ σ) k a b = (addLeaf M (σ k) a b).submatrix e e := by
   ext i j
   induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
-    simp [Equiv.permCongr_apply, finSuccEquivLast_castSucc, σ.injective.eq_iff]
+    simp [σ.injective.eq_iff]
 
 /-- If a permutation `σ` fixes `M`, then `addLeaf M (σ u) a b` is a generalized Cartan matrix if
 and only if `addLeaf M u a b` is. -/
