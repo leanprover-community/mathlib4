@@ -53,7 +53,5 @@ theorem IsLocalRing.depth_le_ringKrullDim [IsNoetherianRing R] [IsLocalRing R]
 
 theorem IsLocalRing.depth_ne_top [IsNoetherianRing R] [IsLocalRing R]
     (M : ModuleCat.{v} R) [Module.Finite R M] [Nontrivial M] :
-    IsLocalRing.depth M ≠ ⊤ := by
-  have := lt_of_le_of_lt (depth_le_ringKrullDim M) ringKrullDim_lt_top
-  simp only [← WithBot.coe_top, WithBot.coe_lt_coe] at this
-  exact this.ne_top
+    IsLocalRing.depth M ≠ ⊤ :=
+  WithBot.coe_inj.not.mp (ne_top_mono (depth_le_ringKrullDim M) ringKrullDim_ne_top)
