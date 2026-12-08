@@ -125,6 +125,9 @@ lemma isCozeroSet_iUnion {ι : Type*} {u : ι → Set X}
   refine finsum_eq_zero_iff (fun i ↦ hf i x) ?_
   simpa [HasFiniteSupport, support, ← hf'] using hu'.point_finite x
 
+/-- For every open proper map `f : X → Y` and continuous function `g` on `X`, the function on `Y`
+sending each `y` to the maximum of `g` over the fiber `f ⁻¹' {y}` is continuous. This is Berge's
+maximum theorem applied to `fun y ↦ f ⁻¹' {y}`, except `f` does not need to be surjective here. -/
 lemma continuous_sSup_fiber {f : X → Y} (hf : IsProperMap f) (hf' : IsOpenMap f)
     {α : Type*} [CompleteLinearOrder α] [TopologicalSpace α] [OrderTopology α]
     {g : X → α} (hg : Continuous g) : Continuous fun y ↦ ⨆ x ∈ f ⁻¹' {y}, g x := by
@@ -150,6 +153,9 @@ lemma continuous_sSup_fiber {f : X → Y} (hf : IsProperMap f) (hf' : IsOpenMap 
           rw [mem_preimage, mem_Iio, ← iSup_subtype'', hx'.iSup_eq hx]
           grind
 
+/-- For every open proper map `f : X → Y` and continuous function `g` on `X`, the function on `Y`
+sending each `y` to the minimum of `g` over the fiber `f ⁻¹' {y}` is continuous. This is Berge's
+maximum theorem applied to `fun y ↦ f ⁻¹' {y}`, except `f` does not need to be surjective here. -/
 @[to_dual existing]
 lemma continuous_sInf_fiber {f : X → Y} (hf : IsProperMap f) (hf' : IsOpenMap f)
     {α : Type*} [CompleteLinearOrder α] [TopologicalSpace α] [OrderTopology α]
