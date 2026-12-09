@@ -566,7 +566,7 @@ theorem omega0_opow_epsilon (o : Ordinal) : ω ^ ε_ o = ε_ o := by
 theorem IsOpowPrincipal.epsilon (o : Ordinal) : IsOpowPrincipal (ε_ o) :=
   (omega0_lt_and_isOpowPrincipal_iff.2 (omega0_opow_epsilon o)).2
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isPrincipal_opow_epsilon := IsOpowPrincipal.epsilon
 
 /-- The exponential principal ordinals are `0`, `2`, `ω`, and the epsilon numbers. -/
@@ -574,7 +574,7 @@ theorem isOpowPrincipal_iff_zero_or_two_or_omega0_or_epsilon :
     IsOpowPrincipal o ↔ o = 0 ∨ o = 2 ∨ o = ω ∨ o ∈ range epsilon := by
   rw [isOpowPrincipal_iff_zero_or_two_or_omega0_or_omega0_opow_eq, mem_range_epsilon]
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isPrincipal_opow_iff_zero_or_two_or_omega0_or_epsilon :=
   isOpowPrincipal_iff_zero_or_two_or_omega0_or_epsilon
 

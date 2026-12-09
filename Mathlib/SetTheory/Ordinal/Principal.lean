@@ -82,7 +82,7 @@ theorem not_isPrincipal_iff_of_monotone
 
 @[simp] lemma IsPrincipal.zero : IsPrincipal op 0 := by simp [IsPrincipal]
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isPrincipal_zero := IsPrincipal.zero
 
 @[simp] theorem isPrincipal_one_iff : IsPrincipal op 1 ↔ op 0 0 = 0 := by simp [IsPrincipal]
@@ -160,7 +160,7 @@ theorem isAddPrincipal_iff_add_self_lt : IsAddPrincipal a ↔ ∀ b < a, b + b <
   isPrincipal_iff_of_monotone
     (fun x _ _ h ↦ add_le_add_right h x) (fun x _ _ h ↦ add_le_add_left h x)
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isPrincipal_add_iff_add_self_lt := isAddPrincipal_iff_add_self_lt
 
 theorem IsAddPrincipal.mul_natCast_lt (ho : IsAddPrincipal o) (ha : a < o) (n : ℕ) : a * n < o := by
@@ -170,26 +170,26 @@ theorem IsAddPrincipal.mul_natCast_lt (ho : IsAddPrincipal o) (ha : a < o) (n : 
     rw [Nat.cast_add_one, mul_add_one]
     exact ho h ha
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias IsPrincipal.mul_natCast_lt := IsAddPrincipal.mul_natCast_lt
 
 theorem IsAddPrincipal.one : IsAddPrincipal 1 := by simp
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isPrincipal_add_one := IsAddPrincipal.one
 
 theorem IsAddPrincipal.of_le_one (ho : o ≤ 1) : IsAddPrincipal o := by
   rcases le_one_iff.1 ho with (rfl | rfl)
   exacts [.zero, .one]
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isPrincipal_add_of_le_one := IsAddPrincipal.of_le_one
 
 theorem IsAddPrincipal.isSuccLimit (ho₁ : 1 < o) (ho : IsAddPrincipal o) : IsSuccLimit o := by
   rw [isSuccLimit_iff, isSuccPrelimit_iff_succ_lt]
   exact ⟨ho₁.ne_zero, fun _ ha ↦ ho ha ho₁⟩
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isSuccLimit_of_isPrincipal_add := IsAddPrincipal.isSuccLimit
 
 theorem isAddPrincipal_iff_add_left_eq_self : IsAddPrincipal o ↔ ∀ a < o, a + o = o := by
@@ -200,13 +200,13 @@ theorem isAddPrincipal_iff_add_left_eq_self : IsAddPrincipal o ↔ ∀ a < o, a 
   · rw [← h a hao]
     exact (isNormal_add_right a).strictMono hbo
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isPrincipal_add_iff_add_left_eq_self := isAddPrincipal_iff_add_left_eq_self
 
 theorem IsAddPrincipal.add_eq_right (ho : IsAddPrincipal o) (ha : a < o) : a + o = o :=
   isAddPrincipal_iff_add_left_eq_self.1 ho a ha
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias IsPrincipal.add_eq_right := IsAddPrincipal.add_eq_right
 
 theorem IsAddPrincipal.add_eq_right_of_le (hb : IsAddPrincipal b)
@@ -214,7 +214,7 @@ theorem IsAddPrincipal.add_eq_right_of_le (hb : IsAddPrincipal b)
   rw [← Ordinal.add_sub_cancel_of_le hbc, ← add_assoc, hb.add_eq_right hab,
     Ordinal.add_sub_cancel_of_le hbc]
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias IsPrincipal.add_eq_right_of_le := IsAddPrincipal.add_eq_right_of_le
 
 theorem exists_lt_add_of_not_isAddPrincipal (ha : ¬ IsAddPrincipal a) :
@@ -226,7 +226,7 @@ theorem exists_lt_add_of_not_isAddPrincipal (ha : ¬ IsAddPrincipal a) :
   rw [← sub_le, hab] at H
   exact H.not_gt hc
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias exists_lt_add_of_not_isPrincipal_add := exists_lt_add_of_not_isAddPrincipal
 
 theorem isAddPrincipal_iff_add_lt_ne_self : IsAddPrincipal a ↔ ∀ b < a, ∀ c < a, b + c ≠ a :=
@@ -235,13 +235,13 @@ theorem isAddPrincipal_iff_add_lt_ne_self : IsAddPrincipal a ↔ ∀ b < a, ∀ 
     rcases exists_lt_add_of_not_isAddPrincipal ha with ⟨b, hb, c, hc, rfl⟩
     exact (H b hb c hc).irrefl⟩
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isPrincipal_add_iff_add_lt_ne_self := isAddPrincipal_iff_add_lt_ne_self
 
 theorem IsAddPrincipal.omega0 : IsAddPrincipal ω :=
   isAddPrincipal_iff_add_left_eq_self.2 fun _ => add_omega0
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isPrincipal_add_omega0 := IsAddPrincipal.omega0
 
 -- `add_omega0` is proven in the Arithmetic file.
@@ -259,7 +259,7 @@ theorem IsAddPrincipal.omega0_opow (o : Ordinal) : IsAddPrincipal (ω ^ o) := by
     rw [← mul_add, ← Nat.cast_add]
     exact (opow_mul_lt_opow (natCast_lt_omega0 _) hc).le
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isPrincipal_add_omega0_opow := IsAddPrincipal.omega0_opow
 
 theorem add_omega0_opow (h : a < ω ^ b) : a + ω ^ b = ω ^ b :=
@@ -286,7 +286,7 @@ theorem isAddPrincipal_iff_zero_or_omega0_opow :
   · rintro (rfl | ⟨a, rfl⟩)
     exacts [.zero, .omega0_opow a]
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isPrincipal_add_iff_zero_or_omega0_opow := isAddPrincipal_iff_zero_or_omega0_opow
 
 protected theorem IsAddPrincipal.opow {a} (ha : IsAddPrincipal a) (b : Ordinal) :
@@ -296,7 +296,7 @@ protected theorem IsAddPrincipal.opow {a} (ha : IsAddPrincipal a) (b : Ordinal) 
   · rw [← opow_mul]
     exact .omega0_opow _
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isPrincipal_add_opow_of_isPrincipal_add := IsAddPrincipal.opow
 
 protected theorem IsAddPrincipal.mul (a : Ordinal) {b : Ordinal} (hb₁ : b ≠ 1)
@@ -314,7 +314,7 @@ protected theorem IsAddPrincipal.mul (a : Ordinal) {b : Ordinal} (hb₁ : b ≠ 
       rw [mul_add]
       exact Left.add_lt_add hx' hy'
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isPrincipal_add_mul_of_isPrincipal_add := IsAddPrincipal.mul
 
 /-! ### Multiplicative principal ordinals -/
@@ -329,7 +329,7 @@ abbrev IsMulPrincipal : Ordinal → Prop := IsPrincipal (· * ·)
 
 theorem IsMulPrincipal.one : IsMulPrincipal 1 := by simp
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isPrincipal_mul_one := IsMulPrincipal.one
 
 @[simp]
@@ -338,14 +338,14 @@ theorem IsMulPrincipal.two : IsMulPrincipal 2 := by
   rw [lt_two_iff] at *
   simpa using mul_le_mul' ha hb
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isPrincipal_mul_two := IsMulPrincipal.two
 
 theorem IsMulPrincipal.of_le_two (ho : o ≤ 2) : IsMulPrincipal o := by
   obtain rfl | rfl | rfl := le_two_iff.1 ho
   exacts [.zero, .one, .two]
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isPrincipal_mul_of_le_two := IsMulPrincipal.of_le_two
 
 theorem IsMulPrincipal.isAddPrincipal (ho : IsMulPrincipal o) (ho₂ : o ≠ 2) : IsAddPrincipal o := by
@@ -354,13 +354,13 @@ theorem IsMulPrincipal.isAddPrincipal (ho : IsMulPrincipal o) (ho₂ : o ≠ 2) 
   · simp_rw [isAddPrincipal_iff_add_self_lt, ← Ordinal.mul_two]
     exact fun a ha ↦ ho ha ho₂
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isPrincipal_add_of_isPrincipal_mul := IsMulPrincipal.isAddPrincipal
 
 theorem IsMulPrincipal.isSuccLimit (ho₂ : 2 < o) (ho : IsMulPrincipal o) : IsSuccLimit o :=
   (ho.isAddPrincipal ho₂.ne').isSuccLimit (one_lt_two.trans ho₂)
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isSuccLimit_of_isPrincipal_mul := IsMulPrincipal.isSuccLimit
 
 theorem isMulPrincipal_iff_mul_left_eq : IsMulPrincipal o ↔ ∀ a, 0 < a → a < o → a * o = o := by
@@ -378,7 +378,7 @@ theorem isMulPrincipal_iff_mul_left_eq : IsMulPrincipal o ↔ ∀ a, 0 < a → a
     rw [← h a ha hao]
     exact (isNormal_mul_right ha).strictMono hbo
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isPrincipal_mul_iff_mul_left_eq := isMulPrincipal_iff_mul_left_eq
 
 theorem IsMulPrincipal.omega0 : IsMulPrincipal ω := fun a b ha hb =>
@@ -387,7 +387,7 @@ theorem IsMulPrincipal.omega0 : IsMulPrincipal ω := fun a b ha hb =>
     dsimp only; rw [← natCast_mul]
     apply natCast_lt_omega0
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isPrincipal_mul_omega0 := IsMulPrincipal.omega0
 
 theorem mul_omega0 (a0 : 0 < a) (ha : a < ω) : a * ω = ω :=
@@ -430,7 +430,7 @@ theorem mul_omega0_opow_opow (a0 : 0 < a) (h : a < ω ^ ω ^ b) : a * ω ^ ω ^ 
 theorem IsMulPrincipal.omega0_opow_opow (o : Ordinal) : IsMulPrincipal (ω ^ ω ^ o) :=
   isMulPrincipal_iff_mul_left_eq.2 fun _ => mul_omega0_opow_opow
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isPrincipal_mul_omega0_opow_opow := IsMulPrincipal.omega0_opow_opow
 
 theorem IsAddPrincipal.of_isMulPrincipal_opow (hb : 1 < b) (ho : IsMulPrincipal (b ^ o)) :
@@ -440,7 +440,7 @@ theorem IsAddPrincipal.of_isMulPrincipal_opow (hb : 1 < b) (ho : IsMulPrincipal 
   dsimp only at *
   rwa [← opow_add, opow_lt_opow_iff_right hb] at this
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isPrincipal_add_of_isPrincipal_mul_opow := IsAddPrincipal.of_isMulPrincipal_opow
 
 /-- The main characterization theorem for multiplicative principal ordinals. -/
@@ -460,7 +460,7 @@ theorem isMulPrincipal_iff_le_two_or_omega0_opow_opow :
     · exact .of_le_two ho₂
     · exact .omega0_opow_opow a
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isPrincipal_mul_iff_le_two_or_omega0_opow_opow :=
   isMulPrincipal_iff_le_two_or_omega0_opow_opow
 
@@ -484,7 +484,7 @@ theorem IsMulPrincipal.mul_eq_opow_log_add_one (ha : a ≠ 0) (hb : IsMulPrincip
     simpa using lt_opow_succ_log_self hb₁ _
   · grw [opow_add_one, opow_log_le_self b ha]
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias mul_eq_opow_log_succ := IsMulPrincipal.mul_eq_opow_log_add_one
 
 /-! ### Exponential principal ordinals -/
@@ -504,7 +504,7 @@ theorem IsOpowPrincipal.two : IsOpowPrincipal 2 := by
   intro a b ha _
   simpa using opow_le_opow_left b (lt_two_iff.1 ha)
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isPrincipal_opow_two := IsOpowPrincipal.two
 
 theorem IsOpowPrincipal.isMulPrincipal (ho : IsOpowPrincipal o) : IsMulPrincipal o := by
@@ -513,13 +513,13 @@ theorem IsOpowPrincipal.isMulPrincipal (ho : IsOpowPrincipal o) : IsMulPrincipal
   · refine fun a b ha hb ↦ mul_le_mul' (le_max_left a b) (le_max_right a b) |>.trans_lt ?_
     simpa [← one_add_one_eq_two] using ho (max_lt ha hb) ho₂
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias IsPrincipal.mul_of_opow := IsOpowPrincipal.isMulPrincipal
 
 theorem IsOpowPrincipal.isSuccLimit (ho₂ : 2 < o) (ho : IsOpowPrincipal o) : IsSuccLimit o :=
   ho.isMulPrincipal.isSuccLimit ho₂
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isSuccLimit_of_isPrincipal_opow := IsOpowPrincipal.isSuccLimit
 
 theorem omega0_lt_of_omega0_opow_eq_self (ho : ω ^ o = o) : ω < o := by
@@ -539,7 +539,7 @@ theorem omega0_lt_and_isOpowPrincipal_iff : ω < o ∧ IsOpowPrincipal o ↔ ω 
     refine (opow_le_opow_left b hac.le).trans_lt ?_
     grw [← opow_mul, ← ho, opow_lt_opow_iff_right one_lt_omega0, ← hom hc hb]
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias omega0_lt_and_isPrincipal_opow_iff := omega0_lt_and_isOpowPrincipal_iff
 
 /-- Above `ω`, closure under exponentiation is equivalent to being a fixed point of `ω ^ ·`. -/
@@ -547,14 +547,14 @@ theorem isOpowPrincipal_iff_omega0_opow_eq_self (hoω : ω < o) :
     IsOpowPrincipal o ↔ ω ^ o = o := by
   simp [← omega0_lt_and_isOpowPrincipal_iff, hoω]
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isPrincipal_opow_iff_omega0_opow_eq_self := isOpowPrincipal_iff_omega0_opow_eq_self
 
 theorem IsOpowPrincipal.omega0 : IsOpowPrincipal ω := fun a b ha hb =>
   match a, b, lt_omega0.1 ha, lt_omega0.1 hb with
   | _, _, ⟨m, rfl⟩, ⟨n, rfl⟩ => by simp [← natCast_pow]
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isPrincipal_opow_omega0 := IsOpowPrincipal.omega0
 
 /-- The exponential principal ordinals are `0`, `2`, `ω`, and the fixed points of `ω ^ ·`. -/
@@ -570,7 +570,7 @@ theorem isOpowPrincipal_iff_zero_or_two_or_omega0_or_omega0_opow_eq :
   · rintro (rfl | rfl | rfl | ho)
     exacts [.zero, .two, .omega0, (omega0_lt_and_isOpowPrincipal_iff.2 ho).2]
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated (since := "2026-12-09")]
 alias isPrincipal_opow_iff_zero_or_two_or_omega0_or_omega0_opow_eq :=
   isOpowPrincipal_iff_zero_or_two_or_omega0_or_omega0_opow_eq
 
