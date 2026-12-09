@@ -852,7 +852,7 @@ theorem haveLebesgueDecomposition_of_finiteMeasure [IsFiniteMeasure μ] [IsFinit
     HaveLebesgueDecomposition μ ν where
   lebesgue_decomposition := by
     have h := @exists_seq_tendsto_sSup _ _ _ _ _ (measurableLEEval ν μ)
-      ⟨0, 0, zero_mem_measurableLE, by simp⟩ (OrderTop.bddAbove _)
+      ⟨0, 0, zero_mem_measurableLE, by simp⟩ OrderTop.bddAbove
     choose g _ hg₂ f hf₁ hf₂ using h
     -- we set `ξ` to be the supremum of an increasing sequence of functions obtained from above
     set ξ := ⨆ (n) (k) (_ : k ≤ n), f k with hξ

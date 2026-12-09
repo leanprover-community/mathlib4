@@ -367,9 +367,9 @@ lemma ciInf_eq_iff [Nonempty ι] (f : ι → α) (n : α) :
   have : OrderBot α := WellFoundedLT.toOrderBot α
   constructor
   · rintro rfl
-    exact ⟨ciInf_mem f, ciInf_le (OrderBot.bddBelow ..)⟩
+    exact ⟨ciInf_mem f, ciInf_le OrderBot.bddBelow⟩
   · rintro ⟨⟨i, rfl⟩, h⟩
-    exact le_antisymm (ciInf_le (OrderBot.bddBelow ..) _) (le_ciInf h)
+    exact le_antisymm (ciInf_le OrderBot.bddBelow _) (le_ciInf h)
 
 end ConditionallyCompleteLinearOrder
 
@@ -394,11 +394,11 @@ theorem le_ciSup_iff' {s : ι → α} {a : α} (h : BddAbove (range s)) :
     a ≤ iSup s ↔ ∀ b, (∀ i, s i ≤ b) → a ≤ b := by simp [iSup, h, le_csSup_iff', upperBounds]
 
 theorem le_ciInf_iff' [Nonempty ι] {f : ι → α} {a : α} : a ≤ iInf f ↔ ∀ i, a ≤ f i :=
-  le_ciInf_iff (OrderBot.bddBelow _)
+  le_ciInf_iff OrderBot.bddBelow
 
-theorem ciInf_le' (f : ι → α) (i : ι) : iInf f ≤ f i := ciInf_le (OrderBot.bddBelow _) _
+theorem ciInf_le' (f : ι → α) (i : ι) : iInf f ≤ f i := ciInf_le OrderBot.bddBelow _
 
-lemma ciInf_le_of_le' (c : ι) : f c ≤ a → iInf f ≤ a := ciInf_le_of_le (OrderBot.bddBelow _) _
+lemma ciInf_le_of_le' (c : ι) : f c ≤ a → iInf f ≤ a := ciInf_le_of_le OrderBot.bddBelow _
 
 /-- In conditionally complete orders with a bottom element, the nonempty condition can be omitted
 from `ciSup_le_iff`. -/

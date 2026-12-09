@@ -51,7 +51,7 @@ lemma Set.Nonempty.ordConnected_iff_of_bdd' [ConditionallyCompleteLinearOrder α
     [OrderTop α] [OrderBot α] [LocallyFiniteOrder α]
     (h₀ : I.Nonempty) :
     I.OrdConnected ↔ I = Icc (sInf I) (sSup I) :=
-  h₀.ordConnected_iff_of_bdd (OrderBot.bddBelow I) (OrderTop.bddAbove I)
+  h₀.ordConnected_iff_of_bdd OrderBot.bddBelow OrderTop.bddAbove
 
 /- TODO The `LocallyFiniteOrder` assumption here is probably too strong (e.g., it rules out `ℝ`
 for which this result holds). However at the time of writing it is not clear what weaker
@@ -80,7 +80,7 @@ lemma Set.ordConnected_iff_disjoint_Ioo_empty [LinearOrder α] [LocallyFiniteOrd
 lemma Set.Nonempty.eq_Icc_iff_nat {I : Set ℕ}
     (h₀ : I.Nonempty) (h₂ : BddAbove I) :
     I = Icc (sInf I) (sSup I) ↔ ∀ x ∈ I, ∀ y ∈ I, Disjoint (Ioo x y) I → y ≤ x + 1 := by
-  simp [← h₀.ordConnected_iff_of_bdd (OrderBot.bddBelow I) h₂, ordConnected_iff_disjoint_Ioo_empty]
+  simp [← h₀.ordConnected_iff_of_bdd OrderBot.bddBelow h₂, ordConnected_iff_disjoint_Ioo_empty]
 
 lemma Set.Nonempty.eq_Icc_iff_int {I : Set ℤ}
     (h₀ : I.Nonempty) (h₁ : BddBelow I) (h₂ : BddAbove I) :

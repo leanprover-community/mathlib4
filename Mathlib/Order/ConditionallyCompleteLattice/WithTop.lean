@@ -265,8 +265,9 @@ theorem isGLB_sInf' {β : Type*} [ConditionallyCompleteLattice β] {s : Set (Wit
   refine isGLB_sInf_of_preimage (fun hs' ↦ isGLB_csInf ?_ (bddBelow_preimage_coe.mpr hs)) hs
   rwa [nonempty_preimage_some_iff]
 
+-- TODO: if we use `bddDefault` on the theorem above, we can remove this one.
 theorem isGLB_sInf (s : Set (WithTop α)) : IsGLB s (sInf s) :=
-  isGLB_sInf' (OrderBot.bddBelow _)
+  isGLB_sInf' OrderBot.bddBelow
 
 instance : CompleteLinearOrder (WithTop α) where
   __ := linearOrder
@@ -283,7 +284,7 @@ theorem coe_sSup {s : Set α} (hb : BddAbove s) : ↑(sSup s) = (⨆ a ∈ s, �
 @[norm_cast]
 theorem coe_sInf {s : Set α} (hs : s.Nonempty) :
     ↑(sInf s) = (⨅ a ∈ s, ↑a : WithTop α) := by
-  rw [coe_sInf' hs (OrderBot.bddBelow s), sInf_image]
+  rw [coe_sInf' hs OrderBot.bddBelow, sInf_image]
 
 end WithTop
 
@@ -315,9 +316,9 @@ instance WithTop.conditionallyCompleteLattice {α : Type*}
 
 @[to_dual]
 instance [CompleteLattice α] : CompleteLattice (WithTop α) where
-  isLUB_sSup s := ⟨fun _ ↦ le_csSup (OrderTop.bddAbove _), fun _ has ↦
+  isLUB_sSup s := ⟨fun _ ↦ le_csSup OrderTop.bddAbove, fun _ has ↦
     s.eq_empty_or_nonempty.elim (by simp [·]) (csSup_le · has)⟩
-  isGLB_sInf s := ⟨fun _ ↦ csInf_le (OrderBot.bddBelow _), fun _ hsa ↦
+  isGLB_sInf s := ⟨fun _ ↦ csInf_le OrderBot.bddBelow, fun _ hsa ↦
     s.eq_empty_or_nonempty.elim (by simp [·]) (le_csInf · hsa)⟩
 
 instance [CompleteLinearOrder α] : CompleteLinearOrder (WithBot α) where
@@ -331,7 +332,7 @@ instance [ConditionallyCompleteLinearOrder α] :
   toDecidableLE := inferInstance
   toDecidableEq := inferInstance
   toDecidableLT := inferInstance
-  csSup_of_not_bddAbove s := absurd <| OrderTop.bddAbove s
+  csSup_of_not_bddAbove s := absurd OrderTop.bddAbove
   csInf_of_not_bddBelow s h := by simp [h]
 
 instance [ConditionallyCompleteLinearOrder α] :
@@ -341,7 +342,7 @@ instance [ConditionallyCompleteLinearOrder α] :
   toDecidableEq := inferInstance
   toDecidableLT := inferInstance
   csSup_of_not_bddAbove s h := by simp [h]
-  csInf_of_not_bddBelow s := absurd <| OrderBot.bddBelow s
+  csInf_of_not_bddBelow s := absurd OrderBot.bddBelow
 
 open scoped Classical in
 @[to_dual WithBot.WithTop.completeLattice]
@@ -382,7 +383,7 @@ theorem WithBot.coe_biSup {ι : Type*} {s : Set ι} (hs : s.Nonempty)
     ⨆ i ∈ s, f i = ⨆ i ∈ s, (f i : WithBot α) := by
   rcases hs with ⟨j, hj⟩
   have : Nonempty ι := Nonempty.intro j
-  refine le_antisymm ((WithBot.coe_iSup (OrderTop.bddAbove _)).trans_le <|
+  refine le_antisymm ((WithBot.coe_iSup OrderTop.bddAbove).trans_le <|
     iSup_le_iff.mpr fun i ↦ ?_) <| iSup_le_iff.mpr <| fun _ ↦ iSup_le_iff.mpr <|
       fun hi ↦ WithBot.coe_le_coe.mpr (le_biSup _ hi)
   by_cases h : i ∈ s

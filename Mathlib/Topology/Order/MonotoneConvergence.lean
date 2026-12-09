@@ -173,14 +173,14 @@ section iSup
 variable [CompleteLattice α] [SupConvergenceClass α] {f : ι → α}
 
 theorem tendsto_atTop_iSup (h_mono : Monotone f) : Tendsto f atTop (𝓝 (⨆ i, f i)) :=
-  tendsto_atTop_ciSup h_mono (OrderTop.bddAbove _)
+  tendsto_atTop_ciSup h_mono OrderTop.bddAbove
 
 theorem tendsto_finsetSup_iSup {ι} (a : ι → α) :
     Tendsto (fun F : Finset ι => F.sup a) atTop (𝓝 (⨆ i, a i)) :=
-  tendsto_finsetSup_ciSup (OrderTop.bddAbove _)
+  tendsto_finsetSup_ciSup OrderTop.bddAbove
 
 theorem tendsto_atBot_iSup (h_anti : Antitone f) : Tendsto f atBot (𝓝 (⨆ i, f i)) :=
-  tendsto_atBot_ciSup h_anti (OrderTop.bddAbove _)
+  tendsto_atBot_ciSup h_anti OrderTop.bddAbove
 
 end iSup
 
@@ -189,14 +189,14 @@ section iInf
 variable [CompleteLattice α] [InfConvergenceClass α] {f : ι → α}
 
 theorem tendsto_atBot_iInf (h_mono : Monotone f) : Tendsto f atBot (𝓝 (⨅ i, f i)) :=
-  tendsto_atBot_ciInf h_mono (OrderBot.bddBelow _)
+  tendsto_atBot_ciInf h_mono OrderBot.bddBelow
 
 theorem tendsto_finsetInf_iInf {ι} (a : ι → α) :
     Tendsto (fun F : Finset ι => F.inf a) atTop (𝓝 (⨅ i, a i)) :=
   tendsto_finsetSup_iSup (α := αᵒᵈ) a
 
 theorem tendsto_atTop_iInf (h_anti : Antitone f) : Tendsto f atTop (𝓝 (⨅ i, f i)) :=
-  tendsto_atTop_ciInf h_anti (OrderBot.bddBelow _)
+  tendsto_atTop_ciInf h_anti OrderBot.bddBelow
 
 end iInf
 

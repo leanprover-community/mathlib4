@@ -257,7 +257,7 @@ variable [Preorder ι] [LocallyFiniteOrderBot ι] [CompleteLattice α]
 `CompleteLattice` rather than just a `ConditionallyCompleteLattice`. -/
 theorem iSup_partialSups_eq (f : ι → α) :
     ⨆ i, partialSups f i = ⨆ i, f i :=
-  ciSup_partialSups_eq <| OrderTop.bddAbove _
+  ciSup_partialSups_eq OrderTop.bddAbove
 
 theorem partialSups_eq_biSup (f : ι → α) (i : ι) :
     partialSups f i = ⨆ j ≤ i, f j := by

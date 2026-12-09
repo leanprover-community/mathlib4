@@ -429,7 +429,7 @@ theorem upperCrossingTime_lt_of_le_upcrossingsBefore (hN : 0 < N) (hab : a < b)
     (hn : n ≤ upcrossingsBefore a b f N ω) : upperCrossingTime a b f N n ω < N := by
   grw [hn]
   exact (upperCrossingTime_lt_nonempty hN).csSup_mem
-    ((OrderBot.bddBelow _).finite_of_bddAbove (upperCrossingTime_lt_bddAbove hab))
+    (OrderBot.bddBelow.finite_of_bddAbove (upperCrossingTime_lt_bddAbove hab))
 
 theorem upperCrossingTime_eq_of_upcrossingsBefore_lt (hab : a < b)
     (hn : upcrossingsBefore a b f N ω < n) : upperCrossingTime a b f N n ω = N := by
