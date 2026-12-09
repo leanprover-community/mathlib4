@@ -23,8 +23,9 @@ A discrete measure is a sum of weighted Dirac measures.
   (`discreteMeasure_smul`, `isDiscreteMeasure_smul`), `+` (`discreteMeasure_add`,
   `isDiscreteMeasure_add`), `sum` and `tsum` (`discreteMeasure_tsum`, `sum_discreteMeasure`,
   `isDiscreteMeasure_sum`).
-* `discreteMeasure_iUnion`, `IsDiscreteMeasure.measure_iUnion`: additivity for arbitrary, not only
-  countable, disjoint unions of measurable sets.
+* `discreteMeasure_iUnion_le`, `discreteMeasure_iUnion`, `IsDiscreteMeasure.measure_iUnion`:
+  subadditivity for arbitrary, not only countable, unions of measurable sets, and additivity for
+  disjoint such unions.
 * `IsDiscreteMeasure.isProbabilityMeasure_iff`: characterisation of probability measures among
   discrete measures, assuming `[MeasurableSingletonClass (NullMeasurableSpace α μ)]`.
 
@@ -126,33 +127,63 @@ lemma sum_discreteMeasure (p : ι' → ι → ℝ≥0∞) (x : ι' → ι → α
 
 /-- Regrouping along the fibres of `x`: every `discreteMeasure p x` is of the form
 `discreteMeasure w id`. -/
-lemma discreteMeasure_eq_id (p : ι → ℝ≥0∞) (x : ι → α) :
-    discreteMeasure p x = discreteMeasure (fun a ↦ ∑' i : {i // x i = a}, p i) id := by
+lemma discreteMeasure_eq_discreteMeasure_id (p : ι → ℝ≥0∞) (x : ι → α) :
+    discreteMeasure p x = discreteMeasure (fun a ↦ ∑' i : x ⁻¹' {a}, p i) id := by
   ext s hs
-  rw [discreteMeasure_apply₀ hs.nullMeasurableSet, discreteMeasure_apply₀ hs.nullMeasurableSet,
-    ← (Equiv.sigmaFiberEquiv x).tsum_eq, tsum_sigma']
-  refine tsum_congr fun a ↦ ?_
-  rw [← ENNReal.tsum_mul_right]
+  simp only [discreteMeasure_apply₀ hs.nullMeasurableSet, ← ENNReal.tsum_mul_right, id_eq]
+  rw [← tsum_fiberwise]
+  exact tsum_congr fun a ↦ tsum_congr fun i ↦ by rw [i.property]
+
+lemma discreteMeasure_apply_eq_tsum_subtype₀ {p : ι → ℝ≥0∞} {x : ι → α} {s : Set α}
+    (hs : NullMeasurableSet s (discreteMeasure p x)) :
+    discreteMeasure p x s = ∑' i : x ⁻¹' s, p i := by
+  rw [discreteMeasure_apply₀ hs, tsum_subtype]
   refine tsum_congr fun i ↦ ?_
-  simp [i.property]
+  by_cases hi : p i = 0
+  · simp [hi, indicator_apply_eq_zero.2 fun _ ↦ hi]
+  rw [dirac_apply₀ _ (hs.mono_ac (dirac_absolutelyContinuous_discreteMeasure x hi))]
+  by_cases hxi : x i ∈ s <;> simp [hxi]
+
+/-- For an arbitrary set `s`, the total weight of the indices `i` with `x i ∈ s` is at most the
+measure of `s`. -/
+lemma tsum_subtype_le_discreteMeasure_apply (p : ι → ℝ≥0∞) (x : ι → α) (s : Set α) :
+    ∑' i : x ⁻¹' s, p i ≤ discreteMeasure p x s := by
+  rw [← measure_toMeasurable s, discreteMeasure_apply_eq_tsum_subtype₀
+    (measurableSet_toMeasurable _ s).nullMeasurableSet]
+  exact tsum_mono_subtype p (preimage_mono (subset_toMeasurable _ s))
+
+/-- Subadditivity of a discrete measure holds for arbitrary, not only countable, unions of
+null-measurable sets. -/
+lemma discreteMeasure_iUnion_le₀ {p : ι → ℝ≥0∞} {x : ι → α} {s : ι' → Set α}
+    (hU : NullMeasurableSet (⋃ j, s j) (discreteMeasure p x)) :
+    discreteMeasure p x (⋃ j, s j) ≤ ∑' j, discreteMeasure p x (s j) := by
+  rw [discreteMeasure_apply_eq_tsum_subtype₀ hU, preimage_iUnion]
+  exact (tsum_iUnion_le_tsum p fun j ↦ x ⁻¹' s j).trans
+    (tsum_le_tsum fun j ↦ tsum_subtype_le_discreteMeasure_apply p x (s j))
+
+/-- Subadditivity of a discrete measure holds for arbitrary, not only countable, unions of
+measurable sets. -/
+lemma discreteMeasure_iUnion_le (p : ι → ℝ≥0∞) (x : ι → α) {s : ι' → Set α}
+    (hU : MeasurableSet (⋃ j, s j)) :
+    discreteMeasure p x (⋃ j, s j) ≤ ∑' j, discreteMeasure p x (s j) :=
+  discreteMeasure_iUnion_le₀ hU.nullMeasurableSet
+
+/-- Additivity of a discrete measure holds for arbitrary, not only countable, disjoint unions of
+null-measurable sets. -/
+lemma discreteMeasure_iUnion₀ {p : ι → ℝ≥0∞} {x : ι → α} {s : ι' → Set α}
+    (hs : ∀ j, NullMeasurableSet (s j) (discreteMeasure p x))
+    (hU : NullMeasurableSet (⋃ j, s j) (discreteMeasure p x))
+    (hd : Pairwise (AEDisjoint (discreteMeasure p x) on s)) :
+    discreteMeasure p x (⋃ j, s j) = ∑' j, discreteMeasure p x (s j) :=
+  le_antisymm (discreteMeasure_iUnion_le₀ hU) (tsum_meas_le_meas_iUnion_of_disjoint₀ _ hs hd)
 
 /-- Additivity of a discrete measure holds for arbitrary, not only countable, disjoint unions of
 measurable sets. -/
 lemma discreteMeasure_iUnion (p : ι → ℝ≥0∞) (x : ι → α) {s : ι' → Set α}
     (hs : ∀ j, MeasurableSet (s j)) (hU : MeasurableSet (⋃ j, s j))
     (hd : Pairwise (Disjoint on s)) :
-    discreteMeasure p x (⋃ j, s j) = ∑' j, discreteMeasure p x (s j) := by
-  simp_rw [discreteMeasure_apply₀ hU.nullMeasurableSet,
-    discreteMeasure_apply₀ (hs _).nullMeasurableSet, dirac_apply' _ hU,
-    dirac_apply' _ (hs _), indicator_iUnion_of_pairwise_disjoint s hd]
-  rw [tsum_comm]
-  exact tsum_congr fun i ↦ ENNReal.tsum_mul_left.symm
-
-lemma discreteMeasure_univ_eq_tsum (p : ι → ℝ≥0∞) (x : ι → α) {s : ι' → Set α}
-    (hs : ∀ j, MeasurableSet (s j)) (hd : Pairwise (Disjoint on s)) (hU : ⋃ j, s j = univ) :
-    discreteMeasure p x univ = ∑' j, discreteMeasure p x (s j) := by
-  rw [← hU]
-  exact discreteMeasure_iUnion p x hs (hU ▸ .univ) hd
+    discreteMeasure p x (⋃ j, s j) = ∑' j, discreteMeasure p x (s j) :=
+  discreteMeasure_iUnion₀ (fun j ↦ (hs j).nullMeasurableSet) hU.nullMeasurableSet hd.aedisjoint
 
 /-! ### Weights indexed by the points themselves
 
@@ -269,7 +300,7 @@ section Instances
 
 instance isDiscreteMeasure_discreteMeasure (p : ι → ℝ≥0∞) (x : ι → α) :
     IsDiscreteMeasure (discreteMeasure p x) :=
-  ⟨⟨_, discreteMeasure_eq_id p x⟩⟩
+  ⟨⟨_, discreteMeasure_eq_discreteMeasure_id p x⟩⟩
 
 lemma IsDiscreteMeasure.exists_eq (μ : Measure α) [IsDiscreteMeasure μ] :
     ∃ p : α → ℝ≥0∞, μ = discreteMeasure p id :=
