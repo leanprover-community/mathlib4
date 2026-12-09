@@ -355,6 +355,8 @@ fixed as well.
 def RingHom.ofClass (f : F) : α →+* β :=
   { (f : α →* β), (f : α →+ β) with }
 
+@[deprecated (since := "2026-12-09")] alias RingHomClass.toRingHom := RingHom.ofClass
+
 /-- Any type satisfying `RingHomClass` can be cast into `RingHom` via `RingHom.ofClass`. -/
 instance : CoeTC F (α →+* β) :=
   ⟨RingHom.ofClass⟩
