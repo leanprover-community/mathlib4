@@ -21,6 +21,12 @@ and suprema of sets bounded above (`PartialOrders.csSup`).
 
 @[expose] public section
 
+/- Delaborating `LE.le` to `≤` is confusing when several orders are present.
+We delaborate to an explicit form instead. -/
+open Lean.PrettyPrinter.Delaborator in
+@[local delab app.LE.le] private meta def delabLe : Delab :=
+  withOptionAtCurrPos `pp.explicit true delabApp
+
 variable {α : Type*}
 
 namespace Preorders
