@@ -49,7 +49,6 @@ relevant instances on C⋆-algebra can be found in the `Instances` file.
 
 @[expose] public section
 
-
 open scoped Pointwise ENNReal NNReal ComplexOrder CStarAlgebra
 
 open WeakDual WeakDual.CharacterSpace
@@ -105,7 +104,6 @@ noncomputable def characterSpaceHomeo :
 end StarAlgebra.elemental
 
 open StarAlgebra elemental
-
 
 /-- **Continuous functional calculus.** Given a normal element `a : A` of a unital C⋆-algebra,
 the continuous functional calculus is a `StarAlgEquiv` from the complex-valued continuous
@@ -331,7 +329,6 @@ section NonnegSpectrumClass
 
 variable [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-
 open ComplexOrder in
 instance CStarAlgebra.instNonnegSpectrumClassComplexUnital : NonnegSpectrumClass ℂ A where
   quasispectrum_nonneg_of_nonneg a ha x := by
@@ -409,7 +406,6 @@ end SpectralOrder
 section NonnegSpectrumClass
 
 variable [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
-
 
 end NonnegSpectrumClass
 

@@ -54,6 +54,7 @@ open sets in `Proj`, more specifically:
       `ProjIsoSpecTopComponent.FromSpec.carrier.relevant`;
     * This ideal is prime, the proof can be found in
       `ProjIsoSpecTopComponent.FromSpec.carrier.asIdeal.prime`.
+
     Hence we have a well-defined function `Spec.T A⁰_f → Proj.T | (pbo f)`, this function is called
     `ProjIsoSpecTopComponent.FromSpec.toFun`. But to prove the continuity of this function, we need
     to prove `fromSpec ∘ toSpec` and `toSpec ∘ fromSpec` are both identities; these are achieved in
@@ -68,6 +69,7 @@ open sets in `Proj`, more specifically:
 ## Main Definitions and Statements
 
 For a homogeneous element `f` of degree `m`
+
 * `ProjIsoSpecTopComponent.toSpec`: the continuous map between `Proj.T| pbo f` and `Spec.T A⁰_f`
   defined by sending `x : Proj| (pbo f)` to `A⁰_f ∩ span {g / 1 | g ∈ x}`. We also denote this map
   as `ψ`.
@@ -75,6 +77,7 @@ For a homogeneous element `f` of degree `m`
   then the preimage of `sbo a/f^m` under `toSpec f` is `pbo f ∩ pbo a`.
 
 If we further assume `m` is positive
+
 * `ProjIsoSpecTopComponent.fromSpec`: the continuous map between `Spec.T A⁰_f` and `Proj.T| pbo f`
   defined by sending `q` to `{a | aᵢᵐ/fⁱ ∈ q}` where `aᵢ` is the `i`-th coordinate of `a`.
   We also denote this map as `φ`
@@ -85,6 +88,7 @@ If we further assume `m` is positive
   adjunction defined by sending `s` to the section `x ↦ s` on `pbo f`.
 
 Finally,
+
 * `AlgebraicGeometry.Proj`: for any `ℕ`-graded ring `A`, `Proj A` is locally affine, hence is a
   scheme.
 
@@ -96,7 +100,6 @@ Finally,
 @[expose] public section
 
 noncomputable section
-
 
 namespace AlgebraicGeometry
 
@@ -269,6 +272,7 @@ of the `i`-th projection of `a` by the `i`-th power of the degree-`m` homogeneou
 lies in `q`.
 
 The set `{a | aᵢᵐ/fⁱ ∈ q}`
+
 * is an ideal, as proved in `carrier.asIdeal`;
 * is homogeneous, as proved in `carrier.asHomogeneousIdeal`;
 * is prime, as proved in `carrier.asIdeal.prime`;
@@ -431,7 +435,6 @@ def carrier.asIdeal : Ideal A where
   add_mem' := carrier.add_mem f_deg q
   smul_mem' := carrier.smul_mem f_deg hm q
 
-
 theorem carrier.asIdeal.homogeneous : (carrier.asIdeal f_deg hm q).IsHomogeneous 𝒜 :=
   fun i a ha j =>
   (em (i = j)).elim (fun h => h ▸ by simpa only [proj_apply, decompose_coe, of_eq_same] using ha _)
@@ -500,7 +503,6 @@ lemma toSpec_fromSpec {f : A} {m : ℕ} (f_deg : f ∈ 𝒜 m) (hm : 0 < m) (x :
   obtain ⟨z, rfl⟩ := HomogeneousLocalization.mk_surjective z
   rw [← FromSpec.num_mem_carrier_iff f_deg hm x]
   exact ToSpec.mk_mem_carrier _ z
-
 
 end toSpecFromSpec
 
@@ -577,6 +579,7 @@ end ProjIsoSpecTopComponent
 variable {𝒜} in
 /--
 The homeomorphism `Proj|D(f) ≅ Spec A⁰_f` defined by
+
 - `φ : Proj|D(f) ⟶ Spec A⁰_f` by sending `x` to `A⁰_f ∩ span {g / 1 | g ∈ x}`
 - `ψ : Spec A⁰_f ⟶ Proj|D(f)` by sending `q` to `{a | aᵢᵐ/fⁱ ∈ q}`.
 -/
@@ -873,6 +876,5 @@ def «Proj» : Scheme where
       exact x.asHomogeneousIdeal.toIdeal.sum_mem fun k hk ↦
         this _ k (SetLike.coe_mem _) <| by_contra <| by aesop
     exact ⟨⟨pbo f, hx⟩, ↧(A⁰_ f), ⟨projIsoSpec 𝒜 f f_deg hm⟩⟩
-
 
 end AlgebraicGeometry

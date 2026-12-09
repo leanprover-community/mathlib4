@@ -391,6 +391,7 @@ end Height
 ### Lower bound for the height of the image under a polynomial map
 
 If
+
 * `p : ι' → MvPolynomial ι K` is a family of homogeneous polynomials of the same degree `N`,
 * `q : ι × ι' → MvPolynomial ι K` is a family of homogeneous polynomials of the same degree `M`,
 * `x : ι → K` is such that for all `k : ι`,

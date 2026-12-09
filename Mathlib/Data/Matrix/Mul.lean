@@ -71,6 +71,7 @@ variable [Fintype m] [Fintype n]
 /-- `dotProduct v w` is the sum of the entrywise products `v i * w i`.
 
 This is available in bundled forms as:
+
 * `dotProductBilin`
 * `dotProductEquiv`
 -/
@@ -182,7 +183,6 @@ theorem diagonal_dotProduct (i : m) : diagonal v i ⬝ᵥ w = v i * w i := by
   have : ∀ j ≠ i, diagonal v i j * w j = 0 := fun j hij => by
     simp [diagonal_apply_ne' _ hij]
   convert! Finset.sum_eq_single i (fun j _ => this j) _ using 1 <;> simp
-
 
 @[simp]
 theorem dotProduct_diagonal (i : m) : v ⬝ᵥ diagonal w i = v i * w i := by
@@ -307,6 +307,7 @@ namespace Matrix
 This is currently only defined when `m` is finite.
 
 This is available in bundled forms as:
+
 * `Matrix.addMonoidHomMulLeft`
 * `Matrix.addMonoidHomMulRight`
 -/
@@ -625,7 +626,7 @@ theorem IsStablyFiniteRing.of_injective [FunLike F R S] [RingHomClass F R S] (f 
 
 theorem RingEquiv.isStablyFiniteRing_iff [EquivLike F R S] [RingEquivClass F R S] (f : F) :
     IsStablyFiniteRing R ↔ IsStablyFiniteRing S where
-  mp _ := .of_injective _ (ofClass f).symm.injective
+  mp _ := .of_injective _ (RingEquiv.ofClass f).symm.injective
   mpr _ := .of_injective f (EquivLike.injective f)
 
 instance (priority := low) [SetLike F R] [SubsemiringClass F R] (S : F) [IsStablyFiniteRing R] :
@@ -726,6 +727,7 @@ The notation has precedence 73, which comes immediately before ` ⬝ᵥ ` for `d
 so that `A *ᵥ v ⬝ᵥ B *ᵥ w` is parsed as `(A *ᵥ v) ⬝ᵥ (B *ᵥ w)`.
 
 This is available in bundled forms as:
+
 * `Matrix.mulVec.addMonoidHomLeft`
 * `Matrix.mulVecLin`
 * `Matrix.mulVecBilin`
@@ -750,6 +752,7 @@ The notation has precedence 73, which comes immediately before ` ⬝ᵥ ` for `d
 so that `v ᵥ* A ⬝ᵥ w ᵥ* B` is parsed as `(v ᵥ* A) ⬝ᵥ (w ᵥ* B)`.
 
 This is available in bundled forms as:
+
 * `Matrix.vecMulLinear`
 * `Matrix.vecMulBilin`
 -/
@@ -1076,7 +1079,6 @@ theorem natCast_mulVec (x : ℕ) (v : m → α) : x *ᵥ v = (x : α) • v :=
 @[simp]
 theorem vecMul_natCast (x : ℕ) (v : m → α) : v ᵥ* x = MulOpposite.op (x : α) • v :=
   vecMul_diagonal_const _ _
-
 
 @[simp]
 theorem ofNat_mulVec (x : ℕ) [x.AtLeastTwo] (v : m → α) :

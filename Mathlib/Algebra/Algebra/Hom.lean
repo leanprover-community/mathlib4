@@ -74,7 +74,7 @@ instance (priority := 100) linearMapClass [AlgHomClass F R A B] : LinearMapClass
       simp only [Algebra.smul_def, map_mul, commutes, RingHom.id_apply] }
 
 /-- Turn an element of a type `F` satisfying `AlgHomClass F α β` into an actual `AlgHom`. -/
-def _root_.AlgHom.ofClass {F : Type*} [FunLike F A B] [AlgHomClass F R A B] (f : F) :
+protected def _root_.AlgHom.ofClass {F : Type*} [FunLike F A B] [AlgHomClass F R A B] (f : F) :
     A →ₐ[R] B where
   __ := (f : A →+* B)
   toFun := f
@@ -110,7 +110,7 @@ instance algHomClass : AlgHomClass (A →ₐ[R] B) R A B where
 
 @[simp] lemma _root_.AlgHomClass.linearMapOfClass_ofClass {R A B F : Type*} [CommSemiring R]
     [Semiring A] [Semiring B] [Algebra R A] [Algebra R B] [FunLike F A B] [AlgHomClass F R A B]
-    (f : F) : (ofClass f : A →ₗ[R] B) = f := rfl
+    (f : F) : (AlgHom.ofClass f : A →ₗ[R] B) = f := rfl
 
 @[deprecated (since := "2026-09-08")] alias
 _root_.AlgHomClass.toLinearMap_toAlgHom := AlgHomClass.linearMapOfClass_ofClass
@@ -123,7 +123,7 @@ initialize_simps_projections AlgHom (toFun → apply)
 
 @[simp]
 protected theorem coe_ofClass {F : Type*} [FunLike F A B] [AlgHomClass F R A B] (f : F) :
-    ⇑(ofClass f) = f :=
+    ⇑(AlgHom.ofClass f) = f :=
   rfl
 
 @[deprecated (since := "2026-09-08")] alias coe_coe := AlgHom.coe_ofClass
@@ -160,8 +160,6 @@ theorem mk_coe {f : A → B} (h₁ h₂ h₃ h₄ h₅ h₆) :
 theorem toRingHom_mk {f : A →+* B} (h₁ h₂) : ((⟨f, h₁, h₂⟩ : A →ₐ[R] B) : A →+* B) = f :=
   rfl
 
-@[deprecated (since := "2026-05-05")] alias coe_ringHom_mk := toRingHom_mk
-
 -- make the coercion the simp-normal form
 @[simp]
 theorem toRingHom_eq_coe (f : A →ₐ[R] B) : f.toRingHom = f :=
@@ -197,8 +195,6 @@ theorem coe_fn_inj {φ₁ φ₂ : A →ₐ[R] B} : (φ₁ : A → B) = φ₂ ↔
 
 theorem toRingHom_injective : Function.Injective ((↑) : (A →ₐ[R] B) → A →+* B) := fun φ₁ φ₂ H =>
   coe_fn_injective <| show ((φ₁ : A →+* B) : A → B) = ((φ₂ : A →+* B) : A → B) from congr_arg _ H
-
-@[deprecated (since := "2026-05-05")] alias coe_ringHom_injective := toRingHom_injective
 
 theorem toMonoidHom_injective : Function.Injective ((↑) : (A →ₐ[R] B) → A →* B) :=
   RingHom.toMonoidHom_injective.comp toRingHom_injective

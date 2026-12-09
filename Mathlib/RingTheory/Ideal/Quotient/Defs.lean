@@ -28,7 +28,6 @@ See `RingCon.Quotient` for quotients of (possibly non-commutative) semirings.
 
 @[expose] public section
 
-
 universe u v w
 
 namespace Ideal
@@ -86,6 +85,9 @@ def mk : R →+* R ⧸ I where
   map_one' := rfl
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
+
+@[norm_cast]
+theorem coe_mk : ⇑(Quotient.mk I) = Submodule.Quotient.mk := rfl
 
 instance : Coe R (R ⧸ I) :=
   ⟨Ideal.Quotient.mk I⟩

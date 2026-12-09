@@ -15,6 +15,7 @@ import Mathlib.Geometry.Manifold.Notation
 # Differentiability of specific functions
 
 In this file, we establish differentiability results for
+
 - continuous linear maps and continuous linear equivalences
 - the identity
 - constant functions
@@ -167,7 +168,6 @@ end id
 section Const
 
 /-! #### Constants -/
-
 
 variable {c : M'}
 
@@ -442,7 +442,6 @@ theorem mdifferentiable_prod_module_iff (f : M → F₁ × F₂) :
   exact mdifferentiable_prod_iff f
 
 end prod_module
-
 
 section prodMap
 
