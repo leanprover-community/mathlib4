@@ -289,7 +289,7 @@ lemma map_eq_top_of_not_subset {I : Ideal R} (hle : ¬ (I : Set R) ⊆ Mᶜ) :
   · exact IsLocalization.map_units _ (⟨y, hny⟩ : M)
 
 /--
-Consider the following commutative diagram of ring maps, with both vertical map being localization
+Consider the following commutative diagram of ring maps, with both vertical maps being localizations
 ```
 A  → B
 ↓    ↓
@@ -305,9 +305,8 @@ theorem under_map_eq_map_under {A Aₘ B Bₘ : Type*} [CommSemiring A] [CommSem
     (I.map (algebraMap B Bₘ)).under Aₘ = (I.under A).map (algebraMap A Aₘ) := by
   ext x
   obtain ⟨⟨y, z⟩, rfl⟩ := IsLocalization.mk'_surjective M x
-  simp_rw [Ideal.mem_comap, algebraMap_mk' B Aₘ Bₘ, mk'_mem_map_algebraMap_iff,
-    Algebra.algebraMapSubmonoid, Submonoid.mem_map, Ideal.mem_comap]
-  grind
+  simp_rw [Ideal.mem_comap, algebraMap_mk' B Aₘ Bₘ, mk'_mem_map_algebraMap_iff]
+  simp [Algebra.algebraMapSubmonoid]
 
 end CommSemiring
 
