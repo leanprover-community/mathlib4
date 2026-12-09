@@ -148,7 +148,7 @@ theorem join₂_comp_map (f : R →+* MvPolynomial σ S) : join₂.comp (map f) 
   RingHom.ext <| join₂_map _
 
 @[simp]
-theorem aeval_id_rename (f : σ → MvPolynomial τ R) (p : MvPolynomial σ R) :
+theorem aeval_id_rename [Algebra R S] (f : σ → MvPolynomial τ S) (p : MvPolynomial σ R) :
     aeval id (rename f p) = aeval f p := by rw [aeval_rename, Function.id_comp]
 
 @[deprecated aeval_id_rename +typeChanged (since := "2026-09-02")]
@@ -188,19 +188,22 @@ theorem bind₂_bind₂ (f : R →+* MvPolynomial σ S) (g : S →+* MvPolynomia
     (φ : MvPolynomial σ R) : (bind₂ g) (bind₂ f φ) = bind₂ ((bind₂ g).comp f) φ :=
   congr($(bind₂_comp_bind₂ f g) φ)
 
-theorem rename_comp_aeval {υ : Type*} (f : σ → MvPolynomial τ R) (g : τ → υ) :
-    (rename g).comp (aeval f) = aeval fun i => rename g <| f i := by
+theorem rename_aeval [Algebra R S] {υ : Type*}
+    (f : σ → MvPolynomial τ S) (g : τ → υ) (φ : MvPolynomial σ R) :
+    rename g (aeval f φ) = aeval (fun i => rename g <| f i) φ := by
+  rw [← AlgHom.restrictScalars_apply R (rename g), ← AlgHom.comp_apply]
+  refine DFunLike.congr_fun ?_ φ
   ext1 i
   simp
+
+theorem rename_comp_aeval {υ : Type*} (f : σ → MvPolynomial τ R) (g : τ → υ) :
+    (rename g).comp (aeval f) = aeval fun i => rename g <| f i :=
+  DFunLike.ext _ _ (rename_aeval f g)
 
 @[deprecated rename_comp_aeval +typeChanged (since := "2026-09-02")]
 theorem rename_comp_bind₁ {υ : Type*} (f : σ → MvPolynomial τ R) (g : τ → υ) :
     (rename g).comp (bind₁ f) = bind₁ fun i => rename g <| f i :=
   rename_comp_aeval f g
-
-theorem rename_aeval {υ : Type*} (f : σ → MvPolynomial τ R) (g : τ → υ) (φ : MvPolynomial σ R) :
-    rename g (aeval f φ) = aeval (fun i => rename g <| f i) φ := by
-  rw [← rename_comp_aeval, AlgHom.comp_apply]
 
 @[deprecated rename_aeval +typeChanged (since := "2026-09-02")]
 theorem rename_bind₁ {υ : Type*} (f : σ → MvPolynomial τ R) (g : τ → υ) (φ : MvPolynomial σ R) :
@@ -306,11 +309,11 @@ theorem bind₂_monomial_one (f : R →+* MvPolynomial σ S) (d : σ →₀ ℕ)
 
 section
 
-theorem vars_aeval [DecidableEq τ] (f : σ → MvPolynomial τ R) (φ : MvPolynomial σ R) :
+theorem vars_aeval [Algebra R S] [DecidableEq τ] (f : σ → MvPolynomial τ S) (φ : MvPolynomial σ R) :
     (aeval f φ).vars ⊆ φ.vars.biUnion fun i => (f i).vars := by
   obtain ⟨p, hp⟩ := exists_rename_coe_vars_eq φ
   choose cf hcf using fun x : φ.vars => exists_rename_coe_vars_eq (f x)
-  let df (x : φ.vars) : MvPolynomial (φ.vars.biUnion fun i => (f i).vars) R :=
+  let df (x : φ.vars) : MvPolynomial (φ.vars.biUnion fun i => (f i).vars) S :=
     (cf x).rename (fun i => ⟨i.val, Finset.subset_biUnion_of_mem _ x.property i.property⟩)
   have hdf (x : φ.vars) : rename (↑) (df x) = f x := by
     unfold df
@@ -326,7 +329,7 @@ theorem vars_bind₁ [DecidableEq τ] (f : σ → MvPolynomial τ R) (φ : MvPol
 
 end
 
-theorem mem_vars_aeval (f : σ → MvPolynomial τ R) (φ : MvPolynomial σ R) {j : τ}
+theorem mem_vars_aeval [Algebra R S] (f : σ → MvPolynomial τ S) (φ : MvPolynomial σ R) {j : τ}
     (h : j ∈ (aeval f φ).vars) : ∃ i : σ, i ∈ φ.vars ∧ j ∈ (f i).vars := by
   classical
   simpa only [exists_prop, Finset.mem_biUnion, mem_support_iff, Ne] using vars_aeval f φ h
