@@ -69,18 +69,12 @@ theorem iteratedDerivWithin_congr (hfg : Set.EqOn f g s) :
   fun _ hx ↦ hfg.eventuallyEq_nhdsWithin.iteratedDerivWithin_eq (hfg hx)
 
 include h hx in
+@[to_fun iteratedDerivWithin_fun_add]
 theorem iteratedDerivWithin_add
     (hf : ContDiffWithinAt 𝕜 n f s x) (hg : ContDiffWithinAt 𝕜 n g s x) :
     iteratedDerivWithin n (f + g) s x =
       iteratedDerivWithin n f s x + iteratedDerivWithin n g s x := by
   simp_rw [iteratedDerivWithin, iteratedFDerivWithin_add_apply hf hg h hx, add_apply]
-
-include h hx in
-theorem iteratedDerivWithin_fun_add
-    (hf : ContDiffWithinAt 𝕜 n f s x) (hg : ContDiffWithinAt 𝕜 n g s x) :
-    iteratedDerivWithin n (fun z ↦ f z + g z) s x =
-      iteratedDerivWithin n f s x + iteratedDerivWithin n g s x := by
-  simpa using! iteratedDerivWithin_add hx h hf hg
 
 theorem iteratedDerivWithin_const_add (hn : 0 < n) (c : F) :
     iteratedDerivWithin n (fun z => c + f z) s x = iteratedDerivWithin n f s x := by
@@ -98,14 +92,10 @@ theorem iteratedDerivWithin_const_sub (hn : 0 < n) (c : F) :
   exact derivWithin_const_sub _
 
 include h hx in
+@[to_fun iteratedDerivWithin_fun_const_smul]
 theorem iteratedDerivWithin_const_smul (c : R) (hf : ContDiffWithinAt 𝕜 n f s x) :
     iteratedDerivWithin n (c • f) s x = c • iteratedDerivWithin n f s x := by
   simp [iteratedDerivWithin, iteratedFDerivWithin_const_smul_apply hf h hx]
-
-include h hx in
-theorem iteratedDerivWithin_fun_const_smul (c : R) (hf : ContDiffWithinAt 𝕜 n f s x) :
-    iteratedDerivWithin n (fun w ↦ c • f w) s x = c • iteratedDerivWithin n f s x :=
-  iteratedDerivWithin_const_smul hx h c hf
 
 /-- A variant of `iteratedDerivWithin_const_smul` without differentiability assumption when
 the scalar multiplication is by division ring elements. -/
@@ -158,7 +148,7 @@ theorem iteratedDerivWithin_mul_const_field (f : 𝕜 → 𝕜') (d : 𝕜') :
 
 variable (f) in
 omit h hx in
-@[simp]
+@[to_fun iteratedDerivWithin_fun_neg, simp]
 theorem iteratedDerivWithin_neg :
     iteratedDerivWithin n (-f) s x = -iteratedDerivWithin n f s x := by
   induction n generalizing x with
@@ -168,11 +158,6 @@ theorem iteratedDerivWithin_neg :
     rw [← derivWithin.neg]
     congr with y
     exact IH
-
-variable (f) in
-theorem iteratedDerivWithin_fun_neg :
-    iteratedDerivWithin n (fun z => -f z) s x = -iteratedDerivWithin n f s x :=
-  iteratedDerivWithin_neg f
 
 include h hx
 
@@ -319,16 +304,10 @@ theorem iteratedDeriv_const_sub (hn : 0 < n) (c : F) :
     iteratedDeriv n (fun z => c - f z) x = iteratedDeriv n (-f) x := by
   simpa only [← iteratedDerivWithin_univ] using! iteratedDerivWithin_const_sub hn c
 
-@[simp]
-lemma iteratedDeriv_fun_neg (n : ℕ) (f : 𝕜 → F) (a : 𝕜) :
-    iteratedDeriv n (fun x ↦ -(f x)) a = -(iteratedDeriv n f a) := by
-  simpa only [← iteratedDerivWithin_univ] using! iteratedDerivWithin_neg f
-
-@[simp]
+@[to_fun (attr := simp) iteratedDeriv_fun_neg]
 lemma iteratedDeriv_neg (n : ℕ) (f : 𝕜 → F) (a : 𝕜) :
     iteratedDeriv n (-f) a = -(iteratedDeriv n f a) := by
   simpa only [← iteratedDerivWithin_univ] using iteratedDerivWithin_neg f
-attribute [simp] iteratedDeriv_fun_neg
 
 @[to_fun iteratedDeriv_fun_sub]
 lemma iteratedDeriv_sub (hf : ContDiffAt 𝕜 n f x) (hg : ContDiffAt 𝕜 n g x) :
@@ -345,19 +324,11 @@ theorem iteratedDeriv_const_smul {n : ℕ} {f : 𝕜 → F} (h : ContDiffAt 𝕜
 
 /-- A variant of `iteratedDeriv_const_smul` without differentiability assumption when
 the scalar multiplication is by division ring elements. -/
-@[simp]
+@[to_fun (attr := simp) iteratedDeriv_fun_const_smul_field]
 theorem iteratedDeriv_const_smul_field {n : ℕ} (c : 𝕝) (f : 𝕜 → F) :
     iteratedDeriv n (c • f) x = c • iteratedDeriv n f x := by
   simpa only [iteratedDerivWithin_univ] using
     iteratedDerivWithin_const_smul_field (s := Set.univ) c f
-
-/-- A variant of `iteratedDeriv_fun_const_smul` without differentiability assumption when
-the scalar multiplication is by division ring elements. -/
-@[simp]
-theorem iteratedDeriv_fun_const_smul_field {n : ℕ} (c : 𝕝) (f : 𝕜 → F) :
-    iteratedDeriv n (c • f ·) x = c • iteratedDeriv n f x := by
-  simpa only [iteratedDerivWithin_univ] using
-    iteratedDerivWithin_fun_const_smul_field (s := Set.univ) c f
 
 theorem iteratedDeriv_smul_const {f : 𝕜 → 𝔸} (hf : ContDiffAt 𝕜 n f x) (v : F) :
     iteratedDeriv n (fun y ↦ f y • v) x = iteratedDeriv n f x • v := by
@@ -487,6 +458,7 @@ section sums
 open Finset
 variable {ι : Type*} {n : ℕ} {x : 𝕜} {f : ι → 𝕜 → F} {I : Finset ι}
 
+@[to_fun iteratedDerivWithin_fun_sum]
 lemma iteratedDerivWithin_sum {s : Set 𝕜} (hx : x ∈ s) (hs : UniqueDiffOn 𝕜 s)
     (hf : ∀ i ∈ I, ContDiffWithinAt 𝕜 n (f i) s x) :
     iteratedDerivWithin n (∑ i ∈ I, f i) s x =
@@ -499,17 +471,9 @@ lemma iteratedDerivWithin_sum {s : Set 𝕜} (hx : x ∈ s) (hs : UniqueDiffOn �
     simp only [sum_insert hi, sum_fn] at IH ⊢
     rw [iteratedDerivWithin_add hx hs hf.1 (.sum hf.2), IH hf.2]
 
-lemma iteratedDerivWithin_fun_sum {s : Set 𝕜} (hx : x ∈ s) (hs : UniqueDiffOn 𝕜 s)
-    (hf : ∀ i ∈ I, ContDiffWithinAt 𝕜 n (f i) s x) :
-    iteratedDerivWithin n (∑ i ∈ I, f i ·) s x = ∑ i ∈ I, iteratedDerivWithin n (f i) s x := by
-  simpa [sum_fn] using iteratedDerivWithin_sum hx hs hf
-
+@[to_fun iteratedDeriv_fun_sum]
 lemma iteratedDeriv_sum (hf : ∀ i ∈ I, ContDiffAt 𝕜 n (f i) x) :
     iteratedDeriv n (∑ i ∈ I, f i) x = ∑ i ∈ I, iteratedDeriv n (f i) x := by
   simpa using iteratedDerivWithin_sum (Set.mem_univ x) uniqueDiffOn_univ hf
-
-lemma iteratedDeriv_fun_sum (hf : ∀ i ∈ I, ContDiffAt 𝕜 n (f i) x) :
-    iteratedDeriv n (fun z ↦ ∑ i ∈ I, f i z) x = ∑ i ∈ I, iteratedDeriv n (f i) x := by
-  simpa [sum_fn] using iteratedDeriv_sum hf
 
 end sums
