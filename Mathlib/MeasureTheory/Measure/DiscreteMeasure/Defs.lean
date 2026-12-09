@@ -33,7 +33,10 @@ A discrete measure is a sum of weighted Dirac measures.
 
 `IsDiscreteMeasure` neither implies `SFinite μ` nor `MeasurableSingletonClass`. Results that need
 these properties assume them separately, typically as
-`[SFinite μ] [MeasurableSingletonClass (NullMeasurableSpace α μ)]`.
+`[SFinite μ] [MeasurableSingletonClass (NullMeasurableSpace α μ)]`. The condition
+`MeasurableSingletonClass (NullMeasurableSpace α μ)` holds if `MeasurableSingletonClass α` does
+(`NullMeasurableSet.instMeasurableSingletonClass`). It means that every point of positive mass is a
+measurable set (`NullMeasurableSet.measurableSet_singleton_of_measure_ne_zero`).
 
 ## Tags
 
@@ -66,6 +69,15 @@ lemma discreteMeasure_apply₀ {p : ι → ℝ≥0∞} {x : ι → α} {s : Set 
 lemma discreteMeasure_apply [Countable ι] (p : ι → ℝ≥0∞) (x : ι → α) (s : Set α) :
     discreteMeasure p x s = ∑' i, p i * dirac (x i) s := by
   simp [discreteMeasure, sum_apply_of_countable]
+
+lemma smul_dirac_le_discreteMeasure (p : ι → ℝ≥0∞) (x : ι → α) (i : ι) :
+    p i • dirac (x i) ≤ discreteMeasure p x :=
+  le_sum (fun i ↦ p i • dirac (x i)) i
+
+/-- The weight of a point is at most the mass of the point. -/
+lemma le_discreteMeasure_apply_singleton (p : ι → ℝ≥0∞) (x : ι → α) (i : ι) :
+    p i ≤ discreteMeasure p x {x i} := by
+  simpa using Measure.le_iff'.1 (smul_dirac_le_discreteMeasure p x i) {x i}
 
 lemma dirac_absolutelyContinuous_discreteMeasure {p : ι → ℝ≥0∞} (x : ι → α) {i : ι}
     (hi : p i ≠ 0) : dirac (x i) ≪ discreteMeasure p x :=
