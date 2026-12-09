@@ -5,7 +5,7 @@ Authors: Peter Pfaffelhuber
 -/
 module
 
-public import Mathlib.MeasureTheory.Measure.DiscreteMeasure
+public import Mathlib.MeasureTheory.Measure.DiscreteMeasure.Countable
 
 /-!
 # `map` and `bind` of discrete measures

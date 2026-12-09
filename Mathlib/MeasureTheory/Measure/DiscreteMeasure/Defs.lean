@@ -5,7 +5,7 @@ Authors: Peter Pfaffelhuber
 -/
 module
 
-public import Mathlib.MeasureTheory.Measure.WithDensity
+public import Mathlib.MeasureTheory.Measure.Dirac.Basic
 
 /-!
 # Discrete measures
@@ -22,16 +22,11 @@ A discrete measure is a sum of weighted Dirac measures.
 * API for `discreteMeasure` and `IsDiscreteMeasure`: these are closed under `•`
   (`discreteMeasure_smul`, `isDiscreteMeasure_smul`), `+` (`discreteMeasure_add`,
   `isDiscreteMeasure_add`), `sum` and `tsum` (`discreteMeasure_tsum`, `sum_discreteMeasure`,
-  `isDiscreteMeasure_sum`) and `join` (`join_discreteMeasure`, `isDiscreteMeasure_join`).
+  `isDiscreteMeasure_sum`).
 * `discreteMeasure_iUnion`, `IsDiscreteMeasure.measure_iUnion`: additivity for arbitrary, not only
   countable, disjoint unions of measurable sets.
 * `IsDiscreteMeasure.isProbabilityMeasure_iff`: characterisation of probability measures among
   discrete measures, assuming `[MeasurableSingletonClass (NullMeasurableSpace α μ)]`.
-* `isDiscreteMeasure_sFinite_nullMeasurable_iff`: `[IsDiscreteMeasure μ] [SFinite μ]
-  [MeasurableSingletonClass (NullMeasurableSpace α μ)]` holds if and only if there is a countable
-  set `C` of measurable points with `μ Cᶜ = 0`. Under these assumptions, every set is
-  null measurable (`IsDiscreteMeasure.nullMeasurableSet`) and every function is a.e.-measurable
-  (`IsDiscreteMeasure.aemeasurable`).
 
 ## Implementation notes
 
@@ -152,21 +147,6 @@ lemma discreteMeasure_univ_eq_tsum {s : ι' → Set α} (hs : ∀ j, MeasurableS
     discreteMeasure p x univ = ∑' j, discreteMeasure p x (s j) := by
   rw [← hU]
   exact discreteMeasure_iUnion hs (hU ▸ .univ) hd
-
-/-- `join` of a discrete mixture of measures; no assumption is needed. -/
-lemma join_discreteMeasure (p : ι → ℝ≥0∞) (ν : ι → Measure α) :
-    join (discreteMeasure p ν) = sum fun i ↦ p i • ν i := by
-  simp [discreteMeasure, join_sum, join_smul, join_dirac]
-
-lemma lintegral_discreteMeasure
-    [MeasurableSingletonClass (NullMeasurableSpace α (discreteMeasure p x))] (f : α → ℝ≥0∞) :
-    ∫⁻ a, f a ∂discreteMeasure p x = ∑' i, p i * f (x i) := by
-  rw [discreteMeasure, lintegral_sum_measure]
-  refine tsum_congr fun i ↦ ?_
-  by_cases hi : p i = 0
-  · simp [hi]
-  rw [lintegral_smul_measure, smul_eq_mul,
-    lintegral_dirac₀ _ (aemeasurable_dirac' (measurableSet_singleton_of_discreteMeasure hi))]
 
 /-! ### Weights indexed by the points themselves
 
@@ -325,12 +305,6 @@ instance isDiscreteMeasure_of_countable [Countable α] [MeasurableSingletonClass
     (μ : Measure α) : IsDiscreteMeasure μ :=
   ⟨⟨fun a ↦ μ {a}, (sum_smul_dirac μ).symm⟩⟩
 
-/-- `join` of a discrete mixture of discrete measures is discrete. -/
-instance isDiscreteMeasure_join (p : ι → ℝ≥0∞) (ν : ι → Measure α)
-    [∀ i, IsDiscreteMeasure (ν i)] : IsDiscreteMeasure (join (discreteMeasure p ν)) := by
-  rw [join_discreteMeasure]
-  infer_instance
-
 /-- Additivity of a discrete measure holds for arbitrary, not only countable, disjoint unions of
 measurable sets. -/
 lemma IsDiscreteMeasure.measure_iUnion (μ : Measure α) [IsDiscreteMeasure μ] {s : ι → Set α}
@@ -368,123 +342,10 @@ lemma IsDiscreteMeasure.apply_eq_tsum {s : Set α} (hs : MeasurableSet s) :
     μ s = ∑' a, s.indicator (fun a ↦ μ {a}) a :=
   apply_eq_tsum₀ hs.nullMeasurableSet
 
-lemma IsDiscreteMeasure.lintegral_eq_tsum (f : α → ℝ≥0∞) :
-    ∫⁻ a, f a ∂μ = ∑' a, μ {a} * f a := by
-  obtain ⟨p, rfl⟩ := IsDiscreteMeasure.exists_eq μ
-  rw [lintegral_discreteMeasure]
-  simp
-
 lemma IsDiscreteMeasure.isProbabilityMeasure_iff : IsProbabilityMeasure μ ↔ ∑' a, μ {a} = 1 := by
   rw [MeasureTheory.isProbabilityMeasure_iff, IsDiscreteMeasure.apply_eq_tsum .univ]
   simp
 
 end MeasurableSingletonClass
-
-/-! ### Measures living on countably many measurable points -/
-
-section Countable
-
-variable {β : Type*} [MeasurableSpace β] {μ : Measure α} {C : Set α}
-
-lemma measurableSet_of_countable_of_singleton (hC : C.Countable)
-    (hCm : ∀ c ∈ C, MeasurableSet ({c} : Set α)) : MeasurableSet C := by
-  rw [← biUnion_of_singleton C]
-  exact .biUnion hC hCm
-
-variable (hC : C.Countable) (hCm : ∀ c ∈ C, MeasurableSet ({c} : Set α)) (hμ : μ Cᶜ = 0)
-include hC hCm hμ
-
-lemma aemeasurable_of_countable (f : α → β) : AEMeasurable f μ := by
-  have : Countable C := hC.to_subtype
-  have : MeasurableSingletonClass C := ⟨fun c ↦ by
-    have := (hCm c c.property).preimage (measurable_subtypeVal (p := (· ∈ C)))
-    convert this using 1
-    ext x
-    simp [Subtype.ext_iff]⟩
-  rw [← restrict_eq_self_of_ae_mem (mem_ae_iff.2 hμ)]
-  exact aemeasurable_restrict_of_measurable_subtype
-    (measurableSet_of_countable_of_singleton hC hCm) .of_discrete
-
-lemma nullMeasurableSet_of_countable (s : Set α) : NullMeasurableSet s μ := by
-  have h1 : NullMeasurableSet (s ∩ C) μ :=
-    (measurableSet_of_countable_of_singleton (hC.mono inter_subset_right)
-      fun c hc ↦ hCm c hc.2).nullMeasurableSet
-  have h2 : NullMeasurableSet (s \ C) μ :=
-    .of_null (measure_mono_null (fun a (ha : a ∈ s \ C) ↦ ha.2) hμ)
-  simpa [inter_union_sdiff] using h1.union h2
-
-lemma eq_discreteMeasure_of_countable :
-    μ = discreteMeasure (fun c : C ↦ μ {(c : α)}) Subtype.val := by
-  ext s hs
-  have hdiff : μ (s \ C) = 0 := measure_mono_null (fun a (ha : a ∈ s \ C) ↦ ha.2) hμ
-  rw [discreteMeasure_apply hs]
-  calc μ s = μ (s ∩ C) := by
-        rw [← measure_inter_add_sdiff s (measurableSet_of_countable_of_singleton hC hCm), hdiff,
-          add_zero]
-    _ = ∑' x : ↑(s ∩ C), μ {(x : α)} :=
-        (tsum_measure_preimage_singleton (f := id) (hC.mono inter_subset_right)
-          (fun y hy ↦ hCm y hy.2)).symm
-    _ = ∑' a, (s ∩ C).indicator (fun a ↦ μ {a}) a := tsum_subtype (s ∩ C) (fun a ↦ μ {a})
-    _ = ∑' c : C, s.indicator (fun a ↦ μ {a}) c := by
-        rw [tsum_subtype C, indicator_indicator, inter_comm]
-    _ = _ := tsum_congr fun c ↦ by by_cases h : (c : α) ∈ s <;> simp [h, dirac_apply' _ hs]
-
-lemma isDiscreteMeasure_of_measure_compl_eq_zero : IsDiscreteMeasure μ := by
-  rw [eq_discreteMeasure_of_countable hC hCm hμ]
-  infer_instance
-
-lemma sFinite_of_countable : SFinite μ := by
-  have : Countable C := hC.to_subtype
-  rw [eq_discreteMeasure_of_countable hC hCm hμ, discreteMeasure]
-  infer_instance
-
-lemma measurableSingletonClass_nullMeasurableSpace_of_countable :
-    MeasurableSingletonClass (NullMeasurableSpace α μ) :=
-  ⟨fun a ↦ nullMeasurableSet_of_countable hC hCm hμ {a}⟩
-
-end Countable
-
-/-! ### Discrete s-finite measures with null measurable points -/
-
-section SFinite
-
-variable {β : Type*} [MeasurableSpace β] (μ : Measure α) [IsDiscreteMeasure μ] [SFinite μ]
-  [MeasurableSingletonClass (NullMeasurableSpace α μ)]
-
-/-- A discrete, s-finite measure whose points of positive mass are measurable lives on countably
-many measurable points. -/
-lemma IsDiscreteMeasure.exists_countable :
-    ∃ C : Set α, C.Countable ∧ (∀ c ∈ C, MeasurableSet ({c} : Set α)) ∧ μ Cᶜ = 0 := by
-  have hnm (a : α) : NullMeasurableSet ({a} : Set α) μ :=
-    measurableSet_singleton (α := NullMeasurableSpace α μ) a
-  set C := {a | 0 < μ {a}}
-  have hC : C.Countable :=
-    countable_meas_pos_of_disjoint_iUnion₀ (As := fun a : α ↦ ({a} : Set α)) hnm
-      (fun a b hab ↦ (disjoint_singleton.2 hab).aedisjoint)
-  have hCm : ∀ c ∈ C, MeasurableSet ({c} : Set α) := fun c hc ↦
-    (hnm c).measurableSet_singleton_of_measure_ne_zero (ne_of_gt hc)
-  have hCmeas := measurableSet_of_countable_of_singleton hC hCm
-  have hμ : μ Cᶜ = 0 := by simp [IsDiscreteMeasure.apply_eq_tsum hCmeas.compl, C, indicator_apply]
-  exact ⟨C, hC, hCm, hμ⟩
-
-lemma IsDiscreteMeasure.nullMeasurableSet (s : Set α) : NullMeasurableSet s μ :=
-  have ⟨_, hC, hCm, hμ⟩ := IsDiscreteMeasure.exists_countable μ
-  nullMeasurableSet_of_countable hC hCm hμ s
-
-lemma IsDiscreteMeasure.aemeasurable (f : α → β) : AEMeasurable f μ :=
-  have ⟨_, hC, hCm, hμ⟩ := IsDiscreteMeasure.exists_countable μ
-  aemeasurable_of_countable hC hCm hμ f
-
-end SFinite
-
-lemma isDiscreteMeasure_sFinite_nullMeasurable_iff (μ : Measure α) :
-    (IsDiscreteMeasure μ ∧ SFinite μ ∧ MeasurableSingletonClass (NullMeasurableSpace α μ)) ↔
-      ∃ C : Set α, C.Countable ∧ (∀ c ∈ C, MeasurableSet ({c} : Set α)) ∧ μ Cᶜ = 0 := by
-  constructor
-  · rintro ⟨_, _, _⟩
-    exact IsDiscreteMeasure.exists_countable μ
-  · rintro ⟨C, hC, hCm, hμ⟩
-    exact ⟨isDiscreteMeasure_of_measure_compl_eq_zero hC hCm hμ, sFinite_of_countable hC hCm hμ,
-      measurableSingletonClass_nullMeasurableSpace_of_countable hC hCm hμ⟩
 
 end MeasureTheory
