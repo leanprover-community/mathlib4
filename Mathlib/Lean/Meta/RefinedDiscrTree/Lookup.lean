@@ -13,6 +13,7 @@ public import Mathlib.Lean.Meta.RefinedDiscrTree.Encode
 This file defines the matching procedure for the `RefinedDiscrTree`.
 
 The main definitions are
+
 * The structure `MatchResult`, which contains the match results, ordered by matching score.
 * The (private) function `evalNode` which evaluates a node of the `RefinedDiscrTree`
 * The (private) function `getMatchLoop`, which is the main function that computes the matches.
@@ -27,7 +28,6 @@ expression to be assigned.
 We use a simple unification algorithm. For all star/metavariable patterns in the
 `RefinedDiscrTree` (and in the target if `unify == true`), we store the assignment,
 and when it is attempted to be assigned again, we check that it is the same assignment.
-
 -/
 
 public section
@@ -119,7 +119,6 @@ private def evalNode (trie : TrieIndex) : TreeM α (Trie α) := do
   setTrie trie node
   return node
 
-
 /--
 A match result contains the results from matching a term against
 patterns in the discrimination tree.
@@ -168,7 +167,6 @@ private structure PartialMatch where
   We use a `List Key`, in the reverse order. -/
   treeStars : Std.HashMap Nat (List Key) := {}
   deriving Inhabited
-
 
 /--
 Add to the `todo` stack all matches that result from a `.star` in the query expression.
@@ -332,6 +330,7 @@ private def matchTreeRootStar (root : Std.HashMap Key TrieIndex) : TreeM α (Mat
 
 /--
 Find values that match `e` in `d`.
+
 * If `unify == true` then metavariables in `e` can be assigned.
 * If `matchRootStar == true` then we allow metavariables at the root to unify.
   Set this to `false` to avoid getting excessively many results.

@@ -5,8 +5,11 @@ Authors: Anne Baanen, Kexing Ying, Eric Wieser
 -/
 module
 
-public import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Quadratic forms over an algebraically closed field
@@ -18,7 +21,6 @@ TODO: generalize `QuadraticForm.isometryEquivSumSquares` to quadratically closed
 -/
 
 public section
-
 
 open QuadraticMap
 namespace QuadraticForm

@@ -19,12 +19,9 @@ bounded bilinear maps.
 
 public section
 
-
 open Asymptotics
 
 open scoped Topology
-
-noncomputable section
 
 section
 

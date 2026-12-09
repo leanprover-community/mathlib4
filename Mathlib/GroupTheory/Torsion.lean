@@ -33,7 +33,7 @@ the group theory library.
 
 periodic group, aperiodic group, torsion subgroup, torsion abelian group
 
-## Future work
+## TODO
 
 * generalize to π-torsion(-free) groups for a set of primes π
 * free, free solvable and free abelian groups are torsion free
@@ -42,7 +42,6 @@ periodic group, aperiodic group, torsion subgroup, torsion abelian group
 -/
 
 @[expose] public section
-
 
 variable {G H : Type*}
 
@@ -235,6 +234,11 @@ def torsion : Submonoid G where
 @[to_additive]
 theorem mem_torsion (g : G) : g ∈ torsion G ↔ IsOfFinOrder g := Iff.rfl
 
+variable {G} in
+@[to_additive]
+theorem isOfFinOrder_coe_torsion (g : torsion G) : IsOfFinOrder (g : G) :=
+  g.prop
+
 @[to_additive]
 lemma torsion_prod : torsion (G × H) = (torsion G).prod (torsion H) := by
   simp [Submonoid.ext_iff, Submonoid.mem_prod, mem_torsion, IsOfFinOrder.prod_iff]
@@ -388,12 +392,16 @@ variable {G}
 theorem mem_torsion (g : G) : g ∈ torsion G ↔ IsOfFinOrder g := Iff.rfl
 
 @[to_additive]
+theorem isOfFinOrder_coe_torsion (g : torsion G) : IsOfFinOrder (g : G) :=
+  g.prop
+
+@[to_additive]
 lemma torsion_eq_top_iff : torsion G = ⊤ ↔ IsMulTorsion G :=
   (torsion G).eq_top_iff'
 
 @[to_additive]
 lemma isMulTorsionFree_iff_torsion_eq_bot : IsMulTorsionFree G ↔ CommGroup.torsion G = ⊥ := by
-  rw [isMulTorsionFree_iff_not_isOfFinOrder, eq_bot_iff, IsConcreteLE.le_iff]
+  rw [isMulTorsionFree_iff_not_isOfFinOrder, eq_bot_iff, le_iff_mem_imp_mem]
   simp [not_imp_not, CommGroup.mem_torsion]
 
 @[to_additive]
@@ -511,11 +519,13 @@ end CommGroup
 
 open CommGroup (torsion)
 
-/-- Quotienting a group by its torsion subgroup yields a torsion-free group. -/
+/-- Quotienting a group by its torsion subgroup yields a group with unique roots. In particular,
+it is torsion-free. -/
 @[to_additive
-/-- Quotienting an additive group by its torsion additive subgroup yields a torsion-free additive
-group. -/]
-instance _root_.QuotientGroup.instIsMulTorsionFree : IsMulTorsionFree <| G ⧸ torsion G := by
+/-- Quotienting an additive group by its torsion additive subgroup yields an additive group with
+unique divisibility. In particular, it is torsion-free. -/]
+instance _root_.QuotientGroup.instHasUniqueRoots : HasUniqueRoots <| G ⧸ torsion G := by
+  suffices IsMulTorsionFree (G ⧸ torsion G) from IsMulTorsionFree.hasUniqueRoots
   refine .of_not_isOfFinOrder fun g hne hfin ↦ hne ?_
   obtain ⟨g⟩ := g
   obtain ⟨m, mpos, hm⟩ := hfin.exists_pow_eq_one

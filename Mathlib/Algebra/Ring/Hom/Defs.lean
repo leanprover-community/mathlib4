@@ -346,6 +346,11 @@ variable {_ : NonAssocSemiring α} {_ : NonAssocSemiring β} [RingHomClass F α 
 
 /-- Turn an element of a type `F` satisfying `RingHomClass F α β` into an actual
 `RingHom`. This is declared as the default coercion from `F` to `α →+* β`. -/
+/- TODO: We are currently explicitly using `RingHomClass.toRingHom` instead of the coercion notation
+in a few places because the later requires double annotations of the form
+`((f : α →ₐ[R] β) : α →+* β)`. When changing the coercion to use `Foo.toRingHom`, these have to be
+fixed as well.
+-/
 @[coe]
 def RingHomClass.toRingHom (f : F) : α →+* β :=
   { (f : α →* β), (f : α →+ β) with }
@@ -405,7 +410,7 @@ attribute [coe] RingHom.toMonoidWithZeroHom
 instance : Coe (α →+* β) (α →*₀ β) :=
   ⟨RingHom.toMonoidWithZeroHom⟩
 
-@[simp]
+@[simp, nolint simpNF] -- `nolint` needed while we have `toMonoidHom_eq_coe`
 theorem coe_toMonoidWithZeroHom (f : α →+* β) : ⇑(f : α →*₀ β) = f := rfl
 
 @[deprecated (since := "2026-09-15")] alias toMonoidWithZeroHom_eq_coe := coe_toMonoidWithZeroHom
@@ -418,6 +423,9 @@ instance coeToMonoidHom : Coe (α →+* β) (α →* β) :=
 @[simp]
 theorem toMonoidHom_eq_coe (f : α →+* β) : f.toMonoidHom = f :=
   rfl
+
+@[simp]
+protected theorem coe_toMonoidHom (f : α →+* β) : ⇑f.toMonoidHom = f := rfl
 
 @[simp]
 theorem toMonoidHom_mk (f : α →* β) (h₁ h₂) : ((⟨f, h₁, h₂⟩ : α →+* β) : α →* β) = f :=

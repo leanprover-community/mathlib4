@@ -5,10 +5,11 @@ Authors: Paul van Wamelen
 -/
 module
 
-import Mathlib.Data.Int.NatPrime
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.RingTheory.Int.Basic
 public import Mathlib.Tactic.Field
+
+import Mathlib.Data.Int.NatPrime
 
 /-!
 # Pythagorean Triples
@@ -84,6 +85,7 @@ theorem mul_iff (k : ℤ) (hk : k ≠ 0) :
 
 /-- A Pythagorean triple `x, y, z` is “classified” if there exist integers `k, m, n` such that
 either
+
 * `x = k * (m ^ 2 - n ^ 2)` and `y = k * (2 * m * n)`, or
 * `x = k * (2 * m * n)` and `y = k * (m ^ 2 - n ^ 2)`. -/
 @[nolint unusedArguments]
@@ -95,6 +97,7 @@ def IsClassified (_ : PythagoreanTriple x y z) :=
 
 /-- A primitive Pythagorean triple `x, y, z` is a Pythagorean triple with `x` and `y` coprime.
 Such a triple is “primitively classified” if there exist coprime integers `m, n` such that either
+
 * `x = m ^ 2 - n ^ 2` and `y = 2 * m * n`, or
 * `x = 2 * m * n` and `y = m ^ 2 - n ^ 2`.
 -/
@@ -233,7 +236,6 @@ section circleEquivGen
 
 For the classification of Pythagorean triples, we will use a parametrization of the unit circle.
 -/
-
 
 variable {K : Type*} [Field K]
 
@@ -409,7 +411,7 @@ theorem isPrimitiveClassified_aux (hc : x.gcd y = 1) (hzpos : 0 < z) {m n : ℤ}
   apply And.intro _ (And.intro co pp)
   right
   refine ⟨?_, h2.left⟩
-  rw [← Rat.intCast_inj, ← div_left_inj' (mt Rat.intCast_inj.mp hz), hv2, h2.right]
+  rw [← Rat.intCast_inj, ← div_left_inj₀ (mt Rat.intCast_inj.mp hz), hv2, h2.right]
   norm_cast
 
 theorem isPrimitiveClassified_of_coprime_of_odd_of_pos (hc : Int.gcd x y = 1) (hyo : y % 2 = 1)
@@ -543,10 +545,10 @@ theorem coprime_classification :
         ring
       simpa using eq_or_eq_neg_of_sq_eq_sq _ _ this
   · delta PythagoreanTriple
-    rintro ⟨m, n, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩, rfl | rfl, co, pp⟩ <;>
+    rintro ⟨m, n, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩, rfl | rfl, co, pp⟩ <;> refine ⟨by ring, ?_⟩ <;>
       first
-      | constructor; ring; exact coprime_sq_sub_mul co pp
-      | constructor; ring; rw [Int.gcd_comm]; exact coprime_sq_sub_mul co pp
+      | exact coprime_sq_sub_mul co pp
+      | rw [Int.gcd_comm]; exact coprime_sq_sub_mul co pp
 
 /-- By assuming `x` is odd and `z` is positive we get a slightly more precise classification of
 the Pythagorean triple `x ^ 2 + y ^ 2 = z ^ 2`. -/

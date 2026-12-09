@@ -29,7 +29,6 @@ Given a fully faithful cover-dense functor `G : C ⥤ (D, K)` between small site
 * [Elephant]: *Sketches of an Elephant*, P. T. Johnstone: C2.2.
 * https://ncatlab.org/nlab/show/dense+sub-site
 * https://ncatlab.org/nlab/show/comparison+lemma
-
 -/
 
 @[expose] public section
@@ -101,9 +100,6 @@ theorem coverPreserving_restrictedTopology : CoverPreserving (G.restrictedTopolo
       refine ⟨Z', g' ≫ g, i', hg, ?_⟩
       simp
 
-@[deprecated (since := "2026-05-28")]
-alias inducedTopology_coverPreserving := coverPreserving_restrictedTopology
-
 variable {G K} in
 /-- If a functor `G : C ⥤ (D, K)` is locally fully faithful and locally dense, `S` is
 a covering in the restricted topology on `C` if its image generates a `K`-cover. -/
@@ -112,9 +108,6 @@ lemma mem_restrictedTopology_iff {X : C} {S : Sieve X} :
     S ∈ G.restrictedTopology K X ↔ S.functorPushforward G ∈ K (G.obj X) :=
   ⟨fun hS ↦ (G.coverPreserving_restrictedTopology K).cover_preserve hS,
     G.mem_restrictedTopology_of_functorPushforward_mem⟩
-
-@[deprecated (since := "2026-05-28")]
-alias mem_inducedTopology_sieves_iff := mem_restrictedTopology_iff
 
 /-- `G` is cover-lifting w.r.t. the induced topology. -/
 instance : G.IsCocontinuous (G.restrictedTopology K) K where
@@ -134,6 +127,7 @@ instance (priority := 900) [G.IsCoverDense K] : G.IsDenseSubsite (G.inducedTopol
   rw [← restrictedTopology_eq_inducedTopology]
   infer_instance
 
+omit [G.LocallyCoverDense K] in
 @[simp]
 lemma mem_inducedTopology_iff_of_isCoverDense [G.IsCoverDense K] {X : C} (S : Sieve X) :
     S ∈ G.inducedTopology K X ↔ S.functorPushforward G ∈ K (G.obj X) := by
@@ -200,12 +194,6 @@ lemma toGrothendieck_comap_eq_restrictedTopology [F.Faithful] [F.Full]
         (Sieve.functorPullback_monotone _ _ (Sieve.generate_mono hle))) ?_
       rw [Sieve.generate_sieve, Sieve.functorPullback_functorPushforward_eq]
     · exact Precoverage.generate_mem_toGrothendieck (H hR)
-
-@[deprecated (since := "2026-05-28")]
-alias toGrothendieck_comap_eq_inducedTopology := toGrothendieck_comap_eq_restrictedTopology
-
-@[deprecated (since := "2026-05-28")]
-alias toGrothendieck_comap_le_inducedTopology := toGrothendieck_comap_le_restrictedTopology
 
 end Precoverage
 
