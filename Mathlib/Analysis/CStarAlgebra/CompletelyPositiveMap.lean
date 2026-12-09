@@ -80,7 +80,8 @@ variable {F A₁ A₂ : Type*} [NonUnitalCStarAlgebra A₁]
 
 /-- Reinterpret an element of a type of completely positive maps as a completely positive linear
   map. -/
-def _root_.CompletelyPositiveMap.ofClass [CompletelyPositiveMapClass F A₁ A₂] (f : F) : A₁ →CP A₂ :=
+protected def _root_.CompletelyPositiveMap.ofClass [CompletelyPositiveMapClass F A₁ A₂] (f : F) :
+    A₁ →CP A₂ :=
   { (f : A₁ →ₗ[ℂ] A₂) with
     map_cstarMatrix_nonneg' := CompletelyPositiveMapClass.map_cstarMatrix_nonneg' f }
 
@@ -128,7 +129,7 @@ instance : CompletelyPositiveMapClass (A₁ →CP A₂) A₁ A₂ where
 @[simp]
 protected lemma coe_ofClass {F : Type*} [FunLike F A₁ A₂] [LinearMapClass F ℂ A₁ A₂]
     [CompletelyPositiveMapClass F A₁ A₂] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(CompletelyPositiveMap.ofClass f) = f := rfl
 
 open CStarMatrix in
 lemma map_cstarMatrix_nonneg {n : Type*} [Fintype n] (φ : A₁ →CP A₂) (M : CStarMatrix n n A₁)

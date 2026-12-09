@@ -154,6 +154,7 @@ We allow the first four (since an explicit proof is provided), but lint against 
 
 This is similar to removing all uses of `Tactic.Replace` and `Tactic.Have`
 from mathlib: in summary,
+
 - this version is a Lean3-ism, which can be unlearned now
 - the syntax `obtain foo : type := proof` is slightly shorter;
   particularly so when the first tactic of the proof is `exact`
