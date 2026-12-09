@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 public import Mathlib.GroupTheory.Subgroup.Center
 public import Mathlib.GroupTheory.Submonoid.Centralizer
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Centralizers of subgroups
 -/
@@ -136,9 +139,12 @@ theorem center_eq_iInf {s : Set G} (hs : closure s = ⊤) :
   rw [← centralizer_univ, ← coe_top, ← hs, centralizer_closure, centralizer_eq_iInf]
 
 @[to_additive]
-theorem center_eq_infi' {s : Set G} (hs : closure s = ⊤) :
+theorem center_eq_iInf' {s : Set G} (hs : closure s = ⊤) :
     center G = ⨅ g : s, centralizer {(g : G)} := by
   rw [center_eq_iInf hs, ← iInf_subtype'']
+
+@[to_additive (attr := deprecated (since := "2026-12-01"))]
+alias center_eq_infi' := center_eq_iInf'
 
 /-- If all the elements of a set `s` commute, then `closure s` is a commutative group. -/
 @[to_additive

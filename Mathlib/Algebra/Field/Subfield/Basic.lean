@@ -58,11 +58,11 @@ Lattice inclusion (e.g. `≤` and `⊓`) is used rather than set notation (`⊆`
 `∈` is defined as membership of a subfield's underlying set.
 
 ## Tags
+
 subfield, subfields
 -/
 
 @[expose] public section
-
 
 universe u v w
 
@@ -96,7 +96,6 @@ end DerivedFromSubfieldClass
 
 /-! ### top -/
 
-
 /-- The subfield of `K` containing all elements of `K`. -/
 instance : Top (Subfield K) :=
   ⟨{ (⊤ : Subring K) with inv_mem' := fun x _ => Subring.mem_top x }⟩
@@ -117,7 +116,6 @@ def topEquiv : (⊤ : Subfield K) ≃+* K :=
   Subsemiring.topEquiv
 
 /-! ### comap -/
-
 
 variable (f : K →+* L)
 
@@ -142,7 +140,6 @@ theorem comap_comap (s : Subfield M) (g : L →+* M) (f : K →+* L) :
   rfl
 
 /-! ### map -/
-
 
 /-- The image of a subfield along a ring homomorphism is a subfield. -/
 def map (s : Subfield K) : Subfield L :=
@@ -190,7 +187,6 @@ variable (g : L →+* M) (f : K →+* L)
 
 /-! ### range -/
 
-
 /-- The range of a ring homomorphism, as a subfield of the target. See Note [range copy pattern]. -/
 def fieldRange : Subfield L :=
   ((⊤ : Subfield K).map f).copy (Set.range f) Set.image_univ.symm
@@ -199,8 +195,11 @@ def fieldRange : Subfield L :=
 theorem coe_fieldRange : (f.fieldRange : Set L) = Set.range f :=
   rfl
 
-@[simp]
 theorem mem_fieldRange {f : K →+* L} {y : L} : y ∈ f.fieldRange ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+@[simp]
+theorem mem_fieldRange' {f : K →+* L} {y : L} : y ∈ f.fieldRange ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 theorem fieldRange_eq_map : f.fieldRange = Subfield.map f ⊤ := by
@@ -232,7 +231,6 @@ end RingHom
 namespace Subfield
 
 /-! ### inf -/
-
 
 /-- The inf of two subfields is their intersection. -/
 instance : Min (Subfield K) :=

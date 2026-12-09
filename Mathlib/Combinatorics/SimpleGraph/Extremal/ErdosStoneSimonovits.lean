@@ -86,8 +86,8 @@ lemma le_card_edgeFinset_between_verts :
     (#K.verts * (G.minDegree - #K.verts) : ℝ) ≤ #(G.between K.verts K.vertsᶜ).edgeFinset := by
   rw [← isBipartiteWith_sum_degrees_eq_card_edges (between_verts_isBipartiteWith K),
     ← nsmul_eq_mul, ← sum_const, Nat.cast_sum]
-  exact sum_le_sum (fun v hv ↦ sub_le_iff_le_add.mpr <|
-    mod_cast (G.minDegree_le_degree v).trans (degree_le_between_add hv))
+  gcongr with v hv
+  exact sub_le_iff_le_add.mpr <| mod_cast (G.minDegree_le_degree v).trans (degree_le_between_add hv)
 
 lemma card_edgeFinset_between_verts_le (hr_pos : 0 < r) (ht'_pos : 0 < t') :
     (#(G.between K.verts K.vertsᶜ).edgeFinset : ℝ) ≤
@@ -100,7 +100,7 @@ lemma card_edgeFinset_between_verts_le (hr_pos : 0 < r) (ht'_pos : 0 < t') :
           (between_verts_isBipartiteWith K)
     _ ≤ ∑ _ ∈ K.vertsᶜ \ filter K t, (#K.verts - t' + t : ℝ)
       + ∑ _ ∈ filter K t, (#K.verts : ℝ) := by
-        apply add_le_add <;> refine sum_le_sum (fun v hv ↦ ?_)
+        gcongr with v hv v hv
         · rw [← Nat.cast_sub ((Nat.le_mul_of_pos_left t' hr_pos).trans_eq K.card_verts.symm)]
           exact mod_cast (degree_between_verts_lt_of_mem_sdiff K hv ht'_pos).le
         · exact mod_cast isBipartiteWith_degree_le'
