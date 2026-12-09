@@ -193,6 +193,15 @@ instance : CoeOut (A₁ ≃ₐ[R] A₂) (A₁ ≃+* A₂) where coe := toRingEqu
 theorem coe_toEquiv : ((e : A₁ ≃ A₂) : A₁ → A₂) = e :=
   rfl
 
+/-- Reinterpret an algebra isomorphism as a ring homomorphism. -/
+@[coe]
+def toRingHom {A₁ A₂ : Type*} [Semiring R] [NonAssocSemiring A₁] [NonAssocSemiring A₂]
+    [Module R A₁] [Module R A₂] (e : A₁ ≃ₐ[R] A₂) : A₁ →+* A₂ := .ofClass e
+
+@[simp]
+lemma coe_toRingHom {A₁ A₂ : Type*} [Semiring R] [NonAssocSemiring A₁] [NonAssocSemiring A₂]
+    [Module R A₁] [Module R A₂] (e : A₁ ≃ₐ[R] A₂) : ⇑e.toRingHom = e := rfl
+
 @[simp]
 lemma toRingHom_toRingEquiv {A₁ A₂ : Type*} [Semiring R] [NonAssocSemiring A₁] [NonAssocSemiring A₂]
     [Module R A₁] [Module R A₂] (e : A₁ ≃ₐ[R] A₂) : e.toRingEquiv.toRingHom = e.toRingHom :=

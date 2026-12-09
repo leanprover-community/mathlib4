@@ -617,7 +617,7 @@ theorem finSuccEquiv_apply (p : MvPolynomial (Fin (n + 1)) R) :
     finSuccEquiv R n p =
       eval₂Hom (Polynomial.C.comp (C : R →+* MvPolynomial (Fin n) R))
         (fun i : Fin (n + 1) => Fin.cases Polynomial.X (fun k => Polynomial.C (X k)) i) p := by
-  rw [← finSuccEquiv_eq, RingEquiv.coe_toRingHom, AlgEquiv.coe_toRingEquiv]
+  rw [← finSuccEquiv_eq, AlgEquiv.coe_toRingHom]
 
 theorem finSuccEquiv_comp_C_eq_C {R : Type u} [CommSemiring R] (n : ℕ) :
     (MvPolynomial.finSuccEquiv R n).symm.toRingHom.comp

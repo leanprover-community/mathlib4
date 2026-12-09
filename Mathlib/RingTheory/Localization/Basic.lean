@@ -231,8 +231,8 @@ an isomorphism `h : R ≃ₐ[A] P` such that `h(M) = T` induces an isomorphism o
 @[simps!]
 noncomputable def algEquivOfAlgEquiv : S ≃ₐ[A] Q :=
   .ofCommutes (ringEquivOfRingEquiv S Q h.toRingEquiv H) fun _ ↦ by
-    dsimp; rw [IsScalarTower.algebraMap_apply A R S, map_eq, RingEquiv.coe_toRingHom,
-      AlgEquiv.coe_toRingEquiv, AlgEquiv.commutes, IsScalarTower.algebraMap_apply A P Q]
+    dsimp; rw [IsScalarTower.algebraMap_apply A R S, map_eq, AlgEquiv.coe_toRingHom,
+      AlgEquiv.commutes, IsScalarTower.algebraMap_apply A P Q]
 
 variable {S Q h}
 
@@ -421,8 +421,7 @@ variable (Rₘ Sₙ Rₘ' Sₙ' : Type*) [CommSemiring Rₘ] [CommSemiring Sₙ]
 theorem algEquiv_comp_algebraMap : (algEquiv N Sₙ Sₙ').toRingHom.comp (algebraMap Rₘ Sₙ) =
       (algebraMap Rₘ' Sₙ').comp (algEquiv M Rₘ Rₘ').toRingHom := by
   refine IsLocalization.ringHom_ext M (RingHom.ext fun x => ?_)
-  simp only [RingHom.coe_comp, RingEquiv.coe_toRingHom, AlgEquiv.coe_toRingEquiv,
-    Function.comp_apply, AlgEquiv.commutes]
+  simp only [RingHom.coe_comp, AlgEquiv.coe_toRingHom, Function.comp_apply, AlgEquiv.commutes]
   rw [← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply,
     ← AlgEquiv.restrictScalars_apply R, AlgEquiv.commutes]
 

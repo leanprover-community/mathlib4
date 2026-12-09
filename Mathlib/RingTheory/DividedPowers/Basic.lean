@@ -381,7 +381,7 @@ section Equiv
 /- ## Relation of divided powers with ring equivalences -/
 
 variable {A B : Type*} [CommSemiring A] {I : Ideal A} [CommSemiring B] {J : Ideal B}
-  {e : A ≃+* B} (h : I.map e = J)
+  {e : A ≃+* B} (h : I.map e.toRingHom = J)
 
 /-- Transfer divided powers under an equivalence -/
 def ofRingEquiv (hI : DividedPowers I) : DividedPowers J where
@@ -430,7 +430,7 @@ theorem ofRingEquiv_dpow_apply (hI : DividedPowers I) {n : ℕ} {a : A} :
 /-- Transfer divided powers under an equivalence (Equiv version) -/
 def equiv : DividedPowers I ≃ DividedPowers J where
   toFun := ofRingEquiv h
-  invFun := ofRingEquiv (show map e.symm J = I by rw [← h]; exact I.map_of_equiv e)
+  invFun := ofRingEquiv (show map e.symm.toRingHom J = I by rw [← h]; exact I.map_of_equiv e)
   left_inv := fun hI ↦ by ext n a; simp [ofRingEquiv]
   right_inv := fun hJ ↦ by ext n b; simp [ofRingEquiv]
 
