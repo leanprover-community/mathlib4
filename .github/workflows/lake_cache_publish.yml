@@ -19,10 +19,13 @@ name: Publish Lake cache
 #
 # For testing:
 # A dispatch from a `ci-dev/*` branch runs the branch's copy of this file and
-# publishes the branch head to a scratch bucket. Only the `consume` job reads
-# it, because mathlib's lakefile names the production bucket. The branch head
-# should differ from a master commit only outside `Mathlib/`, so that the
-# legacy cache has its build.
+# publishes the branch head to a scratch bucket. Users never read that bucket,
+# because mathlib's lakefile points to the production bucket. The `consume` job
+# reads it through its own Lake configuration.
+# For quick experiments, the branch should leave `Mathlib.lean`, `Mathlib/`,
+# `lakefile.lean`, `lean-toolchain` and `lake-manifest.json` as on a cached
+# master commit, so the `stage` job can fetch from the cache and avoid
+# compiling.
 
 on:
   workflow_run:
