@@ -18,8 +18,6 @@ to every object being injective and to every object being projective.
 
 namespace CategoryTheory.Abelian
 
-open Category Limits
-
 universe v u
 
 variable {C : Type u} [Category.{v, u} C] [Abelian C]
@@ -30,41 +28,25 @@ def IsSemisimple (C : Type u) [Category.{v, u} C] [Abelian C] : Prop :=
 
 /-- Every object of a semisimple abelian category is injective. -/
 lemma IsSemisimple.injective (hC : IsSemisimple C) (J : C) : Injective J where
-  factors {X Y} g f := by
-    intro
-    let S := ShortComplex.cokernelSequence f
-    have hS : S.ShortExact :=
-      { exact := ShortComplex.cokernelSequence_exact f
-        mono_f := inferInstanceAs (Mono f) }
-    obtain ⟨σ⟩ := hC S hS
-    let r : Y ⟶ X := σ.r
-    have h : f ≫ r = 𝟙 X := σ.f_r
-    exact ⟨r ≫ g, by rw [← assoc, h, id_comp]⟩
+  factors g f hf := by
+    obtain ⟨σ⟩ := hC _ { exact := ShortComplex.cokernelSequence_exact f, mono_f := hf }
+    exact ⟨σ.r ≫ g, σ.f_r_assoc g⟩
+
+/-- The opposite of a semisimple abelian category is semisimple. -/
+lemma IsSemisimple.op (hC : IsSemisimple C) : IsSemisimple Cᵒᵖ :=
+  fun S hS ↦ ⟨(hC _ hS.unop).some.op.ofIso S.unopOp⟩
 
 /-- Every object of a semisimple abelian category is projective. -/
-lemma IsSemisimple.projective (hC : IsSemisimple C) (P : C) : Projective P where
-  factors {E X} f e := by
-    intro
-    let S := ShortComplex.kernelSequence e
-    have hS : S.ShortExact :=
-      { exact := ShortComplex.kernelSequence_exact e
-        epi_g := inferInstanceAs (Epi e) }
-    obtain ⟨σ⟩ := hC S hS
-    let s : X ⟶ E := σ.s
-    have h : s ≫ e = 𝟙 X := σ.s_g
-    exact ⟨f ≫ s, by rw [assoc, h, comp_id]⟩
+lemma IsSemisimple.projective (hC : IsSemisimple C) (P : C) : Projective P :=
+  Injective.projective_iff_injective_op.2 (hC.op.injective _)
 
 /-- An abelian category in which every object is injective is semisimple. -/
-lemma isSemisimple_of_injective (h : ∀ X : C, Injective X) : IsSemisimple C := by
-  intro S hS
-  have := h S.X₁
-  exact ⟨hS.splittingOfInjective⟩
+lemma isSemisimple_of_injective (h : ∀ X : C, Injective X) : IsSemisimple C :=
+  fun S hS ↦ have := h S.X₁; ⟨hS.splittingOfInjective⟩
 
 /-- An abelian category in which every object is projective is semisimple. -/
-lemma isSemisimple_of_projective (h : ∀ X : C, Projective X) : IsSemisimple C := by
-  intro S hS
-  have := h S.X₃
-  exact ⟨hS.splittingOfProjective⟩
+lemma isSemisimple_of_projective (h : ∀ X : C, Projective X) : IsSemisimple C :=
+  fun S hS ↦ have := h S.X₃; ⟨hS.splittingOfProjective⟩
 
 /-- An abelian category is semisimple if and only if every object is injective. -/
 lemma isSemisimple_iff_injective : IsSemisimple C ↔ ∀ X : C, Injective X :=
