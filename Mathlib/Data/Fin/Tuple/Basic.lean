@@ -55,6 +55,7 @@ ways to move between tuples of length `n` and of length `n + 1` by adding/removi
 ### Adding in the middle
 
 For a **pivot** `p : Fin (n + 1)`,
+
 * `Fin.succAbove`: Send `i : Fin n` to
   * `i : Fin (n + 1)` if `i < p`,
   * `i + 1 : Fin (n + 1)` if `p ≤ i`.

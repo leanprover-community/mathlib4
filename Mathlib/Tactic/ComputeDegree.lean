@@ -13,6 +13,7 @@ public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 This file defines two related tactics: `compute_degree` and `monicity`.
 
 Using `compute_degree` when the goal is of one of the seven forms
+
 * `natDegree f ≤ d` (or `<`),
 * `degree f ≤ d` (or `<`),
 * `natDegree f = d`,
@@ -51,6 +52,7 @@ Assume that `f : R[X]` is a polynomial with coefficients in a semiring `R` and
 `d` is either in `ℕ` or in `WithBot ℕ`.
 
 If the goal has the form `natDegree f < d`, then we convert it to two separate goals:
+
 * `natDegree f ≤ ?_`, on which we apply the following steps;
 * `?_ < d`;
 
@@ -58,16 +60,19 @@ where `?_` is a metavariable that `compute_degree` computes in its process.
 We proceed similarly for `degree f < d`.
 
 If the goal has the form `natDegree f = d`, then we convert it to three separate goals:
+
 * `natDegree f ≤ d`;
 * `coeff f d = r`;
 * `r ≠ 0`.
 
 Similarly, an initial goal of the form `degree f = d` gives rise to goals of the form
+
 * `degree f ≤ d`;
 * `coeff f d = r`;
 * `r ≠ 0`.
 
 Next, we apply successively lemmas whose side-goals all have the shape
+
 * `natDegree f ≤ d`;
 * `degree f ≤ d`;
 * `coeff f d = r`;
@@ -76,6 +81,7 @@ plus possibly "numerical" identities and choices of elements in `ℕ`, `WithBot 
 
 Recursing into `f`, we break apart additions, multiplications, powers, subtractions,...
 The leaves of the process are
+
 * numerals, `C a`, `X` and `monomial a n`, to which we assign degree `0`, `1` and `a` respectively;
 * `fvar`s `f`, to which we tautologically assign degree `natDegree f`.
 -/
@@ -153,6 +159,7 @@ section congr_lemmas
 
 /-- The following two lemmas should be viewed as a hand-made "congr"-lemmas.
 They achieve the following goals.
+
 * They introduce *two* fresh metavariables replacing the given one `deg`,
   one for the `natDegree ≤` computation and one for the `coeff =` computation.
   This helps `compute_degree`, since it does not "pre-estimate" the degree,
@@ -216,6 +223,7 @@ open Lean Elab Tactic Meta Expr
 that `e` looks like `lhs ≤ rhs`, `lhs < rhs` or `lhs = rhs` and that `lhs` is one of
 `natDegree f, degree f, coeff f d`.
 It returns
+
 * the function being applied on the LHS (`natDegree`, `degree`, or `coeff`),
   or else `.anonymous` if it's none of these;
 * the name of the relation (`Eq`, `LE.le` or `LT.lt`), or else `.anonymous` if it's none of these;
@@ -230,6 +238,7 @@ This is all the data needed to figure out whether `compute_degree` can make prog
 and, if so, which lemma it should apply.
 
 Sample outputs:
+
 * `natDegree (f + g) ≤ d => (natDegree, LE.le, HAdd.hAdd, d.isMVar, none)` (similarly for `=`);
 * `degree (f * g) = d => (degree, Eq, HMul.hMul, d.isMVar, none)` (similarly for `≤`);
 * `coeff (1 : ℕ[X]) c = x => (coeff, Eq, one, x.isMVar, c.isMVar)` (no `≤` option!).
@@ -270,6 +279,7 @@ def twoHeadsArgs (e : Expr) : Name × Name × (Name ⊕ Name) × List Bool := Id
 /--
 `getCongrLemma (lhs_name, rel_name, Mvars?)` returns the name of a lemma that preprocesses
 one of the seven targets
+
 *  `natDegree f ≤ d`;
 *  `natDegree f < d`;
 *  `natDegree f = d`;
@@ -279,6 +289,7 @@ one of the seven targets
 *  `coeff f d = r`.
 
 The end goals are of the form
+
 * `natDegree f ≤ ?_`, `degree f ≤ ?_`, `coeff f ?_ = ?_`, or `?_ < d` with fresh metavariables;
 * `coeff f m ≠ s` with `m, s` not necessarily metavariables;
 * several equalities/inequalities between expressions and assignments for metavariables.
