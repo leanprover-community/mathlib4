@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Triangulated.TStructure.TruncLTGE
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Truncations for a t-structure
 
@@ -129,7 +132,7 @@ lemma natTransTruncLEOfLE_refl (a : ℤ) :
 lemma natTransTruncLEOfLE_trans (a b c : ℤ) (hab : a ≤ b) (hbc : b ≤ c) :
     t.natTransTruncLEOfLE a b hab ≫ t.natTransTruncLEOfLE b c hbc =
       t.natTransTruncLEOfLE a c (hab.trans hbc) :=
-  t.natTransTruncLTOfLE_trans _ _ _ _ _
+  t.natTransTruncLTOfLE_trans ..
 
 lemma natTransTruncLEOfLE_refl_app (a : ℤ) (X : C) :
     (t.natTransTruncLEOfLE a a (by rfl)).app X = 𝟙 _ :=

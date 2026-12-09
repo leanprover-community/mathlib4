@@ -37,12 +37,14 @@ As for equivs, we register a coercion to functions and use it in our simp normal
 ## Implementation notes
 
 There are at least three possible implementations of partial equivalences:
+
 * equivs on subtypes
 * pairs of functions taking values in `Option α` and `Option β`, equal to none where the partial
   equivalence is not defined
 * pairs of functions defined everywhere, keeping the source and target as additional data
 
 Each of these implementations has pros and cons.
+
 * When dealing with subtypes, one still need to define additional API for composition and
   restriction of domains. Checking that one always belongs to the right subtype makes things very
   tedious, and leads quickly to DTT hell (as the subtype `u ∩ v` is not the "same" as `v ∩ u`, for
@@ -209,8 +211,6 @@ protected theorem mapsTo : MapsTo e e.source e.target := fun _ => e.map_source
 
 theorem mapsTo_symm : MapsTo e.symm e.target e.source :=
   e.symm.mapsTo
-
-@[deprecated (since := "2026-05-18")] alias symm_mapsTo := mapsTo_symm
 
 protected theorem leftInvOn : LeftInvOn e.symm e e.source := fun _ => e.left_inv
 

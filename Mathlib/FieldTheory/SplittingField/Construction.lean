@@ -22,7 +22,8 @@ In this file we prove the existence and uniqueness of splitting fields.
 * `Polynomial.IsSplittingField.algEquiv`: Every splitting field of a polynomial `f` is isomorphic
   to `SplittingField f` and thus, being a splitting field is unique up to isomorphism.
 
-## Implementation details
+## Implementation notes
+
 We construct a `SplittingFieldAux` without worrying about whether the instances satisfy nice
 definitional equalities. Then the actual `SplittingField` is defined to be a quotient of a
 `MvPolynomial` ring by the kernel of the obvious map into `SplittingFieldAux`. Because the
@@ -211,7 +212,7 @@ end SplittingFieldAux
 @[stacks 09HV "The construction of the splitting field."]
 def SplittingField (f : K[X]) :=
   MvPolynomial (SplittingFieldAux f.natDegree f) K ⧸
-    RingHom.ker (MvPolynomial.aeval (R := K) id).toRingHom
+    RingHom.ker (RingHomClass.toRingHom <| MvPolynomial.aeval (R := K) id)
 deriving Inhabited
 
 namespace SplittingField

@@ -22,6 +22,7 @@ We instead are interested in categories with exactly one 'connected
 component'.
 
 We give some equivalent definitions:
+
 - A nonempty category for which every functor to a discrete category is
   constant on objects.
   See `any_functor_const_on_obj` and `Connected.of_any_functor_const_on_obj`.
@@ -418,7 +419,6 @@ theorem equiv_relation [IsPreconnected J] (r : J → J → Prop) (hr : _root_.Eq
 theorem isPreconnected_zigzag [IsPreconnected J] (j₁ j₂ : J) : Zigzag j₁ j₂ :=
   equiv_relation _ zigzag_equivalence
     (fun f => Relation.ReflTransGen.single (Or.inl (Nonempty.intro f))) _ _
-
 
 theorem zigzag_isPreconnected (h : ∀ j₁ j₂ : J, Zigzag j₁ j₂) : IsPreconnected J := by
   apply IsPreconnected.of_constant_of_preserves_morphisms

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.ObjectProperty.FunctorCategory.PreservesLimits
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bundled exact functors
 
@@ -17,7 +20,6 @@ In this file, we define the categories of bundled left exact, right exact and ex
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -80,17 +82,24 @@ abbrev RightExactFunctor.fullyFaithful : (RightExactFunctor.forget C D).FullyFai
   ObjectProperty.fullyFaithfulι _
 
 /-- Exactness, as a property of objects in `C ⥤ D`. -/
+@[implicit_reducible]
 def exactFunctor : ObjectProperty (C ⥤ D) :=
   .preservesFiniteLimits ⊓ .preservesFiniteColimits
+deriving ObjectProperty.IsClosedUnderIsomorphisms,
+  ObjectProperty.IsStableUnderRetracts
+
+variable {C D} in
+lemma exactFunctor.preservesFiniteLimits {F : C ⥤ D} (hF : exactFunctor _ _ F) :
+    PreservesFiniteLimits F := hF.1
+
+variable {C D} in
+lemma exactFunctor.preservesFiniteColimits {F : C ⥤ D} (hF : exactFunctor _ _ F) :
+    PreservesFiniteColimits F := hF.2
 
 variable {C D} in
 @[simp]
 lemma exactFunctor_iff (F : C ⥤ D) :
     exactFunctor C D F ↔ PreservesFiniteLimits F ∧ PreservesFiniteColimits F := Iff.rfl
-
-instance : (exactFunctor C D).IsClosedUnderIsomorphisms := by
-  dsimp [exactFunctor]
-  infer_instance
 
 /-- Bundled exact functors. -/
 abbrev ExactFunctor := (exactFunctor C D).FullSubcategory
@@ -135,39 +144,31 @@ theorem RightExactFunctor.ofExact_obj (F : C ⥤ₑ D) :
     (RightExactFunctor.ofExact C D).obj F = ⟨F.obj, F.property.2⟩ :=
   rfl
 
-@[simp]
 theorem LeftExactFunctor.ofExact_map_hom {F G : C ⥤ₑ D} (α : F ⟶ G) :
     ((LeftExactFunctor.ofExact C D).map α).hom = α.hom :=
   rfl
 
-@[simp]
 theorem RightExactFunctor.ofExact_map_hom {F G : C ⥤ₑ D} (α : F ⟶ G) :
     ((RightExactFunctor.ofExact C D).map α).hom = α.hom :=
   rfl
 
-@[simp]
 theorem LeftExactFunctor.forget_obj (F : C ⥤ₗ D) : (LeftExactFunctor.forget C D).obj F = F.obj :=
   rfl
 
-@[simp]
 theorem RightExactFunctor.forget_obj (F : C ⥤ᵣ D) : (RightExactFunctor.forget C D).obj F = F.obj :=
   rfl
 
-@[simp]
 theorem ExactFunctor.forget_obj (F : C ⥤ₑ D) : (ExactFunctor.forget C D).obj F = F.obj :=
   rfl
 
-@[simp]
 theorem LeftExactFunctor.forget_map {F G : C ⥤ₗ D} (α : F ⟶ G) :
     (LeftExactFunctor.forget C D).map α = α.hom :=
   rfl
 
-@[simp]
 theorem RightExactFunctor.forget_map {F G : C ⥤ᵣ D} (α : F ⟶ G) :
     (RightExactFunctor.forget C D).map α = α.hom :=
   rfl
 
-@[simp]
 theorem ExactFunctor.forget_map {F G : C ⥤ₑ D} (α : F ⟶ G) :
     (ExactFunctor.forget C D).map α = α.hom :=
   rfl
@@ -230,7 +231,7 @@ section
 variable (C D E)
 
 /-- Whiskering a left exact functor by a left exact functor yields a left exact functor. -/
-@[simps! obj_obj_obj obj_map map_app]
+@[simps! obj_obj_obj obj_map map_app, implicit_reducible]
 def LeftExactFunctor.whiskeringLeft : (C ⥤ₗ D) ⥤ (D ⥤ₗ E) ⥤ (C ⥤ₗ E) where
   obj F := ObjectProperty.lift _ (forget _ _ ⋙ (Functor.whiskeringLeft C D E).obj F.obj)
     (fun G => by dsimp; exact comp_preservesFiniteLimits _ _)
@@ -238,7 +239,7 @@ def LeftExactFunctor.whiskeringLeft : (C ⥤ₗ D) ⥤ (D ⥤ₗ E) ⥤ (C ⥤�
     { app H := ObjectProperty.homMk (((Functor.whiskeringLeft C D E).map η.hom).app H.obj) }
 
 /-- Whiskering a left exact functor by a left exact functor yields a left exact functor. -/
-@[simps! obj_obj_obj obj_map map_app]
+@[simps! obj_obj_obj obj_map map_app, implicit_reducible]
 def LeftExactFunctor.whiskeringRight : (D ⥤ₗ E) ⥤ (C ⥤ₗ D) ⥤ (C ⥤ₗ E) where
   obj F := ObjectProperty.lift _ (forget _ _ ⋙ (Functor.whiskeringRight C D E).obj F.obj)
     (fun G => by dsimp; exact comp_preservesFiniteLimits _ _)
@@ -246,7 +247,7 @@ def LeftExactFunctor.whiskeringRight : (D ⥤ₗ E) ⥤ (C ⥤ₗ D) ⥤ (C ⥤�
     { app H := ObjectProperty.homMk (((Functor.whiskeringRight C D E).map η.hom).app H.obj) }
 
 /-- Whiskering a right exact functor by a right exact functor yields a right exact functor. -/
-@[simps! obj_obj_obj obj_map map_app]
+@[simps! obj_obj_obj obj_map map_app, implicit_reducible]
 def RightExactFunctor.whiskeringLeft : (C ⥤ᵣ D) ⥤ (D ⥤ᵣ E) ⥤ (C ⥤ᵣ E) where
   obj F := ObjectProperty.lift _ (forget _ _ ⋙ (Functor.whiskeringLeft C D E).obj F.obj)
     (fun G => by dsimp; exact comp_preservesFiniteColimits _ _)
@@ -254,16 +255,15 @@ def RightExactFunctor.whiskeringLeft : (C ⥤ᵣ D) ⥤ (D ⥤ᵣ E) ⥤ (C ⥤�
     { app H := ObjectProperty.homMk (((Functor.whiskeringLeft C D E).map η.hom).app H.obj) }
 
 /-- Whiskering a right exact functor by a right exact functor yields a right exact functor. -/
-@[simps! obj_obj_obj obj_map map_app]
+@[simps! obj_obj_obj obj_map map_app, implicit_reducible]
 def RightExactFunctor.whiskeringRight : (D ⥤ᵣ E) ⥤ (C ⥤ᵣ D) ⥤ (C ⥤ᵣ E) where
   obj F := ObjectProperty.lift _ (forget _ _ ⋙ (Functor.whiskeringRight C D E).obj F.obj)
     (fun G => by dsimp; exact comp_preservesFiniteColimits _ _)
   map {F G} η :=
     { app H := ObjectProperty.homMk (((Functor.whiskeringRight C D E).map η.hom).app H.obj) }
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Whiskering an exact functor by an exact functor yields an exact functor. -/
-@[simps! obj_obj_obj obj_map map_app]
+@[simps! obj_obj_obj obj_map map_app, implicit_reducible]
 def ExactFunctor.whiskeringLeft : (C ⥤ₑ D) ⥤ (D ⥤ₑ E) ⥤ (C ⥤ₑ E) where
   obj F := ObjectProperty.lift _ (forget _ _ ⋙ (Functor.whiskeringLeft C D E).obj F.obj)
     (fun G => ⟨by dsimp; exact comp_preservesFiniteLimits _ _,
@@ -271,9 +271,8 @@ def ExactFunctor.whiskeringLeft : (C ⥤ₑ D) ⥤ (D ⥤ₑ E) ⥤ (C ⥤ₑ E)
   map {F G} η :=
     { app H := ObjectProperty.homMk (((Functor.whiskeringLeft C D E).map η.hom).app H.obj) }
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Whiskering an exact functor by an exact functor yields an exact functor. -/
-@[simps! obj_obj_obj obj_map map_app]
+@[simps! obj_obj_obj obj_map map_app, implicit_reducible]
 def ExactFunctor.whiskeringRight : (D ⥤ₑ E) ⥤ (C ⥤ₑ D) ⥤ (C ⥤ₑ E) where
   obj F := ObjectProperty.lift _ (forget _ _ ⋙ (Functor.whiskeringRight C D E).obj F.obj)
     (fun G => ⟨by dsimp; exact comp_preservesFiniteLimits _ _,
