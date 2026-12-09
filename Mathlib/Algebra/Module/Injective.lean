@@ -106,7 +106,7 @@ variable {i f}
 
 @[ext (iff := false), deprecated_arg to_fun_eq toLinearMap_eq (since := "2026-12-09")]
 theorem ExtensionOf.ext {a b : ExtensionOf i f} (domain_eq : a.domain = b.domain)
-    (toLinearMap_eq : ∀ ⦃x : N⦄ ⦃ha : x ∈ a.domain⦄ ⦃hb : x ∈ b.domain⦄,
+    (toLinearPMap_eq : ∀ ⦃x : N⦄ ⦃ha : x ∈ a.domain⦄ ⦃hb : x ∈ b.domain⦄,
       a.toLinearPMap ⟨x, ha⟩ = b.toLinearPMap ⟨x, hb⟩) :
     a = b := by
   rcases a with ⟨a, a_le, e1⟩
@@ -116,7 +116,7 @@ theorem ExtensionOf.ext {a b : ExtensionOf i f} (domain_eq : a.domain = b.domain
 /-- A dependent version of `ExtensionOf.ext` -/
 @[deprecated_arg to_fun_eq toLinearMap_eq (since := "2026-12-09")]
 theorem ExtensionOf.dExt {a b : ExtensionOf i f} (domain_eq : a.domain = b.domain)
-    (toLinearMap_eq :
+    (toLinearPMap_eq :
       ∀ ⦃x : a.domain⦄ ⦃y : b.domain⦄, (x : N) = y → a.toLinearPMap x = b.toLinearPMap y) :
     a = b :=
   ext domain_eq fun _ _ _ ↦ toLinearMap_eq rfl
