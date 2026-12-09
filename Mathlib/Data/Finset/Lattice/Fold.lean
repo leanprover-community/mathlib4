@@ -750,6 +750,37 @@ theorem exists_mem_eq_sup [OrderBot α] (s : Finset ι) (h : s.Nonempty) (f : ι
     ∃ i, i ∈ s ∧ s.sup f = f i :=
   sup'_eq_sup h f ▸ exists_mem_eq_sup' h f
 
+section MulMono
+variable [Mul α] {s : Finset ι}
+
+@[to_additive (attr := to_dual)]
+lemma sup'_mul [MulRightMono α] (s : Finset ι) (f : ι → α) (a : α) (hs : s.Nonempty) :
+    s.sup' hs f * a = s.sup' hs fun i ↦ f i * a := by
+  apply le_antisymm
+  · grind [le_sup'_iff, s.exists_mem_eq_sup' hs f]
+  · exact Finset.sup'_le _ _ fun i hi ↦ by grw [← Finset.le_sup' _ hi]
+
+@[to_additive (attr := to_dual)]
+lemma mul_sup' [MulLeftMono α] (hs : s.Nonempty) (f : ι → α) (a : α) :
+    a * s.sup' hs f = s.sup' hs fun i ↦ a * f i := by
+  apply le_antisymm
+  · grind [le_sup'_iff, s.exists_mem_eq_sup' hs f]
+  · exact Finset.sup'_le _ _ fun i hi ↦ by grw [← Finset.le_sup' _ hi]
+
+variable [OrderBot α]
+
+@[to_additive (attr := to_dual)]
+protected lemma sup_mul [MulRightMono α] (hs : s.Nonempty) (f : ι → α) (a : α) :
+    s.sup f * a = s.sup fun i ↦ f i * a := by
+  rw [← Finset.sup'_eq_sup hs, ← Finset.sup'_eq_sup hs, sup'_mul]
+
+@[to_additive (attr := to_dual)]
+protected lemma mul_sup [MulLeftMono α] (hs : s.Nonempty) (f : ι → α) (a : α) :
+    a * s.sup f = s.sup fun i ↦ a * f i := by
+  rw [← Finset.sup'_eq_sup hs, ← Finset.sup'_eq_sup hs, mul_sup']
+
+end MulMono
+
 end LinearOrder
 
 end Finset

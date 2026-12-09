@@ -123,4 +123,15 @@ theorem sup'_inf_sup' (f : ι → α) (g : κ → α) :
 
 end DistribLattice
 
+section LinearOrder
+
+variable [Mul α] [LinearOrder α] [OrderBot α] {s : Finset ι} {t : Finset κ}
+
+@[to_additive (attr := to_dual)]
+lemma sup_mul_sup [MulLeftMono α] [MulRightMono α] (hs : s.Nonempty) (ht : t.Nonempty)
+    (f : ι → α) (g : κ → α) : s.sup f * t.sup g = (s ×ˢ t).sup fun ij ↦ f ij.1 * g ij.2 := by
+  simp only [Finset.sup_mul hs, Finset.mul_sup ht, Finset.sup_product_left]
+
+end LinearOrder
+
 end Finset

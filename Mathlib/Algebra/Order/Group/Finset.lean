@@ -74,50 +74,14 @@ lemma sup'_pow [LinearOrder M] [Monoid M] [MulLeftMono M] [MulRightMono M] (s : 
     (f : ι → M) (n : ℕ) (hs) : s.sup' hs f ^ n = s.sup' hs fun a ↦ f a ^ n :=
   map_finset_sup' (OrderHom.mk _ <| pow_left_mono n) hs _
 
-section Group
-variable [Group G] [LinearOrder G]
-
-@[to_additive /-- Also see `Finset.sup'_add'` that works for canonically ordered monoids. -/]
-lemma sup'_mul [MulRightMono G] (s : Finset ι) (f : ι → G) (a : G) (hs) :
-    s.sup' hs f * a = s.sup' hs fun i ↦ f i * a := map_finset_sup' (OrderIso.mulRight a) hs f
-
-set_option linter.docPrime false in
-@[to_additive /-- Also see `Finset.add_sup''` that works for canonically ordered monoids. -/]
-lemma mul_sup' [MulLeftMono G] (s : Finset ι) (f : ι → G) (a : G) (hs) :
-    a * s.sup' hs f = s.sup' hs fun i ↦ a * f i := map_finset_sup' (OrderIso.mulLeft a) hs f
-
-end Group
-
 section CanonicallyLinearOrderedAddCommMonoid
-variable [AddCommMonoid M] [LinearOrder M] [CanonicallyOrderedAdd M]
-  [Sub M] [AddLeftReflectLE M] [OrderedSub M] {s : Finset ι} {t : Finset κ}
 
-/-- Also see `Finset.sup'_add` that works for ordered groups. -/
-lemma sup'_add' (s : Finset ι) (f : ι → M) (a : M) (hs : s.Nonempty) :
-    s.sup' hs f + a = s.sup' hs fun i ↦ f i + a := by
-  apply le_antisymm
-  · apply add_le_of_le_tsub_right_of_le
-    · exact Finset.le_sup'_of_le _ hs.choose_spec le_add_self
-    · exact Finset.sup'_le _ _ fun i hi ↦ le_tsub_of_add_le_right (Finset.le_sup' (f · + a) hi)
-  · exact Finset.sup'_le _ _ fun i hi ↦ by grw [← Finset.le_sup' _ hi]
+@[deprecated sup'_add (since := "2026-12-10")]
+alias sup'_add' := sup'_add
 
-/-- Also see `Finset.add_sup'` that works for ordered groups. -/
-lemma add_sup'' (hs : s.Nonempty) (f : ι → M) (a : M) :
-    a + s.sup' hs f = s.sup' hs fun i ↦ a + f i := by simp_rw [add_comm a, Finset.sup'_add']
-
-variable [OrderBot M]
-
-protected lemma sup_add (hs : s.Nonempty) (f : ι → M) (a : M) :
-    s.sup f + a = s.sup fun i ↦ f i + a := by
-  rw [← Finset.sup'_eq_sup hs, ← Finset.sup'_eq_sup hs, sup'_add']
-
-protected lemma add_sup (hs : s.Nonempty) (f : ι → M) (a : M) :
-    a + s.sup f = s.sup fun i ↦ a + f i := by
-  rw [← Finset.sup'_eq_sup hs, ← Finset.sup'_eq_sup hs, add_sup'']
-
-lemma sup_add_sup (hs : s.Nonempty) (ht : t.Nonempty) (f : ι → M) (g : κ → M) :
-    s.sup f + t.sup g = (s ×ˢ t).sup fun ij ↦ f ij.1 + g ij.2 := by
-  simp only [Finset.sup_add hs, Finset.add_sup ht, Finset.sup_product_left]
+@[deprecated add_sup' (since := "2026-12-10")]
+alias add_sup'' := add_sup'
 
 end CanonicallyLinearOrderedAddCommMonoid
+
 end Finset
