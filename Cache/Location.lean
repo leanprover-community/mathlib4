@@ -16,8 +16,9 @@ marker uses the same scope as a file under `m`. Flat locations and repo
 scopes without a commit have no marker.
 
 `Container.location` selects the layout of a known container.
-`Location.ofEndpoint` selects the layout of a user-supplied endpoint.
-Both constructors trim whitespace and remove trailing slashes from URLs.
+`Location.ofEndpoint` selects the layout of a user-supplied upload endpoint.
+`Location.ofReadEndpoint` gives the flat layout of a user-supplied read
+endpoint. The constructors trim whitespace and remove trailing slashes from URLs.
 The location constructs the file paths and derives its marker. Reads try
 locations in trust order (`readLocations`). Uploads write to one location
 (`uploadLocation`). `Cache/Marker.lean` defines the marker read and write
@@ -92,11 +93,15 @@ def marker? (location : Location) : Option Marker := do
 def markerURL? (location : Location) : Option String :=
   location.marker?.map (·.url)
 
-/-- An endpoint follows the repo's layout: flat for the canonical repo. -/
+/-- An upload endpoint follows the repo's layout: flat for the canonical repo. -/
 def ofEndpoint (url label repo : String) (sha? : Option String) : Location :=
   { root := normalizeRoot url, label,
     scope? := if normalizeRepo repo == MATHLIBREPO then none
       else some { repo, sha? } }
+
+/-- A read endpoint is flat for every repo. -/
+def ofReadEndpoint (url label : String) : Location :=
+  { root := normalizeRoot url, label, scope? := none }
 
 end Location
 

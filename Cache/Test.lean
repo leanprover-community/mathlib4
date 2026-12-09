@@ -211,10 +211,27 @@ def test_defaultContainersForRepo : IO Unit := do
   assertTrue "unknown repo falls back to the fork chain"
     (defaultContainersForRepo "some/other-repo" == [.master, .forks])
 
+/-- `MATHLIB_CACHE_GET_URL` replaces the `master` container and leaves the
+`forks` container on the read base, so a checkout of a fork commit reads its
+fork artifacts with the variable set. -/
+def test_getBasesFrom : IO Unit := do
+  IO.println "getBasesFrom:"
+  assertTrue "no endpoint pairs each container with the read base"
+    (getBasesFrom none "U_b" [.master, .forks] ==
+      [(some .master, "U_b"), (some .forks, "U_b")])
+  assertTrue "an endpoint replaces master and leaves forks on the read base"
+    (getBasesFrom (some "U_e") "U_b" [.master, .forks] ==
+      [(none, "U_e"), (some .forks, "U_b")])
+  assertTrue "an endpoint keeps the chain order"
+    (getBasesFrom (some "U_e") "U_b" [.forks, .master] ==
+      [(some .forks, "U_b"), (none, "U_e")])
+  assertTrue "an endpoint has no effect on a chain without master"
+    (getBasesFrom (some "U_e") "U_b" [.forks] == [(some .forks, "U_b")])
+
 /-- `effectiveGetBases` pairs the lookup chain with read bases in trust order.
 This test covers the default chain and the `--cache-from` override. The
-`MATHLIB_CACHE_GET_URL` and `MATHLIB_CACHE_FROM` branches need process state,
-so the CI integration tests exercise them instead. -/
+`MATHLIB_CACHE_GET_URL` and `MATHLIB_CACHE_FROM` branches need process state;
+`test_getBasesFrom` covers the endpoint substitution. -/
 def test_effectiveGetBases : IO Unit := do
   IO.println "effectiveGetBases:"
   if (← getEnvNonEmpty "MATHLIB_CACHE_GET_URL").isSome ||
@@ -243,8 +260,8 @@ def fileURLOf (container? : Option Container) (repo url fileName : String)
 
 /-- URL construction for a cache file. The path shape follows the container
 (`Container.flatPath`), not the repo, so the same repo lands flat in `master`
-and prefixed in `forks`. A `none` container is the user-supplied-URL case
-(`MATHLIB_CACHE_GET_URL` / `_PUT_URL`), where the shape follows the repo alone.
+and prefixed in `forks`. A `none` container is the user-supplied read endpoint
+(`MATHLIB_CACHE_GET_URL`), which is flat for every repo.
 
 A per-SHA scope (`MATHLIB_CACHE_REPO_SCOPE`) inserts `{sha}` between repo and
 hash on prefixed paths only — `/f/{repo}/{sha}/{hash}` — keeping each commit's
@@ -267,13 +284,12 @@ def test_fileURL : IO Unit := do
   assertEq "forks prefixes by repo for a fork repo"
     "https://cache.example.org/mathlib4-forks/f/alice/mathlib4/abc.ltar"
     (fileURLOf (some .forks) "alice/mathlib4" base "abc.ltar")
-  -- No container (user-supplied URL): the shape follows the repo — flat for the
-  -- canonical repo, prefixed otherwise.
+  -- No container (user-supplied read endpoint): flat for every repo.
   assertEq "user URL is flat for the canonical repo"
     "https://custom.example/cache/f/abc.ltar"
     (fileURLOf none MATHLIBREPO "https://custom.example/cache" "abc.ltar")
-  assertEq "user URL prefixes by repo for a fork repo"
-    "https://custom.example/cache/f/alice/mathlib4/abc.ltar"
+  assertEq "user URL is flat for a fork repo too"
+    "https://custom.example/cache/f/abc.ltar"
     (fileURLOf none "alice/mathlib4" "https://custom.example/cache" "abc.ltar")
   -- A scope adds a `{sha}` path segment on prefixed paths.
   assertEq "scope adds a SHA segment on a fork path"
@@ -1900,19 +1916,21 @@ def test_readLocationsFrom : IO Unit := do
   assertTrue "unsafe scopes have no effect without forks"
     (paths (readLocationsFrom "Alice/Mathlib4" [(some .master, "U_m")] none ["abc3", "abc4"]) ==
       [("U_m/mathlib4-master/f/x.ltar", none)])
-  assertTrue "a fork endpoint retains its explicit scope"
-    (paths (readLocationsFrom "Alice/Mathlib4" [(none, "U_e")]
-      (some "abc1") [] (some "abc2")) ==
-      [("U_e/f/alice/mathlib4/abc1/x.ltar", some "abc1")])
-  assertTrue "an endpoint does not inherit the forks HEAD fallback"
-    (paths (readLocationsFrom "Alice/Mathlib4" [(none, "U_e")]
-      none [] (some "abc2")) == [("U_e/f/alice/mathlib4/x.ltar", none)])
-  assertTrue "a canonical endpoint stays flat and has no commit scope"
-    (paths (readLocationsFrom MATHLIBREPO [(none, "U_e")] (some "abc1") []) ==
-      [("U_e/f/x.ltar", none)])
-  assertTrue "unsafe scopes do not expand an endpoint"
-    (paths (readLocationsFrom "Alice/Mathlib4" [(none, "U_e")]
-      (some "abc1") ["abc3", "abc4"]) == [("U_e/f/alice/mathlib4/x.ltar", none)])
+  let endpointChain : List (Option Container × String) :=
+    [(none, "U_e"), (some .forks, "U_f")]
+  assertTrue "an endpoint is flat and forks keeps the HEAD fallback after it"
+    (paths (readLocationsFrom "Alice/Mathlib4" endpointChain none [] (some "abc2")) ==
+      [("U_e/f/x.ltar", none),
+       ("U_f/mathlib4-forks/f/alice/mathlib4/abc2/x.ltar", some "abc2")])
+  assertTrue "an explicit scope applies to forks and not to an endpoint"
+    (paths (readLocationsFrom "Alice/Mathlib4" endpointChain (some "abc1") [] (some "abc2")) ==
+      [("U_e/f/x.ltar", none),
+       ("U_f/mathlib4-forks/f/alice/mathlib4/abc1/x.ltar", some "abc1")])
+  assertTrue "unsafe scopes expand forks and not an endpoint"
+    (paths (readLocationsFrom "Alice/Mathlib4" endpointChain (some "abc1") ["abc3", "abc4"]) ==
+      [("U_e/f/x.ltar", none),
+       ("U_f/mathlib4-forks/f/alice/mathlib4/abc3/x.ltar", some "abc3"),
+       ("U_f/mathlib4-forks/f/alice/mathlib4/abc4/x.ltar", some "abc4")])
   assertTrue "an empty chain gives no locations"
     ((readLocationsFrom "Alice/Mathlib4" [] (some "abc1") ["abc3"]).isEmpty)
 
@@ -2076,6 +2094,7 @@ def runAll : IO Unit := do
   test_envValueNormalization
   test_getBaseURLFrom
   test_defaultContainersForRepo
+  test_getBasesFrom
   test_effectiveGetBases
   test_fileURL
   test_parseCacheFromList

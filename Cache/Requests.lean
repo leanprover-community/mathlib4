@@ -242,49 +242,58 @@ all repos use `cs` instead.
 -/
 initialize cacheFromOverride : IO.Ref (Option (List Container)) ← IO.mkRef none
 
-/-- Pair each container in a lookup chain with the read base (`getBaseURL`), in
-the chain's trust order. -/
-private def chainWithGetBases (containers : List Container) :
-    BaseIO (List (Option Container × String)) := do
-  let base ← getBaseURL
-  return containers.map (some ·, base)
+/--
+Pair each container in a lookup chain with its read base, in the chain's trust
+order. `endpoint?` replaces the `master` container: the pair has no container
+identity and names the endpoint's complete root URL. Every other container
+reads under `base`.
+-/
+def getBasesFrom (endpoint? : Option String) (base : String) (containers : List Container) :
+    List (Option Container × String) :=
+  containers.map fun c =>
+    match c, endpoint? with
+    | .master, some url => (none, url)
+    | c, _ => (some c, base)
 
 /--
 Resolve the read bases for a GitHub repo. Each base carries its container
-identity. The bases retain the lookup chain's trust order. A user-supplied
-endpoint has no container identity and names its complete root URL.
+identity. The bases retain the lookup chain's trust order.
 
-Precedence (most specific wins):
-1. `MATHLIB_CACHE_GET_URL` env var: a single anonymous URL that bypasses the
-   container logic entirely.
-2. `--cache-from` CLI override (via `cacheFromOverride`).
-3. `MATHLIB_CACHE_FROM` env var (same comma-separated shape as `--cache-from`):
+The lookup chain comes from the first of these that is set:
+1. `--cache-from` CLI override (via `cacheFromOverride`).
+2. `MATHLIB_CACHE_FROM` env var (same comma-separated shape as `--cache-from`):
    how CI widens the lookup chain to match its write target without touching
    each `cache get` call. The (repo, branch) → chain mapping lives in CI config,
    not here.
-4. `defaultContainersForRepo repo`: the repo-level fallback when nothing
+3. `defaultContainersForRepo repo`: the repo-level fallback when nothing
    overrides it.
+
+`MATHLIB_CACHE_GET_URL` names a single anonymous URL that serves the `master`
+artifacts. It replaces the `master` container in the chain and has no effect
+on the `forks` container, which reads under `getBaseURL` (see `getBasesFrom`).
+A checkout of a fork commit therefore reads the endpoint first and the fork
+artifacts of that commit second.
 
 An empty value means unset for both variables here, as it does for
 `MATHLIB_CACHE_BASE_URL`. `nonEmptyEnvValue` holds that rule.
 -/
 def effectiveGetBases (repo : String) : IO (List (Option Container × String)) := do
-  if let some url := normalizeBaseURL (← IO.getEnv "MATHLIB_CACHE_GET_URL") then
-    return [(none, url)]
-  if let some cliOverride ← cacheFromOverride.get then
-    return ← chainWithGetBases cliOverride
-  let envOverride? ← do
-    match (← getEnvNonEmpty "MATHLIB_CACHE_FROM") with
-    | none => pure none
-    | some s =>
-      match parseCacheFromList s with
-      | some cs => pure (some cs)
-      | none =>
-        IO.eprintln s!"Warning: ignoring MATHLIB_CACHE_FROM={s} \
-          (unrecognized container name). Known containers: \
-          {", ".intercalate (Container.all.map Container.name)}."
-        pure none
-  chainWithGetBases (envOverride?.getD (defaultContainersForRepo repo))
+  let containers ← do
+    if let some cliOverride ← cacheFromOverride.get then
+      pure cliOverride
+    else
+      match (← getEnvNonEmpty "MATHLIB_CACHE_FROM") with
+      | none => pure (defaultContainersForRepo repo)
+      | some s =>
+        match parseCacheFromList s with
+        | some cs => pure cs
+        | none =>
+          IO.eprintln s!"Warning: ignoring MATHLIB_CACHE_FROM={s} \
+            (unrecognized container name). Known containers: \
+            {", ".intercalate (Container.all.map Container.name)}."
+          pure (defaultContainersForRepo repo)
+  let endpoint? := normalizeBaseURL (← IO.getEnv "MATHLIB_CACHE_GET_URL")
+  return getBasesFrom endpoint? (← getBaseURL) containers
 
 /--
 `curl` flags that let a cache read follow a redirect, so a read base may answer
@@ -848,7 +857,8 @@ private def downloadFilesFromLocation (location : Location)
 
 /-- Build read locations from bases paired with optional container identities.
 `Container.location` adds each container's segment. A URL without a container
-identity is the complete root of a user-supplied endpoint.
+identity is the complete root of a user-supplied endpoint, which is flat and
+takes no scope.
 
 Without `--unsafe` (`unsafeScopes` empty), produce one location per input base
 at `scope?`. When no explicit scope applies, `headScope?` supplies the scope
@@ -856,15 +866,15 @@ only for the `forks` container. This lets a plain `cache get` read the fork
 artifacts for the checked-out commit. Other locations do not inherit HEAD.
 
 With `--unsafe`, produce one forks location per discovered SHA, in the supplied
-order. Every other input base produces one unscoped location, including an
-endpoint override. The explicit `scope?` and `headScope?` are ignored. -/
+order. Every other input base produces one unscoped location. The explicit
+`scope?` and `headScope?` are ignored. -/
 def readLocationsFrom (repo : String) (containerBases : List (Option Container × String))
     (scope? : Option String) (unsafeScopes : List String)
     (headScope? : Option String := none) : List Location :=
   containerBases.flatMap fun (c, base) =>
     let location scope? := match c with
       | some c => c.location base repo scope?
-      | none => Location.ofEndpoint base "MATHLIB_CACHE_GET_URL" repo scope?
+      | none => Location.ofReadEndpoint base "MATHLIB_CACHE_GET_URL"
     if unsafeScopes.isEmpty then
       [location (if c == some Container.forks then scope? <|> headScope? else scope?)]
     else if c == some Container.forks then
