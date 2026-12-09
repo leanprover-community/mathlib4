@@ -303,7 +303,7 @@ theorem frequently_curry_iff (p : α × β → Prop) :
   Filter.frequently_curry_iff p
 
 theorem tendsto_curry {φ : α → β → γ} {lc : Filter γ}
-    (h : ∀ᶠ a in f, Tendsto (fun b ↦ φ a b) g lc) : Tendsto ↿φ (f.curry g) lc :=
+    (h : ∀ᶠ a in f, Tendsto (φ a) g lc) : Tendsto ↿φ (f.curry g) lc :=
   Filter.Tendsto.curry h
 
 theorem frequently_curry_prod_iff :
