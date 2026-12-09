@@ -5,6 +5,7 @@ Authors: Patrick Massot, Kim Morrison
 -/
 module
 
+public import Mathlib.Algebra.Group.End
 public import Mathlib.Algebra.Order.Interval.Set.Instances
 public import Mathlib.Order.Interval.Set.ProjIcc
 public import Mathlib.Topology.Algebra.Ring.Real
@@ -268,6 +269,74 @@ lemma subtype_Ici_eq_Icc (x : I) : Subtype.val ⁻¹' (Ici ↑x) = Icc x 1 := by
 lemma subtype_Ioi_eq_Ioc (x : I) : Subtype.val ⁻¹' (Ioi ↑x) = Ioc x 1 := by
   rw [preimage_subtypeVal_Ioi]
   exact Ioc_top.symm
+
+/-! ### Self-maps of the unit interval -/
+
+/-- The submonoid of `Function.End I` consisting of monotone maps. -/
+def monotoneSubmonoid : Submonoid (Function.End I) where
+  carrier := {f | Monotone f}
+  one_mem' := monotone_id
+  mul_mem' := by
+    rintro f g hf hg
+    exact hf.comp hg
+
+/-- The submonoid of `Function.End I` consisting of maps fixing both endpoints. -/
+def fixEndsSubmonoid : Submonoid (Function.End I) where
+  carrier := {f | f 0 = 0 ∧ f 1 = 1}
+  one_mem' := ⟨rfl, rfl⟩
+  mul_mem' := by
+    rintro f g ⟨hf0, hf1⟩ ⟨hg0, hg1⟩
+    exact ⟨by change f (g 0) = 0; rw [hg0, hf0], by change f (g 1) = 1; rw [hg1, hf1]⟩
+
+/-- The submonoid of `Function.End I` consisting of continuous maps fixing both endpoints. Its
+elements are the reparametrisations of paths, see `Path.reparamMap`. -/
+def continuousFixEndsSubmonoid : Submonoid (Function.End I) where
+  carrier := {f | Continuous f ∧ f 0 = 0 ∧ f 1 = 1}
+  one_mem' := ⟨continuous_id, rfl, rfl⟩
+  mul_mem' := by
+    rintro f g hf hg
+    exact ⟨hf.1.comp hg.1, fixEndsSubmonoid.mul_mem' hf.2 hg.2⟩
+
+theorem continuousFixEndsSubmonoid_le_fixEndsSubmonoid :
+    continuousFixEndsSubmonoid ≤ fixEndsSubmonoid :=
+  fun _ hf => ⟨hf.2.1, hf.2.2⟩
+
+/-- The submonoid of `Function.End I` consisting of continuous monotone maps fixing both
+endpoints. These are the monotone reparametrisations of paths; such a map is automatically
+surjective, by the intermediate value theorem. Reparametrising a path by an element of this
+submonoid preserves its length (`Path.length`). -/
+def continuousMonotoneFixEndsSubmonoid : Submonoid (Function.End I) where
+  carrier := {f | Continuous f ∧ Monotone f ∧ f 0 = 0 ∧ f 1 = 1}
+  one_mem' := ⟨continuous_id, monotone_id, rfl, rfl⟩
+  mul_mem' := by
+    rintro f g hf hg
+    exact ⟨hf.1.comp hg.1, hf.2.1.comp hg.2.1, fixEndsSubmonoid.mul_mem' hf.2.2 hg.2.2⟩
+
+theorem continuousMonotoneFixEndsSubmonoid_le_continuousFixEndsSubmonoid :
+    continuousMonotoneFixEndsSubmonoid ≤ continuousFixEndsSubmonoid :=
+  fun _ hf => ⟨hf.1, hf.2.2⟩
+
+theorem continuousMonotoneFixEndsSubmonoid_le_monotoneSubmonoid :
+    continuousMonotoneFixEndsSubmonoid ≤ monotoneSubmonoid :=
+  fun _ hf => hf.2.1
+
+instance : CoeFun (↥continuousFixEndsSubmonoid) (fun _ => I → I) :=
+  ⟨fun f t => f.val t⟩
+
+instance : CoeFun (↥continuousMonotoneFixEndsSubmonoid) (fun _ => I → I) :=
+  ⟨fun f t => f.val t⟩
+
+/-- The subgroup of homeomorphisms of `I` fixing both endpoints. -/
+def fixEndsSubgroup : Subgroup (I ≃ₜ I) where
+  carrier := {e | e 0 = 0 ∧ e 1 = 1}
+  one_mem' := by simp
+  mul_mem' := by
+    rintro e₁ e₂ ⟨h₁₀, h₁₁⟩ ⟨h₂₀, h₂₁⟩
+    exact ⟨by rw [Homeomorph.mul_apply, h₂₀, h₁₀], by rw [Homeomorph.mul_apply, h₂₁, h₁₁]⟩
+  inv_mem' := by
+    rintro e ⟨h₀, h₁⟩
+    exact ⟨(congr_arg (⇑e.symm) h₀).symm.trans (e.left_inv 0),
+      (congr_arg (⇑e.symm) h₁).symm.trans (e.left_inv 1)⟩
 
 end unitInterval
 

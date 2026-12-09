@@ -24,8 +24,10 @@ In this file the unit interval `[0, 1]` in `ℝ` is denoted by `I`, and `X` is a
 * `Path.symm γ : Path y x` is the reverse of a path `γ : Path x y`.
 * `Path.trans γ γ' : Path x z` is the concatenation of two paths `γ : Path x y`, `γ' : Path y z`.
 * `Path.map γ hf : Path (f x) (f y)` is the image of `γ : Path x y` under a continuous map `f`.
-* `Path.reparam γ f hf hf₀ hf₁ : Path x y` is the reparametrisation of `γ : Path x y` by
-  a continuous map `f : I → I` fixing `0` and `1`.
+* `Path.reparamMap γ f : Path x y` is the reparametrisation of `γ : Path x y` by a bundled
+  continuous map `f : I → I` fixing `0` and `1`, i.e. an element of
+  `unitInterval.continuousFixEndsSubmonoid`.
+* `Path.reparam γ f hf hf₀ hf₁ : Path x y` is the deprecated unbundled variant of `Path.reparamMap`.
 * `Path.truncate γ t₀ t₁ : Path (γ t₀) (γ t₁)` is the path that follows `γ` from `t₀` to `t₁` and
   stays constant otherwise.
 * `Path.extend γ : C(ℝ, X)` is the extension `γ` to `ℝ` that is constant before `0` and after `1`.
@@ -621,40 +623,108 @@ theorem truncate_zero_one {a b : X} (γ : Path a b) :
 
 /-! #### Reparametrising a path -/
 
-/-- Given a path `γ` and a function `f : I → I` where `f 0 = 0` and `f 1 = 1`, `γ.reparam f` is the
-path defined by `γ ∘ f`.
--/
-def reparam (γ : Path x y) (f : I → I) (hfcont : Continuous f) (hf₀ : f 0 = 0) (hf₁ : f 1 = 1) :
-    Path x y where
-  toFun := γ ∘ f
-  continuous_toFun := by fun_prop
-  source' := by simp [hf₀]
-  target' := by simp [hf₁]
+/-- Reparametrise a path by a bundled continuous map fixing `0` and `1`. -/
+def reparamMap (γ : Path x y) (f : continuousFixEndsSubmonoid) : Path x y where
+  toFun := γ ∘ ⇑f
+  continuous_toFun := γ.continuous_toFun.comp f.property.1
+  source' := by
+    simpa only [Function.comp_apply, f.property.2.1] using γ.source
+  target' := by
+    simpa only [Function.comp_apply, f.property.2.2] using γ.target
+
+/-- Reparametrising a path by precomposition. -/
+instance : SMul (continuousFixEndsSubmonoid)ᵐᵒᵖ (Path x y) :=
+  ⟨fun f γ => γ.reparamMap f.unop⟩
 
 @[simp]
-theorem coe_reparam (γ : Path x y) {f : I → I} (hfcont : Continuous f) (hf₀ : f 0 = 0)
-    (hf₁ : f 1 = 1) : ⇑(γ.reparam f hfcont hf₀ hf₁) = γ ∘ f :=
-  rfl
+theorem smul_def (f : (continuousFixEndsSubmonoid)ᵐᵒᵖ) (γ : Path x y) :
+    f • γ = γ.reparamMap f.unop := rfl
+
+/-- Reparametrising a path is an action of the monoid of continuous maps `I → I` fixing the
+endpoints. The `MulOpposite` is needed because precomposition is contravariant: the underlying map
+of `γ.reparamMap f` is `γ ∘ f`. -/
+instance : MulAction (continuousFixEndsSubmonoid)ᵐᵒᵖ (Path x y) where
+  one_smul _ := rfl
+  mul_smul _ _ _ := rfl
 
 @[simp]
-theorem reparam_id (γ : Path x y) : γ.reparam id continuous_id rfl rfl = γ := by
-  ext
-  rfl
+theorem reparamMap_one (γ : Path x y) : γ.reparamMap 1 = γ := rfl
 
-theorem range_reparam (γ : Path x y) {f : I → I} (hfcont : Continuous f) (hf₀ : f 0 = 0)
-    (hf₁ : f 1 = 1) : range (γ.reparam f hfcont hf₀ hf₁) = range γ := by
-  change range (γ ∘ f) = range γ
-  have : range f = univ := by
+@[simp]
+theorem reparamMap_reparamMap (γ : Path x y) (f g : continuousFixEndsSubmonoid) :
+    (γ.reparamMap f).reparamMap g = γ.reparamMap (f * g) := rfl
+
+@[simp]
+theorem coe_reparamMap (γ : Path x y) (f : continuousFixEndsSubmonoid) :
+    ⇑(γ.reparamMap f) = γ ∘ ⇑f := rfl
+
+@[simp]
+theorem reparamMap_apply (γ : Path x y) (f : continuousFixEndsSubmonoid) (t : I) :
+    (γ.reparamMap f) t = γ (f t) := rfl
+
+theorem range_reparamMap (γ : Path x y) (f : continuousFixEndsSubmonoid) :
+    range (γ.reparamMap f) = range γ := by
+  let g : I → I := ⇑f
+  have hgc : Continuous g := f.property.1
+  have hg₀ : g 0 = 0 := f.property.2.1
+  have hg₁ : g 1 = 1 := f.property.2.2
+  change range (γ ∘ g) = range γ
+  have : range g = univ := by
     rw [range_eq_univ]
     intro t
-    have h₁ : Continuous (Set.IccExtend (zero_le_one' ℝ) f) := by fun_prop
+    have h₁ : Continuous (Set.IccExtend (zero_le_one' ℝ) g) := by fun_prop
     have := intermediate_value_Icc (zero_le_one' ℝ) h₁.continuousOn
-    rw [IccExtend_left, IccExtend_right, Icc.mk_zero, Icc.mk_one, hf₀, hf₁] at this
+    rw [IccExtend_left, IccExtend_right, Icc.mk_zero, Icc.mk_one, hg₀, hg₁] at this
     rcases this t.property with ⟨w, hw₁, hw₂⟩
     rw [IccExtend_of_mem _ _ hw₁] at hw₂
     exact ⟨_, hw₂⟩
   rw [range_comp, this, image_univ]
 
+theorem refl_reparamMap {f : continuousFixEndsSubmonoid} :
+    (refl x).reparamMap f = refl x := rfl
+
+/-- Reparametrise a path by a continuous monotone map fixing both endpoints. -/
+def monoReparam (γ : Path x y) (f : continuousMonotoneFixEndsSubmonoid) : Path x y :=
+  γ.reparamMap
+    (Submonoid.inclusion continuousMonotoneFixEndsSubmonoid_le_continuousFixEndsSubmonoid f)
+
+@[simp]
+theorem monoReparam_apply (γ : Path x y) (f : continuousMonotoneFixEndsSubmonoid) (t : I) :
+    (γ.monoReparam f) t = γ (f t) := rfl
+
+theorem monoReparam_eq_reparamMap (γ : Path x y) (f : continuousMonotoneFixEndsSubmonoid) :
+    γ.monoReparam f =
+      γ.reparamMap
+        (Submonoid.inclusion continuousMonotoneFixEndsSubmonoid_le_continuousFixEndsSubmonoid f) :=
+  rfl
+
+/-- Given a path `γ` and a function `f : I → I` where `f 0 = 0` and `f 1 = 1`, `γ.reparam f` is the
+path defined by `γ ∘ f`. -/
+@[deprecated "Use `Path.reparamMap ⟨f, hfcont, hf₀, hf₁⟩` instead." (since := "2026-12-09")]
+def reparam (γ : Path x y) (f : I → I) (hfcont : Continuous f) (hf₀ : f 0 = 0) (hf₁ : f 1 = 1) :
+    Path x y :=
+  γ.reparamMap ⟨f, hfcont, hf₀, hf₁⟩
+
+set_option linter.deprecated false in
+@[simp, deprecated "Use `Path.coe_reparamMap` instead." (since := "2026-12-09")]
+theorem coe_reparam (γ : Path x y) {f : I → I} (hfcont : Continuous f) (hf₀ : f 0 = 0)
+    (hf₁ : f 1 = 1) : ⇑(γ.reparam f hfcont hf₀ hf₁) = γ ∘ f :=
+  rfl
+
+set_option linter.deprecated false in
+@[simp, deprecated "Use `Path.reparamMap_one` instead." (since := "2026-12-09")]
+theorem reparam_id (γ : Path x y) : γ.reparam id continuous_id rfl rfl = γ := by
+  ext
+  rfl
+
+set_option linter.deprecated false in
+@[deprecated "Use `Path.range_reparamMap` instead." (since := "2026-12-09")]
+theorem range_reparam (γ : Path x y) {f : I → I} (hfcont : Continuous f) (hf₀ : f 0 = 0)
+    (hf₁ : f 1 = 1) : range (γ.reparam f hfcont hf₀ hf₁) = range γ :=
+  range_reparamMap γ ⟨f, hfcont, hf₀, hf₁⟩
+
+set_option linter.deprecated false in
+@[deprecated "Use `Path.refl_reparamMap` instead." (since := "2026-12-09")]
 theorem refl_reparam {f : I → I} (hfcont : Continuous f) (hf₀ : f 0 = 0) (hf₁ : f 1 = 1) :
     (refl x).reparam f hfcont hf₀ hf₁ = refl x := by
   ext
