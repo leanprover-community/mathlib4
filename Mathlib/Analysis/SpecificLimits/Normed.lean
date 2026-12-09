@@ -944,8 +944,8 @@ theorem Monotone.cauchySeq_series_mul_of_tendsto_zero_of_bounded (hfa : Monotone
     apply Real.uniformContinuous_const_mul.comp_cauchySeq
     simp_rw [sum_range_sub, sub_eq_add_neg]
     exact (Tendsto.cauchySeq hf0).add_const
-  · rw [norm_smul, mul_comm]
-    exact mul_le_mul_of_nonneg_right (hgb _) (abs_nonneg _)
+  · rw [norm_smul, Real.norm_eq_abs, ← sub_eq_add_neg, mul_comm]
+    grw [hgb]
 
 /-- **Dirichlet's test** for antitone sequences. -/
 theorem Antitone.cauchySeq_series_mul_of_tendsto_zero_of_bounded (hfa : Antitone f)
