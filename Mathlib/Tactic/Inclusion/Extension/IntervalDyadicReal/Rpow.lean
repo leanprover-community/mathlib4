@@ -12,7 +12,7 @@ public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Log
 /-!
 # `Real.rpow` extension for tactic `dyadic_interval`
 
-This file implements `Real.rpow` extension for the tactic `dyadic_interval`.
+This file implements a `Real.rpow` extension for the `dyadic_interval` tactic.
 -/
 
 public section
