@@ -13,6 +13,7 @@ public import Mathlib.CategoryTheory.HomCongr
 # Conjugate morphisms by isomorphisms
 
 An isomorphism `α : X ≅ Y` defines
+
 - a monoid isomorphism
   `CategoryTheory.Iso.conj : End X ≃* End Y` by `α.conj f = α.inv ≫ f ≫ α.hom`;
 - a group isomorphism `CategoryTheory.Iso.conjAut : Aut X ≃* Aut Y` by
