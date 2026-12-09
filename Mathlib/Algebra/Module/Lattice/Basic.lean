@@ -222,7 +222,7 @@ section map
 
 variable {W : Type*} [AddCommGroup W] [Module R W] [Module A W] [IsScalarTower R A W]
 
-theorem map [IsLattice A M] {f : V →ₗ[A] W} (hf : Set.InjOn f (span A (M : Set V))) :
+protected theorem map [IsLattice A M] {f : V →ₗ[A] W} (hf : Set.InjOn f (span A (M : Set V))) :
     IsLattice A (M.map (f.restrictScalars R)) where
   fg := (fg A M).map _
   linearIndepOn s hs hli := by
@@ -245,9 +245,9 @@ theorem of_map {f : V →ₗ[A] W} (hf : Set.InjOn f M) [IsLattice A (M.map (f.r
 
 theorem map_iff {f : V →ₗ[A] W} (hf : Set.InjOn f (span A (M : Set V))) :
     IsLattice A (M.map (f.restrictScalars R)) ↔ IsLattice A M :=
-  ⟨fun _ ↦ of_map A M (hf.mono subset_span), fun _ ↦ map A M hf⟩
+  ⟨fun _ ↦ of_map A M (hf.mono subset_span), fun _ ↦ IsLattice.map A M hf⟩
 
-theorem comap [IsLattice A M] {f : W →ₗ[A] V} (hf : Function.Injective f)
+protected theorem comap [IsLattice A M] {f : W →ₗ[A] V} (hf : Function.Injective f)
     (hM : (M : Set V) ⊆ Set.range f) : IsLattice A (M.comap (f.restrictScalars R)) :=
   have : IsLattice A ((M.comap (f.restrictScalars R)).map (f.restrictScalars R)) := by
     rwa [map_comap_eq_of_le hM]
@@ -255,22 +255,22 @@ theorem comap [IsLattice A M] {f : W →ₗ[A] V} (hf : Function.Injective f)
 
 theorem of_comap {f : W →ₗ[A] V} (hf : Function.Injective f) (hM : (M : Set V) ⊆ Set.range f)
     [IsLattice A (M.comap (f.restrictScalars R))] : IsLattice A M := by
-  have := map A (M.comap (f.restrictScalars R)) hf.injOn
+  have := IsLattice.map A (M.comap (f.restrictScalars R)) hf.injOn
   rwa [map_comap_eq_of_le hM] at this
 
 theorem comap_iff {f : W →ₗ[A] V} (hf : Function.Injective f) (hM : (M : Set V) ⊆ Set.range f) :
     IsLattice A (M.comap (f.restrictScalars R)) ↔ IsLattice A M :=
-  ⟨fun _ ↦ of_comap A M hf hM, fun _ ↦ comap A M hf hM⟩
+  ⟨fun _ ↦ of_comap A M hf hM, fun _ ↦ IsLattice.comap A M hf hM⟩
 
 /-- The image of a lattice under an `A`-linear equivalence is a lattice. -/
 instance [IsLattice A M] (e : V ≃ₗ[A] W) :
     IsLattice A (M.map (e.restrictScalars R).toLinearMap) :=
-  map A M e.injective.injOn
+  IsLattice.map A M e.injective.injOn
 
 /-- The preimage of a lattice under an `A`-linear equivalence is a lattice. -/
 instance [IsLattice A M] (e : W ≃ₗ[A] V) :
     IsLattice A (M.comap (e.restrictScalars R).toLinearMap) :=
-  comap A M e.injective fun x _ ↦ e.surjective x
+  IsLattice.comap A M e.injective fun x _ ↦ e.surjective x
 
 end map
 
