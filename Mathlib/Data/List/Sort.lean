@@ -634,12 +634,11 @@ theorem sortedLE_orderedInsert_lt {a : α} :
     SortedLE (l.orderedInsert (· < ·) a) ↔ SortedLE l := by
   grind [pairwise_orderedInsert_iff, lt_iff_le_not_ge, Std.Total]
 
-alias ⟨_, SortedLE.orderedInsert_lt⟩ := sortedLE_orderedInsert_lt
-
 theorem sortedGE_orderedInsert_gt {a : α} :
     SortedGE (l.orderedInsert (· > ·) a) ↔ SortedGE l := by
   grind [pairwise_orderedInsert_iff, lt_iff_le_not_ge, Std.Total]
 
+alias ⟨_, SortedLE.orderedInsert_lt⟩ := sortedLE_orderedInsert_lt
 alias ⟨_, SortedGE.orderedInsert_gt⟩ := sortedGE_orderedInsert_gt
 
 end OrderedInsert
