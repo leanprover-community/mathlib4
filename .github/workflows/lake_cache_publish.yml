@@ -120,38 +120,6 @@ jobs:
           working_directory: pr-branch
           cache_bin: ../tools-branch/.lake/build/bin/cache
 
-      # Finds the nearest of the 99 previous commits that production has a
-      # cache for. This step runs outside the sandbox and reads only the GitHub
-      # API and the public bucket. Without such a commit, for example on a new
-      # toolchain, Lake packs every module.
-      - name: Find the nearest published ancestor
-        id: ancestor
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          slug="$(tr -c 'A-Za-z0-9._-' '-' < <(printf %s "$(cat pr-branch/lean-toolchain)"))"
-          for sha in $(gh api "repos/${GITHUB_REPOSITORY}/commits?sha=${BUILT_SHA}&per_page=100" --jq '.[1:][].sha'); do
-            if curl -fsI "https://lakecache.mathlib.org/revisions/mathlib4/mathlib/${slug}/${sha}/${sha}.jsonl" >/dev/null 2>&1; then
-              echo "sha=${sha}" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-          done
-          echo "::notice::no published ancestor on ${slug}; Lake packs every module"
-
-      # Lake then packs only the modules that changed since the ancestor.
-      - name: Warm start from the nearest published ancestor
-        if: ${{ steps.ancestor.outputs.sha != '' }}
-        shell: landrun --unrestricted-network --rox /usr --rox /etc --rw /dev --rox /home/lean/.elan --rox /home/lean/actions-runner/_work --rw pr-branch/.lake/ --env PATH --env HOME --env CI --env LEAN_SRC_PATH --env TRUSTED_LEAN_PREFIX --env LAKE_CACHE_DIR --env ANCESTOR -- bash -euxo pipefail {0}
-        env:
-          ANCESTOR: ${{ steps.ancestor.outputs.sha }}
-        run: |
-          export PATH="${TRUSTED_LEAN_PREFIX:?trusted toolchain sysroot not set}/bin:${PATH}"
-          cd pr-branch
-          ../tools-branch/.lake/build/bin/cache get --lake-cache --scope="$ANCESTOR" \
-            || echo "::warning::warm start from ${ANCESTOR:0:12} failed; Lake packs every module"
-
       # Writes the dependency names for the next step, whose sandbox has no
       # `jq`. The staging directory must exist before a landrun step can write
       # it.
