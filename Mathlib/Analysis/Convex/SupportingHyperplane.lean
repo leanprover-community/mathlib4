@@ -51,9 +51,9 @@ variable {s : Set E} {x : E}
 /-- Given a convex set `s` in `E` with an empty interior and a point `x ∈ closure s`, there exists
 a continuous nonzero linear functional `f` such that `f x = f y` for all `y ∈ s`. -/
 theorem Convex.exists_hyperplane_containing_of_interior_eq_empty
-    [Nontrivial E] (hconv : Convex ℝ s) (hi : interior s = ∅) (hx : x ∈ closure s) :
+    [Nontrivial E] (hs : Convex ℝ s) (hi : interior s = ∅) (hx : x ∈ closure s) :
     ∃ f : StrongDual ℝ E, f ≠ 0 ∧ ∀ y ∈ s, f x = f y := by
-  obtain ⟨f, hf, hs⟩ := hconv.exists_vectorSpan_le_ker_of_interior_eq_empty hi
+  obtain ⟨f, hf, hs⟩ := hs.exists_vectorSpan_le_ker_of_interior_eq_empty hi
   let g := f.toContinuousLinearMap
   have hg := LinearMap.toContinuousLinearMap.map_ne_zero_iff.mpr hf
   refine ⟨g, hg, fun y hy ↦ ?_⟩
@@ -67,11 +67,11 @@ theorem Convex.exists_hyperplane_containing_of_interior_eq_empty
 
 /-- **Supporting hyperplane theorem**: Given a convex set `s` and a point `x ∈ frontier s`,
 there exists a continuous nonzero linear functional `f` such that `f y ≤ f x` for all `y ∈ s`. -/
-theorem Convex.exists_supporting_hyperplane (hconv : Convex ℝ s) (hx : x ∈ frontier s) :
+theorem Convex.exists_supporting_hyperplane (hs : Convex ℝ s) (hx : x ∈ frontier s) :
     ∃ f : StrongDual ℝ E, f ≠ 0 ∧ ∀ y ∈ s, f y ≤ f x := by
   obtain he | hne := (interior s).eq_empty_or_nonempty
   · obtain _ | _ := subsingleton_or_nontrivial E
     · simp at hx
-    · obtain ⟨f, hf, hs⟩ := hconv.exists_hyperplane_containing_of_interior_eq_empty he hx.1
-      exact ⟨f, hf, fun y hy ↦ (hs y hy).ge⟩
-  · exact geometric_hahn_banach_of_nonempty_interior_point hconv hx.2 hne
+    · obtain ⟨f, hf, hxy⟩ := hs.exists_hyperplane_containing_of_interior_eq_empty he hx.1
+      exact ⟨f, hf, fun y hy ↦ (hxy y hy).ge⟩
+  · exact geometric_hahn_banach_of_nonempty_interior_point hs hx.2 hne

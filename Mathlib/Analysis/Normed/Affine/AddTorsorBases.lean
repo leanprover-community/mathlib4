@@ -145,13 +145,13 @@ theorem Convex.interior_nonempty_iff_affineSpan_eq_top [FiniteDimensional ℝ V]
     (hs : Convex ℝ s) : (interior s).Nonempty ↔ affineSpan ℝ s = ⊤ := by
   rw [← interior_convexHull_nonempty_iff_affineSpan_eq_top, hs.convexHull_eq]
 
-/-- Given a convex set `s` in `E` with an empty interior, there exists
+/-- Given a convex set `s` in `V` with an empty interior, there exists
 a nonzero linear functional `f` that maps the vector span of `s` to zero. -/
 theorem Convex.exists_vectorSpan_le_ker_of_interior_eq_empty
-    [FiniteDimensional ℝ V] [Nontrivial V] {s : Set V} (hconv : Convex ℝ s) (hi : interior s = ∅) :
+    [FiniteDimensional ℝ V] [Nontrivial V] {s : Set V} (hs : Convex ℝ s) (hi : interior s = ∅) :
     ∃ (f : Module.Dual ℝ V), f ≠ 0 ∧ vectorSpan ℝ s ≤ LinearMap.ker f := by
   have haff : ¬affineSpan ℝ s = ⊤ :=
-    mt hconv.interior_nonempty_iff_affineSpan_eq_top.mpr (by simp [hi])
+    mt hs.interior_nonempty_iff_affineSpan_eq_top.mpr (by simp [hi])
   have hvec : vectorSpan ℝ s < ⊤ := by
     rw [AffineSubspace.affineSpan_eq_top_iff_vectorSpan_eq_top_of_nontrivial] at haff
     exact Ne.lt_top haff
