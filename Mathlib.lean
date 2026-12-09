@@ -2085,11 +2085,13 @@ public import Mathlib.Analysis.Convex.Strict.Extreme
 public import Mathlib.Analysis.Convex.StrictCombination
 public import Mathlib.Analysis.Convex.StrictConvexBetween
 public import Mathlib.Analysis.Convex.StrictConvexSpace
+public import Mathlib.Analysis.Convex.Strong
 public import Mathlib.Analysis.Convex.Strong.Basic
 public import Mathlib.Analysis.Convex.Strong.InnerProductSpace
 public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Analysis.Convex.TotallyBounded
 public import Mathlib.Analysis.Convex.TriangleEquality
+public import Mathlib.Analysis.Convex.Uniform
 public import Mathlib.Analysis.Convex.Uniform.Function
 public import Mathlib.Analysis.Convex.Uniform.Space
 public import Mathlib.Analysis.Convex.Visible
