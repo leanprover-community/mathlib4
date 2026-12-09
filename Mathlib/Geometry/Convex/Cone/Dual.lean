@@ -68,7 +68,7 @@ alias dual_le_dual := dual_anti
 
 lemma dual_antitone : Antitone (dual p) := fun _ _ h => dual_anti h
 
-/-- The inner dual cone of a singleton is given by the preimage of the positive cone under the
+/-- The dual cone of a singleton is given by the preimage of the nonnegative cone under the
 linear map `p x`. -/
 lemma dual_singleton (x : M) : dual p {x} = (nonneg R R).comap (p x) := by ext; simp
 

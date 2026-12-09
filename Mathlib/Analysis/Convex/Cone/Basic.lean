@@ -150,7 +150,9 @@ section Nonneg
 variable [PartialOrder E] [IsOrderedAddMonoid E] [PosSMulMono R E] [OrderClosedTopology E] {x : E}
 
 variable (R E) in
-/-- The proper cone of nonnegative elements in an ordered module. -/
+/-- The proper cone of nonnegative elements in an ordered module. This is also known as *positive
+cone* in the literature, but we use `nonneg` for consistency with `PointedCone.nonneg` and other
+cone types. -/
 @[simps!]
 def nonneg : ProperCone R E where
   toSubmodule := PointedCone.nonneg R E
