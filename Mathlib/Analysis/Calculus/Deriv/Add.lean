@@ -60,24 +60,15 @@ theorem HasDerivAt.add (hf : HasDerivAt f f' x) (hg : HasDerivAt g g' x) :
     HasDerivAt (f + g) (f' + g') x :=
   HasDerivAtFilter.add hf hg
 
-theorem derivWithin_fun_add (hf : DifferentiableWithinAt 𝕜 f s x)
+@[to_fun derivWithin_fun_add]
+theorem derivWithin_add (hf : DifferentiableWithinAt 𝕜 f s x)
     (hg : DifferentiableWithinAt 𝕜 g s x) :
-    derivWithin (fun y ↦ f y + g y) s x = derivWithin f s x + derivWithin g s x := by
+    derivWithin (f + g) s x = derivWithin f s x + derivWithin g s x := by
   by_cases hsx : UniqueDiffWithinAt 𝕜 s x
   · exact (hf.hasDerivWithinAt.add hg.hasDerivWithinAt).derivWithin hsx
   · simp [derivWithin_zero_of_not_uniqueDiffWithinAt hsx]
 
-theorem derivWithin_add (hf : DifferentiableWithinAt 𝕜 f s x)
-    (hg : DifferentiableWithinAt 𝕜 g s x) :
-    derivWithin (f + g) s x = derivWithin f s x + derivWithin g s x :=
-  derivWithin_fun_add hf hg
-
-@[simp]
-theorem deriv_fun_add (hf : DifferentiableAt 𝕜 f x) (hg : DifferentiableAt 𝕜 g x) :
-    deriv (fun y ↦ f y + g y) x = deriv f x + deriv g x :=
-  (hf.hasDerivAt.add hg.hasDerivAt).deriv
-
-@[simp]
+@[to_fun (attr := simp) deriv_fun_add]
 theorem deriv_add (hf : DifferentiableAt 𝕜 f x) (hg : DifferentiableAt 𝕜 g x) :
     deriv (f + g) x = deriv f x + deriv g x :=
   (hf.hasDerivAt.add hg.hasDerivAt).deriv
@@ -223,24 +214,14 @@ theorem HasDerivAt.sum (h : ∀ i ∈ u, HasDerivAt (A i) (A' i) x) :
     HasDerivAt (∑ i ∈ u, A i) (∑ i ∈ u, A' i) x :=
   HasDerivAtFilter.sum h
 
-theorem derivWithin_fun_sum (h : ∀ i ∈ u, DifferentiableWithinAt 𝕜 (A i) s x) :
-    derivWithin (fun y ↦ ∑ i ∈ u, A i y) s x = ∑ i ∈ u, derivWithin (A i) s x := by
-  by_cases hsx : UniqueDiffWithinAt 𝕜 s x
-  · exact (HasDerivWithinAt.fun_sum fun i hi ↦ (h i hi).hasDerivWithinAt).derivWithin hsx
-  · simp [derivWithin_zero_of_not_uniqueDiffWithinAt hsx]
-
+@[to_fun derivWithin_fun_sum]
 theorem derivWithin_sum (h : ∀ i ∈ u, DifferentiableWithinAt 𝕜 (A i) s x) :
     derivWithin (∑ i ∈ u, A i) s x = ∑ i ∈ u, derivWithin (A i) s x := by
   by_cases hsx : UniqueDiffWithinAt 𝕜 s x
   · exact (HasDerivWithinAt.sum fun i hi ↦ (h i hi).hasDerivWithinAt).derivWithin hsx
   · simp [derivWithin_zero_of_not_uniqueDiffWithinAt hsx]
 
-@[simp]
-theorem deriv_fun_sum (h : ∀ i ∈ u, DifferentiableAt 𝕜 (A i) x) :
-    deriv (fun y ↦ ∑ i ∈ u, A i y) x = ∑ i ∈ u, deriv (A i) x :=
-  (HasDerivAt.fun_sum fun i hi ↦ (h i hi).hasDerivAt).deriv
-
-@[simp]
+@[to_fun (attr := simp) deriv_fun_sum]
 theorem deriv_sum (h : ∀ i ∈ u, DifferentiableAt 𝕜 (A i) x) :
     deriv (∑ i ∈ u, A i) x = ∑ i ∈ u, deriv (A i) x :=
   (HasDerivAt.sum fun i hi ↦ (h i hi).hasDerivAt).deriv
@@ -362,22 +343,14 @@ theorem HasStrictDerivAt.sub (hf : HasStrictDerivAt f f' x) (hg : HasStrictDeriv
     HasStrictDerivAt (f - g) (f' - g') x :=
   HasDerivAtFilter.sub hf hg
 
-theorem derivWithin_fun_sub (hf : DifferentiableWithinAt 𝕜 f s x)
-    (hg : DifferentiableWithinAt 𝕜 g s x) :
-    derivWithin (fun y ↦ f y - g y) s x = derivWithin f s x - derivWithin g s x := by
-  simp only [sub_eq_add_neg, derivWithin_fun_add hf hg.fun_neg, derivWithin.fun_neg]
-
+-- XXX: why is `deriv_sub` tagged simp, but this lemma not?
+@[to_fun derivWithin_fun_sub]
 theorem derivWithin_sub (hf : DifferentiableWithinAt 𝕜 f s x)
     (hg : DifferentiableWithinAt 𝕜 g s x) :
-    derivWithin (f - g) s x = derivWithin f s x - derivWithin g s x :=
-  derivWithin_fun_sub hf hg
+    derivWithin (f - g) s x = derivWithin f s x - derivWithin g s x := by
+  simp only [sub_eq_add_neg, derivWithin_add hf hg.neg, derivWithin.neg]
 
-@[simp]
-theorem deriv_fun_sub (hf : DifferentiableAt 𝕜 f x) (hg : DifferentiableAt 𝕜 g x) :
-    deriv (fun y ↦ f y - g y) x = deriv f x - deriv g x :=
-  (hf.hasDerivAt.sub hg.hasDerivAt).deriv
-
-@[simp]
+@[to_fun (attr := simp) deriv_fun_sub]
 theorem deriv_sub (hf : DifferentiableAt 𝕜 f x) (hg : DifferentiableAt 𝕜 g x) :
     deriv (f - g) x = deriv f x - deriv g x :=
   (hf.hasDerivAt.sub hg.hasDerivAt).deriv
