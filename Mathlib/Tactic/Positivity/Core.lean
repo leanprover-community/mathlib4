@@ -994,6 +994,7 @@ positive/nonnegative/nonzero and combining this into a final proof. This tactic 
 goal or fails.
 
 For each subexpression `e`, `positivity` will try to:
+
 * try `@[positivity]`-tagged extensions to recursively prove `e` is positive/nonnegative/nonzero
   based on its subexpressions (see the `positivity` attribute for more details), or
 * apply `@[positivity_lemma]`-tagged lemmas such as `Real.exp_pos`, proving their premises

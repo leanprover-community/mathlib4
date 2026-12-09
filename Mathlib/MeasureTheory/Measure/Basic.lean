@@ -37,12 +37,14 @@ We get countable subadditivity for all sets, but only countable additivity for m
 
 You often don't want to define a measure via its constructor.
 Two ways that are sometimes more convenient:
+
 * `Measure.ofMeasurable` is a way to define a measure by only giving its value on measurable sets
   and proving the properties (1) and (2) mentioned above.
 * `OuterMeasure.toMeasure` is a way of obtaining a measure from an outer measure by showing that
   all measurable sets in the measurable space are Carathéodory measurable.
 
 To prove that two measures are equal, there are multiple options:
+
 * `ext`: two measures are equal if they are equal on all measurable sets.
 * `ext_of_generateFrom_of_iUnion`: two measures are equal if they are equal on a π-system generating
   the measurable sets, if the π-system contains a spanning increasing sequence of sets where the
