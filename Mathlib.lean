@@ -1340,6 +1340,7 @@ public import Mathlib.Algebra.Ring.Prod
 public import Mathlib.Algebra.Ring.Rat
 public import Mathlib.Algebra.Ring.Regular
 public import Mathlib.Algebra.Ring.Semiconj
+public import Mathlib.Algebra.Ring.Semireal.Basic
 public import Mathlib.Algebra.Ring.Semireal.Defs
 public import Mathlib.Algebra.Ring.Shrink
 public import Mathlib.Algebra.Ring.Subgroup
@@ -5513,6 +5514,7 @@ public import Mathlib.LinearAlgebra.Quotient.Defs
 public import Mathlib.LinearAlgebra.Quotient.Pi
 public import Mathlib.LinearAlgebra.Ray
 public import Mathlib.LinearAlgebra.Reflection
+public import Mathlib.LinearAlgebra.Resolvent
 public import Mathlib.LinearAlgebra.RootSystem.Base
 public import Mathlib.LinearAlgebra.RootSystem.BaseChange
 public import Mathlib.LinearAlgebra.RootSystem.BaseExists
@@ -6355,6 +6357,7 @@ public import Mathlib.Order.Defs.Unbundled
 public import Mathlib.Order.DirSupClosed
 public import Mathlib.Order.Directed
 public import Mathlib.Order.DirectedInverseSystem
+public import Mathlib.Order.DiscreteOrder
 public import Mathlib.Order.Disjoint
 public import Mathlib.Order.Disjointed
 public import Mathlib.Order.Extension.Linear
@@ -7777,6 +7780,7 @@ public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Exp
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Init
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Log
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Pi
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Rational
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Series
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sqrt
@@ -8103,6 +8107,7 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Extend
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Matrix
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Positive
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
@@ -8378,6 +8383,7 @@ public import Mathlib.Topology.DenseEmbedding
 public import Mathlib.Topology.DerivedSet
 public import Mathlib.Topology.DiscreteQuotient
 public import Mathlib.Topology.DiscreteSubset
+public import Mathlib.Topology.EMetricSpace.ArcLength
 public import Mathlib.Topology.EMetricSpace.Basic
 public import Mathlib.Topology.EMetricSpace.BoundedVariation
 public import Mathlib.Topology.EMetricSpace.Defs
@@ -8386,6 +8392,7 @@ public import Mathlib.Topology.EMetricSpace.Lipschitz
 public import Mathlib.Topology.EMetricSpace.MulOpposite
 public import Mathlib.Topology.EMetricSpace.PairReduction
 public import Mathlib.Topology.EMetricSpace.Paracompact
+public import Mathlib.Topology.EMetricSpace.PathLength
 public import Mathlib.Topology.EMetricSpace.Pi
 public import Mathlib.Topology.EMetricSpace.VariationOnFromTo
 public import Mathlib.Topology.EMetricSpace.Weak

@@ -61,7 +61,7 @@ variable (R : Type u) (S : Type v) [CommRing R] [CommRing S] [Algebra R S]
 
 /-- The kernel of the multiplication map `S ⊗[R] S →ₐ[R] S`. -/
 abbrev KaehlerDifferential.ideal : Ideal (S ⊗[R] S) :=
-  RingHom.ker (TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S)
+  RingHom.ker ((TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S) : S ⊗[R] S →+* S)
 
 variable {S}
 
@@ -111,7 +111,7 @@ theorem KaehlerDifferential.submodule_span_range_eq_ideal :
     exact KaehlerDifferential.one_smul_sub_smul_one_mem_ideal _ _
   · rintro x (hx : _ = _)
     have : x - TensorProduct.lmul' (S := S) R x ⊗ₜ[R] (1 : S) = x := by
-      rw [hx, TensorProduct.zero_tmul, sub_zero]
+      rw [← RingHom.coe_coe, hx, TensorProduct.zero_tmul, sub_zero]
     rw [← this]
     clear this hx
     refine TensorProduct.inductionOn x ?_ ?_
@@ -294,7 +294,8 @@ def Derivation.liftKaehlerDifferential (D : Derivation R S M) : Ω[S⁄R] →ₗ
     · rintro x hx y -
       rw [RingHom.mem_ker] at hx
       dsimp
-      rw [Derivation.tensorProductTo_mul, hx, y.prop, zero_smul, zero_smul, zero_add]
+      rw [Derivation.tensorProductTo_mul, ← RingHom.coe_coe, hx, y.prop, zero_smul, zero_smul,
+        zero_add]
     · intro x y ex ey; rw [map_add, ex, ey, zero_add]
 
 theorem Derivation.liftKaehlerDifferential_apply (D : Derivation R S M) (x) :
@@ -543,11 +544,11 @@ set_option backward.isDefEq.respectTransparency.types false in
 noncomputable def KaehlerDifferential.derivationQuotKerTotal :
     Derivation R S ((S →₀ S) ⧸ KaehlerDifferential.kerTotal R S) where
   toFun x := 1𝖣x
-  map_add' _ _ := KaehlerDifferential.kerTotal_mkQ_single_add _ _ _ _ _
-  map_smul' _ _ := KaehlerDifferential.kerTotal_mkQ_single_smul _ _ _ _ _
+  map_add' _ _ := KaehlerDifferential.kerTotal_mkQ_single_add ..
+  map_smul' _ _ := KaehlerDifferential.kerTotal_mkQ_single_smul ..
   map_one_eq_zero' := KaehlerDifferential.kerTotal_mkQ_single_algebraMap_one _ _ _
   leibniz' a b :=
-    (KaehlerDifferential.kerTotal_mkQ_single_mul _ _ _ _ _).trans
+    (KaehlerDifferential.kerTotal_mkQ_single_mul ..).trans
       (by simp_rw [← Finsupp.smul_single_one _ (1 * _ : S)]; dsimp; simp)
 
 theorem KaehlerDifferential.derivationQuotKerTotal_apply (x) :
