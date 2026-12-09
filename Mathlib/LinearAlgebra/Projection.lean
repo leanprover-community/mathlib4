@@ -14,6 +14,7 @@ public import Mathlib.LinearAlgebra.Quotient.Basic
 # Projection to a subspace
 
 In this file we define
+
 * `Submodule.projectionOnto (p q : Submodule R E) (h : IsCompl p q)`:
   the projection of a module `E` to a submodule `p` along its complement `q`;
   it is the unique linear map `f : E → p` such that `f x = x` for `x ∈ p` and `f x = 0` for `x ∈ q`.
@@ -117,6 +118,7 @@ theorem prodComm_trans_prodEquivOfIsCompl (h : IsCompl p q) :
 linear map `f : E → p` such that `f x = x` for `x ∈ p` and `f x = 0` for `x ∈ q`.
 
 For the projection from `E` to `E`, see `Submodule.projection`. See also:
+
 * `Submodule.projectionOntoL` and `Submodule.projectionL` for the continuous versions.
 * `Submodule.orthogonalProjection` and `Submodule.orthogonalProjectionOnto` for the projections
   along the orthogonal subspace.
@@ -131,6 +133,7 @@ which maps into the subtype.
 This version is important as it satisfies `IsIdempotentElem`.
 
 See also:
+
 * `Submodule.projectionOntoL` and `Submodule.projectionL` for the continuous versions.
 * `Submodule.orthogonalProjection` and `Submodule.orthogonalProjectionOnto` for the projections
   along the orthogonal subspace. -/
@@ -723,6 +726,22 @@ end LinearMap
 end Ring
 
 section CommRing
+
+namespace Submodule
+
+variable {R : Type*} [CommRing R] {E : Type*} [AddCommGroup E] [Module R E] {p q : Submodule R E}
+
+/-- Conjugating an endomorphism that preserves two complementary submodules `p` and `q` by
+`(p.prodEquivOfIsCompl q h).symm` gives the product of its restrictions to `p` and `q`. -/
+theorem conj_symm_prodEquivOfIsCompl_eq_prodMap_restrict
+    (h : IsCompl p q) {f : Module.End R E}
+    (hp : p ∈ f.invtSubmodule) (hq : q ∈ f.invtSubmodule) :
+    (prodEquivOfIsCompl p q h).symm.conj f = (f.restrict hp).prodMap (f.restrict hq) := by
+  refine LinearMap.prod_ext (LinearMap.ext fun x ↦ ?_) (LinearMap.ext fun y ↦ ?_)
+  · simp [LinearEquiv.conj_apply, ← LinearMap.coe_restrict_apply hp]
+  · simp [LinearEquiv.conj_apply, ← LinearMap.coe_restrict_apply hq]
+
+end Submodule
 
 namespace LinearMap
 

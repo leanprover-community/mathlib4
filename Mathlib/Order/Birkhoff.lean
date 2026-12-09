@@ -23,9 +23,11 @@ This file proves two facts which together are commonly referred to as "Birkhoff 
 ## Main declarations
 
 For a finite nonempty partial order `α`:
+
 * `OrderEmbedding.supIrredLowerSet`: `α` is isomorphic to the order of its irreducible lower sets.
 
 If `α` is moreover a distributive lattice:
+
 * `OrderIso.lowerSetSupIrred`: `α` is isomorphic to the lattice of lower sets of its irreducible
   elements.
 * `OrderEmbedding.birkhoffSet`, `OrderEmbedding.birkhoffFinset`: Order embedding of `α` into the
