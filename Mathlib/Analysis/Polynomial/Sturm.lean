@@ -55,11 +55,18 @@ namespace Polynomial
 
 /-- If no entry of the Sturm sequence of `p` and `q` vanishes at `a` or `b`, the difference of
 its numbers of sign variations at `a` and `b` is the Cauchy index of `q / p` on `(a, b)`. -/
-private theorem signVariations_sturmSeq_sub_eq_cauchyIndex_of_forall_ne_zero {p q : ℝ[X]} {a b : ℝ}
-    (hab : a ≤ b) (h : ∀ s ∈ sturmSeq p q, s.eval a ≠ 0 ∧ s.eval b ≠ 0) :
-    (signVariations ((sturmSeq p q).map (eval a)) : ℤ) -
-        signVariations ((sturmSeq p q).map (eval b)) =
+private theorem signVariations_sturmSeq_sub_eq_cauchyIndex_of_forall_ne_zero {p q : ℝ[X]}
+    {a b : ℝ} (hab : a ≤ b) (h : ∀ s ∈ sturmSeq p q, s.eval a ≠ 0 ∧ s.eval b ≠ 0) :
+    (sturmSignVariations p q (fun p => sign (p.eval a)) : ℤ) -
+        sturmSignVariations p q (fun p => sign (p.eval b)) =
       cauchyIndex (q.toRatFunc / p.toRatFunc) a b := by
+  -- the sign variations of the signs of a list are those of the list
+  have hmap (p q : ℝ[X]) (z : ℝ) : sturmSignVariations p q (fun s => sign (s.eval z)) =
+      (signVariations ((sturmSeq p q).map (eval z)) : ℤ) := by
+    rw [sturmSignVariations, ← signVariations_map_sign ((sturmSeq p q).map (eval z)),
+      List.map_map]
+    rfl
+  rw [hmap, hmap]
   induction p, q using sturmSeq.induct with
   | case1 q => simp
   | case2 p q hp ih =>
@@ -92,8 +99,8 @@ private theorem signVariations_sturmSeq_sub_eq_cauchyIndex_of_forall_ne_zero {p 
 `b` is the Cauchy index of `q / p` on `(a, b)`, provided `p` does not vanish at `a` and `b`. -/
 theorem signVariations_sturmSeq_sub_eq_cauchyIndex {p q : ℝ[X]} {a b : ℝ} (hab : a < b)
     (hpa : p.eval a ≠ 0) (hpb : p.eval b ≠ 0) :
-    (signVariations ((sturmSeq p q).map (eval a)) : ℤ) -
-        signVariations ((sturmSeq p q).map (eval b)) =
+    (sturmSignVariations p q (fun p => sign (p.eval a)) : ℤ) -
+        sturmSignVariations p q (fun p => sign (p.eval b)) =
       cauchyIndex (q.toRatFunc / p.toRatFunc) a b := by
   have hp : p ≠ 0 := by rintro rfl; simp at hpa
   -- the product of the sequence has no root near `a` and `b`, hence neither does any entry
@@ -124,7 +131,8 @@ theorem signVariations_sturmSeq_sub_eq_cauchyIndex {p q : ℝ[X]} {a b : ℝ} (h
       rcases hx.2.eq_or_lt with rfl | hxb
       exacts [hsb, hroot hs (hIco ⟨hx.1, hxb⟩).2]
   -- and so do the Cauchy indices, since the poles of `q / p` are roots of `p`
-  have hden {x : ℝ} (hx : p.eval x ≠ 0) : (q.toRatFunc / p.toRatFunc).denom.eval x ≠ 0 := fun h =>
+  have hden {x : ℝ} (hx : p.eval x ≠ 0) :
+      (q.toRatFunc / p.toRatFunc).denom.eval x ≠ 0 := fun h =>
     hx (eval_eq_zero_of_dvd_of_eval_eq_zero (denom_div_dvd q p) h)
   have hp_mem : p ∈ sturmSeq p q := mem_sturmSeq_self hp
   rw [hVa, hVb, cauchyIndex_congr_of_eval_denom_ne_zero (Ioo_subset_Ioo haa'.le hb'b.le)
@@ -137,18 +145,19 @@ at the roots of `p` in `(a, b)` is the number of sign variations of the Sturm se
 `p' * q` at `a` minus the number at `b`. -/
 theorem sturm_tarski {a b : ℝ} {p q : ℝ[X]} (hab : a < b) (hpa : p.eval a ≠ 0)
     (hpb : p.eval b ≠ 0) :
-    ∑ x ∈ p.roots.toFinset with x ∈ Ioo a b, (sign (q.eval x) : ℤ) =
-      (signVariations ((sturmSeq p (derivative p * q)).map (eval a)) : ℤ) -
-        signVariations ((sturmSeq p (derivative p * q)).map (eval b)) := by
-  rw [signVariations_sturmSeq_sub_eq_cauchyIndex hab hpa hpb, sum_sign_eval_eq_cauchyIndex]
+    tarskiQueryOn p q (Ioo a b) =
+      (sturmSignVariations p (derivative p * q) (fun p => sign (p.eval a)) : ℤ) -
+        sturmSignVariations p (derivative p * q) (fun p => sign (p.eval b)) :=
+  (sum_sign_eval_eq_cauchyIndex p q a b).trans
+    (signVariations_sturmSeq_sub_eq_cauchyIndex hab hpa hpb).symm
 
 /-- **Sturm's theorem**: if `p` does not vanish at `a` and `b`, the number of distinct roots of `p`
 in `(a, b)` is the number of sign variations of the Sturm sequence of `p` and `p'` at `a` minus
 the number at `b`. -/
 theorem sturm {a b : ℝ} {p : ℝ[X]} (hab : a < b) (hpa : p.eval a ≠ 0) (hpb : p.eval b ≠ 0) :
     #{ x ∈ p.roots.toFinset | x ∈ Ioo a b } =
-      (signVariations ((sturmSeq p (derivative p)).map (eval a)) : ℤ) -
-        signVariations ((sturmSeq p (derivative p)).map (eval b)) := by
-  simpa using sturm_tarski (q := 1) hab hpa hpb
+      (sturmSignVariations p (derivative p) (fun p => sign (p.eval a)) : ℤ) -
+        sturmSignVariations p (derivative p) (fun p => sign (p.eval b)) := by
+  simpa [tarskiQueryOn] using sturm_tarski (q := 1) hab hpa hpb
 
 end Polynomial
