@@ -7,8 +7,6 @@ module
 
 public import Mathlib.SetTheory.Ordinal.FixedPoint
 
-import Mathlib.Order.Cofinal
-
 /-!
 # Principal ordinals
 

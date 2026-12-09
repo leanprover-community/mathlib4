@@ -343,7 +343,7 @@ theorem IsCofinal.image (hs : IsCofinal s) (hf : Monotone f)
 /-- A cofinal subset of a cofinal subset is cofinal. -/
 theorem IsCofinal.trans {t : Set s} (hs : IsCofinal s) (ht : IsCofinal t) :
     IsCofinal (Subtype.val '' t) :=
-  ht.image (Subtype.mono_coe _) (by simpa)
+  ht.image (Subtype.val_monotone _) (by simpa)
 
 theorem GaloisConnection.isCofinal_range (h : GaloisConnection g f) :
     IsCofinal (range f) :=
