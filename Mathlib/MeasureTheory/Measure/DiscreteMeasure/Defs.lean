@@ -191,7 +191,7 @@ lemma discreteMeasure_iUnion (p : ι → ℝ≥0∞) (x : ι → α) {s : ι' �
 
 section Id
 
-variable {w : α → ℝ≥0∞} {s t u : Set α}
+variable {s t u : Set α}
 
 lemma discreteMeasure_apply_eq_tsum_indicator (p : ι → ℝ≥0∞) (x : ι → α)
     (hs : MeasurableSet s) : discreteMeasure p x s = ∑' i, p i * s.indicator 1 (x i) := by
@@ -202,13 +202,13 @@ lemma discreteMeasure_apply_univ (p : ι → ℝ≥0∞) (x : ι → α) :
     discreteMeasure p x univ = ∑' i, p i := by
   simp [discreteMeasure_apply₀ MeasurableSet.univ.nullMeasurableSet]
 
-lemma discreteMeasure_id_apply (hs : MeasurableSet s) :
+lemma discreteMeasure_id_apply (w : α → ℝ≥0∞) (hs : MeasurableSet s) :
     discreteMeasure w id s = ∑' a, s.indicator w a := by
   rw [discreteMeasure_apply_eq_tsum_indicator _ _ hs]
   refine tsum_congr fun a ↦ ?_
   by_cases h : a ∈ s <;> simp [h]
 
-lemma discreteMeasure_id_apply₀ (hs : NullMeasurableSet s (discreteMeasure w id)) :
+lemma discreteMeasure_id_apply₀ {w : α → ℝ≥0∞} (hs : NullMeasurableSet s (discreteMeasure w id)) :
     discreteMeasure w id s = ∑' a, s.indicator w a := by
   rw [discreteMeasure, sum_apply₀ _ hs]
   refine tsum_congr fun a ↦ ?_
@@ -219,7 +219,7 @@ lemma discreteMeasure_id_apply₀ (hs : NullMeasurableSet s (discreteMeasure w i
   by_cases ha : a ∈ s <;> simp [ha]
 
 @[simp]
-lemma discreteMeasure_id_apply_singleton
+lemma discreteMeasure_id_apply_singleton (w : α → ℝ≥0∞)
     [MeasurableSingletonClass (NullMeasurableSpace α (discreteMeasure w id))] (a : α) :
     discreteMeasure w id {a} = w a := by
   have h : NullMeasurableSet {a} (discreteMeasure w id) :=
@@ -227,42 +227,42 @@ lemma discreteMeasure_id_apply_singleton
   rw [discreteMeasure_id_apply₀ h, tsum_eq_single a fun b hb ↦ by simp [hb]]
   simp
 
-lemma discreteMeasure_id_apply_eq_tsum_subtype (hs : MeasurableSet s) :
+lemma discreteMeasure_id_apply_eq_tsum_subtype (w : α → ℝ≥0∞) (hs : MeasurableSet s) :
     discreteMeasure w id s = ∑' a : s, w a := by
-  rw [discreteMeasure_id_apply hs, tsum_subtype]
+  rw [discreteMeasure_id_apply _ hs, tsum_subtype]
 
-lemma discreteMeasure_id_apply_eq_zero_iff (hs : MeasurableSet s) :
+lemma discreteMeasure_id_apply_eq_zero_iff (w : α → ℝ≥0∞) (hs : MeasurableSet s) :
     discreteMeasure w id s = 0 ↔ Disjoint (support w) s := by
-  rw [discreteMeasure_id_apply hs, tsum_eq_zero_iff]
+  rw [discreteMeasure_id_apply _ hs, tsum_eq_zero_iff]
   exact funext_iff.symm.trans indicator_eq_zero'
 
 @[simp]
-lemma discreteMeasure_id_apply_inter (hs : MeasurableSet s) (hu : MeasurableSet u)
+lemma discreteMeasure_id_apply_inter {w : α → ℝ≥0∞} (hs : MeasurableSet s) (hu : MeasurableSet u)
     (h : support w ⊆ u) : discreteMeasure w id (s ∩ u) = discreteMeasure w id s := by
-  rw [discreteMeasure_id_apply (hs.inter hu), discreteMeasure_id_apply hs]
+  rw [discreteMeasure_id_apply _ (hs.inter hu), discreteMeasure_id_apply _ hs]
   refine tsum_congr fun a ↦ ?_
   by_cases ha : w a = 0
   · rw [indicator_apply_eq_zero.2 fun _ ↦ ha, indicator_apply_eq_zero.2 fun _ ↦ ha]
   · have hau : a ∈ u := h ha
     by_cases has : a ∈ s <;> simp [has, hau]
 
-lemma discreteMeasure_id_apply_eq_of_inter_eq (hs : MeasurableSet s) (ht : MeasurableSet t)
-    (hu : MeasurableSet u) (h : support w ⊆ u) (hst : s ∩ u = t ∩ u) :
+lemma discreteMeasure_id_apply_eq_of_inter_eq {w : α → ℝ≥0∞} (hs : MeasurableSet s)
+    (ht : MeasurableSet t) (hu : MeasurableSet u) (h : support w ⊆ u) (hst : s ∩ u = t ∩ u) :
     discreteMeasure w id s = discreteMeasure w id t := by
   rw [← discreteMeasure_id_apply_inter hs hu h, ← discreteMeasure_id_apply_inter ht hu h, hst]
 
-lemma discreteMeasure_id_mono (hs : MeasurableSet s) (hu : MeasurableSet u) (h : s ∩ u ⊆ t)
-    (hw : support w ⊆ u) : discreteMeasure w id s ≤ discreteMeasure w id t := by
+lemma discreteMeasure_id_mono {w : α → ℝ≥0∞} (hs : MeasurableSet s) (hu : MeasurableSet u)
+    (h : s ∩ u ⊆ t) (hw : support w ⊆ u) : discreteMeasure w id s ≤ discreteMeasure w id t := by
   rw [← discreteMeasure_id_apply_inter hs hu hw]
   exact measure_mono h
 
 @[simp]
-lemma restrict_discreteMeasure_id (hu : MeasurableSet u) (h : support w ⊆ u) :
+lemma restrict_discreteMeasure_id {w : α → ℝ≥0∞} (hu : MeasurableSet u) (h : support w ⊆ u) :
     (discreteMeasure w id).restrict u = discreteMeasure w id := by
   ext s hs
   rw [restrict_apply hs, discreteMeasure_id_apply_inter hs hu h]
 
-lemma discreteMeasure_id_apply_finset
+lemma discreteMeasure_id_apply_finset (w : α → ℝ≥0∞)
     [MeasurableSingletonClass (NullMeasurableSpace α (discreteMeasure w id))] (s : Finset α) :
     discreteMeasure w id s = ∑ a ∈ s, w a := by
   have h : NullMeasurableSet (s : Set α) (discreteMeasure w id) :=
@@ -270,7 +270,7 @@ lemma discreteMeasure_id_apply_finset
   rw [discreteMeasure_id_apply₀ h, ← tsum_subtype, Finset.tsum_subtype']
 
 @[simp]
-lemma discreteMeasure_id_apply_fintype
+lemma discreteMeasure_id_apply_fintype (w : α → ℝ≥0∞)
     [MeasurableSingletonClass (NullMeasurableSpace α (discreteMeasure w id))] [Fintype α]
     (s : Set α) : discreteMeasure w id s = ∑ a, s.indicator w a := by
   have h : NullMeasurableSet s (discreteMeasure w id) :=
@@ -282,7 +282,7 @@ lemma discreteMeasure_id_injective [MeasurableSingletonClass α] :
   simpa using congrArg (· {a}) h
 
 @[simp]
-lemma discreteMeasure_id_inj [MeasurableSingletonClass α] {w' : α → ℝ≥0∞} :
+lemma discreteMeasure_id_inj [MeasurableSingletonClass α] {w w' : α → ℝ≥0∞} :
     discreteMeasure w id = discreteMeasure w' id ↔ w = w' :=
   discreteMeasure_id_injective.eq_iff
 
