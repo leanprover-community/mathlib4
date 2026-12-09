@@ -169,12 +169,12 @@ def galRestrictHom : (L →ₐ[K] L) ≃* (B →ₐ[A] B) where
 @[simp]
 lemma algebraMap_galRestrictHom_apply (σ : L →ₐ[K] L) (x : B) :
     algebraMap B L (galRestrictHom A K L B σ x) = σ (algebraMap B L x) :=
-  algebraMap_galRestrict'_apply _ _ _ _ _
+  algebraMap_galRestrict'_apply ..
 
 @[simp, nolint unusedHavesSuffices] -- false positive from unfolding galRestrictHom
 lemma galRestrictHom_symm_algebraMap_apply (σ : B →ₐ[A] B) (x : B) :
     (galRestrictHom A K L B).symm σ (algebraMap B L x) = algebraMap B L (σ x) :=
-  galLift_algebraMap_apply _ _ _ _ _
+  galLift_algebraMap_apply ..
 
 /-- The restriction `Aut(L/K) → Aut(B/A)` in an AKLB setup. -/
 noncomputable

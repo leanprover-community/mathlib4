@@ -135,6 +135,8 @@ lean_exe autolabel where
 /-- `lake exe cache get` retrieves precompiled `.olean` files from a central server. -/
 lean_exe cache where
   root := `Cache.Main
+  -- Service lookup loads the workspace, which can evaluate Lean lakefiles.
+  supportInterpreter := true
   -- As for `lean_lib Cache`: the root does not use the module system either, and the
   -- executable's configuration does not inherit the library's.
   allowNonModules := true
@@ -178,11 +180,11 @@ lean_exe mathlib_test_executable where
 ## Other configuration
 -/
 
-/-- The artifacts of Lake's cache that mathlib CI publishes. `lake exe cache get --lake-cache`
-(`Cache/Lake.lean`) names this service in the mappings that it writes, so `lake build` downloads
-the artifacts that it needs. -/
+/-- Lake's cache that mathlib CI publishes. `lake exe cache get --lake-cache` resolves this
+service and names it in the mappings, so `lake build` uses the same artifact endpoint. -/
 cache_service «mathlib-lakecache» :=
-  CacheService.downloadArtsService "https://lakecache-scratch.mathlib-initiative.dev/cache/artifacts"
+  CacheService.downloadService "https://lakecache.mathlib.org/artifacts"
+    "https://lakecache.mathlib.org/revisions"
 
 /--
 When a package depending on Mathlib updates its dependencies,

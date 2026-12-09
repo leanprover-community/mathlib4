@@ -20,6 +20,7 @@ public import Cache.Warning
 # Unit tests for the cache CLI
 
 These tests cover the pure logic of the cache system, including:
+
 - Container model (trust levels, URL shapes)
 - Trust-ordered fallback chains per repo
 - URL construction (`Location`) with support for per-SHA scoping
@@ -197,6 +198,7 @@ section PerRepoAllowlist
 /-- Trust-ordered read chain per GitHub repo: the tool tries containers in this
 order and stops at the first hit, so both membership and ordering are part of
 the trust boundary. Key points the tests pin:
+
 - The fork chain leads with `master` (shared upstream deps), then `forks`
   (PR-specific files).
 -/
@@ -1023,6 +1025,47 @@ section CliOptions
 
 open Cache.Cli
 
+/-- The last `--lake-cache` option wins, including an explicit opt-out. Invalid values fail
+instead of silently selecting a backend. -/
+def test_lakeCacheOpt : IO Unit := do
+  IO.println "lakeCacheOpt?:"
+  let parse := Cache.LakeCache.lakeCacheOpt?
+  assertTrue "absent option leaves the environment in control" (parse [] matches .ok none)
+  assertTrue "bare flag enables Lake's cache" (parse ["--lake-cache"] matches .ok (some true))
+  assertTrue "a later opt-out wins"
+    (parse ["--lake-cache", "--lake-cache=false"] matches .ok (some false))
+  assertTrue "a later bare flag wins"
+    (parse ["--lake-cache=false", "--lake-cache"] matches .ok (some true))
+  assertTrue "invalid values fail" (parse ["--lake-cache=yes"] matches .error _)
+
+/-- Exercise the dispatcher in child processes because its rejection paths call `Process.exit`.
+An empty workspace and invalid Lake options keep these checks before any cache transfer. -/
+def test_lakeCacheDispatch : IO Unit := do
+  IO.println "Lake cache dispatch:"
+  let exe ← IO.appPath
+  let dir ← IO.FS.createTempDir
+  try
+    let check (args : List String) (env : String) (exitCode : UInt32)
+        (message : String := "") : IO Unit := do
+      let out ← IO.Process.output {
+        cmd := exe.toString
+        args := #["--test-lake-dispatch"] ++ args.toArray
+        env := #[(Cache.LakeCache.lakeEnvVar, some env)]
+        cwd := dir }
+      assertTrue s!"MATHLIB_USE_LAKE_CACHE={env} {args}: exit {out.exitCode}, {out.stderr.trimAscii}"
+        (out.exitCode == exitCode && out.stderr.contains message)
+    -- A Lake-only rejection establishes that the variable selects the download path.
+    for cmd in ["get", "get!"] do
+      check [cmd, "--repo=unused"] "1" 1 "does not work with `--lake-cache`"
+    check ["get-"] "1" 1 "`cache get-` does not work with Lake's cache"
+    check ["put"] "1" 0
+    check ["put", "--lake-cache"] "0" 1 "needs `--staging-dir=DIR`"
+    -- Returning false hands control back to the legacy dispatcher, before option validation.
+    for cmd in ["get", "get!", "get-"] do
+      check [cmd, "--lake-cache=false", "--repo=unused"] "1" 0
+  finally
+    IO.FS.removeDirAll dir
+
 /-- `resolveCommit` turns a ref of a real checkout into a full commit SHA, and rejects a ref that
 names no commit, such as an option of `git rev-parse` or an empty ref. -/
 def test_resolveCommit : IO Unit := do
@@ -1051,28 +1094,20 @@ def test_resolveCommit : IO Unit := do
   finally
     IO.FS.removeDirAll dir
 
-/-- `--lake-cache` reads as a boolean option, and its last occurrence wins, so a later
-`--lake-cache=false` turns off an earlier `--lake-cache`. -/
-def test_lakeCacheOpt : IO Unit := do
-  IO.println "lakeCacheOpt?:"
-  let opt (options : List String) : Option (Option Bool) :=
-    match Cache.LakeCache.lakeCacheOpt? options with
-    | .ok b => some b
-    | .error _ => none
-  assertTrue "absent is none"            (opt ["--scope=HEAD"] == some none)
-  assertTrue "bare flag is true"         (opt ["--lake-cache"] == some (some true))
-  assertTrue "the last occurrence wins"
-    (opt ["--lake-cache", "--lake-cache=false"] == some (some false))
-  assertTrue "another value is an error" (opt ["--lake-cache=yes"] == none)
-
-/-- `toolchainSlug` gives one directory name to the spellings that elan resolves to the same
-toolchain, so a downstream `lean-toolchain` finds the outputs that mathlib CI publishes. -/
-def test_toolchainSlug : IO Unit := do
-  IO.println "toolchainSlug:"
-  let slug := Cache.LakeCache.toolchainSlug
-  assertTrue "mathlib's spelling" (slug "leanprover/lean4:v4.37.0-rc2\n" ==
-    "leanprover-lean4-v4.37.0-rc2")
-  assertTrue "the short spelling" (slug "v4.37.0-rc2" == slug "leanprover/lean4:v4.37.0-rc2")
+/-- `mathlibEntry?` finds mathlib under the name that the workspace gives it, from the `HEAD` commit
+of the mathlib checkout, and falls back to the entry named `mathlib` without that commit. -/
+def test_mathlibEntry : IO Unit := do
+  IO.println "mathlibEntry?:"
+  let head := String.ofList (List.replicate 40 'a')
+  let other := String.ofList (List.replicate 40 'b')
+  let entry (name rev : String) : Lake.PackageEntry :=
+    { name := .mkSimple name, inherited := false
+      src := .git "https://example.invalid" rev none none }
+  let entries := #[entry "mathlib" other, entry "mathlib4" head]
+  let find := Cache.LakeCache.mathlibEntry?
+  assertTrue "the entry that pins HEAD" (find entries (some head) == some ("mathlib4", head))
+  assertTrue "without HEAD, the entry named mathlib" (find entries none == some ("mathlib", other))
+  assertTrue "no entry" (find #[entry "batteries" other] (some head) == none)
 
 /-- `isKnownOpt` is the gatekeeper that decides whether a `--`-prefixed token
 in the command line is a recognized option or a typo. Unknown options error
@@ -1080,6 +1115,7 @@ out with a help message rather than being silently ignored — important so a
 typo like `--scoop=abc` doesn't silently disable the scope flag.
 
 The recognition rule:
+
 - A named option matches if `--{name}=` is a prefix of the token.
 - A flag matches if the token is exactly `--{name}` (no `=`).
 
@@ -1095,7 +1131,8 @@ def test_isKnownOpt : IO Unit := do
   assertTrue "--staging-dir=/tmp is known"   (isKnownOpt "--staging-dir=/tmp")
   assertTrue "--unsafe-window=5 is known" (isKnownOpt "--unsafe-window=5")
   assertTrue "--backend=s3 is known"         (isKnownOpt "--backend=s3")
-  assertTrue "--lake-cache=false is known"  (isKnownOpt "--lake-cache=false")
+  assertTrue "--lake-cache is known" (isKnownOpt "--lake-cache")
+  assertTrue "--lake-cache=false is known" (isKnownOpt "--lake-cache=false")
 
   -- Empty value passes recognition (parseNamedOpt returns the empty string
   -- for these — callers decide whether to treat that as an error).
@@ -1348,8 +1385,8 @@ def test_classifyDownload : IO Unit := do
   assertTrue "no status fails"
     (classifyDownload none 0 matches .failed)
 
-/-- curl runs the put config: it uploads the file to the URL that the config names, and prints
-nothing but its own report. -/
+/-- The config discards each response body so stdout can carry curl's transfer reports.
+The local curl run also checks that the file reaches the configured URL. -/
 def test_mkPutConfigContent : IO Unit := do
   IO.println "mkPutConfigContent (local curl run):"
   let curl ← Cache.IO.getCurl
@@ -1361,13 +1398,16 @@ def test_mkPutConfigContent : IO Unit := do
     let destSlashed := dest.toString.replace "\\" "/"
     let url := if System.Platform.isWindows then s!"file:///{destSlashed}" else s!"file://{dest}"
     let config := dir / "put.cfg"
-    IO.FS.writeFile config (mkPutConfigContent #[(src, url)])
+    let content := mkPutConfigContent #[(src, url)]
+    -- A file:// upload has no response body, so the curl run cannot test this requirement.
+    assertTrue "discards the response body" (content.contains s!"-o {IO.nullDevice}")
+    IO.FS.writeFile config content
     let res ← IO.Process.output
       { cmd := curl, args := #["--silent", "--config", config.toString] }
     assertTrue s!"curl succeeds (exit {res.exitCode}: {res.stderr.trimAscii})" (res.exitCode == 0)
     assertTrue "the file arrives at the URL"
       ((← dest.pathExists) && (← IO.FS.readFile dest) == "artifact")
-    assertTrue "stdout carries no response body" res.stdout.isEmpty
+    assertTrue "the local file upload produces no stdout" res.stdout.isEmpty
   finally
     IO.FS.removeDirAll dir
 
@@ -2064,8 +2104,9 @@ def runAll : IO Unit := do
   test_parseEnvFlag
   test_isKnownOpt
   test_lakeCacheOpt
-  test_toolchainSlug
+  test_lakeCacheDispatch
   test_resolveCommit
+  test_mathlibEntry
   test_parseNamedOpt
   test_parseFlagOpt
   test_curlFollowRedirectArgs
@@ -2102,7 +2143,13 @@ def runAll : IO Unit := do
 end Cache.Test
 
 open Cache Cache.Test Cache.Requests in
-public def main : IO UInt32 := do
+public def main (args : List String) : IO UInt32 := do
+  if let "--test-lake-dispatch" :: args := args then
+    let (options, args) := args.partition (·.startsWith "--")
+    let ctx : Cache.IO.CacheM.Context := { mathlibDepPath := ".", srcSearchPath := [] }
+    let selected ← ReaderT.run (Cache.LakeCache.runIfSelected args options) ctx
+    -- Zero means the dispatcher leaves the command to the legacy cache.
+    return if selected then 2 else 0
   runAll
   let n ← failures.get
   if n == 0 then

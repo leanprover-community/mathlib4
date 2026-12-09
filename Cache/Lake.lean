@@ -8,6 +8,7 @@ module
 public import Cache.Upload
 public import Lake.Config.Cache
 public import Lake.Load.Manifest
+import Lake.Load.Workspace
 import Cache.Cli
 import Cache.Env
 
@@ -24,8 +25,9 @@ scope, and a revision scope for each mathlib commit:
 `<package-revision>` is the revision of the package that mathlib's manifest pins, and the mathlib
 commit for mathlib. `put` uploads with the S3 credentials of `cache put` (`getS3Auth`), which can
 include a session token. `get` calls the Lake functions of `lake cache get` with these scopes.
-`Cache/README.md` explains the layout, the keying of the dependencies, and the Lake changes that
-would replace this module.
+
+The outputs of a dependency depend on the packages that it imports, so the revision scope of every
+package contains the mathlib commit. A revision file thus holds the outputs of exactly one build.
 -/
 
 public section
@@ -58,12 +60,8 @@ def artifactScope (name slug : String) : String :=
 def revisionScope (name slug commit : String) : String :=
   s!"{artifactScope name slug}/{commit}"
 
-/-- The default download root of `get`. Mathlib CI publishes to it. -/
-def defaultGetURL : String := "https://lakecache.mathlib.org"
-
-/-- The cache service that mathlib's lakefile declares for the artifacts under `defaultGetURL`.
-The mappings that `get` writes name it, so `lake build` downloads an artifact that Lake's cache
-does not have. -/
+/-- The cache service that mathlib's lakefile declares. Both `get` and `lake build` resolve this
+name through Lake's configuration. The mappings that `get` writes name it as well. -/
 def serviceName : String := "mathlib-lakecache"
 
 /-- The URL of an artifact under `root`. Lake names every remote artifact `<hash>.art`, whatever
@@ -74,23 +72,6 @@ def artifactURL (root scope : String) (descr : ArtifactDescr) : String :=
 /-- The URL of the revision file of the package revision `rev` under `root`. -/
 def revisionURL (root scope rev : String) : String :=
   s!"{root}/revisions/{scope}/{rev}.jsonl"
-
-/-- The mathlib commit and the toolchain slug that select the revision files. -/
-structure Target where
-  rev : String
-  slug : String
-
-/-- The revision of mathlib that the manifest `manifestFile` pins: the `rev` of its Git entry named
-`mathlib`. `none` when the manifest is missing or has no such entry, as in mathlib's own
-manifest. -/
-def manifestRev? (manifestFile : FilePath := "lake-manifest.json") : IO (Option String) := do
-  let some manifest ← Lake.Manifest.load? manifestFile
-    | return none
-  for entry in manifest.packages do
-    if entry.prettyName == mathlibName then
-      if let .git (rev := rev) .. := entry.src then
-        return some rev
-  return none
 
 /-- Whether `s` is a full commit SHA in lower case. Only such a value goes into a URL or a local
 path. -/
@@ -109,39 +90,81 @@ def resolveCommit (ref : String) : CacheM String := do
     throw <| IO.userError s!"'{ref}' names no commit of the mathlib checkout."
   return sha
 
+/-- The mathlib commit and the toolchain slug that select the revision files. -/
+structure Target where
+  rev : String
+  slug : String
+  /-- The name of mathlib in the workspace manifest. Lake keeps the mappings of a package under
+  the name that the workspace gives it. -/
+  name : String := mathlibName
+
+/-- The name and the revision of the Git entry of mathlib in the manifest entries `entries`. A
+workspace can require mathlib under any name, so the entry is the one that pins `head?`, the `HEAD`
+commit of the mathlib checkout. Without `head?`, or when no entry pins it, the entry is the one
+named `mathlib`. `none` when no entry matches, as in mathlib's own manifest. -/
+def mathlibEntry? (entries : Array PackageEntry) (head? : Option String) :
+    Option (String × String) :=
+  let gitEntries := entries.filterMap fun entry =>
+    match entry.src with
+    | .git (rev := rev) .. => some (entry.prettyName, rev)
+    | .path .. => none
+  (head?.bind fun head => gitEntries.find? (·.2 == head)) <|>
+    gitEntries.find? (·.1 == mathlibName)
+
 /--
 Resolves the target. The mathlib commit is:
 
 * `scope?` when it is a full commit SHA in lower case;
 * `scope?` resolved by git to a commit of the mathlib checkout of `CacheM`, for any other ref;
-* without `scope?`, the revision that the manifest of the workspace in the current directory pins
-  (`manifestRev?`), so a project that requires mathlib needs no Git repository;
+* without `scope?`, the revision of mathlib's entry in the manifest of the workspace in the current
+  directory (`mathlibEntry?`);
 * otherwise, the `HEAD` commit of the mathlib checkout.
+
+The name of mathlib is the name of that entry, else `mathlib`. The `HEAD` commit that selects the
+entry is best effort: when git cannot read the checkout, the entry named `mathlib` is mathlib's, so
+a project that requires mathlib under that name needs no Git repository.
 
 The toolchain slug comes from the `lean-toolchain` of the workspace in the current directory, which
 names the toolchain that builds with the outputs.
 -/
 def resolveTarget (scope? : Option String) : CacheM Target := do
-  let rev ← match scope? with
-    | some ref => if isCommitSha ref then pure ref else resolveCommit ref
-    | none => do
-      match ← manifestRev? with
-      | some rev =>
-        unless isCommitSha rev do
-          throw <| IO.userError s!"lake-manifest.json pins mathlib at '{rev}', which is not a \
-            full commit SHA."
-        pure rev
-      | none => resolveCommit "HEAD"
+  let head? ← try some <$> resolveCommit "HEAD" catch _ => pure none
+  let entries := (← Lake.Manifest.load? "lake-manifest.json").map (·.packages) |>.getD #[]
+  let entry? := mathlibEntry? entries head?
+  let rev ← match scope?, entry?, head? with
+    | some ref, _, _ => if isCommitSha ref then pure ref else resolveCommit ref
+    | none, some (_, rev), _ =>
+      unless isCommitSha rev do
+        throw <| IO.userError s!"lake-manifest.json pins mathlib at '{rev}', which is not a \
+          full commit SHA."
+      pure rev
+    | none, none, some head => pure head
+    | none, none, none => resolveCommit "HEAD"
   let toolchain ← try IO.FS.readFile "lean-toolchain" catch _ =>
     throw <| IO.userError "`--lake-cache` needs the file lean-toolchain in the current directory.\n\
       Note: run the command in the root directory of the workspace."
-  return { rev, slug := toolchainSlug toolchain }
+  return { rev, slug := toolchainSlug toolchain, name := entry?.map (·.1) |>.getD mathlibName }
 
 /-- Runs a Lake logging action with the log configuration `cfg`, and throws if it fails. -/
 def runLogger (x : LoggerIO α) (cfg : LogConfig := {}) : IO α := do
   let some a ← x.toBaseIO cfg
     | throw <| IO.userError "the Lake cache operation failed"
   return a
+
+/-- Resolve the same named service as `lake build`, including user and package configuration.
+Lake's loader reads `LAKE_CONFIG`, or `~/.lake/config.toml` by default. -/
+def downloadService : IO CacheService := do
+  let (elan?, lean?, lake?) ← findInstall?
+  let some lean := lean?
+    | throw <| IO.userError "cannot find the Lean installation"
+  let some lake := lake?
+    | throw <| IO.userError "cannot find the Lake installation"
+  let lakeEnv ← (Env.compute lake lean elan?).toIO IO.userError
+  let ws ← runLogger <| loadWorkspace {
+    lakeEnv, wsDir := ← IO.Process.getCurrentDir, updateToolchain := false }
+  let some service := ws.findCacheService? serviceName
+    | throw <| IO.userError s!"Lake cache service '{serviceName}' is not configured."
+  return service
 
 /-- Runs `x`, Lake's download of the `total` artifacts of the package `name`, and throws if it
 fails. Lake logs each downloaded artifact at the level `info`. One progress line replaces these
@@ -257,21 +280,21 @@ def put (stagingDir : FilePath) (target : Target) : CacheM Unit := do
 /--
 Downloads the revision file and the artifacts of every package of `packageRevs` into
 `LAKE_CACHE_DIR`. `lake exe` and `lake env` set it to the Lake cache of the workspace, which Lake
-chooses (under elan, a cache of the toolchain), so `get` fails when it is empty or unset. The
-download root is `MATHLIB_LAKE_CACHE_GET_URL`, or `defaultGetURL` when it is empty or unset.
+chooses (under elan, a cache of the toolchain), so `get` fails when it is empty or unset.
+`downloadService` resolves the `mathlib-lakecache` service for both revision and artifact downloads.
 
 Lake keeps the local copy of a revision file at
-`revisions/<name>/<toolchain-slug>/<mathlib-commit>/<package-revision>.jsonl` in its cache. A
-missing revision file of mathlib is an error. A missing revision file of a dependency is a warning,
-and that dependency builds from source. With `force := true`, `get` downloads the revision files
-and the artifacts again. `get` warns when the workspace pins a package of mathlib's manifest at
-another revision, or takes it from a local directory: Lake then builds that package and its
-importers from source.
+`revisions/<name>/<toolchain-slug>/<mathlib-commit>/<package-revision>.jsonl` in its cache. `get`
+writes the mappings of mathlib under `target.name`, the name that the workspace gives mathlib,
+because `lake build` reads them there. A missing revision file of mathlib is an error. A missing
+revision file of a dependency is a warning, and that dependency builds from source. With
+`force := true`, `get` downloads the revision files and the artifacts again. `get` warns when the
+workspace pins a package of mathlib's manifest at another revision, or takes it from a local
+directory: Lake then builds that package and its importers from source.
 
 With `mappingsOnly := true`, `get` writes the mappings and downloads no artifact. `lake build` then
-downloads the artifacts of the modules that it builds, from the service `serviceName` that
-mathlib's lakefile declares. That service reads `defaultGetURL`, also when
-`MATHLIB_LAKE_CACHE_GET_URL` is set.
+downloads the artifacts of the modules that it builds, from the same named service. A user
+configuration overrides that service for both commands.
 
 Lake can download the build archive of a dependency from Reservoir or from a GitHub release when
 the dependency has no build directory. After it finds mathlib's revision file, `get` creates the
@@ -279,20 +302,22 @@ build directory of every Git package of mathlib's workspace, so the outputs come
 cache or from a local build. Path dependencies get no directory.
 -/
 def get (target : Target) (force := false) (mappingsOnly := false) : CacheM Unit := do
-  let root := (normalizeBaseURL (← IO.getEnv "MATHLIB_LAKE_CACHE_GET_URL")).getD defaultGetURL
   let some cacheDir ← getEnvNonEmpty "LAKE_CACHE_DIR"
     | throw <| IO.userError "`cache get --lake-cache` needs LAKE_CACHE_DIR.\n\
         Note: `lake exe` and `lake env` set it to the Lake cache of the workspace.\n\
         Hint: run `lake exe cache get --lake-cache`."
   let cache : Lake.Cache := ⟨cacheDir⟩
-  let service := CacheService.downloadService s!"{root}/artifacts" s!"{root}/revisions"
+  let service ← downloadService
   let quiet : LogConfig := { outLv := .warning }
   let workspace ← Lake.Manifest.load? "lake-manifest.json"
   let deps := workspace.map (·.packages) |>.getD #[]
   let pkgsDir := (workspace.bind (·.packagesDir?)).getD defaultPackagesDir
   let pkgs ← packageRevs target.rev
+  -- The name of a package of `packageRevs` in the workspace manifest.
+  let wsName (name : String) := if name == mathlibName then target.name else name
   for (name, rev) in pkgs do
-    match (deps.find? (·.prettyName == name)).map (fun entry : Lake.PackageEntry => entry.src) with
+    match (deps.find? (·.prettyName == wsName name)).map
+        (fun entry : Lake.PackageEntry => entry.src) with
     | some (.git (rev := actualRev) ..) =>
       unless actualRev == rev || name == mathlibName do
         IO.eprintln s!"Warning: the workspace pins {name} at {actualRev}, and mathlib's manifest \
@@ -313,10 +338,10 @@ def get (target : Target) (force := false) (mappingsOnly := false) : CacheM Unit
         and toolchain {target.slug}.\n\
         Note: the Lake cache holds the master commits that mathlib CI publishes, for the \
         toolchain that mathlib pins.\n\
-        Hint: for another commit, run `lake exe cache get` without `--lake-cache`."
+        Hint: for another commit, run `lake exe cache get --lake-cache=false`."
     -- `pkgs` starts with mathlib, so `get` creates directories only after it finds mathlib's
     -- revision file.
-    if let some dep := deps.find? (·.prettyName == name) then
+    if let some dep := deps.find? (·.prettyName == wsName name) then
       if let .git (subDir? := subDir?) .. := dep.src then
         let pkgDir := pkgsDir / dep.dirName
         let pkgDir := subDir?.map (pkgDir / ·) |>.getD pkgDir
@@ -325,7 +350,7 @@ def get (target : Target) (force := false) (mappingsOnly := false) : CacheM Unit
       | IO.eprintln s!"Warning: the Lake cache has no outputs of {name} for commit \
           {target.rev}; {name} builds from source."
         continue
-    cache.writeMap name map (service? := some (.ofString serviceName))
+    cache.writeMap (wsName name) map (service? := some (.ofString serviceName))
       (remoteScope? := some artScope)
     if mappingsOnly then continue
     let descrs ← runLogger map.collectOutputDescrs
@@ -334,11 +359,15 @@ def get (target : Target) (force := false) (mappingsOnly := false) : CacheM Unit
     IO.println "Lake's cache has the mappings of mathlib and its dependencies. `lake build` \
       downloads the artifacts of the modules that it builds."
 
-/-- The environment variable that selects `--lake-cache` for `get`, `get!` and `put`. -/
+/-- The environment variable that selects Lake's cache for downloads. -/
 def lakeEnvVar : String := "MATHLIB_USE_LAKE_CACHE"
 
 /-- The commands that accept `--lake-cache`. -/
 def lakeCommands : List String := ["get", "get!", "put"]
+
+/-- The commands affected by `lakeEnvVar`. Include `get-` so it fails instead of silently
+using the legacy cache. Uploads require an explicit `--lake-cache`. -/
+def lakeEnvCommands : List String := ["get", "get!", "get-"]
 
 /-- The value of the option `--lake-cache` in `options`, from its last occurrence: `--lake-cache`
 is `true`, and `--lake-cache=V` takes `1`, `true`, `0` or `false`, in any case. `none` when the
@@ -355,9 +384,10 @@ def lakeCacheOpt? (options : List String) : Except String (Option Bool) :=
 
 /-- Runs a command of `cache` on Lake's cache and returns `true` when `--lake-cache` or
 `MATHLIB_USE_LAKE_CACHE` selects it. Otherwise returns `false`, and the caller uses the legacy
-cache. The option overrides the variable. `--scope=REF` selects the mathlib commit, and `put`
-needs `--staging-dir=DIR`. With module or file arguments, `get` writes only the mappings. Exits
-with code 1 on an invalid option or command, and when the command fails. -/
+cache. The variable affects only downloads; `get-` is unsupported and fails. The option overrides
+the variable. `--scope=REF` selects the mathlib commit, and `put` needs `--staging-dir=DIR`.
+With module or file arguments, `get` writes only the mappings. Exits with code 1 on an invalid
+option or command, and when the command fails. -/
 def runIfSelected (args options : List String) : CacheM Bool := do
   let override? ← match lakeCacheOpt? options with
     | .ok value => pure value
@@ -365,14 +395,14 @@ def runIfSelected (args options : List String) : CacheM Bool := do
       IO.eprintln msg
       IO.Process.exit 1
   let enabled ← override?.getDM do
-    return lakeCommands.contains (args.headD "") &&
+    return lakeEnvCommands.contains (args.headD "") &&
       (← getEnvFlag lakeEnvVar (ifUnset := false))
   unless enabled do return false
   let viaEnv := override?.isNone
   let fail {α} (msg : String) : CacheM α := do
     IO.eprintln msg
     if viaEnv then
-      IO.eprintln s!"Note: {lakeEnvVar} selects `--lake-cache` for {", ".intercalate lakeCommands}."
+      IO.eprintln s!"Note: {lakeEnvVar} selects `--lake-cache` for {", ".intercalate lakeEnvCommands}."
     IO.Process.exit 1
   for o in options do
     unless o == "--lake-cache" || o.startsWith "--lake-cache=" || o.startsWith "--scope=" ||
@@ -389,6 +419,10 @@ def runIfSelected (args options : List String) : CacheM Bool := do
     -- Lake selects the artifacts of the modules: `lake build` downloads the ones that it needs.
     | "get" :: _ => pure (get · (mappingsOnly := true))
     | "get!" :: _ => pure (get · (force := true) (mappingsOnly := true))
+    | "get-" :: _ =>
+      fail "`cache get-` does not work with Lake's cache.\n\
+        Hint: use `lake exe cache get --lake-cache`, or use \
+        `lake exe cache get- --lake-cache=false` for the legacy cache."
     | cmd :: _ =>
       fail s!"The command '{cmd}' does not work with `--lake-cache`.\n\
         Note: `--lake-cache` works with {", ".intercalate lakeCommands}."
