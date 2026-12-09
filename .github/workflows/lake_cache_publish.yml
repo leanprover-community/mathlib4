@@ -328,41 +328,33 @@ jobs:
       # A later step runs `lake exe cache get` itself.
       MATHLIB_NO_CACHE_ON_UPDATE: 1
     steps:
+      # The wrapper and every later `lake` command read `LAKE_CONFIG`.
       - name: Configure scratch cache
         if: github.event_name == 'workflow_dispatch'
         env:
           SCRATCH_GET_URL: ${{ vars.MATHLIB_LAKE_CACHE_SCRATCH_GET_URL }}
         run: |
-          python - <<'PYTHON'
-          import json
-          import os
-          from pathlib import Path
-
-          root = os.environ["SCRATCH_GET_URL"].strip().rstrip("/")
-          if not root:
-              raise SystemExit("MATHLIB_LAKE_CACHE_SCRATCH_GET_URL is unset")
-          config = Path(os.environ["RUNNER_TEMP"]) / "lake-cache.toml"
-          config.write_text(
-              '[[cache.service]]\nname = "mathlib-lakecache"\ntype = "s3"\n'
-              + "artifactEndpoint = " + json.dumps(root + "/artifacts") + "\n"
-              + "revisionEndpoint = " + json.dumps(root + "/revisions") + "\n",
-              encoding="utf-8",
-          )
-          # Both the wrapper and subsequent lake build commands read this file.
-          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
-              env.write(f"LAKE_CONFIG={config}\n")
-          PYTHON
+          set -euo pipefail
+          root="${SCRATCH_GET_URL%/}"
+          if [[ -z "${root}" ]]; then
+            echo "::error::MATHLIB_LAKE_CACHE_SCRATCH_GET_URL is unset."
+            exit 1
+          fi
+          config="${RUNNER_TEMP}/lake-cache.toml"
+          cat > "${config}" <<EOF
+          [[cache.service]]
+          name = "mathlib-lakecache"
+          type = "s3"
+          artifactEndpoint = "${root}/artifacts"
+          revisionEndpoint = "${root}/revisions"
+          EOF
+          echo "LAKE_CONFIG=${config}" >> "$GITHUB_ENV"
 
       - name: Isolate the artifact cache
         run: |
-          python - <<'PYTHON'
-          import os
-          import tempfile
-
-          cache = tempfile.mkdtemp(prefix="lake-consume-", dir=os.environ["RUNNER_TEMP"])
-          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
-              env.write(f"LAKE_CACHE_DIR={cache}\n")
-          PYTHON
+          cache="${RUNNER_TEMP}/lake-consume-cache"
+          mkdir -p "${cache}"
+          echo "LAKE_CACHE_DIR=${cache}" >> "$GITHUB_ENV"
 
       - name: Create the project
         run: |
