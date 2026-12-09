@@ -297,8 +297,7 @@ noncomputable def maxUnifEigenspaceIndex (f : End R M) (μ : R) :=
 `(f - μ • id) ^ k` for some `k`. -/
 lemma genEigenspace_top_eq_maxUnifEigenspaceIndex [IsNoetherian R M] (f : End R M) (μ : R) :
     genEigenspace f μ ⊤ = f.genEigenspace μ (maxUnifEigenspaceIndex f μ) := by
-  rw [genEigenspace_top]
-  exact WellFoundedGT.iSup_eq_monotonicSequenceLimit <|
+  simpa [genEigenspace_top] using! WellFoundedGT.iSup_eq_monotonicSequenceLimit <|
     (f.genEigenspace μ).comp Nat.castOrderEmbedding.toOrderHom
 
 lemma genEigenspace_le_genEigenspace_maxUnifEigenspaceIndex [IsNoetherian R M] (f : End R M)
