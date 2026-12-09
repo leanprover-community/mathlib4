@@ -24,6 +24,7 @@ This file contains the definition of complete lattices with suprema/infima of ar
 ## Naming conventions
 
 In lemma names,
+
 * `sSup` is called `sSup`
 * `sInf` is called `sInf`
 * `⨆ i, s i` is called `iSup`
