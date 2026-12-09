@@ -5,8 +5,9 @@ Authors: Michael Rothgang
 -/
 module
 
-public import Batteries.Tactic.Lint.Basic
+public import Batteries.Linter.Basic
 public import Mathlib.Tactic.Linter.UnusedInstancesInType
+
 import all Mathlib.Tactic.Linter.UnusedInstancesInType -- for collectUnnecessaryInstanceBinderIdxsWhere
 
 /-! # The bundled morphism class linter
@@ -136,18 +137,17 @@ meta def morphismClassesToLint : Array Name := #[
 /-- For each class `FooHomClass`, generate the name `FooHomClass.toFoo`. -/
 meta def falseProjectionNames : Array Name :=
   (morphismClassesToLint.map fun n ↦ n.str <| ("to" ++ n.getString!.dropEnd 5))
-  ++ #[`CompletelyPositiveMapClass.toCompletelyPositiveLinearMap]
 
 /-- Names of the (long-term) class projection names: `LinearMap.ofClass` etc. -/
--- TODO: this includes `SemilinearMap.ofClass`, which does not exist
--- This should be harmless in practice.
+-- NB: this includes `SemilinearMap.ofClass`, which does not exist
+-- This should not cause false negatives in practice.
 meta def classProjections : Array Name :=
   morphismClassesToLint.map fun n ↦ (Name.mkSimple (n.getString!.dropEnd 5).toString).str "ofClass"
 
 open Batteries.Tactic.Lint in
 /-- Linter that checks for definitions which take a bundled morphism class (such as
 `LinearMapClass`) as an argument: usually, this is a bad idea. -/
-@[env_linter] public meta def defsWithMorphismClass : Batteries.Tactic.Lint.Linter where
+@[env_linter] public meta def defsWithMorphismClass : Batteries.Linter where
   noErrorsFound := "no definitions with a bundled morphism argument found."
   errorsFound := "FOUND definitions with a bundled morphism argument."
   test declName := do
@@ -182,7 +182,7 @@ open Batteries.Tactic.Lint in
         -- Note that this linter has false positives if a `{clsName}Class` is just coerced to a function."
     else if constantInfo.isTheorem then
       -- Check if the theorem statement references any constant which takes in a morphism class.
-      -- Exception: a constant `LinearMap.ofClass` is usually fine: exclude that to first
+      -- Exception: a constant `FooHom.ofClass` is usually fine: exclude that to first
       -- approximation.
       let constants := constantInfo.type.getUsedConstants.filter (!classProjections.contains ·)
       let env := ← getEnv
