@@ -16,6 +16,7 @@ public import Mathlib.Tactic.Common
 # Monoids of endomorphisms, groups of automorphisms
 
 This file defines
+
 * the endomorphism monoid structure on `Function.End α := α → α`
 * the endomorphism monoid structure on `Monoid.End M := M →* M` and `AddMonoid.End M := M →+ M`
 * the automorphism group structure on `Equiv.Perm α := α ≃ α`
@@ -119,6 +120,10 @@ theorem inv_def (f : Perm α) : f⁻¹ = f.symm :=
 
 @[simp] lemma coe_inv (f : Perm α) : ⇑f⁻¹ = ⇑f.symm := rfl
 
+@[simp] theorem inv_symm (f : Perm α) : f⁻¹.symm = f := rfl
+
+@[simp] theorem symm_inv (f : Perm α) : f.symm⁻¹ = f := rfl
+
 @[simp, norm_cast] lemma coe_one : ⇑(1 : Perm α) = id := rfl
 
 @[simp, norm_cast] lemma coe_mul (f g : Perm α) : ⇑(f * g) = f ∘ g := rfl
@@ -133,6 +138,9 @@ theorem eq_inv_iff_eq {f : Perm α} {x y : α} : x = f⁻¹ y ↔ f x = y :=
 
 theorem inv_eq_iff_eq {f : Perm α} {x y : α} : f⁻¹ x = y ↔ x = f y :=
   f.symm_apply_eq
+
+theorem commute_iff_functionCommute {f g : Perm α} : Commute f g ↔ Function.Commute f g :=
+  ⟨Equiv.congr_fun, Equiv.ext (f := f * g) (g := g * f)⟩
 
 section PowApply
 
@@ -572,6 +580,9 @@ theorem swap_mul_swap_mul_swap {x y z : α} (hxy : x ≠ y) (hxz : x ≠ z) :
   nth_rewrite 3 [← swap_inv]
   rw [← swap_apply_apply, swap_apply_left, swap_apply_of_ne_of_ne hxy hxz, swap_comm]
 
+theorem eq_swap_iff {i j : α} {σ : Perm α} : σ = swap i j ↔ σ i = j ∧ σ j = i ∧
+    ∀ x, x ≠ i → x ≠ j → σ x = x := by grind
+
 end Swap
 
 namespace Perm
@@ -581,6 +592,9 @@ variable [DecidableEq α]
 /-- `f.IsSwap` indicates that the permutation `f` is a transposition of two elements. -/
 def IsSwap (f : Perm α) : Prop :=
   ∃ x y, x ≠ y ∧ f = swap x y
+
+theorem isSwap_iff_exists_ne_eq_swap {f : Perm α} : f.IsSwap ↔ ∃ x y, x ≠ y ∧ f = swap x y :=
+  Iff.rfl
 
 @[simp]
 theorem ofSubtype_swap_eq {p : α → Prop} [DecidablePred p] (x y : Subtype p) :

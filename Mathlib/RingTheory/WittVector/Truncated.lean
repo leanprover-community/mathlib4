@@ -345,7 +345,7 @@ theorem truncate_comp_wittVector_truncate {m : ℕ} (hm : n ≤ m) :
 @[simp]
 theorem truncate_wittVector_truncate {m : ℕ} (hm : n ≤ m) (x : 𝕎 R) :
     truncate hm (WittVector.truncate m x) = WittVector.truncate n x :=
-  RingHom.liftOfRightInverse_comp_apply _ _ _ _ _
+  RingHom.liftOfRightInverse_comp_apply ..
 
 @[simp]
 theorem truncate_truncate {n₁ n₂ n₃ : ℕ} (h1 : n₁ ≤ n₂) (h2 : n₂ ≤ n₃)
