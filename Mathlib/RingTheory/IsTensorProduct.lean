@@ -161,7 +161,6 @@ protected theorem map_pow (i : M₁ →ₗ[R] M₁) (j : M₂ →ₗ[R] M₂) (n
 
 end map
 
-
 section
 
 variable {R S : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S]
@@ -742,6 +741,7 @@ Let the following be a commutative diagram of rings
   R' →  S' →  T'
 ```
 where the left-hand square is a pushout. Then the following are equivalent:
+
 - the big rectangle is a pushout.
 - the right-hand square is a pushout.
 

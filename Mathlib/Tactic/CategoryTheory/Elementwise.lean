@@ -91,7 +91,7 @@ def elementwiseExpr (src : Name) (pf : Expr) (simpSides := true) :
         -- check that it's not a simp-trivial equality:
         forallTelescope ty' fun _ ty' => do
           if let some (_, lhs, rhs) := ty'.eq? then
-            if ← Batteries.Tactic.Lint.isSimpEq lhs rhs then
+            if ← Batteries.Linter.isSimpEq lhs rhs then
               throwError "applying simp to both sides reduces elementwise lemma for {src} \
                 to the trivial equality {ty'}. \
                 Either add `nosimp` or remove the `elementwise` attribute."
@@ -162,6 +162,7 @@ creates a new lemma for a `ConcreteCategory` giving an equation with those morph
 to some value.
 
 Syntax examples:
+
 - `@[elementwise]`
 - `@[elementwise nosimp]` to not use `simp` on both sides of the generated lemma
 - `@[elementwise (attr := simp)]` to apply the `simp` attribute to both the generated lemma and

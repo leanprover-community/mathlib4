@@ -66,6 +66,7 @@ This generality has several advantages
 ## Notation
 
 The following notations are localized in the scope `Convolution`:
+
 * `f ⋆[L, μ] g` for the convolution. Note: you have to use parentheses to apply the convolution
   to an argument: `(f ⋆[L, μ] g) x`.
 * `f ⋆[L] g := f ⋆[L, volume] g`
@@ -549,6 +550,7 @@ theorem ConvolutionExists.of_memLp_memLp {p q : ENNReal}
     ConvolutionExists f g L μ := by
   intro x
   apply memLp_one_iff_integrable.mp
+  rw [memLp_iff_eLpNorm_of_pos zero_lt_one]
   exact (eLpNorm_convolution_integrand_le L hfp.aestronglyMeasurable
       hgq.aestronglyMeasurable x).trans_lt (by finiteness)
 
