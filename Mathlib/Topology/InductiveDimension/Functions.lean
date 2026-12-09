@@ -63,6 +63,11 @@ theorem smallInductiveDimension_lt_iff {n : ℕ} :
       apply (smallInductiveDimension_le_iff.2 h).trans_lt
       exact mod_cast n.lt_add_one
 
+theorem smallInductiveDimension_eq_iff {n : ℕ} :
+    smallInductiveDimension X = n ↔
+      HasSmallInductiveDimensionLE X n ∧ ¬ HasSmallInductiveDimensionLT X n := by
+  simp [← smallInductiveDimension_le_iff, ← smallInductiveDimension_lt_iff, le_antisymm_iff]
+
 variable (X) in
 theorem smallInductiveDimension_le (n : ℕ) [H : HasSmallInductiveDimensionLE X n] :
     smallInductiveDimension X ≤ n :=
@@ -91,12 +96,8 @@ theorem smallInductiveDimension_of_isEmpty [IsEmpty X] : smallInductiveDimension
 
 theorem smallInductiveDimension_eq_zero :
     smallInductiveDimension X = 0 ↔ Nonempty X ∧ ZeroDimensionalSpace X := by
-  rw [← not_isEmpty_iff, ← hasSmallInductiveDimensionLT_zero_iff]
-  refine ⟨fun h ↦ ⟨?_, smallInductiveDimension_le_iff.1 h.le⟩, fun ⟨h, _⟩ ↦ ?_⟩
-  · rw [← smallInductiveDimension_lt_iff]
-    simp [h]
-  · apply smallInductiveDimension_eq _ _ h
-    infer_instance
+  rw [← Nat.cast_zero, smallInductiveDimension_eq_iff, and_comm]
+  simp
 
 variable (X) in
 @[simp]
