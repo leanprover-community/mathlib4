@@ -44,7 +44,7 @@ def preorder_of_relation (r : α → α → Prop) : Preorder α where
 /-- Reflexive transitive closure is left adjoint to taking the preorder relation. -/
 def gi_relation_to_preorder :
     GaloisInsertion (preorder_of_relation) (fun p : Preorder α ↦ p.le) where
-  choice r r_of_reflTransGen := {
+  choice r r_of_reflTransGen : Preorder α := {
     le := r
     le_refl a := r_of_reflTransGen a a .refl
     le_trans a _ c hab hbc :=
@@ -52,8 +52,8 @@ def gi_relation_to_preorder :
   }
   gc r p := by
     constructor
-    · intro p_of_preorder_or_r a b hab
-      exact p_of_preorder_or_r a b (.single hab)
+    · intro p_of_preorder_of_r a b hab
+      exact p_of_preorder_of_r a b (.single hab)
     · intro h a b hab
       induction hab with
       | refl => exact p.le_refl _
