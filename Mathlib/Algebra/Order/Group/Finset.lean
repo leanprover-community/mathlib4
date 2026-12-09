@@ -83,5 +83,4 @@ alias sup'_add' := sup'_add
 alias add_sup'' := add_sup'
 
 end CanonicallyLinearOrderedAddCommMonoid
-
 end Finset
