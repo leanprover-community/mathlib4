@@ -21,31 +21,6 @@ open Inclusion.IntervalDyadicReal.Dyadic Real
 
 namespace Inclusion.IntervalDyadicReal
 
-/-- Computes an enclosure of `log x` at precision `prec` for `x ∈ I` with `0 < x`. -/
-@[expose]
-def logPos (I : Interval Dyadic) (prec : ℕ) : Interval Dyadic where
-  lb := if 0 < I.lb then I.lb.map (lowerLog · prec) else ⊥
-  ub := I.ub.map (lowerLog · prec + step prec)
-
-theorem log_mem_logPos {x : ℝ} {I : Interval Dyadic}
-    (hx : x ∈ I) (hx₀ : 0 < x) (prec : ℕ) :
-    x.log ∈ logPos I prec := by
-  obtain ⟨hxl, hxu⟩ := (Interval.mem_map_iff Dyadic.toReal).mp (mem_iff_mem_map.mp hx)
-  rw [logPos]
-  refine mem_iff_mem_map.mpr <| Interval.mem_map_iff Dyadic.toReal |>.mpr
-    ⟨fun lb hlb => ?_, fun ub hub => ?_⟩
-  · split_ifs at hlb with hl
-    case neg => cases hlb
-    rw [WithBot.map_eq_some_iff] at hlb
-    obtain ⟨lb, hlb, rfl⟩ : ∃ lb' : Dyadic, I.lb = lb' ∧ lowerLog lb' prec = lb := hlb
-    have hlb₀ : 0 < Dyadic.toReal lb := by
-      rw [← Dyadic.toReal_zero, Dyadic.toReal_lt_toReal]
-      aesop
-    simpa [Dyadic.toReal] using lowerLog_spec lb prec |>.left.trans (log_le_log hlb₀ (hxl lb hlb))
-  · rw [WithTop.map_eq_some_iff] at hub
-    obtain ⟨ub, hub, rfl⟩ : ∃ ub' : Dyadic, I.ub = ub' ∧ lowerLog ub' prec + step prec = ub := hub
-    simpa [Dyadic.toReal] using (log_le_log hx₀ (hxu ub hub)).trans (lowerLog_spec ub prec).right
-
 /-- Reserved for an enclosure of `x ^ y` for `x < 0`. -/
 @[expose]
 def negRpow (_I _J : Interval Dyadic) (_prec : ℕ) : Interval Dyadic := .univ Dyadic
@@ -53,9 +28,9 @@ def negRpow (_I _J : Interval Dyadic) (_prec : ℕ) : Interval Dyadic := .univ D
 /-- Computes an enclosure of `(0 : ℝ) ^ y` for `y ∈ J`. -/
 @[expose]
 def zeroRpow (J : Interval Dyadic) : Interval Dyadic :=
-  let zero := if J.lb ≤ 0 ∧ 0 ≤ J.ub then some (Interval.singleton 1) else none
-  let nonzero := if J.lb < 0 ∨ 0 < J.ub then some (Interval.singleton 0) else none
-  (zero.merge Interval.hull nonzero).getD (.univ Dyadic)
+  let zero := if J.lb ≤ 0 ∧ 0 ≤ J.ub then some (.singleton 1) else none
+  let nonzero := if J.lb < 0 ∨ 0 < J.ub then some (.singleton 0) else none
+  (zero.merge .hull nonzero).getD (.univ Dyadic)
 
 /-- Computes an enclosure of `x ^ y` at precision `prec` for `x ∈ I` with `0 < x`. -/
 @[expose]
@@ -71,7 +46,7 @@ def rpow (I J : Interval Dyadic) (prec : ℕ) : Interval Dyadic :=
   let neg := if I.lb < 0 then some (negRpow (I.inter <| .Iic 0) J prec) else none
   let zero := if I.lb ≤ 0 ∧ 0 ≤ I.ub then some (zeroRpow J) else none
   let pos := if 0 < I.ub then some (posRpow (I.inter <| .Ici 0) J prec) else none
-  ((neg.merge Interval.hull zero).merge Interval.hull pos).getD (.univ Dyadic)
+  ((neg.merge .hull zero).merge .hull pos).getD (.univ Dyadic)
 
 theorem rpow_mem_negRpow {x y : ℝ} {I J : Interval Dyadic}
     (_hx : x ∈ I) (_hx₀ : x < 0) (_hy : y ∈ J) (prec : ℕ) :

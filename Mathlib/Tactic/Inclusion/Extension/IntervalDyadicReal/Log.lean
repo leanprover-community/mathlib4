@@ -267,57 +267,70 @@ theorem logPoint_mem (x : Dyadic) (prec : ℕ) : Real.log (toReal x) ∈ logPoin
   · obtain ⟨hl, hu⟩ := lowerLog_spec x prec
     exact Interval.mem_map_Icc _ hl (by simpa [Dyadic.toReal] using hu)
 
+/-- Computes an enclosure of `log x` at precision `prec` for `x ∈ I` with `0 < x`. -/
+@[expose]
+def logPos (I : Interval Dyadic) (prec : ℕ) : Interval Dyadic where
+  lb :=
+    match I.lb with
+    | WithBot.some lb => if 0 < I.lb then (logPoint lb prec).lb else ⊥
+    | ⊥ => ⊥
+  ub :=
+    match I.ub with
+    | WithTop.some ub => (logPoint ub prec).ub
+    | ⊤ => ⊤
+
+theorem log_mem_logPos {x : ℝ} {I : Interval Dyadic}
+    (hx : x ∈ I) (hx₀ : 0 < x) (prec : ℕ) :
+    x.log ∈ logPos I prec := by
+  obtain ⟨hxl, hxu⟩ := (Interval.mem_map_iff Dyadic.toReal).mp (mem_iff_mem_map.mp hx)
+  have hub {ub} (hub : x ≤ toReal ub) : ↑(log x) ≤ WithTop.map toReal (logPoint ub prec).ub :=
+    (WithTop.coe_le_coe.mpr <| log_le_log hx₀ hub).trans <| logPoint_mem ub prec |>.right
+  have hlb {lb} (hlb : toReal lb ≤ x) : WithBot.map toReal
+      (if 0 < WithBot.some lb then (logPoint lb prec).lb else ⊥) ≤ ↑(log x) := by
+    split_ifs with hlb₀
+    · rw [← WithBot.coe_zero, WithBot.coe_lt_coe, ← toReal_lt_toReal, toReal_zero] at hlb₀
+      exact (WithBot.coe_le_coe.mpr <| log_le_log hlb₀ hlb).trans' <| logPoint_mem lb prec |>.left
+    · simp
+  unfold logPos
+  rw [mem_iff_mem_map] at hx ⊢
+  rcases I with ⟨_ | ⟨lb⟩, _ | ⟨ub⟩⟩ <;> simp only [Interval.map, WithBot.map_bot, WithTop.map_top,
+    Interval.mem_def, bot_le, true_and, le_top, and_true]
+  exacts [hub <| mem_Iic_coe x ub |>.mp hx, hlb <| mem_Ici_coe x lb |>.mp hx,
+    ⟨hlb <| mem_mk_coe x lb ub |>.mp hx |>.left, hub <| mem_mk_coe x lb ub |>.mp hx |>.right⟩]
+
 /-- Logarithm of an `Interval Dyadic`, computed from the enclosures `logPoint` at the endpoints of
 its absolute value. When `0` lies in the interval, the result must also contain `log 0 = 0`. -/
 @[expose]
 def log (I : Interval Dyadic) (prec : ℕ) : Interval Dyadic :=
-  match I.abs with
-  | ⟨some l, some u⟩ =>
-    if l = 0 then
-      if u = 0 then .singleton 0 else (Interval.singleton 0).hull (.Iic (logPoint u prec).ub)
-    else
-      .Icc (logPoint l prec).lb (logPoint u prec).ub
-  | ⟨some l, ⊤⟩ => if l = 0 then .univ Dyadic else .Ici (logPoint l prec).lb
-  | ⟨⊥, _⟩ => .univ Dyadic -- impossible since `0 ≤ I.abs.lb`
+  let zero := if I.lb ≤ 0 ∧ 0 ≤ I.ub then some (.singleton 0) else none
+  let nonzero := if I.lb < 0 ∨ 0 < I.ub then some (logPos I.abs prec) else none
+  (zero.merge .hull nonzero).getD (.univ Dyadic)
 
 @[inclusion_op interval_dyadic_real]
 theorem log_mem {x : ℝ} {I : Interval Dyadic} (prec : ℕ) (hx : x ∈ I) :
     Real.log x ∈ log I prec := by
-  replace hx := mem_iff_mem_map.mp (abs_mem hx)
-  rw [← Real.log_abs, mem_iff_mem_map]
-  have hx₀ : 0 ≤ |x| := abs_nonneg x
-  generalize |x| = x at hx hx₀
-  have h0 : Real.log 0 = toRealOrderEmbedding 0 := Real.log_zero.trans toReal_zero.symm
-  -- if the lower endpoint `l` of `I.abs` is nonzero, then it is positive
-  have hpos {l : Dyadic} {u : WithTop Dyadic} (hI : I.abs = ⟨l, u⟩) (hl : l ≠ 0) :
-      0 < toReal l := by
-    have := I.abs_lb_nonneg
-    simp only [hI, WithBot.coe_nonneg] at this
-    simpa [toReal] using lt_of_le_of_ne this (Ne.symm hl)
-  fun_cases log with
-  | case1 hI =>
-    rw [hI] at hx
-    obtain rfl : x = 0 := le_antisymm ((Interval.le_map_ub _ hx).trans_eq toReal_zero) hx₀
-    rw [h0]
-    exact Interval.mem_map_singleton _ _
-  | case2 u _ hI =>
-    rw [hI] at hx
-    change _ ∈ Interval.map _ toRealOrderEmbedding
-    rcases hx₀.eq_or_lt with rfl | hx₀
-    · rw [h0]
-      exact Interval.hull_mem_left _ (Interval.mem_map_singleton _ _)
-    · exact Interval.hull_mem_right _ <| Interval.mem_Iic_of_le
-        (Real.log_le_log hx₀ (Interval.le_map_ub _ hx)) (logPoint_mem u prec)
-  | case3 l u hI hl =>
-    rw [hI] at hx
-    have hlx := Interval.map_lb_le _ hx
-    exact Interval.mem_Icc_of_le (logPoint_mem l prec) (Real.log_le_log (hpos hI hl) hlx)
-      (Real.log_le_log ((hpos hI hl).trans_le hlx) (Interval.le_map_ub _ hx))
-      (logPoint_mem u prec)
-  | case4 | case6 => exact Interval.mem_map_univ _ _
-  | case5 l hI hl =>
-    rw [hI] at hx
-    exact Interval.mem_Ici_of_le (Real.log_le_log (hpos hI hl) (Interval.map_lb_le _ hx))
-      (logPoint_mem l prec)
+  set f : Dyadic ↪o ℝ := Dyadic.toRealOrderEmbedding
+  have fzero : f 0 = 0 := toReal_zero
+  unfold log
+  extract_lets zero nonzero
+  by_cases hx₀ : x = 0
+  · subst x
+    have hI : I.lb ≤ 0 ∧ 0 ≤ I.ub :=
+      ⟨f.withBotMap.le_iff_le.mp <| hx.left.trans_eq (by simpa),
+      f.withTopMap.le_iff_le.mp <| hx.right.trans_eq' (by simpa)⟩
+    apply Interval.mem_map_getD_merge_left f (by simp [zero, hI])
+    simp only [hI, and_self, ↓reduceIte, Option.getD_some, log_zero, zero]
+    rw [← fzero]
+    exact Interval.mem_map_singleton 0 f
+  · have hJ : I.lb < 0 ∨ 0 < I.ub := by
+      rcases lt_or_gt_of_ne hx₀ with hx₀ | hx₀
+      · exact Or.inl <| f.withBotMap.lt_iff_lt.mp <| hx.left.trans_lt <|
+          WithBot.coe_lt_coe.mpr <| hx₀.trans_eq fzero.symm
+      · exact Or.inr <| f.withTopMap.lt_iff_lt.mp <| hx.right.trans_lt' <|
+          WithTop.coe_lt_coe.mpr <| hx₀.trans_eq' fzero.symm
+    apply Interval.mem_map_getD_merge_right f (by simp [nonzero, hJ])
+    simp only [hJ, ↓reduceIte, Option.getD_some, nonzero]
+    rw [← log_abs]
+    exact log_mem_logPos (abs_mem hx) (abs_pos.mpr hx₀) prec
 
 end Inclusion.IntervalDyadicReal
