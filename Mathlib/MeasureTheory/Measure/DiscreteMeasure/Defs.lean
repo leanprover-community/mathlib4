@@ -54,13 +54,20 @@ namespace Measure
 noncomputable def discreteMeasure (p : ι → ℝ≥0∞) (x : ι → α) : Measure α :=
   sum fun i ↦ p i • dirac (x i)
 
-variable {p q : ι → ℝ≥0∞} {x : ι → α}
+lemma discreteMeasure_def (p : ι → ℝ≥0∞) (x : ι → α) :
+    discreteMeasure p x = sum fun i ↦ p i • dirac (x i) := rfl
 
-lemma discreteMeasure_apply {s : Set α} (hs : MeasurableSet s) :
+lemma discreteMeasure_apply₀ {p : ι → ℝ≥0∞} {x : ι → α} {s : Set α}
+    (hs : NullMeasurableSet s (discreteMeasure p x)) :
     discreteMeasure p x s = ∑' i, p i * dirac (x i) s := by
-  simp [discreteMeasure, Measure.sum_apply _ hs]
+  simp [discreteMeasure, sum_apply₀ _ hs]
 
-lemma dirac_absolutelyContinuous_discreteMeasure {i : ι} (hi : p i ≠ 0) :
+lemma discreteMeasure_apply [Countable ι] (p : ι → ℝ≥0∞) (x : ι → α) (s : Set α) :
+    discreteMeasure p x s = ∑' i, p i * dirac (x i) s := by
+  simp [discreteMeasure, sum_apply_of_countable]
+
+lemma dirac_absolutelyContinuous_discreteMeasure {p : ι → ℝ≥0∞} (x : ι → α) {i : ι}
+    (hi : p i ≠ 0) :
     dirac (x i) ≪ discreteMeasure p x := by
   intro s hs
   have h := Measure.le_iff'.1 (le_sum (fun i ↦ p i • dirac (x i)) i) s
@@ -69,36 +76,44 @@ lemma dirac_absolutelyContinuous_discreteMeasure {i : ι} (hi : p i ≠ 0) :
 
 /-- If points are null measurable for `discreteMeasure p x`, then every point `x i` with positive
 weight is measurable. -/
-lemma measurableSet_singleton_of_discreteMeasure
+lemma measurableSet_singleton_of_discreteMeasure {p : ι → ℝ≥0∞} (x : ι → α)
     [MeasurableSingletonClass (NullMeasurableSpace α (discreteMeasure p x))] {i : ι}
     (hi : p i ≠ 0) : MeasurableSet {x i} :=
   NullMeasurableSet.measurableSet_singleton_of_measure_ne_zero
     (NullMeasurableSet.mono_ac
       (measurableSet_singleton (α := NullMeasurableSpace α (discreteMeasure p x)) (x i))
-      (dirac_absolutelyContinuous_discreteMeasure hi))
+      (dirac_absolutelyContinuous_discreteMeasure x hi))
     (by simp)
 
 @[simp]
-lemma discreteMeasure_zero : discreteMeasure (0 : ι → ℝ≥0∞) x = 0 := by
+lemma discreteMeasure_zero (x : ι → α) : discreteMeasure 0 x = 0 := by
   simp [discreteMeasure]
+
+@[simp]
+lemma discreteMeasure_single [DecidableEq ι] (i : ι) (c : ℝ≥0∞) (x : ι → α) :
+    discreteMeasure (Pi.single i c) x = c • dirac (x i) := by
+  ext s hs
+  simp [discreteMeasure, hs, Pi.single_apply, apply_ite, ite_apply]
 
 lemma dirac_eq_discreteMeasure (a : α) :
     dirac a = discreteMeasure (fun _ : Unit ↦ 1) fun _ ↦ a := by
   simp [discreteMeasure]
 
-lemma discreteMeasure_smul (c : ℝ≥0∞) : discreteMeasure (c • p) x = c • discreteMeasure p x := by
+lemma discreteMeasure_smul (c : ℝ≥0∞) (p : ι → ℝ≥0∞) (x : ι → α) :
+    discreteMeasure (c • p) x = c • discreteMeasure p x := by
   ext s hs
-  simp [discreteMeasure_apply hs, ← ENNReal.tsum_mul_left, mul_assoc]
+  simp [discreteMeasure_apply₀ hs.nullMeasurableSet, ← ENNReal.tsum_mul_left, mul_assoc]
 
-lemma discreteMeasure_add :
+lemma discreteMeasure_add (p q : ι → ℝ≥0∞) (x : ι → α) :
     discreteMeasure (p + q) x = discreteMeasure p x + discreteMeasure q x := by
   ext s hs
-  simp [discreteMeasure_apply hs, add_mul, tsum_add]
+  simp [discreteMeasure_apply₀ hs.nullMeasurableSet, add_mul, tsum_add]
 
 lemma discreteMeasure_tsum (p : ι' → ι → ℝ≥0∞) (x : ι → α) :
     discreteMeasure (fun i ↦ ∑' j, p j i) x = sum fun j ↦ discreteMeasure (p j) x := by
   ext s hs
-  simp only [discreteMeasure_apply hs, Measure.sum_apply _ hs, ← ENNReal.tsum_mul_right]
+  simp only [discreteMeasure_apply₀ hs.nullMeasurableSet, Measure.sum_apply _ hs,
+    ← ENNReal.tsum_mul_right]
   exact tsum_comm
 
 /-- A sum of discrete measures, over any index type, is a discrete measure. -/
@@ -106,7 +121,7 @@ lemma sum_discreteMeasure (p : ι' → ι → ℝ≥0∞) (x : ι' → ι → α
     (sum fun j ↦ discreteMeasure (p j) (x j)) =
       discreteMeasure (fun k : ι' × ι ↦ p k.1 k.2) fun k ↦ x k.1 k.2 := by
   ext s hs
-  simp only [discreteMeasure_apply hs, Measure.sum_apply _ hs]
+  simp only [discreteMeasure_apply₀ hs.nullMeasurableSet, Measure.sum_apply _ hs]
   exact (tsum_prod (f := fun j i ↦ p j i * dirac (x j i) s)).symm
 
 /-- Regrouping along the fibres of `x`: every `discreteMeasure p x` is of the form
@@ -114,7 +129,7 @@ lemma sum_discreteMeasure (p : ι' → ι → ℝ≥0∞) (x : ι' → ι → α
 lemma discreteMeasure_eq_id (p : ι → ℝ≥0∞) (x : ι → α) :
     discreteMeasure p x = discreteMeasure (fun a ↦ ∑' i : {i // x i = a}, p i) id := by
   ext s hs
-  rw [discreteMeasure_apply hs, discreteMeasure_apply hs,
+  rw [discreteMeasure_apply₀ hs.nullMeasurableSet, discreteMeasure_apply₀ hs.nullMeasurableSet,
     ← (Equiv.sigmaFiberEquiv x).tsum_eq, tsum_sigma']
   refine tsum_congr fun a ↦ ?_
   rw [← ENNReal.tsum_mul_right]
@@ -123,19 +138,21 @@ lemma discreteMeasure_eq_id (p : ι → ℝ≥0∞) (x : ι → α) :
 
 /-- Additivity of a discrete measure holds for arbitrary, not only countable, disjoint unions of
 measurable sets. -/
-lemma discreteMeasure_iUnion {s : ι' → Set α} (hs : ∀ j, MeasurableSet (s j))
-    (hU : MeasurableSet (⋃ j, s j)) (hd : Pairwise (Disjoint on s)) :
+lemma discreteMeasure_iUnion (p : ι → ℝ≥0∞) (x : ι → α) {s : ι' → Set α}
+    (hs : ∀ j, MeasurableSet (s j)) (hU : MeasurableSet (⋃ j, s j))
+    (hd : Pairwise (Disjoint on s)) :
     discreteMeasure p x (⋃ j, s j) = ∑' j, discreteMeasure p x (s j) := by
-  simp_rw [discreteMeasure_apply hU, discreteMeasure_apply (hs _), dirac_apply' _ hU,
+  simp_rw [discreteMeasure_apply₀ hU.nullMeasurableSet,
+    discreteMeasure_apply₀ (hs _).nullMeasurableSet, dirac_apply' _ hU,
     dirac_apply' _ (hs _), indicator_iUnion_of_pairwise_disjoint s hd]
   rw [tsum_comm]
   exact tsum_congr fun i ↦ ENNReal.tsum_mul_left.symm
 
-lemma discreteMeasure_univ_eq_tsum {s : ι' → Set α} (hs : ∀ j, MeasurableSet (s j))
-    (hd : Pairwise (Disjoint on s)) (hU : ⋃ j, s j = univ) :
+lemma discreteMeasure_univ_eq_tsum (p : ι → ℝ≥0∞) (x : ι → α) {s : ι' → Set α}
+    (hs : ∀ j, MeasurableSet (s j)) (hd : Pairwise (Disjoint on s)) (hU : ⋃ j, s j = univ) :
     discreteMeasure p x univ = ∑' j, discreteMeasure p x (s j) := by
   rw [← hU]
-  exact discreteMeasure_iUnion hs (hU ▸ .univ) hd
+  exact discreteMeasure_iUnion p x hs (hU ▸ .univ) hd
 
 /-! ### Weights indexed by the points themselves
 
@@ -145,17 +162,18 @@ section Id
 
 variable {w : α → ℝ≥0∞} {s t u : Set α}
 
-lemma discreteMeasure_apply_eq_tsum_indicator (hs : MeasurableSet s) :
-    discreteMeasure p x s = ∑' i, p i * s.indicator 1 (x i) := by
-  rw [discreteMeasure_apply hs]
+lemma discreteMeasure_apply_eq_tsum_indicator (p : ι → ℝ≥0∞) (x : ι → α)
+    (hs : MeasurableSet s) : discreteMeasure p x s = ∑' i, p i * s.indicator 1 (x i) := by
+  rw [discreteMeasure_apply₀ hs.nullMeasurableSet]
   simp_rw [dirac_apply' _ hs]
 
-lemma discreteMeasure_apply_univ : discreteMeasure p x univ = ∑' i, p i := by
-  simp [discreteMeasure_apply .univ]
+lemma discreteMeasure_apply_univ (p : ι → ℝ≥0∞) (x : ι → α) :
+    discreteMeasure p x univ = ∑' i, p i := by
+  simp [discreteMeasure_apply₀ MeasurableSet.univ.nullMeasurableSet]
 
 lemma discreteMeasure_id_apply (hs : MeasurableSet s) :
     discreteMeasure w id s = ∑' a, s.indicator w a := by
-  rw [discreteMeasure_apply_eq_tsum_indicator hs]
+  rw [discreteMeasure_apply_eq_tsum_indicator _ _ hs]
   refine tsum_congr fun a ↦ ?_
   by_cases h : a ∈ s <;> simp [h]
 
@@ -166,7 +184,7 @@ lemma discreteMeasure_id_apply₀ (hs : NullMeasurableSet s (discreteMeasure w i
   by_cases hw : w a = 0
   · rw [smul_apply, hw, zero_smul, indicator_apply_eq_zero.2 fun _ ↦ hw]
   rw [smul_apply, smul_eq_mul,
-    dirac_apply₀ _ (hs.mono_ac (dirac_absolutelyContinuous_discreteMeasure (x := id) hw))]
+    dirac_apply₀ _ (hs.mono_ac (dirac_absolutelyContinuous_discreteMeasure id hw))]
   by_cases ha : a ∈ s <;> simp [ha]
 
 @[simp]
@@ -262,7 +280,7 @@ instance isDiscreteMeasure_dirac (a : α) : IsDiscreteMeasure (dirac a) := by
   infer_instance
 
 instance isDiscreteMeasure_zero : IsDiscreteMeasure (0 : Measure α) := by
-  rw [← discreteMeasure_zero (x := (id : α → α))]
+  rw [← discreteMeasure_zero (id : α → α)]
   infer_instance
 
 instance isDiscreteMeasure_smul (μ : Measure α) [IsDiscreteMeasure μ] (c : ℝ≥0∞) :
@@ -300,7 +318,7 @@ lemma IsDiscreteMeasure.measure_iUnion (μ : Measure α) [IsDiscreteMeasure μ] 
     (hs : ∀ i, MeasurableSet (s i)) (hU : MeasurableSet (⋃ i, s i))
     (hd : Pairwise (Disjoint on s)) : μ (⋃ i, s i) = ∑' i, μ (s i) := by
   obtain ⟨p, rfl⟩ := IsDiscreteMeasure.exists_eq μ
-  exact discreteMeasure_iUnion hs hU hd
+  exact discreteMeasure_iUnion _ _ hs hU hd
 
 end Instances
 
