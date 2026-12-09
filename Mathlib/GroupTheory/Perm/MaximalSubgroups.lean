@@ -263,14 +263,13 @@ lemma subsingleton_of_stabilizer_lt_of_subset {B : Set α}
     rcases this with hB' | hB'
     · -- trivial case
       rw [← inter_eq_self_of_subset_right hBs, ← Subtype.image_preimage_val]
-      apply Set.Subsingleton.image hB'
+      exact Set.Subsingleton.image _ hB'
     · -- `Subtype.val ⁻¹' B = s`
       have hBs' : B = s := Set.Subset.antisymm hBs (by simp_all)
       subst hBs'
       obtain ⟨g', hg', hg's⟩ := exists_mem_notMem_of_lt hG
       have h := (isBlock_iff_smul_eq_or_disjoint.mp hB ⟨g', hg'⟩).resolve_left hg's
-      suffices (g' • B).Subsingleton by
-        exact subsingleton_of_image (MulAction.injective g') B this
+      apply subsingleton_of_image (MulAction.injective g').injOn 
       apply hB_not_le_sc (⟨g', hg'⟩ • B) (hB.translate _)
       exact Disjoint.subset_compl_right h
   -- `IsTrivialBlock (Subtype.val ⁻¹' B : Set s)`
