@@ -134,11 +134,13 @@ theorem blockTriangularAtLevel_neg_iff [SubtractionMonoid R] :
 
 protected theorem BlockTriangularAtLevel.add [AddZeroClass R]
     (hM : M.BlockTriangularAtLevel b k) (hN : N.BlockTriangularAtLevel b k) :
-    (M + N).BlockTriangularAtLevel b k := fun _ _ h => by simp [hM h, hN h]
+    (M + N).BlockTriangularAtLevel b k :=
+  fun _ _ h => by simp only [Matrix.add_apply, hM h, hN h, zero_add]
 
 protected theorem BlockTriangularAtLevel.sub [SubNegZeroMonoid R]
     (hM : M.BlockTriangularAtLevel b k) (hN : N.BlockTriangularAtLevel b k) :
-    (M - N).BlockTriangularAtLevel b k := fun _ _ h => by simp [hM h, hN h]
+    (M - N).BlockTriangularAtLevel b k :=
+  fun _ _ h => by simp only [Matrix.sub_apply, hM h, hN h, sub_zero]
 
 lemma BlockTriangularAtLevel.add_iff_right [AddGroup R]
     (hM : M.BlockTriangularAtLevel b k) :
@@ -237,19 +239,22 @@ protected theorem BlockTriangularAtLevel.mul [NonUnitalNonAssocSemiring R]
   intro i j hij
   apply Finset.sum_eq_zero
   intro a _
-  by_cases hai : b a < b i
-  · simp [hM.blockTriangular hai]
-  by_cases haj : b j < b a
-  · simp [hN.blockTriangular haj]
+  by_cases! hai : b a < b i
+  · simp only [hM.blockTriangular hai, zero_mul]
+  by_cases! haj : b j < b a
+  · simp only [hN.blockTriangular haj, mul_zero]
   have hu : Finset.Icc (b i) (b a) ∪ Finset.Icc (b a) (b j) = Finset.Icc (b i) (b j) := by
-    grind
-  have hi : Finset.Icc (b i) (b a) ∩ Finset.Icc (b a) (b j) = {b a} := by grind
+    simpa only [← Finset.coe_inj, Finset.coe_union, Finset.coe_Icc] using
+      Set.Icc_union_Icc_eq_Icc hai haj
+  have hi : Finset.Icc (b i) (b a) ∩ Finset.Icc (b a) (b j) = {b a} := by
+    simpa only [← Finset.coe_inj, Finset.coe_inter, Finset.coe_Icc, Finset.coe_singleton] using
+      Set.Icc_inter_Icc_eq_singleton hai haj
   have hc := Finset.card_union_add_card_inter (Finset.Icc (b i) (b a)) (Finset.Icc (b a) (b j))
   rw [hu, hi, Finset.card_singleton] at hc
   by_cases h : (Finset.Icc (b i) (b a)).card ≤ k
-  · simp [hM h]
+  · simp only [hM h, zero_mul]
   · have h' : (Finset.Icc (b a) (b j)).card ≤ l := by omega
-    simp [hN h']
+    simp only [hN h', mul_zero]
 
 theorem BlockTriangularAtLevel.mul_blockTriangular [NonUnitalNonAssocSemiring R]
     (hM : M.BlockTriangularAtLevel b k) (hN : N.BlockTriangular b) :
@@ -336,14 +341,12 @@ variable [LinearOrder m] [CommRing R]
 
 theorem IsUpperTriangular.commutator (hM : M.IsUpperTriangular) (hN : N.IsUpperTriangular) :
     ⁅M, N⁆.IsStrictlyUpperTriangular := by
-  intro i j hij
-  rcases hij.lt_or_eq with hij | hij
-  · exact ((hM.mul hN).sub (hN.mul hM)) hij
-  · dsimp only [id_eq] at hij
-    subst j
-    change (M * N).diag i - (N * M).diag i = 0
-    rw [hM.diag_mul hN, hN.diag_mul hM]
-    exact sub_eq_zero.mpr (mul_comm _ _)
+  refine strictBlockTriangular_iff_blockTriangular_and_eq_zero.mpr
+    ⟨(hM.mul hN).sub (hN.mul hM), ?_⟩
+  rintro i j rfl
+  change (M * N).diag i - (N * M).diag i = 0
+  rw [hM.diag_mul hN, hN.diag_mul hM]
+  exact sub_eq_zero.mpr (mul_comm _ _)
 
 theorem IsLowerTriangular.commutator (hM : M.IsLowerTriangular) (hN : N.IsLowerTriangular) :
     ⁅M, N⁆.IsStrictlyLowerTriangular :=
