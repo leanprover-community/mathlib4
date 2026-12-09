@@ -71,19 +71,22 @@ theorem minpoly_omega :
   rw [show (X ^ 2 - C b * X - C a : R[X]).degree = 2 by compute_degree!] at hq
   exact natDegree_le_of_degree_le (Order.le_of_lt_succ hq)
 
-end QuadraticAlgebra
-
 /-- `QuadraticAlgebra R a b` is isomorphic to $`R[X]/(X^2-bX-a)`$ via `ω ↦ X`. -/
 @[reducible]
-noncomputable def QuadraticAlgebra.isAdjoinRootMonic :
+noncomputable def isAdjoinRootMonic :
     IsAdjoinRootMonic (QuadraticAlgebra R a b) (X ^ 2 - C b * X - C a) where
-  map := (IsAdjoinRootMonic.mkOfAdjoinEqTop' QuadraticAlgebra.adjoin_omega_eq_top).map
+  map := (IsAdjoinRootMonic.mkOfAdjoinEqTop' adjoin_omega_eq_top).map
   map_surjective :=
-    (IsAdjoinRootMonic.mkOfAdjoinEqTop' QuadraticAlgebra.adjoin_omega_eq_top).map_surjective
+    (IsAdjoinRootMonic.mkOfAdjoinEqTop' adjoin_omega_eq_top).map_surjective
   ker_map := by
-    rw [← QuadraticAlgebra.minpoly_omega a b]
-    exact (IsAdjoinRootMonic.mkOfAdjoinEqTop' QuadraticAlgebra.adjoin_omega_eq_top).ker_map
+    rw [← minpoly_omega a b]
+    exact (IsAdjoinRootMonic.mkOfAdjoinEqTop' adjoin_omega_eq_top).ker_map
   monic := by monicity!
+
+theorem isAdjoinRootMonic_root : (isAdjoinRootMonic a b).root = (ω : QuadraticAlgebra R a b) := by
+  simp [IsAdjoinRoot.root]
+
+end QuadraticAlgebra
 
 namespace Algebra
 
