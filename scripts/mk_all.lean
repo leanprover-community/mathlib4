@@ -3,8 +3,12 @@ Copyright (c) 2024 Yaël Dillies, Damiano Testa. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yaël Dillies, Damiano Testa, Thomas R. Murrills
 -/
+module
+
 import Cli.Basic
 import Lake.CLI.Main
+import Lake.Load.Workspace
+import Lean.Elab.ParseImportsFast
 import Mathlib.Util.GetAllModules
 
 /-!
@@ -298,4 +302,4 @@ def mkAll : Cmd := `[Cli|
 end Mathlib.Scripts
 
 /-- The entrypoint to the `lake exe mk_all` command. -/
-def main (args : List String) : IO UInt32 := Mathlib.Scripts.mkAll.validate args
+public def main (args : List String) : IO UInt32 := Mathlib.Scripts.mkAll.validate args
