@@ -74,7 +74,7 @@ theorem subgroups_basis :
       rw [← restrict_lt_iff_lt_embedding] at *
       calc
         v.restrict (r * s) = v.restrict r * v.restrict s := Valuation.map_mul _ _ _
-        _ < γ₀.val * γ₀.val := by gcongr <;> exact zero_le
+        _ < γ₀.val * γ₀.val := by gcongr
         _ ≤ γ := mod_cast h
     leftMul := by
       rintro x γ
