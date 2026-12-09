@@ -34,7 +34,7 @@ This file collects ring-theoretic properties of `QuadraticAlgebra R a b` as an `
 
 public section
 
-open QuadraticAlgebra Polynomial
+open QuadraticAlgebra
 
 variable {R : Type*} [CommRing R] (a b : R)
 
