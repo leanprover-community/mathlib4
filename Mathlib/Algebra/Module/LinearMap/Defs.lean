@@ -53,7 +53,6 @@ linear map
 
 @[expose] public section
 
-
 assert_not_exists TrivialStar DomMulAct Pi.module WCovBy.image Field
 
 open Function
@@ -157,7 +156,7 @@ theorem map_smul_inv {σ' : S →+* R} [RingHomInvPair σ σ'] (c : S) (x : M) :
 
 /-- Reinterpret an element of a type of semilinear maps as a semilinear map. -/
 @[coe]
-def _root_.LinearMap.ofClass : M →ₛₗ[σ] M₃ where
+protected def _root_.LinearMap.ofClass : M →ₛₗ[σ] M₃ where
   toFun := f
   map_add' := map_add f
   map_smul' := map_smulₛₗ f
@@ -200,7 +199,7 @@ instance semilinearMapClass : SemilinearMapClass (M →ₛₗ[σ] M₃) σ M M�
 
 @[simp, norm_cast]
 lemma coe_ofClass {F : Type*} [FunLike F M M₃] [SemilinearMapClass F σ M M₃] {f : F} :
-    ⇑(ofClass f) = f :=
+    ⇑(LinearMap.ofClass f) = f :=
   rfl
 
 @[deprecated (since := "2026-09-07")] alias coe_coe := coe_ofClass
@@ -212,7 +211,6 @@ def toDistribMulActionHom (f : M →ₛₗ[σ] M₃) : DistribMulActionHom σ.to
 @[simp]
 theorem coe_toAddHom (f : M →ₛₗ[σ] M₃) : ⇑f.toAddHom = f := rfl
 
-@[simp]
 theorem toFun_eq_coe {f : M →ₛₗ[σ] M₃} : f.toFun = (f : M → M₃) := rfl
 
 @[ext]
@@ -248,7 +246,7 @@ theorem coe_addHom_mk {σ : R →+* S} (f : AddHom M M₃) (h) :
 @[deprecated (since := "2026-09-07")] alias coe_semilinearMap := coe_ofClass
 
 theorem ofClass_injective {F : Type*} [FunLike F M M₃] [SemilinearMapClass F σ M M₃]
-    {f g : F} (h : ofClass f = ofClass g) : f = g := by
+    {f g : F} (h : LinearMap.ofClass f = LinearMap.ofClass g) : f = g := by
   apply DFunLike.ext
   intro m
   congrm $h m
@@ -625,7 +623,7 @@ instance : SemilinearMapClass (M →ₑ+[σ.toMonoidHom] M₂) σ M M₂ where
 /-- A `DistribMulActionHom` between two modules is a linear map. -/
 instance : LinearMapClass (M →+[R] M₃) R M M₃ where
 
-@[simp]
+@[simp, nolint simpNF] -- `nolint` needed while this uses `LinearMap.ofClass`
 theorem coe_toLinearMap (f : M →ₑ+[σ.toMonoidHom] M₂) : ((f : M →ₛₗ[σ] M₂) : M → M₂) = f :=
   rfl
 

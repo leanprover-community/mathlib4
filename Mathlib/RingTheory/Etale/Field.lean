@@ -35,7 +35,6 @@ Let `K` be a field, `A` be a `K`-algebra and `L` be a field extension of `K`.
 
 public section
 
-
 universe u
 
 variable (K L : Type*) (A : Type u) [Field K] [Field L] [CommRing A] [Algebra K L] [Algebra K A]
@@ -257,9 +256,7 @@ lemma equivPiOfIsSepClosed_comap {B : Type*} [CommRing B] [EssFiniteType K A] [F
     apply FaithfulSMul.algebraMap_injective K (B ⧸ p.asIdeal)
     rw [← ofId_apply, ← ofId_apply]
     nth_rw 1 [heq]
-    simp only [AlgHom.coe_comp, Function.comp_apply, AlgEquiv.ofBijective_apply_symm_apply]
-    convert h
-    apply AlgEquiv.ofBijective_apply_symm_apply
+    simpa only [AlgHom.coe_comp, Function.comp_apply, AlgEquiv.ofBijective_apply_symm_apply]
   simp
 
 end Algebra.FormallyEtale
