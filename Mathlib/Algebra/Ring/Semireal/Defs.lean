@@ -67,6 +67,4 @@ instance (priority := 90) [NonAssocRing R] [IsSemireal R] : CharZero R :=
     cases n with
     | zero => rfl
     | succ n =>
-      rw [add_comm] at hn
-      push_cast at hn
-      simpa using IsSumSq.one_add_ne_zero (by simp) hn
+      simpa using (IsSumSq.natCast (R := R) n).one_add_ne_zero (by simpa [add_comm] using hn)
