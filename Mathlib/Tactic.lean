@@ -206,6 +206,7 @@ public import Mathlib.Tactic.InferParam
 public import Mathlib.Tactic.Inhabit
 public import Mathlib.Tactic.IntervalCases
 public import Mathlib.Tactic.Irreducibility
+public import Mathlib.Tactic.Irreducibility.MulMod
 public import Mathlib.Tactic.Irreducibility.Rabin
 public import Mathlib.Tactic.IrreducibleDef
 public import Mathlib.Tactic.Lemma

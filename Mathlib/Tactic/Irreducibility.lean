@@ -5,9 +5,8 @@ Authors: Rao Xiaojia
 -/
 module
 
-public meta import Mathlib.Tactic.Irreducibility.Rabin
 public meta import Mathlib.Tactic.RealRootCount.SturmCertificate
-public import Mathlib.Tactic.Irreducibility.Rabin  -- shake: keep (Qq dependency)
+public import Mathlib.Tactic.Irreducibility.Rabin
 public import Mathlib.Tactic.Polynomial.Basic
 public import Mathlib.Tactic.Primality
 
@@ -39,13 +38,11 @@ def proveIrreducible (l : List ℤ) (lQ : Q(List ℤ)) (cert : Cert) :
     MetaM Q(Irreducible (ofCoeffList $lQ)) :=
   match cert with
   | .rabin p => do
-    unless l.getLast? == some 1 do
-      throwError "the polynomial is not monic"
-    let hp ← (Primality.provePrime p).run' {}
-    let b := rabinInverse p l
-    unless rabinCheck p l b do
-      throwError "the polynomial is not irreducible modulo {p}"
-    return certifyRabin p hp lQ b
+    if h : p.Prime then
+      have := Fact.mk h
+      let hp ← (Primality.provePrime p).run' {}
+      proveRabin p hp l lQ
+    else throwError "{p} is not prime"
   | .missing => throwError "provide a certificate, such as `irreducibility (cert := .rabin p)` for \
       a prime `p` modulo which the polynomial is irreducible"
 
@@ -77,7 +74,7 @@ partial def coeffsOf (e : Expr) : MetaM (List ℚ) := do
 /-- The integer coefficients of the explicit polynomial `f`, constant term first and without
 trailing zeros (`norm_num` evaluates the coefficients of a polynomial in `ℤ[X]` to integers). -/
 def intCoeffsOf (f : Expr) : MetaM (List ℤ) :=
-  return ((← coeffsOf f).reverse.dropWhile (· == 0)).reverse.map (·.num)
+  return ((← coeffsOf f).rdropWhile (· == 0)).map (·.num)
 
 /-- Proves `f = ofCoeffList l` with the `polynomial` tactic, for the coefficients `l` of `f`. -/
 def proveEqOfCoeffList (f : Q(ℤ[X])) (l : Q(List ℤ)) : MetaM Q($f = ofCoeffList $l) := do
@@ -106,7 +103,7 @@ example : Irreducible (X ^ 4 + X + 1 : ℤ[X]) := by
 
 The polynomial is written with `+`, `-`, `*`, `^` by a numeral, `X`, `C c` and numerals. Some
 irreducible polynomials, such as `X ^ 4 + 1`, are reducible modulo every prime and have no such
-certificate. The kernel check takes time cubic in the degree (about 5 seconds at degree `32`).
+certificate. The kernel check takes about 2 seconds at degree `32` modulo `37`.
 
 See `MathlibTest/Tactic/Irreducibility.lean` for more examples. -/
 syntax (name := irreducibility) "irreducibility" optConfig : tactic

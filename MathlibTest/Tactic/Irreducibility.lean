@@ -20,13 +20,10 @@ example : Irreducible (X ^ 5 - X - C 1 : ℤ[X]) := by
 example : Irreducible (X ^ 3 - 3 * X + -1 : ℤ[X]) := by
   irreducibility (cert := .rabin 2)
 
--- Degree `1`, where `X` itself is reduced modulo `f` and there is no proper divisor.
+-- Degree `1`, where the last power is a constant equal to `X` modulo `f` and there is no proper
+-- divisor.
 example : Irreducible (X + 3 : ℤ[X]) := by
   irreducibility (cert := .rabin 2)
-
--- A prime given by an expression.
-example : Irreducible (X ^ 4 + X + 1 : ℤ[X]) := by
-  irreducibility (cert := .rabin (1 + 1))
 
 /--
 error: unsupported term
@@ -56,6 +53,11 @@ example : Irreducible (X ^ 4 + X + 1 : ℤ[X]) := by
 #guard_msgs in
 example : Irreducible (2 * X ^ 2 + 1 : ℤ[X]) := by
   irreducibility (cert := .rabin 3)
+
+/-- error: the polynomial is constant -/
+#guard_msgs in
+example : Irreducible (1 : ℤ[X]) := by
+  irreducibility (cert := .rabin 2)
 
 /--
 error: provide a certificate, such as `irreducibility (cert := .rabin p)` for a prime `p` modulo

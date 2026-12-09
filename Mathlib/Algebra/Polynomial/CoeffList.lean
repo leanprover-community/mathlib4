@@ -201,23 +201,6 @@ theorem coeff_ofCoeffList (l : List R) (i : ℕ) : (ofCoeffList l).coeff i = l.g
     | zero => simp [ofCoeffList_cons]
     | succ i => simp [ofCoeffList_cons, coeff_X_mul, ih]
 
-theorem coeff_ofCoeffList_length_sub_one (l : List R) :
-    (ofCoeffList l).coeff (l.length - 1) = l.getLastD 0 := by
-  simp only [coeff_ofCoeffList, List.getD_eq_getElem?_getD, List.getLastD_eq_getLast?,
-    List.getLast?_eq_getElem?]
-
-theorem natDegree_ofCoeffList {l : List R} (h : l.getLastD 0 ≠ 0) :
-    (ofCoeffList l).natDegree = l.length - 1 := by
-  apply natDegree_eq_of_le_of_coeff_ne_zero
-  · refine natDegree_le_iff_coeff_eq_zero.mpr fun m hm ↦ ?_
-    rw [coeff_ofCoeffList, List.getD_eq_getElem?_getD, List.getElem?_eq_none (by lia),
-      Option.getD_none]
-  · rwa [coeff_ofCoeffList_length_sub_one]
-
-theorem leadingCoeff_ofCoeffList {l : List R} (h : l.getLastD 0 ≠ 0) :
-    (ofCoeffList l).leadingCoeff = l.getLastD 0 := by
-  rw [leadingCoeff, natDegree_ofCoeffList h, coeff_ofCoeffList_length_sub_one]
-
 @[simp]
 theorem ofCoeffList_reverse_coeffList (P : R[X]) : ofCoeffList P.coeffList.reverse = P := by
   ext i
@@ -271,21 +254,6 @@ theorem ofCoeffList_zipWithAll_add (p q : List R) :
 @[simp]
 theorem ofCoeffList_zero_cons (l : List R) : ofCoeffList (0 :: l) = X * ofCoeffList l := by
   rw [ofCoeffList_cons, map_zero, zero_add]
-
-theorem ofCoeffList_append (l₁ l₂ : List R) :
-    ofCoeffList (l₁ ++ l₂) = ofCoeffList l₁ + X ^ l₁.length * ofCoeffList l₂ := by
-  induction l₁ with
-  | nil => simp
-  | cons c l ih =>
-    rw [List.cons_append, ofCoeffList_cons, ofCoeffList_cons, ih, List.length_cons, pow_succ',
-      mul_add, mul_assoc, add_assoc]
-
-theorem ofCoeffList_eq_zero {l : List R} (h : ∀ x ∈ l, x = 0) : ofCoeffList l = 0 := by
-  induction l with
-  | nil => rw [ofCoeffList_nil]
-  | cons c l ih =>
-    rw [List.forall_mem_cons] at h
-    rw [ofCoeffList_cons, h.1, ih h.2, map_zero, mul_zero, add_zero]
 
 end Semiring
 

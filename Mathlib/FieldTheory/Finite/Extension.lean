@@ -233,17 +233,4 @@ theorem irreducible_iff_dvd_X_pow_card_pow_sub_X_and_isCoprime' {f : k[X]} :
     obtain ⟨p, hp, hpdvd, hmdvd⟩ := Nat.exists_prime_and_dvd_and_dvd_div hmdvd hmne
     exact (h p hp hpdvd).of_isCoprime_of_dvd_right (dvd_pow_pow_sub_self_of_dvd hmdvd)
 
-/-- A polynomial `f` of positive degree `n` over a finite field of cardinality `q` is irreducible
-if the root `α` of `f` in `AdjoinRoot f` satisfies `α ^ q ^ n = α` and `α ^ q ^ m - α` is a unit
-for every proper divisor `m` of `n` (Rabin's irreducibility test). -/
-theorem irreducible_of_root_pow_card_pow_eq_root_of_isUnit {f : k[X]} (hd : 0 < f.natDegree)
-    (h : AdjoinRoot.root f ^ Nat.card k ^ f.natDegree = AdjoinRoot.root f)
-    (hu : ∀ m, m ∣ f.natDegree → m ≠ f.natDegree →
-      IsUnit (AdjoinRoot.root f ^ Nat.card k ^ m - AdjoinRoot.root f)) :
-    Irreducible f := by
-  refine irreducible_iff_dvd_X_pow_card_pow_sub_X_and_isCoprime.mpr ⟨hd, ?_, fun m hm hmn ↦ ?_⟩
-  · rw [← AdjoinRoot.mk_eq_zero, map_sub, map_pow, AdjoinRoot.mk_X, h, sub_self]
-  · apply AdjoinRoot.isCoprime_of_isUnit_mk
-    simpa using hu m hm hmn
-
 end Polynomial
