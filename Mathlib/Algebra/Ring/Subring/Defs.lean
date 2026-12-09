@@ -202,7 +202,7 @@ initialize_simps_projections Subring (carrier → coe, as_prefix coe)
 
 /-- The actual `Subring` obtained from an element of a `SubringClass`. -/
 @[simps]
-def ofClass {S R : Type*} [NonAssocRing R] [SetLike S R] [SubringClass S R]
+protected def ofClass {S R : Type*} [NonAssocRing R] [SetLike S R] [SubringClass S R]
     (s : S) : Subring R where
   carrier := s
   add_mem' := add_mem

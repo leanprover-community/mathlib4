@@ -999,7 +999,7 @@ theorem lift_inlAlgHom_inrHom :
     lift (inlAlgHom _ _ _) (inrHom R M |>.restrictScalars S)
       (inr_mul_inr R) (fun _ _ => (inl_mul_inr _ _).symm) (fun _ _ => (inr_mul_inl _ _).symm) =
     AlgHom.id S (tsze R M) :=
-  algHom_ext' (lift_comp_inlHom _ _ _ _ _) (lift_comp_inrHom _ _ _ _ _)
+  algHom_ext' (lift_comp_inlHom ..) (lift_comp_inrHom ..)
 
 @[simp]
 theorem range_inlAlgHom_sup_adjoin_range_inr :
@@ -1039,8 +1039,8 @@ def liftEquiv :
         (map_mul F _ _).symm.trans <| (F.congr_arg <| inr_mul_inr _ _ _).trans (map_zero F)),
       (fun _r _x => (F.congr_arg (inl_mul_inr _ _).symm).trans (map_mul F _ _)),
       (fun _r _x => (F.congr_arg (inr_mul_inl _ _).symm).trans (map_mul F _ _))⟩
-  left_inv _f := Subtype.ext <| Prod.ext (lift_comp_inlHom _ _ _ _ _) (lift_comp_inrHom _ _ _ _ _)
-  right_inv _F := algHom_ext' (lift_comp_inlHom _ _ _ _ _) (lift_comp_inrHom _ _ _ _ _)
+  left_inv _f := Subtype.ext <| Prod.ext (lift_comp_inlHom ..) (lift_comp_inrHom ..)
+  right_inv _F := algHom_ext' (lift_comp_inlHom ..) (lift_comp_inrHom ..)
 
 /-- A simplified version of `TrivSqZeroExt.liftEquiv` for the commutative case. -/
 @[simps! apply symm_apply_coe]

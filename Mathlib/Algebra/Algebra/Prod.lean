@@ -81,9 +81,7 @@ variable {R}
 @[simps!]
 def prod (f : A →ₐ[R] B) (g : A →ₐ[R] C) : A →ₐ[R] B × C :=
   { f.toRingHom.prod g.toRingHom with
-    commutes' := fun r => by
-      simp [toRingHom_eq_coe, RingHom.prod_apply,
-        commutes, Prod.algebraMap_apply] }
+    commutes' := fun r => by simp }
 
 theorem coe_prod (f : A →ₐ[R] B) (g : A →ₐ[R] C) : ⇑(f.prod g) = Function.prod f g :=
   rfl
@@ -112,7 +110,7 @@ def prodEquiv : (A →ₐ[R] B) × (A →ₐ[R] C) ≃ (A →ₐ[R] B × C) wher
 def prodMap {D : Type*} [Semiring D] [Algebra R D] (f : A →ₐ[R] B) (g : C →ₐ[R] D) :
     A × C →ₐ[R] B × D :=
   { toRingHom := f.toRingHom.prodMap g.toRingHom
-    commutes' := fun r => by simp [commutes] }
+    commutes' := fun r => by simp }
 
 end AlgHom
 

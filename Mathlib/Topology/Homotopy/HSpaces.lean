@@ -20,6 +20,7 @@ In particular, there exists a "neutral element" `e : X` such that `fun x â†¦ e â
 [the Wikipedia page of H-spaces](https://en.wikipedia.org/wiki/H-space).
 
 Some notable properties of `H-spaces` are
+
 * Their fundamental group is always abelian (by the same argument for topological groups);
 * Their cohomology ring comes equipped with a structure of a Hopf-algebra;
 * The loop space based at every `x : X` carries a structure of an `H-space`.

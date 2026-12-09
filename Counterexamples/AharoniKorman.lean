@@ -17,6 +17,7 @@ public import Mathlib.Order.WellFoundedSet
 
 The Aharoni–Korman conjecture (sometimes called the fishbone conjecture) says that every partial
 order satisfies at least one of the following:
+
 - It contains an infinite antichain
 - It contains a chain C, together with a partition into antichains such that every part meets C.
 
@@ -37,6 +38,7 @@ as they represent other important properties of the partial order.
 The final point is the most involved, so we sketch its proof here.
 
 The proof structure is as follows:
+
 * Begin by defining the type `Hollom` as a synonym for `ℕ³` and giving it the partial order
   structure as required.
 * Define the levels `level` of the partial order, corresponding to `L` in the informal proof.
@@ -519,6 +521,7 @@ end SpinalMap
 
 /--
 Given a chain `C` in a partial order `α`, the existence of the following are equivalent:
+
 * a partition of `α` into antichains, each which meets `C`
 * a function `f : α → C` which is the identity on `C` and for which each fiber is an antichain
 
@@ -806,6 +809,7 @@ theorem apply_eq_of_line_eq (f : SpinalMap C) {n : ℕ} (hC : IsChain (· ≤ ·
 
 /--
 Construction of the set `R`, which has the following key properties:
+
 * It is a subset of `level n`.
 * Each of its elements is comparable to all of `C ∩ level n`.
 * There exists an `a` such that `{(x, y, n) | x ≥ a ∧ y ≥ a} ⊆ R`.
@@ -821,6 +825,7 @@ A helper lemma to show `square_subset_R`.  In particular shows that if `C ∩ le
 set of points `x` such that `x` is at least as large as every element of `C ∩ level n` contains an
 "infinite square", i.e. a set of the form `{(x, y, n) | x ≥ a ∧ y ≥ a}`.
 The precise statement here is stronger in two ways:
+
 * Instead of showing that some `a` works, we instead show that any sufficiently large `a` work.
   This is not much of a strengthening, but is convenient to have for chaining "sufficiently large"
   choices later.
@@ -919,6 +924,7 @@ lemma x0_y0_min (hC : IsChain (· ≤ ·) C) {a b : ℕ} (h : h(a, b, n + 1) ∈
 open scoped Classical in
 /--
 Construction of the set `S`, which has the following key properties:
+
 * It is a subset of `R`.
 * No element of it can be mapped to an element of `C ∩ level (n + 1)` by `f`.
 * There exists an `a` such that `{(x, y, n) | x ≥ a ∧ y ≥ a} ⊆ S`.
@@ -999,6 +1005,7 @@ lemma S_infinite (h : (C ∩ level n).Finite) : (S n C \ (C ∩ level n)).Infini
 /--
 Given `(a, b, n)` which is a lower bound on `C ∩ level n`, and assuming `C ∩ level n` is infinite,
 we either have:
+
 * for any `i`, there is an element of `C ∩ level n` greater than `(a, i, n)`
 * for any `i`, there is an element of `C ∩ level n` greater than `(i, b, n)`
 -/
@@ -1223,6 +1230,7 @@ example {f : ℚ → Hollom} : ¬ StrictMono f := Hollom.scattered
 /--
 The Aharoni–Korman conjecture (sometimes called the fishbone conjecture) says that every partial
 order satisfies one of the following:
+
 - It contains an infinite antichain
 - It contains a chain C, and has a partition into antichains such that every part meets C.
 

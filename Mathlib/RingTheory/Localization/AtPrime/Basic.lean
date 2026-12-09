@@ -282,11 +282,11 @@ theorem localRingHom_comp {S : Type*} [CommSemiring S] (J : Ideal S) [hJ : J.IsP
 
 /-- Isomorphic rings have isomorphic localizations. -/
 @[simps]
-noncomputable def localRingEquiv (J : Ideal P) [J.IsPrime] (f : R ≃+* P) (hIJ : I = J.comap f) :
+noncomputable def localRingEquiv (J : Ideal P) [J.IsPrime] (f : R ≃+* P)
+    (hIJ : I = J.comap f.toRingHom) :
     Localization.AtPrime I ≃+* Localization.AtPrime J where
-  __ := localRingHom I J f hIJ
-  invFun := localRingHom J I f.symm
-    (by rw [hIJ, ← Ideal.comap_coe f, Ideal.comap_comap, RingEquiv.comp_symm, Ideal.comap_id])
+  __ := localRingHom I J f.toRingHom hIJ
+  invFun := localRingHom J I f.symm.toRingHom (by rw [hIJ, Ideal.comap_comap]; simp)
   left_inv x := by simp [localRingHom, map_map]
   right_inv x := by simp [localRingHom, map_map]
 
@@ -651,8 +651,8 @@ the complement of `p`
 -/
 noncomputable def equivQuotientMapMaximalIdeal : S ⧸ pS ≃+* Sₚ ⧸ pSₚ := by
   haveI h : pSₚ = Ideal.map (algebraMap S Sₚ) pS := by
-    rw [← map_eq_maximalIdeal p, Ideal.map_map,
-      ← IsScalarTower.algebraMap_eq, Ideal.map_map, ← IsScalarTower.algebraMap_eq]
+    rw [← map_eq_maximalIdeal p, Ideal.map_map, ← IsScalarTower.algebraMap_eq, Ideal.map_map,
+      ← IsScalarTower.algebraMap_eq]
   refine (Ideal.quotEquivOfEq ?_).trans
     (RingHom.quotientKerEquivOfSurjective (f := algebraMap S (Sₚ ⧸ pSₚ)) ?_)
   · rw [IsScalarTower.algebraMap_eq S Sₚ, Ideal.Quotient.algebraMap_eq, ← RingHom.comap_ker,

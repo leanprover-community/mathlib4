@@ -16,6 +16,7 @@ import Mathlib.Tactic.Basify.Attr
 # Power function on `ℝ≥0` and `ℝ≥0∞`
 
 We construct the power functions `x ^ y` where
+
 * `x` is a nonnegative real number and `y` is a real number;
 * `x` is a number from `[0, +∞]` (a.k.a. `ℝ≥0∞`) and `y` is a real number.
 
@@ -1267,6 +1268,7 @@ open Lean
 - that `b` is a nonnegative rational number `nb / db`;
 
 returns a tuple of
+
 - a natural number `r` (result);
 - the same number, as an expression;
 - a proof that `a ^ b = r`.

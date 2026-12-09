@@ -20,6 +20,7 @@ This file proves some `Module.rank` and `Module.finrank` theorems for modules ov
 Let `M/S/R` be a tower where `R`, `S` are domains.
 
 We obtain the following tower laws:
+
 - `Module.rank_mul_rank_of_isFractionRing_isLocalization` & variants: when `(R⁰)⁻¹ S = (S⁰)⁻¹ S`.
 - `Module.rank_mul_rank_of_field_isLocalization` & variants:
   wrapper for the above that only asks `(R⁰)⁻¹ S` to be a field.

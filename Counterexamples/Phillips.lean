@@ -30,6 +30,7 @@ say that a function is Pettis integrable if its Dunford integral belongs to the 
 This integral is very general, but not really usable to do analysis. This file illustrates this,
 by giving an example of a function with nice properties but which is *not* Pettis-integrable.
 This function:
+
 - is defined from `[0, 1]` to a complete Banach space;
 - is weakly measurable;
 - has norm everywhere bounded by `1` (in particular, its norm is integrable);

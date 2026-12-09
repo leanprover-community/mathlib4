@@ -67,7 +67,7 @@ export CompactlySupportedContinuousMapClass (hasCompactSupport)
 
 /-- Turn a bundled morphism with a `CompactlySupportedContinuousMapClass` instance
 into a `CompactlySupportedContinuousMap`. -/
-def CompactlySupportedContinuousMap.ofClass [Zero β] [TopologicalSpace β] [FunLike F α β]
+protected def CompactlySupportedContinuousMap.ofClass [Zero β] [TopologicalSpace β] [FunLike F α β]
     [CompactlySupportedContinuousMapClass F α β] (f : F) :
     C_c(α, β) where
   toFun := f
@@ -92,7 +92,7 @@ instance : FunLike C_c(α, β) α β where
 
 @[simp]
 protected lemma coe_ofClass [FunLike F α β] [CompactlySupportedContinuousMapClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(CompactlySupportedContinuousMap.ofClass f) = f := rfl
 
 protected lemma hasCompactSupport (f : C_c(α, β)) : HasCompactSupport f := f.hasCompactSupport'
 

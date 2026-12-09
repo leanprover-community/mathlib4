@@ -12,6 +12,7 @@ public import Mathlib.CategoryTheory.FiberedCategory.Fibered
 # Fibers of functors
 
 In this file we introduce a typeclass `HasFibers` for a functor `p : 𝒳 ⥤ 𝒮`, consisting of:
+
 - A collection of categories `Fib S` for every `S` in `𝒮` (the fiber categories)
 - Functors `ι : Fib S ⥤ 𝒳` such that `ι ⋙ p = const (Fib S) S`
 - The induced functor `Fib S ⥤ Fiber p S` is an equivalence.

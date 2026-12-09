@@ -237,6 +237,7 @@ private inductive FinsetResult where
 
 /-- The possibilities we distinguish to delaborate the finset indexing a big operator, including
 filters.
+
 * `{finset := s, filter = none}` represents `∑ x ∈ s, f x`;
 * `{finset := s, filter = some p}` represents `∑ x ∈ s with p, f x`.
 -/
