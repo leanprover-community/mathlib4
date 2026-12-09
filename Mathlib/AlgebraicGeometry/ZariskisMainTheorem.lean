@@ -20,6 +20,7 @@ In this file we prove Grothendieck's reformulation of Zariski's main theorem, na
 `f` to the relative normalization `X'` of `Y` in `X` is an open immersion.
 
 We then have the following corollaries
+
 - `Scheme.Hom.isOpen_quasiFiniteAt` : If `f` is separated and of finite type, then the quasi-finite
   locus of `f` is open.
 - If `f` is itself quasi-finite, then the map `f.toNormalization : X ⟶ X'` is an open immersion.
@@ -255,7 +256,7 @@ lemma Scheme.Hom.exists_isIso_morphismRestrict_toNormalization
   have H' : f.fromNormalization.appLE _ _ ((normalization f).basicOpen_le _) ≫
     f.toNormalization.app _ = f.appLE U W H := by
     simp only [app_eq_appLE]
-    exact (appLE_comp_appLE _ _ _ _ _ _ _).trans (by simp [W])
+    exact (appLE_comp_appLE ..).trans (by simp [W])
   have : IsIso ((toNormalization f).app ((normalization f).basicOpen r)) := by
     have H : (f.toNormalization ∣_ V y) ⁻¹ᵁ (V y).ι ⁻¹ᵁ (normalization f).basicOpen r =
         (Scheme.homOfLE _ (f.toNormalization.preimage_mono hrV)).opensRange := by

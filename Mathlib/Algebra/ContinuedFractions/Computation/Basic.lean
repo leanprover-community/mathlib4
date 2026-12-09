@@ -35,7 +35,7 @@ For an example, refer to `IntFractPair.stream`.
 - `GenContFract.of`: computes the generalised continued fraction of a value `v`.
   In fact, it computes a regular continued fraction that terminates if and only if `v` is rational.
 
-## Implementation Notes
+## Implementation notes
 
 There is an intermediate definition `GenContFract.IntFractPair.seq1` between
 `GenContFract.IntFractPair.stream` and `GenContFract.of` to wire up things. Users should not
@@ -80,7 +80,6 @@ variable {K}
 
 /-! Interlude: define some expected coercions and instances. -/
 
-
 namespace IntFractPair
 
 /-- Make an `IntFractPair` printable. -/
@@ -98,7 +97,6 @@ def mapFr {β : Type*} (f : K → β) (gp : IntFractPair K) : IntFractPair β :=
 section coe
 
 /-! Interlude: define some expected coercions. -/
-
 
 -- Fix another type `β` which we will convert to.
 variable {β : Type*} [Coe K β]
@@ -128,12 +126,14 @@ protected def of (v : K) : IntFractPair K :=
 /-- Creates the stream of integer and fractional parts of a value `v` needed to obtain the continued
 fraction representation of `v` in `GenContFract.of`. More precisely, given a value `v : K`, it
 recursively computes a stream of option `ℤ × K` pairs as follows:
+
 - `stream v 0 = some ⟨⌊v⌋, v - ⌊v⌋⟩`
 - `stream v (n + 1) = some ⟨⌊frₙ⁻¹⌋, frₙ⁻¹ - ⌊frₙ⁻¹⌋⟩`,
   if `stream v n = some ⟨_, frₙ⟩` and `frₙ ≠ 0`
 - `stream v (n + 1) = none`, otherwise
 
 For example, let `(v : ℚ) := 3.4`. The process goes as follows:
+
 - `stream v 0 = some ⟨⌊v⌋, v - ⌊v⌋⟩ = some ⟨3, 0.4⟩`
 - `stream v 1 = some ⟨⌊0.4⁻¹⌋, 0.4⁻¹ - ⌊0.4⁻¹⌋⟩ = some ⟨⌊2.5⌋, 2.5 - ⌊2.5⌋⟩ = some ⟨2, 0.5⟩`
 - `stream v 2 = some ⟨⌊0.5⁻¹⌋, 0.5⁻¹ - ⌊0.5⁻¹⌋⟩ = some ⟨⌊2⌋, 2 - ⌊2⌋⟩ = some ⟨2, 0⟩`

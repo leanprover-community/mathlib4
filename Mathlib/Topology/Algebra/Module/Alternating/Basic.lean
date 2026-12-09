@@ -20,7 +20,7 @@ maps, by reusing API about continuous multilinear maps and alternating maps.
 `M [⋀^ι]→L[R] N`: notation for `R`-linear continuous alternating maps from `M` to `N`; the arguments
 are indexed by `i : ι`.
 
-## Keywords
+## Tags
 
 multilinear map, alternating map, continuous
 -/
@@ -146,10 +146,12 @@ def codRestrict (f : M [⋀^ι]→L[R] N) (p : Submodule R N) (h : ∀ v, f v �
 instance : Zero (M [⋀^ι]→L[R] N) :=
   ⟨⟨0, (0 : M [⋀^ι]→ₗ[R] N).map_eq_zero_of_eq⟩⟩
 
+instance : IsZeroApply (M [⋀^ι]→L[R] N) where
+
 instance : Inhabited (M [⋀^ι]→L[R] N) :=
   ⟨0⟩
 
-@[simp]
+@[deprecated FunLike.coe_zero +typeChanged (since := "2026-11-30")]
 theorem coe_zero : ⇑(0 : M [⋀^ι]→L[R] N) = 0 :=
   rfl
 
@@ -170,11 +172,14 @@ variable {R' R'' A : Type*} [Monoid R'] [Monoid R''] [Semiring A] [Module A M] [
 instance : SMul R' (M [⋀^ι]→L[A] N) :=
   ⟨fun c f => ⟨c • f.toContinuousMultilinearMap, (c • f.toAlternatingMap).map_eq_zero_of_eq⟩⟩
 
-@[simp]
+instance : IsSMulApply R' (M [⋀^ι]→L[A] N) where
+
+@[deprecated FunLike.coe_smul +typeChanged (since := "2026-11-30")]
 theorem coe_smul (f : M [⋀^ι]→L[A] N) (c : R') : ⇑(c • f) = c • ⇑f :=
   rfl
 
-theorem smul_apply (f : M [⋀^ι]→L[A] N) (c : R') (v : ι → M) : (c • f) v = c • f v :=
+@[deprecated smul_apply +typeChanged (since := "2026-11-30")]
+protected theorem smul_apply (f : M [⋀^ι]→L[A] N) (c : R') (v : ι → M) : (c • f) v = c • f v :=
   rfl
 
 @[simp]
@@ -187,17 +192,15 @@ theorem toAlternatingMap_smul (c : R') (f : M [⋀^ι]→L[A] N) :
     (c • f).toAlternatingMap = c • f.toAlternatingMap :=
   rfl
 
-instance [SMulCommClass R' R'' N] : SMulCommClass R' R'' (M [⋀^ι]→L[A] N) :=
-  ⟨fun _ _ _ => ext fun _ => smul_comm _ _ _⟩
+instance [SMulCommClass R' R'' N] : SMulCommClass R' R'' (M [⋀^ι]→L[A] N) := FunLike.smulCommClass
 
 instance [SMul R' R''] [IsScalarTower R' R'' N] : IsScalarTower R' R'' (M [⋀^ι]→L[A] N) :=
-  ⟨fun _ _ _ => ext fun _ => smul_assoc _ _ _⟩
+  FunLike.isScalarTower
 
 instance [DistribMulAction R'ᵐᵒᵖ N] [IsCentralScalar R' N] : IsCentralScalar R' (M [⋀^ι]→L[A] N) :=
-  ⟨fun _ _ => ext fun _ => op_smul_eq_smul _ _⟩
+  FunLike.isCentralScalar
 
-instance : MulAction R' (M [⋀^ι]→L[A] N) := fast_instance%
-  toContinuousMultilinearMap_injective.mulAction toContinuousMultilinearMap fun _ _ => rfl
+instance : MulAction R' (M [⋀^ι]→L[A] N) := fast_instance% FunLike.mulAction
 
 end SMul
 
@@ -209,12 +212,14 @@ instance : Add (M [⋀^ι]→L[R] N) :=
   ⟨fun f g => ⟨f.toContinuousMultilinearMap + g.toContinuousMultilinearMap,
     (f.toAlternatingMap + g.toAlternatingMap).map_eq_zero_of_eq⟩⟩
 
-@[simp]
+instance : IsAddApply (M [⋀^ι]→L[R] N) where
+
+@[deprecated FunLike.coe_add +typeChanged (since := "2026-11-30")]
 theorem coe_add : ⇑(f + g) = ⇑f + ⇑g :=
   rfl
 
-@[simp]
-theorem add_apply (v : ι → M) : (f + g) v = f v + g v :=
+@[deprecated add_apply +typeChanged (since := "2026-11-30")]
+protected theorem add_apply (v : ι → M) : (f + g) v = f v + g v :=
   rfl
 
 @[simp]
@@ -228,17 +233,11 @@ theorem toAlternatingMap_add (f g : M [⋀^ι]→L[R] N) :
     (f + g).toAlternatingMap = f.toAlternatingMap + g.toAlternatingMap :=
   rfl
 
-instance addCommMonoid : AddCommMonoid (M [⋀^ι]→L[R] N) := fast_instance%
-  toContinuousMultilinearMap_injective.addCommMonoid _ rfl (fun _ _ => rfl) fun _ _ => rfl
+instance addCommMonoid : AddCommMonoid (M [⋀^ι]→L[R] N) := fast_instance% FunLike.addCommMonoid
 
-/-- Evaluation of a `ContinuousAlternatingMap` at a vector as an `AddMonoidHom`. -/
-def applyAddHom (v : ι → M) : M [⋀^ι]→L[R] N →+ N :=
-  ⟨⟨fun f => f v, rfl⟩, fun _ _ => rfl⟩
+@[deprecated (since := "2026-11-30")] alias applyAddHom := FunLike.evalAddMonoidHom
 
-@[simp]
-theorem sum_apply {α : Type*} (f : α → M [⋀^ι]→L[R] N) (m : ι → M) {s : Finset α} :
-    (∑ a ∈ s, f a) m = ∑ a ∈ s, f a m :=
-  map_sum (applyAddHom m) f s
+@[deprecated (since := "2026-11-30")] protected alias sum_apply := sum_apply
 
 /-- Projection to `ContinuousMultilinearMap`s as a bundled `AddMonoidHom`. -/
 @[simps]
@@ -486,11 +485,14 @@ instance : Neg (M [⋀^ι]→L[R] N) :=
   ⟨fun f =>
     { -f.toAlternatingMap with toContinuousMultilinearMap := -f.toContinuousMultilinearMap }⟩
 
-@[simp]
+instance : IsNegApply (M [⋀^ι]→L[R] N) where
+
+@[deprecated FunLike.coe_neg +typeChanged (since := "2026-11-30")]
 theorem coe_neg : ⇑(-f) = -f :=
   rfl
 
-theorem neg_apply (m : ι → M) : (-f) m = -f m :=
+@[deprecated neg_apply +typeChanged (since := "2026-11-30")]
+protected theorem neg_apply (m : ι → M) : (-f) m = -f m :=
   rfl
 
 instance : Sub (M [⋀^ι]→L[R] N) :=
@@ -498,13 +500,15 @@ instance : Sub (M [⋀^ι]→L[R] N) :=
     { f.toAlternatingMap - g.toAlternatingMap with
       toContinuousMultilinearMap := f.toContinuousMultilinearMap - g.toContinuousMultilinearMap }⟩
 
-@[simp] theorem coe_sub : ⇑(f - g) = ⇑f - ⇑g := rfl
+instance : IsSubApply (M [⋀^ι]→L[R] N) where
 
-theorem sub_apply (m : ι → M) : (f - g) m = f m - g m := rfl
+@[deprecated FunLike.coe_sub +typeChanged (since := "2026-11-30")]
+theorem coe_sub : ⇑(f - g) = ⇑f - ⇑g := rfl
 
-instance : AddCommGroup (M [⋀^ι]→L[R] N) := fast_instance%
-  toContinuousMultilinearMap_injective.addCommGroup _ rfl (fun _ _ => rfl) (fun _ => rfl)
-    (fun _ _ => rfl) (fun _ _ => rfl) fun _ _ => rfl
+@[deprecated sub_apply +typeChanged (since := "2026-11-30")]
+protected theorem sub_apply (m : ι → M) : (f - g) m = f m - g m := rfl
+
+instance : AddCommGroup (M [⋀^ι]→L[R] N) := fast_instance% FunLike.addCommGroup
 
 end IsTopologicalAddGroup
 
@@ -548,8 +552,7 @@ variable {R A M N ι : Type*} [Monoid R] [Semiring A] [AddCommMonoid M] [AddComm
   [ContinuousConstSMul R N] [SMulCommClass A R N]
 
 instance [ContinuousAdd N] : DistribMulAction R (M [⋀^ι]→L[A] N) := fast_instance%
-  Function.Injective.distribMulAction toMultilinearAddHom
-    toContinuousMultilinearMap_injective fun _ _ => rfl
+  FunLike.distribMulAction
 
 end DistribMulAction
 
@@ -561,9 +564,7 @@ variable {R A M N ι : Type*} [Semiring R] [Semiring A] [AddCommMonoid M] [AddCo
 
 /-- The space of continuous alternating maps over an algebra over `R` is a module over `R`, for the
 pointwise addition and scalar multiplication. -/
-instance : Module R (M [⋀^ι]→L[A] N) := fast_instance%
-  Function.Injective.module _ toMultilinearAddHom toContinuousMultilinearMap_injective fun _ _ =>
-    rfl
+instance : Module R (M [⋀^ι]→L[A] N) := fast_instance% FunLike.module
 
 /-- Linear map version of the map `toMultilinearMap` associating to a continuous alternating map
 the corresponding multilinear map. -/
