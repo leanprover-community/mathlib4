@@ -137,6 +137,8 @@ lemma isOfDynkinType_transpose_cartanMatrix :
 
 namespace IsOfDynkinType
 
+lemma hasDynkinType (h : M.IsOfDynkinType t) : M.HasDynkinType := ⟨t, h⟩
+
 @[simp] lemma submatrix_iff (σ : κ ≃ ι) : (M.submatrix σ σ).IsOfDynkinType t ↔ M.IsOfDynkinType t :=
   ⟨fun ⟨e, he⟩ ↦ ⟨σ.symm.trans e, by simpa using congr(submatrix $he σ.symm σ.symm)⟩,
     fun ⟨e, he⟩ ↦ ⟨σ.trans e, by simp [he]⟩⟩
@@ -147,8 +149,6 @@ lemma transpose (h : M.IsOfDynkinType t) : Mᵀ.IsOfDynkinType t.dual := by
 
 @[simp] lemma transpose_iff : Mᵀ.IsOfDynkinType t ↔ M.IsOfDynkinType t.dual :=
   ⟨fun h ↦ by simpa using h.transpose, fun h ↦ by simpa using h.transpose⟩
-
-lemma hasDynkinType (h : M.IsOfDynkinType t) : M.HasDynkinType := ⟨t, h⟩
 
 end IsOfDynkinType
 
