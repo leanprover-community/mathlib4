@@ -6,16 +6,16 @@ Authors: Rao Xiaojia
 module
 
 public meta import Mathlib.Tactic.RealRootCount.SturmCertificate
-public import Mathlib.Tactic.Irreducibility.Rabin
 public import Mathlib.Tactic.Polynomial.Basic
+public import Mathlib.Tactic.PolynomialIrred.Rabin
 public import Mathlib.Tactic.Primality
 
 /-!
-# `irreducibility`
+# `polynomial_irred`
 
-The `irreducibility` tactic proves `Irreducible f` for an explicit monic `f : ℤ[X]` from a
-certificate given by the user. The kinds of certificates are the constructors of `Cert` other than
-`missing`.
+The `polynomial_irred` tactic proves `Irreducible f` for an explicit monic `f : ℤ[X]` from a
+certificate, which it searches for or takes from the user. The kinds of certificates are the
+constructors of `Cert`.
 -/
 
 public meta section
@@ -23,14 +23,12 @@ public meta section
 open Lean Meta Elab Tactic Qq Polynomial
 open Mathlib.Tactic.RealRootCount (coeffAddSmul coeffMul)
 
-namespace Mathlib.Tactic.Irreducibility
+namespace Mathlib.Tactic.PolynomialIrred
 
 /-- A certificate for the irreducibility of a polynomial. -/
 inductive Cert where
   /-- The polynomial is irreducible modulo the prime `p`, by Rabin's test. -/
   | rabin (p : ℕ)
-  /-- No certificate (the default of `Config.cert`), which raises an error asking for one. -/
-  | missing
 
 /-- Proves `Irreducible (ofCoeffList lQ)` from the certificate `cert`, where `lQ` is the literal of
 `l`. It computes the data that `cert` determines and proves the primes in it prime. -/
@@ -40,11 +38,22 @@ def proveIrreducible (l : List ℤ) (lQ : Q(List ℤ)) (cert : Cert) :
   | .rabin p => do
     if h : p.Prime then
       have := Fact.mk h
-      let hp ← (Primality.provePrime p).run' {}
-      proveRabin p hp l lQ
+      let some pf ← proveRabin p (← (Primality.provePrime p).run' {}) l lQ |
+        throwError "the polynomial is not irreducible modulo {p}"
+      return pf
     else throwError "{p} is not prime"
-  | .missing => throwError "provide a certificate, such as `irreducibility (cert := .rabin p)` for \
-      a prime `p` modulo which the polynomial is irreducible"
+
+/-- Without a certificate, Rabin's test is tried modulo the primes below this bound. -/
+def searchBound : ℕ := 200
+
+/-- Proves `Irreducible (ofCoeffList lQ)` by Rabin's test modulo the first prime below
+`searchBound` modulo which `l` is irreducible, where `lQ` is the literal of `l`. -/
+def proveBySearch (l : List ℤ) (lQ : Q(List ℤ)) : MetaM Q(Irreducible (ofCoeffList $lQ)) := do
+  for p in 2...searchBound do
+    if h : p.Prime then
+      have := Fact.mk h
+      if let some pf ← proveRabin p (← (Primality.provePrime p).run' {}) l lQ then return pf
+  throwError "the polynomial is not irreducible modulo any prime below {searchBound}"
 
 -- TODO: share `ratOf` and `coeffsOf` with `Mathlib.Tactic.RealRootCount` once #46276 lands.
 
@@ -84,33 +93,37 @@ def proveEqOfCoeffList (f : Q(ℤ[X])) (l : Q(List ℤ)) : MetaM Q($f = ofCoeffL
   if let (some g', _) ← simpTarget g.mvarId! ctx then AtomM.run .reducible (Polynomial.proveEq g')
   instantiateMVars g
 
-/-- Configuration for `irreducibility`. -/
+/-- Configuration for `polynomial_irred`. -/
 structure Config where
-  /-- The certificate. -/
-  cert : Cert := .missing
+  /-- The certificate (by default, Rabin's test is tried modulo each prime below `searchBound`). -/
+  cert : Option Cert := none
 
 /-- Function elaborating `Config`. -/
-declare_config_elab elabIrreducibilityConfig Config
+declare_config_elab elabPolynomialIrredConfig Config
 
-/-- `irreducibility (cert := c)` proves a goal `Irreducible f` for an explicit monic `f : ℤ[X]`
-from the certificate `c`. With `.rabin p`, Rabin's test checks that `f` is irreducible modulo the
-prime `p`, which implies that the monic `f` is irreducible. For example:
+/-- `polynomial_irred` proves a goal `Irreducible f` for an explicit monic `f : ℤ[X]` by Rabin's
+test, which checks that `f` is irreducible modulo a prime `p` (this implies that the monic `f` is
+irreducible). It uses the first prime below `200` that passes the test, and
+`polynomial_irred (cert := .rabin p)` takes the prime from the user instead. For example:
 
 ```lean
 example : Irreducible (X ^ 4 + X + 1 : ℤ[X]) := by
-  irreducibility (cert := .rabin 2)
+  polynomial_irred
+
+example : Irreducible (X ^ 4 + X + 1 : ℤ[X]) := by
+  polynomial_irred (cert := .rabin 2)
 ```
 
 The polynomial is written with `+`, `-`, `*`, `^` by a numeral, `X`, `C c` and numerals. Some
-irreducible polynomials, such as `X ^ 4 + 1`, are reducible modulo every prime and have no such
-certificate. The kernel check takes about 2 seconds at degree `32` modulo `37`.
+irreducible polynomials, such as `X ^ 4 + 1`, are reducible modulo every prime, and the tactic
+fails on them. The kernel check takes about 2 seconds at degree `32` modulo `37`.
 
-See `MathlibTest/Tactic/Irreducibility.lean` for more examples. -/
-syntax (name := irreducibility) "irreducibility" optConfig : tactic
+See `MathlibTest/Tactic/PolynomialIrred.lean` for more examples. -/
+syntax (name := polynomialIrred) "polynomial_irred" optConfig : tactic
 
 elab_rules : tactic
-  | `(tactic| irreducibility $cfg:optConfig) => do
-    let cert := (← elabIrreducibilityConfig cfg).cert
+  | `(tactic| polynomial_irred $cfg:optConfig) => do
+    let cert := (← elabPolynomialIrredConfig cfg).cert
     liftMetaFinishingTactic fun g ↦ do
       let_expr Irreducible M _ f := ← whnfR (← instantiateMVars (← g.getType)) |
         throwError "the goal is not of the form `Irreducible f`"
@@ -119,8 +132,10 @@ elab_rules : tactic
       have f : Q(ℤ[X]) := f
       let l ← intCoeffsOf f
       have lQ : Q(List ℤ) := toExpr l
-      let h ← proveIrreducible l lQ cert
+      let h ← match cert with
+        | some cert => proveIrreducible l lQ cert
+        | none => proveBySearch l lQ
       let heq ← proveEqOfCoeffList f lQ
       g.assign q(Eq.mpr (congrArg Irreducible $heq) $h)
 
-end Mathlib.Tactic.Irreducibility
+end Mathlib.Tactic.PolynomialIrred

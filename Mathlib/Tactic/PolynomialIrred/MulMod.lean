@@ -25,7 +25,7 @@ coefficients, by evaluating both sides of an equation over `ℕ` at one large nu
 
 open Polynomial
 
-namespace Mathlib.Tactic.Irreducibility
+namespace Mathlib.Tactic.PolynomialIrred
 
 /-- The polynomial with coefficients `f` reduced into `[0, p)` is `f` modulo `p`. -/
 theorem map_ofCoeffList_emod_toNat {p : ℕ} (hp : p ≠ 0) (f : List ℤ) :
@@ -38,7 +38,7 @@ theorem map_ofCoeffList_emod_toNat {p : ℕ} (hp : p ≠ 0) (f : List ℤ) :
   rw [← Int.cast_natCast, Int.toNat_of_nonneg (Int.emod_nonneg a (by exact_mod_cast hp)),
     ZMod.intCast_mod]
 
-end Mathlib.Tactic.Irreducibility
+end Mathlib.Tactic.PolynomialIrred
 
 public section
 
@@ -79,7 +79,7 @@ theorem eq_of_eval_eq_of_eval_one_lt {b : ℕ} {p q : ℕ[X]} (h : p.eval b = q.
 
 end Polynomial
 
-namespace Mathlib.Tactic.Irreducibility
+namespace Mathlib.Tactic.PolynomialIrred
 
 /-- `mulModCheck b p f g h q r c` checks that `g * h + q * f = r + p * c` as polynomials over `ℕ`,
 where `f` is reduced modulo `p`. It tests that the two sides agree at `b` and that their values at
@@ -89,10 +89,6 @@ where `f` is reduced modulo `p`. It tests that the two sides agree at `b` and th
   Nat.ofDigits b g * Nat.ofDigits b h + Nat.ofDigits b q * Nat.ofDigits b f' ==
       Nat.ofDigits b r + p * Nat.ofDigits b c &&
     decide (g.sum * h.sum + q.sum * f'.sum < b) && decide (r.sum + p * c.sum < b)
-
-/-- The coefficients of `g + (p - 1) * h`, which is `g - h` modulo `p` for `p ≠ 0`. -/
-@[expose] def coeffSubMod (p : ℕ) (g h : List ℕ) : List ℕ :=
-  List.zipWithAll (fun x y ↦ x.getD 0 + y.getD 0) (h.map ((p - 1) * ·)) g
 
 /-- The class of the polynomial with coefficients `g` modulo `p` and the polynomial with
 coefficients `f`. -/
@@ -122,16 +118,12 @@ theorem adjoinRootMk_mul_of_mulModCheck (hp : p ≠ 0)
     congrArg (fun P ↦ AdjoinRoot.mk ((ofCoeffList f).map (Int.castRingHom (ZMod p)))
       (P.map (Nat.castRingHom (ZMod p)))) key
 
-theorem isUnit_adjoinRootMk_sub_of_mul_eq (hp : p ≠ 0)
-    (hu : adjoinRootMk p f u * adjoinRootMk p f (coeffSubMod p g h) = adjoinRootMk p f [1]) :
-    IsUnit (adjoinRootMk p f g - adjoinRootMk p f h) := by
-  have hp1 :
-      ((p - 1 : ℕ) : AdjoinRoot ((ofCoeffList f).map (Int.castRingHom (ZMod p)))) = -1 := by
-    rw [← map_natCast (AdjoinRoot.of _), Nat.cast_sub (Nat.one_le_iff_ne_zero.mpr hp),
-      ZMod.natCast_self, Nat.cast_one, zero_sub, map_neg, map_one]
-  rw [adjoinRootMk_one] at hu
+theorem isUnit_adjoinRootMk_sub_of_mul_eq
+    (hmul : adjoinRootMk p f u * adjoinRootMk p f g = adjoinRootMk p f (1 :: u)) :
+    IsUnit (adjoinRootMk p f g - adjoinRootMk p f [0, 1]) := by
   refine .of_mul_eq_one_right (adjoinRootMk p f u) ?_
-  simpa [adjoinRootMk, coeffSubMod, hp1, sub_eq_neg_add] using hu
+  rw [mul_sub, hmul]
+  simp [adjoinRootMk, ofCoeffList_cons, mul_comm]
 
 variable {M : Type*} [Monoid M] {x y z w : M} {m n : ℕ}
 
@@ -142,7 +134,7 @@ theorem pow_eq_of_eq_two_mul_add_one (hn : n = 2 * m + 1) (hy : x ^ m = y) (hz :
     (hw : z * x = w) : x ^ n = w := by
   rw [hn, pow_succ, two_mul, pow_add, hy, hz, hw]
 
-end Mathlib.Tactic.Irreducibility
+end Mathlib.Tactic.PolynomialIrred
 
 end
 
@@ -151,7 +143,7 @@ public meta section
 open Lean Qq
 open Mathlib.Tactic.RealRootCount (coeffAddSmul coeffLead coeffMul)
 
-namespace Mathlib.Tactic.Irreducibility
+namespace Mathlib.Tactic.PolynomialIrred
 
 section Field
 
@@ -206,13 +198,14 @@ def CoeffListLit.coeffs {p : ℕ} (g : CoeffListLit) : List (ZMod p) := g.vals.m
 variable {p : ℕ} (b : ℕ) (f : List (ZMod p)) (fQ : Q(List ℤ)) (hp : Q($p ≠ 0))
 
 /-- Proves `adjoinRootMk p f g * adjoinRootMk p f h = adjoinRootMk p f r`, where `quot` is the
-negated quotient of `g * h - r` by `f` modulo `p` and the coefficients of `r` are below `p`. -/
-def certifyMul (g h quot r : CoeffListLit) :
+quotient of `g * h - r` by `f` modulo `p` and the coefficients of `r` are below `p`. -/
+def certifyMul (g h : CoeffListLit) (quot : List (ZMod p)) (r : CoeffListLit) :
     Q((adjoinRootMk $p $fQ $(g.lit)) * (adjoinRootMk $p $fQ $(h.lit)) =
       adjoinRootMk $p $fQ $(r.lit)) :=
+  have negQuot := CoeffListLit.ofCoeffs (quot.map (-·))
   have c : Q(List ℕ) := toExpr <|
-    (coeffAddSmul 1 (coeffMul g.vals h.vals) (coeffMul quot.vals (f.map ZMod.val))).map (· / p)
-  have hc : Q(mulModCheck $b $p $fQ $(g.lit) $(h.lit) $(quot.lit) $(r.lit) $c = true) :=
+    (coeffAddSmul 1 (coeffMul g.vals h.vals) (coeffMul negQuot.vals (f.map ZMod.val))).map (· / p)
+  have hc : Q(mulModCheck $b $p $fQ $(g.lit) $(h.lit) $(negQuot.lit) $(r.lit) $c = true) :=
     reflBoolTrue
   q(adjoinRootMk_mul_of_mulModCheck $hp $hc)
 
@@ -225,7 +218,7 @@ def proveMul (g h : CoeffListLit) : (r : CoeffListLit) ×
       adjoinRootMk $p $fQ $(r.lit)) :=
   let (quot, rem) := divMod (coeffMul g.coeffs h.coeffs) f
   have r := CoeffListLit.ofCoeffs rem
-  ⟨r, certifyMul b f fQ hp g h (.ofCoeffs (quot.map (-·))) r⟩
+  ⟨r, certifyMul b f fQ hp g h quot r⟩
 
 /-- The remainder `r` of `g ^ e` modulo `f` for `e ≠ 0`, with a proof of
 `adjoinRootMk p f g ^ e = adjoinRootMk p f r` by repeated squaring. -/
@@ -245,4 +238,4 @@ partial def provePow (g : CoeffListLit) (e : ℕ) :
       let ⟨w, hw⟩ := proveMul b f fQ hp z g
       ⟨w, q(pow_eq_of_eq_two_mul_add_one $he $hy $hz $hw)⟩
 
-end Mathlib.Tactic.Irreducibility
+end Mathlib.Tactic.PolynomialIrred
