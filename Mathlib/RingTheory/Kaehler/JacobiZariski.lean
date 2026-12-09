@@ -18,12 +18,14 @@ $$
 H_1(L_{T/R}) \to H_1(L_{T/S}) \to T \otimes_S \Omega_{S/R} \to \Omega_{T/R} \to \Omega_{T/S} \to 0
 $$
 The maps in the sequence are
+
 - `Algebra.H1Cotangent.map`
 - `Algebra.H1Cotangent.δ`
 - `KaehlerDifferential.mapBaseChange`
 - `KaehlerDifferential.map`
 
 The exactness lemmas are
+
 - `Algebra.H1Cotangent.exact_map_δ`
 - `Algebra.H1Cotangent.exact_δ_mapBaseChange`
 - `KaehlerDifferential.exact_mapBaseChange_map`
@@ -77,10 +79,11 @@ lemma Cotangent.surjective_map_ofComp :
   intro x
   obtain ⟨⟨x, hx⟩, rfl⟩ := Extension.Cotangent.mk_surjective x
   have : x ∈ Q.ker := hx
-  rw [← map_ofComp_ker Q P, Ideal.mem_map_iff_of_surjective
-    _ (toAlgHom_ofComp_surjective Q P)] at this
-  obtain ⟨x, hx', rfl⟩ := this
-  exact ⟨.mk ⟨x, hx'⟩, Extension.Cotangent.map_mk _ _⟩
+  rw [← map_ofComp_ker Q P,
+    Ideal.mem_map_iff_of_surjective (RingHomClass.toRingHom (Q.ofComp P).toAlgHom)] at this
+  · obtain ⟨x, hx', rfl⟩ := this
+    exact ⟨.mk ⟨x, hx'⟩, Extension.Cotangent.map_mk _ _⟩
+  · exact toAlgHom_ofComp_surjective Q P
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
@@ -111,8 +114,9 @@ lemma Cotangent.exact :
     obtain ⟨⟨x : (Q.comp P).Ring, hx'⟩, rfl⟩ := Extension.Cotangent.mk_surjective x
     replace hx : (Q.ofComp P).toAlgHom x ∈ Q.ker ^ 2 := by
       simpa only [map_mk, val_mk, val_zero, Ideal.toCotangent_eq_zero] using! congr(($hx).val)
-    rw [pow_two, ← map_ofComp_ker (P := P), ← Ideal.map_mul, Ideal.mem_map_iff_of_surjective
-      _ (toAlgHom_ofComp_surjective Q P)] at hx
+    rw [pow_two, ← map_ofComp_ker (P := P), ← RingHom.coe_coe, ← Ideal.map_mul,
+      Ideal.mem_map_iff_of_surjective] at hx
+    swap; · exact toAlgHom_ofComp_surjective Q P
     obtain ⟨y, hy, e⟩ := hx
     rw [eq_comm, ← sub_eq_zero, ← map_sub, ← RingHom.mem_ker, ← map_toComp_ker] at e
     rw [LinearMap.range_liftBaseChange]
@@ -133,7 +137,7 @@ lemma Cotangent.exact :
       Subtype.exists, exists_and_right, exists_eq_right,
       toExtension_Ring]
     refine ⟨?_, Submodule.subset_span ⟨Extension.Cotangent.mk ⟨w, hw⟩, ?_⟩⟩
-    · simp only [ker_eq_ker_aeval_val, RingHom.mem_ker, Hom.algebraMap_toAlgHom]
+    · simp only [ker_eq_ker_aeval_val, RingHom.mem_ker, RingHom.coe_coe, Hom.algebraMap_toAlgHom]
       rw [aeval_val_eq_zero hw, map_zero]
     · rw [map_mk]
       rfl
@@ -157,7 +161,7 @@ lemma CotangentSpace.compEquiv_symm_inr :
   apply (Q.comp P).cotangentSpaceBasis.repr.injective
   ext j
   simp only [compEquiv, LinearEquiv.trans_symm, LinearEquiv.symm_symm,
-    Basis.baseChange_apply, LinearMap.coe_comp, LinearEquiv.coe_coe, LinearMap.coe_inr,
+    Basis.baseChange_apply, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, LinearMap.coe_inr,
     Function.comp_apply, LinearEquiv.trans_apply, Basis.repr_symm_apply, pderiv_X, toComp_val,
     Basis.repr_linearCombination, LinearMap.liftBaseChange_tmul, one_smul, repr_CotangentSpaceMap]
   obtain (j | j) := j <;>
@@ -180,8 +184,9 @@ lemma CotangentSpace.fst_compEquiv :
   intro i
   apply Q.cotangentSpaceBasis.repr.injective
   ext j
-  simp only [compEquiv, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, ofComp_val,
-    LinearEquiv.trans_apply, Basis.repr_self, LinearMap.fst_apply, repr_CotangentSpaceMap]
+  simp only [compEquiv, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
+    ofComp_val, LinearEquiv.trans_apply, Basis.repr_self, LinearMap.fst_apply,
+    repr_CotangentSpaceMap]
   obtain (i | i) := i <;>
     simp only [Basis.repr_symm_apply, Finsupp.linearCombination_single, Basis.prod_apply,
       LinearMap.coe_inl, LinearMap.coe_inr, Sum.elim_inl, Function.comp_apply, one_smul,
@@ -403,8 +408,8 @@ lemma δ_eq_δAux (x : Q.ker) (hx) :
   · exact hy
   · rw [← CotangentSpace.compEquiv_symm_inr]
     apply (CotangentSpace.compEquiv Q P).injective
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, LinearMap.coe_inr, Function.comp_apply,
-      LinearEquiv.apply_symm_apply, z]
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, LinearMap.coe_inr,
+      Function.comp_apply, LinearEquiv.apply_symm_apply, z]
     ext
     swap; · rfl
     change 0 = (LinearMap.fst T Q.toExtension.CotangentSpace
@@ -471,8 +476,7 @@ lemma liftBaseChange_range_le :
   ext; suffices (Q.ofComp P).toAlgHom ((Q.toComp P).toAlgHom x) ∈ Q.toExtension.ker ^ 2 by
     simpa [Ideal.toCotangent_eq_zero]
   rw [← Generators.ker, Generators.ker_eq_ker_aeval_val] at x_in
-  rw [toComp_toAlgHom, toAlgHom_ofComp_rename, Generators.algebraMap_eq, RingHom.coe_coe,
-    x_in, RingHom.map_zero]
+  rw [toComp_toAlgHom, toAlgHom_ofComp_rename, Generators.algebraMap_eq, x_in, RingHom.map_zero]
   exact Ideal.zero_mem _
 
 set_option backward.isDefEq.respectTransparency.types false in

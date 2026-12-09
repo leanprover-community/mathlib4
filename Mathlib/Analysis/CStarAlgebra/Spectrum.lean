@@ -58,7 +58,6 @@ we can still establish a form of spectral permanence.
 
 public section
 
-
 local notation "σ" => spectrum
 local postfix:max "⋆" => star
 
@@ -281,7 +280,7 @@ lemma nnNorm_apply_le (φ : F) (a : A) : ‖φ a‖₊ ≤ ‖a‖₊ := by
         at this
     exact iSup_le_iSup_of_subset (NonUnitalAlgHom.quasispectrum_apply_subset ψ s)
   simpa [nnNorm_inr] using
-    h (starLift (inrNonUnitalStarAlgHom ℂ B |>.comp (ofClass φ : A →⋆ₙₐ[ℂ] B))) a
+    h (starLift (inrNonUnitalStarAlgHom ℂ B |>.comp (.ofClass φ))) a
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_apply_le := nnNorm_apply_le
 
@@ -308,7 +307,7 @@ variable [AlgEquivClass F ℂ A B] [StarHomClass F A B]
 lemma nnNorm_map (φ : F) (a : A) : ‖φ a‖₊ = ‖a‖₊ :=
   le_antisymm (NonUnitalStarAlgHom.nnNorm_apply_le φ a) <| by
     simpa using! NonUnitalStarAlgHom.nnNorm_apply_le
-      (symm (ofClass φ : A ≃⋆ₐ[ℂ] B)) ((ofClass φ : A ≃⋆ₐ[ℂ] B) a)
+      (symm (.ofClass φ : A ≃⋆ₐ[ℂ] B)) ((.ofClass φ : A ≃⋆ₐ[ℂ] B) a)
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_map := nnNorm_map
 

@@ -200,7 +200,7 @@ set_option backward.isDefEq.respectTransparency false in
 @[to_additive]
 instance (x : orbitRel.Quotient G α) : IsPretransitive G x.orbit where
   exists_smul_eq := by
-    induction x using Quotient.inductionOn'
+    induction x using Quotient.inductionOn
     rintro ⟨y, yh⟩ ⟨z, zh⟩
     rw [orbitRel.Quotient.mem_orbit, Quotient.eq''] at yh zh
     rcases yh with ⟨g, rfl⟩
@@ -218,7 +218,7 @@ lemma _root_.Finite.of_finite_mulAction_orbitRel_quotient [Finite G] [Finite Ω]
   rw [(selfEquivSigmaOrbits' G _).finite_iff]
   have : ∀ g : Ω, Finite g.orbit := by
     intro g
-    induction g using Quotient.inductionOn'
+    induction g using Quotient.inductionOn
     simpa [Set.finite_coe_iff] using Finite.finite_mulAction_orbit _
   exact Finite.instSigma
 
@@ -319,13 +319,6 @@ noncomputable def stabilizerEquivStabilizerOfOrbitRel (h : orbitRel G α a b) :
 end Stabilizer
 
 end MulAction
-
-namespace AddAction
-
-@[deprecated (since := "2026-05-26")] alias stabilizer_vadd_eq_stabilizer_map_conj :=
-  stabilizer_vadd_eq_stabilizer_map_addConj
-
-end AddAction
 
 theorem Equiv.swap_mem_stabilizer {α : Type*} [DecidableEq α] {S : Set α} {a b : α} :
     Equiv.swap a b ∈ MulAction.stabilizer (Equiv.Perm α) S ↔ (a ∈ S ↔ b ∈ S) := by

@@ -30,14 +30,14 @@ section AdjoinDef
 variable (F : Type*) [Field F] {E : Type*} [Field E] [Algebra F E] (S : Set E)
 
 /-- `adjoin F S` extends a field `F` by adjoining a set `S ⊆ E`. -/
-@[stacks 09FZ "first part"]
-def adjoin : IntermediateField F E :=
-  { Subfield.closure (Set.range (algebraMap F E) ∪ S) with
-    algebraMap_mem' := fun x => Subfield.subset_closure (Or.inl (Set.mem_range_self x)) }
+@[stacks 09FZ "first part", no_expose]
+def adjoin : IntermediateField F E where
+  __ := Subfield.closure (Set.range (algebraMap F E) ∪ S)
+  algebraMap_mem' := fun x => Subfield.subset_closure (Or.inl (Set.mem_range_self x))
 
 @[simp]
 theorem adjoin_toSubfield :
-    (adjoin F S).toSubfield = Subfield.closure (Set.range (algebraMap F E) ∪ S) := rfl
+    (adjoin F S).toSubfield = Subfield.closure (Set.range (algebraMap F E) ∪ S) := (rfl)
 
 variable {F S} in
 theorem mem_adjoin_iff_div {x : E} : x ∈ adjoin F S ↔
@@ -120,6 +120,18 @@ theorem top_toSubalgebra : (⊤ : IntermediateField F E).toSubalgebra = ⊤ :=
 @[simp]
 theorem top_toSubfield : (⊤ : IntermediateField F E).toSubfield = ⊤ :=
   rfl
+
+@[simp]
+theorem toSubalgebra_eq_top {K : IntermediateField F E} : K.toSubalgebra = ⊤ ↔ K = ⊤ := by
+  rw [← top_toSubalgebra, toSubalgebra_inj]
+
+@[simp]
+theorem toSubalgebra_eq_bot {K : IntermediateField F E} : K.toSubalgebra = ⊥ ↔ K = ⊥ := by
+  rw [← bot_toSubalgebra, toSubalgebra_inj]
+
+@[simp]
+theorem toSubfield_eq_top {K : IntermediateField F E} : K.toSubfield = ⊤ ↔ K = ⊤ :=
+  toSubfield_injective.eq_iff' top_toSubfield
 
 @[simp, norm_cast]
 theorem coe_inf (S T : IntermediateField F E) : (↑(S ⊓ T) : Set E) = (S : Set E) ∩ T :=
@@ -311,6 +323,34 @@ theorem _root_.AlgHom.fieldRange_eq_top {f : E →ₐ[F] K} :
 theorem _root_.AlgEquiv.fieldRange_eq_top (f : E ≃ₐ[F] K) :
     (f : E →ₐ[F] K).fieldRange = ⊤ :=
   AlgHom.fieldRange_eq_top.mpr f.surjective
+
+section fieldEqualizer
+
+variable {R : Type*} [Ring R] [Algebra F R]
+
+theorem _root_.AlgHom.adjoin_le_fieldEqualizer (φ₁ φ₂ : E →ₐ[F] R) {s : Set E} (h : s.EqOn φ₁ φ₂) :
+    adjoin F s ≤ φ₁.fieldEqualizer φ₂ :=
+  adjoin_le_iff.2 h
+
+@[simp]
+theorem _root_.AlgHom.fieldEqualizer_eq_top {φ ψ : E →ₐ[F] R} : φ.fieldEqualizer ψ = ⊤ ↔ φ = ψ := by
+  simp [IntermediateField.ext_iff, DFunLike.ext_iff]
+
+@[simp]
+theorem _root_.AlgHom.fieldEqualizer_self (φ : E →ₐ[F] R) : φ.fieldEqualizer φ = ⊤ := by simp
+
+/-- Two field morphisms fixing `F` are equal on `F⟮s⟯` iff they are equal on `s`. -/
+theorem _root_.AlgHom.eqOn_fieldAdjoin_iff {φ ψ : E →ₐ[F] R} {s : Set E} :
+    Set.EqOn φ ψ (adjoin F s) ↔ Set.EqOn φ ψ s := by
+  rw [← AlgHom.le_fieldEqualizer, adjoin_le_iff]
+  rfl
+
+theorem _root_.AlgHom.ext_of_fieldAdjoin_eq_top {s : Set E} (h : adjoin F s = ⊤) ⦃φ₁ φ₂ : E →ₐ[F] R⦄
+    (hs : s.EqOn φ₁ φ₂) : φ₁ = φ₂ := by
+  rw [← AlgHom.fieldEqualizer_eq_top, ← top_le_iff, ← h]
+  exact AlgHom.adjoin_le_fieldEqualizer φ₁ φ₂ hs
+
+end fieldEqualizer
 
 end Lattice
 
