@@ -26,7 +26,7 @@ open CategoryTheory
 section
 
 variable {R} in
-lemma isGoresteinLocalRing_localization [IsGorensteinLocalRing R] [IsNoetherianRing R]
+lemma isGoresteinLocalRing_localization [IsGorensteinLocalRing R]
     (p : Ideal R) [p.IsPrime] : IsGorensteinLocalRing (Localization.AtPrime p) := by
   rw [isGorensteinLocalRing_iff]
   have le := (ModuleCat.of R R).injectiveDimension_le_injectiveDimension_of_isLocalizedModule
@@ -43,7 +43,7 @@ lemma isGoresteinLocalRing_localization [IsGorensteinLocalRing R] [IsNoetherianR
   simpa [← injectiveDimension_eq_of_iso e] using this
 
 variable {R} in
-lemma isGoresteinLocalRing_of_isLocalizationAtPrime [IsGorensteinLocalRing R] [IsNoetherianRing R]
+lemma isGoresteinLocalRing_of_isLocalizationAtPrime [IsGorensteinLocalRing R]
     (p : Ideal R) [p.IsPrime] (Rₚ : Type v) [CommRing Rₚ] [Algebra R Rₚ]
     [IsLocalization.AtPrime Rₚ p] : IsGorensteinLocalRing Rₚ :=
   have := isGoresteinLocalRing_localization p
@@ -76,15 +76,14 @@ lemma isGorensteinRing_iff'' [IsNoetherianRing R] : IsGorensteinRing R ↔
       (Localization.AtPrime (Ideal.map (algebraMap R Rₘ) p)))
   let e : Rₚ ≃ₐ[Rₘ] Localization.AtPrime (Ideal.map (algebraMap R Rₘ) p) :=
     AlgEquiv.ofLinearEquiv (LinearEquiv.extendScalarsOfIsLocalization m.primeCompl Rₘ e')
-      (map_one e') (map_mul e')
+      (map_mul e')
   have : IsLocalization.AtPrime Rₚ (p.map (algebraMap R Rₘ)) :=
     IsLocalization.isLocalization_of_algEquiv (Ideal.map (algebraMap R Rₘ) p).primeCompl e.symm
   exact isGoresteinLocalRing_of_isLocalizationAtPrime (p.map (algebraMap R Rₘ)) Rₚ
 
 open IsLocalRing
 
-lemma IsGorensteinRing.of_isGorensteinLocalRing [IsGorensteinLocalRing R]
-    [IsNoetherianRing R] : IsGorensteinRing R := by
+lemma IsGorensteinRing.of_isGorensteinLocalRing [IsGorensteinLocalRing R] : IsGorensteinRing R := by
   apply (isGorensteinRing_iff'' R).mpr (fun m hm ↦ ?_)
   have := IsLocalization.of_le_isUnit (S := m.primeCompl)
     (fun x hx ↦ by simpa [IsUnit.mem_submonoid_iff, eq_maximalIdeal hm] using hx)
