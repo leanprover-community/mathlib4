@@ -1,51 +1,31 @@
 name: Publish Lake cache
 
-# Publishes Lake's cache for every master commit that "continuous integration"
-# built, to the bucket that https://lakecache.mathlib.org serves.
-# `lake exe cache put --lake-cache` and `lake exe cache get --lake-cache`
-# (`Cache/Lake.lean`) define the layout:
-#   revisions/mathlib4/<name>/<toolchain-slug>/<mathlib-sha>/<package-rev>.jsonl
-#   artifacts/mathlib4/<name>/<toolchain-slug>/<content-hash>.art
-# `<name>` is mathlib or a package of its manifest.
+# Publishes Lake's cache of each master commit that "continuous integration"
+# built, to the bucket that https://lakecache.mathlib.org serves. The cache
+# covers mathlib and each package of its manifest. `Cache/Lake.lean` defines
+# the layout of the bucket.
 #
-# The `stage` job runs Mathlib code and holds no credential. It uses the
-# setup of the `build` job in `build_template.yml`: the same actions and the
-# same landrun sandbox. It hydrates the build from the legacy cache, which the
-# triggering run published for the same commit, so Lake only packs the modules
-# into its artifact cache and compiles nothing. A warm start from the nearest
-# published ancestor limits the packing to the modules that changed. The
-# `publish` job uploads the staged set with a short-lived credential from the
-# cache broker. The `consume` job then builds a project that requires mathlib
-# at the published commit, on Linux, macOS and Windows. It fails if `lake
-# build` compiles any module outside the project, first after `lake exe cache
-# get Partial` (only the mappings) and then after `lake exe cache get`.
-# When a job fails on master, `report_failure` posts to Zulip.
+# - `stage` runs Mathlib code and holds no credential. It hydrates the build
+#   from the legacy cache, which the triggering run published for the same
+#   commit, so Lake packs the modules into its artifact cache and compiles
+#   nothing.
+# - `publish` uploads the staged files with a short-lived credential from the
+#   cache broker.
+# - `consume` builds a project that requires mathlib at the published commit,
+#   on Linux, macOS and Windows.
+# - `report_failure` posts to Zulip when a run on master fails.
 #
-# A completed run of "continuous integration" on master publishes to
-# production. Only master's copy of this file runs for it, on master commits.
+# A completed run of "continuous integration" on master starts a run that
+# publishes to production. GitHub runs master's copy of this file for it.
 #
-# A dispatch from a `ci-dev/*` branch publishes the branch head to a scratch
-# area instead, with the branch's copy of this file. The scratch area is a
-# separate bucket that nothing reads by default and that deletes its objects
-# after 7 days, so its credential is worth nothing to an attacker. Use it
-# to test changes to this workflow or to `Cache/Lake.lean` before they reach
-# master. The branch head should differ from a master commit only outside
-# `Mathlib/`, so that the legacy cache hydrates its build.
-#
-# Required repository configuration:
-#   Environment `lake-cache-upload-master`: its deployment branch policy admits
-#     only master. The broker grants its OIDC token the bucket's
-#     `artifacts/mathlib4/` and `revisions/mathlib4/` prefixes, for the event
-#     `workflow_run` only.
-#   Environment `lake-cache-upload-scratch`: its deployment branch policy
-#     admits only `ci-dev/**`. The broker grants its OIDC token the scratch
-#     bucket, for the event `workflow_dispatch` only.
-#   Secret MATHLIB_LAKE_CACHE_R2_PUT_URL of each environment: the S3 URL of
-#     its bucket, `https://<account>.r2.cloudflarestorage.com/<bucket>[/<prefix>]`.
-#   Variable MATHLIB_LAKE_CACHE_SCRATCH_GET_URL: the public URL that serves the
-#     scratch upload root. The consume job writes it into a temporary Lake
-#     service configuration shared by the wrapper and subsequent builds.
-#   Variable MATHLIB_CACHE_BROKER_URL: the cache broker, as for `upload_cache`.
+# A dispatch runs the copy of this file on the dispatched branch, and publishes
+# the branch head to a scratch area. The scratch area is a separate bucket that
+# deletes its objects after 7 days. Lake reads it only through the explicit
+# configuration of the `consume` job, because mathlib's lakefile names the
+# production service. A dispatch tests changes to this workflow or to
+# `Cache/Lake.lean` before they reach master. The branch head should differ
+# from a master commit only outside `Mathlib/`, so that the legacy cache
+# hydrates its build.
 
 on:
   workflow_run:
@@ -57,8 +37,8 @@ on:
   push:
     branches: [ci-dev/lake-cache-scratch]
 
-# No concurrency group: every master commit gets its own revision files, and
-# concurrent runs write disjoint revision files and identical artifacts.
+# Runs for different commits can overlap. They write different revision files,
+# and an artifact's path is its content hash, so they write identical artifacts.
 
 permissions:
   contents: read
@@ -71,9 +51,9 @@ env:
 jobs:
   stage:
     name: Stage Lake cache
-    # `workflow_run` matches the triggering workflow by name and branch name
-    # only, which doesn't identify it. Only act on successful runs for pushes
-    # to this repository.
+    # `workflow_run` identifies the triggering workflow only by its name and
+    # branch name. The condition admits only successful push runs in this
+    # repository.
     if: >-
       github.repository == 'leanprover-community/mathlib4'
       && (github.event_name == 'workflow_dispatch'
@@ -82,7 +62,9 @@ jobs:
           && github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: pr
     timeout-minutes: 90
-    # This job runs Mathlib code, so it gets no credential and no OIDC token.
+    # This job uses the actions and the landrun sandbox of the `build` job in
+    # `build_template.yml`. It runs Mathlib code, so it gets no credential and
+    # no OIDC token.
     # The `publish` job reads its result as data. `actions: read` lets
     # get-tools and get-cache download artifacts from master's runs.
     permissions:
@@ -91,15 +73,16 @@ jobs:
     env:
       # Lake's cache of the workspace, relative to `pr-branch`.
       LAKE_CACHE_DIR: .lake/cache
-      # Disable Lake's automatic fetching of cloud builds, as in `build_template.yml`.
+      # Turns off Lake's automatic download of cloud builds, as in `build_template.yml`.
       LAKE_NO_CACHE: true
     defaults:
       run:
         shell: landrun --rox /usr --ro /etc/timezone --rw /dev --rox /home/lean/.elan --rox /home/lean/actions-runner/_work --rox /home/lean/.cache/mathlib/ --rw pr-branch/.lake/ --env PATH --env HOME --env GITHUB_OUTPUT --env CI --env LAKE_CACHE_DIR --env LAKE_NO_CACHE --env LAKE_ARTIFACT_CACHE -- bash -euxo pipefail {0}
     steps:
-      # For a tag push, `head_branch` is the tag name, so also check that the
-      # commit is on the master branch. A dispatch needs the read URL of the
-      # scratch area, because `consume` reads what it publishes.
+      # The `branches` filter of `workflow_run` compares `head_branch`, which is
+      # the tag name for a tag push. This step checks that the commit is on
+      # master. For a dispatch, it checks that the read URL of the scratch area
+      # is set, because `consume` reads from it.
       - name: Check the built commit
         shell: bash
         env:
@@ -141,9 +124,10 @@ jobs:
           working_directory: pr-branch
           cache_bin: ../tools-branch/.lake/build/bin/cache
 
-      # The nearest ancestor with a published revision file of mathlib. It
-      # reads only the GitHub API and the public bucket. A toolchain's first
-      # commit has none, and Lake then packs every module.
+      # Finds the nearest of the 99 previous commits that has a published
+      # revision file of mathlib in production. It reads only the GitHub API and
+      # the public bucket. When no such commit exists, for example on the first
+      # commit of a toolchain, Lake packs every module.
       - name: Find the nearest published ancestor
         id: ancestor
         shell: bash
@@ -160,6 +144,7 @@ jobs:
           done
           echo "::notice::no published ancestor on ${slug}; Lake packs every module"
 
+      # Lake then packs only the modules that changed since the ancestor.
       - name: Warm start from the nearest published ancestor
         if: ${{ steps.ancestor.outputs.sha != '' }}
         shell: landrun --unrestricted-network --rox /usr --rox /etc --rw /dev --rox /home/lean/.elan --rox /home/lean/actions-runner/_work --rw pr-branch/.lake/ --env PATH --env HOME --env CI --env LEAN_SRC_PATH --env TRUSTED_LEAN_PREFIX --env LAKE_CACHE_DIR --env ANCESTOR -- bash -euxo pipefail {0}
@@ -171,8 +156,9 @@ jobs:
           ../tools-branch/.lake/build/bin/cache get --lake-cache --scope="$ANCESTOR" \
             || echo "::warning::warm start from ${ANCESTOR:0:12} failed; Lake packs every module"
 
-      # The dependency names, for the landrun steps below, which have no `jq`.
-      # The staging directory must exist before a landrun step can write it.
+      # Writes the dependency names for the next step, whose sandbox has no
+      # `jq`. The staging directory must exist before a landrun step can write
+      # it.
       - name: Prepare the dependency list and staging directory
         shell: bash
         run: |
@@ -187,8 +173,8 @@ jobs:
       # does not import. Building them as modules links no executable.
       - name: Record the mappings
         env:
-          # Let every package in the workspace write Lake's artifact cache, so
-          # the checkout stays unpatched.
+          # Enables Lake's artifact cache for every package in the workspace,
+          # dependencies included.
           LAKE_ARTIFACT_CACHE: true
         run: |
           cd pr-branch
@@ -238,8 +224,10 @@ jobs:
     needs: stage
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    # Pins the OIDC `sub` claim to the environment, which the broker grants
-    # the write prefixes of its bucket.
+    # The environment selects the bucket and pins the OIDC `sub` claim. The
+    # cache broker grants the token of each environment write access to its own
+    # bucket. `lake-cache-upload-master` admits only master, and
+    # `lake-cache-upload-scratch` admits only `ci-dev/**` branches.
     environment:
       name: ${{ github.event_name == 'workflow_dispatch' && 'lake-cache-upload-scratch' || 'lake-cache-upload-master' }}
       deployment: false
@@ -255,7 +243,7 @@ jobs:
           name: lake-cache-staging
           path: ${{ runner.temp }}/lake-cache-staging
 
-      # The cache tool of the built commit.
+      # The cache tool comes from the built commit.
       - name: Checkout the built commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -271,7 +259,8 @@ jobs:
           use-mathlib-cache: false
           reinstall-transient-toolchain: true
 
-      # `cache put --lake-cache` uploads with curl 8.20 or later.
+      # `cache put --lake-cache` needs curl 8.20 or later, which is newer than
+      # the curl of the runner.
       - name: Install curl
         env:
           PINNED_CURL_RELEASE: v8.23.0
@@ -304,12 +293,14 @@ jobs:
           MATHLIB_CACHE_S3_SESSION_TOKEN: ${{ steps.mint-r2.outputs.session-token }}
           # R2 signs every request in the region `auto`.
           MATHLIB_CACHE_S3_REGION: auto
+          # The S3 URL of the environment's bucket.
           MATHLIB_LAKE_CACHE_PUT_URL: ${{ secrets.MATHLIB_LAKE_CACHE_R2_PUT_URL }}
         run: |
           lake env .lake/build/bin/cache put --lake-cache --staging-dir="$RUNNER_TEMP/lake-cache-staging"
 
-  # A project that requires mathlib at the published commit, built as a user
+  # Builds a project that requires mathlib at the published commit, as a user
   # builds it: `lake exe cache get` with Lake's defaults, then `lake build`.
+  # The job fails if `lake build` compiles a module outside the project.
   consume:
     name: Consume Lake cache (${{ matrix.os }})
     needs: publish
@@ -331,7 +322,9 @@ jobs:
       # A later step runs `lake exe cache get` itself.
       MATHLIB_NO_CACHE_ON_UPDATE: 1
     steps:
-      # The wrapper and every later `lake` command read `LAKE_CONFIG`.
+      # `MATHLIB_LAKE_CACHE_SCRATCH_GET_URL` is the public URL of the scratch
+      # bucket. `lake exe cache get` and every later `lake` command read the
+      # service configuration from `LAKE_CONFIG`.
       - name: Configure scratch cache
         if: github.event_name == 'workflow_dispatch'
         env:
@@ -352,12 +345,6 @@ jobs:
           revisionEndpoint = "${root}/revisions"
           EOF
           echo "LAKE_CONFIG=${config}" >> "$GITHUB_ENV"
-
-      - name: Isolate the artifact cache
-        run: |
-          cache="${RUNNER_TEMP}/lake-consume-cache"
-          mkdir -p "${cache}"
-          echo "LAKE_CACHE_DIR=${cache}" >> "$GITHUB_ENV"
 
       - name: Create the project
         run: |
@@ -384,9 +371,9 @@ jobs:
           printf 'import Mathlib\n' > Downstream.lean
           printf 'import Mathlib.Data.Nat.Basic\n' > Partial.lean
 
-      # lean-action requires a lake-manifest.json, which `lake update` writes
-      # only later. elan installs the toolchain of `lean-toolchain` on the
-      # first `lake` call.
+      # This job installs elan itself, because lean-action needs a
+      # `lake-manifest.json`, which `lake update` writes later. elan installs
+      # the toolchain of `lean-toolchain` at the first `lake` call.
       - name: Install elan
         env:
           ELAN_COMMIT: 3cc76985a1becb3c03cd65c1c5007e6f186ae474 # v4.4.0
@@ -435,8 +422,7 @@ jobs:
           fi
 
   # A failed run leaves a master commit without a published cache, or with one
-  # that a project that requires mathlib cannot use. A dispatch to the scratch
-  # area reports nothing.
+  # that a project that requires mathlib cannot use.
   report_failure:
     name: Report failure
     needs: [stage, publish, consume]
