@@ -68,23 +68,17 @@ lemma discreteMeasure_apply [Countable ι] (p : ι → ℝ≥0∞) (x : ι → �
   simp [discreteMeasure, sum_apply_of_countable]
 
 lemma dirac_absolutelyContinuous_discreteMeasure {p : ι → ℝ≥0∞} (x : ι → α) {i : ι}
-    (hi : p i ≠ 0) :
-    dirac (x i) ≪ discreteMeasure p x := by
-  intro s hs
-  have h := Measure.le_iff'.1 (le_sum (fun i ↦ p i • dirac (x i)) i) s
-  rw [← discreteMeasure, hs, nonpos_iff_eq_zero, smul_apply, smul_eq_mul] at h
-  exact (mul_eq_zero.1 h).resolve_left hi
+    (hi : p i ≠ 0) : dirac (x i) ≪ discreteMeasure p x :=
+  absolutelyContinuous_sum_right i (absolutelyContinuous_smul hi)
 
 /-- If points are null measurable for `discreteMeasure p x`, then every point `x i` with positive
 weight is measurable. -/
 lemma measurableSet_singleton_of_discreteMeasure {p : ι → ℝ≥0∞} (x : ι → α)
     [MeasurableSingletonClass (NullMeasurableSpace α (discreteMeasure p x))] {i : ι}
-    (hi : p i ≠ 0) : MeasurableSet {x i} :=
-  NullMeasurableSet.measurableSet_singleton_of_measure_ne_zero
-    (NullMeasurableSet.mono_ac
-      (measurableSet_singleton (α := NullMeasurableSpace α (discreteMeasure p x)) (x i))
-      (dirac_absolutelyContinuous_discreteMeasure x hi))
-    (by simp)
+    (hi : p i ≠ 0) : MeasurableSet {x i} := by
+  have h : NullMeasurableSet {x i} (dirac (x i)) :=
+    (nullMeasurableSet_singleton (x i)).mono_ac (dirac_absolutelyContinuous_discreteMeasure x hi)
+  exact h.measurableSet_singleton_of_measure_ne_zero (by simp)
 
 @[simp]
 lemma discreteMeasure_zero (x : ι → α) : discreteMeasure 0 x = 0 := by
@@ -113,17 +107,13 @@ lemma discreteMeasure_add (p q : ι → ℝ≥0∞) (x : ι → α) :
 lemma discreteMeasure_tsum (p : ι' → ι → ℝ≥0∞) (x : ι → α) :
     discreteMeasure (fun i ↦ ∑' j, p j i) x = sum fun j ↦ discreteMeasure (p j) x := by
   ext s hs
-  simp only [discreteMeasure_apply₀ hs.nullMeasurableSet, Measure.sum_apply _ hs,
-    ← ENNReal.tsum_mul_right]
-  exact tsum_comm
+  simp [discreteMeasure, hs, ← ENNReal.tsum_mul_right, tsum_comm (ι := ι)]
 
 /-- A sum of discrete measures, over any index type, is a discrete measure. -/
 lemma sum_discreteMeasure (p : ι' → ι → ℝ≥0∞) (x : ι' → ι → α) :
     (sum fun j ↦ discreteMeasure (p j) (x j)) =
       discreteMeasure (fun k : ι' × ι ↦ p k.1 k.2) fun k ↦ x k.1 k.2 := by
-  ext s hs
-  simp only [discreteMeasure_apply₀ hs.nullMeasurableSet, Measure.sum_apply _ hs]
-  exact (tsum_prod (f := fun j i ↦ p j i * dirac (x j i) s)).symm
+  simp [discreteMeasure, sum_sum]
 
 /-- Regrouping along the fibres of `x`: every `discreteMeasure p x` is of the form
 `discreteMeasure w id`. -/
@@ -185,6 +175,21 @@ lemma discreteMeasure_iUnion (p : ι → ℝ≥0∞) (x : ι → α) {s : ι' �
     discreteMeasure p x (⋃ j, s j) = ∑' j, discreteMeasure p x (s j) :=
   discreteMeasure_iUnion₀ (fun j ↦ (hs j).nullMeasurableSet) hU.nullMeasurableSet hd.aedisjoint
 
+lemma discreteMeasure_apply_eq_tsum_indicator₀ {p : ι → ℝ≥0∞} {x : ι → α} {s : Set α}
+    (hs : NullMeasurableSet s (discreteMeasure p x)) :
+    discreteMeasure p x s = ∑' i, p i * s.indicator 1 (x i) := by
+  rw [discreteMeasure_apply_eq_tsum_subtype₀ hs, tsum_subtype]
+  refine tsum_congr fun i ↦ ?_
+  by_cases hxi : x i ∈ s <;> simp [hxi]
+
+lemma discreteMeasure_apply_eq_tsum_indicator (p : ι → ℝ≥0∞) (x : ι → α) {s : Set α}
+    (hs : MeasurableSet s) : discreteMeasure p x s = ∑' i, p i * s.indicator 1 (x i) :=
+  discreteMeasure_apply_eq_tsum_indicator₀ hs.nullMeasurableSet
+
+lemma discreteMeasure_apply_univ (p : ι → ℝ≥0∞) (x : ι → α) :
+    discreteMeasure p x univ = ∑' i, p i := by
+  simp [discreteMeasure_apply₀ MeasurableSet.univ.nullMeasurableSet]
+
 /-! ### Weights indexed by the points themselves
 
 `discreteMeasure w id` is the measure with weight `w a` at `a`. -/
@@ -192,15 +197,6 @@ lemma discreteMeasure_iUnion (p : ι → ℝ≥0∞) (x : ι → α) {s : ι' �
 section Id
 
 variable {s t u : Set α}
-
-lemma discreteMeasure_apply_eq_tsum_indicator (p : ι → ℝ≥0∞) (x : ι → α)
-    (hs : MeasurableSet s) : discreteMeasure p x s = ∑' i, p i * s.indicator 1 (x i) := by
-  rw [discreteMeasure_apply₀ hs.nullMeasurableSet]
-  simp_rw [dirac_apply' _ hs]
-
-lemma discreteMeasure_apply_univ (p : ι → ℝ≥0∞) (x : ι → α) :
-    discreteMeasure p x univ = ∑' i, p i := by
-  simp [discreteMeasure_apply₀ MeasurableSet.univ.nullMeasurableSet]
 
 lemma discreteMeasure_id_apply (w : α → ℝ≥0∞) (hs : MeasurableSet s) :
     discreteMeasure w id s = ∑' a, s.indicator w a := by
