@@ -463,7 +463,7 @@ example : 0 ≤ a * b := by positivity
 example (ha : a ≠ 0) : 0 < 2 * a := by positivity
 example (ha : a ≠ 0) : 0 < a * 37 := by positivity
 example (ha : a ≠ 0) (hb : b ≠ 0) : 0 < a * b := by positivity
-example (ha : a ≠ 0) : 0 ≤ a * b := by positivity
+example (_ha : a ≠ 0) : 0 ≤ a * b := by positivity
 
 example : 0 ≤ a.toReal := by positivity
 example {a' : ℝ≥0} : 0 ≤ ENNReal.ofNNReal a' := by positivity
