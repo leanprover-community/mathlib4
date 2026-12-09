@@ -279,6 +279,11 @@ theorem inhmgELpNorm_eq_lintegral
     (ENNReal.toReal_pos hp' (fun _ ↦ by simp_all)),
     eLpNorm_eq_eLpNorm' hp' (fun _ ↦ by simp_all) hf]
 
+@[simp]
+theorem inhmgELpNorm_exponent_top {f : α → ε} (hf : AEStronglyMeasurable f μ) :
+    inhmgELpNorm f ∞ μ = eLpNormEssSup f μ := by
+  simp [inhmgELpNorm, hf]
+
 lemma inhmgELpNorm_le_iff_eLpNorm_le {β ε' : Type*} {hβ : MeasurableSpace β} {ν : Measure β}
     [ENorm ε'] [TopologicalSpace ε'] {g : β → ε'} (hp : p ≠ 0) :
     inhmgELpNorm f p μ ≤ inhmgELpNorm g p ν ↔ eLpNorm f p μ ≤ eLpNorm g p ν := by
@@ -315,7 +320,7 @@ lemma memLp_iff_eLpNorm_of_pos (hp : 0 < p) :
   memLp_iff_eLpNorm_of_ne_zero hp.ne'
 
 theorem memLp_exponent_top (hf : AEStronglyMeasurable f μ) :
-    MemLp f ∞ μ ↔ eLpNormEssSup f μ < ∞ := by simp [MemLp, inhmgELpNorm, hf]
+    MemLp f ∞ μ ↔ eLpNormEssSup f μ < ∞ := by simp [MemLp, hf]
 
 lemma memLp_exponent_zero_of_enorm (hf : AEStronglyMeasurable f μ) :
     MemLp f 0 μ ↔ μ (Function.support fun x ↦ ‖f x‖ₑ) < ∞ := by

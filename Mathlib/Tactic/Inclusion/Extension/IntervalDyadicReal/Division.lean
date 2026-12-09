@@ -30,15 +30,13 @@ attribute [local grind norm ←] WithBot.coe_zero WithTop.coe_zero
   WithBot.none_eq_bot WithTop.none_eq_top
 attribute [local grind =] WithBot.coe_le_iff WithTop.le_coe_iff
   WithBot.lt_iff_exists WithTop.lt_iff_exists
-local grind_pattern Dyadic.toReal_le_toReal => a ≤ b
-local grind_pattern Dyadic.toReal_lt_toReal => a < b
-attribute [local grind =] inv_nonneg inv_nonpos inv_le_inv₀ inv_le_inv_of_neg
+attribute [local grind =] inv_nonneg inv_nonpos inv_le_inv₀ inv_le_inv_of_neg -- TODO Make global
 
 section DyadicDiv
 
 variable (a b : Dyadic) (prec : ℤ)
 
-/-- Divide two dyadic numbers, rounding the quotient downward to the `2⁻prec` grid. -/
+/-- Divide two dyadic numbers, rounding the quotient downward to the `2 ^ (-prec)` grid. -/
 @[expose]
 def Dyadic.fdiv : Dyadic :=
   match a, b with
@@ -47,7 +45,7 @@ def Dyadic.fdiv : Dyadic :=
     .ofIntWithPrec ((m <<< e.toNat).fdiv (n <<< (-e).toNat)) prec
   | _, _ => 0
 
-/-- Divide two dyadic numbers, rounding the quotient upward to the `2⁻prec` grid. -/
+/-- Divide two dyadic numbers, rounding the quotient upward to the `2 ^ (-prec)` grid. -/
 @[expose]
 def Dyadic.cdiv : Dyadic := -fdiv (-a) b prec
 
@@ -71,6 +69,7 @@ theorem le_cdiv : a.toRat / b.toRat ≤ (cdiv a b prec).toRat := by
 
 end DyadicDiv
 
+-- TODO: fix the defeq abuse problem once #46043 lands
 /-- Divide dyadic interval bounds, rounding upward when `up` is true and downward otherwise.
 A finite numerator divided by an infinite denominator gives the limiting bound zero; an infinite
 numerator gives an infinite bound. The sign cases in `div` never divide two infinite bounds. -/
@@ -105,7 +104,7 @@ theorem le_map_divBound (a b : Option Dyadic) (prec : ℕ) {z : ℝ}
   apply hdiv a b rfl rfl |>.trans
   simpa only [toReal, ← Rat.cast_div] using mod_cast le_cdiv a b prec
 
-/-- Divide dyadic intervals, rounding finite quotient bounds outward to the `2⁻prec` grid.
+/-- Divide dyadic intervals, rounding finite quotient bounds outward to the `2 ^ (-prec)` grid.
 
 When the denominator excludes zero, select the two extremal quotients directly. Infinite
 denominator bounds contribute the limiting value zero. When the denominator contains zero,
@@ -129,11 +128,11 @@ def div (I J : Interval Dyadic) (prec : ℕ) : Interval Dyadic :=
       ⟨divBound false I.ub J.ub prec, divBound true I.lb J.ub prec⟩
   else if I.lb = 0 ∧ I.ub = 0 ∨ J.lb = 0 ∧ J.ub = 0 then
     .singleton 0
-  else if 0 ≤ J.lb then
+  else if J.lb = 0 then
     if 0 ≤ I.lb then .Ici 0
     else if I.ub ≤ 0 then .Iic 0
     else .univ Dyadic
-  else if J.ub ≤ 0 then
+  else if J.ub = 0 then
     if 0 ≤ I.lb then .Iic 0
     else if I.ub ≤ 0 then .Ici 0
     else .univ Dyadic
@@ -175,7 +174,7 @@ theorem div_mem {x y : ℝ} {I J : Interval Dyadic} (hx : x ∈ I) (hy : y ∈ J
       mul_nonneg, mul_nonneg_of_nonpos_of_nonpos,
       mul_nonpos_of_nonneg_of_nonpos, mul_nonpos_of_nonpos_of_nonneg]
 
-/-- Invert a dyadic interval, rounding the finite quotient bounds outward to the `2⁻prec` grid.
+/-- Invert a dyadic interval, rounding the finite quotient bounds outward to the `2 ^ (-prec)` grid.
 
 This is division of the singleton interval `[1, 1]` by the given interval, so it inherits the
 handling of denominator bounds that contain zero. -/

@@ -690,7 +690,7 @@ theorem toUniformSpace_eq :
 theorem uniformity_basis_dist :
     (𝓤 α).HasBasis (fun ε : ℝ => 0 < ε) fun ε => { p : α × α | dist p.1 p.2 < ε } := by
   rw [toUniformSpace_eq]
-  exact UniformSpace.hasBasis_ofFun (exists_gt _) _ _ _ _ _
+  exact UniformSpace.hasBasis_ofFun (exists_gt _) ..
 
 /-- Given `f : β → ℝ`, if `f` sends `{i | p i}` to a set of positive numbers
 accumulating to zero, then `f i`-neighborhoods of the diagonal form a basis of `𝓤 α`.

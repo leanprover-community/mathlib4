@@ -123,9 +123,8 @@ instance : PartialOrder (NonUnitalStarSubalgebra R A) := .ofSetLike (NonUnitalSt
 /-- The actual `NonUnitalStarSubalgebra` obtained from an element of a type satisfying
 `NonUnitalSubsemiringClass`, `SMulMemClass` and `StarMemClass`. -/
 @[simps]
-def ofClass {S R A : Type*} [CommSemiring R] [NonUnitalNonAssocSemiring A] [Module R A] [Star A]
-    [SetLike S A] [NonUnitalSubsemiringClass S A] [SMulMemClass S R A] [StarMemClass S A]
-    (s : S) : NonUnitalStarSubalgebra R A where
+protected def ofClass {S : Type*} [SetLike S A] [NonUnitalSubsemiringClass S A] [SMulMemClass S R A]
+    [StarMemClass S A] (s : S) : NonUnitalStarSubalgebra R A where
   carrier := s
   add_mem' := add_mem
   zero_mem' := zero_mem _
@@ -445,10 +444,14 @@ protected def range (φ : A →⋆ₙₐ[R] B) : NonUnitalStarSubalgebra R B whe
   toNonUnitalSubalgebra := NonUnitalAlgHom.range (φ : A →ₙₐ[R] B)
   star_mem' := by rintro _ ⟨a, rfl⟩; exact ⟨star a, map_star φ a⟩
 
-@[simp]
 theorem mem_range (φ : A →⋆ₙₐ[R] B) {y : B} :
     y ∈ φ.range ↔ ∃ x : A, φ x = y :=
   NonUnitalRingHom.mem_srange
+
+@[simp]
+theorem mem_range' (φ : A →⋆ₙₐ[R] B) {y : B} :
+    y ∈ φ.range ↔ y ∈ Set.range ⇑φ :=
+  Iff.rfl
 
 theorem mem_range_self (φ : A →⋆ₙₐ[R] B) (x : A) : φ x ∈ φ.range := (φ.mem_range).2 ⟨x, rfl⟩
 
@@ -605,7 +608,7 @@ smallest non-unital subalgebra containing both `S` and `star S`. -/
 def starClosure (S : NonUnitalSubalgebra R A) : NonUnitalStarSubalgebra R A where
   toNonUnitalSubalgebra := S ⊔ star S
   star_mem' {a} ha := by
-    simpa [← mem_star_iff _ a, ← (@NonUnitalAlgebra.gi R A _ _ _ _ _).l_sup_u _ _, star_adjoin_comm,
+    simpa [← mem_star_iff _ a, ← (@NonUnitalAlgebra.gi R A ..).l_sup_u _ _, star_adjoin_comm,
       Set.union_comm] using ha
 
 @[simp]
