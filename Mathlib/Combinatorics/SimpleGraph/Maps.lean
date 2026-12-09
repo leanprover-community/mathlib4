@@ -6,8 +6,9 @@ Authors: Hunter Monroe, Kyle Miller
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Dart
-public import Mathlib.Data.FunLike.Fintype
-public import Mathlib.Logic.Embedding.Set
+
+import Mathlib.Data.FunLike.Fintype
+import Mathlib.Logic.Embedding.Set
 
 /-!
 # Maps between graphs
@@ -40,7 +41,6 @@ abbreviations as well.
 
 @[expose] public section
 
-
 open Function
 
 namespace SimpleGraph
@@ -48,7 +48,6 @@ namespace SimpleGraph
 variable {V W X Y : Type*} (G : SimpleGraph V) (G' : SimpleGraph W) {u v : V}
 
 /-! ## Map and comap -/
-
 
 /-- Given a function, there is a covariant induced map on graphs by pushing forward
 the adjacency relation.
@@ -302,7 +301,6 @@ theorem equivOfBijective_trans {U V W : Type*} {g : U → V} {f : V → W} (hg :
 
 /-! ## Induced graphs -/
 
-
 /- Given a set `s` of vertices, we can restrict a graph to those vertices by restricting its
 adjacency relation. This gives a map between `SimpleGraph V` and `SimpleGraph s`.
 
@@ -389,7 +387,6 @@ theorem IsCompleteBetween.induce {s t : Set V} (h : G.IsCompleteBetween s t) (u 
 
 /-! ## Homomorphisms, embeddings and isomorphisms -/
 
-
 /-- A graph homomorphism is a map on vertex sets that respects adjacency relations.
 
 The notation `G →g G'` represents the type of graph homomorphisms. -/
@@ -474,10 +471,10 @@ def mapNeighborSet (v : V) (w : G.neighborSet v) : G'.neighborSet (f v) :=
 
 /-- The map between darts induced by a homomorphism. -/
 def mapDart (d : G.Dart) : G'.Dart :=
-  ⟨d.1.map f f, f.map_adj d.2⟩
+  ⟨d.toProd.map f f, f.map_adj d.adj⟩
 
 @[simp]
-theorem mapDart_apply (d : G.Dart) : f.mapDart d = ⟨d.1.map f f, f.map_adj d.2⟩ :=
+theorem mapDart_apply (d : G.Dart) : f.mapDart d = ⟨d.toProd.map f f, f.map_adj d.adj⟩ :=
   rfl
 
 /-- The graph homomorphism from a smaller graph to a bigger one. -/
@@ -539,10 +536,8 @@ theorem coe_comp (f' : G' →g G'') (f : G →g G') : ⇑(f'.comp f) = f' ∘ f 
 theorem comp_assoc (f : G'' →g G''') (g : G' →g G'') (h : G →g G') :
     f.comp (g.comp h) = (f.comp g).comp h := rfl
 
-@[simp]
 theorem comp_id (f : G →g G') : f.comp .id = f := rfl
 
-@[simp]
 theorem id_comp (f : G →g G') : .comp .id f = f := rfl
 
 @[simp]
@@ -563,7 +558,7 @@ abbrev refl : G ↪g G :=
 abbrev toHom : G →g G' :=
   f.toRelHom
 
-@[simp] lemma coe_toHom (f : G ↪g H) : ⇑f.toHom = f := rfl
+lemma coe_toHom (f : G ↪g H) : ⇑f.toHom = f := rfl
 
 @[simp] theorem map_adj_iff {v w : V} : G'.Adj (f v) (f w) ↔ G.Adj v w :=
   f.map_rel_iff
@@ -592,7 +587,7 @@ def mapEdgeSet : G.edgeSet ↪ G'.edgeSet where
 /-- A graph embedding induces an embedding of neighbor sets. -/
 @[simps]
 def mapNeighborSet (v : V) : G.neighborSet v ↪ G'.neighborSet (f v) where
-  toFun w := ⟨f w, f.apply_mem_neighborSet_iff.mpr w.2⟩
+  toFun w := ⟨f w, f.apply_mem_neighborSet_iff.mpr w.property⟩
   inj' := by
     rintro ⟨w₁, h₁⟩ ⟨w₂, h₂⟩ h
     rw [Subtype.mk_eq_mk] at h ⊢
@@ -654,17 +649,14 @@ variable {G'' : SimpleGraph X} {G''' : SimpleGraph Y}
 abbrev comp (f' : G' ↪g G'') (f : G ↪g G') : G ↪g G'' :=
   f.trans f'
 
-@[simp]
 theorem coe_comp (f' : G' ↪g G'') (f : G ↪g G') : ⇑(f'.comp f) = f' ∘ f :=
   rfl
 
 theorem comp_assoc (f : G'' ↪g G''') (g : G' ↪g G'') (h : G ↪g G') :
     f.comp (g.comp h) = (f.comp g).comp h := rfl
 
-@[simp]
 theorem comp_refl (f : G ↪g G') : f.comp .refl = f := rfl
 
-@[simp]
 theorem refl_comp (f : G ↪g G') : .comp .refl f = f := rfl
 
 /-- Graph embeddings from `G` to `H` are the same thing as graph embeddings from `Gᶜ` to `Hᶜ`. -/
@@ -788,10 +780,10 @@ def mapEdgeSet : G.edgeSet ≃ G'.edgeSet where
 /-- A graph isomorphism induces an equivalence of neighbor sets. -/
 @[simps]
 def mapNeighborSet (v : V) : G.neighborSet v ≃ G'.neighborSet (f v) where
-  toFun w := ⟨f w, f.apply_mem_neighborSet_iff.mpr w.2⟩
+  toFun w := ⟨f w, f.apply_mem_neighborSet_iff.mpr w.property⟩
   invFun w :=
     ⟨f.symm w, by
-      simpa [RelIso.symm_apply_apply] using f.symm.apply_mem_neighborSet_iff.mpr w.2⟩
+      simpa [RelIso.symm_apply_apply] using f.symm.apply_mem_neighborSet_iff.mpr w.property⟩
   left_inv w := by simp
   right_inv w := by simp
 
@@ -854,10 +846,8 @@ theorem coe_comp (f' : G' ≃g G'') (f : G ≃g G') : ⇑(f'.comp f) = f' ∘ f 
 theorem comp_assoc (f : G'' ≃g G''') (g : G' ≃g G'') (h : G ≃g G') :
     f.comp (g.comp h) = (f.comp g).comp h := rfl
 
-@[simp]
 theorem comp_refl (f : G ≃g G') : f.comp .refl = f := rfl
 
-@[simp]
 theorem refl_comp (f : G ≃g G') : .comp .refl f = f := rfl
 
 section induce

@@ -118,32 +118,6 @@ theorem sup_eq_union : ((· ⊔ ·) : Set α → Set α → Set α) = (· ∪ ·
 theorem inf_eq_inter : ((· ⊓ ·) : Set α → Set α → Set α) = (· ∩ ·) :=
   rfl
 
-@[deprecated "This is now a syntactic equality" (since := "2026-05-24"), nolint synTaut]
-theorem le_eq_subset : ((· ≤ ·) : Set α → Set α → Prop) = (· ⊆ ·) :=
-  rfl
-
-@[deprecated "This is now a syntactic equality" (since := "2026-05-24"), nolint synTaut]
-theorem lt_eq_ssubset : ((· < ·) : Set α → Set α → Prop) = (· ⊂ ·) :=
-  rfl
-
-@[deprecated "This is now a syntactic equality" (since := "2026-05-24"), nolint synTaut]
-theorem le_iff_subset : s ≤ t ↔ s ⊆ t :=
-  Iff.rfl
-
-@[deprecated "This is now a syntactic equality" (since := "2026-05-24"), nolint synTaut]
-theorem lt_iff_ssubset : s < t ↔ s ⊂ t :=
-  Iff.rfl
-
--- `alias` fills in `le_iff_subset` as the deprecation target, and that is itself deprecated
--- without a replacement, as `≤` and `⊆` are now syntactically equal.
-set_option linter.deprecated.deprecatedTarget false in
-@[deprecated "this is now a syntactic identity" +typeChanged (since := "2026-05-24")]
-alias ⟨_root_.LE.le.subset, _root_.HasSubset.Subset.le⟩ := le_iff_subset
-
-set_option linter.deprecated.deprecatedTarget false in
-@[deprecated "this is now a syntactic identity" +typeChanged (since := "2026-05-24")]
-alias ⟨_root_.LT.lt.ssubset, _root_.HasSSubset.SSubset.lt⟩ := lt_iff_ssubset
-
 instance PiSetCoe.canLift (ι : Type u) (α : ι → Type v) [∀ i, Nonempty (α i)] (s : Set ι) :
     CanLift (∀ i : s, α i) (∀ i, α i) (fun f i => f i) fun _ => True :=
   PiSubtype.canLift ι α (· ∈ s)
@@ -158,7 +132,7 @@ section SetCoe
 
 variable {α : Type u}
 
-instance (s : Set α) : CoeTC s α := ⟨fun x => x.1⟩
+instance (s : Set α) : CoeTC s α := ⟨fun x => x.val⟩
 
 theorem Set.coe_eq_subtype (s : Set α) : ↥s = { x // x ∈ s } :=
   rfl
@@ -176,16 +150,16 @@ theorem SetCoe.exists {s : Set α} {p : s → Prop} :
   Subtype.exists
 
 theorem SetCoe.exists' {s : Set α} {p : ∀ x, x ∈ s → Prop} :
-    (∃ (x : _) (h : x ∈ s), p x h) ↔ ∃ x : s, p x.1 x.2 :=
-  (@SetCoe.exists _ _ fun x => p x.1 x.2).symm
+    (∃ (x : _) (h : x ∈ s), p x h) ↔ ∃ x : s, p x.val x.property :=
+  (@SetCoe.exists _ _ fun x => p x.val x.property).symm
 
 theorem SetCoe.forall' {s : Set α} {p : ∀ x, x ∈ s → Prop} :
-    (∀ (x) (h : x ∈ s), p x h) ↔ ∀ x : s, p x.1 x.2 :=
-  (@SetCoe.forall _ _ fun x => p x.1 x.2).symm
+    (∀ (x) (h : x ∈ s), p x h) ↔ ∀ x : s, p x.val x.property :=
+  (@SetCoe.forall _ _ fun x => p x.val x.property).symm
 
 @[simp]
 theorem set_coe_cast :
-    ∀ {s t : Set α} (H' : s = t) (H : ↥s = ↥t) (x : s), cast H x = ⟨x.1, H' ▸ x.2⟩
+    ∀ {s t : Set α} (H' : s = t) (H : ↥s = ↥t) (x : s), cast H x = ⟨x.val, H' ▸ x.property⟩
   | _, _, rfl, _, _ => rfl
 
 theorem SetCoe.ext {s : Set α} {a b : s} : (a : α) = b → a = b :=
@@ -466,20 +440,28 @@ theorem eq_empty_of_forall_notMem (h : ∀ x, x ∉ s) : s = ∅ :=
 theorem eq_empty_of_subset_empty {s : Set α} : s ⊆ ∅ → s = ∅ :=
   subset_empty_iff.1
 
-/-- See also `Set.nonempty_iff_ne_empty`. -/
+/-- See also `Set.ne_empty_iff_nonempty`. -/
 @[push]
 theorem not_nonempty_iff_eq_empty : ¬s.Nonempty ↔ s = ∅ := by
   simp only [Set.Nonempty, not_exists, eq_empty_iff_forall_notMem]
 
 /-- See also `Set.not_nonempty_iff_eq_empty`. -/
-@[push ←]
-theorem nonempty_iff_ne_empty : s.Nonempty ↔ s ≠ ∅ :=
-  not_nonempty_iff_eq_empty.not_right
+@[simp, push]
+lemma ne_empty_iff_nonempty : s ≠ ∅ ↔ s.Nonempty :=
+  not_nonempty_iff_eq_empty.symm.not_left
 
-/-- Variant of `nonempty_iff_ne_empty` used by `push Not`. -/
-@[push ←]
+@[deprecated ne_empty_iff_nonempty +typeChanged (since := "2026-11-05")]
+theorem nonempty_iff_ne_empty : s.Nonempty ↔ s ≠ ∅ :=
+  ne_empty_iff_nonempty.symm
+
+/-- Variant of `ne_empty_iff_nonempty` used by `push Not`. -/
+@[simp, push]
+lemma empty_ne_iff_nonempty : ∅ ≠ s ↔ s.Nonempty :=
+  ne_comm.trans ne_empty_iff_nonempty
+
+@[deprecated empty_ne_iff_nonempty +typeChanged (since := "2026-11-10")]
 theorem nonempty_iff_empty_ne : s.Nonempty ↔ ∅ ≠ s :=
-  nonempty_iff_ne_empty.trans ne_comm
+  empty_ne_iff_nonempty.symm
 
 /-- See also `nonempty_iff_ne_empty'`. -/
 theorem not_nonempty_iff_eq_empty' : ¬Nonempty s ↔ s = ∅ := by
@@ -489,14 +471,14 @@ theorem not_nonempty_iff_eq_empty' : ¬Nonempty s ↔ s = ∅ := by
 theorem nonempty_iff_ne_empty' : Nonempty s ↔ s ≠ ∅ :=
   not_nonempty_iff_eq_empty'.not_right
 
-alias ⟨Nonempty.ne_empty, _⟩ := nonempty_iff_ne_empty
+@[simp] alias ⟨_, Nonempty.ne_empty⟩ := ne_empty_iff_nonempty
 
 @[simp]
 theorem not_nonempty_empty : ¬(∅ : Set α).Nonempty := fun ⟨_, hx⟩ => hx
 
 @[simp]
 theorem isEmpty_coe_sort {s : Set α} : IsEmpty (↥s) ↔ s = ∅ :=
-  not_iff_not.1 <| by simpa using! nonempty_iff_ne_empty
+  not_iff_not.1 <| by simp [Set.Nonempty]
 
 lemma eq_empty_of_isEmpty (s : Set α) [IsEmpty s] : s = ∅ := by
   simpa using ‹IsEmpty s›
@@ -506,7 +488,7 @@ instance uniqueEmpty [IsEmpty α] : Unique (Set α) where
   uniq _ := eq_empty_of_isEmpty _
 
 theorem eq_empty_or_nonempty (s : Set α) : s = ∅ ∨ s.Nonempty :=
-  or_iff_not_imp_left.2 nonempty_iff_ne_empty.2
+  or_iff_not_imp_left.2 ne_empty_iff_nonempty.1
 
 @[gcongr] theorem eq_empty_of_subset (h : t ⊆ s) (e : s = ∅) : t = ∅ := eq_bot_mono h e
 
@@ -552,11 +534,11 @@ theorem exists_mem_const {p : Prop} [Nonempty s] : (∃ x ∈ s, p) ↔ p :=
   (nonempty_coe_sort.mp ‹_›).exists_const
 
 instance (α : Type u) : IsEmpty.{u + 1} (↥(∅ : Set α)) :=
-  ⟨fun x => x.2⟩
+  ⟨fun x => x.property⟩
 
 @[simp]
 theorem empty_ssubset : ∅ ⊂ s ↔ s.Nonempty :=
-  (@bot_lt_iff_ne_bot (Set α) _ _ _).trans nonempty_iff_ne_empty.symm
+  (@bot_lt_iff_ne_bot (Set α) _ _ _).trans ne_empty_iff_nonempty
 
 alias ⟨_, Nonempty.empty_ssubset⟩ := empty_ssubset
 
@@ -567,14 +549,13 @@ In Lean `@univ α` (or `univ : Set α`) is the set that contains all elements of
 Mathematically it is the same as `α` but it has a different type.
 -/
 
-
 @[simp, grind =]
 theorem ofPred_true : { _x : α | True } = univ :=
   rfl
 
 @[deprecated (since := "2026-07-09")] alias setOf_true := ofPred_true
 
-@[simp] theorem ofPred_top : { _x : α | ⊤ } = univ := rfl
+theorem ofPred_top : { _x : α | ⊤ } = univ := rfl
 
 @[deprecated (since := "2026-07-09")]
 alias setOf_top := ofPred_top
@@ -930,7 +911,6 @@ theorem mem_sep (xs : x ∈ s) (px : p x) : x ∈ { x ∈ s | p x } :=
 theorem sep_mem_eq : { x ∈ s | x ∈ t } = s ∩ t :=
   rfl
 
-@[simp]
 theorem mem_sep_iff : x ∈ { x ∈ s | p x } ↔ x ∈ s ∧ p x :=
   Iff.rfl
 
@@ -1074,7 +1054,7 @@ variable {α : Type*} {β : Type*}
 
 theorem Injective.nonempty_apply_iff {f : Set α → Set β} (hf : Injective f) (h2 : f ∅ = ∅)
     {s : Set α} : (f s).Nonempty ↔ s.Nonempty := by
-  rw [nonempty_iff_ne_empty, ← h2, nonempty_iff_ne_empty, hf.ne_iff]
+  rw [← ne_empty_iff_nonempty, ← h2, ← ne_empty_iff_nonempty, hf.ne_iff]
 
 end Function
 
