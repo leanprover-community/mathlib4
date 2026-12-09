@@ -756,16 +756,14 @@ variable [Mul α] {s : Finset ι}
 @[to_additive (attr := to_dual)]
 lemma sup'_mul [MulRightMono α] (s : Finset ι) (f : ι → α) (a : α) (hs : s.Nonempty) :
     s.sup' hs f * a = s.sup' hs fun i ↦ f i * a := by
-  apply le_antisymm
-  · grind [le_sup'_iff, s.exists_mem_eq_sup' hs f]
-  · exact Finset.sup'_le _ _ fun i hi ↦ by grw [← Finset.le_sup' _ hi]
+  refine Finset.apply_sup'_eq_sup'_comp hs (· * a) fun x y ↦ ?_
+  rcases le_total x y with h | h <;> simp [h, mul_left_mono h]
 
 @[to_additive (attr := to_dual)]
 lemma mul_sup' [MulLeftMono α] (hs : s.Nonempty) (f : ι → α) (a : α) :
     a * s.sup' hs f = s.sup' hs fun i ↦ a * f i := by
-  apply le_antisymm
-  · grind [le_sup'_iff, s.exists_mem_eq_sup' hs f]
-  · exact Finset.sup'_le _ _ fun i hi ↦ by grw [← Finset.le_sup' _ hi]
+  refine Finset.apply_sup'_eq_sup'_comp hs (a * ·) fun x y ↦ ?_
+  rcases le_total x y with h | h <;> simp [h, mul_right_mono h]
 
 variable [OrderBot α]
 
