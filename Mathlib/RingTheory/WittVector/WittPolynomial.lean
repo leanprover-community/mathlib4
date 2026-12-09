@@ -24,8 +24,7 @@ An element of `WittVector p R` is represented as a sequence `ℕ → R` of eleme
 The sequence `x = (x0, x1, x2, ...)` is thought of as a `p`-adic series
 `ω(x0) + p * ω(x1) + p^2 * ω(x2) + ...`, where `ω(x)` is the Teichmüller representative of `x`.
 
-To define the ring operations on `WittVector p R` with a ring structure,
-we need to study the so-called Witt polynomials.
+To define the ring operations on `WittVector p R`, we need to study the so-called Witt polynomials.
 
 The `p`-adic Witt polynomials are an infinite family of multivariate polynomials
 indexed by a natural number `n`, taking values in an arbitrary ring `R`.
