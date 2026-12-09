@@ -17,6 +17,7 @@ differentiability.
 ## Main definitions
 
 In addition to the above, this file provides two important definitions.
+
 * `mvfderiv I f x` is the manifold Fréchet derivative at `x : M` of a vector-valued function
   `f : M → V`, but taking values in the target normed space `V` instead of `TangentSpace% (f x) V`.
   Mathematically, this uses the global trivialization `T V ≅ V × V`, yielding an identification
@@ -31,6 +32,7 @@ In addition to the above, this file provides two important definitions.
 ## Main results
 
 This file contains
+
 * results about the differentiability of scalar multiplication (`mfderiv_smul` and friends),
 * basic lemmas about `mvfderiv` (such as addition, subtraction, multiplication and constants),
 * analogous lemmas about `mvfderivWithin`,
@@ -592,7 +594,6 @@ Future: this could be generalised to functions into additive torsors over abelia
 noncomputable def mvfderiv (g : M → F) :
     Π x : M, TangentSpace% x →L[𝕜] F :=
   fun x ↦ (NormedSpace.fromTangentSpace <| g x).toContinuousLinearMap ∘L (mfderiv% g x)
-@[deprecated (since := "2026-05-17")] alias extDerivFun := mvfderiv
 
 namespace Manifold
 open scoped Bundle Manifold ContDiff
@@ -643,6 +644,14 @@ end Manifold
   ext X
   simp [mvfderiv, mvfderivWithin]
 
+lemma mvfderivWithin_zero_of_not_mdifferentiableWithinAt {f : M → F} (hf : ¬MDiffAt[s] f x) :
+    d[s] f x = 0 := by
+  convert! mfderivWithin_zero_of_not_mdifferentiableWithinAt hf
+
+lemma mvfderiv_zero_of_not_mdifferentiableAt {f : M → F} (hf : ¬MDiffAt f x) :
+    d% f x = 0 := by
+  rw [← mvfderivWithin_univ, mvfderivWithin_zero_of_not_mdifferentiableWithinAt hf]
+
 lemma mvfderivWithin_const (c : F) {x : M} : d[s] (fun _ : M ↦ c) x = 0 := by
   simp [mvfderivWithin, mfderivWithin_const]
 
@@ -655,7 +664,6 @@ lemma mvfderivWithin_zero {s : Set M} : d[s] (0 : M → F) x = 0 :=
 
 @[simp]
 lemma mvfderiv_zero {x : M} : d% (0 : M → F) x = 0 :=  mvfderiv_const 0
-@[deprecated (since := "2026-05-17")] alias extDerivFun_zero := mvfderiv_zero
 
 @[simp, to_fun mvfderivWithin_fun_add]
 lemma mvfderivWithin_add {g g' : M → F} {x : M}
@@ -669,7 +677,6 @@ lemma mvfderiv_add {g g' : M → F} {x : M} (hg : MDiffAt g x) (hg' : MDiffAt g'
     d% (g + g') x = d% g x + d% g' x := by
   simp [mvfderiv, mfderiv_add hg hg']
   rfl
-@[deprecated (since := "2026-05-17")] alias extDerivFun_add := mvfderiv_add
 
 @[simp, to_fun mvfderivWithin_fun_sub]
 lemma mvfderivWithin_sub {g g' : M → F} {x : M}
@@ -726,6 +733,25 @@ lemma mvfderiv_mul {f g : M → 𝕜} {x : M} (hf : MDiffAt f x) (hg : MDiffAt g
   ext v
   simp only [mvfderiv, ← smul_eq_mul, mfderiv_smul hf hg]
   simp [mul_comm _ (g x)]
+
+@[simp, to_fun mvfderivWithin_fun_const_smul]
+lemma mvfderivWithin_const_smul (c : 𝕜) {f : M → F} (hs : UniqueMDiffAt[s] x) :
+    d[s](c • f) x = c • d[s] f x := by
+  by_cases hf : MDiffAt[s] f x
+  · -- Need to translate from scalar multiplication with a constant to with a constant function.
+    simp [← Function.smul_def c f, mvfderivWithin_smul mdifferentiableWithinAt_const hf hs,
+      mvfderivWithin_const]
+  · rcases eq_or_ne c 0 with rfl | hc; · simp
+    have hs' : ¬ MDiffAt[s] (c • f) x :=
+      fun h ↦ hf (by simpa [hc] using! h.const_smul c⁻¹)
+    simp [mvfderivWithin_zero_of_not_mdifferentiableWithinAt hs',
+      mvfderivWithin_zero_of_not_mdifferentiableWithinAt hf]
+
+@[simp, to_fun mvfderiv_fun_const_smul]
+lemma mvfderiv_const_smul (c : 𝕜) {f : M → F} :
+    d% (c • f) x = c • d% f x := by
+  rw [← mvfderivWithin_univ, ← mvfderivWithin_univ,
+    mvfderivWithin_const_smul _ (uniqueMDiffWithinAt_univ _)]
 
 -- TODO: the next two lemmas are more type correct than their `mvfderiv` cousins, but not entirely:
 -- the right hand side should be of the form `fderiv ∘SL TangentSpaceCastModel`.

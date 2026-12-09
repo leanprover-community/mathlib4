@@ -108,7 +108,7 @@ lemma liftGroupLikeBialgHom_bijective_of_span_isGroupLikeElem_eq_top
     Bijective (liftGroupLikeBialgHom (R := R) (A := A)) := by
   have : Nontrivial A := Bialgebra.nontrivial R
   refine ⟨?_, fun b ↦ ?_⟩
-  · rw [RingHom.injective_iff_ker_eq_bot, RingHom.ker_eq_bot_iff_eq_zero]
+  · rw [← RingHom.coe_coe, RingHom.injective_iff_ker_eq_bot, RingHom.ker_eq_bot_iff_eq_zero]
     refine fun x hx ↦ coeff_eq_zero.1 <|
       linearIndep_groupLikeVal.eq_zero_of_finsuppLinearCombination ?_
     simpa [Algebra.smul_def, Finsupp.linearCombination_apply, MonoidAlgebra.lift_apply, liftNC,

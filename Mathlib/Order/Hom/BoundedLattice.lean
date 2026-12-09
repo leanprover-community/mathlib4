@@ -110,11 +110,12 @@ instance (priority := 100) BoundedLatticeHomClass.toBoundedOrderHomClass [Lattic
 
 /-- Turn a bundled morphism with a `SupBotHomClass` instance into a `SupBotHom`. -/
 @[to_dual /-- Turn a bundled morphism with an `InfTopHomClass` instance into n `InfTopHom`. -/]
-def SupBotHom.ofClass [Max α] [Max β] [Bot α] [Bot β] [SupBotHomClass F α β] (f : F) :
-    SupBotHom α β := ⟨f, map_bot f⟩
+protected def SupBotHom.ofClass [Max α] [Max β] [Bot α] [Bot β] [SupBotHomClass F α β] (f : F) :
+    SupBotHom α β :=
+  { SupHom.ofClass f, BotHom.ofClass f with }
 
 /-- Turn a bundled morphism with a `BoundedLatticeHomClass` instance into a `BoundedLatticeHom`. -/
-def BoundedLatticeHom.ofClass [Lattice α] [Lattice β] [BoundedOrder α] [BoundedOrder β]
+protected def BoundedLatticeHom.ofClass [Lattice α] [Lattice β] [BoundedOrder α] [BoundedOrder β]
     [BoundedLatticeHomClass F α β] (f : F) :
     BoundedLatticeHom α β :=
   { LatticeHom.ofClass f, SupBotHom.ofClass f, InfTopHom.ofClass f with }
@@ -211,7 +212,7 @@ theorem ext {f g : SupBotHom α β} (h : ∀ a, f a = g a) : f = g :=
   DFunLike.ext f g h
 
 @[to_dual (attr := simp)]
-protected lemma coe_ofClass [SupBotHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+protected lemma coe_ofClass [SupBotHomClass F α β] (f : F) : ⇑(SupBotHom.ofClass f) = f := rfl
 
 /-- Copy of a `SupBotHom` with a new `toFun` equal to the old one. Useful to fix definitional
 equalities. -/
@@ -349,10 +350,6 @@ namespace BoundedLatticeHom
 variable [Lattice α] [Lattice β] [Lattice γ] [Lattice δ] [BoundedOrder α] [BoundedOrder β]
   [BoundedOrder γ] [BoundedOrder δ]
 
-/-- Reinterpret a `BoundedLatticeHom` as a `BoundedOrderHom`. -/
-def toBoundedOrderHom (f : BoundedLatticeHom α β) : BoundedOrderHom α β :=
-  { f, (f.toLatticeHom : α →o β) with }
-
 @[macro_inline]
 instance instFunLike : FunLike (BoundedLatticeHom α β) α β where
   coe f := f.toFun
@@ -364,8 +361,12 @@ instance instBoundedLatticeHomClass : BoundedLatticeHomClass (BoundedLatticeHom 
   map_top f := f.map_top'
   map_bot f := f.map_bot'
 
+/-- Reinterpret a `BoundedLatticeHom` as a `BoundedOrderHom`. -/
+def toBoundedOrderHom (f : BoundedLatticeHom α β) : BoundedOrderHom α β := .ofClass f
+
 @[simp]
-protected lemma coe_ofClass [BoundedLatticeHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+protected lemma coe_ofClass [BoundedLatticeHomClass F α β] (f : F) :
+    ⇑(BoundedLatticeHom.ofClass f) = f := rfl
 
 lemma toFun_eq_coe (f : BoundedLatticeHom α β) : f.toFun = f := rfl
 
@@ -426,12 +427,12 @@ theorem comp_apply (f : BoundedLatticeHom β γ) (g : BoundedLatticeHom α β) (
 
 @[simp]
 theorem mk_comp_latticeHom (f : BoundedLatticeHom β γ) (g : BoundedLatticeHom α β) :
-    ⟨(f : SupHom β γ).comp g, map_inf (f.comp g)⟩ = f.toLatticeHom.comp g.toLatticeHom :=
+    ⟨f.toSupHom.comp g.toSupHom, map_inf (f.comp g)⟩ = f.toLatticeHom.comp g.toLatticeHom :=
   rfl
 
 @[deprecated mk_comp_latticeHom +typeChanged (since := "2026-11-30")]
 theorem coe_comp_lattice_hom' (f : BoundedLatticeHom β γ) (g : BoundedLatticeHom α β) :
-    (⟨(f : SupHom β γ).comp g, map_inf (f.comp g)⟩ : LatticeHom α γ) =
+    (⟨(SupHom.ofClass f).comp (.ofClass g), map_inf (f.comp g)⟩ : LatticeHom α γ) =
       (LatticeHom.ofClass f).comp (.ofClass g) :=
   rfl
 
@@ -445,14 +446,23 @@ theorem coe_comp_lattice_hom (f : BoundedLatticeHom β γ) (g : BoundedLatticeHo
   rfl
 
 @[to_dual (attr := simp)]
--- `simp`-normal form of `coe_comp_sup_hom`
+theorem mk_comp_supHom (f : BoundedLatticeHom β γ) (g : BoundedLatticeHom α β) :
+    ⟨f ∘ g, map_sup (f.comp g)⟩ = f.toSupHom.comp g.toSupHom :=
+  rfl
+
+@[to_dual (attr := deprecated mk_comp_supHom +typeChanged (since := "2026-12-01"))]
 theorem coe_comp_sup_hom' (f : BoundedLatticeHom β γ) (g : BoundedLatticeHom α β) :
-    ⟨f ∘ g, map_sup (f.comp g)⟩ = (f : SupHom β γ).comp g :=
+    ⟨f ∘ g, map_sup (f.comp g)⟩ = (SupHom.ofClass f).comp (.ofClass g) :=
   rfl
 
 @[to_dual]
+theorem toSupHom_comp (f : BoundedLatticeHom β γ) (g : BoundedLatticeHom α β) :
+    (f.comp g).toSupHom = f.toSupHom.comp g.toSupHom :=
+  rfl
+
+@[to_dual (attr := deprecated toSupHom_comp +typeChanged (since := "2026-12-01"))]
 theorem coe_comp_sup_hom (f : BoundedLatticeHom β γ) (g : BoundedLatticeHom α β) :
-    (f.comp g : SupHom α γ) = (f : SupHom β γ).comp g :=
+    SupHom.ofClass (f.comp g) = (SupHom.ofClass f).comp (.ofClass g) :=
   rfl
 
 @[simp]
