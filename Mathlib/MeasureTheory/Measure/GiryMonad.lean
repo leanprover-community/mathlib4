@@ -155,6 +155,11 @@ theorem join_dirac (μ : Measure α) : join (dirac μ) = μ := by
   ext s hs
   simp [hs, lintegral_dirac', measurable_coe]
 
+/-- `join` of a discrete mixture of measures; no assumption is needed. -/
+lemma join_discreteMeasure {ι : Type*} (p : ι → ℝ≥0∞) (ν : ι → Measure α) :
+    join (discreteMeasure p ν) = sum fun i ↦ p i • ν i := by
+  simp [discreteMeasure, join_sum, join_smul, join_dirac]
+
 theorem le_ae_join (m : Measure (Measure α)) : (ae m).bind ae ≤ ae m.join := by
   intro s hs
   rcases exists_measurable_superset_of_null hs with ⟨t, hst, htm, ht⟩
@@ -376,5 +381,12 @@ theorem join_map_join (μ : Measure (Measure (Measure α))) : join (map join μ)
 theorem join_map_dirac (μ : Measure α) : join (map dirac μ) = μ := bind_dirac
 
 end Measure
+
+/-- `join` of a discrete mixture of discrete measures is discrete. -/
+instance isDiscreteMeasure_join {ι : Type*} {mα : MeasurableSpace α} (p : ι → ℝ≥0∞)
+    (ν : ι → Measure α) [∀ i, IsDiscreteMeasure (ν i)] :
+    IsDiscreteMeasure (Measure.join (Measure.discreteMeasure p ν)) := by
+  rw [Measure.join_discreteMeasure]
+  infer_instance
 
 end MeasureTheory
