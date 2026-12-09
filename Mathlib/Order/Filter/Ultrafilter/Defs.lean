@@ -319,7 +319,7 @@ theorem prod_mem_curry_iff : s ×ˢ t ∈ f.curry g ↔ s ∈ f ∧ t ∈ g :=
 theorem prod_mem_curry (hs : s ∈ f) (ht : t ∈ g) : s ×ˢ t ∈ f.curry g :=
   eventually_curry_prod_iff.2 ⟨hs, ht⟩
 
-theorem curry_le_prod : (f.curry g) ≤ (f : Filter α) ×ˢ (g : Filter β) :=
+theorem curry_le_prod : f.curry g ≤ (f : Filter α) ×ˢ (g : Filter β) :=
   Filter.curry_le_prod
 
 end Curry
