@@ -133,7 +133,7 @@ def algEquivOfLinearEquivTripleTensorProduct (f : A ⊗[R] B ⊗[R] C ≃ₗ[R] 
     A ⊗[R] B ⊗[R] C ≃ₐ[R] D :=
   AlgEquiv.ofLinearEquiv f <| f.map_mul_iff.2 <| by
     ext
-    simpa using h_mul _ _ _ _ _ _
+    simpa using h_mul ..
 
 @[simp]
 theorem algEquivOfLinearEquivTripleTensorProduct_apply (f h_mul x) :
@@ -434,10 +434,6 @@ attribute [local instance] Algebra.TensorProduct.rightAlgebra in
 @[simp]
 lemma commRight_symm_tmul (s : S) (a : A) :
     (commRight R S A).symm (a ⊗ₜ[R] s) = s ⊗ₜ a := rfl
-
-set_option linter.dupNamespace false in
-@[deprecated (since := "2026-05-24")]
-alias Algebra.TensorProduct.commRight_symm_tmul := commRight_symm_tmul
 
 end
 
@@ -949,7 +945,7 @@ def Algebra.TensorProduct.uliftEquiv :
     ULift.{u₁} (A ⊗[R] B) ≃ₐ[S] ULift.{u₂} A ⊗[ULift.{u₃} R] ULift.{u₄} B :=
   AlgEquiv.trans ULift.algEquiv
     (.trans (congr ULift.algEquiv.symm ULift.algEquiv.symm) <|
-      Algebra.TensorProduct.equivOfCompatibleSMul _ _ _ _ _)
+      Algebra.TensorProduct.equivOfCompatibleSMul ..)
 
 variable {A B}
 

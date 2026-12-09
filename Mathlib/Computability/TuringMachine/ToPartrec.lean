@@ -122,6 +122,7 @@ prove that only finitely many labels are accessible.) The labels are:
 
 In addition to these basic states, we define some additional subroutines that are used in the
 above:
+
 * `push'`, `peek'`, `pop'` are special versions of the builtins that use the local store to supply
   inputs and outputs.
 * `unrev`: special case `move false rev main` to move everything from `rev` back to `main`. Used as
@@ -143,8 +144,6 @@ The main theorem of this section is `tr_eval`, which asserts that for each that 
 the state `init c v` steps to `halt v'` in finitely many steps if and only if
 `Code.eval c v = some v'`.
 -/
-
-
 
 namespace PartrecToTM2
 

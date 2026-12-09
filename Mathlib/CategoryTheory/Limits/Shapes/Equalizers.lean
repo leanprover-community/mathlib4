@@ -540,7 +540,7 @@ def Fork.mkHom {s t : Fork f g} (k : s.pt ⟶ t.pt) (w : k ≫ t.ι = s.ι) : s 
     · simp only [Fork.app_one_eq_ι_comp_left, ← Category.assoc]
       congr
 
-@[reassoc (attr := simp)]
+@[to_dual (attr := reassoc (attr := simp)) π_comp_hom]
 theorem Fork.hom_comp_ι {s t : Fork f g} (f : s ⟶ t) : f.hom ≫ t.ι = s.ι := by
   cases s; cases t; cases f; aesop
 
@@ -548,11 +548,24 @@ theorem Fork.hom_comp_ι {s t : Fork f g} (f : s ⟶ t) : f.hom ≫ t.ι = s.ι 
 it suffices to give an isomorphism between the cone points
 and check that it commutes with the `ι` morphisms.
 -/
-@[simps, to_dual none] -- TODO: use `to_dual_for` instead
+@[simps]
 def Fork.ext {s t : Fork f g} (i : s.pt ≅ t.pt) (w : i.hom ≫ t.ι = s.ι := by cat_disch) :
     s ≅ t where
   hom := Fork.mkHom i.hom w
   inv := Fork.mkHom i.inv (by rw [← w, Iso.inv_hom_id_assoc])
+
+/-- To construct an isomorphism between coforks,
+it suffices to give an isomorphism between the cocone points
+and check that it commutes with the `π` morphisms.
+-/
+@[simps]
+def Cofork.ext {s t : Cofork f g} (i : s.pt ≅ t.pt) (w : s.π ≫ i.hom = t.π := by cat_disch) :
+    s ≅ t where
+  hom := Cofork.mkHom i.hom w
+  inv := Cofork.mkHom i.inv (by rw [Iso.comp_inv_eq, w])
+
+to_dual_for Fork.ext := Cofork.ext i (by simp [← w])
+to_dual_for Cofork.ext := Fork.ext i (by simp [← w])
 
 /-- Two forks of the form `ofι` are isomorphic whenever their `ι`'s are equal. -/
 @[to_dual CoforkOfπ.ext
@@ -622,22 +635,8 @@ def Fork.isLimitOfIsos {X' Y' : C} (c : Fork f g) (hc : IsLimit c)
     (comm₃ : e.hom ≫ c'.ι = c.ι ≫ e₀.hom := by cat_disch) : IsLimit c' :=
   (Fork.isLimitEquivOfIsos c c' e₀ e₁ e) hc
 
-@[reassoc (attr := simp)]
-theorem Cofork.π_comp_hom {s t : Cofork f g} (f : s ⟶ t) : s.π ≫ f.hom = t.π := by
-  cases s; cases t; cases f; aesop
-
 @[deprecated (since := "2026-09-25")] alias Fork.π_comp_hom := Cofork.π_comp_hom
 @[deprecated (since := "2026-09-25")] alias Fork.π_comp_hom_assoc := Cofork.π_comp_hom_assoc
-
-/-- To construct an isomorphism between coforks,
-it suffices to give an isomorphism between the cocone points
-and check that it commutes with the `π` morphisms.
--/
-@[simps]
-def Cofork.ext {s t : Cofork f g} (i : s.pt ≅ t.pt) (w : s.π ≫ i.hom = t.π := by cat_disch) :
-    s ≅ t where
-  hom := Cofork.mkHom i.hom w
-  inv := Cofork.mkHom i.inv (by rw [Iso.comp_inv_eq, w])
 
 /--
 Given two coforks with isomorphic components in such a way that the natural diagrams commute, then
