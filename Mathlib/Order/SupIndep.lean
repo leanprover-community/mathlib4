@@ -570,7 +570,7 @@ theorem sSupIndep.disjoint_sSup_sSup' [IsModularLattice α] {s t u : Set α} (hs
     fun x hx => ⟨⟨x, hvs hx⟩, rfl⟩
   rw [← biSup_preimage (hsub hts), ← biSup_preimage (hsub hus)]
   exact (sSupIndep_iff s |>.mp hs).disjoint_biSup_biSup' (hdisj.preimage _)
-      (ht.preimage Set.injOn_subtype_val)
+      (ht.preimage Set.injOn_subtypeVal)
 
 lemma iSupIndep.mem_of_biSup_eq_top {f : ι → α} {s : Set ι}
     (h₁ : iSupIndep f) (h₂ : ⨆ i ∈ s, f i = ⊤) {i : ι} (hi : f i ≠ ⊥) :
