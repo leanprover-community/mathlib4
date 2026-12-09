@@ -473,8 +473,8 @@ noncomputable def equivOfEquivAux (hSR : S ≃+* R) :
     (show Function.Injective (algebraMap S R) from hSR.injective))
   refine ⟨equivOfAlgebraic' R S L M, ?_⟩
   ext x
-  simp only [RingEquiv.toRingHom_eq_coe, AlgEquiv.toRingEquiv_toRingHom, RingHom.coe_comp,
-    RingHom.coe_coe, Function.comp_apply]
+  simp only [AlgEquiv.toRingHom_toRingEquiv, RingHom.coe_comp, AlgEquiv.coe_toRingHom,
+    Function.comp_apply, RingEquiv.coe_toRingHom]
   conv_lhs => rw [← hSR.symm_apply_apply x]
   change equivOfAlgebraic' R S L M (algebraMap R L (hSR x)) = _
   rw [AlgEquiv.commutes]
@@ -485,7 +485,7 @@ noncomputable def equivOfEquiv (hSR : S ≃+* R) : L ≃+* M :=
 
 @[simp]
 theorem equivOfEquiv_comp_algebraMap (hSR : S ≃+* R) :
-    (↑(equivOfEquiv L M hSR) : L →+* M).comp (algebraMap S L) = (algebraMap R M).comp hSR :=
+    (equivOfEquiv L M hSR).toRingHom.comp (algebraMap S L) = (algebraMap R M).comp hSR.toRingHom :=
   (equivOfEquivAux L M hSR).property
 
 @[simp]
@@ -500,8 +500,8 @@ theorem equivOfEquiv_symm_algebraMap (hSR : S ≃+* R) (r : R) :
 
 @[simp]
 theorem equivOfEquiv_symm_comp_algebraMap (hSR : S ≃+* R) :
-    ((equivOfEquiv L M hSR).symm : M →+* L).comp (algebraMap R M) =
-      (algebraMap S L).comp hSR.symm :=
+    (equivOfEquiv L M hSR).symm.toRingHom.comp (algebraMap R M) =
+      (algebraMap S L).comp hSR.symm.toRingHom :=
   RingHom.ext_iff.2 (equivOfEquiv_symm_algebraMap L M hSR)
 
 end EquivOfEquiv

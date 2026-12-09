@@ -136,8 +136,7 @@ set_option backward.isDefEq.respectTransparency.types false in
   ext x : 2
   obtain ⟨c, rfl⟩ := x.mk_surjective
   simp only [val_localRingHom, val_mk, RingHom.comp_apply]
-  simp only [GradedRingHom.toRingHom_eq_toRingHom, Localization.localRingHom_mk,
-    GradedRingHom.coe_toRingHom]
+  simp only [Localization.localRingHom_mk, GradedRingHom.coe_toRingHom]
   -- I sincerely apologise for your eyes.
   erw [stalkIso'_symm_mk]
   erw [PresheafedSpace.stalkMap_germ_apply]

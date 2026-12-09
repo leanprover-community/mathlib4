@@ -509,31 +509,31 @@ variable [Algebra R S] [Algebra R A] [Algebra S A] [IsScalarTower R S A] [Algebr
   [IsScalarTower R S B] (f : A →ₐ[S] B) (x y x₁ y₁ x₂ y₂ ℓ : A)
 
 lemma baseChange_negPolynomial :
-    (W'⁄B).negPolynomial = (W'⁄A).negPolynomial.map (mapRingHom f) := by
+    (W'⁄B).negPolynomial = (W'⁄A).negPolynomial.map (mapRingHom f.toRingHom) := by
   rw [← map_negPolynomial, map_baseChange]
 
 lemma baseChange_negY : (W'⁄B).negY (f x) (f y) = f ((W'⁄A).negY x y) := by
-  rw [← RingHom.coe_coe, ← map_negY, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_negY, map_baseChange]
 
 lemma baseChange_addPolynomial :
-    (W'⁄B).addPolynomial (f x) (f y) (f ℓ) = ((W'⁄A).addPolynomial x y ℓ).map f := by
-  rw [← RingHom.coe_coe, ← map_addPolynomial, map_baseChange]
+    (W'⁄B).addPolynomial (f x) (f y) (f ℓ) = ((W'⁄A).addPolynomial x y ℓ).map f.toRingHom := by
+  rw [← AlgHom.coe_toRingHom, ← map_addPolynomial, map_baseChange]
 
 lemma baseChange_addX : (W'⁄B).addX (f x₁) (f x₂) (f ℓ) = f ((W'⁄A).addX x₁ x₂ ℓ) := by
-  rw [← RingHom.coe_coe, ← map_addX, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_addX, map_baseChange]
 
 lemma baseChange_negAddY :
     (W'⁄B).negAddY (f x₁) (f x₂) (f y₁) (f ℓ) = f ((W'⁄A).negAddY x₁ x₂ y₁ ℓ) := by
-  rw [← RingHom.coe_coe, ← map_negAddY, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_negAddY, map_baseChange]
 
 lemma baseChange_addY : (W'⁄B).addY (f x₁) (f x₂) (f y₁) (f ℓ) = f ((W'⁄A).addY x₁ x₂ y₁ ℓ) := by
-  rw [← RingHom.coe_coe, ← map_addY, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_addY, map_baseChange]
 
 lemma baseChange_slope [DecidableEq F] [DecidableEq K] [Algebra R F] [Algebra S F]
     [IsScalarTower R S F] [Algebra R K] [Algebra S K] [IsScalarTower R S K] (f : F →ₐ[S] K)
     (x₁ x₂ y₁ y₂ : F) :
     (W'⁄K).slope (f x₁) (f x₂) (f y₁) (f y₂) = f ((W'⁄F).slope x₁ x₂ y₁ y₂) := by
-  rw [← RingHom.coe_coe, ← map_slope, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_slope, map_baseChange]
 
 end Affine
 

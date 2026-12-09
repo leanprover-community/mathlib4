@@ -69,7 +69,7 @@ variable (P : Presentation R S ι σ)
 
 @[simp]
 lemma aeval_val_relation (i) : aeval P.val (P.relation i) = 0 := by
-  rw [← RingHom.coe_coe, ← RingHom.mem_ker, ← P.ker_eq_ker_aeval_val,
+  rw [← AlgHom.coe_toRingHom, ← RingHom.mem_ker, ← P.ker_eq_ker_aeval_val,
     ← P.span_range_relation_eq_ker]
   exact Ideal.subset_span ⟨i, rfl⟩
 
@@ -127,11 +127,11 @@ lemma exists_presentation_fin [FinitePresentation R S] :
   letI n : ℕ := H.choose
   letI f : MvPolynomial (Fin n) R →ₐ[R] S := H.choose_spec.choose
   haveI hf : Function.Surjective f := H.choose_spec.choose_spec.1
-  haveI hf' : (RingHom.ker (RingHomClass.toRingHom f)).FG := H.choose_spec.choose_spec.2
+  haveI hf' : f.toRingHom.ker.FG := H.choose_spec.choose_spec.2
   letI H' := Submodule.fg_iff_exists_fin_generating_family.mp hf'
   let m : ℕ := H'.choose
   let v : Fin m → MvPolynomial (Fin n) R := H'.choose_spec.choose
-  have hv : Ideal.span (Set.range v) = RingHom.ker (RingHomClass.toRingHom f) :=
+  have hv : Ideal.span (Set.range v) = f.toRingHom.ker :=
     H'.choose_spec.choose_spec
   ⟨n, m,
     ⟨{__ := Generators.ofSurjective (fun x ↦ f (.X x)) (by convert hf; ext; simp)
@@ -229,9 +229,9 @@ lemma _root_.Algebra.Generators.ker_localizationAway :
     simp only [aeval_X, Generators.localizationAway_val, AlgHom.coe_comp,
       AlgEquiv.coe_toAlgHom, Ideal.Quotient.mkₐ_eq_mk, Function.comp_apply]
     rw [IsLocalization.Away.mvPolynomialQuotientEquiv_apply, aeval_X]
-  rw [Generators.ker_eq_ker_aeval_val, this, AlgHom.comp_toRingHom, ← RingHom.comap_ker]
-  simp only [AlgEquiv.toAlgHom_toRingHom]
-  change Ideal.comap _ (RingHom.ker (RingHomClass.toRingHom <| mvPolynomialQuotientEquiv S r)) =
+  rw [Generators.ker_eq_ker_aeval_val, this, AlgHom.toRingHom_comp, ← RingHom.comap_ker]
+  simp only [AlgEquiv.toRingHom_toAlgHom]
+  change Ideal.comap _ (mvPolynomialQuotientEquiv S r).toRingHom.ker =
     Ideal.span {C r * X () - 1}
   simp [← RingHom.ker_eq_comap_bot]
 
@@ -262,7 +262,7 @@ variable (T) [CommRing T] [Algebra R T] (P : Presentation R S ι σ)
 
 lemma span_range_relation_eq_ker_baseChange :
     Ideal.span (Set.range fun i ↦ (MvPolynomial.map (algebraMap R T)) (P.relation i)) =
-      RingHom.ker (RingHomClass.toRingHom <| aeval (S₁ := T ⊗[R] S) (P.baseChange T).val) := by
+      (aeval (S₁ := T ⊗[R] S) (P.baseChange T).val).toRingHom.ker := by
   apply le_antisymm
   · rw [Ideal.span_le]
     intro x ⟨y, hy⟩
@@ -271,36 +271,35 @@ lemma span_range_relation_eq_ker_baseChange :
     rw [map_zero] at Z
     simp only [SetLike.mem_coe, RingHom.mem_ker, ← Z, ← hy,
       TensorProduct.includeRight_apply]
-    rw [RingHom.coe_coe, aeval_map_algebraMap T (P.baseChange T).val (P.relation y)]
+    rw [AlgHom.coe_toRingHom, aeval_map_algebraMap T (P.baseChange T).val (P.relation y)]
     change _ = TensorProduct.includeRight.toRingHom _
-    rw [map_aeval, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-      TensorProduct.includeRight.comp_algebraMap]
+    rw [map_aeval, AlgHom.coe_toRingHom, TensorProduct.includeRight.comp_algebraMap]
     rfl
   · intro x hx
     rw [RingHom.mem_ker] at hx
     have H := Algebra.TensorProduct.lTensor_ker (A := T) (IsScalarTower.toAlgHom R P.Ring S)
       P.algebraMap_surjective
     let e := MvPolynomial.algebraTensorAlgEquiv (R := R) (σ := ι) (A := T)
-    have H' : e.symm x ∈ RingHom.ker (RingHomClass.toRingHom <| TensorProduct.map (AlgHom.id R T)
-        (IsScalarTower.toAlgHom R P.Ring S)) := by
+    have H' : e.symm x ∈ (TensorProduct.map (AlgHom.id R T)
+        (IsScalarTower.toAlgHom R P.Ring S)).toRingHom.ker := by
       rw [RingHom.mem_ker, ← hx]
       clear hx
       induction x using MvPolynomial.induction_on with
       | C a =>
-        simp only [RingHom.coe_coe, algHom_C, TensorProduct.algebraMap_apply, algebraMap_self,
+        simp only [AlgHom.coe_toRingHom, algHom_C, TensorProduct.algebraMap_apply, algebraMap_self,
           RingHom.id_apply, e]
         rw [← MvPolynomial.algebraMap_eq, AlgEquiv.commutes]
         simp only [TensorProduct.algebraMap_apply, algebraMap_self, RingHom.id_apply,
           TensorProduct.map_tmul, AlgHom.coe_id, id_eq, map_one]
       | add p q hp hq => simp only [map_add, hp, hq]
-      | mul_X p i hp => simp only [RingHom.coe_coe] at hp; simp [hp, e]
+      | mul_X p i hp => simp only [AlgHom.coe_toRingHom] at hp; simp [hp, e]
     rw [H] at H'
-    replace H' : e.symm x ∈ Ideal.map (RingHomClass.toRingHom TensorProduct.includeRight) P.ker :=
+    replace H' : e.symm x ∈ Ideal.map TensorProduct.includeRight.toRingHom P.ker :=
       H'
-    rw [← P.span_range_relation_eq_ker, ← RingHom.coe_coe e.symm, ← Ideal.mem_comap,
-      ← AlgEquiv.toRingEquiv_toRingHom, AlgEquiv.symm_toRingEquiv, Ideal.comap_symm, Ideal.map_map,
-      Ideal.map_span, ← Set.range_comp, AlgEquiv.toRingEquiv_toRingHom, RingHom.coe_comp,
-      RingHom.coe_coe] at H'
+    rw [← P.span_range_relation_eq_ker, ← AlgEquiv.coe_toRingHom e.symm, ← Ideal.mem_comap,
+      ← AlgEquiv.toRingHom_toRingEquiv, AlgEquiv.symm_toRingEquiv, Ideal.comap_symm, Ideal.map_map,
+      Ideal.map_span, ← Set.range_comp, AlgEquiv.toRingHom_toRingEquiv, RingHom.coe_comp,
+      AlgEquiv.coe_toRingHom] at H'
     convert! H'
     simp [e]
 
@@ -419,12 +418,11 @@ private lemma aux_eq_comp : Q.aux P =
   cases i <;> simp
 
 private lemma aux_ker :
-    RingHom.ker (RingHomClass.toRingHom <| Q.aux P) =
-      Ideal.map (RingHomClass.toRingHom (rename Sum.inr))
-      (RingHom.ker (RingHomClass.toRingHom <| aeval P.val)) := by
+    (Q.aux P).toRingHom.ker =
+      Ideal.map (rename Sum.inr).toRingHom (aeval P.val).toRingHom.ker := by
   rw [aux_eq_comp, ← AlgHom.comap_ker, MvPolynomial.ker_mapAlgHom]
   change Ideal.comap _
-    (Ideal.map (RingHomClass.toRingHom <| IsScalarTower.toAlgHom R (MvPolynomial ι R) _) _) = _
+    (Ideal.map (IsScalarTower.toAlgHom R (MvPolynomial ι R) _).toRingHom _) = _
   rw [← sumAlgEquiv_comp_rename_inr, ← Ideal.map_mapₐ, Ideal.comap_map_of_bijective]
   simpa using AlgEquiv.bijective (sumAlgEquiv R ι' ι)
 
@@ -441,11 +439,11 @@ lemma span_range_relation_eq_ker_comp : Ideal.span
     (Set.range (Sum.elim (Algebra.Presentation.compRelationAux Q P)
       fun rp ↦ (rename Sum.inr) (P.relation rp))) = (Q.comp P.toGenerators).ker := by
   rw [Generators.ker_eq_ker_aeval_val, Q.aeval_comp_val_eq, ← AlgHom.comap_ker]
-  change _ = Ideal.comap _ (RingHom.ker (RingHomClass.toRingHom <| aeval Q.val))
+  change _ = Ideal.comap _ (aeval Q.val).toRingHom.ker
   rw [← Q.ker_eq_ker_aeval_val, ← Q.span_range_relation_eq_ker, ← Q.aux_image_relation P,
-    ← RingHom.coe_coe (Q.aux P), ← Ideal.map_span, Ideal.comap_map_of_surjective']
+    ← AlgHom.coe_toRingHom (Q.aux P), ← Ideal.map_span, Ideal.comap_map_of_surjective']
   · rw [Set.Sum.elim_range, Ideal.span_union, Q.aux_ker, ← P.ker_eq_ker_aeval_val,
-      ← P.span_range_relation_eq_ker, ← RingHom.coe_coe, Ideal.map_span]
+      ← P.span_range_relation_eq_ker, Ideal.map_span]
     congr
     ext
     simp
@@ -505,10 +503,10 @@ noncomputable def reindex (P : Presentation R S ι σ)
   span_range_relation_eq_ker := by
     rw [Generators.ker_eq_ker_aeval_val, Generators.reindex_val, ← aeval_comp_rename,
       ← AlgHom.comap_ker, ← P.ker_eq_ker_aeval_val, ← P.span_range_relation_eq_ker,
-      Set.range_comp, Set.range_comp, Equiv.range_eq_univ, Set.image_univ, ← RingHom.coe_coe,
+      Set.range_comp, Set.range_comp, Equiv.range_eq_univ, Set.image_univ, ← AlgHom.coe_toRingHom,
       ← Ideal.map_span]
     have hf : Function.Bijective (MvPolynomial.rename e.symm) := (renameEquiv R e.symm).bijective
-    apply Ideal.comap_injective_of_surjective (RingHomClass.toRingHom <| rename e.symm) hf.2
+    apply Ideal.comap_injective_of_surjective (rename e.symm).toRingHom hf.2
     simp_rw [Ideal.comap_comapₐ, rename_comp_rename, Equiv.self_comp_symm]
     rw [Ideal.comap_map_of_bijective, rename_id]
     · simp
