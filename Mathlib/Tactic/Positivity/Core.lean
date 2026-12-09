@@ -56,6 +56,16 @@ Example:
 -/
 syntax (name := positivity) "positivity " term,+ : attr
 
+/-- A lemma tagged `@[positivity_reduce]` lets the `positivity` tactic prove goals that are not of
+the form `0 ≤ e`, `0 < e`, `e ≠ 0`, `e ≤ 0` or `e < 0`, by reducing them to such goals.
+
+The lemma should be either an `↔` whose right-hand side is a `positivity` goal, such as
+`1 ≤ n ↔ 0 < n`, or an implication whose hypotheses are `positivity` goals. When `positivity` fails
+to prove a goal directly, it tries to apply each `@[positivity_reduce]` lemma whose left-hand side
+(for an `↔`) or conclusion (for an implication) matches the goal, and to prove the new goals with
+`positivity`. -/
+syntax (name := positivity_reduce) "positivity_reduce" : attr
+
 lemma ne_of_ne_of_eq' {α : Sort*} {a c b : α} (hab : (a : α) ≠ c) (hbc : a = b) : b ≠ c := hbc ▸ hab
 
 namespace Mathlib.Meta.Positivity
@@ -66,6 +76,8 @@ variable {u : Level} {α : Q(Type u)} (zα : Q(Zero $α))
 inductive Strictness (e : Q($α)) : Option Q(PartialOrder $α) → Type where
   | positive {pα : Q(PartialOrder $α)} (pf : Q(0 < $e)) : Strictness e pα
   | nonnegative {pα : Q(PartialOrder $α)} (pf : Q(0 ≤ $e)) : Strictness e pα
+  | negative {pα : Q(PartialOrder $α)} (pf : Q($e < 0)) : Strictness e pα
+  | nonpositive {pα : Q(PartialOrder $α)} (pf : Q($e ≤ 0)) : Strictness e pα
   | nonzero {pα?} (pf : Q($e ≠ 0)) : Strictness e pα?
   | none {pα?} : Strictness e pα?
 
@@ -73,6 +85,8 @@ inductive Strictness (e : Q($α)) : Option Q(PartialOrder $α) → Type where
 def Strictness.toString {e pα?} : Strictness zα e pα? → String
   | positive _ => "positive"
   | nonnegative _ => "nonnegative"
+  | negative _ => "negative"
+  | nonpositive _ => "nonpositive"
   | nonzero _ => "nonzero"
   | none => "none"
 
@@ -88,16 +102,128 @@ def Strictness.toNonneg {e pα} : Strictness zα e (some pα) → Option Q(0 ≤
   | .nonnegative pf => some pf
   | _ => .none
 
+/-- Extract a proof that `e` is negative, if possible, from `Strictness` information about `e`. -/
+def Strictness.toNegative {e pα} : Strictness zα e (some pα) → Option Q($e < 0)
+  | .negative pf => some pf
+  | _ => .none
+
+/-- Extract a proof that `e` is nonpositive, if possible, from `Strictness` information about `e`.
+-/
+def Strictness.toNonpos {e pα} : Strictness zα e (some pα) → Option Q($e ≤ 0)
+  | .negative pf => some q(le_of_lt $pf)
+  | .nonpositive pf => some pf
+  | _ => .none
+
 /-- Extract a proof that `e` is nonzero, if possible, from `Strictness` information about `e`. -/
 def Strictness.toNonzero {e pα?} : Strictness zα e pα? → Option Q($e ≠ 0)
   | .positive pf => some q(ne_of_gt $pf)
+  | .negative pf => some q(ne_of_lt $pf)
   | .nonzero pf => some pf
   | _ => .none
+
+/-- The result that a caller of `Positivity.core` would like to get.
+
+`Positivity.core` and the `positivity` extensions use it as a hint: they may stop as soon as they
+have proved what is asked for, and they may choose which results to ask for about subterms
+accordingly. When the goal cannot be reached, they return whatever they have found, which may be
+weaker than what they would have found with the goal `unknown`. -/
+inductive Goal where
+  /-- Prove `0 < e`. -/
+  | positive
+  /-- Prove `0 ≤ e`. -/
+  | nonnegative
+  /-- Prove `e < 0`. -/
+  | negative
+  /-- Prove `e ≤ 0`. -/
+  | nonpositive
+  /-- Prove `e ≠ 0`. -/
+  | nonzero
+  /-- No particular goal: find the strongest result possible. -/
+  | unknown
+  deriving Inhabited, BEq, Repr
+
+/-- A description of a `positivity` goal, for trace messages. -/
+def Goal.toString : Goal → String
+  | positive => "positive"
+  | nonnegative => "nonnegative"
+  | negative => "negative"
+  | nonpositive => "nonpositive"
+  | nonzero => "nonzero"
+  | unknown => "unknown"
+
+instance : ToString Goal := ⟨Goal.toString⟩
+
+/-- The goal for `-e`, given the goal for `e`. -/
+def Goal.neg : Goal → Goal
+  | positive => negative
+  | nonnegative => nonpositive
+  | negative => positive
+  | nonpositive => nonnegative
+  | g => g
+
+section
+variable {zα}
+
+/-- The proof of the goal `g`, if it follows from the `Strictness` result `r`. The goal `unknown`
+is never proved: use `Strictness.isDefinite` for this. -/
+def Strictness.proofFor? {e pα?} : Strictness zα e pα? → Goal → Option Expr
+  | .positive pf, .positive => some pf
+  | .positive pf, .nonnegative => some q(le_of_lt $pf)
+  | .positive pf, .nonzero => some q(ne_of_gt $pf)
+  | .nonnegative pf, .nonnegative => some pf
+  | .negative pf, .negative => some pf
+  | .negative pf, .nonpositive => some q(le_of_lt $pf)
+  | .negative pf, .nonzero => some q(ne_of_lt $pf)
+  | .nonpositive pf, .nonpositive => some pf
+  | .nonzero pf, .nonzero => some pf
+  | _, _ => .none
+
+/-- Whether a `Strictness` result is either `positive` or `negative`. No other result can improve on
+such a result. -/
+def Strictness.isDefinite {e pα?} : Strictness zα e pα? → Bool
+  | .positive _ | .negative _ => true
+  | _ => false
+
+/-- Whether a `Strictness` result is good enough for the goal `g`: either it implies `g`, or nothing
+can improve on it. -/
+def Strictness.satisfies {e pα?} (r : Strictness zα e pα?) (g : Goal) : Bool :=
+  r.isDefinite || (r.proofFor? g).isSome
+
+/-- The goal for `a` in `a * b` or `a / b`, given the goal `g` for the product or the quotient. -/
+def Goal.mulLeft (g : Goal) : Goal :=
+  if g == .nonnegative || g == .nonzero then g else .unknown
+
+/-- The goal for `b` in `a * b` or `a / b`, given the goal `g` for the product or the quotient and
+what is known about `a`. -/
+def Goal.mulRight {e : Q($α)} {pα?} (g : Goal) : Strictness zα e pα? → Goal
+  | .positive _ => g
+  | .negative _ => g.neg
+  | .nonnegative _ => if g == .nonnegative || g == .nonpositive then g else .unknown
+  | .nonpositive _ => if g == .nonnegative || g == .nonpositive then g.neg else .unknown
+  | _ => .nonzero
+
+end
+
+variable {zα} in
+/-- Combine two `Strictness` results about the same expression into the best result that follows
+from them. For instance, `nonnegative` and `nonzero` combine to `positive`. If neither result
+implies the other, and they do not combine to a better result, then the first one is kept. -/
+def Strictness.combine {e pα?} : Strictness zα e pα? → Strictness zα e pα? → Strictness zα e pα?
+  | .none, r => r
+  | r@(.positive _), _ | r@(.negative _), _ => r
+  | _, r@(.positive _) | _, r@(.negative _) => r
+  | .nonnegative p₁, .nonzero p₂ => .positive q(lt_of_le_of_ne' $p₁ $p₂)
+  | .nonzero p₁, .nonnegative p₂ => .positive q(lt_of_le_of_ne' $p₂ $p₁)
+  | .nonpositive p₁, .nonzero p₂ => .negative q(lt_of_le_of_ne $p₁ $p₂)
+  | .nonzero p₁, .nonpositive p₂ => .negative q(lt_of_le_of_ne $p₂ $p₁)
+  | r, _ => r
 
 /-- A `Strictness` result with its type information erased, as stored in the `positivity` cache. -/
 inductive CachedResult where
   | positive (pf : Expr)
   | nonnegative (pf : Expr)
+  | negative (pf : Expr)
+  | nonpositive (pf : Expr)
   | nonzero (pf : Expr)
   /-- `positivity` failed, so it should not be tried again. -/
   | none
@@ -107,6 +233,8 @@ variable {zα} in
 def Strictness.toCached {e pα?} : Strictness zα e pα? → CachedResult
   | .positive pf => .positive pf
   | .nonnegative pf => .nonnegative pf
+  | .negative pf => .negative pf
+  | .nonpositive pf => .nonpositive pf
   | .nonzero pf => .nonzero pf
   | .none => .none
 
@@ -118,18 +246,24 @@ def CachedResult.toStrictness (pα? : Option Q(PartialOrder $α)) (e : Q($α)) (
   | _, .nonzero pf => .nonzero pf
   | .some _, .positive pf => .positive pf
   | .some _, .nonnegative pf => .nonnegative pf
+  | .some _, .negative pf => .negative pf
+  | .some _, .nonpositive pf => .nonpositive pf
   | _, _ => .none
 
 /-- The state of the `positivity` tactic. -/
 structure State where
-  /-- The results of earlier `Positivity.core` calls, including failures.
+  /-- The results of earlier `Positivity.core` calls, including failures, together with the goal
+  that each of them was looking for (see `Positivity.Goal`).
 
   The key is the expression together with whether `core` was given a `PartialOrder` instance.
   Without one, `core` can only prove `e ≠ 0`, and it does not use hypotheses such as `0 < e`. So a
   result found without an order must not be reused when there is one, nor the other way around,
   even for the same expression, e.g. when an extension runs `core` without an order on a type that
   has one. -/
-  cache : Std.HashMap (Expr × Bool) CachedResult := {}
+  cache : Std.HashMap (Expr × Bool) (CachedResult × Goal) := {}
+  /-- The goal of the innermost running `Positivity.core` call. Extensions read it with
+  `Positivity.getGoal`. -/
+  goal : Goal := .unknown
 
 /-- The monad in which `positivity` and its extensions run: `MetaM` together with a cache of the
 results of `Positivity.core`.
@@ -139,6 +273,17 @@ context may add new variables (as the extensions for `∑` and `∫` do), but it
 hypotheses that `core` could use, such as `0 < x`: a result found before the hypothesis was added
 would be reused, and a proof using the hypothesis could be reused outside its scope. -/
 abbrev PositivityM := StateRefT State MetaM
+
+/-- The goal of the innermost running `Positivity.core` call: what the caller would like to know
+about the expression that the current extension is looking at. Extensions may use it to decide
+what to ask about subterms. See `Positivity.Goal`. -/
+def getGoal : PositivityM Goal := return (← get).goal
+
+/-- Run `x` with the goal of `positivity` set to `goal`. -/
+def withGoal {β : Type} (goal : Goal) (x : PositivityM β) : PositivityM β := do
+  let saved := (← get).goal
+  modify ({ · with goal })
+  try x finally modify ({ · with goal := saved })
 
 section AssertInstancesCommute
 open Qq.Impl
@@ -171,7 +316,8 @@ end AssertInstancesCommute
 
 /-- An extension for `positivity`. -/
 structure PositivityExt where
-  /-- Attempts to prove an expression `e : α` is `>0`, `≥0`, or `≠0`. -/
+  /-- Attempts to prove an expression `e : α` is `>0`, `≥0`, `<0`, `≤0` or `≠0`.
+  `Positivity.getGoal` tells which of these the caller would like to know. -/
   eval {u : Level} {α : Q(Type u)} (zα : Q(Zero $α)) (pα? : Option Q(PartialOrder $α)) (e : Q($α)) :
     PositivityM (Strictness zα e pα?)
 
@@ -259,6 +405,12 @@ lemma nz_of_isNat {n : ℕ} [AddMonoidWithOne A] [CharZero A]
   apply Nat.cast_ne_zero.2
   simpa [Nat.one_le_iff_ne_zero] using! w
 
+lemma neg_of_isNegNat {n : ℕ} [Ring A] [PartialOrder A] [IsOrderedRing A] [Nontrivial A]
+    (h : NormNum.IsInt e (.negOfNat n)) (w : Nat.ble 1 n = true) : (e : A) < 0 := by
+  rw [NormNum.IsInt.neg_to_eq h rfl, neg_lt_zero]
+  apply Nat.cast_pos.2
+  simpa using! w
+
 lemma nz_of_isNegNat {n : ℕ} [Ring A] [CharZero A]
     (h : NormNum.IsInt e (.negOfNat n)) (w : Nat.ble 1 n = true) : (e : A) ≠ 0 := by
   rw [NormNum.IsInt.neg_to_eq h rfl]
@@ -281,6 +433,14 @@ lemma pos_of_isRat {n : ℤ} {d : ℕ} [Ring A] [LinearOrder A] [IsStrictOrdered
     have pos_n : (0 < (n : A)) := Int.cast_pos (n := n) |>.2 (of_decide_eq_true h)
     rw [eq]
     exact mul_pos pos_n pos_invOf_d
+
+lemma neg_of_isRat {n : ℤ} {d : ℕ} [Ring A] [LinearOrder A] [IsStrictOrderedRing A] :
+    (NormNum.IsRat e n d) → (decide (n < 0)) → ((e : A) < 0)
+  | ⟨inv, eq⟩, h => by
+    have pos_invOf_d : (0 < ⅟(d : A)) := pos_invOf_of_invertible_cast d
+    have neg_n : ((n : A) < 0) := Int.cast_lt_zero (n := n) |>.2 (of_decide_eq_true h)
+    rw [eq]
+    exact mul_neg_of_neg_of_pos neg_n pos_invOf_d
 
 lemma nonneg_of_isNNRat {n d : ℕ} [Semiring A] [LinearOrder A] :
     (NormNum.IsNNRat e n d) → (decide (n = 0)) → (0 ≤ (e : A))
@@ -376,11 +536,19 @@ def normNumPositivity (pα : Q(PartialOrder $α)) (e : Q($α))
         pure (.nonnegative q(nonneg_of_isNat' $p))
   | .isNegNat _ lit p =>
     let _a ← synthInstanceQ q(Ring $α)
-    let _a ← synthInstanceQ q(CharZero $α)
-    assumeInstancesCommute
     have p : Q(NormNum.IsInt $e (Int.negOfNat $lit)) := p
     haveI' p' : Nat.ble 1 $lit =Q true := ⟨⟩
-    pure (.nonzero q(nz_of_isNegNat $p $p'))
+    try
+      let _a ← synthInstanceQ q(PartialOrder $α)
+      let _a ← synthInstanceQ q(IsOrderedRing $α)
+      let _a ← synthInstanceQ q(Nontrivial $α)
+      assumeInstancesCommute
+      pure (.negative q(neg_of_isNegNat $p $p'))
+    catch e : Exception =>
+      trace[Tactic.positivity.failure] "{e.toMessageData}"
+      let _a ← synthInstanceQ q(CharZero $α)
+      assumeInstancesCommute
+      pure (.nonzero q(nz_of_isNegNat $p $p'))
   | .isNNRat _i q n d p =>
     let _a ← synthInstanceQ q(Semiring $α)
     let _a ← synthInstanceQ q(LinearOrder $α)
@@ -398,10 +566,17 @@ def normNumPositivity (pα : Q(PartialOrder $α)) (e : Q($α))
     let _a ← synthInstanceQ q(Ring $α)
     have p : Q(NormNum.IsRat $e (.negOfNat $n) $d) := p
     if q < 0 then
-      let _a ← synthInstanceQ q(CharZero $α)
-      assumeInstancesCommute
       haveI' w : decide (Int.negOfNat $n < 0) =Q true := ⟨⟩
-      pure (.nonzero q(nz_of_isRat $p $w))
+      try
+        let _a ← synthInstanceQ q(LinearOrder $α)
+        let _a ← synthInstanceQ q(IsStrictOrderedRing $α)
+        assumeInstancesCommute
+        pure (.negative q(neg_of_isRat $p $w))
+      catch e : Exception =>
+        trace[Tactic.positivity.failure] "{e.toMessageData}"
+        let _a ← synthInstanceQ q(CharZero $α)
+        assumeInstancesCommute
+        pure (.nonzero q(nz_of_isRat $p $w))
     else -- should not be reachable, but just in case
       let _a ← synthInstanceQ q(LinearOrder $α)
       assumeInstancesCommute
@@ -469,12 +644,28 @@ def compareHypLT (pα : Q(PartialOrder $α)) (lo e : Q($α)) (p₂ : Q($lo < $e)
   | .nonnegative p₁ => pure (.positive q(lt_of_le_of_lt $p₁ $p₂))
   | _ => pure .none
 
+/-- A variation on `assumption` when the hypothesis is `e ≤ hi` where `hi` is a numeral. -/
+def compareHypGE (pα : Q(PartialOrder $α)) (e hi : Q($α)) (p₂ : Q($e ≤ $hi))
+    : MetaM (Strictness zα e pα) := do
+  match ← normNumPositivity zα pα hi with
+  | .negative p₁ => pure (.negative q(lt_of_le_of_lt $p₂ $p₁))
+  | _ => pure .none
+
+/-- A variation on `assumption` when the hypothesis is `e < hi` where `hi` is a numeral. -/
+def compareHypGT (pα : Q(PartialOrder $α)) (e hi : Q($α)) (p₂ : Q($e < $hi)) :
+    MetaM (Strictness zα e pα) := do
+  match ← normNumPositivity zα pα hi with
+  | .negative p₁ => pure (.negative q(lt_trans $p₂ $p₁))
+  | _ => pure .none
+
 /-- A variation on `assumption` when the hypothesis is `x = e` where `x` is a numeral. -/
 def compareHypEq (pα : Q(PartialOrder $α)) (e x : Q($α)) (p₂ : Q($x = $e)) :
     MetaM (Strictness zα e pα) := do
   match ← normNumPositivity zα pα x with
   | .positive p₁ => pure (.positive q(lt_of_lt_of_eq $p₁ $p₂))
   | .nonnegative p₁ => pure (.nonnegative q(le_of_le_of_eq $p₁ $p₂))
+  | .negative p₁ => pure (.negative q(Eq.trans_lt (Eq.symm $p₂) $p₁))
+  | .nonpositive p₁ => pure (.nonpositive q(Eq.trans_le (Eq.symm $p₂) $p₁))
   | .nonzero p₁ => pure (.nonzero q(ne_of_ne_of_eq' $p₁ $p₂))
   | .none => pure .none
 
@@ -483,7 +674,7 @@ initialize registerTraceClass `Tactic.positivity.failure
 initialize registerTraceClass `Tactic.positivity.cache (inherited := true)
 
 /-- A variation on `assumption` which checks if the hypothesis `ldecl` is `a [</≤/=] e`
-where `a` is a numeral. -/
+or `e [</≤/=] a` where `a` is a numeral. -/
 def compareHyp (pα : Q(PartialOrder $α)) (e : Q($α)) (ldecl : LocalDecl) :
     MetaM (Strictness zα e pα) := do
   unless ← isProp ldecl.type do return .none
@@ -492,20 +683,36 @@ def compareHyp (pα : Q(PartialOrder $α)) (e : Q($α)) (ldecl : LocalDecl) :
   match e' with
   | ~q(@LE.le.{u} $β $_le $lo $hi) =>
     let .defEq (_ : $α =Q $β) ← isDefEqQ α β | return .none
-    let .defEq _ ← isDefEqQ e hi | return .none
-    match lo with
-    | ~q(0) =>
-      assertInstancesCommute
-      return .nonnegative q($p)
-    | _ => compareHypLE zα pα lo e p
+    match ← isDefEqQ e hi with
+    | .defEq _ =>
+      match lo with
+      | ~q(0) =>
+        assertInstancesCommute
+        return .nonnegative q($p)
+      | _ => compareHypLE zα pα lo e p
+    | .notDefEq =>
+      let .defEq _ ← isDefEqQ e lo | return .none
+      match hi with
+      | ~q(0) =>
+        assertInstancesCommute
+        return .nonpositive q($p)
+      | _ => compareHypGE zα pα e hi p
   | ~q(@LT.lt.{u} $β $_lt $lo $hi) =>
     let .defEq (_ : $α =Q $β) ← isDefEqQ α β | return .none
-    let .defEq _ ← isDefEqQ e hi | return .none
-    match lo with
-    | ~q(0) =>
-      assertInstancesCommute
-      return .positive q($p)
-    | _ => compareHypLT zα pα lo e p
+    match ← isDefEqQ e hi with
+    | .defEq _ =>
+      match lo with
+      | ~q(0) =>
+        assertInstancesCommute
+        return .positive q($p)
+      | _ => compareHypLT zα pα lo e p
+    | .notDefEq =>
+      let .defEq _ ← isDefEqQ e lo | return .none
+      match hi with
+      | ~q(0) =>
+        assertInstancesCommute
+        return .negative q($p)
+      | _ => compareHypGT zα pα e hi p
   | ~q(@Eq.{u+1} $α' $lhs $rhs) =>
     let .defEq (_ : $α =Q $α') ← isDefEqQ α α' | pure .none
     match ← isDefEqQ e rhs with
@@ -550,85 +757,102 @@ def compareHypNonzero {pα?} (e : Q($α)) (ldecl : LocalDecl) : MetaM (Strictnes
 
 variable {zα} in
 /-- The main combinator which combines multiple `positivity` results.
-It assumes `t₁` has already been run for a result, and runs `t₂` and takes the best result.
-It will skip `t₂` if `t₁` is already a proof of `.positive`, and can also combine
-`.nonnegative` and `.nonzero` to produce a `.positive` result. -/
+It assumes `t₁` has already been run for a result, and runs `t₂` and takes the best result
+(see `Strictness.combine`). It skips `t₂` if `t₁` is already good enough for the current goal
+(see `Positivity.getGoal`), or if `t₁` is `.positive` or `.negative`. -/
 def orElse {pα?} {e : Q($α)} (t₁ : Strictness zα e pα?) (t₂ : PositivityM (Strictness zα e pα?)) :
-    PositivityM (Strictness zα e pα?) :=
-  match t₁ with
-  | .none => catchNone t₂
-  | p@(.positive _) => pure p
-  | .nonnegative p₁ => do
-    match ← catchNone t₂ with
-    | p@(.positive _) => pure p
-    | .nonzero p₂ => pure (.positive q(lt_of_le_of_ne' $p₁ $p₂))
-    | _ => pure (.nonnegative p₁)
-  | .nonzero p₁ => do
-    match (dependent := true) ← catchNone t₂ with
-    | p@(.positive _) => pure p
-    | .nonnegative p₂ => pure (.positive q(lt_of_le_of_ne' $p₂ $p₁))
-    | _ => pure (.nonzero p₁)
+    PositivityM (Strictness zα e pα?) := do
+  if t₁.satisfies (← getGoal) then return t₁
+  return t₁.combine (← catchNone t₂)
 
-/-- Run each registered `positivity` extension on an expression, without consulting or updating the
-cache, and return the best `Strictness` result found. This returns `.none` if nothing can be
-proved. Extensions should call `Positivity.core` instead. -/
-def coreUncached (pα? : Option Q(PartialOrder $α)) (e : Q($α)) :
-    PositivityM (Strictness zα e pα?) :=
-  withReducible do
-  let mut result := .none
-  trace[Tactic.positivity] "trying to prove positivity of {e}"
+/-- Run each registered `positivity` extension on `e`, combining their results with `orElse`. -/
+def runExtensions {pα?} (e : Q($α)) (init : Strictness zα e pα?) :
+    PositivityM (Strictness zα e pα?) := do
+  let mut result := init
   for ext in ← (positivityExt.getState (← getEnv)).2.getMatch e do
     try
       result ← orElse result <| ext.eval zα pα? e
     catch err =>
       trace[Tactic.positivity] "{e} failed: {err.toMessageData}"
   trace[Tactic.positivity] "current result from positivity extensions: {result.toString}"
-  match h : pα?, result with
-  | some pα, res =>
-    trace[Tactic.positivity] "{α} has some {pα}"
-    let mut res ← orElse res <| normNumPositivity zα pα e
-    trace[Tactic.positivity] "current result from normNum: {res.toString}"
+  return result
+
+/-- The part of `coreUncached` for a type with a `PartialOrder`. -/
+def coreUncachedOrdered (pα : Q(PartialOrder $α)) (e : Q($α)) :
+    PositivityM (Strictness zα e (some pα)) := do
+  let goal ← getGoal
+  trace[Tactic.positivity] "trying to prove that {e} is {goal}"
+  let mut res := .none
+  -- In a type such as `ℕ`, nonnegativity is free. Check this first if it is all we need.
+  if goal == .nonnegative then
+    res ← orElse res <| positivityCanon zα pα e
+  res ← runExtensions zα e res
+  res ← orElse res <| normNumPositivity zα pα e
+  trace[Tactic.positivity] "current result from normNum: {res.toString}"
+  unless goal == .nonnegative do
     res ← orElse res <| positivityCanon zα pα e
     trace[Tactic.positivity] "current result from canonicity: {res.toString}"
-    if let .positive _ := res then
-      trace[Tactic.positivity] "{e} => {res.toString}"
-      return h ▸ res
-    for ldecl in ← getLCtx do
-      if !ldecl.isImplementationDetail then
-        res ← orElse res <| compareHyp zα pα e ldecl
-    trace[Tactic.positivity] "{e} => {res.toString}"
-    return h ▸ res
-  | .none, _ =>
-    trace[Tactic.positivity] "{α} has no PartialOrder"
-    if let .none := result then
-      result ← normNumNonzero zα e
-      trace[Tactic.positivity] "current result from normNum: {result.toString}"
-    if let .nonzero _ := result then
-      trace[Tactic.positivity] "{e} => {result.toString}"
-      return result
-    for ldecl in ← getLCtx do
-      if !ldecl.isImplementationDetail then
-        result ← orElse result <| compareHypNonzero zα e ldecl
+  for ldecl in ← getLCtx do
+    if !ldecl.isImplementationDetail then
+      res ← orElse res <| compareHyp zα pα e ldecl
+  trace[Tactic.positivity] "{e} => {res.toString}"
+  return res
+
+/-- The part of `coreUncached` for a type without a `PartialOrder`. -/
+def coreUncachedUnordered {pα?} (e : Q($α)) : PositivityM (Strictness zα e pα?) := do
+  trace[Tactic.positivity] "trying to prove that {e} is nonzero; {α} has no PartialOrder"
+  let mut result : Strictness zα e pα? ← runExtensions zα e .none
+  if result matches .none then
+    result ← normNumNonzero zα e
+    trace[Tactic.positivity] "current result from normNum: {result.toString}"
+  if (result.toNonzero zα).isSome then
     trace[Tactic.positivity] "{e} => {result.toString}"
     return result
+  for ldecl in ← getLCtx do
+    if !ldecl.isImplementationDetail then
+      result ← orElse result <| compareHypNonzero zα e ldecl
+  trace[Tactic.positivity] "{e} => {result.toString}"
+  return result
+
+/-- Run each registered `positivity` extension on an expression, without consulting or updating the
+cache, and return the best `Strictness` result found for the current goal (see `getGoal`). This
+returns `.none` if nothing can be proved. Extensions should call `Positivity.core` instead. -/
+def coreUncached : (pα? : Option Q(PartialOrder $α)) → (e : Q($α)) →
+    PositivityM (Strictness zα e pα?)
+  | some pα, e => withReducible <| coreUncachedOrdered zα pα e
+  | none, e => withReducible <| coreUncachedUnordered zα e
 
 /-- Run each registered `positivity` extension on an expression `e`, and return the best
 `Strictness` result found. Results, including failures, are cached, so each expression is
-analysed only once per `positivity` call.
+analysed only once per `positivity` call, unless it is asked for something that the first analysis
+did not look for.
+
+`goal` says what the caller would like to know about `e`. It is a hint, see `Positivity.Goal`: the
+result may be stronger or weaker than the goal.
 
 This fails if nothing can be proved about `e`: it never returns `.none`.
 Use `catchNone` to get `.none` instead of a failure. -/
-def core (pα? : Option Q(PartialOrder $α)) (e : Q($α)) : PositivityM (Strictness zα e pα?) := do
+def core (pα? : Option Q(PartialOrder $α)) (e : Q($α)) (goal : Goal := .unknown) :
+    PositivityM (Strictness zα e pα?) := do
   let key : Expr × Bool := (e, pα?.isSome)
+  let cached? := (← get).cache[key]?
   let r ← do
-    if let some r := (← get).cache[key]? then
+    if let some (r, g) := cached? then
       let r := r.toStrictness zα pα? e
-      trace[Tactic.positivity.cache] "hit: {e} => {r.toString}"
-      pure r
+      -- A result found for the goal `g` can be reused if `g` asked for at least as much as `goal`.
+      if g == .unknown || g == goal || r.satisfies goal then
+        trace[Tactic.positivity.cache] "hit: {e} => {r.toString}"
+        pure r
+      else
+        let r' ← withGoal goal <| coreUncached zα pα? e
+        let r := r.combine r'
+        trace[Tactic.positivity.cache] "retry ({goal}): {e} => {r.toString}"
+        modify fun s => { s with cache := s.cache.insert key (r.toCached, goal) }
+        pure r
     else
-      let r ← coreUncached zα pα? e
+      let r ← withGoal goal <| coreUncached zα pα? e
       trace[Tactic.positivity.cache] "new: {e} => {r.toString}"
-      modify fun s => { s with cache := s.cache.insert key r.toCached }
+      modify fun s => { s with cache := s.cache.insert key (r.toCached, goal) }
       pure r
   throwNone (pure r)
 
@@ -637,19 +861,49 @@ private inductive OrderRel : Type
 | lt : OrderRel -- `0 < a`
 | ne : OrderRel -- `a ≠ 0`
 | ne' : OrderRel -- `0 ≠ a`
+| nonpos : OrderRel -- `a ≤ 0`
+| neg : OrderRel -- `a < 0`
+
+/-- The `positivity` goal corresponding to a relation. -/
+private def OrderRel.goal : OrderRel → Goal
+  | .le => .nonnegative
+  | .lt => .positive
+  | .ne | .ne' => .nonzero
+  | .nonpos => .nonpositive
+  | .neg => .negative
+
+/-- A description of a relation, for error messages. -/
+private def OrderRel.describe : OrderRel → String
+  | .le => "nonnegativity"
+  | .lt => "strict positivity"
+  | .ne | .ne' => "nonzeroness"
+  | .nonpos => "nonpositivity"
+  | .neg => "strict negativity"
+
+/-- A description of a `Strictness` result, for error messages. -/
+private def Strictness.describe {u : Level} {α : Q(Type u)} {zα : Q(Zero $α)} {e pα?} :
+    Strictness zα e pα? → String
+  | .positive _ => "strict positivity"
+  | .nonnegative _ => "nonnegativity"
+  | .negative _ => "strict negativity"
+  | .nonpositive _ => "nonpositivity"
+  | .nonzero _ => "nonzeroness"
+  | .none => "nothing"
 
 end Meta.Positivity
 namespace Meta.Positivity
 
 /-- Given an expression `e`, use the core method of the `positivity` tactic to prove it positive,
 or, failing that, nonnegative; return a Boolean (signalling whether the strict or non-strict
-inequality was established) together with the proof as an expression. -/
-def bestResult (e : Expr) : PositivityM (Bool × Expr) := do
+inequality was established) together with the proof as an expression.
+
+`goal` is passed to `Positivity.core`: use `.nonnegative` if a strict inequality is not needed. -/
+def bestResult (e : Expr) (goal : Goal := .unknown) : PositivityM (Bool × Expr) := do
   let ⟨u, α, _⟩ ← inferTypeQ' e
   let zα ← synthInstanceQ q(Zero $α)
   let pα? ← try? <| synthInstanceQ q(PartialOrder $α)
   assumeInstancesCommute
-  match pα?, ← try? (Meta.Positivity.core zα pα? e) with
+  match pα?, ← try? (Meta.Positivity.core zα pα? e goal) with
   | _, some (.positive pf) => pure (true, pf)
   | _, some (.nonnegative pf) => pure (false, pf)
   | _, _ => throwError "could not establish the nonnegativity of {e}"
@@ -657,46 +911,37 @@ def bestResult (e : Expr) : PositivityM (Bool × Expr) := do
 /-- Given an expression `e`, use the core method of the `positivity` tactic to prove it nonnegative.
 -/
 def proveNonneg (e : Expr) : PositivityM Expr := do
-  let (strict, pf) ← bestResult e
+  let (strict, pf) ← bestResult e .nonnegative
   if strict then mkAppM ``le_of_lt #[pf] else pure pf
 
 /-- An auxiliary entry point to the `positivity` tactic. Given a proposition `t` of the form
-`0 [≤/</≠] e`, attempts to recurse on the structure of `t` to prove it. It returns a proof
-or fails. -/
+`0 [≤/</≠] e` or `e [≤/<] 0`, attempts to recurse on the structure of `e` to prove it. It returns a
+proof or fails. -/
 def solve (t : Q(Prop)) : MetaM Expr := do
   let rest {u : Level} (α : Q(Type u)) z e (relDesired : OrderRel) : MetaM Expr := do
     let zα ← synthInstanceQ q(Zero $α)
     let .true ← isDefEq z q(0 : $α) | throwError "not a positivity goal"
     let pα? ← try? <| synthInstanceQ q(PartialOrder $α)
-    let r ← (catchNone <| Meta.Positivity.core zα pα? e).run' {}
-    let throw (a b : String) : MetaM Expr := throwError
-      "failed to prove {a}, but it would be possible to prove {b} if desired"
-    match (dependent := true) pα? with
-    | some _ =>
-      match relDesired, r with
-      | .lt, .positive p
-      | .le, .nonnegative p
-      | .ne, .nonzero p => pure p
-      | .le, .positive p => pure q(le_of_lt $p)
-      | .ne, .positive p => pure q(ne_of_gt $p)
-      | .ne', .positive p => pure q(ne_of_lt $p)
-      | .ne', .nonzero p => pure q(Ne.symm $p)
-      | .lt, .nonnegative _ => throw "strict positivity" "nonnegativity"
-      | .lt, .nonzero _ => throw "strict positivity" "nonzeroness"
-      | .le, .nonzero _ => throw "nonnegativity" "nonzeroness"
-      | .ne, .nonnegative _
-      | .ne', .nonnegative _ => throw "nonzeroness" "nonnegativity"
-      | _, .none => throwError "failed to prove positivity/nonnegativity/nonzeroness"
-    | none =>
-      match relDesired, r with
-      | .ne, .nonzero p => pure p
-      | .ne', .nonzero p => pure q(Ne.symm $p)
-      | .lt, .nonzero _ => throw "strict positivity" "nonzeroness"
-      | .le, .nonzero _ => throw "nonnegativity" "nonzeroness"
-      | _, _ => throwError "failed to prove nonzeroness"
+    let r ← (catchNone <| Meta.Positivity.core zα pα? e relDesired.goal).run' {}
+    if let some p := r.proofFor? relDesired.goal then
+      if relDesired matches .ne' then return ← mkAppM ``Ne.symm #[p] else return p
+    match r, pα? with
+    | .none, some _ =>
+      if relDesired matches .neg | .nonpos then
+        throwError "failed to prove negativity/nonpositivity/nonzeroness"
+      else
+        throwError "failed to prove positivity/nonnegativity/nonzeroness"
+    | .none, none => throwError "failed to prove nonzeroness"
+    | r, _ => throwError
+      "failed to prove {relDesired.describe}, but it would be possible to prove {r.describe} \
+      if desired"
   match t with
-  | ~q(@LE.le $α $_a $z $e) => rest α z e .le
-  | ~q(@LT.lt $α $_a $z $e) => rest α z e .lt
+  | ~q(@LE.le $α $_a $lhs $rhs) =>
+    let _zα ← synthInstanceQ q(Zero $α)
+    if ← isDefEq lhs q((0 : $α)) then rest α lhs rhs .le else rest α rhs lhs .nonpos
+  | ~q(@LT.lt $α $_a $lhs $rhs) =>
+    let _zα ← synthInstanceQ q(Zero $α)
+    if ← isDefEq lhs q((0 : $α)) then rest α lhs rhs .lt else rest α rhs lhs .neg
   | ~q($a ≠ ($b : ($α : Type _))) =>
     let _zα ← synthInstanceQ q(Zero $α)
     if ← isDefEq b q((0 : $α)) then
@@ -706,13 +951,71 @@ def solve (t : Q(Prop)) : MetaM Expr := do
       rest α a b .ne'
   | _ => throwError "not a positivity goal"
 
-/-- The main entry point to the `positivity` tactic. Given a goal `goal` of the form `0 [≤/</≠] e`,
-attempts to recurse on the structure of `e` to prove the goal.
+/-! ### Reducing other goals to `positivity` goals -/
+
+/-- Environment extension for `@[positivity_reduce]` lemmas, indexed by the goal they apply to. -/
+initialize positivityReduceExt :
+    SimpleScopedEnvExtension (Array DiscrTree.Key × Name) (DiscrTree Name) ←
+  registerSimpleScopedEnvExtension {
+    addEntry := fun dt (keys, n) => dt.insertKeyValue keys n
+    initial := {}
+  }
+
+/-- The goal that a `@[positivity_reduce]` lemma of type `type` applies to: the left-hand side of
+an `↔`, or else the conclusion. -/
+def reduceTarget (type : Expr) : MetaM Expr := do
+  let (_, _, concl) ← forallMetaTelescopeReducing type
+  return concl.iff?.elim concl Prod.fst
+
+initialize registerBuiltinAttribute {
+  name := `positivity_reduce
+  descr := "reduces a goal to a `positivity` goal"
+  add := fun declName stx kind => match stx with
+    | `(attr| positivity_reduce) => MetaM.run' do
+      let target ← reduceTarget (← getConstInfo declName).type
+      let keys ← DiscrTree.mkPath target
+      positivityReduceExt.add (keys, declName) kind
+    | _ => throwUnsupportedSyntax
+}
+
+/-- Use the `@[positivity_reduce]` lemma `n` to turn `goal` into `positivity` goals, and prove them
+with `solve`. This either closes `goal` or fails. -/
+def reduceAndSolve (goal : MVarId) (n : Name) : MetaM Unit := goal.withContext do
+  let c ← mkConstWithFreshMVarLevels n
+  let pf ← forallTelescopeReducing (← inferType c) fun xs concl => do
+    if concl.isAppOfArity ``Iff 2 then
+      mkLambdaFVars xs (← mkAppM ``Iff.mpr #[mkAppN c xs])
+    else
+      pure c
+  let newGoals ← withTransparency .instances <| goal.apply pf
+  for g in newGoals do
+    unless ← g.isAssigned do
+      g.withContext do
+        let t ← withReducible g.getType'
+        unless ← isProp t do throwError "{n} did not determine {g}"
+        g.assign (← solve t)
+
+/-- The main entry point to the `positivity` tactic. Given a goal `goal` of the form `0 [≤/</≠] e`
+or `e [≤/<] 0`, attempts to recurse on the structure of `e` to prove the goal. If this fails, then
+it tries to reduce `goal` to such goals using the `@[positivity_reduce]` lemmas.
 It will either close `goal` or fail. -/
 def positivity (goal : MVarId) : MetaM Unit := do
   let t : Q(Prop) ← withReducible goal.getType'
-  let p ← solve t
-  goal.assign p
+  try
+    goal.assign (← solve t)
+  catch ex =>
+    let mut ex := ex
+    for n in ← (positivityReduceExt.getState (← getEnv)).getMatch t do
+      let s ← saveState
+      try
+        reduceAndSolve goal n
+        return
+      catch ex' =>
+        trace[Tactic.positivity] "reducing the goal with {.ofConstName n} failed: \
+          {ex'.toMessageData}"
+        ex := ex'
+        s.restore
+    throw ex
 
 end Meta.Positivity
 
@@ -720,18 +1023,27 @@ namespace Tactic.Positivity
 
 open Tactic
 
-/-- `positivity` solves goals of the form `0 ≤ x`, `0 < x` and `x ≠ 0`. The tactic works recursively
-according to the syntax of the expression `x`, by attempting to prove subexpressions are
-positive/nonnegative/nonzero and combining this into a final proof. This tactic either closes the
-goal or fails.
+/-- `positivity` solves goals of the form `0 ≤ x`, `0 < x`, `x ≠ 0`, `x ≤ 0` and `x < 0`. The tactic
+works recursively according to the syntax of the expression `x`, by attempting to prove
+subexpressions are positive/nonnegative/negative/nonpositive/nonzero and combining this into a final
+proof. This tactic either closes the goal or fails.
 
 For each subexpression `e`, `positivity` will try to:
 
-* try `@[positivity]`-tagged extensions to recursively prove `e` is positive/nonnegative/nonzero
-  based on its subexpressions (see the `positivity` attribute for more details), or
-* try the `norm_num` tactic to prove `e` is positive/nonnegative/nonzero, or
+* try `@[positivity]`-tagged extensions to recursively prove `e` is
+  positive/nonnegative/negative/nonpositive/nonzero based on its subexpressions (see the
+  `positivity` attribute for more details), or
+* try the `norm_num` tactic to prove `e` is positive/nonnegative/negative/nonzero, or
 * try showing `e : t` is nonnegative because there is a `CanonicallyOrderedAdd t` instance, or
-* use a local hypothesis of the form `0 ≤ e`, `0 < e` or `e ≠ 0`.
+* use a local hypothesis of the form `0 ≤ e`, `0 < e`, `e ≤ 0`, `e < 0`, `e ≠ 0`, or a comparison
+  of `e` with a numeral, such as `2 ≤ e` or `e < -1`.
+
+For subexpressions, `positivity` only looks for what it needs: for instance, to prove `0 < a + b`,
+it is enough to know `0 < a` and `0 ≤ b`, and nonnegativity of `b : ℕ` is immediate.
+
+If the goal is not of one of the forms above, or `positivity` fails to prove it, then `positivity`
+tries to reduce the goal to such goals using the lemmas tagged with `@[positivity_reduce]`.
+For instance, it proves `1 ≤ n` for `n : ℕ` by proving `n ≠ 0`.
 
 This tactic is extensible. See the `positivity` attribute documentation for more details.
 
@@ -746,6 +1058,10 @@ example {a : ℤ} (ha : 3 < a) : 0 ≤ a ^ 3 + a := by positivity
 example {a : ℤ} (ha : 1 < a) : 0 < |(3:ℤ) + a| := by positivity
 
 example {b : ℤ} : 0 ≤ max (-3) (b ^ 2) := by positivity
+
+example {a b : ℤ} (ha : a < 0) (hb : 0 < b) : a * b - b ^ 2 < 0 := by positivity
+
+example {n : ℕ} (hn : n ≠ 0) : 1 ≤ n * (n + 1) := by positivity
 
 example {a b c d : ℝ} (hab : 0 < a * b) (hb : 0 ≤ b) (hcd : c < d) :
     0 < a ^ c + 1 / (d - c) := by

@@ -417,6 +417,10 @@ meta def evalRealArctan : PositivityExt where eval {u α} z p e :=
     | .nonzero na =>
       assumeInstancesCommute
       return .nonzero q(mt Real.arctan_eq_zero_iff.mp $na)
+    | .negative pa =>
+      assumeInstancesCommute
+      return .negative q(Real.arctan_lt_zero.mpr $pa)
+    | .nonpositive _ => return .none
     | .none => return .none
   | _ => throwError "not Real.arctan"
 
@@ -446,6 +450,10 @@ meta def evalRealSinArctan : PositivityExt where eval {u α} z p e :=
     | .nonzero na =>
       assumeInstancesCommute
       return .nonzero q(mt Real.sin_arctan_eq_zero.mp $na)
+    | .negative pa =>
+      assumeInstancesCommute
+      return .negative q(Real.sin_arctan_lt_zero.mpr $pa)
+    | .nonpositive _ => return .none
     | .none => return .none
   | _ => throwError "not Real.sin (Real.arctan _)"
 

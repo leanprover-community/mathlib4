@@ -577,7 +577,6 @@ lemma chevalley_polynomialC {R : Type*} [CommRing R] (M : Submodule ℤ R) (hM :
       · have : degBound ⟨y.g⟩ = 0 := by nlinarith
         rw [h, this]
       gcongr
-      rwa [Nat.one_le_iff_ne_zero]
 
 /-! ### The `C : R → R[X₁, ..., Xₘ]` case -/
 

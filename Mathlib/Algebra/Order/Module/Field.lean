@@ -134,6 +134,9 @@ meta def evalSMul : PositivityExt where eval {_u α} zα pα? (e : Q($α)) :=
       pure (.nonzero (← mkAppM ``smul_ne_zero_of_ne_zero_of_pos #[pa, pb]))
   | .nonzero pa, .nonzero pb =>
       pure (.nonzero (← mkAppM ``smul_ne_zero #[pa, pb]))
-  | _, _ => pure .none
+  | ra, rb =>
+    match ra.toNonzero, rb.toNonzero with
+    | some pa, some pb => pure (.nonzero (← mkAppM ``smul_ne_zero #[pa, pb]))
+    | _, _ => pure .none
 
 end Mathlib.Meta.Positivity

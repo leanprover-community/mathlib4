@@ -37,6 +37,12 @@ lemma ite_pos [LT α] (ha : 0 < a) (hb : 0 < b) : 0 < ite p a b := by
 lemma ite_nonneg [LE α] (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ ite p a b := by
   by_cases p <;> simp [*]
 
+lemma ite_lt_zero [LT α] (ha : a < 0) (hb : b < 0) : ite p a b < 0 := by
+  by_cases p <;> simp [*]
+
+lemma ite_nonpos [LE α] (ha : a ≤ 0) (hb : b ≤ 0) : ite p a b ≤ 0 := by
+  by_cases p <;> simp [*]
+
 lemma ite_nonneg_of_pos_of_nonneg [Preorder α] (ha : 0 < a) (hb : 0 ≤ b) : 0 ≤ ite p a b :=
   ite_nonneg _ ha.le hb
 
@@ -55,24 +61,43 @@ lemma ite_ne_zero_of_ne_zero_of_pos [Preorder α] (ha : a ≠ 0) (hb : 0 < b) :
 
 end ite
 
+/-- Combine a list of `positivity` results about the same expression with
+`Strictness.combine`. -/
+def combineAll {u : Level} {α : Q(Type u)} {zα : Q(Zero $α)} {e : Q($α)} {pα?}
+    (rs : List (Strictness zα e pα?)) : Strictness zα e pα? :=
+  rs.foldl Strictness.combine .none
+
 /-- The `positivity` extension which identifies expressions of the form `ite p a b`,
 such that `positivity` successfully recognises both `a` and `b`. -/
 @[positivity ite _ _ _] def evalIte : PositivityExt where eval {u α} zα pα? e := do
   let .app (.app (.app (.app f (p : Q(Prop))) (_ : Q(Decidable $p))) (a : Q($α))) (b : Q($α))
     ← whnf e | throwError "not ite"
   haveI' : $e =Q ite $p $a $b := ⟨⟩
-  let ra ← core zα pα? a; let rb ← core zα pα? b
+  let goal ← getGoal
+  let ra ← core zα pα? a goal; let rb ← core zα pα? b goal
   guard <|← withNewMCtxDepth <| isDefEq f q(ite (α := $α))
-  id <|
-  match ra, rb with
-  | .positive pa, .positive pb => pure (.positive q(ite_pos $p $pa $pb))
-  | .positive pa, .nonnegative pb => pure (.nonnegative q(ite_nonneg_of_pos_of_nonneg $p $pa $pb))
-  | .nonnegative pa, .positive pb => pure (.nonnegative q(ite_nonneg_of_nonneg_of_pos $p $pa $pb))
-  | .nonnegative pa, .nonnegative pb => pure (.nonnegative q(ite_nonneg $p $pa $pb))
-  | .positive pa, .nonzero pb => pure (.nonzero q(ite_ne_zero_of_pos_of_ne_zero $p $pa $pb))
-  | .nonzero pa, .positive pb => pure (.nonzero q(ite_ne_zero_of_ne_zero_of_pos $p $pa $pb))
-  | .nonzero pa, .nonzero pb => pure (.nonzero q(ite_ne_zero $p $pa $pb))
-  | _, _ => pure .none
+  id <| match pα? with
+  | none =>
+    match ra.toNonzero, rb.toNonzero with
+    | some pa, some pb => pure (.nonzero q(ite_ne_zero $p $pa $pb))
+    | _, _ => pure .none
+  | some pα => do
+    pure <| combineAll (e := e) (pα? := some pα) [
+      match ra.toPositive, rb.toPositive with
+      | some pa, some pb => .positive q(ite_pos $p $pa $pb)
+      | _, _ => .none,
+      match ra.toNegative, rb.toNegative with
+      | some pa, some pb => .negative q(ite_lt_zero $p $pa $pb)
+      | _, _ => .none,
+      match ra.toNonneg, rb.toNonneg with
+      | some pa, some pb => .nonnegative q(ite_nonneg $p $pa $pb)
+      | _, _ => .none,
+      match ra.toNonpos, rb.toNonpos with
+      | some pa, some pb => .nonpositive q(ite_nonpos $p $pa $pb)
+      | _, _ => .none,
+      match ra.toNonzero, rb.toNonzero with
+      | some pa, some pb => .nonzero q(ite_ne_zero $p $pa $pb)
+      | _, _ => .none]
 
 section LinearOrder
 variable {R : Type*} [LinearOrder R] {a b c : R}
@@ -89,73 +114,83 @@ lemma max_ne (ha : a ≠ c) (hb : b ≠ c) : max a b ≠ c := by grind
 end LinearOrder
 
 /-- The `positivity` extension which identifies expressions of the form `min a b`,
-such that `positivity` successfully recognises both `a` and `b`. -/
+such that `positivity` successfully recognises `a` and/or `b`. The minimum is negative
+(resp. nonpositive) if one of `a` and `b` is, and it is positive (resp. nonnegative, nonzero)
+if both `a` and `b` are. -/
 @[positivity min _ _] def evalMin : PositivityExt where eval {u α} zα pα? e := do
   let .app (.app (f : Q($α → $α → $α)) (a : Q($α))) (b : Q($α)) ← whnf e | throwError "not min"
   let _e_eq : $e =Q $f $a $b := ⟨⟩
   let _a ← synthInstanceQ q(LinearOrder $α)
   let ⟨_f_eq⟩ ← withNewMCtxDepth <| assertDefEqQ q($f) q(min)
-  assumeInstancesCommute
-  match (dependent := true) ← core zα pα? a, ← core zα pα? b with
-  | .positive (pα := pα') pa, .positive pb =>
-    assumeInstancesCommute
-    pure (.positive q(lt_min $pa $pb))
-  | .positive (pα := pα') pa, .nonnegative pb =>
-    assumeInstancesCommute
-    pure (.nonnegative q(le_min_of_lt_of_le $pa $pb))
-  | .nonnegative (pα := pα') pa, .positive pb =>
-    assumeInstancesCommute
-    pure (.nonnegative q(le_min_of_le_of_lt $pa $pb))
-  | .nonnegative pa (pα := pα'), .nonnegative pb =>
-    assumeInstancesCommute
-    pure (.nonnegative q(le_min $pa $pb))
-  | .positive pa, .nonzero pb =>
-    assumeInstancesCommute
-    pure (.nonzero q(min_ne_of_lt_of_ne $pa $pb))
-  | .nonzero pa, .positive pb =>
-    assumeInstancesCommute
-    pure (.nonzero q(min_ne_of_ne_of_lt $pa $pb))
-  | .nonzero pa, .nonzero pb => do
+  let goal ← getGoal
+  id <| match pα? with
+  | none => do
+    let some pa := (← core zα none a).toNonzero | pure .none
+    let some pb := (← core zα none b).toNonzero | pure .none
     pure (.nonzero q(min_ne $pa $pb))
-  | _, _ => pure .none
+  | some pα => do
+    assumeInstancesCommute
+    let ra ← catchNone <| core zα pα a goal
+    -- If `a < 0`, then we do not need to look at `b`.
+    let fromA : Strictness zα e pα := combineAll (pα? := some pα) [
+      match ra.toNegative with | some pa => .negative q(min_lt_of_left_lt $pa) | _ => .none,
+      match ra.toNonpos with | some pa => .nonpositive q(min_le_of_left_le $pa) | _ => .none]
+    orElse fromA do
+      let rb ← catchNone <| core zα pα b goal
+      pure <| combineAll (e := e) (pα? := some pα) [
+        match rb.toNegative with | some pb => .negative q(min_lt_of_right_lt $pb) | _ => .none,
+        match ra.toPositive, rb.toPositive with
+        | some pa, some pb => .positive q(lt_min $pa $pb)
+        | _, _ => .none,
+        match rb.toNonpos with | some pb => .nonpositive q(min_le_of_right_le $pb) | _ => .none,
+        match ra.toNonneg, rb.toNonneg with
+        | some pa, some pb => .nonnegative q(le_min $pa $pb)
+        | _, _ => .none,
+        match ra.toNonzero, rb.toNonzero with
+        | some pa, some pb => .nonzero q(min_ne $pa $pb)
+        | _, _ => .none]
 
-/-- Extension for the `max` operator. The `max` of two numbers is nonnegative if at least one
-is nonnegative, strictly positive if at least one is positive, and nonzero if both are nonzero. -/
+/-- Extension for the `max` operator. The `max` of two numbers is nonnegative (resp. positive) if at
+least one is nonnegative (resp. positive), and negative (resp. nonpositive, nonzero) if both are
+negative (resp. nonpositive, nonzero). -/
 @[positivity max _ _] def evalMax : PositivityExt where eval {u α} zα pα? e := do
   let .app (.app (f : Q($α → $α → $α)) (a : Q($α))) (b : Q($α)) ← whnf e | throwError "not max"
   let _e_eq : $e =Q $f $a $b := ⟨⟩
   let _a ← synthInstanceQ q(LinearOrder $α)
   let ⟨_f_eq⟩ ← withNewMCtxDepth <| assertDefEqQ q($f) q(max)
-  let result : Strictness zα e pα? ← catchNone do
-    let ra ← core zα pα? a
-    match (dependent := true) ra with
-    | .positive pa =>
-      assumeInstancesCommute
-      pure (.positive q(lt_max_of_lt_left $pa))
-    | .nonnegative pa =>
-      assumeInstancesCommute
-      pure (.nonnegative q(le_max_of_le_left $pa))
-    -- If `a ≠ 0`, we might prove `max a b ≠ 0` if `b ≠ 0` but we don't want to evaluate
-    -- `b` before having ruled out `0 < a`, for performance. So we do that in the second branch
-    -- of the `orElse'`.
-    | _ => pure .none
-  orElse result do
-    let rb ← core zα pα? b
-    match (dependent := true) rb with
-    | .positive pb =>
-      assumeInstancesCommute
-      pure (.positive q(lt_max_of_lt_right $pb))
-    | .nonnegative pb =>
-      assumeInstancesCommute
-      pure (.nonnegative q(le_max_of_le_right $pb))
-    | .nonzero pb => do
-      match ← core zα pα? a with
-      | .nonzero pa => pure (.nonzero q(max_ne $pa $pb))
-      | _ => pure .none
-    | _ => pure .none
+  let goal ← getGoal
+  id <| match pα? with
+  | none => do
+    let some pa := (← core zα none a).toNonzero | pure .none
+    let some pb := (← core zα none b).toNonzero | pure .none
+    pure (.nonzero q(max_ne $pa $pb))
+  | some pα => do
+    assumeInstancesCommute
+    let ra ← catchNone <| core zα pα a goal
+    -- If `0 < a`, then we do not need to look at `b`.
+    let fromA : Strictness zα e pα := combineAll (pα? := some pα) [
+      match ra.toPositive with | some pa => .positive q(lt_max_of_lt_left $pa) | _ => .none,
+      match ra.toNonneg with | some pa => .nonnegative q(le_max_of_le_left $pa) | _ => .none]
+    orElse fromA do
+      let rb ← catchNone <| core zα pα b goal
+      pure <| combineAll (e := e) (pα? := some pα) [
+        match rb.toPositive with | some pb => .positive q(lt_max_of_lt_right $pb) | _ => .none,
+        match ra.toNegative, rb.toNegative with
+        | some pa, some pb => .negative q(max_lt $pa $pb)
+        | _, _ => .none,
+        match rb.toNonneg with | some pb => .nonnegative q(le_max_of_le_right $pb) | _ => .none,
+        match ra.toNonpos, rb.toNonpos with
+        | some pa, some pb => .nonpositive q(max_le $pa $pb)
+        | _, _ => .none,
+        match ra.toNonzero, rb.toNonzero with
+        | some pa, some pb => .nonzero q(max_ne $pa $pb)
+        | _, _ => .none]
 
 /-- The `positivity` extension which identifies expressions of the form `a + b`,
-such that `positivity` successfully recognises both `a` and `b`. -/
+such that `positivity` successfully recognises both `a` and `b`.
+
+If the goal is `0 < a + b`, then it first asks whether `0 < a`. If so, then it only needs to know
+that `0 ≤ b`, otherwise it asks whether `0 < b`. -/
 @[positivity _ + _] def evalAdd : PositivityExt where eval {u α} zα pα? e :=
   match pα? with | none => pure .none | some pα => do
   let .app (.app (f : Q($α → $α → $α)) (a : Q($α))) (b : Q($α)) ← whnf e | throwError "not +"
@@ -163,7 +198,17 @@ such that `positivity` successfully recognises both `a` and `b`. -/
   let _a ← synthInstanceQ q(AddZeroClass $α)
   assumeInstancesCommute
   let ⟨_f_eq⟩ ← withNewMCtxDepth <| assertDefEqQ q($f) q(HAdd.hAdd)
-  let ra ← core zα pα a; let rb ← core zα pα b
+  let goal ← getGoal
+  let ra ← core zα pα a (if goal == .nonzero then .unknown else goal)
+  -- What we need to know about `b`, given what we know about `a`.
+  let goalB : Goal := match ra with
+    | .positive _ => .nonnegative
+    | .nonnegative _ => if goal == .nonnegative then .nonnegative else .positive
+    | .negative _ => .nonpositive
+    | .nonpositive _ => if goal == .nonpositive then .nonpositive else .negative
+    | _ => .unknown
+  if goalB == .unknown then failure
+  let rb ← core zα pα b goalB
   match ra, rb with
   | .positive pa, .positive pb =>
     let _a ← synthInstanceQ q(AddLeftMono $α)
@@ -177,11 +222,66 @@ such that `positivity` successfully recognises both `a` and `b`. -/
   | .nonnegative pa, .nonnegative pb =>
     let _a ← synthInstanceQ q(AddLeftMono $α)
     pure (.nonnegative q(add_nonneg $pa $pb))
+  | .negative pa, .negative pb =>
+    let _a ← synthInstanceQ q(AddLeftStrictMono $α)
+    pure (.negative q(add_neg $pa $pb))
+  | .negative pa, .nonpositive pb =>
+    let _a ← synthInstanceQ q(AddLeftMono $α)
+    pure (.negative q(add_neg_of_neg_of_nonpos $pa $pb))
+  | .nonpositive pa, .negative pb =>
+    let _a ← synthInstanceQ q(AddLeftStrictMono $α)
+    pure (.negative q(add_neg_of_nonpos_of_neg $pa $pb))
+  | .nonpositive pa, .nonpositive pb =>
+    let _a ← synthInstanceQ q(AddLeftMono $α)
+    pure (.nonpositive q(add_nonpos $pa $pb))
   | _, _ => failure
 
+section neg
+variable [AddCommGroup α] [PartialOrder α] [IsOrderedAddMonoid α] {a b : α}
+
+lemma sub_pos_of_pos_of_nonpos (ha : 0 < a) (hb : b ≤ 0) : 0 < a - b :=
+  sub_pos.2 (hb.trans_lt ha)
+lemma sub_pos_of_nonneg_of_neg (ha : 0 ≤ a) (hb : b < 0) : 0 < a - b :=
+  sub_pos.2 (hb.trans_le ha)
+lemma sub_nonneg_of_nonneg_of_nonpos (ha : 0 ≤ a) (hb : b ≤ 0) : 0 ≤ a - b :=
+  sub_nonneg.2 (hb.trans ha)
+lemma sub_neg_of_neg_of_nonneg (ha : a < 0) (hb : 0 ≤ b) : a - b < 0 :=
+  sub_neg.2 (ha.trans_le hb)
+lemma sub_neg_of_nonpos_of_pos (ha : a ≤ 0) (hb : 0 < b) : a - b < 0 :=
+  sub_neg.2 (ha.trans_lt hb)
+lemma sub_nonpos_of_nonpos_of_nonneg (ha : a ≤ 0) (hb : 0 ≤ b) : a - b ≤ 0 :=
+  sub_nonpos.2 (ha.trans hb)
+
+end neg
+
+/-- The `positivity` extension which identifies expressions of the form `-a`. -/
+@[positivity -_] def evalNeg : PositivityExt where eval {u α} zα pα? e := do
+  let .app (f : Q($α → $α)) (a : Q($α)) ← whnf e | throwError "not -"
+  let _e_eq : $e =Q $f $a := ⟨⟩
+  id <| match pα? with
+  | none => do
+    let _a ← synthInstanceQ q(SubtractionMonoid $α)
+    let ⟨_f_eq⟩ ← withNewMCtxDepth <| assertDefEqQ q($f) q(Neg.neg)
+    let some pa := (← core zα none a).toNonzero | pure .none
+    assumeInstancesCommute
+    pure (.nonzero q(neg_ne_zero.mpr $pa))
+  | some pα => do
+    let _a ← synthInstanceQ q(AddCommGroup $α)
+    let _a ← synthInstanceQ q(IsOrderedAddMonoid $α)
+    let ⟨_f_eq⟩ ← withNewMCtxDepth <| assertDefEqQ q($f) q(Neg.neg)
+    assumeInstancesCommute
+    match ← core zα pα a (← getGoal).neg with
+    | .positive pa => pure (.negative q(neg_neg_of_pos $pa))
+    | .nonnegative pa => pure (.nonpositive q(neg_nonpos_of_nonneg $pa))
+    | .negative pa => pure (.positive q(neg_pos_of_neg $pa))
+    | .nonpositive pa => pure (.nonnegative q(neg_nonneg_of_nonpos $pa))
+    | .nonzero pa => pure (.nonzero q(neg_ne_zero.mpr $pa))
+    | .none => pure .none
+
 /-- The `positivity` extension which identifies expressions of the form `a - b`,
-such that there is a local hypothesis `b < a`, `b ≤ a`, `a ≠ b` or `b ≠ a`. -/
-@[positivity _ - _] def evalSub : PositivityExt where eval {u α} _zα pα? e := do
+such that there is a local hypothesis `b < a`, `b ≤ a`, `a ≠ b` or `b ≠ a`, or such that
+`positivity` can determine the signs of `a` and `b`, e.g. `0 < a` and `b ≤ 0`. -/
+@[positivity _ - _] def evalSub : PositivityExt where eval {u α} zα pα? e := do
   let .app (.app (f : Q($α → $α → $α)) (a : Q($α))) (b : Q($α)) ← whnf e | throwError "not -"
   let _e_eq : $e =Q $f $a $b := ⟨⟩
   let _a ← synthInstanceQ q(AddGroup $α)
@@ -200,18 +300,27 @@ such that there is a local hypothesis `b < a`, `b ≤ a`, `a ≠ b` or `b ≠ a`
           | ~q(@LE.le.{u} $β $le $lo $hi) =>
             let .defEq (_ : $α =Q $β) ← isDefEqQ α β | return .none
             let .defEq _ ← withImplicit <| isDefEqQ q($le) q(($pα).toLE) | return .none
-            let .defEq (_ : $a =Q $hi) ← isDefEqQ a hi | return .none
-            let .defEq (_ : $b =Q $lo) ← isDefEqQ b lo | return .none
+            if let .defEq (_ : $a =Q $hi) ← isDefEqQ a hi then
+              let .defEq (_ : $b =Q $lo) ← isDefEqQ b lo | return .none
+              let _ ← synthInstanceQ q(AddRightMono $α)
+              return .nonnegative q(sub_nonneg_of_le $p)
+            let .defEq (_ : $a =Q $lo) ← isDefEqQ a lo | return .none
+            let .defEq (_ : $b =Q $hi) ← isDefEqQ b hi | return .none
             let _ ← synthInstanceQ q(AddRightMono $α)
-            return .nonnegative q(sub_nonneg_of_le $p)
+            return .nonpositive q(sub_nonpos_of_le $p)
           | ~q(@LT.lt.{u} $β $lt $lo $hi) =>
             let .defEq (_ : $α =Q $β) ← isDefEqQ α β | return .none
             let .defEq _ ← withImplicit <| isDefEqQ q($lt) q(($pα).toLT) | return .none
-            let .defEq (_ : $a =Q $hi) ← isDefEqQ a hi | return .none
-            let .defEq (_ : $b =Q $lo) ← isDefEqQ b lo | return .none
+            if let .defEq (_ : $a =Q $hi) ← isDefEqQ a hi then
+              let .defEq (_ : $b =Q $lo) ← isDefEqQ b lo | return .none
+              let _i ← synthInstanceQ q(AddRightStrictMono $α)
+              assumeInstancesCommute
+              return .positive (q(sub_pos_of_lt $p):)
+            let .defEq (_ : $a =Q $lo) ← isDefEqQ a lo | return .none
+            let .defEq (_ : $b =Q $hi) ← isDefEqQ b hi | return .none
             let _i ← synthInstanceQ q(AddRightStrictMono $α)
             assumeInstancesCommute
-            return .positive (q(sub_pos_of_lt $p):)
+            return .negative (q(sub_neg_of_lt $p):)
           | ~q(@Ne.{u + 1} $β $lhs $rhs) =>
             let .defEq (_ : $α =Q $β) ← isDefEqQ α β | return .none
             if let .defEq (_ : $a =Q $lhs) ← isDefEqQ a lhs then
@@ -222,7 +331,40 @@ such that there is a local hypothesis `b < a`, `b ≤ a`, `a ≠ b` or `b ≠ a`
               return .nonzero (q(sub_ne_zero_of_ne ($p).symm):)
             return .none
           | _ => return .none
-    return result
+    -- Otherwise, look at the signs of `a` and `b`.
+    orElse result do
+      let _a ← synthInstanceQ q(AddCommGroup $α)
+      let _a ← synthInstanceQ q(IsOrderedAddMonoid $α)
+      assumeInstancesCommute
+      let goal ← getGoal
+      let ra ← core zα pα a (if goal == .nonzero then .unknown else goal)
+      let goalB : Goal := match ra with
+        | .positive _ => .nonpositive
+        | .nonnegative _ => if goal == .nonnegative then .nonpositive else .negative
+        | .negative _ => .nonnegative
+        | .nonpositive _ => if goal == .nonpositive then .nonnegative else .positive
+        | _ => .unknown
+      if goalB == .unknown then failure
+      let rb ← core zα pα b goalB
+      pure <| combineAll (e := e) (pα? := some pα) [
+        match ra.toPositive, rb.toNonpos with
+        | some pa, some pb => .positive q(sub_pos_of_pos_of_nonpos $pa $pb)
+        | _, _ => .none,
+        match ra.toNonneg, rb.toNegative with
+        | some pa, some pb => .positive q(sub_pos_of_nonneg_of_neg $pa $pb)
+        | _, _ => .none,
+        match ra.toNegative, rb.toNonneg with
+        | some pa, some pb => .negative q(sub_neg_of_neg_of_nonneg $pa $pb)
+        | _, _ => .none,
+        match ra.toNonpos, rb.toPositive with
+        | some pa, some pb => .negative q(sub_neg_of_nonpos_of_pos $pa $pb)
+        | _, _ => .none,
+        match ra.toNonneg, rb.toNonpos with
+        | some pa, some pb => .nonnegative q(sub_nonneg_of_nonneg_of_nonpos $pa $pb)
+        | _, _ => .none,
+        match ra.toNonpos, rb.toNonneg with
+        | some pa, some pb => .nonpositive q(sub_nonpos_of_nonpos_of_nonneg $pa $pb)
+        | _, _ => .none]
   | none => do
     let mut result := .none
     for decl in ← getLCtx do
@@ -250,35 +392,68 @@ such that `positivity` successfully recognises both `a` and `b`. -/
   let _e_eq : $e =Q $f $a $b := ⟨⟩
   let _a ← synthInstanceQ q(Mul $α)
   let ⟨_f_eq⟩ ← withNewMCtxDepth <| assertDefEqQ q($f) q(HMul.hMul)
-  let ra ← core zα pα? a; let rb ← core zα pα? b
+  let goal ← getGoal
+  let ra ← core zα pα? a goal.mulLeft
+  let rb ← core zα pα? b (goal.mulRight ra)
   let tryProveNonzero (pα? : Option Q(PartialOrder $α))
       (pa? : Option Q($a ≠ 0)) (pb? : Option Q($b ≠ 0)) : MetaM (Strictness zα e pα?) := do
     let pa ← liftOption pa?
     let pb ← liftOption pb?
     let _a ← synthInstanceQ q(NoZeroDivisors $α)
     pure (.nonzero q(mul_ne_zero $pa $pb))
-  let tryProveNonneg (pα : Q(PartialOrder $α)) (pa? : Option Q(0 ≤ $a)) (pb? : Option Q(0 ≤ $b)) :
-      MetaM (Strictness zα e pα) := do
-    let pa ← liftOption pa?
-    let pb ← liftOption pb?
-    let _a ← synthInstanceQ q(MulZeroClass $α)
-    let _a ← synthInstanceQ q(PosMulMono $α)
-    assumeInstancesCommute
-    pure (.nonnegative q(mul_nonneg $pa $pb))
-  let tryProvePositive (pα : Q(PartialOrder $α)) (pa? : Option Q(0 < $a)) (pb? : Option Q(0 < $b)) :
-      MetaM (Strictness zα e pα) := do
-    let pa ← liftOption pa?
-    let pb ← liftOption pb?
-    let _a ← synthInstanceQ q(MulZeroClass $α)
-    let _a ← synthInstanceQ q(PosMulStrictMono $α)
-    assumeInstancesCommute
-    pure (.positive q(mul_pos $pa $pb))
   id <|
   match pα? with
   | some pα => do
+    let _mzα ← synthInstanceQ q(MulZeroClass $α)
+    assumeInstancesCommute
     let mut result : Strictness zα e (some pα) := .none
-    result ← orElse result (tryProvePositive pα ra.toPositive rb.toPositive)
-    result ← orElse result (tryProveNonneg pα ra.toNonneg rb.toNonneg)
+    -- `0 < a * b`
+    result ← orElse result do
+      let pa ← liftOption ra.toPositive; let pb ← liftOption rb.toPositive
+      let _a ← synthInstanceQ q(PosMulStrictMono $α)
+      pure (.positive q(mul_pos $pa $pb))
+    result ← orElse result do
+      let pa ← liftOption ra.toNegative; let pb ← liftOption rb.toNegative
+      let _a ← synthInstanceQ q(Semiring $α)
+      let _a ← synthInstanceQ q(ExistsAddOfLE $α)
+      let _a ← synthInstanceQ q(MulPosStrictMono $α)
+      let _a ← synthInstanceQ q(AddRightStrictMono $α)
+      let _a ← synthInstanceQ q(AddRightReflectLT $α)
+      assumeInstancesCommute
+      pure (.positive q(mul_pos_of_neg_of_neg $pa $pb))
+    -- `a * b < 0`
+    result ← orElse result do
+      let pa ← liftOption ra.toPositive; let pb ← liftOption rb.toNegative
+      let _a ← synthInstanceQ q(PosMulStrictMono $α)
+      pure (.negative q(mul_neg_of_pos_of_neg $pa $pb))
+    result ← orElse result do
+      let pa ← liftOption ra.toNegative; let pb ← liftOption rb.toPositive
+      let _a ← synthInstanceQ q(MulPosStrictMono $α)
+      pure (.negative q(mul_neg_of_neg_of_pos $pa $pb))
+    -- `0 ≤ a * b`
+    result ← orElse result do
+      let pa ← liftOption ra.toNonneg; let pb ← liftOption rb.toNonneg
+      let _a ← synthInstanceQ q(PosMulMono $α)
+      pure (.nonnegative q(mul_nonneg $pa $pb))
+    result ← orElse result do
+      let pa ← liftOption ra.toNonpos; let pb ← liftOption rb.toNonpos
+      let _a ← synthInstanceQ q(Semiring $α)
+      let _a ← synthInstanceQ q(ExistsAddOfLE $α)
+      let _a ← synthInstanceQ q(MulPosMono $α)
+      let _a ← synthInstanceQ q(AddRightMono $α)
+      let _a ← synthInstanceQ q(AddRightReflectLE $α)
+      assumeInstancesCommute
+      pure (.nonnegative q(mul_nonneg_of_nonpos_of_nonpos $pa $pb))
+    -- `a * b ≤ 0`
+    result ← orElse result do
+      let pa ← liftOption ra.toNonneg; let pb ← liftOption rb.toNonpos
+      let _a ← synthInstanceQ q(PosMulMono $α)
+      pure (.nonpositive q(mul_nonpos_of_nonneg_of_nonpos $pa $pb))
+    result ← orElse result do
+      let pa ← liftOption ra.toNonpos; let pb ← liftOption rb.toNonneg
+      let _a ← synthInstanceQ q(MulPosMono $α)
+      pure (.nonpositive q(mul_nonpos_of_nonpos_of_nonneg $pa $pb))
+    -- `a * b ≠ 0`
     result ← orElse result (tryProveNonzero pα ra.toNonzero rb.toNonzero)
     return result
   | none =>
@@ -404,7 +579,44 @@ meta def evalPow : PositivityExt where eval {u α} zα pα? e := do
           let sα ← synthInstanceQ q(Semiring $α)
           let oα ← synthInstanceQ q(IsOrderedRing $α)
           ofNonzero q($pa) q($sα) q($oα)
+      | .negative pa =>
+        -- If `n` is odd, then `a ^ n < 0`. Otherwise, `a ^ n ≠ 0`, and if `n` is even, then this
+        -- combines with `0 ≤ a ^ n` from above.
+        let r ← catchNone do
+          let some n := oddLit? b | failure
+          let _a ← synthInstanceQ q(Semiring $α)
+          let _a ← synthInstanceQ q(LinearOrder $α)
+          let _a ← synthInstanceQ q(IsStrictOrderedRing $α)
+          let _a ← synthInstanceQ q(ExistsAddOfLE $α)
+          assumeInstancesCommute
+          have m : Q(ℕ) := mkRawNatLit (n / 2)
+          haveI' : $b =Q 2 * $m + 1 := ⟨⟩
+          haveI' : $e =Q $a ^ $b := ⟨⟩
+          pure (.negative q((odd_two_mul_add_one $m).pow_neg $pa))
+        orElse r do
+          let sα ← synthInstanceQ q(Semiring $α)
+          let oα ← synthInstanceQ q(IsOrderedRing $α)
+          ofNonzero q(ne_of_lt $pa) q($sα) q($oα)
+      | .nonpositive pa =>
+        let some n := oddLit? b | pure .none
+        let _a ← synthInstanceQ q(Semiring $α)
+        let _a ← synthInstanceQ q(LinearOrder $α)
+        let _a ← synthInstanceQ q(IsStrictOrderedRing $α)
+        let _a ← synthInstanceQ q(ExistsAddOfLE $α)
+        assumeInstancesCommute
+        have m : Q(ℕ) := mkRawNatLit (n / 2)
+        haveI' : $b =Q 2 * $m + 1 := ⟨⟩
+        haveI' : $e =Q $a ^ $b := ⟨⟩
+        pure (.nonpositive q((odd_two_mul_add_one $m).pow_nonpos $pa))
       | .none => pure .none
+where
+  /-- If `b` is an odd numeral `n`, return `n`. -/
+  oddLit? (b : Expr) : Option ℕ := do
+    let b' := b.consumeMData
+    guard (b'.isAppOfArity ``OfNat.ofNat 3)
+    let n ← (b'.getRevArg! 1).rawNatLit?
+    guard (n % 2 = 1)
+    return n
 
 theorem abs_pos_of_ne_zero {α : Type*} [AddGroup α] [LinearOrder α]
     [AddLeftMono α] {a : α} : a ≠ 0 → 0 < |a| := abs_pos.mpr
@@ -421,6 +633,9 @@ meta def evalAbs : PositivityExt where eval {_u} (α zα pα?) (e : Q($α)) :=
       pure (.positive (pα := pα') pa')
     | .nonzero pa =>
       let pa' ← mkAppM ``abs_pos_of_ne_zero #[pa]
+      pure (.positive (pα := pα') pa')
+    | .negative pa =>
+      let pa' ← mkAppM ``abs_pos_of_neg #[pa]
       pure (.positive (pα := pα') pa')
     | _ => throwError "goto catch"
   catch _ => do
@@ -450,6 +665,10 @@ meta def evalNatAbs : PositivityExt where eval {u α} _zα pα? e :=
       pure (.positive q(Int.natAbs_pos.mpr $pa))
     | .nonnegative _pa =>
       pure .none
+    | .negative pa =>
+      pure (.positive q(Int.natAbs_pos.mpr (ne_of_lt $pa)))
+    | .nonpositive _pa =>
+      pure .none
     | .none =>
       pure .none
   | _, _, _ => throwError "not Int.natAbs"
@@ -472,6 +691,8 @@ meta def evalNatCast : PositivityExt where eval {u α} _zα pα? e := do
     let (_i2 : Q(AddLeftMono $α)) ← synthInstanceQ q(AddLeftMono $α)
     let (_i3 : Q(ZeroLEOneClass $α)) ← synthInstanceQ q(ZeroLEOneClass $α)
     assumeInstancesCommute
+    -- `0 ≤ (a : α)` holds for any `a`. If this is all we need, then we do not look at `a`.
+    if (← getGoal) == .nonnegative then return .nonnegative q(Nat.cast_nonneg' _)
     match ← core zα' pα' a with
     | .positive pa =>
       try
@@ -489,7 +710,7 @@ meta def evalIntCast : PositivityExt where eval {u α} _zα pα? e := do
   let ~q(@Int.cast _ (_) ($a : ℤ)) := e | throwError "not Int.cast"
   let zα' : Q(Zero Int) := q(inferInstance)
   let pα' : Q(PartialOrder Int) := q(inferInstance)
-  let ra ← core zα' pα' a
+  let ra ← core zα' pα' a (← getGoal)
   match (dependent := true) ra, pα? with
   | .positive pa, some _ =>
     let _rα ← synthInstanceQ q(Ring $α)
@@ -503,6 +724,18 @@ meta def evalIntCast : PositivityExt where eval {u α} _zα pα? e := do
     let _nt ← synthInstanceQ q(Nontrivial $α)
     assumeInstancesCommute
     pure (.nonnegative q(Int.cast_nonneg $pa))
+  | .negative pa, some _ =>
+    let _rα ← synthInstanceQ q(Ring $α)
+    let _oα ← synthInstanceQ q(IsOrderedRing $α)
+    let _nt ← synthInstanceQ q(Nontrivial $α)
+    assumeInstancesCommute
+    pure (.negative q(Int.cast_lt_zero.mpr $pa))
+  | .nonpositive pa, some _ =>
+    let _rα ← synthInstanceQ q(Ring $α)
+    let _oα ← synthInstanceQ q(IsOrderedRing $α)
+    let _nt ← synthInstanceQ q(Nontrivial $α)
+    assumeInstancesCommute
+    pure (.nonpositive q(Int.cast_nonpos.mpr $pa))
   | _, _ =>
     let some pa := ra.toNonzero | pure .none
     let _oα ← synthInstanceQ q(AddGroupWithOne $α)
@@ -684,6 +917,8 @@ meta def evalRatNum : PositivityExt where eval {u α} _ pα? e :=
     | .nonnegative pa =>
       pure <| .nonnegative q(num_nonneg_of_nonneg $pa)
     | .nonzero pa => pure <| .nonzero q(num_ne_zero_of_ne_zero $pa)
+    | .negative pa => pure <| .negative q(Rat.num_neg.mpr $pa)
+    | .nonpositive pa => pure <| .nonpositive q(Rat.num_nonpos.mpr $pa)
     | .none => pure .none
   | _, _ => throwError "not Rat.num"
 
@@ -734,6 +969,14 @@ meta def evalMap : PositivityExt where eval {_ β} _ pβ? e :=
     | throwError "not ↑f · where f is of NonnegHomClass"
   let pa ← mkAppOptM ``apply_nonneg #[none, none, β, none, none, none, none, f, a]
   pure (.nonnegative pa)
+
+/-! ### Lemmas reducing other goals to `positivity` goals -/
+
+attribute [positivity_reduce] Nat.one_le_iff_ne_zero
+
+theorem int_one_le_of_pos {a : ℤ} (ha : 0 < a) : 1 ≤ a := Int.add_one_le_iff.2 ha
+
+attribute [positivity_reduce] int_one_le_of_pos
 
 end Positivity
 

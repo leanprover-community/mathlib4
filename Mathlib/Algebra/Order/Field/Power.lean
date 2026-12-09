@@ -190,6 +190,8 @@ meta def evalZPow : PositivityExt where eval {u α} zα pα? e := do
         ofNonneg pa (← synthInstanceQ (_ : Q(Type u)))
                     (← synthInstanceQ (_ : Q(Type u))) (← synthInstanceQ (_ : Q(Prop)))
       | .nonzero pa => ofNonzero pa (← synthInstanceQ (_ : Q(Type u)))
+      | .negative pa => ofNonzero q(ne_of_lt $pa) (← synthInstanceQ (_ : Q(Type u)))
+      | .nonpositive _ => pure .none
       | .none => pure .none
 
 end Mathlib.Meta.Positivity
