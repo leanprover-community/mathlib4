@@ -12,11 +12,11 @@ public import Mathlib.NumberTheory.LSeries.PrimesInAP
 
 import Mathlib.Algebra.Order.Field.GeomSum
 import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SpecialFunctions.Log.InvLog
 import Mathlib.Analysis.SpecialFunctions.Log.Sum
-import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.MeasureTheory.Function.Floor
 import Mathlib.NumberTheory.Harmonic.GammaDeriv
 import Mathlib.NumberTheory.Harmonic.ZetaAsymp
@@ -40,8 +40,8 @@ The main results are:
 
 Multiple versions are given, with various error-term precision and with `x` either `Real` or `Nat`.
 
-The two specific Mertens weights (von Mangoldt and prime) are constructed in
-`Mathlib.NumberTheory.Mertens.Construction`, and the classical theorems are derived in
+The two specific Mertens weights (von Mangoldt and prime) will be constructed in
+`Mathlib.NumberTheory.Mertens.Construction`, and the classical theorems will be derived in
 `Mathlib.NumberTheory.Mertens.Theorems`.
 -/
 
@@ -60,11 +60,11 @@ variable {x t : ℝ}
 private lemma inv_div_log_sq_nonneg (ht : t ∈ Set.Ioi x) (hx : 1 < x) : 0 ≤ t⁻¹ / (log t)^2 := by
   positivity [(by grind : 0 < t)]
 
-private lemma integrable_const_div_mul_log_sq (C : ℝ) (hx : 2 ≤ x) :
+private lemma integrableOn_inv_div_log_sq_mul_const (C : ℝ) (hx : 2 ≤ x) :
     IntegrableOn (fun t ↦ (t⁻¹ / (log t)^2) * C) (.Ioi x) volume :=
   (integrableOn_inv_div_log_sq_Ioi (by linarith)).mul_const _
 
-private lemma integ_div_mul_log_sq (C : ℝ) (hx : 2 ≤ x) :
+private lemma integral_inv_div_log_sq_mul_const (C : ℝ) (hx : 2 ≤ x) :
     ∫ t in .Ioi x, (t⁻¹ / (log t)^2) * C = C / log x := by
   rw [MeasureTheory.integral_mul_const, integral_inv_div_log_sq_Ioi (by linarith)]
   field
@@ -75,20 +75,22 @@ at `0` and `1`, and does not grow faster than `log n / n`.
 -/
 structure Weight where
   /-- The underlying function -/
-  f : ℕ → ℝ
-  map_zero' : f 0 = 0
-  map_one' : f 1 = 0
+  toFun : ℕ → ℝ
+  map_zero' : toFun 0 = 0
+  map_one' : toFun 1 = 0
   /-- The lower bound for the first Mertens error. -/
   lowerBound : ℝ
   /-- The upper bound for the first Mertens error. -/
   upperBound : ℝ
-  le_first' : ∀ x ≥ 1, lowerBound ≤ ∑ n ∈ Ioc 0 ⌊x⌋₊, f n - log x
-  first_le' : ∀ x ≥ 1, ∑ n ∈ Ioc 0 ⌊x⌋₊, f n - log x ≤ upperBound
+  le_first' : ∀ x ≥ 1, lowerBound ≤ ∑ n ∈ Ioc 0 ⌊x⌋₊, toFun n - log x
+  first_le' : ∀ x ≥ 1, ∑ n ∈ Ioc 0 ⌊x⌋₊, toFun n - log x ≤ upperBound
   /-- A constant for the pointwise bound on the function -/
   C₀ : ℝ
-  f_bound (n : ℕ) : |f n| ≤ C₀ * log n / n
+  f_bound (n : ℕ) : |toFun n| ≤ C₀ * log n / n
 
-noncomputable instance instCoefn : CoeFun Weight (fun _ ↦ ℕ → ℝ) where coe (w: Weight) := w.f
+attribute [coe] Weight.toFun
+
+noncomputable instance : CoeFun Weight (fun _ ↦ ℕ → ℝ) where coe (w : Weight) := w.toFun
 
 namespace Weight
 
@@ -116,9 +118,9 @@ lemma first_le (ht : t ≥ 1) : f.E₁ t ≤ f.upperBound := f.first_le' t ht
 
 lemma apply_bound : |f n| ≤ f.C₀ * log n / n := f.f_bound n
 
-lemma hi_nonneg : 0 ≤ f.upperBound := by simpa using f.first_le' 1 (by rfl)
+lemma upperBound_nonneg : 0 ≤ f.upperBound := by simpa using f.first_le' 1 (by rfl)
 
-lemma lo_nonpos : f.lowerBound ≤ 0 := by simpa using f.le_first' 1 (by rfl)
+lemma lowerBound_nonpos : f.lowerBound ≤ 0 := by simpa using f.le_first' 1 (by rfl)
 
 lemma C₀_nonneg : 0 ≤ f.C₀ := by
   refine le_of_mul_le_mul_of_pos_right ?_ (by positivity : 0 < log (2 : ℕ) / (2 : ℕ))
@@ -131,9 +133,9 @@ noncomputable def C₁ := max (-f.lowerBound) f.upperBound
 /-- An absolute value bound (after dividing by `log x`) for the second Mertens error. -/
 noncomputable def C₂ := f.upperBound - f.lowerBound
 
-lemma C₁_nonneg : 0 ≤ f.C₁ := by simp [C₁, hi_nonneg, lo_nonpos]
+lemma C₁_nonneg : 0 ≤ f.C₁ := by simp [C₁, upperBound_nonneg, lowerBound_nonpos]
 
-lemma C₂_nonneg : 0 ≤ f.C₂ := by grind [C₂, hi_nonneg, lo_nonpos]
+lemma C₂_nonneg : 0 ≤ f.C₂ := by grind [C₂, upperBound_nonneg, lowerBound_nonpos]
 
 /-- The abstract Mertens first theorem. -/
 theorem E₁_bound {x : ℝ} (hx : 1 ≤ x) : |f.E₁ x| ≤ f.C₁ := by
@@ -156,11 +158,11 @@ theorem sum_sub_log_bounded_nat : (fun N ↦ ∑ n ∈ Ioc 0 N, f n - log N)
     =O[atTop] fun _ ↦ (1 : ℝ) := by
   simpa [Function.comp_def] using f.sum_sub_log_bounded.comp_tendsto tendsto_natCast_atTop_atTop
 
-theorem sum_asymp : (∑ n ∈ Ioc 0 ⌊·⌋₊, f n) ~[atTop] log :=
+theorem sum_isEquivalent_log : (∑ n ∈ Ioc 0 ⌊·⌋₊, f n) ~[atTop] log :=
   f.sum_sub_log_bounded.trans_isLittleO (isLittleO_const_log_atTop)|>.isEquivalent
 
-theorem sum_asymp_nat : (∑ n ∈ Ioc 0 ·, f n) ~[atTop] (log ↑·) := by
-  simpa [Function.comp_def] using f.sum_asymp.comp_tendsto tendsto_natCast_atTop_atTop
+theorem sum_isEquivalent_log_nat : (∑ n ∈ Ioc 0 ·, f n) ~[atTop] (log ↑·) := by
+  simpa [Function.comp_def] using f.sum_isEquivalent_log.comp_tendsto tendsto_natCast_atTop_atTop
 
 /-- The Meissel--Mertens constant associated to a weight `f` is defined as
 `M = (∫ t in .Ioi 2, (t⁻¹ / (log t)^2) * E₁ t) + 1 - log (log 2)`.
@@ -171,15 +173,15 @@ noncomputable def M := (∫ t in .Ioi 2, (t⁻¹ / (log t)^2) * f.E₁ t) + 1 - 
 `E₂ x = ∑ n ∈ Ioc 0 ⌊x⌋₊, (log n)⁻¹ * f n - log (log x) - M`. -/
 noncomputable def E₂ := ∑ n ∈ Icc 0 ⌊x⌋₊, (log n)⁻¹ * f n - log (log x) - f.M
 
-lemma sum_div_log_eq' : ∑ n ∈ Icc 0 ⌊x⌋₊, (log n)⁻¹ * f n = log (log x) + f.M + f.E₂ x := by
+lemma sum_inv_log_mul_eq' : ∑ n ∈ Icc 0 ⌊x⌋₊, (log n)⁻¹ * f n = log (log x) + f.M + f.E₂ x := by
   grind [E₂]
 
-lemma sum_div_log_eq : ∑ n ∈ Ioc 0 ⌊x⌋₊, (log n)⁻¹ * f n = log (log x) + f.M + f.E₂ x := by
-  simpa [← add_sum_Ioc_eq_sum_Icc, map_zero] using f.sum_div_log_eq' x
+lemma sum_inv_log_mul_eq : ∑ n ∈ Ioc 0 ⌊x⌋₊, (log n)⁻¹ * f n = log (log x) + f.M + f.E₂ x := by
+  simpa [← add_sum_Ioc_eq_sum_Icc, map_zero] using f.sum_inv_log_mul_eq' x
 
-lemma integrable_mul_E₁ {x : ℝ} (hx : 2 ≤ x) :
+lemma integrableOn_inv_div_log_sq_mul_E₁ {x : ℝ} (hx : 2 ≤ x) :
     IntegrableOn (fun t ↦ (t⁻¹ / (log t)^2) * f.E₁ t) (.Ioi x) volume := by
-  apply Integrable.mono (integrable_const_div_mul_log_sq f.C₁ hx)
+  apply Integrable.mono (integrableOn_inv_div_log_sq_mul_const f.C₁ hx)
     (aestronglyMeasurable (by unfold E₁; fun_prop))
   filter_upwards [ae_restrict_mem (by measurability)] with t ht
   simp only [Set.mem_Ioi, norm_mul, norm_eq_abs] at ht ⊢
@@ -189,37 +191,34 @@ lemma integrable_mul_E₁ {x : ℝ} (hx : 2 ≤ x) :
 /-- Upper bound for the Meissel--Mertens constant. -/
 theorem M_le : f.M ≤ f.upperBound / log 2 + 1 - log (log 2) := by
   unfold M
-  rw [← integ_div_mul_log_sq _ (by rfl)]
-  have := f.integrable_mul_E₁ (by rfl)
+  rw [← integral_inv_div_log_sq_mul_const _ (by rfl)]
+  have := f.integrableOn_inv_div_log_sq_mul_E₁ (by rfl)
   have : NullMeasurableSet (.Ioi (2 : ℝ)) := by measurability
   gcongr with t ht
-  exacts [integrable_const_div_mul_log_sq _ (by rfl), inv_div_log_sq_nonneg ht (by norm_num),
+  exacts [integrableOn_inv_div_log_sq_mul_const _ (by rfl), inv_div_log_sq_nonneg ht (by norm_num),
   f.first_le (by grind)]
 
 /-- Lower bound for the Meissel--Mertens constant. -/
-theorem M_ge : f.lowerBound / log 2 + 1 - log (log 2) ≤ f.M := by
+theorem le_M : f.lowerBound / log 2 + 1 - log (log 2) ≤ f.M := by
   unfold M
-  rw [← integ_div_mul_log_sq _ (by rfl)]
-  have := f.integrable_mul_E₁ (by rfl)
+  rw [← integral_inv_div_log_sq_mul_const _ (by rfl)]
+  have := f.integrableOn_inv_div_log_sq_mul_E₁ (by rfl)
   have : NullMeasurableSet (.Ioi (2 : ℝ)) := by measurability
   gcongr with t ht
-  exacts [integrable_const_div_mul_log_sq _ (by rfl),
+  exacts [integrableOn_inv_div_log_sq_mul_const _ (by rfl),
     inv_div_log_sq_nonneg ht (by norm_num), f.le_first (by grind)]
 
 /-- Expresses the error term `E₂` in terms of `E₁`. -/
 theorem E₂_eq {x : ℝ} (hx : 2 ≤ x) :
     f.E₂ x = (log x)⁻¹ * f.E₁ x - ∫ t in .Ioi x, (t⁻¹ / (log t)^2) * f.E₁ t := by
-  -- due to grind nested case split limitations, this proof breaks if moved
-  -- too far in to the proof.
-  -- discussion https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Strange.20.60fun_prop.60.20behavior
-  -- https://github.com/leanprover-community/mathlib4/pull/44061#discussion_r4147115463
   have hcont : ContinuousOn (fun t ↦  -t⁻¹ / log t ^ 2) (.Icc 2 x) := by
     fun_prop (disch := grind [log_ne_zero_of_pos_of_ne_one])
   have : 0 < log x := log_pos (by linarith)
   suffices ∫ t in 2..x, (t⁻¹ / (log t)^2) * f.E₁ t = ∑ n ∈ Icc 0 ⌊x⌋₊, (log n)⁻¹ * f n -
       (log x)⁻¹ * (∑ n ∈ Icc 0 ⌊x⌋₊, f n) - log (log x) + log (log 2) by
-    grind [E₂, M, integral_interval_add_Ioi (f.integrable_mul_E₁ le_rfl) (f.integrable_mul_E₁ hx),
-      f.sum_eq']
+    grind [E₂, M, f.sum_eq',
+      integral_interval_add_Ioi (f.integrableOn_inv_div_log_sq_mul_E₁ le_rfl)
+        (f.integrableOn_inv_div_log_sq_mul_E₁ hx)]
   have : ∫ t in 2..x, (t⁻¹ / (log t)^2) * ∑ n ∈ Icc 0 ⌊t⌋₊, f n =
       (∫ t in 2..x, (t⁻¹ / (log t)^2) * log t) + ∫ t in 2..x, (t⁻¹ / (log t)^2) * f.E₁ t := by
     simp only [sum_eq', mul_add]
@@ -253,22 +252,22 @@ theorem E₂_eq {x : ℝ} (hx : 2 ≤ x) :
 theorem E₂_bound {x : ℝ} (hx : 2 ≤ x) : |f.E₂ x| ≤ f.C₂ / log x := by
   have hx' : 1 < x := by linarith
   have := log_pos hx'
-  have := f.integrable_mul_E₁ hx
+  have := f.integrableOn_inv_div_log_sq_mul_E₁ hx
   have : NullMeasurableSet (.Ioi x) := by measurability
   rw [f.E₂_eq hx, abs_le, C₂]
   constructor
   · calc
       _ ≥ (log x)⁻¹ * f.lowerBound - ∫ t in .Ioi x, (t⁻¹ / (log t)^2) * f.upperBound := by
         gcongr with t ht
-        exacts [f.le_first hx'.le, integrable_const_div_mul_log_sq _ hx,
+        exacts [f.le_first hx'.le, integrableOn_inv_div_log_sq_mul_const _ hx,
           inv_div_log_sq_nonneg ht hx', f.first_le (by grind)]
-      _ = _ := by simp [integ_div_mul_log_sq _ hx, field]
+      _ = _ := by simp [integral_inv_div_log_sq_mul_const _ hx, field]
   · calc
       _ ≤ (log x)⁻¹ * f.upperBound - ∫ t in .Ioi x, (t⁻¹ / (log t)^2) * f.lowerBound := by
         gcongr with t ht
-        exacts [f.first_le hx'.le, integrable_const_div_mul_log_sq _ hx,
+        exacts [f.first_le hx'.le, integrableOn_inv_div_log_sq_mul_const _ hx,
           inv_div_log_sq_nonneg ht hx', f.le_first (by grind)]
-      _ = _ := by simp [integ_div_mul_log_sq _ hx, field]
+      _ = _ := by simp [integral_inv_div_log_sq_mul_const _ hx, field]
 
 /-- This bound is needed to establish some integrability properties of `f.E₂`. -/
 private theorem E₂_bound_weak {x : ℝ} (hx : 1 ≤ x) :
@@ -284,70 +283,112 @@ private theorem E₂_bound_weak {x : ℝ} (hx : 1 ≤ x) :
   grw [mem_Icc, le_floor_iff (by linarith), hx'] at hn
   rcases (by simp_all; omega : n = 0 ∨ n = 1) with rfl | rfl <;> simp
 
-theorem sum_div_log_sub_sub_bound {x : ℝ} (hx : 2 ≤ x) :
+theorem sum_inv_log_mul_sub_sub_bound {x : ℝ} (hx : 2 ≤ x) :
     |∑ n ∈ Ioc 0 ⌊x⌋₊, (log n)⁻¹ * f n - log (log x) - f.M| ≤ f.C₂ / log x := by
-  grw [← f.E₂_bound hx, f.sum_div_log_eq x]; grind
+  grw [← f.E₂_bound hx, f.sum_inv_log_mul_eq x]; grind
 
-theorem sum_div_log_sub_sub_bound_nat (hN : 2 ≤ N) :
+theorem sum_inv_log_mul_sub_sub_bound_nat (hN : 2 ≤ N) :
     |∑ n ∈ Ioc 0 N, (log n)⁻¹ * f n - log (log N) - f.M| ≤ f.C₂ / log N := by
-  simpa using f.sum_div_log_sub_sub_bound (mod_cast (by omega) : 2 ≤ (N : ℝ))
+  simpa using f.sum_inv_log_mul_sub_sub_bound (mod_cast (by omega) : 2 ≤ (N : ℝ))
 
-theorem sum_div_log_sub_sub_isBigO : (fun x ↦ ∑ n ∈ Ioc 0 ⌊x⌋₊, (log n)⁻¹ * f n - log (log x) - f.M)
-    =O[atTop] fun x ↦ (log x)⁻¹ := by
+theorem sum_inv_log_mul_sub_sub_isBigO :
+    (fun x ↦ ∑ n ∈ Ioc 0 ⌊x⌋₊, (log n)⁻¹ * f n - log (log x) - f.M)
+      =O[atTop] fun x ↦ (log x)⁻¹ := by
   simp only [isBigO_iff, norm_eq_abs, norm_inv, eventually_atTop]
   refine ⟨f.C₂, 2, fun x hx ↦ ?_⟩
-  convert f.sum_div_log_sub_sub_bound hx using 1
+  convert f.sum_inv_log_mul_sub_sub_bound hx using 1
   grind [abs_of_pos (log_pos (by linarith : 1 < x))]
 
-theorem sum_div_log_sub_sub_isBigO_nat : (fun (N : ℕ) ↦ ∑ n ∈ Ioc 0 N, (log n)⁻¹ * f n
+theorem sum_inv_log_mul_sub_sub_isBigO_nat : (fun (N : ℕ) ↦ ∑ n ∈ Ioc 0 N, (log n)⁻¹ * f n
     - log (log N) - f.M) =O[atTop] fun N ↦ (log N)⁻¹ := by
   simpa [Function.comp_def] using
-    f.sum_div_log_sub_sub_isBigO.comp_tendsto tendsto_natCast_atTop_atTop
+    f.sum_inv_log_mul_sub_sub_isBigO.comp_tendsto tendsto_natCast_atTop_atTop
 
-theorem sum_div_log_sub_sub_isLittleO : (fun x ↦ ∑ n ∈ Ioc 0 ⌊x⌋₊, (log n)⁻¹ * f n
+theorem sum_inv_log_mul_sub_sub_isLittleO : (fun x ↦ ∑ n ∈ Ioc 0 ⌊x⌋₊, (log n)⁻¹ * f n
     - log (log x) - f.M) =o[atTop] fun _ ↦ (1 : ℝ) :=
-  f.sum_div_log_sub_sub_isBigO.trans_isLittleO inv_log_isLittleO_one
+  f.sum_inv_log_mul_sub_sub_isBigO.trans_isLittleO inv_log_isLittleO_one
 
-theorem sum_div_log_sub_sub_isLittleO_nat : (fun (N : ℕ) ↦ ∑ n ∈ Ioc 0 N, (log n)⁻¹ * f n
+theorem sum_inv_log_mul_sub_sub_isLittleO_nat : (fun (N : ℕ) ↦ ∑ n ∈ Ioc 0 N, (log n)⁻¹ * f n
     - log (log N) - f.M) =o[atTop] fun _ ↦ (1 : ℝ) := by
   simpa [Function.comp_def] using
-    f.sum_div_log_sub_sub_isLittleO.comp_tendsto tendsto_natCast_atTop_atTop
+    f.sum_inv_log_mul_sub_sub_isLittleO.comp_tendsto tendsto_natCast_atTop_atTop
 
-theorem sum_div_log_sub_bounded : ∃ C, ∀ x ≥ 2,
+theorem sum_inv_log_mul_sub_bounded : ∃ C, ∀ x ≥ 2,
     |∑ n ∈ Ioc 0 ⌊x⌋₊, (log n)⁻¹ * f n - log (log x)| ≤ C := by
   refine ⟨ |f.M| + f.C₂ / log 2, fun x hx ↦ ?_ ⟩
   have := f.C₂_nonneg
-  grw [← hx, ← f.sum_div_log_sub_sub_bound hx, ← abs_add_le]
+  grw [← hx, ← f.sum_inv_log_mul_sub_sub_bound hx, ← abs_add_le]
   simp [field]
 
-theorem sum_div_log_sub_bounded_nat : ∃ C, ∀ N : ℕ, N ≥ 2 →
+theorem sum_inv_log_mul_sub_bounded_nat : ∃ C, ∀ N : ℕ, N ≥ 2 →
     |∑ n ∈ Ioc 0 N, (log n)⁻¹ * f n - log (log N)| ≤ C := by
-  obtain ⟨ C, hC ⟩ := f.sum_div_log_sub_bounded
+  obtain ⟨ C, hC ⟩ := f.sum_inv_log_mul_sub_bounded
   exact ⟨ C, fun N hN ↦ by simpa using hC N (mod_cast hN) ⟩
 
-theorem sum_div_log_sub_isBigO : (fun x ↦ ∑ n ∈ Ioc 0 ⌊x⌋₊, (log n)⁻¹ * f n
+theorem sum_inv_log_mul_sub_isBigO : (fun x ↦ ∑ n ∈ Ioc 0 ⌊x⌋₊, (log n)⁻¹ * f n
     - log (log x)) =O[atTop] fun _ ↦ (1 : ℝ) := by
   simp only [isBigO_iff, norm_eq_abs, norm_one, mul_one, eventually_atTop]
-  obtain ⟨ C, _ ⟩ := f.sum_div_log_sub_bounded
+  obtain ⟨ C, _ ⟩ := f.sum_inv_log_mul_sub_bounded
   use C, 2
 
-theorem sum_div_log_sub_isBigO_nat : (fun N : ℕ ↦ ∑ n ∈ Ioc 0 N, (log n)⁻¹ * f n
+theorem sum_inv_log_mul_sub_isBigO_nat : (fun N : ℕ ↦ ∑ n ∈ Ioc 0 N, (log n)⁻¹ * f n
     - log (log N)) =O[atTop] fun _ ↦ (1 : ℝ) := by
-  simpa [Function.comp_def] using f.sum_div_log_sub_isBigO.comp_tendsto tendsto_natCast_atTop_atTop
+  simpa [Function.comp_def] using
+    f.sum_inv_log_mul_sub_isBigO.comp_tendsto tendsto_natCast_atTop_atTop
 
-theorem sum_div_log_asymp : (fun x ↦ ∑ n ∈ Ioc 0 ⌊x⌋₊, (log n)⁻¹ * f n) ~[atTop]
+theorem sum_inv_log_mul_isEquivalent_log_log : (fun x ↦ ∑ n ∈ Ioc 0 ⌊x⌋₊, (log n)⁻¹ * f n) ~[atTop]
     fun x ↦ log (log x) :=
-  (f.sum_div_log_sub_isBigO.trans_isLittleO one_isLittleO_log_log).isEquivalent
+  (f.sum_inv_log_mul_sub_isBigO.trans_isLittleO one_isLittleO_log_log).isEquivalent
 
-theorem sum_div_log_asymp_nat : (fun N : ℕ ↦ ∑ n ∈ Ioc 0 N, (log n)⁻¹ * f n) ~[atTop]
-    fun N ↦ log (log N) := by
-  simpa [Function.comp_def] using f.sum_div_log_asymp.comp_tendsto tendsto_natCast_atTop_atTop
+theorem sum_inv_log_mul_isEquivalent_log_log_nat :
+    (fun N : ℕ ↦ ∑ n ∈ Ioc 0 N, (log n)⁻¹ * f n) ~[atTop] fun N ↦ log (log N) := by
+  simpa [Function.comp_def] using
+    f.sum_inv_log_mul_isEquivalent_log_log.comp_tendsto tendsto_natCast_atTop_atTop
 
 open ENNReal
 
+/-- The absolute-convergence side condition that lets `∑'` and `∫` be exchanged in
+`sum_inv_log_mul_mul_pow_eq`. -/
+private lemma tsum_lintegral_eNorm_ne_top {s : ℝ} (hs : 1 < s) :
+    ∑' i : ℕ, ∫⁻ x in .Ioi 1,
+      ‖(log i)⁻¹ * f i * (Set.Ioi (i : ℝ)).indicator (fun x ↦ (s - 1) * x ^ (-s)) x‖ₑ ≠ ⊤ := by
+  simp_rw [eNorm_mul, ne_eq, ← lt_top_iff_ne_top, eNorm_indicator_eq_indicator_eNorm]
+  calc
+    _ = ∑' (i : ℕ), .ofReal (|(log i)⁻¹| * |f i| * (↑i)^(1 - s)) := by
+      congr! with n
+      rcases eq_or_ne n 0 with rfl | hn
+      · simp
+      have : max (n : ℝ) 1 = n := mod_cast (by omega)
+      rw [lintegral_const_mul' _ _ (by finiteness), setLIntegral_indicator measurableSet_Ioi,
+        Set.Ioi_inter_Ioi, this, ← ofReal_integral_norm_eq_lintegral_eNorm]
+      · simp only [eNorm_eq_ofReal_abs, abs_inv, norm_mul, norm_eq_abs,
+        MeasureTheory.integral_const_mul]
+        rw [setIntegral_congr_fun (g := (· ^ (- s))) (by measurability),
+          integral_Ioi_rpow_of_lt (by linarith) (by positivity)]
+        · rw [← ofReal_mul, ← ofReal_mul, abs_of_nonneg (a := s - 1)]
+          <;> first | positivity | grind
+        · intro x _
+          have : 0 ≤ x := by grind
+          exact abs_of_nonneg (by positivity)
+      · apply Integrable.const_mul (integrableOn_Ioi_rpow_of_lt ..) <;> grind
+    _ ≤ ∑' (i : ℕ), ENNReal.ofReal (f.C₀ * (i : ℝ)^(-s)) := by
+      refine tsum_le_tsum fun n ↦ ofReal_le_ofReal ?_
+      rcases eq_or_ne n 0 with rfl | _
+      · simp [zero_rpow (by grind : -s ≠ 0)]
+      rcases eq_or_ne n 1 with rfl | _
+      · simp [f.C₀_nonneg]
+      have : 0 < log n := log_pos (mod_cast (by omega))
+      grw [f.apply_bound n, abs_of_nonneg (by positivity)]
+      field_simp
+      rw [mul_assoc, ← rpow_one_add'] <;> grind
+    _ < ⊤ := by
+      simp_rw [ofReal_mul f.C₀_nonneg, ENNReal.tsum_mul_left]
+      suffices ∑' (i : ℕ), ENNReal.ofReal (i ^ (-s)) < ⊤ by finiteness
+      exact (summable_nat_rpow.mpr (by linarith)).tsum_ofReal_lt_top
+
 /-- A formula for the Dirichlet series associated to Mertens' second theorem, with exact
 error term. -/
-theorem sum_div_log_mul_pow_eq {s : ℝ} (hs : 1 < s) :
+theorem sum_inv_log_mul_mul_pow_eq {s : ℝ} (hs : 1 < s) :
     ∑' n : ℕ, (log n)⁻¹ * f n * n ^ (1 - s) = - log (s - 1) - eulerMascheroniConstant + f.M
     + ∫ x in .Ioi 1, (f.E₂ (x ^ (s - 1)⁻¹)) * x ^ (-2 : ℝ) := calc
   _ = ∑' n : ℕ, ∫ x in .Ioi 1, (log n)⁻¹ * f n * (Set.Ioi ↑n).indicator
@@ -364,39 +405,7 @@ theorem sum_div_log_mul_pow_eq {s : ℝ} (hs : 1 < s) :
       (fun x ↦ ((s - 1) * x ^ (-s))) x := by
     rw [integral_tsum]
     · exact fun _ ↦ aestronglyMeasurable (by fun_prop (disch := measurability))
-    · simp_rw [enorm_mul, ne_eq, ←lt_top_iff_ne_top, enorm_indicator_eq_indicator_enorm]
-      calc
-        _ = ∑' (i : ℕ), .ofReal (|(log i)⁻¹| * |f i| * (↑i)^(1 - s)) := by
-          congr! with n
-          rcases eq_or_ne n 0 with rfl | hn
-          · simp
-          have : max (n : ℝ) 1 = n := mod_cast (by omega)
-          rw [lintegral_const_mul' _ _ (by finiteness), setLIntegral_indicator measurableSet_Ioi,
-            Set.Ioi_inter_Ioi, this, ← ofReal_integral_norm_eq_lintegral_enorm]
-          · simp only [enorm_eq_ofReal_abs, abs_inv, norm_mul, norm_eq_abs,
-            MeasureTheory.integral_const_mul]
-            rw [setIntegral_congr_fun (g := (· ^ (- s))) (by measurability),
-              integral_Ioi_rpow_of_lt (by linarith) (by positivity)]
-            · rw [← ofReal_mul, ← ofReal_mul, abs_of_nonneg (a := s - 1)]
-              <;> first | positivity | grind
-            · intro x _
-              have : 0 ≤ x := by grind
-              exact abs_of_nonneg (by positivity)
-          · apply Integrable.const_mul (integrableOn_Ioi_rpow_of_lt ..) <;> grind
-        _ ≤ ∑' (i : ℕ), ENNReal.ofReal (f.C₀ * (i : ℝ)^(-s)) := by
-          refine ENNReal.tsum_le_tsum fun n ↦ ofReal_le_ofReal ?_
-          rcases eq_or_ne n 0 with rfl | _
-          · simp [zero_rpow (by grind : -s ≠ 0)]
-          rcases eq_or_ne n 1 with rfl | _
-          · simp [f.C₀_nonneg]
-          have : 0 < log n := log_pos (mod_cast (by omega))
-          grw [f.apply_bound n, abs_of_nonneg (by positivity)]
-          field_simp
-          rw [mul_assoc, ← rpow_one_add'] <;> grind
-        _ < ⊤ := by
-          simp_rw [ofReal_mul f.C₀_nonneg, ENNReal.tsum_mul_left]
-          suffices ∑' (i : ℕ), ENNReal.ofReal (i ^ (-s)) < ⊤ by finiteness
-          exact (summable_nat_rpow.mpr (by linarith)).tsum_ofReal_lt_top
+    · exact f.tsum_lintegral_eNorm_ne_top hs
   _ = ∫ x in .Ioi 1, (∑ n ∈ Icc 0 ⌊x⌋₊, (log n)⁻¹ * f n) * ((s - 1) * x ^ (-s)) := by
     apply setIntegral_congr_ae (by measurability)
     have : ∀ᵐ (x : ℝ), ∀ n : ℕ, x ≠ n :=
@@ -409,7 +418,7 @@ theorem sum_div_log_mul_pow_eq {s : ℝ} (hs : 1 < s) :
         grind [Set.indicator, coe_Icc, le_floor_iff (by grind : 0 ≤ x)]
       _ = _ := by simp_rw [← sum_eq_tsum_indicator, ← sum_mul]; ring
   _ = (s - 1) * ∫ x in .Ioi 1, log (log x) * x ^ (-s) + f.M * x ^ (-s) + f.E₂ x * x ^ (-s) := by
-    simp_rw [sum_div_log_eq', add_mul, ← MeasureTheory.integral_const_mul]
+    simp_rw [sum_inv_log_mul_eq', add_mul, ← MeasureTheory.integral_const_mul]
     exact setIntegral_congr_fun (by measurability) (by intro; grind)
   _ = _ := by
     have h1 := integrableOn_log_log_mul_rpow hs
@@ -441,7 +450,7 @@ theorem sum_div_log_mul_pow_eq {s : ℝ} (hs : 1 < s) :
     exacts [h1, h2 f.M, h1.add (h2 f.M), ‹_›]
 
 /-- An asymptotic for the Dirichlet series associated to Mertens' second theorem. -/
-theorem sum_div_log_mul_pow_add_tendsto :
+theorem sum_inv_log_mul_mul_pow_add_tendsto :
     Tendsto (fun s ↦ ∑' n : ℕ, (log n)⁻¹ * f n * n ^ (1 - s) + log (s - 1)) (𝓝[>] 1)
     (𝓝 (f.M - eulerMascheroniConstant)) := by
   have := f.C₂_nonneg
@@ -450,7 +459,7 @@ theorem sum_div_log_mul_pow_add_tendsto :
     rw [← tendsto_sub_nhds_zero_iff]
     apply this.congr'
     filter_upwards [eventually_mem_nhdsWithin]
-    grind [sum_div_log_mul_pow_eq]
+    grind [sum_inv_log_mul_mul_pow_eq]
   apply squeeze_zero_norm (fun _ ↦ norm_integral_le_lintegral_norm _)
     ((tendsto_toReal zero_ne_top).comp _)
   convert tendsto_lintegral_filter_of_dominated_convergence (l := 𝓝[>] (1 : ℝ)) (f := 0)

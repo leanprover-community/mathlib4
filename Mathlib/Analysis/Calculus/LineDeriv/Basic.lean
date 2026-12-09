@@ -5,10 +5,11 @@ Authors: Sébastien Gouëzel
 -/
 module
 
-import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.Calculus.Deriv.Slope
+
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Calculus.Deriv.Pow
 
 /-!
 # Line derivatives
@@ -43,6 +44,7 @@ and develop about them a basic API inspired by the one for the Fréchet derivati
 
 We depart from the Fréchet derivative in two places, as the dependence of the following predicates
 on the direction would make them barely usable:
+
 * We do not define an analogue of the predicate `UniqueDiffOn`;
 * We do not define `LineDifferentiableOn` nor `LineDifferentiable`.
 -/

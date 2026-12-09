@@ -8,11 +8,9 @@ module
 public meta import Lean.Elab.ConfigEval
 public meta import Lean.Elab.Tactic.RCases
 public meta import Lean.Meta.Tactic.Assumption
-
+public import Mathlib.Basic.Logic.Basic
 public import Mathlib.Lean.Meta.CongrTheorems
 public import Mathlib.Tactic.Relation.Rfl
-public import Lean.Elab.ConfigEval
-public import Mathlib.Basic.Logic.Basic
 
 /-!
 # The `congr!` tactic
@@ -590,6 +588,7 @@ that is trivial. If there are any patterns in the current `CongrMetaM` state the
 of `Lean.MVarId.intros` it does `Lean.Elab..Tactic.RCases.rintro`.
 
 Cleaning up includes:
+
 - deleting hypotheses of the form `x ≍ x`, `x = x`, and `x ↔ x`.
 - deleting Prop hypotheses that are already in the local context.
 - converting `x ≍ y` to `x = y` if possible.

@@ -5,8 +5,9 @@ Authors: Kim Morrison, Shing Tak Lam, Mario Carneiro
 -/
 module
 
-public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
 import all Init.Data.Repr  -- for exposing `toDigitsCore`
 
 /-!
@@ -63,6 +64,7 @@ theorem digitsAux_def (b : ℕ) (h : 2 ≤ b) (n : ℕ) (w : 0 < n) :
 of a natural number `n` in a specified base `b`.
 
 In any base, we have `ofDigits b L = L.foldr (fun x y ↦ x + b * y) 0`.
+
 * For any `2 ≤ b`, we have `l < b` for any `l ∈ digits b n`,
   and the last digit is not zero.
   This uniquely specifies the behaviour of `digits b`.
@@ -266,7 +268,6 @@ theorem ofDigits_one (L : List ℕ) : ofDigits 1 L = L.sum := by
 
 This section contains various lemmas of properties relating to `digits` and `ofDigits`.
 -/
-
 
 theorem digits_eq_nil_iff_eq_zero {b n : ℕ} : digits b n = [] ↔ n = 0 := by
   constructor

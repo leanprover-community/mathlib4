@@ -18,9 +18,6 @@ located here.
 
 public section
 
-
-noncomputable section
-
 open Real NNReal ENNReal Filter Set
 
 open scoped Topology
@@ -28,7 +25,6 @@ open scoped Topology
 /-!
 ## Limits at `+∞`
 -/
-
 
 section Limits
 
@@ -166,7 +162,6 @@ end Limits
 /-!
 ## Asymptotic results: `IsBigO`, `IsLittleO` and `IsTheta`
 -/
-
 
 namespace Complex
 

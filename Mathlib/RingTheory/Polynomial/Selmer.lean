@@ -6,6 +6,7 @@ Authors: Thomas Browning
 module
 
 public import Mathlib.Analysis.Complex.Polynomial.UnitTrinomial
+
 import Mathlib.RingTheory.Polynomial.GaussLemma
 
 /-!
@@ -21,7 +22,6 @@ TODO: Show that the Selmer polynomials have full Galois group.
 -/
 
 public section
-
 
 namespace Polynomial
 

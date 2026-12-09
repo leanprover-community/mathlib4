@@ -12,6 +12,7 @@ public import Mathlib.Algebra.Star.Unitary
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Basic.Real.Star
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+
 import Mathlib.Algebra.Module.Torsion.Field
 import Mathlib.Algebra.Order.Monoid.Submonoid
 
@@ -19,6 +20,7 @@ import Mathlib.Algebra.Order.Monoid.Submonoid
 # Complex number as a vector space over `ℝ`
 
 This file contains the following instances:
+
 * Any `•`-structure (`SMul`, `MulAction`, `DistribMulAction`, `Module`, `Algebra`) on
   `ℝ` imbues a corresponding structure on `ℂ`. This includes the statement that `ℂ` is an `ℝ`
   algebra.
@@ -57,7 +59,6 @@ open scoped Complex.SMul
 variable {R : Type*} {S : Type*}
 
 attribute [local ext] Complex.ext
-
 
 /- The priority of the following instances has been manually lowered, as when they don't apply
 they lead Lean to a very costly path, and most often they don't apply (most actions on `ℂ` don't
@@ -251,7 +252,7 @@ def conjAe : ℂ ≃ₐ[ℝ] ℂ :=
     invFun := conj
     left_inv := star_star
     right_inv := star_star
-    commutes' := conj_ofReal }
+    map_smul' := by simp }
 
 @[simp]
 theorem conjAe_coe : ⇑conjAe = conj :=
@@ -503,11 +504,11 @@ lemma map_imaginaryPart (f : F) (x : A) : f (ℑ x) = ℑ (f x) := by
 
 end StarHomClass
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem ker_imaginaryPart : imaginaryPart.ker = selfAdjoint.submodule ℝ A := by
   ext x
-  simp [selfAdjoint.submodule, selfAdjoint.mem_iff, imaginaryPart, Subtype.ext_iff]
+  conv_rhs => rw [← Submodule.mem_toAddSubgroup]
+  simp [selfAdjoint.mem_iff, imaginaryPart, Subtype.ext_iff]
   grind
 
 @[simp]
@@ -656,6 +657,6 @@ instance {F E A : Type*} [AddCommGroup E] [PartialOrder E]
     StarHomClass F E A where
   map_star φ x := by
     rw [← realPart_add_I_smul_imaginaryPart x]
-    simp [(ℜ x).2.map' φ, IsSelfAdjoint.star_eq, (ℑ x).2.map' φ]
+    simp [(ℜ x).property.map' φ, IsSelfAdjoint.star_eq, (ℑ x).property.map' φ]
 
 end RealImaginaryPart

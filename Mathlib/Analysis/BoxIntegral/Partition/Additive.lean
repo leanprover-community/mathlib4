@@ -49,7 +49,6 @@ structure BoxAdditiveMap (ι M : Type*) [AddCommMonoid M] (I : WithTop (Box ι))
   sum_partition_boxes' : ∀ J : Box ι, ↑J ≤ I → ∀ π : Prepartition J, π.IsPartition →
     ∑ Ji ∈ π.boxes, toFun Ji = toFun J
 
-
 /-- A function on `Box ι` is called box additive if for every box `J` and a partition `π` of `J`
 we have `f J = ∑ Ji ∈ π.boxes, f Ji`. -/
 scoped notation:25 ι " →ᵇᵃ " M => BoxIntegral.BoxAdditiveMap ι M ⊤
@@ -97,7 +96,7 @@ instance : Zero (ι →ᵇᵃ[I₀] M) :=
 instance : Inhabited (ι →ᵇᵃ[I₀] M) :=
   ⟨0⟩
 
-instance : IsZeroApply (ι →ᵇᵃ[I₀] M) (Box ι) M where
+instance : IsZeroApply (ι →ᵇᵃ[I₀] M) where
 
 instance : Add (ι →ᵇᵃ[I₀] M) :=
   ⟨fun f g =>
@@ -112,9 +111,9 @@ instance {R} [DistribSMul R M] : SMul R (ι →ᵇᵃ[I₀] M) :=
 instance : AddCommMonoid (ι →ᵇᵃ[I₀] M) :=
   Function.Injective.addCommMonoid _ coe_injective rfl (fun _ _ => rfl) fun _ _ => rfl
 
-instance : IsAddApply (ι →ᵇᵃ[I₀] M) (Box ι) M where
+instance : IsAddApply (ι →ᵇᵃ[I₀] M) where
 
-instance {R} [DistribSMul R M] : IsSMulApply R (ι →ᵇᵃ[I₀] M) (Box ι) M where
+instance {R} [DistribSMul R M] : IsSMulApply R (ι →ᵇᵃ[I₀] M) where
 
 /-! ### Constructions and combinators -/
 
@@ -127,7 +126,7 @@ theorem map_split_add (f : ι →ᵇᵃ[I₀] M) (hI : ↑I ≤ I₀) (i : ι) (
 `I ≤ I₀`. -/
 @[simps]
 def restrict (f : ι →ᵇᵃ[I₀] M) (I : WithTop (Box ι)) (hI : I ≤ I₀) : ι →ᵇᵃ[I] M :=
-  ⟨f, fun J hJ => f.2 J (hJ.trans hI)⟩
+  ⟨f, fun J hJ => f.sum_partition_boxes' J (hJ.trans hI)⟩
 
 /-- If `f : Box ι → M` is box additive on partitions of the form `split I i x`, then it is box
 additive. -/
@@ -190,13 +189,13 @@ instance : Neg (ι →ᵇᵃ[I₀] M) where
   neg f := ⟨-(f : Box ι → M), fun I hI π hπ ↦ by
     simp only [Pi.neg_apply, Finset.sum_neg_distrib, sum_partition_boxes _ hI hπ]⟩
 
-instance : IsNegApply (ι →ᵇᵃ[I₀] M) (Box ι) M where
+instance : IsNegApply (ι →ᵇᵃ[I₀] M) where
 
 instance : Sub (ι →ᵇᵃ[I₀] M) where
   sub f g := ⟨(f : Box ι → M) - g, fun I hI π hπ ↦ by
     simp only [Pi.sub_apply, Finset.sum_sub_distrib, sum_partition_boxes _ hI hπ]⟩
 
-instance : IsSubApply (ι →ᵇᵃ[I₀] M) (Box ι) M where
+instance : IsSubApply (ι →ᵇᵃ[I₀] M) where
 
 instance : AddCommGroup (ι →ᵇᵃ[I₀] M) := FunLike.addCommGroup
 
@@ -235,9 +234,8 @@ def upperSubLower.{u} {G : Type u} [AddCommGroup G] (I₀ : Box (Fin (n + 1))) (
       intro J hJ j x
       rw [WithTop.coe_le_coe] at hJ
       refine i.succAboveCases (fun hx => ?_) (fun j hx => ?_) j
-      · simp only [Box.splitLower_def hx, Box.splitUpper_def hx, update_self, ← WithBot.some_eq_coe,
-          Option.elim', Box.face, Function.comp_def, update_of_ne (Fin.succAbove_ne _ _)]
-        abel
+      · simp [Box.splitLower_def hx, Box.splitUpper_def hx,
+          ← WithBot.optionSome_eq_some, Box.face, Function.comp_def]
       · have : (J.face i : WithTop (Box (Fin n))) ≤ I₀.face i :=
           WithTop.coe_le_coe.2 (face_mono hJ i)
         rw [le_iff_Icc, @Box.Icc_eq_pi _ I₀] at hJ
@@ -245,7 +243,7 @@ def upperSubLower.{u} {G : Type u} [AddCommGroup G] (I₀ : Box (Fin (n + 1))) (
           ← (fb _).map_split_add this j x, ← (fb _).map_split_add this j x]
         have hx' : x ∈ Ioo ((J.face i).lower j) ((J.face i).upper j) := hx
         simp only [Box.splitLower_def hx, Box.splitUpper_def hx, Box.splitLower_def hx',
-          Box.splitUpper_def hx', ← WithBot.some_eq_coe, Option.elim', Box.face_mk,
+          Box.splitUpper_def hx', ← WithBot.optionSome_eq_some, Option.elim', Box.face_mk,
           update_of_ne (Fin.succAbove_ne _ _).symm, sub_add_sub_comm,
           update_comp_eq_of_injective _ (Fin.strictMono_succAbove i).injective j x, ← hf]
         simp only [Box.face])

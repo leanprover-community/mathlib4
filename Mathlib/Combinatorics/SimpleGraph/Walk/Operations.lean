@@ -6,6 +6,7 @@ Authors: Kyle Miller, Pim Otte, Daniel Weber, Rida Hamadani
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Traversal
+
 import Mathlib.Data.List.Zip
 
 /-!
@@ -25,6 +26,7 @@ Operations on walks that produce a new walk in the same graph.
 * `SimpleGraph.Walk.dropLast`: Remove the last dart of a walk
 
 ## Tags
+
 walks
 -/
 
@@ -100,7 +102,6 @@ def reverse {u v : V} (w : G.Walk u v) : G.Walk v u := w.reverseAux nil
 theorem cons_append {u v w x : V} (h : G.Adj u v) (p : G.Walk v w) (q : G.Walk w x) :
     (cons h p).append q = cons h (p.append q) := rfl
 
-@[simp]
 theorem cons_nil_append {u v w : V} (h : G.Adj u v) (p : G.Walk v w) :
     (cons h nil).append p = cons h p := rfl
 
@@ -358,10 +359,6 @@ theorem dropLast_support_concat (p : G.Walk u v) : p.support.dropLast ++ [v] = p
   have ⟨_, _, _, hp⟩ := p.exists_cons_eq_concat h
   simp [hp]
 
-@[deprecated dropLast_support_concat +typeChanged (since := "2026-03-16")]
-theorem support_eq_concat (p : G.Walk u v) : p.support = p.support.dropLast.concat v := by
-  simp
-
 lemma ext_support {u v} {p q : G.Walk u v} (h : p.support = q.support) : p = q := by
   refine darts_injective (Dart.toProd_injective.list_map (List.rightInverse_unzip_zip.injective ?_))
   have : Prod.fst ∘ Dart.toProd = fun d : G.Dart ↦ d.fst := rfl
@@ -395,9 +392,6 @@ theorem support_subset_support_append_left {V : Type u} {G : SimpleGraph V} {u v
     (p : G.Walk u v) (q : G.Walk v w) : p.support ⊆ (p.append q).support :=
   support_prefix_support_append p q |>.subset
 
-@[deprecated (since := "2026-05-25")]
-alias subset_support_append_left := support_subset_support_append_left
-
 theorem support_suffix_support_append {V : Type u} {G : SimpleGraph V} {u v w : V}
     (p : G.Walk u v) (q : G.Walk v w) : q.support <:+ (p.append q).support := by
   simp [support_append_eq_support_dropLast_append]
@@ -406,9 +400,6 @@ theorem support_suffix_support_append {V : Type u} {G : SimpleGraph V} {u v w : 
 theorem support_subset_support_append_right {V : Type u} {G : SimpleGraph V} {u v w : V}
     (p : G.Walk u v) (q : G.Walk v w) : q.support ⊆ (p.append q).support :=
   support_suffix_support_append p q |>.subset
-
-@[deprecated (since := "2026-05-25")]
-alias subset_support_append_right := support_subset_support_append_right
 
 theorem coe_support_append {u v w : V} (p : G.Walk u v) (p' : G.Walk v w) :
     ((p.append p').support : Multiset V) = {u} + p.support.tail + p'.support.tail := by
@@ -628,8 +619,6 @@ lemma nil_take_iff (p : G.Walk u v) (n : ℕ) : (p.take n).Nil ↔ p.Nil ∨ n =
 lemma support_take {u v} (p : G.Walk u v) (n : ℕ) :
     (p.take n).support = p.support.take (n + 1) := by
   induction p generalizing n <;> cases n <;> simp [*, take]
-
-@[deprecated (since := "2026-05-20")] alias take_support_eq_support_take_succ := support_take
 
 @[simp]
 lemma take_take (p : G.Walk u v) (n m : ℕ) :
@@ -861,6 +850,13 @@ lemma getVert_mem_tail_support {u v : V} {p : G.Walk u v} (hp : ¬p.Nil) :
   | i + 1, _ => by
     rw [← getVert_tail, ← p.support_tail_of_not_nil hp]
     exact getVert_mem_support ..
+
+lemma snd_dropLast_eq_snd {p : G.Walk u v} (h : p.length ≠ 1) : p.dropLast.snd = p.snd := by
+  match p with | nil | cons _ (cons ..) => simp
+
+lemma penultimate_tail_eq_penultimate {p : G.Walk u v} (h : p.length ≠ 1) :
+    p.tail.penultimate = p.penultimate := by
+  match p with | nil | cons _ (cons ..) => simp [penultimate]
 
 lemma support_injective {u v : V} : (support (G := G) (u := u) (v := v)).Injective :=
   fun _ _ ↦ ext_support

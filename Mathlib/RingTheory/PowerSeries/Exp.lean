@@ -5,10 +5,11 @@ Authors: Yuma Mizuno, Ralf Stephan
 -/
 module
 
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.Data.Nat.Cast.Field
 public import Mathlib.RingTheory.PowerSeries.Derivative
 public import Mathlib.RingTheory.PowerSeries.Inverse
+
+import Mathlib.Algebra.Algebra.Rat
+import Mathlib.Data.Nat.Cast.Field
 
 /-!
 # Exponential Power Series
@@ -111,7 +112,6 @@ theorem isUnit_exp (A : Type*) [Ring A] [Algebra ℚ A] : IsUnit (exp A) :=
 @[simp]
 theorem order_exp (A : Type*) [Ring A] [Algebra ℚ A] [Nontrivial A] : (exp A).order = 0 :=
   order_zero_of_isUnit (isUnit_exp A)
-
 
 open RingHom
 

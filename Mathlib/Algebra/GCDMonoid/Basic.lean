@@ -5,6 +5,7 @@ Authors: Johannes Hölzl, Jens Wagemaker
 -/
 module
 
+public import Mathlib.Algebra.Order.Monoid.Associated
 public import Mathlib.Algebra.Ring.Associated
 
 /-!
@@ -27,7 +28,7 @@ This file defines extra structures on `CommMonoidWithZero`s.
 
 For the `NormalizedGCDMonoid` instances on `ℕ` and `ℤ`, see `Mathlib/Algebra/GCDMonoid/Nat.lean`.
 
-## Implementation Notes
+## Implementation notes
 
 * `NormalizationMonoid` is defined by assigning to each element a `normUnit` such that multiplying
   by that unit normalizes the monoid, and `normalize` is an idempotent function. This
@@ -71,7 +72,6 @@ divisibility, gcd, lcm, normalize
 -/
 
 @[expose] public section
-
 
 variable {α : Type*}
 
@@ -129,7 +129,7 @@ section NormalizationMonoid
 
 variable [MonoidWithZero α] [NormalizationMonoid α]
 
-@[simp] theorem normUnit_coe_units (u : αˣ) : normUnit u.1 = u⁻¹ := by
+@[simp] theorem normUnit_coe_units (u : αˣ) : normUnit u.val = u⁻¹ := by
   nontriviality α; convert normUnit_mul_units u one_ne_zero using 1 <;> simp
 
 /-- Chooses an element of each associate class, by multiplying by `normUnit` -/
@@ -161,7 +161,7 @@ theorem normalize_coe_units (u : αˣ) : normalize (u : α) = 1 := by simp [norm
 
 @[simp]
 theorem normalize_eq_zero {x : α} : normalize x = 0 ↔ x = 0 :=
-  ⟨fun hx => (associated_zero_iff_eq_zero x).1 <| hx ▸ associated_normalize _, by
+  ⟨fun hx => associated_zero_iff.1 <| hx ▸ associated_normalize _, by
     rintro rfl; exact normalize_zero⟩
 
 theorem normalize_eq_one {x : α} : normalize x = 1 ↔ IsUnit x where
@@ -199,6 +199,15 @@ theorem dvd_normalize_iff {a b : α} : a ∣ normalize b ↔ a ∣ b :=
 @[simp]
 theorem normalize_dvd_iff {a b : α} : normalize a ∣ b ↔ a ∣ b :=
   Units.mul_right_dvd
+
+@[simp]
+theorem irreducible_normalize_iff {x : α} : Irreducible (normalize x) ↔ Irreducible x :=
+  (normalize_associated x).irreducible_iff
+
+@[simp]
+theorem prime_normalize_iff {α : Type*} [CommMonoidWithZero α] [NormalizationMonoid α] {x : α} :
+    Prime (normalize x) ↔ Prime x :=
+  (normalize_associated x).prime_iff
 
 section
 
@@ -777,7 +786,7 @@ theorem lcm_eq_zero_iff [GCDMonoid α] (a b : α) : lcm a b = 0 ↔ a = 0 ∨ b 
   Iff.intro
     (fun h : lcm a b = 0 => by
       have : Associated (a * b) 0 := (gcd_mul_lcm a b).symm.trans <| by rw [h, mul_zero]
-      rwa [← mul_eq_zero, ← associated_zero_iff_eq_zero])
+      rwa [← mul_eq_zero, ← associated_zero_iff])
     (by rintro (rfl | rfl) <;> [apply lcm_zero_left; apply lcm_zero_right])
 
 theorem lcm_ne_zero_iff [GCDMonoid α] {a b : α} : lcm a b ≠ 0 ↔ a ≠ 0 ∧ b ≠ 0 := by
@@ -1109,7 +1118,7 @@ noncomputable def gcdMonoidOfGCD [DecidableEq α] (gcd : α → α → α)
       have h := (Classical.choose_spec ((gcd_dvd_left a 0).trans (Dvd.intro 0 rfl))).symm
       have a0' : gcd a 0 ≠ 0 := by
         contrapose a0
-        rw [← associated_zero_iff_eq_zero, ← a0]
+        rw [← associated_zero_iff, ← a0]
         exact associated_of_dvd_dvd (dvd_gcd (dvd_refl a) (dvd_zero a)) (gcd_dvd_left _ _)
       apply Or.resolve_left (mul_eq_zero.1 _) a0'
       rw [h, mul_zero] }
