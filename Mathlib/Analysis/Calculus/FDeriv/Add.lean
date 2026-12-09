@@ -433,20 +433,13 @@ theorem Differentiable.sum (h : ∀ i ∈ u, Differentiable 𝕜 (A i)) :
 
 variable [ContinuousAdd E] [ContinuousSMul 𝕜 E] [T2Space F]
 
-theorem fderivWithin_fun_sum (hxs : UniqueDiffWithinAt 𝕜 s x)
-    (h : ∀ i ∈ u, DifferentiableWithinAt 𝕜 (A i) s x) :
-    fderivWithin 𝕜 (fun y => ∑ i ∈ u, A i y) s x = ∑ i ∈ u, fderivWithin 𝕜 (A i) s x :=
-  (HasFDerivWithinAt.fun_sum fun i hi => (h i hi).hasFDerivWithinAt).fderivWithin hxs
-
+@[to_fun fderivWithin_fun_sum]
 theorem fderivWithin_sum (hxs : UniqueDiffWithinAt 𝕜 s x)
     (h : ∀ i ∈ u, DifferentiableWithinAt 𝕜 (A i) s x) :
     fderivWithin 𝕜 (∑ i ∈ u, A i) s x = ∑ i ∈ u, fderivWithin 𝕜 (A i) s x :=
   (HasFDerivWithinAt.sum fun i hi => (h i hi).hasFDerivWithinAt).fderivWithin hxs
 
-theorem fderiv_fun_sum (h : ∀ i ∈ u, DifferentiableAt 𝕜 (A i) x) :
-    fderiv 𝕜 (fun y => ∑ i ∈ u, A i y) x = ∑ i ∈ u, fderiv 𝕜 (A i) x :=
-  (HasFDerivAt.fun_sum fun i hi => (h i hi).hasFDerivAt).fderiv
-
+@[to_fun fderiv_fun_sum]
 theorem fderiv_sum (h : ∀ i ∈ u, DifferentiableAt 𝕜 (A i) x) :
     fderiv 𝕜 (∑ i ∈ u, A i) x = ∑ i ∈ u, fderiv 𝕜 (A i) x :=
   (HasFDerivAt.sum fun i hi => (h i hi).hasFDerivAt).fderiv
