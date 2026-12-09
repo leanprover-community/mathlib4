@@ -212,7 +212,8 @@ section TotalAndTransitive
 
 variable [Std.Total r] [IsTrans α r]
 
-theorem Pairwise.orderedInsert (a : α) : ∀ l, Pairwise r l → Pairwise r (orderedInsert r a l) := by
+protected theorem Pairwise.orderedInsert (a : α) :
+    ∀ {l}, Pairwise r l → Pairwise r (orderedInsert r a l) := by
   grind [orderedInsert', total_of r]
 
 variable (r)
@@ -220,7 +221,7 @@ variable (r)
 /-- The list `List.insertionSort r l` is `List.Pairwise` with respect to `r`. -/
 theorem pairwise_insertionSort : ∀ l, Pairwise r (insertionSort r l)
   | [] => Pairwise.nil
-  | a :: l => (pairwise_insertionSort l).orderedInsert a _
+  | a :: l => (pairwise_insertionSort l).orderedInsert a
 
 end TotalAndTransitive
 
