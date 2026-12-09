@@ -204,7 +204,7 @@ theorem neg {B : Type*} [Ring B] [Algebra A B] (x : B) :
       have H := minpoly.min A x qmo.neg_one_pow_natDegree_mul_comp_neg_X this
       simp_all
   · rw [minpoly.eq_zero hx, minpoly.eq_zero, zero_comp]
-    · simp [mul_zero]
+    · simp
     · exact IsIntegral.neg_iff.not.mpr hx
 
 theorem map_eq_of_equiv_equiv {R S T : Type*} [CommRing R] [IsDomain R] [Ring S] [Ring T]

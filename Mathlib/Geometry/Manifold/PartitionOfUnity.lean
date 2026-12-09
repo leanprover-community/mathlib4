@@ -735,7 +735,7 @@ theorem IsOpen.exists_contMDiff_support_eq {s : Set M} (hs : IsOpen s) :
     · apply finsum_eq_zero_of_forall_eq_zero
       intro c
       by_cases Hx : x ∈ tsupport (f c)
-      · suffices g c (chartAt H c x) = 0 by simp [this, mul_zero]
+      · suffices g c (chartAt H c x) = 0 by simp [this]
         rw [← notMem_support, g_supp, ← mem_preimage, preimage_inter]
         contrapose hx
         simp only [mem_inter_iff, mem_preimage, (chartAt H c).left_inv (hf c Hx)] at hx

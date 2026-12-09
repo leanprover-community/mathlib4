@@ -375,7 +375,7 @@ theorem natDegree_comp : natDegree (p.comp q) = natDegree p * natDegree q := by
   · rw [degree_le_zero_iff.mp (natDegree_eq_zero_iff_degree_le_zero.mp q0), comp_C, natDegree_C,
       natDegree_C, mul_zero]
   · by_cases p0 : p = 0
-    · simp [p0, zero_mul]
+    · simp [p0]
     · simp [Ne, mul_eq_zero, leadingCoeff_eq_zero, p0, natDegree_comp_eq_of_mul_ne_zero,
         ne_zero_of_natDegree_gt (Nat.pos_of_ne_zero q0), not_false_eq_true, pow_ne_zero, or_self]
 

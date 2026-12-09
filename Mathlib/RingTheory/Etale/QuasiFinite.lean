@@ -245,7 +245,7 @@ lemma Algebra.exists_etale_isIdempotentElem_forall_liesOver_eq_aux
     dsimp only [e₀, IsIdempotentElem]
     nth_rw 2 [eq_sub_iff_add_eq.mpr hcd]
     rw [← map_mul, mul_sub, mul_one, mul_mul_mul_comm, ← hfab']
-    simp [hs₀'f, mul_zero]
+    simp [hs₀'f]
   let e : R' ⊗[R] S := aeval s' (c * a')
   let φ := Algebra.TensorProduct.map (.id R' R') (integralClosure R S).val
   have he₀e : φ e₀ = e := by

@@ -679,7 +679,7 @@ lemma ContinuousMapZero.nonUnitalStarAlgHom_apply_mul_eq_zero {𝕜 A : Type*}
   | id => exact hmul_id
   | star_id => exact hmul_star_id
   | add _ _ h₁ h₂ => simp [add_mul, h₁, h₂]
-  | mul _ _ _ h => simp [mul_assoc, h, mul_zero]
+  | mul _ _ _ h => simp [mul_assoc, h]
   | smul _ _ h => rw [map_smul, smul_mul_assoc, h, smul_zero]
   | frequently f h =>
     exact h.mem_of_closed (s := {g | φ g * a = 0}) <|
@@ -696,7 +696,7 @@ lemma ContinuousMapZero.mul_nonUnitalStarAlgHom_apply_eq_zero {𝕜 A : Type*}
   | id => exact hmul_id
   | star_id => exact hmul_star_id
   | add _ _ h₁ h₂ => simp [mul_add, h₁, h₂]
-  | mul _ _ h _ => simp [← mul_assoc, h, zero_mul]
+  | mul _ _ h _ => simp [← mul_assoc, h]
   | smul _ _ h => rw [map_smul, mul_smul_comm, h, smul_zero]
   | frequently f h =>
     exact h.mem_of_closed (s := {g | a * φ g = 0}) <|

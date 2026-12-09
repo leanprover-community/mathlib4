@@ -120,7 +120,7 @@ theorem one_def : (1 : DihedralGroup n) = r 0 :=
 @[simp]
 theorem r_pow (i : ZMod n) (k : ℕ) : (r i) ^ k = r (i * k : ZMod n) := by
   induction k with
-  | zero => simp [mul_zero]
+  | zero => simp
   | succ k IH =>
     rw [pow_add, pow_one, IH, r_mul_r, Nat.cast_add, Nat.cast_one, r.injEq, mul_add, mul_one]
 

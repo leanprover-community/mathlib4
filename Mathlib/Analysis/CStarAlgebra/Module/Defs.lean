@@ -96,7 +96,7 @@ local notation "⟪" x ", " y "⟫" => inner A x y
 @[simp]
 lemma inner_add_left {x y z : E} : ⟪x + y, z⟫ = ⟪x, z⟫ + ⟪y, z⟫ := by
   rw [← star_star (r := ⟪x + y, z⟫)]
-  simp [star_add]
+  simp
 
 @[simp]
 lemma inner_smul_left {a : A} {x y : E} : ⟪a • x, y⟫ = ⟪x, y⟫ * star a := by

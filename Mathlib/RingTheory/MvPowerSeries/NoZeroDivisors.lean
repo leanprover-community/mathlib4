@@ -63,7 +63,7 @@ theorem mem_nonZeroDivisorsRight_of_constantCoeff {φ : MvPowerSeries σ R}
   convert (coeff_mul e x φ).symm
   rw [Finset.sum_eq_single (e, 0), coeff_zero_eq_constantCoeff]
   · rintro ⟨u, _⟩ huv _
-    suffices u < e by simp [he u this, zero_mul]
+    suffices u < e by simp [he u this]
     apply lt_of_le_of_ne
     · simp [← mem_antidiagonal.mp huv]
     · rintro rfl

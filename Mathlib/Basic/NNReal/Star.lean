@@ -27,7 +27,7 @@ instance : TrivialStar ℝ≥0 where
   star_trivial _ := rfl
 
 instance : StarModule ℝ≥0 ℝ where
-  star_smul := by simp [star_trivial]
+  star_smul := by simp
 
 instance {E : Type*} [AddCommMonoid E] [Star E] [Module ℝ E] [StarModule ℝ E] :
     StarModule ℝ≥0 E where

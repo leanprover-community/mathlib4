@@ -173,7 +173,7 @@ theorem star_mul' [CommMagma R] [StarMul R] (x y : R) : star (x * y) = star x * 
 def starMulEquiv [Mul R] [StarMul R] : R ≃* Rᵐᵒᵖ :=
   { (InvolutiveStar.star_involutive.toPerm star).trans opEquiv with
     toFun := fun x => MulOpposite.op (star x)
-    map_mul' := fun x y => by simp [star_mul] }
+    map_mul' := fun x y => by simp }
 
 /-- `star` as a `MulAut` for commutative `R`. -/
 @[simps apply]

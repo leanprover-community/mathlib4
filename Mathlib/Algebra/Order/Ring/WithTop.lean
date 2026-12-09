@@ -165,9 +165,9 @@ protected def _root_.MonoidWithZeroHom.withTopMap {R S : Type*} [MulZeroOneClass
 instance instSemigroupWithZero [SemigroupWithZero α] [NoZeroDivisors α] :
     SemigroupWithZero (WithTop α) where
   mul_assoc a b c := by
-    rcases eq_or_ne a 0 with (rfl | ha); · simp [zero_mul]
-    rcases eq_or_ne b 0 with (rfl | hb); · simp [zero_mul, mul_zero]
-    rcases eq_or_ne c 0 with (rfl | hc); · simp [mul_zero]
+    rcases eq_or_ne a 0 with (rfl | ha); · simp
+    rcases eq_or_ne b 0 with (rfl | hb); · simp
+    rcases eq_or_ne c 0 with (rfl | hc); · simp
     cases a with | top => simp [hb, hc] | coe a => ?_
     cases b with | top => simp [mul_top ha, top_mul hc] | coe b => ?_
     cases c with

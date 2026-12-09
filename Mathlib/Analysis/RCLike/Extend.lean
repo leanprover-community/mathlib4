@@ -66,7 +66,7 @@ theorem extendRCLike_apply (fr : Dual ℝ F) (x : F) :
 
 @[simp]
 theorem re_extendRCLike_apply (fr : Dual ℝ F) (x : F) : re (fr.extendRCLike x : 𝕜) = fr x := by
-  simp [extendRCLike_apply, zero_mul, mul_zero, rclike_simps]
+  simp [extendRCLike_apply, rclike_simps]
 
 @[simp]
 lemma im_extendRCLike_apply (g : Dual ℝ F) (x : F) :

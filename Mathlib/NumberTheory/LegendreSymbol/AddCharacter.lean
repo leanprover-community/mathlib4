@@ -121,7 +121,7 @@ lemma exists_divisor_of_not_isPrimitive (he : ¬e.IsPrimitive) :
   -- We have `AddChar.mulShift e b = 1`, but `b ≠ 0`.
   obtain ⟨d, hd, u, hu, rfl⟩ := b.eq_unit_mul_divisor
   refine ⟨d, hd, lt_of_le_of_ne (Nat.le_of_dvd (NeZero.pos _) hd) ?_, ?_⟩
-  · exact fun h ↦ by simp [h, mul_zero] at hb_ne
+  · exact fun h ↦ by simp [h] at hb_ne
   · rw [← mulShift_unit_eq_one_iff _ hu, ← hb, mul_comm]
     ext1 y
     rw [mulShift_apply, mulShift_apply, mulShift_apply, mul_assoc]

@@ -230,9 +230,9 @@ def nullHomotopicMap (hom : ∀ i j, C.X i ⟶ D.X j) : C ⟶ D where
   f i := dNext i hom + prevD i hom
   comm' i j hij := by
     have eq1 : prevD i hom ≫ D.d i j = 0 := by
-      simp [prevD, assoc, comp_zero]
+      simp [prevD]
     have eq2 : C.d i j ≫ dNext j hom = 0 := by
-      simp [dNext, zero_comp]
+      simp [dNext]
     rw [dNext_eq hom hij, prevD_eq hom hij, Preadditive.comp_add, Preadditive.add_comp, eq1, eq2,
       add_zero, zero_add, assoc]
 
@@ -859,7 +859,7 @@ noncomputable def Homotopy.toShortComplex (ho : Homotopy f g) (i : ι) :
   h₀_f := by
     split_ifs with h
     · dsimp
-      simp [assoc, comp_zero]
+      simp
     · dsimp
       rw [L.shape _ _ h, comp_zero]
   g_h₃ := by

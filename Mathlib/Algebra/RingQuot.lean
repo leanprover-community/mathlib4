@@ -246,10 +246,10 @@ instance instMonoidWithZero (r : R → R → Prop) : MonoidWithZero (RingQuot r)
     simp [mul_quot, ← one_quot]
   zero_mul := by
     rintro ⟨⟨⟩⟩
-    simp [mul_quot, ← zero_quot, zero_mul]
+    simp [mul_quot, ← zero_quot]
   mul_zero := by
     rintro ⟨⟨⟩⟩
-    simp [mul_quot, ← zero_quot, mul_zero]
+    simp [mul_quot, ← zero_quot]
   npow n x := x ^ n
   npow_zero := by
     rintro ⟨⟨⟩⟩

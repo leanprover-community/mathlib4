@@ -211,7 +211,7 @@ variable [K.HasHomology i]
 lemma comp_liftCycles {A' A : C} (k : A ⟶ K.X i) (j : ι) (hj : c.next i = j)
     (hk : k ≫ K.d i j = 0) (α : A' ⟶ A) :
     α ≫ K.liftCycles k j hj hk = K.liftCycles (α ≫ k) j hj (by rw [assoc, hk, comp_zero]) := by
-  simp [← cancel_mono (K.iCycles i), assoc]
+  simp [← cancel_mono (K.iCycles i)]
 
 @[reassoc]
 lemma liftCycles_homologyπ_eq_zero_of_boundary {A : C} (k : A ⟶ K.X i) (j : ι)
@@ -307,7 +307,7 @@ instance : Mono (K.homologyι i) :=
 @[reassoc (attr := simp)]
 lemma fromOpcycles_d :
     K.fromOpcycles i j ≫ K.d j k = 0 := by
-  simp [← cancel_epi (K.pOpcycles i), comp_zero]
+  simp [← cancel_epi (K.pOpcycles i)]
 
 variable {i j} in
 lemma fromOpcycles_eq_zero (hij : ¬ c.Rel i j) :
@@ -500,7 +500,7 @@ lemma liftCycles_comp_cyclesMap {A : C} (k : A ⟶ K.X i) (j : ι) (hj : c.next 
     (hk : k ≫ K.d i j = 0) (φ : K ⟶ L) :
     K.liftCycles k j hj hk ≫ cyclesMap φ i = L.liftCycles (k ≫ φ.f i) j hj
       (by rw [assoc, φ.comm, reassoc_of% hk, zero_comp]) := by
-  simp [← cancel_mono (L.iCycles i), assoc]
+  simp [← cancel_mono (L.iCycles i)]
 
 section
 

@@ -112,7 +112,7 @@ lemma isUltrametricDist_of_forall_norm_natCast_le_one
   replace h (x : R) (n : ℕ) : ‖n • x‖ ≤ ‖x‖ := by
     rw [nsmul_eq_mul, norm_mul]
     rcases (norm_nonneg x).eq_or_lt with hx | hx
-    · simp [← hx, mul_zero]
+    · simp [← hx]
     · simpa only [mul_le_iff_le_one_left hx] using h _
   -- we expand the LHS using the binomial theorem, and apply the hypothesis to bound each term by
   -- a power of ‖x‖

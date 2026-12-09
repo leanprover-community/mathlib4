@@ -64,7 +64,7 @@ def vanishingIdeal (V : Set (σ → K)) : Ideal (MvPolynomial σ k) where
   zero_mem' _ _ := map_zero _
   add_mem' {p q} hp hq x hx := by simp [hq x hx, hp x hx]
   smul_mem' p q hq x hx := by
-    simp [hq x hx, mul_zero]
+    simp [hq x hx]
 
 @[simp]
 theorem mem_vanishingIdeal_iff {V : Set (σ → K)} {p : MvPolynomial σ k} :

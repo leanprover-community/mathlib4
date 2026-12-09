@@ -225,7 +225,7 @@ lemma MemHolder.holderWith {r : ℝ≥0} {f : X → Y} (hf : MemHolder r f) :
     HolderWith (nnHolderNorm r f) r f := by
   intro x₁ x₂
   by_cases hx : x₁ = x₂
-  · simp [hx, edist_self]
+  · simp [hx]
   rw [nnHolderNorm, eHolderNorm, coe_toNNReal]
   on_goal 2 => exact hf.eHolderNorm_lt_top.ne
   have h₁ : edist x₁ x₂ ^ (r : ℝ) ≠ 0 :=

@@ -389,7 +389,7 @@ instance NormedAlgebra.subsingleton_real {𝕜} [NormedRing 𝕜] :
     exact RingHom.ext_rat ..
 
 instance PUnit.normedAlgebra : NormedAlgebra 𝕜 PUnit where
-  norm_smul_le q _ := by simp [mul_zero]
+  norm_smul_le q _ := by simp
 
 instance : NormedAlgebra 𝕜 (ULift 𝕜') :=
   { ULift.normedSpace, ULift.algebra with }

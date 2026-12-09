@@ -144,10 +144,10 @@ lemma epow_add : x ^ (y + z) = x ^ y * x ^ z := by
 lemma mul_epow : (x * y) ^ z = x ^ z * y ^ z := by
   induction z
   · rcases lt_trichotomy x 1 with x_0 | rfl | x_2
-    · simp [Order.lt_one_iff.1 x_0, zero_mul]
+    · simp [Order.lt_one_iff.1 x_0]
     · simp
     · rcases lt_trichotomy y 1 with y_0 | rfl | y_2
-      · simp [Order.lt_one_iff.1 y_0, mul_zero]
+      · simp [Order.lt_one_iff.1 y_0]
       · simp
       · rw [epow_top x_2, epow_top y_2, mul_top top_ne_zero]
         exact epow_top (one_lt_mul x_2.le y_2)

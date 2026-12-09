@@ -185,7 +185,7 @@ lemma ite_zero_mul : ite P a 0 * b = ite P (a * b) 0 := by simp
 lemma mul_ite_zero : a * ite P b 0 = ite P (a * b) 0 := by simp
 
 lemma ite_zero_mul_ite_zero : ite P a 0 * ite Q b 0 = ite (P ∧ Q) (a * b) 0 := by
-  simp [← ite_and, mul_zero, zero_mul, and_comm]
+  simp [← ite_and, and_comm]
 
 end MulZeroClass
 

@@ -202,7 +202,7 @@ theorem subtypeVal (s : Set α) : AntilipschitzWith 1 ((↑) : s → α) :=
 
 @[nontriviality]
 theorem of_subsingleton [Subsingleton α] {K : ℝ≥0} : AntilipschitzWith K f := fun x y => by
-  simp [Subsingleton.elim x y, edist_self]
+  simp [Subsingleton.elim x y]
 
 /-- If `f : α → β` is `0`-antilipschitz, then `α` is a `subsingleton`. -/
 protected theorem subsingleton {α β} [EMetricSpace α] [PseudoEMetricSpace β] {f : α → β}
