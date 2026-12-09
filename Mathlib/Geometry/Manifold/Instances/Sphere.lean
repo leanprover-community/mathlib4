@@ -33,6 +33,7 @@ charts here are obtained by composing the open partial homeomorphisms `stereogra
 isometries from `(ℝ ∙ v)ᗮ` to Euclidean space.
 
 We prove two lemmas about `C^n` maps:
+
 * `contMDiff_coe_sphere` states that the coercion map from the sphere into `E` is analytic;
   this is a useful tool for constructing smooth maps *from* the sphere.
 * `contMDiff.codRestrict_sphere` states that a map from a manifold into the sphere is
@@ -43,12 +44,12 @@ As an application we prove `contMDiffNegSphere`, that the antipodal map is analy
 
 Finally, we equip the `Circle` (defined in `Analysis.Complex.Circle` to be the sphere in `ℂ`
 centred at `0` of radius `1`) with the following structure:
+
 * a charted space with model space `EuclideanSpace ℝ (Fin 1)` (inherited from `Metric.Sphere`)
 * an analytic Lie group with model with corners `𝓡 1`
 
 We furthermore show that `Circle.exp` (defined in `Analysis.Complex.Circle` to be the natural
 map `fun t ↦ exp (t * I)` from `ℝ` to `Circle`) is analytic.
-
 
 ## Implementation notes
 
@@ -67,7 +68,6 @@ Relate the stereographic projection to the inversion of the space.
 
 @[expose] public section
 
-
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 noncomputable section
@@ -81,7 +81,6 @@ section StereographicProjection
 variable (v : E)
 
 /-! ### Construction of the stereographic projection -/
-
 
 /-- Stereographic projection, forward direction. This is a map from an inner product space `E` to
 the orthogonal complement of an element `v` of `E`. It is smooth away from the affine hyperplane

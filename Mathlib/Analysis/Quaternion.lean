@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Quaternion
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Quaternions as a normed algebra
 
@@ -31,7 +34,6 @@ quaternion, normed ring, normed space, normed algebra
 -/
 
 @[expose] public noncomputable section
-
 
 @[inherit_doc] scoped[Quaternion] notation "ℍ" => Quaternion ℝ
 
@@ -167,7 +169,7 @@ def linearIsometryEquivTuple : ℍ ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4) :=
     norm_map' := norm_toLp_equivTuple }
 
 @[continuity]
-theorem continuous_coe : Continuous (coe : ℝ → ℍ) :=
+theorem continuous_coe : Continuous ((↑) : ℝ → ℍ) :=
   continuous_algebraMap ℝ ℍ
 
 @[continuity]

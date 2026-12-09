@@ -8,12 +8,13 @@ module
 public import Mathlib.Algebra.CharP.Invertible
 public import Mathlib.Algebra.Order.Ring.Star
 public import Mathlib.Basic.Real.Star
-public import Mathlib.Data.Int.Interval
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
-public import Mathlib.LinearAlgebra.Matrix.Vec
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
+
+import Mathlib.Data.Int.Interval
+import Mathlib.LinearAlgebra.Matrix.Vec
 
 /-! # Positive Definite Matrices
 
@@ -33,7 +34,7 @@ order on matrices on `ℝ` or `ℂ`.
 
 * `Matrix.PosSemidef.dotProduct_mulVec_zero_iff`: for a positive semi-definite matrix `A`,
   we have `x⋆ A x = 0` iff `A x = 0`.
-* `Matrix.PosSemidef.fromBlocks₁₁` and `Matrix.PosSemidef.fromBlocks₂₂`: If a matrix `A` is
+* `Matrix.PosDef.fromBlocks₁₁` and `Matrix.PosDef.fromBlocks₂₂`: If a matrix `A` is
   positive definite, then `[A B; Bᴴ D]` is positive semidefinite if and only if `D - Bᴴ A⁻¹ B` is
   positive semidefinite.
 * `Matrix.PosDef.isUnit`: A positive definite matrix in a field is invertible.
@@ -207,9 +208,9 @@ protected theorem diagonal [StarOrderedRing R] [DecidableEq n] [NoZeroDivisors R
   left := isHermitian_diagonal_of_self_adjoint _ <| funext fun i => IsSelfAdjoint.of_nonneg (h i).le
   right x hx := by
     refine Finsupp.sum_pos' (fun _ _ ↦ Finsupp.sum_nonneg ?_) ?_
-    · simp +contextual [diagonal, apply_ite, star_left_conjugate_nonneg (h _).le]
+    · simp [diagonal, apply_ite, star_left_conjugate_nonneg (h _).le]
     obtain ⟨i, hxi⟩ := by simpa [Finsupp.ext_iff] using hx
-    refine ⟨i, ?_, Finsupp.sum_pos' ?_ ⟨i, ?_, ?_⟩⟩ <;> simp +contextual [diagonal,
+    refine ⟨i, ?_, Finsupp.sum_pos' ?_ ⟨i, ?_, ?_⟩⟩ <;> simp [diagonal,
       apply_ite, star_left_conjugate_nonneg (h _).le,
       star_left_conjugate_pos (h i), IsRegular.of_ne_zero hxi, Finsupp.mem_support_iff.mpr hxi]
 
@@ -763,7 +764,6 @@ end PosDef
 end Matrix
 
 namespace QuadraticForm
-
 
 variable {n : Type*} [Fintype n]
 

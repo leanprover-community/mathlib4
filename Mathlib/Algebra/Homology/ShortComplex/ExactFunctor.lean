@@ -103,6 +103,7 @@ lemma preservesMonomorphisms_of_preserves_shortExact_left
 
 /--
 For an additive functor `F : C ⥤ D` between abelian categories, the following are equivalent:
+
 - `F` preserves short exact sequences on the left-hand side, i.e. if `0 ⟶ A ⟶ B ⟶ C ⟶ 0` is exact
   then `0 ⟶ F(A) ⟶ F(B) ⟶ F(C)` is exact.
 - `F` preserves exact sequences on the left-hand side, i.e. if `A ⟶ B ⟶ C` is exact where `A ⟶ B`
@@ -162,6 +163,7 @@ lemma preservesEpimorphisms_of_preserves_shortExact_right
 
 /--
 For an additive functor `F : C ⥤ D` between abelian categories, the following are equivalent:
+
 - `F` preserves short exact sequences on the right-hand side, i.e. if `0 ⟶ A ⟶ B ⟶ C ⟶ 0` is
   exact then `F(A) ⟶ F(B) ⟶ F(C) ⟶ 0` is exact.
 - `F` preserves exact sequences on the right-hand side, i.e. if `A ⟶ B ⟶ C` is exact where `B ⟶ C`
@@ -206,6 +208,7 @@ lemma preservesFiniteColimits_tfae : List.TFAE
 
 /--
 For an additive functor `F : C ⥤ D` between abelian categories, the following are equivalent:
+
 - `F` preserves short exact sequences, i.e. if `0 ⟶ A ⟶ B ⟶ C ⟶ 0` is exact then
   `0 ⟶ F(A) ⟶ F(B) ⟶ F(C) ⟶ 0` is exact.
 - `F` preserves exact sequences, i.e. if `A ⟶ B ⟶ C` is exact then `F(A) ⟶ F(B) ⟶ F(C)` is exact.

@@ -5,12 +5,13 @@ Authors: Heather Macbeth, Adam Topaz
 -/
 module
 
-public import Mathlib.Algebra.Category.Ring.Colimits
 public import Mathlib.Algebra.Category.Ring.FilteredColimits
 public import Mathlib.Algebra.Category.Ring.Limits
 public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Topology.Sheaves.Functors
+
+import Mathlib.Algebra.Category.Ring.Colimits
 
 /-! # The sheaf of smooth functions on a manifold
 
@@ -65,7 +66,6 @@ https://github.com/leanprover-community/mathlib4/pull/5726.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 open TopologicalSpace Opposite
@@ -358,7 +358,7 @@ def smoothSheafCommRing.eval (x : M) : (smoothSheafCommRing IM I M R).presheaf.s
 set_option backward.isDefEq.respectTransparency.types false in
 @[simp, reassoc, elementwise] lemma smoothSheafCommRing.ι_evalHom (x : TopCat.of M) (U) :
     colimit.ι ((OpenNhds.inclusion x).op ⋙ _) U ≫ smoothSheafCommRing.evalHom IM I M R x =
-    smoothSheafCommRing.evalAt _ _ _ _ _ _ :=
+    smoothSheafCommRing.evalAt .. :=
   colimit.ι_desc _ _
 
 @[simp] lemma smoothSheafCommRing.evalHom_germ (U : Opens (TopCat.of M)) (x : M) (hx : x ∈ U)
@@ -384,7 +384,7 @@ set_option backward.isDefEq.respectTransparency false in
 @[simp, reassoc, elementwise] lemma smoothSheafCommRing.forgetStalk_hom_comp_evalHom
     (x : TopCat.of M) :
     (smoothSheafCommRing.forgetStalk IM I M R x).hom ≫ (smoothSheaf.evalHom IM I R x) =
-      ↾(smoothSheafCommRing.evalHom _ _ _ _ _) := by
+      ↾(smoothSheafCommRing.evalHom ..) := by
   simp_rw [← CategoryTheory.Iso.eq_inv_comp]
   rw [← smoothSheafCommRing.forgetStalk_inv_comp_eval]
 

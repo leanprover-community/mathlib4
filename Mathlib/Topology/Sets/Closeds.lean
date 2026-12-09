@@ -16,22 +16,20 @@ We define a few types of closed sets in a topological space.
 ## Main Definitions
 
 For a topological space `α`,
+
 * `TopologicalSpace.Closeds α`: The type of closed sets.
 * `TopologicalSpace.Clopens α`: The type of clopen sets.
 -/
 
 @[expose] public section
 
-
 open Order OrderDual Set Topology
-
 
 variable {ι α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
 
 namespace TopologicalSpace
 
 /-! ### Closed sets -/
-
 
 /-- The type of closed subsets of a topological space. -/
 structure Closeds (α : Type*) [TopologicalSpace α] where
@@ -302,7 +300,6 @@ theorem Opens.isCoatom_iff [T1Space α] {s : Opens α} :
     Closeds.compl_bijective.injective.eq_iff]
 
 /-! ### Clopen sets -/
-
 
 /-- The type of clopen sets of a topological space. -/
 structure Clopens (α : Type*) [TopologicalSpace α] where

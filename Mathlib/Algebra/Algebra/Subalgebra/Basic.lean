@@ -61,7 +61,7 @@ theorem mem_mk (s : Subsemiring A) (h) (x) : x ∈ Subalgebra.mk (R := R) s h �
 /-- The actual `Subalgebra` obtained from an element of a type satisfying `SubsemiringClass` and
 `SMulMemClass`. -/
 @[simps]
-def ofClass {S R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
+protected def ofClass {S R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
     [SetLike S A] [SubsemiringClass S A] [SMulMemClass S R A] (s : S) :
     Subalgebra R A where
   carrier := s
@@ -268,7 +268,6 @@ section
 
 /-! `Subalgebra`s inherit structure from their `Subsemiring` / `Semiring` coercions. -/
 
-
 instance toSemiring {R A} [CommSemiring R] [Semiring A] [Algebra R A] (S : Subalgebra R A) :
     Semiring S :=
   S.toSubsemiring.toSemiring
@@ -309,6 +308,10 @@ theorem coe_toSubmodule (S : Subalgebra R A) : (toSubmodule S : Set A) = S := rf
 
 theorem toSubmodule_injective : Function.Injective (toSubmodule : Subalgebra R A → Submodule R A) :=
   fun _S₁ _S₂ h => SetLike.ext (SetLike.ext_iff.mp h :)
+
+-- Not `@[simp]` since `simp` can prove it via `EmbeddingLike.apply_eq_iff_eq`.
+theorem toSubmodule_inj {S U : Subalgebra R A} : toSubmodule S = toSubmodule U ↔ S = U :=
+  toSubmodule_injective.eq_iff
 
 section
 
@@ -358,7 +361,6 @@ protected theorem coe_neg {R : Type u} {A : Type v} [CommRing R] [Ring A] [Algeb
 protected theorem coe_sub {R : Type u} {A : Type v} [CommRing R] [Ring A] [Algebra R A]
     {S : Subalgebra R A} (x y : S) : (↑(x - y) : A) = ↑x - ↑y := rfl
 
-@[simp, norm_cast]
 theorem coe_smul [SMul R' R] [SMul R' A] [IsScalarTower R' R A] (r : R') (x : S) :
     (↑(r • x) : A) = r • (x : A) := rfl
 
@@ -545,9 +547,12 @@ variable (φ : A →ₐ[R] B)
 protected def range (φ : A →ₐ[R] B) : Subalgebra R B :=
   { φ.toRingHom.rangeS with algebraMap_mem' := fun r => ⟨algebraMap R A r, φ.commutes r⟩ }
 
-@[simp]
 theorem mem_range (φ : A →ₐ[R] B) {y : B} : y ∈ φ.range ↔ ∃ x, φ x = y :=
   RingHom.mem_rangeS
+
+@[simp]
+theorem mem_range' (φ : A →ₐ[R] B) {y : B} : y ∈ φ.range ↔ y ∈ Set.range ⇑φ :=
+  Iff.rfl
 
 theorem mem_range_self (φ : A →ₐ[R] B) (x : A) : φ x ∈ φ.range :=
   φ.mem_range.2 ⟨x, rfl⟩
@@ -647,8 +652,8 @@ set_option backward.isDefEq.respectTransparency.types false in
 `subalgebraMap` is the induced equivalence between `S` and `S.map e` -/
 @[simps!]
 def subalgebraMap (e : A ≃ₐ[R] B) (S : Subalgebra R A) : S ≃ₐ[R] S.map (e : A →ₐ[R] B) :=
-  { e.toRingEquiv.subsemiringMap S.toSubsemiring with
-    commutes' := fun r => by ext; exact e.commutes r }
+  .ofCommutes (e.toRingEquiv.subsemiringMap S.toSubsemiring)
+    fun r => by ext; exact e.commutes r
 
 end AlgEquiv
 
@@ -740,7 +745,6 @@ def equivOfEq (S T : Subalgebra R A) (h : S = T) : S ≃ₐ[R] T where
   toFun x := ⟨x, h ▸ x.property⟩
   invFun x := ⟨x, h.symm ▸ x.property⟩
   map_mul' _ _ := rfl
-  commutes' _ := rfl
 
 @[simp]
 theorem equivOfEq_symm (S T : Subalgebra R A) (h : S = T) :
@@ -789,7 +793,6 @@ end equivMapOfInjective
 These are just copies of the definitions about `Subsemiring` starting from
 `Subring.mulAction`.
 -/
-
 
 section Actions
 
@@ -939,7 +942,7 @@ theorem map_center_eq (f : A ≃ₐ[R] B) : map f (center R A) = center R B :=
 def centerCongr (e : A ≃ₐ[R] B) :
     center R A ≃ₐ[R] center R B where
   toRingEquiv := Subsemiring.centerCongr e.toRingEquiv
-  commutes' r := Subtype.ext <| e.commutes r
+  map_smul' _ _ := Subtype.ext <| e.map_smul' _ _
 
 @[simp] lemma toRingEquiv_centerCongr (e : A ≃ₐ[R] B) :
     (centerCongr e).toRingEquiv = Subsemiring.centerCongr e.toRingEquiv := rfl

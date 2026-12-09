@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Measure.Typeclasses.ZeroOne
 public import Mathlib.SetTheory.Cardinal.Cofinality.Club
 public import Mathlib.SetTheory.Cardinal.Regular
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dieudonné measure
 
@@ -142,9 +145,9 @@ theorem measure_of_not_isCofinal (hs : ¬ IsCofinal s) : measure s = 0 :=
 
 @[simp]
 theorem measure_eq_dirac [OrderTop α] : measure (α := α) = Measure.dirac ⊤ := by
-  ext s
+  ext s hs
   classical
-  rw [Measure.dirac_apply, indicator_apply, ← isStationary_iff_top_mem]
+  rw [Measure.dirac_apply' _ hs, indicator_apply, ← isStationary_iff_top_mem]
   split_ifs with hs
   exacts [measure_of_isStationary hs, measure_of_not_isStationary hs]
 

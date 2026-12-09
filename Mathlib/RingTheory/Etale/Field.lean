@@ -35,7 +35,6 @@ Let `K` be a field, `A` be a `K`-algebra and `L` be a field extension of `K`.
 
 public section
 
-
 universe u
 
 variable (K L : Type*) (A : Type u) [Field K] [Field L] [CommRing A] [Algebra K L] [Algebra K A]
@@ -222,7 +221,7 @@ def equivPiOfIsSepClosed [EssFiniteType K A] [FormallyEtale K A] [IsSepClosed K]
   letI _ (m : MaximalSpectrum A) : Field (A ⧸ m.asIdeal) :=
     Ideal.Quotient.field m.asIdeal
   ((IsArtinianRing.equivPi _).restrictScalars K).trans <|
-    (AlgEquiv.piCongrRight fun _ ↦ (AlgEquiv.ofBijective (Algebra.ofId K _)
+    (AlgEquiv.piCongrRight fun m ↦ (AlgEquiv.ofBijective (Algebra.ofId K (A ⧸ m.asIdeal))
       (IsSepClosed.algebraMap_bijective _ _)).symm).trans
     (AlgEquiv.piCongrLeft _ (fun _ ↦ K) IsArtinianRing.primeSpectrumEquivMaximalSpectrum).symm
 
@@ -257,9 +256,7 @@ lemma equivPiOfIsSepClosed_comap {B : Type*} [CommRing B] [EssFiniteType K A] [F
     apply FaithfulSMul.algebraMap_injective K (B ⧸ p.asIdeal)
     rw [← ofId_apply, ← ofId_apply]
     nth_rw 1 [heq]
-    simp only [AlgHom.coe_comp, Function.comp_apply, AlgEquiv.ofBijective_apply_symm_apply]
-    convert h
-    apply AlgEquiv.ofBijective_apply_symm_apply
+    simpa only [AlgHom.coe_comp, Function.comp_apply, AlgEquiv.ofBijective_apply_symm_apply]
   simp
 
 end Algebra.FormallyEtale
