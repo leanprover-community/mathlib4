@@ -36,13 +36,11 @@ variable {α M : Type*} [One M]
 lemma hasFiniteMulSupport_fun_one : HasFiniteMulSupport (1 : α → M) := by
   simp [HasFiniteMulSupport]
 
-@[to_additive (attr := fun_prop)]
-lemma HasFiniteMulSupport.fun_comp {N : Type*} [One N] {g : M → N} {f : α → M}
-    (hf : HasFiniteMulSupport f) (hg : g 1 = 1) :
-    HasFiniteMulSupport fun a ↦ g (f a) :=
-  hf.subset <| mulSupport_comp_subset hg f
+-- Allow `to_fun` to eta-expand `g ∘ f`. Ideally, `Function.comp_def` would be a global pull lemma
+-- instead, which is not supported yet: see https://github.com/leanprover-community/mathlib4/issues/40183.
+attribute [local push ←] Function.comp_def
 
-@[to_additive (attr := fun_prop)]
+@[to_fun (attr := to_additive, fun_prop)]
 lemma HasFiniteMulSupport.comp {N : Type*} [One N] {g : M → N} {f : α → M}
     (hf : HasFiniteMulSupport f) (hg : g 1 = 1) :
     HasFiniteMulSupport (g ∘ f) :=

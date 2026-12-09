@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.Notation.Pi.Basic
 public import Mathlib.Algebra.Notation.Prod
 public import Mathlib.Data.Set.Image
+public import Mathlib.Tactic.ToFun
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -129,11 +130,8 @@ lemma range_eq_image_or_of_mulSupport_subset {k : Set ι} (h : mulSupport f ⊆ 
     range f = f '' k ∨ range f = insert 1 (f '' k) := by
   grind
 
-@[to_additive (attr := simp)]
+@[to_fun (attr := to_additive, simp) mulSupport_fun_one]
 lemma mulSupport_one : mulSupport (1 : ι → M) = ∅ := mulSupport_eq_empty_iff.2 rfl
-
-@[to_additive (attr := simp)]
-lemma mulSupport_fun_one : mulSupport (fun _ ↦ 1 : ι → M) = ∅ := mulSupport_one
 
 @[to_additive]
 lemma mulSupport_const {c : M} (hc : c ≠ 1) : (mulSupport fun _ : ι ↦ c) = Set.univ := by
