@@ -318,7 +318,6 @@ public import Mathlib.Algebra.EuclideanDomain.Field
 public import Mathlib.Algebra.EuclideanDomain.Int
 public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.Algebra.Exact.Sequence
-public import Mathlib.Order.Lattice.PentagonDiamond
 public meta import Mathlib.Algebra.Expr
 public import Mathlib.Algebra.Field.Action.ConjAct
 public import Mathlib.Algebra.Field.Basic
@@ -6504,6 +6503,7 @@ public import Mathlib.Order.KrullDimension
 public import Mathlib.Order.Lattice
 public import Mathlib.Order.Lattice.Congruence
 public import Mathlib.Order.Lattice.Nat
+public import Mathlib.Order.Lattice.PentagonDiamond
 public import Mathlib.Order.Lattice.SetLike
 public import Mathlib.Order.LatticeIntervals
 public import Mathlib.Order.Lex
