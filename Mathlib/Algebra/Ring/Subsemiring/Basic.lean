@@ -21,7 +21,6 @@ subsemiring `map`, `comap` and range (`rangeS`) of a `RingHom` etc.
 
 @[expose] public section
 
-
 universe u v w
 
 variable {R : Type u} {S : Type v} {T : Type w} [NonAssocSemiring R] (M : Submonoid R)
@@ -158,8 +157,11 @@ variable (g : S →+* T) (f : R →+* S)
 def rangeS : Subsemiring S :=
   ((⊤ : Subsemiring R).map f).copy (Set.range f) Set.image_univ.symm
 
-@[simp]
 theorem mem_rangeS {f : R →+* S} {y : S} : y ∈ f.rangeS ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+@[simp]
+theorem mem_rangeS' {f : R →+* S} {y : S} : y ∈ f.rangeS ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 theorem rangeS_eq_map (f : R →+* S) : f.rangeS = (⊤ : Subsemiring R).map f := by
@@ -251,9 +253,19 @@ instance : CompleteLattice (Subsemiring R) :=
 theorem eq_top_iff' (A : Subsemiring R) : A = ⊤ ↔ ∀ x : R, x ∈ A :=
   eq_top_iff.trans ⟨fun h m => h <| mem_top m, fun h m _ => h m⟩
 
+@[simp, norm_cast]
+theorem coe_eq_univ {S : Subsemiring R} : (S : Set R) = Set.univ ↔ S = ⊤ :=
+  (SetLike.ext'_iff.trans (by rfl)).symm
+
 @[simp] theorem toSubmonoid_top : (⊤ : Subsemiring R).toSubmonoid = ⊤ := rfl
 
 @[simp] theorem toAddSubmonoid_top : (⊤ : Subsemiring R).toAddSubmonoid = ⊤ := rfl
+
+@[simp] theorem toSubmonoid_eq_top {S : Subsemiring R} : S.toSubmonoid = ⊤ ↔ S = ⊤ := by
+  rw [← toSubmonoid_top, toSubmonoid_inj]
+
+-- Not `@[simp]` since `simp` can already prove it.
+theorem toAddSubmonoid_eq_top {S : Subsemiring R} : S.toAddSubmonoid = ⊤ ↔ S = ⊤ := by simp
 
 section NonAssocSemiring
 
@@ -754,12 +766,12 @@ theorem rangeS_codRestrict {f : R →+* S} {s : σS} {h : ∀ x, f x ∈ s} :
   SetLike.coe_injective <| Set.range_codRestrict h
 
 theorem surjective_codRestrict {f : R →+* S} {s : σS} {h : ∀ x, f x ∈ s} :
-    Function.Surjective (codRestrict f s h) ↔ f.rangeS = ofClass s :=
+    Function.Surjective (codRestrict f s h) ↔ f.rangeS = Subsemiring.ofClass s :=
   (Set.surjective_codRestrict h).trans <| .symm SetLike.coe_set_eq.symm
 
 /-- The ring homomorphism from the preimage of `s` to `s`. -/
 def restrict (f : R →+* S) (s' : σR) (s : σS) (h : ∀ x ∈ s', f x ∈ s) : s' →+* s :=
-  (f.domRestrict s').codRestrict s fun x => h x x.2
+  (f.domRestrict s').codRestrict s fun x => h x x.property
 
 @[simp]
 theorem coe_restrict_apply (f : R →+* S) (s' : σR) (s : σS) (h : ∀ x ∈ s', f x ∈ s) (x : s') :
@@ -835,7 +847,7 @@ open RingHom
 
 /-- The ring homomorphism associated to an inclusion of subsemirings. -/
 def inclusion {S T : Subsemiring R} (h : S ≤ T) : S →+* T :=
-  S.subtype.codRestrict _ fun x => h x.2
+  S.subtype.codRestrict _ fun x => h x.property
 
 theorem inclusion_injective {S T : Subsemiring R} (h : S ≤ T) :
     Function.Injective (inclusion h) := Set.inclusion_injective h
@@ -921,7 +933,6 @@ The only new result is `Subsemiring.module`.
 When `R` is commutative, `Algebra.ofSubsemiring` provides a stronger result than those found in
 this file, which uses the same scalar action.
 -/
-
 
 section Actions
 

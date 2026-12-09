@@ -27,6 +27,7 @@ We use this property as the definition of conditional independence.
 ## Main definitions
 
 We provide four definitions of conditional independence:
+
 * `iCondIndepSets`: conditional independence of a family of sets of sets `pi : ι → Set (Set Ω)`.
   This is meant to be used with π-systems.
 * `iCondIndep`: conditional independence of a family of measurable space structures
@@ -474,7 +475,6 @@ end CondIndep
 
 /-! ### Deducing `CondIndep` from `iCondIndep` -/
 
-
 section FromiCondIndepToCondIndep
 
 variable {m' : MeasurableSpace Ω}
@@ -505,7 +505,6 @@ end FromiCondIndepToCondIndep
 Conditional independence of measurable spaces is equivalent to conditional independence of
 generating π-systems.
 -/
-
 
 section FromMeasurableSpacesToSetsOfSets
 

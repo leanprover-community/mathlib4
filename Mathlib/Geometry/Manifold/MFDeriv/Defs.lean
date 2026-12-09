@@ -44,6 +44,7 @@ Let `f` be a map between manifolds. The following definitions follow the `fderiv
   tangent bundle of `M'`.
 
 Various related results are proven in separate files: see
+
 - `Basic.lean` for basic properties of the `mfderiv`, mimicking the API of the Fréchet derivative,
 - `FDeriv.lean` for the equivalence of the manifold notions with the usual Fréchet derivative
   for functions between vector spaces,
@@ -96,6 +97,7 @@ copy of the vector space, instead of more usual definitions such as the space of
 the space of equivalence classes of smooth curves in the manifold.
 
 ## Tags
+
 derivative, manifold
 -/
 
@@ -344,12 +346,12 @@ variable (I I') in
 /-- `tangentMapWithin I I' f s` is the derivative of `f : M → M'` within a set `s`,
 as a map between the tangent bundles `TM` and `TM'`. -/
 def tangentMapWithin (f : M → M') (s : Set M) : TangentBundle I M → TangentBundle I' M' := fun p =>
-  ⟨f p.1, mfderivWithin I I' f s p.1 p.2⟩
+  ⟨f p.proj, mfderivWithin I I' f s p.proj p.snd⟩
 
 variable (I I') in
 /-- `tangentMap I I' f` is the derivative of `f : M → M'` as a map between the tangent bundles
 `TM` and `TM'`. -/
 def tangentMap (f : M → M') : TangentBundle I M → TangentBundle I' M' := fun p =>
-  ⟨f p.1, mfderiv I I' f p.1 p.2⟩
+  ⟨f p.proj, mfderiv I I' f p.proj p.snd⟩
 
 end DerivativesDefinitions
