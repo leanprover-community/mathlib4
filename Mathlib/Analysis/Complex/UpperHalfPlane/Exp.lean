@@ -26,10 +26,10 @@ local notation "𝕢" => Periodic.qParam
 
 theorem Function.Periodic.im_invQParam_pos_of_norm_lt_one
     {h : ℝ} (hh : 0 < h) {q : ℂ} (hq : ‖q‖ < 1) (hq_ne : q ≠ 0) :
-    0 < im (Periodic.invQParam h q) :=
-  im_invQParam .. ▸ mul_pos_of_neg_of_neg
-    (div_neg_of_neg_of_pos (neg_lt_zero.mpr hh) Real.two_pi_pos)
-    ((Real.log_neg_iff (norm_pos_iff.mpr hq_ne)).mpr hq)
+    0 < im (Periodic.invQParam h q) := by
+  have := (Real.log_neg_iff (norm_pos_iff.mpr hq_ne)).mpr hq
+  rw [im_invQParam]
+  positivity
 
 lemma Function.Periodic.norm_qParam_le_of_one_half_le_im {ξ : ℂ} (hξ : 1 / 2 ≤ ξ.im) :
     ‖𝕢 1 ξ‖ ≤ rexp (-π) := by

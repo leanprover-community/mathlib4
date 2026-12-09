@@ -750,7 +750,7 @@ theorem modEq_mersenne (n k : ℕ) : k ≡ k / 2 ^ n + k % 2 ^ n [MOD 2 ^ n - 1]
   calc
     k = 2 ^ n * (k / 2 ^ n) + k % 2 ^ n := (Nat.div_add_mod k (2 ^ n)).symm
     _ ≡ 1 * (k / 2 ^ n) + k % 2 ^ n [MOD 2 ^ n - 1] :=
-      ((Nat.modEq_sub <| Nat.succ_le_of_lt <| pow_pos zero_lt_two _).mul_right _).add_right _
+      ((Nat.modEq_sub (by positivity)).mul_right _).add_right _
     _ = k / 2 ^ n + k % 2 ^ n := by rw [one_mul]
 
 -- It's hard to know what the limiting factor for large Mersenne primes would be.
