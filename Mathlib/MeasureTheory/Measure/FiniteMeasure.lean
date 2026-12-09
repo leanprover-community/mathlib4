@@ -858,7 +858,7 @@ private lemma exists_norm_sub_sum_le_of_isCompact (g : T) {L : Set E}
       (∀ v, Continuous (ψ v)) ∧ (∀ v x, 0 ≤ ψ v x) ∧ (∀ x, ∑ v, ψ v x ≤ 1) ∧
       (∀ x, g x ∈ L → ∑ v, ψ v x = 1) ∧
       (∀ x, ‖g x - ∑ v, ψ v x • (v : E)‖ ≤
-        ε + ‖BoundedContinuousFunction.ofClass g‖ * (1 - ∑ v, ψ v x)) := by
+        ε + ‖ofClass g‖ * (1 - ∑ v, ψ v x)) := by
   /- This is proved by taking a finite partition of unity on the target compact set `L` and
   composing it with `g`. If the elements of the partition of unity are supported on balls of
   radius at most `ε`, the estimate follows readily. -/
@@ -880,7 +880,7 @@ private lemma exists_norm_sub_sum_le_of_isCompact (g : T) {L : Set E}
     ‖g x - ∑ v, ψ v x • (v : E)‖
     _ = ‖∑ v, ψ v x • (g x - v) + (1 - ∑ v, ψ v x) • g x‖ := by
       simp [sub_smul, smul_sub, Finset.sum_smul]
-    _ ≤ ∑ v, ‖ψ v x • (g x - v)‖ + (1 - ∑ v, ψ v x) * ‖BoundedContinuousFunction.ofClass g‖ := by
+    _ ≤ ∑ v, ‖ψ v x • (g x - v)‖ + (1 - ∑ v, ψ v x) * ‖ofClass g‖ := by
       apply (norm_add_le _ _).trans
       gcongr
       · exact norm_sum_le Finset.univ _
@@ -888,8 +888,8 @@ private lemma exists_norm_sub_sum_le_of_isCompact (g : T) {L : Set E}
         have : 0 ≤ 1 - ∑ v, ψ v x := by linarith [hsum_le_one x]
         gcongr
         · simp only [Real.norm_eq_abs, abs_of_nonneg this, le_of_eq]
-        · exact (BoundedContinuousFunction.ofClass g).norm_coe_le_norm x
-    _ ≤ ∑ v, ψ v x * ε + (1 - ∑ v, ψ v x) * ‖BoundedContinuousFunction.ofClass g‖ := by
+        · exact (ofClass g).norm_coe_le_norm x
+    _ ≤ ∑ v, ψ v x * ε + (1 - ∑ v, ψ v x) * ‖ofClass g‖ := by
       gcongr with v
       have hnn : 0 ≤ ψ v x := by simp [ψ, ρ.nonneg]
       rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hnn]
@@ -898,11 +898,11 @@ private lemma exists_norm_sub_sum_le_of_isCompact (g : T) {L : Set E}
       · gcongr
         have : g x ∈ tsupport (ρ v) := subset_tsupport _ (by simpa using hvx)
         exact (mem_ball_iff_norm.mp (hρ v this)).le
-    _ ≤ 1 * ε + (1 - ∑ v, ψ v x) * ‖BoundedContinuousFunction.ofClass g‖ := by
+    _ ≤ 1 * ε + (1 - ∑ v, ψ v x) * ‖ofClass g‖ := by
       rw [← Finset.sum_mul]
       gcongr
       exact hsum_le_one x
-    _ = ε + ‖BoundedContinuousFunction.ofClass g‖ * (1 - ∑ v, ψ v x) := by ring
+    _ = ε + ‖ofClass g‖ * (1 - ∑ v, ψ v x) := by ring
 
 /-- The integral of a bounded continuous function with values in a normed space converges along a
 converging family of finite measures.
@@ -982,26 +982,25 @@ theorem tendsto_integral_of_aestronglyMeasurable (g : T)
     · simp_rw [integral_smul_const]
       abel
     · exact fun v hv ↦ I v
-    · exact Integrable.of_bound hρ ‖BoundedContinuousFunction.ofClass g‖
-        (by filter_upwards with x using norm_coe_le_norm (BoundedContinuousFunction.ofClass g) x)
+    · exact Integrable.of_bound hρ ‖ofClass g‖
+        (by filter_upwards with x using norm_coe_le_norm (ofClass g) x)
     · exact integrable_finsetSum _ (fun v hv ↦ I v)
   -- control of the integral of the error term
-  have M' {ρ : FiniteMeasure X} (h : ρ.mass ≤ m + 1) (h' : ∫ x, 1 - θ x ∂ρ ≤ 2 * ε) :
-      ‖∫ x, (g x - ∑ v, ψ v x • (v : E)) ∂ρ‖ ≤
-        (m + 1) * ε + ‖BoundedContinuousFunction.ofClass g‖ * (2 * ε) := by
+  have M' {ρ : FiniteMeasure X} (h : (ρ.mass : ℝ) ≤ ν.mass + 1) (h' : ∫ x, 1 - θ x ∂ρ ≤ 2 * ε) :
+      ‖∫ x, (g x - ∑ v, ψ v x • (v : E)) ∂ρ‖ ≤ (ν.mass + 1) * ε + ‖ofClass g‖ * (2 * ε) := by
     have I :  Integrable (fun x ↦ 1 - θ x) ρ := by
       apply Integrable.of_bound (by fun_prop) 1
       filter_upwards with x
       grind [θ_nonneg x, θ_le_one x, Real.norm_eq_abs]
     calc ‖∫ x, (g x - ∑ v, ψ v x • (v : E)) ∂ρ‖
-    _ ≤ ∫ x, ε + ‖BoundedContinuousFunction.ofClass g‖ * (1 - θ x) ∂ρ := by
+    _ ≤ ∫ x, ε + ‖ofClass g‖ * (1 - θ x) ∂ρ := by
       apply norm_integral_le_of_norm_le (by fun_prop)
       filter_upwards with x using happrox x
-    _ = ∫ x, ε ∂(ρ : Measure X) + ‖BoundedContinuousFunction.ofClass g‖ * ∫ x, (1 - θ x) ∂ρ := by
+    _ = ∫ x, ε ∂(ρ : Measure X) + ‖ofClass g‖ * ∫ x, (1 - θ x) ∂ρ := by
       rw [integral_add, integral_const_mul]
       · simp
       · apply I.const_mul
-    _ ≤ (m + 1) * ε + ‖BoundedContinuousFunction.ofClass g‖ * (2 * ε) := by
+    _ ≤ (ν.mass + 1) * ε + ‖ofClass g‖ * (2 * ε) := by
       gcongr
       simp only [integral_const, measureReal_eq_coe_coeFn, smul_eq_mul]
       gcongr
@@ -1018,22 +1017,19 @@ theorem tendsto_integral_of_aestronglyMeasurable (g : T)
         + ‖∫ (x : X), (g x - ∑ v, ψ v x • (v : E)) ∂ν‖
         + ‖∑ v, (∫ (x : X), ψ v x ∂(μs i)) • (v : E) - ∑ v, (∫ (x : X), ψ v x ∂ν) • (v : E)‖ :=
       norm_add₃_le.trans (by simp)
-    _ ≤ ((m + 1) * ε + ‖BoundedContinuousFunction.ofClass g‖ * (2 * ε)) + ((m + 1) * ε
-        + ‖BoundedContinuousFunction.ofClass g‖ * (2 * ε)) + ε := by
+    _ ≤ ((ν.mass + 1) * ε + ‖ofClass g‖ * (2 * ε))
+        + ((ν.mass + 1) * ε + ‖ofClass g‖ * (2 * ε)) + ε := by
       gcongr
       · exact M' hi_mass hi_θ
-      · apply M'
-        · change m ≤ m + 1
-          linarith
-        · exact hεν.trans (by linarith)
-    _ = (2 * m + 4 * ‖BoundedContinuousFunction.ofClass g‖ + 3) * ε := by ring
+      · exact M' (by linarith) (hεν.trans (by linarith))
+    _ = (2 * ν.mass + 4 * ‖ofClass g‖ + 3) * ε := by ring
     _ < η := hε
 
 theorem tendsto_integral [SecondCountableTopologyEither X E] (g : T) (hμ : Tendsto μs F (𝓝 ν)) :
     Tendsto (fun i ↦ ∫ x, g x ∂(μs i)) F (𝓝 (∫ x, g x ∂ν)) :=
   tendsto_integral_of_aestronglyMeasurable g hμ
-    (fun _ ↦ (BoundedContinuousFunction.ofClass g).continuous.aestronglyMeasurable)
-    (BoundedContinuousFunction.ofClass g).continuous.aestronglyMeasurable
+    (fun _ ↦ (ofClass g).continuous.aestronglyMeasurable)
+    (ofClass g).continuous.aestronglyMeasurable
 
 theorem tendsto_integral_of_compactSpace [CompactSpace X] (g : T') (hμ : Tendsto μs F (𝓝 ν)) :
     Tendsto (fun i ↦ ∫ x, g x ∂(μs i)) F (𝓝 (∫ x, g x ∂ν)) :=
