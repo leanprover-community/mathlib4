@@ -5,7 +5,7 @@ Authors: Peter Pfaffelhuber
 -/
 module
 
-public import Mathlib.MeasureTheory.Measure.GiryMonad
+public import Mathlib.MeasureTheory.Measure.Dirac.Basic
 
 /-!
 # Discrete measures
@@ -22,7 +22,7 @@ A discrete measure is a sum of weighted Dirac measures.
 * API for `discreteMeasure` and `IsDiscreteMeasure`: these are closed under `•`
   (`discreteMeasure_smul`, `isDiscreteMeasure_smul`), `+` (`discreteMeasure_add`,
   `isDiscreteMeasure_add`), `sum` and `tsum` (`discreteMeasure_tsum`, `sum_discreteMeasure`,
-  `isDiscreteMeasure_sum`) and `join` (`join_discreteMeasure`, `isDiscreteMeasure_join`).
+  `isDiscreteMeasure_sum`).
 * `discreteMeasure_iUnion`, `IsDiscreteMeasure.measure_iUnion`: additivity for arbitrary, not only
   countable, disjoint unions of measurable sets.
 * `IsDiscreteMeasure.isProbabilityMeasure_iff`: characterisation of probability measures among
@@ -136,21 +136,6 @@ lemma discreteMeasure_univ_eq_tsum {s : ι' → Set α} (hs : ∀ j, MeasurableS
     discreteMeasure p x univ = ∑' j, discreteMeasure p x (s j) := by
   rw [← hU]
   exact discreteMeasure_iUnion hs (hU ▸ .univ) hd
-
-/-- `join` of a discrete mixture of measures; no assumption is needed. -/
-lemma join_discreteMeasure (p : ι → ℝ≥0∞) (ν : ι → Measure α) :
-    join (discreteMeasure p ν) = sum fun i ↦ p i • ν i := by
-  simp [discreteMeasure, join_sum, join_smul, join_dirac]
-
-lemma lintegral_discreteMeasure
-    [MeasurableSingletonClass (NullMeasurableSpace α (discreteMeasure p x))] (f : α → ℝ≥0∞) :
-    ∫⁻ a, f a ∂discreteMeasure p x = ∑' i, p i * f (x i) := by
-  rw [discreteMeasure, lintegral_sum_measure]
-  refine tsum_congr fun i ↦ ?_
-  by_cases hi : p i = 0
-  · simp [hi]
-  rw [lintegral_smul_measure, smul_eq_mul,
-    lintegral_dirac₀ _ (aemeasurable_dirac' (measurableSet_singleton_of_discreteMeasure hi))]
 
 /-! ### Weights indexed by the points themselves
 
@@ -309,12 +294,6 @@ instance isDiscreteMeasure_of_countable [Countable α] [MeasurableSingletonClass
     (μ : Measure α) : IsDiscreteMeasure μ :=
   ⟨⟨fun a ↦ μ {a}, (sum_smul_dirac μ).symm⟩⟩
 
-/-- `join` of a discrete mixture of discrete measures is discrete. -/
-instance isDiscreteMeasure_join (p : ι → ℝ≥0∞) (ν : ι → Measure α)
-    [∀ i, IsDiscreteMeasure (ν i)] : IsDiscreteMeasure (join (discreteMeasure p ν)) := by
-  rw [join_discreteMeasure]
-  infer_instance
-
 /-- Additivity of a discrete measure holds for arbitrary, not only countable, disjoint unions of
 measurable sets. -/
 lemma IsDiscreteMeasure.measure_iUnion (μ : Measure α) [IsDiscreteMeasure μ] {s : ι → Set α}
@@ -351,12 +330,6 @@ lemma IsDiscreteMeasure.apply_eq_tsum₀ {s : Set α} (hs : NullMeasurableSet s 
 lemma IsDiscreteMeasure.apply_eq_tsum {s : Set α} (hs : MeasurableSet s) :
     μ s = ∑' a, s.indicator (fun a ↦ μ {a}) a :=
   apply_eq_tsum₀ hs.nullMeasurableSet
-
-lemma IsDiscreteMeasure.lintegral_eq_tsum (f : α → ℝ≥0∞) :
-    ∫⁻ a, f a ∂μ = ∑' a, μ {a} * f a := by
-  obtain ⟨p, rfl⟩ := IsDiscreteMeasure.exists_eq μ
-  rw [lintegral_discreteMeasure]
-  simp
 
 lemma IsDiscreteMeasure.isProbabilityMeasure_iff : IsProbabilityMeasure μ ↔ ∑' a, μ {a} = 1 := by
   rw [MeasureTheory.isProbabilityMeasure_iff, IsDiscreteMeasure.apply_eq_tsum .univ]
