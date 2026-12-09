@@ -925,12 +925,7 @@ theorem tendsto_integral_of_aestronglyMeasurable (g : T)
   By the convergence for scalar functions, it also has a small integral for `μs i` for large `i`,
   which gives the required control. -/
   refine Metric.tendsto_nhds.2 (fun η ηpos ↦ ?_)
-  let m : ℝ := (ν : Measure X).real univ
-  obtain ⟨ε, εpos, hε⟩ : ∃ ε > 0,
-      (2 * m + 4 * ‖BoundedContinuousFunction.ofClass g‖ + 3) * ε < η := by
-    refine ⟨η / 2 / (2 * m + 4 * ‖BoundedContinuousFunction.ofClass g‖ + 3), by positivity, ?_⟩
-    apply lt_of_le_of_lt ?_ (half_lt_self ηpos)
-    rw [mul_div, mul_div_cancel_left₀ _ (by positivity)]
+  obtain ⟨ε, εpos, hε⟩ := exists_pos_mul_lt ηpos (2 * (ν.mass : ℝ) + 4 * ‖ofClass g‖ + 3)
   obtain ⟨L, hL, hLν⟩ : ∃ L, IsCompact L ∧ (ν : Measure X).real (g ⁻¹' L)ᶜ < ε :=
     AEStronglyMeasurable.exists_isCompact_measureReal_preimage_compl_le (ν : Measure X) hmeasν εpos
   obtain ⟨t, ψ, ψ_cont, ψ_nonneg, hsum_le_one, hsum_eq_one, happrox⟩ :=
@@ -968,20 +963,11 @@ theorem tendsto_integral_of_aestronglyMeasurable (g : T)
     have : Tendsto (fun i ↦ ∫ x, 1 - θ x ∂(μs i)) F (𝓝 (∫ x, 1 - θ x ∂ν)) := by
       apply tendsto_integral_of_continuous_of_norm_le_of_real 1 _ (by fun_prop) (fun x ↦ ?_) hμ
       grind [θ_nonneg x, θ_le_one x, Real.norm_eq_abs]
-    filter_upwards [Metric.tendsto_nhds.1 this ε εpos] with i hi
-    rw [Real.dist_eq] at hi
-    have hi' := (abs_lt.1 hi).2
-    linarith
+    filter_upwards [(tendsto_order.1 this).2 (2 * ε) (by linarith)] with i hi using hi.le
   -- asymptotically, the total mass is controlled
-  have h_mass_control : ∀ᶠ i in F, (μs i : Measure X).real univ ≤ m + 1 := by
-    have hmass : Tendsto (fun i ↦ (μs i : Measure X).real univ) F
-        (𝓝 ((ν : Measure X).real univ)) := by
-      have h := (FiniteMeasure.tendsto_iff_forall_integral_tendsto.1 hμ) (1 : X →ᵇ ℝ)
-      simpa only [FunLike.coe_one, Pi.one_apply, integral_const, smul_eq_mul,
-        mul_one] using h
-    filter_upwards [(Metric.tendsto_nhds.1 hmass) 1 one_pos] with i hi
-    rw [Real.dist_eq] at hi
-    linarith [(abs_lt.1 hi).2]
+  have h_mass_control : ∀ᶠ i in F, ((μs i).mass : ℝ) ≤ ν.mass + 1 := by
+    filter_upwards [(tendsto_order.1 (NNReal.tendsto_coe.2 hμ.mass)).2 _ (lt_add_one _)]
+      with i hi using hi.le
   filter_upwards [h_sum_control, h_θ_control, h_mass_control] with i hi_sum hi_θ hi_mass
   simp only [dist_eq_norm] at hi_sum ⊢
   -- rewriting the integral of `g` as the sum of scalar functions plus the error term
