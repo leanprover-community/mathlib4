@@ -116,6 +116,9 @@ theorem choose_two_right (n : ℕ) : choose n 2 = n * (n - 1) / 2 := by
     rw [triangle_succ n, choose, ih]
     simp [Nat.add_comm]
 
+lemma two_mul_choose_two (n : ℕ) : 2 * choose n 2 = n * (n - 1) := by
+  induction n using twoStepInduction <;> lia [choose_two_right]
+
 theorem choose_pos : ∀ {n k}, k ≤ n → 0 < choose n k
   | 0, _, hk => by rw [Nat.eq_zero_of_le_zero hk]; decide
   | n + 1, 0, _ => by simp
