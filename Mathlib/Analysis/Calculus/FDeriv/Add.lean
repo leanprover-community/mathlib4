@@ -173,17 +173,14 @@ lemma fderiv_const_smul_field (c : R) : fderiv 𝕜 (c • f) = c • fderiv �
   ext x
   simp [fderivWithin_const_smul_field]
 
-variable [IsTopologicalAddGroup F]
+end ConstSMulDivisionRing
 
-omit [ContinuousAdd F] [DivisionSemiring R] [Module R F] [SMulCommClass 𝕜 R F]
-  [ContinuousConstSMul R F] in
+variable [IsTopologicalAddGroup F] [ContinuousSMul 𝕜 F] [T2Space F] in
 /-- Special case of `fderivWithin_neg` for functions `𝕜 → F`, i.e. when the domain `E` is the scalar
 field `𝕜` itself. In this case no `UniqueDiffWithinAt 𝕜 s x` hypothesis is needed. -/
 lemma fderivWithin_neg' {s : Set 𝕜} {f : 𝕜 → F} {x : 𝕜} :
     fderivWithin 𝕜 (-f) s x = -fderivWithin 𝕜 f s x := by
   simpa only [neg_smul, one_smul] using fderivWithin_const_smul_field' (f := f) (-1 : 𝕜)
-
-end ConstSMulDivisionRing
 
 section Add
 
