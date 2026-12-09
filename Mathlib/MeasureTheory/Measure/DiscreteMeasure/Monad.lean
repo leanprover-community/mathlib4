@@ -8,7 +8,7 @@ module
 public import Mathlib.MeasureTheory.Measure.DiscreteMeasure.Countable
 
 /-!
-# `map` and `bind` of discrete measures
+# `map`, `bind` and `join` of discrete measures
 
 We compute `map` and `bind` of `discreteMeasure p x` along maps that are a.e.-measurable with
 respect to `discreteMeasure p x` (`map_discreteMeasure`, `discreteMeasure_bind`).
@@ -18,6 +18,7 @@ The monad laws hold for arbitrary functions and kernels.
 ## Main statements
 
 * `map_discreteMeasure`, `discreteMeasure_bind`: `map` and `bind` along a.e.-measurable maps.
+* `join_discreteMeasure`, `isDiscreteMeasure_join`: `join` of a discrete mixture of measures.
 * `isDiscreteMeasure_map`: the pushforward of a discrete measure along any map is discrete.
 * `IsDiscreteMeasure.bind`, `IsDiscreteMeasure.sFinite_bind`,
   `IsDiscreteMeasure.measurableSingletonClass_bind`, `IsDiscreteMeasure.sFinite_map`,
@@ -71,6 +72,11 @@ lemma discreteMeasure_bind {f : α → Measure β} (hf : AEMeasurable f (discret
   have hfi := aemeasurable_dirac_of_discreteMeasure hf hi
   rw [bind_smul _ _ hfi, dirac_bind₀ hfi]
 
+/-- `join` of a discrete mixture of measures; no assumption is needed. -/
+lemma join_discreteMeasure (p : ι → ℝ≥0∞) (ν : ι → Measure α) :
+    join (discreteMeasure p ν) = sum fun i ↦ p i • ν i := by
+  simp [discreteMeasure, join_sum, join_smul, join_dirac]
+
 end Measure
 
 open Measure
@@ -94,6 +100,12 @@ lemma isDiscreteMeasure_bind (μ : Measure α) [IsDiscreteMeasure μ] {f : α �
     (hf : AEMeasurable f μ) [∀ a, IsDiscreteMeasure (f a)] : IsDiscreteMeasure (μ.bind f) := by
   obtain ⟨p, rfl⟩ := IsDiscreteMeasure.exists_eq μ
   rw [discreteMeasure_bind hf]
+  infer_instance
+
+/-- `join` of a discrete mixture of discrete measures is discrete. -/
+instance isDiscreteMeasure_join (p : ι → ℝ≥0∞) (ν : ι → Measure α)
+    [∀ i, IsDiscreteMeasure (ν i)] : IsDiscreteMeasure (join (discreteMeasure p ν)) := by
+  rw [join_discreteMeasure]
   infer_instance
 
 /-! ### Inheritance under `bind` and `map` -/
