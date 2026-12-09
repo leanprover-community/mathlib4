@@ -130,16 +130,6 @@ instance apply_faithfulSMul : FaithfulSMul (MulAut M) M where eq_of_smul_eq_smul
 
 end MulAut
 
-/-! #### Tautological action by `AddAut` -/
-
-namespace AddAut
-variable [AddMonoid M]
-
-@[deprecated (since := "2026-05-26")] alias smul_def := AddAut.vadd_def
-@[deprecated (since := "2026-05-26")] alias apply_faithfulSMul := apply_faithfulVAdd
-
-end AddAut
-
 /-! ### Converting actions to and from homs to the monoid/group of endomorphisms/automorphisms -/
 
 section Monoid
