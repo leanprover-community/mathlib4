@@ -70,7 +70,7 @@ A generalized eigenspace for some exponent `k` is contained in
 the generalized eigenspace for exponents larger than `k`. -/
 def genEigenspace (f : End R M) (μ : R) : ℕ∞ →o Submodule R M where
   toFun k := ⨆ l : ℕ, ⨆ _ : l ≤ k, LinearMap.ker ((f - μ • 1) ^ l)
-  monotone' _ _ hkl := biSup_mono fun _ hi ↦ hi.trans hkl
+  monotone' := id fun _ _ hkl ↦ biSup_mono fun _ hi ↦ hi.trans hkl
 
 lemma genEigenspace_apply {f : End R M} {μ : R} {k : ℕ∞} :
     genEigenspace f μ k = ⨆ l : ℕ, ⨆ _ : l ≤ k, LinearMap.ker ((f - μ • 1) ^ l) := rfl
