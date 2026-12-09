@@ -29,9 +29,10 @@ section
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
-variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
-variable {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
-variable {G' : Type*} [NormedAddCommGroup G'] [NormedSpace 𝕜 G']
+variable {E : Type*} [AddCommGroup E] [TopologicalSpace E] [Module 𝕜 E]
+variable {F : Type*} [AddCommGroup F] [TopologicalSpace F] [Module 𝕜 F]
+variable {G : Type*} [AddCommGroup G] [TopologicalSpace G] [Module 𝕜 G]
+variable {G' : Type*} [AddCommGroup G'] [TopologicalSpace G'] [Module 𝕜 G']
 variable {f f₀ f₁ g : E → F}
 variable {f' f₁' : E →L[𝕜] F}
 variable (e : E →L[𝕜] F)
@@ -45,12 +46,14 @@ section CartesianProduct
 
 section Prod
 
+variable [ContinuousSMul 𝕜 F] [ContinuousSMul 𝕜 G]
+
 variable {f₂ : E → G} {f₂' : E →L[𝕜] G}
 
 theorem HasFDerivAtFilter.prodMk (hf₁ : HasFDerivAtFilter f₁ f₁' L)
     (hf₂ : HasFDerivAtFilter f₂ f₂' L) :
     HasFDerivAtFilter (fun x => (f₁ x, f₂ x)) (f₁'.prod f₂') L :=
-  .of_isLittleO <| hf₁.isLittleO.prod_left hf₂.isLittleO
+  of_isLittleOTVS <| hf₁.isLittleOTVS.prodMk hf₂.isLittleOTVS
 
 protected theorem HasStrictFDerivAt.prodMk (hf₁ : HasStrictFDerivAt f₁ f₁' x)
     (hf₂ : HasStrictFDerivAt f₂ f₂' x) :
@@ -67,16 +70,6 @@ nonrec theorem HasFDerivWithinAt.prodMk (hf₁ : HasFDerivWithinAt f₁ f₁' s 
 nonrec theorem HasFDerivAt.prodMk (hf₁ : HasFDerivAt f₁ f₁' x) (hf₂ : HasFDerivAt f₂ f₂' x) :
     HasFDerivAt (fun x => (f₁ x, f₂ x)) (f₁'.prod f₂') x :=
   hf₁.prodMk hf₂
-
-@[fun_prop]
-theorem hasFDerivAt_prodMk_left (e₀ : E) (f₀ : F) :
-    HasFDerivAt (fun e : E => (e, f₀)) (inl 𝕜 E F) e₀ :=
-  (hasFDerivAt_id e₀).prodMk (hasFDerivAt_const f₀ e₀)
-
-@[fun_prop]
-theorem hasFDerivAt_prodMk_right (e₀ : E) (f₀ : F) :
-    HasFDerivAt (fun f : F => (e₀, f)) (inr 𝕜 E F) f₀ :=
-  (hasFDerivAt_const e₀ f₀).prodMk (hasFDerivAt_id f₀)
 
 @[fun_prop]
 theorem DifferentiableWithinAt.prodMk (hf₁ : DifferentiableWithinAt 𝕜 f₁ s x)
@@ -97,6 +90,20 @@ theorem DifferentiableOn.prodMk (hf₁ : DifferentiableOn 𝕜 f₁ s) (hf₂ : 
 theorem Differentiable.prodMk (hf₁ : Differentiable 𝕜 f₁) (hf₂ : Differentiable 𝕜 f₂) :
     Differentiable 𝕜 fun x : E => (f₁ x, f₂ x) := fun x ↦
   (hf₁ x).prodMk (hf₂ x)
+
+variable [ContinuousSMul 𝕜 E]
+
+@[fun_prop]
+theorem hasFDerivAt_prodMk_left (e₀ : E) (f₀ : F) :
+    HasFDerivAt (fun e : E => (e, f₀)) (inl 𝕜 E F) e₀ :=
+  (hasFDerivAt_id e₀).prodMk (hasFDerivAt_const f₀ e₀)
+
+@[fun_prop]
+theorem hasFDerivAt_prodMk_right (e₀ : E) (f₀ : F) :
+    HasFDerivAt (fun f : F => (e₀, f)) (inr 𝕜 E F) f₀ :=
+  (hasFDerivAt_const e₀ f₀).prodMk (hasFDerivAt_id f₀)
+
+variable [ContinuousAdd E] [ContinuousAdd F] [ContinuousAdd G] [T2Space F] [T2Space G]
 
 theorem DifferentiableAt.fderiv_prodMk (hf₁ : DifferentiableAt 𝕜 f₁ x)
     (hf₂ : DifferentiableAt 𝕜 f₂ x) :
@@ -124,22 +131,8 @@ theorem hasStrictFDerivAt_fst : HasStrictFDerivAt (@Prod.fst E F) (fst 𝕜 E F)
   hasFDerivAtFilter_fst
 
 @[fun_prop]
-protected theorem HasStrictFDerivAt.fst (h : HasStrictFDerivAt f₂ f₂' x) :
-    HasStrictFDerivAt (fun x => (f₂ x).1) ((fst 𝕜 F G).comp f₂') x :=
-  hasStrictFDerivAt_fst.comp x h
-
-protected theorem HasFDerivAtFilter.fst (h : HasFDerivAtFilter f₂ f₂' L) :
-    HasFDerivAtFilter (fun x => (f₂ x).1) ((fst 𝕜 F G).comp f₂') L :=
-  hasFDerivAtFilter_fst.comp h tendsto_map
-
-@[fun_prop]
 theorem hasFDerivAt_fst : HasFDerivAt (@Prod.fst E F) (fst 𝕜 E F) p :=
   hasFDerivAtFilter_fst
-
-@[fun_prop]
-protected nonrec theorem HasFDerivAt.fst (h : HasFDerivAt f₂ f₂' x) :
-    HasFDerivAt (fun x => (f₂ x).1) ((fst 𝕜 F G).comp f₂') x :=
-  h.fst
 
 @[fun_prop]
 theorem hasFDerivWithinAt_fst {s : Set (E × F)} :
@@ -147,22 +140,48 @@ theorem hasFDerivWithinAt_fst {s : Set (E × F)} :
   hasFDerivAtFilter_fst
 
 @[fun_prop]
+theorem differentiableAt_fst : DifferentiableAt 𝕜 Prod.fst p :=
+  hasFDerivAt_fst.differentiableAt
+
+@[fun_prop]
+theorem differentiable_fst : Differentiable 𝕜 (Prod.fst : E × F → E) := fun _ =>
+  differentiableAt_fst
+
+@[fun_prop]
+theorem differentiableWithinAt_fst {s : Set (E × F)} : DifferentiableWithinAt 𝕜 Prod.fst s p :=
+  differentiableAt_fst.differentiableWithinAt
+
+@[fun_prop]
+theorem differentiableOn_fst {s : Set (E × F)} : DifferentiableOn 𝕜 Prod.fst s :=
+  differentiable_fst.differentiableOn
+
+variable [ContinuousAdd F] [ContinuousAdd G] [ContinuousSMul 𝕜 F] [ContinuousSMul 𝕜 G]
+
+protected theorem HasFDerivAtFilter.fst (h : HasFDerivAtFilter f₂ f₂' L) :
+    HasFDerivAtFilter (fun x => (f₂ x).1) ((fst 𝕜 F G).comp f₂') L :=
+  hasFDerivAtFilter_fst.comp h tendsto_map
+
+@[fun_prop]
+protected nonrec theorem HasFDerivAt.fst (h : HasFDerivAt f₂ f₂' x) :
+    HasFDerivAt (fun x => (f₂ x).1) ((fst 𝕜 F G).comp f₂') x :=
+  h.fst
+
+@[fun_prop]
 protected nonrec theorem HasFDerivWithinAt.fst (h : HasFDerivWithinAt f₂ f₂' s x) :
     HasFDerivWithinAt (fun x => (f₂ x).1) ((fst 𝕜 F G).comp f₂') s x :=
   h.fst
 
+variable [ContinuousAdd E] [ContinuousSMul 𝕜 E]
+
 @[fun_prop]
-theorem differentiableAt_fst : DifferentiableAt 𝕜 Prod.fst p :=
-  hasFDerivAt_fst.differentiableAt
+protected theorem HasStrictFDerivAt.fst (h : HasStrictFDerivAt f₂ f₂' x) :
+    HasStrictFDerivAt (fun x => (f₂ x).1) ((fst 𝕜 F G).comp f₂') x :=
+  hasStrictFDerivAt_fst.comp x h
 
 @[simp, fun_prop]
 protected theorem DifferentiableAt.fst (h : DifferentiableAt 𝕜 f₂ x) :
     DifferentiableAt 𝕜 (fun x => (f₂ x).1) x :=
   differentiableAt_fst.comp x h
-
-@[fun_prop]
-theorem differentiable_fst : Differentiable 𝕜 (Prod.fst : E × F → E) := fun _ =>
-  differentiableAt_fst
 
 @[simp, fun_prop]
 protected theorem Differentiable.fst (h : Differentiable 𝕜 f₂) :
@@ -170,35 +189,28 @@ protected theorem Differentiable.fst (h : Differentiable 𝕜 f₂) :
   differentiable_fst.comp h
 
 @[fun_prop]
-theorem differentiableWithinAt_fst {s : Set (E × F)} : DifferentiableWithinAt 𝕜 Prod.fst s p :=
-  differentiableAt_fst.differentiableWithinAt
-
-@[fun_prop]
 protected theorem DifferentiableWithinAt.fst (h : DifferentiableWithinAt 𝕜 f₂ s x) :
     DifferentiableWithinAt 𝕜 (fun x => (f₂ x).1) s x :=
   differentiableAt_fst.comp_differentiableWithinAt x h
-
-@[fun_prop]
-theorem differentiableOn_fst {s : Set (E × F)} : DifferentiableOn 𝕜 Prod.fst s :=
-  differentiable_fst.differentiableOn
 
 @[fun_prop]
 protected theorem DifferentiableOn.fst (h : DifferentiableOn 𝕜 f₂ s) :
     DifferentiableOn 𝕜 (fun x => (f₂ x).1) s :=
   differentiable_fst.comp_differentiableOn h
 
-theorem fderiv_fst : fderiv 𝕜 Prod.fst p = fst 𝕜 E F :=
+theorem fderiv_fst [T2Space E] : fderiv 𝕜 Prod.fst p = fst 𝕜 E F :=
   hasFDerivAt_fst.fderiv
 
-theorem fderiv.fst (h : DifferentiableAt 𝕜 f₂ x) :
+theorem fderiv.fst [T2Space F] (h : DifferentiableAt 𝕜 f₂ x) :
     fderiv 𝕜 (fun x => (f₂ x).1) x = (fst 𝕜 F G).comp (fderiv 𝕜 f₂ x) :=
   h.hasFDerivAt.fst.fderiv
 
-theorem fderivWithin_fst {s : Set (E × F)} (hs : UniqueDiffWithinAt 𝕜 s p) :
+theorem fderivWithin_fst [T2Space E] {s : Set (E × F)} (hs : UniqueDiffWithinAt 𝕜 s p) :
     fderivWithin 𝕜 Prod.fst s p = fst 𝕜 E F :=
   hasFDerivWithinAt_fst.fderivWithin hs
 
-theorem fderivWithin.fst (hs : UniqueDiffWithinAt 𝕜 s x) (h : DifferentiableWithinAt 𝕜 f₂ s x) :
+theorem fderivWithin.fst [T2Space F] (hs : UniqueDiffWithinAt 𝕜 s x)
+    (h : DifferentiableWithinAt 𝕜 f₂ s x) :
     fderivWithin 𝕜 (fun x => (f₂ x).1) s x = (fst 𝕜 F G).comp (fderivWithin 𝕜 f₂ s x) :=
   h.hasFDerivWithinAt.fst.fderivWithin hs
 
@@ -212,27 +224,13 @@ theorem hasFDerivAtFilter_snd {L : Filter ((E × F) × (E × F))} :
     HasFDerivAtFilter (@Prod.snd E F) (snd 𝕜 E F) L :=
   (snd 𝕜 E F).hasFDerivAtFilter
 
-protected theorem HasFDerivAtFilter.snd (h : HasFDerivAtFilter f₂ f₂' L) :
-    HasFDerivAtFilter (fun x => (f₂ x).2) ((snd 𝕜 F G).comp f₂') L :=
-  hasFDerivAtFilter_snd.comp h tendsto_map
-
 @[fun_prop]
 theorem hasStrictFDerivAt_snd : HasStrictFDerivAt (@Prod.snd E F) (snd 𝕜 E F) p :=
   hasFDerivAtFilter_snd
 
 @[fun_prop]
-protected theorem HasStrictFDerivAt.snd (h : HasStrictFDerivAt f₂ f₂' x) :
-    HasStrictFDerivAt (fun x => (f₂ x).2) ((snd 𝕜 F G).comp f₂') x :=
-  HasFDerivAtFilter.snd h
-
-@[fun_prop]
 theorem hasFDerivAt_snd : HasFDerivAt (@Prod.snd E F) (snd 𝕜 E F) p :=
   hasFDerivAtFilter_snd
-
-@[fun_prop]
-protected theorem HasFDerivAt.snd (h : HasFDerivAt f₂ f₂' x) :
-    HasFDerivAt (fun x => (f₂ x).2) ((snd 𝕜 F G).comp f₂') x :=
-  HasFDerivAtFilter.snd h
 
 @[fun_prop]
 theorem hasFDerivWithinAt_snd {s : Set (E × F)} :
@@ -240,22 +238,48 @@ theorem hasFDerivWithinAt_snd {s : Set (E × F)} :
   hasFDerivAtFilter_snd
 
 @[fun_prop]
+theorem differentiableAt_snd : DifferentiableAt 𝕜 Prod.snd p :=
+  hasFDerivAt_snd.differentiableAt
+
+@[fun_prop]
+theorem differentiable_snd : Differentiable 𝕜 (Prod.snd : E × F → F) := fun _ =>
+  differentiableAt_snd
+
+@[fun_prop]
+theorem differentiableWithinAt_snd {s : Set (E × F)} : DifferentiableWithinAt 𝕜 Prod.snd s p :=
+  differentiableAt_snd.differentiableWithinAt
+
+@[fun_prop]
+theorem differentiableOn_snd {s : Set (E × F)} : DifferentiableOn 𝕜 Prod.snd s :=
+  differentiable_snd.differentiableOn
+
+variable [ContinuousAdd F] [ContinuousAdd G] [ContinuousSMul 𝕜 F] [ContinuousSMul 𝕜 G]
+
+protected theorem HasFDerivAtFilter.snd (h : HasFDerivAtFilter f₂ f₂' L) :
+    HasFDerivAtFilter (fun x => (f₂ x).2) ((snd 𝕜 F G).comp f₂') L :=
+  hasFDerivAtFilter_snd.comp h tendsto_map
+
+@[fun_prop]
+protected theorem HasStrictFDerivAt.snd (h : HasStrictFDerivAt f₂ f₂' x) :
+    HasStrictFDerivAt (fun x => (f₂ x).2) ((snd 𝕜 F G).comp f₂') x :=
+  HasFDerivAtFilter.snd h
+
+@[fun_prop]
+protected theorem HasFDerivAt.snd (h : HasFDerivAt f₂ f₂' x) :
+    HasFDerivAt (fun x => (f₂ x).2) ((snd 𝕜 F G).comp f₂') x :=
+  HasFDerivAtFilter.snd h
+
+@[fun_prop]
 protected theorem HasFDerivWithinAt.snd (h : HasFDerivWithinAt f₂ f₂' s x) :
     HasFDerivWithinAt (fun x => (f₂ x).2) ((snd 𝕜 F G).comp f₂') s x :=
   HasFDerivAtFilter.snd h
 
-@[fun_prop]
-theorem differentiableAt_snd : DifferentiableAt 𝕜 Prod.snd p :=
-  hasFDerivAt_snd.differentiableAt
+variable [ContinuousAdd E] [ContinuousSMul 𝕜 E]
 
 @[simp, fun_prop]
 protected theorem DifferentiableAt.snd (h : DifferentiableAt 𝕜 f₂ x) :
     DifferentiableAt 𝕜 (fun x => (f₂ x).2) x :=
   differentiableAt_snd.comp x h
-
-@[fun_prop]
-theorem differentiable_snd : Differentiable 𝕜 (Prod.snd : E × F → F) := fun _ =>
-  differentiableAt_snd
 
 @[simp, fun_prop]
 protected theorem Differentiable.snd (h : Differentiable 𝕜 f₂) :
@@ -263,35 +287,28 @@ protected theorem Differentiable.snd (h : Differentiable 𝕜 f₂) :
   differentiable_snd.comp h
 
 @[fun_prop]
-theorem differentiableWithinAt_snd {s : Set (E × F)} : DifferentiableWithinAt 𝕜 Prod.snd s p :=
-  differentiableAt_snd.differentiableWithinAt
-
-@[fun_prop]
 protected theorem DifferentiableWithinAt.snd (h : DifferentiableWithinAt 𝕜 f₂ s x) :
     DifferentiableWithinAt 𝕜 (fun x => (f₂ x).2) s x :=
   differentiableAt_snd.comp_differentiableWithinAt x h
-
-@[fun_prop]
-theorem differentiableOn_snd {s : Set (E × F)} : DifferentiableOn 𝕜 Prod.snd s :=
-  differentiable_snd.differentiableOn
 
 @[fun_prop]
 protected theorem DifferentiableOn.snd (h : DifferentiableOn 𝕜 f₂ s) :
     DifferentiableOn 𝕜 (fun x => (f₂ x).2) s :=
   differentiable_snd.comp_differentiableOn h
 
-theorem fderiv_snd : fderiv 𝕜 Prod.snd p = snd 𝕜 E F :=
+theorem fderiv_snd [T2Space F] : fderiv 𝕜 Prod.snd p = snd 𝕜 E F :=
   hasFDerivAt_snd.fderiv
 
-theorem fderiv.snd (h : DifferentiableAt 𝕜 f₂ x) :
+theorem fderiv.snd [T2Space G] (h : DifferentiableAt 𝕜 f₂ x) :
     fderiv 𝕜 (fun x => (f₂ x).2) x = (snd 𝕜 F G).comp (fderiv 𝕜 f₂ x) :=
   h.hasFDerivAt.snd.fderiv
 
-theorem fderivWithin_snd {s : Set (E × F)} (hs : UniqueDiffWithinAt 𝕜 s p) :
+theorem fderivWithin_snd [T2Space F] {s : Set (E × F)} (hs : UniqueDiffWithinAt 𝕜 s p) :
     fderivWithin 𝕜 Prod.snd s p = snd 𝕜 E F :=
   hasFDerivWithinAt_snd.fderivWithin hs
 
-theorem fderivWithin.snd (hs : UniqueDiffWithinAt 𝕜 s x) (h : DifferentiableWithinAt 𝕜 f₂ s x) :
+theorem fderivWithin.snd [T2Space G] (hs : UniqueDiffWithinAt 𝕜 s x)
+    (h : DifferentiableWithinAt 𝕜 f₂ s x) :
     fderivWithin 𝕜 (fun x => (f₂ x).2) s x = (snd 𝕜 F G).comp (fderivWithin 𝕜 f₂ s x) :=
   h.hasFDerivWithinAt.snd.fderivWithin hs
 
@@ -300,6 +317,11 @@ end Snd
 section prodMap
 
 variable {f₂ : G → G'} {f₂' : G →L[𝕜] G'} (p : E × G)
+
+variable [ContinuousAdd E] [ContinuousSMul 𝕜 E]
+variable [ContinuousAdd F] [ContinuousSMul 𝕜 F]
+variable [ContinuousAdd G] [ContinuousSMul 𝕜 G]
+variable [ContinuousAdd G'] [ContinuousSMul 𝕜 G']
 
 @[fun_prop]
 protected theorem HasStrictFDerivAt.prodMap (hf : HasStrictFDerivAt f f' p.1)
@@ -342,9 +364,46 @@ theorem:
   differentiability of `Φ`.
 -/
 
-variable {ι : Type*} {F' : ι → Type*} [∀ i, NormedAddCommGroup (F' i)]
-  [∀ i, NormedSpace 𝕜 (F' i)] {φ : ∀ i, E → F' i} {φ' : ∀ i, E →L[𝕜] F' i} {Φ : E → ∀ i, F' i}
-  {Φ' : E →L[𝕜] ∀ i, F' i}
+variable {ι : Type*} {F' : ι → Type*}
+  [∀ i, AddCommGroup (F' i)] [∀ i, TopologicalSpace (F' i)] [∀ i, Module 𝕜 (F' i)]
+  {φ : ∀ i, E → F' i} {φ' : ∀ i, E →L[𝕜] F' i} {Φ : E → ∀ i, F' i} {Φ' : E →L[𝕜] ∀ i, F' i}
+
+@[fun_prop]
+theorem hasStrictFDerivAt_apply (i : ι) (f : ∀ i, F' i) :
+    HasStrictFDerivAt (𝕜 := 𝕜) (fun f : ∀ i, F' i => f i) (proj i) f :=
+  (proj (R := 𝕜) (φ := F') i).hasStrictFDerivAt
+
+@[fun_prop]
+theorem hasFDerivAt_apply (i : ι) (f : ∀ i, F' i) :
+    HasFDerivAt (𝕜 := 𝕜) (fun f : ∀ i, F' i => f i) (proj i) f :=
+  (proj (R := 𝕜) (φ := F') i).hasFDerivAt
+
+@[fun_prop]
+theorem hasFDerivWithinAt_apply (i : ι) (f : ∀ i, F' i) (s' : Set (∀ i, F' i)) :
+    HasFDerivWithinAt (𝕜 := 𝕜) (fun f : ∀ i, F' i => f i) (proj i) s' f :=
+  (hasFDerivAt_apply i f).hasFDerivWithinAt
+
+@[fun_prop]
+theorem differentiableWithinAt_apply (i : ι) (f : ∀ i, F' i) (s' : Set (∀ i, F' i)) :
+    DifferentiableWithinAt (𝕜 := 𝕜) (fun f : ∀ i, F' i => f i) s' f := by
+  apply HasFDerivWithinAt.differentiableWithinAt
+  fun_prop
+
+@[fun_prop]
+theorem differentiableAt_apply (i : ι) (f : ∀ i, F' i) :
+    DifferentiableAt (𝕜 := 𝕜) (fun f : ∀ i, F' i => f i) f :=
+  ⟨_, hasFDerivAt_apply ..⟩
+
+@[fun_prop]
+theorem differentiableOn_apply (i : ι) (s' : Set (∀ i, F' i)) :
+    DifferentiableOn (𝕜 := 𝕜) (fun f : ∀ i, F' i => f i) s' :=
+  fun _ _ ↦ differentiableWithinAt_apply ..
+
+@[fun_prop]
+theorem differentiable_apply (i : ι) :
+    Differentiable (𝕜 := 𝕜) (fun f : ∀ i, F' i => f i) := by intro x; apply differentiableAt_apply
+
+variable [∀ i, ContinuousSMul 𝕜 (F' i)]
 
 @[simp]
 theorem hasFDerivAtFilter_pi' :
@@ -360,11 +419,6 @@ theorem hasStrictFDerivAt_pi' :
 @[fun_prop]
 theorem hasStrictFDerivAt_pi'' (hφ : ∀ i, HasStrictFDerivAt (fun x => Φ x i) ((proj i).comp Φ') x) :
     HasStrictFDerivAt Φ Φ' x := hasStrictFDerivAt_pi'.2 hφ
-
-@[fun_prop]
-theorem hasStrictFDerivAt_apply (i : ι) (f : ∀ i, F' i) :
-    HasStrictFDerivAt (𝕜 := 𝕜) (fun f : ∀ i, F' i => f i) (proj i) f :=
-  (proj (R := 𝕜) (φ := F') i).hasStrictFDerivAt
 
 theorem hasStrictFDerivAt_pi :
     HasStrictFDerivAt (fun x i => φ i x) (ContinuousLinearMap.pi φ') x ↔
@@ -385,11 +439,6 @@ theorem hasFDerivAt_pi' :
 theorem hasFDerivAt_pi'' (hφ : ∀ i, HasFDerivAt (fun x => Φ x i) ((proj i).comp Φ') x) :
     HasFDerivAt Φ Φ' x := hasFDerivAt_pi'.2 hφ
 
-@[fun_prop]
-theorem hasFDerivAt_apply (i : ι) (f : ∀ i, F' i) :
-    HasFDerivAt (𝕜 := 𝕜) (fun f : ∀ i, F' i => f i) (proj i) f :=
-  (proj (R := 𝕜) (φ := F') i).hasFDerivAt
-
 theorem hasFDerivAt_pi :
     HasFDerivAt (fun x i => φ i x) (ContinuousLinearMap.pi φ') x ↔
       ∀ i, HasFDerivAt (φ i) (φ' i) x :=
@@ -404,11 +453,6 @@ theorem hasFDerivWithinAt_pi' :
 theorem hasFDerivWithinAt_pi''
     (hφ : ∀ i, HasFDerivWithinAt (fun x => Φ x i) ((proj i).comp Φ') s x) :
     HasFDerivWithinAt Φ Φ' s x := hasFDerivWithinAt_pi'.2 hφ
-
-@[fun_prop]
-theorem hasFDerivWithinAt_apply (i : ι) (f : ∀ i, F' i) (s' : Set (∀ i, F' i)) :
-    HasFDerivWithinAt (𝕜 := 𝕜) (fun f : ∀ i, F' i => f i) (proj i) s' f :=
-  (hasFDerivAt_apply i f).hasFDerivWithinAt
 
 theorem hasFDerivWithinAt_pi :
     HasFDerivWithinAt (fun x i => φ i x) (ContinuousLinearMap.pi φ') s x ↔
@@ -425,12 +469,6 @@ theorem differentiableWithinAt_pi :
 theorem differentiableWithinAt_pi'' (hφ : ∀ i, DifferentiableWithinAt 𝕜 (fun x => Φ x i) s x) :
     DifferentiableWithinAt 𝕜 Φ s x := differentiableWithinAt_pi.2 hφ
 
-@[fun_prop]
-theorem differentiableWithinAt_apply (i : ι) (f : ∀ i, F' i) (s' : Set (∀ i, F' i)) :
-    DifferentiableWithinAt (𝕜 := 𝕜) (fun f : ∀ i, F' i => f i) s' f := by
-  apply HasFDerivWithinAt.differentiableWithinAt
-  fun_prop
-
 @[simp]
 theorem differentiableAt_pi : DifferentiableAt 𝕜 Φ x ↔ ∀ i, DifferentiableAt 𝕜 (fun x => Φ x i) x :=
   ⟨fun h i => (hasFDerivAt_pi'.1 h.hasFDerivAt i).differentiableAt, fun h =>
@@ -440,11 +478,6 @@ theorem differentiableAt_pi : DifferentiableAt 𝕜 Φ x ↔ ∀ i, Differentiab
 theorem differentiableAt_pi'' (hφ : ∀ i, DifferentiableAt 𝕜 (fun x => Φ x i) x) :
     DifferentiableAt 𝕜 Φ x := differentiableAt_pi.2 hφ
 
-@[fun_prop]
-theorem differentiableAt_apply (i : ι) (f : ∀ i, F' i) :
-    DifferentiableAt (𝕜 := 𝕜) (fun f : ∀ i, F' i => f i) f :=
-  ⟨_, hasFDerivAt_apply ..⟩
-
 theorem differentiableOn_pi : DifferentiableOn 𝕜 Φ s ↔ ∀ i, DifferentiableOn 𝕜 (fun x => Φ x i) s :=
   ⟨fun h i x hx => differentiableWithinAt_pi.1 (h x hx) i, fun h x hx =>
     differentiableWithinAt_pi.2 fun i => h i x hx⟩
@@ -453,11 +486,6 @@ theorem differentiableOn_pi : DifferentiableOn 𝕜 Φ s ↔ ∀ i, Differentiab
 theorem differentiableOn_pi'' (hφ : ∀ i, DifferentiableOn 𝕜 (fun x => Φ x i) s) :
     DifferentiableOn 𝕜 Φ s := differentiableOn_pi.2 hφ
 
-@[fun_prop]
-theorem differentiableOn_apply (i : ι) (s' : Set (∀ i, F' i)) :
-    DifferentiableOn (𝕜 := 𝕜) (fun f : ∀ i, F' i => f i) s' :=
-  fun _ _ ↦ differentiableWithinAt_apply ..
-
 theorem differentiable_pi : Differentiable 𝕜 Φ ↔ ∀ i, Differentiable 𝕜 fun x => Φ x i :=
   ⟨fun h i x => differentiableAt_pi.1 (h x) i, fun h x => differentiableAt_pi.2 fun i => h i x⟩
 
@@ -465,9 +493,8 @@ theorem differentiable_pi : Differentiable 𝕜 Φ ↔ ∀ i, Differentiable �
 theorem differentiable_pi'' (hφ : ∀ i, Differentiable 𝕜 fun x => Φ x i) :
     Differentiable 𝕜 Φ := differentiable_pi.2 hφ
 
-@[fun_prop]
-theorem differentiable_apply (i : ι) :
-    Differentiable (𝕜 := 𝕜) (fun f : ∀ i, F' i => f i) := by intro x; apply differentiableAt_apply
+variable [ContinuousAdd E] [ContinuousSMul 𝕜 E]
+  [∀ i, ContinuousAdd (F' i)] [∀ i, T2Space (F' i)]
 
 -- TODO: find out which version (`φ` or `Φ`) works better with `rw`/`simp`
 theorem fderivWithin_pi (h : ∀ i, DifferentiableWithinAt 𝕜 (φ i) s x)
@@ -499,7 +526,8 @@ as `Matrix.vecCons` is defeq to `Fin.cons`.
 section PiFin
 
 variable {n : Nat} {F' : Fin n.succ → Type*}
-variable [∀ i, NormedAddCommGroup (F' i)] [∀ i, NormedSpace 𝕜 (F' i)]
+  [∀ i, AddCommGroup (F' i)] [∀ i, TopologicalSpace (F' i)] [∀ i, Module 𝕜 (F' i)]
+  [∀ i, ContinuousSMul 𝕜 (F' i)]
 variable {φ : E → F' 0} {φs : E → ∀ i, F' (Fin.succ i)}
 
 theorem hasFDerivAtFilter_finCons
