@@ -315,7 +315,7 @@ lemma XYIdeal_neg_mul {x y : F} (h : W.Nonsingular x y) :
   convert map_top (R := F[X][Y]) (mk W) using 1
   apply congr_arg
   simp_rw [eq_top_iff_one, mem_span_insert', mem_span_singleton']
-  rcases ((nonsingular_iff' ..).mp h).right with hx | hy
+  rcases ((nonsingular_iff ..).mp h).right with hx | hy
   · let W_X := W.a₁ * y - (3 * x ^ 2 + 2 * W.a₂ * x + W.a₄)
     refine
       ⟨C <| C W_X⁻¹ * -(X + C (2 * x + W.a₂)), C <| C <| W_X⁻¹ * W.a₁, 0, C <| C <| W_X⁻¹ * -1, ?_⟩
@@ -539,7 +539,7 @@ lemma nonsingularPointEquiv_symm_some {x y : R} (h : W'.Nonsingular x y) :
 
 section IsElliptic
 
-variable [Nontrivial R] [W'.IsElliptic]
+variable [W'.IsElliptic]
 
 /-- A point on an elliptic curve `W` over `R`. -/
 def Point.mk {x y : R} (h : W'.Equation x y) : W'.Point :=
@@ -739,7 +739,7 @@ theorem isRoot_twoTorsionPolynomial_iff (h2 : NeZero (2 : F)) (hΔ : W.Δ ≠ 0)
     rw [IsRoot.def, eval_toPoly_twoTorsionPolynomial, b₂, b₄, b₆] at hroot
     set y := (-W.a₁ * x - W.a₃) / 2
     have heq : W.Equation x y := by grind [NeZero.out, equation_iff]
-    refine ⟨y, (equation_iff_nonsingular_of_Δ_ne_zero hΔ).mp heq, add_self_of_Y_eq ?_⟩
+    refine ⟨y, (equation_iff_nonsingular_of_isUnit_Δ hΔ.isUnit).mp heq, add_self_of_Y_eq ?_⟩
     grind [negY]
   · rintro ⟨y, hns, hP⟩
     exact isRoot_twoTorsionPolynomial_of_add_self hns hP

@@ -144,9 +144,9 @@ lemma equation_neg (x y : R) : W'.Equation x (W'.negY x y) ↔ W'.Equation x y :
   ring1
 
 lemma nonsingular_neg (x y : R) : W'.Nonsingular x (W'.negY x y) ↔ W'.Nonsingular x y := by
-  rw [nonsingular_iff, equation_neg, ← negY, negY_negY, ← @ne_comm _ y, nonsingular_iff]
-  exact and_congr_right' <| (iff_congr not_and_or.symm not_and_or.symm).mpr <|
-    not_congr <| and_congr_left fun h => by rw [← h]
+  rw [nonsingular_iff', equation_neg, negY, nonsingular_iff']
+  exact and_congr_right' ⟨fun ⟨a, b, h⟩ ↦ ⟨a, -(a * W'.a₁ + b), by linear_combination h⟩,
+    fun ⟨a, b, h⟩ ↦ ⟨a, -(a * W'.a₁ + b), by linear_combination h⟩⟩
 
 /-! ## Slope formulae in affine coordinates -/
 
@@ -304,19 +304,26 @@ lemma derivative_addPolynomial_slope {x₁ x₂ y₁ y₂ : F} (h₁ : W.Equatio
   derivative_simp
   ring1
 
-lemma nonsingular_negAdd_of_eval_derivative_ne_zero {x₁ x₂ y₁ ℓ : R}
+lemma nonsingular_negAdd_of_isUnit_eval_derivative {x₁ x₂ y₁ ℓ : R}
     (hx' : W'.Equation (W'.addX x₁ x₂ ℓ) (W'.negAddY x₁ x₂ y₁ ℓ))
-    (hx : (W'.addPolynomial x₁ y₁ ℓ).derivative.eval (W'.addX x₁ x₂ ℓ) ≠ 0) :
+    (hx : IsUnit <| (W'.addPolynomial x₁ y₁ ℓ).derivative.eval (W'.addX x₁ x₂ ℓ)) :
     W'.Nonsingular (W'.addX x₁ x₂ ℓ) (W'.negAddY x₁ x₂ y₁ ℓ) := by
-  rw [Nonsingular, and_iff_right hx', negAddY, polynomialX, polynomialY]
-  eval_simp
-  contrapose! hx
-  rw [addPolynomial, linePolynomial, polynomial]
+  rw [nonsingular_iff', and_iff_right hx', ← IsCoprime.add_mul_right_left_iff (z := ℓ)]
+  convert isCoprime_mul_unit_left_left hx .. |>.mpr isCoprime_one_left
+  rw [addPolynomial, linePolynomial, polynomial, negAddY]
   eval_simp
   derivative_simp
   simp only [zero_add, add_zero, sub_zero, zero_mul, mul_one]
   eval_simp
-  linear_combination (norm := (norm_num1; ring1)) hx.left + ℓ * hx.right
+  ring1
+
+omit [DecidableEq F] in
+@[deprecated nonsingular_negAdd_of_isUnit_eval_derivative +typeChanged (since := "2026-12-09")]
+lemma nonsingular_negAdd_of_eval_derivative_ne_zero {x₁ x₂ y₁ ℓ : F}
+    (hx' : W.Equation (W.addX x₁ x₂ ℓ) (W.negAddY x₁ x₂ y₁ ℓ))
+    (hx : (W.addPolynomial x₁ y₁ ℓ).derivative.eval (W.addX x₁ x₂ ℓ) ≠ 0) :
+    W.Nonsingular (W.addX x₁ x₂ ℓ) (W.negAddY x₁ x₂ y₁ ℓ) :=
+  nonsingular_negAdd_of_isUnit_eval_derivative hx' hx.isUnit
 
 lemma equation_add_iff (x₁ x₂ y₁ ℓ : R) : W'.Equation (W'.addX x₁ x₂ ℓ) (W'.negAddY x₁ x₂ y₁ ℓ) ↔
     (W'.addPolynomial x₁ y₁ ℓ).eval (W'.addX x₁ x₂ ℓ) = 0 := by
@@ -346,11 +353,9 @@ lemma nonsingular_negAdd {x₁ x₂ y₁ y₂ : F} (h₁ : W.Nonsingular x₁ y�
         contradiction
       · rwa [negAddY, ← neg_sub, mul_neg, hx₂, slope_of_X_ne hx,
           div_mul_cancel₀ _ <| sub_ne_zero_of_ne hx, neg_sub, sub_add_cancel]
-    · apply nonsingular_negAdd_of_eval_derivative_ne_zero <| equation_negAdd h₁.left h₂.left hxy
+    · apply nonsingular_negAdd_of_isUnit_eval_derivative <| equation_negAdd h₁.left h₂.left hxy
       rw [derivative_addPolynomial_slope h₁.left h₂.left hxy]
-      eval_simp
-      simp only [neg_ne_zero, sub_self, mul_zero, add_zero]
-      exact mul_ne_zero (sub_ne_zero_of_ne hx₁) (sub_ne_zero_of_ne hx₂)
+      simpa using mul_ne_zero (sub_ne_zero_of_ne hx₁) (sub_ne_zero_of_ne hx₂) |>.isUnit
 
 lemma nonsingular_add {x₁ x₂ y₁ y₂ : F} (h₁ : W.Nonsingular x₁ y₁) (h₂ : W.Nonsingular x₂ y₂)
     (hxy : ¬(x₁ = x₂ ∧ y₁ = W.negY x₂ y₂)) :
