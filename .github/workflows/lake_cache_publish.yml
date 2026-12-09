@@ -285,6 +285,7 @@ jobs:
       # `lake update` skips mathlib's post-update hook, which runs `cache get`.
       # A later step runs `lake exe cache get` itself.
       MATHLIB_NO_CACHE_ON_UPDATE: 1
+      ELAN_COMMIT: 3cc76985a1becb3c03cd65c1c5007e6f186ae474 # v4.4.0
     steps:
       # `MATHLIB_LAKE_CACHE_SCRATCH_GET_URL` is the public URL of the scratch
       # bucket. `lake exe cache get` and every later `lake` command read the
@@ -339,12 +340,25 @@ jobs:
       # `lake-manifest.json`, which `lake update` writes later. elan installs
       # the toolchain of `lean-toolchain` at the first `lake` call.
       - name: Install elan
-        env:
-          ELAN_COMMIT: 3cc76985a1becb3c03cd65c1c5007e6f186ae474 # v4.4.0
+        if: runner.os != 'Windows'
         run: |
           curl -fsSL --retry 5 "https://raw.githubusercontent.com/leanprover/elan/${ELAN_COMMIT}/elan-init.sh" \
             | sh -s -- -y --default-toolchain none --no-modify-path
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      # On Windows, `elan-init.sh` needs `unzip`, which the Git for Windows of
+      # the runner does not ship. `elan-init.ps1` unpacks with PowerShell.
+      - name: Install elan (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $installer = Join-Path $env:RUNNER_TEMP 'elan-init.ps1'
+          Invoke-WebRequest -MaximumRetryCount 5 -OutFile $installer `
+            -Uri "https://raw.githubusercontent.com/leanprover/elan/$env:ELAN_COMMIT/elan-init.ps1"
+          $rc = & $installer -NoPrompt $true -NoModifyPath $true -DefaultToolchain none
+          if ($rc -ne 0) { exit 1 }
+          Join-Path $env:USERPROFILE '.elan\bin' | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
 
       - name: lake update
         working-directory: downstream
