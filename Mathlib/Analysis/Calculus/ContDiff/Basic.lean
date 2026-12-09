@@ -43,50 +43,29 @@ theorem iteratedFDerivWithin_succ_const (n : ℕ) (c : F) :
     simp [iteratedFDerivWithin_succ_eq_comp_left, iteratedFDerivWithin_zero_eq_comp, comp_def]
   | succ n IH =>
     rw [iteratedFDerivWithin_succ_eq_comp_left, IH]
-    simp only [Pi.zero_def, comp_def, fderivWithin_fun_const, map_zero]
+    simp
 
-@[simp]
+@[to_fun (attr := simp) iteratedFDerivWithin_fun_zero]
 theorem iteratedFDerivWithin_zero {i : ℕ} :
     iteratedFDerivWithin 𝕜 i (0 : E → F) s = 0 := by
   cases i with
   | zero => ext; simp
   | succ i => apply iteratedFDerivWithin_succ_const
 
-@[simp]
-theorem iteratedFDerivWithin_fun_zero {i : ℕ} :
-    iteratedFDerivWithin 𝕜 i (fun (_ : E) ↦ (0 : F)) s = 0 := by
-  apply iteratedFDerivWithin_zero
-
-@[simp]
+@[to_fun (attr := simp) ftaylorSeriesWithin_fun_zero]
 theorem ftaylorSeriesWithin_zero :
     ftaylorSeriesWithin 𝕜 (0 : E → F) = 0 := by
   ext
   simp [ftaylorSeriesWithin]
 
-@[simp]
-theorem ftaylorSeriesWithin_fun_zero :
-    ftaylorSeriesWithin 𝕜 (fun (_ : E) ↦ (0 : F)) = 0 := by
-  apply ftaylorSeriesWithin_zero
-
-@[simp]
+@[to_fun (attr := simp) iteratedFDeriv_fun_zero]
 theorem iteratedFDeriv_zero {n : ℕ} :
     iteratedFDeriv 𝕜 n (0 : E → F) = 0 :=
   funext fun x ↦ by simp only [← iteratedFDerivWithin_univ, iteratedFDerivWithin_zero]
 
-@[simp]
-theorem iteratedFDeriv_fun_zero {n : ℕ} :
-    iteratedFDeriv 𝕜 n (fun (_ : E) ↦ (0 : F)) = 0 := by
-  apply iteratedFDeriv_zero
-
-@[simp]
+@[to_fun (attr := simp) ftaylorSeries_fun_zero]
 theorem ftaylorSeries_zero :
     ftaylorSeries 𝕜 (0 : E → F) = 0 := by
-  ext
-  simp [ftaylorSeries]
-
-@[simp]
-theorem ftaylorSeries_fun_zero :
-    ftaylorSeries 𝕜 (fun (_ : E) ↦ (0 : F)) = 0 := by
   ext
   simp [ftaylorSeries]
 
