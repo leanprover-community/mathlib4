@@ -42,7 +42,6 @@ basis, det, determinant
 
 @[expose] public section
 
-
 noncomputable section
 
 open Matrix Module LinearMap Submodule Set Function
@@ -105,7 +104,6 @@ namespace LinearMap
 
 /-! ### Determinant of a linear map -/
 
-
 variable {A : Type*} [CommRing A] [Module A M]
 variable {κ : Type*} [Fintype κ]
 
@@ -115,7 +113,6 @@ theorem det_toMatrix_eq_det_toMatrix [DecidableEq κ] (b : Basis ι A M) (c : Ba
   rw [← linearMap_toMatrix_mul_basis_toMatrix c b c, ← basis_toMatrix_mul_linearMap_toMatrix b c b,
       Matrix.det_conj_of_mul_eq_one] <;>
     rw [Basis.toMatrix_mul_toMatrix, Basis.toMatrix_self]
-
 
 /-- The determinant of an endomorphism given a basis.
 
@@ -374,12 +371,21 @@ lemma det_mulLeft (a : R) : (mulLeft R a).det = a := by simp
 lemma det_mulRight (a : R) : (mulRight R a).det = a := by simp
 
 theorem det_prodMap [Module.Free R M] [Module.Free R M'] [Module.Finite R M] [Module.Finite R M']
-    (f : Module.End R M) (f' : Module.End R M') :
+    (f : M →ₗ[R] M) (f' : M' →ₗ[R] M') :
     (prodMap f f').det = f.det * f'.det := by
   let b := Module.Free.chooseBasis R M
   let b' := Module.Free.chooseBasis R M'
   rw [← det_toMatrix (b.prod b'), ← det_toMatrix b, ← det_toMatrix b', toMatrix_prodMap,
     det_fromBlocks_zero₂₁, det_toMatrix]
+
+/-- The determinant of an endomorphism preserving a pair of complementary submodules is the
+product of the determinants of its restrictions. -/
+theorem det_eq_det_restrict_mul_of_isCompl {p q : Submodule R M} (h : IsCompl p q)
+    [Module.Free R p] [Module.Finite R p] [Module.Free R q] [Module.Finite R q]
+    {f : M →ₗ[R] M} (hp : p ∈ Module.End.invtSubmodule f) (hq : q ∈ Module.End.invtSubmodule f) :
+    f.det = (f.restrict hp).det * (f.restrict hq).det := by
+  rw [← det_prodMap, ← Submodule.conj_symm_prodEquivOfIsCompl_eq_prodMap_restrict h hp hq,
+    LinearEquiv.conj_apply, comp_assoc, LinearMap.det_conj]
 
 omit [DecidableEq ι] in
 theorem det_pi [Module.Free R M] [Module.Finite R M] (f : ι → M →ₗ[R] M) :

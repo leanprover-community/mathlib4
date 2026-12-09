@@ -143,6 +143,7 @@ the form `a = a'` or `a' = a` for some `a'`. It branches at each `And` and walks
 existential quantifiers.
 
 Returns a tuple `(fvars, lctx, P', a')`, where:
+
 * `fvars` is a list of all variables bound by existential quantifiers along the path.
 * `lctx` is the local context containing all these free variables.
 * `P'` is `P` with all existential quantifiers along the path removed, and corresponding bound
@@ -465,6 +466,7 @@ quantifier over `a`) if the rest of `e` depends on `x` and `T` doesn't contain a
 variables in `forbidden`. Otherwise `x` stays in place, and is added to `forbidden`.
 
 Once the equation is found, calls `k xs hoisted h rest a' symm`, where:
+
 * `xs` are the binders on the way, and `hoisted` says which of them are hoisted.
 * `h` is the hypothesis `a = a'` or `a' = a`.
 * `rest` is the remainder of `e` after `h`.
@@ -488,6 +490,7 @@ partial def walk {β : Type} (a e : Expr) (forbidden : Array FVarId) (xs : Array
 Given `e = ∀ a, ∀ x₁ ... xₙ, ∀ h : a = a', R`, where the `xᵢ` are partitioned into hoisted binders
 `ys` and kept binders `zs`, it produces `e' = ∀ ys, ∀ zs[a'/a], ∀ h : a' = a', R[a'/a]`, along with
 the proof of `e = e'`:
+
 * `e → e'` is `fun H ys zs h ↦ H a' x₁ ... xₙ h`.
 * `e' → e` is `fun H' a x₁ ... xₙ h ↦ ?_`, where the goal is closed by substituting `a` with `a'`
   (`substCore`) and applying `H'`. -/

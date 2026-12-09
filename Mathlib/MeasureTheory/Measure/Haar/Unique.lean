@@ -20,6 +20,7 @@ public import Mathlib.Topology.Metrizable.Urysohn
 In a locally compact group, we prove that two left-invariant measures `μ'` and `μ` which are finite
 on compact sets coincide, up to a normalizing scalar that we denote with `haarScalarFactor μ' μ`,
 in the following sense:
+
 * `integral_isMulLeftInvariant_eq_smul_of_hasCompactSupport`: they give the same value to the
   integral of continuous compactly supported functions, up to a scalar.
 * `measure_isMulInvariant_eq_smul_of_isCompact_closure`: they give the same value to sets with
@@ -927,7 +928,6 @@ lemma isMulLeftInvariant_eq_smul [LocallyCompactSpace G] [SecondCountableTopolog
   isMulLeftInvariant_eq_smul_of_regular μ' μ
   -- one could use as well `isMulLeftInvariant_eq_smul_of_innerRegular`, as in a
   -- second countable topological space all Haar measures are regular and inner regular
-
 
 /-- An invariant σ-finite measure is absolutely continuous with respect to a Haar measure in a
 second countable group. -/

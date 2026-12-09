@@ -154,6 +154,6 @@ theorem primesEquiv_apply_coe (v : HeightOneSpectrum R) :
 @[simp]
 theorem primesEquiv_symm_apply_asIdeal (p : Nat.Primes) :
     (primesEquiv.symm p).asIdeal = span {(p : R)} := by
-  simp [primesEquiv, Ideal.map_span, ← map_symm, comap_coe, -AlgEquiv.toRingEquiv_toRingHom]
+  simp [primesEquiv, Ideal.map_span, ← map_symm, -AlgEquiv.toRingEquiv_toRingHom]
 
 end IsDedekindDomain.HeightOneSpectrum

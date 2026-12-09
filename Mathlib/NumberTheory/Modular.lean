@@ -254,7 +254,6 @@ end TendstoLemmas
 
 section FundamentalDomain
 
-
 attribute [local simp] UpperHalfPlane.coe_specialLinearGroup_apply
 
 /-- For `z : ℍ`, there is a `g : SL(2,ℤ)` maximizing `(g•z).im` -/
@@ -399,7 +398,7 @@ theorem eq_zero_of_mem_fdo_of_T_zpow_mem_fdo {n : ℤ} (hz : z ∈ 𝒟ᵒ) (hg 
   have h₂ := hg.2
   rw [re_T_zpow_smul] at h₂
   calc
-    |(n : ℝ)| ≤ |z.re| + |z.re + (n : ℝ)| := abs_add' (n : ℝ) z.re
+    |(n : ℝ)| ≤ |z.re| + |z.re + (n : ℝ)| := abs_add (n : ℝ) z.re
     _ < 1 / 2 + 1 / 2 := add_lt_add h₁ h₂
     _ = 1 := add_halves 1
 
@@ -955,7 +954,6 @@ lemma isCompact_truncatedFundamentalDomain (y : ℝ) :
       exact hz.2.2.1
     · rw [sq_le_sq₀ hz.1 (hz.1.trans hz.2.1)]
       exact hz.2.1
-
 
 end Truncated
 
