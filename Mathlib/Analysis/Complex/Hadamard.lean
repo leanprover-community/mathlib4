@@ -25,7 +25,7 @@ In this file we present a proof of Hadamard's three-lines Theorem.
   This can be seen to be equivalent to the statement
   that `log M(re z)` is a convex function on `[0, 1]`.
 
-- `norm_le_interp_of_mem_verticalClosedStrip'` :
+* `norm_le_interp_of_mem_verticalClosedStrip'` :
   Variant of the above lemma in simpler terms. In particular, it makes no mention of the helper
   functions defined in this file.
 
