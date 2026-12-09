@@ -67,14 +67,17 @@ theorem char_mul_comm (g : G) (h : G) :
 
 @[simp]
 theorem char_one : ρ.character 1 = Module.finrank k V := by
-  have := ρ.asModuleEquiv.finiteDimensional
+  have := Module.Finite.equiv ρ.asModuleEquiv
+  have := Module.Free.of_equiv ρ.asModuleEquiv
   simp only [character, map_one, trace_one]
 
 /-- The character is multiplicative under the tensor product. -/
 @[simp]
 theorem char_tensor : (tprod ρ σ).character = ρ.character * σ.character := by
-  have := ρ.asModuleEquiv.finiteDimensional
-  have := σ.asModuleEquiv.finiteDimensional
+  have := Module.Finite.equiv ρ.asModuleEquiv
+  have := Module.Free.of_equiv ρ.asModuleEquiv
+  have := Module.Finite.equiv σ.asModuleEquiv
+  have := Module.Free.of_equiv σ.asModuleEquiv
   ext g; convert! trace_tensorProduct' (ρ g) (σ g)
 
 omit [Free k ρ.asModule] [Module.Finite k ρ.asModule]
@@ -105,13 +108,15 @@ theorem char_conj (g : G) (h : G) : ρ.character (h * g * h⁻¹) = ρ.character
 
 @[simp]
 theorem char_dual (g : G) : ρ.dual.character g = ρ.character g⁻¹ :=
-  have := ρ.asModuleEquiv.finiteDimensional
+  have := Module.Finite.equiv ρ.asModuleEquiv
+  have := Module.Free.of_equiv ρ.asModuleEquiv
   trace_transpose' (ρ g⁻¹)
 
 @[simp]
 theorem char_linHom (g : G) :
     (linHom ρ σ).character g = ρ.character g⁻¹ * σ.character g := by
-  have := ρ.asModuleEquiv.finiteDimensional
+  have := Module.Finite.equiv ρ.asModuleEquiv
+  have := Module.Free.of_equiv ρ.asModuleEquiv
   rw [← char_iso (Equiv.dualTensorHom ρ σ), char_tensor, Pi.mul_apply, char_dual]
 
 end CommRing
