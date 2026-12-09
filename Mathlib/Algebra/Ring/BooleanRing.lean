@@ -30,6 +30,7 @@ algebras.
 ## Implementation notes
 
 We provide two ways of turning a Boolean algebra/ring into a Boolean ring/algebra:
+
 * Instances on the same type accessible in locales `BooleanAlgebraOfBooleanRing` and
   `BooleanRingOfBooleanAlgebra`.
 * Type-synonyms `AsBoolAlg` and `AsBoolRing`.
@@ -116,7 +117,6 @@ instance : BooleanRing PUnit :=
   ⟨fun _ => Subsingleton.elim _ _⟩
 
 /-! ### Turning a Boolean ring into a Boolean algebra -/
-
 
 section RingToAlgebra
 
@@ -221,6 +221,7 @@ protected theorem inf_def (a b : α) : a ⊓ b = a * b := rfl
 /-- The Boolean algebra structure on a Boolean ring.
 
 The data is defined so that:
+
 * `a ⊔ b` unfolds to `a + b + a * b`
 * `a ⊓ b` unfolds to `a * b`
 * `a ≤ b` unfolds to `a + b + a * b = b`
@@ -334,7 +335,6 @@ theorem RingHom.asBoolAlg_comp (g : β →+* γ) (f : α →+* β) :
 end RingToAlgebra
 
 /-! ### Turning a Boolean algebra into a Boolean ring -/
-
 
 section AlgebraToRing
 
@@ -518,7 +518,6 @@ theorem BoundedLatticeHom.asBoolRing_comp (g : BoundedLatticeHom β γ) (f : Bou
 end AlgebraToRing
 
 /-! ### Equivalence between Boolean rings and Boolean algebras -/
-
 
 /-- Order isomorphism between `α` considered as a Boolean ring considered as a Boolean algebra and
 `α`. -/

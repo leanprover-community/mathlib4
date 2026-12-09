@@ -26,6 +26,7 @@ To show that a given `n : ℕ` is not a `q`-th power, we find a natural number `
 such that `k ^ q < n < (k + 1) ^ q`, using binary search.
 
 ## TODO
+
 Disprove `Irrational x` for rational `x`.
 -/
 
@@ -70,8 +71,8 @@ private theorem not_power_nat_of_bounds {n k d : ℕ}
     n ≠ m ^ d := by
   intro h
   rw [h] at h_left h_right
-  have : k < m := lt_of_pow_lt_pow_left' d h_left
-  have : m < k + 1 := lt_of_pow_lt_pow_left' d h_right
+  have : k < m := lt_of_pow_lt_pow_left d h_left
+  have : m < k + 1 := lt_of_pow_lt_pow_left d h_right
   lia
 
 private theorem not_power_nat_pow_of_bounds {n k p q : ℕ}

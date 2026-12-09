@@ -32,7 +32,6 @@ For convenience, this file also provides `CliffordAlgebra.foldl`, implemented vi
 
 @[expose] public section
 
-
 universe u1 u2 u3
 
 variable {R M N : Type*}
@@ -156,7 +155,6 @@ theorem left_induction {P : CliffordAlgebra Q → Prop} (algebraMap : ∀ r : R,
 
 /-! ### Versions with extra state -/
 
-
 /-- Auxiliary definition for `CliffordAlgebra.foldr'` -/
 def foldr'Aux (f : M →ₗ[R] CliffordAlgebra Q × N →ₗ[R] N) :
     M →ₗ[R] Module.End R (CliffordAlgebra Q × N) := by
@@ -191,12 +189,12 @@ def foldr' (f : M →ₗ[R] CliffordAlgebra Q × N →ₗ[R] N)
 theorem foldr'_algebraMap (f : M →ₗ[R] CliffordAlgebra Q × N →ₗ[R] N)
     (hf : ∀ m x fx, f m (ι Q m * x, f m (x, fx)) = Q m • fx) (n r) :
     foldr' Q f hf n (algebraMap R _ r) = r • n :=
-  congr_arg Prod.snd (foldr_algebraMap _ _ _ _ _)
+  congr_arg Prod.snd (foldr_algebraMap ..)
 
 theorem foldr'_ι (f : M →ₗ[R] CliffordAlgebra Q × N →ₗ[R] N)
     (hf : ∀ m x fx, f m (ι Q m * x, f m (x, fx)) = Q m • fx) (n m) :
     foldr' Q f hf n (ι Q m) = f m (1, n) :=
-  congr_arg Prod.snd (foldr_ι _ _ _ _ _)
+  congr_arg Prod.snd (foldr_ι ..)
 
 theorem foldr'_ι_mul (f : M →ₗ[R] CliffordAlgebra Q × N →ₗ[R] N)
     (hf : ∀ m x fx, f m (ι Q m * x, f m (x, fx)) = Q m • fx) (n m) (x) :
