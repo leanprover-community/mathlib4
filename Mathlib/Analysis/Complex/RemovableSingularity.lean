@@ -132,7 +132,7 @@ theorem tendsto_limUnder_of_differentiable_on_punctured_nhds_of_bounded_under {f
 
 /-- **Weierstrass–Casorati theorem**. If `f` is holomorphic on a punctured neighborhood of `a`
 but is not meromorphic at `a`, then its image on every punctured neighborhood of `a` is dense. -/
-theorem dense_image_punctured_nhds_of_not_meromorphicAt {f : ℂ → ℂ} {a : ℂ} {s : Set ℂ}
+theorem dense_image_nhdsNE_of_not_meromorphicAt {f : ℂ → ℂ} {a : ℂ} {s : Set ℂ}
     (hd : ∀ᶠ z in 𝓝[≠] a, DifferentiableAt ℂ f z) (hf : ¬ MeromorphicAt f a) (hs : s ∈ 𝓝 a) :
     Dense (f '' (s \ {a})) := by
   by_contra h
@@ -157,7 +157,6 @@ theorem dense_image_punctured_nhds_of_not_meromorphicAt {f : ℂ → ℂ} {a : �
   let G := update g a (limUnder (𝓝[≠] a) g)
   have hG : AnalyticAt ℂ G a :=
     (differentiableOn_update_limUnder_of_bddAbove ht hg hb).analyticAt ht
-  -- Taking the reciprocal preserves meromorphicity, including at zeros of `G`.
   apply hf
   refine ((MeromorphicAt.const w a).add hG.meromorphicAt.inv).congr ?_
   filter_upwards [self_mem_nhdsWithin] with z (hz : z ≠ a)
