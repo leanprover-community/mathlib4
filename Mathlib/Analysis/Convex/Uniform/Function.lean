@@ -5,33 +5,30 @@ Authors: Chenyi Li, Ziyu Wang, Yaël Dillies
 -/
 module
 
-public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Convex.Function
+public import Mathlib.Analysis.Normed.Module.Basic
 
 /-!
-# Uniformly and strongly convex functions
+# Uniformly convex functions
 
-In this file, we define uniformly convex functions and strongly convex functions.
+In this file, we define uniformly convex and uniformly concave functions.
 
 For a real normed space `E`, a uniformly convex function with modulus `φ : ℝ → ℝ` is a function
 `f : E → ℝ` such that `f (t • x + (1 - t) • y) ≤ t • f x + (1 - t) • f y - t * (1 - t) * φ ‖x - y‖`
 for all `t ∈ [0, 1]`.
 
-A `m`-strongly convex function is a uniformly convex function with modulus `fun r ↦ m / 2 * r ^ 2`.
-If `E` is an inner product space, this is equivalent to `x ↦ f x - m / 2 * ‖x‖ ^ 2` being convex.
+See `Mathlib/Analysis/Convex/Strong/Basic.lean` for strongly convex functions,
+i.e., uniformly convex functions with modulus `fun r ↦ m / 2 * r ^ 2`.
 
 ## TODO
 
-Prove derivative properties of strongly convex functions.
+Prove derivative properties of uniformly convex functions.
 -/
 
 @[expose] public section
 
-open Real
-
-variable {E : Type*} [NormedAddCommGroup E]
-
-section NormedSpace
-variable [NormedSpace ℝ E] {φ ψ : ℝ → ℝ} {s : Set E} {m : ℝ} {f g : E → ℝ}
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {φ ψ : ℝ → ℝ} {s : Set E}
+  {f g : E → ℝ}
 
 /-- A function `f` from a real normed space is uniformly convex with modulus `φ` if
 `f (t • x + (1 - t) • y) ≤ t • f x + (1 - t) • f y - t * (1 - t) * φ ‖x - y‖` for all `t ∈ [0, 1]`.
@@ -109,69 +106,3 @@ lemma UniformConvexOn.sub (hf : UniformConvexOn s φ f) (hg : UniformConcaveOn s
 
 lemma UniformConcaveOn.sub (hf : UniformConcaveOn s φ f) (hg : UniformConvexOn s ψ g) :
     UniformConcaveOn s (φ + ψ) (f - g) := by simpa using! hf.add hg.neg
-
-/-- A function `f` from a real normed space is `m`-strongly convex if it is uniformly convex with
-modulus `φ(r) = m / 2 * r ^ 2`.
-
-In an inner product space, this is equivalent to `x ↦ f x - m / 2 * ‖x‖ ^ 2` being convex. -/
-def StrongConvexOn (s : Set E) (m : ℝ) : (E → ℝ) → Prop :=
-  UniformConvexOn s fun r ↦ m / (2 : ℝ) * r ^ 2
-
-/-- A function `f` from a real normed space is `m`-strongly concave if is strongly concave with
-modulus `φ(r) = m / 2 * r ^ 2`.
-
-In an inner product space, this is equivalent to `x ↦ f x + m / 2 * ‖x‖ ^ 2` being concave. -/
-def StrongConcaveOn (s : Set E) (m : ℝ) : (E → ℝ) → Prop :=
-  UniformConcaveOn s fun r ↦ m / (2 : ℝ) * r ^ 2
-
-variable {s : Set E} {f : E → ℝ} {m n : ℝ}
-
-nonrec lemma StrongConvexOn.mono (hmn : m ≤ n) (hf : StrongConvexOn s n f) : StrongConvexOn s m f :=
-  hf.mono fun r ↦ by gcongr
-
-nonrec lemma StrongConcaveOn.mono (hmn : m ≤ n) (hf : StrongConcaveOn s n f) :
-    StrongConcaveOn s m f := hf.mono fun r ↦ by gcongr
-
-@[simp] lemma strongConvexOn_zero : StrongConvexOn s 0 f ↔ ConvexOn ℝ s f := by
-  simp [StrongConvexOn, ← Pi.zero_def]
-
-@[simp] lemma strongConcaveOn_zero : StrongConcaveOn s 0 f ↔ ConcaveOn ℝ s f := by
-  simp [StrongConcaveOn, ← Pi.zero_def]
-
-nonrec lemma StrongConvexOn.strictConvexOn (hf : StrongConvexOn s m f) (hm : 0 < m) :
-    StrictConvexOn ℝ s f := hf.strictConvexOn fun r hr ↦ by positivity
-
-nonrec lemma StrongConcaveOn.strictConcaveOn (hf : StrongConcaveOn s m f) (hm : 0 < m) :
-    StrictConcaveOn ℝ s f := hf.strictConcaveOn fun r hr ↦ by positivity
-
-end NormedSpace
-
-section InnerProductSpace
-variable [InnerProductSpace ℝ E] {s : Set E} {a b m : ℝ} {x y : E} {f : E → ℝ}
-
-private lemma aux_sub (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
-    a * (f x - m / (2 : ℝ) * ‖x‖ ^ 2) + b * (f y - m / (2 : ℝ) * ‖y‖ ^ 2) +
-      m / (2 : ℝ) * ‖a • x + b • y‖ ^ 2
-      = a * f x + b * f y - m / (2 : ℝ) * a * b * ‖x - y‖ ^ 2 := by
-  rw [norm_add_sq_real, norm_sub_sq_real, norm_smul, norm_smul, real_inner_smul_left,
-    inner_smul_right, norm_of_nonneg ha, norm_of_nonneg hb, mul_pow, mul_pow]
-  obtain rfl := eq_sub_of_add_eq hab
-  ring_nf
-
-private lemma aux_add (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
-    a * (f x + m / (2 : ℝ) * ‖x‖ ^ 2) + b * (f y + m / (2 : ℝ) * ‖y‖ ^ 2) -
-      m / (2 : ℝ) * ‖a • x + b • y‖ ^ 2
-      = a * f x + b * f y + m / (2 : ℝ) * a * b * ‖x - y‖ ^ 2 := by
-  simpa [neg_div] using! aux_sub (E := E) (m := -m) ha hb hab
-
-lemma strongConvexOn_iff_convex :
-    StrongConvexOn s m f ↔ ConvexOn ℝ s fun x ↦ f x - m / (2 : ℝ) * ‖x‖ ^ 2 := by
-  refine and_congr_right fun _ ↦ forall₄_congr fun x _ y _ ↦ forall₅_congr fun a b ha hb hab ↦ ?_
-  simp_rw [sub_le_iff_le_add, smul_eq_mul, aux_sub ha hb hab, mul_assoc, mul_left_comm]
-
-lemma strongConcaveOn_iff_convex :
-    StrongConcaveOn s m f ↔ ConcaveOn ℝ s fun x ↦ f x + m / (2 : ℝ) * ‖x‖ ^ 2 := by
-  refine and_congr_right fun _ ↦ forall₄_congr fun x _ y _ ↦ forall₅_congr fun a b ha hb hab ↦ ?_
-  simp_rw [← sub_le_iff_le_add, smul_eq_mul, aux_add ha hb hab, mul_assoc, mul_left_comm]
-
-end InnerProductSpace

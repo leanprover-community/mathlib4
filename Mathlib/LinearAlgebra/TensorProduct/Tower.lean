@@ -435,7 +435,7 @@ def cancelBaseChange : M ⊗[A] (A ⊗[R] N) ≃ₗ[B] M ⊗[R] N :=
 
 /-- Base change distributes over tensor product. -/
 def distribBaseChange : A ⊗[R] (N ⊗[R] Q) ≃ₗ[A] (A ⊗[R] N) ⊗[A] (A ⊗[R] Q) :=
-  (cancelBaseChange _ _ _ _ _ ≪≫ₗ assoc _ _ _ _ _ _).symm
+  (cancelBaseChange .. ≪≫ₗ assoc ..).symm
 
 variable {M P N Q}
 
@@ -609,7 +609,7 @@ attribute [local instance] ULift.algebra' in
 def uliftEquiv : ULift.{u₁} (M ⊗[R] N) ≃ₗ[A] ULift.{u₂} M ⊗[ULift.{u₃} R] ULift.{u₄} N :=
   ULift.moduleEquiv ≪≫ₗ
     AlgebraTensorModule.congr ULift.moduleEquiv.symm ULift.moduleEquiv.symm ≪≫ₗ
-    (equivOfCompatibleSMul _ _ _ _ _)
+    (equivOfCompatibleSMul ..)
 
 variable {M N}
 

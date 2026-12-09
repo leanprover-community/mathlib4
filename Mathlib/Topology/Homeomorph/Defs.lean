@@ -503,21 +503,23 @@ variable {F α β : Type*} [TopologicalSpace α] [TopologicalSpace β] [EquivLik
 
 /-- Turn an element of a type `F` satisfying `HomeomorphClass F α β` into an actual
 `Homeomorph`. -/
-def ofClass [h : HomeomorphClass F α β] (f : F) : α ≃ₜ β :=
+protected def ofClass [h : HomeomorphClass F α β] (f : F) : α ≃ₜ β :=
   { (f : α ≃ β) with
     continuous_toFun := h.map_continuous f
     continuous_invFun := h.inv_continuous f }
 
-@[deprecated (since := "2026-10-15")] alias _root_.HomeomorphClass.toHomeomorph := ofClass
+@[deprecated (since := "2026-10-15")]
+alias _root_.HomeomorphClass.toHomeomorph := Homeomorph.ofClass
 
 @[simp]
-protected theorem coe_ofClass [h : HomeomorphClass F α β] (f : F) : ⇑(ofClass f) = ⇑f :=
+protected theorem coe_ofClass [h : HomeomorphClass F α β] (f : F) : ⇑(Homeomorph.ofClass f) = ⇑f :=
   rfl
 
 @[deprecated (since := "2026-10-15")]
 protected alias _root_.HomeomorphClass.coe_coe := Homeomorph.coe_ofClass
 
-theorem ofClass_injective [HomeomorphClass F α β] : Function.Injective (ofClass : F → α ≃ₜ β) :=
+theorem ofClass_injective [HomeomorphClass F α β] :
+    Function.Injective (Homeomorph.ofClass : F → α ≃ₜ β) :=
   fun _ _ e ↦ DFunLike.ext _ _ fun a ↦ congr($e a)
 
 @[deprecated (since := "2026-10-16")]
