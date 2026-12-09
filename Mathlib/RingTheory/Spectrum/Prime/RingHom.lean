@@ -88,12 +88,10 @@ def comapEquiv (e : R ≃+* S) : PrimeSpectrum R ≃o PrimeSpectrum S where
   toFun := comap e.symm.toRingHom
   invFun := comap e.toRingHom
   left_inv x := by
-    rw [← comap_comp_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.toRingHom_eq_coe, RingEquiv.symm_comp]
+    rw [← comap_comp_apply, RingEquiv.symm_comp]
     rfl
   right_inv x := by
-    rw [← comap_comp_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.toRingHom_eq_coe, RingEquiv.comp_symm]
+    rw [← comap_comp_apply, RingEquiv.comp_symm]
     rfl
   map_rel_iff' {I J} := Ideal.comap_le_comap_iff_of_surjective _ e.symm.surjective ..
 

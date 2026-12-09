@@ -127,9 +127,9 @@ theorem map_algebraMap {F E A : Type*} [Field F] [Field E] [CommRing A]
 stronger assumptions on `B`. -/
 @[simp]
 lemma ker_aeval_eq_span_minpoly :
-    RingHom.ker (RingHomClass.toRingHom <| Polynomial.aeval x) = A[X] ∙ minpoly A x := by
+    RingHom.ker (Polynomial.aeval x).toRingHom = A[X] ∙ minpoly A x := by
   ext p
-  simp_rw [RingHom.mem_ker, RingHom.coe_coe, ← minpoly.dvd_iff, Submodule.mem_span_singleton,
+  simp_rw [RingHom.mem_ker, AlgHom.coe_toRingHom, ← minpoly.dvd_iff, Submodule.mem_span_singleton,
     dvd_iff_exists_eq_mul_left, smul_eq_mul, eq_comm (a := p)]
 
 variable {A x}
@@ -210,8 +210,8 @@ theorem neg {B : Type*} [Ring B] [Algebra A B] (x : B) :
 theorem map_eq_of_equiv_equiv {R S T : Type*} [CommRing R] [IsDomain R] [Ring S] [Ring T]
     [IsDomain S] [IsDomain T] [Algebra R S] [Algebra A T] [Algebra.IsIntegral R S]
     {f : R ≃+* A} {g : S ≃+* T}
-    (hcomp : (algebraMap A T).comp f = (g : S →+* T).comp (algebraMap R S)) (x : S) :
-    map f (minpoly R x) = minpoly A (g x) := by
+    (hcomp : (algebraMap A T).comp f.toRingHom = g.toRingHom.comp (algebraMap R S)) (x : S) :
+    map f.toRingHom (minpoly R x) = minpoly A (g x) := by
   refine minpoly.eq_of_irreducible_of_monic ?_ ?_ ?_
   · rw [← mapEquiv_apply, MulEquiv.irreducible_iff]
     exact minpoly.irreducible (Algebra.IsIntegral.isIntegral x)

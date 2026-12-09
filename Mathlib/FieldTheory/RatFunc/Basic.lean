@@ -644,8 +644,8 @@ by mapping both the numerator and denominator and quotienting them. -/
 def liftAlgHom : K⟮X⟯ →ₐ[S] L :=
   { liftRingHom φ.toRingHom hφ with
     commutes' := fun r => by
-      simp_rw [RingHom.toFun_eq_coe, AlgHom.toRingHom_eq_coe, algebraMap_apply r,
-        liftRingHom_apply_div, AlgHom.coe_toRingHom, map_one, div_one, AlgHom.commutes] }
+      simp_rw [RingHom.toFun_eq_coe, AlgHom.toRingHom_eq_ofClass, algebraMap_apply r,
+        liftRingHom_apply_div, RingHom.coe_ofClass, map_one, div_one, AlgHom.commutes] }
 
 theorem liftAlgHom_apply_ofFractionRing_mk (n : K[X]) (d : K[X]⁰) :
     liftAlgHom φ hφ (ofFractionRing (Localization.mk n d)) = φ n / φ d :=
