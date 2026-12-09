@@ -49,8 +49,8 @@ instance [Algebra.IsSeparable p.ResidueField q.ResidueField] :
     (RingEquiv.ofBijective _ p.bijective_algebraMap_quotient_residueField).surjective x
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
   apply (RingEquiv.ofBijective _ q.bijective_algebraMap_quotient_residueField).injective
-  simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply, RingEquiv.symm_apply_apply,
-    RingEquiv.apply_symm_apply]
+  simp only [RingHom.coe_comp, RingEquiv.coe_toRingHom, Function.comp_apply,
+    RingEquiv.symm_apply_apply, RingEquiv.apply_symm_apply]
   simp [RingHom.algebraMap_toAlgebra, ← IsScalarTower.algebraMap_apply]
 
 variable {p q} in

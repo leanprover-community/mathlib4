@@ -145,7 +145,10 @@ instance [CommSemiring S] [Algebra S R] : Algebra S (AdjoinRoot f) :=
 def mkₐ : R[X] →ₐ[R] AdjoinRoot f :=
   Ideal.Quotient.mkₐ R _
 
-@[simp, norm_cast] theorem mkₐ_toRingHom : ↑(mkₐ f) = mk f := rfl
+@[simp, norm_cast] theorem toRingHom_mkₐ : (mkₐ f).toRingHom = mk f := rfl
+
+@[deprecated toRingHom_mkₐ +typeChanged (since := "2026-12-09")]
+theorem mkₐ_toRingHom : RingHom.ofClass (mkₐ f) = mk f := rfl
 
 @[simp] theorem coe_mkₐ : ⇑(mkₐ f) = mk f := rfl
 
@@ -177,7 +180,7 @@ variable (S) in
 /-- Embedding of the original ring `R` into `AdjoinRoot p`. -/
 abbrev ofAlgHom : R →ₐ[S] AdjoinRoot p := Algebra.algHom S R <| AdjoinRoot p
 
-@[simp] lemma toRingHom_ofAlgHom : ofAlgHom S p = of p := rfl
+@[simp] lemma toRingHom_ofAlgHom : (ofAlgHom S p).toRingHom = of p := rfl
 
 @[simp] lemma coe_ofAlgHom : ⇑(ofAlgHom S p) = of p := rfl
 
@@ -321,12 +324,12 @@ variable [CommRing T] [Algebra S R] [Algebra S T] (p : R[X])
 
 /-- Produce an algebra homomorphism `AdjoinRoot f →ₐ[R] S` sending `root f` to
 a root of `f` in `S`. -/
-def liftAlgHom (i : R →ₐ[S] T) (x : T) (h : p.eval₂ i x = 0) : AdjoinRoot p →ₐ[S] T where
+def liftAlgHom (i : R →ₐ[S] T) (x : T) (h : p.eval₂ i.toRingHom x = 0) : AdjoinRoot p →ₐ[S] T where
   __ := lift i.toRingHom _ h
   commutes' r := by simp [lift_of h, AdjoinRoot.algebraMap_eq']
 
 @[simp] lemma toRingHom_liftAlgHom (i : R →ₐ[S] T) (x : T) (h) :
-    (liftAlgHom p i x h : AdjoinRoot p →+* T) = lift i.toRingHom _ h := rfl
+    (liftAlgHom p i x h).toRingHom = lift i.toRingHom _ h := rfl
 
 lemma coe_liftAlgHom (i : R →ₐ[S] T) (x : T) (h) : ⇑(liftAlgHom p i x h) = lift i.toRingHom _ h :=
   rfl
@@ -337,7 +340,7 @@ lemma liftAlgHom_of (i : R →ₐ[S] T) (x : T) (h) (r : R) : liftAlgHom p i x h
 
 @[simp]
 lemma liftAlgHom_mk (i : R →ₐ[S] T) (x : T) (h) (f : R[X]) :
-    liftAlgHom p i x h (mk p f) = eval₂ i x f := rfl
+    liftAlgHom p i x h (mk p f) = eval₂ i.toRingHom x f := rfl
 
 @[simp]
 lemma liftAlgHom_root (i : R →ₐ[S] T) (x : T) (h) : liftAlgHom p i x h (root p) = x := by
@@ -420,16 +423,16 @@ lemma map_comp_map (f : R →+* S) (g : S →+* T) (p : R[X]) (q : S[X]) (r : T[
         (hg.trans <| by simpa [Polynomial.map_map] using Polynomial.map_dvd g hf) := by ext <;> simp
 
 /-- `AdjoinRoot.map` as a `RingEquiv`. -/
-def mapRingEquiv (f : R ≃+* S) (p : R[X]) (q : S[X]) (h : Associated (p.map f) q) :
+def mapRingEquiv (f : R ≃+* S) (p : R[X]) (q : S[X]) (h : Associated (p.map f.toRingHom) q) :
     AdjoinRoot p ≃+* AdjoinRoot q :=
   .ofRingHom
-    (map f p q h.symm.dvd)
-    (map f.symm q p <| by
+    (map f.toRingHom p q h.symm.dvd)
+    (map f.symm.toRingHom q p <| by
       simpa [Polynomial.map_map] using map_dvd f.symm.toRingHom h.dvd)
     (by ext <;> simp) (by ext <;> simp)
 
 @[simp] lemma coe_mapRingEquiv (f : R ≃+* S) (p : R[X]) (q : S[X]) (h) :
-    ⇑(mapRingEquiv f p q h) = map f p q h.symm.dvd := rfl
+    ⇑(mapRingEquiv f p q h) = map f.toRingHom p q h.symm.dvd := rfl
 
 @[simp] lemma symm_mapRingEquiv (f : R ≃+* S) (p : R[X]) (q : S[X]) (h) :
     (mapRingEquiv f p q h).symm = mapRingEquiv f.symm q p (by
@@ -438,13 +441,13 @@ def mapRingEquiv (f : R ≃+* S) (p : R[X]) (q : S[X]) (h : Associated (p.map f)
 variable [CommRing U] [Algebra R S] [Algebra R T] [Algebra R U]
 
 /-- `AdjoinRoot.map` as an `AlgHom`. -/
-def mapAlgHom (f : S →ₐ[R] T) (p : S[X]) (q : T[X]) (h : q ∣ p.map f) :
+def mapAlgHom (f : S →ₐ[R] T) (p : S[X]) (q : T[X]) (h : q ∣ p.map f.toRingHom) :
     AdjoinRoot p →ₐ[R] AdjoinRoot q where
-  __ := map f p q h
+  __ := map f.toRingHom p q h
   commutes' r := by simp [map, AdjoinRoot.algebraMap_eq']
 
 @[simp] lemma coe_mapAlgHom (f : S →ₐ[R] T) (p : S[X]) (q : T[X]) (h) :
-    ⇑(mapAlgHom f p q h) = map f p q h := rfl
+    ⇑(mapAlgHom f p q h) = map f.toRingHom p q h := rfl
 
 lemma mapAlgHom_comp_mapAlgHom (f : S →ₐ[R] T) (g : T →ₐ[R] U) (p : S[X]) (q : T[X]) (r : U[X])
     (hf hg) :
@@ -457,25 +460,21 @@ lemma mapAlgHom_comp_mapAlgHom (f : S →ₐ[R] T) (g : T →ₐ[R] U) (p : S[X]
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- `AdjoinRoot.map` as an `AlgEquiv`. -/
-def mapAlgEquiv (f : S ≃ₐ[R] T) (p : S[X]) (q : T[X]) (h : Associated (p.map f) q) :
+def mapAlgEquiv (f : S ≃ₐ[R] T) (p : S[X]) (q : T[X]) (h : Associated (p.map f.toRingHom) q) :
     AdjoinRoot p ≃ₐ[R] AdjoinRoot q :=
   .ofAlgHom
     (mapAlgHom f p q h.symm.dvd)
     (mapAlgHom f.symm q p <| by
-      -- FIXME: Coercion hell. See https://github.com/leanprover-community/mathlib4/issues/31365.
-      have : (RingHomClass.toRingHom f.toRingEquiv.symm).comp (RingHomClass.toRingHom f) =
-        .id S := by ext; exact f.symm_apply_apply _
-      simpa [Polynomial.map_map, -RingEquiv.symm_mk, this] using! map_dvd f.symm.toRingHom h.dvd)
+      have : f.symm.toRingHom.comp f.toRingHom = .id S := by ext; exact f.symm_apply_apply _
+      simpa [Polynomial.map_map, this] using! map_dvd f.symm.toRingHom h.dvd)
     (by ext <;> simp) (by ext <;> simp)
 
 @[simp] lemma coe_mapAlgEquiv (f : S ≃ₐ[R] T) (p : S[X]) (q : T[X]) (h) :
-    ⇑(mapAlgEquiv f p q h) = map f p q h.symm.dvd := rfl
+    ⇑(mapAlgEquiv f p q h) = map f.toRingHom p q h.symm.dvd := rfl
 
 @[simp] lemma symm_mapAlgEquiv (f : S ≃ₐ[R] T) (p : S[X]) (q : T[X]) (h) :
     (mapAlgEquiv f p q h).symm = mapAlgEquiv f.symm q p (by
-      -- FIXME: Coercion hell. See https://github.com/leanprover-community/mathlib4/issues/31365.
-      have : (RingHomClass.toRingHom f.toRingEquiv.symm).comp (RingHomClass.toRingHom f) =
-        .id S := by ext; exact f.symm_apply_apply _
+      have : f.symm.toRingHom.comp f.toRingHom = .id S := by ext; exact f.symm_apply_apply _
       simpa [Polynomial.map_map, -RingEquiv.symm_mk, this]
         using! associated_map_map f.symm.toRingHom h.symm) := rfl
 
@@ -561,7 +560,6 @@ where finally
   case mapf =>
     rw [AlgHom.comp_apply, AlgHom.comp_apply, AlgHom.id_comp, coe_ofAlgHom,
       liftAlgHom_of, liftAlgHom_root, aeval_def, algebraMap_eq, coe_liftAlgHom]
-    dsimp only [AlgHom.toRingHom_eq_coe]
     rw [hom_eval₂, lift_root, lift_comp_of, Algebra.toRingHom_ofId, eval₂_eq_eval_map,
       algebraMap_eq', algebraMap_eq]
     conv =>
@@ -572,7 +570,6 @@ where finally
   case groot =>
     rw [eval₂_eq_eval_map, Polynomial.map_sub, Polynomial.map_C, Polynomial.map_map,
       AlgHom.coe_toRingHom, liftAlgHom_root, toRingHom_liftAlgHom]
-    dsimp only [AlgHom.toRingHom_eq_coe]
     rw [lift_comp_of, Algebra.toRingHom_ofId, eval_sub, eval_C, eval_map, ← aeval_def,
       sub_self]
   case mapg =>
@@ -1006,7 +1003,7 @@ def Polynomial.quotQuotEquivComm :
   quotientEquiv (span ({f.map (Ideal.Quotient.mk I)} : Set (Polynomial (R ⧸ I))))
     (span {Ideal.Quotient.mk (I.map Polynomial.C) f}) (polynomialQuotientEquivQuotientPolynomial I)
     (by
-      rw [map_span, Set.image_singleton, RingHom.coe_coe,
+      rw [map_span, Set.image_singleton, RingEquiv.coe_toRingHom,
         polynomialQuotientEquivQuotientPolynomial_map_mk I f])
 
 @[simp]
@@ -1096,12 +1093,12 @@ def tensorAlgEquiv (p : S[X]) (q : (T ⊗[R] S)[X]) (h : p.map includeRight.toRi
       (mapAlgHom includeRight p q <| by exact h.symm.dvd) fun _ _ ↦ .all ..)
     (liftAlgHom _ (Algebra.TensorProduct.map (AlgHom.id T T)
       (((Algebra.ofId S (AdjoinRoot p))).restrictScalars R)) (1 ⊗ₜ root _) ?_) ?_ ?_
-  · simp only [← h, AlgHom.toRingHom_eq_coe]
+  · simp only [← h]
     rw [Polynomial.eval₂_map]
     change Polynomial.eval₂ ((Algebra.TensorProduct.map (AlgHom.id R T) _).comp _).toRingHom _ _ = _
-    simp only [map_comp_includeRight, AlgHom.toRingHom_eq_coe, AlgHom.comp_toRingHom,
-      AlgHom.coe_restrictScalars, ← Polynomial.eval₂_map]
-    change Polynomial.eval₂ _ ((RingHomClass.toRingHom includeRight) (root p)) (p.map (of _)) = _
+    simp only [map_comp_includeRight, AlgHom.toRingHom_comp, AlgHom.toRingHom_restrictScalars,
+      toRingHom_ofId, algebraMap_eq, ← eval₂_map]
+    change Polynomial.eval₂ _ (includeRight.toRingHom (root p)) (p.map (of _)) = _
     rw [Polynomial.eval₂_hom]
     simp [Polynomial.eval_map]
   · ext
@@ -1138,13 +1135,13 @@ noncomputable def quotientEquivQuotientMinpolyMap (pb : PowerBasis R S) (I : Ide
                   (AdjoinRoot.equiv' (minpoly R pb.gen) pb
                         (by rw [AdjoinRoot.aeval_eq, AdjoinRoot.mk_self])
                         (minpoly.aeval _ _)).symm.toRingEquiv
-                  (by rw [Ideal.map_map,
+                  (by rw [Ideal.map_map, AlgEquiv.toRingHom_toRingEquiv,
                       ← AlgEquiv.toRingHom_toAlgHom, ← AdjoinRoot.algebraMap_eq,
                       AlgHom.comp_algebraMap]))
                 (algebraMap R (S ⧸ I.map (algebraMap R S)) x) = algebraMap R _ x from fun x => by
                   rw [← Ideal.Quotient.mk_algebraMap, Ideal.quotientEquiv_apply,
-                    RingHom.toFun_eq_coe, Ideal.quotientMap_mk,
-                    RingHom.coe_coe, AlgEquiv.coe_toRingEquiv, AlgEquiv.commutes,
+                    RingHom.toFun_eq_coe, Ideal.quotientMap_mk, RingEquiv.coe_toRingHom,
+                    AlgEquiv.coe_toRingEquiv, AlgEquiv.commutes,
                     Quotient.mk_algebraMap])).trans (AdjoinRoot.quotEquivQuotMap _ _)
 
 -- This lemma should have the simp tag but this causes a lint issue.

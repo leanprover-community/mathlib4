@@ -61,7 +61,7 @@ variable (R : Type u) (S : Type v) [CommRing R] [CommRing S] [Algebra R S]
 
 /-- The kernel of the multiplication map `S ⊗[R] S →ₐ[R] S`. -/
 abbrev KaehlerDifferential.ideal : Ideal (S ⊗[R] S) :=
-  RingHom.ker ((TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S) : S ⊗[R] S →+* S)
+  RingHom.ker (TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S).toRingHom
 
 variable {S}
 
@@ -111,7 +111,7 @@ theorem KaehlerDifferential.submodule_span_range_eq_ideal :
     exact KaehlerDifferential.one_smul_sub_smul_one_mem_ideal _ _
   · rintro x (hx : _ = _)
     have : x - TensorProduct.lmul' (S := S) R x ⊗ₜ[R] (1 : S) = x := by
-      rw [← RingHom.coe_coe, hx, TensorProduct.zero_tmul, sub_zero]
+      rw [← AlgHom.coe_toRingHom, hx, TensorProduct.zero_tmul, sub_zero]
     rw [← this]
     clear this hx
     refine TensorProduct.inductionOn x ?_ ?_
@@ -294,7 +294,7 @@ def Derivation.liftKaehlerDifferential (D : Derivation R S M) : Ω[S⁄R] →ₗ
     · rintro x hx y -
       rw [RingHom.mem_ker] at hx
       dsimp
-      rw [Derivation.tensorProductTo_mul, ← RingHom.coe_coe, hx, y.prop, zero_smul, zero_smul,
+      rw [Derivation.tensorProductTo_mul, ← AlgHom.coe_toRingHom, hx, y.prop, zero_smul, zero_smul,
         zero_add]
     · intro x y ex ey; rw [map_add, ex, ey, zero_add]
 
@@ -366,7 +366,7 @@ def KaehlerDifferential.quotientCotangentIdealRingEquiv :
     (S ⊗ S ⧸ KaehlerDifferential.ideal R S ^ 2) ⧸ (KaehlerDifferential.ideal R S).cotangentIdeal ≃+*
       S := by
   have : Function.RightInverse (TensorProduct.includeLeft (R := R) (S := R) (A := S) (B := S))
-      (↑(TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S) : S ⊗[R] S →+* S) := by
+      (TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S).toRingHom := by
     intro x; rw [AlgHom.coe_toRingHom, ← AlgHom.comp_apply, TensorProduct.lmul'_comp_includeLeft]
     rfl
   refine (Ideal.quotCotangent _).trans ?_

@@ -237,8 +237,7 @@ This definition does not depend on the choice of `bₘ`
 (see `LinearMap.polyCharpolyAux_basisIndep`). -/
 noncomputable
 def polyCharpolyAux : Polynomial (MvPolynomial ι R) :=
-  (charpoly.univ R ιM).map <|
-    (RingHomClass.toRingHom <| MvPolynomial.aeval (φ.toMvPolynomial b bₘ.end))
+  (charpoly.univ R ιM).map (MvPolynomial.aeval (φ.toMvPolynomial b bₘ.end)).toRingHom
 
 set_option backward.defeqAttrib.useBackward true in
 open Algebra.TensorProduct MvPolynomial in
@@ -251,10 +250,9 @@ lemma polyCharpolyAux_baseChange (A : Type*) [CommRing A] [Algebra R A] :
   congr 1
   apply MvPolynomial.ringHom_ext
   · intro r
-    simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply,
-      map_C, aeval_C, algebraMap_eq]
+    simp
   · rintro ij
-    simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply, map_X, aeval_X]
+    simp only [RingHom.coe_comp, AlgHom.coe_toRingHom, Function.comp_apply, map_X, aeval_X]
     rw [toMvPolynomial_comp _ (basis A (Basis.end bₘ)), ← toMvPolynomial_baseChange]
     suffices toMvPolynomial (M₂ := (Module.End A (TensorProduct R A M)))
         (basis A bₘ.end) (basis A bₘ).end (tensorProduct R A M M) ij = X ij by
@@ -278,7 +276,7 @@ open LinearMap in
 lemma polyCharpolyAux_map_eq_toMatrix_charpoly (x : L) :
     (polyCharpolyAux φ b bₘ).map (MvPolynomial.eval (b.repr x)) =
       (toMatrix bₘ bₘ (φ x)).charpoly := by
-  rw [polyCharpolyAux, Polynomial.map_map, MvPolynomial.coe_aeval_eq_eval₂Hom,
+  rw [polyCharpolyAux, Polynomial.map_map, MvPolynomial.toRingHom_aeval_eq_eval₂Hom,
     MvPolynomial.comp_eval₂Hom, charpoly.univ_map_eval₂Hom]
   congr
   ext
@@ -340,7 +338,7 @@ lemma polyCharpolyAux_basisIndep {ιM' : Type*} [Fintype ιM'] [DecidableEq ιM'
   let f : Polynomial (MvPolynomial ι R) → Polynomial (MvPolynomial ι R) :=
     Polynomial.map (MvPolynomial.aeval X).toRingHom
   have hf : Function.Injective f := by
-    simp only [f, aeval_X_left, AlgHom.toRingHom_eq_coe, AlgHom.id_toRingHom]
+    simp only [aeval_X_left, AlgHom.toRingHom_id, f]
     exact Polynomial.map_injective (RingHom.id _) Function.injective_id
   apply hf
   let _h1 : Module.Finite (MvPolynomial ι R) (TensorProduct R (MvPolynomial ι R) M) :=
@@ -366,7 +364,7 @@ def polyCharpoly : Polynomial (MvPolynomial ι R) :=
 
 lemma polyCharpoly_eq_of_basis [DecidableEq ιM] (bₘ : Basis ιM R M) :
     polyCharpoly φ b = (charpoly.univ R ιM).map
-      (RingHomClass.toRingHom <| MvPolynomial.aeval (φ.toMvPolynomial b bₘ.end)) := by
+      (MvPolynomial.aeval (φ.toMvPolynomial b bₘ.end)).toRingHom := by
   rw [polyCharpoly, φ.polyCharpolyAux_basisIndep b (Module.Free.chooseBasis R M) bₘ,
     polyCharpolyAux]
 
@@ -417,7 +415,7 @@ lemma polyCharpoly_coeff_eq_zero_of_basis (b : Basis ι R L) (b' : Basis ι' R L
   apply_fun (MvPolynomial.aeval g) at H
   have : toMvPolynomial b' B φ = fun i ↦ (MvPolynomial.aeval g) (toMvPolynomial b B φ i) :=
     funext <| toMvPolynomial_comp b' b B φ LinearMap.id
-  rwa [map_zero, RingHom.coe_coe, MvPolynomial.comp_aeval_apply, ← this] at H
+  rwa [map_zero, AlgHom.coe_toRingHom, MvPolynomial.comp_aeval_apply, ← this] at H
 
 lemma polyCharpoly_coeff_eq_zero_iff_of_basis (b : Basis ι R L) (b' : Basis ι' R L) (k : ℕ) :
     (polyCharpoly φ b).coeff k = 0 ↔ (polyCharpoly φ b').coeff k = 0 := by
