@@ -84,7 +84,7 @@ noncomputable def isAdjoinRootMonic :
 
 @[simp]
 theorem isAdjoinRootMonic_root : (isAdjoinRootMonic a b).root = (ω : QuadraticAlgebra R a b) := by
-  simp [IsAdjoinRoot.root]
+  simp [isAdjoinRootMonic, IsAdjoinRoot.root]
 
 end QuadraticAlgebra
 
