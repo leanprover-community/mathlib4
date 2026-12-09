@@ -14,6 +14,7 @@ public import Mathlib.Order.SetNotation
 A *filter* on a type `α` is a collection of sets of `α` which contains the whole `α`,
 is upwards-closed, and is stable under intersection. Filters are mostly used to
 abstract two related kinds of ideas:
+
 * *limits*, including finite or infinite limits of sequences, finite or infinite limits of functions
   at a point or at infinity, etc...
 * *things happening eventually*, including things happening for large enough `n : ℕ`, or near enough

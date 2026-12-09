@@ -1006,7 +1006,7 @@ def Polynomial.quotQuotEquivComm :
   quotientEquiv (span ({f.map (Ideal.Quotient.mk I)} : Set (Polynomial (R ⧸ I))))
     (span {Ideal.Quotient.mk (I.map Polynomial.C) f}) (polynomialQuotientEquivQuotientPolynomial I)
     (by
-      rw [map_span, Set.image_singleton, RingEquiv.coe_toRingHom,
+      rw [map_span, Set.image_singleton, RingHom.coe_coe,
         polynomialQuotientEquivQuotientPolynomial_map_mk I f])
 
 @[simp]
@@ -1144,7 +1144,7 @@ noncomputable def quotientEquivQuotientMinpolyMap (pb : PowerBasis R S) (I : Ide
                 (algebraMap R (S ⧸ I.map (algebraMap R S)) x) = algebraMap R _ x from fun x => by
                   rw [← Ideal.Quotient.mk_algebraMap, Ideal.quotientEquiv_apply,
                     RingHom.toFun_eq_coe, Ideal.quotientMap_mk,
-                    RingEquiv.coe_toRingHom, AlgEquiv.coe_toRingEquiv, AlgEquiv.commutes,
+                    RingHom.coe_coe, AlgEquiv.coe_toRingEquiv, AlgEquiv.commutes,
                     Quotient.mk_algebraMap])).trans (AdjoinRoot.quotEquivQuotMap _ _)
 
 -- This lemma should have the simp tag but this causes a lint issue.
