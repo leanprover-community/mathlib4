@@ -68,15 +68,6 @@ lemma discreteMeasure_apply [Countable ι] (p : ι → ℝ≥0∞) (x : ι → �
     discreteMeasure p x s = ∑' i, p i * dirac (x i) s := by
   simp [discreteMeasure, sum_apply_of_countable]
 
-lemma smul_dirac_le_discreteMeasure (p : ι → ℝ≥0∞) (x : ι → α) (i : ι) :
-    p i • dirac (x i) ≤ discreteMeasure p x :=
-  le_sum (fun i ↦ p i • dirac (x i)) i
-
-/-- The weight of a point is at most the mass of the point. -/
-lemma le_discreteMeasure_apply_singleton (p : ι → ℝ≥0∞) (x : ι → α) (i : ι) :
-    p i ≤ discreteMeasure p x {x i} := by
-  simpa using Measure.le_iff'.1 (smul_dirac_le_discreteMeasure p x i) {x i}
-
 lemma dirac_absolutelyContinuous_discreteMeasure {p : ι → ℝ≥0∞} (x : ι → α) {i : ι}
     (hi : p i ≠ 0) : dirac (x i) ≪ discreteMeasure p x :=
   absolutelyContinuous_sum_right i (absolutelyContinuous_smul hi)
