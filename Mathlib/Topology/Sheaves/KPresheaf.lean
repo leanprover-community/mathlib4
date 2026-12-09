@@ -115,15 +115,18 @@ variable (K) in
 @[no_expose]
 def toKPresheafObj : A := colimit ((Set.subtypeVal_monotone K.openNhds).functor.op ⋙ F)
 
-/-- The canonical map from a value of the presheaf over an open subset to a value of it's
-  coresponding K-presheaf -/
+/-- Let `K` be a compact subset of a topological space `X`, `U` be a relatively compact open
+neighbourhood of `K`, and `F`a presheaf over `X`.
+
+Then `ιToKPresheafObj U` coresponds to the canonical map from `F.obj (op U.val)` to
+`F.toKPresheafObj K`. -/
 @[no_expose]
-def ιToKPresheafObj (U : (K.openNhds)) :
+def ιToKPresheafObj (U : K.openNhds) :
     F.obj (op U.val) ⟶ F.toKPresheafObj K :=
   colimit.ι ((Set.subtypeVal_monotone K.openNhds).functor.op ⋙ F) _
 
 @[reassoc (attr := simp)]
-lemma toKPresheafObj_w {U V : (K.openNhds)} (i : op U ⟶ op V) :
+lemma toKPresheafObj_w {U V : K.openNhds} (i : op U ⟶ op V) :
     F.map i ≫ F.ιToKPresheafObj V = F.ιToKPresheafObj U :=
   colimit.w ((Set.subtypeVal_monotone K.openNhds).functor.op ⋙ F) i
 
@@ -137,7 +140,8 @@ def toKPresheafObjCocone :
   ι.app U := ιToKPresheafObj F U.unop
 
 variable (K) in
-/-- The evidence that `F.toKPresheafObjCocone` is a colimit cocone -/
+/-- If `F` is a presheaf and `K` is a compact, then `F.toKPresheafObj K` identifies to the colimit
+of `F.obj (op U.val)` for all open neighbourhoods `U` of `K`. -/
 @[no_expose]
 def isColimitToKPresheafObjCocone : IsColimit (toKPresheafObjCocone F K) :=
   colimit.isColimit _
@@ -156,34 +160,37 @@ lemma toKPresheafObj_ι_desc {K : Compacts X}
     c.ι.app (op U) :=
   (isColimitToKPresheafObjCocone F K).fac ..
 
-/-- The canonical map from a value of the presheaf over an open subset relatively compact to a
-value of it's coresponding K-presheaf.
+/-- Let `K` be a compact subset of a topological space `X`, `U` be a relatively compact open
+neighbourhood of `K`, and `F`a presheaf over `X`.
 
-It correspond to `ιToKPresheafObj` in the case where we want to work only with
-the opens neigbourhoods of `K` that are relatively compact.
+Then `ιToKPresheafObjRc U` coresponds to the canonical map from `F.obj (op U.val)` to
+`F.toKPresheafObj K` obtained with `ιToKPresheafObj` by forgetting that Ù` is relatively comapct.
 
 In particular, this will allow to prove that the adjunction below is an equivalence of categories
 at the level of (K-)sheaves. -/
-def ιToKPresheafObjRc (U : (K.openRcNhds)) :
+def ιToKPresheafObjRc (U : K.openRcNhds) :
     F.obj (op U.val) ⟶ F.toKPresheafObj K :=
   F.ιToKPresheafObj (K.openRcNhdsToOpenNhds_mono.functor.obj U)
 
 @[reassoc (attr := simp)]
-lemma toKPresheafObjRc_w {U V : (K.openRcNhds)} (i : op U ⟶ op V) :
+lemma toKPresheafObjRc_w {U V : K.openRcNhds} (i : op U ⟶ op V) :
     F.map i ≫ F.ιToKPresheafObjRc V = F.ιToKPresheafObjRc U :=
   F.toKPresheafObj_w <| op (K.openRcNhdsToOpenNhds_mono.functor.map i.unop)
 
 variable (K) in
-/-- The cocone structure of `F.toKPresheafObj K` over all values of opens subset
- relatively compact that contains `K` -/
+
+/-- The cocone structure of `F.toKPresheafObj K` over all values of relatively compacts opens subset
+that contains `K` -/
 @[simps, implicit_reducible]
 def toKPresheafObjRcCocone :
     Cocone ((Set.subtypeVal_monotone K.openRcNhds).functor.op ⋙ F) where
-  pt := toKPresheafObj F K
-  ι.app U := ιToKPresheafObjRc F U.unop
+  pt := F.toKPresheafObj K
+  ι.app U := F.ιToKPresheafObjRc U.unop
 
 variable (K) in
-/-- The evidence that `F.toKPresheafObjRcCocone` is a colimit cocone -/
+/-- If `F` is a presheaf and `K` is a compact, then `F.toKPresheafObj K` identifies to the colimit
+of `F.obj (op U.val)` for all open relatively compacts neighbourhoods `U` of `K`.
+-/
 def isColimitToKPresheafObjRcCocone [T2Space X] [LocallyCompactSpace X] :
     IsColimit (toKPresheafObjRcCocone F K) :=
   (Functor.Final.isColimitWhiskerEquiv (K.openRcNhdsToOpenNhds_mono.functor.op) _).symm
@@ -235,8 +242,7 @@ lemma toKPresheafObj_hom_ext' {Y : A} {K : (Compacts X)ᵒᵖ}
 
 @[simp, reassoc]
 lemma toKPresheafMap_comp {K L M : Compacts X} (i : K ⟶ L) (j : L ⟶ M) :
-    F.toKPresheafMap (i ≫ j) = F.toKPresheafMap j ≫
-    F.toKPresheafMap i :=
+    F.toKPresheafMap (i ≫ j) = F.toKPresheafMap j ≫ F.toKPresheafMap i :=
   F.toKPresheaf.map_comp ..
 
 /-- The `.app` component of `TopCat.Presheaf.toKPresheafFunctorMap` -/
@@ -286,8 +292,10 @@ variable (U) in
 def toPresheafObj (U : Opens X) : A :=
   limit ((Set.subtypeVal_monotone U.compactsInside).functor.op ⋙ G)
 
-/-- The canonical map to a value of the K-presheaf over a compact subset to a value of it's
-coresponding presheaf -/
+/-- Let `U` be an open subset of a topological space `X`, and `K` be a compact inside `U`.
+
+Then `πToPresheafObj K` coresponds to the canonical map from `G.toPresheafObj U` to
+`G.obj (op K.val)`. -/
 @[no_expose]
 def πToPresheafObj (K : U.compactsInside) :
     G.toPresheafObj U ⟶ G.obj (op K.val) :=
@@ -307,7 +315,8 @@ def toPresheafObjCone :
   π.app U := πToPresheafObj G U.unop
 
 variable (U) in
-/-- The evidence that `G.toPresheafObjCone` is a limit cone. -/
+/-- If `G` is a K-presheaf and `U` is an open, then `G.toPresheafObj U` identifies to the limit of
+`G.obj (op U.val)` for all compact `K` inside `U`. -/
 @[no_expose]
 def isLimitToPresheafObjCone : IsLimit (toPresheafObjCone G U) :=
   limit.isLimit _
@@ -361,7 +370,8 @@ def toPresheafFunctorMapApp {G1 G2 : KPresheaf A X} (σ : G1 ⟶ G2) (U : Opens 
 @[reassoc (attr := simp)]
 lemma toPresheafFunctorMapApp_π {G1 G2 : KPresheaf A X} (σ : G1 ⟶ G2) {U : Opens X}
     (K : U.compactsInside) : toPresheafFunctorMapApp σ U ≫ G2.πToPresheafObj K =
-    G1.πToPresheafObj K ≫ σ.app (op K.val) := limMap_π _ (op K)
+    G1.πToPresheafObj K ≫ σ.app (op K.val) :=
+  limMap_π _ (op K)
 
 /-- The natural transformation between presheaves induced by a natural transformation between
 their coresponding K-presheaves -/
@@ -401,7 +411,7 @@ namespace adjunction
 variable {F : Presheaf A X} {G : KPresheaf A X} (τ : F.toKPresheaf ⟶ G)
   (σ : F ⟶ G.toPresheaf) (K : Compacts X) (U : Opens X)
 
-/-- The cone to build `KPresheaf.adjunction.homEquivToFunhomEquivToFun` -/
+/-- The cone to build `KPresheaf.adjunction.homEquivToFun` -/
 @[simps, implicit_reducible]
 def homEquivToFunCone : Cone <| (Set.subtypeVal_monotone U.compactsInside).functor.op ⋙ G where
   pt := F.obj (op U)
@@ -420,7 +430,7 @@ def homEquivToFun : F ⟶ G.toPresheaf where
     op (openNhdsOfCompactsInside (baseChangeCompactsInside i.unop K)) ⟶
     op (openNhdsOfCompactsInside K) from i) _
 
-/-- The cocone to build `KPresheaf.adjunction.homEquivInvFunhomEquivToFun` -/
+/-- The cocone to build `KPresheaf.adjunction.homEquivInvFun` -/
 @[simps, implicit_reducible]
 def homEquivInvFunCocone : Cocone <| (Set.subtypeVal_monotone K.openNhds).functor.op ⋙ F where
   pt := G.obj (op K)
@@ -436,39 +446,30 @@ def homEquivInvFun : F.toKPresheaf ⟶ G where
       op (compactsInsideOfOpenNhds U) ⟶ op (compactsInsideOfOpenNhds (baseChangeOpenNhds i.unop U))
       from i)).symm
 
-variable (F) in
-/-- The bijection between `F.toKPresheaf ⟶ G` to `F ⟶ G.toPresheaf` -/
-def homEquiv : (F.toKPresheaf ⟶ G) ≃ (F ⟶ G.toPresheaf) where
- toFun := homEquivToFun
- invFun := homEquivInvFun
- left_inv _ := by aesop
- right_inv _ := by aesop
-
 end adjunction
 
-/-- The adjunction between `toKpresheafFunctor` and `toPresheafFunctor` -/
+/-- The adjunction between `toKPresheafFunctor` and `toPresheafFunctor` -/
 @[no_expose]
-def adjunction : (toKPresheafFunctor (A := A) (X := X)) ⊣ (toPresheafFunctor) :=
+def adjunction : toKPresheafFunctor (A := A) (X := X) ⊣ toPresheafFunctor :=
   Adjunction.mkOfHomEquiv ⟨fun _ _ => {
     toFun := adjunction.homEquivToFun
     invFun :=  adjunction.homEquivInvFun
     left_inv _:= by aesop
-    right_inv _ := by aesop}
-    , by aesop, by aesop⟩
+    right_inv _ := by aesop} , by aesop, by aesop⟩
 
 attribute [local simp] adjunction in
 @[simp]
-lemma adjunctionUnitAppCompToKPresheafπToPresheafObjEq (F : Presheaf A X) (U : (Opens X)ᵒᵖ)
+lemma adjunction_unit_app_app_πToPresheafObj (F : Presheaf A X) (U : (Opens X)ᵒᵖ)
     (K : U.unop.compactsInside) :
-    (adjunction.unit.app F).app U ≫ (F.toKPresheaf.πToPresheafObj K) =
+    (adjunction.unit.app F).app U ≫ F.toKPresheaf.πToPresheafObj K =
     F.ιToKPresheafObj (openNhdsOfCompactsInside K):= by
   aesop
 
 attribute [local simp] adjunction in
 @[simp]
-lemma toPresheafιToKPresheafObjCompAdjunctionCounitAppEq (G : KPresheaf A X) (K : (Compacts X)ᵒᵖ)
+lemma ιToKPresheafObj_adjunction_counit_app_app (G : KPresheaf A X) (K : (Compacts X)ᵒᵖ)
      (U : K.unop.openNhds) :
-    (G.toPresheaf.ιToKPresheafObj U) ≫ (adjunction.counit.app G).app K =
+    G.toPresheaf.ιToKPresheafObj U ≫ (adjunction.counit.app G).app K =
     G.πToPresheafObj (compactsInsideOfOpenNhds U):= by
   aesop
 
