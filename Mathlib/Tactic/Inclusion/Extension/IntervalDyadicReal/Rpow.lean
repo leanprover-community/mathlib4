@@ -139,7 +139,7 @@ theorem rpow_mem {x y : ℝ} {I J : Interval Dyadic} (hx : x ∈ I) (hy : y ∈ 
     simp only [Dyadic.toReal_zero, WithTop.coe_zero, WithTop.coe_le_zero] at hx₀'
     rcases lt_trichotomy I.lb 0 with hIlb | hIlb | hIlb
     · simp only [hIlb, ↓reduceIte]
-      rcases eq_or_lt_of_le (by simpa) with rfl | hx₀
+      rcases eq_or_lt_of_le hx₀' with rfl | hx₀
       · exact Interval.hull_mem_right f <| rpow_mem_zeroRpow hy
       · exact Interval.hull_mem_left f <| rpow_mem_negRpow hx hx₀ hy prec
     · simp only [hIlb, lt_self_iff_false, ↓reduceIte]
@@ -154,7 +154,9 @@ theorem rpow_mem {x y : ℝ} {I J : Interval Dyadic} (hx : x ∈ I) (hy : y ∈ 
     rcases lt_trichotomy I.lb 0 with hIlb | hIlb | hIlb
     · simp only [hIlb, ↓reduceIte]
       rcases lt_trichotomy x 0 with hx₀ | rfl | hx₀
-      · exact Interval.hull_mem_left f <|
+      · replace hx : x ∈ I.inter (.Iic (0 : Dyadic)) :=
+          Interval.inter_mem f hx (mem_Iic_coe x 0 |>.mpr <| by simpa using hx₀.le)
+        exact Interval.hull_mem_left f <|
           Interval.hull_mem_left f <| rpow_mem_negRpow hx hx₀ hy prec
       · exact Interval.hull_mem_left f <| Interval.hull_mem_right f <| rpow_mem_zeroRpow hy
       · refine Interval.hull_mem_right f <| rpow_mem_posRpow ?_ (by simpa) hy prec
