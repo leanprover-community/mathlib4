@@ -290,6 +290,36 @@ theorem mem_curry_iff {f : Ultrafilter α} {g : Ultrafilter β} {s : Set (α × 
     s ∈ f.curry g ↔ ∀ᶠ a in f, ∀ᶠ b in g, (a, b) ∈ s :=
   .rfl
 
+variable {g : Ultrafilter β} {t : Set β}
+
+theorem eventually_curry_iff {p : α × β → Prop} :
+    (∀ᶠ x in f.curry g, p x) ↔ ∀ᶠ x in f, ∀ᶠ y in g, p (x, y) :=
+  Filter.eventually_curry_iff
+
+theorem frequently_curry_iff (p : α × β → Prop) :
+    (∃ᶠ x in f.curry g, p x) ↔ ∃ᶠ x in f, ∃ᶠ y in g, p (x, y) :=
+  Filter.frequently_curry_iff p
+
+theorem tendsto_curry {φ : α → β → γ} {lc : Filter γ}
+    (h : ∀ᶠ a in f, Tendsto (fun b ↦ φ a b) g lc) : Tendsto ↿φ (f.curry g) lc :=
+  Filter.Tendsto.curry h
+
+theorem frequently_curry_prod_iff :
+    (∃ᶠ x in f.curry g, x ∈ s ×ˢ t) ↔ (∃ᶠ x in f, x ∈ s) ∧ ∃ᶠ y in g, y ∈ t :=
+  Filter.frequently_curry_prod_iff
+
+theorem eventually_curry_prod_iff : (∀ᶠ x in f.curry g, x ∈ s ×ˢ t) ↔ s ∈ f ∧ t ∈ g :=
+  Filter.eventually_curry_prod_iff
+
+theorem prod_mem_curry_iff : s ×ˢ t ∈ f.curry g ↔ s ∈ f ∧ t ∈ g :=
+  Ultrafilter.eventually_curry_prod_iff
+
+theorem prod_mem_curry (hs : s ∈ f) (ht : t ∈ g) : s ×ˢ t ∈ f.curry g :=
+  eventually_curry_prod_iff.2 ⟨hs, ht⟩
+
+theorem curry_le_prod : ↑(f.curry g ) ≤ (↑f : Filter α) ×ˢ (g : Filter β) :=
+  Filter.curry_le_prod
+
 section
 
 attribute [local instance] Filter.monad Filter.lawfulMonad
