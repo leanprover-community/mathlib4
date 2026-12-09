@@ -343,12 +343,6 @@ jobs:
           EOF
           echo "LAKE_CONFIG=${config}" >> "$GITHUB_ENV"
 
-      - name: Isolate the artifact cache
-        run: |
-          cache="${RUNNER_TEMP}/lake-consume-cache"
-          mkdir -p "${cache}"
-          echo "LAKE_CACHE_DIR=${cache}" >> "$GITHUB_ENV"
-
       - name: Create the project
         run: |
           mkdir downstream
