@@ -1046,7 +1046,7 @@ end annihilator
 
 namespace Ideal
 
-variable {R : Type*} {S : Type*}
+variable {R S : Type*}
 
 section Semiring
 
