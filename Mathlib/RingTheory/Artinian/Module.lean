@@ -32,7 +32,6 @@ itself, or simply Artinian if it is both left and right Artinian.
 * `IsArtinianRing.equivPi`: a reduced commutative Artinian ring `R` is isomorphic to a finite
   product of fields (and therefore is a semisimple ring and a decomposition monoid; moreover
   `R[X]` is also a decomposition monoid).
-
 * `IsArtinian.isSemisimpleModule_iff_jacobson`: an Artinian module is semisimple
   iff its Jacobson radical is zero.
 * `instIsSemiprimaryRingOfIsArtinianRing`: an Artinian ring `R` is semiprimary, in particular
