@@ -128,12 +128,12 @@ theorem norm_mul_le_const_mul_norm {i : ι} (hBi : B i = (1 : L))
     apply le_trans hk
     -- We use the above property again.
     obtain ⟨k', hk'⟩ : ∃ (k' : ι),
-        ‖∑ j : ι, B.repr y j • B.repr (B k * B j) ixy‖ ≤
+        ‖∑ j : ι, B.repr y j * B.repr (B k * B j) ixy‖ ≤
           ‖B.repr y k' • B.repr (B k * B k') ixy‖ := by
       obtain ⟨k, hk0, hk⟩ := hna'.finset_image_add _ (univ : Finset ι)
         (map_zero_le (NormedField.toMulRingNorm K))
       exact ⟨k, hk⟩
-    apply le_trans (mul_le_mul_of_nonneg_left hk' (norm_nonneg _))
+    grw [hk']
     -- Now an easy computation leads to the desired conclusion.
     rw [norm_smul, mul_assoc, mul_comm (B.norm (B c.fst * B c.snd)), ← mul_assoc]
     exact mul_le_mul (mul_le_mul (B.norm_repr_le_norm _) (B.norm_repr_le_norm _)

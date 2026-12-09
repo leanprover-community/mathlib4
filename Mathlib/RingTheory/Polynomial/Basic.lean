@@ -912,7 +912,7 @@ lemma aeval_natDegree_le {R : Type*} [CommSemiring R] {m n : ℕ}
   apply (Finset.sum_le_sum _).trans this
   rintro i -
   apply Polynomial.natDegree_pow_le.trans
-  exact mul_le_mul' le_rfl (hf i)
+  grw [hf i]
 
 theorem isNoetherianRing_fin_0 [IsNoetherianRing R] :
     IsNoetherianRing (MvPolynomial (Fin 0) R) := by

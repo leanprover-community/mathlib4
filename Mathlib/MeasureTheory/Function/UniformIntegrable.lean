@@ -618,7 +618,7 @@ theorem unifIntegrable_of (hp : 1 ≤ p) (hp' : p ≠ ∞) {f : ι → α → β
       gcongr
       rwa [one_div, rpow_inv_le_iff (toReal_pos hpzero hp')]
     _ ≤ (ε / 2) + (ε / 2) := by
-      apply add_le_add_right
+      gcongr
       rw [← ENNReal.mul_comm_div, ENNReal.le_div_iff_mul_le (.inr hε.ne') (.inl ofNat_ne_top),
         mul_comm _ 2, ← mul_assoc, ← mul_div_assoc]
       exact (mul_le_mul_left ENNReal.div_self_le_one ε).trans_eq (one_mul ε)
