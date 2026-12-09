@@ -46,7 +46,7 @@ Secondly, we prove the result in the case of `C : R → R[X₁, ..., Xₘ]` by c
 with itself `m` times. See the (private) lemma `chevalley_mvPolynomialC`.
 
 Note that, if composing the first result for `C : R → R[X₁]` and `C : R[X₁] → R[X₁, X₂]` naïvely,
-the second map `C : R[X₁] → R[X₁, X₂]` won't *see* the `X₁`-degree of the polynomials used to
+the second map `C : R[X₁] → R[X₁, X₂]` won't _see_ the `X₁`-degree of the polynomials used to
 describe the constructible set in `Spec R[X₁]`. One therefore needs to track a subgroup of the ring
 which all coefficients of all used polynomials lie in.
 

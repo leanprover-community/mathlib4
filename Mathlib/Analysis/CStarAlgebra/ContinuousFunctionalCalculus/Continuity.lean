@@ -19,7 +19,7 @@ which operates on bare functions `f : R → R` instead and takes a junk value wh
 continuous on the spectrum of `a`.  In this file we provide some lemma concerning the continuity
 of `cfc`, subject to natural hypotheses.
 
-However, the continuous functional calculus is *also* continuous in the variable `a`, but there
+However, the continuous functional calculus is _also_ continuous in the variable `a`, but there
 are some conditions that must be satisfied. In particular, given a function `f : R → R` the map
 `a ↦ cfc f a` is continuous so long as `a` varies over a collection of elements satisfying the
 predicate `p` and their spectra are collectively contained in a compact set on which `f` is

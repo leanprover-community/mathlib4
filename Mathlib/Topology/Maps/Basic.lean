@@ -514,7 +514,7 @@ theorem isOpenMap_iff_image_interior : IsOpenMap f ↔ ∀ s, f '' interior s �
   ⟨IsOpenMap.image_interior_subset, fun hs u hu =>
     subset_interior_iff_isOpen.mp <| by simpa only [hu.interior_eq] using hs u⟩
 
-/-- A map is open if and only if the `Set.kernImage` of every *closed* set is closed. -/
+/-- A map is open if and only if the `Set.kernImage` of every _closed_ set is closed. -/
 lemma isOpenMap_iff_closure_kernImage :
     IsOpenMap f ↔ ∀ {s : Set X}, closure (kernImage f s) ⊆ kernImage f (closure s) := by
   rw [isOpenMap_iff_image_interior, compl_surjective.forall]

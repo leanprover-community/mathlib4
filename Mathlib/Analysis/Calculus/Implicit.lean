@@ -41,7 +41,7 @@ invertible derivative `∂f/∂y`, see `ContDiffAt.implicitFunction`.
   differentiable in a neighborhood as well. Current setup only proves differentiability at one
   point for the implicit function constructed in this file (as opposed to an unspecified implicit
   function). One of the ways to overcome this difficulty is to use uniqueness of the implicit
-  function in the general version of the theorem. Another way is to prove that *any* implicit
+  function in the general version of the theorem. Another way is to prove that _any_ implicit
   function satisfying some predicate is strictly differentiable.
 
 ## Tags

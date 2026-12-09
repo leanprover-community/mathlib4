@@ -40,10 +40,10 @@ values when either `a` does not satisfy the property `p`, or else when the funct
 argument to `cfc` is not continuous on the spectrum of `a`.
 
 This completely unbundled approach may give up some conveniences, but it allows for tremendous
-freedom. In particular, `cfc f a` makes sense for *any* `a : A` and `f : R → R`. This is quite
+freedom. In particular, `cfc f a` makes sense for _any_ `a : A` and `f : R → R`. This is quite
 useful in a variety of settings, but perhaps the most important is the following.
 Besides being a star algebra homomorphism sending the identity to `a`, the key property enjoyed
-by the continuous functional calculus is the *composition property*, which guarantees that
+by the continuous functional calculus is the _composition property_, which guarantees that
 `cfc (g ∘ f) a = cfc g (cfc f a)` under suitable hypotheses on `a`, `f` and `g`. Note that this
 theorem is nearly impossible to state nicely in terms of `cfcHom` (see `cfcHom_comp`). An
 additional advantage of the unbundled approach is that expressions like `fun x : R ↦ x⁻¹` are valid
@@ -75,7 +75,7 @@ matrix `a : Matrix n n ℂ`, and, because this set is discrete, any function is 
 spectrum. The continuous functional calculus allows us to make sense of expressions like `log a`
 (`:= cfc log a`), and when `0 ∉ spectrum ℂ a`, we get the nice property `exp (log a) = a`, which
 arises from the composition property `cfc exp (cfc log a) = cfc (exp ∘ log) a = cfc id a = a`, since
-`exp ∘ log = id` *on the spectrum of `a`*. Of course, there are other ways to make sense of `exp`
+`exp ∘ log = id` _on the spectrum of `a`_. Of course, there are other ways to make sense of `exp`
 and `log` for matrices (power series), and these agree with the continuous functional calculus.
 In fact, given `f : C(spectrum ℂ a, ℂ)`, `cfc f a` amounts to diagonalizing `a` (possible since `a`
 is normal), and applying `f` to the resulting diagonal entries. That is, if `a = u * d * star u`

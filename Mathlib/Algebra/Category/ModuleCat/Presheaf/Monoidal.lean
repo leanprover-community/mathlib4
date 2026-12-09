@@ -62,7 +62,7 @@ unfolding `⋙`, which is `@[implicit_reducible]`.
 
 Potential fix: Concentrate on removing `respectTransparency false` first.
 For example, do this by making `ModuleCat.RestrictScalars.obj'` and `ModuleCat.restrictScalars`
-implicit-reducible *at their definition site*.
+implicit-reducible _at their definition site_.
 Without the backward-compatibility flag `respectTransparency false`, Lean bumps transparency for
 instance-implicit arguments to `implicit`, thereby comparing the synthesized and unified instances
 at implicit transparency instead of the stricter instance transparency.

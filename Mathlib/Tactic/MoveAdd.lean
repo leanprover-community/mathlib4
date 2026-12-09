@@ -283,7 +283,7 @@ it rearranges the operands of such subexpressions following the order implied by
 (as in `reorderUsing`),
 it returns the list of pairs of expressions `(old_sum, new_sum)`, for which `old_sum ≠ new_sum`
 sorted by decreasing value of `Lean.Expr.size`.
-In particular, a subexpression of an `old_sum` can only appear *after* its over-expression.
+In particular, a subexpression of an `old_sum` can only appear _after_ its over-expression.
 -/
 def rankSums (tgt : Expr) (instructions : List (Expr × Bool)) : MetaM (List (Expr × Expr)) := do
   let sums ← getOps op (← instantiateMVars tgt)

@@ -77,7 +77,7 @@ section Squash
 
 /-!
 We will show the equivalence of the computations by induction. To make the induction work, we need
-to be able to *squash* the nth and (n + 1)th value of a sequence. This squashing itself and the
+to be able to _squash_ the nth and (n + 1)th value of a sequence. This squashing itself and the
 lemmas about it are not very interesting. As a reader, you hence might want to skip this section.
 -/
 

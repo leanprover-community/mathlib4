@@ -25,7 +25,7 @@ conditions, see the file `Mathlib/Topology/Separation/Hausdorff.lean`.
   `hasSeparatingCovers_iff_separatedNhds` to witness when two `Set`s have `SeparatedNhds`.
 * `T0Space`: A T₀/Kolmogorov space is a space where, for every two points `x ≠ y`,
   there is an open set that contains one, but not the other.
-* `R0Space`: An R₀ space (sometimes called a *symmetric space*) is a topological space
+* `R0Space`: An R₀ space (sometimes called a _symmetric space_) is a topological space
   such that the `Specializes` relation is symmetric.
 * `T1Space`: A T₁/Fréchet space is a space where every singleton set is closed.
   This is equivalent to, for every pair `x ≠ y`, there existing an open set containing `x`

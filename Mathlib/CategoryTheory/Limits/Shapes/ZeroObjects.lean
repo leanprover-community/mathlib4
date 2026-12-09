@@ -204,7 +204,7 @@ variable {C}
 theorem IsZero.hasZeroObject {X : C} (hX : IsZero X) : HasZeroObject C :=
   ⟨⟨X, hX⟩⟩
 
-/-- Every zero object is isomorphic to *the* zero object. -/
+/-- Every zero object is isomorphic to _the_ zero object. -/
 def IsZero.isoZero [HasZeroObject C] {X : C} (hX : IsZero X) : X ≅ 0 :=
   hX.iso (isZero_zero C)
 

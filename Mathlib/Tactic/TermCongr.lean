@@ -567,7 +567,7 @@ partial def mkCongrOfAux (depth : Nat) (mvarCounterSaved : Nat) (lhs rhs : Expr)
 
 /--
 Generate congruence for applications `lhs` and `rhs`.
-Key detail: functions might be *overapplied* due to the values of their arguments.
+Key detail: functions might be _overapplied_ due to the values of their arguments.
 For example, `id id 2` is overapplied.
 To handle these, we need to segment the applications into their natural arities,
 since `mkHCongrWithArity'` does not know how to generate congruence lemmas for the overapplied case.

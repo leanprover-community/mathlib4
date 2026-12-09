@@ -52,7 +52,7 @@ variable {C : Type*} [Category* C] [Abelian C]
 namespace Preradical
 
 variable (C)
-/-- A preradical `Φ` is *radical* if `Φ.colon Φ ≅ Φ`. -/
+/-- A preradical `Φ` is _radical_ if `Φ.colon Φ ≅ Φ`. -/
 def isRadical : ObjectProperty (Preradical C) :=
   fun Φ ↦ IsIso (toColon Φ Φ)
 

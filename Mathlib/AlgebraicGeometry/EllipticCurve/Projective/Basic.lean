@@ -17,9 +17,9 @@ A point on the unweighted projective plane over a commutative ring `R` is an equ
 `(x, y, z) ∼ (x', y', z')` if there is some unit `u` in `Rˣ` with `(x, y, z) = (ux', uy', uz')`.
 
 Let `W` be a Weierstrass curve over a commutative ring `R` with coefficients `aᵢ`. A
-*projective point* is a point on the unweighted projective plane over `R` satisfying the
-*homogeneous Weierstrass equation* `W(X, Y, Z) = 0` in *projective coordinates*, where
-`W(X, Y, Z) := Y²Z + a₁XYZ + a₃YZ² - (X³ + a₂X²Z + a₄XZ² + a₆Z³)`. It is *nonsingular* if its
+_projective point_ is a point on the unweighted projective plane over `R` satisfying the
+_homogeneous Weierstrass equation_ `W(X, Y, Z) = 0` in _projective coordinates_, where
+`W(X, Y, Z) := Y²Z + a₁XYZ + a₃YZ² - (X³ + a₂X²Z + a₄XZ² + a₆Z³)`. It is _nonsingular_ if its
 partial derivatives `W_X(x, y, z)`, `W_Y(x, y, z)`, and `W_Z(x, y, z)` do not vanish simultaneously.
 
 This file gives an explicit implementation of equivalence classes of triples up to scaling by units,

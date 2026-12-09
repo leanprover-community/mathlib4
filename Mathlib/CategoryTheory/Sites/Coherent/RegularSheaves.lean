@@ -37,7 +37,7 @@ variable {C D E : Type*} [Category* C] [Category* D] [Category* E]
 
 open Opposite Presieve CategoryTheory.Functor
 
-/-- A presieve is *regular* if it consists of a single effective epimorphism. -/
+/-- A presieve is _regular_ if it consists of a single effective epimorphism. -/
 class Presieve.regular {X : C} (R : Presieve X) : Prop where
   /-- `R` consists of a single epimorphism. -/
   single_epi : ∃ (Y : C) (f : Y ⟶ X), R = Presieve.ofArrows (fun (_ : Unit) ↦ Y)

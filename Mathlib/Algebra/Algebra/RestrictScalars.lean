@@ -17,7 +17,7 @@ typeclass instead.
 ## Main definitions
 
 * `RestrictScalars R S M`: the `S`-module `M` viewed as an `R` module when `S` is an `R`-algebra.
-  Note that by default we do *not* have a `Module S (RestrictScalars R S M)` instance
+  Note that by default we do _not_ have a `Module S (RestrictScalars R S M)` instance
   for the original action.
   This is available as a def `RestrictScalars.moduleOrig` if really needed.
 * `RestrictScalars.addEquiv : RestrictScalars R S M ≃+ M`: the additive equivalence

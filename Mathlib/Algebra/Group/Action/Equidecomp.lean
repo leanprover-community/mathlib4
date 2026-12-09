@@ -18,13 +18,13 @@ This file develops the basic theory of equidecompositions.
 
 Let `G` be a group acting on a space `X`, and `A B : Set X`.
 
-An *equidecomposition* of `A` and `B` is typically defined as a finite partition of `A` together
+An _equidecomposition_ of `A` and `B` is typically defined as a finite partition of `A` together
 with a finite list of elements of `G` of the same size such that applying each element to the
 matching piece of the partition yields a partition of `B`.
 
 This yields a bijection `f : A ≃ B` where, given `a : A`, `f a = γ • a` for `γ : G` the group
 element for `a`'s piece of the partition. Reversing this is easy, and so we get an equivalent
-(up to the choice of group elements) definition: an *Equidecomposition* of `A` and `B` is a
+(up to the choice of group elements) definition: an _Equidecomposition_ of `A` and `B` is a
 bijection `f : A ≃ B` such that for some `S : Finset G`, `f a ∈ S • a` for all `a`.
 
 We take this as our definition as it is easier to work with. It is implemented as an element

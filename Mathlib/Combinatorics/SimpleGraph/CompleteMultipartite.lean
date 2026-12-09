@@ -41,11 +41,11 @@ A graph is complete multipartite iff non-adjacency is transitive.
 
 The definition of `completeEquipartiteGraph` is similar to `completeMultipartiteGraph`
 except that `Sigma.fst` is replaced by `Prod.fst` in the definition. The difference is that the
-former vertices are a product type whereas the latter vertices are a *dependent* product type.
+former vertices are a product type whereas the latter vertices are a _dependent_ product type.
 
 While `completeEquipartiteGraph r t` could have been defined as the specialisation
 `completeMultipartiteGraph (const (Fin r) (Fin t))` (or `turanGraph (r * t) r`), it is convenient
-to instead have a *non-dependent* *product* type for the vertices.
+to instead have a _non-dependent_ _product_ type for the vertices.
 
 See `completeEquipartiteGraph.completeMultipartiteGraph`, `completeEquipartiteGraph.turanGraph`
 for the isomorphisms between a `completeEquipartiteGraph` and a corresponding

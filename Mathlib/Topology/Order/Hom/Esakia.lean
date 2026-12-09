@@ -29,7 +29,7 @@ be satisfied by itself and all stricter types.
 
 ## References
 
-* [Wikipedia, *Esakia space*](https://en.wikipedia.org/wiki/Esakia_space)
+* [Wikipedia, _Esakia space_](https://en.wikipedia.org/wiki/Esakia_space)
 -/
 
 @[expose] public section
