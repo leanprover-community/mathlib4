@@ -421,7 +421,7 @@ def sheafPushforwardContinuousComp'
     sheafPushforwardContinuous G A K L ⋙ sheafPushforwardContinuous F A J K ≅
     sheafPushforwardContinuous FG A J L :=
   letI := isContinuous_comp F G J K L
-  sheafPushforwardContinuousComp _ _ _ _ _ _ ≪≫ sheafPushforwardContinuousIso eFG _ _ _
+  sheafPushforwardContinuousComp .. ≪≫ sheafPushforwardContinuousIso eFG _ _ _
 
 end Functor
 
