@@ -5,7 +5,7 @@ Authors: Peter Pfaffelhuber
 -/
 module
 
-public import Mathlib.MeasureTheory.Measure.DiscreteMeasure.Defs
+public import Mathlib.MeasureTheory.Measure.DiscreteMeasure.Basic
 public import Mathlib.MeasureTheory.Measure.WithDensity
 
 /-!
