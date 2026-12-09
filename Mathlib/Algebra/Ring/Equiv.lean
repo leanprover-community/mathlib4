@@ -633,8 +633,24 @@ alias coe_addMonoidHom_refl := toAddMonoidHom_refl
 /-! `RingEquiv.coe_mulEquiv_refl` and `RingEquiv.coe_addEquiv_refl` are proved above
 in higher generality -/
 
+/-- Reinterpret a ring equivalence as a ring homomorphism. -/
+@[coe]
+def toRingHom (e : R ≃+* S) : R →+* S :=
+  { e.toMulEquiv.toMonoidHom, e.toAddEquiv.toAddMonoidHom with }
+
+theorem toRingHom_injective : Function.Injective (toRingHom : R ≃+* S → R →+* S) := fun _ _ h =>
+  RingEquiv.ext (RingHom.ext_iff.1 h)
+
+theorem toRingHom_eq_ofClass (f : R ≃+* S) : f.toRingHom = .ofClass f := rfl
+
+@[deprecated (since := "2026-12-09")] alias toRingHom_eq_coe := toRingHom_eq_ofClass
+
 @[simp]
-theorem toRingHom_refl : (RingEquiv.refl R : R →+* R) = RingHom.id R :=
+theorem coe_toRingHom (f : R ≃+* S) : ⇑f.toRingHom = f :=
+  rfl
+
+@[simp]
+theorem toRingHom_refl : (RingEquiv.refl R).toRingHom = RingHom.id R :=
   rfl
 
 @[simp]
@@ -658,7 +674,7 @@ in higher generality -/
 
 @[simp]
 theorem toRingHom_trans [NonAssocSemiring S'] (e₁ : R ≃+* S) (e₂ : S ≃+* S') :
-    (e₁.trans e₂ : R →+* S') = (e₂ : S →+* S').comp ↑e₁ :=
+    (e₁.trans e₂).toRingHom = e₂.toRingHom.comp e₁.toRingHom :=
   rfl
 
 end Semiring
@@ -757,38 +773,27 @@ section SemiringHom
 
 variable [NonAssocSemiring R] [NonAssocSemiring S] [NonAssocSemiring S']
 
-/-- Reinterpret a ring equivalence as a ring homomorphism. -/
-def toRingHom (e : R ≃+* S) : R →+* S :=
-  { e.toMulEquiv.toMonoidHom, e.toAddEquiv.toAddMonoidHom with }
-
-theorem toRingHom_injective : Function.Injective (toRingHom : R ≃+* S → R →+* S) := fun _ _ h =>
-  RingEquiv.ext (RingHom.ext_iff.1 h)
-
 @[simp]
-theorem toRingHom_eq_coe (f : R ≃+* S) : f.toRingHom = ↑f :=
-  rfl
-
-@[simp]
-theorem coe_toRingHom (f : R ≃+* S) : ⇑f.toRingHom = f :=
-  rfl
-
-@[simp]
-theorem comp_symm (e : R ≃+* S) : (e : R →+* S).comp (e.symm : S →+* R) = RingHom.id S :=
+theorem comp_symm (e : R ≃+* S) : e.toRingHom.comp e.symm.toRingHom = RingHom.id S :=
   RingHom.ext e.apply_symm_apply
 
 @[simp]
-theorem symm_comp (e : R ≃+* S) : (e.symm : S →+* R).comp (e : R →+* S) = RingHom.id R :=
+theorem symm_comp (e : R ≃+* S) : e.symm.toRingHom.comp e.toRingHom = RingHom.id R :=
   RingHom.ext e.symm_apply_apply
 
 theorem toRingHom_inj_iff {R S : Type*} [NonAssocSemiring R] [NonAssocSemiring S]
-    (f g : R ≃+* S) : f = g ↔ (f : R →+* S) = g :=
+    (f g : R ≃+* S) : f = g ↔ f.toRingHom = g.toRingHom :=
   ⟨fun h => by rw [h], fun h => ext <| RingHom.ext_iff.mp h⟩
 
--- TODO : rename lemma
-/-- The two paths coercion can take to a `NonUnitalRingEquiv` are equivalent -/
+/-- The two paths coercion can take to a `NonUnitalRingEquiv` are equivalent. -/
 @[simp, norm_cast]
+theorem toNonUnitalRingHom_toRingHom (f : R ≃+* S) :
+    (f.toRingHom : R →ₙ+* S) = (f : R →ₙ+* S) :=
+  rfl
+
+@[deprecated toNonUnitalRingHom_toRingHom +typeChanged (since := "2026-12-09")]
 theorem toNonUnitalRingHom_commutes (f : R ≃+* S) :
-    ((f : R →+* S) : R →ₙ+* S) = (f : R →ₙ+* S) :=
+    ((RingHom.ofClass f) : R →ₙ+* S) = (f : R →ₙ+* S) :=
   rfl
 
 /-- Reinterpret a ring equivalence as a monoid homomorphism. -/
@@ -799,18 +804,24 @@ abbrev toMonoidHom (e : R ≃+* S) : R →* S :=
 abbrev toAddMonoidHom (e : R ≃+* S) : R →+ S :=
   e.toRingHom.toAddMonoidHom
 
--- TODO : rename lemma
-/-- The two paths coercion can take to an `AddMonoidHom` are equivalent -/
-theorem toAddMonoidHom_commutes (f : R ≃+* S) :
-    (f : R →+* S).toAddMonoidHom = (f : R ≃+ S).toAddMonoidHom :=
+/-- The two paths coercion can take to an `AddMonoidHom` are equivalent. -/
+theorem toAddMonoidHom_toRingHom (f : R ≃+* S) :
+    f.toRingHom.toAddMonoidHom = (f : R ≃+ S).toAddMonoidHom :=
   rfl
 
-@[deprecated (since := "2026-09-17")] alias toAddMonoidMom_commutes := toAddMonoidHom_commutes
+@[deprecated toAddMonoidHom_toRingHom +typeChanged (since := "2026-12-09")]
+theorem toAddMonoidHom_commutes (f : R ≃+* S) :
+    (RingHom.ofClass f).toAddMonoidHom = (f : R ≃+ S).toAddMonoidHom :=
+  rfl
 
--- TODO : rename lemma
-/-- The two paths coercion can take to a `MonoidHom` are equivalent -/
+/-- The two paths coercion can take to a `MonoidHom` are equivalent. -/
+theorem toMonoidHom_toRingHom (f : R ≃+* S) :
+    f.toRingHom.toMonoidHom = (f : R ≃* S).toMonoidHom :=
+  rfl
+
+@[deprecated toMonoidHom_toRingHom +typeChanged (since := "2026-12-09")]
 theorem toMonoidHom_commutes (f : R ≃+* S) :
-    (f : R →+* S).toMonoidHom = (f : R ≃* S).toMonoidHom :=
+    (RingHom.ofClass f).toMonoidHom = (f : R ≃* S).toMonoidHom :=
   rfl
 
 -- TODO : rename lemma
@@ -818,9 +829,7 @@ theorem toMonoidHom_commutes (f : R ≃+* S) :
 theorem toEquiv_commutes (f : R ≃+* S) : (f : R ≃+ S).toEquiv = (f : R ≃* S).toEquiv :=
   rfl
 
--- TODO: remove lemma when we remove the RingHom.ofClass coercion
-theorem toRingHom_refl' : (RingEquiv.refl R).toRingHom = RingHom.id R :=
-  rfl
+@[deprecated (since := "2026-12-09")] alias toRingHom_refl' := toRingHom_refl
 
 -- TODO: Delete this lemma after moving `coe` from `.ofClass` to `.toMonoidHom`, in #43765.
 theorem toMonoidHom_refl' : (RingEquiv.refl R).toMonoidHom = MonoidHom.id R :=
@@ -941,11 +950,13 @@ def ofRingHom (f : R →+* S) (g : S →+* R) (h₁ : f.comp g = RingHom.id S)
 
 attribute [simp] ofRingHom_apply
 
-theorem toRingHom_ofRingHom (f : R →+* S) (g : S →+* R) (h₁ h₂) : ofRingHom f g h₁ h₂ = f :=
+theorem toRingHom_ofRingHom (f : R →+* S) (g : S →+* R) (h₁ h₂) :
+    (ofRingHom f g h₁ h₂).toRingHom = f :=
   rfl
 
 @[simp]
-theorem ofRingHom_toRingHom (f : R ≃+* S) (g : S →+* R) (h₁ h₂) : ofRingHom (↑f) g h₁ h₂ = f :=
+theorem ofRingHom_toRingHom (f : R ≃+* S) (g : S →+* R) (h₁ h₂) :
+    ofRingHom f.toRingHom g h₁ h₂ = f :=
   ext fun _ ↦ rfl
 
 @[simp]

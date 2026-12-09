@@ -940,7 +940,7 @@ variable {F : Type*} [FunLike F R S]
 def _root_.MulSemiringActionHomClass.toMulSemiringActionHom
     [MulSemiringActionSemiHomClass F φ R S]
     (f : F) : R →ₑ+*[φ] S :=
-  { (f : R →+* S), (f : R →ₑ+[φ] S) with }
+  { RingHom.ofClass f, (f : R →ₑ+[φ] S) with }
 
 /-- Any type satisfying `MulSemiringActionHomClass` can be cast into `MulSemiringActionHom` via
   `MulSemiringActionHomClass.toMulSemiringActionHom`. -/
@@ -948,8 +948,8 @@ instance [MulSemiringActionSemiHomClass F φ R S] :
     CoeTC F (R →ₑ+*[φ] S) :=
   ⟨MulSemiringActionHomClass.toMulSemiringActionHom⟩
 
-@[norm_cast]
-theorem coe_fn_coe (f : R →ₑ+*[φ] S) : ⇑(f : R →+* S) = f :=
+@[deprecated RingHom.coe_ofClass +typeChanged (since := "2026-12-09")]
+theorem coe_fn_coe (f : R →ₑ+*[φ] S) : ⇑(RingHom.ofClass f) = f :=
   rfl
 
 @[norm_cast]
@@ -1013,7 +1013,7 @@ variable {φ φ' ψ χ}
 @[instance_reducible]
 def comp (g : S →ₑ+*[ψ] T) (f : R →ₑ+*[φ] S) [κ : MonoidHom.CompTriple φ ψ χ] : R →ₑ+*[χ] T :=
   { DistribMulActionHom.comp (g : S →ₑ+[ψ] T) (f : R →ₑ+[φ] S),
-    RingHom.comp (g : S →+* T) (f : R →+* S) with }
+    g.toRingHom.comp f.toRingHom with }
 
 @[simp]
 theorem comp_apply (g : S →ₑ+*[ψ] T) (f : R →ₑ+*[φ] S) [MonoidHom.CompTriple φ ψ χ] (x : R) :

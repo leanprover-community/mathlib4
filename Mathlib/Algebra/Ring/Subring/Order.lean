@@ -44,6 +44,11 @@ def orderedSubtype (s : Subring R) : s →+*o R where
   __ := s.subtype
   monotone' := fun _ _ h ↦ h
 
-lemma orderedSubtype_coe (s : Subring R) : Subring.orderedSubtype s = Subring.subtype s := rfl
+lemma toRingHom_orderedSubtype (s : Subring R) :
+    (Subring.orderedSubtype s).toRingHom = Subring.subtype s := rfl
+
+@[deprecated toRingHom_orderedSubtype +typeChanged (since := "2026-12-09")]
+lemma orderedSubtype_coe (s : Subring R) :
+    RingHom.ofClass (Subring.orderedSubtype s) = Subring.subtype s := rfl
 
 end Subring
