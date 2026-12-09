@@ -173,6 +173,38 @@ theorem Interval.mem_Icc_of_mem_Ioo [Preorder α] {a b x : α} {I J : Interval �
     x ∈ Interval.Icc I.lb J.ub :=
   Interval.mem_Icc_of_le ha hx.1.le hx.2.le hb
 
+theorem Interval.lb_le_of_mem_map [Preorder α] [Preorder β] (f : α ↪o β) {x : β} {a : α}
+    {I : Interval α} (hI : x ∈ I.map f) (hx : x ≤ f a) : I.lb ≤ a := by
+  have : I.lb.map f ≤ f a := hI.left.trans <| WithBot.coe_le_coe.mpr hx
+  rcases h : I.lb with _ | ⟨lb⟩
+  · exact bot_le
+  · rw [h] at this
+    exact WithBot.coe_le_coe.mpr <| OrderEmbedding.le_iff_le f |>.mp <| WithBot.coe_le_coe.mp this
+
+theorem Interval.lb_lt_of_mem_map [Preorder α] [Preorder β] (f : α ↪o β) {x : β} {a : α}
+    {I : Interval α} (hI : x ∈ I.map f) (hx : x < f a) : I.lb < a := by
+  have : I.lb.map f < f a := hI.left.trans_lt <| WithBot.coe_lt_coe.mpr hx
+  rcases h : I.lb with _ | ⟨lb⟩
+  · exact WithBot.bot_lt_coe a
+  · rw [h] at this
+    exact WithBot.coe_lt_coe.mpr <| OrderEmbedding.lt_iff_lt f |>.mp <| WithBot.coe_lt_coe.mp this
+
+theorem Interval.le_ub_of_mem_map [Preorder α] [Preorder β] (f : α ↪o β) {x : β} {a : α}
+    {I : Interval α} (hI : x ∈ I.map f) (hx : f a ≤ x) : a ≤ I.ub := by
+  have : f a ≤ I.ub.map f := hI.right.trans' <| WithTop.coe_le_coe.mpr hx
+  rcases h : I.ub with _ | ⟨ub⟩
+  · exact le_top
+  · rw [h] at this
+    exact WithTop.coe_le_coe.mpr <| OrderEmbedding.le_iff_le f |>.mp <| WithTop.coe_le_coe.mp this
+
+theorem Interval.lt_ub_of_mem_map [Preorder α] [Preorder β] (f : α ↪o β) {x : β} {a : α}
+    {I : Interval α} (hI : x ∈ I.map f) (hx : f a < x) : a < I.ub := by
+  have : f a < I.ub.map f := hI.right.trans_lt' <| WithTop.coe_lt_coe.mpr hx
+  rcases h : I.ub with _ | ⟨ub⟩
+  · exact WithTop.coe_lt_top a
+  · rw [h] at this
+    exact WithTop.coe_lt_coe.mpr <| OrderEmbedding.lt_iff_lt f |>.mp <| WithTop.coe_lt_coe.mp this
+
 /-- The intersection of two intervals. -/
 def Interval.inter [LinearOrder α] (I J : Interval α) : Interval α :=
   ⟨max I.lb J.lb, min I.ub J.ub⟩

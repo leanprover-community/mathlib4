@@ -315,19 +315,16 @@ theorem log_mem {x : ℝ} {I : Interval Dyadic} (prec : ℕ) (hx : x ∈ I) :
   extract_lets zero nonzero
   by_cases hx₀ : x = 0
   · subst x
-    have hI : I.lb ≤ 0 ∧ 0 ≤ I.ub :=
-      ⟨f.withBotMap.le_iff_le.mp <| hx.left.trans_eq (by simpa),
-      f.withTopMap.le_iff_le.mp <| hx.right.trans_eq' (by simpa)⟩
-    apply Interval.mem_map_getD_merge_left f (by simp [zero, hI])
-    simp only [hI, and_self, ↓reduceIte, Option.getD_some, log_zero, zero]
+    have hIlb : I.lb ≤ 0 := Interval.lb_le_of_mem_map f hx (by simp [fzero])
+    have hIub : 0 ≤ I.ub := Interval.le_ub_of_mem_map f hx (by simp [fzero])
+    apply Interval.mem_map_getD_merge_left f (by simp [zero, hIlb, hIub])
+    simp only [hIlb, hIub, and_self, ↓reduceIte, Option.getD_some, log_zero, zero]
     rw [← fzero]
     exact Interval.mem_map_singleton 0 f
   · have hJ : I.lb < 0 ∨ 0 < I.ub := by
       rcases lt_or_gt_of_ne hx₀ with hx₀ | hx₀
-      · exact Or.inl <| f.withBotMap.lt_iff_lt.mp <| hx.left.trans_lt <|
-          WithBot.coe_lt_coe.mpr <| hx₀.trans_eq fzero.symm
-      · exact Or.inr <| f.withTopMap.lt_iff_lt.mp <| hx.right.trans_lt' <|
-          WithTop.coe_lt_coe.mpr <| hx₀.trans_eq' fzero.symm
+      · exact Or.inl <| Interval.lb_lt_of_mem_map f hx (by simpa [fzero])
+      · exact Or.inr <| Interval.lt_ub_of_mem_map f hx (by simpa [fzero])
     apply Interval.mem_map_getD_merge_right f (by simp [nonzero, hJ])
     simp only [hJ, ↓reduceIte, Option.getD_some, nonzero]
     rw [← log_abs]

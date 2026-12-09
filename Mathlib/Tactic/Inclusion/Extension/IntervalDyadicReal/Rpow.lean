@@ -60,19 +60,16 @@ theorem rpow_mem_zeroRpow {y : ℝ} {J : Interval Dyadic} (hy : y ∈ J) :
   extract_lets zero nonzero
   by_cases hy₀ : y = 0
   · subst y
-    have hJ : J.lb ≤ 0 ∧ 0 ≤ J.ub :=
-      ⟨f.withBotMap.le_iff_le.mp <| hy.left.trans_eq (by simpa),
-      f.withTopMap.le_iff_le.mp <| hy.right.trans_eq' (by simpa)⟩
-    apply Interval.mem_map_getD_merge_left f (by simp [zero, hJ])
-    simp only [hJ, and_self, ↓reduceIte, Option.getD_some, rpow_zero, zero]
+    have hJlb : J.lb ≤ 0 := Interval.lb_le_of_mem_map f hy (by simp [fzero])
+    have hJub : 0 ≤ J.ub := Interval.le_ub_of_mem_map f hy (by simp [fzero])
+    apply Interval.mem_map_getD_merge_left f (by simp [zero, hJlb, hJub])
+    simp only [hJlb, hJub, and_self, ↓reduceIte, Option.getD_some, rpow_zero, zero]
     rw [← Rat.cast_one, ← Dyadic.toRat_one]
     exact Interval.mem_map_singleton 1 f
   · have hJ : J.lb < 0 ∨ 0 < J.ub := by
-      rcases lt_or_gt_of_ne hy₀ with hy₀ | hy₀
-      · exact Or.inl <| f.withBotMap.lt_iff_lt.mp <| hy.left.trans_lt <|
-          WithBot.coe_lt_coe.mpr <| hy₀.trans_eq fzero.symm
-      · exact Or.inr <| f.withTopMap.lt_iff_lt.mp <| hy.right.trans_lt' <|
-          WithTop.coe_lt_coe.mpr <| hy₀.trans_eq' fzero.symm
+      rcases lt_or_gt_of_ne hy₀ with hx₀ | hx₀
+      · exact Or.inl <| Interval.lb_lt_of_mem_map f hy (by simpa [fzero])
+      · exact Or.inr <| Interval.lt_ub_of_mem_map f hy (by simpa [fzero])
     apply Interval.mem_map_getD_merge_right f (by simp [nonzero, hJ])
     simp only [hJ, ↓reduceIte, Option.getD_some, nonzero]
     rw [zero_rpow_eq_iff (a := 0) |>.mpr (by simpa), ← fzero]
@@ -92,24 +89,20 @@ theorem rpow_mem {x y : ℝ} {I J : Interval Dyadic} (hx : x ∈ I) (hy : y ∈ 
   unfold rpow
   extract_lets neg zero pos
   rcases lt_trichotomy x 0 with hx₀ | rfl | hx₀
-  · have hIlb : I.lb < 0 :=
-      f.withBotMap.lt_iff_lt.mp <| hx.left.trans_lt <|
-        WithBot.coe_lt_coe.mpr <| hx₀.trans_eq fzero.symm
+  · have hIlb : I.lb < 0 := Interval.lb_lt_of_mem_map f hx (by simpa [fzero])
     apply Interval.mem_map_getD_merge_left f (by simp [neg, hIlb]) <|
       Interval.mem_map_getD_merge_left f (by simp [neg, hIlb]) ?_
     simp only [hIlb, ↓reduceIte, Option.getD_some, neg]
     replace hx : x ∈ I.inter (.Iic (0 : Dyadic)) :=
       Interval.inter_mem f hx (mem_Iic_coe x 0 |>.mpr <| by simpa using hx₀.le)
     exact rpow_mem_negRpow hx hx₀ hy prec
-  · have hIlb : I.lb ≤ 0 := f.withBotMap.le_iff_le.mp <| hx.left.trans_eq (by simpa)
-    have hIub : 0 ≤ I.ub := f.withTopMap.le_iff_le.mp <| hx.right.trans_eq' (by simpa)
+  · have hIlb : I.lb ≤ 0 := Interval.lb_le_of_mem_map f hx (by simp [fzero])
+    have hIub : 0 ≤ I.ub := Interval.le_ub_of_mem_map f hx (by simp [fzero])
     apply Interval.mem_map_getD_merge_left f (by simp [zero, hIlb, hIub]) <|
       Interval.mem_map_getD_merge_right f (by simp [zero, hIlb, hIub]) ?_
     simp only [hIlb, hIub, and_self, ↓reduceIte, Option.getD_some, zero]
     exact rpow_mem_zeroRpow hy
-  · have hIub : 0 < I.ub :=
-      f.withTopMap.lt_iff_lt.mp <| hx.right.trans_lt' <|
-        WithTop.coe_lt_coe.mpr <| hx₀.trans_eq' fzero.symm
+  · have hIub : 0 < I.ub := Interval.lt_ub_of_mem_map f hx (by simpa [fzero])
     apply Interval.mem_map_getD_merge_right f (by simp [pos, hIub])
     simp only [hIub, ↓reduceIte, Option.getD_some, pos]
     replace hx : x ∈ I.inter (.Ici (0 : Dyadic)) :=
