@@ -17,6 +17,7 @@ some basic properties of these maps.
 
 It also constructs linear equivalences between tensor products of hom modules and hom modules of
 tensor products:
+
 * `lTensorHomEquivHomLTensor`: `P ⊗ Hom(M, Q) ≃ₗ Hom(M, P ⊗ Q)` for `M` finite projective
 * `rTensorHomEquivHomRTensor`: `Hom(M, P) ⊗ Q ≃ₗ Hom(M, P ⊗ Q)` for `M` finite projective
 * `TensorProduct.homTensorHomEquiv`: `Hom(M, P) ⊗ Hom(N, Q) ≃ₗ Hom(M ⊗ N, P ⊗ Q)` for `M`, `N`

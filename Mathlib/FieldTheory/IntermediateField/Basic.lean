@@ -571,8 +571,12 @@ theorem fieldRange_toSubfield : f.fieldRange.toSubfield = (f : L →+* L').field
   rfl
 
 variable {f} in
-@[simp]
 theorem mem_fieldRange {y : L'} : y ∈ f.fieldRange ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+variable {f} in
+@[simp]
+theorem mem_fieldRange' {y : L'} : y ∈ f.fieldRange ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 /-- The isomorphism from `L` to the field range of the `AlgHom` `f`, sending `x` to `f x`. -/

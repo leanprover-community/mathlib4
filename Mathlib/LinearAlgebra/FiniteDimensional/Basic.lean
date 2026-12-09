@@ -21,6 +21,7 @@ of linear maps on such spaces.
 ## Main definitions
 
 Preservation of finite-dimensionality and formulas for the dimension are given for
+
 - submodules (`FiniteDimensional.finiteDimensional_submodule`)
 - quotients (for the dimension of a quotient, see `Submodule.finrank_quotient_add_finrank` in
   `Mathlib/LinearAlgebra/Dimension/RankNullity.lean`)
@@ -64,6 +65,7 @@ theorem _root_.LinearIndependent.lt_aleph0_of_finiteDimensional {ι : Type w} [F
     {v : ι → V} (h : LinearIndependent K v) : #ι < ℵ₀ :=
   h.lt_aleph0_of_finite
 
+attribute [local instance] Fintype.ofFinite in
 /-- If a submodule has maximal dimension in a finite-dimensional space, then it is equal to the
 whole space. -/
 theorem _root_.Submodule.eq_top_of_finrank_eq [FiniteDimensional K V] {S : Submodule K V}

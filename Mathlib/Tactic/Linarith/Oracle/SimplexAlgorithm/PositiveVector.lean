@@ -49,6 +49,7 @@ As an objective function (that we are trying to maximize) we use sum of coordina
 `strictIndexes`: it suffices to find the nonnegative vector that makes this function positive.
 
 We introduce two auxiliary variables and one constraint:
+
 * The variable `y` is interpreted as "homogenized" `1`. We need it because dealing with a
   homogenized problem is easier, but having some "unit" is necessary.
 * To bound the problem we add the constraint `x₁ + ... + xₘ + z = y` introducing new variable `z`.

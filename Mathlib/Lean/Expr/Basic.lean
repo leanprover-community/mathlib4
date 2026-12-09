@@ -256,6 +256,7 @@ section recognizers
 
 /--
 Return `some n` if `e` is one of the following
+
 - a nat literal (numeral)
 - `Nat.zero`
 - `Nat.succ x` where `isNumeral x`

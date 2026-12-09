@@ -17,6 +17,7 @@ and primitive polynomials.
 ## Main Definitions
 
 Let `p : R[X]`.
+
 - `p.content` is the `gcd` of the coefficients of `p`.
 - `p.IsPrimitive` indicates that `p.content = 1`.
 

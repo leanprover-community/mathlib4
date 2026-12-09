@@ -12,6 +12,7 @@ public import Mathlib.Topology.Sets.Closeds
 # Noetherian space
 
 A Noetherian space is a topological space that satisfies any of the following equivalent conditions:
+
 - `WellFoundedGT (TopologicalSpace.Opens α)`
 - `WellFoundedLT (TopologicalSpace.Closeds α)`
 - `∀ s : Set α, IsCompact s`

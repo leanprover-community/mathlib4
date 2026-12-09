@@ -17,6 +17,7 @@ public import Mathlib.Topology.Instances.EReal.Lemmas
 Let `X` and `Y` be convex subsets of topological vector spaces `E` and `F`,
 `X` being moreover compact,
 and let `f : X × Y → ℝ` be a function such that
+
 - for all `x ∈ X`, `f(x, ⬝)` is upper semicontinuous and quasiconcave
 - for all `y ∈ Y`, `f(⬝, y)` is lower semicontinuous and quasiconvex
 

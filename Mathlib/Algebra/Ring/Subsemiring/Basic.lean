@@ -157,8 +157,11 @@ variable (g : S →+* T) (f : R →+* S)
 def rangeS : Subsemiring S :=
   ((⊤ : Subsemiring R).map f).copy (Set.range f) Set.image_univ.symm
 
-@[simp]
 theorem mem_rangeS {f : R →+* S} {y : S} : y ∈ f.rangeS ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+@[simp]
+theorem mem_rangeS' {f : R →+* S} {y : S} : y ∈ f.rangeS ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 theorem rangeS_eq_map (f : R →+* S) : f.rangeS = (⊤ : Subsemiring R).map f := by
@@ -763,7 +766,7 @@ theorem rangeS_codRestrict {f : R →+* S} {s : σS} {h : ∀ x, f x ∈ s} :
   SetLike.coe_injective <| Set.range_codRestrict h
 
 theorem surjective_codRestrict {f : R →+* S} {s : σS} {h : ∀ x, f x ∈ s} :
-    Function.Surjective (codRestrict f s h) ↔ f.rangeS = ofClass s :=
+    Function.Surjective (codRestrict f s h) ↔ f.rangeS = Subsemiring.ofClass s :=
   (Set.surjective_codRestrict h).trans <| .symm SetLike.coe_set_eq.symm
 
 /-- The ring homomorphism from the preimage of `s` to `s`. -/

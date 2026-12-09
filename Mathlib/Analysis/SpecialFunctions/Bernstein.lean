@@ -33,6 +33,7 @@ Bernoulli trial approach the underlying probability.
 
 The proof here does not directly rely on Bernoulli's theorem,
 but can also be given a probabilistic account.
+
 * Consider a weighted coin which with probability `x` produces heads,
   and with probability `1-x` produces tails.
 * The value of `bernstein n k x` is the probability that

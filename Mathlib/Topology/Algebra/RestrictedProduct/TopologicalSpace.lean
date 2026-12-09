@@ -38,6 +38,7 @@ The topology on the restricted product `Πʳ i, [R i, A i]_[𝓕]` is defined in
    inclusion maps `Πʳ i, [R i, A i]_[𝓟 s] → Πʳ i, [R i, A i]_[𝓕]` where `𝓕 ≤ 𝓟 s`.
 
 In particular:
+
 * On the classical restricted product, with respect to the cofinite filter, this corresponds to
   taking the inductive limit of the `Πʳ i, [R i, A i]_[𝓟 s]` over all *cofinite* sets `s : Set ι`.
 * If `𝓕 = 𝓟 s` is a principal filter, this second step clearly does not change the topology, since
@@ -118,6 +119,7 @@ The topology on the restricted product `Πʳ i, [R i, A i]_[𝓕]` is defined in
    inclusion maps `Πʳ i, [R i, A i]_[𝓟 s] → Πʳ i, [R i, A i]_[𝓕]` where `𝓕 ≤ 𝓟 s`.
 
 In particular:
+
 * On the classical restricted product, with respect to the cofinite filter, this corresponds to
   taking the inductive limit of the `Πʳ i, [R i, A i]_[𝓟 s]` over all *cofinite* sets `s : Set ι`.
 * If `𝓕 = 𝓟 s` is a principal filter, this second step clearly does not change the topology, since

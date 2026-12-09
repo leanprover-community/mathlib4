@@ -15,6 +15,7 @@ The definition of Lie algebras uses the `Bracket` typeclass for multiplication w
 separate `Mul` typeclass used for general algebras.
 
 It is useful to have a special typeclass for Lie algebras because:
+
 * it enables us to use the traditional notation `⁅x, y⁆` for the Lie multiplication,
 * associative algebras carry a natural Lie algebra structure via the ring commutator and so we
   need them to carry both `Mul` and `Bracket` simultaneously,

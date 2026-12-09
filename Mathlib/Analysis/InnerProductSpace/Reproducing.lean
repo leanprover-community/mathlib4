@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Completion
 public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import Mathlib.Analysis.Normed.Operator.Extend
 
 /-!
@@ -29,6 +30,8 @@ positive semidefinite matrices.
 ## Main results
 
 - `RKHS.kerFun_dense`: the kernel functions are dense in the Hilbert space.
+- `RKHS.hasSum_outerKernel_apply`: the kernel is the (pointwise) sum of the outer kernels
+  `outerKernel 𝕜 (b i)` over any Hilbert basis `b`.
 - `RKHS.mem_topologicalClosure_span_kerFun`: the representer theorem -- a regularized minimizer
     lies in the closed span of the kernel sections at the data points.
 - `RKHS.posSemidef_kernel`: The kernel is positive semidefinite.
@@ -617,6 +620,30 @@ variable (𝕜) in
 lemma inner_outerKernel (f : X → V) (x y : X) (u v : V) :
     ⟪u, outerKernel 𝕜 f x y v⟫_𝕜 = conj ⟪v, f y⟫_𝕜 * ⟪u, f x⟫_𝕜 := by
   simp [inner_smul_right]
+
+/-- For any Hilbert basis `b` of the RKHS `H`, the reproducing kernel applied to a vector `v` is
+equal to the sum of the outer kernels `outerKernel 𝕜 (b i)` of the basis elements applied to `v`,
+i.e. `kernel H x y v = ∑ i, ⟪b i y, v⟫ • b i x`.
+
+The sum converges only pointwise in general, not in operator norm. -/
+theorem hasSum_outerKernel_apply {ι : Type*} (b : HilbertBasis ι 𝕜 H) (x y : X) (v : V) :
+    HasSum (fun i ↦ outerKernel 𝕜 (b i) x y v) (kernel H x y v) := by
+  simpa [HilbertBasis.repr_apply_apply] using (b.hasSum_repr (kerFun H y v)).mapL (eval H x)
+
+theorem summable_outerKernel_apply {ι : Type*} (b : HilbertBasis ι 𝕜 H) (x y : X) (v : V) :
+    Summable (fun i ↦ outerKernel 𝕜 (b i) x y v) :=
+  (hasSum_outerKernel_apply b x y v).summable
+
+theorem tsum_outerKernel_apply {ι : Type*} (b : HilbertBasis ι 𝕜 H) (x y : X) (v : V) :
+    ∑' i, outerKernel 𝕜 (b i) x y v = kernel H x y v :=
+  (hasSum_outerKernel_apply b x y v).tsum_eq
+
+/-- For a finite orthonormal basis `b` of `H`, the reproducing kernel is equal to the sum of the
+outer kernels `outerKernel 𝕜 (b i)` of the basis elements. -/
+theorem sum_outerKernel {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι 𝕜 H) :
+    ∑ i, outerKernel 𝕜 (b i) = kernel H := by
+  ext x y v
+  simpa using tsum_outerKernel_apply b.toHilbertBasis x y v
 
 variable (𝕜) in
 lemma posSemidef_outerKernel (f : X → V) : (outerKernel 𝕜 f).PosSemidef := by

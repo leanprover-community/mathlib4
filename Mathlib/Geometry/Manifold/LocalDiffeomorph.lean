@@ -149,6 +149,7 @@ protected def trans (Ψ : PartialDiffeomorph J K N P n) : PartialDiffeomorph I K
 
 /- We could add lots of additional API (following `Diffeomorph` and `OpenPartialHomeomorph`),
 such as
+
 * further continuity and differentiability lemmas
 * refl and trans instances; lemmas between them.
 

@@ -322,6 +322,7 @@ theorem split_equalCharZero_mixedCharZero [CharZero R] (h_equal : Algebra ℚ R 
 
 /--
 Split any `Prop` over `R` into the three cases:
+
 - positive characteristic.
 - equal characteristic zero.
 - mixed characteristic `(0, p)`.
@@ -339,6 +340,7 @@ theorem split_by_characteristic (h_pos : ∀ p : ℕ, p ≠ 0 → CharP R p → 
 
 /--
 In an `IsDomain R`, split any `Prop` over `R` into the three cases:
+
 - *prime* characteristic.
 - equal characteristic zero.
 - mixed characteristic `(0, p)`.
@@ -353,6 +355,7 @@ theorem split_by_characteristic_domain [IsDomain R]
 
 /--
 In a local ring `R`, split any predicate over `R` into the three cases:
+
 - *prime power* characteristic.
 - equal characteristic zero.
 - mixed characteristic `(0, p)`.

@@ -100,8 +100,9 @@ theorem of_ringEquiv [hA : Ring.DimensionLEOne A] (e : R ≃+* A) : Ring.Dimensi
   maximalOfPrime {P} hP_ne hP_prime := by
     rw [← Ideal.map_comap_eq_self_of_equiv e.symm P,
       Ideal.isMaximal_map_iff_of_bijective _ e.symm.bijective]
-    apply Ring.DimensionLEOne.maximalOfPrime ?_ (P.comap_isPrime e.symm)
-    simp [Ideal.map_eq_bot_iff_of_injective e.injective, hP_ne]
+    apply Ring.DimensionLEOne.maximalOfPrime ?_ (P.comap_isPrime (e.symm : A →+* R))
+    rwa [comap_symm, ne_eq, Ideal.map_eq_bot_iff_of_injective]
+    exact e.injective
 
 -- TODO: replace `Ring.DimensionLEOne` with `Ring.KrullDimLE`.
 instance (priority := low) {R : Type*} [CommRing R] [Ring.DimensionLEOne R] : Ring.KrullDimLE 1 R :=

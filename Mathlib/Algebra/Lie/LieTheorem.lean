@@ -28,6 +28,7 @@ section
 
 /-
 The following variables generalize the setting where:
+
 - `R` is a principal ideal domain of characteristic zero,
 - `L` is a Lie algebra over `R`,
 - `V` is a Lie algebra module over `L`

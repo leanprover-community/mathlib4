@@ -447,10 +447,10 @@ instance instCoalgebraStruct : CoalgebraStruct R (Π i, A i) where
 
 @[simp] theorem comul_single (i : n) (a : A i) :
     comul (single i a) = map (.single R _ i) (.single R _ i) (comul a) :=
-  lsum_piSingle _ _ _ _ _ _
+  lsum_piSingle ..
 
 @[simp] theorem counit_single (i : n) (a : A i) : counit (single i a) = counit (R := R) a :=
-  lsum_piSingle _ _ _ _ _ _
+  lsum_piSingle ..
 
 theorem comul_comp_single (i : n) :
     comul ∘ₗ .single R _ i = map (.single R A i) (.single R A i) ∘ₗ comul := by

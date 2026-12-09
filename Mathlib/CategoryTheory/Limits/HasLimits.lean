@@ -16,6 +16,7 @@ In `CategoryTheory.Limits.IsLimit` we defined `IsLimit c`,
 the data showing that a cone `c` is a limit cone.
 
 The two main structures defined in this file are:
+
 * `LimitCone F`, which consists of a choice of cone for `F` and the fact it is a limit cone, and
 * `HasLimit F`, asserting the mere existence of some limit cone for `F`.
 
@@ -26,6 +27,7 @@ as otherwise we would have non-defeq problems from incompatible instances).
 While `HasLimit` only asserts the existence of a limit cone,
 we happily use the axiom of choice in mathlib,
 so there are convenience functions all depending on `HasLimit F`:
+
 * `limit F : C`, producing some limit object (of course all such are isomorphic)
 * `limit.π F j : limit F ⟶ F.obj j`, the morphisms out of the limit,
 * `limit.lift F c : c.pt ⟶ limit F`, the universal morphism from any other `c : Cone F`, etc.

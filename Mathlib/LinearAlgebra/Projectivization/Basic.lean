@@ -22,6 +22,7 @@ space `V`.
 
 ## Constructing terms of `ℙ K V`.
 We have three ways to construct terms of `ℙ K V`:
+
 - `Projectivization.mk K v hv` where `v : V` and `hv : v ≠ 0`.
 - `Projectivization.mk' K v` where `v : { w : V // w ≠ 0 }`.
 - `Projectivization.mk'' H h` where `H : Submodule K V` and `h : finrank H = 1`.

@@ -145,6 +145,7 @@ def wpInd {α : TypeVec n} {C : ∀ x : P.last.W, P.WPath x ⟹ α → Sort v}
 
 /-!
 Now think of W as defined inductively by the data ⟨a, f', f⟩ where
+
 - `a  : P.A` is the shape of the top node
 - `f' : P.drop.B a ⟹ α` is the contents of the top node
 - `f  : P.last.B a → P.last.W` are the subtrees

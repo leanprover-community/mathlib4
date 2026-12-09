@@ -15,6 +15,7 @@ public import Mathlib.Tactic.SuppressCompilation
 ## Main results
 
 When the underlying category is abelian:
+
 * `CategoryTheory.ProjectiveResolution.lift`: Given `P : ProjectiveResolution X` and
   `Q : ProjectiveResolution Y`, any morphism `X ⟶ Y` admits a lifting to a chain map
   `P.complex ⟶ Q.complex`. It is a lifting in the sense that `P.ι` intertwines the lift and

@@ -84,12 +84,12 @@ variable {F : Type*} [FunLike F E₁ E₂] [ContinuousLinearMapClass F R E₁ E�
 
 /-- Reinterpret an element of a type of positive continuous linear maps as
 a positive continuous linear map. -/
-def ofClass (f : F) : E₁ →P[R] E₂ where
+protected def ofClass (f : F) : E₁ →P[R] E₂ where
   toPositiveLinearMap := .ofClass f
   cont := map_continuous f
 
 @[simp]
-lemma coe_ofClass (f : F) : ⇑(ofClass f) = f := rfl
+lemma coe_ofClass (f : F) : ⇑(PositiveContinuousLinearMap.ofClass f) = f := rfl
 
 end ofClass
 

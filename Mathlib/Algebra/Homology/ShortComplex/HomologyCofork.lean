@@ -14,6 +14,7 @@ import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
 # The homology functor as a cokernel and as a kernel
 
 In this file, we show that in the category of functors `ShortComplex C ⥤ C`,
+
 - the functor `cyclesFunctor C` is the kernel of `π₂ ⟶ π₃`;
 - the functor `opcyclesFunctor C` is the cokernel of `π₁ ⟶ π₂`;
 - the functor `homologyFunctor C` is the cokernel of `π₁ ⟶ cyclesFunctor C`;

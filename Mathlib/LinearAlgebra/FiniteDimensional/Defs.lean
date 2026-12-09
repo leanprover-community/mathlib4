@@ -49,6 +49,7 @@ For basic results that do not need the `FiniteDimensional` class, import
 `Mathlib/LinearAlgebra/Dimension/Finrank.lean`.
 
 Preservation of finite-dimensionality and formulas for the dimension are given for
+
 - submodules (`FiniteDimensional.finiteDimensional_submodule`)
 - linear equivs, in `LinearEquiv.finiteDimensional`
 

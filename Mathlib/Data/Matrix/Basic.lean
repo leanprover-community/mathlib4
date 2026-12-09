@@ -106,9 +106,12 @@ def diagonalAddMonoidHom [AddZeroClass α] : (n → α) →+ Matrix n n α where
 variable (R)
 
 /-- `Matrix.diagonal` as a `LinearMap`. -/
-@[simps]
 def diagonalLinearMap [Semiring R] [AddCommMonoid α] [Module R α] : (n → α) →ₗ[R] Matrix n n α :=
   { diagonalAddMonoidHom n α with map_smul' := diagonal_smul }
+
+@[simp]
+theorem diagonalLinearMap_apply [Semiring R] [AddCommMonoid α] [Module R α] (x : n → α) :
+  diagonalLinearMap n R α x = diagonal x := rfl
 
 variable {n α R}
 
@@ -133,8 +136,7 @@ end Diagonal
 
 section Diag
 
-variable (n α)
-
+variable (n α) in
 /-- `Matrix.diag` as an `AddMonoidHom`. -/
 @[simps]
 def diagAddMonoidHom [AddZeroClass α] : Matrix n n α →+ n → α where
@@ -142,14 +144,18 @@ def diagAddMonoidHom [AddZeroClass α] : Matrix n n α →+ n → α where
   map_zero' := diag_zero
   map_add' := diag_add
 
-variable (R)
-
+variable (n R α) in
 /-- `Matrix.diag` as a `LinearMap`. -/
-@[simps]
 def diagLinearMap [Semiring R] [AddCommMonoid α] [Module R α] : Matrix n n α →ₗ[R] n → α :=
   { diagAddMonoidHom n α with map_smul' := diag_smul }
 
-variable {n α R}
+@[simp]
+theorem diagLinearMap_apply [Semiring R] [AddCommMonoid α] [Module R α] (x : Matrix n n α) :
+    diagLinearMap n R α x = diag x := rfl
+
+@[simp, norm_cast]
+theorem coe_diagLinearMap [Semiring R] [AddCommMonoid α] [Module R α] :
+    (diagLinearMap n R α : Matrix n n α → n → α) = diag := rfl
 
 @[simp]
 theorem diag_list_sum [AddMonoid α] (l : List (Matrix n n α)) : diag l.sum = (l.map diag).sum :=
@@ -197,6 +203,7 @@ theorem diagonal_pow [Fintype n] [DecidableEq n] (v : n → α) (k : ℕ) :
 sending `a` to the diagonal matrix with `a` on the diagonal.
 
 This is available in bundled forms as:
+
 * `Matrix.scalarAlgHom`
 * `Matrix.GeneralLinearGroup.scalar`
 -/
@@ -835,6 +842,7 @@ variable (n m α β)
 /-- Matrices over a product are in canonical bijection with product of matrices.
 
 This is available in bundled forms as:
+
 * `Matrix.prodAddEquiv`
 * `Matrix.prodLinearEquiv`
 * `Matrix.prodRingEquiv`
@@ -900,6 +908,7 @@ variable {ι : Type*} {β : ι → Type*}
 /-- Matrices over a Pi type are in canonical bijection with tuples of matrices.
 
 This is available in bundled forms as:
+
 * `Matrix.piAddEquiv`
 * `Matrix.piLinearEquiv`
 * `Matrix.piRingEquiv`

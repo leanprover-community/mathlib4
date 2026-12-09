@@ -385,7 +385,7 @@ namespace Products
 set_option backward.defeqAttrib.useBackward true in
 theorem eval_eq (l : Products I) (x : C) :
     l.eval C x = if ∀ i, i ∈ l.val → (x.val i = true) then 1 else 0 := by
-  change LocallyConstant.evalMonoidHom x (l.eval C) = _
+  change FunLike.evalMonoidHom _ x (l.eval C) = _
   rw [eval, map_list_prod]
   split_ifs with h
   · simp only [List.map_map]
@@ -426,7 +426,7 @@ theorem prop_of_isGood {l : Products I} (J : I → Prop) [∀ j, Decidable (J j)
     rw [this]
     exact Submodule.zero_mem _
   ext ⟨_, _, _, rfl⟩
-  rw [eval_eq, ite_eq_right fun h ↦ ?_, LocallyConstant.zero_apply]
+  rw [eval_eq, ite_eq_right fun h ↦ ?_, _root_.zero_apply]
   simpa [Proj, h'] using h i hi
 
 end Products
@@ -524,7 +524,7 @@ theorem Products.prop_of_isGood_of_contained {l : Products I} (o : Ordinal) (h :
   apply h
   suffices eval C l = 0 by simp [this]
   ext x
-  simp only [eval_eq, LocallyConstant.coe_zero, Pi.zero_apply, ite_eq_right_iff, one_ne_zero]
+  simp only [eval_eq, FunLike.coe_zero, Pi.zero_apply, ite_eq_right_iff, one_ne_zero]
   contrapose! h'
   exact hsC x.val x.prop i (h'.1 i hi)
 

@@ -953,7 +953,7 @@ theorem CPolynomialOn.comp' {s : Set E} {g : F → G} {f : E → F} (hg : CPolyn
 theorem CPolynomialOn.comp {s : Set E} {t : Set F} {g : F → G} {f : E → F}
     (hg : CPolynomialOn 𝕜 g t) (hf : CPolynomialOn 𝕜 f s) (st : Set.MapsTo f s t) :
     CPolynomialOn 𝕜 (g ∘ f) s :=
-  comp' (mono hg (Set.mapsTo_iff_image_subset.mp st)) hf
+  comp' (.mono hg (Set.mapsTo_iff_image_subset.mp st)) hf
 
 /-!
 ### Associativity of the composition of formal multilinear series

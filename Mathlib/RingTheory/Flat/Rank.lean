@@ -173,7 +173,7 @@ lemma RingHom.finrank_comp_right_of_bijective {R S T : Type*} [CommRing R] [Comm
   have : Module.Finite R T := h1.comp <| .of_surjective _ hg.2
   have : Module.Flat R T := (RingHom.Flat.of_bijective hg).comp h2
   have : Algebra.IsPushout R T S T := .of_bijective_left _ _ hg
-  exact (Algebra.rankAtStalk_eq_of_isPushout _ _ _ _ _).symm
+  exact (Algebra.rankAtStalk_eq_of_isPushout ..).symm
 
 lemma CommRingCat.finrank_eq_of_isPushout {R S T P : CommRingCat.{u}} {f : R ⟶ S} {g : R ⟶ T}
     {inl : S ⟶ P} {inr : T ⟶ P} (h : CategoryTheory.IsPushout f g inl inr) (hf : f.hom.Flat)

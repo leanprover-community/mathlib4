@@ -40,6 +40,7 @@ where `Prod.mk x : X → X × X := (fun y ↦ (x, y))` is the partial evaluation
 constructor.
 
 The dictionary with metric spaces includes:
+
 * an upper bound for `dist x y` translates into `(x, y) ∈ V` for some `V ∈ 𝓤 X`
 * a ball `ball x r` roughly corresponds to `SetRel.ball V x := {y | (y, x) ∈ V}`
   for some `V ∈ 𝓤 X`, but the later is more general (it includes in
@@ -60,6 +61,7 @@ Note that this discussion does not depend on any axiom imposed on the uniformity
 it is simply captured by the definition of composition.
 
 The uniform space axioms ask the filter `𝓤 X` to satisfy the following:
+
 * every `V ∈ 𝓤 X` contains the diagonal `idRel = { p | p.1 = p.2 }`. This abstracts the fact
   that `dist x x ≤ r` for every non-negative radius `r` in the metric space case and also that
   `x - x` belongs to every neighborhood of zero in the topological group case.

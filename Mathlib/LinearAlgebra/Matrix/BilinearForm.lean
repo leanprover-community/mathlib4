@@ -23,6 +23,7 @@ This file defines the conversion between bilinear forms and matrices.
 ## Notation
 
 In this file we use the following type variables:
+
 - `M₁` is a module over the commutative semiring `R₁`,
 - `M₂` is a module over the commutative ring `R₂`.
 
@@ -55,7 +56,7 @@ def Matrix.toBilin'Aux [Fintype n] (M : Matrix n n R₁) : BilinForm R₁ (n →
 
 theorem Matrix.toBilin'Aux_single [Fintype n] [DecidableEq n] (M : Matrix n n R₁) (i j : n) :
     M.toBilin'Aux (Pi.single i 1) (Pi.single j 1) = M i j :=
-  Matrix.toLinearMap₂'Aux_single _ _ _ _ _
+  Matrix.toLinearMap₂'Aux_single ..
 
 /-- The linear map from bilinear forms to `Matrix n n R` given an `n`-indexed basis.
 
@@ -205,7 +206,7 @@ lemma LinearMap.BilinForm.apply_eq_dotProduct_toMatrix_mulVec (B : BilinForm R�
 @[simp]
 theorem Matrix.toBilin_apply (M : Matrix n n R₁) (x y : M₁) :
     Matrix.toBilin b M x y = ∑ i, ∑ j, b.repr x i * M i j * b.repr y j :=
-  (Matrix.toLinearMap₂_apply _ _ _ _ _).trans
+  (Matrix.toLinearMap₂_apply ..).trans
     (by simp only [smul_eq_mul, mul_comm, mul_left_comm])
 
 -- Not a `simp` lemma since `BilinForm.toMatrix` needs an extra argument

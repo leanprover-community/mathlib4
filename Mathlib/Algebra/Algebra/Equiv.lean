@@ -82,8 +82,8 @@ instance (priority := 100) {F R A B : Type*} [Monoid R] [NonUnitalNonAssocSemiri
   { }
 
 /-- Turn an element of a type `F` satisfying `AlgEquivClass F R A B` into an actual `AlgEquiv`. -/
-def _root_.AlgEquiv.ofClass {F R A B : Type*} [Add A] [Add B] [Mul A] [Mul B] [SMul R A] [SMul R B]
-    [EquivLike F A B] [AlgEquivClass F R A B] (f : F) : A ≃ₐ[R] B :=
+protected def _root_.AlgEquiv.ofClass {F R A B : Type*} [Add A] [Add B] [Mul A] [Mul B]
+    [SMul R A] [SMul R B] [EquivLike F A B] [AlgEquivClass F R A B] (f : F) : A ≃ₐ[R] B :=
   { (f : A ≃ B), RingEquiv.ofClass f with map_smul' := map_smul f }
 
 @[deprecated (since := "2026-09-08")] alias toAlgEquiv := AlgEquiv.ofClass
@@ -166,7 +166,7 @@ theorem toEquiv_eq_coe : e.toEquiv = e :=
 
 @[simp]
 protected theorem coe_ofClass {F : Type*} [EquivLike F A₁ A₂] [AlgEquivClass F R A₁ A₂] (f : F) :
-    ⇑(ofClass f) = f :=
+    ⇑(AlgEquiv.ofClass f) = f :=
   rfl
 
 @[deprecated (since := "2026-09-08")] protected alias coe_coe := AlgEquiv.coe_ofClass
@@ -309,13 +309,13 @@ theorem invFun_eq_symm {e : A₁ ≃ₐ[R] A₂} : e.invFun = e.symm :=
 @[simp]
 theorem apply_ofClass_symm_apply {F : Type*} [EquivLike F A₁ A₂] [AlgEquivClass F R A₁ A₂]
     (f : F) (x : A₂) :
-    f ((ofClass f).symm x) = x :=
+    f ((AlgEquiv.ofClass f).symm x) = x :=
   EquivLike.right_inv f x
 
 @[simp]
 theorem ofClass_symm_apply_apply {F : Type*} [EquivLike F A₁ A₂] [AlgEquivClass F R A₁ A₂]
     (f : F) (x : A₁) :
-    (ofClass f).symm (f x) = x :=
+    (AlgEquiv.ofClass f).symm (f x) = x :=
   EquivLike.left_inv f x
 
 @[deprecated (since := "2026-09-08")]

@@ -16,6 +16,7 @@ The core normalization procedure for ring-like tactics that solve equations in c
 Based on <http://www.cs.ru.nl/~freek/courses/tt-2014/read/10.1.1.61.3041.pdf> .
 
 More precisely, expressions of the following form are supported:
+
 - constants (non-negative integers)
 - variables
 - coefficients (living in `BaseType`; for `ring` this is a rational embedded into the semiring)
@@ -36,6 +37,7 @@ together with a proof (at the base level) that the original value is equal to
 the normalised version.
 
 The outline of the file:
+
 - Define a mutual inductive family of types `ExSum`, `ExProd`, `ExBase`,
   which can represent expressions with `+`, `*`, `^` and some parametric `BaseType`.
   The mutual induction ensures that associativity and distributivity are applied,
@@ -47,6 +49,7 @@ The outline of the file:
   Any expression not of the above formats is treated as an atom (the same as a variable).
 
 There are some details we glossed over which make the plan more complicated:
+
 - The order on atoms is not initially obvious.
   We construct a list containing them in order of initial appearance in the expression,
   then use the index into the list as a key to order on.
@@ -1224,6 +1227,7 @@ or otherwise if it is an atom or something simplifiable via `norm_num`.
 We use this in `ring_nf` to avoid rewriting atoms unnecessarily.
 
 Returns:
+
 * `none` if `eval` would process `e` as an algebraic ring expression
 * `some none` if `eval` would treat `e` as an atom.
 * `some (some r)` if `eval` would not process `e` as an algebraic ring expression,
@@ -1260,6 +1264,7 @@ This is the main driver of `ring`, which calls out to `evalAdd`, `evalMul` etc.
 -/
 /- Note: Some other functions include similar `match` statement on all valid head symbols. Any
 changes to `eval` should be kept in sync:
+
 * `Common.isAtomOrDerivable`
 * `Algebra.collectScalarRings`
 -/

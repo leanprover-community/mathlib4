@@ -472,15 +472,8 @@ section swap
 
 @[simp]
 lemma cons_cons_comp_swap_zero_one (a b : α) (x : Fin n → α) :
-    vecCons a (vecCons b x) ∘ (Equiv.swap 0 1) = vecCons b (vecCons a x) := by
-  ext j : 1
-  match j with
-  | 0 => simp
-  | 1 => simp
-  | ⟨i + 2, h⟩ =>
-    have h' : (⟨i + 2, h⟩ : Fin n.succ.succ) = Fin.succ (Fin.succ ⟨i, by lia⟩) := by grind
-    simp only [Nat.succ_eq_add_one, h', Function.comp_apply,
-      Equiv.swap_apply_of_ne_of_ne (Fin.succ_ne_zero _) (Fin.succ_succ_ne_one _), cons_val_succ]
+    vecCons a (vecCons b x) ∘ (Equiv.swap 0 1) = vecCons b (vecCons a x) :=
+  Fin.cons_cons_comp_swap_zero_one a b x
 
 lemma cons_swap (a : α) (x : Fin n → α) (i j : Fin n) :
     vecCons a (x ∘ (Equiv.swap i j)) = vecCons a x ∘ (Equiv.swap i.succ j.succ) := by

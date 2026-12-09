@@ -43,6 +43,7 @@ See `Mathlib/Analysis/Analytic/Within.lean` for basic properties.
 * `AnalyticOn 𝕜 f s t` means `∀ x ∈ t, AnalyticWithinAt 𝕜 f s x`.
 
 We develop the basic properties of these notions, notably:
+
 * If a function admits a power series, it is continuous (see
   `HasFPowerSeriesOnBall.continuousOn` and `HasFPowerSeriesAt.continuousAt` and
   `AnalyticAt.continuousAt`).

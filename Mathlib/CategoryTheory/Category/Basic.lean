@@ -21,6 +21,7 @@ Defines a category, as a type class parametrised by the type of objects.
 ## Notation
 
 Introduces notations in the `CategoryTheory` scope
+
 * `X ⟶ Y` for the morphism spaces (type as `\hom`),
 * `𝟙 X` for the identity morphism on `X` (type as `\b1`),
 * `f ≫ g` for composition in the 'arrows' convention (type as `\gg`).
@@ -82,6 +83,7 @@ library_note «universe output parameters and typeclass caching»
 /--
 Many classes in Mathlib have universe parameters that do not appear in their
 input parameter types. For example:
+
 * `Category.{v} (C : Type u)` — the morphism universe `v` is not determined by `C`
 * `HasLimitsOfSize.{v₁, u₁} (C : Type u) [Category.{v} C]` — the shape universes `v₁, u₁`
   are not determined by `C`
@@ -155,6 +157,7 @@ This gives a speedup because `simp` (called by `aesop`) can be very slow.
 https://github.com/leanprover-community/mathlib4/pull/25475 contains measurements from June 2025.
 
 Implementation notes:
+
 * `refine id ?_`:
   In some cases it is important that the type of the proof matches the expected type exactly.
   e.g. if the goal is `2 = 1 + 1`, the `rfl` tactic will give a proof of type `2 = 2`.

@@ -22,6 +22,7 @@ public import Mathlib.RingTheory.Unramified.Field
 
 Let `S` be an `R` algebra, `p` be a prime of `R`, and suppose `q` is the unique prime of `S`
 lying over `R`, then
+
 - `Localization.localRingHom_injective_of_primesOver_eq_singleton`:
   If `R ⊆ S` is integral, then `R_p → S_q` is injective.
 - `Localization.localRingHom_surjective_of_primesOver_eq_singleton`:

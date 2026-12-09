@@ -447,6 +447,7 @@ This can sometimes be expensive.
 
 `linarith (config := { .. })` takes a config object with five
 optional arguments:
+
 * `discharger` specifies a tactic to be used for reducing an algebraic equation in the
   proof stage. The default is `ring`. Other options include `simp` for basic
   problems.

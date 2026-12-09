@@ -96,7 +96,7 @@ instance : Unique { l // Products.isGood ({fun _ ↦ false} : Set (I → Bool)) 
     exact Submodule.mem_top
 
 instance (α : Type*) [TopologicalSpace α] : HasUniqueDiv (LocallyConstant α ℤ) :=
-  LocallyConstant.coe_injective.hasUniqueDiv LocallyConstant.coeFnAddMonoidHom
+  FunLike.coeAddMonoidHom_injective.hasUniqueDiv (FunLike.coeAddMonoidHom (LocallyConstant α ℤ) _ _)
 
 theorem GoodProducts.linearIndependentSingleton {I} [LinearOrder I] :
     LinearIndependent ℤ (eval ({fun _ ↦ false} : Set (I → Bool))) :=

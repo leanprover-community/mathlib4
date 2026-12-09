@@ -54,6 +54,7 @@ def detRowAlternating : (n → R) [⋀^n]→ₗ[R] R :=
 /-- The determinant of a matrix given by the Leibniz formula.
 
 This is available in bundled forms as:
+
 * `Matrix.detMonoidHom`
 * `Matrix.detRowAlternating`
 -/

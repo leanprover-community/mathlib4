@@ -24,6 +24,7 @@ See also `CategoryTheory.FunctorCat`, where we provide the category structure on
 functors and natural transformations.
 
 Introduces notations
+
 * `τ.app X` for the components of natural transformations,
 * `F ⟶ G` for the type of natural transformations between functors `F` and `G`
   (this and the next require `CategoryTheory.FunctorCat`),

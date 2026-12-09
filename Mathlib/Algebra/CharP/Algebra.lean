@@ -23,6 +23,7 @@ and the fraction field `FractionRing R`.
   then `A` has the same characteristic as `R`.
 
 Instances constructed from this result:
+
 - Any `FreeAlgebra R X` has the same characteristic as `R`.
 - The `FractionRing R` of an integral domain `R` has the same characteristic as `R`.
 -/

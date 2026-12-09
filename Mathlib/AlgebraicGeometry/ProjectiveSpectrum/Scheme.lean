@@ -69,6 +69,7 @@ open sets in `Proj`, more specifically:
 ## Main Definitions and Statements
 
 For a homogeneous element `f` of degree `m`
+
 * `ProjIsoSpecTopComponent.toSpec`: the continuous map between `Proj.T| pbo f` and `Spec.T A⁰_f`
   defined by sending `x : Proj| (pbo f)` to `A⁰_f ∩ span {g / 1 | g ∈ x}`. We also denote this map
   as `ψ`.
@@ -76,6 +77,7 @@ For a homogeneous element `f` of degree `m`
   then the preimage of `sbo a/f^m` under `toSpec f` is `pbo f ∩ pbo a`.
 
 If we further assume `m` is positive
+
 * `ProjIsoSpecTopComponent.fromSpec`: the continuous map between `Spec.T A⁰_f` and `Proj.T| pbo f`
   defined by sending `q` to `{a | aᵢᵐ/fⁱ ∈ q}` where `aᵢ` is the `i`-th coordinate of `a`.
   We also denote this map as `φ`
@@ -86,6 +88,7 @@ If we further assume `m` is positive
   adjunction defined by sending `s` to the section `x ↦ s` on `pbo f`.
 
 Finally,
+
 * `AlgebraicGeometry.Proj`: for any `ℕ`-graded ring `A`, `Proj A` is locally affine, hence is a
   scheme.
 
@@ -269,6 +272,7 @@ of the `i`-th projection of `a` by the `i`-th power of the degree-`m` homogeneou
 lies in `q`.
 
 The set `{a | aᵢᵐ/fⁱ ∈ q}`
+
 * is an ideal, as proved in `carrier.asIdeal`;
 * is homogeneous, as proved in `carrier.asHomogeneousIdeal`;
 * is prime, as proved in `carrier.asIdeal.prime`;
@@ -575,6 +579,7 @@ end ProjIsoSpecTopComponent
 variable {𝒜} in
 /--
 The homeomorphism `Proj|D(f) ≅ Spec A⁰_f` defined by
+
 - `φ : Proj|D(f) ⟶ Spec A⁰_f` by sending `x` to `A⁰_f ∩ span {g / 1 | g ∈ x}`
 - `ψ : Spec A⁰_f ⟶ Proj|D(f)` by sending `q` to `{a | aᵢᵐ/fⁱ ∈ q}`.
 -/

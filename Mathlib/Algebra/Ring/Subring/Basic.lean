@@ -240,8 +240,11 @@ def range (f : R →+* S) : Subring S :=
 theorem coe_range : (f.range : Set S) = Set.range f :=
   rfl
 
-@[simp]
 theorem mem_range {f : R →+* S} {y : S} : y ∈ f.range ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+@[simp]
+theorem mem_range' {f : R →+* S} {y : S} : y ∈ f.range ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 theorem range_eq_map (f : R →+* S) : f.range = Subring.map f ⊤ := by

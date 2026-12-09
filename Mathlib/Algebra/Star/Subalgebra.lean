@@ -48,9 +48,8 @@ instance : PartialOrder (StarSubalgebra R A) := .ofSetLike (StarSubalgebra R A)
 /-- The actual `StarSubalgebra` obtained from an element of a type satisfying `SubsemiringClass`,
 `SMulMemClass` and `StarMemClass`. -/
 @[simps]
-def ofClass {S R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [StarRing R] [StarRing A]
-    [StarModule R A] [SetLike S A] [SubsemiringClass S A] [SMulMemClass S R A] [StarMemClass S A]
-    (s : S) : StarSubalgebra R A where
+protected def ofClass {S : Type*} [SetLike S A] [SubsemiringClass S A] [SMulMemClass S R A]
+    [StarMemClass S A] (s : S) : StarSubalgebra R A where
   carrier := s
   add_mem' := add_mem
   zero_mem' := zero_mem _
@@ -773,7 +772,7 @@ theorem ext_of_adjoin_eq_top [FunLike F A B] [AlgHomClass F R A B] [StarHomClass
     {s : Set A} (h : adjoin R s = ⊤) ⦃f g : F⦄ (hs : s.EqOn f g) :
     f = g :=
   DFunLike.ext f g fun _x ↦
-    StarAlgHom.adjoin_le_equalizer (ofClass f) (ofClass g) hs <| h.symm ▸ trivial
+    StarAlgHom.adjoin_le_equalizer (.ofClass f) (.ofClass g) hs <| h.symm ▸ trivial
 
 variable [StarModule R B]
 

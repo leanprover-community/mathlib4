@@ -682,8 +682,8 @@ This is the multilinear version of `LinearMap.codRestrict`. -/
 @[simps]
 def codRestrict (p : Submodule S N) (h : ∀ v, f v ∈ p) : (Π i, M i) →ₘₛₗ[σ] p where
   toFun v := ⟨f v, h v⟩
-  map_update_add' _ _ _ _ := Subtype.ext <| MultilinearMap.map_update_add _ _ _ _ _
-  map_update_smul' _ _ _ _ := Subtype.ext <| MultilinearMap.map_update_smul _ _ _ _ _
+  map_update_add' _ _ _ _ := Subtype.ext <| MultilinearMap.map_update_add ..
+  map_update_smul' _ _ _ _ := Subtype.ext <| MultilinearMap.map_update_smul ..
 
 section RestrictScalar
 

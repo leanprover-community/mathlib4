@@ -24,6 +24,7 @@ grind attribute and tactic.
 ## Usage Notes
 
 These tactics can be useful for various purposes:
+
 * directly as a tactic: `by compactness`
 * as auto-params for lemmas: `(h : IsCompact K := by compactness)`
 * as discharger for other tactics, e.g. `fun_prop (disch := compactness)`

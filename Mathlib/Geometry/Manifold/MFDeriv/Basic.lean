@@ -16,6 +16,7 @@ import Mathlib.Geometry.Manifold.Notation
 
 In this file, we show various properties of the manifold Fréchet derivative,
 mimicking the API for Fréchet derivatives.
+
 - basic properties of unique differentiability sets
 - various general lemmas about the manifold Fréchet derivative
 - deducing differentiability from smoothness,

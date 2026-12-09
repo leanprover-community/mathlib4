@@ -38,6 +38,7 @@ Note that all composite numbers are pseudoprimes to base 0 and 1, and that the d
 that 0 and 1 are probable primes to any base.
 
 The main theorems are
+
 - `Nat.exists_infinite_pseudoprimes`: there are infinitely many pseudoprimes to any base `b ≥ 1`
 -/
 
@@ -315,10 +316,9 @@ theorem exists_infinite_pseudoprimes {b : ℕ} (h : 1 ≤ b) (m : ℕ) :
   -- (because `p` can't divide a number less than `p`).
   -- From `p`, we can use the lemmas we proved earlier to show that
   -- `((b^p - 1)/(b - 1)) * ((b^p + 1)/(b + 1))` is a pseudoprime to base `b`.
-  · have h := Nat.exists_infinite_primes (b * (b ^ 2 - 1) + 1 + m)
-    obtain ⟨p, ⟨hp₁, hp₂⟩⟩ := h
+  · obtain ⟨p, hp₁, hp₂⟩ := Nat.exists_infinite_primes (b * (b ^ 2 - 1) + 1 + m)
     have h₁ : 0 < b := pos_of_gt (Nat.succ_le_iff.mp b_ge_two)
-    have h₂ : 4 ≤ b ^ 2 := pow_le_pow_left' b_ge_two 2
+    have h₂ : 4 ≤ b ^ 2 := by grw [← b_ge_two]; rfl
     have h₃ : 0 < b ^ 2 - 1 := tsub_pos_of_lt (lt_of_lt_of_le (by simp) h₂)
     have h₄ : 0 < b * (b ^ 2 - 1) := mul_pos h₁ h₃
     have h₅ : b * (b ^ 2 - 1) < p := by lia

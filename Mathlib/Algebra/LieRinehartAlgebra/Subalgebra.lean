@@ -276,7 +276,8 @@ variable {R A L₁ L₂ : Type*} [CommRing R] [CommRing A] [Algebra R A] [LieRin
 subalgebra. -/
 def range : LieRinehartSubalgebra A L₂ := .map ⊤ f
 
-@[simp] lemma mem_range : x ∈ range f ↔ ∃ y, f y = x := by simp [range]
+lemma mem_range : x ∈ range f ↔ ∃ y, f y = x := by simp [range]
+@[simp] lemma mem_range' : x ∈ range f ↔ x ∈ Set.range ⇑f := by simp [range]
 @[simp] lemma coe_range : (range f : Set L₂) = Set.range f := by simp [range]
 
 end Hom

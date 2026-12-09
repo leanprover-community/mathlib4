@@ -88,7 +88,7 @@ export SpectralMapClass (map_spectral)
 attribute [simp] map_spectral
 
 /-- Turn a bundled morphism with a `SpectralMapClass` instance into a `SpectralMap`. -/
-def SpectralMap.ofClass [TopologicalSpace α] [TopologicalSpace β] [FunLike F α β]
+protected def SpectralMap.ofClass [TopologicalSpace α] [TopologicalSpace β] [FunLike F α β]
     [SpectralMapClass F α β] (f : F) : SpectralMap α β where
   toFun := f
   spectral' := map_spectral f
@@ -121,7 +121,7 @@ theorem coe_toContinuousMap (f : SpectralMap α β) : ⇑f.toContinuousMap = f :
 
 @[simp]
 protected theorem coe_ofClass [FunLike F α β] [SpectralMapClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(SpectralMap.ofClass f) = f := rfl
 
 @[simp]
 theorem toFun_eq_coe {f : SpectralMap α β} : f.toFun = (f : α → β) :=

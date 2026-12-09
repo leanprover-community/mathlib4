@@ -101,7 +101,7 @@ instance (priority := 100) toNonUnitalRingHomClass [NonUnitalNonAssocSemiring R]
     [NonUnitalNonAssocSemiring S] [RingEquivClass F R S] : NonUnitalRingHomClass F R S where
 
 /-- Turn an element of a type `F` satisfying `RingEquivClass F α β` into an actual `RingEquiv`. -/
-def _root_.RingEquiv.ofClass [Mul α] [Add α] [Mul β] [Add β]
+protected def _root_.RingEquiv.ofClass [Mul α] [Add α] [Mul β] [Add β]
     [EquivLike F α β] [RingEquivClass F α β] (f : F) :
     α ≃+* β :=
   { (f : α ≃* β), (f : α ≃+ β) with }
@@ -136,7 +136,7 @@ instance : RingEquivClass (R ≃+* S) R S where
 
 @[simp]
 protected theorem coe_ofClass {F : Type*} [EquivLike F R S] [RingEquivClass F R S] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(RingEquiv.ofClass f) = f := rfl
 
 /-- Two ring isomorphisms agree if they are defined by the same underlying function. -/
 @[ext]
@@ -661,14 +661,6 @@ theorem toRingHom_trans [NonAssocSemiring S'] (e₁ : R ≃+* S) (e₂ : S ≃+*
     (e₁.trans e₂ : R →+* S') = (e₂ : S →+* S').comp ↑e₁ :=
   rfl
 
-@[simp]
-theorem comp_symm (e : R ≃+* S) : (e : R →+* S).comp (e.symm : S →+* R) = RingHom.id S :=
-  RingHom.ext e.apply_symm_apply
-
-@[simp]
-theorem symm_comp (e : R ≃+* S) : (e.symm : S →+* R).comp (e : R →+* S) = RingHom.id R :=
-  RingHom.ext e.symm_apply_apply
-
 end Semiring
 
 section NonUnitalRing
@@ -772,12 +764,21 @@ def toRingHom (e : R ≃+* S) : R →+* S :=
 theorem toRingHom_injective : Function.Injective (toRingHom : R ≃+* S → R →+* S) := fun _ _ h =>
   RingEquiv.ext (RingHom.ext_iff.1 h)
 
-@[simp] theorem toRingHom_eq_coe (f : R ≃+* S) : f.toRingHom = ↑f :=
+@[simp]
+theorem toRingHom_eq_coe (f : R ≃+* S) : f.toRingHom = ↑f :=
   rfl
 
-@[simp, norm_cast, nolint simpNF] -- `nolint` needed while this uses `RingHomClass.toRingHom`
-theorem coe_toRingHom (f : R ≃+* S) : ⇑(f : R →+* S) = f :=
+@[simp]
+theorem coe_toRingHom (f : R ≃+* S) : ⇑f.toRingHom = f :=
   rfl
+
+@[simp]
+theorem comp_symm (e : R ≃+* S) : (e : R →+* S).comp (e.symm : S →+* R) = RingHom.id S :=
+  RingHom.ext e.apply_symm_apply
+
+@[simp]
+theorem symm_comp (e : R ≃+* S) : (e.symm : S →+* R).comp (e : R →+* S) = RingHom.id R :=
+  RingHom.ext e.symm_apply_apply
 
 theorem toRingHom_inj_iff {R S : Type*} [NonAssocSemiring R] [NonAssocSemiring S]
     (f g : R ≃+* S) : f = g ↔ (f : R →+* S) = g :=

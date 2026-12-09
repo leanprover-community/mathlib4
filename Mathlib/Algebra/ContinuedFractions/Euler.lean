@@ -227,6 +227,7 @@ $$
   \dfrac{A_n}{B_n} = h + \sum_{i = 0}^{n - 1} \prod_{j = 0}^i \rho_j
 $$
 for example:
+
 - `A₀ / B₀ = h`
 - `A₁ / B₁ = h + ρ₀`
 - `A₂ / B₂ = h + ρ₀ + ρ₀ * ρ₁`

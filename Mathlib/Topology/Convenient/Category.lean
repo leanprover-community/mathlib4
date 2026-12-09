@@ -85,6 +85,7 @@ end GeneratedByTopCat
 
 /-- Let `X i` be a family of topological spaces. This is the type of objects
 in a category ` ContinuousGeneratedByCat X` where:
+
 * objects are topological spaces;
 * morphisms are `X`-continuous maps. -/
 structure ContinuousGeneratedByCat (X : ι → Type u) [∀ i, TopologicalSpace (X i)] where

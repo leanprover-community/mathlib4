@@ -1092,6 +1092,7 @@ open Lean in
 - that `b` is a nonnegative rational number `nb / db`;
 
 returns a tuple of
+
 - a natural number `r` (result);
 - the same number, as an expression;
 - a proof that `a ^ b = r`.

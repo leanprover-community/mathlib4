@@ -14,6 +14,7 @@ public import Mathlib.Data.Nat.Notation
 # Basic operations on the natural numbers
 
 This file contains:
+
 * some basic lemmas about natural numbers
 * extra recursors:
   * `leRecOn`, `le_induction`: recursion and induction principles starting at non-zero numbers
@@ -39,6 +40,7 @@ finsets, powers in groups, ...).
 Less basic uses of `ℕ` and `ℤ` should however use the typeclass-mediated development.
 
 The relevant files are:
+
 * `Mathlib/Data/Nat/Basic.lean` for the continuation of the home-baked development on `ℕ`
 * `Mathlib/Data/Int/Init.lean` for the continuation of the home-baked development on `ℤ`
 * `Mathlib/Algebra/Group/Nat/Defs.lean` for the monoid instances on `ℕ`

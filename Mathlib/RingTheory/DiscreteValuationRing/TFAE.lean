@@ -15,6 +15,7 @@ public import Mathlib.RingTheory.KrullDimension.Zero
 
 In `IsDiscreteValuationRing.TFAE`, we show that the following are equivalent for a
 Noetherian local domain that is not a field `(R, m, k)`:
+
 - `R` is a discrete valuation ring
 - `R` is a valuation ring
 - `R` is a Dedekind domain

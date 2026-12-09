@@ -63,7 +63,7 @@ variable [FunLike F α β]
 /-- Turn an element of a type `F`
 satisfying `OrderHomClass F α β` and `MonoidWithZeroHomClass F α β`
 into an actual `OrderMonoidWithZeroHom`. -/
-def OrderMonoidWithZeroHom.ofClass [OrderHomClass F α β]
+protected def OrderMonoidWithZeroHom.ofClass [OrderHomClass F α β]
     [MonoidWithZeroHomClass F α β] (f : F) : α →*₀o β :=
 { (.ofClass f : α →*₀ β) with monotone' := OrderHomClass.monotone f }
 
@@ -93,7 +93,7 @@ initialize_simps_projections OrderMonoidWithZeroHom (toFun → apply, -toMonoidW
 
 @[simp]
 protected lemma coe_ofClass [FunLike F α β] [OrderHomClass F α β]
-    [MonoidWithZeroHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+    [MonoidWithZeroHomClass F α β] (f : F) : ⇑(OrderMonoidWithZeroHom.ofClass f) = f := rfl
 
 @[deprecated OrderMonoidWithZeroHom.coe_ofClass +typeChanged (since := "2026-11-27")]
 lemma coe_toOrderMonoidWithZeroHom [FunLike F α β] [OrderHomClass F α β]

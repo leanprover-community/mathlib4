@@ -16,6 +16,7 @@ This file defines hom classes for common properties at the intersection of order
 ## Typeclasses
 
 Group norms
+
 * `AddGroupSeminormClass`: Homs are nonnegative, subadditive, even and preserve zero.
 * `GroupSeminormClass`: Homs are nonnegative, respect `f (a * b) ≤ f a + f b`, `f a⁻¹ = f a` and
   preserve zero.

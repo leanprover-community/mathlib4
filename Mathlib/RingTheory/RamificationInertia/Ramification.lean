@@ -262,8 +262,8 @@ theorem multiplicity_map_eq_ramificationIdx_mul [IsDedekindDomain S] [IsDedekind
         grw [eq_bot_iff, hI, hp]
     have hq2 : q.ramificationIdx R = 0 := by
       have := isDiscreteValuationRing_of_dedekind_domain S hq (Localization.AtPrime q)
-      rw [ramificationIdx_eq p q, IsScalarTower.algebraMap_eq R S, ← map_map, hp, map_bot,
-        Module.length_quotient, IsDiscreteValuationRing.coheight_bot, ENat.toNat_top]
+      rw [ramificationIdx_eq p q, IsScalarTower.algebraMap_eq R S, Module.length_quotient,
+        ← map_map, hp, map_bot, IsDiscreteValuationRing.coheight_bot, ENat.toNat_top]
     rw [hq1, hq2, zero_mul]
   · rw [ramificationIdx_eq_multiplicity p q hp]
     refine multiplicity_map_eq_mul (prime_of_isPrime hq ‹_›) hpq (mapHom (algebraMap R S)) ?_
@@ -349,7 +349,6 @@ theorem ramificationIdx_above_le [r.IsPrime] [r.LiesOver q] [Module.Finite R T] 
 
 @[deprecated (since := "2026-07-01")] alias ramificationIdx'_above_le := ramificationIdx_above_le
 
-set_option backward.isDefEq.respectTransparency.types false in
 variable (R) in
 open Pointwise in
 @[simp]
@@ -361,16 +360,18 @@ theorem ramificationIdx_smul {G : Type*} [Group G] [MulSemiringAction G S] [SMul
     let f₀ := MulSemiringAction.toAlgAut G R S g
     have hg : g • q = q.map f₀ := q.pointwise_smul_def
     let Sq := Localization.AtPrime q
-    let Sq' := Localization.AtPrime (q.map f₀)
+    have : (map (f₀ : S →+* S) q).IsPrime := map_isPrime_of_equiv f₀.toRingEquiv
+    let Sq' := Localization.AtPrime (q.map (f₀ : S →+* S))
     let f : Sq ≃ₐ[R] Sq' :=
-      Localization.localAlgEquiv q (q.map f₀) f₀ (comap_map_of_bijective f₀ f₀.bijective).symm
+      Localization.localAlgEquiv q (q.map (f₀ : S →+* S)) f₀
+        (comap_map_of_bijective (RingHomClass.toRingHom f₀) f₀.bijective).symm
     let : Algebra Sq Sq' := f.toRingHom.toAlgebra
     have : IsScalarTower R Sq Sq' := IsScalarTower.of_algHom f.toAlgHom
     let e : (Sq ⧸ p.map (algebraMap R Sq)) ≃ₐ[Sq] Sq' ⧸ p.map (algebraMap R Sq') :=
       Ideal.quotientEquivAlg _ _ (AlgEquiv.ofBijective (Algebra.ofId Sq Sq') f.bijective)
-        (by rw [IsScalarTower.algebraMap_eq R Sq Sq', Ideal.map_map,
-          ← AlgEquiv.toAlgHom_toRingHom, AlgEquiv.toAlgHom_ofBijective, Algebra.toRingHom_ofId])
-    rw [hg, ramificationIdx_eq p q, ramificationIdx_eq p (q.map f₀),
+        (by rw [IsScalarTower.algebraMap_eq R Sq Sq', Ideal.map_map]; congr)
+    have : (map (f₀ : S →+* S) q).LiesOver p := map_equiv_liesOver q p f₀
+    rw [hg, ramificationIdx_eq p q, ramificationIdx_eq p (q.map (f₀ : S →+* S)),
       e.toLinearEquiv.length_eq, Module.length_eq_of_surjective f.surjective]
 
 @[deprecated (since := "2026-07-01")] alias ramificationIdx'_smul := ramificationIdx_smul

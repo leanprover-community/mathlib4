@@ -119,7 +119,7 @@ instance guitartExact_of_isRightDerivabilityStructure' [h : Φ.IsRightDerivabili
 
 instance guitartExact_of_isRightDerivabilityStructure [Φ.IsRightDerivabilityStructure] :
     TwoSquare.GuitartExact ((Φ.catCommSq L₁ L₂).iso).hom :=
-  guitartExact_of_isRightDerivabilityStructure' _ _ _ _ _
+  guitartExact_of_isRightDerivabilityStructure' ..
 
 instance [W₁.ContainsIdentities] : (LocalizerMorphism.id W₁).HasRightResolutions :=
   fun X₂ => ⟨RightResolution.mk (𝟙 X₂) (W₁.id_mem X₂)⟩
@@ -175,7 +175,7 @@ instance guitartExact_of_isLeftDerivabilityStructure' [h : Φ.IsLeftDerivability
 
 instance guitartExact_of_isLeftDerivabilityStructure [Φ.IsLeftDerivabilityStructure] :
     TwoSquare.GuitartExact ((Φ.catCommSq L₁ L₂).iso).inv :=
-  guitartExact_of_isLeftDerivabilityStructure' _ _ _ _ _
+  guitartExact_of_isLeftDerivabilityStructure' ..
 
 instance [W₁.ContainsIdentities] : (LocalizerMorphism.id W₁).HasLeftResolutions :=
   fun X₂ => ⟨LeftResolution.mk (𝟙 X₂) (W₁.id_mem X₂)⟩

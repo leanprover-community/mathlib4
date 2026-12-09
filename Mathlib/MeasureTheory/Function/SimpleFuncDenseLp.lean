@@ -284,6 +284,7 @@ variable {μ : Measure α} {p : ℝ≥0∞}
 ### Properties of simple functions in `Lp` spaces
 
 A simple function `f : α →ₛ E` into a normed group `E` verifies, for a measure `μ`:
+
 - `MemLp f ∞ μ`, since `f` is a.e.-measurable and bounded,
 - for `p < ∞`, `MemLp f p μ ↔ Integrable f μ ↔ f.FinMeasSupp μ ↔ ∀ y, y ≠ 0 → μ (f ⁻¹' {y}) < ∞`.
 -/
@@ -824,6 +825,7 @@ variable [MeasurableSpace α] [NormedAddCommGroup E] {f : α → E} {p : ℝ≥0
 
 /-- To prove something for an arbitrary `Lp` function in a second countable Borel normed group, it
 suffices to show that
+
 * the property holds for (multiples of) characteristic functions;
 * is closed under addition;
 * the set of functions in `Lp` for which the property holds is closed.
@@ -842,6 +844,7 @@ theorem Lp.induction [_i : Fact (1 ≤ p)] (hp_ne_top : p ≠ ∞) (motive : Lp 
 
 /-- To prove something for an arbitrary `MemLp` function in a second countable
 Borel normed group, it suffices to show that
+
 * the property holds for (multiples of) characteristic functions;
 * is closed under addition;
 * the set of functions in the `Lᵖ` space for which the property holds is closed.
@@ -933,6 +936,7 @@ protected theorem L1.SimpleFunc.integrable (f : α →₁ₛ[μ] E) :
 
 /-- To prove something for an arbitrary integrable function in a normed group,
 it suffices to show that
+
 * the property holds for (multiples of) characteristic functions;
 * is closed under addition;
 * the set of functions in the `L¹` space for which the property holds is closed.

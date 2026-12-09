@@ -28,6 +28,7 @@ so that it can be pasted into the editor when selected by the user.
 The `RefinedDiscrTree` lookup groups the results by match pattern and gives a score to each pattern.
 This is used to display the results in sections. The sections are ordered by this score.
 Within each section, the lemmas are sorted by
+
 - lemmas with fewer extra goals come first
 - left-to-right rewrites come before right-to-left rewrites
 - shorter lemma names come first

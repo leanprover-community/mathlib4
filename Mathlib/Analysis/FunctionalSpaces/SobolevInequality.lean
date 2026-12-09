@@ -46,6 +46,7 @@ We state these constants as separate definitions.
   Note that in this case the constant depends on the support of `u`.
 
 Potentially also useful:
+
 * `MeasureTheory.eLpNorm_le_eLpNorm_fderiv_one`: this is the inequality for `q = 1`.
   In this version, the codomain can be an arbitrary Banach space.
 * `MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq_inner`: in this version,

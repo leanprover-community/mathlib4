@@ -25,6 +25,7 @@ For `1 ≤ p`, `eLpNorm` defines a norm and `Lp` is a complete metric space
 
 Lipschitz functions vanishing at zero act by composition on `Lp`. We define this action, and prove
 that it is continuous. In particular,
+
 * `ContinuousLinearMap.compLp` defines the action on `Lp` of a continuous linear map.
 * `Lp.posPart` is the positive part of an `Lp` function.
 * `Lp.negPart` is the negative part of an `Lp` function.

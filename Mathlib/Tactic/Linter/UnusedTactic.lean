@@ -23,6 +23,7 @@ The linter inspects the goals before and after each tactic execution.
 If they are not identical, the linter is happy.
 If they are identical, then the linter checks if the tactic is whitelisted.
 Possible reason for whitelisting are
+
 * tactics that emit messages, such as `extract_goal` or `says`;
 * tactics that are in place to assert something, such as `guard`;
 * tactics that allow to work on a specific goal, such as `on_goal`;
@@ -251,6 +252,7 @@ def getNames (mctx : MetavarContext) : List Name :=
 
 /--
 For each `TacticInfo` in the info tree that corresponds to a tactic syntax:
+
 - If the tactic is used, erase it from the set of tactics.
 - If the tactic is unused, add a message to this tactic, if it doesn't have a message already.
 -/

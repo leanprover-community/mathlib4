@@ -304,7 +304,7 @@ def LocalizedModule.map :
 lemma LocalizedModule.map_mk (f : M →ₗ[R] N) (x y) :
     map S f (.mk x y) = LocalizedModule.mk (f x) y := by
   rw [IsLocalizedModule.mk_eq_mk', IsLocalizedModule.mk_eq_mk']
-  exact IsLocalizedModule.map_mk' _ _ _ _ _ _
+  exact IsLocalizedModule.map_mk' ..
 
 @[simp]
 lemma LocalizedModule.map_id :

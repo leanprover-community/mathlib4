@@ -246,5 +246,5 @@ theorem dist_integral_mulExpNegMulSq_comp_le (f : E →ᵇ ℝ)
       + |∫ x, mulExpNegMulSq ε (g x) ∂P' - ∫ x in K, mulExpNegMulSq ε (g x) ∂P'|
       + |∫ x in K, mulExpNegMulSq ε (g x) ∂P' - ∫ x in K, mulExpNegMulSq ε (f x) ∂P'|
       + |∫ x in K, mulExpNegMulSq ε (f x) ∂P' - ∫ x, mulExpNegMulSq ε (f x) ∂P'| :=
-        @dist_triangle8 ℝ _ _ _ _ _ _ _ _ _
+        @dist_triangle8 ℝ ..
   _ ≤ 6 * √ε := by linarith

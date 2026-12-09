@@ -29,6 +29,7 @@ same as the topological closure.
 ## Results
 
 The main results are:
+
 * `AffineIsometry.intrinsicInterior_image`/`AffineIsometry.intrinsicFrontier_image`/
   `AffineIsometry.intrinsicClosure_image`: Intrinsic interiors/frontiers/closures commute with
   taking the image under an affine isometry.

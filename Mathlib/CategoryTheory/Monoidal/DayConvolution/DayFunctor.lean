@@ -166,7 +166,7 @@ lemma η_comp_tensorDec {F G H : C ⊛⥤ V}
 lemma η_comp_tensorDesc_app {F G H : C ⊛⥤ V}
     (α : F.functor ⊠ G.functor ⟶ tensor C ⋙ H.functor) (x y : C) :
     (η F G).app (x, y) ≫ (tensorDesc α).natTrans.app (x ⊗ y) = α.app (x, y) :=
-  Functor.descOfIsLeftKanExtension_fac_app _ _ _ _ _
+  Functor.descOfIsLeftKanExtension_fac_app ..
 
 /-- An abstract isomorphism between `(F ⊗ G).functor` and the generic pointwise
 left Kan extension of `F.functor ⊠ G.functor` along the -/

@@ -32,6 +32,7 @@ Filtered categories are nice because colimits indexed by filtered categories ten
 easier to describe than general colimits (and more often preserved by functors).
 
 In this file we show that any functor from a finite category to a filtered category admits a cocone:
+
 * `cocone_nonempty [FinCategory J] [IsFiltered C] (F : J ⥤ C) : Nonempty (Cocone F)`
 
 More generally,

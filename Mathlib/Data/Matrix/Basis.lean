@@ -217,11 +217,14 @@ def singleAddMonoidHom [AddCommMonoid α] (i : m) (j : n) : α →+ Matrix m n �
 
 variable (R)
 /-- `Matrix.single` as a bundled linear map. -/
-@[simps!]
 def singleLinearMap [Semiring R] [AddCommMonoid α] [Module R α] (i : m) (j : n) :
     α →ₗ[R] Matrix m n α where
   __ := singleAddMonoidHom i j
   map_smul' _ _ := smul_single _ _ _ _ |>.symm
+
+@[simp]
+theorem singleLinearMap_apply [Semiring R] [AddCommMonoid α] [Module R α] (i : m) (j : n) (x : α) :
+    singleLinearMap R i j x = single i j x := rfl
 
 section ext
 

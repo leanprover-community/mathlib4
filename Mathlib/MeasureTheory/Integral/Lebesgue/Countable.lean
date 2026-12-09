@@ -13,6 +13,7 @@ public import Mathlib.MeasureTheory.Measure.Count
 # Lebesgue integral over finite and countable types, sets and measures
 
 The lemmas in this file require at least one of the following of the Lebesgue integral:
+
 * The type of the set of integration is finite or countable
 * The set of integration is finite or countable
 * The measure is finite, s-finite or sigma-finite
@@ -60,12 +61,17 @@ end FiniteMeasure
 
 section DiracAndCount
 
-theorem lintegral_dirac' (a : α) {f : α → ℝ≥0∞} (hf : Measurable f) : ∫⁻ a, f a ∂dirac a = f a := by
-  simp [lintegral_congr_ae (ae_eq_dirac' hf)]
+theorem lintegral_dirac₀ (a : α) {f : α → ℝ≥0∞} (hf : AEMeasurable f (dirac a)) :
+    ∫⁻ x, f x ∂dirac a = f a :=
+  lintegral_eq_const (ae_eq_dirac₀ hf (measurableSet_singleton _))
+
+theorem lintegral_dirac' (a : α) {f : α → ℝ≥0∞} (hf : Measurable f) : ∫⁻ a, f a ∂dirac a = f a :=
+  lintegral_dirac₀ a hf.aemeasurable
 
 @[simp]
 theorem lintegral_dirac [MeasurableSingletonClass α] (a : α) (f : α → ℝ≥0∞) :
-    ∫⁻ a, f a ∂dirac a = f a := by simp [lintegral_congr_ae (ae_eq_dirac f)]
+    ∫⁻ a, f a ∂dirac a = f a :=
+  lintegral_dirac₀ a aemeasurable_dirac
 
 theorem setLIntegral_dirac' {a : α} {f : α → ℝ≥0∞} (hf : Measurable f) {s : Set α}
     (hs : MeasurableSet s) [Decidable (a ∈ s)] :

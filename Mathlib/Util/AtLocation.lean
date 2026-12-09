@@ -58,6 +58,7 @@ def Lean.Elab.Tactic.withNondepPropLocation (loc : Location) (atLocal : FVarId ‚
 
 /-- Collect the values from running the `atLocal` and `atTarget` methods on each of the locations
 selected by the given `loc`.
+
 * If `loc` is a list of locations, collects the results of running at each specified hypothesis (and
   finally the goal if `‚ä¢` is included), and fails if any of the applications fail.
 * If `loc` is `*`, collects the results of running at the target and at the nondependent `Prop`

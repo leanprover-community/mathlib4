@@ -128,7 +128,7 @@ into an actual `OrderMonoidHom`. -/
 @[to_additive
   /-- Turn an element of a type `F` satisfying `OrderHomClass F α β` and `AddMonoidHomClass F α β`
   into an actual `OrderAddMonoidHom`. -/]
-def OrderMonoidHom.ofClass [OrderHomClass F α β] [MonoidHomClass F α β] (f : F) :
+protected def OrderMonoidHom.ofClass [OrderHomClass F α β] [MonoidHomClass F α β] (f : F) :
     α →*o β :=
   { (f : α →* β) with monotone' := OrderHomClass.monotone f }
 
@@ -156,8 +156,8 @@ into an actual `OrderMonoidIso` -/
 @[to_additive
   /-- Turn an element of a type `F` satisfying `OrderIsoClass F α β` and `AddEquivClass F α β`
   into an actual `OrderAddMonoidIso`. -/]
-def OrderMonoidIso.ofClass {α β : Type*} [Preorder α] [Preorder β] [Mul α] [Mul β] [EquivLike F α β]
-    [OrderIsoClass F α β] [MulEquivClass F α β] (f : F) : α ≃*o β :=
+protected def OrderMonoidIso.ofClass {α β : Type*} [Preorder α] [Preorder β] [Mul α] [Mul β]
+    [EquivLike F α β] [OrderIsoClass F α β] [MulEquivClass F α β] (f : F) : α ≃*o β :=
   { (f : α ≃* β) with map_le_map_iff' := OrderIsoClass.map_le_map_iff f }
 
 @[to_additive (attr := deprecated (since := "2026-11-26"))] alias
@@ -280,7 +280,7 @@ instance : MonoidHomClass (α →*o β) α β where
 
 @[to_additive (attr := simp)]
 protected theorem coe_ofClass [FunLike F α β] [OrderHomClass F α β] [MonoidHomClass F α β]
-    (f : F) : ⇑(ofClass f) = f := rfl
+    (f : F) : ⇑(OrderMonoidHom.ofClass f) = f := rfl
 
 -- Other lemmas should be accessed through the `FunLike` API
 @[to_additive (attr := ext)]
@@ -530,7 +530,7 @@ instance : MulEquivClass (α ≃*o β) α β where
 
 @[to_additive (attr := simp)]
 protected theorem coe_ofClass [EquivLike F α β] [OrderIsoClass F α β] [MulEquivClass F α β]
-    (f : F) : ⇑(ofClass f) = f := rfl
+    (f : F) : ⇑(OrderMonoidIso.ofClass f) = f := rfl
 
 -- Other lemmas should be accessed through the `FunLike` API
 @[to_additive (attr := ext)]

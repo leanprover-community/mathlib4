@@ -15,6 +15,7 @@ public import Mathlib.Tactic.Monotonicity.Attr
 # Natural number logarithms
 
 This file defines two `ℕ`-valued analogs of the logarithm of `n` with base `b`:
+
 * `log b n`: Lower logarithm, or floor **log**. Greatest `k` such that `b^k ≤ n`.
 * `clog b n`: Upper logarithm, or **c**eil **log**. Least `k` such that `n ≤ b^k`.
 

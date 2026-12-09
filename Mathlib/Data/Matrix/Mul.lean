@@ -71,6 +71,7 @@ variable [Fintype m] [Fintype n]
 /-- `dotProduct v w` is the sum of the entrywise products `v i * w i`.
 
 This is available in bundled forms as:
+
 * `dotProductBilin`
 * `dotProductEquiv`
 -/
@@ -306,6 +307,7 @@ namespace Matrix
 This is currently only defined when `m` is finite.
 
 This is available in bundled forms as:
+
 * `Matrix.addMonoidHomMulLeft`
 * `Matrix.addMonoidHomMulRight`
 -/
@@ -624,7 +626,7 @@ theorem IsStablyFiniteRing.of_injective [FunLike F R S] [RingHomClass F R S] (f 
 
 theorem RingEquiv.isStablyFiniteRing_iff [EquivLike F R S] [RingEquivClass F R S] (f : F) :
     IsStablyFiniteRing R ↔ IsStablyFiniteRing S where
-  mp _ := .of_injective _ (ofClass f).symm.injective
+  mp _ := .of_injective _ (RingEquiv.ofClass f).symm.injective
   mpr _ := .of_injective f (EquivLike.injective f)
 
 instance (priority := low) [SetLike F R] [SubsemiringClass F R] (S : F) [IsStablyFiniteRing R] :
@@ -725,6 +727,7 @@ The notation has precedence 73, which comes immediately before ` ⬝ᵥ ` for `d
 so that `A *ᵥ v ⬝ᵥ B *ᵥ w` is parsed as `(A *ᵥ v) ⬝ᵥ (B *ᵥ w)`.
 
 This is available in bundled forms as:
+
 * `Matrix.mulVec.addMonoidHomLeft`
 * `Matrix.mulVecLin`
 * `Matrix.mulVecBilin`
@@ -749,6 +752,7 @@ The notation has precedence 73, which comes immediately before ` ⬝ᵥ ` for `d
 so that `v ᵥ* A ⬝ᵥ w ᵥ* B` is parsed as `(v ᵥ* A) ⬝ᵥ (w ᵥ* B)`.
 
 This is available in bundled forms as:
+
 * `Matrix.vecMulLinear`
 * `Matrix.vecMulBilin`
 -/

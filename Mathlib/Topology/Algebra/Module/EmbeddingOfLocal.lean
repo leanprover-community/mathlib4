@@ -17,6 +17,7 @@ Fix `𝕜` a `NontriviallyNormedField`, `E`, `F` two topological vector spaces o
 such that the restriction `V → F` is an embedding, then `f` itself is an embedding.
 
 Note that this result is false for topological groups, as shown by the following counterexamples:
+
 * first, in the group setting, there are local embeddings (even local homeomorphisms) which
   are not globally injective; an example is the quotient map `ℝ → 𝕋 := ℝ ⧸ ℤ`;
 * even if assume that `f` is globally injective, the theorem still fails. Consider for example

@@ -545,8 +545,12 @@ def srange (f : M →ₙ* N) : Subsemigroup N :=
 theorem coe_srange (f : M →ₙ* N) : (f.srange : Set N) = Set.range f :=
   rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 theorem mem_srange {f : M →ₙ* N} {y : N} : y ∈ f.srange ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+@[to_additive (attr := simp)]
+theorem mem_srange' {f : M →ₙ* N} {y : N} : y ∈ f.srange ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 @[to_additive]

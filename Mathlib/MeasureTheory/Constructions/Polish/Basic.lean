@@ -1166,7 +1166,7 @@ theorem MeasureTheory.IsZeroOneMeasure.exists_eq_dirac
     have : μ {x₀} ≤ μ s := measure_mono (μ := μ) (by grind)
     rw [← hx₀, hBn] at this
     simp_all
-  · simp [h]
+  · simp [Measure.dirac_apply' _ hs, h]
     have : μ s ≤ μ {x₀}ᶜ := measure_mono (μ := μ) (by grind)
     rw [← hx₀, measure_compl mBn (by simp), MeasureTheory.measure_univ, hBn] at this
     simp_all

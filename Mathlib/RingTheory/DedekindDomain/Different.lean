@@ -112,7 +112,7 @@ theorem traceDual_span_of_basis [FiniteDimensional K L] [Algebra.IsSeparable K L
 
 @[simp]
 lemma traceDual_bot :
-    (⊥ : Submodule B L)ᵛ = ⊤ := by ext; simp [mem_traceDual, -RingHom.mem_range]
+    (⊥ : Submodule B L)ᵛ = ⊤ := by ext; simp [mem_traceDual, -RingHom.mem_range']
 
 open scoped Classical in
 lemma traceDual_top' :

@@ -85,6 +85,7 @@ purpose of this approach is to ensure that terms of the form `(fun i j ↦ _) * 
 appear, as the type of `*` can be misleading.
 
 This is available in bundled forms as:
+
 * `Matrix.ofAddEquiv`
 * `Matrix.ofLinearEquiv`
 -/
@@ -101,6 +102,7 @@ theorem of_symm_apply (f : Matrix m n α) (i j) : of.symm f i j = f i j :=
 /-- `M.map f` is the matrix obtained by applying `f` to each entry of the matrix `M`.
 
 This is available in bundled forms as:
+
 * `AddMonoidHom.mapMatrix`
 * `LinearMap.mapMatrix`
 * `LinearMap.mapMatrixLinear`
@@ -143,6 +145,7 @@ theorem map_involutive {f : α → α} (hf : Function.Involutive f) :
 /-- The transpose of a matrix.
 
 This is available in bundled forms as:
+
 * `Matrix.transposeAddEquiv`
 * `Matrix.transposeLinearEquiv`
 * `Matrix.transposeRingEquiv`
@@ -296,7 +299,7 @@ protected theorem dite_apply (P : Prop) [Decidable P]
 protected theorem ite_apply (P : Prop) [Decidable P]
     (A : Matrix m n α) (B : Matrix m n α) (i : m) (j : n) :
     (if P then A else B) i j = if P then A i j else B i j :=
-  Matrix.dite_apply _ _ _ _ _
+  Matrix.dite_apply ..
 
 end
 
@@ -515,6 +518,7 @@ theorem submatrix_injective {r : l → m} {c : o → n} (hr : r.Surjective) (hc 
 equivalence.
 
 This is available in bundled forms as:
+
 * `Matrix.reindexAddEquiv`
 * `Matrix.reindexLinearEquiv`
 * `Matrix.reindexRingEquiv`
@@ -600,6 +604,7 @@ such as in expressions like `Set.Injective A.row` and `Set.range A.row`.
 this is now called `Matrix.replicateRow`)
 
 This is available in bundled forms as:
+
 * `Matrix.rowEquiv`
 * `Matrix.rowAddEquiv`
 * `Matrix.rowLinearEquiv`
@@ -615,6 +620,7 @@ and `Set.range A.col`.
 this is now called `Matrix.replicateCol`)
 
 This is available in bundled forms as:
+
 * `Matrix.colEquiv`
 * `Matrix.colAddEquiv`
 * `Matrix.colLinearEquiv`
