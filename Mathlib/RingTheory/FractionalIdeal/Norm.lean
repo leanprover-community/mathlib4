@@ -51,15 +51,13 @@ variable [Ring.HasFiniteQuotients R]
 /-- The absolute norm of a fractional ideal, extending by multiplicativity the absolute norm of
 ideals. -/
 noncomputable def absNorm : FractionalIdeal R⁰ K →*₀ ℚ :=
-  (localizationMap R⁰ K le_rfl).liftGroupWithZero ((Nat.castRingHom ℚ : ℕ →*₀ ℚ).comp Ideal.absNorm)
-    (by
-      rintro I ⟨x, rfl⟩
-      simp [nonZeroDivisors.ne_zero x.prop])
+  (localizationMap R⁰ K le_rfl).lift₀ ((Nat.castRingHom ℚ : ℕ →*₀ ℚ).comp Ideal.absNorm)
+    (by rintro ⟨-, ⟨x, rfl⟩⟩; simp)
 
 @[simp]
 theorem coeIdeal_absNorm (I₀ : Ideal R) :
     absNorm (I₀ : FractionalIdeal R⁰ K) = Ideal.absNorm I₀ :=
-  Submonoid.LocalizationMap.liftGroupWithZero_eq _ _ _ I₀
+  Submonoid.LocalizationMap.lift₀_eq _ _ _ I₀
 
 theorem absNorm_eq_div_of_mul_eq {I : FractionalIdeal R⁰ K} {I₀ J₀ : Ideal R} (hJ₀ : J₀ ≠ ⊥)
     (h : (J₀ : FractionalIdeal R⁰ K) * I = I₀) :
@@ -91,7 +89,7 @@ theorem absNorm_one : absNorm (1 : FractionalIdeal R⁰ K) = 1 := by
 theorem absNorm_eq_zero_iff {I : FractionalIdeal R⁰ K} :
     absNorm I = 0 ↔ I = 0 := by
   obtain ⟨I₀, J, rfl⟩ := (localizationMap R⁰ K le_rfl).mk'_surjective I
-  rw [absNorm, Submonoid.LocalizationMap.liftGroupWithZero_mk'_eq_zero_iff,
+  rw [absNorm, Submonoid.LocalizationMap.lift₀_mk'_eq_zero_iff,
     Submonoid.LocalizationMap.mk'_eq_iff_eq_mul, zero_mul, localizationMap_apply,
     MonoidWithZeroHom.comp_apply, RingHom.coe_toMonoidWithZeroHom, Nat.coe_castRingHom,
     Rat.natCast_eq_zero_iff, Ideal.absNorm_eq_zero_iff, coeIdeal_eq_zero' le_rfl]
