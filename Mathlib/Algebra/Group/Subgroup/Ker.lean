@@ -74,8 +74,12 @@ lemma subsingleton_coe_range [Subsingleton G] (f : G →* N) : (f.range : Set N)
 theorem coe_range (f : G →* N) : (f.range : Set N) = Set.range f :=
   rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 theorem mem_range {f : G →* N} {y : N} : y ∈ f.range ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+@[to_additive (attr := simp)]
+theorem mem_range' {f : G →* N} {y : N} : y ∈ f.range ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 @[to_additive]

@@ -30,7 +30,6 @@ choosing between `insert` and `Finset.cons`, or between `Finset.union` and `Fins
 * `Finset.filterMap` Given a function `f : α → Option β`, `s.filterMap f` is the
   image finset in `β`, filtering out `none`s.
 * `Finset.subtype`: `s.subtype p` is the finset of `Subtype p` whose elements belong to `s`.
-* `Finset.fin`:`s.fin n` is the finset of all elements of `s` less than `n`.
 -/
 
 @[expose] public section
@@ -709,6 +708,10 @@ For the version where `s` is a set, see `subset_set_image_iff`.
 theorem subset_image_iff [DecidableEq β] {s : Finset α} {t : Finset β} {f : α → β} :
     t ⊆ s.image f ↔ ∃ s' : Finset α, s' ⊆ s ∧ s'.image f = t := by
   simp only [← coe_subset, coe_image, subset_set_image_iff]
+
+theorem subset_range_iff [DecidableEq β] {t : Finset β} {f : α → β} :
+    ↑t ⊆ Set.range f ↔ ∃ s', Finset.image f s' = t := by
+  simp [← Set.image_univ, subset_set_image_iff]
 
 /--
 A special case of `subset_image_iff`,

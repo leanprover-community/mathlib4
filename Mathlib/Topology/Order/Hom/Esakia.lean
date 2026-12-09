@@ -42,6 +42,8 @@ variable {F α β γ δ : Type*}
 structure PseudoEpimorphism (α β : Type*) [Preorder α] [Preorder β] extends α →o β where
   exists_map_eq_of_map_le' ⦃a : α⦄ ⦃b : β⦄ : toFun a ≤ b → ∃ c, a ≤ c ∧ toFun c = b
 
+attribute [coe] PseudoEpimorphism.toOrderHom
+
 /-- The type of Esakia morphisms, aka continuous pseudo-epimorphisms, from `α` to `β`. -/
 structure EsakiaHom (α β : Type*) [TopologicalSpace α] [Preorder α] [TopologicalSpace β]
   [Preorder β] extends α →Co β where
@@ -89,12 +91,12 @@ instance (priority := 100) EsakiaHomClass.toPseudoEpimorphismClass [TopologicalS
     map_rel := ContinuousOrderHomClass.map_monotone }
 
 /-- Turn a bundled morphism with a `PseudoEpimorphismClass` instance into a `PseudoEpimorphism`. -/
-def PseudoEpimorphism.ofClass [Preorder α] [Preorder β] [PseudoEpimorphismClass F α β] (f : F) :
-    PseudoEpimorphism α β :=
-  { (f : α →o β) with exists_map_eq_of_map_le' := exists_map_eq_of_map_le f }
+protected def PseudoEpimorphism.ofClass [Preorder α] [Preorder β] [PseudoEpimorphismClass F α β]
+    (f : F) : PseudoEpimorphism α β :=
+  { OrderHom.ofClass f with exists_map_eq_of_map_le' := exists_map_eq_of_map_le f }
 
 /-- Turn a bundled morphism with an `EsakiaHomClass` instance into an `EsakiaHomClass`. -/
-def EsakiaHom.ofClass [TopologicalSpace α] [Preorder α] [TopologicalSpace β] [Preorder β]
+protected def EsakiaHom.ofClass [TopologicalSpace α] [Preorder α] [TopologicalSpace β] [Preorder β]
     [EsakiaHomClass F α β] (f : F) : EsakiaHom α β :=
   { ContinuousOrderHom.ofClass f with exists_map_eq_of_map_le' := exists_map_eq_of_map_le f }
 
@@ -126,7 +128,7 @@ instance : PseudoEpimorphismClass (PseudoEpimorphism α β) α β where
 
 @[simp]
 protected theorem coe_ofClass [FunLike F α β] [PseudoEpimorphismClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(PseudoEpimorphism.ofClass f) = f := rfl
 
 @[simp]
 theorem toOrderHom_eq_coe (f : PseudoEpimorphism α β) : ⇑f.toOrderHom = f := rfl
@@ -161,7 +163,10 @@ instance : Inhabited (PseudoEpimorphism α α) :=
 theorem coe_id : ⇑(PseudoEpimorphism.id α) = id := rfl
 
 @[simp, norm_cast]
-theorem coe_id_orderHom : (PseudoEpimorphism.id α : α →o α) = OrderHom.id := rfl
+theorem toOrderHom_id : (PseudoEpimorphism.id α).toOrderHom = OrderHom.id := rfl
+
+@[deprecated toOrderHom_id +typeChanged (since := "2026-12-04")]
+theorem coe_id_orderHom : OrderHom.ofClass (PseudoEpimorphism.id α) = OrderHom.id := rfl
 
 variable {α}
 
@@ -180,8 +185,12 @@ theorem coe_comp (g : PseudoEpimorphism β γ) (f : PseudoEpimorphism α β) :
     (g.comp f : α → γ) = g ∘ f := rfl
 
 @[simp]
+theorem toOrderHom_comp (g : PseudoEpimorphism β γ) (f : PseudoEpimorphism α β) :
+    (g.comp f).toOrderHom = g.toOrderHom.comp f.toOrderHom := rfl
+
+@[deprecated toOrderHom_comp +typeChanged (since := "2026-12-04")]
 theorem coe_comp_orderHom (g : PseudoEpimorphism β γ) (f : PseudoEpimorphism α β) :
-    (g.comp f : α →o γ) = (g : β →o γ).comp f := rfl
+    OrderHom.ofClass (g.comp f) = (OrderHom.ofClass g).comp (.ofClass f) := rfl
 
 @[simp]
 theorem comp_apply (g : PseudoEpimorphism β γ) (f : PseudoEpimorphism α β) (a : α) :
@@ -237,7 +246,7 @@ instance : EsakiaHomClass (EsakiaHom α β) α β where
 
 @[simp]
 protected theorem coe_ofClass [FunLike F α β] [EsakiaHomClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(EsakiaHom.ofClass f) = f := rfl
 
 @[simp]
 theorem toContinuousOrderHom_coe {f : EsakiaHom α β} :

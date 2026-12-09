@@ -219,6 +219,7 @@ def getRemoteRepo (mathlibDepPath : FilePath) : IO (Option RepoInfo) := do
 Resolve the GitHub repo for cache reads from a single `getRemoteRepo` probe.
 
 Returns `(detectedRepo?, resolvedRepo)`:
+
 * `detectedRepo?` is what the git remote reports (`none` if it can't be
   determined); the warning path compares it against an explicit `--repo=` to
   tell whether the user is overriding the checkout's repo.
