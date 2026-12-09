@@ -311,9 +311,8 @@ theorem IsCyclic.unique_npow_zmod (ha : ∀ x : α, x ∈ zpowers a) (x : α) :
       Nat.card_eq_fintype_card, ← ZMod.intCast_eq_intCast_iff] at hy
     simp [hy]
 
-@[deprecated (since := "2026-11-27")] alias IsCyclic.unique_zpow_zmod := IsCyclic.unique_npow_zmod
-@[deprecated (since := "2026-11-27")]
-alias IsAddCyclic.unique_zsmul_zmod := IsAddCyclic.unique_nsmul_zmod
+@[to_additive (attr := deprecated (since := "2026-12-07"))]
+alias IsCyclic.unique_zpow_zmod := IsCyclic.unique_npow_zmod
 
 variable [DecidableEq α]
 

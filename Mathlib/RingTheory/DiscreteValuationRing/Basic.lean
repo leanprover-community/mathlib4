@@ -300,7 +300,7 @@ theorem RingEquivClass.isDiscreteValuationRing {A B E : Type*} [CommRing A] [IsD
     [CommRing B] [IsDomain B] [IsDiscreteValuationRing A] [EquivLike E A B] [RingEquivClass E A B]
     (e : E) : IsDiscreteValuationRing B where
   principal := (isPrincipalIdealRing_iff _).1 <|
-    .of_surjective _ (EquivLike.surjective e)
+    .of_surjective (e : A →+* B) (EquivLike.surjective e)
   __ : IsLocalRing B := (RingEquiv.ofClass e).isLocalRing
   not_a_field' := by
     obtain ⟨a, ha⟩ := Submodule.nonzero_mem_of_bot_lt (bot_lt_iff_ne_bot.mpr
@@ -489,7 +489,7 @@ lemma addVal_eq_iff_associated (x y : R) :
     · simp_all only [AddValuation.map_zero]
       rw [addVal_eq_top_iff.mp h.symm]
     by_cases hy : y = 0
-    · simp_all only [AddValuation.map_zero, associated_zero_iff_eq_zero]
+    · simp_all only [AddValuation.map_zero, associated_zero_iff]
       exact hx (addVal_eq_top_iff.mp h)
     obtain ⟨ϖ, hϖ⟩ := exists_irreducible R
     obtain ⟨m, α, hx'⟩ := eq_unit_mul_pow_irreducible hx hϖ
