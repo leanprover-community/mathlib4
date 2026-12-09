@@ -948,6 +948,9 @@ instance [MulSemiringActionSemiHomClass F φ R S] :
     CoeTC F (R →ₑ+*[φ] S) :=
   ⟨MulSemiringActionHomClass.toMulSemiringActionHom⟩
 
+@[simp]
+theorem coe_toRingHom (f : R →ₑ+*[φ] S) : ⇑f.toRingHom = f := rfl
+
 @[deprecated RingHom.coe_ofClass +typeChanged (since := "2026-12-09")]
 theorem coe_fn_coe (f : R →ₑ+*[φ] S) : ⇑(RingHom.ofClass f) = f :=
   rfl
