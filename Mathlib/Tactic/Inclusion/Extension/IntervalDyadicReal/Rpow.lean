@@ -53,12 +53,9 @@ def negRpow (_I _J : Interval Dyadic) (_prec : ℕ) : Interval Dyadic := .univ D
 /-- Computes an enclosure of `(0 : ℝ) ^ y` for `y ∈ J`. -/
 @[expose]
 def zeroRpow (J : Interval Dyadic) : Interval Dyadic :=
-  if J.lb = 0 ∧ J.ub = 0 then
-    .singleton 1
-  else if 0 < J.lb ∨ J.ub < 0 then
-    .singleton 0
-  else
-    .Icc 0 1
+  let zero := if J.lb ≤ 0 ∧ 0 ≤ J.ub then some (Interval.singleton 1) else none
+  let nonzero := if J.lb < 0 ∨ 0 < J.ub then some (Interval.singleton 0) else none
+  (zero.merge Interval.hull nonzero).getD (.univ Dyadic)
 
 /-- Computes an enclosure of `x ^ y` at precision `prec` for `x ∈ I` with `0 < x`. -/
 @[expose]
@@ -82,30 +79,29 @@ theorem rpow_mem_negRpow {x y : ℝ} {I J : Interval Dyadic}
 
 theorem rpow_mem_zeroRpow {y : ℝ} {J : Interval Dyadic} (hy : y ∈ J) :
     0 ^ y ∈ zeroRpow J := by
-  by_cases hJ1 : J.lb = 0 ∧ J.ub = 0
-  · have hy : WithBot.some (Dyadic.toReal 0) ≤ y ∧ y ≤ WithTop.some (Dyadic.toReal 0) :=
-      ⟨hy.left.trans_eq' <| congrArg (WithBot.map Dyadic.toReal) hJ1.left,
-        hy.right.trans_eq <| congrArg (WithTop.map Dyadic.toReal) hJ1.right⟩
-    cases le_antisymm (a := 0) (b := y) (by simpa using hy.left) (by simpa using hy.right)
-    simp only [zeroRpow, hJ1, and_self, ↓reduceIte]
-    rw [rpow_zero, ← Rat.cast_one, ← Dyadic.toRat_one]
-    exact Interval.mem_map_singleton 1 Dyadic.toReal
-  by_cases hJ2 : 0 < J.lb ∨ J.ub < 0
-  · simp only [zeroRpow, hJ1, hJ2, ↓reduceIte]
-    rcases hJ2 with hJ2 | hJ2
-    on_goal 1 =>
-      have : WithBot.some (Dyadic.toReal 0) < y :=
-        hy.left.trans_lt' <| Dyadic.toRealOrderEmbedding.withBotMap.lt_iff_lt.mpr hJ2
-    on_goal 2 =>
-      have : y < WithTop.some (Dyadic.toReal 0) :=
-        hy.right.trans_lt <| Dyadic.toRealOrderEmbedding.withTopMap.lt_iff_lt.mpr hJ2
-    all_goals
-      rw [zero_rpow (by grind [toReal_zero]), ← Dyadic.toReal_zero]
-      exact Interval.mem_map_singleton 0 Dyadic.toReal
-  · simp only [zeroRpow, hJ1, hJ2, ↓reduceIte]
-    apply Interval.mem_map_Icc
-    · simpa using zero_rpow_nonneg y
-    · simpa [Dyadic.toReal] using zero_rpow_le_one y
+  set f : Dyadic ↪o ℝ := Dyadic.toRealOrderEmbedding
+  have fzero : f 0 = 0 := toReal_zero
+  unfold zeroRpow
+  extract_lets zero nonzero
+  by_cases hy₀ : y = 0
+  · subst y
+    have hJ : J.lb ≤ 0 ∧ 0 ≤ J.ub :=
+      ⟨f.withBotMap.le_iff_le.mp <| hy.left.trans_eq (by simpa),
+      f.withTopMap.le_iff_le.mp <| hy.right.trans_eq' (by simpa)⟩
+    apply Interval.mem_map_getD_merge_left f (by simp [zero, hJ])
+    simp only [hJ, and_self, ↓reduceIte, Option.getD_some, rpow_zero, zero]
+    rw [← Rat.cast_one, ← Dyadic.toRat_one]
+    exact Interval.mem_map_singleton 1 f
+  · have hJ : J.lb < 0 ∨ 0 < J.ub := by
+      rcases lt_or_gt_of_ne hy₀ with hy₀ | hy₀
+      · exact Or.inl <| f.withBotMap.lt_iff_lt.mp <| hy.left.trans_lt <|
+          WithBot.coe_lt_coe.mpr <| hy₀.trans_eq fzero.symm
+      · exact Or.inr <| f.withTopMap.lt_iff_lt.mp <| hy.right.trans_lt' <|
+          WithTop.coe_lt_coe.mpr <| hy₀.trans_eq' fzero.symm
+    apply Interval.mem_map_getD_merge_right f (by simp [nonzero, hJ])
+    simp only [hJ, ↓reduceIte, Option.getD_some, nonzero]
+    rw [zero_rpow_eq_iff (a := 0) |>.mpr (by simpa), ← fzero]
+    exact Interval.mem_map_singleton 0 f
 
 theorem rpow_mem_posRpow {x y : ℝ} {I J : Interval Dyadic}
     (hx : x ∈ I) (hx₀ : 0 < x) (hy : y ∈ J) (prec : ℕ) :
