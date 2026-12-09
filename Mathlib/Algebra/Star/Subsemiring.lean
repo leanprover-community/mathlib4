@@ -49,7 +49,7 @@ variable {R : Type v} [NonAssocSemiring R] [StarRing R]
 
 /-- The actual `StarSubsemiring` obtained from an element of a `StarSubsemiringClass`. -/
 @[simps]
-def ofClass {S R : Type*} [NonAssocSemiring R] [SetLike S R] [StarRing R] [SubsemiringClass S R]
+protected def ofClass {S : Type*} [SetLike S R] [SubsemiringClass S R]
     [StarMemClass S R] (s : S) : StarSubsemiring R where
   carrier := s
   add_mem' := add_mem
