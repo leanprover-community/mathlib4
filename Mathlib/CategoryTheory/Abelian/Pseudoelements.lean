@@ -43,6 +43,7 @@ We prove that every morphism maps the zero pseudoelement to the zero pseudoeleme
 and that a zero morphism maps every pseudoelement to the zero pseudoelement (`zero_apply`).
 
 Here are the metatheorems we provide:
+
 * A morphism `f` is zero if and only if it is the zero function on pseudoelements.
 * A morphism `f` is an epimorphism if and only if it is surjective on pseudoelements.
 * A morphism `f` is a monomorphism if and only if it is injective on pseudoelements
@@ -74,7 +75,6 @@ writing `g a` raises a "function expected" error. This error can be fixed by wri
 -/
 
 @[expose] public section
-
 
 open CategoryTheory
 
@@ -198,7 +198,6 @@ precisely all the zero morphisms ending in `P` and use this to define *the* zero
 pseudoelement.
 -/
 
-
 section
 
 attribute [local instance] HasBinaryBiproducts.of_hasBinaryProducts
@@ -237,7 +236,6 @@ theorem pseudoZero_iff {P : C} (a : Over P) : a = (0 : P) ↔ a.hom = 0 := by
   exact Quotient.eq'
 
 end Zero
-
 
 /-- Morphisms map the zero pseudoelement to the zero pseudoelement. -/
 @[simp]

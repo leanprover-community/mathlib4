@@ -13,6 +13,7 @@ public import Mathlib.Topology.Sheaves.KPresheaf
 We define K-sheaves on `X` a T2 topological space with value in an arbitrary category `A`.
 
 This coresponds to the presheaves `F : KPresheaf A X` such that:
+
 - `F.obj (∅)` is terminal.
 - For any two compacts subsets `K₁` and `K₂` of `X`, `F.obj (K₁ ∪ K₂)` is the pullback
   of `F.obj K₁` and `F.obj K₂` over `F.obj (K₁ ∩ K₂)`.
@@ -86,8 +87,8 @@ noncomputable def isColimit (P : KSheaf A X) (K : Compacts X) :
 `P.obj (op K)` by only using the open relatively compact neighbourhoods and not
 all the compacts neighbourhoods. -/
 noncomputable def descOfOpenClosure (P : KSheaf A X) (K : Compacts X) {Z : A}
-    (ι : K.openRcNhdsToCompactNhds_mono.functor.op ⋙ (Set.mono_coe _).functor.op ⋙ P.obj ⟶
-      (Functor.const _).obj Z) :
+    (ι : K.openRcNhdsToCompactNhds_mono.functor.op ⋙ (Set.subtypeVal_monotone _).functor.op ⋙
+      P.obj ⟶ (Functor.const _).obj Z) :
     P.obj.obj (op K) ⟶ Z := P.obj.descOfOpenClosure K (P.isColimit K) ι
 
 @[ext]
