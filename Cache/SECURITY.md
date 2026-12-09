@@ -14,6 +14,32 @@ artifact; it prevents delivery of that artifact to a higher-trust consumer.
 Artifacts produced at trust level T are only readable by consumers at level T
 or below.
 
+## Lake's cache
+
+`lake exe cache get --lake-cache` reads a separate cache at
+`https://lakecache.mathlib.org`. It is intended for builds of master commits
+published by mathlib CI. The container hierarchy and enforcement layers below
+describe the legacy `.ltar` cache, not this separate service.
+
+Lake checks downloaded artifacts against the content hashes in the revision
+mappings. This detects bytes that do not match those mappings. It does not
+prove that an artifact comes from the claimed source: a publisher that controls
+the mappings can supply matching hashes for arbitrary bytes. Readers must
+trust the publisher of the mappings and its build process. The commit and
+toolchain components in the URL identify a build; they do not authenticate it.
+The service must restrict publication to trusted CI writers.
+
+Both `get --lake-cache` and later `lake build` downloads resolve the named
+`mathlib-lakecache` service, which defaults to the production endpoint.
+A user configuration can select another publisher for both paths; see
+[custom download endpoints](./README.md#custom-download-endpoints).
+`MATHLIB_LAKE_CACHE_PUT_URL` selects the upload destination.
+
+A missing mathlib revision is an error; the tool does not fall back to the
+legacy cache. `--unsafe` and `--cache-from` do not apply to Lake's cache and
+are rejected. Use `--lake-cache=false` to select the legacy cache explicitly,
+also when `MATHLIB_USE_LAKE_CACHE` is set.
+
 ## Trust hierarchy and containers
 
 The model spans two storage containers, each written by a distinct class of

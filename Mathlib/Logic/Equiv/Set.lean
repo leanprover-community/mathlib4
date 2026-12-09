@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Set.Function
 
+import Batteries.Tactic.SeqFocus
+
 /-!
 # Equivalences and sets
 
@@ -270,10 +272,6 @@ protected def singleton {α} (a : α) : ({a} : Set α) ≃ PUnit.{u} :=
   ⟨fun _ => PUnit.unit, fun _ => ⟨a, mem_singleton _⟩, fun ⟨x, h⟩ => by
     subst x
     rfl, fun ⟨⟩ => rfl⟩
-
-set_option linter.dupNamespace false in
-@[deprecated (since := "2026-05-24")]
-alias Equiv.strictMono_setCongr := _root_.Set.strictMono_equivOfEq
 
 /-- If `a ∉ s`, then `insert a s` is equivalent to `s ⊕ PUnit`. -/
 protected def insert {α} {s : Set.{u} α} [DecidablePred (· ∈ s)] {a : α} (H : a ∉ s) :
