@@ -61,7 +61,7 @@ The endpoint replaces the `master` container in the read chain (see
 [Trust-ordered containers](#trust-ordered-containers)). The variable has no
 effect on the `forks` container: on a fork commit, `get` reads the endpoint
 first and then the fork cache of that commit from the public cache endpoint.
-Pass `--cache-from=master` to read only the endpoint.
+On a fork, pass `--cache-from=master` to read only the endpoint.
 
 Example:
 

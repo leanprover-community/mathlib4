@@ -68,11 +68,12 @@ def shouldWarnNonDefaultScope (repoExplicit? detectedRepo? : Option String)
   if (← getRepoScope).isSome then
     unless (← scopeIsHead) do return true
 
-  -- Condition 2: --cache-from CLI override widens the lookup chain
+  -- Condition 2: --cache-from CLI override widens the lookup chain.
+  -- A list that only removes containers from the default chain does not widen it.
   match cliCacheFromOverride? with
   | some cliOverride =>
     let defaultContainers := defaultContainersForRepo resolvedRepo
-    unless cliOverride == defaultContainers do
+    unless cliOverride.isSublist defaultContainers do
       return true
   | none => pure ()
 
@@ -141,7 +142,7 @@ def getNonDefaultScopeReason (repoExplicit? detectedRepo? : Option String)
   -- Condition 2: --cache-from override
   if let some cliOverride := cliCacheFromOverride? then
     let defaultContainers := defaultContainersForRepo resolvedRepo
-    if cliOverride != defaultContainers then
+    if !cliOverride.isSublist defaultContainers then
       let overrideStr := ", ".intercalate (cliOverride.map Container.name)
       return s!"--cache-from={overrideStr} (explicit container override)"
 

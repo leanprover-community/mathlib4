@@ -731,8 +731,8 @@ reader off the repo's default trust boundary:
 
 1. a scope is set (`--scope=` or `MATHLIB_CACHE_REPO_SCOPE`) and differs from
    the checked-out HEAD;
-2. `--cache-from=LIST` differs from the repo's default chain (passing the
-   default explicitly is not widening);
+2. `--cache-from=LIST` adds a container to the repo's default chain or changes
+   its order (passing the default, or a part of it in order, is not widening);
 3. `--repo=` is given and differs from the detected git remote, or names a
    non-canonical repo with no detectable remote to compare against.
 
@@ -771,6 +771,14 @@ def test_shouldWarnNonDefaultScope : IO Unit := do
     assertTrue "--cache-from widening the chain warns"
       (← withSuppressedCacheOutput
           (shouldWarnNonDefaultScope none none (some [.master, .forks]) MATHLIBREPO))
+
+    -- A list that only removes containers keeps the default trust order.
+    assertTrue "--cache-from narrowing the chain does not warn"
+      (!(← withSuppressedCacheOutput
+          (shouldWarnNonDefaultScope none none (some [.master]) "alice/mathlib4")))
+    assertTrue "--cache-from reordering the chain warns"
+      (← withSuppressedCacheOutput
+          (shouldWarnNonDefaultScope none none (some [.forks, .master]) "alice/mathlib4"))
 
     -- A fork checkout (remote ≠ resolved repo) stays silent without an explicit --repo.
     assertTrue "a fork checkout without --repo does not warn"
