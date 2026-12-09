@@ -21,17 +21,11 @@ A ring is then formally real if `¬ IsSumNonzeroSq 0`.
 
 ## Main declaration
 
-<<<<<<< ours
 - `IsFormallyReal`: typeclass stating that a ring is formally real.
 
 ## References
 
 - [*An introduction to real algebra*, by T.Y. Lam.][lam_1984]
-||||||| base
-- `IsFormallyReal`: typeclass stating that a ring is formally real.
-=======
-* `IsFormallyReal`: typeclass stating that a ring is formally real.
->>>>>>> theirs
 -/
 
 @[expose] public section

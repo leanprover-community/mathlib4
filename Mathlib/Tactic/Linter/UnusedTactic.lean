@@ -31,21 +31,9 @@ Possible reason for whitelisting are
 
 ## Special cases
 
-<<<<<<< ours
 - `try`: the only thing `try` does is to do nothing if the inner tactic throws an error.
-||||||| base
-- `swap_var`: the only change that `swap_var` makes is to rename local declarations.
-  Thus, to check that `swap_var` was used, we inspect the names of all the local declarations
-  before and after and see if there is some change.
-- `try`: the only thing `try` does is to do nothing if the inner tactic throws an error.
-=======
-* `swap_var`: the only change that `swap_var` makes is to rename local declarations.
-  Thus, to check that `swap_var` was used, we inspect the names of all the local declarations
-  before and after and see if there is some change.
-* `try`: the only thing `try` does is to do nothing if the inner tactic throws an error.
->>>>>>> theirs
   So, to check that `try` was used, we check that the goals did not change.
-* `<;>`/`all_goals`/`any_goals`: if there is exactly 1 goal, then these are redundant.
+- `<;>`/`all_goals`/`any_goals`: if there is exactly 1 goal, then these are redundant.
   If there are no goals, then these could in principle not be redundant,
   but we lint against such cases as well.
   We also warn if `any_goals` can be replaced with `all_goals`, or with `on_goal n =>`.

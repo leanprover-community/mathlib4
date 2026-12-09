@@ -66,16 +66,8 @@ We also add wrappers around structures which already exist. Here are the main on
 
 ## References
 
-<<<<<<< ours
 - [E. Manes, *Algebraic theories*][manes1976]
 - https://ncatlab.org/nlab/show/ultrafilter
-||||||| base
-- E. Manes, Algebraic Theories, Graduate Texts in Mathematics 26, Springer-Verlag, 1976.
-- https://ncatlab.org/nlab/show/ultrafilter
-=======
-* E. Manes, Algebraic Theories, Graduate Texts in Mathematics 26, Springer-Verlag, 1976.
-* https://ncatlab.org/nlab/show/ultrafilter
->>>>>>> theirs
 -/
 
 @[expose] public section
