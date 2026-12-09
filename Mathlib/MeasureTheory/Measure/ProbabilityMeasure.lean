@@ -22,6 +22,7 @@ case of the topology of weak convergence of finite measures.
 ## Main definitions
 
 The main definitions are
+
 * the type `MeasureTheory.ProbabilityMeasure Ω` with the topology of convergence in
   distribution (a.k.a. convergence in law, weak convergence of measures);
 * `MeasureTheory.ProbabilityMeasure.toFiniteMeasure`: Interpret a probability measure as
@@ -51,6 +52,7 @@ The main definitions are
   approximating sequences (in particular on any pseudo-metrizable spaces).
 
 TODO:
+
 * Probability measures form a convex space.
 
 ## Implementation notes
@@ -74,7 +76,6 @@ convergence in distribution, convergence in law, weak convergence of measures, p
 
 @[expose] public section
 
-
 noncomputable section
 
 open Set Filter BoundedContinuousFunction Topology
@@ -95,7 +96,6 @@ equipped with the topology of weak convergence of measures. Since every probabil
 finite measure, this is implemented as the induced topology from the mapping
 `MeasureTheory.ProbabilityMeasure.toFiniteMeasure`.
 -/
-
 
 /-- Probability measures are defined as the subtype of measures that have the property of being
 probability measures (i.e., their total mass is one). -/

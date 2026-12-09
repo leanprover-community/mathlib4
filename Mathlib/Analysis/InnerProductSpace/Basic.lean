@@ -29,7 +29,6 @@ inner product space, Hilbert space, norm
 
 @[expose] public section
 
-
 noncomputable section
 
 open RCLike Real Filter Topology Finsupp
@@ -121,7 +120,6 @@ theorem real_inner_smul_right (x y : F) (r : ℝ) : ⟪x, r • y⟫_ℝ = r * �
 
 theorem inner_smul_real_right (x y : E) (r : ℝ) : ⟪x, (r : 𝕜) • y⟫ = r • ⟪x, y⟫ := by
   rw [inner_smul_right, Algebra.smul_def]
-
 
 variable (𝕜)
 
@@ -434,7 +432,7 @@ alias norm_sub_pow_two := norm_sub_sq
 
 /-- Expand the square -/
 theorem norm_sub_sq_real (x y : F) : ‖x - y‖ ^ 2 = ‖x‖ ^ 2 - 2 * ⟪x, y⟫_ℝ + ‖y‖ ^ 2 :=
-  @norm_sub_sq ℝ _ _ _ _ _ _
+  @norm_sub_sq ℝ ..
 
 alias norm_sub_pow_two_real := norm_sub_sq_real
 
@@ -962,6 +960,7 @@ def Inner.rclikeToReal : Inner ℝ E where inner x y := re ⟪x, y⟫
 /-- A general inner product space structure implies a real inner product structure.
 
 This is not registered as an instance since
+
 * `𝕜` does not appear in the return type `InnerProductSpace ℝ E`,
 * It is likely to create instance diamonds, as it builds upon the diamond-prone
   `NormedSpace.restrictScalars`.

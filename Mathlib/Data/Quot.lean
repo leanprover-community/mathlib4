@@ -190,7 +190,7 @@ instance (r : α → α → Prop) (s : β → β → Prop) (q₁ : Quot r) (q₂
     (ha : ∀ a b₁ b₂, s b₁ b₂ → f a b₁ = f a b₂) (hb : ∀ a₁ a₂ b, r a₁ a₂ → f a₁ b = f a₂ b)
     [∀ a, DecidablePred (f a)] :
     Decidable (Quot.liftOn₂ q₁ q₂ f ha hb) :=
-  Quot.lift₂.decidablePred _ _ _ _ _ _ _
+  Quot.lift₂.decidablePred ..
 
 end Quot
 
@@ -446,7 +446,6 @@ theorem nonempty_quotient_iff (s : Setoid α) : Nonempty (Quotient s) ↔ Nonemp
 
 /-! ### Truncation -/
 
-
 theorem true_equivalence : @Equivalence α fun _ _ ↦ True :=
   ⟨fun _ ↦ trivial, fun _ ↦ trivial, fun _ _ ↦ trivial⟩
 
@@ -564,7 +563,6 @@ protected theorem nonempty (q : Trunc α) : Nonempty α :=
 end Trunc
 
 /-! ### `Quotient` with implicit `Setoid` -/
-
 
 namespace Quotient
 

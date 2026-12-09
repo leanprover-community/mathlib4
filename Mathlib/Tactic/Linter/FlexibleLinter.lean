@@ -22,6 +22,7 @@ output of a "flexible" tactic (such as `simp`).
 
 For example, this ensures that, if you want to use `simp [...]` in the middle of a proof,
 then you should replace `simp [...]` by one of
+
 * a `suffices \"expr after simp\" by simpa` line;
 * the output of `simp? [...]`, so that the final code contains `simp only [...]`;
 * something else that does not involve `simp`!
@@ -30,6 +31,7 @@ Otherwise, the linter will complain.
 
 Simplifying and appealing to a geometric intuition, you can imagine a (tactic) proof like a
 directed graph, where
+
 * each node is a local hypothesis or a goal in some metavariable and
 * two hypotheses/goals are connected by an arrow if there is a tactic that modifies the source
   of the arrow into the target (this does not apply well to all tactics, but it does apply to
@@ -43,6 +45,7 @@ is possibly unpredictable: if later modifications adds a `simp`-lemma or some in
 `simp` changes, the output of `simp` may change as well.
 Such a tactic is `flexible`. Other examples are `split`, `abel`, `norm_cast`,...
 Let's go back to the graph picture above.
+
 * ✅️ [`rigid` --> `flexible`]
   A sequence `rw [lemma]; simp` is unlikely to break, since `rw [lemma]` produces the same output
   unless some *really major* change happens!
@@ -87,6 +90,7 @@ current form does not catch this.
 A large part of the code is devoted to tracking `FVar`s and `MVar`s between tactics.
 
 For the `FVar`s, this follows the following heuristic:
+
 * if the unique name of the `FVar` is preserved, then we use that;
 * otherwise, if the `userName` of the `FVar` is preserved, then we use that;
 * if neither is preserved, we drop the ball and stop tracking the `FVarId`.

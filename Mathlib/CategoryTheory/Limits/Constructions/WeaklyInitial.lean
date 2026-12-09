@@ -12,6 +12,7 @@ public import Mathlib.CategoryTheory.Limits.Shapes.WideEqualizers
 # Constructions related to weakly initial objects
 
 This file gives constructions related to weakly initial objects, namely:
+
 * If a category has small products and a small weakly initial set of objects, then it has a weakly
   initial object.
 * If a category has wide equalizers and a weakly initial object, then it has an initial object.
@@ -20,7 +21,6 @@ These are primarily useful to show the General Adjoint Functor Theorem.
 -/
 
 public section
-
 
 universe w v u
 
