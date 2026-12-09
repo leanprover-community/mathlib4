@@ -280,6 +280,7 @@ def getMorphismTheorems (e : Expr) : FunPropM (Array GeneralTheorem) := do
 - transition - theorems inferring one function property from another
 
 Examples:
+
 - lam
   ```
   theorem Continuous_id : Continuous fun x ↦ x

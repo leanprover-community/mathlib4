@@ -243,6 +243,33 @@ lemma nnNorm_le_natCast_iff_of_nonneg (a : A) (n : ℕ) (ha : 0 ≤ a := by cfc_
 @[deprecated (since := "2026-10-31")]
 alias nnnorm_le_natCast_iff_of_nonneg := nnNorm_le_natCast_iff_of_nonneg
 
+lemma nnNorm_algebraMap_add_of_nonneg [Nontrivial A] (r : ℝ≥0) (a : A)
+    (ha : 0 ≤ a := by cfc_tac) : ‖algebraMap ℝ≥0 A r + a‖₊ = r + ‖a‖₊ := by
+  refine le_antisymm (by grw [nnNorm_add_le]; simp) ?_
+  conv_rhs => rw [← cfc_id' ℝ≥0 a, ← cfc_const r a, ← cfc_add ..]
+  exact apply_le_nnNorm_cfc_nnreal _ _ <| nnNorm_mem_spectrum_of_nonneg _
+
+lemma nnNorm_add_algebraMap_of_nonneg [Nontrivial A] (a : A) (r : ℝ≥0)
+    (ha : 0 ≤ a := by cfc_tac) : ‖a + algebraMap ℝ≥0 A r‖₊ = ‖a‖₊ + r := by
+  simpa [add_comm] using nnNorm_algebraMap_add_of_nonneg r a
+
+lemma norm_algebraMap_add_of_nonneg [Nontrivial A] {r : ℝ} (hr : 0 ≤ r) (a : A)
+    (ha : 0 ≤ a := by cfc_tac) : ‖algebraMap ℝ A r + a‖ = r + ‖a‖ := by
+  lift r to ℝ≥0 using hr
+  congrm(($(nnNorm_algebraMap_add_of_nonneg r a) : ℝ))
+
+lemma norm_add_algebraMap_of_nonneg [Nontrivial A] (a : A) {r : ℝ} (hr : 0 ≤ r)
+    (ha : 0 ≤ a := by cfc_tac) : ‖a + algebraMap ℝ A r‖ = ‖a‖ + r := by
+  simpa [add_comm] using norm_algebraMap_add_of_nonneg hr a
+
+lemma norm_one_add_of_nonneg [Nontrivial A] (a : A) (ha : 0 ≤ a := by cfc_tac) :
+    ‖1 + a‖ = 1 + ‖a‖ := by
+  simpa using norm_algebraMap_add_of_nonneg zero_le_one a
+
+lemma norm_add_one_of_nonneg [Nontrivial A] (a : A) (ha : 0 ≤ a := by cfc_tac) :
+    ‖a + 1‖ = ‖a‖ + 1 := by
+  simpa using norm_add_algebraMap_of_nonneg a zero_le_one
+
 section Icc
 
 open Set

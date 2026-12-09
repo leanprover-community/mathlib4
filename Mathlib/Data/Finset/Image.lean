@@ -709,6 +709,10 @@ theorem subset_image_iff [DecidableEq β] {s : Finset α} {t : Finset β} {f : �
     t ⊆ s.image f ↔ ∃ s' : Finset α, s' ⊆ s ∧ s'.image f = t := by
   simp only [← coe_subset, coe_image, subset_set_image_iff]
 
+theorem subset_range_iff [DecidableEq β] {t : Finset β} {f : α → β} :
+    ↑t ⊆ Set.range f ↔ ∃ s', Finset.image f s' = t := by
+  simp [← Set.image_univ, subset_set_image_iff]
+
 /--
 A special case of `subset_image_iff`,
 which corresponds to `Set.subset_range_iff_exists_image_eq` for `Set`.

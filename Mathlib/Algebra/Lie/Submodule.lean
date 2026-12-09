@@ -901,8 +901,11 @@ theorem coe_range : f.range = Set.range f :=
 theorem toSubmodule_range : f.range = LinearMap.range (f : M →ₗ[R] N) :=
   rfl
 
-@[simp]
 theorem mem_range (n : N) : n ∈ f.range ↔ ∃ m, f m = n :=
+  Iff.rfl
+
+@[simp]
+theorem mem_range' (n : N) : n ∈ f.range ↔ n ∈ Set.range ⇑f :=
   Iff.rfl
 
 @[simp]

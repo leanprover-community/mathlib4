@@ -28,6 +28,7 @@ and `AbsolutelyContinuousOnInterval.disjWithin` and prove its equivalence with t
 definition in `absolutelyContinuousOnInterval_iff`.
 
 We use the filter version to prove that absolutely continuous functions are closed under
+
 * addition - `AbsolutelyContinuousOnInterval.add`;
 * negation - `AbsolutelyContinuousOnInterval.neg`;
 * subtraction - `AbsolutelyContinuousOnInterval.sub`;
@@ -40,12 +41,14 @@ and that absolutely continuous implies uniformly continuous in
 `AbsolutelyContinuousOnInterval.uniformContinuousOn`.
 
 We use the `ε`-`δ` definition to prove that
+
 * Lipschitz continuous functions are absolutely continuous -
   `LipschitzOnWith.absolutelyContinuousOnInterval`;
 * absolutely continuous functions have bounded variation -
   `AbsolutelyContinuousOnInterval.boundedVariationOn`.
 
 We conclude that
+
 * absolutely continuous functions are a.e. differentiable -
   `AbsolutelyContinuousOnInterval.ae_differentiableAt`;
 * if `f` is integrable on `uIcc a b`, then for any `c` in `uIcc a b`, `fun x ↦ ∫ v in c..x, f v`
