@@ -435,25 +435,10 @@ instance : Module.Free ℤ (Additive ((𝓞 K)ˣ ⧸ (torsion K))) := by
 instance : Module.Finite ℤ (Additive ((𝓞 K)ˣ ⧸ (torsion K))) := by
   classical exact Module.Finite.equiv (logEmbeddingEquiv K).symm
 
--- Note that we prove this instance first and then deduce from it the instance
--- `Monoid.FG (𝓞 K)ˣ`, and not the other way around, due to no `Subgroup` version
--- of `Submodule.fg_of_fg_map_of_fg_inf_ker` existing.
-instance : Module.Finite ℤ (Additive (𝓞 K)ˣ) := by
-  rw [Module.finite_def]
-  refine Submodule.fg_of_fg_map_of_fg_inf_ker
-    (MonoidHom.toAdditive (QuotientGroup.mk' (torsion K))).toIntLinearMap ?_ ?_
-  · rw [Submodule.map_top, LinearMap.range_eq_top.mpr
-      (by exact QuotientGroup.mk'_surjective (torsion K)), ← Module.finite_def]
-    infer_instance
-  · rw [inf_of_le_right le_top, AddMonoidHom.coe_toIntLinearMap_ker, MonoidHom.coe_toAdditive_ker,
-      QuotientGroup.ker_mk', Submodule.fg_iff_addSubgroup_fg,
-      AddSubgroup.toIntSubmodule_toAddSubgroup, ← AddGroup.fg_iff_addSubgroup_fg]
-    have : Finite (Subgroup.toAddSubgroup (torsion K)) := (inferInstance : Finite (torsion K))
-    infer_instance
-
-instance : Monoid.FG (𝓞 K)ˣ := by
-  rw [Monoid.fg_iff_add_fg, ← AddGroup.fg_iff_addMonoid_fg, ← Module.Finite.iff_addGroup_fg]
-  infer_instance
+instance : IsMulFG (𝓞 K)ˣ :=
+  have : IsMulFG ((𝓞 K)ˣ ⧸ torsion K) :=
+    isAddFG_additive_iff.mp <| Module.Finite.iff_addGroup_fg.mp inferInstance
+  .of_subgroup_quotient (torsion K)
 
 theorem finrank_modTorsion : finrank ℤ (Additive ((𝓞 K)ˣ ⧸ (torsion K))) = rank K := by
   rw [← LinearEquiv.finrank_eq (logEmbeddingEquiv K).symm, unitLattice_rank]

@@ -32,10 +32,12 @@ Then it proves this new statement by induction on the size of `α`.
 ## Main declarations
 
 The two versions of the four functions theorem are
+
 * `Finset.four_functions_theorem` for finite powerset algebras.
 * `four_functions_theorem` for any finite distributive lattices.
 
 We deduce a number of corollaries:
+
 * `Finset.le_card_infs_mul_card_sups`: Daykin inequality. `|s| |t| ≤ |s ⊼ t| |s ⊻ t|`
 * `DistribLattice.ofLeCardInfsMulCardSups`: Daykin's converse. A lattice in which the Daykin
   inequality holds is distributive.
