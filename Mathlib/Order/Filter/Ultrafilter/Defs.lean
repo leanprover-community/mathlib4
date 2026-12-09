@@ -290,7 +290,7 @@ section Curry
 
 variable {g : Ultrafilter β} {t : Set β}
 
-theorem mem_curry_iff {f : Ultrafilter α} {g : Ultrafilter β} {s : Set (α × β)} :
+theorem mem_curry_iff {s : Set (α × β)} :
     s ∈ f.curry g ↔ ∀ᶠ a in f, ∀ᶠ b in g, (a, b) ∈ s :=
   .rfl
 
