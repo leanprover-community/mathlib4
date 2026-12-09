@@ -108,7 +108,7 @@ lemma FinitePresentation.of_finitePresentation_tensorProduct_of_faithfullyFlat
   refine .of_surjective hf (.of_FG_map_of_faithfullyFlat (S := T ⊗[R] MvPolynomial (Fin n) R) ?_)
   have : (RingHom.ker f.toRingHom).map
       (algebraMap (MvPolynomial (Fin n) R) (T ⊗[R] MvPolynomial (Fin n) R)) =
-      RingHom.ker (RingHomClass.toRingHom <| fT) :=
+      RingHom.ker (RingHom.ofClass <| fT) :=
     (Algebra.TensorProduct.lTensor_ker f hf).symm
   rw [this]
   apply ker_fG_of_surjective

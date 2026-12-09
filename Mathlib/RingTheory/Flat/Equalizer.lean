@@ -323,7 +323,7 @@ the kernel of the map `A ⊗ S → A ⊗ T` is the base change of `I` along `S �
 -/
 def Algebra.kerTensorProductMapIdToAlgHomEquiv
     [Module.Flat R T] (h₁ : Function.Surjective (algebraMap S T)) :
-    RingHom.ker (RingHomClass.toRingHom <|
+    RingHom.ker (RingHom.ofClass <|
         Algebra.TensorProduct.map (.id A A) (IsScalarTower.toAlgHom R S T)) ≃ₗ[A ⊗[R] S]
       (A ⊗[R] S) ⊗[S] (RingHom.ker (algebraMap S T)) := by
   let φ : A ⊗[R] S →ₐ[A] A ⊗[R] T :=

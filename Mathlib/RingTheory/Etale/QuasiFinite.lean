@@ -50,7 +50,7 @@ lemma Ideal.comap_fiberIsoOfBijectiveResidueField_symm
     (H : Function.Bijective (Ideal.ResidueField.mapₐ p q (Algebra.ofId _ _) (q.over_def p)))
     (Q : p.primesOver S) :
     ((Ideal.fiberIsoOfBijectiveResidueField H).symm Q).val.comap
-      (RingHomClass.toRingHom Algebra.TensorProduct.includeRight) = Q.val := by
+      (RingHom.ofClass Algebra.TensorProduct.includeRight) = Q.val := by
   ext x
   simp [Ideal.fiberIsoOfBijectiveResidueField,
     PrimeSpectrum.primesOverOrderIsoFiber, PrimeSpectrum.preimageOrderIsoFiber,
@@ -61,7 +61,7 @@ lemma Ideal.comap_fiberIsoOfBijectiveResidueField_apply
     (H : Function.Bijective (Ideal.ResidueField.mapₐ p q (Algebra.ofId _ _) (q.over_def p)))
     (Q : q.primesOver (R' ⊗[R] S)) :
     (Ideal.fiberIsoOfBijectiveResidueField H Q).val =
-      Q.val.comap (RingHomClass.toRingHom Algebra.TensorProduct.includeRight) := by
+      Q.val.comap (RingHom.ofClass Algebra.TensorProduct.includeRight) := by
   simpa using! (Ideal.comap_fiberIsoOfBijectiveResidueField_symm H
     (Ideal.fiberIsoOfBijectiveResidueField H Q)).symm
 
@@ -185,7 +185,7 @@ lemma Algebra.exists_notMem_and_isIntegral_forall_mem_of_ne_of_liesOver
       contrapose hq'q
       rw [← hq'q, Ideal.under, Ideal.comap_comap, AlgHom.toRingHom_eq_coe,
         AlgHom.comp_algebraMap, q's.over_def q'])
-    (inferInstanceAs ((q's.comap (RingHomClass.toRingHom <| (e.symm.toAlgHom.comp
+    (inferInstanceAs ((q's.comap (RingHom.ofClass <| (e.symm.toAlgHom.comp
       (IsScalarTower.toAlgHom _ _ _)).restrictScalars R)).LiesOver _))
   have : e.symm (algebraMap S (Localization.Away
       ((integralClosure R S).val.toRingHom s₂)) s₁) ∈ q's := by
@@ -271,7 +271,7 @@ lemma Algebra.exists_etale_isIdempotentElem_forall_liesOver_eq_aux
   refine ⟨_, inferInstance, inferInstance, inferInstance, P, ‹_›, ‹_›, e, he, e₀, he₀, he₀e, P',
     inferInstance, P'.property.2, hP'q, heP', hP, fun P'' _ _ H ↦ ?_, fun P'' _ _ H ↦ ?_⟩
   · have : (P'.val.comap φ.toRingHom).LiesOver P :=
-      inferInstanceAs ((P'.val.comap (RingHomClass.toRingHom φ)).LiesOver P)
+      inferInstanceAs ((P'.val.comap (RingHom.ofClass φ)).LiesOver P)
     apply Ideal.eq_of_comap_eq_comap_of_bijective_residueFieldMap hP
     simp only [Ideal.comap_comap, AlgHom.toRingHom_eq_coe,
       ← @AlgHom.coe_restrictScalars R R', ← AlgHom.comp_toRingHom,
@@ -338,7 +338,7 @@ lemma Algebra.exists_etale_isIdempotentElem_forall_liesOver_eq_aux₂
       inferInstance (m.comap_liesOver P (Algebra.TensorProduct.includeRight.comp
         (IsScalarTower.toAlgHom _ _ _)))
         (Ideal.notMem_of_isUnit (m.comap
-          (RingHomClass.toRingHom Algebra.TensorProduct.includeRight))
+          (RingHom.ofClass Algebra.TensorProduct.includeRight))
         (IsLocalization.Away.algebraMap_isUnit _))
     rw [← hP'q]
     exact this.le ((Ideal.span_singleton_le_iff_mem _).mp hm :))
@@ -485,9 +485,9 @@ private theorem Algebra.exists_etale_completeOrthogonalIdempotents_forall_liesOv
   let P'φ := (Ideal.fiberIsoOfBijectiveResidueField hpQ).symm
     (Ideal.fiberIsoOfBijectiveResidueField hpP ⟨P', ‹_›, ‹_›⟩)
   have : P'φ.val.LiesOver P := .trans _ Q _
-  have : (P'φ.val.comap (RingHomClass.toRingHom φ)).LiesOver P :=
-    inferInstanceAs ((P'φ.val.comap (RingHomClass.toRingHom φ)).LiesOver P)
-  have hP'φ : P'φ.val.comap (RingHomClass.toRingHom φ) = P' := by
+  have : (P'φ.val.comap (RingHom.ofClass φ)).LiesOver P :=
+    inferInstanceAs ((P'φ.val.comap (RingHom.ofClass φ)).LiesOver P)
+  have hP'φ : P'φ.val.comap (RingHom.ofClass φ) = P' := by
     apply Ideal.eq_of_comap_eq_comap_of_bijective_residueFieldMap hpP
     rw [Ideal.comap_comap]
     convert Ideal.comap_fiberIsoOfBijectiveResidueField_symm hpQ _
@@ -496,7 +496,7 @@ private theorem Algebra.exists_etale_completeOrthogonalIdempotents_forall_liesOv
   refine ⟨R'', inferInstance, _, .comp R R' R'', Q, ‹_›, .trans _ P _, _, _, he', Fin.cons P'φ
     Q', Fin.cases P'φ.property.1 ?_, Fin.cases P'φ.property.2 ?_, hpQ, Fin.cases ?_ ?_, ?_⟩
   · intro P'' _ _
-    by_cases heP'' : e ∈ P''.comap (RingHomClass.toRingHom φ)
+    by_cases heP'' : e ∈ P''.comap (RingHom.ofClass φ)
     · obtain ⟨h₁, h₂⟩ := H' P'' (by simpa [he'0]) inferInstance inferInstance
       exact ⟨h₁, Fin.cases (fun h ↦ (h (by simpa [he'0])).elim) (by simpa)⟩
     · have : P''.LiesOver P := .trans _ Q _
@@ -511,7 +511,7 @@ private theorem Algebra.exists_etale_completeOrthogonalIdempotents_forall_liesOv
       have : (φ.restrictScalars _).comp Algebra.TensorProduct.includeRight =
           Algebra.TensorProduct.includeRight := by ext; simp [φ]
       rw [← this]
-      exact congr(($hP'φ).comap (RingHomClass.toRingHom Algebra.TensorProduct.includeRight)).symm
+      exact congr(($hP'φ).comap (RingHom.ofClass Algebra.TensorProduct.includeRight)).symm
   · simp only [Fin.cons_succ]; infer_instance
   · simp only [Fin.cons_succ]; infer_instance
   · rw [← hP'φ] at heP'; simpa [he'0]
@@ -544,7 +544,7 @@ private lemma Algebra.exists_etale_completeOrthogonalIdempotents_forall_liesOver
           by simp⟩, nofun, nofun, nofun, ?_, nofun, ?_⟩
       · rw! [ofId_self, Ideal.ResidueField.mapₐ_id]; exact Function.bijective_id
       · exact fun P h₁ h₂ ↦ (this.le
-          ⟨show (P.comap (RingHomClass.toRingHom Algebra.TensorProduct.includeRight)).IsPrime from
+          ⟨show (P.comap (RingHom.ofClass Algebra.TensorProduct.includeRight)).IsPrime from
             inferInstance,
           ⟨by simp [P.over_def p, Ideal.under, Ideal.comap_comap]⟩⟩).elim
     | succ n =>
@@ -586,7 +586,7 @@ private lemma Algebra.exists_etale_completeOrthogonalIdempotents_forall_liesOver
         ← RingHom.ker_eq_comap_bot, this] using P''.over_def Q⟩
     have := H' ((P''.map (Ideal.Quotient.mk (.span {φ e}))).comap e₁) inferInstance
       (inferInstanceAs <| ((P''.map (Ideal.Quotient.mk (.span {φ e}))).comap
-       (RingHomClass.toRingHom e₁.toAlgHom)).LiesOver Q)
+       (RingHom.ofClass e₁.toAlgHom)).LiesOver Q)
     have hP'' : (1 - φ e) ∉ P'' :=
       fun h ↦ ‹P''.IsPrime›.one_notMem (by convert add_mem heP'' h; ring)
     simp only [Ideal.mem_comap, RingHom.coe_coe, he''e'',

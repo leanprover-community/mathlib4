@@ -99,7 +99,7 @@ noncomputable def Fiber.algEquivAux₁ :
 
 /-- The localization of the fiber `p.Fiber S` is isomorphic to a quotient of a localization. -/
 noncomputable def Fiber.algEquivAux₂ (q : Ideal (p.Fiber S)) [q.IsPrime] :
-    letI r := q.comap (RingHomClass.toRingHom includeRight)
+    letI r := q.comap (RingHom.ofClass includeRight)
     letI Sr := Localization.AtPrime r
     letI pS := p.map (algebraMap R S)
     Localization.AtPrime q ≃ₐ[R] Sr ⧸ pS.map (algebraMap S Sr) :=
@@ -107,7 +107,7 @@ noncomputable def Fiber.algEquivAux₂ (q : Ideal (p.Fiber S)) [q.IsPrime] :
   letI Sp := Localization (algebraMapSubmonoid S p.primeCompl)
   letI pS := p.map (algebraMap R S)
   letI SpS := S ⧸ pS
-  letI r := q.comap (RingHomClass.toRingHom includeRight)
+  letI r := q.comap (RingHom.ofClass includeRight)
   letI Sr := Localization.AtPrime r
   letI e₁ : p.Fiber S ≃ₐ[S] Sp ⧸ pS.map (algebraMap S Sp) := algEquivAux₁ p
   letI q' : Ideal (Sp ⧸ pS.map (algebraMap S Sp)) := q.comap (AlgHom.ofClass e₁.symm)
@@ -126,10 +126,10 @@ noncomputable def Fiber.algEquivAux₂ (q : Ideal (p.Fiber S)) [q.IsPrime] :
 /-- The localization of the fiber `p.Fiber S` is isomorphic to a quotient of a localization. -/
 noncomputable def Fiber.localizationAlgEquivQuotient (q : Ideal (p.Fiber S)) [q.IsPrime]
     [Algebra (Localization.AtPrime p)
-      (Localization.AtPrime (q.comap (RingHomClass.toRingHom includeRight)))]
+      (Localization.AtPrime (q.comap (RingHom.ofClass includeRight)))]
     [IsScalarTower R (Localization.AtPrime p)
-      (Localization.AtPrime (q.comap (RingHomClass.toRingHom includeRight)))] :
-    letI r := q.comap (RingHomClass.toRingHom includeRight)
+      (Localization.AtPrime (q.comap (RingHom.ofClass includeRight)))] :
+    letI r := q.comap (RingHom.ofClass includeRight)
     letI Sr := Localization.AtPrime r
     Localization.AtPrime q ≃ₐ[Localization.AtPrime p] Sr ⧸ p.map (algebraMap R Sr) :=
   ((algEquivAux₂ p q).extendScalarsOfIsLocalization (Localization.AtPrime p) p.primeCompl).trans
@@ -227,5 +227,5 @@ noncomputable def PrimeSpectrum.preimageHomeomorphFiber (R S : Type*) [CommRing 
 @[simp]
 theorem PrimeSpectrum.coe_primesOverOrderIsoFiber_symm_apply (q : PrimeSpectrum (p.Fiber S)) :
     (primesOverOrderIsoFiber R S p).symm q =
-    q.asIdeal.comap (RingHomClass.toRingHom includeRight) :=
+    q.asIdeal.comap (RingHom.ofClass includeRight) :=
   rfl

@@ -179,7 +179,7 @@ lemma baseChange (p : Ideal S) [p.IsPrime] [WeaklyQuasiFiniteAt R p]
     refine (Algebra.TensorProduct.map_ker _ _
       Ideal.Quotient.mk_surjective Ideal.Quotient.mk_surjective).trans ?_
     rw [show TensorProduct.includeRightRingHom =
-        RingHomClass.toRingHom TensorProduct.includeRight by ext; simp]
+        RingHom.ofClass TensorProduct.includeRight by ext; simp]
     simp only [Ideal.under, Ideal.Quotient.mkₐ_ker, hq, AlgHom.toRingHom_eq_coe, Ideal.comap_comap,
       AlgHom.comp_algebraMap_of_tower, Ideal.map_map]
     refine sup_eq_left.mpr ?_

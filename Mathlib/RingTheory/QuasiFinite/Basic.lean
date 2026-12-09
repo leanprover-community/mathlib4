@@ -96,10 +96,10 @@ instance (p : Ideal R) (q : Ideal S) [q.LiesOver p] [q.IsPrime] [QuasiFinite R S
   have : p.IsPrime := isPrime_of_liesOver q p
   let Sq := Localization.AtPrime q
   let r := PrimeSpectrum.primesOverOrderIsoFiber R S p (primesOver.mk p q)
-  have : q = r.asIdeal.comap (RingHomClass.toRingHom <| Algebra.TensorProduct.includeRight) := by
+  have : q = r.asIdeal.comap (RingHom.ofClass <| Algebra.TensorProduct.includeRight) := by
     rw [← PrimeSpectrum.coe_primesOverOrderIsoFiber_symm_apply, OrderIso.symm_apply_apply]
   let := Localization.AtPrime.algebraOfLiesOver p
-    (r.asIdeal.comap <| RingHomClass.toRingHom <| Algebra.TensorProduct.includeRight)
+    (r.asIdeal.comap <| RingHom.ofClass <| Algebra.TensorProduct.includeRight)
   convert (Fiber.localizationAlgEquivQuotient p r.asIdeal).toRingEquiv.isArtinianRing
 
 lemma finite_comap_preimage [QuasiFinite R S] {s : Set (PrimeSpectrum R)} (hs : s.Finite) :

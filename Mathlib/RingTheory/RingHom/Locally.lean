@@ -287,7 +287,7 @@ lemma locally_isStableUnderBaseChange (hPi : RespectsIso P) (hPb : IsStableUnder
   apply IsStableUnderBaseChange.mk (locally_respectsIso hPi)
   introv hf
   rw [locally_iff_span_eq_top, eq_top_iff,
-    ← Ideal.map_top (RingHomClass.toRingHom Algebra.TensorProduct.includeRight),
+    ← Ideal.map_top (RingHom.ofClass Algebra.TensorProduct.includeRight),
     ← hf.span_eq_top, Ideal.map_le_iff_le_comap, Ideal.span_le]
   intro g hg
   apply Ideal.subset_span

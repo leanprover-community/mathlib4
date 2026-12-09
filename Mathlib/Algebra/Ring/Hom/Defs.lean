@@ -346,18 +346,18 @@ variable {_ : NonAssocSemiring α} {_ : NonAssocSemiring β} [RingHomClass F α 
 
 /-- Turn an element of a type `F` satisfying `RingHomClass F α β` into an actual
 `RingHom`. This is declared as the default coercion from `F` to `α →+* β`. -/
-/- TODO: We are currently explicitly using `RingHomClass.toRingHom` instead of the coercion notation
+/- TODO: We are currently explicitly using `RingHom.ofClass` instead of the coercion notation
 in a few places because the later requires double annotations of the form
 `((f : α →ₐ[R] β) : α →+* β)`. When changing the coercion to use `Foo.toRingHom`, these have to be
 fixed as well.
 -/
 @[coe]
-def RingHomClass.toRingHom (f : F) : α →+* β :=
+def RingHom.ofClass (f : F) : α →+* β :=
   { (f : α →* β), (f : α →+ β) with }
 
-/-- Any type satisfying `RingHomClass` can be cast into `RingHom` via `RingHomClass.toRingHom`. -/
+/-- Any type satisfying `RingHomClass` can be cast into `RingHom` via `RingHom.ofClass`. -/
 instance : CoeTC F (α →+* β) :=
-  ⟨RingHomClass.toRingHom⟩
+  ⟨RingHom.ofClass⟩
 
 instance (priority := 100) RingHomClass.toNonUnitalRingHomClass : NonUnitalRingHomClass F α β :=
   { ‹RingHomClass F α β› with }

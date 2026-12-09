@@ -111,7 +111,7 @@ def fiberEquivQuotient (f : R[X] →ₐ[R] S) (hf : Function.Surjective f) (p : 
     have : ((aeval (1 ⊗ₜ[R] f X : p.Fiber S)).restrictScalars R).comp
         (mapAlgHom (Algebra.ofId R p.ResidueField)) =
         Algebra.TensorProduct.includeRight.comp f := by ext; simp
-    exact .trans_eq (by intro; aesop) congr(RingHom.ker (RingHomClass.toRingHom $this)).symm
+    exact .trans_eq (by intro; aesop) congr(RingHom.ker (RingHom.ofClass $this)).symm
   · apply Ideal.Quotient.algHom_ext
     ext
     simp [-coe_mapRingHom]

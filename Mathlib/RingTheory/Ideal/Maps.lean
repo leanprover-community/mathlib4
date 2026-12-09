@@ -176,9 +176,9 @@ lemma comap_comapₐ {R A B C : Type*} [CommSemiring R] [Semiring A] [Algebra R 
 
 theorem map_map {T : Type*} [Semiring T] {I : Ideal R} (f : R →+* S) (g : S →+* T) :
     (I.map f).map g = I.map (g.comp f) :=
-  ((gc_map_comap (RingHomClass.toRingHom f)).compose
-    (gc_map_comap (RingHomClass.toRingHom g))).l_unique
-    (gc_map_comap ((RingHomClass.toRingHom g).comp (RingHomClass.toRingHom f))) fun _ =>
+  ((gc_map_comap (RingHom.ofClass f)).compose
+    (gc_map_comap (RingHom.ofClass g))).l_unique
+    (gc_map_comap ((RingHom.ofClass g).comp (RingHom.ofClass f))) fun _ =>
     comap_comap _ _
 
 lemma map_mapₐ {R A B C : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [Semiring B]

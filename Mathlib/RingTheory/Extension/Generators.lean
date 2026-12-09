@@ -615,7 +615,7 @@ noncomputable abbrev ker : Ideal P.Ring := P.toExtension.ker
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
-lemma ker_eq_ker_aeval_val : P.ker = RingHom.ker (RingHomClass.toRingHom <| aeval P.val) := by
+lemma ker_eq_ker_aeval_val : P.ker = RingHom.ker (RingHom.ofClass <| aeval P.val) := by
   simp [ker, Extension.ker, algebraMap_eq]
 
 lemma ker_mvPolynomial : (mvPolynomial R ι).ker = ⊥ := by
@@ -647,7 +647,7 @@ lemma ker_ofAlgEquiv (P : Generators R S ι) {T : Type*} [CommRing T] [Algebra R
 
 lemma map_toComp_ker (Q : Generators S T ι') (P : Generators R S ι) :
     P.ker.map (Q.toComp P).toAlgHom =
-      RingHom.ker (RingHomClass.toRingHom (Q.ofComp P).toAlgHom) := by
+      RingHom.ker (RingHom.ofClass (Q.ofComp P).toAlgHom) := by
   let : DecidableEq (ι' →₀ ℕ) := Classical.decEq _
   apply le_antisymm
   · rw [Ideal.map_le_iff_le_comap]

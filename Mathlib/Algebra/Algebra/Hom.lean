@@ -165,7 +165,7 @@ theorem toRingHom_mk {f : A →+* B} (h₁ h₂) : ((⟨f, h₁, h₂⟩ : A →
 theorem toRingHom_eq_coe (f : A →ₐ[R] B) : f.toRingHom = f :=
   rfl
 
-@[simp, norm_cast, nolint simpNF] -- `nolint` needed while this uses `RingHomClass.toRingHom`
+@[simp, norm_cast, nolint simpNF] -- `nolint` needed while this uses `RingHom.ofClass`
 theorem coe_toRingHom (f : A →ₐ[R] B) : ⇑(f : A →+* B) = f :=
   rfl
 
@@ -420,13 +420,15 @@ alias Algebra.algHom_apply := IsScalarTower.toAlgHom_apply
 
 namespace AlgHomClass
 
--- TODO: rename again when RingHomClass.toRingHom gets renamed
+-- TODO: rename again when RingHom.ofClass gets renamed
 @[simp]
-lemma toRingHom_ofClass {R A B : Type*} [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A]
-    [Algebra R B] {F : Type*} [FunLike F A B] [AlgHomClass F R A B] (f : F) :
-    RingHomClass.toRingHom (AlgHom.ofClass f) = RingHomClass.toRingHom f := rfl
+lemma ringHomOfClass_ofClass {R A B : Type*} [CommSemiring R] [Semiring A] [Semiring B]
+    [Algebra R A] [Algebra R B] {F : Type*} [FunLike F A B] [AlgHomClass F R A B] (f : F) :
+    RingHom.ofClass (AlgHom.ofClass f) = RingHom.ofClass f := rfl
 
-@[deprecated (since := "2026-09-08")] alias toRingHom_toAlgHom := toRingHom_ofClass
+@[deprecated (since := "2026-12-09")] alias toRingHom_ofClass := ringHomOfClass_ofClass
+
+@[deprecated (since := "2026-09-08")] alias toRingHom_toAlgHom := ringHomOfClass_ofClass
 
 end AlgHomClass
 

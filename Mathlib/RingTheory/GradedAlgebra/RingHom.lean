@@ -94,7 +94,7 @@ initialize_simps_projections GradedRingHom (toFun → apply)
 attribute [coe] GradedRingHom.toRingHom
 
 @[simp]
-theorem toRingHom_eq_toRingHom (f : 𝒜 →+*ᵍ ℬ) : RingHomClass.toRingHom f = f.toRingHom := rfl
+theorem toRingHom_eq_toRingHom (f : 𝒜 →+*ᵍ ℬ) : RingHom.ofClass f = f.toRingHom := rfl
 
 @[simp]
 theorem coe_toRingHom (f : 𝒜 →+*ᵍ ℬ) : ⇑f.toRingHom = f := rfl

@@ -92,7 +92,7 @@ theorem map_snd_prod (I : Ideal R) (J : Ideal S) : map (RingHom.snd R S) (prod I
       rintro ⟨x, ⟨h, rfl⟩⟩
       exact h.2, fun h => ⟨⟨0, x⟩, ⟨⟨Ideal.zero_mem _, h⟩, rfl⟩⟩⟩
 
--- make `simp` once `RingHomClass.toRingHom` is no longer the simp normal form
+-- make `simp` once `RingHom.ofClass` is no longer the simp normal form
 theorem map_swap_prod :
     map (RingEquiv.prodComm).toRingHom (prod I J) = prod J I := by
   refine Trans.trans (ideal_prod_eq _) ?_

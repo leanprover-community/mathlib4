@@ -364,7 +364,7 @@ theorem ramificationIdx_smul {G : Type*} [Group G] [MulSemiringAction G S] [SMul
     let Sq' := Localization.AtPrime (q.map (f₀ : S →+* S))
     let f : Sq ≃ₐ[R] Sq' :=
       Localization.localAlgEquiv q (q.map (f₀ : S →+* S)) f₀
-        (comap_map_of_bijective (RingHomClass.toRingHom f₀) f₀.bijective).symm
+        (comap_map_of_bijective (RingHom.ofClass f₀) f₀.bijective).symm
     let : Algebra Sq Sq' := f.toRingHom.toAlgebra
     have : IsScalarTower R Sq Sq' := IsScalarTower.of_algHom f.toAlgHom
     let e : (Sq ⧸ p.map (algebraMap R Sq)) ≃ₐ[Sq] Sq' ⧸ p.map (algebraMap R Sq') :=

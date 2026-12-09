@@ -94,7 +94,7 @@ lemma compLocalizationAwayAlgHom_relation_eq_zero :
 
 lemma sq_ker_comp_le_ker_compLocalizationAwayAlgHom :
     ((localizationAway T g).comp P).ker ^ 2 ≤
-      RingHom.ker (RingHomClass.toRingHom <| compLocalizationAwayAlgHom T g P) := by
+      RingHom.ker (RingHom.ofClass <| compLocalizationAwayAlgHom T g P) := by
   have hsple {x} (hx : x ∈ Ideal.span {(rename Sum.inr) (P.σ g) * X (Sum.inl ()) - 1}) :
         (compLocalizationAwayAlgHom T g P) x = 0 := by
     obtain ⟨a, rfl⟩ := Ideal.mem_span_singleton.mp hx

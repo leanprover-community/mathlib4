@@ -119,7 +119,7 @@ noncomputable def primesEquiv : HeightOneSpectrum R ≃ Nat.Primes where
   left_inv v := by
     simp only [Ideal.map_symm]
     congr
-    rw [← v.asIdeal.comap_map_of_bijective (RingHomClass.toRingHom <| IsIntegralClosure.intEquiv R)
+    rw [← v.asIdeal.comap_map_of_bijective (RingHom.ofClass <| IsIntegralClosure.intEquiv R)
       (IsIntegralClosure.intEquiv R).bijective, ← span_natGenerator]
   right_inv p := by
     simp only [Ideal.map_symm, natGenerator, HeightOneSpectrum.ofPrime_asIdeal]
