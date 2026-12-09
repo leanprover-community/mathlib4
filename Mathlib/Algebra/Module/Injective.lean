@@ -104,22 +104,22 @@ section Ext
 
 variable {i f}
 
-@[ext (iff := false), deprecated_arg to_fun_eq toLinearMap_eq (since := "2026-12-09")]
+@[ext (iff := false), deprecated_arg to_fun_eq toLinearPMap_eq (since := "2026-12-09")]
 theorem ExtensionOf.ext {a b : ExtensionOf i f} (domain_eq : a.domain = b.domain)
     (toLinearPMap_eq : ∀ ⦃x : N⦄ ⦃ha : x ∈ a.domain⦄ ⦃hb : x ∈ b.domain⦄,
       a.toLinearPMap ⟨x, ha⟩ = b.toLinearPMap ⟨x, hb⟩) :
     a = b := by
   rcases a with ⟨a, a_le, e1⟩
   congr
-  exact LinearPMap.ext domain_eq toLinearMap_eq
+  exact LinearPMap.ext domain_eq toLinearPMap_eq
 
 /-- A dependent version of `ExtensionOf.ext` -/
-@[deprecated_arg to_fun_eq toLinearMap_eq (since := "2026-12-09")]
+@[deprecated_arg to_fun_eq toLinearPMap_eq (since := "2026-12-09")]
 theorem ExtensionOf.dExt {a b : ExtensionOf i f} (domain_eq : a.domain = b.domain)
     (toLinearPMap_eq :
       ∀ ⦃x : a.domain⦄ ⦃y : b.domain⦄, (x : N) = y → a.toLinearPMap x = b.toLinearPMap y) :
     a = b :=
-  ext domain_eq fun _ _ _ ↦ toLinearMap_eq rfl
+  ext domain_eq fun _ _ _ ↦ toLinearPMap_eq rfl
 
 theorem ExtensionOf.dExt_iff {a b : ExtensionOf i f} :
     a = b ↔ ∃ _ : a.domain = b.domain, ∀ ⦃x : a.domain⦄ ⦃y : b.domain⦄,
