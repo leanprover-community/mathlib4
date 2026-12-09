@@ -178,7 +178,6 @@ lemma toKPresheafObjRc_w {U V : K.openRcNhds} (i : op U ⟶ op V) :
   F.toKPresheafObj_w <| op (K.openRcNhdsToOpenNhds_mono.functor.map i.unop)
 
 variable (K) in
-
 /-- The cocone structure of `F.toKPresheafObj K` over all values of relatively compacts opens subset
 that contains `K` -/
 @[simps, implicit_reducible]
