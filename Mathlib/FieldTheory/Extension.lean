@@ -5,8 +5,9 @@ Authors: Thomas Browning, Junyan Xu
 -/
 module
 
-public import Mathlib.Data.Fintype.Order
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+
+import Mathlib.Data.Fintype.Order
 
 /-!
 # Extension of field embeddings
@@ -185,7 +186,7 @@ theorem nonempty_algHom_of_exist_lifts_finset [alg : Algebra.IsAlgebraic F E]
       fun _ ↦ ⟨_, union_isExtendible c hc hext, le_union c hc⟩
   suffices ϕ.carrier = ⊤ from ⟨ϕ.emb.comp ((equivOfEq this).trans topEquiv).symm⟩
   by_contra!
-  obtain ⟨α, -, hα⟩ := IsConcreteLE.exists_of_lt this.lt_top
+  obtain ⟨α, -, hα⟩ := exists_mem_notMem_of_lt this.lt_top
   let _ : Algebra ϕ.carrier K := ϕ.emb.toAlgebra
   let Λ := ϕ.carrier⟮α⟯ →ₐ[ϕ.carrier] K
   have := finiteDimensional_adjoin (S := {α}) fun _ _ ↦
@@ -333,7 +334,6 @@ include hS in
 theorem exists_algHom_of_adjoin_splits_of_aeval : ∃ φ : E →ₐ[F] K, φ x = y :=
   have ⟨φ, hφ⟩ := exists_algHom_adjoin_of_splits_of_aeval hK (hS ▸ mem_top) hy
   ⟨φ.comp ((equivOfEq hS).trans topEquiv).symm.toAlgHom, hφ⟩
-
 
 include hK'
 

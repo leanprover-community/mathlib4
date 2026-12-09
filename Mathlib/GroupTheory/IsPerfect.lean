@@ -13,6 +13,7 @@ public import Mathlib.GroupTheory.Nilpotent
 A group `G` is perfect if it equals its commutator subgroup, that is `⁅G, G⁆ = G`.
 
 Among the basic results, we show that
+
 * a nontrivial perfect group is not solvable (`IsPerfect.not_isSolvable`);
 * an abelian perfect group is trivial (`IsPerfect.subsingleton_of_isMulCommutative`).
 
@@ -69,6 +70,11 @@ lemma _root_.Subgroup.commutator_eq_self [hH : IsPerfect H] : ⁅H, H⁆ = H :=
 theorem subsingleton_abelianization_iff_isPerfect :
     Subsingleton (Abelianization G) ↔ IsPerfect G :=
   QuotientGroup.subsingleton_iff.trans isPerfect_def.symm
+
+@[to_additive]
+theorem IsAbelianization.subsingleton_iff_isPerfect {A : Type*} [Group A] {f : G →* A}
+    (hf : IsAbelianization f) : Subsingleton A ↔ IsPerfect G :=
+  hf.subsingleton_iff.trans isPerfect_def.symm
 
 namespace IsPerfect
 

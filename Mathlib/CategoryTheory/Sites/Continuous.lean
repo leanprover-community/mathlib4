@@ -7,10 +7,11 @@ module
 
 public import Mathlib.CategoryTheory.Adjunction.Opposites
 public import Mathlib.CategoryTheory.Adjunction.Whiskering
-public import Mathlib.CategoryTheory.Functor.KanExtension.Preserves
 public import Mathlib.CategoryTheory.Sites.Coverage
 public import Mathlib.CategoryTheory.Sites.Hypercover.IsSheaf
 public import Mathlib.CategoryTheory.Sites.PreservesSheafification
+
+import Mathlib.CategoryTheory.Functor.KanExtension.Preserves
 
 /-!
 # Continuous functors between sites.
@@ -41,6 +42,7 @@ category).
   This is an instance for `w = max u₁ v₁` when `C : Type u₁` and `[Category.{v₁} C]`
 
 ## References
+
 * https://stacks.math.columbia.edu/tag/00WU
 -/
 
@@ -419,7 +421,7 @@ def sheafPushforwardContinuousComp'
     sheafPushforwardContinuous G A K L ⋙ sheafPushforwardContinuous F A J K ≅
     sheafPushforwardContinuous FG A J L :=
   letI := isContinuous_comp F G J K L
-  sheafPushforwardContinuousComp _ _ _ _ _ _ ≪≫ sheafPushforwardContinuousIso eFG _ _ _
+  sheafPushforwardContinuousComp .. ≪≫ sheafPushforwardContinuousIso eFG _ _ _
 
 end Functor
 

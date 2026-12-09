@@ -25,12 +25,12 @@ We show that `ind P` inherits stability properties from `P`.
 - `CategoryTheory.MorphismProperty.ind`: `f` satisfies `ind P` if `f` is a filtered colimit of
   morphisms in `P`.
 
-## Main results:
+## Main results
 
 - `CategoryTheory.MorphismProperty.ind_ind`: If `P` implies finitely presentable, then
   `P.ind.ind = P.ind`.
 
-## TODOs:
+## TODO
 
 - Dualise to obtain `pro P`.
 - Show `ind P` is stable under composition if `P` spreads out (Christian).
@@ -50,6 +50,7 @@ variable {C : Type u} [Category.{v} C] (P : MorphismProperty C)
 Let `P` be a property of morphisms. `P.ind` is satisfied for `f : X ⟶ Y`
 if there exists a family of natural maps `tᵢ : X ⟶ Yᵢ` and `sᵢ : Yᵢ ⟶ Y` indexed by `J`
 such that
+
 - `J` is filtered
 - `Y ≅ colim Yᵢ` via `{sᵢ}ᵢ`
 - `tᵢ` satisfies `P` for all `i`
@@ -78,8 +79,6 @@ lemma le_ind : P ≤ ind.{w} P := by
 
 variable {P}
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 lemma ind_iff_ind_underMk {X Y : C} (f : X ⟶ Y) :
     ind.{w} P f ↔ ObjectProperty.ind.{w} P.underObj (CategoryTheory.Under.mk f) := by
   refine ⟨fun ⟨J, _, _, D, t, s, hs, hst⟩ ↦ ?_, fun ⟨J, _, _, pres, hpres⟩ ↦ ?_⟩

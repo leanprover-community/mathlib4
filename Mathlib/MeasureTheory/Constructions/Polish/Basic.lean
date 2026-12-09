@@ -8,7 +8,8 @@ module
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
 public import Mathlib.MeasureTheory.Measure.Typeclasses.ZeroOne
 public import Mathlib.Topology.MetricSpace.Perfect
-public import Mathlib.Topology.Separation.CountableSeparatingOn
+
+import Mathlib.Topology.Separation.CountableSeparatingOn
 
 /-!
 # The Borel sigma-algebra on Polish spaces
@@ -62,7 +63,6 @@ We use this to prove several versions of the Borel isomorphism theorem.
 -/
 
 @[expose] public section
-
 
 open Set Function PolishSpace PiNat TopologicalSpace Bornology Metric Filter MeasureTheory
 
@@ -1166,7 +1166,7 @@ theorem MeasureTheory.IsZeroOneMeasure.exists_eq_dirac
     have : μ {x₀} ≤ μ s := measure_mono (μ := μ) (by grind)
     rw [← hx₀, hBn] at this
     simp_all
-  · simp [h]
+  · simp [Measure.dirac_apply' _ hs, h]
     have : μ s ≤ μ {x₀}ᶜ := measure_mono (μ := μ) (by grind)
     rw [← hx₀, measure_compl mBn (by simp), MeasureTheory.measure_univ, hBn] at this
     simp_all

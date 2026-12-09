@@ -28,7 +28,6 @@ This file contains some results about vector spaces over the field of fractions 
 
 @[expose] public section
 
-
 open nonZeroDivisors
 
 section Localization
@@ -122,8 +121,9 @@ theorem ofIsLocalizedModule_repr_apply (m : M) (i : ι) :
     congrm $this m i
   refine ext b fun i ↦ ?_
   rw [LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_restrictScalars,
-    LinearEquiv.coe_coe, ← b.ofIsLocalizedModule_apply Rₛ S f, repr_self, LinearMap.coe_comp,
-    Function.comp_apply, LinearEquiv.coe_coe, repr_self, Finsupp.mapRange.linearMap_apply,
+    LinearEquiv.coe_toLinearMap, ← b.ofIsLocalizedModule_apply Rₛ S f, repr_self,
+    LinearMap.coe_comp,
+    Function.comp_apply, LinearEquiv.coe_toLinearMap, repr_self, Finsupp.mapRange.linearMap_apply,
     Finsupp.mapRange_single, Algebra.linearMap_apply, map_one]
 
 theorem ofIsLocalizedModule_span :
@@ -184,7 +184,6 @@ theorem localizationLocalization_span {ι : Type*} (b : Basis ι R A) :
 
 end Module.Basis
 end LocalizationLocalization
-
 
 section FractionRing
 
@@ -305,7 +304,7 @@ def LocalizedModule.map :
 lemma LocalizedModule.map_mk (f : M →ₗ[R] N) (x y) :
     map S f (.mk x y) = LocalizedModule.mk (f x) y := by
   rw [IsLocalizedModule.mk_eq_mk', IsLocalizedModule.mk_eq_mk']
-  exact IsLocalizedModule.map_mk' _ _ _ _ _ _
+  exact IsLocalizedModule.map_mk' ..
 
 @[simp]
 lemma LocalizedModule.map_id :

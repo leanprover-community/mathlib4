@@ -24,30 +24,32 @@ closure of `R` in `S`.
 We follow https://stacks.math.columbia.edu/tag/00PI and proceed in the following steps
 
 1. `Algebra.ZariskisMainProperty.of_adjoin_eq_top`:
-  The case where `S = R[X]/I`.
-  The key is `Polynomial.not_ker_le_map_C_of_surjective_of_quasiFiniteAt`
-  which shows that there exists some `g ∈ I` such that some coefficient `gᵢ ∉ p`.
-  Then one basically takes `f = gᵢ` and `g` becomes monic in `R[1/gᵢ][X]` up to some minor technical
-  issues, and then `S[1/gᵢ]` is basically integral over `R[1/gᵢ]`.
+   The case where `S = R[X]/I`.
+   The key is `Polynomial.not_ker_le_map_C_of_surjective_of_quasiFiniteAt`
+   which shows that there exists some `g ∈ I` such that some coefficient `gᵢ ∉ p`.
+   Then one basically takes `f = gᵢ` and `g` becomes monic in `R[1/gᵢ][X]` up to some minor
+   technical issues, and then `S[1/gᵢ]` is basically integral over `R[1/gᵢ]`.
 2. `Algebra.ZariskisMainProperty.of_algHom_polynomial`:
-  The case where `S` is finite over `R⟨x⟩` for some `x : S`.
-  The following key results are first established:
-  - `isStronglyTranscendental_mk_radical_conductor`:
-    Let `𝔣` be the conductor of `x` (i.e. the largest `S`-ideal in `R⟨x⟩`).
-    `x` as an element of `S/√𝔣` is strongly transcendental over `R`.
-  - `Algebra.not_quasiFiniteAt_of_stronglyTranscendental`:
-    If `S` is reduced, then `x : S` is not strongly transcendental over `R`.
-    One first reduces to when `R ⊆ S` are domains, and then to when `R` is integrally closed.
-    A going down theorem is now available, which could be applied to
-    `Polynomial.map_under_lt_comap_of_quasiFiniteAt`:`(p ∩ R)[X] < p ∩ R<x>` to get a contradiction.
+   The case where `S` is finite over `R⟨x⟩` for some `x : S`.
+   The following key results are first established:
+   - `isStronglyTranscendental_mk_radical_conductor`:
+     Let `𝔣` be the conductor of `x` (i.e. the largest `S`-ideal in `R⟨x⟩`).
+     `x` as an element of `S/√𝔣` is strongly transcendental over `R`.
+   - `Algebra.not_quasiFiniteAt_of_stronglyTranscendental`:
+     If `S` is reduced, then `x : S` is not strongly transcendental over `R`.
+     One first reduces to when `R ⊆ S` are domains, and then to when `R` is integrally closed.
+     A going down theorem is now available, which could be applied to
+     `Polynomial.map_under_lt_comap_of_quasiFiniteAt`:`(p ∩ R)[X] < p ∩ R<x>` to get a
+     contradiction.
 
-  The second result applied to `S/√𝔣` together with the first result implies that
-  `p` does not contain `𝔣`.
-  The claim then follows from `Localization.localRingHom_bijective_of_not_conductor_le`.
+   The second result applied to `S/√𝔣` together with the first result implies that
+   `p` does not contain `𝔣`.
+   The claim then follows from `Localization.localRingHom_bijective_of_not_conductor_le`.
 3. `Algebra.ZariskisMainProperty.of_algHom_mvPolynomial`:
-  The case where `S` is finite over `R⟨x₁,...,xₙ⟩`. This is proved using induction on `n`.
+   The case where `S` is finite over `R⟨x₁,...,xₙ⟩`. This is proved using induction on `n`.
 
-## Main definition and results
+## Main definitions and statements
+
 - `Algebra.ZariskisMainProperty`:
   We say that an `R` algebra `S` satisfies the Zariski's main property at a prime `p` of `S`
   if there exists `r ∉ p` in the integral closure `S'` of `R` in `S`, such that `S'[1/r] = S[1/r]`.
@@ -96,7 +98,7 @@ lemma zariskisMainProperty_iff' {p : Ideal S} :
 lemma zariskisMainProperty_iff_exists_saturation_eq_top {p : Ideal S} :
     ZariskisMainProperty R p ↔ ∃ r ∉ p, ∃ h : IsIntegral R r,
       (integralClosure R S).saturation (.powers r) (by simpa [Submonoid.powers_le]) = ⊤ := by
-  simp [zariskisMainProperty_iff, ← top_le_iff, IsConcreteLE.le_iff,
+  simp [zariskisMainProperty_iff, ← top_le_iff, le_iff_mem_imp_mem,
     Submonoid.mem_powers_iff, mem_integralClosure_iff]
 
 lemma ZariskisMainProperty.restrictScalars [Algebra S T] [IsScalarTower R S T]
@@ -482,7 +484,7 @@ private lemma ZariskisMainProperty.of_adjoin_eq_top
     exact Algebra.adjoin_mono (by simp)
   have H₀ : Function.Surjective (aeval (R := R) x) := by
     rwa [← AlgHom.range_eq_top, ← Algebra.adjoin_singleton_eq_range_aeval]
-  have ⟨f, (hf : aeval x f = 0), hfp⟩ := IsConcreteLE.not_le_iff_exists.mp
+  have ⟨f, (hf : aeval x f = 0), hfp⟩ := not_le_iff_exists_mem_notMem.mp
     (Polynomial.not_ker_le_map_C_of_surjective_of_weaklyQuasiFiniteAt _ H₀ p)
   obtain ⟨n, hfn⟩ : ∃ x, algebraMap R S (f.coeff x) ∉ p := by simpa [Ideal.mem_map_C_iff] using! hfp
   clear hfp
@@ -540,7 +542,7 @@ private lemma ZariskisMainProperty.of_algHom_polynomial
     convert (RingHom.Finite.of_surjective _ (Ideal.Quotient.mk_surjective (I := J))).comp hf
       using 1
     ext <;> simp [show ∀ x, f (C x) = algebraMap _ _ x from f.commutes, J]
-  obtain ⟨x, hx, hxp⟩ := IsConcreteLE.not_le_iff_exists.mp hf
+  obtain ⟨x, hx, hxp⟩ := not_le_iff_exists_mem_notMem.mp hf
   replace hx (a : _) : x * a ∈ f.range := by simpa [← AlgHom.map_adjoin_singleton f] using hx a
   refine ZariskisMainProperty.trans (S := f.range) _ ?_ ?_
   · have : Algebra.WeaklyQuasiFiniteAt R (p.under f.range) := by
@@ -628,7 +630,7 @@ private lemma ZariskisMainProperty.of_algHom_mvPolynomial
         exact ⟨(Subalgebra.fg_top _).mpr ⟨_, rfl⟩⟩
     refine this.trans _ ⟨⟨r, hrR'⟩, hrp, ?_⟩
     suffices ⊤ ≤ R'.saturation (.powers r) (by simpa [Submonoid.powers_le]) by
-      simpa [IsConcreteLE.le_iff, Subalgebra.smul_def, Submonoid.mem_powers_iff,
+      simpa [le_iff_mem_imp_mem, Subalgebra.smul_def, Submonoid.mem_powers_iff,
         SetLike.ext_iff, Algebra.mem_bot] using this
     rw [← hs, Algebra.adjoin_le_iff]
     intro x hx
