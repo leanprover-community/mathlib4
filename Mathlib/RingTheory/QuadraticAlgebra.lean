@@ -71,7 +71,7 @@ theorem minpoly_omega :
   rw [show (X ^ 2 - C b * X - C a : R[X]).degree = 2 by compute_degree!] at hq
   exact natDegree_le_of_degree_le (Order.le_of_lt_succ hq)
 
-/-- `QuadraticAlgebra R a b` is isomorphic to $`R[X]/(X^2-bX-a)`$ via `ω ↦ X`. -/
+/-- `QuadraticAlgebra R a b` is isomorphic to $`R[X]/(X^2-bX-a)` via `ω ↦ X`. -/
 noncomputable def isAdjoinRootMonic :
     IsAdjoinRootMonic (QuadraticAlgebra R a b) (X ^ 2 - C b * X - C a) where
   map := (IsAdjoinRootMonic.mkOfAdjoinEqTop' adjoin_omega_eq_top).map
