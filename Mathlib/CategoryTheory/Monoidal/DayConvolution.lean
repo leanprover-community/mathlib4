@@ -853,7 +853,7 @@ lemma ι_map_associator_hom_eq_associator_hom (d d' d'')
     externalProductBifunctor_map_app, Functor.leftUnitor_inv_app, whiskerLeft_id,
     Category.comp_id, corepresentableBy_homEquiv_apply_app,
     DayConvolution.associator_hom_unit_unit]
-  exact associator_hom_unit_unit V _ _ _ _ _ _
+  exact associator_hom_unit_unit V ..
 
 /-- In a `LawfulDayConvolutionMonoidalCategoryStruct`, `ι.obj (𝟙_ D)`
 is a Day convolution unit. -/

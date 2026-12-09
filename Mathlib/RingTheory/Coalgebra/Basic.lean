@@ -447,10 +447,10 @@ instance instCoalgebraStruct : CoalgebraStruct R (Π i, A i) where
 
 @[simp] theorem comul_single (i : n) (a : A i) :
     comul (single i a) = map (.single R _ i) (.single R _ i) (comul a) :=
-  lsum_piSingle _ _ _ _ _ _
+  lsum_piSingle ..
 
 @[simp] theorem counit_single (i : n) (a : A i) : counit (single i a) = counit (R := R) a :=
-  lsum_piSingle _ _ _ _ _ _
+  lsum_piSingle ..
 
 theorem comul_comp_single (i : n) :
     comul ∘ₗ .single R _ i = map (.single R A i) (.single R A i) ∘ₗ comul := by
@@ -493,7 +493,7 @@ theorem counit_comp_finsuppLcoeFun :
     counit (R := R) (A := n → M) ∘ₗ Finsupp.lcoeFun = counit := by
   apply LinearMap.ext fun x ↦ ?_
   rw [← Finsupp.univ_sum_single x]
-  simp [-Finsupp.univ_sum_single, Finsupp.lcoeFun, Finsupp.single_eq_pi_single]
+  simp [-Finsupp.univ_sum_single, Finsupp.lcoeFun, Finsupp.coe_single]
 
 @[simp] theorem counit_coe_finsupp (x : n →₀ M) :
     counit (R := R) ⇑x = counit x := congr($counit_comp_finsuppLcoeFun x)
@@ -503,7 +503,7 @@ theorem comul_comp_finsuppLcoeFun :
     comul (R := R) (A := n → M) ∘ₗ lcoeFun = map lcoeFun lcoeFun ∘ₗ comul := by
   apply LinearMap.ext fun x ↦ ?_
   rw [← Finsupp.univ_sum_single x]
-  simp [-univ_sum_single, single_eq_pi_single, map_map]
+  simp [-univ_sum_single, Finsupp.coe_single, map_map]
 
 open Finsupp in
 @[simp] theorem comul_coe_finsupp (x : n →₀ M) :

@@ -14,6 +14,7 @@ public import Mathlib.Data.Nat.Notation
 
 In this file, we define complex shapes which correspond
 to pages of spectral sequences:
+
 * `ComplexShape.spectralSequenceNat`: for any `u : ℤ × ℤ`, this
   is the complex shape on `ℕ × ℕ` corresponding to differentials
   of `ComplexShape.up' u : ComplexShape (ℤ × ℤ)` with source
