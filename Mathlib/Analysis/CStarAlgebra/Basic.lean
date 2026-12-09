@@ -281,7 +281,7 @@ variable [NormedRing E] [StarRing E] [CStarRing E]
 theorem IsSelfAdjoint.nnNorm_pow_two_pow {x : E} (hx : IsSelfAdjoint x) (n : ℕ) :
     ‖x ^ 2 ^ n‖₊ = ‖x‖₊ ^ 2 ^ n := by
   induction n with
-  | zero => simp [pow_zero, pow_one]
+  | zero => simp
   | succ k hk =>
     rw [pow_succ', pow_mul', sq, (hx.pow (2 ^ k)).nnNorm_mul_self, hk, pow_mul']
 

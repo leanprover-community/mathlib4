@@ -100,7 +100,7 @@ instance : LieRingModule (Matrix n n R) (n → R) where
   bracket := mulVec
   add_lie := add_mulVec
   lie_add := mulVec_add
-  leibniz_lie x y v := by simp [Ring.lie_def, mulVec_mulVec, sub_mulVec, sub_add_cancel]
+  leibniz_lie x y v := by simp [Ring.lie_def, sub_mulVec]
 
 instance : LieModule R (Matrix n n R) (n → R) where
   smul_lie := smul_mulVec

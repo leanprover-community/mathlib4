@@ -466,7 +466,7 @@ theorem IsMultiplyPretransitive.index_of_fixingSubgroup_mul
     rw [← hat'] at hfs
     rw [hfs, Subgroup.index_map,
       MonoidHom.ker_eq_bot (stabilizer G a).subtype
-        (by simp [Subgroup.coe_subtype])]
+        (by simp)]
     simp only [sup_bot_eq, Subgroup.range_subtype]
     have htcard : t.ncard = k := by
       rw [← Nat.succ_inj, Nat.succ_eq_add_one, Nat.succ_eq_add_one, ← hs, hat', eq_comm]
@@ -477,7 +477,7 @@ theorem IsMultiplyPretransitive.index_of_fixingSubgroup_mul
       intro h
       obtain ⟨⟨b, hb⟩, _, hb'⟩ := h
       apply hb
-      simp [← hb', Set.mem_singleton_iff]
+      simp [← hb']
     suffices (fixingSubgroup (stabilizer G a) t).index *
       (Nat.card α - 1 - k).factorial =
         (Nat.card α - 1).factorial by

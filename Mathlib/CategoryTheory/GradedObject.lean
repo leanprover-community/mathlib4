@@ -388,7 +388,7 @@ noncomputable def mapMap : X.mapObj p ⟶ Y.mapObj p := fun j =>
 @[reassoc (attr := simp)]
 lemma ι_mapMap (i : I) (j : J) (hij : p i = j) :
     X.ιMapObj p i j hij ≫ mapMap φ p j = φ i ≫ Y.ιMapObj p i j hij := by
-  simp [mapMap, ι_descMapObj]
+  simp [mapMap]
 
 lemma congr_mapMap (φ₁ φ₂ : X ⟶ Y) (h : φ₁ = φ₂) : mapMap φ₁ p = mapMap φ₂ p := by
   subst h
@@ -456,7 +456,7 @@ def isColimitCofanMapObjComp :
     (fun s => Cofan.IsColimit.desc hc'
       (fun ⟨j, (hj : q j = k)⟩ => Cofan.IsColimit.desc (hc j hj)
         (fun ⟨i, (hi : p i = j)⟩ => s.inj ⟨i, by
-          simp [Set.mem_preimage, Set.mem_singleton_iff, ← hpqr, hi, hj]⟩)))
+          simp [← hpqr, hi, hj]⟩)))
     (fun s ⟨i, (hi : r i = k)⟩ => by simp)
     (fun s m hm => by
       apply Cofan.IsColimit.hom_ext hc'
@@ -492,8 +492,8 @@ variable {X Y} in
 lemma ιMapObjOrZero_mapMap :
     X.ιMapObjOrZero p i j ≫ mapMap φ p j = φ i ≫ Y.ιMapObjOrZero p i j := by
   by_cases h : p i = j
-  · simp [ιMapObjOrZero_eq _ _ _ _ h, ι_mapMap]
-  · simp [ιMapObjOrZero_eq_zero _ _ _ _ h, zero_comp, comp_zero]
+  · simp [ιMapObjOrZero_eq _ _ _ _ h]
+  · simp [ιMapObjOrZero_eq_zero _ _ _ _ h]
 
 end GradedObject
 

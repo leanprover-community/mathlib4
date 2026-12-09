@@ -141,7 +141,7 @@ protected theorem aeeq (hf : UnifTight f p μ) (hfg : ∀ n, f n =ᵐ[μ] g n) :
   refine ⟨s, hμs, fun n ↦ ?_⟩
   have hind : sᶜ.indicator (f n) =ᵐ[μ] sᶜ.indicator (g n) := by
     filter_upwards [hfg n] with x hx
-    simp [indicator, mem_compl_iff, hx]
+    simp [indicator, hx]
   exact (le_of_eq <| eLpNorm_congr_ae hind.symm).trans (hfε n)
 
 protected theorem comp {ι' : Type*} (g : ι' → ι) (hf : UnifTight f p μ) :

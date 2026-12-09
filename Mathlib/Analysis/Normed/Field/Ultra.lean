@@ -98,7 +98,7 @@ lemma isUltrametricDist_of_forall_pow_norm_le_nsmul_pow_max_one_norm
     rw [pow_left_monotoneOn.map_max (by simp [zero_le_one]) (norm_nonneg x), one_pow]
   rw [hp] at hm
   refine le_of_pow_le_pow_left₀ (fun h ↦ ?_) (zero_lt_one.trans ha').le ((h _ _).trans hm.le)
-  simp [h, zero_add, pow_zero, max_self, one_smul, lt_self_iff_false] at hm
+  simp [h] at hm
 
 /-- To prove that a normed division ring is nonarchimedean, it suffices to prove that the norm
 of the image of any natural is less than or equal to one. -/

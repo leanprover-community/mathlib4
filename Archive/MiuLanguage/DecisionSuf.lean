@@ -184,7 +184,7 @@ theorem der_replicate_I_of_mod3 (c : ℕ) (h : c % 3 = 1 ∨ c % 3 = 2) :
   have hw₂ : Derivable (M :: replicate (2 ^ m) I ++ replicate ((2 ^ m - c) / 3 % 2) U) := by
     rcases mod_two_eq_zero_or_one ((2 ^ m - c) / 3) with h_zero | h_one
     · -- `(2^m - c)/3 ≡ 0 [MOD 2]`
-      simp [der_cons_replicate m, append_nil, h_zero]
+      simp [der_cons_replicate m, h_zero]
     · -- case `(2^m - c)/3 ≡ 1 [MOD 2]`
       rw [h_one, ← replicate_pow_sub_append, append_assoc]
       apply Derivable.r1
@@ -210,7 +210,7 @@ example (c : ℕ) (h : c % 3 = 1 ∨ c % 3 = 2) : Derivable (M :: replicate c I)
   have hw₂ : Derivable (M :: replicate (2 ^ m) I ++ replicate ((2 ^ m - c) / 3 % 2) U) := by
     rcases mod_two_eq_zero_or_one ((2 ^ m - c) / 3) with h_zero | h_one
     · -- `(2^m - c)/3 ≡ 0 [MOD 2]`
-      simp [der_cons_replicate m, append_nil, h_zero]
+      simp [der_cons_replicate m, h_zero]
     · -- case `(2^m - c)/3 ≡ 1 [MOD 2]`
       rw [h_one, ← replicate_pow_sub_append, append_assoc]
       apply Derivable.r1

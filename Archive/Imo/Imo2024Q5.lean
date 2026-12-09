@@ -364,7 +364,7 @@ lemma Path.firstMonster_eq_of_findFstEq_mem {p : Path N} {m : MonsterData N}
       · simp only [List.getElem_cons_zero] at h1
         have h1' : htail.1 = 1 := by simp [Fin.ext_iff, h1]
         simp only [h1', decide_true, List.find?_cons_of_pos, Option.get_some] at h
-        simp [h1', h, decide_true, List.find?_cons_of_pos]
+        simp [h1', h]
   case ind p ht =>
     have h1 : (1 : Fin (N + 2)) ≠ 0 := by simp
     rw [p.tail_findFstEq h1, p.tail_firstMonster m] at ht

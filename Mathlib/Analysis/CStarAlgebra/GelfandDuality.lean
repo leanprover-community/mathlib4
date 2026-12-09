@@ -166,7 +166,7 @@ theorem gelfandTransform_bijective : Function.Bijective (gelfandTransform ℂ A)
         use star a
         ext1 φ
         dsimp
-        simp [map_star, RCLike.star_def] }
+        simp [map_star] }
   suffices rng = ⊤ from
     fun x => show x ∈ rng from this.symm ▸ StarSubalgebra.mem_top
   /- Because the `gelfandTransform ℂ A` is an isometry, it has closed range, and so by the

@@ -63,7 +63,7 @@ lemma AEStronglyMeasurable.exists_isCompact_measure_preimage_compl_le {g : X →
   refine ⟨L, hL, ?_⟩
   have hsets : (g ⁻¹' L)ᶜ =ᵐ[(ν : Measure X)] (hg.mk g ⁻¹' L)ᶜ := by
     filter_upwards [hg.ae_eq_mk] with x hx
-    simp [Set.mem_compl_iff, Set.mem_preimage, hx]
+    simp [hx]
   rw [measure_congr hsets]
   exact hLε
 

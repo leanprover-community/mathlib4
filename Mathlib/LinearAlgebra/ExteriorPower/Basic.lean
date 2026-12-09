@@ -233,7 +233,7 @@ lemma alternatingMapLinearEquiv_apply_ιMulti (f : M [⋀^Fin n]→ₗ[R] N) (a 
 lemma alternatingMapLinearEquiv_symm_apply (F : ⋀[R]^n M →ₗ[R] N) (m : Fin n → M) :
     alternatingMapLinearEquiv.symm F m = F.compAlternatingMap (ιMulti R n) m := by
   obtain ⟨f, rfl⟩ := alternatingMapLinearEquiv.surjective F
-  simp [LinearEquiv.symm_apply_apply, alternatingMapLinearEquiv_comp_ιMulti]
+  simp
 
 @[simp]
 lemma alternatingMapLinearEquiv_ιMulti :
@@ -262,12 +262,12 @@ noncomputable def map (f : M →ₗ[R] N) : ⋀[R]^n M →ₗ[R] ⋀[R]^n N :=
 
 @[simp] lemma alternatingMapLinearEquiv_symm_map (f : M →ₗ[R] N) :
     alternatingMapLinearEquiv.symm (map n f) = (ιMulti R n).compLinearMap f := by
-  simp [map, LinearEquiv.symm_apply_apply]
+  simp [map]
 
 @[simp]
 theorem map_comp_ιMulti (f : M →ₗ[R] N) :
     (map n f).compAlternatingMap (ιMulti R n) = (ιMulti R n).compLinearMap f := by
-  simp [map, alternatingMapLinearEquiv_comp_ιMulti]
+  simp [map]
 
 @[simp]
 theorem map_apply_ιMulti (f : M →ₗ[R] N) (m : Fin n → M) :
@@ -356,7 +356,7 @@ private lemma ιMulti_family_span_fixedDegree_aux
     rw [isUnit_iff_exists_inv]
     use (σ.sign : R)
     norm_cast
-    simp [Int.units_mul_self, Units.val_one, Int.cast_one]
+    simp
   have α_card : (Finset.image α Finset.univ).card = n :=
     (Finset.card_image_of_injective Finset.univ α_inj).trans (Finset.card_fin n)
   use (Finset.orderIsoOfFin (Finset.image α Finset.univ) α_card).toEquiv.trans
@@ -434,7 +434,7 @@ noncomputable def zeroEquiv : ⋀[R]^0 M ≃ₗ[R] R :=
   .ofLinearMap (alternatingMapLinearEquiv (AlternatingMap.constOfIsEmpty R _ _ 1))
     { toFun := fun r ↦ r • (ιMulti _ _ (by rintro ⟨i, hi⟩; simp at hi))
       map_add' := by intros; simp [add_smul]
-      map_smul' := by intros; simp [smul_eq_mul, mul_smul, RingHom.id_apply] }
+      map_smul' := by intros; simp [mul_smul] }
     (by aesop) (by aesop)
 
 @[simp]
@@ -458,11 +458,11 @@ noncomputable def oneEquiv : ⋀[R]^1 M ≃ₗ[R] M :=
       { toFun := fun m ↦ ιMulti _ _ (fun _ ↦ m)
         map_add' := fun m₁ m₂ ↦ by
           rw [h]; nth_rw 2 [h]; nth_rw 3 [h]
-          simp [Fin.isValue, AlternatingMap.map_update_add]
+          simp
         map_smul' := fun r m ↦ by
           dsimp
           rw [h]; nth_rw 2 [h]
-          simp [Fin.isValue, AlternatingMap.map_update_smul] })
+          simp })
   (by aesop) (by aesop)
 
 @[simp]

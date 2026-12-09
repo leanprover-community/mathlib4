@@ -333,7 +333,7 @@ lemma dirac_ne_dirac_iff_exists_measurableSet {x y : α} :
     Measure.dirac x ≠ Measure.dirac y ↔ ∃ A, MeasurableSet A ∧ x ∈ A ∧ y ∉ A := by
   apply not_iff_not.mp
   simp only [ne_eq, not_not, not_exists, not_and, dirac_eq_dirac_iff_forall_mem_iff_mem]
-  refine ⟨fun h A A_mble ↦ by simp [h A A_mble, imp_self], fun h A A_mble ↦ ?_⟩
+  refine ⟨fun h A A_mble ↦ by simp [h A A_mble], fun h A A_mble ↦ ?_⟩
   by_cases x_in_A : x ∈ A
   · simp [x_in_A, h A A_mble x_in_A]
   · simpa only [x_in_A, false_iff] using! h Aᶜ (MeasurableSet.compl_iff.mpr A_mble) x_in_A

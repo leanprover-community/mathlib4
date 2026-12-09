@@ -242,8 +242,8 @@ open Function hiding const
 set_option backward.isDefEq.respectTransparency.types false in
 def mapFold [Monoid α] [Monoid β] (f : α →* β) : ApplicativeTransformation (Const α) (Const β) where
   app _ := f
-  preserves_seq' := by intros; simp [Seq.seq, map_mul]
-  preserves_pure' := by intros; simp [map_one, pure]
+  preserves_seq' := by intros; simp [Seq.seq]
+  preserves_pure' := by intros; simp [pure]
 
 theorem Free.map_eq_map (f : α → β) (xs : List α) :
     f <$> xs = (FreeMonoid.toList (FreeMonoid.map f (FreeMonoid.ofList xs))) :=

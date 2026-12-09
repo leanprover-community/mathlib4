@@ -285,6 +285,6 @@ recommended_spelling "omega0" for "ω" in [omega0, «termω»]
 
 @[simp]
 theorem type_nat : type ℕ = omega0 := type_congr ⟨Equiv.ulift.symm, @fun _ _ ↦ by
-  simp [ulift_symm_apply, ULift.up_le]⟩
+  simp⟩
 
 end OrderType

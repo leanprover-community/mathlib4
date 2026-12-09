@@ -211,7 +211,7 @@ theorem eqOn_zero_of_preconnected_of_eventuallyEq_zero {f : E → F} {U : Set E}
   have A : EqOn (e ∘ f) 0 U := by
     apply eqOn_zero_of_preconnected_of_eventuallyEq_zero_aux this hU h₀
     filter_upwards [hfz₀] with x hx
-    simp [hx, Function.comp_apply, map_zero]
+    simp [hx]
   intro z hz
   have : e (f z) = e 0 := by simpa only using! A hz
   exact UniformSpace.Completion.coe_injective F this

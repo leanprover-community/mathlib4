@@ -446,7 +446,7 @@ abbrev imageIsoImage : Abelian.image f ≅ image f :=
 
 set_option backward.isDefEq.respectTransparency false in
 theorem imageIsoImage_hom_comp_image_ι : (imageIsoImage f).hom ≫ Limits.image.ι _ = kernel.ι _ := by
-  simp [IsImage.isoExt_hom, IsImage.lift_ι, imageStrongEpiMonoFactorisation_m]
+  simp
 
 set_option backward.isDefEq.respectTransparency false in
 theorem imageIsoImage_inv :

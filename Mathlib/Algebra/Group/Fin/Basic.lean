@@ -136,7 +136,7 @@ lemma sub_one_lt_iff {k : Fin (n + 1)} : k - 1 < k ↔ 0 < k :=
 
 open Fin.NatCast in
 lemma neg_natCast_eq_one (n : ℕ) : -(n : Fin (n + 1)) = 1 := by
-  simp [natCast_eq_last, neg_last]
+  simp
 
 lemma rev_add (a b : Fin n) : rev (a + b) = rev a - b := by
   cases n

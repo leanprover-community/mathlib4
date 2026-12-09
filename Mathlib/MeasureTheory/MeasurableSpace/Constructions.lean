@@ -37,7 +37,7 @@ theorem measurable_to_countable [MeasurableSpace α] [Countable α] [MeasurableS
   by_cases hyf : y ∈ range f
   · rcases hyf with ⟨y, rfl⟩
     apply h
-  · simp [preimage_singleton_eq_empty.2 hyf, MeasurableSet.empty]
+  · simp [preimage_singleton_eq_empty.2 hyf]
 
 theorem measurable_to_countable' [MeasurableSpace α] [Countable α] [MeasurableSpace β] {f : β → α}
     (h : ∀ x, MeasurableSet (f ⁻¹' {x})) : Measurable f :=

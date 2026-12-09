@@ -161,13 +161,13 @@ def unitsFstOne_mulEquiv_quasiregular : unitsFstOne R A ≃* (PreQuasiregular A)
           · simp only [mul_one, PreQuasiregular.equiv_symm_apply, one_mul, mul_add,
               add_mul, inr_add, inr_mul]
             abel
-          · simp [inr_zero, add_zero]
+          · simp
         inv_val := by
           convert congr((1 + $(add_inv_add_mul_eq_zero x) : Unitization R A))
           · simp only [mul_one, PreQuasiregular.equiv_symm_apply, one_mul, mul_add,
               add_mul, inr_add, inr_mul]
             abel
-          · simp [inr_zero, add_zero] }
+          · simp }
       property := by simp }
   left_inv x := Subtype.ext <| Units.ext <| by simpa using x.val.val.inl_fst_add_inr_snd_eq
   right_inv x := Units.ext <| by simp [-PreQuasiregular.equiv_symm_apply]
@@ -590,7 +590,7 @@ theorem algebraMap_image (h : QuasispectrumRestricts a f) :
   exact ⟨quasispectrum.of_algebraMap_mem S ((h.rightInvOn hs).symm ▸ hs), h.rightInvOn hs⟩
 
 theorem image (h : QuasispectrumRestricts a f) : f '' quasispectrum S a = quasispectrum R a := by
-  simp [← h.algebraMap_image, Set.image_image, h.left_inv _, Set.image_id']
+  simp [← h.algebraMap_image, Set.image_image, h.left_inv _]
 
 theorem apply_mem (h : QuasispectrumRestricts a f) {s : S} (hs : s ∈ quasispectrum S a) :
     f s ∈ quasispectrum R a :=
@@ -683,7 +683,7 @@ theorem algebraMap_image (h : SpectrumRestricts a f) :
   exact ⟨spectrum.of_algebraMap_mem S ((h.rightInvOn hs).symm ▸ hs), h.rightInvOn hs⟩
 
 theorem image (h : SpectrumRestricts a f) : f '' spectrum S a = spectrum R a := by
-  simp [← h.algebraMap_image, Set.image_image, h.left_inv _, Set.image_id']
+  simp [← h.algebraMap_image, Set.image_image, h.left_inv _]
 
 theorem apply_mem (h : SpectrumRestricts a f) {s : S} (hs : s ∈ spectrum S a) :
     f s ∈ spectrum R a :=

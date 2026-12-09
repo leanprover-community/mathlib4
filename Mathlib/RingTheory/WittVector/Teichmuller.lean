@@ -77,13 +77,13 @@ private theorem teichmuller_mul_aux₁ {R : Type*} (x y : MvPolynomial R ℚ) :
   apply (ghostMap.bijective_of_invertible p (MvPolynomial R ℚ)).1
   rw [map_mul]
   ext1 n
-  simp [Pi.mul_apply, ghostMap_apply, ghostComponent_teichmullerFun, mul_pow]
+  simp [ghostComponent_teichmullerFun, mul_pow]
 
 private theorem teichmuller_mul_aux₂ {R : Type*} (x y : MvPolynomial R ℤ) :
     teichmullerFun p (x * y) = teichmullerFun p x * teichmullerFun p y := by
   refine map_injective (MvPolynomial.map (Int.castRingHom ℚ))
     (MvPolynomial.map_injective _ Int.cast_injective) ?_
-  simp [teichmuller_mul_aux₁, map_teichmullerFun, map_mul]
+  simp [teichmuller_mul_aux₁, map_teichmullerFun]
 
 /-- The Teichmüller lift of an element of `R` to `𝕎 R`.
 The `0`-th coefficient of `teichmuller p r` is `r`, and all others are `0`.

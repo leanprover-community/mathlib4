@@ -433,7 +433,7 @@ lemma hom_ext {M : ModuleCat R} {N : ModuleCat S}
   change α (s ⊗ₜ m) = β (s ⊗ₜ m)
   have : s ⊗ₜ[R] (m : M) = s • (1 : S) ⊗ₜ[R] m := by
     rw [ExtendScalars.smul_tmul, mul_one]
-  simp [this, map_smul, h]
+  simp [this, h]
 
 end ExtendScalars
 

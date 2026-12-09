@@ -246,7 +246,7 @@ lemma rightUnitor'_inv_comm (i j : I) :
       tensor_unit_d₂, comp_zero, add_zero]
     rw [mapBifunctor.d₁_eq _ _ _ _ hij _ _ (by simp)]
     dsimp
-    simp [one_smul, whisker_exchange_assoc, whiskerRight_id, assoc, Iso.inv_hom_id_assoc]
+    simp [whisker_exchange_assoc, whiskerRight_id, assoc]
   · simp [shape _ _ _ hij, comp_zero, zero_comp]
 
 /-- The right unitor for the tensor product of homological complexes. -/

@@ -276,7 +276,7 @@ noncomputable def of (i : ι) : G i ↪[L] DirectLimit G f where
   map_rel' := by
     intro n R x
     change RelMap R (fun a => (⟦.mk f i (x a)⟧ : DirectLimit G f)) ↔ _
-    simp [relMap_quotient_mk'_sigma_mk']
+    simp
 
 variable {L ι G f}
 
@@ -420,7 +420,7 @@ theorem cg {ι : Type*} [Countable ι] [Preorder ι] [IsDirectedOrder ι] [Nonem
     refine hS (out x).1 ⟨(out x).2, ?_, ?_⟩
     · rw [(Classical.choose_spec (h (out x).1).out).2]
       trivial
-    · simp [out, Embedding.coe_toHom, DirectLimit.of_apply, Sigma.eta, Quotient.out_eq]
+    · simp [out]
 
 instance cg' {ι : Type*} [Countable ι] [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
     {G : ι → Type w} [∀ i, L.Structure (G i)] (f : ∀ i j, i ≤ j → G i ↪[L] G j)

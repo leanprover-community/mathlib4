@@ -383,7 +383,7 @@ def center_equiv_rootsOfUnity' (i : n) :
     haveI : Nonempty n := ⟨i⟩
     rootsOfUnity.mkOfPowEq (↑ₘA i i) <| by
       obtain ⟨r, hr, hr'⟩ := mem_center_iff.mp A.property
-      replace hr' : A.val i i = r := by simp [← hr', scalar_apply, diagonal_apply_eq]
+      replace hr' : A.val i i = r := by simp [← hr']
       simp [hr', hr]
   invFun a := ⟨⟨a • (1 : Matrix n n R), by aesop⟩,
     Subgroup.mem_center_iff.mpr fun _ ↦ Subtype.val_injective <|

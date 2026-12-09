@@ -161,7 +161,7 @@ theorem condExpIndL1_of_measure_eq_top (hμs : μ s = ∞) (x : G) : condExpIndL
 
 theorem condExpIndL1_of_not_measurableSet (hs : ¬MeasurableSet s) (x : G) :
     condExpIndL1 hm μ s x = 0 := by
-  simp [condExpIndL1, hs, false_and]
+  simp [condExpIndL1, hs]
 
 theorem condExpIndL1_add (x y : G) :
     condExpIndL1 hm μ s (x + y) = condExpIndL1 hm μ s x + condExpIndL1 hm μ s y := by
@@ -414,7 +414,7 @@ theorem condExpL1CLM_lpMeas (f : lpMeas F' ℝ m 1 μ) :
     condExpL1CLM F' hm μ (f : α →₁[μ] F') = ↑f := by
   let g := lpMeasToLpTrimLie F' ℝ 1 μ hm f
   have hfg : f = (lpMeasToLpTrimLie F' ℝ 1 μ hm).symm g := by
-    simp [g, LinearIsometryEquiv.symm_apply_apply]
+    simp [g]
   rw [hfg]
   refine @Lp.induction α F' m _ 1 (μ.trim hm) _ ENNReal.coe_ne_top (fun g : α →₁[μ.trim hm] F' =>
     condExpL1CLM F' hm μ ((lpMeasToLpTrimLie F' ℝ 1 μ hm).symm g : α →₁[μ] F') =

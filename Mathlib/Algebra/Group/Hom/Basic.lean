@@ -243,10 +243,10 @@ def ofMapMulInv {H : Type*} [Group H] (f : G → H)
   (mk' f) fun x y =>
     calc
       f (x * y) = f x * (f <| 1 * 1⁻¹ * y⁻¹)⁻¹ := by
-        { simp [one_mul, inv_one, ← map_div, inv_inv] }
+        { simp [← map_div] }
       _ = f x * f y := by
         { simp only [map_div]
-          simp [mul_inv_cancel, one_mul, inv_inv] }
+          simp }
 
 @[to_additive (attr := simp)]
 theorem coe_of_map_mul_inv {H : Type*} [Group H] (f : G → H)

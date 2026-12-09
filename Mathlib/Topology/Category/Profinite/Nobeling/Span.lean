@@ -166,7 +166,7 @@ theorem GoodProducts.finsuppSum_mem_span_eval {a : I} {as : List I}
     apply hc
     simpa only [Finset.mem_coe, Finsupp.mem_support_iff] using hm
   refine ⟨⟨a :: m.val, ha.cons_of_le m.prop hmas⟩, ⟨List.cons_le_cons a hmas, ?_⟩⟩
-  simp [Products.eval, List.map, List.prod_cons]
+  simp [Products.eval, List.map]
 
 /-- If `s` is a finite subset of `I`, then the good products span. -/
 theorem GoodProducts.spanFin [WellFoundedLT I] :

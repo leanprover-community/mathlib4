@@ -380,7 +380,7 @@ lemma k_pos : 0 < k a := by
 
 lemma small_one : Small a 1 := by
   by_contra hns
-  simp [Small, not_le, hc.k_pos.ne'] at hns
+  simp [Small, hc.k_pos.ne'] at hns
 
 lemma infinite_setOfPred_apply_eq_one : {i | a i = 1}.Infinite :=
   (hc.infinite_setOfPred_apply_eq_iff_small (by decide)).mpr hc.small_one
@@ -469,7 +469,7 @@ include hc
 lemma nth_sup_k_le_N'aux_of_small {j : ℕ} (h : Small a j) :
     Nat.nth (a · = j) (k a) ≤ N'aux a N :=
   match j with
-  | 0 => by simp [hc.nth_apply_eq_zero, zero_le]
+  | 0 => by simp [hc.nth_apply_eq_zero]
   | j + 1 => ((Nat.nth_le_nth
       ((hc.infinite_setOfPred_apply_eq_iff_small (Nat.zero_lt_succ j)).mpr h)).2
       le_sup_left).trans (nth_sup_k_N_add_one_le_N'aux_of_small h)
@@ -477,7 +477,7 @@ lemma nth_sup_k_le_N'aux_of_small {j : ℕ} (h : Small a j) :
 lemma nth_sup_N_add_one_le_N'aux_of_small {j : ℕ} (h : Small a j) :
     Nat.nth (a · = j) (N + 1) ≤ N'aux a N :=
   match j with
-  | 0 => by simp [hc.nth_apply_eq_zero, zero_le]
+  | 0 => by simp [hc.nth_apply_eq_zero]
   | j + 1 => ((Nat.nth_le_nth
       ((hc.infinite_setOfPred_apply_eq_iff_small (Nat.zero_lt_succ j)).mpr h)).2
       le_sup_right).trans (nth_sup_k_N_add_one_le_N'aux_of_small h)
@@ -612,7 +612,7 @@ lemma setOfPred_apply_eq_of_apply_big_of_N'_le {i : ℕ} (h : Big a (a i)) (hN' 
   refine (Finset.eq_of_subset_of_card_le hs (hck.trans ?_)).symm
   have hs : #((Finset.Icc 1 (k a)).image (fun t ↦ Nat.nth (a · = t) (a i - 1) + 1)) = k a := by
     convert! Finset.card_image_of_injOn fun t ht u hu htu ↦ ?_
-    · simp [Nat.card_Icc, add_tsub_cancel_right]
+    · simp
     · simp only [add_left_inj] at htu
       simp only [Finset.coe_Icc, Set.mem_Icc] at ht hu
       rw [← Small, ← hc.infinite_setOfPred_apply_eq_iff_small (by lia)] at ht hu

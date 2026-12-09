@@ -161,7 +161,7 @@ def isLimitChangeEmptyCone {c₁ : Cone F₁} (hl : IsLimit c₁) (c₂ : Cone F
   uniq c f _ := by
     dsimp
     rw [← hl.uniq _ (f ≫ hi.inv) _]
-    · simp [Category.assoc, Iso.inv_hom_id, Category.comp_id]
+    · simp
     · simp
 
 /-- Replacing an empty cone in `IsLimit` by another with the same cone point

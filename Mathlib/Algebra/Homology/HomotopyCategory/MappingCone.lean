@@ -159,7 +159,7 @@ lemma inr_fst_assoc {K : CochainComplex C ℤ} {d e f : ℤ} (γ : Cochain F K d
 
 @[simp]
 lemma inr_snd_assoc {K : CochainComplex C ℤ} {d e : ℤ} (γ : Cochain G K d) (he : 0 + d = e) :
-    (Cochain.ofHom (inr φ)).comp ((snd φ).comp γ he) (by simp [← he, zero_add]) = γ := by
+    (Cochain.ofHom (inr φ)).comp ((snd φ).comp γ he) (by simp [← he]) = γ := by
   obtain rfl : d = e := by lia
   rw [← Cochain.comp_assoc_of_first_is_zero_cochain, inr_snd, Cochain.id_comp]
 
@@ -495,7 +495,7 @@ noncomputable def lift :
 @[simp]
 lemma ofHom_lift :
     Cochain.ofHom (lift φ α β eq) = liftCochain φ α β (zero_add 1) := by
-  simp [lift, Cocycle.cochain_ofHom_homOf_eq_coe, liftCocycle_coe]
+  simp [lift]
 
 @[reassoc (attr := simp)]
 lemma lift_f_fst_v (p q : ℤ) (hpq : p + 1 = q) :

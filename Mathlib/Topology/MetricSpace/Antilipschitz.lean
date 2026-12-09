@@ -121,7 +121,7 @@ theorem le_mul_ediam_image (hf : AntilipschitzWith K f) (s : Set α) :
   (ediam_mono (subset_preimage_image _ _)).trans (hf.ediam_preimage_le (f '' s))
 
 protected theorem id : AntilipschitzWith 1 (id : α → α) := fun x y => by
-  simp [ENNReal.coe_one, one_mul, id]
+  simp [id]
 
 theorem comp {Kg : ℝ≥0} {g : β → γ} (hg : AntilipschitzWith Kg g) {Kf : ℝ≥0} {f : α → β}
     (hf : AntilipschitzWith Kf f) : AntilipschitzWith (Kf * Kg) (g ∘ f) := fun x y =>

@@ -81,7 +81,7 @@ theorem iterate_one : f^[1] = f :=
   funext fun _ ↦ rfl
 
 theorem iterate_mul (m : ℕ) : ∀ n, f^[m * n] = f^[m]^[n]
-  | 0 => by simp [Nat.mul_zero, iterate_zero]
+  | 0 => by simp
   | n + 1 => by simp [Nat.mul_succ, iterate_add, iterate_mul m n]
 
 variable {f}
@@ -145,7 +145,7 @@ theorem comp_iterate (h : Commute f g) (n : ℕ) : (f ∘ g)^[n] = f^[n] ∘ g^[
   | zero => rfl
   | succ n ihn =>
     funext x
-    simp [ihn, (h.iterate_right n).eq, iterate_succ, comp_apply]
+    simp [ihn, (h.iterate_right n).eq]
 
 variable (f)
 

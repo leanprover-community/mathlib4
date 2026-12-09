@@ -228,7 +228,7 @@ lemma SpecTensorTo_SpecOfPoint (t : ↑(pullback f g)) :
 lemma tensorCongr_SpecTensorTo {T T' : Triplet f g} (h : T = T') :
     Spec.map (Triplet.tensorCongr h).hom ≫ T.SpecTensorTo = T'.SpecTensorTo := by
   subst h
-  simp [Triplet.tensorCongr_refl, Iso.refl_hom, Spec.map_id, Category.id_comp]
+  simp
 
 lemma Triplet.Spec_ofPointTensor_SpecTensorTo (T : Triplet f g) (p : Spec T.tensor) :
     Spec.map (Hom.residueFieldMap T.SpecTensorTo p) ≫

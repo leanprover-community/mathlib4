@@ -107,7 +107,7 @@ theorem exists_int_int_abs_mul_sub_le (ξ : ℝ) {n : ℕ} (n_pos : 0 < n) :
     have hf' : ((n : ℤ) : ℝ) ≤ fract (ξ * m) * (n + 1) := hf ▸ floor_le (fract (ξ * m) * (n + 1))
     have hm₀ : 0 < m := by
       have hf₀ : f 0 = 0 := by
-        simp [f, cast_zero, mul_zero, fract_zero, zero_mul, floor_zero]
+        simp [f, mul_zero, zero_mul]
       refine Ne.lt_of_le (fun h => n_pos.ne ?_) (mem_Icc.mp hm).1
       exact mod_cast hf₀.symm.trans (h.symm ▸ hf : f 0 = n)
     refine ⟨⌊ξ * m⌋ + 1, m, hm₀, (mem_Icc.mp hm).2, ?_⟩
@@ -363,15 +363,15 @@ theorem convergent_succ (ξ : ℝ) (n : ℕ) :
 @[simp]
 theorem convergent_of_zero (n : ℕ) : convergent 0 n = 0 := by
   induction n with
-  | zero => simp [convergent_zero, floor_zero, cast_zero]
+  | zero => simp
   | succ n ih =>
-    simp [ih, convergent_succ, floor_zero, cast_zero, fract_zero, add_zero, inv_zero]
+    simp [ih]
 
 /-- If `ξ` is an integer, all its convergents equal `ξ`. -/
 @[simp]
 theorem convergent_of_int {ξ : ℤ} (n : ℕ) : convergent ξ n = ξ := by
   cases n
-  · simp [convergent_zero, floor_intCast]
+  · simp
   · simp [convergent_succ, floor_intCast, fract_intCast, convergent_of_zero, add_zero,
       inv_zero]
 

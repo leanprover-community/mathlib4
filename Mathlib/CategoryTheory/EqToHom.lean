@@ -360,7 +360,7 @@ theorem NatTrans.congr {F G : C ⥤ D} (α : F ⟶ G) {X Y : C} (h : X = Y) :
 
 @[to_dual none]
 theorem eq_conj_eqToHom {X Y : C} (f : X ⟶ Y) : f = eqToHom rfl ≫ f ≫ eqToHom rfl := by
-  simp [Category.id_comp, eqToHom_refl, Category.comp_id]
+  simp
 
 @[to_dual none]
 theorem dcongr_arg {ι : Type*} {F G : ι → C} (α : ∀ i, F i ⟶ G i) {i j : ι} (h : i = j) :

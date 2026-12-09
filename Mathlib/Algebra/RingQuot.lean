@@ -206,7 +206,7 @@ theorem smul_quot [Algebra S R] {n : S} {a : R} :
 
 instance instIsScalarTower [CommSemiring T] [SMul S T] [Algebra S R] [Algebra T R]
     [IsScalarTower S T R] : IsScalarTower S T (RingQuot r) :=
-  ⟨fun s t ⟨a⟩ => Quot.inductionOn a fun a' => by simp [RingQuot.smul_quot, smul_assoc]⟩
+  ⟨fun s t ⟨a⟩ => Quot.inductionOn a fun a' => by simp [RingQuot.smul_quot]⟩
 
 instance instSMulCommClass [CommSemiring T] [Algebra S R] [Algebra T R] [SMulCommClass S T R] :
     SMulCommClass S T (RingQuot r) :=
@@ -221,7 +221,7 @@ instance instAddCommMonoid (r : R → R → Prop) : AddCommMonoid (RingQuot r) w
     simp [add_quot, ← zero_quot, zero_add]
   add_zero := by
     rintro ⟨⟨⟩⟩
-    simp [add_quot, ← zero_quot, add_zero]
+    simp [add_quot, ← zero_quot]
   add_comm := by
     rintro ⟨⟨⟩⟩ ⟨⟨⟩⟩
     simp [add_quot, add_comm]
@@ -240,10 +240,10 @@ instance instMonoidWithZero (r : R → R → Prop) : MonoidWithZero (RingQuot r)
     simp [mul_quot, mul_assoc]
   one_mul := by
     rintro ⟨⟨⟩⟩
-    simp [mul_quot, ← one_quot, one_mul]
+    simp [mul_quot, ← one_quot]
   mul_one := by
     rintro ⟨⟨⟩⟩
-    simp [mul_quot, ← one_quot, mul_one]
+    simp [mul_quot, ← one_quot]
   zero_mul := by
     rintro ⟨⟨⟩⟩
     simp [mul_quot, ← zero_quot, zero_mul]
@@ -253,7 +253,7 @@ instance instMonoidWithZero (r : R → R → Prop) : MonoidWithZero (RingQuot r)
   npow n x := x ^ n
   npow_zero := by
     rintro ⟨⟨⟩⟩
-    simp [pow_quot, ← one_quot, pow_zero]
+    simp [pow_quot, ← one_quot]
   npow_succ := by
     rintro n ⟨⟨⟩⟩
     simp [pow_quot, mul_quot, pow_succ]
@@ -481,15 +481,15 @@ theorem ringQuot_ext' {s : A → A → Prop} (f g : RingQuot s →ₐ[S] B)
               rintro _ _ r
               induction r with
               | of r => exact h r
-              | add_left _ r' => simp [map_add, r']
-              | mul_left _ r' => simp [map_mul, r']
-              | mul_right _ r' => simp [map_mul, r'])
+              | add_left _ r' => simp [r']
+              | mul_left _ r' => simp [r']
+              | mul_right _ r' => simp [r'])
             x.toQuot
-  map_zero' := by simp [← zero_quot, map_zero]
+  map_zero' := by simp [← zero_quot]
   map_add' := by
     rintro ⟨⟨x⟩⟩ ⟨⟨y⟩⟩
     simp [add_quot, map_add _ x y]
-  map_one' := by simp [← one_quot, map_one]
+  map_one' := by simp [← one_quot]
   map_mul' := by
     rintro ⟨⟨x⟩⟩ ⟨⟨y⟩⟩
     simp [mul_quot, map_mul _ x y]

@@ -319,7 +319,7 @@ lemma map₁_fst {G : (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v} (η : F ⟶
 lemma map₁_yonedaEquivFst {G : (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v} (η : F ⟶ G)
     (p : YonedaCollection F X) :
     (YonedaCollection.map₁ η p).yonedaEquivFst = p.yonedaEquivFst := by
-  simp [YonedaCollection.yonedaEquivFst_eq, map₁_fst]
+  simp [YonedaCollection.yonedaEquivFst_eq]
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
@@ -341,7 +341,7 @@ lemma map₂_fst {Y : C} (f : X ⟶ Y) (p : YonedaCollection F Y) :
 @[simp]
 lemma map₂_yonedaEquivFst {Y : C} (f : X ⟶ Y) (p : YonedaCollection F Y) :
     (YonedaCollection.map₂ F f p).yonedaEquivFst = A.map f.op p.yonedaEquivFst := by
-  simp [YonedaCollection.yonedaEquivFst_eq, map₂_fst, yonedaEquiv_naturality]
+  simp [YonedaCollection.yonedaEquivFst_eq, yonedaEquiv_naturality]
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]

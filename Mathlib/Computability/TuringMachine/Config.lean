@@ -545,7 +545,7 @@ theorem stepNormal_then (c) (k k' : Cont) (v) :
   induction c generalizing k v with simp only [stepNormal, *]
   | cons c c' ih _ => rw [← ih, Cont.then]
   | comp c c' _ ih' => rw [← ih', Cont.then]
-  | case => cases v.headI <;> simp [Nat.rec_zero]
+  | case => cases v.headI <;> simp
   | fix c ih => rw [← ih, Cont.then]
   | _ => simp [Cfg.then]
 

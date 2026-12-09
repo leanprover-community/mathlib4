@@ -229,7 +229,7 @@ theorem replicate_right_inj {a b : α} {n : ℕ} (hn : n ≠ 0) :
 theorem replicate_right_inj' {a b : α} : ∀ {n},
     replicate n a = replicate n b ↔ n = 0 ∨ a = b
   | 0 => by simp
-  | n + 1 => (replicate_right_inj n.succ_ne_zero).trans <| by simp [false_or]
+  | n + 1 => (replicate_right_inj n.succ_ne_zero).trans <| by simp
 
 theorem replicate_left_injective (a : α) : Injective (replicate · a) :=
   LeftInverse.injective (length_replicate (n := ·))
@@ -264,7 +264,7 @@ theorem bind_eq_flatMap {α β} (f : α → List β) (l : List α) : l >>= f = l
 /-! ### reverse -/
 
 theorem reverse_cons' (a : α) (l : List α) : reverse (a :: l) = concat (reverse l) a := by
-  simp [reverse_cons, concat_eq_append]
+  simp
 
 theorem reverse_concat' (l : List α) (a : α) : (l ++ [a]).reverse = a :: l.reverse := by
   rw [reverse_append]; rfl
@@ -288,7 +288,7 @@ theorem concat_eq_reverse_cons (a : α) (l : List α) : concat l a = reverse (a 
 
 theorem map_reverseAux (f : α → β) (l₁ l₂ : List α) :
     map f (reverseAux l₁ l₂) = reverseAux (map f l₁) (map f l₂) := by
-  simp [reverseAux_eq, map_append, map_reverse]
+  simp
 
 -- TODO: Rename `List.reverse_perm` to `List.reverse_perm_self`
 @[simp] lemma reverse_perm' : l₁.reverse ~ l₂ ↔ l₁ ~ l₂ where
@@ -818,12 +818,12 @@ theorem foldr_ext (f g : α → β → β) (b : β) {l : List α} (H : ∀ a ∈
 theorem foldl_concat
     (f : β → α → β) (b : β) (x : α) (xs : List α) :
     List.foldl f b (xs ++ [x]) = f (List.foldl f b xs) x := by
-  simp [List.foldl_append, List.foldl]
+  simp [List.foldl]
 
 theorem foldr_concat
     (f : α → β → β) (b : β) (x : α) (xs : List α) :
     List.foldr f b (xs ++ [x]) = (List.foldr f (f x b) xs) := by
-  simp [List.foldr_append, List.foldr]
+  simp [List.foldr]
 
 theorem foldl_fixed' {f : α → β → α} {a : α} (hf : ∀ b, f a b = a) : ∀ l : List β, foldl f a l = a
   | [] => rfl
@@ -1036,7 +1036,7 @@ theorem map_erase [BEq β] [LawfulBEq β] {f : α → β} (finj : Injective f) {
 
 theorem map_foldl_erase [BEq β] [LawfulBEq β] {f : α → β} (finj : Injective f) {l₁ l₂ : List α} :
     map f (foldl List.erase l₁ l₂) = foldl (fun l a => l.erase (f a)) (map f l₁) l₂ := by
-  induction l₂ generalizing l₁ <;> [rfl; simp [foldl_cons, map_erase finj, *]]
+  induction l₂ generalizing l₁ <;> [rfl; simp [map_erase finj, *]]
 
 theorem erase_getElem [BEq ι] [LawfulBEq ι] {l : List ι} {i : ℕ} (hi : i < l.length) :
     Perm (l.erase l[i]) (l.eraseIdx i) := by

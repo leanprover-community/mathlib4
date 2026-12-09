@@ -334,7 +334,7 @@ private theorem exists_dual_of_fixedReduce_ne_smul
       ← mul_smul, mul_inv_cancel₀ hfu]
   rw [← hspan, ← le_ker_iff_map] at hf
   refine ⟨f, v, ?_, hf,
-    by simp [_root_.map_smul, smul_eq_mul, v_def, inv_mul_cancel₀ hfu]⟩
+    by simp [v_def, inv_mul_cancel₀ hfu]⟩
   rw [← LinearIndependent.pair_smul_smul_iff (Ne.isUnit hfu).inv (Ne.isUnit hfu).inv] at hu
   simpa only [← LinearMap.map_smul, ← LinearEquiv.map_smul, ← v_def] using hu
 

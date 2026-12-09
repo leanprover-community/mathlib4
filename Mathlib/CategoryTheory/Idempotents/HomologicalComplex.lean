@@ -148,7 +148,7 @@ def unitIso : 𝟭 (Karoubi (HomologicalComplex C c)) ≅ functor ⋙ inverse wh
           comm := by
             ext n
             dsimp
-            simp [HomologicalComplex.p_idem] }
+            simp }
       naturality := fun P Q φ => by
         ext
         dsimp
@@ -160,23 +160,23 @@ def unitIso : 𝟭 (Karoubi (HomologicalComplex C c)) ≅ functor ⋙ inverse wh
             { f := fun n => P.p.f n
               comm' := fun i j _ => by
                 dsimp
-                simp [HomologicalComplex.Hom.comm, assoc, HomologicalComplex.p_idem] }
+                simp }
           comm := by
             ext n
             dsimp
-            simp [HomologicalComplex.p_idem] }
+            simp }
       naturality := fun P Q φ => by
         ext
         dsimp
-        simp [HomologicalComplex.comp_p_d, HomologicalComplex.p_comp_d] }
+        simp }
   hom_inv_id := by
     ext
     dsimp
-    simp [HomologicalComplex.p_idem]
+    simp
   inv_hom_id := by
     ext
     dsimp
-    simp [HomologicalComplex.p_idem]
+    simp
 
 end KaroubiHomologicalComplexEquivalence
 

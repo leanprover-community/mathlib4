@@ -162,7 +162,7 @@ instance : Coe (A →A[R] B) (A →ₐ[R] B) where coe := toAlgHom
 
 @[simp, norm_cast]
 theorem coe_inj {f g : A →A[R] B} : (f : A →ₐ[R] B) = g ↔ f = g := by
-  cases f; cases g; simp [mk.injEq]
+  cases f; cases g; simp
 
 theorem coe_mk (f : A →ₐ[R] B) (h) : (mk f h : A →ₐ[R] B) = f := rfl
 

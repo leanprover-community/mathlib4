@@ -333,7 +333,7 @@ variable {E}
 @[to_additive]
 theorem NormedGroup.tendsto_nhds_one {f : α → E} {l : Filter α} :
     Tendsto f l (𝓝 1) ↔ ∀ ε > 0, ∀ᶠ x in l, ‖f x‖ < ε :=
-  Metric.tendsto_nhds.trans <| by simp [dist_one_right]
+  Metric.tendsto_nhds.trans <| by simp
 
 @[to_additive]
 theorem NormedGroup.tendsto_nhds_nhds {f : E → F} {x : E} {y : F} :

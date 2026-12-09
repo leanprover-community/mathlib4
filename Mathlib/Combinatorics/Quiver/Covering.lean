@@ -236,7 +236,7 @@ theorem Prefunctor.pathStar_surjective (hφ : ∀ u, Surjective (φ.star u)) (u 
   induction p with
   | nil =>
     use ⟨u, Path.nil⟩
-    simp [Prefunctor.mapPath_nil]
+    simp
   | cons p' ev ih =>
     obtain ⟨⟨u', q'⟩, h⟩ := ih
     simp only at h
@@ -248,7 +248,7 @@ theorem Prefunctor.pathStar_surjective (hφ : ∀ u, Surjective (φ.star u)) (u 
     simp only [heq_eq_eq] at k
     subst k
     use ⟨_, q'.cons eu⟩
-    simp [Prefunctor.mapPath_cons]
+    simp
 
 theorem Prefunctor.pathStar_bijective (hφ : ∀ u, Bijective (φ.star u)) (u : U) :
     Bijective (φ.pathStar u) :=

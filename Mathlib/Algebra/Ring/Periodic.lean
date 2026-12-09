@@ -50,7 +50,7 @@ protected theorem Periodic.comp [Add α] (h : Periodic f c) (g : β → γ) : Pe
 
 theorem Periodic.comp_addHom [Add α] [Add γ] (h : Periodic f c) (g : AddHom γ α) (g_inv : α → γ)
     (hg : RightInverse g_inv g) : Periodic (f ∘ g) (g_inv c) := fun x => by
-  simp [hg c, h (g x), map_add, comp_apply]
+  simp [hg c, h (g x)]
 
 @[to_additive]
 protected theorem Periodic.mul [Add α] [Mul β] (hf : Periodic f c) (hg : Periodic g c) :
@@ -292,7 +292,7 @@ theorem Antiperiodic.int_odd_mul_antiperiodic [NonAssocRing α] [InvolutiveNeg �
   rw [← add_assoc, h, h.int_even_mul_periodic]
 
 theorem Antiperiodic.sub_eq [AddGroup α] [InvolutiveNeg β] (h : Antiperiodic f c) (x : α) :
-    f (x - c) = -f x := by simp [← neg_eq_iff_eq_neg, ← h (x - c), sub_add_cancel]
+    f (x - c) = -f x := by simp [← neg_eq_iff_eq_neg, ← h (x - c)]
 
 theorem Antiperiodic.sub_eq' [SubtractionCommMonoid α] [Neg β] (h : Antiperiodic f c) :
     f (c - x) = -f (-x) := by simpa only [sub_eq_neg_add] using h (-x)

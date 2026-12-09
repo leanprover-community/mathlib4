@@ -162,11 +162,11 @@ instance instCommMonoid : CommMonoid (PerfectClosure K p) :=
     one_mul := fun e =>
       Quot.inductionOn e fun ⟨n, x⟩ =>
         congr(Quot.mk _ $(by
-          simp [iterate_map_one, iterate_zero_apply, one_mul, zero_add]))
+          simp [iterate_zero_apply]))
     mul_one := fun e =>
       Quot.inductionOn e fun ⟨n, x⟩ =>
         congr(Quot.mk _ $(by
-          simp [iterate_map_one, iterate_zero_apply, mul_one, add_zero]))
+          simp [iterate_zero_apply]))
     mul_comm := fun e f =>
       Quot.inductionOn e fun ⟨m, x⟩ =>
         Quot.inductionOn f fun ⟨n, y⟩ =>
@@ -252,7 +252,7 @@ theorem R.sound (m n : ℕ) (x y : K) (H : (frobenius K p)^[m] x = y) :
     mk K p (n, x) = mk K p (m + n, y) := by
   subst H
   induction m with
-  | zero => simp [zero_add, iterate_zero_apply]
+  | zero => simp [iterate_zero_apply]
   | succ m ih =>
     rw [ih, Nat.succ_add, iterate_succ']
     apply Quot.sound
@@ -266,19 +266,19 @@ instance instAddCommGroup : AddCommGroup (PerfectClosure K p) :=
         Quot.inductionOn f fun ⟨n, y⟩ =>
           Quot.inductionOn g fun ⟨s, z⟩ => by
             apply congr_arg (Quot.mk _)
-            simp [iterate_map_add, ← iterate_add_apply, add_assoc, add_comm s _]
+            simp [← iterate_add_apply, add_assoc, add_comm s _]
     zero_add := fun e =>
       Quot.inductionOn e fun ⟨n, x⟩ =>
         congr(Quot.mk _ $(by
-          simp [iterate_map_zero, iterate_zero_apply, zero_add]))
+          simp [iterate_zero_apply]))
     add_zero := fun e =>
       Quot.inductionOn e fun ⟨n, x⟩ =>
         congr(Quot.mk _ $(by
-          simp [iterate_map_zero, iterate_zero_apply, add_zero]))
+          simp [iterate_zero_apply]))
     sub_eq_add_neg := fun _ _ => rfl
     neg_add_cancel := fun e =>
       Quot.inductionOn e fun ⟨n, x⟩ => by
-        simp [quot_mk_eq_mk, neg_mk, mk_add_mk, iterate_map_neg, neg_add_cancel, mk_zero_right]
+        simp
     add_comm := fun e f =>
       Quot.inductionOn e fun ⟨m, x⟩ =>
         Quot.inductionOn f fun ⟨n, y⟩ => congr(Quot.mk _ $(by simp [add_comm]))
@@ -291,11 +291,11 @@ instance instCommRing : CommRing (PerfectClosure K p) :=
     zero_mul := fun a => by
       refine Quot.inductionOn a fun ⟨m, x⟩ => ?_
       rw [zero_def, quot_mk_eq_mk, mk_mul_mk]
-      simp [zero_add, iterate_zero, id_eq, iterate_map_zero, zero_mul, mk_zero_right]
+      simp [zero_mul]
     mul_zero := fun a => by
       refine Quot.inductionOn a fun ⟨m, x⟩ => ?_
       rw [zero_def, quot_mk_eq_mk, mk_mul_mk]
-      simp [iterate_zero, id_eq, iterate_map_zero, mul_zero, mk_zero_right]
+      simp [mul_zero]
     left_distrib := fun e f g =>
       Quot.inductionOn e fun ⟨m, x⟩ =>
         Quot.inductionOn f fun ⟨n, y⟩ =>

@@ -71,7 +71,7 @@ variable [NoZeroDivisors R] [CharZero R] {a : R}
 
 @[simp]
 theorem add_self_eq_zero {a : R} : a + a = 0 ↔ a = 0 := by
-  simp [(two_mul a).symm, mul_eq_zero, false_or]
+  simp [(two_mul a).symm]
 
 end NonAssocSemiring
 

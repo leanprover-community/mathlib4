@@ -124,7 +124,7 @@ noncomputable def hilbertPoly (p : F[X]) : (d : ℕ) → F[X]
 lemma hilbertPoly_zero_left (d : ℕ) : hilbertPoly (0 : F[X]) d = 0 := by
   delta hilbertPoly; induction d with
   | zero => simp
-  | succ d _ => simp [zero_smul, Finset.sum_const_zero]
+  | succ d _ => simp
 
 lemma hilbertPoly_zero_right (p : F[X]) : hilbertPoly p 0 = 0 := rfl
 
@@ -139,7 +139,7 @@ lemma hilbertPoly_add_left (p q : F[X]) (d : ℕ) :
     hilbertPoly (p + q) d = hilbertPoly p d + hilbertPoly q d := by
   delta hilbertPoly
   induction d with
-  | zero => simp [add_zero]
+  | zero => simp
   | succ d _ =>
       simp only
       rw [← sum_def _ fun _ r => r • _]
@@ -232,7 +232,7 @@ lemma hilbertPoly_mul_one_sub_succ (p : F[X]) (d : ℕ) :
     hilbertPoly (p * (1 - X)) (d + 1) = hilbertPoly p d := by
   apply eq_hilbertPoly_of_forall_coeff_eq_eval (p * (1 - X)).natDegree
   intro n hn
-  have heq : 1 - PowerSeries.X = ((1 - X : F[X]) : F⟦X⟧) := by simp [coe_sub, coe_one, coe_X]
+  have heq : 1 - PowerSeries.X = ((1 - X : F[X]) : F⟦X⟧) := by simp
   rw [← one_sub_pow_mul_invOneSubPow_val_add_eq_invOneSubPow_val F d 1, pow_one, ← mul_assoc, heq,
     ← coe_mul, coeff_mul_invOneSubPow_eq_hilbertPoly_eval (d + 1) hn]
 
@@ -268,7 +268,7 @@ theorem natDegree_hilbertPoly_of_ne_zero_of_rootMultiplicity_lt
   · apply natDegree_sum_le_of_forall_le _ _ <| fun _ _ => ?_
     apply le_trans (natDegree_smul_le _ _)
     rw [natDegree_preHilbertPoly]
-  · have : (fun (x : ℕ) (a : F) => a) = fun x a => a * 1 ^ x := by simp [one_pow, mul_one]
+  · have : (fun (x : ℕ) (a : F) => a) = fun x a => a * 1 ^ x := by simp
     simp only [finsetSum_coeff, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul,
       coeff_preHilbertPoly_self, ← Finset.sum_mul, ← sum_def _ (fun _ a => a), this, ← eval_eq_sum,
       eval_mul, eval_pow, eval_neg, eval_one, _root_.mul_eq_zero, pow_eq_zero_iff', neg_eq_zero,

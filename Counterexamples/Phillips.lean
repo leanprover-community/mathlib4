@@ -206,7 +206,7 @@ theorem empty (f : BoundedAdditiveMeasure α) : f ∅ = 0 := by
 instance : Neg (BoundedAdditiveMeasure α) :=
   ⟨fun f =>
     { toFun := fun s => -f s
-      additive' := fun s t hst => by simp [f.additive s t hst, add_comm, neg_add_rev]
+      additive' := fun s t hst => by simp [f.additive s t hst, add_comm]
       exists_bound := ⟨f.C, fun s => by simp [f.abs_le_bound]⟩ }⟩
 
 @[simp]
@@ -530,7 +530,7 @@ theorem comp_ae_eq_const (Hcont : #ℝ = ℵ₁) (φ : (DiscreteCopy ℝ →ᵇ 
   apply ae_restrict_of_ae
   refine measure_mono_null ?_ ((countable_ne Hcont φ).measure_zero _)
   intro x
-  simp [imp_self, mem_ofPred_eq, mem_compl_iff]
+  simp
 
 theorem integrable_comp (Hcont : #ℝ = ℵ₁) (φ : (DiscreteCopy ℝ →ᵇ ℝ) →L[ℝ] ℝ) :
     IntegrableOn (fun x => φ (f Hcont x)) (Icc 0 1) := by

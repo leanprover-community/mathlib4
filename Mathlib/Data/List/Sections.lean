@@ -32,9 +32,9 @@ theorem mem_sections {L : List (List α)} {f} : f ∈ sections L ↔ Forall₂ (
       exact Forall₂.nil
     simp only [sections, mem_flatMap, mem_map] at h
     rcases h with ⟨_, _, _, _, rfl⟩
-    simp [*, forall₂_cons]
+    simp [*]
   · induction h with
-    | nil => simp [sections]
+    | nil => simp
     | @cons a l f L al fL fs =>
       simp only [sections, mem_flatMap, mem_map]
       exact ⟨f, fs, a, al, rfl⟩

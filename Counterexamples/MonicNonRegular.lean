@@ -92,7 +92,7 @@ theorem monic_X_add_two : Monic (X + C 2 : N₃[X]) := by
   unfold Monic leadingCoeff
   nontriviality
   rw [natDegree_X_add_C 2]
-  simp [coeff_X_one, add_zero]
+  simp
 
 theorem not_isLeftRegular_X_add_two : ¬ IsLeftRegular (X + C 2 : N₃[X]) := by
   intro h

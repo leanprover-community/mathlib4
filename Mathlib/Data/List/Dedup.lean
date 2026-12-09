@@ -121,7 +121,7 @@ theorem dedup_eq_nil (l : List α) : l.dedup = [] ↔ l = [] := by
   | nil => exact Iff.rfl
   | cons a l hl =>
     by_cases h : a ∈ l
-    · simp [List.dedup_cons_of_mem h, hl, List.ne_nil_of_mem h, reduceCtorEq]
+    · simp [List.dedup_cons_of_mem h, hl, List.ne_nil_of_mem h]
     · simp [List.dedup_cons_of_notMem h, List.cons_ne_nil]
 
 protected theorem Nodup.dedup {l : List α} (h : l.Nodup) : l.dedup = l :=

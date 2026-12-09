@@ -704,7 +704,7 @@ between `Fin (d + 1)` and the corresponding subset of `Fin (n + 1)` of cardinali
       apply h
       obtain h'' | h'' := (monotone_apply x.val h'.le).lt_or_eq
       · assumption
-      · simp [this h'', lt_self_iff_false] at h'
+      · simp [this h''] at h'
     · intro h
       exact monotone_apply _ h
 

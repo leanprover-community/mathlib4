@@ -203,7 +203,7 @@ theorem map_lt_map_iff (f : F) {a b : α} : f a < f b ↔ a < b :=
 @[to_dual (attr := simp) lt_map_inv_iff]
 theorem map_inv_lt_iff (f : F) {a : α} {b : β} : EquivLike.inv f b < a ↔ b < f a := by
   rw [← map_lt_map_iff f]
-  simp [EquivLike.apply_inv_apply]
+  simp
 
 @[to_dual self]
 theorem map_inv_lt_map_inv_iff (f : F) {a b : β} :

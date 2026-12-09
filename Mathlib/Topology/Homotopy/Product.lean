@@ -84,8 +84,8 @@ variable {α β : Type*} [TopologicalSpace α] [TopologicalSpace β] {A : Type*}
 def Homotopy.prod (F : Homotopy f₀ f₁) (G : Homotopy g₀ g₁) :
     Homotopy (ContinuousMap.prodMk f₀ g₀) (ContinuousMap.prodMk f₁ g₁) where
   toFun t := (F t, G t)
-  map_zero_left x := by simp [prod_eval, Homotopy.apply_zero]
-  map_one_left x := by simp [prod_eval, Homotopy.apply_one]
+  map_zero_left x := by simp
+  map_one_left x := by simp
 
 /-- The relative product of homotopies `F` and `G`,
   where `F` takes `f₀` to `f₁` and `G` takes `g₀` to `g₁` -/

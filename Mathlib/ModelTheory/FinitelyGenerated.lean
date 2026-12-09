@@ -99,7 +99,7 @@ theorem FG.of_map_embedding {N : Type*} [L.Structure N] (f : M ↪[L] N) {s : L.
 
 set_option backward.isDefEq.respectTransparency false in
 theorem FG.of_finite {s : L.Substructure M} [h : Finite s] : s.FG :=
-  ⟨Set.Finite.toFinset h, by simp [Finite.coe_toFinset, closure_eq]⟩
+  ⟨Set.Finite.toFinset h, by simp⟩
 
 theorem FG.finite [L.IsRelational] {S : L.Substructure M} (h : S.FG) : Finite S := by
   obtain ⟨s, rfl⟩ := h

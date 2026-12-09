@@ -660,7 +660,7 @@ theorem cos_neg : cos (-x) = cos x := by simp [cos]
 
 @[simp]
 theorem cos_abs : cos |x| = cos x := by
-  cases le_total x 0 <;> simp [*, abs_of_nonneg, abs_of_nonpos, cos_neg]
+  cases le_total x 0 <;> simp [*, abs_of_nonneg, abs_of_nonpos]
 
 nonrec theorem cos_add : cos (x + y) = cos x * cos y - sin x * sin y :=
   ofReal_injective <| by simp [cos_add]

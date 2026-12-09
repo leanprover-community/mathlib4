@@ -89,7 +89,7 @@ theorem inner_map_self_eq_zero (T : V →ₗ[ℂ] V) : (∀ x : V, ⟪T x, x⟫_
     simp only [hT]
     simp
   · rintro rfl x
-    simp [LinearMap.zero_apply, inner_zero_left]
+    simp
 
 /--
 Two linear maps `S` and `T` are equal, if and only if the identity `⟪S x, x⟫_ℂ = ⟪T x, x⟫_ℂ` holds
@@ -162,7 +162,7 @@ in `InnerProductSpace.Dual` is a version of this given as a linear isometry (res
 isometric equivalence). -/
 def innerSL : E →L⋆[𝕜] E →L[𝕜] 𝕜 :=
   LinearMap.mkContinuous₂ (innerₛₗ 𝕜) 1 fun x y => by
-    simp [norm_inner_le_norm, one_mul, innerₛₗ_apply_apply]
+    simp [norm_inner_le_norm]
 
 @[simp]
 theorem coe_innerSL_apply (v : E) : ⇑(innerSL 𝕜 v) = fun w => ⟪v, w⟫ :=

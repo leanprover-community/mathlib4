@@ -348,7 +348,7 @@ theorem rpow_pos {p : ℝ} {x : ℝ≥0} (hx_pos : 0 < x) : 0 < x ^ p := by
     exact rpow_lt_rpow hx_pos hp_pos
   rcases lt_trichotomy (0 : ℝ) p with (hp_pos | rfl | hp_neg)
   · exact rpow_pos_of_nonneg hp_pos
-  · simp [zero_lt_one, rpow_zero]
+  · simp
   · rw [← neg_neg p, rpow_neg, inv_pos]
     exact rpow_pos_of_nonneg (neg_pos.mpr hp_neg)
 
@@ -453,7 +453,7 @@ theorem strictMono_rpow_of_pos {z : ℝ} (h : 0 < z) : StrictMono fun x : ℝ≥
   fun x y hxy => by simp [NNReal.rpow_lt_rpow hxy h]
 
 theorem monotone_rpow_of_nonneg {z : ℝ} (h : 0 ≤ z) : Monotone fun x : ℝ≥0 => x ^ z :=
-  h.eq_or_lt.elim (fun h0 => h0 ▸ by simp [rpow_zero, monotone_const]) fun h0 =>
+  h.eq_or_lt.elim (fun h0 => h0 ▸ by simp [monotone_const]) fun h0 =>
     (strictMono_rpow_of_pos h0).monotone
 
 /-- Bundles `fun x : ℝ≥0 => x ^ y` into an order isomorphism when `y : ℝ` is positive,
@@ -760,7 +760,7 @@ theorem prod_rpow_of_nonneg {ι} {s : Finset ι} {f : ι → ℝ≥0∞} {r : �
   | insert _ _ hi ih => simp_rw [prod_insert hi, ih, ← mul_rpow_of_nonneg _ _ hr]
 
 theorem inv_rpow (x : ℝ≥0∞) (y : ℝ) : x⁻¹ ^ y = (x ^ y)⁻¹ := by
-  rcases eq_or_ne y 0 with (rfl | hy); · simp [rpow_zero, inv_one]
+  rcases eq_or_ne y 0 with (rfl | hy); · simp
   replace hy := hy.lt_or_gt
   rcases eq_or_ne x 0 with (rfl | h0); · cases hy <;> simp [*]
   rcases eq_or_ne x ⊤ with (rfl | h_top); · cases hy <;> simp [*]
@@ -775,12 +775,12 @@ theorem strictMono_rpow_of_pos {z : ℝ} (h : 0 < z) : StrictMono fun x : ℝ≥
   intro x y hxy
   lift x to ℝ≥0 using ne_top_of_lt hxy
   rcases eq_or_ne y ∞ with (rfl | hy)
-  · simp [top_rpow_of_pos h, ← coe_rpow_of_nonneg _ h.le, coe_lt_top]
+  · simp [top_rpow_of_pos h, ← coe_rpow_of_nonneg _ h.le]
   · lift y to ℝ≥0 using hy
-    simp [← coe_rpow_of_nonneg _ h.le, NNReal.rpow_lt_rpow (coe_lt_coe.1 hxy) h, coe_lt_coe]
+    simp [← coe_rpow_of_nonneg _ h.le, NNReal.rpow_lt_rpow (coe_lt_coe.1 hxy) h]
 
 theorem monotone_rpow_of_nonneg {z : ℝ} (h : 0 ≤ z) : Monotone fun x : ℝ≥0∞ => x ^ z :=
-  h.eq_or_lt.elim (fun h0 => h0 ▸ by simp [rpow_zero, monotone_const]) fun h0 =>
+  h.eq_or_lt.elim (fun h0 => h0 ▸ by simp [monotone_const]) fun h0 =>
     (strictMono_rpow_of_pos h0).monotone
 
 /-- Bundles `fun x : ℝ≥0∞ => x ^ y` into an order isomorphism when `y : ℝ` is positive,

@@ -137,7 +137,7 @@ theorem cons_val_succ (x : α) (u : Fin m → α) (i : Fin m) : vecCons x u i.su
 @[simp]
 theorem cons_val_succ' {i : ℕ} (h : i.succ < m.succ) (x : α) (u : Fin m → α) :
     vecCons x u ⟨i.succ, h⟩ = u ⟨i, Nat.lt_of_succ_lt_succ h⟩ := by
-  simp [vecCons, Fin.cons, Fin.cases_succ']
+  simp [vecCons, Fin.cons]
 
 /-- We don't want to always simplify `Fin.cons` to `vecCons`.
 But in cases that we are already mixing the declarations for dependent tuples and non-dependent

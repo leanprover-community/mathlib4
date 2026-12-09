@@ -480,10 +480,10 @@ def arrowCongr (e₁ : A₁ ≃ₐ[R] A₁') (e₂ : A₂ ≃ₐ[R] A₂') : (A�
   invFun f := (e₂.symm.toAlgHom.comp f).comp e₁.toAlgHom
   left_inv f := by
     simp only [AlgHom.comp_assoc, symm_comp]
-    simp [← AlgHom.comp_assoc, symm_comp, AlgHom.id_comp, AlgHom.comp_id]
+    simp [← AlgHom.comp_assoc]
   right_inv f := by
     simp only [AlgHom.comp_assoc, comp_symm]
-    simp [← AlgHom.comp_assoc, comp_symm, AlgHom.id_comp, AlgHom.comp_id]
+    simp [← AlgHom.comp_assoc]
 
 theorem arrowCongr_comp (e₁ : A₁ ≃ₐ[R] A₁') (e₂ : A₂ ≃ₐ[R] A₂')
     (e₃ : A₃ ≃ₐ[R] A₃') (f : A₁ →ₐ[R] A₂) (g : A₂ →ₐ[R] A₃) :
@@ -753,7 +753,7 @@ def autCongr (ϕ : A₁ ≃ₐ[R] A₂) : (A₁ ≃ₐ[R] A₁) ≃* A₂ ≃ₐ
   invFun ψ := ϕ.trans (ψ.trans ϕ.symm)
   map_mul' ψ χ := by
     ext
-    simp [mul_apply, trans_apply, symm_apply_apply]
+    simp
 
 @[simp]
 theorem autCongr_refl : autCongr AlgEquiv.refl = MulEquiv.refl (A₁ ≃ₐ[R] A₁) := rfl

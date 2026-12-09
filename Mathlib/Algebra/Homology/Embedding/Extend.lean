@@ -190,7 +190,7 @@ noncomputable def extendMap : K.extend e ⟶ L.extend e where
         rw [K.extend_d_eq e hi hj, L.extend_d_eq e hi hj,
           extend.mapX_some φ (e.r_eq_some hi),
           extend.mapX_some φ (e.r_eq_some hj)]
-        simp [extendXIso, assoc, Iso.inv_hom_id_assoc, Hom.comm_assoc]
+        simp [extendXIso, assoc]
       · have hj' := e.r_eq_none j' (fun j'' hj'' => hj ⟨j'', hj''⟩)
         dsimp [extend]
         rw [extend.d_none_eq_zero' _ _ _ hj', extend.d_none_eq_zero' _ _ _ hj',

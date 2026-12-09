@@ -450,7 +450,7 @@ theorem isOpen_extChartAt_source (x : M) : IsOpen (extChartAt I x).source :=
   isOpen_extend_source _
 
 theorem mem_extChartAt_source (x : M) : x ∈ (extChartAt I x).source := by
-  simp [mem_chart_source]
+  simp
 
 theorem mem_extChartAt_target (x : M) : extChartAt I x x ∈ (extChartAt I x).target :=
   (extChartAt I x).map_source <| mem_extChartAt_source _
@@ -552,7 +552,7 @@ theorem isOpen_extChartAt_target [I.Boundaryless] (x : M) : IsOpen (extChartAt I
 theorem extChartAt_target_mem_nhds [I.Boundaryless] (x : M) :
     (extChartAt I x).target ∈ 𝓝 (extChartAt I x x) := by
   convert extChartAt_target_mem_nhdsWithin x
-  simp [I.range_eq_univ, nhdsWithin_univ]
+  simp [I.range_eq_univ]
 
 /-- If we're boundaryless, `(extChartAt I x).target` is a neighborhood of any of its points -/
 theorem extChartAt_target_mem_nhds' [I.Boundaryless] {x : M} {y : E}

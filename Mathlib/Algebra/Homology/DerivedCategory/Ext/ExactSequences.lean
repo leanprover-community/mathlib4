@@ -55,7 +55,7 @@ lemma hom_comp_singleFunctor_map_shift [HasDerivedCategory.{w'} C]
     {X Y Z : C} {n : ℕ} (x : Ext X Y n) (f : Y ⟶ Z) :
     x.hom ≫ ((DerivedCategory.singleFunctor C 0).map f)⟦(n : ℤ)⟧' =
       (x.comp (mk₀ f) (add_zero n)).hom := by
-  simp [comp_hom, mk₀_hom, ShiftedHom.comp_mk₀]
+  simp [ShiftedHom.comp_mk₀]
 
 variable {X : C} {S : ShortComplex C} (hS : S.ShortExact)
 
@@ -195,7 +195,7 @@ lemma singleFunctor_map_comp_hom [HasDerivedCategory.{w'} C]
     {X Y Z : C} (f : X ⟶ Y) {n : ℕ} (x : Ext Y Z n) :
     (DerivedCategory.singleFunctor C 0).map f ≫ x.hom =
       ((mk₀ f).comp x (zero_add n)).hom := by
-  simp [comp_hom, mk₀_hom, ShiftedHom.mk₀_comp]
+  simp [ShiftedHom.mk₀_comp]
 
 lemma preadditiveYoneda_homologySequenceδ_singleTriangle_apply
     [HasDerivedCategory.{w'} C] {Y : C} {n₀ : ℕ} (x : Ext S.X₁ Y n₀)

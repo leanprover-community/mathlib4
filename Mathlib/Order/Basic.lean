@@ -396,11 +396,11 @@ lemma min_rec' (p : α → Prop) (ha : p a) (hb : p b) : p (min a b) :=
 
 @[to_dual max_def_lt']
 lemma min_def_lt (a b : α) : min a b = if a < b then a else b := by
-  rw [min_comm, min_def, ← ite_not]; simp [not_le]
+  rw [min_comm, min_def, ← ite_not]; simp
 
 @[to_dual min_def_lt']
 lemma max_def_lt (a b : α) : max a b = if a < b then b else a := by
-  rw [max_comm, max_def, ← ite_not]; simp [not_le]
+  rw [max_comm, max_def, ← ite_not]; simp
 
 end MinMaxRec
 end LinearOrder

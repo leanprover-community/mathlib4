@@ -364,7 +364,7 @@ instance : Category (Split C) where
       f := fun n => Φ₁₂.f n ≫ Φ₂₃.f n
       comm := fun n => by
         dsimp
-        simp [assoc, Split.Hom.comm_assoc, Split.Hom.comm] }
+        simp [Split.Hom.comm_assoc] }
 
 variable {C}
 

@@ -292,7 +292,7 @@ def GradedRing.projZeroRingHom' : A →+* 𝒜 0 :=
 
 @[simp] lemma GradedRing.projZeroRingHom'_apply_coe (a : 𝒜 0) :
     GradedRing.projZeroRingHom' 𝒜 a = a := by
-  ext; simp [coe_projZeroRingHom'_apply, projZeroRingHom_apply, decompose_coe, of_eq_same]
+  ext; simp
 
 /-- The ring homomorphism `GradedRing.projZeroRingHom' 𝒜` is surjective. -/
 lemma GradedRing.projZeroRingHom'_surjective :

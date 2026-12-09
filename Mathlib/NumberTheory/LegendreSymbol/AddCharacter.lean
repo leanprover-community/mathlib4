@@ -92,7 +92,7 @@ lemma not_isPrimitive_mulShift [Finite R] (e : AddChar R R') {r : R}
   simp only [isUnit_iff_mem_nonZeroDivisors_of_finite,
     mem_nonZeroDivisors_iff_right, not_forall] at hr
   rcases hr with ⟨x, h, h'⟩
-  exact ⟨x, h', by simp [mulShift_mulShift, mul_comm r, h, mulShift_zero]⟩
+  exact ⟨x, h', by simp [mulShift_mulShift, mul_comm r, h]⟩
 
 /-- Definition for a primitive additive character on a finite ring `R` into a cyclotomic extension
 of a field `R'`. It records which cyclotomic extension it is, the character, and the
@@ -121,7 +121,7 @@ lemma exists_divisor_of_not_isPrimitive (he : ¬e.IsPrimitive) :
   -- We have `AddChar.mulShift e b = 1`, but `b ≠ 0`.
   obtain ⟨d, hd, u, hu, rfl⟩ := b.eq_unit_mul_divisor
   refine ⟨d, hd, lt_of_le_of_ne (Nat.le_of_dvd (NeZero.pos _) hd) ?_, ?_⟩
-  · exact fun h ↦ by simp [h, mul_zero, ne_eq, not_true_eq_false] at hb_ne
+  · exact fun h ↦ by simp [h, mul_zero] at hb_ne
   · rw [← mulShift_unit_eq_one_iff _ hu, ← hb, mul_comm]
     ext1 y
     rw [mulShift_apply, mulShift_apply, mulShift_apply, mul_assoc]
@@ -137,7 +137,7 @@ section ZModCharDef
 /-- We can define an additive character on `ZMod n` when we have an `n`th root of unity `ζ : C`. -/
 def zmodChar (n : ℕ) [NeZero n] {ζ : C} (hζ : ζ ^ n = 1) : AddChar (ZMod n) C where
   toFun a := ζ ^ a.val
-  map_zero_eq_one' := by simp [ZMod.val_zero, pow_zero]
+  map_zero_eq_one' := by simp
   map_add_eq_mul' x y := by simp [ZMod.val_add, ← pow_eq_pow_mod _ hζ, ← pow_add]
 
 /-- The additive character on `ZMod n` defined using `ζ` sends `a` to `ζ^a`. -/

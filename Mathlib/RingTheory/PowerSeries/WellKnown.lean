@@ -163,7 +163,7 @@ theorem invOneSubPow_inv_eq_one_sub_pow :
 
 theorem invOneSubPow_inv_zero_eq_one : (invOneSubPow S 0).inv = 1 := by
   delta invOneSubPow
-  simp [Units.inv_eq_val_inv, inv_one, Units.val_one]
+  simp
 
 theorem mk_add_choose_mul_one_sub_pow_eq_one :
     (mk fun n ↦ Nat.choose (d + n) d : S⟦X⟧) * ((1 - X) ^ (d + 1)) = 1 :=

@@ -159,7 +159,7 @@ theorem trans_symm (α : X ≅ Y) (β : Y ≅ Z) : (α ≪≫ β).symm = β.symm
 @[simp, grind _=_]
 theorem trans_assoc {Z' : C} (α : X ≅ Y) (β : Y ≅ Z) (γ : Z ≅ Z') :
     (α ≪≫ β) ≪≫ γ = α ≪≫ β ≪≫ γ := by
-  ext; simp [trans_hom, Category.assoc]
+  ext; simp
 
 @[simp]
 theorem refl_trans (α : X ≅ Y) : Iso.refl X ≪≫ α = α := by ext; apply Category.id_comp
@@ -264,7 +264,7 @@ end IsIso
 
 @[to_dual isIso_inv]
 instance Iso.isIso_hom (e : X ≅ Y) : IsIso e.hom :=
-  ⟨e.inv, by simp [hom_inv_id], by simp⟩
+  ⟨e.inv, by simp, by simp⟩
 
 open IsIso
 

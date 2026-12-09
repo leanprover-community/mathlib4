@@ -99,9 +99,9 @@ theorem d_squared (n : ℕ) : objD X (n + 1) ≫ objD X n = 0 := by
     simp_rw [S, Finset.compl_filter, Finset.mem_filter_univ, not_le] at hij'
     refine ⟨(j'.pred <| ?_, Fin.castSucc i'), ?_, ?_⟩
     · rintro rfl
-      simp [not_lt_zero] at hij'
+      simp at hij'
     · simpa [S] using! Nat.le_sub_one_of_lt hij'
-    · simp [φ, Fin.succ_pred]
+    · simp [φ]
   · -- identification of corresponding terms in both sums
     rintro ⟨i, j⟩ hij
     dsimp

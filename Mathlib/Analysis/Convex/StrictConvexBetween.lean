@@ -145,9 +145,9 @@ noncomputable def affineIsometryOfStrictConvexSpace (hi : Isometry f) : PF →�
       (fun x y => by
         apply eq_midpoint_of_dist_eq_half
         · rw [hi.dist_eq, hi.dist_eq]
-          simp [dist_left_midpoint, div_eq_inv_mul]
+          simp [div_eq_inv_mul]
         · rw [hi.dist_eq, hi.dist_eq]
-          simp [dist_midpoint_right, div_eq_inv_mul])
+          simp [div_eq_inv_mul])
       hi.continuous with
     norm_map := fun x => by simp [AffineMap.ofMapMidpoint, ← dist_eq_norm_vsub E, hi.dist_eq] }
 

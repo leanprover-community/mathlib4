@@ -112,7 +112,7 @@ attribute [local instance] SMulCommClass.symm
 def flip (f : M →ₛₗ[ρ₁₂] N →ₛₗ[σ₁₂] P) : N →ₛₗ[σ₁₂] M →ₛₗ[ρ₁₂] P :=
   mk₂'ₛₗ σ₁₂ ρ₁₂ (fun n m => f m n) (fun _ _ m => (f m).map_add _ _)
     (fun _ _ m => (f m).map_smulₛₗ _ _)
-    (fun n m₁ m₂ => by simp [map_add, LinearMap.add_apply])
+    (fun n m₁ m₂ => by simp)
     -- Note: https://github.com/leanprover-community/mathlib4/pull/8386 changed `map_smulₛₗ` into `map_smulₛₗ _`.
     -- It looks like we now run out of assignable metavariables.
     (fun c n m => by simp)

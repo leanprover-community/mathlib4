@@ -293,7 +293,7 @@ def IsCoveringMap :=
 variable {f}
 
 theorem isCoveringMap_iff_isCoveringMapOn_univ : IsCoveringMap f ↔ IsCoveringMapOn f .univ := by
-  simp [IsCoveringMap, IsCoveringMapOn, Set.mem_univ]
+  simp [IsCoveringMap, IsCoveringMapOn]
 
 protected theorem IsCoveringMap.isCoveringMapOn (hf : IsCoveringMap f) : IsCoveringMapOn f .univ :=
   isCoveringMap_iff_isCoveringMapOn_univ.mp hf

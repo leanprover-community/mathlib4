@@ -27,7 +27,7 @@ lemma exists_long_peano_curve :
   let g' : C(cantorSet, I × I) :=
     ⟨g ∘ cantorSetHomeomorphNatToBool, Continuous.comp hg1 (Homeomorph.continuous _)⟩
   have hg' : Function.Surjective g' := by
-    simp [ContinuousMap.coe_mk, EquivLike.surjective_comp, g', hg2]
+    simp [g', hg2]
   -- Extend it to whole `ℝ`
   obtain ⟨f, hf⟩ := ContinuousMap.exists_restrict_eq isClosed_cantorSet g'
   use f

@@ -548,14 +548,14 @@ theorem isUniversalColimit_extendCofan {n : ℕ} (f : Fin (n + 1) → C)
       Fin.cases_succ, Functor.const_map_app] using! congr_app e ⟨j.succ⟩
   · ext j
     dsimp
-    simp [limit.lift_π, PullbackCone.mk_pt, PullbackCone.mk_π_app, Cofan.inj]
+    simp [Cofan.inj]
   · intro j
     simp only [Functor.const_obj_obj, Discrete.functor_obj,
       Cofan.mk_pt, Cofan.mk_ι_app, Discrete.natTrans_app]
     refine IsPullback.of_right ?_ ?_ (IsPullback.of_hasPullback (BinaryCofan.inr c₂) i).flip
     · simp only [limit.lift_π, PullbackCone.mk_pt, PullbackCone.mk_π_app]
       exact H _
-    · simp [limit.lift_π, PullbackCone.mk_pt, PullbackCone.mk_π_app, Cofan.inj]
+    · simp [Cofan.inj]
   obtain ⟨H₁⟩ := t₁'
   have t₂' := @t₂ (pair (F.obj ⟨0⟩) (pullback c₂.inr i))
     (BinaryCofan.mk (c.ι.app ⟨0⟩) (pullback.snd _ _)) (mapPair (α.app _) (pullback.fst _ _)) i ?_
@@ -581,8 +581,8 @@ theorem isUniversalColimit_extendCofan {n : ℕ} (f : Fin (n + 1) → C)
   simp only [limit.lift_π, PullbackCone.mk_pt,
     PullbackCone.mk_π_app, Category.comp_id]
   induction j using Fin.inductionOn
-  · simp [Fin.cases_zero]
-  · simp [Fin.cases_succ]
+  · simp
+  · simp
 
 theorem isVanKampenColimit_extendCofan {n : ℕ} (f : Fin (n + 1) → C)
     {c₁ : Cofan fun i : Fin n ↦ f i.succ} {c₂ : BinaryCofan (f 0) c₁.pt}
@@ -634,7 +634,7 @@ theorem isVanKampenColimit_extendCofan {n : ℕ} (f : Fin (n + 1) → C)
       intro ⟨j⟩
       simp only [Discrete.functor_obj, Cofan.mk_pt, Cofan.mk_ι_app]
       induction j using Fin.inductionOn
-      · simp [Fin.cases_zero, m₁]
+      · simp [m₁]
       · simp [← m₂, colimit.ι_desc_assoc,
           Cofan.mk_pt, Cofan.mk_ι_app, Fin.cases_succ]
   induction j using Fin.inductionOn with

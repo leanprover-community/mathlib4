@@ -222,7 +222,7 @@ lemma elim'_update {α : Type*} {β : Type*} [DecidableEq α]
 @[simp]
 lemma getD_comp_some (d : α) : (fun x ↦ x.getD d) ∘ some = id := by
   ext
-  simp [Function.comp_apply, getD_some, id_eq]
+  simp
 
 @[simp]
 theorem none_eq_map_iff {x : Option α} {f : α → β} : none = x.map f ↔ x = none := by

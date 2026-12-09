@@ -220,7 +220,7 @@ lemma extMk_eq_zero_iff (f : X ⟶ R.cocomplex.X n) (m : ℕ) (hm : n + 1 = m)
   rw [Cocycle.fromSingleMk_mem_coboundaries_iff _ _ _ _ _ p (by lia),
     R.cochainComplex_d _ _ _ _ rfl rfl]
   exact ⟨fun ⟨g, hg⟩ ↦ ⟨g ≫ (R.cochainComplexXIso p p rfl).hom,
-      by simp [← cancel_mono (R.cochainComplexXIso n n rfl).inv, Category.assoc, hg]⟩,
+      by simp [← cancel_mono (R.cochainComplexXIso n n rfl).inv, hg]⟩,
     fun ⟨g, hg⟩ ↦ ⟨g ≫ (R.cochainComplexXIso p p rfl).inv, by simp [← hg]⟩⟩
 
 lemma extMk_surjective (α : Ext X Y n) (m : ℕ) (hm : n + 1 = m) :

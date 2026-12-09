@@ -1315,7 +1315,7 @@ def coreMonoidalTransport {F G : C ⥤ D} [F.Monoidal] (i : F ≅ G) : G.CoreMon
     congr 1
     slice_lhs 3 4 =>
       rw [← tensorHom_id, tensorHom_comp_tensorHom]
-      simp [Iso.hom_inv_id_app, Category.id_comp, id_tensorHom]
+      simp
     simp only [Category.assoc]
     rw [← whisker_exchange_assoc]
     simp only [tensor_whiskerLeft, Functor.LaxMonoidal.associativity, Category.assoc,

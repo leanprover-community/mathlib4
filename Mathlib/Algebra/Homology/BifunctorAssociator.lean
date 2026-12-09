@@ -699,7 +699,7 @@ lemma d_eq :
           · rw [d₃_eq_zero _ _ _ _ _ _ _ _ _ _ _ _ h₃]
   · rw [mapBifunctor.d₂_eq_zero _ _ _ _ _ _ _ h₁, comp_zero]
     trans 0 + 0
-    · simp [add_zero]
+    · simp
     · congr 1
       · rw [d₂_eq_zero]
         intro h₂

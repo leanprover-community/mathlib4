@@ -920,7 +920,7 @@ def cokernelCoforkBiproductFromSubtype (p : K → Prop) :
         simp only [Category.assoc, Pi.compl_apply, biproduct.ι_fromSubtype_assoc,
           biproduct.ι_toSubtype_assoc, comp_zero, zero_comp]
         rw [dite_eq_right]
-        · simp [zero_comp]
+        · simp
         · exact not_not.mpr k.property)
   isColimit :=
     CokernelCofork.IsColimit.ofπ _ _ (fun {_} g _ => biproduct.fromSubtype f pᶜ ≫ g)

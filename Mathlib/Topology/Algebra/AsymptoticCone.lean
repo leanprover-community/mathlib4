@@ -222,7 +222,7 @@ theorem asymptoticCone_mono {s t : Set P} (h : s ⊆ t) : asymptoticCone k s ⊆
 theorem asymptoticCone_union {s t : Set P} :
     asymptoticCone k (s ∪ t) = asymptoticCone k s ∪ asymptoticCone k t := by
   ext
-  simp [Set.mem_union, mem_asymptoticCone_iff, Filter.frequently_or_distrib]
+  simp [mem_asymptoticCone_iff]
 
 theorem asymptoticCone_biUnion {ι : Type*} {s : Set ι} (hs : s.Finite) (f : ι → Set P) :
     asymptoticCone k (⋃ i ∈ s, f i) = ⋃ i ∈ s, asymptoticCone k (f i) := by

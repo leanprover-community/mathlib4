@@ -64,7 +64,7 @@ theorem tendsto_mul_const_atTop_iff_pos [NeBot l] (h : Tendsto f l atTop) :
 `x ↦ f x * r` tends to infinity if and only if `0 < r`. -/
 lemma tendsto_div_const_atTop_iff_pos [NeBot l] (h : Tendsto f l atTop) :
     Tendsto (fun x ↦ f x / r) l atTop ↔ 0 < r := by
-  simp [div_eq_mul_inv, tendsto_mul_const_atTop_iff_pos h, inv_pos]
+  simp [div_eq_mul_inv, tendsto_mul_const_atTop_iff_pos h]
 
 /-- If `f` tends to infinity along a filter, then `f` multiplied by a positive
 constant (on the left) also tends to infinity. For a version working in `ℕ` or `ℤ`, use
@@ -94,7 +94,7 @@ theorem tendsto_const_mul_pow_atTop_iff :
     Tendsto (fun x => c * x ^ n) atTop atTop ↔ n ≠ 0 ∧ 0 < c := by
   refine ⟨fun h => ⟨?_, ?_⟩, fun h => tendsto_const_mul_pow_atTop h.1 h.2⟩
   · rintro rfl
-    simp [pow_zero, not_tendsto_const_atTop] at h
+    simp [not_tendsto_const_atTop] at h
   · rcases ((h.eventually_gt_atTop 0).and (eventually_ge_atTop 0)).exists with ⟨k, hck, hk⟩
     exact pos_of_mul_pos_left hck (pow_nonneg hk _)
 
@@ -192,7 +192,7 @@ lemma tendsto_div_const_atTop_iff [NeBot l] :
 if and only if `r > 0` and `f` tends to negative infinity or `r < 0` and `f` tends to infinity. -/
 theorem tendsto_const_mul_atBot_iff [NeBot l] :
     Tendsto (fun x => r * f x) l atBot ↔ 0 < r ∧ Tendsto f l atBot ∨ r < 0 ∧ Tendsto f l atTop := by
-  simp [← tendsto_neg_atTop_iff, ← mul_neg, tendsto_const_mul_atTop_iff, neg_neg]
+  simp [← tendsto_neg_atTop_iff, ← mul_neg, tendsto_const_mul_atTop_iff]
 
 /-- The function `fun x ↦ f x * r` tends to negative infinity along a nontrivial filter
 if and only if `r > 0` and `f` tends to negative infinity or `r < 0` and `f` tends to infinity. -/

@@ -43,7 +43,7 @@ theorem iteratedFDerivWithin_succ_const (n : ℕ) (c : F) :
     simp [iteratedFDerivWithin_succ_eq_comp_left, iteratedFDerivWithin_zero_eq_comp, comp_def]
   | succ n IH =>
     rw [iteratedFDerivWithin_succ_eq_comp_left, IH]
-    simp [Pi.zero_def, comp_def, fderivWithin_fun_const, map_zero]
+    simp [Pi.zero_def, comp_def]
 
 @[simp]
 theorem iteratedFDerivWithin_zero {i : ℕ} :
@@ -71,7 +71,7 @@ theorem ftaylorSeriesWithin_fun_zero :
 @[simp]
 theorem iteratedFDeriv_zero {n : ℕ} :
     iteratedFDeriv 𝕜 n (0 : E → F) = 0 :=
-  funext fun x ↦ by simp [← iteratedFDerivWithin_univ, iteratedFDerivWithin_zero]
+  funext fun x ↦ by simp [← iteratedFDerivWithin_univ]
 
 @[simp]
 theorem iteratedFDeriv_fun_zero {n : ℕ} :

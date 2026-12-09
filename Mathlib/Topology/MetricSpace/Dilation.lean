@@ -166,7 +166,7 @@ theorem edist_eq [DilationClass F α β] (f : F) (x y : α) :
 theorem nnDist_eq {α β F : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β] [FunLike F α β]
     [DilationClass F α β] (f : F) (x y : α) :
     nnDist (f x) (f y) = ratio f * nnDist x y := by
-  simp [← ENNReal.coe_inj, ENNReal.coe_mul, edist_eq]
+  simp [← ENNReal.coe_inj]
 
 @[deprecated (since := "2026-11-07")] alias nndist_eq := nnDist_eq
 
@@ -282,7 +282,7 @@ protected theorem injective {α : Type*} [EMetricSpace α] [FunLike F α β] [Di
 /-- The identity is a dilation -/
 protected def id (α) [PseudoEMetricSpace α] : α →ᵈ α where
   toFun := id
-  edist_eq' := ⟨1, one_ne_zero, fun x y => by simp [id, ENNReal.coe_one, one_mul]⟩
+  edist_eq' := ⟨1, one_ne_zero, fun x y => by simp [id]⟩
 
 instance : Inhabited (α →ᵈ α) :=
   ⟨Dilation.id α⟩

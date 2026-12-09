@@ -46,14 +46,14 @@ section
 variable [Mul R] [HasDistribNeg R] {a x y : R}
 
 theorem neg_right (h : SemiconjBy a x y) : SemiconjBy a (-x) (-y) := by
-  simp [SemiconjBy, h.eq, neg_mul, mul_neg]
+  simp [SemiconjBy, h.eq]
 
 @[simp]
 theorem neg_right_iff : SemiconjBy a (-x) (-y) ↔ SemiconjBy a x y :=
   ⟨fun h => neg_neg x ▸ neg_neg y ▸ h.neg_right, SemiconjBy.neg_right⟩
 
 theorem neg_left (h : SemiconjBy a x y) : SemiconjBy (-a) x y := by
-  simp [SemiconjBy, h.eq, neg_mul, mul_neg]
+  simp [SemiconjBy, h.eq]
 
 @[simp]
 theorem neg_left_iff : SemiconjBy (-a) x y ↔ SemiconjBy a x y :=

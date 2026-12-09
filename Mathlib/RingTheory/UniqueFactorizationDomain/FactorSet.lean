@@ -93,7 +93,7 @@ theorem FactorSet.prod_eq_zero_iff [IsCancelMulZero α] [Nontrivial α] (p : Fac
     p.prod = 0 ↔ p = ⊤ := by
   unfold FactorSet at p
   induction p  -- TODO: `induction_eliminator` doesn't work with `abbrev`
-  · simp [Associates.prod_top]
+  · simp
   · rw [prod_coe, Multiset.prod_eq_zero_iff, Multiset.mem_map, eq_false WithTop.coe_ne_top,
       iff_false, not_exists]
     exact fun a => not_and_of_not_right _ a.prop.ne_zero
@@ -225,7 +225,7 @@ noncomputable def factors (a : Associates α) : FactorSet α := by
   apply Function.hfunext
   · have : a ~ᵤ 0 ↔ b ~ᵤ 0 := Iff.intro (fun ha0 => hab.symm.trans ha0) fun hb0 => hab.trans hb0
     simp only [associated_zero_iff] at this
-    simp [quotient_mk_eq_mk, this, mk_eq_zero]
+    simp [this]
   exact fun ha hb _ => heq_of_eq congr(some $(factors'_cong hab))
 
 @[simp]
@@ -568,7 +568,7 @@ theorem is_pow_of_dvd_count {a : Associates α}
   rw [factors_mk a0 hz] at hk
   have hk' : ∀ p, p ∈ factors' a0 → k ∣ (factors' a0).count p := by
     rintro p -
-    have pp : p = ⟨p.val, p.property⟩ := by simp [Subtype.coe_eta]
+    have pp : p = ⟨p.val, p.property⟩ := by simp
     rw [pp, ← count_some p.property]
     exact hk p.val p.property
   obtain ⟨u, hu⟩ := Multiset.exists_smul_of_dvd_count _ hk'

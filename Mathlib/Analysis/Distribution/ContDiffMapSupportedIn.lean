@@ -1069,7 +1069,7 @@ where finally
   case hadd | hsmul => intros; simp
   case hsmooth =>
     exact (B.bilinearRestrictScalars ℝ ℝ).isBoundedBilinearMap.contDiff.comp (φ.contDiff.prodMk hg)
-  case hsupp => simp [φ.zero_on_compl hx, map_zero, zero_apply]
+  case hsupp => simp [φ.zero_on_compl hx]
   case hbound =>
     have hcont : Continuous fun x ↦ (Finset.range (k + 1)).sup' Finset.nonempty_range_add_one
         (fun i ↦ ‖iteratedFDeriv ℝ i g x‖) :=

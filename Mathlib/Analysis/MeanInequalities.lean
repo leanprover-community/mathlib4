@@ -331,7 +331,7 @@ theorem geom_mean_lt_arith_mean_weighted_iff_of_pos (w z : ι → ℝ) (hw : ∀
     by_contra! h
     apply le_antisymm this at h
     apply (geom_mean_eq_arith_mean_weighted_iff_of_pos' s w z hw hw' hz).mp at h
-    simp [h j hjs, h k hks, ne_eq, not_true_eq_false] at hzjk
+    simp [h j hjs, h k hks] at hzjk
 
 /-- **AM-GM inequality - strict inequality condition**.
 The condition is that not all elements of `z` with a nonzero weight are equal to each other;

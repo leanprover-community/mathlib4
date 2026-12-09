@@ -261,7 +261,7 @@ theorem left_hom_inv_right [IsIso sq] : sq.left ≫ g.hom ≫ inv sq.right = f.h
 
 @[to_dual none]
 theorem inv_left_hom_right [IsIso sq] : inv sq.left ≫ f.hom ≫ sq.right = g.hom := by
-  simp [w, IsIso.inv_comp_eq]
+  simp
 
 set_option backward.isDefEq.respectTransparency.types false in
 @[to_dual epi_right]

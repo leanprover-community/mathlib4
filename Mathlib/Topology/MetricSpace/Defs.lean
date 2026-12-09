@@ -117,20 +117,20 @@ theorem eq_of_forall_dist_le {x y : γ} (h : ∀ ε > 0, dist x y ≤ ε) : x = 
 
 /-- Deduce the equality of points from the vanishing of the nonnegative distance -/
 theorem eq_of_nnDist_eq_zero {x y : γ} : nnDist x y = 0 → x = y := by
-  simp [NNReal.eq_iff, imp_self, NNReal.coe_zero, dist_eq_zero]
+  simp [NNReal.eq_iff]
 
 @[deprecated (since := "2026-11-07")] alias eq_of_nndist_eq_zero := eq_of_nnDist_eq_zero
 
 /-- Characterize the equality of points as the vanishing of the nonnegative distance -/
 @[simp]
 theorem nnDist_eq_zero {x y : γ} : nnDist x y = 0 ↔ x = y := by
-  simp [NNReal.eq_iff, NNReal.coe_zero, dist_eq_zero]
+  simp [NNReal.eq_iff]
 
 @[deprecated (since := "2026-11-07")] alias nndist_eq_zero := nnDist_eq_zero
 
 @[simp]
 theorem zero_eq_nnDist {x y : γ} : 0 = nnDist x y ↔ x = y := by
-  simp [NNReal.eq_iff, NNReal.coe_zero, zero_eq_dist]
+  simp [NNReal.eq_iff]
 
 @[deprecated (since := "2026-11-07")] alias zero_eq_nndist := zero_eq_nnDist
 

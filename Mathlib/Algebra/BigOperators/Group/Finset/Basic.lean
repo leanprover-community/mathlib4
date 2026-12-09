@@ -599,7 +599,7 @@ open List
 theorem prod_list_map_count [DecidableEq ι] (l : List ι) (f : ι → M) :
     (l.map f).prod = ∏ m ∈ l.toFinset, f m ^ l.count m := by
   induction l with
-  | nil => simp [map_nil, prod_nil, count_nil, pow_zero, prod_const_one]
+  | nil => simp
   | cons a s IH =>
   simp only [List.map, List.prod_cons, toFinset_cons, IH]
   by_cases has : a ∈ s.toFinset

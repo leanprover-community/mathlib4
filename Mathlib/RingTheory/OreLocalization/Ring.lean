@@ -156,7 +156,7 @@ def universalHom : R[S⁻¹] →+* T :=
       have h₃' := Subtype.coe_eq_of_eq_mk h₃
       rw [← Units.val_mul, ← mul_inv_rev, ← fS.map_mul, h₃']
       rw [Units.inv_mul_eq_iff_eq_mul, Units.eq_mul_inv_iff_mul_eq, ← hf, ← hf]
-      simp [map_mul] }
+      simp }
 
 theorem universalHom_apply {r : R} {s : S} :
     universalHom f fS hf (r /ₒ s) = ((fS s)⁻¹ : Units T) * f r :=

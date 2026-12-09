@@ -111,7 +111,7 @@ theorem self_trans_symm (f : X.BirationalMap Y) : f.trans f.symm = refl X := by
 theorem trans_assoc {W : Scheme.{u}} [IrreducibleSpace W]
     (f : X.BirationalMap Y) (g : Y.BirationalMap Z) (h : Z.BirationalMap W) :
     (f.trans g).trans h = f.trans (g.trans h) := by
-  ext; simp [BirationalMap.trans_hom, f.hom.comp_assoc]
+  ext; simp [f.hom.comp_assoc]
 
 noncomputable instance : Group (X.BirationalMap X) where
   one := refl X

@@ -86,7 +86,7 @@ protected abbrev Function.Injective.module [AddCommMonoid M₂] [SMul R M₂] (f
     (hf : Injective f) (smul : ∀ (c : R) (x), f (c • x) = c • f x) : Module R M₂ :=
   { hf.distribMulAction f smul with
     add_smul := fun c₁ c₂ x => hf <| by simp [smul, f.map_add, add_smul]
-    zero_smul := fun x => hf <| by simp [smul, zero_smul, f.map_zero] }
+    zero_smul := fun x => hf <| by simp [smul, f.map_zero] }
 
 /-- Pushforward a `Module` structure along a surjective additive monoid homomorphism.
 See note [reducible non-instances]. -/

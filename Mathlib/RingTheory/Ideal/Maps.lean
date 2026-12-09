@@ -49,7 +49,7 @@ def comap (I : Ideal S) : Ideal R where
   add_mem' {x y} hx hy := by
     simp only [Set.mem_preimage, SetLike.mem_coe, map_add f] at hx hy ⊢
     exact add_mem hx hy
-  zero_mem' := by simp [Set.mem_preimage, map_zero, SetLike.mem_coe]
+  zero_mem' := by simp
   smul_mem' c x hx := by
     simp only [smul_eq_mul, Set.mem_preimage, map_mul, SetLike.mem_coe] at *
     exact mul_mem_left I _ hx
@@ -904,7 +904,7 @@ lemma Module.annihilator_eq_bot {R M} [Ring R] [AddCommGroup M] [Module R M] :
   refine ⟨fun H ↦ ⟨fun {r s} H' ↦ ?_⟩, fun ⟨H⟩ {a} ha ↦ ?_⟩
   · rw [← sub_eq_zero]
     exact H (Module.mem_annihilator (r := r - s).mpr
-      (by simp [sub_smul, H', sub_self, implies_true]))
+      (by simp [sub_smul, H']))
   · exact @H a 0 (by simp [Module.mem_annihilator.mp ha])
 
 theorem Module.annihilator_eq_top_iff : annihilator R M = ⊤ ↔ Subsingleton M :=
@@ -1218,7 +1218,7 @@ def liftOfRightInverse (hf : Function.RightInverse f_inv f) :
   invFun φ := ⟨φ.comp f, fun x hx => mem_ker.mpr <| by simp [mem_ker.mp hx]⟩
   left_inv g := by
     ext
-    simp [comp_apply, liftOfRightInverseAux_comp_apply]
+    simp [comp_apply]
   right_inv φ := by
     ext b
     simp [liftOfRightInverseAux, hf b]

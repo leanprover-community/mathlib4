@@ -75,8 +75,8 @@ variable (ρ : Representation k G V) (σ : Representation k G W)
 -/
 def invariants : Submodule k V where
   carrier := Set.ofPred fun v => ∀ g : G, ρ g v = v
-  zero_mem' g := by simp [map_zero]
-  add_mem' hv hw g := by simp [hv g, hw g, map_add]
+  zero_mem' g := by simp
+  add_mem' hv hw g := by simp [hv g, hw g]
   smul_mem' r v hv g := by simp [hv g]
 
 @[simp]

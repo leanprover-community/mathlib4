@@ -103,7 +103,7 @@ theorem cramer_transpose_row_self (i : n) : Aᵀ.cramer (A i) = Pi.single i A.de
   split_ifs with h
   · -- i = j: this entry should be `A.det`
     subst h
-    simp [updateCol_transpose, det_transpose, updateRow_eq_self]
+    simp [updateCol_transpose]
   · -- i ≠ j: this entry should be 0
     rw [updateCol_transpose, det_transpose]
     apply det_zero_of_row_eq h

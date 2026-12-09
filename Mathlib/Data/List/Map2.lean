@@ -204,7 +204,7 @@ theorem map₂Right_eq_map₂Right' : map₂Right f as bs = (map₂Right' f as b
 theorem map₂Right_eq_zipWith (h : length bs ≤ length as) :
     map₂Right f as bs = zipWith (fun a b => f (some a) b) as bs := by
   have : (fun a b => flip f a (some b)) = flip fun a b => f (some a) b := rfl
-  simp [map₂Right, map₂Left_eq_zipWith, zipWith_flip, *]
+  simp [map₂Right, map₂Left_eq_zipWith, *]
 
 end Map₂Right
 

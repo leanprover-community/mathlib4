@@ -54,8 +54,8 @@ def KaehlerDifferential.mvPolynomialEquiv (σ : Type*) :
         map_smul, Derivation.liftKaehlerDifferential_comp_D]
       congr 1
       induction a using MvPolynomial.induction_on
-      · simp [MvPolynomial.derivation_C, map_zero]
-      · simp [map_add, *]
+      · simp
+      · simp [*]
       · simp [*]
 
 /-- `{ dx | x ∈ σ }` forms a basis of the relative differential module

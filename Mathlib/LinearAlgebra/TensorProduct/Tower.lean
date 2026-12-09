@@ -474,9 +474,9 @@ lemma cancelBaseChange_self_eq_lid :
   | tmul b y =>
     induction y using TensorProduct.inductionOn with
     | tmul a m =>
-      simp [cancelBaseChange_tmul, lid_tmul, smul_tmul', smul_eq_mul, mul_comm]
+      simp [smul_tmul', mul_comm]
     | add x y hx hy =>
-      simp [tmul_add, map_add, lid_tmul, hx, hy]
+      simp [tmul_add, hx, hy]
   | add x y hx hy => simp [hx, hy]
 
 end cancelBaseChange

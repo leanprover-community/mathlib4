@@ -98,7 +98,7 @@ theorem stirlingFirst_self (n : ℕ) : stirlingFirst n n = 1 := by
 
 theorem stirlingFirst_succ_self_left (n : ℕ) : stirlingFirst (n + 1) n = (n + 1).choose 2 := by
   induction n with
-  | zero => simp [zero_add, stirlingFirst_succ_zero, choose_succ_self]
+  | zero => simp
   | succ n ih =>
     rw [stirlingFirst_succ_succ, ih, stirlingFirst_self, mul_one, Nat.choose_succ_succ (n + 1),
       Nat.choose_one_right]
@@ -168,7 +168,7 @@ theorem stirlingSecond_one_right (n : ℕ) : stirlingSecond (n + 1) 1 = 1 := by
 theorem stirlingSecond_succ_self_left (n : ℕ) :
     stirlingSecond (n + 1) n = (n + 1).choose 2 := by
   induction n with
-  | zero => simp [zero_add, stirlingSecond_succ_zero, choose_succ_self]
+  | zero => simp
   | succ n ih =>
     rw [stirlingSecond_succ_succ, ih, stirlingSecond_self, mul_one,
       Nat.choose_succ_succ (n + 1), Nat.choose_one_right]

@@ -192,7 +192,7 @@ theorem sum_subgroup_pow_eq_zero [CommRing K] [NoZeroDivisors K]
       (fun x : ↥G => (((x : Kˣ) : K) * ((a : Kˣ) : K)) ^ k)
         = (fun x : ↥G => ((x : Kˣ) : K) ^ k) ∘ fun x : ↥G => x * a := by
       funext x
-      simp [Function.comp_apply, Subgroup.coe_mul, Units.val_mul]
+      simp
     rw [as_comp, ← Multiset.map_map]
     congr
     rw [eq_comm]

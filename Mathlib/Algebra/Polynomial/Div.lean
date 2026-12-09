@@ -302,7 +302,7 @@ theorem degree_add_divByMonic (hq : Monic q) (h : degree q ≤ degree p) :
 
 theorem degree_divByMonic_le (p q : R[X]) : degree (p /ₘ q) ≤ degree p :=
   letI := Classical.decEq R
-  if hp0 : p = 0 then by simp [hp0, zero_divByMonic]
+  if hp0 : p = 0 then by simp [hp0]
   else
     if hq : Monic q then
       if h : degree q ≤ degree p then by
@@ -585,7 +585,7 @@ lemma pow_rootMultiplicity_not_dvd (p0 : p ≠ 0) (a : R) :
 /-- See `Polynomial.rootMultiplicity_eq_natTrailingDegree` for the general case. -/
 lemma rootMultiplicity_eq_natTrailingDegree' : p.rootMultiplicity 0 = p.natTrailingDegree := by
   by_cases h : p = 0
-  · simp [h, rootMultiplicity_zero, natTrailingDegree_zero]
+  · simp [h]
   refine le_antisymm ?_ ?_
   · rw [rootMultiplicity_le_iff h, map_zero, sub_zero, X_pow_dvd_iff, not_forall]
     exact ⟨p.natTrailingDegree,

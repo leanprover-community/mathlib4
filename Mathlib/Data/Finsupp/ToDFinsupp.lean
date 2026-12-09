@@ -263,7 +263,7 @@ def sigmaFinsuppEquivDFinsupp [Zero N] : ((Σ i, η i) →₀ N) ≃ Π₀ i, η
     intro h
     dsimp at hg
     rw [h] at hg
-    simp [coe_zero] at hg
+    simp at hg
   left_inv f := by ext; simp [split]
   right_inv f := by ext; simp [split]
 

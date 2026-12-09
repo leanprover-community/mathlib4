@@ -168,7 +168,7 @@ instance Monoid.measurablePow (M : Type*) [Monoid M] [MeasurableSpace M] [Measur
     MeasurablePow M ℕ :=
   ⟨measurable_from_prod_countable_left fun n => by
       induction n with
-      | zero => simp [pow_zero, ← Pi.one_def, measurable_one]
+      | zero => simp [← Pi.one_def, measurable_one]
       | succ n ih =>
         simp only [pow_succ]
         exact ih.mul measurable_id⟩

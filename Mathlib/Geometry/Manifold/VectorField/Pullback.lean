@@ -647,7 +647,7 @@ lemma eventuallyEq_mpullback_mpullbackWithin_extChartAt (V : Π (x : M), Tangent
   rw [mpullback_apply, mpullbackWithin_apply,
     ← (isInvertible_mfderiv_extChartAt hy).inverse_comp_apply_of_right,
     mfderivWithin_extChartAt_symm_comp_mfderiv_extChartAt' hy, A]
-  simp [ContinuousLinearMap.inverse_id]
+  simp
 
 end ContMDiff
 

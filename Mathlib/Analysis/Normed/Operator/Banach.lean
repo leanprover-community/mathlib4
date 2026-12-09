@@ -108,7 +108,7 @@ theorem exists_approx_preimage_norm_le (surj : Surjective f) :
   refine ⟨(ε / 2)⁻¹ * ‖c‖ * 2 * n, by positivity, fun y => ?_⟩
   rcases eq_or_ne y 0 with rfl | hy
   · simp
-  · have hc' : 1 < ‖σ c‖ := by simp [RingHomIsometric.norm_map, hc]
+  · have hc' : 1 < ‖σ c‖ := by simp [hc]
     rcases rescale_to_shell hc' (half_pos εpos) hy with ⟨d, hd, ydlt, -, dinv⟩
     let δ := ‖d‖ * ‖y‖ / 4
     have δpos : 0 < δ := by positivity
@@ -180,7 +180,7 @@ theorem exists_preimage_norm_le (surj : Surjective f) :
   have hnle : ∀ n : ℕ, ‖h^[n] y‖ ≤ (1 / 2) ^ n * ‖y‖ := by
     intro n
     induction n with
-    | zero => simp [one_div, one_mul, iterate_zero_apply, pow_zero]
+    | zero => simp [iterate_zero_apply]
     | succ n IH =>
       rw [iterate_succ']
       apply le_trans (hle _) _

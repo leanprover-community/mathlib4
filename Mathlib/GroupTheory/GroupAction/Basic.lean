@@ -347,8 +347,8 @@ theorem le_stabilizer_iff_smul_le (s : Set α) (H : Subgroup G) :
     use g⁻¹ • x
     constructor
     · apply hyp g⁻¹ (inv_mem hg)
-      simp [Set.smul_mem_smul_set_iff, hx]
-    · simp [smul_inv_smul]
+      simp [hx]
+    · simp
 
 @[to_additive (attr := simp)]
 theorem stabilizer_subgroupOf (H : Subgroup G) (a : α) :

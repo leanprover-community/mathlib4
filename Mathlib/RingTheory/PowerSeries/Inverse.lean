@@ -288,7 +288,7 @@ theorem maximalIdeal_eq_span_X : IsLocalRing.maximalIdeal (k⟦X⟧) = Ideal.spa
 
 instance : StrongNormalizationMonoid k⟦X⟧ where
   normUnit f := (Unit_of_divided_by_X_pow_order f)⁻¹
-  normUnit_zero := by simp [Unit_of_divided_by_X_pow_order_zero, inv_one]
+  normUnit_zero := by simp
   normUnit_mul hf hg := by
     simp only [← mul_inv, inv_inj]
     simp [Unit_of_divided_by_X_pow_order_nonzero (mul_ne_zero hf hg),
@@ -304,7 +304,7 @@ theorem normUnit_X : normUnit (X : k⟦X⟧) = 1 := by
   simp [normUnit, ← Units.val_eq_one, Unit_of_divided_by_X_pow_order_nonzero]
 
 theorem X_eq_normalizeX : (X : k⟦X⟧) = normalize X := by
-  simp [normalize_apply, normUnit_X, Units.val_one, mul_one]
+  simp [normalize_apply, normUnit_X]
 
 open UniqueFactorizationMonoid
 

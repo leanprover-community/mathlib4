@@ -245,7 +245,7 @@ lemma Algebra.exists_etale_isIdempotentElem_forall_liesOver_eq_aux
     dsimp only [e₀, IsIdempotentElem]
     nth_rw 2 [eq_sub_iff_add_eq.mpr hcd]
     rw [← map_mul, mul_sub, mul_one, mul_mul_mul_comm, ← hfab']
-    simp [map_mul, map_sub, aeval_map_algebraMap, hs₀'f, mul_zero, sub_zero]
+    simp [hs₀'f, mul_zero]
   let e : R' ⊗[R] S := aeval s' (c * a')
   let φ := Algebra.TensorProduct.map (.id R' R') (integralClosure R S).val
   have he₀e : φ e₀ = e := by
@@ -540,7 +540,7 @@ private lemma Algebra.exists_etale_completeOrthogonalIdempotents_forall_liesOver
       have := (Set.ncard_eq_zero hpSfin).mp h
       refine ⟨R, inferInstance, inferInstance, inferInstance, p, inferInstance, ⟨rfl⟩, 0, 1,
         ⟨⟨by simp [IsIdempotentElem],
-          by simp [Nat.reduceAdd, mul_one, Subsingleton.pairwise]⟩,
+          by simp⟩,
           by simp⟩, nofun, nofun, nofun, ?_, nofun, ?_⟩
       · rw! [ofId_self, Ideal.ResidueField.mapₐ_id]; exact Function.bijective_id
       · exact fun P h₁ h₂ ↦ (this.le

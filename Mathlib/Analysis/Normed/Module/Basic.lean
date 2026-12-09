@@ -291,7 +291,7 @@ theorem nnNorm_algebraMap (x : 𝕜) : ‖algebraMap 𝕜 𝕜' x‖₊ = ‖x�
 @[deprecated (since := "2026-10-31")] alias nnnorm_algebraMap := nnNorm_algebraMap
 
 theorem eNorm_algebraMap (x : 𝕜) : ‖algebraMap 𝕜 𝕜' x‖ₑ = ‖x‖ₑ * ‖(1 : 𝕜')‖ₑ := by
-  simp [eNorm_eq_nnNorm, nnNorm_algebraMap, ENNReal.coe_mul]
+  simp [eNorm_eq_nnNorm, nnNorm_algebraMap]
 
 @[deprecated (since := "2026-11-06")] alias enorm_algebraMap := eNorm_algebraMap
 
@@ -326,7 +326,7 @@ theorem eNorm_algebraMap' [NormOneClass 𝕜'] (x : 𝕜) : ‖(algebraMap 𝕜 
 @[simp]
 theorem dist_algebraMap' [NormOneClass 𝕜'] (x y : 𝕜) :
     (dist (algebraMap 𝕜 𝕜' x) (algebraMap 𝕜 𝕜' y)) = dist x y := by
-  simp [dist_eq_norm, ← map_sub, norm_algebraMap']
+  simp [dist_eq_norm, ← map_sub]
 
 section NNReal
 
@@ -389,7 +389,7 @@ instance NormedAlgebra.subsingleton_real {𝕜} [NormedRing 𝕜] :
     exact RingHom.ext_rat ..
 
 instance PUnit.normedAlgebra : NormedAlgebra 𝕜 PUnit where
-  norm_smul_le q _ := by simp [norm_eq_zero, mul_zero]
+  norm_smul_le q _ := by simp [mul_zero]
 
 instance : NormedAlgebra 𝕜 (ULift 𝕜') :=
   { ULift.normedSpace, ULift.algebra with }

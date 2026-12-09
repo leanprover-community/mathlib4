@@ -130,7 +130,7 @@ theorem terminates_parallel {S : WSeq (Computation α)} {c} (h : c ∈ S) [T : T
         apply destruct_eq_pure
         rw [corec_eq, parallel.aux1]
         rw [h]
-        simp [rmap]
+        simp
       rw [C]
       infer_instance
     · have C : corec parallel.aux1 (l, S) = _ := destruct_eq_think (by
@@ -148,7 +148,7 @@ theorem terminates_parallel {S : WSeq (Computation α)} {c} (h : c ∈ S) [T : T
         apply destruct_eq_pure
         rw [corec_eq, parallel.aux1]
         rw [h]
-        simp [rmap]
+        simp
       rw [C]
       infer_instance
     · have C : corec parallel.aux1 (l, S) = _ := destruct_eq_think (by

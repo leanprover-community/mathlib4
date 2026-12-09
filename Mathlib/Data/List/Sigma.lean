@@ -571,7 +571,7 @@ theorem Perm.kinsert {a} {b : β a} {l₁ l₂ : List (Sigma β)} (nd₁ : l₁.
 
 theorem dlookup_kinsert {a} {b : β a} (l : List (Sigma β)) :
     dlookup a (kinsert a b l) = some b := by
-  simp [kinsert, dlookup_cons_eq]
+  simp [kinsert]
 
 theorem dlookup_kinsert_ne {a a'} {b' : β a'} {l : List (Sigma β)} (h : a ≠ a') :
     dlookup a (kinsert a' b' l) = dlookup a l := by simp [h]
@@ -687,7 +687,7 @@ theorem kunion_kerase {a} :
 
 theorem NodupKeys.kunion (nd₁ : l₁.NodupKeys) (nd₂ : l₂.NodupKeys) : (kunion l₁ l₂).NodupKeys := by
   induction l₁ generalizing l₂ with
-  | nil => simp [nil_kunion, nd₂]
+  | nil => simp [nd₂]
   | cons s l₁ ih =>
     simp only [nodupKeys_cons] at nd₁
     simp [nd₁.1, nd₂, ih nd₁.2 (nd₂.kerase s.1)]

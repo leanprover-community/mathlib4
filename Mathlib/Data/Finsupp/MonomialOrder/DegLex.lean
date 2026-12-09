@@ -138,7 +138,7 @@ theorem le_iff {x y : DegLex (α →₀ ℕ)} :
   · simp [h]
   · by_cases k : (ofDegLex x).degree < (ofDegLex y).degree
     · simp [k]
-    · simp [h, k, false_or]
+    · simp [h, k]
 
 instance : IsOrderedCancelAddMonoid (DegLex (α →₀ ℕ)) where
   le_of_add_le_add_left a b c h := by

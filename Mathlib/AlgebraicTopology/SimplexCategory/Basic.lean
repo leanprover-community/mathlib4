@@ -377,7 +377,7 @@ theorem σ_comp_σ {n} {i j : Fin (n + 1)} (H : i ≤ j) :
   ext k : 3
   dsimp [σ]
   cases k using Fin.lastCases with
-  | last => simp [len_mk, Fin.predAbove_right_last]
+  | last => simp [len_mk]
   | cast k =>
     cases k using Fin.cases with
     | zero =>

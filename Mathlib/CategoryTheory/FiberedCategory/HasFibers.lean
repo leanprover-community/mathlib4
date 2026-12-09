@@ -207,7 +207,7 @@ noncomputable def inducedMap : b ⟶ b' :=
 
 @[reassoc]
 lemma inducedMap_comp : (ι R).map (inducedMap f ψ φ) ≫ ψ = φ := by
-  simp [inducedMap, Fib.map_homMk, IsCartesian.fac]
+  simp [inducedMap, IsCartesian.fac]
 
 end
 

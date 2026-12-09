@@ -182,7 +182,7 @@ theorem isNilpotent_finsum {ι : Type*} {f : ι → R}
   by_cases h : HasFiniteSupport f
   · rw [finsum_def, dite_eq_left h]
     exact Commute.isNilpotent_sum (fun b _ ↦ hf b) (fun _ _ _ _ ↦ h_comm _ _)
-  · simp [finsum_def, dite_eq_right h, IsNilpotent.zero]
+  · simp [finsum_def, dite_eq_right h]
 
 protected lemma isNilpotent_mul_right_iff (h_comm : Commute x y) (hy : y ∈ nonZeroDivisorsRight R) :
     IsNilpotent (x * y) ↔ IsNilpotent x := by

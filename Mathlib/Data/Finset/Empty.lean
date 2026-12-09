@@ -103,7 +103,7 @@ theorem empty_val : (∅ : Finset α).val = 0 :=
 
 @[simp, grind ←]
 theorem notMem_empty (a : α) : a ∉ (∅ : Finset α) := by
-  simp [mem_def, empty_val, notMem_zero]
+  simp [mem_def]
 
 @[simp]
 theorem not_nonempty_empty : ¬(∅ : Finset α).Nonempty := fun ⟨x, hx⟩ => notMem_empty x hx

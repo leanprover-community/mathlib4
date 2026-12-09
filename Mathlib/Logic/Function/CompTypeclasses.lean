@@ -47,11 +47,11 @@ instance {M : Type*} : IsId (@id M) where
 
 instance instComp_id {N P : Type*} {φ : N → N} [IsId φ] {ψ : N → P} :
     CompTriple φ ψ ψ where
-  comp_eq := by simp [IsId.eq_id, Function.comp_id]
+  comp_eq := by simp [IsId.eq_id]
 
 instance instId_comp {M N : Type*} {φ : M → N} {ψ : N → N} [IsId ψ] :
     CompTriple φ ψ φ where
-  comp_eq := by simp [IsId.eq_id, Function.id_comp]
+  comp_eq := by simp [IsId.eq_id]
 
 /-- `φ`, `ψ` and `ψ ∘ φ` for a `CompTriple`. -/
 theorem comp {M N P : Type*}

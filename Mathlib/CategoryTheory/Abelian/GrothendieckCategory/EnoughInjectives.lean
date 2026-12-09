@@ -177,7 +177,7 @@ lemma le_largerSubobject (A : Subobject X) :
     A ≤ largerSubobject hG A := by
   by_cases hA : A = ⊤
   · subst hA
-    simp [largerSubobject_top]
+    simp
   · exact (lt_largerSubobject hG A hA).le
 
 set_option backward.isDefEq.respectTransparency false in
