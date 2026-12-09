@@ -1026,7 +1026,7 @@ set_option linter.unusedVariables false in
 and is canonically a topological vector space over `𝕜`.
 
 Note that this is actually definitionally equal to `E` in our implementation. This identification
-corresponds to the differential  of the chosen extended chart `extChartAt x`. This identification is
+corresponds to the differential of the chosen extended chart `extChartAt x`. This identification is
 useful if `M` is `E` with its tautological chart, but should be not be used for more general
 manifolds as it is non-canonical and usually mathematically meaningless.
 
