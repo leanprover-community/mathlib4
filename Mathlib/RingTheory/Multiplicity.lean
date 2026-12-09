@@ -62,7 +62,7 @@ theorem emultiplicity_eq_top :
   simp [emultiplicity]
 
 theorem emultiplicity_lt_top {a b : α} : emultiplicity a b < ⊤ ↔ FiniteMultiplicity a b := by
-  simp [lt_top_iff_ne_top, emultiplicity_eq_top]
+  simp [lt_top_iff_ne_top]
 
 theorem finiteMultiplicity_iff_emultiplicity_ne_top :
     FiniteMultiplicity a b ↔ emultiplicity a b ≠ ⊤ := by simp
@@ -423,7 +423,7 @@ theorem le_emultiplicity_map {F : Type*} [FunLike F α β] [MonoidHomClass F α 
 
 theorem emultiplicity_map_eq {F : Type*} [EquivLike F α β] [MulEquivClass F α β]
     (f : F) {a b : α} : emultiplicity (f a) (f b) = emultiplicity a b := by
-  simp [emultiplicity_eq_emultiplicity_iff, ← map_pow, map_dvd_iff]
+  simp [emultiplicity_eq_emultiplicity_iff, ← map_pow]
 
 theorem multiplicity_map_eq {F : Type*} [EquivLike F α β] [MulEquivClass F α β]
     (f : F) {a b : α} : multiplicity (f a) (f b) = multiplicity a b :=
@@ -523,7 +523,7 @@ theorem multiplicity_eq_of_associated_left {a b c : α} (h : Associated a b) :
 
 theorem emultiplicity_mk_eq_emultiplicity {a b : α} :
     emultiplicity (Associates.mk a) (Associates.mk b) = emultiplicity a b := by
-  simp [emultiplicity_eq_emultiplicity_iff, ← Associates.mk_pow, Associates.mk_dvd_mk]
+  simp [emultiplicity_eq_emultiplicity_iff, ← Associates.mk_pow]
 
 /-- A non-unit has finite multiplicity in an irreducible element. -/
 theorem Irreducible.finiteMultiplicity_of_not_isUnit {a x : α} (ha : Irreducible a)

@@ -501,7 +501,7 @@ theorem Cofix.dest_corec' {α : TypeVec.{u} n} {β : Type u}
     exact ⟨_, rfl, rfl⟩
   · congr 1 with y
     erw [appendFun_id_id]
-    simp [MvFunctor.id_map, Sum.elim]
+    simp [Sum.elim]
 
 theorem Cofix.dest_corec₁ {α : TypeVec n} {β : Type u}
     (g : ∀ {X}, (Cofix F α → X) → (β → X) → β → F (α.append1 X)) (x : β)

@@ -38,7 +38,7 @@ lemma unitsMap_comp {d : ℕ} (hm : n ∣ m) (hd : m ∣ d) :
 
 @[simp]
 lemma unitsMap_self (n : ℕ) : unitsMap (dvd_refl n) = MonoidHom.id _ := by
-  simp [unitsMap, castHom_self]
+  simp [unitsMap]
 
 /-- `unitsMap_val` shows that coercing from `(ZMod m)ˣ` to `ZMod n` gives the same result
 when going via `(ZMod n)ˣ` and `ZMod m`. -/

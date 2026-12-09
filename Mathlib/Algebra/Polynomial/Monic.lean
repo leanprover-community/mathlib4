@@ -271,7 +271,7 @@ def MonicDegreeEq.mk (p : R[X]) (hp : p.Monic) (hp' : p.natDegree = n) :
 @[simps] noncomputable
 def MonicDegreeEq.map (p : MonicDegreeEq R n) (f : R →+* S) :
     MonicDegreeEq S n :=
-  ⟨p.val.map f, by simp +contextual [coeff_map, p.property]⟩
+  ⟨p.val.map f, by simp +contextual [p.property]⟩
 
 end MonicDegreeEq
 
@@ -388,7 +388,7 @@ lemma Monic.not_irreducible_iff_exists_add_mul_eq_coeff (hm : p.Monic) (hnd : p.
         ring
       · simp
   · rintro rfl
-    simp [natDegree_one] at hnd
+    simp at hnd
 
 end CommSemiring
 

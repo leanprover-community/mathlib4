@@ -55,7 +55,7 @@ the adjoint of the sum. -/
 theorem ad_mem_adjoin_of_isNilpotent
     (hc : Commute n s) (hn : IsNilpotent n) (hs : s.IsSemisimple) :
     ad K _ n ∈ K[ad K _ (n + s)] := by
-  have : ad K _ n = ad K _ (n + s) - ad K _ s := by simp [map_add]
+  have : ad K _ n = ad K _ (n + s) - ad K _ s := by simp
   rw [this]
   exact sub_mem (Algebra.self_mem_adjoin_singleton K _) (ad_mem_adjoin_of_isSemisimple hc hn hs)
 

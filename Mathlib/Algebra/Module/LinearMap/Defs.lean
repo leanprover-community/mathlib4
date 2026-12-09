@@ -735,7 +735,7 @@ instance : SMul S (M →ₛₗ[σ₁₂] M₂) :=
   ⟨fun a f ↦
     { toFun := a • (f : M → M₂)
       map_add' := fun x y ↦ by simp only [Pi.smul_apply, f.map_add, smul_add]
-      map_smul' := fun c x ↦ by simp [Pi.smul_apply, smul_comm] }⟩
+      map_smul' := fun c x ↦ by simp [smul_comm] }⟩
 
 @[simp]
 protected theorem smul_apply (a : S) (f : M →ₛₗ[σ₁₂] M₂) (x : M) : (a • f) x = a • f x :=
@@ -819,7 +819,7 @@ instance : Add (M →ₛₗ[σ₁₂] M₂) :=
   ⟨fun f g ↦
     { toFun := f + g
       map_add' := by simp [add_comm, add_left_comm]
-      map_smul' := by simp [smul_add] }⟩
+      map_smul' := by simp }⟩
 
 @[simp] protected theorem coe_add (f g : M →ₛₗ[σ₁₂] M₂) : ⇑(f + g) = ⇑f + ⇑g := rfl
 
@@ -869,7 +869,7 @@ instance : Sub (M →ₛₗ[σ₁₂] N₂) :=
   ⟨fun f g ↦
     { toFun := f - g
       map_add' := fun x y ↦ by simp only [Pi.sub_apply, map_add, add_sub_add_comm]
-      map_smul' := fun r x ↦ by simp [Pi.sub_apply, smul_sub] }⟩
+      map_smul' := fun r x ↦ by simp [smul_sub] }⟩
 
 @[simp]
 protected theorem sub_apply (f g : M →ₛₗ[σ₁₂] N₂) (x : M) : (f - g) x = f x - g x :=

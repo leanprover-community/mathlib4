@@ -266,7 +266,7 @@ lemma IsRamified.comap_embedding {w : InfinitePlace K} (h : w.IsRamified k) :
 lemma IsRamified.comap_embedding_conjugate {w : InfinitePlace K} (h : w.IsRamified k) :
     (w.comap (algebraMap k K)).embedding = (conjugate w.embedding).comp (algebraMap k K) := by
   rw [← ComplexEmbedding.isReal_iff.1 <| isReal_iff.1 ((isRamified_iff.1 h).2)]
-  simp [conjugate_comp, comap_embedding_of_isReal _ ((isRamified_iff.1 h).2)]
+  simp [comap_embedding_of_isReal _ ((isRamified_iff.1 h).2)]
 
 lemma IsRamified.isMixed_embedding {w : InfinitePlace K} (h : w.IsRamified k) :
     IsMixed k w.embedding :=
@@ -308,7 +308,7 @@ theorem isUnramified_mk_iff_isUnmixed {φ : K →+* ℂ} :
     · rw [← star_star φ]; simpa [← congrArg conjugate hr] using h.isUnmixed_conjugate
   · rw [isUnramified_iff, isReal_iff]
     by_cases hv : ComplexEmbedding.IsReal (φ.comp (algebraMap k K))
-    · exact .inl <| by simp [embedding_mk_eq_of_isReal, h hv]
+    · exact .inl <| by simp [h hv]
     · exact .inr <| by simpa using (isReal_mk_iff.not.2 hv)
 
 alias ⟨_, _root_.NumberField.ComplexEmbedding.IsUnmixed.mk_isUnramified⟩ :=

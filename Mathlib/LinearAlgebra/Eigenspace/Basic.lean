@@ -249,7 +249,7 @@ lemma hasUnifEigenvalue_iff_mem_spectrum [FiniteDimensional K V] {f : End K V} {
     f.HasUnifEigenvalue μ 1 ↔ μ ∈ spectrum K f := by
   rw [spectrum.mem_iff, IsUnit.sub_iff, LinearMap.isUnit_iff_ker_eq_bot,
     HasUnifEigenvalue, genEigenspace_one, ne_eq, not_iff_not]
-  simp [Submodule.ext_iff, LinearMap.mem_ker]
+  simp [Submodule.ext_iff]
 
 alias ⟨_, HasUnifEigenvalue.of_mem_spectrum⟩ := hasUnifEigenvalue_iff_mem_spectrum
 
@@ -285,7 +285,7 @@ lemma genEigenrange_nat {f : End R M} {μ : R} {k : ℕ} :
 lemma HasUnifEigenvalue.exp_ne_zero {f : End R M} {μ : R} {k : ℕ}
     (h : f.HasUnifEigenvalue μ k) : k ≠ 0 := by
   rintro rfl
-  simp [HasUnifEigenvalue, genEigenspace_zero] at h
+  simp [HasUnifEigenvalue] at h
 
 /-- If there exists a natural number `k` such that the kernel of `(f - μ • id) ^ k` is the
 maximal generalized eigenspace, then this value is the least such `k`. If not, this value is not

@@ -113,13 +113,13 @@ theorem eLpNorm'_le_eLpNorm'_of_exponent_le {p q : ℝ} (hp0_lt : 0 < p)
 
 theorem eLpNorm'_le_eLpNormEssSup {q : ℝ} (hq_pos : 0 < q) [IsProbabilityMeasure μ] :
     eLpNorm' f q μ ≤ eLpNormEssSup f μ :=
-  (eLpNorm'_le_eLpNormEssSup_mul_rpow_measure_univ hq_pos).trans_eq (by simp [measure_univ])
+  (eLpNorm'_le_eLpNormEssSup_mul_rpow_measure_univ hq_pos).trans_eq (by simp)
 
 theorem eLpNorm_le_eLpNorm_of_exponent_le {p q : ℝ≥0∞} (hpq : p ≤ q) [IsProbabilityMeasure μ] :
     eLpNorm f p μ ≤ eLpNorm f q μ := by
   by_cases hf : AEStronglyMeasurable f μ
   · exact (eLpNorm_le_eLpNorm_mul_rpow_measure_univ hpq hf).trans
-      (le_of_eq (by simp [measure_univ]))
+      (le_of_eq (by simp))
   · rw [eLpNorm_of_not_aestronglyMeasurable hf, eLpNorm_of_not_aestronglyMeasurable hf]
 
 theorem eLpNorm'_lt_top_of_eLpNorm'_lt_top_of_exponent_le {p q : ℝ} [IsFiniteMeasure μ]
@@ -242,7 +242,7 @@ theorem eLpNorm_le_eLpNorm_mul_eLpNorm_of_eNorm_of_not_aestronglyMeasurable
     have : eLpNorm f p μ ≠ 0 := by
       contrapose h'f
       rwa [← eLpNorm_eq_zero_iff hp]
-    simp [mul_eq_zero, hc.ne', this]
+    simp [hc.ne', this]
 
 @[deprecated (since := "2026-09-16")]
 alias eLpNorm_le_eLpNorm_mul_eLpNorm_of_enorm_of_not_aestronglyMeasurable :=
@@ -348,7 +348,7 @@ theorem eLpNorm_le_eLpNorm_top_mul_eLpNorm_of_eNorm (p : ℝ≥0∞) (b : ε →
   have : eLpNorm f ∞ μ ≠ 0 := by
     contrapose h'f
     rwa [← eLpNorm_eq_zero_iff top_ne_zero]
-  simp [mul_eq_zero, hc.ne', this]
+  simp [hc.ne', this]
 
 @[deprecated (since := "2026-11-06")]
 alias eLpNorm_le_eLpNorm_top_mul_eLpNorm_of_enorm := eLpNorm_le_eLpNorm_top_mul_eLpNorm_of_eNorm

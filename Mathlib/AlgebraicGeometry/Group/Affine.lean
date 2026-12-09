@@ -434,7 +434,7 @@ instance [Bialgebra R T] :
         AlgHom.toUnder, Under.homMk_right,
         ← AlgHom.coe_restrictScalars R (Bialgebra.counitAlgHom S _), -AlgHom.coe_restrictScalars,
         ← AlgHom.comp_toRingHom, Bialgebra.counitAlgHom_comp_includeRight]
-      simp [AlgHom.comp_toRingHom, Algebra.toRingHom_ofId]
+      simp [AlgHom.comp_toRingHom]
   mul_hom := by
     ext
     rw [← cancel_mono (pullbackSpecIso' ..).inv]

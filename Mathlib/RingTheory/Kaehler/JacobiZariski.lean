@@ -271,7 +271,7 @@ lemma δAux_toAlgHom (f : Hom Q Q') (x) :
   let : AddCommGroup (T ⊗[S] Ω[S⁄R]) := inferInstance
   have : IsScalarTower Q.Ring Q.Ring T := IsScalarTower.left _
   induction x using MvPolynomial.induction_on with
-  | C s => simp [MvPolynomial.algebraMap_eq, δAux_C]
+  | C s => simp [δAux_C]
   | add x₁ x₂ hx₁ hx₂ =>
     simp only [map_add, hx₁, hx₂, tmul_add]
     rw [add_add_add_comm]

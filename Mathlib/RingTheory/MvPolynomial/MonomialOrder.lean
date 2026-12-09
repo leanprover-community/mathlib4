@@ -173,7 +173,7 @@ theorem leadingCoeff_zero : m.leadingCoeff (0 : MvPolynomial σ R) = 0 := by
 theorem Monic.ne_zero [Nontrivial R] {f : MvPolynomial σ R} (hf : m.Monic f) :
     f ≠ 0 := by
   rintro rfl
-  simp [Monic, leadingCoeff_zero] at hf
+  simp [Monic] at hf
 
 theorem degree_monomial_le {d : σ →₀ ℕ} (c : R) :
     m.degree (monomial d c) ≼[m] d := by
@@ -788,7 +788,7 @@ lemma degree_leadingTerm (f : MvPolynomial σ R) :
 @[simp]
 lemma leadingCoeff_leadingTerm (f : MvPolynomial σ R) :
     m.leadingCoeff (m.leadingTerm f) = m.leadingCoeff f := by
-  simp [leadingTerm, leadingCoeff_monomial]
+  simp [leadingTerm]
 
 @[simp]
 lemma leadingTerm_leadingTerm (f : MvPolynomial σ R) :
@@ -798,7 +798,7 @@ lemma leadingTerm_leadingTerm (f : MvPolynomial σ R) :
 
 @[simp]
 lemma leadingTerm_C (c : R) : m.leadingTerm (C c) = C c := by
-  simp [leadingTerm, leadingCoeff_C]
+  simp [leadingTerm]
 
 @[simp]
 lemma leadingTerm_monomial (s : σ →₀ ℕ) (c : R) :
@@ -1224,7 +1224,7 @@ theorem leadingTerm_sub_of_lt {f g : MvPolynomial σ R} (h : m.degree g ≺[m] m
 theorem degree_sub_leadingTerm_le (f : MvPolynomial σ R) :
     m.degree (f - m.leadingTerm f) ≼[m] m.degree f := by
   apply le_trans degree_sub_le
-  simp [degree_leadingTerm]
+  simp
 
 theorem degree_sub_leadingTerm_lt_degree {f : MvPolynomial σ R} (h : m.degree f ≠ 0) :
     m.degree (f - m.leadingTerm f) ≺[m] m.degree f := by
@@ -1270,7 +1270,7 @@ lemma degree_sPolynomial_le (f g : MvPolynomial σ R) :
   simp only [sPolynomial_def]
   apply degree_sub_le.trans
   apply (sup_le_sup degree_mul_le degree_mul_le).trans
-  simp [degree_monomial, h0.1, h0.2, tsub_add_cancel_of_le, le_sup_left, le_sup_right]
+  simp [degree_monomial, h0.1, h0.2, tsub_add_cancel_of_le]
 
 lemma coeff_sPolynomial_sup_eq_zero (f g : MvPolynomial σ R) :
     (m.sPolynomial f g).coeff (m.degree f ⊔ m.degree g) = 0 := by
@@ -1448,7 +1448,7 @@ lemma monic_X_add_C {ι : Type*} (m : MonomialOrder ι) (i : ι) (r : R) :
     m.Monic (X i + C r) := by
   nontriviality R
   apply monic_X.add_of_lt
-  simp [degree_C, degree_X, ← not_le, ← eq_zero_iff]
+  simp [degree_X, ← not_le, ← eq_zero_iff]
 
 lemma monic_X_sub_C {ι : Type*} (m : MonomialOrder ι) (i : ι) (r : R) :
     m.Monic (X i - C r) := by

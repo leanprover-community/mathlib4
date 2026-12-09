@@ -177,9 +177,9 @@ section Properties
 variable (n : ℕ)
 
 @[simp] theorem A_diag : (A n).diag = 2 := by ext; simp [A]
-@[simp] theorem B_diag (i : Fin n) : B n i i = 2 := by simp [B, Matrix.of_apply]
-@[simp] theorem C_diag (i : Fin n) : C n i i = 2 := by simp [C, Matrix.of_apply]
-@[simp] theorem D_diag (i : Fin n) : D n i i = 2 := by simp [D, Matrix.of_apply]
+@[simp] theorem B_diag (i : Fin n) : B n i i = 2 := by simp [B]
+@[simp] theorem C_diag (i : Fin n) : C n i i = 2 := by simp [C]
+@[simp] theorem D_diag (i : Fin n) : D n i i = 2 := by simp [D]
 
 theorem A_apply_le_zero_of_ne (i j : Fin n) (h : i ≠ j) : A n i j ≤ 0 := by
   simp only [A, Matrix.of_apply]; split_ifs <;> lia
@@ -712,7 +712,7 @@ theorem exists_posDef : ∃ d : ι → ℤ, (∀ i, 0 < d i) ∧ (diagonal d * M
   obtain ⟨d, hd, hsymm⟩ := isPosSymmetrizable_iff.mp <| hM.isPosSymmetrizable
   have hd' i j : d i * M i j = d j * M j i := by simpa [diagonal_mul] using hsymm.apply j i
   suffices ∀ x, x ≠ 0 → 0 < x ⬝ᵥ (diagonal d * M) *ᵥ x by
-    refine ⟨d, hd, posDef_iff_dotProduct_mulVec.mpr ⟨by ext; simp [diagonal_mul, hd'], ?_⟩⟩
+    refine ⟨d, hd, posDef_iff_dotProduct_mulVec.mpr ⟨by ext; simp [hd'], ?_⟩⟩
     exact fun x hx ↦ (this (star x) hx)
   intro x hx
   let y i := (∏ k ∈ univ.erase i, u k) * x i

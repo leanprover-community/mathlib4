@@ -188,7 +188,7 @@ theorem const_apply (μβ : Measure β) (a : α) : const α μβ a = μβ :=
 
 @[simp]
 lemma const_zero : const α (0 : Measure β) = 0 := by
-  ext x s _; simp [const_apply]
+  ext x s _; simp
 
 lemma const_add (β : Type*) [MeasurableSpace β] (μ ν : Measure α) :
     const β (μ + ν) = const β μ + const β ν := by ext; simp
@@ -266,7 +266,7 @@ to the constant kernel of the restricted measure. -/
 theorem restrict_const {μ : Measure β} (hs : MeasurableSet s) :
     (Kernel.const α μ).restrict hs = Kernel.const α (μ.restrict s) := by
   ext a
-  simp [Kernel.restrict_apply, Kernel.const_apply]
+  simp [Kernel.restrict_apply]
 
 @[simp]
 theorem restrict_univ : κ.restrict MeasurableSet.univ = κ := by

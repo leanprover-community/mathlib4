@@ -350,7 +350,7 @@ theorem algebraMap_mem_nonZeroDivisors_iff {r : R} :
   · intro h z hz
     rw [QuadraticAlgebra.ext_iff, re_zero, im_zero] at hz
     simp only [re_mul, algebraMap_re, algebraMap_im, mul_zero, add_zero, im_mul, zero_add] at hz
-    simp [QuadraticAlgebra.ext_iff, re_zero, im_zero, h _ hz.left, h _ hz.right]
+    simp [QuadraticAlgebra.ext_iff, h _ hz.left, h _ hz.right]
 
 theorem star_mem_nonZeroDivisors {z : QuadraticAlgebra R a b}
     (hz : z ∈ (QuadraticAlgebra R a b)⁰) :
@@ -409,11 +409,11 @@ theorem trace_algebraMap (r : R) :
 
 @[simp]
 theorem trace_natCast (n : ℕ) : trace (n : QuadraticAlgebra R a b) = 2 * n := by
-  simp [trace_def, re_natCast, im_natCast]
+  simp [trace_def]
 
 @[simp]
 theorem trace_intCast (n : ℤ) : trace (n : QuadraticAlgebra R a b) = 2 * n := by
-  simp [trace_def, re_intCast, im_intCast]
+  simp [trace_def]
 
 @[simp]
 theorem trace_omega : trace (ω : QuadraticAlgebra R a b) = b := by

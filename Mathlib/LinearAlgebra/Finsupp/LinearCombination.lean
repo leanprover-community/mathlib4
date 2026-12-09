@@ -67,7 +67,7 @@ theorem linearCombination_apply_of_mem_supported {l : α →₀ R} {s : Finset �
 @[simp]
 theorem linearCombination_single (c : R) (a : α) :
     linearCombination R v (single a c) = c • v a := by
-  simp [linearCombination_apply, sum_single_index]
+  simp [linearCombination_apply]
 
 theorem linearCombination_zero_apply (x : α →₀ R) : (linearCombination R (0 : α → M)) x = 0 := by
   simp [linearCombination_apply]
@@ -154,7 +154,7 @@ theorem linearCombination_comp_lmapDomain (f : α → α') :
 @[simp]
 theorem linearCombination_embDomain (f : α ↪ α') (l : α →₀ R) :
     (linearCombination R v') (embDomain f l) = (linearCombination R (v' ∘ f)) l := by
-  simp [linearCombination_apply, Finsupp.sum, support_embDomain, embDomain_apply]
+  simp [linearCombination_apply, Finsupp.sum, embDomain_apply]
 
 @[simp]
 theorem linearCombination_mapDomain (f : α → α') (l : α →₀ R) :
@@ -223,7 +223,7 @@ theorem linearCombination_linearCombination {α β : Type*} (A : α → M) (B : 
   induction f using induction_linear with
   | zero => simp only [sum_zero_index]
   | add f₁ f₂ h₁ h₂ => simp [sum_add_index, h₁, h₂, add_smul]
-  | single => simp [sum_single_index, sum_smul_index, smul_sum, mul_smul]
+  | single => simp [sum_smul_index, smul_sum, mul_smul]
 
 theorem linearCombination_smul [Module R S] [Module S M] [IsScalarTower R S M] {w : α' → S} :
     linearCombination R (fun i : α × α' ↦ w i.2 • v i.1) = (linearCombination S v).restrictScalars R
@@ -291,7 +291,7 @@ See note [bundled maps over different rings] for why separate `R` and `S` semiri
 -/
 def bilinearCombination : (α → M) →ₗ[S] (α →₀ R) →ₗ[R] M where
   toFun v := linearCombination R v
-  map_add' u v := by ext; simp [Pi.add_apply, smul_add]
+  map_add' u v := by ext; simp
   map_smul' r v := by ext; simp [smul_comm]
 
 @[simp]

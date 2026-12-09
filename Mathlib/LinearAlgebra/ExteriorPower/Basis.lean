@@ -48,7 +48,7 @@ noncomputable def ιMultiDual (s : powersetCard I n) : Module.Dual R (⋀[R]^n M
 lemma ιMultiDual_apply_ιMulti (s : powersetCard I n) (v : Fin n → M) :
     ιMultiDual R n b s (ιMulti R n v) =
     (Matrix.of fun i j => b.coord (powersetCard.ofFinEmbEquiv.symm s j) (v i)).det := by
-  simp [ιMultiDual, ιMulti_family, pairingDual_ιMulti_ιMulti]
+  simp [ιMultiDual, ιMulti_family]
 
 /-- Let `b` be a basis of `M` indexed by a linearly ordered type `I` and `s` be a finset of `I`
 of cardinality `n`. If we apply the linear form on `⋀[R]^n M` defined by `b` and `s`

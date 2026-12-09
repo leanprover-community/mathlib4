@@ -289,7 +289,7 @@ noncomputable def iSupIndep.fintypeNeBotOfFiniteDimensional
     rw [Cardinal.mk_lt_aleph0_iff, finite_iff_nonempty_fintype] at this
     exact this.some
   refine lt_of_le_of_lt hp.subtype_ne_bot_le_finrank_aux ?_
-  simp [Cardinal.natCast_lt_aleph0]
+  simp
 
 /-- If `p` is an independent family of submodules of an `R`-finite module `M`, then the
 number of nontrivial subspaces in the family `p` is bounded above by the dimension of `M`.

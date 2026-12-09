@@ -87,7 +87,7 @@ theorem opow_one (a : Ordinal) : a ^ (1 : Ordinal) = a := by
 theorem one_opow (a : Ordinal) : (1 : Ordinal) ^ a = 1 := by
   induction a using limitRecOn with
   | zero => simp
-  | add_one _ IH => simp [IH, mul_one]
+  | add_one _ IH => simp [IH]
   | limit b l IH =>
     refine eq_of_forall_ge_iff fun c => ?_
     rw [opow_le_of_isSuccLimit one_ne_zero l]
@@ -521,7 +521,7 @@ theorem lt_omega0_omega0_opow {a b : Ordinal} (hb : b ≠ 0) :
       hm.trans_le (mul_le_mul_right (Nat.cast_le.2 m.le_succ) _)⟩
   · intro ⟨a, ha, ⟨n, hn⟩⟩
     refine ⟨ω ^ a * n, ⟨a, ha, n + 1, ?_⟩, 1, ?_⟩
-    · simp [mul_lt_mul_iff_right₀, opow_pos]
+    · simp [opow_pos]
     · simpa
 
 /-! ### Interaction with `Nat.cast` -/

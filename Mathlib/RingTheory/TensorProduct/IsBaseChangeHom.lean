@@ -52,7 +52,7 @@ def linearMapRightBaseChangeHom (ε : N →ₗ[R] P) :
   map_smul' s x := by
     simp only [AddHom.toFun_eq_coe, coe_toAddHom, RingHom.id_apply]
     induction x using TensorProduct.inductionOn with
-    | add x y hx hy => simp [smul_add, hx, hy]
+    | add x y hx hy => simp [hx, hy]
     | tmul t f => simp [TensorProduct.smul_tmul', mul_smul]
 
 variable [Free R M] [Module.Finite R M]
@@ -119,12 +119,12 @@ theorem linearMapLeftRightHom_apply
 @[simp] theorem linearMapLeftRightHom_comp_apply
     {α : M →ₗ[R] P} (j : IsBaseChange S α) (β : N →ₗ[R] Q) (f : M →ₗ[R] N) (m : M) :
     linearMapLeftRightHom j β f (α m) = β (f m) := by
-  simp [linearMapLeftRightHom_apply, IsBaseChange.equiv_symm_apply]
+  simp [linearMapLeftRightHom_apply]
 
 @[simp] theorem linearMapLeftRightHom_comp
     {α : M →ₗ[R] P} (j : IsBaseChange S α) (β : N →ₗ[R] Q) (f : M →ₗ[R] N) :
     (linearMapLeftRightHom j β f).restrictScalars R ∘ₗ α = β ∘ₗ f := by
-  ext; simp [linearMapLeftRightHom_comp_apply]
+  ext; simp
 
 variable [Free R M] [Module.Finite R M]
 
@@ -135,7 +135,7 @@ theorem linearMapLeftRight {α : M →ₗ[R] P} (j : IsBaseChange S α)
       (k.linearMapRight M).equiv ≪≫ₗ liftBaseChangeEquiv S ≪≫ₗ LinearEquiv.congrLeft Q S j.equiv
   intro f
   ext p
-  simp [IsBaseChange.equiv_tmul, LinearEquiv.congrLeft, linearMapLeftRightHom_apply]
+  simp [LinearEquiv.congrLeft, linearMapLeftRightHom_apply]
 
 end LinearMapLeftRight
 
@@ -160,7 +160,7 @@ theorem endHom_apply
 theorem endHom_comp_apply
     {α : M →ₗ[R] P} (j : IsBaseChange S α) (f : M →ₗ[R] M) (m : M) :
     endHom j f (α m) = α (f m) := by
-  simp [endHom_apply, IsBaseChange.equiv_symm_apply]
+  simp [endHom_apply]
 
 theorem endHom_comp
     {α : M →ₗ[R] P} (j : IsBaseChange S α) (f : M →ₗ[R] M) :
@@ -183,7 +183,7 @@ theorem _root_.IsBaseChange.end {α : M →ₗ[R] P} (j : IsBaseChange S α) :
       (j.linearMapRight M).equiv ≪≫ₗ liftBaseChangeEquiv S ≪≫ₗ LinearEquiv.congrLeft P S j.equiv
   intro f
   ext p
-  simp [equiv_tmul, LinearEquiv.congrLeft, endHom_apply]
+  simp [LinearEquiv.congrLeft, endHom_apply]
 
 end End
 

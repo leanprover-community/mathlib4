@@ -388,7 +388,7 @@ theorem isLowerSet_coe_powerset (s : Finset α) :
 @[simp] lemma powerset_inter_eq_inter (s t : Finset α) :
     (s ∩ t).powerset = s.powerset ∩ t.powerset := by
   ext u
-  simp [mem_powerset, subset_inter_iff]
+  simp [subset_inter_iff]
 
 @[deprecated powerset_inter_eq_inter +typeChanged (since := "2026-09-11")]
 lemma powerset_inter (s t : Finset α) : (s ∩ t).powerset = s.powerset ⊼ t.powerset := by

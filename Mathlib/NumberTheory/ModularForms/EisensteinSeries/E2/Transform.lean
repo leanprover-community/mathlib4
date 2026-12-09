@@ -135,7 +135,7 @@ lemma G2_eq_tsum_G2Term (z : ℍ) : G2 z = ∑' m, ∑' n, G2Term z ![m, n] := b
         (summable_right_one_div_linear_sub_one_div_linear_succ z a), ← Summable.tsum_add
         ((G2Term_prod_summable z).prod_factor _)
         (summable_right_one_div_linear_sub_one_div_linear_succ z a)]
-      exact tsum_congr (fun b ↦ by simp [eisSummand, G2Term, aux_identity z a b, zpow_ofNat])
+      exact tsum_congr (fun b ↦ by simp [eisSummand, G2Term, aux_identity z a b])
     · simpa only [tsum_symmetricIco_linear_sub_linear_add_one_eq_zero z, add_zero]
         using (G2Term_prod_summable z).prod
   · exact (G2Term_prod_summable z).prod
@@ -219,7 +219,7 @@ lemma G2_slash_action (γ : SL(2, ℤ)) : G2 ∣[(2 : ℤ)] γ = G2 - D2 γ := b
 
 lemma E2_slash_action (γ : SL(2, ℤ)) : E2 ∣[(2 : ℤ)] γ = E2 - (1 / (2 * riemannZeta 2)) • D2 γ := by
   ext z
-  simp [E2, SL_smul_slash, G2_slash_action γ, mul_sub]
+  simp [E2, G2_slash_action γ, mul_sub]
 
 /-- `E2` is invariant under the weight-2 slash action of `T`, since the defect `D2 T` vanishes. -/
 lemma E2_T_transform : E2 ∣[(2 : ℤ)] T = E2 := by

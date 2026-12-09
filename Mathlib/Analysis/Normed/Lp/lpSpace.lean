@@ -144,7 +144,7 @@ theorem zero_memℓp : Memℓp (0 : ∀ i, E i) p := by
     simp only [norm_zero, Pi.zero_apply]
     exact bddAbove_singleton.mono Set.range_const_subset
   · apply memℓp_gen
-    simp [Real.zero_rpow hp.ne', summable_zero]
+    simp [Real.zero_rpow hp.ne']
 
 theorem zero_mem_ℓp' : Memℓp (fun i : α => (0 : E i)) p :=
   zero_memℓp

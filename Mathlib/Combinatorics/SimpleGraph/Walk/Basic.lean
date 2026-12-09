@@ -337,7 +337,7 @@ theorem edges_eq_zipWith_support {u v : V} {p : G.Walk u v} :
     p.edges = List.zipWith (s(·, ·)) p.support p.support.tail := by
   induction p with
   | nil => simp
-  | cons _ p' ih => cases p' <;> simp [edges_cons, ih]
+  | cons _ p' ih => cases p' <;> simp [ih]
 
 theorem edges_injective {u v : V} : Function.Injective (Walk.edges : G.Walk u v → List (Sym2 V))
   | .nil, .nil, _ => rfl

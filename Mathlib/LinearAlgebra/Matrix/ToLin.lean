@@ -536,8 +536,8 @@ def Matrix.toLin'OfInv [Fintype m] [DecidableEq m] {M : Matrix m n R} {M' : Matr
   { M'.mulVecLin with
     toFun := M'.mulVec
     invFun := M.mulVec
-    left_inv := fun x ↦ by simp [Matrix.mulVec_mulVec, hMM']
-    right_inv := fun x ↦ by simp [Matrix.mulVec_mulVec, hM'M] }
+    left_inv := fun x ↦ by simp [hMM']
+    right_inv := fun x ↦ by simp [hM'M] }
 
 /-- Linear maps `(n → R) →ₗ[R] (n → R)` are algebra equivalent to `Matrix n n R`. -/
 def LinearMap.toMatrixAlgEquiv' : ((n → R) →ₗ[R] n → R) ≃ₐ[R] Matrix n n R :=

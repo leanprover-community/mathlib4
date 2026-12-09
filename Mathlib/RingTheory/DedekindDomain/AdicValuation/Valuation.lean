@@ -406,7 +406,7 @@ lemma valuation_surjective :
   · simp
   · obtain ⟨π, hπ⟩ := v.valuation_exists_uniformizer K
     refine ⟨π ^ (- log x.val), ?_⟩
-    simp [hπ, exp_log]
+    simp [hπ]
 
 /-- Uniformizers are nonzero. -/
 theorem valuation_uniformizer_ne_zero : Classical.choose (v.valuation_exists_uniformizer K) ≠ 0 :=

@@ -41,7 +41,7 @@ lemma Submodule.spanRank_baseChange_le : (N.baseChange A).spanRank ≤ N.spanRan
 lemma Submodule.FG.spanFinrank_baseChange_le (fg : N.FG) :
     (N.baseChange A).spanFinrank ≤ N.spanFinrank := by
   grw [spanFinrank, spanRank_baseChange_le, Cardinal.toNat_lift, spanFinrank]
-  simp [Cardinal.lift_lt_aleph0, spanRank_finite_iff_fg.mpr fg]
+  simp [spanRank_finite_iff_fg.mpr fg]
 
 lemma TensorProduct.spanRank_top_le : (⊤ : Submodule A (A ⊗[R] N)).spanRank ≤ N.spanRank.lift := by
   grw [← Submodule.baseChange_top, ← N.spanRank_top, spanRank_baseChange_le]

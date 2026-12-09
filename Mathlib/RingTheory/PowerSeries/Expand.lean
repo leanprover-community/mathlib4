@@ -59,7 +59,7 @@ theorem expand_X : expand p hp (X (R := R)) = X ^ p :=
 @[simp]
 theorem expand_monomial (d : ℕ) (r : R) :
     expand p hp (monomial d r) = monomial (p * d) r := by
-  simp [expand, monomial, MvPowerSeries.expand_monomial]
+  simp [expand, monomial]
 
 @[simp]
 theorem expand_one : expand 1 one_ne_zero = AlgHom.id R (PowerSeries R) := by
@@ -70,7 +70,7 @@ theorem expand_one_apply (f : PowerSeries R) : expand 1 one_ne_zero f = f := by 
 @[simp]
 theorem map_expand (f : R →+* S) (φ : PowerSeries R) :
     map f (expand p hp φ) = expand p hp (map f φ) := by
-  simp [map, expand, MvPowerSeries.map_expand]
+  simp [map, expand]
 
 theorem expand_subst {f : MvPowerSeries τ S} (hf : HasSubst f) (φ : PowerSeries S) :
     (subst f φ).expand p hp = subst (f.expand p hp) φ := by

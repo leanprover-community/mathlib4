@@ -109,7 +109,7 @@ Although `Unique` implies `DecidableEq` and `Fintype`, the instances might
 not be syntactically equal. Thus, we need to fill in the args explicitly. -/
 @[simp]
 theorem det_unique {n : Type*} [Unique n] [DecidableEq n] [Fintype n] (A : Matrix n n R) :
-    det A = A default default := by simp [det_apply, univ_unique]
+    det A = A default default := by simp [det_apply]
 
 theorem det_eq_elem_of_subsingleton [Subsingleton n] (A : Matrix n n R) (k : n) :
     det A = A k k := by
@@ -419,7 +419,7 @@ theorem det_updateRow_add (M : Matrix n n R) (j : n) (u v : n → R) :
 theorem det_updateCol_add (M : Matrix n n R) (j : n) (u v : n → R) :
     det (updateCol M j <| u + v) = det (updateCol M j u) + det (updateCol M j v) := by
   rw [← det_transpose, ← updateRow_transpose, det_updateRow_add]
-  simp [updateRow_transpose, det_transpose]
+  simp [updateRow_transpose]
 
 theorem det_updateRow_smul (M : Matrix n n R) (j : n) (s : R) (u : n → R) :
     det (updateRow M j <| s • u) = s * det (updateRow M j u) :=
@@ -428,7 +428,7 @@ theorem det_updateRow_smul (M : Matrix n n R) (j : n) (s : R) (u : n → R) :
 theorem det_updateCol_smul (M : Matrix n n R) (j : n) (s : R) (u : n → R) :
     det (updateCol M j <| s • u) = s * det (updateCol M j u) := by
   rw [← det_transpose, ← updateRow_transpose, det_updateRow_smul]
-  simp [updateRow_transpose, det_transpose]
+  simp [updateRow_transpose]
 
 theorem det_updateRow_smul_left (M : Matrix n n R) (j : n) (s : R) (u : n → R) :
     det (updateRow (s • M) j u) = s ^ (Fintype.card n - 1) * det (updateRow M j u) :=
@@ -437,7 +437,7 @@ theorem det_updateRow_smul_left (M : Matrix n n R) (j : n) (s : R) (u : n → R)
 theorem det_updateCol_smul_left (M : Matrix n n R) (j : n) (s : R) (u : n → R) :
     det (updateCol (s • M) j u) = s ^ (Fintype.card n - 1) * det (updateCol M j u) := by
   rw [← det_transpose, ← updateRow_transpose, transpose_smul, det_updateRow_smul_left]
-  simp [updateRow_transpose, det_transpose]
+  simp [updateRow_transpose]
 
 theorem det_updateRow_sum_aux (M : Matrix n n R) {j : n} (s : Finset n) (hj : j ∉ s) (c : n → R)
     (a : R) :
@@ -592,7 +592,7 @@ theorem det_eq_of_forall_row_eq_smul_add_pred_aux {n : ℕ} (k : Fin (n + 1)) :
   have hM : M = updateRow M' k.succ (M' k.succ + c k • M (Fin.castSucc k)) := by
     ext i j
     by_cases hi : i = k.succ
-    · simp [hi, hM', hsucc, updateRow_self]
+    · simp [hi, hM', hsucc]
     rw [updateRow_ne hi, hM', updateRow_ne hi]
   have k_ne_succ : (Fin.castSucc k) ≠ k.succ := Fin.castSucc_lt_succ.ne
   have M_k : M (Fin.castSucc k) = M' (Fin.castSucc k) := (updateRow_ne k_ne_succ).symm
@@ -767,7 +767,7 @@ theorem det_succ_column_zero {n : ℕ} (A : Matrix (Fin n.succ) (Fin n.succ) R) 
   -- `univ_perm_fin_succ` gives a different embedding of `Perm (Fin n)` into
   -- `Perm (Fin n.succ)` than the determinant of the submatrix we want,
   -- permute `A` so that we get the correct one.
-  have : (-1 : R) ^ (i : ℕ) = (Perm.sign i.cycleRange) := by simp [Fin.sign_cycleRange]
+  have : (-1 : R) ^ (i : ℕ) = (Perm.sign i.cycleRange) := by simp
   rw [Fin.val_succ, pow_succ', this, mul_assoc, mul_assoc, mul_left_comm (ε _),
     ← det_permute, Matrix.det_apply, Finset.mul_sum, Finset.mul_sum]
   -- now we just need to move the corresponding parts to the same place

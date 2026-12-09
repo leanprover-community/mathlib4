@@ -157,7 +157,7 @@ def reindex (l : Subspace η α ι) (eη : η ≃ η') (eα : α ≃ α') (eι :
 
 protected lemma IsMono.reindex {eη : η ≃ η'} {eα : α ≃ α'} {eι : ι ≃ ι'} {C : (ι → α) → κ}
     (hl : l.IsMono C) : (l.reindex eη eα eι).IsMono fun x ↦ C <| eα.symm ∘ x ∘ eι := by
-  simp [reindex_isMono, Function.comp_assoc]; simpa [← Function.comp_assoc]
+  simp [Function.comp_assoc]; simpa [← Function.comp_assoc]
 
 end Subspace
 
@@ -226,7 +226,7 @@ def toSubspace (l : Line (η → α) ι) : Subspace η α (ι × η) where
 
 @[simp] lemma toSubspace_apply (l : Line (η → α) ι) (a ie) :
     ⇑l.toSubspace a ie = l a ie.1 ie.2 := by
-  cases h : l.idxFun ie.1 <;> simp [toSubspace, h, coe_apply, Subspace.coe_apply]
+  cases h : l.idxFun ie.1 <;> simp [toSubspace, h, Subspace.coe_apply]
 
 @[simp] lemma toSubspace_isMono {l : Line (η → α) ι} {C : (ι × η → α) → κ} :
     l.toSubspace.IsMono C ↔ l.IsMono fun x : ι → η → α ↦ C fun (i, e) ↦ x i e := by
@@ -482,7 +482,7 @@ theorem exists_mono_homothetic_copy {M κ : Type*} [AddCommMonoid M] (S : Finset
     intro i hi
     rw [hs, Finset.compl_filter, Finset.mem_filter] at hi
     obtain ⟨y, hy⟩ := Option.ne_none_iff_exists.mp hi.right
-    simp [← hy, Option.map_some, Option.getD]
+    simp [← hy, Option.getD]
 
 namespace Subspace
 

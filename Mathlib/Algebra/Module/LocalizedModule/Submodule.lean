@@ -332,7 +332,7 @@ lemma ker_localizedMap_eq_localized₀_ker (g : M →ₗ[R] P) :
     obtain ⟨c, hc⟩ := h
     refine ⟨c • a, by simpa, c * b, by simp⟩
   · rintro ⟨m, hm, a, ha, rfl⟩
-    simp [IsLocalizedModule.map_mk', hm]
+    simp [hm]
 
 lemma localized'_ker_eq_ker_localizedMap (g : M →ₗ[R] P) :
     (ker g).localized' S p f = ker ((map p f f' g).extendScalarsOfIsLocalization p S) :=
@@ -351,7 +351,7 @@ This is a localization map by `LinearMap.toKerLocalized_isLocalizedModule`.
 @[simps!]
 noncomputable def toKerIsLocalized (g : M →ₗ[R] P) :
     ker g →ₗ[R] ker (map p f f' g) :=
-  f.restrict (fun x hx ↦ by simp [mem_ker, mem_ker.mp hx])
+  f.restrict (fun x hx ↦ by simp [mem_ker.mp hx])
 
 include S in
 /-- The canonical map to the kernel of the localization of `g` is localizing.

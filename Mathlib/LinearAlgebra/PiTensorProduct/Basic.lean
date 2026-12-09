@@ -174,15 +174,15 @@ def liftAddHom (φ : (R × Π i, s i) → F)
     AddCon.addConGen_le.2 fun x y hxy ↦
       match hxy with
       | Eqv.of_zero r' f i hf =>
-        (AddCon.ker_rel _).2 <| by simp [FreeAddMonoid.lift_eval_of, C0 r' f i hf]
+        (AddCon.ker_rel _).2 <| by simp [C0 r' f i hf]
       | Eqv.of_zero_scalar f =>
-        (AddCon.ker_rel _).2 <| by simp [FreeAddMonoid.lift_eval_of, C0']
+        (AddCon.ker_rel _).2 <| by simp [C0']
       | Eqv.of_add inst z f i m₁ m₂ =>
-        (AddCon.ker_rel _).2 <| by simp [FreeAddMonoid.lift_eval_of, @C_add inst]
+        (AddCon.ker_rel _).2 <| by simp [@C_add inst]
       | Eqv.of_add_scalar z₁ z₂ f =>
-        (AddCon.ker_rel _).2 <| by simp [FreeAddMonoid.lift_eval_of, C_add_scalar]
+        (AddCon.ker_rel _).2 <| by simp [C_add_scalar]
       | Eqv.of_smul inst z f i r' =>
-        (AddCon.ker_rel _).2 <| by simp [FreeAddMonoid.lift_eval_of, @C_smul inst]
+        (AddCon.ker_rel _).2 <| by simp [@C_smul inst]
       | Eqv.add_comm x y =>
         (AddCon.ker_rel _).2 <| by simp_rw [map_add, add_comm]
 
@@ -835,7 +835,7 @@ theorem subsingletonEquiv_symm_apply (x : s i₀) :
 @[simp]
 lemma subsingletonEquiv_symm_apply' (x : M) :
   (subsingletonEquiv (s := fun _ ↦ M) i₀).symm x = (tprod R fun _ ↦ x) := by
-  simp [LinearEquiv.symm_apply_eq, subsingletonEquiv_apply_tprod]
+  simp [LinearEquiv.symm_apply_eq]
 
 end subsingleton
 

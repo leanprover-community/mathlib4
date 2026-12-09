@@ -30,7 +30,7 @@ namespace Int
 theorem cast_div_charZero {k : Type*} [DivisionRing k] [CharZero k] {m n : ℤ} (n_dvd : n ∣ m) :
     ((m / n : ℤ) : k) = m / n := by
   rcases eq_or_ne n 0 with (rfl | hn)
-  · simp [Int.ediv_zero]
+  · simp
   · exact cast_div n_dvd (cast_ne_zero.mpr hn)
 
 -- Necessary for confluence with `ofNat_ediv` and `cast_div_charZero`.

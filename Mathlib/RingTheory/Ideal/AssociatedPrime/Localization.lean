@@ -46,7 +46,7 @@ lemma mem_associatedPrimes_of_comap_mem_associatedPrimes_of_isLocalizedModule
   · refine (IsLocalization.isPrime_iff_isPrime_disjoint S _ _).mpr
       ⟨hp, (IsLocalization.disjoint_under_iff S R' p).mpr ?_⟩
     by_contra eqtop
-    simp [eqtop, Ideal.comap_top, Ideal.isPrime_iff] at hp
+    simp [eqtop, Ideal.isPrime_iff] at hp
   · use f x
     ext t
     rcases IsLocalization.exists_mk'_eq S t with ⟨r, s, hrs⟩
@@ -58,7 +58,7 @@ lemma mem_associatedPrimes_of_comap_mem_associatedPrimes_of_isLocalizedModule
       exact hSR'.mk'_mem_iff.mp h
     · have : hSR'.mk' R' r s = hSR'.mk' R' (t.val * r) 1 * hSR'.mk' R' 1 (t * s) := by
         rw [← hSR'.mk'_mul, mul_one, one_mul, ← sub_eq_zero, ← hSR'.mk'_sub, Submonoid.coe_mul]
-        simp [← mul_assoc, mul_comm r t.val, IsLocalization.mk'_zero]
+        simp [← mul_assoc, mul_comm r t.val]
       rw [this]
       apply Ideal.IsTwoSided.mul_mem_of_left
       rw [IsLocalization.mk'_one, ← Ideal.mem_comap, hx]

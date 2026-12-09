@@ -50,7 +50,7 @@ theorem pure_apply : pure a a' = if a' = a then 1 else 0 := rfl
 
 @[simp]
 theorem support_pure : (pure a).support = {a} :=
-  Set.ext fun a' => by simp [mem_support_iff]
+  Set.ext fun a' => by simp
 
 theorem mem_support_pure_iff : a' ∈ (pure a).support ↔ a' = a := by simp
 
@@ -115,7 +115,7 @@ theorem bind_apply (b : β) : p.bind f b = ∑' a, p a * f a b := rfl
 
 @[simp]
 theorem support_bind : (p.bind f).support = ⋃ a ∈ p.support, (f a).support :=
-  Set.ext fun b => by simp [mem_support_iff, not_or]
+  Set.ext fun b => by simp
 
 theorem mem_support_bind_iff (b : β) :
     b ∈ (p.bind f).support ↔ ∃ a ∈ p.support, b ∈ (f a).support := by

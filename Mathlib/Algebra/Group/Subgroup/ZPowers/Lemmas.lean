@@ -109,7 +109,7 @@ lemma range_nsmulAddMonoidHom (n : ℕ) : (nsmulAddMonoidHom n).range = zmultipl
 theorem closure_eq_zmultiples (a b : ℤ) : closure {a, b} = zmultiples (a.gcd b : ℤ) := by
   apply le_antisymm
   · grind [closure_le, mem_zmultiples_iff, SetLike.mem_coe, gcd_dvd_left, gcd_dvd_right]
-  · simp [zmultiples_le, mem_closure_pair, gcd_eq_gcd_ab, mul_comm]
+  · simp [mem_closure_pair, gcd_eq_gcd_ab, mul_comm]
 
 theorem closure_eq_zmultiples_finsetGcd (s : Finset ℤ) : closure s = zmultiples (s.gcd id) := by
   apply le_antisymm

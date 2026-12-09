@@ -602,7 +602,7 @@ theorem move_ok {p k₁ k₂ q s L₁ o L₂} {S : K' → List Γ'} (h₁ : k₁
     cases e
     simp only [List.head?_cons, e₂, List.tail_cons, Bool.cond_false]
     convert! @IH _ (update (update S k₁ Sk) k₂ (a :: S k₂)) _ using 2 <;>
-      simp [Function.update_of_ne, h₁, h₁.symm, e₃, List.reverseAux]
+      simp [h₁, h₁.symm, e₃, List.reverseAux]
     simp [Function.update_comm h₁.symm]
 
 theorem unrev_ok {q s} {S : K' → List Γ'} :
@@ -714,7 +714,7 @@ theorem head_main_ok {q s L} {c d : List Γ'} :
   rw [ite_eq_right (show o ≠ some Γ'.consₗ by cases L <;> simp [o])]
   refine (clear_ok (splitAtPred_eq _ _ _ none [] ?_ ⟨rfl, rfl⟩)).trans ?_
   · exact fun x h => Bool.decide_false (trList_ne_consₗ _ _ h)
-  convert! unrev_ok using 2; simp [List.reverseAux_eq]
+  convert! unrev_ok using 2; simp
 
 theorem head_stack_ok {q s L₁ L₂ L₃} :
     Reaches₁ (TM2.step tr)
@@ -748,7 +748,7 @@ theorem head_stack_ok {q s L₁ L₂ L₃} :
             (fun x h => Bool.decide_false (trList_ne_consₗ _ _ h)) ⟨rfl, by simp⟩))
         ?_
     convert! unrev_ok using 2
-    simp [List.reverseAux_eq]
+    simp
 
 set_option backward.isDefEq.respectTransparency false in
 theorem succ_ok {q s n} {c d : List Γ'} :
@@ -770,7 +770,7 @@ theorem succ_ok {q s n} {c d : List Γ'} :
     simp only [List.reverseAux] at e
     refine h.trans ?_
     convert! unrev_ok using 2
-    simp [e, List.reverseAux_eq]
+    simp [e]
   induction a generalizing s with intro l₁
   | one =>
     refine ⟨Γ'.bit0 :: l₁, [Γ'.bit1], some Γ'.cons, rfl, TransGen.head rfl (TransGen.single ?_)⟩
@@ -816,7 +816,7 @@ theorem pred_ok (q₁ q₂ s v) (c d : List Γ') : ∃ s',
     simp only [List.reverseAux] at e
     refine h.trans ?_
     convert! unrev_ok using 2
-    simp [e, List.reverseAux_eq]
+    simp [e]
   induction a generalizing s with intro l₁
   | one =>
     refine ⟨Γ'.bit1::l₁, [], some Γ'.cons, rfl, TransGen.head rfl (TransGen.single ?_)⟩
@@ -856,7 +856,7 @@ theorem trNormal_respects (c k v s) :
       elim_main, elim_rev, elim_update_rev]
     refine (copy_ok _ none [] (trList v).reverse _ _).trans ?_
     convert! h₂ using 2
-    simp [List.reverseAux_eq, trContStack]
+    simp [trContStack]
   | comp f _ _ IHg => exact IHg (Cont.comp f k) v s
   | case f g IHf IHg =>
     rw [stepNormal]
@@ -1060,7 +1060,7 @@ theorem codeSupp_tail (k) : codeSupp Code.tail k = trStmts₁ (trNormal Code.tai
 theorem codeSupp_cons (f fs k) :
     codeSupp (Code.cons f fs) k =
       trStmts₁ (trNormal (Code.cons f fs) k) ∪ codeSupp f (Cont'.cons₁ fs k) := by
-  simp [codeSupp, codeSupp', contSupp, Finset.union_assoc]
+  simp [codeSupp, codeSupp', contSupp]
 
 @[simp]
 theorem codeSupp_comp (f g k) :
@@ -1074,12 +1074,12 @@ theorem codeSupp_comp (f g k) :
 theorem codeSupp_case (f g k) :
     codeSupp (Code.case f g) k =
       trStmts₁ (trNormal (Code.case f g) k) ∪ (codeSupp f k ∪ codeSupp g k) := by
-  simp [codeSupp, codeSupp', Finset.union_assoc, Finset.union_left_comm]
+  simp [codeSupp, codeSupp', Finset.union_left_comm]
 
 @[simp]
 theorem codeSupp_fix (f k) :
     codeSupp (Code.fix f) k = trStmts₁ (trNormal (Code.fix f) k) ∪ codeSupp f (Cont'.fix f k) := by
-  simp [codeSupp, codeSupp', contSupp, Finset.union_assoc, Finset.union_left_comm]
+  simp [codeSupp, codeSupp', contSupp, Finset.union_left_comm]
 
 @[simp]
 theorem contSupp_cons₁ (fs k) :
@@ -1244,7 +1244,7 @@ theorem codeSupp'_supports {S c k} (H : codeSupp c k ⊆ S) : Supports (codeSupp
 
 theorem contSupp_supports {S k} (H : contSupp k ⊆ S) : Supports (contSupp k) S := by
   induction k with
-  | halt => simp [contSupp_halt, Supports]
+  | halt => simp [Supports]
   | cons₁ f k IH =>
     have H₁ := H; rw [contSupp_cons₁] at H₁; have H₂ := Finset.union_subset_right H₁
     refine trStmts₁_supports' (trNormal_supports H₂) H₁ fun h => ?_

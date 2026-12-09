@@ -70,7 +70,7 @@ one needs this structure (for example when considering standard subspaces), one 
 ClosedSubmodule` and not declare another instance. -/
 noncomputable scoped instance : InnerProductSpace ℝ H where
   inner x y := ⟪x, y⟫.re
-  norm_sq_eq_re_inner := by simp [RCLike.re_to_real, ipc.norm_sq_eq_re_inner]
+  norm_sq_eq_re_inner := by simp [ipc.norm_sq_eq_re_inner]
   conj_inner_symm x y := by
     simp only [← ipc.conj_inner_symm x y, conj_trivial]
     rfl
@@ -208,9 +208,9 @@ noncomputable def mulI (S : StandardSubspace H) : StandardSubspace H where
 noncomputable def symplComp [CompleteSpace H] (S : StandardSubspace H) : StandardSubspace H where
   toClosedSubmodule := S.toClosedSubmodule.symplComp
   IsSeparating := by
-    simp [mulI_symplComp, ClosedSubmodule.inf_orthogonal, sup_comm, S.IsCyclic]
+    simp [ClosedSubmodule.inf_orthogonal, sup_comm, S.IsCyclic]
   IsCyclic := by
-    simp [mulI_symplComp, ClosedSubmodule.sup_orthogonal, inf_comm, S.IsSeparating]
+    simp [ClosedSubmodule.sup_orthogonal, inf_comm, S.IsSeparating]
 
 @[simp]
 theorem symplComp_symplComp_eq [CompleteSpace H] (S : StandardSubspace H) :

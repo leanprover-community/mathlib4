@@ -326,7 +326,7 @@ theorem arccos_zero : arccos 0 = π / 2 := by simp [arccos]
 theorem arccos_one : arccos 1 = 0 := by simp [arccos]
 
 @[simp]
-theorem arccos_neg_one : arccos (-1) = π := by simp [arccos, add_halves]
+theorem arccos_neg_one : arccos (-1) = π := by simp [arccos]
 
 @[simp]
 theorem arccos_eq_zero {x} : arccos x = 0 ↔ 1 ≤ x := by simp [arccos, sub_eq_zero]

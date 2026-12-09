@@ -251,9 +251,9 @@ theorem isSimpleOrder_blockMem_iff_isPreprimitive [IsPretransitive G X] [Nontriv
     simp only [← Subtype.coe_inj]
     cases hGX'.isTrivialBlock_of_isBlock hB with
     | inl h =>
-      simp [BlockMem.coe_bot, h.eq_singleton_of_mem haB]
+      simp [h.eq_singleton_of_mem haB]
     | inr h =>
-      simp [BlockMem.coe_top, h]
+      simp [h]
 
 /-- A pretransitive action is preprimitive
 iff the stabilizer of any point is a maximal subgroup (Wielandt, th. 7.5) -/

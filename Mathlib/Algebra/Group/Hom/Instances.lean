@@ -199,8 +199,8 @@ def flip {mM : MulOneClass M} {mN : MulOneClass N} {mP : CommMonoid P} (f : M �
     N →* M →* P where
   toFun y :=
     { toFun := fun x => f x y,
-      map_one' := by simp [f.map_one, one_apply],
-      map_mul' := fun x₁ x₂ => by simp [f.map_mul, mul_apply] }
+      map_one' := by simp [f.map_one],
+      map_mul' := fun x₁ x₂ => by simp [f.map_mul] }
   map_one' := ext fun x => (f x).map_one
   map_mul' y₁ y₂ := ext fun x => (f x).map_mul y₁ y₂
 

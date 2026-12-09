@@ -692,7 +692,7 @@ theorem uniformContinuous_of_const {c : α → β} (h : ∀ a b, c a = c b) :
     UniformContinuous c :=
   have : (fun x : α × α => (c x.fst, c x.snd)) ⁻¹' SetRel.id = univ :=
     eq_univ_iff_forall.2 fun ⟨a, b⟩ => h a b
-  le_trans (map_le_iff_le_comap.2 <| by simp [comap_principal, this]) refl_le_uniformity
+  le_trans (map_le_iff_le_comap.2 <| by simp [this]) refl_le_uniformity
 
 @[fun_prop]
 theorem uniformContinuous_id : UniformContinuous (@id α) := tendsto_id

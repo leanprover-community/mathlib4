@@ -239,7 +239,7 @@ theorem degreeOf_zero (n : σ) : degreeOf n (0 : MvPolynomial σ R) = 0 := by
 
 @[simp]
 theorem degreeOf_one (n : σ) : degreeOf n (1 : MvPolynomial σ R) = 0 := by
-  classical simp [degreeOf_def, degrees_one]
+  classical simp [degreeOf_def]
 
 @[simp]
 theorem degreeOf_C (a : R) (x : σ) : degreeOf x (C a : MvPolynomial σ R) = 0 := by
@@ -249,7 +249,7 @@ theorem degreeOf_X [DecidableEq σ] (i j : σ) [Nontrivial R] :
     degreeOf i (X j : MvPolynomial σ R) = if i = j then 1 else 0 := by
   by_cases c : i = j
   · simp only [c, ite_true, degreeOf_def, degrees_X, Multiset.count_singleton]
-  simp [c, degreeOf_def, degrees_X]
+  simp [c, degreeOf_def]
 
 @[simp] theorem degreeOf_X_self [Nontrivial R] (i : σ) :
     (X i : MvPolynomial σ R).degreeOf i = 1 := by
@@ -523,7 +523,7 @@ theorem totalDegree_monomial_le (s : σ →₀ ℕ) (c : R) :
 
 @[simp]
 theorem totalDegree_X_pow [Nontrivial R] (s : σ) (n : ℕ) :
-    (X s ^ n : MvPolynomial σ R).totalDegree = n := by simp [X_pow_eq_monomial, one_ne_zero]
+    (X s ^ n : MvPolynomial σ R).totalDegree = n := by simp [X_pow_eq_monomial]
 
 theorem totalDegree_list_prod (l : List (MvPolynomial σ R)) :
     l.prod.totalDegree ≤ (l.map MvPolynomial.totalDegree).sum :=

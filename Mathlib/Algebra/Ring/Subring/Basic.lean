@@ -619,7 +619,7 @@ theorem exists_list_of_mem_closure {R} [Ring R] {s : Set R} {x : R} (hx : x ∈ 
       List.forall_mem_map.2 fun j hj => List.forall_mem_cons.2 ⟨Or.inr rfl, hL.1 j hj⟩,
       hL.2 ▸
         List.recOn L (by simp)
-          (by simp +contextual [List.map_cons, add_comm])⟩
+          (by simp +contextual [add_comm])⟩
 
 variable (R) in
 /-- `closure` forms a Galois insertion with the coercion to set. -/

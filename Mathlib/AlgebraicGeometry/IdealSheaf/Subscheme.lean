@@ -352,7 +352,7 @@ private lemma glueDataObjMap_ι (U V : X.affineOpens) (h : U ≤ V) :
   simp_rw [← Category.assoc]
   congr 1
   rw [← cancel_mono (glueDataObjι _ _)]
-  simp [pullback_inv_fst_snd_of_right_isIso_assoc, H]
+  simp [H]
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in

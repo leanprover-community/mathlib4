@@ -165,7 +165,7 @@ instance count.isFiniteMeasure [Finite α] :
   ⟨by simp [Measure.count_apply]⟩
 
 @[simp]
-lemma count_univ : count (univ : Set α) = ENat.card α := by simp [count_apply .univ, encard_univ]
+lemma count_univ : count (univ : Set α) = ENat.card α := by simp [count_apply .univ]
 
 @[simp] lemma count_real_univ : count.real (.univ : Set α) = Nat.card α := by simp [Measure.real]
 

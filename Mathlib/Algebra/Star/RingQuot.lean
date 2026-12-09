@@ -55,10 +55,10 @@ def starRing {R : Type u} [Semiring R] [StarRing R] (r : R → R → Prop)
     simp [star'_quot]
   star_mul := by
     rintro ⟨⟨⟩⟩ ⟨⟨⟩⟩
-    simp [star'_quot, mul_quot, star_mul]
+    simp [star'_quot, mul_quot]
   star_add := by
     rintro ⟨⟨⟩⟩ ⟨⟨⟩⟩
-    simp [star'_quot, add_quot, star_add]
+    simp [star'_quot, add_quot]
 
 end StarRing
 

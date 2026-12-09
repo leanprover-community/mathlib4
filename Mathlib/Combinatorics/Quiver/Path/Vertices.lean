@@ -63,7 +63,7 @@ lemma vertices_length {V : Type*} [Quiver V] {a b : V} (p : Path a b) :
   induction p with
   | nil => simp
   | cons p' e ih =>
-    simp [vertices_cons, length_cons, ih]
+    simp [ih]
 
 lemma length_vertices_pos {a b : V} (p : Path a b) :
     0 < p.vertices.length := by simp
@@ -228,7 +228,7 @@ theorem exists_eq_comp_and_notMem_tail_of_mem_vertices {v : V} (hv : v ∈ p.ver
     have h_case₁ : v = (pPrev.cons e).end → ∃ (p₁ : Path a v) (p₂ : Path v (pPrev.cons e).end),
         pPrev.cons e = p₁.comp p₂ ∧ v ∉ p₂.vertices.tail := by
       rintro rfl
-      exact ⟨pPrev.cons e, Path.nil, by simp [comp_nil], by simp [vertices_nil]⟩
+      exact ⟨pPrev.cons e, Path.nil, by simp, by simp⟩
     have h_case₂ : v ∈ pPrev.vertices → v ≠ (pPrev.cons e).end →
         ∃ (p₁ : Path a v) (p₂ : Path v (pPrev.cons e).end),
           pPrev.cons e = p₁.comp p₂ ∧ v ∉ p₂.vertices.tail := by

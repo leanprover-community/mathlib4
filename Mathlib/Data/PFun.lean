@@ -438,12 +438,12 @@ theorem preimage_union (s t : Set β) : f.preimage (s ∪ t) = f.preimage s ∪ 
   SetRel.preimage_union _ s t
 
 @[simp]
-theorem preimage_univ : f.preimage Set.univ = f.Dom := by ext; simp [mem_preimage, mem_dom]
+theorem preimage_univ : f.preimage Set.univ = f.Dom := by ext; simp
 
 theorem coe_preimage (f : α → β) (s : Set β) : (f : α →. β).preimage s = f ⁻¹' s := by ext; simp
 
 @[simp]
-theorem preimage_empty : f.preimage ∅ = ∅ := by ext; simp [mem_preimage]
+theorem preimage_empty : f.preimage ∅ = ∅ := by ext; simp
 
 theorem disjoint_preimage_of_disjoint {s t : Set β} (h : Disjoint s t) :
     Disjoint (f.preimage s) (f.preimage t) := by
@@ -486,7 +486,7 @@ theorem core_inter (s t : Set β) : f.core (s ∩ t) = f.core s ∩ f.core t :=
   SetRel.core_inter _ s t
 
 theorem mem_core_res (f : α → β) (s : Set α) (t : Set β) (x : α) :
-    x ∈ (res f s).core t ↔ x ∈ s → f x ∈ t := by simp [mem_core, mem_res]
+    x ∈ (res f s).core t ↔ x ∈ s → f x ∈ t := by simp [mem_res]
 
 theorem core_res (f : α → β) (s : Set α) (t : Set β) : (res f s).core t = sᶜ ∪ f ⁻¹' t := by
   ext x

@@ -84,7 +84,7 @@ theorem det_eq_sum_column_mul_submatrix_succAbove_succAbove_det {n : ℕ}
   conv_lhs =>
     enter [2, 2, i]
     rw [hv _ i.prop, mul_zero, zero_mul]
-  simp [Finset.sum_const_zero, add_zero]
+  simp
 
 /-- Let `M` be a `(n+1) × (n+1)` matrix. Assume that all rows, but the `i₀`-row, sums to zero.
 Then its determinant is, up to sign, the sum of the `i₀`-row times the determinant of the

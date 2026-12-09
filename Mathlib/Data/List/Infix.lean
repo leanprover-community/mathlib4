@@ -161,7 +161,7 @@ theorem infix_singleton_iff (xs : List α) (x : α) :
     xs <:+: [x] ↔ xs = [] ∨ xs = [x] := by
   match xs with
   | [] => simp
-  | [_] => simp [List.singleton_infix_singleton_iff]
+  | [_] => simp
   | _ :: _ :: _ =>
     constructor
     · rintro ⟨_ | _, _, h⟩ <;> simp at h
@@ -261,7 +261,7 @@ theorem tails_append :
 -- the lemma names `inits_eq_tails` and `tails_eq_inits` are like `sublists_eq_sublists'`
 theorem inits_eq_tails : ∀ l : List α, l.inits = (reverse <| map reverse <| tails <| reverse l)
   | [] => by simp
-  | a :: l => by simp [inits_eq_tails l, map_inj_left, ← map_reverse]
+  | a :: l => by simp [inits_eq_tails l, ← map_reverse]
 
 theorem tails_eq_inits : ∀ l : List α, l.tails = (reverse <| map reverse <| inits <| reverse l)
   | [] => by simp

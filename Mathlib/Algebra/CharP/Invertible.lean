@@ -86,7 +86,7 @@ theorem CharP.isUnit_ofNat_iff {n : ℕ} [n.AtLeastTwo] (hp : p.Prime) :
 theorem CharP.isUnit_intCast_iff {z : ℤ} (hp : p.Prime) : IsUnit (z : R) ↔ ¬↑p ∣ z := by
   obtain ⟨n, rfl | rfl⟩ := z.eq_nat_or_neg
   · simp [CharP.isUnit_natCast_iff hp, Int.ofNat_dvd]
-  · simp [CharP.isUnit_natCast_iff hp, Int.dvd_neg, Int.ofNat_dvd]
+  · simp [CharP.isUnit_natCast_iff hp, Int.ofNat_dvd]
 
 end Ring
 

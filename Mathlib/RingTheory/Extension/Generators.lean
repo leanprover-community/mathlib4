@@ -262,7 +262,7 @@ def baseChange (T) [CommRing T] [Algebra R T] (P : Generators R S ι) :
       | C a =>
         rw [aeval_C, aeval_C, TensorProduct.algebraMap_apply, algebraMap_eq_smul_one, smul_tmul,
           algebraMap_eq_smul_one]
-      | add p q hp hq => simp [map_add, tmul_add, hp, hq]
+      | add p q hp hq => simp [tmul_add, hp, hq]
       | mul_X p i hp => simp [hp]
     rw [this, P.aeval_val_σ, smul_tmul', smul_eq_mul, mul_one]
   | add x y ex ey =>

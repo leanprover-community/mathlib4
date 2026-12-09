@@ -1001,7 +1001,7 @@ theorem ContDiffAt.differentiableAt_iteratedFDeriv
     {f : E → F} {n : ℕ∞ω} {m : ℕ} {x : E} (h : ContDiffAt 𝕜 n f x) (hmn : ↑m < n) :
     DifferentiableAt 𝕜 (iteratedFDeriv 𝕜 m f) x := by
   rw [← differentiableWithinAt_univ]
-  convert (h.differentiableWithinAt_iteratedFDerivWithin hmn (by simp [uniqueDiffOn_univ]))
+  convert (h.differentiableWithinAt_iteratedFDerivWithin hmn (by simp))
   exact iteratedFDerivWithin_univ.symm
 
 @[fun_prop]
@@ -1126,7 +1126,7 @@ theorem contDiff_zero : ContDiff 𝕜 0 f ↔ Continuous f := by
   exact contDiffOn_zero
 
 theorem contDiffAt_zero : ContDiffAt 𝕜 0 f x ↔ ∃ u ∈ 𝓝 x, ContinuousOn f u := by
-  rw [← contDiffWithinAt_univ]; simp [contDiffWithinAt_zero, nhdsWithin_univ]
+  rw [← contDiffWithinAt_univ]; simp [contDiffWithinAt_zero]
 
 theorem contDiffAt_one_iff :
     ContDiffAt 𝕜 1 f x ↔

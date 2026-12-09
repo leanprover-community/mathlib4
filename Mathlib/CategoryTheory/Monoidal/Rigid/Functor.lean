@@ -46,7 +46,7 @@ variable [LeftRigidCategory C]
 public def leftDualFunctor : C ⥤ (Cᵒᵖ)ᴹᵒᵖ where
   obj X := mop (op (ᘁX))
   map f := (ᘁf).op.mop
-  map_id X := by simp [leftAdjointMate_id]
+  map_id X := by simp
   map_comp f g := by simp [comp_leftAdjointMate]
 
 end LeftRigid
@@ -60,7 +60,7 @@ variable [RightRigidCategory C]
 public def rightDualFunctor : C ⥤ (Cᵒᵖ)ᴹᵒᵖ where
   obj X := mop (op (Xᘁ))
   map f := (fᘁ).op.mop
-  map_id X := by simp [rightAdjointMate_id]
+  map_id X := by simp
   map_comp f g := by simp [comp_rightAdjointMate]
 
 end RightRigid

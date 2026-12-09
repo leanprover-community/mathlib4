@@ -881,7 +881,7 @@ lemma isClosed_singleton_inter [T1Space X] {A : Set X} {a : X} : IsClosed ({a} �
 theorem singleton_mem_nhdsWithin_of_mem_discrete {s : Set X} (hs : IsDiscrete s) {x : X}
     (hx : x ∈ s) : {x} ∈ 𝓝[s] x := by
   rw [isDiscrete_iff_discreteTopology] at hs
-  have : ({⟨x, hx⟩} : Set s) ∈ 𝓝 (⟨x, hx⟩ : s) := by simp [nhds_discrete]
+  have : ({⟨x, hx⟩} : Set s) ∈ 𝓝 (⟨x, hx⟩ : s) := by simp
   simpa only [nhdsWithin_eq_map_subtypeVal hx, image_singleton] using
     @image_mem_map _ _ _ ((↑) : s → X) _ this
 

@@ -448,7 +448,7 @@ lemma fac' (A : Subtype (IsCardinalFilteredAndHasCardinalLT κ₁ κ₂ J)) :
   let φ : singleton κ₁ κ₂ j ⟶ A := homOfLE (by
     rw [Subtype.mk_le_mk]
     simpa)
-  simp [colimit.ι_π_assoc, fac, ← s.w φ]
+  simp [fac, ← s.w φ]
 
 end isColimit
 

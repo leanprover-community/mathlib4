@@ -681,7 +681,7 @@ theorem fundamentalGroupToMulOpposite_apply_mk_eq {γ : Path x x} {g : G} {Γ : 
 variable {e} in
 theorem unop_fundamentalGroupToMulOpposite_smul :
     (hp.fundamentalGroupToMulOpposite e γ).unop • e.val = hp.isCoveringMap.monodromy γ.asHom e := by
-  simp [fundamentalGroupToMulOpposite, fiberEquivGroup_smul_self]
+  simp [fundamentalGroupToMulOpposite]
 
 variable {e} in
 /-- Moving the basepoint `e` in the fiber by `g` conjugates `fundamentalGroupToMulOpposite`

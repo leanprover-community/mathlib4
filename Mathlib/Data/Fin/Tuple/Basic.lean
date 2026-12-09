@@ -633,7 +633,7 @@ theorem init_update_castSucc : init (update q i.castSucc y) = update (init q) i 
   by_cases h : j = i
   · rw [h]
     simp [init]
-  · simp [init, h, castSucc_inj]
+  · simp [init, h]
 
 /-- `tail` and `init` commute. We state this lemma in a non-dependent setting, as otherwise it
 would involve a cast to convince Lean that the two types are equal, making it harder to use. -/
@@ -660,7 +660,7 @@ theorem comp_snoc {α : Sort*} {β : Sort*} (g : α → β) (q : Fin n → α) (
     g ∘ snoc q y = snoc (g ∘ q) (g y) := by
   ext j
   by_cases h : j.val < n
-  · simp [h, snoc, castSucc_castLT]
+  · simp [h, snoc]
   · rw [eq_last_of_not_lt h]
     simp
 

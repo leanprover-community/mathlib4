@@ -105,7 +105,7 @@ lemma fixedField_bot [IsGalois k K] :
 
 theorem mem_bot_iff_fixed [IsGalois k K] (x : K) :
     x ∈ (⊥ : IntermediateField k K) ↔ ∀ (f : Gal(K/k)), f x = x := by
-  simp [← fixedField_bot, IntermediateField.mem_fixedField_iff]
+  simp [← fixedField_bot]
 
 theorem mem_range_algebraMap_iff_fixed [IsGalois k K] (x : K) :
     x ∈ Set.range (algebraMap k K) ↔ ∀ f : Gal(K/k), f x = x :=

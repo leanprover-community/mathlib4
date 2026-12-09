@@ -281,7 +281,7 @@ theorem coeff_X_add_C_pow (r : R) (n k : ℕ) :
   simp only [lcoeff_apply, ← C_eq_natCast, ← C_pow, coeff_mul_C]
   rw [Finset.sum_eq_single k, coeff_X_pow_self, one_mul]
   · intro _ _ h
-    simp [coeff_X_pow, h.symm]
+    simp [h.symm]
   · simp only [coeff_X_pow_self, one_mul, not_lt, Finset.mem_range]
     intro h
     rw [Nat.choose_eq_zero_of_lt h, Nat.cast_zero, mul_zero]

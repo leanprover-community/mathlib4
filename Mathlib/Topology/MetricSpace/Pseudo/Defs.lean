@@ -953,7 +953,7 @@ theorem tendsto_atTop' [Nonempty β] [SemilatticeSup β] [NoMaxOrder β] {u : β
 
 theorem isOpen_singleton_iff {α : Type*} [PseudoMetricSpace α] {x : α} :
     IsOpen ({x} : Set α) ↔ ∃ ε > 0, ∀ y, dist y x < ε → y = x := by
-  simp [isOpen_iff, subset_singleton_iff, mem_ball]
+  simp [isOpen_iff]
 
 theorem _root_.Dense.exists_dist_lt {s : Set α} (hs : Dense s) (x : α) {ε : ℝ} (hε : 0 < ε) :
     ∃ y ∈ s, dist x y < ε := by
@@ -1157,7 +1157,7 @@ section Real
 /-- Instantiate the reals as a pseudometric space. -/
 instance Real.pseudoMetricSpace : PseudoMetricSpace ℝ where
   dist x y := |x - y|
-  dist_self := by simp [abs_zero]
+  dist_self := by simp
   dist_comm _ _ := abs_sub_comm _ _
   dist_triangle _ _ _ := abs_sub_le _ _ _
 

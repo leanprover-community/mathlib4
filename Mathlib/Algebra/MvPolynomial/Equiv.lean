@@ -101,7 +101,7 @@ theorem coeff_uniqueAlgEquiv [Unique σ] (P : MvPolynomial σ R) (n : ℕ) :
   induction P using induction_on' with
   | monomial d r =>
       rw [uniqueAlgEquiv_monomial, Finsupp.unique_single d]
-      simp [Finsupp.single_apply, MvPolynomial.coeff_monomial]
+      simp [Finsupp.single_apply]
   | add P Q hP hQ =>
       simpa using congrArg₂ (· + ·) hP hQ
 
@@ -427,11 +427,11 @@ def optionEquivLeft : MvPolynomial (Option S₁) R ≃ₐ[R] Polynomial (MvPolyn
 
 @[simp]
 lemma optionEquivLeft_X_some (x : S₁) : optionEquivLeft R S₁ (X (some x)) = Polynomial.C (X x) := by
-  simp [optionEquivLeft_apply, aeval_X]
+  simp [optionEquivLeft_apply]
 
 @[simp]
 lemma optionEquivLeft_X_none : optionEquivLeft R S₁ (X none) = Polynomial.X := by
-  simp [optionEquivLeft_apply, aeval_X]
+  simp [optionEquivLeft_apply]
 
 @[simp]
 lemma optionEquivLeft_C (r : R) : optionEquivLeft R S₁ (C r) = Polynomial.C (C r) := by
@@ -589,10 +589,10 @@ def optionEquivRight : MvPolynomial (Option S₁) R ≃ₐ[R] MvPolynomial S₁ 
           Polynomial.aeval_X, AlgHom.coe_id, id, aevalTower_X])
 
 lemma optionEquivRight_X_some (x : S₁) : optionEquivRight R S₁ (X (some x)) = X x := by
-  simp [optionEquivRight_apply, aeval_X]
+  simp
 
 lemma optionEquivRight_X_none : optionEquivRight R S₁ (X none) = C Polynomial.X := by
-  simp [optionEquivRight_apply, aeval_X]
+  simp
 
 lemma optionEquivRight_C (r : R) : optionEquivRight R S₁ (C r) = C (Polynomial.C r) := by
   simp only [optionEquivRight_apply, aeval_C, algebraMap_apply, Polynomial.algebraMap_eq]
@@ -813,7 +813,7 @@ lemma finSuccEquiv_rename_finSuccEquiv (e : σ ≃ Fin n) (φ : MvPolynomial (Op
       (Polynomial.mapRingHom (rename e).toRingHom).comp (optionEquivLeft R σ) by
     congrm $this φ
   apply ringHom_ext
-  · simp [Polynomial.algebraMap_apply, algebraMap_eq, finSuccEquiv_apply, optionEquivLeft_apply]
+  · simp [finSuccEquiv_apply, optionEquivLeft_apply]
   · rintro (i | i) <;> simp [finSuccEquiv_apply, optionEquivLeft_apply]
 
 end

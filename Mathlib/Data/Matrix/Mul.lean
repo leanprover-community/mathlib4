@@ -464,7 +464,7 @@ protected theorem map_mul [Fintype n] {L : Matrix m n α} {M : Matrix n o α}
     [NonUnitalNonAssocSemiring β] {F} [FunLike F α β] [NonUnitalRingHomClass F α β] {f : F} :
     (L * M).map f = L.map f * M.map f := by
   ext
-  simp [Matrix.mul_apply, map_sum]
+  simp [Matrix.mul_apply]
 
 end NonUnitalNonAssocSemiring
 
@@ -1327,7 +1327,7 @@ variable [Fintype n] [NonAssocSemiring α] [NonAssocSemiring β]
 
 theorem map_matrix_mul (M : Matrix m n α) (N : Matrix n o α) (i : m) (j : o) (f : α →+* β) :
     f ((M * N) i j) = (M.map f * N.map f) i j := by
-  simp [Matrix.mul_apply, map_sum]
+  simp [Matrix.mul_apply]
 
 theorem map_dotProduct [NonAssocSemiring R] [NonAssocSemiring S] (f : R →+* S) (v w : n → R) :
     f (v ⬝ᵥ w) = f ∘ v ⬝ᵥ f ∘ w := by

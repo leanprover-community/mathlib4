@@ -76,7 +76,7 @@ noncomputable def isColimitOf (t : Cocone F) (hsurj : ∀ x : t.pt, ∃ i xi, x 
         ext x
         dsimp
         nth_rw 1 [hf x]
-        simp [← hm, comp_apply] }
+        simp [← hm] }
 
 variable [IsFilteredOrEmpty J]
 

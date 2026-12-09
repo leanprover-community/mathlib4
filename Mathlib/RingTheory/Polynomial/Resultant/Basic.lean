@@ -170,7 +170,7 @@ theorem resultant_C_zero_right (r : R) : resultant f (C r) m 0 = r ^ m := by sim
 theorem resultant_zero_right : resultant f 0 m n = 0 ^ m * f.coeff 0 ^ n := by
   obtain _ | m := m; · simp
   have (i : Fin (m + 1 + n)) : sylvester f 0 (m + 1) n i ⟨0, by lia⟩ = 0 := by
-    simp [sylvester, show (0 : Fin (m + 1 + n)) = Fin.castAdd _ 0 from rfl, Fin.addCases_left]
+    simp [sylvester, show (0 : Fin (m + 1 + n)) = Fin.castAdd _ 0 from rfl]
   simpa [resultant] using Matrix.det_eq_zero_of_column_eq_zero ⟨0, by lia⟩ this
 
 @[simp]
@@ -553,7 +553,7 @@ nonrec lemma resultant_mul_right (f g₁ g₂ : R[X]) (m : ℕ) (hm : f.natDegre
       resultant f g₁ m * resultant f g₂ m := by
   wlog hgn : m = f.natDegree
   · obtain ⟨c, rfl⟩ := le_iff_exists_add.mp hm
-    simp [resultant_add_left_deg, this f g₁ g₂, coeff_mul_degree_add_degree]
+    simp [resultant_add_left_deg, this f g₁ g₂]
     ring_nf
   subst hgn; clear hm
   induction f using induction_of_Splits_of_injective_of_surjective with
@@ -598,7 +598,7 @@ lemma resultant_mul_left (f₁ f₂ g : R[X]) (n : ℕ) (hn : g.natDegree ≤ n)
 
 lemma resultant_self_eq_zero (f : R[X]) (h : f.natDegree ≠ 0) :
     resultant f f = 0 := by
-  simp [resultant_self, h]
+  simp [h]
 
 lemma resultant_dvd_leadingCoeff_pow [IsDomain R] (f g : R[X]) (H : IsCoprime f g) :
     ∃ n, resultant f g ∣ f.leadingCoeff ^ n := by
@@ -746,7 +746,7 @@ lemma resultant_integralNormalization (f g : R[X]) (hg : g.natDegree ≠ 0) :
       ← hf', hgl, ← map_scaleRoots _ _ _ (by simpa [← hfl]), ← hg', integralNormalization_map _ _
       (by simpa [← hgl]), resultant_map_map,
       this f' g' (by simpa [natDegree_eq_natDegree eg]) inferInstance]
-    simp [resultant_map_map]
+    simp
   by_cases hg0 : g = 0; · simp [hg0]
   apply mul_right_injective₀ (a := g.leadingCoeff ^ f.natDegree) (by simp [hg0])
   dsimp

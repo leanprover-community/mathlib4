@@ -106,7 +106,7 @@ lemma HasCoeffs.of_isScalarTower {R₁ : Type*} [CommRing R₁] [Algebra R₀ R�
     [IsScalarTower R₀ R₁ R] [Algebra R₁ S] [IsScalarTower R₁ R S] :
     P.HasCoeffs R₁ := by
   refine ⟨subset_trans (P.coeffs_subset_range R₀) ?_⟩
-  simp [IsScalarTower.algebraMap_eq R₀ R₁ R, RingHom.coe_comp, Set.range_comp]
+  simp [IsScalarTower.algebraMap_eq R₀ R₁ R, Set.range_comp]
 
 instance (s : Set R) : P.HasCoeffs (Algebra.adjoin R₀ s) := HasCoeffs.of_isScalarTower R₀
 

@@ -112,7 +112,7 @@ variable [CompletableTopField K]
 @[norm_cast]
 theorem coe_inv (x : K) : (x : hat K)⁻¹ = ((x⁻¹ : K) : hat K) := by
   by_cases h : x = 0
-  · simp [h, inv_zero, Inv.inv]
+  · simp [h, Inv.inv]
   · conv_lhs => dsimp [Inv.inv]
     rw [ite_eq_right]
     · exact hatInv_extends h

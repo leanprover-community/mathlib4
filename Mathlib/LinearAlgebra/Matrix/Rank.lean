@@ -162,7 +162,7 @@ theorem cRank_one [Semiring R] [DecidableEq m] [StrongRankCondition R] :
 
 @[simp] theorem eRank_one [Semiring R] [DecidableEq m] [StrongRankCondition R] :
     (eRank (1 : Matrix m m R)) = ENat.card m := by
-  simp [← toENat_cRank, Cardinal.toENat_mk]
+  simp [← toENat_cRank]
 
 @[simp]
 theorem rank_one [Fintype n] [Semiring R] [DecidableEq n] [StrongRankCondition R] :
@@ -357,7 +357,7 @@ theorem eRank_submatrix {n : Type un} [Semiring R] (A : Matrix m n R) (em : m₀
 @[simp]
 theorem rank_submatrix [Semiring R] (A : Matrix m n R) (em : m₀ ≃ m) (en : n₀ ≃ n) :
     rank (A.submatrix em en) = rank A := by
-  simp [← eRank_toNat_eq_rank, eRank_submatrix]
+  simp [← eRank_toNat_eq_rank]
 
 theorem lift_cRank_reindex {n : Type un} [Semiring R] (A : Matrix m n R) (em : m ≃ m₀)
     (en : n ≃ n₀) : lift.{um} (cRank (A.reindex em en)) = lift.{um₀} (cRank A) :=

@@ -60,7 +60,7 @@ private theorem ZMod.erdos_ginzburg_ziv_prime (a : ι → ZMod p) (hs : #s = 2 *
   set N := Fintype.card {x // eval x (f₁ s a) = 0 ∧ eval x (f₂ s a) = 0}
   -- Zero is a common root to `f₁` and `f₂`, so `N` is nonzero
   let zero_sol : {x // eval x (f₁ s a) = 0 ∧ eval x (f₂ s a) = 0} :=
-    ⟨0, by simp [f₁, f₂, map_sum, (Fact.out : p.Prime).one_lt, tsub_eq_zero_iff_le]⟩
+    ⟨0, by simp [f₁, f₂, (Fact.out : p.Prime).one_lt, tsub_eq_zero_iff_le]⟩
   have hN₀ : 0 < N := @Fintype.card_pos _ _ ⟨zero_sol⟩
   have hs' : 2 * p - 1 = Fintype.card s := by simp [hs]
   -- Chevalley-Warning gives us that `p ∣ n` because the total degrees of `f₁` and `f₂` are at most

@@ -759,7 +759,7 @@ def toConstProdLinearMap : (V1 →ᵃ[k] V2) ≃ₗ[R] V2 × (V1 →ₗ[k] V2) w
     simp
   right_inv := by
     rintro ⟨v, f⟩
-    ext <;> simp [const_linear]
+    ext <;> simp
   map_add' := by simp
   map_smul' := by simp
 

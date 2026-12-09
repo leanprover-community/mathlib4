@@ -378,7 +378,7 @@ lemma contract_isLoop_iff_mem_closure : (M ／ C).IsLoop e ↔ e ∈ M.closure C
 
 @[simp]
 lemma contract_loops_eq (M : Matroid α) (C : Set α) : (M ／ C).loops = M.closure C \ C := by
-  simp [Set.ext_iff, ← isLoop_iff, contract_isLoop_iff_mem_closure]
+  simp [Set.ext_iff, ← isLoop_iff]
 
 @[simp]
 lemma contract_coloops_eq (M : Matroid α) (C : Set α) : (M ／ C).coloops = M.coloops \ C := by

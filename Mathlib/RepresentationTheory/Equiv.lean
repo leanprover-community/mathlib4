@@ -106,7 +106,7 @@ lemma finsuppTensorLeft_apply_tmul {α : Type*} (f : α →₀ V) (w : W) :
 @[simp]
 lemma finsuppTensorLeft_apply_tmul_apply {α : Type*} (f : α →₀ V) (w : W)
     (i : α) : finsuppTensorLeft σ ρ α (f ⊗ₜ w) i = f i ⊗ₜ w := by classical
-  simp +contextual [finsuppTensorLeft_apply_tmul, Finsupp.sum_apply, Finsupp.single_apply]
+  simp +contextual [finsuppTensorLeft_apply_tmul, Finsupp.single_apply]
 
 @[simp]
 lemma finsuppTensorLeft_symm_apply_single {α : Type*} (i : α) (v : V) (w : W) :
@@ -127,7 +127,7 @@ lemma finsuppTensorRight_apply_tmul {α : Type*} (v : V) (f : α →₀ W) :
 @[simp]
 lemma finsuppTensorRight_apply_tmul_apply {α : Type*} (v : V) (f : α →₀ W)
     (i : α) : finsuppTensorRight σ ρ α (v ⊗ₜ f) i = v ⊗ₜ f i := by classical
-  simp +contextual [finsuppTensorRight_apply_tmul, Finsupp.sum_apply, Finsupp.single_apply]
+  simp +contextual [finsuppTensorRight_apply_tmul, Finsupp.single_apply]
 
 @[simp]
 lemma finsuppTensorRight_symm_apply_single {α : Type*} (i : α) (v : V) (w : W) :

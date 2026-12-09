@@ -54,7 +54,7 @@ theorem invUnitsSub_mul_X (u : Rˣ) : invUnitsSub u * X = invUnitsSub u * C (u :
 
 @[simp]
 theorem invUnitsSub_mul_sub (u : Rˣ) : invUnitsSub u * (C (u : R) - X) = 1 := by
-  simp [mul_sub, sub_sub_cancel]
+  simp [mul_sub]
 
 theorem map_invUnitsSub (f : R →+* S) (u : Rˣ) :
     map f (invUnitsSub u) = invUnitsSub (Units.map (f : R →* S) u) := by
@@ -175,7 +175,7 @@ theorem invOneSubPow_add (e : ℕ) :
 
 theorem one_sub_pow_mul_invOneSubPow_val_add_eq_invOneSubPow_val (e : ℕ) :
     (1 - X) ^ e * (invOneSubPow S (d + e)).val = (invOneSubPow S d).val := by
-  simp [invOneSubPow_add, Units.val_mul, mul_comm, mul_assoc, ← invOneSubPow_inv_eq_one_sub_pow]
+  simp [invOneSubPow_add, mul_comm, mul_assoc, ← invOneSubPow_inv_eq_one_sub_pow]
 
 theorem one_sub_pow_add_mul_invOneSubPow_val_eq_one_sub_pow (e : ℕ) :
     (1 - X) ^ (d + e) * (invOneSubPow S e).val = (1 - X) ^ d := by

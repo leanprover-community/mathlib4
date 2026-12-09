@@ -391,7 +391,7 @@ theorem sign_swap {x y : α} (h : x ≠ y) : sign (swap x y) = -1 :=
 
 @[simp]
 theorem sign_swap' {x y : α} : sign (swap x y) = if x = y then 1 else -1 :=
-  if H : x = y then by simp [H, swap_self] else by simp [sign_swap H, H]
+  if H : x = y then by simp [H] else by simp [sign_swap H, H]
 
 theorem IsSwap.sign_eq {f : Perm α} (h : f.IsSwap) : sign f = -1 :=
   let ⟨_, _, hxy⟩ := h

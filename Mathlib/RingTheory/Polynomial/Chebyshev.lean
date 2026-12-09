@@ -157,7 +157,7 @@ theorem T_eval_one (n : ℤ) : (T R n).eval 1 = 1 := by
   induction n using Polynomial.Chebyshev.induct with
   | zero => simp
   | one => simp
-  | add_two n ih1 ih2 => simp [T_add_two, ih1, ih2]; norm_num
+  | add_two n ih1 ih2 => simp [ih1, ih2]; norm_num
   | neg_add_one n ih1 ih2 => simp [T_sub_one, -T_neg, ih1, ih2]; norm_num
 
 theorem T_eval_neg_one (n : ℤ) : (T R n).eval (-1) = n.negOnePow := by
@@ -254,7 +254,7 @@ theorem T_ne_zero (n : ℤ) [IsDomain R] [NeZero (2 : R)] : T R n ≠ 0 :=
 /-- ChebyshevT as a polynomial sequence. -/
 noncomputable def chebyshevTSequence [IsDomain R] [NeZero (2 : R)] : Polynomial.Sequence R where
   elems' n := T R n
-  degree_eq' n := by simp [degree_T]
+  degree_eq' n := by simp
 
 @[deprecated (since := "2026-10-08")] alias chebyshevTsequence := chebyshevTSequence
 
@@ -588,7 +588,7 @@ theorem C_eval_two (n : ℤ) : (C R n).eval 2 = 2 := by
   induction n using Polynomial.Chebyshev.induct with
   | zero => simp
   | one => simp
-  | add_two n ih1 ih2 => simp [C_add_two, ih1, ih2]; norm_num
+  | add_two n ih1 ih2 => simp [ih1, ih2]; norm_num
   | neg_add_one n ih1 ih2 => simp [C_sub_one, -C_neg, ih1, ih2]; norm_num
 
 @[simp]

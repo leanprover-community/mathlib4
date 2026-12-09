@@ -80,7 +80,7 @@ lemma mem_extended_iff (x : L) : x ∈ I.extended L hf ↔ x ∈ span B (map_f '
 
 @[simp]
 lemma coeToSubmodule_extended_eq_span : I.extended L hf = span B (map_f '' I) := by
-  ext; simp [mem_coeToSubmodule, mem_extended_iff]
+  ext; simp [mem_extended_iff]
 @[deprecated (since := "2026-11-09")] alias coe_extended_eq_span := coeToSubmodule_extended_eq_span
 
 @[simp]
@@ -125,7 +125,7 @@ theorem extended_le_one_of_le_one (hI : I ≤ 1) : extended L hf I ≤ 1 := by
   obtain ⟨s, hs, c, rfl⟩ := hx
   refine Submodule.sum_smul_mem _ _ fun ⟨x, hx⟩ h ↦ ?_
   obtain ⟨a, ha, rfl⟩ := hI (hs hx)
-  exact ⟨f a, by simp [map_eq]⟩
+  exact ⟨f a, by simp⟩
 
 theorem one_le_extended_of_one_le (hI : 1 ≤ I) : 1 ≤ extended L hf I := by
   rw [one_le] at hI ⊢

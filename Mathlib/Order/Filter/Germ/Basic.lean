@@ -617,7 +617,7 @@ instance instMulAction [Monoid M] [MulAction M β] : MulAction M (Germ l β) whe
   one_smul f :=
     inductionOn f fun f => by
       norm_cast
-      simp [one_smul]
+      simp
   mul_smul c₁ c₂ f :=
     inductionOn f fun f => by
       norm_cast
@@ -636,7 +636,7 @@ instance instDistribMulAction [Monoid M] [AddMonoid N] [DistribMulAction M N] :
   smul_add c f g :=
     inductionOn₂ f g fun f g => by
       norm_cast
-      simp [smul_add]
+      simp
   smul_zero c := by simp only [← coe_zero, ← coe_smul, smul_zero]
 
 instance instDistribMulAction' [Monoid M] [AddMonoid N] [DistribMulAction M N] :
@@ -644,7 +644,7 @@ instance instDistribMulAction' [Monoid M] [AddMonoid N] [DistribMulAction M N] :
   smul_add c f g :=
     inductionOn₃ c f g fun c f g => by
       norm_cast
-      simp [smul_add]
+      simp
   smul_zero c := inductionOn c fun c => by simp only [← coe_zero, ← coe_smul', smul_zero]
 
 instance instModule [Semiring R] [AddCommMonoid M] [Module R M] : Module R (Germ l M) where

@@ -372,7 +372,7 @@ noncomputable def fullyFaithfulExtendFunctor [HasZeroMorphisms C] :
       comm' i j h := by
         have := φ.comm (e.f i) (e.f j)
         simp only [extendFunctor_obj, K.extend_d_eq e rfl rfl, L.extend_d_eq e rfl rfl] at this
-        simp [← cancel_mono (L.extendXIso e rfl).inv, Category.assoc, this] }
+        simp [← cancel_mono (L.extendXIso e rfl).inv, this] }
   map_preimage {K L} φ := by
     ext i'
     by_cases hi' : ∃ i, e.f i = i'

@@ -432,7 +432,7 @@ lemma NonUnitalStarAlgHomClass.map_cfcₙ (φ : F) (f : R → R) (a : A)
   refine ContinuousMapZero.UniqueHom.eq_of_continuous_of_map_id _ _ _ ?_ ?_ ?apply_id
   case apply_id =>
     trans cfcₙHom hψa (.id (quasispectrum R (ψ a)))
-    · simp [cfcₙHom_id]
+    · simp
     · congr
   all_goals
     dsimp [ContinuousMapZero.nonUnitalStarAlgHom_precomp]
@@ -481,7 +481,7 @@ lemma StarAlgHomClass.map_cfc (φ : F) (f : R → R) (a : A)
   refine ContinuousMap.UniqueHom.eq_of_continuous_of_map_id _ _ _ ?_ ?_ ?apply_id
   case apply_id =>
     trans cfcHom hψa (.restrict (spectrum R (ψ a)) (.id R))
-    · simp [cfcHom_id]
+    · simp
     · congr
   all_goals
     dsimp [ContinuousMap.compStarAlgHom']

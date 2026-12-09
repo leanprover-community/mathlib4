@@ -183,7 +183,7 @@ theorem convexCombPair_eq_lineMap (s t : R) (hs : 0 ≤ s) (ht : 0 ≤ t)
   change (Finsupp.single x s + Finsupp.single y t).sum (fun p w => w • (p -ᵥ y)) = _
   rw [Finsupp.sum_add_index (by simp) (fun _ a b => by simp [add_smul]),
     Finsupp.sum_single_index (by simp), Finsupp.sum_single_index (by simp)]
-  simp [vsub_self]
+  simp
 
 end AddTorsor
 

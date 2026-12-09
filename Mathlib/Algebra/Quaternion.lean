@@ -823,7 +823,7 @@ theorem coe_sub : ((x - y : R) : ℍ[R]) = x - y :=
 
 @[simp high]
 theorem re_mul : (a * b).re = a.re * b.re - a.imI * b.imI - a.imJ * b.imJ - a.imK * b.imK :=
-  (QuaternionAlgebra.re_mul a b).trans <| by simp [one_mul, neg_mul, sub_eq_add_neg, neg_neg]
+  (QuaternionAlgebra.re_mul a b).trans <| by simp [sub_eq_add_neg]
 
 @[simp high]
 theorem imI_mul : (a * b).imI = a.re * b.imI + a.imI * b.re + a.imJ * b.imK - a.imK * b.imJ :=

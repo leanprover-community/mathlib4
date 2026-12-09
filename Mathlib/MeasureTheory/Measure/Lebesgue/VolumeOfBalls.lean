@@ -318,7 +318,7 @@ theorem volume_ball (x : EuclideanSpace ℝ ι) (r : ℝ) :
       measurableSet_ball.nullMeasurableSet]
     simp only [Set.preimage, ball_zero_eq _ zero_le_one, one_pow, Set.mem_ofPred_eq]
     convert! volume_sum_rpow_lt_one ι one_le_two using 4
-    · simp [sq_abs]
+    · simp
     · rw [Gamma_add_one (by simp), Gamma_one_half_eq, ← mul_assoc, mul_div_cancel₀ _
         two_ne_zero, one_mul]
 

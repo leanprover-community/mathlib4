@@ -164,10 +164,10 @@ theorem cosh_add : cosh (x + y) = cosh x * cosh y + sinh x * sinh y := by
   exact cosh_add_aux
 
 theorem sinh_sub : sinh (x - y) = sinh x * cosh y - cosh x * sinh y := by
-  simp [sub_eq_add_neg, sinh_add, sinh_neg, cosh_neg]
+  simp [sub_eq_add_neg, sinh_add]
 
 theorem cosh_sub : cosh (x - y) = cosh x * cosh y - sinh x * sinh y := by
-  simp [sub_eq_add_neg, cosh_add, sinh_neg, cosh_neg]
+  simp [sub_eq_add_neg, cosh_add]
 
 theorem sinh_conj : sinh (conj x) = conj (sinh x) := by
   rw [sinh, ← map_neg, exp_conj, exp_conj, ← map_sub, sinh, map_div₀, map_ofNat]
@@ -372,10 +372,10 @@ theorem cos_add : cos (x + y) = cos x * cos y - sin x * sin y := by
     mul_mul_mul_comm, I_mul_I, mul_neg_one, sub_eq_add_neg]
 
 theorem sin_sub : sin (x - y) = sin x * cos y - cos x * sin y := by
-  simp [sub_eq_add_neg, sin_add, sin_neg, cos_neg]
+  simp [sub_eq_add_neg, sin_add]
 
 theorem cos_sub : cos (x - y) = cos x * cos y + sin x * sin y := by
-  simp [sub_eq_add_neg, cos_add, sin_neg, cos_neg]
+  simp [sub_eq_add_neg, cos_add]
 
 theorem sin_add_mul_I (x y : ℂ) : sin (x + y * I) = sin x * cosh y + cos x * sinh y * I := by
   rw [sin_add, cos_mul_I, sin_mul_I, mul_assoc]
@@ -531,7 +531,7 @@ theorem sin_two_mul : sin (2 * x) = 2 * sin x * cos x := by
   rw [two_mul, sin_add, two_mul, add_mul, mul_comm]
 
 theorem cos_sq : cos x ^ 2 = 1 / 2 + cos (2 * x) / 2 := by
-  simp [cos_two_mul, ← add_div, mul_div_cancel_left₀, -one_div]
+  simp [cos_two_mul, ← add_div, -one_div]
 
 theorem cos_sq' : cos x ^ 2 = 1 - sin x ^ 2 := by rw [← sin_sq_add_cos_sq x, add_sub_cancel_left]
 
@@ -666,10 +666,10 @@ nonrec theorem cos_add : cos (x + y) = cos x * cos y - sin x * sin y :=
   ofReal_injective <| by simp [cos_add]
 
 theorem sin_sub : sin (x - y) = sin x * cos y - cos x * sin y := by
-  simp [sub_eq_add_neg, sin_add, sin_neg, cos_neg]
+  simp [sub_eq_add_neg, sin_add]
 
 theorem cos_sub : cos (x - y) = cos x * cos y + sin x * sin y := by
-  simp [sub_eq_add_neg, cos_add, sin_neg, cos_neg]
+  simp [sub_eq_add_neg, cos_add]
 
 nonrec theorem sin_add_sin : sin x + sin y = 2 * sin ((x + y) / 2) * cos ((x - y) / 2) :=
   ofReal_injective <| by simp [sin_add_sin]
@@ -721,7 +721,7 @@ theorem tan_neg : tan (-x) = -tan x := by simp [tan]
 
 @[simp]
 nonrec theorem sin_sq_add_cos_sq : sin x ^ 2 + cos x ^ 2 = 1 :=
-  ofReal_injective (by simp [sin_sq_add_cos_sq])
+  ofReal_injective (by simp)
 
 @[simp]
 theorem cos_sq_add_sin_sq : cos x ^ 2 + sin x ^ 2 = 1 := by rw [add_comm, sin_sq_add_cos_sq]
@@ -838,10 +838,10 @@ nonrec theorem cosh_add : cosh (x + y) = cosh x * cosh y + sinh x * sinh y := by
   rw [← ofReal_inj]; simp [cosh_add]
 
 theorem sinh_sub : sinh (x - y) = sinh x * cosh y - cosh x * sinh y := by
-  simp [sub_eq_add_neg, sinh_add, sinh_neg, cosh_neg]
+  simp [sub_eq_add_neg, sinh_add]
 
 theorem cosh_sub : cosh (x - y) = cosh x * cosh y - sinh x * sinh y := by
-  simp [sub_eq_add_neg, cosh_add, sinh_neg, cosh_neg]
+  simp [sub_eq_add_neg, cosh_add]
 
 nonrec theorem tanh_eq_sinh_div_cosh : tanh x = sinh x / cosh x :=
   ofReal_inj.1 <| by simp [tanh_eq_sinh_div_cosh]

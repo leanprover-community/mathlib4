@@ -79,7 +79,7 @@ section Semiring
 variable [Semiring R] [CharZero R]
 
 @[simp] lemma Nat.cast_pow_eq_one {a : ℕ} (hn : n ≠ 0) : (a : R) ^ n = 1 ↔ a = 1 := by
-  simp [← cast_pow, cast_eq_one, hn]
+  simp [← cast_pow, hn]
 
 variable [IsCancelMulZero R]
 

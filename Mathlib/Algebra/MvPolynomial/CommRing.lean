@@ -135,7 +135,7 @@ end Degrees
 section Vars
 
 @[simp]
-theorem vars_neg : (-p).vars = p.vars := by simp [vars, degrees_neg]
+theorem vars_neg : (-p).vars = p.vars := by simp [vars]
 
 theorem vars_sub_subset [DecidableEq σ] : (p - q).vars ⊆ p.vars ∪ q.vars := by
   convert vars_add_subset p (-q) using 2 <;> simp [sub_eq_add_neg]

@@ -145,7 +145,7 @@ theorem IsStableUnderBaseChange.mk (h₁ : RespectsIso @P)
     (IsScalarTower.toAlgHom R S S')
   have hef (x : _) : e x = f' x := by
     suffices e.toLinearMap.restrictScalars R = f'.toLinearMap from congr($this x)
-    exact ext' fun x y ↦ by simp [e, f', IsBaseChange.equiv_tmul, Algebra.smul_def]
+    exact ext' fun x y ↦ by simp [e, f', Algebra.smul_def]
   have hemul (x y : _) : e (x * y) = e x * e y := by simp_rw [hef, map_mul]
   convert h₁.1 _ { e with map_mul' := hemul } (h₂ H)
   ext x

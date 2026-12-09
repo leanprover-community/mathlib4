@@ -301,7 +301,7 @@ instance module' [Semiring S] [SMul S R] [Module S M] [IsScalarTower S R M] :
     smul_zero := fun a => by ext; simp
     zero_smul := fun a => by ext; simp
     add_smul := fun a b x => by ext; simp [add_smul]
-    smul_add := fun a x y => by ext; simp [smul_add] }
+    smul_add := fun a x y => by ext; simp }
 
 instance module : Module R p :=
   p.module'
@@ -378,7 +378,7 @@ instance (priority := 75) module' {T : Type*} [Semiring R] [AddCommMonoid M] [Se
   smul_zero _ := by ext; simp
   zero_smul _ := by ext; simp
   add_smul _ _ _ := by ext; simp [add_smul]
-  smul_add _ _ _ := by ext; simp [smul_add]
+  smul_add _ _ _ := by ext; simp
 
 instance (priority := 75) module [Semiring R] [AddCommMonoid M] [Module R M] [SetLike S M]
     [AddSubmonoidClass S M] [SMulMemClass S R M] (s : S) : Module R s :=

@@ -136,7 +136,7 @@ lemma restrictAppIso_smul_Spec {S : CommRingCat.{u}} (f : R ⟶ S)
   have :
       f ≫ (ΓSpecIso S).inv ≫ (Spec S).presheaf.map U.leTop.op ≫ (Hom.appIso (Spec.map f) U).inv =
         (ΓSpecIso R).inv ≫ (Spec R).presheaf.map (Spec.map f ''ᵁ U).leTop.op := by
-    simp [Iso.cancel_iso_inv_left, Hom.app_eq_appLE]
+    simp [Hom.app_eq_appLE]
     rfl
   rw [this]
 
@@ -637,7 +637,7 @@ private lemma Aux.of_le {M : (Spec R).Modules} {V : (Spec R).Opens} (g : R) (hg 
   existence f hfg s := by
     obtain ⟨n, t, ht⟩ := hV.existence f (le_trans hfg hg) s
     use n, M.presheaf.map (homOfLE hg).op t
-    simp [← M.presheaf.map_comp_apply, ← op_comp, homOfLE_comp, ht]
+    simp [← M.presheaf.map_comp_apply, ← op_comp, ht]
   uniqueness f hfg t ht := by
     obtain ⟨n, t', ht'⟩ := hV.existence g hg t
     obtain ⟨m, hm⟩ := hV.uniqueness _ (le_trans hfg hg) t' <| by

@@ -318,9 +318,9 @@ lemma extension_eq_zero_iff {x : hat K} : extension x = 0 ↔ x = 0 := by
 lemma exists_coe_eq_v (x : hat K) : ∃ r : K, extensionValuation x = v r := by
   rcases eq_or_ne x 0 with (rfl | h)
   · exact ⟨0, extensionValuation_apply_coe 0⟩
-  refine Completion.denseRange_coe.induction_on x ?_ fun a ↦ by simp [extensionValuation_apply_coe]
+  refine Completion.denseRange_coe.induction_on x ?_ fun a ↦ by simp
   simp only [extensionValuation_toFun]
-  have hr (r : K) : ValueGroup₀.embedding (restrict₀ hv.v r) = v r := by simp [embedding_restrict₀]
+  have hr (r : K) : ValueGroup₀.embedding (restrict₀ hv.v r) = v r := by simp
   have h (a b : hv.v.ValueGroup₀) : ValueGroup₀.embedding a = ValueGroup₀.embedding b ↔ a = b := by
     rw [embedding_strictMono.injective.eq_iff]
   simp_rw [← hr, ← Valuation.restrict_def, h]
@@ -413,11 +413,11 @@ noncomputable def valueGroup₀_hom_extensionValuation :
         · simp only [← WithZero.coe_mul, MulMemClass.mk_mul_mk, WithZero.coe_inj, Subtype.mk.injEq]
           rw [← Units.mk0_mul]
           · ext
-            simp [Units.val_mk0, hx, hy, hxy]
+            simp [hx, hy, hxy]
           · aesop
         · simpa
         · simpa
-        · simp [extensionValuation_apply_coe, hxy, ← hx, ← hy, hx0, hy0]
+        · simp [hxy, ← hx, ← hy, hx0, hy0]
 
 /-- The zero-preserving monoid homomorphism from the `ValueGroup₀` of the valuation on `K` to
   that of the extension to its completion. -/
@@ -432,7 +432,7 @@ noncomputable def valueGroup₀_equiv_extensionValuation :
     apply_fun embedding using embedding_injective
     apply_fun embedding at hx
     apply_fun embedding at hy
-    simp [embedding_restrict₀, Valuation.coe_toMonoidWithZeroHom] at hx hy
+    simp at hx hy
     simpa [valueGroup₀_hom_extensionValuation, Valuation.restrict_inj, ← hx, ← hy] using hab
   · intro x
     obtain ⟨k', hk'⟩ := restrict₀_surjective (hv.extensionValuation : hat K →*₀ Γ₀) x

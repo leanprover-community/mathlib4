@@ -69,7 +69,7 @@ lemma exists_notMem_forall_mem_of_ne (p : Ideal R) [p.IsPrime] :
   · rw [← IsLocalization.AtPrime.to_map_mem_maximal_iff (Localization.AtPrime p) p, this]
     simp
   · apply PrimeSpectrum.toPiLocalization_bijective.injective
-    simp [map_mul, hr, ← Pi.single_mul]
+    simp [hr, ← Pi.single_mul]
   · intro q hq e
     have : PrimeSpectrum.mk q inferInstance ≠ ⟨p, inferInstance⟩ := ne_of_apply_ne (·.asIdeal) e
     have : (algebraMap R (Localization.AtPrime q)) r = 0 := by

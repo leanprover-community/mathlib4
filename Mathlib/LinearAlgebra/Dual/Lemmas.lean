@@ -1019,7 +1019,7 @@ theorem dualCoannihilator_iInf {ι : Type*} (W : ι → Subspace K (Module.Dual 
     [∀ i, FiniteDimensional K (W i)] :
     (⨅ i, W i).dualCoannihilator = ⨆ i, (W i).dualCoannihilator := by
   cases isEmpty_or_nonempty ι
-  · simp [iInf_of_isEmpty, iSup_of_empty']
+  · simp
   have := Module.Finite.iff_fg.mpr <|
     FG.of_le (Module.Finite.iff_fg.mp inferInstance) (iInf_le W <| Classical.arbitrary ι)
   rw [← dualAnnihilator_inj, dualCoannihilator_dualAnnihilator_eq, dualAnnihilator_iSup_eq]
@@ -1079,7 +1079,7 @@ theorem span_flip_eq_top_iff_linearIndependent {ι α F} [Finite ι] [Field F] {
   congr!
   rw [SetLike.ext'_iff, map_span, Submodule.coe_dualCoannihilator_span, ← Set.range_comp]
   ext
-  simp [funext_iff, Finsupp.linearCombination, Finsupp.sum, Finset.sum_apply, flip]
+  simp [funext_iff, Finsupp.linearCombination, Finsupp.sum, flip]
 
 lemma Module.exists_dual_forall_apply_eq_one {ι K V : Type*} [Field K] [AddCommGroup V] [Module K V]
     {s : Set ι} {v : ι → V} (hli : LinearIndepOn K v s) :

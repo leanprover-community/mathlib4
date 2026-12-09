@@ -333,7 +333,7 @@ theorem union_upperBounds_subset_upperBounds_inter :
 @[to_dual]
 theorem isLeast_union_iff {a : α} {s t : Set α} :
     IsLeast (s ∪ t) a ↔ IsLeast s a ∧ a ∈ lowerBounds t ∨ a ∈ lowerBounds s ∧ IsLeast t a := by
-  simp [IsLeast, lowerBounds_union, or_and_right, and_comm (a := a ∈ t), and_assoc]
+  simp [IsLeast, or_and_right, and_comm (a := a ∈ t), and_assoc]
 
 /-- If `s` is bounded, then so is `s ∩ t` -/
 @[to_dual /-- If `s` is bounded, then so is `s ∩ t` -/]

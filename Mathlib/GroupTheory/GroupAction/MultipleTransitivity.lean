@@ -371,7 +371,7 @@ theorem isMultiplyPretransitive [IsPretransitive G α] {n : ℕ} {a : α} :
     simp only [← smul_apply, hgy, hgx]
     simp only [smul_apply]
     rcases Fin.eq_castSucc_or_eq_last i with ⟨i, rfl⟩ | ⟨rfl⟩
-    · simp [ofStabilizer.snoc_castSucc, ← hg, SetLike.val_smul, subgroup_smul_def]
+    · simp [ofStabilizer.snoc_castSucc, ← hg, subgroup_smul_def]
     · simp only [ofStabilizer.snoc_last, ← hg]
       exact g.prop
 
@@ -392,7 +392,7 @@ theorem isMultiplyPretransitive {m n : ℕ} [Hn : IsMultiplyPretransitive G α n
   exists_smul_eq x y := by
     have : IsMultiplyPretransitive G α (s.ncard + m) := by rw [hmn]; infer_instance
     have Hs : Nonempty (Fin (s.ncard) ≃ s) :=
-      Finite.card_eq.mp (by simp [Nat.card_coe_set_eq])
+      Finite.card_eq.mp (by simp)
     set x' := ofFixingSubgroup.append x with hx
     set y' := ofFixingSubgroup.append y with hy
     obtain ⟨g, hg⟩ := exists_smul_eq G x' y'
@@ -563,7 +563,7 @@ theorem eq_top_of_isMultiplyPretransitive [Finite α] {G : Subgroup (Equiv.Perm 
   obtain ⟨i, rfl⟩ := (hx x) a
   specialize hgk i
   simp only [smul_apply, Perm.smul_def] at hgk
-  simp [← hgk, Subgroup.smul_def, Perm.smul_def]
+  simp [← hgk, Subgroup.smul_def]
 
 end Equiv.Perm
 

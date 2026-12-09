@@ -633,7 +633,7 @@ lemma coeff_weierstrassPExceptSeries (l₀ x : ℂ) (i : ℕ) :
       ∑' l : L.lattice, L.weierstrassPExceptSummand l₀ x i l := by
   delta weierstrassPExceptSummand weierstrassPExceptSeries
   cases i with
-  | zero => simp [weierstrassPExcept, sub_sq_comm x, zpow_ofNat]
+  | zero => simp [weierstrassPExcept, sub_sq_comm x]
   | succ i =>
     split_ifs with hl₀
     · trans (i + 2) * (L.sumInvPow x (i + 3) -
@@ -710,7 +710,7 @@ lemma summable_weierstrassPExceptSummand (l₀ z x : ℂ)
         gcongr
         · norm_cast
         · exact (le_div_iff₀ (by simpa [sub_eq_zero])).mpr ((mul_comm _ _).trans_le (hκ' p.2 hp).le)
-      _ = _ := by simp [zpow_ofNat]
+      _ = _ := by simp
 
 lemma weierstrassPExcept_eq_tsum (l₀ z x : ℂ)
     (hx : ∀ l : L.lattice, l.val ≠ l₀ → ‖z - x‖ < ‖l - x‖) :

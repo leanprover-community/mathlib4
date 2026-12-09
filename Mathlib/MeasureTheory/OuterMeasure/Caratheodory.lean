@@ -59,7 +59,7 @@ theorem isCaratheodory_iff_le' {s : Set α} :
   forall_congr' fun _ => le_antisymm_iff.trans <| and_iff_right <| measure_le_inter_add_sdiff _ _ _
 
 @[simp]
-theorem isCaratheodory_empty : IsCaratheodory m ∅ := by simp [IsCaratheodory, sdiff_empty]
+theorem isCaratheodory_empty : IsCaratheodory m ∅ := by simp [IsCaratheodory]
 
 /-- Sets with zero outer measure are Carathéodory-measurable. -/
 lemma isCaratheodory_of_measure_eq_zero (h : m s = 0) : m.IsCaratheodory s := by
@@ -223,7 +223,7 @@ theorem boundedBy_caratheodory {m : Set α → ℝ≥0∞} {s : Set α}
     (hs : ∀ t, m (t ∩ s) + m (t \ s) ≤ m t) : MeasurableSet[(boundedBy m).caratheodory] s := by
   apply ofFunction_caratheodory; intro t
   rcases t.eq_empty_or_nonempty with rfl | h
-  · simp [Set.not_nonempty_empty]
+  · simp
   · convert le_trans _ (hs t)
     · simp [h]
     exact add_le_add iSup_const_le iSup_const_le

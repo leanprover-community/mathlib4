@@ -199,7 +199,7 @@ theorem prod_option_index [AddZeroClass M] [CommMonoid N] (f : Option α →₀ 
     f.prod b = b none (f none) * f.some.prod fun a => b (Option.some a) := by
   classical
     induction f using induction_linear with
-    | zero => simp [some_zero, h_zero]
+    | zero => simp [h_zero]
     | add f₁ f₂ h₁ h₂ =>
       rw [Finsupp.prod_add_index, h₁, h₂, some_add, Finsupp.prod_add_index]
       · simp only [h_add, Pi.add_apply, Finsupp.coe_add]

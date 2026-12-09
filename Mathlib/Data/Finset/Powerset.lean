@@ -246,12 +246,12 @@ theorem powersetCard_zero (s : Finset α) : s.powersetCard 0 = {∅} := by
 
 lemma powersetCard_empty_subsingleton (n : ℕ) :
     (powersetCard n (∅ : Finset α) : Set <| Finset α).Subsingleton := by
-  simp [Set.Subsingleton, subset_empty]
+  simp [Set.Subsingleton]
 
 @[simp]
 theorem map_val_val_powersetCard (s : Finset α) (i : ℕ) :
     (s.powersetCard i).val.map Finset.val = s.val.powersetCard i := by
-  simp [Finset.powersetCard, map_pmap, pmap_eq_map, map_id']
+  simp [Finset.powersetCard, map_pmap, pmap_eq_map]
 
 theorem powersetCard_one (s : Finset α) :
     s.powersetCard 1 = s.map ⟨_, Finset.singleton_injective⟩ :=
@@ -277,7 +277,7 @@ lemma powersetCard_inter [DecidableEq α] (s t : Finset α) (n : ℕ) :
 theorem powersetCard_eq_filter {n} {s : Finset α} :
     powersetCard n s = (powerset s).filter fun x => x.card = n := by
   ext
-  simp [mem_powersetCard]
+  simp
 
 theorem powersetCard_succ_insert [DecidableEq α] {x : α} {s : Finset α} (h : x ∉ s) (n : ℕ) :
     powersetCard n.succ (insert x s) =

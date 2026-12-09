@@ -339,7 +339,7 @@ theorem multiplicity_pow_two_sub_pow (hyx : y < x) (hxy : 2 ∣ x - y) (hx : ¬2
   · exact hn
   · exact Nat.sub_ne_zero_of_lt hyx
   · lia
-  · simp [← Nat.pos_iff_ne_zero, tsub_pos_iff_lt, Nat.pow_lt_pow_left hyx hn]
+  · simp [← Nat.pos_iff_ne_zero, Nat.pow_lt_pow_left hyx hn]
 
 theorem multiplicity_pow_two_sub_one {x n : ℕ} (h1x : 1 < x) (hx : ¬2 ∣ x) (hn : n ≠ 0)
     (hneven : Even n) : multiplicity 2 (x ^ n - 1) + 1 =

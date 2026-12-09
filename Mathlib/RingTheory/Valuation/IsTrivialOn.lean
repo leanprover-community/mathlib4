@@ -43,7 +43,7 @@ namespace Polynomial
 
 lemma valuation_aeval_monomial_eq_valuation_pow (w : B) (n : ℕ) {a : A} (ha : a ≠ 0) :
     v ((monomial n a).aeval w) = (v w) ^ n := by
-  simp [← C_mul_X_pow_eq_monomial, map_mul, map_pow, one_mul, hv.eq_one a ha]
+  simp [← C_mul_X_pow_eq_monomial, hv.eq_one a ha]
 
 theorem valuation_aeval_eq_valuation_X_pow_natDegree_of_one_lt_valuation_X (w : B) (hpos : 1 < v w)
     {p : Polynomial A} (hp : p ≠ 0) : v (p.aeval w) = v w ^ p.natDegree := by

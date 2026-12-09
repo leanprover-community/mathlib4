@@ -78,7 +78,7 @@ theorem smul_single [SMulZeroClass R α] (r : R) (i : m) (j : n) (a : α) :
     r • single i j a = single i j (r • a) := by
   unfold single
   ext
-  simp [smul_ite]
+  simp
 
 @[simp]
 theorem single_zero (i : m) (j : n) : single i j (0 : α) = 0 := by
@@ -174,7 +174,7 @@ theorem sum_sum_single [AddCommMonoid α] [Fintype m] [Fintype n] (x : m → n �
     ∑ i : m, ∑ j : n, single i j (x i j) = of x := by
   ext i j
   rw [← Fintype.sum_prod_type']
-  simp [single, Matrix.sum_apply, Matrix.of_apply, ← Prod.mk_inj]
+  simp [single, ← Prod.mk_inj]
 
 theorem matrix_eq_sum_single [AddCommMonoid α] [Fintype m] [Fintype n] (x : Matrix m n α) :
     x = ∑ i : m, ∑ j : n, single i j (x i j) :=
@@ -271,7 +271,7 @@ def liftLinear : (m → n → α →ₗ[R] β) ≃ₗ[S] (Matrix m n α →ₗ[R
 -- not `simp` to let `liftLinear_single` fire instead
 theorem liftLinear_apply (f : m → n → α →ₗ[R] β) (M : Matrix m n α) :
     liftLinear S f M = ∑ i, ∑ j, f i j (M i j) := by
-  simp [liftLinear, map_sum, LinearEquiv.congrLeft]
+  simp [liftLinear, LinearEquiv.congrLeft]
 
 @[simp]
 theorem liftLinear_single (f : m → n → α →ₗ[R] β) (i : m) (j : n) (a : α) :

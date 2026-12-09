@@ -222,7 +222,7 @@ lemma restr_eq_iSup_sl2SubmoduleOfRoot (I : LieIdeal K L) :
       refine sup_le (sup_le ?_ ?_) ?_
       · exact hα
       · apply I.rootSpace_le_of_apply_coroot_ne_zero hα
-        simp [Pi.neg_apply, root_apply_coroot (H.isNonZero_coe_root α)]
+        simp [root_apply_coroot (H.isNonZero_coe_root α)]
       · exact I.corootSubmodule_le hα
 
 end LieIdeal

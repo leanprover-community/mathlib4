@@ -329,10 +329,10 @@ protected theorem snoc {s₁ s₂ : CompositionSeries X} {x₁ x₂ : X} {hsat�
       _ ≃ Option (Fin s₂.length) := Functor.mapEquiv Option hequiv.choose
       _ ≃ Fin (s₂.length + 1) := finSuccEquivLast.symm
   have he_last : e (Fin.last s₁.length) = Fin.last s₂.length := by
-    simp [e, finSuccEquivLast_last, Functor.mapEquiv_apply]
+    simp [e]
   have he_castSucc (j : Fin s₁.length) :
       e j.castSucc = (hequiv.choose j).castSucc := by
-    simp [e, finSuccEquivLast_castSucc, Functor.mapEquiv_apply]
+    simp [e]
   refine ⟨e, fun i => ?_⟩
   refine Fin.lastCases ?_ ?_ i
   · change Iso ((snoc s₁ x₁ hsat₁).toFun (Fin.last s₁.length).castSucc,

@@ -300,7 +300,7 @@ instance : IsZeroApply 𝓢(E, F) where
 @[deprecated (since := "2026-06-10")] protected alias zero_apply := zero_apply
 
 private theorem seminormAux_zero (k n : ℕ) : (0 : 𝓢(E, F)).seminormAux k n = 0 :=
-  le_antisymm (seminormAux_le_bound k n _ rfl.le fun _ => by simp [FunLike.coe_zero])
+  le_antisymm (seminormAux_le_bound k n _ rfl.le fun _ => by simp)
     (seminormAux_nonneg _ _ _)
 
 end Zero
@@ -781,7 +781,7 @@ theorem smulLeftCLM_sub {g₁ g₂ : E → 𝕜} (hg₁ : g₁.HasTemperateGrowt
 theorem smulLeftCLM_neg {g : E → 𝕜} (hg : g.HasTemperateGrowth) :
     smulLeftCLM F (-g) = -smulLeftCLM F g := by
   ext f x
-  simp [hg, hg.neg, neg_smul]
+  simp [hg, hg.neg]
 
 theorem smulLeftCLM_fun_neg {g : E → 𝕜} (hg : g.HasTemperateGrowth) :
     smulLeftCLM F (fun x ↦ -g x) = -smulLeftCLM F g :=
@@ -811,7 +811,7 @@ theorem tsupport_smulLeftCLM_subset (g : E → 𝕜) (f : 𝓢(E, F)) :
   by_cases hg : g.HasTemperateGrowth
   · simpa [smulLeftCLM_apply hg] using
       ⟨tsupport_smul_subset_right g f, tsupport_smul_subset_left g f⟩
-  · simp [smulLeftCLM, hg, FunLike.coe_zero]
+  · simp [smulLeftCLM, hg]
 
 end smul
 

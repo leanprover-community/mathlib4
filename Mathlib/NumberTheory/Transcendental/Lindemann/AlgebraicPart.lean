@@ -113,7 +113,7 @@ theorem coeff_coe_mul_classSumBasis_zero
       refine sum_congr rfl fun a ha ↦ ?_
       rw [← classSumBasis_repr_apply_mk, ← ConjRootClass.mk_neg,
         ConjRootClass.mem_carrier.mp (Set.mem_toFinset.mp ha)]
-    _ = _ := by simp [nsmul_eq_mul, mul_comm]
+    _ = _ := by simp [mul_comm]
 
 open Classical in
 theorem lift_eq_sum_classSumBasis_repr (A : Type*) [Semiring A] [Algebra R A]
@@ -121,7 +121,7 @@ theorem lift_eq_sum_classSumBasis_repr (A : Type*) [Semiring A] [Algebra R A]
     AddMonoidAlgebra.lift R A K φ x =
       ((classSumBasis F R K).repr x).sum fun c xc ↦ xc • ∑ a ∈ c.carrier, φ (.ofAdd a) := by
   conv_lhs => rw [← (classSumBasis F R K).linearCombination_repr x]
-  simp [Finsupp.linearCombination_apply, Finsupp.sum, coe_classSumBasis, map_sum]
+  simp [Finsupp.linearCombination_apply, Finsupp.sum, coe_classSumBasis]
 
 end classSumBasis
 

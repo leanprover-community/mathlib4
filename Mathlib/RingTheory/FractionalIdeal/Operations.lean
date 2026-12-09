@@ -264,7 +264,7 @@ set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem canonicalEquiv_coeIdeal (I : Ideal R) : canonicalEquiv S P P' I = I := by
   ext
-  simp [IsLocalization.map_eq]
+  simp
 
 @[simp]
 theorem canonicalEquiv_self : canonicalEquiv S P P = RingEquiv.refl _ := by
@@ -616,7 +616,7 @@ theorem den_mul_self_eq_num' (I : FractionalIdeal S P) :
   convert! I.den_mul_self_eq_num using 1
   ext
   rw [mem_smul_pointwise_iff_exists, mem_smul_pointwise_iff_exists]
-  simp [smul_eq_mul, Algebra.smul_def, Submonoid.smul_def]
+  simp [Algebra.smul_def, Submonoid.smul_def]
 
 variable {S}
 

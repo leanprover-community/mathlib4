@@ -189,7 +189,7 @@ theorem apply_mem_spectrum [Nontrivial 𝕜] (φ : characterSpace 𝕜 A) (a : A
 theorem ext_ker {φ ψ : characterSpace 𝕜 A} (h : (φ : A →+* 𝕜).ker = (ψ : A →+* 𝕜).ker) : φ = ψ := by
   ext x
   have : x - algebraMap 𝕜 A (ψ x) ∈ (φ : A →+* 𝕜).ker := by
-    simp [h, RingHom.mem_ker, map_sub, AlgHomClass.commutes]
+    simp [h, AlgHomClass.commutes]
   simpa [RingHom.mem_ker, map_sub, AlgHomClass.commutes, sub_eq_zero] using this
 
 end Ring

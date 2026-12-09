@@ -73,7 +73,7 @@ theorem isCommMonObj_of_isProper_of_isIntegral_tensorObj_of_isAlgClosed [IsAlgCl
       ext_of_apply_closedPoint_eq G.hom (by simpa) (by simp) (by simpa)
     have H₁ : c = fc.left ≫ (η[G] ▷ G).left := by dsimp; ext <;> simp [fc, S, this]
     have H₂ : fc ≫ η ▷ G ≫ γ = lift η η := by ext1 <;> simp [fc, γ, S]
-    exact hc₂ <| by simp [H₁, H₂, ← Scheme.Hom.comp_apply, Category.assoc, ← Over.comp_left]
+    exact hc₂ <| by simp [H₁, H₂, ← Scheme.Hom.comp_apply, ← Over.comp_left]
   -- Since the image of `y ↦ γ(e, y)` is finite, by Zariski Main, there exists an open
   -- `1 ∈ U ⊆ G` such that `γ ∣_ U` factors through a finite scheme over `U`.
   obtain ⟨U, hηU, H⟩ := exists_finite_imageι_comp_morphismRestrict_of_finite_image_preimage

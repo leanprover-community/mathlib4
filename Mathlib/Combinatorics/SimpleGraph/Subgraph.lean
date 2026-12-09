@@ -680,7 +680,7 @@ lemma map_comp {U : Type*} {G'' : SimpleGraph U} (H : G.Subgraph) (f : G →g G'
 lemma map_monotone : Monotone (Subgraph.map f) := fun _ _ ↦ map_mono
 
 theorem map_sup (f : G →g G') (H₁ H₂ : G.Subgraph) : (H₁ ⊔ H₂).map f = H₁.map f ⊔ H₂.map f := by
-  ext <;> simp [Set.image_union, map_adj, sup_adj, Relation.Map, or_and_right, exists_or]
+  ext <;> simp [Set.image_union, Relation.Map, or_and_right, exists_or]
 
 @[simp] lemma map_iso_top {H : SimpleGraph W} (e : G ≃g H) : Subgraph.map e.toHom ⊤ = ⊤ := by
   ext <;> simp [Relation.Map, ← e.eq_symm_apply, ← e.map_rel_iff]
@@ -1135,7 +1135,7 @@ theorem deleteEdges_adj (v w : V) : (G'.deleteEdges s).Adj v w ↔ G'.Adj v w �
 @[simp]
 theorem deleteEdges_deleteEdges (s s' : Set (Sym2 V)) :
     (G'.deleteEdges s).deleteEdges s' = G'.deleteEdges (s ∪ s') := by
-  ext <;> simp [and_assoc, not_or]
+  ext <;> simp [and_assoc]
 
 @[simp]
 theorem deleteEdges_empty_eq : G'.deleteEdges ∅ = G' := by
@@ -1187,7 +1187,7 @@ theorem deleteEdges_inter_edgeSet_left_eq :
 @[simp]
 theorem deleteEdges_inter_edgeSet_right_eq :
     G'.deleteEdges (s ∩ G'.edgeSet) = G'.deleteEdges s := by
-  ext <;> simp +contextual [imp_false]
+  ext <;> simp +contextual
 
 set_option backward.isDefEq.respectTransparency false in
 theorem coe_deleteEdges_le : (G'.deleteEdges s).coe ≤ (G'.coe : SimpleGraph G'.verts) := by
@@ -1351,7 +1351,7 @@ theorem induce_eq_inf_of_subset_verts (hs : s ⊆ G'.verts) : G'.induce s = G' �
 
 theorem singletonSubgraph_eq_induce {v : V} :
     G.singletonSubgraph v = (⊤ : G.Subgraph).induce {v} := by
-  ext <;> simp +contextual [-Set.bot_eq_empty, Prop.bot_eq_false]
+  ext <;> simp +contextual [-Set.bot_eq_empty]
 
 theorem subgraphOfAdj_eq_induce {v w : V} (hvw : G.Adj v w) :
     G.subgraphOfAdj hvw = (⊤ : G.Subgraph).induce {v, w} := by
@@ -1398,7 +1398,7 @@ theorem deleteVerts_adj {u v : V} :
 @[simp]
 theorem deleteVerts_deleteVerts (s s' : Set V) :
     (G'.deleteVerts s).deleteVerts s' = G'.deleteVerts (s ∪ s') := by
-  ext <;> simp +contextual [not_or, and_assoc]
+  ext <;> simp +contextual [and_assoc]
 
 @[simp]
 theorem deleteVerts_empty : G'.deleteVerts ∅ = G' := by

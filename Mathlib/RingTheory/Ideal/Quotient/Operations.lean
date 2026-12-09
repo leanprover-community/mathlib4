@@ -167,7 +167,7 @@ lemma injective_lift_iff {I : Ideal R} [I.IsTwoSided]
 
 lemma ker_Pi_Quotient_mk {ι : Type*} (I : ι → Ideal R) [∀ i, (I i).IsTwoSided] :
     ker (RingHom.pi fun i : ι ↦ Quotient.mk (I i)) = ⨅ i, I i := by
-  simp [Pi.ker_ringHom, mk_ker]
+  simp [Pi.ker_ringHom]
 
 @[simp]
 theorem bot_quotient_isMaximal_iff (I : Ideal R) [I.IsTwoSided] :
@@ -231,7 +231,7 @@ lemma quotientInfToPiQuotient_surj {I : ι → Ideal R}
     rcases isCoprime_iff_exists.mp (isCoprime_biInf hI') with ⟨u, hu, e, he, hue⟩
     replace he : ∀ j, j ≠ i → e ∈ I j := by simpa using he
     refine ⟨e, ?_, ?_⟩
-    · simp [eq_sub_of_add_eq' hue, map_sub, eq_zero_iff_mem.mpr hu]
+    · simp [eq_sub_of_add_eq' hue, eq_zero_iff_mem.mpr hu]
     · exact fun j hj ↦ eq_zero_iff_mem.mpr (he j hj)
   choose e he using key
   use mk _ (∑ i, f i * e i)

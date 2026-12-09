@@ -133,7 +133,7 @@ lemma star_mem_range_charAlgHom (he : Continuous e) (hL : Continuous fun p : V �
   let f : W ↪ W := ⟨fun x ↦ -x, (fun _ _ ↦ neg_inj.mp)⟩
   refine ⟨.ofCoeff <| z.coeff.embDomain f, ?_⟩
   ext
-  simp [charAlgHom_apply, Finsupp.sum_embDomain, z, Finsupp.sum_mapRange_index, f]
+  simp [Finsupp.sum_embDomain, z, Finsupp.sum_mapRange_index, f]
 
 /-- The star-subalgebra of polynomials. -/
 noncomputable

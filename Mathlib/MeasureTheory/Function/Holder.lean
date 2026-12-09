@@ -224,7 +224,7 @@ protected lemma add_smul (f : Lp 𝕜 p μ) (g₁ g₂ : Lp E q μ) :
   simp only [smul_def, ← MemLp.toLp_add]
   apply MemLp.toLp_congr _ _ ?_
   filter_upwards [AEEqFun.coeFn_add g₁.val g₂.val] with x hx
-  simp [hx, smul_add]
+  simp [hx]
 
 variable (E q) in
 @[simp]

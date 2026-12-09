@@ -336,7 +336,7 @@ private theorem μ_bddAbove' (hμ1 : μ 1 ≤ 1) {s : ℕ → ℕ} (hs : ∀ n :
   rw [Set.image_eq_range]
   convert μ_bddAbove μ hμ1 hs x ψ
   ext
-  simp [one_div, Set.mem_range, Subtype.exists, Set.mem_univ, exists_const]
+  simp
 
 private theorem μ_nonempty {s : ℕ → ℕ} (hs_le : ∀ n : ℕ, s n ≤ n) {x : R} (ψ : ℕ → ℕ) :
     {a : ℝ | ∀ᶠ n : ℝ in map (fun n : ℕ => μ x ^ (↑(s (ψ n)) * (1 / (ψ n : ℝ)))) atTop,

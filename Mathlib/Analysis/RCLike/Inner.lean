@@ -59,18 +59,18 @@ lemma wInner_cWeight_eq_smul_wInner_one (f g : ∀ i, E i) :
 
 @[simp] lemma conj_wInner_symm (w : ι → ℝ) (f g : ∀ i, E i) :
     conj ⟪f, g⟫_[𝕜, w] = ⟪g, f⟫_[𝕜, w] := by
-  simp [wInner, map_sum, inner_conj_symm, rclike_simps]
+  simp [wInner, rclike_simps]
 
 @[simp] lemma wInner_zero_left (w : ι → ℝ) (g : ∀ i, E i) : ⟪0, g⟫_[𝕜, w] = 0 := by simp [wInner]
 @[simp] lemma wInner_zero_right (w : ι → ℝ) (f : ∀ i, E i) : ⟪f, 0⟫_[𝕜, w] = 0 := by simp [wInner]
 
 lemma wInner_add_left (w : ι → ℝ) (f₁ f₂ g : ∀ i, E i) :
     ⟪f₁ + f₂, g⟫_[𝕜, w] = ⟪f₁, g⟫_[𝕜, w] + ⟪f₂, g⟫_[𝕜, w] := by
-  simp [wInner, inner_add_left, smul_add, sum_add_distrib]
+  simp [wInner, inner_add_left, sum_add_distrib]
 
 lemma wInner_add_right (w : ι → ℝ) (f g₁ g₂ : ∀ i, E i) :
     ⟪f, g₁ + g₂⟫_[𝕜, w] = ⟪f, g₁⟫_[𝕜, w] + ⟪f, g₂⟫_[𝕜, w] := by
-  simp [wInner, inner_add_right, smul_add, sum_add_distrib]
+  simp [wInner, inner_add_right, sum_add_distrib]
 
 @[simp] lemma wInner_neg_left (w : ι → ℝ) (f g : ∀ i, E i) : ⟪-f, g⟫_[𝕜, w] = -⟪f, g⟫_[𝕜, w] := by
   simp [wInner]
@@ -113,10 +113,10 @@ section Function
 variable {w : ι → ℝ} {f g : ι → 𝕜}
 
 lemma wInner_const_left (a : 𝕜) (f : ι → 𝕜) :
-    ⟪const _ a, f⟫_[𝕜, w] = (∑ i, w i • f i) * conj a := by simp [wInner, const_apply, sum_mul]
+    ⟪const _ a, f⟫_[𝕜, w] = (∑ i, w i • f i) * conj a := by simp [wInner, sum_mul]
 
 lemma wInner_const_right (f : ι → 𝕜) (a : 𝕜) :
-    ⟪f, const _ a⟫_[𝕜, w] = a * (∑ i, w i • conj (f i)) := by simp [wInner, const_apply, mul_sum]
+    ⟪f, const _ a⟫_[𝕜, w] = a * (∑ i, w i • conj (f i)) := by simp [wInner, mul_sum]
 
 @[simp] lemma wInner_one_const_left (a : 𝕜) (f : ι → 𝕜) :
     ⟪const _ a, f⟫_[𝕜] = (∑ i, f i) * conj a := by simp [wInner_one_eq_sum, sum_mul]
@@ -158,7 +158,7 @@ lemma wInner_nonneg (hw : 0 ≤ w) (hf : 0 ≤ f) (hg : 0 ≤ g) : 0 ≤ ⟪f, g
 
 lemma norm_wInner_le (hw : 0 ≤ w) : ‖⟪f, g⟫_[𝕜, w]‖ ≤ ⟪fun i ↦ ‖f i‖, fun i ↦ ‖g i‖⟫_[ℝ, w] :=
   (norm_sum_le ..).trans_eq <| sum_congr rfl fun i _ ↦ by
-    simp [Algebra.smul_def, norm_mul, abs_of_nonneg (hw i)]
+    simp [Algebra.smul_def, abs_of_nonneg (hw i)]
 
 end Function
 

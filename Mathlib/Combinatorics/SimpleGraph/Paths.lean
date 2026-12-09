@@ -810,7 +810,7 @@ theorem notMem_edges_of_loop {v : V} {e : Sym2 V} {p : G.Path v v} :
 
 theorem cons_isCycle {u v : V} (p : G.Path v u) (h : G.Adj u v)
     (he : s(u, v) ∉ (p : G.Walk v u).edges) : (Walk.cons h ↑p).IsCycle := by
-  simp [Walk.isCycle_def, Walk.isTrail_cons, he]
+  simp [Walk.isCycle_def, he]
 
 end Path
 
@@ -935,7 +935,7 @@ theorem bypass_isPath (p : G.Walk u v) : p.bypass.IsPath := by
     simp only [bypass]
     split_ifs with hs
     · exact ih.dropUntil hs
-    · simp [*, cons_isPath_iff]
+    · simp [*]
 
 /-- Given a walk, produces a path with the same endpoints using `SimpleGraph.Walk.bypass`. -/
 def toPath (p : G.Walk u v) : G.Path u v :=
@@ -1070,7 +1070,7 @@ theorem IsTrail.cycleBypass_eq_self_iff_isCycle_or_nil {w : G.Walk v v} (hw : w.
     w.cycleBypass = w ↔ w.IsCycle ∨ w.Nil := by
   cases w
   · simp
-  · simp [cycleBypass, bypass_eq_self_iff_isPath, cons_isCycle_iff, (isTrail_cons ..).mp hw]
+  · simp [cycleBypass, cons_isCycle_iff, (isTrail_cons ..).mp hw]
 
 theorem IsCircuit.cycleBypass_eq_self_iff_isCycle {w : G.Walk v v} (hw : w.IsCircuit) :
     w.cycleBypass = w ↔ w.IsCycle := by

@@ -210,7 +210,7 @@ theorem LSeries.eq_zero_of_not_LSeriesSummable (f : ℕ → ℂ) (s : ℂ) :
 
 @[simp]
 theorem LSeriesSummable_zero {s : ℂ} : LSeriesSummable 0 s := by
-  simp [LSeriesSummable, funext (term_def 0 s), summable_zero]
+  simp [LSeriesSummable, funext (term_def 0 s)]
 
 /-- This states that the L-series of the sequence `f` converges absolutely at `s` and that
 the value there is `a`. -/

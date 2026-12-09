@@ -629,7 +629,7 @@ theorem iSup_image {f : β → γ} {g : γ → α} {t : Set β} :
 theorem iSup_extend_bot {e : ι → β} (he : Injective e) (f : ι → α) :
     ⨆ j, extend e f ⊥ j = ⨆ i, f i := by
   rw [iSup_split _ fun j => ∃ i, e i = j]
-  simp +contextual [he.extend_apply, extend_apply', @iSup_comm _ β ι]
+  simp +contextual [he.extend_apply, @iSup_comm _ β ι]
 
 @[to_dual]
 theorem Set.BijOn.iSup_comp {s : Set β} {t : Set γ} {f : β → γ} (g : γ → α)
@@ -805,7 +805,7 @@ theorem sSup_apply {α : Type*} {β : α → Type*} [∀ i, SupSet (β i)] {s : 
 theorem sSup_apply_eq_sSup_image {α : Type*} {β : α → Type*} [∀ i, SupSet (β i)]
     {s : Set (∀ a, β a)} {a : α} :
     sSup s a = sSup (eval a '' s) := by
-  simp [sSup_apply, iSup, image_eq_range]
+  simp [iSup, image_eq_range]
 
 @[to_dual]
 instance {α : Type*} {β : α → Type*} [∀ i, Preorder (β i)] [∀ i, OrderSupSet (β i)] :

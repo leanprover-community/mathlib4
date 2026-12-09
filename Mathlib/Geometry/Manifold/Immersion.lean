@@ -413,7 +413,7 @@ lemma of_opens [IsManifold I n M] (s : TopologicalSpace.Opens M) (y : s) :
 protected lemma _root_.ModelWithCorners.isImmersionAtOfComplement {n : ℕ} {x : H} :
     IsImmersionAtOfComplement PUnit I 𝓘(𝕜, E) n I x :=
   mk_of_continuousAt_of_extChartAt (by fun_prop) (.prodUnique ..)
-    (by simp [Function.comp_def, chartAt_self_eq])
+    (by simp [Function.comp_def])
 
 /-- Prefer using `IsImmersionAtOfComplement.continuousAt` instead -/
 theorem continuousOn (h : IsImmersionAtOfComplement F I J n f x) :

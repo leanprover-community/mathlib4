@@ -417,7 +417,7 @@ variable {ι : Type*} {π : ι → Type*} [DecidableEq ι]
 @[to_dual]
 theorem update_sup [∀ i, SemilatticeSup (π i)] (f : ∀ i, π i) (i : ι) (a b : π i) :
     update f i (a ⊔ b) = update f i a ⊔ update f i b :=
-  funext fun j => by obtain rfl | hji := eq_or_ne j i <;> simp [update_of_ne, *]
+  funext fun j => by obtain rfl | hji := eq_or_ne j i <;> simp [*]
 
 end Function
 

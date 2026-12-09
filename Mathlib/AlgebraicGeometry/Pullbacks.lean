@@ -227,7 +227,7 @@ set_option backward.defeqAttrib.useBackward true in
 /-- The second projection from the glued scheme into `Y`. -/
 def p2 : (gluing 𝒰 f g).glued ⟶ Y := by
   apply Multicoequalizer.desc _ _ fun i ↦ pullback.snd _ _
-  simp [t_fst_snd]
+  simp
 
 set_option backward.isDefEq.respectTransparency false in
 theorem p_comm : p1 𝒰 f g ≫ f = p2 𝒰 f g ≫ g := by

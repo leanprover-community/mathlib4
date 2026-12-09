@@ -781,7 +781,7 @@ theorem swap_mul_swap_same_mem_closure_three_cycles {a b c : α} (ab : a ≠ b) 
     swap a b * swap a c ∈ closure { σ : Perm α | IsThreeCycle σ } := by
   by_cases bc : b = c
   · subst bc
-    simp [one_mem]
+    simp
   exact subset_closure (isThreeCycle_swap_mul_swap_same ab ac bc)
 
 theorem IsSwap.mul_mem_closure_three_cycles {σ τ : Perm α} (hσ : IsSwap σ) (hτ : IsSwap τ) :

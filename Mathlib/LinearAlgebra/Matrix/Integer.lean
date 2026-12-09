@@ -66,7 +66,7 @@ protected def den (A : Matrix m n ℚ) : ℕ := Finset.univ.lcm (fun P : m × n 
 protected def num (A : Matrix m n ℚ) : Matrix m n ℤ := ((A.den : ℚ) • A).map Rat.num
 
 lemma den_ne_zero (A : Matrix m n ℚ) : A.den ≠ 0 := by
-  simp [Matrix.den, Finset.lcm_eq_zero_iff]
+  simp [Matrix.den]
 
 lemma num_eq_zero_iff (A : Matrix m n ℚ) : A.num = 0 ↔ A = 0 := by
   simp [Matrix.num, ← ext_iff, A.den_ne_zero]

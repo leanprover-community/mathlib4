@@ -130,7 +130,7 @@ sends open sets to open sets. -/
 lemma lowerHemicontinuous_iff_isOpen_compl_preimage_Iic_compl :
     LowerHemicontinuous f ↔ ∀ u, IsOpen u → IsOpen (f ⁻¹' Iic uᶜ)ᶜ := by
   have (u : Set β) : (f ⁻¹' (Iic uᶜ))ᶜ = {x | (f x ∩ u).Nonempty} := by
-    simp [Set.ext_iff, Iic, Set.mem_compl_iff, Set.not_subset, Set.Nonempty]
+    simp [Set.ext_iff, Iic, Set.not_subset, Set.Nonempty]
   simpa [this] using lowerHemicontinuous_iff_isOpen_inter_nonempty
 
 /-- A correspondence `f : α → Set β` is lower hemicontinuous if and only if its *upper inverse*
@@ -471,7 +471,7 @@ end facts
 lemma hasOpenLowerSections_iff_isOpen_compl_preimage_Iic_compl :
     HasOpenLowerSections f ↔ ∀ b, IsOpen (f ⁻¹' Iic {b}ᶜ)ᶜ := by
   have h (b : β) : (f ⁻¹' (Iic {b}ᶜ))ᶜ = {x | b ∈ f x} := by
-    simp [Set.ext_iff, Iic, Set.mem_compl_iff]
+    simp [Set.ext_iff, Iic]
   simp_rw [h, hasOpenLowerSections_iff_isOpen]
 
 /-- A correspondence `f : α → Set β` has open lower sections if and only if its *upper inverse*

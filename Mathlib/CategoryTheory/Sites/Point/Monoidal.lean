@@ -39,7 +39,7 @@ noncomputable instance :
   η := Φ.presheafFiberDesc (fun _ _ ↦ 𝟙 _)
   δ P₁ P₂ :=
     Φ.presheafFiberDesc (fun X x ↦ Φ.toPresheafFiber X x P₁ ⊗ₘ Φ.toPresheafFiber X x P₂)
-      (by simp [tensorHom_comp_tensorHom])
+      (by simp)
   δ_natural_left _ _ := by
     ext
     simp [tensorHom_def', ← comp_whiskerRight, ← whisker_exchange_assoc]

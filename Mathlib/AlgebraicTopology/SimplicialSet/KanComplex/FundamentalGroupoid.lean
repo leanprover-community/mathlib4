@@ -44,7 +44,7 @@ lemma exists_right_inverse : ∃ (e' : Edge y x), Nonempty (CompStruct e e' (.id
   have hφ : horn.IsCompatible φ := by
     rw [horn.isCompatible_iff]
     intro j k
-    fin_cases j <;> fin_cases k <;> simp [φ, yonedaEquiv_symm_zero]
+    fin_cases j <;> fin_cases k <;> simp [φ]
   refine ⟨Edge.mk (yonedaEquiv (stdSimplex.δ 0 ≫ hφ.liftOfKanComplex))
     (yonedaEquiv.symm.injective ?_) (yonedaEquiv.symm.injective ?_),
     ⟨Edge.CompStruct.mk (yonedaEquiv hφ.liftOfKanComplex) ?_ ?_ ?_⟩⟩

@@ -124,9 +124,9 @@ def ofConjDivSelf (z : ℂ) (hz : z ≠ 0) : Circle where
 
 /-- The map `fun t => exp (t * I)` from `ℝ` to the unit circle in `ℂ`. -/
 def exp : C(ℝ, Circle) where
-  toFun t := ⟨(t * I).exp, by simp [Submonoid.unitSphere, exp_mul_I, norm_cos_add_sin_mul_I]⟩
+  toFun t := ⟨(t * I).exp, by simp [Submonoid.unitSphere, exp_mul_I]⟩
   continuous_toFun := Continuous.subtype_mk (by fun_prop)
-    (by simp [Submonoid.unitSphere, exp_mul_I, norm_cos_add_sin_mul_I])
+    (by simp [Submonoid.unitSphere, exp_mul_I])
 
 @[simp, norm_cast]
 theorem coe_exp (t : ℝ) : exp t = Complex.exp (t * Complex.I) := rfl

@@ -176,7 +176,7 @@ theorem irreducible_of_eisenstein_criterion {f : R[X]} {P : Ideal R} (hP : P.IsP
     (hfP : ∀ n : ℕ, ↑n < degree f → f.coeff n ∈ P) (hfd0 : 0 < degree f)
     (h0 : f.coeff 0 ∉ P ^ 2) (hu : f.IsPrimitive) : Irreducible f := by
   apply generalizedEisenstein (K := FractionRing (R ⧸ P)) (q := X) (p := f.natDegree)
-    (by simp [map_X, irreducible_X]) monic_X hu
+    (by simp [irreducible_X]) monic_X hu
     (natDegree_pos_iff_degree_pos.mpr hfd0)
   · simp only [IsScalarTower.algebraMap_eq R (R ⧸ P) (FractionRing (R ⧸ P)),
       Quotient.algebraMap_eq, coe_comp, Function.comp_apply, ne_eq,

@@ -828,7 +828,7 @@ theorem repr_opow_aux₂ {a0 a'} [N0 : NF a0] [Na' : NF a'] (m : ℕ) (d : ω �
       simp only [Nat.cast_zero, succ_eq_add_one, _root_.zero_add, mul_one, R]
       refine lt_of_lt_of_le ?_ (opow_le_opow_right omega0_pos (one_le_iff_ne_zero.2 e0))
       cases m with
-      | zero => simp [opowAux, omega0_pos]
+      | zero => simp [opowAux]
       | succ m => simpa [opowAux] using natCast_lt_omega0 (m + 1)
     | succ k =>
       rw [opow_mul]

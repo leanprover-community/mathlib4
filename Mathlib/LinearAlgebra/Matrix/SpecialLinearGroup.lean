@@ -932,10 +932,10 @@ This element acts naturally on the Euclidean plane as a rotation about the origi
 
 This element also acts naturally on the hyperbolic plane as rotation about `i` by `π`. It
 represents the Möbius transformation `z ↦ -1/z` and is an involutive elliptic isometry. -/
-def S : SL(2, ℤ) := .mk !![0, -1; 1, 0] (by simp [det_fin_two_of])
+def S : SL(2, ℤ) := .mk !![0, -1; 1, 0] (by simp)
 
 /-- The matrix `T = [[1, 1], [0, 1]]` as an element of `SL(2, ℤ)`. -/
-def T : SL(2, ℤ) := .mk !![1, 1; 0, 1] (by simp [det_fin_two_of])
+def T : SL(2, ℤ) := .mk !![1, 1; 0, 1] (by simp)
 
 @[simp]
 theorem coe_S : ↑S = !![0, -1; 1, 0] :=

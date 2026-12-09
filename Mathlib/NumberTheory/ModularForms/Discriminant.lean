@@ -65,7 +65,7 @@ lemma logDeriv_eta_comp_div_eq (z : ℍ) :
     logDeriv (η ∘ (-1 / ·)) z = ((z : ℂ) ^ (2 : ℤ))⁻¹ * logDeriv η (-z)⁻¹ := by
   simp only [neg_div, one_div, inv_neg]
   rw [logDeriv_comp, mul_comm]
-  · simp [zpow_ofNat]
+  · simp
   · exact differentiableAt_eta_of_mem_upperHalfPlaneSet (by grind [im_pnat_div_pos 1 z])
   · fun_prop (disch := exact z.ne_zero)
 
@@ -113,7 +113,7 @@ public section
 lemma discriminant_eq_q_prod (z : ℍ) : Δ z = 𝕢 1 z * ∏' n, (1 - eta_q n z) ^ 24 := by
   simp only [discriminant, eta, mul_pow]
   congr
-  · simp [Periodic.qParam, ← exp_nsmul, nsmul_eq_mul, Nat.cast_ofNat]
+  · simp [Periodic.qParam, ← exp_nsmul]
     grind
   · exact ((multipliableLocallyUniformlyOn_eta.multipliable z.coe_im_pos).tprod_pow _).symm
 

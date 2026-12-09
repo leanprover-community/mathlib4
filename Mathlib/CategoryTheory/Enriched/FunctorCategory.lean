@@ -471,7 +471,7 @@ lemma functorHomEquiv_comp [HasFunctorEnrichedHom V F₁ F₂] [HasEnrichedHom V
   dsimp
   ext k
   rw [homEquiv_comp, assoc, assoc, assoc, assoc, assoc, end_.lift_π, enrichedComp_π]
-  simp [tensorHom_comp_tensorHom_assoc]
+  simp
 
 attribute [local instance] functorEnrichedCategory
 

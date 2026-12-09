@@ -158,7 +158,7 @@ theorem maxTensorProduct_map_le (f : G →ₗ[R] G') (g : H →ₗ[R] H')
   intro φ hφ ψ hψ
   have h_eq : ((dualDistrib R G' H') (φ ⊗ₜ[R] ψ)).comp (TensorProduct.map f g) =
       ((dualDistrib R G H) ((φ.comp f) ⊗ₜ[R] (ψ.comp g))) :=
-    TensorProduct.ext' fun x y ↦ by simp [map_tmul]
+    TensorProduct.ext' fun x y ↦ by simp
   convert hw (φ.comp f) (fun x hx ↦ hφ ⟨x, hx, rfl⟩) (ψ.comp g) (fun y hy ↦ hψ ⟨y, hy, rfl⟩)
   congrm $h_eq w
 

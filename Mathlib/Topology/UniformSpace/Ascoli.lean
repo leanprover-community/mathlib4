@@ -381,7 +381,7 @@ theorem EquicontinuousOn.isClosed_range_pi_of_uniformOnFun'
     IsClosed (range <| (⋃₀ 𝔖).domRestrict ∘ F) := by
   -- Do we have no equivalent of `nontriviality`?
   rcases isEmpty_or_nonempty α with _ | _
-  · simp [isClosed_discrete]
+  · simp
   -- This follows from the previous lemmas and the characterization of the closure using filters.
   simp_rw [isClosed_iff_clusterPt, ← Filter.map_top, ← mapClusterPt_def,
     mapClusterPt_iff_ultrafilter, range_comp, Subtype.coe_injective.surjective_comp_right.forall,

@@ -293,7 +293,7 @@ lemma IsBipartite.exists_isBipartiteWith (h : G.IsBipartite) : ∃ s t, G.IsBipa
   refine ⟨{v | c v = 0}, {v | c v = 1}, by aesop (add simp [Set.disjoint_left]), ?_⟩
   rintro v w hvw
   apply hc at hvw
-  simp [Set.mem_ofPred_eq] at hvw ⊢
+  simp at hvw ⊢
   lia
 
 /-- If a simple graph `G` has a bipartition, then it is bipartite. -/

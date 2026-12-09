@@ -558,12 +558,12 @@ instance instSubtractionCommMonoid : SubtractionCommMonoid (E →ₛₗ.[σ] F) 
   sub_eq_add_neg f g := by
     ext x _ h
     · rfl
-    simp [sub_apply, add_apply, neg_apply, ← sub_eq_add_neg]
+    simp [sub_apply, add_apply, ← sub_eq_add_neg]
   neg_neg := neg_neg
   neg_add_rev f g := by
     ext x _ h
-    · simp [add_domain, neg_domain, And.comm]
-    simp [add_apply, neg_apply, ← sub_eq_add_neg]
+    · simp [add_domain, And.comm]
+    simp [add_apply, ← sub_eq_add_neg]
   neg_eq_of_add f g h' := by
     ext x hf hg
     · have : (0 : E →ₛₗ.[σ] F).domain = ⊤ := zero_domain

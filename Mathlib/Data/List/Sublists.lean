@@ -69,7 +69,7 @@ theorem sublists'Aux_eq_map (a : α) (r₁ : List (List α)) : ∀ (r₂ : List 
 @[simp 900]
 theorem sublists'_cons (a : α) (l : List α) :
     sublists' (a :: l) = sublists' l ++ map (cons a) (sublists' l) := by
-  simp [sublists'_eq_sublists'Aux, foldr_cons, sublists'Aux_eq_map]
+  simp [sublists'_eq_sublists'Aux, sublists'Aux_eq_map]
 
 @[simp]
 theorem mem_sublists' {s t : List α} : s ∈ sublists' t ↔ s <+ t := by
@@ -345,7 +345,7 @@ theorem sublists_map (f : α → β) : ∀ (l : List α),
 theorem sublists'_map (f : α → β) : ∀ (l : List α),
     sublists' (map f l) = map (map f) (sublists' l)
   | [] => by simp
-  | a::l => by simp [map_cons, sublists'_cons, sublists'_map f l, Function.comp]
+  | a::l => by simp [sublists'_map f l, Function.comp]
 
 theorem sublists_perm_sublists' (l : List α) : sublists l ~ sublists' l := by
   rw [← map_get_finRange l, sublists_map, sublists'_map]

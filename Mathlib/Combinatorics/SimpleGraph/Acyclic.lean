@@ -382,7 +382,7 @@ theorem isAcyclic_sup_fromEdgeSet_iff {u v : V} :
   refine fun hacyc ↦ ⟨hacyc.anti le_sup_left, fun hreach ↦ False.elim ?_⟩
   refine isAcyclic_iff_forall_isBridge.mp (e := s(u, v)) hacyc (by simp [huv]) ?_
   convert hreach
-  simp [deleteEdges_sup, hadj]
+  simp [hadj]
 
 /--
 The reachability relation of a maximal acyclic subgraph agrees with that of the larger graph.

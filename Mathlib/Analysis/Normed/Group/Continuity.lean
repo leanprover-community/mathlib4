@@ -454,7 +454,7 @@ of `1`. -/
 /-- In a normed additive group, the pullback under the norm of `𝓝[>] 0` is the punctured
 neighborhood of `0`. -/]
 lemma comap_norm_nhdsGT_zero' : comap norm (𝓝[>] 0) = 𝓝[≠] (1 : E) := by
-  simp [nhdsWithin, comap_norm_nhds_one, Set.preimage, Set.compl_def]
+  simp [nhdsWithin, Set.preimage, Set.compl_def]
 
 @[to_additive]
 theorem tendsto_norm_div_self_nhdsNE {E : Type*} [NormedCommGroup E] (a : E) :

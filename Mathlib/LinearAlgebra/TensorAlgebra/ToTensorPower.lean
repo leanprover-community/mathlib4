@@ -38,7 +38,7 @@ theorem toTensorAlgebra_tprod {n} (x : Fin n → M) :
 @[simp]
 theorem toTensorAlgebra_gOne :
     TensorPower.toTensorAlgebra (@GradedMonoid.GOne.one _ (fun n => ⨂[R]^n M) _ _) = 1 := by
-  simp [GradedMonoid.GOne.one, TensorPower.toTensorAlgebra_tprod]
+  simp [GradedMonoid.GOne.one]
 
 @[simp]
 theorem toTensorAlgebra_gMul {i j} (a : (⨂[R]^i) M) (b : (⨂[R]^j) M) :
@@ -91,7 +91,7 @@ def toDirectSum : TensorAlgebra R M →ₐ[R] ⨁ n, ⨂[R]^n M :=
 theorem toDirectSum_ι (x : M) :
     toDirectSum (ι R x) =
       DirectSum.of (fun n => ⨂[R]^n M) _ (PiTensorProduct.tprod R fun _ : Fin 1 => x) := by
-  simp [toDirectSum, TensorAlgebra.lift_ι_apply, DirectSum.lof_eq_of]
+  simp [toDirectSum, DirectSum.lof_eq_of]
 
 theorem ofDirectSum_comp_toDirectSum :
     ofDirectSum.comp toDirectSum = AlgHom.id R (TensorAlgebra R M) := by

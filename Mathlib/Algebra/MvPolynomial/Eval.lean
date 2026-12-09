@@ -108,7 +108,7 @@ theorem eval₂_one : (1 : MvPolynomial σ R).eval₂ f g = 1 :=
 
 @[simp]
 theorem eval₂_X (n) : (X n).eval₂ f g = g n := by
-  simp [eval₂_monomial, f.map_one, X, prod_single_index, pow_one]
+  simp [f.map_one, X]
 
 theorem eval₂_X_pow {s : σ} {n : ℕ} : ((X s) ^ n).eval₂ f g = (g s) ^ n := by
   simp [X_pow_eq_monomial, eval₂_monomial f g]
@@ -118,9 +118,9 @@ theorem eval₂_mul_monomial :
   classical
   apply MvPolynomial.induction_on p
   · intro a' s a
-    simp [C_mul_monomial, eval₂_monomial, f.map_mul]
+    simp [C_mul_monomial, f.map_mul]
   · intro p q ih_p ih_q
-    simp [add_mul, eval₂_add, ih_p, ih_q]
+    simp [add_mul, ih_p, ih_q]
   · intro p n ih s a
     exact
       calc (p * X n * monomial s a).eval₂ f g
@@ -136,8 +136,8 @@ theorem eval₂_mul_C : (p * C a).eval₂ f g = p.eval₂ f g * f a :=
 @[simp]
 theorem eval₂_mul : ∀ {p}, (p * q).eval₂ f g = p.eval₂ f g * q.eval₂ f g := by
   apply MvPolynomial.induction_on q
-  · simp [eval₂_C, eval₂_mul_C]
-  · simp +contextual [mul_add, eval₂_add]
+  · simp [eval₂_mul_C]
+  · simp +contextual [mul_add]
   · simp +contextual [X, eval₂_mul_monomial, ← mul_assoc]
 
 theorem eval₂_mul_eq_zero_of_left (hp : p.eval₂ f g = 0) : (p * q).eval₂ f g = 0 := by
@@ -220,7 +220,7 @@ end
 @[simp]
 theorem eval₂_eta (p : MvPolynomial σ R) : eval₂ C X p = p := by
   apply MvPolynomial.induction_on p <;>
-    simp +contextual [eval₂_add, eval₂_mul]
+    simp +contextual
 
 theorem eval₂_congr (g₁ g₂ : σ → S₁)
     (h : ∀ {i : σ} {c : σ →₀ ℕ}, i ∈ c.support → p.coeff c ≠ 0 → g₁ i = g₂ i) :
@@ -762,7 +762,7 @@ variable [Algebra S R] [Algebra S A]
 def aevalTower (f : R →ₐ[S] A) (X : σ → A) : MvPolynomial σ R →ₐ[S] A :=
   { eval₂Hom (↑f) X with
     commutes' := fun r => by
-      simp [IsScalarTower.algebraMap_eq S R (MvPolynomial σ R), algebraMap_eq] }
+      simp [IsScalarTower.algebraMap_eq S R (MvPolynomial σ R)] }
 
 variable (g : R →ₐ[S] A) (y : σ → A)
 

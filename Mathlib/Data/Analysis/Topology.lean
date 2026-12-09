@@ -138,7 +138,7 @@ theorem isClosed_iff [TopologicalSpace α] (F : Realizer α) {s : Set α} :
       forall_congr' fun a ↦
         show (a ∉ s → ∃ b : F.σ, a ∈ F.F b ∧ ∀ z ∈ F.F b, z ∉ s) ↔ _ by
           have := Classical.propDecidable; rw [not_imp_comm]
-          simp [not_exists, not_and, not_forall, and_comm]
+          simp [and_comm]
 
 theorem mem_interior_iff [TopologicalSpace α] (F : Realizer α) {s : Set α} {a : α} :
     a ∈ interior s ↔ ∃ b, a ∈ F.F b ∧ F.F b ⊆ s :=

@@ -49,7 +49,7 @@ theorem natCast_factorial_of_algebra (K : Type*) [Semifield K] [CharZero K] [Alg
     IsUnit (n ! : A) := by
   suffices IsUnit (n ! : K) by
     simpa using this.map (algebraMap K A)
-  simp [isUnit_iff_ne_zero, n.factorial_ne_zero]
+  simp [n.factorial_ne_zero]
 
 end Semiring
 

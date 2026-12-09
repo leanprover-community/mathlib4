@@ -473,7 +473,7 @@ theorem nnNorm_smulRight_apply (c : StrongDual 𝕜 E) (f : Fₗ) : ‖smulRight
 @[deprecated (since := "2026-10-31")] alias nnnorm_smulRight_apply := nnNorm_smulRight_apply
 
 @[simp] theorem norm_toSpanSingleton (x : E) : ‖toSpanSingleton 𝕜 x‖ = ‖x‖ := by
-  simp [← smulRight_id, norm_id]
+  simp [← smulRight_id]
 
 @[simp] theorem nnNorm_toSpanSingleton (x : E) : ‖toSpanSingleton 𝕜 x‖₊ = ‖x‖₊ :=
   NNReal.eq <| norm_toSpanSingleton _

@@ -187,12 +187,12 @@ theorem destruct_nil : destruct (nil : WSeq α) = Computation.pure none :=
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem destruct_cons (a : α) (s) : destruct (cons a s) = Computation.pure (some (a, s)) :=
-  Computation.destruct_eq_pure <| by simp [destruct, cons, Computation.rmap]
+  Computation.destruct_eq_pure <| by simp [destruct, cons]
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem destruct_think (s : WSeq α) : destruct (think s) = (destruct s).think :=
-  Computation.destruct_eq_think <| by simp [destruct, think, Computation.rmap]
+  Computation.destruct_eq_think <| by simp [destruct, think]
 
 @[simp]
 theorem seq_destruct_nil : Seq.destruct (nil : WSeq α) = none :=

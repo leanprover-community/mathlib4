@@ -503,7 +503,7 @@ theorem two_le_chromaticNumber_iff_ne_bot : 2 ≤ G.chromaticNumber ↔ G ≠ �
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · contrapose! h
     by_cases h' : IsEmpty V
-    · simp [chromaticNumber_eq_zero_of_isEmpty]
+    · simp
     · simp [chromaticNumber_eq_one_iff.mpr ⟨h, by simpa using h'⟩]
   · obtain ⟨_, _, h⟩ := ne_bot_iff_exists_adj.mp h
     exact two_le_chromaticNumber_of_adj h

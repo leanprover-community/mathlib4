@@ -53,8 +53,8 @@ theorem mulN_coeff (n : ℕ) (x : 𝕎 R) (k : ℕ) :
     apply eval₂Hom_congr (RingHom.ext_int _ _) _ rfl
     ext1 ⟨b, i⟩
     fin_cases b
-    · simp [Function.uncurry, Matrix.cons_val_zero, ih]
-    · simp [Function.uncurry, Matrix.cons_val_one, aeval_X]
+    · simp [Function.uncurry, ih]
+    · simp [Function.uncurry]
 
 variable (p)
 
@@ -67,7 +67,7 @@ theorem mulN_isPoly (n : ℕ) : IsPoly p fun _ _Rcr x => x * n :=
 theorem aeval_wittMulN_wittPolynomial (n k : ℕ) :
     aeval (wittMulN p n) (wittPolynomial p ℤ k) = n * wittPolynomial p ℤ k := by
   induction n with
-  | zero => simp [wittMulN, zero_mul]
+  | zero => simp [wittMulN]
   | succ n ih =>
     rw [wittMulN, ← comp_aeval_apply, wittAdd, wittStructureInt_prop]
     simp only [map_add, Nat.cast_succ, aeval_X]

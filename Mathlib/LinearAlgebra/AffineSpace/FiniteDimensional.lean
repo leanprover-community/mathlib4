@@ -287,7 +287,7 @@ end Affine.Simplex
 lemma AffineIndependent.card_le_finrank_succ [Fintype ι] {p : ι → P} (hp : AffineIndependent k p) :
     Fintype.card ι ≤ Module.finrank k (vectorSpan k (Set.range p)) + 1 := by
   cases isEmpty_or_nonempty ι
-  · simp [Fintype.card_eq_zero]
+  · simp
   exact hp.finrank_vectorSpan_add_one.ge
 
 open Finset in
@@ -329,7 +329,7 @@ theorem affineIndependent_iff_finrank_vectorSpan_eq [Fintype ι] (p : ι → P) 
     vectorSpan_range_eq_span_range_vsub_right_ne k p i₁, Set.finrank]
   rw [← Finset.card_univ] at hc
   rw [Fintype.subtype_card]
-  simp [Finset.filter_ne', Finset.card_erase_of_mem, hc]
+  simp [Finset.filter_ne', hc]
 
 /-- `n + 1` points are affinely independent if and only if their
 `vectorSpan` has dimension at least `n`. -/

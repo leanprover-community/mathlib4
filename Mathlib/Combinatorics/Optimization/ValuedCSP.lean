@@ -175,7 +175,7 @@ lemma Function.HasMaxCutProperty.forbids_commutativeFractionalPolymorphism
     exact add_lt_add half_sharp half_sharp
   have impos : 2 • (ω.map (fun _ => f ![a, b])).sum < ω.size • 2 • f ![a, b] := by
     convert lt_of_lt_of_le sharp contr
-    simp [FractionalOperation.tt, Multiset.map_map]
+    simp [FractionalOperation.tt]
   have rhs_swap : ω.size • 2 • f ![a, b] = 2 • ω.size • f ![a, b] := nsmul_left_comm ..
   have distrib : (ω.map (fun _ => f ![a, b])).sum = ω.size • f ![a, b] := by simp
   rw [rhs_swap, distrib] at impos

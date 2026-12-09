@@ -35,7 +35,7 @@ theorem finrank_real_complex : finrank ℝ ℂ = 2 := by
   rw [finrank_eq_card_basis basisOneI, Fintype.card_fin]
 
 @[simp]
-theorem rank_real_complex : Module.rank ℝ ℂ = 2 := by simp [← finrank_eq_rank, finrank_real_complex]
+theorem rank_real_complex : Module.rank ℝ ℂ = 2 := by simp [← finrank_eq_rank]
 
 theorem rank_real_complex'.{u} : Cardinal.lift.{u} (Module.rank ℝ ℂ) = 2 := by
   rw [← finrank_eq_rank, finrank_real_complex, Cardinal.lift_natCast, Nat.cast_ofNat]

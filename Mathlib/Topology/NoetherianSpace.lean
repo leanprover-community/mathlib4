@@ -182,7 +182,7 @@ theorem NoetherianSpace.exists_finite_set_isClosed_irreducible [NoetherianSpace 
   refine ⟨(↑) '' S, hSf.image _, Set.forall_mem_image.2 fun S _ ↦ S.isClosed',
     Set.forall_mem_image.2 hS, ?_⟩
   lift S to Finset (Closeds α) using hSf
-  simp [← Finset.sup_id_eq_sSup, Closeds.coe_finset_sup]
+  simp [← Finset.sup_id_eq_sSup]
 
 /-- In a Noetherian space, every closed set is a finite union of irreducible closed sets. -/
 theorem NoetherianSpace.exists_finset_irreducible [NoetherianSpace α] (s : Closeds α) :

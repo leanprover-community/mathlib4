@@ -119,7 +119,7 @@ theorem pow_idealOfVars (n : ℕ) :
   rw [idealOfVars_eq_restrictSupportIdeal]
   apply Submodule.restrictScalars_injective R
   by_cases hn : n = 0
-  · simp [hn, Set.Ici_zero_eq_univ]
+  · simp [hn]
   rw [Submodule.restrictScalars_pow hn]
   simp [← restrictSupport_nsmul, ← degree_preimage_nsmul, hn, Set.Ici_nsmul_eq]
 

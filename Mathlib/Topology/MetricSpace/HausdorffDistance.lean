@@ -490,7 +490,7 @@ theorem infEDist_ne_top (h : s.Nonempty) : infEDist x s ≠ ∞ := by
 
 @[simp]
 theorem infEDist_eq_top_iff : infEDist x s = ∞ ↔ s = ∅ := by
-  rcases s.eq_empty_or_nonempty with rfl | hs <;> simp [*, Nonempty.ne_empty, infEDist_ne_top]
+  rcases s.eq_empty_or_nonempty with rfl | hs <;> simp [*, infEDist_ne_top]
 
 /-- The minimal distance of a point to a set containing it vanishes. -/
 theorem infDist_zero_of_mem (h : x ∈ s) : infDist x s = 0 := by

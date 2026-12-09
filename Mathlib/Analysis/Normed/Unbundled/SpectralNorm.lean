@@ -706,7 +706,7 @@ theorem spectralNorm_unique_field_norm_ext [CompleteSpace K]
         congr
         rw [← hf_ext k]
         rfl
-      mul_le' x y := by simp [AddGroupSeminorm.toFun_eq_coe, MulRingSeminorm.toFun_eq_coe] }
+      mul_le' x y := by simp }
   have hg_pow : IsPowMul g := .ofHom (MulRingNorm.ofAbsoluteValue f)
   have hgx : f x = g x := rfl
   rw [hgx, spectralNorm_unique hg_pow, spectralAlgNorm_def]
@@ -748,7 +748,7 @@ def normedField : NormedField L :=
   { (inferInstance : Field L) with
     norm x := (spectralNorm K L x : ℝ)
     dist x y := (spectralNorm K L (x - y) : ℝ)
-    dist_self x := by simp [sub_self, spectralNorm_zero]
+    dist_self x := by simp [spectralNorm_zero]
     dist_comm x y := by rw [← neg_sub, spectralNorm_neg (Algebra.IsAlgebraic.isAlgebraic _)]
     dist_triangle x y z :=
       sub_add_sub_cancel x y z ▸ isNonarchimedean_spectralNorm.add_le spectralNorm_nonneg
@@ -758,7 +758,7 @@ def normedField : NormedField L :=
     dist_eq x y := by
       rw [← spectralNorm_neg, sub_eq_add_neg, neg_add, neg_neg]
       exact Algebra.IsAlgebraic.isAlgebraic (x - y)
-    norm_mul x y := by simp [← spectralMulAlgNorm_def, map_mul]
+    norm_mul x y := by simp [← spectralMulAlgNorm_def]
     edist_dist x y := by rw [ENNReal.ofReal_eq_coe_nnreal] }
 
 /-- `L` with the spectral norm is a `NontriviallyNormedField`. -/

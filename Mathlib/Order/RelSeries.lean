@@ -982,7 +982,7 @@ theorem exists_relSeries_covBy
       · convert! h₂; simpa using! RelSeries.last_smash ..
       convert! congr_fun ht j using 1
       simp [RelSeries.smash_castLE]
-    all_goals simp [Fin.snoc, Fin.castPred_zero, hi₁]
+    all_goals simp [Fin.snoc, hi₁]
 
 theorem exists_relSeries_covBy_and_head_eq_bot_and_last_eq_bot
     {α} [PartialOrder α] [BoundedOrder α] [WellFoundedLT α] [WellFoundedGT α] (s : LTSeries α) :

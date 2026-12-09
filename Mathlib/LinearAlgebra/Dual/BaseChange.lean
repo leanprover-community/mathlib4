@@ -73,7 +73,7 @@ noncomputable def toDual :
 
 theorem toDual_comp_apply (f : Dual R V) (v : V) :
     ibc.toDual f (j v) = algebraMap R A (f v) := by
-  simp [toDual, linearMapLeftRightHom_comp_apply]
+  simp [toDual]
 
 theorem toDual_apply (f : Dual R V) :
     ibc.toDual f = (f.baseChange A).congr ibc.equiv := by

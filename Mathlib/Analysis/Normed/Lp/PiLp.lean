@@ -733,7 +733,7 @@ theorem nnNorm_eq_sum {p : ℝ≥0∞} [Fact (1 ≤ p)] {β : ι → Type*} (hp 
     [∀ i, SeminormedAddCommGroup (β i)] (f : PiLp p β) :
     ‖f‖₊ = (∑ i, ‖f i‖₊ ^ p.toReal) ^ (1 / p.toReal) := by
   ext
-  simp [NNReal.coe_sum, norm_eq_sum (p.toReal_pos_iff_ne_top.mpr hp)]
+  simp [norm_eq_sum (p.toReal_pos_iff_ne_top.mpr hp)]
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_eq_sum := nnNorm_eq_sum
 
@@ -743,7 +743,7 @@ variable [∀ i, SeminormedAddCommGroup (β i)]
 
 theorem nnNorm_eq_ciSup (f : PiLp ∞ β) : ‖f‖₊ = ⨆ i, ‖f i‖₊ := by
   ext
-  simp [NNReal.coe_iSup, norm_eq_ciSup]
+  simp [norm_eq_ciSup]
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_eq_ciSup := nnNorm_eq_ciSup
 
@@ -1060,7 +1060,7 @@ def sumPiLpEquivProdLpPiLp :
       ≪≫ₗ (WithLp.linearEquiv p _ _).symm
   norm_map' := (WithLp.linearEquiv p 𝕜 _).symm.surjective.forall.2 fun x => by
     obtain rfl | hp := p.dichotomy
-    · simp [← Finset.univ_disjSum_univ, Finset.sup_disjSum, Pi.norm_def]
+    · simp [← Finset.univ_disjSum_univ, Pi.norm_def]
     · have : 0 < p.toReal := by positivity
       have hpt : p ≠ ⊤ := (toReal_pos_iff_ne_top p).mp this
       simp_rw [← coe_nnNorm]; congr 1 -- convert to nnNorm to avoid needing positivity arguments

@@ -172,7 +172,7 @@ theorem mapRingHom_comp {γ : Type*} [UniformSpace γ] [Ring γ] [IsUniformAddGr
 
 @[simp]
 theorem mapRingHom_id : mapRingHom (.id α) continuous_id = .id (Completion α) := by
-  simp [RingHom.ext_iff, mapRingHom_apply]
+  simp [RingHom.ext_iff]
 
 #adaptation_note
 /-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/

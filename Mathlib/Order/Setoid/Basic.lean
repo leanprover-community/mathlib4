@@ -351,7 +351,7 @@ theorem ker_iff_mem_preimage {f : α → β} {x y} : ker f x y ↔ x ∈ f ⁻¹
 `quotient r → β`. -/
 def liftEquiv (r : Setoid α) : { f : α → β // r ≤ ker f } ≃ (Quotient r → β) where
   toFun f := Quotient.lift (f : α → β) f.property
-  invFun f := ⟨f ∘ Quotient.mk'', fun x y h => by simp [ker_def, Quotient.sound' h]⟩
+  invFun f := ⟨f ∘ Quotient.mk'', fun x y h => by simp [Quotient.sound' h]⟩
   right_inv _ := funext fun x => Quotient.inductionOn x fun _ => rfl
 
 /-- The uniqueness part of the universal property for quotients of an arbitrary type. -/

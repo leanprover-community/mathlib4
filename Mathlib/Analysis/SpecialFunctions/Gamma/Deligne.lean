@@ -68,13 +68,13 @@ lemma Gammaℂ_add_one {s : ℂ} (hs : s ≠ 0) : Gammaℂ (s + 1) = Gammaℂ s 
 
 lemma Gammaℝ_ne_zero_of_re_pos {s : ℂ} (hs : 0 < re s) : Gammaℝ s ≠ 0 := by
   apply mul_ne_zero
-  · simp [pi_ne_zero]
+  · simp
   · apply Gamma_ne_zero_of_re_pos
     rw [div_ofNat_re]
     exact div_pos hs two_pos
 
 lemma Gammaℝ_eq_zero_iff {s : ℂ} : Gammaℝ s = 0 ↔ ∃ n : ℕ, s = -(2 * n) := by
-  simp [Gammaℝ_def, Complex.Gamma_eq_zero_iff, pi_ne_zero, div_eq_iff (two_ne_zero' ℂ), mul_comm]
+  simp [Gammaℝ_def, Complex.Gamma_eq_zero_iff, div_eq_iff (two_ne_zero' ℂ), mul_comm]
 
 /-- The Gamma factor `Γ_ℝ` commutes with complex conjugation. -/
 lemma Gammaℝ_conj (s : ℂ) : Gammaℝ (conj s) = conj (Gammaℝ s) := by
@@ -84,7 +84,7 @@ lemma Gammaℝ_conj (s : ℂ) : Gammaℝ (conj s) = conj (Gammaℝ s) := by
   have h := cpow_conj (π : ℂ) (-s / 2) hpi
   rw [conj_ofReal] at h
   rw [Gammaℝ_def, Gammaℝ_def, map_mul, ← Gamma_conj, ← h]
-  congr 2 <;> simp [map_div₀, map_neg, map_ofNat]
+  congr 2 <;> simp [map_ofNat]
 
 /-- The Gamma factor `Γ_ℂ` commutes with complex conjugation. -/
 lemma Gammaℂ_conj (s : ℂ) : Gammaℂ (conj s) = conj (Gammaℂ s) := by
@@ -99,7 +99,7 @@ lemma Gammaℂ_conj (s : ℂ) : Gammaℂ (conj s) = conj (Gammaℂ s) := by
 @[simp]
 lemma Gammaℝ_one : Gammaℝ 1 = 1 := by
   rw [Gammaℝ_def, Complex.Gamma_one_half_eq]
-  simp [neg_div, cpow_neg, pi_ne_zero]
+  simp [neg_div, cpow_neg]
 
 @[simp]
 lemma Gammaℂ_one : Gammaℂ 1 = 1 / π := by

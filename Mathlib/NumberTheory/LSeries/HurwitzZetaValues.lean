@@ -132,7 +132,7 @@ theorem hurwitzZetaEven_one_sub_two_mul_nat (hk : k ≠ 0) (hx : x ∈ Icc (0 : 
   have h2 : (2 * k : ℂ) ≠ 1 := by norm_cast; simp
   have h3 : Gammaℂ (2 * k) ≠ 0 := by
     refine mul_ne_zero (mul_ne_zero two_ne_zero ?_) (Gamma_ne_zero h1)
-    simp [pi_ne_zero]
+    simp
   rw [hurwitzZetaEven_one_sub _ h1 (Or.inr h2), ← Gammaℂ, cosZeta_two_mul_nat' hk hx, ← mul_assoc,
     ← mul_div_assoc, mul_assoc, mul_div_cancel_left₀ _ h3, ← mul_div_assoc]
   congr 2
@@ -151,7 +151,7 @@ theorem hurwitzZetaOdd_neg_two_mul_nat (hk : k ≠ 0) (hx : x ∈ Icc (0 : ℝ) 
     positivity
   have h3 : Gammaℂ (2 * k + 1) ≠ 0 := by
     refine mul_ne_zero (mul_ne_zero two_ne_zero ?_) (Gamma_ne_zero h1)
-    simp [pi_ne_zero]
+    simp
   rw [(by simp : -(2 * k : ℂ) = 1 - (2 * k + 1)),
     hurwitzZetaOdd_one_sub _ h1, ← Gammaℂ, sinZeta_two_mul_nat_add_one' hk hx, ← mul_assoc,
     ← mul_div_assoc, mul_assoc, mul_div_cancel_left₀ _ h3, ← mul_div_assoc]

@@ -56,7 +56,7 @@ protected theorem div_right_comm : a / b / c = a / c / b := by
 
 @[simp, basify_simp] theorem inv_top : ∞⁻¹ = 0 :=
   bot_unique <| le_of_forall_gt_imp_ge_of_dense fun a (h : 0 < a) => sInf_le <| by
-    simp [*, h.ne', top_mul]
+    simp [*, h.ne']
 
 theorem coe_inv_le : (↑r⁻¹ : ℝ≥0∞) ≤ (↑r)⁻¹ :=
   le_sInf fun b (hb : 1 ≤ ↑r * b) =>
@@ -93,10 +93,10 @@ instance : DivInvOneMonoid ℝ≥0∞ :=
 
 protected theorem inv_pow : ∀ {a : ℝ≥0∞} {n : ℕ}, (a ^ n)⁻¹ = a⁻¹ ^ n
   | _, 0 => by simp only [pow_zero, inv_one]
-  | ⊤, n + 1 => by simp [top_pow]
+  | ⊤, n + 1 => by simp
   | (a : ℝ≥0), n + 1 => by
     rcases eq_or_ne a 0 with (rfl | ha)
-    · simp [top_pow]
+    · simp
     · have := pow_ne_zero (n + 1) ha
       norm_cast
       rw [inv_pow]
@@ -549,7 +549,7 @@ theorem add_thirds (a : ℝ≥0∞) : a / 3 + a / 3 + a / 3 = a := by
 
 @[simp] theorem div_eq_zero_iff : a / b = 0 ↔ a = 0 ∨ b = ∞ := by simp [div_eq_mul_inv]
 
-@[simp] theorem div_pos_iff : 0 < a / b ↔ a ≠ 0 ∧ b ≠ ∞ := by simp [pos_iff_ne_zero, not_or]
+@[simp] theorem div_pos_iff : 0 < a / b ↔ a ≠ 0 ∧ b ≠ ∞ := by simp [pos_iff_ne_zero]
 
 protected lemma div_ne_zero : a / b ≠ 0 ↔ a ≠ 0 ∧ b ≠ ∞ := by
   rw [← pos_iff_ne_zero, div_pos_iff]

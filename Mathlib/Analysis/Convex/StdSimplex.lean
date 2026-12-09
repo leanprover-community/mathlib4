@@ -463,7 +463,7 @@ theorem barycenter_eq_centerMass [DecidableEq X] :
       Finset.centerMass Finset.univ (fun _ => (1 : 𝕜)) (fun i => Pi.single i 1) := by
   simp only [Finset.centerMass, Finset.sum_const, Finset.card_univ]
   ext x
-  simp [barycenter, Pi.smul_apply, Finset.sum_apply, Pi.single_apply]
+  simp [barycenter, Pi.single_apply]
 
 end Barycenter
 

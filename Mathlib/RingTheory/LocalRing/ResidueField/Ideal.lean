@@ -47,7 +47,7 @@ lemma Ideal.ResidueField.map_algebraMap (I : Ideal R) [I.IsPrime] (J : Ideal S) 
     (f : R →+* S) (hf : I = J.comap f) (r : R) :
     ResidueField.map I J f hf (algebraMap _ _ r) = algebraMap _ _ (f r) := by
   rw [IsScalarTower.algebraMap_apply R (Localization.AtPrime I)]
-  simp [IsLocalRing.ResidueField.map_residue, Localization.localRingHom_to_map]
+  simp
   rfl
 
 lemma RingHom.SurjectiveOnStalks.residueFieldMap_bijective

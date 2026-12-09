@@ -588,7 +588,7 @@ theorem strictAnti_iff {f : WithBot α → β} :
 @[to_dual (attr := simp)]
 theorem strictMono_map_iff {f : α → β} :
     StrictMono (WithBot.map f) ↔ StrictMono f :=
-  strictMono_iff.trans <| by simp [StrictMono, bot_lt_coe]
+  strictMono_iff.trans <| by simp [StrictMono]
 
 @[to_dual]
 alias ⟨_, _root_.StrictMono.withBot_map⟩ := strictMono_map_iff

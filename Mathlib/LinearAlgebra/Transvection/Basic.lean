@@ -55,7 +55,7 @@ See also `Module.preReflection` for a similar definition, up to a sign. -/
 def transvection (f : Dual R V) (v : V) : V →ₗ[R] V where
   toFun x := x + f x • v
   map_add' x y := by simp [add_add_add_comm, add_smul]
-  map_smul' r x := by simp [smul_eq_mul, smul_add, mul_smul]
+  map_smul' r x := by simp [mul_smul]
 
 namespace transvection
 
@@ -138,7 +138,7 @@ def transvection {f : Dual R V} {v : V} (h : f v = 0) :
     V ≃ₗ[R] V where
   toFun := LinearMap.transvection f v
   invFun := LinearMap.transvection f (-v)
-  map_add' x y := by simp [map_add]
+  map_add' x y := by simp
   map_smul' r x := by simp
   left_inv x := by
     simp [comp_of_left_eq_apply h]
@@ -207,7 +207,7 @@ end transvection
 
 theorem mem_fixedSubmodule_transvection_iff {f : Dual R V} {v : V} {hfv : f v = 0} {x : V} :
     x ∈ (LinearEquiv.transvection hfv).fixedSubmodule ↔ f x • v = 0 := by
-  simp [LinearMap.transvection.apply, add_eq_left]
+  simp [LinearMap.transvection.apply]
 
 theorem ker_le_fixedSubmodule_transvection {f : Dual R V} {v : V} (hfv : f v = 0) :
     LinearMap.ker f ≤ (transvection hfv).fixedSubmodule := by
@@ -313,7 +313,7 @@ noncomputable def dilatransvection {f : Dual R V} {v : V} (h : IsUnit (1 + f v))
     V ≃ₗ[R] V where
   toFun := LinearMap.transvection f v
   invFun := LinearMap.transvection f (-h.unit⁻¹ • v)
-  map_add' x y := by simp [map_add]
+  map_add' x y := by simp
   map_smul' r x := by simp
   left_inv x := by
     nth_rewrite 3 [← one_smul R v]
@@ -480,7 +480,7 @@ theorem mem_transvections_iff_mem_dilatransvections_and_fixedReduce_eq_one
       simp only [LinearMap.mem_ker, map_sub] at this
       simp only [v, LinearMap.map_smul, map_sub, this, smul_zero]
     rw [← hf', ← Submodule.ker_mkQ e.fixedSubmodule, LinearMap.mem_ker]
-    simp [Submodule.mkQ_apply, Submodule.Quotient.mk_sub, ← fixedReduce_mk, he']
+    simp [← fixedReduce_mk, he']
 
 end divisionRing
 

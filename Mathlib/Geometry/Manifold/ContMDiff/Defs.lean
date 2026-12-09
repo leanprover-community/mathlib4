@@ -578,7 +578,7 @@ theorem contMDiff_iff [IsManifold I n M] [IsManifold I' n M'] :
           ContDiffOn 𝕜 n (extChartAt I' y ∘ f ∘ (extChartAt I x).symm)
             ((extChartAt I x).target ∩
               (extChartAt I x).symm ⁻¹' f ⁻¹' (extChartAt I' y).source) := by
-  simp [← contMDiffOn_univ, contMDiffOn_iff, continuousOn_univ]
+  simp [← contMDiffOn_univ, contMDiffOn_iff]
 
 /-- One can reformulate being `C^n` as continuity and being `C^n` in any extended chart in the
 target. -/
@@ -587,7 +587,7 @@ theorem contMDiff_iff_target [IsManifold I n M] [IsManifold I' n M'] :
       Continuous f ∧ ∀ y : M',
         ContMDiffOn I 𝓘(𝕜, E') n (extChartAt I' y ∘ f) (f ⁻¹' (extChartAt I' y).source) := by
   rw [← contMDiffOn_univ, contMDiffOn_iff_target]
-  simp [continuousOn_univ]
+  simp
 
 /-- zero-smoothness is equivalent to continuity. -/
 theorem contMDiff_zero_iff :
@@ -822,7 +822,7 @@ a neighborhood of this point. -/
 theorem contMDiffAt_iff_contMDiffOn_nhds
     [IsManifold I n M] [IsManifold I' n M'] (hn : n ≠ ∞) :
     ContMDiffAt I I' n f x ↔ ∃ u ∈ 𝓝 x, ContMDiffOn I I' n f u := by
-  simp [← contMDiffWithinAt_univ, contMDiffWithinAt_iff_contMDiffOn_nhds hn, nhdsWithin_univ]
+  simp [← contMDiffWithinAt_univ, contMDiffWithinAt_iff_contMDiffOn_nhds hn]
 
 /-- Note: This does not hold for `n = ∞`. `f` being `C^∞` at `x` means that for every `n`, `f` is
 `C^n` on some neighborhood of `x`, but this neighborhood can depend on `n`. -/

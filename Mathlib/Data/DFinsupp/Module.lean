@@ -96,7 +96,7 @@ section FilterAndSubtypeDomain
 theorem filter_smul [∀ i, Zero (β i)] [∀ i, SMulZeroClass γ (β i)] (p : ι → Prop)
     [DecidablePred p] (r : γ) (f : Π₀ i, β i) : (r • f).filter p = r • f.filter p := by
   ext
-  simp [smul_apply, smul_ite]
+  simp [smul_apply]
 
 variable (γ β)
 

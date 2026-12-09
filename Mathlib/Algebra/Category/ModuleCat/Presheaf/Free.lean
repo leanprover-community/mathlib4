@@ -114,7 +114,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 variable (F G) in
 @[simp]
 lemma freeAdjunction_homEquiv : (freeAdjunction R).homEquiv F G = freeHomEquiv := by
-  simp [freeAdjunction, Adjunction.mkOfHomEquiv_homEquiv]
+  simp [freeAdjunction]
 
 variable (R F) in
 @[simp]

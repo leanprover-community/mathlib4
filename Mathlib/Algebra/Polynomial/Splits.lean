@@ -170,7 +170,7 @@ theorem splits_iff_exists_multiset' {f : R[X]} :
       apply monic_multiset_prod_of_monic
       simp [monic_X_add_C]
   · rintro ⟨m, hm⟩
-    exact hm ▸ (Splits.C _).mul (.multisetProd (by simp [Splits.X_add_C]))
+    exact hm ▸ (Splits.C _).mul (.multisetProd (by simp))
 
 theorem Splits.natDegree_le_one_of_irreducible {f : R[X]} (hf : Splits f)
     (h : Irreducible f) : natDegree f ≤ 1 := by

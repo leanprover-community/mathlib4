@@ -312,7 +312,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem Scheme.homOfLE_appLE {U V : X.Opens} (e : U ≤ V) (W : Opens V) (W' : Opens U) (e') :
     (X.homOfLE e).appLE W W' e' = X.presheaf.map
       (homOfLE ((U.ι.image_mono e').trans (Scheme.ι_image_homOfLE_le_ι_image ..))).op := by
-  simp [Scheme.Hom.appLE, Scheme.homOfLE_app, ← Functor.map_comp, ← op_comp]
+  simp [Scheme.Hom.appLE, ← Functor.map_comp, ← op_comp]
 
 theorem Scheme.homOfLE_appTop {U V : X.Opens} (e : U ≤ V) :
     (X.homOfLE e).appTop = X.presheaf.map (homOfLE <| X.ι_image_homOfLE_le_ι_image e ⊤).op :=
@@ -770,7 +770,7 @@ def morphismRestrictStalkMap {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) (x) 
   (U.stalkIso ((f ∣_ U) x) ≪≫
     (TopCat.Presheaf.stalkCongr _ <| Inseparable.of_eq <| morphismRestrict_base_coe f U x))
   ((f ⁻¹ᵁ U).stalkIso x) <| TopCat.Presheaf.stalk_hom_ext _ fun V hxV ↦ by
-    simp [Scheme.Hom.germ_stalkMap_assoc, Scheme.Hom.appLE]
+    simp [Scheme.Hom.appLE]
 
 instance {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) [IsOpenImmersion f] :
     IsOpenImmersion (f ∣_ U) := by
@@ -910,6 +910,6 @@ def Scheme.OpenCover.restrict {X : Scheme.{u}} (𝒰 : Scheme.OpenCover.{v} X) (
     exact Subtype.range_val
   · intro i
     rw [← cancel_mono U.ι]
-    simp [morphismRestrict_ι, Equiv.refl_apply, Category.assoc, pullback.condition]
+    simp [pullback.condition]
 
 end AlgebraicGeometry

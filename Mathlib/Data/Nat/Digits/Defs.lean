@@ -261,7 +261,7 @@ theorem ofDigits_digits (b n : ℕ) : ofDigits b (digits b n) = n := by
 theorem ofDigits_one (L : List ℕ) : ofDigits 1 L = L.sum := by
   induction L with
   | nil => rfl
-  | cons _ _ ih => simp [ofDigits, List.sum_cons, ih]
+  | cons _ _ ih => simp [ofDigits, ih]
 
 /-!
 ### Properties

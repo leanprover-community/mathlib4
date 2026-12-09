@@ -72,7 +72,7 @@ completed Hurwitz zeta function). See `evenKernel_def` for the defining formula,
       simp only [ofReal_add, ofReal_one, add_mul, one_mul, jacobiTheta₂_add_left']
       have : cexp (-↑π * I * ((I * ↑x) + 2 * (↑ξ * I * ↑x))) = rexp (π * (x + 2 * ξ * x)) := by
         ring_nf
-        simp [I_sq]
+        simp
       rw [this, re_ofReal_mul, ← mul_assoc, ← Real.exp_add]
       congr
       ring).lift a
@@ -109,7 +109,7 @@ lemma evenKernel_eq_cosKernel_of_zero : evenKernel 0 = cosKernel 0 := by
 @[simp]
 lemma evenKernel_neg (a : UnitAddCircle) (x : ℝ) : evenKernel (-a) x = evenKernel a x := by
   induction a using QuotientAddGroup.induction_on with
-  | H => simp [← QuotientAddGroup.mk_neg, ← ofReal_inj, evenKernel_def, jacobiTheta₂_neg_left]
+  | H => simp [← QuotientAddGroup.mk_neg, ← ofReal_inj, evenKernel_def]
 
 @[simp]
 lemma cosKernel_neg (a : UnitAddCircle) (x : ℝ) : cosKernel (-a) x = cosKernel a x := by

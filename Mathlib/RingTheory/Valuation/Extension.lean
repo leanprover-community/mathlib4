@@ -211,7 +211,7 @@ instance : IsLocalHom (algebraMap K₀ L₀) := instIsLocalHomValuationInteger
 
 lemma algebraMap_mem_maximalIdeal_iff {x : K₀} :
     algebraMap K₀ L₀ x ∈ (maximalIdeal L₀) ↔ x ∈ maximalIdeal K₀ := by
-  simp [mem_maximalIdeal, map_mem_nonunits_iff, _root_.mem_nonunits_iff]
+  simp
 
 lemma maximalIdeal_comap_algebraMap_eq_maximalIdeal :
     (maximalIdeal L₀).comap (algebraMap K₀ L₀) = maximalIdeal K₀ :=

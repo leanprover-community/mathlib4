@@ -199,7 +199,7 @@ lemma submodule_eq_iSup (p : α → Submodule R M) :
     rw [← Finsupp.sum_single x]
     refine Submodule.sum_mem _ (fun i _ ↦ ?_)
     exact Submodule.mem_iSup_of_mem i (Submodule.mem_map_of_mem (hx i))
-  · simp [iSup_le_iff, Submodule.map_le_iff_le_comap]
+  · simp [Submodule.map_le_iff_le_comap]
 
 @[simp]
 lemma submodule_top : Finsupp.submodule (fun _ : α ↦ (⊤ : Submodule R M)) = ⊤ := by

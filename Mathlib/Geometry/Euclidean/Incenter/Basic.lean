@@ -164,7 +164,7 @@ lemma ExcenterExists.excenterWeights_ne_zero {signs : Finset (Fin (n + 1))}
 
 @[simp] lemma excenterWeights_compl (signs : Finset (Fin (n + 1))) :
     s.excenterWeights signsᶜ = s.excenterWeights signs := by
-  simp [excenterWeights, inv_neg]
+  simp [excenterWeights]
 
 @[simp] lemma excenterExists_compl {signs : Finset (Fin (n + 1))} :
     s.ExcenterExists signsᶜ ↔ s.ExcenterExists signs := by
@@ -280,7 +280,7 @@ lemma inv_height_lt_sum_inv_height [Nat.AtLeastTwo n] (i : Fin (n + 1)) :
     exact NeZero.ne _
   · rintro j hj
     refine mul_lt_of_lt_one_left ?_ ?_
-    · simp [height_pos]
+    · simp
     · rw [neg_lt]
       exact neg_one_lt_inner_vsub_altitudeFoot_div _ _ _
 
@@ -466,7 +466,7 @@ def inradius : ℝ :=
 
 @[simp] lemma exsphere_compl (signs : Finset (Fin (n + 1))) :
     s.exsphere signsᶜ = s.exsphere signs := by
-  simp [exsphere, excenterWeights_compl, excenterWeightsUnnorm_compl, Pi.neg_apply]
+  simp [exsphere]
 
 @[simp] lemma excenter_compl (signs : Finset (Fin (n + 1))) :
     s.excenter signsᶜ = s.excenter signs := by
@@ -822,7 +822,7 @@ lemma exists_forall_signedInfDist_eq_iff_eq_incenter {p : P}
     (∃ r : ℝ, ∀ i, s.signedInfDist i p = r) ↔ p = s.incenter := by
   convert! s.exists_forall_signedInfDist_eq_iff_excenterExists_and_eq_excenter hp (signs := ∅)
   · simp
-  · simp [excenterExists_empty]
+  · simp
 
 lemma exists_forall_dist_eq_iff_exists_excenterExists_and_eq_excenter {p : P}
     (hp : p ∈ affineSpan ℝ (Set.range s.points)) :

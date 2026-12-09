@@ -487,7 +487,7 @@ noncomputable def algHomOfDvd (f g : S[X]) (hgf : g ∣ f) : AdjoinRoot f →ₐ
 
 lemma coe_algHomOfDvd (f g : S[X]) (hgf) :
     ⇑(algHomOfDvd R f g hgf) =
-      liftAlgHom f (Algebra.ofId ..) (root g) ((aeval_eq _).trans <| by simp [mk_eq_zero, hgf]) :=
+      liftAlgHom f (Algebra.ofId ..) (root g) ((aeval_eq _).trans <| by simp [hgf]) :=
   rfl
 
 /-- `algHomOfDvd` sends `AdjoinRoot.root f` to `AdjoinRoot.root q`. -/
@@ -1105,7 +1105,7 @@ def tensorAlgEquiv (p : S[X]) (q : (T ⊗[R] S)[X]) (h : p.map includeRight.toRi
     rw [Polynomial.eval₂_hom]
     simp [Polynomial.eval_map]
   · ext
-    · simp [Algebra.ofId_apply]
+    · simp
     simp
   · ext : 3 <;> simp
 

@@ -86,7 +86,7 @@ instance uniqueBot : Unique (⊥ : Submodule R M) :=
   ⟨inferInstance, fun x ↦ Subtype.ext <| (mem_bot R).1 x.mem⟩
 
 instance : OrderBot (Submodule R M) where
-  bot_le p x := by simp +contextual [zero_mem]
+  bot_le p x := by simp +contextual
 
 protected theorem eq_bot_iff (p : Submodule R M) : p = ⊥ ↔ ∀ x ∈ p, x = (0 : M) :=
   ⟨fun h ↦ h.symm ▸ fun _ hx ↦ (mem_bot R).mp hx,
@@ -189,7 +189,7 @@ def topEquiv : (⊤ : Submodule R M) ≃ₗ[R] M where
 instance : InfSet (Submodule R M) :=
   ⟨fun S ↦
     { carrier := ⋂ s ∈ S, (s : Set M)
-      zero_mem' := by simp [zero_mem]
+      zero_mem' := by simp
       add_mem' := by simp +contextual [add_mem]
       smul_mem' := by simp +contextual [smul_mem] }⟩
 
@@ -199,7 +199,7 @@ protected theorem isGLB_sInf {S : Set (Submodule R M)} : IsGLB S (sInf S) :=
 instance : Min (Submodule R M) :=
   ⟨fun p q ↦
     { carrier := p ∩ q
-      zero_mem' := by simp [zero_mem]
+      zero_mem' := by simp
       add_mem' := by simp +contextual [add_mem]
       smul_mem' := by simp +contextual [smul_mem] }⟩
 

@@ -650,7 +650,7 @@ variable {α : Type*} (s : Set α)
 lemma tsum_set_one : ∑' _ : s, (1 : ℝ≥0∞) = s.encard := by
   obtain (hfin | hinf) := Set.finite_or_infinite s
   · lift s to Finset α using hfin
-    simp [tsum_fintype]
+    simp
   · have : Infinite s := infinite_coe_iff.mpr hinf
     rw [tsum_const_eq_top_of_ne_zero one_ne_zero, encard_eq_top hinf, ENat.toENNReal_top]
 

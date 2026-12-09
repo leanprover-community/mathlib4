@@ -75,7 +75,7 @@ noncomputable def LocalizedModule.equivTensorProduct :
 @[simp]
 lemma LocalizedModule.equivTensorProduct_symm_apply_tmul (x : M) (r : R) (s : S) :
     (equivTensorProduct S M).symm (Localization.mk r s ⊗ₜ[R] x) = r • mk x s := by
-  simp [equivTensorProduct, IsBaseChange.equiv_tmul, mk_smul_mk, smul'_mk]
+  simp [equivTensorProduct, mk_smul_mk, smul'_mk]
 
 @[simp]
 lemma LocalizedModule.equivTensorProduct_symm_apply_tmul_one (x : M) :

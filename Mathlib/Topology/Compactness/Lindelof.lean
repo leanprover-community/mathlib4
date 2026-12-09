@@ -365,7 +365,7 @@ theorem Set.Finite.isLindelof (hs : s.Finite) : IsLindelof s :=
 
 theorem IsLindelof.countable_of_discrete [DiscreteTopology X] (hs : IsLindelof s) :
     s.Countable := by
-  have : ∀ x : X, ({x} : Set X) ∈ 𝓝 x := by simp [nhds_discrete]
+  have : ∀ x : X, ({x} : Set X) ∈ 𝓝 x := by simp
   rcases hs.elim_nhds_subcover (fun x => {x}) fun x _ => this x with ⟨t, ht, _, hssubt⟩
   rw [biUnion_of_singleton] at hssubt
   exact ht.mono hssubt

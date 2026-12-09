@@ -37,7 +37,7 @@ def startsWith (w : α × Bool) := {g : FreeGroup α | (FreeGroup.toWord g)[0]? 
 The neutral element is not contained in one of the startsWith sets.
 -/
 theorem startsWith.ne_one {w : α × Bool} (g : FreeGroup α) (h : g ∈ FreeGroup.startsWith w) :
-    g ≠ 1 := fun h1 ↦ by simp [h1, startsWith, FreeGroup.toWord_one] at h
+    g ≠ 1 := fun h1 ↦ by simp [h1, startsWith] at h
 
 @[simp]
 lemma startsWith.disjoint_iff_ne {w w' : α × Bool} :

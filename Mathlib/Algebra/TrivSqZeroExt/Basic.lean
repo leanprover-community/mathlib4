@@ -596,7 +596,7 @@ theorem snd_pow [CommMonoid R] [AddMonoid M] [DistribMulAction R M] [DistribMulA
 @[simp]
 theorem inl_pow [Monoid R] [AddMonoid M] [DistribMulAction R M] [DistribMulAction Rᵐᵒᵖ M] (r : R)
     (n : ℕ) : (inl r ^ n : tsze R M) = inl (r ^ n) :=
-  ext rfl <| by simp [snd_pow_eq_sum, List.map_const']
+  ext rfl <| by simp [snd_pow_eq_sum]
 
 instance monoid [Monoid R] [AddMonoid M] [DistribMulAction R M] [DistribMulAction Rᵐᵒᵖ M]
     [SMulCommClass R Rᵐᵒᵖ M] : Monoid (tsze R M) where
@@ -835,7 +835,7 @@ variable {R : Type u} {M : Type v}
 variable [DivisionRing R] [AddCommGroup M] [Module Rᵐᵒᵖ M] [Module R M]
 
 protected theorem inv_neg {x : tsze R M} : (-x)⁻¹ = -(x⁻¹) := by
-  ext <;> simp [inv_neg]
+  ext <;> simp
 
 end DivisionRing
 
@@ -1049,8 +1049,8 @@ def liftEquivOfComm :
   refine Equiv.trans ?_ liftEquiv
   exact {
     toFun := fun f => ⟨(Algebra.ofId _ _, f.val), f.prop,
-      fun r x => by simp [Algebra.smul_def, Algebra.ofId_apply],
-      fun r x => by simp [Algebra.smul_def, Algebra.ofId_apply, Algebra.commutes]⟩
+      fun r x => by simp [Algebra.smul_def],
+      fun r x => by simp [Algebra.smul_def, Algebra.commutes]⟩
     invFun := fun fg => ⟨fg.val.2, fg.prop.1⟩ }
 
 section map
@@ -1077,11 +1077,11 @@ theorem map_inr (f : M →ₗ[R'] N) (x : M) : map f (inr x) = inr (f x) := by
 
 @[simp]
 theorem fst_map (f : M →ₗ[R'] N) (x : TrivSqZeroExt R' M) : fst (map f x) = fst x := by
-  simp [map, lift_def, Algebra.ofId_apply, algebraMap_eq_inl]
+  simp [map, lift_def, algebraMap_eq_inl]
 
 @[simp]
 theorem snd_map (f : M →ₗ[R'] N) (x : TrivSqZeroExt R' M) : snd (map f x) = f (snd x) := by
-  simp [map, lift_def, Algebra.ofId_apply, algebraMap_eq_inl]
+  simp [map, lift_def, algebraMap_eq_inl]
 
 @[simp]
 theorem map_comp_inlAlgHom (f : M →ₗ[R'] N) :

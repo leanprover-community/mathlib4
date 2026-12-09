@@ -50,7 +50,7 @@ lemma map_eq_one_of_forall_lt [MulArchimedean Γ₀] {v : Valuation K Γ₀} {r 
     obtain ⟨k, hk⟩ := exists_pow_lt H r
     specialize h (x ^ (-k : ℤ)) (by simp [hx])
     simp only [zpow_neg, zpow_natCast, map_inv₀, map_pow] at h
-    simp [← Units.val_lt_val, h.not_gt, inv_pow] at hk
+    simp [← Units.val_lt_val, h.not_gt] at hk
 
 /-- The basis of open subgroups for the topology on a ring determined by a valuation. -/
 theorem subgroups_basis :

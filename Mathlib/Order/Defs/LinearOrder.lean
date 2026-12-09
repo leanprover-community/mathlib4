@@ -183,7 +183,7 @@ theorem max_def' (a b : α) : max a b = if b ≤ a then a else b := by rw [max_c
 
 @[to_dual]
 lemma min_assoc (a b c : α) : min (min a b) c = min a (min b c) := by
-  apply le_antisymm <;> simp [min_le_iff, le_min_iff]
+  apply le_antisymm <;> simp [le_min_iff]
 
 @[to_dual]
 lemma min_left_comm (a b c : α) : min a (min b c) = min b (min a c) := by

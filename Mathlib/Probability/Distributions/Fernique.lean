@@ -249,7 +249,7 @@ lemma measure_gt_normThreshold_le_exp [IsProbabilityMeasure μ]
   have hc_ratio_pos : 0 < (c / (1 - c)).toReal := by
     rw [ENNReal.toReal_div, div_pos_iff_of_pos_right]
     · simp [ENNReal.toReal_pos_iff, hc_pos, hc_lt_top]
-    · simp [ENNReal.toReal_pos_iff, tsub_pos_iff_lt, hc_lt, hc_one_sub_lt_top]
+    · simp [ENNReal.toReal_pos_iff, hc_lt, hc_one_sub_lt_top]
   refine (measure_gt_normThreshold_le_rpow h_rot ha_gt n).trans_eq ?_
   congr
   rw [← Real.log_inv, mul_comm (Real.log _), ← Real.log_rpow (by positivity),

@@ -60,7 +60,7 @@ theorem ofFn_succ' {n} (f : Fin (succ n) → α) :
 theorem ofFn_fin_append {m n} (a : Fin m → α) (b : Fin n → α) :
     List.ofFn (Fin.append a b) = List.ofFn a ++ List.ofFn b := by
   simp_rw [ofFn_add]
-  simp [Fin.append_left', Fin.append_right]
+  simp
 
 /-- This breaks a list of `m*n` items into `m` groups each containing `n` elements. -/
 theorem ofFn_mul {m n} (f : Fin (m * n) → α) :
@@ -70,7 +70,7 @@ theorem ofFn_mul {m n} (f : Fin (m * n) → α) :
         (Nat.add_lt_add_left j.prop _).trans_eq (by rw [Nat.add_mul, Nat.one_mul])
       _ ≤ _ := Nat.mul_le_mul_right _ i.prop⟩) := by
   induction m with
-  | zero => simp [ofFn_zero, Nat.zero_mul, ofFn_zero]
+  | zero => simp
   | succ m IH =>
     simp_rw [ofFn_succ', succ_mul]
     simp [ofFn_add, IH]

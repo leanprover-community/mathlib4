@@ -76,7 +76,7 @@ theorem BoxIntegral.le_hasIntegralVertices_of_isBounded [Finite ι] {s : Set (ι
   let C : ℕ := ⌈R⌉₊
   have hC := Nat.ceil_pos.mpr hR₁
   let I : Box ι := Box.mk (fun _ ↦ -C) (fun _ ↦ C)
-    (fun _ ↦ by simp [C, neg_lt_self_iff, Nat.cast_pos, hC])
+    (fun _ ↦ by simp [C, hC])
   refine ⟨I, ⟨fun _ ↦ - C, fun _ ↦ C, fun i ↦ (Int.cast_neg_natCast C).symm, fun _ ↦ rfl⟩,
     le_trans hR₂ ?_⟩
   suffices Metric.ball (0 : ι → ℝ) C ≤ I from

@@ -194,7 +194,7 @@ lemma orderAtInfty_slash_of_upperTriangular (f : ℍ → ℂ) (k : ℤ) (g : GL 
   have ha : 0 < |g 0 0 / g 1 1| := by
     simpa [Matrix.det_fin_two, hg] using g.det_ne_zero
   have him (τ : ℍ) : (g • τ).im = |g 0 0 / g 1 1| * τ.im := by
-    simp [im_smul, num, denom, hg, abs_div, abs_mul, abs_of_pos τ.im_pos, mul_div_right_comm]
+    simp [im_smul, num, denom, hg, abs_div, abs_of_pos τ.im_pos, mul_div_right_comm]
   have hnorm : (fun τ ↦ ‖(f ∣[k] g) τ‖) =
       fun τ ↦ (‖g.det.val ^ (k - 1)‖ * ‖g 1 1 ^ (-k)‖) * ‖f (g • τ)‖ := by
     ext

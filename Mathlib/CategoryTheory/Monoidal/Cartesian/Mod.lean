@@ -74,7 +74,7 @@ lemma ModObj.comp_smul {Z Z' : C} (g : Z' ⟶ Z) (m : Z ⟶ M) (x : Z ⟶ X) :
 @[to_additive (attr := reassoc (attr := simp))]
 lemma IsModHom.map_smul (f : X ⟶ Y) [IsModHom M f] {Z : C} (m : Z ⟶ M) (x : Z ⟶ X) :
     (m • x) ≫ f = m • x ≫ f := by
-  simp [Hom.smul_def, Category.assoc, IsModHom.smul_hom]
+  simp [Hom.smul_def]
 
 /-- An `M`-equivariant morphism induces an equivariant function on hom types. -/
 @[to_additive (attr := simps)

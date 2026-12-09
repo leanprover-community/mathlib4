@@ -165,7 +165,7 @@ theorem proj_empty : b.proj ∅ = 0 := by simp [proj]
 /-- The action of the projection on a vector `x`. -/
 @[simp]
 theorem proj_apply (A : Finset β) (x : X) : b.proj A x = ∑ i ∈ A, b.coord i x • b i := by
-  simp [proj, _root_.sum_apply, ContinuousLinearMap.smulRight_apply]
+  simp [proj]
 
 open scoped Classical in
 /-- The action of the projection on a basis element `e i`. -/
@@ -430,7 +430,7 @@ lemma finrank_range_succSub_eq_one {P : ℕ → X →L[𝕜] X}
   let W := (P (n + 1)).toLinearMap.range
   have hV : V ≤ W := by
     rintro _ ⟨y, rfl⟩
-    exact ⟨P n y, by simp [ContinuousLinearMap.coe_coe, hcomp]⟩
+    exact ⟨P n y, by simp [hcomp]⟩
   have hUW : U ≤ W := by
     rintro _ ⟨y, rfl⟩
     exact Submodule.sub_mem W ⟨y, rfl⟩ (hV ⟨y, rfl⟩)
@@ -443,7 +443,7 @@ lemma finrank_range_succSub_eq_one {P : ℕ → X →L[𝕜] X}
   have hdisj : U ⊓ V = ⊥ := eq_bot_iff.mpr fun x ⟨⟨y, hy⟩, ⟨z, hz⟩⟩ ↦ by
     simp only [Submodule.mem_bot]
     calc x = (P n) x := by rw [← hz, ContinuousLinearMap.coe_coe, hcomp, min_self]
-         _ = 0       := by rw [← hy, ContinuousLinearMap.coe_coe]; simp [succSub, map_sub, hcomp]
+         _ = 0       := by rw [← hy, ContinuousLinearMap.coe_coe]; simp [succSub, hcomp]
   have : FiniteDimensional 𝕜 W := .of_finrank_pos (by rw [hrank]; exact Nat.succ_pos n)
   have : FiniteDimensional 𝕜 U := Submodule.finiteDimensional_of_le hUW
   have : FiniteDimensional 𝕜 V := Submodule.finiteDimensional_of_le hV

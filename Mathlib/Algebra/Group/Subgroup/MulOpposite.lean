@@ -155,7 +155,7 @@ variable [CommGroup G]
   /-- Bijection between an additive subgroup and its opposite as an additive equivalence. -/]
 def mulEquivOp (S : Subgroup G) : S ≃* S.op where
   toEquiv := S.equivOp
-  map_mul' x y := by ext; simp [MulOpposite.op_mul, mul_comm]
+  map_mul' x y := by ext; simp [mul_comm]
 
 end CommGroup
 

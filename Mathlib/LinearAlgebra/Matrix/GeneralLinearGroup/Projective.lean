@@ -134,7 +134,7 @@ lemma toPGL_surj_of_roots
   simp only [ProjectiveSpecialLinearGroup.toPGL_mk, mk_eq_mk_iff]
   refine ⟨r⁻¹, Units.ext ?_⟩
   simp only [Units.val_mul, coe_GL_coe_matrix, GeneralLinearGroup.coe_scalar]
-  simp [← Matrix.mul_smul, ← Matrix.diagonal_smul, Pi.smul_def, smul_eq_mul]
+  simp [← Matrix.mul_smul, ← Matrix.diagonal_smul, Pi.smul_def]
 
 lemma toPGL_surj_iff [Nonempty n] :
     Function.Surjective (ProjectiveSpecialLinearGroup.toPGL (n := n) (R := R)) ↔

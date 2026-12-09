@@ -189,7 +189,7 @@ lemma homogeneousSubmodule_one_pow (n : ℕ) :
     (homogeneousSubmodule σ R 1) ^ n = homogeneousSubmodule σ R n := by
   refine le_antisymm ?_ fun x hx ↦ ?_
   · induction n with
-    | zero => simp [homogeneousSubmodule_zero]
+    | zero => simp
     | succ n ih =>
       grw [pow_add, pow_one, ih]
       apply homogeneousSubmodule_mul
@@ -606,7 +606,7 @@ lemma rename_homogeneousComponent {τ : Type*} {φ : σ → τ} (n : ℕ) (p : M
       homogeneousComponent_of_mem (isHomogeneous_monomial c rfl),
       homogeneousComponent_of_mem (isHomogeneous_monomial c (Finsupp.degree_mapDomain φ d))]
     split_ifs <;> simp [rename_monomial]
-  | add p q hp hq => simp [map_add, hp, hq]
+  | add p q hp hq => simp [hp, hq]
 
 end HomogeneousComponent
 

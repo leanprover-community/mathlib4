@@ -411,7 +411,7 @@ theorem kahler_apply_apply (x y : E) : o.kahler x y = ⟪x, y⟫ + ω x y • Co
 theorem kahler_swap (x y : E) : o.kahler x y = conj (o.kahler y x) := by
   simp only [kahler_apply_apply]
   rw [real_inner_comm, areaForm_swap]
-  simp [Complex.conj_ofReal]
+  simp
 
 @[simp]
 theorem kahler_apply_self (x : E) : o.kahler x x = ‖x‖ ^ 2 := by
@@ -442,7 +442,7 @@ theorem kahler_comp_rightAngleRotation' (x y : E) :
 
 @[simp]
 theorem kahler_neg_orientation (x y : E) : (-o).kahler x y = conj (o.kahler x y) := by
-  simp [kahler_apply_apply, Complex.conj_ofReal]
+  simp [kahler_apply_apply]
 
 theorem kahler_mul (a x y : E) : o.kahler x a * o.kahler a y = ‖a‖ ^ 2 * o.kahler x y := by
   trans ((‖a‖ ^ 2 :) : ℂ) * o.kahler x y

@@ -548,11 +548,11 @@ lemma restrict_le_one_iff {x : R} : v.restrict x ≤ 1 ↔ v x ≤ 1 := by
 
 @[simp]
 lemma restrict_eq_zero_iff {x : R} : v.restrict x = 0 ↔ v x = 0 := by
-  simp [restrict_def, restrict₀_eq_zero_iff]
+  simp [restrict_def]
 
 @[simp]
 lemma restrict_eq_one_iff {x : R} : v.restrict x = 1 ↔ v x = 1 := by
-  simp [restrict_def, restrict₀_eq_one_iff]
+  simp [restrict_def]
 
 lemma exists_div_eq_of_unit (γ : (ValueGroup₀ (v : R →*₀ Γ₀))ˣ) :
     ∃ r s, 0 < v r ∧ 0 < v s ∧ v.restrict r / v.restrict s = γ.val := by
@@ -853,7 +853,7 @@ def orderMonoidIso (h : v.IsEquiv w) :
   map_mul' x y := by
     obtain ⟨r₁, s₁, hr₁, hs₁, rfl⟩ := exists_mk (v : R →*₀ Γ₀) x
     obtain ⟨r₂, s₂, hr₂, hs₂, rfl⟩ := exists_mk (v : R →*₀ Γ₀) y
-    simp [valueGroup.mk_mul, valueGroupFun_spec h]
+    simp [valueGroupFun_spec h]
   map_le_map_iff' {x y} := by
     obtain ⟨r₁, s₁, hr₁, hs₁, rfl⟩ := exists_mk (v : R →*₀ Γ₀) x
     obtain ⟨r₂, s₂, hr₂, hs₂, rfl⟩ := exists_mk (v : R →*₀ Γ₀) y

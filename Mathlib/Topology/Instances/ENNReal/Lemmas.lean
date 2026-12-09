@@ -544,7 +544,7 @@ theorem tendsto_toReal_iff {ι} {fi : Filter ι} {f : ι → ℝ≥0∞} (hf : �
     (hx : x ≠ ∞) : Tendsto (fun n => (f n).toReal) fi (𝓝 x.toReal) ↔ Tendsto f fi (𝓝 x) := by
   lift f to ι → ℝ≥0 using hf
   lift x to ℝ≥0 using hx
-  simp [tendsto_coe]
+  simp
 
 theorem tendsto_toReal_zero_iff {ι} {fi : Filter ι} {f : ι → ℝ≥0∞}
     (hf : ∀ i, f i ≠ ∞ := by finiteness) :

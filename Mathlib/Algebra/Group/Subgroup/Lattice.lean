@@ -507,7 +507,7 @@ theorem closure_eq_top_of_mclosure_eq_top {S : Set G} (h : Submonoid.closure S =
 @[to_additive (attr := simp)]
 theorem closure_insert_one (s : Set G) : closure (insert 1 s) = closure s := by
   rw [insert_eq, closure_union]
-  simp [one_mem]
+  simp
 
 @[to_additive]
 theorem closure_union_one (s : Set G) : closure (s ∪ {1}) = closure s := by

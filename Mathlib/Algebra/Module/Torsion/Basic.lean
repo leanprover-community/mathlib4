@@ -825,7 +825,7 @@ lemma torsion_int {G} [AddCommGroup G] :
     (torsion ℤ G).toAddSubgroup = AddCommGroup.torsion G := by
   ext x
   refine ((isOfFinAddOrder_iff_zsmul_eq_zero (x := x)).trans ?_).symm
-  simp [mem_nonZeroDivisors_iff_ne_zero]
+  simp
 
 end CommSemiring
 

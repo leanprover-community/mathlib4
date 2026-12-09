@@ -70,7 +70,7 @@ private lemma aux {n k : ℕ} (hk : 0 < k) (hn : k ≤ n) : n < 2 * k * (n / k) 
 private lemma card_bound (hP₁ : P.IsEquipartition) (hP₃ : #P.parts ≤ bound (ε / 8) ⌈4 / ε⌉₊)
     (hX : s ∈ P.parts) : card α / (2 * bound (ε / 8) ⌈4 / ε⌉₊ : ℝ) ≤ #s := by
   cases isEmpty_or_nonempty α
-  · simp [Fintype.card_eq_zero]
+  · simp
   have := Finset.Nonempty.card_pos ⟨_, hX⟩
   calc
     _ ≤ card α / (2 * #P.parts : ℝ) := by gcongr
@@ -138,7 +138,7 @@ order of `(card α)^2`), then there were many triangles to start with (on the or
 lemma FarFromTriangleFree.le_card_cliqueFinset (hG : G.FarFromTriangleFree ε) :
     triangleRemovalBound ε * card α ^ 3 ≤ #(G.cliqueFinset 3) := by
   cases isEmpty_or_nonempty α
-  · simp [Fintype.card_eq_zero]
+  · simp
   obtain hε | hε := le_or_gt ε 0
   · apply (mul_nonpos_of_nonpos_of_nonneg (triangleRemovalBound_nonpos hε) _).trans <;> positivity
   let l : ℕ := ⌈4 / ε⌉₊

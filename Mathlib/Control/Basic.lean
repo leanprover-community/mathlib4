@@ -222,5 +222,5 @@ theorem CommApplicative.commutative_map {m : Type u → Type v} [h : Applicative
       simp only [map_seq, map_map, Function.comp_def]
     _ = (fun b a => f a b) <$> b <*> a := by
       rw [@CommApplicative.commutative_prod m h]
-      simp [map_seq, map_map]
+      simp [map_seq]
       rfl

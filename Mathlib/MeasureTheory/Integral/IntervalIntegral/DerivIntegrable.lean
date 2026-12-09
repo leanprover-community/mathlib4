@@ -154,7 +154,7 @@ theorem BoundedVariationOn.intervalIntegrable_deriv {f : ℝ → ℝ} {a b : ℝ
     (hf : BoundedVariationOn f (uIcc a b)) :
     IntervalIntegrable (deriv f) volume a b := by
   obtain ⟨p, q, hp, hq, rfl⟩ := hf.locallyBoundedVariationOn.exists_monotoneOn_sub_monotoneOn
-  have h₂ : ∀ᵐ x, x ≠ max a b := by simp [ae_iff, measure_singleton]
+  have h₂ : ∀ᵐ x, x ≠ max a b := by simp [ae_iff]
   apply (hp.intervalIntegrable_deriv.sub hq.intervalIntegrable_deriv).congr_ae
   rw [Filter.EventuallyEq, MeasureTheory.ae_restrict_iff' (by simp [uIoc])]
   filter_upwards [hp.ae_differentiableWithinAt_of_mem, hq.ae_differentiableWithinAt_of_mem, h₂]

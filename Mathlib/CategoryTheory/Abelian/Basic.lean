@@ -431,7 +431,7 @@ def im : Arrow C ⥤ C where
 def coim : Arrow C ⥤ C where
   obj f := Abelian.coimage f.hom
   map {f g} u := cokernel.desc _ (u.left ≫ Abelian.coimage.π g.hom) <| by
-    simp [← Category.assoc, coimage.comp_π_eq_zero]; simp
+    simp [← Category.assoc]; simp
 
 set_option backward.defeqAttrib.useBackward true in
 /-- The image and coimage of an arrow are naturally isomorphic. -/

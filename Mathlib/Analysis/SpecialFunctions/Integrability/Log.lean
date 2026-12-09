@@ -59,7 +59,7 @@ theorem MeromorphicOn.intervalIntegrable_log_norm (hf : MeromorphicOn f [[a, b]]
       apply IntervalIntegrable.const_mul
       rw [(by ring : a = ((a - i) + i)), (by ring : b = ((b - i) + i))]
       apply IntervalIntegrable.comp_sub_right (f := (log ‖·‖)) _ i
-      simp [norm_eq_abs, log_abs]
+      simp
     · apply ContinuousOn.intervalIntegrable
       apply h₁g.continuousOn.norm.log
       simp_all

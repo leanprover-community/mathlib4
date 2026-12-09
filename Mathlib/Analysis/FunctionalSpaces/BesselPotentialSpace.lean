@@ -159,7 +159,7 @@ instance : Neg H^{s, p}(E, F) where
     toDistr := -f.toDistr
     toLp := -f.toLp
     bessel_toDistr_eq_toLp := by
-      simp [← Lp.toTemperedDistributionCLM_apply, map_neg, f.bessel_toDistr_eq_toLp] }
+      simp [← Lp.toTemperedDistributionCLM_apply, f.bessel_toDistr_eq_toLp] }
 
 @[simp, norm_cast]
 theorem toDistr_neg (f : H^{s, p}(E, F)) : (-f).toDistr = -f := rfl

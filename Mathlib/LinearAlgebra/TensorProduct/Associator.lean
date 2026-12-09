@@ -40,7 +40,7 @@ protected def lid : R ⊗[R] M ≃ₗ[R] M :=
     (lift <| LinearMap.lsmul R M)
     (mk R R M 1)
     (LinearMap.ext fun _ => by simp)
-    (ext' fun r m => by simp [← tmul_smul, ← smul_tmul, smul_eq_mul, mul_one])
+    (ext' fun r m => by simp [← tmul_smul, ← smul_tmul])
 
 end
 

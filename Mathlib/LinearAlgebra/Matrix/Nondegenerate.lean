@@ -111,7 +111,7 @@ theorem separatingLeft_conjTranspose_iff [StarRing R] :
   rw [star_involutive.surjective.forall]
   congr! 1 with v
   rw [star_involutive.surjective.forall]
-  simp [star_eq_zero, ← star_vecMul, star_dotProduct_star, dotProduct_mulVec]
+  simp [← star_vecMul, star_dotProduct_star, dotProduct_mulVec]
 
 alias ⟨_, SeparatingRight.separatingLeft_conjTranspose⟩ := separatingLeft_conjTranspose_iff
 

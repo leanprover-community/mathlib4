@@ -540,8 +540,8 @@ variable {k G}
 def binaryBicone (A B : Rep.{w} k G) :
     Limits.BinaryBicone A B :=
   ⟨Rep.of (X := A.V × B.V) (A.ρ.prod B.ρ), Rep.ofHom (.fst k A.ρ B.ρ), Rep.ofHom (.snd k A.ρ B.ρ),
-    Rep.ofHom (.inl k A.ρ B.ρ), Rep.ofHom (.inr k A.ρ B.ρ), by ext1; simp, by ext1; simp [zero_hom],
-    by ext1; simp [zero_hom], by ext1; simp⟩
+    Rep.ofHom (.inl k A.ρ B.ρ), Rep.ofHom (.inr k A.ρ B.ρ), by ext1; simp, by ext1; simp,
+    by ext1; simp, by ext1; simp⟩
 
 /-- The concrete binary bicone in `Rep` is a bilimit. -/
 def binaryBiconeIsBilimit (A B : Rep.{w} k G) :

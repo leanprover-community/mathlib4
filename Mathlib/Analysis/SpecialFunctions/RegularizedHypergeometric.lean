@@ -158,7 +158,7 @@ theorem mul_regularizedHGFunCoeff (n : ℕ) :
       field
     _ = a.prod * (a.map fun x ↦ (ascPochhammer ℂ n).eval (x + 1)).prod /
         (n ! * (b.map fun x ↦ Gamma (x + (n + 1))).prod) := by
-      simp [ascPochhammer, Multiset.prod_map_mul]
+      simp [ascPochhammer]
     _ = _ := by
       grind
 
@@ -173,7 +173,7 @@ private theorem multiset_prod_eq_pow_mul_multiset_prod (a : Multiset ℂ) (hn : 
   _ = (a.map (fun j ↦ n * (j / (n : ℂ) + 1))).prod := by
     congr; ext; field_simp
   _ = _ := by
-    simp [Multiset.prod_map_mul]
+    simp
 
 private
 theorem multiset_prod_div_multiset_prod_mul (a : Multiset ℂ) (b : Multiset ℂ) (hn : n ≠ 0) :

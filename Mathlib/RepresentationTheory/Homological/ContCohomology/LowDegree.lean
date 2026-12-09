@@ -51,7 +51,7 @@ lemma cocycles₀IsoAux' (x : X) (h : ContinuousMap.const G x ∈ ((resolution' 
     ⟨ContinuousMap.const G x, h⟩ ∈ ((homogeneousCochains X).d 0 1).hom.ker := by
   rw [LinearMap.mem_ker, Subtype.ext_iff, ContinuousLinearMap.coe_coe,
     homogeneousCochains.d_apply]
-  simp [d_succ, hom_sub, sub_apply, d_zero]
+  simp [d_succ, hom_sub, d_zero]
 
 /-- The isomorphism between the zeroth cocycles and the kernel of the zeroth differential. -/
 noncomputable abbrev cocycles₀Iso : cocycles X 0 ≅

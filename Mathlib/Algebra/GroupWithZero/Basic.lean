@@ -445,7 +445,7 @@ attribute [local simp] div_eq_mul_inv mul_comm mul_assoc mul_left_comm
 @[simp]
 theorem div_self_mul_self' (a : G₀) : a / (a * a) = a⁻¹ :=
   calc
-    a / (a * a) = a⁻¹⁻¹ * a⁻¹ * a⁻¹ := by simp [mul_inv_rev]
+    a / (a * a) = a⁻¹⁻¹ * a⁻¹ * a⁻¹ := by simp
     _ = a⁻¹ := inv_mul_mul_self _
 
 theorem one_div_ne_zero {a : G₀} (h : a ≠ 0) : 1 / a ≠ 0 := by

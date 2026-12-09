@@ -844,7 +844,7 @@ theorem coe_monomial (n : σ →₀ ℕ) (a : R) :
     (monomial n a : MvPowerSeries σ R) = MvPowerSeries.monomial n a :=
   MvPowerSeries.ext fun m => by
     classical
-    simp [coeff_coe, coeff_monomial, MvPowerSeries.coeff_monomial, eq_comm]
+    simp [MvPowerSeries.coeff_monomial, eq_comm]
 
 @[simp, norm_cast]
 theorem coe_zero : ((0 : MvPolynomial σ R) : MvPowerSeries σ R) = 0 :=

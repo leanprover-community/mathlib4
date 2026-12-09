@@ -91,7 +91,7 @@ theorem hasDerivAt_bernoulliFun (k : ℕ) (x : ℝ) :
 variable (k : ℕ)
 
 theorem contDiff_bernoulliFun : ContDiff ℝ ⊤ (bernoulliFun k) := by
-  simp +unfoldPartialApp [bernoulliFun, Polynomial.eval_map_algebraMap, Polynomial.contDiff_aeval]
+  simp +unfoldPartialApp [bernoulliFun, Polynomial.contDiff_aeval]
 
 @[continuity, fun_prop]
 theorem continuous_bernoulliFun : Continuous (bernoulliFun k) := Polynomial.continuous_aeval _

@@ -194,7 +194,7 @@ end PPrime
 theorem cardQuot_mul [IsDedekindDomain S] [Infinite S] (I J : Ideal S) :
     cardQuot (I * J) = cardQuot I * cardQuot J :=
   UniqueFactorizationMonoid.multiplicative_of_coprime cardQuot I J (cardQuot_bot _ _)
-      (fun {I J} hI => by simp [Ideal.isUnit_iff.mp hI, Ideal.mul_top])
+      (fun {I J} hI => by simp [Ideal.isUnit_iff.mp hI])
       (fun {I} i hI =>
         have : Ideal.IsPrime I := Ideal.isPrime_of_prime hI
         cardQuot_pow_of_prime hI.ne_zero)
@@ -514,7 +514,7 @@ theorem absNorm_span_singleton (r : S) :
   simp
 
 lemma absNorm_span_natCast (n : ℕ) : (span {(n : S)}).absNorm = n ^ Module.finrank ℤ S := by
-  simp [absNorm_span_singleton, Algebra.norm_natCast]
+  simp [Algebra.norm_natCast]
 
 theorem absNorm_dvd_norm_of_mem {I : Ideal S} {x : S} (h : x ∈ I) :
     ↑(Ideal.absNorm I) ∣ Algebra.norm ℤ x := by
@@ -618,7 +618,7 @@ theorem Int.ideal_span_absNorm_eq_self (J : Ideal ℤ) :
 theorem Int.prime_absNorm (J : Ideal ℤ) :
     (absNorm J).Prime ↔ Prime J := by
   obtain ⟨g, rfl⟩ := IsPrincipalIdealRing.principal J
-  simp [prime_span_singleton_iff, prime_iff_natAbs_prime]
+  simp [prime_iff_natAbs_prime]
 
 end Int
 

@@ -71,7 +71,7 @@ variable {K : Type*} [NormedField K]
 variable [NormedAddCommGroup E] [NormedSpace K E]
 variable (b : Basis ι K E)
 
-theorem span_top : span K (span ℤ (Set.range b) : Set E) = ⊤ := by simp [span_span_of_tower]
+theorem span_top : span K (span ℤ (Set.range b) : Set E) = ⊤ := by simp
 
 theorem map {F : Type*} [AddCommGroup F] [Module K F] (f : E ≃ₗ[K] F) :
     Submodule.map (f.restrictScalars ℤ : E →ₗ[ℤ] F) (span ℤ (Set.range b)) =
@@ -461,7 +461,7 @@ theorem ZLattice.FG [hs : IsZLattice K L] : L.FG := by
     let b := Basis.mk h_lind (by
       rw [← hs.span_top, ← h_span]
       exact span_mono (by simp only [Subtype.range_coe_subtype, Set.ofPred_mem_eq, subset_rfl]))
-    rw [show span ℤ s = span ℤ (Set.range b) by simp [b, Basis.coe_mk, Subtype.range_coe_subtype]]
+    rw [show span ℤ s = span ℤ (Set.range b) by simp [b]]
     have : Fintype s := h_lind.setFinite.fintype
     refine Set.Finite.of_finite_image (f := ((↑) : _ → E) ∘ quotientEquiv b) ?_
       (Function.Injective.injOn (Subtype.coe_injective.comp (quotientEquiv b).injective))
@@ -801,6 +801,6 @@ lemma IsZLattice.isCompact_range_of_periodic
   let x' : L := b.repr.symm (Finsupp.equivFunOnFinite.symm
     fun i ↦ ⌊(b.ofZLatticeBasis ℝ).repr x i⌋)
   refine ⟨x + (- x'), ?_, hf' _ _ (- x').property⟩
-  simp [parallelepiped_basis_eq, x', Int.floor_le, Int.lt_floor_add_one, le_of_lt, add_comm (1 : ℝ)]
+  simp [parallelepiped_basis_eq, x', Int.floor_le, le_of_lt, add_comm (1 : ℝ)]
 
 end ZLattice

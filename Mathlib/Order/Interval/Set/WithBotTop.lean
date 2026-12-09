@@ -36,7 +36,7 @@ variable [Preorder α] {a b : α}
 
 @[to_dual]
 theorem range_coe : range (some : α → WithTop α) = Iio ⊤ := by
-  ext; simp [mem_range, WithTop.lt_top_iff_ne_top, ne_top_iff_exists]
+  ext; simp [WithTop.lt_top_iff_ne_top, ne_top_iff_exists]
 
 @[to_dual (attr := simp)]
 theorem preimage_coe_Ioi : (some : α → WithTop α) ⁻¹' Ioi a = Ioi a :=

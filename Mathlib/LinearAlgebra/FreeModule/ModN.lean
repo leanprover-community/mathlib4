@@ -40,7 +40,7 @@ protected def liftEquiv [AddMonoid M] : (ModN G n →+ M) ≃ {φ : G →+ M // 
       simp only [AddMonoidHom.coe_comp, comp_apply, ← map_nsmul]
       change f (QuotientAddGroup.mk' Gn (n • g)) = 0 -- Can we avoid `change`?
       rw [this, map_zero]
-    simp [QuotientAddGroup.ker_mk', Gn]⟩
+    simp [Gn]⟩
   invFun φ := QuotientAddGroup.lift _ φ <| by rintro - ⟨g, rfl⟩; simpa using φ.property g
   left_inv f := by
     ext x

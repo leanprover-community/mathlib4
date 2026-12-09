@@ -30,14 +30,14 @@ variable (M) in
 protected abbrev smulZeroClass (e : A ≃ B) [Zero A] [Zero B] [SMulZeroClass M B]
     (map_zero : e 0 = 0) : SMulZeroClass M A where
   __ := e.smul M
-  smul_zero := by simp [smul_def, symm_apply_eq, map_zero]
+  smul_zero := by simp [smul_def, symm_apply_eq]
 
 variable (M₀) in
 /-- Transfer `SMulWithZero` across an `Equiv` -/
 protected abbrev smulWithZero (e : A ≃ B) [Zero M₀] [Zero A] [Zero B] [SMulWithZero M₀ B]
     (map_zero : e 0 = 0) : SMulWithZero M₀ A where
   __ := e.smulZeroClass M₀ map_zero
-  zero_smul := by simp [smul_def, symm_apply_eq, map_zero]
+  zero_smul := by simp [smul_def, symm_apply_eq]
 
 variable (M₀) in
 /-- Transfer `MulActionWithZero` across an `Equiv` -/

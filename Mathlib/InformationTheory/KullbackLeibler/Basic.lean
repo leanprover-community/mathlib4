@@ -96,7 +96,7 @@ lemma klDiv_eq_top_iff : klDiv μ ν = ∞ ↔ μ ≪ ν → ¬ Integrable (llr 
   · rcases or_not_of_imp h with (h | h) <;> simp [h]
 
 lemma klDiv_ne_top_iff : klDiv μ ν ≠ ∞ ↔ μ ≪ ν ∧ Integrable (llr μ ν) μ := by
-  simp [ne_eq, klDiv_eq_top_iff]
+  simp [klDiv_eq_top_iff]
 
 lemma klDiv_ne_top (hμν : μ ≪ ν) (h_int : Integrable (llr μ ν) μ) : klDiv μ ν ≠ ∞ :=
   klDiv_ne_top_iff.mpr ⟨hμν, h_int⟩

@@ -291,7 +291,7 @@ lemma Subgroup.index_mul_measure (H : Subgroup G) [H.FiniteIndex] (hH : Measurab
   obtain ⟨s, hs, -⟩ := H.exists_isComplement_left 1
   have hs' : Finite s := hs.finite_left_iff.mpr inferInstance
   calc
-    H.index * μ H = ∑' a : s, μ (a.val • H) := by simp [measure_smul, hs.encard_left]
+    H.index * μ H = ∑' a : s, μ (a.val • H) := by simp [hs.encard_left]
     _ = μ univ := by
       rw [← measure_iUnion _ fun _ ↦ hH.const_smul _]
       · simp [hs.mul_eq]
@@ -608,7 +608,7 @@ theorem isOpenPosMeasure_of_mulLeftInvariant_of_compact (K : Set G) (hK : IsComp
   calc
     μ K ≤ μ (⋃ (g : G) (_ : g ∈ t), (fun h : G => g * h) ⁻¹' U) := measure_mono hKt
     _ ≤ ∑ g ∈ t, μ ((fun h : G => g * h) ⁻¹' U) := measure_biUnion_finset_le _ _
-    _ = 0 := by simp [measure_preimage_mul, h]
+    _ = 0 := by simp [h]
 
 /-- A nonzero left-invariant regular measure gives positive mass to any open set. -/
 @[to_additive /-- A nonzero left-invariant regular measure gives positive mass to any open set. -/]

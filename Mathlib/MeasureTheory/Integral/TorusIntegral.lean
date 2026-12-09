@@ -84,7 +84,7 @@ theorem torusMap_sub_center (c : ℂⁿ) (R : ℝⁿ) (θ : ℝⁿ) : torusMap c
   ext1 i; simp [torusMap]
 
 theorem torusMap_eq_center_iff {c : ℂⁿ} {R : ℝⁿ} {θ : ℝⁿ} : torusMap c R θ = c ↔ R = 0 := by
-  simp [funext_iff, torusMap, exp_ne_zero]
+  simp [funext_iff, torusMap]
 
 @[simp]
 theorem torusMap_zero_radius (c : ℂⁿ) : torusMap c 0 = const ℝⁿ c :=

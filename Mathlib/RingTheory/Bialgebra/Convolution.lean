@@ -86,7 +86,7 @@ lemma comp_convMul_distrib [Algebra R B] (h : A →ₐ[R] B) (f g : WithConv <| 
   apply toLinearMap_injective
   apply WithConv.toConv_injective
   rw [AlgHom.comp_toLinearMap, ← ofConv_toConv (f * g).ofConv.toLinearMap, toLinearMap_convMul]
-  simp [LinearMap.algHom_comp_convMul_distrib, toLinearMap_convMul]
+  simp [LinearMap.algHom_comp_convMul_distrib]
 
 instance : Monoid (WithConv <| C →ₐ[R] A) := fast_instance%
   (toConv_injective.comp <| toLinearMap_injective.comp ofConv_injective).monoid _

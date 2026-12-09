@@ -246,7 +246,7 @@ theorem factors_pow {x : α} (n : ℕ) :
   | 0 => rw [zero_nsmul, pow_zero, factors_one, rel_zero_right]
   | n + 1 =>
     by_cases h0 : x = 0
-    · simp [h0, zero_pow n.succ_ne_zero, nsmul_zero]
+    · simp [h0, zero_pow n.succ_ne_zero]
     · rw [pow_succ', succ_nsmul']
       refine Rel.trans _ (factors_mul h0 (pow_ne_zero n h0)) ?_
       refine Rel.add ?_ <| factors_pow n

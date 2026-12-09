@@ -216,7 +216,7 @@ instance isGaussian_conv [SecondCountableTopology E]
     rw [Measure.map_conv_continuousLinearMap L, this, ← variance_id_map (by fun_prop),
       Measure.map_conv_continuousLinearMap L, IsGaussian.map_eq_gaussianReal L,
       IsGaussian.map_eq_gaussianReal L, gaussianReal_conv_gaussianReal]
-    congr <;> simp [variance_nonneg]
+    congr <;> simp
 
 instance (c : E) : IsGaussian (μ.map (fun x ↦ x + c)) := by
   refine isGaussian_of_charFunDual_eq fun L ↦ ?_

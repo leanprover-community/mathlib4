@@ -484,7 +484,7 @@ theorem Sphere.dist_center_lt_radius_of_sbtw {p₁ p₂ p : P} {s : Sphere P}
     module
   rw [dist_comm, dist_eq_norm_vsub, hpo]
   have hmem := (strictConvex_closedBall ℝ (0 : V) s.radius)
-    (by simp [Metric.mem_closedBall, hu]) (by simp [Metric.mem_closedBall, hv])
+    (by simp [hu]) (by simp [hv])
     huv (sub_pos.mpr ht₁') ht₀' (sub_add_cancel 1 t)
   rwa [interior_closedBall _ (fun h : s.radius = 0 => huv <|
       (norm_eq_zero.mp (hu.trans h)).trans (norm_eq_zero.mp (hv.trans h)).symm),

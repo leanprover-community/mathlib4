@@ -57,7 +57,7 @@ noncomputable def prodEquivTensorForward :
 
 lemma prodEquivTensorForward_ι_apply (m : M × N) :
     prodEquivTensorForward R M N (ι R m) = ι R m.1 ᵍ⊗ₜ[R] 1 + 1 ᵍ⊗ₜ[R] ι R m.2 := by
-  simp [prodEquivTensorForward, lift_ι_apply, prodEquivTensorForwardAux]
+  simp [prodEquivTensorForward, prodEquivTensorForwardAux]
 
 variable {M N} in
 lemma map_inl_inr_anticomm (i j : ℕ) (a : ⋀[R]^i M) (b : ⋀[R]^j N) :

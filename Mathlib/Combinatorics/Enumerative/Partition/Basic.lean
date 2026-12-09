@@ -118,8 +118,8 @@ variable {n : ℕ} {σ τ : Type*} [DecidableEq σ] [DecidableEq τ]
 `Sym τ n` corresponding to a given partition. -/
 def ofSymShapeEquiv (μ : Partition n) (e : σ ≃ τ) :
     {x : Sym σ n // ofSym x = μ} ≃ {x : Sym τ n // ofSym x = μ} where
-  toFun := fun x => ⟨Sym.equivCongr e x, by simp [ofSym_map, x.property]⟩
-  invFun := fun x => ⟨Sym.equivCongr e.symm x, by simp [ofSym_map, x.property]⟩
+  toFun := fun x => ⟨Sym.equivCongr e x, by simp [x.property]⟩
+  invFun := fun x => ⟨Sym.equivCongr e.symm x, by simp [x.property]⟩
   left_inv := by intro x; simp
   right_inv := by intro x; simp
 
@@ -162,7 +162,7 @@ instance {n : ℕ} : Inhabited (Partition n) := ⟨indiscrete n⟩
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp] lemma indiscrete_parts {n : ℕ} (hn : n ≠ 0) : (indiscrete n).parts = {n} := by
-  simp [indiscrete, filter_eq_self, hn]
+  simp [indiscrete, hn]
 
 @[simp] lemma partition_zero_parts (p : Partition 0) : p.parts = 0 :=
   eq_zero_of_forall_notMem fun _ h => (p.parts_pos h).ne' <| sum_eq_zero_iff.1 p.parts_sum _ h

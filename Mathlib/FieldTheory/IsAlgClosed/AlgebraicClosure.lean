@@ -161,9 +161,9 @@ instance instField : Field (AlgebraicClosure k) where
   ratCast_def q := by
     change algebraMap k _ _ = _; rw [Rat.cast_def, map_div₀, map_intCast, map_natCast]
   nnqsmul_def q x := Quotient.inductionOn x fun p ↦ congr(Quotient.mk'' $(by
-    ext; simp [MvPolynomial.algebraMap_eq, NNRat.smul_def]))
+    ext; simp [NNRat.smul_def]))
   qsmul_def q x := Quotient.inductionOn x fun p ↦ congr(Quotient.mk'' $(by
-    ext; simp [MvPolynomial.algebraMap_eq, Rat.smul_def]))
+    ext; simp [Rat.smul_def]))
 
 set_option backward.isDefEq.respectTransparency false in
 theorem Monics.map_eq_prod {f : Monics k} :

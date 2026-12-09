@@ -153,7 +153,7 @@ def domCongr [AddCommMonoid A] (e : G ≃ H) : SkewMonoidAlgebra A G ≃+ SkewMo
   invFun       := equivMapDomain e.symm
   left_inv v   := by simp [← equivMapDomain_trans]
   right_inv v  := by simp [← equivMapDomain_trans]
-  map_add' a b := by simp [equivMapDomain_eq_mapDomain, map_add]
+  map_add' a b := by simp [equivMapDomain_eq_mapDomain]
 
 /-- An equivalence of domains induces a linear equivalence of finitely supported functions.
 

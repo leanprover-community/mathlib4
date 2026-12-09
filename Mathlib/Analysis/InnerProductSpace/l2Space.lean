@@ -316,7 +316,7 @@ associated element in `E`. -/
 protected theorem IsHilbertSum.linearIsometryEquiv_symm_apply_single
     [DecidableEq ι] (hV : IsHilbertSum 𝕜 G V) {i : ι} (x : G i) :
     hV.linearIsometryEquiv.symm (lp.single 2 i x) = V i x := by
-  simp [IsHilbertSum.linearIsometryEquiv, OrthogonalFamily.linearIsometry_apply_single]
+  simp [IsHilbertSum.linearIsometryEquiv]
 
 /-- In the canonical isometric isomorphism between a Hilbert sum `E` of `G : ι → Type*` and
 `lp G 2`, a finitely-supported vector in `lp G 2` is the image of the associated finite sum of
@@ -338,7 +338,7 @@ protected theorem IsHilbertSum.linearIsometryEquiv_apply_dfinsupp_sum_single
   rw [← hV.linearIsometryEquiv_symm_apply_dfinsupp_sum_single]
   rw [LinearIsometryEquiv.apply_symm_apply]
   ext i
-  simp +contextual [DFinsupp.sum, lp.single_apply]
+  simp +contextual [DFinsupp.sum]
 
 /-- Given a total orthonormal family `v : ι → E`, `E` is a Hilbert sum of `fun i : ι => 𝕜`
 relative to the family of linear isometries `fun i k => k • v i`. -/

@@ -148,7 +148,7 @@ lemma shiftLeft'_sub (b m) : ∀ {n k}, k ≤ n → shiftLeft' b m (n - k) = (sh
   | n + 1, k + 1, h => by
     rw [succ_sub_succ_eq_sub, shiftLeft', Nat.add_comm, shiftRight_add]
     simp only [shiftLeft'_sub, Nat.le_of_succ_le_succ h, shiftRight_succ, shiftRight_zero]
-    simp [← div2_val, div2_bit]
+    simp [← div2_val]
 
 lemma shiftLeft_sub : ∀ (m : Nat) {n k}, k ≤ n → m <<< (n - k) = (m <<< n) >>> k :=
   fun _ _ _ hk => by simp only [← shiftLeft'_false, shiftLeft'_sub false _ hk]
@@ -161,7 +161,7 @@ lemma bodd_eq_one_and_ne_zero : ∀ n, bodd n = (1 &&& n != 0)
 lemma testBit_bit_succ (m b n) : testBit (bit b n) (succ m) = testBit n m := by
   have : bodd (((bit b n) >>> 1) >>> m) = bodd (n >>> m) := by
     simp only [shiftRight_eq_div_pow]
-    simp [← div2_val, div2_bit]
+    simp [← div2_val]
   rw [← shiftRight_add, Nat.add_comm] at this
   simp only [bodd_eq_one_and_ne_zero] at this
   exact this
@@ -245,11 +245,11 @@ theorem one_bits : Nat.bits 1 = [true] := bit1_bits 0
 theorem bodd_eq_bits_head (n : ℕ) : n.bodd = n.bits.headI := by
   induction n using Nat.binaryRec' with
   | zero => simp
-  | bit _ _ h => simp [bodd_bit, bits_append_bit _ _ h]
+  | bit _ _ h => simp [bits_append_bit _ _ h]
 
 theorem div2_bits_eq_tail (n : ℕ) : n.div2.bits = n.bits.tail := by
   induction n using Nat.binaryRec' with
   | zero => simp
-  | bit _ _ h => simp [div2_bit, bits_append_bit _ _ h]
+  | bit _ _ h => simp [bits_append_bit _ _ h]
 
 end Nat

@@ -24,7 +24,7 @@ variable {n : ℕ} {α : Fin (n + 1) → Type*}
 @[to_additive (attr := simp)]
 lemma insertNth_one_right [∀ j, One (α j)] (i : Fin (n + 1)) (x : α i) :
     i.insertNth x 1 = Pi.mulSingle i x :=
-  insertNth_eq_iff.2 <| by unfold removeNth; simp [succAbove_ne, Pi.one_def]
+  insertNth_eq_iff.2 <| by unfold removeNth; simp [Pi.one_def]
 
 @[to_additive (attr := simp)]
 lemma insertNth_mul [∀ j, Mul (α j)] (i : Fin (n + 1)) (x y : α i) (p q : ∀ j, α (i.succAbove j)) :

@@ -183,7 +183,7 @@ of the underlying power series. -/
 @[simps]
 def map (f : R →+* S) : FormalGroup S where
   toPowerSeries := (F : MvPowerSeries (Fin 2) R).map f
-  zero_constantCoeff := by simp [constantCoeff_map, F.zero_constantCoeff, map_zero]
+  zero_constantCoeff := by simp [F.zero_constantCoeff]
   lin_coeff_X := by simp [F.lin_coeff_X]
   lin_coeff_Y := by simp [F.lin_coeff_Y]
   assoc := by
@@ -216,7 +216,7 @@ lemma coeff_one_Xzero : F.Xzero.coeff 1 = 1 := by
     by_cases hd₁ : d 1 = 0
     · by_cases hd₀ : d 0 = 0
       · simp [hd₀, hd₁]
-      simp [hd₁, PowerSeries.coeff_X_pow]
+      simp [hd₁]
       grind
     simp [hd₁]
   · exact HasSubst.X_zero
@@ -268,7 +268,7 @@ lemma coeff_one_zeroX : F.zeroX.coeff 1 = 1 := by
     by_cases hd₁ : d 0 = 0
     · by_cases hd₀ : d 1 = 0
       · simp [hd₀, hd₁]
-      simp [hd₁, PowerSeries.coeff_X_pow]
+      simp [hd₁]
       grind
     simp [hd₁]
   · exact HasSubst.zero_X

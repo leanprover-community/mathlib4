@@ -35,7 +35,7 @@ theorem isLinearMap_add [AddCommMonoid M] [Module R M] :
   · intro x y
     simp only [Prod.fst_add, Prod.snd_add]
     abel
-  · simp [smul_add]
+  · simp
 
 theorem isLinearMap_sub [AddCommGroup M] [Module R M] :
     IsLinearMap R fun x : M × M => x.1 - x.2 := by

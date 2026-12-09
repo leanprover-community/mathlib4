@@ -177,7 +177,7 @@ theorem rank_finsupp (ι : Type w) :
     Cardinal.sum_const]
 
 theorem rank_finsupp' (ι : Type v) : Module.rank R (ι →₀ M) = #ι * Module.rank R M := by
-  simp [rank_finsupp]
+  simp
 
 /-- The rank of `(ι →₀ R)` is `(#ι).lift`. -/
 theorem rank_finsupp_self (ι : Type w) : Module.rank R (ι →₀ R) = Cardinal.lift.{u} #ι := by
@@ -641,11 +641,11 @@ theorem sumQuot_repr_inr (v : V) (j : n) :
       (Quotient.mk_eq_zero W).mpr (Submodule.coe_mem (bW i))]
   | inr i =>
     classical
-    simp [LinearMap.comp_apply, sumQuot_inr, Finsupp.single_apply]
+    simp [LinearMap.comp_apply, Finsupp.single_apply]
 
 theorem sumQuot_repr_inr_of_mem (v : V) (hv : v ∈ W) (j : n) :
     (sumQuot bW bQ).repr v (Sum.inr j) = 0 := by
-  suffices W.mkQ v = 0 by simp [sumQuot_repr_inr, this]
+  suffices W.mkQ v = 0 by simp [this]
   aesop
 
 end Module.Basis

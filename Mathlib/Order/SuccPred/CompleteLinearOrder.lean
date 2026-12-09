@@ -79,7 +79,7 @@ variable [ConditionallyCompleteLinearOrderBot α] {f : ι → α} {s : Set α} {
 /-- See `csSup_mem_of_not_isSuccLimit` for the `ConditionallyCompleteLinearOrder` version. -/
 lemma csSup_mem_of_not_isSuccPrelimit (hlim : ¬ IsSuccPrelimit (sSup s)) : sSup s ∈ s := by
   obtain rfl | hs := s.eq_empty_or_nonempty
-  · simp [isSuccPrelimit_bot] at hlim
+  · simp at hlim
   · apply csSup_mem_of_not_isSuccLimit hs _ <| mt IsSuccLimit.isSuccPrelimit hlim
     contrapose hlim
     rw [csSup_of_not_bddAbove hlim, sSup_empty]
@@ -101,7 +101,7 @@ theorem iSup_Iio_eq_self_iff_isSuccPrelimit : ⨆ a : Iio x, a.val = x ↔ IsSuc
 
 theorem iSup_succ [SuccOrder α] (x : α) : ⨆ a : Iio x, succ a.val = x := by
   have H : BddAbove (range fun a : Iio x ↦ succ a.val) :=
-    ⟨succ x, by simp +contextual [upperBounds, succ_le_succ, le_of_lt]⟩
+    ⟨succ x, by simp +contextual [upperBounds, le_of_lt]⟩
   apply le_antisymm _ (le_of_forall_lt fun y hy ↦ ?_)
   · rw [ciSup_le_iff' H]
     exact fun a ↦ succ_le_of_lt a.property

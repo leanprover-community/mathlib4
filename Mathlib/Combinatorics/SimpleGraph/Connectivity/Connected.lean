@@ -250,7 +250,7 @@ lemma preconnected_iff_reachable_eq_top : G.Preconnected ↔ G.Reachable = ⊤ :
 lemma preconnected_bot_iff_subsingleton : (⊥ : SimpleGraph V).Preconnected ↔ Subsingleton V := by
   refine ⟨fun h ↦ ?_, fun h ↦ by simp [Preconnected]⟩
   contrapose! h
-  simp [nontrivial_iff.mp h, Preconnected, reachable_bot]
+  simp [nontrivial_iff.mp h, Preconnected]
 
 lemma preconnected_bot [Subsingleton V] : (⊥ : SimpleGraph V).Preconnected :=
   preconnected_bot_iff_subsingleton.mpr ‹_›
@@ -980,7 +980,7 @@ theorem IsBridge.anti {G' : SimpleGraph V} {e : Sym2 V} (hG : G ≤ G') (h : G'.
     G.IsBridge e := by obtain ⟨a, b⟩ := e; rw [isBridge_iff] at ⊢ h; grw [hG]; assumption
 
 @[simp] lemma isBridge_sup_edge : (G ⊔ edge u v).IsBridge s(u, v) ↔ G.IsBridge s(u, v) := by
-  simp [isBridge_iff, deleteEdges_sup]
+  simp [isBridge_iff]
 
 @[simp] lemma isBridge_deleteEdges_singleton {e : Sym2 V} :
     (G.deleteEdges {e}).IsBridge e ↔ G.IsBridge e := by

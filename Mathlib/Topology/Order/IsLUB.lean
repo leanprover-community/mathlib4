@@ -166,7 +166,7 @@ theorem Dense.ciSup' {α : Type*} [TopologicalSpace α]
   by_cases h : BddAbove (range (fun x : S ↦ f x))
   · refine hS.ciSup hf <| h.closure.mono ?_
     simpa [← Function.comp_def, range_comp] using hf.range_subset_closure_image_dense hS
-  · suffices ¬ BddAbove (range f) by simp [ciSup_of_not_bddAbove, this, h]
+  · suffices ¬ BddAbove (range f) by simp [this, h]
     contrapose h
     grind [h.mono]
 

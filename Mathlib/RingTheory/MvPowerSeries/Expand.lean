@@ -46,7 +46,7 @@ theorem expand_monomial (d : σ →₀ ℕ) (r : R) :
     expand p hp (monomial d r) = monomial (p • d) r := by
   rw [expand, substAlgHom_monomial (HasSubst.X_pow hp), monomial_eq', Finsupp.prod,
     Finsupp.prod_of_support_subset _ Finsupp.support_smul]
-  · simp [pow_mul, algebraMap_apply, Algebra.algebraMap_self]
+  · simp [pow_mul, algebraMap_apply]
   · simp
 
 @[simp]
@@ -246,7 +246,7 @@ theorem map_frobenius_expand {f : MvPowerSeries σ R} :
 theorem map_iterateFrobenius_expand (f : MvPowerSeries σ R) (n : ℕ) :
     map (iterateFrobenius R p n) (expand (p ^ n) (pow_ne_zero n hp) f) = f ^ p ^ n := by
   induction n with
-  | zero => simp [map_id]
+  | zero => simp
   | succ k n_ih =>
     symm
     conv_lhs => rw [pow_succ, pow_mul, ← n_ih]

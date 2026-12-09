@@ -32,7 +32,7 @@ variable {ι κ R : Type*} {M N : Matrix ι ι R}
 lemma isSymm_diagonal_mul_iff [Fintype ι] [DecidableEq ι] [NonUnitalNonAssocSemiring R]
     {d : ι → R} :
     (diagonal d * M).IsSymm ↔ ∀ i j, d i * M i j = d j * M j i := by
-  simp [IsSymm, ← ext_iff, diagonal_mul, eq_comm]
+  simp [IsSymm, ← ext_iff, eq_comm]
 
 /-- A matrix is symmetrizable if it is symmetric when multiplied by a diagonal matrix of diagonal
 entries that do not divide zero. -/

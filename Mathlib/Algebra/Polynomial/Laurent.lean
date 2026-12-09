@@ -164,7 +164,7 @@ theorem T_zero : (T 0 : R[T;T⁻¹]) = 1 :=
   rfl
 
 theorem T_add (m n : ℤ) : (T (m + n) : R[T;T⁻¹]) = T m * T n := by
-  simp [T, single_mul_single]
+  simp [T]
 
 theorem T_sub (m n : ℤ) : (T (m - n) : R[T;T⁻¹]) = T m * T (-n) := by rw [← T_add, sub_eq_add_neg]
 
@@ -179,7 +179,7 @@ theorem mul_T_assoc (f : R[T;T⁻¹]) (m n : ℤ) : f * T m * T n = f * T (m + n
 
 @[simp]
 theorem single_eq_C_mul_T (r : R) (n : ℤ) : .single n r = C r * T n := by
-  simp [C, T, single_mul_single]
+  simp [C, T]
 
 -- This lemma locks in the right changes and is what Lean proved directly.
 -- The actual `simp`-normal form of a Laurent monomial is `C a * T n`, whenever it can be reached.
@@ -199,7 +199,7 @@ theorem _root_.Polynomial.toLaurent_comp_C : toLaurent (R := R) ∘ Polynomial.C
 @[simp]
 theorem _root_.Polynomial.toLaurent_X : (toLaurent Polynomial.X : R[T;T⁻¹]) = T 1 := by
   have : (Polynomial.X : R[X]) = monomial 1 1 := by simp [← C_mul_X_pow_eq_monomial]
-  simp [this, Polynomial.toLaurent_C_mul_T]
+  simp [this]
 
 @[simp]
 theorem _root_.Polynomial.toLaurent_one : (Polynomial.toLaurent : R[X] → R[T;T⁻¹]) 1 = 1 :=

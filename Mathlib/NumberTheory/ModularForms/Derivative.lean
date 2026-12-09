@@ -51,7 +51,7 @@ theorem normalizedDerivOfComplex_mdifferentiable {F : ℍ → ℂ} (hF : MDiff F
     simpa [c] using (hF.deriv isOpen_upperHalfPlaneSet).const_mul ((2 * π * I)⁻¹)
   refine hDeriv.congr ?_
   intro z hz
-  simp [normalizedDerivOfComplex, c, Function.comp_apply, ofComplex_apply_of_im_pos hz]
+  simp [normalizedDerivOfComplex, c, ofComplex_apply_of_im_pos hz]
 
 /-!
 Basic properties of normalized derivative.
@@ -107,7 +107,7 @@ theorem normalizedDerivOfComplex_mul (F G : ℍ → ℂ) (hF : MDiff F) (hG : MD
   simp only [normalizedDerivOfComplex, Pi.add_apply, Pi.mul_apply]
   rw [show (F * G) ∘ ofComplex = (F ∘ ofComplex) * (G ∘ ofComplex) from rfl,
     deriv_mul hFz hGz]
-  simp [Function.comp_apply, ofComplex_apply]
+  simp
   ring
 
 @[simp]
@@ -117,7 +117,7 @@ theorem normalizedDerivOfComplex_pow (F : ℍ → ℂ) (n : ℕ) (hF : MDiff F) 
   have hFz := UpperHalfPlane.mdifferentiableAt_iff.mp (hF z)
   simp only [normalizedDerivOfComplex, Pi.mul_apply, Pi.pow_apply]
   rw [show (F ^ n) ∘ ofComplex = (F ∘ ofComplex) ^ n from rfl, deriv_pow hFz n]
-  simp [Function.comp_apply, ofComplex_apply]
+  simp
   ring
 
 /--
@@ -152,7 +152,7 @@ theorem serreDerivative_sub (k : ℂ) {F G : ℍ → ℂ} (hF : MDiff F) (hG : M
 theorem serreDerivative_smul (k c : ℂ) {F : ℍ → ℂ} (hF : MDiff F) :
     serreDerivative k (c • F) = c • (serreDerivative k F) := by
   ext z
-  simp [serreDerivative, normalizedDerivOfComplex_smul c F hF, smul_eq_mul]
+  simp [serreDerivative, normalizedDerivOfComplex_smul c F hF]
   ring_nf
 
 theorem serreDerivative_mul (k₁ k₂ : ℂ) {F G : ℍ → ℂ} (hF : MDiff F) (hG : MDiff G) :
@@ -172,7 +172,7 @@ theorem serreDerivative_mdifferentiable {F : ℍ → ℂ} (k : ℂ) (hF : MDiff 
   convert!
     (MDifferentiable.mul mdifferentiable_const (E2_mdifferentiable.mul hF) :
       MDiff (fun z ↦ (k * 12⁻¹) * (EisensteinSeries.E2 z * F z)))
-  simp [Pi.mul_apply, mul_assoc, mul_left_comm, mul_comm]
+  simp [mul_assoc, mul_left_comm, mul_comm]
 
 open ModularGroup
 

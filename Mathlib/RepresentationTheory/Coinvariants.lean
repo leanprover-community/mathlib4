@@ -489,7 +489,7 @@ lemma finsuppToCoinvariantsTensorFree_single (i : α) (x : A) :
     DFunLike.coe (F := (α →₀ A.V) →ₗ[k] (A.ρ.tprod (Representation.free k G α)).Coinvariants)
       (finsuppToCoinvariantsTensorFree A α) (single i x) =
       Coinvariants.mk _ (x ⊗ₜ single i (.single (1 : G) (1 : k))) := by
-  simp [finsuppToCoinvariantsTensorFree, Representation.finsuppTensorRight, Equiv.mk_symm]
+  simp [finsuppToCoinvariantsTensorFree, Representation.finsuppTensorRight]
 
 variable (A α)
 

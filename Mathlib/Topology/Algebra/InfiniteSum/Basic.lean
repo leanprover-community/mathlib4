@@ -576,7 +576,7 @@ theorem tprod_mem {ι S : Type*} {s : S} [SetLike S α] [SubmonoidClass S α]
   by_cases hL : L.NeBot
   · by_cases hf : Multipliable f L
     · exact hf.hasProd.mem h_closed h
-    · simp [tprod_eq_one_of_not_multipliable hf, one_mem]
+    · simp [tprod_eq_one_of_not_multipliable hf]
   · rw [tprod_bot hL]
     exact finprod_induction _ (one_mem _) (fun _ _ => mul_mem) h
 

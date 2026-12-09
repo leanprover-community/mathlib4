@@ -644,22 +644,22 @@ theorem inv_image_trans_target : e'.symm '' (e.trans e').target = e'.source ∩ 
 
 theorem trans_assoc (e'' : PartialEquiv γ δ) : (e.trans e').trans e'' = e.trans (e'.trans e'') :=
   PartialEquiv.ext (fun _ => rfl) (fun _ => rfl)
-    (by simp [trans_source, @preimage_comp α β γ, inter_assoc])
+    (by simp [@preimage_comp α β γ, inter_assoc])
 
 @[simp, mfld_simps]
 theorem trans_refl : e.trans (PartialEquiv.refl β) = e :=
-  PartialEquiv.ext (fun _ => rfl) (fun _ => rfl) (by simp [trans_source])
+  PartialEquiv.ext (fun _ => rfl) (fun _ => rfl) (by simp)
 
 @[simp, mfld_simps]
 theorem refl_trans : (PartialEquiv.refl α).trans e = e :=
-  PartialEquiv.ext (fun _ => rfl) (fun _ => rfl) (by simp [trans_source, preimage_id])
+  PartialEquiv.ext (fun _ => rfl) (fun _ => rfl) (by simp [preimage_id])
 
 theorem trans_ofSet (s : Set β) : e.trans (ofSet s) = e.restr (e ⁻¹' s) :=
   PartialEquiv.ext (fun _ => rfl) (fun _ => rfl) rfl
 
 theorem trans_refl_restr (s : Set β) :
     e.trans ((PartialEquiv.refl β).restr s) = e.restr (e ⁻¹' s) :=
-  PartialEquiv.ext (fun _ => rfl) (fun _ => rfl) (by simp [trans_source])
+  PartialEquiv.ext (fun _ => rfl) (fun _ => rfl) (by simp)
 
 theorem trans_refl_restr' (s : Set β) :
     e.trans ((PartialEquiv.refl β).restr s) = e.restr (e.source ∩ e ⁻¹' s) :=
@@ -669,7 +669,7 @@ theorem trans_refl_restr' (s : Set β) :
 
 theorem restr_trans (s : Set α) : (e.restr s).trans e' = (e.trans e').restr s :=
   PartialEquiv.ext (fun _ => rfl) (fun _ => rfl) <| by
-    simp [trans_source, inter_comm, inter_assoc]
+    simp [inter_comm, inter_assoc]
 
 /-- A lemma commonly useful when `e` and `e'` are charts of a manifold. -/
 theorem mem_symm_trans_source {e' : PartialEquiv α γ} {x : α} (he : x ∈ e.source)
@@ -721,7 +721,7 @@ theorem EqOnSource.trans' {e e' : PartialEquiv α β} {f f' : PartialEquiv β γ
     exact (he.symm'.eqOn.mono inter_subset_left).image_eq
   · intro x hx
     rw [trans_source] at hx
-    simp [Function.comp_apply, PartialEquiv.coe_trans, (he.2 hx.1).symm, hf.2 hx.2]
+    simp [(he.2 hx.1).symm, hf.2 hx.2]
 
 /-- Restriction of partial equivs respects equivalence. -/
 theorem EqOnSource.restr {e e' : PartialEquiv α β} (he : e ≈ e') (s : Set α) :
@@ -948,7 +948,7 @@ theorem symm_toPartialEquiv : e.symm.toPartialEquiv = e.toPartialEquiv.symm :=
 theorem trans_toPartialEquiv :
     (e.trans e').toPartialEquiv = e.toPartialEquiv.trans e'.toPartialEquiv :=
   PartialEquiv.ext (fun _ => rfl) (fun _ => rfl)
-    (by simp [PartialEquiv.trans_source, Equiv.toPartialEquiv])
+    (by simp [Equiv.toPartialEquiv])
 
 /-- Precompose a partial equivalence with an equivalence.
 We modify the source and target to have better definitional behavior. -/

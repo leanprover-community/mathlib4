@@ -43,8 +43,8 @@ variable (f : Type u → Type v) [Functor f] [LawfulFunctor f]
 def mapEquiv (h : α ≃ β) : f α ≃ f β where
   toFun := map h
   invFun := map h.symm
-  left_inv x := by simp [map_map]
-  right_inv x := by simp [map_map]
+  left_inv x := by simp
+  right_inv x := by simp
 
 @[simp]
 theorem mapEquiv_apply (h : α ≃ β) (x : f α) : (mapEquiv f h : f α ≃ f β) x = map h x :=

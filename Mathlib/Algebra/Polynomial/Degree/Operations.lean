@@ -335,7 +335,7 @@ theorem natDegree_mul' (h : leadingCoeff p * leadingCoeff q ≠ 0) :
 
 theorem leadingCoeff_mul' (h : leadingCoeff p * leadingCoeff q ≠ 0) :
     leadingCoeff (p * q) = leadingCoeff p * leadingCoeff q := by
-  simp [← coeff_natDegree, natDegree_mul' h, coeff_mul_degree_add_degree]
+  simp [← coeff_natDegree, natDegree_mul' h]
 
 lemma Monic.leadingCoeff_C_mul (hp : p.Monic) (r : R) : (C r * p).leadingCoeff = r := by
   by_cases hr : r = 0 <;> simp_all [leadingCoeff_mul']

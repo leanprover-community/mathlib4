@@ -303,7 +303,7 @@ lemma segment_inter_eq_endpoint_of_linearIndependent_sub [ZeroLEOneClass 𝕜]
     {c x y : E} (h : LinearIndependent 𝕜 ![x - c, y - c]) :
     [c -[𝕜] x] ∩ [c -[𝕜] y] = {c} := by
   refine (segment_inter_subset_endpoint_of_linearIndependent_sub 𝕜 h).antisymm ?_
-  simp [singleton_subset_iff, left_mem_segment]
+  simp [left_mem_segment]
 
 end OrderedRing
 

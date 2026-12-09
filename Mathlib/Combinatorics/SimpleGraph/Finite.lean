@@ -224,7 +224,7 @@ theorem neighborFinset_sup_of_disjoint {G₁ G₂ : SimpleGraph V}
     (G₁ ⊔ G₂).neighborFinset v =
       (G₁.neighborFinset v).disjUnion (G₂.neighborFinset v)
         (disjoint_neighborFinset_of_disjoint G₁ G₂ v h) := by
-  simp [← Finset.coe_inj, Finset.coe_disjUnion]
+  simp [← Finset.coe_inj]
 
 @[simp] lemma neighborFinset_eq_empty : G.neighborFinset v = ∅ ↔ G.IsIsolated v := by
   simp [neighborFinset, IsIsolated, Set.ext_iff]

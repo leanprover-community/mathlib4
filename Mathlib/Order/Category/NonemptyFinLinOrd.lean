@@ -175,7 +175,7 @@ theorem epi_iff_surjective {A B : NonemptyFinLinOrd.{u}} (f : A ⟶ B) :
         exact h₂ (le_of_lt h₁)
       · exfalso
         exact hm a (eq_of_le_of_not_lt h₂ h₁)
-    simp [Y, p₁, p₂, ConcreteCategory.hom_ofHom] at h
+    simp [Y, p₁, p₂] at h
   · intro h
     exact ConcreteCategory.epi_of_surjective f h
 

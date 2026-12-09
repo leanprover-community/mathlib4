@@ -71,22 +71,22 @@ instance (priority := 90) [SMul R ℝ] [SMul S ℝ] [SMulCommClass R S ℝ] : SM
 -- priority manually adjusted in https://github.com/leanprover-community/mathlib4/pull/11980
 instance (priority := 90) [SMul R S] [SMul R ℝ] [SMul S ℝ] [IsScalarTower R S ℝ] :
     IsScalarTower R S ℂ where
-  smul_assoc r s x := by ext <;> simp [smul_re, smul_im, smul_assoc]
+  smul_assoc r s x := by ext <;> simp [smul_re, smul_im]
 
 -- priority manually adjusted in https://github.com/leanprover-community/mathlib4/pull/11980
 instance (priority := 90) [SMul R ℝ] [SMul Rᵐᵒᵖ ℝ] [IsCentralScalar R ℝ] :
     IsCentralScalar R ℂ where
-  op_smul_eq_smul r x := by ext <;> simp [smul_re, smul_im, op_smul_eq_smul]
+  op_smul_eq_smul r x := by ext <;> simp [smul_re, smul_im]
 
 -- priority manually adjusted in https://github.com/leanprover-community/mathlib4/pull/11980
 instance (priority := 90) mulAction [Monoid R] [MulAction R ℝ] : MulAction R ℂ where
-  one_smul x := by ext <;> simp [smul_re, smul_im, one_smul]
+  one_smul x := by ext <;> simp [smul_re, smul_im]
   mul_smul r s x := by ext <;> simp [smul_re, smul_im, mul_smul]
 
 -- priority manually adjusted in https://github.com/leanprover-community/mathlib4/pull/11980
 instance (priority := 90) distribSMul [DistribSMul R ℝ] : DistribSMul R ℂ where
-  smul_add r x y := by ext <;> simp [smul_re, smul_im, smul_add]
-  smul_zero r := by ext <;> simp [smul_re, smul_im, smul_zero]
+  smul_add r x y := by ext <;> simp [smul_re, smul_im]
+  smul_zero r := by ext <;> simp [smul_re, smul_im]
 
 -- priority manually adjusted in https://github.com/leanprover-community/mathlib4/pull/11980
 instance (priority := 90) [Semiring R] [DistribMulAction R ℝ] : DistribMulAction R ℂ :=
@@ -95,7 +95,7 @@ instance (priority := 90) [Semiring R] [DistribMulAction R ℝ] : DistribMulActi
 -- priority manually adjusted in https://github.com/leanprover-community/mathlib4/pull/11980
 instance (priority := 100) instModule [Semiring R] [Module R ℝ] : Module R ℂ where
   add_smul r s x := by ext <;> simp [smul_re, smul_im, add_smul]
-  zero_smul r := by ext <;> simp [smul_re, smul_im, zero_smul]
+  zero_smul r := by ext <;> simp [smul_re, smul_im]
 
 -- priority manually adjusted in https://github.com/leanprover-community/mathlib4/pull/11980
 instance (priority := 95) instAlgebraOfReal [CommSemiring R] [Algebra R ℝ] : Algebra R ℂ where
@@ -365,7 +365,7 @@ lemma Complex.I_mem_skewAdjoint : I ∈ skewAdjoint ℂ := by simp [skewAdjoint.
 
 @[simp] lemma Complex.I_smul_mem_skewAdjoint_iff_isSelfAdjoint {a : A} :
     I • a ∈ skewAdjoint A ↔ IsSelfAdjoint a := by
-  simp [skewAdjoint.mem_iff, IsSelfAdjoint, smul_right_inj]
+  simp [skewAdjoint.mem_iff, IsSelfAdjoint]
 
 @[simp] lemma Complex.isSelfAdjoint_I_smul_iff_mem_skewAdjoint {a : A} :
     IsSelfAdjoint (I • a) ↔ a ∈ skewAdjoint A := by
@@ -547,11 +547,11 @@ lemma realPart_ofReal (r : ℝ) : (ℜ (r : ℂ) : ℂ) = r := by
 
 @[simp]
 lemma imaginaryPart_ofReal (r : ℝ) : ℑ (r : ℂ) = 0 := by
-  ext1; simp [imaginaryPart_apply_coe, conj_ofReal]
+  ext1; simp [imaginaryPart_apply_coe]
 
 lemma Complex.coe_realPart (z : ℂ) : (ℜ z : ℂ) = z.re := by
   conv_lhs => rw [← re_add_im z]
-  simp [-re_add_im, realPart_I_smul, mul_comm _ I, ← smul_eq_mul]
+  simp [-re_add_im, mul_comm _ I, ← smul_eq_mul]
 
 section NonUnitalNonAssocRing
 

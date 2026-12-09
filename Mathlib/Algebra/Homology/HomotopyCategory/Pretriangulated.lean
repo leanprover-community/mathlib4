@@ -352,7 +352,7 @@ noncomputable def mapTriangleIso :
   · dsimp
     rw [map_inr, id_comp]
   · dsimp
-    simp [CategoryTheory.Functor.map_id, comp_id, map_δ φ]
+    simp [map_δ φ]
 
 /-- If `φ : K ⟶ L` is a morphism of cochain complexes in `C` and `G : C ⥤ D` is an
 additive functor, then the image by `G` of the triangle `triangleh φ` identifies to

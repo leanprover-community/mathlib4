@@ -83,7 +83,7 @@ instance : HasAddFundamentalDomain (AddSubgroup.op <| .zmultiples T) ℝ where
 
 instance : AddQuotientMeasureEqMeasurePreimage volume (volume : Measure (AddCircle T)) := by
   apply MeasureTheory.leftInvariantIsAddQuotientMeasureEqMeasurePreimage
-  simp [(isAddFundamentalDomain_Ioc' hT.out 0).covolume_eq_volume, AddCircle.measure_univ]
+  simp [(isAddFundamentalDomain_Ioc' hT.out 0).covolume_eq_volume]
 
 /-- The covering map from `ℝ` to the "additive circle" `ℝ ⧸ (ℤ ∙ T)` is measure-preserving,
 considered with respect to the standard measure (defined to be the Haar measure of total mass `T`)
@@ -309,7 +309,7 @@ theorem intervalIntegrable {t : ℝ} (h₁f : Function.Periodic f T)
   convert (IntervalIntegrable.comp_sub_right h₂f ((k - n₁) * T) eNorm_ne_top) using 1
   · funext x
     simpa using (h₁f.sub_int_mul_eq (k - n₁)).symm
-  · simp [a, Nat.cast_add]
+  · simp [a]
     ring
 
 /--

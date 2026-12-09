@@ -982,7 +982,7 @@ theorem support_update (f : Π₀ i, β i) (i : ι) (b : β i) [Decidable (b = 0
   ext j
   split_ifs with hb
   · subst hb
-    simp [update_eq_erase, support_erase]
+    simp
   · rw [support_update_ne_zero f _ hb]
 
 section FilterAndSubtypeDomain
