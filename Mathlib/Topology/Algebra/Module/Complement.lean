@@ -52,7 +52,7 @@ change to something less misleading.
 * `Submodule.IsTopCompl.isClosed`: if `p` and `q` are topological complements in a Hausdorff space,
   they are closed.
 
-## Implementation details
+## Implementation notes
 
 In the definition of `Submodule.IsTopCompl`, we choose to ask for the continuity of the projection
 on the left submodule along the right one, because it is a simpler map to work with than the
@@ -99,15 +99,9 @@ theorem IsCompl.isTopCompl_iff_projectionOnto (h : IsCompl p q) :
   rw [h.isTopCompl_iff, IsInducing.subtypeVal.continuous_iff]
   rfl
 
-@[deprecated (since := "2026-05-05")] alias IsCompl.isTopCompl_iff_linearProjOfIsCompl :=
-  IsCompl.isTopCompl_iff_projectionOnto
-
 theorem IsTopCompl.continuous_projectionOnto (h : IsTopCompl p q) :
     Continuous (p.projectionOnto q h.isCompl) :=
   h.isCompl.isTopCompl_iff_projectionOnto.mp h
-
-@[deprecated (since := "2026-05-05")] alias IsTopCompl.continuous_linearProjOfIsCompl :=
-  IsTopCompl.continuous_projectionOnto
 
 protected theorem IsTopCompl.symm [ContinuousSub M] (h : IsTopCompl p q) : IsTopCompl q p where
   isCompl := h.isCompl.symm
@@ -232,7 +226,6 @@ theorem projectionL_apply (h : IsTopCompl p q) (x : M) :
     p.projectionL q h x = p.projectionOntoL q h x :=
   rfl
 
-@[simp]
 theorem coe_projectionOntoL_apply (h : IsTopCompl p q) (x : M) :
     (p.projectionOntoL q h x : M) = p.projectionL q h x :=
   rfl
