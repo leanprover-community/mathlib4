@@ -5,13 +5,14 @@ Authors: Simon Hudon, Kyle Miller, Damiano Testa
 -/
 module
 
-public meta import Lean.Elab.Term
+public meta import Batteries.Lean.Meta.Inaccessible
 public meta import Lean.Elab.Tactic.ElabTerm
+public meta import Lean.Elab.Term
 public meta import Lean.Meta.Tactic.Cleanup
 public meta import Lean.PrettyPrinter
-public meta import Batteries.Lean.Meta.Inaccessible
-import Lean.Elab.Command
 public import Mathlib.Tactic.MinImports
+
+meta import Lean.Elab.Command
 
 /-!
 # `extract_goal`: Format the current goal as a stand-alone example
@@ -142,6 +143,7 @@ syntax (name := extractGoal) "extract_goal" config (" using " ident)? : tactic
 Example output: `myTheorem (a b : Nat) : a + b = b + a`.
 
 The return values are:
+
 * A formatted piece of `MessageData`, like `m!"myTheorem (a b : Nat) : a + b = b + a"`.
 * The full type of the declaration, like `∀ a b, a + b = b + a`.
 * The imports needed to state this declaration, as an array of module names.

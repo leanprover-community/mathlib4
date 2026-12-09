@@ -5,8 +5,9 @@ Authors: Patrick Massot, Michael Rothgang, Thomas Murrills
 -/
 module
 
-import Mathlib.Geometry.Manifold.ContMDiff.Defs
 public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+
+import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
 /-!
 # Elaborators for differential geometry
@@ -90,7 +91,6 @@ These elaborators can be combined: `CMDiffAt[u] n (T% s) x`
 
 If you would like to work on any of these, please coordinate with Michael Rothgang (@grunweg)
 to avoid duplicating or conflicting work.
-
 -/
 
 public meta section
@@ -164,6 +164,7 @@ private def findModelFiber? (V : Expr) : MetaM (Option Expr) := do
 Utility for sections in a fibre bundle: if an expression `e` is a section
 `s : Π x : M, V x` as a dependent function, convert it to a non-dependent function into the total
 space. This handles the cases of
+
 - sections of a trivial bundle
 - vector fields on a manifold (i.e., sections of the tangent bundle)
 - sections of an explicit fibre bundle
@@ -231,6 +232,7 @@ open Elab in
 /--
 Elaborator for sections in a fibre bundle: converts a section `s : Π x : M, V x` as a dependent
 function to a non-dependent function into the total space. This handles the cases of
+
 - sections of a trivial bundle
 - vector fields on a manifold (i.e., sections of the tangent bundle)
 - sections of an explicit fibre bundle
@@ -261,6 +263,16 @@ private def isCLMReduciblyDefeqCoefficients (e : Expr) : TermElabM <| Expr × Ex
     | _ => throwError "`{e}` is a space of continuous (semi-)linear maps over `{σ}`, \
       which is not the identity"
   | _ => throwError "`{e}` is not a space of continuous linear maps"
+
+/-- Check if an expression `e` is a space of `ContinuousAlternatingMap`s.
+If so, we return the coefficient ring `R`. Otherwise, we error.
+Assumes that `e` is already in `whnf` and has had metavariables instantiated. -/
+private def isContAlternatingMaps (e : Expr) : TermElabM Expr := do
+  match_expr e with
+  | ContinuousAlternatingMap R _M _N _ι _ _ _ _ _ _ _ =>
+    trace[Elab.DiffGeo.MDiff] "`{e}` is a space of continuous alternating maps over `{R}`"
+    return R
+  | _ => throwError "`{e}` is not a space of continuous alternating maps"
 
 /--
 Captures information when a model with corners is the trivial model on a normed space
@@ -341,10 +353,13 @@ partial def guessBaseFieldForNormedSpace (e : Expr) : TermElabM <| Option Expr :
     guessBaseFieldForNormedSpace E
   | _ =>
     try
-      let (_k, E, _F) ← isCLMReduciblyDefeqCoefficients e
-      guessBaseFieldForNormedSpace E
+      let (k, _E, _F) ← isCLMReduciblyDefeqCoefficients e
+      return k
     catch _e =>
-      findFromLocalInstance e
+      try
+        isContAlternatingMaps e
+      catch _e =>
+        findFromLocalInstance e
 where findFromLocalInstance (e : Expr) : TermElabM <| Option Expr := do
   findSomeLocalInstanceOf? ``NormedSpace fun _ type ↦ do
     match_expr type with
@@ -354,8 +369,10 @@ where findFromLocalInstance (e : Expr) : TermElabM <| Option Expr := do
       else return none
     | _ => pure none
 
+set_option linter.longDeclaration false in
 /-- Try to find a `ModelWithCorners` instance on a type (represented by an expression `e`),
 using the local context to infer the appropriate instance. This supports the following cases:
+
 - the model with corners on the total space of a vector bundle
 - the model with corners on the tangent space of a manifold
 - a model with corners on a manifold, or on its underlying model space
@@ -391,6 +408,7 @@ partial def findModelInner (e : Expr) : TermElabM (Option FindModelResult) := do
   if let some m ← tryStrategy "NormedSpace"         fromNormedSpace     then return some m
   if let some m ← tryStrategy "Manifold"            fromManifold        then return some m
   if let some m ← tryStrategy "ContinuousLinearMap" fromCLM             then return some m
+  if let some m ← tryStrategy "ContinuousAlternatingMap" fromCAM        then return some m
   if let some m ← tryStrategy "RealInterval"        fromRealInterval    then return some m
   if let some m ← tryStrategy "EuclideanSpace"      fromEuclideanSpace  then return some m
   if let some m ← tryStrategy "UpperHalfPlane"      fromUpperHalfPlane  then return some m
@@ -414,7 +432,7 @@ where
       trace[Elab.DiffGeo.MDiff]
         "{e} is the total space of a fiber bundle: trying to find a model on the base of `{V}`"
       -- `V` should be of type `B → Type*`, where `B` is the base of the vector bundle.
-      -- Then, the desired model with corners is `I.prod (𝓘(𝕜, F))`, where `I` is the model on `B`
+      -- Then, the desired model with corners is `I.prod 𝓘(𝕜, F)`, where `I` is the model on `B`
       -- and `𝕜` is the base field for `F`.
       let vtype ← whnf <| ← instantiateMVars <| ← inferType V
       trace[Elab.DiffGeo.MDiff] "`{V}` has type `{vtype}`"
@@ -552,6 +570,10 @@ where
     -- Therefore, we only check definitional equality at reducible transparency.
     let (k, _E, _F) ← isCLMReduciblyDefeqCoefficients e
     mkAppOptM ``modelWithCornersSelf #[k, none, e, none, none]
+  /-- Attempt to find a model with corners on a space of continuous alternating linear maps -/
+  fromCAM : TermElabM Expr := do
+    let R ← isContAlternatingMaps e
+    mkAppOptM ``modelWithCornersSelf #[R, none, e, none, none]
   /-- Attempt to find a model with corners on a Euclidean space, half-space or quadrant -/
   fromEuclideanSpace : TermElabM Expr := do
     if let some m ← tryFromEuclideanSpace e then return m else

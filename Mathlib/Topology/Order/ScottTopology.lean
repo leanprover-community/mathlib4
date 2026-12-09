@@ -30,7 +30,6 @@ This file introduces the Scott topology on a preorder.
   monotone.
 - `Topology.IsScott.scottContinuousOn_iff_continuous` - a function is Scott continuous (preserves
   least upper bounds of directed sets) if and only if it is continuous w.r.t. the Scott topology.
-- `Topology.IsScott.instT0Space` - the Scott topology on a partial order is T₀.
 
 ## Implementation notes
 
@@ -57,7 +56,7 @@ The converse is true in some special cases, but not in general
 
 ## Tags
 
-Scott topology, preorder
+Scott topology, preorder, d-topology
 -/
 
 @[expose] public section
@@ -70,7 +69,7 @@ namespace Topology
 
 /-! ### Scott-Hausdorff topology -/
 
-/-- The Scott-Hausdorff topology.
+/-- The Scott-Hausdorff topology, sometimes called the d-topology.
 
 A set `u` is open in the Scott-Hausdorff topology iff when the least upper bound of a directed set
 `d` lies in `u` then there is a tail of `d` which is a subset of `u`.
@@ -92,6 +91,7 @@ def scottHausdorff (α : Type*) (D : Set (Set α)) [Preorder α] : TopologicalSp
     exact ⟨b, hbd, Set.subset_sUnion_of_subset s s₀ hbds₀ hs₀s⟩
 
 /-- Predicate for an ordered topological space to be equipped with its Scott-Hausdorff topology.
+See `scottHausdorff`.
 
 A set `u` is open in the Scott-Hausdorff topology iff when the least upper bound of a directed set
 `d` lies in `u` then there is a tail of `d` which is a subset of `u`.
@@ -105,11 +105,12 @@ instance (α) (D : Set (Set α)) [Preorder α] : @IsScottHausdorff α D _ (scott
   @IsScottHausdorff.mk _ _ _ (scottHausdorff α D) rfl
 
 namespace IsScottHausdorff
+variable {s : Set α} {D : Set (Set α)} [t : TopologicalSpace α]
 
-variable {s : Set α} {D : Set (Set α)} [Preorder α] [t : TopologicalSpace α]
+section Preorder
+variable [Preorder α]
 
 section General
-
 variable [IsScottHausdorff α D]
 
 variable (α D) in
@@ -126,6 +127,16 @@ lemma dirSupInaccOn_of_isOpen (h : IsOpen s) : DirSupInaccOn D s :=
 lemma dirSupClosedOn_of_isClosed (h : IsClosed s) : DirSupClosedOn D s :=
   .of_compl (dirSupInaccOn_of_isOpen h.isOpen_compl)
 
+theorem dirSupInaccOn_interior : DirSupInaccOn D (interior s) :=
+  dirSupInaccOn_of_isOpen isOpen_interior
+
+theorem dirSupClosedOn_closure : DirSupClosedOn D (closure s) :=
+  dirSupClosedOn_of_isClosed isClosed_closure
+
+theorem mem_closure_of_isLUB {d : Set α} (hD : d ∈ D) (hd : d ⊆ s)
+    (hd₀ : d.Nonempty) (hd₁ : DirectedOn (· ≤ ·) d) {x : α} (hx : IsLUB d x) : x ∈ closure s :=
+  dirSupClosedOn_closure hD (hd.trans subset_closure) hd₀ hd₁ hx
+
 theorem isOpen_iff_dirSupInaccOn (hDL : IsLowerSet D) : IsOpen s ↔ DirSupInaccOn D s := by
   rw [isOpen_iff (D := D), dirSupInaccOn_iff_inter_subset hDL]
 
@@ -141,7 +152,6 @@ theorem isClosed_of_isUpperSet (hDL : IsLowerSet D) (h : IsUpperSet s) : IsClose
 end General
 
 section univ
-
 variable [IsScottHausdorff α univ]
 
 theorem isOpen_iff_dirSupInacc : IsOpen s ↔ DirSupInacc s := by
@@ -150,7 +160,79 @@ theorem isOpen_iff_dirSupInacc : IsOpen s ↔ DirSupInacc s := by
 theorem isClosed_iff_dirSupClosed : IsClosed s ↔ DirSupClosed s := by
   rw [isClosed_iff_dirSupClosedOn isLowerSet_univ, dirSupClosedOn_univ]
 
+theorem dirSupInacc_interior : DirSupInacc (interior s) := by
+  rw [← isOpen_iff_dirSupInacc]
+  exact isOpen_interior
+
+theorem dirSupClosed_closure : DirSupClosed (closure s) := by
+  rw [← isClosed_iff_dirSupClosed]
+  exact isClosed_closure
+
+/-- This theorem can fail in partial orders if the assumption that `d` is directed is added. -/
+theorem closure_subset_setOfPred_isLUB (s : Set α) :
+    closure s ⊆ {x | ∃ d ⊆ s, d.Nonempty ∧ IsLUB d x} := by
+  rw [IsClosed.closure_subset_iff]
+  · exact fun x hx ↦ ⟨{x}, singleton_subset_iff.2 hx, singleton_nonempty x, isLUB_singleton⟩
+  · rw [isClosed_iff_dirSupClosed]
+    intro d hd hd₀ _ x hx
+    choose f hfs hf₀ hf using hd
+    refine ⟨⋃ y : d, f y.property, ?_, ?_, fun y hy ↦ ?_, fun y hy ↦ ?_⟩
+    · simpa
+    · aesop
+    · obtain ⟨⟨i, hi⟩, hy⟩ := mem_iUnion.1 hy
+      exact ((hf hi).1 hy).trans (hx.1 hi)
+    · exact hx.2 fun z hz ↦ (hf hz).2 (upperBounds_mono_set (subset_iUnion _ ⟨z, hz⟩) hy)
+
+/-- This theorem can fail in partial orders if the assumption that `d` is directed is added. -/
+theorem exists_isLUB_of_mem_closure {s : Set α} {x : α} (hx : x ∈ closure s) :
+    ∃ d ⊆ s, d.Nonempty ∧ IsLUB d x :=
+  closure_subset_setOfPred_isLUB s hx
+
+private theorem continuous_of_image [Preorder β] [TopologicalSpace β] [IsScottHausdorff β univ]
+    {f : α → β} (hf : LeftOrdContinuous f) (H : ∀ s, DirectedOn (· ≤ ·) (f '' s)) :
+    Continuous f := by
+  rw [continuous_iff_image_closure_subset_closure_image]
+  rintro s _ ⟨y, hy, rfl⟩
+  obtain ⟨d, hd, hd₀, hx⟩ := exists_isLUB_of_mem_closure hy
+  exact mem_closure_of_isLUB (mem_univ _) (image_mono hd) (hd₀.image _) (H d) (hf hd₀ hx)
+
 end univ
+end Preorder
+
+section LinearOrder
+variable [LinearOrder α] [IsScottHausdorff α univ]
+
+theorem closure_eq_setOfPred_isLUB (s : Set α) :
+    closure s = {x | ∃ d ⊆ s, d.Nonempty ∧ IsLUB d x} := by
+  apply (closure_subset_setOfPred_isLUB s).antisymm
+  rintro x ⟨d, hd, hd₀, hx⟩
+  exact mem_closure_of_isLUB (mem_univ _) hd hd₀ (.of_linearOrder _) hx
+
+theorem mem_closure_iff_isLUB {s : Set α} {x : α} :
+    x ∈ closure s ↔ ∃ d ⊆ s, d.Nonempty ∧ IsLUB d x :=
+  Set.ext_iff.1 (closure_eq_setOfPred_isLUB s) x
+
+/-- See `continuous_of_leftOrdContinuous'` for a version that instead requires the codomain to be
+linearly ordered. -/
+theorem continuous_of_leftOrdContinuous [Preorder β] [TopologicalSpace β] [IsScottHausdorff β univ]
+    {f : α → β} (hf : LeftOrdContinuous f) : Continuous f :=
+  continuous_of_image hf hf.mono.directedOn_le_image
+
+/-- See `LeftOrdContinuous.continuous'` for a version that instead requires the codomain to be
+linearly ordered. -/
+alias _root_.LeftOrdContinuous.continuous := continuous_of_leftOrdContinuous
+
+/-- See `continuous_of_leftOrdContinuous` for a version that instead requires the domain to be
+linearly ordered. -/
+theorem continuous_of_leftOrdContinuous' [Preorder β] [TopologicalSpace β] [IsScottHausdorff β univ]
+    {f : β → α} (hf : LeftOrdContinuous f) : Continuous f :=
+  continuous_of_image hf fun _ ↦ .of_linearOrder _
+
+/-- See `LeftOrdContinuous.continuous` for a version that instead requires the domain to be
+linearly ordered. -/
+alias _root_.LeftOrdContinuous.continuous' := continuous_of_leftOrdContinuous'
+
+end LinearOrder
 end IsScottHausdorff
 
 /-! ### Scott topology -/
@@ -221,8 +303,7 @@ lemma lowerClosure_subset_closure [IsScott α univ] : ↑(lowerClosure s) ⊆ cl
   · exact topology_eq α univ
 
 instance [IsScott α univ] : ClosedIicTopology α where
-  isClosed_Iic _ :=
-    isClosed_iff_isLowerSet_and_dirSupClosed.2 ⟨isLowerSet_Iic _, dirSupClosed_Iic _⟩
+  isClosed_Iic _ := isClosed_iff_isLowerSet_and_dirSupClosed.2 ⟨.Iic _, .Iic _⟩
 
 /--
 The closure of a singleton `{a}` in the Scott topology is the right-closed left-infinite interval
@@ -240,8 +321,8 @@ lemma monotone_of_continuous [IsScott α D] (hf : Continuous f) : Monotone f := 
   simpa only [mem_compl_iff, mem_preimage, mem_Iic, le_refl, not_true]
     using isUpperSet_of_isOpen (D := D) ((isOpen_compl_iff.2 isClosed_Iic).preimage hf) hab h
 
-@[simp] lemma scottContinuousOn_iff_continuous {D : Set (Set α)} [Topology.IsScott α D]
-    (hD : ∀ a b : α, a ≤ b → {a, b} ∈ D) : ScottContinuousOn D f ↔ Continuous f := by
+@[simp] lemma upperScottContinuousOn_iff_continuous {D : Set (Set α)} [Topology.IsScott α D]
+    (hD : ∀ a b : α, a ≤ b → {a, b} ∈ D) : UpperScottContinuousOn D f ↔ Continuous f := by
   refine ⟨fun h ↦ continuous_def.2 fun u hu ↦ ?_, ?_⟩
   · rw [isOpen_iff_isUpperSet_and_dirSupInaccOn (D := D)]
     exact ⟨(isUpperSet_of_isOpen (D := univ) hu).preimage (h.monotone D hD),
@@ -260,20 +341,10 @@ lemma monotone_of_continuous [IsScott α D] (hf : Continuous f) : Monotone f := 
       mem_ofPred] at hb
     exact hfcb <| hb _ hcd
 
+@[deprecated (since := "2026-11-08")]
+alias scottContinuousOn_iff_continuous := upperScottContinuousOn_iff_continuous
+
 end Preorder
-
-section PartialOrder
-variable [PartialOrder α] [TopologicalSpace α] [IsScott α univ]
-
-/--
-The Scott topology on a partial order is T₀.
--/
--- see Note [lower instance priority]
-instance (priority := 90) : T0Space α :=
-  (t0Space_iff_inseparable α).2 fun x y h ↦ Iic_injective <| by
-    simpa only [inseparable_iff_closure_eq, IsScott.closure_singleton] using h
-
-end PartialOrder
 
 section CompleteLinearOrder
 
@@ -317,10 +388,13 @@ instance : IsScott Prop univ :=
 
 end CompleteLinearOrder
 
-lemma isOpen_iff_scottContinuous_mem [Preorder α] {s : Set α} [TopologicalSpace α]
-    [IsScott α univ] : IsOpen s ↔ ScottContinuous fun x ↦ x ∈ s := by
-  rw [← scottContinuousOn_univ, scottContinuousOn_iff_continuous (fun _ _ _ ↦ by trivial)]
+lemma isOpen_iff_upperScottContinuous_mem [Preorder α] {s : Set α} [TopologicalSpace α]
+    [IsScott α univ] : IsOpen s ↔ UpperScottContinuous fun x ↦ x ∈ s := by
+  rw [← upperScottContinuousOn_univ, upperScottContinuousOn_iff_continuous (fun _ _ _ ↦ by trivial)]
   exact isOpen_iff_continuous_mem
+
+@[deprecated (since := "2026-11-08")]
+alias isOpen_iff_scottContinuous_mem := isOpen_iff_upperScottContinuous_mem
 
 end IsScott
 

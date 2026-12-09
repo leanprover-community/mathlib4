@@ -20,7 +20,6 @@ We also prove some `simp` lemmas about cardinal arithmetic involving `𝔠`.
 
 @[expose] public section
 
-
 namespace Cardinal
 
 universe u v
@@ -61,7 +60,6 @@ theorem lift_lt_continuum {c : Cardinal.{u}} : lift.{v} c < 𝔠 ↔ c < 𝔠 :=
 ### Inequalities
 -/
 
-
 theorem aleph0_lt_continuum : ℵ₀ < 𝔠 :=
   cantor ℵ₀
 
@@ -69,7 +67,7 @@ theorem aleph0_le_continuum : ℵ₀ ≤ 𝔠 :=
   aleph0_lt_continuum.le
 
 @[simp]
-theorem beth_one : ℶ_ 1 = 𝔠 := by simpa using beth_succ 0
+theorem beth_one : ℶ_ 1 = 𝔠 := by simpa using beth_add_one 0
 
 theorem nat_lt_continuum (n : ℕ) : ↑n < 𝔠 :=
   natCast_lt_aleph0.trans aleph0_lt_continuum
@@ -97,7 +95,6 @@ theorem continuum_toENat : toENat continuum = ⊤ :=
 /-!
 ### Addition
 -/
-
 
 @[simp]
 theorem aleph0_add_continuum : ℵ₀ + 𝔠 = 𝔠 :=
@@ -131,7 +128,6 @@ theorem continuum_add_ofNat {n : ℕ} [Nat.AtLeastTwo n] : 𝔠 + ofNat(n) = �
 ### Multiplication
 -/
 
-
 @[simp]
 theorem continuum_mul_self : 𝔠 * 𝔠 = 𝔠 :=
   mul_eq_left aleph0_le_continuum le_rfl continuum_ne_zero
@@ -163,7 +159,6 @@ theorem continuum_mul_ofNat {n : ℕ} [Nat.AtLeastTwo n] : 𝔠 * ofNat(n) = �
 /-!
 ### Power
 -/
-
 
 @[simp]
 theorem aleph0_power_aleph0 : ℵ₀ ^ ℵ₀ = 𝔠 :=

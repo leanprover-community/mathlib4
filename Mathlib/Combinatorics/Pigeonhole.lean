@@ -7,9 +7,9 @@ module
 
 public import Mathlib.Algebra.Module.BigOperators
 public import Mathlib.Data.Nat.ModEq
-import Mathlib.Order.Preorder.Finite
 
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
+import Mathlib.Order.Preorder.Finite
 
 /-!
 # Pigeonhole principles
@@ -67,7 +67,6 @@ pigeonhole principle
 
 public section
 
-
 universe u v w
 
 variable {α : Type u} {β : Type v} {M : Type w} [DecidableEq β]
@@ -109,7 +108,6 @@ variable [AddCommMonoid M] [LinearOrder M] [IsOrderedCancelAddMonoid M]
 /-!
 #### Strict inequality versions
 -/
-
 
 /-- The pigeonhole principle for finitely many pigeons counted by weight, strict inequality version:
 if the total weight of a finite set of pigeons is greater than `n • b`, and they are sorted into
@@ -153,7 +151,6 @@ theorem exists_sum_fiber_lt_of_sum_fiber_nonneg_of_sum_lt_nsmul
 /-!
 #### Non-strict inequality versions
 -/
-
 
 /-- The pigeonhole principle for finitely many pigeons counted by weight, non-strict inequality
 version: if the total weight of a finite set of pigeons is greater than or equal to `n • b`, and
@@ -215,7 +212,6 @@ not need the assumption `∀ a ∈ s, f a ∈ t`.
 So, we prove four theorems: `Finset.exists_lt_card_fiber_of_maps_to_of_mul_lt_card`,
 `Finset.exists_le_card_fiber_of_maps_to_of_mul_le_card`,
 `Finset.exists_card_fiber_lt_of_card_lt_mul`, and `Finset.exists_card_fiber_le_of_card_le_mul`. -/
-
 
 /-- The pigeonhole principle for finitely many pigeons counted by heads: there is a pigeonhole with
 at least as many pigeons as the ceiling of the average number of pigeons across all pigeonholes. -/
@@ -294,7 +290,7 @@ theorem exists_card_fiber_le_of_card_le_mul (ht : t.Nonempty) (hn : #s ≤ #t * 
 
 Given a family of sets `f : α → Finset β` and a choice of indices `s : Finset α`.
 Let `k` denote the minimum cardinality of the `f j`s.
-If the cardinality of the union `s.biUnion f` is less than `s.card`, then
+If the cardinality of the union `s.biUnion f` is less than `#s`, then
 there exists an element `x ∈ s.biUnion f` which is covered by more than `k` of the sets
 `f j` (i.e., `k < #{j ∈ s | x ∈ f j}`).
 
@@ -333,7 +329,6 @@ variable [AddCommMonoid M] [LinearOrder M] [IsOrderedCancelAddMonoid M]
 In this section we specialize theorems from the previous section to the special case of functions
 between `Fintype`s and `s = univ`, `t = univ`. In this case the assumption `∀ x ∈ s, f x ∈ t` always
 holds, so we have four theorems instead of eight. -/
-
 
 /-- The pigeonhole principle for finitely many pigeons of different weights, strict inequality
 version: there is a pigeonhole with the total weight of pigeons in it greater than `b` provided that
