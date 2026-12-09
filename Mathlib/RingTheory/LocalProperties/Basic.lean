@@ -259,7 +259,7 @@ lemma RingHom.HoldsForLocalization.isLocalizationMap
   let : Algebra (Localization (M.map f)) S' :=
     IsLocalization.localizationAlgebraOfSubmonoidLe _ _ (M.map f) T hle
   have : IsScalarTower S (Localization (Submonoid.map f M)) S' :=
-    IsLocalization.localization_isScalarTower_of_submonoid_le _ _ _ _ _
+    IsLocalization.localization_isScalarTower_of_submonoid_le ..
   have : IsLocalization (T.map (algebraMap S (Localization (M.map f)))) S' :=
     IsLocalization.isLocalization_of_submonoid_le _ _ (M.map f) T hle
   have heq : IsLocalization.map (S := R') S' f hy =

@@ -82,7 +82,6 @@ instance : MulAction G (primesOver p B) where
 theorem coe_smul_primesOver (σ : G) (P : primesOver p B) : (σ • P).val = σ • P.val :=
   rfl
 
-@[simp]
 theorem coe_smul_primesOver_mk (σ : G) (P : Ideal B) [P.IsPrime] [P.LiesOver p] :
     (σ • primesOver.mk p P).val = σ • P :=
   rfl
@@ -92,7 +91,10 @@ variable (K L : Type*) [Field K] [Field L] [Algebra A K] [IsFractionRing A K] [A
   [IsIntegralClosure B A L] [FiniteDimensional K L]
 
 noncomputable instance : MulAction Gal(L/K) (primesOver p B) where
-  smul σ Q := primesOver.mk p (map (galRestrict A K L B σ) Q.val)
+  smul σ Q :=
+    have : (map (galRestrict A K L B σ : B →+* B) Q).IsPrime :=
+      map_isPrime_of_surjective (AlgEquiv.surjective _) (by simp)
+    primesOver.mk p (map (galRestrict A K L B σ : B →+* B) Q)
   one_smul Q := by
     apply Subtype.val_inj.mp
     change map _ Q.val = Q.val
@@ -105,7 +107,7 @@ noncomputable instance : MulAction Gal(L/K) (primesOver p B) where
       ((galRestrict A K L B) σ).toRingHom).symm
 
 theorem coe_smul_primesOver_eq_map_galRestrict (σ : Gal(L/K)) (P : primesOver p B) :
-    (σ • P).val = map (galRestrict A K L B σ) P :=
+    (σ • P).val = map (galRestrict A K L B σ : B →+* B) P :=
   rfl
 
 theorem coe_smul_primesOver_mk_eq_map_galRestrict (σ : Gal(L/K)) (P : Ideal B) [P.IsPrime]
@@ -188,10 +190,15 @@ variable (C : Type*) [CommRing C] [Algebra A C] [Algebra B C]
   (GAC : Type*) [Group GAC] [Finite GAC] [MulSemiringAction GAC C] [IsGaloisGroup GAC A C]
   (GBC : Type*) [Group GBC] [Finite GBC] [MulSemiringAction GBC C] [IsGaloisGroup GBC B C]
 
+-- Note that `hPp` is not needed in this section: indeed `Nonempty (P.primesOver C)` implies
+-- that `P` is prime (see `Ideal.isPrime_of_liesOver`).
+omit hPp
+
 include G GAC GBC in
 theorem inertiaDegIn_mul_inertiaDegIn :
     p.inertiaDegIn B * P.inertiaDegIn C = p.inertiaDegIn C := by
   obtain ⟨⟨Q, _, _⟩⟩ := (inferInstance : Nonempty (primesOver P C))
+  have := isPrime_of_liesOver Q P
   have : Q.LiesOver p := LiesOver.trans Q P p
   rw [inertiaDegIn_eq_inertiaDeg p P G, inertiaDegIn_eq_inertiaDeg p Q GAC,
     inertiaDegIn_eq_inertiaDeg P Q GBC, ← inertiaDeg_tower P Q]
@@ -201,12 +208,47 @@ include G GAC GBC in
 theorem ramificationIdxIn_mul_ramificationIdxIn [Flat B C] :
     p.ramificationIdxIn B * P.ramificationIdxIn C = p.ramificationIdxIn C := by
   obtain ⟨⟨Q, _, hQ⟩⟩ := (inferInstance : Nonempty (primesOver P C))
+  have := isPrime_of_liesOver Q P
   have : Q.LiesOver p := LiesOver.trans Q P p
   rw [ramificationIdxIn_eq_ramificationIdx p P G, ramificationIdxIn_eq_ramificationIdx p Q GAC,
     ramificationIdxIn_eq_ramificationIdx P Q GBC, ← ramificationIdx_tower P Q]
 
 @[deprecated (since := "2026-06-18")] alias ramificationIdxIn_mul_ramificationIdxIn' :=
   ramificationIdxIn_mul_ramificationIdxIn
+
+include GAC GBC in
+theorem ramificationIdxIn_above_le [Module.Finite A C] [Flat B C] :
+    P.ramificationIdxIn C ≤ p.ramificationIdxIn C := by
+  obtain ⟨⟨Q, _, _⟩⟩ := (inferInstance : Nonempty (primesOver P C))
+  have : Q.LiesOver p := LiesOver.trans Q P p
+  rw [ramificationIdxIn_eq_ramificationIdx p Q GAC, ramificationIdxIn_eq_ramificationIdx P Q GBC]
+  exact P.ramificationIdx_above_le Q
+
+include P G GAC in
+theorem ramificationIdxIn_below_le [Module.Finite A C] [Flat B C] :
+    p.ramificationIdxIn B ≤ p.ramificationIdxIn C := by
+  obtain ⟨⟨Q, _, _⟩⟩ := (inferInstance : Nonempty (primesOver P C))
+  have := isPrime_of_liesOver Q P
+  have : Q.LiesOver p := LiesOver.trans Q P p
+  rw [ramificationIdxIn_eq_ramificationIdx p P G, ramificationIdxIn_eq_ramificationIdx p Q GAC]
+  exact P.ramificationIdx_below_le Q
+
+include GAC GBC in
+theorem inertiaDegIn_above_le [Module.Finite A C] :
+    P.inertiaDegIn C ≤ p.inertiaDegIn C := by
+  obtain ⟨⟨Q, _, _⟩⟩ := (inferInstance : Nonempty (primesOver P C))
+  have : Q.LiesOver p := LiesOver.trans Q P p
+  rw [inertiaDegIn_eq_inertiaDeg p Q GAC, inertiaDegIn_eq_inertiaDeg P Q GBC]
+  exact P.inertiaDeg_above_le Q
+
+include P G GAC in
+theorem inertiaDegIn_below_le [Module.Finite A C] :
+    p.inertiaDegIn B ≤ p.inertiaDegIn C := by
+  obtain ⟨⟨Q, _, _⟩⟩ := (inferInstance : Nonempty (primesOver P C))
+  have := isPrime_of_liesOver Q P
+  have : Q.LiesOver p := LiesOver.trans Q P p
+  rw [inertiaDegIn_eq_inertiaDeg p P G, inertiaDegIn_eq_inertiaDeg p Q GAC]
+  exact P.inertiaDeg_below_le Q
 
 end tower
 

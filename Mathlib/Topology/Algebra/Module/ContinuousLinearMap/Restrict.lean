@@ -18,6 +18,9 @@ to subspaces of the domain/codomain.
 
 * `Submodule.subtypeL S` is the inclusion map `S →L[R] M` when `S : Submodule R M`.
   In other words, it is `Submodule.subtype S` bundled as a `ContinuousLinearMap`.
+* `Submodule.inclusionL h` is the inclusion map `S →L[R] T` when
+  `S T : Submodule R M` and `h : S ≤ T`.
+  It is `Submodule.inclusion h` bundled as a `ContinuousLinearMap`.
 * `ContinuousLinearMap.domRestrict f S` is the map `S →SL[σ] N` obtained by restricting
   `f : M →SL[σ] N` to a subspace `S` of the *domain*.
   This is the continuous version of `LinearMap.domRestrict`.
@@ -53,9 +56,6 @@ theorem toLinearMap_subtypeL (p : Submodule R M) : (p.subtypeL : p →ₗ[R] M) 
 @[simp]
 theorem coe_subtypeL (p : Submodule R M) : ⇑p.subtypeL = p.subtype := rfl
 
-@[deprecated (since := "2026-05-06")]
-alias coe_subtypeL' := coe_subtypeL
-
 theorem subtypeL_apply (p : Submodule R M) (x : p) : p.subtypeL x = x := by simp
 
 theorem isEmbedding_subtype (p : Submodule R M) : Topology.IsEmbedding p.subtype := .subtypeVal
@@ -66,13 +66,23 @@ theorem isClosedEmbedding_subtype (p : Submodule R M) (hp : IsClosed (p : Set M)
 theorem isClosedEmbedding_subtypeL (p : Submodule R M) (hp : IsClosed (p : Set M)) :
     Topology.IsClosedEmbedding p.subtypeL := .subtypeVal hp
 
-@[deprecated range_subtype +typeChanged (since := "2026-05-06")]
-theorem range_subtypeL (p : Submodule R M) : (p.subtypeL : p →ₗ[R] M).range = p :=
-  Submodule.range_subtype _
+/-- `Submodule.inclusion` as a `ContinuousLinearMap`. -/
+def inclusionL {p q : Submodule R M} (h : p ≤ q) : p →L[R] q where
+  toLinearMap := Submodule.inclusion h
+  cont := continuous_inclusion h
 
-@[deprecated ker_subtype +typeChanged (since := "2026-05-06")]
-theorem ker_subtypeL (p : Submodule R M) : (p.subtypeL : p →ₗ[R] M).ker = ⊥ :=
-  Submodule.ker_subtype _
+@[simp, norm_cast]
+theorem toLinearMap_inclusionL {p q : Submodule R M} (h : p ≤ q) :
+    (inclusionL h).toLinearMap = inclusion h :=
+  rfl
+
+@[simp]
+theorem coe_inclusionL {p q : Submodule R M} (h : p ≤ q) (x : p) : (inclusionL h x : M) = x :=
+  rfl
+
+theorem inclusionL_apply {p q : Submodule R M} (h : p ≤ q) (x : p) :
+    inclusionL h x = ⟨x, h x.property⟩ :=
+  rfl
 
 end Semiring
 

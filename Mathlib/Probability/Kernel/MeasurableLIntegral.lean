@@ -24,7 +24,6 @@ The Lebesgue integral of a measurable function against a kernel is measurable.
 
 public section
 
-
 open MeasureTheory ProbabilityTheory Function Set
 
 open scoped MeasureTheory ENNReal Topology
@@ -85,6 +84,12 @@ theorem measurable_kernel_prodMk_left [IsSFiniteKernel κ] {t : Set (α × β)}
   simp_rw [this]
   refine Measurable.tsum fun n => ?_
   exact measurable_kernel_prodMk_left_of_finite ht inferInstance
+
+@[fun_prop]
+theorem measurable_map_prodMk_left [IsSFiniteKernel κ] :
+    Measurable fun a ↦ (κ a).map (Prod.mk a) :=
+  Measure.measurable_of_measurable_coe _ fun _ hs ↦ by
+    simpa [Measure.map_apply measurable_prodMk_left hs] using measurable_kernel_prodMk_left hs
 
 theorem measurable_kernel_prodMk_left' [IsSFiniteKernel η] {s : Set (β × γ)} (hs : MeasurableSet s)
     (a : α) : Measurable fun b => η (a, b) (Prod.mk b ⁻¹' s) := by

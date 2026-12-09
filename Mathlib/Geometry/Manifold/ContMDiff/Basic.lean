@@ -11,6 +11,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 # Basic properties of `C^n` functions between manifolds
 
 In this file, we show that standard operations on `C^n` maps between manifolds are `C^n` :
+
 * `ContMDiffOn.comp` gives the invariance of the `Cⁿ` property under composition
 * `contMDiff_id` gives the smoothness of the identity
 * `contMDiff_const` gives the smoothness of constant functions
@@ -352,7 +353,6 @@ lemma contMDiff_of_contMDiffOn_iUnion_of_isOpen {ι : Type*} {s : ι → Set M}
   exact ContMDiffOn.iUnion_of_isOpen hf hs
 
 end contMDiff_union
-
 
 /-! ### The inclusion map from one open set to another is `C^n` -/
 
