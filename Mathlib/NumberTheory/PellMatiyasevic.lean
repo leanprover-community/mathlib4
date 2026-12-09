@@ -55,6 +55,7 @@ Pell's equation, Matiyasevic's theorem, Hilbert's tenth problem
 namespace Pell
 
 open Nat QuadraticAlgebra
+open scoped Zsqrtd.LinearOrder
 
 section
 

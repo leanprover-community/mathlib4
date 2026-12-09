@@ -15,8 +15,9 @@ import Mathlib.Algebra.EuclideanDomain.Int
 
 The ring of integers adjoined with a square root of `d : ℤ`.
 
-After defining the norm, we show that it is a linearly ordered commutative ring,
-as well as an integral domain.
+We show that it is a linearly ordered commutative ring, as well as an integral domain.
+The order instances are scoped in `Zsqrtd.LinearOrder`, because they
+assume the embedding where `√d` is nonnegative, which may not be always desired.
 
 We provide the universal property, that ring homomorphisms `ℤ√d →+* R` correspond
 to choices of square roots of `d` in `R`.
@@ -439,11 +440,23 @@ variable {d : ℕ}
 def Nonneg : ℤ√d → Prop
   | ⟨a, b⟩ => Nonnegg d 1 a b
 
-instance : LE (ℤ√d) :=
+/-- The order on `ℤ√d` given by `a ≤ b ↔ Nonneg (b - a)`.
+This is only an instance in scope `Zsqrtd.LinearOrder`. -/
+@[instance_reducible]
+protected def instLE : LE (ℤ√d) :=
   ⟨fun a b => Nonneg (b - a)⟩
 
-instance : LT (ℤ√d) :=
+scoped[Zsqrtd.LinearOrder] attribute [instance] Zsqrtd.instLE
+
+open scoped Zsqrtd.LinearOrder
+
+/-- The strict order on `ℤ√d`.
+This is only an instance in scope `Zsqrtd.LinearOrder`. -/
+@[instance_reducible]
+protected def instLT : LT (ℤ√d) :=
   ⟨fun a b => ¬b ≤ a⟩
+
+scoped[Zsqrtd.LinearOrder] attribute [instance] Zsqrtd.instLT
 
 instance decidableNonnegg (c d) : DecidableRel (Nonnegg c d)
   | .ofNat _, .ofNat _ => inferInstanceAs <| Decidable True
@@ -454,7 +467,12 @@ instance decidableNonnegg (c d) : DecidableRel (Nonnegg c d)
 instance decidableNonneg : ∀ a : ℤ√d, Decidable (Nonneg a)
   | ⟨_, _⟩ => Zsqrtd.decidableNonnegg _ _ _ _
 
-instance decidableLE : DecidableLE (ℤ√d) := fun _ _ => decidableNonneg _
+/-- Decidability of the order on `ℤ√d`.
+This is only an instance in scope `Zsqrtd.LinearOrder`. -/
+@[instance_reducible]
+protected def decidableLE : DecidableLE (ℤ√d) := fun _ _ => decidableNonneg _
+
+scoped[Zsqrtd.LinearOrder] attribute [instance] Zsqrtd.decidableLE
 
 open Int in
 theorem nonneg_cases : ∀ {a : ℤ√d}, Nonneg a → ∃ x y : ℕ, a = ⟨x, y⟩ ∨ a = ⟨x, -y⟩ ∨ a = ⟨-x, y⟩
@@ -534,7 +552,10 @@ protected theorem nonneg_total : ∀ a : ℤ√d, Nonneg a ∨ Nonneg (-a)
   | ⟨(_ + 1 : ℕ), -[_+1]⟩ => Nat.le_total _ _
   | ⟨-[_+1], (_ + 1 : ℕ)⟩ => Nat.le_total _ _
 
-instance preorder : Preorder (ℤ√d) where
+/-- The preorder on `ℤ√d`.
+This is only an instance in scope `Zsqrtd.LinearOrder`. -/
+@[instance_reducible]
+protected def preorder : Preorder (ℤ√d) where
   le_refl a := show Nonneg (a - a) by simp only [sub_self]; trivial
   le_trans a b c hab hbc := by simpa [sub_add_sub_cancel'] using! hab.add hbc
   lt_iff_le_not_ge a b := by
@@ -542,6 +563,8 @@ instance preorder : Preorder (ℤ√d) where
       have t := (a - b).nonneg_total
       rwa [neg_sub] at t
     exact (and_iff_right_of_imp ht.resolve_left).symm
+
+scoped[Zsqrtd.LinearOrder] attribute [instance] Zsqrtd.preorder
 
 open Int in
 -- TODO add an `Archimedean (ℤ√d)` instance and drop this lemma
@@ -574,7 +597,7 @@ theorem nonneg_smul {a : ℤ√d} {n : ℕ} (ha : Nonneg a) : Nonneg ((n : ℤ�
       rw [QuadraticAlgebra.zsmul_val]
       simpa using! nonnegg_neg_pos.2 (sqLe_smul n <| nonnegg_neg_pos.1 ha)
 
-theorem nonneg_muld {a : ℤ√d} (ha : Nonneg a) : Nonneg (ω * a) :=
+theorem nonneg_mul_omega {a : ℤ√d} (ha : Nonneg a) : Nonneg (ω * a) :=
   match a, nonneg_cases ha, ha with
   | _, ⟨_, _, Or.inl rfl⟩, _ => trivial
   | _, ⟨x, y, Or.inr <| Or.inl rfl⟩, ha => by
@@ -586,11 +609,14 @@ theorem nonneg_muld {a : ℤ√d} (ha : Nonneg a) : Nonneg (ω * a) :=
     apply nonnegg_pos_neg.2
     simpa [SqLe, mul_comm, mul_left_comm] using Nat.mul_le_mul_left d (nonnegg_neg_pos.1 ha)
 
+@[deprecated nonneg_mul_omega (since := "2026-12-10")]
+theorem nonneg_muld {a : ℤ√d} (ha : Nonneg a) : Nonneg (sqrtd * a) := nonneg_mul_omega ha
+
 theorem nonneg_mul_lem {x y : ℕ} {a : ℤ√d} (ha : Nonneg a) : Nonneg (⟨x, y⟩ * a) := by
   have : (⟨x, y⟩ * a : ℤ√d) = (x : ℤ√d) * a + ω * ((y : ℤ√d) * a) := by
     rw [decompose, right_distrib, mul_assoc, Int.cast_natCast, Int.cast_natCast]
   rw [this]
-  exact (nonneg_smul ha).add (nonneg_muld <| nonneg_smul ha)
+  exact (nonneg_smul ha).add (nonneg_mul_omega <| nonneg_smul ha)
 
 theorem nonneg_mul {a b : ℤ√d} (ha : Nonneg a) (hb : Nonneg b) : Nonneg (a * b) :=
   match a, b, nonneg_cases ha, nonneg_cases hb, ha, hb with
@@ -689,7 +715,10 @@ theorem nonneg_antisymm : ∀ {a : ℤ√d}, Nonneg a → Nonneg (-a) → a = 0
     rw [one_mul] at t
     exact absurd t (not_divides_sq _ _)
 
-instance linearOrder : LinearOrder (ℤ√d) :=
+/-- The linear order on `ℤ√d`.
+This is only an instance in scope `Zsqrtd.LinearOrder`. -/
+@[instance_reducible]
+protected def linearOrder : LinearOrder (ℤ√d) :=
   { Zsqrtd.preorder with
     le_antisymm := fun _ _ ab ba => eq_of_sub_eq_zero <| nonneg_antisymm ba (by rwa [neg_sub])
     le_total := fun a b => by
@@ -697,6 +726,8 @@ instance linearOrder : LinearOrder (ℤ√d) :=
       rwa [neg_sub] at t
     toDecidableLE := Zsqrtd.decidableLE
     toDecidableEq := inferInstance }
+
+scoped[Zsqrtd.LinearOrder] attribute [instance] Zsqrtd.linearOrder
 
 instance : IsDomain (ℤ√d) := by
   have h := dnsq.ns
@@ -716,14 +747,22 @@ protected theorem mul_pos (a b : ℤ√d) (a0 : 0 < a) (b0 : 0 < b) : 0 < a * b 
       (_root_.le_antisymm ab (Zsqrtd.mul_nonneg _ _ (le_of_lt a0) (le_of_lt b0))))
     (fun e => ne_of_gt a0 e) fun e => ne_of_gt b0 e
 
-instance : ZeroLEOneClass (ℤ√d) :=
+omit dnsq in
+theorem zeroLEOneClass : ZeroLEOneClass (ℤ√d) :=
   { zero_le_one := by trivial }
 
-instance : IsOrderedAddMonoid (ℤ√d) :=
+scoped[Zsqrtd.LinearOrder] attribute [instance] Zsqrtd.zeroLEOneClass
+
+omit dnsq in
+theorem isOrderedAddMonoid : IsOrderedAddMonoid (ℤ√d) :=
   { add_le_add_left := fun a b ab c => show Nonneg _ by rwa [add_sub_add_right_eq_sub] }
 
-instance : IsStrictOrderedRing (ℤ√d) :=
+scoped[Zsqrtd.LinearOrder] attribute [instance] Zsqrtd.isOrderedAddMonoid
+
+theorem isStrictOrderedRing : IsStrictOrderedRing (ℤ√d) :=
   .of_mul_pos Zsqrtd.mul_pos
+
+scoped[Zsqrtd.LinearOrder] attribute [instance] Zsqrtd.isStrictOrderedRing
 
 end
 
