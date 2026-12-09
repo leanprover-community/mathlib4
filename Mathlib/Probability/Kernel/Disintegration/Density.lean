@@ -19,6 +19,7 @@ such that for all `a : α` and all measurable sets `s : Set β` and `A : Set γ`
 `∫ x in A, density κ ν a x s ∂(ν a) = (κ a).real (A ×ˢ s)`.
 
 There are two main applications of this construction.
+
 * Disintegration of kernels: for `κ : Kernel α (γ × β)`, we want to build a kernel
   `η : Kernel (α × γ) β` such that `κ = fst κ ⊗ₖ η`. For `β = ℝ`, we can use the density of `κ`
   with respect to `fst κ` for intervals to build a kernel cumulative distribution function for `η`.
@@ -198,7 +199,7 @@ lemma eLpNorm_densityProcess_le (hκν : fst κ ≤ ν) (n : ℕ) (a : α) {s : 
 lemma integrable_densityProcess (hκν : fst κ ≤ ν) [IsFiniteKernel ν] (n : ℕ)
     (a : α) {s : Set β} (hs : MeasurableSet s) :
     Integrable (fun x ↦ densityProcess κ ν n a x s) (ν a) := by
-  rw [← memLp_one_iff_integrable, memLp_iff]
+  rw [← memLp_one_iff_integrable, memLp_iff_eLpNorm_of_pos zero_lt_one]
   exact (eLpNorm_densityProcess_le hκν n a hs).trans_lt (measure_lt_top _ _)
 
 lemma setIntegral_densityProcess_of_mem (hκν : fst κ ≤ ν) [hν : IsFiniteKernel ν]
@@ -381,7 +382,8 @@ lemma memL1_limitProcess_densityProcess (hκν : fst κ ≤ ν) [IsFiniteKernel 
     (a : α) {s : Set β} (hs : MeasurableSet s) :
     MemLp ((countableFiltration γ).limitProcess
       (fun n x ↦ densityProcess κ ν n a x s) (ν a)) 1 (ν a) := by
-  apply Submartingale.memLp_limitProcess (martingale_densityProcess hκν a hs).submartingale
+  refine Submartingale.memLp_limitProcess (martingale_densityProcess hκν a hs).submartingale ?_
+    one_ne_zero
   apply (measure_ne_top (ν a) univ).lt_top.trans_le'
   exact iSup_le_iff.2 fun n ↦ eLpNorm_densityProcess_le hκν n a hs
 
@@ -486,8 +488,7 @@ lemma eLpNorm_density_le (hκν : fst κ ≤ ν) (a : α) {s : Set β} (hs : Mea
 lemma integrable_density (hκν : fst κ ≤ ν) [IsFiniteKernel ν]
     (a : α) {s : Set β} (hs : MeasurableSet s) :
     Integrable (fun x ↦ density κ ν a x s) (ν a) := by
-  rw [← memLp_one_iff_integrable]
-  rw [memLp_iff]
+  rw [← memLp_one_iff_integrable, memLp_iff_eLpNorm_of_pos zero_lt_one]
   exact (eLpNorm_density_le hκν a hs).trans_lt (measure_lt_top _ _)
 
 lemma tendsto_setIntegral_densityProcess (hκν : fst κ ≤ ν)

@@ -186,8 +186,7 @@ theorem succEquiv_coherence (i : ι) (f) : (succEquiv i f).1 =
 instance (i : ι) : FiniteDimensional (E⟮<i⟯) (E⟮<i⟯⟮b (φ i)⟯) :=
   adjoin.finiteDimensional ((Algebra.IsAlgebraic.tower_top (K := F) _).isAlgebraic _).isIntegral
 
-theorem deg_lt_aleph0 (i : ι) : #(X i) < ℵ₀ :=
-  lt_aleph0_of_finite _
+theorem deg_lt_aleph0 (i : ι) : #(X i) < ℵ₀ := by simp
 
 open WithTop in
 /-- Extend the family `E⟮<i⟯, i : ι` by adjoining a top element. -/
@@ -248,7 +247,7 @@ section Lim
 variable {i : WithTop (Module.rank F E).ord.ToType} -- WithTop ι doesn't work
 
 theorem directed_filtration : Directed (· ≤ ·) fun j : Iio i ↦ filtration j.val :=
-  (filtration.monotone.comp <| Subtype.mono_coe _).directed_le
+  (filtration.monotone.comp <| Subtype.val_monotone _).directed_le
 
 variable (hi : IsSuccPrelimit i)
 include hi

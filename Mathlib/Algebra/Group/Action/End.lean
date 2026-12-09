@@ -13,6 +13,7 @@ public import Mathlib.Algebra.Group.End
 # Interaction between actions and endomorphisms/automorphisms
 
 This file provides two things:
+
 * The tautological actions by endomorphisms/automorphisms on their base type.
 * An action by a monoid/group on a type is the same as a hom from the monoid/group to
   endomorphisms/automorphisms of the type.
@@ -39,6 +40,7 @@ namespace Function.End
 /-- The tautological action by `Function.End α` on `α`.
 
 This is generalized to bundled endomorphisms by:
+
 * `Equiv.Perm.applyMulAction`
 * `AddMonoid.End.applyDistribMulAction`
 * `AddMonoid.End.applyModule`
@@ -129,16 +131,6 @@ instance applyMulDistribMulAction : MulDistribMulAction (MulAut M) M where
 instance apply_faithfulSMul : FaithfulSMul (MulAut M) M where eq_of_smul_eq_smul := MulEquiv.ext
 
 end MulAut
-
-/-! #### Tautological action by `AddAut` -/
-
-namespace AddAut
-variable [AddMonoid M]
-
-@[deprecated (since := "2026-05-26")] alias smul_def := AddAut.vadd_def
-@[deprecated (since := "2026-05-26")] alias apply_faithfulSMul := apply_faithfulVAdd
-
-end AddAut
 
 /-! ### Converting actions to and from homs to the monoid/group of endomorphisms/automorphisms -/
 
