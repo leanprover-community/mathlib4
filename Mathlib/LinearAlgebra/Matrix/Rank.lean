@@ -126,7 +126,6 @@ lemma eRank_le_card_height [StrongRankCondition R] (A : Matrix m n R) : A.eRank 
   have _ := Fintype.ofFinite m
   grw [ENat.card_eq_coe_fintype_card, ← toENat_cRank, toENat_le_natCast, cRank_le_card_height]
 
-
 @[simp]
 theorem lift_cRank_submatrix (A : Matrix m n R) (em : m₀ ≃ m)
     (en : n₀ ≃ n) : lift.{um} (cRank (A.submatrix em en)) = lift.{um₀} (cRank A) :=
