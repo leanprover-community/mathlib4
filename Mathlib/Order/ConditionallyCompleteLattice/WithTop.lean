@@ -265,7 +265,6 @@ theorem isGLB_sInf' {β : Type*} [ConditionallyCompleteLattice β] {s : Set (Wit
   refine isGLB_sInf_of_preimage (fun hs' ↦ isGLB_csInf ?_ (bddBelow_preimage_coe.mpr hs)) hs
   rwa [nonempty_preimage_some_iff]
 
--- TODO: if we use `bddDefault` on the theorem above, we can remove this one.
 theorem isGLB_sInf (s : Set (WithTop α)) : IsGLB s (sInf s) :=
   isGLB_sInf' OrderBot.bddBelow
 
