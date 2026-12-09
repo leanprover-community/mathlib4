@@ -113,6 +113,9 @@ theorem iteratedDerivWithin_const_mul (c : 𝔸) {f : 𝕜 → 𝔸} (hf : ContD
     iteratedDerivWithin n (fun z => c * f z) s x = c * iteratedDerivWithin n f s x :=
   iteratedDerivWithin_fun_const_smul hx h c hf
 
+-- TODO: use to_fun to generate this; current eta-expansion does nothing
+attribute [local push ←] Function.smul_def
+
 /-- A variant of `iteratedDerivWithin_fun_const_smul` without differentiability assumption when
 the scalar multiplication is by division ring elements. -/
 @[simp]
