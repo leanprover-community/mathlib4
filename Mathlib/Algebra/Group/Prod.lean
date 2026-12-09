@@ -111,7 +111,7 @@ instance [Monoid M] [Monoid N] [HasUniqueRoots M] [HasUniqueRoots N] :
   pow_left_injective n hn a b hab := by
     ext <;> apply pow_left_injective hn; exacts [congr(($hab).1), congr(($hab).2)]
 
-@[to_additive Prod.subNegMonoid]
+@[to_additive]
 instance [DivInvMonoid G] [DivInvMonoid H] : DivInvMonoid (G × H) where
   div_eq_mul_inv _ _ := by ext <;> exact div_eq_mul_inv ..
   zpow z a := ⟨ZPow.zpow z a.1, ZPow.zpow z a.2⟩
@@ -600,6 +600,29 @@ def prodUnique [Unique N] : M × N ≃* M :=
 
 end
 
+section curry
+
+variable {α β M : Type*} [Mul M]
+
+variable (α β M) in
+/-- `MulEquiv` version of `Equiv.curry`. -/
+@[to_additive /-- `AddEquiv` version of `Equiv.curry`. -/]
+protected def curry : (α × β → M) ≃* (α → β → M) where
+  toEquiv := .curry α β M
+  map_mul' _ _ := rfl
+
+@[to_additive (attr := simp)]
+lemma toEquiv_curry :
+    (MulEquiv.curry α β M : (α × β → M) ≃ (α → β → M)) = .curry α β M := rfl
+
+@[to_additive (attr := simp)]
+lemma curry_apply (x) : MulEquiv.curry α β M x = Function.curry x := rfl
+
+@[to_additive (attr := simp)]
+lemma curry_symm_apply (x) : (MulEquiv.curry α β M).symm x = Function.uncurry x := rfl
+
+end curry
+
 section
 
 variable [Monoid M] [Monoid N]
@@ -657,7 +680,6 @@ theorem embedProduct_injective (α : Type*) [Monoid α] : Function.Injective (em
 end Units
 
 /-! ### Multiplication and division as homomorphisms -/
-
 
 section BundledMulDiv
 

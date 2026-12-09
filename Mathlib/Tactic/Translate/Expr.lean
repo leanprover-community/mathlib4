@@ -6,10 +6,9 @@ Authors: Mario Carneiro, Yury Kudryashov, Floris van Doorn, Bryan Gin-ge Chen, J
 module
 
 public meta import Batteries.Lean.NameMapAttribute
-
+public import Mathlib.Tactic.Translate.GuessName
 public import Mathlib.Tactic.Translate.Reorder
 public import Mathlib.Tactic.Translate.UnfoldBoundary
-public import Mathlib.Tactic.Translate.GuessName
 
 /-!
 # Expression translation for the translation attribute.
@@ -213,6 +212,7 @@ partial def shouldTranslate (t : TranslateData) (e : Expr) :
 /--
 `applyReplacementFun e` replaces the expression `e` with its translation.
 It translates each identifier (inductive type, defined function etc) in an expression, unless
+
 * The identifier occurs in an application with `relevantArg` argument `arg`; and
 * `shouldTranslate arg` is false.
 

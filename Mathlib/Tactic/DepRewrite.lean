@@ -5,18 +5,18 @@ Authors: Aaron Liu, Wojciech Nawrocki
 -/
 module
 
-public meta import Lean.Elab.Tactic.Simp
+public meta import Lean.Elab.ConfigEval
+public meta import Lean.Elab.ConfigEval.Basic
 public meta import Lean.Elab.Tactic.Conv.Basic
 public meta import Lean.Elab.Tactic.Rewrite
-public import Lean.Elab.ConfigEval
-public meta import Lean.Elab.ConfigEval.Basic
+public meta import Lean.Elab.Tactic.Simp
 
-import Mathlib.Init
 meta import Lean.Elab.ConfigEval.DeriveEvalExpr
 meta import Lean.Elab.ConfigEval.DeriveEvalTerm
 meta import Lean.Elab.ConfigEval.MetaInstances
+import Mathlib.Init
 
-/-! ## Dependent rewrite tactic -/
+/-! # Dependent rewrite tactic -/
 
 public meta section
 
@@ -152,6 +152,7 @@ The `Nat` state tracks which occurrence of the pattern we are about to see, 1-in
 (so the initial value is `1`).
 
 The cache stores results of `visit` together with
+
 - the `Nat` state before the cached call; and
 - the difference in the state resulting from the call.
 

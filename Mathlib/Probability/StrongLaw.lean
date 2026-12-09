@@ -5,13 +5,13 @@ Authors: Sébastien Gouëzel
 -/
 module
 
-public import Mathlib.Probability.IdentDistrib
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Probability.IdentDistrib
 
-import Mathlib.Probability.Independence.Integrable
-import Mathlib.Analysis.SpecificLimits.FloorPow
-import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
+import Mathlib.Analysis.PSeries
+import Mathlib.Analysis.SpecificLimits.FloorPow
+import Mathlib.Probability.Independence.Integrable
 
 /-!
 # The strong law of large numbers
@@ -39,6 +39,7 @@ It suffices to prove the result for nonnegative `X`, as one can prove the genera
 splitting a general `X` into its positive part and negative part.
 Consider `Xₙ` a sequence of nonnegative integrable identically distributed pairwise independent
 random variables. Let `Yₙ` be the truncation of `Xₙ` up to `n`. We claim that
+
 * Almost surely, `Xₙ = Yₙ` for all but finitely many indices. Indeed, `∑ ℙ (Xₙ ≠ Yₙ)` is bounded by
   `1 + 𝔼[X]` (see `sum_prob_mem_Ioc_le` and `tsum_prob_mem_Ioi_lt_top`).
 * Let `c > 1`. Along the sequence `n = c ^ k`, then `(∑_{i=0}^{n-1} Yᵢ - 𝔼[Yᵢ])/n` converges almost
@@ -58,7 +59,6 @@ random variables. Let `Yₙ` be the truncation of `Xₙ` up to `n`. We claim tha
 
 @[expose] public section
 
-
 noncomputable section
 
 open MeasureTheory Filter Finset Asymptotics
@@ -72,7 +72,6 @@ open scoped Function -- required for scoped `on` notation
 namespace ProbabilityTheory
 
 /-! ### Prerequisites on truncations -/
-
 
 section Truncation
 
@@ -654,7 +653,7 @@ lemma strong_law_ae_simpleFunc_comp (X : ℕ → Ω → E) (h' : Measurable (X 0
     Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ • (∑ i ∈ range n, ψ (X i ω))) atTop (𝓝 μ[ψ ∘ (X 0)])) ?_ ?_ φ
   · intro c s hs
     simp only [SimpleFunc.const_zero, SimpleFunc.coe_piecewise, SimpleFunc.coe_const,
-      SimpleFunc.coe_zero, piecewise_eq_indicator, Function.comp_apply]
+      FunLike.coe_zero, piecewise_eq_indicator, Function.comp_apply]
     let F : E → ℝ := indicator s 1
     have F_meas : Measurable F := (measurable_indicator_const_iff 1).2 hs
     let Y : ℕ → Ω → ℝ := fun n ↦ F ∘ (X n)

@@ -5,8 +5,8 @@ Authors: Yury Kudryashov, Johannes Hölzl
 -/
 module
 
-public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Dynamics.FixedPoints.Defs
+public import Mathlib.Topology.Separation.Hausdorff
 
 /-!
 # Topological properties of fixed points
@@ -22,7 +22,6 @@ fixed points, iterates
 -/
 
 public section
-
 
 variable {α : Type*} [TopologicalSpace α] [T2Space α] {f : α → α}
 

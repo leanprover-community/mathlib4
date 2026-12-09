@@ -23,7 +23,6 @@ where M is a group, this category is a groupoid -- the *action groupoid*.
 
 @[expose] public section
 
-
 open MulAction SemidirectProduct
 
 namespace CategoryTheory
@@ -172,7 +171,6 @@ protected def cases {P : ∀ ⦃a b : ActionCategory G X⦄, (a ⟶ b) → Sort*
 
 variable {H : Type*} [Group H]
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Given `G` acting on `X`, a functor from the corresponding action groupoid to a group `H`
 can be curried to a group homomorphism `G →* (X → H) ⋊ G`. -/
 @[simps]

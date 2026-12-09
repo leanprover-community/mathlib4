@@ -8,7 +8,7 @@ module
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Exp
 public import Mathlib.NumberTheory.ModularForms.Basic
 public import Mathlib.NumberTheory.ModularForms.Identities
-public import Mathlib.RingTheory.PowerSeries.Basic
+public import Mathlib.RingTheory.PowerSeries.Order
 
 import Mathlib.Analysis.Complex.TaylorSeries
 import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
@@ -47,18 +47,16 @@ and bounded at infinity.
 
 ## See also
 
-* Lemmas relating q-expansion coefficents to Fourier series, such as
+* Lemmas relating q-expansion coefficients to Fourier series, such as
   `UpperHalfPlane.qExpansion_coeff_eq_exp_mul_fourierCoeffOn`, are placed in `Bounds.lean`, since
   the present file does not import Fourier theory.
-
 -/
 
-assert_not_exists fourierCoeffOn -- guard against import creep
+assert_not_exists AddCircle.fourierCoeffOn -- guard against import creep
 
 @[expose] public noncomputable section
 
-open ModularForm Complex Filter Function Matrix.SpecialLinearGroup Metric Set
-open UpperHalfPlane hiding I
+open ModularForm Complex Filter Function Matrix.SpecialLinearGroup Metric Set UpperHalfPlane
 
 open scoped Real MatrixGroups CongruenceSubgroup Topology Manifold
 
@@ -144,11 +142,6 @@ end SlashInvariantFormClass
 open SlashInvariantFormClass
 
 namespace ModularFormClass
-
-@[deprecated ModularFormClass.bdd_at_infty +typeChanged (since := "2026-04-19")]
-theorem bounded_at_infty_comp_ofComplex [ModularFormClass F Γ k] (hi : IsCusp OnePoint.infty Γ) :
-    BoundedAtFilter I∞ (f ∘ ofComplex) :=
-  (OnePoint.isBoundedAt_infty_iff.mp (bdd_at_cusps f hi)).comp_tendsto tendsto_comap_im_ofComplex
 
 protected theorem differentiableAt_cuspFunction [ModularFormClass F Γ k]
     (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods) {q : ℂ} (hq : ‖q‖ < 1) :
@@ -237,7 +230,7 @@ private lemma hasSum_cuspFunction_of_hasSum_punctured {f : ℍ → ℂ} (hh : 0 
     (hq1 : q ≠ 0) : HasSum (fun m ↦ c m • q ^ m) (cuspFunction h f q) := by
   have h1 := Periodic.im_invQParam_pos_of_norm_lt_one hh hq hq1
   let τ : ℍ := ⟨Periodic.invQParam h q, h1⟩
-  have h2 := (Periodic.cuspFunction_eq_of_nonzero h (f ∘ ofComplex) hq1)
+  have h2 := (Periodic.cuspFunction_eq_of_ne_zero h (f ∘ ofComplex) hq1)
   have : cuspFunction h f q = f τ := by simpa [UpperHalfPlane.ofComplex_apply_of_im_pos h1]
     using! h2
   grind [hf τ, Periodic.qParam_right_inv]
@@ -346,11 +339,10 @@ lemma qExpansion_coeff_eq_intervalIntegral {f : ℍ → ℂ} (hh : 0 < h)
     have := I_sq
     grind
   -- now just complex exponential arithmetic to finish
-  simp_rw [deriv_circleMap, this, show ↑I = Complex.I by rfl, show u + t * Complex.I = τ by rfl,
-    show ⟨↑τ, τ.2⟩ = τ by rfl, eq_cuspFunction _ hh.ne' hfper, smul_eq_mul, pow_succ]
-  field_simp [(show 𝕢 h τ ≠ 0 from Complex.exp_ne_zero _), Real.pi_ne_zero, NeZero.ne]
+  simp_rw [deriv_circleMap, this, show u + t * I = τ by rfl,
+    show ⟨↑τ, τ.coe_im_pos⟩ = τ by rfl, eq_cuspFunction _ hh.ne' hfper, smul_eq_mul, pow_succ]
   push_cast
-  ring
+  field_simp [(show 𝕢 h τ ≠ 0 from Complex.exp_ne_zero _), Real.pi_ne_zero, NeZero.ne]
 
 theorem exp_decay_sub_atImInfty {f : ℍ → ℂ} (hh : 0 < h)
     (hfper : Periodic (f ∘ ofComplex) h) (hfhol : MDiff f) (hfbdd : IsBoundedAtImInfty f) :
@@ -556,10 +548,19 @@ lemma qExpansion_one (h) : qExpansion h (1 : ℍ → ℂ) = 1 := by
     ext q
     rcases eq_or_ne q 0 with rfl | hq
     · simpa [cuspFunction, Periodic.cuspFunction] using! tendsto_const_nhds.limUnder_eq
-    · simp [cuspFunction, Periodic.cuspFunction_eq_of_nonzero h _ hq]
+    · simp [cuspFunction, Periodic.cuspFunction_eq_of_ne_zero h _ hq]
   have h2 : iteratedDeriv m (1 : ℂ → ℂ) 0 = if m = 0 then 1 else 0 := by
     simpa [ite_apply] using! iteratedDeriv_const
   simp +contextual [qExpansion_coeff, h1, h2]
+
+theorem analyticOrderAt_eq_qExpansion_order {f : ℍ → ℂ} (hh : 0 < h)
+    (hfper : Periodic (f ∘ ofComplex) h) (hfhol : MDiff f) (hfbdd : IsBoundedAtImInfty f) :
+    analyticOrderAt (cuspFunction h f) 0 = (qExpansion h f).order := by
+  -- Both orders are characterized by the vanishing of all coefficients below `n`.
+  refine ENat.eq_of_forall_natCast_le_iff fun n ↦ ?_
+  rw [natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero
+    (analyticAt_cuspFunction_zero hh hfper hfhol hfbdd), PowerSeries.nat_le_order_iff]
+  simp [qExpansion_coeff, Nat.factorial_ne_zero]
 
 end UpperHalfPlane
 
@@ -693,7 +694,8 @@ lemma qExpansionRingHom_apply [Γ.HasDetPlusMinusOne] (hh : 0 < h)
 
 open scoped DirectSum in
 /-- The qExpansion map as a `ℂ`-algebra map from the graded ring of modular forms to power series
-over `ℂ`. -/
+over `ℂ`. This requires `Γ.HasDetOne` so that `ModularForm Γ k` carries a
+`ℂ`-module structure. Compare `ModularForm.const` with `ModularForm.constℝ`. -/
 def qExpansionAlgHom (h) [Γ.HasDetOne] (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods) :
     (⨁ k, ModularForm Γ k) →ₐ[ℂ] PowerSeries ℂ :=
   DirectSum.toAlgebra ℂ _
@@ -737,34 +739,6 @@ lemma hasSum_qExpansion (hh : 0 < h) {k : ℤ} [ModularFormClass F Γ k]
 
 end ModularForm
 
-namespace ModularFormClass
-
-@[deprecated (since := "2026-05-05")]
-protected alias cuspFunction_smul := ModularForm.cuspFunction_smul
-
-@[deprecated (since := "2026-05-05")]
-protected alias cuspFunction_neg := ModularForm.cuspFunction_neg
-
-@[deprecated (since := "2026-05-05")]
-protected alias cuspFunction_add := ModularForm.cuspFunction_add
-
-@[deprecated (since := "2026-05-05")]
-protected alias cuspFunction_sub := ModularForm.cuspFunction_sub
-
-@[deprecated (since := "2026-05-05")]
-protected alias qExpansion_smul := ModularForm.qExpansion_smul
-
-@[deprecated (since := "2026-05-05")]
-protected alias qExpansion_neg := ModularForm.qExpansion_neg
-
-@[deprecated (since := "2026-05-05")]
-protected alias qExpansion_add := ModularForm.qExpansion_add
-
-@[deprecated (since := "2026-05-05")]
-protected alias qExpansion_sub := ModularForm.qExpansion_sub
-
-end ModularFormClass
-
 end ring
 
 section uniqueness
@@ -782,13 +756,41 @@ lemma hasFPowerSeries_cuspFunction {c : ℕ → ℂ} (hh : 0 < h)
       using hfanalytic.hasFPowerSeriesAt
   simpa [h1.eq_formalMultilinearSeries h2] using hasFPowerSeriesOnBall_cuspFunction hh hfanalytic hf
 
-lemma qExpansion_coeff_unique {c : ℕ → ℂ} (hh : 0 < h)
+lemma qExpansion_coeff_unique {f : ℍ → ℂ} {c : ℕ → ℂ} (hh : 0 < h)
     (hfanalytic : AnalyticAt ℂ (cuspFunction h f) 0)
     (hf : ∀ τ : ℍ, HasSum (fun m ↦ c m • 𝕢 h τ ^ m) (f τ)) (m : ℕ) :
     c m = (qExpansion h f).coeff m := by
   have h1 := (hasFPowerSeriesOnBall_cuspFunction hh hfanalytic hf).hasFPowerSeriesAt
-  have h2 := (hasFPowerSeries_cuspFunction f hh hfanalytic hf).hasFPowerSeriesAt
-  simpa using congr(FormalMultilinearSeries.coeff $(h1.eq_formalMultilinearSeries h2) m)
+  simpa [qExpansion_coeff, div_eq_mul_inv, mul_comm] using
+    congr(FormalMultilinearSeries.coeff
+      $(h1.eq_formalMultilinearSeries hfanalytic.hasFPowerSeriesAt) m)
+
+/-- Translating `f` by a real `t` multiplies the `n`th `q`-expansion coefficient by
+`𝕢 h (n * t)`. -/
+lemma qExpansion_coeff_comp_vadd {f : ℍ → ℂ} (hh : 0 < h)
+    (hfper : Periodic (f ∘ ofComplex) h) (hfhol : MDiff f) (hfbdd : IsBoundedAtImInfty f)
+    (t : ℝ) (n : ℕ) :
+    (qExpansion h (fun τ ↦ f (t +ᵥ τ))).coeff n = 𝕢 h (n * t) * (qExpansion h f).coeff n := by
+  -- First show that the nice properties of `f` (periodic, differentiable, bounded) pass to
+  -- the function `fun τ ↦ f (t +ᵥ τ)`.
+  have hgper : Periodic ((fun τ ↦ f (t +ᵥ τ)) ∘ ofComplex) h := by
+    refine periodic_comp_ofComplex fun z ↦ ?_
+    simpa [vadd_comm t, add_comm _ (h : ℂ), ← coe_vadd, ofComplex_apply] using hfper (↑(t +ᵥ z) : ℂ)
+  have hghol : MDiff fun τ : ℍ ↦ f (t +ᵥ τ) := by
+    simpa only [upperRightHom_smul, comp_def] using hfhol.comp
+      (mdifferentiable_smul (g := Matrix.GeneralLinearGroup.upperRightHom t) (by simp))
+  have hgbdd :  IsBoundedAtImInfty fun τ ↦ f (t +ᵥ τ) := by
+    obtain ⟨M, A, hMA⟩ := isBoundedAtImInfty_iff.mp hfbdd
+    exact isBoundedAtImInfty_iff.mpr ⟨M, A, fun z hz ↦ hMA (t +ᵥ z) (by simpa using hz)⟩
+  -- Now use uniqueness of q-expansions to reduce to showing that `q`-expansion with
+  -- the RHS coefficients sums to `f (t +ᵥ τ)`, at an arbitrary `τ : ℍ`.
+  refine (qExpansion_coeff_unique (c := fun m ↦ 𝕢 h (m * t) * (qExpansion h f).coeff m)
+    hh (analyticAt_cuspFunction_zero hh hgper hghol hgbdd) (fun τ ↦ ?_) _).symm
+  -- Use convergence of `q`-expansion of `f` to `f`, specialized at `t +ᵥ τ`.
+  refine (hasSum_qExpansion hh hfper hfhol hfbdd (t +ᵥ τ)).congr_fun fun m ↦ ?_
+  simp only [smul_eq_mul, Periodic.qParam, coe_vadd, ← exp_natCast_mul]
+  rw [mul_comm (cexp _) _, mul_assoc, ← exp_add]
+  grind
 
 end UpperHalfPlane
 
@@ -796,4 +798,48 @@ protected lemma ModularFormClass.qExpansion_coeff_unique {c : ℕ → ℂ} (hh :
     (hΓ : h ∈ Γ.strictPeriods) {f : F} [ModularFormClass F Γ k]
     (hf : ∀ τ : ℍ, HasSum (fun m ↦ c m • 𝕢 h τ ^ m) (f τ)) (m : ℕ) :
     c m = (qExpansion h f).coeff m :=
-  qExpansion_coeff_unique f hh (ModularFormClass.analyticAt_cuspFunction_zero f hh hΓ) hf m
+  qExpansion_coeff_unique hh (ModularFormClass.analyticAt_cuspFunction_zero f hh hΓ) hf m
+
+namespace ModularForm
+
+lemma qExpansion_coeff_comp_vadd (h t : ℝ) (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods)
+    [Γ.IsArithmetic] (f : ModularForm Γ k) (n : ℕ) :
+    (qExpansion h (fun τ ↦ f (t +ᵥ τ))).coeff n = 𝕢 h (n * t) * (qExpansion h f).coeff n :=
+  UpperHalfPlane.qExpansion_coeff_comp_vadd hh
+    (SlashInvariantFormClass.periodic_comp_ofComplex f hΓ) (ModularFormClass.holo f)
+    (ModularFormClass.bdd_at_infty f) t n
+
+/-- At an irregular cusp, the `q`-expansion is supported in degrees of the same parity as the
+weight. -/
+lemma qExpansion_coeff_eq_zero_of_not_isRegularAtInfty [Γ.IsArithmetic] [Γ.HasDetOne]
+    (f : ModularForm Γ k) (hirr : ¬Γ.IsRegularAtInfty) {n : ℕ} (hn : Odd (k + n)) :
+    (qExpansion Γ.strictWidthInfty f).coeff n = 0 := by
+  -- It suffices to show that the coefficient equals its negative.
+  rw [← CharZero.eq_neg_self_iff, ← neg_one_mul]
+  calc
+    -- At an irregular cusp, translating by `Γ.widthInfty` multiplies `f` by `(-1) ^ k`.
+    (qExpansion Γ.strictWidthInfty f).coeff n = (qExpansion Γ.strictWidthInfty
+          (fun τ ↦ ((-1 : ℂ) ^ k • f) (Γ.widthInfty +ᵥ τ))).coeff n := by
+      congr 2 with τ
+      simp only [smul_apply, smul_eq_mul]
+      rw [← τ.upperRightHom_smul, ← τ.neg_smul, SlashInvariantForm.slash_action_eqn' _ ?h]
+      case h => exact Γ.widthInfty_mem_periods.resolve_left (hirr ∘ Γ.isRegularAtInfty_iff.mpr)
+      simp [← mul_assoc, ← mul_zpow]
+    -- Compare coefficients using the formula for real translation.
+    _ = 𝕢 Γ.strictWidthInfty (n * Γ.widthInfty) *
+        (qExpansion Γ.strictWidthInfty ((-1 : ℂ) ^ k • f)).coeff n :=
+      qExpansion_coeff_comp_vadd _ _ Γ.strictWidthInfty_pos Γ.strictWidthInfty_mem_strictPeriods _ n
+    _ = (𝕢 Γ.strictWidthInfty (n * Γ.widthInfty) * (-1 : ℂ) ^ k) *
+        (qExpansion Γ.strictWidthInfty f).coeff n := by
+      simp [ModularForm.qExpansion_smul Γ.strictWidthInfty_pos Γ.strictWidthInfty_mem_strictPeriods,
+        mul_assoc]
+    -- The `(-1) ^ n` from the q-expansion translation and `(-1) ^ k` from the weight give `-1`.
+    _ = -1 * (qExpansion Γ.strictWidthInfty f).coeff n := by
+      congr 1
+      simp only [Γ.strictWidthInfty_of_not_isRegularAtInfty hirr, Periodic.qParam,
+        ofReal_mul, ofReal_ofNat]
+      field_simp [Γ.widthInfty_pos.ne']
+      rw [exp_mul_natCast, exp_pi_mul_I]
+      simpa [zpow_add₀, mul_comm] using hn.neg_one_zpow (α := ℂ)
+
+end ModularForm

@@ -47,6 +47,7 @@ is ordered by divisibility.
 
 To ensure that the adjunction (`Nat.pow_dvd_iff_dvd_floorRoot`) holds in as many cases as possible,
 we special-case the following values:
+
 * `floorRoot 0 a = 0`
 * `floorRoot n 0 = 0`
 -/
@@ -106,6 +107,7 @@ is ordered by divisibility.
 
 To ensure that the adjunction (`Nat.dvd_pow_iff_ceilRoot_dvd`) holds in as many cases as possible,
 we special-case the following values:
+
 * `ceilRoot 0 a = 0` (this one is not strictly necessary)
 * `ceilRoot n 0 = 0`
 -/
@@ -140,7 +142,7 @@ lemma ceilRoot_ne_zero : ceilRoot n a ≠ 0 ↔ n ≠ 0 ∧ a ≠ 0 := by
   rw [ceilRoot_def]
   split_ifs with h
   · obtain rfl | rfl := h <;> simp
-  refine prod_pow_factorization_eq_self fun p hp ↦ ?_
+  refine factorization_prod_pow_eq_self fun p hp ↦ ?_
   have : p.Prime ∧ p ∣ a ∧ ¬a = 0 := by simpa using support_ceilDiv_subset hp
   exact this.1
 

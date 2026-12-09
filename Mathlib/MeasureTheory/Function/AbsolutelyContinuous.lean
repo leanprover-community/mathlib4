@@ -6,9 +6,9 @@ Authors: Yizheng Zhu
 module
 
 public import Mathlib.Analysis.BoundedVariation
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Order.SuccPred.IntervalSucc
 
 /-!
@@ -28,6 +28,7 @@ and `AbsolutelyContinuousOnInterval.disjWithin` and prove its equivalence with t
 definition in `absolutelyContinuousOnInterval_iff`.
 
 We use the filter version to prove that absolutely continuous functions are closed under
+
 * addition - `AbsolutelyContinuousOnInterval.add`;
 * negation - `AbsolutelyContinuousOnInterval.neg`;
 * subtraction - `AbsolutelyContinuousOnInterval.sub`;
@@ -40,12 +41,14 @@ and that absolutely continuous implies uniformly continuous in
 `AbsolutelyContinuousOnInterval.uniformContinuousOn`.
 
 We use the `ε`-`δ` definition to prove that
+
 * Lipschitz continuous functions are absolutely continuous -
   `LipschitzOnWith.absolutelyContinuousOnInterval`;
 * absolutely continuous functions have bounded variation -
   `AbsolutelyContinuousOnInterval.boundedVariationOn`.
 
 We conclude that
+
 * absolutely continuous functions are a.e. differentiable -
   `AbsolutelyContinuousOnInterval.ae_differentiableAt`;
 * if `f` is integrable on `uIcc a b`, then for any `c` in `uIcc a b`, `fun x ↦ ∫ v in c..x, f v`
@@ -53,6 +56,7 @@ We conclude that
   `IntervalIntegrable.absolutelyContinuousOnInterval_intervalIntegral`.
 
 ## Tags
+
 absolutely continuous
 -/
 
@@ -474,7 +478,7 @@ theorem _root_.IntervalIntegrable.absolutelyContinuousOnInterval_intervalIntegra
   filter_upwards [this] with (n, I) hnI
   obtain ⟨hnI1, hnI2⟩ := mem_ofPred_eq ▸ hnI
   simp only
-  rw [← integral_norm_eq_lintegral_enorm (h.aestronglyMeasurable_restrict_uIoc.restrict),
+  rw [← integral_norm_eq_lintegral_eNorm (h.aestronglyMeasurable_restrict_uIoc.restrict),
       integral_biUnion_finset _ (by simp +contextual [uIoc]) hnI2]
   · refine Finset.sum_le_sum (fun i hi ↦ ?_)
     rw [Real.dist_eq,

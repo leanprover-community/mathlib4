@@ -44,6 +44,7 @@ abbrev mathlibLeanOptions := #[
     ⟨`autoImplicit, false⟩,
     ⟨`maxSynthPendingDepth, .ofNat 3⟩,
     ⟨`weak.linter.unreachableTactic, false⟩, -- superseded by the unused tactic linter
+    ⟨`weak.linter.unnecessarySeqFocus, false⟩, -- superseded by the unused tactic linter
   ] ++ -- options that are used in `lake build`
     mathlibOnlyLinters.map fun s ↦ { s with name := `weak ++ s.name }
 
@@ -81,10 +82,13 @@ lean_lib Mathlib where
   -- Enforce Mathlib's default linters and style options.
   leanOptions := mathlibLeanOptions
 
--- NB. When adding further libraries, check if they should be excluded from `getLeanLibs` in
--- `scripts/mk_all.lean`.
+-- NB. When adding further libraries, check if they should be excluded from Mathlib's `mk_all`
+-- config in `scripts/mk_all.lean`.
 lean_lib Cache where
   globs := #[`Cache.+]
+  -- The `Cache` modules do not use the module system, but they import each other and thus
+  -- the `requiresModuleSystem` package option set above.
+  allowNonModules := true
 
 lean_lib MathlibTest where
   globs := #[`MathlibTest.+]
@@ -131,6 +135,11 @@ lean_exe autolabel where
 /-- `lake exe cache get` retrieves precompiled `.olean` files from a central server. -/
 lean_exe cache where
   root := `Cache.Main
+  -- Service lookup loads the workspace, which can evaluate Lean lakefiles.
+  supportInterpreter := true
+  -- As for `lean_lib Cache`: the root does not use the module system either, and the
+  -- executable's configuration does not inherit the library's.
+  allowNonModules := true
 
 /-- `lake exe cache-test` runs the cache tool's unit tests (container URL
 construction, per-repo trust-ordered allowlist, `--cache-from` parsing).
@@ -145,12 +154,8 @@ lean_exe «check-yaml» where
 
 /-- `lake exe mk_all` constructs the files containing all imports for a project. -/
 lean_exe mk_all where
-  -- TODO: modulise this script, so remove the need for this option
-  allowNonModules := true
   srcDir := "scripts"
   supportInterpreter := true
-  -- Executables which import `Lake` must set `-lLake`.
-  weakLinkArgs := #["-lLake"]
 
 /-- `lake exe lint-style` runs text-based style linters. -/
 lean_exe «lint-style» where
@@ -158,15 +163,11 @@ lean_exe «lint-style» where
   supportInterpreter := true
   -- TODO: modulise this script, so remove the need for this option
   allowNonModules := true
-  -- Executables which import `Lake` must set `-lLake`.
-  weakLinkArgs := #["-lLake"]
 
 /-- `lake exe check-title-labels` checks if a PR title obeys some basic formatting requirements.
 Currently, these checks are quite lenient, but could be made stricter in the future. -/
-lean_exe «check_title_labels» where
+lean_exe «check-title-labels» where
   srcDir := "scripts"
-  -- TODO: modulise this script, so remove the need for this option
-  allowNonModules := true
 
 /-- `lake exe nightly-testing-checklist` reports nightly-testing branch status. -/
 lean_exe «nightly-testing-checklist» where
@@ -178,6 +179,12 @@ lean_exe mathlib_test_executable where
 /-!
 ## Other configuration
 -/
+
+/-- Lake's cache that mathlib CI publishes. `lake exe cache get --lake-cache` resolves this
+service and names it in the mappings, so `lake build` uses the same artifact endpoint. -/
+cache_service «mathlib-lakecache» :=
+  CacheService.downloadService "https://lakecache.mathlib.org/artifacts"
+    "https://lakecache.mathlib.org/revisions"
 
 /--
 When a package depending on Mathlib updates its dependencies,

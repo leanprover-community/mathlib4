@@ -5,12 +5,16 @@ Authors: Kyle Miller
 -/
 module
 
-public meta import Lean.Meta.Transform
 public meta import Lean.Elab.Deriving.Util  -- shake: keep (???)
+public meta import Lean.Meta.Transform
 
-import Mathlib.Logic.Encodable.Basic
+meta import Aesop.BuiltinRules
 import Mathlib.Data.Nat.Pairing
-import Aesop.BuiltinRules
+import Mathlib.Logic.Encodable.Basic
+
+set_option doc.verso true
+set_option doc.verso.module false
+set_option doc.verso.suggestions false
 
 /-!
 # `Encodable` deriving handler

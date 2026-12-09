@@ -6,9 +6,9 @@ Authors: Jireh Loreaux
 module
 
 public import Mathlib.RingTheory.Finiteness.Defs
+public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 public import Mathlib.Topology.Bornology.Constructions
 public import Mathlib.Topology.UniformSpace.Equiv
-public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
 import Mathlib.Topology.Algebra.IsUniformGroup.Constructions
 
@@ -186,7 +186,6 @@ variable {A E}
 instance [u : UniformSpace E] : UniformSpace C⋆ᵐᵒᵈ(A, E) := u.comap <| equiv A E
 
 instance [Bornology E] : Bornology C⋆ᵐᵒᵈ(A, E) := Bornology.induced <| equiv A E
-
 
 /-- `WithCStarModule.equiv` as a uniform equivalence between `C⋆ᵐᵒᵈ(A, E)` and `E`. -/
 def uniformEquiv [UniformSpace E] : C⋆ᵐᵒᵈ(A, E) ≃ᵤ E :=
