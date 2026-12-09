@@ -868,7 +868,8 @@ def readLocationsFrom (repo : String) (containerBases : List (Option Container Ã
   containerBases.flatMap fun (c, base) =>
     let location scope? := match c with
       | some c => c.location base repo scope?
-      | none => Location.ofEndpoint base "MATHLIB_CACHE_GET_URL" repo scope?
+      -- The read endpoint is flat for every repo.
+      | none => Location.ofEndpoint base "MATHLIB_CACHE_GET_URL" MATHLIBREPO none
     if unsafeScopes.isEmpty then
       [location (if c == some Container.forks then scope? <|> headScope? else scope?)]
     else if c == some Container.forks then
