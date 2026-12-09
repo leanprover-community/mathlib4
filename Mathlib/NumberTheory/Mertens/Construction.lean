@@ -6,19 +6,19 @@ Yan Yablonovskiy, Yi Yuan
 -/
 module
 
-public import Mathlib.NumberTheory.Mertens.Weight
 public import Mathlib.NumberTheory.Chebyshev
 public import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
 public import Mathlib.NumberTheory.LSeries.PrimesInAP
+public import Mathlib.NumberTheory.Mertens.Weight
 
 import Mathlib.Algebra.Order.Field.GeomSum
 import Mathlib.Algebra.Order.Floor.Semifield
 import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SpecialFunctions.Log.InvLog
 import Mathlib.Analysis.SpecialFunctions.Log.Sum
-import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.NumberTheory.Harmonic.GammaDeriv
 import Mathlib.NumberTheory.Harmonic.ZetaAsymp
 import Mathlib.NumberTheory.SumPrimeReciprocals
@@ -247,7 +247,7 @@ theorem sum_vonMangoldt_le_sum_prime_add_E₁ {x : ℝ} (hx : 1 ≤ x) :
 /-- The von Mangoldt weight `f : ℕ → ℝ := fun n ↦ Λ n / n`. -/
 @[reducible]
 noncomputable def Weight.vonMangoldt : Weight := {
-  f := vonMangoldtFun
+  toFun := vonMangoldtFun
   map_zero' := by simp [vonMangoldtFun]
   map_one' := by simp [vonMangoldtFun]
   lowerBound := -2
@@ -278,7 +278,7 @@ Euler--Mascheroni constant. -/
 @[simp]
 lemma Weight.vonMangoldt_M_eq : vonMangoldt.M = eulerMascheroniConstant := by
   rw [← sub_eq_zero]
-  apply tendsto_nhds_unique vonMangoldt.sum_div_log_mul_pow_add_tendsto
+  apply tendsto_nhds_unique vonMangoldt.sum_inv_log_mul_mul_pow_add_tendsto
   have := log_riemannZeta_add_log_sub_isLittleO_ofReal
   rw [isLittleO_one_iff] at this
   refine tendsto_nhdsWithin_congr (fun s hs ↦ ?_) this
@@ -293,7 +293,7 @@ lemma Weight.vonMangoldt_M_eq : vonMangoldt.M = eulerMascheroniConstant := by
 /-- The prime weight `f : ℕ → ℝ := fun n ↦ 1 / n` if `n` is prime and `0` otherwise. -/
 @[reducible]
 noncomputable def Weight.prime : Weight := {
-  f := primeFun
+  toFun := primeFun
   map_zero' := by simp [primeFun]
   map_one' := by simp [primeFun]
   lowerBound := -3
@@ -351,7 +351,7 @@ lemma tsum_inv_mul_pow_le {s : ℝ} (hs : 1 ≤ s) (p : Primes) :
 theorem Weight.prime_M_eq : prime.M = eulerMascheroniConstant
   + ∑' p : Primes, (log (1 - 1 / p) + 1 / p) := by
   rw [← sub_eq_iff_eq_add']
-  apply tendsto_nhds_unique prime.sum_div_log_mul_pow_add_tendsto
+  apply tendsto_nhds_unique prime.sum_inv_log_mul_mul_pow_add_tendsto
   have h := log_riemannZeta_add_log_sub_isLittleO_ofReal
   rw [isLittleO_one_iff] at h
   suffices Tendsto (fun s : ℝ ↦ ∑' (p : Primes) (k : ℕ), 1 / ((k + 2) * (p : ℝ) ^ ((k + 2) * s)))
