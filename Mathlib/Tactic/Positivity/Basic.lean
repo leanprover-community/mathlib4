@@ -385,6 +385,36 @@ such that there is a local hypothesis `b < a`, `b ≤ a`, `a ≠ b` or `b ≠ a`
           | _ => return .none
     return result
 
+/-- The `positivity` extension which identifies expressions of the form `a - b` with truncated
+subtraction, as in `ℕ`, such that there is a local hypothesis `b < a`. -/
+@[positivity _ - _] def evalTSub : PositivityExt where eval {u α} _zα pα? e :=
+  match pα? with | none => pure .none | some pα => do
+  let .app (.app (f : Q($α → $α → $α)) (a : Q($α))) (b : Q($α)) ← whnf e | throwError "not -"
+  let _e_eq : $e =Q $f $a $b := ⟨⟩
+  -- In a group, `evalSub` applies instead.
+  if (← trySynthInstance q(AddGroup $α)) matches .some _ then failure
+  let _a ← synthInstanceQ q(AddCommMonoid $α)
+  let _a ← synthInstanceQ q(CanonicallyOrderedAdd $α)
+  let _a ← synthInstanceQ q(Sub $α)
+  let _a ← synthInstanceQ q(OrderedSub $α)
+  assumeInstancesCommute
+  let ⟨_f_eq⟩ ← withNewMCtxDepth <| assertDefEqQ q($f) q(HSub.hSub)
+  let mut result := .none
+  for decl in ← getLCtx do
+    unless decl.isImplementationDetail do
+      have e' : Q(Prop) := decl.type
+      have p : Q($e') := .fvar decl.fvarId
+      result ← orElse result do
+        match e' with
+        | ~q(@LT.lt.{u} $β $lt $lo $hi) =>
+          let .defEq (_ : $α =Q $β) ← isDefEqQ α β | return .none
+          let .defEq _ ← withImplicit <| isDefEqQ q($lt) q(($pα).toLT) | return .none
+          let .defEq (_ : $a =Q $hi) ← isDefEqQ a hi | return .none
+          let .defEq (_ : $b =Q $lo) ← isDefEqQ b lo | return .none
+          return .positive q(tsub_pos_of_lt $p)
+        | _ => return .none
+  return result
+
 /-- The `positivity` extension which identifies expressions of the form `a * b`,
 such that `positivity` successfully recognises both `a` and `b`. -/
 @[positivity _ * _] def evalMul : PositivityExt where eval {u α} zα pα? e := do
@@ -969,14 +999,6 @@ meta def evalMap : PositivityExt where eval {_ β} _ pβ? e :=
     | throwError "not ↑f · where f is of NonnegHomClass"
   let pa ← mkAppOptM ``apply_nonneg #[none, none, β, none, none, none, none, f, a]
   pure (.nonnegative pa)
-
-/-! ### Lemmas reducing other goals to `positivity` goals -/
-
-attribute [positivity_reduce] Nat.one_le_iff_ne_zero
-
-theorem int_one_le_of_pos {a : ℤ} (ha : 0 < a) : 1 ≤ a := Int.add_one_le_iff.2 ha
-
-attribute [positivity_reduce] int_one_le_of_pos
 
 end Positivity
 

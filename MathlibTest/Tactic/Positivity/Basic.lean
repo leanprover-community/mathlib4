@@ -308,18 +308,38 @@ example {a : ℤ} : a < 0 := by positivity
 
 end Negative
 
-/- ## Reducing other goals to `positivity` goals with `@[positivity_reduce]` -/
+
+/- ## `1 ≤ x` in types where it is equivalent to `0 < x` -/
 
 example {n : ℕ} (hn : n ≠ 0) : 1 ≤ n := by positivity
 example {n m : ℕ} (hn : n ≠ 0) : 1 ≤ n * (m + 1) := by positivity
 example {n m : ℕ} : 1 ≤ n ! * 2 ^ m := by positivity
 example {n m : ℤ} (hn : n ≠ 0) : 1 ≤ n ^ 2 + m ^ 2 := by positivity
 example {n : ℤ} (hn : n < 0) : 1 ≤ -n := by positivity
+example {n : ℕ∞} (hn : n ≠ 0) : 1 ≤ n := by positivity
 
-/-- error: failed to prove nonzeroness, but it would be possible to prove nonnegativity if
+/-- error: failed to prove strict positivity, but it would be possible to prove nonnegativity if
 desired -/
 #guard_msgs in
 example {n : ℕ} : 1 ≤ n := by positivity
+
+/-- error: not a positivity goal: `1 ≤ x` is not known to be equivalent to `0 < x` -/
+#guard_msgs in
+example {x : ℚ} (hx : 1 ≤ x) : 1 ≤ x := by positivity
+
+/- ## Nonnegativity from `IsBotZeroClass` -/
+
+example (c : Cardinal) : 0 ≤ c := by positivity
+example (o : Ordinal) : 0 ≤ o := by positivity
+example (x : WithZero (Multiplicative ℤ)) : 0 ≤ x := by positivity
+
+/- ## Truncated subtraction -/
+
+example {a b : ℕ} (h : a < b) : 0 < b - a := by positivity
+example {a b : ℕ} (h : a < b) : b - a ≠ 0 := by positivity
+example {a b : ℕ} (h : b > a) : 1 ≤ b - a := by positivity
+example {a b : ℝ≥0} (h : a < b) : 0 < b - a := by positivity
+example {a b c : ℕ} (h : a < b) (hc : 0 < c) : 0 < (b - a) * c := by positivity
 
 example {a b : ℚ} (ha : a ≤ b) : 0 ≤ b - a := by positivity
 example {a b : ℚ} (ha : a ≠ b) : 0 ≠ b - a := by positivity

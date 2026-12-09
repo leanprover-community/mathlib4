@@ -56,16 +56,6 @@ Example:
 -/
 syntax (name := positivity) "positivity " term,+ : attr
 
-/-- A lemma tagged `@[positivity_reduce]` lets the `positivity` tactic prove goals that are not of
-the form `0 ≤ e`, `0 < e`, `e ≠ 0`, `e ≤ 0` or `e < 0`, by reducing them to such goals.
-
-The lemma should be either an `↔` whose right-hand side is a `positivity` goal, such as
-`1 ≤ n ↔ 0 < n`, or an implication whose hypotheses are `positivity` goals. When `positivity` fails
-to prove a goal directly, it tries to apply each `@[positivity_reduce]` lemma whose left-hand side
-(for an `↔`) or conclusion (for an implication) matches the goal, and to prove the new goals with
-`positivity`. -/
-syntax (name := positivity_reduce) "positivity_reduce" : attr
-
 lemma ne_of_ne_of_eq' {α : Sort*} {a c b : α} (hab : (a : α) ≠ c) (hbc : a = b) : b ≠ c := hbc ▸ hab
 
 namespace Mathlib.Meta.Positivity
@@ -620,13 +610,11 @@ def normNumNonzero {pα?} (e : Q($α)) : MetaM (Strictness zα e pα?) := catchN
     haveI' w : decide (Int.negOfNat $n < 0) =Q true := ⟨⟩
     pure (.nonzero q(nz_of_isRat $p $w))
 
-/-- Attempts to prove that `e ≥ 0` using `zero_le` in a `CanonicallyOrderedAdd` monoid. -/
+/-- Attempts to prove that `e ≥ 0` because `0` is the bottom element, e.g. in `ℕ` or in a
+`CanonicallyOrderedAdd` monoid. -/
 def positivityCanon (pα : Q(PartialOrder $α)) (e : Q($α)) : MetaM (Strictness zα e (some pα)) := do
-  let _add ← synthInstanceQ q(AddMonoid $α)
-  let _le ← synthInstanceQ q(PartialOrder $α)
-  let _i ← synthInstanceQ q(CanonicallyOrderedAdd $α)
-  assumeInstancesCommute
-  pure (.nonnegative q(zero_le (a := $e)))
+  let _i ← synthInstanceQ q(IsBotZeroClass $α)
+  pure (.nonnegative q(IsBotZeroClass.isBot_zero $e))
 
 /-- A variation on `assumption` when the hypothesis is `lo ≤ e` where `lo` is a numeral. -/
 def compareHypLE (pα : Q(PartialOrder $α)) (lo e : Q($α)) (p₂ : Q($lo ≤ $e))
@@ -938,7 +926,19 @@ def solve (t : Q(Prop)) : MetaM Expr := do
   match t with
   | ~q(@LE.le $α $_a $lhs $rhs) =>
     let _zα ← synthInstanceQ q(Zero $α)
-    if ← isDefEq lhs q((0 : $α)) then rest α lhs rhs .le else rest α rhs lhs .nonpos
+    if ← isDefEq lhs q((0 : $α)) then return ← rest α lhs rhs .le
+    if ← isDefEq rhs q((0 : $α)) then return ← rest α rhs lhs .nonpos
+    -- `1 ≤ x` is equivalent to `0 < x` in a type such as `ℕ` or `ℤ`. `Order.one_le_iff_pos` is not
+    -- imported here, but it is available wherever a `SuccAddOrder` instance is.
+    let _oα ← synthInstanceQ q(One $α)
+    let .true ← isDefEq lhs q((1 : $α)) | throwError "not a positivity goal"
+    let some iff ← observing?
+        (mkAppOptM `Order.one_le_iff_pos #[α, rhs, none, none, none, none, none])
+      | throwError "not a positivity goal: `1 ≤ {rhs}` is not known to be equivalent to \
+          `0 < {rhs}`"
+    let some (lhs', _) := (← whnfR (← inferType iff)).iff? | throwError "not a positivity goal"
+    let .true ← isDefEq lhs' t | throwError "not a positivity goal"
+    mkAppM ``Iff.mpr #[iff, ← rest α q((0 : $α)) rhs .lt]
   | ~q(@LT.lt $α $_a $lhs $rhs) =>
     let _zα ← synthInstanceQ q(Zero $α)
     if ← isDefEq lhs q((0 : $α)) then rest α lhs rhs .lt else rest α rhs lhs .neg
@@ -951,71 +951,13 @@ def solve (t : Q(Prop)) : MetaM Expr := do
       rest α a b .ne'
   | _ => throwError "not a positivity goal"
 
-/-! ### Reducing other goals to `positivity` goals -/
-
-/-- Environment extension for `@[positivity_reduce]` lemmas, indexed by the goal they apply to. -/
-initialize positivityReduceExt :
-    SimpleScopedEnvExtension (Array DiscrTree.Key × Name) (DiscrTree Name) ←
-  registerSimpleScopedEnvExtension {
-    addEntry := fun dt (keys, n) => dt.insertKeyValue keys n
-    initial := {}
-  }
-
-/-- The goal that a `@[positivity_reduce]` lemma of type `type` applies to: the left-hand side of
-an `↔`, or else the conclusion. -/
-def reduceTarget (type : Expr) : MetaM Expr := do
-  let (_, _, concl) ← forallMetaTelescopeReducing type
-  return concl.iff?.elim concl Prod.fst
-
-initialize registerBuiltinAttribute {
-  name := `positivity_reduce
-  descr := "reduces a goal to a `positivity` goal"
-  add := fun declName stx kind => match stx with
-    | `(attr| positivity_reduce) => MetaM.run' do
-      let target ← reduceTarget (← getConstInfo declName).type
-      let keys ← DiscrTree.mkPath target
-      positivityReduceExt.add (keys, declName) kind
-    | _ => throwUnsupportedSyntax
-}
-
-/-- Use the `@[positivity_reduce]` lemma `n` to turn `goal` into `positivity` goals, and prove them
-with `solve`. This either closes `goal` or fails. -/
-def reduceAndSolve (goal : MVarId) (n : Name) : MetaM Unit := goal.withContext do
-  let c ← mkConstWithFreshMVarLevels n
-  let pf ← forallTelescopeReducing (← inferType c) fun xs concl => do
-    if concl.isAppOfArity ``Iff 2 then
-      mkLambdaFVars xs (← mkAppM ``Iff.mpr #[mkAppN c xs])
-    else
-      pure c
-  let newGoals ← withTransparency .instances <| goal.apply pf
-  for g in newGoals do
-    unless ← g.isAssigned do
-      g.withContext do
-        let t ← withReducible g.getType'
-        unless ← isProp t do throwError "{n} did not determine {g}"
-        g.assign (← solve t)
-
-/-- The main entry point to the `positivity` tactic. Given a goal `goal` of the form `0 [≤/</≠] e`
-or `e [≤/<] 0`, attempts to recurse on the structure of `e` to prove the goal. If this fails, then
-it tries to reduce `goal` to such goals using the `@[positivity_reduce]` lemmas.
+/-- The main entry point to the `positivity` tactic. Given a goal `goal` of the form `0 [≤/</≠] e`,
+`e [≤/<] 0` or `1 ≤ e`, attempts to recurse on the structure of `e` to prove the goal.
 It will either close `goal` or fail. -/
 def positivity (goal : MVarId) : MetaM Unit := do
   let t : Q(Prop) ← withReducible goal.getType'
-  try
-    goal.assign (← solve t)
-  catch ex =>
-    let mut ex := ex
-    for n in ← (positivityReduceExt.getState (← getEnv)).getMatch t do
-      let s ← saveState
-      try
-        reduceAndSolve goal n
-        return
-      catch ex' =>
-        trace[Tactic.positivity] "reducing the goal with {.ofConstName n} failed: \
-          {ex'.toMessageData}"
-        ex := ex'
-        s.restore
-    throw ex
+  let p ← solve t
+  goal.assign p
 
 end Meta.Positivity
 
@@ -1023,10 +965,10 @@ namespace Tactic.Positivity
 
 open Tactic
 
-/-- `positivity` solves goals of the form `0 ≤ x`, `0 < x`, `x ≠ 0`, `x ≤ 0` and `x < 0`. The tactic
-works recursively according to the syntax of the expression `x`, by attempting to prove
-subexpressions are positive/nonnegative/negative/nonpositive/nonzero and combining this into a final
-proof. This tactic either closes the goal or fails.
+/-- `positivity` solves goals of the form `0 ≤ x`, `0 < x`, `x ≠ 0`, `x ≤ 0`, `x < 0` and
+`1 ≤ x`. The tactic works recursively according to the syntax of the expression `x`, by attempting
+to prove subexpressions are positive/nonnegative/negative/nonpositive/nonzero and combining this
+into a final proof. This tactic either closes the goal or fails.
 
 For each subexpression `e`, `positivity` will try to:
 
@@ -1034,16 +976,16 @@ For each subexpression `e`, `positivity` will try to:
   positive/nonnegative/negative/nonpositive/nonzero based on its subexpressions (see the
   `positivity` attribute for more details), or
 * try the `norm_num` tactic to prove `e` is positive/nonnegative/negative/nonzero, or
-* try showing `e : t` is nonnegative because there is a `CanonicallyOrderedAdd t` instance, or
+* try showing `e : t` is nonnegative because `0` is the bottom element of `t`
+  (see `IsBotZeroClass`), or
 * use a local hypothesis of the form `0 ≤ e`, `0 < e`, `e ≤ 0`, `e < 0`, `e ≠ 0`, or a comparison
   of `e` with a numeral, such as `2 ≤ e` or `e < -1`.
 
 For subexpressions, `positivity` only looks for what it needs: for instance, to prove `0 < a + b`,
 it is enough to know `0 < a` and `0 ≤ b`, and nonnegativity of `b : ℕ` is immediate.
 
-If the goal is not of one of the forms above, or `positivity` fails to prove it, then `positivity`
-tries to reduce the goal to such goals using the lemmas tagged with `@[positivity_reduce]`.
-For instance, it proves `1 ≤ n` for `n : ℕ` by proving `n ≠ 0`.
+`positivity` also proves `1 ≤ x` by proving `0 < x` in types such as `ℕ` and `ℤ`, where these are
+equivalent (see `Order.one_le_iff_pos`).
 
 This tactic is extensible. See the `positivity` attribute documentation for more details.
 
