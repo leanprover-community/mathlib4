@@ -61,8 +61,8 @@ class IsGorensteinRing : Prop where
     IsGorensteinLocalRing (Localization.AtPrime p)
 
 lemma isGorensteinRing_iff' : IsGorensteinRing R ↔
-    ∀ p : PrimeSpectrum R, IsGorensteinLocalRing (Localization.AtPrime p.1) :=
-  ⟨fun ⟨h⟩ ↦ fun p ↦ h p.1 p.2, fun h ↦ ⟨fun p hp ↦ h ⟨p, hp⟩⟩⟩
+    ∀ p : PrimeSpectrum R, IsGorensteinLocalRing (Localization.AtPrime p.asIdeal) :=
+  ⟨fun ⟨h⟩ ↦ fun p ↦ h p.asIdeal p.isPrime, fun h ↦ ⟨fun p hp ↦ h ⟨p, hp⟩⟩⟩
 
 lemma isGorensteinRing_of_ringEquiv {R' : Type u} [CommRing R']
     (e : R ≃+* R') [G : IsGorensteinRing R] : IsGorensteinRing R' := by
