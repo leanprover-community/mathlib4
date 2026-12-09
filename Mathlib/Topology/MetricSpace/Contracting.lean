@@ -245,15 +245,6 @@ private lemma isClosed_setOf_dist_le_sub {φ : X → ℝ} (hφ : LowerSemicontin
   ext y
   simp [le_sub_iff_add_le]
 
-private lemma exists_caristi_approx {φ : X → ℝ} (hφ_bdd : BddBelow (Set.range φ)) (x : X) {e : ℝ}
-    (he : 0 < e) : ∃ y, dist x y ≤ φ x - φ y ∧ ∀ z, dist x z ≤ φ x - φ z → φ y < φ z + e := by
-  obtain ⟨_, ⟨y, hy, rfl⟩, h⟩ := exists_lt_of_csInf_lt
-    (show (φ '' {w | dist x w ≤ φ x - φ w}).Nonempty from ⟨φ x, x, by simp, rfl⟩)
-    (lt_add_of_pos_right (sInf (φ '' {w | dist x w ≤ φ x - φ w})) he)
-  refine ⟨y, hy, fun z hz ↦ h.trans_le ?_⟩
-  simpa [add_comm] using add_le_add_right
-    (csInf_le (hφ_bdd.mono (Set.image_subset_range φ _)) ⟨z, hz, rfl⟩) e
-
 lemma existsUnique_iInter_of_antitone_of_diam_tendsto_zero [CompleteSpace X] {T : ℕ → Set X}
     (hanti : Antitone T) (hclosed : ∀ n, IsClosed (T n)) (hbounded : ∀ n, Bornology.IsBounded (T n))
     (hne : ∀ n, (T n).Nonempty)
@@ -277,20 +268,26 @@ theorem caristi_fixed_point [CompleteSpace X] [Nonempty X] {f : X → X} {φ : X
       dist a c ≤ φ a - φ c := by
     grw [dist_triangle a b c, hab, hbc, sub_add_sub_cancel]
   have he (n : ℕ) : 0 < (1 / 2 : ℝ) ^ n := pow_pos (by norm_num) n
-  set x : ℕ → X := fun n ↦ Nat.rec (Classical.choice inferInstance)
-    (fun n y ↦ (exists_caristi_approx hφ_bdd y (he n)).choose) n
-  have hstep (n : ℕ) : dist (x n) (x (n + 1)) ≤ φ (x n) - φ (x (n + 1)) := by
-    simpa [x] using (exists_caristi_approx hφ_bdd (x n) (he n)).choose_spec.1
+  have happrox (n : ℕ) (a : X) : ∃ b, dist a b ≤ φ a - φ b ∧
+      ∀ c, dist a c ≤ φ a - φ c → φ b < φ c + (1 / 2 : ℝ) ^ n := by
+    let s := φ '' {b | dist a b ≤ φ a - φ b}
+    have hs : s.Nonempty := ⟨φ a, a, by simp, rfl⟩
+    obtain ⟨_, ⟨b, hb, rfl⟩, hb'⟩ := exists_lt_of_csInf_lt hs (lt_add_of_pos_right (sInf s) (he n))
+    refine ⟨b, hb, fun c hc ↦ hb'.trans_le ?_⟩
+    gcongr
+    exact csInf_le (hφ_bdd.mono (Set.image_subset_range φ _)) ⟨c, hc, rfl⟩
+  choose next hnext hmin using happrox
+  obtain ⟨a⟩ := ‹Nonempty X›
+  let x : ℕ → X := fun n ↦ Nat.rec a next n
   have hball (n : ℕ) : {y | dist (x (n + 1)) y ≤ φ (x (n + 1)) - φ y} ⊆
       Metric.closedBall (x (n + 1)) ((1 / 2 : ℝ) ^ n) := by
     intro y hy
     rw [Metric.mem_closedBall, dist_comm]
-    have happ : φ (x (n + 1)) < φ y + (1 / 2 : ℝ) ^ n := by
-      simpa [x] using (exists_caristi_approx hφ_bdd _ (he n)).choose_spec.2 y (htrans (hstep n) hy)
+    have happ : φ (x (n + 1)) < φ y + (1 / 2 : ℝ) ^ n := hmin n (x n) y (htrans (hnext n (x n)) hy)
     exact hy.trans <| by linarith
   obtain ⟨x₀, hx₀, huniq⟩ := by
     have hanti : Antitone (fun n ↦ {y | dist (x (n + 1)) y ≤ φ (x (n + 1)) - φ y}) :=
-      antitone_nat_of_succ_le fun n _ h ↦ htrans (hstep (n + 1)) h
+      antitone_nat_of_succ_le fun n _ h ↦ htrans (hnext (n + 1) (x (n + 1))) h
     have he0 : Filter.Tendsto (fun n : ℕ ↦ (1 / 2 : ℝ) ^ n) Filter.atTop (nhds 0) :=
       tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
     apply existsUnique_iInter_of_antitone_of_diam_tendsto_zero hanti
