@@ -298,7 +298,7 @@ theorem eventually_curry_iff {p : α × β → Prop} :
     (∀ᶠ x in f.curry g, p x) ↔ ∀ᶠ x in f, ∀ᶠ y in g, p (x, y) :=
   Filter.eventually_curry_iff
 
-theorem frequently_curry_iff (p : α × β → Prop) :
+theorem frequently_curry_iff {p : α × β → Prop} :
     (∃ᶠ x in f.curry g, p x) ↔ ∃ᶠ x in f, ∃ᶠ y in g, p (x, y) :=
   Filter.frequently_curry_iff p
 
