@@ -24,6 +24,7 @@ so we can think of it as a preorder. However as it is not skeletal, it is not ye
 `Subobject X` will be defined as the skeletalization of `MonoOver X`.
 
 We provide
+
 * `def pullback [HasPullbacks C] (f : X ⟶ Y) : MonoOver Y ⥤ MonoOver X`
 * `def map (f : X ⟶ Y) [Mono f] : MonoOver X ⥤ MonoOver Y`
 * `def «exists» [HasImages C] (f : X ⟶ Y) : MonoOver X ⥤ MonoOver Y`
@@ -34,11 +35,9 @@ and prove their basic properties and relationships.
 
 This development originally appeared in Bhavik Mehta's "Topos theory for Lean" repository,
 and was ported to mathlib by Kim Morrison.
-
 -/
 
 @[expose] public section
-
 
 universe w' w v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -64,7 +63,7 @@ abbrev MonoOver (X : C) := (Over.isMono X).FullSubcategory
 
 namespace MonoOver
 
-instance mono_obj_hom (S : MonoOver X) : Mono S.obj.hom := S.2
+instance mono_obj_hom (S : MonoOver X) : Mono S.obj.hom := S.property
 
 /-- Construct a `MonoOver X`. -/
 @[simps]
@@ -78,7 +77,6 @@ abbrev forget (X : C) : MonoOver X ⥤ Over X :=
 
 instance : CoeOut (MonoOver X) C where coe Y := Y.obj.left
 
-@[simp]
 theorem forget_obj_left {f} : ((forget X).obj f).left = (f : C) :=
   rfl
 
@@ -162,7 +160,7 @@ def liftComp {X Z : C} {Y : D} (F : Over X ⥤ Over Y) (G : Over Y ⥤ Over Z) (
   Functor.fullyFaithfulCancelRight (MonoOver.forget _) (Iso.refl _)
 
 /-- `MonoOver.lift` preserves the identity functor. -/
-def liftId : (lift (𝟭 (Over X)) fun f => f.2) ≅ 𝟭 _ :=
+def liftId : (lift (𝟭 (Over X)) fun f => f.property) ≅ 𝟭 _ :=
   Functor.fullyFaithfulCancelRight (MonoOver.forget _) (Iso.refl _)
 
 @[simp]

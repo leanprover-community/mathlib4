@@ -11,11 +11,9 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 
 /-!
-
 # Residue Field of local rings
 
 We prove basic properties of the residue field of a local ring.
-
 -/
 
 @[expose] public section
@@ -137,8 +135,14 @@ noncomputable def mapEquiv (f : R ≃+* S) :
     IsLocalRing.ResidueField R ≃+* IsLocalRing.ResidueField S where
   toFun := map (f : R →+* S)
   invFun := map (f.symm : S →+* R)
-  left_inv x := by simp only [map_map, RingEquiv.symm_comp, map_id, RingHom.id_apply]
-  right_inv x := by simp only [map_map, RingEquiv.comp_symm, map_id, RingHom.id_apply]
+  left_inv x := by
+    rw [map_map]
+    convert map_id_apply x
+    ext; simp
+  right_inv x := by
+    rw [map_map]
+    convert map_id_apply x
+    ext; simp
   map_mul' := map_mul _
   map_add' := map_add _
 
@@ -183,7 +187,7 @@ section FiniteDimensional
 variable [Algebra R S] [IsLocalHom (algebraMap R S)]
 
 instance : (maximalIdeal S).LiesOver (maximalIdeal R) :=
-  ⟨(((local_hom_TFAE (algebraMap R S)).out 1 5 rfl rfl).mp inferInstance).symm⟩
+  ⟨(((local_hom_tfae (algebraMap R S)).out 1 5 rfl rfl).mp inferInstance).symm⟩
 
 instance : Algebra (ResidueField R) (ResidueField S) :=
   Ideal.Quotient.algebraOfLiesOver _ _

@@ -24,6 +24,16 @@ birationality and rationality.
 - `Scheme.IsRationalOver sX`: `X` is rational over `S` via structure map `sX : X ⟶ S`,
   i.e. birational over `S` to some affine space `𝔸(n; S)`.
 
+## Implementation notes
+
+Our definition of "birational" differs slightly from the Stacks project: Stacks 0A20 defines two
+irreducible schemes to be birational if they are isomorphic in the category of irreducible schemes
+with dominant rational maps, i.e. if there exists a birational map between them. This definition
+requires irreducibility, since composition of rational maps needs it (see RationalMap.comp).
+Here, we instead define two schemes to be birational if there exists a partial isomorphism, which
+doesn't need irreducibility. The fact that these are equivalent is Stacks lemma 0BAA, which we
+prove (currently only one direction of) in BirationalMap.lean.
+
 -/
 
 @[expose] public section
@@ -148,7 +158,7 @@ lemma IsOver.restrictTarget {f : X.PartialIso Y} (hf : f.IsOver sX sY) (U : Open
 /-- Compose two partial isomorphisms, restricting to the intersection of the intermediate opens. -/
 @[trans, simps! source target iso]
 noncomputable def trans (f : X.PartialIso Y) (g : Y.PartialIso Z) : X.PartialIso Z :=
-  have := f.dense_target.inter_of_isOpen_right g.dense_source g.source.2
+  have := f.dense_target.inter_of_isOpen_right g.dense_source g.source.is_open'
   (f.restrictTarget _ this inf_le_left).trans' (g.restrictSource _ this inf_le_right) rfl
 
 lemma IsOver.trans {f : X.PartialIso Y} {g : Y.PartialIso Z} (hf : f.IsOver sX sY)
@@ -161,6 +171,12 @@ def toPartialMap (f : X.PartialIso Y) : X.PartialMap Y where
   domain := f.source
   dense_domain := f.dense_source
   hom := f.iso.hom ≫ f.target.ι
+
+set_option backward.defeqAttrib.useBackward true in
+instance isDominant_toPartialMap_hom (f : X.PartialIso Y) : IsDominant f.toPartialMap.hom := by
+  dsimp only [toPartialMap_domain, toPartialMap_hom]
+  have := Opens.isDominant_ι f.dense_target
+  infer_instance
 
 /-- The underlying rational map of a partial isomorphism. -/
 abbrev toRationalMap (f : X.PartialIso Y) : X ⤏ Y := f.toPartialMap.toRationalMap

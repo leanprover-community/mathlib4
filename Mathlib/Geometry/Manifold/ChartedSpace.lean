@@ -27,6 +27,7 @@ situation where the model space is a (subset of a) vector space, and use the ter
 If the changes of charts satisfy some additional property (for instance if they are smooth), then
 `M` inherits additional structure (it makes sense to talk about smooth manifolds). There are
 therefore two different ingredients in a charted space:
+
 * the set of charts, which is data
 * the fact that changes of charts belong to some group (in fact groupoid), which is additional Prop.
 
@@ -213,11 +214,10 @@ theorem achart_def (x : M) : achart H x = ⟨chartAt H x, chart_mem_atlas H x⟩
 theorem coe_achart (x : M) : (achart H x : OpenPartialHomeomorph M H) = chartAt H x :=
   rfl
 
-@[simp, mfld_simps]
-theorem achart_val (x : M) : (achart H x).1 = chartAt H x :=
+theorem achart_val (x : M) : (achart H x).val = chartAt H x :=
   rfl
 
-theorem mem_achart_source (x : M) : x ∈ (achart H x).1.source :=
+theorem mem_achart_source (x : M) : x ∈ (achart H x).val.source :=
   mem_chart_source H x
 
 open TopologicalSpace
@@ -400,7 +400,6 @@ products of the charts. Now, on `H × H'`, there are two charted space structure
 the two `chartedSpaceSelf` on each component. They are equal, but not defeq (because the product
 of `id` and `id` is not defeq to `id`), which is bad as we know. This expedient of renaming `H × H'`
 solves this problem. -/
-
 
 /-- Same thing as `H × H'`. We introduce it for technical reasons,
 see note [Manifold type tags]. -/

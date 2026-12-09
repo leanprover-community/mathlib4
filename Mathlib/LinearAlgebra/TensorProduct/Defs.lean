@@ -137,7 +137,7 @@ protected theorem inductionOn {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N)
     (tmul : ∀ x y, motive <| x ⊗ₜ[R] y)
     (add : ∀ x y, motive x → motive y → motive (x + y)) : motive z :=
   AddCon.induction_on z fun x =>
-    FreeAddMonoid.recOn x (by simpa using! tmul 0 0) fun ⟨m, n⟩ y ih => by
+    FreeAddMonoid.addRecOn x (by simpa using! tmul 0 0) fun ⟨m, n⟩ y ih => by
       simpa using! add _ _ (tmul ..) ih
 
 set_option linter.unusedVariables false
@@ -214,6 +214,7 @@ the tensor product (over `R`) carries an action of `R'`.
 
 This instance defines this `R'` action in the case that it is the left module which has the `R'`
 action. Two natural ways in which this situation arises are:
+
 * Extension of scalars
 * A tensor product of a group representation with a module not carrying an action
 

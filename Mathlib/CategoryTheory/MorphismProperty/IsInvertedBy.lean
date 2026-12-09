@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Functor.ReflectsIso.Basic
 public import Mathlib.CategoryTheory.MorphismProperty.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Morphism properties that are inverted by a functor
 
@@ -16,7 +19,6 @@ that the morphisms satisfying `P : MorphismProperty C` are mapped to
 isomorphisms by a functor `F : C ⥤ D`.
 
 This is used in the localization of categories API (folder `CategoryTheory.Localization`).
-
 -/
 
 @[expose] public section
@@ -101,7 +103,7 @@ lemma pi {J : Type w} {C : J → Type u} {D : J → Type u'}
 end IsInvertedBy
 
 /-- The full subcategory of `C ⥤ D` consisting of functors inverting morphisms in `W` -/
-def FunctorsInverting (W : MorphismProperty C) (D : Type*) [Category* D] :=
+abbrev FunctorsInverting (W : MorphismProperty C) (D : Type*) [Category* D] :=
   ObjectProperty.FullSubcategory fun F : C ⥤ D => W.IsInvertedBy F
 
 @[ext]

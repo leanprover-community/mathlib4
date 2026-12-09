@@ -13,6 +13,7 @@ public import Mathlib.CategoryTheory.Bicategory.Functor.Oplax
 
 A pseudofunctor is an oplax (or lax) functor whose `mapId` and `mapComp` are isomorphisms.
 We provide several constructors for pseudofunctors:
+
 * `Pseudofunctor.mk` : the default constructor, which requires `map₂_whiskerLeft` and
   `map₂_whiskerRight` instead of naturality of `mapComp`.
 
@@ -29,7 +30,6 @@ We provide several constructors for pseudofunctors:
 * `CategoryTheory.Pseudofunctor B C` : a pseudofunctor between bicategories `B` and `C`, which we
   denote by `B ⥤ᵖ C`.
 * `CategoryTheory.Pseudofunctor.comp F G` : the composition of pseudofunctors
-
 -/
 
 @[expose] public section
@@ -101,7 +101,6 @@ open Iso
 
 /-- The underlying prelax functor. -/
 add_decl_doc Pseudofunctor.toPrelaxFunctor
-
 
 attribute [nolint docBlame] CategoryTheory.Pseudofunctor.mapId
   CategoryTheory.Pseudofunctor.mapComp

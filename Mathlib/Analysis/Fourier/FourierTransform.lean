@@ -21,6 +21,7 @@ We set up the Fourier transform for complex-valued functions on finite-dimension
 ## Design choices
 
 In namespace `VectorFourier`, we define the Fourier integral in the following context:
+
 * `𝕜` is a commutative ring.
 * `V` and `W` are `𝕜`-modules.
 * `e` is a unitary additive character of `𝕜`, i.e. an `AddChar 𝕜 Circle`.
@@ -55,7 +56,6 @@ Fourier transform of an integrable function is continuous (under mild assumption
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -219,7 +219,7 @@ theorem integral_bilin_fourierIntegral_eq_flip
     (hL : Continuous fun p : V × W ↦ L p.1 p.2) (hf : Integrable f μ) (hg : Integrable g ν) :
     ∫ ξ, M (fourierIntegral e μ L f ξ) (g ξ) ∂ν =
       ∫ x, M (f x) (fourierIntegral e ν L.flip g x) ∂μ := by
-  by_cases hG : CompleteSpace G; swap; · simp [integral, hG]
+  by_cases hG : CompleteSpace G; swap; · simp [integral_of_not_completeSpace hG]
   calc
   ∫ ξ, M.flip (g ξ) (∫ x, e (-L x ξ) • f x ∂μ) ∂ν
     = ∫ ξ, (∫ x, M.flip (g ξ) (e (-L x ξ) • f x) ∂μ) ∂ν := by
@@ -255,7 +255,7 @@ theorem integral_sesq_fourierIntegral_eq_neg_flip
     (hL : Continuous fun p : V × W ↦ L p.1 p.2) (hf : Integrable f μ) (hg : Integrable g ν) :
     ∫ ξ, M (fourierIntegral e μ L f ξ) (g ξ) ∂ν =
       ∫ x, M (f x) (fourierIntegral e ν (-L.flip) g x) ∂μ := by
-  by_cases hG : CompleteSpace G; swap; · simp [integral, hG]
+  by_cases hG : CompleteSpace G; swap; · simp [integral_of_not_completeSpace hG]
   calc
   ∫ ξ, M.flip (g ξ) (∫ x, e (-L x ξ) • f x ∂μ) ∂ν
     = ∫ ξ, (∫ x, M.flip (g ξ) (e (-L x ξ) • f x) ∂μ) ∂ν := by
@@ -323,9 +323,7 @@ theorem fourierIntegral_continuousMultilinearMap_apply
 
 end VectorFourier
 
-
 /-! ## Fourier theory for functions on `𝕜` -/
-
 
 namespace Fourier
 
@@ -345,19 +343,19 @@ theorem fourierIntegral_def (e : AddChar 𝕜 𝕊) (μ : Measure 𝕜) (f : �
 
 theorem fourierIntegral_const_smul (e : AddChar 𝕜 𝕊) (μ : Measure 𝕜) (f : 𝕜 → E) (r : ℂ) :
     fourierIntegral e μ (r • f) = r • fourierIntegral e μ f :=
-  VectorFourier.fourierIntegral_const_smul _ _ _ _ _
+  VectorFourier.fourierIntegral_const_smul ..
 
 /-- The uniform norm of the Fourier transform of `f` is bounded by the `L¹` norm of `f`. -/
 theorem norm_fourierIntegral_le_integral_norm (e : AddChar 𝕜 𝕊) (μ : Measure 𝕜)
     (f : 𝕜 → E) (w : 𝕜) : ‖fourierIntegral e μ f w‖ ≤ ∫ x : 𝕜, ‖f x‖ ∂μ :=
-  VectorFourier.norm_fourierIntegral_le_integral_norm _ _ _ _ _
+  VectorFourier.norm_fourierIntegral_le_integral_norm ..
 
 /-- The Fourier transform converts right-translation into scalar multiplication by a phase
 factor. -/
 theorem fourierIntegral_comp_add_right [MeasurableAdd 𝕜] (e : AddChar 𝕜 𝕊) (μ : Measure 𝕜)
     [μ.IsAddRightInvariant] (f : 𝕜 → E) (v₀ : 𝕜) :
     fourierIntegral e μ (f ∘ fun v ↦ v + v₀) = fun w ↦ e (v₀ * w) • fourierIntegral e μ f w :=
-  VectorFourier.fourierIntegral_comp_add_right _ _ _ _ _
+  VectorFourier.fourierIntegral_comp_add_right ..
 
 end Defs
 
