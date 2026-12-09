@@ -32,7 +32,6 @@ The function `findPositiveVector` solves this problem.
 
 3. We run the Simplex Algorithm until it finds a solution.
   See the file `SimplexAlgorithm.lean`.
-
 -/
 
 public meta section
@@ -50,6 +49,7 @@ As an objective function (that we are trying to maximize) we use sum of coordina
 `strictIndexes`: it suffices to find the nonnegative vector that makes this function positive.
 
 We introduce two auxiliary variables and one constraint:
+
 * The variable `y` is interpreted as "homogenized" `1`. We need it because dealing with a
   homogenized problem is easier, but having some "unit" is necessary.
 * To bound the problem we add the constraint `x₁ + ... + xₘ + z = y` introducing new variable `z`.
@@ -78,7 +78,7 @@ def stateLP {n m : Nat} (A : matType n m) (strictIndexes : List Nat) : matType (
 def extractSolution (tableau : Tableau matType) : Array Rat := Id.run do
   let mut ans : Array Rat := Array.replicate (tableau.basic.size + tableau.free.size - 3) 0
   for h : i in [1:tableau.basic.size] do
-    ans := ans.set! (tableau.basic[i] - 2) <| tableau.mat[(i, tableau.free.size - 1)]!
+    ans := ans.set! (tableau.basic[i] - 2) tableau.mat[(i, tableau.free.size - 1)]!
   return ans
 
 /--

@@ -5,8 +5,8 @@ Authors: Aaron Anderson
 -/
 module
 
-public import Mathlib.ModelTheory.ElementarySubstructures
 public import Mathlib.CategoryTheory.ConcreteCategory.Bundled
+public import Mathlib.ModelTheory.ElementarySubstructures
 
 /-!
 # Bundled First-Order Structures
@@ -24,7 +24,6 @@ This file bundles types together with their first-order structure.
 -/
 
 @[expose] public section
-
 
 universe u v w w' x
 

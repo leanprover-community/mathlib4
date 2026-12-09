@@ -8,7 +8,11 @@ module
 public import Batteries.Data.List.Basic
 public import Mathlib.Basic.Logic.Lemmas
 public import Mathlib.Combinatorics.Quiver.Prefunctor
+public import Mathlib.Data.Nat.Notation
 public import Mathlib.Util.CompileInductive
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Paths in quivers
@@ -239,7 +243,6 @@ theorem toList_injective (a : V) : ∀ b, Injective (toList : Path a b → List 
 theorem toList_inj {p q : Path a b} : p.toList = q.toList ↔ p = q :=
   (toList_injective _ _).eq_iff
 
-
 section BoundedPath
 
 variable {V : Type*} [Quiver V]
@@ -285,7 +288,7 @@ def decidableEqBddPathsOfDecidableEq (n : ℕ) (h₁ : DecidableEq V)
               rw [h, show p' = q' from Subtype.mk.inj h'']
           else
             isFalse fun h =>
-              h'' <| Subtype.ext <| eq_of_heq <| (Quiver.Path.cons.inj <| Subtype.mk.inj h).2.1
+              h'' <| Subtype.ext <| eq_of_heq (Quiver.Path.cons.inj <| Subtype.mk.inj h).2.1
         else
           isFalse fun h' =>
             h <| eq_of_heq (Quiver.Path.cons.inj <| Subtype.mk.inj h').2.2

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Fin.Tuple.Basic
 
+import Mathlib.Data.Set.Image
+
 /-!
 # Matrix and vector notation
 
@@ -37,7 +39,6 @@ Examples of usage can be found in the `MathlibTest/matrix.lean` file.
 -/
 
 @[expose] public section
-
 
 namespace Matrix
 
@@ -323,7 +324,6 @@ of elements by virtue of the semantics of `bit0` and `bit1` and of
 addition on `Fin n`).
 -/
 
-
 /-- `vecAppend ho u v` appends two vectors of lengths `m` and `n` to produce
 one of length `o = m + n`. This is a variant of `Fin.append` with an additional `ho` argument,
 which provides control of definitional equality for the vector length.
@@ -380,7 +380,7 @@ def vecAlt0 (hm : m = n + n) (v : Fin m → α) (k : Fin n) : α := v ⟨(k : �
 /-- `vecAlt1 v` gives a vector with half the length of `v`, with
 only alternate elements (odd-numbered). -/
 def vecAlt1 (hm : m = n + n) (v : Fin m → α) (k : Fin n) : α :=
-  v ⟨(k : ℕ) + k + 1, hm.symm ▸ Nat.add_succ_lt_add k.2 k.2⟩
+  v ⟨(k : ℕ) + k + 1, hm.symm ▸ Nat.add_succ_lt_add k.isLt k.isLt⟩
 
 section bits
 
@@ -472,15 +472,8 @@ section swap
 
 @[simp]
 lemma cons_cons_comp_swap_zero_one (a b : α) (x : Fin n → α) :
-    vecCons a (vecCons b x) ∘ (Equiv.swap 0 1) = vecCons b (vecCons a x) := by
-  ext j : 1
-  match j with
-  | 0 => simp
-  | 1 => simp
-  | ⟨i + 2, h⟩ =>
-    have h' : (⟨i + 2, h⟩ : Fin n.succ.succ) = Fin.succ (Fin.succ ⟨i, by lia⟩) := by grind
-    simp only [Nat.succ_eq_add_one, h', Function.comp_apply,
-      Equiv.swap_apply_of_ne_of_ne (Fin.succ_ne_zero _) (Fin.succ_succ_ne_one _), cons_val_succ]
+    vecCons a (vecCons b x) ∘ (Equiv.swap 0 1) = vecCons b (vecCons a x) :=
+  Fin.cons_cons_comp_swap_zero_one a b x
 
 lemma cons_swap (a : α) (x : Fin n → α) (i j : Fin n) :
     vecCons a (x ∘ (Equiv.swap i j)) = vecCons a x ∘ (Equiv.swap i.succ j.succ) := by
@@ -496,5 +489,12 @@ lemma cons_swap (a : α) (x : Fin n → α) (i j : Fin n) :
     Function.comp_apply, cons_val_succ, Equiv.swap_apply_of_ne_of_ne (by grind) (by grind)]
 
 end swap
+
+@[simp]
+lemma injective_pair_iff_ne {x y : α} : Function.Injective ![x, y] ↔ x ≠ y := by
+  simp [Function.Injective, Fin.forall_fin_two, eq_comm]
+
+@[deprecated Matrix.injective_pair_iff_ne (since := "2026-09-04")]
+alias _root_.injective_pair_iff_ne := injective_pair_iff_ne
 
 end Matrix
