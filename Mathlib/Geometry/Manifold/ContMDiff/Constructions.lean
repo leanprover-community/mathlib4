@@ -359,7 +359,7 @@ theorem contMDiffWithinAt_apply {i : ι} {s : Set (Π i, Mi i)} {x : Π i, Mi i}
     ContMDiffWithinAt (ModelWithCorners.pi Ii) (Ii i) n (fun (x : Π i, Mi i) ↦ x i) s x := by
   rw [contMDiffWithinAt_iff']
   refine ⟨(continuous_apply i).continuousWithinAt,
-    (contDiffWithinAt_apply _ _ _ _ _).congr (fun y hy ↦ ?_) ?_⟩
+    (contDiffWithinAt_apply ..).congr (fun y hy ↦ ?_) ?_⟩
   · apply (extChartAt (Ii i) _).right_inv
     have w := hy.1
     refine ⟨?_, w.2 i (mem_univ _)⟩
