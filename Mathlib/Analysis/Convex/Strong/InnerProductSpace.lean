@@ -6,7 +6,9 @@ Authors: Chenyi Li, Ziyu Wang, Yaël Dillies
 module
 
 public import Mathlib.Analysis.Convex.Strong.Basic
-public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.InnerProductSpace.Defs
+
+import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Strongly convex functions on inner product spaces
