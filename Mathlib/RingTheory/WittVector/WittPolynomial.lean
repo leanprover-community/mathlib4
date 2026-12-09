@@ -87,16 +87,10 @@ theorem wittPolynomial_eq_sum_C_mul_X_pow (n : ℕ) :
 This allows us to simply write `W n` or `W_ ℤ n`. -/
 
 -- Notation with ring of coefficients explicit
-set_option quotPrecheck false in
-@[inherit_doc]
-scoped[Witt] notation "W_" => wittPolynomial p
+local notation "W_" => wittPolynomial p
 
 -- Notation with ring of coefficients implicit
-set_option quotPrecheck false in
-@[inherit_doc]
-scoped[Witt] notation "W" => wittPolynomial p _
-
-open scoped Witt
+local notation "W" => wittPolynomial p _
 
 /-! The first observation is that the Witt polynomial doesn't really depend on the coefficient ring.
 If we map the coefficients through a ring homomorphism, we obtain the corresponding Witt polynomial
@@ -238,20 +232,18 @@ theorem xInTermsOfW_vars_subset (n : ℕ) : (xInTermsOfW p ℚ n).vars ⊆ range
 
 end PPrime
 
-@[deprecated "deprecated without replacement" (since := "2026-12-09")]
 theorem xInTermsOfW_aux [Invertible (p : R)] (n : ℕ) :
     xInTermsOfW p R n * C ((p : R) ^ n) =
       X n - ∑ i ∈ range n, C ((p : R) ^ i) * xInTermsOfW p R i ^ p ^ (n - i) := by
-  rw [xInTermsOfW_eq, mul_assoc, ← C_mul, ← mul_pow, invOf_mul_self,
-    one_pow, C_1, mul_one]
+  rw [xInTermsOfW_eq, mul_assoc, ← map_mul, ← mul_pow, invOf_mul_self, one_pow, map_one, mul_one]
 
 @[simp]
 theorem aeval_xInTermsOfW_wittPolynomial [Invertible (p : R)] (k : ℕ) :
     aeval (xInTermsOfW p R) (W_ R k) = X k := by
   rw [wittPolynomial_eq_sum_C_mul_X_pow, map_sum]
   simp only [map_pow, map_mul, algHom_C, algebraMap_eq]
-  rw [sum_range_succ_comm, Nat.sub_self, pow_zero, pow_one, aeval_X, mul_comm,
-    xInTermsOfW_eq, mul_assoc, map_pow, ← mul_pow, ← map_mul, invOf_mul_self]
+  rw [sum_range_succ_comm, Nat.sub_self, pow_zero, pow_one, aeval_X, mul_comm, ← map_pow,
+    xInTermsOfW_aux]
   simp
 
 @[deprecated aeval_xInTermsOfW_wittPolynomial +typeChanged (since := "2026-09-02")]
