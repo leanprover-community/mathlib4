@@ -173,16 +173,6 @@ theorem abs_sub_sin_le (x : ℝ) : |x - Real.sin x| ≤ |x| ^ 3 / 6 := by
   · grind [sin_neg]
   · grind [Real.sin_le, abs_of_nonneg, sin_ge_sub_cube]
 
-theorem abs_sub_sin_le_abs_sin_pow_three {x : ℝ} (hx : |x| ≤ 1) : |x - sin x| ≤ |sin x| ^ 3 := by
-  have h₁ : |x - sin x| ≤ |x| ^ 3 / 6 := abs_sub_sin_le x
-  have h₂ : 5 / 6 * |x| ≤ |sin x| := by
-    linarith [abs_sub_abs_le_abs_sub x (sin x), pow_le_of_le_one (abs_nonneg x) hx three_ne_zero]
-  linarith [pow_le_pow_left₀ (by positivity) h₂ 3, pow_nonneg (abs_nonneg x) 3]
-
-theorem abs_pi_div_two_sub_add_cos_le {x : ℝ} (hx : |π / 2 - x| ≤ 1) :
-    |π / 2 - (x + cos x)| ≤ |cos x| ^ 3 := by
-  simpa only [sin_pi_div_two_sub, sub_sub] using abs_sub_sin_le_abs_sin_pow_three hx
-
 /-- The derivative of `tan x - x` is `1/(cos x)^2 - 1` away from the zeroes of cos. -/
 theorem deriv_tan_sub_id (x : ℝ) (h : cos x ≠ 0) :
     deriv (fun y : ℝ => tan y - y) x = 1 / cos x ^ 2 - 1 :=

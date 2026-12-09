@@ -321,10 +321,6 @@ open scoped Classical in
 protected noncomputable instance fintype [NumberField K] :
     Fintype (InfinitePlace K) := Set.fintypeRange _
 
-set_option linter.dupNamespace false in
-@[deprecated (since := "2026-05-24")]
-alias NumberField.InfinitePlace.fintype := InfinitePlace.fintype
-
 open scoped Classical in
 @[to_additive]
 theorem prod_eq_prod_mul_prod {α : Type*} [CommMonoid α] [NumberField K] (f : InfinitePlace K → α) :

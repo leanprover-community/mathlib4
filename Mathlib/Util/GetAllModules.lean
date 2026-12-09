@@ -5,7 +5,7 @@ Authors: Mario Carneiro, Kim Morrison, Damiano Testa
 -/
 module
 
-public meta import Lean.Util.Path
+public import Lean.Util.Path
 
 import Mathlib.Init
 
@@ -15,7 +15,7 @@ import Mathlib.Init
 TODO: Could this be made more structural and robust, possibly with extra `Lake` support?
 -/
 
-public meta section
+public section
 
 open Lean System.FilePath
 
@@ -27,6 +27,7 @@ open Lean System.FilePath
 of all their file names. These are not sorted in general.
 
 The input `git` is a `Bool`ean flag:
+
 * `true` means that the command uses `git ls-files` to find the relevant files;
 * `false` means that the command recursively scans all dirs searching for `.lean` files.
 -/

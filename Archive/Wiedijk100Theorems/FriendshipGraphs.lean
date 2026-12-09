@@ -21,6 +21,7 @@ public import Mathlib.LinearAlgebra.Matrix.Charpoly.FiniteField
 ## Proof outline
 The proof revolves around the theory of adjacency matrices, although some steps could equivalently
 be phrased in terms of counting walks.
+
 - Assume `G` is a finite friendship graph.
 - First we show that any two nonadjacent vertices have the same degree
 - Assume for contradiction that `G` does not have a politician.

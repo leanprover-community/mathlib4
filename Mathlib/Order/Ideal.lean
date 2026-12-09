@@ -21,6 +21,7 @@ import Mathlib.Order.ZornAtoms
 
 Throughout this file, `P` is at least a preorder, but some sections require more
 structure, such as a bottom element, a top element, or a join-semilattice structure.
+
 - `Order.Ideal P`: the type of nonempty, upward directed, and downward closed subsets of `P`.
   Dual to the notion of a filter on a preorder.
 - `Order.IsIdeal I`: a predicate for when a `Set P` is an ideal.
@@ -103,6 +104,10 @@ theorem toLowerSet_injective : Injective (toLowerSet : Ideal P → LowerSet P) :
   cases s
   cases t
   congr
+
+@[simp]
+theorem toLowerSet_inj : s.toLowerSet = t.toLowerSet ↔ s = t :=
+  toLowerSet_injective.eq_iff
 
 instance : SetLike (Ideal P) P where
   coe s := s.carrier
@@ -205,6 +210,10 @@ instance : OrderTop (Ideal P) where
 @[simp]
 theorem top_toLowerSet : (⊤ : Ideal P).toLowerSet = ⊤ :=
   rfl
+
+@[simp]
+theorem toLowerSet_eq_top {s : Ideal P} : s.toLowerSet = ⊤ ↔ s = ⊤ :=
+  toLowerSet_injective.eq_iff' top_toLowerSet
 
 @[simp]
 theorem coe_top : ((⊤ : Ideal P) : Set P) = univ :=

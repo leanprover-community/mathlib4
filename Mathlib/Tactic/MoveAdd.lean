@@ -133,6 +133,7 @@ This section produces the permutations of the variables for `move_add`.
 The user controls the final order by passing a list of terms to the tactic.
 Each term can be preceded by `←` or not.
 In the final ordering,
+
 * terms preceded by `←` appear first,
 * terms not preceded by `←` appear last,
 * all remaining terms remain in their current relative order.
@@ -158,6 +159,7 @@ from `L` by only keeping the first component (i.e. `L.map Prod.fst`) has no dupl
 The properties that we mention here assume that this is the case.
 
 Thus, `weight L` is a function `α → ℤ` with the following properties:
+
 * if `(a, true)  ∈ L`, then `weight L a` is strictly negative;
 * if `(a, false) ∈ L`, then `weight L a` is strictly positive;
 * if neither `(a, true)` nor `(a, false)` is in `L`, then `weight L a = 0`.
@@ -178,6 +180,7 @@ def weight (L : List (α × Bool)) (a : α) : ℤ :=
 following the requirements imposed by `instructions : List (α × Bool)`.
 
 These are the requirements:
+
 * elements of `toReorder` that appear with `true` in `instructions` appear at the
   *beginning* of the reordered list, in the order in which they appear in `instructions`;
 * similarly, elements of `toReorder` that appear with `false` in `instructions` appear at the
@@ -186,6 +189,7 @@ These are the requirements:
   with the order that they had in `toReorder`.
 
 For example,
+
 * `reorderUsing [0, 1, 2] [(0, false)] = [1, 2, 0]`,
 * `reorderUsing [0, 1, 2] [(1, true)] = [1, 0, 2]`,
 * `reorderUsing [0, 1, 2] [(1, true), (0, false)] = [1, 2, 0]`.
@@ -225,6 +229,7 @@ Such an expression is the result of `prepareOp`.
 
 If `exs` is the list `[e₁, e₂, ..., eₙ]` of `Expr`essions, then `sumList prepOp left_assoc? exs`
 returns
+
 * `prepOp (prepOp( ... prepOp (prepOp e₁ e₂) e₃) ... eₙ)`, if `left_assoc?` is `false`, and
 * `prepOp e₁ (prepOp e₂ (... prepOp (prepOp eₙ₋₁  eₙ))`, if `left_assoc?` is `true`.
 -/
@@ -382,6 +387,7 @@ def reorderAndSimp (mv : MVarId) (instr : List (Expr × Bool)) :
 
 It unifies each `Expr`ession appearing as a first factor of the array with the atoms
 for the operation `op` in the expression `tgt`, returning
+
 * the lists of pairs of a matched subexpression with the corresponding `Bool`ean;
 * a pair of a list of error messages and the corresponding list of Syntax terms where the error
   should be thrown;
@@ -407,6 +413,7 @@ open Elab Parser Tactic
 /-- `parseArrows` parses an input of the form `[a, ← b, _ * (1 : ℤ)]`, consisting of a list of
 terms, each optionally preceded by the arrow `←`.
 It returns an array of triples consisting of
+
 * the `Expr`ession corresponding to the parsed term,
 * the `Bool`ean `true` if the arrow is present in front of the term,
 * the underlying `Syntax` of the given term.
