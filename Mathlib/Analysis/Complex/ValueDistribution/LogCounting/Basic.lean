@@ -295,9 +295,9 @@ theorem sum_toClosedBall_le_logCounting {D : Function.locallyFinsupp ℂ ℤ} {�
       rw [ite_eq_left rfl, toClosedBall_eval_within _ (by simp),
         toClosedBall_eval_within _ (by simp)]
       simp only [norm_zero, inv_zero, mul_zero, log_zero, mul_zero, zero_add]
-      apply mul_le_mul_of_nonneg_left _ (mod_cast hD' 0)
-      apply Real.log_le_log (by positivity)
-      exact div_le_self hr₀.le hρ
+      gcongr
+      · exact mod_cast hD 0
+      · exact div_le_self hr₀.le hρ
     · rw [ite_eq_right hz0, add_zero]
       by_cases hzρ : z ∈ closedBall (0 : ℂ) |ρ|
       · have hz_norm : ‖z‖ ≤ ρ := by rwa [mem_closedBall_zero_iff, habsρ] at hzρ
@@ -305,11 +305,9 @@ theorem sum_toClosedBall_le_logCounting {D : Function.locallyFinsupp ℂ ℤ} {�
         have : z ∈ closedBall 0 |r| := by
           rw [mem_closedBall_zero_iff, habsr]
           exact hz_norm.trans hρr.le
-        rw [toClosedBall_eval_within _ hzρ, toClosedBall_eval_within _ this]
-        apply mul_le_mul_of_nonneg_left _ (mod_cast hD' z)
-        rw [div_eq_mul_inv]
-        apply Real.log_le_log (by positivity)
+        rw [toClosedBall_eval_within _ hzρ, toClosedBall_eval_within _ this, ← div_eq_mul_inv]
         gcongr
+        exact mod_cast hD z
       · rw [locallyFinsuppWithin.apply_eq_zero_of_notMem _ hzρ, Int.cast_zero, zero_mul]
         by_cases hzr : D.toClosedBall r z = 0
         · simp [hzr]
