@@ -61,7 +61,7 @@ theorem wittPolyProd_vars (n : ℕ) : (wittPolyProd p n).vars ⊆ univ ×ˢ rang
   refine union_subset ?_ ?_
   all_goals
     refine Subset.trans (vars_rename _ _) ?_
-    simp [wittPolynomial_vars, image_subset_iff]
+    simp [vars_wittPolynomial, image_subset_iff]
 
 /-- The "remainder term" of `WittVector.wittPolyProd`. See `mul_polyOfInterest_aux2`. -/
 def wittPolyProdRemainder (n : ℕ) : 𝕄 :=

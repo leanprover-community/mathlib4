@@ -58,7 +58,6 @@ local notation "𝕎" => WittVector p
 local notation "W_" => wittPolynomial p
 
 -- type as `\bbW`
-open scoped Witt
 
 namespace WittVector
 
