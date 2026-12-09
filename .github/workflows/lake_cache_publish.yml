@@ -18,6 +18,7 @@ name: Publish Lake cache
 # A completed run of "continuous integration" on master starts a run that
 # publishes to production. GitHub runs master's copy of this file for it.
 #
+# For testing:
 # A dispatch runs the copy of this file on the dispatched branch, and publishes
 # the branch head to a scratch area. The scratch area is a separate bucket that
 # deletes its objects after 7 days. Lake reads it only through the explicit
