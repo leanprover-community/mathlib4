@@ -134,6 +134,7 @@ def fourteenSet : Set ℝ := Ioo 0 1 ∪ Ioo 1 2 ∪ {3} ∪ (Icc 4 5 ∩ range 
 /-!
 Let the fourteenSet be s: `(0,1) ∪ (1,2) ∪ {3} ∪ ([4,5] ∩ ℚ)`
 Then the following sets can be obtained via the closure and complement operations:
+
 * `cs = (-∞,0] ∪ {1} ∪ [2,3) ∪ (3,4) ∪ ([4,5] \ ℚ) ∪ (5,∞)`
 * `kcs = (-∞,0] ∪ {1} ∪ [2,∞)`
 * `ckcs = (0,1) ∪ (1,2)`

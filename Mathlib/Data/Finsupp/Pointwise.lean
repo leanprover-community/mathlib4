@@ -51,7 +51,7 @@ theorem mul_apply {g₁ g₂ : α →₀ β} {a : α} : (g₁ * g₂) a = g₁ a
 
 @[simp]
 theorem single_mul (a : α) (b₁ b₂ : β) : single a (b₁ * b₂) = single a b₁ * single a b₂ :=
-  (zipWith_single_single _ _ _ _ _).symm
+  (zipWith_single_single ..).symm
 
 lemma support_mul_subset_left {g₁ g₂ : α →₀ β} :
     (g₁ * g₂).support ⊆ g₁.support := fun x hx => by
