@@ -72,7 +72,6 @@ theorem minpoly_omega :
   exact natDegree_le_of_degree_le (Order.le_of_lt_succ hq)
 
 /-- `QuadraticAlgebra R a b` is isomorphic to $`R[X]/(X^2-bX-a)`$ via `ω ↦ X`. -/
-@[reducible]
 noncomputable def isAdjoinRootMonic :
     IsAdjoinRootMonic (QuadraticAlgebra R a b) (X ^ 2 - C b * X - C a) where
   map := (IsAdjoinRootMonic.mkOfAdjoinEqTop' adjoin_omega_eq_top).map
@@ -83,6 +82,7 @@ noncomputable def isAdjoinRootMonic :
     exact (IsAdjoinRootMonic.mkOfAdjoinEqTop' adjoin_omega_eq_top).ker_map
   monic := by monicity!
 
+@[simp]
 theorem isAdjoinRootMonic_root : (isAdjoinRootMonic a b).root = (ω : QuadraticAlgebra R a b) := by
   simp [IsAdjoinRoot.root]
 
