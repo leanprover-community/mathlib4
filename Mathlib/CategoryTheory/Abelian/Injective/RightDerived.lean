@@ -300,6 +300,7 @@ lemma toRightDerivedZero_app_isoRightDerivedObj_hom :
         HomologicalComplex.homologyMap
           ((HomologicalComplex.singleMapHomologicalComplex F (.up ℕ) 0).inv.app X) _ ≫
         HomologicalComplex.homologyMap ((F.mapHomologicalComplex _).map I.ι) 0 := by
+  -- needs cleaning up
   dsimp [Functor.toRightDerivedZero, isoRightDerivedObj]
   simp only [Category.comp_id, Functor.map_id, Category.id_comp, ← Functor.map_comp, Category.assoc,
     isoPlusQ_hom, Functor.comp_obj, HomologicalComplex.homologyMapIso_inv,
@@ -315,14 +316,32 @@ lemma toRightDerivedZero_app_isoRightDerivedObj_hom :
     ← HomologicalComplex.homologyMap_comp, Iso.inv_hom_id, HomologicalComplex.homologyMap_id]
   rw [DerivedCategory.Plus.singleFunctorCompHomologyFunctorIso_inv_app]
   rw [HomologicalComplex.extendHomologyIso_inv_naturality_assoc]
-  rw [ComplexShape.Embedding.singleObjHomologySelfIso_inv_extendHomologyIso_inv_assoc]
+  rw [← ComplexShape.Embedding.singleObjHomologySelfIso_inv_homologyMap_extendSingleIso_inv_assoc]
   simp only [Category.assoc]
   congr 1
   trans
     HomologicalComplex.homologyMap
       ((HomologicalComplex.singleMapHomologicalComplex F (.up ℤ) 0).inv.app _ ≫
         (F.mapHomologicalComplex _).map I.ι') 0
-  · sorry
+  · dsimp
+    rw [Functor.map_comp_assoc, Functor.map_comp_assoc, Functor.map_comp]
+    dsimp
+    rw [Functor.map_comp_assoc, HomologicalComplex.homologyMap_comp]
+    rw [← dsimp% NatIso.naturality_1 ((Functor.isoWhiskerLeft (F.mapHomologicalComplex _)
+      (DerivedCategory.homologyFunctorFactors D 0))) I.ι']
+    simp only [← Category.assoc]; congr 1; simp only [Category.assoc]
+    rw [← Functor.map_comp, dsimp% (DerivedCategory.Plus.QCompιIso D).hom.naturality,
+      Functor.map_comp]
+    simp only [← Category.assoc]; congr 1; simp only [Category.assoc]
+    rw [dsimp% (DerivedCategory.homologyFunctorFactors D 0).inv.naturality]
+    congr 1
+    simp only [← Functor.map_comp]
+    -- needs very much a cleaning up...
+    dsimp [Functor.singleMapCochainComplexPlus, DerivedCategory.Plus.Q]
+    simp only [DerivedCategory.Plus.singleFunctorIso_inv_app, ObjectProperty.FullSubcategory.id_hom,
+      DerivedCategory.Plus.QCompιIso_hom_app, Functor.mapCochainComplexPlus_obj_obj,
+      CochainComplex.Plus.singleFunctor_obj_obj, Category.comp_id, Functor.map_comp]
+    erw [Functor.map_id, Category.id_comp, Category.id_comp,]
   · simp only [← HomologicalComplex.homologyMap_comp]
     congr 1
     rw [HomologicalComplex.extendMap_comp_assoc,

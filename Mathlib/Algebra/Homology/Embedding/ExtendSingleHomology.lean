@@ -26,22 +26,37 @@ variable {ι ι' : Type*} [DecidableEq ι] [DecidableEq ι']
   (X : C)
 
 @[reassoc]
+lemma cyclesMap_extendSingleIso_hom_singleObjCyclesSelfIso_hom :
+    cyclesMap ((extendSingleIso e X i i' h).hom) i' ≫
+      (singleObjCyclesSelfIso c' i' X).hom =
+    (extendCyclesIso ((single C c i).obj X) e h).hom ≫
+      (singleObjCyclesSelfIso c i X).hom := by
+  simp [singleObjCyclesSelfIso_hom, extendSingleIso_hom_f]
+
+@[reassoc]
 lemma homologyMap_extendSingleIso_hom_singleObjHomologySelfIso_hom :
     homologyMap ((extendSingleIso e X i i' h).hom) i' ≫
       (singleObjHomologySelfIso c' i' X).hom =
     (extendHomologyIso ((single C c i).obj X) e h).hom ≫
       (singleObjHomologySelfIso c i X).hom := by
-  sorry
+  simp [← cancel_epi (HomologicalComplex.homologyπ _ _),
+    cyclesMap_extendSingleIso_hom_singleObjCyclesSelfIso_hom]
 
 @[reassoc]
-lemma singleObjHomologySelfIso_inv_extendHomologyIso_inv :
-    (singleObjHomologySelfIso c i X).inv ≫
-      (extendHomologyIso ((single C c i).obj X) e h).inv =
+lemma singleObjOpcyclesSelfIso_hom_opcyclesMap_extendSingleIso_inv :
+    (singleObjOpcyclesSelfIso c' i' X).hom ≫
+      opcyclesMap ((extendSingleIso e X i i' h).inv) i' =
+    (singleObjOpcyclesSelfIso c i X).hom ≫
+      (extendOpcyclesIso ((single C c i).obj X) e h).inv := by
+  simp [singleObjOpcyclesSelfIso_hom, extendSingleIso_inv_f]
+
+@[reassoc]
+lemma singleObjHomologySelfIso_inv_homologyMap_extendSingleIso_inv :
     (singleObjHomologySelfIso c' i' X).inv ≫
-      homologyMap ((extendSingleIso e X i i' h).inv) i' := by
-  simp only [← cancel_mono (homologyMap ((extendSingleIso e X i i' h).hom) i'),
-    ← cancel_mono (singleObjHomologySelfIso c' i' X).hom,
-    Category.assoc, ← homologyMap_comp_assoc]
-  simp [homologyMap_extendSingleIso_hom_singleObjHomologySelfIso_hom]
+      homologyMap ((extendSingleIso e X i i' h).inv) i' =
+    (singleObjHomologySelfIso c i X).inv ≫
+      (extendHomologyIso ((single C c i).obj X) e h).inv := by
+  simp [← cancel_mono (HomologicalComplex.homologyι _ _),
+    singleObjOpcyclesSelfIso_hom_opcyclesMap_extendSingleIso_inv ]
 
 end ComplexShape.Embedding
