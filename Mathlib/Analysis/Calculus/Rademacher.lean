@@ -24,6 +24,7 @@ given (see `LipschitzOnWith.ae_differentiableWithinAt`).
 
 There are many proofs of Rademacher's theorem. We follow the one by Morrey, which is not the most
 elementary but maybe the most elegant once necessary prerequisites are set up.
+
 * Step 0: without loss of generality, one may assume that `f` is real-valued.
 * Step 1: Since a one-dimensional Lipschitz function has bounded variation, it is differentiable
   almost everywhere. With a Fubini argument, it follows that given any vector `v` then `f` is ae
