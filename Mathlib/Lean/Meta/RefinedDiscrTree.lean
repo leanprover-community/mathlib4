@@ -18,7 +18,7 @@ and includes many more features.
 
 ## New features
 
-- The keys `Key.lam`, `Key.forall` and `Key.bvar` have been introduced in order to allow for
+* The keys `Key.lam`, `Key.forall` and `Key.bvar` have been introduced in order to allow for
   matching under lambda and forall binders. `Key.lam` has arity 1 and indexes the body.
   `Key.forall` has arity 2 and indexes the domain and the body. The reason for not indexing the
   domain of a lambda expression is that it is usually already determined, for example in

@@ -38,9 +38,9 @@ to `∑ i : ι, v i`, which sends a combinatorial line to a homothetic copy of `
 
 ## Main results
 
-- `Combinatorics.Line.exists_mono_in_high_dimension`: The Hales-Jewett theorem.
-- `Combinatorics.Subspace.exists_mono_in_high_dimension`: The multidimensional Hales-Jewett theorem.
-- `Combinatorics.exists_mono_homothetic_copy`: A generalization of Van der Waerden's theorem.
+* `Combinatorics.Line.exists_mono_in_high_dimension`: The Hales-Jewett theorem.
+* `Combinatorics.Subspace.exists_mono_in_high_dimension`: The multidimensional Hales-Jewett theorem.
+* `Combinatorics.exists_mono_homothetic_copy`: A generalization of Van der Waerden's theorem.
 
 ## Implementation notes
 

@@ -16,20 +16,26 @@ This file introduces the Scott topology on a preorder.
 
 ## Main definitions
 
-- `Topology.scottHausdorff`: the Scott-Hausdorff topology is the topology whose closed sets are
+* `Topology.scottHausdorff`: the Scott-Hausdorff topology is the topology whose closed sets are
   `DirSupClosed`, i.e. closed under directed suprema.
-- `Topology.scott` - the Scott topology is defined as the join of the topology of upper sets and the
+* `Topology.scott` - the Scott topology is defined as the join of the topology of upper sets and the
   Scott-Hausdorff topology (the topological space where a set `u` is open if, when the least upper
   bound of a directed set `d` lies in `u` then there is a tail of `d` which is a subset of `u`).
 
 ## Main statements
 
-- `Topology.IsScott.isUpperSet_of_isOpen`: Scott open sets are upper.
-- `Topology.IsScott.isLowerSet_of_isClosed`: Scott closed sets are lower.
-- `Topology.IsScott.monotone_of_continuous`: Functions continuous w.r.t. the Scott topology are
+* `Topology.IsScott.isUpperSet_of_isOpen`: Scott open sets are upper.
+* `Topology.IsScott.isLowerSet_of_isClosed`: Scott closed sets are lower.
+* `Topology.IsScott.monotone_of_continuous`: Functions continuous w.r.t. the Scott topology are
   monotone.
-- `Topology.IsScott.scottContinuousOn_iff_continuous` - a function is Scott continuous (preserves
+* `Topology.IsScott.scottContinuousOn_iff_continuous` - a function is Scott continuous (preserves
   least upper bounds of directed sets) if and only if it is continuous w.r.t. the Scott topology.
+<<<<<<< ours
+||||||| base
+- `Topology.IsScott.instT0Space` - the Scott topology on a partial order is T₀.
+=======
+* `Topology.IsScott.instT0Space` - the Scott topology on a partial order is T₀.
+>>>>>>> theirs
 
 ## Implementation notes
 

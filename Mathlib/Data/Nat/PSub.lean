@@ -19,8 +19,8 @@ wrap the result in an `Option` type instead:
 
 ## Main definitions
 
-- `Nat.ppred`: a partial predecessor operation
-- `Nat.psub`: a partial subtraction operation
+* `Nat.ppred`: a partial predecessor operation
+* `Nat.psub`: a partial subtraction operation
 -/
 
 @[expose] public section

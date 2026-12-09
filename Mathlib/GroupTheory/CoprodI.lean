@@ -30,16 +30,16 @@ When `M i` are all groups, `Monoid.CoprodI M` is also a group
 
 ## Main definitions
 
-- `Monoid.CoprodI M`: the free product, defined as a quotient of a free monoid.
-- `Monoid.CoprodI.of {i} : M i →* Monoid.CoprodI M`.
-- `Monoid.CoprodI.lift : (∀ {i}, M i →* N) ≃ (Monoid.CoprodI M →* N)`: the universal property.
-- `Monoid.CoprodI.Word M`: the type of reduced words.
-- `Monoid.CoprodI.Word.equiv M : Monoid.CoprodI M ≃ word M`.
-- `Monoid.CoprodI.NeWord M i j`: an inductive description of non-empty words
+* `Monoid.CoprodI M`: the free product, defined as a quotient of a free monoid.
+* `Monoid.CoprodI.of {i} : M i →* Monoid.CoprodI M`.
+* `Monoid.CoprodI.lift : (∀ {i}, M i →* N) ≃ (Monoid.CoprodI M →* N)`: the universal property.
+* `Monoid.CoprodI.Word M`: the type of reduced words.
+* `Monoid.CoprodI.Word.equiv M : Monoid.CoprodI M ≃ word M`.
+* `Monoid.CoprodI.NeWord M i j`: an inductive description of non-empty words
   with first letter from `M i` and last letter from `M j`,
   together with an API (`singleton`, `append`, `head`, `tail`, `to_word`, `Prod`, `inv`).
   Used in the proof of the Ping-Pong-lemma.
-- `Monoid.CoprodI.lift_injective_of_ping_pong`: The Ping-Pong-lemma,
+* `Monoid.CoprodI.lift_injective_of_ping_pong`: The Ping-Pong-lemma,
   proving injectivity of the `lift`. See the documentation of that theorem for more information.
 
 ## Remarks

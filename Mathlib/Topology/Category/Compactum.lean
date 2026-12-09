@@ -55,19 +55,27 @@ topological space which satisfies `CompactSpace` and `T2Space`.
 We also add wrappers around structures which already exist. Here are the main ones, all in the
 `Compactum` namespace:
 
-- `forget : Compactum ⥤ Type*` is the forgetful functor, which induces a `ConcreteCategory`
+* `forget : Compactum ⥤ Type*` is the forgetful functor, which induces a `ConcreteCategory`
   instance for `Compactum`.
-- `free : Type* ⥤ Compactum` is the left adjoint to `forget`, and the adjunction is in `adj`.
-- `str : Ultrafilter X → X` is the structure map for `X : Compactum`.
+* `free : Type* ⥤ Compactum` is the left adjoint to `forget`, and the adjunction is in `adj`.
+* `str : Ultrafilter X → X` is the structure map for `X : Compactum`.
   The notation `X.str` is preferred.
-- `join : Ultrafilter (Ultrafilter X) → Ultrafilter X` is the monadic join for `X : Compactum`.
+* `join : Ultrafilter (Ultrafilter X) → Ultrafilter X` is the monadic join for `X : Compactum`.
   Again, the notation `X.join` is preferred.
-- `incl : X → Ultrafilter X` is the unit for `X : Compactum`. The notation `X.incl` is preferred.
+* `incl : X → Ultrafilter X` is the unit for `X : Compactum`. The notation `X.incl` is preferred.
 
 ## References
 
+<<<<<<< ours
 - [E. Manes, *Algebraic theories*][manes1976]
 - https://ncatlab.org/nlab/show/ultrafilter
+||||||| base
+- E. Manes, Algebraic Theories, Graduate Texts in Mathematics 26, Springer-Verlag, 1976.
+- https://ncatlab.org/nlab/show/ultrafilter
+=======
+* E. Manes, Algebraic Theories, Graduate Texts in Mathematics 26, Springer-Verlag, 1976.
+* https://ncatlab.org/nlab/show/ultrafilter
+>>>>>>> theirs
 -/
 
 @[expose] public section

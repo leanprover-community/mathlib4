@@ -16,7 +16,7 @@ In this file we present a proof of Hadamard's three-lines Theorem.
 
 ## Main result
 
-- `norm_le_interp_of_mem_verticalClosedStrip` :
+* `norm_le_interp_of_mem_verticalClosedStrip` :
   Hadamard three-line theorem: If `f` is a bounded function, continuous on
   `re ⁻¹' [l, u]` and differentiable on `re ⁻¹' (l, u)`, then for
   `M(x) := sup ((norm ∘ f) '' re ⁻¹' {x})`, that is `M(x)` is the supremum of the absolute value

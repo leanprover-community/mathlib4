@@ -336,8 +336,8 @@ This is a technical assumption that appears in several theorems,
 most notably in `ContinuousMap.continuous_comp'` and `ContinuousMap.continuous_eval`.
 It is satisfied in two cases:
 
-- if `X` is a locally compact topological space, for obvious reasons;
-- if `X` is a weakly locally compact topological space and `Y` is an R₁ space;
+* if `X` is a locally compact topological space, for obvious reasons;
+* if `X` is a weakly locally compact topological space and `Y` is an R₁ space;
   this fact is a simple generalization of the theorem
   saying that a weakly locally compact R₁ topological space is locally compact.
 -/
