@@ -11,17 +11,19 @@ public import Mathlib.LinearAlgebra.Matrix.Block
 # Block triangular matrices at a given level
 
 The motivating case is an upper triangular matrix whose first `k` diagonals on or above the main
-diagonal vanish. This file extends this condition to block triangular matrices.
+diagonal vanish. This file studies this concept in the generality of block triangular matrices.
 
-`Matrix.BlockTriangularAtLevel M b k` says that `M i j = 0` whenever `b j < b i + k`, where `b`
-labels the blocks and `k` is a natural number. The level-zero and level-one characterizations
-recover `Matrix.BlockTriangular` and `Matrix.StrictBlockTriangular`, respectively.
+`Matrix.BlockTriangularAtLevel M b k` says that `M i j = 0` whenever the closed interval from
+`b i` to `b j` contains at most `k` elements. The block labels belong to a locally finite linear
+order, and `k` is a natural number. Levels zero and one recover `Matrix.BlockTriangular` and
+`Matrix.StrictBlockTriangular`, respectively.
 
 The API follows `Mathlib.LinearAlgebra.Matrix.Block`.
 
 ## Main definitions
 
-* `Matrix.BlockTriangularAtLevel`: block triangularity with a specified additive separation.
+* `Matrix.BlockTriangularAtLevel`: block triangularity with a specified number of vanishing
+  diagonals.
 * `Matrix.IsUpperTriangularAtLevel` and `Matrix.IsLowerTriangularAtLevel`: the upper and lower
   triangular specializations of `Matrix.BlockTriangularAtLevel`.
 
@@ -45,27 +47,29 @@ namespace Matrix
 
 variable {α m n R : Type*} {M N : Matrix m m R} {b : m → α} {k l : ℕ}
 
-section LT
+section LinearOrder
 
-variable [LT α] [AddMonoidWithOne α]
+variable [LinearOrder α] [LocallyFiniteOrder α]
 
 section Zero
 
 variable [Zero R]
 
-/-- Entries less than `k` above the block diagonal specified by `b` vanish. -/
+/-- Entries vanish when the interval between their block labels has at most `k` elements. -/
 def BlockTriangularAtLevel (M : Matrix m m R) (b : m → α) (k : ℕ) : Prop :=
-  ∀ ⦃i j⦄, b j < b i + k → M i j = 0
+  ∀ ⦃i j⦄, (Finset.Icc (b i) (b j)).card ≤ k → M i j = 0
 
-/-- `M` is upper triangular at level `k`: entries vanish whenever `j < i + k`. -/
-abbrev IsUpperTriangularAtLevel [LT m] [AddMonoidWithOne m]
+/-- `M` is upper triangular at level `k`: entries below the diagonal vanish, together with the
+first `k` diagonals on or above it. -/
+abbrev IsUpperTriangularAtLevel [LinearOrder m] [LocallyFiniteOrder m]
     (M : Matrix m m R) (k : ℕ) : Prop :=
   M.BlockTriangularAtLevel id k
 
-/-- `M` is lower triangular at level `k`: entries vanish whenever `i < j + k`. -/
-abbrev IsLowerTriangularAtLevel [LT m] [AddMonoidWithOne m]
+/-- `M` is lower triangular at level `k`: entries above the diagonal vanish, together with the
+first `k` diagonals on or below it. -/
+abbrev IsLowerTriangularAtLevel [LinearOrder m] [LocallyFiniteOrder m]
     (M : Matrix m m R) (k : ℕ) : Prop :=
-  Mᵀ.BlockTriangularAtLevel id k
+  M.BlockTriangularAtLevel toDual k
 
 @[simp]
 protected theorem BlockTriangularAtLevel.submatrix {f : n → m}
@@ -81,35 +85,41 @@ theorem blockTriangularAtLevel_reindex_iff {b : n → α} {e : m ≃ n} :
   · convert! h.submatrix
     simp only [comp_assoc b e e.symm, Equiv.self_comp_symm, comp_id]
 
-section Transpose
-
-variable {α : Type*} [AddCommGroupWithOne α] [PartialOrder α] [IsOrderedAddMonoid α]
-  {b : m → α}
-
-protected theorem BlockTriangularAtLevel.transpose
-    (hM : M.BlockTriangularAtLevel b k) :
-    Mᵀ.BlockTriangularAtLevel (fun i ↦ -b i) k := by
-  intro i j hij
-  apply hM (i := j) (j := i)
-  dsimp at hij
-  rw [← sub_lt_iff_lt_add]
-  simpa only [neg_add, neg_neg, sub_eq_add_neg] using neg_lt_neg hij
+protected theorem BlockTriangularAtLevel.transpose :
+    M.BlockTriangularAtLevel b k → Mᵀ.BlockTriangularAtLevel (toDual ∘ b) k :=
+  swap
 
 @[simp]
-theorem blockTriangularAtLevel_transpose_iff :
-    Mᵀ.BlockTriangularAtLevel b k ↔ M.BlockTriangularAtLevel (fun i ↦ -b i) k := by
-  constructor <;> intro h <;> simpa using h.transpose
+protected theorem blockTriangularAtLevel_transpose_iff {b : m → αᵒᵈ} :
+    Mᵀ.BlockTriangularAtLevel b k ↔ M.BlockTriangularAtLevel (ofDual ∘ b) k :=
+  forall_comm
 
-end Transpose
+@[simp]
+theorem isUpperTriangularAtLevel_transpose_iff [LinearOrder m] [LocallyFiniteOrder m] :
+    Mᵀ.IsUpperTriangularAtLevel k ↔ M.IsLowerTriangularAtLevel k :=
+  forall_comm
 
 @[simp]
 protected theorem BlockTriangularAtLevel.zero :
     BlockTriangularAtLevel (0 : Matrix m m R) b k := fun _ _ _ => rfl
 
-instance decidableBlockTriangularAtLevel [DecidableEq R] [Fintype m] [DecidableLT α] :
+instance decidableBlockTriangularAtLevel [DecidableEq R] [Fintype m] :
     Decidable (M.BlockTriangularAtLevel b k) :=
-  decidable_of_iff (∀ ij : m × m, b ij.2 < b ij.1 + (k : α) → M ij.1 ij.2 = 0)
+  decidable_of_iff (∀ ij : m × m, (Finset.Icc (b ij.1) (b ij.2)).card ≤ k →
+      M ij.1 ij.2 = 0)
     ⟨fun h i j hij => h (i, j) hij, fun h _ hij => h hij⟩
+
+@[simp]
+theorem blockTriangularAtLevel_zero_iff :
+    M.BlockTriangularAtLevel b 0 ↔ M.BlockTriangular b := by
+  simp only [BlockTriangularAtLevel, Nat.le_zero, Finset.card_eq_zero,
+    Finset.Icc_eq_empty_iff, not_le, BlockTriangular]
+
+@[simp]
+theorem blockTriangularAtLevel_one_iff :
+    M.BlockTriangularAtLevel b 1 ↔ M.StrictBlockTriangular b := by
+  simp only [BlockTriangularAtLevel, Finset.card_le_one_iff_subsingleton, Finset.coe_Icc,
+    Set.subsingleton_Icc_iff, StrictBlockTriangular]
 
 end Zero
 
@@ -176,71 +186,19 @@ protected lemma BlockTriangularAtLevel.comp [Zero R] {M : Matrix m m (Matrix n n
     (M.comp m m n n R).BlockTriangularAtLevel (fun i ↦ b i.1) k :=
   fun _ _ hij => by simp [h hij]
 
-end LT
-
-@[simp]
-theorem blockTriangularAtLevel_zero_iff [LT α] [AddMonoidWithOne α] [Zero R] :
-    M.BlockTriangularAtLevel b 0 ↔ M.BlockTriangular b := by
-  simp only [BlockTriangularAtLevel, Nat.cast_zero, add_zero, BlockTriangular]
-
-@[simp]
-theorem blockTriangularAtLevel_one_iff [AddMonoidWithOne α] [LinearOrder α]
-    [SuccAddOrder α] [NoMaxOrder α] [Zero R] :
-    M.BlockTriangularAtLevel b 1 ↔ M.StrictBlockTriangular b := by
-  simp only [BlockTriangularAtLevel, Nat.cast_one, Order.lt_add_one_iff, StrictBlockTriangular]
+end LinearOrder
 
 section Order
 
-variable [AddMonoidWithOne α] [PartialOrder α] [Zero R]
-
-theorem BlockTriangularAtLevel.eq_zero_of_range_subset [AddRightMono α] {lo hi : α}
-    (hM : M.BlockTriangularAtLevel b k)
-    (hb : Set.range b ⊆ Set.Icc lo hi) (hk : hi < lo + k) : M = 0 := by
-  ext i j
-  apply hM
-  exact ((hb ⟨j, rfl⟩).2.trans_lt hk).trans_le
-    (add_le_add_left (hb ⟨i, rfl⟩).1 k)
-
-section Fin
-
-variable {r n : ℕ}
-
-theorem BlockTriangularAtLevel.eq_zero_of_fin_labels
-    {M : Matrix (Fin n) (Fin n) R} {b : Fin n → Fin r}
-    (hM : M.BlockTriangularAtLevel (fun i ↦ (b i).val) k) (hk : r ≤ k) : M = 0 := by
-  cases r with
-  | zero =>
-    ext i j
-    exact Fin.elim0 (b i)
-  | succ r =>
-    apply hM.eq_zero_of_range_subset (lo := 0) (hi := r)
-    · rintro _ ⟨i, rfl⟩
-      exact ⟨Nat.zero_le _, Nat.le_of_lt_succ (b i).isLt⟩
-    · simpa only [Nat.cast_id, zero_add] using Nat.lt_of_succ_le hk
-
-theorem BlockTriangularAtLevel.eq_zero_of_fin_val {M : Matrix (Fin n) (Fin n) R}
-    (hM : M.BlockTriangularAtLevel Fin.val k) (hk : n ≤ k) : M = 0 :=
-  hM.eq_zero_of_fin_labels (b := id) hk
-
-end Fin
-
-variable [AddLeftMono α] [ZeroLEOneClass α]
+variable [LinearOrder α] [LocallyFiniteOrder α] [Zero R]
 
 theorem BlockTriangularAtLevel.of_le (hM : M.BlockTriangularAtLevel b k) (hlk : l ≤ k) :
     M.BlockTriangularAtLevel b l :=
-  fun _ _ hij => hM (hij.trans_le (add_le_add_right (Nat.mono_cast hlk) _))
+  fun _ _ hij => hM (hij.trans hlk)
 
 theorem BlockTriangularAtLevel.blockTriangular (hM : M.BlockTriangularAtLevel b k) :
     M.BlockTriangular b :=
   blockTriangularAtLevel_zero_iff.mp (hM.of_le (Nat.zero_le k))
-
-end Order
-
-section Successor
-
-variable [AddMonoidWithOne α] [LinearOrder α] [SuccAddOrder α] [NoMaxOrder α] [Zero R]
-
-variable [AddLeftMono α] [ZeroLEOneClass α]
 
 theorem BlockTriangularAtLevel.strictBlockTriangular
     (hM : M.BlockTriangularAtLevel b k) (hk : 1 ≤ k) : M.StrictBlockTriangular b :=
@@ -255,12 +213,76 @@ theorem BlockTriangularAtLevel.toSquareBlock_eq_zero
     M.toSquareBlock b a = 0 :=
   (hM.strictBlockTriangular hk).toSquareBlock_eq_zero a
 
-end Successor
+theorem BlockTriangularAtLevel.eq_zero_of_range_subset {lo hi : α}
+    (hM : M.BlockTriangularAtLevel b k)
+    (hb : Set.range b ⊆ Set.Icc lo hi) (hk : (Finset.Icc lo hi).card ≤ k) : M = 0 := by
+  ext i j
+  apply hM
+  exact (Finset.card_le_card (Finset.Icc_subset_Icc (hb ⟨i, rfl⟩).1 (hb ⟨j, rfl⟩).2)).trans hk
+
+theorem BlockTriangularAtLevel.eq_zero_of_card_le [Fintype α]
+    (hM : M.BlockTriangularAtLevel b k) (hk : Fintype.card α ≤ k) : M = 0 := by
+  ext i j
+  exact hM ((Finset.card_le_univ _).trans hk)
+
+end Order
+
+section Multiplication
+
+variable [LinearOrder α] [LocallyFiniteOrder α] [Fintype m]
+
+protected theorem BlockTriangularAtLevel.mul [NonUnitalNonAssocSemiring R]
+    (hM : M.BlockTriangularAtLevel b k) (hN : N.BlockTriangularAtLevel b l) :
+    (M * N).BlockTriangularAtLevel b (k + l) := by
+  intro i j hij
+  apply Finset.sum_eq_zero
+  intro a _
+  by_cases hai : b a < b i
+  · simp [hM.blockTriangular hai]
+  by_cases haj : b j < b a
+  · simp [hN.blockTriangular haj]
+  have hu : Finset.Icc (b i) (b a) ∪ Finset.Icc (b a) (b j) = Finset.Icc (b i) (b j) := by
+    grind
+  have hi : Finset.Icc (b i) (b a) ∩ Finset.Icc (b a) (b j) = {b a} := by grind
+  have hc := Finset.card_union_add_card_inter (Finset.Icc (b i) (b a)) (Finset.Icc (b a) (b j))
+  rw [hu, hi, Finset.card_singleton] at hc
+  by_cases h : (Finset.Icc (b i) (b a)).card ≤ k
+  · simp [hM h]
+  · have h' : (Finset.Icc (b a) (b j)).card ≤ l := by omega
+    simp [hN h']
+
+theorem BlockTriangularAtLevel.mul_blockTriangular [NonUnitalNonAssocSemiring R]
+    (hM : M.BlockTriangularAtLevel b k) (hN : N.BlockTriangular b) :
+    (M * N).BlockTriangularAtLevel b k :=
+  hM.mul (blockTriangularAtLevel_zero_iff.mpr hN)
+
+theorem BlockTriangular.mul_blockTriangularAtLevel [NonUnitalNonAssocSemiring R]
+    (hM : M.BlockTriangular b) (hN : N.BlockTriangularAtLevel b k) :
+    (M * N).BlockTriangularAtLevel b k := by
+  simpa only [Nat.zero_add] using (blockTriangularAtLevel_zero_iff.mpr hM).mul hN
+
+theorem BlockTriangularAtLevel.mul_strictBlockTriangular [NonUnitalNonAssocSemiring R]
+    (hM : M.BlockTriangularAtLevel b k) (hN : N.StrictBlockTriangular b) :
+    (M * N).BlockTriangularAtLevel b (k + 1) :=
+  hM.mul (blockTriangularAtLevel_one_iff.mpr hN)
+
+theorem StrictBlockTriangular.mul_blockTriangularAtLevel [NonUnitalNonAssocSemiring R]
+    (hM : M.StrictBlockTriangular b) (hN : N.BlockTriangularAtLevel b k) :
+    (M * N).BlockTriangularAtLevel b (k + 1) := by
+  simpa only [Nat.add_comm] using (blockTriangularAtLevel_one_iff.mpr hM).mul hN
+
+protected theorem BlockTriangularAtLevel.pow [DecidableEq m] [Semiring R]
+    (hM : M.BlockTriangularAtLevel b k) (p : ℕ) :
+    (M ^ p).BlockTriangularAtLevel b (p * k) := by
+  induction p with
+  | zero => simp only [pow_zero, zero_mul, blockTriangularAtLevel_zero_iff, blockTriangular_one]
+  | succ p ih => simpa only [pow_succ, Nat.succ_mul] using ih.mul hM
+
+end Multiplication
 
 section TraceDet
 
-variable [AddMonoidWithOne α] [LinearOrder α] [SuccAddOrder α] [NoMaxOrder α]
-  [AddLeftMono α] [ZeroLEOneClass α]
+variable [LinearOrder α] [LocallyFiniteOrder α]
 
 theorem BlockTriangularAtLevel.trace_eq_zero [Fintype m] [AddCommMonoid R]
     (hM : M.BlockTriangularAtLevel b k) (hk : 1 ≤ k) : M.trace = 0 :=
@@ -272,76 +294,40 @@ theorem BlockTriangularAtLevel.det_eq_zero [Fintype m] [DecidableEq m] [Nonempty
 
 end TraceDet
 
-section Multiplication
-
-variable [AddMonoidWithOne α] [LinearOrder α] [AddRightMono α] [Fintype m]
-
-protected theorem BlockTriangularAtLevel.mul [NonUnitalNonAssocSemiring R]
-    (hM : M.BlockTriangularAtLevel b k) (hN : N.BlockTriangularAtLevel b l) :
-    (M * N).BlockTriangularAtLevel b (k + l) := by
-  intro i j hij
-  apply Finset.sum_eq_zero
-  intro a _
-  by_cases hai : b a < b i + (k : α)
-  · simp [hM hai]
-  · have haj : b j < b a + (l : α) :=
-      (hij.trans_eq (by rw [Nat.cast_add, add_assoc])).trans_le
-        (add_le_add_left (le_of_not_gt hai) l)
-    simp [hN haj]
-
-protected theorem BlockTriangularAtLevel.pow [DecidableEq m] [Semiring R]
-    (hM : M.BlockTriangularAtLevel b k) (p : ℕ) :
-    (M ^ p).BlockTriangularAtLevel b (p * k) := by
-  induction p with
-  | zero => simp only [pow_zero, zero_mul, blockTriangularAtLevel_zero_iff, blockTriangular_one]
-  | succ p ih => simpa only [pow_succ, Nat.succ_mul] using ih.mul hM
-
-end Multiplication
-
 section Triangular
 
-variable [LT m] [AddMonoidWithOne m] [Zero R]
+variable [LinearOrder m] [LocallyFiniteOrder m] [Zero R]
 
 theorem isUpperTriangularAtLevel_zero_iff : M.IsUpperTriangularAtLevel 0 ↔ M.IsUpperTriangular :=
   blockTriangularAtLevel_zero_iff
 
-theorem isLowerTriangularAtLevel_zero_iff : M.IsLowerTriangularAtLevel 0 ↔ M.IsLowerTriangular := by
-  rw [IsLowerTriangularAtLevel, blockTriangularAtLevel_zero_iff]
-  exact forall_comm
-
-@[simp]
-theorem isUpperTriangularAtLevel_transpose_iff :
-    Mᵀ.IsUpperTriangularAtLevel k ↔ M.IsLowerTriangularAtLevel k :=
-  Iff.rfl
-
-@[simp]
-theorem isLowerTriangularAtLevel_transpose_iff :
-    Mᵀ.IsLowerTriangularAtLevel k ↔ M.IsUpperTriangularAtLevel k := by
-  simp only [IsLowerTriangularAtLevel, transpose_transpose, IsUpperTriangularAtLevel]
-
-end Triangular
-
-section TriangularSuccessor
-
-variable [AddMonoidWithOne m] [LinearOrder m] [SuccAddOrder m] [NoMaxOrder m] [Zero R]
+theorem isLowerTriangularAtLevel_zero_iff : M.IsLowerTriangularAtLevel 0 ↔ M.IsLowerTriangular :=
+  blockTriangularAtLevel_zero_iff
 
 theorem isUpperTriangularAtLevel_one_iff :
     M.IsUpperTriangularAtLevel 1 ↔ M.IsStrictlyUpperTriangular :=
   blockTriangularAtLevel_one_iff
 
 theorem isLowerTriangularAtLevel_one_iff :
-    M.IsLowerTriangularAtLevel 1 ↔ M.IsStrictlyLowerTriangular := by
-  rw [IsLowerTriangularAtLevel, blockTriangularAtLevel_one_iff]
-  exact forall_comm
+    M.IsLowerTriangularAtLevel 1 ↔ M.IsStrictlyLowerTriangular :=
+  blockTriangularAtLevel_one_iff
 
-end TriangularSuccessor
+theorem IsUpperTriangularAtLevel.eq_zero [Fintype m]
+    (hM : M.IsUpperTriangularAtLevel k) (hk : Fintype.card m ≤ k) : M = 0 :=
+  hM.eq_zero_of_card_le hk
+
+theorem IsLowerTriangularAtLevel.eq_zero [Fintype m]
+    (hM : M.IsLowerTriangularAtLevel k) (hk : Fintype.card m ≤ k) : M = 0 :=
+  hM.eq_zero_of_card_le hk
+
+end Triangular
 
 section Commutator
 
 variable [Fintype m]
 
 theorem BlockTriangularAtLevel.commutator
-    [AddMonoidWithOne α] [LinearOrder α] [AddRightMono α] [NonUnitalRing R]
+    [LinearOrder α] [LocallyFiniteOrder α] [NonUnitalRing R]
     (hM : M.BlockTriangularAtLevel b k) (hN : N.BlockTriangularAtLevel b l) :
     ⁅M, N⁆.BlockTriangularAtLevel b (k + l) :=
   (hM.mul hN).sub (by simpa only [Nat.add_comm] using hN.mul hM)
