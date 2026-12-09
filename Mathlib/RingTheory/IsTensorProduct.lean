@@ -741,6 +741,7 @@ Let the following be a commutative diagram of rings
   R' →  S' →  T'
 ```
 where the left-hand square is a pushout. Then the following are equivalent:
+
 - the big rectangle is a pushout.
 - the right-hand square is a pushout.
 

@@ -72,7 +72,7 @@ variable [FunLike F A B] [NonUnitalAlgHomClass F R A B]
 
 /-- Turn an element of a type `F` satisfying `NonUnitalAlgHomClass F R A B` and `StarHomClass F A B`
 into an actual `NonUnitalStarAlgHom`. -/
-def _root_.NonUnitalStarAlgHom.ofClass [StarHomClass F A B] (f : F) : A →⋆ₙₐ[R] B :=
+protected def _root_.NonUnitalStarAlgHom.ofClass [StarHomClass F A B] (f : F) : A →⋆ₙₐ[R] B :=
   { (f : A →ₙₐ[R] B) with
     map_star' := map_star f }
 
@@ -110,7 +110,7 @@ initialize_simps_projections NonUnitalStarAlgHom
 @[simp]
 protected theorem coe_ofClass {F : Type*} [FunLike F A B] [NonUnitalAlgHomClass F R A B]
     [StarHomClass F A B] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(NonUnitalStarAlgHom.ofClass f) = f := rfl
 
 @[deprecated (since := "2026-09-07")] alias coe_coe := NonUnitalStarAlgHom.coe_ofClass
 
@@ -299,7 +299,7 @@ variable [StarHomClass F A B]
 
 /-- Turn an element of a type `F` satisfying `AlgHomClass F R A B` and `StarHomClass F A B` into an
 actual `StarAlgHom`. -/
-def _root_.StarAlgHom.ofClass (f : F) : A →⋆ₐ[R] B :=
+protected def _root_.StarAlgHom.ofClass (f : F) : A →⋆ₐ[R] B :=
   { (AlgHom.ofClass f) with
     map_star' := map_star f }
 
@@ -329,7 +329,7 @@ instance : StarHomClass (A →⋆ₐ[R] B) A B where
 
 @[simp]
 protected theorem coe_ofClass {F : Type*} [FunLike F A B] [AlgHomClass F R A B] [StarHomClass F A B]
-    (f : F) : ⇑(ofClass f) = f :=
+    (f : F) : ⇑(StarAlgHom.ofClass f) = f :=
   rfl
 
 @[deprecated (since := "2026-09-07")] alias coe_coe := StarAlgHom.coe_ofClass
@@ -637,7 +637,7 @@ alias NonUnitalAlgEquivClass := AlgEquivClass
 
 /-- Turn an element of a type `F` satisfying `AlgEquivClass F R A B` and `StarHomClass F A B` into
 an actual `StarAlgEquiv`. -/
-def StarAlgEquiv.ofClass {F R A B : Type*}
+protected def StarAlgEquiv.ofClass {F R A B : Type*}
     [Add A] [Mul A] [SMul R A] [Star A] [Add B] [Mul B] [SMul R B] [Star B]
     [EquivLike F A B] [AlgEquivClass F R A B] [StarHomClass F A B] (f : F) : A ≃⋆ₐ[R] B :=
   { RingEquiv.ofClass f with
