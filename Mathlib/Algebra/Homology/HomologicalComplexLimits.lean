@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Finite
 
 import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Limits and colimits in the category of homological complexes
 
@@ -129,7 +132,6 @@ def isColimitOfEval (s : Cocone F)
     intro j
     dsimp
     simp only [← comp_f, hm]
-
 
 variable [∀ (n : ι), HasColimit (F ⋙ HomologicalComplex.eval C c n)]
 

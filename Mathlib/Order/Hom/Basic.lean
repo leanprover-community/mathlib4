@@ -18,6 +18,7 @@ homomorphism `f : α →o β` is a function `α → β` along with a proof that 
 ## Main definitions
 
 In this file we define the following bundled monotone maps:
+
 * `OrderHom α β` a.k.a. `α →o β`: Preorder homomorphism.
   An `OrderHom α β` is a function `f : α → β` such that `a₁ ≤ a₂ → f a₁ ≤ f a₂`
 * `OrderEmbedding α β` a.k.a. `α ↪o β`: Relation embedding.
@@ -115,7 +116,10 @@ infixl:25 " ≃o " => OrderIso
 @[macro_inline]
 instance (α β : Type*) [LE α] [LE β] : FunLike (α ↪o β) α β := RelEmbedding.instFunLike
 @[macro_inline]
-instance (α β : Type*) [LE α] [LE β] : FunLike (α ≃o β) α β := RelIso.instFunLike
+instance (α β : Type*) [LE α] [LE β] : EquivLike (α ≃o β) α β := RelIso.instEquivLike
+@[macro_inline]
+instance (α β : Type*) [LE α] [LE β] : FunLike (α ≃o β) α β :=
+  (instEquivLikeOrderIso α β).toFunLike
 
 section
 
@@ -141,18 +145,12 @@ export OrderIsoClass (map_le_map_iff)
 
 attribute [simp] map_le_map_iff
 
-/-- Turn an element of a type `F` satisfying `OrderIsoClass F α β` into an actual
-`OrderIso`. This is declared as the default coercion from `F` to `α ≃o β`. -/
-@[coe]
-def OrderIso.ofClass [LE α] [LE β] [EquivLike F α β] [OrderIsoClass F α β] (f : F) :
+/-- Turn an element of a type `F` satisfying `OrderIsoClass F α β` into an actual `OrderIso`. -/
+protected def OrderIso.ofClass [LE α] [LE β] [EquivLike F α β] [OrderIsoClass F α β] (f : F) :
     α ≃o β :=
   { EquivLike.toEquiv f with map_rel_iff' := map_le_map_iff f }
 
 @[deprecated (since := "2026-09-02")] alias OrderIsoClass.toOrderIso := OrderIso.ofClass
-
-/-- Any type satisfying `OrderIsoClass` can be cast into `OrderIso` via `OrderIso.ofClass`. -/
-instance [LE α] [LE β] [EquivLike F α β] [OrderIsoClass F α β] : CoeTC F (α ≃o β) :=
-  ⟨.ofClass⟩
 
 -- See note [lower instance priority]
 instance (priority := 100) OrderIsoClass.toOrderHomClass [LE α] [LE β]
@@ -169,16 +167,10 @@ protected theorem monotone (f : F) : Monotone f := fun _ _ => map_rel f
 @[gcongr]
 protected theorem mono (f : F) : Monotone f := fun _ _ => map_rel f
 
-/-- Turn an element of a type `F` satisfying `OrderHomClass F α β` into an actual
-`OrderHom`. This is declared as the default coercion from `F` to `α →o β`. -/
-@[coe]
-def _root_.OrderHom.ofClass (f : F) : α →o β where
+/-- Turn an element of a type `F` satisfying `OrderHomClass F α β` into an actual `OrderHom`. -/
+protected def _root_.OrderHom.ofClass (f : F) : α →o β where
   toFun := f
   monotone' := OrderHomClass.monotone f
-
-/-- Any type satisfying `OrderHomClass` can be cast into `OrderHom` via `OrderHom.ofClass`. -/
-instance : CoeTC F (α →o β) :=
-  ⟨.ofClass⟩
 
 @[deprecated (since := "2026-09-02")] alias toOrderHom := OrderHom.ofClass
 
@@ -232,6 +224,10 @@ instance : FunLike (α →o β) α β where
 instance : OrderHomClass (α →o β) α β where
   map_rel f _ _ h := f.monotone' h
 
+@[simp]
+protected theorem coe_ofClass [FunLike F α β] [OrderHomClass F α β] (f : F) :
+    ⇑(OrderHom.ofClass f) = f := rfl
+
 @[simp] theorem coe_mk (f : α → β) (hf : Monotone f) : ⇑(mk f hf) = f := rfl
 
 protected theorem monotone (f : α →o β) : Monotone f :=
@@ -257,9 +253,7 @@ theorem ext (f g : α →o β) (h : (f : α → β) = g) : f = g :=
 
 @[simp] theorem coe_eq (f : α →o β) : .ofClass f = f := rfl
 
-@[simp] theorem _root_.OrderHomClass.coe_coe {F} [FunLike F α β] [OrderHomClass F α β] (f : F) :
-    ⇑(f : α →o β) = f :=
-  rfl
+@[deprecated (since := "2026-12-04")] alias _root_.OrderHomClass.coe_coe := OrderHom.coe_ofClass
 
 /-- One can lift an unbundled monotone function to a bundled one. -/
 protected instance canLift : CanLift (α → β) (α →o β) (↑) Monotone where
@@ -482,7 +476,7 @@ def piIso : (α →o ∀ i, π i) ≃o ∀ i, α →o π i where
   map_rel_iff' := forall_comm
 
 /-- `Subtype.val` as a bundled monotone function. -/
-@[simps -fullyApplied]
+@[simps -fullyApplied, implicit_reducible]
 def Subtype.val (p : α → Prop) : Subtype p →o α :=
   ⟨_root_.Subtype.val, fun _ _ h => h⟩
 
@@ -492,6 +486,17 @@ def _root_.Subtype.orderEmbedding {p q : α → Prop} (h : ∀ a, p a → q a) :
     {x // p x} ↪o {x // q x} :=
   { Subtype.impEmbedding _ _ h with
     map_rel_iff' := by aesop }
+
+/-- `Equiv.subtypeEquivRight` as an order isomorphism. -/
+@[simps! apply_coe toEquiv]
+def _root_.Subtype.orderIso {p q : α → Prop} (h : ∀ a, p a ↔ q a) :
+    {x // p x} ≃o {x // q x} :=
+  { Equiv.subtypeEquivRight h with
+    __ := Subtype.orderEmbedding (h · |>.mp) }
+
+@[simp]
+theorem _root_.Subtype.symm_orderIso {p q : α → Prop} (h : ∀ a, p a ↔ q a) :
+    (Subtype.orderIso h).symm = Subtype.orderIso (h · |>.symm) := rfl
 
 /-- There is a unique monotone map from a subsingleton to itself. -/
 instance unique [Subsingleton α] : Unique (α →o α) where
@@ -596,18 +601,13 @@ theorem id_toEmbedding : (id α).toEmbedding = Function.Embedding.refl α :=
 abbrev comp (f : α ↪o β) (g : β ↪o γ) : α ↪o γ :=
   RelEmbedding.trans f g
 
-@[simp]
 theorem coe_comp (f : α ↪o β) (g : β ↪o γ) : f.comp g = g ∘ f :=
   rfl
 
-@[simp]
-theorem id_comp (f : α ↪o β) : (id α).comp f = f := by
-  ext
+theorem id_comp (f : α ↪o β) : (id α).comp f = f :=
   rfl
 
-@[simp]
-theorem comp_id (f : α ↪o β) : f.comp (id β) = f := by
-  ext
+theorem comp_id (f : α ↪o β) : f.comp (id β) = f :=
   rfl
 
 theorem comp_assoc (f : α ↪o β) (g : β ↪o γ) (h : γ ↪o δ) :
@@ -788,6 +788,10 @@ instance : OrderIsoClass (α ≃o β) α β where
   map_le_map_iff f _ _ := f.map_rel_iff'
 
 @[simp]
+protected theorem coe_ofClass [EquivLike F α β] [OrderIsoClass F α β] (f : F) :
+    ⇑(OrderIso.ofClass f) = f := rfl
+
+@[simp]
 theorem toFun_eq_coe {f : α ≃o β} : f.toFun = f :=
   rfl
 
@@ -817,6 +821,19 @@ lemma ofBijective_apply_symm_apply (f : α → β) (hf hf') (x : β) :
 lemma ofBijective_symm_apply_apply (f : α → β) (hf hf') (x : α) :
     (ofBijective f hf hf').symm (f x) = x :=
   (ofBijective f hf hf').symm_apply_apply x
+
+section toOrderHom
+
+variable {α β : Type*} [Preorder α] [Preorder β]
+
+/-- Reinterpret an order isomorphism as an order homomorphism. -/
+def toOrderHom (e : α ≃o β) : α →o β := .ofClass e
+
+@[simp]
+theorem coe_toOrderHom (e : α ≃o β) : ⇑e.toOrderHom = e :=
+  rfl
+
+end toOrderHom
 
 /-- Reinterpret an order isomorphism as an order embedding. -/
 def toOrderEmbedding (e : α ≃o β) : α ↪o β :=
@@ -895,7 +912,6 @@ theorem symm_injective : Function.Injective (symm : α ≃o β → β ≃o α) :
 theorem toEquiv_symm (e : α ≃o β) : e.symm.toEquiv = e.toEquiv.symm :=
   rfl
 
-@[simp]
 theorem coe_toEquiv (e : α ≃o β) : ⇑e.toEquiv = e := rfl
 
 @[simp]
@@ -954,8 +970,8 @@ order homomorphisms gives an order isomorphism between the two function prosets.
 @[simps apply symm_apply]
 def arrowCongr {α β γ δ} [Preorder α] [Preorder β] [Preorder γ] [Preorder δ]
     (f : α ≃o γ) (g : β ≃o δ) : (α →o β) ≃o (γ →o δ) where
-  toFun p := .comp g <| .comp p f.symm
-  invFun p := .comp g.symm <| .comp p f
+  toFun p := .comp g.toOrderHom <| .comp p f.symm.toOrderHom
+  invFun p := .comp g.symm.toOrderHom <| .comp p f.toOrderHom
   left_inv p := DFunLike.coe_injective <| by
     change (g.symm ∘ g) ∘ p ∘ (f.symm ∘ f) = p
     simp only [← OrderIso.coe_trans, Function.id_comp,
@@ -965,8 +981,8 @@ def arrowCongr {α β γ δ} [Preorder α] [Preorder β] [Preorder γ] [Preorder
     simp only [← OrderIso.coe_trans, Function.id_comp,
                OrderIso.symm_trans_self, OrderIso.coe_refl, Function.comp_id]
   map_rel_iff' {p q} := by
-    simp only [Equiv.coe_fn_mk, OrderHom.le_def, OrderHom.comp_coe,
-               OrderHomClass.coe_coe, Function.comp_apply, map_le_map_iff]
+    simp only [Equiv.coe_fn_mk, ge_iff_le, OrderHom.le_def, OrderHom.comp_coe, coe_toOrderHom,
+      Function.comp_apply, map_le_map_iff]
     exact Iff.symm f.forall_congr_left
 
 @[simp] lemma arrowCongr_refl {α β : Type*} [Preorder α] [Preorder β] :
@@ -1039,7 +1055,6 @@ theorem orderIsoCongr_apply (f : α ≃o γ) (g : β ≃o δ) (h : α ≃o β) :
     orderIsoCongr f g h = .trans (.trans f.symm h) g :=
   rfl
 
-@[simp]
 theorem orderIsoCongr_symm_apply (f : α ≃o γ) (g : β ≃o δ) (h : γ ≃o δ) :
     (orderIsoCongr f g).symm h = .trans (.trans f h) g.symm :=
   rfl
@@ -1401,17 +1416,11 @@ theorem OrderIso.isMax_apply {α β : Type*} [Preorder α] [Preorder β] (f : α
   exact f.symm.strictMono.isMax_of_apply
 
 /-- Note that this goal could also be stated `(Disjoint on f) a b` -/
+@[to_dual /-- Note that this goal could also be stated `(Codisjoint on f) a b` -/]
 theorem Disjoint.map_orderIso [SemilatticeInf α] [OrderBot α] [SemilatticeInf β] [OrderBot β]
     {a b : α} (f : α ≃o β) (ha : Disjoint a b) : Disjoint (f a) (f b) := by
   rw [disjoint_iff_inf_le, ← f.map_inf, ← f.map_bot]
   exact f.monotone ha.le_bot
-
-/-- Note that this goal could also be stated `(Codisjoint on f) a b` -/
-@[to_dual existing] -- We can remove this use of `existing` once we get https://github.com/leanprover-community/mathlib4/pull/32438
-theorem Codisjoint.map_orderIso [SemilatticeSup α] [OrderTop α] [SemilatticeSup β] [OrderTop β]
-    {a b : α} (f : α ≃o β) (ha : Codisjoint a b) : Codisjoint (f a) (f b) := by
-  rw [codisjoint_iff_le_sup, ← f.map_sup, ← f.map_top]
-  exact f.monotone ha.top_le
 
 @[to_dual (attr := simp)]
 theorem disjoint_map_orderIso_iff [SemilatticeInf α] [OrderBot α] [SemilatticeInf β] [OrderBot β]
