@@ -269,7 +269,7 @@ lemma subsingleton_of_stabilizer_lt_of_subset {B : Set α}
       subst hBs'
       obtain ⟨g', hg', hg's⟩ := exists_mem_notMem_of_lt hG
       have h := (isBlock_iff_smul_eq_or_disjoint.mp hB ⟨g', hg'⟩).resolve_left hg's
-      apply subsingleton_of_image (MulAction.injective g').injOn 
+      apply subsingleton_of_image (MulAction.injective g').injOn
       apply hB_not_le_sc (⟨g', hg'⟩ • B) (hB.translate _)
       exact Disjoint.subset_compl_right h
   -- `IsTrivialBlock (Subtype.val ⁻¹' B : Set s)`
