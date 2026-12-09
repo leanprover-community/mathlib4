@@ -300,8 +300,7 @@ variable [Semiring R] [PartialOrder R] [IsOrderedRing R]
 variable [AddCommMonoid E] [PartialOrder E] [IsOrderedAddMonoid E] [Module R E] [PosSMulMono R E]
 
 /-- The pointed cone of nonnegative elements in an ordered module. This is also known as *positive
-cone* in the literature, but we use `nonneg` for consistency with other
-cone types. -/
+cone* in the literature, but we use `nonneg` for consistency with other cone types. -/
 @[simps!]
 def nonneg : PointedCone R E where
   __ := AddSubmonoid.nonneg E
