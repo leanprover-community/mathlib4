@@ -12,6 +12,8 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 /-!
+# Harmonic numbers
+
 This file defines the harmonic numbers.
 
 * `Mathlib/NumberTheory/Harmonic/Int.lean` proves that the `n`th harmonic number is not an integer.

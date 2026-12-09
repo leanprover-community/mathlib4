@@ -553,6 +553,8 @@ end IntermediateField
 
 namespace AlgHom
 
+section fieldRange
+
 variable (f : L →ₐ[K] L')
 
 /-- The range of an algebra homomorphism, as an intermediate field. -/
@@ -569,8 +571,12 @@ theorem fieldRange_toSubfield : f.fieldRange.toSubfield = (f : L →+* L').field
   rfl
 
 variable {f} in
-@[simp]
 theorem mem_fieldRange {y : L'} : y ∈ f.fieldRange ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+variable {f} in
+@[simp]
+theorem mem_fieldRange' {y : L'} : y ∈ f.fieldRange ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 /-- The isomorphism from `L` to the field range of the `AlgHom` `f`, sending `x` to `f x`. -/
@@ -579,6 +585,30 @@ noncomputable def equivFieldRange : L ≃ₐ[K] f.fieldRange :=
   .ofBijective f.rangeRestrict ⟨f.rangeRestrict.injective, fun ⟨_, ⟨x, hx⟩⟩ ↦ ⟨x, Subtype.ext hx⟩⟩
 
 @[deprecated (since := "2026-06-20")] alias equivFieldRange_apply := equivFieldRange_apply_coe
+
+end fieldRange
+
+section fieldEqualizer
+
+variable {R : Type*} [Ring R] [Algebra K R]
+
+/-- The equalizer of two field homomorphisms both fixing `K`. -/
+@[simps toSubalgebra]
+def fieldEqualizer (ϕ ψ : L →ₐ[K] R) : IntermediateField K L where
+  toSubalgebra := ϕ.equalizer ψ
+  inv_mem' _ := eq_on_inv₀ _ _
+
+@[simp]
+theorem coe_fieldEqualizer (ϕ ψ : L →ₐ[K] R) : ϕ.fieldEqualizer ψ = {x | ϕ x = ψ x} := rfl
+
+@[simp]
+theorem mem_fieldEqualizer (φ ψ : L →ₐ[K] R) (x : L) : x ∈ fieldEqualizer φ ψ ↔ φ x = ψ x :=
+  Iff.rfl
+
+theorem le_fieldEqualizer {φ ψ : L →ₐ[K] R} {S : IntermediateField K L} :
+    S ≤ fieldEqualizer φ ψ ↔ Set.EqOn φ ψ S := Iff.rfl
+
+end fieldEqualizer
 
 end AlgHom
 

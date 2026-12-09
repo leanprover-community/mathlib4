@@ -67,7 +67,7 @@ export CompactlySupportedContinuousMapClass (hasCompactSupport)
 
 /-- Turn a bundled morphism with a `CompactlySupportedContinuousMapClass` instance
 into a `CompactlySupportedContinuousMap`. -/
-def CompactlySupportedContinuousMap.ofClass [Zero β] [TopologicalSpace β] [FunLike F α β]
+protected def CompactlySupportedContinuousMap.ofClass [Zero β] [TopologicalSpace β] [FunLike F α β]
     [CompactlySupportedContinuousMapClass F α β] (f : F) :
     C_c(α, β) where
   toFun := f
@@ -92,7 +92,7 @@ instance : FunLike C_c(α, β) α β where
 
 @[simp]
 protected lemma coe_ofClass [FunLike F α β] [CompactlySupportedContinuousMapClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(CompactlySupportedContinuousMap.ofClass f) = f := rfl
 
 protected lemma hasCompactSupport (f : C_c(α, β)) : HasCompactSupport f := f.hasCompactSupport'
 
@@ -693,7 +693,7 @@ protected lemma exists_add_of_le {f₁ f₂ : C_c(α, ℝ≥0)} (h : f₁ ≤ f�
     intro x hx
     contrapose hx
     simp only [ContinuousMap.toFun_eq_coe, coe_toContinuousMap, Set.mem_union, Function.mem_support,
-      ne_eq, not_or, Decidable.not_not, ContinuousMap.coe_sub, Pi.sub_apply] at hx ⊢
+      ne_eq, not_or, Decidable.not_not, FunLike.coe_sub, Pi.sub_apply] at hx ⊢
     simp [hx.1, hx.2]
   · ext x
     simpa [← NNReal.coe_add] using add_tsub_cancel_of_le (h x)

@@ -135,9 +135,6 @@ theorem _root_.RelIso.ordinalType_congr {α β} {r : α → α → Prop} {s : β
     [IsWellOrder α r] [IsWellOrder β s] (h : r ≃r s) : type r = type s :=
   type_eq.2 ⟨h⟩
 
-@[deprecated (since := "2026-05-25")]
-alias _root_.RelIso.ordinal_type_eq := RelIso.ordinalType_congr
-
 theorem _root_.OrderIso.ordinalType_congr {α β} [LinearOrder α] [LinearOrder β]
     [WellFoundedLT α] [WellFoundedLT β] (h : α ≃o β) : typeLT α = typeLT β :=
   h.toRelIsoLT.ordinalType_congr
@@ -182,10 +179,6 @@ theorem type_unit : type (@emptyRelation Unit) = 1 :=
 
 instance instNeZeroOne : NeZero (1 : Ordinal) :=
   ⟨type_ne_zero_of_nonempty _⟩
-
-@[deprecated _root_.one_ne_zero +typeChanged (since := "2026-05-12")]
-protected theorem one_ne_zero : (1 : Ordinal) ≠ 0 :=
-  _root_.one_ne_zero
 
 instance nontrivial : Nontrivial Ordinal.{u} :=
   ⟨⟨1, 0, one_ne_zero⟩⟩
@@ -862,22 +855,6 @@ instance canonicallyOrderedAdd : CanonicallyOrderedAdd Ordinal where
   le_add_self a b := by simpa using add_le_add_left bot_le a
   le_self_add a b := by simpa using add_le_add_right bot_le a
 
-@[deprecated zero_max +typeChanged (since := "2026-05-07")]
-theorem max_zero_left : ∀ a : Ordinal, max 0 a = a :=
-  zero_max
-
-@[deprecated max_zero +typeChanged (since := "2026-05-07")]
-theorem max_zero_right : ∀ a : Ordinal, max a 0 = a :=
-  max_zero
-
-@[deprecated _root_.max_eq_zero +typeChanged (since := "2026-05-07")]
-protected theorem max_eq_zero {a b : Ordinal} : max a b = 0 ↔ a = 0 ∧ b = 0 :=
-  max_eq_zero
-
-@[simp]
-theorem sInf_empty : sInf (∅ : Set Ordinal) = 0 :=
-  dite_eq_right Set.not_nonempty_empty
-
 /-! ### Successor order properties -/
 
 private theorem succ_le_iff' {a b : Ordinal} : a + 1 ≤ b ↔ a < b := by
@@ -890,14 +867,14 @@ private theorem succ_le_iff' {a b : Ordinal} : a + 1 ≤ b ↔ a < b := by
 instance : NoMaxOrder Ordinal :=
   ⟨fun _ => ⟨_, succ_le_iff'.1 le_rfl⟩⟩
 
+@[simp]
+theorem sInf_empty : sInf (∅ : Set Ordinal) = 0 :=
+  dite_eq_right fun ⟨_, h⟩ ↦ not_isTop _ (isGLB_empty_iff.mp h)
+
 instance : SuccOrder Ordinal.{u} :=
   SuccOrder.ofSuccLeIff (fun o => o + 1) (by exact succ_le_iff')
 
 instance : SuccAddOrder Ordinal := ⟨fun _ => rfl⟩
-
-@[deprecated Nat.cast_add_one +typeChanged (since := "2026-05-21")]
-theorem natCast_succ (n : ℕ) : ↑n.succ = succ (n : Ordinal) :=
-  n.cast_add_one
 
 instance uniqueIioOne : Unique (Iio (1 : Ordinal)) where
   default := ⟨0, zero_lt_one' Ordinal⟩
@@ -1113,7 +1090,7 @@ theorem ord_aleph0 : ord.{u} ℵ₀ = ω := by
   refine le_antisymm (ord_le.2 le_rfl) <| le_of_forall_lt fun o h ↦ ?_
   rcases Ordinal.lt_lift_iff.1 h with ⟨o, ho, rfl⟩
   rw [lt_ord, ← lift_card, lift_lt_aleph0, ← typein_enum _ ho]
-  exact lt_aleph0_iff_fintype.2 ⟨Set.fintypeLTNat _⟩
+  exact (Set.finite_Iio_nat _).mk_lt_aleph0
 
 @[simp]
 theorem lift_ord (c) : Ordinal.lift.{u, v} (ord c) = ord (lift.{u, v} c) := by
@@ -1306,7 +1283,7 @@ ordered by `r`, when `s` is finite. See `card_typein_min_le_mk` for the `Ordinal
 theorem not_lt_enum_ord_mk_min_compl [IsWellOrder α r] {s : Set α} (hfin : s.Finite)
     (h : sᶜ.Nonempty) :
     ¬r (enum r ⟨#s |>.ord, ord_mk_lt_type r hfin h⟩) (IsWellOrder.wf.min (r := r) sᶜ h) := by
-  grw [← typein_le_typein, typein_enum, Cardinal.le_ord_iff_card_le_of_lt_aleph0 _ hfin.lt_aleph0,
+  grw [← typein_le_typein, typein_enum, le_ord_iff_card_le_of_lt_aleph0 _ hfin.mk_lt_aleph0,
     card_typein_min_le_mk]
 
 theorem finite_toType_of_lt_omega0 {o} (h : o < ω) : Finite (ToType o) := by

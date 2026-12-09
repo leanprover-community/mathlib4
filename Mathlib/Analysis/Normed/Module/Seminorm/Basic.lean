@@ -22,6 +22,7 @@ convex if and only if its topology is induced by a family of seminorms.
 ## Main declarations
 
 For a module over a normed ring:
+
 * `Seminorm`: A function to the reals that is positive-semidefinite, absolutely homogeneous, and
   subadditive.
 * `normSeminorm 𝕜 E`: The norm on `E` as a seminorm.
@@ -124,6 +125,16 @@ instance instSeminormClass : SeminormClass (Seminorm 𝕜 E) 𝕜 E where
   map_add_le_add f := f.add_le'
   map_neg_eq_map f := f.neg'
   map_smul_eq_mul f := f.smul'
+
+/-- Turn an element of a type `F` satisfying `SeminormClass F 𝕜 E` into an actual
+`Seminorm` on `E`. -/
+protected def ofClass [FunLike F E ℝ] [SeminormClass F 𝕜 E] (f : F) : Seminorm 𝕜 E where
+  __ := AddGroupSeminorm.ofClass f
+  smul' := map_smul_eq_mul f
+
+@[simp]
+theorem coe_ofClass [FunLike F E ℝ] [SeminormClass F 𝕜 E] (f : F) : ⇑(Seminorm.ofClass f) = f :=
+  rfl
 
 @[ext]
 theorem ext {p q : Seminorm 𝕜 E} (h : ∀ x, (p : E → ℝ) x = q x) : p = q :=
@@ -472,6 +483,7 @@ open scoped Classical in
 * otherwise, we take the zero seminorm `⊥`.
 
 There are two things worth mentioning here:
+
 * First, it is not trivial at first that `s` being bounded above *by a function* implies
   being bounded above *as a seminorm*. We show this in `Seminorm.bddAbove_iff` by using
   that the `Sup s` as defined here is then a bounding seminorm for `s`. So it is important to make
@@ -579,7 +591,8 @@ need to use `sInf` on seminorms, then you should probably provide a more workabl
 but this is unlikely to happen so we keep the "bad" definition for now. -/
 noncomputable instance instConditionallyCompleteLattice :
     ConditionallyCompleteLattice (Seminorm 𝕜 E) :=
-  conditionallyCompleteLatticeOfLatticeOfsSup (Seminorm 𝕜 E) Seminorm.isLUB_sSup
+  conditionallyCompleteLatticeOfLatticeOfsSup (Seminorm 𝕜 E) Seminorm.isLUB_sSup fun _ ↦
+    Seminorm.sSup_empty (𝕜 := 𝕜) (E := E) ▸ isBot_bot
 
 end Classical
 

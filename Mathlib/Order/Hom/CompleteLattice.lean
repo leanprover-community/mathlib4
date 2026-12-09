@@ -118,18 +118,18 @@ attribute [simp] map_sSup map_sInf
 
 /-- Turn a bundled morphism with a `sSupHomClass` instance into a `sSupHom`. -/
 @[to_dual /-- Turn a bundled morphism with a `sInfHomClass` instance into a `sInfHom`. -/]
-def sSupHom.ofClass [SupSet α] [SupSet β] [FunLike F α β] [sSupHomClass F α β] (f : F) :
+protected def sSupHom.ofClass [SupSet α] [SupSet β] [FunLike F α β] [sSupHomClass F α β] (f : F) :
     sSupHom α β :=
   ⟨f, map_sSup f⟩
 
 /-- Turn a bundled morphism with a `FrameHomClass` instance into a `FrameHom`. -/
-def FrameHom.ofClass [CompleteLattice α] [CompleteLattice β] [FunLike F α β] [FrameHomClass F α β]
-    (f : F) : FrameHom α β :=
-  ⟨f, FrameHomClass.map_sSup f⟩
+protected def FrameHom.ofClass [CompleteLattice α] [CompleteLattice β] [FunLike F α β]
+    [FrameHomClass F α β] (f : F) : FrameHom α β :=
+  { InfTopHom.ofClass f with map_sSup' := FrameHomClass.map_sSup f }
 
 /-- Turn a bundled morphism with a `CompleteLatticeHomClass` instance into a
 `CompleteLatticeHom`. -/
-def CompleteLatticeHom.ofClass [CompleteLattice α] [CompleteLattice β] [FunLike F α β]
+protected def CompleteLatticeHom.ofClass [CompleteLattice α] [CompleteLattice β] [FunLike F α β]
     [CompleteLatticeHomClass F α β] (f : F) : CompleteLatticeHom α β :=
   ⟨⟨f, map_sInf f⟩, map_sSup f⟩
 
@@ -219,7 +219,7 @@ instance : sSupHomClass (sSupHom α β) α β where
   map_sSup := sSupHom.map_sSup'
 
 @[to_dual (attr := simp)]
-protected lemma coe_ofClass [sSupHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+protected lemma coe_ofClass [sSupHomClass F α β] (f : F) : ⇑(sSupHom.ofClass f) = f := rfl
 
 @[to_dual (attr := simp)]
 lemma toFun_eq_coe (f : sSupHom α β) : f.toFun = f := rfl
@@ -355,11 +355,10 @@ instance : FrameHomClass (FrameHom α β) α β where
   map_top f := f.map_top'
 
 @[simp]
-protected lemma coe_ofClass [FrameHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+protected lemma coe_ofClass [FrameHomClass F α β] (f : F) : ⇑(FrameHom.ofClass f) = f := rfl
 
 /-- Reinterpret a `FrameHom` as a `LatticeHom`. -/
-def toLatticeHom (f : FrameHom α β) : LatticeHom α β :=
-  f
+def toLatticeHom (f : FrameHom α β) : LatticeHom α β := .ofClass f
 
 lemma toFun_eq_coe (f : FrameHom α β) : f.toFun = f := rfl
 
@@ -459,7 +458,8 @@ instance : CompleteLatticeHomClass (CompleteLatticeHom α β) α β where
   map_sInf f := f.map_sInf'
 
 @[simp]
-protected lemma coe_ofClass [CompleteLatticeHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+protected lemma coe_ofClass [CompleteLatticeHomClass F α β] (f : F) :
+    ⇑(CompleteLatticeHom.ofClass f) = f := rfl
 
 /-- Reinterpret an order isomorphism as a morphism of complete lattices. -/
 @[simps] def _root_.OrderIso.toCompleteLatticeHom (f : α ≃o β) : CompleteLatticeHom α β where
@@ -481,8 +481,7 @@ def _root_.OrderIso.toFrameHom (f : α ≃o β) : FrameHom α β := .ofClass f
 lemma _root_.OrderIso.coe_toFrameHom (f : α ≃o β) : ⇑f.toFrameHom = f := rfl
 
 /-- Reinterpret a `CompleteLatticeHom` as a `BoundedLatticeHom`. -/
-def toBoundedLatticeHom (f : CompleteLatticeHom α β) : BoundedLatticeHom α β :=
-  f
+def toBoundedLatticeHom (f : CompleteLatticeHom α β) : BoundedLatticeHom α β := .ofClass f
 
 lemma toFun_eq_coe (f : CompleteLatticeHom α β) : f.toFun = f := rfl
 

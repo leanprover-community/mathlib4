@@ -16,12 +16,13 @@ public import Mathlib.Tactic.DeclarationNames
 meta import Lean.Parser.Command
 
 /-!
-## Style linters
+# Style linters
 
 This file contain linters about stylistic aspects: these are only about coding style,
 but do not affect correctness nor global coherence of mathlib.
 
 This file defines the following linters:
+
 - the `setOption` linter checks for the presence of `set_option` commands activating
   options disallowed in mathlib: these are meant to be temporary, and not for polished code.
   It also checks for `maxHeartbeats` options being present which are not scoped to single commands.
@@ -121,7 +122,7 @@ initialize addLinter setOptionLinter
 end Style.setOption
 
 /-!
-# The "missing end" linter
+### The "missing end" linter
 
 The "missing end" linter emits a warning on non-closed `section`s and `namespace`s.
 It allows the "outermost" `noncomputable section` to be left open (whether or not it is named).
@@ -357,6 +358,7 @@ initialize addLinter doubleUnderscore
 
 /-- Check `name` is a `Name` containing an underscore that should be linted against
 by the `defsWithUnderscore` linter. Namely, we do not lint
+
 * names ending in an underscore, or in a namespace ending with an underscore,
 * names containing guillemets `«»` (these tend to be `term<something>` declarations,
   i.e. internal names for notation, not user-facing commands),
