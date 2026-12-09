@@ -127,7 +127,6 @@ theorem prime_natGenerator (v : HeightOneSpectrum R) : Nat.Prime (natGenerator v
 
 variable [IsDedekindDomain R] [IsFractionRing R ℚ]
 
-set_option backward.isDefEq.respectTransparency.types false in
 theorem valuation_equiv_padicValuation (v : HeightOneSpectrum R) :
     (v.valuation ℚ).IsEquiv (padicValuation (primesEquiv v)) := by
   simp [Valuation.isEquiv_iff_val_le_one, valuation_le_one_iff_den,
