@@ -103,7 +103,7 @@ variable {M : Type*}
 namespace DomMulAct
 
 /-- Equivalence between `M` and `Mᵈᵐᵃ`. -/
-@[to_additive /-- Equivalence between `M` and `Mᵈᵐᵃ`. -/]
+@[to_additive /-- Equivalence between `M` and `Mᵈᵃᵃ`. -/]
 def mk : M ≃ Mᵈᵐᵃ := MulOpposite.opEquiv
 
 /-!
