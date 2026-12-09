@@ -340,35 +340,6 @@ theorem IsGaloisGroup.restrictHom_eq_restrictNormal (K E L : Type*) [Field K] [F
   rw [← AlgEquiv.smul_def, IsGaloisGroup.algebraMap_restrictHom_smul, AlgEquiv.smul_def,
     AlgEquiv.restrictNormal_commutes]
 
-section restrictHom_eq
-
-variable (G G' A B C A' B' C' : Type*) [Group G] [Group G'] [Finite G] [Finite G']
-  [CommRing A] [CommRing B] [CommRing C] [IsDomain C] [Algebra A B] [Algebra A C] [Algebra B C]
-  [IsScalarTower A B C] [FaithfulSMul B C]
-  [MulSemiringAction G C] [IsGaloisGroup G A C] [MulSemiringAction G' B] [IsGaloisGroup G' A B]
-  [CommRing A'] [CommRing B'] [CommRing C'] [IsDomain C'] [Algebra A' B'] [Algebra A' C']
-  [Algebra B' C'] [IsScalarTower A' B' C'] [FaithfulSMul B' C']
-  [MulSemiringAction G C'] [IsGaloisGroup G A' C'] [MulSemiringAction G' B']
-  [IsGaloisGroup G' A' B']
-  [Algebra B B'] [Algebra C C'] [Algebra B C'] [IsScalarTower B B' C'] [IsScalarTower B C C']
-  [FaithfulSMul B B'] [SMulDistribClass G C C'] [SMulDistribClass G' B B']
-
-/-- `restrictHom` does not depend on the tower `C/B/A` used to define it, as long as the
-actions of `G` and `G'` are compatible with the maps `B → B'` and `C → C'`. -/
-theorem IsGaloisGroup.restrictHom_eq_restrictHom :
-    IsGaloisGroup.restrictHom G G' A B C = IsGaloisGroup.restrictHom G G' A' B' C' := by
-  ext g
-  have : FaithfulSMul G' B := IsGaloisGroup.faithful A
-  refine eq_of_smul_eq_smul (α := B) fun x ↦ ?_
-  apply FaithfulSMul.algebraMap_injective B B'
-  apply FaithfulSMul.algebraMap_injective B' C'
-  rw [← IsScalarTower.algebraMap_apply B B' C', IsScalarTower.algebraMap_apply B C C',
-    IsGaloisGroup.algebraMap_restrictHom_smul, algebraMap.smul',
-    ← IsScalarTower.algebraMap_apply B C C', algebraMap.smul',
-    IsGaloisGroup.algebraMap_restrictHom_smul, ← IsScalarTower.algebraMap_apply B B' C']
-
-end restrictHom_eq
-
 end FieldTheory
 
 section Ideals
@@ -404,12 +375,20 @@ theorem coprime_absNorm_of_isCoprime_span_singleton {n : ℕ} {I : Ideal S}
 end Ideal
 
 theorem Ideal.pow_liesOver_of_le_ramificationIdx {R S : Type*} [CommRing R] [CommRing S]
-    [Algebra R S] (p : Ideal R) (P : Ideal S) [P.LiesOver p]
-    {i : ℕ} (hi : i + 1 ≤ Ideal.ramificationIdx' p P) :
+    [IsDedekindDomain S] [Algebra R S] (p : Ideal R) (P : Ideal S) [P.LiesOver p]
+    {i : ℕ} (hi : i + 1 ≤ P.ramificationIdx R) :
     (P ^ (i + 1)).LiesOver p := by
   rw [liesOver_iff]
   apply le_antisymm
-  · exact le_trans le_comap_pow_ramificationIdx' <| comap_mono (pow_le_pow_right hi)
+  · refine map_le_iff_le_comap.mp ?_
+    by_cases hp : p.map (algebraMap R S) = ⊥
+    · simp [hp]
+    have : P.IsPrime := by
+      by_contra h
+      simp [ramificationIdx_of_not_isPrime P R h] at hi
+    rw [IsDedekindDomain.ramificationIdx_eq_multiplicity p P hp] at hi
+    rw [← dvd_iff_le]
+    exact (pow_dvd_pow _ hi).trans (pow_multiplicity_dvd _ _)
   · refine le_trans (comap_mono <| pow_le_pow_right (Nat.le_add_left 1 i)) ?_
     rw [pow_one, ← Ideal.under_def, ← Ideal.over_def P p]
 
@@ -417,9 +396,9 @@ instance Ideal.Quotient.isScalarTower_of_liesOver_liesOver {A B C : Type*} [Comm
     [CommRing C] [Algebra A B] [Algebra A C] [Algebra B C] [IsScalarTower A B C] (Q : Ideal C)
     (P : Ideal B) (p : Ideal A) [Q.LiesOver P] [P.LiesOver p] [Q.LiesOver p] :
     IsScalarTower (A ⧸ p) (B ⧸ P) (C ⧸ Q) := by
-  refine IsScalarTower.of_algebraMap_eq fun x ↦ Quotient.inductionOn' x fun x ↦ ?_
-  have : Quotient.mk'' x = Ideal.Quotient.mk p x := rfl
-  simp [this, Ideal.Quotient.algebraMap_mk_of_liesOver, ← IsScalarTower.algebraMap_apply]
+  refine IsScalarTower.of_algebraMap_eq fun x ↦ ?_
+  obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
+  simp [Ideal.Quotient.algebraMap_mk_of_liesOver, ← IsScalarTower.algebraMap_apply]
 
 theorem Ideal.prime_of_isMaximal {R : Type*} [CommRing R] [CharZero R]
     [Algebra.IsIntegral ℤ R] [IsDedekindDomain R] (I : Ideal R) [I.IsMaximal] :

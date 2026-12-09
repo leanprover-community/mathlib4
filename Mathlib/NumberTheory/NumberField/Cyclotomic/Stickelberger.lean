@@ -291,10 +291,7 @@ theorem mk_gaussSum_one_eq_neg_zeta_sub_one [CharP (𝓞 K ⧸ P) p] [IsCyclotom
   classical
   have : NeZero n := ⟨Nat.ne_zero_of_lt hn⟩
   have : 𝓟.LiesOver 𝒑 := LiesOver.trans 𝓟 P 𝒑
-  have : (𝓟 ^ 2).LiesOver P := by
-    refine pow_liesOver_of_le_ramificationIdx P 𝓟 ?_
-    rw [Ideal.ramificationIdx'_eq_ramificationIdx _ _ (NeZero.ne P)]
-    exact h𝓟
+  have : (𝓟 ^ 2).LiesOver P := pow_liesOver_of_le_ramificationIdx P 𝓟 h𝓟
   have : (𝓟 ^ 2).LiesOver 𝒑 := LiesOver.trans (𝓟 ^ 2) P 𝒑
   have hζ₀ := hζ.map_of_injective (FaithfulSMul.algebraMap_injective (𝓞 F) (𝓞 L))
   have h𝓟 := zeta_sub_one_mem 𝓟 hζ
@@ -329,7 +326,7 @@ theorem smul_teichmuller_zpow_apply_eq_self (σ : Gal(L/K)) (a : ℤ) (x : 𝓞 
       (MulChar.teichmuller P n ^ (-a)).ringHomComp (algebraMap (𝓞 K) (𝓞 L)) x := by
   rw [MulChar.ringHomComp_apply]
   apply RingOfIntegers.coe_injective
-  simp [algebraMap.smul', ← IsScalarTower.algebraMap_apply]
+  simp only [zpow_neg, smul_algebraMap, ← IsScalarTower.algebraMap_apply]
 
 theorem smul_gaussSum_eq_mul_gaussSum [CharP (𝓞 K ⧸ P) p] [NeZero P] (τ : Gal(L/K))
     (e : (ZMod p)ˣ)
@@ -1115,19 +1112,19 @@ theorem isPrincipal_prod_smul_pow_of_coprime (k : Type*) [Field k] [NumberField 
   have : IsCyclotomicExtension {m} ℚ k₀ := hη.intermediateField_adjoin_isCyclotomicExtension ℚ
   let e : (𝓞 k₀) ≃+* (𝓞 k) :=
     RingOfIntegers.mapRingEquiv <| (IsCyclotomicExtension.algEquiv {m} ℚ k₀ k).toRingEquiv
-  let 𝔭₀ := Ideal.comap e 𝔭
-  have : 𝔭₀.LiesOver 𝒑 := by
-    change (Ideal.comap e.toIntAlgEquiv 𝔭).LiesOver 𝒑
-    apply Ideal.comap_liesOver
+  let 𝔭₀ := Ideal.comap (e : 𝓞 k₀ →+* 𝓞 k) 𝔭
+  have : 𝔭₀.LiesOver 𝒑 := Ideal.comap_liesOver 𝔭 𝒑 e.toIntAlgEquiv.toAlgHom
   have ha {a} : ((galEquivZMod m k).symm a)⁻¹ • 𝔭 =
       Ideal.mapHom e (((galEquivZMod m k₀).symm a)⁻¹ • 𝔭₀) := by
     ext x
     have := map_galEquivZMod_symm_smul (f := e.toRingHom) e.injective a (e.symm x)
     simp only [RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, RingEquiv.apply_symm_apply] at this
-    rw [mapHom_apply, show map e _ = _ from map_comap_of_equiv (e : 𝓞 k₀ ≃+* 𝓞 k), Ideal.mem_comap,
-      Ideal.mem_inv_pointwise_smul_iff, Ideal.mem_inv_pointwise_smul_iff, ← this, ← Ideal.mem_comap]
+    rw [mapHom_apply, show Ideal.map (e : 𝓞 k₀ →+* 𝓞 k) _ = _ from
+      map_comap_of_equiv (e : 𝓞 k₀ ≃+* 𝓞 k), Ideal.mem_comap,
+      Ideal.mem_inv_pointwise_smul_iff, Ideal.mem_inv_pointwise_smul_iff, ← this]
+    exact Iff.rfl
   simp_rw [ha, ← map_pow, ← map_prod]
-  exact Submodule.IsPrincipal.map_ringHom e <|
+  exact Submodule.IsPrincipal.map_ringHom (e : 𝓞 k₀ →+* 𝓞 k) <|
     isPrincipal_prod_smul_pow_of_orderOf_eq p f d L m k₀ 𝔭₀ hmd rfl
 
 /-- **Stickelberger's theorem**: for `k = ℚ(μ_m)`, the element `∑ a • σₐ⁻¹` of `ℤ[Gal(k/ℚ)]`
@@ -1164,8 +1161,8 @@ theorem _root_.stickelberger_theorem (k : Type*) [Field k] [NumberField k] (m : 
   have h₂ : p ∣ absNorm 𝔭 := Int.absNorm_under_dvd_absNorm 𝔭
   have : Fact (Odd p) :=
     ⟨Nat.coprime_two_right.mp <| (Nat.Coprime.of_dvd_left h₂ h₁).of_dvd_right (dvd_mul_right 2 m)⟩
-  simp only [← pointwise_smul_def, Function.comp_apply, mapHom_apply,
-    smul_pow', mem_isPrincipalSubmonoid_iff]
+  simp only [← pointwise_smul_def, Function.comp_apply, mapHom_apply, Ideal.map_pow,
+    mem_isPrincipalSubmonoid_iff]
   exact isPrincipal_prod_smul_pow_of_coprime p k m 𝔭 <|
     (Nat.Coprime.of_dvd_left h₂ h₁).of_dvd_right (dvd_mul_left m 2)
 
