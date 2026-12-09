@@ -193,7 +193,7 @@ lemma smul_extMk {R₀ : Type*} [Ring R₀] [Linear R₀ C]
     (hf : f ≫ R.cocomplex.d n m = 0) :
     r • R.extMk f m hm hf =
       R.extMk (r • f) m hm (by simp [hf]) := by
-  simp [extMk, Linear.smul_comp, ← extEquivCohomologyClass_symm_smul,
+  simp only [extMk, Linear.smul_comp, ← extEquivCohomologyClass_symm_smul,
     ← CohomologyClass.mk_smul, ← Cocycle.fromSingleMk_smul]
 
 lemma extMk_hom

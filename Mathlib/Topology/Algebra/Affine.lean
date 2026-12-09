@@ -56,14 +56,14 @@ theorem isEmbedding_linear_iff {f : P →ᵃ[R] Q} : IsEmbedding f.linear ↔ Is
 -/
 theorem isOpenEmbedding_linear_iff {f : P →ᵃ[R] Q} :
     IsOpenEmbedding f.linear ↔ IsOpenEmbedding f := by
-  simp [linear_decomp, Homeomorph.comp_isOpenEmbedding_iff,
+  simp only [linear_decomp, Homeomorph.comp_isOpenEmbedding_iff,
     Homeomorph.isOpenEmbedding_comp_iff]
 
 /-- If `f` is an affine map, then its linear part is a closed embedding iff `f` is a closed
 embedding. -/
 theorem isClosedEmbedding_linear_iff {f : P →ᵃ[R] Q} :
     IsClosedEmbedding f.linear ↔ IsClosedEmbedding f := by
-  simp [linear_decomp, Homeomorph.comp_isClosedEmbedding_iff,
+  simp only [linear_decomp, Homeomorph.comp_isClosedEmbedding_iff,
     Homeomorph.isClosedEmbedding_comp_iff]
 
 variable [TopologicalSpace R] [ContinuousSMul R V]

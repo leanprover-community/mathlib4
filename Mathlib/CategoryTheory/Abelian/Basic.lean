@@ -402,14 +402,14 @@ theorem coimageIsoImage'_hom :
     (coimageIsoImage' f).hom =
       cokernel.desc _ (factorThruImage f) (by simp [← cancel_mono (Limits.image.ι f)]) := by
   ext
-  simp [← cancel_mono (Limits.image.ι f), IsImage.isoExt_hom, cokernel.π_desc,
+  simp only [← cancel_mono (Limits.image.ι f), IsImage.isoExt_hom, cokernel.π_desc,
     Category.assoc, IsImage.lift_ι, coimageStrongEpiMonoFactorisation_m,
     Limits.image.fac]
 
 set_option backward.isDefEq.respectTransparency false in
 theorem factorThruImage_comp_coimageIsoImage'_inv :
     factorThruImage f ≫ (coimageIsoImage' f).inv = cokernel.π _ := by
-  simp [IsImage.isoExt_inv, image.isImage_lift, image.fac_lift,
+  simp only [IsImage.isoExt_inv, image.isImage_lift, image.fac_lift,
     coimageStrongEpiMonoFactorisation_e]
 
 variable {Z : C} (g : Y ⟶ Z)

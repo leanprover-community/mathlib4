@@ -204,7 +204,7 @@ lemma leftUnitor'_inv_comm (i j : I) :
       unit_tensor_d₁, comp_zero, zero_add]
     rw [mapBifunctor.d₂_eq _ _ _ _ _ hij _ (by simp)]
     dsimp
-    simp [ComplexShape.ε_zero, one_smul, ← whisker_exchange_assoc,
+    simp only [ComplexShape.ε_zero, one_smul, ← whisker_exchange_assoc,
       id_whiskerLeft, assoc, Iso.inv_hom_id_assoc]
   · simp [shape _ _ _ hij]
 

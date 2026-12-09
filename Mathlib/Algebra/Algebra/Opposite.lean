@@ -45,7 +45,7 @@ set_option backward.isDefEq.respectTransparency false in
 instance instAlgebra : Algebra R Aᵐᵒᵖ where
   algebraMap := (algebraMap R A).toOpposite fun _ _ => Algebra.commutes _ _
   smul_def' c x := unop_injective <| by
-    simp [unop_smul, RingHom.toOpposite_apply, Function.comp_apply, unop_mul,
+    simp only [unop_smul, RingHom.toOpposite_apply, Function.comp_apply, unop_mul,
       Algebra.smul_def, Algebra.commutes, unop_op]
   commutes' r := MulOpposite.rec' fun x => by
     simp [← op_mul, Algebra.commutes]

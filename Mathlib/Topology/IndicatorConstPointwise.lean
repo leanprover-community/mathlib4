@@ -70,7 +70,7 @@ lemma tendsto_ite {β : Type*} {p : ι → Prop} [DecidablePred p] {q : Prop} [D
       simp
     · simp only [hq, ite_false]
       apply le_trans _ hbG
-      simp [principal_singleton, le_pure_iff, mem_map, Set.mem_singleton_iff,
+      simp only [principal_singleton, le_pure_iff, mem_map, Set.mem_singleton_iff,
         Set.preimage_const_of_mem, univ_mem]
 
 lemma tendsto_indicator_const_apply_iff_eventually' (b : β)

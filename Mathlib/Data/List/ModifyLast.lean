@@ -30,7 +30,7 @@ private theorem modifyLast.go_concat (f : α → α) (a : α) (tl : List α) (r 
     rw [modifyLast.go, modifyLast.go]
     case x_3 | x_3 => exact append_ne_nil_of_right_ne_nil tl (cons_ne_nil a [])
     rw [modifyLast.go_concat _ _ tl _, modifyLast.go_concat _ _ tl (Array.push #[] hd)]
-    simp [Array.toListAppend_eq, Array.toList_push, nil_append,
+    simp only [Array.toListAppend_eq, Array.toList_push, nil_append,
       append_assoc]
 
 theorem modifyLast_concat (f : α → α) (a : α) (l : List α) :

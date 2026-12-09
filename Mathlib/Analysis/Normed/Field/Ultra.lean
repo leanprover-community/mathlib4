@@ -127,7 +127,7 @@ lemma isUltrametricDist_of_forall_norm_natCast_le_one
   -- which we show by comparing the terms in the sum one by one
   gcongr with i hi
   · rcases eq_or_ne m 0 with rfl | hm
-    · simp [pow_zero,
+    · simp only [pow_zero, le_refl,
         show i = 0 by simpa only [zero_add, Finset.range_one, Finset.mem_singleton] using hi]
     · rw [pow_le_one_iff_of_nonneg (norm_nonneg _) hm] at hx
       exact pow_le_one₀ (norm_nonneg _) hx

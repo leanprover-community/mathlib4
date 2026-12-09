@@ -84,7 +84,7 @@ include hG in
 theorem adjMatrix_sq_of_ne {v w : V} (hvw : v ≠ w) :
     (G.adjMatrix R ^ 2 : Matrix V V R) v w = 1 := by
   rw [sq, ← Nat.cast_one, ← hG hvw]
-  simp [mul_adjMatrix_apply, neighborFinset_eq_filter, adjMatrix_apply,
+  simp only [mul_adjMatrix_apply, neighborFinset_eq_filter, adjMatrix_apply,
     sum_boole, filter_filter, and_comm, commonNeighbors,
     Fintype.card_ofFinset (s := filter (fun x ↦ x ∈ G.neighborSet v ∩ G.neighborSet w) univ),
     Set.mem_inter_iff, mem_neighborSet]

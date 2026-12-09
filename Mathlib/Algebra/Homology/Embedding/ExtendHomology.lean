@@ -333,7 +333,7 @@ lemma extendCyclesIso_hom_iCycles :
 lemma extendCyclesIso_inv_iCycles :
     (K.extendCyclesIso e hj').inv ≫ (K.extend e).iCycles j' =
       K.iCycles j ≫ (K.extendXIso e hj').inv := by
-  simp [← cancel_epi (K.extendCyclesIso e hj').hom, Iso.hom_inv_id_assoc,
+  simp only [← cancel_epi (K.extendCyclesIso e hj').hom, Iso.hom_inv_id_assoc,
     extendCyclesIso_hom_iCycles_assoc, Iso.hom_inv_id, comp_id]
 
 @[reassoc (attr := simp)]
@@ -347,7 +347,7 @@ lemma homologyπ_extendHomologyIso_hom :
 lemma homologyπ_extendHomologyIso_inv :
     K.homologyπ j ≫ (K.extendHomologyIso e hj').inv =
       (K.extendCyclesIso e hj').inv ≫ (K.extend e).homologyπ j' := by
-  simp [← cancel_mono (K.extendHomologyIso e hj').hom,
+  simp only [← cancel_mono (K.extendHomologyIso e hj').hom,
     assoc, Iso.inv_hom_id, comp_id, homologyπ_extendHomologyIso_hom, Iso.inv_hom_id_assoc]
 
 @[reassoc (attr := simp)]
@@ -365,14 +365,14 @@ lemma pOpcycles_extendOpcyclesIso_inv :
 lemma pOpcycles_extendOpcyclesIso_hom :
     (K.extend e).pOpcycles j' ≫ (K.extendOpcyclesIso e hj').hom =
       (K.extendXIso e hj').hom ≫ K.pOpcycles j := by
-  simp [← cancel_mono (K.extendOpcyclesIso e hj').inv,
+  simp only [← cancel_mono (K.extendOpcyclesIso e hj').inv,
     assoc, Iso.hom_inv_id, comp_id, pOpcycles_extendOpcyclesIso_inv, Iso.hom_inv_id_assoc]
 
 @[reassoc (attr := simp)]
 lemma extendHomologyIso_hom_homologyι :
     (K.extendHomologyIso e hj').hom ≫ K.homologyι j =
       (K.extend e).homologyι j' ≫ (K.extendOpcyclesIso e hj').hom := by
-  simp [← cancel_epi ((K.extend e).homologyπ j'),
+  simp only [← cancel_epi ((K.extend e).homologyπ j'),
     homologyπ_extendHomologyIso_hom_assoc, homology_π_ι, extendCyclesIso_hom_iCycles_assoc,
     homology_π_ι_assoc, pOpcycles_extendOpcyclesIso_hom]
 
@@ -380,7 +380,7 @@ lemma extendHomologyIso_hom_homologyι :
 lemma extendHomologyIso_inv_homologyι :
     (K.extendHomologyIso e hj').inv ≫ (K.extend e).homologyι j' =
       K.homologyι j ≫ (K.extendOpcyclesIso e hj').inv := by
-  simp [← cancel_epi (K.extendHomologyIso e hj').hom,
+  simp only [← cancel_epi (K.extendHomologyIso e hj').hom,
     Iso.hom_inv_id_assoc, extendHomologyIso_hom_homologyι_assoc, Iso.hom_inv_id, comp_id]
 
 variable {K L}

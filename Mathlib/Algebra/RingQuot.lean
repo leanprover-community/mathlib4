@@ -231,7 +231,7 @@ instance instAddCommMonoid (r : R → R → Prop) : AddCommMonoid (RingQuot r) w
     simp [smul_quot, zero_quot]
   nsmul_succ := by
     rintro n ⟨⟨⟩⟩
-    simp [smul_quot, nsmul_eq_mul, Nat.cast_add, Nat.cast_one, add_mul, one_mul,
+    simp only [smul_quot, nsmul_eq_mul, Nat.cast_add, Nat.cast_one, add_mul, one_mul,
                add_comm, add_quot]
 
 instance instMonoidWithZero (r : R → R → Prop) : MonoidWithZero (RingQuot r) where

@@ -82,7 +82,7 @@ theorem shortlex_nil_or_eq_nil : ∀ s : List α, Shortlex r [] s ∨ s = []
 
 @[simp]
 theorem shortlex_singleton_iff (a b : α) : Shortlex r [a] [b] ↔ r a b := by
-  simp [shortlex_def, lt_self_iff_false, lex_singleton_iff, true_and,
+  simp only [shortlex_def, length_singleton, lt_self_iff_false, lex_singleton_iff, true_and,
     false_or]
 
 namespace Shortlex

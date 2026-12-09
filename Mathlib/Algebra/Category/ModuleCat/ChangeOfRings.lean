@@ -1027,7 +1027,7 @@ lemma extendScalars_assoc' :
           Functor.whiskerLeft _ (extendScalarsComp f₂₃ f₃₄).inv ≫
             (extendScalarsComp f₁₂ (f₃₄.comp f₂₃)).inv = 𝟙 _ := by
   rw [extendScalars_assoc_assoc]
-  simp [Iso.inv_hom_id_assoc, ← Functor.whiskerLeft_comp_assoc, Iso.hom_inv_id,
+  simp only [Iso.inv_hom_id_assoc, ← Functor.whiskerLeft_comp_assoc, Iso.hom_inv_id,
     Functor.whiskerLeft_id', Category.id_comp]
 
 set_option backward.isDefEq.respectTransparency false in

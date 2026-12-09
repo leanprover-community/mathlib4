@@ -234,13 +234,13 @@ noncomputable def pushforwardNatIso (α : F ≅ G) :
     ext X U x
     suffices X.val.presheaf.map (α.hom.app U.unop).op ≫
       X.val.presheaf.map (α.inv.app U.unop).op = 𝟙 _ from congr($this x)
-    simp [← Functor.map_comp, ← op_comp,
+    simp only [← Functor.map_comp, ← op_comp,
       Iso.inv_hom_id_app, op_id, CategoryTheory.Functor.map_id]
   inv_hom_id := by
     ext X U x
     suffices X.val.presheaf.map (α.inv.app U.unop).op ≫
       X.val.presheaf.map (α.hom.app U.unop).op = 𝟙 _ from congr($this x)
-    simp [← Functor.map_comp, ← op_comp,
+    simp only [← Functor.map_comp, ← op_comp,
       Iso.hom_inv_id_app, op_id, CategoryTheory.Functor.map_id]
 
 /-- More flexible variant of `SheafOfModules.pushforwardNatIso`. -/

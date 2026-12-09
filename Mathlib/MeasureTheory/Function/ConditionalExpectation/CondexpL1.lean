@@ -156,7 +156,7 @@ theorem condExpIndL1_of_measurableSet_of_measure_ne_top (hs : MeasurableSet s) (
   simp [condExpIndL1, And.intro hs hμs, Ne]
 
 theorem condExpIndL1_of_measure_eq_top (hμs : μ s = ∞) (x : G) : condExpIndL1 hm μ s x = 0 := by
-  simp [condExpIndL1, hμs, Ne,
+  simp only [condExpIndL1, hμs, not_true, Ne, dite_eq_right, not_false_iff,
     and_false]
 
 theorem condExpIndL1_of_not_measurableSet (hs : ¬MeasurableSet s) (x : G) :

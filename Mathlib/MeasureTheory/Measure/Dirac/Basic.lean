@@ -321,10 +321,10 @@ lemma dirac_eq_dirac_iff_forall_mem_iff_mem {x y : α} :
   · intro h
     ext A A_mble
     by_cases x_in_A : x ∈ A
-    · simp [Measure.dirac_apply' _ A_mble, x_in_A, indicator_of_mem,
+    · simp only [Measure.dirac_apply' _ A_mble, x_in_A, indicator_of_mem, Pi.one_apply,
                  (h A A_mble).mp x_in_A]
     · have y_notin_A : y ∉ A := by simp_all only [not_false_eq_true]
-      simp [Measure.dirac_apply' _ A_mble, x_in_A, y_notin_A,
+      simp only [Measure.dirac_apply' _ A_mble, x_in_A, y_notin_A,
                  not_false_eq_true, indicator_of_notMem]
 
 /-- Dirac delta measures at two points are different if and only if there is a measurable set

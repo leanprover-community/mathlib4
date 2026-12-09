@@ -359,7 +359,7 @@ theorem IsVanKampenColimit.map_reflective [HasColimitsOfShape J C]
     intro j
     rw [← cancel_mono (adj.counit.app <| F.obj j)]
     dsimp [α']
-    simp [Category.comp_id, Adjunction.counit_naturality_assoc, Category.id_comp,
+    simp only [Category.comp_id, Adjunction.counit_naturality_assoc, Category.id_comp,
       Adjunction.counit_naturality, Category.assoc, Functor.map_comp]
   let β := isoWhiskerLeft F' (asIso adj.counit) ≪≫ F'.rightUnitor
   let hl := (IsColimit.precomposeHomEquiv β c').symm hc'
@@ -618,13 +618,13 @@ theorem isVanKampenColimit_extendCofan {n : ℕ} (f : Fin (n + 1) → C)
     apply BinaryCofan.IsColimit.mk _ (fun {T} f₁ f₂ ↦ Hc.desc (Cofan.mk T (Fin.cases f₁
       (fun i ↦ Sigma.ι (fun (j : Fin n) ↦ (Discrete.functor F').obj ⟨j.succ⟩) _ ≫ f₂))))
     · intro T f₁ f₂
-      simp [BinaryCofan.mk_pt,
+      simp only [Discrete.functor_obj, BinaryCofan.mk_pt,
         BinaryCofan.mk_inl, IsColimit.fac, Cofan.mk_pt, Cofan.mk_ι_app,
         Fin.cases_zero]
     · intro T f₁ f₂
       simp only [Discrete.functor_obj, BinaryCofan.mk_pt, BinaryCofan.mk_inr]
       ext j
-      simp [colimit.ι_desc_assoc, Cofan.mk_pt,
+      simp only [colimit.ι_desc_assoc, Discrete.functor_obj, Cofan.mk_pt,
         Cofan.mk_ι_app, IsColimit.fac, Fin.cases_succ]
     · intro T f₁ f₂ f₃ m₁ m₂
       simp only [Discrete.functor_obj_eq_as, BinaryCofan.mk_pt,
@@ -635,7 +635,7 @@ theorem isVanKampenColimit_extendCofan {n : ℕ} (f : Fin (n + 1) → C)
       simp only [Discrete.functor_obj, Cofan.mk_pt, Cofan.mk_ι_app]
       induction j using Fin.inductionOn
       · simp [m₁]
-      · simp [← m₂, colimit.ι_desc_assoc,
+      · simp only [← m₂, colimit.ι_desc_assoc, Discrete.functor_obj,
           Cofan.mk_pt, Cofan.mk_ι_app, Fin.cases_succ]
   induction j using Fin.inductionOn with
   | zero => exact t₂' ⟨WalkingPair.left⟩

@@ -227,7 +227,7 @@ theorem transOpenPartialHomeomorph_trans (e : X ≃ₜ Y) (f : OpenPartialHomeom
 theorem trans_transOpenPartialHomeomorph (e : X ≃ₜ Y) (e' : Y ≃ₜ Z)
     (f'' : OpenPartialHomeomorph Z Z') : (e.trans e').transOpenPartialHomeomorph f'' =
       e.transOpenPartialHomeomorph (e'.transOpenPartialHomeomorph f'') := by
-  simp [transOpenPartialHomeomorph_eq_trans, OpenPartialHomeomorph.trans_assoc,
+  simp only [transOpenPartialHomeomorph_eq_trans, OpenPartialHomeomorph.trans_assoc,
     trans_toOpenPartialHomeomorph]
 
 @[simp]

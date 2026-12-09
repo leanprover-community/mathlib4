@@ -142,7 +142,7 @@ def isometryEquivOfCompLinearEquiv (Q : QuadraticMap R M N) (f : M₁ ≃ₗ[R] 
   { f.symm with
     map_app' := by
       intro
-      simp [comp_apply, LinearEquiv.coe_toLinearMap,
+      simp only [comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.toFun_eq_coe,
         f.apply_symm_apply] }
 
 variable [Finite ι]

@@ -372,7 +372,7 @@ theorem convergent_of_zero (n : ℕ) : convergent 0 n = 0 := by
 theorem convergent_of_int {ξ : ℤ} (n : ℕ) : convergent ξ n = ξ := by
   cases n
   · simp
-  · simp [convergent_succ, floor_intCast, fract_intCast, convergent_of_zero, add_zero,
+  · simp only [convergent_succ, floor_intCast, fract_intCast, convergent_of_zero, add_zero,
       inv_zero]
 
 end Real

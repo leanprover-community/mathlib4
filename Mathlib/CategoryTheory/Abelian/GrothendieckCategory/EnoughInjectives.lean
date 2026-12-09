@@ -148,7 +148,7 @@ lemma exists_larger_subobject {X : C} (A : Subobject X) (hA : A ≠ ⊤) :
     (MorphismProperty.arrow_mk_iso_iff _ ?_).2 hi⟩
   refine Arrow.isoMk (Subobject.underlyingIso f) (Subobject.underlyingIso p') ?_
   dsimp
-  simp [← cancel_mono p', assoc, fac,
+  simp only [← cancel_mono p', assoc, fac,
     Subobject.underlyingIso_hom_comp_eq_mk, Subobject.ofLE_arrow]
 
 variable {X : C}

@@ -151,7 +151,7 @@ instance : IsOrderedCancelAddMonoid (DegLex (α →₀ ℕ)) where
 
 theorem single_strictAnti : StrictAnti (fun (a : α) ↦ toDegLex (single a 1)) := by
   intro _ _ h
-  simp [lt_iff, ofDegLex_toDegLex, degree_single, lt_self_iff_false, Lex.single_lt_iff, h,
+  simp only [lt_iff, ofDegLex_toDegLex, degree_single, lt_self_iff_false, Lex.single_lt_iff, h,
     and_self, or_true]
 
 theorem single_antitone : Antitone (fun (a : α) ↦ toDegLex (single a 1)) :=

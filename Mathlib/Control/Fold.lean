@@ -323,7 +323,7 @@ theorem foldMap_map [Monoid γ] (f : α → β) (g : β → γ) (xs : t α) :
 theorem foldl_toList (f : α → β → α) (xs : t β) (x : α) :
     foldl f x xs = List.foldl f x (toList xs) := by
   rw [← FreeMonoid.toList_ofList (toList xs), ← foldl.unop_ofFreeMonoid]
-  simp [foldl, toList_spec, foldMap_hom_free, foldl.ofFreeMonoid_comp_of, Foldl.get,
+  simp only [foldl, toList_spec, foldMap_hom_free, foldl.ofFreeMonoid_comp_of, Foldl.get,
     FreeMonoid.ofList_toList]
 
 theorem foldr_toList (f : α → β → β) (xs : t α) (x : β) :
@@ -370,14 +370,14 @@ theorem foldlM_toList {f : α → β → m α} {x : α} {xs : t β} :
     foldlM f x xs = List.foldlM f x (toList xs) :=
   calc foldlM f x xs
     _ = (unop (Monoid.foldlM.ofFreeMonoid f (FreeMonoid.ofList <| toList xs))).asHom x := by
-      simp [foldlM, toList_spec, foldMap_hom_free (Monoid.foldlM.ofFreeMonoid f),
+      simp only [foldlM, toList_spec, foldMap_hom_free (Monoid.foldlM.ofFreeMonoid f),
         foldlM.ofFreeMonoid_comp_of, Monoid.foldlM.get, FreeMonoid.ofList_toList]
     _ = List.foldlM f x (toList xs) := by simp [Monoid.foldlM.ofFreeMonoid, unop_op, flip]
 
 theorem foldrM_toList (f : α → β → m β) (x : β) (xs : t α) :
     foldrM f x xs = List.foldrM f x (toList xs) := by
   change _ = (Monoid.foldrM.ofFreeMonoid f (FreeMonoid.ofList <| toList xs)).asHom x
-  simp [foldrM, toList_spec, foldMap_hom_free (Monoid.foldrM.ofFreeMonoid f),
+  simp only [foldrM, toList_spec, foldMap_hom_free (Monoid.foldrM.ofFreeMonoid f),
     foldrM.ofFreeMonoid_comp_of, Monoid.foldrM.get, FreeMonoid.ofList_toList]
 
 @[simp]

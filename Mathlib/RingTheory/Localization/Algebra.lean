@@ -54,7 +54,7 @@ noncomputable def RingHom.toKerIsLocalization (hy : M ≤ Submonoid.comap g T) :
   map_add' x y := by
     simp
   map_smul' a x := by
-    simp [SetLike.val_smul, smul_eq_mul, map_mul, id_apply, SetLike.mk_smul_of_tower_mk,
+    simp only [SetLike.val_smul, smul_eq_mul, map_mul, id_apply, SetLike.mk_smul_of_tower_mk,
       Algebra.smul_def]
 
 @[simp]

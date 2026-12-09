@@ -140,7 +140,7 @@ def lift (g : ∀ i, G i →+* P) (Hg : ∀ i j hij x, g j (f i j hij x) = g i x
       intro x hx
       rw [SetLike.mem_coe, Ideal.mem_comap, mem_bot]
       rcases hx with (⟨i, j, hij, x, rfl⟩ | ⟨i, rfl⟩ | ⟨i, x, y, rfl⟩ | ⟨i, x, y, rfl⟩) <;>
-        simp [map_sub, lift_of, Hg, map_one, map_add, map_mul,
+        simp only [map_sub, lift_of, Hg, map_one, map_add, map_mul,
           (g i).map_one, (g i).map_add, (g i).map_mul, sub_self])
 
 variable (g : ∀ i, G i →+* P) (Hg : ∀ i j hij x, g j (f i j hij x) = g i x)

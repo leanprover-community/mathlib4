@@ -210,7 +210,7 @@ theorem obj_ε_app (n : M) (X : C) [F.Monoidal] :
     (F.obj n).map ((ε F).app X) = (F.map (λ_ n).inv).app X ≫ (δ F (𝟙_ M) n).app X := by
   rw [map_leftUnitor_inv]
   dsimp
-  simp [Category.id_comp, Category.assoc, μ_δ_app, endofunctorMonoidalCategory_tensorObj_obj,
+  simp only [Category.id_comp, Category.assoc, μ_δ_app, endofunctorMonoidalCategory_tensorObj_obj,
     Category.comp_id]
 
 @[simp, reassoc]
@@ -229,7 +229,7 @@ theorem ε_app_obj (n : M) (X : C) [F.Monoidal] :
     (ε F).app ((F.obj n).obj X) = (F.map (ρ_ n).inv).app X ≫ (δ F n (𝟙_ M)).app X := by
   rw [map_rightUnitor_inv]
   dsimp
-  simp [Category.id_comp, Category.assoc, μ_δ_app,
+  simp only [Category.id_comp, Category.assoc, μ_δ_app,
     endofunctorMonoidalCategory_tensorObj_obj, Category.comp_id]
 
 @[simp]
@@ -266,7 +266,7 @@ theorem obj_μ_inv_app (m₁ m₂ m₃ : M) (X : C) [F.Monoidal] :
           (δ F m₁ (m₂ ⊗ m₃)).app X ≫ (δ F m₂ m₃).app ((F.obj m₁).obj X) := by
   rw [map_associator]
   dsimp
-  simp [Category.id_comp, Category.assoc, μ_δ_app_assoc, μ_δ_app,
+  simp only [Category.id_comp, Category.assoc, μ_δ_app_assoc, μ_δ_app,
     endofunctorMonoidalCategory_tensorObj_obj, Category.comp_id]
 
 @[reassoc (attr := simp)]

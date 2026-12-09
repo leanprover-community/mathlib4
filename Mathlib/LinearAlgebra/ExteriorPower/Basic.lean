@@ -239,7 +239,7 @@ lemma alternatingMapLinearEquiv_symm_apply (F : ⋀[R]^n M →ₗ[R] N) (m : Fin
 lemma alternatingMapLinearEquiv_ιMulti :
     alternatingMapLinearEquiv (ιMulti R n (M := M)) = LinearMap.id := by
   ext
-  simp [alternatingMapLinearEquiv_comp_ιMulti, ιMulti_apply_coe,
+  simp only [alternatingMapLinearEquiv_comp_ιMulti, ιMulti_apply_coe,
     LinearMap.compAlternatingMap_apply, LinearMap.id_coe, id_eq]
 
 /-- If `f` is an alternating map from `M` to `N`,
@@ -250,7 +250,7 @@ map `g.comp (alternatingMapLinearEquiv f)` on `⋀[R]^n M`. -/
 lemma alternatingMapLinearEquiv_comp (g : N →ₗ[R] N') (f : M [⋀^Fin n]→ₗ[R] N) :
     alternatingMapLinearEquiv (g.compAlternatingMap f) = g.comp (alternatingMapLinearEquiv f) := by
   ext
-  simp [alternatingMapLinearEquiv_comp_ιMulti, LinearMap.compAlternatingMap_apply,
+  simp only [alternatingMapLinearEquiv_comp_ιMulti, LinearMap.compAlternatingMap_apply,
     LinearMap.coe_comp, comp_apply, alternatingMapLinearEquiv_apply_ιMulti]
 
 /-! Functoriality of the exterior powers. -/
@@ -272,7 +272,7 @@ theorem map_comp_ιMulti (f : M →ₗ[R] N) :
 @[simp]
 theorem map_apply_ιMulti (f : M →ₗ[R] N) (m : Fin n → M) :
     map n f (ιMulti R n m) = ιMulti R n (f ∘ m) := by
-  simp [map, alternatingMapLinearEquiv_apply_ιMulti, AlternatingMap.compLinearMap_apply,
+  simp only [map, alternatingMapLinearEquiv_apply_ιMulti, AlternatingMap.compLinearMap_apply,
     Function.comp_def]
 
 @[simp]

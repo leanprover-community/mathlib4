@@ -374,7 +374,7 @@ theorem exists_code {n} {f : List.Vector ℕ n →. ℕ} (hf : Nat.Partrec' f) :
       | succ n IH =>
         refine IH (fun {m} h' => hm (Nat.lt_succ_of_lt h'))
           (PFun.mem_fix_iff.2 (Or.inr ⟨_, ?_, this⟩))
-        simp [hf, hm n.lt_succ_self, Part.bind_some, List.headI,
+        simp only [hf, hm n.lt_succ_self, Part.bind_some, List.headI, ite_false,
           Part.mem_some_iff, List.tail_cons]
 
 end Code

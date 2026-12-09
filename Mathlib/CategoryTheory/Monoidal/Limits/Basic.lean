@@ -58,7 +58,7 @@ instance : (lim (J := J) (C := C)).LaxMonoidal :=
                 simp } })
     (μ_natural := fun f g ↦ limit.hom_ext (fun j ↦ by
       dsimp
-      simp [limit.lift_π, Cone.postcompose_obj_π, Monoidal.tensorHom_app, limit.lift_map,
+      simp only [limit.lift_π, Cone.postcompose_obj_π, Monoidal.tensorHom_app, limit.lift_map,
         NatTrans.comp_app, Category.assoc, tensorHom_comp_tensorHom, limMap_π]))
     (associativity := fun F G H ↦ limit.hom_ext (fun j ↦ by
       dsimp

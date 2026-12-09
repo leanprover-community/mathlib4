@@ -291,7 +291,7 @@ instance : StrongNormalizationMonoid k⟦X⟧ where
   normUnit_zero := by simp
   normUnit_mul hf hg := by
     simp only [← mul_inv, inv_inj]
-    simp [Unit_of_divided_by_X_pow_order_nonzero (mul_ne_zero hf hg),
+    simp only [Unit_of_divided_by_X_pow_order_nonzero (mul_ne_zero hf hg),
       Unit_of_divided_by_X_pow_order_nonzero hf, Unit_of_divided_by_X_pow_order_nonzero hg,
       Units.ext_iff, Units.val_mul, ← divXPowOrder_mul]
   normUnit_coe_units u := by

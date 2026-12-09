@@ -156,7 +156,7 @@ instance instCommMonoid : CommMonoid (PerfectClosure K p) :=
         Quot.inductionOn f fun ⟨n, y⟩ =>
           Quot.inductionOn g fun ⟨s, z⟩ => by
             apply congr_arg (Quot.mk _)
-            simp [mul_assoc, iterate_map_mul, ← iterate_add_apply,
+            simp only [mul_assoc, iterate_map_mul, ← iterate_add_apply,
               add_comm, add_left_comm]
     one := mk K p (0, 1)
     one_mul := fun e =>
@@ -302,7 +302,7 @@ instance instCommRing : CommRing (PerfectClosure K p) :=
           Quot.inductionOn g fun ⟨s, z⟩ => by
             simp only [quot_mk_eq_mk, mk_add_mk, mk_mul_mk, add_comm, add_left_comm]
             apply R.sound
-            simp [iterate_map_mul, iterate_map_add, ← iterate_add_apply,
+            simp only [iterate_map_mul, iterate_map_add, ← iterate_add_apply,
               mul_add, add_comm, add_left_comm]
     right_distrib := fun e f g =>
       Quot.inductionOn e fun ⟨m, x⟩ =>
@@ -311,7 +311,7 @@ instance instCommRing : CommRing (PerfectClosure K p) :=
             simp only [quot_mk_eq_mk, mk_add_mk, mk_mul_mk, add_assoc, add_comm _ s,
               add_left_comm _ s]
             apply R.sound
-            simp [iterate_map_mul, iterate_map_add, ← iterate_add_apply,
+            simp only [iterate_map_mul, iterate_map_add, ← iterate_add_apply,
               add_mul, add_comm, add_left_comm] }
 
 theorem mk_eq_iff (x y : ℕ × K) :

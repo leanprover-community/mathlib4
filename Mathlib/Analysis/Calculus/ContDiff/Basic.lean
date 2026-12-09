@@ -262,7 +262,7 @@ theorem ContinuousLinearEquiv.iteratedFDerivWithin_comp_left (g : F ≃L[𝕜] G
       (g : F →L[𝕜] G).compContinuousMultilinearMap (iteratedFDerivWithin 𝕜 i f s x) := by
   induction i generalizing x with ext1 m
   | zero =>
-    simp [iteratedFDerivWithin_zero_apply, comp_apply,
+    simp only [iteratedFDerivWithin_zero_apply, comp_apply,
       ContinuousLinearMap.compContinuousMultilinearMap_coe, coe_coe]
   | succ i IH =>
     rw [iteratedFDerivWithin_succ_apply_left]
@@ -433,7 +433,7 @@ theorem ContinuousLinearEquiv.iteratedFDerivWithin_comp_right (g : G ≃L[𝕜] 
       (iteratedFDerivWithin 𝕜 i f s (g x)).compContinuousLinearMap fun _ => g := by
   induction i generalizing x with ext1 m
   | zero =>
-    simp [iteratedFDerivWithin_zero_apply, comp_apply,
+    simp only [iteratedFDerivWithin_zero_apply, comp_apply,
       ContinuousMultilinearMap.compContinuousLinearMap_apply]
   | succ i IH =>
     simp only [ContinuousMultilinearMap.compContinuousLinearMap_apply,

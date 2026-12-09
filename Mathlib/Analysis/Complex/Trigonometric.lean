@@ -696,7 +696,7 @@ theorem two_mul_sin_mul_cos (x y : ℝ) : 2 * sin x * cos y = sin (x - y) + sin 
   ring
 
 nonrec theorem tan_eq_sin_div_cos : tan x = sin x / cos x :=
-  ofReal_injective <| by simp [ofReal_tan, tan_eq_sin_div_cos, ofReal_div, ofReal_sin,
+  ofReal_injective <| by simp only [ofReal_tan, tan_eq_sin_div_cos, ofReal_div, ofReal_sin,
     ofReal_cos]
 
 nonrec theorem cot_eq_cos_div_sin : cot x = cos x / sin x :=

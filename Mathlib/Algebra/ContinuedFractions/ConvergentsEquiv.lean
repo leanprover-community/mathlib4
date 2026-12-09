@@ -138,7 +138,7 @@ theorem squashSeq_succ_n_tail_eq_squashSeq_tail_n :
     rcases Decidable.em (m = n) with m_eq_n | m_ne_n
     · simp [*, squashSeq]
     · cases s_succ_mth_eq : s.get? (m + 1)
-      · simp [*, squashSeq, Stream'.Seq.get?_tail, Stream'.Seq.get?_zipWith,
+      · simp only [*, squashSeq, Stream'.Seq.get?_tail, Stream'.Seq.get?_zipWith,
           Option.map₂_none_right]
       · simp [*, squashSeq]
 
@@ -211,7 +211,7 @@ theorem succ_nth_conv'_eq_squashGCF_nth_conv' :
     cases g_s_head_eq : g.s.get? 0 <;>
       simp [g_s_head_eq, squashGCF, convs', convs'Aux, Stream'.Seq.head]
   | succ =>
-    simp [succ_succ_nth_conv'Aux_eq_succ_nth_conv'Aux_squashSeq, convs',
+    simp only [succ_succ_nth_conv'Aux_eq_succ_nth_conv'Aux_squashSeq, convs',
       squashGCF]
 
 /-- The auxiliary continuants before the squashed position stay the same. -/

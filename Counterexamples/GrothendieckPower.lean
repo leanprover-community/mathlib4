@@ -965,7 +965,7 @@ theorem id_pow_op_unop_hom (n : ℕ) :
           (Algebra.TensorProduct.lift (powerMap n) (AlgHom.id R A)
               fun _ _ ↦ Commute.all _ _).comp
             (Bialgebra.comulAlgHom R A) := by
-        simp [pow_succ, Hom.mul_def, unop_comp, CommAlgCat.hom_comp,
+        simp only [pow_succ, Hom.mul_def, unop_comp, CommAlgCat.hom_comp,
           CommAlgCat.mul_op_of_unop_hom, CommAlgCat.lift_unop_hom, unop_id, CommAlgCat.hom_id,
           ih]
       rw [h, ← Algebra.TensorProduct.lmul'_comp_map, AlgHom.comp_assoc]

@@ -252,7 +252,7 @@ lemma lTensor.inverse_of_rightInverse_comp_lTensor
       Submodule.mkQ (p := LinearMap.range (lTensor Q f)) := by
   rw [LinearMap.ext_iff]
   intro y
-  simp [coe_comp, Function.comp_apply, Submodule.mkQ_apply,
+  simp only [coe_comp, Function.comp_apply, Submodule.mkQ_apply,
     lTensor.inverse_of_rightInverse_apply]
 
 /-- The inverse map in `lTensor.equiv` -/
@@ -357,7 +357,7 @@ lemma rTensor.inverse_of_rightInverse_comp_rTensor
       Submodule.mkQ (p := LinearMap.range (rTensor Q f)) := by
   rw [LinearMap.ext_iff]
   intro y
-  simp [coe_comp, Function.comp_apply, Submodule.mkQ_apply,
+  simp only [coe_comp, Function.comp_apply, Submodule.mkQ_apply,
     rTensor.inverse_of_rightInverse_apply]
 
 /-- The inverse map in `rTensor.equiv` -/

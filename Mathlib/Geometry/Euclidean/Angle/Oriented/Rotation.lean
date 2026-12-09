@@ -341,7 +341,7 @@ theorem exists_linearIsometryEquiv_eq_of_det_pos {f : V ≃ₗᵢ[ℝ] V}
   fin_cases i
   · simp
   have : o.oangle (J x) (f (J x)) = o.oangle x (f x) := by
-    simp [oangle, o.linearIsometryEquiv_comp_rightAngleRotation f hd,
+    simp only [oangle, o.linearIsometryEquiv_comp_rightAngleRotation f hd,
       o.kahler_comp_rightAngleRotation]
   simp [← this]
 

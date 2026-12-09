@@ -75,7 +75,7 @@ theorem univ_pi_side (c : Cube n) : pi univ (side c) = c.toSet :=
   ext fun _ => mem_univ_pi
 
 theorem toSet_subset {c c' : Cube n} : c.toSet ⊆ c'.toSet ↔ ∀ j, c.side j ⊆ c'.side j := by
-  simp [← univ_pi_side, univ_pi_subset_univ_pi_iff, (c.side_nonempty _).ne_empty, exists_false,
+  simp only [← univ_pi_side, univ_pi_subset_univ_pi_iff, (c.side_nonempty _).ne_empty, exists_false,
     or_false]
 
 theorem toSet_disjoint {c c' : Cube n} :

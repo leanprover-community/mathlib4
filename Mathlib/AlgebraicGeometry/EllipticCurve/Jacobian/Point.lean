@@ -282,7 +282,7 @@ lemma nonsingular_add {P Q : Fin 3 → F} (hP : W.Nonsingular P) (hQ : W.Nonsing
     W.Nonsingular <| W.add P Q := by
   by_cases hPz : P z = 0
   · by_cases hQz : Q z = 0
-    · simp [add_of_Z_eq_zero hP hQ hPz hQz,
+    · simp only [add_of_Z_eq_zero hP hQ hPz hQz,
         nonsingular_smul _ <| (isUnit_X_of_Z_eq_zero hP hPz).pow 2, nonsingular_zero]
     · simpa only [add_of_Z_eq_zero_left hP.left hPz hQz,
         nonsingular_smul _ <| (isUnit_X_of_Z_eq_zero hP hPz).mul <| Ne.isUnit hQz]
@@ -291,9 +291,9 @@ lemma nonsingular_add {P Q : Fin 3 → F} (hP : W.Nonsingular P) (hQ : W.Nonsing
         nonsingular_smul _ ((isUnit_X_of_Z_eq_zero hQ hQz).mul <| Ne.isUnit hPz).neg]
     · by_cases hxy : P x * Q z ^ 2 = Q x * P z ^ 2 ∧ P y * Q z ^ 3 = W.negY Q * P z ^ 3
       · by_cases hy : P y * Q z ^ 3 = Q y * P z ^ 3
-        · simp [add_of_Y_eq hPz hQz hxy.left hy hxy.right, nonsingular_smul _ <|
+        · simp only [add_of_Y_eq hPz hQz hxy.left hy hxy.right, nonsingular_smul _ <|
               isUnit_dblU_of_Y_eq hP hPz hQz hxy.left hy hxy.right, nonsingular_zero]
-        · simp [add_of_Y_ne hP.left hQ.left hPz hQz hxy.left hy,
+        · simp only [add_of_Y_ne hP.left hQ.left hPz hQz hxy.left hy,
             nonsingular_smul _ <| isUnit_addU_of_Y_ne hPz hQz hy, nonsingular_zero]
       · classical
         have := nonsingular_add_of_Z_ne_zero hP hQ hPz hQz hxy
