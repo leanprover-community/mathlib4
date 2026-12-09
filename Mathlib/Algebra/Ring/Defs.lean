@@ -37,7 +37,6 @@ those are about `+` and `*` separately, while the present file is about their in
 
 public section
 
-
 /-!
 Previously an import dependency on `Mathlib/Algebra/Group/Basic.lean` had crept in.
 In general, the `.Defs` files in the basic algebraic hierarchy should only depend on earlier `.Defs`
@@ -46,7 +45,6 @@ files, without importing `.Basic` theory development.
 These `assert_not_exists` statements guard against this returning.
 -/
 assert_not_exists DivisionMonoid.toDivInvOneMonoid mul_rotate
-
 
 universe u v
 

@@ -332,7 +332,6 @@ theorem valuation_eq_valuation_X_pow_natDegree_of_one_lt_valuation_X
   nth_rw 1 [RatFunc.X, ← aeval_X_left_apply p (R := K)]
   exact (aeval_algebraMap_apply K⟮X⟯ X p).symm
 
-
 /-- If a valuation `v` is trivial on constants and `v RatFunc.X ≤ 1` then for every polynomial `p`,
 `v p ≤ 1`. -/
 theorem valuation_le_one_of_valuation_X_le_one (hle : v RatFunc.X ≤ 1) (p : K[X]) : v p ≤ 1 := by
@@ -342,7 +341,7 @@ theorem valuation_le_one_of_valuation_X_le_one (hle : v RatFunc.X ≤ 1) (p : K[
   by_cases h0 : p.coeff i = 0
   · simp_all
   · rw [← RatFunc.coePolynomial]
-    simp_all [pow_le_one', ← RatFunc.algebraMap_eq_C, hv.eq_one _ h0]
+    simp_all [pow_le_one, ← RatFunc.algebraMap_eq_C, hv.eq_one _ h0]
 
 /-- If a valuation `v` is trivial on constants then for every `n : ℕ` the valuation of
 `1 / (monomial n a)` (as an element of the field of rational functions) is equal

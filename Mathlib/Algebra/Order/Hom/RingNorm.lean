@@ -9,7 +9,6 @@ public import Mathlib.Algebra.GroupWithZero.Hom
 public import Mathlib.Algebra.Order.Hom.GroupNorm
 public import Mathlib.Algebra.Order.Ring.Defs
 
-
 /-!
 # Algebraic order homomorphism classes
 
@@ -18,6 +17,7 @@ This file defines hom classes for common properties at the intersection of order
 ## Typeclasses
 
 Ring norms
+
 * `RingSeminormClass`: Homs are submultiplicative group norms.
 * `RingNormClass`: Homs are ring seminorms that are also additive group norms.
 * `MulRingSeminormClass`: Homs are ring seminorms that are multiplicative.

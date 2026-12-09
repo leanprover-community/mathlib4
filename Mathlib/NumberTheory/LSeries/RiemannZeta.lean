@@ -21,8 +21,8 @@ import Mathlib.Analysis.PSeriesComplex
   `Λ₀(s) = Λ(s) + 1 / s + 1 / (1 - s)` wherever the RHS is defined.
 
 Note that mathematically `ζ(s)` is undefined at `s = 1`, while `Λ(s)` is undefined at both `s = 0`
-and `s = 1`. Our construction assigns some values at these points; exact formulae involving the
-Euler-Mascheroni constant will follow in a subsequent PR.
+and `s = 1`. Our construction assigns some values at these points; for exact formulae involving the
+Euler-Mascheroni constant see `riemannZeta_one`, `completedRiemannZeta_one` and related theorems.
 
 ## Main results
 
@@ -46,7 +46,6 @@ proved in `Mathlib/NumberTheory/LSeries/HurwitzZetaEven.lean`.
 -/
 
 @[expose] public section
-
 
 open CharZero Set Filter HurwitzZeta
 

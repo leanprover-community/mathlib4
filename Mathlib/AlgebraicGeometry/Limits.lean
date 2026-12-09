@@ -34,7 +34,6 @@ We construct various limits and colimits in the category of schemes.
 
 suppress_compilation
 
-
 universe u v
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
@@ -199,7 +198,7 @@ lemma disjoint_opensRange_sigmaι [Small.{u} σ] (i j : σ) (h : i ≠ j) :
   intro U hU hU' x hx
   obtain ⟨x, rfl⟩ := hU hx
   obtain ⟨y, hy⟩ := hU' hx
-  obtain ⟨rfl⟩ := (sigmaι_eq_iff _ _ _ _ _).mp hy
+  obtain ⟨rfl⟩ := (sigmaι_eq_iff ..).mp hy
   cases h rfl
 
 variable {g} in

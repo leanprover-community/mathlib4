@@ -45,6 +45,7 @@ The definitions of independence in this file are a particular case of independen
 kernel and a measure, as defined in the file `Kernel.lean`.
 
 We provide four definitions of independence:
+
 * `iIndepSets`: independence of a family of sets of sets `pi : ι → Set (Set Ω)`. This is meant to
   be used with π-systems.
 * `iIndep`: independence of a family of measurable space structures `m : ι → MeasurableSpace Ω`,
@@ -431,7 +432,6 @@ end Indep
 
 /-! ### Deducing `Indep` from `iIndep` -/
 
-
 section FromIndepToIndep
 
 variable {m : ι → MeasurableSpace Ω} {_mΩ : MeasurableSpace Ω} {μ : Measure Ω}
@@ -457,7 +457,6 @@ end FromIndepToIndep
 
 Independence of measurable spaces is equivalent to independence of generating π-systems.
 -/
-
 
 section FromMeasurableSpacesToSetsOfSets
 
@@ -562,10 +561,10 @@ section IndepSet
 /-! ### Independence of measurable sets
 
 We prove the following equivalences on `IndepSet`, for measurable sets `s, t`.
+
 * `IndepSet s t μ ↔ μ (s ∩ t) = μ s * μ t`,
 * `IndepSet s t μ ↔ IndepSets {s} {t} μ`.
 -/
-
 
 variable {m₁ m₂ _mΩ : MeasurableSpace Ω} {μ : Measure Ω} {s t : Set Ω} (S T : Set (Set Ω))
 
@@ -634,7 +633,6 @@ section IndepFun
 
 /-! ### Independence of random variables
 -/
-
 
 variable {β β' γ γ' : Type*} {_mΩ : MeasurableSpace Ω} {μ : Measure Ω} {f : Ω → β} {g : Ω → β'}
 

@@ -51,7 +51,6 @@ namespace Topology.ClosureCompl
 
 variable {X : Type*} [TopologicalSpace X] {s t : Set X}
 
-
 /-- The six closed sets obtained from a given set `s` are given by applying
 `k, kc, kck, kckc, kckck, kckckc` to `s`. -/
 def theClosedSix (s : Set X) : Multiset (Set X) :=
@@ -135,6 +134,7 @@ def fourteenSet : Set ℝ := Ioo 0 1 ∪ Ioo 1 2 ∪ {3} ∪ (Icc 4 5 ∩ range 
 /-!
 Let the fourteenSet be s: `(0,1) ∪ (1,2) ∪ {3} ∪ ([4,5] ∩ ℚ)`
 Then the following sets can be obtained via the closure and complement operations:
+
 * `cs = (-∞,0] ∪ {1} ∪ [2,3) ∪ (3,4) ∪ ([4,5] \ ℚ) ∪ (5,∞)`
 * `kcs = (-∞,0] ∪ {1} ∪ [2,∞)`
 * `ckcs = (0,1) ∪ (1,2)`

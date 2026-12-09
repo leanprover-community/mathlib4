@@ -103,7 +103,7 @@ variable {M : Type*}
 namespace DomMulAct
 
 /-- Equivalence between `M` and `Mᵈᵐᵃ`. -/
-@[to_additive /-- Equivalence between `M` and `Mᵈᵐᵃ`. -/]
+@[to_additive /-- Equivalence between `M` and `Mᵈᵃᵃ`. -/]
 def mk : M ≃ Mᵈᵐᵃ := MulOpposite.opEquiv
 
 /-!
@@ -282,5 +282,13 @@ instance [Monoid M] [Monoid A] [MulDistribMulAction M A] [CommMonoid B] :
   DFunLike.coe_injective.mulDistribMulAction (MonoidHom.coeFn A B) fun _ _ ↦ rfl
 
 end AddMonoidHom
+
+run_cmd
+  for n in [``NonAssocSemiring, ``NonUnitalSemiring, ``Semiring, ``Ring, ``CommRing
+      ].map Lean.mkIdent do
+    Lean.Elab.Command.elabCommand
+      (← `(instance {R : Type*} [$n R] : $n Rᵈᵐᵃ := inferInstanceAs <| $n Rᵐᵒᵖ))
+    Lean.Elab.Command.elabCommand
+      (← `(instance {R : Type*} [$n R] : $n Rᵈᵃᵃ := inferInstanceAs <| $n Rᵃᵒᵖ))
 
 end DomMulAct

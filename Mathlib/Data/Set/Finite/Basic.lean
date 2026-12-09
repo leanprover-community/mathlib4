@@ -97,7 +97,6 @@ instance : CanLift (Set α) (Finset α) (↑) Set.Finite where prf _ hs := hs.ex
 
 /-! ### Basic properties of `Set.Finite.toFinset` -/
 
-
 namespace Finite
 
 variable {s t : Set α} {a : α} (hs : s.Finite) {ht : t.Finite}
@@ -432,7 +431,6 @@ Some set instances do not appear here since they are consequences of others, for
 `Subtype.Finite` for subsets of a finite type.
 -/
 
-
 namespace Finite.Set
 
 example {s : Set α} [Finite α] : Finite s :=
@@ -619,11 +617,19 @@ theorem Finite.preimage_embedding {s : Set β} (f : α ↪ β) (h : s.Finite) : 
 
 end preimage
 
+-- TODO: deprecate in favor of `finite_Iio_nat`
 theorem finite_lt_nat (n : ℕ) : Set.Finite { i | i < n } :=
   toFinite _
 
+-- TODO: deprecate in favor of `finite_Iic_nat`
 theorem finite_le_nat (n : ℕ) : Set.Finite { i | i ≤ n } :=
   toFinite _
+
+theorem finite_Iio_nat (n : ℕ) : Set.Finite (Iio n) :=
+  finite_lt_nat n
+
+theorem finite_Iic_nat (n : ℕ) : Set.Finite (Iic n) :=
+  finite_le_nat n
 
 section MapsTo
 

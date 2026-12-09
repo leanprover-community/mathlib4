@@ -31,7 +31,6 @@ The conditional expectation of an `L²` function is defined in
 
 @[expose] public section
 
-
 noncomputable section
 
 open TopologicalSpace MeasureTheory.Lp Filter ContinuousLinearMap
@@ -64,11 +63,9 @@ takes `x : G` to the conditional expectation of the indicator of the set `s` wit
 seen as an element of `α →₁[μ] G`.
 -/
 
-
 variable {m m0 : MeasurableSpace α} {μ : Measure α} {s t : Set α} [NormedSpace ℝ G]
 
 section CondexpIndL1Fin
-
 
 /-- Conditional expectation of the indicator of a measurable set with finite measure,
 as a function in L1. -/
@@ -144,7 +141,6 @@ theorem condExpIndL1Fin_disjoint_union (hs : MeasurableSet s) (ht : MeasurableSe
 end CondexpIndL1Fin
 
 section CondexpIndL1
-
 
 open scoped Classical in
 /-- Conditional expectation of the indicator of a set, as a function in L1. Its value for sets
@@ -309,7 +305,6 @@ end CondexpInd
 
 section CondexpL1
 
-
 variable {m m0 : MeasurableSpace α} {μ : Measure α} {hm : m ≤ m0} [SigmaFinite (μ.trim hm)]
   {f g : α → F'} {s : Set α}
 
@@ -465,7 +460,8 @@ theorem condExpL1_zero : condExpL1 hm μ (0 : α → F') = 0 :=
 theorem condExpL1_measure_zero (hm : m ≤ m0) : condExpL1 hm (0 : Measure α) f = 0 :=
   setToFun_measure_zero _ rfl
 
-theorem condExpL1_congr_ae (hm : m ≤ m0) (h : f =ᵐ[μ] g) :
+variable (hm) in
+theorem condExpL1_congr_ae (h : f =ᵐ[μ] g) :
     condExpL1 hm μ f = condExpL1 hm μ g :=
   setToFun_congr_ae _ h
 

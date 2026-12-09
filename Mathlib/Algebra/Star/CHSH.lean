@@ -28,6 +28,7 @@ Since the algebra of observables of any quantum system is an ordered \*-algebra
 Let `R` be a \*-ring.
 
 A CHSH tuple in `R` consists of
+
 * four elements `A₀ A₁ B₀ B₁ : R`, such that
 * each `Aᵢ` and `Bⱼ` is a self-adjoint involution, and
 * the `Aᵢ` commute with the `Bⱼ`.
@@ -75,7 +76,6 @@ There is a CHSH tuple in 4-by-4 matrices such that
 -/
 
 public section
-
 
 universe u
 
@@ -135,7 +135,6 @@ theorem CHSH_inequality_of_comm [CommRing R] [PartialOrder R] [StarRing R] [Star
 We now prove some rather specialized lemmas in preparation for the Tsirelson inequality,
 which we hide in a namespace as they are unlikely to be useful elsewhere.
 -/
-
 
 namespace TsirelsonInequality
 
