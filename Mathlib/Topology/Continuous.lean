@@ -345,26 +345,27 @@ Note: for the most part this note also applies to other properties
 ### The traditional way
 As an example, let's look at addition `(+) : M → M → M`. We can state that this is continuous
 in different definitionally equal ways (omitting some typing information)
+
 * `Continuous (fun p ↦ p.1 + p.2)`;
 * `Continuous (Function.uncurry (+))`;
 * `Continuous ↿(+)`. (`↿` is notation for recursively uncurrying a function)
 
 However, lemmas with this conclusion are not nice to use in practice because
 1. They confuse the elaborator. The following example fails, because of limitations in the
-  elaboration process.
-  ```
-  variable {M : Type*} [Add M] [TopologicalSpace M] [ContinuousAdd M]
-  example : Continuous (fun x : M ↦ x + x) :=
-    continuous_add.comp _
+   elaboration process.
+   ```
+   variable {M : Type*} [Add M] [TopologicalSpace M] [ContinuousAdd M]
+   example : Continuous (fun x : M ↦ x + x) :=
+     continuous_add.comp _
 
-  -- This example used to fail, but would be accepted if you wrote is as
-  -- `continuous_add.comp (continuous_id.prodMk continuous_id :)`.
-  example : Continuous (fun x : M ↦ x + x) :=
-    continuous_add.comp (continuous_id.prodMk continuous_id)
-  ```
+   -- This example used to fail, but would be accepted if you wrote is as
+   -- `continuous_add.comp (continuous_id.prodMk continuous_id :)`.
+   example : Continuous (fun x : M ↦ x + x) :=
+     continuous_add.comp (continuous_id.prodMk continuous_id)
+   ```
 
 2. If the operation has more than 2 arguments, they are impractical to use, because in your
-  application the arguments in the domain might be in a different order or associated differently.
+   application the arguments in the domain might be in a different order or associated differently.
 
 ### The convenient way
 
@@ -375,6 +376,7 @@ Continuous.add {f g : X → M} (hf : Continuous f) (hg : Continuous g) :
 ```
 The conclusion can be `Continuous (fun x ↦ f x + g x)`, which is definitionally equal.
 This has the following advantages
+
 * It supports projection notation, so is shorter to write.
 * `Continuous.add _ _` is recognized correctly by the elaborator and gives useful new goals.
 * It works generally, since the domain is a variable.

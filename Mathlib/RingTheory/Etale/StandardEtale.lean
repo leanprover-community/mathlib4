@@ -15,6 +15,7 @@ import Mathlib.RingTheory.Ideal.IdempotentFG
 # Standard etale maps
 
 ## Main definitions
+
 - `StandardEtalePair`:
   A pair `f g : R[X]` such that `f` is monic and `f'` is invertible in `R[X][1/g]`.
 - `StandardEtalePair`: The standard etale algebra corresponding to a `StandardEtalePair`.
@@ -232,7 +233,7 @@ def equivMvPolynomialQuotient :
     P.Ring ≃ₐ[R] MvPolynomial (Fin 2) R ⧸ Ideal.span
       {Bivariate.equivMvPolynomial R (C P.f), Bivariate.equivMvPolynomial R (.X * C P.g - 1)} :=
   Ideal.quotientEquivAlg _ _ (Bivariate.equivMvPolynomial R)
-    (by simp [Ideal.map_span])
+    (by rw [← RingHom.coe_coe]; simp [Ideal.map_span, -RingHom.coe_coe])
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
