@@ -6,18 +6,18 @@ Yan Yablonovskiy, Yi Yuan
 -/
 module
 
-public import Mathlib.NumberTheory.Mertens.Construction
 public import Mathlib.NumberTheory.Chebyshev
 public import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
 public import Mathlib.NumberTheory.LSeries.PrimesInAP
+public import Mathlib.NumberTheory.Mertens.Construction
 
 import Mathlib.Algebra.Order.Field.GeomSum
 import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SpecialFunctions.Log.InvLog
 import Mathlib.Analysis.SpecialFunctions.Log.Sum
-import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.NumberTheory.Harmonic.GammaDeriv
 import Mathlib.NumberTheory.Harmonic.ZetaAsymp
 import Mathlib.NumberTheory.SumPrimeReciprocals
@@ -123,17 +123,17 @@ theorem sum_log_prime_div_sub_bounded_nat : (fun N ↦ ∑ p ∈ primesLE N, log
   rw [sum_prime_eq]
 
 theorem sum_vonMangoldt_div_asymp : (∑ n ∈ Ioc 0 ⌊·⌋₊, Λ n / n) ~[atTop] log :=
-  vonMangoldt.sum_asymp
+  vonMangoldt.sum_isEquivalent_log
 
 theorem sum_vonMangoldt_div_asymp_nat : (∑ n ∈ Ioc 0 ·, Λ n / n) ~[atTop] (log ↑·) :=
-  vonMangoldt.sum_asymp_nat
+  vonMangoldt.sum_isEquivalent_log_nat
 
 theorem sum_log_prime_div_asymp : (∑ p ∈ primesLE ⌊·⌋₊, log p / p) ~[atTop] log := by
-  convert prime.sum_asymp using 2
+  convert prime.sum_isEquivalent_log using 2
   rw [sum_prime_eq]
 
 theorem sum_log_prime_div_asymp_nat : (∑ p ∈ primesLE ·, log p / p) ~[atTop] (log ↑·) := by
-  convert prime.sum_asymp_nat using 2
+  convert prime.sum_isEquivalent_log_nat using 2
   rw [sum_prime_eq]
 
 end FirstTheorem
@@ -162,7 +162,7 @@ private lemma Weight.prime_sum_inv_log_mul_eq :
 theorem sum_vonMangoldt_div_mul_log_sub_sub_bound (hx : 2 ≤ x) :
     |∑ n ∈ Ioc 0 ⌊x⌋₊, Λ n / (n * log n) - log (log x) - eulerMascheroniConstant| ≤
       (log 4 + 3) / log x := by
-  simpa [← vonMangoldt_sum_inv_log_mul_eq] using vonMangoldt.sum_div_log_sub_sub_bound hx
+  simpa [← vonMangoldt_sum_inv_log_mul_eq] using vonMangoldt.sum_inv_log_mul_sub_sub_bound hx
 
 theorem sum_vonMangoldt_div_mul_log_sub_sub_bound_nat (hN : 2 ≤ N) :
     |∑ n ∈ Ioc 0 N, Λ n / (n * log n) - log (log N) - eulerMascheroniConstant| ≤
@@ -171,7 +171,7 @@ theorem sum_vonMangoldt_div_mul_log_sub_sub_bound_nat (hN : 2 ≤ N) :
 
 theorem sum_prime_inv_sub_sub_bound (hx : 2 ≤ x) :
     |∑ p ∈ primesLE ⌊x⌋₊, 1 / (p : ℝ) - log (log x) - prime.M| ≤ (log 4 + 3) / log x := by
-  simpa only [prime_sum_inv_log_mul_eq, prime_C₂_eq] using prime.sum_div_log_sub_sub_bound hx
+  simpa only [prime_sum_inv_log_mul_eq, prime_C₂_eq] using prime.sum_inv_log_mul_sub_sub_bound hx
 
 theorem sum_prime_inv_sub_sub_bound_nat (hN : 2 ≤ N) :
     |∑ p ∈ primesLE N, 1 / (p : ℝ) - log (log N) - prime.M| ≤ (log 4 + 3) / log N := by
@@ -180,75 +180,77 @@ theorem sum_prime_inv_sub_sub_bound_nat (hN : 2 ≤ N) :
 theorem sum_vonMangoldt_div_mul_log_sub_sub_isBigO :
     (fun x ↦ ∑ n ∈ Ioc 0 ⌊x⌋₊, Λ n / (n * log n) - log (log x) - eulerMascheroniConstant)
     =O[atTop] fun x ↦ (log x)⁻¹ := by
-  simpa [← vonMangoldt_sum_inv_log_mul_eq] using vonMangoldt.sum_div_log_sub_sub_isBigO
+  simpa [← vonMangoldt_sum_inv_log_mul_eq] using vonMangoldt.sum_inv_log_mul_sub_sub_isBigO
 
 theorem sum_vonMangoldt_div_mul_log_sub_sub_isBigO_nat :
     (fun N : ℕ ↦ ∑ n ∈ Ioc 0 N, Λ n / (n * log n) - log (log N) - eulerMascheroniConstant)
     =O[atTop] fun N ↦ (log N)⁻¹ := by
-  simpa [← vonMangoldt_sum_inv_log_mul_eq] using Weight.vonMangoldt.sum_div_log_sub_sub_isBigO_nat
+  simpa [← vonMangoldt_sum_inv_log_mul_eq] using
+    Weight.vonMangoldt.sum_inv_log_mul_sub_sub_isBigO_nat
 
 theorem sum_prime_div_mul_log_sub_sub_isBigO :
     (fun x ↦ ∑ p ∈ primesLE ⌊x⌋₊, 1 / (p : ℝ) - log (log x) - prime.M)
     =O[atTop] fun x ↦ (log x)⁻¹ := by
-  simpa only [← prime_sum_inv_log_mul_eq] using prime.sum_div_log_sub_sub_isBigO
+  simpa only [← prime_sum_inv_log_mul_eq] using prime.sum_inv_log_mul_sub_sub_isBigO
 
 theorem sum_prime_div_mul_log_sub_sub_isBigO_nat :
     (fun (N : ℕ) ↦ ∑ p ∈ primesLE N, 1 / (p : ℝ) - log (log N) - prime.M)
     =O[atTop] fun N ↦ (log N)⁻¹ := by
-  simpa only [← prime_sum_inv_log_mul_eq] using prime.sum_div_log_sub_sub_isBigO_nat
+  simpa only [← prime_sum_inv_log_mul_eq] using prime.sum_inv_log_mul_sub_sub_isBigO_nat
 
 theorem sum_vonMangoldt_div_mul_log_sub_sub_isLittleO :
     (fun x ↦ ∑ n ∈ Ioc 0 ⌊x⌋₊, Λ n / (n * log n) - log (log x) - eulerMascheroniConstant)
     =o[atTop] fun _ ↦ (1 : ℝ) := by
-  simpa [← vonMangoldt_sum_inv_log_mul_eq] using vonMangoldt.sum_div_log_sub_sub_isLittleO
+  simpa [← vonMangoldt_sum_inv_log_mul_eq] using vonMangoldt.sum_inv_log_mul_sub_sub_isLittleO
 
 theorem sum_vonMangoldt_div_mul_log_sub_sub_isLittleO_nat :
     (fun (N : ℕ) ↦ ∑ n ∈ Ioc 0 N, Λ n / (n * log n) - log (log N) - eulerMascheroniConstant)
     =o[atTop] fun _ ↦ (1 : ℝ) := by
-  simpa [← vonMangoldt_sum_inv_log_mul_eq] using vonMangoldt.sum_div_log_sub_sub_isLittleO_nat
+  simpa [← vonMangoldt_sum_inv_log_mul_eq] using vonMangoldt.sum_inv_log_mul_sub_sub_isLittleO_nat
 
 theorem sum_prime_inv_sub_sub_isLittleO :
     (fun x ↦ ∑ p ∈ primesLE ⌊x⌋₊, 1 / (p : ℝ) - log (log x) - prime.M)
     =o[atTop] fun _ ↦ (1 : ℝ) := by
-  simpa only [← prime_sum_inv_log_mul_eq] using prime.sum_div_log_sub_sub_isLittleO
+  simpa only [← prime_sum_inv_log_mul_eq] using prime.sum_inv_log_mul_sub_sub_isLittleO
 
 theorem sum_prime_inv_sub_sub_isLittleO_nat :
     (fun (N : ℕ) ↦ ∑ p ∈ primesLE N, 1 / (p : ℝ) - log (log N) - prime.M)
     =o[atTop] fun _ ↦ (1 : ℝ) := by
-  simpa only [← prime_sum_inv_log_mul_eq] using prime.sum_div_log_sub_sub_isLittleO_nat
+  simpa only [← prime_sum_inv_log_mul_eq] using prime.sum_inv_log_mul_sub_sub_isLittleO_nat
 
 theorem sum_vonMangoldt_div_mul_log_sub_isBigO :
     (fun x ↦ ∑ n ∈ Ioc 0 ⌊x⌋₊, Λ n / (n * log n) - log (log x)) =O[atTop] fun _ ↦ (1 : ℝ) := by
-  simpa only [← vonMangoldt_sum_inv_log_mul_eq] using vonMangoldt.sum_div_log_sub_isBigO
+  simpa only [← vonMangoldt_sum_inv_log_mul_eq] using vonMangoldt.sum_inv_log_mul_sub_isBigO
 
 theorem sum_vonMangoldt_div_mul_log_sub_isBigO_nat
     : (fun (N : ℕ) ↦ ∑ n ∈ Ioc 0 N, Λ n / (n * log n) - log (log N)) =O[atTop] fun _ ↦ (1 : ℝ)
     := by
-  simpa [← vonMangoldt_sum_inv_log_mul_eq] using  vonMangoldt.sum_div_log_sub_isBigO_nat
+  simpa [← vonMangoldt_sum_inv_log_mul_eq] using  vonMangoldt.sum_inv_log_mul_sub_isBigO_nat
 
 theorem sum_prime_inv_sub_isBigO :
     (fun x ↦ ∑ p ∈ primesLE ⌊x⌋₊, 1 / (p : ℝ) - log (log x)) =O[atTop] fun _ ↦ (1 : ℝ) := by
-  simpa only [← prime_sum_inv_log_mul_eq] using prime.sum_div_log_sub_isBigO
+  simpa only [← prime_sum_inv_log_mul_eq] using prime.sum_inv_log_mul_sub_isBigO
 
 theorem sum_prime_inv_sub_isBigO_nat
     : (fun (N : ℕ) ↦ ∑ p ∈ primesLE N, 1 / (p : ℝ) - log (log N)) =O[atTop] fun _ ↦ (1 : ℝ) := by
-  simpa only [← prime_sum_inv_log_mul_eq] using prime.sum_div_log_sub_isBigO_nat
+  simpa only [← prime_sum_inv_log_mul_eq] using prime.sum_inv_log_mul_sub_isBigO_nat
 
 theorem sum_vonMangoldt_div_mul_log_asymp :
     (∑ n ∈ Ioc 0 ⌊·⌋₊, Λ n / (n * log n)) ~[atTop] fun x ↦ log (log x) := by
-  simpa [← vonMangoldt_sum_inv_log_mul_eq] using vonMangoldt.sum_div_log_asymp
+  simpa [← vonMangoldt_sum_inv_log_mul_eq] using vonMangoldt.sum_inv_log_mul_isEquivalent_log_log
 
 theorem sum_vonMangoldt_div_mul_log_asymp_nat :
     (∑ n ∈ Ioc 0 ·, Λ n / (n * log n)) ~[atTop] fun N ↦ log (log N) := by
-  simpa [← vonMangoldt_sum_inv_log_mul_eq] using vonMangoldt.sum_div_log_asymp_nat
+  simpa [← vonMangoldt_sum_inv_log_mul_eq] using
+    vonMangoldt.sum_inv_log_mul_isEquivalent_log_log_nat
 
 theorem sum_prime_inv_asymp :
     (∑ p ∈ primesLE ⌊·⌋₊, 1 / (p : ℝ)) ~[atTop] fun x ↦ log (log x) := by
-  simpa only [← prime_sum_inv_log_mul_eq] using prime.sum_div_log_asymp
+  simpa only [← prime_sum_inv_log_mul_eq] using prime.sum_inv_log_mul_isEquivalent_log_log
 
 theorem sum_prime_inv_asymp_nat :
     (∑ p ∈ primesLE ·, 1 / (p : ℝ)) ~[atTop] fun N ↦ log (log N) := by
-  simpa only [← prime_sum_inv_log_mul_eq] using prime.sum_div_log_asymp_nat
+  simpa only [← prime_sum_inv_log_mul_eq] using prime.sum_inv_log_mul_isEquivalent_log_log_nat
 
 end SecondTheorem
 
@@ -306,7 +308,7 @@ theorem E₃_bound {x : ℝ} (hx : 2 ≤ x) : |E₃ x| ≤ (log 4 + 3) / log x +
   rw [prime_M_eq, Primes.tsum_eq_tsum_ite fun p ↦ log (1 - 1 / p) + 1 / p,
       ← Summable.sum_add_tsum_nat_add (⌊x⌋₊ + 1)] at this
   · have h {a b c d : ℝ} (ha : |a| ≤ b) (hac : |a + c| ≤ d) : |c| ≤ b + d := by
-      grw [abs_add' c a, ha, hac]
+      grw [abs_add c a, ha, hac]
     apply h this
     rw [← sum_filter, ← primesLE_eq_filter_range, sum_add_distrib, E₃]
     ring_nf
