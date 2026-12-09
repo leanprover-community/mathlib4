@@ -132,7 +132,7 @@ lemma lintegral_discreteMeasure {ι : Type*} {p : ι → ℝ≥0∞} {x : ι →
   by_cases hi : p i = 0
   · simp [hi]
   rw [lintegral_smul_measure, smul_eq_mul,
-    lintegral_dirac₀ _ (aemeasurable_dirac' (measurableSet_singleton_of_discreteMeasure hi))]
+    lintegral_dirac₀ _ (aemeasurable_dirac' (measurableSet_singleton_of_discreteMeasure x hi))]
 
 lemma IsDiscreteMeasure.lintegral_eq_tsum [IsDiscreteMeasure μ]
     [MeasurableSingletonClass (NullMeasurableSpace α μ)] (f : α → ℝ≥0∞) :

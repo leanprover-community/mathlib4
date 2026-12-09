@@ -68,7 +68,7 @@ lemma eq_discreteMeasure_of_countable :
     μ = discreteMeasure (fun c : C ↦ μ {(c : α)}) Subtype.val := by
   ext s hs
   have hdiff : μ (s \ C) = 0 := measure_mono_null (fun a (ha : a ∈ s \ C) ↦ ha.2) hμ
-  rw [discreteMeasure_apply hs]
+  rw [discreteMeasure_apply₀ hs.nullMeasurableSet]
   calc μ s = μ (s ∩ C) := by
         rw [← measure_inter_add_sdiff s (measurableSet_of_countable_of_singleton hC hCm), hdiff,
           add_zero]
