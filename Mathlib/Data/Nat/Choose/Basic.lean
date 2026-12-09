@@ -116,9 +116,6 @@ theorem choose_two_right (n : ℕ) : choose n 2 = n * (n - 1) / 2 := by
     rw [triangle_succ n, choose, ih]
     simp [Nat.add_comm]
 
-lemma two_mul_choose_two (n : ℕ) : 2 * choose n 2 = n * (n - 1) := by
-  simpa [descFactorial, Nat.mul_comm] using (descFactorial_eq_factorial_mul_choose n 2).symm
-
 theorem choose_pos : ∀ {n k}, k ≤ n → 0 < choose n k
   | 0, _, hk => by rw [Nat.eq_zero_of_le_zero hk]; decide
   | n + 1, 0, _ => by simp
@@ -302,6 +299,9 @@ theorem factorial_dvd_descFactorial (n k : ℕ) : k ! ∣ n.descFactorial k :=
 
 theorem choose_eq_descFactorial_div_factorial (n k : ℕ) : n.choose k = n.descFactorial k / k ! :=
   Nat.eq_div_of_mul_eq_right k.factorial_ne_zero (descFactorial_eq_factorial_mul_choose _ _).symm
+
+lemma two_mul_choose_two (n : ℕ) : 2 * choose n 2 = n * (n - 1) := by
+  simpa [Nat.mul_comm] using (descFactorial_eq_factorial_mul_choose n 2).symm
 
 /-- A faster implementation of `choose`, to be used during bytecode evaluation
 and in compiled code. -/
