@@ -223,6 +223,22 @@ theorem Interval.hull_mem_right [LinearOrder α] [LinearOrder β] (f : α ↪o �
     {x : β} {I J : Interval α} (hx : x ∈ J.map f) : x ∈ (I.hull J).map f := by
   simpa using Interval.mem_hull_right hx
 
+section Merge
+
+theorem Interval.mem_map_getD_merge_left [LinearOrder α] [LinearOrder β] (f : α ↪o β)
+    {x : β} {I J : Option (Interval α)}
+    (hI : I.isSome) (hx : x ∈ (I.getD (.univ α)).map f) :
+    x ∈ ((I.merge Interval.hull J).getD (.univ α)).map f := by
+  rcases I with _ | ⟨I⟩ <;> rcases J with _ | ⟨J⟩ <;> grind [Interval.hull_mem_left f]
+
+theorem Interval.mem_map_getD_merge_right [LinearOrder α] [LinearOrder β] (f : α ↪o β)
+    {x : β} {I J : Option (Interval α)}
+    (hJ : J.isSome) (hx : x ∈ (J.getD (.univ α)).map f) :
+    x ∈ ((I.merge Interval.hull J).getD (.univ α)).map f := by
+  rcases I with _ | ⟨I⟩ <;> rcases J with _ | ⟨J⟩ <;> grind [Interval.hull_mem_right f]
+
+end Merge
+
 /-- Add two intervals. -/
 def Interval.add [Add α] (I J : Interval α) : Interval α where
   lb := match I.lb, J.lb with
