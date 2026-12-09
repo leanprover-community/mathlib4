@@ -252,6 +252,7 @@ def intMethods : Methods where
 `intervalCases` proves goal `g` by splitting into cases for each integer between the given bounds.
 
 Parameters:
+
 * `g`: the goal, which can have any type `⊢ tgt` (it works in both proofs and programs)
 * `e`: the scrutinee, the expression we are proving is bounded between integers
 * `e'`: a version of `e` used for error messages. (This is used by the `interval_cases` frontend
@@ -267,6 +268,7 @@ Parameters:
   by the type itself, e.g. if we are working over `Nat` or `Fin n`).
 
 Returns an array of `IntervalCasesSubgoal`, one per subgoal. A subgoal has the following fields:
+
 * `rhs`: the numeral expression for this case
 * `value`: the integral value of `rhs`
 * `goal`: the subgoal of type `⊢ e = rhs → tgt`

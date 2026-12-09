@@ -300,6 +300,9 @@ theorem factorial_dvd_descFactorial (n k : ℕ) : k ! ∣ n.descFactorial k :=
 theorem choose_eq_descFactorial_div_factorial (n k : ℕ) : n.choose k = n.descFactorial k / k ! :=
   Nat.eq_div_of_mul_eq_right k.factorial_ne_zero (descFactorial_eq_factorial_mul_choose _ _).symm
 
+lemma two_mul_choose_two (n : ℕ) : 2 * choose n 2 = n * (n - 1) := by
+  simpa [Nat.mul_comm] using (descFactorial_eq_factorial_mul_choose n 2).symm
+
 /-- A faster implementation of `choose`, to be used during bytecode evaluation
 and in compiled code. -/
 def fast_choose n k := Nat.descFactorial n k / Nat.factorial k

@@ -62,7 +62,7 @@ variable {F : Type*} [FunLike F A B] [GradedFunLike F 𝒜 ℬ] [RingHomClass F 
 This should not be used directly. In the future, Mathlib will prefer structural projections over
 these general constructions from hom classes. -/
 @[coe]
-def ofClass (f : F) : 𝒜 →+*ᵍ ℬ where
+protected def ofClass (f : F) : 𝒜 →+*ᵍ ℬ where
   __ := (f : A →+* B)
   map_mem := map_mem f
 

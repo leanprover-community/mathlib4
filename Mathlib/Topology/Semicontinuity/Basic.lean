@@ -17,6 +17,7 @@ This file develops key properties of upper and lower semicontinuous functions.
 
 We have some equivalent definitions of lower- and upper-semicontinuity (under certain
 restrictions on the order on the codomain):
+
 * `lowerSemicontinuous_iff_isOpen_preimage` in a linear order;
 * `lowerSemicontinuous_iff_isClosed_preimage` in a linear order;
 * `lowerSemicontinuousAt_iff_le_liminf` in a complete linear order;
