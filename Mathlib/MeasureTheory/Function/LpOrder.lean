@@ -53,7 +53,7 @@ instance instAddLeftMono : AddLeftMono (Lp E p μ) := by
   rw [← coeFn_le] at hg₁₂ ⊢
   filter_upwards [coeFn_add f g₁, coeFn_add f g₂, hg₁₂] with _ h1 h2 h3
   rw [h1, h2, Pi.add_apply, Pi.add_apply]
-  exact add_le_add le_rfl h3
+  gcongr
 
 instance instIsOrderedAddMonoid : IsOrderedAddMonoid (Lp E p μ) :=
   { add_le_add_left := fun _ _ => add_le_add_left }

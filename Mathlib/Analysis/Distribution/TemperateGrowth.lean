@@ -524,7 +524,7 @@ lemma _root_.pow_mul_le_of_le_of_pow_mul_le {C₁ C₂ : ℝ} {k l : ℕ} {x f :
       rw [← Real.rpow_natCast, ← Real.rpow_natCast, ← mul_assoc, ← Real.rpow_add (by positivity)]
       simp
     _ ≤ ((1 + x) / 2) ^ (-(l : ℝ)) * (C₁ + C₂) := by
-      apply mul_le_mul _ _ (by positivity) (by positivity)
+      gcongr ?_ * ?_
       · exact Real.rpow_le_rpow_of_nonpos (by positivity) (by linarith) (by simp)
       · exact h₂.trans (by linarith)
 
