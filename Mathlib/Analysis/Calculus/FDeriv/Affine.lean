@@ -24,8 +24,8 @@ continuous affine maps.
 public section
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
-variable {E : Type*} [AddCommGroup E] [TopologicalSpace E] [Module 𝕜 E]
-variable {F : Type*} [AddCommGroup F] [TopologicalSpace F] [Module 𝕜 F]
+  {E : Type*} [AddCommGroup E] [TopologicalSpace E] [Module 𝕜 E]
+  {F : Type*} [AddCommGroup F] [TopologicalSpace F] [Module 𝕜 F]
   (f : E →ᴬ[𝕜] F) {x : E} {s : Set E} {L : Filter (E × E)}
 
 namespace ContinuousAffineMap
