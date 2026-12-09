@@ -27,7 +27,6 @@ defining objects that can be created randomly.
 ## References
 
 * Similar library in Haskell: https://hackage.haskell.org/package/MonadRandom
-
 -/
 
 @[expose] public section
@@ -153,6 +152,7 @@ variable [Monad m] [MonadLiftT (ST RealWorld) m₀] [ULiftable m₀ m]
 Execute `RandT m α` using the global `stdGenRef` as RNG.
 
 Note that:
+
 - `stdGenRef` is not necessarily properly seeded on program startup
   as of now and will therefore be deterministic.
 - `stdGenRef` is not thread local, hence two threads accessing it
@@ -166,6 +166,6 @@ def runRand (cmd : RandT m α) : m α := do
 
 /-- Execute `RandT m α` using the global `stdGenRef` as RNG and the given `seed`. -/
 def runRandWith (seed : Nat) (cmd : RandT m α) : m α := do
-  pure <| (← cmd.run (ULift.up <| mkStdGen seed)).1
+  pure (← cmd.run (ULift.up <| mkStdGen seed)).1
 
 end IO
