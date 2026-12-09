@@ -69,13 +69,13 @@ noncomputable instance :
 @[reassoc (attr := simp)]
 lemma toPresheafFiber_η (X : C) (x : Φ.fiber.obj X) :
     Φ.toPresheafFiber X x (𝟙_ (Cᵒᵖ ⥤ A)) ≫ OplaxMonoidal.η Φ.presheafFiber = 𝟙 (𝟙_ A) :=
-  toPresheafFiber_presheafFiberDesc _ _ _ _ _
+  toPresheafFiber_presheafFiberDesc ..
 
 @[reassoc (attr := simp)]
 lemma toPresheafFiber_δ (X : C) (x : Φ.fiber.obj X) (G₁ G₂ : Cᵒᵖ ⥤ A) :
     Φ.toPresheafFiber X x (G₁ ⊗ G₂) ≫ OplaxMonoidal.δ Φ.presheafFiber G₁ G₂ =
       Φ.toPresheafFiber X x G₁ ⊗ₘ Φ.toPresheafFiber X x G₂ :=
-  toPresheafFiber_presheafFiberDesc _ _ _ _ _
+  toPresheafFiber_presheafFiberDesc ..
 
 variable [LocallySmall.{w} C]
   [∀ (X : A), PreservesFilteredColimitsOfSize.{w, w} (tensorLeft X)]

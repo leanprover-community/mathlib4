@@ -28,6 +28,7 @@ This file defines the Lie algebra structure the Product of two Lie algebras
 ## TODO
 
 Extend to further functionality from `LinearMap.prod`, e.g.
+
 - Lie Equivalences related to products
 - Lie Submodule statements
 -/
