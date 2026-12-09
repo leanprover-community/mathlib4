@@ -718,7 +718,7 @@ theorem split_add_lt {o e n a m} [NF o] (h : split o = (oadd e n a, m)) :
     repr a + m < ω ^ repr e := by
   obtain ⟨h₁, h₂⟩ := nf_repr_split h
   obtain ⟨e0, d⟩ := h₁.of_dvd_omega0 (split_dvd h)
-  apply isPrincipal_add_omega0_opow _ h₁.snd'.repr_lt (lt_of_lt_of_le (natCast_lt_omega0 _) _)
+  apply IsAddPrincipal.omega0_opow _ h₁.snd'.repr_lt (lt_of_lt_of_le (natCast_lt_omega0 _) _)
   simpa using opow_le_opow_right omega0_pos (one_le_iff_ne_zero.2 e0)
 
 @[simp]
@@ -790,7 +790,7 @@ theorem repr_opow_aux₁ {e a} [Ne : NF e] [Na : NF a] {a' : Ordinal} (e0 : repr
       · exact omega0_pos
       · exact succ_le_iff.2 <| by gcongr; exact isSuccLimit_omega0.succ_lt l
     · exact omega0_pos
-  · grw [show _ * _ < _ from isPrincipal_mul_omega0 (isSuccLimit_omega0.succ_lt h) l]
+  · grw [show _ * _ < _ from IsMulPrincipal.omega0 (isSuccLimit_omega0.succ_lt h) l]
     · simpa using mul_le_mul_left (one_le_iff_ne_zero.2 e0) ω
     · exact omega0_pos
 
@@ -836,12 +836,12 @@ theorem repr_opow_aux₂ {a0 a'} [N0 : NF a0] [Na' : NF a'] (m : ℕ) (d : ω �
   refine ⟨fun _ => ?_, ?_⟩
   · rw [RR, ← opow_mul _ _ (succ k.succ)]
     have e0 := pos_iff_ne_zero.2 e0
-    apply isPrincipal_add_omega0_opow
+    apply IsAddPrincipal.omega0_opow
     · simp only [Nat.cast_add_one, succ_eq_add_one, opow_add_one, opow_mul, mul_assoc]
       gcongr ?_ * ?_
       rw [← Ordinal.opow_add]
       have : _ < ω ^ (repr a0 + repr a0) := (No.below_of_lt ?_).repr_lt
-      · exact mul_lt_omega0_opow (lt_of_lt_of_le e0 le_add_self) this (natCast_lt_omega0 _)
+      · exact mul_lt_omega0_opow this (natCast_lt_omega0 _)
       · simpa using (add_lt_add_iff_left (repr a0)).2 e0
     · exact Rl.trans_le <| opow_le_opow_right omega0_pos <|
         mul_le_mul_right (succ_le_succ_iff.2 (Nat.cast_le.2 (Nat.le_succ k))) _
@@ -861,7 +861,7 @@ theorem repr_opow_aux₂ {a0 a'} [N0 : NF a0] [Na' : NF a'] (m : ℕ) (d : ω �
       add_mul_of_isSuccLimit _ ⟨α0, isSuccPrelimit_iff_omega0_dvd.2 αd⟩, mul_assoc,
       @mul_omega0_dvd n (Nat.cast_pos'.2 n.pos) (natCast_lt_omega0 _) _ αd]
     apply @add_of_omega0_opow_le _ (repr a0 * succ ↑k)
-    · refine isPrincipal_add_omega0_opow _ ?_ Rl
+    · refine IsAddPrincipal.omega0_opow _ ?_ Rl
       rw [opow_mul, succ_eq_add_one, opow_add_one]
       gcongr
       exact No.snd'.repr_lt
