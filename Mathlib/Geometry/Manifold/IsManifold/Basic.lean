@@ -1031,7 +1031,8 @@ useful if `M` is `E` with its tautological chart, but should be not be used for 
 manifolds as it is non-canonical and usually mathematically meaningless.
 
 The definition of `TangentSpace` is not instance reducible so that type class inference
-does not pick wrong instances.
+does not pick wrong instances. It is implicit reducible so that, for vector spaces, the
+identification can be used reasonably well.
 -/
 @[nolint unusedArguments, wikidata Q909601, implicit_reducible]
 def TangentSpace {𝕜 : Type*} [NontriviallyNormedField 𝕜]
