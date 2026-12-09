@@ -174,7 +174,7 @@ lemma charFun_eq_fourierIntegral' (t : E) :
 
 lemma norm_charFun_le (t : E) : ‖charFun μ t‖ ≤ μ.real Set.univ := by
   rw [charFun_eq_fourierIntegral]
-  exact (VectorFourier.norm_fourierIntegral_le_integral_norm _ _ _ _ _).trans_eq (by simp)
+  exact (VectorFourier.norm_fourierIntegral_le_integral_norm ..).trans_eq (by simp)
 
 lemma norm_charFun_le_one [IsProbabilityMeasure μ] (t : E) : ‖charFun μ t‖ ≤ 1 :=
   (norm_charFun_le _).trans_eq (by simp)

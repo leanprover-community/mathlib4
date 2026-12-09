@@ -28,7 +28,6 @@ This file contains results related to classifying algebraically closed fields.
 
 @[expose] public section
 
-
 universe u v w
 
 open scoped Cardinal Polynomial
@@ -172,7 +171,7 @@ theorem ringEquiv_of_equiv_of_charZero [CharZero K] [CharZero L] (hK : ℵ₀ < 
   obtain ⟨e⟩ := Cardinal.lift_mk_eq'.1 this
   exact ⟨equivOfTranscendenceBasis _ _ e hs ht⟩
 
-private theorem ringEquiv_of_Cardinal_eq_of_charP (p : ℕ) [Fact p.Prime] [CharP K p] [CharP L p]
+private theorem ringEquiv_of_cardinal_eq_of_charP (p : ℕ) [Fact p.Prime] [CharP K p] [CharP L p]
     (hK : ℵ₀ < #K) (hKL : Nonempty (K ≃ L)) : Nonempty (K ≃+* L) := by
   let : Algebra (ZMod p) K := ZMod.algebra _ _
   let : Algebra (ZMod p) L := ZMod.algebra _ _
@@ -182,9 +181,9 @@ private theorem ringEquiv_of_Cardinal_eq_of_charP (p : ℕ) [Fact p.Prime] [Char
     rwa [← aleph0_lt_lift.{v, u}, ← lift_mk_eq'.2 hKL, aleph0_lt_lift]
   have : Cardinal.lift.{v} #s = Cardinal.lift.{u} #t := by
     rw [← lift_injective (cardinal_eq_cardinal_transcendence_basis_of_aleph0_lt _
-        hs (le_of_lt (lt_aleph0_of_finite _)) hK),
+        hs (mk_lt_aleph0 _).le hK),
       ← lift_injective (cardinal_eq_cardinal_transcendence_basis_of_aleph0_lt _
-        ht (le_of_lt (lt_aleph0_of_finite _)) hL)]
+        ht (mk_lt_aleph0 _).le hL)]
     exact Cardinal.lift_mk_eq'.2 hKL
   obtain ⟨e⟩ := Cardinal.lift_mk_eq'.1 this
   exact ⟨equivOfTranscendenceBasis _ _ e hs ht⟩
@@ -195,7 +194,7 @@ theorem ringEquiv_of_equiv_of_char_eq (p : ℕ) [CharP K p] [CharP L p] (hK : �
     (hKL : Nonempty (K ≃ L)) : Nonempty (K ≃+* L) := by
   rcases CharP.char_is_prime_or_zero K p with (hp | hp)
   · have : Fact p.Prime := ⟨hp⟩
-    exact ringEquiv_of_Cardinal_eq_of_charP p hK hKL
+    exact ringEquiv_of_cardinal_eq_of_charP p hK hKL
   · simp only [hp] at *
     let : CharZero K := CharP.charP_to_charZero K
     let : CharZero L := CharP.charP_to_charZero L
