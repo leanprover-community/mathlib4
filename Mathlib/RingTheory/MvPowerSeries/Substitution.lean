@@ -36,11 +36,12 @@ and show its relation with substitution (under `CommRing R`).
 To stay in line with `PowerSeries.rescale`, this is defined by hand
 for commutative *semirings*.
 
-## Implementation note
+## Implementation notes
 
 Evaluation of a power series at adequate elements has been defined
 in `Mathlib/RingTheory/MvPowerSeries/Evaluation.lean`.
 The goal here is to check the relevant hypotheses:
+
 * The ring of coefficients is endowed the discrete topology.
 * The main condition rewrites as having nilpotent constant coefficient
 * Multivariate power series have a linear topology

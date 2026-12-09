@@ -30,7 +30,6 @@ to `EMetricSpace` at the end.
 
 @[expose] public section
 
-
 assert_not_exists Nat.instLocallyFiniteOrder IsUniformEmbedding.prod TendstoUniformlyOnFilter
 
 open Filter Set Topology Set.Notation
@@ -160,7 +159,7 @@ theorem uniformSpace_edist :
 
 theorem uniformity_basis_edist :
     (𝓤 α).HasBasis (fun ε : ℝ≥0∞ => 0 < ε) fun ε => { p : α × α | edist p.1 p.2 < ε } :=
-  (@uniformSpace_edist α _).symm ▸ UniformSpace.hasBasis_ofFun ⟨1, one_pos⟩ _ _ _ _ _
+  (@uniformSpace_edist α _).symm ▸ UniformSpace.hasBasis_ofFun ⟨1, one_pos⟩ ..
 
 theorem Metric.nhds_basis_eball : (𝓝 x).HasBasis (fun ε : ℝ≥0∞ => 0 < ε) (Metric.eball x) :=
   nhds_basis_uniformity uniformity_basis_edist
@@ -917,7 +916,6 @@ theorem uniformity_edist {γ} [EMetricSpace γ] :
 The distance on those type synonyms is inherited without change.
 -/
 
-
 open Additive Multiplicative
 
 section
@@ -955,7 +953,6 @@ instance [EMetricSpace X] : EMetricSpace (Multiplicative X) := ‹EMetricSpace X
 
 The distance on this type synonym is inherited without change.
 -/
-
 
 open OrderDual
 

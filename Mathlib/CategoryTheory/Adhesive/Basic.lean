@@ -14,12 +14,14 @@ import Mathlib.CategoryTheory.Limits.Shapes.KernelPair
 # Adhesive categories
 
 ## Main definitions
+
 - `CategoryTheory.IsPushout.IsVanKampen`: A convenience formulation for a pushout being
   a van Kampen colimit.
 - `CategoryTheory.Adhesive`: A category is adhesive if it has pushouts and pullbacks along
   monomorphisms, and such pushouts are van Kampen.
 
 ## Main Results
+
 - `CategoryTheory.Type.adhesive`: The category of `Type` is adhesive.
 - `CategoryTheory.Adhesive.isPullback_of_isPushout_of_mono_left`: In adhesive categories,
   pushouts along monomorphisms are pullbacks.
@@ -40,7 +42,6 @@ import Mathlib.CategoryTheory.Limits.Shapes.KernelPair
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory
 
@@ -177,7 +178,6 @@ lemma IsPushout.isVanKampen_isPullback_isPullback_hom_ext
   obtain ⟨W', f', g', αW, _, _, H''⟩ := H'.exists_cube_filling hh hi
   exact H''.hom_ext h'_w i'_w
 
-set_option backward.isDefEq.respectTransparency false in
 theorem is_coprod_iff_isPushout {X E Y YE : C} (c : BinaryCofan X E) (hc : IsColimit c) {f : X ⟶ Y}
     {iY : Y ⟶ YE} {fE : c.pt ⟶ YE} (H : CommSq f c.inl iY fE) :
     Nonempty (IsColimit (BinaryCofan.mk (c.inr ≫ fE) iY)) ↔ IsPushout f c.inl iY fE := by

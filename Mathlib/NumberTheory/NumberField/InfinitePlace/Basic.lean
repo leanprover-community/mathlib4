@@ -43,7 +43,6 @@ number field, infinite places
 
 @[expose] public section
 
-
 open scoped Finset Topology
 
 namespace NumberField
@@ -321,10 +320,6 @@ theorem card_filter_mk_eq [NumberField K] (w : InfinitePlace K) : #{φ | mk φ =
 open scoped Classical in
 protected noncomputable instance fintype [NumberField K] :
     Fintype (InfinitePlace K) := Set.fintypeRange _
-
-set_option linter.dupNamespace false in
-@[deprecated (since := "2026-05-24")]
-alias NumberField.InfinitePlace.fintype := InfinitePlace.fintype
 
 open scoped Classical in
 @[to_additive]

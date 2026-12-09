@@ -13,7 +13,9 @@ public import Mathlib.Tactic.SuppressCompilation
 # Abelian categories with enough projectives have projective resolutions
 
 ## Main results
+
 When the underlying category is abelian:
+
 * `CategoryTheory.ProjectiveResolution.lift`: Given `P : ProjectiveResolution X` and
   `Q : ProjectiveResolution Y`, any morphism `X ⟶ Y` admits a lifting to a chain map
   `P.complex ⟶ Q.complex`. It is a lifting in the sense that `P.ι` intertwines the lift and
@@ -42,7 +44,6 @@ namespace CategoryTheory
 variable {C : Type u} [Category.{v} C]
 
 open Category Limits Projective
-
 
 namespace ProjectiveResolution
 
