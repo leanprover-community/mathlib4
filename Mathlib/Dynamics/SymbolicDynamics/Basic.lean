@@ -227,6 +227,7 @@ end Cylinders
 
 /-- A *subshift* on an alphabet `A` is a closed, shift-invariant subset of `G → A`. Formally, it is
 composed of:
+
 * `carrier`: the underlying set of allowed configurations.
 * `isClosed`: the set is topologically closed in `A^G`.
 * `mapsTo`: the set is invariant under all left-translation shifts
@@ -246,6 +247,7 @@ variable (G : Type*) [Monoid G]
 /-- A *subshift* on an alphabet `A` over a multiplicative monoid `G` is a closed,
 shift-invariant subset of `G → A`, where the shift is given by left-multiplication.
 Formally, it is composed of:
+
 * `carrier`: the underlying set of allowed configurations.
 * `isClosed`: the set is topologically closed in `A^G`.
 * `mapsTo`: the set is invariant under all left-translation shifts
@@ -278,6 +280,7 @@ def mulFullShift (A G) [TopologicalSpace A] [Monoid G] : MulSubshift A G where
 /-- A *pattern* is a finite configuration in the full shift `A^G`.
 
 It consists of:
+
 * a full configuration `config : G → A` in the full shift;
 * a finite subset `support : Finset G` of coordinates, called the support of `p`;
 * a proof `condition` that outside `support`, `config` takes the default value of `A`.
@@ -357,6 +360,7 @@ variable {G : Type*} [Monoid G] [IsLeftCancelMul G]
 a configuration.
 
 On input `h : G`, we proceed as follows:
+
 * if `h` lies in the left-translate of the support, i.e. `h ∈ p.support.image (v * ·)`,
   choose (noncomputably) `w ∈ p.support` with `v * w = h` and return `p.config w`;
 * otherwise return `default`.
@@ -370,6 +374,7 @@ require a left-cancellation hypothesis and are proved in separate lemmas.
 a configuration.
 
 On input `h : G`, we proceed as follows:
+
 * if `h` lies in the left-translate of the support, i.e. `h ∈ p.support.image (v + ·)`,
   choose (noncomputably) `w ∈ p.support` with `v + w = h` and return `p.config w`;
 * otherwise return `default`.
@@ -564,6 +569,7 @@ This is a standard way to construct subshifts:
 `p ∈ F` occurs at any position.
 
 Formally:
+
 * the carrier is `forbidden F` (configurations avoiding `F`),
 * it is closed because each occurrence set is open, and
 * it is shift-invariant since avoidance is preserved by shifts. -/
@@ -574,6 +580,7 @@ This is a standard way to construct subshifts:
 `p ∈ F` occurs at any position.
 
 Formally:
+
 * the carrier is `forbidden F` (configurations avoiding `F`),
 * it is closed because each occurrence set is open, and
 * it is shift-invariant since avoidance is preserved by shifts. -/]

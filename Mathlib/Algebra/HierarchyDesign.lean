@@ -149,6 +149,7 @@ so for example we have `AddCommGrpCat` as a bundled `AddCommGroup`, and `TopComm
 (which bundles together `CommRing`, `TopologicalSpace`, and `IsTopologicalRing`).
 
 These bundled versions have many appealing features:
+
 * a uniform notation for morphisms `X ⟶ Y`
 * a uniform notation (and definition) for isomorphisms `X ≅ Y`
 * a uniform API for subobjects, via the partial order `Subobject X`

@@ -94,7 +94,7 @@ instance : PartialOrder (NonUnitalSubalgebra R A) := .ofSetLike (NonUnitalSubalg
 /-- The actual `NonUnitalSubalgebra` obtained from an element of a type satisfying
 `NonUnitalSubsemiringClass` and `SMulMemClass`. -/
 @[simps]
-def ofClass {S R A : Type*} [CommSemiring R] [NonUnitalNonAssocSemiring A] [Module R A]
+protected def ofClass {S R A : Type*} [CommSemiring R] [NonUnitalNonAssocSemiring A] [Module R A]
     [SetLike S A] [NonUnitalSubsemiringClass S A] [SMulMemClass S R A]
     (s : S) : NonUnitalSubalgebra R A where
   carrier := s

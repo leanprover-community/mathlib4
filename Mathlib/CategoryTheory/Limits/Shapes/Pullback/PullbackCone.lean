@@ -47,11 +47,13 @@ We summarize the most important parts of the API for pullback cones here. The du
 pushout cones are also available in this file.
 
 Various ways of constructing pullback cones:
+
 * `PullbackCone.mk` constructs a term of `PullbackCone f g` given morphisms `fst` and `snd` such
   that `fst ≫ f = snd ≫ g`.
 * `PullbackCone.flip` is the `PullbackCone` obtained by flipping `fst` and `snd`.
 
 Interaction with `IsLimit`:
+
 * `PullbackCone.isLimitAux` and `PullbackCone.isLimitAux'` provide two convenient ways to show that
   a given `PullbackCone` is a limit cone.
 * `PullbackCone.isLimit.mk` provides a convenient way to show that a `PullbackCone` constructed
@@ -62,6 +64,7 @@ Interaction with `IsLimit`:
   of a limit `PullbackCone` are equal.
 
 Interaction with `CommSq`:
+
 * `CommSq.cone` and `CommSq.cocone` provide the implicit (non-limiting) pullback cone and pushout
   cocone associated with a commuting square
 

@@ -58,7 +58,7 @@ section X_mem
 
 theorem map_constantCoeff_le_self_of_X_mem (hXI : X ∈ I) :
     I.map (C.comp constantCoeff) ≤ I := by
-  suffices ∀ x ∈ I, C (constantCoeff x) ∈ I by simpa [Ideal.map_le_iff_le_comap]
+  suffices ∀ x ∈ I, C (constantCoeff x) ∈ I by simpa [← RingHom.coe_comp, Ideal.map_le_iff_le_comap]
   intro f hf
   rw [← sub_eq_iff_eq_add'.mpr f.eq_X_mul_shift_add_const]
   exact sub_mem hf (I.mul_mem_right _ hXI)

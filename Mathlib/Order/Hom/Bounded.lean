@@ -149,14 +149,14 @@ variable [FunLike F α β]
 /-- Turn an element of a type `F` satisfying `TopHomClass F α β` into an actual `TopHom`. -/
 @[to_dual /--
 Turn an element of a type `F` satisfying `BotHomClass F α β` into an actual `BotHom`. -/]
-def TopHom.ofClass [Top α] [Top β] [TopHomClass F α β] (f : F) : TopHom α β :=
+protected def TopHom.ofClass [Top α] [Top β] [TopHomClass F α β] (f : F) : TopHom α β :=
   ⟨f, map_top f⟩
 
 @[to_dual (attr := deprecated (since := "2026-11-27"))] alias TopHomClass.toTopHom := TopHom.ofClass
 
 /-- Turn an element of a type `F` satisfying `BoundedOrderHomClass F α β` into an actual
 `BoundedOrderHom`. -/
-def BoundedOrderHom.ofClass [Preorder α] [Preorder β] [BoundedOrder α]
+protected def BoundedOrderHom.ofClass [Preorder α] [Preorder β] [BoundedOrder α]
     [BoundedOrder β] [BoundedOrderHomClass F α β] (f : F) : BoundedOrderHom α β :=
   { OrderHom.ofClass f with toFun := f, map_top' := map_top f, map_bot' := map_bot f }
 
@@ -187,7 +187,7 @@ initialize_simps_projections TopHom (toFun → apply)
 initialize_simps_projections BotHom (toFun → apply)
 
 @[to_dual (attr := simp)]
-protected theorem coe_ofClass [TopHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+protected theorem coe_ofClass [TopHomClass F α β] (f : F) : ⇑(TopHom.ofClass f) = f := rfl
 
 @[to_dual (attr := ext)]
 theorem ext {f g : TopHom α β} (h : ∀ a, f a = g a) : f = g :=
@@ -379,7 +379,8 @@ instance : BoundedOrderHomClass (BoundedOrderHom α β) α β where
   map_bot f := f.map_bot'
 
 @[simp]
-protected theorem coe_ofClass [BoundedOrderHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+protected theorem coe_ofClass [BoundedOrderHomClass F α β] (f : F) :
+    ⇑(BoundedOrderHom.ofClass f) = f := rfl
 
 @[ext]
 theorem ext {f g : BoundedOrderHom α β} (h : ∀ a, f a = g a) : f = g :=

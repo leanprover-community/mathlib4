@@ -152,6 +152,7 @@ The `Nat` state tracks which occurrence of the pattern we are about to see, 1-in
 (so the initial value is `1`).
 
 The cache stores results of `visit` together with
+
 - the `Nat` state before the cached call; and
 - the difference in the state resulting from the call.
 

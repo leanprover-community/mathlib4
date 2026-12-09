@@ -29,6 +29,7 @@ module doc-string*
 remaining file
 ```
 It emits a warning if
+
 * the copyright statement is malformed;
 * `Mathlib.Tactic` is imported;
 * any import in `Lake` is present;
@@ -94,11 +95,13 @@ def authorsLineChecks (line : String) (offset : String.Pos.Raw) : Array (Syntax 
 
 /-- The main function to validate the copyright string.
 The input is the copyright string, the output is an array of `Syntax × String` encoding:
+
 * the `Syntax` factors are atoms whose ranges are "best guesses" for where the changes should
   take place; the embedded string is the current text that the linter flagged;
 * the `String` factor is the linter message.
 
 The linter checks that
+
 * the first and last line of the copyright are a `("/-", "-/")` pair, each on its own line;
 * the first line is begins with `Copyright (c) 20` and ends with `. All rights reserved.`;
 * the second line equals `expectedLicense` (determined by the `linter.style.header.license` option,
@@ -232,6 +235,7 @@ module doc-string*
 remaining file
 ```
 It emits a warning if
+
 * the copyright statement is malformed;
 * `Mathlib.Tactic` is imported;
 * any import in `Lake` is present;

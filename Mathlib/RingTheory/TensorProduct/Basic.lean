@@ -223,6 +223,13 @@ def includeLeftRingHom : A →+* A ⊗[R] B where
   map_one' := rfl
   map_mul' := by simp
 
+/-- The ring morphism `B →+* A ⊗[R] B` sending `b` to `1 ⊗ₜ b`. -/
+@[simps!]
+def includeRightRingHom : B →+* A ⊗[R] B where
+  __ := (AlgebraTensorModule.mk R R A B) 1 |>.toAddMonoidHom
+  map_one' := rfl
+  map_mul' := by simp
+
 variable [CommSemiring S] [Algebra S A]
 
 set_option backward.defeqAttrib.useBackward true in

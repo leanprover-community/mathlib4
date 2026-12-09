@@ -61,7 +61,7 @@ theorem mem_mk (s : Subsemiring A) (h) (x) : x âˆˆ Subalgebra.mk (R := R) s h â†
 /-- The actual `Subalgebra` obtained from an element of a type satisfying `SubsemiringClass` and
 `SMulMemClass`. -/
 @[simps]
-def ofClass {S R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
+protected def ofClass {S R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
     [SetLike S A] [SubsemiringClass S A] [SMulMemClass S R A] (s : S) :
     Subalgebra R A where
   carrier := s

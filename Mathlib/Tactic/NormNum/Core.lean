@@ -255,6 +255,7 @@ def getSimpContext (cfg args : Syntax) (simpOnly := false) :
 open Elab Tactic in
 /--
 Elaborates a call to `norm_num only? [args]` or `norm_num1`.
+
 * `args`: the `(simpArgs)?` syntax for simp arguments
 * `loc`: the `(location)?` syntax for the optional location argument
 * `simpOnly`: true if `only` was used in `norm_num`
