@@ -11,7 +11,7 @@ public import Mathlib.MeasureTheory.Measure.Dirac.Basic
 # Discrete measures
 
 A discrete measure is a sum of weighted Dirac measures. This file contains the definitions and
-their closure properties. Further API is in `Mathlib.MeasureTheory.Measure.DiscreteMeasure.Basic`.
+their closure properties.
 
 ## Main definitions
 
