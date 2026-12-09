@@ -122,8 +122,8 @@ theorem coe_basisSingleOne : (Finsupp.basisSingleOne : ι → ι →₀ R) = fun
   funext fun _ => Basis.apply_eq_iff.mpr rfl
 
 @[simp]
-theorem _root_.Module.Basis.equiv_finsuppBasisSingleOne (b : Basis ι R M) :
-    b.equiv Finsupp.basisSingleOne (Equiv.refl ι) = b.repr :=
+theorem _root_.Module.Basis.equiv_finsuppBasisSingleOne (b : Basis ι R M) {ι' : Type*}
+    (e : ι ≃ ι') : b.equiv Finsupp.basisSingleOne e = (b.reindex e).repr :=
   b.ext' fun i ↦ by simp
 
 variable (ι R) in

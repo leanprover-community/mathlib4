@@ -133,8 +133,9 @@ theorem basisFun_equivFun : (Pi.basisFun R η).equivFun = LinearEquiv.refl _ _ :
 
 variable {R η} in
 @[simp]
-theorem _root_.Module.Basis.equiv_piBasisFun [AddCommMonoid M] [Module R M] (b : Basis η R M) :
-    b.equiv (Pi.basisFun R η) (Equiv.refl η) = b.equivFun := by
+theorem _root_.Module.Basis.equiv_piBasisFun [AddCommMonoid M] [Module R M] {η' : Type*}
+    (b : Basis η' R M) (e : η' ≃ η) :
+    b.equiv (Pi.basisFun R η) e = (b.reindex e).equivFun := by
   classical
   exact b.ext' fun i ↦ by simp [Finsupp.coe_single]
 
