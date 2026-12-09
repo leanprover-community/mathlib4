@@ -133,7 +133,7 @@ see [`CI.md`](./CI.md).
 
 ## Lake's cache
 
-Support for Lake's cache is still considered experimental and opt-in (via the `--lake-cache` flag). It will eventually become the default mode for `lake exe cache`.
+Support for Lake's native cache for `mathlib4` and its dependencies is still considered experimental and opt-in (via the `--lake-cache` flag). It will eventually become the default mode for `lake exe cache`.
 
 `lake exe cache get --lake-cache` downloads the outputs of mathlib and of every package in its manifest into Lake's cache. `lake build` then takes these outputs from Lake's cache and compiles only the modules of your project:
 
